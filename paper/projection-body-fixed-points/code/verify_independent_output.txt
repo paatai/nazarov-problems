@@ -1,0 +1,5 @@
+cert_kappa_2.txt: multipliers for ['A1', 'A2', 'A3', 'D1', 'D2', 'D3', 'E1', 'E2', 'E3', 'L12', 'L13', 'L21', 'L23', 'L31', 'L32']
+   Q has 619 terms; min coefficient 4; max 3072; (1) nonnegative & nonzero: True; (2) equals printed Q: True; (3) random-point identity: True
+cert_red_sym.txt: multipliers for ['C12', 'C13', 'C21', 'C23', 'C31', 'C32', 'Dst1', 'Dst2', 'Dst3', 'K1', 'K2', 'K3', 'L12', 'L13', 'L21', 'L23', 'L31', 'L32']
+   Q has 677 terms; min coefficient 4; max 3072; (1) nonnegative & nonzero: True; (2) equals printed Q: True; (3) random-point identity: True
+INDEPENDENT EXACT VERIFICATION: PASSED

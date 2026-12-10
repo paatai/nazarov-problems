@@ -1,0 +1,5 @@
+(2) kappa-form = C's conditions under kappa_i = c/(4A_i) - 4H_i  [K=-A, L=L, D=-D, C=0]: True
+(3) closed-form multipliers agree with cert_F3.json: True
+(4) Q = sum lambda_r P_r: 677 terms, total degree 4, min coeff 2, all >= 0: True; equals stored Q: True
+(5) identity at 200 random rational points (exact): True
+VERIFIED

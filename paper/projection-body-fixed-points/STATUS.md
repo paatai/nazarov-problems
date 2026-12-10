@@ -1,5 +1,186 @@
 # STATUS — paper/projection-body-fixed-points
 
+## Version 3
+
+Status: **VERSION 3, written 2026-12-10 (08:59–09:50 UTC), not yet audited.** Paper 94, version 3, written in place from version 2,
+revision 2 (FINAL; `main.tex` md5 `bc6f42de47097d7a4aa83b31e541c8c9`, 1108 lines, 28 pp.).
+
+- `main.tex` md5 `f804f3f2cd465364d351f963f1387b32` (1385 lines); `main.pdf` md5 `93b62e6568aa1ff029f02ced93a3c454`, **36 pages**.
+- Title: **kept unchanged** ("Fixed points of the projection body operator in R3: prisms, mixed configurations, bodies of revolution
+  and a scalar equation"). The new results concern the configurations of type (𝒫_n), which are mixed configurations, so the title
+  still describes the paper; the abstract names the new results. Structure, macros and author line are kept.
+- Not committed: no git write command was run. Not edited: anything under `targets/` (including all files read below), the audit files
+  `AUDIT_paper_*.md` and the audit code folders `code_audit1*/`, `code_audit2*/`.
+- Formalities: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` (line 64) and `pdfauthor={Curated by Paata Ivanisvili}` (line 6)
+  are unchanged, and the PDF Author field is exactly "Curated by Paata Ivanisvili". The acknowledgment (line 1313) is exactly the
+  required sentence and occurs once. A case-insensitive search of `main.tex`, this file and all files added to `code/` finds no other
+  company, AI-product or tool names, no e-mail addresses and no affiliations. The new citation [Zha26] gives author, title and arXiv
+  number only.
+
+### Sources (all under `targets/projection-body-fixed-points/`; md5 at the time of writing)
+
+| file | md5 | used for |
+|---|---|---|
+| `AUDIT.md` | `ac849f2c1e0c6c296fef8e70cdd1e103` | sections "Third pass" … "Coordinator's verdict, third and fourth passes" and "Fifth pass" … "Coordinator's verdict, fifth pass": scope, attributions, novelty |
+| `constructor_C.md` | `855d1daf4553dc80b6e9960a83374937` | §2 (Lemma 2.1 structure of ΠK for (𝒫₃), Prop. 2.2 the twelve conditions, (R1)–(R4)), §4 general n |
+| `constructor_D.md` | `38955da893dcdf8c2c106d4345573aaa` | §1 cancellation-free form, §4 certificate of Lemma F3, §5, §6 the (𝒫_n) system |
+| `constructor_E.md` | `3cafa066c8850cffbb364732030b1316` | (𝒫₄) system, Lemmas 1.1, 1.2, Theorem 3.1, Corollary 3.2, §5 the five (𝒫₅) slices |
+| `audit_hostile_CD.md` | `0a63b46f12dd1e9854a6086a396ebdaf` | fixes 1–10, scope (§6.2), related work |
+| `blind_reconstruction_CD.md` | `0e943c15ca90f6315f8b4c61250be186` | closed multipliers, leading order near the cube, the two further certificates, numerical checks of the structure |
+| `audit_hostile_E.md` | `3112d48545908b720a43f40bfc65ea2e` | fixes F1–F8, exact discrete model, related work |
+| `blind_reconstruction_E.md` | `646eb205e78a3ff2b4e3e0f78bf72b17` | hypothesis (H), checks on discretized zonoids |
+| `code_D/`, `code_E/`, `code_hostile_CD/`, `code_hostile_E/`, `code_blind_CD/` | see the code table | certificates and verifiers |
+
+### How version 3 matches the verdicts
+
+- Classification only for ΠK = TK: Theorem A′(ii) (at most four atoms ⇒ strictly convex or a linear image of a prism C × [−1,1]).
+  For Π²K = cK only exclusions: Theorem A′(i) ((𝒫₃), (𝒫₄)), Corollary 4.11 ((𝒞_n)), Theorem B (one atom); stated after Theorem A′.
+- Theorem A(iii) now needs n ≥ 5 atoms; Lemma M (§8) is stated for (𝒫_n), n ≥ 5. Proposition 4.13 is kept, with a sentence that for
+  n = 3, 4 it is superseded by Theorems 4.28 and 4.33 and for n ≥ 5 remains a necessary condition.
+- General n: the matching conditions close into 5n − 3 equations in 6n − 2 unknowns (Proposition 4.18); the non-coordinate
+  quantities (support values at the poles e₃ × p_l, areas of oblique projections) are absorbed into unknowns (Remark 4.21). The
+  κ-form has 6n − 4 equations in 7n − 3 unknowns besides the n masses.
+- The certificates are described with the systems stated explicitly (4.23 and Proposition 4.18), the multipliers for (𝒫₃) in closed
+  form (4.24), and for each certificate the multiplier degrees, numbers of terms and Q (677 monomials for (𝒫₃), 2229 for (𝒫₄)); the
+  files and exact verifiers are in `code/` (§9). The technique is called classical (Pólya, Stengle, Handelman) and the results "new
+  as far as we can tell".
+- The five (𝒫₅) slices are evidence on slices only (Proposition 4.36 and the paragraph after it); the general case n ≥ 5 is open.
+- (H) (planar summands strictly convex) is stated in Definition 4.14 with its justification.
+
+### Changes from version 2
+
+| place (v3 lines) | change |
+|---|---|
+| front matter (66–75) | title kept; subjclass adds 14P10; keyword "positivity certificate"; abstract rewritten: Theorem A(iii) with n ≥ 5, Theorem A′, the certificates, 5n − 3 / 6n − 2, slices for five atoms |
+| §1.2, Petty paragraph (106) | one neutral sentence on [Zha26] (Petty's question on ΠK = λK*, a different equation); nothing depends on it |
+| §1.3, Theorem A (iii) | "n ≥ 3 atoms" → "n ≥ 5 atoms" |
+| §1.3, new Theorem A′ (130–138) | (i) no zonoid of type (𝒫₃) or (𝒫₄) satisfies Π²K = cK; (ii) the classification for ΠK = TK with at most four atoms; a paragraph on scope, the finite system, the certificates and the slices |
+| §1.5, credits (208–210) | new paragraphs "Results added in version 3" (who did what in the third to fifth write-ups, which audit verified what, fixes) and "Novelty of the results added in version 3"; the version-2 paragraphs are relabelled |
+| §1.6, organization | mentions §§4.7–4.10 and the proof of Theorem A′ |
+| Remark 4.5 (rem:selfdual) | sentence on the exclusion of (𝒫₃), (𝒫₄) in §§4.8–4.9 |
+| after Proposition 4.13 (600) | superseded for n = 3, 4; necessary condition for n ≥ 5 |
+| new §4.7 (603–700) | Definition 4.14 (type (𝒫_n), (H)), (4.15) normalized body, (4.16), Lemma 4.17 (structure of ΠK), Proposition 4.18 (the system), (4.19) κ-forms, (4.20), Remarks 4.21 (non-coordinate quantities) and 4.22 (prisms) |
+| new §4.8 (701–776) | (𝒫₃): (4.23) the twelve conditions, residuals, (4.24) closed multipliers, Theorem 4.25 (identity (4.26), Q with 677 monomials, Q₂), Corollary 4.27, Theorem 4.28, Remark 4.29 (a)–(e) |
+| new §4.9 (777–823) | (𝒫₄): Lemma 4.30 (rescaling, now with a hand proof), normal form θ ≡ 1, bigrading, Theorem 4.31 (identity (4.32), Q with 2229 monomials, Q₃), Theorem 4.33, Remark 4.34 (a)–(c) |
+| new §4.10 (824–844) | n ≥ 5: Lemma 4.35 (Klein normal form), Proposition 4.36 (five slices), status paragraph |
+| §4.11 (845–849) | "Proof of Theorem A" (v2 §4.7) → "Proof of Theorems A and A′", using Theorems 4.28, 4.33 |
+| new §7.6 (1244–1248) | near-pencil configurations: numerical checks of the structure, the superseded penalty searches, the n = 4 slice LP |
+| §8 (1268–1274) | Lemma M for n ≥ 5 and a new discussion; "The converse" paragraph: a (P2) classification needs a (P2) structure theorem |
+| §9 (1280–1290) | "No numerical computation enters a proof; the exact expansions … do"; rerun paragraph for version 3; three new items |
+| bibliography | [Han88], [Pól28], [Ste74], [Zha26] |
+
+Numbering: all numbers of version 2 are unchanged, except that the subsection "Proof of Theorem A" moves from §4.7 to §4.11 (label
+`sec:proofA`). The new items are Definition 4.14 to Proposition 4.36 (one counter with the equations 4.15–4.32), §§4.7–4.10 and §7.6.
+Theorem A′ has the label `thmH`.
+
+### Fixes applied
+
+| source | fix | where |
+|---|---|---|
+| hostile CD 1 (moderate) | the combined classification restricted to ΠK = TK; for Π²K = cK only exclusions | Theorem A′ and the paragraph after it; abstract; §8 "The converse" |
+| hostile CD 2 | "the finite system no longer closes" replaced by the closure 5n − 3 / 6n − 2 | Proposition 4.18, Remark 4.21 |
+| hostile CD 3 | the numerical searches for (𝒫₃) marked superseded | §7.6 |
+| hostile CD 4 | the numbers of the normalization artifact: 1.29 × 10⁸ and 2.14 × 10⁸ for 𝒟_i/σ_i | §7.6 |
+| hostile CD 5 | the identity uses 15 residuals (all three 𝒞) | Theorem 4.25 and the text before it |
+| hostile CD 6 | "to leading order near the cube" | Remark 4.29(d) |
+| hostile CD 7 | the reported n = 4 LP run used the interior-point method; the default method did not finish in 15 minutes | §7.6, Remark 4.34(b) |
+| hostile CD 8 | citation numbering: the paper's own numbers are used throughout | §§4.7–4.11 |
+| hostile CD 9 | Theorem 4.28 stated as proved, with the audits named | Theorem 4.28, §1.5 |
+| hostile CD 10 | prisms known in substance | §1.5 (novelty of version 3, citing Corollary 3.3 for Remark 4.22) |
+| hostile E F1 | "coordinate directions" → atom directions e₃, p_l and poles Jp_l; the non-coordinate quantities are unknowns | Proposition 4.18 and its proof, Remark 4.21, §1.5 |
+| hostile E F2 | "for a suitable angular labelling (a cyclic shift replaces x by 1 − x)" | Lemma 4.35, Proposition 4.36 |
+| hostile E F3 | floating-point LP outcomes tagged \numerical (or \failed) | Remark 4.34(b), §4.10, §7.6 |
+| hostile E F4 | "the monomials 288 a_l²κ_l² (l = 1, 2, 3) and 480 a₀²κ₀²" | Theorem 4.31, Remark 4.34(a) |
+| hostile E F5 (optional) | the D-multipliers are nonpositive, so the diffuse equations can be weakened to inequalities | Remark 4.34(c) (†); for n = 3 Remark 4.29(e) (‡) |
+| hostile E F6 | status "not yet audited" is not used in the paper; the paper names the audits that verified each statement | §1.5 |
+| hostile E F7 | "its coordinates are floating-point numbers and rounding destroys …" | Remark 4.34(b) |
+| hostile E F8 | the count 7n − 3 (κ-form unknowns, besides the n masses) | text after Proposition 4.18 (κ-form paragraph), §1.5 |
+| blind E | hypothesis (H) stated and justified | Definition 4.14 and the paragraph after it; Lemma 4.17 |
+| blind CD | the closed multipliers (half of the blind formulas) and the leading order near the cube | (4.24), Remark 4.29(c), (d) |
+
+### Code added to `code/` (each file under 1 MB)
+
+| file | origin | md5 | bytes | change |
+|---|---|---|---|---|
+| `cert_F3.json` | `code_D/` | `291011f55fe7a56b0a444e006b5546a7` | 48866 | none |
+| `verify_F3.py` | `code_D/` | `b9be2ea4e836ebb1d48eef843c7e222c` | 6402 | none |
+| `cert_P4.json` | `code_E/` | `816ea36ba6e4049adf6d74fab1de23a0` | 166977 | none |
+| `cert_P4_slice.json` | `code_E/` | `b334b73f0f2909c7cb625fee0988ad5e` | 144506 | none |
+| `cert_P5_slice_u1o10.json` | `code_E/` | `aa4635e2cd9facd5462b4ad9be480f15` | 176173 | none |
+| `cert_P5_slice_u1o4.json` | `code_E/` | `24d54d85f8cc43862a257e659286e3e3` | 198437 | none |
+| `cert_P5_slice_u1o2.json` | `code_E/` | `eeae6c9176b48b63e22c0be696fd7f1e` | 291122 | none |
+| `cert_P5_slice_u1.json` | `code_E/` | `d8e452d7f99f33813976aec988718025` | 295252 | none |
+| `cert_P5_slice_u4o3.json` | `code_E/` | `173f49863f20fa35187cf7ee7a791005` | 274849 | none |
+| `verify_cert.py` | `code_E/` | `fac6e9776a23b5534dd44e08e7beb752` | 8053 | none |
+| `verify_all.py` | `code_E/` (md5 `49a0c2703120eae4dfaa1af0e449d64d`) | `eaee14c4094fcfe05f1c44e93d6618de` | 641 | one line: glob `cert_*.json` → `cert_P*.json` (excludes `cert_F3.json`, another format) |
+| `cert_verify_hostile.py` | `code_hostile_CD/` (md5 `14886a41bc1b4224ae538dede0f9f620`) | `ba9e6e01ea9d8c089645f1b62c31ebfb` | 14764 | one line: path of `cert_F3.json` → same directory |
+| `hv_cert.py` | `code_hostile_E/` | `7cecb5c876ef03c368386af359ecb8a9` | 14407 | none |
+| `verify_independent.py` | `code_blind_CD/` | `283613d1299fd2b6624ae9adf3a37967` | 6258 | none |
+| `cert_red_sym.txt` | `code_blind_CD/` | `be3c2eabe7d4ec871b1676258d9ac505` | 15025 | none |
+| `cert_kappa_2.txt` | `code_blind_CD/` | `fe05478a1d326de7863fa722f197264d` | 13381 | none |
+| `writer_checks_v3.py` | new (this version) | `762559b1f2db7d207f34bbd972040459` | 26886 | — |
+
+Outputs (new): `verify_F3_output.txt` (`6f415ca355c8a18ff6042ec969220c75`), `verify_all_output.txt`
+(`5cdc92dc3210fa42092cbb6c04dc5b88`), `verify_cert_P4_output.txt` (`e6f4eb0814afb7f1a2b6d2b823f41f0a`),
+`cert_verify_hostile_output.txt` (`271f9dd5b58f8fadeec29e145eb57058`), `hv_cert_output.txt` (`552183dd60ecba516b269dc60e31aa9b`),
+`verify_independent_output.txt` (`75f4f6f63f9ecedf7bc0f7a7e02e52f3`), `writer_checks_v3_output.txt`
+(`44d00ad71b5be9bcb0fb6ce1f470cffd`). No builder module is needed: the verifiers rebuild the residuals themselves. Not copied: the
+blind reconstruction E's own verifier, the LP builders and solvers, and the scripts behind §7.6 (the paper says so).
+
+`writer_checks_v3.py` checks the formulas as printed: the system of Proposition 4.18 against `verify_cert.py --dump` (N = 3 with
+θ ≡ 1, N = 4 with Θ(1)); the κ-forms (4.19) for symbolic θ; Lemma 4.30 at random rational θ, ρ for N = 3, 4; the prisms
+(Remark 4.22); the reduction of the general system for N = 2 to (4.23) (identical in c-form); the multipliers (4.24) against
+`cert_F3.json`; the identity (4.26) with the stored Q; the stated properties of Q, Q₂ and Remark 4.29(d); the stated properties of the
+Q of Theorem 4.31 (counts, Q₃, the monomials 288 a_l²κ_l² and 480 a₀²κ₀², bidegree (4, 2), symmetry); the signs of Remark 4.34(c) in
+all seven certificates of the fifth write-up; and the numbers of Lemma 4.35.
+
+### Reruns (from copies in `/tmp`, one thread, limit 15 minutes)
+
+| script | time | result |
+|---|---|---|
+| `verify_F3.py` | 1.8 s | VERIFIED |
+| `verify_all.py` (seven certificates) | 1.1 s | all VERIFIED |
+| `verify_cert.py cert_P4.json` | 0.1 s | VERIFIED |
+| `cert_verify_hostile.py` | 0.4 s | PASSED |
+| `hv_cert.py` on each of the seven certificates | 0.4–0.9 s each | all PASSED |
+| `verify_independent.py` | 0.2 s | both certificates verified |
+| `writer_checks_v3.py` | 3 min 9 s | ALL CHECKS PASSED |
+
+All return code 0. The outputs agree with those stored in the fifth write-up's and the audits' folders apart from file paths and
+timing lines.
+
+### Build
+
+Four passes of pdflatex in the fresh directory `/tmp/pbfp_v3_final2_093828`; only `main.pdf` was copied back. 0 errors, 0 warnings,
+0 undefined references or citations, 0 multiply defined labels, 0 overfull boxes, no "??" in the PDF text; 3 underfull `\vbox`
+messages while `\output` is active (pages 5, 16, 33: vertical stretching at page breaks, nothing visible; version 2 had none).
+36 pages. pdfinfo: Title as above, Author "Curated by Paata Ivanisvili".
+
+### Items flagged for the auditors
+
+1. The typeset systems (Proposition 4.18, the κ-forms (4.19), (4.23), the residuals of §4.8) were checked by hand and by
+   `writer_checks_v3.py` only; in particular against `verify_cert.py --dump` for N = 3 (θ ≡ 1) and N = 4 (Θ(1)), not for general θ.
+2. In κ-form the atom equations of the general system for N = 2 differ from the residuals 𝒦_i of the fourth write-up by multiples of
+   𝒞 (c is replaced at a different index); in c-form they are identical. The paper uses the fourth write-up's residuals in §4.8.
+3. Lemma 4.30 is stated for N ∈ {3, 4} (the verified range); its proof is now by hand (how each derived quantity scales), and the
+   symbolic check is cited from the hostile audit of the fifth write-up (and random rational points in `writer_checks_v3.py`).
+4. Markers: Remark 4.29(d) and 4.34(c), Lemma 4.35 and Proposition 4.36 are † (one audit); Remark 4.29(e) (the weakened form
+   for n = 3, from λ_𝒟 = 4A_i > 0) is ‡ (new in this paper).
+5. The name "Theorem A′" (label `thmH`) for the new main theorem, to keep the letters of version 2.
+6. The sentence in §9 changed from version 2: "No numerical computation enters a proof; the exact expansions that verify the
+   identities of Theorems 4.25 and 4.31 and of Proposition 4.36 do."
+7. The neutral citation [Zha26] in §1.2 (title and arXiv number only); nothing depends on it. The other two 2026 preprints named
+   by the hostile audit of the fifth write-up, [MS26] and [CFLXX26], were already cited in version 2. That audit gives the DOI of
+   [CFLXX26] as 10.5281/zenodo.21828434, while the bibliography (unchanged from the audited version 2) has …21828435; not changed,
+   please check which one is the record of the preprint.
+8. Not in `code/`: the scripts behind §7.6 (numerical, not used in proofs), the blind reconstruction E's verifier and the LP builders;
+   the numbers of §7.6 are quoted from the audits.
+9. Credits (§1.5): which statement passed which audit follows the coordinator's verdicts; please check the wording against them.
+10. While version 3 was written, `constructor_F.md` (md5 `1ecea36c1c9000aa4083264aede56609`) and `code_F/` appeared under
+    `targets/projection-body-fixed-points/` (not written by this writer). They are not used in version 3.
+
+## Version 2 (FINAL): status record
+
 Status: **VERSION 2: FINAL (2026-12-09 21:37 PT). Paper 94, version 2. Both version-2 paper audits passed with fixes; revision 1 (all 21 required fixes)
 and revision 2 (sources for two quoted statements) were both confirmed with PASS by both auditors (sections "Confirmation round (version 2, revision 2)" of
 `AUDIT_paper_1_v2.md` and `AUDIT_paper_2_v2.md`).** `main.tex` md5 `bc6f42de47097d7a4aa83b31e541c8c9` (1108 lines), `main.pdf` md5

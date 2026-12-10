@@ -1,0 +1,63 @@
+file: cert_P4.json
+description: (P_4) system, normal form theta == 1, masses sq, s1, s2, s3 free (variables); Q bihomogeneous of bidegree (4,2); body-degree of multipliers <= 2 (<= 1 for D0, D_l)
+N = 3 lines on E3; theta = [[1, 1, 1], [1, 1, 1], [1, 1, 1]]; variables (29): k0 k1 k2 k3 a0 d0 x1 x2 x3 y1 y2 y3 z3 a1 a2 a3 w1 w2 w3 v1 v2 v3 e1 e2 e3 sq s1 s2 s3
+names fixed to 1 (masses on a slice): [] ; unexpected names: []
+(A) own sparse arithmetic: multiplier terms 2463; Q has 2229 monomials; negative coefficients: 0; min 64, max 420864; by total degree {3: 9, 4: 303, 5: 1014, 6: 903}
+(B) second expansion (library sparse integer polynomials, residuals rebuilt there) equals (A): True
+(C) sum lambda_r(pt) P_r(pt) == Q(pt) at 25 random rational points (residuals evaluated directly): True
+VERDICT: CERTIFICATE VERIFIED (independent)
+time 0.7 s
+file: cert_P4_slice.json
+description: (P_4) system, normal form theta == 1, slice sq = s1 = s2 = s3 = 1; multipliers of degree <= 2 (<= 1 for D0, D_l)
+N = 3 lines on E3; theta = [[1, 1, 1], [1, 1, 1], [1, 1, 1]]; variables (25): k0 k1 k2 k3 a0 d0 x1 x2 x3 y1 y2 y3 z3 a1 a2 a3 w1 w2 w3 v1 v2 v3 e1 e2 e3
+names fixed to 1 (masses on a slice): ['sq', 's1', 's2', 's3'] ; unexpected names: []
+(A) own sparse arithmetic: multiplier terms 1731; Q has 2829 monomials; negative coefficients: 0; min 2882541616886625999103008, max 658069695785785584258914869248; by total degree {1: 13, 2: 139, 3: 980, 4: 1697}
+(B) second expansion (library sparse integer polynomials, residuals rebuilt there) equals (A): True
+(C) sum lambda_r(pt) P_r(pt) == Q(pt) at 25 random rational points (residuals evaluated directly): True
+VERDICT: CERTIFICATE VERIFIED (independent)
+time 0.6 s
+file: cert_P5_slice_u1o10.json
+description: (P_5) system, Klein-symmetric normal form at u = 1/10 (Theta scaled by 100): Theta_12 = Theta_34 = 21, Theta_13 = Theta_24 = 221, Theta_14 = Theta_23 = 220; all five masses = 1; Q bidegree cap (4,2); body-degree of multipliers <= 2 (<= 1 for D0, D_l)
+N = 4 lines on E3; theta = [[0, 21, 221, 220], [21, 0, 220, 221], [221, 220, 0, 21], [220, 221, 21, 0]]; variables (32): k0 k1 k2 k3 k4 a0 d0 x1 x2 x3 x4 y1 y2 y3 y4 z3 a1 a2 a3 a4 w1 w2 w3 w4 v1 v2 v3 v4 e1 e2 e3 e4
+names fixed to 1 (masses on a slice): ['sq', 's1', 's2', 's3', 's4'] ; unexpected names: []
+(A) own sparse arithmetic: multiplier terms 1982; Q has 914 monomials; negative coefficients: 0; min 37550427877264302, max 6066630305259131616712704; by total degree {1: 4, 2: 102, 3: 418, 4: 390}
+(B) second expansion (library sparse integer polynomials, residuals rebuilt there) equals (A): True
+(C) sum lambda_r(pt) P_r(pt) == Q(pt) at 25 random rational points (residuals evaluated directly): True
+VERDICT: CERTIFICATE VERIFIED (independent)
+time 0.4 s
+file: cert_P5_slice_u1o4.json
+description: (P_5) system, Klein-symmetric normal form at u = 1/4 (Theta scaled by 16): Theta_12 = Theta_34 = 9, Theta_13 = Theta_24 = 41, Theta_14 = Theta_23 = 40; all five masses = 1; Q bidegree cap (4,2); body-degree of multipliers <= 2 (<= 1 for D0, D_l)
+N = 4 lines on E3; theta = [[0, 9, 41, 40], [9, 0, 40, 41], [41, 40, 0, 9], [40, 41, 9, 0]]; variables (32): k0 k1 k2 k3 k4 a0 d0 x1 x2 x3 x4 y1 y2 y3 y4 z3 a1 a2 a3 a4 w1 w2 w3 w4 v1 v2 v3 v4 e1 e2 e3 e4
+names fixed to 1 (masses on a slice): ['sq', 's1', 's2', 's3', 's4'] ; unexpected names: []
+(A) own sparse arithmetic: multiplier terms 2244; Q has 976 monomials; negative coefficients: 0; min 32866299038815200, max 272606230747548794880000; by total degree {1: 4, 2: 118, 3: 434, 4: 420}
+(B) second expansion (library sparse integer polynomials, residuals rebuilt there) equals (A): True
+(C) sum lambda_r(pt) P_r(pt) == Q(pt) at 25 random rational points (residuals evaluated directly): True
+VERDICT: CERTIFICATE VERIFIED (independent)
+time 0.5 s
+file: cert_P5_slice_u1o2.json
+description: (P_5) system, Klein-symmetric normal form at u = 1/2 (Theta scaled by 4): Theta_12 = Theta_34 = 5, Theta_13 = Theta_24 = 13, Theta_14 = Theta_23 = 12; all five masses = 1; Q bidegree cap (4,2); body-degree of multipliers <= 2 (<= 1 for D0, D_l)
+N = 4 lines on E3; theta = [[0, 5, 13, 12], [5, 0, 12, 13], [13, 12, 0, 5], [12, 13, 5, 0]]; variables (32): k0 k1 k2 k3 k4 a0 d0 x1 x2 x3 x4 y1 y2 y3 y4 z3 a1 a2 a3 a4 w1 w2 w3 w4 v1 v2 v3 v4 e1 e2 e3 e4
+names fixed to 1 (masses on a slice): ['sq', 's1', 's2', 's3', 's4'] ; unexpected names: []
+(A) own sparse arithmetic: multiplier terms 2227; Q has 3608 monomials; negative coefficients: 0; min 71315779167706133870083756540813121396934811167397893120, max 96649227718886632821666515672162534781858625161117821152038912000; by total degree {1: 20, 2: 265, 3: 1417, 4: 1906}
+(B) second expansion (library sparse integer polynomials, residuals rebuilt there) equals (A): True
+(C) sum lambda_r(pt) P_r(pt) == Q(pt) at 25 random rational points (residuals evaluated directly): True
+VERDICT: CERTIFICATE VERIFIED (independent)
+time 0.8 s
+file: cert_P5_slice_u1.json
+description: (P_5) system, Klein-symmetric normal form at u = 1: Theta_12 = Theta_34 = 3, Theta_13 = Theta_24 = 5, Theta_14 = Theta_23 = 4; all five masses = 1; Q bihomogeneous-degree cap (4,2); body-degree of multipliers <= 2 (<= 1 for D0, D_l)
+N = 4 lines on E3; theta = [[0, 3, 5, 4], [3, 0, 4, 5], [5, 4, 0, 3], [4, 5, 3, 0]]; variables (32): k0 k1 k2 k3 k4 a0 d0 x1 x2 x3 x4 y1 y2 y3 y4 z3 a1 a2 a3 a4 w1 w2 w3 w4 v1 v2 v3 v4 e1 e2 e3 e4
+names fixed to 1 (masses on a slice): ['sq', 's1', 's2', 's3', 's4'] ; unexpected names: []
+(A) own sparse arithmetic: multiplier terms 2295; Q has 4350 monomials; negative coefficients: 0; min 254100745758264544213156717285331055204249576509817475200, max 22682642692994660945516358004784088849892520122054129403904000; by total degree {1: 18, 2: 258, 3: 1568, 4: 2506}
+(B) second expansion (library sparse integer polynomials, residuals rebuilt there) equals (A): True
+(C) sum lambda_r(pt) P_r(pt) == Q(pt) at 25 random rational points (residuals evaluated directly): True
+VERDICT: CERTIFICATE VERIFIED (independent)
+time 0.9 s
+file: cert_P5_slice_u4o3.json
+description: (P_5) system, Klein-symmetric normal form at u = 4/3 (Theta scaled by 9): Theta_12 = Theta_34 = 40, Theta_13 = Theta_24 = 58, Theta_14 = Theta_23 = 42; all five masses = 1; Q bidegree cap (4,2); body-degree of multipliers <= 2 (<= 1 for D0, D_l)
+N = 4 lines on E3; theta = [[0, 40, 58, 42], [40, 0, 42, 58], [58, 42, 0, 40], [42, 58, 40, 0]]; variables (32): k0 k1 k2 k3 k4 a0 d0 x1 x2 x3 x4 y1 y2 y3 y4 z3 a1 a2 a3 a4 w1 w2 w3 w4 v1 v2 v3 v4 e1 e2 e3 e4
+names fixed to 1 (masses on a slice): ['sq', 's1', 's2', 's3', 's4'] ; unexpected names: []
+(A) own sparse arithmetic: multiplier terms 2335; Q has 3197 monomials; negative coefficients: 0; min 419442453044668386584084160458523839506752000, max 76425784970985936878293725076034871494294363004518400; by total degree {1: 17, 2: 242, 3: 1306, 4: 1632}
+(B) second expansion (library sparse integer polynomials, residuals rebuilt there) equals (A): True
+(C) sum lambda_r(pt) P_r(pt) == Q(pt) at 25 random rational points (residuals evaluated directly): True
+VERDICT: CERTIFICATE VERIFIED (independent)
+time 0.8 s

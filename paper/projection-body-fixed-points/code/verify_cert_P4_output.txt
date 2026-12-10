@@ -1,0 +1,6 @@
+(P_4) system, normal form theta == 1, masses sq, s1, s2, s3 free (variables); Q bihomogeneous of bidegree (4,2); body-degree of multipliers <= 2 (<= 1 for D0, D_l)
+lines on E_3: 3; theta: all 1
+variables: 29; multiplier terms: 2463
+Q: 2229 monomials, all coefficients integers >= 0: True; min 64, max 420864; by degree {3: 9, 4: 303, 5: 1014, 6: 903}
+identity re-checked at 3 random integer points: True
+VERIFIED

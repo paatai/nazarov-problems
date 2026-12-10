@@ -1,0 +1,34 @@
+multiplier D0   closed formula == JSON: True
+multiplier D1   closed formula == JSON: True
+multiplier D2   closed formula == JSON: True
+multiplier L01  closed formula == JSON: True
+multiplier L02  closed formula == JSON: True
+multiplier L10  closed formula == JSON: True
+multiplier L12  closed formula == JSON: True
+multiplier L20  closed formula == JSON: True
+multiplier L21  closed formula == JSON: True
+multiplier K0   closed formula == JSON: True
+multiplier K1   closed formula == JSON: True
+multiplier K2   closed formula == JSON: True
+multiplier C01  closed formula == JSON: True
+multiplier C02  closed formula == JSON: True
+multiplier C12  closed formula == JSON: True
+expanded sum lambda_r P_r == stored Q_terms: True
+number of monomials of Q: 677
+all coefficients > 0: True; min 2, max 1536; all integers: True
+monomials by total degree: {2: 45, 3: 266, 4: 366}
+Q(1,...,1) = 171612
+coefficient of w01*w12 in Q: 1024
+coefficient of w12*w20 in Q: 1024
+coefficient of w20*w01 in Q: 1024
+coefficient of w10*w21 in Q: 1024
+coefficient of w21*w02 in Q: 1024
+coefficient of w02*w10 in Q: 1024
+degree-2 part of Q equals the printed Q_2 formula: True
+monomials of Q containing no w-variable: 84
+random exact point checks (100 points, signed rationals): failures = 0
+prism family m=0: all 15 residuals zero: True; Q there = 0
+prism family m=1: all 15 residuals zero: True; Q there = 0
+prism family m=2: all 15 residuals zero: True; Q there = 0
+Q is invariant under all 6 permutations of the indices: True
+VERDICT: CERTIFICATE VERIFIED (independent)

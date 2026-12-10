@@ -1,0 +1,46 @@
+1. system of prop:Pnsystem against verify_cert.py --dump
+   N = 3, theta = 1, free masses: OK -- 20 residuals identical
+   N = 4, Theta(u=1), free masses: OK -- 26 residuals identical
+2. kappa-forms eq:kappaforms
+   N = 3, symbolic theta and masses: OK
+   N = 4, symbolic theta and masses: OK
+3. lem:rescale
+   N = 3, random rational theta and rho, trial 1: OK
+   N = 3, random rational theta and rho, trial 2: OK
+   N = 4, random rational theta and rho, trial 1: OK
+   N = 4, random rational theta and rho, trial 2: OK
+   N = 3, rho_1^2 = theta_23/(theta_12 theta_13) gives Theta = 1: OK
+4. prisms solve the system (rem:prismsystem)
+   all residuals vanish: OK
+   s_l kappa_l = a_0 + 4 sum_{m!=l} s_m x_m + 4 sum_{m<m', m,m'!=l} theta s_m s_m' >= 0: OK
+5. type (P_3)
+   residuals of sec:P3 vanish exactly on solutions of eq:P3sys: K_i = -(A_i), L_ij = (L_ij), D_i = -(D_i), C_ij = 0: OK
+   prop:Pnsystem with N = 2 and c = 4A_0 sigma_0 = 4A_l sigma_l is exactly eq:P3sys (the C_l vanish): OK -- At0=(A_3), At1=(A_1), At2=(A_2), L0_1=(L_32), L0_2=(L_31), Lp1=(L_21), Lp2=(L_12), Le1=(L_23), Le2=(L_13), D0=(D_3), D1=(D_2), D2=(D_1)
+   closed-form multipliers eq:P3mult equal those of cert_F3.json (15 multipliers): OK
+   identity eq:F3id: expansion equals the stored Q: OK
+   Q: 677 monomials, integer coefficients 2..1536, degrees {2: 45, 3: 266, 4: 366}: OK -- 677 monomials, min 2, max 1536, {2: 45, 3: 266, 4: 366}
+   Q is invariant under the permutations of {1,2,3}: OK
+   Q_2 as printed in thm:F3: OK
+   rem:P3(d): weight-1 part of K_i = 16(a_j + a_k + 4w^j_k + 4w^k_j - kappa_i); lowest part as printed: OK
+   at the cube lambda_D = 16 and lambda_L = -128: OK
+6. the polynomial Q of cert_P4.json
+   2229 monomials, coefficients 64..420864, degrees {3: 9, 4: 303, 5: 1014, 6: 903}: OK -- 2229 monomials, min 64, max 420864, {3: 9, 4: 303, 5: 1014, 6: 903}
+   Q_3 as printed in thm:P4cert: OK
+   the only monomials in {a_l, kappa_l} or {a_0, kappa_0} alone: 288 a_l^2 kappa_l^2, 480 a_0^2 kappa_0^2: OK
+   Q is bihomogeneous of bidegree (4,2): OK -- {(4, 2)}
+   Q is invariant under the permutations of {1,2,3}: OK
+7. multipliers of the diffuse equations
+   cert_P4.json: all coefficients of the multipliers of D0,D1,D2,D3 are <= 0: OK -- 19 terms
+   cert_P4_slice.json: all coefficients of the multipliers of D0,D1,D2,D3 are <= 0: OK -- 29 terms
+   cert_P5_slice_u1o10.json: all coefficients of the multipliers of D0,D1,D2,D3,D4 are <= 0: OK -- 16 terms
+   cert_P5_slice_u1o4.json: all coefficients of the multipliers of D0,D1,D2,D3,D4 are <= 0: OK -- 16 terms
+   cert_P5_slice_u1o2.json: all coefficients of the multipliers of D0,D1,D2,D3,D4 are <= 0: OK -- 22 terms
+   cert_P5_slice_u1.json: all coefficients of the multipliers of D0,D1,D2,D3,D4 are <= 0: OK -- 22 terms
+   cert_P5_slice_u4o3.json: all coefficients of the multipliers of D0,D1,D2,D3,D4 are <= 0: OK -- 22 terms
+8. lem:klein (normal form for N = 4)
+   B^2 = A^2 + C^2: OK
+   cross-ratios (A/B)^2 at u = 1/10, 1/4, 1/2, 1, 4/3: OK -- 441/48841, 81/1681, 25/169, 9/25, 400/841
+   Theta(1) = (A, B, C) = (3, 5, 4), as in cert_P5_slice_u1.json: OK
+   Ptolemy and existence of rho at 200 random angular configurations (max error): OK -- 9.68e-14
+
+ALL CHECKS PASSED
