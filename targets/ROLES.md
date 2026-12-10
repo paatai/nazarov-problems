@@ -51,5 +51,7 @@ INCONCLUSIVE (could not reconstruct). Append to `AUDIT.md`.
 ## Writing rule
 Never write company names (technology companies, AI labs, their products or email domains) in any file. Refer to such works neutrally, e.g. "an unrefereed 2026 preprint". Author line on any paper or note (`\author`, PDF `pdfauthor` metadata, README/REPORT 'by' lines, and citations of the project's own papers): exactly "Curated by Paata Ivanisvili" — no affiliation, address or e-mail. (Citations of published works that Paata Ivanisvili co-authored keep their normal form.) In `amsart` write `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` so the class does not capitalize it, and set `pdfauthor={Curated by Paata Ivanisvili}`.
 
+Exception (owner directive): every paper ends with an unnumbered Acknowledgments subsection containing exactly the sentence "This work was done with Grok Bot and Cursor agents." (once), and the README intro reads "A public collection of open problems found in Fedor Nazarov's papers, assembled by Grok Bot." These two sentences are the only permitted mentions of such names.
+
 ## Repository hygiene
 Do not save third-party paper sources (arXiv TeX/PDF downloads) inside the repository except under data/src/ or data/pdf/ (git-ignored); put them in /tmp. Keep data files small (< 1 MB each); do not save large .npy/.npz arrays.

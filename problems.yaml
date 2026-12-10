@@ -1204,6 +1204,7 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/B_riesz.md
+  target: homogeneous-czo-wolff
 - id: N057
   slug: integer-dimensional-analogue-is-the-girela-sarri
   title: 'Integer-dimensional analogue: is the Girela-Sarrión \(\beta\)-condition necessary?'
@@ -3186,6 +3187,7 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/E1_uncertainty.md
+  target: u-large-bessel
 - id: N140
   slug: is-h-large-in-h
   title: Is H^∞(𝔻) large in H²(𝔻)?
@@ -3950,6 +3952,7 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/F_operators_pde.md
+  target: conditional-gauge-proof
 - id: N175
   slug: haagerup-tensor-triple-operator-integrals-s-p-s
   title: Haagerup-tensor triple operator integrals, $\mathbf S_p\times\mathbf S_q\to\mathbf S_r$ when $\frac1p+\frac1q>\frac12$
@@ -4306,6 +4309,7 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/G_prob_comb.md
+  target: cantor-sums-measure
 - id: N191
   slug: packing-measure-of-c-a-c-b-in-the-subcritical-ca
   title: Packing measure of C_a + C_b in the subcritical case

@@ -1685,9 +1685,17 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Audit 1 confirmation of revision 2 (17:06 PT): PASS. Awaiting audit 2.
   Audit 2 confirmation of revision 2 (17:07 PT): PASS → **PAPER v2 FINAL** (33 pp.; md5 66d643ca… / d896919d…); main.pdf committed; sheet and README updated.
 
-## Thirtieth wave (planning, 2026-12-10 02:40 PT)
-- Third-pass planner (bc-24e51d87…): ranks next statements for all STILL OPEN partial problems (excluding N108, N112, which are in flight) into
-  `targets/THIRD_PASS_CANDIDATES.md` (tiers A/B/C; at most 6 tier A); the coordinator launches tier A as the thirtieth wave (~3 h constructors, ≤ 2 cores at nice 10).
+## Thirtieth wave (launched 2026-12-10 03:05 PT; ~3 h constructors, ≤ 2 cores at nice 10; plan `targets/THIRD_PASS_CANDIDATES.md`)
+- Planner done (02:59 PT, bc-24e51d87…): 5 tier A (N178, N205, N213, N123, N060), 3 tier B (N082, N029, N105), rest tier C. Flags handled: N123's verified
+  fourth pass was in no paper → v4 writer; N151 verified partial without a paper → paper writer; problems.yaml target fields added for N056, N139, N174,
+  N190; N230 'claimed, audit pending' → audits launched; ROLES.md: explicit exception for the owner-required acknowledgment sentence and README intro.
+- Constructors: chemotaxis-bound (N178) C (bc-d04bc942…; Bessel bounds F2a/F2b, Conjecture L → radial bound ≲ γ^{1/4}); poincare-cube-lp (N205) B
+  (bc-e7ecad56…; Gaussian version via Ehrhard symmetrization + compactness); heat-smoothing-real (N213) B (bc-88e48855…; symmetric Bernstein bound (L2));
+  flotation-homothety (N123) E (bc-88e65447…; tame estimate (T2a′) → uniform C³ rigidity); reflectionless-products (N060) D (bc-f0e7a20a…; half-line
+  classification c·t_+^{β/2}).
+- Paper writers: bm-energy-real-variable (N151) v1 (bc-3a556133…; new paper); flotation-homothety (N123) v4 (bc-512719f4…; fourth pass).
+- Audits: triangle-dissection (N230) hostile A (bc-0a988a7c…) and blind A (bc-55d838c8…; blind_statements_A.md R1–R6); AUDIT.md created.
+- Tier B (N082, N029, N105) when slots free; the last constructor should start by ~18:00 PT on Dec 10.
 
 ## Open but attacked (no full solution)
 energy-chain uniform bound (W001-Q7; round 4 reduced the zero-data case to front stability ML-W); lp-boundary conjecture (ML); mps-inequality
