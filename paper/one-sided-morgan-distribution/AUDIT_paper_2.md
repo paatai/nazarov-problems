@@ -752,3 +752,41 @@ If the writer has read the whole section, `\S1.6 of Demange's memoir \cite{Dem} 
 |---|---|---|
 | `c1_r2_convergence_all_points.py` | `c1_r2_convergence_all_points_output.txt` | error estimates and actual errors of r2's quadrature at every point it prints (C3, item 4) |
 | `c2_remaining_fixes_check.py` | `c2_remaining_fixes_check_output.txt` | uniqueness of the Old strings of R1a, R1b, R2, and builds of the unpatched and patched copies (C5) |
+
+## Confirmation round (revision 2)
+
+Date: 2026-12-10 (UTC). Revision 2 is commit 43c5f3f5. As before, no git command that writes was run, and `main.tex`, `main.pdf`, `STATUS.md`, `code/` and `targets/` were not modified. No new files were added to `code_audit2/`.
+
+### Files checked
+
+| file | md5 | check |
+|---|---|---|
+| `main.tex` | `bfd7969f88fe8d3f71aaca20f9e0b388` | matches the brief; identical to the file in commit 43c5f3f5 |
+| `main.pdf` (working tree) | `0fc7e21a81e114004f6b5b6580180c04` | matches the brief; 20 pages, 778 081 bytes |
+| `STATUS.md` | `2eb1e537944fc1f7f246a0764c75ba88` | not given in the brief; recorded here |
+
+### Verdict: PASS
+
+All three required changes of my revision-1 confirmation are made correctly, and nothing else in `main.tex` changed.
+
+### Checks
+
+- **Exactly three changes.** Against `git show e46ef551:paper/one-sided-morgan-distribution/main.tex`, the diff touches lines 171, 654 and 689 only (3 lines inserted, 3 deleted). Applying the three stated replacements to the revision-1 file reproduces revision 2 byte for byte. Each Old string occurred once in revision 1 and no longer occurs.
+- **Line 654 (R1a).** The new text is "For $q=1.25$, $|x|\ge1$ and for $q=1.5$, $|x|\ge1.5$ the quadrature of \texttt{r2\_extremal} along the horizontal line through the saddle point has not converged (at $q=1.5$, $x=-1$ it has converged and agrees with \texttt{a1b}):".
+  - It states the same range as my R1a.
+  - I checked the parenthetical against `c1_r2_convergence_all_points.py`, rerun from fresh copies in `/tmp` with output byte-identical to the stored one. At q = 1.5, x = −1 the largest error estimate on r2's subintervals is 3.8·10⁻³³ of the value for f and 2.1·10⁻³³ for f₁. r2's log|f| and log|f₁| differ from a1b's by 1.5·10⁻²⁹ and 1.7·10⁻²⁹, and r2 prints a1b's −1.1444.
+  - The range itself is confirmed by the same output: the estimates are between 0.047 and 0.45 at every printed point with q = 1.25, |x| ≥ 1 or q = 1.5, |x| ≥ 1.5.
+  - The rest of the item is unchanged and correct (C1 of the revision-1 round).
+- **Line 689 (R1b)** and **line 171 (R2)**: my New texts, verbatim.
+- **`STATUS.md`.** The new Revision 2 table and the in-place annotations (§10 note, R7 item 4, the r2 row of the code table) are accurate. One record entry still has the old page range: the R1 inputs table, line 22, "§1.6 (pp. 24–27)". It is not part of the paper, and annotating it is optional.
+- **Build.** I built in a fresh directory in `/tmp` with four compilation passes in non-stop mode with halt on error.
+  - Every pass exits 0.
+  - The final log has no LaTeX or package warnings, no undefined references or citations, no overfull or underfull boxes and no rerun request.
+  - The extracted text contains no "??".
+  - The PDF has 20 pages, and all fonts are embedded.
+  - The extracted text, plain and with layout, is identical to that of the working-tree `main.pdf`, and both files have 778 081 bytes.
+- **Formalities.** These are unchanged:
+  - the PDF title is the paper's title, the author is "Curated by Paata Ivanisvili", and Creator and Producer are empty;
+  - the author line is unchanged;
+  - there is no e-mail address in `main.tex` or the PDF text;
+  - the prescribed sentence appears once, as the acknowledgment.

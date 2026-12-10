@@ -19,7 +19,7 @@ Version 1 was `main.tex` `c351c37e8c362a52cb99a54e1b48777b` (93 931 bytes) and `
 | `AUDIT_paper_1.md` (required F1–F12, suggestions S1–S14) | `6e699b567c186f72b75e290e30d1509e` |
 | `AUDIT_paper_2.md` (required F1–F12, suggestions S1–S10, five decisions) | `1cfe1f4e83c45cbbe287de2c15fd1957` |
 | the coordinator's rulings (in the revision brief) | — |
-| Demange, Mém. Soc. Math. Fr. 119, §1.6 (pp. 24–27): open-access PDF of the memoir, a third-party file kept in `/tmp` (same md5 as in `AUDIT_paper_1.md`) | `66866d4a4a7569e26050db7f5221f62c` |
+| Demange, Mém. Soc. Math. Fr. 119, pp. 24–27 of §1.6: open-access PDF of the memoir, a third-party file kept in `/tmp` (same md5 as in `AUDIT_paper_1.md`) | `66866d4a4a7569e26050db7f5221f62c` |
 | Bonami–Demange survey [BD], §7: open-access PDF of the journal (read online, not stored) | — |
 | Havin's survey [Hv], §2.2, reread for suggestion A1-S3 (online, not stored) | — |
 | `data/pdf/arch_paper.tex`: lines 2140, 2142, 2158–2159, 2196, 2223, 2226 and 2228 rechecked, and reference [9] there is Morgan's paper | `347f6f8b717c4c5e0c658726c2e49bb3` |
@@ -288,9 +288,10 @@ Output files are named `<program>_output.txt`. Comments inside the programs use 
 6. **Theorem M proof text.** The proof (§4, Steps 1–7) is the audited proof rewritten for the paper; please recheck the explicit constants in Steps 4a–4c and 6 (e.g. y_u^q ≤ u sin^qγ + q2^{q−1}u^{1−1/q}, the bound ∫ sin τ log(π/(π−τ)) dτ ≤ π, r^{q−1}/(1+r^{2q}) ≤ 1, the Bernoulli step and the constant q/2 + 1 + 1/(2q) in Step 6). [Rechecked by both paper audits: correct. Step 7 now reads "U ≥ r₂^q" (A1 S1).]
 7. **Heuristic text.** Remark 7.4 (F4) and the last paragraph of Example 6.3 (F7) are labelled [heuristic]; the paragraph on gaps g < L after Proposition 7.3 and (O2) as well. [Unchanged.]
 8. **Quotations.** The Russian passage of P004 p. 121 was checked against the page image; apart from macro names it differs from the catalog transcription only by the comma between the two O-conditions, which the original does not have. The English quotations of P005 (l. 1689–1693, 2100–2111, 2142–2158, 2339–2344, 2374–2378) were checked against `data/pdf/arch_paper.tex`. The Havin quotation (§1.3) was taken from the online survey and is not stored. [Rechecked by both paper audits. Revision 1 makes four changes: the translation of «не удается» (A1 F4 = A2 F1); "The emphasis is ours" (A2 S2); the range cited as l. 2140–2159 (A1 F3, A2 S3); and the Havin quotation extended (A1 S3).]
-9. **Bibliography data.** No DOI is given for [BD], [BDJ], [In], [LL], [Ru] (none confirmed by the writer) or for [N93] (Zbl number instead). The arXiv items are cited with the titles given in `problem.tex`. Dzhrbashyan's Russian title is from the first page of the scan, and the page range 7–24 is inferred from the scan's 18 pages. [Settled. DOIs were added for [BDJ], [In] (with "no. 1") and [LL] (A1 F12 = A2 F11), and the volume of [BD] was corrected to 57 (A2 F10). According to A2, [BD], [Ru], [N93] and [Dz] have no DOI.]Status: **REVISION 2 (2026-12-09 22:28 PT; coordinator, three replacements), awaiting confirmation by both paper auditors.** `main.tex` md5
-`bfd7969f88fe8d3f71aaca20f9e0b388`, `main.pdf` md5 `0fc7e21a81e114004f6b5b6580180c04`, **20 pp.** In the confirmation round of revision 1 both auditors failed it on the
-same statement (the range in which `r2_extremal.py` has not converged); audit 2 also required the Demange page-range fix.
+9. **Bibliography data.** No DOI is given for [BD], [BDJ], [In], [LL], [Ru] (none confirmed by the writer) or for [N93] (Zbl number instead). The arXiv items are cited with the titles given in `problem.tex`. Dzhrbashyan's Russian title is from the first page of the scan, and the page range 7–24 is inferred from the scan's 18 pages. [Settled. DOIs were added for [BDJ], [In] (with "no. 1") and [LL] (A1 F12 = A2 F11), and the volume of [BD] was corrected to 57 (A2 F10). According to A2, [BD], [Ru], [N93] and [Dz] have no DOI.]Status: **FINAL (version 1, revision 2; 2026-12-09 22:31 PT). Paper 96. Both paper audits PASS WITH FIXES on version 1 → revision 1 (all 24 required fixes) →
+both auditors failed revision 1 on one range statement (and one page range) → revision 2 (three replacements) confirmed PASS by both (sections "Confirmation
+round (revision 2)" of `AUDIT_paper_1.md` and `AUDIT_paper_2.md`).** `main.tex` md5 `bfd7969f88fe8d3f71aaca20f9e0b388`, `main.pdf` md5
+`0fc7e21a81e114004f6b5b6580180c04`, **20 pp.**
 
 ## Revision 2 (2026-12-09 22:28 PT, coordinator)
 

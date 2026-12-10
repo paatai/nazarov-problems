@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-09 22:01 PT (= 2026-12-10 06:01 UTC; hour ~100 of 135). Checkpoint 22:01 PT: remote in sync; README format current; nothing stalled. Since 20:30 PT: Paper 94 v2 FINAL (N108, 28 pp.); N130 paper audits PASS WITH FIXES → revision 1 running; N108 Lemma F3 proved by exact certificate (constructor D) → hostile CD + blind CD running (P₃ exclusion; if verified → Paper 94 v3); N112 constructor B (higher dimensions; Radon meridians) → hostile B + blind B running. Today's finals: Papers 91–95; new versions N187 v3, N060 v3, N080 v4, N099 v3, N053 v2, N029 v2, N108 v2. Next candidate: N108 constructor E on (𝒫₄) after hostile CD rules on constructor D §6.
+Last updated: 2026-12-09 22:01 PT (= 2026-12-10 06:01 UTC; hour ~100 of 135). Checkpoint 22:01 PT: remote in sync; README format current; nothing stalled. Since 20:30 PT: Paper 94 v2 FINAL (N108, 28 pp.); N130 paper audits PASS WITH FIXES → revision 1 running; N108 Lemma F3 proved by exact certificate (constructor D) → hostile CD + blind CD running (P₃ exclusion; if verified → Paper 94 v3); N112 constructor B (higher dimensions; Radon meridians) → hostile B + blind B running. Today's finals: Papers 91–96; new versions N187 v3, N060 v3, N080 v4, N099 v3, N053 v2, N029 v2, N108 v2. Next candidate: N108 constructor E on (𝒫₄) after hostile CD rules on constructor D §6.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -27,7 +27,7 @@ Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRES
   (N141 restated for Banach spaces). Sheets of N055, N060, N123, N186, N210 synced at 10:22 PT (Dec 8); N060, N186, N210 marked paper final at 10:26 PT.
 - Attack: target folders in `targets/` (NOTE.md ledger + AUDIT.md each). Protocol `targets/ROLES.md`; launch template `targets/LAUNCH_TEMPLATE.md`.
 
-## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 95
+## Final papers (passed two independent paper audits; `paper/<slug>/STATUS.md`) — 96
 abn-constant (7), ad-regular-zbar-kernel (33, version 2), almost-periodic-centre (16), backward-uniqueness (21, version 2),
 barker-larman-planar (14), basin-tails (13), beckner-cube (13), bellman-bump (13), bergman-angular-mass (11), bernoulli-factory (14),
 bilipschitz-factorization (14), bonnesen-klee-uniqueness (15), bonnesen-sections (16), boundary-doubling-cones (36, version 3),
@@ -39,15 +39,15 @@ gef-basins (23), gef-deviations (25, version 2), gef-normality (18), gradient-cu
 haar-lp-two-weight (16), heat-smoothing-real (12), hinf-large (22, version 2), intersection-twisted (17), jlm-constants (16), large-spaces (13),
 lattice-lebesgue (39, version 3), leja-complex (15), lp-boundary (21), lp-consensus (14), lpp-weights (29, version 2), maximal-lower-bound (12),
 mini-observations (9, version 2), mps-inequality (25, version 3), nazarov-q11 (14), nazarov-q9 (19), nodal-concentration (19),
-nodal-concentration-bf (15), nodal-variance (12), nonsmooth-decay (19), nry-constant (14), packing-cantor-sums (15), phi-symmetric-measures (19),
-poincare-cube-lp (14), polygon-lebesgue (20), polymer-tails (16), projection-body-fixed-points (28, version 2), quasisymmetry-scale (28, version 2),
-rademacher-exponent (48, version 4), random-sparse-zygmund (26, version 2), reflectionless-growth (25, version 2),
-reflectionless-products (42, version 3), respectable-interior (16), riesz-max-principle (16), rough-burgers (18), sat-composition (13),
-saw-maximal-paths (19), schwartz-interpolation (20), semi-one-sided (21, version 2), skeleton-topology (33, version 2), small-order-argument (13),
-smooth-backward-uniqueness (26, version 2), sparse-matrix-weights (23), sphere-skeletons (34, version 2), spherical-harmonic-components (22),
-sqg-gradient-growth (15), sublevel-logarithmic-potentials (12), tsirelson-moderate (15), turan-constant (16), turan-small-sets (30, version 2),
-two-point-bellman (12), uncentered-maximal-dimension (20, version 2), wat-conjecture (12), weak-boundedness (21), zygmund-exponent (18),
-zygmund-union (22, version 2).
+nodal-concentration-bf (15), nodal-variance (12), nonsmooth-decay (19), nry-constant (14), one-sided-morgan-distribution (20),
+packing-cantor-sums (15), phi-symmetric-measures (19), poincare-cube-lp (14), polygon-lebesgue (20), polymer-tails (16),
+projection-body-fixed-points (28, version 2), quasisymmetry-scale (28, version 2), rademacher-exponent (48, version 4),
+random-sparse-zygmund (26, version 2), reflectionless-growth (25, version 2), reflectionless-products (42, version 3), respectable-interior (16),
+riesz-max-principle (16), rough-burgers (18), sat-composition (13), saw-maximal-paths (19), schwartz-interpolation (20),
+semi-one-sided (21, version 2), skeleton-topology (33, version 2), small-order-argument (13), smooth-backward-uniqueness (26, version 2),
+sparse-matrix-weights (23), sphere-skeletons (34, version 2), spherical-harmonic-components (22), sqg-gradient-growth (15),
+sublevel-logarithmic-potentials (12), tsirelson-moderate (15), turan-constant (16), turan-small-sets (30, version 2), two-point-bellman (12),
+uncentered-maximal-dimension (20, version 2), wat-conjecture (12), weak-boundedness (21), zygmund-exponent (18), zygmund-union (22, version 2).
 (page counts of the final main.pdf; "version k": the final version is a later version)
 
 ## Papers in progress
@@ -583,6 +583,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
     Audit 1 confirmation of revision 1 (22:28 PT): FAIL on the same r2 range (F13). Revision 2 (22:28 PT, coordinator, three replacements); 20 pp. clean;
     main.tex bfd7969f…, main.pdf 0fc7e21a…. Confirmation requests sent to both.
     Audit 1 confirmation of revision 2 (22:30 PT): PASS. Awaiting audit 2's.
+    Audit 2 confirmation of revision 2 (22:31 PT): PASS → **PAPER FINAL (Paper 96, 20 pp.; md5 bfd7969f… / 0fc7e21a…)**; main.pdf committed; sheet and README updated.
 
 ## Twenty-second wave: second passes (launched 2026-12-08 11:58 PT; ~3 h; ranked list `targets/SECOND_PASS_CANDIDATES.md`, all STILL OPEN)
 - mini-observations / N146: the |E|^{c+ε} sublevel bound of Borichev–Nazarov–Sodin via equal-mass atomisation + BNS comparison lemma;
