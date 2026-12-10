@@ -381,3 +381,43 @@ Each Old below occurs exactly once in `main.tex`. Applied together with R1–R3 
   - The credits say "the bound for 1 < T < 2", while Remark 9.6 says 1 < T ≤ 2. This is harmless.
   - Remark 9.5(c) says the angular modes are nonnegative "by Lemma 9.1". Their nonnegativity comes from the
     Feynman–Kac form E[e^{−l²𝒜_t}; R_t ∈ dr], which Lemma 9.1's formula exhibits. This is acceptable.
+
+## Confirmation of revision 1
+
+**PASS.** Checked: `main.tex` md5 `8936145834ab813a69397615a93b3916` (commit `0fbbd660`; the working tree equals the
+commit); working-tree `main.pdf` md5 `52f097e19b33bddb0e163e6c5b09d279`, 37 pages. Script
+`code_audit1_v4/confirm_rev1.py`, output `code_audit1_v4/confirm_rev1_out.txt` (ALL CHECKS PASSED).
+
+**(a) My fixes are in place.**
+
+- R1, R2, R4a and R4b (variant A) were applied verbatim: the script takes the pairs from `check_v4.py`.
+- R3 is in place in substance. The abstract now reads "For $\gamma\ge100$ we prove … for general data and $t\ge2$,",
+  and γ ≥ 100 now governs both bounds of the sentence. The time range of the disk bound is still implicit, but the
+  sentence states "t ≥ 2" twice just before it. That is acceptable for an abstract.
+
+**(b) The other auditor's changes are correct.**
+
+- "for data supported in $\{|x|\le\varrho\}$" is a genuine correction, which I had missed.
+  - Theorem K assumes ρ_0 = 0 outside the centred disk $\overline{B_\varrho}$.
+  - A disk of radius ϱ centred at distance of order γ^{1/2} would contradict the lower bound γ^{1/2}/T of Theorem A(i)
+    for small ϱ.
+  - The remaining "data in a fixed disk" (lines 886, 1499, 1508) are fine, because a fixed disk lies in some
+    {|x| ≤ ϱ} with ϱ independent of γ.
+- "(neither simulation is reproduced here)" is accurate. The audit's simulation scripts were not copied into `code/`
+  (`STATUS.md`, code inventory), and the old reference to Remark 9.5 was misplaced (my O2).
+- "comes from the decoupling" matches Remark 9.5(b) and no longer asserts an unproved claim (my O1).
+- "which did not contain Sections 7, 8 and 9" is correct (`sec:kernel`, `sec:global`, `sec:nonradial`): version 1 had
+  none of them.
+
+**(c) Nothing else changed.** The audited source (commit `d8871b2b`) with exactly these nine replacements is
+byte-identical to revision 1. The nine are:
+
+- the other auditor's R1a, R1b, R3, R4 and R5;
+- my R1, R2, R4a and R4b.
+
+Each Old occurred exactly once.
+
+**(d) Fresh build.** Four pdflatex passes in `/tmp/audit1v4_confirm_rev1` gave 37 pages, 0 errors, 0 warnings, no
+undefined references, no bad boxes and no "??". The PDF author is "Curated by Paata Ivanisvili", and the creator and
+producer fields are empty. Its `pdftotext` output equals that of the working-tree `main.pdf`. I read the changed passages
+in the rendered text.

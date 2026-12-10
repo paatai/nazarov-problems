@@ -259,3 +259,72 @@ The lemma is correct as stated, for s > 0; see R2 for the remark after it.
 - **Author fields.** `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` is present, and `pdfauthor` = "Curated by Paata Ivanisvili".
 - **Acknowledgment.** "This work was done with Grok Bot and Cursor agents." occurs exactly once.
 - **Forbidden content.** There are no company names, e-mail addresses, affiliations or URLs other than DOIs and arXiv identifiers. "NIST" appears only in the DLMF title.
+
+## Confirmation of revision 1
+
+Checked: commit `0fbbd660`; `main.tex` md5 `8936145834ab813a69397615a93b3916`; working-tree `main.pdf` md5 `52f097e19b33bddb0e163e6c5b09d279`, 37 pages. I compared it with the audited `d8871b2b` (`git diff d8871b2b 0fbbd660 -- paper/chemotaxis-bound/main.tex`). I ran no git write command and edited only this report.
+
+**Verdict: PASS.**
+
+### (a) My fixes
+
+- **R1a, R1b, R3, R4, R5.** Applied verbatim.
+- **R2.** Applied in substance, in the other auditor's wording: "For s=0 the right side contains ϑ(𝒜₀)=ϑ(0)=∞. With the convention 0·∞=0 the inequality still holds for s=0<t, since w_{𝒜_t} ≤ ϑ(𝒜_t)/(2π) < ∞, but it fails at t=s=0 for f=1_{x}." This is correct, and the justification is the right one:
+  - For t > 0, w_{𝒜_t} is bounded.
+  - Where ∫f(R_te^{iθ})dθ = 0, the left integrand f·w_{𝒜_t} therefore vanishes a.e.
+  - Elsewhere the right side is +∞.
+  - At t = s = 0 the inequality reads 1 ≤ ∞·0 = 0.
+
+### (b) The other changes
+
+**§1.7, "the clock 2𝒜_t, where 𝒜_t := ∫₀ᵗ|X_u|⁻²du".** Correct. In Lemma 9.1, Θ_t − θ_x = √2∫R⁻¹dβ′ has quadratic variation 2𝒜_t, and its conditional law is normal with variance 2𝒜_t. This matches the Fourier coefficients e^{−l²a} of w_a used in the next sentence.
+
+**The new ‡ paragraph after Step 5 of the proof of Theorem L.** The mathematics is correct.
+
+- *Levels.*
+  - Step 5(b) uses the level r ≥ r₀/4 > γ^{1/2} ≥ 10. There Lemma 8.16 is Corollary 8.7(b): the density is at most C_Fγ^{1/2}/s ≤ 0.437γ^{1/2} on [3/2, 2).
+  - Step 5(c) uses the levels r ∈ [a₁, r₀/4), which include [a₁, 1).
+  - Step 5(d) uses a₁ = r₁ + γ^{−1/2} ≤ 0.807 < 1.
+  - No other step uses Lemma 8.16 directly.
+- *The bound M̄.* The first step of the proof of Proposition 8.12 uses only:
+  - the Markov property at the fixed time t−ℓ, where ℓ = 16γ⁻² ≤ 0.0016, so t−ℓ > 0 for t ≥ ¼;
+  - Lemma 8.9 at the point R_{t−ℓ} > a, which needs γ ≥ 4, a ≥ r₁ and x > a;
+  - Lemma 8.10, which needs γ ≥ 100 and a ≥ r₁, for every z > a.
+
+  The hypothesis r₀ ≤ 1 of Proposition 8.12 enters only through Lemma 8.11, in the second step. Hence, for every a ≥ r₁ and r₀ > a, the law of τ_a under P_{r₀}, restricted to [¼, ∞), has density at most M̄·P(τ_a > t−ℓ) ≤ M̄ ≤ 0.0915γ². Since [3/2, 2) ⊂ [¼, ∞), Lemma 9.4 applies with M̄ in place of A.
+- *Substitution.* Steps 2–6 assume r₀ > 4γ^{1/2}, so γ < r₀²/16 holds there. Then √M̄ ≤ 0.3025γ < 0.0189r₀², and p ≤ e^{−r₀²/21}.
+  - In (c), (1+√π r₀)D₂ ≤ 1.8r₀(24p + 8√2√(M̄p)) ≤ 43.2r₀e^{−r₀²/21} + 0.385r₀³e^{−r₀²/42}.
+  - In (d), (1+√π r₀)D₂ ≤ 1.8e^{1/4}r₀(40p + 8.5√2p + 17√(M̄p)) ≤ 120.3r₀e^{−r₀²/21} + 0.743r₀³e^{−r₀²/42}.
+  - Both are at most Cr₀³e^{−r₀²/42}, and sup_{r₀} r₀³e^{−r₀²/42} = 63^{3/2}e^{−3/2} = 111.6 (for r₀ > 40 the value is below 2·10⁻¹²).
+  - This bound is even better than the Cγ^{1/4} needed in Step 6.
+- *Independent support.* The third-pass blind reconstruction proved Lemma 8.9 (its Step 3). Its bound (4.2) is the same lag-type density bound: density at most B_γ·P(τ_a > s−w₀) on [s, ∞), for every a ≥ r₁ and x > a, with B_γ ≤ 0.042γ².
+
+**The credits sentence after "… value $51.4$."** Accurate.
+
+- Corollary 8.7(b) was checked by two passes: Step 2 of the third-pass blind is exactly Corollary 8.7(b), from Theorem J.
+- For a < 1 < r₀, Lemma 8.16's proof derives the density bound through τ_a = τ₁ + σ, using Corollary 8.7(a) and Proposition 8.12 at r₀ = 1. Only the third-pass audit checked that argument.
+- "No statement marked †": I listed every † in `main.tex`. These are:
+  - Theorems 7.5 and 7.13, Lemmas 7.6, 7.7, 7.8 and 7.11, Propositions 7.9 and 7.12, and Corollary 7.15;
+  - Lemma 8.11, the explicit ε(γ) of Proposition 8.12, and Lemma 8.16;
+  - Corollary 9.7 and Remarks 12.3 and 12.8.
+
+  With the ‡ paragraph, the proofs of Theorem L and Corollary M use only:
+  - Proposition C, Theorem F, Theorem J through Corollary 8.7(b), and Corollary 8.13;
+  - Lemmas 8.9, 8.10, 8.14, 8.15 and 9.1–9.4, Theorem 9.3, and (18);
+  - the intermediate bound of Case 6, which uses only Corollary 8.13 and Theorem F;
+  - the statement of (22), and Corollary B(a).
+
+  None of these is marked †. The proof of Lemma 8.9 cites Steps 1–2 of the proof of Lemma 7.6, which is marked †. But Lemma 8.9 itself is unmarked, and the third-pass blind re-proved it (its Step 3; `AUDIT.md`, third pass), so the claim stands.
+- The statement of (22) was proved by the third-pass blind (its Step 6), in a stronger form: sup D_t ≤ max{640π, K_γ} with K_γ ≤ 2π(4.46+3.10γ^{1/4}) ≤ 28.1+19.5γ^{1/4}.
+- *Optional precision (not required).* The third-pass blind also used the decomposition τ_a = τ₁ + σ itself (its Step 5(ii)), but only for E[(t−τ_a)^{−1/2}; τ_a < t], not for a density. So "which only the audit of the third pass checked" is accurate for the density argument, not for the decomposition as such. If wanted: Old `for levels $a<1<r_0$ its proof uses the decomposition $\tau_a=\tau_1+\sigma$, which only the audit of the third pass checked.` New `for levels $a<1<r_0$ its proof derives the density bound from the decomposition $\tau_a=\tau_1+\sigma$, a step that only the audit of the third pass checked.` The Old occurs once, and the patched copy builds with 37 pages and 0 errors, warnings or boxes.
+
+### (c) Nothing else changed
+
+- A token-level diff of `main.tex` between `d8871b2b` and `0fbbd660` has exactly nine changed regions, the nine replacements listed in STATUS.md.
+- `code/` is unchanged: there is no diff since `d8871b2b`, and the working tree is clean.
+- STATUS.md only gains the "Version 4, revision 1" section.
+- The formalities are intact: the author line, `pdfauthor`, and the acknowledgment sentence exactly once.
+
+### (d) Build
+
+Four pdflatex passes in a fresh `/tmp/a2v4r1_build_152632` give 0 errors, 0 warnings, 0 overfull or underfull boxes, no undefined references and no "??". The output has 37 pages, and its `pdftotext` is byte-identical to that of the working-tree `main.pdf`. `pdfauthor` is "Curated by Paata Ivanisvili".

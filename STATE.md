@@ -1921,7 +1921,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   N178 paper v4 audit 2 (07:18 PT): PASS WITH FIXES (R1a abstract 'For γ ≥ 100'; R1b '{|x| ≤ ϱ}'; R2 Lemma 9.1 remark; R3–R5 wording); [Ga], [PR] correct.
   Audit 1 (07:23 PT): PASS WITH FIXES (R1–R4; Lemma 8.16 weak form not two-pass for a < 1 < r₀, but a cruder two-pass bound suffices: ‡ paragraph, no † needed).
   Revision 1 by the coordinator (07:25 PT; 9 replacements merging both; 37 pp.; md5 89361458… / 52f097e1…; clean build); confirmations requested.
-  Audit 1 confirmation (07:27 PT): PASS. Awaiting audit 2 (must verify the ‡ paragraph).
+  Audit 1 confirmation (07:27 PT): PASS. Audit 2 confirmation (07:32 PT): PASS (‡ paragraph verified) → **N178 PAPER v4 FINAL (37 pp.)**; main.pdf committed;
+  sheet and README updated.
 - N205 paper v2 writer done (05:55 PT): 21 pp. (v1: 14); title 'On the sharp constant in the L^p Poincaré inequality on the Hamming cube and in Gauss space for
   1<p<2'; new §8 (Ehrhard reduction credited as known, sketch; Theorem G 1D gain 1 − c(2−p), c = 0.011; Corollary H all n; affine bound 0.044δ; p₀ = 2 − 10⁻⁶
   only in a † remark); Problem 9.1 (Gaussian threshold ≈ 1.1156); md5 51b522e5… / bf09a363…; clean build. Flags: Prop. 8.11 (constant combination) ‡; the level-2

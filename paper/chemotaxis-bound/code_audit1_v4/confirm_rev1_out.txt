@@ -1,0 +1,18 @@
+main.tex md5 8936145834ab813a69397615a93b3916 (expected 8936145834ab813a69397615a93b3916): True
+main.pdf md5 52f097e19b33bddb0e163e6c5b09d279 (expected 52f097e19b33bddb0e163e6c5b09d279): True
+working-tree main.tex equals commit 0fbbd660: True
+audited source d8871b2b: md5 192361144ae937205873ca1946e4f400
+Replacements applied to the audited source:
+  a2 R1a (replaces a1 R3)  Old occurs 1 time(s)
+  a2 R1b                   Old occurs 1 time(s)
+  a1 R1                    Old occurs 1 time(s)
+  a1 R2                    Old occurs 1 time(s)
+  a1 R4a                   Old occurs 1 time(s)
+  a1 R4b                   Old occurs 1 time(s)
+  a2 R3                    Old occurs 1 time(s)
+  a2 R4                    Old occurs 1 time(s)
+  a2 R5                    Old occurs 1 time(s)
+audited source + nine replacements == revision 1 (byte for byte): True
+fresh build /tmp/audit1v4_confirm_rev1: errors 0, warnings 0, 'undefined' 0, bad boxes 0, '??' 0, pages 37, PDF author 'Curated by Paata Ivanisvili'
+pdftotext of the fresh build equals that of the working-tree main.pdf: True
+ALL CHECKS PASSED

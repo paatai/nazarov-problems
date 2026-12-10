@@ -1,4 +1,12 @@
-## Version 4, revision 1 (coordinator, 2026-12-10 15:25 UTC) — awaiting confirmation by both v4 auditors
+## Version 4: FINAL (2026-12-10 15:33 UTC) — both v4 auditors confirmed revision 1 (PASS, PASS)
+
+Audit 1 confirmation (`AUDIT_paper_1_v4.md`): PASS — R1, R2, R4a, R4b verbatim, R3 in substance; the other auditor's changes correct ('{|x| ≤ ϱ}' a real correction);
+the nine replacements reproduce revision 1 byte for byte. Audit 2 confirmation (`AUDIT_paper_2_v4.md`): PASS — its fixes in place; 'clock 2𝒜_t' matches Lemma 9.1;
+the ‡ paragraph correct (the first step of Prop. 8.12's proof never needs r₀ ≤ 1, so M̄ ≤ 0.0915γ² for every a ≥ r₁, r₀ > a; Steps 5(c), 5(d) ≤ Cr₀³e^{−r₀²/42});
+Theorem L and Corollary M use nothing marked †. Final files: `main.tex` md5 `8936145834ab813a69397615a93b3916`, `main.pdf` md5 `52f097e19b33bddb0e163e6c5b09d279`,
+37 pages. Title unchanged.
+
+## Version 4, revision 1 (coordinator, 2026-12-10 15:25 UTC) (confirmed)
 
 Both v4 paper audits: PASS WITH FIXES (audit 1 `AUDIT_paper_1_v4.md`: R1–R4; audit 2 `AUDIT_paper_2_v4.md`: R1a, R1b, R2–R5); no mathematical error. Audit 1's decision
 on Lemma 8.16: the weak form A(γ) ≤ Cγ^{1/2} is two-pass for levels a ≥ 1 (Cor. 8.7(b)) but not for a < 1 < r₀; there Steps 5(c), 5(d) of Theorem L need only the
