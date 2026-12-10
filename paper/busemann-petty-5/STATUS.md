@@ -1,6 +1,8 @@
 # STATUS — paper/busemann-petty-5
 
-Status: **Revision 3 (2026-12-09 20:04 PT; coordinator, one clause), awaiting confirmation by both paper auditors.** `main.tex` md5 `471cf8a6421ac0978aec0d906917375f`,
+Status: **FINAL (version 1, revision 3; 2026-12-09 20:06 PT). Paper 95. Passed both paper audits: audit 1 (`AUDIT_paper_1.md`) and audit 2 (`AUDIT_paper_2.md`) PASS WITH FIXES on version 1 → revision 1 (all 20 required fixes) confirmed PASS by both → revision 2 (four optional clarifications) confirmed PASS by both → revision 3 (one clause) confirmed PASS by both (sections "Confirmation round (revision 3)").** `main.tex` md5 `471cf8a6421ac0978aec0d906917375f`, `main.pdf` md5 `aaff4241bd9b32dc81a348d836e36ce1`, **15 pp.**
+
+Earlier status: Status: **Revision 3 (2026-12-09 20:04 PT; coordinator, one clause), awaiting confirmation by both paper auditors.** `main.tex` md5 `471cf8a6421ac0978aec0d906917375f`,
 `main.pdf` md5 `aaff4241bd9b32dc81a348d836e36ce1`, **15 pp.** Both auditors confirmed revision 2 with PASS and both proposed the same optional correction of the §7 clause
 added in revision 2 (audit 1 O4, endorsed by audit 2).
 

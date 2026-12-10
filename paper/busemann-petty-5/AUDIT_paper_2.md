@@ -853,3 +853,41 @@ from the conical points described in \S\ref{sec:numsantalo}, which \texttt{polyt
 - `ridge_check.py` (md5 `b76688b8c82bd631c076b7604162f395`) writes `ridge_check.txt` (md5 `654b373f61a02f525dcc6e7537cc1e34`).
 - Part 1 uses its own exact section areas. Parts 2 and 3 import the routines of `code/polytope3d_check.py` unchanged, after setting `sys.dont_write_bytecode = True`.
 - I ran it in a copy in `/tmp`. It takes 14 s, and its error stream is empty. No bytecode was written anywhere in `paper/busemann-petty-5/`.
+
+---
+
+## Confirmation round (revision 3)
+
+### Verdict: PASS
+
+Revision 3 makes exactly one change: the optional correction D4 of the previous round, which is the other audit's O4. It is applied verbatim and is correct. The fresh build is clean. **No further change is required.**
+
+**Files checked**
+
+| file | md5 | notes |
+|---|---|---|
+| `main.tex` | `471cf8a6421ac0978aec0d906917375f` | 555 lines; identical to the file in commit `02ff9dc7` |
+| `main.pdf` (working tree) | `aaff4241bd9b32dc81a348d836e36ce1` | 15 pages |
+| comparison base: `main.tex` of commit `0412635e` | `c772e961d8d288908c33310c04043729` | 555 lines |
+
+I checked both md5s at the start of this round and again after writing this section.
+
+### E1. The change
+
+- **Only the clause changed.** Only line 497 differs from the base. Replacing the Old text of D4 by its New text turns the base into Revision 3 byte for byte. So the clause was applied verbatim, and nothing else changed.
+- **The clause is correct**, as shown in D4. `polytope3d_all.py` samples every edge direction, up to its deliberate shift of \(10^{-10}\). The circle samples of `polytope3d_check.py` come within \(1.571\times10^{-4}\) rad of these directions at \(N=5\cdot10^4\), and closer at larger \(N\) (`ridge_check.txt`, part 2).
+- **Grammar.** The sentence still reads correctly: "which" is the object of both "samples" and "approach".
+
+### E2. Build and formalities
+
+- **Build.** I built `main.tex` alone in a fresh directory in `/tmp`, with four compilation passes in non-stop mode with halt on error.
+  - Every pass exits with code 0.
+  - The result has 15 pages and 25 fonts, all embedded.
+  - The final log has no warnings, no undefined references or citations, and no overfull or underfull boxes.
+  - The text has no "??".
+- **Text.** The text extracted from the fresh build is identical to that of the working-tree `main.pdf`. It is also identical to that of the scratch build with the D4 text from the previous round. Compared with the text of the Revision 2 PDF, only the words of this clause differ.
+- **Metadata.** The title, the author "Curated by Paata Ivanisvili" and the empty Creator and Producer fields are unchanged.
+- **Acknowledgment.** It is still exactly "This work was done with Grok Bot and Cursor agents."
+- **Names and e-mails.** `main.tex` contains no e-mail address, and the words added in Revision 3 contain no company, product or tool name.
+
+This round adds no files to `code_audit2/`.
