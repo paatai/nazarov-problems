@@ -273,3 +273,16 @@ when atoms are locally finite), Corollaries 7.4–7.6, Remark 7.7, Proposition 7
 Lemmas 8.1, 8.2). [numerical] self-similar cluster scans agree with Corollary 7.9.
 Hostile audit G (bc-cb60a125…) and blind reconstruction G (bc-53acf74a…; level 1, `blind_statements_G.md`: R1–R6; isolated packet /tmp/n060_blindG with the audit
 record through the sixth pass, NOTE, the paper v6, ROLES; no repository access) launched (11:26 PT).
+
+## Blind reconstruction G (bc-53acf74a…, `blind_reconstruction_G.md`, md5 58076dbf8de59a52dc640a59eb4df7de), finished 2026-12-10 12:02 PT — recorded by the coordinator
+Level 1 (`blind_statements_G.md`), from the isolated packet (clean access; no seventh-pass material seen): **R1–R6 all PROVED without (H1); no extra hypothesis.**
+Replacement of the pointwise criterion (its own route): (1) a weak identity from lem:local(b) and restricted growth, with one constant c, for every Lipschitz compactly
+supported g; (2) window identities for windows whose endpoints are 'good' (ν([x−h, x+h]) ≤ Mh for small h; Lebesgue-a.e. point) or screened by a ν-null interval,
+by trapezoid approximation of v·1_I; with v ≡ 1 the self-interaction cancels pair by pair, so no Fubini on I×I. R1: windows (a, r) with good endpoints give
+Ψ(r) ≥ w r^{−β} − C for a.e. small r, and averaging gives w ≤ 0. Endpoint lemma (Theorem T(i)–(ii) without (H1)): at a non-atomic point with no mass just to its left,
+x is admissible, W(x) ≥ c and W(x−) = W(x). R2 from the endpoint lemma and lem:gap. R3: no atoms (R1); energy minimization on good windows (convexity along
+monotone maps, first variation zero by the window identity, weak continuity), a Frostman argument gives W = c a.e., then lem:weyl and the Poisson formula. R4: R3 +
+Proposition M. R5: R3 + Theorem U, and the endpoint lemma at 0 kills the singular mode. R6: four cases off A′ (atoms; outside S; interior of S; one-sided boundary
+points via the Poisson formula and the endpoint lemma, ρ(t) ≤ C(t−x)^σ — replacing the one-pass lem:dirichlet), then compactness. Paper results used (none assumes
+(H1) or carries †): lem:local(b), lem:derivative(b), lem:weyl, lem:gap, Theorem U, Proposition M (Theorem F in one side remark). Numerics (evidence): for t_+^{σ−1}dt
+the screened window identity fails by exactly Θ (Proposition G, ~1e−15); on Theorem J's measure the endpoint bookkeeping reproduces W(0). Awaiting hostile G.
