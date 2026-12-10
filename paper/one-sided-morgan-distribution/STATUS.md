@@ -113,7 +113,7 @@ Every value quoted in §8 item 7 was checked against these outputs; the r2 value
 - §1.5, the (‡) marker: it now reads "added in this write-up; neither verification pass saw them". Version 1 said "checked only by its writer", which stopped being true after the paper audits.
 - §1.5, a new sentence: "Two independent audits of the first version of this paper re-derived every proof, including those of the statements marked (†), (∗) and (‡), reran the programs, and found no error that changes a theorem; the corrections they asked for are incorporated here."
 - §1.3: a cross-reference "(Remark 5.2)" after "which is b₂(p) in our normalization".
-- §10: a note that the output of a1b calls item 7 of §8 "item 6". The r2 row of the table says "(not converged for q < 2, \|x\| ≥ 1)".
+- §10: a note that the output of a1b calls item 7 of §8 "item 6". The r2 row of the table says "(not converged for q < 2, \|x\| ≥ 1)" [corrected in Revision 2: q = 1.25, \|x\| ≥ 1 and q = 1.5, \|x\| ≥ 1.5].
 
 ### R7. Items for the confirmation round
 
@@ -123,7 +123,7 @@ Every value quoted in §8 item 7 was checked against these outputs; the r2 value
    - the last sentence. Demange writes "this example gives a solution for any ab < sin(π/p)", which the paper renders as "gives solutions for every ab < sin(π/p) by [Dem, Lemma 1.6.6]".
 2. **Attribution note (§1.3).** A2 places Demange's attribution on p. 24. In the copy read here (md5 in R1) it is on p. 25. The paper cites [Dem, §1.6] and [BD, §7] without page numbers.
 3. **Line range in §1.3.** "l. 2140–2159" merges A1 F3a (2142–2159) and A2 S3 (2140–2159).
-4. **§8 item 7.** The values are sourced as ruled. At q = 1.5, x = −1, r2 happens to agree with a1b to the printed digits (−1.1444). The statement "has not converged for q < 2 and \|x\| ≥ 1" rests on the quadrature's own error estimates (A2 §2.3: 7.2·10⁻² at q = 1.5, x = −2, and 2.8·10⁻¹ at q = 1.25, x = −1).
+4. **§8 item 7.** The values are sourced as ruled. At q = 1.5, x = −1, r2 agrees with a1b to the printed digits (−1.1444) [Revision 2: this is genuine convergence, error estimate ~4·10⁻³³, both paper audits]. The statement "has not converged for q < 2 and \|x\| ≥ 1" rests on the quadrature's own error estimates (A2 §2.3: 7.2·10⁻² at q = 1.5, x = −2, and 2.8·10⁻¹ at q = 1.25, x = −1).
 5. **§1.5.** Please confirm that the new sentence about the two paper audits describes your audits correctly.
 6. **Example 6.3.** Two additions were checked by the writer only: the parenthesis about the interval of length X + t√(B′/π) + o(1), and the normalization note (A1 S9).
 7. **Havin quotation.** The extension (A1 S3) was checked against an online copy of the survey, which is not stored.
@@ -260,7 +260,7 @@ Every computed value quoted in §8 of the paper was checked against the rerun ou
 | `lemma_r_and_spread.py` | `0035a2d13d786ab3105f13c138491288` | blind reconstruction | `bc4fc7dbd983987362d5a24a72e2034a` | < 10 s | Lemma R, Poisson–Jensen identity, spread-out bumps |
 | `r1_harmonic_measure.py` | `da633ad51b201d1f93473cbdb76136c1` | blind reconstruction | `d7c80204c54af7b84473c4ce16f98f39` | < 10 s | Lemma 2.1, log R asymptotics |
 | `r1_kernel_symbolic.py` | `0f0b5862509331e2cd6a1272dd5736e4` | blind reconstruction | `30342f0773177657352db582a3a71422` | < 10 s | Lemma 2.1 (symbolic) |
-| `r2_extremal.py` | `e192ecb16d4a75943ac7aae80abf9135` | blind reconstruction | `168fe0586409c942efcdfd4176a1792f` | < 10 s | Theorem 1.3, Lemma 5.1 [Revision 1: its quadrature has not converged for q < 2, \|x\| ≥ 1; §8 item 7 quotes a1b] |
+| `r2_extremal.py` | `e192ecb16d4a75943ac7aae80abf9135` | blind reconstruction | `168fe0586409c942efcdfd4176a1792f` | < 10 s | Theorem 1.3, Lemma 5.1 [Revision 1, corrected in Revision 2 to q = 1.25, \|x\| ≥ 1 and q = 1.5, \|x\| ≥ 1.5: its quadrature has not converged for q < 2, \|x\| ≥ 1; §8 item 7 quotes a1b] |
 | `r6_ingham.py` | `a8327722f017fddfd8f2fa2436478c10` | blind reconstruction | `42caf901a42f9831a06e259ebd23c46d` | < 10 s | Proposition 7.3, necessity of L\|J\| > 1 |
 | `a1_threshold_direct_quadrature.py` [Revision 1] | `a795313874facf5261e1af11e6ce933b` | paper audit 2 | `292dfbb34053fedfa3d2f60b24ec0a28` (stored) | ≈ 51 s | Theorem 1.3: f₁ by quadrature on the real axis, with error estimates |
 | `a1b_threshold_steepest_descent.py` [Revision 1] | `88ec43c8dbca0e91aa3676677ecf858b` | paper audit 2 | `cde6472d4597765ebefd2cf79566f691` (stored) | ≈ 7 s | Theorem 1.3: f and f₁ along the steepest-descent contour; §8 item 7 |
@@ -288,4 +288,22 @@ Output files are named `<program>_output.txt`. Comments inside the programs use 
 6. **Theorem M proof text.** The proof (§4, Steps 1–7) is the audited proof rewritten for the paper; please recheck the explicit constants in Steps 4a–4c and 6 (e.g. y_u^q ≤ u sin^qγ + q2^{q−1}u^{1−1/q}, the bound ∫ sin τ log(π/(π−τ)) dτ ≤ π, r^{q−1}/(1+r^{2q}) ≤ 1, the Bernoulli step and the constant q/2 + 1 + 1/(2q) in Step 6). [Rechecked by both paper audits: correct. Step 7 now reads "U ≥ r₂^q" (A1 S1).]
 7. **Heuristic text.** Remark 7.4 (F4) and the last paragraph of Example 6.3 (F7) are labelled [heuristic]; the paragraph on gaps g < L after Proposition 7.3 and (O2) as well. [Unchanged.]
 8. **Quotations.** The Russian passage of P004 p. 121 was checked against the page image; apart from macro names it differs from the catalog transcription only by the comma between the two O-conditions, which the original does not have. The English quotations of P005 (l. 1689–1693, 2100–2111, 2142–2158, 2339–2344, 2374–2378) were checked against `data/pdf/arch_paper.tex`. The Havin quotation (§1.3) was taken from the online survey and is not stored. [Rechecked by both paper audits. Revision 1 makes four changes: the translation of «не удается» (A1 F4 = A2 F1); "The emphasis is ours" (A2 S2); the range cited as l. 2140–2159 (A1 F3, A2 S3); and the Havin quotation extended (A1 S3).]
-9. **Bibliography data.** No DOI is given for [BD], [BDJ], [In], [LL], [Ru] (none confirmed by the writer) or for [N93] (Zbl number instead). The arXiv items are cited with the titles given in `problem.tex`. Dzhrbashyan's Russian title is from the first page of the scan, and the page range 7–24 is inferred from the scan's 18 pages. [Settled. DOIs were added for [BDJ], [In] (with "no. 1") and [LL] (A1 F12 = A2 F11), and the volume of [BD] was corrected to 57 (A2 F10). According to A2, [BD], [Ru], [N93] and [Dz] have no DOI.]
+9. **Bibliography data.** No DOI is given for [BD], [BDJ], [In], [LL], [Ru] (none confirmed by the writer) or for [N93] (Zbl number instead). The arXiv items are cited with the titles given in `problem.tex`. Dzhrbashyan's Russian title is from the first page of the scan, and the page range 7–24 is inferred from the scan's 18 pages. [Settled. DOIs were added for [BDJ], [In] (with "no. 1") and [LL] (A1 F12 = A2 F11), and the volume of [BD] was corrected to 57 (A2 F10). According to A2, [BD], [Ru], [N93] and [Dz] have no DOI.]Status: **REVISION 2 (2026-12-09 22:28 PT; coordinator, three replacements), awaiting confirmation by both paper auditors.** `main.tex` md5
+`bfd7969f88fe8d3f71aaca20f9e0b388`, `main.pdf` md5 `0fc7e21a81e114004f6b5b6580180c04`, **20 pp.** In the confirmation round of revision 1 both auditors failed it on the
+same statement (the range in which `r2_extremal.py` has not converged); audit 2 also required the Demange page-range fix.
+
+## Revision 2 (2026-12-09 22:28 PT, coordinator)
+
+Made in place from revision 1 (`main.tex` md5 `e9de86bb97d9b56cd4400b5bc819318c`, commit `e46ef551`). Exactly three changes:
+
+| source | place | change |
+|---|---|---|
+| audit 1 F13 = audit 2 confirmation (required) | §8 item 7, l. 654 | "For q < 2 and \|x\| ≥ 1 … has not converged:" → "For q = 1.25, \|x\| ≥ 1 and for q = 1.5, \|x\| ≥ 1.5 … has not converged (at q = 1.5, x = −1 it has converged and agrees with a1b):" (audit 1's text) |
+| audit 1 F13 = audit 2 confirmation (required) | §10 table, l. 689 | "(not converged for q < 2, \|x\| ≥ 1)" → "(not converged for q = 1.25, \|x\| ≥ 1 and for q = 1.5, \|x\| ≥ 1.5)" |
+| audit 2 confirmation (required) = audit 1 S15 (optional) | §1.5, l. 171 | "§1.6 of Demange's memoir [Dem] (pp. 24–27)," → "pp. 24–27 of §1.6 of Demange's memoir [Dem]," (audit 2's text) |
+
+The STATUS statements of revision 1 about the r2 range and "happens to agree" are annotated in place. Build: four passes in `/tmp/osm-r2`, clean, 20 pages.
+
+## Earlier status
+
+

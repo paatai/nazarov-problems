@@ -580,6 +580,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
     into code/. Source + STATUS + code committed (PDF held back). Confirmation requests sent to both auditors.
     Audit 2 confirmation of revision 1 (22:26 PT): FAIL on three text replacements only (r2 non-convergence range: q = 1.25, |x| ≥ 1 and q = 1.5, |x| ≥ 1.5,
     at lines 654 and 689; Demange page range line 171). Revision 2 after audit 1's confirmation.
+    Audit 1 confirmation of revision 1 (22:28 PT): FAIL on the same r2 range (F13). Revision 2 (22:28 PT, coordinator, three replacements); 20 pp. clean;
+    main.tex bfd7969f…, main.pdf 0fc7e21a…. Confirmation requests sent to both.
 
 ## Twenty-second wave: second passes (launched 2026-12-08 11:58 PT; ~3 h; ranked list `targets/SECOND_PASS_CANDIDATES.md`, all STILL OPEN)
 - mini-observations / N146: the |E|^{c+ε} sublevel bound of Borichev–Nazarov–Sodin via equal-mass atomisation + BNS comparison lemma;

@@ -553,3 +553,206 @@ No e-mail address occurs anywhere.
 | `example_6_3_independent.py` | `example_6_3_independent_output.txt` | < 1 s |
 
 Each script is run from inside `code_audit1/`, with standard output redirected to the listed file.
+
+## Confirmation round (revision 1)
+
+**Status: FAIL.** Revision 1 introduces one new error. §8 item 7 and the §10 table say that the quadrature of
+`r2_extremal` has not converged for q < 2 and |x| ≥ 1, but at q = 1.5, x = −1 it has converged. The fix is two string
+replacements (F13 below). Everything else passes: all twelve of my required fixes are applied correctly or superseded as
+ruled, the other audit's fixes are correct, and no other change in the revision is wrong. No theorem, proof or quoted
+value is affected.
+
+Audited files (md5 checked at the start of this round and again at the end; all three match the brief):
+
+- `main.tex`, md5 e9de86bb97d9b56cd4400b5bc819318c (commit e46ef551), compared word by word with version 1
+  (`git show a6fac085:paper/one-sided-morgan-distribution/main.tex`);
+- `main.pdf` (working tree), md5 c8cdcbd87fcabbae3d2e3f26f8f48030, 20 pages;
+- `STATUS.md`, md5 f8cbd8257727ccbbc9b6bb150d6785ea.
+
+For this round I read `AUDIT_paper_2.md`; I did not open `code_audit2/`. No git command that writes was run, and
+`main.tex`, `main.pdf`, `STATUS.md`, `code/` and `targets/` were not modified. One script was added to `code_audit1/`
+(C3). Date: 2026-12-10 (UTC).
+
+### Required change
+
+**F13 — §8 item 7 (l. 654) and the §10 table (l. 689): r2's quadrature has converged at q = 1.5, x = −1.**
+
+The new sentence in item 7 says that "for $q<2$ and $|x|\ge1$" the quadrature of `r2_extremal` has not converged, and the
+table entry for `r2_extremal.py` says "(not converged for $q<2$, $|x|\ge1$)". At q = 1.5, x = −1 this is false. I called
+r2's own functions `f_negative_x` and `f1_negative_x` unchanged, integrating each of its subintervals separately with an
+error estimate:
+
+- At q = 1.5, x = −1 the largest subinterval error estimate is 3.8·10⁻³³ of |f| and 2.1·10⁻³³ of |f₁|. log|f| agrees with
+  a1b to 1.5·10⁻²⁹, and log|f₁| to 1.2·10⁻¹⁵, which is the precision of the floating-point number that r2 returns.
+- At the other eleven evaluations with q < 2 and |x| ≥ 1, the estimate is between 4.7·10⁻² and 4.5·10⁻¹ of the value,
+  and log|·| differs from a1b by between 3.0·10⁻⁴ and 0.22.
+
+So the agreement at (1.5, −1), which `STATUS.md` (section R7, item 4) treats as a coincidence of printed digits, is
+convergence. The basis given there, the error estimates quoted in §2.3 of the other audit at (q = 1.5, x = −2) and
+(q = 1.25, x = −1), does not cover this point, and r2 itself prints no error estimate.
+
+Old (l. 654; occurs once):
+```
+For $q<2$ and $|x|\ge1$ the quadrature of \texttt{r2\_extremal} along the horizontal line through the saddle point has not converged:
+```
+New:
+```
+For $q=1.25$, $|x|\ge1$ and for $q=1.5$, $|x|\ge1.5$ the quadrature of \texttt{r2\_extremal} along the horizontal line through the saddle point has not converged (at $q=1.5$, $x=-1$ it has converged and agrees with \texttt{a1b}):
+```
+
+Old (l. 689; occurs once):
+```
+Theorem~\ref{thm:sharp} (not converged for $q<2$, $|x|\ge1$);
+```
+New:
+```
+Theorem~\ref{thm:sharp} (not converged for $q=1.25$, $|x|\ge1$ and for $q=1.5$, $|x|\ge1.5$);
+```
+
+The rest of the sentence in item 7 is correct as it stands (C3). With both replacements applied to a copy, four passes in
+a fresh directory are clean, the table entry wraps without a bad box, and the PDF stays at 20 pages. `STATUS.md` repeats
+the old range (the R3 row for F9/F8, the line on §10, R7 item 4, and the `r2_extremal.py` row of the R5 table). Updating
+it is for the writer and is not part of the paper fix.
+
+### Optional
+
+**S15 — §1.5, "What we could access" (l. 171).** §1.6 of the memoir runs from p. 24 to p. 32 (Chapter 2 starts on
+p. 33), so "§1.6 of Demange's memoir (pp. 24–27)" gives a wrong range for §1.6. Depending on what was read:
+
+Old:
+```
+\S1.6 of Demange's memoir \cite{Dem} (pp.~24--27),
+```
+New, if only pp. 24–27 were read:
+```
+pp.~24--27 of \S1.6 of Demange's memoir \cite{Dem},
+```
+or New, if the whole section was read: `\S1.6 of Demange's memoir \cite{Dem} (pp.~24--32),`. The first variant was
+test-compiled together with F13 (clean, 20 pages).
+
+### C1. My required fixes F1–F12
+
+Every Old string of F1–F12 is absent from revision 1, and every New string that was taken verbatim occurs exactly once
+(script check).
+
+| fix | revision 1 | status |
+|---|---|---|
+| F1: Proposition 7.2 cites Theorem 4.3 | l. 605 | verbatim |
+| F2: Example 6.3, "consistent with" | l. 561 | merged with the other audit's fix; correct (C2) |
+| F3a: N93 line numbers | l. 116 | "l. 2140--2159"; correct (C2) |
+| F3b, F3c | l. 116 | verbatim |
+| F4: translation of [N92] | l. 73 | verbatim |
+| F5: nature of [N92] | l. 67 | verbatim |
+| F6: Dzhrbashyan's half-line | l. 118 | verbatim |
+| F7a: Remark 5.2 | l. 495 | neutral wording, as ruled; correct (C2) |
+| F7b: §9 item 6 | — | deleted, as ruled |
+| F8: ratios for p = 3, 5, 10 | l. 655 | the other audit's wording; all six ratios correct |
+| F9: threshold-example values | l. 654 | superseded by the ruling; values correct (C3), but see F13 |
+| F10: "the factor 0.9753" | l. 656 | verbatim |
+| F11: r6 ratios | l. 657 | verbatim |
+| F12: DOIs | l. 712, 736, 745 | verbatim; [In] also gains "no.~1", which matches the DOI record (Math. Z. 41, issue 1, 367–379, 1936) |
+
+### C2. Merged edits, the other audit's fixes, and the writer's flagged points
+
+I went through the whole word diff between version 1 and revision 1. Apart from F13 and S15, every change is correct. In
+detail:
+
+- **Remark 5.2 (‡, l. 495).** It matches Theorem 1.6.5 of the memoir (p. 25): 1 < p < 2, f ∈ S′(ℝ^d), both conditions
+  of (1.32) on the positive half-line through χ₊ (smooth, zero on ]−∞,1], one near +∞; §1.4), and f = 0 if
+  ab > sin(π/p). The writer's misprint note is right: on the rendered page the second condition of (1.32) carries |x₁|^q
+  where |ξ₁|^q is meant. The quoted sentence ("we do not know examples of solutions for ab = sin(π/p)") is on p. 26, and
+  Lemma 1.6.6, cited at the end, is on p. 27. The reflection argument is correct.
+- **Attribution (l. 116 and the note).** Demange's sentence "Nazarov gave in [23] an interesting analogue of Theorem
+  1.1.6, which can be called a one-sided uncertainty principle" is on p. 25, as the writer says, not on p. 24; [23] is the
+  1993 paper. §7 of the survey says "Previous one-sided versions of Morgan's Theorem are due to Nazarov [33]", where [33]
+  is the same paper, and N93 l. 2140 credits Morgan. The neutral wording in the abstract, §1.4, §5, Remark 4.7, §8 item 6,
+  §9 and §10 agrees with these three sources.
+- **[N93] range 2140–2159.** Line 2140 is "The following theorem was proved by Morgan \cite{9} in 1934.", the theorem
+  (p ∈ [2,∞), f in the Schwartz class) is l. 2142–2156, and the sentence on the best constants ends at l. 2159. Correct.
+- **§8 item 7.** Every number is correct (C3); only the convergence range is wrong (F13).
+- **New sentence in §1.5 on the two audits (l. 167).** Correct for this audit. It checked every proof, including all
+  statements marked †, ∗ and ‡ (‡ is used only for Remark 5.2), reran all programs, and found no error that changes a
+  theorem. "The corrections they asked for are incorporated here" becomes true once F13 is applied.
+- **Example 6.3, exceptional-set length (l. 561).** f̂_X = φ + δφ(· + X), with both terms positive. For large t the set
+  {ξ < 0 : |f̂_X(ξ)| > C_X e^{−B′t²}} is the union of (−t√(B′/π) + O(1/t), 0) and an interval of half-length
+  t√(B′/π) + O(1/t) around −X, and the two overlap. So it is an interval of length X + t√(B′/π) + o(1), and (ii) holds
+  exactly when B′ < π. Correct.
+- **Example 6.3, normalization note (l. 547).** σ and κ = σ/(1 − σ) are defined from Σ, L and λ only (l. 502, 509).
+  Under f_X ↦ f_X/‖f_X‖₂, α_E and β_Σ change by the factor ‖f_X‖₂⁻², which lies between (4/9)‖φ‖₂⁻² and 4‖φ‖₂⁻². So
+  the conclusions of (iii) are unchanged. Correct.
+- **The other audit's distinct fixes.**
+  - † on Corollaries 4.8 and 4.9, which are dropped from the list of doubly verified results (l. 167, 440, 448): correct,
+    since the blind reconstruction's statements R1–R6 (`AUDIT.md`) contain neither.
+  - Jensen-gap base points (l. 659): the values 1.53–1.99, 6.08–7.92 and 26.6–35.8 for R from 50 to 3200 are those of
+    `lemma_r_and_spread_output.txt`, lines 10–18.
+  - [BD] volume 57: correct.
+- **Other edits.**
+  - Step 7 now says U ≥ r₂^q. This is correct, since r₂ = max{2, 1 + t₀} ≥ 2 and (eq:upper) holds for every U ≥ 2.
+  - The qualification of Lemma 2.1 matches the blind reconstruction, whose arc bound (32y₀/(πR)) sin ψ has a weaker
+    constant than 8 sin τ/(3πU).
+  - The following are correct: the extended Havin quotation, the "[i.e. Corollary 2.3]" insertion, "Since Ψ(t) < 2 …",
+    the closed form of J_s, the sentence that Havin–Jöricke pp. 128–137 and Levin's Lectures 24–25 could not be consulted
+    (l. 169, consistent with l. 171 and §9), and the bibliography order.
+
+### C3. Numerics
+
+**Reruns** (from copies in /tmp; stderr empty):
+
+- `a1b_threshold_steepest_descent.py` (7 s) and `r2_extremal.py` (3 s) reproduce their stored outputs byte for byte;
+- `a1_threshold_direct_quadrature.py` (50 s) differs from its stored output only in one printed running time (2.1 s
+  against 2.2 s).
+
+The md5 values of these six files match the R5 table of `STATUS.md`. §10's statements about reruns, running times and
+a1b's "item 6" label are accurate.
+
+**Values in §8 item 7.**
+
+- For f, at x = −3: 471.506, 31.739, 9.806 (a1b: 471.50560, 31.73862, 9.80601), against B_* = 471.529, 31.825, π².
+- For f₁: the twelve values of log|f₁(x)| + B_*|x|^p lie between −5.2829 (q = 1.25, x = −3) and −0.2856 (q = 1.5,
+  x = −0.5), hence "between −5.29 and −0.28".
+- The values quoted from r2: 471.505, 31.738 and −5.064 (with −5.283 as the correct value), and the ratios 0.846 and
+  1.244 from its saddle-point column.
+
+All are correct.
+
+**Convergence of r2** (`code_audit1/r2_convergence_check.py`; output in `r2_convergence_check_output.txt`). In the table,
+"error / value" is the largest subinterval error estimate divided by the absolute value of the integral.
+
+| q | x | function | r2 − a1b in log\|·\| | error / value |
+|---|---|---|---|---|
+| 1.25 | −1 | f, f₁ | −9.7·10⁻², −9.7·10⁻² | 2.7·10⁻¹, 2.8·10⁻¹ |
+| 1.25 | −1.5 | f | −2.3·10⁻² | 3.3·10⁻¹ |
+| 1.25 | −2 | f, f₁ | −1.7·10⁻¹, −1.7·10⁻¹ | 4.5·10⁻¹, 4.5·10⁻¹ |
+| 1.25 | −3 | f, f₁ | +2.2·10⁻¹, +2.2·10⁻¹ | 3.0·10⁻¹, 3.0·10⁻¹ |
+| 1.5 | −1 | f, f₁ | −1.5·10⁻²⁹, +1.2·10⁻¹⁵ | 3.8·10⁻³³, 2.1·10⁻³³ |
+| 1.5 | −1.5 | f | −3.0·10⁻⁴ | 4.7·10⁻² |
+| 1.5 | −2 | f, f₁ | +5.8·10⁻³, +5.8·10⁻³ | 6.9·10⁻², 7.2·10⁻² |
+| 1.5 | −3 | f, f₁ | +1.2·10⁻², +1.2·10⁻² | 1.1·10⁻¹, 1.1·10⁻¹ |
+
+r2 computes f₁ only at x = −0.5, −1, −2, −3, hence there is no f₁ entry at x = −1.5. The script calls r2's functions
+unchanged, from temporary copies. During each call the quadrature routine is wrapped to integrate the subintervals of r2's
+break-point list one at a time with an error estimate. This is what the routine does internally, so the values are those
+that r2 prints (for example −30.0452 at q = 1.5, x = −1).
+
+### C4. Build and formalities
+
+- **Build.** I copied only `main.tex` to a fresh directory under /tmp and ran four passes of
+  `pdflatex -interaction=nonstopmode -halt-on-error main.tex`; all four exit with code 0. The final log has no warnings,
+  no undefined references or citations, and no overfull or underfull boxes.
+- **PDF.** It has 20 pages, its text contains no "??", and its extracted text is identical to that of the working-tree
+  `main.pdf`.
+- **Metadata.** pdfinfo gives the Title "A sharp one-sided Morgan theorem with one condition in distribution" and the
+  Author "Curated by Paata Ivanisvili"; Creator and Producer are empty.
+- **Author line and acknowledgment.** The author line (l. 49) is unchanged, and the acknowledgment paragraph is identical
+  to version 1 and is still the prescribed sentence.
+- **Names and e-mail addresses.** There is no e-mail address anywhere. The only name hits are the prescribed
+  acknowledgment and the software names in §10, which were kept as ruled. The two programs added to `code/` and their
+  outputs contain no names and no e-mail addresses.
+
+At the end of this round the md5 values of `main.tex`, `main.pdf` and `STATUS.md` are unchanged.
+
+New script in `code_audit1/`:
+
+| script | output | runtime |
+|---|---|---|
+| `r2_convergence_check.py` | `r2_convergence_check_output.txt` | 6 s |
