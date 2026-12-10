@@ -28,7 +28,8 @@
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial result: for radial data
 $\tau_C>L^2/(100\gamma)$ in an explicit regime, so $\tau_C\asymp L^2/\gamma$ on a nonempty part of the regime of Theorem~1.1; second pass:
 the $\gamma$-uniform rim bound for the radial transition density asked for in the paper, hence the plateau supremum of the flow for radial data is
-of exact order $\gamma^{1/4}$; paper final, version~2 with the second pass (passed two independent paper audits). See the section \emph{Our progress} below.
+of exact order $\gamma^{1/4}$; later passes: the radial order $\gamma^{1/4}$ at every radius (third), the non-radial order $\gamma^{1/2}\log\gamma$ (fourth to sixth; the
+logarithm is needed); paper final (two independent paper audits for each version). See the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -84,7 +85,9 @@ $\theta=\chi=\gamma^{1/2}$, $\epsilon=1$, $M_0=B\gamma$ and $\max\{303,\gamma\lo
 
 \textbf{Fifth pass: the exponent is $\frac12$.} For $\gamma\ge100$ and $t\ge2$, $\|P_t\|_{L^1\to L^\infty}\le C\gamma^{1/2}\log\gamma$ for all data. The path is cut at its first hit of a circle just outside the target: before the hit the angle has spread by at least a fixed multiple of $|x|^{-2}$, the kernel from the circle weighted by that angular spread has a logarithmic time integral, and the hitting time has density $O(\gamma^{1/2})$. With the lower bound of the first pass, $\log\sup_{t\ge2}\|P_t\|_{L^1\to L^\infty}/\log\gamma\to\frac12$.
 
-\textbf{Open:} whether the factor $\log\gamma$ is needed; the two-sided form $\tau_C\approx L^2/\max\{\gamma,\log(\epsilon M_0)\}$ outside the regime
+\textbf{Sixth pass: the logarithm is needed.} There are absolute constants $c>0$ and $\gamma_0$ such that for all $\gamma\ge\gamma_0$ and $1\le T\le\gamma^{1/2}$ some bounded, compactly supported probability density $\rho_0$ gives $\|P_T\rho_0\|_\infty\ge c\,\gamma^{1/2}T^{-1}\log\gamma$. Mass started at radius about $(\gamma T/2)^{1/2}$ reaches the circle $|x|=1$ with arrival density of order $\gamma^{1/2}/T$ in time and with angular spread only of order $\gamma^{-1}\log\gamma$; a time $u$ after its arrival it is concentrated at scale $u^{1/2}$ both radially (the kernel at the rim of the plateau) and in angle, and integrating $u^{-1}$ over $\gamma^{-1}\log\gamma\lesssim u\lesssim\gamma^{-1/2}$ produces the logarithm. Moreover $\|P_t\|_{L^1\to L^\infty}\le C\gamma^{1/2}\log\gamma$ for all $\gamma\ge100$ and $t\ge1$. Hence $\|P_t\|_{L^1\to L^\infty}\asymp\gamma^{1/2}\log\gamma$ for every $t\in[1,2]$ and $\gamma\ge\gamma_0$: the factor $\log\gamma$ of the fifth pass cannot be removed.
+
+\textbf{Open:} the dependence on $T$ for $T>2$ (between $c\gamma^{1/2}T^{-1}\log\gamma$, for $T\le\gamma^{1/2}$, and $C\gamma^{1/2}\log\gamma$); the two-sided form $\tau_C\approx L^2/\max\{\gamma,\log(\epsilon M_0)\}$ outside the regime
 above; and whether the additive term $\log\gamma$ in the upper bound of Theorem~1.1 is ever needed.
 \end{quote}
 Mechanism: since $\rho_2$ only decreases, the attracting drift felt by $\rho_1$ is at most that of the potential
@@ -93,8 +96,8 @@ comparison of radial diffusions) $\rho_1$ is dominated by the flow with this fix
 radius of the associated diffusion is a squared Bessel process of negative dimension, and its hitting-time tail bounds the mass
 that can reach the support of $\rho_2$, and hence react, before time $L^2/(100\gamma)$.
 
-\noindent Audit record: \texttt{targets/chemotaxis-bound/AUDIT.md} (first to fifth passes).\\
-Paper: Curated by Paata Ivanisvili, \emph{On $\gamma$-uniform $L^\infty$ bounds for a Fokker--Planck flow arising in chemotaxis-enhanced reactions} (\texttt{paper/chemotaxis-bound/main.pdf}, version~5, 43~pp.; paper final, passed two independent paper audits for each of versions~1--5; version~2 contains the second pass, version~3 the third pass, version~4 the fourth pass and version~5 the fifth pass).
+\noindent Audit record: \texttt{targets/chemotaxis-bound/AUDIT.md} (first to sixth passes).\\
+Paper: Curated by Paata Ivanisvili, \emph{On $\gamma$-uniform $L^\infty$ bounds for a Fokker--Planck flow arising in chemotaxis-enhanced reactions} (\texttt{paper/chemotaxis-bound/main.pdf}, version~5, 43~pp.; paper final, passed two independent paper audits for each of versions~1--5; version~2 contains the second pass, version~3 the third pass, version~4 the fourth pass and version~5 the fifth pass; version~6, with the sixth pass, in preparation).
 
 \small
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}

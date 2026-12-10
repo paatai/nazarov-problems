@@ -193,3 +193,27 @@ digits up to γ = 10⁸; F4 floors with margin ≥ 5.8; F2's window arrival dens
 hitting-density bound — three audits have re-derived it (same argument), no blind reconstruction. Novelty: NEW AS FAR AS WE CAN TELL (the only new work citing KNRY,
 flux-limited chemotaxis 2026, treats a bounded-drift model). Most dangerous steps: in F1 the arrival mass per dyadic block (F2's deconvolution error 1/Γ(μ+1) beaten
 through (G3), where T ≤ γ^{1/2} is essential); in F8 the a < 1 < r₀ hitting density.
+
+## Blind reconstruction F (bc-dbb011d4…, `blind_reconstruction_F.md`, md5 823e155fd6e4707266290d1eab9bdd4a), finished 2026-12-10 09:36 PT — recorded by the coordinator
+Level 1 (`blind_statements_F.md`): **R1–R6 all PROVED; none false; no extra hypothesis.** **R1 (log γ needed) for γ ≥ γ₀ (~10^11 with its constants), every 1 ≤ T ≤ γ^{1/2},
+c ≈ 10⁻⁶** (ρ₀ the normalized indicator of a small polar rectangle at radius ≈ (γT/2)^{1/2}; its own arrival-window lower bound, Lemma 4.2, by deconvolution of the
+Gamma law of the hitting time of 0; a Chebyshev bound on the angular clock before arrival; R5, R6). **R2 (upper bound from t ≥ 1) for every γ ≥ 100**: the fifth-pass
+two-clock proof at final time 1, split at ¼, with R4 and **Lemma 5.3: the density of τ_a on [1/8, ∞) is ≤ 16C_Fγ^{1/2} + C₁₆ for every a ≥ a₁ and r₀ > a, including the
+case a < 1 < r₀** (from (AD), the Girsanov and lag bounds (C3.2)–(C3.3), and a re-proof of C Lemma 3.4; C₁₆ < ∞ proved, ≈ 982 numerically). R3 from R1 + R2. R4: radial
+D_t ≤ Kγ^{1/4} for t ≥ ¼ (K ≤ 745). R5: rim kernel, γ ≥ 10⁴, c₁ = 1/100, c₂ = 0.036, c₃ = 0.075. R6: E₁τ_{r₁} ≤ 1.25γ⁻¹log γ for γ ≥ 100. Numerics (evidence only): R6
+ratio 0.45–0.47 of log γ; √v·D_v ≈ 0.73–0.89 against c₃ = 0.075; window constant ≥ 0.0627 against the proved 0.0195. Disclosure: one early workspace-wide search
+returned a single line of AUDIT.md past the fifth-pass verdict (sixth-pass claim names only, no proof text); afterwards only named allowed files were searched.
+
+## Coordinator's verdict, sixth pass (2026-12-10 09:40 PT)
+**VERIFIED (hostile audit F: Theorems F1, F8 and Corollary F9 VALID; blind reconstruction F, level 1: R1–R6 proved).** The line seen by the blind contained only claim
+names, all of which are stated in `blind_statements_F.md` anyway, and no proof text; the blind's proofs differ in form from the constructor's (its own Lemma 4.2, a
+Chebyshev clock bound, Lemma 5.3). Judged immaterial: the blind stands as independent. Verified by two passes: **Theorem F1 (the factor log γ is needed: for γ ≥ γ₀ and
+every 1 ≤ T ≤ γ^{1/2} some bounded compactly supported probability density gives ‖P_Tρ₀‖_∞ ≥ cγ^{1/2}T⁻¹log γ)**; **Theorem F8 (‖P_t‖_{1→∞} ≤ Cγ^{1/2}log γ for all γ ≥ 100
+and t ≥ 1)**; **Corollary F9 (‖P_t‖_{1→∞} ≍ γ^{1/2}log γ for every t ∈ [1,2]; N(γ,1) ≍ N(γ,2) ≍ γ^{1/2}log γ)**; Proposition F7 (radial Kγ^{1/4} from t ≥ ¼; answers
+rem:Ltimes); Lemma F3 (capture time); Lemma F4 (rim kernel); Lemmas F5/F6 (hitting densities on [1/16, ∞) and [1/8, ∞)). **The dependence recorded in the fifth-pass
+verdict is closed:** the weak form of C's Lemma 4.5 (paper Lemma 8.16) at levels a ∈ [a₁, 1), including a < 1 < r₀, now has hostile checks (third-pass audit, hostile E
+(F4), hostile F) and an independent level-1 blind reconstruction (blind F, Lemma 5.3), so Theorem E and Theorem L no longer carry that caveat. Single-pass (hostile
+only): Lemmas F-A and F2 as stated (the blind proved R1 through its own analogues); the delay remark on the route of rem:route (tag '[proved, granting rem:route]').
+Required fixes: hostile (1)–(4). Novelty: NEW AS FAR AS WE CAN TELL. **N178 stays PARTIAL (substantially stronger).** Open: the dependence on T for T > 2 (between
+cγ^{1/2}T⁻¹log γ, for T ≤ γ^{1/2}, and Cγ^{1/2}log γ); the two-sided form of τ_C outside the regime; whether the additive log γ of Theorem 1.1 is ever needed; Q2(b) (the
+delay). Paper version 6 writer launched.

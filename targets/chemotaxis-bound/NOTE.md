@@ -1,3 +1,7 @@
+STATUS (2026-12-10 09:40 PT): sixth pass VERIFIED (hostile F + blind F): the factor log γ is needed (‖P_Tρ₀‖_∞ ≥ cγ^{1/2}T⁻¹log γ for γ ≥ γ₀, 1 ≤ T ≤ γ^{1/2})
+and ‖P_t‖_{1→∞} ≤ Cγ^{1/2}log γ from t ≥ 1, so the exact order is γ^{1/2}log γ for t ∈ [1,2]; the a < 1 < r₀ hitting-density dependence is closed (blind F, Lemma 5.3).
+Open: the T-dependence for T > 2; the delay. N178 PARTIAL (substantially stronger). See AUDIT.md.
+
 STATUS (2026-12-10 07:40 PT): fifth pass VERIFIED (hostile E + blind E): ‖P_t‖_{1→∞} ≤ Cγ^{1/2}log γ for all data, t ≥ 2; with the first-pass lower bound the
 non-radial exponent is exactly ½. Open: whether log γ is needed; T ∈ (1,2); the delay. N178 PARTIAL (substantially stronger). See AUDIT.md.
 

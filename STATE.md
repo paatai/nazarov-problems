@@ -1918,7 +1918,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Hostile F (09:30 PT): VALID WITH FIXES (wording F1–F4); Theorem I and I.1–I.3, I.7 VALID; NEW AFAWCT. Awaiting blind F.
 - N178 constructor F done (09:07 PT): claims **log γ is needed** (‖P_Tρ₀‖_∞ ≥ cγ^{1/2}T⁻¹log γ for γ ≥ γ₀, 1 ≤ T ≤ γ^{1/2}) and the upper bound for all t ≥ 1 ⟹
   **exact order γ^{1/2}log γ on t ∈ [1,2]**. Hostile F (bc-bebcb1f2…) and blind F (bc-dbb011d4…; R1–R6) launched (09:10 PT).
-  Hostile F (09:32 PT): F1, F8, F9 VALID (minor fixes 1–4; F8's a < 1 < r₀ hitting-density dependency to disclose); NEW AFAWCT. Awaiting blind F.
+  Hostile F (09:32 PT): F1, F8, F9 VALID (minor fixes 1–4; F8's a < 1 < r₀ hitting-density dependency to disclose); NEW AFAWCT. Blind F (09:36 PT):
+  R1–R6 proved (its Lemma 5.3 closes the a < 1 < r₀ dependency). **VERIFIED → N178 sixth pass** (09:40 PT): log γ needed; exact order γ^{1/2}log γ on [1,2];
+  N178 PARTIAL (substantially stronger); AUDIT, NOTE, YAML (N178, N179), sheets (N178, N179), README updated; paper v6 writer launched.
 - Sixth wave (launched 08:36 PT; STILL OPEN problems; gaps named by the latest verified passes): uncentered-maximal-dimension (N029) constructor E (bc-56cce811…;
   fixed λ ∈ (0,1), every p: repair the centred transport or a decaying family); chemotaxis-bound (N178) constructor F (bc-1decfdcd…; is log γ needed; T ∈ (1,2),
   N(γ,1)); busemann-petty-5-8 (N112) constructor F (bc-a796ed77…; odd n ≥ 5 bodies of revolution: variation diminishing for the half-order operator, slicing);
