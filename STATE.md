@@ -49,7 +49,7 @@ mini-observations (9, version 2), mps-inequality (25, version 3), nazarov-q11 (1
 nodal-concentration-bf (15), nodal-variance (12), nonsmooth-decay (19), nry-constant (14), one-sided-morgan-distribution (20),
 packing-cantor-sums (15), phi-symmetric-measures (19), poincare-cube-lp (14), polygon-lebesgue (20), polymer-tails (16),
 projection-body-fixed-points (41, version 4), quasisymmetry-scale (28, version 2), rademacher-exponent (48, version 4),
-random-sparse-zygmund (26, version 2), reflectionless-growth (25, version 2), reflectionless-products (42, version 3), respectable-interior (16),
+random-sparse-zygmund (26, version 2), reflectionless-growth (25, version 2), reflectionless-products (72, version 6), respectable-interior (16),
 riesz-max-principle (16), rough-burgers (18), sat-composition (13), saw-maximal-paths (19), schwartz-interpolation (20),
 semi-one-sided (21, version 2), skeleton-topology (33, version 2), small-order-argument (13), smooth-backward-uniqueness (26, version 2),
 sparse-matrix-weights (23), sphere-skeletons (34, version 2), spherical-harmonic-components (22), sqg-gradient-growth (15),
@@ -1931,7 +1931,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Paper v6 written (10:40 PT; 72 pp.; main.tex 75687543…, main.pdf a8ac3107…; the writer already filled the F2 sentence from the AUDIT addendum,
   §1.11 line 507). Paper v6 audits 1 (bc-d7f24df7…) and 2 (bc-b0b45f5a…) launched. Audit 1 (11:07 PT): PASS WITH FIXES (RF1 C₁ wording for |p| > ½;
   RF2 item (q) margins vs signed c; RF3 disclosure wording; optional: two one-sided roundings 34.0 → 33.99, 7.1e−15 → 7.2e−15). Audit 2 (11:10 PT): PASS WITH FIXES (R1 = RF1,
-  R2 = RF2; optional O1–O5). Revision 1 (11:11 PT): 12 replacements; main.tex 9c8ce8e3…, main.pdf e786678a…, 72 pp.; confirmations requested from both auditors.
+  R2 = RF2; optional O1–O5). Revision 1 (11:11 PT): 12 replacements; main.tex 9c8ce8e3…, main.pdf e786678a…, 72 pp.; both confirmations PASS →
+  **paper version 6 FINAL** (11:20 PT; 72 pp.).
 - N178 constructor F done (09:07 PT): claims **log γ is needed** (‖P_Tρ₀‖_∞ ≥ cγ^{1/2}T⁻¹log γ for γ ≥ γ₀, 1 ≤ T ≤ γ^{1/2}) and the upper bound for all t ≥ 1 ⟹
   **exact order γ^{1/2}log γ on t ∈ [1,2]**. Hostile F (bc-bebcb1f2…) and blind F (bc-dbb011d4…; R1–R6) launched (09:10 PT).
   Hostile F (09:32 PT): F1, F8, F9 VALID (minor fixes 1–4; F8's a < 1 < r₀ hitting-density dependency to disclose); NEW AFAWCT. Blind F (09:36 PT):

@@ -1,0 +1,31 @@
+main.tex md5 9c8ce8e3147f69194a8a59a2bc0d4460 (expected 9c8ce8e3147f69194a8a59a2bc0d4460); main.pdf md5 e786678a5f3414a9f48ece75f9f53493 (expected e786678a5f3414a9f48ece75f9f53493); main.tex of 3579d589 md5 75687543f9021192f3158b7f7343d3bc (expected 75687543f9021192f3158b7f7343d3bc)
+the twelve replacements, applied in order to the source of 3579d589
+  (1) RF1, other wording: line 477; Old 1x, New 0x before replacement
+  (2) RF2, other wording: line 2510; Old 1x, New 0x before replacement
+  (3) RF3, verbatim: line 506; Old 1x, New 0x before replacement
+  (4) O1a, verbatim: line 2510; Old 1x, New 0x before replacement
+  (5) O1b, verbatim: line 2510; Old 1x, New 0x before replacement
+  (6) O1c, verbatim: line 2510; Old 1x, New 0x before replacement
+  (7) O2, verbatim: line 2337; Old 1x, New 0x before replacement
+  (8) O3, verbatim: line 506; Old 1x, New 0x before replacement
+  (9) O4, other wording: line 506; Old 1x, New 0x before replacement
+  (10) definition of the double dagger: line 510; Old 1x, New 0x before replacement
+  (11) radii of the windows: line 2230; Old 1x, New 0x before replacement
+  (12) dagger on Corollary X'': line 2397; Old 1x, New 0x before replacement
+  result identical to the revised main.tex: True
+builds (four pdflatex passes each):
+  build [revised] in /tmp/a1v6_rev1_revised_XXXXXXXX: errors 0, warnings 0, undefined 0, over/underfull 0, '??' 0, pages 72, author 'Curated by Paata Ivanisvili', creator (empty), producer (empty), acknowledgment 1x, (dagger) 43x, (double dagger) 7x, pdf md5 e786678a5f3414a9f48ece75f9f53493
+  build [pre_revision] in /tmp/a1v6_rev1_pre_revision_XXXXXXXX: errors 0, warnings 0, undefined 0, over/underfull 0, '??' 0, pages 72, author 'Curated by Paata Ivanisvili', creator (empty), producer (empty), acknowledgment 1x, (dagger) 42x, (double dagger) 7x, pdf md5 a8ac31079f5dcae30f5a81e14b99e198
+  revised build identical to the committed main.pdf: True
+  labels (.aux) identical in the two builds: True (206 labels)
+  (dagger) in the text: 42 -> 43; (double dagger): 7 -> 7
+  rendered text contains 'applied to this translate, whose atom is at 0': 1x
+  rendered text contains 'in this sharper form between 1.20 and 13.3': 1x
+  rendered text contains 'and of the gap bound had been derived': 1x
+  rendered text contains 'writing up a pass that neither check of that pass saw': 1x
+  rendered text contains 'up to the radii of the windows': 1x
+  rendered text contains 'or of the whole space, with continuous positive densities': 1x
+  rendered text contains 'that no atom lies in the interior of the support, together with': 2x
+  rendered text contains '33.9': 1x
+  rendered text contains '7.2 · 10−15': 2x
+revised build clean, 72 pages, author as required: True

@@ -1,4 +1,11 @@
-## Version 6, revision 1 (coordinator, 2026-12-10 19:11 UTC) — awaiting confirmation by both auditors
+## Version 6: FINAL (2026-12-10 19:20 UTC) — both v6 auditors confirmed revision 1 (PASS, PASS)
+
+Audit 1 confirmation (`AUDIT_paper_1_v6.md`): PASS — the 12 replacements applied to the audited source reproduce `main.tex` byte for byte; RF1, RF2 in the other
+auditor's equivalent wording, RF3 verbatim; the new ‡ definition is more accurate; all 206 labels unchanged. Audit 2 confirmation (`AUDIT_paper_2_v6.md`): PASS —
+R1, R2 and O1–O5 verbatim; the five changes from the other audit correct; the diff contains exactly the 12 replacements. Both rebuilt PDFs are byte-identical to
+`main.pdf`. Final files: `main.tex` md5 `9c8ce8e3147f69194a8a59a2bc0d4460`, `main.pdf` md5 `e786678a5f3414a9f48ece75f9f53493`, 72 pages. Title unchanged.
+
+## Version 6, revision 1 (coordinator, 2026-12-10 19:11 UTC) (confirmed)
 
 Both v6 paper audits: PASS WITH FIXES (audit 1 `AUDIT_paper_1_v6.md`, md5 aef2cb8ba30ea7a6a3429cdb07ab3195: RF1–RF3 and optional O1–O6; audit 2
 `AUDIT_paper_2_v6.md`, md5 3b09a06fcc3a77bf899f38fa1f5daa6e: R1–R2 and optional O1–O5); no mathematical error. Revision 1 = 12 exact replacements:

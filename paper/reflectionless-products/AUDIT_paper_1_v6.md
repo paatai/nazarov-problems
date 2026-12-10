@@ -377,3 +377,72 @@ minute in total, under 90 seconds, and about 25 seconds.
   * 30 digits for the Hurwitz values.
 * Remark 13.12's qualitative statements agree with these outputs: a gap ≤ 1/32 after dilation, β among 0.3, 0.5 and 0.8, and the
   equality case of the window inequality when the window is a single atom at its right end.
+
+## Confirmation of revision 1
+
+**PASS.** All three required fixes are applied correctly. None of the twelve replacements introduces an error or an overclaim, and
+the build is clean. No fix remains.
+
+**Files checked**
+* `main.tex`, md5 `9c8ce8e3147f69194a8a59a2bc0d4460` (commit `1593aa9d`, identical to the working tree, 2,613 lines).
+* `main.pdf`, md5 `e786678a5f3414a9f48ece75f9f53493` (72 pages).
+* `STATUS.md`, top section "Version 6, revision 1".
+* The comparison source is the audited commit `3579d589` (`main.tex` md5 `75687543…`).
+* Script: `code_audit1_v6/check_revision1.py` (md5 `87ecebabf18bc696f48a2f189c48e09a`), with output `check_revision1_output.txt`
+  (md5 `d304b34741f02689e826e39e43560e08`). All builds ran in fresh directories under `/tmp`, which the script removes afterwards.
+
+I did not open the other auditor's report or folder, and I ran no git write command.
+
+**What changed.** I applied the twelve replacements listed in STATUS, in order, to the audited source. Before each replacement, its
+Old string occurred exactly once and its New string did not occur. The result equals the revised `main.tex` byte for byte. So the
+seven changed lines of `git diff 3579d589 1593aa9d -- main.tex` (lines 477, 506, 510, 2230, 2337, 2397 and 2510) contain exactly
+these twelve replacements and nothing else.
+
+**(a) My required fixes**
+* **RF1** (line 477) is applied in the other auditor's wording, which is equivalent to mine. The text now says that C₁ "depends only
+  on β, on ν outside [p−½, p+½] and on the value of the field of the translate ν(·+p) on its support (Remark 13.10, applied to this
+  translate, whose atom is at 0)". The constant c no longer appears.
+  * "The value of the field on the support" is the paper's own definition of c (line 439), applied here to ν(·+p).
+  * For ν(·+p), the atom of weight w is at 0, and its N₀ is the N₀ of the same sentence.
+  * Its C_F depends only on β and on ν outside [p−½, p+½].
+
+  So the sentence states exactly what Remark 13.10 gives for the translate.
+* **RF2** (line 2510) is applied in the other auditor's wording, which is equivalent to mine. The text now says that Lemma 13.2(b)
+  holds on the grid "even with C₁ = |c| + C_F replaced by the smaller c + C_F (here c < 0), with minimal margins in this sharper
+  form between 1.20 and 13.3". This is the inequality that `check_window_thmJ.py` checks (its `C1 = c + CF`). "Smaller" and
+  "sharper" are right because c < 0 in all six cases, and my rerun gave margins from 1.196 to 13.31.
+* **RF3** (line 506) is applied verbatim.
+
+**(b) The twelve replacements.** I checked each one against the sources it describes.
+* Replacements 1 to 3 are RF1, RF2 and RF3, discussed above.
+* Replacements 4 to 6 are my O1a, O1b and O1c, verbatim. All three bounds are now rounded on the safe side:
+  * 33.9 is below the printed minimum margin 33.998;
+  * 7.2·10⁻¹⁵ is above the printed self-interaction values, 7.11e-15 in `check_window_output.txt` and 7.1e-15 (two digits) in
+    part A of the adversarial output.
+* Replacement 7 is my O2 and replacement 8 is my O3, both verbatim.
+* Replacement 9 makes the point of my O4 in the other auditor's wording, and it is accurate. The blind reconstruction was given
+  "the statement of Corollary AC′ that no atom lies in the interior of the support, together with the conclusions of Theorem AC
+  for every open interval contained in the support". This matches item R2(a) of `blind_statements_F.md`.
+* Replacement 10 redefines ‡ as "an addition made in writing up a pass that neither check of that pass saw". This is correct, and
+  more accurate than the old "in writing this version":
+  * four of the six ‡ markers in the body (lines 317, 1160, 1972 and 2062) were already in version 5;
+  * the two added in version 6 (lines 442 and 2286) mark the ℝ^d statement of Theorem IP, as before.
+* Replacement 11 adds "up to the radii of the windows" at line 2230. It is accurate and only narrows the claim.
+  * The write-up and the first blind reconstruction use windows (0, r] with r ≤ ¼, and the near part of the field extends to
+    distance ½.
+  * The second blind reconstruction uses blocks (p, p+r] ⊂ [p−½, p+½] inside [p−1, p+1] (`blind_reconstruction_F2.md`,
+    Step 4).
+
+  Line 506 compares the write-up with the first blind reconstruction only, so it rightly keeps "the same" without the qualifier.
+* Replacement 12 adds † before Corollary X″ in the discussion of Problem 2 (line 2397). This is correct. Corollary X″ carries † in
+  its own statement (line 472), and the markers paragraph says that statements resting on marked statements carry the same
+  qualification. In the rendered text, the number of † goes from 42 to 43, and the number of ‡ stays at 7.
+
+**(c) Build.** Four pdflatex passes in a fresh directory under `/tmp`, with SOURCE_DATE_EPOCH as in the writer's build, give:
+* 0 errors, 0 warnings, 0 undefined references, 0 overfull and 0 underfull boxes, and no `??`;
+* 72 pages, Author "Curated by Paata Ivanisvili", and empty Creator and Producer fields;
+* a PDF byte-identical to the committed `main.pdf` (md5 `e786678a…`).
+
+The audited source, built the same way, reproduces the audited `main.pdf` (md5 `a8ac3107…`). The two builds have the same 206
+labels in `main.aux`, so no numbering changed. The acknowledgment sentence occurs once in the source and once in the PDF. The only
+URLs are the 23 doi.org links, and the source contains no e-mail address.

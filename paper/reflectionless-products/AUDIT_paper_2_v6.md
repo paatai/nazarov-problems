@@ -327,3 +327,58 @@ All four are applied:
 - 0 errors, 0 LaTeX, package or pdfTeX warnings, no undefined references or citations, and 0 overfull or underfull boxes.
 - No "??" appears in the pdftotext output. The PDF has 72 pages, and `main.out` was unchanged on the last pass.
 - The rebuilt PDF has md5 `a8ac31079f5dcae30f5a81e14b99e198`, identical to the stored `main.pdf`.
+
+## Confirmation of revision 1
+
+**What was checked**
+
+- Revision 1 is commit `1593aa9d`: `main.tex` md5 `9c8ce8e3147f69194a8a59a2bc0d4460`, `main.pdf` md5
+  `e786678a5f3414a9f48ece75f9f53493` (72 pages). The working tree is identical to this commit.
+- It was checked against the pre-revision source, commit `3579d589` (`main.tex` md5 `75687543f9021192f3158b7f7343d3bc`), and
+  against the list in the top section of `STATUS.md` ("Version 6, revision 1").
+- The other auditor's report was not opened. No git write command was run. Only this section was added.
+
+**Verdict: PASS**
+
+### (a) My fixes are applied correctly
+
+- R1 (line 477) and R2 (line 2510) are applied verbatim.
+- So are the optional O1 (line 506), O2 (line 510), O3 (line 2230), O4 (line 2397) and O5 (line 2510).
+- For each of the seven pairs in `code_audit2_v6/check_fixes.py`, the Old string occurs zero times in the revised `main.tex` and
+  the New string exactly once.
+- Each sentence reads correctly in context.
+
+### (b) None of the 12 changes introduces an error or overclaim
+
+The word-level diff from `3579d589` to `1593aa9d` consists of exactly the 12 replacements listed in `STATUS.md`, in seven lines:
+477, 506, 510, 2230, 2337, 2397 and 2510. Applying my seven pairs to the pre-revision source reproduces the revision except at five
+places. These are the other auditor's changes, and each was checked:
+
+- **Line 506, scope of the disclosure.** The new wording is "after its proofs of Theorem IP and of the gap bound had been
+  derived". This matches `blind_reconstruction_F.md` §8, which says "after Lemma 1, Lemma 2 and the arguments of §3 and §5 had
+  been derived". There §3 proves R1 (Theorem IP) and §5 proves R3 (the gap bound); §4, the consequences R2, is not in the list. The
+  new wording is accurate and narrower than "after its own proofs".
+- **Line 506, "(Remark~\ref{rem:IPhyp}(a))".** Remark 13.7(a) is the paragraph on where the hypotheses enter; (b) compares with
+  Proposition TH. The sentence is now consistent with line 2230.
+- **Line 2337, "or of the whole space".**
+  - The interior of the support can be all of $\mathbb R$ (Corollary M″: $\nu=b\,m_1$).
+  - The components of $\operatorname{int}\operatorname{supp}\nu$ are bounded intervals, half-lines or $\mathbb R$, which
+    correspond to slabs, half-spaces or the whole space, as in Corollary 13.8(b).
+  - This is a completion, not an overclaim.
+- **Line 2510, $7.1\cdot10^{-15}\to7.2\cdot10^{-15}$, twice.**
+  - The first stored maximum is $|-7.11\cdot10^{-15}|$ (`check_window_output.txt`, $\beta=0.8$, $r=0.25$).
+  - The second is printed to two digits as $7.1\cdot10^{-15}$ (`check_hostile_F_output.txt`, part A, $\beta=0.8$,
+    $\delta=\frac14$, $r=0.25$).
+  - $7.2\cdot10^{-15}$ is a valid upper bound for both. The old value $7.1\cdot10^{-15}$ was not one for the first.
+
+The added text contains no company, AI or product names and no URLs.
+
+### (c) The build is clean
+
+- Four pdflatex passes were run in the fresh directory `/tmp/refl_audit2_v6_rev1_build_1796930036`, with
+  `SOURCE_DATE_EPOCH=1796791200 FORCE_SOURCE_DATE=1`.
+- 0 errors, 0 warnings, 0 undefined references and 0 overfull or underfull boxes.
+- No "??" appears in the pdftotext output. The PDF has 72 pages, and `main.out` was unchanged on the last pass.
+- The rebuilt PDF has md5 `e786678a5f3414a9f48ece75f9f53493`, identical to the committed `main.pdf`.
+- pdfinfo shows Author 'Curated by Paata Ivanisvili', with Creator and Producer empty.
+- The required acknowledgment sentence occurs once.
