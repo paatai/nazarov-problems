@@ -58,6 +58,6 @@ on (0.129, 0.793)); failed routes (analytic continuation, contraction, variation
 (reverse Jensen ∫₀¹ log ψ t^(−1/2) dt ≥ 0 for positive smooth solutions), and the exclusion of (P_n), n ≥ 3.
 
 ## Launched (17:29 PT)
-- Hostile audit B → `audit_hostile_B.md` (code in `code_hostile_B/`).
+- Hostile audit B (bc-431171d8…) → `audit_hostile_B.md` (code in `code_hostile_B/`).
 - Blind reconstruction B, level 1 (`blind_statements_B.md`: R1 scalar equation, R2 Jensen, R3 regularity, R4 near-ball, R5 monotone, R6 polynomial and jets,
-  R7 (C_n) excluded, R8 sign-changing solution) → `blind_reconstruction_B.md` (code in `code_blind_B/`).
+  R7 (C_n) excluded, R8 sign-changing solution; bc-ba140adb…) → `blind_reconstruction_B.md` (code in `code_blind_B/`).
