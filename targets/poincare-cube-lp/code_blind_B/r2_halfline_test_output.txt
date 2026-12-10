@@ -1,0 +1,8 @@
+p=1.9: h=x, worst c = -0.23, slack 1/2 - int F_c(x) phi = -0.0050694  (slack/delta = -0.0507)
+p=1.99: h=x, worst c = -0.2437, slack 1/2 - int F_c(x) phi = -0.000428222  (slack/delta = -0.0428)
+p=1.9, c=-1.0: min (energy - ent)/energy over PL h = -0.0116043
+p=1.9, c=0.0: min (energy - ent)/energy over PL h = 0.0336965
+p=1.9, c=1.0: min (energy - ent)/energy over PL h = 0.0472395
+p=1.99, c=-1.0: min (energy - ent)/energy over PL h = -0.000868615
+p=1.99, c=0.0: min (energy - ent)/energy over PL h = 0.00362145
+p=1.99, c=1.0: min (energy - ent)/energy over PL h = 0.00480302

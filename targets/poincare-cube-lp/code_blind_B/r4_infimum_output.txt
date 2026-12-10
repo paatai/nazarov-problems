@@ -1,0 +1,2 @@
+R4 p=1.769: min ratio over PL psi with E psi'=0 = 1.983452  (R4 proof gives >= 1/0.886 = 1.129 at p=1.769)
+R4 p=1.5: min ratio over PL psi with E psi'=0 = 1.864247  (R4 proof gives >= 1/0.886 = 1.129 at p=1.769)

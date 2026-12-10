@@ -49,3 +49,15 @@ proved; the '§4: δ ≈ 10⁻³–10⁻⁴' estimate is unsupported (Lemma 4.1 
 κ₀ = 0.397496, Lemma 4.1 coefficients 0.786 and 0.0801 (≤ 0.79), C₂ ≤ 127.5624, C₂²/0.84 ≤ 19383, final margin 0.0034δ; the argument works up to δ = 1.177·10⁻⁶.
 Numerics: adversarial remainder ratio 0.4999 (vs 0.79 allowed); 2D rearrangement tests strict; §5.1 counterexample reproduced. Novelty: Theorem 1 KNOWN; elementary
 lemmas standard; **Theorems 2/2E and Corollaries 3/3E NEW AS FAR AS WE CAN TELL** (checked the works citing INV17, INV18 and related literature). Awaiting blind B.
+
+## Blind reconstruction B (bc-2a077d0a…, `blind_reconstruction_B.md`), finished 2026-12-10 04:51 PT — recorded by the coordinator
+**R1, R4, R5 PROVED; R3 proved conditional on R2; R2 NOT RECONSTRUCTED; no discrepancy.** R1 (dimension reduction) for every 1 < p < ∞, signed u: Bobkov's
+functional Gaussian isoperimetric inequality and the coarea formula for C¹ functions without critical points (critical points removed by adding an independent
+Gaussian coordinate u(x) + εy). R5 with 0.205δ (δ/2 for |a| ≥ 1; claimed 0.0228δ; true minimum ≈ 0.347δ at p = 1.9, a = 0). R4 on [1.769, 2] in a stronger form,
+Ent_p ≤ 0.886 E|ψ′|^p (the threshold 1.769 looks methodological; numerical minimum ratio 1.86 at p = 1.5). R2 (the 1D inequality near p = 2) not reconstructed:
+the missing piece is a modular (Orlicz-type) Poincaré inequality with constant below 1 covering derivatives with tall narrow spikes; splitting by convexity fails
+at first order in δ. Numerics: infimum 1 + 0.349δ (p = 1.9), 1 + 0.363δ (p = 1.99), grid-stable — the claimed p₀ = 2 − 10⁻⁶ and gain 0.00285δ are plausible (far from
+sharp). → R2 needs an independent check before Corollary 3E can be verified: blind reconstruction B2 (level 2, R2 only, qualitative p₀ < 2 suffices) launched.
+
+## Launched (2026-12-10 04:55 PT)
+- Blind reconstruction B2, level 2 (R2 only; hint: the constructor's strategy, compactness route allowed; bc-ef894317…) → `blind_reconstruction_B2.md` (code in `code_blind_B2/`).

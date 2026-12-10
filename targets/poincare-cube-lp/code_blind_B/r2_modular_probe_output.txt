@@ -1,0 +1,4 @@
+delta=0.0: min Q found = 2.00674  (lemma needs >= 1/(1-eta) > 1; delta=0 value should be 2)
+delta=0.01: min Q found = 2.00263  (lemma needs >= 1/(1-eta) > 1; delta=0 value should be 2)
+delta=0.05: min Q found = 1.99683  (lemma needs >= 1/(1-eta) > 1; delta=0 value should be 2)
+delta=0.1: min Q found = 1.96842  (lemma needs >= 1/(1-eta) > 1; delta=0 value should be 2)

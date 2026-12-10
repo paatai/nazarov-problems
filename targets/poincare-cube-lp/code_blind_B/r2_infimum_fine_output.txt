@@ -1,0 +1,3 @@
+grid: [-8.0, 8.0], 128 cells
+R2 p=1.9: min ratio over nondecreasing PL psi = 1.034875; 1/E|Z|^p = 1.035926; (min-1)/delta = 0.3488
+R2 p=1.99: min ratio over nondecreasing PL psi = 1.003634; 1/E|Z|^p = 1.003643; (min-1)/delta = 0.3634
