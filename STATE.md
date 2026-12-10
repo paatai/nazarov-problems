@@ -1886,7 +1886,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   ball keep the radial order γ^{1/4} (Thm D1, Cor. D1′), and **‖P_t‖_{1→∞} ≤ Cγ^{3/4} for all data, t ≥ 2 (Thm D2)** ⟹ 1/2 ≤ β_2 ≤ 3/4 (source: ≤ Cγ); missing lemma
   (M2D) for γ^{1/2}log γ. Hostile D (bc-905b056c…) and blind D (bc-384c6422…; level 1, R1–R5) launched (06:00 PT).
   Hostile D (06:21 PT): main claims VALID / VALID WITH FIXES (F1–F6), both exponents proved; item 6 INVALID: (M2D) false as stated (short-time 1/v blow-up), D3
-  vacuous (F7 retag). Awaiting blind D.
+  vacuous (F7 retag). Blind D (06:31 PT): R1–R5 proved (C ≤ 790 for R4; far starts even O(γ^{1/4})). **VERIFIED → N178 fourth pass** (06:33 PT): exponent in
+  [½, ¾]; (M2D) failed; N178 PARTIAL (stronger); AUDIT, NOTE, YAML, sheet, README updated; paper v4 writer launched.
 - N205 paper v2 writer done (05:55 PT): 21 pp. (v1: 14); title 'On the sharp constant in the L^p Poincaré inequality on the Hamming cube and in Gauss space for
   1<p<2'; new §8 (Ehrhard reduction credited as known, sketch; Theorem G 1D gain 1 − c(2−p), c = 0.011; Corollary H all n; affine bound 0.044δ; p₀ = 2 − 10⁻⁶
   only in a † remark); Problem 9.1 (Gaussian threshold ≈ 1.1156); md5 51b522e5… / bf09a363…; clean build. Flags: Prop. 8.11 (constant combination) ‡; the level-2

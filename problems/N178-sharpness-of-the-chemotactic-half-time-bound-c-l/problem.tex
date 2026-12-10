@@ -80,7 +80,9 @@ $\theta=\chi=\gamma^{1/2}$, $\epsilon=1$, $M_0=B\gamma$ and $\max\{303,\gamma\lo
 
 \textbf{Third pass: every radius.} The two Bessel-density bounds conjectured in the paper hold (via a Poisson--Gamma mixture formula for the time-one density of the squared Bessel process; one with the sharp constant), and so does the arrival-density estimate. For $\gamma\ge100$ and every radial probability density $\rho_0$, $\sup_{t\ge1}\|P_t\rho_0\|_\infty\le\max\{320,\,10.7+9.7\gamma^{1/4}\}$: with the lower bound above, the exact order is $\gamma^{1/4}$ at every radius. The proof does not use the paper's conjectured transit estimate, which is false as stated (its excess decays only like $a^{-2}$, by scaling).
 
-\textbf{Open:} non-radial data; the two-sided form $\tau_C\approx L^2/\max\{\gamma,\log(\epsilon M_0)\}$ outside the regime
+\textbf{Fourth pass: non-radial data.} Conditionally on its radius, the angle of the underlying diffusion is a Brownian motion run with the clock $\int_0^tR_u^{-2}du$; splitting the path at an intermediate time and using the radial bound of the third pass gives, for $\gamma\ge100$ and $t\ge2$: data supported in a ball $B_\rho$ satisfy $\|P_t\rho_0\|_\infty\le C\gamma^{1/4}(1+\rho)\|\rho_0\|_1$ (the radial order), and for all data $\|P_t\|_{L^1\to L^\infty}\le C\gamma^{3/4}$ (far starting points by first-passage estimates), instead of $C\gamma$ in the source. With the lower bound of order $\gamma^{1/2}$ of the first pass, the exponent of $\sup_{t\ge2}\|P_t\|_{L^1\to L^\infty}$ lies between $\frac12$ and $\frac34$.
+
+\textbf{Open:} the exact exponent for non-radial data (between $\frac12$ and $\frac34$; numerically about $\frac12$, up to a logarithm); the two-sided form $\tau_C\approx L^2/\max\{\gamma,\log(\epsilon M_0)\}$ outside the regime
 above; and whether the additive term $\log\gamma$ in the upper bound of Theorem~1.1 is ever needed.
 \end{quote}
 Mechanism: since $\rho_2$ only decreases, the attracting drift felt by $\rho_1$ is at most that of the potential
@@ -89,8 +91,8 @@ comparison of radial diffusions) $\rho_1$ is dominated by the flow with this fix
 radius of the associated diffusion is a squared Bessel process of negative dimension, and its hitting-time tail bounds the mass
 that can reach the support of $\rho_2$, and hence react, before time $L^2/(100\gamma)$.
 
-\noindent Audit record: \texttt{targets/chemotaxis-bound/AUDIT.md} (first to third passes).\\
-Paper: Curated by Paata Ivanisvili, \emph{On $\gamma$-uniform $L^\infty$ bounds for a Fokker--Planck flow arising in chemotaxis-enhanced reactions} (\texttt{paper/chemotaxis-bound/main.pdf}, version~3, 31~pp.; paper final, passed two independent paper audits for each of versions~1--3; version~2 contains the second pass and version~3 the third pass).
+\noindent Audit record: \texttt{targets/chemotaxis-bound/AUDIT.md} (first to fourth passes).\\
+Paper: Curated by Paata Ivanisvili, \emph{On $\gamma$-uniform $L^\infty$ bounds for a Fokker--Planck flow arising in chemotaxis-enhanced reactions} (\texttt{paper/chemotaxis-bound/main.pdf}, version~3, 31~pp.; paper final, passed two independent paper audits for each of versions~1--3; version~2 contains the second pass and version~3 the third pass; version~4, with the fourth pass, in preparation).
 
 \small
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
