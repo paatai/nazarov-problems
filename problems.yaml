@@ -2769,7 +2769,7 @@ problems:
   target: flotation-homothety
   progress: partial
   result: partial
-  short_title: Rigidity of symmetric flotation homotheties near D = 1/2 - C^2 limits and uniform C^4 local rigidity
+  short_title: Rigidity of symmetric flotation homotheties near D = 1/2 - C^2 limits and uniform C^3 local rigidity
   keywords:
   - convex bodies of flotation
   - homothety conjecture
