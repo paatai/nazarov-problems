@@ -1,0 +1,21 @@
+main.tex md5 80966d435276be390624359e7b24b48b (matches)
+F1 Theorem 6.6             Old occurs 1 time(s); New occurs 0 time(s) before the fix
+F2 abstract                Old occurs 1 time(s); New occurs 0 time(s) before the fix
+F3 Section 1.2             Old occurs 1 time(s); New occurs 0 time(s) before the fix
+F4 after Theorem G         Old occurs 1 time(s); New occurs 0 time(s) before the fix
+F5 after Theorem 6.4       Old occurs 1 time(s); New occurs 0 time(s) before the fix
+F6 Remark 6.8              Old occurs 1 time(s); New occurs 0 time(s) before the fix
+F7 after Proposition 6.9   Old occurs 1 time(s); New occurs 0 time(s) before the fix
+all Old strings unique: True
+all fixes applied; fixed copy differs from main.tex in 198 characters of length
+build dir: /tmp/umd-audit1-v3-fixcheck-iskqf6as
+pages: 25
+errors ('! ' lines): 0
+warnings: 0
+undefined references/citations: 0
+overfull boxes: 0  underfull boxes: 0
+'??' in PDF text: 0
+PDF contains 'coverage exceeds'                       True
+PDF contains 'or to a disc if'                        True
+PDF contains 'Theorems 1 and 2'                       True
+PDF contains 'and bounds independent of n only for'   True

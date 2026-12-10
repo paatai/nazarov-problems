@@ -1878,7 +1878,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
 - N112 constructor E done (07:06 PT): claims **n = 4 without smoothness** (E2 ends: one vanishing factor suffices, equator not a ridge; E1 interior with h ∈ C¹;
   E3: every BP5 body of revolution in ℝ⁴ is an ellipsoid ⟹ all even n ≥ 4). Hostile E (bc-b70b5840…) and blind E (bc-842ac41b…; level 1, R1–R4) launched (07:09 PT).
 - N029 paper v3 audit 2 (07:06 PT): PASS WITH FIXES (R1–R8, 11 pairs: range p < 1 + λ (not ≤, not 1/(1 − γ_n)); Theorem 6.6 ≤; annulus/disc; §6.6 checks; Melas,
-  Aldaz, Grafakos–Kinnunen cited with bibitems). Awaiting audit 1.
+  Aldaz, Grafakos–Kinnunen cited with bibitems). Audit 1 (07:08 PT): PASS WITH FIXES (7, mostly the same). Revision 1 by the coordinator (07:10 PT; 12 replacements
+  merging both; 26 pp.; md5 5e61daf2… / 8a4b7e91…; clean build); confirmations requested.
 - N205 constructor C launched (07:02 PT, bc-908398e4…): the cube problem uniformly in n near p = 2 (missing lemma K5), suggested dichotomy: low influence via an
   invariance principle and the verified Gaussian gain 1 − c(2 − p); an influential coordinate via an inductive / two-point step.
 - Fifth wave (launched 06:45 PT; STILL OPEN problems; the gap named by each latest verified pass): busemann-petty-5-8 (N112) constructor E (bc-a82ed960…; n = 4

@@ -1,3 +1,14 @@
+## Version 3, revision 1 (coordinator, 2026-12-10 15:10 UTC) — awaiting confirmation by both v3 auditors
+
+Both v3 paper audits: PASS WITH FIXES (audit 1 `AUDIT_paper_1_v3.md`: 7 fixes; audit 2 `AUDIT_paper_2_v3.md`: R1–R8, 11 pairs); no mathematical error. Revision 1 =
+12 exact replacements: Theorem 6.6 '≤' (a1 #1 = a2 R5); abstract and §1.2 '1 < p < 1 + λ' (a1 #2, #3 = a2 R1, R2); after Theorem G: a2 R3's wording ('explicit bounds
+for every λ ∈ (0,1], but only for p < 1/(1 − γ_n(λ)), and bounds independent of n only for p < 1 + λ; both ranges shrink …'; a1 #4 in substance); 'its coverage
+exceeds ½ in every dimension' (a1 #5); Remark 6.8: a1 #6's wording (the bound λp/((1+λ)(p−1)) in every dimension exceeds 1 only for p < 1 + λ; γ_n(λ)p/(p−1)
+exceeds 1 only for p < 1/(1 − γ_n(λ)); a2 R4 in substance); Trotter remark: a2 R6's wording (annulus if m > r, disc if m = r; Theorem 2, or Theorem 1 if m = r;
+a1 #7 in substance); §6.6 which script checked what (a2 R7); Melas, Aldaz, Grafakos–Kinnunen cited with three bibitems (a2 R8a–d). `main.tex` md5
+`5e61daf2dacc1af292ab447aa34b8d91`; `main.pdf` md5 `8a4b7e91407de63f52fb294a2f2fed89`, 26 pages; four pdflatex passes in `/tmp/uncent_v3_rev1_150909`: 0 errors,
+0 warnings, 0 overfull or underfull boxes, no '??'.
+
 # STATUS — paper/uncentered-maximal-dimension
 
 Status: **VERSION 3: WRITTEN, NOT YET AUDITED (2026-12-10).** Version 2 (FINAL, 20 pages) is recorded below, unchanged.
