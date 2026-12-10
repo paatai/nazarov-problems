@@ -1,0 +1,42 @@
+beta=0.3, a=1.0, b=0.3, h=0.03
+  pointwise W(q)-c at atoms of (0,1/4] via decomposition: max dev = 2.71e-20
+  window r=0.075: sum w_q R_r(q) = 19.5643343615, RHS = 19.5643343615
+  window r=0.105: sum w_q R_r(q) = 23.162014283, RHS = 23.162014283
+  window r=0.25: sum w_q R_r(q) = 43.3749467461, RHS = 43.3749467461
+  C_F = 13.547821; min Psi(r) - (w r^-b - c - C_F) over grid = 21.9248 at r = 0.2401 (Psi = 9.91115)
+  R3: w = 1.0 <= 59.4136
+beta=0.3, a=0.3, b=1.0, h=0.03
+  pointwise W(q)-c at atoms of (0,1/4] via decomposition: max dev = 2.71e-20
+  window r=0.075: sum w_q R_r(q) = 19.5643343615, RHS = 19.5643343615
+  window r=0.105: sum w_q R_r(q) = 30.3417752111, RHS = 30.3417752111
+  window r=0.25: sum w_q R_r(q) = 43.3749467461, RHS = 43.3749467461
+  C_F = 13.698877; min Psi(r) - (w r^-b - c - C_F) over grid = 23.5858 at r = 0.2104 (Psi = 10.3658)
+  R3: w = 0.3 <= 57.0971
+beta=0.5, a=1.0, b=0.3, h=0.03
+  pointwise W(q)-c at atoms of (0,1/4] via decomposition: max dev = 4.07e-20
+  window r=0.075: sum w_q R_r(q) = 28.0769054412, RHS = 28.0769054412
+  window r=0.105: sum w_q R_r(q) = 33.0560916331, RHS = 33.0560916331
+  window r=0.25: sum w_q R_r(q) = 60.3643102241, RHS = 60.3643102241
+  C_F = 15.800503; min Psi(r) - (w r^-b - c - C_F) over grid = 29.298 at r = 0.2401 (Psi = 15.5384)
+  R3: w = 1.0 <= 64.6634
+beta=0.5, a=0.3, b=1.0, h=0.03
+  pointwise W(q)-c at atoms of (0,1/4] via decomposition: max dev = 4.07e-20
+  window r=0.075: sum w_q R_r(q) = 28.0769054412, RHS = 28.0769054412
+  window r=0.105: sum w_q R_r(q) = 42.8635474069, RHS = 42.8635474069
+  window r=0.25: sum w_q R_r(q) = 60.3643102241, RHS = 60.3643102241
+  C_F = 16.101191; min Psi(r) - (w r^-b - c - C_F) over grid = 31.5921 at r = 0.2104 (Psi = 16.145)
+  R3: w = 0.3 <= 61.6199
+beta=0.8, a=1.0, b=0.3, h=0.03
+  pointwise W(q)-c at atoms of (0,1/4] via decomposition: max dev = 8.13e-20
+  window r=0.075: sum w_q R_r(q) = 50.4261239258, RHS = 50.4261239258
+  window r=0.105: sum w_q R_r(q) = 58.6872508708, RHS = 58.6872508708
+  window r=0.25: sum w_q R_r(q) = 101.877070916, RHS = 101.877070916
+  C_F = 20.045804; min Psi(r) - (w r^-b - c - C_F) over grid = 48.4054 at r = 0.2401 (Psi = 31.4906)
+  R3: w = 1.0 <= 115.374
+beta=0.8, a=0.3, b=1.0, h=0.03
+  pointwise W(q)-c at atoms of (0,1/4] via decomposition: max dev = 1.08e-19
+  window r=0.075: sum w_q R_r(q) = 50.4261239258, RHS = 50.4261239258
+  window r=0.105: sum w_q R_r(q) = 74.5324808959, RHS = 74.5324808959
+  window r=0.25: sum w_q R_r(q) = 101.877070916, RHS = 101.877070916
+  C_F = 20.67842; min Psi(r) - (w r^-b - c - C_F) over grid = 52.0881 at r = 0.2104 (Psi = 32.4536)
+  R3: w = 0.3 <= 107.584

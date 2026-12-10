@@ -1,3 +1,8 @@
+STATUS (2026-12-10 09:50 PT): sixth pass VERIFIED (hostile F + blind F; clean confirmation blind F2 of R1 launched because of a disclosed exposure): under (H1)
+every atom of a k-reflectionless measure is an isolated point of its support (Theorem I); hence no interior atom, Lemma AC in full, prob:full under (H1)
+(supp ν = ℝ ⟹ ν = b·m₁), half-line support ⟹ b·t_+^{β/2}dt, every bounded gap has an isolated endpoint. Open: everything without (H1); missing lemma NS. N060 PARTIAL
+(stronger). See AUDIT.md.
+
 STATUS (2026-12-10 06:59 PT): fifth pass VERIFIED (hostile E + blind E): Lemma AC on every atom-free interval of the support (continuous positive density); every
 non-atomic k-reflectionless measure with (H1) classified; prob:full under (H1) when the closure of the atoms is Lebesgue-null. Open: (AC-atom). N060 PARTIAL (stronger).
 

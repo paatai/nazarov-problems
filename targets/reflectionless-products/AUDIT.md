@@ -212,3 +212,32 @@ an explicit gap lower bound; drop the 'g → 0 with the rest fixed' sentence); F
 search). Optional: I.1(a) + Corollary W′ ⟹ a support without isolated points forces b·m₁ or a half-line power. Numerics: window identities to ~2.4e−13 on Theorem C, the
 heavy-atom periodic equilibria and Theorem J; the sharp pressure ratio P/Q ≥ 1 (equality at r = g); code_F reproduces byte for byte. Most dangerous step: dividing by
 m(r) — valid since R_r ≤ P(r) uniformly on the window and m(r) > 0. **Novelty: NEW AS FAR AS WE CAN TELL** (closest: Prat–Tolsa, assuming growth and excluding atoms).
+
+## Blind reconstruction F (bc-b868b793…, `blind_reconstruction_F.md`, md5 73ec1a288fd393df0b38160ff208d953), finished 2026-12-10 09:43 PT — recorded by the coordinator
+Level 1 (`blind_statements_F.md`): **R1–R3 all PROVED; none false; no extra hypothesis.** **R1 (every atom is an isolated point of supp ν):** translate the atom to 0 and
+integrate W_ν = c against ν over a window Ω = (0, r]; the self-interaction of Ω cancels by antisymmetry (Fubini from (H1)); the atom pushes every point of Ω to the
+right with force ≥ w r^{−β}, the mass on [−½, 0) pushes the same way, the far field is bounded; every point of Ω lies left of r, so the pull of the mass on (r, ½] at
+q ∈ Ω is at most the one-sided potential Ψ(r) = ∫_{(r,½]}(τ − r)^{−β}dν; the window mass cancels: Ψ(r) ≥ w r^{−β} − C₁ at every r with ν((0, r]) > 0; since β < 1 the
+average of Ψ over (a, 2a) is O(a^{−β}ν((a, 4a])) + o(a^{−β}), a contradiction as a → 0 if mass accumulates at 0 (reflection for the left side). R2 (a)–(d) from R1 and the
+verified Theorems AC, T(iii), V′ and Proposition M (or Corollary M′). R3 with g₀ = 1/8, K = 8^β·3^{1−β}/(1−β), C₁ = |c| + C_F, and a sharper form. Remark: R1 shows that
+the hypothesis of the paper's Proposition TH is never satisfied (its proof stops one step short of R1). Numerics (evidence only): window identities on Theorem J's
+configuration (relative error ≤ 1.6e−4) and on a two-weight lattice (12 digits). **Access disclosure:** while searching AUDIT.md for the end of the permitted part, the
+output displayed lines 196–203 (the coordinator's record of constructor F, which outlines the constructor's proof of Theorem I); the blind states that this happened
+after its Lemmas 1–2 and the arguments of its §§3 and 5 had been derived, and that nothing was taken from those lines.
+
+## Coordinator's verdict, sixth pass (2026-12-10 09:50 PT)
+**VERIFIED (hostile audit F: VALID WITH FIXES, wording only; blind reconstruction F, level 1: R1–R3 proved).** On the disclosure: the exposed lines outline the
+constructor's proof, so the exposure is material in content. The blind states that it happened after its proofs were derived; its write-up is self-contained and
+organized differently (Lemma 1, Lemma 2, Proposition 3; its own constants for R3); and the hostile audit checked Theorem I line by line. I accept the blind. Because
+Theorem I is the main result of the pass, a clean confirmation blind of R1 was launched as well (F2, bc-f0ddcabe…: an isolated packet with the audit record cut
+before the sixth pass, NOTE and the paper as of the fifth pass, and no access to the repository); its result will be recorded here. Verified by two passes:
+**Theorem I (under (H1), every atom of a k-reflectionless measure is an isolated point of supp ν)** = R1; **Corollary I.1 (no atom lies in the interior of the support;
+Lemma AC in full: on every open interval of the support ν has a continuous positive density and W_ν is Lebesgue-a.e. constant)** = R2(a); **Corollary I.2 (Problem
+prob:full under (H1): supp ν = ℝ ⟹ ν = b·m₁)** = R2(b); **Corollary I.3 (supp ν = [0, ∞) ⟹ ν = b·t_+^{β/2}dt)** = R2(c); **Corollary I.7 (every bounded gap of the support
+has an isolated endpoint)** = R2(d); **Remark I.6 (an atom clears a gap: w ≤ K(∫_{(g,½]}min{1,(g/τ)^β}dν + C₁g^β))** = R3 (with hostile fix F2). Single pass (hostile only):
+the ℝ^d product-measure form of I.2 (immediate from Theorem A of the paper); Corollary I.4 (Theorems X, AH(a), Z(i), Corollary Y under (H1) alone; it inherits the
+one-pass marker of Theorem X′); Corollary I.5 (structure under (H1)). For the paper: the hypothesis of Proposition TH is never satisfied (blind remark), and
+Corollary AC1 is superseded by Corollary I.1. Required fixes: hostile F1–F4. Novelty: NEW AS FAR AS WE CAN TELL (closest: Prat–Tolsa, which assumes growth and
+excludes atoms). **N060 stays PARTIAL (stronger):** the paper's Problem prob:full is answered positively under (H1), i.e. for reflectionless product measures with
+the energy condition; open: everything without (H1), the full description (half-line measures of intermediate growth, non-product measures), and the missing
+lemma NS (ν(A′) = 0 for the set A′ of accumulation points of atoms; proved when A′ is countable, one pass). Paper version 6 writer launched.
