@@ -1884,8 +1884,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (bc-3705946f…) and blind E (bc-c727e4f2…; R1–R4) launched (07:19 PT).
   Hostile E (07:35 PT): Theorem E VALID WITH FIXES, Corollary E1 VALID; Lemma 4.5 (one-pass in the ledger) re-derived by this audit; NEW AFAWCT. Blind E (07:37 PT):
   R1–R4 proved (levels a ≥ r₁ and a₁ covered). **VERIFIED → N178 fifth pass** (07:40 PT): exponent exactly ½; N178 PARTIAL (substantially stronger); AUDIT, NOTE,
-  YAML, sheet, README updated; paper v5 writer launched.
+  YAML, sheet, README updated; paper v5 writer launched (07:42 PT, bc-7afa2399…).
 - N060 paper v5 audit 2 (07:37 PT): PASS WITH FIXES (4: T′ credit group; 'repulsion by the exterior mass'; [BHS, §4.4]; 30 digits). Awaiting audit 1.
+- N205 constructor C done (07:39 PT): cube problem NOT reached; partial results (δ-uniform invariance for low-degree low-influence f; conditional on the verified
+  Corollary H: bounded-degree low-influence and transitive-symmetric f uniformly in n for p ≥ p₀(d)); missing lemma (7.1). Recorded unaudited; no audit commissioned.
 - N112 constructor E done (07:06 PT): claims **n = 4 without smoothness** (E2 ends: one vanishing factor suffices, equator not a ridge; E1 interior with h ∈ C¹;
   E3: every BP5 body of revolution in ℝ⁴ is an ellipsoid ⟹ all even n ≥ 4). Hostile E (bc-b70b5840…) and blind E (bc-842ac41b…; level 1, R1–R4) launched (07:09 PT).
   Hostile E (07:29 PT): VALID WITH FIXES (F1–F4 presentation only); E3, E4 NEW AFAWCT. Blind E (07:33 PT): R1–R4 proved (only h ∈ C¹). **VERIFIED → N112 fifth

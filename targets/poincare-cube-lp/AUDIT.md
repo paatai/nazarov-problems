@@ -78,3 +78,15 @@ corrected forms. One pass (hostile): the explicit p₀ = 2 − 10⁻⁶ (Theorem
 Fixes (hostile B): credit Theorem 1 as known; Lemma 2.6 constant at p = 1.9; Lemma 2.5 rounding; §8 CLT paragraph a remark; drop the unsupported 'δ ≈ 10⁻³–10⁻⁴'.
 Novelty: Theorems 2/2E and Corollaries 3/3E NEW AS FAR AS WE CAN TELL. **N205 stays PARTIAL (stronger)**: the Gaussian obstruction to κ_p = 1 near p = 2 is removed;
 open: the cube problem itself (a mixed cube–Gaussian Pólya–Szegő inequality would be needed), the threshold p_* ≈ 1.1156 [numerical]. Paper version 2 writer launched.
+
+## Third pass (constructor C, finished 2026-12-10 07:39 PT; `constructor_C.md`, md5 53659d37a7d5057b5b16a8dc0beb7f65) — UNAUDITED; no audit commissioned
+Target: the cube problem uniformly in n near p = 2 (missing lemma K5). **Not reached.** Claimed [proved]: C1 (δ-uniform invariance: for f of degree ≤ d, Var f = 1,
+maximal influence ≤ τ and p ∈ [3/2, 2): |Φ_p(f) − Φ_p^G(f̃)| ≤ 7.54 δ ε^{1/2}, ε = 0.6·3^{3(d−1)/2} d^{5/2} τ^{1/2} ≤ 1, δ = 2 − p, every n and mean); C3–C5 (invariance on mixed
+cube/Gauss spaces; Ehrhard rearrangement for separable mixed functions g(x) + a(y); Var_p f ≤ Σ_j E|D_j f|^p); obstructions by example (the two-point inequality does not
+tensorize; smoothing does not remove the degree bound; the heat-flow route fails). [conditional on the verified Corollary H and Theorem B] C2 (degree ≤ d and maximal
+influence ≤ τ_d Var f ⟹ Φ_p(f) ≥ (c/2)3^{−(d−1)/2}δ(Var f)^{p/2} for all n and p ∈ [p₀, 2)); Corollary 2.3 (bounded-degree transitive-symmetric functions satisfy the
+inequality for p ∈ [p₀(d), 2), uniformly in n). [failed] ordering a martingale to combine C5 with C2. Missing lemma (7.1) ('dictator plus a Gaussian function'):
+∫[(1 + a′²)^{p/2} − ½(|1 + a|^p + |1 − a|^p)]dγ₁ + |∫a dγ₁|^p ≥ 0 for p near 2 — necessary (CLT) and true for affine a; not sufficient. [numerical] (7.1) at p = 1.6, 1.9,
+1.99: minimal ratio > 1, affine minimizers.
+Coordinator's decision (2026-12-10 07:42 PT, owner directive): restricted-class and conditional results that do not change the status of N205 (PARTIAL (stronger));
+recorded unaudited, no audit commissioned now.
