@@ -1,0 +1,12 @@
+check: our recomputation of B32 vs printed: max rel diff = 3.48e-05
+max ratio e*R/B32 (write-up, as printed)       = 0.0352  at gamma=1600, a=0.7321, rho=0.706750, alpha=1e-02
+max ratio e*R/Bpap (paper, eps of Lemma 9.9)   = 0.0352  at gamma=1600, a=0.7321, rho=0.706750, alpha=1e-02
+max ratio e*R/B0 (paper, P=0)                  = 0.0352  at gamma=1600, a=0.7321, rho=0.706750, alpha=1e-02
+eps_writeup(100,1.5) = 0.0507, eps_paper(100,1.5) = 0.0140
+eps_writeup(1600,1.5) = 9.928e-61, eps_paper(1600,1.5) = 1.329e-81
+gamma=100: max e*R/B32 = 0.0297
+gamma=100: max e*R/Bpap = 0.0309
+gamma=100: max e*R/B0 = 0.0314
+gamma=1600: max e*R/B32 = 0.0352
+gamma=1600: max e*R/Bpap = 0.0352
+gamma=1600: max e*R/B0 = 0.0352

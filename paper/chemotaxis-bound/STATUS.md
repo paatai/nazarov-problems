@@ -1,3 +1,14 @@
+## Version 5, revision 1 (coordinator, 2026-12-10 16:36 UTC) — awaiting confirmation by both v5 auditors
+
+Both v5 paper audits: PASS WITH FIXES (audit 1 `AUDIT_paper_1_v5.md`: R1–R6, 10 pairs; audit 2 `AUDIT_paper_2_v5.md`: R1–R6); no mathematical error; audit 1's decision:
+keep (∗) (both fifth-pass checks covered the (∗) statements; only Lemma 8.16's case a < 1 < r₀ is two-audit, no blind). Revision 1 = 11 exact replacements: 4.2 twice
+(a1 R1 = a2 R1); Remark 9.12(a) growth (a1 R2a; a2 R2 in substance) and §1.7 'for α ≥ γ^{−3}' (a1 R2b); the ‡ paragraph lists part (i) 14.2γ^{1/2} (a1 R3 = a2 R4);
+legend: Proposition 9.13 for |x| < 2(2γ)^{1/2}, extension ‡ (a1 R4); Remark 9.14(a): Lemma 8.16 also in Steps 5(b)–(d) of Theorem 9.4; the γ^{1/2} in front of log γ
+from part (iii) alone (a1 R5; a2 R5 in substance); §1.10 audit scope: the write-up's forms of Lemma 9.9 and the shells (a2 R3); Remark 9.14(d) and §§12.1, 12.5: the
+obstruction for 1 < T ≤ 3/2 (merged: a1 R6 with a2's T = 3/2 case), for 3/2 < T < 2 expected but not claimed. `main.tex` md5 `1d55f291fdb99cb70bc380b6dd5a0094`;
+`main.pdf` md5 `d7cd60c55d85926e103819275b279c96`, 43 pages; four pdflatex passes in `/tmp/chemo_v5_rev1_163447`: 0 errors, 0 warnings, 0 overfull or underfull boxes,
+no '??'.
+
 ## Version 5 — WRITTEN, NOT YET AUDITED (2026-12-10, paper writer)
 
 **Files.** `main.tex` md5 `034d2e9f82962748a9a0424e89959dcd` (225782 B); `main.pdf` md5 `3bf022e1dca5e1701987205338c30ced`

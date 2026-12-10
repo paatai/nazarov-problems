@@ -1,0 +1,15 @@
+main.tex md5 034d2e9f82962748a9a0424e89959dcd (expected)
+R1a  Old occurs 1 time(s) in main.tex
+R1b  Old occurs 1 time(s) in main.tex
+R2a  Old occurs 1 time(s) in main.tex
+R2b  Old occurs 1 time(s) in main.tex
+R3   Old occurs 1 time(s) in main.tex
+R4   Old occurs 1 time(s) in main.tex
+R5   Old occurs 1 time(s) in main.tex
+R6a  Old occurs 1 time(s) in main.tex
+R6b  Old occurs 1 time(s) in main.tex
+R6c  Old occurs 1 time(s) in main.tex
+all Old strings unique and applicable in order: True
+patched md5 a6cbfd4c250710e46affd6f342f39820
+build orig    in /tmp/a1v5_orig_2a_qui2y: {'errors': 0, 'latex_warnings': 0, 'undefined': 0, 'overfull': 0, 'underfull': 0, 'question_marks_in_pdf': 0, 'pages': 43, 'ack_sentence_in_pdf': 1}
+build patched in /tmp/a1v5_patched_y411fynh: {'errors': 0, 'latex_warnings': 0, 'undefined': 0, 'overfull': 0, 'underfull': 0, 'question_marks_in_pdf': 0, 'pages': 43, 'ack_sentence_in_pdf': 1}
