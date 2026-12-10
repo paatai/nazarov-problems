@@ -1,0 +1,6 @@
+{"file": "cert_inside_L128_g16_h1.txt", "mode": "inside", "all_constraints_exact": true, "worst_scaled": 0.0, "area": 16382, "sum_w": "8590395169/524288", "margin": 2.878480911254883, "valid": true}
+
+real	0m0.409s
+user	0m0.377s
+sys	0m0.032s
+exit=0

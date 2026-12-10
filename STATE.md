@@ -1473,6 +1473,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Blind B done (16:36 PT, bc-83df9601…): all six reconstructed, none false; own exact checker 0 violations (R2: max excess −8.23e−7; R4: 52.3M families, max
   −4.92e−7); R5 for t ≤ 0.7506. **VERIFIED → N029 second pass** (16:37 PT; FPL_(n,1) false, LSA_1 and restricted inequality false, C = 2^(n/2) positive); N029
   stays PARTIAL (stronger); YAML, sheet, NOTE, README updated; Paper 93 v2 writer launched.
+  Paper 93 v2 writer done (17:15 PT, bc-2ee9fa2c…): 20 pp. (from 12); main.tex md5 d14b82cd…; coordinator rebuild in /tmp clean (20 pp., no warnings); hostile fixes m3/m4/m6/m7 not applied (B1/B7/B9 replaced by certificates and slicing); finite reduction labelled "known in substance"; new constants ‡, Thm D(d) †; Table 2 LP not rerun. Draft committed without main.pdf (v1 PDF stays until v2 is final); two version-2 paper audits launched.
 - ad-regular-zbar-kernel (N053): blind C (bc-8ecd2c6f…) produced no file in 3 h → blind C2 (bc-b4d52eea…) launched with separate output files.
 - projection-body-fixed-points (N108) constructor B (bc-c1e62cc3…; launched 16:05 PT): Lemma S (strictly convex zonoids of revolution with ΠZ = diag(a,a,b)Z are
   ellipsoids), then Lemma M (mixed configurations).

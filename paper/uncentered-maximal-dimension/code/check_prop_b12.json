@@ -1,0 +1,1 @@
+{"grid": 128, "sets_per_family": 2000, "alpha": 0.5, "worst_ratio": {"bernoulli": 1.9864209505334627, "rectangles": 2.0, "swiss_cheese": 1.0096130145427655, "offset_square": 1.7354301572617947}, "bound": 2.0, "all_checks_pass": true}

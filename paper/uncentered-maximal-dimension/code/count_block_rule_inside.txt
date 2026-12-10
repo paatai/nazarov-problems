@@ -1,0 +1,1 @@
+{"block_rule_counts": {"adm_open": 65528, "adm_t1": 130012, "adm_t0": 64484}}

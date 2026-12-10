@@ -1,0 +1,3 @@
+# test_pricing.py run on the shipped inside certificate as the dual: w = w_int/2^20 from cert_inside_L128_g16_h1.txt, saved to /tmp/umd_w_inside_L128_g16_h1.npy; command: python3 test_pricing.py /tmp/umd_w_inside_L128_g16_h1.npy 128 16 1 100000; run 2026-12-10T01:06:38Z, 1 thread, nice -n 10
+{"price_best": 0.0, "price_sec": 0.3, "n_checked": 200, "max_abs_err_direct": 0.0, "brute_best": -2.3872560733773085e-09, "brute_arg": [112.50967933339493, 0.0, 0.05003218532965272], "brute_n_admissible": 70313, "brute_le_price": true}
+exit=0

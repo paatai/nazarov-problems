@@ -1,0 +1,1 @@
+{"hole_families": 835936, "violations": 0, "max_excess": "-1/262144", "max_excess_float": -3.814697265625e-06, "at": "((72, 67), (1, -1), 3)"}

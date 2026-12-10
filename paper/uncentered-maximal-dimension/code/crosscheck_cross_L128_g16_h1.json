@@ -1,0 +1,1 @@
+{"file": "cert_cross_L128_g16_h1.txt", "area": 16382, "LB": 16382.238213539124, "margin": 0.23821353912353516, "w_zero_off_V": true, "w_nonneg": true, "w_max": 1.3323307037353516, "float_price_best": 0.0, "brute_best": -0.00012436670840535943, "brute_arg": [72.99985485702989, 63.000855034125316, 0.13103212171448492], "brute_n_admissible": 120037}

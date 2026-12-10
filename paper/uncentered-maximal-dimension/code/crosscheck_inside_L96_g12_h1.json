@@ -1,0 +1,1 @@
+{"file": "cert_inside_L96_g12_h1.txt", "area": 9214, "LB": 9214.692306518555, "margin": 0.6923065185546875, "w_zero_off_V": true, "w_nonneg": true, "w_max": 4.162797927856445, "float_price_best": 0.0, "brute_best": -2.3872560733773085e-09, "brute_arg": [84.37126085498217, 0.0, 0.05003218532965272], "brute_n_admissible": 105437}

@@ -1,0 +1,1 @@
+{"ok": true, "inside": true, "T": 1048576, "K": 20, "E": 20, "scale": 1.0, "worst_unscaled": 0.0, "worst_at_T": 0.0, "sum_w_int": 17180790338, "LB": 16384.878480911255, "LB_fraction": "8590395169/524288", "area": 16382, "margin_cells": 2.878480911254883, "relative_margin": 0.00017570998115339293, "certified": true, "L": 128, "g": 16, "h": 1, "mode": "inside"}

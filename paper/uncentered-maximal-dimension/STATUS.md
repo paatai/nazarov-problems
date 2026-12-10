@@ -1,10 +1,300 @@
 # STATUS — paper/uncentered-maximal-dimension
 
+Status: **VERSION 2, written 2026-12-10, not yet audited.** `main.tex` md5 `d14b82cdc8ad0a9afdf3181d1fb3ec11` (686 lines),
+`main.pdf` md5 `c5363898da4a3176d3250f59ec051263`, **20 pages**. Version 1 (Paper 93, 12 pp.) is FINAL. Its record follows the
+Version 2 section and is unchanged, except for relabelling: it called its revised paper "version 2", and that paper is now
+"version 1, revision 1".
+
+# Version 2 (2026-12-10)
+
+Version 2 was written in place from version 1, revision 1 (`main.tex` md5 `37e0613f4a3393bed4ad152c3c01a2e1`), using the verified
+second pass. The main change is to the paper's central open statement: the fractional tiling statement (FPL_{n,1}) is now
+known to be false for every n ≥ 2.
+
+- Title: *Lower bounds for uncentered maximal functions over cubes and balls: dimension dependence and fractional covers
+  touching the boundary*. Version 1 ended "… and a fractional tiling problem".
+- Outcome stated in the paper: still PARTIAL, but stronger.
+  - Cubes: ε*_cube(n,p,1) is non-increasing in n and at most (p/(p−1))^{1/p} − 1 (Theorem A, unchanged).
+  - Theorem B, the conditional route, is unchanged. With C = 1, for every n ≥ 2 (Theorem C):
+    - its hypothesis (FPL_{n,1}) is false;
+    - its conclusion (i), the level-set inequality LSA_1, is false;
+    - its conclusion (iii), the restricted inequality |{M1_E > t}| ≥ |E|/t, is false for t ≤ 3/4.
+  - Positive result: a covering constant 2^{n/2}, with its consequences for p-norms and for Lerner's C_n(λ) (Theorem D).
+  - The conjectured sharp value is not refuted.
+  - Version 1's results on natural classes, balls and small λ are unchanged; they are now Theorems E, F and G.
+- Formalities:
+  - The author line `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` and pdfauthor "Curated by Paata Ivanisvili" are
+    unchanged (checked with `pdfinfo`).
+  - The acknowledgment is exactly "This work was done with Grok Bot and Cursor agents."
+  - There are no other company or product names, e-mails or affiliations. A grep of the PDF text, `main.tex` and `code/`
+    matches only the acknowledgment.
+- No git writes. `AUDIT_paper_1.md`, `AUDIT_paper_2.md` and `targets/uncentered-maximal-dimension/` were not modified.
+
+## Build (version 2)
+
+- pdfTeX 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian). Four passes of `pdflatex -interaction=nonstopmode -halt-on-error`
+  in the fresh scratch directory `/tmp/umd-build-v2`; only `main.pdf` was copied back.
+- No undefined references or citations, no multiply defined labels, no "??" in the PDF text, no LaTeX warnings, and no
+  overfull boxes.
+- There is one underfull \vbox (badness 10000) on page 5. It is stretched glue on a full text page, with no visible defect.
+- PDF metadata: Title as above, Author "Curated by Paata Ivanisvili". The PDF md5 changes with every build (creation date);
+  the value above is that of the copied file.
+
+## Sources read (version 2)
+
+| file (in `targets/uncentered-maximal-dimension/`) | md5 | used for |
+|---|---|---|
+| `AUDIT.md`, sections "Second pass" and "Coordinator's verdict, second pass" | `a44a66f5230ee9890354832e6e027bad` | the verified results and their labels |
+| `constructor_B.md` | `06e3d2b32e4b7b6712550c55e944115d` | Lemmas B1–B9, Theorem B5, Corollaries B10–B11, Proposition B12, numerics |
+| `audit_hostile_B.md` | `4fa28fa866b43dd6fd2fdc9d89f4e1c1` | fixes m1–m10, comparisons, novelty, independent checker |
+| `blind_reconstruction_B.md` | `3513481344b39f961e24be8537999321` | the arguments for R1–R6 and the checker statistics |
+| `blind_statements_B.md` | `4794dcd242ebba5ba30969c3dd2702c1` | the statements R1–R6 |
+| `NOTE.md` | `265c31fec6cf0ecc50eed5f80191d703` | context |
+| `code_B/` (33 files), `code_hostile_B/` (16), `code_blind_B/` (15) | per file in the code table below | certificates, checkers, outputs |
+
+The version 1 sources are listed in the version 1 record below.
+
+## Changes from version 1, revision 1
+
+| place | change |
+|---|---|
+| title | retitled (above) |
+| abstract | Rewritten. The fractional version is false: an exact certificate checked by three programs, extending to every n ≥ 2 and to a polycube ball. LSA_1 and the restricted inequality (t ≤ 3/4) fail. Adds the 2^{n/2} cover and the explicit p-bound. The sharp value is not refuted. |
+| §1.3 | Theorem C(a)–(e), followed by its relation to Trotter and Bennett–Sharpley: part (a) is the fractional analogue of Trotter's Theorem 3. New display (1.2), Lerner's local constant. Theorem D(a)–(d) with the comparison to [IJN17]. Problem 1.3 is now the dimension-free covering constant C^cov_n. Version 1's Theorems C–E are now E–G. |
+| §1.4 | Credits for Theorems C and D and for Lemmas 5.2–5.6. The verification paragraph now describes two passes, each with a hostile audit and a blind reconstruction, plus three independent exact checkers. |
+| §1.5 | organization updated |
+| Remarks 4.1, 4.2 | Besicovitch: adds B(n) ≥ 2^n and the comparison with Theorem D (m9). Duality: now refers to Lemma 5.2. |
+| §5 | Rewritten: 5.1 Trotter, ending "Theorem C(a) is their fractional analogue"; 5.2 upper bounds, giving 1 + 1.454·10⁻⁵ ≤ κ(V_*)/\|V_*\| ≤ 1 + 1/16382; 5.3 certificates (Definition 5.1, Lemmas 5.2–5.4, Remark 5.5); 5.4 the finite check (Lemma 5.6); 5.5 the certificates and the three checkers; 5.6 proof of Theorem C; 5.7 numerics (Table 1 and the new Table 2); 5.8 local versus global |
+| §6 | new: Lemma 6.1 (covering, global and local) and the proof of Theorem D |
+| §7–§9 | Theorems renumbered. Remark 9.1 gains the threshold from Theorem D. |
+| §10 | Open problems: (1) a dimension-free covering constant; (2) the true order of ε* for cubes and balls; (3) restricted inequalities for t ∈ (0.7506, 1); (4) question (b) below the fixed-point range. Problem 10.1 (Trotter's set) is kept. |
+| §11 | computations: second-pass files, the three exact checkers and the reruns |
+
+## Numbering map (version 2 ↔ second pass ↔ version 1)
+
+Constructor = `constructor_B.md`; blind = `blind_reconstruction_B.md` (R1–R6 of `blind_statements_B.md`); hostile =
+`audit_hostile_B.md`.
+
+| version 2 | content | constructor | blind | hostile | version 1 |
+|---|---|---|---|---|---|
+| Theorem A, Definition 1.1, Theorem B | unchanged | — | — | — | same |
+| (1.2) | Lerner's local constant C_n(λ) | Cor. B11 | R5 | §5, m9 | — |
+| Theorem C(a) | inside certificate; excess 1509153/2^19 = 2.8785 | Thm B5 | R2 (own checker) | VALID | — |
+| Theorem C(b) | crossing certificate, excess 249785/2^20 = 0.2382; (FPL_C) fails for C < 1 + 1.454·10⁻⁵ | §3.5, B2 | R4 (own checker) | VALID | — |
+| Theorem C(c) | every n ≥ 2; polycube ball S_* with C < 1 + 4.85·10⁻⁶ | B6, B7, Cor. B10 | R3 | m1, m6 | — |
+| Theorem C(d) | LSA_C fails for C < 1 + 1.454·10⁻⁵, with f ∈ C_c^+ | B8, Cor. B10 | R4 | m8 | — |
+| Theorem C(e) | restricted inequality fails for t ≤ 3/4; C_n(λ) ≤ (1 − 9·10⁻⁶)/λ | Cor. B11 | R5 (construction followed) | VALID | — |
+| Theorem D(a)–(d) | covering constant 2^{n/2}; (FPL_{n,2^{n/2}}); LSA_{2^{n/2}} and the p-bound; C_n(λ) ≥ 1/(2^{n/2}λ) | Prop. B12 | R6 (stopping time followed) | VALID; m9, m10 | — |
+| Problem 1.3 | dimension-free covering constant | "Missing" (AUDIT.md) | — | — | Problem 1.2 (the FPL problem, now answered) |
+| Conjecture 1.4 | c_ball → ∞ | — | — | — | Conjecture 1.3 |
+| Theorems E, F, G | natural classes; balls; small λ | — | — | — | Theorems C, D, E |
+| Remark 4.1 | Besicovitch and the comparisons | Prop. B12 (comparisons) | — | m9 | Remark 4.1 |
+| Remark 4.2 | duality | B2 | — | — | Remark 4.2 |
+| Definition 5.1 | crossing and inside certificates | §1 | R1, R4 | VALID | — |
+| Lemma 5.2 | weak duality, with Borel measures on the cubes | B2, with B1's measure class | R1(a) (part) | m2 | Remark 4.2 (heuristic) |
+| Lemma 5.3 | certificate ⇒ LSA fails, with a mollified version | B8 | R4 | m8 | — |
+| Lemma 5.4 | slicing of certificates | replaces B6 and B7 | R3, adapted from covers to certificates | m1, m6 (superseded) | — |
+| Remark 5.5 | thresholds for products | B6 | — | m1 | — |
+| Lemma 5.6 | finite reduction | B3 | R1(b) (per-side form followed) | m5 | — |
+| §5.5 | the certificates, their structure, the three checkers | §3.2–§3.5 | R2, R4 (statistics) | §3 | — |
+| §5.7, Table 2 | two-hole lattice LP; the relaxation of B4 | §3.1, B4 | — | i4 | — |
+| Lemma 6.1 | covering lemma | Prop. B12 | R6 | — | — |
+| Problem 10.1 | Trotter's set | — | — | — | Problem 9.1 |
+| Tables 1, 2, 3 | FPL LP tests; two-hole LP; ball indicator | §3.1 (Table 2) | — | — | Tables 1, —, 2 |
+| §6, §7, §8, §9, §10, §11 | covering; classes; balls; small λ; open problems; computations | | | | —, §6, §7, §8, §9, §10 |
+
+Not used in version 2:
+- Lemma B1 (crossing cubes are useless in the limit η → 0) and its blind form R1(a);
+- Lemma B9 (existence of crossing certificates, by compactness);
+- the measure-partition slicing of B7;
+- the monotonicity in n of C_LSA (part of Cor. B10);
+- the strong-duality sentence of B4 (hostile i4).
+
+## Hostile-fix table (`audit_hostile_B.md`, m1–m10)
+
+| fix | item | location (version 2) | done |
+|---|---|---|---|
+| m1 | B6: the prism threshold is slightly too small | Remark 5.5 | Yes, in general form: (1 − D/L)^k ≥ 1 − kD/L, so L > 2Dk(1+δ)/δ suffices. That is L > 1.4573·10⁶·k (for instance L ≥ 1.5·10⁶·k, the audit's value for k = n − 2) for the inside certificate, and L > 1.7606·10⁷·k for the crossing one. The proofs in the paper need no threshold, because Lemma 5.4 puts the value 1 on S ∖ (V×Y). |
+| m2 | B1: the limit measure need not be finite | Lemma 5.2 | Yes: Borel measures μ on the cubes with ∫\|Q\| dμ < ∞ (σ-finite), and weak duality by Tonelli. |
+| m3 | B1 step 4 uses the untruncated coverage | — | Not applicable: Lemma B1 is not used (flag 1). |
+| m4 | B1 step 5: the role of \|∂U\| = 0 is misplaced | — | Not applicable as written, since B1 is not used (flag 1). Null boundaries enter where they are needed: in Theorem D(a), covering int V covers V up to ∂V; in Lemma 5.3(b), \|V_ε\| ↓ \|V\|. |
+| m5 | B3(b): "the (m+2)×(m+2) block" is ambiguous | Lemma 5.6(b) | Yes: the cells met have indices −1, …, m in each oriented coordinate for θ ∈ [0,1), and −1, …, m+1 at θ = 1. |
+| m6 | B7: three omitted details | Lemma 5.4 | Superseded (flag 1). B7, the slicing of measure partitions, is replaced by the slicing of certificates, which needs no measure class, Tonelli step or push-forward. The set identity S ∩ (ℝ^d × A) = V × A is a hypothesis of Lemma 5.4 and is checked for S_* in the proof of Theorem C(c). |
+| m7 | B9 step 3: the limit argument needs a truncation | — | Not applicable: B9 is not used, because the crossing certificate is explicit (flag 1). |
+| m8 | B8: the counterexample is a step function | Lemma 5.3(b), Theorem C(d) | Yes: mollify, f = w ∗ φ_ε with {Mf > 1} ⊂ V_ε and \|V_ε\| ↓ \|V\|. The statement is quantitative, and Theorem C(d) gives f ∈ C_c^+. |
+| m9 | B12: the comparisons need context | Remark 4.1; §1.3 after Theorem D; Theorem D(d) | Yes. Against [IJN17], with B(n) ≥ 2^n (the 2^n cubes of side 2 centred at (±1, …, ±1)): our bound is better iff (p−1)(1 − 2^{−n/2}) < 2^{−n/2} − 1/B(n), in particular for p < 1 + 2^{−n/2}, and it is trivial for p ≥ 2^{n/2}/(2^{n/2}−1). Lerner's [Le26] lower bound is conditional on B_n > 2^{n/2}, and is then weaker iff λ < (2^{−n/2} − B_n^{−1})/(1 − B_n^{−1}). Planar positivity is already known qualitatively from [Zb21]. |
+| m10 | inconsistent novelty labels | §1.4 | Yes, except for the finite reduction (flag 2). Weak duality and certificate ⇒ LSA failure are "known in substance"; slicing is "routine methods, new in this form"; Theorems C and D are "new as far as we can tell", with D "may be folklore". |
+
+## Blind arguments and statistics adopted (`blind_reconstruction_B.md`)
+
+- R1(b), the per-side finite reduction, becomes Lemma 5.6: faces of the arrangement {a, a+s, b, b+s ∈ ℤ}, bilinearity on
+  faces, a maximum at a lattice-vertex square, and the vertex test 4(1−c)(Σ−m²) + (ρ−2m)² ≤ 0 in integers scaled by 2^40.
+- R3 becomes Lemma 5.4, adapted from covers to certificates. This gives the explicit excess \|Y\|(∫w − \|V\|) and the
+  quantitative polycube-ball bound.
+- R4 gives Lemma 5.3 and the crossing statistics.
+- R5 gives Theorem C(e): corner squares in an ε-grid. The values κ = 10⁻⁶ and D_0 = 2^{−14} were chosen here, within the
+  blind's ranges.
+- R6 gives Lemma 6.1: a stopping time with density threshold 2^{−n/2} and cubes N(P) of side √2·ℓ(P). The local version
+  (Ω = Q_0), used for Theorem D(d), was added here.
+- Checker statistics in §5.5 are from `blind_check_out.txt` and `blind_check_details_out.txt`:
+  - inside: 65,528 families (7,313 with an interior vertex) and 32,503 integer squares;
+  - crossing: 52,288,872 families (835,936 crossing a hole, 51,387,408 leaving [0,128]²);
+  - maximal excess exactly 0 in both modes;
+  - cells touching ∂V or a hole have w ≤ 1 − 2⁻²⁰, which handles sides < 1.
+- The restricted threshold t ≤ 0.7506 (= 1/W, W = 698525/2^19) is used in §5.6 and §10.
+
+## Reruns for version 2 (single-threaded, `nice -n 10`)
+
+| run | output in `code/` | result |
+|---|---|---|
+| `verify_certificate.py` (constructor) on the three certificates | `v2_rerun_verify.txt` | all valid; ∫w = 8590395169/524288 (margin 2.878481), 17178021817/1048576 (0.238214), 603894075/65536 (0.692307); the JSON lines are identical to `verify_*.json` |
+| `exact_check.py` (hostile), inside and crossing | `v2_rerun_exact_check.txt` | 0 violations; same exact sums; maximal candidate values −865589/1051117748224 and −24797/50385125376; identical to `exact_inside_L128.txt` and `exact_cross_L128.txt` apart from the file path and the timing |
+| `blind_check.py` (blind) | `v2_rerun_blind_check.txt` | 0 violating families; margins 1509153/524288 and 249785/1048576; output byte-identical to `blind_check_out.txt` |
+| `test_pricing.py` (constructor), with the shipped inside certificate as the dual | `test_pricing.txt` | maximum over lattice-corner squares 0.0; brute-force best −2.4·10⁻⁹ over 70,313 admissible random squares |
+
+Not rerun:
+- the LP and column-generation runs (`run_cg.py`, `fpl_crossing_cg.py`, `run_twohole.py`), `certify_dual.py`,
+  `crosscheck_certificate.py` and `check_prop_b12.py`;
+- the hostile mutation, random-square, rectangle and block-rule scripts;
+- the blind details, categories, off-lattice and pure-holes scripts.
+
+Their stored outputs are cited.
+
+## Flagged items (version 2)
+
+1. **Hostile fixes m3, m4, m6 and m7 were not applied as written.** They repair Lemmas B1, B7 and B9, which version 2 does
+   not use. As in the blind reconstruction, version 2 relies on explicit certificates and on the slicing of certificates.
+   - Lemma B1 (or blind R1(a)) would show that the inside certificate alone excludes (FPL_1). The paper does not claim
+     this. It derives the failure of (FPL_{2,1}) from the crossing certificate, which is Theorem C(b).
+   - Theorem C(a) is stated only for covers by squares inside V_* that meet ∂V_*.
+2. **Novelty label of the finite reduction.**
+   - The task says "Lemmas B1–B4 (duality and the finite check) are known in substance; Lemma B3 is the finite
+     reduction". The hostile fix m10 instead labels B3 "new in this form; routine methods".
+   - The paper follows the task, which is also the more conservative label. §1.4 calls weak duality (Lemma 5.2),
+     certificate ⇒ LSA failure (Lemma 5.3) and the finite reduction (Lemma 5.6) known in substance, and the slicing of
+     certificates (Lemma 5.4) "routine methods, new in this form".
+3. **Quantitative statements new in this write-up** (marked ‡ in the paper). They were derived here from the verified
+   certificates by the methods of the second pass, and neither pass checked them in this form:
+   - Theorem C(c): the polycube ball S_* = V_*×[0,385] ∪ [0,128]²×[385,386] has \|S_*\| = 6,323,454 and violates
+     (FPL_C) for C < 1 + 4.85·10⁻⁶, via Lemma 5.4 with Y = [128,257]. That some polycube ball violates (FPL_1) is B7,
+     which the hostile audit found valid with fixes.
+   - Theorem C(d): the quantitative form, LSA_C fails for every C < 1 + 1.454·10⁻⁵. The case C = 1 is verified (B8, R4).
+   - Theorem C(e): C_n(λ) ≤ (1 − 9·10⁻⁶)/λ, from \|E\| ≥ 16382.152t and a ratio of at most (1 − 9.2·10⁻⁶)/t. The
+     statement C_n(λ) < 1/λ is verified.
+   - §5.2: κ(V_*) ≤ \|V_*\| + 1, from Trotter's Theorem 2 after filling one hole.
+   - Theorem D(d), C_n(λ) ≥ 1/(2^{n/2}λ), is marked † (the hostile audit checked the local version of B12; the blind
+     reconstruction proved only the global R6). Its proof in the paper, via the local version (Ω = Q_0) of Lemma 6.1,
+     was written here.
+4. **Certificate description** in §5.5 (counts of cells near 1, below 1/2 and above 3/2; the range of the crossing
+   certificate).
+   - These counts were computed here from the files, and they depend on the tolerance used.
+   - The certificate is *nearly* symmetric, not exactly mirror-symmetric as `constructor_B.md` says.
+   - Only 69 of the 332 inside values above 3/2 lie on the lines through the holes. The paper therefore says only that the
+     largest values lie on those lines.
+5. **Table 2** (two-hole lattice LP) reproduces the constructor's floating-point solver output (`twohole_*_jsonl.txt`). It is
+   not rerun and is labelled as evidence.
+6. **`check_prop_b12.py`** tests the constructor's version of the cover, not the blind stopping time used in the proof of
+   Theorem D. The paper says so.
+7. **Lerner's C_n(λ).** The definition (1.2), and the remark that Lerner's lower bound needs B_n > 2^{n/2}, follow
+   `constructor_B.md` and the hostile audit (§5, m9), which read [Le26]. [Le26] was not re-read for version 2.
+8. **Changes to the copied code.**
+   - Seven scripts were edited only in their paths, so that they run from `code/`: `exact_check.py` (docstring only),
+     `mutation_and_random.py`, and the five `blind_check*.py`.
+   - `README_code_B.md` (from `code_B/README.md`) was edited only in the file names.
+   - Files were renamed when copied: `.out` → `.txt`, `.log` → `_log.txt`, `.jsonl` → `_jsonl.txt`.
+   - The constructor's `.json` outputs keep their extension, as in version 1.
+   - Running the scripts created `code/__pycache__`, which was deleted.
+9. **Page count:** 20 pages, up from 12 in version 1.
+
+## Files and checksums (version 2)
+
+| file | md5 | notes |
+|---|---|---|
+| `main.tex` | `d14b82cdc8ad0a9afdf3181d1fb3ec11` | amsart, 686 lines |
+| `main.pdf` | `c5363898da4a3176d3250f59ec051263` | **20 pages** |
+| `STATUS.md` | | this file |
+| `code/` | | 144 files (53 `.py`, 60 `.txt`, 29 `.json`, 2 `.md`), 768,719 bytes in total; the largest is 147,737 bytes (`cert_cross_L128_g16_h1.txt`); 68 files are new, listed below; the 76 version 1 files are unchanged |
+
+### New code files (`code/`, md5) and origin
+
+| file in `code/` | md5 | origin | source | source md5 | status |
+|---|---|---|---|---|---|
+| `README_code_B.md` | `1a3c30f6e592e48deb357d32874feba6` | constructor B | `code_B/README.md` | `4e05e9de7e01fe3fe2159a4676ba3880` | modified: file names |
+| `cert_cross_L128_g16_h1.txt` | `9c9bbc0744f1727c15418dadfee95192` | constructor B | `code_B/cert_cross_L128_g16_h1.txt` | `9c9bbc0744f1727c15418dadfee95192` | identical |
+| `cert_inside_L128_g16_h1.txt` | `c07bf27255b91bdb29600939e0f7aef1` | constructor B | `code_B/cert_inside_L128_g16_h1.txt` | `c07bf27255b91bdb29600939e0f7aef1` | identical |
+| `cert_inside_L96_g12_h1.txt` | `03d4edf5f8675b8452848d0727626ee0` | constructor B | `code_B/cert_inside_L96_g12_h1.txt` | `03d4edf5f8675b8452848d0727626ee0` | identical |
+| `certify_cross_L128_g16_h1.json` | `8d89396760911cc6793b9be3fadcfffc` | constructor B | `code_B/certify_cross_L128_g16_h1.json` | `8d89396760911cc6793b9be3fadcfffc` | identical |
+| `certify_dual.py` | `85028cf3b922487ba4e6d0e39538cb18` | constructor B | `code_B/certify_dual.py` | `85028cf3b922487ba4e6d0e39538cb18` | identical |
+| `certify_inside_L128_g16_h1.json` | `c9e76a830ddd4dc377bf7637cd87509e` | constructor B | `code_B/certify_inside_L128_g16_h1.json` | `c9e76a830ddd4dc377bf7637cd87509e` | identical |
+| `certify_inside_L80_g12_h1.json` | `1598a67cf74087449026875150965795` | constructor B | `code_B/certify_inside_L80_g12_h1.json` | `1598a67cf74087449026875150965795` | identical |
+| `certify_inside_L96_g12_h1.json` | `7a07b5390d8a3e8af5eb1a1b61d3b5f8` | constructor B | `code_B/certify_inside_L96_g12_h1.json` | `7a07b5390d8a3e8af5eb1a1b61d3b5f8` | identical |
+| `cg_L128_g16_h1_log.txt` | `f168edd10ceb7cc6b353467102930924` | constructor B | `code_B/cg_L128_g16_h1.log` | `f168edd10ceb7cc6b353467102930924` | identical (renamed) |
+| `cg_L80_g12_h1_log.txt` | `2488aea33a2929fd8f2dda678941939d` | constructor B | `code_B/cg_L80_g12_h1.log` | `2488aea33a2929fd8f2dda678941939d` | identical (renamed) |
+| `cg_L96_g12_h1_log.txt` | `29dd274aea42444ef1d359effc774303` | constructor B | `code_B/cg_L96_g12_h1.log` | `29dd274aea42444ef1d359effc774303` | identical (renamed) |
+| `cgcross_L128_g16_h1_log.txt` | `9e6e46f6ed7c9bdd1da26f8186c35159` | constructor B | `code_B/cgcross_L128_g16_h1.log` | `9e6e46f6ed7c9bdd1da26f8186c35159` | identical (renamed) |
+| `check_prop_b12.json` | `7d799a528c135e6f52558ce0a7e67252` | constructor B | `code_B/check_prop_b12.json` | `7d799a528c135e6f52558ce0a7e67252` | identical |
+| `check_prop_b12.py` | `b791c294b3e0b326663c63e18da46c02` | constructor B | `code_B/check_prop_b12.py` | `b791c294b3e0b326663c63e18da46c02` | identical |
+| `crosscheck_certificate.py` | `181b4cda8ee1ab47893e35f261daacf8` | constructor B | `code_B/crosscheck_certificate.py` | `181b4cda8ee1ab47893e35f261daacf8` | identical |
+| `crosscheck_cross_L128_g16_h1.json` | `9e3de78fc6d946c6bd442f0e4901d30f` | constructor B | `code_B/crosscheck_cross_L128_g16_h1.json` | `9e3de78fc6d946c6bd442f0e4901d30f` | identical |
+| `crosscheck_cross_L128_g16_h1_2M.json` | `165500c95fbbf6a7a9a2b794ca289732` | constructor B | `code_B/crosscheck_cross_L128_g16_h1_2M.json` | `165500c95fbbf6a7a9a2b794ca289732` | identical |
+| `crosscheck_inside_L128_g16_h1.json` | `00bb6b3efdda6e7808125abff0ef8b0b` | constructor B | `code_B/crosscheck_inside_L128_g16_h1.json` | `00bb6b3efdda6e7808125abff0ef8b0b` | identical |
+| `crosscheck_inside_L128_g16_h1_2M.json` | `42c3fbc0e00b543e0aed29add4081eee` | constructor B | `code_B/crosscheck_inside_L128_g16_h1_2M.json` | `42c3fbc0e00b543e0aed29add4081eee` | identical |
+| `crosscheck_inside_L96_g12_h1.json` | `023f14c3ade46b8e946ee2cb9e618252` | constructor B | `code_B/crosscheck_inside_L96_g12_h1.json` | `023f14c3ade46b8e946ee2cb9e618252` | identical |
+| `fpl_continuum_cg.py` | `ee55163dbe2aec28dd1c91d96c942319` | constructor B | `code_B/fpl_continuum_cg.py` | `ee55163dbe2aec28dd1c91d96c942319` | identical |
+| `fpl_crossing_cg.py` | `677e75bfd25af5b4e7af4de1c64186e4` | constructor B | `code_B/fpl_crossing_cg.py` | `677e75bfd25af5b4e7af4de1c64186e4` | identical |
+| `fpl_diff_lp.py` | `ab9ac6529d12f9ed6181ba189061250c` | constructor B | `code_B/fpl_diff_lp.py` | `ab9ac6529d12f9ed6181ba189061250c` | identical |
+| `run_cg.py` | `30fef6a1a3dc72119e3c6dcfdb6bdce3` | constructor B | `code_B/run_cg.py` | `30fef6a1a3dc72119e3c6dcfdb6bdce3` | identical |
+| `run_twohole.py` | `b6b465b1ebfafb76c2d57a239ddc135d` | constructor B | `code_B/run_twohole.py` | `b6b465b1ebfafb76c2d57a239ddc135d` | identical |
+| `test_pricing.py` | `692505051a0f5b38c00d0c049a7be0bf` | constructor B | `code_B/test_pricing.py` | `692505051a0f5b38c00d0c049a7be0bf` | identical |
+| `twohole_runs_jsonl.txt` | `b9cfcdda062e5b132afdb31a80733670` | constructor B | `code_B/twohole_runs.jsonl` | `b9cfcdda062e5b132afdb31a80733670` | identical (renamed) |
+| `twohole_scan_jsonl.txt` | `bb3f8d641dbc2afde691830fe24fcd80` | constructor B | `code_B/twohole_scan.jsonl` | `bb3f8d641dbc2afde691830fe24fcd80` | identical (renamed) |
+| `verify_certificate.py` | `667ad0539f27544279854832baa228a9` | constructor B | `code_B/verify_certificate.py` | `667ad0539f27544279854832baa228a9` | identical |
+| `verify_cross_L128_g16_h1.json` | `57d17f4009015d67256ca3ca4d4ddb89` | constructor B | `code_B/verify_cross_L128_g16_h1.json` | `57d17f4009015d67256ca3ca4d4ddb89` | identical |
+| `verify_inside_L128_g16_h1.json` | `7d99b11e70f04c1d0ced7ae910aff8e1` | constructor B | `code_B/verify_inside_L128_g16_h1.json` | `7d99b11e70f04c1d0ced7ae910aff8e1` | identical |
+| `verify_inside_L96_g12_h1.json` | `d4020f4fb3339022f1cd1d46d7025da0` | constructor B | `code_B/verify_inside_L96_g12_h1.json` | `d4020f4fb3339022f1cd1d46d7025da0` | identical |
+| `count_block_rule.py` | `c7ca9103ded000f1aa326d9d0360cc15` | hostile B | `code_hostile_B/count_block_rule.py` | `c7ca9103ded000f1aa326d9d0360cc15` | identical |
+| `count_block_rule_inside.txt` | `493e8bc8057b096f9eb50b14bcd6a294` | hostile B | `code_hostile_B/count_block_rule_inside.out` | `493e8bc8057b096f9eb50b14bcd6a294` | identical (renamed) |
+| `exact_check.py` | `1eb75271e5b982a66d164e57b0948901` | hostile B | `code_hostile_B/exact_check.py` | `808aa4af0df4f698aeead5b22bf7e111` | modified: paths |
+| `exact_cross_L128.txt` | `8b35c80cb60904bfa2d5d8e253f76e0c` | hostile B | `code_hostile_B/exact_cross_L128.out` | `8b35c80cb60904bfa2d5d8e253f76e0c` | identical (renamed) |
+| `exact_inside_L128.txt` | `4c0a35feb7f9c811e2da976fe906b48e` | hostile B | `code_hostile_B/exact_inside_L128.out` | `4c0a35feb7f9c811e2da976fe906b48e` | identical (renamed) |
+| `mutation_and_random.py` | `1dd1fc9669be10825024523008425b83` | hostile B | `code_hostile_B/mutation_and_random.py` | `1cacaadd96794f7f926dbd179c69cae4` | modified: paths |
+| `mutrand_cross_L128.txt` | `c371ef1988f71a5f52cce94fba4b5fde` | hostile B | `code_hostile_B/mutrand_cross_L128.out` | `c371ef1988f71a5f52cce94fba4b5fde` | identical (renamed) |
+| `mutrand_inside_L128.txt` | `555c8b50c6ead29258cff0114951c5bd` | hostile B | `code_hostile_B/mutrand_inside_L128.out` | `555c8b50c6ead29258cff0114951c5bd` | identical (renamed) |
+| `numbers_check.txt` | `49f648ee19416d25162524a9b8251fbe` | hostile B | `code_hostile_B/numbers_check.out` | `49f648ee19416d25162524a9b8251fbe` | identical (renamed) |
+| `numbers_check.py` | `24ddc483b89078ac3a91a59637ff5526` | hostile B | `code_hostile_B/numbers_check.py` | `24ddc483b89078ac3a91a59637ff5526` | identical |
+| `rectangle_consistency.py` | `12cdfd04d57dd14c622479da09c1e132` | hostile B | `code_hostile_B/rectangle_consistency.py` | `12cdfd04d57dd14c622479da09c1e132` | identical |
+| `rectangle_consistency_cross.txt` | `bb33682046f462359b4d89925f5bb521` | hostile B | `code_hostile_B/rectangle_consistency_cross.out` | `bb33682046f462359b4d89925f5bb521` | identical (renamed) |
+| `rerun_verify_cross_L128.txt` | `133ba36f55bc2d85aa15b2bd23700f9c` | hostile B | `code_hostile_B/rerun_verify_cross_L128.out` | `133ba36f55bc2d85aa15b2bd23700f9c` | identical (renamed) |
+| `rerun_verify_inside_L128.txt` | `d6070730cdf0dce10ed714502a0959c1` | hostile B | `code_hostile_B/rerun_verify_inside_L128.out` | `d6070730cdf0dce10ed714502a0959c1` | identical (renamed) |
+| `test_exact_check.txt` | `e3060e01deffcae5b9c5d546ba7c1f87` | hostile B | `code_hostile_B/test_exact_check.out` | `e3060e01deffcae5b9c5d546ba7c1f87` | identical (renamed) |
+| `test_exact_check.py` | `820c71e7a7e64be79036cc95f9973c0f` | hostile B | `code_hostile_B/test_exact_check.py` | `820c71e7a7e64be79036cc95f9973c0f` | identical |
+| `blind_check.py` | `fece7c0b46bb77f3c19aa291428d279b` | blind B | `code_blind_B/blind_check.py` | `e2383481d5ea5b162bb0a5958bb435a3` | modified: paths |
+| `blind_check_categories.py` | `c82bbe60bf5cd588af89ee3395579f99` | blind B | `code_blind_B/blind_check_categories.py` | `23186377e4282979e64cd9565e973d0a` | modified: paths |
+| `blind_check_categories_log.txt` | `a8ada90d4ec25372903bd2568e0251da` | blind B | `code_blind_B/blind_check_categories_log.txt` | `a8ada90d4ec25372903bd2568e0251da` | identical |
+| `blind_check_categories_out.txt` | `a12e6eccddfa27e075a924626979982b` | blind B | `code_blind_B/blind_check_categories_out.txt` | `a12e6eccddfa27e075a924626979982b` | identical |
+| `blind_check_details.py` | `7c68523d92fc93ba03f287a553a10e9b` | blind B | `code_blind_B/blind_check_details.py` | `c19d24b21233ed289eebd0bca482832e` | modified: paths |
+| `blind_check_details_log.txt` | `88d689e828e6eb2b508c94f6808c980a` | blind B | `code_blind_B/blind_check_details_log.txt` | `88d689e828e6eb2b508c94f6808c980a` | identical |
+| `blind_check_details_out.txt` | `a4d604f1e513a7be6127c5cdedf1855b` | blind B | `code_blind_B/blind_check_details_out.txt` | `a4d604f1e513a7be6127c5cdedf1855b` | identical |
+| `blind_check_holes_pure.py` | `2387973e2db377c93b9ed190fc46e7bc` | blind B | `code_blind_B/blind_check_holes_pure.py` | `db99817f9bdb11266514e4e1480c729f` | modified: paths |
+| `blind_check_holes_pure_log.txt` | `6b2049f03c5cc09b9a7f1c92cf88220b` | blind B | `code_blind_B/blind_check_holes_pure_log.txt` | `6b2049f03c5cc09b9a7f1c92cf88220b` | identical |
+| `blind_check_holes_pure_out.txt` | `c87b753732465632845e0b16b7afb622` | blind B | `code_blind_B/blind_check_holes_pure_out.txt` | `c87b753732465632845e0b16b7afb622` | identical |
+| `blind_check_log.txt` | `ca80dbb792852512575f31994d54de39` | blind B | `code_blind_B/blind_check_log.txt` | `ca80dbb792852512575f31994d54de39` | identical |
+| `blind_check_offlattice.py` | `a046d526ce16617dcb3bc62762c53e5f` | blind B | `code_blind_B/blind_check_offlattice.py` | `89f8edf0e30bea597c9342a630e9b8ae` | modified: paths |
+| `blind_check_offlattice_log.txt` | `4a540f244f408213bd495cc2ed62e613` | blind B | `code_blind_B/blind_check_offlattice_log.txt` | `4a540f244f408213bd495cc2ed62e613` | identical |
+| `blind_check_offlattice_out.txt` | `fe8bb029e9fec165b2356f7eea47be2f` | blind B | `code_blind_B/blind_check_offlattice_out.txt` | `fe8bb029e9fec165b2356f7eea47be2f` | identical |
+| `blind_check_out.txt` | `2a6d58da548f85b4fd64057de0269e4f` | blind B | `code_blind_B/blind_check_out.txt` | `2a6d58da548f85b4fd64057de0269e4f` | identical |
+| `v2_rerun_verify.txt` | `56ad5dda61a6fec675b87cf994b8d7e3` | this paper | `rerun (§11)` | — | new |
+| `v2_rerun_exact_check.txt` | `096d45ef9cc10938356665c93bfb7349` | this paper | `rerun (§11)` | — | new |
+| `v2_rerun_blind_check.txt` | `cc5c518f122e5e8ca38d1062b3b63b4a` | this paper | `rerun (§11)` | — | new |
+| `test_pricing.txt` | `cd6595ae8a52b83b5bbc2f5bfcf33f72` | this paper | `test_pricing.py` on the inside certificate | — | new |
+
+# Version 1 (FINAL, Paper 93), Revision 1 — record
+
 Status: **FINAL (version 1, revision 1; 2026-12-09 15:49 PT). Passed both paper audits: audit 1 (`AUDIT_paper_1.md`) PASS WITH FIXES → confirmation PASS; audit 2 (`AUDIT_paper_2.md`) PASS WITH FIXES → confirmation PASS (sections "Confirmation round (revision 1)"); `main.tex` md5 `37e0613f4a3393bed4ad152c3c01a2e1`, `main.pdf` md5 `023a17b6922abe35f8f6ea74c6e34775`, 12 pp.** Paper 93.
 
-**Version 2 (Revision 1), 2026-12-09.** All required fixes of the two paper audits (`AUDIT_paper_1.md` F1–F11,
-`AUDIT_paper_2.md` R1–R14, both PASS WITH FIXES, committed in 7eeef164) are applied; see "Revision 1" below. Version 1 was
-written earlier the same day. No git writes were made; the audit files were not touched.
+**Version 1, Revision 1 (FINAL, Paper 93), 2026-12-09.** All required fixes of the two paper audits (`AUDIT_paper_1.md` F1–F11,
+`AUDIT_paper_2.md` R1–R14, both PASS WITH FIXES, committed in 7eeef164) are applied; see "Version 1, Revision 1" below. The
+unrevised version 1 was written earlier the same day. No git writes were made; the audit files were not touched.
 
 - Title: *Lower bounds for uncentered maximal functions over cubes and balls: dimension dependence and a fractional tiling
   problem*.
@@ -18,15 +308,15 @@ written earlier the same day. No git writes were made; the audit files were not 
   `pdfinfo`). Acknowledgment exactly "This work was done with Grok Bot and Cursor agents." No other company or product names,
   no e-mails, addresses, affiliations or `\thanks` (grep of `main.tex` and `code/`; only the acknowledgment matches).
 
-## Revision 1 (version 2)
+## Version 1, Revision 1
 
 Inputs, read in full and not modified: `AUDIT_paper_1.md` (md5 `d70c2f1dbd50cc9e4eb06d318705e698`, F1–F11 and optional
 suggestions 1–10) and `AUDIT_paper_2.md` (md5 `537135149ec21aa4c92ca7f186d8ecbe`, R1–R14 and O1–O8). Overlapping fixes
-were merged: F1 with R2a, F2 with R1, F3 with O4, F5 with R9, F6 = O8, and F7a with R14. Locations refer to version 2.
+were merged: F1 with R2a, F2 with R1, F3 with O4, F5 with R9, F6 = O8, and F7a with R14. Locations refer to version 1, revision 1.
 
 ### Fix table
 
-| audit | item | location (version 2) | done |
+| audit | item | location (version 1, revision 1) | done |
 |---|---|---|---|
 | 1 | F1 (merged with 2 R2a) | §1.3, paragraph after Theorem B | yes, merged: "elementary and known in substance" (R2a); "the higher-dimensional form of the rising sun argument"; Trotter [§4] records that the problems were proposed by Bennett and Sharpley, who tried to extend the one-dimensional tiling result; "he states no maximal inequality" (F1) |
 | 1 | F2 (merged with 2 R1) | §5.1, quotation from Trotter §4 | yes: the quotation is verbatim as given by both audits ("elementary result", "subset $S$", "boundary of $S$"); the next sentence is R1's ("the mechanism of the rising sun proof of Lerner's inequality and of (FPL_{1,1})") with F2's "in substance"; also "we do not know whether Bennett and Sharpley had a maximal inequality in mind" |
@@ -39,7 +329,7 @@ were merged: F1 with R2a, F2 with R1, F3 with O4, F5 with R9, F6 = O8, and F7a w
 | 1 | F8 | §1.3, after Theorem E | yes, with the attribution asked for in the revision request: "The elementary bound (1+λ)^n − 1 for (b), which was noted in the openness check of this project and which we did not find in the literature, follows from … and M_0 f = f for this f." |
 | 1 | F9a, F9b, F9c | abstract; §1.3 after Theorem D; §7.1 | yes, verbatim; the n = 2 slab values were recomputed: 4.6747, 2.9835 (and 1.7977 > 5/3 at p = 4) in `code/ball_slab_gl.txt` |
 | 1 | F10 | §7.1 | yes, verbatim (rates 1.6109, 1.5325, 1.4469 at n = 320 recomputed in `code/ball_rates.txt`); one sentence added after it, marked ‡: the heuristic limiting radius √(1+(1+√(1−q))²/q) and the limiting rates 1.612, 1.540, 1.466 (recomputed, `code/ball_rates.py`) |
-| 1 | F11 | §7.1 | yes, verbatim; my Gauss–Legendre recomputation (`code/ball_slab_gl.py`) gives 2.2119, 1.4066, 0.8350 (n = 10), 2.2249, 1.4059, 0.8203 (n = 100), 2.2274, 1.4064, 0.8188 (n = 800), which round to the audit's values; the version 1 trapezoid values were 0.28–0.32% high at p = 4; §10 lists the new script |
+| 1 | F11 | §7.1 | yes, verbatim; my Gauss–Legendre recomputation (`code/ball_slab_gl.py`) gives 2.2119, 1.4066, 0.8350 (n = 10), 2.2249, 1.4059, 0.8203 (n = 100), 2.2274, 1.4064, 0.8188 (n = 800), which round to the audit's values; the unrevised version 1 trapezoid values were 0.28–0.32% high at p = 4; §10 lists the new script |
 | 2 | R1 | §5.1 | yes, see F2 |
 | 2 | R2a | §1.3 | yes, see F1 |
 | 2 | R2b | §1.4, credits | yes, verbatim |
@@ -129,15 +419,15 @@ were merged: F1 with R2a, F2 with R1, F3 with O4, F5 with R9, F6 = O8, and F7a w
 
 | file | md5 | notes |
 |---|---|---|
-| `main.tex` | `37e0613f4a3393bed4ad152c3c01a2e1` | amsart, 468 lines (version 2) |
-| `main.pdf` | `023a17b6922abe35f8f6ea74c6e34775` | **12 pages** (version 2) |
+| `main.tex` | `37e0613f4a3393bed4ad152c3c01a2e1` | amsart, 468 lines (version 1, revision 1) |
+| `main.pdf` | `023a17b6922abe35f8f6ea74c6e34775` | **12 pages** (version 1, revision 1) |
 | `STATUS.md` | | this file |
 | `code/` | full list at the end | 76 text files (32 `.py`, 27 `.txt`, 16 `.json`, 1 `.md`), 235 KB, largest 33 KB |
 
-Version 1: `main.tex` `e0cb2ad0c73ab104a38942ab3caf643a`, `main.pdf` `48462aefbb859ede9cd0914e49c2e904` (12 pages),
+Unrevised version 1: `main.tex` `e0cb2ad0c73ab104a38942ab3caf643a`, `main.pdf` `48462aefbb859ede9cd0914e49c2e904` (12 pages),
 `STATUS.md` `853bbc567a0dffc32a7a5d4b3dbe2bfb`.
 
-- Build (version 2): pdfTeX 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian), four passes in the fresh scratch directory
+- Build (version 1, revision 1): pdfTeX 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian), four passes in the fresh scratch directory
   `/tmp/umd-build-r1`; only `main.pdf` was copied back. No undefined references or citations, no "??" in the PDF, no
   multiply defined labels, **no overfull or underfull boxes at all**, no LaTeX warnings. Author line and acknowledgment
   unchanged; grep of `main.tex` and the new code files for company or product names matches only the acknowledgment.

@@ -1,0 +1,1 @@
+{"file": "cert_inside_L128_g16_h1.txt", "area": 16382, "LB": 16384.878480911255, "margin": 2.878480911254883, "w_zero_off_V": true, "w_nonneg": true, "w_max": 4.685786247253418, "float_price_best": 0.0, "brute_best": -2.3872560733773085e-09, "brute_arg": [112.50967933339493, 0.0, 0.05003218532965272], "brute_n_admissible": 1409529}
