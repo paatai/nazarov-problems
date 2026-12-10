@@ -121,3 +121,17 @@ The fourth sign-changing solution recorded above with ψ(0) = 28.5801478930871 (
 script (N = 320 and 384 agree to 7·10⁻¹⁷; paper audit 2 of version 2). Both paper audits also found that Remark 6.5(c) of the paper (constructor B's
 Rem. 2.4 alternative with α₀ ∈ (0, 3/4)) used the conditional bound |K| ≤ |B³| in its last step; a convexity argument (F(0) = F(α₀) = F(3/4) = 0 for the
 convex F ⟹ F′(0) = 0, then the equality case of the Jensen inequality) removes the dependence. The verdict is unchanged.
+
+## Fourth pass (constructor D, finished 2026-12-09 21:04 PT; `constructor_D.md`, 265 lines) — UNAUDITED
+Claims: §1 cancellation-free form (κ_i as variables: 14 polynomial equations (C_ij), (K_i), (L_ij), (D″_i) in 18 positive unknowns; F3 equivalent to its positive
+infeasibility; the d-free support evaluation (Ev_i)); **§4 Lemma F3 [proved]** by an exact Pólya-type certificate: S₃-symmetric polynomial multipliers of degree ≤ 2
+combine the 14 equations into Q with 677 monomials, total degree 4, all coefficients positive integers (min 2) (`code_D/cert_F3.json`, `code_D/verify_F3.py` prints
+VERIFIED; rerun by the coordinator: VERIFIED); stronger form: no solution with c, w^i_j > 0 and a, z, d ≥ 0; **§5 theorem: no body of type (𝒫₃) satisfies Π²K = cK**
+(conditional on constructor C's Lemma 2.1 and Prop. 2.2); §6 for n ≥ 4 the matching system closes (5n − 3 equations in 6n − 2 unknowns; checks in `pn_check.py`),
+contrary to C §4; [numerical] an n = 4 slice certificate in floating point only.
+
+## Launched (2026-12-09 21:06 PT): verification of the third and fourth passes together
+- Hostile audit CD (bc-227f0eca…) → `audit_hostile_CD.md` (code in `code_hostile_CD/`): constructor C's Lemma 2.1, Prop. 2.2, (R1)–(R4), Props 2.3–2.4, Cor. 2.5, §4; constructor D's
+  §1, the certificate (independent exact verifier), §5, §6.
+- Blind reconstruction CD, level 1 (`blind_statements_CD.md`: R1 structure of ΠK for (𝒫₃), R2 the finite system, R3 Lemma F3, R4 no (𝒫₃) fixed point, R5 the n ≥ 4
+  matching system; bc-cf2114fe…) → `blind_reconstruction_CD.md` (code in `code_blind_CD/`).
