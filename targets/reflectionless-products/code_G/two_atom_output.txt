@@ -1,0 +1,57 @@
+/workspace/targets/reflectionless-products/code_G/sym_cluster.py:22: RuntimeWarning: divide by zero encountered in power
+  ka = np.where(a != 0, np.sign(a) * np.abs(a) ** (-beta), 0.0)
+/workspace/targets/reflectionless-products/code_G/sym_cluster.py:22: RuntimeWarning: invalid value encountered in multiply
+  ka = np.where(a != 0, np.sign(a) * np.abs(a) ** (-beta), 0.0)
+/workspace/targets/reflectionless-products/code_G/sym_cluster.py:37: RuntimeWarning: overflow encountered in exp
+  wt = w * np.exp(kap * js * L)
+/workspace/targets/reflectionless-products/code_G/sym_cluster.py:38: RuntimeWarning: invalid value encountered in multiply
+  tot += np.sum(wt * pair(t, q, beta))
+/workspace/targets/reflectionless-products/code_G/sym_cluster.py:36: RuntimeWarning: overflow encountered in exp
+  q = th * np.exp(js * L)
+/workspace/targets/reflectionless-products/code_G/sym_cluster.py:36: RuntimeWarning: overflow encountered in multiply
+  q = th * np.exp(js * L)
+beta=0.3 lam=2 theta=lam^0.05 (1.0353): zeros (kappa, w, residual) = [(0.0109811, -1.01039, 5.7e-14)]; with w>0: []; with w>0 and kappa<=beta/2: []
+beta=0.3 lam=2 theta=lam^0.25 (1.1892): zeros (kappa, w, residual) = [(0.0864894, -1.04737, 7.1e-15), (1.1187054, -0.744413, 2.2e-16)]; with w>0: []; with w>0 and kappa<=beta/2: []
+beta=0.3 lam=2 theta=lam^0.5 (1.4142): zeros (kappa, w, residual) = [(0.15, -1.05336, 1.4e-14), (1.0046302, 1.41648, 1.6e-13)]; with w>0: [(1.0046302, 1.41648, 1.6e-13)]; with w>0 and kappa<=beta/2: []
+beta=0.3 lam=2 theta=lam^0.75 (1.6818): zeros (kappa, w, residual) = [(0.0864894, -1.01376, 7.1e-15), (1.1187054, -2.91709, 4.4e-15)]; with w>0: []; with w>0 and kappa<=beta/2: []
+beta=0.3 lam=2 theta=lam^0.95 (1.9319): zeros (kappa, w, residual) = [(0.0109811, -0.997282, 2.8e-14)]; with w>0: []; with w>0 and kappa<=beta/2: []
+beta=0.3 lam=4 theta=lam^0.05 (1.0718): zeros (kappa, w, residual) = [(0.0132874, -1.02071, 2.8e-14)]; with w>0: []; with w>0 and kappa<=beta/2: []
+beta=0.3 lam=4 theta=lam^0.25 (1.4142): zeros (kappa, w, residual) = [(0.0938795, -1.09186, 1.8e-15), (1.1100411, -0.513979, 4.7e-14)]; with w>0: []; with w>0 and kappa<=beta/2: []
+beta=0.3 lam=4 theta=lam^0.5 (2): zeros (kappa, w, residual) = [(0.1499973, -1.10957, 1.1e-14), (1.0148149, 2.02064, 4.1e-13)]; with w>0: [(1.0148149, 2.02064, 4.1e-13)]; with w>0 and kappa<=beta/2: []
+beta=0.3 lam=4 theta=lam^0.75 (2.8284): zeros (kappa, w, residual) = [(0.0938795, -1.04317, 0.0), (1.1100411, -9.06496, 6.8e-13)]; with w>0: []; with w>0 and kappa<=beta/2: []
+beta=0.3 lam=4 theta=lam^0.95 (3.7321): zeros (kappa, w, residual) = [(0.0132874, -0.997924, 1.4e-14)]; with w>0: []; with w>0 and kappa<=beta/2: []
+beta=0.3 lam=20 theta=lam^0.05 (1.1616): zeros (kappa, w, residual) = [(0.0163219, -1.04475, 7.1e-15)]; with w>0: []; with w>0 and kappa<=beta/2: []
+beta=0.3 lam=20 theta=lam^0.25 (2.1147): zeros (kappa, w, residual) = [(0.100497, -1.19434, 8.9e-16), (1.1171453, 0.125913, 7.2e-16)]; with w>0: [(1.1171453, 0.125913, 7.2e-16)]; with w>0 and kappa<=beta/2: []
+beta=0.3 lam=20 theta=lam^0.5 (4.4721): zeros (kappa, w, residual) = [(0.1473859, -1.24703, 4.4e-16), (1.0510926, 4.82782, 9.4e-13)]; with w>0: [(1.0510926, 4.82782, 9.4e-13)]; with w>0 and kappa<=beta/2: []
+beta=0.3 lam=20 theta=lam^0.75 (9.4574): zeros (kappa, w, residual) = [(0.100497, -1.13141, 8.9e-16), (1.1171453, 225.615, 1.3e-12)]; with w>0: [(1.1171453, 225.615, 1.3e-12)]; with w>0 and kappa<=beta/2: []
+beta=0.3 lam=20 theta=lam^0.95 (17.218): zeros (kappa, w, residual) = [(0.0163219, -1.00513, 0.0)]; with w>0: []; with w>0 and kappa<=beta/2: []
+beta=0.5 lam=2 theta=lam^0.05 (1.0353): zeros (kappa, w, residual) = [(0.0094177, -1.01753, 5.7e-14)]; with w>0: []; with w>0 and kappa<=beta/2: []
+beta=0.5 lam=2 theta=lam^0.25 (1.1892): zeros (kappa, w, residual) = [(0.1136633, -1.08836, 1.4e-14), (1.2473014, -0.763492, 7.3e-14)]; with w>0: []; with w>0 and kappa<=beta/2: []
+beta=0.5 lam=2 theta=lam^0.5 (1.4142): zeros (kappa, w, residual) = [(0.25, -1.09051, 1.8e-15), (1.0101573, 1.4192, 2.6e-14)]; with w>0: [(1.0101573, 1.4192, 2.6e-14)]; with w>0 and kappa<=beta/2: []
+beta=0.5 lam=2 theta=lam^0.75 (1.6818): zeros (kappa, w, residual) = [(0.1136633, -0.994131, 1.8e-14), (1.2473014, -3.10936, 2.4e-13)]; with w>0: []; with w>0 and kappa<=beta/2: []
+beta=0.5 lam=2 theta=lam^0.95 (1.9319): zeros (kappa, w, residual) = [(0.0094177, -0.989206, 2.8e-14)]; with w>0: []; with w>0 and kappa<=beta/2: []
+beta=0.5 lam=4 theta=lam^0.05 (1.0718): zeros (kappa, w, residual) = [(0.0131005, -1.0351, 1.4e-14)]; with w>0: []; with w>0 and kappa<=beta/2: []
+beta=0.5 lam=4 theta=lam^0.25 (1.4142): zeros (kappa, w, residual) = [(0.1347748, -1.1696, 1.8e-15), (1.2160861, -0.555177, 1e-13)]; with w>0: []; with w>0 and kappa<=beta/2: []
+beta=0.5 lam=4 theta=lam^0.5 (2): zeros (kappa, w, residual) = [(0.249995, -1.1892, 8.9e-16), (1.0288265, 2.04036, 2.1e-14)]; with w>0: [(1.0288265, 2.04036, 2.1e-14)]; with w>0 and kappa<=beta/2: []
+beta=0.5 lam=4 theta=lam^0.75 (2.8284): zeros (kappa, w, residual) = [(0.1347748, -1.03064, 1.8e-15), (1.2160861, -9.72132, 1.3e-12)]; with w>0: []; with w>0 and kappa<=beta/2: []
+beta=0.5 lam=4 theta=lam^0.95 (3.7321): zeros (kappa, w, residual) = [(0.0131005, -0.983793, 7.1e-15)]; with w>0: []; with w>0 and kappa<=beta/2: []
+beta=0.5 lam=20 theta=lam^0.05 (1.1616): zeros (kappa, w, residual) = [(0.018724, -1.07646, 7.1e-15)]; with w>0: []; with w>0 and kappa<=beta/2: []
+beta=0.5 lam=20 theta=lam^0.25 (2.1147): zeros (kappa, w, residual) = [(0.1555652, -1.35853, 4.4e-16), (1.2122522, 0.0529577, 1.5e-13)]; with w>0: [(1.2122522, 0.0529577, 1.5e-13)]; with w>0 and kappa<=beta/2: []
+beta=0.5 lam=20 theta=lam^0.5 (4.4721): zeros (kappa, w, residual) = [(0.2452076, -1.44381, 3.1e-14), (1.0906762, 5.12273, 4.5e-14)]; with w>0: [(1.0906762, 5.12273, 4.5e-14)]; with w>0 and kappa<=beta/2: []
+beta=0.5 lam=20 theta=lam^0.75 (9.4574): zeros (kappa, w, residual) = [(0.1555652, -1.17308, 2.2e-16), (1.2122522, 713.26, 9.6e-10)]; with w>0: [(1.2122522, 713.26, 9.6e-10)]; with w>0 and kappa<=beta/2: []
+beta=0.5 lam=20 theta=lam^0.95 (17.218): zeros (kappa, w, residual) = [(0.018724, -0.982572, 0.0)]; with w>0: []; with w>0 and kappa<=beta/2: []
+beta=0.8 lam=2 theta=lam^0.05 (1.0353): zeros (kappa, w, residual) = [(0.0054944, -1.02827, 6.8e-13)]; with w>0: []; with w>0 and kappa<=beta/2: []
+beta=0.8 lam=2 theta=lam^0.25 (1.1892): zeros (kappa, w, residual) = [(0.1187341, -1.16015, 0.0), (1.5042098, -0.776652, 7.1e-14)]; with w>0: []; with w>0 and kappa<=beta/2: []
+beta=0.8 lam=2 theta=lam^0.5 (1.4142): zeros (kappa, w, residual) = [(0.4, -1.1487, 2.7e-15), (1.0238231, 1.42594, 8.9e-15)]; with w>0: [(1.0238231, 1.42594, 8.9e-15)]; with w>0 and kappa<=beta/2: []
+beta=0.8 lam=2 theta=lam^0.75 (1.6818): zeros (kappa, w, residual) = [(0.1187341, -0.935894, 1.8e-15), (1.5042098, -3.65246, 2.6e-13)]; with w>0: []; with w>0 and kappa<=beta/2: []
+beta=0.8 lam=2 theta=lam^0.95 (1.9319): zeros (kappa, w, residual) = [(0.0054944, -0.976215, 4.5e-13)]; with w>0: []; with w>0 and kappa<=beta/2: []
+beta=0.8 lam=4 theta=lam^0.05 (1.0718): zeros (kappa, w, residual) = [(0.0094588, -1.05706, 5.7e-14)]; with w>0: []; with w>0 and kappa<=beta/2: []
+beta=0.8 lam=4 theta=lam^0.25 (1.4142): zeros (kappa, w, residual) = [(0.1673711, -1.31034, 3.6e-15), (1.4196593, -0.596259, 7.7e-14)]; with w>0: []; with w>0 and kappa<=beta/2: []
+beta=0.8 lam=4 theta=lam^0.5 (2): zeros (kappa, w, residual) = [(0.3999911, -1.3195, 0.0), (1.0570304, 2.08064, 9.2e-14)]; with w>0: [(1.0570304, 2.08064, 9.2e-14)]; with w>0 and kappa<=beta/2: []
+beta=0.8 lam=4 theta=lam^0.75 (2.8284): zeros (kappa, w, residual) = [(0.1673711, -0.962462, 1.8e-15), (1.4196593, -12.0029, 8.7e-13)]; with w>0: []; with w>0 and kappa<=beta/2: []
+beta=0.8 lam=4 theta=lam^0.95 (3.7321): zeros (kappa, w, residual) = [(0.0094588, -0.958503, 1.4e-14)]; with w>0: []; with w>0 and kappa<=beta/2: []
+beta=0.8 lam=20 theta=lam^0.05 (1.1616): zeros (kappa, w, residual) = [(0.0170922, -1.1262, 7.1e-15)]; with w>0: []; with w>0 and kappa<=beta/2: []
+beta=0.8 lam=20 theta=lam^0.25 (2.1147): zeros (kappa, w, residual) = [(0.2222206, -1.6672, 4.4e-16), (1.3774834, -0.0345295, 7.6e-16)]; with w>0: []; with w>0 and kappa<=beta/2: []
+beta=0.8 lam=20 theta=lam^0.5 (4.4721): zeros (kappa, w, residual) = [(0.3913609, -1.79716, 8.9e-16), (1.1576373, 5.66318, 5.6e-16)]; with w>0: [(1.1576373, 5.66318, 5.6e-16)]; with w>0 and kappa<=beta/2: []
+beta=0.8 lam=20 theta=lam^0.75 (9.4574): zeros (kappa, w, residual) = [(0.2222206, -1.16716, 4.4e-16), (1.3774834, -1794.56, 2.7e-11)]; with w>0: []; with w>0 and kappa<=beta/2: []
+beta=0.8 lam=20 theta=lam^0.95 (17.218): zeros (kappa, w, residual) = [(0.0170922, -0.934593, 1.8e-15)]; with w>0: []; with w>0 and kappa<=beta/2: []

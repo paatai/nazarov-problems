@@ -1935,6 +1935,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   RF2 item (q) margins vs signed c; RF3 disclosure wording; optional: two one-sided roundings 34.0 → 33.99, 7.1e−15 → 7.2e−15). Audit 2 (11:10 PT): PASS WITH FIXES (R1 = RF1,
   R2 = RF2; optional O1–O5). Revision 1 (11:11 PT): 12 replacements; main.tex 9c8ce8e3…, main.pdf e786678a…, 72 pp.; both confirmations PASS →
   **paper version 6 FINAL** (11:20 PT; 72 pp.).
+- N060 constructor G done (11:21 PT): **the window arguments need no (H1)** (extended pairing at admissible cut points; window identity) ⟹ without (H1):
+  atoms isolated, prob:gaps, MP/AC, **prob:full (full support ⟹ b·m₁)**, half-lines, structure up to ν|_{A′}; (H1) holds off A′; NS ⟺ ν(A″) = 0. Hostile G
+  (bc-cb60a125…) and blind G (bc-53acf74a…; isolated packet /tmp/n060_blindG; outputs /tmp/n060_blindG/out/) launched (11:26 PT).
 - N178 constructor F done (09:07 PT): claims **log γ is needed** (‖P_Tρ₀‖_∞ ≥ cγ^{1/2}T⁻¹log γ for γ ≥ γ₀, 1 ≤ T ≤ γ^{1/2}) and the upper bound for all t ≥ 1 ⟹
   **exact order γ^{1/2}log γ on t ∈ [1,2]**. Hostile F (bc-bebcb1f2…) and blind F (bc-dbb011d4…; R1–R6) launched (09:10 PT).
   Hostile F (09:32 PT): F1, F8, F9 VALID (minor fixes 1–4; F8's a < 1 < r₀ hitting-density dependency to disclose); NEW AFAWCT. Blind F (09:36 PT):

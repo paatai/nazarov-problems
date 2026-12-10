@@ -1,0 +1,1 @@
+200 trials done; max |A_2|/(C_0 S eps) = 0.0333

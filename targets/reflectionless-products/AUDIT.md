@@ -258,3 +258,18 @@ the packet.
 The clean confirmation blind F2 reconstructs Theorem I (R1) independently, with clean access. Theorem I now has a hostile audit and two level-1 blind
 reconstructions, one of them from an isolated packet, so the disclosure concerning blind F no longer affects the verification. The sixth-pass verdict stands
 unchanged: VERIFIED.
+
+## Seventh pass (constructor G, finished 2026-12-10 11:21 PT; `constructor_G.md`, 791 lines, md5 bf9740bdb3b502f955b068710ebef479) — UNAUDITED
+Targets: Lemma NS; whether (H1) is automatic. **Main claim [proved]: the window arguments do not need (H1).** The pairing ℓ_ν is extended to test functions that
+are Lipschitz on finitely many windows and jump only at admissible points (Lebesgue-a.e. point is admissible); the self-interaction inside a window is never
+integrated against the kernel, and the interactions across admissible cut points are absolutely integrable (Lemmas 2.1, 2.2, Proposition 2.3) — giving the
+**window identity (Proposition 2.5)** for every k-reflectionless ν. Consequences, all **without (H1)**: **Theorem 3.1 (every atom is isolated; atoms are admissible
+and W_ν(p) = c)**; **Theorem 4.1 / Corollary 4.2 (every bounded gap has an isolated atom at an endpoint: Problem prob:gaps answered)**; Theorem 4.3 (W_ν = c at
+admissible non-endpoint points of S; Lebesgue-a.e. on S); Theorems 5.1, 5.2 (MP, AC); **Corollary 6.1 (supp ν = ℝ ⟹ ν = b·m₁: Problem prob:full answered without
+(H1); every reflectionless product measure with full support is b·m_d)**; Corollary 6.2 (half-lines; the singular Martin mode removed by a defect identity);
+Corollaries 6.4, 6.5 (perfect supports; structure up to ν|_{A′}); Remark 6.6. Target 2 partial: Proposition 7.1 (E(K) < ∞ for compact K ⊂ ℝ∖A′, so (H1) holds
+when atoms are locally finite), Corollaries 7.4–7.6, Remark 7.7, Proposition 7.8 (ν([−R,R]) = o(R^{β/2}) ⟹ single atom), Corollary 7.9 (self-similar: κ > β/2;
+(H1) if A′ ⊂ {0}), Proposition 7.10. Not reached: Lemma H1-loc (finite energy near A′); Lemma NS, shown equivalent to ν(A″) = 0 (A″ = two-sided limits of atoms;
+Lemmas 8.1, 8.2). [numerical] self-similar cluster scans agree with Corollary 7.9.
+Hostile audit G (bc-cb60a125…) and blind reconstruction G (bc-53acf74a…; level 1, `blind_statements_G.md`: R1–R6; isolated packet /tmp/n060_blindG with the audit
+record through the sixth pass, NOTE, the paper v6, ROLES; no repository access) launched (11:26 PT).
