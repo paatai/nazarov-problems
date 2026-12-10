@@ -756,3 +756,45 @@ New script in `code_audit1/`:
 | script | output | runtime |
 |---|---|---|
 | `r2_convergence_check.py` | `r2_convergence_check_output.txt` | 6 s |
+
+## Confirmation round (revision 2)
+
+**Status: PASS.** Revision 2 makes exactly the three announced replacements, and each one is correct. F13, the only
+required change left after the confirmation of revision 1, is applied verbatim. Nothing else in `main.tex` changed.
+
+Audited files (md5 checked at the start of this round and again at the end; both match the brief):
+
+- `main.tex`, md5 bfd7969f88fe8d3f71aaca20f9e0b388 (commit 43c5f3f5; the working tree equals the commit);
+- `main.pdf` (working tree), md5 0fc7e21a81e114004f6b5b6580180c04, 20 pages.
+
+No git command that writes was run, and `main.tex`, `main.pdf`, `STATUS.md`, `code/` and `targets/` were not modified.
+Date: 2026-12-10 (UTC).
+
+**Exactly three changes.** The line diff against revision 1 (`git show e46ef551:paper/one-sided-morgan-distribution/main.tex`,
+md5 e9de86bb97d9b56cd4400b5bc819318c) changes lines 171, 654 and 689 only. To check the content, I applied my three
+Old→New pairs to the revision-1 file: the two of F13 and the first variant of S15, which is also the other auditor's
+wording. The result is byte-identical to revision 2 and has the same md5, bfd7969f88fe8d3f71aaca20f9e0b388.
+
+**Correctness of the three changes.**
+
+- **l. 654 (§8 item 7) and l. 689 (§10 table).** The new range, "q = 1.25, |x| ≥ 1 and q = 1.5, |x| ≥ 1.5", is exactly
+  the set of points where r2's quadrature has not converged. At q = 1.5, x = −1 it has converged and agrees with a1b, as
+  the parenthetical in item 7 says (`code_audit1/r2_convergence_check_output.txt`; confirmation of revision 1, F13). The
+  rest of item 7 is unchanged and was verified in that round.
+- **l. 171 (§1.5).** "pp. 24–27 of §1.6 of Demange's memoir" is accurate: §1.6 occupies pp. 24–32, and the pages cited in
+  the paper (Theorem 1.6.5 and the attribution sentence on p. 25, the quoted remark on p. 26, Lemma 1.6.6 on p. 27) lie in
+  pp. 24–27. The sentence reads correctly in context.
+
+**Build.**
+
+- I copied only `main.tex` to a fresh directory under /tmp and ran four passes of
+  `pdflatex -interaction=nonstopmode -halt-on-error main.tex`; all four exit with code 0. The final log has no warnings,
+  no undefined references or citations, and no overfull or underfull boxes.
+- The PDF has 20 pages, its text contains no "??", and its extracted text is identical to that of the working-tree
+  `main.pdf`.
+- pdfinfo gives the same Title and Author as before; Creator and Producer are empty.
+- The author line and the acknowledgment are not among the changed lines.
+
+**`STATUS.md` (for the record, not part of the verdict).** The Revision 2 table records the three changes. The statements
+about the r2 range carry in-place notes in item 4 of R7 and in the §10 line and the `r2_extremal.py` row of R5. Line 56, in
+the R3 table, still describes the wording of revision 1 as it was then. This is historically accurate.

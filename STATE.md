@@ -582,6 +582,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
     at lines 654 and 689; Demange page range line 171). Revision 2 after audit 1's confirmation.
     Audit 1 confirmation of revision 1 (22:28 PT): FAIL on the same r2 range (F13). Revision 2 (22:28 PT, coordinator, three replacements); 20 pp. clean;
     main.tex bfd7969f…, main.pdf 0fc7e21a…. Confirmation requests sent to both.
+    Audit 1 confirmation of revision 2 (22:30 PT): PASS. Awaiting audit 2's.
 
 ## Twenty-second wave: second passes (launched 2026-12-08 11:58 PT; ~3 h; ranked list `targets/SECOND_PASS_CANDIDATES.md`, all STILL OPEN)
 - mini-observations / N146: the |E|^{c+ε} sublevel bound of Borichev–Nazarov–Sodin via equal-mass atomisation + BNS comparison lemma;
