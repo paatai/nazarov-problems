@@ -1,0 +1,42 @@
+revision 1 main.tex md5 850fe1469e4d78235ab1b0834fdc783a, 876 lines
+version 2 main.tex md5 d78577e08b2bade4102091f9a07f11a4 (expected d78577e08b2bade4102091f9a07f11a4), 876 lines
+lines changed from version 2: 18: [3, 52, 88, 161, 165, 172, 176, 539, 610, 622, 627, 685, 708, 714, 724, 731, 780, 824]
+
+audit 1 pairs (label: Old count, New count -> status)
+  required (l. 161): Old 0, New 1 -> applied verbatim: 'or if $n$ is even and $n\\le130$, then $K=E_{R,Z}$.'
+  required (l. 708): Old 0, New 1 -> applied verbatim: 'In particular $K=E_{R,Z}$ for every even $n\\le130$'
+  required (l. 176): Old 0, New 1 -> applied verbatim: 'Statements of \\S\\ref{sec:higher} that were checked'
+  required (l. 724): Old 0, New 1 -> applied verbatim: 'For $k\\ge12$ this root condition fails,'
+  required (l. 627): Old 0, New 1 -> applied verbatim: 'For $n=4$ there are no free data, and $K=E_{R,Z}$ '
+  required (l. 627): Old 0, New 1 -> applied verbatim: 'is purely formal, and analyticity does not reduce '
+  required (l. 165): Old 0, New 1 -> applied verbatim: 'Part (a) contains Theorem~\\ref{thmC}(b), where bot'
+  optional (l. 724): Old 1, New 0 -> not applied: 'where $y_k>0$ solves $\\prod_{j<k}(y^2+(2j+1)^2)=(('
+  optional (l. 696): Old 1, New 0 -> not applied: '(for $k\\le64$ there is exactly one such root if $k'
+  optional (l. 622): Old 0, New 0 -> changed in another way: 'so $\\partial M$ is a smooth curve near $(R,0)$,'
+  optional (l. 539): Old 0, New 0 -> changed in another way: 'For $n\\ge5$, \\cite[Lemma~5.2]{AK15} computes the s'
+  optional (l. 610): Old 0, New 1 -> applied verbatim: 'The $k-1$ identities missing for a proof that $K=E'
+  optional (l. 780): Old 0, New 1 -> applied verbatim: 'and their curvature radius at the equator is the m'
+  optional (l. 714): Old 0, New 1 -> applied verbatim: 'Since $Y(\\tau)\\to0$, $Y(\\tau_0)\\in S$ for large $\\'
+
+audit 2 pairs (19, in the order of that report: C1-C5 of its section 2, then R1-R2, then O1-O5)
+  pair  1: Old 0, New 1 -> applied verbatim: 'and in every even dimension $n\\le130$ without regularity ass'
+  pair  2: Old 0, New 0 -> changed in another way: 'or if $n$ is even and $n\\le130$, then $K=E_{R,Z}$.'
+  pair  3: Old 0, New 1 -> applied verbatim: "for $26\\le n\\le130$ we use Perron's theorem"
+  pair  4: Old 0, New 0 -> changed in another way: 'The bound $130$ comes from exact computations of the roots o'
+  pair  5: Old 0, New 0 -> changed in another way: 'at least for $n\\le130$.'
+  pair  6: Old 0, New 0 -> changed in another way: 'In particular $K=E_{R,Z}$ for every even $n\\le130$ (Remark~\\'
+  pair  7: Old 0, New 1 -> applied verbatim: 'For $n\\ge5$ they also compute the second derivative at the e'
+  pair  8: Old 0, New 0 -> changed in another way: 'For $n\\ge5$, \\cite[Lemma~5.2]{AK15} computes the second deri'
+  pair  9: Old 0, New 0 -> changed in another way: 'the equatorial coefficient $r_e$ and the strict convexity fo'
+  pair 10: Old 0, New 1 -> applied verbatim: 'Its \\emph{blind reconstruction}, working from the statements'
+  pair 11: Old 0, New 1 -> applied verbatim: 'it had seen the names of the claims and the ranges $n\\le24$ '
+  pair 12: Old 0, New 1 -> applied verbatim: 'a formula that is in substance due to Alfonseca and Kim \\cit'
+  pair 13: Old 0, New 1 -> applied verbatim: 'the equatorial coefficient $r_e$ for $n\\ge5$ and the strict '
+  pair 14: Old 0, New 0 -> changed in another way: 'in substance \\cite[Lemma~5.2]{AK15}; $r_er_p=RZ$'
+  pair 15: Old 1, New 0 -> not applied: 'it confirms all these facts for $61\\le k\\le64$, with the sam'
+  pair 16: Old 1, New 0 -> not applied: '(for $k\\le64$ there is exactly one such root if $k$ is even '
+  pair 17: Old 1, New 0 -> not applied: 'On $(-1,\\infty)$ the product increases strictly from $0$ to '
+  pair 18: Old 1, New 0 -> not applied: 'they are constant when the roots of $Q_k$ are simple, which '
+  pair 19: Old 0, New 1 -> applied verbatim: 'J. Math. Anal. Appl. \\textbf{371} (2010), 146--157'
+
+fresh build of revision 1 (four passes): exit 0; 25 pages; warnings/errors in the log: 0

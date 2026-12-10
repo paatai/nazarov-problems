@@ -893,3 +893,163 @@ computational scripts were rerun from copies in `/tmp`. The checker, which reads
 rerun in place; its builds go to `/tmp`.
 
 STATUS: complete.
+
+## Confirmation round (version 2, revision 1)
+
+Date: 2026-12-10 (UTC), from 09:10 to 09:20.
+
+**What I checked.**
+- Revision 1 of version 2 (commit `23aa78be`), against version 2 as extracted from commit `dc6bb2cf`.
+- The fix table and the "Revision 1 of version 2" section of `STATUS.md`.
+- The other paper audit, `AUDIT_paper_2_v2.md` (md5 `77c80471ace6245f926cfa0851db2a39`), read in full now that it is
+  permitted.
+- The record correction in `targets/busemann-petty-5-8/AUDIT.md` (md5 `ccaa4ae9c040090784e125938497cb12`) and `NOTE.md`
+  (md5 `aca658b2ba22b66e8c736cb726dce25c`).
+- `blind_statements_B.md` again, for the other audit's R2b.
+
+I made no repository writes (no staging, commits or pushes). I edited nothing except this section and two new files in
+`code_audit1_v2/`. The earlier files there are unchanged.
+
+### Verdict: PASS
+
+All seven of my required fixes are applied verbatim. The other audit's fixes and the merged texts are correct, and
+nothing introduces a new error. The fresh build is clean, and the formalities are met. **No further change is
+required.**
+
+### 1. md5s
+
+| File | md5 | Notes |
+|---|---|---|
+| `main.tex` | `850fe1469e4d78235ab1b0834fdc783a` | 876 lines, identical to commit `23aa78be` |
+| `main.pdf` (working tree) | `0901e3dea28e74b23d3c423b75e24f08` | 25 pages, not committed, untouched |
+| `STATUS.md` | `b30eec81ba31255d7d15ddb205a0af98` | |
+| version 2 base | `d78577e08b2bade4102091f9a07f11a4` | at `dc6bb2cf` |
+
+No line was added or removed. Exactly 18 lines differ from version 2: l. 3, 52, 88, 161, 165, 172, 176, 539, 610,
+622, 627, 685, 708, 714, 724, 731, 780 and 824. This is the list in `STATUS.md`.
+
+### 2. My required fixes
+
+`confirm_r1_audit1.py` counts every Old and New text of both reports in revision 1. Each of R1–R7 has Old 0 and New 1,
+so each is applied verbatim:
+
+| Fix | Line | Result |
+|---|---|---|
+| R1 | l. 161 | n ≤ 122 unmarked; † for 124 ≤ n ≤ 130 |
+| R2 | l. 708 | the same split |
+| R3 | l. 176 | the extended definition of † |
+| R4 | l. 724 | "For 12 ≤ k ≤ 64" |
+| R5 | l. 627 | Theorem C(d) for a real-analytic radial function |
+| R6 | l. 627 | "is purely formal and does not use analyticity" |
+| R7 | l. 165 | "For n = 4, Theorem C(a) and part (a) force both radii." |
+
+**My optional suggestions.**
+- O6 (l. 610), O7 (l. 780) and O8 (l. 714) are applied verbatim.
+- O3 (l. 622) is applied with one added pointer; see §4.
+- O5 (l. 539) is merged into the other audit's R1b; see §4.
+- O1, O2 and O4 were declined by the ruling. Their Old texts are unchanged.
+
+### 3. The other audit's fixes, and the merged edits
+
+I read every changed line in the source and in the rendered text. All are correct.
+
+**Scope wording (C1–C5).**
+- **C1 (l. 52), verbatim.** The abstract now states only "every even dimension n ≤ 122". This is conservative and
+  consistent with the body.
+- **C2 and C5.** Superseded by my R1 and R2, under the coordinator's ruling.
+- **C3 (l. 165).** The first pair, "for n ≥ 26 we use Perron's theorem", is verbatim and correct as a statement of
+  method. The second pair is adapted to the † split:
+  - "The bound 122 comes from exact computations … checked by both the hostile audit and the blind reconstruction of
+    the second pass (§1.4)" is true, since both checked k ≤ 60.
+  - "the extension (†) to 124 ≤ n ≤ 130 rests on computations checked by the blind reconstruction only" is true of the
+    verification passes. The writer's rerun of the hostile program is disclosed at l. 176 and l. 726.
+- **C4 (l. 685), adapted.** "at least for n ≤ 122 and, (†), for 124 ≤ n ≤ 130 (Theorem 5.23)". Correct.
+
+**Alfonseca–Kim Lemma 5.2 (R1a–R1c).** I checked all three against the preprint source. The lemma states
+ρ_{IK} ∈ C²(0, π) for n ≥ 5. Its proof refers even n to [Alf10, Proposition 8] and treats odd n, computing the
+second derivative at the equator, with n = 5 handled separately.
+- **R1a (l. 88), verbatim.** Correct. For the convex bodies considered there, the lemma's hypotheses hold, including
+  the finite one-sided derivatives of ρ_K that the other audit reports from the journal statement.
+- **R1b (l. 539), merged with my O5.** The text now reads "For odd n ≥ 5, the proof of [AK15, Lemma 5.2] computes …
+  this is the coefficient r_e. For every n ≥ 5 that lemma gives h ∈ C²(0, π); for even n its proof refers to
+  [Alf10, Proposition 8]." Correct, and h ∈ C² follows from (eq:IK) because ρ_{IK} is C² and positive.
+- **R1c (l. 176).** "are in substance in the proof of [AK15, Lemma 5.2] and in [AK15, Theorem 5.4]". Correct.
+
+**The blind reconstruction (R2a, R2b, l. 176), verbatim.** Both are correct against `blind_statements_B.md`, which
+gave the blind reconstruction:
+- the statements R1–R5, with formulas;
+- an optional hint for R3, which is Theorem 5.19;
+- for R4, the outline "stable manifold for k ≤ 11, … for larger k (up to 60) a Perron-type argument plus the
+  support-line bound";
+- the reference to Coddington and Levinson;
+- no proofs.
+
+**The other audit's optional fixes.**
+- **O1 (l. 165, 172, 731).** "proof of" is added to the remaining locators. At l. 731 the text reads "in substance in
+  the proof of [AK15, Lemma 5.2]", which is grammatical and correct for n = 5.
+- **O5 (l. 824).** "no. 1" is added for Alf10.
+- **O2 and O3 were not applied.** Their Old texts are unchanged, which is consistent with the ruling.
+
+**Unchanged on purpose.** l. 174 (the definition of ‡), l. 696, l. 716 and l. 726 describe computations or their
+provenance and remain accurate. A scan of the whole file for "130" finds only:
+- the † statements (l. 161, 165, 176, 685, 708);
+- the blind reconstruction's own range at l. 176;
+- the descriptions of the k ≤ 64 computations (l. 696, 716, 724, 726).
+
+### 4. The writer's flagged points
+
+1. **† at l. 161, 165, 685 and 708, and the extended definition at l. 176.** Consistent with each other and with the
+   record as corrected: `AUDIT.md`, "Coordinator's correction to the second-pass verdict"; the `NOTE.md` claims table,
+   "VERIFIED (n ≤ 122)". This resolves my coordinator item 2.
+2. **The merged text at l. 176.** Correct (§3). My R3 is verbatim, and the R1c, R2a and R2b changes fit around it
+   without conflict.
+3. **l. 622, the ‡ step with O3 and the new note.**
+   - The O3 text is verbatim, with one addition: "since (R,0) has only one outer normal (Proposition 5.6(a))". The
+     pointer is correct. Proposition 5.6(a) says that the equator is not a ridge. By the symmetry y ↦ −y, a
+     nontrivial normal cone at (R,0) would contain an interval around π/2, on which h(π/2+β) = R cos β. That
+     contradicts the expansion with r_e > 0.
+   - Proposition 5.6 needs n ≥ 5, and Theorem 5.14 has n ≥ 6.
+   - The covering argument is complete as written.
+   - The new sentence "Both independent audits of the present version of this paper checked this argument" is true.
+     It does not conflict with the unchanged ‡ definition at l. 174 ("not checked by any of the passes described
+     here"), because l. 174 distinguishes the verification passes from the later independent audits of the paper. The
+     ‡ therefore remains accurate.
+4. **l. 539.** Correct (§3).
+5. **The geometry option `heightrounded` (l. 3).** I measured both versions in scratch copies.
+   - The text height changes from 650.43 pt to 646 pt, which is 10 pt plus 53 lines of 12 pt. The text width is
+     unchanged at 469.76 pt.
+   - The page count stays 25.
+   - I inspected pages 5 and 24 as images: both are full text pages with normal margins and no visible gap.
+   - The change is layout only.
+
+### 5. Build and formalities
+
+**Build.** A fresh build in a new `/tmp` directory, holding only a copy of `main.tex`, ran four passes, each with exit
+code 0.
+- 25 pages, 546804 bytes.
+- The log has no warning, no undefined or multiply defined reference, no overfull or underfull box and no missing
+  character. There is no "??".
+- All 25 fonts are embedded.
+- The text extracted from the fresh PDF is identical to that of the working-tree `main.pdf`.
+
+**Formalities.**
+- The author line (l. 46) and the PDF author field are exactly "Curated by Paata Ivanisvili". The creator and producer
+  fields are empty.
+- The acknowledgment (l. 820) is the required acknowledgment sentence, byte-identical to version 2.
+- A scan of `main.tex` finds no other company, product or tool name, no e-mail address, and no `\thanks`, `\address`
+  or `\email`.
+
+### 6. Files added in `code_audit1_v2/`
+
+`confirm_r1_audit1.py` (md5 `85f3b92565f5e7b3c8b877c3b30557b4`) writes `confirm_r1_audit1.txt` (md5
+`58042e084c357ed005f3e62f229b5bb5`) in about 2 s. The output is deterministic: two runs gave the same md5. The script
+does the following:
+- reads the version-2 text from `/tmp` (extracted from commit `dc6bb2cf`, and checked by its md5);
+- lists the changed lines;
+- classifies every Old/New pair of both reports, taken from this report before this section;
+- builds revision 1 with four passes in `/tmp`.
+
+`check_fixes_audit1.py` and its output are unchanged. They document the check of version 2, and that script cannot be
+rerun against revision 1, whose Old texts are gone.
+
+STATUS: confirmation complete (PASS).
