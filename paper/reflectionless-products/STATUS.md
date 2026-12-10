@@ -1,3 +1,16 @@
+## Version 6, revision 1 (coordinator, 2026-12-10 19:11 UTC) — awaiting confirmation by both auditors
+
+Both v6 paper audits: PASS WITH FIXES (audit 1 `AUDIT_paper_1_v6.md`, md5 aef2cb8ba30ea7a6a3429cdb07ab3195: RF1–RF3 and optional O1–O6; audit 2
+`AUDIT_paper_2_v6.md`, md5 3b09a06fcc3a77bf899f38fa1f5daa6e: R1–R2 and optional O1–O5); no mathematical error. Revision 1 = 12 exact replacements:
+(1) §1.8: what C₁ depends on for an atom at p — the field value of the translate ν(·+p) instead of c (a1 RF1 = a2 R1; a2's wording); (2) item (q): the
+`check_window_thmJ.py` margins are those of the sharper form with c + C_F, c < 0 (a1 RF2 = a2 R2; a2's wording); (3) §1.11: the blind's disclosure scope —
+after its proofs of Theorem IP and of the gap bound (a1 RF3); (4)–(6) one-sided roundings in item (q): 34.0 → 33.9 (a1 O1a = a2 O5), 7.1·10⁻¹⁵ → 7.2·10⁻¹⁵
+twice (a1 O1b, O1c); (7) after Corollary 13.8: 'or of the whole space' (a1 O2); (8) §1.11: Remark 13.7(a) (a1 O3); (9) §1.11: what blind F was given — the
+absence of interior atoms (a2 O1, which also covers a1 O4); (10) the definition of ‡ (a2 O2); (11) 'up to the radii of the windows' (a2 O3); (12) \onepass on
+Corollary X″ in Section 14 (a2 O4). Not adopted: a1 O5, O6 (no change proposed). `main.tex` md5 9c8ce8e3147f69194a8a59a2bc0d4460; `main.pdf` md5
+e786678a5f3414a9f48ece75f9f53493, 72 pages; four pdflatex passes in `/tmp/refl_v6_rev1_191043` (SOURCE_DATE_EPOCH as in the writer's build): 0 errors,
+0 warnings, 0 overfull or underfull boxes, no '??'; Author 'Curated by Paata Ivanisvili', Creator and Producer empty.
+
 ## Version 6: written, not yet audited (2026-12-10, paper writer)
 
 - Written by the paper writer from the sixth-pass sources below; **not audited**. It incorporates the coordinator's verdict on the sixth

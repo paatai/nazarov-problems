@@ -1,0 +1,31 @@
+main.tex md5 75687543f9021192f3158b7f7343d3bc (as audited)
+1. Occurrences (Old must occur once, New zero times):
+  R1 (line 477): Old x1 (line 477), New x0
+  R2 (line 2510): Old x1 (line 2510), New x0
+  O1 (line 506): Old x1 (line 506), New x0
+  O2 (line 510): Old x1 (line 510), New x0
+  O3 (line 2230): Old x1 (line 2230), New x0
+  O4 (line 2397): Old x1 (line 2397), New x0
+  O5 (line 2510): Old x1 (line 2510), New x0
+  all pairs valid: True
+2. Builds (four pdflatex passes each):
+  build [required fixes only]: errors 0, warnings 0, undefined 0, over/underfull 0, '??' 0, pages 72
+  build [required and optional]: errors 0, warnings 0, undefined 0, over/underfull 0, '??' 0, pages 72
+3(a) check_window_thmJ_output.txt: margins of Lemma window(b), signed form and with C_1 = |c| + C_F
+  beta=0.3, g=0.12500: c = -4.5148; signed margin 1.1963; margin with |c|+C_F 10.2259
+  beta=0.3, g=0.06250: c = -10.8463; signed margin 3.4861; margin with |c|+C_F 25.1787
+  beta=0.5, g=0.12500: c = -5.1255; signed margin 1.8163; margin with |c|+C_F 12.0674
+  beta=0.5, g=0.06250: c = -13.2886; signed margin 6.1555; margin with |c|+C_F 32.7327
+  beta=0.8, g=0.12500: c = -5.7690; signed margin 3.8844; margin with |c|+C_F 15.4225
+  beta=0.8, g=0.06250: c = -16.7685; signed margin 13.3078; margin with |c|+C_F 46.8448
+  range signed: 1.1963 .. 13.3078;  range with |c|+C_F: 10.2259 .. 46.8448
+3(b) check_hostile_F_output.txt, part C: margins in Lemma window(b): [53.448, 53.451, 33.998, 34.013, 80.815, 80.847, 54.004, 54.147]; minimum 33.998
+3(c) check_block_balance_output.txt: value c of the field, untranslated and translated measures
+  beta = 0.3: Theorem C, a/b = 4.5525063675: c = -0.000000000000
+  beta = 0.5: Theorem C, a/b = 0.4748488115: c = -0.000000000000
+  beta = 0.7: Theorem C, a/b = 29.9105889815: c = 0.000000000000
+  beta = 0.8: Theorem C, a/b = 5.8083908678: c = -0.000000000000
+  beta = 0.5: Theorem C, a/b = 4.9976831814, translated by 0.37: c = -0.137220770866
+  beta = 0.8: Theorem C, a/b = 0.1221324425, translated by -0.61: c = -0.119782130174
+  beta = 0.3: three weights (1.0, 1.1, 0.95), gaps 1.031067, 1.007622, 0.961312: c = 0.961311950035
+  beta = 0.7: three weights (1.0, 1.1, 0.95), gaps 1.028817, 1.006910, 0.964273: c = 0.974503897619
