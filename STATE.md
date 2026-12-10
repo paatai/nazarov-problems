@@ -1464,6 +1464,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   R3 from R1(b); R4 reduces to the paper's Thm B; R2 outline. Discrepancy: the final paper's own argument gives T*_K1 = ∞ a.e. for every G (listed open there).
   **VERIFIED → N053 third pass** (15:17 PT; Thm E + Cors D′, D‴ fully; Thm F, C(a,c,d) at outline level; C(b), C-GD, D hostile + outline); N053 → PARTIAL
   (stronger); YAML, sheet items (5)–(6), NOTE, README updated; paper v2 writer launched.
+  Paper v2 drafted (16:08 PT; 32 pp.; md5 8de3b349… / 320c5c22…; clean build, max overfull 3.1pt; flagged §: Thm A divergence a.e. for infinite groups (no pass
+  checked it); Lemma 9.2 (touching Moran sets purely unrectifiable); Lemma 9.5(d) Livšic recurrence; Thm C(b); Thm G (graph-directed); Thm D for OSC limits;
+  writer-only details (4c₀, X_ν, Remark 9.9, Hausdorff identification)). Source, STATUS, code committed (PDF held back); paper audits v2 launched.
 
 ## Open but attacked (no full solution)
 energy-chain uniform bound (W001-Q7; round 4 reduced the zero-data case to front stability ML-W); lp-boundary conjecture (ML); mps-inequality
