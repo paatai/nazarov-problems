@@ -563,7 +563,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
     Hostile A done (19:28 PT): VALID WITH FIXES, no fatal/serious; Theorem M re-derived incl. sharp b₂(p) (Morgan extremals p ≠ 2 checked); moderate: F1 (Prop. 4.2
     support hypothesis), F4 (Rem. 4.4 heuristic claims false), F6 (prior art Dzhrbashyan 1957 gives the non-sharp form), F7 (Ex. 3.3 closing paragraph).
     **VERIFIED → N130 PARTIAL (modest)** (19:31 PT; Theorem M with the sharp constant NEW AFAWCT); AUDIT.md verdict, NOTE status table, YAML, sheet, README updated;
-    paper v1 writer (paper/one-sided-morgan-distribution) launched.
+    paper v1 writer (paper/one-sided-morgan-distribution) launched (bc-2d411767…).
 
 ## Twenty-second wave: second passes (launched 2026-12-08 11:58 PT; ~3 h; ranked list `targets/SECOND_PASS_CANDIDATES.md`, all STILL OPEN)
 - mini-observations / N146: the |E|^{c+ε} sublevel bound of Borichev–Nazarov–Sodin via equal-mass atomisation + BNS comparison lemma;
