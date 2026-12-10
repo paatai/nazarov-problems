@@ -1,0 +1,6 @@
+2026-12-10T11:07:24Z unit(s=7,n=7): [p cnf 47703 167428] cnf md5 19d39bf24adc5452d58a97a1d668492a md5 MATCH; cadical exit=20 (2s), proof 7056176 bytes; drat-trim(backward): s VERIFIED  (3s)
+2026-12-10T11:16:28Z bary(s=7,n=7): [p cnf 212098 868618] cnf md5 9e4bb7511e5e350736306ad8513a1dfe md5 MATCH; cadical exit=20 (216s), proof 174407426 bytes; drat-trim(backward): s VERIFIED  (327s)
+2026-12-10T11:30:10Z bary(s=7,n=42): [p cnf 277618 999658] cnf md5 9d662f08473c98afcb9c34aa7f926e2e md5 MATCH; cadical exit=20 (300s), proof 139377331 bytes; drat-trim(backward): s VERIFIED  (520s)
+2026-12-10T11:48:39Z unit(s=11,n=11): [p cnf 252407 978452] cnf md5 350d4f01665d2639f4c68b7cc62f7c0f md5 MATCH; cadical exit=20 (340s), proof 375500528 bytes; drat-trim(backward): s VERIFIED  (768s)
+2026-12-10T12:04:18Z bary(s=7,n=21): [p cnf 232426 909274] cnf md5 29ddb8183d4ae0a2b3b4ed44949b3412 md5 MATCH; cadical exit=20 (441s), proof 342338797 bytes; drat-trim(backward): s VERIFIED  (884s)
+2026-12-10T12:13:34Z bary(s=7,n=14): [p cnf 219322 883066] cnf md5 0a341a9a95b2d96ec183c37904e34926 md5 MATCH; cadical exit=20 (528s), proof 383652527 bytes; drat-trim(backward): s VERIFIED  (966s)

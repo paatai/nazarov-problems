@@ -1,0 +1,13 @@
+PASS: sol_s5_n5_bary.json (s=5, n=5): accepted
+PASS: sol_s5_n10_bary.json (s=5, n=10): accepted
+PASS: sol_s5_n15_bary.json (s=5, n=15): accepted
+PASS: sol_s5_n30_bary.json (s=5, n=30): accepted
+PASS: sol_s5_n15_bary_c3_0.json (s=5, n=15): accepted
+PASS: swap a tile between pieces 1 and 2: rejected (phi_1(P_1) != P_1)
+PASS: duplicated tile (overlap + hole): rejected (overlap between triangles 30,60)
+PASS: wrong isometry for piece 2: rejected (phi_2(P_1) != P_2)
+PASS: triangle with a vertex outside Delta: rejected (vertex outside Delta)
+PASS: declared n differs from number of pieces: rejected (wrong number of pieces)
+CHECKER BUG: last two pieces non-congruent, their isometries omitted from the record: accepted
+CHECKER BUG: n=30: pieces 29,30 non-congruent, isometries omitted: accepted
+CHECKER ACCEPTS AN INVALID RECORD (see above)

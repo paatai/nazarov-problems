@@ -1,0 +1,383 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Congruent dissections of the equilateral triangle: certified impossibility for grid-aligned pieces},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}[equation]{Theorem}
+\newtheorem{proposition}[equation]{Proposition}
+\newtheorem{lemma}[equation]{Lemma}
+\newtheorem{corollary}[equation]{Corollary}
+\newtheorem{problem}[equation]{Problem}
+\theoremstyle{definition}
+\newtheorem{definition}[equation]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[equation]{Remark}
+\theoremstyle{plain}
+\newtheorem{innerthm}{Theorem}
+\newenvironment{thmL}[1]{\renewcommand\theinnerthm{#1}\innerthm}{\endinnerthm}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\Fu}{F_{\mathrm{unit}}}
+\newcommand{\Fb}{F_{\mathrm{bary}}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\onepass}{\textup{(\textdagger)}}
+\newcommand{\newinpaper}{\textup{(\textdaggerdbl)}}
+\newcommand{\numerical}{\textup{[numerical]}}
+\newcommand{\failed}{\textup{[failed]}}
+\newcommand{\md}[1]{\texttt{#1}}
+\emergencystretch=3em
+
+\begin{document}
+
+\title[Congruent dissections of the equilateral triangle]{Congruent dissections of the equilateral triangle:\\ certified impossibility for grid-aligned pieces}
+
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 52C20; Secondary 05B45, 05B50, 68V15}
+\keywords{dissection, congruent pieces, equilateral triangle, triangular grid, polyiamond, SAT encoding, DRAT proof}
+
+\begin{abstract}
+Nazarov asked for which $n$ an equilateral triangle can be divided into $n$ congruent polygons, not necessarily connected. The set $S$ of such $n$ is known to contain $k^2,2k^2,3k^2,5k^2,6k^2,10k^2,15k^2,30k^2$ for all $k\ge1$, certain multiples $mk^2$ coming from Laczkovich's tilings by congruent triangles, and, by public but unrefereed straight-heptiamond tilings, $7j^2$ for all $j\ge36$; whether $7\in S$ is open. We study the natural grid families: the triangle $\Delta_s$ of side $s$ in the unit triangular grid is cut into $n$ pieces that are unions of unit cells, or unions of the six barycentric $30$-$60$-$90$ triangles of the cells, and each piece is the image of the first one under a symmetry of the grid. With exact-cover SAT encodings that are proved sound and complete, and with unsatisfiability certificates checked by proof checkers, we show that $\Delta_7$ admits no such dissection into $7$ cell-made pieces, nor into $7$, $14$ or $42$ tile-made pieces, and that $\Delta_{11}$ admits no dissection into $11$ cell-made pieces. Each of these statements was certified with two independent encodings. The case of $21$ tile-made pieces in $\Delta_7$ was checked by one verification pass only. We also show that no grid-aligned heptiamond tiles an equilateral triangle of side at most $42$, and that $22$ of the $24$ heptiamonds tile no equilateral triangle at all; this is known in substance. None of these results decides whether $7$, or any other open value, lies in $S$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}\label{ssec:question}
+Problem~2 of Nazarov's list of unsolved problems \cite{Naz} reads:
+\begin{quote}
+2) Divide a triangle into congruent pieces
+
+For which integer n is it possible to divide an equilateral triangle into n congruent polygons (not necessarily connected)?
+\end{quote}
+Let $\Delta\subset\R^2$ be a closed equilateral triangle. Call $n\ge1$ \emph{admissible}, $n\in S$, if $\Delta=P_1\cup\dots\cup P_n$, where each $P_i$ is a finite union of closed non-degenerate polygons (not necessarily connected), the $P_i$ have pairwise disjoint interiors, and $P_i=\varphi_i(P_1)$ for an isometry $\varphi_i$ of $\R^2$; one isometry moves a whole piece, and reflections are allowed. The problem is to determine $S$; the first open case is $n=7$. Equal area alone is not enough, and pieces may touch along their boundaries.
+
+\subsection{Known results}\label{ssec:known}
+Cutting $\Delta$ into $k^2$ small equilateral triangles, and each of these into $2$, $3$ or $6$ congruent triangles, shows $k^2,2k^2,3k^2,6k^2\in S$; moreover $n\in S$ implies $nk^2\in S$. The other known constructions are:
+\begin{itemize}
+\item Patrakeev \cite{Pat17} cut $\Delta$ into $5$ congruent disconnected pieces; hence $5k^2,10k^2\in S$ \cite{QA}. In the figure reproduced in \cite{QA} the triangle has side $5$, and each piece consists of $4$ unit cells and two ``propellers'' (three alternate barycentric triangles of one cell).
+\item P.~Guzenko (answer of 30 May 2020 in \cite{QA}) found dissections into $15$ and $30$ congruent pieces, again on the barycentric grid of side $5$ (pieces of $10$ and of $5$ barycentric triangles).
+\item The straight pentiamond (five consecutive cells of a strip, an isosceles trapezoid) tiles the triangle of side $30$ but none of sides $5,\dots,25$ \cite{MO}, and every triangle whose side is a multiple of $5$ and at least $30$ \cite{Sic}; this gives $5k^2\in S$ with simply connected quadrilateral pieces for every $k\ge6$ \cite{QA}. T.~Chow reported in \cite{MO} that M.~Reid stated in an unpublished 2007 talk that the straight heptiamond tiles some equilateral triangle. Explicit tilings are now public but unrefereed: T.~Sirgedas \cite{QA2} (2021) tiled a $21$-row trapezium with bases $203$ and $224$ which, padded and stacked, tiles a trapezoid with sides in ratio $1{:}1{:}1{:}2$, three of which form an equilateral triangle; and G.~Sicherman's page \cite{Sic} reports that C.~Cain (November 2026) tiled every equilateral triangle whose side is a multiple of $7$ and at least $252$. Since a triangle of side $7j$ consists of $49j^2$ cells, $7j^2\in S$ for every $j\ge36$. Sirgedas also reports, from a SAT solver run without certificate, that no straight-heptiamond tiling of side at most $49$ exists, and \cite{Sic} states without proof that the straight heptiamond is the only heptiamond that tiles a triangle.
+\end{itemize}
+For pieces that are triangles much more is known; these results do not settle the question for polygonal or disconnected pieces.
+\begin{itemize}
+\item Snover, Waiveris and Williams \cite{SWW91}: a triangle can be cut into $N$ congruent triangles similar to it if and only if $N$ is $m^2$, $m^2+l^2$ (only for suitable right triangles) or $3m^2$ (only for the $30$-$60$-$90$ triangle). For the equilateral triangle this gives only squares.
+\item Laczkovich \cite[Theorem~3.3]{Lac95}: if $x,y$ are nonzero integers with $x+2y\ne0\ne y+2x$, then $|xy(x+2y)(y+2x)|\,k^2\in S$ for some $k\ge1$ (with triangular pieces; $k$ is not explicit). The squarefree parts obtained include $5,6,10,13,14,15,21,30,35,39,55,65,66,70$ \cite{QA}; for example $(x,y)=(3,2)$ gives $336=21\cdot4^2$. The list also contains $11$: $(x,y)=(-25,18)$ gives $158400=11\cdot120^2$ \newinpaper. Thus $11j^2\in S$ for some $j$, while $11$ itself is open.
+\item Feng, Liu, Pan and Tian \cite{FLPT} recall that $n>3$ is a \emph{tiling number} (the equilateral triangle can be cut into $nk^2$ congruent triangles for some $k$) if and only if one of the curves $\pm ny^2=x(x-1)(x+3)$ has positive rank.
+\item Beeson \cite{Bee18a}: no triangle can be cut into $7$ or into $11$ congruent triangles. Beeson \cite{Bee18b} (version~4, 2026, formalized in a proof assistant): an equilateral triangle cannot be cut into a prime number $N>3$ of congruent triangles. See \cite{Bee26} for isosceles triangles.
+\end{itemize}
+The question was recently confirmed to be open by Dam\'asdi \cite{Dam} (15 May 2025): ``The question is already open for n=7. I tried running a SAT solver to find solutions but no luck so far.'' No details of the grids tried are given. In summary,
+\[
+S\supseteq\{k^2,2k^2,3k^2,5k^2,6k^2,10k^2,15k^2,30k^2:k\ge1\}\cup\{7j^2:j\ge36\},
+\]
+together with Laczkovich's multiples. Among $n\le20$ the undecided values are $7,11,13,14,17,19$. No impossibility result is known for polygonal or disconnected pieces.
+
+\subsection{Grid families and results}\label{ssec:results}
+Let $\Lambda=\Z e_1+\Z e_2$ with $e_1=(1,0)$ and $e_2=(\frac12,\frac{\sqrt3}2)$; the unit triangular grid consists of the lines parallel to $e_1$, $e_2$, $e_2-e_1$ through the points of $\Lambda$, and its \emph{cells} are the unit equilateral triangles. Let $\Delta_s$ be the triangle with vertices $0,se_1,se_2$; it is the union of $s^2$ cells. The three medians of a cell cut it into six congruent $30$-$60$-$90$ triangles, the \emph{tiles}; $\Delta_s$ is the union of $6s^2$ tiles. Let $G$ be the symmetry group of the grid (the wallpaper group $p6m$; see \S\ref{sec:grid}).
+
+\begin{definition}\label{def:families}
+$\Fu(s,n)$ is the set of dissections $\Delta_s=P_1\cup\dots\cup P_n$ into pieces with pairwise disjoint interiors such that each $P_i$ is a union of cells and $P_i=\varphi_i(P_1)$ with $\varphi_i\in G$. $\Fb(s,n)$ is defined in the same way with tiles in place of cells. Pieces need not be connected. We call such pieces \emph{cell-made} and \emph{tile-made}.
+\end{definition}
+
+Every member of these families is an admissible dissection, so $\Fb(s,n)\neq\emptyset$ implies $n\in S$. The converse fails in general: restricting to a family is a restriction of the problem, and a union of tiles can be carried onto a union of tiles by an isometry outside $G$. Since $G$ maps cells to cells, $\Fu(s,n)\subseteq\Fb(s,n)$. Patrakeev's and Guzenko's dissections lie in $\Fb(5,5)$, $\Fb(5,15)$ and $\Fb(5,30)$. The family $\Fu(s,n)$ needs $n\mid s^2$ and $\Fb(s,n)$ needs $n\mid6s^2$; for $n=7$ both need $7\mid s$, so $s=7$ is the first case.
+
+\begin{thmL}{A}\label{thmA}
+\textup{(a)} $\Fu(7,7)=\emptyset$.
+\textup{(b)} $\Fb(7,n)=\emptyset$ for $n=7$, $14$ and $42$.
+\textup{(c)} $\Fu(11,11)=\emptyset$.
+\textup{(d)} \onepass\ $\Fb(7,21)=\emptyset$.
+\end{thmL}
+
+Thus $\Delta_7$ cannot be cut into $n$ congruent tile-made pieces moved by grid symmetries for any divisor $n$ of $294=6\cdot7^2$ whose squarefree part is divisible by $7$ (the case $n=21$ with \onepass); the remaining divisors $1,2,3,6,49,98,147,294$ are realised by the obvious dissections. Part (b) for $n=42$ says that the analogue of Guzenko's $30=6\cdot5$ ($5$-tile pieces on the side-$5$ grid) fails for $42=6\cdot7$.
+
+Theorem~\ref{thmA} is computer-assisted. For each instance we give a CNF formula that is satisfiable if and only if the family is non-empty (Lemma~\ref{lem:model}), and a refutation of it by a SAT solver, written as a clausal proof and checked by an independent proof checker (\S\ref{sec:cert}). Parts (a)--(c) were certified in this way with two independent encodings; part (d) with one.
+
+A \emph{polyiamond} is an edge-connected union of cells, a \emph{heptiamond} one with $7$ cells. A tiling of $\Delta_L$ by copies of a polyiamond $P$ is \emph{grid-aligned} if every copy is an image of $P$ under $G$. There are $24$ heptiamonds up to congruence.
+
+\begin{thmL}{B}\label{thmB}
+\textup{(a)} No heptiamond has a grid-aligned tiling of $\Delta_L$ with $L\le42$.
+\textup{(b)} $22$ of the $24$ heptiamonds have no grid-aligned tiling of any $\Delta_L$, $L\ge1$. The two exceptions are the straight heptiamond and the zigzag heptiamond of \eqref{eq:zigzag}.
+\end{thmL}
+
+The straight heptiamond does tile $\Delta_L$ for every $L=7j\ge252$ \cite{Sic}, so part (b) cannot be extended to it. Theorem~\ref{thmB} rests on a corner test (Lemma~\ref{lem:corner}) and on Theorem~\ref{thmA}(a) or a direct certified computation. We also prove that colouring (weighting) arguments cannot obstruct tilings by straight polyiamonds with an odd number of cells (Lemma~\ref{lem:colour}).
+
+\subsection{Credits, novelty and verification}\label{ssec:credits}
+\emph{Credits and novelty.} The results come from one write-up and were checked by two independent passes before this paper was written. The calibration dissections for $n=5,10,15,30$ on the side-$5$ barycentric grid are known (Patrakeev \cite{Pat17}, Guzenko \cite{QA}), as are the pentiamond facts used as controls \cite{MO,QA2}. Theorem~\ref{thmA} is new as far as we can tell; Dam\'asdi \cite{Dam} reports unsuccessful SAT searches without details. Theorem~\ref{thmB} is known in substance: for the straight heptiamond the bound $L\le42$ is weaker than Sirgedas's solver result $L\le49$ \cite{QA2}, and a bound $L\le35$ was reported in comments in \cite{MO}; that only the straight heptiamond tiles a triangle is stated without proof in \cite{Sic}. The corner-test proof of part (b) for $22$ heptiamonds is new as far as we can tell. The corner test (Lemma~\ref{lem:corner}) is a standard corner-filling argument. For $K=5$, Lemma~\ref{lem:colour} is subsumed by the computation of the tile homotopy group of the straight pentiamond quoted in \cite{QA2}; the proof for all odd $K$ is elementary and new as far as we can tell. The character identities of Lemma~\ref{lem:char} are of the classical up/down counting type.
+
+\emph{Verification.} A \emph{hostile audit} checked the soundness and completeness of the encoding (Lemma~\ref{lem:model}) line by line against the code; regenerated the six CNF formulas of Theorem~\ref{thmA} from the original generator (all md5 sums match), reproduced the six clausal refutations and checked them with drat-trim; built an independent encoding, with its own geometry and cardinality encodings, which is unsatisfiable on all six instances (solver only); compared both encodings with brute force on $28$ small instances; re-ran the calibrations and the exact checker, including negative tests; rebuilt the corner tests in its own code; checked Lemmas~\ref{lem:colour}, \ref{lem:corner} and~\ref{lem:char}; and corrected the literature on straight-heptiamond tilings. It found one defect in the code, now fixed: the exact checker did not check that a record lists $n$ isometries, and accepted an invalid record (Remark~\ref{rem:checker}). A \emph{blind reconstruction}, given only the definitions of \S\ref{ssec:results} and the statements, wrote its own encoding, proved it sound and complete, and certified Theorem~\ref{thmA}(a)--(c) with its own clausal proofs; for (d) it certified $14$ of $15$ cases, the last one being undecided within its time limit. It also reproduced the calibrations with its own exact checker, proved Lemma~\ref{lem:colour} by hand, and reproved Theorem~\ref{thmB} with its own enumeration, a solver-free corner search and certified tiling computations. Theorems~\ref{thmA}(a)--(c) and~\ref{thmB} and Lemmas~\ref{lem:model} and~\ref{lem:colour} are therefore verified by both passes. Lemma~\ref{lem:char} was checked by the hostile audit in the form of the write-up and proved independently by the blind reconstruction, which used it in its encoding. Statements marked \onepass\ were checked by one verification pass only; those marked \newinpaper\ were written for this paper and checked by neither pass; \numerical\ marks solver output without a checked certificate, which is evidence only and never used in a proof; \failed\ marks a route that cannot work.
+
+\subsection{Organization}
+Section~\ref{sec:grid} describes the grid and its symmetry group. Section~\ref{sec:sat} gives the encoding, its correctness and the exact checker. Section~\ref{sec:cert} proves Theorem~\ref{thmA}. Section~\ref{sec:poly} treats polyiamonds and proves Theorem~\ref{thmB}. Section~\ref{sec:notclaimed} lists computations that are not claimed as results, Section~\ref{sec:open} open problems, and Section~\ref{sec:code} the code and the reruns made for this paper.
+
+\section{The grid and its symmetry group}\label{sec:grid}
+We use lattice coordinates $(a,b)\mapsto ae_1+be_2$. The \emph{up-cell} $U(i,j)$ is the triangle with vertices $(i,j),(i+1,j),(i,j+1)$, and the \emph{down-cell} $D(i,j)$ the triangle with vertices $(i+1,j),(i,j+1),(i+1,j+1)$. The triangle $\Delta_s=\{a,b\ge0,\ a+b\le s\}$ contains the $s(s+1)/2$ up-cells $U(i,j)$ with $i,j\ge0$, $i+j\le s-1$, and the $s(s-1)/2$ down-cells $D(i,j)$ with $i,j\ge0$, $i+j\le s-2$. Each cell with vertices $V_0,V_1,V_2$, edge midpoints $E_{ab}$ and centre $C$ is the union of the six tiles $\mathrm{conv}(V_a,E_{ab},C)$, $a\ne b$.
+
+Let $D_6$ be the group of the $12$ linear isometries of $\R^2$ that map $\Lambda$ onto itself; in lattice coordinates it is generated by the rotation $R=\left(\begin{smallmatrix}0&-1\\1&1\end{smallmatrix}\right)$ by $60^\circ$ and the reflection $F=\left(\begin{smallmatrix}1&1\\0&-1\end{smallmatrix}\right)$ in the $e_1$-axis. Let
+\[
+G=\{x\mapsto Mx+t:\ M\in D_6,\ t\in\Lambda\}.
+\]
+Every $g\in G$ maps $\Lambda$ onto $\Lambda$, hence unit segments between lattice points (the cell edges) onto cell edges, cells onto cells, and edge midpoints and cell centres onto edge midpoints and cell centres; since the medians of a cell are determined by the cell, $g$ maps tiles onto tiles, and it maps the (lattice point, edge midpoint, centre) vertex triple of a tile to that of its image. Conversely, an isometry mapping the set of tiles onto itself maps the set of vertices at which tiles have their $30^\circ$ angle, which is $\Lambda$, onto itself, and therefore lies in $G$.
+
+\begin{lemma}\label{lem:transitive}
+$G$ acts simply transitively on tiles.
+\end{lemma}
+
+\begin{proof}
+An isometry mapping a $30$-$60$-$90$ triangle onto itself fixes its three vertices, since their angles are distinct, and is therefore the identity; so tile stabilisers are trivial. Every tile has exactly one vertex in $\Lambda$, and $12$ tiles have a given lattice point $p$ as a vertex. The stabiliser of $p$ in $G$ has $12$ elements and acts freely on these $12$ tiles, hence transitively; and translations by $\Lambda$ act transitively on lattice points.
+\end{proof}
+
+Write \emph{unit} for a cell (family $\Fu$) or a tile (family $\Fb$), $\cU$ for the set of units of $\Delta_s$, and $N=|\cU|$ ($s^2$ or $6s^2$).
+
+\begin{lemma}\label{lem:partition}
+$\Fu(s,n)$ \textup(resp.\ $\Fb(s,n)$\textup) is non-empty if and only if $\cU$ has a partition into blocks $B_1,\dots,B_n$ with $B_i=\varphi_i(B_1)$ for some $\varphi_i\in G$. In that case all blocks have $k=N/n$ units.
+\end{lemma}
+
+\begin{proof}
+If $P$ is a union of units, a unit $u$ is one of them if and only if $P$ contains an interior point of $u$, since interior points of $u$ lie in no other unit; so $P$ determines its set of units, and for $\varphi\in G$ the units of $\varphi(P)$ are the images of the units of $P$. Given a dissection, every unit $u$ of $\Delta_s$ contains interior points of some $P_i$, hence is a unit of $P_i$, and of only one $P_i$, because the $P_i$ have disjoint interiors; the units of $P_i$ lie in $\Delta_s$. So the unit sets $B_i$ of the $P_i$ partition $\cU$, and $B_i=\varphi_i(B_1)$. Conversely, given such a partition put $P_i=\bigcup B_i$. A non-empty open set in $P_i\cap P_j$ would contain a point off the union of the unit boundaries, which is nowhere dense, and this point would be interior to a unit lying in $B_i$ and in $B_j$; so the interiors are disjoint, the union is $\Delta_s$, and $P_i=\varphi_i(P_1)$. Congruent blocks have the same size, and they are non-empty since their union is $\cU\neq\emptyset$.
+\end{proof}
+
+\section{The SAT encoding}\label{sec:sat}
+Fix $s$, $n$ with $n\mid N$ and put $k=N/n$. By Lemma~\ref{lem:transitive}, for every tile $t$ there is a unique $f_t\in G$ with $f_t(t_0)=t$, where $t_0$ is a fixed tile. Let
+\[
+G'=\{f_{t'}f_t^{-1}:\ t,t'\text{ tiles of }\Delta_s\},
+\]
+the set of elements of $G$ that map some tile of $\Delta_s$ onto a tile of $\Delta_s$. If $g\in G$ maps a non-empty union of units of $\Delta_s$ into $\Delta_s$, it maps a tile $t$ of $\Delta_s$ onto a tile $t'$ of $\Delta_s$, so $g=f_{t'}f_t^{-1}\in G'$. (For cells: if $g$ maps a tile of $\Delta_s$ onto a tile of $\Delta_s$, it maps the cell containing the first onto the cell containing the second.) For $s=7$, $|G'|=1230$ in both families, and for $s=11$, $|G'|=3246$.
+
+Let $a_0\in\cU$ be the corner unit at the vertex $0$ (the cell $U(0,0)$, resp.\ the tile of $U(0,0)$ with vertices $0$ and $e_1/2$). The formula $\Phi(s,n)$ has variables $x_a$ ($a\in\cU$; ``$a$ belongs to the prototype $Q$''), $u_g$ ($g\in G'$; ``$g(Q)$ is a piece'') and $z_{g,a}$ ($g\in G'\setminus\{\id\}$, $a\in\cU$ with $g(a)\in\cU$), and we write $z_{\id,a}=x_a$. Its clauses are:
+\begin{enumerate}
+\item[(C1)] $\neg u_g\vee\neg x_a$ for all $g\in G'$, $a\in\cU$ with $g(a)\notin\cU$;
+\item[(C2)] $z_{g,a}\leftrightarrow(u_g\wedge x_a)$, as three clauses;
+\item[(C3)] for every $b\in\cU$: exactly one of the variables $z_{g,a}$ with $g(a)=b$ is true (one clause for ``at least one'' and a sequential-counter encoding of ``at most one'');
+\item[(C4)] $\sum_ax_a=k$ and $\sum_gu_g=n$ (sequential-counter encodings);
+\item[(C5)] the unit clauses $u_{\id}$ and $x_{a_0}$.
+\end{enumerate}
+The sequential counter \cite{Sin05} introduces auxiliary variables; an assignment of the primary variables satisfies a cardinality constraint if and only if it extends to a model of its encoding.
+
+\begin{lemma}[soundness and completeness]\label{lem:model}
+$\Phi(s,n)$ is satisfiable if and only if $\Fu(s,n)\neq\emptyset$ \textup(resp.\ $\Fb(s,n)\neq\emptyset$\textup). Every model yields an explicit dissection.
+\end{lemma}
+
+\begin{proof}
+Suppose $\Phi(s,n)$ has a model, and let $Q=\{a:x_a\}$ and $Z=\{g:u_g\}$. By (C1), $g(Q)\subseteq\cU$ for $g\in Z$. By (C2) and (C3), every $b\in\cU$ lies in $g(Q)$ for exactly one $g\in Z$ (if $g^{-1}b\notin\cU$, then $b\notin g(Q)$ and there is no variable $z_{g,g^{-1}b}$). By (C4), $|Q|=k\ge1$, so the sets $g(Q)$, $g\in Z$, are non-empty, pairwise disjoint and therefore distinct, and they partition $\cU$; there are $|Z|=n$ of them, and $\id\in Z$ by (C5). By Lemma~\ref{lem:partition} the sets $\bigcup g(Q)$, $g\in Z$, form a member of the family, with $P_1=\bigcup Q$.
+
+Conversely, let $B_1,\dots,B_n$ be a partition as in Lemma~\ref{lem:partition}, let $B_j$ be the block containing $a_0$, and put $Q=B_j$ and $\psi_i=\varphi_i\varphi_j^{-1}$, so that $\psi_i(Q)=B_i$ and $\psi_j=\id$. The $\psi_i$ are distinct, since $\psi_i=\psi_l$ would give $B_i=B_l$, and they lie in $G'$, since $\psi_i$ maps $Q\neq\emptyset$ into $\cU$. Put $x_a=[a\in Q]$, $u_g=[g\in\{\psi_1,\dots,\psi_n\}]$, $z_{g,a}=u_g\wedge x_a$, and give the auxiliary variables of the counters their values. Clauses (C1), (C2), (C4), (C5) hold by construction, and (C3) holds because $z_{g,a}$ with $g(a)=b$ is true exactly when $g=\psi_i$ and $b\in B_i$, which happens for exactly one $i$.
+\end{proof}
+
+A piece with a non-trivial stabiliser $H\le G$ causes no difficulty: $g(Q)=gh(Q)$ for $h\in H$, and (C3) forbids choosing both placements.
+
+\begin{remark}[the exact checker]\label{rem:checker}
+Every satisfying assignment found in the project was converted into an explicit dissection and checked by an exact checker with arithmetic in $\Q(\sqrt3)$. For each record it checks that the triangles are non-degenerate and lie in $\Delta$, that they have pairwise disjoint interiors (exact separating-axis test) and total area $|\Delta|$, so that their union is $\Delta$ (the complement of the union is relatively open in $\Delta$ and has measure $0$); that there are exactly $n$ pieces, each of area $|\Delta|/n$; that there are exactly $n$ isometries; and that each isometry is orthogonal and maps $P_1$ onto $P_i$ as a set of triangles. The original checker omitted the count of isometries, and the hostile audit made it accept a record in which two non-congruent pieces had their isometries deleted. The checker in \texttt{code/} has the one-line assertion specified by the audit \newinpaper; all calibration records list exactly $n$ isometries, so their verdicts stand (\S\ref{sec:code}).
+\end{remark}
+
+\emph{Calibration.} The encoding finds dissections in $\Fb(5,n)$ for $n=5,10,15,30$ within seconds, and they pass the exact checker; the $5$-piece dissection found has Patrakeev's structure (each piece is $4$ cells and $2$ propellers; the five isometries are the identity, rotations by $240^\circ$, $240^\circ$ and $120^\circ$, and one reflection, all preserving the orientation of cells). The straight-pentiamond tiling of $\Delta_{30}$ ($n=180$) also passes the exact checker, and $\Fu(5,5)=\emptyset$. The blind reconstruction found its own dissections for $n=5,10,15,30$ and checked them with its own exact checker.
+
+\emph{Character identities.} Let $\chi$ be a homomorphism from $G$ to $\{\pm1\}$ that is trivial on translations. Three such characters are used: $\det$; the cell-orientation character $\chi_c$, equal to $+1$ if $g$ maps up-cells to up-cells and $-1$ if it maps them to down-cells (every $g\in G$ does one or the other, because the adjacency graph of the cells is connected and bipartite with classes up and down, and $G$ preserves adjacency); and $\det\cdot\chi_c$. Matching signs on units: $\epsilon_c(u)=\pm1$ according as the unit $u$ is, or lies in, an up-cell or a down-cell; for tiles, $\epsilon_{\det}(u)$ is the orientation of the ordered triple (lattice point, edge midpoint, centre) of $u$, and $\epsilon_{\det\chi_c}=\epsilon_{\det}\epsilon_c$. Then $\epsilon_\chi(g(u))=\chi(g)\,\epsilon_\chi(u)$ for all $g\in G$.
+
+\begin{lemma}\label{lem:char}
+Let $\Delta_s=\bigcup_{i=1}^n\varphi_i(Q)$ be a member of $\Fu(s,n)$ or $\Fb(s,n)$ given as a partition of units, and let $p_\chi$ and $q_\chi$ be the numbers of $i$ with $\chi(\varphi_i)=1$ and $=-1$. Then
+\[
+(p_\chi-q_\chi)\sum_{u\in Q}\epsilon_\chi(u)=\sum_{u\in\cU}\epsilon_\chi(u).
+\]
+For $\chi_c$ the right side is $s$ for cells and $6s$ for tiles; for $\det$ and $\det\cdot\chi_c$ on tiles it is $0$. In particular, for cells $(p-q)(a-b)=s$, where $a$ and $b$ are the numbers of up- and down-cells of $Q$.
+\end{lemma}
+
+\begin{proof}
+Sum $\epsilon_\chi$ over the disjoint union, using $\sum_{u\in\varphi_i(Q)}\epsilon_\chi(u)=\chi(\varphi_i)\sum_{u\in Q}\epsilon_\chi(u)$. $\Delta_s$ has $s$ more up-cells than down-cells, and the six tiles of a cell alternate in orientation.
+\end{proof}
+
+For odd $n$, $p_\chi-q_\chi$ is odd, hence non-zero. For instance, in $\Fb(7,7)$ we get $(p_c-q_c,\,n_U-n_D)\in\{(1,42),(3,14),(7,6),(-1,-42),(-3,-14),(-7,-6)\}$, where $n_U$ and $n_D$ are the numbers of tiles of $Q$ in up- and down-cells; the signs agree because the product is $42$. These identities are constraints, not obstructions.
+
+\section{Certification of Theorem A}\label{sec:cert}
+\subsection{The main encoding}
+For each instance of Theorem~\ref{thmA} the formula $\Phi(s,n)$ of \S\ref{sec:sat} was written in DIMACS format by the generator \texttt{sat\_model.py}, solved by CaDiCaL~3.1.0 \cite{CaDiCaL} with a DRAT refutation as output, and the refutation was checked by drat-trim \cite{WHH14} in backward mode. This was done twice: in the original write-up, and independently by the hostile audit, which regenerated each CNF from the unmodified generator and compared md5 sums. The proofs of the two runs have identical sizes, byte for byte. Table~\ref{tab:main} lists the data. A DRAT check certifies the CNF formula; the link to the families is Lemma~\ref{lem:model}.
+
+\begin{table}[ht]
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrlrrr}
+instance & variables & clauses & CNF md5 & CaDiCaL (s) & proof (bytes) & drat-trim (s)\\
+\hline
+$\Fu(7,7)$ & 47703 & 167428 & \md{19d39bf24adc5452d58a97a1d668492a} & 2 / 2 & 7056176 & 3 / 3\\
+$\Fb(7,7)$ & 212098 & 868618 & \md{9e4bb7511e5e350736306ad8513a1dfe} & 267 / 216 & 174407426 & 373 / 327\\
+$\Fb(7,14)$ & 219322 & 883066 & \md{0a341a9a95b2d96ec183c37904e34926} & 610 / 528 & 383652527 & 988 / 966\\
+$\Fb(7,21)$ & 232426 & 909274 & \md{29ddb8183d4ae0a2b3b4ed44949b3412} & 522 / 441 & 342338797 & 1060 / 884\\
+$\Fb(7,42)$ & 277618 & 999658 & \md{9d662f08473c98afcb9c34aa7f926e2e} & 191 / 300 & 139377331 & 351 / 520\\
+$\Fu(11,11)$ & 252407 & 978452 & \md{350d4f01665d2639f4c68b7cc62f7c0f} & 353 / 340 & 375500528 & 798 / 768
+\end{tabular}
+\medskip
+\caption{The main encoding. Times are those of the original write-up and of the hostile audit's re-certification; every drat-trim run ended with \texttt{s VERIFIED}. The CNF md5 sums were reproduced once more for this paper (\S\ref{sec:code}).}\label{tab:main}
+\end{table}
+
+\subsection{The blind encoding and its case split}
+The blind reconstruction used its own geometry (units identified by their centroids in lattice coordinates multiplied by $18$, with $G$ generated by closure from $R$ and $F$), its own set of relevant group elements (those $g$ that map at least $k$ units of $\Delta_s$ into $\Delta_s$ and map the corner unit into $\Delta_s$), and its own clauses, which differ from (C1)--(C5) in the cardinality part: only $\sum_ax_a=k$ is imposed. It proved the analogue of Lemma~\ref{lem:model} for this encoding. For the larger instances it added exact unary counters for the numbers $P=\#\{g\in Z:\chi_c(g)=1\}$ and $A=\#\{a\in Q:\epsilon_c(a)=1\}$, the valid bounds $P\le n$ and $A\le k$, and one clause excluding each pair $(P,A)$ that violates Lemma~\ref{lem:char}; every model of the smaller formula extends to the larger one, so the analogue of Lemma~\ref{lem:model} still holds. Each instance was then split into the cases $A=a$, $0\le a\le k$, by two unit clauses on the counter outputs; since the counter is exact, the formula is unsatisfiable if and only if all cases are. Every case was refuted by CaDiCaL with an LRAT proof \cite{LRAT} checked by lrat-check from the drat-trim distribution (DRAT proofs checked by drat-trim for $\Fu(7,7)$). The cases predicted by Lemma~\ref{lem:char} to be impossible were refuted in at most $0.1$\,s each; the others are listed in Table~\ref{tab:blind}. For $\Fb(7,7)$, for example, the surviving cases are $a\in\{14,24,28,42\}$, since $(2P-7)(2a-42)=42$ with $1\le P\le7$ and $a\ge1$.
+
+\begin{table}[ht]
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{llllp{4.4cm}}
+instance & base CNF & base CNF md5 & cases & non-trivial cases $a$ (solve time, s)\\
+\hline
+$\Fu(7,7)$ & 7194 / 26195 & \md{8c0d334b34df70454381fabb3ea62ed5} & none & DRAT; also a variant without the anchor condition (\md{6a3fb8b7}\dots)\\
+$\Fb(7,7)$ & 79155 / 269689 & \md{b03e4780cbd90beb65d81ee04d9cdeaa} & 43 & 14 (3.7), 24 (232), 28 (101), 42 (23)\\
+$\Fb(7,14)$ & 68136 / 257541 & \md{2e5864606ac9f20eea45dd5e54901024} & 22 & 7 (58), 12 (577), 14 (575), 21 (304)\\
+$\Fb(7,21)$ & 63880 / 247769 & \md{11d7a61ced840b24ba6f39b7482c2b89} & 15 & 4 (71), 8 (348), 10 (562); 14 undecided in 600\\
+$\Fb(7,42)$ & 63259 / 254475 & \md{a80554660797eed6c466b66cbdf8452b} & 8 & 2 (5.6), 4 (48), 5 (148), 7 (109)\\
+$\Fu(11,11)$ & 41534 / 164569 & \md{6ea7f7229742e911297d2a3a3dcb9ae8} & 12 & 6 (215), 11 (104)
+\end{tabular}
+\medskip
+\caption{The blind encoding (variables / clauses of the base formula with the character clauses; for $\Fu(7,7)$ the plain encoding). Every case except $a=14$ for $\Fb(7,21)$ was refuted with a checked proof; the case md5 sums are listed in the file \texttt{results\_cases.txt} of \S\ref{sec:code}.}\label{tab:blind}
+\end{table}
+
+\subsection{Further checks}
+The hostile audit's independent encoding (coordinates $(u/12,v\sqrt3/12)$, isometries as affine maps between vertex frames computed in integers, hand-written totalizer and product encodings tested exhaustively on small sizes) is unsatisfiable on all six instances of Table~\ref{tab:main} (solver only). On $28$ small instances ($\Fu(s,n)$ for $s=2,\dots,6$ and $\Fb(s,n)$ for $s=1,2,3$), exhaustive enumeration of all candidate pieces, connected or not, agrees with both encodings; four of them are empty: $\Fu(2,2)$, $\Fu(4,2)$, $\Fu(5,5)$, $\Fu(6,18)$. The write-up's own second encoding, with different coordinates and a different solver, agrees on $\Fb(7,7)$ and on the calibrations; it shares the cardinality encodings with the main encoding.
+
+\begin{proof}[Proof of Theorem~\ref{thmA}]
+By Lemma~\ref{lem:model}, each family is empty if and only if the corresponding formula of Table~\ref{tab:main} is unsatisfiable, and each of these formulas has a refutation checked by drat-trim (twice). Independently, by the blind reconstruction's analogue of Lemma~\ref{lem:model} and the exhaustiveness of its case split, parts (a), (b) and (c) follow from the checked refutations summarised in Table~\ref{tab:blind}. For part (d) the blind case split is incomplete, so it rests on the main encoding alone, checked by the write-up and re-certified by the hostile audit; it is therefore marked \onepass.
+\end{proof}
+
+\section{Polyiamonds}\label{sec:poly}
+If a polyiamond with $K$ cells has a grid-aligned tiling of $\Delta_L$, then $L^2/K\in S$, with connected pieces. For $K=7$ this would give $n=7(L/7)^2$; area forces $7\mid L$.
+
+The straight $K$-iamond consists of $K$ consecutive cells of a strip between two adjacent parallel grid lines. In each such strip the cells form a bi-infinite sequence $(c_r)_{r\in\Z}$ in which consecutive cells share an edge and orientations alternate: for the strip $j\le b\le j+1$, $c_{2r}=U(r,j)$, $c_{2r+1}=D(r,j)$; for $i\le a\le i+1$, $c_{2r}=U(i,r)$, $c_{2r+1}=D(i,r)$; for $l\le a+b\le l+1$, $c_{2r}=U(l-r,r)$, $c_{2r+1}=D(l-r-1,r)$. The copies of the straight $K$-iamond are exactly the windows $\{c_r,\dots,c_{r+K-1}\}$.
+
+\begin{lemma}[no colouring obstruction]\label{lem:colour}
+Let $K=2m+1$, let $A$ be an abelian group, and let $w$ be a function from the cells of the grid to $A$ whose sum over every copy of the straight $K$-iamond is $0$. Then $w$ is a constant $c$ with $Kc=0$.
+\end{lemma}
+
+\begin{proof}
+Put $u(i,j)=w(U(i,j))$ and $d(i,j)=w(D(i,j))$. Subtracting the sums over two consecutive windows gives $w(c_{r+K})=w(c_r)$ in every strip. Since $K=2m+1$, the shift by $K$ maps $c_{2r}$ to $c_{2(r+m)+1}$ and $c_{2r+1}$ to $c_{2(r+m+1)}$, so for all $i,j$:
+\[
+\begin{aligned}
+&\text{(H)}\quad u(i,j)=d(i+m,j),\qquad d(i,j)=u(i+m+1,j);\\
+&\text{(V)}\quad u(i,j)=d(i,j+m),\qquad d(i,j)=u(i,j+m+1);\\
+&\text{(T)}\quad u(i,j)=d(i-m-1,j+m).
+\end{aligned}
+\]
+From (H), $d(i,j)=d(i+2m+1,j)$. From (H) and (V), $d(i+m,j)=d(i,j+m)$, and from (H) and (T), $d(i+m,j)=d(i-m-1,j+m)$. Hence $d(i,j+m)=d(i-m-1,j+m)$, that is, $d$ has period $m+1$ in the first variable; with period $2m+1$ and $\gcd(m+1,2m+1)=1$, $d$ does not depend on the first variable. Then $d(i,j)=d(i+m,j)=d(i,j+m)$, and (V) gives $d(i,j)=u(i,j+m+1)=d(i,j+2m+1)$; as $\gcd(m,2m+1)=1$, $d$ is constant, $d\equiv c$, and $u(i,j)=d(i+m,j)=c$. A window has $K$ cells, so $Kc=0$. For $m=0$ every cell is a window and $w\equiv0$.
+\end{proof}
+
+So the only necessary condition for tiling a region by straight $(2m+1)$-iamonds that comes from weightings is that $K$ divides the area: colouring arguments cannot explain the non-existence results below \failed. Finer invariants, such as tile homotopy groups, are not excluded.
+
+\emph{Strip index.} Put $\iota(U(a,b))=a+b$ and $\iota(D(a,b))=a+b+1$; a cell of index $\iota$ lies between the lines $a+b=\iota$ and $a+b=\iota+1$, edge-adjacent cells differ in index by at most $1$, and $\Delta_L$ is the set of cells with $a,b\ge0$ and index at most $L-1$. Let $W=\{a\ge0,\ b\ge0\}$ be the $60^\circ$ wedge at the vertex $0$.
+
+\begin{lemma}[corner test]\label{lem:corner}
+Let $P$ be a polyiamond with $K$ cells and $r\ge1$.
+\begin{enumerate}
+\item[(i)] If there is no family of pairwise disjoint copies $g(P)\subseteq W$, $g\in G$, covering every cell of $\Delta_r$, then $P$ has no grid-aligned tiling of $\Delta_L$ for any $L\ge r$.
+\item[(ii)] If there is no family of pairwise disjoint copies $g(P)\subseteq\Delta_{r+K-1}$, $g\in G$, covering every cell of index less than $r$ exactly once, then $P$ has no grid-aligned tiling of $\Delta_L$ for any $L\ge r+K-1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) In a grid-aligned tiling of $\Delta_L$ with $L\ge r$, the copies meeting $\Delta_r\subseteq\Delta_L$ lie in $\Delta_L\subseteq W$, are pairwise disjoint and cover $\Delta_r$. (ii) In a grid-aligned tiling of $\Delta_L$ with $L\ge r+K-1$, a copy meeting a cell of index at most $r-1$ consists of $K$ edge-connected cells, all of index at most $r+K-2$, so it lies in $\Delta_{r+K-1}$; these copies cover the cells of index less than $r$ exactly once.
+\end{proof}
+
+Both versions need grid-aligned copies: offsets along fault lines are locally consistent, so a tiling by congruent copies that are not images under $G$ is not excluded by this argument. Each version is a finite search, since only finitely many copies contain a given cell.
+
+The zigzag heptiamond is
+\begin{equation}\label{eq:zigzag}
+\{U(0,0),\,D(0,0),\,U(0,1),\,D(0,1),\,U(1,1),\,D(1,1),\,U(1,2)\}.
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thmB}]
+The $24$ free heptiamonds were enumerated in three independent ways (the counts $1,1,1,3,4,12,24,66$ of free $K$-iamonds for $K\le8$ agree with the known values). (b) In the blind reconstruction's exhaustive depth-first search, which uses no SAT solver, the hypothesis of Lemma~\ref{lem:corner}(i) holds for $22$ heptiamonds at some $r\le4$ ($12$ at $r=1$, $2$ at $r=2$, $4$ at $r=3$, $4$ at $r=4$); since $7\mid L$, these $22$ tile no $\Delta_L$. In the write-up and in the hostile audit, two different SAT encodings of the hypothesis of Lemma~\ref{lem:corner}(ii) with $r=7$ are unsatisfiable for the same $22$ heptiamonds; with Lemma~\ref{lem:corner}(ii) this excludes $L\ge13$, and a grid-aligned tiling of $\Delta_7$ by $7$ heptiamonds would be a member of $\Fu(7,7)$, which is empty by Theorem~\ref{thmA}(a). The straight and the zigzag heptiamond pass both tests (for $r\le30$ in (i) and $r\le35$ in (ii)).
+(a) By (b) it remains to consider the straight and the zigzag heptiamond and $L\in\{7,14,21,28,35,42\}$. The blind reconstruction encoded ``$\Delta_L$ is tiled by copies of $P$'' with one variable per copy inside $\Delta_L$ and ``exactly one copy per cell'' (correct by Lemma~\ref{lem:partition} with cells as units), and refuted all $12$ formulas with LRAT proofs checked by lrat-check; the md5 sums are in \texttt{results\_cases.txt}, and the formula for the straight heptiamond and $L=42$ ($4563$ copies) took $124$\,s. The write-up and the hostile audit, with their own encodings, obtained the same $12$ answers (solver only).
+\end{proof}
+
+\section{What is not claimed}\label{sec:notclaimed}
+The write-up contains further solver results without checked certificates. They are evidence only \numerical, and some cover narrower families than their first description suggested. Here $r$ is the rotation by $120^\circ$ about the centre of $\Delta_s$ and $\sigma$ the reflection of $\Delta_s$ in its altitude through $0$.
+\begin{itemize}
+\item \emph{Symmetric sub-families} \numerical. $\Fb(14,7)$ has no $r$-invariant member in which exactly one piece is $r$-invariant (orbit type $1+3+3$; $1176$ tiles, $3.2$ million variables, $183$\,s), and no $\sigma$-invariant member with exactly one $\sigma$-invariant piece (about $21$ minutes); the same holds in $\Fu(14,7)$ ($16$\,s and $31$\,s). $\Fb(11,11)$ has no $\sigma$-invariant member with exactly one $\sigma$-invariant piece ($387$\,s), and $\Fb(13,13)$ no $r$-invariant member of orbit type $1+3+3+3+3$ ($151$\,s). The mirror results do not cover dissections with $3,5,\dots$ invariant pieces, and the rotation results do not cover other orbit types. A DRAT proof for the $r$-invariant case of $\Fb(14,7)$ ($376$\,MB) was produced, but its check was stopped after $33$ minutes.
+\item \emph{Tilted triangles} \numerical. For $v=(a,b)\in\Lambda$ the triangle $T_v$ with vertices $0$, $v$, $Rv$ is equilateral with area $a^2+ab+b^2$ cells. Let the pieces be unions of faces of the $G$-invariant line arrangement formed by the lines of the tiles and all lines parallel to the sides of $T_v$ and to their images under $D_6$ at offsets in $\frac1d\Z$, moved by elements of $G$. With $d=1$ there is no such dissection of $T_{(2,1)}$ (area $7$) into $n=7,14,21,42$ pieces, of $T_{(3,1)}$ (area $13$) into $13$ or $26$, of $T_{(3,2)}$ (area $19$) into $19$, or of $T_{(4,1)}$ (area $21$) into $21$ pieces; for $T_{(2,1)}$ and $n=7$ also with $d=2,3$. The hostile audit re-ran ten of these instances.
+\item \emph{$11$-iamonds} \numerical. Of the $1186$ free $11$-iamonds, all but the straight and the zigzag one fail the corner test of Lemma~\ref{lem:corner}(ii) with $r=12$ (write-up and hostile audit) and $r=22$ (write-up); with Theorem~\ref{thmA}(c) these $1184$ would tile no equilateral triangle. The two survivors tile no $\Delta_L$ with $L=11,22,33$.
+\item \emph{Zigzag heptiamond} \numerical: no grid-aligned tiling of $\Delta_L$ for $L=49,56,\dots,84$ (write-up only).
+\item \emph{Unresolved within the time limits used:} $\Fu(14,7)$ and $\Fb(14,7)$ without symmetry, $\Fu(13,13)$, $\Fb(11,66)$, the mirror-symmetric case of $\Fb(13,13)$, a relaxation of $\Fb(7,7)$ to the torus $\R^2/7\Lambda$, and $r$-invariant straight-heptiamond tilings of $\Delta_{63}$, $\Delta_{84}$ and $\Delta_{105}$.
+\end{itemize}
+
+\section{Open problems}\label{sec:open}
+\begin{problem}\label{prob:seven}
+Is $7\in S$? More generally, determine $S$; in particular decide $n=11,13,14,17,19$.
+\end{problem}
+
+\begin{problem}\label{prob:hept}
+Is $7j^2\in S$ for $2\le j\le35$, for instance $28$ or $63$? A grid-aligned straight-heptiamond tiling would need side at least $49$ by Theorem~\ref{thmB}, and $L=49$ is excluded by Sirgedas's uncertified solver run \cite{QA2}.
+\end{problem}
+
+\begin{problem}\label{prob:side14}
+Decide whether $\Fu(14,7)$ and $\Fb(14,7)$ are empty. These are the next grid families for $n=7$; by Theorem~\ref{thmA} the side-$7$ families are empty, and only symmetric sub-families of the side-$14$ families were decided, without certificates (\S\ref{sec:notclaimed}).
+\end{problem}
+
+Further questions: an independent certificate for $\Fb(7,21)=\emptyset$ (the blind case $a=14$, where $P=12$); the analogues $\Fb(11,66)$ and $\Fb(13,78)$ of Guzenko's $30=6\cdot5$; and dissections by pieces that are not grid-aligned, or moved by isometries outside $G$, which none of the methods above can reach.
+
+\section{Computations}\label{sec:code}
+The directory \texttt{code/} contains the minimal scripts needed to regenerate the CNF formulas of Tables~\ref{tab:main} and~\ref{tab:blind}, to check the calibration dissections exactly, and to run the corner tests. Its three subdirectories keep the layout of the verification passes, so that relative paths work unchanged. All files are copies of the originals except \texttt{check\_exact.py}; their md5 sums are listed in the status file of the paper. No proof file is included: the proofs have up to $384$\,MB (DRAT) and several GB (LRAT).
+{\raggedright
+\begin{itemize}
+\item \texttt{code\_A/} (write-up): \texttt{kgrid.py}, \texttt{sat\_model.py}, \texttt{certify.sh} and its log \texttt{cert\_log.txt}; the exact checker \texttt{check\_exact.py} with the fix of Remark~\ref{rem:checker} \newinpaper; five calibration records \texttt{sol\_s5\_n*.json}; the corner test \texttt{wedge\_test.py} with \texttt{polyiamond\_all.py}, \texttt{polyiamond\_tiling.py}, \texttt{polyiamond\_sym.py} and \texttt{ext\_solver.py}.
+\item \texttt{code\_hostile\_A/} (hostile audit): the independent encoding \texttt{my\_model.py} with \texttt{run\_mine.sh} and its log; the re-certification script \texttt{recertify.sh} and its log; \texttt{test\_check\_exact.py} and the log of its original run; \texttt{my\_corner\_test.py}.
+\item \texttt{code\_blind\_A/} (blind reconstruction): \texttt{enc.py}, \texttt{cases.py}, \texttt{run.py}, \texttt{worker.sh}, \texttt{check.py}, \texttt{decode.py}, \texttt{iamonds.py}; the records \texttt{results\_cases.txt} and \texttt{results.jsonl}; eight calibration records in \texttt{sols/}.
+\end{itemize}
+\par}
+
+\emph{Regenerating the certificates.} For the main encoding, the generator call \texttt{sat\_model.py dimacs s n mode out.cnf} with $(s,n,\text{mode})$ one of $(7,7,\texttt{unit})$, $(7,n,\texttt{bary})$ for $n=7,14,21,42$, or $(11,11,\texttt{unit})$, followed by \texttt{cadical out.cnf out.drat} and \texttt{drat-trim out.cnf out.drat}; \texttt{certify.sh} and \texttt{recertify.sh} do this and compare md5 sums with Table~\ref{tab:main}. For the blind encoding, \texttt{enc.py bary 7 7 --out b.cnf --chars}, then \texttt{cases.py b.cnf prefix} writes the case formulas, which \texttt{run.py} solves with \texttt{--lrat} and checks with lrat-check. The solver runs take minutes per instance and the checks up to about $18$ minutes (Table~\ref{tab:main}).
+
+\emph{Reruns for this paper} \newinpaper. The script \texttt{run\_checks.sh} copies \texttt{code/} to a fresh temporary directory and runs each step single-threaded at low priority with a limit of $15$ minutes; its log is \texttt{rerun\_log.txt}, and \texttt{rerun\_helpers.py} contains the comparisons. No solver was run for a certificate. All steps ended with exit code $0$, in $26$\,s of wall time in total:
+\begin{itemize}
+\item the six CNF formulas of Table~\ref{tab:main} were regenerated, with matching md5 sums and headers ($0.3$--$1.7$\,s each);
+\item the blind encoding's formulas for $\Fu(7,7)$ (two variants) and the five base formulas of Table~\ref{tab:blind} were regenerated with matching md5 sums, and so were all $43+8+22+15+12=100$ case formulas ($0.1$--$0.8$\,s per instance);
+\item every calibration record lists exactly $n$ pieces and $n$ isometries; \texttt{check\_exact.py} accepts the five write-up records ($0.2$\,s each); \texttt{test\_check\_exact.py} accepts them and rejects all seven invalid variants, including the two with omitted isometries that the original checker accepted ($1.5$\,s); the blind checker accepts its eight records ($9.7$\,s);
+\item the corner test of Lemma~\ref{lem:corner}(ii) with $r=7$ leaves exactly two of the $24$ heptiamonds in the write-up's code ($0.2$\,s) and in the hostile audit's code ($0.7$\,s), and the blind's search for Lemma~\ref{lem:corner}(i) with $r\le7$ fails for $22$ heptiamonds at $r=1,2,3,4$ ($12$, $2$, $4$, $4$ of them) and leaves the straight and the zigzag heptiamond ($0.1$\,s);
+\item the $12$ tiling formulas used in the proof of Theorem~\ref{thmB}(a) were regenerated with matching md5 sums ($1.3$\,s).
+\end{itemize}
+
+\subsection*{Acknowledgments}
+This work was done with Grok Bot and Cursor agents.
+
+\begin{thebibliography}{WHH14}
+
+\bibitem[Bee18a]{Bee18a} M.~Beeson, \emph{No triangle can be cut into seven congruent triangles}, preprint, 2018, arXiv:1811.09723.
+
+\bibitem[Bee18b]{Bee18b} M.~Beeson, \emph{Tiling an equilateral triangle}, preprint, 2018 (version~4, 2026), arXiv:1812.07014.
+
+\bibitem[Bee26]{Bee26} M.~Beeson, \emph{No prime tiling of an isosceles triangle}, preprint, 2026, arXiv:2607.19572.
+
+\bibitem[BFF$^+$24]{CaDiCaL} A.~Biere, T.~Faller, K.~Fazekas, M.~Fleury, N.~Froleyks and F.~Pollitt, \emph{CaDiCaL 2.0}, in: Computer Aided Verification (CAV 2024), Lecture Notes in Comput. Sci. \textbf{14681} (2024), 133--152.
+
+\bibitem[CHH$^+$17]{LRAT} L.~Cruz-Filipe, M.~J.~H.~Heule, W.~A.~Hunt Jr., M.~Kaufmann and P.~Schneider-Kamp, \emph{Efficient certified RAT verification}, in: Automated Deduction (CADE 26), Lecture Notes in Comput. Sci. \textbf{10395} (2017), 220--236.
+
+\bibitem[Dam25]{Dam} G.~Dam\'asdi, \emph{Unusual tilings}, blog post, 15 May 2025.
+
+\bibitem[FLPT24]{FLPT} K.~Feng, Q.~Liu, J.~Pan and Y.~Tian, \emph{Quadratic twists of tiling number elliptic curves}, preprint, 2024, arXiv:2405.11132.
+
+\bibitem[Lac95]{Lac95} M.~Laczkovich, \emph{Tilings of triangles}, Discrete Math. \textbf{140} (1995), no.~1--3, 79--94; DOI 10.1016/0012-365X(93)E0176-5.
+
+\bibitem[MO17]{MO} O.~Cunningham, \emph{Can a row of five equilateral triangles tile a big equilateral triangle?}, MathOverflow question 267095 (2017), with answers and comments to 2019.
+
+\bibitem[Naz]{Naz} F.~Nazarov, \emph{Unsolved problems}, web page, Department of Mathematics, University of Wisconsin--Madison (undated; archived copies of 2006-09-02, 2008-08-28 and 2010-06-16 are identical), problem~2.
+
+\bibitem[Pat17]{Pat17} M.~A.~Patrakeev, \emph{Dissection of an equilateral triangle into five congruent open sets}, Amer. Math. Monthly \textbf{124} (2017), no.~6, 547; DOI 10.4169/amer.math.monthly.124.6.547.
+
+\bibitem[QA16]{QA} Grigory~M, \emph{Dividing an equilateral triangle into N equal (possibly non-connected) parts}, Math.SE question 1838617 (2016), with answers of 2019--2025.
+
+\bibitem[QA21]{QA2} Math.SE question 2215781 (tiling an equilateral triangle by straight heptiamonds), answers by T.~Sirgedas (2021).
+
+\bibitem[Sic26]{Sic} G.~Sicherman, \emph{Tiling a triangle with a polyiamond}, web page, revised 29 November 2026.
+
+\bibitem[Sin05]{Sin05} C.~Sinz, \emph{Towards an optimal CNF encoding of Boolean cardinality constraints}, in: Principles and Practice of Constraint Programming (CP 2005), Lecture Notes in Comput. Sci. \textbf{3709} (2005), 827--831.
+
+\bibitem[SWW91]{SWW91} S.~L.~Snover, C.~Waiveris and J.~K.~Williams, \emph{Rep-tiling for triangles}, Discrete Math. \textbf{91} (1991), no.~2, 193--200; DOI 10.1016/0012-365X(91)90110-N.
+
+\bibitem[WHH14]{WHH14} N.~Wetzler, M.~J.~H.~Heule and W.~A.~Hunt Jr., \emph{DRAT-trim: efficient checking and trimming using expressive clausal proofs}, in: Theory and Applications of Satisfiability Testing (SAT 2014), Lecture Notes in Comput. Sci. \textbf{8561} (2014), 422--429.
+
+\end{thebibliography}
+
+\end{document}

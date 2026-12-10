@@ -1,0 +1,120 @@
+rerun started 2026-12-10T12:32:51Z in /tmp/tri-paper-rerun-J3mC5z; Python 3.12.3; python-sat 1.9.dev26
+== cnf_A unit 7 7 [exit 0, 0.3 s]
+main encoding unit(s=7,n=7): [p cnf 47703 167428] md5 19d39bf24adc5452d58a97a1d668492a MATCH
+== cnf_A bary 7 7 [exit 0, 1.4 s]
+main encoding bary(s=7,n=7): [p cnf 212098 868618] md5 9e4bb7511e5e350736306ad8513a1dfe MATCH
+== cnf_A bary 7 14 [exit 0, 1.4 s]
+main encoding bary(s=7,n=14): [p cnf 219322 883066] md5 0a341a9a95b2d96ec183c37904e34926 MATCH
+== cnf_A bary 7 21 [exit 0, 1.4 s]
+main encoding bary(s=7,n=21): [p cnf 232426 909274] md5 29ddb8183d4ae0a2b3b4ed44949b3412 MATCH
+== cnf_A bary 7 42 [exit 0, 1.6 s]
+main encoding bary(s=7,n=42): [p cnf 277618 999658] md5 9d662f08473c98afcb9c34aa7f926e2e MATCH
+== cnf_A unit 11 11 [exit 0, 1.7 s]
+main encoding unit(s=11,n=11): [p cnf 252407 978452] md5 350d4f01665d2639f4c68b7cc62f7c0f MATCH
+== cnf_B unit 7 7 v1 [exit 0, 0.2 s]
+blind encoding unit(7,7) --no-anchor: [p cnf 27480 102857] md5 6a3fb8b7b03007d8263b45ec2e6d247c MATCH
+== cnf_B unit 7 7 v2 [exit 0, 0.1 s]
+blind encoding unit(7,7) (v2): [p cnf 7194 26195] md5 8c0d334b34df70454381fabb3ea62ed5 MATCH
+== cases_B bary 7 7 [exit 0, 0.8 s]
+blind case split bary(7,7) --chars: base [p cnf 79155 269689] md5 b03e4780cbd90beb65d81ee04d9cdeaa MATCH; 43 cases generated, 43 of 43 recorded case md5s (b77_md5.txt) match: MATCH
+== cases_B bary 7 42 [exit 0, 0.5 s]
+blind case split bary(7,42) --chars: base [p cnf 63259 254475] md5 a80554660797eed6c466b66cbdf8452b MATCH; 8 cases generated, 8 of 8 recorded case md5s (b7_42_md5.txt) match: MATCH
+== cases_B bary 7 14 [exit 0, 0.5 s]
+blind case split bary(7,14) --chars: base [p cnf 68136 257541] md5 2e5864606ac9f20eea45dd5e54901024 MATCH; 22 cases generated, 22 of 22 recorded case md5s (b7_14_md5.txt) match: MATCH
+== cases_B bary 7 21 [exit 0, 0.6 s]
+blind case split bary(7,21) --chars: base [p cnf 63880 247769] md5 11d7a61ced840b24ba6f39b7482c2b89 MATCH; 15 cases generated, 15 of 15 recorded case md5s (b7_21_md5.txt) match: MATCH
+== cases_B unit 11 11 [exit 0, 0.3 s]
+blind case split unit(11,11) --chars: base [p cnf 41534 164569] md5 6ea7f7229742e911297d2a3a3dcb9ae8 MATCH; 12 cases generated, 12 of 12 recorded case md5s (u11_md5.txt) match: MATCH
+== counts of pieces and isometries [exit 0, 0.0 s]
+sol_s5_n10_bary.json: n=10 pieces=10 isometries=10 OK
+sol_s5_n15_bary.json: n=15 pieces=15 isometries=15 OK
+sol_s5_n15_bary_c3_0.json: n=15 pieces=15 isometries=15 OK
+sol_s5_n30_bary.json: n=30 pieces=30 isometries=30 OK
+sol_s5_n5_bary.json: n=5 pieces=5 isometries=5 OK
+sols/v2_bary_5_10.json: n=10 pieces=10 isometries=10 OK
+sols/v2_bary_5_15.json: n=15 pieces=15 isometries=15 OK
+sols/v2_bary_5_30.json: n=30 pieces=30 isometries=30 OK
+sols/v2_bary_5_5.json: n=5 pieces=5 isometries=5 OK
+sols/v3b_bary_5_10.json: n=10 pieces=10 isometries=10 OK
+sols/v3b_bary_5_15.json: n=15 pieces=15 isometries=15 OK
+sols/v3b_bary_5_30.json: n=30 pieces=30 isometries=30 OK
+sols/v3b_bary_5_5.json: n=5 pieces=5 isometries=5 OK
+== check_exact.py sol_s5_n5_bary.json [exit 0, 0.2 s]
+VALID: s=5, n=5, 150 triangles, 1039 close pairs tested exactly; areas exact; union = Delta; all pieces congruent to piece 1 via explicit isometries
+== check_exact.py sol_s5_n10_bary.json [exit 0, 0.2 s]
+VALID: s=5, n=10, 150 triangles, 1039 close pairs tested exactly; areas exact; union = Delta; all pieces congruent to piece 1 via explicit isometries
+== check_exact.py sol_s5_n15_bary.json [exit 0, 0.2 s]
+VALID: s=5, n=15, 150 triangles, 1039 close pairs tested exactly; areas exact; union = Delta; all pieces congruent to piece 1 via explicit isometries
+== check_exact.py sol_s5_n30_bary.json [exit 0, 0.2 s]
+VALID: s=5, n=30, 150 triangles, 1039 close pairs tested exactly; areas exact; union = Delta; all pieces congruent to piece 1 via explicit isometries
+== check_exact.py sol_s5_n15_bary_c3_0.json [exit 0, 0.2 s]
+VALID: s=5, n=15, 150 triangles, 1039 close pairs tested exactly; areas exact; union = Delta; all pieces congruent to piece 1 via explicit isometries
+== test_check_exact.py (acceptance and negative tests) [exit 0, 1.5 s]
+PASS: sol_s5_n5_bary.json (s=5, n=5): accepted
+PASS: sol_s5_n10_bary.json (s=5, n=10): accepted
+PASS: sol_s5_n15_bary.json (s=5, n=15): accepted
+PASS: sol_s5_n30_bary.json (s=5, n=30): accepted
+PASS: sol_s5_n15_bary_c3_0.json (s=5, n=15): accepted
+PASS: swap a tile between pieces 1 and 2: rejected (phi_1(P_1) != P_1)
+PASS: duplicated tile (overlap + hole): rejected (overlap between triangles 30,60)
+PASS: wrong isometry for piece 2: rejected (phi_2(P_1) != P_2)
+PASS: triangle with a vertex outside Delta: rejected (vertex outside Delta)
+PASS: declared n differs from number of pieces: rejected (wrong number of pieces)
+PASS: last two pieces non-congruent, their isometries omitted from the record: rejected (wrong number of isometries)
+PASS: n=30: pieces 29,30 non-congruent, isometries omitted: rejected (wrong number of isometries)
+ALL TESTS BEHAVE AS EXPECTED
+== blind check.py sols/*.json [exit 0, 9.7 s]
+sols/v2_bary_5_10.json {'s': 5, 'kind': 'bary', 'n': 10, 'units_per_piece': 15, 'units': 150, 'ok': True}
+sols/v2_bary_5_15.json {'s': 5, 'kind': 'bary', 'n': 15, 'units_per_piece': 10, 'units': 150, 'ok': True}
+sols/v2_bary_5_30.json {'s': 5, 'kind': 'bary', 'n': 30, 'units_per_piece': 5, 'units': 150, 'ok': True}
+sols/v2_bary_5_5.json {'s': 5, 'kind': 'bary', 'n': 5, 'units_per_piece': 30, 'units': 150, 'ok': True}
+sols/v3b_bary_5_10.json {'s': 5, 'kind': 'bary', 'n': 10, 'units_per_piece': 15, 'units': 150, 'ok': True}
+sols/v3b_bary_5_15.json {'s': 5, 'kind': 'bary', 'n': 15, 'units_per_piece': 10, 'units': 150, 'ok': True}
+sols/v3b_bary_5_30.json {'s': 5, 'kind': 'bary', 'n': 30, 'units_per_piece': 5, 'units': 150, 'ok': True}
+sols/v3b_bary_5_5.json {'s': 5, 'kind': 'bary', 'n': 5, 'units_per_piece': 30, 'units': 150, 'ok': True}
+== wedge_test.py 7 7 [exit 0, 0.2 s]
+poly7#0: r=7:UNSAT(0.0s)
+poly7#1: r=7:UNSAT(0.0s)
+poly7#2: r=7:UNSAT(0.0s)
+poly7#3: r=7:UNSAT(0.0s)
+poly7#4: r=7:UNSAT(0.0s)
+poly7#5: r=7:UNSAT(0.0s)
+poly7#6: r=7:UNSAT(0.0s)
+poly7#7: r=7:UNSAT(0.0s)
+poly7#8: r=7:UNSAT(0.0s)
+poly7#9: r=7:UNSAT(0.0s)
+poly7#10: r=7:UNSAT(0.0s)
+poly7#11: r=7:UNSAT(0.0s)
+poly7#12: r=7:UNSAT(0.0s)
+poly7#13: r=7:UNSAT(0.0s)
+poly7#14: r=7:UNSAT(0.0s)
+poly7#15: r=7:UNSAT(0.0s)
+poly7#16: r=7:SAT(0.0s)
+poly7#17: r=7:UNSAT(0.0s)
+poly7#18: r=7:UNSAT(0.0s)
+poly7#19: r=7:UNSAT(0.0s)
+poly7#20: r=7:UNSAT(0.0s)
+poly7#21: r=7:UNSAT(0.0s)
+poly7#22: r=7:SAT(0.0s)
+poly7#23: r=7:UNSAT(0.0s)
+== my_corner_test.py 7 7 [exit 0, 0.7 s]
+24 free 7-iamonds (0.0s)
+corner test W(P,7) (region side 13): 2 of 24 survive (0.6s)
+survivor: [((-12, 0), (-6, -6), (0, 0)), ((-6, -6), (0, 0), (6, -6)), ((0, 0), (6, -6), (12, 0)), ((0, 0), (6, 6), (12, 0)), ((6, 6), (12, 0), (18, 6)), ((12, 0), (18, 6), (24, 0)), ((18, 6), (24, 0), (30, 6))]
+survivor: [((-6, -6), (0, -12), (6, -6)), ((-6, -6), (0, 0), (6, -6)), ((0, 0), (6, -6), (12, 0)), ((0, 0), (6, 6), (12, 0)), ((6, 6), (12, 0), (18, 6)), ((6, 6), (12, 12), (18, 6)), ((12, 12), (18, 6), (24, 12))]
+== blind corner test (iamonds.py), r <= 7 [exit 0, 0.1 s]
+free heptiamonds: 24; corner test fails for 22 (first failing r: {1: 12, 2: 2, 3: 4, 4: 4}); survivors for r <= 7: [0, 9]
+== blind tiling CNFs, straight and zigzag heptiamonds, L = 7..42 [exit 0, 1.3 s]
+hept0_L7.cnf: 48 copies, 335 vars, 861 clauses, md5 df95f69f72df05c2c3ad26939e8e0272 MATCH
+hept0_L14.cnf: 363 copies, 2708 vars, 7035 clauses, md5 88ff87106484d4215d383bafac5e76ef MATCH
+hept0_L21.cnf: 972 copies, 7335 vars, 19089 clauses, md5 a26c687480e6d00ff91db21d6fe2d848 MATCH
+hept0_L28.cnf: 1875 copies, 14216 vars, 37023 clauses, md5 408706a71c4269966bc1e3ec5174ff58 MATCH
+hept0_L35.cnf: 3072 copies, 23351 vars, 60837 clauses, md5 be7c433ba87c79727edf177fa5a94930 MATCH
+hept0_L42.cnf: 4563 copies, 34740 vars, 90531 clauses, md5 d7f98ba74b71bf77916addb3c76a2799 MATCH
+hept9_L7.cnf: 96 copies, 719 vars, 1869 clauses, md5 92f375cb5f8dfe0c2949f61d2149f44e MATCH
+hept9_L14.cnf: 726 copies, 5612 vars, 14658 clauses, md5 1fef2caca9bbd0f8b009c1b02e8ffd65 MATCH
+hept9_L21.cnf: 1944 copies, 15111 vars, 39501 clauses, md5 933b624589bc563a6fa810a399ce5e9b MATCH
+hept9_L28.cnf: 3750 copies, 29216 vars, 76398 clauses, md5 ebfa052f268b6396e700003527c917c7 MATCH
+hept9_L35.cnf: 6144 copies, 47927 vars, 125349 clauses, md5 90ae2f7ea7ff4b356ef747b817279172 MATCH
+hept9_L42.cnf: 9126 copies, 71244 vars, 186354 clauses, md5 9225bc217f03a1dcdc72996a41d84a42 MATCH
+rerun finished 2026-12-10T12:33:17Z
