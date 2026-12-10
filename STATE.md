@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-09 19:00 PT (= 2026-12-10 03:00 UTC; hour ~97 of 135). Checkpoint 19:00 PT: remote in sync; README format current; nothing stalled. Since 17:40 PT: N053 v2 FINAL; N029 v2 audits PASS WITH FIXES → revision 1 → confirmations running; N112 v1 audits PASS WITH FIXES → revision 1 running; N108 second pass VERIFIED → PARTIAL (stronger), Paper 94 v2 writer running; N130 first pass (Theorem M) under hostile + blind; N139 closed (no progress). Today's finals: Papers 91–95; new versions N187 v3, N060 v3, N080 v4, N099 v3, N053 v2, N029 v2.
+Last updated: 2026-12-09 20:31 PT (= 2026-12-10 04:31 UTC; hour ~99 of 135). Checkpoint 20:31 PT: remote in sync; README format current; nothing stalled. Since 19:00 PT: Paper 93 v2 FINAL (N029, 20 pp.); Paper 95 FINAL (N112, 15 pp.); N130 VERIFIED (Theorem M) → PARTIAL (modest), paper v1 under two audits; Paper 94 v2 (N108, 28 pp.) under two audits; N108 constructor C (P_3 → 12 polynomial conditions) → constructor D on Lemma F3 running; N112 constructor B (even dimensions) launched. Today's finals: Papers 91–95; new versions N187 v3, N060 v3, N080 v4, N099 v3, N053 v2, N029 v2.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -1510,6 +1510,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   clean. Final confirmation requests sent to both.
   Audit 1 confirmation of revision 3 (20:05 PT): PASS. Awaiting audit 2's.
   Audit 2 confirmation of revision 3 (20:06 PT): PASS → **PAPER FINAL (Paper 95, 15 pp.; md5 471cf8a6… / aaff4241…)**; main.pdf committed; sheet and README updated.
+  Constructor B launched (20:31 PT, bc-17618155…): extend the ℝ⁴ bodies-of-revolution results (endpoint curvatures, infinite-order contact, analytic/Radon ⟹ ellipsoid) to even n ≥ 6; secondary Lemma F or n = 5.
 - uncentered-maximal-dimension (N029) constructor B (bc-c6211ae1…): the fractional tiling lemma FPL in ℝ² (or a class beyond Trotter's Thms 1–2), a
   structured LP on Trotter's set (cover or dual certificate), n ≥ 3.
   Constructor B done (16:01 PT; unaudited): **FPL_(2,1) is FALSE** [computer-assisted; exact integer dual certificate on V_* = 128×128 square minus two unit holes
