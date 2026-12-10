@@ -1533,6 +1533,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Audit 1 confirmation of revision 3 (20:05 PT): PASS. Awaiting audit 2's.
   Audit 2 confirmation of revision 3 (20:06 PT): PASS → **PAPER FINAL (Paper 95, 15 pp.; md5 471cf8a6… / aaff4241…)**; main.pdf committed; sheet and README updated.
   Constructor B launched (20:31 PT, bc-17618155…): extend the ℝ⁴ bodies-of-revolution results (endpoint curvatures, infinite-order contact, analytic/Radon ⟹ ellipsoid) to even n ≥ 6; secondary Lemma F or n = 5.
+  Constructor B done (21:33 PT; unaudited): even n Euler form; r_e = (n−4)R(μ′/μ−1) (n ≥ 5), r_e r_p = RZ (n ≥ 3); jet space ℝ^(k−1) (ℝ⁴ argument cannot close);
+  Radon meridians ⟹ ellipsoid for every n ≥ 3 with one-point regularity, and with no regularity for even n ≤ 122 (stable manifold / Perron); missing Lemma M₆.
+  Hostile B (bc-820b2a98…) and blind B (bc-e307056d…) launched (21:36 PT).
 - uncentered-maximal-dimension (N029) constructor B (bc-c6211ae1…): the fractional tiling lemma FPL in ℝ² (or a class beyond Trotter's Thms 1–2), a
   structured LP on Trotter's set (cover or dual certificate), n ≥ 3.
   Constructor B done (16:01 PT; unaudited): **FPL_(2,1) is FALSE** [computer-assisted; exact integer dual certificate on V_* = 128×128 square minus two unit holes

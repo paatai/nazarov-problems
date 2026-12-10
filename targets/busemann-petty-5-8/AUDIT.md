@@ -43,3 +43,20 @@ function of IK was taken as a maximum over grid points, wrong at first order at 
 c₃ ≈ 0.69 (not 0.67 as recorded above); octahedron deficit ratio 0.691, exponent 0.635; Conjecture S still holds in every computed case. The verdict is
 unchanged. Both audits also reproduced the least-squares restart and found the multipliers of Proposition D already in ANRY21 §9 (spectral gap in an
 unrefereed 2026 preprint); the second-order expansion of the volume product remains new.
+
+## Second pass (constructor B, finished 2026-12-09 21:33 PT; `constructor_B.md`, 414 lines) — bodies of revolution in higher dimensions
+N112 remains open (also for bodies of revolution in ℝ⁶). Claims: L1.1, **P1.2** (Euler-operator form of (BP5) for bodies of revolution in every even n = 2k+2;
+regularity H ∈ C^k); **P2.1** (n ≥ 5: equatorial expansion h = R cos β + (r_e/2)β² + o(β²) with r_e = (n−4)R(μ′/μ − 1) a global moment ratio; no ridge; strict
+convexity without Alfonseca–Kim); **P2.2** (n ≥ 3: polar expansion and r_e r_p = RZ when the meridian is twice differentiable at both endpoints); C2.3 (ellipse
+radii ⟺ one moment identity (2.1)); **T3.2** (n = 2k+2 ≥ 6: the formal jet space over (R,Z) is ℝ^(k−1); the ℝ⁴ jet argument cannot close) [proved; negative];
+C3.3, T4.1 (infinite-order contact and analytic ⟹ ellipsoid conditional on k−1 moment identities; analytic solutions determined by (R,Z,μ₁..μ_(k−1)));
+R3.6 (infinitesimal rigidity at E_(R,Z) within bodies of revolution, n ≥ 3); **Lemmas 5.1–5.3, T5.4** (Radon meridians, every n ≥ 3: if lim_(s→0) b(s) exists — e.g.
+the meridian is twice differentiable at the equator — then K is an ellipsoid; comparison with the ellipse family u_b); **P5.5, T5.6** (n = 6..24: no regularity,
+via the stable manifold theorem; root condition RC_k checked by exact Routh–Hurwitz counts); **T5.7** (all even n ≤ 122: no regularity, via Perron's theorem
+(Coddington–Levinson Ch. 13 §4) and the support-line bound b ≥ −R⁻²; no purely imaginary roots of Q_k for k ≤ 60 by exact tests); secondary n = 5 (endpoint
+identities; Radon + C² at the equator ⟹ ellipsoid). Missing: Lemma M₆ (every (BP5) body of revolution in ℝ⁶ with R = Z = 1 has ∫₀^(π/2) ρ⁵ sin ψ dψ = 1).
+
+## Launched (2026-12-09 21:35 PT)
+- Hostile audit B (bc-820b2a98…) → `audit_hostile_B.md` (code in `code_hostile_B/`).
+- Blind reconstruction B, level 1 (`blind_statements_B.md`: R1 Euler form, R2 endpoint curvatures, R3 Radon meridians with one-point regularity, R4 even n without
+  regularity, R5 jet-space dimension; bc-e307056d…) → `blind_reconstruction_B.md` (code in `code_blind_B/`).

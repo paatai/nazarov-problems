@@ -1,0 +1,15 @@
+n = 6 (k = 2), R = Z = 1, E_1 = eps = 1e-12
+  j=1: dE_j/eps exact =  1.000000000000e+00  linear =  1.000000000000e+00   dP_j/eps exact = -9.999999999980e-01  linear = -1.000000000000e+00
+  j=2: dE_j/eps exact =  1.500000000001e+00  linear =  1.500000000000e+00   dP_j/eps exact = -6.428571428531e-01  linear = -6.428571428571e-01
+  j=3: dE_j/eps exact =  2.500000000003e+00  linear =  2.500000000000e+00   dP_j/eps exact = -5.952380952304e-01  linear = -5.952380952381e-01
+  j=4: dE_j/eps exact =  3.482142857149e+00  linear =  3.482142857143e+00   dP_j/eps exact = -5.275974025842e-01  linear = -5.275974025974e-01
+  j=5: dE_j/eps exact =  4.410714285726e+00  linear =  4.410714285714e+00   dP_j/eps exact = -4.626623376415e-01  linear = -4.626623376623e-01
+  j=6: dE_j/eps exact =  5.279491342012e+00  linear =  5.279491341991e+00   dP_j/eps exact = -4.061147185843e-01  linear = -4.061147186147e-01
+n = 8 (k = 3), R = Z = 1, E_1 = eps = 1e-12
+  j=1: dE_j/eps exact =  1.000000000000e+00  linear =  1.000000000000e+00   dP_j/eps exact = -9.999999999980e-01  linear = -1.000000000000e+00
+  j=2: dE_j/eps exact =  0.000000000000e+00  linear =  0.000000000000e+00   dP_j/eps exact = -6.666666666633e-13  linear =  0.000000000000e+00
+  j=3: dE_j/eps exact = -1.875000000003e+00  linear = -1.875000000000e+00   dP_j/eps exact =  2.840909090879e-01  linear =  2.840909090909e-01
+  j=4: dE_j/eps exact = -4.921875000008e+00  linear = -4.921875000000e+00   dP_j/eps exact =  4.015515734230e-01  linear =  4.015515734266e-01
+  j=5: dE_j/eps exact = -8.859375000015e+00  linear = -8.859375000000e+00   dP_j/eps exact =  4.336756993004e-01  linear =  4.336756993007e-01
+  j=6: dE_j/eps exact = -1.350408380684e+01  linear = -1.350408380682e+01   dP_j/eps exact =  4.277311613105e-01  linear =  4.277311613019e-01
+  j=7: dE_j/eps exact = -1.874088314031e+01  linear = -1.874088314030e+01   dP_j/eps exact =  4.061491702479e-01  linear =  4.061491702232e-01
