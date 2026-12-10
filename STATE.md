@@ -1734,6 +1734,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   launched (04:10 PT).
   N123 constructor E done (03:44 PT; unaudited): (T2a′), (T1), (T2b) all proved ⟹ Theorem D.12, uniform C³ local rigidity for D ∈ (7/18, ½) (neighbourhood
   1.87·10⁻⁹ in C³, independent of D); key identity Φ_λ′ = ½ℓh′ + [R(τ⁺) − R(τ⁻)]/(4λ), R = h² + h′²; constants interval-certified. Hostile E (bc-a86d351b…) and blind E (bc-bad606f5…) launched (03:50 PT).
+  Blind E done (04:10 PT): R1, R2 (C_N ≤ 4.0788, better than claimed), R4 proved; R5 proved assuming R3 (γ_u = 1.097·10⁻⁶, γ′_u = 8.97·10⁻⁹); R3 (T2b) NOT
+  reconstructed (order κ⁻² sharp; heuristic C_L(0.091) ≈ 1.1·10³). Blind E2 (level 2, R3 only; bc-223cab72…) launched (04:15 PT). Awaiting hostile E and blind E2.
 - Paper writers: bm-energy-real-variable (N151) v1 (bc-3a556133…; new paper); flotation-homothety (N123) v4 (bc-512719f4…; fourth pass).
   N151 paper v1 written (03:27 PT): 'An obstruction to the two-step real-variable proof of the Beurling–Malliavin energy theorem', 13 pp.; main.tex f1136e82…,
   main.pdf 5d3ce439…; Theorem A (= Prop. B) main; Theorem B known in substance; Theorem C, Prop. D †; Lemma QN open; coordinator rebuild clean; flagged: general

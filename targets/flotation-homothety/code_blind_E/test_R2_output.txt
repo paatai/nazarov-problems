@@ -1,0 +1,79 @@
+lam=0.40000 random low 4-12                d1=1.14e-04 d2=1.05e-03 d3=1.00e-02  |N'''|=1.196e-06  /RHS=0.0710  /mybound=0.0756  /claimed=0.0421
+lam=0.40000 low+high (4,1/lam)             d1=4.94e-04 d2=2.29e-03 d3=1.00e-02  |N'''|=3.208e-06  /RHS=0.0578  /mybound=0.0437  /claimed=0.0251
+lam=0.40000 single cos K, K~1/lam          d1=2.70e-04 d2=1.66e-03 d3=1.00e-02  |N'''|=4.012e-06  /RHS=0.1214  /mybound=0.1029  /claimed=0.0584
+lam=0.40000 low+high (4,pi/lam)            d1=4.78e-04 d2=2.32e-03 d3=1.00e-02  |N'''|=4.064e-06  /RHS=0.0730  /mybound=0.0547  /claimed=0.0320
+lam=0.40000 single cos K, K~pi/lam         d1=1.54e-04 d2=1.25e-03 d3=1.00e-02  |N'''|=1.087e-07  /RHS=0.0051  /mybound=0.0049  /claimed=0.0028
+lam=0.40000 pair (K,K+6), K~1/lam          d1=5.10e-05 d2=7.03e-04 d3=1.00e-02  |N'''|=8.943e-07  /RHS=0.0916  /mybound=0.1262  /claimed=0.0705
+lam=0.40000 pair (K,K-6), K~3/lam          d1=1.33e-04 d2=1.11e-03 d3=1.00e-02  |N'''|=2.320e-06  /RHS=0.1265  /mybound=0.1304  /claimed=0.0717
+lam=0.40000 pair (K,2K-6), K~3/lam         d1=6.35e-05 d2=8.07e-04 d3=1.00e-02  |N'''|=8.566e-07  /RHS=0.0738  /mybound=0.0932  /claimed=0.0529
+lam=0.40000 broadband k^-3.0 to 3/lam      d1=2.86e-04 d2=1.55e-03 d3=1.00e-02  |N'''|=2.858e-06  /RHS=0.0908  /mybound=0.0792  /claimed=0.0423
+lam=0.40000 broadband k^-3.5 to 3/lam      d1=3.17e-04 d2=1.60e-03 d3=1.00e-02  |N'''|=3.039e-06  /RHS=0.0907  /mybound=0.0782  /claimed=0.0413
+lam=0.40000 mode 4, d3=0.01                d1=5.88e-04 d2=2.47e-03 d3=1.00e-02  |N'''|=1.231e-07  /RHS=0.0019  /mybound=0.0014  /claimed=0.0008
+lam=0.20000 random low 4-12                d1=2.13e-04 d2=1.30e-03 d3=1.00e-02  |N'''|=4.208e-06  /RHS=0.1080  /mybound=0.0930  /claimed=0.0487
+lam=0.20000 low+high (4,1/lam)             d1=4.94e-04 d2=2.29e-03 d3=1.00e-02  |N'''|=1.728e-05  /RHS=0.1691  /mybound=0.1332  /claimed=0.0756
+lam=0.20000 single cos K, K~1/lam          d1=2.70e-04 d2=1.66e-03 d3=1.00e-02  |N'''|=6.589e-06  /RHS=0.1196  /mybound=0.0957  /claimed=0.0538
+lam=0.20000 low+high (4,pi/lam)            d1=4.39e-04 d2=2.01e-03 d3=1.00e-02  |N'''|=1.391e-05  /RHS=0.1650  /mybound=0.1341  /claimed=0.0732
+lam=0.20000 single cos K, K~pi/lam         d1=3.89e-05 d2=6.25e-04 d3=1.00e-02  |N'''|=1.428e-07  /RHS=0.0133  /mybound=0.0146  /claimed=0.0082
+lam=0.20000 pair (K,K+6), K~1/lam          d1=5.10e-05 d2=7.03e-04 d3=1.00e-02  |N'''|=8.632e-07  /RHS=0.0667  /mybound=0.0690  /claimed=0.0382
+lam=0.20000 pair (K,K-6), K~3/lam          d1=5.10e-05 d2=7.03e-04 d3=1.00e-02  |N'''|=8.632e-07  /RHS=0.0667  /mybound=0.0690  /claimed=0.0382
+lam=0.20000 pair (K,2K-6), K~3/lam         d1=1.94e-05 d2=4.31e-04 d3=1.00e-02  |N'''|=6.973e-07  /RHS=0.1085  /mybound=0.1475  /claimed=0.0815
+lam=0.20000 broadband k^-3.0 to 3/lam      d1=2.77e-04 d2=1.60e-03 d3=1.00e-02  |N'''|=6.676e-06  /RHS=0.1244  /mybound=0.1018  /claimed=0.0556
+lam=0.20000 broadband k^-3.5 to 3/lam      d1=2.96e-04 d2=1.60e-03 d3=1.00e-02  |N'''|=7.301e-06  /RHS=0.1319  /mybound=0.1093  /claimed=0.0587
+lam=0.20000 mode 4, d3=0.01                d1=5.88e-04 d2=2.47e-03 d3=1.00e-02  |N'''|=2.133e-05  /RHS=0.1763  /mybound=0.1406  /claimed=0.0793
+lam=0.10000 random low 4-12                d1=1.49e-04 d2=1.20e-03 d3=1.00e-02  |N'''|=1.129e-05  /RHS=0.1900  /mybound=0.1649  /claimed=0.0909
+lam=0.10000 low+high (4,1/lam)             d1=4.48e-04 d2=2.07e-03 d3=1.00e-02  |N'''|=2.457e-05  /RHS=0.1220  /mybound=0.1206  /claimed=0.0663
+lam=0.10000 single cos K, K~1/lam          d1=9.90e-05 d2=9.99e-04 d3=1.00e-02  |N'''|=7.321e-06  /RHS=0.1841  /mybound=0.1568  /claimed=0.0873
+lam=0.10000 low+high (4,pi/lam)            d1=4.29e-04 d2=1.88e-03 d3=1.00e-02  |N'''|=1.750e-05  /RHS=0.0983  /mybound=0.0998  /claimed=0.0529
+lam=0.10000 single cos K, K~pi/lam         d1=9.76e-06 d2=3.12e-04 d3=1.00e-02  |N'''|=9.945e-08  /RHS=0.0185  /mybound=0.0217  /claimed=0.0121
+lam=0.10000 pair (K,K+6), K~1/lam          d1=5.10e-05 d2=7.03e-04 d3=1.00e-02  |N'''|=1.184e-06  /RHS=0.0574  /mybound=0.0507  /claimed=0.0280
+lam=0.10000 pair (K,K-6), K~3/lam          d1=1.32e-05 d2=3.66e-04 d3=1.00e-02  |N'''|=7.735e-07  /RHS=0.1137  /mybound=0.1237  /claimed=0.0690
+lam=0.10000 pair (K,2K-6), K~3/lam         d1=4.57e-06 d2=2.07e-04 d3=1.00e-02  |N'''|=3.803e-07  /RHS=0.1246  /mybound=0.1860  /claimed=0.1017
+lam=0.10000 broadband k^-3.0 to 3/lam      d1=1.32e-04 d2=7.65e-04 d3=1.00e-02  |N'''|=5.829e-06  /RHS=0.1586  /mybound=0.1601  /claimed=0.0723
+lam=0.10000 broadband k^-3.5 to 3/lam      d1=2.72e-04 d2=1.63e-03 d3=1.00e-02  |N'''|=1.602e-05  /RHS=0.1402  /mybound=0.1280  /claimed=0.0707
+lam=0.10000 mode 4, d3=0.01                d1=5.88e-04 d2=2.47e-03 d3=1.00e-02  |N'''|=2.911e-05  /RHS=0.1004  /mybound=0.1028  /claimed=0.0576
+lam=0.05000 random low 4-12                d1=9.25e-05 d2=9.62e-04 d3=1.00e-02  |N'''|=1.318e-05  /RHS=0.1604  /mybound=0.1577  /claimed=0.0873
+lam=0.05000 low+high (4,1/lam)             d1=4.28e-04 d2=1.91e-03 d3=1.00e-02  |N'''|=2.526e-05  /RHS=0.0500  /mybound=0.0733  /claimed=0.0391
+lam=0.05000 single cos K, K~1/lam          d1=2.49e-05 d2=5.00e-04 d3=1.00e-02  |N'''|=4.146e-06  /RHS=0.2076  /mybound=0.1836  /claimed=0.1017
+lam=0.05000 low+high (4,pi/lam)            d1=4.26e-04 d2=1.83e-03 d3=1.00e-02  |N'''|=1.910e-05  /RHS=0.0395  /mybound=0.0588  /claimed=0.0308
+lam=0.05000 single cos K, K~pi/lam         d1=2.60e-06 d2=1.61e-04 d3=1.00e-02  |N'''|=3.975e-08  /RHS=0.0141  /mybound=0.0169  /claimed=0.0094
+lam=0.05000 pair (K,K+6), K~1/lam          d1=1.80e-05 d2=4.22e-04 d3=1.00e-02  |N'''|=2.236e-06  /RHS=0.1553  /mybound=0.1387  /claimed=0.0766
+lam=0.05000 pair (K,K-6), K~3/lam          d1=3.05e-06 d2=1.75e-04 d3=1.00e-02  |N'''|=3.030e-07  /RHS=0.0951  /mybound=0.1095  /claimed=0.0607
+lam=0.05000 pair (K,2K-6), K~3/lam         d1=1.03e-06 d2=9.79e-05 d3=1.00e-02  |N'''|=1.551e-07  /RHS=0.1095  /mybound=0.1759  /claimed=0.0958
+lam=0.05000 broadband k^-3.0 to 3/lam      d1=1.06e-04 d2=7.08e-04 d3=1.00e-02  |N'''|=8.327e-06  /RHS=0.1219  /mybound=0.1429  /claimed=0.0658
+lam=0.05000 broadband k^-3.5 to 3/lam      d1=1.75e-04 d2=7.73e-04 d3=1.00e-02  |N'''|=1.906e-05  /RHS=0.1748  /mybound=0.2355  /claimed=0.1003
+lam=0.05000 mode 4, d3=0.01                d1=5.88e-04 d2=2.47e-03 d3=1.00e-02  |N'''|=3.123e-05  /RHS=0.0369  /mybound=0.0571  /claimed=0.0319
+lam=0.02500 random low 4-12                d1=8.44e-05 d2=8.97e-04 d3=1.00e-02  |N'''|=1.408e-05  /RHS=0.0719  /mybound=0.0975  /claimed=0.0533
+lam=0.02500 low+high (4,1/lam)             d1=4.28e-04 d2=1.86e-03 d3=1.00e-02  |N'''|=4.256e-05  /RHS=0.0265  /mybound=0.0652  /claimed=0.0344
+lam=0.02500 single cos K, K~1/lam          d1=6.25e-06 d2=2.50e-04 d3=1.00e-02  |N'''|=2.167e-06  /RHS=0.2167  /mybound=0.1954  /claimed=0.1080
+lam=0.02500 low+high (4,pi/lam)            d1=4.27e-04 d2=1.81e-03 d3=1.00e-02  |N'''|=1.960e-05  /RHS=0.0126  /mybound=0.0312  /claimed=0.0162
+lam=0.02500 single cos K, K~pi/lam         d1=6.30e-07 d2=7.94e-05 d3=1.00e-02  |N'''|=4.431e-09  /RHS=0.0032  /mybound=0.0040  /claimed=0.0022
+lam=0.02500 pair (K,K+6), K~1/lam          d1=5.33e-06 d2=2.30e-04 d3=1.00e-02  |N'''|=1.669e-06  /RHS=0.1957  /mybound=0.1769  /claimed=0.0977
+lam=0.02500 pair (K,K-6), K~3/lam          d1=7.29e-07 d2=8.54e-05 d3=1.00e-02  |N'''|=1.177e-07  /RHS=0.0766  /mybound=0.0909  /claimed=0.0503
+lam=0.02500 pair (K,2K-6), K~3/lam         d1=2.44e-07 d2=4.76e-05 d3=1.00e-02  |N'''|=6.183e-08  /RHS=0.0906  /mybound=0.1510  /claimed=0.0821
+lam=0.02500 broadband k^-3.0 to 3/lam      d1=6.01e-05 d2=5.02e-04 d3=1.00e-02  |N'''|=1.048e-05  /RHS=0.1199  /mybound=0.1732  /claimed=0.0777
+lam=0.02500 broadband k^-3.5 to 3/lam      d1=2.15e-04 d2=1.24e-03 d3=1.00e-02  |N'''|=2.712e-05  /RHS=0.0464  /mybound=0.0906  /claimed=0.0463
+lam=0.02500 mode 4, d3=0.01                d1=5.88e-04 d2=2.47e-03 d3=1.00e-02  |N'''|=3.177e-05  /RHS=0.0112  /mybound=0.0296  /claimed=0.0165
+lam=0.01250 random low 4-12                d1=1.13e-04 d2=1.00e-03 d3=1.00e-02  |N'''|=1.663e-05  /RHS=0.0183  /mybound=0.0455  /claimed=0.0245
+lam=0.01250 low+high (4,1/lam)             d1=4.27e-04 d2=1.83e-03 d3=1.00e-02  |N'''|=6.993e-05  /RHS=0.0125  /mybound=0.0557  /claimed=0.0291
+lam=0.01250 single cos K, K~1/lam          d1=1.56e-06 d2=1.25e-04 d3=1.00e-02  |N'''|=1.109e-06  /RHS=0.2218  /mybound=0.2019  /claimed=0.1115
+lam=0.01250 low+high (4,pi/lam)            d1=4.27e-04 d2=1.80e-03 d3=1.00e-02  |N'''|=1.940e-05  /RHS=0.0035  /mybound=0.0157  /claimed=0.0081
+lam=0.01250 single cos K, K~pi/lam         d1=1.57e-07 d2=3.97e-05 d3=1.00e-02  |N'''|=2.085e-09  /RHS=0.0030  /mybound=0.0038  /claimed=0.0021
+lam=0.01250 pair (K,K+6), K~1/lam          d1=1.45e-06 d2=1.20e-04 d3=1.00e-02  |N'''|=9.827e-07  /RHS=0.2124  /mybound=0.1935  /claimed=0.1068
+lam=0.01250 pair (K,K-6), K~3/lam          d1=1.78e-07 d2=4.22e-05 d3=1.00e-02  |N'''|=4.917e-08  /RHS=0.0652  /mybound=0.0786  /claimed=0.0434
+lam=0.01250 pair (K,2K-6), K~3/lam         d1=5.94e-08 d2=2.35e-05 d3=1.00e-02  |N'''|=2.639e-08  /RHS=0.0788  /mybound=0.1337  /claimed=0.0726
+lam=0.01250 broadband k^-3.0 to 3/lam      d1=5.09e-05 d2=4.20e-04 d3=1.00e-02  |N'''|=1.737e-05  /RHS=0.0886  /mybound=0.1894  /claimed=0.0814
+lam=0.01250 broadband k^-3.5 to 3/lam      d1=1.63e-04 d2=9.81e-04 d3=1.00e-02  |N'''|=3.330e-05  /RHS=0.0269  /mybound=0.0838  /claimed=0.0409
+lam=0.01250 mode 4, d3=0.01                d1=5.88e-04 d2=2.47e-03 d3=1.00e-02  |N'''|=3.191e-05  /RHS=0.0031  /mybound=0.0150  /claimed=0.0084
+lam=0.00625 random low 4-12                d1=1.31e-04 d2=1.10e-03 d3=1.00e-02  |N'''|=1.922e-05  /RHS=0.0047  /mybound=0.0223  /claimed=0.0121
+lam=0.00625 low+high (4,1/lam)             d1=4.27e-04 d2=1.81e-03 d3=1.00e-02  |N'''|=1.297e-04  /RHS=0.0062  /mybound=0.0525  /claimed=0.0273
+lam=0.00625 single cos K, K~1/lam          d1=3.91e-07 d2=6.25e-05 d3=1.00e-02  |N'''|=5.613e-07  /RHS=0.2245  /mybound=0.2054  /claimed=0.1134
+lam=0.00625 low+high (4,pi/lam)            d1=4.27e-04 d2=1.80e-03 d3=1.00e-02  |N'''|=1.969e-05  /RHS=0.0009  /mybound=0.0080  /claimed=0.0042
+lam=0.00625 single cos K, K~pi/lam         d1=3.97e-08 d2=1.99e-05 d3=1.00e-02  |N'''|=5.135e-10  /RHS=0.0015  /mybound=0.0018  /claimed=0.0010
+lam=0.00625 pair (K,K+6), K~1/lam          d1=3.76e-07 d2=6.13e-05 d3=1.00e-02  |N'''|=5.292e-07  /RHS=0.2199  /mybound=0.2012  /claimed=0.1110
+lam=0.00625 pair (K,K-6), K~3/lam          d1=4.39e-08 d2=2.10e-05 d3=1.00e-02  |N'''|=2.203e-08  /RHS=0.0589  /mybound=0.0716  /claimed=0.0395
+lam=0.00625 pair (K,2K-6), K~3/lam         d1=1.47e-08 d2=1.17e-05 d3=1.00e-02  |N'''|=1.200e-08  /RHS=0.0723  /mybound=0.1239  /claimed=0.0672
+lam=0.00625 broadband k^-3.0 to 3/lam      d1=3.52e-05 d2=2.54e-04 d3=1.00e-02  |N'''|=3.109e-05  /RHS=0.1043  /mybound=0.3237  /claimed=0.1220
+lam=0.00625 broadband k^-3.5 to 3/lam      d1=1.47e-04 d2=6.99e-04 d3=1.00e-02  |N'''|=5.764e-05  /RHS=0.0195  /mybound=0.1118  /claimed=0.0477
+lam=0.00625 mode 4, d3=0.01                d1=5.88e-04 d2=2.47e-03 d3=1.00e-02  |N'''|=3.194e-05  /RHS=0.0008  /mybound=0.0075  /claimed=0.0042
+max ratio ||N'''||/[(d3+d2/lam)(d2+d1/lam)] = 0.2245 ; max ||N'''||/(my refined bound) = 0.3237 ; max ||N'''||/(claimed refined bound) = 0.1220
+DONE

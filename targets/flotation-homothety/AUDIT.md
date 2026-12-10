@@ -137,3 +137,15 @@ Uses the paper's set-up lemmas and the verified fourth-pass Lemmas D.2–D.4, Pr
 - Hostile audit E (bc-a86d351b…) → `audit_hostile_E.md` (code in `code_hostile_E/`).
 - Blind reconstruction E, level 1 (`blind_statements_E.md`: R1 key identity, R2 tame remainder, R3 high-frequency inversion, R4 two-scale step, R5 uniform C³
   rigidity; bc-bad606f5…) → `blind_reconstruction_E.md` (code in `code_blind_E/`).
+
+## Blind reconstruction E (bc-bad606f5…, `blind_reconstruction_E.md`), finished 2026-12-10 04:10 PT — recorded by the coordinator
+**R1, R2, R4 PROVED; R5 PROVED ASSUMING R3; R3 NOT RECONSTRUCTED; no counterexample, no discrepancy.** R1 (key identity) proved, no extra hypotheses (λ < 1
+suffices for (c)), checked numerically to ~3·10⁻¹⁴. R2 (tame remainder) proved without (N) or d₃ ≤ η₀: K₁ ≤ 1.0986, K₂ ≤ 3.2540, K₃ ≤ 1.2753 plus a K₄d₂² term
+(K₄ ≤ 2.0620), C_N ≤ 4.0788 (claimed 5.9276; the gain is an exact cancellation of the f′f‴ terms); on 113 test bodies ‖N‴‖ ≤ 0.48 × the bound. R4 (two-scale step)
+proved: A_< ≤ 2.517, A_> ≤ 8.386, A₀ ≤ 152.95, A_q ≤ 20.49 (claimed 2.2200, 7.5917, 179.50, 14.761, plausible; larger A_q from a cubic Taylor remainder). R5 (uniform
+C³ rigidity) proved assuming R3 (C_L(0.091) ≤ 4478.3) and its own R4: γ_u = 1.097·10⁻⁶, γ′_u = 8.97·10⁻⁹, independent of D (claimed 2.29·10⁻⁷ and 1.87·10⁻⁹ are smaller,
+so consistent). R3 (high-frequency inversion): no rigorous explicit C_L; single modes force C_L ≳ 6κ⁻² (order κ⁻² sharp); a non-rigorous kernel estimate gives
+C_L(0.091) ≈ 1.1·10³ < 4478.3. → R3 needs an independent check before Theorem E.6 can be verified: blind reconstruction E2 (level 2, R3 only) launched.
+
+## Launched (2026-12-10 04:15 PT)
+- Blind reconstruction E2, level 2 (R3 only, with the constructor's one-line strategy as a hint; bc-223cab72…) → `blind_reconstruction_E2.md` (code in `code_blind_E2/`).

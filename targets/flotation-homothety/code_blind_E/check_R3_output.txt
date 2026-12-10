@@ -1,0 +1,22 @@
+/workspace/targets/flotation-homothety/code_blind_E/check_R3.py:30: RuntimeWarning: divide by zero encountered in divide
+  H = np.where(psi > 0, psi * (1 / mk - 1 / np.cos(b0)), 0.0) * taper
+/workspace/targets/flotation-homothety/code_blind_E/check_R3.py:30: RuntimeWarning: invalid value encountered in multiply
+  H = np.where(psi > 0, psi * (1 / mk - 1 / np.cos(b0)), 0.0) * taper
+/workspace/targets/flotation-homothety/code_blind_E/check_R3.py:32: RuntimeWarning: divide by zero encountered in divide
+  return part1 + part2, part1, part2, N0, np.max(np.abs(np.where(k > N0, 1 / mk, 0)))
+kappa = 0.091, kappa^-2 = 120.8, claimed C_L(0.091) <= 4478.3
+  lam=0.00569 N0=17 ramp from 0.30 N0: ||T_F|| ~ 1205.1 (delta part 2.30, rest 1202.8); max_{|k|>N0} 1/|m_k| = 579.9
+  lam=0.00569 N0=17 ramp from 0.50 N0: ||T_F|| ~ 1014.9 (delta part 2.49, rest 1012.4); max_{|k|>N0} 1/|m_k| = 579.9
+  lam=0.00569 N0=17 ramp from 0.70 N0: ||T_F|| ~ 796.1 (delta part 2.74, rest 793.4); max_{|k|>N0} 1/|m_k| = 579.9
+  lam=0.00569 N0=17 ramp from 0.85 N0: ||T_F|| ~ 860.4 (delta part 2.88, rest 857.5); max_{|k|>N0} 1/|m_k| = 579.9
+  lam=0.00569: best estimate 796.1 = 6.6 kappa^-2
+  lam=0.00400 N0=23 ramp from 0.30 N0: ||T_F|| ~ 1286.4 (delta part 2.30, rest 1284.1); max_{|k|>N0} 1/|m_k| = 558.3
+  lam=0.00400 N0=23 ramp from 0.50 N0: ||T_F|| ~ 1118.5 (delta part 2.50, rest 1116.0); max_{|k|>N0} 1/|m_k| = 558.3
+  lam=0.00400 N0=23 ramp from 0.70 N0: ||T_F|| ~ 1064.4 (delta part 2.75, rest 1061.7); max_{|k|>N0} 1/|m_k| = 558.3
+  lam=0.00400 N0=23 ramp from 0.85 N0: ||T_F|| ~ 1040.5 (delta part 3.03, rest 1037.4); max_{|k|>N0} 1/|m_k| = 558.3
+  lam=0.00400: best estimate 1040.5 = 8.6 kappa^-2
+  lam=0.00200 N0=46 ramp from 0.30 N0: ||T_F|| ~ 1330.2 (delta part 2.30, rest 1327.9); max_{|k|>N0} 1/|m_k| = 601.3
+  lam=0.00200 N0=46 ramp from 0.50 N0: ||T_F|| ~ 1141.8 (delta part 2.50, rest 1139.3); max_{|k|>N0} 1/|m_k| = 601.3
+  lam=0.00200 N0=46 ramp from 0.70 N0: ||T_F|| ~ 1103.6 (delta part 2.75, rest 1100.8); max_{|k|>N0} 1/|m_k| = 601.3
+  lam=0.00200 N0=46 ramp from 0.85 N0: ||T_F|| ~ 1099.4 (delta part 3.04, rest 1096.4); max_{|k|>N0} 1/|m_k| = 601.3
+  lam=0.00200: best estimate 1099.4 = 9.1 kappa^-2

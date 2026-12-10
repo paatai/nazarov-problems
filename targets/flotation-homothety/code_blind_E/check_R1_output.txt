@@ -1,0 +1,10 @@
+test body: a = ['3.822e-04', '9.287e-04', '3.154e-03', '1.473e-02']  d3 = 1.920e-02
+R1(a) u=0.00: max|R(beta+) - u^2 - b^2| = 4.44e-16
+R1(a) u=0.17: max|R(beta+) - u^2 - b^2| = 4.44e-16
+R1(a) u=0.39: max|R(beta+) - u^2 - b^2| = 5.55e-16
+R1(c) lam=0.40: max|Phi' (spectral) - formula| = 2.52e-14  (max|Phi'| = 5.27e-04)
+   N''': max|exact| = 2.342e-05, |exact - spec(N)| = 4.85e-10, |exact - spec(N' via R1)| = 2.64e-12
+R1(c) lam=0.10: max|Phi' (spectral) - formula| = 3.05e-14  (max|Phi'| = 7.42e-04)
+   N''': max|exact| = 9.824e-05, |exact - spec(N)| = 4.94e-10, |exact - spec(N' via R1)| = 1.09e-11
+R1(c) lam=0.02: max|Phi' (spectral) - formula| = 3.05e-14  (max|Phi'| = 7.59e-04)
+   N''': max|exact| = 1.286e-04, |exact - spec(N)| = 4.60e-10, |exact - spec(N' via R1)| = 5.80e-11
