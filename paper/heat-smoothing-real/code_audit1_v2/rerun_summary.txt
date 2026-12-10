@@ -1,0 +1,8 @@
+python3 r3_r4_r5_checks.py                              exit=0 wall=4.2s
+  r3_r4_r5_checks.py: identical to r3_r4_r5_checks.txt (apart from the stored warning lines and the elapsed line)
+python3 hb_sym200b.py 200 6 2,4,8,16,24,32,48,64,80,100 16 exit=0 wall=1.6s
+  hb_sym200b.py 200 6: identical to hb_sym200b_p6.txt (timing brackets removed)
+python3 hb_check_misc.py P32 R2 S6                      exit=0 wall=21.2s
+  hb_check_misc.py P32 R2 S6: identical to lines 1-38 of hb_check_misc_1.txt
+python3 hb_check_misc.py L71 C31                        exit=0 wall=8.0s
+  hb_check_misc.py L71 C31: identical to hb_check_misc_2.txt

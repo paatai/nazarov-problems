@@ -1,3 +1,14 @@
+## Version 2, revision 1 (coordinator, 2026-12-10 13:40 UTC) — awaiting confirmation by both v2 auditors
+
+Both v2 paper audits: PASS WITH FIXES (audit 1 `AUDIT_paper_1_v2.md`: R1–R5; audit 2 `AUDIT_paper_2_v2.md`: R1–R3); no mathematical error. Revision 1 = 7 exact
+replacements: (1) §10, p = 6: 'between 0.606√(k/n) and 0.652√(k/n)' (a2 R2; a1 R1 in substance — exact stored range 0.606–0.652); (2) §10, (L2)_p maxima: '1.14
+(p = 1.5) and 1.25 (p = 1.25)' (a1 R2; stored 0.9576, 1.1416, 1.2515, so 'the largest values found are 0.96, 1.14, 1.25' is accurate — a2 R1's 'at most' wording
+was not applied, since it would make 1.14 < 1.1416 false; a2 R1's concern is resolved by the corrected roundings); (3) abstract: 'a 2026 note, not
+journal-refereed,' (a1 R3; matches §1.2 and the bibitem); (4) [FHKL16] 'no. 1, 167--192' (a1 R4); (5)–(6) §11: 'of the original write-up' twice (a1 R5);
+(7) legend: version-2 ‡ items 'were checked in the audits of version 2 of this paper' (a2 R3; audit 1 confirmed both ‡ items).
+`main.tex` md5 `63e9bbb954d50941a26fec025cab6035`; `main.pdf` md5 `ee63a95953cb00da8dc4580313f977e0`, 19 pages; four pdflatex passes in `/tmp/heat_v2_rev1_134035`:
+0 errors, 0 warnings, 0 overfull or underfull boxes, no '??'.
+
 # STATUS — paper/heat-smoothing-real
 
 ## Version 2 (2026-12-10): written, not yet audited

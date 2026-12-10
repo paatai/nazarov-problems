@@ -1757,6 +1757,9 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Source + STATUS + code committed (PDF held back; 141d1568); two v2 paper audits launched: auditor 1 bc-eb9644c4…, auditor 2 bc-e0e50779….
   N213 paper v2 audit 2 (05:29 PT): PASS WITH FIXES (R1, R2 numerical summaries 1.142/1.251 and 0.606–0.652; R3 legend, conditional on audit 1 confirming the ‡
   items); Theorem H, Cor. I, Prop. J re-proved independently; exhaustive check n ≤ 6 real and complex. Awaiting audit 1.
+  N213 paper v2 audit 1 (05:38 PT): PASS WITH FIXES (R1–R5: §10 numbers, abstract 'not journal-refereed', FHKL16 pages, §11 wording); §9 re-derived; both ‡
+  items correct; 86 code files match. Revision 1 by the coordinator (05:41 PT; 7 replacements merging both; a2 R1 resolved by a1 R2's exact roundings; 19 pp.;
+  md5 63e9bbb9… / ee63a959…; clean build); confirmations requested.
   N060 constructor D done (04:15 PT; unaudited): Theorem HL (half-line classification ν = b·t_+^{β/2}), HL′ (Martin representation via Choquet–Deny), GAP (prob:gaps
   positive under (H1)), G (finitely many gaps), AH (two-atom threshold r_* > 2; every number of gaps), IA; missing Lemma AC. Hostile D (bc-ed27364a…) and
   blind D (bc-50ca98dd…) launched (04:20 PT).
