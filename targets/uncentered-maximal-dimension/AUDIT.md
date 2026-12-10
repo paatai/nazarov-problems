@@ -73,3 +73,14 @@ open set has a cover by cubes not contained in it of total measure ≤ 2^(n/2)|U
 open statement "FPL" is now settled negatively. Open: a dimension-free covering constant C (FPL_(n,C)), which would give a dimension-free bound for p < C/(C−1);
 the true order of ε*(n,p,1) for cubes and balls. Paper 93 needs version 2 (its §4 states FPL as open).
 
+## Third pass (constructor C, finished 2026-12-10 05:42 PT; `constructor_C.md`, 191 lines, md5 0d5a9221ccb4bf96434c02b44c407f9e) — UNAUDITED
+Claims [proved, elementary, no computer]: **Theorem C1** (coverage of the continuous average of maximal centred cubes, ρ_U(y) = ∫_U 1_{B(c)}(y)|B(c)|⁻¹dc ≥ κ_n =
+∫₀¹ nu^{n−1}/(1+u) du > 1/2 for every open U ⊊ ℝⁿ and y ∈ U; ray argument using only that δ is 1-Lipschitz; equality at a cube centre); **Corollary C2 (Whitney
+discretisation): C^cov_n ≤ 1/κ_n < 2 for every n** (C^cov_2 ≤ 1.6295, C^cov_3 ≤ 1.7258; before: 2^{n/2}) — open problem 1 of the paper answered (bounded); **Theorem C3**
+(every centrally symmetric convex body K, λ ∈ (0,1]: ∫_{M_λf>t} f ≤ t|{M_λf>t}|/γ_n(λ), γ_n(λ) > λ/(1+λ)); **Corollary C4: c_K(n,p,λ) ≥ γ_n(λ)p/(p−1); for λ = 1 and
+1 < p < 2, ε*_K(n,p,1) > (p/(2(p−1)))^{1/p} − 1 > 0 in every dimension, every K (cubes and balls)** — would answer the source's Question (a) for 1 < p < 2 (positive
+n-independent lower bound); indicators: R_p ≥ 1 + γ_n(λ)^p/(p−1) for all p; Prop. C5 (κ_n sharp for this kernel: cube minus 2n unit cells). [numerical] Monte Carlo
+reproduces both equality cases. Open: (M1) sup_n C^cov_n < 2 (needs another kernel); (M2) a dimension-free IJN-type gain inequality for p ≥ 2. Quick novelty searches
+found nothing (to be checked by the hostile audit).
+Coordinator's first check (05:45 PT): the ray computation and the substitution u = λt/(1+λ−t) giving γ_n(λ) = ∫₀¹ nu^{n−1}λ/(λ+u) du were re-derived; admissibility
+of S(c) (λS(c) meets the complement) and the layer-cake step checked. Hostile audit C and blind reconstruction C (level 1, `blind_statements_C.md`: R1–R5) launched.
