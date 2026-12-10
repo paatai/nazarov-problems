@@ -1,5 +1,150 @@
 # STATUS — paper/projection-body-fixed-points
 
+## Revision 1 of version 2
+
+Status: **REVISION 1 OF VERSION 2, written 2026-12-10 (04:51–05:05 UTC), for the confirmation round.** Paper 94. Both
+version-2 paper audits were PASS WITH FIXES with no theorem changed. All required fixes (audit 1 F1–F10, audit 2 F1–F11) are
+applied, with the overlaps merged into one edit each; no theorem statement changed.
+
+- `main.tex` md5 `1da317262eed20984af1016e97b22659` (version 2: `aec7a784…`), 1108 lines; `main.pdf` md5
+  `a0ae18d31ab6c0b9380e22bcb23852f0` (version 2: `271f9130…`), **28 pp.** (unchanged).
+- No line was added or removed, so the audits' line numbers remain valid. Changed lines: 70, 106, 187, 198, 689, 722, 740, 772,
+  823, 856, 936, 948–949, 955–956, 964, 970–973, 978, 980, 991, 1019–1020, 1041.
+- `code/` is unchanged: no file added, removed or edited. Table 1 follows variant B and S₄ follows option B, so no new code.
+- Not committed: no git write command was run. Not edited: `AUDIT_paper_1_v2.md`, `AUDIT_paper_2_v2.md`, `code_audit1_v2/`,
+  `code_audit2_v2/`, the version-1 audit files and folders, and everything under `targets/`.
+- Formalities: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` (line 64) and `pdfauthor={Curated by Paata Ivanisvili}`
+  (line 6) are unchanged; the PDF Author field is exactly "Curated by Paata Ivanisvili". The acknowledgment (line 1044) is exactly
+  "This work was done with Grok Bot and Cursor agents." and appears once in the PDF. A case-insensitive search of `main.tex`,
+  `code/`, the PDF text and this file finds no other company, AI-product or tool names, no e-mail addresses and no affiliations
+  (the only `@` in `main.tex` are the `@{}` column specifications of the two tables).
+- Sources read: `AUDIT_paper_1_v2.md` (md5 `590ae1ecd1b999758def0dbca8e4b3ee`) and `AUDIT_paper_2_v2.md` (md5
+  `e42b4346e893151fc1a75e496d810205`), in full; `code_audit1_v2/check_spurious_n40.py` (read, and run from a copy in `/tmp`);
+  the stored outputs in `code/` behind each changed number.
+
+### Rulings followed
+
+- Remark 6.5(c): the convexity argument (F convex, F(0) = F(α₀) = F(3/4) = 0, so F′(0) = 0 and the equality case of Theorem 6.4),
+  marked ‡; (c) no longer uses |K| ≤ |B³| or Petty's inequality.
+- Line 936: the condition number is dropped; "modulus at least 1/4" is kept.
+- Table 1: variant B of audit 1 F5 (neutral wording, no new code).
+- S₄: option B of audit 2 F9 (ψ(0) to 11 significant digits, 28.580147893, consistent with 28.58014789312917; no new code).
+
+### Required fixes and the changes made
+
+| fix | line | change |
+|---|---|---|
+| A1 F1 = A2 F6 | 722 | Rem 6.5(c) now ends "0 ≤ F(α₀) ≤ (4/3)α₀F(3/4) ≤ 0, so the convex function F vanishes at 0, α₀ and 3/4, hence on [0, 3/4]; thus F′(0) = 0, and K = B³ by Theorem 6.4. ‡" (audit 1's New text; † replaced by ‡) |
+| A1 F2(a) | 722 | Rem 6.5(b): "nothing else in this paper uses it" → "this bound is used only as the hypothesis F(3/4) ≤ 0 in (c) and in the conditional remark after Lemma S* in §8" |
+| A1 F2(b) + A2 F4 | 198 | merged: "the bounds of Remark 6.5(a),(b), which combine Minkowski's inequality and the affine isoperimetric inequality; the bound ⟨f^{3/4}⟩ ≤ 1 in (b) is conditional on the unrefereed preprints [MS26, CFLXX26], and (c) is elementary and was written for this paper" (audit 1's text; "and was written for this paper" added for the ‡ ruling); "the principal radii πU, πW" → "the eigenvalues πU, πW of M_g, which give the principal radii 2πU, 2πW" (audit 2's text) |
+| A1 F3 = A2 F7 | 856 | "In particular, if K = Z(g) is a zonoid of revolution about ℝe₃ with ΠK = 2π²K and g is the restriction to S² of a polynomial, then K = 2πB³." (both ask for the revolution hypothesis; audit 1's "In particular", since Thm 6.17 also covers signed ψ) |
+| A1 F4 = A2 F8 | 936 | "is invertible, with eigenvalues (−1)^k(1 − 2P₂ₖ(0)) of modulus at least 1/4 (degree 4): both factors preserve the polynomials of degree at most k, and on the coefficient of degree k the reflection acts by (−1)^k and I − π⁻¹𝓕 by 1 − 2P₂ₖ(0)." (audit 1's statement with audit 2's reason; condition number dropped by ruling) |
+| A1 F5 (variant B) | 948, 949 | "2 to one unresolved solution (ψ(0) = 27.46; 28.57 at n = 80)"; deflated row "n = 48 … S₂, S₃, 2 unresolved solutions"; line 961 unchanged |
+| A1 F6 | 955, 956 | "≥ 0.47" → "≥ 0.46"; "0.44" → "0.43" |
+| A1 F7 | 972 | ψ(0) of S₃ → −10.988483295058898331 (20 significant digits) |
+| A1 F8 + A2 F11 | 1019 | merged: "differences of at most 10⁻¹³ in `signed_solution.json` and in the values of ψ(0) and the Chebyshev tails in `r8_refine_N32_seed0.txt`, whose rounding-dominated diagnostics ψ(1) − ψ(0)² and jet residuals differ by up to 8×10⁻¹³ and 1.4×10⁻³ and are not used" ("and the Chebyshev tails" added: the writer's rerun changed one tail by 8×10⁻¹⁵) |
+| A1 F9 = A2 F5 | 689 | identical New texts: "The trace identity is [GW92, Proposition 2.1], where Goodey and Weil note that for d = 3 it was observed by Blaschke; the lemma is known in substance; see also [Wei76]." |
+| A1 F10 | 106, 991 | "Mielke-Sulz [MS26] gives a proof of … and Chen, Feng, Li, Xi and Xu [CFLXX26] give one for d = 3"; "The main theorem of the preprint [MS26] concerns the minimizers of P among bodies of revolution and does not settle Lemma S" |
+| A2 F1 | 70 | abstract: "Numerically, the scalar equation has nonconstant real-analytic solutions that change sign, so positivity is essential." |
+| A2 F2 | 70 | abstract: "for zonoids of revolution with generating density in L^p, p > 2, the reverse inequality would imply that only ellipsoids occur." |
+| A2 F3 | 187 | "For a body K as in Theorem E with ΠK = 2π²K and ψ continuous and positive (for instance ψ ∈ L^p, p > 2, by Theorem E(ii)), …" |
+| A2 F4 | 198 | merged with A1 F2(b) (row above) |
+| A2 F5 | 689 | = A1 F9 |
+| A2 F6 | 722 | = A1 F1 |
+| A2 F7 | 856 | = A1 F3 |
+| A2 F8 | 936 | = A1 F4 |
+| A2 F9 (option B) | 973, 978, 1026 | Table 2: ψ(0) of S₄ = 28.580147893. Line 978: "in double precision ψ(0) of S₄ is stable to 13 digits between N = 256 and N = 320, but only the 11 digits shown in Table 2 are reliable". F9b and F9d are not applied, as option B prescribes; line 1026 is unchanged, and it is accurate because the stored 40-digit refinement covers S₁–S₃ only |
+| A2 F10 | 978 | "the positivity of ψ is essential in Theorems E and F(b),(c)" → "… is used in …" |
+| A2 F11 | 1019 | merged with A1 F8 (row above) |
+
+### Optional suggestions
+
+Applied:
+- A1 S1 = A2 S4 (line 823): "in the paragraph after the proof of Theorem 1.3 of [SZ17]" (Remark 1.4 there is about zonoids and centroid bodies).
+- A1 S3 = A2 S5 (line 980): "the only negative residuals, −5.9×10⁻¹⁰ in (i) and −3.1×10⁻¹⁵ relative in (ii), both near t = 1, are
+  interpolation and rounding errors". The values are from `jensen_pair_bump.json`: −5.86×10⁻¹⁰ at t = 0.99979 and −3.14×10⁻¹⁵ at
+  t = 0.9999999.
+- A1 S5 = A2 S7 (§9): `sloppypar` replaced by a `\raggedright` group around the file list; underfull boxes 7 → 0.
+- A1 S6 (this file): the code-table rows and the H3 row are corrected (see below).
+- A2 S1 (line 70): "Without rotational symmetry, an origin-symmetric solution …" (one sense of "symmetry").
+- A2 S2 (line 70): "Its nonnegative solutions with ψ ∈ L^p, p > 2, are smooth and positive" (S₁–S₄ are L^p and not positive).
+- A2 S3 (line 772): "the quantities α_g and α_g + tα_g′ of [MS26]". For the same reason, line 740 now says "These eigenvalues are
+  computed …", because Prop 6.6 concerns the eigenvalues πU, πW of M_g and not the radii.
+- A2 S6 (Table 2), in a modified form. The caption now gives N: "σ_min the smallest singular value of the discrete Jacobian at the
+  largest N of the double-precision refinement (N = 256; N = 320 for S₄)". The printed S₁–S₃ values had come from different N
+  (they vary by up to 14% between N = 48 and N = 256), so they were replaced by the N = 256 values of `r8_refine_N32_seed0.txt`:
+  0.013 → 0.014 (1.37×10⁻²), 0.098 → 0.097 (9.73×10⁻²), 0.0023 → 0.0024 (2.36×10⁻³). S₄ keeps 0.00037 (3.70×10⁻⁴ at N = 320,
+  `r8_refine_osc_N96_seed22.txt`).
+
+Skipped:
+- A1 S2 (theorem number for [SKM93, §3.1]): the book was not accessible to either auditor or to the writer, and the section
+  locator is correct.
+- A1 S4 (add the interrupted N = 64 oscillatory run to Table 1): its stored output records only start 45 and no start count, so
+  the row would rest on the record alone; the run is already listed in §9.
+
+### Writer's checks for this revision
+
+- Every Old text was asserted to occur exactly once before it was replaced: 32 replacements by one script, then one more for
+  "and the Chebyshev tails". The script was kept in `/tmp`, not in the repository.
+- Table 1 numbers.
+  - I reran `code_audit1_v2/check_spurious_n40.py` from a copy in `/tmp`; it imports the paper's `newton_search.py`. For both
+    starts (10 and 138) it gives ψ(0) = 27.461416 at n = 40 and 28.574715 at n = 80.
+  - The n = 40 value is in `newton_search_n40.json`. The n = 80 value is in no stored file of `code/` (variant B adds no code).
+  - `signed_solution.json` records the deflated search at n = 48 with 400 starts. Its four solutions are S₂, an under-resolved
+    S₃, and two with `stable_in_n` false (ψ(0) = 28.324 and −82.20).
+  - `r8_positive_lm_*.txt` print the minima 0.469 (undeflated) and 0.439 (deflated), so 0.46 and 0.43 are valid bounds.
+- S₄. `r8_highprec.py` on the stored `r8_search_osc_N96_seed22_sol1_N320.npy` at N = 320 (one thread, copy in `/tmp`, about
+  4 min) gives:
+  - ψ(0) = 28.58014789312916846410053, the value audit 2 found;
+  - final residual 1.4×10⁻³⁶;
+  - |F_double − F_40| = 3.7×10⁻⁹ at the double-precision solution.
+
+  This output is not stored in `code/` (option B).
+- §9. `r8_refine.py` on `r8_search_N32_seed0.npz` (one thread), compared with the stored file:
+  - ψ(0) differs by at most 1.0×10⁻¹³ (one unit of the last printed digit);
+  - ψ(1) − ψ(0)² by up to 8×10⁻¹³;
+  - the Chebyshev tail by up to 8×10⁻¹⁵;
+  - jet1 by up to 6×10⁻⁸ and jet2 by up to 1.4×10⁻³;
+  - every other field is identical.
+- Jacobian at ψ ≡ 1, by hand.
+  - R[s^k] = (−1)^k s^k + lower terms.
+  - π⁻¹𝓕[t^k] = 2(k+1)b_k(1 − t)^k, with (k+1)b_k = |P₂ₖ(0)|.
+  - So the diagonal of J = R(I − π⁻¹𝓕) is (−1)^k(1 − 2P₂ₖ(0)) = −1, −2, 1/4, −13/8, 29/64, …
+- S₃ digits. `r8_highprec.txt` at N = 128 and N = 160 agree to 21 significant digits; both round to −10.988483295058898331 at 20.
+- Markers.
+  - ‡ is now on six items: Lemma 4.7 (465), the Case B bookkeeping (496), Prop 4.13 β > 0 (573), Rem 6.5(c) (722), Rem 6.14 (823)
+    and the S₄ values (978).
+  - † is now on twelve items: Rem 6.5(c) left the thirteen.
+
+### Corrections made in the Version 2 section below (noted by audit 1)
+
+- H3 row: "2 to a spurious solution (changes by 86)" corrected (A1 F5; 86 was the sup-norm change, and ψ(0) changed by 1.1).
+- H10 row and item 4 of "Items for the paper auditors": the SZ17 locator (A1 S1).
+- Code table: the `r8_refine` row (A1 F8), and the `signed_solution` row made precise.
+- The paragraph on the blind reconstruction: "condition number 15.7" is marked as dropped in this revision.
+
+### Build report
+
+- Fresh directory `/tmp/pbfp-v2r1-final`; four passes of `pdflatex -interaction=nonstopmode -halt-on-error main.tex`, each rc = 0;
+  only `main.pdf` copied back.
+- 0 errors; 0 warnings (no undefined references or citations, no multiply defined labels); no "??" in the PDF text;
+  **0 overfull and 0 underfull boxes** (version 2: 7 underfull).
+- 28 pages; all fonts embedded; PDF Title unchanged, Author "Curated by Paata Ivanisvili", Creator and Producer empty.
+
+### Items for the confirmation round
+
+1. Rem 6.5(c), the new ‡ argument, and the line-198 wording "(c) is elementary and was written for this paper". The latter
+   merges audit 1's F2(b) text with the ‡ ruling.
+2. Line 936: the merged wording (audit 1's statement, audit 2's reason, no condition number).
+3. Table 2, the σ_min column. Suggestion A2 S6 was applied in a modified form: the values changed to N = 256 (S₁–S₃) and N = 320
+   (S₄). Please check them against `r8_refine_N32_seed0.txt` and `r8_refine_osc_N96_seed22.txt`.
+4. Table 1, "28.57 at n = 80". This value comes from audit 1's script (rerun by the writer), not from a stored file of `code/`.
+5. Line 978, "only the 11 digits shown … are reliable". This rests on the 40-digit runs of audit 2 and of the writer, neither of
+   them stored in `code/` (option B).
+6. §9: "and the Chebyshev tails", which goes beyond both New texts.
+7. Line 740: changed as a consequence of A2 S3.
+8. The abstract: four changes (A2 F1, F2, S1, S2); please read it as a whole.
+
 ## Version 2
 
 Status: **VERSION 2, written 2026-12-10 (02:57–03:40 UTC), not yet audited.** Paper 94.
@@ -79,14 +224,14 @@ Cor 5.2 → Thm F(b), Thm 6.1 → 6.17, Prop 6.2 → 6.18, Cor 6.3 → 6.19, Thm
 |---|---|---|
 | H1 (moderate): the optimized Jensen-pair certificate fails off its grid | replaced by the hostile's example (step of height 15, w = 10⁻³, ε = 0.1; margins ≥ 4.1 and ≥ 4.7·10³ at 46000 points); the pole conditions ℓ(1) = 2ℓ(0), ℓ′(1) = −ℓ′(0) and the band for ℓ″(1) stated; old profile kept only as a record | §7.4 last paragraph; §6.9 "two pointwise inequalities"; §9 |
 | H2: saddle numbers | exact coefficients −3/20, 1/576, −3/1024 with λ₂ = π/2, λ₄ = −π/12, λ₆ = π/32; "with multipliers computed by quadrature the agreement is 10⁻⁴ relative" | §6.9 |
-| H3: digits, decay rate, sign of W | corrected ∫ψ (0.84104628, 0.62822424), S₃ values, ρ ≈ 2.3 (2.26–2.39), Newton table "17 to S₁, 2 to a spurious solution (changes by 86)"; "only U changes sign; 2πW < 0 throughout for S₂, S₃" | §7.4, Tables 1, 2 |
+| H3: digits, decay rate, sign of W | corrected ∫ψ (0.84104628, 0.62822424), S₃ values, ρ ≈ 2.3 (2.26–2.39), Newton table "17 to S₁, 2 to one unresolved solution (ψ(0) = 27.46; 28.57 at n = 80)" (corrected in Revision 1; version 2 said "2 to a spurious solution", with a sup-norm change of 86 given as the change of ψ(0)); "only U changes sign; 2πW < 0 throughout for S₂, S₃" | §7.4, Tables 1, 2 |
 | H4: Lemma M numerics reporting | both test bodies reported; the independent n = 3 non-round check with sensitivity tests (10⁻² to 0.7, 2.7 to 5.3) | §7.5 |
 | H5: converse of Cor 2.2 needs C²; attribution | converse stated with h_K ∈ C²; "the determinant form is due to Weil [Wei76], as recalled in [SZ17, §2]" | Cor 6.3 and the sentence after it |
 | H6: "mean width equals surface area" | "∫h_K dH² = ∫f dH² = S(K)"; Chen et al. mentioned neutrally for all bodies in ℝ³, conditional | Rem 6.5(a), (b) |
 | H7: test functions do not see the equator | "determine an even zonal measure charging no equator, which is the case here by strict convexity" | proof of Prop 6.8(d) |
 | H8: (E′) for non-continuous densities | the hostile's lemma stated once as Lemma 6.9 (with the automatic integrability remark) and used in Thm E(ii), Thm 6.15 via Thm F, Cor 6.13 and §6.8 | Lemma 6.9 |
 | H9: "triangular bijection" | "for each J ≥ 1 … with a₀ fixed … at order 0, ψ(1) = ψ(0)²" | Prop 6.18 |
-| H10: labels of Cor 4.2 and Rem 4.3 | Hausdorff form is the theorem (Cor 6.13); the Banach–Mazur form is Rem 6.14, completed with the two missing steps, marked ‡, and the paper says it is a remark because the completion is unchecked; SZ17 remark located (after their Thm 1.3) | Cor 6.13, Rem 6.14 |
+| H10: labels of Cor 4.2 and Rem 4.3 | Hausdorff form is the theorem (Cor 6.13); the Banach–Mazur form is Rem 6.14, completed with the two missing steps, marked ‡, and the paper says it is a remark because the completion is unchecked; SZ17 point located (in the paragraph after the proof of their Thm 1.3; version 2 said "the remark after", corrected in Revision 1) | Cor 6.13, Rem 6.14 |
 | H11: citations | Ivaki = [Iva18] (Mathematika 2018) only, and only for the local uniqueness theorem (stated exactly); Petty [Pet71] for the conjecture; P(ΠK) ≤ P(K) is Schneider's | §1.2, §6.9 dynamics, Cor 6.13 |
 | H12: split novelty labels | known / known in substance / new as in the hostile's §6.2 table | §1.5 "Novelty of the added results"; sentences after Lemma 6.2, Cor 6.3, Prop 6.6, Prop 6.8 |
 | H13: preprints | [CFLXX26] cited directly (MathSciDoc 2608.23001, doi 10.5281/zenodo.21828435); the n ≥ 4 preprint by title and date, "not refereed", organization not named; no result depends on them | §1.2, Rem 6.5(b), bibliography |
@@ -96,7 +241,7 @@ Cor 5.2 → Thm F(b), Thm 6.1 → 6.17, Prop 6.2 → 6.18, Cor 6.3 → 6.19, Thm
 
 From the second blind reconstruction: the proof of Thm 4.10 (coordinate-free comparison at a planar face) and the identity of
 Prop 4.13 are taken from it (†); its fourth sign-changing solution S₄ is included (†); its 40-digit values of S₁–S₃, its search
-counts, condition number 15.7 and spectrum check to degree 20 are reported in §7.4; its proof of Thm 6.7 through a
+counts, condition number 15.7 (dropped in Revision 1) and spectrum check to degree 20 are reported in §7.4; its proof of Thm 6.7 through a
 Blaschke–Petkantschin formula is mentioned after Thm 6.7.
 
 Coordinator's items (`AUDIT.md`) not covered by a single H-finding: Theorem A(iii) now only 𝒫ₙ, Lemma M only 𝒫ₙ (§§1.4, 8);
@@ -126,7 +271,7 @@ because `bc` is not installed).
 | `scalar_eq.py` → `.json` | second write-up | §6.3 checks, §9 | identical | seconds |
 | `newton_search.py 40 200` → `newton_search_n40.json` | second write-up | §7.4 spectrum, Table 1 | identical except timing field | ~1 s |
 | `positive_search.py 40 400` → `.json` | second write-up | Table 1 | identical | seconds |
-| `signed_solution.py` → `.json` | second write-up | Table 1 (deflated Newton) | diagnostics differ ≤ 10⁻¹³ | seconds |
+| `signed_solution.py` → `.json` | second write-up | Table 1 (deflated Newton) | diagnostics differ ≤ 10⁻¹³ (at most 1.6·10⁻¹⁵ in the reruns of both version-2 audits) | seconds |
 | `second_signed.py`, `jets_check.py` → `.json` | second write-up | §7.4 | identical | seconds |
 | `saddle_check.py` → `.json` | second write-up | §6.9 | identical | seconds |
 | `jensen_pair.py` → `.json` | second write-up | record only (§9) | **not reproduced** (SLSQP path); its profile fails off grid; no number used | ~54 s |
@@ -138,7 +283,7 @@ because `bc` is not installed).
 | `r1_checks.py`, `r2_r6_checks.py`, module `revzon.py` → `.txt` | blind reconstruction | §6 checks | identical | seconds |
 | `r4_spectrum.py` → `.txt` | blind reconstruction | §7.4 | identical | seconds |
 | module `r8_solver.py`; `r8_search.py` (N = 32/60 starts; 48/3000; 64/2000) → `.txt`, `.npz`, `.npy` | blind reconstruction | Table 1, Table 2 | identical except timing lines; `.npz`/`.npy` identical | 108 s and 80 s for the large runs |
-| `r8_search_osc.py`, `r8_refine.py` → `r8_search_osc_*.txt`, `r8_refine_*.txt`, `.npz`, `.npy` | blind reconstruction | S₄, Table 2 | identical except timing lines; `r8_refine_N32_seed0.txt` differs ≤ 10⁻¹³ | seconds |
+| `r8_search_osc.py`, `r8_refine.py` → `r8_search_osc_*.txt`, `r8_refine_*.txt`, `.npz`, `.npy` | blind reconstruction | S₄, Table 2 | identical except timing lines; `r8_refine_N32_seed0.txt`: ψ(0) differs ≤ 10⁻¹³, but ψ(1) − ψ(0)² up to 8·10⁻¹³ and the unused jet residuals up to 1.4·10⁻³ (version 2 said "differs ≤ 10⁻¹³"; corrected in Revision 1) | seconds |
 | `r8_positive_lm.py` (4 runs) → `.txt` | blind reconstruction | Table 1 | identical except timing and a warning path | 15–52 s |
 | `r8_highprec.py`, `r8_hp_features.py`, `r8_hp_jets.py`, `r8_check_trap.py` → `.txt` | blind reconstruction | §7.4 (40-digit values, jets, residuals) | identical | ~25 s each for `r8_highprec` |
 | `writer_checks_v2.py` → `writer_checks_v2.json` | this paper | §7.4 (S₄ integral, signs, residuals), §6.9 | run once for this paper | seconds |
@@ -168,7 +313,7 @@ because `bc` is not installed).
 4. **Locators and bibliographic data:** [GW92] (written from memory); [CFLXX26] (title, date, MathSciDoc number and DOI from
    the audits, not seen by the writer); [Iva18, Theorem in §1, proved as Theorem 4.3]; [Sch14] Ch. 7 (W₂² ≥ W₁W₃), Ch. 10 (affine
    isoperimetric inequality), §§2.5, 4.2 (density of S_K), Thm 8.1.1 (Minkowski uniqueness); [SKM93, §3.1]; [MS26] representation
-   (16) and radii α_g, α_g + tα_g′; [SZ17, §2] and the remark after their Thm 1.3; [MSY25, Appendix A]; [FBF15].
+   (16) and radii α_g, α_g + tα_g′; [SZ17, §2] and the paragraph after the proof of their Thm 1.3 (corrected in Revision 1); [MSY25, Appendix A]; [FBF15].
 5. **Numbers:** the S₄ minimum −14.3228 at t ≈ 0.9872 (20001-point evaluation; the blind's N = 96 search line printed −14.3135
    before refinement); the zeros in Table 2 are rounded (S₃ to 8, S₄ to 6 decimals) to fit the page.
 6. **Not reproduced:** `jensen_pair.py` (optimizer); the paper quotes nothing from it and says so (§9).

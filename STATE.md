@@ -837,6 +837,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   positive ψ; eigenvalues πU, πW vs radii 2πU, 2πW; Blaschke; Rem. 6.5(c) convexity (same as audit 1); polynomial sentence needs rotational symmetry; Jacobian
   signs; S₄ ψ(0) = 28.58014789312917; 'positivity essential in Thm F(b),(c)' unsupported; §9 rerun differences). All ‡ items verified independently.
   Rulings: S₄ quoted to 11 digits (option B), record annotated; Rem. 6.5(c) convexity argument marked ‡; condition number dropped. Revision 1 by the v2 writer.
+  Revision 1 of v2 done (21:08 PT): all 21 required fixes merged; 28 pp., clean (0 under/overfull); main.tex 1da31726…, main.pdf a0ae18d3…; flagged: Table 2 σ_min
+  values at N = 256/320, '28.57 at n = 80' and the 40-digit S₄ claim rest on runs not stored in code/. Confirmation requests sent to both v2 auditors.
   remainders; endpoint-layer splitting, weighted bounds on (I − X*X)^(−1/2), endpoint-vanishing weights).
   Hostile B (20:50 PT): nothing fatal; Theorem B1 VALID WITH FIXES (S1: δ = 0.625 breaks (3.1) for n ≥ 4565 → δ = 0.62; corrected bounds give
   C < 3.3048); Lemmas 3.1–3.3, Prop B2 VALID; numerics corrected (switched bases 1.69 on I, C ≈ 1.50; S2: two-cluster GS for D ≥ 3n is 1.354 at
