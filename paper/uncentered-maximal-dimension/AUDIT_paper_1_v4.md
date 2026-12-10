@@ -312,3 +312,57 @@ The last two are optional additions.
 - `section7_algebra_checks.py` and `section7_algebra_checks_out.txt`: symbolic and 30-digit checks of every algebraic step of Section 7 and of the Remark 10.1 threshold. Ends in `ALL OK`.
 - `chain_2d_transport_identity.py` and `chain_2d_transport_identity_out.txt`: replay of `chain_2d.py` with the exact transport identity (27 s).
 - `check_fixes.py` and `check_fixes_out.txt`: Old uniqueness for R1–R8, the fixed copy, the four-pass build and the log and PDF checks. Ends in `ALL OK`.
+
+## Confirmation of revision 1
+
+**Verdict: PASS.**
+
+Checked files:
+
+- `main.tex`, md5 `64708b39340e64ae2c0a954125f362c0`. It is identical to commit `43a7709c`.
+- Working-tree `main.pdf`, md5 `dbb4bbfd27203ff420d66f277665b438`, 32 pages.
+- The comparison base is commit `e1dc2e5b` (md5 `0282c9e2…`).
+
+Script: `code_audit1_v4/confirm_rev1.py`. Its output, `confirm_rev1_out.txt`, ends in `ALL OK`. I ran no git write command. `main.pdf` differs from HEAD only because the PDF is held back, as the commit message says.
+
+**(a) My fixes are in place.**
+
+- R1–R6 and R8 are applied exactly. Each New string occurs exactly once in the new `main.tex`.
+- R7 is in place in substance. The other auditor's R9 replaces the same Old string with a fuller entry. Crossref confirms its additions: DOI 10.1016/j.jmaa.2018.07.027, and the corrigendum in J. Math. Anal. Appl. 475 (2019), no. 1, 641 (DOI 10.1016/j.jmaa.2019.02.060).
+- The two fixes the audits share are identical: audit 2's R7 equals my R5, and audit 2's R14 equals my R8. Audit 2's R1 has the same Old string as my R6, and the coordinator used my wording.
+
+**(b) The other changes are correct.**
+
+- **Remark 6.8.** It now cites Corollary 7.7. That is right: the bound independent of \(n\) comes from Corollary 7.7 (Theorem 7.6 with \(\kappa_n>\frac12\) and \(A_K\le A_0\)), not from Theorem 7.6 alone.
+- **Credits sentence.** It is accurate. `blind_reconstruction_D.md` proves \(\kappa_n\int(f-\lambda)_+\le\int_U(f-\lambda)_+\rho_U\le\int_U(\lambda-f)_+\rho_U\) at line 127, in its proof of Theorem 7.6. It proves the tail bound \(\int_U(\rho_U-\Lambda)_+\le A^q|U|/\Lambda^{q-1}\) at lines 114–117 (its R1).
+  - The first inequality of Proposition 7.4 follows from the first of these, since \((t-f)_+\le t\,\one_{U\setminus E}\) on \(U\).
+  - The second inequality follows from the tail bound, since \(\rho\le\Lambda+(\rho-\Lambda)_+\).
+- **cube_coverage.** "\(n\in\{1,2,3,5,10,20,40\}\)" matches `code/cube_coverage_out.txt`, where the centre value equals \(\kappa_n\) to 10 digits for exactly these \(n\).
+- **check_r4_slab.** `code/check_r4_slab.txt` supports every number:
+  - \(n=2\): maximum difference \(5.67\cdot10^{-4}\le6\cdot10^{-4}\);
+  - \(n=3\), adaptive grid: maximum \(5.21\cdot10^{-5}\le6\cdot10^{-5}\);
+  - \(n=3\), uniform grid: up to \(2.55\cdot10^{-2}\), that is, "about \(3\cdot10^{-2}\)";
+  - outside the stated region: \(0.0206\) to \(0.0451\).
+- **Proposition 7.9, quantifier.** "a point \(c\) satisfies \(c\in U\) and \(y\in B(c)\) if and only if …" is now correct, and the rest of the proof reads unchanged. It matches my optional suggestion 1 in substance.
+- **Parentheses.** `(\frac p{p-1})^{1/p}-1` is correct, and matches my optional suggestion 5.
+- **Bibliography.** Each entry agrees with Crossref:
+  - [Bj88]: pages 52–68, DOI 10.1007/BFb0081242;
+  - [DGM18]: pages 1–198;
+  - [SS83]: DOI 10.1007/BF02384314, Ark. Mat. 21, pp. 259–269. Crossref gives the issue as "1-2", so dropping "no. 2" is right;
+  - [Bo86a]: title "On High Dimensional Maximal Functions Associated to Convex Bodies".
+
+**(c) Nothing else changed.** Applying exactly the 18 listed replacements to the `e1dc2e5b` text reproduces the new `main.tex` byte for byte. Each Old string occurred exactly once when applied. The replacements are:
+
+- my R1–R6 and R8;
+- audit 2's R9 in place of my R7;
+- audit 2's R2–R6, R8 and R10–R13.
+
+In total, 17 lines changed, and the file still has 1070 lines.
+
+**(d) Build.** A fresh `/tmp/umd-audit1-v4-rev1-*` directory, with four pdflatex passes, all exiting 0:
+
+- 0 errors, 0 warnings, 0 undefined references or citations, 0 overfull or underfull boxes;
+- no `??`;
+- 32 pages.
+
+Its pdftotext output (176,948 characters) is identical to that of the working-tree `main.pdf`. pdfinfo Title, Author ("Curated by Paata Ivanisvili") and Pages agree.

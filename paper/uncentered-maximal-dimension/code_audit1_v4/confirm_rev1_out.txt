@@ -1,0 +1,64 @@
+[OK] old main.tex (e1dc2e5b) md5 0282c9e2fd1a67803bc5fb89f45503fd
+[OK] new main.tex (working tree) md5 64708b39340e64ae2c0a954125f362c0
+[OK] working-tree main.tex equals commit 43a7709c
+[OK] working-tree main.pdf md5 dbb4bbfd27203ff420d66f277665b438
+[OK] audit 2 fixes parsed [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+[OK] number of replacements 18
+[OK] audit1 R7 and audit2 R9 replace the same Old
+[OK] audit2 R7 = audit1 R5
+[OK] audit2 R14 = audit1 R8
+[OK] audit2 R1 has the same Old as audit1 R6
+[OK] Old unique when applied: audit1 R1 Theorem E(b): dagger on the eps* bound (count 1)
+[OK] New present once in new main.tex: audit1 R1 Theorem E(b): dagger on the eps* bound (count 1)
+[OK] Old unique when applied: audit1 R2 Corollary 7.7: dagger on the eps* bound (count 1)
+[OK] New present once in new main.tex: audit1 R2 Corollary 7.7: dagger on the eps* bound (count 1)
+[OK] Old unique when applied: audit1 R3 Corollary 7.7: dagger on the statement for classes (count 1)
+[OK] New present once in new main.tex: audit1 R3 Corollary 7.7: dagger on the statement for classes (count 1)
+[OK] Old unique when applied: audit1 R4 credits, fourth pass: explain the two new daggers (count 1)
+[OK] New present once in new main.tex: audit1 R4 credits, fourth pass: explain the two new daggers (count 1)
+[OK] Old unique when applied: audit1 R5 Proposition 7.10(iii): almost everywhere (count 1)
+[OK] New present once in new main.tex: audit1 R5 Proposition 7.10(iii): almost everywhere (count 1)
+[OK] Old unique when applied: audit1 R6 after Theorem H: the proof, not the statement, fails to extend (count 1)
+[OK] New present once in new main.tex: audit1 R6 after Theorem H: the proof, not the statement, fails to extend (count 1)
+[OK] Old unique when applied: audit1 R8 chain_2d numerics: the printed minimum ratio is 4.346 (count 1)
+[OK] New present once in new main.tex: audit1 R8 chain_2d numerics: the printed minimum ratio is 4.346 (count 1)
+[OK] Old unique when applied: audit2 R9 (in place of audit1 R7) [Al18] is published (count 1)
+[OK] New present once in new main.tex: audit2 R9 (in place of audit1 R7) [Al18] is published (count 1)
+[OK] Old unique when applied: audit2 R2 Remark 6.8: the bound independent of n is Corollary 7.7 (count 1)
+[OK] New present once in new main.tex: audit2 R2 Remark 6.8: the bound independent of n is Corollary 7.7 (count 1)
+[OK] Old unique when applied: audit2 R3 credits, line 238 (count 1)
+[OK] New present once in new main.tex: audit2 R3 credits, line 238 (count 1)
+[OK] Old unique when applied: audit2 R4 Section 7.6: cube_coverage computes only these dimensions (count 1)
+[OK] New present once in new main.tex: audit2 R4 Section 7.6: cube_coverage computes only these dimensions (count 1)
+[OK] Old unique when applied: audit2 R5 Section 7.6: check_r4_slab (count 1)
+[OK] New present once in new main.tex: audit2 R5 Section 7.6: check_r4_slab (count 1)
+[OK] Old unique when applied: audit2 R6 proof of Proposition 7.9: quantifier (count 1)
+[OK] New present once in new main.tex: audit2 R6 proof of Proposition 7.9: quantifier (count 1)
+[OK] Old unique when applied: audit2 R8 line 831: missing parentheses (count 1)
+[OK] New present once in new main.tex: audit2 R8 line 831: missing parentheses (count 1)
+[OK] Old unique when applied: audit2 R10 [Bj88]: pages and DOI (count 1)
+[OK] New present once in new main.tex: audit2 R10 [Bj88]: pages and DOI (count 1)
+[OK] Old unique when applied: audit2 R11 [DGM18]: pages (count 1)
+[OK] New present once in new main.tex: audit2 R11 [DGM18]: pages (count 1)
+[OK] Old unique when applied: audit2 R12 [SS83]: the issue number is not supported by the publisher record (count 1)
+[OK] New present once in new main.tex: audit2 R12 [SS83]: the issue number is not supported by the publisher record (count 1)
+[OK] Old unique when applied: audit2 R13 [Bo86a]: published title (count 1)
+[OK] New present once in new main.tex: audit2 R13 [Bo86a]: published title (count 1)
+[OK] old + 18 replacements == new main.tex (byte for byte)
+line diff e1dc2e5b -> new: 17 lines removed, 17 added; 1070 -> 1070 lines
+[OK] pdflatex pass 1 exit 0 (/tmp/umd-audit1-v4-rev1-3003rj31)
+[OK] pdflatex pass 2 exit 0
+[OK] pdflatex pass 3 exit 0
+[OK] pdflatex pass 4 exit 0
+[OK] errors (lines starting with '!') = 0
+[OK] warnings = 0
+[OK] undefined references/citations = 0
+[OK] overfull boxes = 0
+[OK] underfull boxes = 0
+[OK] pages == 32 = 32
+[OK] no '??' in fresh PDF text
+[OK] fresh PDF text == working-tree PDF text (176948 chars)
+[OK] pdfinfo Title matches (Lower bounds for uncentered maximal functions: dimension-free bounds for every p and fractional covers touching the boundary)
+[OK] pdfinfo Author matches (Curated by Paata Ivanisvili)
+[OK] pdfinfo Pages matches (32)
+ALL OK

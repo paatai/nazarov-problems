@@ -311,3 +311,54 @@ W=$(mktemp -d); cp ../code/*.py "$W"; bash rerun_v4.sh "$W"   # seven reruns, on
 python3 check_status_md5.py "$W"                               # STATUS.md md5s, sizes, masked comparison of reruns
 python3 apply_fixes_v4.py                                      # uniqueness of every Old string; fixed copy built 4 times
 ```
+
+## Confirmation of revision 1
+
+**Verdict: FAIL, because one follow-up fix (C1) is needed. Everything else in revision 1 passes.**
+
+Checked: revision 1 at commit `43a7709c`, with `main.tex` md5 `64708b39340e64ae2c0a954125f362c0` and working-tree `main.pdf` md5
+`dbb4bbfd27203ff420d66f277665b438` (32 pages). It was compared with the audited source `e1dc2e5b` using
+`code_audit2_v4/confirm_rev1.py`, which only reads the repository and builds in `/tmp`.
+
+**(a) My fixes.** The script applied the 18 replacements listed in STATUS.md to the audited `main.tex`: my R2–R14 verbatim, and the
+other audit's R1–R4 and R6. Each Old string occurred exactly once. The result is byte-identical to the new `main.tex`, so R2–R14 are
+in place exactly.
+
+The replacement wording for my R1 keeps its substance in two respects:
+
+- it says that the *proof* of Theorem E does not extend (Remark 7.8);
+- it points to the open problem (Section 11).
+
+However, it says "for fixed λ<1", and the paper defines `λ∈[0,1]` (line 62), so this includes the centred case λ=0. That case is not
+open for balls: Section 1.2 records `ε*_ball(n,p,0)=0` for `p>n/(n-2)`. So for every fixed `p>1`, the ball constant at λ=0 is not
+bounded below independently of `n`. Open problem 5 and my R1 both say `λ∈(0,1)`. Fix C1 below restores this.
+
+**(b) The other changes are correct.**
+
+- **Daggers.** The † marks on the explicit bound `ε*_K(n,p,1) ≥ 1/(66A_0^2p^3)` (Theorem E(b) and Corollary 7.7) and on the
+  statement for classes ("every p≥2") follow the paper's convention. The hostile audit checked both (`audit_hostile_D.md` §2.4 with
+  F4, and §2.5). The blind reconstruction was given only the qualitative ε* statement in its R2, and Theorem 7.6(b) without the class
+  statement as its R3 (`blind_statements_D.md`).
+- **Credits sentence.** The new sentence is accurate.
+- **Rendering.** In the PDF text, (†) appears after both ε* bounds and after "every p ≥ 2".
+
+**(c) Nothing else changed.** The byte-exact reproduction in (a) rules out any other change to `main.tex`. Between `e1dc2e5b` and
+`43a7709c`, `code/` is unchanged and STATUS.md gained only the revision-1 section. `main.pdf` is held back, not committed.
+
+**(d) Fresh build.** Four pdflatex passes in a new `/tmp` directory:
+
+- all passes exit with code 0;
+- the log has 0 errors, 0 warnings, 0 undefined references and 0 overfull or underfull boxes;
+- the PDF has 32 pages and no "??";
+- its pdftotext output is identical to that of the working-tree `main.pdf`;
+- the author line and the single acknowledgment sentence are unchanged.
+
+**Follow-up fix C1** (sentence after Theorem H). The Old string occurs exactly once. A copy with C1 applied builds with four passes,
+all exiting 0, with 0 errors, warnings, undefined references, overfull or underfull boxes, no "??", and 32 pages.
+```tex
+for fixed $\lambda<1$ and $p\ge1+\lambda$ is open
+```
+```tex
+for fixed $\lambda\in(0,1)$ and $p\ge1+\lambda$ is open
+```
+With C1 applied, revision 1 passes. To reproduce: `python3 -B code_audit2_v4/confirm_rev1.py`.

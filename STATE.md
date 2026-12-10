@@ -1889,7 +1889,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   quantifier / a.e.; R8 parentheses; R9–R13 bibliography incl. [Al18] published, [Bj88] pages and DOI, [DGM18] pages). Audit 1 (08:18 PT): PASS WITH FIXES (R1–R8: † on
   the ε* bound and class statement; a.e.; λ < 1 wording; [Al18]; 4.34). Revision 1 by the coordinator (08:20 PT; 18 replacements merging both; 32 pp.; md5
   64708b39… / dbb4bbfd…; clean build); confirmations requested.
-  Audit 1 confirmation (08:23 PT): PASS. Awaiting audit 2.
+  Audit 1 confirmation (08:23 PT): PASS. Audit 2 confirmation (08:25 PT): FAIL on one token ('λ < 1' → 'λ ∈ (0,1)': λ = 0 is not open for balls). Revision 2
+  (08:26 PT): md5 421f239b… / d4542fce…; clean build; confirmations requested from both.
 - N178 constructor E done (07:15 PT): claims **‖P_t‖_{1→∞} ≤ Cγ^{1/2}log γ (t ≥ 2) ⟹ exponent exactly ½** (Lemma E4 replaces the false (M2D)). Hostile E
   (bc-3705946f…) and blind E (bc-c727e4f2…; R1–R4) launched (07:19 PT).
   Hostile E (07:35 PT): Theorem E VALID WITH FIXES, Corollary E1 VALID; Lemma 4.5 (one-pass in the ledger) re-derived by this audit; NEW AFAWCT. Blind E (07:37 PT):
