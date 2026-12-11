@@ -2200,6 +2200,8 @@ N129 (is A_∞ = 4? open for ratios > 2); N064 exact order of the length tail; N
   Hostile O (04:59 PT): no gap (minor fixes). Blind O (05:08 PT): R1–R4 PROVED (own route for R3). **VERIFIED → N060 fifteenth pass** (05:12 PT): (H1) near
   every accumulation point of atoms strictly inside [inf S, sup S]; (H1) whenever S is unbounded on both sides. AUDIT, NOTE, YAML, sheet item (25), README,
   OPEN_STATUS updated. Paper v13 writer launched (05:14 PT, bc-b0b5b829…, 40 min).
+  Paper v13 writer done (05:24 PT): 139 pp. (v12: 131); new §20 ((H1) near accumulation points; Theorem 20.8, Cor 20.9); main.tex 1ef5d4ad…, main.pdf 820b069b…;
+  two short paper audits launched (05:26 PT).
 
 ## Next steps
 1. Process returns as above (record verdicts in AUDIT.md/NOTE.md/problems.yaml; sync problem PDFs; papers; audits; revisions; confirmations).

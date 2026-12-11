@@ -1,3 +1,72 @@
+## Version 13 (draft, awaiting two paper audits)
+
+Writer v13, 2026-12-11. Version 13 adds Section 20 `sec:H1near` (the fifteenth pass, coordinator verdict VERIFIED in `targets/reflectionless-products/AUDIT.md`):
+every k-reflectionless nu (not a single atom) satisfies (H1-loc) at every x in A' with inf S < x < sup S, and (H1) on every compact set avoiding
+A' ∩ {inf S, sup S}. N060 stays PARTIAL: (H1-loc) at a finite end of the support lying in A', and the full description, remain open. No git write command was run.
+
+**Files.** `main.tex` md5 `1ef5d4ad3c891f6309a519d8cd2c7e5f` (776410 bytes, 4457 lines); `main.pdf` md5 `820b069b8eb02a461f5ac2abb949a41e` (1546481 bytes), **139 pages**
+(v12: 131). Old version: v12 FINAL (`main.tex` 6af926be8e866a36f2b8d4c1e621c530, `main.pdf` 240030e8df284e0deaceb240e4e8cac5) is in git history; backups in
+`/tmp/refl_v12_backup_v13writer/` (also `STATUS.md`, md5 e3dda8c268e1334a18dae81c49b939ce). No `vN/` directory, as in previous versions.
+
+**Build.** Fresh `/tmp/refl_v13_build_132231/`, four passes of `SOURCE_DATE_EPOCH=1796791200 FORCE_SOURCE_DATE=1 nice -n 10 pdflatex -interaction=nonstopmode
+-halt-on-error main.tex`: 0 errors, 0 warnings (the only match of "warning" in the log is the package name `infwarerr`), no undefined or multiply defined
+references, no `??` in `pdftotext`, 0 overfull/underfull boxes. A second fresh build (`/tmp/refl_v13_repro_132308/`) gives a byte-identical PDF. `pdfinfo`:
+Author "Curated by Paata Ivanisvili". Title, `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, `pdfauthor` and the acknowledgment sentence are byte-identical
+to v12 (grep against the backup; the sentence occurs once). No URLs except doi.org links; no e-mail addresses; no company or model names except the acknowledgment
+sentence. Bibliography unchanged (no new reference).
+
+**Sources (md5).** `targets/ROLES.md` 75d172d33b685f923181b853a76e43d5; `constructor_O.md` 84e5977348f6f59e6145ad65c75f6e0a; `audit_hostile_O.md`
+004fe6f7dd3aa9cd5d2c6c6beda5711c; `blind_reconstruction_O.md` 1b7071ca0fe69da81effc9b0bda9d50b; `blind_statements_O.md` 69433afcd56d922c30c37152d4b322c7;
+`AUDIT.md` 4dc2b5d09694215cce2a79d26f28d8d7 (fifteenth-pass verdict).
+
+**Numbering map (constructor O item -> paper).** Section 20 = `sec:H1near` (pp. 120-126), subsections 20.1 `subsec:onesided`, 20.2 `subsec:onesidedgap`,
+20.3 `subsec:H1interior`; the open problems are now Section 21 (`sec:open`).
+
+| O item | paper | marker |
+|---|---|---|
+| O.1 atom identities | Lemma 20.1 `lem:atomid` (+ sentence: gives Cor. `cor:atomsH1free`(a) from unmarked results; its marker is not changed) | none |
+| O.2 one side suffices | Proposition 20.2(a),(b) `prop:onesided` (window choice of the blind's R2, so F2 is moot; the "e.g." clause of F1 is not reproduced) | none |
+| O.4 one-sided empty intervals => (H1-loc) | Proposition 20.2(c); proof = blind R2 (disjoint empty intervals, Tonelli), not the write-up's facing/packing argument | none |
+| N.11a line Riemann inequality | Lemma 20.3 `lem:riemannline` (with kappa_beta < 1/e < 1/2) | none (audit O re-checked; blind O proved it, its Lemma 0(a)) |
+| N.11b pinned comparison | Lemma 20.4 `lem:pinned` (entries below a, resp. above b, allowed) | dagger (audits N and O only; blind O proved the K_N case) |
+| O.5 semi-discrete window problem | Lemma 20.5 `lem:semidiscrete` (F3 applied: "unique up to equality a.e.") | dagger |
+| O.6 one-sided gap law | Theorem 20.6 `thm:onesidedgap` (F5: C_* = constant of Thm 19.12 for the same delta, fixed in advance) + paragraph after it | none |
+| blind R3 route | Remark 20.7 `rem:blindR3` | dagger |
+| O.7 main theorem | Theorem 20.8 `thm:H1interior` | none |
+| O.8 corollary | Corollary 20.9 `cor:H1compact` | none |
+| R^d consequence via Theorem A | sentence after Cor. 20.9 | double dagger (added in writing) |
+| O.9 no wall contact | Proposition 20.10 `prop:edgewall` | dagger |
+| O.10 (conditional) | Remark 20.11 `rem:edge`: open; the reduction is described as conditional, a sketch, not used | - |
+| O.3 two-atom gap identity | not reproduced (mentioned in Sec. 1.13) | - |
+| O numerics | mentioned in Sec. 1.13 with `\numerical` (audit's tests) | numerical |
+
+**Changes by place.**
+- Preamble: macro `\cK`.
+- Abstract: "Without periodicity, the part not carried by weighted hyperplanes is absolutely continuous, and the local integrability condition holds away from
+  the hyperplanes that bound the support"; the open question is now the local integrability condition near a bounding hyperplane at which weighted
+  hyperplanes accumulate (one word shorter than v12; page 1 has no overfull vbox).
+- Sec. 1 intro summary: clause on Section 20. Sec. 1.9 (the "(H1) still assumed" paragraph): (H1) for every measure with no finite end of the support in A'.
+  Sec. 1.10: the sentence "For non-periodic measures, (H1-loc) remains open" replaced by a new paragraph on Section 20. Sec. 1.11: method paragraph and
+  novelty (literature search of audit O). Sec. 1.12 scope: thirteenth-version sentence; the (H1) question now concerns a finite end of the support in A'.
+  Sec. 1.13: "fifteen passes", "tenth to fifteenth", new paragraph "Results added in version 13" (audit, fixes, audit numerics; blind packet = paper v12,
+  write-ups L-N, blind reconstruction N, statements O, role description; it reports not opening the earlier write-ups; all four statements proved; which items
+  are two-pass, dagger, double dagger); markers paragraph extended to Section 20 and versions 4-13. Sec. 1.14 Organization: sentence on Section 20.
+- Section 17 Remark `rem:gaplawopen`; Section 18 intro; Section 19, remark after Corollary 19.14 (Theorem 20.8 covers one-sided points).
+- Section 21 (open problems): intro and the (H1-loc) paragraph (holds except possibly at a finite end of the support in A'; no argument, no counterexample
+  there). The statement (H1-loc) itself is kept. grep: no sentence states (H1-loc) as open in general.
+
+**Fixes of `audit_hostile_O.md`.** F1 (e.g. clause): not reproduced. F2 (eta < delta): moot, the window is chosen as in blind R2. F3 applied (Lemma 20.5(c)).
+F4 applied (Lemmas 20.3, 20.4 with proofs; v12 labels). F5 applied (Theorem 20.6, Proposition 20.2, setting of 20.2: delta fixed in advance). F6 n/a.
+
+**Markers.** Dagger: Lemmas 20.4, 20.5, Remark 20.7, Proposition 20.10. Double dagger: the R^d sentence after Corollary 20.9. Unmarked: Lemma 20.1,
+Proposition 20.2, Lemma 20.3, Theorems 20.6, 20.8, Corollary 20.9.
+
+**For the auditors.** (1) Lemma 20.3 is unmarked (both checks of pass 15) and Lemma 20.4 carries a dagger (as stated, with entries outside [a,b], only the two
+hostile audits; the blind proved the K_N case); Theorem 20.6 is unmarked since the blind proved it by another route — check against the legend. (2) Cor.
+`cor:atomsH1free`(a) keeps its dagger although Lemma 20.1 now gives it from unmarked results; the legend might allow removing it (not done, it is a
+statement of Section 13 with one marker for (a)-(c)). (3) The abstract now says (H1) "holds away from the hyperplanes that bound the support" (weaker than
+Cor. 20.9, but shorter). (4) Proposition 20.2(b) uses L, R over the whole window and a converse with a margin d; check the iff.
+
 ## Version 12: FINAL (2026-12-11 12:24 UTC) — both v12 auditors confirmed revision 1 (PASS, PASS)
 
 Audit 1 (`AUDIT_paper_1_v12.md`): PASS WITH FIXES (R1), revision 1 PASS. Audit 2 (`AUDIT_paper_2_v12.md`): PASS, revision 1 PASS. Both rebuilt PDFs byte-identical to
