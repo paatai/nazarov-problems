@@ -2243,6 +2243,8 @@ N129 (is A_∞ = 4? open for ratios > 2); N064 exact order of the length tail; N
   v17_draft/, audits a1 PASS, a2 PASS WITH FIXES (1), revision confirmed by both → copied into place: **paper version 17 FINAL** (09:55 PT; 154 pp.; main.tex 03aa8eba…,
   main.pdf 06380be5…); v17_draft/ removed. Re-assembly follows.
 - RE-ASSEMBLY (09:59 PT, commit 44ee25ae): REPORT.md, paper.pdf (2155 pp.). FINAL STATE for the 11:00 PT deadline; no agent running; checkpoint timer removed.
+- FINAL REFRESH (10:24 PT, owner request): all 195 problem PDFs rebuilt (scripts/build.sh, 0 failures, fixed SOURCE_DATE_EPOCH); README index, OPEN_STATUS.md,
+  CATALOG.md and REPORT.md regenerated (unchanged, already current); paper.pdf rebuilt with identical content (98 papers, 2155 pp.), committed copy kept.
 
 ## Next steps
 1. Process returns as above (record verdicts in AUDIT.md/NOTE.md/problems.yaml; sync problem PDFs; papers; audits; revisions; confirmations).
