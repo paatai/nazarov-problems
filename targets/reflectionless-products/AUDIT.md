@@ -698,3 +698,4 @@ identity as new.
 ν ≠ 0 supported in a half-line with N(R) = o(R^{1+β/2}) is a single atom (the paper's half-line growth conjecture); if N(R) = O(R^{1+β/2}) and ν is not a single atom,
 then N(R) ≍ R^{1+β/2}.** Novelty: NEW AS FAR AS WE CAN TELL. **N060 stays PARTIAL:** open: half-line measures of growth ≍ R^{1+β/2} beyond the known examples; an explicit
 full description. A paper version 17 will be drafted outside main.tex only if it can be audited and confirmed before the deadline; otherwise the paper write-up is pending.
+Paper (coordinator, 2026-12-11 17:55 UTC): the nineteenth pass is in paper version 17 (FINAL, 154 pp.), drafted separately and copied into place after both paper audits confirmed.

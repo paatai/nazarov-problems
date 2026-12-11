@@ -46,3 +46,14 @@ Audited: `paper/reflectionless-products/v17_draft/main.tex` (md5 59549777220570d
    new: `The parts of these steps that give \eqref{eq:logeq} and the integrability bound use neither the bounds for $N$ nor $\kappa<1+\frac\beta2$;`
 2. (optional) old: `there are $T_0$ with $\Phi(T_0)\ge c_1+1$`
    new: `there are $T_0\ge0$ with $\Phi(T_0)\ge c_1+1$`
+
+## Confirmation of revision 1
+
+**PASS.** Revision 1 is commit fdbcaf5e. `v17_draft/main.tex` md5 is 03aa8ebaa3a769bb9db14455abbf6b3e (verified).
+
+- **The change.** I compared the revision with the original draft I audited (md5 59549777220570dfa8596817a09eb71b, copy kept in /tmp). Exactly one line changes, line 4547 in the proof of lem:logeq. It is Fix 1, applied verbatim. Nothing else changes. Optional Fix 2 was not adopted, which is acceptable: T₀ ≥ 0 is implicit, because Φ(T) is defined only for T ≥ 0. The new sentence reads correctly with the following "So they apply for $\kappa=1+\frac\beta2$ as well."
+- **Build.**
+  - Fresh `/tmp/a2v17r1.xHg6`, four passes of pdflatex with SOURCE_DATE_EPOCH=1796791200 FORCE_SOURCE_DATE=1; all exits 0.
+  - 0 errors, 0 warnings (apart from the `infwarerr` package banner), 0 overfull/underfull boxes, no undefined or multiply defined references, 0 "??" in the text.
+  - 154 pages, and the text of page 1 is identical to version 16.
+  - **PDF md5 06380be5df0abb01736959f91e5a217c = v17_draft/main.pdf.**

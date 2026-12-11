@@ -36,3 +36,9 @@ Curated by Paata Ivanisvili
 
 ## Fixes
 None.
+
+## Confirmation of revision 1
+**PASS.**
+- `v17_draft/main.tex` md5 03aa8ebaa3a769bb9db14455abbf6b3e (verified). The new string 'The parts of these steps that give \eqref{eq:logeq} and the integrability bound use neither the bounds for $N$' occurs exactly once, in the proof of lem:logeq, and the old string no longer occurs. Replacing the new string by the old one restores md5 59549777220570dfa8596817a09eb71b, the draft audited above, so nothing else changed.
+- The wording is accurate. In Step 2 of the proof of thm:powergrowth (v17 lines 4504–4508), eq:logeq follows from Step 1. The integrability bound follows from (H1) and the tail bound β2^{1+β}e^Lτ^{-1-β}, with κ entering only through t^{-α-κ} ≤ 1. The N-bounds are used only for B and c₂, which lem:logeq does not claim. B is re-derived in Step 1 of thm:halfgrowth from N ≤ CR^{1+β/2}.
+- Clean build: fresh `/tmp/a1v17r1.*`, four pdflatex passes, `SOURCE_DATE_EPOCH=1796791200 FORCE_SOURCE_DATE=1`. Result: 0 errors, 0 warnings, 0 overfull/underfull boxes, no undefined references, no '??'. 154 pages; PDF Author "Curated by Paata Ivanisvili". **md5 06380be5df0abb01736959f91e5a217c, identical to `v17_draft/main.pdf`.**
