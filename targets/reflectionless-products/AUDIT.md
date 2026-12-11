@@ -623,3 +623,11 @@ atom" not needed; (b)⇒(a), (c)⇒(a) via ℓ_ν(g) = −Γ_Ω(g) for mean-zero
 k-reflectionless, ν not a single atom, and ν = ν′ off a compact set, then ν = ν′ and c = c′ (no same-mass or same-c hypothesis; the exclusion of single atoms is necessary:
 δ_{0.1} vs δ_{−0.1}). In ℝ^d via Theorem A: reflectionless product measures agreeing outside a slab coincide unless one is a weighted hyperplane.
 Coordinator (2026-12-11 15:36 UTC): hostile audit Q (bc-f869f3d9…, 30 min) and blind reconstruction Q (bc-01d7325e…, 35 min; R1–R3 of `blind_statements_Q.md`) launched.
+
+## Hostile audit Q (bc-f869f3d9…, `audit_hostile_Q.md`, md5 c1aa46258142f4898561e3e83e7271c0), finished 2026-12-11 15:40 UTC — recorded by the coordinator
+**VALID WITH FIXES (no fatal, serious or moderate error; fixes are wording/references).** Lemma Q.0 VALID WITH FIXES (good windows and W^Ω well defined under restricted
+growth alone; correct "remaining set bounded" near a, b; eq:farbound is in §3); Lemma Q.1 VALID (signs against the §1.2 definition; the exterior-field constants cancel by
+mean zero; numerical check to 4·10⁻¹⁵); Lemma Q.2 VALID; Theorem Q VALID WITH FIXES (the proof needs only directions vanishing near the endpoints; for g(a) ≥ 0 ≥ g(b), (c)
+gives only an inequality; say "there exist" in (b₀), (c₀); add "ν ≠ 0, not a single atom" in the form asked); single atoms not needed — VALID; Lemma Q.7 VALID; Corollary Q
+VALID WITH FIXES (it never uses window uniqueness: equal masses and equal c are conclusions; δ_{0.1}/δ_{−0.1} valid); ℝ^d consequence VALID WITH FIXES (same hyperplanes,
+parallel slab).
