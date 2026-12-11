@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-10 19:08 PT (= 2026-12-11 03:08 UTC; hour ~120.5 of 135). Checkpoint 19:00 PT: remote in sync; README intro/disks from the generator; nothing stalled. Finals today: chemotaxis-bound v6–v8 (N178 ANSWERED for radial data; 72 pp.), reflectionless-products v6–v7 (86 pp.), uncentered-maximal-dimension v5 (42 pp.). Ninth wave recorded unaudited (N060 I, N029 G). Running: tenth wave — N060 constructor J (Lemma C_unif), N029 constructor H (Lemma L). STATUS acknowledgment quotes removed. Final assembly Fri from ~05:00 PT.
+Last updated: 2026-12-10 20:31 PT (= 2026-12-11 04:31 UTC; hour ~122 of 135). Checkpoint 20:30 PT: remote in sync; README intro/disks from the generator; nothing stalled. Running: N060 blind J (bc-c10403ff…; (NS) counterexample; hostile J found Theorem J.1 sound). N029 constructor H recorded unaudited. If blind J confirms: reflectionless-products paper v8 (must be FINAL by ~04:00 PT). Final assembly Fri from ~05:00 PT.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
