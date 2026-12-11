@@ -2237,6 +2237,8 @@ N129 (is A_∞ = 4? open for ratios > 2); N064 exact order of the length tail; N
   exclude κ = 1+β. Two paper audits on the draft launched (08:56 PT).
   v16 audits: a2 PASS, a1 PASS WITH FIXES (2 wording); draft revision 1 confirmed by both → copied into place; **paper version 16 FINAL** (09:10 PT; 152 pp.;
   main.tex b28c06d7…, main.pdf de870f32…); v16_draft/ removed. Re-assembly follows.
+- RE-ASSEMBLY (09:15 PT, commit 98783ecb): REPORT.md, paper.pdf (2153 pp.). Owner: continue. Constructor S (09:20 PT, bc-388c42de…, 25 min): half-line,
+  one-sided bound N = O(R^κ), κ < 1+β/2 ⟹ single atom? / exclude index 1+β. Same safety rule (draft folder; v16 + 09:15 PT assembly stand otherwise).
 
 ## Next steps
 1. Process returns as above (record verdicts in AUDIT.md/NOTE.md/problems.yaml; sync problem PDFs; papers; audits; revisions; confirmations).
