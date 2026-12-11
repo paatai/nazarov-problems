@@ -1,0 +1,43 @@
+
+--- gamma=200, eps=0.0001, M0=200, eps*M0=0.02: tau_C=322.89999999999696, ||rho2(0)||_1/pi=1.1030, run 1.4s
+    mass balance max| ||rho1|| - (M0 - D) | / M0 = 1.21e-06
+    t=   0.50  D=0.0065  M(1/2,t)/M0=1.0000
+    t=   1.00  D=0.0157  M(1/2,t)/M0=0.9999
+    t=   2.00  D=0.0325  M(1/2,t)/M0=0.9998
+    t=   5.00  D=0.0751  M(1/2,t)/M0=0.9996
+    t=  10.00  D=0.1323  M(1/2,t)/M0=0.9991
+    t=  20.00  D=0.2242  M(1/2,t)/M0=0.9974
+    t=  50.00  D=0.4343  M(1/2,t)/M0=0.9745
+    t= 100.00  D=0.7048  M(1/2,t)/M0=0.8622
+    t= 200.00  D=1.1344  M(1/2,t)/M0=0.6250
+    R1 (w=gamma/4): min over 2729 times t of gamma*(D(t+w)-D(t))/((1-e^-eps w)M(1/2,t)) = 52.657 at t=89.70  (claimed lower bound 1.000); median 57.766
+    R2 (w=1): min over 3219 times t of gamma*(D(t+w)-D(t))/((1-e^-eps w)M(1/2,t)) = 56.445 at t=103.10  (claimed lower bound 0.296); median 62.702
+
+--- gamma=200, eps=0.001, M0=20, eps*M0=0.02: tau_C=337.29999999998387, ||rho2(0)||_1/pi=1.1030, run 1.4s
+    mass balance max| ||rho1|| - (M0 - D) | / M0 = 1.18e-05
+    t=   0.50  D=0.0065  M(1/2,t)/M0=0.9997
+    t=   1.00  D=0.0157  M(1/2,t)/M0=0.9992
+    t=   2.00  D=0.0325  M(1/2,t)/M0=0.9984
+    t=   5.00  D=0.0750  M(1/2,t)/M0=0.9962
+    t=  10.00  D=0.1320  M(1/2,t)/M0=0.9932
+    t=  20.00  D=0.2233  M(1/2,t)/M0=0.9874
+    t=  50.00  D=0.4309  M(1/2,t)/M0=0.9563
+    t= 100.00  D=0.6958  M(1/2,t)/M0=0.8400
+    t= 200.00  D=1.1112  M(1/2,t)/M0=0.6041
+    R1 (w=gamma/4): min over 2873 times t of gamma*(D(t+w)-D(t))/((1-e^-eps w)M(1/2,t)) = 53.684 at t=91.00  (claimed lower bound 1.000); median 59.067
+    R2 (w=1): min over 3363 times t of gamma*(D(t+w)-D(t))/((1-e^-eps w)M(1/2,t)) = 56.467 at t=105.10  (claimed lower bound 0.296); median 62.780
+
+--- gamma=1000, eps=0.0001, M0=300, eps*M0=0.03: tau_C=468.59999999986445, ||rho2(0)||_1/pi=1.1030, run 2.6s
+    mass balance max| ||rho1|| - (M0 - D) | / M0 = 1.54e-06
+    t=   0.50  D=0.0115  M(1/2,t)/M0=1.0000
+    t=   1.00  D=0.0209  M(1/2,t)/M0=0.9999
+    t=   2.00  D=0.0361  M(1/2,t)/M0=0.9999
+    t=   5.00  D=0.0708  M(1/2,t)/M0=0.9998
+    t=  10.00  D=0.1155  M(1/2,t)/M0=0.9996
+    t=  20.00  D=0.1866  M(1/2,t)/M0=0.9994
+    t=  50.00  D=0.3486  M(1/2,t)/M0=0.9988
+    t= 100.00  D=0.5570  M(1/2,t)/M0=0.9966
+    t= 200.00  D=0.8879  M(1/2,t)/M0=0.8373
+    t= 400.00  D=1.4130  M(1/2,t)/M0=0.5382
+    R1 (w=gamma/4): min over 2186 times t of gamma*(D(t+w)-D(t))/((1-e^-eps w)M(1/2,t)) = 96.421 at t=137.30  (claimed lower bound 1.000); median 102.294
+    R2 (w=1): min over 4676 times t of gamma*(D(t+w)-D(t))/((1-e^-eps w)M(1/2,t)) = 114.911 at t=155.40  (claimed lower bound 0.241); median 135.157

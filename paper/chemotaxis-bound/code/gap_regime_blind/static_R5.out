@@ -1,0 +1,21 @@
+
+===== gamma = 100  (R5 claim: gamma*I >= 1-16/gamma = 0.8400) =====
+intact theta*eta                                     gamma*I= 100.0000  identity err=1.16e-06  CR bound*gamma=100.0000  E|X|^2=0.0400  E mu=2.0000 (=2)  kappa=52.5  gamma*I/log(gamma)=21.715
+core B_{1/sqrt2} eaten                               gamma*I=  28.9526  identity err=3.87e-07  CR bound*gamma=11.0265  E|X|^2=0.3628  E mu=2.0000 (=2)  kappa=27.5  gamma*I/log(gamma)=6.287
+partial core, best (a,lam)=(0.760,0.1343)            gamma*I=  20.1308  identity err=2.96e-07  CR bound*gamma=16.7134  E|X|^2=0.2393  E mu=2.0000 (=2)  kappa=27.5  gamma*I/log(gamma)=4.371
+worst of 300 random step profiles                    gamma*I=  29.4965  identity err=3.50e-07  CR bound*gamma=28.6076  E|X|^2=0.1398  E mu=2.0000 (=2)  kappa=27.5  gamma*I/log(gamma)=6.405
+random descent from best partial core                gamma*I=  19.9770  identity err=2.97e-07  CR bound*gamma=16.2478  E|X|^2=0.2462  E mu=2.0000 (=2)  kappa=27.5  gamma*I/log(gamma)=4.338
+
+===== gamma = 1000  (R5 claim: gamma*I >= 1-16/gamma = 0.9840) =====
+intact theta*eta                                     gamma*I=1000.0000  identity err=1.16e-05  CR bound*gamma=1000.0023  E|X|^2=0.0040  E mu=2.0000 (=2)  kappa=525.4  gamma*I/log(gamma)=144.765
+core B_{1/sqrt2} eaten                               gamma*I= 105.1639  identity err=1.50e-06  CR bound*gamma=14.2751  E|X|^2=0.2802  E mu=2.0000 (=2)  kappa=275.5  gamma*I/log(gamma)=15.224
+partial core, best (a,lam)=(0.700,0.02982)           gamma*I=  38.4864  identity err=7.12e-07  CR bound*gamma=32.0840  E|X|^2=0.1247  E mu=2.0000 (=2)  kappa=287.7  gamma*I/log(gamma)=5.571
+worst of 300 random step profiles                    gamma*I= 169.2769  identity err=2.22e-06  CR bound*gamma=149.7995  E|X|^2=0.0267  E mu=2.0000 (=2)  kappa=275.4  gamma*I/log(gamma)=24.505
+random descent from best partial core                gamma*I=  36.6302  identity err=6.95e-07  CR bound*gamma=29.0189  E|X|^2=0.1378  E mu=2.0000 (=2)  kappa=275.4  gamma*I/log(gamma)=5.303
+
+===== gamma = 10000  (R5 claim: gamma*I >= 1-16/gamma = 0.9984) =====
+intact theta*eta                                     gamma*I=10000.0000  identity err=1.16e-04  CR bound*gamma=10000.2315  E|X|^2=0.0004  E mu=2.0001 (=2)  kappa=5254.2  gamma*I/log(gamma)=1085.736
+core B_{1/sqrt2} eaten                               gamma*I= 347.3542  identity err=5.06e-06  CR bound*gamma=15.4437  E|X|^2=0.2590  E mu=1.9998 (=2)  kappa=2754.9  gamma*I/log(gamma)=37.713
+partial core, best (a,lam)=(0.700,0.004238)          gamma*I=  51.7437  identity err=1.44e-06  CR bound*gamma=43.4615  E|X|^2=0.0920  E mu=2.0000 (=2)  kappa=2814.5  gamma*I/log(gamma)=5.618
+worst of 300 random step profiles                    gamma*I= 800.6858  identity err=1.15e-05  CR bound*gamma=646.4710  E|X|^2=0.0062  E mu=2.0000 (=2)  kappa=2756.7  gamma*I/log(gamma)=86.933
+random descent from best partial core                gamma*I=  43.7072  identity err=1.01e-06  CR bound*gamma=34.5804  E|X|^2=0.1157  E mu=2.0000 (=2)  kappa=2754.6  gamma*I/log(gamma)=4.745

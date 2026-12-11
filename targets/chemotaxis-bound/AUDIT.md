@@ -321,3 +321,7 @@ NOT PROVED: the remark that (T) in the posed form must lose a factor 1/(εθ) (F
 whenever min{L², 1/(εθ)} is at most a power of εM₀ (seventh pass) and fails in the gap regime; the exact two-sided order is τ_C ≍ L²/max{γ, log min{εM₀L², M₀/θ}}
 (and the additive log γ of (1.7) is never needed). Open beyond the question: non-radial data; the 1/log γ loss in unit windows; the T-dependence for T > 2 of the
 L¹→L∞ problem; the delay of the convergence estimate (N179(b)). Paper version 8 writer launched.
+
+Note (2026-12-11 00:40 UTC; found by paper v8 audit 1, O3): `audit_hostile_H.md` line 305 describes the audit's initial datum as a Gaussian ring of width 0.3 at
+|x| = L − 1 also for L = 16; in its scheme (computational disk {|x| ≤ 12} with a no-flux boundary) the datum for L = 16 sits at the outer boundary. The quoted minima come
+from the L = 8 runs and are unaffected; the paper (v8, item (i) of §11) states this.

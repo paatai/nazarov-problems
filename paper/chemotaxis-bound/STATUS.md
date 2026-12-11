@@ -1,3 +1,17 @@
+## Version 8, revision 1 (coordinator, 2026-12-11 00:40 UTC) — awaiting confirmation by both auditors
+
+Both v8 paper audits: PASS WITH FIXES (audit 1 `AUDIT_paper_1_v8.md`, md5 15777718ca50514964f1bdabae4498aa: R1–R5, optional O1–O3; audit 2 `AUDIT_paper_2_v8.md`,
+md5 38c8c86b8028331d8c0ae65b74d12f83: fixes 1–3, optional O1–O5); no mathematical error. Repository (a1 R1): the three cited output files ignored by `*.out` are
+force-added (`code/gap_regime_blind/coupled_pde.out`, `code/gap_regime_blind/static_R5.out`, `code/log_factor_blind/check_R5_R6.out`; md5s as in audit 1).
+Revision 1 = 12 exact replacements in `main.tex`: (1) §1.11: Lemma 10.4 — the eighth audit re-checked only the first bound (a1 R5 = a2 fix 1; a1's wording); (2) Remark
+10.12(b): \onepass restored on the seventh-pass derivation (a1 R2); (3) Remark 10.12(b): the conditions γ ≥ γ₀, a_T ≥ 1, L² ≥ 32a_T² (a2 O2); (4) §12.3: 'times the time
+integral of the trapped mass over this phase' (a1 R3 = a2 fix 3); (5) §11 item (i): the computational disk {|x| ≤ 12} with no-flux boundary (a1 R4); (6) proof of Corollary S:
+N₀(B) ≥ B (a2 fix 2); (7) §1.10: the static bound is proved, not used (a2 O1); (8) §12.3: the order for L² < γ is part of the question for L² < 1152Q* (a2 O3); (9)–(12)
+the 2026 flux-limited study cited as [AKY] (three \cite and a new bibitem; a2 O4). STATUS aligned with (1) (a1 O1 = a2 O5). Not adopted: a1 O2 (the prescribed acknowledgment
+sentence quoted in an internal record: allowed by the sanitizer policy, which permits exactly that sentence; a repository-wide rewrite of past records would break their
+recorded checksums); a1 O3 noted in AUDIT.md. `main.tex` md5 239b323f232df24a9c1f9731da34ee0a; `main.pdf` md5 bbc564f5be6d03b4d01cdab1f5c12837, 72 pages; four pdflatex
+passes in `/tmp/chemo_v8_rev1_003838`: 0 errors, 0 warnings, 0 overfull or underfull boxes, no '??'; Author 'Curated by Paata Ivanisvili', Creator and Producer empty.
+
 ## Version 8 — WRITTEN, NOT YET AUDITED (2026-12-10, paper writer)
 
 **Files.** `main.tex` md5 `23e9d03f452332772c7dbf341477b45b` (395054 B); `main.pdf` md5 `50c62dc3bd8d0cc4f55079122f4fe912` (1083069 B), **72 pages** (v7: 60);
@@ -95,7 +109,7 @@ Remarks 12.3, 12.8; Problem 12.4 keeps its number and label with new content; §
    added in version 8"** (what the audit re-derived, checked and computed; F1–F4 and the three optional suggestions O1–O3, all incorporated; what the blind was
    given, the isolated files it worked from, no access to the repository, no eighth-pass material, no † statement used, the one-line status in its initial
    context; what it proved and by which route; what is taken from it; which statements are marked †; the claim of F1 only in conditional form); the marker
-   paragraph (Proposition 10.11 unmarked; the second bound of Lemma 10.4 checked again; the proof of Theorem T(b) uses only Lemma 10.17 among the †
+   paragraph (Proposition 10.11 unmarked; the first bound of Lemma 10.4 checked again by the eighth audit, which referred to the paper for the second; the proof of Theorem T(b) uses only Lemma 10.17 among the †
    statements; the blind proved Lemmas 10.14, 10.16 and, with another constant, 10.15; which proofs use which statements; the statements proved by the blind;
    the explicit constants of §§10.7–10.10 checked by the audit only; Remark 10.18(c) conditional).
 6. Section 10 introduction: one sentence on §§10.7–10.10. Proposition 10.11: † removed. §10.6: last sentence (Sections 10.7–10.10 show that the trapped mass
@@ -199,8 +213,7 @@ the §1.11 text on F2. [Numerical.] (23 uses, v7: 21): new at the end of Section
 15. O1–O3 (audit only): the direct comparison proof, the Lipschitz constant γ, "the upper half of the heuristic" of [KNRY, Section 2.2] for Corollary 10.25.
     All adopted.
 16. Proposition 10.11 (v7 †): the write-up re-derived it; both audits (seventh and eighth) found it valid; the blind proved its statement with πθ/2 in place
-    of 2πθ, from its own proof of the first bound of Lemma 10.4. Resolution: † removed; the second bound of Lemma 10.4 keeps its † (the eighth audit
-    checked it again, the blind did not prove it).
+    of 2πθ, from its own proof of the first bound of Lemma 10.4. Resolution: † removed; the second bound of Lemma 10.4 keeps its † (the eighth audit re-derived only the first bound and referred to the paper for the second; the blind did not prove it).
 17. Non-radial data (write-up Remark 5.1, [failed]): the write-up says that [KNRY] expects a "slow transport stage" for non-radial data; [KNRY, Section 9]
     describes a passage through a narrow sector within time about L²/γ, followed by a reaction penalized by the concentration near the origin. Neither check
     flagged this. Resolution: §12.5 quotes [KNRY, Section 9] and does not repeat the write-up's phrase; the three obstructions are those of the write-up,
