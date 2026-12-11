@@ -1,0 +1,9 @@
+beta=0.2 stuck_right=False: min consecutive decrease 1.834e-15
+beta=0.2 stuck_right=True: min consecutive decrease 2.491e-15
+beta=0.5 stuck_right=False: min consecutive decrease 1.372e-16
+beta=0.5 stuck_right=True: min consecutive decrease 5.970e-15
+beta=0.8 stuck_right=False: min consecutive decrease 1.110e-16
+beta=0.8 stuck_right=True: min consecutive decrease 3.041e-17
+beta=0.95 stuck_right=False: min consecutive decrease 1.683e-16
+beta=0.95 stuck_right=True: min consecutive decrease 6.343e-18
+trials=11850 overall min decrease=6.343e-18 (positive = N.5' holds)

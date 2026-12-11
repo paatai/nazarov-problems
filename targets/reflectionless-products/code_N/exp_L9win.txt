@@ -1,0 +1,7 @@
+beta=0.2: 33 merges (27 skipped), min relative change of other gaps = +2.198e-12; (n, merged r, gap index, gap, abs change) = (27, 1, 24, np.float64(0.03646641296487141), np.float64(8.01581023779363e-14))
+beta=0.5: 37 merges (23 skipped), min relative change of other gaps = +7.176e-13; (n, merged r, gap index, gap, abs change) = (78, 19, 76, np.float64(0.003094218277316374), np.float64(2.220446049250313e-15))
+beta=0.8: 45 merges (15 skipped), min relative change of other gaps = +2.159e-11; (n, merged r, gap index, gap, abs change) = (85, 9, 83, np.float64(0.01628317915798716), np.float64(3.516076318987871e-13))
+beta=0.95: 38 merges (22 skipped), min relative change of other gaps = +8.627e-11; (n, merged r, gap index, gap, abs change) = (67, 53, 0, np.float64(0.018919035552435043), np.float64(1.6321388685014426e-12))
+base beta=0.3: N=50: min gap*N=0.4353 (res 5e-15); N=100: min gap*N=0.4598 (res 3e-13); N=200: min gap*N=0.4203 (res 1e-12); N=400: min gap*N=0.4054 (res 1e-12); N=800: min gap*N=0.4144 (res 1e-12)
+base beta=0.5: N=50: min gap*N=0.4771 (res 3e-15); N=100: min gap*N=0.4227 (res 3e-11); N=200: min gap*N=0.3882 (res 5e-15); N=400: min gap*N=0.3962 (res 7e-12); N=800: min gap*N=0.3991 (res 1e-14)
+base beta=0.8: N=50: min gap*N=0.4619 (res 8e-12); N=100: min gap*N=0.4271 (res 2e-14); N=200: min gap*N=0.4234 (res 4e-14); N=400: min gap*N=0.4147 (res 8e-14); N=800: min gap*N=0.4068 (res 1e-13)

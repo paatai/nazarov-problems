@@ -1,0 +1,3 @@
+beta=0.2 (kappa=0.3277): trials=37, skipped=43, viol_i=0, viol_ii=0, central=37, min_ratio_i=1.469, min_ratio_ii=1.492, min_ratio_both=1.469
+beta=0.5 (kappa=0.2500): trials=60, skipped=20, viol_i=0, viol_ii=0, central=60, min_ratio_i=1.745, min_ratio_ii=1.8, min_ratio_both=1.745
+beta=0.8 (kappa=0.1337): trials=51, skipped=29, viol_i=0, viol_ii=0, central=51, min_ratio_i=2.957, min_ratio_ii=2.895, min_ratio_both=2.895

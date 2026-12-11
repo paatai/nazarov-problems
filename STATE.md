@@ -2180,6 +2180,9 @@ N129 (is A_∞ = 4? open for ratios > 2); N064 exact order of the length tail; N
   Audit 2 (02:38 PT): PASS WITH FIXES (R1–R9: the same ‡ removal, R9 blind file list). Revision 1 (02:40 PT): 13 replacements; main.tex b126f465…, main.pdf
   9456fe72…, 121 pp.; confirmations requested.
   Both confirmations PASS → **paper version 11 FINAL** (02:45 PT; 121 pp.; main.tex b126f465…, main.pdf 9456fe72…).
+- N060 constructor N done (03:10 PT): CLAIMS (B) answered for ALL k-reflectionless measures (non-atomic part absolutely continuous, locally bounded density near
+  two-sided points; window minimality, window harmonic measure/merging, continuum window equilibrium with smooth density); (A) reduced to atom–atom energy.
+  Hostile N (bc-335e690d…) and blind N (bc-0328391e…; R1–R7) launched (03:20 PT). If VERIFIED by ~04:30 PT: paper v12 before final assembly (~07:00 PT).
 
 ## Next steps
 1. Process returns as above (record verdicts in AUDIT.md/NOTE.md/problems.yaml; sync problem PDFs; papers; audits; revisions; confirmations).

@@ -1,0 +1,24 @@
+beta=0.3 eps=0.01 ext=(dL=0.05,dR=3.0,atomR=2.0): res 4e-15; pair at (0.102,0.289)->0.176; light-light gaps rel. change: right min +4.04e-02 max +7.52e-02, left min +7.10e-02 max +1.22e-01
+beta=0.3 eps=0.01 ext=(dL=0.05,dR=1.0,atomR=5.0): res 1e-13; pair at (0.035,0.134)->0.067; light-light gaps rel. change: right min +2.90e-02 max +5.60e-02, left min +6.03e-02 max +1.15e-01
+beta=0.3 eps=0.01 ext=(0.05,10.0,20.0): solver failed (line search failed)
+beta=0.3 eps=0.01 ext=(dL=0.2,dR=0.2,atomR=0.0): res 3e-15; pair at (0.315,0.685)->0.500; light-light gaps rel. change: right min +8.13e-02 max +1.28e-01, left min +8.13e-02 max +1.28e-01
+beta=0.3 eps=0.001 ext=(dL=0.05,dR=3.0,atomR=2.0): res 9e-13; pair at (0.097,0.291)->0.173; light-light gaps rel. change: right min +6.50e-02 max +7.28e-02, left min +1.12e-01 max +1.24e-01
+beta=0.3 eps=0.001 ext=(dL=0.05,dR=1.0,atomR=5.0): res 8e-10; pair at (0.032,0.133)->0.064; light-light gaps rel. change: right min +4.70e-02 max +5.30e-02, left min +1.02e-01 max +1.15e-01
+beta=0.3 eps=0.001 ext=(0.05,10.0,20.0): solver failed (line search failed)
+beta=0.3 eps=0.001 ext=(dL=0.2,dR=0.2,atomR=0.0): res 5e-09; pair at (0.306,0.694)->0.500; light-light gaps rel. change: right min +1.20e-01 max +1.31e-01, left min +1.20e-01 max +1.31e-01
+beta=0.5 eps=0.01 ext=(dL=0.05,dR=3.0,atomR=2.0): res 8e-15; pair at (0.193,0.381)->0.274; light-light gaps rel. change: right min +5.80e-02 max +1.14e-01, left min +7.84e-02 max +1.49e-01
+beta=0.5 eps=0.01 ext=(dL=0.05,dR=1.0,atomR=5.0): res 2e-10; pair at (0.119,0.265)->0.175; light-light gaps rel. change: right min +5.07e-02 max +1.01e-01, left min +7.53e-02 max +1.49e-01
+beta=0.5 eps=0.01 ext=(dL=0.05,dR=10.0,atomR=20.0): res 6e-07; pair at (0.016,0.046)->0.026; light-light gaps rel. change: right min +3.39e-02 max +7.72e-02, left min +6.75e-02 max +1.43e-01
+beta=0.5 eps=0.01 ext=(dL=0.2,dR=0.2,atomR=0.0): res 9e-15; pair at (0.362,0.638)->0.500; light-light gaps rel. change: right min +8.54e-02 max +1.52e-01, left min +8.54e-02 max +1.52e-01
+beta=0.5 eps=0.001 ext=(dL=0.05,dR=3.0,atomR=2.0): res 1e-13; pair at (0.185,0.385)->0.271; light-light gaps rel. change: right min +9.24e-02 max +1.08e-01, left min +1.26e-01 max +1.46e-01
+beta=0.5 eps=0.001 ext=(dL=0.05,dR=1.0,atomR=5.0): res 7e-07; pair at (0.112,0.266)->0.171; light-light gaps rel. change: right min +8.05e-02 max +9.41e-02, left min +1.25e-01 max +1.45e-01
+beta=0.5 eps=0.001 ext=(dL=0.05,dR=10.0,atomR=20.0): res 7e-10; pair at (0.015,0.045)->0.025; light-light gaps rel. change: right min +5.72e-02 max +6.88e-02, left min +1.17e-01 max +1.38e-01
+beta=0.5 eps=0.001 ext=(dL=0.2,dR=0.2,atomR=0.0): res 8e-13; pair at (0.353,0.647)->0.500; light-light gaps rel. change: right min +1.32e-01 max +1.50e-01, left min +1.32e-01 max +1.50e-01
+beta=0.8 eps=0.01 ext=(dL=0.05,dR=3.0,atomR=2.0): res 3e-09; pair at (0.269,0.456)->0.353; light-light gaps rel. change: right min +7.60e-02 max +1.57e-01, left min +8.95e-02 max +1.83e-01
+beta=0.8 eps=0.01 ext=(dL=0.05,dR=1.0,atomR=5.0): res 1e-11; pair at (0.213,0.379)->0.283; light-light gaps rel. change: right min +7.05e-02 max +1.48e-01, left min +8.73e-02 max +1.84e-01
+beta=0.8 eps=0.01 ext=(dL=0.05,dR=10.0,atomR=20.0): res 1e-07; pair at (0.076,0.146)->0.102; light-light gaps rel. change: right min +5.12e-02 max +1.20e-01, left min +7.95e-02 max +1.77e-01
+beta=0.8 eps=0.01 ext=(dL=0.2,dR=0.2,atomR=0.0): res 4e-14; pair at (0.385,0.615)->0.500; light-light gaps rel. change: right min +9.65e-02 max +1.87e-01, left min +9.65e-02 max +1.87e-01
+beta=0.8 eps=0.001 ext=(dL=0.05,dR=3.0,atomR=2.0): res 9e-13; pair at (0.260,0.461)->0.349; light-light gaps rel. change: right min +1.18e-01 max +1.45e-01, left min +1.42e-01 max +1.74e-01
+beta=0.8 eps=0.001 ext=(dL=0.05,dR=1.0,atomR=5.0): res 2e-09; pair at (0.204,0.383)->0.278; light-light gaps rel. change: right min +1.09e-01 max +1.35e-01, left min +1.41e-01 max +1.74e-01
+beta=0.8 eps=0.001 ext=(dL=0.05,dR=10.0,atomR=20.0): res 1e-07; pair at (0.071,0.147)->0.099; light-light gaps rel. change: right min +8.26e-02 max +1.05e-01, left min +1.33e-01 max +1.67e-01
+beta=0.8 eps=0.001 ext=(dL=0.2,dR=0.2,atomR=0.0): res 3e-09; pair at (0.375,0.625)->0.500; light-light gaps rel. change: right min +1.48e-01 max +1.79e-01, left min +1.48e-01 max +1.79e-01

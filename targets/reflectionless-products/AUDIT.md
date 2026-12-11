@@ -502,3 +502,15 @@ whole-sequence convergence in R4(a) (blind); §5.4 (implication, hostile only). 
 Novelty: mechanism known (1D displacement convexity); the periodic (H1)-free statement with atoms NEW AS FAR AS WE CAN TELL. **N060 stays PARTIAL (substantially
 stronger):** the structure of periodic reflectionless measures is now determined up to the variational characterization; open: (H1-loc) and singular parts for
 non-periodic measures; the full description. Paper version 11 writer launched.
+
+## Fourteenth pass (constructor N, finished 2026-12-11 11:10 UTC = 03:10 PT; `constructor_N.md`, 762 lines, md5 65140185a05564b2f1a83ff4dc772af6) — UNAUDITED; audit commissioned
+Target: non-periodic k-reflectionless measures: (A) (H1-loc), (B) singular continuous parts. **Claimed: (B) answered negatively — for every k-reflectionless ν the
+non-atomic part is absolutely continuous, with locally bounded density near every point that ν charges on both sides (Corollary N.12′). (A) not decided; reduced
+(N.12″) to the local finiteness of the atom–atom energy Σ_{j≠l} w_j w_l |p_j − p_l|^{−β}.** Claimed [proved]: N.0 (good windows: endpoints of finite upper density;
+W^Ω continuous, strictly decreasing); N.1′ (window straddle identity; everywhere bounds); N.1 (window minimality: E_Ω(T) ≥ E_Ω(id), equality iff T = id ν-a.e.; the
+line form of Theorem M's M.1 without (H1) or periodicity); N.2 ((L1) for compactly supported rearrangements); N.3 (discrete window problems: unique strictly ordered
+minimizers, comparison without pinning, convergence with atoms kept); N.4 (Frostman bound, exponent β/2); N.5, N.5′ (monotone harmonic measure in a window with the
+exterior as a ground node); N.6, N.6′ (merging never shrinks other gaps in a window, also with particles at the walls); N.8a (continuum window equilibrium, unique, no
+atoms, discrete minimizers converge); N.11 (one-sided atom gap law); N.12a (its support is an interval with a C^∞ density, by elliptic regularity); N.12 (ν_na ≤ C_* m₁
+on (a′,b′) via run stretching and counting); N.12′; N.12″. Conditional: N.7–N.10 (superseded for (B); (A) via (Base_win), (Atom_win), supported numerically).
+Coordinator (2026-12-11 11:20 UTC): hostile audit N (bc-335e690d…) and blind reconstruction N (bc-0328391e…; level 1, R1–R7 of `blind_statements_N.md`) launched.

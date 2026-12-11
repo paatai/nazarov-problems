@@ -1,0 +1,1 @@
+{'mono_fail': 0, 'sign_fail': 0, 'trials': 15998}; min over trials of min(eta_N, -eta_1) = 2.413e-11
