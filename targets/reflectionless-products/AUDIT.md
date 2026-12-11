@@ -472,3 +472,12 @@ Stieltjes measure of T₁, A ≤ 𝒲); M.2 (ν is reflectionless iff id minimiz
 a transversal translation are weighted hyperplanes plus a bounded density, (H1-loc) holds and the singular part is purely atomic for all periodic reflectionless
 measures; §5.4 extension to limits of periodic measures with bounded mean density (implication only).
 Coordinator (2026-12-11 09:40 UTC): hostile audit M (bc-7acad883…) and blind reconstruction M (bc-8422968a…; level 1, R1–R6 of `blind_statements_M.md`) launched.
+
+## Hostile audit M (bc-7acad883…, `audit_hostile_M.md`, md5 4dab58619b017e2b02997f8b6d5933b9), finished 2026-12-11 09:52 UTC — recorded by the coordinator
+**VALID WITH FIXES (no mathematical gap).** VALID: M.0 (Fatou needs no finiteness; one-sided limits re-derived), M.1 (segment convexity including coinciding images and
+images at distance 1; the monotone-convergence derivative; the jump decomposition needs no right-continuity of T₁ and covers atoms at jump points; sign correct;
+finite-difference check of ℐ(T_s) against (𝒲 − A)/2 for three β), M.3, M.4, M.5, M.6, M.6′ (which even gives ν_na ≤ (M/(2κ_β²))m₁), M.7, §5.1, §5.3, §5.4 (implication).
+VALID WITH FIXES: M.2 (F2: without (★), Theorem ND's class is the periodic reflectionless ν with ν_na ≠ 0), M.4 summary (F1: the approximants contain particles of the exact
+atom weights at T_n(p_j) − c → p_j, not the atoms themselves), §5.2 (F3: the decomposition is in rotated coordinates). F4 (credit): McCann; Carrillo–Chipot–Huang /
+Carrillo–Ferreira–Precioso; Carlen–Carvalho–Esposito–Lebowitz–Marra (ARMA 2009); the paper's Remark MP(c). Novelty: the mechanism (1D displacement convexity ⟹
+Euler–Lagrange solutions minimize) is known; the periodic, (H1)-free statement for measures with atoms is NEW AS FAR AS WE CAN TELL.
