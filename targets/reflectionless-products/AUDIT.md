@@ -652,3 +652,10 @@ regularly varying N of index < 1+σ); R.3 (β < κ < 1+σ and N = O(R^κ) ⟹ �
 1+σ, irregular growth.
 Coordinator (2026-12-11 16:35 UTC): hostile audit R (bc-d52e5b65…, 25 min) and blind reconstruction R (bc-599248dd…, 30 min; R1–R3 of `blind_statements_R.md`, R3 for
 β < κ < 1+σ) launched. Any paper v16 will be drafted outside main.tex and copied in only after both paper audits confirm.
+
+## Hostile audit R (bc-d52e5b65…, `audit_hostile_R.md`, md5 5b9ed2cd565e996e4f084f83cd682f2f), finished 2026-12-11 16:40 UTC — recorded by the coordinator
+**No fatal, serious or moderate error; all fixes cosmetic.** R relies on no † or numerical v15 result (thm:I(iii), thm:K, cor:H1all, lem:symbol, lem:kernelG all doubly
+checked). R.0 VALID WITH FIXES (A ≥ 2A₁+1 in the tail estimate; justify the uniform convergence of k(gν_n); state sup_n ν_n(compact) < ∞). R.1 VALID WITH FIXES (cite
+Potter's theorem precisely; apply R.0 along sequences; the limit is exactly κt_+^{κ−1}dt, so no classification is needed; index 1+σ is attained by t_+^σdt, 1+β only not
+excluded). R.3 VALID WITH FIXES (ϱ lives on (0,∞)). R.4(a) VALID. R.4(b), κ = β, VALID WITH FIXES (κ-uniform constants re-derived independently, numerics agree; fix
+t^{−α−κ} ≤ 1 and the block start a ≥ log R₀).
