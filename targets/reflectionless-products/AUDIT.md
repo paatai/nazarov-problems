@@ -675,3 +675,9 @@ description. Paper version 16 to be drafted in a separate folder and copied into
 Correction to the eighteenth-pass records (coordinator, 2026-12-11 16:55 UTC): the blind reconstruction's conclusion in R2 is κ ∈ {0, 1+σ, 1+β} with κ = 0 only for single
 atoms — the same as the constructor's R.1; it does NOT exclude κ = 1+β (its phrase "forces κ = 1+σ" concerns 0 < κ < 1+β with κ ≠ 1+σ). So there is no stronger single-pass
 form of R.1; the exceptional index 1+β is not excluded by any check.
+
+## Nineteenth pass (constructor S, finished 2026-12-11 17:29 UTC = 09:29 PT; `constructor_S.md`, md5 b81c713a833deff59985e91e4a4e9935) — UNAUDITED; audit commissioned
+**Claimed: the half-line conjecture (conj:growth): every k-reflectionless measure supported in [0,∞) with N(R) = o(R^{1+β/2}) is a single atom;** and if N = O(R^{1+β/2}) and
+ν is not an atom, then N ≍ R^{1+β/2}. Proof at the critical exponent via nonnegativity of the window energy (lem:symbol(b),(d)): inner mass pushes (G > 0, total ≥ Φ(T₁)J_W,
+Φ → ∞ by Theorem K), outer mass pulls (G < 0) and tends to 0. Target (B) (index 1+β) not attempted.
+Coordinator (2026-12-11 17:33 UTC): hostile audit S (bc-6ceb038e…, 15 min) and blind reconstruction S (bc-85748723…, 20 min; R1–R2 of `blind_statements_S.md`) launched.
