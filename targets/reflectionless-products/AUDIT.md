@@ -589,3 +589,12 @@ P.3 ((E2): the first discrete particle tends to the soft edge α; uniform conver
 with a.e.-constant field and finite one-sided pushes at c and d is zero); P.8 ((E1′): f_eq = O((t−α)^{β/2})); P.5 (Theorem 19.12, Lemmas 20.4–20.5, Theorem 20.6 and
 Proposition 20.2 rerun with a′ = a); P.6 (every self-similar k-reflectionless measure satisfies (H1)). [numerical] a model window matches P.3 and P.8.
 Coordinator (2026-12-11 14:18 UTC): hostile audit P (bc-e1a57b06…) and blind reconstruction P (bc-2ff4f8dc…; level 1, R1–R5 of `blind_statements_P.md`) launched.
+
+## Hostile audit P (bc-e1a57b06…, `audit_hostile_P.md`, md5 aa8a79af05a09dcc131ae9422d2a0b21), finished 2026-12-11 14:28 UTC — recorded by the coordinator
+**No fatal error; the proof of (H1-loc) at a finite end of the support in A′ holds, so every k-reflectionless measure satisfies (H1) (pending the blind).** VALID: P.1,
+P.3, P.4 (sharp: Π(α) = F(α) to 15 digits at a model soft edge), P.7 (numerics on the Martin-kernel densities of (−1,1)), P.8, P.6. VALID WITH FIXES: P.2 (with a
+non-atomic part near x add Σν_na([x,p_i)); the pointer "(by P.1(c))" needs γ < β/2 — the γ < β claim follows from the N(t) route), P.5 (Step B(1): state why cells exist
+on the left of the atom cell J; status: the edge version of Step B uses the write-up route and so rests on the † Lemmas 20.4–20.5, re-read here without error).
+**Mandatory scope fix:** (H1) can be dropped only where it is assumed for a k-reflectionless measure, not "from every statement": by Proposition G, t_+^{β/2−1}dt is a
+counterexample to the converse of lem:pointwise, the last line of lem:HS, Remark V(b), and lem:dirichlet for a general σ-harmonic measure. The † inputs (Lemmas 20.4,
+20.5, Proposition 20.10, lem:dirichlet in the form used) were re-read without error. `code_P` table reproduced exactly.

@@ -1,0 +1,5 @@
+beta = 0.5
+N= 100  R_fit=1.1730  q_1+R=+0.02920  q_2-q_1=0.03800  bulk gap=0.02051  edge quantile exponent=0.777 (predicted 0.800)
+N= 200  R_fit=1.1730  q_1+R=+0.01667  q_2-q_1=0.02178  bulk gap=0.01025  edge quantile exponent=0.787 (predicted 0.800)
+N= 400  R_fit=1.1730  q_1+R=+0.00947  q_2-q_1=0.01250  bulk gap=0.00513  edge quantile exponent=0.795 (predicted 0.800)
+N= 800  R_fit=1.1730  q_1+R=+0.00533  q_2-q_1=0.00717  bulk gap=0.00256  edge quantile exponent=0.801 (predicted 0.800)
