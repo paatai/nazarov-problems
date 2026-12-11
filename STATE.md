@@ -2171,6 +2171,8 @@ N129 (is A_∞ = 4? open for ratios > 2); N064 exact order of the length tail; N
 - N060 constructor M done (01:36 PT, ~10 min): Theorem M claimed — every periodic reflectionless measure minimizes its rearrangement energy (converse of Prop minrefl),
   minimizers = translations on the support, discrete approximation, PLG(2M/κ_β²), (H1), bounded density, gap laws; consequences: (H1-loc) and the singular question
   answered for periodic measures; product measures in ℝ^d periodic transversally. Hostile M (bc-7acad883…) and blind M (bc-8422968a…; R1–R6) launched (01:40 PT).
+  Hostile M (01:52 PT): VALID WITH FIXES (F1–F4, no gap). Blind M (01:54 PT): all items PROVED. **VERIFIED → N060 thirteenth pass** (01:58 PT); AUDIT, NOTE,
+  YAML, sheet item (23), README, OPEN_STATUS updated. Paper v11 writer launched (02:00 PT, bc-1eb924d7…).
 
 ## Next steps
 1. Process returns as above (record verdicts in AUDIT.md/NOTE.md/problems.yaml; sync problem PDFs; papers; audits; revisions; confirmations).
