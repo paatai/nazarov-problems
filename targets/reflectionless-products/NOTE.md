@@ -1,3 +1,7 @@
+STATUS (2026-12-11 13:12 UTC): fifteenth pass VERIFIED (hostile O + blind O): every k-reflectionless measure satisfies (H1) near every accumulation point of atoms
+strictly inside [inf S, sup S] (one-sided gap law + one side suffices); (H1) whenever S is unbounded on both sides. Open: (H1) at a finite end of S in A′; full
+description. N060 PARTIAL. See AUDIT.md.
+
 STATUS (2026-12-11 11:48 UTC): fourteenth pass VERIFIED (hostile N + blind N): for EVERY k-reflectionless measure the non-atomic part is absolutely continuous
 (locally bounded density near two-sided points): no singular continuous part. (H1) near a two-sided point ⟺ local finiteness of the atom–atom energy. Window
 minimality, grounded harmonic measure, window merging, smooth continuum window equilibrium. N060 PARTIAL (open: (H1-loc) non-periodic; full description).

@@ -564,3 +564,20 @@ the empty interval), O.7, O.8, O.9. VALID WITH FIXES: O.2 (F1: in the one-sided-
 near x is legitimate since Theorem 19.12 only needs mass beyond a′ and b′). O.10 correctly tagged conditional (proof a sketch). Citation fixes: include the proofs of
 N.11a and N.11b (not in the paper); cite version-12 labels. Numerics agree. Novelty: nothing found. (H1-loc) away from the ends of the support established, pending the
 blind reconstruction; open only at finite inf S or sup S lying in A′.
+
+## Blind reconstruction O (bc-740f924b…, `blind_reconstruction_O.md`, md5 1b7071ca0fe69da81effc9b0bda9d50b), finished 2026-12-11 13:08 UTC — recorded by the coordinator
+Level 1, clean access (paper v12, constructor_L/M/N, blind_reconstruction_N, `blind_statements_O.md`; no †/‡ result used). **R1–R4 PROVED; no correction.** R1 (atom
+identities) via Theorem IP*, Proposition WI (good windows) and splitting the field (the † atoms corollary not used); R2 (one-sided empty intervals ⟹ (H1-loc)) via the
+disjoint empty intervals bounding Σ_p w_p(L(p) + R(p)) and Theorem 19.12 for the non-atomic part (the hypothesis x ∈ A′ is not needed); R3 (one-sided gap law) by its own
+route: the atom's particle fixed in the discrete window problem, a comparison principle and monotonicity in the fixed position, comparison with the atom's mass as a
+continuum piece (exact density bound ≤ C_* via Theorems 19.9 and 19.11(d)), a one-sided Riemann inequality, Jensen and κ_β < 1/2 for barriers on both sides, the gap
+surviving the limit by Proposition 19.5(c); R4 from R3, R2, IP*, Proposition FE and a Lebesgue-number covering.
+
+## Coordinator's verdict, fifteenth pass (2026-12-11 13:12 UTC)
+**VERIFIED (hostile audit O: no gap, minor fixes; blind reconstruction O, level 1: R1–R4 proved, own route for R3).** Verified by two passes: O.1 (atom identities, R1);
+O.2 + O.4 (one-sided empty intervals of length κw ⟹ (H1-loc), R2); O.6 (one-sided gap law: every atom inside a window has an empty side of length κ_β w/C_*, R3 — the
+constructor's proof uses N.11a/N.11b, now checked by the hostile audits of passes 14 and 15, and the blind proved R3 by another route); **O.7, O.8 (R4): every
+k-reflectionless ν (not a single atom) satisfies (H1) near every x ∈ A′ with inf S < x < sup S; E(K) < ∞ for every compact K avoiding A′ ∩ {inf S, sup S}; so ν satisfies
+(H1) whenever S is unbounded above and below or inf S, sup S ∉ A′.** Single pass: O.3, O.5 as stated, O.9 (hostile only); O.10 conditional. Required fixes: F1, F2
+(O.2), F3 (O.5), include the proofs of N.11a/N.11b, version-12 labels. Novelty: NEW AS FAR AS WE CAN TELL. **N060 stays PARTIAL (substantially stronger):** open: (H1)
+at a finite end of the support lying in A′ (O.10 conditional), and the full description. Paper version 13 writer launched.
