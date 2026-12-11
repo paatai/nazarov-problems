@@ -1,0 +1,12 @@
+beta=0.3 n=400 p=3 gamma=0.0071 lambda=0.9637 lambda'=1.0000 lhs=0.0542 rhs=0.0727 ok=True bound=0.7178
+beta=0.3 n=800 p=9 gamma=0.0103 lambda=0.9344 lambda'=1.0000 lhs=0.0816 rhs=0.0938 ok=True bound=0.8132
+beta=0.3 n=1600 p=17 gamma=0.0096 lambda=0.9237 lambda'=1.0000 lhs=0.0809 rhs=0.0895 ok=True bound=0.8358
+beta=0.3 n=1600 p=60 gamma=0.0318 lambda=0.9119 lambda'=1.0000 lhs=0.1895 rhs=0.2030 ok=True bound=0.8514
+beta=0.5 n=400 p=3 gamma=0.0069 lambda=0.9381 lambda'=1.0000 lhs=0.1479 rhs=0.2355 ok=True bound=0.5890
+beta=0.5 n=800 p=9 gamma=0.0098 lambda=0.8887 lambda'=1.0000 lhs=0.2098 rhs=0.2794 ok=True bound=0.6673
+beta=0.5 n=1600 p=17 gamma=0.0091 lambda=0.8704 lambda'=1.0000 lhs=0.2118 rhs=0.2688 ok=True bound=0.6859
+beta=0.5 n=1600 p=60 gamma=0.0297 lambda=0.8497 lambda'=1.0000 lhs=0.3966 rhs=0.4825 ok=True bound=0.6984
+beta=0.9 n=400 p=3 gamma=0.0065 lambda=0.8829 lambda'=1.0000 lhs=1.1413 rhs=6.4810 ok=True bound=0.1555
+beta=0.9 n=800 p=9 gamma=0.0087 lambda=0.7910 lambda'=1.0000 lhs=1.4856 rhs=6.6695 ok=True bound=0.1762
+beta=0.9 n=1600 p=17 gamma=0.0079 lambda=0.7560 lambda'=1.0000 lhs=1.5813 rhs=6.6020 ok=True bound=0.1811
+beta=0.9 n=1600 p=60 gamma=0.0250 lambda=0.7149 lambda'=1.0000 lhs=1.9126 rhs=7.4060 ok=True bound=0.1846

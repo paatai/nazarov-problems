@@ -1,0 +1,10 @@
+beta=0.5 n= 2 N=    6 fieldres=2.7e-10 LG-min=0.9806 (atoms 1,0) all-min=0.9806 medium-min=1.0196 PLG1=1.360 Epunct=1.5887
+beta=0.5 n= 3 N=   11 fieldres=6.6e-16 LG-min=0.9518 (atoms 1,0) all-min=0.9518 medium-min=1.0299 PLG1=1.681 Epunct=1.8223
+beta=0.5 n= 4 N=   20 fieldres=1.2e-13 LG-min=0.9211 (atoms 0,1) all-min=0.9211 medium-min=1.0356 PLG1=1.930 Epunct=1.9584
+beta=0.5 n= 5 N=   37 fieldres=9.6e-16 LG-min=0.8948 (atoms 0,1) all-min=0.8948 medium-min=1.0401 PLG1=2.104 Epunct=2.0459
+beta=0.5 n= 6 N=   70 fieldres=1.7e-15 LG-min=0.8751 (atoms 0,1) all-min=0.8751 medium-min=1.0423 PLG1=2.216 Epunct=2.1032
+beta=0.5 n= 7 N=  135 fieldres=2.9e-15 LG-min=0.8616 (atoms 0,1) all-min=0.8616 medium-min=1.0457 PLG1=2.285 Epunct=2.1422
+beta=0.5 n= 8 N=  264 fieldres=2.6e-13 LG-min=0.8528 (atoms 0,1) all-min=0.8528 medium-min=1.0471 PLG1=2.327 Epunct=2.1689
+beta=0.5 n= 9 N=  521 fieldres=8.8e-12 LG-min=0.8472 (atoms 0,1) all-min=0.8472 medium-min=1.0472 PLG1=2.352 Epunct=2.1874
+beta=0.5 n=10 N= 1034 fieldres=8.1e-15 LG-min=0.8437 (atoms 0,1) all-min=0.8437 medium-min=1.0471 PLG1=2.366 Epunct=2.2003
+beta=0.5 n=11 N= 2059 fieldres=1.1e-14 LG-min=0.8416 (atoms 0,1) all-min=0.8416 medium-min=1.0471 PLG1=2.374 Epunct=2.2094

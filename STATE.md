@@ -2138,6 +2138,11 @@ N129 (is A_∞ = 4? open for ratios > 2); N064 exact order of the length tail; N
   Sheet QA (mechanical, all 237 sheets): paper versions and page counts match every final paper; one stale header fixed (N099: "version~1 final,
   version~2 in preparation" → "version~3 final"; sheet PDF rebuilt). No new wave: K is the last constructor before final assembly.
 
+- N060 constructor K done (22:29 PT): (NS) under (H1) NOT decided; rigorous reduction to (LG_κ) (gaps next to atoms in finite periodic equilibria, linear in
+  the weights, uniformly in the discretization level): (LG_κ) ⟹ PLG ⟹ (H1) for the measure of Theorem ND ⟹ (NS) false, and ν_na ≤ C m₁ (O1). Numerics: (LG) minima
+  0.66–0.94. Launched 22:40 PT: constructor L (bc-4db3fa29…, (LG), ~2h15), hostile K (bc-4866748c…), blind K (bc-ef94082d…; R1–R5). If L proves (LG) by ~01:00 PT:
+  hostile L + blind L, then paper v9 (writer + 2 audits) before ~05:00 PT; else K (+L) recorded, v8 stays final.
+
 ## Next steps
 1. Process returns as above (record verdicts in AUDIT.md/NOTE.md/problems.yaml; sync problem PDFs; papers; audits; revisions; confirmations).
 2. More targets from the untargeted medium-tractability list as capacity allows (seventh wave: N006, N022, N135, N152; eighth wave: N036, N209, N137, N233; ninth wave: N031, N163, N004, N105; tenth wave: N032, N104, N223, N170; eleventh wave: N069, N078, N121, N216; twelfth wave: N147, N165, N107, N162; thirteenth wave: N047, N080, N083 (+ N069 constructor B); fourteenth wave: N166 + N228, N077, N140; fifteenth wave: N167, N133; sixteenth wave: N134, N161; seventeenth wave: N059, N055, N056, N191 (+ N210 audit and constructor B); eighteenth wave: N060, N123, N186; nineteenth wave: N095, N215; twentieth wave: N187, N099; remaining e.g. N174 (vague), N084 (UNCLEAR), N062 (≡ Ortel–Smith, skipped)).

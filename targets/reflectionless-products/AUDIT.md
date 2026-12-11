@@ -378,3 +378,15 @@ equal-weight case), J.5, J.6, the non-uniqueness example. Not refuted: (NS) unde
 (F5: Corollary structureH1free is a statement under (H1) and is not contradicted). Novelty: NEW AS FAR AS WE CAN TELL. **N060 stays PARTIAL (substantially stronger):**
 the structure question of the paper is answered in the negative without (H1) (the non-atomic part need not live in int S; supports may be nowhere dense); open: (NS) under
 (H1), Lemma H1-loc, whether the non-atomic part can be singular, the full description. Paper version 8 writer launched.
+
+## Eleventh pass (constructor K, finished 2026-12-11 06:29 UTC = 2026-12-10 22:29 PT; `constructor_K.md`, 364 lines, md5 656e678aaf69a76ef7e8c8c0dfb7578f) — UNAUDITED; audit commissioned
+Target: a k-reflectionless measure with (H1) and ν(A″) > 0 ((NS) under (H1)). **Not decided; reduced to one inequality.** Claimed [proved]: K.1 (straddle characterization:
+reflectionless ⟺ Π_ν ≡ 0 ⟺ X_ν = 𝒲_ν a.e.); K.2 (X ≤ 𝒲 everywhere; atom energy = straddle deficit; product bound; Frostman exponent β/2; discrete virial identity); K.3 (Cantor
+measures with bounded straddle function and infinite energy: "X ≤ const" never gives (H1)); K.4 (PLG(M) ⟹ (H1) and ν_na ≤ M m₁); K.5, K.5′ (discrete minimizers converge to a
+minimizer; PLG passes to limits); K.6 and K.6(b) as implications ((DG_κ) for the discretizations, or uniformly bounded punctured energies ⟹ PLG/(H1) for the measure of
+Theorem ND); K.7 (discrete maximum principle for the medium); K.8 as an implication (for ν⋆ = m₁ + Σ2^{−j}δ_{r_j}: (LG_κ) ⟹ (NS) false, ν_na ≤ C m₁); K.9′ (atom ratio ≥
+min{¼, ρ_β min(1, λ′)}). [failed] K.9 (packing comparison at an atom gap loses 2^{−β}/(1−β) > 1); K.7 + K.9′ circular. [numerical] (LG) minima ≈ 0.94, 0.84, 0.69, 0.66 for
+β = 0.2, 0.5, 0.9, 0.97 on the K.8 sequence (n ≤ 11); medium ratios ≥ 1. Smallest missing lemma: (LG_κ).
+Coordinator (2026-12-11 06:40 UTC): hostile audit K (bc-4866748c…) and blind reconstruction K (bc-ef94082d…; level 1, R1–R5 of `blind_statements_K.md`, md5
+03895627b11309cecee83d58cb6b94f1; R6 = K.9′ optional) launched in parallel with constructor L (bc-4db3fa29…; twelfth pass, target (LG_κ) or (DG_κ) for some admissible ν⋆,
+starting with the single-atom case), so that a proof of (LG) would need only its own audit before a paper version 9.

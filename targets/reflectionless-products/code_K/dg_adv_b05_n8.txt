@@ -1,0 +1,9 @@
+/workspace/targets/reflectionless-products/code_K/../code_J/qmin.py:32: RuntimeWarning: invalid value encountered in multiply
+  out = np.sign(y) * np.abs(y) ** (-b) + phi_reg(y, b)
+beta=0.5 n=8 restart=0: min ratio=0.8730 fieldres=9.7e-16 at weights 5.64e-01,2.61e-07; log10 weights range [-9.4,-0.2]
+beta=0.5 n=8 restart=1: min ratio=0.8679 fieldres=4.5e-16 at weights 7.52e-07,5.31e-01; log10 weights range [-6.1,-0.3]
+beta=0.5 n=8 restart=2: min ratio=0.8679 fieldres=2.7e-16 at weights 5.31e-01,7.37e-12; log10 weights range [-11.1,-0.3]
+beta=0.5 n=8 restart=3: min ratio=0.8730 fieldres=1.7e-15 at weights 5.63e-01,1.12e-08; log10 weights range [-11.1,-0.2]
+beta=0.5 n=8 restart=4: min ratio=0.8680 fieldres=9.1e-16 at weights 5.13e-01,7.12e-12; log10 weights range [-11.1,-0.3]
+beta=0.5 n=8 restart=5: min ratio=0.8679 fieldres=5.1e-16 at weights 7.37e-12,5.31e-01; log10 weights range [-11.1,-0.3]
+best 0.8678946707634725 log10 weights [-0.28, -11.13, -2.14, -1.63, -1.29, -1.05, -0.86, -0.79]

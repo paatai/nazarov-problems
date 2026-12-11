@@ -1,0 +1,26 @@
+/workspace/targets/reflectionless-products/code_K/../code_J/qmin.py:32: RuntimeWarning: invalid value encountered in multiply
+  out = np.sign(y) * np.abs(y) ** (-b) + phi_reg(y, b)
+beta=0.5 W=0.5 n=  200 fieldres=5.2e-12 atom gap ratio=0.8559 2g/W=0.8602 min ratio=0.8559
+beta=0.5 W=0.5 n=  400 fieldres=4.7e-15 atom gap ratio=0.8517 2g/W=0.8539 min ratio=0.8517
+beta=0.5 W=0.5 n=  800 fieldres=6.9e-15 atom gap ratio=0.8492 2g/W=0.8503 min ratio=0.8492
+beta=0.5 W=0.5 n= 1600 fieldres=9.4e-15 atom gap ratio=0.8476 2g/W=0.8482 min ratio=0.8476
+beta=0.5 W=0.1 n=  200 fieldres=2.5e-15 atom gap ratio=0.8808 2g/W=0.9204 min ratio=0.8808
+beta=0.5 W=0.1 n=  400 fieldres=3.8e-15 atom gap ratio=0.8643 2g/W=0.8837 min ratio=0.8643
+beta=0.5 W=0.1 n=  800 fieldres=1.4e-14 atom gap ratio=0.8532 2g/W=0.8628 min ratio=0.8532
+beta=0.5 W=0.1 n= 1600 fieldres=8.2e-13 atom gap ratio=0.8461 2g/W=0.8509 min ratio=0.8461
+beta=0.5 W=0.02 n=  200 fieldres=2.7e-15 atom gap ratio=0.9475 2g/W=1.1796 min ratio=0.9475
+beta=0.5 W=0.02 n=  400 fieldres=6.0e-15 atom gap ratio=0.9163 2g/W=1.0285 min ratio=0.9163
+beta=0.5 W=0.02 n=  800 fieldres=6.0e-12 atom gap ratio=0.8901 2g/W=0.9446 min ratio=0.8901
+beta=0.5 W=0.02 n= 1600 fieldres=8.1e-15 atom gap ratio=0.8707 2g/W=0.8973 min ratio=0.8707
+beta=0.97 W=0.5 n=  200 fieldres=5.5e-14 atom gap ratio=0.7081 2g/W=0.7116 min ratio=0.7081
+beta=0.97 W=0.5 n=  400 fieldres=1.2e-13 atom gap ratio=0.6976 2g/W=0.6993 min ratio=0.6976
+beta=0.97 W=0.5 n=  800 fieldres=8.0e-12 atom gap ratio=0.6907 2g/W=0.6916 min ratio=0.6907
+beta=0.97 W=0.5 n= 1600 fieldres=5.0e-13 atom gap ratio=0.6862 2g/W=0.6867 min ratio=0.6862
+beta=0.97 W=0.1 n=  200 fieldres=2.7e-12 atom gap ratio=0.7571 2g/W=0.7912 min ratio=0.7571
+beta=0.97 W=0.1 n=  400 fieldres=9.7e-14 atom gap ratio=0.7222 2g/W=0.7385 min ratio=0.7222
+beta=0.97 W=0.1 n=  800 fieldres=1.9e-13 atom gap ratio=0.6979 2g/W=0.7058 min ratio=0.6979
+beta=0.97 W=0.1 n= 1600 fieldres=3.9e-13 atom gap ratio=0.6815 2g/W=0.6853 min ratio=0.6815
+beta=0.97 W=0.02 n=  200 fieldres=4.1e-14 atom gap ratio=0.8916 2g/W=1.1101 min ratio=0.8916
+beta=0.97 W=0.02 n=  400 fieldres=8.4e-14 atom gap ratio=0.8288 2g/W=0.9303 min ratio=0.8288
+beta=0.97 W=0.02 n=  800 fieldres=1.8e-13 atom gap ratio=0.7756 2g/W=0.8231 min ratio=0.7756
+beta=0.97 W=0.02 n= 1600 fieldres=3.6e-13 atom gap ratio=0.7353 2g/W=0.7578 min ratio=0.7353
