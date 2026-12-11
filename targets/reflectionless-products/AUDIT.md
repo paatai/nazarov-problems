@@ -462,3 +462,13 @@ Correction to the twelfth-pass verdict (coordinator, 2026-12-11 08:40 UTC): the 
 own convexity argument, and its R2(b)–R5 take routes that do not pass through the comparison principle. So the comparison principle L.1, the pinned barriers L.1a and the
 two-row lemma L.H2 are, as statements, checked by the hostile audit only (single pass); they are proof tools of the two-pass statements L.3, L.H, L.9, L.10. The
 two-pass statements are exactly those of R1–R6 (L.2; existence and uniqueness L.1b; L.3; L.H1 and L.H; L.9; L.10, L.10′; L.11).
+
+## Thirteenth pass (constructor M, finished 2026-12-11 09:36 UTC = 01:36 PT; `constructor_M.md`, 308 lines, md5 616ea16fe2d5df6f7ce838b1105bb0ae) — UNAUDITED; audit commissioned
+Target: structure of ALL periodic k-reflectionless measures. **Claimed Theorem M** (ν ≠ 0 1-periodic k-reflectionless, M = ν([0,1))): M.0 (X, X^± ≤ 𝒲 everywhere; re-proves
+the † remark); M.1 (id minimizes ℐ_ν over 𝒯 for ν⋆ = ν: convexity along id + s(T₁ − id), right derivative ½(𝒲 − A) with A the straddle function integrated against the
+Stieltjes measure of T₁, A ≤ 𝒲); M.2 (ν is reflectionless iff id minimizes ℐ_ν); M.3 (minimizers exactly T with T − id constant ν-a.e.; re-proves Lemma unique †); M.4
+(ν is a vague limit of discrete periodic reflectionless configurations of mass ≤ M keeping the first n atoms exactly); M.5 (PLG(2M/κ_β²), (H1), ν_na ≤ (2M/κ_β²)m₁); M.6
+(atom gap law g = κ_β²ν({a})/M); M.6′ (two-point gap law); M.7 (gap measure ≥ κ_β²ν_at/M); §5: general periods, product measures in ℝ^d invariant under a hyperplane and
+a transversal translation are weighted hyperplanes plus a bounded density, (H1-loc) holds and the singular part is purely atomic for all periodic reflectionless
+measures; §5.4 extension to limits of periodic measures with bounded mean density (implication only).
+Coordinator (2026-12-11 09:40 UTC): hostile audit M (bc-7acad883…) and blind reconstruction M (bc-8422968a…; level 1, R1–R6 of `blind_statements_M.md`) launched.

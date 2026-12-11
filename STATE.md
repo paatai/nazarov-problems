@@ -2168,6 +2168,10 @@ N129 (is A_∞ = 4? open for ratios > 2); N064 exact order of the length tail; N
   Confirmations: a1 FAIL (one stray comma), a2 PASS. Revision 2 (01:15 PT): both PASS → **paper version 10 FINAL** (01:20 PT; 114 pp.; main.tex 934dcd47…,
   main.pdf 4c69a685…).
 
+- N060 constructor M done (01:36 PT, ~10 min): Theorem M claimed — every periodic reflectionless measure minimizes its rearrangement energy (converse of Prop minrefl),
+  minimizers = translations on the support, discrete approximation, PLG(2M/κ_β²), (H1), bounded density, gap laws; consequences: (H1-loc) and the singular question
+  answered for periodic measures; product measures in ℝ^d periodic transversally. Hostile M (bc-7acad883…) and blind M (bc-8422968a…; R1–R6) launched (01:40 PT).
+
 ## Next steps
 1. Process returns as above (record verdicts in AUDIT.md/NOTE.md/problems.yaml; sync problem PDFs; papers; audits; revisions; confirmations).
 2. More targets from the untargeted medium-tractability list as capacity allows (seventh wave: N006, N022, N135, N152; eighth wave: N036, N209, N137, N233; ninth wave: N031, N163, N004, N105; tenth wave: N032, N104, N223, N170; eleventh wave: N069, N078, N121, N216; twelfth wave: N147, N165, N107, N162; thirteenth wave: N047, N080, N083 (+ N069 constructor B); fourteenth wave: N166 + N228, N077, N140; fifteenth wave: N167, N133; sixteenth wave: N134, N161; seventeenth wave: N059, N055, N056, N191 (+ N210 audit and constructor B); eighteenth wave: N060, N123, N186; nineteenth wave: N095, N215; twentieth wave: N187, N099; remaining e.g. N174 (vague), N084 (UNCLEAR), N062 (≡ Ortel–Smith, skipped)).
