@@ -49,7 +49,7 @@ mini-observations (9, version 2), mps-inequality (25, version 3), nazarov-q11 (1
 nodal-concentration-bf (15), nodal-variance (12), nonsmooth-decay (19), nry-constant (14), one-sided-morgan-distribution (20),
 packing-cantor-sums (15), phi-symmetric-measures (19), poincare-cube-lp (14), polygon-lebesgue (20), polymer-tails (16),
 projection-body-fixed-points (41, version 4), quasisymmetry-scale (28, version 2), rademacher-exponent (48, version 4),
-random-sparse-zygmund (26, version 2), reflectionless-growth (25, version 2), reflectionless-products (104, version 9), respectable-interior (16),
+random-sparse-zygmund (26, version 2), reflectionless-growth (25, version 2), reflectionless-products (114, version 10), respectable-interior (16),
 riesz-max-principle (16), rough-burgers (18), sat-composition (13), saw-maximal-paths (19), schwartz-interpolation (20),
 semi-one-sided (21, version 2), skeleton-topology (33, version 2), small-order-argument (13), smooth-backward-uniqueness (26, version 2),
 sparse-matrix-weights (23), sphere-skeletons (34, version 2), spherical-harmonic-components (22), sqg-gradient-growth (15),
@@ -2165,6 +2165,8 @@ N129 (is A_∞ = 4? open for ratios > 2); N064 exact order of the length tail; N
   17.19 normalization κ_β²ν({a})/M⋆; R3 † on sharpness; R4 wording; R5 ‡ for the every-minimizer extension). Audit 1 running (bc-f53eee31…).
   Audit 1 (01:00 PT): PASS WITH FIXES (F1–F7; F7 abstract: gap divided by the period). Revision 1 (01:02 PT): 13 replacements; main.tex 876f828f…,
   main.pdf de6c77b2…, 114 pp.; confirmations requested.
+  Confirmations: a1 FAIL (one stray comma), a2 PASS. Revision 2 (01:15 PT): both PASS → **paper version 10 FINAL** (01:20 PT; 114 pp.; main.tex 934dcd47…,
+  main.pdf 4c69a685…).
 
 ## Next steps
 1. Process returns as above (record verdicts in AUDIT.md/NOTE.md/problems.yaml; sync problem PDFs; papers; audits; revisions; confirmations).

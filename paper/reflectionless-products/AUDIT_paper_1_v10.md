@@ -284,3 +284,18 @@ With this fix applied, four passes in `/tmp/refl_v10r1_audit1_fixed_1796979936` 
 - `code_audit1_v10/build.sh` ran in the fresh directory `/tmp/refl_v10_audit1_build_1796979772` (log: `code_audit1_v10/build_log_r1.txt`). It made four passes with `SOURCE_DATE_EPOCH=1796791200 FORCE_SOURCE_DATE=1 nice -n 10 pdflatex -interaction=nonstopmode -halt-on-error`; all exited 0.
 - The log has 0 errors and 0 warnings (the only match for "warning" is the `infwarerr` package banner), 0 overfull or underfull boxes, 0 undefined references and 0 multiply defined labels. There is no "??" in the `pdftotext` output.
 - The output has 114 pages, Author "Curated by Paata Ivanisvili", and md5 **de6c77b2fe9338d1571cd9f06a1e9184**, identical to the committed `main.pdf`.
+
+## Confirmation of revision 2
+
+### Verdict: PASS
+
+Revision audited: commit 55b28811, `main.tex` md5 934dcd478bc98261a6501cae65e02b57, `main.pdf` md5 4c69a685f6f3427589957031d43e88f8, 114 pages.
+
+- **The change.** Against revision 1 (commit 9dd3a79c), `git diff` of `main.tex` shows one changed line: the stray comma in §1.10 is removed ("…$0\le t\le1-W$ (Lemma~\ref{lem:riemann}; \onepass\ the constant $\kappa_\beta$ is sharp), shows…"). Nothing else changed.
+  - This is my remaining fix verbatim. `code_audit1_v10/check_fix_r1.py` now finds the old string 0 times and the new string once.
+  - The new `main.tex` is byte-identical (`cmp`) to the patched copy I built while confirming revision 1.
+  - The PDF now reads "0 ≤ t ≤ 1 − W (Lemma 17.7; (†) the constant κβ is sharp), shows that merging…".
+- **Clean build.** `code_audit1_v10/build.sh` ran in the fresh directory `/tmp/refl_v10_audit1_build_1796980076` (log: `code_audit1_v10/build_log_r2.txt`). It made four passes with `SOURCE_DATE_EPOCH=1796791200 FORCE_SOURCE_DATE=1 nice -n 10 pdflatex -interaction=nonstopmode -halt-on-error`; all exited 0.
+  - The log has 0 errors and 0 warnings (the only match for "warning" is the `infwarerr` package banner), 0 overfull or underfull boxes, 0 undefined references and 0 multiply defined labels. There is no "??" in the `pdftotext` output.
+  - The output has 114 pages, Author "Curated by Paata Ivanisvili", and md5 **4c69a685f6f3427589957031d43e88f8**, identical to the committed `main.pdf`.
+- **Conclusion.** Every finding of this audit is now resolved: F1–F7, the review of revision 1, and the remaining fix. This confirms version 10.

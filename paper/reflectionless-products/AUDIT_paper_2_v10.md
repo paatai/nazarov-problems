@@ -248,3 +248,26 @@ SOURCE_DATE_EPOCH=1796791200 FORCE_SOURCE_DATE=1.
 - The PDF text contains no '??'. The PDF has 114 pp.; its author metadata is "Curated by Paata Ivanisvili", and Creator and
   Producer are empty.
 - The md5 `de6c77b2fe9338d1571cd9f06a1e9184` is identical to the committed `main.pdf`.
+
+## Confirmation of revision 2
+
+**PASS.**
+
+Audited: commit `55b28811`; `main.tex` md5 `934dcd478bc98261a6501cae65e02b57`; `main.pdf` md5
+`4c69a685f6f3427589957031d43e88f8`, 114 pp. I did not open the other auditor's report. Scratch files:
+`code_audit2_v10/check_rev2.txt` and `builddir_rev2.txt`.
+
+**The change.** The only change in `main.tex` since `9dd3a79c` removes the comma in "$0\le t\le1-W$, (Lemma~". That comma
+was left by my R3a replacement, which did not include the comma before "with the sharp constant", and my check missed it.
+- Revision 1 plus this single replacement equals the committed `main.tex` byte for byte.
+- The old string is gone, the new string occurs once, and no other "$, (Lemma~" remains.
+- The §1.10 sentence now reads correctly: "A one-sided Riemann inequality, … for $0<W\le1$ and $0\le t\le1-W$
+  (Lemma~\ref{lem:riemann}; † the constant $\kappa_\beta$ is sharp), shows that …".
+
+**Clean build.** I built in a fresh directory, `/tmp/refl_v10_audit2_rev2_build_1796980092`, with four pdflatex passes and
+SOURCE_DATE_EPOCH=1796791200 FORCE_SOURCE_DATE=1.
+- All passes exited with code 0.
+- The log shows 0 errors and 0 warnings, no undefined references, no overfull or underfull boxes, and no rerun request;
+  `main.out` is unchanged.
+- The PDF text contains no '??'. The PDF has 114 pp., and its author metadata is "Curated by Paata Ivanisvili".
+- The md5 `4c69a685f6f3427589957031d43e88f8` is identical to the committed `main.pdf`.

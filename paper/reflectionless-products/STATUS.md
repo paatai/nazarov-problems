@@ -1,4 +1,10 @@
-## Version 10, revision 2 (coordinator, 2026-12-11 09:15 UTC) — awaiting confirmation by both auditors
+## Version 10: FINAL (2026-12-11 09:20 UTC) — both v10 auditors confirmed revision 2 (PASS, PASS)
+
+Audit 1 (`AUDIT_paper_1_v10.md`): revision 1 FAIL with one stray comma, revision 2 PASS. Audit 2 (`AUDIT_paper_2_v10.md`): revision 1 PASS, revision 2 PASS. Both rebuilt
+PDFs byte-identical to the committed one. Final files: `main.tex` md5 `934dcd478bc98261a6501cae65e02b57`, `main.pdf` md5 `4c69a685f6f3427589957031d43e88f8`,
+114 pages. Title unchanged. Version 10 adds Section 17 (the twelfth pass: the gap law for all discrete periodic equilibria; Theorem 17.18: (NS) fails under (H1)).
+
+## Version 10, revision 2 (coordinator, 2026-12-11 09:15 UTC) (confirmed)
 
 Confirmations of revision 1: audit 1 FAIL with one remaining fix (a stray comma before the parenthesis in §1.10, left by change (9)); audit 2 PASS. Revision 2 = audit 1's
 fix verbatim (1 replacement). `main.tex` md5 934dcd478bc98261a6501cae65e02b57; `main.pdf` md5 4c69a685f6f3427589957031d43e88f8, 114 pages; four clean passes.

@@ -1,0 +1,3 @@
+old in rev1: 1 | new in rev2: 1 | old in rev2: 0
+rev1 + replacement == rev2: True
+other ', (Lemma' occurrences in rev2: 0
