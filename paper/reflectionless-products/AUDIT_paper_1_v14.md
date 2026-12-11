@@ -166,3 +166,28 @@ Hence every $k$-reflectionless measure satisfies \eqref{eq:H1}, and, \onepass\ b
 - O2. Problem 1 discussion (ll. 1450, 4328): "only under (H1) (`lem:pointwise`)" and "Without (H1), `lem:pointwise` … is not available" describe the proofs, as the
   writer notes (STATUS item 4). A clause "(which every $k$-reflectionless measure satisfies, Corollary~\ref{cor:H1all})" would help readers.
 - O3. Abstract: "Some of these measures also satisfy the local integrability condition" is an understatement (STATUS item 5). It is true and harmless.
+
+## Confirmation of revision 1
+
+Checked 2026-12-11, 14:54–14:57 UTC. Commit b5229a82: `main.tex` md5 49d68b493ea3774895ab0252c0a82914, `main.pdf` md5 66a89c0da370f3e2b39c786e0eef054b. Both
+files in the working tree are identical to the committed ones. The other auditor's report was not opened. No git write command was run.
+
+**Verdict: PASS.**
+
+- **The five changes, byte for byte.** I took the v14 draft `main.tex` (c7441e3a), applied R1–R3 verbatim with `code_audit1_v14/fixes.py` (each old
+  string occurs once), and then applied Fix 1 and Fix 2 as stated in the request (each old string occurs once). The result has md5 49d68b49… and is
+  **byte-identical** to the committed `main.tex`. So revision 1 consists of exactly these five replacements and nothing else; `git diff` shows 4 changed
+  lines, because R2 and Fix 2 sit in the same paragraph.
+- **R1–R3.** Applied verbatim: the \onepass\ marker on the product sentence of Corollary 21.7 (`cor:H1all`), the §1.13 exception, and the §1.10 marker.
+- **Fix 1** (the end of the proof of Corollary 21.8, `cor:selfsimH1`): `$E((-1,1))\le E((0,1])<\infty$` is correct. Since ν((−1,0]) = 0,
+  E((−1,1)) = E((0,1)). This is at most E((0,1]), with strict inequality when 1 is an atom, so the old equality was wrong in general. The conclusion
+  E((−1,1)) < ∞, that is, (H1-loc) at 0 with r = 1, is unchanged.
+- **Fix 2** (§1.13, version-14 paragraph): accurate. `blind_reconstruction_P.md` (l. 22) lists `targets/ROLES.md` (the description of its role) among
+  the files it read. It reports that it did not open `constructor_N.md`, `constructor_O.md`, `blind_reconstruction_N.md` or `blind_reconstruction_O.md`
+  ("allowed, not needed"). These are the write-ups and the blind reconstructions of the fourteenth and fifteenth passes, which "the earlier passes"
+  refers to here, in the same sense as the accepted v13 sentence.
+- **Clean build.** Fresh `/tmp/refl_v14r1_audit1_1797000882/`, four passes of `SOURCE_DATE_EPOCH=1796791200 FORCE_SOURCE_DATE=1 nice -n 10 pdflatex
+  -interaction=nonstopmode -halt-on-error main.tex`. All passes exit with 0. There are 0 errors and 0 warnings (only the package line `infwarerr`
+  matches), 0 overfull or underfull boxes, 0 undefined or multiply defined references, and 0 `??` in `pdftotext`. The PDF has 143 pages and `pdfinfo`
+  gives Author "Curated by Paata Ivanisvili". Its md5 is **66a89c0da370f3e2b39c786e0eef054b**, identical to the committed `main.pdf`.
+- **Formalities.** Unchanged: no revision-1 change touches the title, author, `pdfauthor`, acknowledgment, URLs or names.

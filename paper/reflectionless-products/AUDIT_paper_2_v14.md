@@ -93,3 +93,28 @@ new: `the write-ups and the blind reconstructions of the fourteenth and fifteent
 sentence fixes it (the old string occurs once).
 old: `\onepass\ For $\kappa\ge\beta$, \eqref{eq:H1} can be replaced by the hypothesis that the atoms of $\nu$ accumulate only at $0$`
 new: `By Corollary~\ref{cor:selfsimH1}, Theorem~\ref{thm:S} holds without \eqref{eq:H1} for every $\kappa$, so the self-similar measures that it does not cover, as described above, are not $k$-reflectionless. \onepass\ For $\kappa\ge\beta$, \eqref{eq:H1} can be replaced by the hypothesis that the atoms of $\nu$ accumulate only at $0$`
+
+## Confirmation of revision 1
+
+**PASS.** Checked 2026-12-11 14:55 UTC. Commit b5229a82: `main.tex` md5 49d68b493ea3774895ab0252c0a82914, `main.pdf` md5 66a89c0da370f3e2b39c786e0eef054b,
+143 pages. I did not open the other auditor's report. No git write command.
+
+- **The five changes.** `git diff c7441e3a b5229a82 -- main.tex` has exactly four hunks with five changes and nothing else. Each new string occurs exactly once
+  in `main.tex`.
+  - Fix 1 (proof of Corollary 21.8, `E((-1,1))\le E((0,1])`) is verbatim, and the old equality is gone.
+  - Fix 2 (§1.13, the blind's files) is verbatim.
+  - R1 (Corollary 21.7): `\onepass` now precedes the sentence on product measures.
+  - R2 (§1.13): "…confirmed by both checks, except the statement on product measures in Corollary~\ref{cor:H1all}, which the reconstruction was not given and
+    which was checked by the audit only."
+  - R3 (§1.10): "…satisfies \eqref{eq:H1}, and, \onepass\ by Theorem~\ref{thm:A}, so does the second factor…".
+  - The optional §1.5 sentence was not adopted, which is acceptable because it was not required.
+- **The marker in R1–R3 agrees with the record.** `constructor_P.md` (l. 225) and `audit_hostile_P.md` (l. 210) state the product consequence by Theorem A,
+  while `blind_statements_P.md` never mentions product measures or Theorem A. So the product statement was checked by the audit only, and `\onepass` is correct
+  under the Markers rule.
+- **The other mentions of the product consequence are consistent.** The abstract carries no markers, as in every version. The sentence after Corollary 20.9
+  (l. 4155) keeps its `\newinpaper`. The title, author line, `pdfauthor` and acknowledgment are untouched, since the diff has no other hunks.
+- **Clean build.** I built in a fresh `/tmp/refl_v14r1_audit2_1797000871/` from `git show b5229a82:…/main.tex`, with four passes of
+  `SOURCE_DATE_EPOCH=1796791200 FORCE_SOURCE_DATE=1 nice -n 10 pdflatex -interaction=nonstopmode -halt-on-error main.tex`. All four passes exited with status 0.
+  The log has 0 errors and 0 warnings (the only match is `infwarerr`), 0 undefined and 0 multiply defined references, and 0 Overfull and 0 Underfull boxes.
+  `pdftotext` shows no `??`, and `pdfinfo` gives Author "Curated by Paata Ivanisvili" and 143 pages. **The PDF md5 is 66a89c0da370f3e2b39c786e0eef054b,
+  identical to the committed `main.pdf`.**

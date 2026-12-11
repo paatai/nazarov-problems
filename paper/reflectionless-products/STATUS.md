@@ -1,4 +1,10 @@
-## Version 14, revision 1 (coordinator, 2026-12-11 14:56 UTC) — awaiting confirmation by both auditors
+## Version 14: FINAL (2026-12-11 15:08 UTC) — both v14 auditors confirmed revision 1 (PASS, PASS)
+
+Audit 1 (`AUDIT_paper_1_v14.md`) and audit 2 (`AUDIT_paper_2_v14.md`): revision 1 PASS; both rebuilt PDFs byte-identical to the committed one. Final files: `main.tex`
+md5 `49d68b493ea3774895ab0252c0a82914`, `main.pdf` md5 `66a89c0da370f3e2b39c786e0eef054b`, 143 pages. Title unchanged. Version 14 adds Section 21 (the sixteenth pass:
+(H1) at a finite end of the support; every k-reflectionless measure satisfies (H1); self-similar measures; the scope of the consequences).
+
+## Version 14, revision 1 (coordinator, 2026-12-11 14:56 UTC) (confirmed)
 
 Both v14 paper audits: PASS WITH FIXES (audit 1 `AUDIT_paper_1_v14.md`, md5 7dc4514d2f8fdf94466f8fd066b78d82: R1–R3, the product statement of Corollary 21.7 is
 audit-only; audit 2 `AUDIT_paper_2_v14.md`, md5 cfd971498a4a01d1f242175735f41ac3: Fix 1 (≤ in the proof of Corollary 21.8), Fix 2 (§1.13, the blind's files); the optional

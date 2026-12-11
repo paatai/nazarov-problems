@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-11 05:52 PT (= 13:52 UTC). **FINAL ASSEMBLY DONE** (deadline 11:00 PT): REPORT.md regenerated (237 problems: 43 solved in the literature; 42 solved in this repository, 32 answered and 10 disproved; 65 partially solved here; 87 open with no verified result); 98 final papers, each passed two independent paper audits; combined paper.pdf (4-page cover + 98 papers, 2140 pp., 36.2 MiB, built once); README index (public intro, compact table) and problem PDFs current; OPEN_STATUS.md (literature verdicts + our-progress column) and CATALOG.md current. Final day: N060 reflectionless measures — (NS) false even under (H1); every periodic reflectionless measure is its own energy minimizer, satisfies (H1) and has a bounded-density non-atomic part; no reflectionless measure has a singular continuous part; (H1) near every accumulation point of atoms inside the support (paper v13, 139 pp.); N178 answered for radial data (chemotaxis v8); N029 question (a) for balls and cross-polytopes at every λ (v5). No agent running. Remaining open on N060: (H1) at a finite end of the support lying in A′; the full description.
+Last updated: 2026-12-11 07:12 PT (= 15:12 UTC). **FINAL ASSEMBLY DONE (re-assembled at 07:12 PT after paper v14)** (deadline 11:00 PT): REPORT.md (237 problems: 43 solved in the literature; 42 solved in this repository, 32 answered and 10 disproved; 65 partially solved here; 87 open with no verified result); 98 final papers, each passed two independent paper audits; combined paper.pdf (4-page cover + 98 papers, 2144 pp., 36.3 MiB); README index (public intro, compact table) and problem PDFs current; OPEN_STATUS.md (literature verdicts + our-progress column) and CATALOG.md current. Final day, N060 reflectionless measures (paper v14, 143 pp.): (NS) false even under (H1); every periodic reflectionless measure is its own energy minimizer with bounded density; no reflectionless measure has a singular continuous part; EVERY reflectionless measure satisfies (H1) (so the (H1)-conditional results hold unconditionally); open: the full description. Also N178 answered for radial data (chemotaxis v8); N029 question (a) for balls and cross-polytopes at every λ (v5). No agent running.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -49,7 +49,7 @@ mini-observations (9, version 2), mps-inequality (25, version 3), nazarov-q11 (1
 nodal-concentration-bf (15), nodal-variance (12), nonsmooth-decay (19), nry-constant (14), one-sided-morgan-distribution (20),
 packing-cantor-sums (15), phi-symmetric-measures (19), poincare-cube-lp (14), polygon-lebesgue (20), polymer-tails (16),
 projection-body-fixed-points (41, version 4), quasisymmetry-scale (28, version 2), rademacher-exponent (48, version 4),
-random-sparse-zygmund (26, version 2), reflectionless-growth (25, version 2), reflectionless-products (139, version 13), respectable-interior (16),
+random-sparse-zygmund (26, version 2), reflectionless-growth (25, version 2), reflectionless-products (143, version 14), respectable-interior (16),
 riesz-max-principle (16), rough-burgers (18), sat-composition (13), saw-maximal-paths (19), schwartz-interpolation (20),
 semi-one-sided (21, version 2), skeleton-topology (33, version 2), small-order-argument (13), smooth-backward-uniqueness (26, version 2),
 sparse-matrix-weights (23), sphere-skeletons (34, version 2), spherical-harmonic-components (22), sqg-gradient-growth (15),
@@ -2217,6 +2217,7 @@ N129 (is A_∞ = 4? open for ratios > 2); N064 exact order of the length tail; N
   main.tex 6f55c0d7…, main.pdf 8b433b00…; two short audits launched (06:43 PT).
   v14 audits (06:51, 06:53 PT): both PASS WITH FIXES (a1 R1–R3 marker for the product statement; a2 ≤ fix, §1.13 files). Revision 1 (06:56 PT): 5 replacements;
   main.tex 49d68b49…, main.pdf 66a89c0d…, 143 pp.; confirmations requested.
+  Both confirmations PASS → **paper version 14 FINAL** (07:08 PT; 143 pp.; main.tex 49d68b49…, main.pdf 66a89c0d…). Re-assembly follows.
 
 ## Next steps
 1. Process returns as above (record verdicts in AUDIT.md/NOTE.md/problems.yaml; sync problem PDFs; papers; audits; revisions; confirmations).
