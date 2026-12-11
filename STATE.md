@@ -2190,6 +2190,7 @@ N129 (is A_∞ = 4? open for ratios > 2); N064 exact order of the length tail; N
   (H1-loc) for non-periodic measures (two-sided atom gap law in windows / periodization / counterexample). Final assembly ~07:00 PT.
   Paper v12 writer done (04:02 PT): 131 pp. (v11: 121); new §19 (Theorem 19.13: no singular continuous part; Cor 19.14); main.tex f674fc41…, main.pdf 335171d8…;
   two paper audits launched (04:05 PT).
+  v12 audit 2 (04:16 PT): PASS (no required fixes; Hörmander §18.1 correct; 4 optional wording suggestions). Audit 1 running.
 
 ## Next steps
 1. Process returns as above (record verdicts in AUDIT.md/NOTE.md/problems.yaml; sync problem PDFs; papers; audits; revisions; confirmations).
