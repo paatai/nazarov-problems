@@ -686,3 +686,15 @@ Coordinator (2026-12-11 17:33 UTC): hostile audit S (bc-6ceb038e…, 15 min) and
 Level 1, clean access; no †/‡ result used. **R1, R2 PROVED WITH CORRECTION (both need ν ≠ 0; the zero measure meets the hypotheses).** Own route: translate ν far to the
 right, so Theorem K drives the field constant c₁ to −∞; at the exponent 1+β/2 the window energy is nonnegative (lem:kernelG, lem:symbol(b),(d)); the cross term vanishes
 where N/R^{1+β/2} is small, forcing c₁ ≥ 0 — a contradiction. R2 implies R1.
+
+## Hostile audit S (bc-6ceb038e…, `audit_hostile_S.md`, md5 b2b64bda3d79f6ccbdb8bcf071971eec), finished 2026-12-11 17:36 UTC — recorded by the coordinator
+**Both claims VALID WITH FIXES (presentational).** At κ = 1+σ the self-energy ≥ 0 follows from lem:kernelG and lem:symbol(b),(d) within their stated hypotheses; the signs
+of G check out; Φ → ∞ by thm:K; the outer term tends to 0 under o(R^{1+σ}); independent quadrature matched the symbol formula to six digits. The dichotomy holds and is
+consistent with t_+^σdt, thm:L, prop:G. Fixes: restate Steps 1–2 as a lemma for all κ ∈ [β, 1+β); justify the choice of T₁ and the existence of T_n; label the window
+identity as new.
+
+## Coordinator's verdict, nineteenth pass (2026-12-11 17:40 UTC)
+**VERIFIED (hostile audit S: VALID WITH FIXES; blind reconstruction S, level 1: R1, R2 proved, with ν ≠ 0).** Verified by two passes: **every k-reflectionless measure
+ν ≠ 0 supported in a half-line with N(R) = o(R^{1+β/2}) is a single atom (the paper's half-line growth conjecture); if N(R) = O(R^{1+β/2}) and ν is not a single atom,
+then N(R) ≍ R^{1+β/2}.** Novelty: NEW AS FAR AS WE CAN TELL. **N060 stays PARTIAL:** open: half-line measures of growth ≍ R^{1+β/2} beyond the known examples; an explicit
+full description. A paper version 17 will be drafted outside main.tex only if it can be audited and confirmed before the deadline; otherwise the paper write-up is pending.

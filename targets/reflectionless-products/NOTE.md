@@ -1,3 +1,6 @@
+STATUS (2026-12-11 17:40 UTC): nineteenth pass VERIFIED (hostile S + blind S): the half-line growth conjecture — every reflectionless half-line measure with
+N(R) = o(R^{1+β/2}) is a single atom; N = O(R^{1+β/2}) ⟹ N ≍ R^{1+β/2} or a single atom. N060 PARTIAL (open: explicit full description).
+
 STATUS (2026-12-11 16:46 UTC): eighteenth pass VERIFIED (hostile R + blind R): half-line reflectionless measures — closure under vague limits; regularly varying
 growth of index κ ⟹ single atom or κ ∈ {1+β/2, 1+β}; no growth ≍ R^κ for β ≤ κ < 1+β/2. Open: irregular growth; explicit full description. N060 PARTIAL.
 
