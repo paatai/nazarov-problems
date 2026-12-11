@@ -1,0 +1,11 @@
+python 3.12.3 numpy 2.5.5 scipy 1.18.1
+check_F1_outside_mass exit=0 time=20.9s stderr_bytes=0 md5=99f2ca1ce888fb5b86ddedf2d121e8cb vs_stored(minus EXIT 0)=identical vs_v5_rerun=identical
+consistency_F4_Hb exit=0 time=0.1s stderr_bytes=0 md5=c5d9a4dea40f9ab2cfbca0484ae0f1bb vs_stored(minus EXIT 0)=identical vs_v5_rerun=identical
+poly_caps_sym exit=0 time=15.0s stderr_bytes=0 md5=c622ce0cf56740da921858a51d8c0f29 vs_stored(minus EXIT 0)=identical vs_v5_rerun=identical
+cube_lemmas exit=0 time=51.4s stderr_bytes=0 md5=dee4c883cfbafb93c2cc64a67de77330 vs_stored(minus EXIT 0)=identical vs_v5_rerun=identical
+irregular_2d exit=0 time=30.2s stderr_bytes=0 md5=736a7c7ba15741d4e532551346aac7da vs_stored(minus EXIT 0)=identical vs_v5_rerun=identical
+caps_highdim exit=0 time=60.5s stderr_bytes=0 md5=b56d3e9b7829bb84ca8220a0ea31c897 vs_stored(minus EXIT 0)=identical vs_v5_rerun=identical
+check_ray_flow exit=0 time=74.4s stderr_bytes=0 md5=4ec649ec0459a8a30d408bd65fa35689 vs_stored(minus EXIT 0)=identical vs_v5_rerun=identical
+mc_outside_mass exit=0 time=9.5s stderr_bytes=0 md5=47823785f95881894e94c0801a270710 vs_stored(minus EXIT 0)=identical vs_v5_rerun=identical
+total=262.0s
+workdir=/tmp/audit1_v5_rerun_20261211_014957

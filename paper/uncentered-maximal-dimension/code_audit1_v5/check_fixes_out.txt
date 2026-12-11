@@ -1,0 +1,20 @@
+main.tex md5 16b788f4cf3856ce2dfe29ea3a601f54
+R1: occurrences in main.tex 1, before applying 1, line 1095
+R2: occurrences in main.tex 1, before applying 1, line 256
+R3: occurrences in main.tex 1, before applying 1, line 1201
+R4: occurrences in main.tex 1, before applying 1, line 1194
+R5: occurrences in main.tex 1, before applying 1, line 1203
+pass 1 exit 0
+pass 2 exit 0
+pass 3 exit 0
+pass 4 exit 0
+final log: {'errors': 0, 'warnings': 0, 'undefined': 0, 'overfull': 0, 'underfull': 0}
+pages 42
+'??' in PDF text: False
+PDF contains 'rated Lemma 8.4 valid with a fix of its equality example': True
+PDF contains 'consistent with Proposition 8.8': True
+PDF contains 'cannot rest on one lower level at a fixed ratio': True
+PDF contains 'without its last link for': True
+daggers in PDF text: original 55, fixed 56
+workdir /tmp/audit1_v5_fixes_64zmr38t
+ALL OK

@@ -1,3 +1,17 @@
+## Version 5, revision 1 (coordinator, 2026-12-11 02:17 UTC) — awaiting confirmation by both auditors
+
+Both v5 paper audits: PASS WITH FIXES (audit 1 `AUDIT_paper_1_v5.md`, md5 b94eba0f5b0fdb8e5cddba4625972355: R1–R5, optional S1–S5; audit 2 `AUDIT_paper_2_v5.md`,
+md5 f718c55cbbc0f8f578480bdee910800a: R1–R4, optional O1–O9); no mathematical error. Revision 1 = 14 exact replacements: (1) \auditonly on the restated range
+p < p_F(λ) after Corollary 8.14 (a1 R1); (2) §1.4: Lemma 8.4 rated valid with a fix of its equality example (a1 R2 = a2 O1); (3) §8.4: the Monte Carlo standard error 0.016
+of the cube-in-cube ratio at λ = 0.99 (a1 R3 = a2 R1); (4) after Problem 8.23: 'a proof cannot rest on one lower level at a fixed ratio' (a1 R4 = a2 R2); (5) §8.4: the
+chain without its last link at λ = 0.25 (a1 R5); (6) 'the analogue of question (a) for cubes and fixed λ < 1' (a2 R3, line-1138 version); (7) proof of Theorem 8.11:
+'≤' for ω = 0 (a2 R4); (8) Theorem F(d): p_F(λ) defined for 0 < λ < 1 (a1 S1); (9) Theorem F(c): pointer to Theorem 8.15 for n₀ (a1 S3 = a2 O3); (10) '1 to 9 per cent'
+(a1 S4); (11) the null set ∂Q for f = 1_Q (a1 S2 = a2 O5); (12) the blind's files include its role instructions (a2 O2); (13) non-empty U in the definition of ω_K(λ)
+(a2 O4); (14) Remark 8.16: the blind found the misprint independently (a2 O6). STATUS.md: the prescribed acknowledgment sentence is no longer quoted (a2 O7); the
+AUDIT.md md5 note updated (a2 O8). Not adopted: a1 S5 (measurability of Ψ; the integral can be read as an upper integral and the proofs do not use it). `main.tex`
+md5 9d112e00dc76fd77fce3e27e0910f575; `main.pdf` md5 1d5dfbd162c913a5a97c157ec35a8109, 42 pages; four pdflatex passes with SOURCE_DATE_EPOCH=1796791200 in
+`/tmp/uncent_v5_rev1_021550`: 0 errors, 0 warnings, 0 overfull or underfull boxes, no '??'; Author 'Curated by Paata Ivanisvili', Creator and Producer empty.
+
 ## Version 5 — WRITTEN, NOT YET AUDITED (2026-12-10, paper writer)
 
 Status: **VERSION 5: WRITTEN, NOT YET AUDITED.** It adds the verified sixth pass (fixed $\lambda<1$: the outside mass) as Theorem F and Section 8. Version 4 (FINAL, 32 pages) and all older sections are recorded below, unchanged.
@@ -6,7 +20,7 @@ Status: **VERSION 5: WRITTEN, NOT YET AUDITED.** It adds the verified sixth pass
 - Title unchanged: "Lower bounds for uncentered maximal functions: dimension-free bounds for every $p$ and fractional covers touching the boundary" (pdftitle and running head unchanged). "Every $p$" still refers to $\lambda=1$ (Theorem E); for $\lambda<1$ the abstract and Theorem F say what is now known (balls and cross-polytopes for every $p$; every body for $\lambda$ close to $1$; cubes open for large $p$).
 - Backup of version 4, taken from git (read-only `git show HEAD:…`) before any edit, in `/tmp/uncent_v5_backup/`: `main_v4_git.tex` (`421f239b68ff08be1600b5727804b26c`), `main_v4_git.pdf` (`d4542fce2e09b3e8b628a1c97562e606`), `STATUS_v4_git.md` (`1dec912a5c3a13daa161afa920a0dfa6`).
 - Build: four passes of `pdflatex -interaction=nonstopmode -halt-on-error` with `SOURCE_DATE_EPOCH=1796791200 FORCE_SOURCE_DATE=1` in the fresh directory `/tmp/uncent_v5_20261211_013204` (final), all exit 0. The log has no errors, no warnings, no undefined references or citations, and no overfull or underfull boxes; the PDF text has no "??". pdfinfo: Title as above, Author "Curated by Paata Ivanisvili", Creator and Producer empty, CreationDate and ModDate Wed Dec 9 04:40:00 2026 UTC (all as in version 4). A second fresh build (`/tmp/uncent_v5_repro_final_20261211_013211`) gives the same PDF md5. Only `main.pdf` was copied back; the other `/tmp/uncent_v5_*` builds were of drafts.
-- Formalities: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` and `pdfauthor={Curated by Paata Ivanisvili}` are unchanged. The unnumbered Acknowledgments subsection contains exactly "This work was done with Grok Bot and Cursor agents.", once in `main.tex` and once in the PDF text. A scan of `main.tex`, the PDF text and the 26 new code files finds no other company, product or AI-tool names, no e-mail addresses and no URLs (the only `@` are NumPy matrix products in the new code and `@{}` in the tables of version 4). The two new bibitems have no DOI or URL; the new search sentence names no service ("two citation indexes", "arXiv", "a bibliographic database").
+- Formalities: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` and `pdfauthor={Curated by Paata Ivanisvili}` are unchanged. The unnumbered Acknowledgments subsection contains exactly the prescribed acknowledgment sentence, once in `main.tex` and once in the PDF text. A scan of `main.tex`, the PDF text and the 26 new code files finds no other company, product or AI-tool names, no e-mail addresses and no URLs (the only `@` are NumPy matrix products in the new code and `@{}` in the tables of version 4). The two new bibitems have no DOI or URL; the new search sentence names no service ("two citation indexes", "arXiv", "a bibliographic database").
 - No git write command was run (read-only `git show`, `git status`, `git ls-tree` only). Nothing outside `paper/uncentered-maximal-dimension/` was written, except scratch copies in `/tmp`.
 - The fifth pass (constructor E, `constructor_E.md` md5 `34cd4cb3d09c82270374aecc7ec50583`) is unaudited and is not used. The only statements of it in the paper are the statements on cubes in §8.3 (Lemma 8.18) that the sixth write-up proved again (its Lemma F5); the credits say so. The cube-in-cube limit $(1-\lambda)/(1+\lambda)$ of E9(b), quoted in the sixth write-up's numerics and evaluated in §6 of `caps_highdim.py`, is not used: the paper quotes only Monte Carlo values and the proved bounds of Proposition 8.8 and Corollary 8.7(a).
 
@@ -18,7 +32,7 @@ Status: **VERSION 5: WRITTEN, NOT YET AUDITED.** It adds the verified sixth pass
 | `audit_hostile_F.md` | `1552366ec68cbe81e33c87c0de266d45` | no fatal or serious error; all results VALID (F1b VALID WITH FIXES); fixes X1–X8; check of [IJN, Theorem 1]; novelty: Theorem F1/Corollary F1, Theorem F4, Corollary F2′ NEW AS FAR AS WE CAN TELL, Lemma F1b possibly folklore, F5–F7 elementary; numerics (`code_hostile_F/`) |
 | `blind_statements_F.md` | `61a97d4fc17946990725b5b9a603f581` | statements R1–R5 given to the blind reconstruction (level 1) |
 | `blind_reconstruction_F.md` | `4b5407f651ac1207ff277fb7cc069f3a` | blind F′ (backup run after the first blind run timed out; isolated packet, clean access): R1–R5 PROVED, no extra hypothesis; own route (Lemma F, flow along rays; Proposition O; Brunn–Minkowski caps); own constants; check and repair of [IJN, Theorem 1]; numerics (`code_blind_F/`) |
-| `AUDIT.md` | `82ee75527cf86069b5b97efa6a215591` | coordinator's verdict: sixth pass VERIFIED; list verified by two passes (R1–R5, Proposition F3) and single-pass list |
+| `AUDIT.md` | `82ee75527cf86069b5b97efa6a215591` (before the precision note; now `7f4b0786d32cf36bc7d7252533a1830c`) | coordinator's verdict: sixth pass VERIFIED; list verified by two passes (R1–R5, Proposition F3) and single-pass list |
 | `NOTE.md` | `ccda7e8e822df70c5c412a9ac8f5a1c9` | problem note (context only) |
 | `constructor_E.md` | `34cd4cb3d09c82270374aecc7ec50583` | fifth write-up, unaudited: not used |
 
@@ -499,7 +513,7 @@ Results:
 
 - The author line `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` and pdfauthor "Curated by Paata Ivanisvili" are
   unchanged.
-- The acknowledgment is exactly "This work was done with Grok Bot and Cursor agents." It occurs once in `main.tex` and once in
+- The acknowledgment is exactly the prescribed acknowledgment sentence It occurs once in `main.tex` and once in
   the PDF text.
 - There are no other company or product names, e-mails or affiliations. A grep of the PDF text and `main.tex` matches only the
   acknowledgment; the only "@" in `main.tex` is in a table column specification.
@@ -597,7 +611,7 @@ known to be false for every n ≥ 2.
 - Formalities:
   - The author line `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` and pdfauthor "Curated by Paata Ivanisvili" are
     unchanged (checked with `pdfinfo`).
-  - The acknowledgment is exactly "This work was done with Grok Bot and Cursor agents."
+  - The acknowledgment is exactly the prescribed acknowledgment sentence
   - There are no other company or product names, e-mails or affiliations. A grep of the PDF text, `main.tex` and `code/`
     matches only the acknowledgment.
 - No git writes. `AUDIT_paper_1.md`, `AUDIT_paper_2.md` and `targets/uncentered-maximal-dimension/` were not modified.
@@ -877,7 +891,7 @@ unrevised version 1 was written earlier the same day. No git writes were made; t
   Trotter 1985). Dimension-free classes (K-radial, fewer variables, products). Balls: the ratio tends to infinity in every tested
   family (not always monotonically: slabs from n = 1 to 2 at p = 1.5, 2), conjecture c_ball → ∞. Question (b): comparison M_λ ≥ ((1+λ)/2)^n M_1 and, for balls, ε* ≤ κ_n(λ) − 1 = (n−2)λ + O(n²λ²) for p > n/(n−2).
 - Author line `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`; pdfauthor "Curated by Paata Ivanisvili" (checked with
-  `pdfinfo`). Acknowledgment exactly "This work was done with Grok Bot and Cursor agents." No other company or product names,
+  `pdfinfo`). Acknowledgment exactly the prescribed acknowledgment sentence No other company or product names,
   no e-mails, addresses, affiliations or `\thanks` (grep of `main.tex` and `code/`; only the acknowledgment matches).
 
 ## Version 1, Revision 1
