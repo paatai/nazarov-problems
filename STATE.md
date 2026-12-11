@@ -2188,6 +2188,8 @@ N129 (is A_∞ = 4? open for ratios > 2); N064 exact order of the length tail; N
   (24), README, OPEN_STATUS updated. Paper v12 writer launched (03:50 PT, bc-45ae4584…).
 - Checkpoint 04:00 PT: no external commits; nothing stalled. Running: N060 paper v12 writer (bc-45ae4584…); constructor O (fifteenth pass, bc-074a6a52…, 90 min):
   (H1-loc) for non-periodic measures (two-sided atom gap law in windows / periodization / counterexample). Final assembly ~07:00 PT.
+  Paper v12 writer done (04:02 PT): 131 pp. (v11: 121); new §19 (Theorem 19.13: no singular continuous part; Cor 19.14); main.tex f674fc41…, main.pdf 335171d8…;
+  two paper audits launched (04:05 PT).
 
 ## Next steps
 1. Process returns as above (record verdicts in AUDIT.md/NOTE.md/problems.yaml; sync problem PDFs; papers; audits; revisions; confirmations).

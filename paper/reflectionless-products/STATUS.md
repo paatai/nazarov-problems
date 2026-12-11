@@ -1,3 +1,76 @@
+## Version 12 (draft, awaiting two paper audits)
+
+Writer v12, 2026-12-11. Version 12 adds Section 19 (the fourteenth pass, coordinator verdict VERIFIED in `targets/reflectionless-products/AUDIT.md`):
+no k-reflectionless measure has a singular continuous part. N060 stays PARTIAL: (H1-loc) for non-periodic measures and the full description remain open.
+
+**Files.** `main.tex` md5 `f674fc416f46f33d4483db0cb9049c93` (736498 bytes, 4223 lines); `main.pdf` md5 `335171d8604b97236e42e518081b8b0d` (1487337 bytes), **131 pages**
+(v11: 121). Old version: v11 FINAL (`main.tex` b126f465c2824a2386b1d59112704d2e, `main.pdf` 9456fe727c15f655b504576b1f60c050) is in git history; backups in
+`/tmp/refl_v11_backup_v12writer/` (also `STATUS.md`, md5 fce7a398daa28dbe08ffb84708032819). No `vN/` directory, as in previous versions.
+
+**Build.** Fresh `/tmp/refl_v12_final_120136/`, four passes of `SOURCE_DATE_EPOCH=1796791200 FORCE_SOURCE_DATE=1 nice -n 10 pdflatex -interaction=nonstopmode
+-halt-on-error main.tex`: 0 errors, 0 warnings (the only match of "warning" in the log is the package name `infwarerr`), no undefined or multiply defined
+references, no `??` in `pdftotext`, 0 overfull/underfull boxes. A second fresh build (`/tmp/refl_v12_repro_*`) gives a byte-identical PDF. `pdfinfo`: Author
+"Curated by Paata Ivanisvili". Title, `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, `pdfauthor` and the acknowledgment sentence are byte-identical to v11
+(checked by grep against the backup). No URLs except doi.org links; no e-mail addresses; no company or model names except the acknowledgment sentence.
+
+**Sources (md5).** `targets/ROLES.md` 75d172d33b685f923181b853a76e43d5; `constructor_N.md` 65140185a05564b2f1a83ff4dc772af6; `audit_hostile_N.md`
+3e34aa4e09bf6907067ef24d1b93ab55; `blind_reconstruction_N.md` b593249cbcbc947b9d93f94092983e87; `blind_statements_N.md` c97f3e887feb80f8687f8b040302043b;
+`AUDIT.md` 6e2b4e985fea240b490367a8311a4588 (fourteenth-pass verdict).
+
+**Numbering map (constructor N item -> paper).** Section 19 = `sec:nonperiodic` (pp. 110-118); open problems are now Section 20 (`sec:open`).
+
+| N item | paper | marker |
+|---|---|---|
+| N.0 good windows | Lemma 19.1 `lem:goodwindow` | none (two-pass, used by R1) |
+| N.1' window straddle identity/bounds | Lemma 19.2 `lem:windowstraddle`, eq. (19.3) `eq:windowstraddle` | none |
+| N.1 window minimality | Theorem 19.4 `thm:windowmin` (stated for nu != 0, not a single atom) | none |
+| N.2 (L1) on the line | Remark 19.6 `rem:windowL1` (with F6) | dagger |
+| N.3 discrete window problems | Proposition 19.5 `prop:windowdiscrete`; (c) with the uniform hypothesis sum_{j<=n}(abs J_j^(n) - w_j) -> 0 (blind R2(c) correction) | none |
+| N.4 Frostman bound | Remark 19.16(b) `rem:Nroutes` | dagger |
+| N.5a, N.5b, N.5 grounded monotone harmonic measure | eq. (19.7) `eq:HMwindow`, Theorem 19.8 `thm:HMwindow` (F2 applied) | none |
+| N.5' (variant, pair particle grounded) | Remarks 19.10 `rem:mergeroutes`, 19.16(b) | dagger |
+| N.6, N.6' merging with walls | Theorem 19.9 `thm:mergewindow`: proof = blind R4 route (eps-atoms at the walls); write-up's Lipschitz route = Remark 19.10 (audit only) | none / dagger |
+| N.7-N.10 (conditional) | omitted (mentioned in Sec. 1.13 only) | - |
+| N.8a (with F1) + N.12a | Lemma 19.11 `lem:windoweq` (a) uniqueness via blind's quantile convexity, no atoms with error term eps*o(delta^{1-beta}); (b) support interval; (c) C^infty density, elliptic regularity stated with exact hypotheses, cited [Ho, Sec. 18.1]; (d) convergence | none |
+| N.11 one-sided gap law | Remark 19.16(b) (statement only; F3 concerns the proof, not reproduced) | dagger |
+| N.12 density bound | Theorem 19.12 `thm:densitywindow` (write-up's run-stretching proof) | none |
+| N.12' | Theorem 19.13 `thm:noSC` | none |
+| N.12'' | Corollary 19.14 `cor:H1atoms` | none |
+| R^d consequence via Theorem A | Corollary 19.15 `cor:productnoSC` | double dagger (added in writing; neither check saw it) |
+| blind R6 route (Q^(K), pseudolocality) | Remark 19.16(a) | dagger |
+
+Audit numerics (wall_merge, wall_switch, run_stretch) are mentioned in Sec. 1.13 with `\numerical`; no new numerics.
+
+**Changes by place.**
+- Preamble: macros `\cJ`, `\cP`, `\cU`.
+- Abstract: last sentence replaced (non-weighted-hyperplane part of every reflectionless product measure is absolutely continuous; the singular question
+  removed from the open list; growth rates and (H1-loc) near accumulation hyperplanes remain open). Same length; page 1 has no overfull vbox.
+- Sec. 1 intro summary: clause on Section 19. Sec. 1.10: new paragraph on Section 19 (with the double-dagger sentence for Corollary 19.15; "For
+  non-periodic measures, (H1-loc) remains open"). Sec. 1.11: method paragraph and novelty. Sec. 1.12 scope: twelfth-version sentence; the clause "We do not
+  know whether the non-atomic part ... singular part" removed; (H1) clause now mentions the atom-energy equivalence. Sec. 1.13: "fourteen passes", "tenth to
+  fourteenth", new paragraph "Results added in version 12" (audit, F1 and cosmetic fixes, audit numerics; blind packet = paper v11, write-ups J-M, blind
+  reconstructions K-M, statements N, role description; it reports not opening the J-M files; R2(c) corrected; R1 needs nu != 0; which items are two-pass,
+  dagger, double dagger); markers paragraph extended to Section 19 and versions 4-12. Sec. 1.14 Organization: sentence on Section 19.
+- Section 17, Remark `rem:gaplawopen`; Section 18 intro; new sentence after Corollary `cor:H1locperiodic` (its last statement is vacuous by Theorem 19.13).
+- Section 20: intro (singular question answered negatively for all measures; (H1-loc) open for non-periodic measures); (H1-loc) paragraph (reduction to
+  the atom-atom energy at two-sided points; one-sided points not covered); ninth-version paragraph (answered); discussion of Problem `prob:mixed` (no
+  examples with non-purely-atomic singular part; ac and sc cannot coexist).
+- grep "singular": no remaining sentence states the singular question as open.
+
+**Fixes of `audit_hostile_N.md`.** F1 applied (Lemma 19.11(a)); F2 applied (order of the list in the ratios, proof of Theorem 19.8); F6 applied (Remark 19.6);
+F3, F4, F5 concern parts of the write-up not reproduced (N.11 proof, the Lipschitz estimate of N.6'(L), Sec. 8 side claims).
+
+**Bibliography.** One new entry [Ho]: L. Hormander, The analysis of linear partial differential operators III. Pseudo-differential operators, Classics in
+Mathematics, Springer, Berlin, 2007, doi:10.1007/978-3-540-49938-1 (title, series, year and DOI checked via Crossref; Chapter XVIII "Pseudo-Differential
+Operators" pp. 63-179 checked). Not verified: that the basic calculus (parametrix, pseudolocality) is in Sec. 18.1 specifically; auditors should check
+the citation `\cite[\S18.1]{Ho}` or weaken it to Chapter XVIII. [NVY] (beta = 1) already present; the arXiv 2026 preprint found by the audit is not cited.
+
+**Markers.** Dagger: Remarks 19.6, 19.10, 19.16(a),(b). Double dagger: Corollary 19.15 and its sentence in Sec. 1.10. `\numerical`: audit numerics in Sec. 1.13.
+
+**For the auditors.** (1) The double-dagger Corollary 19.15 (images under rigid motions; Theorem A). (2) The use of the blind's routes for Theorem 19.9 and
+the uniqueness in Lemma 19.11(a), with the write-up's proof of Theorem 19.12. (3) The Hormander section number. (4) The statement of Theorem 19.12 requires
+nu((a,a')) > 0 and nu((b',b]) > 0; Theorem 19.13 covers one-sided points only for absolute continuity, not for the local bound.
+
 ## Version 11: FINAL (2026-12-11 10:45 UTC) — both v11 auditors confirmed revision 1 (PASS, PASS)
 
 Audit 1 (`AUDIT_paper_1_v11.md`) and audit 2 (`AUDIT_paper_2_v11.md`): revision 1 PASS; both rebuilt PDFs byte-identical to the committed one. Final files: `main.tex`
