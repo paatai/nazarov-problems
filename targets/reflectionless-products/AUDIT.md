@@ -390,3 +390,11 @@ min{¼, ρ_β min(1, λ′)}). [failed] K.9 (packing comparison at an atom gap l
 Coordinator (2026-12-11 06:40 UTC): hostile audit K (bc-4866748c…) and blind reconstruction K (bc-ef94082d…; level 1, R1–R5 of `blind_statements_K.md`, md5
 03895627b11309cecee83d58cb6b94f1; R6 = K.9′ optional) launched in parallel with constructor L (bc-4db3fa29…; twelfth pass, target (LG_κ) or (DG_κ) for some admissible ν⋆,
 starting with the single-atom case), so that a proof of (LG) would need only its own audit before a paper version 9.
+
+## Blind reconstruction K (bc-ef94082d…, `blind_reconstruction_K.md`, md5 08f8c11dae8a142f9ce7c098d69dd541), finished 2026-12-11 06:48 UTC — recorded by the coordinator
+Level 1, clean access (read the paper v8, `blind_statements_K.md`, constructor_J and code_J only). **R1–R5 PROVED, R6 (optional) PROVED; no correction.** R2(a) via an
+extended continuous-mapping lemma (maps and measures varying together). R3 in a stronger form: if the minimal ratio is attained at a gap with both endpoint weights m, it
+equals 1 (so all ratios are 1); hence min ratio ≥ min{1, λ_*} (proof: the virtual-particle packing with the end slack v_N ≤ 1 − 2γ, Φ₁‴ < 0, telescoping). R4(a): the
+proof of Theorem ND starts from an arbitrary minimizer and uses only its minimality, so (i)–(v) hold for the limit minimizer T (and (i)–(iii) for every discrete
+minimizer, without (★)). R4(b) even with (DG_{min(κ,1)}). R6 with ρ_β = (1−β)(1−7^{−β})2^{β−1}, without the hypothesis λ ≤ λ′ ≤ 1. Numerics (evidence only): 450 random
+configurations with a heavy particle, the minimal ratio never at a medium–medium gap.
