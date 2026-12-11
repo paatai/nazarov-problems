@@ -1,3 +1,99 @@
+## Version 11 (draft, awaiting two paper audits)
+
+Written by the version-11 paper writer from v10 FINAL. No git write command was run.
+
+**Files.** `main.tex` md5 `2ee613a5b7ddb88d0444de959476d034` (675489 bytes, 3928 lines); `main.pdf` md5
+`1080f5e61fb678cc0b072bd883c96139` (1397186 bytes), **121 pages** (v10: 114). Title, `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`,
+`pdfauthor={Curated by Paata Ivanisvili}` and the single acknowledgment sentence are byte-identical to v10 (checked with grep against the backup).
+Old version: as before, no `vN/` directory; v10 is in git history. Backups: `/tmp/refl_v10_backup_v11writer/{main.tex,main.pdf,STATUS.md}`
+(md5 `934dcd478bc98261a6501cae65e02b57`, `4c69a685f6f3427589957031d43e88f8`, `cdd10fc027cb2b49237bc9bc36e5b0cc`).
+
+**Build.** Two fresh directories `/tmp/refl_v11_final_{1,2}_*`, four passes each of
+`SOURCE_DATE_EPOCH=1796791200 FORCE_SOURCE_DATE=1 nice -n 10 pdflatex -interaction=nonstopmode -halt-on-error main.tex`: 0 errors, 0 warnings,
+0 overfull/underfull boxes, no undefined or multiply defined references, no `??` in `pdftotext`; both PDFs byte-identical
+(md5 above); `pdfinfo` Author: Curated by Paata Ivanisvili.
+
+**Sources (md5).** `targets/ROLES.md` `75d172d33b685f923181b853a76e43d5`; `constructor_M.md` `616ea16fe2d5df6f7ce838b1105bb0ae`;
+`audit_hostile_M.md` `4dab58619b017e2b02997f8b6d5933b9` (VALID WITH FIXES F1–F4); `blind_reconstruction_M.md`
+`c7805d1940f97cdd3e1a1f2e60c8263f` (R1–R6 all PROVED); `blind_statements_M.md` `58c79e0767f347f60567d61cd9c522e8`; `AUDIT.md`
+`f8286db3f610ae1013441675b11d1485` ("Coordinator's verdict, thirteenth pass": VERIFIED).
+
+**Numbering map** (constructor M item → paper label/number; marker). New Section 18 `sec:periodicall` "Periodic reflectionless measures";
+the open-problems section is now Section 19.
+
+| M item | Paper | Marker |
+|---|---|---|
+| M.0 straddle bounds X, X^± ≤ 𝒲 (= ℰ_ν) everywhere | Lemma 18.1 `lem:straddleall` | none (two-pass) |
+| M.1 id minimizes ℐ_ν | Theorem 18.2(a) `thm:idmin` | none |
+| M.2 reflectionless ⇔ id minimizes; "Consequently" (F2) | Theorem 18.2(b) + paragraph after it | none |
+| M.3 minimizers = T with T − id const ν-a.e. (ν⋆ = ν) | Lemma 18.3 `lem:minimizersall` | none |
+| blind R2/R3 route (tangent line, exact identity, straddle deficit) | Remark 18.4 `rem:tangent` | † |
+| M.4 discrete approximation (F1 wording) | Proposition 18.5 `prop:discreteall` | none |
+| blind R4(a): whole-sequence convergence | Remark 18.6 `rem:wholeseq` | † |
+| M.5 PLG(2M/κ_β²), (H1), ν_na ≤ (2M/κ_β²)m₁ | Theorem 18.7 `thm:PLGall` | none |
+| M.6′ two-point law; M.6 atom gap law; M.7 complement length | Theorem 18.8(a),(b),(c) `thm:gaplawall` | none |
+| M.6′ density bound M/(2κ_β²) (audit) | Remark 18.9(a) `rem:betterconstants` | † |
+| R5(c) with 2κ_β² (blind) | Remark 18.9(b) | † |
+| 5.1 general periods | Corollary 18.10 `cor:periodicP` | none |
+| 5.2 products in ℝ^d, rotated coordinates (F3) | Corollary 18.11 `cor:productperiodic` | none |
+| 5.3 (H1-loc), singular part purely atomic | Corollary 18.12 `cor:H1locperiodic` | none |
+| 5.4 limits of periodic measures (implication) | Remark 18.13 `rem:periodiclimits` | † |
+| 5.5 (non-periodic ingredients) | one descriptive sentence in the (H1-loc) paragraph of §19.1 | — |
+| M's numerics | not reported (they check algebra only); stated at the end of Section 18 | — |
+
+**Changes by place.**
+- Abstract: the clause "in these examples this mass has a bounded density" is replaced by the periodic statement (variational characterization; (H1);
+  weighted hyperplanes isolated by slabs ∝ weight plus a bounded density); the open questions on (H1-loc) and singular mass are qualified "for a
+  non-periodic second factor". Growth question unchanged.
+- §1 intro (summary paragraph): one clause on the periodic results. §1.10: new last paragraph on Section 18. §1.11: new paragraph on the method with
+  credits (F4). §1.12: sentence on the eleventh version; the singular-part and (H1) questions qualified "non-periodic". §1.13: "thirteen passes"; new
+  paragraph "Results added in version 11" (audit, blind packet: paper v10, write-ups of passes 10–12, blind reconstructions of passes 11–12, statements;
+  all items proved; no marked black boxes; single-pass items listed; history of Remark 16.4(a), Lemma 15.10, the extension after Theorem 17.18);
+  markers paragraph now "Sections 11–18" and "versions 4 to 11". §1.14: sentence on Section 18.
+- After Theorem S (§1), §1.9 (A′ paragraph and the "(H1) still assumed" paragraph): "(H1) excludes no periodic measure" / "applies to all periodic
+  ones" / "Every periodic k-reflectionless measure satisfies (H1); whether every one does is open".
+- Lemma 15.10 `lem:unique`: keeps †; ‡ removed from its proof (the transcription was checked by audit M); Fubini step written out; pointer to
+  Lemma 18.3. Remark 15.14 `rem:notmin`: "fails for a given reference measure" + the converse holds with the image measure (Theorem 18.2).
+  After the proof of Theorem 15.11 (slabs) and in §19.3: boundedness of ρ now from Theorem 18.7 (rests on † Theorem slabs).
+- Remark 16.4 `rem:straddlebounds`: (a) first statement unmarked with history ("carried † in versions 9 and 10; now Lemma 18.1"); † kept on the
+  derived atom/product/Frostman bounds and on (b); added sentence that the proof of (H1) in Section 18 uses (a) only for minimality.
+- After Theorem 16.10 (LG): the continuum gap law holds for every periodic measure (Theorem 18.8).
+- After Theorem 17.18 (NSfalse): extension to every minimizer now by Theorem 18.7 (unmarked; Lemma 15.10 † only for "translates").
+  Remark 17.19 `rem:gaplawopen` rewritten: the three questions of v10, answered for periodic measures; open for non-periodic ones.
+- Section 19: intro; (H1-loc) paragraph (holds for periodic measures; † Remark 18.13; one sentence on where periodicity enters); ninth-version
+  paragraph (Theorem 18.7 for all measures of Theorem ND; non-periodic singular question open); (LG) paragraph (continuum form holds, multiple
+  κ_β²/2 for the first example since ν([0,1)) = 2); Problem 2 (mixed) discussion (a non-purely-atomic singular example cannot be periodic).
+- Bibliography: new [CCELM]; `thebibliography` width label JNRT → CCELM; `\newline` before the DOI of the Carrillo–Figalli–Patacchini entry
+  (the wider label created an underfull line there; formatting only).
+
+**Fixes F1–F4.** F1: Proposition 18.5 and its summary say "particles of the exact weights w_j at T_{n_k}(p_j) − c → p_j" (never "the atoms").
+F2: wording after Theorem 18.2 exactly as required (class of Theorem ND without (★) = periodic reflectionless with ν_na ≠ 0; dropping
+(ν⋆)_na ≠ 0 gives all). F3: Corollary 18.11 states the decomposition for O_#μ and separately for μ (hyperplanes ⟨x,n⟩ = a parallel to L, density
+ρ(⟨x,n⟩)), with P = |⟨v,n⟩| (also the blind's sign remark). F4: credits at the end of Section 18 and in §1.11: McCann [Mc], [CCH, Remark 3.4]
+crediting [CFP], [CCELM], [Ve, SS] for equal weights, Remark MP(c); novelty claimed only for the periodic (H1)-free statements with atoms and
+their consequences, "as far as we can tell, by the literature search of the audit of the thirteenth pass". The unrefereed 2026 preprint
+mentioned by the audit is not cited.
+
+**Bibliography verification.** [CCELM] E. A. Carlen, M. C. Carvalho, R. Esposito, J. L. Lebowitz, R. Marra, "Displacement convexity and minimal fronts
+at phase boundaries", Arch. Ration. Mech. Anal. 194 (2009), no. 3, 823–847, doi:10.1007/s00205-008-0190-9 — checked against the Crossref record
+(published online 2008-11-12, issue 2009-12) and arXiv:0706.0133 (abstract: certain free energy functionals that are not convex in the usual sense
+are strictly displacement convex under a natural change of variables; used to show that in certain cases the only critical points are minimizers).
+The paper cites it only for this abstract-level claim. No other new reference.
+
+**Markers.** Unmarked (two-pass, per the verdict): Lemma 18.1, Theorem 18.2, Lemma 18.3, Proposition 18.5, Theorems 18.7, 18.8, Corollaries
+18.10–18.12, Remark 16.4(a) first statement. † (single pass): Remarks 18.4, 18.6, 18.9(a),(b), 18.13; Lemma 15.10 (general ν⋆) kept.
+No new ‡. The two ‡ steps (periodicity of 𝒱 in Lemma 15.1; term count in Step 2 of Lemma 15.4) keep their markers; the text says both
+thirteenth-pass checks checked them.
+
+**Items for the paper auditors.** (1) Whether the two ‡ steps in Lemmas 15.1 and 15.4 should now lose their markers (both checks of pass 13
+checked them; I kept them and say so in §1.13 and the intro of Section 18). (2) Short consequences recorded in writing and listed in §1.13
+as immediate: the multiple κ_β²/2 in the (LG) paragraph of §19.1; boundedness of ρ after Theorem 15.11 and in §19.3; the energy remark in
+Remark 15.14; the clause "excludes no periodic measure" after Theorem S. (3) Theorem 18.2's proof transcribes the constructor's Steps 1–5
+(convexity, monotone convergence, short arcs, jumps via j^±, conclusion); Remark 18.4 summarizes the blind's identity (pairs at distance ½
+handled by the phrase "an arc ... that is short for the identity"). (4) The abstract was shortened to fit page 1 (overfull vbox otherwise).
+
+**Code.** No script copied into `code/`: M's numerics (code_M, code_hostile_M, code_blind_M) only check algebraic identities and are not cited.
+
 ## Version 10: FINAL (2026-12-11 09:20 UTC) — both v10 auditors confirmed revision 2 (PASS, PASS)
 
 Audit 1 (`AUDIT_paper_1_v10.md`): revision 1 FAIL with one stray comma, revision 2 PASS. Audit 2 (`AUDIT_paper_2_v10.md`): revision 1 PASS, revision 2 PASS. Both rebuilt

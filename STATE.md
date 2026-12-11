@@ -2173,6 +2173,8 @@ N129 (is A_∞ = 4? open for ratios > 2); N064 exact order of the length tail; N
   answered for periodic measures; product measures in ℝ^d periodic transversally. Hostile M (bc-7acad883…) and blind M (bc-8422968a…; R1–R6) launched (01:40 PT).
   Hostile M (01:52 PT): VALID WITH FIXES (F1–F4, no gap). Blind M (01:54 PT): all items PROVED. **VERIFIED → N060 thirteenth pass** (01:58 PT); AUDIT, NOTE,
   YAML, sheet item (23), README, OPEN_STATUS updated. Paper v11 writer launched (02:00 PT, bc-1eb924d7…).
+  Paper v11 writer done (02:16 PT): 121 pp. (v10: 114); new §18 (periodic reflectionless measures: Lemma 18.1, Theorem 18.2, Lemma 18.3, Prop 18.5,
+  Theorems 18.7, 18.8, Cors 18.10–18.12); main.tex 2ee613a5…, main.pdf 1080f5e6…; two paper audits launched (02:18 PT). Constructor N (non-periodic, bc-1da31fd2…) running.
 
 ## Next steps
 1. Process returns as above (record verdicts in AUDIT.md/NOTE.md/problems.yaml; sync problem PDFs; papers; audits; revisions; confirmations).
