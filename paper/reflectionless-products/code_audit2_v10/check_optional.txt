@@ -1,0 +1,4 @@
+1 | A proof of \eqref{eq:LG} has to quantify this depletion
+1 | and, by \onepass\ Lemma~\ref{lem:unique}, for all of them
+1 | by Theorem~\ref{thm:NSfalse} and \onepass\ Lemma~\ref{lem:unique}, their non-atomic part is absolutely continuous
+1 | is plausible, by Corollary~\ref{cor:DG} and a limit argument as in Lemma~\ref{lem:PLGlimit}, but it is not proved here.

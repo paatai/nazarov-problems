@@ -1,0 +1,13 @@
+R1a: old occurs 1 time(s); new occurs 0 time(s) before patch
+R1b: old occurs 1 time(s); new occurs 0 time(s) before patch
+R1c: old occurs 1 time(s); new occurs 0 time(s) before patch
+R1d: old occurs 1 time(s); new occurs 0 time(s) before patch
+R1e: old occurs 1 time(s); new occurs 0 time(s) before patch
+R1f: old occurs 1 time(s); new occurs 0 time(s) before patch
+R2: old occurs 1 time(s); new occurs 0 time(s) before patch
+R3a: old occurs 1 time(s); new occurs 0 time(s) before patch
+R3b: old occurs 1 time(s); new occurs 0 time(s) before patch
+R4: old occurs 1 time(s); new occurs 0 time(s) before patch
+R5a: old occurs 1 time(s); new occurs 0 time(s) before patch
+R5b: old occurs 1 time(s); new occurs 0 time(s) before patch
+ALL OLD STRINGS UNIQUE

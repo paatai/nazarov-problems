@@ -2161,6 +2161,8 @@ N129 (is A_∞ = 4? open for ratios > 2); N064 exact order of the length tail; N
   sheet item (22), README updated. Paper v10 writer launched (00:21 PT, bc-12f5cbc0…).
   Paper v10 writer done (00:36 PT): 114 pp. (v9: 104); new §17 (gap law; Theorem 17.18: (NS) fails under (H1)); main.tex 49c5e905…, main.pdf bbb52d39…;
   16 code files; verdict wording corrected (L.1, L.1a, L.H2 single pass as statements); two paper audits launched (00:40 PT).
+- Checkpoint 01:00 PT: no external commits; nothing stalled. N060 paper v10 audit 2 (00:58 PT): PASS WITH FIXES (R1a–f markers for L.1/L.1a/L.H2; R2 Remark
+  17.19 normalization κ_β²ν({a})/M⋆; R3 † on sharpness; R4 wording; R5 ‡ for the every-minimizer extension). Audit 1 running (bc-f53eee31…).
 
 ## Next steps
 1. Process returns as above (record verdicts in AUDIT.md/NOTE.md/problems.yaml; sync problem PDFs; papers; audits; revisions; confirmations).
