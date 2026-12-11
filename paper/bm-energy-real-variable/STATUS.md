@@ -17,7 +17,7 @@ Nothing under `targets/` was edited.
   Lipschitz and (hΩ_1)′ ≤ C_1. So step (S1) of the method, a majorant with Lipschitz Hilbert transform, fails under the hypotheses
   of the energy theorem.
 - Author line `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, `pdfauthor={Curated by Paata Ivanisvili}`. The
-  unnumbered subsection "Acknowledgments" contains exactly "This work was done with Grok Bot and Cursor agents." (once).
+  unnumbered subsection "Acknowledgments" contains exactly the prescribed acknowledgment sentence (once).
   A grep of `main.tex` and `code/` for company and product names, e-mail patterns, URL patterns, `\url`, `\address`,
   `\email` and `\thanks` finds only the acknowledgment line. There are no URLs. arXiv numbers and DOIs appear only in the
   bibliography; the word "arXiv" appears once more in the novelty paragraph, as in other papers of the project.

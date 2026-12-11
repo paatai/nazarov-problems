@@ -32,7 +32,7 @@ is under "Version 1 (FINAL) — history".
     Remark 7.10. Rewording the script paths and splitting the display removed them.
   - pdfinfo: title unchanged, Author "Curated by Paata Ivanisvili", Creator and Producer empty.
 - Unchanged from version 2: the title, `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, `pdfauthor` and the acknowledgment
-  "This work was done with Grok Bot and Cursor agents." A grep of `main.tex` and the new `code/` directories for company names,
+  the prescribed acknowledgment sentence. A grep of `main.tex` and the new `code/` directories for company names,
   e-mail addresses and affiliations finds only the required acknowledgment.
 - Version 2 files: `main.tex` md5 `736429ecf718872713c5643731b850d6`, `main.pdf` md5 `aabd031aa76fe5f45c1aa4cced803544`, as in git
   `HEAD`. No git writes in this pass.
@@ -221,7 +221,7 @@ Questions 9.1, 9.2, 9.4, 9.5 and 9.6. The status line of version 2, as it stood 
   auxiliary files in this directory. No warnings, no undefined references or citations, no overfull or underfull boxes (nothing
   over 5pt to report). pdfinfo: title unchanged, Author "Curated by Paata Ivanisvili", Creator and Producer empty.
 - Unchanged from version 1: title, the author line `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, `pdfauthor`, and the
-  acknowledgment "This work was done with Grok Bot and Cursor agents." A grep of `main.tex` and the new `code/` directories for
+  acknowledgment the prescribed acknowledgment sentence. A grep of `main.tex` and the new `code/` directories for
   company names, e-mail addresses and affiliations finds only the required acknowledgment.
 - Version 1 files: `main.tex` md5 `c1c8eb5f45b4dc19e2fb50c9286ef958`, `main.pdf` md5 `7cf3615c487f5c86db55fbdd19374bc8`, as in git
   `HEAD` (commit 724d6d11). The text diff of version 1 against version 2 was made on the TeX sources only.

@@ -9,7 +9,7 @@ Status: **FINAL (version 1; 2026-12-09 06:43 PT). Version 1, revision 1 passed b
   proves Theorem 3.1 (pointwise M_K ≡ P_K forces a ball; known in substance), Theorems A–D and Corollary E, and isolates Lemma V as
   the open problem. The numerics (no approximate solution up to degree 19) are presented as evidence only.
 - Author line `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` and `pdfauthor={Curated by Paata Ivanisvili}`. The
-  acknowledgment is exactly "This work was done with Grok Bot and Cursor agents." There are no affiliations, addresses or e-mail
+  acknowledgment is exactly the prescribed acknowledgment sentence. There are no affiliations, addresses or e-mail
   addresses. A grep of `main.tex` and `code/` for company and product names, e-mail patterns, URLs, `\address`, `\email`,
   `\curraddr` and `\thanks` finds only the acknowledgment line.
 

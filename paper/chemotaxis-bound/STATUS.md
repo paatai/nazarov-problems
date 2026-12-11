@@ -614,7 +614,7 @@ no '??'.
 **Files.** `main.tex` md5 `034d2e9f82962748a9a0424e89959dcd` (225782 B); `main.pdf` md5 `3bf022e1dca5e1701987205338c30ced`
 (814998 B), **43 pages**; `code/README.txt` md5 `4abdef0c88dbe36f00784c57753dd0c5`. Title unchanged: "On gamma-uniform L-infinity
 bounds for a Fokker-Planck flow arising in chemotaxis-enhanced reactions". Author line and pdfauthor `Curated by Paata Ivanisvili`;
-the acknowledgment sentence 'This work was done with Grok Bot and Cursor agents.' appears once (no other company/product names, e-mails,
+the acknowledgment sentence the prescribed acknowledgment sentence appears once (no other company/product names, e-mails,
 affiliations or URLs). Build: four pdflatex passes in a fresh /tmp directory, only `main.pdf` copied back; 0 errors, 0 warnings,
 no undefined references, no '??' in the text, no overfull or underfull boxes; pdfinfo Creator/Producer empty. v4 backup of the source
 was taken from git (`git show HEAD:…`, md5 8936145834ab813a69397615a93b3916); no git write command was run.

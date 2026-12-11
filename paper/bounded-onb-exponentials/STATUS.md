@@ -16,8 +16,7 @@
   (Step 4 of the proof of Proposition 7.19), none > 5 pt. One underfull vbox (badness 10000) is on p. 27, the full
   text page before Table 1; it leaves no visible gap. Only `main.pdf` was copied back.
 - Unchanged: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, `pdfauthor={Curated by Paata Ivanisvili}` (pdfinfo:
-  Author "Curated by Paata Ivanisvili", Creator and Producer empty), the title and the acknowledgment line "This work
-  was done with Grok Bot and Cursor agents." No statement or constant of a theorem changed. A search of `main.tex` and
+  Author "Curated by Paata Ivanisvili", Creator and Producer empty), the title and the prescribed acknowledgment line. No statement or constant of a theorem changed. A search of `main.tex` and
   this file for company, product and lab names and for e-mail addresses finds only the acknowledgment line.
 - Answer unchanged: N187 stays PARTIAL (stronger).
 
@@ -180,7 +179,7 @@ values stored with 3–4 digits are rounded outward at the next digit.
   Proposition 7.19), none > 5 pt. A first build had five > 5 pt (54.0, 9.9, 32.0, 45.6, 86.6 pt); all were removed by
   displaying the Bell recursion and the matrix A, and by rewording three paragraphs. Only `main.pdf` was copied back.
 - Unchanged: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, `pdfauthor={Curated by Paata Ivanisvili}`, title and
-  short title, and the acknowledgment line "This work was done with Grok Bot and Cursor agents." pdfinfo: Author
+  short title, and the acknowledgment line the prescribed acknowledgment sentence pdfinfo: Author
   "Curated by Paata Ivanisvili", Creator and Producer empty. A search of `main.tex`, `code/` and this file for company,
   product and lab names and for e-mail addresses finds only the acknowledgment line (the `@` in `code/` are matrix
   products). Normalisation e_D(x) = e^{iDx} throughout (§1.2 and the first paragraph of §7).

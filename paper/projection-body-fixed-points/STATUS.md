@@ -43,7 +43,7 @@ version 3, revision 1 (FINAL; `main.tex` md5 `28b91cb2a5aebe3754bcf66411d88e6a`,
 - Not committed: no git write command was run. Not edited: anything under `targets/`, the audit files `AUDIT_paper_*.md` and the audit
   code folders `code_audit*/`. Drafts of `main.tex` were kept outside the repo in `/tmp/pbfp_v4_drafts/`.
 - Formalities: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` (line 63) and `pdfauthor={Curated by Paata Ivanisvili}` (line 6)
-  unchanged; the acknowledgment is exactly "This work was done with Grok Bot and Cursor agents." and occurs once (line 1384). A
+  unchanged; the acknowledgment is exactly the prescribed acknowledgment sentence and occurs once (line 1384). A
   case-insensitive search of `main.tex` finds no other company, product or tool names (in particular no name of the polynomial
   library used by the second expansion of `hf_verify.py`; §9 says "an independent library for multivariate integer polynomials"), no
   e-mail addresses, affiliations or URLs. No new citation.
@@ -418,7 +418,7 @@ applied, with the overlaps merged into one edit each; no theorem statement chang
   `code_audit2_v2/`, the version-1 audit files and folders, and everything under `targets/`.
 - Formalities: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` (line 64) and `pdfauthor={Curated by Paata Ivanisvili}`
   (line 6) are unchanged; the PDF Author field is exactly "Curated by Paata Ivanisvili". The acknowledgment (line 1044) is exactly
-  "This work was done with Grok Bot and Cursor agents." and appears once in the PDF. A case-insensitive search of `main.tex`,
+  the prescribed acknowledgment sentence and appears once in the PDF. A case-insensitive search of `main.tex`,
   `code/`, the PDF text and this file finds no other company, AI-product or tool names, no e-mail addresses and no affiliations
   (the only `@` in `main.tex` are the `@{}` column specifications of the two tables).
 - Sources read: `AUDIT_paper_1_v2.md` (md5 `590ae1ecd1b999758def0dbca8e4b3ee`) and `AUDIT_paper_2_v2.md` (md5
@@ -558,7 +558,7 @@ Status: **VERSION 2, written 2026-12-10 (02:57–03:40 UTC), not yet audited.** 
   𝒞ₙ) instead of an open lemma, and "and a scalar equation" names the main new object of §6. The running head
   ("Fixed points of the projection body operator") and `pdftitle` are updated to match.
 - Author line `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` and `pdfauthor={Curated by Paata Ivanisvili}` are unchanged.
-  The acknowledgment is exactly "This work was done with Grok Bot and Cursor agents." No other company names, AI products or
+  The acknowledgment is exactly the prescribed acknowledgment sentence. No other company names, AI products or
   tools, e-mail addresses or affiliations appear in `main.tex`, `code/` or this file. A case-insensitive search of `main.tex`,
   `code/` and `STATUS.md` found the two names only in the acknowledgment and in its quotation here. The n ≥ 4 preprint is cited
   only by its title and date.
@@ -745,7 +745,7 @@ files or `code_audit1/`, `code_audit2/`.
   Weil's theorem. Open (§7): Lemma S, Lemma M, infinitely many atoms, the converse (P2) ⇒ (FP), and the classification
   (Conjecture 1.3).
 - Author line `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` and `pdfauthor={Curated by Paata Ivanisvili}`, both unchanged.
-  The acknowledgment is exactly "This work was done with Grok Bot and Cursor agents." There are no affiliations, addresses or
+  The acknowledgment is exactly the prescribed acknowledgment sentence. There are no affiliations, addresses or
   e-mail addresses.
 
 ## Revision 1: fixes from the paper audits

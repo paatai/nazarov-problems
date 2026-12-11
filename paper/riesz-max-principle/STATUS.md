@@ -39,7 +39,7 @@
     and Creator and Producer are empty. hyperref is loaded with `hidelinks,hypertexnames=false`.
   - Built with three pdflatex passes: no warnings, no undefined references, no over- or underfull boxes. Auxiliary files removed.
   - The only mention of companies or software agents is the required last line before the bibliography (unnumbered
-    Acknowledgments subsection): "This work was done with Grok Bot and Cursor agents."
+    Acknowledgments subsection): the prescribed acknowledgment sentence
   - Structure:
     - §1: the question (verbatim), the precise question (Problem 1), Theorems A–E, scope and credit, numerical checks;
     - §2: known results (K1)–(K7) and preliminaries (kernel estimates, continuity, thickening, heredity, ρ_m);

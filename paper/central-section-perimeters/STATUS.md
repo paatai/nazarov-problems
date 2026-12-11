@@ -11,7 +11,7 @@ Status: **FINAL (version 1; 2026-12-09 08:56 PT). Version 1, revision 1 passed b
   (non-convex Lipschitz bodies of revolution, Hausdorff-close to B, with all section perimeters 2π). The Hausdorff-local question
   for convex bodies is reduced to the missing lemma (ML) in §8.1, which is stated as open.
 - Author line `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` and `pdfauthor={Curated by Paata Ivanisvili}`. The
-  acknowledgment is exactly "This work was done with Grok Bot and Cursor agents." There are no affiliations, addresses or e-mail
+  acknowledgment is exactly the prescribed acknowledgment sentence. There are no affiliations, addresses or e-mail
   addresses. A grep of `main.tex` and `code/` for company and product names, e-mail patterns, URLs, `\address`, `\email`,
   `\curraddr`, `\urladdr` and `\thanks` finds only the acknowledgment line. It also finds two bibliography entries: "NIST Digital
   Library of Mathematical Functions" and "University of South Carolina", the degree-granting institution of Rusu's thesis.

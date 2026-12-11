@@ -598,7 +598,7 @@ rest on marked statements carry the same qualification.' (a2 F6). `main.tex` md5
   and concentric spheres". The new results are about product measures and are covered by it, and the title
   claims no more than the paper proves. The running head and pdftitle are unchanged.
 - Formalities: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` and `pdfauthor={Curated by Paata Ivanisvili}`
-  are unchanged. The acknowledgment "This work was done with Grok Bot and Cursor agents." occurs exactly once. No
+  are unchanged. The acknowledgment the prescribed acknowledgment sentence occurs exactly once. No
   other company, product or tool names: a numerical library name in item (o) was removed before the final build.
   No e-mail addresses, affiliations or URLs. The DLMF entry lost its `\url` (it now says "online edition"). DOIs
   are kept as `doi:` links, as in version 3.
@@ -746,7 +746,7 @@ copied, and the paper quotes no value from them. All files are far below 1 MB.
 - `git diff` against the audited `main.tex` changes exactly six lines, one for each fix location below, and nothing
   else.
 - Unchanged: the author line `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, pdfauthor, and the
-  acknowledgment "This work was done with Grok Bot and Cursor agents."
+  acknowledgment the prescribed acknowledgment sentence
 - No git writes.
 
 ### Fix table
@@ -789,7 +789,7 @@ eight are resolved.
 - Build: four pdflatex passes in `/tmp/v3build`; only `main.pdf` was copied back. No errors, no LaTeX warnings, no
   undefined references or citations, no overfull and no underfull boxes.
 - Unchanged: the author line `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, pdfauthor "Curated by Paata
-  Ivanisvili", the acknowledgment "This work was done with Grok Bot and Cursor agents."; no company names, e-mail
+  Ivanisvili", the acknowledgment the prescribed acknowledgment sentence; no company names, e-mail
   addresses or affiliations.
 - Changed: the title (and pdftitle) is now "… codimension smaller than one: product measures and concentric spheres"
   (flagged below).
@@ -898,7 +898,7 @@ Renumbering against version 2 (`.aux` comparison; no label removed): §1.5–§1
 - Unchanged from version 1:
   - the title;
   - the author line `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` and pdfauthor "Curated by Paata Ivanisvili";
-  - the acknowledgment "This work was done with Grok Bot and Cursor agents.";
+  - the acknowledgment the prescribed acknowledgment sentence;
   - no company names, e-mail addresses or affiliations.
 - No git writes.
 

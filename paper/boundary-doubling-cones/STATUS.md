@@ -8,7 +8,7 @@
   fall on p. 36).
   - `main.tex` md5 **71dd587d97faa833618625687d5992a8**, `main.pdf` md5 **332149adbfa11a0df22000cf8d10813e**.
   - Author line `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, pdfauthor "Curated by Paata Ivanisvili" and the
-    acknowledgment "This work was done with Grok Bot and Cursor agents." are unchanged. pdfinfo: Author "Curated by
+    acknowledgment the prescribed acknowledgment sentence are unchanged. pdfinfo: Author "Curated by
     Paata Ivanisvili", Title the paper title, Creator and Producer empty.
   - Build: scratch directory `/tmp/bdc_v3r1_build`, four passes of `timeout 600 nice -n 10 pdflatex
     -interaction=nonstopmode main.tex`, each with exit status 0. Final log: no undefined references or citations, no
@@ -62,8 +62,7 @@ No certified content changed: the statements, constants, intervals and bounds of
   conical points of Lipschitz domains".
   - `main.tex` md5 **fe31f3e69612028c5349f563ff288290**, `main.pdf` md5 **14866729d981a63339559e433531c35d**.
   - Author line unchanged, `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`; pdfinfo: Author "Curated by Paata
-    Ivanisvili", Title the paper title, Creator and Producer empty. Acknowledgment unchanged ("This work was done with
-    Grok Bot and Cursor agents."). No company names, e-mails or affiliations.
+    Ivanisvili", Title the paper title, Creator and Producer empty. Acknowledgment unchanged (the prescribed sentence). No company names, e-mails or affiliations.
   - Build: scratch directory `/tmp/bdc_v3_build`, four passes of `timeout 600 nice -n 10 pdflatex -interaction=nonstopmode
     main.tex`, each with exit status 0. Final log: no undefined references or citations, no errors, no LaTeX warnings, one
     overfull hbox of 2.48pt (proof of Proposition P, `main.tex` l. 1291–1292), none over 5pt, and one underfull vbox

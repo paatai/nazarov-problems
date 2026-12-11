@@ -84,7 +84,7 @@ factor in the proof of Theorem G, which is now fixed by F7.
   - T*_K1 = ∞ a.e. for every G on SSC sets (Theorem A, §7.1), flagged.
 - Formalities:
   - The author line `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, `pdfauthor={Curated by Paata Ivanisvili}` and the
-    acknowledgment "This work was done with Grok Bot and Cursor agents." are unchanged.
+    acknowledgment the prescribed acknowledgment sentence are unchanged.
   - A grep of `main.tex` for company and product names, e-mail patterns, URLs, `\address`, `\email` and `\thanks` finds only the
     acknowledgment line.
 
@@ -227,7 +227,7 @@ Status: **FINAL** (2026-12-08 23:36 PT; passed two independent paper audits: bot
   - Paper audits 1 and 2: PASS WITH FIXES, with no error in Theorems A, B or Propositions C, D.
   - Revision 1: every required fix of both audits applied; see `REVISIONS.md`.
 - Author line `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` and `pdfauthor={Curated by Paata Ivanisvili}`. The
-  acknowledgment is exactly "This work was done with Grok Bot and Cursor agents." There are no affiliations, addresses or e-mail
+  acknowledgment is exactly the prescribed acknowledgment sentence. There are no affiliations, addresses or e-mail
   addresses. A grep of `main.tex` for company and product names, e-mail patterns, URLs, `\address`, `\email` and `\thanks` finds
   only the acknowledgment line.
 

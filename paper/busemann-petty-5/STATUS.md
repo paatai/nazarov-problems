@@ -24,7 +24,7 @@ Status: **VERSION 5: WRITTEN 2026-12-10 (started 15:34, finished about 15:58 UTC
 - Title, **changed**: "The fifth Busemann--Petty problem: faces of solutions, and a positive answer for bodies of revolution in even
   dimensions" (v4: "... in even dimensions at least six"); same string in `pdftitle`. Author line
   `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, `pdfauthor={Curated by Paata Ivanisvili}`; the acknowledgment sentence
-  "This work was done with Grok Bot and Cursor agents." occurs once (in `main.tex` and in the PDF text); no other company, product or tool
+  the prescribed acknowledgment sentence occurs once (in `main.tex` and in the PDF text); no other company, product or tool
   names, no e-mail addresses, affiliations or URLs in `main.tex` (a grep over `main.tex` and the nine new code files finds none).
 - Base: version 4 FINAL (`main.tex` md5 `c1c14d99784884c5e6d1a36a5f6b6eda`, `main.pdf` md5 `6709cbc4092937bf2e577fa73c372658`, 39 pp.),
   edited in place. Drafts in `/tmp/bp5v5-drafts/` (`main_v4_base.tex`, `main_v5_draft1.tex` … `main_v5_draft4.tex`, `newsec.tex`,
@@ -163,7 +163,7 @@ unchanged) as the current version.
 - Title, **changed**: "The fifth Busemann--Petty problem: faces of solutions, and a positive answer for bodies of revolution in even
   dimensions at least six" (v3: "... faces of solutions and bodies of revolution"); same string in `pdftitle`. Author line
   `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, `pdfauthor={Curated by Paata Ivanisvili}`; the acknowledgment sentence
-  "This work was done with Grok Bot and Cursor agents." occurs once; no other company, product or tool names, no e-mail addresses,
+  the prescribed acknowledgment sentence occurs once; no other company, product or tool names, no e-mail addresses,
   affiliations or URLs.
 - Base: version 3 FINAL (`main.tex` md5 `40a070407ec73e5c3b1cfec6ce112370`, `main.pdf` md5 `f0753e041451d3beea1bf757e26a00be`, 33 pp.),
   edited in place. Drafts were saved in `/tmp/bp5v4-drafts/` (`main_v4_draft1.tex` … `main_v4_draft5.tex`, `newsec.tex`).
@@ -300,7 +300,7 @@ current version.
 - `main.pdf` md5 `cba889f22c7d7ba5952aaaf2f18e1d55` (615,645 bytes), **33 pages**.
 - Title, unchanged: "The fifth Busemann--Petty problem: faces of solutions and bodies of revolution". The author line is
   `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, with `pdfauthor={Curated by Paata Ivanisvili}`. The acknowledgment
-  sentence "This work was done with Grok Bot and Cursor agents." occurs once.
+  sentence the prescribed acknowledgment sentence occurs once.
 - Base: version 2 FINAL (`main.tex` md5 `d532c4f5f21ad5882051fa22880051ee`, `main.pdf` md5 `1c08ee832bb9f05894d79fffd4b66677`, 25 pp.), edited in place.
   Drafts were saved in `/tmp/bp5v3-drafts/`.
 - No git command was run. Nothing under `targets/`, no `AUDIT_paper_*.md` and no `code_audit*/` folder was touched.
@@ -1135,7 +1135,7 @@ Version 1 status (superseded): Version 1 (draft, 2026-12-10, 01:25 UTC). `main.t
 - Open (§6): Lemma F; n = 3 (a polar disc with an equatorial ridge); curvature for n ≥ 5; odd n and n ≥ 6; regularity
   (strict convexity and C¹) of general solutions; Conjecture S and its quantitative form; the problem itself.
 - Author line `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` and `pdfauthor={Curated by Paata Ivanisvili}`. The
-  acknowledgment is exactly "This work was done with Grok Bot and Cursor agents." It is the only place in `main.tex` and
+  acknowledgment is exactly the prescribed acknowledgment sentence. It is the only place in `main.tex` and
   the PDF text where a company or product name appears; there are no affiliations, addresses or e-mail addresses.
 
 ## Sources (md5)

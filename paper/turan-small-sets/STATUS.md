@@ -22,7 +22,7 @@
     citations, no over- or underfull boxes. (The first build of the draft had two overfull boxes, 10.4pt and 38.5pt, in
     Corollary 9.10 and its proof; both were removed by displaying the formulas.) No auxiliary files in the paper directory.
   - The closing line is unchanged and is still the last line before the bibliography. Verbatim:
-    `This work was done with Grok Bot and Cursor agents.`
+    the prescribed acknowledgment sentence
     It is the only mention of companies or software agents in `main.tex` and `code/`.
 - Written from `targets/ROLES.md`, `targets/turan-small-sets/AUDIT.md` ("Coordinator's verdict, second pass"), `constructor_B.md`,
   `audit_hostile_B.md` (md5 95c02a4a…; all twelve minor fixes applied, list below) and `blind_reconstruction_B.md` (level 2,

@@ -20,7 +20,7 @@
   - The build of the audited draft was the same, in `/tmp/v4build`, with 47 pp.
 - **Formalities.**
   - The author line `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, pdfauthor and the acknowledgment
-    "This work was done with Grok Bot and Cursor agents." are unchanged.
+    the prescribed acknowledgment sentence are unchanged.
   - No company names, e-mails or affiliations other than that line. Publisher and thesis-institution names in the bibliography are as in v3.
   - No git writes. The audit files and the auditors' `code_audit*_v4/` directories were not touched.
 

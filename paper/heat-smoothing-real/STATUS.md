@@ -36,7 +36,7 @@ record the Heilman–Ivanisvili claim for 1 < p < 2. Writer: paper writer for ve
 - Title (also `pdftitle`): *The heat smoothing conjecture on the Hamming cube: equivalent forms, top tails, odd powers and narrow
   spectra* (v1 title plus "odd powers"). Running head unchanged.
 - Formalities: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, `pdfauthor={Curated by Paata Ivanisvili}`; acknowledgment
-  "This work was done with Grok Bot and Cursor agents." appears exactly once (checked in the PDF text). No affiliations,
+  the prescribed acknowledgment sentence appears exactly once (checked in the PDF text). No affiliations,
   addresses, e-mail addresses or URLs. A grep of `main.tex` for company and product names, e-mail patterns, `\address`,
   `\email`, `\thanks` and URLs finds only the acknowledgment line. In the 39 added code files the same grep finds only a
   local file path inside a stored warning message (first line of `r3_r4_r5_checks.txt`); the files are byte-for-byte copies and
@@ -269,7 +269,7 @@ git commands that write. The audit files and `code_audit1/`, `code_audit2/` were
   (certified bounds at p = 6), and states Problem 1.3 (‖Δg‖_p ≤ (1−c)n‖g‖_p for deg g ≤ εn) as the smallest open case.
   The numerics of §9 are presented as evidence only.
 - Author line `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` and `pdfauthor={Curated by Paata Ivanisvili}` (unchanged).
-  The acknowledgment is exactly "This work was done with Grok Bot and Cursor agents." (unchanged). There are no affiliations,
+  The acknowledgment is exactly the prescribed acknowledgment sentence (unchanged). There are no affiliations,
   addresses or e-mail addresses. A grep of `main.tex` and the new code files for company and product names, e-mail patterns,
   `\address`, `\email`, `\thanks` and URLs finds only the acknowledgment line.
 

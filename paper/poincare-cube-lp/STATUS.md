@@ -168,7 +168,7 @@ Status: **FINAL (version 1; 2026-12-09 07:35 PT). Version 1, revision 1 passed b
   sup_n p_n < 2 as the open problem (Problem 1.9). The numerics (min R_p = 1 for p ≥ 1.12, Gaussian crossover p_* ≈ 1.1156) are
   presented as evidence only (§8).
 - Author line `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` and `pdfauthor={Curated by Paata Ivanisvili}`. The
-  acknowledgment is exactly "This work was done with Grok Bot and Cursor agents." There are no affiliations, addresses or e-mail
+  acknowledgment is exactly the prescribed acknowledgment sentence. There are no affiliations, addresses or e-mail
   addresses. A grep of `main.tex` and `code/` for company and product names, e-mail patterns, `\address`, `\email` and `\thanks`
   finds only the acknowledgment line. The only URL is the DLMF chapter in the bibliography.
 

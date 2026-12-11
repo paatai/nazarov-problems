@@ -28,7 +28,7 @@ Nothing under `targets/` was edited.
   complete), 5.1 (no colouring obstruction for straight (2m+1)-iamonds), 5.2 (corner test, grid-aligned), 3.3 (character
   identities).
 - Formalities: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, `pdfauthor={Curated by Paata Ivanisvili}`; unnumbered
-  "Acknowledgments" subsection with exactly "This work was done with Grok Bot and Cursor agents." (once). A grep of `main.tex`
+  "Acknowledgments" subsection with exactly the prescribed acknowledgment sentence (once). A grep of `main.tex`
   for URL patterns, `\url`, `\email`, `\address`, `\thanks`, "@", company/product names finds only the acknowledgment line.
   Tool names in the paper: CaDiCaL, drat-trim, lrat-check (and the file names of the scripts). "Math.SE" and "MathOverflow"
   appear only with question numbers. No URLs; arXiv numbers and DOIs only in the bibliography.

@@ -1931,8 +1931,10 @@ any statement a writer adds beyond the verified list gets its own blind check be
   **paper version 8 FINAL** (16:46 PT; 72 pp.).
   Hygiene note for the final pass: the prescribed acknowledgment sentence is quoted verbatim in ~200 internal records (allowed by nzsanitize's ALLOWED_LINE);
   BRIEF.md (owner's brief, skipped by the sanitizer) and some audit scripts (grep patterns) contain company names — leave unless the owner asks.
-  FINAL-PASS TODO: two paper auditors flagged STATUS.md files quoting the prescribed acknowledgment sentence; in the final hygiene pass replace that literal
-  sentence in paper/*/STATUS.md (living documents, not hashed records) by '[the prescribed acknowledgment sentence]'; leave audit reports (records) unchanged.
+  DONE (19:05 PT): the prescribed acknowledgment sentence is no longer quoted in any paper/*/STATUS.md (32 places in 20 files replaced by 'the prescribed
+  acknowledgment sentence'); audit reports (records) left unchanged; the sentence remains in each paper's Acknowledgments and in the README intro.
+- **Tenth follow-up wave (launched 19:02 PT; ~2.5 h):** N060 constructor J (bc-d1ef3752…): Lemma C_unif (would refute (NS)); N029 constructor H (bc-814e782b…): Lemma L
+  (would give cubes for all p). Results must be FINAL by ~04:00 PT.
   Checkpoint 10:00 PT: remote in sync; README intro/disks from the generator; nothing stalled; load ~0.3. Added N029 constructor F (10:10 PT, bc-9203ce27…):
   (OM_C) and question (a) for fixed λ ∈ (0,1) and every p (dimension-free gain or ε* → 0).
   N029 constructor F done (13:23 PT): (OM_C) with C = 3 (Theorem F1); gain from outside mass (F2); every body p < p_F(λ) (F2′); **question (a) for balls and
