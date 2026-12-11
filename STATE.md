@@ -1929,6 +1929,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Hostile F (14:05 PT): no fatal/serious error; F1b VALID WITH FIXES (example), all else VALID incl. Theorem F1, (OM_C) C = 3, F2, F2′, F4; NEW AFAWCT. Awaiting blind F.
   Blind F (bc-f32bf4cf…) had written nothing by 15:56 PT (2.5 h); backup blind F′ launched (15:57 PT, bc-042b2da6…; same isolated packet, output
   /tmp/n029_blindF/out2/, incremental saving, ~75 min) — the first complete level-1 report decides.
+  Blind F timed out (16:26 PT) with no report; blind F′ is the level-1 reconstruction.
 - N178 constructor E done (07:15 PT): claims **‖P_t‖_{1→∞} ≤ Cγ^{1/2}log γ (t ≥ 2) ⟹ exponent exactly ½** (Lemma E4 replaces the false (M2D)). Hostile E
   (bc-3705946f…) and blind E (bc-c727e4f2…; R1–R4) launched (07:19 PT).
   Hostile E (07:35 PT): Theorem E VALID WITH FIXES, Corollary E1 VALID; Lemma 4.5 (one-pass in the ledger) re-derived by this audit; NEW AFAWCT. Blind E (07:37 PT):

@@ -180,3 +180,6 @@ explicit for λ < 1; its proof has a misprint and a measurability gap, both rout
 cosmetic (F5: E_t = Q; §0: (λ_p, 1]; F1a: (0, R]; §5.2 wording, define m(t)). Most dangerous step: the chain of Theorem F1 (rays → lines, b_θ = β_k − s → the 1D lemma →
 Rademacher, h_K(−∇δ) ≤ 1 → caps; the factor 1 − λⁿ cancels exactly in Corollary F1(a)); numerically F1a(iii) is within a few percent of the true outside mass; every
 link checks. Novelty: Theorem F1/Corollary F1 (C = 3), Theorem F4, Corollary F2′ NEW AS FAR AS WE CAN TELL (works citing IJN, arXiv, web). Awaiting blind F.
+
+## Blind reconstruction F (bc-f32bf4cf…) — timed out (2026-12-10 16:26 PT) with no report; the backup blind F′ (bc-042b2da6…, same isolated packet, output
+/tmp/n029_blindF/out2/) carries the level-1 reconstruction.
