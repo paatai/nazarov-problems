@@ -1,0 +1,23 @@
+   beta=0.2 f_micro=3.59754 f_macro=3.59746 W=0.06305
+   beta=0.2 f_micro=4.27286 f_macro=4.27271 W=0.2339
+   beta=0.2 f_micro=5.24156 f_macro=5.24023 W=0.3465
+   beta=0.2 f_micro=4.45397 f_macro=4.45342 W=0.06171
+   beta=0.2 f_micro=3.50897 f_macro=3.50862 W=0.1777
+   beta=0.2 f_micro=4.33674 f_macro=4.33516 W=0.2917
+   beta=0.2 f_micro=3.45851 f_macro=3.45803 W=0.06193
+   beta=0.2 f_micro=3.21505 f_macro=3.21444 W=0.08279
+beta=0.2 (kappa=0.3277), K=120: trials=8, skipped=0, min_ratio_micro=1.66, min_ratio_macro=1.66, both_sides_micro=8
+   beta=0.5 f_micro=5.8172 f_macro=5.8131 W=0.3586
+   beta=0.5 f_micro=2.62452 f_macro=2.62185 W=0.2345
+   beta=0.5 f_micro=4.05318 f_macro=4.05097 W=0.6586
+   beta=0.5 f_micro=1.82901 f_macro=1.82894 W=0.05105
+   beta=0.5 f_micro=2.97391 f_macro=2.9733 W=0.2574
+   beta=0.5 f_micro=4.31457 f_macro=4.31199 W=0.5519
+   beta=0.5 f_micro=1.7837 f_macro=1.78309 W=0.06105
+beta=0.5 (kappa=0.2500), K=120: trials=7, skipped=1, min_ratio_micro=2.083, min_ratio_macro=2.083, both_sides_micro=7
+   beta=0.8 f_micro=2.19045 f_macro=2.1889 W=0.1709
+   beta=0.8 f_micro=0.956927 f_macro=0.95613 W=0.04278
+   beta=0.8 f_micro=4.81073 f_macro=4.81027 W=0.5516
+   beta=0.8 f_micro=2.46166 f_macro=2.46145 W=0.2824
+   beta=0.8 f_micro=4.51322 f_macro=4.51258 W=0.191
+beta=0.8 (kappa=0.1337), K=120: trials=5, skipped=3, min_ratio_micro=3.561, min_ratio_macro=3.561, both_sides_micro=5

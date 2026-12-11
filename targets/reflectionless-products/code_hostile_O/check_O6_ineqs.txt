@@ -1,0 +1,2 @@
+N.11a: min relative margin over grid = -2.0428103653102876e-16
+O.6 Step 2/3 brackets, min relative margins (must be >= -quadrature error): {'R': np.float64(2.490091811889496e-06), 'L': np.float64(2.4900918120203453e-06), 'jR': np.float64(2.4903424918180587e-06), 'jL': np.float64(2.4903424919489083e-06)}

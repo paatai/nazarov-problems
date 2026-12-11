@@ -1,0 +1,3 @@
+beta=0.2 (kappa=0.3277), K=120: trials=8, skipped=0, min_ratio_micro=1.66, min_ratio_macro=1.66, both_sides_micro=8
+beta=0.5 (kappa=0.2500), K=120: trials=7, skipped=1, min_ratio_micro=2.083, min_ratio_macro=2.083, both_sides_micro=7
+beta=0.8 (kappa=0.1337), K=120: trials=5, skipped=3, min_ratio_micro=3.561, min_ratio_macro=3.561, both_sides_micro=5

@@ -555,3 +555,12 @@ the single-pass N.11a/N.11b, re-proved or checked here); O.7, O.8; O.9 (the wind
 x = inf S ∈ A′, on (E1′), (E2)). [numerical] both gaps ≥ 1.57 × the bound in 92 solves.
 Coordinator (2026-12-11 12:52 UTC): hostile audit O (bc-4d5edef4…) and blind reconstruction O (bc-740f924b…; level 1, R1–R4 of `blind_statements_O.md`) launched.
 Final assembly moved to ~08:00 PT.
+
+## Hostile audit O (bc-4d5edef4…, `audit_hostile_O.md`, md5 004fe6f7dd3aa9cd5d2c6c6beda5711c), finished 2026-12-11 12:59 UTC — recorded by the coordinator
+**No gap; VALID WITH minor fixes.** VALID: O.1 (Theorem IP* verified and (H1)-free; X^± = Z with equality, no limit needed), O.3, O.4 (packing re-derived with
+constants and the use of O.2(b)), O.5 (C_* is the constant of Theorem 19.12: the proof uses only J ⊂ 𝒰, the same approximation error over 𝒰 and f_eq ≤ C_* on
+Q_eq(𝒰); cosmetic F3), O.6 (N.11a and N.11b re-checked in full — N.11b allows entries below the wall, which the left shift needs; the limit step keeps only the side of
+the empty interval), O.7, O.8, O.9. VALID WITH FIXES: O.2 (F1: in the one-sided-growth example add r^{−β}ν(I) to the bound on R_I(p); F2: choose η < δ; the density bound
+near x is legitimate since Theorem 19.12 only needs mass beyond a′ and b′). O.10 correctly tagged conditional (proof a sketch). Citation fixes: include the proofs of
+N.11a and N.11b (not in the paper); cite version-12 labels. Numerics agree. Novelty: nothing found. (H1-loc) away from the ends of the support established, pending the
+blind reconstruction; open only at finite inf S or sup S lying in A′.
