@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-10 14:31 PT (= 22:31 UTC; hour ~116 of 135). Checkpoint 14:30 PT: remote in sync; README intro/disks from the generator; nothing stalled. Today's finals: chemotaxis-bound v6 (51 pp.) and v7 (60 pp.; two-sided τ_C in the polynomial regime); reflectionless-products v6 (72 pp.) and v7 (86 pp.; results without (H1)). Running: N029 blind F (bc-f32bf4cf…; hostile F done — valid), N178 eighth pass hostile H (bc-88abc730…) and blind H (bc-bca8b0bf…). N060 constructor H recorded unaudited (modest). Next: N029 paper v5 and N178 paper v8 if verified; final assembly Fri from ~05:00 PT.
+Last updated: 2026-12-10 16:01 PT (= 2026-12-11 00:01 UTC; hour ~117.5 of 135). Checkpoint 16:00 PT: remote in sync; README intro/disks from the generator; nothing stalled (N029 blind F slow; backup blind F′ running). Today: N178 ANSWERED for radial data (eighth pass; chemotaxis-bound v8 written, 72 pp., audits bc-6a8cd781…, bc-740f22cc… running); N060 v7 FINAL (86 pp.); N029 sixth pass awaiting a blind (hostile F valid). Final assembly Fri from ~05:00 PT.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
