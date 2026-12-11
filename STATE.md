@@ -2230,6 +2230,9 @@ N129 (is A_∞ = 4? open for ratios > 2); N064 exact order of the length tail; N
 - RE-ASSEMBLY (08:17 PT, commit 24f0c6c6): REPORT.md, paper.pdf (2149 pp.). Sheet QA (08:20 PT): 0 issues. Owner: continue. Constructor R (bc-851f04d6…,
   35 min): half-line reflectionless measures of growth o(R^{1+β/2}) are single atoms? Safety rule for the last hours: any v16 is written in a separate draft folder
   and copied into place only after both paper audits confirm; otherwise v15 and the 08:17 PT assembly stand.
+  Constructor R done (08:31 PT, partial); hostile R (08:40 PT): cosmetic fixes; blind R (08:42 PT): R1–R3 PROVED. **VERIFIED → N060 eighteenth pass** (08:46 PT):
+  half-line regularly varying / power growth below R^{1+β/2} ⟹ single atom (with the exceptional index 1+β not excluded); closure under vague limits. Sheet item (28),
+  YAML, NOTE, README, OPEN_STATUS updated. Paper v16 writer launched in paper/reflectionless-products/v16_draft/ (08:48 PT, bc-a37e2779…, 20 min).
 
 ## Next steps
 1. Process returns as above (record verdicts in AUDIT.md/NOTE.md/problems.yaml; sync problem PDFs; papers; audits; revisions; confirmations).
