@@ -598,3 +598,20 @@ on the left of the atom cell J; status: the edge version of Step B uses the writ
 **Mandatory scope fix:** (H1) can be dropped only where it is assumed for a k-reflectionless measure, not "from every statement": by Proposition G, t_+^{β/2−1}dt is a
 counterexample to the converse of lem:pointwise, the last line of lem:HS, Remark V(b), and lem:dirichlet for a general σ-harmonic measure. The † inputs (Lemmas 20.4,
 20.5, Proposition 20.10, lem:dirichlet in the form used) were re-read without error. `code_P` table reproduced exactly.
+
+## Blind reconstruction P (bc-2ff4f8dc…, `blind_reconstruction_P.md`, md5 ba86921acc8421da46d6c5510e8cf996), finished 2026-12-11 14:30 UTC — recorded by the coordinator
+Level 1, clean access (paper v13, constructor_N/O, blind_reconstruction_N/O, `blind_statements_P.md`). **R1–R5 PROVED; no correction.** R1 (α > a; first particle → α;
+uniform quantile convergence) — re-proved the † Proposition 20.10 (prop:edgewall); force balances summed left of a moving threshold, integrated in the threshold, with no
+lower bound on cell masses. R2 (finite push at α; f_eq = O((t−α)^{β/2})) via P′ ≤ 0 on (a,α), a Poisson extension plus remainder decomposition, R3 kills the remainder.
+R3 (uniqueness lemma) from the Poisson representation (end masses o(r^{β/2}) suffice). R4 by rerunning Sections 19–20 with 𝒰 = (0,u*], re-proving the † Lemmas 20.4
+(lem:pinned) and 20.5 (lem:semidiscrete); with Corollary 20.9, every k-reflectionless measure satisfies (H1). R5 (self-similar) directly: admissibility of the edge gives
+κ > β, then a scaling sum. Numerical model check of the edge exponent β/2 agrees.
+
+## Coordinator's verdict, sixteenth pass (2026-12-11 14:33 UTC)
+**VERIFIED (hostile audit P: no fatal error, fixes; blind reconstruction P, level 1: R1–R5 proved, own routes, re-proving the † inputs).** Verified by two passes: P.3
+((E2)), P.4, P.8 ((E1′)), P.7 (uniqueness lemma), **P.5: (H1-loc) at a finite end of the support in A′; with Corollary 20.9, EVERY k-reflectionless measure satisfies
+(H1)**; P.6 (self-similar measures satisfy (H1); the blind's direct scaling proof). Also: Lemmas 20.4, 20.5 and Proposition 20.10 (previously †) are now checked by the
+hostile audits of passes 15–16 and re-proved by blind P (two passes). Required fixes: the scope fix (H1 dropped only where assumed for a k-reflectionless measure; not for
+the converse of lem:pointwise, the last line of lem:HS, Remark V(b), lem:dirichlet for general σ-harmonic measures — counterexample t_+^{β/2−1}dt by Proposition G);
+P.2 corrections; Step B(1). Novelty: NEW AS FAR AS WE CAN TELL. **N060 stays PARTIAL (substantially stronger):** the structure questions of the paper about (H1) and
+singular parts are answered for all reflectionless measures on the line; open: the full description. Paper version 14 writer launched.

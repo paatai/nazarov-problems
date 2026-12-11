@@ -1,3 +1,6 @@
+STATUS (2026-12-11 14:33 UTC): sixteenth pass VERIFIED (hostile P + blind P): (H1) at finite ends of S in A′ ⟹ EVERY k-reflectionless measure satisfies (H1); all
+results assuming (H1) for reflectionless measures hold unconditionally (scope: not general σ-harmonic statements). N060 PARTIAL (open: full description).
+
 STATUS (2026-12-11 13:12 UTC): fifteenth pass VERIFIED (hostile O + blind O): every k-reflectionless measure satisfies (H1) near every accumulation point of atoms
 strictly inside [inf S, sup S] (one-sided gap law + one side suffices); (H1) whenever S is unbounded on both sides. Open: (H1) at a finite end of S in A′; full
 description. N060 PARTIAL. See AUDIT.md.
