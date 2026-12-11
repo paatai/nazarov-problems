@@ -525,3 +525,22 @@ constructor's standard partitions satisfy the uniform condition (Σ ≤ 2n m_n �
 log-convexity of ψ, a two-row sign lemma and connectedness; R4 (window merging, walls allowed) by adding atoms of mass ε at a and b (particles stay off the walls), the
 R3 harmonic measure as the velocity of the constrained minimizers, then ε → 0; R5 (continuum window equilibrium) for m > 0; R6(a), (b) (no singular continuous part)
 by R4 with finitely many imposed atoms, the R5 limit for the atom-free partitions, then infinitely many atoms; R7 from R6.
+
+## Hostile audit N (bc-335e690d…, `audit_hostile_N.md`, md5 3e34aa4e09bf6907067ef24d1b93ab55), finished 2026-12-11 11:43 UTC — recorded by the coordinator
+**No [proved] claim invalid.** VALID: N.0, N.1′, N.1, N.2, N.3, N.4, N.5a/N.5b/N.5, N.5′, N.6, N.6′ (step (L) holds near the walls), N.11a/N.11b/N.11, N.12a, N.12 (Step 2:
+merging the atom pieces turns the base partition into the final one and the runs stay consecutive), N.12′, N.12″. VALID WITH FIXES: N.8a (no atoms: the interaction
+of the moved mass with the rest of μ_eq is ε·o(δ^{1−β}), not O(εδ), split |y − p| < 2δ and ≥ 2δ, using that the rest has no atom at p; conclusion unchanged).
+Cosmetic: delete "along the reversed list" in N.5a; rename the block index b in N.11; tidy constants in N.6′(L); correct the §8 side bounds; clarify one integral in N.2.
+Proposition WI is used only for good windows. Numerics: 21 merge paths (12 with a particle leaving a wall), no gap shrank beyond rounding (−2.1·10⁻¹²); a direct Step 2
+test: run gaps grew in all 86 solved trials. (A) remains open.
+
+## Coordinator's verdict, fourteenth pass (2026-12-11 11:48 UTC)
+**VERIFIED (hostile audit N: all claims VALID or VALID WITH FIXES; blind reconstruction N, level 1: R1–R7 proved, R2(c) with correction).** Verified by two passes:
+window minimality (N.1, N.1′; R1, for ν ≠ 0 not a single atom); discrete window problems (N.3(a), (b); R2(a), (b)) and their convergence under the uniform hypothesis
+Σ_{j≤n}(|J_j^{(n)}| − w_j) → 0 (R2(c) as corrected; satisfied by the standard partitions used in N.7–N.12, Σ ≤ 2n m_n ≤ 1/n); the grounded monotone harmonic measure
+(N.5; R3); merging monotonicity in a window, walls allowed (N.6′; R4); the continuum window equilibrium (N.8a with the fix, N.12a; R5); **N.12, N.12′: for every
+k-reflectionless measure ν the non-atomic part is absolutely continuous, with a locally bounded density near every point that ν charges on both sides — no
+k-reflectionless measure has a singular continuous part (R6)**; N.12″: near such a point (H1) holds iff the atom–atom energy is locally finite (R7). Single pass: N.2,
+N.4, N.5′, N.11 (hostile only); the conditional N.7–N.10. Novelty: NEW AS FAR AS WE CAN TELL. **N060 stays PARTIAL (substantially stronger):** the singular question of
+the paper is answered negatively for all reflectionless measures; open: (H1-loc) for non-periodic measures (equivalently the local atom–atom energy), the full
+description. Paper version 12 writer launched.

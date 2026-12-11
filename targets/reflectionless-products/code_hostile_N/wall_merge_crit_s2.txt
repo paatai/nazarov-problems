@@ -1,0 +1,33 @@
+beta=0.3 trial 0: solver failure RuntimeError('no convergence')
+beta=0.3 trial 1: solver failure RuntimeError('no convergence')
+beta=0.3 trial 2: solver failure RuntimeError('no convergence')
+beta=0.3 trial 3: solver failure RuntimeError('no convergence')
+beta=0.3 trial 4: solver failure RuntimeError('no convergence')
+beta=0.3 trial 5: solver failure RuntimeError('no convergence')
+beta=0.3 trial 6: solver failure RuntimeError('no convergence')
+beta=0.3 N=4 r=0 active-sets on path=[(np.False_, np.False_)] merged=(np.False_, np.False_) min step change of other gaps=5.28e-16 final change=4.49e-03 path-end vs merged=1.1e-08 res=3.4e-16 |dq/dt|max=7.74e-01
+beta=0.3 trial 8: solver failure RuntimeError('no convergence')
+beta=0.3 N=5 r=0 active-sets on path=[(np.True_, np.True_)] merged=(np.True_, np.True_) min step change of other gaps=4.68e-11 final change=3.86e-04 path-end vs merged=7.1e-11 res=1.1e-16 |dq/dt|max=1.00e+00
+beta=0.5 trial 0: solver failure RuntimeError('no convergence')
+beta=0.5 trial 1: solver failure RuntimeError('no convergence')
+beta=0.5 trial 2: solver failure RuntimeError('no convergence')
+beta=0.5 trial 3: solver failure RuntimeError('no convergence')
+beta=0.5 N=4 r=0 active-sets on path=[(np.False_, np.False_)] merged=(np.False_, np.False_) min step change of other gaps=0.00e+00 final change=8.32e-03 path-end vs merged=5.5e-08 res=4.1e-16 |dq/dt|max=9.81e-01
+beta=0.5 trial 5: solver failure RuntimeError('no convergence')
+beta=0.5 trial 6: solver failure RuntimeError('no convergence')
+beta=0.5 trial 7: solver failure RuntimeError('no convergence')
+beta=0.5 trial 8: solver failure RuntimeError('no convergence')
+beta=0.5 trial 9: solver failure RuntimeError('no convergence')
+beta=0.8 trial 0: solver failure RuntimeError('no convergence')
+beta=0.8 trial 1: solver failure RuntimeError('no convergence')
+beta=0.8 trial 2: solver failure RuntimeError('no convergence')
+beta=0.8 trial 3: solver failure RuntimeError('no convergence')
+beta=0.8 trial 4: solver failure RuntimeError('no convergence')
+beta=0.8 trial 5: solver failure RuntimeError('no convergence')
+beta=0.8 trial 6: solver failure RuntimeError('no convergence')
+beta=0.8 N=10 r=1 active-sets on path=[(np.True_, np.True_)] merged=(np.True_, np.True_) min step change of other gaps=-2.13e-15 final change=1.92e-06 path-end vs merged=1.9e-10 res=2.6e-14 |dq/dt|max=7.76e-01
+beta=0.8 trial 8: solver failure RuntimeError('no convergence')
+beta=0.8 trial 9: solver failure RuntimeError('no convergence')
+SEED=2 trials=4 with wall contact=2 with active-set switches along the path=0
+min relative change of other gaps: all=1.917e-06, wall cases=1.917e-06; min relative step change along paths: all=-2.132e-15, wall cases=-2.132e-15
+max KKT residual=2.6e-14; max |path end - merged minimizer|=5.5e-08

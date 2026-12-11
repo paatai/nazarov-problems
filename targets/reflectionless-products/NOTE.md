@@ -1,3 +1,7 @@
+STATUS (2026-12-11 11:48 UTC): fourteenth pass VERIFIED (hostile N + blind N): for EVERY k-reflectionless measure the non-atomic part is absolutely continuous
+(locally bounded density near two-sided points): no singular continuous part. (H1) near a two-sided point ⟺ local finiteness of the atom–atom energy. Window
+minimality, grounded harmonic measure, window merging, smooth continuum window equilibrium. N060 PARTIAL (open: (H1-loc) non-periodic; full description).
+
 STATUS (2026-12-11 09:58 UTC): thirteenth pass VERIFIED (hostile M + blind M): every periodic k-reflectionless measure minimizes its rearrangement energy (iff),
 minimizers = translations on the support, limit of discrete equilibria, PLG(2M/κ_β²), (H1), bounded density, atom gap law; (H1-loc) and the singular question answered
 for periodic measures; product measures periodic transversally = weighted hyperplanes + bounded density. N060 PARTIAL. See AUDIT.md.

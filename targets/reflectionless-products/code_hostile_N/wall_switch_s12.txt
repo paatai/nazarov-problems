@@ -1,0 +1,9 @@
+beta=0.3 N=15 r=1 start=(True, False) end=(True, False) switches(t/gamma)=[] min step change of other gaps=-8.37e-15 max|dq/dt|=5.13e-01
+beta=0.3 N=21 r=3 start=(True, False) end=(True, False) switches(t/gamma)=[] min step change of other gaps=-1.29e-12 max|dq/dt|=9.28e-01
+beta=0.3 N=17 r=3 start=(True, False) end=(False, False) switches(t/gamma)=[(np.float64(0.888), (True, False), (False, False))] min step change of other gaps=-2.23e-12 max|dq/dt|=9.30e-01
+beta=0.3 N=21 r=3 start=(True, False) end=(True, False) switches(t/gamma)=[] min step change of other gaps=-3.05e-14 max|dq/dt|=6.68e-01
+beta=0.3 N=9 r=3 start=(True, False) end=(False, False) switches(t/gamma)=[(np.float64(0.752), (True, False), (False, False))] min step change of other gaps=0.00e+00 max|dq/dt|=5.87e-01
+beta=0.3 N=7 r=3 start=(True, True) end=(False, True) switches(t/gamma)=[(np.float64(0.901), (True, True), (False, True))] min step change of other gaps=0.00e+00 max|dq/dt|=6.51e-01
+beta=0.3 N=18 r=2 start=(True, True) end=(False, True) switches(t/gamma)=[(np.float64(0.975), (True, True), (False, True))] min step change of other gaps=0.00e+00 max|dq/dt|=5.52e-01
+beta=0.5 N=8 r=3 start=(True, True) end=(True, True) switches(t/gamma)=[] min step change of other gaps=-1.76e-12 max|dq/dt|=9.46e-01
+SEED=12 trials=8 with contact switches along the path=4; min relative step change of other gaps: all=-2.233e-12, switching trials=-2.233e-12
