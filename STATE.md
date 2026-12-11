@@ -2131,6 +2131,11 @@ energy-chain uniform bound (W001-Q7; round 4 reduced the zero-data case to front
 (C(1) > 0?); basin-tails exact order; smooth backward uniqueness, general C^∞ case (ML∞); cww exact value; N087 optimal exponent (≤ 3 now);
 N129 (is A_∞ = 4? open for ratios > 2); N064 exact order of the length tail; N180 smooth case of Nazarov–Zumbrun.
 
+- Checkpoint 22:00 PT (Dec 10): no external commits; README intro and status disks already in build_index.py. Final-assembly dry runs: build_report.py → 237 problems,
+  107 with results, 98 final papers, 2093 pp. (committed REPORT.md restored; the intro now says "December 6–11, 2026", the FINAL-BUILD NOTE of 17:32 PT done);
+  build_combined.py → /tmp/combined_dryrun.pdf, 4-page cover + 98 papers, 2097 pp., 37.4 MB, 33 s. Guard: the root paper.pdf now capped at 48 MiB
+  (was 1 MiB, which would have refused it). Running: N060 constructor K (bc-291f55cd…; files untracked until it returns).
+
 ## Next steps
 1. Process returns as above (record verdicts in AUDIT.md/NOTE.md/problems.yaml; sync problem PDFs; papers; audits; revisions; confirmations).
 2. More targets from the untargeted medium-tractability list as capacity allows (seventh wave: N006, N022, N135, N152; eighth wave: N036, N209, N137, N233; ninth wave: N031, N163, N004, N105; tenth wave: N032, N104, N223, N170; eleventh wave: N069, N078, N121, N216; twelfth wave: N147, N165, N107, N162; thirteenth wave: N047, N080, N083 (+ N069 constructor B); fourteenth wave: N166 + N228, N077, N140; fifteenth wave: N167, N133; sixteenth wave: N134, N161; seventeenth wave: N059, N055, N056, N191 (+ N210 audit and constructor B); eighteenth wave: N060, N123, N186; nineteenth wave: N095, N215; twentieth wave: N187, N099; remaining e.g. N174 (vague), N084 (UNCLEAR), N062 (≡ Ortel–Smith, skipped)).
