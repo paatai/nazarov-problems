@@ -2144,6 +2144,8 @@ N129 (is A_∞ = 4? open for ratios > 2); N064 exact order of the length tail; N
   hostile L + blind L, then paper v9 (writer + 2 audits) before ~05:00 PT; else K (+L) recorded, v8 stays final.
   Blind K (22:48 PT): R1–R6 PROVED (R3 stronger: λ = 1). Hostile K (22:50 PT): VALID WITH FIXES (F1–F7). **VERIFIED → N060 eleventh pass** (22:58 PT): (NS)
   under (H1) reduced to (LG_κ); N060 PARTIAL; AUDIT, NOTE, YAML, sheet item (21), README updated. Paper v9 writer launched (22:59 PT, bc-6f6114a0…).
+  Paper v9 writer done (23:17 PT): 104 pp. (v8: 96); new §16 (reduction; Prop 16.2, Lemmas 16.5–16.10, Thm 16.12, Lemma 16.14, Rem 16.16); main.tex 96d2667b…,
+  main.pdf 1f9dc0bd…; 24 code files; two paper audits launched (23:19 PT).
 
 ## Next steps
 1. Process returns as above (record verdicts in AUDIT.md/NOTE.md/problems.yaml; sync problem PDFs; papers; audits; revisions; confirmations).

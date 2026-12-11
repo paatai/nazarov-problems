@@ -1,0 +1,50 @@
+/workspace/targets/reflectionless-products/code_K/../code_J/qmin.py:32: RuntimeWarning: invalid value encountered in multiply
+  out = np.sign(y) * np.abs(y) ** (-b) + phi_reg(y, b)
+equal n=50                         beta=0.3 n=  50 resid=7.1e-12 min gap/avgw=1.0000 (at weights 2.00e-02,2.00e-02) max=1
+loguniform 1e-3..1 n=60 #0         beta=0.3 n=  60 resid=1.0e-15 min gap/avgw=0.9330 (at weights 5.97e-02,1.39e-04) max=1.97
+loguniform 1e-3..1 n=60 #1         beta=0.3 n=  60 resid=1.1e-14 min gap/avgw=0.9252 (at weights 1.31e-01,7.20e-04) max=1.69
+loguniform 1e-3..1 n=60 #2         beta=0.3 n=  60 resid=9.6e-16 min gap/avgw=0.9302 (at weights 3.10e-04,8.69e-02) max=1.6
+loguniform 1e-3..1 n=60 #3         beta=0.3 n=  60 resid=9.3e-16 min gap/avgw=0.9314 (at weights 3.30e-04,7.92e-02) max=2.1
+loguniform 1e-6..1 n=60 #0         beta=0.3 n=  60 resid=2.6e-12 min gap/avgw=0.9364 (at weights 1.15e-06,1.92e-01) max=9.09
+loguniform 1e-6..1 n=60 #1         beta=0.3 n=  60 resid=8.7e-15 min gap/avgw=0.9202 (at weights 2.88e-01,3.75e-07) max=7.14
+loguniform 1e-6..1 n=60 #2         beta=0.3 n=  60 resid=6.5e-16 min gap/avgw=0.9419 (at weights 8.37e-07,9.61e-02) max=8.43
+H,20 light(0.01),H,20 light        beta=0.3 n=  42 resid=3.0e-10 min gap/avgw=0.9445 (at weights 4.17e-03,4.17e-01) max=1.49
+H,20 light(0.0001),H,20 light      beta=0.3 n=  42 resid=3.6e-10 min gap/avgw=0.9953 (at weights 4.99e-05,4.99e-01) max=4.02
+alternating 1,1e-4 (n=20)          beta=0.3 n=  20 resid=7.1e-11 min gap/avgw=1.0000 (at weights 1.00e-05,1.00e-01) max=1
+geometric 2^-j, j<30               beta=0.3 n=  30 resid=1.1e-13 min gap/avgw=0.9183 (at weights 9.31e-10,5.00e-01) max=11.6
+geometric 2^-j interleaved         beta=0.3 n=  30 resid=3.6e-12 min gap/avgw=0.9391 (at weights 3.05e-05,5.00e-01) max=10.7
+Lebesgue(200) + atom 0.5           beta=0.3 n= 201 resid=1.7e-15 min gap/avgw=0.9149 (at weights 2.50e-03,5.00e-01) max=1.54
+Lebesgue(200) + atom 0.05          beta=0.3 n= 201 resid=8.0e-16 min gap/avgw=0.9446 (at weights 4.75e-03,5.00e-02) max=1.1
+Lebesgue(200) + atom 0.005         beta=0.3 n= 201 resid=7.3e-16 min gap/avgw=0.9999 (at weights 5.00e-03,4.98e-03) max=1
+equal n=50                         beta=0.5 n=  50 resid=2.1e-11 min gap/avgw=1.0000 (at weights 2.00e-02,2.00e-02) max=1
+loguniform 1e-3..1 n=60 #0         beta=0.5 n=  60 resid=1.3e-14 min gap/avgw=0.8977 (at weights 3.44e-04,6.07e-02) max=3.19
+loguniform 1e-3..1 n=60 #1         beta=0.5 n=  60 resid=4.5e-15 min gap/avgw=0.8864 (at weights 5.05e-02,3.18e-04) max=2.32
+loguniform 1e-3..1 n=60 #2         beta=0.5 n=  60 resid=7.9e-12 min gap/avgw=0.8925 (at weights 6.96e-02,4.68e-04) max=2.15
+loguniform 1e-3..1 n=60 #3         beta=0.5 n=  60 resid=3.7e-12 min gap/avgw=0.8931 (at weights 1.03e-01,2.78e-03) max=2.29
+loguniform 1e-6..1 n=60 #0         beta=0.5 n=  60 resid=2.3e-12 min gap/avgw=0.8917 (at weights 2.90e-05,2.31e-01) max=22
+loguniform 1e-6..1 n=60 #1         beta=0.5 n=  60 resid=2.7e-15 min gap/avgw=0.9059 (at weights 6.65e-02,1.07e-04) max=27.5
+loguniform 1e-6..1 n=60 #2         beta=0.5 n=  60 resid=7.1e-15 min gap/avgw=0.8617 (at weights 2.59e-01,4.27e-07) max=12.4
+H,20 light(0.01),H,20 light        beta=0.5 n=  42 resid=4.4e-10 min gap/avgw=0.9064 (at weights 4.17e-01,4.17e-03) max=1.83
+H,20 light(0.0001),H,20 light      beta=0.5 n=  42 resid=5.2e-10 min gap/avgw=0.9899 (at weights 4.99e-01,4.99e-05) max=7.81
+alternating 1,1e-4 (n=20)          beta=0.5 n=  20 resid=1.0e-10 min gap/avgw=1.0000 (at weights 1.00e-05,1.00e-01) max=1
+geometric 2^-j, j<30               beta=0.5 n=  30 resid=3.0e-13 min gap/avgw=0.8633 (at weights 9.31e-10,5.00e-01) max=43.2
+geometric 2^-j interleaved         beta=0.5 n=  30 resid=1.6e-15 min gap/avgw=0.9012 (at weights 5.00e-01,3.05e-05) max=38.8
+Lebesgue(200) + atom 0.5           beta=0.5 n= 201 resid=5.2e-12 min gap/avgw=0.8559 (at weights 5.00e-01,2.50e-03) max=1.92
+Lebesgue(200) + atom 0.05          beta=0.5 n= 201 resid=2.2e-13 min gap/avgw=0.9059 (at weights 5.00e-02,4.75e-03) max=1.16
+Lebesgue(200) + atom 0.005         beta=0.5 n= 201 resid=2.5e-15 min gap/avgw=0.9999 (at weights 4.98e-03,5.00e-03) max=1
+equal n=50                         beta=0.8 n=  50 resid=2.6e-11 min gap/avgw=1.0000 (at weights 2.00e-02,2.00e-02) max=1
+loguniform 1e-3..1 n=60 #0         beta=0.8 n=  60 resid=3.9e-13 min gap/avgw=0.8395 (at weights 4.65e-04,6.93e-02) max=4.06
+loguniform 1e-3..1 n=60 #1         beta=0.8 n=  60 resid=1.6e-14 min gap/avgw=0.8646 (at weights 4.36e-04,6.23e-02) max=4.29
+loguniform 1e-3..1 n=60 #2         beta=0.8 n=  60 resid=4.5e-14 min gap/avgw=0.8397 (at weights 1.12e-03,1.10e-01) max=3.29
+loguniform 1e-3..1 n=60 #3         beta=0.8 n=  60 resid=1.4e-14 min gap/avgw=0.8121 (at weights 8.78e-02,4.21e-04) max=3.34
+loguniform 1e-6..1 n=60 #0         beta=0.8 n=  60 resid=2.0e-14 min gap/avgw=0.8613 (at weights 2.75e-04,1.23e-01) max=51.7
+loguniform 1e-6..1 n=60 #1         beta=0.8 n=  60 resid=3.5e-13 min gap/avgw=0.7934 (at weights 1.23e-01,2.07e-06) max=42
+loguniform 1e-6..1 n=60 #2         beta=0.8 n=  60 resid=1.4e-13 min gap/avgw=0.8124 (at weights 9.06e-04,2.24e-01) max=22.7
+H,20 light(0.01),H,20 light        beta=0.8 n=  42 resid=5.4e-10 min gap/avgw=0.8477 (at weights 4.17e-03,4.17e-01) max=2.36
+H,20 light(0.0001),H,20 light      beta=0.8 n=  42 resid=6.5e-10 min gap/avgw=0.9781 (at weights 4.99e-01,4.99e-05) max=16.7
+alternating 1,1e-4 (n=20)          beta=0.8 n=  20 resid=1.3e-10 min gap/avgw=1.0000 (at weights 1.00e-05,1.00e-01) max=1
+geometric 2^-j, j<30               beta=0.8 n=  30 resid=7.8e-14 min gap/avgw=0.7807 (at weights 9.31e-10,5.00e-01) max=222
+geometric 2^-j interleaved         beta=0.8 n=  30 resid=1.6e-14 min gap/avgw=0.8581 (at weights 1.95e-03,5.00e-01) max=614
+Lebesgue(200) + atom 0.5           beta=0.8 n= 201 resid=4.1e-13 min gap/avgw=0.7633 (at weights 5.00e-01,2.50e-03) max=2.49
+Lebesgue(200) + atom 0.05          beta=0.8 n= 201 resid=1.6e-14 min gap/avgw=0.8447 (at weights 4.75e-03,5.00e-02) max=1.23
+Lebesgue(200) + atom 0.005         beta=0.8 n= 201 resid=1.6e-14 min gap/avgw=0.9998 (at weights 5.00e-03,4.98e-03) max=1

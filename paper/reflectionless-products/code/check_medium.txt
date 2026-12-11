@@ -1,0 +1,12 @@
+beta=0.3 atom 0.5 + 300: medium-medium min ratio=1.0347 atom gaps 0.9134,0.9134
+beta=0.3 atom 0.1 + 300: medium-medium min ratio=1.0004 atom gaps 0.9236,0.9236
+beta=0.3 Cantor L=3: medium-medium min ratio=1.0201, atom-adjacent min ratio=0.9273
+beta=0.3 Cantor L=4: medium-medium min ratio=1.0202, atom-adjacent min ratio=0.9188
+beta=0.8 atom 0.5 + 300: medium-medium min ratio=1.1129 atom gaps 0.7583,0.7583
+beta=0.8 atom 0.1 + 300: medium-medium min ratio=1.0027 atom gaps 0.7859,0.7859
+beta=0.8 Cantor L=3: medium-medium min ratio=1.0707, atom-adjacent min ratio=0.8007
+beta=0.8 Cantor L=4: medium-medium min ratio=1.0733, atom-adjacent min ratio=0.7755
+beta=0.97 atom 0.5 + 300: medium-medium min ratio=1.1474 atom gaps 0.7014,0.7014
+beta=0.97 atom 0.1 + 300: medium-medium min ratio=1.0045 atom gaps 0.7353,0.7353
+beta=0.97 Cantor L=3: medium-medium min ratio=1.0935, atom-adjacent min ratio=0.7560
+beta=0.97 Cantor L=4: medium-medium min ratio=1.0981, atom-adjacent min ratio=0.7243

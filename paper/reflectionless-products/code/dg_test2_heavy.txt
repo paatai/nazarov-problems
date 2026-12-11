@@ -1,0 +1,34 @@
+/workspace/targets/reflectionless-products/code_K/../code_J/qmin.py:32: RuntimeWarning: invalid value encountered in multiply
+  out = np.sign(y) * np.abs(y) ** (-b) + phi_reg(y, b)
+atom 0.9 + medium n=100            beta=0.1 n= 101 resid=3.7e-15 min gap/avgw=0.9837 (at weights 1.00e-03,9.00e-01) max=1.3
+atom 0.9 + medium n=400            beta=0.1 n= 401 resid=1.5e-14 min gap/avgw=0.9834 (at weights 9.00e-01,2.50e-04) max=1.39
+atom 0.5 + medium n=100            beta=0.1 n= 101 resid=1.8e-15 min gap/avgw=0.9732 (at weights 5.00e-01,5.00e-03) max=1.14
+atom 0.5 + medium n=400            beta=0.1 n= 401 resid=3.1e-15 min gap/avgw=0.9714 (at weights 1.25e-03,5.00e-01) max=1.21
+atom 0.1 + medium n=100            beta=0.1 n= 101 resid=1.9e-12 min gap/avgw=0.9814 (at weights 9.00e-03,1.00e-01) max=1.04
+atom 0.1 + medium n=400            beta=0.1 n= 401 resid=6.9e-16 min gap/avgw=0.9738 (at weights 1.00e-01,2.25e-03) max=1.09
+atom 0.02 + medium n=100           beta=0.1 n= 101 resid=8.7e-16 min gap/avgw=0.9959 (at weights 9.80e-03,2.00e-02) max=1
+atom 0.02 + medium n=400           beta=0.1 n= 401 resid=1.0e-13 min gap/avgw=0.9838 (at weights 2.00e-02,2.45e-03) max=1.03
+atom 0.9 + medium n=100            beta=0.5 n= 101 resid=2.6e-15 min gap/avgw=0.9123 (at weights 9.00e-01,1.00e-03) max=2.93
+atom 0.9 + medium n=400            beta=0.5 n= 401 resid=3.6e-13 min gap/avgw=0.9097 (at weights 2.50e-04,9.00e-01) max=3.85
+atom 0.5 + medium n=100            beta=0.5 n= 101 resid=1.2e-13 min gap/avgw=0.8626 (at weights 5.00e-03,5.00e-01) max=1.69
+atom 0.5 + medium n=400            beta=0.5 n= 401 resid=4.6e-15 min gap/avgw=0.8517 (at weights 1.25e-03,5.00e-01) max=2.2
+atom 0.1 + medium n=100            beta=0.5 n= 101 resid=5.6e-13 min gap/avgw=0.9040 (at weights 1.00e-01,9.00e-03) max=1.17
+atom 0.1 + medium n=400            beta=0.5 n= 401 resid=3.9e-15 min gap/avgw=0.8643 (at weights 1.00e-01,2.25e-03) max=1.44
+atom 0.02 + medium n=100           beta=0.5 n= 101 resid=1.8e-15 min gap/avgw=0.9779 (at weights 2.00e-02,9.80e-03) max=1.02
+atom 0.02 + medium n=400           beta=0.5 n= 401 resid=6.1e-15 min gap/avgw=0.9163 (at weights 2.00e-02,2.45e-03) max=1.13
+atom 0.9 + medium n=100            beta=0.9 n= 101 resid=2.4e-14 min gap/avgw=0.8299 (at weights 9.00e-01,1.00e-03) max=5.14
+atom 0.9 + medium n=400            beta=0.9 n= 401 resid=1.0e-13 min gap/avgw=0.8227 (at weights 2.50e-04,9.00e-01) max=7.81
+atom 0.5 + medium n=100            beta=0.9 n= 101 resid=7.2e-14 min gap/avgw=0.7453 (at weights 5.00e-01,5.00e-03) max=2.19
+atom 0.5 + medium n=400            beta=0.9 n= 401 resid=6.7e-14 min gap/avgw=0.7217 (at weights 1.25e-03,5.00e-01) max=3.26
+atom 0.1 + medium n=100            beta=0.9 n= 101 resid=1.5e-14 min gap/avgw=0.8201 (at weights 9.00e-03,1.00e-01) max=1.26
+atom 0.1 + medium n=400            beta=0.9 n= 401 resid=5.7e-14 min gap/avgw=0.7444 (at weights 2.25e-03,1.00e-01) max=1.71
+atom 0.02 + medium n=100           beta=0.9 n= 101 resid=3.8e-14 min gap/avgw=0.9574 (at weights 2.00e-02,9.80e-03) max=1.03
+atom 0.02 + medium n=400           beta=0.9 n= 401 resid=5.0e-14 min gap/avgw=0.8424 (at weights 2.00e-02,2.45e-03) max=1.19
+atom 0.9 + medium n=100            beta=0.97 n= 101 resid=3.2e-14 min gap/avgw=0.8141 (at weights 9.00e-01,1.00e-03) max=5.57
+atom 0.9 + medium n=400            beta=0.97 n= 401 resid=1.6e-13 min gap/avgw=0.8058 (at weights 9.00e-01,2.50e-04) max=8.65
+atom 0.5 + medium n=100            beta=0.97 n= 101 resid=1.6e-12 min gap/avgw=0.7240 (at weights 5.00e-01,5.00e-03) max=2.27
+atom 0.5 + medium n=400            beta=0.97 n= 401 resid=1.2e-13 min gap/avgw=0.6976 (at weights 5.00e-01,1.25e-03) max=3.44
+atom 0.1 + medium n=100            beta=0.97 n= 101 resid=2.7e-14 min gap/avgw=0.8046 (at weights 9.00e-03,1.00e-01) max=1.27
+atom 0.1 + medium n=400            beta=0.97 n= 401 resid=9.7e-14 min gap/avgw=0.7222 (at weights 1.00e-01,2.25e-03) max=1.74
+atom 0.02 + medium n=100           beta=0.97 n= 101 resid=2.1e-13 min gap/avgw=0.9536 (at weights 9.80e-03,2.00e-02) max=1.03
+atom 0.02 + medium n=400           beta=0.97 n= 401 resid=8.4e-14 min gap/avgw=0.8288 (at weights 2.45e-03,2.00e-02) max=1.2

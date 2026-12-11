@@ -1,0 +1,11 @@
+/workspace/targets/reflectionless-products/code_K/../code_J/qmin.py:32: RuntimeWarning: invalid value encountered in multiply
+  out = np.sign(y) * np.abs(y) ** (-b) + phi_reg(y, b)
+Cantor L=3 K=12                    beta=0.5 n=  52 resid=3.5e-10 min gap/avgw=0.8775 (at weights 1.13e-02,3.33e-01) max=1.35
+Cantor L=4 K=12                    beta=0.5 n= 104 resid=3.5e-10 min gap/avgw=0.8628 (at weights 5.43e-03,3.33e-01) max=1.53
+Cantor L=5 K=12                    beta=0.5 n= 208 resid=3.5e-10 min gap/avgw=0.8535 (at weights 2.66e-03,3.33e-01) max=1.74
+Cantor L=3 K=12                    beta=0.8 n=  52 resid=4.3e-10 min gap/avgw=0.8007 (at weights 1.13e-02,3.33e-01) max=1.52
+Cantor L=4 K=12                    beta=0.8 n= 104 resid=4.3e-10 min gap/avgw=0.7755 (at weights 5.43e-03,3.33e-01) max=1.81
+Cantor L=5 K=12                    beta=0.8 n= 208 resid=4.3e-10 min gap/avgw=0.7592 (at weights 2.66e-03,3.33e-01) max=2.16
+Cantor L=3 K=12                    beta=0.97 n=  52 resid=4.5e-10 min gap/avgw=0.7560 (at weights 1.13e-02,3.33e-01) max=1.6
+Cantor L=4 K=12                    beta=0.97 n= 104 resid=4.5e-10 min gap/avgw=0.7243 (at weights 5.43e-03,3.33e-01) max=1.94
+Cantor L=5 K=12                    beta=0.97 n= 208 resid=4.5e-10 min gap/avgw=0.7033 (at weights 2.66e-03,3.33e-01) max=2.37

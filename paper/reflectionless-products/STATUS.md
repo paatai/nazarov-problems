@@ -1,3 +1,165 @@
+## Version 9 (draft, awaiting two paper audits)
+
+- Written by the paper writer (2026-12-11, about 07:00–07:20 UTC) from the eleventh-pass sources below; **not audited**. It incorporates the
+  coordinator's verdict on the eleventh pass (VERIFIED; `AUDIT.md`, "Coordinator's verdict, eleventh pass", 06:58 UTC): (NS) under (H1) is
+  reduced to the finite-dimensional inequality (LG_κ), which is not proved.
+- Files: `main.tex` md5 `96d2667b5eac08bb5d11b8e1480d7d2e` (579,672 bytes, 3,494 lines); `main.pdf` md5 `1f9dc0bdec5cccb2bca67929e03a1608`
+  (1,251,906 bytes), **104 pp.** (pdfinfo; v8: 96 pp.).
+- v8 backups taken before editing (v8 = git `HEAD`): `/tmp/refl_v8_backup_20261211_065635/main.tex` (md5 `120da43e1c13a64baec3fbc57989d51e`),
+  `main.pdf` (md5 `8432fafd3b58da2edcd70af9f147d24b`), `STATUS.md` (md5 `0886a316f719ba41aaf0d980da920f08`). No `v8/` directory was created:
+  the paper directory never kept old versions that way, and git history holds v8.
+- Title, `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, `pdfauthor={Curated by Paata Ivanisvili}` and the single acknowledgment sentence
+  are unchanged (checked by diff against git `HEAD`; only their line numbers moved by 2, because of two new macro lines). No other
+  company/product/model names, no e-mails; all URLs are doi.org links. No git write command was run.
+
+### Sources
+
+| Source | md5 | Used for |
+|---|---|---|
+| `targets/reflectionless-products/AUDIT.md` (eleventh pass and coordinator's verdict, lines 382–end) | `6cc370961d2ee32f79c39f6c69ef33f6` | verdict; what is two-pass, what is †; fixes F1–F7 |
+| `targets/reflectionless-products/constructor_K.md` | `656e678aaf69a76ef7e8c8c0dfb7578f` | K.1, K.2, K.3, K.6(b), K.7, K.8, K.9′, K.9 failure, K.10, model problem, numerics |
+| `targets/reflectionless-products/audit_hostile_K.md` | `509a0dd91708703ca29f04d3f5839644` | F1–F7, jump formula (consistency remark), what it checked, its reproduction, literature |
+| `targets/reflectionless-products/blind_reconstruction_K.md` | `08f8c11dae8a142f9ce7c098d69dd541` | proofs of R1, R2 (incl. continuous mapping lemma), R5 (b)⇒(c), ρ_2 ≥ ρ_β; stronger R3; 450-config remark |
+| `targets/reflectionless-products/blind_statements_K.md` | `03895627b11309cecee83d58cb6b94f1` | what the blind was given (R1–R5, R6 optional) and its packet |
+| `targets/reflectionless-products/code_K/` (24 files) | see table below | item (t), Remark 16.16 |
+| `targets/ROLES.md` | `75d172d33b685f923181b853a76e43d5` | writing rules |
+
+### Numbering map (constructor K item → paper label, v9 number)
+
+| K item | paper | marker |
+|---|---|---|
+| straddle function X_ν, energy 𝒲_ν | eq. (16.1) `eq:straddleX`; 𝒲_ν is renamed `\cE_\nu` (𝓔_ν), since `\cW` already denotes a class of functions in §14 | — |
+| K.1 (straddle characterization) | Proposition 16.2 `prop:straddlechar`, with (16.3) `eq:PiX` (Π_ν(G) = ∫G′X_ν) | none; the jump formula after it (audit's consistency remark) † |
+| K.2 (upper bounds from X ≤ 𝓔) | Remark 16.4(a) `rem:straddlebounds` (statements only, with the F1 restrictions r ≤ 1/8, \|I\| ≤ 1/16) | † |
+| K.3 (Cantor obstruction) | Remark 16.4(b) | † |
+| K.4 (PLG ⟹ (H1), ν_na ≤ M m₁) | Lemma 16.5 `lem:PLG` (blind's proof; credit [Ma, Chapters 2 and 8]) | none |
+| blind's continuous mapping lemma | Lemma 16.6 `lem:contmap` (blind's proof; the same u.s.c.-envelope argument is Step B of K.5, checked by the audit) | none |
+| K.5 / R2(a) | Lemma 16.7 `lem:discreteapprox` (blind's proof) | none |
+| K.5′ / R2(b) | Lemma 16.8 `lem:PLGlimit` (blind's proof) | none |
+| gap balance (5.1) | eq. (16.9) `eq:gapbalance` | none |
+| K.7 / R3 (λ ≥ 1/(1+m)) | Lemma 16.10 `lem:DMP` (constructor's proof; credit [GK]) | none |
+| stronger R3 (λ = 1, blind only) | Remark 16.11 `rem:DMPstrong` (proof idea of the blind) | † |
+| K.6 + K.8 / R4(a),(b) | Theorem 16.12 `thm:LG`; (LG_κ) = tagged display `eq:LG` | none |
+| §6 "continuum form of PLG" (hostile only) | sentence "Conversely, …" after Theorem 16.12 | † |
+| K.6(b) (punctured energies) | Remark 16.13 `rem:punctured` | † |
+| K.9′ / R6 (odd multiples W = (2p−1)m) | Lemma 16.14 `lem:atomgap` (constructor's proof; blind's ρ_β = (1−β)(1−7^{−β})2^{β−1} and its proof) | none, except the value of ρ_β † (the write-up's constant c_β/(2^{2−β}/(1−β)+2C_0) differs; the audit checked that one) |
+| K.9′ for all multiples (F6) | paragraph after the proof of Lemma 16.14 | † |
+| circularity, K.9 packing failure, depletion, model problem | Remark 16.15 `rem:circular` | the small-γ limit of ρ_2 and the packing failure † |
+| K.10 and the K.8 runs | Remark 16.16 `rem:LGnum`; item (t) of §17.3 | [numerical] |
+| (LG) as an open statement | §17.1, after the paragraph "Two questions about the measures of Theorem ND…" (unnumbered, in the style of (NS) and (H1-loc)) | its numerical sentence [numerical] |
+
+Other renumbering: the old Section 16 (open problems) is now Section 17; §§16.1–16.3 → §§17.1–17.3; Lemma 16.2, Remark 16.3, Lemma 16.4
+(`lem:freefield`, `rem:poly`, `lem:slabatom`) and all equations (16.x) of the old Section 16 → 17.x. Problems and the conjecture keep their
+numbers (own counters). Sections 1–15 are not renumbered.
+
+### Changes by place
+
+1. Preamble: macros `\cE` (𝓔) and `\TT` (𝕋).
+2. Abstract: one sentence after "…a slab that carries a continuous density." (the reduction to a linear gap bound in finite periodic
+   configurations, which holds numerically; constant stress and discrete maximum principle).
+3. §1.10: new closing paragraph on Section 16 (Proposition 16.2, Lemma 16.7, Theorem 16.12, Lemma 16.10, Remark 16.16, (LG) in §17.1).
+4. §1.11: new closing paragraph (method; credits [IK], [GK], [Ma]; which parts follow the write-up and which the blind; novelty per the audit's
+   literature search).
+5. §1.12: one sentence on the ninth version; in the list of open questions, "(… and with it, it can if the gap law (LG_κ) holds, by Theorem 16.12)".
+6. §1.13: "There were eleven passes … the tenth and eleventh passes are described below"; new paragraph "Results added in version 9" (audit:
+   no fatal error, VALID WITH FIXES, what it checked, F1, F3–F7 as applied, F2 not applicable; blind: R1–R6 with its isolated packet — paper v8,
+   write-up of the tenth pass and its programs, the statements, its role; did not see constructor_K, code_K, the audit, AUDIT.md or the notes —
+   all proved, R3 stronger; what is two-pass and what is checked by at most one check). Markers paragraph: Sections gaps–LG, versions 4 to 9.
+7. §1.14: one sentence on Section 16.
+8. New Section 16 "A reduction of (NS) under the energy condition" (§§16.1–16.5, pp. 86–93), inserted before the open-problems section.
+9. Section 17 intro: "after the ninth version"; (LG) concerns finite configurations and would refute (NS).
+10. §17.1: in the (NS) discussion, "Theorem 16.12 reduces the existence of a counterexample to the statement (LG) below, which holds
+    numerically"; after "Two questions…": lead-in, the statement (LG) (gap ≥ κ(c+c′)/(2M_n) next to particles heavier than 2^{−n},
+    M_n = 2 − 2^{−n}), and its consequences ((NS) false; ν_na absolutely continuous with bounded density, |S| > 0, so (O1) answered for this
+    measure; Lemma 16.10 makes (LG) the only missing input; numerics; circularity; continuum form).
+11. §17.3: the intro sentence mentions item (t); new item (t) (eight scripts and sixteen outputs; the rerun).
+12. Bibliography: [GK] and [IK] added (see verification below). [Ma] was already present.
+13. `code/`: the 24 files of `code_K/` copied byte-identically (`cmp` clean; 113 → 137 files; all < 1 MB). `qmin.py` was already present and is
+    identical to `code_J/qmin.py` (md5 `343c719f9f8bdd762037efd2f67a83b8`); the scripts insert `../code_J` into `sys.path`, which does not exist
+    under `code/`, but Python also searches the script's own directory, where `qmin.py` is, so they run unchanged.
+
+### Fixes F1–F7 of the hostile audit K (as applied)
+
+F1: Remark 16.4(a) states the product bound for 0 < r ≤ 1/8 and the Frostman bound for |I| ≤ 1/16. F2: concerns K.2(f)(ii), which is not
+reproduced (§1.13 says "one further fix concerns a bound of the write-up that is not reproduced here"). F3: Remark 16.4(b) speaks of arguments
+that use only an upper bound for the straddle function. F4: Theorem 16.12(a) concerns ν = T_#ν⋆ for the limit minimizer T, which has properties
+(i)–(v) of Theorem ND (the proof explains why Theorem ND holds for every minimizer). F5: Remark 16.16 says the minimum is attained at a gap
+between the atom of weight 1/2, at r₁ = 0, and a particle of weight 2^{−n} (checked: the `(atoms 0,1)`/`(atoms 1,0)` labels of `k8_test.py` are
+kinds, 0 = medium, 1 = r₁). F6: Lemma 16.14 for odd multiples; the general form (2 − m/μ_r) as a † paragraph. F7: [IK] credited for
+Proposition 16.2, [GK] for Lemma 16.10, [Ma] for Lemma 16.5 (stated as standard).
+
+### Bibliography verification
+
+- [IK] J. H. Irving and J. G. Kirkwood, "The statistical mechanical theory of transport processes. IV. The equations of hydrodynamics",
+  J. Chem. Phys. 18 (1950), no. 6, 817–829, doi:10.1063/1.1747782 — verified against the Crossref record of the publisher (AIP Publishing).
+- [GK] A. Georgakopoulos and M. N. Kolountzakis, "On particles in equilibrium on the real line", Proc. Amer. Math. Soc. 145 (2017), no. 8,
+  3501–3511, doi:10.1090/proc/13492 — verified against the Crossref record (AMS; published online 2017-02-15) and arXiv:1604.01649v1
+  (abstract: equilibria of identical particles with a distance-dependent repelling force are arithmetic progressions on the circle, and on
+  the line if the maximal or minimal gap is finite/positive and attained). No theorem numbers of [GK] are cited (not verified).
+- [Ma] (existing): the chapter citation "Chapters 2 and 8" for Lemma 16.5. Crossref chapter DOIs of the book confirm Chapter 8 = "Energies,
+  capacities and subsets of finite measure" (pp. 109–125) and Chapter 1 = "General measure theory"; Chapter 2 = "Covering and
+  differentiation" is inferred from the sequence of chapter records, not read directly. Auditors may want to confirm.
+- The 2023 survey mentioned by the audit's literature search is not cited.
+
+### Items for the auditors
+
+1. Proposition 16.2, (a)⇒(b): uses Steps 1–3 of the proof of Lemma 15.4 with the hat function χ (periodization G − c); the audit's "most
+   dangerous step 3".
+2. Lemma 16.6 is stated with E a Borel set of full λ-measure and continuous convergence at points of E; the proof is the blind's.
+3. Lemma 16.10: the bound φ ≤ λ(1−m)/2 ≤ h_γ uses λ ≤ 1 (mean ratio 1); the domain of τ_γ is the open interval (0, 1−γ) (τ_γ(0) would be
+   −Φ₁(γ) with the convention Φ₁(0) = 0; all arguments used are positive).
+4. Theorem 16.12(a) is stated for an arbitrary choice of non-atoms x_{n,i} ∈ I_{n,i} and an arbitrary enumeration of the atoms; (b) uses
+   r₁ = 0 nowhere (the numerics use the enumeration 0, 1/2, 1/3, 2/3, 1/4, …).
+5. Lemma 16.14: the first statement is derived from the second by the reflection t ↦ −t and the case split of the write-up; the second
+   statement is R6 (with the hypothesis "every other gap has ratio ≥ λ′" made explicit). The value of ρ_β is the blind's (†).
+6. Remark 16.16: all numbers were rechecked against the stored outputs (n = 8–11 minima; max field residual 3.5e-10, ≤ 9.6e-12 for n ≥ 3;
+   medium minimum 1.0081; PLG constants 2.128, 2.374, 2.853, 2.964; punctured energies 2.1689, 2.1874, 2.2003, 2.2094 for β = 0.5; the
+   excluded run of `dg_test2_random.txt`/`dg_refine_random.txt`; `dg_refine_atom.txt` extrapolations; `dgmin_test.txt` 0.9749;
+   adversarial minima 0.868, 0.768, 0.741).
+7. No ‡ marker was needed in the new material: the connecting steps added in writing (normalization of the weights, the reflection, the
+   distinctness of the x_{n,i} modulo 1, Theorem ND for every minimizer, which is the blind's R4.1 observation) are routine or come from
+   one of the two checks; auditors may disagree.
+
+### Code added (`code/`, byte-identical to `code_K/`)
+
+| file | md5 |
+|---|---|
+| `k8_test.py` | `9d27d89b8c82109fbe98cb8b46992fa2` |
+| `k8_test_b0.2.txt` | `12361ca828eac703d40b1eadc0dd05d3` |
+| `k8_test_b0.5.txt` | `ba67ac2c2411a153be39d27435a094be` |
+| `k8_test_b0.9.txt` | `9b1a9337eb70a2a79a8c84e8bbe71cd4` |
+| `k8_test_b0.97.txt` | `7287b4dac3473f98e0fcbbcb562a8e15` |
+| `dg_test.py` | `86f1a314b96b3a32759b886ce696f0ee` |
+| `dg_test_run1.txt` | `e48fe1b098851993f661f30e9da0cb0a` |
+| `dg_test2.py` | `ab76a49003ff3d8aede60fcc0af295b2` |
+| `dg_test2_heavy.txt` | `02eb826b77c4a5211cf776b36fb987e2` |
+| `dg_test2_random.txt` | `0df84990640846708b0d4ff3fb948c72` |
+| `dg_test2_cantor.txt` | `e779f1cabb0bd34850246ffa5fd49e3f` |
+| `dg_refine.py` | `31de06048d0b62ece953fe23fb8fb5a3` |
+| `dg_refine_atom.txt` | `44b8177e638335408df0b0c36813f153` |
+| `dg_refine_random.txt` | `5e770bf6eef06e800e27157165b533fd` |
+| `check_medium.py` | `a80159d50d2350ae56b6539c381fa074` |
+| `check_medium.txt` | `874760cb8501e2fa2ed21207be035566` |
+| `dgmin_test.py` | `80244b8faeeab759abb308d13b64018b` |
+| `dgmin_test.txt` | `8036883b895c6a3c54d360b39a2c05a5` |
+| `dg_adversarial.py` | `7bae05286efce815d9129529243678e0` |
+| `dg_adv_b05_n8.txt` | `14d2f0c4e1b928bebcbb91acc1b8c8a0` |
+| `dg_adv_b09_n8.txt` | `7313157cabc7d4d08c8211c11b38fdb4` |
+| `dg_adv_b09_n14.txt` | `20f6a4a94e3f2563b81cfeeb7a8bac45` |
+| `k9p_check.py` | `ada8785a712609545f6e75113e899dbe` |
+| `k9p_check.txt` | `527a8dd4a1ddbaad15dccbbf317fb0c4` |
+
+Rerun (nice 10, ≤ 2 threads): copies of `qmin.py` (from `code/`), `k8_test.py`, `dg_test.py`, `dg_refine.py` in `/tmp/refl_v9_rerun`;
+`python3 k8_test.py 0.5 11` (under one second) reproduced `k8_test_b0.5.txt` byte for byte (stdout; one RuntimeWarning of `qmin.py` on
+stderr, as in the stored `dg_refine_*.txt` files). The other scripts were not rerun.
+
+### Build
+
+Fresh directory `/tmp/refl_v9_build6_*` (path in `/tmp/refl_v9_work/builddir`), four passes of
+`SOURCE_DATE_EPOCH=1796791200 FORCE_SOURCE_DATE=1 nice -n 10 pdflatex -interaction=nonstopmode -halt-on-error main.tex`: 0 errors, 0 warnings,
+0 overfull or underfull boxes, 0 undefined references, 0 multiply defined labels, no '??' in `pdftotext` output; Author 'Curated by Paata
+Ivanisvili', Creator and Producer empty; 104 pages. `main.pdf` copied back; `main.tex` in the build directory is byte-identical to the paper's.
+
 ## Version 8: FINAL (2026-12-11 05:36 UTC) — both v8 auditors confirmed revision 1 (PASS, PASS)
 
 Audit 1 confirmation (`AUDIT_paper_1_v8.md`): PASS — R1–R3 and O1 verbatim, R4 and R5 in the other auditor's wording correct; the 10 changes on 7 lines match the
