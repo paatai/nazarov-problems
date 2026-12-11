@@ -1,4 +1,11 @@
-## Version 12, revision 1 (coordinator, 2026-12-11 12:20 UTC) — awaiting confirmation by both auditors
+## Version 12: FINAL (2026-12-11 12:24 UTC) — both v12 auditors confirmed revision 1 (PASS, PASS)
+
+Audit 1 (`AUDIT_paper_1_v12.md`): PASS WITH FIXES (R1), revision 1 PASS. Audit 2 (`AUDIT_paper_2_v12.md`): PASS, revision 1 PASS. Both rebuilt PDFs byte-identical to
+the committed one. Final files: `main.tex` md5 `6af926be8e866a36f2b8d4c1e621c530`, `main.pdf` md5 `240030e8df284e0deaceb240e4e8cac5`, 131 pages. Title unchanged.
+Version 12 adds Section 19 (the fourteenth pass: no k-reflectionless measure has a singular continuous part; (H1) near two-sided points iff the atom–atom energy is
+locally finite).
+
+## Version 12, revision 1 (coordinator, 2026-12-11 12:20 UTC) (confirmed)
 
 Audit 2 (`AUDIT_paper_2_v12.md`, md5 03238273bd29f6a49d85a774ceb8ae1c): PASS, no required fix (4 optional wording suggestions, not adopted). Audit 1
 (`AUDIT_paper_1_v12.md`, md5 f5de393922c51712f08d73c447725742): PASS WITH FIXES, one required fix R1 (the clause after Corollary 19.14 saying that Theorem 19.13 gives no

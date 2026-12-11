@@ -312,3 +312,38 @@ Each was built with four passes, with the same command and environment as above.
 
 In the optional build, the O1 paragraph renders with the (‡) marker, and the citation reads "[Ho, §18.1, Theorems 18.1.16 and 18.1.24]".
 These md5s are those of my scratch builds; the writer's final PDF will differ if the wording differs.
+
+## Confirmation of revision 1
+
+**PASS.**
+
+Revision 1 is commit a153e5a7: `main.tex` md5 6af926be8e866a36f2b8d4c1e621c530, `main.pdf` md5 240030e8df284e0deaceb240e4e8cac5, 131 pages.
+I checked the working copy and `git show a153e5a7` and found the same md5s. The other auditor's report was not opened.
+
+**The change.** `git diff 21af638f a153e5a7 -- main.tex` changes exactly one line, l. 3913, the paragraph after Corollary
+`cor:H1atoms`. The revised `main.tex` is byte-identical (`cmp`) to my scratch copy `/tmp/refl_v12_audit1_fix_required/main.tex`. That copy
+is 21af638f with R1 applied verbatim by `code_audit1_v12/apply_fixes.py`. So revision 1 is R1 verbatim and nothing else.
+- The false clause is gone: "we have no such reduction" and "gives no bound for the density" each occur 0 times.
+- The new sentence, "At a point of $A'$ that $\nu$ charges on one side only, Corollary~\ref{cor:H1atoms} does not apply as stated.", is
+  true. In the PDF it reads "Corollary 19.14 does not apply as stated."
+- The sentence is consistent with the (H1-loc) paragraph of Section 20 ("not covered by this reduction", which refers to Corollary 19.14 as
+  stated).
+- Not adopting O1–O3 is acceptable. They were optional. Without them the paper understates what Theorem 19.12 gives at one-sided points
+  inside the hull of supp ν, but it states nothing false.
+
+**Build.** The source was `git show a153e5a7:…/main.tex` in the fresh directory `/tmp/refl_v12_audit1_rev1_121850`. I ran four passes of
+`SOURCE_DATE_EPOCH=1796791200 FORCE_SOURCE_DATE=1 nice -n 10 pdflatex -interaction=nonstopmode -halt-on-error main.tex`.
+- All four passes exited with 0.
+- 0 errors.
+- 0 warnings: no "warning" line other than the package line `infwarerr`; the "rerun" lines are all `rerunfilecheck` lines.
+- 0 overfull and 0 underfull boxes.
+- No undefined or multiply defined references.
+- `pdftotext`: 0 occurrences of `??`.
+- 131 pages; `pdfinfo` Author "Curated by Paata Ivanisvili".
+- **md5 240030e8df284e0deaceb240e4e8cac5, identical to the committed `main.pdf`** (and to my earlier scratch R1 build).
+
+**Formalities.** `\title`, `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, `pdfauthor` and the acknowledgment sentence are
+byte-identical to v11. There are no URLs except doi.org.
+
+**A note on §3(e) of this report.** One line there was reworded after submission for the naming rule. Its meaning is: "the names in the
+acknowledgment sentence occur nowhere else in `main.tex`". This was checked, and it remains true for revision 1, since only l. 3913 changed.

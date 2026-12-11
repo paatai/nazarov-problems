@@ -211,3 +211,48 @@ Each old string occurs exactly once in `main.tex` (checked).
 5. Hörmander TOC and §18.1 contents (web lookup of the reprint).
 6. Formalities greps and comparison with v11.
 7. Four-pass reproducible build and comparison with the committed PDF.
+
+## Confirmation of revision 1
+
+2026-12-11, 12:18–12:25 UTC. Revision 1: commit a153e5a7, `main.tex` md5 `6af926be8e866a36f2b8d4c1e621c530`, `main.pdf` md5
+`240030e8df284e0deaceb240e4e8cac5`, 131 pp. I did not open the other auditor's report.
+
+**Verdict: PASS.**
+
+**The change.** `git diff 21af638f a153e5a7 -- main.tex` changes one line (`2 +-`). The word diff shows only one replacement, in the paragraph after
+Corollary 19.14: "Theorem~\ref{thm:noSC} gives no bound for the density, and we have no such reduction." becomes "Corollary~\ref{cor:H1atoms} does not
+apply as stated." Nothing else in `main.tex` changed.
+
+**The new sentence is correct.** Corollary 19.14 assumes \(\nu((x-\varepsilon,x))>0\) and \(\nu((x,x+\varepsilon))>0\) for every \(\varepsilon>0\). At a point of \(A'\) that
+\(\nu\) charges on one side only, this hypothesis fails, so the corollary does not apply as stated.
+
+**The old clause was indeed too strong.** Theorem 19.12 needs only \(\nu((a,a'))>0\) and \(\nu((b',b])>0\). Take any \(x\) with \(\nu((-\infty,x))>0\) and
+\(\nu((x,\infty))>0\). Choose \(a'<x<b'\) with \(\nu((-\infty,a'))>0\) and \(\nu((b',\infty))>0\), and then, by Lemma 19.1(a), a good window \((a,b]\) with
+\(\nu((a,a'))>0\) and \(\nu((b',b])>0\). Theorem 19.12 then gives \(\nu_{\rm na}\le C\,m_1\) near \(x\), and the proof of Corollary 19.14 gives the reduction there.
+So a one-sided point of \(A'\) with mass of \(\nu\) somewhere on its empty side is covered after all. Only at points with \(\nu((-\infty,x))=0\) or
+\(\nu((x,\infty))=0\), such as \(x=0\) for the half-line measures of Theorem L, does the paper give no bound. The old wording "we have no such reduction"
+was therefore false in general.
+
+My first report did not flag this. Its sentence "the paragraph after Corollary 19.14 says so explicitly", in (c), referred to the old wording and is
+superseded. The mathematical checks of (a) are unaffected.
+
+**Consistency.** I grepped the full file for "one side", "one-sided", "both sides", "two-sided", "every left and every right", "no bound", "not covered"
+and "locally bounded". Every other statement claims the density bound or the reduction only at two-sided points: §1.10 (line 600), §1.12 (line 632),
+§17 (line 3480), the intro of Section 19 (line 3659), Theorem 19.13, Corollary 19.14 and Corollary 19.15 (line 3920). These are true, though weaker than
+what Theorem 19.12 gives. The Section 20 sentence (line 3967), "a point of \(A'\) that \(\nu\) charges on one side only is not covered by this reduction",
+refers to Corollary 19.14 as stated and agrees with the new sentence. No sentence now claims that no bound or no reduction exists at one-sided points.
+`lem:onesided` (§14) concerns points outside \(A'\) and is unaffected. Nothing is inconsistent with the revision.
+
+**Optional (not required).** The proofs give the local bound of Theorem 19.13 and the reduction of Corollary 19.14 at every \(x\) with \(\nu((-\infty,x))>0\)
+and \(\nu((x,\infty))>0\), by the argument above. Stating this, possibly also at line 3967, would be an addition in writing (‡).
+
+**Clean build.** Fresh directory `/tmp/refl_v12r1_audit2_121923`, with `main.tex` taken from `git show a153e5a7:…` (md5 `6af926be…`). Four passes of
+`SOURCE_DATE_EPOCH=1796791200 FORCE_SOURCE_DATE=1 nice -n 10 pdflatex -interaction=nonstopmode -halt-on-error main.tex`, each with exit code 0.
+
+Result:
+- 0 errors and 0 warnings (the only "warning" match is `infwarerr`);
+- 0 undefined or multiply defined references; no rerun request (only `rerunfilecheck` info lines);
+- 0 overfull and 0 underfull boxes; no `??` in `pdftotext`;
+- 131 pages; `pdfinfo` Author "Curated by Paata Ivanisvili";
+- **md5 `240030e8df284e0deaceb240e4e8cac5`, byte-identical (`cmp`) to the committed `main.pdf` and to `git show a153e5a7:…/main.pdf`**;
+- the PDF text contains "Corollary 19.14 does not apply as stated." and no longer contains "gives no bound for the density".
