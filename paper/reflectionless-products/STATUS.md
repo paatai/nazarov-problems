@@ -1,3 +1,215 @@
+## Version 8: written, not yet audited (2026-12-10, paper writer)
+
+- Written by the paper writer from the tenth-pass sources below; **not audited**. It incorporates the coordinator's verdict on the tenth
+  pass (VERIFIED; `AUDIT.md`, "Coordinator's verdict, tenth pass"): statement (NS) without (H1) is false. The eighth and ninth passes
+  (unaudited) are not used; the paper only says, in §1.13, that there were ten passes and that the eighth and ninth were not audited and
+  are not used.
+- Files: `main.tex` md5 `c2aa5bf7b15e9ca65f338ca1a5cf8ab4` (526,308 bytes, 3,283 lines); `main.pdf` md5 `29727609c0fdf8047ec036c6fef87afa`
+  (1,169,360 bytes), **96 pp.** (pdfinfo; v7: 86 pp.).
+- v7 backups taken from git `HEAD` before editing: `/tmp/refl_v7_backup_20261211_044011/main.tex` (md5 `dba85253df4256a2d16c12f68c498253`),
+  `main.pdf` (md5 `0786e93f6478e2487e9b0a417ccc0cbf`), `STATUS.md` (md5 `35f3f9b7b90eb25ef450a89b376fdbf7`).
+- Title unchanged: 'Reflectionless measures for Riesz transforms of codimension smaller than one: product measures and concentric spheres'.
+- Formalities: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, `pdfauthor={Curated by Paata Ivanisvili}`; the prescribed acknowledgment
+  sentence once (unnumbered Acknowledgments subsection, unchanged from v7); no other company/product/tool names (no names of numerical
+  libraries either), no e-mails, no affiliations; all URLs are doi.org links (the NVY preprint is cited as arXiv:0711.0948, without a URL).
+
+### Sources
+
+| Source | md5 | Used for |
+|---|---|---|
+| `targets/reflectionless-products/AUDIT.md` (from "Tenth pass" to the end) | `05b77873a0866aeaaadfba50c3bb75c8` | verdict, what is two-pass, what is †, fixes F1–F5 |
+| `targets/reflectionless-products/constructor_J.md` | `b1d23aa0799102b6bb94d8327c591ea1` | J.2, J.3, J.4, J.5/J.6, O3 example, quantile formulation, numerics |
+| `targets/reflectionless-products/audit_hostile_J.md` | `1e41393fd6fff713b16b6b2192ac694d` | F1–F5, C1, C2, literature (Ventevogel, Sandier–Serfaty, Sodin–Yuditskii, NVY) |
+| `targets/reflectionless-products/blind_statements_J.md` | `c80bf84470c4d703e0ae51e0424a726a` | the two statements given to the blind (R1, R2) |
+| `targets/reflectionless-products/blind_reconstruction_J.md` | `91fcfd3b95397113421fbafb6721e59f` | Lemmas 1–3′, Prop. 4, Lemma 5, Thm 6, Lemma 7, Example, Remark 8(b) (followed in §15.1–15.3) |
+| `targets/reflectionless-products/NOTE.md` | `f966b23291f9b325723732e5d2f38257` | definitions, status lines |
+| `targets/ROLES.md` | `75d172d33b685f923181b853a76e43d5` | writing rule, author line, acknowledgment, owner directive on constants |
+| `code_J/`, `code_hostile_J/`, `code_blind_J/` | see "Code added" | numerics item (s), Remark 15.15 |
+
+Bibliographic data were checked on the publishers' pages (via doi.org) before citing: [Ve] Physica A 92 (1978), no. 3–4, 343–361,
+doi 10.1016/0378-4371(78)90136-X; [SS] Probab. Theory Related Fields 162 (2015), no. 3–4, 795–846, doi 10.1007/s00440-014-0585-5, the
+periodic convexity argument is **Proposition 4.3** ("Minimization in the periodic case") of the published version; [SY] J. Geom. Anal. 7
+(1997), no. 3, 387–435, doi 10.1007/BF02921627; [NVY] arXiv:0711.0948 (2007), title as on the arXiv listing. No third-party paper was stored
+in the repository.
+
+### Name map
+
+| Tenth-pass name | Paper (v8) |
+|---|---|
+| blind: R1 / R2, Theorem 6 (i)–(v), Example | Theorem ND (i)–(v) (§1.10) and the examples after it; proof in §15.3 |
+| blind: Remark 8(a) (ℝ^d) | paragraph after Theorem ND (via Theorem A and Theorem IP*) |
+| blind: Remark 8(b); constructor: J.2 with n = 1 | Theorem PS (§1.10); proof in §15.3 |
+| blind: Lemma 1 (F, F₀); constructor: J.A (Ṽ) | Lemma 15.1, potential 𝒱 (`\cV`), bound (15.2) |
+| blind: Π_ν(G), Lemma 2 (periodic criterion) | (15.3), Lemma 15.4 |
+| blind: Lemma 3, Lemma 3′, energy 𝓔 | Lemma 15.5, energy 𝓘 (`\cI`), class 𝒯 (`\cT`), reference measure ν⋆ (`\nu_\star`) |
+| blind: Proposition 4 | Proposition 15.6 |
+| blind: Lemma 5 (no merging) | Lemma 15.7 |
+| blind: Lemma 7 | Lemma 15.8 (= first statement of † Lemma 14.26 (Asecond), re-proved) |
+| constructor: quantile class 𝒦_C, J.E, Remark J.4 (F1) | † Remark 15.9 |
+| constructor: J.C2(iii) (uniqueness) | † Lemma 15.10 (proof ‡, transcribed to rearrangements) |
+| constructor: J.2 (several slabs, (H1)) | † Theorem 15.11 (proof ‡, transcribed) |
+| constructor: J.3 (+ F2, F3) | † Theorem 15.12 and the paragraph after it (Theorem D globally) |
+| constructor: J.5, J.6 (+ F4) | † Remark 15.13 |
+| constructor: O3 non-uniqueness example | † Remark 15.14 (the non-minimality argument is ‡) |
+| constructor §11, hostile §7, blind numerics | [numerical] Remark 15.15 and item (s) of §16.3 |
+| (NS) of v7 | (NS) of §16.1, now stated under (H1) |
+
+### Numbering changes
+
+- New §1.10 "Nowhere dense supports" (label `subsec:eighthresults`): Theorem ND, equation (1.7) = condition (★) (`eq:star`), Theorem PS.
+  Old §§1.10–1.13 (Method, Scope, Verification, Organization) are now §§1.11–1.14. Equation numbers after (1.6) in §1 are unchanged
+  (there were none after §1.9).
+- New Section 15 "Measures with nowhere dense support" (`sec:nowheredense`): §15.1 (Lemma 15.1, (15.2), (15.3), Lemma 15.4), §15.2
+  (Lemma 15.5, Proposition 15.6, Lemma 15.7, Lemma 15.8), §15.3 (proofs of Theorems ND and PS), §15.4 (Remark 15.9, Lemma 15.10,
+  Theorems 15.11 and 15.12, Remarks 15.13–15.15). The old Section 15 (open problems) is now Section 16 (§§16.1–16.3); its numbered
+  items keep their numbers (Problems 1–6 and the conjecture as before; Lemmas 15.x → 16.x, e.g. Lemma 16.4 = slabatom).
+- New bibliography entries [NVY], [SS], [SY], [Ve]. New macros `\Q`, `\cV`, `\cI`, `\cT`.
+
+### Changes, by place
+
+1. Abstract: the open question "whether a reflectionless product measure can give positive mass to the hyperplanes at which weighted
+   hyperplanes accumulate from both sides" is replaced by the construction (answer yes, for every s ∈ (d−1,d), periodic, support with empty
+   interior) and the atom + slab measures; the remaining open list now asks this question only under the local integrability condition.
+   Keywords: + monotone rearrangement, nowhere dense support.
+2. §1.1: the list of what the class contains adds periodic mixed measures and the measures that charge the accumulation hyperplanes.
+3. §1.8 end: "the question whether ν(A′) can be positive remains open also without (H1)" → "without (H1), ν(A′) can be positive (Theorem ND)".
+4. §1.10 (new): Theorem ND, examples, consequence in ℝ^d, the answer to the v7 abstract question, (NS) false without (H1), open under (H1);
+   Theorem PS and the answer to the periodic sub-question after Problem 4 (mixed); † summaries of Theorems 15.11 and 15.12.
+5. §1.11 (Method): new paragraph on the variational construction, the credits (McCann, Carrillo–Chipot–Huang, Ventevogel, Sandier–Serfaty
+   Prop. 4.3), novelty "new as far as we can tell" with the hostile audit's literature search, and the closest analogues [SY], [NVY]
+   (Cauchy kernel, spectral notion; do not transfer since T*(iii) forces an atom at a bounded gap).
+6. §1.12 (Scope): a sentence on the eighth version; the open list now says "under (H1)" and adds the two questions about the measures of
+   Theorem ND; the mixed-configuration evidence is described as evidence on the shape of configurations whose existence is now proved.
+7. §1.13 (Verification): "checked in passes … There were ten passes. The eighth and ninth passes were not audited, and nothing from them is
+   used"; new paragraph "Results added in version 8" (blind's clean access and own construction, audit's checks, F1–F5 and C1, C2 applied,
+   what is two-pass, what is †, what is ‡); Markers paragraph extended to §1.10, Section 15 and version 8.
+8. §1.14 (Organization): Section 15 added.
+9. Section 15 (new), see Numbering.
+10. Section 16 intro: the remaining open questions after the eighth version: (NS) under (H1), (H1-loc), and the questions about Theorem ND.
+11. (NS) restated under (H1). Discussion: the v7 form without (H1) is false by Theorem ND; Corollary 14.13 (structureH1free) keeps ν|_{A′}
+    and is consistent with Theorem ND (F5: it is not called false); if a measure of Theorem ND satisfies (H1) then (NS) is false, if one fails
+    (H1) then (H1-loc) is false; "We know no argument and no counterexample" now "Under (H1) …"; the nowhere-dense scenario is realized
+    without (H1).
+12. New paragraph after (H1-loc): the two open questions ((H1) for the examples; absolutely continuous vs singular non-atomic part), the
+    † reduction to uniform finite-level bounds (F4), the [numerical] evidence.
+13. Problem mixed paragraph: periodic examples now given (Theorem PS; † Theorem 15.11); the question of a singular part that is not purely
+    atomic remains, with the measures of Theorem ND as candidates without (H1).
+14. §16.2 (mixed configurations): intro and the last sentence updated (existence proved; † Theorem 15.11 with n = 1 gives even measures of the
+    form of Lemma 16.4 (slabatom) with ρ continuous and positive; boundedness of ρ and every l not proved; no identification with the
+    computed solutions).
+15. Remark 4.4 (global)(b): "A possible global description, not claimed" → "A global description", with a † sentence pointing to
+    Theorem 15.12 and the global form of Theorem D(ii) (F3: only over the configurations in U).
+16. §16.3: intro sentence + new item (s).
+
+### Markers
+
+- Unmarked (both checks): Theorem ND (all parts, examples, consequence in ℝ^d), Theorem PS, Lemmas 15.1, 15.4, 15.5, 15.7, 15.8,
+  Proposition 15.6, the proofs in §15.3, the Borel measurability of A″ (hostile C1), and the statement (H1) in Theorem PS (the last
+  statement of Proposition FE, two-pass, applied to a measure with locally finite atoms; elementary, unmarked).
+- † (hostile audit only): Remark 15.9, Lemma 15.10, Theorems 15.11 and 15.12, the paragraph after Theorem 15.12 (Theorem D globally),
+  Remarks 15.13 and 15.14, and every sentence elsewhere that rests on them (§1.10, Problem mixed paragraph, §16.2, Remark global(b), the
+  paragraph after (H1-loc)).
+- ‡ (new in the paper; see next list).
+- [numerical]: Remark 15.15, item (s), the evidence sentence after (H1-loc).
+
+### Proof details new in the paper (‡)
+
+1. Lemma 15.4, Step 2: the terms with |m| > M_N are handled by counting: for |m| ≥ N + R₁ the inner sums vanish, and the fewer than
+   4R₁ + 2 remaining values of m contribute O(R₁²‖g‖_∞ ν(C₀)² (M_N − 1)^{−β}). The blind's Step 4 instead rewrites these terms through
+   the field k(gν) on {|i(t)| > M_N + R₁} (using the mean-zero condition again). Both are elementary; Steps 1 and 3 are the blind's.
+2. Lemma 15.1: 1-periodicity of 𝒱 is derived from 𝒱′ = −Φ₁ on ℝ∖ℤ (the derivative of 𝒱(·+1) − 𝒱 vanishes; the constant is 0 at −½ by
+   evenness) instead of the blind's telescoping of partial sums. Strict convexity on [0,1] (from Lemma 3.6(iii)) is added; it is used only
+   in the † results.
+3. Lemma 15.10 (proof): the constructor's uniqueness J.C2(iii) (quantile class) transcribed to rearrangements of a general ν⋆ (strict
+   convexity on the pairs y ≤ x in [0,1)²; T₁ − T₀ is ν⋆-a.e. constant).
+4. Theorem 15.11 (proof): the constructor's J.2 transcribed to the reference measure ν⋆ = periodization of Σ(m₁|_{[t_{i−1},t_{i−1}+u_i]} +
+   c_i δ); the slabs via IP*, T*(iii), AC* as in Theorem PS; the even case for n = 1 via Lemma 15.10 and the reflection T ↦ −T(−·).
+5. Remark 15.14: T is not a minimizer because, by the (two-pass) proof of Theorem ND(iii), which does not use (★), a minimizer's image
+   has non-atomic mass ½ per period (the constructor/hostile compared energies numerically).
+6. Unmarked elementary bookkeeping: Theorem ND is stated with "there is T" (a minimizer) where the blind says "for every minimizer";
+   the proof is for every minimizer. In Lemma 15.7 the masses are called w₁, w₂ (m₁ is the Lebesgue measure), and in Theorem 15.11 the
+   slab masses are u_i.
+
+### Discrepancies between constructor J, hostile J and blind J, and resolutions
+
+1. Framework: the constructor minimizes over quantile functions constant on the holes of a periodic fat Cantor set C (one atom per hole);
+   the blind minimizes over monotone rearrangements of any 1-periodic ν⋆ with (★). Equivalent for ν⋆ = m₁|_C + Σ_I |I| δ_{x_I}
+   (Remark 15.9). Resolution: the paper follows the blind (more general, fewer ingredients), and records the quantile form as †.
+2. Exclusion of unplanned atoms: the constructor's J.E works without IP* (split and push, cost o(δ^{1−β})); the blind's Lemma 5 uses IP*
+   (two-pass). Resolution: the paper uses the blind's Lemma 5 (Lemma 15.7); J.E is mentioned in † Remark 15.9.
+3. F1: Remark J.4's ν(A″) = 0 for purely atomic minimizers needs IP*. Resolution: stated with IP* in Remark 15.9.
+4. Sandier–Serfaty: the hostile audit cites "Prop. 2.3"; in the published version (PTRF 162, 2015) the periodic convexity argument is
+   Proposition 4.3 ("Minimization in the periodic case"), checked on the publisher's page. Resolution: the paper cites Proposition 4.3.
+   Ventevogel treats equal particles with, among others, convex repulsive pair potentials (abstract checked); cited in that form.
+5. (H1) for the atom + slab measures: the blind (Remark 8(b)) is silent; the constructor's J.2 states (H1) via FE. Resolution: Theorem PS
+   states (H1) as the last statement of Proposition FE (two-pass), unmarked.
+6. Symmetry: the blind does not determine the shape of the atom + slab measure; the constructor's J.2 (n = 1) is even. Resolution: the
+   even case is † in Theorem 15.11, with a ‡ proof via Lemma 15.10.
+7. F3: the constructor's 'Z is globally the graph' holds only over the configurations in Theorem D's box U, and real-analyticity needs the
+   nondegenerate weighted-Laplacian Hessian. Resolution: the paragraph after Theorem 15.12 and the proof of Theorem 15.12.
+8. F4: 'finite C' in the constructor's O3/J.5 means finitely many intervals per period. Resolution: Remark 15.13 ("each a finite union of
+   intervals per period"; "finitely many slabs per period" in §1.13).
+9. F5: no statement that Corollary structureH1free is false; (NS) under (H1) is open. Resolution: §16.1 and §1.13.
+10. F2: Theorem J.3 credits. Resolution: the paragraph after Theorem 15.12 credits the convexity argument for unequal weights to the
+    first-pass audit and the equal-weight case to [Ve] and [SS, Prop. 4.3].
+11. C2 (hostile): the K-dependence of the punctured energies is of the same order as the L-dependence, so the evidence for a finite
+    energy is moderate. Resolution: stated in Remark 15.15.
+12. Numerics: the constructor's output `code_J/run2_b03_t05_K10.txt` is an interrupted run (KeyboardInterrupt in the L = 2 step), superseded
+    by `run3_b03_t05_K10.txt`; it is not copied. `pot_b05.txt` and `pot_b08.txt` contain a floating-point warning line with an absolute
+    path; copied byte-identically (the paper says the files contain a warning).
+
+### Items for the auditors
+
+1. Lemma 15.4, Step 2 (‡ counting of the far terms): the ranges of m and j, the bound (M_N − 1)^{−β}, and the uniformity in (x, y).
+2. Theorem ND and Theorem PS and their proofs against the blind's Theorem 6 and Remark 8(b): in particular that (★) is used only in (iv),
+   (v), that Theorem PS uses only (i)–(iii) of the proof, and that K = S ∩ (p, p+1) is compact (p, p+1 isolated in S).
+3. The new wording of (NS) (under (H1)) and of its discussion in §16.1 (F5: Corollary structureH1free is not called false).
+4. The abstract's new sentences, and the claim "for every s ∈ (d−1, d)" (β = s − d + 1 ranges over (0, 1)).
+5. † transcriptions with ‡ proofs (Lemma 15.10, Theorem 15.11), the ‡ argument in Remark 15.14, and the paragraph after Theorem 15.12
+   (Theorem D(ii) on all of U, map X̃ defined for y ∈ (−1, ∞)^N).
+6. Bibliographic data [Ve], [SS, Proposition 4.3], [SY], [NVY], and the description of [SY] and [NVY] in §1.11.
+7. The mention of the eighth and ninth passes in §1.13 (one sentence; nothing from them is used).
+8. Numbers quoted in Remark 15.15 and item (s) against the copied outputs.
+
+### Code added (copied byte-identically from the tenth-pass directories; `cmp` checked)
+
+| File in `code/` | md5 | Origin | Rerun in writing v8 |
+|---|---|---|---|
+| `qmin.py` | `343c719f9f8bdd762037efd2f67a83b8` | `code_J/` (write-up) | via `pot.py` |
+| `pot.py` | `a323d6d307ba27eb4ec2e233297e5f1e` | `code_J/` | `pot.py 0.5 0.5 6 10`: all `L=` lines identical to `pot_b05.txt` (22 s) |
+| `run2_b05_t05_K10.txt` | `494bf9914b820e809b0f1d7e4e4c8882` | `code_J/` (output of `qmin.py`) | no |
+| `run3_b03_t05_K10.txt` | `cd982918655df364f2ae1e9b94118aaf` | `code_J/` | no |
+| `run3_b08_t05_K10.txt` | `b1740dbc67b24452b0f892a0fae2808e` | `code_J/` | no |
+| `run3_b05_t05_K10_L7.txt` | `35cf400f5b369f49472d18cc94487ff9` | `code_J/` | no |
+| `run_b05_t05.txt` | `0a4e64b6ecbbb86f9fc89359e8930a31` | `code_J/` | no |
+| `pot_b05.txt` | `71e7a7155345fe5731cff2c71574bfa2` | `code_J/` (output of `pot.py`) | reproduced (above) |
+| `pot_b08.txt` | `751dafbc571b603ae504c75239440ddf` | `code_J/` | no |
+| `check_JB_JD.py` | `21c5b93c07942db8680c7e1bd348ab06` | `code_hostile_J/` | yes: output identical to `check_JB_JD.txt` except a RuntimeWarning line and timing (4 s) |
+| `check_JB_JD.txt` | `336b1c79fdde86d611947a303a0cfadc` | `code_hostile_J/` | — |
+| `finite_levels.py` | `dda31778cca034df29e9bf6256fe194a` | `code_hostile_J/` | yes: `finite_levels.py 0.5 0.5 5 10` identical to `finite_levels_b05.txt` (except timing) |
+| `finite_levels_b05.txt` | `183af34977fc9f0ee686764b111d90a1` | `code_hostile_J/` | — |
+| `finite_levels_b03_b08.txt` | `dfce6317e595e79491e06acfc8fe9389` | `code_hostile_J/` | no |
+| `check_JE.py` | `c0581c9fdb1a7607783d3b88577d0ead` | `code_hostile_J/` | no |
+| `check_JE_b05.txt` | `7c2d4d257d2e687971f025f8af80b736` | `code_hostile_J/` | — |
+| `check_JE_b08.txt` | `f92f578610deaefd1cfb75d500b8b93d` | `code_hostile_J/` | — |
+| `check_field_energy.py` | `849902ff1a4ba577d11c5b297ad7444e` | `code_hostile_J/` | yes: identical to `check_field_energy_b05.txt` (except timing) |
+| `check_field_energy_b05.txt` | `9676e5c3a92e0d7a522a37d787f38b5e` | `code_hostile_J/` | — |
+| `rearr_min.py` | `aace1d43767dba56816435643809f824` | `code_blind_J/` (blind) | yes: runs 0–3 (n = 200, 400, 800 at β = 0.5; n = 400 at β = 0.3), 23 of 24 output lines identical to the stored logs up to timing; the n = 800 line has `newton_it=121` instead of 120, all printed values identical (7 min) |
+| `rearr_min_run0.log` | `f2c103f9016e08247766dd1257fca1d0` | `code_blind_J/run0.log` (renamed) | — |
+| `rearr_min_run_a.log` | `06ffd6e6f8b5a9e130a0f389d6109708` | `code_blind_J/run_a.log` (renamed) | — |
+| `rearr_min_run_b.log` | `d495571a7d01ea1ffa1e8924622f13d0` | `code_blind_J/run_b.log` (renamed) | — |
+
+All files are below 2 kB except the scripts (largest 32 kB in total for the seven scripts); `code/` now has 113 files (v7: 90). The reruns were
+short reproductions only (owner directive), done in `/tmp/refl_v8_rerun`.
+
+### Build report
+
+Four pdflatex passes in `/tmp/refl_v8_20261211_045603` with `SOURCE_DATE_EPOCH=1796791200 FORCE_SOURCE_DATE=1` (as v7), `pdflatex
+-interaction=nonstopmode -halt-on-error main.tex`; only `main.pdf` copied back. Log: 0 errors, 0 warnings (no `LaTeX Warning`, no package
+warning), 0 overfull and 0 underfull boxes, no undefined references or citations; no '??' in the `pdftotext` output. pdfinfo: Title as
+above, Author 'Curated by Paata Ivanisvili', Creator and Producer empty, 96 pages, 1,169,360 bytes (< 4 MiB). A second build in a fresh
+directory gave the same md5 (reproducible).
+
 ## Version 7: FINAL (2026-12-10 22:20 UTC) — both v7 auditors confirmed revision 1 (PASS, PASS)
 
 Audit 1 confirmation (`AUDIT_paper_1_v7.md`): PASS — fixes 1, 3 verbatim, fix 2 in the other auditor's equivalent four-pair form (consistent with the seventh-pass

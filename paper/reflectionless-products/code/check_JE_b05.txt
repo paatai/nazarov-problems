@@ -1,0 +1,12 @@
+beta=0.5
+(1) continuum energies of the finite levels (theta = 1/2)
+  L=1: E(K=10,20,40,80) = -0.384748023, -0.387914949, -0.389039780, -0.389438554; ratio of increments 0.355 (K^-p with p=1.50); extrapolated E_L = -0.389657572
+  L=2: E(K=10,20,40,80) = -0.387572612, -0.388385968, -0.388674875, -0.388777301; ratio of increments 0.355 (K^-p with p=1.50); extrapolated E_L = -0.388833559
+  L=3: E(K=10,20,40,80) = -0.388407788, -0.388648832, -0.388734414, -0.388764749; ratio of increments 0.354 (K^-p with p=1.50); extrapolated E_L = -0.388781406
+  increments E_2-E_1 = 8.24e-04, E_3-E_2 = 5.22e-05 (must be >= 0)
+(2) Lemma J.E on C = [0,1/2] + Z
+  free minimiser E = -0.343355820; O3 configuration (slab merged into one atom) E = -0.268774691
+  forced atom of 2/40 slab particles: constrained min E = -0.342999614 (excess +3.56e-04); d=1e-01: dE=+2.818e-03 (lead -9.678e-05); d=1e-02: dE=+4.947e-06 (lead -3.123e-05); d=1e-03: dE=-7.021e-06 (lead -9.882e-06); d=1e-04: dE=-2.846e-06 (lead -3.125e-06)
+  forced atom of 6/40 slab particles: constrained min E = -0.342398969 (excess +9.57e-04); d=1e-01: dE=+2.290e-03 (lead -8.710e-04); d=1e-02: dE=-2.142e-04 (lead -2.811e-04); d=1e-03: dE=-8.362e-05 (lead -8.894e-05); d=1e-04: dE=-2.761e-05 (lead -2.812e-05)
+  forced atom of 12/40 slab particles: constrained min E = -0.339378970 (excess +3.98e-03); d=1e-01: dE=+8.552e-05 (lead -3.484e-03); d=1e-02: dE=-1.041e-03 (lead -1.124e-03); d=1e-03: dE=-3.494e-04 (lead -3.557e-04); d=1e-04: dE=-1.119e-04 (lead -1.125e-04)
+  forced atom of 24/40 slab particles: constrained min E = -0.322415697 (excess +2.09e-02); d=1e-01: dE=-1.030e-02 (lead -1.394e-02); d=1e-02: dE=-4.418e-03 (lead -4.497e-03); d=1e-03: dE=-1.418e-03 (lead -1.423e-03); d=1e-04: dE=-4.495e-04 (lead -4.500e-04)

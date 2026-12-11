@@ -1,0 +1,7 @@
+beta=0.3 theta=0.5
+L=1 n_int=1 theta_L=0.6667 K=10 n=11 max|F| at pts=7.5e-16 |F| at mids=2.52e-03 |S|~0.6839 gaps=0.3862 min gap/spacing=2.76 density[min,median-mid,max]=[0.964,0.990,0.990]
+L=2 n_int=2 theta_L=0.5833 K=10 n=22 max|F| at pts=2.4e-10 |F| at mids=2.26e-03 |S|~0.6089 gaps=0.4538 min gap/spacing=1.85 density[min,median-mid,max]=[0.919,0.976,0.981]
+L=3 n_int=4 theta_L=0.5417 K=10 n=44 max|F| at pts=2.4e-10 |F| at mids=1.63e-03 |S|~0.5723 gaps=0.4864 min gap/spacing=1.25 density[min,median-mid,max]=[0.861,0.965,0.980]
+L=4 n_int=8 theta_L=0.5208 K=10 n=88 max|F| at pts=2.4e-10 |F| at mids=1.07e-03 |S|~0.5549 gaps=0.5017 min gap/spacing=0.90 density[min,median-mid,max]=[0.798,0.964,0.981]
+L=5 n_int=16 theta_L=0.5104 K=10 n=176 max|F| at pts=2.4e-10 |F| at mids=6.72e-04 |S|~0.5469 gaps=0.5086 min gap/spacing=0.70 density[min,median-mid,max]=[0.735,0.960,0.981]
+L=6 n_int=32 theta_L=0.5052 K=10 n=352 max|F| at pts=2.4e-10 |F| at mids=4.14e-04 |S|~0.5436 gaps=0.5113 min gap/spacing=0.60 density[min,median-mid,max]=[0.675,0.955,0.981]

@@ -1,0 +1,12 @@
+beta=0.5
+(a) K=10: max|field| at midpoints of the middle half of the slab = 9.62e-04
+(a) K=20: max|field| at midpoints of the middle half of the slab = 3.72e-04
+(a) K=40: max|field| at midpoints of the middle half of the slab = 1.70e-04
+(a) K=80: max|field| at midpoints of the middle half of the slab = 6.79e-05
+(a) K=160: max|field| at midpoints of the middle half of the slab = 2.55e-05
+(b) K=10: E_L (L=1..5) = 1.7502, 1.8822, 1.9663, 2.0198, 2.0549
+(b) K=20: E_L (L=1..5) = 1.8912, 1.9626, 2.0169, 2.0535, 2.0780
+
+real	0m1.328s
+user	0m1.264s
+sys	0m0.064s
