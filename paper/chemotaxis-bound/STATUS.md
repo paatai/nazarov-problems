@@ -1,4 +1,12 @@
-## Version 8, revision 1 (coordinator, 2026-12-11 00:40 UTC) — awaiting confirmation by both auditors
+## Version 8: FINAL (2026-12-11 00:46 UTC) — both v8 auditors confirmed revision 1 (PASS, PASS)
+
+Audit 1 confirmation (`AUDIT_paper_1_v8.md`): PASS — R1 (the three output files tracked with the stated md5s), R2–R5 verbatim, O1 in STATUS, O3 noted; the other
+auditor's changes correct; the [AKY] data match the arXiv and DOI records (10.1007/s00285-026-02383-5); all 215 labels unchanged. Audit 2 confirmation
+(`AUDIT_paper_2_v8.md`): PASS — fixes 1–3 applied (1, 3 in equivalent wording), the restored † and the item (i) datum checked, [AKY] correct, the force-added files
+byte-identical. Both rebuilt PDFs have text identical to `main.pdf`. Final files: `main.tex` md5 `239b323f232df24a9c1f9731da34ee0a`, `main.pdf` md5
+`bbc564f5be6d03b4d01cdab1f5c12837`, 72 pages. Title unchanged.
+
+## Version 8, revision 1 (coordinator, 2026-12-11 00:40 UTC) (confirmed)
 
 Both v8 paper audits: PASS WITH FIXES (audit 1 `AUDIT_paper_1_v8.md`, md5 15777718ca50514964f1bdabae4498aa: R1–R5, optional O1–O3; audit 2 `AUDIT_paper_2_v8.md`,
 md5 38c8c86b8028331d8c0ae65b74d12f83: fixes 1–3, optional O1–O5); no mathematical error. Repository (a1 R1): the three cited output files ignored by `*.out` are

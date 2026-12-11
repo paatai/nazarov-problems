@@ -39,7 +39,7 @@ abn-constant (7), ad-regular-zbar-kernel (33, version 2), almost-periodic-centre
 barker-larman-planar (14), basin-tails (13), beckner-cube (13), bellman-bump (13), bergman-angular-mass (11), bernoulli-factory (14),
 bilipschitz-factorization (14), bm-energy-real-variable (14), bonnesen-klee-uniqueness (15), bonnesen-sections (16), boundary-doubling-cones (36, version 3),
 bounded-onb-exponentials (29, version 3), burgers-continuity (14), busemann-petty-5 (33, version 3), centers-mean-width (18), central-section-perimeters (18),
-chemotaxis-bound (60, version 7), continuous-factorization (12), convex-body-domination (17), cww-constant (17),
+chemotaxis-bound (72, version 8), continuous-factorization (12), convex-body-domination (17), cww-constant (17),
 density-zero-spectrum (22, version 2), dilation-lifting (21), dilation-transport (24, version 2), dirichlet-convex (19), disc-capacity (11),
 energy-chain (23), exp-sum-zeros (15), factory-moments (18), five-conditions (15), flotation-continuum (12), flotation-homothety (37, version 4),
 gef-basins (23), gef-deviations (25, version 2), gef-normality (18), gradient-curve-tail (23, version 2), green-potential (27, version 2),
@@ -1921,7 +1921,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   reaction); §§10.7–10.10; † on Lemma 10.17, Remark 10.18(a),(c), Example 10.20 (‡ ramp), Proposition 10.22–Corollary 10.25; Problem 12.4 now asks for the 1/log γ.
   Paper v8 audits 1 (bc-6a8cd781…) and 2 (bc-740f22cc…) launched. Audit 2 (16:24 PT): PASS WITH FIXES (§1.11 'first bound' of Lemma early; N₀(B) ≥ B in Corollary S;
   §12.3 'time integral of the trapped mass'). Audit 1 (16:36 PT): PASS WITH FIXES (force-add three ignored .out files; \onepass restored in Remark 10.12(b);
-  §11 item (i) disk; Lemma 10.4 attribution). Revision 1 (16:40 PT): 12 replacements (+ [AKY] citation); main.tex 239b323f…, main.pdf bbc564f5…, 72 pp.; confirmations requested.
+  §11 item (i) disk; Lemma 10.4 attribution). Revision 1 (16:40 PT): 12 replacements (+ [AKY] citation); main.tex 239b323f…, main.pdf bbc564f5…, 72 pp.; both confirmations PASS →
+  **paper version 8 FINAL** (16:46 PT; 72 pp.).
   Hygiene note for the final pass: the prescribed acknowledgment sentence is quoted verbatim in ~200 internal records (allowed by nzsanitize's ALLOWED_LINE);
   BRIEF.md (owner's brief, skipped by the sanitizer) and some audit scripts (grep patterns) contain company names — leave unless the owner asks.
   Checkpoint 10:00 PT: remote in sync; README intro/disks from the generator; nothing stalled; load ~0.3. Added N029 constructor F (10:10 PT, bc-9203ce27…):

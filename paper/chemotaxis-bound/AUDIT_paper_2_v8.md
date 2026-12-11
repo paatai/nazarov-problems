@@ -501,3 +501,87 @@ md5 differs only through the embedded creation date and ID.
 - I did not open the other auditor's report or folder. The folder appears as an untracked directory in `git status`; it was
   neither listed nor read.
 - No git write command was run. No file in the repository other than this report was created or changed.
+
+## Confirmation of revision 1
+
+**Files.** These are the files of commit c0a8f882; the working tree equals that commit for them. The pre-revision files are
+those of commit a84ec174, audited above. No scripts were written.
+
+| File | md5 |
+|---|---|
+| `paper/chemotaxis-bound/main.tex` (2713 lines) | 239b323f232df24a9c1f9731da34ee0a |
+| `paper/chemotaxis-bound/main.pdf` (72 pages) | bbc564f5be6d03b4d01cdab1f5c12837 |
+| `paper/chemotaxis-bound/STATUS.md` (section "Version 8, revision 1") | e0914d0894a1d464e02f9b7784fc473d |
+
+**Verdict: PASS**
+
+### (a) My required fixes
+
+- **Fix 1 (line 467)** is applied, in a fuller wording. The sentence now says that the eighth-pass audit checked the first bound
+  of Lemma 10.4 again and referred to the argument of the paper for the second, which is what `audit_hostile_H.md` records
+  (lines 71–79). The added parts are accurate as well:
+  - "Lemma 10.4 by the audit of the seventh pass" holds for both bounds: `audit_hostile_G.md` checks both (lines 78–89) and
+    marks Lemma B1 VALID.
+  - "which no blind reconstruction proved" holds for the second bound as stated. The seventh-pass verdict in `AUDIT.md` lists
+    Lemma B1 as single-pass "as stated (the blind proved R3 through its own versions)", and line 463 of the paper says the same.
+    The seventh-pass blind's own version (its bound (G2), in Step 1 of its R3) gives a probability of at least 3/4 at
+    $s=4L^2/\gamma$ for $\gamma\ge64$ and $L/2\le|y|\le L$. That is the case Corollary 10.25 uses, and line 463 covers it, so no
+    change is needed.
+- **Fix 2 (line 2438)** is applied verbatim.
+- **Fix 3 (line 2590)** is applied with "this phase" in place of "that phase", which is equivalent.
+
+### (b) The twelve replacements
+
+A full line diff of `main.tex` between a84ec174 and c0a8f882 shows changes on lines 448, 451, 467, 2166, 2438, 2486, 2544, 2590
+and 2592 and one inserted bibliography entry, and nothing else. None of the changes introduces an error or an overclaim.
+
+- **(1) §1.11, line 467.** See (a).
+- **(2) Remark 10.12(b), line 2166: † before "Granting (T)".** Correct. In version 7 the whole of item (b), "A conditional
+  statement", was marked †. The derivation of the seventh-pass write-up was checked by the seventh-pass audit only (the blind
+  statements of that pass were R1–R4), and the pre-revision text had dropped the marker. My first report missed this.
+- **(3) Remark 10.12(b), line 2166: the conditions $\gamma\ge\gamma_0$, $a_T\ge1$ and $L^2\ge32a_T^2$.** As in version 7
+  (its line 2120).
+- **(4) §12.3, line 2590.** Fix 3.
+- **(5) §11, item (i), line 2544.** The datum agrees with `code/gap_regime_indep/coupled_check.py`:
+  - the cells cover $(0,12)$ (`R=12.0`);
+  - the flux matrix has interior faces only, so the boundary at $r=12$ is no-flux;
+  - `n = M0 * g / (g.sum() * h)` renormalizes the restricted Gaussian (standard deviation 0.3, centred at $L-1$) to mass $M_0$;
+  - $L=16$ occurs only in case C, whose centre $15$ lies outside the disk;
+  - with $s=(15-r)/0.3$, the radii $12$ and $11.8$ are $s=10$ and $s=10.67$. By the Gaussian tail estimate, the mass below
+    $r=11.8$ is about $e^{-(10.67^2-10^2)/2}\cdot10/10.67\approx0.1\%$ of the total, so the figure $99.9\%$ is right;
+  - the ratios and the other numbers of item (i) are unchanged.
+- **(6) Proof of Corollary S, line 2438.** Fix 2.
+- **(7) §1.10, line 448.** O1 verbatim; the sentence is grammatical.
+- **(8) §12.3, line 2592.** O3 verbatim. "Above" refers to the question in the preceding paragraph, and
+  $L^2<\gamma\le Q_*$ implies $L^2<1152Q_*$.
+- **(9)–(12) [AKY].** It is cited at its three mentions (line 451 twice, line 2486), and its entry is inserted before [BCK].
+  - Every field of the entry is correct: the authors Jing An, Alexander Kiselev and Yao Yao, the title, the journal, volume 92,
+    issue 4, article 57, the year 2026, and the preprint number 2508.13704. I checked them against the preprint's listing and the
+    DOI record (DOI 10.1007/s00285-026-02383-5). They also agree with `audit_hostile_F.md` (line 256) and
+    `audit_hostile_H.md` (line 351).
+  - The text around the three citations is unchanged.
+
+**The rest of revision 1.**
+- The three force-added output files are byte-identical to the originals:
+  - `code/gap_regime_blind/coupled_pde.out` (5967e1e657ef105ff87749a461959b50) and `code/gap_regime_blind/static_R5.out`
+    (10cdeb90ca09a44cbaf04359f385aabb) match `targets/chemotaxis-bound/code_blind_H/`;
+  - `code/log_factor_blind/check_R5_R6.out` (4335fa2156cee72f649d54c376480881) matches `targets/chemotaxis-bound/code_blind_F/`.
+- `STATUS.md` lists the twelve replacements as found, and its lines 112 and 216 (discrepancy 16) now agree with Fix 1, as my
+  O5 asked.
+
+### (c) Build
+
+I copied `main.tex` into the fresh directory `/tmp/audit2_v8_rev1_1796949997/` and ran four `pdflatex` passes, each with exit
+code 0. The result:
+- 0 errors;
+- 0 warnings (the only match of "warning" in the log is a package banner);
+- no undefined references or citations, and no "??" in the PDF text;
+- no overfull or underfull boxes;
+- 72 pages, with the Author field "Curated by Paata Ivanisvili".
+
+The PDF text is identical to that of the stored `main.pdf` (`pdftotext` md5 cb3c9fb105f02f544813e5e7ab44cca9 for both). The
+acknowledgment sentence still appears exactly once in `main.tex` (line 2635) and once in the PDF text. No other company or
+product name, e-mail address, URL or affiliation appears.
+
+**Access.** I did not open the other auditor's report or folder; every diff was restricted to the paper's own files. No git
+write command was run, and the only change to the repository is this appended section.

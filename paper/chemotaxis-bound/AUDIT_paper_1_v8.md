@@ -462,3 +462,68 @@ Static computations:
 I applied R2–R5 to a copy of `main.tex` in `/tmp/a1v8_patched_final_002548/` and ran four pdflatex passes. The result has 0 errors, 0 warnings,
 0 undefined references and no overfull or underfull boxes, and it has 72 pages. Every `\newlabel` (number and page) is unchanged against the clean
 rebuild.
+
+## Confirmation of revision 1
+
+Checked: commit `c0a8f882` against the pre-revision commit `a84ec174`. Files: `main.tex` md5 `239b323f232df24a9c1f9731da34ee0a`, `main.pdf` md5
+`bbc564f5be6d03b4d01cdab1f5c12837` (72 pages), `STATUS.md` md5 `e0914d0894a1d464e02f9b7784fc473d`, `targets/chemotaxis-bound/AUDIT.md` md5
+`3233d0ff709c08c935541ae815804def`. Comparisons: `git diff a84ec174 c0a8f882` for these files, word by word for `main.tex`; and the revised `main.tex`
+against my test patch `/tmp/a1v8_patched_final_002548/main.tex` (md5 `0ea16c05b51d32273a57135bee903059`, which is v8 with R2–R5 applied). No new
+scripts. The other auditor's report was not opened, and no git write command was run.
+
+**Verdict: PASS.** No fix remains.
+
+### (a) My fixes
+
+- **R1.** The three output files are tracked at `c0a8f882` with the md5s of my table: `code/gap_regime_blind/coupled_pde.out`
+  `5967e1e657ef105ff87749a461959b50`, `code/gap_regime_blind/static_R5.out` `10cdeb90ca09a44cbaf04359f385aabb` and
+  `code/log_factor_blind/check_R5_R6.out` `4335fa2156cee72f649d54c376480881`.
+- **R2–R5.** Each new text occurs exactly once, verbatim: R5 at line 467, R2 at line 2166, R4 at line 2544 and R3 at line 2590. None of the replaced
+  texts remains. Apart from the eight changes of the other auditor listed under (b), the revised `main.tex` is identical to my test patch.
+- **O1** is applied verbatim at both places (STATUS.md lines 112 and 216). **O3** is noted in `targets/chemotaxis-bound/AUDIT.md` (line 325). The
+  note adds that the quoted minima come from the runs with $L=8$. This is correct: the minima $9.26\cdot10^3$, $23.2$ and $43.8$ of item (i) are
+  attained in cases A, B and D, all with $L=8$, and the only run with $L=16$ (case C) gives $9.52\cdot10^3$ and $26.3$. I accept that O2, which was
+  optional, is not adopted.
+
+### (b) The other eight changes
+
+- **§1.10 (line 448).** The static bound for the Gibbs measure (Proposition 10.19, §10.9) is now listed as proved in Section 10, and no longer as a
+  step of the proofs of Theorems R and T and Corollary S. This is correct. Proposition 10.19 is cited in none of those proofs; it is cited only in the
+  introduction, in Remark 10.12, in the remark and the example after it, and in §11. The sentence is grammatical.
+- **Remark 10.12(b) (line 2166).** The conditions $a_T\ge1$ and $L^2\ge32a_T^2$ are those of the seventh write-up (`constructor_G.md` line 358), and
+  its proof uses them: $L^2\ge32a^2$ gives $w=L^2/(16a^2)\ge2$, $a\ge1$ gives $1-1/(4a)\ge\frac34$, and the two together give $s-w\ge1$. The condition
+  $\gamma\ge\gamma_0$ is a hypothesis of Theorem P, under which (T) is posed, and it implies the condition $\gamma\ge1000$ of Proposition 10.11. The
+  sentence keeps the † restored by R2.
+- **Proof of Corollary S (line 2438).** The condition $N_0(B)\ge B$ is needed. The stated lower bound $e^N/(1152(N+2\log B))$ is the bound of
+  Theorem R with $Q_*=m$, and the proof has $Q_*=m$ only for $N\ge B$.
+- **§12.3 (line 2592).** Since $Q_*\ge\gamma$, the condition $L^2<\gamma$ implies $L^2<1152Q_*$. So the order of $\tau_C$ for $L^2<\gamma$ is indeed
+  part of the question stated in the preceding paragraph.
+- **[AKY]: three citations (line 451 twice, line 2486) and the new bibitem (lines 2639–2640).** Only `~\cite{AKY}` was added at the three places. I
+  checked the bibliographic data online:
+  - the arXiv abstract page and the arXiv API give arXiv:2508.13704 (v1 of 19 August 2025, math.AP), "Reaction enhancement by flux-limited
+    chemotaxis", by Jing An, Alexander Kiselev and Yao Yao;
+  - the metadata record of DOI 10.1007/s00285-026-02383-5 gives Journal of Mathematical Biology, volume 92, issue 4, article number 57, published
+    online on 28 March 2026 (print issue April 2026), with the same title and authors.
+
+  Every field of the bibitem agrees. The descriptions of the study at the three places (a model with bounded drift, and a regime of risky reaction
+  treated by a lower bound for the density of $\rho_1$ that needs bounded drift) agree with its abstract and with the records of the sixth and eighth
+  passes (`audit_hostile_F.md` lines 256–257, `audit_hostile_H.md` lines 351 and 373). The entry is first in alphabetical order, the widest label
+  (BKRS) is unchanged, and "mentioned in Section 1.11" at line 2486 refers to the subsection that contains line 451.
+
+Also checked:
+- The account of the twelve changes in the new top section of STATUS.md agrees with the diff.
+- Lines 1–60 (preamble, pdfauthor and author line) and the Acknowledgments block (lines 2630–2636) are byte-identical to v8, and the prescribed
+  acknowledgment sentence appears exactly once.
+- A scan of `main.tex` and of the `pdftotext` output finds no other names of companies, labs or products, and no e-mail addresses or URLs.
+- Markers: 45 `\onepass` (44 in v8, plus the one restored by R2), 13 `\newinpaper` and 23 `\numerical`.
+
+### (c) Clean build
+
+Fresh directory `/tmp/a1v8_conf_build_004349/`, holding a copy of `main.tex` only:
+- four pdflatex passes, each with exit code 0;
+- final log: 0 errors, 0 warnings (the only match for "warning" is the description line of the infwarerr package), 0 undefined references, and 0
+  overfull and 0 underfull boxes; no "??" in the `pdftotext` output;
+- 72 pages and the size of the stored PDF (1084821 bytes); `pdftotext` output identical to that of the stored PDF; the 72 differing bytes all lie in
+  CreationDate, ModDate and ID; `pdfinfo` shows the author "Curated by Paata Ivanisvili";
+- every `\newlabel` (215 in all, number and page) is unchanged against the v8 build in `/tmp/a1v8_build_000946/`, and the only new entry of the aux
+  file is `\bibcite{AKY}`.
