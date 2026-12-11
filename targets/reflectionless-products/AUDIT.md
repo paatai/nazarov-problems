@@ -322,3 +322,13 @@ consistent with all proved constraints and would give ν(A″) > 0 with (H1): NS
 β = 0.3, 0.5, 0.8. Missing for a counterexample to NS: Lemma C (adding many small holes keeps a measure reflectionless) and a weak-limit step. H1-loc: [failed].
 Coordinator's decision (2026-12-10 13:36 PT, owner directive): partial results that do not change the status of N060 or the open problems of the paper (NS and
 H1-loc remain open); recorded unaudited, no audit commissioned.
+
+## Ninth pass (constructor I, finished 2026-12-10 17:56 PT; `constructor_I.md`, md5 5420335a5128c193d67492004b595180) — UNAUDITED; no audit commissioned
+Target: decide (NS). **Not decided.** Claimed [proved]: Proposition I.1 (for every k-reflectionless ν that is not a single atom, ν|_{A″} = ν|_{A′} = the non-atomic part
+of ν on ∂S = S∖int S, from the two-pass Theorem T*(iii) and Corollary AC*; so (NS) holds iff the non-atomic part always lives in int S, and any reflectionless measure
+with nowhere dense support that is not purely atomic is a counterexample; it re-proves the one-pass Lemma Asecond from two-pass inputs); Theorem I.4 (a vague limit of
+1-periodic reflectionless ν_N = ρ_N·1_{K_N}dt + one atom per hole, with uniform bounds ρ_N ≤ M and continuous mass ≥ θ, is reflectionless with nowhere dense support
+and ν(A″ ∩ [0,1)) ≥ θ — (NS) would fail; uses the one-pass weak-limit lemma of constructor A). Missing: Lemma C_unif (the finite levels exist with uniform bounds).
+[numerical] levels N ≤ 6 (64 holes per period), β = 0.3, 0.5, 0.8: residual ≤ 9e−4 (1e−7 in an independent check), positive densities and weights, sup ρ/mean ≤ 1.32,
+continuous mass multiplied by (1 − C_βε_N) per level. Coordinator's decision (2026-12-10 17:58 PT): a reduction and a conditional construction that do not change the
+status of N060 or the open problem (NS) of the paper; recorded unaudited, no audit commissioned.

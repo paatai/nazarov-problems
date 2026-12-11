@@ -1,0 +1,78 @@
+beta=0.3 g0=0.25 eps=[] (level N=0)
+  self-table fit err 1.2e-15; m=1 intervals, d=12
+  rel. residual: intervals 1.07e-06, atoms 3.01e-16
+  min (rho/(1-u^2)^s) = 9.9378e-01, min atom weight = 2.7627e-01
+  continuous mass 0.723729, atomic mass 0.276271, |K_N| = 0.750000, max rho / mean rho = 1.0299
+    level 0: mean w_H/(rho_mean |H|) = 1.1452, max |p_H - mid H|/|H| = 0.00e+00
+  [0s]
+beta=0.3 g0=0.25 eps=[0.2] (level N=1)
+  self-table fit err 1.2e-15; m=2 intervals, d=12
+  rel. residual: intervals 1.51e-07, atoms 1.08e-10
+  min (rho/(1-u^2)^s) = 9.7565e-01, min atom weight = 1.6483e-01
+  continuous mass 0.559372, atomic mass 0.440628, |K_N| = 0.600000, max rho / mean rho = 1.0479
+    level 0: mean w_H/(rho_mean |H|) = 1.1833, max |p_H - mid H|/|H| = 0.00e+00
+    level 1: mean w_H/(rho_mean |H|) = 1.1787, max |p_H - mid H|/|H| = 0.00e+00
+  [0s]
+beta=0.3 g0=0.25 eps=[0.2, 0.14] (level N=2)
+  self-table fit err 1.2e-15; m=4 intervals, d=12
+  rel. residual: intervals 8.46e-07, atoms 1.43e-10
+  min (rho/(1-u^2)^s) = 9.3456e-01, min atom weight = 4.5336e-02
+  continuous mass 0.468885, atomic mass 0.531115, |K_N| = 0.516000, max rho / mean rho = 1.0636
+    level 0: mean w_H/(rho_mean |H|) = 1.2136, max |p_H - mid H|/|H| = 0.00e+00
+    level 1: mean w_H/(rho_mean |H|) = 1.2087, max |p_H - mid H|/|H| = 0.00e+00
+    level 2: mean w_H/(rho_mean |H|) = 1.1879, max |p_H - mid H|/|H| = 5.39e-04
+  [0s]
+beta=0.3 g0=0.25 eps=[0.2, 0.14, 0.098] (level N=3)
+  self-table fit err 1.2e-15; m=8 intervals, d=12
+  rel. residual: intervals 2.74e-06, atoms 1.80e-10
+  min (rho/(1-u^2)^s) = 8.5284e-01, min atom weight = 1.3186e-02
+  continuous mass 0.415669, atomic mass 0.584331, |K_N| = 0.465432, max rho / mean rho = 1.0790
+    level 0: mean w_H/(rho_mean |H|) = 1.2347, max |p_H - mid H|/|H| = 0.00e+00
+    level 1: mean w_H/(rho_mean |H|) = 1.2297, max |p_H - mid H|/|H| = 0.00e+00
+    level 2: mean w_H/(rho_mean |H|) = 1.2084, max |p_H - mid H|/|H| = 5.39e-04
+    level 3: mean w_H/(rho_mean |H|) = 1.1797, max |p_H - mid H|/|H| = 1.54e-03
+  [0s]
+beta=0.3 g0=0.25 eps=[0.2, 0.14, 0.098, 0.0686] (level N=4)
+  self-table fit err 1.2e-15; m=16 intervals, d=12
+  rel. residual: intervals 6.05e-06, atoms 2.15e-10
+  min (rho/(1-u^2)^s) = 7.6085e-01, min atom weight = 3.9153e-03
+  continuous mass 0.382810, atomic mass 0.617190, |K_N| = 0.433503, max rho / mean rho = 1.0895
+    level 0: mean w_H/(rho_mean |H|) = 1.2487, max |p_H - mid H|/|H| = 0.00e+00
+    level 1: mean w_H/(rho_mean |H|) = 1.2436, max |p_H - mid H|/|H| = 0.00e+00
+    level 2: mean w_H/(rho_mean |H|) = 1.2220, max |p_H - mid H|/|H| = 5.39e-04
+    level 3: mean w_H/(rho_mean |H|) = 1.1929, max |p_H - mid H|/|H| = 1.54e-03
+    level 4: mean w_H/(rho_mean |H|) = 1.1661, max |p_H - mid H|/|H| = 1.86e-03
+  [1s]
+beta=0.3 g0=0.25 eps=[0.2, 0.14, 0.098, 0.0686, 0.048] (level N=5)
+  self-table fit err 1.2e-15; m=32 intervals, d=12
+  rel. residual: intervals 9.97e-06, atoms 2.48e-10
+  min (rho/(1-u^2)^s) = 6.8117e-01, min atom weight = 1.1749e-03
+  continuous mass 0.361769, atomic mass 0.638231, |K_N| = 0.412695, max rho / mean rho = 1.0970
+    level 0: mean w_H/(rho_mean |H|) = 1.2579, max |p_H - mid H|/|H| = 0.00e+00
+    level 1: mean w_H/(rho_mean |H|) = 1.2528, max |p_H - mid H|/|H| = 0.00e+00
+    level 2: mean w_H/(rho_mean |H|) = 1.2310, max |p_H - mid H|/|H| = 5.38e-04
+    level 3: mean w_H/(rho_mean |H|) = 1.2017, max |p_H - mid H|/|H| = 1.54e-03
+    level 4: mean w_H/(rho_mean |H|) = 1.1746, max |p_H - mid H|/|H| = 1.86e-03
+    level 5: mean w_H/(rho_mean |H|) = 1.1539, max |p_H - mid H|/|H| = 1.68e-03
+  [5s]
+beta=0.3 g0=0.25 eps=[0.2, 0.14, 0.098, 0.0686, 0.048, 0.0336] (level N=6)
+  self-table fit err 1.2e-15; m=64 intervals, d=12
+  rel. residual: intervals 1.30e-05, atoms 5.17e-10
+  min (rho/(1-u^2)^s) = 6.1105e-01, min atom weight = 3.5616e-04
+  continuous mass 0.347930, atomic mass 0.652070, |K_N| = 0.398829, max rho / mean rho = 1.1023
+    level 0: mean w_H/(rho_mean |H|) = 1.2640, max |p_H - mid H|/|H| = 0.00e+00
+    level 1: mean w_H/(rho_mean |H|) = 1.2588, max |p_H - mid H|/|H| = 0.00e+00
+    level 2: mean w_H/(rho_mean |H|) = 1.2370, max |p_H - mid H|/|H| = 5.38e-04
+    level 3: mean w_H/(rho_mean |H|) = 1.2075, max |p_H - mid H|/|H| = 1.54e-03
+    level 4: mean w_H/(rho_mean |H|) = 1.1803, max |p_H - mid H|/|H| = 1.86e-03
+    level 5: mean w_H/(rho_mean |H|) = 1.1593, max |p_H - mid H|/|H| = 1.67e-03
+    level 6: mean w_H/(rho_mean |H|) = 1.1444, max |p_H - mid H|/|H| = 1.32e-03
+  [39s]
+summary: N | |K_N| | cont. mass | atomic mass | w(level 0) | w(level 1) | offset level-2 atom/|H| | max rel. residual | min density factor | min weight
+  0 | 0.75000 | 0.72373 | 0.27627 | 0.27627 | nan | +nan | 1.1e-06 | 0.994 | 2.76e-01
+  1 | 0.60000 | 0.55937 | 0.44063 | 0.27580 | 0.16483 | +nan | 1.5e-07 | 0.976 | 1.65e-01
+  2 | 0.51600 | 0.46889 | 0.53111 | 0.27570 | 0.16475 | -5.39e-04 | 8.5e-07 | 0.935 | 4.53e-02
+  3 | 0.46543 | 0.41567 | 0.58433 | 0.27567 | 0.16473 | -5.39e-04 | 2.7e-06 | 0.853 | 1.32e-02
+  4 | 0.43350 | 0.38281 | 0.61719 | 0.27567 | 0.16473 | -5.39e-04 | 6.1e-06 | 0.761 | 3.92e-03
+  5 | 0.41270 | 0.36177 | 0.63823 | 0.27567 | 0.16473 | -5.38e-04 | 1.0e-05 | 0.681 | 1.17e-03
+  6 | 0.39883 | 0.34793 | 0.65207 | 0.27567 | 0.16473 | -5.38e-04 | 1.3e-05 | 0.611 | 3.56e-04
