@@ -1,0 +1,34 @@
+F1: old occurs 1 time(s)
+F2: old occurs 1 time(s)
+F3: old occurs 1 time(s)
+F4a: old occurs 1 time(s)
+F4b: old occurs 1 time(s)
+F4c: old occurs 1 time(s)
+F4d: old occurs 1 time(s)
+F4e: old occurs 1 time(s)
+F4f: old occurs 1 time(s)
+F4g: old occurs 1 time(s)
+F4h: old occurs 1 time(s)
+F4i: old occurs 1 time(s)
+F1: new occurs 1 time(s) after applying
+F2: new occurs 1 time(s) after applying
+F3: new occurs 1 time(s) after applying
+F4a: new occurs 1 time(s) after applying
+F4b: new occurs 1 time(s) after applying
+F4c: new occurs 1 time(s) after applying
+F4d: new occurs 1 time(s) after applying
+F4e: new occurs 1 time(s) after applying
+F4f: new occurs 1 time(s) after applying
+F4g: new occurs 1 time(s) after applying
+F4h: new occurs 1 time(s) after applying
+F4i: new occurs 1 time(s) after applying
+all old strings unique: True | newinpaper count after: 17
+patched md5: 7a2846a332c4f73570f3eb21b729f50e
+pass 1 exit 0
+pass 2 exit 0
+pass 3 exit 0
+pass 4 exit 0
+0
+0
+Pages:           121
+0

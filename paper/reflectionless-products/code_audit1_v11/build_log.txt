@@ -1,0 +1,16 @@
+build dir: /tmp/refl_v11_audit1_101820
+pass 1 exit 0
+pass 2 exit 0
+pass 3 exit 0
+pass 4 exit 0
+ALLDONE
+pass 1: errors=0 LaTeXwarnings=3252 overfull=1 underfull=0 undefined=3251
+pass 2: errors=0 LaTeXwarnings=1 overfull=0 underfull=0 undefined=0
+pass 3: errors=0 LaTeXwarnings=0 overfull=0 underfull=0 undefined=0
+pass 4: errors=0 LaTeXwarnings=0 overfull=0 underfull=0 undefined=0
+?? in pdftotext: 0
+2ee613a5b7ddb88d0444de959476d034  main.tex
+1080f5e61fb678cc0b072bd883c96139  main.pdf
+byte-identical to committed main.pdf
+Author:          Curated by Paata Ivanisvili
+Pages:           121
