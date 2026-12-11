@@ -1,3 +1,9 @@
+## Version 15, revision 1 (coordinator, 2026-12-11 16:08 UTC) — awaiting confirmation by both auditors
+
+Both v15 paper audits: PASS WITH FIXES (audit 1 `AUDIT_paper_1_v15.md`, md5 91835181f9d81ad55199862be4c35720: one fix, Remark 22.5(b); audit 2 `AUDIT_paper_2_v15.md`, md5
+500f9e197099759f76bafdac3ec0a980: Fix 1 marker in Section 23, Fix 2 ∫ over Ω₁ in the proof of Corollary 22.7, Fix 3 = audit 1's fix, in audit 2's equivalent wording
+g(a) > g(b)). Revision 1 = 3 exact replacements. `main.tex` md5 ce0d3c53e5850bbda567d054a64f8dc4; `main.pdf` md5 07da709cf5c6f7fc459b4a1d89f50ae3, 148 pages; four clean passes.
+
 ## Version 15 (draft, awaiting two paper audits)
 
 Writer v15, 2026-12-11. Version 15 adds Section 22 `sec:variational` (the seventeenth pass, coordinator verdict VERIFIED in `targets/reflectionless-products/AUDIT.md`):
