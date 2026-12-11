@@ -2215,6 +2215,8 @@ N129 (is A_∞ = 4? open for ratios > 2); N064 exact order of the length tail; N
   launched (06:35 PT, bc-c59976e1…, 35 min); then 2 audits, then re-assembly (REPORT, paper.pdf).
   Paper v14 writer done (06:41 PT): 143 pp.; new §21 (Theorem 21.6, Cor 21.7: every reflectionless measure satisfies (H1); Cor 21.8; Rem 21.9 scope);
   main.tex 6f55c0d7…, main.pdf 8b433b00…; two short audits launched (06:43 PT).
+  v14 audits (06:51, 06:53 PT): both PASS WITH FIXES (a1 R1–R3 marker for the product statement; a2 ≤ fix, §1.13 files). Revision 1 (06:56 PT): 5 replacements;
+  main.tex 49d68b49…, main.pdf 66a89c0d…, 143 pp.; confirmations requested.
 
 ## Next steps
 1. Process returns as above (record verdicts in AUDIT.md/NOTE.md/problems.yaml; sync problem PDFs; papers; audits; revisions; confirmations).
