@@ -1,3 +1,15 @@
+## Version 8, revision 1 (coordinator, 2026-12-11 05:29 UTC) — awaiting confirmation by both auditors
+
+Both v8 paper audits: PASS WITH FIXES (audit 1 `AUDIT_paper_1_v8.md`, md5 d1e00cc6d7e95a62af60c727eb90af26: R1–R5, optional O1–O8; audit 2 `AUDIT_paper_2_v8.md`,
+md5 b429b09644880ea5b50dfb842ac97d84: F1–F6, optional suggestions); no mathematical error. Revision 1 = 10 exact replacements: (1) §1.13: the blind's packet was the
+audit record up to the ninth pass, with the summaries of the unaudited eighth and ninth passes but none of their write-ups (a1 R1); (2) §1.13: Theorem A among the
+blind's black boxes (a1 R2); (3) §1.13: fix F4 described correctly (a1 R3); (4) after Lemma 14.26: the decomposition holds iff ν(A″) = 0, with or without (H1); (NS)
+asserts this under (H1) (a1 R4 = a2 F1; a2's wording); (5) abstract: the scope of (H1-loc) as in v7 (a2 F2); (6) §16.1: what a measure of Theorem ND would answer
+(a2 F3); (7)–(8) the gaps next to heavy atoms increase with the weight (a2 F4, F5); (9) item (s): what the finite-level runs reproduce (a1 R5 = a2 F6; a2's wording);
+(10) ‡ Step 2 of Lemma 15.4: Λ_m stated exactly (a1 O1). Not adopted: the remaining optional suggestions (no change of content). `main.tex` md5
+120da43e1c13a64baec3fbc57989d51e; `main.pdf` md5 8432fafd3b58da2edcd70af9f147d24b, 96 pages; four pdflatex passes with SOURCE_DATE_EPOCH=1796791200 in
+`/tmp/refl_v8_rev1_052830`: 0 errors, 0 warnings, 0 overfull or underfull boxes, no '??'; Author 'Curated by Paata Ivanisvili', Creator and Producer empty.
+
 ## Version 8: written, not yet audited (2026-12-10, paper writer)
 
 - Written by the paper writer from the tenth-pass sources below; **not audited**. It incorporates the coordinator's verdict on the tenth

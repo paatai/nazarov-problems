@@ -1942,7 +1942,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   NOTE, YAML, sheet (20), README updated; paper v8 writer launched (20:43 PT, bc-679c7336…; ~60 min box; then audits, revision, confirmations by ~23:30 PT).
   Paper v8 written (21:00 PT; 96 pp., 1.17 MB; main.tex c2aa5bf7…, main.pdf 29727609…): §1.10, Theorem ND, Theorem PS, Section 15 (Lemmas 15.1–15.8; † 15.9–15.14);
   (NS) under (H1) open in Section 16; new refs [NVY], [SS], [SY], [Ve]. Paper v8 audits launched (bc-5154a4f5…, bc-3aa73b2b…); three cited .log outputs
-  force-added (guard extended to paper/*/code/*.log). Audit 1 (21:25 PT): PASS WITH FIXES (R1–R5; O1 Lemma 15.4 Step 2). Awaiting audit 2.
+  force-added (guard extended to paper/*/code/*.log). Audit 1 (21:25 PT): PASS WITH FIXES (R1–R5; O1 Lemma 15.4 Step 2). Audit 2 (21:27 PT): PASS WITH FIXES
+  (F1–F6). Revision 1 (21:29 PT): 10 replacements; main.tex 120da43e…, main.pdf 8432fafd…, 96 pp.; confirmations requested.
   N029 constructor H done (20:10 PT): Lemma R and dimension-free gains for indicators, box level sets, ‖x‖_K-radial f; Lemma L general open ((P_n));
   recorded unaudited (modest), no audit commissioned.
   Checkpoint 10:00 PT: remote in sync; README intro/disks from the generator; nothing stalled; load ~0.3. Added N029 constructor F (10:10 PT, bc-9203ce27…):

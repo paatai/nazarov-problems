@@ -1,0 +1,22 @@
+1. main.tex md5 c2aa5bf7b15e9ca65f338ca1a5cf8ab4 (expected c2aa5bf7b15e9ca65f338ca1a5cf8ab4): OK
+2. Required fixes
+   F1 (line 2824): Old count 1, on stated line True, New count 0
+   F2 (line 65): Old count 1, on stated line True, New count 0
+   F3 (line 3047): Old count 1, on stated line True, New count 0
+   F4 (line 3014): Old count 1, on stated line True, New count 0
+   F5 (line 3168): Old count 1, on stated line True, New count 0
+   F6 (line 3168): Old count 1, on stated line True, New count 0
+3. Clean builds
+   unpatched: exit codes [0, 0, 0, 0], errors 0, warnings 0, overfull/underfull 0, undefined 0, pages 96, author Curated by Paata Ivanisvili, '??' 0, pdf md5 29727609c0fdf8047ec036c6fef87afa (equal to committed main.pdf)
+   patched: exit codes [0, 0, 0, 0], errors 0, warnings 0, overfull/underfull 0, undefined 0, pages 96, author Curated by Paata Ivanisvili, '??' 0, pdf md5 2a5e2b33d4e2bb517513d35f537ca713
+4. Stored outputs
+   residual fields at the particles: 31 runs, max 5.0e-07, 22 in [1e-11, 1e-9)
+   beta=0.3, L=6: |S| 0.5436, max density 0.981
+   beta=0.5, L=7: |S| 0.5702, max density 0.964
+   beta=0.8, L=6: |S| 0.6115, max density 0.932
+   pot_b05.txt: E_H1(L=6) 2.0786, increments [0.132, 0.0841, 0.0535, 0.0351, 0.0237]
+   pot_b08.txt: E_H1(L=6) 4.1290, increments [0.3888, 0.3069, 0.2432, 0.1977, 0.1646]
+   K=20 minus K=10, L=1..5: [0.141, 0.0804, 0.0506, 0.0337, 0.0231]
+   check_JB_JD: max|A-B| 1.7e-13, max|B-C| 3.5e-12, max(|A-B|+|B-C|) 3.50e-12
+   finite_levels: levels computed up to {'0.3': 4, '0.5': 5, '0.8': 4}; lengths equal and max densities within 6e-4 of qmin.py at those levels: True
+   rearr_min: 8 runs, max field 1.59e-08; mean gaps from 0.0071 to 0.0711; in every run the gap is larger next to the heavier atom: True
