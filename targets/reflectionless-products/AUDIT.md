@@ -681,3 +681,8 @@ form of R.1; the exceptional index 1+β is not excluded by any check.
 ν is not an atom, then N ≍ R^{1+β/2}. Proof at the critical exponent via nonnegativity of the window energy (lem:symbol(b),(d)): inner mass pushes (G > 0, total ≥ Φ(T₁)J_W,
 Φ → ∞ by Theorem K), outer mass pulls (G < 0) and tends to 0. Target (B) (index 1+β) not attempted.
 Coordinator (2026-12-11 17:33 UTC): hostile audit S (bc-6ceb038e…, 15 min) and blind reconstruction S (bc-85748723…, 20 min; R1–R2 of `blind_statements_S.md`) launched.
+
+## Blind reconstruction S (bc-85748723…, `blind_reconstruction_S.md`, md5 7f022df0778dc93b99e8fbb55c242a2b), finished 2026-12-11 17:35 UTC — recorded by the coordinator
+Level 1, clean access; no †/‡ result used. **R1, R2 PROVED WITH CORRECTION (both need ν ≠ 0; the zero measure meets the hypotheses).** Own route: translate ν far to the
+right, so Theorem K drives the field constant c₁ to −∞; at the exponent 1+β/2 the window energy is nonnegative (lem:kernelG, lem:symbol(b),(d)); the cross term vanishes
+where N/R^{1+β/2} is small, forcing c₁ ≥ 0 — a contradiction. R2 implies R1.
