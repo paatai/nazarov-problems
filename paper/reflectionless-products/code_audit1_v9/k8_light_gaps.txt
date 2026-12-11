@@ -1,0 +1,41 @@
+beta=0.2 n= 2 light-light-min=1.0033 medium-min=1.0081 rn-adjacent=[1.0033, 1.0033] all-min=0.9924
+beta=0.2 n= 3 light-light-min=1.0079 medium-min=1.0113 rn-adjacent=[1.0079, 1.0113] all-min=0.9810
+beta=0.2 n= 4 light-light-min=1.0108 medium-min=1.0128 rn-adjacent=[1.0108, 1.0109] all-min=0.9688
+beta=0.2 n= 5 light-light-min=1.0140 medium-min=1.0140 rn-adjacent=[1.0151, 1.0155] all-min=0.9585
+beta=0.2 n= 6 light-light-min=1.0140 medium-min=1.0145 rn-adjacent=[1.014, 1.0142] all-min=0.9509
+beta=0.2 n= 7 light-light-min=1.0154 medium-min=1.0154 rn-adjacent=[1.0182, 1.0184] all-min=0.9458
+beta=0.2 n= 8 light-light-min=1.0161 medium-min=1.0161 rn-adjacent=[1.0267, 1.0268] all-min=0.9426
+beta=0.2 n= 9 light-light-min=1.0159 medium-min=1.0159 rn-adjacent=[1.0216, 1.0218] all-min=0.9406
+beta=0.2 n=10 light-light-min=1.0160 medium-min=1.0160 rn-adjacent=[1.0173, 1.0174] all-min=0.9395
+beta=0.2 n=11 light-light-min=1.0159 medium-min=1.0159 rn-adjacent=[1.0219, 1.022] all-min=0.9388
+beta=0.5 n= 2 light-light-min=1.0095 medium-min=1.0196 rn-adjacent=[1.0095, 1.0095] all-min=0.9806
+beta=0.5 n= 3 light-light-min=1.0225 medium-min=1.0299 rn-adjacent=[1.0225, 1.0294] all-min=0.9518
+beta=0.5 n= 4 light-light-min=1.0309 medium-min=1.0356 rn-adjacent=[1.0309, 1.0314] all-min=0.9211
+beta=0.5 n= 5 light-light-min=1.0401 medium-min=1.0401 rn-adjacent=[1.0429, 1.0443] all-min=0.8948
+beta=0.5 n= 6 light-light-min=1.0410 medium-min=1.0423 rn-adjacent=[1.041, 1.0412] all-min=0.8751
+beta=0.5 n= 7 light-light-min=1.0457 medium-min=1.0457 rn-adjacent=[1.0519, 1.0521] all-min=0.8616
+beta=0.5 n= 8 light-light-min=1.0471 medium-min=1.0471 rn-adjacent=[1.0745, 1.0748] all-min=0.8528
+beta=0.5 n= 9 light-light-min=1.0472 medium-min=1.0472 rn-adjacent=[1.0613, 1.0618] all-min=0.8472
+beta=0.5 n=10 light-light-min=1.0471 medium-min=1.0471 rn-adjacent=[1.0488, 1.049] all-min=0.8437
+beta=0.5 n=11 light-light-min=1.0471 medium-min=1.0471 rn-adjacent=[1.06, 1.0601] all-min=0.8416
+beta=0.9 n= 2 light-light-min=1.0196 medium-min=1.0338 rn-adjacent=[1.0196, 1.0196] all-min=0.9644
+beta=0.9 n= 3 light-light-min=1.0460 medium-min=1.0570 rn-adjacent=[1.046, 1.0555] all-min=0.9122
+beta=0.9 n= 4 light-light-min=1.0652 medium-min=1.0721 rn-adjacent=[1.0652, 1.0661] all-min=0.8562
+beta=0.9 n= 5 light-light-min=1.0848 medium-min=1.0848 rn-adjacent=[1.0902, 1.0929] all-min=0.8075
+beta=0.9 n= 6 light-light-min=1.0898 medium-min=1.0912 rn-adjacent=[1.0898, 1.09] all-min=0.7701
+beta=0.9 n= 7 light-light-min=1.0998 medium-min=1.0998 rn-adjacent=[1.1114, 1.1116] all-min=0.7435
+beta=0.9 n= 8 light-light-min=1.1029 medium-min=1.1029 rn-adjacent=[1.1554, 1.1561] all-min=0.7254
+beta=0.9 n= 9 light-light-min=1.1039 medium-min=1.1039 rn-adjacent=[1.132, 1.1327] all-min=0.7133
+beta=0.9 n=10 light-light-min=1.1041 medium-min=1.1041 rn-adjacent=[1.1055, 1.1057] all-min=0.7054
+beta=0.9 n=11 light-light-min=1.1044 medium-min=1.1044 rn-adjacent=[1.1255, 1.1257] all-min=0.7003
+beta=0.97 n= 2 light-light-min=1.0216 medium-min=1.0361 rn-adjacent=[1.0216, 1.0216] all-min=0.9615
+beta=0.97 n= 3 light-light-min=1.0505 medium-min=1.0618 rn-adjacent=[1.0505, 1.0603] all-min=0.9052
+beta=0.97 n= 4 light-light-min=1.0720 medium-min=1.0792 rn-adjacent=[1.072, 1.0729] all-min=0.8448
+beta=0.97 n= 5 light-light-min=1.0938 medium-min=1.0938 rn-adjacent=[1.0996, 1.1026] all-min=0.7920
+beta=0.97 n= 6 light-light-min=1.0999 medium-min=1.1014 rn-adjacent=[1.0999, 1.1003] all-min=0.7513
+beta=0.97 n= 7 light-light-min=1.1111 medium-min=1.1111 rn-adjacent=[1.1237, 1.124] all-min=0.7221
+beta=0.97 n= 8 light-light-min=1.1149 medium-min=1.1149 rn-adjacent=[1.1718, 1.1725] all-min=0.7021
+beta=0.97 n= 9 light-light-min=1.1162 medium-min=1.1162 rn-adjacent=[1.1469, 1.1476] all-min=0.6886
+beta=0.97 n=10 light-light-min=1.1166 medium-min=1.1166 rn-adjacent=[1.1179, 1.1181] all-min=0.6798
+beta=0.97 n=11 light-light-min=1.1171 medium-min=1.1171 rn-adjacent=[1.1395, 1.1397] all-min=0.6740
+LIGHT_DONE

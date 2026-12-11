@@ -1,0 +1,5 @@
+trial 17 mode 1 beta=0.95 n=7 distinct k=[1] min ratio=0.999999999999999 max ratio=1.000000000000001 res=2.0e-15
+trial 29 mode 1 beta=0.1 n=3 distinct k=[1] min ratio=1.000000000000000 max ratio=1.000000000000000 res=2.3e-18
+trial 37 mode 1 beta=0.1 n=6 distinct k=[1] min ratio=0.999999999999999 max ratio=1.000000000000000 res=2.8e-17
+trial 49 mode 1 beta=0.1 n=12 distinct k=[1] min ratio=0.999999999999999 max ratio=1.000000000000001 res=7.4e-18
+trials with the global minimum at an m-m gap: 4

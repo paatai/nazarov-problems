@@ -1,0 +1,5 @@
+t=17 mode=1 beta=0.95 n=7 res=2.0e-15 k=[np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1)] min=1.000000000000 max=1.000000000000 mm-min=1.000000000000 heavy-min=none
+t=29 mode=1 beta=0.1 n=3 res=2.3e-18 k=[np.int64(1), np.int64(1), np.int64(1)] min=1.000000000000 max=1.000000000000 mm-min=1.000000000000 heavy-min=none
+t=37 mode=1 beta=0.1 n=6 res=2.8e-17 k=[np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1)] min=1.000000000000 max=1.000000000000 mm-min=1.000000000000 heavy-min=none
+t=49 mode=1 beta=0.1 n=12 res=7.4e-18 k=[np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1)] min=1.000000000000 max=1.000000000000 mm-min=1.000000000000 heavy-min=none
+60 trials: worst (min ratio - bound) = 0.000e+00; global min at an m-m gap in 4 trials

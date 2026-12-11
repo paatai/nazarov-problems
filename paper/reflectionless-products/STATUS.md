@@ -1,3 +1,15 @@
+## Version 9, revision 1 (coordinator, 2026-12-11 07:42 UTC) — awaiting confirmation by both auditors
+
+Both v9 paper audits: PASS WITH FIXES (audit 1 `AUDIT_paper_1_v9.md`, md5 20e311e48f87839773c9a5c75ef651dc: R1–R6; audit 2 `AUDIT_paper_2_v9.md`, md5
+f3a8689f66f3dffef77ac8b4d4b5fd94: R1–R4, optional O1–O8); no mathematical error. Revision 1 = 11 exact replacements: (1) Lemma 16.14: the case γ_r > 1/8 (a2 R1);
+(2) §1.10: the weights add up to 1 per period (a2 R2); (3) Remark 16.16: the four equal-weight random trials (a2 R3 = a1 R3; a2's wording); (4) start of Section 16:
+the two ‡ steps in the proofs of Lemmas potential and periodiccrit (a2 R4 = a1 R5; a2's wording, since the periodicity of 𝒱 is used in the energy convergence);
+(5)–(6) Remark 16.16 and item (t): "two of the particles T_n(x_{n,i})" (a1 R1, R2); (7) [GK]: strictly decreasing force (a1 R4); (8) item (t): nine output files
+with one warning (a1 R6); (9)–(11) "reduces to" replaced by "would follow from" / "would refute" / "would give a counterexample" in the abstract, after Theorem 16.12
+and in §17.1 (a2 O4, adopted to avoid reading the reduction as an equivalence). `main.tex` md5 406947e832a21335098b69f51776fc7e; `main.pdf` md5
+2021ad24032d39e8b0f1e29b491a9ea6, 104 pages; four pdflatex passes with SOURCE_DATE_EPOCH=1796791200 in `/tmp/refl_v9_rev1_074155`: 0 errors, 0 warnings, 0 boxes,
+no '??'; Author 'Curated by Paata Ivanisvili'.
+
 ## Version 9 (draft, awaiting two paper audits)
 
 - Written by the paper writer (2026-12-11, about 07:00–07:20 UTC) from the eleventh-pass sources below; **not audited**. It incorporates the

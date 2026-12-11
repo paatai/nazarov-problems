@@ -2149,6 +2149,8 @@ N129 (is A_∞ = 4? open for ratios > 2); N064 exact order of the length tail; N
 - Checkpoint 23:30 PT: no external commits; nothing stalled. Running: N060 paper v9 audits 1, 2 (bc-e6a8e586…, bc-f7be002e…); constructor L (bc-4db3fa29…, due
   ~00:55 PT; interim, unaudited: single-atom case proved (gaps ≥ (1−β)^{1/β}W), (LG) reduced to the medium bound (MED) via a merging comparison principle; (MED)
   follows from a monotonicity property (Stretch), numerically true). Final assembly from ~05:00 PT.
+- N060 paper v9 audits (23:38, 23:40 PT): both PASS WITH FIXES (a1 R1–R6, a2 R1–R4). Revision 1 (23:42 PT): 11 replacements (incl. a2 O4 "reduces to" →
+  "would follow from"); main.tex 406947e8…, main.pdf 2021ad24…, 104 pp.; confirmations requested.
 
 ## Next steps
 1. Process returns as above (record verdicts in AUDIT.md/NOTE.md/problems.yaml; sync problem PDFs; papers; audits; revisions; confirmations).
