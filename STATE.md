@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-10 20:31 PT (= 2026-12-11 04:31 UTC; hour ~122 of 135). Checkpoint 20:30 PT: remote in sync; README intro/disks from the generator; nothing stalled. Running: N060 blind J (bc-c10403ff…; (NS) counterexample; hostile J found Theorem J.1 sound). N029 constructor H recorded unaudited. If blind J confirms: reflectionless-products paper v8 (must be FINAL by ~04:00 PT). Final assembly Fri from ~05:00 PT.
+Last updated: 2026-12-10 21:40 PT (= 2026-12-11 05:40 UTC; hour ~123 of 135). All pipelines complete; working tree clean. Finals since Thursday morning: chemotaxis-bound v6, v7, v8 (N178 ANSWERED for radial data; 72 pp.); reflectionless-products v6, v7, v8 (prob:full and prob:gaps without (H1); (NS) without (H1) false; 96 pp.); uncentered-maximal-dimension v5 (42 pp.). Last constructor (21:39 PT, ~2h15): N060 constructor K — (NS) under (H1) via the tenth-pass examples (bc-291f55cd…); if it succeeds and is verified by ~03:30 PT, a paper v9; otherwise recorded as is. FINAL ASSEMBLY Fri from ~05:00 PT (build_report.py, build_combined.py once, README refresh, final STATE).
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
