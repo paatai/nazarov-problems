@@ -2233,6 +2233,8 @@ N129 (is A_∞ = 4? open for ratios > 2); N064 exact order of the length tail; N
   Constructor R done (08:31 PT, partial); hostile R (08:40 PT): cosmetic fixes; blind R (08:42 PT): R1–R3 PROVED. **VERIFIED → N060 eighteenth pass** (08:46 PT):
   half-line regularly varying / power growth below R^{1+β/2} ⟹ single atom (with the exceptional index 1+β not excluded); closure under vague limits. Sheet item (28),
   YAML, NOTE, README, OPEN_STATUS updated. Paper v16 writer launched in paper/reflectionless-products/v16_draft/ (08:48 PT, bc-a37e2779…, 20 min).
+  v16 draft done (08:52 PT): 152 pp., v16_draft/main.tex 9bc0f95b…, main.pdf 5044924b… (main.tex in place still v15). Correction recorded: the blind does not
+  exclude κ = 1+β. Two paper audits on the draft launched (08:56 PT).
 
 ## Next steps
 1. Process returns as above (record verdicts in AUDIT.md/NOTE.md/problems.yaml; sync problem PDFs; papers; audits; revisions; confirmations).

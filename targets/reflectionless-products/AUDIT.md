@@ -672,3 +672,6 @@ uniformly small tails); R.1 (half-line, N regularly varying with index κ ⟹ si
 the hostile audit and proved by the blind). Single pass: the blind's stronger form of R.1 (κ = 1+σ only); R.3 as stated (constructor and hostile). Required fixes:
 hostile R's cosmetic fixes. Novelty: NEW AS FAR AS WE CAN TELL. **N060 stays PARTIAL:** open: half-line measures of irregular growth below R^{1+σ}; an explicit full
 description. Paper version 16 to be drafted in a separate folder and copied into place only after both paper audits confirm.
+Correction to the eighteenth-pass records (coordinator, 2026-12-11 16:55 UTC): the blind reconstruction's conclusion in R2 is κ ∈ {0, 1+σ, 1+β} with κ = 0 only for single
+atoms — the same as the constructor's R.1; it does NOT exclude κ = 1+β (its phrase "forces κ = 1+σ" concerns 0 < κ < 1+β with κ ≠ 1+σ). So there is no stronger single-pass
+form of R.1; the exceptional index 1+β is not excluded by any check.
