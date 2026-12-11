@@ -1892,6 +1892,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Audit 1 confirmation (08:23 PT): PASS. Audit 2 confirmation (08:25 PT): FAIL on one token ('λ < 1' → 'λ ∈ (0,1)': λ = 0 is not open for balls). Revision 2
   (08:26 PT): md5 421f239b… / d4542fce…; clean build; confirmations requested from both.
   Confirmations of revision 2 (08:27 PT): audit 2 PASS, audit 1 PASS → **N029 PAPER v4 FINAL (32 pp.)**; main.pdf committed; sheet and README updated.
+- **Ninth follow-up wave (launched 17:34 PT; ~2.5 h; overnight):** N060 constructor I (bc-fc75b765…): decide (NS) — counterexample (fat Cantor set with atoms;
+  Lemma C + weak limit) or proof; N029 constructor G (bc-40a77711…): cubes at fixed λ < 1, every p (ML_p or a disproof). Results must be FINAL by ~04:00 PT.
 - **Eighth follow-up wave (launched 13:02 PT; ~2.5 h):** N178 constructor H (bc-78cc5833…): Lemma T (trapped reaction) / the gap regime of τ_C; N060
   constructor H (bc-27058db0…): Lemma NS (ν(A″) = 0) and Lemma H1-loc. Last constructors of the run: results must be audited by ~17:00 PT and in papers by ~19:00 PT.
 - **Seventh follow-up wave (launched 10:03 PT; constructors ~2.5 h, ≤ 2 cores at nice 10, incremental saving):** N178 constructor G (bc-c950a5b5…): the main
