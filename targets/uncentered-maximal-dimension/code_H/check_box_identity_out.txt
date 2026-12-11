@@ -1,0 +1,8 @@
+n=28  log-spread of r =  10.38   sum_j E[...] = 0.9996  (claim: 1)
+n=19  log-spread of r =   0.94   sum_j E[...] = 1.0003  (claim: 1)
+n=27  log-spread of r =   6.96   sum_j E[...] = 0.9986  (claim: 1)
+n= 8  log-spread of r =   4.07   sum_j E[...] = 1.0007  (claim: 1)
+n= 2  log-spread of r =   0.36   sum_j E[...] = 1.0016  (claim: 1)
+n= 9  log-spread of r =   2.98   sum_j E[...] = 1.0001  (claim: 1)
+n=15  log-spread of r =   1.08   sum_j E[...] = 1.0033  (claim: 1)
+n=13  log-spread of r =  10.49   sum_j E[...] = 1.0001  (claim: 1)

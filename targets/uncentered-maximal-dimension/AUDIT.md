@@ -220,3 +220,12 @@ of order ((1+λ)/2)^p/p in every n, without IJN); G9 ((ML) cannot be proved leve
 p with ε* ≳ κ^p; it holds for cube indicators). [numerical] the one-dimensional model's infimum ≈ 0.2–0.5·((1+λ)/2)^p/p for p ≤ 32. Open: Lemma R (radial staircases),
 Lemma L (general f). Coordinator's decision (2026-12-10 19:00 PT): results for special classes of functions that do not change the status of N029 or the open problem
 of the paper (Problem 8.23); recorded unaudited, no audit commissioned.
+
+## Eighth pass (constructor H, finished 2026-12-10 20:10 PT; `constructor_H.md`, md5 dbba121a41e22ea8071f4ccba3d5ca0e) — UNAUDITED; no audit commissioned
+Target: Lemma L for general f (cubes at fixed λ < 1, every p). **Not settled; no counterexample.** Claimed [proved] (single pass, unaudited): H1 (a gain lemma for
+non-increasing profiles under a mean-negative jump law); **H2 = Lemma R** (radial staircases, every n ≥ 1 and n = ∞: Γ_n(ψ) ≥ (λσ/4)(p−1)/(θ^{1−p} − 1)∫ψ^p e^y);
+H4 (the level-set inequality (P_n): ∫_{θt}^t D ≥ c₁ t m(t) for every t implies ‖M_λf‖_p^p ≥ (1 + c₁(p−1)/(θ^{1−p} − 1))‖f‖_p^p for every p > 1); (P_n) with
+n-independent constants for indicators (H5), box level sets with any centres (H7), rotated boxes (H7′), and f = φ(‖x‖_K) with K a cube, a ball or a cross-polytope
+(H9–H11) — so a dimension-free gain for these classes at every p; H6 (Lemma L for indicators). Missing: (P_n) for every f ∈ C_c^+ with θ, c₁ depending only on λ.
+Coordinator's decision (2026-12-10 20:12 PT): results for special classes that do not change the status of N029 or Problem 8.23 of the paper; recorded unaudited,
+no audit commissioned (audit capacity reserved for the N060 tenth pass).

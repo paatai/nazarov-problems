@@ -1,0 +1,97 @@
+lam=0.200 n=inf: EU=-0.09100  -lam*sigma=-0.09091  (Lemma H0: EU <= -lam*sigma)  alpha_n=0.5455 <= log(2+lam)=0.7885
+   theta=0.0455 c(theta)=2.2750e-02 (H2 bound lam*sigma/4=2.2727e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 6.672 (stair); indicator ratio = 7.334
+   theta=0.0819 c(theta)=4.5500e-03 (H2 bound lam*sigma/4=2.2727e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 26.972 (stair); indicator ratio = 31.629
+   theta=0.0288 c(theta)=3.1089e-02 (H2 bound lam*sigma/4=2.2727e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 5.226 (stair); indicator ratio = 5.726
+lam=0.200 n=1: EU=-0.14014  -lam*sigma=-0.09091  (Lemma H0: EU <= -lam*sigma)  alpha_n=0.7885 <= log(2+lam)=0.7885
+   theta=0.0488 c(theta)=3.5036e-02 (H2 bound lam*sigma/4=2.2727e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 5.839 (stair); indicator ratio = 6.089
+   theta=0.0878 c(theta)=7.0072e-03 (H2 bound lam*sigma/4=2.2727e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 23.556 (stair); indicator ratio = 25.235
+   theta=0.0288 c(theta)=4.9364e-02 (H2 bound lam*sigma/4=2.2727e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 4.635 (stair); indicator ratio = 4.743
+lam=0.200 n=2: EU=-0.11179  -lam*sigma=-0.09091  (Lemma H0: EU <= -lam*sigma)  alpha_n=0.6369 <= log(2+lam)=0.7885
+   theta=0.0481 c(theta)=2.7947e-02 (H2 bound lam*sigma/4=2.2727e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 6.193 (stair); indicator ratio = 6.599
+   theta=0.0866 c(theta)=5.5894e-03 (H2 bound lam*sigma/4=2.2727e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 25.448 (stair); indicator ratio = 27.896
+   theta=0.0288 c(theta)=3.9146e-02 (H2 bound lam*sigma/4=2.2727e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 4.799 (stair); indicator ratio = 5.106
+lam=0.200 n=5: EU=-0.09853  -lam*sigma=-0.09091  (Lemma H0: EU <= -lam*sigma)  alpha_n=0.5776 <= log(2+lam)=0.7885
+   theta=0.0466 c(theta)=2.4633e-02 (H2 bound lam*sigma/4=2.2727e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 6.370 (stair); indicator ratio = 7.028
+   theta=0.0839 c(theta)=4.9266e-03 (H2 bound lam*sigma/4=2.2727e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 26.206 (stair); indicator ratio = 30.072
+   theta=0.0288 c(theta)=3.4037e-02 (H2 bound lam*sigma/4=2.2727e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 5.072 (stair); indicator ratio = 5.460
+lam=0.200 n=20: EU=-0.09350  -lam*sigma=-0.09091  (Lemma H0: EU <= -lam*sigma)  alpha_n=0.5530 <= log(2+lam)=0.7885
+   theta=0.0462 c(theta)=2.3376e-02 (H2 bound lam*sigma/4=2.2727e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 6.542 (stair); indicator ratio = 7.208
+   theta=0.0831 c(theta)=4.6752e-03 (H2 bound lam*sigma/4=2.2727e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 26.983 (stair); indicator ratio = 30.992
+   theta=0.0288 c(theta)=3.2159e-02 (H2 bound lam*sigma/4=2.2727e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 5.139 (stair); indicator ratio = 5.607
+lam=0.200 n=200: EU=-0.09065  -lam*sigma=-0.09091  (Lemma H0: EU <= -lam*sigma)  alpha_n=0.5462 <= log(2+lam)=0.7885
+   theta=0.0452 c(theta)=2.2663e-02 (H2 bound lam*sigma/4=2.2727e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 6.651 (stair); indicator ratio = 7.357
+   theta=0.0814 c(theta)=4.5327e-03 (H2 bound lam*sigma/4=2.2727e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 27.797 (stair); indicator ratio = 31.752
+   theta=0.0288 c(theta)=3.0889e-02 (H2 bound lam*sigma/4=2.2727e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 5.279 (stair); indicator ratio = 5.754
+lam=0.333 n=inf: EU=-0.14300  -lam*sigma=-0.14286  (Lemma H0: EU <= -lam*sigma)  alpha_n=0.5714 <= log(2+lam)=0.8473
+   theta=0.0715 c(theta)=3.5750e-02 (H2 bound lam*sigma/4=3.5714e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 4.930 (stair); indicator ratio = 5.078
+   theta=0.1287 c(theta)=7.1500e-03 (H2 bound lam*sigma/4=3.5714e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 19.070 (stair); indicator ratio = 20.377
+   theta=0.0422 c(theta)=5.0428e-02 (H2 bound lam*sigma/4=3.5714e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 3.912 (stair); indicator ratio = 4.001
+lam=0.333 n=1: EU=-0.19879  -lam*sigma=-0.14286  (Lemma H0: EU <= -lam*sigma)  alpha_n=0.8473 <= log(2+lam)=0.8473
+   theta=0.0664 c(theta)=4.9698e-02 (H2 bound lam*sigma/4=3.5714e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 4.876 (stair); indicator ratio = 4.876
+   theta=0.1196 c(theta)=9.9395e-03 (H2 bound lam*sigma/4=3.5714e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 19.050 (stair); indicator ratio = 19.195
+   theta=0.0422 c(theta)=6.7871e-02 (H2 bound lam*sigma/4=3.5714e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 3.964 (stair); indicator ratio = 3.966
+lam=0.333 n=2: EU=-0.16516  -lam*sigma=-0.14286  (Lemma H0: EU <= -lam*sigma)  alpha_n=0.6729 <= log(2+lam)=0.8473
+   theta=0.0699 c(theta)=4.1291e-02 (H2 bound lam*sigma/4=3.5714e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 4.877 (stair); indicator ratio = 4.945
+   theta=0.1259 c(theta)=8.2581e-03 (H2 bound lam*sigma/4=3.5714e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 19.349 (stair); indicator ratio = 19.659
+   theta=0.0422 c(theta)=5.7697e-02 (H2 bound lam*sigma/4=3.5714e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 3.905 (stair); indicator ratio = 3.941
+lam=0.333 n=5: EU=-0.15092  -lam*sigma=-0.14286  (Lemma H0: EU <= -lam*sigma)  alpha_n=0.6068 <= log(2+lam)=0.8473
+   theta=0.0710 c(theta)=3.7731e-02 (H2 bound lam*sigma/4=3.5714e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 4.865 (stair); indicator ratio = 5.017
+   theta=0.1278 c(theta)=7.5462e-03 (H2 bound lam*sigma/4=3.5714e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 19.506 (stair); indicator ratio = 20.061
+   theta=0.0422 c(theta)=5.3065e-02 (H2 bound lam*sigma/4=3.5714e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 3.905 (stair); indicator ratio = 3.968
+lam=0.333 n=20: EU=-0.14488  -lam*sigma=-0.14286  (Lemma H0: EU <= -lam*sigma)  alpha_n=0.5798 <= log(2+lam)=0.8473
+   theta=0.0714 c(theta)=3.6219e-02 (H2 bound lam*sigma/4=3.5714e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 4.898 (stair); indicator ratio = 5.063
+   theta=0.1285 c(theta)=7.2438e-03 (H2 bound lam*sigma/4=3.5714e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 19.279 (stair); indicator ratio = 20.298
+   theta=0.0422 c(theta)=5.1054e-02 (H2 bound lam*sigma/4=3.5714e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 3.905 (stair); indicator ratio = 3.993
+lam=0.333 n=200: EU=-0.14269  -lam*sigma=-0.14286  (Lemma H0: EU <= -lam*sigma)  alpha_n=0.5722 <= log(2+lam)=0.8473
+   theta=0.0712 c(theta)=3.5673e-02 (H2 bound lam*sigma/4=3.5714e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 4.906 (stair); indicator ratio = 5.087
+   theta=0.1282 c(theta)=7.1346e-03 (H2 bound lam*sigma/4=3.5714e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 19.518 (stair); indicator ratio = 20.427
+   theta=0.0422 c(theta)=5.0233e-02 (H2 bound lam*sigma/4=3.5714e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 3.905 (stair); indicator ratio = 4.011
+lam=0.500 n=inf: EU=-0.20000  -lam*sigma=-0.20000  (Lemma H0: EU <= -lam*sigma)  alpha_n=0.6000 <= log(2+lam)=0.9163
+   theta=0.1000 c(theta)=5.0000e-02 (H2 bound lam*sigma/4=5.0000e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 4.050 (stair); indicator ratio = 4.050
+   theta=0.1800 c(theta)=1.0000e-02 (H2 bound lam*sigma/4=5.0000e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 15.152 (stair); indicator ratio = 15.212
+   theta=0.0546 c(theta)=7.2716e-02 (H2 bound lam*sigma/4=5.0000e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 3.231 (stair); indicator ratio = 3.231
+lam=0.500 n=1: EU=-0.26814  -lam*sigma=-0.20000  (Lemma H0: EU <= -lam*sigma)  alpha_n=0.9163 <= log(2+lam)=0.9163
+   theta=0.0857 c(theta)=6.7036e-02 (H2 bound lam*sigma/4=5.0000e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 4.220 (stair); indicator ratio = 4.220
+   theta=0.1543 c(theta)=1.3407e-02 (H2 bound lam*sigma/4=5.0000e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 15.896 (stair); indicator ratio = 15.896
+   theta=0.0546 c(theta)=9.1388e-02 (H2 bound lam*sigma/4=5.0000e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 3.502 (stair); indicator ratio = 3.502
+lam=0.500 n=2: EU=-0.22792  -lam*sigma=-0.20000  (Lemma H0: EU <= -lam*sigma)  alpha_n=0.7133 <= log(2+lam)=0.9163
+   theta=0.0951 c(theta)=5.6979e-02 (H2 bound lam*sigma/4=5.0000e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 4.086 (stair); indicator ratio = 4.086
+   theta=0.1711 c(theta)=1.1396e-02 (H2 bound lam*sigma/4=5.0000e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 15.329 (stair); indicator ratio = 15.329
+   theta=0.0546 c(theta)=8.1250e-02 (H2 bound lam*sigma/4=5.0000e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 3.304 (stair); indicator ratio = 3.304
+lam=0.500 n=5: EU=-0.21030  -lam*sigma=-0.20000  (Lemma H0: EU <= -lam*sigma)  alpha_n=0.6392 <= log(2+lam)=0.9163
+   theta=0.0985 c(theta)=5.2575e-02 (H2 bound lam*sigma/4=5.0000e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 4.057 (stair); indicator ratio = 4.057
+   theta=0.1772 c(theta)=1.0515e-02 (H2 bound lam*sigma/4=5.0000e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 15.219 (stair); indicator ratio = 15.219
+   theta=0.0546 c(theta)=7.6011e-02 (H2 bound lam*sigma/4=5.0000e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 3.251 (stair); indicator ratio = 3.251
+lam=0.500 n=20: EU=-0.20225  -lam*sigma=-0.20000  (Lemma H0: EU <= -lam*sigma)  alpha_n=0.6092 <= log(2+lam)=0.9163
+   theta=0.0995 c(theta)=5.0563e-02 (H2 bound lam*sigma/4=5.0000e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 4.056 (stair); indicator ratio = 4.056
+   theta=0.1791 c(theta)=1.0113e-02 (H2 bound lam*sigma/4=5.0000e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 15.231 (stair); indicator ratio = 15.231
+   theta=0.0546 c(theta)=7.3403e-02 (H2 bound lam*sigma/4=5.0000e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 3.240 (stair); indicator ratio = 3.240
+lam=0.500 n=200: EU=-0.19973  -lam*sigma=-0.20000  (Lemma H0: EU <= -lam*sigma)  alpha_n=0.6009 <= log(2+lam)=0.9163
+   theta=0.0997 c(theta)=4.9933e-02 (H2 bound lam*sigma/4=5.0000e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 4.055 (stair); indicator ratio = 4.055
+   theta=0.1794 c(theta)=9.9866e-03 (H2 bound lam*sigma/4=5.0000e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 15.231 (stair); indicator ratio = 15.242
+   theta=0.0546 c(theta)=7.2526e-02 (H2 bound lam*sigma/4=5.0000e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 3.235 (stair); indicator ratio = 3.235
+lam=0.800 n=inf: EU=-0.28500  -lam*sigma=-0.28571  (Lemma H0: EU <= -lam*sigma)  alpha_n=0.6429 <= log(2+lam)=1.0296
+   theta=0.1424 c(theta)=7.1250e-02 (H2 bound lam*sigma/4=7.1429e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 3.461 (stair); indicator ratio = 3.461
+   theta=0.2563 c(theta)=1.4250e-02 (H2 bound lam*sigma/4=7.1429e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 12.118 (stair); indicator ratio = 12.118
+   theta=0.0694 c(theta)=1.0779e-01 (H2 bound lam*sigma/4=7.1429e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 2.805 (stair); indicator ratio = 2.805
+lam=0.800 n=1: EU=-0.38214  -lam*sigma=-0.28571  (Lemma H0: EU <= -lam*sigma)  alpha_n=1.0296 <= log(2+lam)=1.0296
+   theta=0.1139 c(theta)=9.5536e-02 (H2 bound lam*sigma/4=7.1429e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 3.854 (stair); indicator ratio = 3.854
+   theta=0.2051 c(theta)=1.9107e-02 (H2 bound lam*sigma/4=7.1429e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 13.893 (stair); indicator ratio = 13.893
+   theta=0.0694 c(theta)=1.3290e-01 (H2 bound lam*sigma/4=7.1429e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 3.229 (stair); indicator ratio = 3.229
+lam=0.800 n=2: EU=-0.32313  -lam*sigma=-0.28571  (Lemma H0: EU <= -lam*sigma)  alpha_n=0.7755 <= log(2+lam)=1.0296
+   theta=0.1316 c(theta)=8.0782e-02 (H2 bound lam*sigma/4=7.1429e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 3.597 (stair); indicator ratio = 3.597
+   theta=0.2368 c(theta)=1.6156e-02 (H2 bound lam*sigma/4=7.1429e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 12.728 (stair); indicator ratio = 12.728
+   theta=0.0694 c(theta)=1.1897e-01 (H2 bound lam*sigma/4=7.1429e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 2.945 (stair); indicator ratio = 2.945
+lam=0.800 n=5: EU=-0.29938  -lam*sigma=-0.28571  (Lemma H0: EU <= -lam*sigma)  alpha_n=0.6881 <= log(2+lam)=1.0296
+   theta=0.1390 c(theta)=7.4844e-02 (H2 bound lam*sigma/4=7.1429e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 3.504 (stair); indicator ratio = 3.504
+   theta=0.2502 c(theta)=1.4969e-02 (H2 bound lam*sigma/4=7.1429e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 12.306 (stair); indicator ratio = 12.306
+   theta=0.0694 c(theta)=1.1234e-01 (H2 bound lam*sigma/4=7.1429e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 2.849 (stair); indicator ratio = 2.849
+lam=0.800 n=20: EU=-0.28879  -lam*sigma=-0.28571  (Lemma H0: EU <= -lam*sigma)  alpha_n=0.6534 <= log(2+lam)=1.0296
+   theta=0.1418 c(theta)=7.2198e-02 (H2 bound lam*sigma/4=7.1429e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 3.470 (stair); indicator ratio = 3.470
+   theta=0.2553 c(theta)=1.4440e-02 (H2 bound lam*sigma/4=7.1429e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 12.145 (stair); indicator ratio = 12.145
+   theta=0.0694 c(theta)=1.0908e-01 (H2 bound lam*sigma/4=7.1429e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 2.815 (stair); indicator ratio = 2.815
+lam=0.800 n=200: EU=-0.28579  -lam*sigma=-0.28571  (Lemma H0: EU <= -lam*sigma)  alpha_n=0.6439 <= log(2+lam)=1.0296
+   theta=0.1426 c(theta)=7.1446e-02 (H2 bound lam*sigma/4=7.1429e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 3.460 (stair); indicator ratio = 3.460
+   theta=0.2567 c(theta)=1.4289e-02 (H2 bound lam*sigma/4=7.1429e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 12.105 (stair); indicator ratio = 12.105
+   theta=0.0694 c(theta)=1.0814e-01 (H2 bound lam*sigma/4=7.1429e-02) min ratio (band gain / c(theta)) over 2000 random profiles = 2.805 (stair); indicator ratio = 2.805
+identity check: P(c1)-P(c2) = 0.11864, int (T phi - phi) = 0.11929

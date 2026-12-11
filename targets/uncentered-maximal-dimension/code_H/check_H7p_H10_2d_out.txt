@@ -1,0 +1,19 @@
+H7'  trial 0 lam=0.25 angle=0.78 K=1: min ratio 37.83
+H7'  trial 1 lam=0.80 angle=0.23 K=1: min ratio 34.82
+H7'  trial 2 lam=0.50 angle=0.20 K=1: min ratio 31.83
+H7'  trial 3 lam=0.80 angle=0.58 K=2: min ratio 47.09
+H7'  trial 4 lam=0.80 angle=0.22 K=1: min ratio 34.81
+H7'  trial 5 lam=0.25 angle=0.80 K=3: min ratio 49.87
+H7'  trial 6 lam=0.25 angle=0.87 K=1: min ratio 37.70
+H7'  trial 7 lam=0.80 angle=0.93 K=2: min ratio 51.53
+H7'  trial 8 lam=0.80 angle=0.20 K=3: min ratio 50.27
+H7'  trial 9 lam=0.80 angle=0.68 K=3: min ratio 68.89
+H10  trial 0 lam=0.50: min ratio 20264.8
+H10  trial 1 lam=0.80: min ratio 14808.4
+H10  trial 2 lam=0.80: min ratio 3556.9
+H10  trial 3 lam=0.50: min ratio 15217.0
+H10  trial 4 lam=0.25: min ratio 36903.5
+H10  trial 5 lam=0.80: min ratio 15818.3
+H10  trial 6 lam=0.25: min ratio 43495.7
+H10  trial 7 lam=0.50: min ratio 15001.5
+minimum ratios: H7' 31.83, H10 3556.9 (both claimed >= 1)
