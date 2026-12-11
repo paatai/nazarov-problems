@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-10 17:31 PT (= 2026-12-11 01:31 UTC; hour ~119 of 135). Checkpoint 17:30 PT: remote in sync; README intro/disks from the generator; nothing stalled. Today's finals: chemotaxis-bound v6, v7, v8 (N178 ANSWERED for radial data; 72 pp.), reflectionless-products v6, v7 (86 pp.). Running: N029 paper v5 writer (bc-5046d8cf…). Ninth wave (overnight, 17:33 PT): N060 constructor I (NS counterexample or proof), N029 constructor G (ML_p, cubes at fixed λ < 1). Final assembly Fri from ~05:00 PT; overnight results must be FINAL by ~04:00 PT.
+Last updated: 2026-12-10 19:08 PT (= 2026-12-11 03:08 UTC; hour ~120.5 of 135). Checkpoint 19:00 PT: remote in sync; README intro/disks from the generator; nothing stalled. Finals today: chemotaxis-bound v6–v8 (N178 ANSWERED for radial data; 72 pp.), reflectionless-products v6–v7 (86 pp.), uncentered-maximal-dimension v5 (42 pp.). Ninth wave recorded unaudited (N060 I, N029 G). Running: tenth wave — N060 constructor J (Lemma C_unif), N029 constructor H (Lemma L). STATUS acknowledgment quotes removed. Final assembly Fri from ~05:00 PT.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -1931,7 +1931,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   **paper version 8 FINAL** (16:46 PT; 72 pp.).
   Hygiene note for the final pass: the prescribed acknowledgment sentence is quoted verbatim in ~200 internal records (allowed by nzsanitize's ALLOWED_LINE);
   BRIEF.md (owner's brief, skipped by the sanitizer) and some audit scripts (grep patterns) contain company names — leave unless the owner asks.
-  DONE (19:05 PT): the prescribed acknowledgment sentence is no longer quoted in any paper/*/STATUS.md (32 places in 20 files replaced by 'the prescribed
+  DONE (19:05 PT): the prescribed acknowledgment sentence is no longer quoted in any paper/*/STATUS.md (32 places in 18 files replaced by 'the prescribed
   acknowledgment sentence'); audit reports (records) left unchanged; the sentence remains in each paper's Acknowledgments and in the README intro.
 - **Tenth follow-up wave (launched 19:02 PT; ~2.5 h):** N060 constructor J (bc-d1ef3752…): Lemma C_unif (would refute (NS)); N029 constructor H (bc-814e782b…): Lemma L
   (would give cubes for all p). Results must be FINAL by ~04:00 PT.
