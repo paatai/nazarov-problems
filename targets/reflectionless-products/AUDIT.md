@@ -354,3 +354,27 @@ the graph' only over configurations in Theorem D's box; real-analyticity needs t
 period; finite unions of intervals open); F5 (do not say Corollary structureH1free is false — it is a statement under (H1)). Most dangerous step: Lemma J.E; runner-up
 Lemma J.B. Novelty: J.1, J.2, Remark J.4 NEW AS FAR AS WE CAN TELL (closest analogues: Cauchy kernel, spectral notion — Sodin–Yuditskii; Nazarov–Volberg–Yuditskii); J.3
 KNOWN within the project. Awaiting blind J.
+
+## Blind reconstruction J (bc-c10403ff…, `blind_reconstruction_J.md`, md5 91fcfd3b95397113421fbafb6721e59f), finished 2026-12-10 20:36 PT — recorded by the coordinator
+Level 1 (`blind_statements_J.md`), from the isolated packet (clean access; no tenth-pass material seen; no (H1), no † result used): **R1 PROVED ((NS) is false) and
+R2 PROVED (every β ∈ (0,1)).** Its own construction: minimize ½∬F(T(x) − T(y))dν₀dν₀ (F the periodized −|x|^{1−β}/(1−β)) over nondecreasing T with T(x+1) = T(x) + 1,
+for a reference measure ν₀ = m₁ + summable positive atoms at all rationals; Helly gives a minimizer; the variations (id + εG)∘T (G periodic Lipschitz, both signs) give a
+periodic identity, turned into ℓ_ν(g) = 0 by a new periodic criterion (its Lemma 2, via lem:local(b), no (H1)); no merging of mass (IP* isolates a merged point; splitting
+it into q ± δ lowers the energy by ≍ δ^{1−β} at cost O(δ)); so ν = T#ν₀ keeps exactly the atoms of ν₀; every support point is a limit of atoms, IP* gives int S = ∅
+(R2, non-atomic mass 1 per period), and the countability argument behind lem:Asecond (re-proved) gives ν(A″ ∩ [0,1)) = 1 (R1). Remarks: (a) via Theorem A, a reflectionless
+product measure can give positive mass to the hyperplanes at which weighted hyperplanes accumulate from both sides (a question listed in the paper's abstract);
+(b) for every b > 0 a periodic k-reflectionless 'slab + atom' measure (one atom of weight b and one slab with continuous positive density per period; via T*(iii), AC*);
+open: whether ν_c is singular or absolutely continuous, whether ν satisfies (H1). Numerics (evidence): discrete minimizers are equilibria (residual ≤ 2e−8); gaps around
+heavy atoms ≈ 0.24–0.36 × weight, stable under refinement.
+
+## Coordinator's verdict, tenth pass (2026-12-10 20:40 PT)
+**VERIFIED (hostile audit J: Theorem J.1 sound, fixes F1–F5 minor; blind reconstruction J, level 1, clean access, its own construction: R1, R2 proved).** Verified by two
+passes: **Theorem J.1 / R1: statement (NS) of the paper (without (H1)) is FALSE — there is a k-reflectionless measure ν with ν(A″) > 0**; **R2: for every β there are
+1-periodic k-reflectionless measures with support of empty interior and non-atomic mass in every period** (constructor: one atom per hole of a fat Cantor set; blind:
+atoms at all rationals); via Theorem A, reflectionless product measures charging the hyperplanes at which weighted hyperplanes accumulate from both sides (constructor's
+ℝ^d form, hostile VALID; blind Remark 8(a)); the periodic 'one atom + one slab' measures for every weight b > 0 (constructor's J.2 special case; blind Remark 8(b)).
+Single pass (hostile only): Theorem J.2 in its general form (prescribed masses, several slabs, (H1)), Theorem J.3 (with F2: credit the first-pass audit and the classical
+equal-weight case), J.5, J.6, the non-uniqueness example. Not refuted: (NS) under (H1) (open item O2 — the examples are not known to satisfy (H1)). Required fixes: F1–F5
+(F5: Corollary structureH1free is a statement under (H1) and is not contradicted). Novelty: NEW AS FAR AS WE CAN TELL. **N060 stays PARTIAL (substantially stronger):**
+the structure question of the paper is answered in the negative without (H1) (the non-atomic part need not live in int S; supports may be nowhere dense); open: (NS) under
+(H1), Lemma H1-loc, whether the non-atomic part can be singular, the full description. Paper version 8 writer launched.

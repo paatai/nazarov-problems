@@ -1,3 +1,8 @@
+STATUS (2026-12-10 20:40 PT): tenth pass VERIFIED (hostile J + blind J, clean access): statement (NS) without (H1) is FALSE — periodic k-reflectionless measures with
+support of empty interior and non-atomic mass carried by two-sided limits of atoms exist for every β (variational: monotone rearrangements of a reference measure with atoms,
+minimizing the periodic energy); hence reflectionless product measures can charge accumulation hyperplanes; periodic 'atom + slab' measures exist for every weight. Open: (NS)
+under (H1), H1-loc, singular non-atomic parts, the full description. N060 PARTIAL (substantially stronger). See AUDIT.md.
+
 STATUS (2026-12-10 12:12 PT): seventh pass VERIFIED (hostile G + blind G, clean access): the window arguments need no (H1) — for every k-reflectionless ν: atoms
 isolated; every bounded gap has an atom at an endpoint (prob:gaps); intervals of S carry continuous positive densities; supp ν = ℝ ⟹ ν = b·m₁ (prob:full, hence every
 reflectionless product measure with full support is b·m_d); supp ν = [0,∞) ⟹ b·t_+^{β/2}dt; (H1) holds off A′. Open: Lemma H1-loc, Lemma NS (⟺ ν(A″) = 0), the full

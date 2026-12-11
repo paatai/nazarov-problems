@@ -1,0 +1,17 @@
+beta=0.5 L=3 n_light=800 c=0.4 atoms=807 newton_it=120 E0-E*=1.019e-02 max|field|=1.54e-08 (term scale ~5.7e+00) time=422.1s
+  light-light spacing: min=7.870e-04 median=8.226e-04 max=1.424e-03 (reference 1/n=1.250e-03)
+  level 1: weight 0.2000, gaps left/right mean 5.342e-02/5.342e-02, mean gap / w = 0.267, mean gap / w^(1/beta) = 1.335
+  level 2: weight 0.1000, gaps left/right mean 2.720e-02/2.720e-02, mean gap / w = 0.272, mean gap / w^(1/beta) = 2.720
+  level 3: weight 0.0500, gaps left/right mean 1.407e-02/1.407e-02, mean gap / w = 0.281, mean gap / w^(1/beta) = 5.629
+  total length of gaps next to heavy atoms per period = 0.3282
+beta=0.5 L=4 n_light=400 c=0.4 atoms=415 newton_it=200 E0-E*=9.877e-03 max|field|=1.59e-08 (term scale ~4.0e+00) time=151.9s
+  light-light spacing: min=1.401e-03 median=1.478e-03 max=2.228e-03 (reference 1/n=2.500e-03)
+  level 1: weight 0.2000, gaps left/right mean 4.821e-02/4.821e-02, mean gap / w = 0.241, mean gap / w^(1/beta) = 1.205
+  level 2: weight 0.1000, gaps left/right mean 2.481e-02/2.481e-02, mean gap / w = 0.248, mean gap / w^(1/beta) = 2.481
+  level 3: weight 0.0500, gaps left/right mean 1.305e-02/1.305e-02, mean gap / w = 0.261, mean gap / w^(1/beta) = 5.220
+  level 4: weight 0.0250, gaps left/right mean 7.122e-03/7.122e-03, mean gap / w = 0.285, mean gap / w^(1/beta) = 11.396
+  total length of gaps next to heavy atoms per period = 0.4140
+beta=0.5 L=1 n_light=800 c=0.4 atoms=801 newton_it=11 E0-E*=9.988e-03 max|field|=1.33e-14 (term scale ~5.7e+00) time=7.6s
+  light-light spacing: min=1.045e-03 median=1.049e-03 max=1.893e-03 (reference 1/n=1.250e-03)
+  level 1: weight 0.2000, gaps left/right mean 7.106e-02/7.106e-02, mean gap / w = 0.355, mean gap / w^(1/beta) = 1.777
+  total length of gaps next to heavy atoms per period = 0.1421
