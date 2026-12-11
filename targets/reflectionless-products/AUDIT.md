@@ -332,3 +332,14 @@ and ν(A″ ∩ [0,1)) ≥ θ — (NS) would fail; uses the one-pass weak-limit 
 [numerical] levels N ≤ 6 (64 holes per period), β = 0.3, 0.5, 0.8: residual ≤ 9e−4 (1e−7 in an independent check), positive densities and weights, sup ρ/mean ≤ 1.32,
 continuous mass multiplied by (1 − C_βε_N) per level. Coordinator's decision (2026-12-10 17:58 PT): a reduction and a conditional construction that do not change the
 status of N060 or the open problem (NS) of the paper; recorded unaudited, no audit commissioned.
+
+## Tenth pass (constructor J, finished 2026-12-10 19:59 PT; `constructor_J.md`, 574 lines, md5 b1d23aa0799102b6bb94d8327c591ea1) — UNAUDITED
+Target: Lemma C_unif. **Main claim [proved]: Theorem J.1 — (NS) is FALSE** (without Lemma C_unif): for a closed, nowhere dense, 1-periodic C with θ = |C ∩ [0,1)| > 0,
+a minimiser Q of the periodic interaction energy ½∬Ṽ(Q(s′) − Q(s)) (Ṽ′ = −Φ₁) over non-decreasing Q with Q(s+1) = Q(s) + 1, constant on each hole of C, gives ν = Q_#m₁,
+k-reflectionless and 1-periodic, with one atom per hole (weight = hole length), a non-atomic part of mass θ per period carried by A″ (so ν(A″) > 0), and support with
+empty interior (inputs: Lemma periodic, Lemma local(b); part (d) uses IP*); via Theorem A also for product measures. J.2 (periodic mixed measures with intervals and atoms,
+satisfying (H1)); J.3 (Remark rem:global(b): periodic discrete configurations with given weights in a given order form one translation orbit); J.5, J.6 (finite-level
+minimisers converge; uniform density and punctured-energy bounds pass to the limit); non-uniqueness example (§10). [numerical] maximal densities 0.93–0.98, support
+lengths 0.54–0.61 (β = 0.3, 0.5, 0.8). Open: O1 (ν^c absolutely continuous?), O2 ((H1) for ν?), O3 (uniqueness with the planned atoms).
+Hostile audit J (bc-1e853fc4…) and blind reconstruction J (bc-c10403ff…; level 1, `blind_statements_J.md`: R1, R2; isolated packet /tmp/n060_blindJ with the audit record
+through the ninth pass, NOTE, the paper v7, ROLES) launched (20:03 PT).

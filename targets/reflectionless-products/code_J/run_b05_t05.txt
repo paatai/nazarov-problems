@@ -1,0 +1,13 @@
+beta=0.5 theta=0.5
+L=1 n_int=1 theta_L=0.6667 K=6 n=7 max|F| at pts=1.2e-10 |F| at mids=5.91e-03 |S|~0.6868 gaps=0.4289 min gap/spacing=1.85
+L=1 n_int=1 theta_L=0.6667 K=12 n=13 max|F| at pts=7.3e-08 |F| at mids=7.86e-03 |S|~0.6979 gaps=0.3631 min gap/spacing=2.98
+L=2 n_int=2 theta_L=0.5833 K=6 n=14 max|F| at pts=7.7e-08 |F| at mids=7.95e-03 |S|~0.6174 gaps=0.4869 min gap/spacing=1.32
+L=2 n_int=2 theta_L=0.5833 K=12 n=26 max|F| at pts=3.5e-10 |F| at mids=7.51e-03 |S|~0.6283 gaps=0.4270 min gap/spacing=2.02
+L=3 n_int=4 theta_L=0.5417 K=6 n=28 max|F| at pts=1.8e-10 |F| at mids=7.39e-03 |S|~0.5858 gaps=0.5131 min gap/spacing=0.96
+L=3 n_int=4 theta_L=0.5417 K=12 n=52 max|F| at pts=3.5e-10 |F| at mids=5.94e-03 |S|~0.5949 gaps=0.4572 min gap/spacing=1.37
+L=4 n_int=8 theta_L=0.5208 K=6 n=56 max|F| at pts=2.6e-10 |F| at mids=5.85e-03 |S|~0.5724 gaps=0.5240 min gap/spacing=0.74
+L=4 n_int=8 theta_L=0.5208 K=12 n=104 max|F| at pts=1.2e-08 |F| at mids=4.31e-03 |S|~0.5795 gaps=0.4707 min gap/spacing=0.97
+L=5 n_int=16 theta_L=0.5104 K=6 n=112 max|F| at pts=9.8e-09 |F| at mids=4.27e-03 |S|~0.5677 gaps=0.5276 min gap/spacing=0.62
+L=5 n_int=16 theta_L=0.5104 K=12 n=208 max|F| at pts=2.7e-10 |F| at mids=3.00e-03 |S|~0.5731 gaps=0.4760 min gap/spacing=0.75
+L=6 n_int=32 theta_L=0.5052 K=6 n=224 max|F| at pts=2.9e-10 |F| at mids=2.99e-03 |S|~0.5670 gaps=0.5280 min gap/spacing=0.55
+L=6 n_int=32 theta_L=0.5052 K=12 n=416 max|F| at pts=3.2e-10 |F| at mids=2.11e-03 |S|~0.5710 gaps=0.4775 min gap/spacing=0.62

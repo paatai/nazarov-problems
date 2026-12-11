@@ -1,0 +1,9 @@
+/workspace/targets/reflectionless-products/code_J/qmin.py:32: RuntimeWarning: invalid value encountered in multiply
+  out = np.sign(y) * np.abs(y) ** (-b) + phi_reg(y, b)
+beta=0.8 theta=0.5 K=10
+L=1 n=11 field=1.5e-13 P_atom=1.7715 P_slab=3.4075 G_atom=1.4321 E_H1=2.8278
+L=2 n=22 field=4.3e-10 P_atom=3.2392 P_slab=4.1215 G_atom=1.8333 E_H1=3.2166
+L=3 n=44 field=4.3e-10 P_atom=4.4116 P_slab=4.6988 G_atom=2.4824 E_H1=3.5235
+L=4 n=88 field=4.3e-10 P_atom=5.2732 P_slab=5.1758 G_atom=2.7394 E_H1=3.7667
+L=5 n=176 field=4.3e-10 P_atom=5.8862 P_slab=5.5793 G_atom=2.9729 E_H1=3.9644
+L=6 n=352 field=4.3e-10 P_atom=6.3311 P_slab=5.9259 G_atom=3.2015 E_H1=4.1290

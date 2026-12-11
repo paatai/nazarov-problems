@@ -1,0 +1,19 @@
+beta=0.3 theta=0.5
+L=1 n_int=1 theta_L=0.6667 K=10 n=11 max|F| at pts=1.4e-10 |F| at mids=2.52e-03 |S|~0.6839 gaps=0.3862 min gap/spacing=2.76 density[min,median-mid,max]=[0.964,0.990,0.990]
+Traceback (most recent call last):
+  File "/workspace/targets/reflectionless-products/code_J/qmin.py", line 171, in <module>
+    q, gn = minimise(s.copy(), c, b)
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/targets/reflectionless-products/code_J/qmin.py", line 101, in minimise
+    En = energy(qn, c, b)
+         ^^^^^^^^^^^^^^^^
+  File "/workspace/targets/reflectionless-products/code_J/qmin.py", line 66, in energy
+    return 0.5 * np.sum(np.outer(c, c) * Vt(D, b))
+                                         ^^^^^^^^
+  File "/workspace/targets/reflectionless-products/code_J/qmin.py", line 61, in Vt
+    return -z ** (1 - b) / (1 - b) - int_phi_reg(z, b)
+                                     ^^^^^^^^^^^^^^^^^
+  File "/workspace/targets/reflectionless-products/code_J/qmin.py", line 47, in int_phi_reg
+    s += ((n + z) ** (1 - b) + (n - z) ** (1 - b) - 2 * n ** (1 - b)) / (1 - b)
+    ^
+KeyboardInterrupt
