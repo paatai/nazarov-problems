@@ -2221,6 +2221,9 @@ N129 (is A_∞ = 4? open for ratios > 2); N064 exact order of the length tail; N
 - RE-ASSEMBLY (07:12 PT, commit 29f16c3b): REPORT.md, paper.pdf (2144 pp., 36.3 MiB). Owner: continue until 11:00 PT. Post-assembly (07:20 PT): N060
   constructor Q (bc-ad5df159…, 40 min): variational characterization of ALL reflectionless measures on the line (reflectionless ⟺ window identity ⟺ window
   minimality) and local rigidity. If verified and written by ~10:00 PT: paper v15 + re-assembly; otherwise recorded; the assembled deliverable stands.
+  Constructor Q done (07:32 PT); hostile Q (07:40 PT): VALID WITH FIXES; blind Q (07:43 PT): R1–R3 PROVED. **VERIFIED → N060 seventeenth pass** (07:47 PT):
+  variational characterization of all reflectionless measures on the line + rigidity off compact sets. Sheet item (27), YAML, NOTE, README, OPEN_STATUS updated.
+  Paper v15 writer launched (07:49 PT, bc-40bc0a0d…, 25 min); then audits, then re-assembly (~09:15 PT).
 
 ## Next steps
 1. Process returns as above (record verdicts in AUDIT.md/NOTE.md/problems.yaml; sync problem PDFs; papers; audits; revisions; confirmations).
