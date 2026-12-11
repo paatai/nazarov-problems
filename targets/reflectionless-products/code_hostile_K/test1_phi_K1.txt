@@ -1,0 +1,3 @@
+[phi] max rel. error vs mpmath: 2.6e-15
+[K.1/K.2] beta=0.5 res=1.8e-15 max|E|=1.8e-15 max|Xgap-W|/W=1.4e-15 max|(c')|=2.9e-16 min(W-Xpt)/W=0.287 virial=8.7e-18
+[K.1/K.2] beta=0.9 res=2.5e-15 max|E|=2.4e-15 max|Xgap-W|/W=1.6e-15 max|(c')|=7.2e-16 min(W-Xpt)/W=0.328 virial=-9.8e-19

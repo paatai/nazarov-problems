@@ -398,3 +398,20 @@ equals 1 (so all ratios are 1); hence min ratio ≥ min{1, λ_*} (proof: the vir
 proof of Theorem ND starts from an arbitrary minimizer and uses only its minimality, so (i)–(v) hold for the limit minimizer T (and (i)–(iii) for every discrete
 minimizer, without (★)). R4(b) even with (DG_{min(κ,1)}). R6 with ρ_β = (1−β)(1−7^{−β})2^{β−1}, without the hypothesis λ ≤ λ′ ≤ 1. Numerics (evidence only): 450 random
 configurations with a heavy particle, the minimal ratio never at a medium–medium gap.
+
+## Hostile audit K (bc-4866748c…, `audit_hostile_K.md`, md5 509a0dd91708703ca29f04d3f5839644), finished 2026-12-11 06:50 UTC — recorded by the coordinator
+**VALID WITH FIXES (F1–F7, wording/scope/attribution only).** VALID: K.1 (Steps 1–3 of periodiccrit use Π ≡ 0 only in the last equality), K.2(a)–(d), K.3, K.4, K.5 (the
+Step B u.s.c. envelope is uniform in m; the limit T is in 𝒯), K.5′, K.7 (split-point bookkeeping and argument ranges checked algebraically and numerically), §6 continuum PLG.
+VALID WITH FIXES: K.2(e) (F1 scope), K.2(f) (F2: define D), K.9′ (F6: stated for odd multiples W = (2p−1)m; extends to every integer multiple with the factor 2 − m/μ_r;
+the K.8 atoms are even multiples). VALID as implications and correctly tagged: K.6, K.6(b), K.8 (the paper's proof of Theorem ND is written for an arbitrary minimizer).
+F3 (§4 citation range), F4 ("T_#ν⋆ for the limit minimizer T of K.5"), F5 ("the atom of weight ½, at r₁ = 0"), F7 (credit the Irving–Kirkwood stress picture for K.1,
+Georgakopoulos–Kolountzakis, Proc. AMS 2017, for the equal-mass extremal-gap principle behind K.7; K.4 standard (Mattila)). Numerics: an independent solver reproduced
+the stored §7 values. Novelty: K.1 statement NEW AS FAR AS WE CAN TELL (mechanism classical); K.4 KNOWN (elementary); K.7 weighted lemma NEW AS FAR AS WE CAN TELL.
+
+## Coordinator's verdict, eleventh pass (2026-12-11 06:58 UTC)
+**VERIFIED (hostile audit K: VALID WITH FIXES; blind reconstruction K, level 1: R1–R6 proved).** Verified by two passes: K.1 (straddle characterization), K.4 (PLG ⟹ (H1),
+ν_na ≤ M m₁), K.5 and K.5′ (discrete minimizers converge to a minimizer; PLG passes to limits), K.6 and K.8 as implications (for ν⋆ = m₁ + Σ2^{−j}δ_{r_j} and its dyadic
+discretizations: (LG_κ) ⟹ T_#ν⋆ satisfies PLG, (H1), ν(A″) > 0 and ν_na ≤ C m₁, so (NS) would be false and (O1) answered for this measure), K.7 (discrete maximum principle,
+λ ≥ 1/(1+m) at lightest–lightest minima), K.9′ (odd multiples). Single pass: K.6(b); the stronger form of K.7 (λ = 1, blind only); K.9′ for even multiples (F6, hostile
+only); K.3 and K.2 (one pass each beyond what the blind reconstructed). Required fixes F1–F7. **N060 stays PARTIAL (substantially stronger):** (NS) under (H1) is reduced to
+the explicit finite-dimensional inequality (LG_κ) (numerically true, minima 0.66–0.94). Constructor L (twelfth pass, (LG)) is running. Paper version 9 writer launched.

@@ -1,0 +1,51 @@
+  [K.7] beta=0.8 n=11 res=1.9e-15 min ratio=0.9780 bound=0.9600 mm-min=1.1330
+  [K.7] beta=0.5 n=10 res=2.2e-14 min ratio=0.9133 bound=0.9133 mm-min=1.4753
+  [K.7] beta=0.3 n=20 res=3.0e-15 min ratio=0.9826 bound=0.9826 mm-min=1.3842
+  [K.7] beta=0.5 n=12 res=4.1e-15 min ratio=0.9474 bound=0.9474 mm-min=2.9812
+  [K.7] beta=0.5 n=10 res=3.3e-15 min ratio=0.9842 bound=0.9444 mm-min=1.0187
+  [K.7] beta=0.3 n=37 res=6.6e-15 min ratio=0.9310 bound=0.9310 mm-min=1.0841
+  [K.7] beta=0.3 n=28 res=1.2e-15 min ratio=0.9806 bound=0.9806 mm-min=1.2330
+  [K.7] beta=0.3 n=3 res=3.2e-16 min ratio=0.9821 bound=0.9821 mm-min=nan
+  [K.7] beta=0.95 n=35 res=8.9e-15 min ratio=0.9590 bound=0.9590 mm-min=1.0516
+  [K.7] beta=0.1 n=15 res=5.7e-15 min ratio=0.9827 bound=0.9827 mm-min=1.0528
+  [K.7] beta=0.3 n=3 res=2.4e-15 min ratio=0.9681 bound=0.9681 mm-min=nan
+  [K.7] beta=0.1 n=25 res=6.4e-15 min ratio=0.9821 bound=0.9821 mm-min=1.0646
+  [K.7] beta=0.5 n=35 res=7.8e-15 min ratio=0.8958 bound=0.8958 mm-min=1.6647
+  [K.7] beta=0.3 n=37 res=9.3e-15 min ratio=0.9442 bound=0.9442 mm-min=1.3588
+  [K.7] beta=0.8 n=34 res=8.1e-15 min ratio=0.8386 bound=0.8386 mm-min=1.5257
+  [K.7] beta=0.95 n=39 res=7.8e-15 min ratio=0.9543 bound=0.9543 mm-min=2.8296
+  [K.7] beta=0.5 n=6 res=2.8e-15 min ratio=0.9905 bound=0.9905 mm-min=4.0442
+  [K.7] beta=0.3 n=38 res=5.5e-15 min ratio=0.9563 bound=0.9563 mm-min=1.0434
+  [K.7] beta=0.8 n=5 res=2.2e-15 min ratio=0.9577 bound=0.9577 mm-min=1.8843
+  [K.7] beta=0.5 n=25 res=5.0e-15 min ratio=0.8960 bound=0.8960 mm-min=1.2079
+  [K.7] beta=0.95 n=31 res=1.5e-14 min ratio=0.9479 bound=0.9479 mm-min=2.2036
+  [K.7] beta=0.5 n=24 res=8.4e-15 min ratio=0.9078 bound=0.9078 mm-min=2.0098
+  [K.7] beta=0.5 n=29 res=1.5e-14 min ratio=0.9049 bound=0.9049 mm-min=1.3186
+  [K.7] beta=0.5 n=31 res=1.5e-14 min ratio=0.9734 bound=0.9734 mm-min=1.7735
+  [K.7] beta=0.8 n=5 res=3.5e-15 min ratio=0.9169 bound=0.9169 mm-min=5.3119
+  [K.7] beta=0.3 n=29 res=3.4e-15 min ratio=0.9852 bound=0.9852 mm-min=1.5325
+  [K.7] beta=0.8 n=12 res=4.5e-15 min ratio=0.8935 bound=0.8935 mm-min=4.4047
+  [K.7] beta=0.3 n=16 res=4.9e-15 min ratio=0.9419 bound=0.9419 mm-min=1.1524
+  [K.7] beta=0.95 n=21 res=6.5e-15 min ratio=0.9468 bound=0.9468 mm-min=2.1166
+  [K.7] beta=0.95 n=25 res=1.0e-14 min ratio=0.8564 bound=0.8564 mm-min=2.8756
+  [K.7] beta=0.1 n=17 res=8.7e-15 min ratio=0.9811 bound=0.9811 mm-min=1.0641
+  [K.7] beta=0.95 n=37 res=1.0e-14 min ratio=0.9448 bound=0.9448 mm-min=1.8324
+  [K.7] beta=0.8 n=36 res=4.3e-15 min ratio=0.8608 bound=0.8608 mm-min=2.3674
+  [K.7] beta=0.95 n=25 res=5.2e-15 min ratio=0.9592 bound=0.9592 mm-min=1.1033
+  [K.7] beta=0.95 n=18 res=4.4e-15 min ratio=0.9448 bound=0.9448 mm-min=1.8825
+  [K.7] beta=0.5 n=16 res=5.6e-15 min ratio=0.9131 bound=0.9131 mm-min=2.1371
+  [K.7] beta=0.95 n=32 res=1.0e-14 min ratio=0.7976 bound=0.7976 mm-min=1.4082
+  [K.7] beta=0.3 n=14 res=8.4e-15 min ratio=0.9772 bound=0.9772 mm-min=2.0113
+  [K.7] beta=0.1 n=38 res=4.8e-15 min ratio=0.9817 bound=0.9817 mm-min=1.0368
+  [K.7] beta=0.95 n=20 res=7.3e-15 min ratio=0.9457 bound=0.9457 mm-min=1.4938
+  [K.7] beta=0.5 n=10 res=6.5e-15 min ratio=0.9254 bound=0.9254 mm-min=3.0818
+[K.7] 60 trials: min over trials of (min ratio - bound) = 0.000e+00; global min at an m-m gap in 4 trials
+  [K.9'] beta=0.8 n=30 W/m=59 res=2.2e-14 lam=0.8188 lam'=0.8807 gamma=0.1170 ok=True slack=0.647
+  [K.9'] beta=0.2 n=33 W/m=16 res=1.1e-14 lam=0.9996 lam'=0.9586 gamma=0.0538 ok=True slack=0.175
+  [K.9'] beta=0.95 n=20 W/m=74 res=7.6e-15 lam=0.7819 lam'=0.9129 gamma=0.1725 ok=True slack=0.532
+  [K.9'] beta=0.2 n=59 W/m=17 res=1.6e-14 lam=0.9720 lam'=0.9632 gamma=0.0267 ok=True slack=0.142
+  [K.9'] beta=0.95 n=33 W/m=32 res=7.2e-15 lam=0.8119 lam'=0.8114 gamma=0.0822 ok=True slack=0.908
+  [K.9'] beta=0.2 n=50 W/m=74 res=2.1e-15 lam=0.9547 lam'=0.9680 gamma=0.1082 ok=True slack=0.094
+[K.9'] 40 trials (W any multiple of m): min relative slack = 0.094
+[K.8] n=5 beta=0.5 N=37 res=2.9e-15 K=1/m=63.000000 LG-min=0.8948 (kinds 0,1) all-min=0.8948 medium-min=1.0401
+[K.8] n=6 beta=0.9 N=70 res=1.4e-14 K=1/m=127.000000 LG-min=0.7701 (kinds 0,1) all-min=0.7701 medium-min=1.0912

@@ -1,0 +1,2 @@
+96 configurations; violations of K.7: 0; global min at an m-m gap: 0
+smallest m-m ratio seen: 1.0000; max residual: 7.3e-14

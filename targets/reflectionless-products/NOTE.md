@@ -1,3 +1,7 @@
+STATUS (2026-12-11 06:58 UTC): eleventh pass VERIFIED (hostile K + blind K): (NS) under (H1) reduced to one explicit inequality (LG_κ) for finite periodic equilibria
+(gaps next to atoms ≥ κ × mean endpoint weight, uniformly in the discretization); (LG_κ) ⟹ the measure T_#ν⋆ of the tenth pass satisfies (H1), ν(A″) > 0, bounded density.
+Ingredients: straddle (stress) characterization, PLG ⟹ (H1), convergence of discrete minimizers, discrete maximum principle K.7. N060 PARTIAL. See AUDIT.md.
+
 STATUS (2026-12-10 20:40 PT): tenth pass VERIFIED (hostile J + blind J, clean access): statement (NS) without (H1) is FALSE — periodic k-reflectionless measures with
 support of empty interior and non-atomic mass carried by two-sided limits of atoms exist for every β (variational: monotone rearrangements of a reference measure with atoms,
 minimizing the periodic energy); hence reflectionless product measures can charge accumulation hyperplanes; periodic 'atom + slab' measures exist for every weight. Open: (NS)
