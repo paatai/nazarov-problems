@@ -357,3 +357,70 @@ I copied `main.tex` to a fresh `/tmp` directory and ran four passes of `pdflatex
 - [Ga02], R. J. Gardner, "The Brunn–Minkowski inequality", Bull. Amer. Math. Soc. (N.S.) 39 (2002), no. 3, 355–405, is correct.
 - The [IJN17] entry keeps the note "Numbering of the arXiv version", which is consistent with item 4.
 - No other bibitem changed.
+
+## Confirmation of revision 1
+
+**PASS.**
+
+Checked: `main.tex` md5 `9d112e00dc76fd77fce3e27e0910f575` and `main.pdf` md5 `1d5dfbd162c913a5a97c157ec35a8109` (42 pages), as committed
+in `9340ecbe`, against the audited version in `41e0c1f9`; `STATUS.md` md5 `05efbc392457b5316e489f119213b543`, its new top section
+"Version 5, revision 1" and the lines it changed. I did not open the other auditor's report or folder. A read-only `git diff`
+shows 11 changed lines in `main.tex` (184, 191, 192, 256, 1071, 1095, 1112, 1138, 1194, 1201 and 1203). They carry exactly the 14
+listed replacements and nothing else.
+
+### (a) My required fixes
+
+- **R1 (line 1201)** is applied in merged form: "…and $1+2\lambda$ of Corollary 8.7(a); at λ = 0.99 the standard error of the ratio
+  is about 0.016, so the values below ½ are consistent with Proposition 8.8." This is correct. The only values below ½ are the two
+  values 0.497 at λ = 0.99, which are 0.003 below the bound, against a standard error of 0.016.
+- **R2 (line 1194)** is applied in the other form: the clause now reads "so a proof cannot rest on one lower level at a fixed ratio".
+  This is acceptable and is not an overclaim. Read per level, as the preceding words "its strengthening to a single lower level
+  fails" indicate, it restates Proposition 8.21: for every fixed α and C the per-level bound fails for some f on a set of levels of
+  positive measure. It cannot sensibly be read as an integrated statement. Integrated over t, one lower level at a fixed ratio is
+  the same as all levels, since ∫t^{p−1}D(αt)dt = α^{−p}∫s^{p−1}D(s)ds = α^{−p}(X−1)‖f‖_p^p/p, which is Problem 8.23's own form.
+- **R3 (line 1138, the line-1138 version)** and **R4 (line 1071)** are applied verbatim.
+
+### (b) The 14 changes
+
+Each change is correct, and none introduces an error or overclaim.
+
+- **O2, O3, O4, O5 and O6** are verbatim.
+- **O1 in the other form** ("rated Lemma 8.4 valid with a fix of its equality example and all other results valid") matches the
+  hostile audit's table: VALID WITH FIXES for Lemma F1b only, every other item VALID.
+- **† after Corollary 8.14 (line 1095).** The explicit range p < p_F(λ) is hostile-only in the sixth-pass verdict, as in Corollary
+  8.14(b) and Theorem F(d).
+- **Theorem F(d).** p_F(λ) = 1 + λ/((1+λ)ω(λ)) is now defined for 0 < λ < 1, with ω(λ) = min{1,(1−λ)(1+2λ)} from line 184. It agrees
+  with Corollary 8.14(b) on [½,1), and it makes max{1+λ, p_F(λ)} in lines 245 and 1138 and in open problem 5 well defined for every
+  λ ∈ (0,1). The claim stays restricted to ½ ≤ λ < 1 and carries †.
+- **§8.4, the chain at λ = 0.25.** I parsed all 225 rows of `irregular_2d.txt`.
+  - The last link (Theorem 8.2 ≤ Corollary 8.7(a)) fails in exactly the 45 rows at λ = 0.25 and in no other row.
+  - There the script evaluates Theorem 8.2 at μ = max(2λ−1, 0) = 0, which is inside the theorem's range [0, λ). That bound is at
+    least 1.92, against the trivial bound 1 of Corollary 8.7(a), so the new wording is accurate.
+  - The other links hold within the Monte Carlo error. The one row with Out above the Lemma 8.3(iii) bound (square norm, thin frame,
+    λ = 0.97: 0.0157 against 0.0152) is resolved by the 2·10⁶-point rerun (0.01488 against 0.01524). The line form and the gradient
+    form estimate the same integral, so their differences are noise.
+- **"by 1 to 9 per cent"** is correct: the rerun excesses are 1.4% to 8.7%.
+
+### (c) Build
+
+I copied `main.tex` to a fresh `/tmp` directory and ran four passes of `pdflatex -interaction=nonstopmode -halt-on-error` with
+`SOURCE_DATE_EPOCH=1796791200 FORCE_SOURCE_DATE=1`.
+
+- All passes exited with status 0, and the PDF is byte-identical to the committed `main.pdf` (42 pages, 785435 bytes).
+- The final log has 0 errors, 0 warnings, 0 undefined references and 0 overfull or underfull boxes. Passes 3 and 4 printed no
+  warnings.
+- The PDF text has no "??", and all 14 passages render as intended.
+- `pdfinfo` gives the author "Curated by Paata Ivanisvili", with Creator and Producer empty and no XMP metadata.
+- The prescribed acknowledgment sentence occurs once in `main.tex` and once in the PDF text. No other company or product name occurs
+  in either.
+
+### STATUS.md (not part of the paper)
+
+O7 and O8 are applied, and STATUS.md no longer contains any company name. The O7 replacement removed the sentence-final period
+that was inside the old quotation in two places, which is cosmetic:
+
+- line 516: "…the prescribed acknowledgment sentence It occurs…" should read "…the prescribed acknowledgment sentence. It occurs…";
+- line 894: "…the prescribed acknowledgment sentence No other…" should read "…the prescribed acknowledgment sentence. No other…".
+
+Optional, for the paper: line 1194 could say "so a level-by-level proof cannot rest on one lower level at a fixed ratio", which makes
+the per-level reading explicit. It is not needed.

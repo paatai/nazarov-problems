@@ -231,3 +231,38 @@ The only exception is line 1095 (R1).
   - the quoted values of \(p_F\).
 
   The two descriptive statements that are inaccurate are fixed by R3 and R5, and S4 is optional.
+
+## Confirmation of revision 1
+
+**PASS.**
+
+Audited: commit `9340ecbe`, with `main.tex` md5 `9d112e00dc76fd77fce3e27e0910f575` and `main.pdf` md5 `1d5dfbd162c913a5a97c157ec35a8109` (42 pages). Both files in the working tree equal the committed ones.
+
+A character-level diff against `41e0c1f9` (`main.tex` md5 `16b788f4cf3856ce2dfe29ea3a601f54`) shows exactly the 14 replacements announced, on lines 184, 191, 192, 256 (two), 1071, 1095, 1112, 1138 (two), 1194, 1201 and 1203 (two). There are no other changes, and the file still has 1403 lines, so the line numbers above are unchanged. I did not open the other auditor's report, and I ran no git write command.
+
+**(a) My required fixes are correctly applied.**
+
+- **R1, R2, R4 and R5** are applied verbatim, on lines 1095, 256, 1194 and 1203.
+- **R3** (line 1201) states the standard error instead of two standard errors. Its value is correct: the script uses \(m=2\cdot10^5\) samples per case, and with \(q\approx0.0050\) the standard error of the ratio is \(\sqrt{q(1-q)/m}/(1-\lambda)=0.0158\approx0.016\). The values 0.497 lie about 0.2 standard errors below \(\frac12\), so "consistent with Proposition 8.8" is right.
+- **S1, S3 and S4** are applied verbatim.
+- **S2** is reworded as "(the null set \(\partial Q\), where \(f=1>M_\lambda f\), does not matter)". This is correct. The proof of Lemma 8.18(b) gives \(U_t=\interior Q\) for \(\frac{1+\lambda}2\le t<1\), so \(M_\lambda\one_Q\le\frac{1+\lambda}2<1=f\) on \(\partial Q\). The proof of (8.13) uses \(G\ge f\) only inside integrals against \(\rho_t\,dx\), so this null set does not matter.
+
+**(b) None of the 14 changes introduces an error or overclaim.**
+
+- **Line 184, "non-empty \(U\)".** Correct: this removes the case \(0/0\), and a non-empty open set has positive measure.
+- **Line 256, "its role instructions".** Correct. Line 7 of `blind_reconstruction_F.md` lists `ROLES.md` among the eight files the blind read, and the sentence now covers all eight.
+- **Line 1071, "\(\omega X\le\omega+\omega\eta\le\omega+\frac\eps2\)".** Correct: equality holds when \(\omega=0\). The strict inequality \(A\sqrt{X(X-1)}<\frac\eps2\) still contradicts (8.12).
+- **Line 1112, "the blind reconstruction found the first independently".** Correct. Lines 273–275 of `blind_reconstruction_F.md` report the misplaced factor \(\lambda^{-n(p-1)}\), and the blind had no access to the hostile audit.
+- **Line 1138, "is open; this is the analogue of question (a) for cubes and fixed \(\lambda<1\)".** This is more accurate than before, because question (a) (line 79) concerns \(\eps^*(n,p,1)\).
+- **Consequences of S1.** For \(\lambda<\frac12\), \(p_F(\lambda)=1+\frac\lambda{1+\lambda}<1+\lambda\). So on lines 245, 1138 and 1311, \(\max\{1+\lambda,p_F(\lambda)\}=1+\lambda\) for \(\lambda\le\frac{\sqrt{17}-1}4\). The claims made there follow from Corollaries 6.7(a) and 8.14(b). The local definition in Corollary 8.14(b), for \(\frac12\le\lambda<1\), agrees with the new global one.
+- **Daggers.** The number of daggers in the PDF text goes from 55 to 56. Only R1 adds one; S1 moves an existing dagger.
+
+**(c) The build is clean.** I built the committed `main.tex` in the fresh directory `/tmp/audit1_v5_rev1_build_IJxD`, with four pdflatex passes and `SOURCE_DATE_EPOCH=1796791200 FORCE_SOURCE_DATE=1`:
+
+- All four passes exited with 0.
+- The final log has 0 errors, 0 warnings, 0 undefined references and 0 overfull or underfull boxes.
+- The PDF text contains no `??`.
+- The PDF has 42 pages, its Author is "Curated by Paata Ivanisvili", and the acknowledgment appears once.
+- The PDF md5 is `1d5dfbd162c913a5a97c157ec35a8109`, identical to the committed `main.pdf`.
+
+**Optional, outside the paper.** In `STATUS.md`, replacing the quoted acknowledgment dropped a sentence-ending period in three older sections. Line 516 reads "the prescribed acknowledgment sentence It occurs", line 894 reads "the prescribed acknowledgment sentence No other company", and the bullet on line 614 ends without a period. Adding a period after "sentence" in each place fixes this.

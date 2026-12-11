@@ -1,4 +1,12 @@
-## Version 5, revision 1 (coordinator, 2026-12-11 02:17 UTC) — awaiting confirmation by both auditors
+## Version 5: FINAL (2026-12-11 02:24 UTC) — both v5 auditors confirmed revision 1 (PASS, PASS)
+
+Audit 1 confirmation (`AUDIT_paper_1_v5.md`): PASS — exactly the 14 replacements; R1, R2, R4, R5 verbatim, R3 with the standard error 0.016 (correct), S1–S4 as applied;
+the other auditor's changes checked; the rebuilt PDF byte-identical. Audit 2 confirmation (`AUDIT_paper_2_v5.md`): PASS — R3, R4 verbatim, R1 and R2 in the merged
+wording acceptable; the λ = 0.25 sentence checked against all 225 stored rows; the rebuilt PDF byte-identical. Cosmetic: three sentence-ending periods restored in this
+file after the replacement of the quoted acknowledgment sentence. Optional, not adopted after confirmation: 'a level-by-level proof' at line 1194. Final files: `main.tex`
+md5 `9d112e00dc76fd77fce3e27e0910f575`, `main.pdf` md5 `1d5dfbd162c913a5a97c157ec35a8109`, 42 pages. Title unchanged.
+
+## Version 5, revision 1 (coordinator, 2026-12-11 02:17 UTC) (confirmed)
 
 Both v5 paper audits: PASS WITH FIXES (audit 1 `AUDIT_paper_1_v5.md`, md5 b94eba0f5b0fdb8e5cddba4625972355: R1–R5, optional S1–S5; audit 2 `AUDIT_paper_2_v5.md`,
 md5 f718c55cbbc0f8f578480bdee910800a: R1–R4, optional O1–O9); no mathematical error. Revision 1 = 14 exact replacements: (1) \auditonly on the restated range
@@ -513,7 +521,7 @@ Results:
 
 - The author line `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` and pdfauthor "Curated by Paata Ivanisvili" are
   unchanged.
-- The acknowledgment is exactly the prescribed acknowledgment sentence It occurs once in `main.tex` and once in
+- The acknowledgment is exactly the prescribed acknowledgment sentence. It occurs once in `main.tex` and once in
   the PDF text.
 - There are no other company or product names, e-mails or affiliations. A grep of the PDF text and `main.tex` matches only the
   acknowledgment; the only "@" in `main.tex` is in a table column specification.
@@ -891,7 +899,7 @@ unrevised version 1 was written earlier the same day. No git writes were made; t
   Trotter 1985). Dimension-free classes (K-radial, fewer variables, products). Balls: the ratio tends to infinity in every tested
   family (not always monotonically: slabs from n = 1 to 2 at p = 1.5, 2), conjecture c_ball → ∞. Question (b): comparison M_λ ≥ ((1+λ)/2)^n M_1 and, for balls, ε* ≤ κ_n(λ) − 1 = (n−2)λ + O(n²λ²) for p > n/(n−2).
 - Author line `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`; pdfauthor "Curated by Paata Ivanisvili" (checked with
-  `pdfinfo`). Acknowledgment exactly the prescribed acknowledgment sentence No other company or product names,
+  `pdfinfo`). Acknowledgment exactly the prescribed acknowledgment sentence. No other company or product names,
   no e-mails, addresses, affiliations or `\thanks` (grep of `main.tex` and `code/`; only the acknowledgment matches).
 
 ## Version 1, Revision 1

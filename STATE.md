@@ -54,7 +54,7 @@ riesz-max-principle (16), rough-burgers (18), sat-composition (13), saw-maximal-
 semi-one-sided (21, version 2), skeleton-topology (33, version 2), small-order-argument (13), smooth-backward-uniqueness (26, version 2),
 sparse-matrix-weights (23), sphere-skeletons (34, version 2), spherical-harmonic-components (22), sqg-gradient-growth (15),
 sublevel-logarithmic-potentials (12), triangle-dissection (10), tsirelson-moderate (15), turan-constant (16), turan-small-sets (30, version 2), two-point-bellman (12),
-uncentered-maximal-dimension (20, version 2), wat-conjecture (12), weak-boundedness (21), zygmund-exponent (18), zygmund-union (22, version 2).
+uncentered-maximal-dimension (42, version 5), wat-conjecture (12), weak-boundedness (21), zygmund-exponent (18), zygmund-union (22, version 2).
 (page counts of the final main.pdf; "version k": the final version is a later version)
 
 ## Papers in progress
@@ -1944,7 +1944,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   cross-polytopes at every λ; N029 PARTIAL (substantially stronger); AUDIT, NOTE, YAML, sheet (viii), README updated; paper v5 writer launched (16:36 PT,
   bc-5046d8cf…); v5 written (17:35 PT; 42 pp.; main.tex 16b788f4…, main.pdf ddfa566f…; Theorem F, Section 8); paper v5 audits launched; audit 2 (18:08 PT):
   PASS WITH FIXES (R1 Monte Carlo qualification; R2 Prop 8.21 consequence; R3 'analogue of question (a)'; R4 ≤ for ω = 0). Audit 1 (18:14 PT): PASS WITH
-  FIXES (R1–R5). Revision 1 (18:17 PT): 14 replacements; main.tex 9d112e00…, main.pdf 1d5dfbd1…, 42 pp.; confirmations requested. (A broken
+  FIXES (R1–R5). Revision 1 (18:17 PT): 14 replacements; main.tex 9d112e00…, main.pdf 1d5dfbd1…, 42 pp.; both confirmations PASS → **paper version 5 FINAL**
+  (18:24 PT; 42 pp.). (A broken
   problems.yaml was pushed in de491ead — an apostrophe in a single-quoted scalar — and fixed in the next commit.)
 - N178 constructor E done (07:15 PT): claims **‖P_t‖_{1→∞} ≤ Cγ^{1/2}log γ (t ≥ 2) ⟹ exponent exactly ½** (Lemma E4 replaces the false (M2D)). Hostile E
   (bc-3705946f…) and blind E (bc-c727e4f2…; R1–R4) launched (07:19 PT).
