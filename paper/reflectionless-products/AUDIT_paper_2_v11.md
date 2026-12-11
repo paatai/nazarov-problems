@@ -255,3 +255,47 @@ Each old string below occurs exactly once.
 - 0 errors, 0 LaTeX or package warnings, no undefined or multiply defined references, no `??` in `pdftotext`, no overfull or underfull
   boxes, and passes 3 and 4 identical.
 - md5 `1080f5e61fb678cc0b072bd883c96139`, equal to the committed `main.pdf`. 121 pages; Author "Curated by Paata Ivanisvili".
+
+## Confirmation of revision 1
+
+Revision 1: commit `3ef54062`; `main.tex` md5 `b126f465c2824a2386b1d59112704d2e`; `main.pdf` md5
+`9456fe727c15f655b504576b1f60c050`, 121 pp. I compared it with the pre-revision source (commit `1219e8c5`, md5 `2ee613a5…`) and with my
+own fixed copy (md5 `504e9b47…`), and read the new top section of `STATUS.md`. I did not open the other auditor's report.
+
+**Verdict: PASS.**
+
+**(a) My required fixes are applied verbatim.**
+- The revised source differs from the pre-revision source only in lines 646, 648, 2873, 2903, 3044, 3236, 3481, 3562, 3607 and 3677.
+  These contain the 13 replacements listed in `STATUS.md`.
+- It differs from my fixed copy only in lines 646, 3562, 3607 and 3677. Within line 646 the only difference is the other auditor's
+  wording "no statement or step marked in the tenth version".
+- With the strings of `code_audit2_v11/apply_fixes.py`:
+  - each new string of R1–R9 occurs in the revised source (R7 and R8 share the new string "none of these carries a marker.", which
+    occurs twice);
+  - no old string remains, except R5's, which is a prefix of its new string.
+- So R1, R2 and R5–R8 are character-identical to my copy, and R3, R4 and R9 are verbatim within line 646.
+
+**(b) The other four changes are correct and do not overclaim.**
+- **§1.13, blind M.** "It used no statement or step marked in the tenth version as a black box" is accurate: the blind's black-box
+  list is "all unmarked in version 10", and it re-proved or checked the two former ‡ steps. The new wording is needed now that those
+  steps are unmarked.
+- **Proof of Proposition 18.5.** The second paragraph of the proof of Theorem 16.12(a) applies (i)–(v) of Theorem ND to the limit T,
+  which needs (★). For T_n it uses only (i), (ii) and the first statement of (iii). The remark after the proof of Theorem ND says (★)
+  is used only in (iv) and (v), and (ν_⋆)_na ≠ 0 only in the last statement of (iii) and in (v), so these hold for every minimizer of
+  a nonzero reference measure. With ν_⋆^{(n)} ≠ 0, this gives every claim of (a): reflectionless, discrete, particles distinct
+  modulo 1, the weights in cyclic order, M_n ≤ M, and the weights w_j at T_n(p_j). The limit T is handled by Lemma 18.3. The old
+  sentence, which said the whole paragraph is free of (★), was inaccurate.
+- **§19.1.** "so that |S| > 0 if this part is nonzero" is correct. Corollary 18.12 gives ν_na ≪ m_1, carried by S, and a purely
+  atomic periodic measure such as Σδ_j has |S| = 0, so the old sentence overclaimed. The other |S| > 0 claims in the paper concern
+  measures with ν_na ≠ 0: the measures of Theorem ND, Remark 15.13(a), and Theorem 16.12(b) and its limit.
+- **Remark 18.9(b).** Take two atoms a < b < a+1. Theorem 18.8(a) gives b − a ≥ κ_β²(w_a + w_b + 2ν((a,b)))/M ≥ g_a + g_b, and
+  applying it to b < a+1 gives a+1 − b ≥ g_a + g_b. Together with 2g_a < 1, this makes all the arcs (a−g_a, a) and (a, a+g_a)
+  pairwise disjoint on ℝ/ℤ. The old "consecutive atoms" need not exist when atoms accumulate.
+
+**(c) Build.**
+- `main.tex` alone, in a fresh `/tmp` directory, four pdflatex passes with `SOURCE_DATE_EPOCH=1796791200 FORCE_SOURCE_DATE=1`, at
+  nice 10.
+- 0 errors, 0 LaTeX or package warnings, no undefined or multiply defined references, no `??` in `pdftotext`, no overfull or underfull
+  boxes, and passes 3 and 4 identical.
+- md5 `9456fe727c15f655b504576b1f60c050`, equal to the committed `main.pdf`. 121 pages; Author "Curated by Paata Ivanisvili".
+- All six new or changed sentences appear in the PDF as written.

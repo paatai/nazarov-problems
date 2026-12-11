@@ -1,0 +1,17 @@
+build dir: /tmp/refl_v11r1_audit1_104100
+pass 1 exit 0
+pass 2 exit 0
+pass 3 exit 0
+pass 4 exit 0
+ALLDONE
+pass 1: errors=0 LaTeXwarnings=3241 pkgwarnings=1 overfull=1 underfull=0 undefined=3240
+pass 2: errors=0 LaTeXwarnings=1 pkgwarnings=1 overfull=0 underfull=0 undefined=0
+pass 3: errors=0 LaTeXwarnings=0 pkgwarnings=0 overfull=0 underfull=0 undefined=0
+pass 4: errors=0 LaTeXwarnings=0 pkgwarnings=0 overfull=0 underfull=0 undefined=0
+?? in pdftotext: 0
+b126f465c2824a2386b1d59112704d2e  main.tex
+9456fe727c15f655b504576b1f60c050  main.pdf
+byte-identical to committed main.pdf (3ef54062)
+Title:           Reflectionless measures for Riesz transforms of codimension smaller than one: product measures and concentric spheres
+Author:          Curated by Paata Ivanisvili
+Pages:           121

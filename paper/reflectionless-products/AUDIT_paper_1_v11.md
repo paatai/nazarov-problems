@@ -128,3 +128,50 @@ After F4, `\newinpaper` occurs 17 times (23 before).
 - All passes exit 0. Passes 3 and 4 have 0 errors, 0 LaTeX warnings, 0 overfull/underfull boxes and 0 undefined references. Pass 1's
   one overfull box comes from the unresolved references and is gone from pass 2 on.
 - No `??` in `pdftotext`. 121 pp. `main.pdf` md5 1080f5e61fb678cc0b072bd883c96139, byte-identical to the committed PDF.
+
+## Confirmation of revision 1
+
+Revision 1: commit 3ef54062, `main.tex` md5 b126f465c2824a2386b1d59112704d2e, `main.pdf` md5 9456fe727c15f655b504576b1f60c050, 121 pp. Both md5s match the
+committed files. I read the new top section of `STATUS.md` and `git diff 1219e8c5 3ef54062 -- main.tex` (9 hunks, 13 replacements). The other
+auditor's report was not opened. Scratch: `code_audit1_v11/rev1_word.diff`, `rev1_changes.txt`, `build_log_rev1.txt`.
+
+**Verdict: PASS.**
+
+**(a) My required fixes.** Checked by running my `fixes.py` strings against both versions: each old string occurs once in 1219e8c5 and zero times in 3ef54062.
+- F1, F2, F3, F4d, F4g and F4h are applied verbatim; each new string occurs once.
+  - F4h's "none of these carries a marker." occurs twice. That is intended: the new end of the Section 18 sentence is the same phrase.
+- F4a and F4b have the same effect as mine. `continuously differentiable on $(-1,1)$. The derivative` and
+  `=G(y)-G(x)$. If $|m|\ge N+R_1$` each occur once, with no double spaces.
+- F4c, F4e, F4f and F4i are replaced equivalently by the other auditor's wording (checked under (b)).
+- `\newinpaper` now occurs 18 times (23 before). Six were removed: the two ‡ marks, and the mentions in the §1.13 audit-M sentence
+  and at the starts of Sections 16, 17 and 18. The new legend sentence adds one; the rewritten history sentence keeps one.
+
+**(b) The 13 changes introduce no error and no overclaim.**
+- *§1.13, audit M* ("it checked the two steps … that were added in writing the eighth version"). True: `audit_hostile_M.md`
+  re-checks both steps. The paper's own version-8 paragraph lists exactly these two additions to the two proofs.
+- *Blind's files* ("the statements and the description of its role"). Matches the blind's file list (`ROLES.md` and
+  `blind_statements_M.md`). The extract of `constructor_K.md` it read is part of the eleventh-pass write-up, which is in the list.
+- *F4d.* Accurate: in the tenth version the two steps were marked.
+- *Marker history sentence.* Accurate: the marks were in versions 8 to 10, and both checks of the thirteenth pass checked both steps
+  (for the term count the blind checked the vanishing part, which I accepted in my audit).
+- *New legend sentence.* I tested it against every later-check case recorded in §1.13 and found no conflict:
+  - Remark straddlebounds(a), first statement: both checks of pass 13 checked it, and it is unmarked.
+  - The two steps: both checks of pass 13 checked them, and they are unmarked.
+  - The transcription of the proof of Lemma unique was ‡; the audit of pass 13 checked it. Its ‡ is gone and the statement keeps †,
+    which matches "carries the qualification † instead".
+  - Lemma unique for a general ν⋆ keeps †. Correct: only the audit of pass 13 checked it; the blind proved only the case ν⋆ = ν.
+  - Theorem discreteunique keeps †. Correct: the "existence and uniqueness without the marked Theorem discreteunique" of pass 12 does
+    not cover its real-analyticity statement.
+  - No other remaining ‡ (§1, Sections 11–15, after Theorem NSfalse, Remark notmin, the proof of Theorem slabs) has a later check recorded in §1.13.
+- *Section 16 and 17 starts.* Correct. *Section 18 start* ("none of these carries a marker."): now true.
+- *F1–F3* are as audited.
+- No stale reference to the removed marks remains (no "steps marked", "keep their markers", "contain one step").
+- Title, author line, `pdfauthor`, the acknowledgment sentence and the links are not touched; all links are still doi.org.
+
+**(c) Build.**
+- Fresh `/tmp/refl_v11r1_audit1_104100`, four passes of `SOURCE_DATE_EPOCH=1796791200 FORCE_SOURCE_DATE=1 nice -n 10 pdflatex
+  -interaction=nonstopmode -halt-on-error main.tex`, one core.
+- All passes exit 0. Passes 3 and 4 have 0 errors, 0 warnings, 0 overfull/underfull boxes and 0 undefined references. Pass 1's
+  overfull box and pass 2's rerun warning are the usual unresolved-reference effects.
+- No `??` in `pdftotext`. 121 pp. `pdfinfo` Author: Curated by Paata Ivanisvili.
+- `main.pdf` md5 9456fe727c15f655b504576b1f60c050, byte-identical to the committed PDF.

@@ -1,4 +1,10 @@
-## Version 11, revision 1 (coordinator, 2026-12-11 10:40 UTC) — awaiting confirmation by both auditors
+## Version 11: FINAL (2026-12-11 10:45 UTC) — both v11 auditors confirmed revision 1 (PASS, PASS)
+
+Audit 1 (`AUDIT_paper_1_v11.md`) and audit 2 (`AUDIT_paper_2_v11.md`): revision 1 PASS; both rebuilt PDFs byte-identical to the committed one. Final files: `main.tex`
+md5 `b126f465c2824a2386b1d59112704d2e`, `main.pdf` md5 `9456fe727c15f655b504576b1f60c050`, 121 pages. Title unchanged. Version 11 adds Section 18 (the thirteenth pass:
+every periodic reflectionless measure minimizes its rearrangement energy, satisfies (H1) and has a bounded-density non-atomic part; gap laws; consequences).
+
+## Version 11, revision 1 (coordinator, 2026-12-11 10:40 UTC) (confirmed)
 
 Both v11 paper audits: PASS WITH FIXES (audit 1 `AUDIT_paper_1_v11.md`, md5 41b001350404c42abf533dd4efb0dd76: F1–F3, F4a–i; audit 2 `AUDIT_paper_2_v11.md`, md5
 8a709abbb8ace498a026ef8d4feda0c8: R1–R9); no mathematical error in Section 18. Both decided independently that the two ‡ steps (the periodicity of 𝒱 in the proof of
