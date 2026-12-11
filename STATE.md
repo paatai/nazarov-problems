@@ -2194,6 +2194,9 @@ N129 (is A_∞ = 4? open for ratios > 2); N064 exact order of the length tail; N
   v12 audit 1 (04:17 PT): PASS WITH FIXES (one: R1, a false clause after Cor 19.14). Revision 1 (04:20 PT): R1 only; main.tex 6af926be…, main.pdf 240030e8…, 131 pp.;
   confirmations requested.
   Both confirmations PASS → **paper version 12 FINAL** (04:24 PT; 131 pp.; main.tex 6af926be…, main.pdf 240030e8…).
+- N060 constructor O done (04:47 PT): CLAIMS (H1-loc) at every accumulation point of atoms strictly inside the convex hull of S (O.7) ⟹ (H1) whenever S is
+  unbounded on both sides (O.8); edge case conditional. Hostile O (bc-4d5edef4…) and blind O (bc-740f924b…; R1–R4) launched (04:52 PT). Final assembly timer
+  moved to ~08:00 PT (nazarov-final-assembly-v3).
 
 ## Next steps
 1. Process returns as above (record verdicts in AUDIT.md/NOTE.md/problems.yaml; sync problem PDFs; papers; audits; revisions; confirmations).

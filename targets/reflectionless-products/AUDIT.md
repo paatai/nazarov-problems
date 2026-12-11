@@ -544,3 +544,14 @@ k-reflectionless measure has a singular continuous part (R6)**; N.12″: near su
 N.4, N.5′, N.11 (hostile only); the conditional N.7–N.10. Novelty: NEW AS FAR AS WE CAN TELL. **N060 stays PARTIAL (substantially stronger):** the singular question of
 the paper is answered negatively for all reflectionless measures; open: (H1-loc) for non-periodic measures (equivalently the local atom–atom energy), the full
 description. Paper version 12 writer launched.
+
+## Fifteenth pass (constructor O, finished 2026-12-11 12:47 UTC = 04:47 PT; `constructor_O.md`, 406 lines, md5 84e5977348f6f59e6145ad65c75f6e0a) — UNAUDITED; audit commissioned
+Target: (H1-loc) for non-periodic measures. **Claimed Theorem O.7: every k-reflectionless ν (not a single atom) satisfies (H1) near every x ∈ A′ with inf S < x < sup S
+(including one-sided points at gap endpoints); Corollary O.8: E(K) < ∞ for every compact K avoiding A′ ∩ {inf S, sup S}, so (H1) holds whenever S is unbounded above and
+below or inf S, sup S ∉ A′.** Claimed [proved]: O.1 (atom identities: L(p) − R(p) = c − W^Ω(p), W_ν(p) = c); O.2 (one side of each atom suffices, via the force balance
+and the density bound of Theorem 19.12); O.3 (two-atom gap identity); O.4 (one-sided empty intervals of length κw ⟹ (H1-loc), packing); O.5 (semi-discrete window
+problem with one cell kept as a continuum piece, density ≤ C_*); O.6 (one-sided gap law: every atom inside the window has an empty side of length κ_β w/C_*; uses
+the single-pass N.11a/N.11b, re-proved or checked here); O.7, O.8; O.9 (the window equilibrium does not reach a far left wall). Conditional: O.10 (the edge case
+x = inf S ∈ A′, on (E1′), (E2)). [numerical] both gaps ≥ 1.57 × the bound in 92 solves.
+Coordinator (2026-12-11 12:52 UTC): hostile audit O (bc-4d5edef4…) and blind reconstruction O (bc-740f924b…; level 1, R1–R4 of `blind_statements_O.md`) launched.
+Final assembly moved to ~08:00 PT.
