@@ -1,3 +1,110 @@
+## Version 10 (draft, awaiting two paper audits)
+
+- Written by the paper writer (2026-12-11, finished 08:35 UTC) from the twelfth-pass sources below; **not audited**. It incorporates the
+  coordinator's verdict on the twelfth pass (VERIFIED; `AUDIT.md`, "Coordinator's verdict, twelfth pass"): (NS) under (H1) is FALSE.
+  New Section 17 (`sec:gaplaw`), between Section 16 and the open problems, which become Section 18.
+- Files: `main.tex` md5 `49c5e905f8ab0be936400ea15d3c1428` (634,203 bytes, 3,750 lines); `main.pdf` md5 `bbb52d39d1e56129b34311b9dc88a8db`
+  (1,337,866 bytes), **114 pp.** (pdfinfo; v9: 104 pp.).
+- v9 backups taken before editing (v9 = git `HEAD` + this STATUS): `/tmp/refl_v9_backup_v10writer/main.tex` (md5
+  `14af7aba30ed65835be1b215b6092b0b`), `main.pdf` (md5 `a9ae7f5b94144cefa2c37400e93284ae`), `STATUS.md` (md5 `3421d6ad056821cdcb8d682cfaf2a704`).
+  No `v9/` directory; git history holds v9.
+- Title, `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, `pdfauthor={Curated by Paata Ivanisvili}` and the single acknowledgment sentence
+  are unchanged (the four lines compared with the v9 backup). No other company/product/model names, no e-mails; all URLs are doi.org links.
+  No git write command was run.
+
+Sources (in `targets/reflectionless-products/` unless noted; md5s recomputed):
+
+| file | md5 |
+|---|---|
+| `constructor_L.md` | `e5ae943f8474870a8acc080cf204470b` |
+| `audit_hostile_L.md` | `8433fcf1afe209833f4c948000dd57d2` |
+| `blind_reconstruction_L.md` | `c0f08d57acf7e56b23b23ad127ede0d0` |
+| `blind_statements_L.md` | `326b4d42706124cb0d361064cccd8ef9` |
+| `AUDIT.md` (twelfth-pass verdict) | `4ecd976c48c2bec0c8a7b5415bfae609` |
+| `targets/ROLES.md` | `75d172d33b685f923181b853a76e43d5` |
+
+Numbering map (Section 17; markers per the verdict: two-pass = L.1, L.1b, R2(a); L.2/R1; L.3/R2(b); L.H1, L.H/R3; L.9/R4; L.10, L.10′/R5;
+L.11/R6; single pass = L.4, L.1c/L.1d as stated, the blind's stronger forms of R2(b) and R4):
+
+| write-up item | paper | marker |
+|---|---|---|
+| Lemma 1.1 (equilibria = k-reflectionless configurations; discrete minimizers) | Lemma 17.1 `lem:equilibria` | none |
+| L.1 comparison principle | Lemma 17.2 `lem:comparison` (§17.1) | none |
+| L.1a pinned barriers | Corollary 17.3 `cor:barrier` | none (see items for the auditors) |
+| L.1b uniqueness | Corollary 17.4 `cor:uniqueness` | none; credits [GK] |
+| L.1c reflection | Corollary 17.5 `cor:reflection` | † |
+| L.1d merge stability | Corollary 17.6 `cor:mergestab` | † |
+| L.2 one-sided Riemann inequality | Lemma 17.7 `lem:riemann` (§17.2) | none; paragraph after it (sharpness; blind's route) † |
+| L.3 merging lemma | Lemma 17.8 `lem:merging` (§17.3) | none; paragraph after it (blind's route; one atom = L.4) † |
+| harmonic measure η | (17.9) `eq:harmonic` (§17.4) | — |
+| L.H1 log-convexity | Lemma 17.10 `lem:logconvex` | none |
+| L.H2 two rows | Lemma 17.11 `lem:tworows` | none |
+| L.H (HM) | Theorem 17.12 `thm:HM` | none |
+| blind's four-point argument | Remark 17.13 `rem:fourpoint` | † |
+| L.9 merging never shrinks other gaps | Theorem 17.14 `thm:stretch` (§17.5) | none |
+| blind's strict form of R4 (incl. adjacent gaps) | Remark 17.15 `rem:stretchstrong` | † |
+| L.10 gap theorem | Theorem 17.16 `thm:gap` (§17.6) | none |
+| L.10′ (DG_{2κ_β²}) for all weights | Corollary 17.17 `cor:DG` | none |
+| L.11 (NS) fails under (H1); example | Theorem 17.18 `thm:NSfalse` (§17.7) + example paragraph | none; extension to every minimizer via Lemma `unique` †; R^d consequence via Theorem A ‡ |
+| §11 "What remains" | Remark 17.19 `rem:gaplawopen` | none |
+| §10 numerics + audit numerics + blind's 4.0 | Remark 17.20 `rem:gaplawnum` | [numerical] |
+
+Other renumbering: old Section 17 → 18 (§§18.1–18.3; Lemmas `freefield`, `poly`, `slabatom` and the equations become 18.x); Problems and the
+conjecture keep their own counters; new numerics item (u).
+
+Changes by place: abstract (gap law; (H1) examples with mass on the two-sided accumulation hyperplanes, bounded density; the answered question
+replaced by "whether the mass on these hyperplanes can be singular"); §1.8 sentence on ν(A′) under (H1); §1.10 (NS) sentence after Theorem ND,
+end of the Section 16 paragraph, new Section 17 paragraph (with the displayed gap law); §1.11 new method/credit/novelty paragraph; §1.12
+tenth-version sentence and the rewritten open list; §1.13 "twelve passes", "tenth, eleventh and twelfth", new "Results added in version 10"
+paragraph (audit, blind, two-pass/one-check lists, ‡ for the R^d consequence), version-8 record ("(NS) under (H1), which was then open, is
+refuted by Theorem NSfalse"), Markers paragraph "Sections gaps–gaplaw", "versions 4 to 10"; §1.14 Section 17 sentence; §15 sentence after
+Corollary structureH1free ("and it is false"); Section 16 intro (pointer, results kept as in v9), after Theorem 16.12 (hypothesis holds by
+Corollary 17.17, (LG) by Theorem 17.16), Remark 16.15 (the other route), Remark 16.16 (proved with 2κ_β²); Section 18: intro ((NS) false in both
+forms, kept for reference; open = (H1-loc) and singular non-atomic part), (NS) discussion, (H1-loc) paragraph, the two ninth-version questions
+answered, (LG) statement kept with "It holds with κ = 2κ_β² by Theorem 17.16", Problem mixed discussion, numerics intro and item (u).
+`grep` for "remains open", "is open", "would refute", "would give a counterexample", "holds numerically", "missing input", "no proof": no
+sentence says (NS) under (H1) or (LG) is open.
+
+Hostile-audit fixes as applied: (1) Lemmas 16.5–16.8 and Theorem 16.12 used as verified (no "under audit"); (2) proof of Theorem 17.14, step (d):
+the merged particle may lie in a coincidence block; an end point of the block other than it is moved, energy change −wδ^{1−β}/(1−β)+O(δ);
+(3) step (b): pairs with difference near 1 via 𝒱(1−δ)=𝒱(δ); (4) [GK] credited at Lemma 17.2/Corollary 17.4, and Theorem `discreteunique` (†,
+real-analyticity) noted as no longer needed for uniqueness; (5) Remark 17.20: double-precision (HM) values unreliable for widths ≲10⁻³ and weight
+ranges ≳e^{±10} (apparent violations up to +1.43), all rechecked cases negative at 40–80 digits, the n = 173 case not rechecked.
+
+Bibliography: no new entries ([GK] was already in v9). The audit's literature (Chebyshev systems, log-convex equilibrium densities,
+Markov/Stieltjes monotonicity, circular Riesz gases) is described in the novelty paragraph without citation.
+
+Items for the auditors: (a) Corollary 17.3 (L.1a) and Lemmas 17.2, 17.11 are unmarked as parts of the two-pass statements they serve (the verdict
+names only L.4 and L.1c/L.1d as single pass); (b) the verdict's "stronger form of R2(b)": the blind's proof uses only the gap on one side, as the
+write-up's L.3 already does, so the paper presents it as another route (†), not as a stronger statement; (c) the intro marker sentence of
+Section 17 mirrors Section 16 (‡ steps in the proofs of Lemmas `potential` and `periodiccrit`; the periodicity of 𝒱 is used in Theorem 17.14(b));
+(d) the R^d paragraph after Theorem 17.18 and its §1.10 summary are marked ‡ (Theorem A is not mentioned in the sources); (e)
+`code_L/logconvex_check.txt` has no script and is neither copied nor cited.
+
+Code: 16 files copied byte-identically (`cmp`) from `code_L/` to `code/` (no name collisions; now 153 files; 72 KB). The four scripts with
+`sys.path.insert(0, "../code_J")` find `qmin.py` (already in `code/`, md5 `343c719f9f8bdd762037efd2f67a83b8`, identical to `code_J`'s).
+
+| file | md5 |
+|---|---|
+| `adjacent_atoms.py` / `.txt` | `2f988be053d64fafe75197256a79fe93` / `f9b8397069bf3affae610db8d3d05a54` |
+| `check_L2.py` / `.txt` | `d0e2381df49410f78fb776a0bf01bb6d` / `f630b2eff3020af1a113b16c4b457b19` |
+| `hm_check2.py` / `.txt` | `dc83bea11cedcb629d71b7c28f3f46d5` / `ccdae8f5076bfaa249cda1701c84db14` |
+| `hm_check3.py` / `.txt` | `016111e97f6afc587af7001f6f05f5f5` / `19d426103ed5ecd9db1a7677c1c38d89` |
+| `hm_check4.py` / `.txt` | `6f300e5741c75df553fa3b7167ee0835` / `e557562488cb115520a48c08164de58b` |
+| `hm_test.py` / `.txt` | `9e17fcb1eca890fa413bc8b1d2fcfbf3` / `61c4bc078e3afb658879f739e6cccbde` |
+| `med_adversarial.py` / `.txt` | `03b8dab22973b9ebb3242bff27013f8c` / `be026c5e9ae72b5f23b843c462cfc5e6` |
+| `stretch_test.py` / `.txt` | `93f42e0099f45063949390b045592b2d` / `5a05affdaf5b45b8ef20c0cf5178f448` |
+
+`check_L2.txt` and `adjacent_atoms.txt` each contain one RuntimeWarning line of `qmin.py` with an absolute path.
+
+Rerun: `check_L2.py` in `/tmp/refl_v10_rerun` (`OMP/OPENBLAS/MKL_NUM_THREADS=2 nice -n 10`), exit 0; stdout byte-identical to `check_L2.txt` with
+its two warning lines removed (the warning went to stderr).
+
+Build: fresh `/tmp/refl_v10_build_e_1796978055`, four passes of `SOURCE_DATE_EPOCH=1796791200 FORCE_SOURCE_DATE=1 nice -n 10 pdflatex
+-interaction=nonstopmode -halt-on-error main.tex`: 0 errors, 0 warnings, 0 overfull or underfull boxes, 0 undefined references, 0 multiply
+defined labels, no '??' in pdftotext output; Author 'Curated by Paata Ivanisvili', Creator and Producer empty. A second fresh four-pass build
+(`/tmp/refl_v10_build_f_*`) gave the same PDF md5 `bbb52d39d1e56129b34311b9dc88a8db`.
+
 ## Version 9: FINAL (2026-12-11 07:56 UTC) — both v9 auditors confirmed revision 2 (PASS, PASS)
 
 Audit 1 (`AUDIT_paper_1_v9.md`): revision 1 FAIL with one fix (the Theorem IP* marker), revision 2 PASS. Audit 2 (`AUDIT_paper_2_v9.md`): revision 1 PASS, revision 2

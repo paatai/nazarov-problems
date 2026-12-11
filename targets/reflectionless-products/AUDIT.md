@@ -458,3 +458,7 @@ blind's stronger R4); the blind's stronger forms of R2(b) and R4. Required fixes
 block; L.9(b) 𝒱(1−δ) = 𝒱(δ); credit Georgakopoulos–Kolountzakis in L.1b; §10 double-precision caveat). Novelty: L.H and the merging monotonicity NEW AS FAR AS WE CAN
 TELL. **N060 stays PARTIAL (substantially stronger):** the structure statement (NS) of the paper fails even under (H1); open: whether (H1) holds near accumulation points
 of atoms in general (H1-loc), whether the non-atomic part can be singular, the full description. Paper version 10 writer launched.
+Correction to the twelfth-pass verdict (coordinator, 2026-12-11 08:40 UTC): the blind's R2(a) reconstructs existence and uniqueness of equilibria (L.1b) by its
+own convexity argument, and its R2(b)–R5 take routes that do not pass through the comparison principle. So the comparison principle L.1, the pinned barriers L.1a and the
+two-row lemma L.H2 are, as statements, checked by the hostile audit only (single pass); they are proof tools of the two-pass statements L.3, L.H, L.9, L.10. The
+two-pass statements are exactly those of R1–R6 (L.2; existence and uniqueness L.1b; L.3; L.H1 and L.H; L.9; L.10, L.10′; L.11).

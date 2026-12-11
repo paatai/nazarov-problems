@@ -2159,6 +2159,8 @@ N129 (is A_∞ = 4? open for ratios > 2); N064 exact order of the length tail; N
   Hostile L (00:13 PT): VALID WITH FIXES (minor). Blind L (00:16 PT): R1–R6 PROVED (own routes; R4 stronger). **VERIFIED → N060 twelfth pass** (00:20 PT):
   **(NS) under (H1) is FALSE** (measures of Theorem ND satisfy (H1), PLG, ν(A″) > 0, bounded density); N060 PARTIAL (substantially stronger); AUDIT, NOTE, YAML,
   sheet item (22), README updated. Paper v10 writer launched (00:21 PT, bc-12f5cbc0…).
+  Paper v10 writer done (00:36 PT): 114 pp. (v9: 104); new §17 (gap law; Theorem 17.18: (NS) fails under (H1)); main.tex 49c5e905…, main.pdf bbb52d39…;
+  16 code files; verdict wording corrected (L.1, L.1a, L.H2 single pass as statements); two paper audits launched (00:40 PT).
 
 ## Next steps
 1. Process returns as above (record verdicts in AUDIT.md/NOTE.md/problems.yaml; sync problem PDFs; papers; audits; revisions; confirmations).
