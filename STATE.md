@@ -1937,6 +1937,7 @@ any statement a writer adds beyond the verified list gets its own blind check be
   (would give cubes for all p). Results must be FINAL by ~04:00 PT.
   N060 constructor J done (19:59 PT): **(NS) FALSE (Theorem J.1, variational construction ν = Q_#m₁ over monotone Q constant on the holes of a fat Cantor set)**;
   Lemma C_unif not needed. Hostile J (bc-1e853fc4…) and blind J (bc-c10403ff…; isolated packet /tmp/n060_blindJ) launched (20:03 PT).
+  Hostile J (20:27 PT): Theorem J.1 sound — (NS) without (H1) FALSE; (NS) under (H1) not refuted (O2); fixes F1–F5 minor; NEW AFAWCT. Awaiting blind J.
   N029 constructor H done (20:10 PT): Lemma R and dimension-free gains for indicators, box level sets, ‖x‖_K-radial f; Lemma L general open ((P_n));
   recorded unaudited (modest), no audit commissioned.
   Checkpoint 10:00 PT: remote in sync; README intro/disks from the generator; nothing stalled; load ~0.3. Added N029 constructor F (10:10 PT, bc-9203ce27…):

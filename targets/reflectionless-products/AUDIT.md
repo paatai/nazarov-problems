@@ -343,3 +343,14 @@ minimisers converge; uniform density and punctured-energy bounds pass to the lim
 lengths 0.54–0.61 (β = 0.3, 0.5, 0.8). Open: O1 (ν^c absolutely continuous?), O2 ((H1) for ν?), O3 (uniqueness with the planned atoms).
 Hostile audit J (bc-1e853fc4…) and blind reconstruction J (bc-c10403ff…; level 1, `blind_statements_J.md`: R1, R2; isolated packet /tmp/n060_blindJ with the audit record
 through the ninth pass, NOTE, the paper v7, ROLES) launched (20:03 PT).
+
+## Hostile audit J (bc-1e853fc4…, `audit_hostile_J.md`, md5 1e41393fd6fff713b16b6b2192ac694d), finished 2026-12-10 20:27 PT — recorded by the coordinator
+**Theorem J.1 sound: (NS) as stated in version 7 of the paper (no (H1)) is FALSE.** The version-6 form ((NS) under (H1)) is not refuted (open item O2). VALID: Lemmas J.A,
+J.B (the identity without (H1); numerically to 3.5e−12), J.C1, **J.E (no unplanned atoms: splitting an atom gains ≍ δ^{1−β} against a push cost o(δ^{1−β}))**; Propositions
+J.C2, J.D, J.5, J.6; **Theorem J.1 (a)–(e) and its ℝ^d form**; Theorem J.2; the O3 non-uniqueness example; O1, O2 correctly open with valid reductions. VALID WITH FIXES:
+Remark J.4, Theorem J.3, the O3 'finite C' sentence, the §10 impact paragraph. Fixes (minor): F1 (Remark J.4's 'ν(A″) = 0' needs IP*; add to the ledger); F2 (J.3: credit
+the first-pass hostile audit's convexity argument (recommendation F10) and the classical equal-weight case: Ventevogel 1978; Sandier–Serfaty 2015); F3 ('Z is globally
+the graph' only over configurations in Theorem D's box; real-analyticity needs the nondegenerate weighted-Laplacian Hessian); F4 (O3 'finite C' = finitely many points per
+period; finite unions of intervals open); F5 (do not say Corollary structureH1free is false — it is a statement under (H1)). Most dangerous step: Lemma J.E; runner-up
+Lemma J.B. Novelty: J.1, J.2, Remark J.4 NEW AS FAR AS WE CAN TELL (closest analogues: Cauchy kernel, spectral notion — Sodin–Yuditskii; Nazarov–Volberg–Yuditskii); J.3
+KNOWN within the project. Awaiting blind J.

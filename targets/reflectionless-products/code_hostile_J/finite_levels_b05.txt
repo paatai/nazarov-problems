@@ -1,0 +1,10 @@
+beta=0.5 theta=0.5 K=10
+L=1 n=11 E=-0.384748023299 max|field at particles|=3.7e-15 len(S_L)=0.6952 rho_max=0.9810 max|field at interior midpoints|=2.4e-03
+L=2 n=22 E=-0.387572612376 max|field at particles|=2.9e-12 len(S_L)=0.6257 rho_max=0.9661 max|field at interior midpoints|=3.1e-03
+L=3 n=44 E=-0.388407788094 max|field at particles|=5.0e-10 len(S_L)=0.5927 rho_max=0.9641 max|field at interior midpoints|=3.0e-03
+L=4 n=88 E=-0.388657728393 max|field at particles|=1.2e-13 len(S_L)=0.5778 rho_max=0.9645 max|field at interior midpoints|=2.4e-03
+L=5 n=176 E=-0.388737289795 max|field at particles|=3.3e-13 len(S_L)=0.5719 rho_max=0.9643 max|field at interior midpoints|=1.8e-03
+
+real	0m0.485s
+user	0m0.464s
+sys	0m0.020s

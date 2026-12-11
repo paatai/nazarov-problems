@@ -1,0 +1,12 @@
+beta=0.3: Vt closed form -0.4549313336  series (Lemma J.A) -0.4549313337  Vt(z+1)-Vt(z)=-1.1e-16  Vt(-z)-Vt(z)=0.0e+00
+  seed 0: (A) Lemma local(b) -0.015747404   (B) Lemma J.B -0.015747404   (C) e'(0) -0.015747404   |A-B|=2.4e-14 |B-C|=6.1e-13
+  seed 1: (A) Lemma local(b) +0.048670717   (B) Lemma J.B +0.048670717   (C) e'(0) +0.048670717   |A-B|=5.5e-16 |B-C|=4.2e-14
+  seed 2: (A) Lemma local(b) -0.002076429   (B) Lemma J.B -0.002076429   (C) e'(0) -0.002076429   |A-B|=1.7e-13 |B-C|=8.4e-13
+beta=0.5: Vt closed form -0.8997147740  series (Lemma J.A) -0.8997147740  Vt(z+1)-Vt(z)=-1.6e-16  Vt(-z)-Vt(z)=0.0e+00
+  seed 0: (A) Lemma local(b) -0.024126988   (B) Lemma J.B -0.024126988   (C) e'(0) -0.024126988   |A-B|=4.1e-15 |B-C|=5.2e-13
+  seed 1: (A) Lemma local(b) +0.071801600   (B) Lemma J.B +0.071801600   (C) e'(0) +0.071801600   |A-B|=1.5e-16 |B-C|=7.0e-13
+  seed 2: (A) Lemma local(b) -0.004595319   (B) Lemma J.B -0.004595319   (C) e'(0) -0.004595319   |A-B|=2.8e-14 |B-C|=1.6e-12
+beta=0.8: Vt closed form -3.6632563110  series (Lemma J.A) -3.6632563110  Vt(z+1)-Vt(z)=-2.7e-16  Vt(-z)-Vt(z)=0.0e+00
+  seed 0: (A) Lemma local(b) -0.044594587   (B) Lemma J.B -0.044594587   (C) e'(0) -0.044594587   |A-B|=4.2e-17 |B-C|=7.5e-13
+  seed 1: (A) Lemma local(b) +0.123043003   (B) Lemma J.B +0.123043003   (C) e'(0) +0.123043003   |A-B|=9.7e-17 |B-C|=4.3e-13
+  seed 2: (A) Lemma local(b) -0.013205158   (B) Lemma J.B -0.013205158   (C) e'(0) -0.013205158   |A-B|=1.1e-15 |B-C|=3.5e-12
