@@ -127,3 +127,19 @@ After applying them, rebuild four times; page 1 is untouched.
 
 Optional (not required, since page 1 is full): in the abstract, "with the same hyperplanes" means "invariant under translations parallel to
 the same hyperplane". §1.10 states this precisely.
+
+## Confirmation of revision 1
+
+**PASS.** Revision 1 (commit c450f155): `main.tex` md5 ce0d3c53e5850bbda567d054a64f8dc4, `main.pdf` md5 07da709cf5c6f7fc459b4a1d89f50ae3, 148 pages.
+The working tree equals the committed files.
+
+- **Changes.** Applying exactly Fixes 1–3 above, verbatim, to the audited draft (b5db91a2, md5 c90695567c25a9e0cbcb30cdda9c23fc)
+  reproduces the revised `main.tex` byte for byte (+46 bytes). Nothing else changed.
+  - Each old string now occurs 0 times and each new string once.
+  - In the PDF: "now hold: (†) by Theorems A and 22.4"; "Γ_{Ω1}(g) = c∫_{Ω1} g dν and Γ_{Ω1}(g) = c′∫_{Ω1} g dν"; "and g(a) > g(b), only".
+- **Build.** Fresh `/tmp/refl_v15r1_audit2_1797005219/`, four passes of `SOURCE_DATE_EPOCH=1796791200 FORCE_SOURCE_DATE=1 pdflatex -interaction=nonstopmode -halt-on-error main.tex`,
+  all with exit code 0.
+  - 0 errors, 0 warnings (only the package name `infwarerr`), 0 overfull/underfull boxes, no undefined or multiply defined references,
+    0 `??`.
+  - 148 pages; Author "Curated by Paata Ivanisvili".
+  - The rebuilt `main.pdf` md5 07da709cf5c6f7fc459b4a1d89f50ae3 is byte-identical to the committed PDF.

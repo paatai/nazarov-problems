@@ -901,3 +901,5 @@
 - 2026-12-11 07:08 PT — reflectionless-products (N060): paper version 14 FINAL (143 pp.; Section 21: every reflectionless measure satisfies (H1)); both paper audits PASS WITH FIXES, revision 1 confirmed by both.
 - 2026-12-11 07:12 PT — RE-ASSEMBLY after paper v14: REPORT.md regenerated, combined paper.pdf rebuilt (98 final papers, 2144 pp.), STATE.md final summary updated.
 - 2026-12-11 07:47 PT — reflectionless-products (N060): seventeenth pass VERIFIED (hostile + blind): a measure on the line is reflectionless if and only if it satisfies the window identity, equivalently minimizes the confined window energy, on every good window (one constant); a reflectionless measure that is not a single atom is determined by its restriction outside any compact set.
+- 2026-12-11 08:12 PT — reflectionless-products (N060): paper version 15 FINAL (148 pp.; Section 22: variational characterization and rigidity); both paper audits PASS WITH FIXES, revision 1 confirmed by both. Re-assembly follows.
+- 2026-12-11 08:15 PT — RE-ASSEMBLY after paper v15: REPORT.md regenerated, combined paper.pdf rebuilt (98 final papers, 2149 pp.), STATE.md final summary updated.

@@ -1,4 +1,10 @@
-## Version 15, revision 1 (coordinator, 2026-12-11 16:08 UTC) — awaiting confirmation by both auditors
+## Version 15: FINAL (2026-12-11 16:12 UTC) — both v15 auditors confirmed revision 1 (PASS, PASS)
+
+Audit 1 (`AUDIT_paper_1_v15.md`) and audit 2 (`AUDIT_paper_2_v15.md`): revision 1 PASS; both rebuilt PDFs byte-identical to the committed one. Final files: `main.tex`
+md5 `ce0d3c53e5850bbda567d054a64f8dc4`, `main.pdf` md5 `07da709cf5c6f7fc459b4a1d89f50ae3`, 148 pages. Title unchanged. Version 15 adds Section 22 (the seventeenth pass:
+the variational characterization of all reflectionless measures on the line, rigidity off compact sets, the product-measure consequence).
+
+## Version 15, revision 1 (coordinator, 2026-12-11 16:08 UTC) (confirmed)
 
 Both v15 paper audits: PASS WITH FIXES (audit 1 `AUDIT_paper_1_v15.md`, md5 91835181f9d81ad55199862be4c35720: one fix, Remark 22.5(b); audit 2 `AUDIT_paper_2_v15.md`, md5
 500f9e197099759f76bafdac3ec0a980: Fix 1 marker in Section 23, Fix 2 ∫ over Ω₁ in the proof of Corollary 22.7, Fix 3 = audit 1's fix, in audit 2's equivalent wording

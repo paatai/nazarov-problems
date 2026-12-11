@@ -110,3 +110,28 @@ new: `From the earlier sections we use the definitions of \S\ref{subsec:defs}, t
 
 Test: with R1 and O1 applied (each old string replaced once), four passes in a fresh `/tmp` directory with the same command give 0 errors, 0 warnings, 0 bad boxes,
 0 undefined references, 0 `??`, 148 pages. The coordinator should rebuild after applying the fixes.
+
+## Confirmation of revision 1
+
+Checked: commit c450f155; `main.tex` md5 ce0d3c53e5850bbda567d054a64f8dc4 and `main.pdf` md5 07da709cf5c6f7fc459b4a1d89f50ae3 (as committed and as in the working tree).
+The other auditor's report was not opened. No git write command was run.
+
+**Verdict: PASS.**
+
+- **Diff b5db91a2 → c450f155 of `main.tex`.** It has 3 hunks and 3 lines changed (numstat 3/3), exactly the three announced replacements:
+  1. **Remark 22.5(b).** "If $g(a)\ge0\ge g(b)$ and $g(a)>g(b)$, only $\eps\ge0$ is admissible". Given $g(a)\ge0\ge g(b)$, the condition $g(a)>g(b)$ is equivalent to
+     $g(a)\ne g(b)$, so this is my fix R1 in equivalent wording. The case $g(a)=g(b)=0$, in which both signs are admissible, is now excluded. Correct.
+  2. **Proof of Corollary 22.7.** "$\Gamma^\nu_{\Omega_1}(g)=c\int_{\Omega_1}g\dd\nu$ and $\Gamma^{\nu'}_{\Omega_1}(g)=c'\int_{\Omega_1}g\dd\nu$". This is the window
+     identity \eqref{eq:WIdentity} on $\Omega_1$, for $g$ Lipschitz on $[a_1,b_1]$, which need not vanish outside $\Omega_1$. The second integral may be taken against
+     $\nu$ since $\nu|_{\Omega_1}=\nu'|_{\Omega_1}$. The rest of the proof (subtracting the two identities, so $\int_{\Omega_1}gh\dd\nu=0$) is unchanged and consistent. Correct.
+  3. **Section 23, first paragraph.** "now hold: \onepass\ by Theorems~\ref{thm:A} and~\ref{thm:varchar}, $m_{d-1}\otimes\nu$ …". The characterization of the
+     reflectionless product measures is the statement marked † after Theorem 22.4 (audit only), so this marker agrees with the convention for passages of other
+     sections added in version 15. The rigidity clause that follows is attributed to Corollary 22.7, which carries no marker. Correct.
+- My optional fix O1 was not adopted. That is acceptable: Lemma 19.1 is unmarked and the proof of Lemma 22.1(a) names it explicitly.
+- **Build.** Fresh `/tmp/refl_v15r1_audit1_2475553/`, source `git show c450f155:paper/reflectionless-products/main.tex`, four passes of
+  `SOURCE_DATE_EPOCH=1796791200 FORCE_SOURCE_DATE=1 nice -n 10 pdflatex -interaction=nonstopmode -halt-on-error main.tex`, all exit 0.
+  - Log: 0 errors, 0 warnings (other than the package name `infwarerr`), 0 Overfull/Underfull, 0 undefined or multiply defined references.
+  - `pdftotext`: 0 `??`; both changed passages render as expected ("(†) by Theorems A and 22.4", "and g(a) > g(b), only ε ≥ 0 is admissible").
+  - `pdfinfo`: 148 pages, Author "Curated by Paata Ivanisvili".
+  - **md5 of the rebuilt PDF = 07da709cf5c6f7fc459b4a1d89f50ae3 = committed `main.pdf`.**
+- **Formalities.** No other line of `main.tex` changed, so the title, author line, `pdfauthor` and acknowledgment remain as confirmed above.
