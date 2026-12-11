@@ -1,3 +1,180 @@
+## Version 5 — WRITTEN, NOT YET AUDITED (2026-12-10, paper writer)
+
+Status: **VERSION 5: WRITTEN, NOT YET AUDITED.** It adds the verified sixth pass (fixed $\lambda<1$: the outside mass) as Theorem F and Section 8. Version 4 (FINAL, 32 pages) and all older sections are recorded below, unchanged.
+
+- `main.tex` md5 `16b788f4cf3856ce2dfe29ea3a601f54` (1403 lines; version 4 final: 1070 lines, md5 `421f239b68ff08be1600b5727804b26c`); `main.pdf` md5 `ddfa566fb26355ec3307e23dda62707b`, **42 pages** (version 4: 32), 784640 bytes.
+- Title unchanged: "Lower bounds for uncentered maximal functions: dimension-free bounds for every $p$ and fractional covers touching the boundary" (pdftitle and running head unchanged). "Every $p$" still refers to $\lambda=1$ (Theorem E); for $\lambda<1$ the abstract and Theorem F say what is now known (balls and cross-polytopes for every $p$; every body for $\lambda$ close to $1$; cubes open for large $p$).
+- Backup of version 4, taken from git (read-only `git show HEAD:…`) before any edit, in `/tmp/uncent_v5_backup/`: `main_v4_git.tex` (`421f239b68ff08be1600b5727804b26c`), `main_v4_git.pdf` (`d4542fce2e09b3e8b628a1c97562e606`), `STATUS_v4_git.md` (`1dec912a5c3a13daa161afa920a0dfa6`).
+- Build: four passes of `pdflatex -interaction=nonstopmode -halt-on-error` with `SOURCE_DATE_EPOCH=1796791200 FORCE_SOURCE_DATE=1` in the fresh directory `/tmp/uncent_v5_20261211_013204` (final), all exit 0. The log has no errors, no warnings, no undefined references or citations, and no overfull or underfull boxes; the PDF text has no "??". pdfinfo: Title as above, Author "Curated by Paata Ivanisvili", Creator and Producer empty, CreationDate and ModDate Wed Dec 9 04:40:00 2026 UTC (all as in version 4). A second fresh build (`/tmp/uncent_v5_repro_final_20261211_013211`) gives the same PDF md5. Only `main.pdf` was copied back; the other `/tmp/uncent_v5_*` builds were of drafts.
+- Formalities: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}` and `pdfauthor={Curated by Paata Ivanisvili}` are unchanged. The unnumbered Acknowledgments subsection contains exactly "This work was done with Grok Bot and Cursor agents.", once in `main.tex` and once in the PDF text. A scan of `main.tex`, the PDF text and the 26 new code files finds no other company, product or AI-tool names, no e-mail addresses and no URLs (the only `@` are NumPy matrix products in the new code and `@{}` in the tables of version 4). The two new bibitems have no DOI or URL; the new search sentence names no service ("two citation indexes", "arXiv", "a bibliographic database").
+- No git write command was run (read-only `git show`, `git status`, `git ls-tree` only). Nothing outside `paper/uncentered-maximal-dimension/` was written, except scratch copies in `/tmp`.
+- The fifth pass (constructor E, `constructor_E.md` md5 `34cd4cb3d09c82270374aecc7ec50583`) is unaudited and is not used. The only statements of it in the paper are the statements on cubes in §8.3 (Lemma 8.18) that the sixth write-up proved again (its Lemma F5); the credits say so. The cube-in-cube limit $(1-\lambda)/(1+\lambda)$ of E9(b), quoted in the sixth write-up's numerics and evaluated in §6 of `caps_highdim.py`, is not used: the paper quotes only Monte Carlo values and the proved bounds of Proposition 8.8 and Corollary 8.7(a).
+
+### Sources (sixth pass, `targets/uncentered-maximal-dimension/`, read only)
+
+| file | md5 | content |
+|---|---|---|
+| `constructor_F.md` | `1e9cbb1608bedfae15aef397704314db` | sixth write-up: Lemmas F1a–F1f, Theorem F1, Corollary F1, Proposition F3, Lemma F2a, Theorem F2, Corollary F2′, Theorem F4, Lemmas F5, F6, Proposition F7, (ML$_p$), the iteration, numerics (`code_F/`) |
+| `audit_hostile_F.md` | `1552366ec68cbe81e33c87c0de266d45` | no fatal or serious error; all results VALID (F1b VALID WITH FIXES); fixes X1–X8; check of [IJN, Theorem 1]; novelty: Theorem F1/Corollary F1, Theorem F4, Corollary F2′ NEW AS FAR AS WE CAN TELL, Lemma F1b possibly folklore, F5–F7 elementary; numerics (`code_hostile_F/`) |
+| `blind_statements_F.md` | `61a97d4fc17946990725b5b9a603f581` | statements R1–R5 given to the blind reconstruction (level 1) |
+| `blind_reconstruction_F.md` | `4b5407f651ac1207ff277fb7cc069f3a` | blind F′ (backup run after the first blind run timed out; isolated packet, clean access): R1–R5 PROVED, no extra hypothesis; own route (Lemma F, flow along rays; Proposition O; Brunn–Minkowski caps); own constants; check and repair of [IJN, Theorem 1]; numerics (`code_blind_F/`) |
+| `AUDIT.md` | `82ee75527cf86069b5b97efa6a215591` | coordinator's verdict: sixth pass VERIFIED; list verified by two passes (R1–R5, Proposition F3) and single-pass list |
+| `NOTE.md` | `ccda7e8e822df70c5c412a9ac8f5a1c9` | problem note (context only) |
+| `constructor_E.md` | `34cd4cb3d09c82270374aecc7ec50583` | fifth write-up, unaudited: not used |
+
+### Verified list → version 5
+
+| verified by two passes (AUDIT.md) | version 5 | marks |
+|---|---|---|
+| Theorem F1 / Corollary F1(a) = R1: $\Out_\lambda(U)\le C(1-\lambda)\lvert U\rvert$, absolute $C$ | Corollary 8.7(a) first sentence; Theorem F(a) first clause | unmarked; $C=3$ (†), $C=29$ (∗); Theorem 8.2 itself (†), since R1 is only its qualitative consequence and the blind used its own Proposition O |
+| Corollary F1(b),(c) = R2 | Corollary 8.7(b),(c); Theorem F(a) last sentence | exponential decay unmarked; the write-up's $\omega_n$ (†), the blind's (∗) |
+| Theorem F2 = R3 | Theorem 8.11 with (8.12); Theorem F(b) | statement and (8.12) unmarked (the blind derived the same inequality); first $\eta$ (†), second $\eta$ (∗) |
+| Theorem F4 = R4 | Theorem 8.15(a),(b) first sentences and last paragraph; Theorem F(c) | unmarked; explicit $n_0$ and gains (†), the blind's thresholds and gains (∗) |
+| Corollary F2′ = R5 | Corollary 8.14(a); Theorem F(d) first sentence | unmarked; (b) ($p_F$, $\lambda_F(p)$, numbers) (†); (c) the blind's $\lambda_p$ (∗) |
+| Proposition F3 (also remarked by the blind) | Proposition 8.8; Theorem F(a) second sentence | unmarked |
+| single pass (hostile only) | Lemmas 8.3–8.6, Theorem 8.2, $C=3$, Corollary 8.14(b), explicit constants of Theorem 8.15, Theorem 8.15(c), Remark 8.17 last sentence, all of §8.3 (blanket mark) | (†) |
+
+### Numbering map (sixth pass → version 5)
+
+| source | version 5 |
+|---|---|
+| definition of $\Out_\lambda(U)$ | (8.1) (`eq:out`) |
+| Theorem F1 | Theorem 8.2 (`thm:out`, †) |
+| Lemma F1a | Lemma 8.3 (`lem:rays`, †), with X5 |
+| Lemma F1b | Lemma 8.4 (`lem:oned`, †), equality example of X1 (general form) |
+| Lemma F1c | Lemma 8.5 (`lem:lines`, †) |
+| Lemmas F1d, F1e, F1f and Remark (3) after Corollary F1 | Lemma 8.6(a)–(d) (`lem:caps`, †) |
+| Corollary F1 | Corollary 8.7 (`cor:out`) |
+| Proposition F3 | Proposition 8.8 (`prop:cubeout`) |
+| blind's Lemma F and Proposition O | Remark 8.9 (`rem:flow`, ∗) |
+| Lemma F2a | Lemma 8.10 (`lem:L2lam`) |
+| Theorem F2, (F2.1), the one-level inequality | Theorem 8.11 (`thm:gainout`), (8.12) (`eq:gainineq`), (8.13) (`eq:onelevel`) |
+| Corollary F2′ | Corollary 8.14 (`cor:everyK`) |
+| Theorem F4 | Theorem 8.15 (`thm:ballslambda`) |
+| (L1) = [IJN, Theorem 1]; X3, X8 | Remark 8.16 (`rem:IJN`) |
+| F4 Remark (3); blind Remark 8.2 | Remark 8.17 (`rem:consistency`) |
+| Lemma F5 (with E3 re-proved) | Lemma 8.18 (`lem:cubeslambda`, †), with X2 |
+| §5.1 (the limit) | paragraph after Lemma 8.18 (†) |
+| Lemma F6 | Lemma 8.19 (`lem:layer`, †) |
+| remark after F6 | Remark 8.20 (`rem:twolevel`, †) |
+| Proposition F7 | Proposition 8.21 (`prop:tla`, †), (8.22) |
+| (ML$_p$) | Problem 8.23 (`prob:MLp`; the implication †) |
+| §5.2 iteration; X6, X7 | Remark 8.24 (`rem:iterate`, †); $m(t)$ defined in the preamble of §8.3 |
+| numerics of all three | §8.4 (evidence only) |
+| summary | new Theorem F (`thmOut`) in §1.3, (a)–(d) |
+| version 4 Theorems F, G, H | Theorems G, H, I (labels `thmNat`, `thmBall`, `thmLam` unchanged) |
+| version 4 Sections 8–12 | Sections 9–13 (classes 9, balls 10, question (b) 11, open problems 12, computations 13) |
+
+### Hostile fixes (sixth pass)
+
+| fix | where | status |
+|---|---|---|
+| X1 (Lemma F1b: the equality example on $[\beta-3\ell,\beta]$ has $g<0$ for $\lambda<\frac14$; use $[\beta-2\ell,\beta]$; optional general example) | Lemma 8.4: the general example on $[\beta-\ell/q,\beta]$, $q=\frac{\lambda-\mu}{1-\mu}$ (for $\mu=2\lambda-1$ it is $[\beta-2\ell,\beta]$); "equality can occur, for every $\lambda$ and $\mu$" | applied |
+| X2 (Lemma F5(b): $E_t=Q$, not $\operatorname{int}Q$) | proof of Lemma 8.18(b) ("while $E_t=Q$") and the limit paragraph | applied |
+| X3 (Theorem F4 quantitative only for $n\ge n_0$; IJN's constant not explicit for $\lambda<1$, described by its authors as decaying exponentially in $n$) | last paragraph of Theorem 8.15; Remark 8.16; Theorem F(c) and the discussion after it; abstract ("explicitly except in finitely many dimensions") | applied |
+| X4 ($(\lambda_p,1]$, not $[\lambda_p,1]$, for the explicit range) | Corollary 8.14(b): "for every $\lambda\in(\lambda_F(p),1)$" | applied |
+| X5 (Lemma F1a(i): $r\in(0,R]$) | proof of Lemma 8.3: "$r\in(0,R]$, and since $c\notin Z$ we may let $r$ range over $[0,R]$" | applied |
+| X6 (the iteration "does not close; this does not exclude other uses of the level-set inequality") | Remark 8.24, last sentence | applied |
+| X7 (define $m(t)=\lvert E_t\rvert$; $\lvert U_s\rvert=m(s)+D(s)$) | preamble of §8.3 | applied |
+| X8 (optional: misprint, the factor $\lambda^{-n(p-1)}$, and the joint measurability of $\psi(x,t)$ in IJN's proof) | Remark 8.16 ("appears in a denominator instead of a numerator"; the blind's repair of the measurability step) | applied |
+
+### Changes from version 4
+
+| place | change |
+|---|---|
+| preamble | macros `\cE`, `\Out`; subjclass adds 52A20; keywords add "outside mass, cone measure, Brunn's principle" |
+| abstract | the clause "for $p\ge1+\lambda$ the question remains open" replaced by: the outside mass, at most $C(1-\lambda)\lvert U\rvert$ for every body and exponentially small in $n$ for balls and cross-polytopes (estimate on each line, caps of the cone measure); with Bourgain's theorem $\eps^*$ bounded below independently of $n$ for balls and cross-polytopes, every fixed $\lambda\in(0,1]$ and every $p>1$, explicitly except in finitely many dimensions (IJN); every body for $\lambda$ close to $1$; cubes open for large $p$, missing estimate isolated |
+| §1.2, last sentence | adds "and Theorem F gives them for every $p$ and every $\lambda\in(0,1)$ for Euclidean balls and cross-polytopes, and for every body when $\lambda$ is close to $1$" |
+| §1.3, after Theorem E | "Theorem E says nothing about $M_\lambda$ for $\lambda<1$" replaced by a paragraph defining $\Out_\lambda(U)$, $\omega_K(\lambda)$, $\omega(\lambda)$; new Theorem F (`thmOut`), (a)–(d); discussion (proof outline; (c) uses IJN in finitely many dimensions and is quantitative only in the dimensions $m\ge n_0$; nothing for question (b) at fixed $n$; for cubes the method gives nothing for $p\ge1+2\gamma_n(\lambda)/(1-\lambda)$; §8.3 and Problem 8.23) |
+| §1.3 | Theorems F, G, H of version 4 renamed G, H, I |
+| after Theorem I | version 4's "The proof of Theorem E does not extend to $\lambda<1$ …; whether … $p\ge1+\lambda$ is open" replaced by Theorem F(c) for balls and cross-polytopes (explicit for $n\ge n_0$; nothing at fixed $n$ as $\lambda\to0$, Remark 8.17) and "open for $p\ge\max\{1+\lambda,p_F(\lambda)\}$, for cubes and for general bodies" |
+| §1.4 credits | novelty of Theorem F (Theorem 8.2 with Corollary 8.7, Theorem 8.11, Corollary 8.14, Theorem 8.15 new as far as we can tell; Proposition 8.8 elementary; classical ingredients listed; Lemma 8.4 may be folklore; §8.3 elementary, Lemma 8.18(a) the analogue of Theorem A); the searches for Theorem F; "six verification passes" (the fifth not audited, not used); new paragraph "Fifth and sixth passes" (what was proved, the eight hostile fixes, the IJN check, the timed-out first blind run and the isolated packet of blind F′, its route and constants, the single-pass list) |
+| §1.5 organization | new sentence: "Section 8 bounds the outside mass, proves Theorem F, and treats cubes for fixed $\lambda<1$"; later sections renumbered |
+| Remark 7.8(1) | adds "Section 8 bounds the missing term by the outside mass of the average" |
+| new Section 8 | §8.1 the outside mass (8.1–8.9), §8.2 from the outside mass to a gain (8.10–8.17), §8.3 cubes (8.18–8.24), §8.4 numerical evidence |
+| Remark 11.1 | last sentence added: "Corollary 8.14 gives a range of $\lambda$ that does not depend on $n$" |
+| end of §11 | the list of partial routes as $\lambda\to0$ adds Corollary 8.14 (only for $\lambda\ge\lambda_p$) and Theorem 8.15 (only for $n\ge n_0(p,\lambda)$, which tends to $\infty$ as $\lambda\to0$); otherwise IJN remains the only route |
+| §12 open problem 5 | rewritten: "Dimension-free bounds for $\lambda<1$: cubes and flat caps" ($p\ge\max\{1+\lambda,p_F(\lambda)\}$; cubes = limit as $n\to\infty$; Theorem F and Theorem 8.15(c); Problem 8.23; best $C\in[\frac12,3]$ (†); a bound for balls explicit in every dimension) |
+| §13 computations | renaming of `timing.txt`; rerun sentence for version 5; three new items for the sixth-pass files and `README_code_F.md` |
+| bibliography | [Ba97] K. Ball, An elementary introduction to modern convex geometry (1997); [Ga02] R. J. Gardner, The Brunn–Minkowski inequality (2002) |
+
+Marks: (†) 33 → 56, (∗) 21 → 31, (‡) 10 → 13. The marking convention of §1.4 is unchanged; in Section 8 an unmarked statement was proved in the sixth write-up, checked by the hostile audit, and proved again by blind F′.
+
+### Proof details new in version 5 (‡)
+
+1. Proof of Theorem 8.11, first sentence: (8.12) for every $0\le f\in L^p$, $f\ne0$, follows from the case $f\in C_c^+$ by continuity (Lemma 2.1). The write-up proved its (F2.3) only for $C_c^+$ and passed to $c_K$ by density; the blind proved (8.12) directly for every $f$.
+2. Sentence after Theorem 8.11: at $\lambda=1$ ($\omega=0$, $\gamma=\kappa_n$), (8.12) is the inequality $X(X-1)\ge\tau$ of the second proof of Theorem 7.6, with $s=2$. It replaces the write-up's remark that Theorem F2 at $\lambda=1$ "is Theorem E(a) with a weaker constant", which is not accurate (see the discrepancies).
+3. Proof of Lemma 8.18(b): $U_t=\operatorname{int}Q$ exactly for $\frac{1+\lambda}2\le t<1$, because $U_t$ is open, lies in $Q$ and contains $\operatorname{int}Q$ (the write-up used $\lvert\partial Q\rvert=0$, i.e. equality up to a null set).
+
+### Discrepancies between the sixth write-up, the hostile audit and blind F′ (with resolutions)
+
+1. Constant $C$ in Corollary 8.7(a): write-up $C=3$ (via $\omega(\lambda)$; hostile: valid), blind $C=29$ (Proposition O and the cap bound $\tau_K(\beta)\le0.791(1-\beta+\frac1n)$). Resolution: an absolute $C$ unmarked, $C=3$ (†), $C=29$ (∗); open problem 5 asks for the best $C$, which lies in $[\frac12,3]$ (†).
+2. Decay for balls: write-up $\frac{2-\lambda}\lambda(1-\frac{\lambda^2}4)^{n/2}$ (†), blind $\frac8\lambda e^{-n\lambda^2/32}$ (∗); for cross-polytopes $\frac{2-\lambda}\lambda(e^{-n\lambda^2/128}+(\sqrt e/2)^n)$ (†) against $\frac8\lambda(e^{-n\lambda^2/512}+e^{-0.19n})$ (∗). Both kept in Corollary 8.7(b),(c).
+3. Gain: write-up $\eta=\min\{1,\frac{\eps^2}{4A^2+2\omega\eps}\}$ (†), blind $\min\{1,\frac{\eps^2}{8A^2},\frac\eps{2\omega}\}$ (∗); both from the same inequality (8.12), which is unmarked. Both kept in Theorem 8.11.
+4. Thresholds for balls and cross-polytopes: write-up $n_0(p,\lambda)=\frac8{\lambda^2}\log_+\frac{4(1+\lambda)(p-1)}{\lambda^2}$ (balls; implicit for cross-polytopes) with gain $\min\{1,\frac{\eps_B^2}{4A_0^2+2\eps_B^2}\}$ (†); blind $\frac{32}{\lambda^2}\log\frac8{\lambda\eps_B}$ and $\frac{512}{\lambda^2}\log\frac{16}{\lambda\eps_B}$ with gain $\min\{\frac12,\frac{\eps_B^2}{8A_0^2}\}$ (∗). Both kept in Theorem 8.15.
+5. Range of $\lambda$ for every body: write-up $p<p_F(\lambda)$, i.e. $\lambda\in(\lambda_F(p),1)$ (open interval, X4; the write-up's §0 had a closed interval); blind $\lambda_p=\max\{\frac12,1-\frac1{174(p-1)}\}$ with the closed range $[\lambda_p,1)$ and gain $\min\{\frac12,\frac1{288A_0^2(p-1)^2}\}$. Resolution: Corollary 8.14(a) qualitative, unmarked, closed $[\lambda_p,1]$ (R5); (b) open interval (†); (c) the blind's $\lambda_p$ (∗).
+6. Caps: the write-up's caps use $\langle v,\theta\rangle>\mu$, the blind's $\ge$. The paper uses $>$ throughout; the blind's statements are quoted with its own conventions only in Remark 8.9 and Corollary 8.7(a) ($C=29$), where the difference does not matter.
+7. Route: the write-up goes rays → lines → the one-dimensional Lemma 8.4 → Rademacher → caps; the blind uses a flow along rays preserving $dc/\delta(c)$ and its Proposition O. The paper follows the write-up; the blind's route is summarized in Remark 8.9 (∗). For this reason Theorem 8.2 and Lemmas 8.3–8.6 are (†): AUDIT.md lists "Theorem F1 / Corollary F1(a)" as verified, but the blind proved only the consequence R1.
+8. Equality in Lemma F1b: the write-up's example fails for $\lambda<\frac14$ (hostile X1; `caps_highdim.py` confirms $g(\beta-3\ell)=\ell(4\lambda-1)$). The paper uses the hostile's general example, valid for all $\lambda$, $\mu$.
+9. [IJN, Theorem 1]: the write-up used it as (L1) with an unspecified constant; the hostile found the constant not explicit for $\lambda<1$ (X3) and a misprint and a measurability gap (X8); the blind found the same, called the misprint harmless and supplied a repair of the measurability step. Resolution: Remark 8.16; "quantitative only for $n\ge n_0$" in Theorem 8.15, Theorem F(c) and the abstract.
+10. The write-up's remark that Theorem F2 at $\lambda=1$ "is Theorem E(a) with a weaker constant" is not accurate: at $\omega=0$ its $\eta=\min\{1,\frac{\eps^2}{4A^2}\}$ is at least the factor-16 bound $\frac{\eps^2}{\eps^2+16A^2}$ of Theorem E(a), and is below the factor-1 bound of the blind's second proof only when $\eps^2<3A^2$. Replaced by the exact statement (‡ item 2).
+11. Numerics: the write-up's §6(C) summary ("$\le0.035$ at $n=5$, $0$ at $n\ge20$" for the cube norm with $U$ a Euclidean ball) misreports its stored output, which gives $0.218$, $0.0782$, $0.0008$, $0.0000$ at $n=2,5,20,100$ ($\lambda=\frac12$); the paper quotes the stored output. Cube-in-cube Monte Carlo values at $\lambda=0.99$ fall slightly below the bound $\frac12$ of Proposition 8.8 ($0.497$), within the Monte Carlo error; the paper says "within the Monte Carlo error". The unsymmetrised excess $+0.0067$ in `caps_highdim.py` is superseded by `poly_caps_sym.py` (Monte Carlo noise), as the paper says.
+12. The first blind run timed out with no report; blind F′ worked from the same isolated packet (one `ls` showed the name of the other reconstructor's output folder, never opened, per AUDIT.md). The paper says the first blind reconstruction timed out and describes the isolated set of files.
+13. Theorem 8.15(c) (bodies whose caps tend to $0$): proved by the write-up and checked by the hostile; the blind only remarked it in parentheses. Marked (†).
+14. Stored hostile outputs end with a line `EXIT 0` appended by its runner (four files); the reruns agree after removing it.
+
+### Code (`code/`: 211 files, was 185; largest still `cert_cross_L128_g16_h1.txt`, 147737 bytes; all < 1 MB)
+
+26 new files, copied byte for byte except for renames; no file of version 4 was changed or removed.
+
+| file | md5 | origin |
+|---|---|---|
+| `check_F1_outside_mass.py` | `23a85329ebc7c04ccaa82ae495ba9209` | sixth write-up (`code_F/`) |
+| `check_F1_outside_mass_output.txt` | `99f2ca1ce888fb5b86ddedf2d121e8cb` | sixth write-up |
+| `check_F1_outside_mass_timing.txt` | `569bbf65dd092ab15db706bf289937fd` | sixth write-up (renamed from `timing.txt`) |
+| `irregular_2d.py` | `a1a3d1c7aa2d75e3097ee450c7f3e103` | hostile audit (`code_hostile_F/`) |
+| `irregular_2d.txt` | `85f09b750019aa164897b4f58562f386` | hostile audit (renamed from `.out`) |
+| `caps_highdim.py` | `7ef73b74a12f970072e9c14f8df170a7` | hostile audit (imports `irregular_2d.py`) |
+| `caps_highdim.txt` | `1e1771cd2a8b326b56a7ca66d4d35c8d` | hostile audit (renamed from `.out`) |
+| `poly_caps_sym.py` | `d3adcba9e62a9f326f014b1023de7707` | hostile audit |
+| `poly_caps_sym.txt` | `905a9c4326d4842055363f58d4b4390c` | hostile audit (renamed from `.out`) |
+| `cube_lemmas.py` | `e536150611f9d138fea571aeb5f47dc8` | hostile audit |
+| `cube_lemmas.txt` | `adcd815923ad0b994e819a3444f44f1b` | hostile audit (renamed from `.out`) |
+| `consistency_F4_Hb.py` | `297c50bba811d67c5d7ef2fa67f95514` | hostile audit |
+| `consistency_F4_Hb.txt` | `c5d9a4dea40f9ab2cfbca0484ae0f1bb` | hostile audit (renamed from `.out`) |
+| `check_ray_flow.py` | `daa9cfac327ee3589f7b3dcdeab746e1` | blind F′ (`code_blind_F/`) |
+| `check_ray_flow_out.txt` | `4ec649ec0459a8a30d408bd65fa35689` | blind F′ |
+| `mc_outside_mass.py` | `1b7db293b0c29a543dbfd97c69e383b6` | blind F′ |
+| `mc_outside_mass_out.txt` | `47823785f95881894e94c0801a270710` | blind F′ |
+| `README_code_F.md` | `f7fc6cc8341adb0b9078bf9b101a4039` | this paper |
+| `v5_rerun_*.txt` (8 files) | see below | this paper |
+
+Reruns for version 5 (short reproduction of stored outputs only): the eight scripts copied to `/tmp/uncent_v5_rerun_20261211_004011` and run one after another with `OMP_NUM_THREADS=OPENBLAS_NUM_THREADS=MKL_NUM_THREADS=NUMEXPR_NUM_THREADS=1`, `nice -n 10`, `timeout 900` (Python 3.12.3, NumPy 2.5.5, SciPy 1.18.1); all exit 0 with empty stderr; about 256 s in total.
+
+| rerun output | md5 | wall time | agreement with the stored output |
+|---|---|---|---|
+| `v5_rerun_check_F1_outside_mass.txt` | `99f2ca1ce888fb5b86ddedf2d121e8cb` | 20.7 s | identical |
+| `v5_rerun_consistency_F4_Hb.txt` | `c5d9a4dea40f9ab2cfbca0484ae0f1bb` | 0.1 s | identical |
+| `v5_rerun_poly_caps_sym.txt` | `c622ce0cf56740da921858a51d8c0f29` | 14.9 s | identical after removing `EXIT 0` |
+| `v5_rerun_cube_lemmas.txt` | `dee4c883cfbafb93c2cc64a67de77330` | 51.5 s | identical after removing `EXIT 0` |
+| `v5_rerun_irregular_2d.txt` | `736a7c7ba15741d4e532551346aac7da` | 29.2 s | identical after removing `EXIT 0` |
+| `v5_rerun_caps_highdim.txt` | `b56d3e9b7829bb84ca8220a0ea31c897` | 58.4 s | identical after removing `EXIT 0` |
+| `v5_rerun_check_ray_flow.txt` | `4ec649ec0459a8a30d408bd65fa35689` | 72.1 s | identical |
+| `v5_rerun_mc_outside_mass.txt` | `47823785f95881894e94c0801a270710` | 9.1 s | identical |
+
+Every number quoted in §8.4 was checked against these outputs. No new computation was made.
+
+### Items for the auditors
+
+1. Marking of Theorem 8.2 and Lemmas 8.3–8.6 as (†), with the first sentence of Corollary 8.7(a) unmarked (discrepancy 7). Corollary 8.7(a) is stated for all $\lambda\in(0,1)$ while R1 is for $\lambda\in[\frac12,1)$; for $\lambda<\frac12$ it is trivial ($\Out_\lambda(U)\le\lvert U\rvert\le2(1-\lambda)\lvert U\rvert$).
+2. (8.12) unmarked: the blind derived the same inequality for every $0\le f\in L^p$ (§6 of its report); only the two choices of $\eta$ carry marks.
+3. Corollary 8.14: (a) closed interval (R5, both), (b) open interval (X4, †), (c) the blind's explicit $\lambda_p$ (∗).
+4. Theorem 8.15(c) and the last sentence of Remark 8.17 are (†); the blanket (†) for §8.3 covers Lemmas 8.18, 8.19, Remark 8.20, Proposition 8.21, the implication in Problem 8.23 and Remark 8.24.
+5. The three (‡) items above.
+6. The novelty sentences for Theorem F follow the hostile audit and AUDIT.md ("new as far as we can tell"; Lemma 8.4 may be folklore; Proposition 8.8 and §8.3 elementary).
+7. §8.4: every number against the stored outputs; discrepancy 11.
+8. The abstract and Theorem F(c) say "explicitly except in finitely many dimensions"/"quantitative only in the dimensions $m\ge n_0$" (X3); λ = 1 in the abstract's "every fixed $\lambda\in(0,1]$" is Theorem E.
+
 ## Version 4: FINAL (2026-12-10 16:28 UTC) — both v4 auditors confirmed revision 2 (PASS, PASS)
 
 Audit 1 and audit 2 confirmations of revision 2: PASS — the only change from revision 1 is C1 ('λ ∈ (0,1)'); revision 1 plus C1 reproduces `main.tex` byte for byte;

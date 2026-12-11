@@ -1,0 +1,15 @@
+lam=0.02 p= 1.5  n0= 170739.9  F4 lower eps* >= 6.406e-05   H(b): log(theta_n) = 3.38e+03   consistent: True
+lam=0.02 p= 3.0  n0= 198465.8  F4 lower eps* >= 2.002e-06   H(b): log(theta_n) = 3.93e+03   consistent: True
+lam=0.02 p=10.0  n0= 228547.4  F4 lower eps* >= 2.967e-08   H(b): log(theta_n) = 4.53e+03   consistent: True
+lam=0.05 p= 1.5  n0=  21546.9  F4 lower eps* >= 3.775e-04   H(b): log(theta_n) = 1.05e+03   consistent: True
+lam=0.05 p= 3.0  n0=  25983.0  F4 lower eps* >= 1.181e-05   H(b): log(theta_n) = 1.27e+03   consistent: True
+lam=0.05 p=10.0  n0=  30796.1  F4 lower eps* >= 1.750e-07   H(b): log(theta_n) = 1.5e+03   consistent: True
+lam=0.10 p= 1.5  n0=   4314.9  F4 lower eps* >= 1.371e-03   H(b): log(theta_n) = 411   consistent: True
+lam=0.10 p= 3.0  n0=   5423.9  F4 lower eps* >= 4.303e-05   H(b): log(theta_n) = 517   consistent: True
+lam=0.10 p=10.0  n0=   6627.2  F4 lower eps* >= 6.377e-07   H(b): log(theta_n) = 632   consistent: True
+lam=0.30 p= 1.5  n0=    299.0  F4 lower eps* >= 8.627e-03   H(b): log(theta_n) = 78   consistent: True
+lam=0.30 p= 3.0  n0=    422.2  F4 lower eps* >= 2.768e-04   H(b): log(theta_n) = 110   consistent: True
+lam=0.30 p=10.0  n0=    555.9  F4 lower eps* >= 4.109e-06   H(b): log(theta_n) = 145   consistent: True
+lam=0.70 p= 1.5  n0=     31.6  F4 lower eps* >= 2.588e-02   H(b): log(theta_n) = 16   consistent: True
+lam=0.70 p= 3.0  n0=     54.3  F4 lower eps* >= 8.776e-04   H(b): log(theta_n) = 28.2   consistent: True
+lam=0.70 p=10.0  n0=     78.8  F4 lower eps* >= 1.308e-05   H(b): log(theta_n) = 41   consistent: True

@@ -1,0 +1,60 @@
+Lemma F5(a): 1D, M_lam 1_[0,1](x) = (1+lam)/(2x) for x >= 1 (brute force over r)
+  max |brute - formula| = 7.83e-04
+  lam=0.3 p= 1.5  ||M 1_[0,1]||_p^p = 3.096187  formula 1+2((1+lam)/2)^p/(p-1) = 3.096187
+  lam=0.3 p= 3.0  ||M 1_[0,1]||_p^p = 1.274625  formula 1+2((1+lam)/2)^p/(p-1) = 1.274625
+  lam=0.3 p=10.0  ||M 1_[0,1]||_p^p = 1.002992  formula 1+2((1+lam)/2)^p/(p-1) = 1.002992
+  lam=0.7 p= 1.5  ||M 1_[0,1]||_p^p = 4.134645  formula 1+2((1+lam)/2)^p/(p-1) = 4.134645
+  lam=0.7 p= 3.0  ||M 1_[0,1]||_p^p = 1.614125  formula 1+2((1+lam)/2)^p/(p-1) = 1.614125
+  lam=0.7 p=10.0  ||M 1_[0,1]||_p^p = 1.043750  formula 1+2((1+lam)/2)^p/(p-1) = 1.043750
+Lemma F5(b): sup of M_lam 1_Q off Q (Monte Carlo points near Q) vs (1+lam)/2
+  n=1 lam=0.3  max M off Q = 0.650000   (1+lam)/2 = 0.650000
+  n=1 lam=0.8  max M off Q = 0.900000   (1+lam)/2 = 0.900000
+  n=2 lam=0.3  max M off Q = 0.649999   (1+lam)/2 = 0.650000
+  n=2 lam=0.8  max M off Q = 0.899999   (1+lam)/2 = 0.900000
+  n=3 lam=0.3  max M off Q = 0.649999   (1+lam)/2 = 0.650000
+  n=3 lam=0.8  max M off Q = 0.899999   (1+lam)/2 = 0.900000
+  n=6 lam=0.3  max M off Q = 0.649999   (1+lam)/2 = 0.650000
+  n=6 lam=0.8  max M off Q = 0.899999   (1+lam)/2 = 0.900000
+Lemma F6: D(s) = |{M_lam 1_Q > s} minus Q| >= ((1+lam) - 2s)|Q| (Monte Carlo)
+  n=1 lam=0.3 s=0.30  D/|Q| = 2.350   claimed lower 0.700   ok
+  n=1 lam=0.3 s=0.50  D/|Q| = 0.603   claimed lower 0.300   ok
+  n=1 lam=0.8 s=0.30  D/|Q| = 4.013   claimed lower 1.200   ok
+  n=1 lam=0.8 s=0.50  D/|Q| = 1.590   claimed lower 0.800   ok
+  n=1 lam=0.8 s=0.70  D/|Q| = 0.573   claimed lower 0.400   ok
+  n=1 lam=0.8 s=0.85  D/|Q| = 0.117   claimed lower 0.100   ok
+  n=2 lam=0.3 s=0.30  D/|Q| = 1.568   claimed lower 0.700   ok
+  n=2 lam=0.3 s=0.50  D/|Q| = 0.370   claimed lower 0.300   ok
+  n=2 lam=0.8 s=0.30  D/|Q| = 4.453   claimed lower 1.200   ok
+  n=2 lam=0.8 s=0.50  D/|Q| = 2.012   claimed lower 0.800   ok
+  n=2 lam=0.8 s=0.70  D/|Q| = 0.792   claimed lower 0.400   ok
+  n=2 lam=0.8 s=0.85  D/|Q| = 0.197   claimed lower 0.100   ok
+  n=3 lam=0.3 s=0.30  D/|Q| = 1.603   claimed lower 0.700   ok
+  n=3 lam=0.3 s=0.50  D/|Q| = 0.399   claimed lower 0.300   ok
+  n=3 lam=0.8 s=0.30  D/|Q| = 7.309   claimed lower 1.200   ok
+  n=3 lam=0.8 s=0.50  D/|Q| = 3.152   claimed lower 0.800   ok
+  n=3 lam=0.8 s=0.70  D/|Q| = 1.193   claimed lower 0.400   ok
+  n=3 lam=0.8 s=0.85  D/|Q| = 0.228   claimed lower 0.100   ok
+  n=4 lam=0.3 s=0.30  D/|Q| = 1.558   claimed lower 0.700   ok
+  n=4 lam=0.3 s=0.50  D/|Q| = 0.432   claimed lower 0.300   ok
+  n=4 lam=0.8 s=0.30  D/|Q| = 11.778   claimed lower 1.200   ok
+  n=4 lam=0.8 s=0.50  D/|Q| = 4.639   claimed lower 0.800   ok
+  n=4 lam=0.8 s=0.70  D/|Q| = 1.704   claimed lower 0.400   ok
+  n=4 lam=0.8 s=0.85  D/|Q| = 0.279   claimed lower 0.100   ok
+1D exact: D(s) = 2((1+lam)/s - 2) >= 2((1+lam) - 2s) iff s <= (1+lam)/2; two-level remark for 1_Q (theta = (1+lam)/4):
+  max B(t) / [3(1-lam)((3+lam)/(1+lam)) t D(theta t)] = 0.0502 (must be <= 1)
+Proposition F7 in n = 1: theta=0.60 lam=0.50 h=theta(1+eps1)=0.660 R=50 eta=1e-06 C=10 A=2.5
+  t0=0.9150 t1=0.9150, levels of the proof: (0.9420, 1)
+  t=0.9440  B=0.16874  (gam/2)Phi=0.03078  C t D(theta t)=2.68e-06  A|U|^.5 I^.5=3.83e-05   B > RHS: True
+  t=0.9548  B=0.17516  (gam/2)Phi=0.02484  C t D(theta t)=2.52e-06  A|U|^.5 I^.5=2.78e-05   B > RHS: True
+  t=0.9656  B=0.18158  (gam/2)Phi=0.01891  C t D(theta t)=2.36e-06  A|U|^.5 I^.5=1.84e-05   B > RHS: True
+  t=0.9764  B=0.18800  (gam/2)Phi=0.01297  C t D(theta t)=2.19e-06  A|U|^.5 I^.5=1.05e-05   B > RHS: True
+  t=0.9872  B=0.19442  (gam/2)Phi=0.00703  C t D(theta t)=2.02e-06  A|U|^.5 I^.5=4.18e-06   B > RHS: True
+  t=0.9980  B=0.20084  (gam/2)Phi=0.00110  C t D(theta t)=1.85e-06  A|U|^.5 I^.5=2.58e-07   B > RHS: True
+Proposition F7 in n = 1: theta=0.90 lam=0.30 h=theta(1+eps1)=0.918 R=200 eta=1e-07 C=100 A=2.5
+  t0=0.9713 t1=0.9713, levels of the proof: (0.9788, 1)
+  t=0.9808  B=0.05875  (gam/2)Phi=0.00845  C t D(theta t)=3.23e-07  A|U|^.5 I^.5=6.82e-07   B > RHS: True
+  t=0.9842  B=0.06197  (gam/2)Phi=0.00693  C t D(theta t)=2.96e-07  A|U|^.5 I^.5=5.07e-07   B > RHS: True
+  t=0.9877  B=0.06519  (gam/2)Phi=0.00542  C t D(theta t)=2.68e-07  A|U|^.5 I^.5=3.50e-07   B > RHS: True
+  t=0.9911  B=0.06841  (gam/2)Phi=0.00391  C t D(theta t)=2.41e-07  A|U|^.5 I^.5=2.14e-07   B > RHS: True
+  t=0.9946  B=0.07163  (gam/2)Phi=0.00239  C t D(theta t)=2.13e-07  A|U|^.5 I^.5=1.03e-07   B > RHS: True
+  t=0.9980  B=0.07485  (gam/2)Phi=0.00088  C t D(theta t)=1.85e-07  A|U|^.5 I^.5=0.00e+00   B > RHS: True

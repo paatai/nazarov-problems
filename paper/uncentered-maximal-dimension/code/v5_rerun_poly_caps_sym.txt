@@ -1,0 +1,4 @@
+cap    comparisons=12055  max z=(estimate-bound)/se = -14.67  at n=6 par=0.1 est=0.4584 bound=0.4815
+        max (estimate - bound) = -0.0231
+brunn  comparisons=9644  max z=(estimate-bound)/se = +1.18  at n=2 par=0.9 est=0.0508 bound=0.0500
+        max (estimate - bound) = +0.0013

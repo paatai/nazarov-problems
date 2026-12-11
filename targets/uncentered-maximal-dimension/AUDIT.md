@@ -205,3 +205,8 @@ Lemmas F5, F6 and Proposition F7 (cubes). Required fixes: hostile F1b example ([
 cosmetic items. Novelty: NEW AS FAR AS WE CAN TELL. **N029 stays PARTIAL (substantially stronger):** question (a) is answered for every body at λ = 1 (fourth pass), for
 balls and cross-polytopes at every λ ∈ (0,1], and for every body when λ is close to 1 (depending on p); open: cubes (bodies with flat caps) at fixed λ < 1 and large p
 (missing lemma ML_p), question (b), sharp constants. Paper version 5 writer launched.
+
+Precision on the sixth-pass verdict (2026-12-11 01:38 UTC; raised by the paper v5 writer): 'Theorem F1 / Corollary F1(a) = R1' means that the qualitative statement
+(OM_C) — Out_λ(U) ≤ C(1−λ)|U| with an absolute C — is verified by two passes. The specific inequality of Theorem F1 (with τ_K(μ) and the factor (1 − λⁿ)(1−μ)/(λ−μ)),
+its Lemmas F1a–F1f and the constant C = 3 were checked by the hostile audit only (the blind proved R1 by its own flow argument with C = 29). The paper (v5) marks them
+accordingly.
