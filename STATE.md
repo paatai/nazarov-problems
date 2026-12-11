@@ -49,7 +49,7 @@ mini-observations (9, version 2), mps-inequality (25, version 3), nazarov-q11 (1
 nodal-concentration-bf (15), nodal-variance (12), nonsmooth-decay (19), nry-constant (14), one-sided-morgan-distribution (20),
 packing-cantor-sums (15), phi-symmetric-measures (19), poincare-cube-lp (14), polygon-lebesgue (20), polymer-tails (16),
 projection-body-fixed-points (41, version 4), quasisymmetry-scale (28, version 2), rademacher-exponent (48, version 4),
-random-sparse-zygmund (26, version 2), reflectionless-growth (25, version 2), reflectionless-products (86, version 7), respectable-interior (16),
+random-sparse-zygmund (26, version 2), reflectionless-growth (25, version 2), reflectionless-products (96, version 8), respectable-interior (16),
 riesz-max-principle (16), rough-burgers (18), sat-composition (13), saw-maximal-paths (19), schwartz-interpolation (20),
 semi-one-sided (21, version 2), skeleton-topology (33, version 2), small-order-argument (13), smooth-backward-uniqueness (26, version 2),
 sparse-matrix-weights (23), sphere-skeletons (34, version 2), spherical-harmonic-components (22), sqg-gradient-growth (15),
@@ -1943,7 +1943,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Paper v8 written (21:00 PT; 96 pp., 1.17 MB; main.tex c2aa5bf7…, main.pdf 29727609…): §1.10, Theorem ND, Theorem PS, Section 15 (Lemmas 15.1–15.8; † 15.9–15.14);
   (NS) under (H1) open in Section 16; new refs [NVY], [SS], [SY], [Ve]. Paper v8 audits launched (bc-5154a4f5…, bc-3aa73b2b…); three cited .log outputs
   force-added (guard extended to paper/*/code/*.log). Audit 1 (21:25 PT): PASS WITH FIXES (R1–R5; O1 Lemma 15.4 Step 2). Audit 2 (21:27 PT): PASS WITH FIXES
-  (F1–F6). Revision 1 (21:29 PT): 10 replacements; main.tex 120da43e…, main.pdf 8432fafd…, 96 pp.; confirmations requested.
+  (F1–F6). Revision 1 (21:29 PT): 10 replacements; main.tex 120da43e…, main.pdf 8432fafd…, 96 pp.; both confirmations PASS → **paper version 8 FINAL**
+  (21:36 PT; 96 pp.).
   N029 constructor H done (20:10 PT): Lemma R and dimension-free gains for indicators, box level sets, ‖x‖_K-radial f; Lemma L general open ((P_n));
   recorded unaudited (modest), no audit commissioned.
   Checkpoint 10:00 PT: remote in sync; README intro/disks from the generator; nothing stalled; load ~0.3. Added N029 constructor F (10:10 PT, bc-9203ce27…):

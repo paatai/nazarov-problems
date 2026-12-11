@@ -319,3 +319,61 @@ Short reruns, each in `/tmp/audit1_v8_rerun`:
 - `check_field_energy.py 0.5` (1.3 s): identical to `check_field_energy_b05.txt`, apart from the timing.
 
 Per the owner directive, constants were not pursued.
+
+## Confirmation of revision 1
+
+**PASS.**
+
+Checked:
+- Commit 70931b24.
+- `main.tex` md5 `120da43e1c13a64baec3fbc57989d51e`, equal to `git show 70931b24:…`.
+- `main.pdf` md5 `8432fafd3b58da2edcd70af9f147d24b`.
+- `git diff 1ab47ed2 70931b24 -- paper/reflectionless-products/main.tex`: 7 lines changed (65, 622, 2824, 2879, 3014, 3047, 3168),
+  which carry exactly the 10 replacements listed in the STATUS section "Version 8, revision 1".
+- I did not open the other auditor's report. No git write command was run.
+
+### (a) My required fixes
+
+All are applied. No old string remains (each one checked by search).
+- **R1, R2, R3** (line 622) are present verbatim, each exactly once.
+- **R4** (line 2824) uses the other auditor's wording, which is equivalent and correct:
+  - Corollary 14.13 gives ν = Σ_a ν({a})δ_a + ρ1_{int S}dt + ν|_{A'};
+  - ν|_{A'} = 0 if and only if ν(A') = 0, and Lemma 14.26 gives ν(A') = ν(A'');
+  - A' misses A and int S, so the decomposition with ρ as in Corollary 14.13 holds exactly when ν(A'') = 0, with or without (H1);
+  - "(NS) … asserts this for every ν that satisfies (H1)" matches (NS) at line 3037.
+- **R5** (line 3168) uses the other auditor's wording, which is accurate. The `qmin.py` outputs are `run2_*`/`run3_*`, and the
+  finite-level runs compute L ≤ 5 (β=0.5) and L ≤ 4 (β=0.3, 0.8). At those levels the slab lengths (`len(S_L)`) and maximal densities
+  (`rho_max`) agree with those outputs to the digits shown.
+- **O1** (line 2879) is present verbatim. Step 2 sums over −N ≤ i, j ≤ N−1 with i = j+m (lines 2875–2877), so the admissible j are
+  exactly [−N+max(0,−m), N−1−max(0,m)]. The "Hence" for |m| ≤ M_N and the vanishing for |m| ≥ N+R_1 follow from this.
+
+### (b) The other changes
+
+None of the 10 changes introduces an error or an overclaim.
+- **Abstract** (line 65): "can fail near the hyperplanes at which weighted hyperplanes accumulate" restores the v7 wording (386705d0,
+  line 61).
+  - It has the scope of (H1-loc), which is stated for x ∈ A' (line 3043).
+  - Line 3041 says "(H1) can fail only near points of A'".
+  - The question is open (line 3045: "We know no argument and no counterexample in general").
+- **§16.1** (line 3047): a measure of Theorem ND whose non-atomic part has nonzero absolutely continuous and singular continuous parts
+  would be a mixed example whose singular part is not purely atomic. That answers the question at line 3078 under either reading of
+  "examples". The sentence states a sufficient condition only, so it does not overclaim.
+- **Lines 3014 and 3168**, "increase(ing) with the weight": correct.
+  - The mean gaps next to the heavy atoms are 0.0482, 0.0248, 0.0131 and 0.00712 for weights 0.2, 0.1, 0.05 and 0.025
+    (`rearr_min_run_b.log`, L=4, n=400), and 0.0711 for weight 0.2 at L=1. The L=3 runs show the same order, for example 0.0557,
+    0.0292 and 0.0158 at n=200.
+  - The heavier the atom, the larger the gap, so v8's "decrease(ing) with the weight" was wrong. §5.5 of this report wrongly
+    accepted that direction; the revision corrects it.
+
+### (c) Clean build
+
+Fresh `/tmp/audit1_v8r1_build`, four passes of `pdflatex -interaction=nonstopmode -halt-on-error` with
+`SOURCE_DATE_EPOCH=1796791200 FORCE_SOURCE_DATE=1`:
+- all exit codes were 0, with 0 errors and 0 warnings (the only match is the `infwarerr` package banner);
+- there were no undefined references or citations, and no overfull or underfull boxes;
+- `rerunfilecheck` reports `main.out` unchanged, and `pdftotext` finds no "??";
+- the PDF has 96 pages, and its Author field is "Curated by Paata Ivanisvili";
+- the PDF md5 is `8432fafd3b58da2edcd70af9f147d24b`, byte-identical to the repository's `main.pdf`.
+
+The formalities are unchanged: the acknowledgment sentence occurs once, `\author` and `pdfauthor` are exact, and all URLs are
+doi.org links.

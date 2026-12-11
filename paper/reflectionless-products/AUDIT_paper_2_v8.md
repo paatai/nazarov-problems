@@ -386,3 +386,72 @@ Every number in Remark 15.15 and item (s) was read off the stored outputs (`chec
   - `targets/reflectionless-products/code_J/` (qmin, pot and the run and pot outputs);
   - `code_hostile_J/` (the four audit scripts and their outputs);
   - `code_blind_J/` (`rearr_min.py`; the logs `run0.log`, `run_a.log` and `run_b.log` are stored as `rearr_min_*.log`).
+
+## Confirmation of revision 1
+
+**Checked files**
+
+- Revision 1 is commit `70931b24`.
+- `main.tex`, md5 `120da43e1c13a64baec3fbc57989d51e`. `main.pdf`, md5 `8432fafd3b58da2edcd70af9f147d24b`, 96 pages.
+- Both equal the commit, and both were compared with the pre-revision commit `1ab47ed2` (`main.tex` md5 `c2aa5bf7…`).
+- `STATUS.md`, section "Version 8, revision 1", was read.
+- The other auditor's report was not opened. No git write command was run. Scratch files are in `/tmp` only.
+
+**Verdict: PASS.** No remaining fix.
+
+### (a) Required fixes F1–F6
+
+All six are applied verbatim.
+
+- In the revised `main.tex`, each Old string occurs zero times and each New string exactly once, on its stated line:
+  - F1: line 2824;
+  - F2: line 65;
+  - F3: line 3047;
+  - F4: line 3014;
+  - F5 and F6: line 3168.
+- Applying F1–F6 to the pre-revision file reproduces the revised file everywhere except lines 622 and 2879. Those two lines carry
+  the other four replacements. Line numbering is unchanged.
+
+### (b) The other four replacements
+
+None introduces an error or an overclaim.
+
+- **§1.13, the blind's packet (line 622).** "the audit record up to the ninth pass, with the summaries of the unaudited eighth and
+  ninth passes but none of their write-ups" matches the record:
+  - `blind_reconstruction_J.md`, "Files read": `blind_statements_J.md`, `ROLES.md`, `NOTE.md`, `AUDIT_upto_pass9.md` and
+    `paper_v7_main.tex`. These are the five items the paper lists.
+  - `AUDIT.md`, lines 344–345: "isolated packet … with the audit record through the ninth pass, NOTE, the paper v7, ROLES".
+  - The eighth- and ninth-pass entries of `AUDIT.md` (lines 315–334) are summaries marked UNAUDITED.
+  - The blind's Remark 8(f) says it consulted no write-up of those passes, none was in the packet, and its route differs from the
+    ninth-pass route.
+  - So line 610 ("nothing from them is used in this paper") stays true.
+- **§1.13, Theorem A among the blind's black boxes "for the statement in $\R^d$" (line 622).**
+  - This matches the blind's list of black boxes: "Theorem A (reduction) for the statement in ℝ^d".
+  - Theorem A (line 132) has no (H1) hypothesis and no marker; it is first pass, confirmed by both checks.
+  - So "none of which assumes (H1) or carries a marker" remains true.
+- **§1.13, the description of hostile fix F4 (line 622).** It matches `audit_hostile_J.md`, F4.
+  - Let C have n points per period. For Q ∈ 𝒦_C^♭, ν_Q has n distinct atoms per period, with weights the hole lengths, in a fixed
+    cyclic order.
+  - By Theorem 15.12 with P = 1, the k-reflectionless ones form one translation orbit. That orbit contains a minimizer, by
+    Proposition 15.6 and Theorem ND(ii).
+  - So "where it is Theorem~\ref{thm:discreteunique}" is accurate.
+  - Remark 15.13 claims no uniqueness for the finite levels, as the sentence says.
+- **Lemma 15.4, Step 2: the exact Λ_m (line 2879).**
+  - The pairs with −N ≤ i, j ≤ N−1 and i − j = m are those with −N ≤ j ≤ N−1 and −N−m ≤ j ≤ N−1−m. Hence
+    Λ_m = [−N+max(0,−m), N−1−max(0,m)] exactly.
+  - Λ_m + m = [−N+max(0,m), N−1−max(0,−m)]. Both Λ_m and Λ_m + m contain [−N+|m|, N−1−|m|].
+  - For |m| ≤ M_N = N−R₁−1 this interval contains [−R₁−1, R₁] ⊇ [−R₁, R₁−1], so the j-sum is exactly G(y) − G(x).
+  - For m ≥ N+R₁: Λ_m ⊂ [−N, −R₁−1] and Λ_m + m ⊂ [R₁, N−1]. The case m ≤ −(N+R₁) is symmetric. So the sum vanishes, as stated.
+  - The middle range |m| ∈ [N−R₁, N+R₁−1] has 4R₁ values (< 4R₁+2). Each sum is at most 4R₁‖g‖_∞, and |x−y+m| > M_N.
+  - The argument is unchanged and correct. The ‡ marker is in place, and the formula renders correctly.
+
+### (c) Clean build
+
+- Setup: four pdflatex passes in a fresh `/tmp` directory with `SOURCE_DATE_EPOCH=1796791200` and `FORCE_SOURCE_DATE=1`.
+- Result: every pass exits 0. 0 errors, 0 LaTeX/package/class warnings, 0 overfull and 0 underfull boxes, no undefined references,
+  and no '??' in the text. 96 pages.
+- The PDF md5 is `8432fafd3b58da2edcd70af9f147d24b`, equal to the committed `main.pdf`.
+- Author is "Curated by Paata Ivanisvili", and Creator and Producer are empty.
+- The prescribed acknowledgment sentence occurs once. All URLs are doi.org.
+- The author line occurs 4 times, the same as before the revision: `pdfauthor`, `\author`, and two citations of the project's own
+  papers.

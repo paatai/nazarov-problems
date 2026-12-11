@@ -1,4 +1,11 @@
-## Version 8, revision 1 (coordinator, 2026-12-11 05:29 UTC) — awaiting confirmation by both auditors
+## Version 8: FINAL (2026-12-11 05:36 UTC) — both v8 auditors confirmed revision 1 (PASS, PASS)
+
+Audit 1 confirmation (`AUDIT_paper_1_v8.md`): PASS — R1–R3 and O1 verbatim, R4 and R5 in the other auditor's wording correct; the 10 changes on 7 lines match the
+list; the rebuilt PDF byte-identical. Audit 2 confirmation (`AUDIT_paper_2_v8.md`): PASS — F1–F6 verbatim; the other four replacements correct (the exact Λ_m checked
+against Step 2); the rebuilt PDF byte-identical. Final files: `main.tex` md5 `120da43e1c13a64baec3fbc57989d51e`, `main.pdf` md5 `8432fafd3b58da2edcd70af9f147d24b`,
+96 pages. Title unchanged.
+
+## Version 8, revision 1 (coordinator, 2026-12-11 05:29 UTC) (confirmed)
 
 Both v8 paper audits: PASS WITH FIXES (audit 1 `AUDIT_paper_1_v8.md`, md5 d1e00cc6d7e95a62af60c727eb90af26: R1–R5, optional O1–O8; audit 2 `AUDIT_paper_2_v8.md`,
 md5 b429b09644880ea5b50dfb842ac97d84: F1–F6, optional suggestions); no mathematical error. Revision 1 = 10 exact replacements: (1) §1.13: the blind's packet was the
