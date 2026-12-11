@@ -2202,6 +2202,8 @@ N129 (is A_∞ = 4? open for ratios > 2); N064 exact order of the length tail; N
   OPEN_STATUS updated. Paper v13 writer launched (05:14 PT, bc-b0b5b829…, 40 min).
   Paper v13 writer done (05:24 PT): 139 pp. (v12: 131); new §20 ((H1) near accumulation points; Theorem 20.8, Cor 20.9); main.tex 1ef5d4ad…, main.pdf 820b069b…;
   two short paper audits launched (05:26 PT).
+  v13 audits (05:34, 05:36 PT): both PASS WITH FIXES (a1 R1a,b markers; a2 §1.9 stale sentence). Revision 1 (05:38 PT): 3 replacements; main.tex c942d9e9…,
+  main.pdf 3ea6a707…, 139 pp.; confirmations requested.
 
 ## Next steps
 1. Process returns as above (record verdicts in AUDIT.md/NOTE.md/problems.yaml; sync problem PDFs; papers; audits; revisions; confirmations).

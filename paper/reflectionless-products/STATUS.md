@@ -1,3 +1,9 @@
+## Version 13, revision 1 (coordinator, 2026-12-11 13:38 UTC) — awaiting confirmation by both auditors
+
+Both v13 paper audits: PASS WITH FIXES (audit 1 `AUDIT_paper_1_v13.md`, md5 93529d5627c475e7b2acdddfa445e7b5: R1a, R1b, marker precision for the converse bound in
+Proposition 20.2(b), audit only; audit 2 `AUDIT_paper_2_v13.md`, md5 bcc6ae8a06179bc0d7521770fcead7e2: one stale sentence in §1.9 still calling (H1-loc) open). Revision
+1 = 3 exact replacements (R1a, R1b, audit 2's §1.9 fix). `main.tex` md5 c942d9e940f65881d2b9a9d24d8ebb3a; `main.pdf` md5 3ea6a707fa7ce40fe4e42ff64150a53a, 139 pages; four clean passes.
+
 ## Version 13 (draft, awaiting two paper audits)
 
 Writer v13, 2026-12-11. Version 13 adds Section 20 `sec:H1near` (the fifteenth pass, coordinator verdict VERIFIED in `targets/reflectionless-products/AUDIT.md`):
