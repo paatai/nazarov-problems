@@ -659,3 +659,16 @@ checked). R.0 VALID WITH FIXES (A ≥ 2A₁+1 in the tail estimate; justify the 
 Potter's theorem precisely; apply R.0 along sequences; the limit is exactly κt_+^{κ−1}dt, so no classification is needed; index 1+σ is attained by t_+^σdt, 1+β only not
 excluded). R.3 VALID WITH FIXES (ϱ lives on (0,∞)). R.4(a) VALID. R.4(b), κ = β, VALID WITH FIXES (κ-uniform constants re-derived independently, numerics agree; fix
 t^{−α−κ} ≤ 1 and the block start a ≥ log R₀).
+
+## Blind reconstruction R (bc-599248dd…, `blind_reconstruction_R.md`, md5 5e7a39fafbc8fe85312c3bf109673d70), finished 2026-12-11 16:42 UTC — recorded by the coordinator
+Level 1, clean access; no †/‡ result used. **R1–R3 PROVED (R3 including the optional κ = β).** R1 via mean-zero corrections and product vague convergence, with the uniform
+tail bound for the far part. R2: Theorem K settles κ = 0; otherwise a blow-down limit (R1 and Potter bounds) gives κt_+^{κ−1}dt, and Theorem I(iii) then forces κ = 1+σ (a
+stronger conclusion than the stated "κ ∈ {1+σ, 1+β}"). R3 by a windowed version of the log-scale Fourier argument of Theorem S, with Lemmas kernelG and symbol(d),
+Corollary 21.7 and Lemma pointwise; it does not use R1.
+
+## Coordinator's verdict, eighteenth pass (2026-12-11 16:46 UTC)
+**VERIFIED (hostile audit R: VALID WITH FIXES, cosmetic; blind reconstruction R, level 1: R1–R3 proved).** Verified by two passes: R.0 (closure under vague limits with
+uniformly small tails); R.1 (half-line, N regularly varying with index κ ⟹ single atom or κ ∈ {1+σ, 1+β}); R.4 (no N ≍ R^κ with β ≤ κ < 1+σ; the κ = β case re-derived by
+the hostile audit and proved by the blind). Single pass: the blind's stronger form of R.1 (κ = 1+σ only); R.3 as stated (constructor and hostile). Required fixes:
+hostile R's cosmetic fixes. Novelty: NEW AS FAR AS WE CAN TELL. **N060 stays PARTIAL:** open: half-line measures of irregular growth below R^{1+σ}; an explicit full
+description. Paper version 16 to be drafted in a separate folder and copied into place only after both paper audits confirm.

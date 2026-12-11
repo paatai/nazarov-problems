@@ -1,3 +1,6 @@
+STATUS (2026-12-11 16:46 UTC): eighteenth pass VERIFIED (hostile R + blind R): half-line reflectionless measures — closure under vague limits; regularly varying
+growth of index κ ⟹ single atom or κ ∈ {1+β/2, 1+β}; no growth ≍ R^κ for β ≤ κ < 1+β/2. Open: irregular growth; explicit full description. N060 PARTIAL.
+
 STATUS (2026-12-11 15:47 UTC): seventeenth pass VERIFIED (hostile Q + blind Q): variational characterization of ALL reflectionless measures on the line
 (reflectionless ⟺ window identity ⟺ window minimality, one constant) and rigidity (determined by the restriction off any compact set, unless a single atom).
 N060 PARTIAL (open: an explicit full description).
