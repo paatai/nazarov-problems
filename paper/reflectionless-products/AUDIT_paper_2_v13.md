@@ -131,3 +131,26 @@ unmarked results only).
 3. Corollary 20.9: "a set of at most two points" — by Theorem F, $S$ is unbounded (ν is not finite), so $E_\nu$ has at most one point; harmless.
 4. §1.10 (line 603), "every atom $p$ inside a window that has mass of $\nu$ on both sides" is loose; e.g. "every atom $p$ in $(a',b')$, for a good window
    $(a,b]$ in which $\nu$ charges $(a,a'-\delta)$ and $(b'+\delta,b]$".
+
+## Confirmation of revision 1
+
+**PASS.** Commit 9c18cb4b; `main.tex` md5 `c942d9e940f65881d2b9a9d24d8ebb3a`, `main.pdf` md5 `3ea6a707fa7ce40fe4e42ff64150a53a` (both re-checked; 139 pages).
+The other auditor's report was not opened. No git write command was run.
+
+* **Changes.** A word-level diff of `main.tex` 48f0bdeb → 9c18cb4b shows exactly three replacements and nothing else (4458 lines in both):
+  (1) line 553, §1.9: my required fix, verbatim (new string occurs once; the old sentence occurs zero times);
+  (2) line 3980, Proposition 20.2(b): "and, \onepass\ for every open interval $I'$ whose distance to $\R\setminus I$ is $d>0$," (occurs once);
+  (3) line 662, §1.13: "So Lemmas … Proposition~\ref{prop:onesided} except the converse bound in (b), … were confirmed by both checks.
+  Lemma~\ref{lem:semidiscrete}, Proposition~\ref{prop:edgewall} and the converse bound in Proposition~\ref{prop:onesided}(b) were checked by the audit
+  only," with the rest of the sentence unchanged (occurs once).
+* **Content.** (2) and (3) are accurate: the converse in (b) comes from constructor O.2 and was checked by audit O; blind R2 covers only the "if"
+  direction. Under the legend, the "if and only if" sentence after it takes the same qualification. No unmarked statement uses the converse:
+  Theorem 20.8 uses only (c) and the first inequality of (b), and Corollary 20.9 uses Theorem 20.8 and Proposition FE. (1) is consistent with
+  Theorem 20.8, Corollary 20.9 and §21.
+* **Build.** Fresh `/tmp/refl_v13r1_audit2_133758/` (`main.tex` taken from 9c18cb4b), four passes of `SOURCE_DATE_EPOCH=1796791200 FORCE_SOURCE_DATE=1
+  nice -n 10 pdflatex -interaction=nonstopmode -halt-on-error main.tex`: all exit 0; 0 errors; the only "warning" match is the package name
+  `infwarerr`; 0 overfull/underfull; 0 undefined/multiply; no `??` in `pdftotext`; Author "Curated by Paata Ivanisvili"; 139 pages; the acknowledgment
+  sentence occurs once. **md5 of the built PDF = `3ea6a707fa7ce40fe4e42ff64150a53a` = committed `main.pdf`.** Rendering: "and, (†) for every open
+  interval I′ …"; §1.13 reads as intended.
+* Optional, not introduced by this revision: in the same §1.13 sentence, "the proof of Theorem~\ref{thm:onesidedgap} given here uses them" refers
+  loosely to the whole list. That proof uses only Lemmas 20.4 and 20.5, not Proposition 20.10 or the converse bound.

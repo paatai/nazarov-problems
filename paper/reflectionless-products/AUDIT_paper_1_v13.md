@@ -149,3 +149,30 @@ multiply defined references, no `??` in `pdftotext`, and 0 overfull/underfull bo
   `and whether it excludes any $k$-reflectionless measure is open (\S\ref{subsec:problems}); by Corollary~\ref{cor:H1compact}, it can exclude only measures for which a finite end of the support is an accumulation point of atoms`
 
 STATUS: complete.
+
+## Confirmation of revision 1
+
+**PASS.** Checked 2026-12-11, 13:38–13:40 UTC. Revision 1 is commit 9c18cb4b: `main.tex` md5 c942d9e940f65881d2b9a9d24d8ebb3a and `main.pdf` md5
+3ea6a707fa7ce40fe4e42ff64150a53a (139 pages), both equal to the files in the commit. The other auditor's report was not opened. No
+git write command was run.
+
+- **The three changes, and nothing else.** I applied R1a, R1b and the other auditor's §1.9 replacement, verbatim, to the v13
+  `main.tex` (md5 1ef5d4ad…). The result is byte-identical to the revision-1 `main.tex` (`code_audit1_v13/confirm_rev1.py`). Each old
+  string occurred exactly once in v13 and occurs nowhere in revision 1; each new string occurs exactly once.
+- **R1a, R1b.** Both are applied as I specified them. The PDF shows "and, (†) for every open interval I′ …" in Proposition 20.2(b).
+  In §1.13 it shows "Proposition 20.2 except the converse bound in (b)" among the two-pass statements and "the converse bound in
+  Proposition 20.2(b)" among the audit-only ones.
+- **§1.9 replacement (other auditor).** It is correct, and it removes a stale v12 sentence that my first report missed. The new
+  sentence reads: "By Theorem 20.8 and Corollary 20.9, (H1) can fail only near a finite end of the support that lies in A′; whether it
+  can fail there is open (§21.1)." This is exactly what Corollary 20.9 gives, since E_ν = A′ ∩ {inf S, sup S}. It also holds in that
+  subsection's setting, where ν ≠ 0 may be a single atom: a single atom satisfies (H1) trivially, since k(0) = 0.
+- **No stale sentence remains.** A new sentence-by-sentence sweep of revision 1 (`code_audit1_v13/stale_sweep.py`) looked for
+  "open", "do not know", "we know no" or "not decide" together with (H1), (H1-loc), A′, "non-periodic" or "accumulation point". It
+  found 22 sentences. All are consistent with Theorem 20.8 and Corollary 20.9, or they are historical, or they concern other
+  questions.
+- **Clean build.** I built in a fresh `/tmp/refl_v13r1_audit1_build_133812/` from `git show 9c18cb4b:…/main.tex`, with four passes of
+  `SOURCE_DATE_EPOCH=1796791200 FORCE_SOURCE_DATE=1 nice -n 10 pdflatex -interaction=nonstopmode -halt-on-error main.tex` on 2 cores.
+  All passes exited 0. The log has 0 errors; its only "warning" match is the package name `infwarerr`. There are no undefined or
+  multiply defined references, no `??` in `pdftotext`, and 0 overfull/underfull boxes. The PDF has 139 pages, `pdfinfo` gives Author
+  "Curated by Paata Ivanisvili", and the md5 3ea6a707fa7ce40fe4e42ff64150a53a is identical to the committed `main.pdf`. Title,
+  author line, `pdfauthor` and the acknowledgment are unchanged, since revision 1 differs from v13 only in the three replacements.

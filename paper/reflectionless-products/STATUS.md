@@ -1,4 +1,10 @@
-## Version 13, revision 1 (coordinator, 2026-12-11 13:38 UTC) — awaiting confirmation by both auditors
+## Version 13: FINAL (2026-12-11 13:44 UTC) — both v13 auditors confirmed revision 1 (PASS, PASS)
+
+Audit 1 (`AUDIT_paper_1_v13.md`) and audit 2 (`AUDIT_paper_2_v13.md`): revision 1 PASS; both rebuilt PDFs byte-identical to the committed one. Final files: `main.tex`
+md5 `c942d9e940f65881d2b9a9d24d8ebb3a`, `main.pdf` md5 `3ea6a707fa7ce40fe4e42ff64150a53a`, 139 pages. Title unchanged. Version 13 adds Section 20 (the fifteenth
+pass: (H1) near every accumulation point of atoms strictly inside the convex hull of the support; (H1) whenever the support is unbounded on both sides).
+
+## Version 13, revision 1 (coordinator, 2026-12-11 13:38 UTC) (confirmed)
 
 Both v13 paper audits: PASS WITH FIXES (audit 1 `AUDIT_paper_1_v13.md`, md5 93529d5627c475e7b2acdddfa445e7b5: R1a, R1b, marker precision for the converse bound in
 Proposition 20.2(b), audit only; audit 2 `AUDIT_paper_2_v13.md`, md5 bcc6ae8a06179bc0d7521770fcead7e2: one stale sentence in §1.9 still calling (H1-loc) open). Revision
