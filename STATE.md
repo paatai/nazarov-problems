@@ -2205,6 +2205,9 @@ N129 (is A_∞ = 4? open for ratios > 2); N064 exact order of the length tail; N
   v13 audits (05:34, 05:36 PT): both PASS WITH FIXES (a1 R1a,b markers; a2 §1.9 stale sentence). Revision 1 (05:38 PT): 3 replacements; main.tex c942d9e9…,
   main.pdf 3ea6a707…, 139 pp.; confirmations requested.
   Both confirmations PASS → **paper version 13 FINAL** (05:44 PT; 139 pp.; main.tex c942d9e9…, main.pdf 3ea6a707…).
+- FINAL ASSEMBLY (05:52 PT, commit 9298f6dd): REPORT.md, paper.pdf (2140 pp., 36.2 MiB), README/OPEN_STATUS/CATALOG current; final-assembly timer removed.
+  Post-assembly (05:56 PT): N060 constructor P (bc-b7bb79a9…, 90 min) on the edge case ((H1) at a finite end of S in A′). If verified by ~08:30 PT: paper v14 +
+  re-assembly (paper.pdf rebuilt once more); otherwise recorded, the assembled deliverable stands.
 
 ## Next steps
 1. Process returns as above (record verdicts in AUDIT.md/NOTE.md/problems.yaml; sync problem PDFs; papers; audits; revisions; confirmations).
