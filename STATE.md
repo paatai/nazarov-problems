@@ -2224,6 +2224,7 @@ N129 (is A_∞ = 4? open for ratios > 2); N064 exact order of the length tail; N
   Constructor Q done (07:32 PT); hostile Q (07:40 PT): VALID WITH FIXES; blind Q (07:43 PT): R1–R3 PROVED. **VERIFIED → N060 seventeenth pass** (07:47 PT):
   variational characterization of all reflectionless measures on the line + rigidity off compact sets. Sheet item (27), YAML, NOTE, README, OPEN_STATUS updated.
   Paper v15 writer launched (07:49 PT, bc-40bc0a0d…, 25 min); then audits, then re-assembly (~09:15 PT).
+  Paper v15 writer done (07:57 PT): 148 pp.; new §22 (Theorem 22.4, Cor 22.7 rigidity, Cor 22.9); main.tex c9069556…, main.pdf 9e5a97ea…; two audits launched (07:59 PT).
 
 ## Next steps
 1. Process returns as above (record verdicts in AUDIT.md/NOTE.md/problems.yaml; sync problem PDFs; papers; audits; revisions; confirmations).

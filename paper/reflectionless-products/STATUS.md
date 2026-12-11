@@ -1,3 +1,69 @@
+## Version 15 (draft, awaiting two paper audits)
+
+Writer v15, 2026-12-11. Version 15 adds Section 22 `sec:variational` (the seventeenth pass, coordinator verdict VERIFIED in `targets/reflectionless-products/AUDIT.md`):
+for ν ≠ 0 with restricted growth, **k-reflectionless ⇔ window identity on every good window (one c) ⇔ window minimality on every good window (one c)** (Theorem 22.4),
+and **rigidity**: two k-reflectionless measures, ν ≠ 0 not a single atom, that agree off a compact set coincide (Corollary 22.7); ℝ^d consequence (Corollary 22.9).
+N060 stays PARTIAL (an explicit description remains open). No git write command was run.
+
+**Files.** `main.tex` md5 `c90695567c25a9e0cbcb30cdda9c23fc` (834920 bytes, 4728 lines); `main.pdf` md5 `9e5a97eafdb97207717e6aaae3f87822` (1631458 bytes), **148 pages**
+(v14: 143). Old version: v14 FINAL (`main.tex` 49d68b493ea3774895ab0252c0a82914, `main.pdf` 66a89c0da370f3e2b39c786e0eef054b) is in git history; backups in
+`/tmp/refl_v14_backup_v15writer/` (also `STATUS.md`). No `vN/` directory, as in previous versions.
+
+**Build.** Fresh `/tmp/refl_v15_final_A_1797004566/`, four passes of `SOURCE_DATE_EPOCH=1796791200 FORCE_SOURCE_DATE=1 nice -n 10 pdflatex -interaction=nonstopmode
+-halt-on-error main.tex`: 0 errors, 0 warnings (the only match of "warning" in the log is the package name `infwarerr`), no undefined or multiply defined
+references, no `??` in `pdftotext`, 0 overfull/underfull boxes. A second fresh build (`/tmp/refl_v15_final_B_1797004566/`) gives a byte-identical PDF. `pdfinfo`: Author
+"Curated by Paata Ivanisvili". Title, `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, `pdfauthor` and the acknowledgment subsection are byte-identical to v14
+(grep against the backup; the sentence occurs once). No URLs except doi.org links; no e-mail addresses; no company or model names except the acknowledgment
+sentence. Bibliography unchanged (39 items, no new reference).
+
+**Sources (md5).** `targets/ROLES.md` 75d172d33b685f923181b853a76e43d5; `constructor_Q.md` 0c15cdbe8adfa7a22b73a1f8bba756c1; `audit_hostile_Q.md`
+c1aa46258142f4898561e3e83e7271c0; `blind_reconstruction_Q.md` 10a37ead1a96a74e1134d08231075c7b; `blind_statements_Q.md` e38d03940a984b855e714e9b2748aa1d;
+`AUDIT.md` 5b45d495e6a82484568e198c00f8afd2 (seventeenth-pass verdict).
+
+**Numbering map (constructor Q item -> paper).** Section 22 = `sec:variational` (pp. 132-135), subsections 22.1 `subsec:varchar`, 22.2 `subsec:rigidity`; the open
+problems are now Section 23 (`sec:open`, from p. 136). (The constructor's "Theorem Q" is not called so in the paper: the paper already has a Theorem Q, `thm:Q`.)
+
+| Q item | paper | marker |
+|---|---|---|
+| §1 definitions (U, 𝒥 for arbitrary c) | Section 22 intro: U^{(c)}_Ω, 𝒥^{(c)}_Ω; 𝒥^{(c)}_Ω = 𝒥_Ω in the setting of Section 20 | none |
+| Lemma Q.0 (well-posedness under restricted growth) | Lemma 22.1 `lem:goodwindowRG` (F2 domination near a, b) | none (blind P1, P2) |
+| Lemma Q.1 (ℓ_ν(g) = −Γ_Ω(g)) | Lemma 22.2 `lem:ellGamma` (F1: eq:farbound "of Section 3", an inequality) | none (blind P3) |
+| Lemma Q.2 (two-sided first variation, directions vanishing near the endpoints) | Lemma 22.3 `lem:firstvar` | none (blind, in (c)⇒(a)) |
+| Theorem Q (a)⇔(b)⇔(c), constants, single atoms (Remark Q.6) | Theorem 22.4 `thm:varchar` + sentence after it (single atoms included) | none (blind R1) |
+| product-measure characterization via thm:A | sentence after Theorem 22.4 | † (audit only) |
+| weak forms (b₀),(c₀) (F3 "there are") + Remark Q.3; Remark Q.5; Remark Q.4 | Remark 22.5 `rem:varchar` (a), (b), (c) | † (audit only) |
+| Lemma Q.7 (far field) | Lemma 22.6 `lem:farfield` | † (audit only; the blind proved Cor. 22.7 without it) |
+| Corollary Q, strong form (+ F4: ν ≠ 0 not a single atom; exception = both 0 or single atoms) + δ_{0.1}/δ_{−0.1} | Corollary 22.7 `cor:rigidity` + paragraph after it (also: ν ≠ 0 needed, 0 vs δ₀) | none (blind R2) |
+| blind R2 route (Theorem F + analyticity) | Remark 22.8 `rem:blindQ` | † (reconstruction only) |
+| ℝ^d consequence (F5: same hyperplanes, parallel slab, enlarged) | Corollary 22.9 `cor:rigidityRd`, formulation and proof of blind R3 (rotation, rem:reduction(b),(c), thm:F for ν = 0) + necessity paragraph | none (blind R3, audit F5) |
+| "Further consequences" (two bullets), §4.3 quantile route, sign-check numerics | not reproduced (the second bullet is the "determined by its restriction" sentence after Cor. 22.7) | - |
+
+**Changes by place.**
+- Abstract: one new sentence before the last one ("For ν with restricted growth, m_{d−1}⊗ν is reflectionless iff ν has a minimality property on windows, and two
+  reflectionless product measures with the same hyperplanes that agree outside a parallel slab coincide unless one is a weighted hyperplane"). Page 1 was full in v14
+  (an overfull vbox of 19 pt appeared), so two existing passages were shortened without changing any claim: the clause "and they show that the local integrability
+  condition holds away from the hyperplanes at which weighted hyperplanes accumulate" (superseded by the later abstract sentence that every reflectionless product
+  measure satisfies it) was deleted, and the methods sentence now reads "with a balance of forces on thin slabs, a maximum principle and a Martin representation on a
+  half-line" (dropped: "that comes from the convexity of an interaction energy along monotone transport", "for σ-harmonic measures").
+- §1.10 (`subsec:eighthresults`): new last paragraph on Section 22 (moved there: "a full description remains open").
+- §1.12 Scope: fifteenth-version sentence (characterization + rigidity; "this is not an explicit description").
+- §1.13: "seventeen passes", "tenth to seventeenth"; new paragraph "Results added in version 15" (hostile Q: VALID WITH FIXES F1-F5, all applied, audit numerics
+  marked [numerical]; blind Q with its packet: paper v14, constructor_N, blind_reconstruction_N, blind_statements_Q, which it reports not to have needed beyond the paper;
+  all three statements proved; which items are two-pass and which carry †); Markers paragraph now Sections 11-22 (`sec:gaps`--`sec:variational`) and versions 4-15.
+- Organization: sentence on Section 22.
+- Section 23 (open problems), first paragraph: a variational characterization and a rigidity statement now hold (Theorems A, 22.4, Corollary 22.7); an explicit
+  description, even on ℝ, remains open; "our answer to the problem of [JNRT] is partial". The internal identifier N060 is not written in the paper.
+
+**Markers.** Dagger: the product-measure sentence after Theorem 22.4, Remark 22.5, Lemma 22.6, Remark 22.8. Unmarked: Lemmas 22.1-22.3, Theorem 22.4,
+Corollaries 22.7, 22.9. No double dagger in Section 22.
+
+**For the auditors.** (1) The abstract change touches two existing sentences (deletions only, see above), forced by the page-1 limit; check that nothing was lost
+that is not stated elsewhere in the abstract. (2) Lemma 22.6 carries † although the blind's analyticity argument (Remark 22.8) gives the same nonvanishing; the
+convention "used in the proof, but the corollary was reconstructed without it" was applied. (3) Corollary 22.9 is stated in the blind's R3 form (measures invariant
+under translations parallel to L, a general slab {|⟨x,n⟩ − t₀| ≤ R}), with the exceptional case "the other one is 0 or a weighted hyperplane parallel to L" (blind R3;
+audit F4 note). (4) Theorem 22.4 is stated for ν ≠ 0; for ν = 0 all three conditions hold with any c (sentence not added). (5) "Determined by its restriction" is
+always qualified by "nonzero ... not a single atom" and "among k-reflectionless measures" (resp. among measures invariant under translations parallel to L).
+
 ## Version 14: FINAL (2026-12-11 15:08 UTC) — both v14 auditors confirmed revision 1 (PASS, PASS)
 
 Audit 1 (`AUDIT_paper_1_v14.md`) and audit 2 (`AUDIT_paper_2_v14.md`): revision 1 PASS; both rebuilt PDFs byte-identical to the committed one. Final files: `main.tex`
