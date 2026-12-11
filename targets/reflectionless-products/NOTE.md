@@ -1,3 +1,7 @@
+STATUS (2026-12-11 09:58 UTC): thirteenth pass VERIFIED (hostile M + blind M): every periodic k-reflectionless measure minimizes its rearrangement energy (iff),
+minimizers = translations on the support, limit of discrete equilibria, PLG(2M/κ_β²), (H1), bounded density, atom gap law; (H1-loc) and the singular question answered
+for periodic measures; product measures periodic transversally = weighted hyperplanes + bounded density. N060 PARTIAL. See AUDIT.md.
+
 STATUS (2026-12-11 08:20 UTC): twelfth pass VERIFIED (hostile L + blind L): every discrete periodic equilibrium has gaps ≥ κ_β²(c_r+c_{r+1})/Σc, κ_β = (1−β)^{1/β}
 (monotone harmonic measure; merging never shrinks the other gaps); with Theorem 16.12: **(NS) under (H1) is FALSE** — the measures of Theorem ND satisfy (H1), PLG,
 ν(A″) > 0, bounded density. N060 PARTIAL (substantially stronger). See AUDIT.md.

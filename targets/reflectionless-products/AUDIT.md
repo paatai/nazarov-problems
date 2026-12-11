@@ -481,3 +481,24 @@ VALID WITH FIXES: M.2 (F2: without (★), Theorem ND's class is the periodic ref
 atom weights at T_n(p_j) − c → p_j, not the atoms themselves), §5.2 (F3: the decomposition is in rotated coordinates). F4 (credit): McCann; Carrillo–Chipot–Huang /
 Carrillo–Ferreira–Precioso; Carlen–Carvalho–Esposito–Lebowitz–Marra (ARMA 2009); the paper's Remark MP(c). Novelty: the mechanism (1D displacement convexity ⟹
 Euler–Lagrange solutions minimize) is known; the periodic, (H1)-free statement for measures with atoms is NEW AS FAR AS WE CAN TELL.
+
+## Blind reconstruction M (bc-8422968a…, `blind_reconstruction_M.md`, md5 c7805d1940f97cdd3e1a1f2e60c8263f), finished 2026-12-11 09:54 UTC — recorded by the coordinator
+Level 1, clean access (paper v10, constructor_J/K/L, blind_reconstruction_K/L, `blind_statements_M.md`; no †/‡ result used as a black box). **All twelve items PROVED; no
+mathematical correction.** R2(a) by a pairwise tangent-line comparison of 𝒱 (convex on [0,1]) with the jumps of T split into left and right parts, each paired with the
+matching one-sided straddle function, Tonelli and R1; R3 by strict convexity (not the † Lemma unique); R4(a) for the whole sequence (not only a subsequence); R5(c) with the
+stronger constant 2κ_β²; R6(b) with P read as the absolute value of the last coordinate of the rotated v. Re-proved the ‡ periodicity step of Lemma potential and checked
+the ‡ step of Lemma periodiccrit. Black boxes: Lemma rearr, Lemma potential (statement), Proposition minrefl, Lemma nomerge, Proposition 16.2, Lemmas 16.5, 16.7, 16.8,
+Theorem 16.12(a), Corollary 17.17, Theorem A, Remark reduction, Remark dilation.
+
+## Coordinator's verdict, thirteenth pass (2026-12-11 09:58 UTC)
+**VERIFIED (hostile audit M: VALID WITH FIXES, no mathematical gap; blind reconstruction M, level 1: all items proved).** Verified by two passes: **Theorem M** — for every
+1-periodic k-reflectionless ν ≠ 0 with M = ν([0,1)): X, X^± ≤ 𝒲 everywhere (M.0); id minimizes ℐ_ν over 𝒯 (M.1), so a periodic ν ≠ 0 is k-reflectionless iff id minimizes
+ℐ_ν (M.2); the minimizers are exactly the T with T − id constant ν-a.e. (M.3); ν is a vague limit of discrete periodic reflectionless configurations of mass ≤ M
+containing particles of the exact atom weights converging to the atoms (M.4); PLG(2M/κ_β²), (H1), ν_na ≤ (2M/κ_β²)m₁ (M.5); the atom gap law κ_β²ν({a})/M (M.6), the
+two-point gap law (M.6′), |[0,1) \ supp ν| ≥ κ_β²ν_at([0,1))/M (M.7); general periods by dilation (5.1); product measures in ℝ^d invariant under a hyperplane and one
+transversal translation are weighted hyperplanes (each isolated by a slab ∝ its weight) plus a bounded density, in rotated coordinates (5.2); for periodic measures
+(H1-loc) holds and the singular part is purely atomic (5.3). Single pass: the improved constants (M.6′ density M/(2κ_β²), hostile; R5(c) with 2κ_β², blind); the
+whole-sequence convergence in R4(a) (blind); §5.4 (implication, hostile only). Required fixes F1–F4 (wording; credit McCann, Carrillo et al., Carlen et al.).
+Novelty: mechanism known (1D displacement convexity); the periodic (H1)-free statement with atoms NEW AS FAR AS WE CAN TELL. **N060 stays PARTIAL (substantially
+stronger):** the structure of periodic reflectionless measures is now determined up to the variational characterization; open: (H1-loc) and singular parts for
+non-periodic measures; the full description. Paper version 11 writer launched.

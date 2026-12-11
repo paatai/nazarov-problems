@@ -1,0 +1,36 @@
+beta=0.3 c=[1, 2, 3] max|E(q_r)|=6.57e-08 W=3.593415 max(X^*-W)=1.30e-07
+   identity err=-8.88e-16  lhs-W=-0.0000 (<=0)  I(T)-I(id)=0.75230 (>=0)
+   identity err=4.44e-16  lhs-W=-0.0000 (<=0)  I(T)-I(id)=1.18168 (>=0)
+   identity err=0.00e+00  lhs-W=-0.0000 (<=0)  I(T)-I(id)=0.14019 (>=0)
+   identity err=0.00e+00  lhs-W=-0.0000 (<=0)  I(T)-I(id)=1.64552 (>=0)
+   identity err=0.00e+00  lhs-W=-0.0000 (<=0)  I(T)-I(id)=1.75832 (>=0)
+beta=0.3 c=[1, 0.2, 5, 0.7] max|E(q_r)|=2.09e-07 W=2.361972 max(X^*-W)=9.45e-08
+   identity err=1.33e-15  lhs-W=-0.0000 (<=0)  I(T)-I(id)=0.21449 (>=0)
+   identity err=4.44e-16  lhs-W=-0.0000 (<=0)  I(T)-I(id)=1.28421 (>=0)
+   identity err=4.44e-16  lhs-W=0.0000 (<=0)  I(T)-I(id)=0.10425 (>=0)
+   identity err=-8.88e-16  lhs-W=-0.0000 (<=0)  I(T)-I(id)=2.70294 (>=0)
+   identity err=-4.44e-16  lhs-W=-0.0000 (<=0)  I(T)-I(id)=1.15591 (>=0)
+beta=0.3 c=[1, 1, 1, 4, 0.5] max|E(q_r)|=1.14e-07 W=5.918719 max(X^*-W)=9.09e-08
+   identity err=0.00e+00  lhs-W=0.0000 (<=0)  I(T)-I(id)=1.77980 (>=0)
+   identity err=1.78e-15  lhs-W=0.0000 (<=0)  I(T)-I(id)=0.75675 (>=0)
+   identity err=1.78e-15  lhs-W=0.0000 (<=0)  I(T)-I(id)=1.13432 (>=0)
+   identity err=-2.66e-15  lhs-W=0.0000 (<=0)  I(T)-I(id)=2.40774 (>=0)
+   identity err=8.88e-16  lhs-W=0.0000 (<=0)  I(T)-I(id)=0.14108 (>=0)
+beta=0.7 c=[1, 2, 3] max|E(q_r)|=1.20e-07 W=7.128465 max(X^*-W)=3.47e-07
+   identity err=0.00e+00  lhs-W=0.0000 (<=0)  I(T)-I(id)=4.87792 (>=0)
+   identity err=8.88e-16  lhs-W=0.0000 (<=0)  I(T)-I(id)=1.93256 (>=0)
+   identity err=8.88e-16  lhs-W=-0.0000 (<=0)  I(T)-I(id)=1.62210 (>=0)
+   identity err=0.00e+00  lhs-W=0.0000 (<=0)  I(T)-I(id)=1.21642 (>=0)
+   identity err=-8.88e-16  lhs-W=0.0000 (<=0)  I(T)-I(id)=0.60017 (>=0)
+beta=0.7 c=[1, 0.2, 5, 0.7] max|E(q_r)|=1.75e-07 W=5.062629 max(X^*-W)=5.30e-08
+   identity err=8.88e-16  lhs-W=0.0000 (<=0)  I(T)-I(id)=2.87677 (>=0)
+   identity err=8.88e-16  lhs-W=0.0000 (<=0)  I(T)-I(id)=0.76706 (>=0)
+   identity err=0.00e+00  lhs-W=-0.0000 (<=0)  I(T)-I(id)=1.32099 (>=0)
+   identity err=8.88e-16  lhs-W=-0.0000 (<=0)  I(T)-I(id)=2.45365 (>=0)
+   identity err=-1.78e-15  lhs-W=-0.0000 (<=0)  I(T)-I(id)=2.86141 (>=0)
+beta=0.7 c=[1, 1, 1, 4, 0.5] max|E(q_r)|=3.33e-07 W=12.282417 max(X^*-W)=5.31e-07
+   identity err=1.78e-15  lhs-W=-0.0000 (<=0)  I(T)-I(id)=0.56233 (>=0)
+   identity err=1.78e-15  lhs-W=-0.0000 (<=0)  I(T)-I(id)=0.14597 (>=0)
+   identity err=1.78e-15  lhs-W=-0.0000 (<=0)  I(T)-I(id)=6.25177 (>=0)
+   identity err=0.00e+00  lhs-W=-0.0000 (<=0)  I(T)-I(id)=0.99376 (>=0)
+   identity err=1.78e-15  lhs-W=0.0000 (<=0)  I(T)-I(id)=0.83170 (>=0)
