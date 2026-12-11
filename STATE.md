@@ -2183,6 +2183,9 @@ N129 (is A_∞ = 4? open for ratios > 2); N064 exact order of the length tail; N
 - N060 constructor N done (03:10 PT): CLAIMS (B) answered for ALL k-reflectionless measures (non-atomic part absolutely continuous, locally bounded density near
   two-sided points; window minimality, window harmonic measure/merging, continuum window equilibrium with smooth density); (A) reduced to atom–atom energy.
   Hostile N (bc-335e690d…) and blind N (bc-0328391e…; R1–R7) launched (03:20 PT). If VERIFIED by ~04:30 PT: paper v12 before final assembly (~07:00 PT).
+  Blind N (03:32 PT): R1–R7 PROVED (R2(c) corrected: uniform atom cells). Hostile N (03:43 PT): no claim invalid (N.8a fix). **VERIFIED → N060 fourteenth pass**
+  (03:48 PT): no k-reflectionless measure has a singular continuous part; (H1) near two-sided points ⟺ atom–atom energy locally finite. AUDIT, NOTE, YAML, sheet item
+  (24), README, OPEN_STATUS updated. Paper v12 writer launched (03:50 PT, bc-45ae4584…).
 
 ## Next steps
 1. Process returns as above (record verdicts in AUDIT.md/NOTE.md/problems.yaml; sync problem PDFs; papers; audits; revisions; confirmations).
