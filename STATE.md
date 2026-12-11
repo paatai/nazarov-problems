@@ -2210,6 +2210,9 @@ N129 (is A_∞ = 4? open for ratios > 2); N064 exact order of the length tail; N
   re-assembly (paper.pdf rebuilt once more); otherwise recorded, the assembled deliverable stands.
   Constructor P done (06:14 PT): CLAIMS (H1-loc) at finite ends in A′ ⟹ every k-reflectionless measure satisfies (H1) (P.3 (E2), P.8 (E1′), P.7 uniqueness lemma,
   P.6 self-similar). Hostile P (bc-e1a57b06…) and blind P (bc-2ff4f8dc…; R1–R5) launched (06:18 PT).
+  Hostile P (06:28 PT): no fatal error (scope fix). Blind P (06:30 PT): R1–R5 PROVED (re-proved the † Prop 20.10, Lemmas 20.4, 20.5). **VERIFIED → N060
+  sixteenth pass** (06:33 PT): EVERY k-reflectionless measure satisfies (H1). AUDIT, NOTE, YAML, sheet item (26), README, OPEN_STATUS updated. Paper v14 writer
+  launched (06:35 PT, bc-c59976e1…, 35 min); then 2 audits, then re-assembly (REPORT, paper.pdf).
 
 ## Next steps
 1. Process returns as above (record verdicts in AUDIT.md/NOTE.md/problems.yaml; sync problem PDFs; papers; audits; revisions; confirmations).
