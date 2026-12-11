@@ -1,0 +1,14 @@
+R1a (verbatim): old 1, new 1
+R1b (verbatim): old 1, new 1
+R1c (verbatim): old 1, new 1
+R1d (verbatim): old 0, new 1
+R1e (reworded): old 0, new 1
+R1f (reworded): old 0, new 1
+R2 (verbatim): old 0, new 1
+R3a (verbatim): old 0, new 1
+R3b (verbatim): old 0, new 1
+R4 (verbatim): old 0, new 1
+R5a (verbatim): old 0, new 1
+R5b (verbatim): old 0, new 1
+F7 abstract: 1
+ALL REQUIRED FIXES PRESENT

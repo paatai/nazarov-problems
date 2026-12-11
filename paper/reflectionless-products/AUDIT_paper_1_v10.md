@@ -233,3 +233,54 @@ All five are applied:
 ### Scratch files (`code_audit1_v10/`)
 
 `build.sh` and `build_log.txt`; `rerun.sh`, `rerun_log.txt` and `rerun_log2.txt`; `check_fixes.py`, which holds the exact strings of F1–F7, checks that each occurs once and writes a patched copy; and `check_optional.py`.
+
+## Confirmation of revision 1
+
+Revision audited: commit 9dd3a79c, `main.tex` md5 876f828f23c7676eb7471dbf3188748c, `main.pdf` md5 de6c77b2fe9338d1571cd9f06a1e9184, 114 pages. Against the pre-revision commit bc1f9bbf, `git diff` shows exactly the 13 replacements listed in the new top section of `STATUS.md`, on 10 source lines, and nothing else. The title, author line, `pdfauthor` and acknowledgment are untouched.
+
+### Verdict: FAIL, on one stray comma introduced by change (9); everything else passes
+
+**Remaining fix.** Change (9), the † on the sharpness in §1.10, replaced "…$0\le t\le1-W$, with the sharp constant $\kappa_\beta$ (Lemma~\ref{lem:riemann}), shows…" but kept the comma before "with". The PDF now reads "0 ≤ t ≤ 1 − W , (Lemma 17.7; (†) the constant κβ is sharp), shows that merging…". The old string below occurs exactly once (`code_audit1_v10/check_fix_r1.py`).
+
+Old:
+```
+for $0<W\le1$ and $0\le t\le1-W$, (Lemma~\ref{lem:riemann}; \onepass\ the constant $\kappa_\beta$ is sharp), shows
+```
+New:
+```
+for $0<W\le1$ and $0\le t\le1-W$ (Lemma~\ref{lem:riemann}; \onepass\ the constant $\kappa_\beta$ is sharp), shows
+```
+With this fix applied, four passes in `/tmp/refl_v10r1_audit1_fixed_1796979936` give 0 errors, 0 warnings, no overfull or underfull boxes, no undefined references, no "??", and 114 pages. Once it is applied, I confirm PASS.
+
+### (a) My required fixes
+
+- **F1, F2, F5, F6, F7:** applied verbatim. Each new string occurs once, and the replaced parts of F5–F7 no longer occur.
+- **F3:** applied, with the other auditor's old string ending in " with"; the result is the same.
+- **F4:** applied in the other auditor's wording, which is correct and complete.
+  - The two-pass list is now exactly R1–R6: Lemma 17.1, Corollary 17.4, Lemmas 17.7, 17.8 and 17.10, Theorems 17.12, 17.14 and 17.16, Corollary 17.17 and Theorem 17.18.
+  - The comparison principle, Corollary 17.3 and Lemma 17.11 are now in the single-pass list "as stated".
+  - The explanation covers every case. The only proofs of two-pass statements that cite the three tools directly are those of Corollary 17.4 (comparison principle), Lemma 17.8 (Corollary 17.3) and Theorem 17.12 (Lemma 17.11). The later results rest on the tools only through these three unmarked statements.
+  - The reconstruction proved those three without the tools: by convexity, by Theorem 17.14 and the balance of forces, and by the four-point inequality.
+  - "These three statements" can only mean Corollary 17.4, Lemma 17.8 and Theorem 17.12, since the tools cannot be proved "without them".
+
+### (b) The other changes: no error and no overclaim apart from the comma
+
+- **(8) Remark 17.19.** κ_β²ν({a})/M⋆ is the limit of the Corollary 17.17 bound for the discretizations, κ_β²(c_r + c_{r+1})/M_n ≥ κ_β²ν({a})/M_n. Here M_n → M⋆ by Lemma 16.7: the dropped atoms have mass tending to 0, and μ_n([0,1)) → μ([0,1)). The remark still says "plausible … not proved here", so there is no overclaim.
+- **(9) and (10).** † on the sharpness of κ_β is the right marker: the sharpness is single pass, as in the §1.13 list and the remark after Lemma 17.7. Change (9) contains the stray comma above; change (10) is correct.
+- **(11) §1.13, "the worst and a sample of the other suspicious double-precision values with 40 to 80 digits".** This matches §2 of `audit_hostile_L.md`.
+  - §2(b): "the 25 first flagged cases and the 12 worst apparent violations … recomputed with 50 and 80 digits", plus large extreme cases at 50 digits.
+  - §2(c): "the 6 most negative cases recomputed by Newton in 40 digits".
+  - The old "every" followed the audit's own summary sentence, which overstates its §2.
+  - The new wording is consistent with Remark 17.20 ("every case it recomputed … has the predicted sign").
+- **(12) and (13).** ‡ on the extension of Theorem 17.18 to every minimizer, † on Lemma 15.10, and the §1.13 entry are all correct.
+  - `constructor_L.md` lists "Theorem discreteunique, Lemma unique | uniqueness | single-pass; **not used**", and the reconstruction was given only R1–R6. So neither check saw the extension.
+  - Lemma 15.10 is single pass ("checked by the audit only" in the version-8 paragraph of §1.13).
+  - The mathematics is correct. Theorem ND provides the measure for some minimizer, Lemma 15.10 makes every minimizer's measure a translate of ν, and every conclusion of Theorem 17.18 is translation-invariant.
+- **(1)–(7)** are my F1–F7, discussed above.
+- **Marker counts:** † went from 130 to 136 and ‡ from 21 to 22, as expected from the 13 changes.
+
+### (c) Clean build
+
+- `code_audit1_v10/build.sh` ran in the fresh directory `/tmp/refl_v10_audit1_build_1796979772` (log: `code_audit1_v10/build_log_r1.txt`). It made four passes with `SOURCE_DATE_EPOCH=1796791200 FORCE_SOURCE_DATE=1 nice -n 10 pdflatex -interaction=nonstopmode -halt-on-error`; all exited 0.
+- The log has 0 errors and 0 warnings (the only match for "warning" is the `infwarerr` package banner), 0 overfull or underfull boxes, 0 undefined references and 0 multiply defined labels. There is no "??" in the `pdftotext` output.
+- The output has 114 pages, Author "Curated by Paata Ivanisvili", and md5 **de6c77b2fe9338d1571cd9f06a1e9184**, identical to the committed `main.pdf`.

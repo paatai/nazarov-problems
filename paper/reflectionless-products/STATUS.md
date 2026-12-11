@@ -1,4 +1,9 @@
-## Version 10, revision 1 (coordinator, 2026-12-11 09:02 UTC) — awaiting confirmation by both auditors
+## Version 10, revision 2 (coordinator, 2026-12-11 09:15 UTC) — awaiting confirmation by both auditors
+
+Confirmations of revision 1: audit 1 FAIL with one remaining fix (a stray comma before the parenthesis in §1.10, left by change (9)); audit 2 PASS. Revision 2 = audit 1's
+fix verbatim (1 replacement). `main.tex` md5 934dcd478bc98261a6501cae65e02b57; `main.pdf` md5 4c69a685f6f3427589957031d43e88f8, 114 pages; four clean passes.
+
+## Version 10, revision 1 (coordinator, 2026-12-11 09:02 UTC) (audit 1: one comma; audit 2: PASS)
 
 Both v10 paper audits: PASS WITH FIXES (audit 1 `AUDIT_paper_1_v10.md`, md5 fc98ec8b695592cb236aa72a4a044946: F1–F7; audit 2 `AUDIT_paper_2_v10.md`, md5
 7b159ce8735991970e8e4e10555d98de: R1a–f, R2–R5); no mathematical error in Section 17. Revision 1 = 13 exact replacements: (1)–(3) † on Lemma 17.2 (comparison

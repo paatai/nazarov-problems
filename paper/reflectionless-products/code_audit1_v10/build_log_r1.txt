@@ -1,0 +1,27 @@
+build dir: /tmp/refl_v10_audit1_build_1796979772
+876f828f23c7676eb7471dbf3188748c  main.tex
+pass 1 exit 0
+pass 2 exit 0
+pass 3 exit 0
+pass 4 exit 0
+errors (lines starting with '!'):
+0
+warnings:
+1
+Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
+overfull/underfull:
+0
+undefined refs:
+0
+multiply defined:
+0
+'??' in text:
+0
+Title:           Reflectionless measures for Riesz transforms of codimension smaller than one: product measures and concentric spheres
+Author:          Curated by Paata Ivanisvili
+Creator:         
+Producer:        
+Pages:           114
+de6c77b2fe9338d1571cd9f06a1e9184  main.pdf
+de6c77b2fe9338d1571cd9f06a1e9184  /workspace/paper/reflectionless-products/main.pdf
+BUILD_DONE

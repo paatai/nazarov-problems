@@ -1,0 +1,15 @@
+R1a: old occurs 1 in pre-revision text
+R1b: old occurs 1 in pre-revision text
+R1c: old occurs 1 in pre-revision text
+R1d: old occurs 1 in pre-revision text
+R1e: old occurs 1 in pre-revision text
+R1f: old occurs 1 in pre-revision text
+R2: old occurs 1 in pre-revision text
+R3a: old occurs 1 in pre-revision text
+R3b: old occurs 1 in pre-revision text
+R4: old occurs 1 in pre-revision text
+R5a: old occurs 1 in pre-revision text
+R5b: old occurs 1 in pre-revision text
+F7: old occurs 1 in pre-revision text
+number of replacements: 13
+EXPECTED == COMMITTED main.tex: True

@@ -210,3 +210,41 @@ SOURCE_DATE_EPOCH=1796791200 FORCE_SOURCE_DATE=1.
 - My one rerun, `adjacent_atoms.py` at nice 10 with 2 threads, exited with code 0. Its standard output is byte-identical to
   `code/adjacent_atoms.txt` with the warning lines removed (md5 `b5deb5c5f2a01fb820b81424dc2e1a1d`). The warning went to the
   error stream.
+
+## Confirmation of revision 1
+
+**PASS.**
+
+Audited: commit `9dd3a79c`; `main.tex` md5 `876f828f23c7676eb7471dbf3188748c`; `main.pdf` md5
+`de6c77b2fe9338d1571cd9f06a1e9184`, 114 pp.; compared with the pre-revision commit `bc1f9bbf`. I did not open the other auditor's
+report or scratch folder. Scratch files: `code_audit2_v10/check_rev1.py` with its output `check_rev1.txt`,
+`check_rev1_reconstruct.txt` and `builddir_rev1.txt`.
+
+**(a) My required fixes are applied.**
+- R1a, R1b, R1c, R1d, R2, R3a, R3b, R4, R5a and R5b appear verbatim, each new string exactly once, and none of the old texts
+  remains.
+- R1e and R1f are in the other auditor's wording, each exactly once. Both say what my fixes required:
+  - R1e: the statements after Corollary 17.4 were confirmed by both checks, the audit with the proof given here and the blind
+    reconstruction by convexity.
+  - R1f: the comparison principle in §1.10 is split off into its own sentence and marked †.
+
+**(b) None of the 13 changes introduces an error or overclaim.**
+- Applying exactly these 13 replacements to `bc1f9bbf` reproduces the committed `main.tex` byte for byte, so nothing else
+  changed.
+- Ten replacements are my own, and I had checked them before.
+- The new abstract sentence (F7) is correct. Corollary 17.17 is for period 1. Dilating a P-periodic equilibrium by 1/P keeps it
+  k-reflectionless, since the kernel is homogeneous, and leaves the weights unchanged, so every gap scales by P. Hence the gap
+  divided by the period is at least (1−β)^{2/β}(c_r+c_{r+1})/Σc. The old wording was false for periods below 1.
+- The R1e wording refers to "the proof above", which is the proof of Corollary 17.4. That proof was checked by the audit, and the
+  blind's convexity route is the one in `blind_reconstruction_L.md`. "The real-analytic dependence on the weights keeps its
+  marker" remains correct.
+- The R1f wording is correct.
+
+**(c) Clean build.** I built in a fresh directory, `/tmp/refl_v10_audit2_rev1_build_1796979863`, with four pdflatex passes and
+SOURCE_DATE_EPOCH=1796791200 FORCE_SOURCE_DATE=1.
+- All passes exited with code 0.
+- The log shows 0 errors and 0 warnings, no undefined references, and no overfull or underfull boxes. Its only "rerun" lines are
+  package information, and `main.out` is unchanged.
+- The PDF text contains no '??'. The PDF has 114 pp.; its author metadata is "Curated by Paata Ivanisvili", and Creator and
+  Producer are empty.
+- The md5 `de6c77b2fe9338d1571cd9f06a1e9184` is identical to the committed `main.pdf`.
