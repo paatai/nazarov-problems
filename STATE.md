@@ -2146,6 +2146,9 @@ N129 (is A_∞ = 4? open for ratios > 2); N064 exact order of the length tail; N
   under (H1) reduced to (LG_κ); N060 PARTIAL; AUDIT, NOTE, YAML, sheet item (21), README updated. Paper v9 writer launched (22:59 PT, bc-6f6114a0…).
   Paper v9 writer done (23:17 PT): 104 pp. (v8: 96); new §16 (reduction; Prop 16.2, Lemmas 16.5–16.10, Thm 16.12, Lemma 16.14, Rem 16.16); main.tex 96d2667b…,
   main.pdf 1f9dc0bd…; 24 code files; two paper audits launched (23:19 PT).
+- Checkpoint 23:30 PT: no external commits; nothing stalled. Running: N060 paper v9 audits 1, 2 (bc-e6a8e586…, bc-f7be002e…); constructor L (bc-4db3fa29…, due
+  ~00:55 PT; interim, unaudited: single-atom case proved (gaps ≥ (1−β)^{1/β}W), (LG) reduced to the medium bound (MED) via a merging comparison principle; (MED)
+  follows from a monotonicity property (Stretch), numerically true). Final assembly from ~05:00 PT.
 
 ## Next steps
 1. Process returns as above (record verdicts in AUDIT.md/NOTE.md/problems.yaml; sync problem PDFs; papers; audits; revisions; confirmations).
