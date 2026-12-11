@@ -2142,6 +2142,8 @@ N129 (is A_∞ = 4? open for ratios > 2); N064 exact order of the length tail; N
   the weights, uniformly in the discretization level): (LG_κ) ⟹ PLG ⟹ (H1) for the measure of Theorem ND ⟹ (NS) false, and ν_na ≤ C m₁ (O1). Numerics: (LG) minima
   0.66–0.94. Launched 22:40 PT: constructor L (bc-4db3fa29…, (LG), ~2h15), hostile K (bc-4866748c…), blind K (bc-ef94082d…; R1–R5). If L proves (LG) by ~01:00 PT:
   hostile L + blind L, then paper v9 (writer + 2 audits) before ~05:00 PT; else K (+L) recorded, v8 stays final.
+  Blind K (22:48 PT): R1–R6 PROVED (R3 stronger: λ = 1). Hostile K (22:50 PT): VALID WITH FIXES (F1–F7). **VERIFIED → N060 eleventh pass** (22:58 PT): (NS)
+  under (H1) reduced to (LG_κ); N060 PARTIAL; AUDIT, NOTE, YAML, sheet item (21), README updated. Paper v9 writer launched (22:59 PT, bc-6f6114a0…).
 
 ## Next steps
 1. Process returns as above (record verdicts in AUDIT.md/NOTE.md/problems.yaml; sync problem PDFs; papers; audits; revisions; confirmations).
