@@ -644,3 +644,11 @@ with restricted growth, k-reflectionless ⟺ window identity on every good windo
 **Corollary Q** — two k-reflectionless measures (ν ≠ 0 not a single atom) agreeing off a compact set coincide, with equal constants; the ℝ^d consequence for product
 measures (same hyperplane direction, parallel slab), unless one is a weighted hyperplane. Required fixes: hostile F1–F5. Novelty: NEW AS FAR AS WE CAN TELL. **N060 stays
 PARTIAL:** open: an explicit full description. Paper version 15 writer launched.
+
+## Eighteenth pass (constructor R, finished 2026-12-11 16:31 UTC = 08:31 PT; `constructor_R.md`, md5 49e90af71a1d4fccf756ed8ba5596437) — UNAUDITED; audit commissioned
+Target: half-line reflectionless measures of growth o(R^{1+β/2}). **Not decided; partial results claimed [proved]:** R.0 (vague limits of k-reflectionless measures with
+uniformly small tails are k-reflectionless); R.1 (N(R) = ν([0,R]) regularly varying with index κ ⟹ single atom, or κ = 1+σ, or κ = 1+β, σ = β/2; so the conjecture holds for
+regularly varying N of index < 1+σ); R.3 (β < κ < 1+σ and N = O(R^κ) ⟹ ∫(N/R^κ)² dR/R < ∞); R.4 (no N ≍ R^κ with κ ∈ [β, 1+σ); κ = β checked once). Open: index exactly
+1+σ, irregular growth.
+Coordinator (2026-12-11 16:35 UTC): hostile audit R (bc-d52e5b65…, 25 min) and blind reconstruction R (bc-599248dd…, 30 min; R1–R3 of `blind_statements_R.md`, R3 for
+β < κ < 1+σ) launched. Any paper v16 will be drafted outside main.tex and copied in only after both paper audits confirm.
