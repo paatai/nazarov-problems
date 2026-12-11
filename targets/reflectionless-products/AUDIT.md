@@ -581,3 +581,11 @@ k-reflectionless ν (not a single atom) satisfies (H1) near every x ∈ A′ wit
 (H1) whenever S is unbounded above and below or inf S, sup S ∉ A′.** Single pass: O.3, O.5 as stated, O.9 (hostile only); O.10 conditional. Required fixes: F1, F2
 (O.2), F3 (O.5), include the proofs of N.11a/N.11b, version-12 labels. Novelty: NEW AS FAR AS WE CAN TELL. **N060 stays PARTIAL (substantially stronger):** open: (H1)
 at a finite end of the support lying in A′ (O.10 conditional), and the full description. Paper version 13 writer launched.
+
+## Sixteenth pass (constructor P, finished 2026-12-11 14:14 UTC = 06:14 PT; `constructor_P.md`, 346 lines, md5 f4a811a525f579a6c3854e97f2e47b5f) — UNAUDITED; audit commissioned
+Target: (H1-loc) at a finite end of the support in A′. **Claimed Theorem P.5: if x = inf S (or sup S) is finite and in A′, then E((x−r,x+r)) < ∞ for some r > 0; with
+Corollary 20.9, EVERY k-reflectionless measure satisfies (H1).** Claimed [proved]: P.1 (edge straddle bounds, weights and growth near the end); P.2 (counting criterion);
+P.3 ((E2): the first discrete particle tends to the soft edge α; uniform convergence of quantiles on (0,u]); P.4 (∫(y−α)^{−β}dμ_eq ≤ F(α)); P.7 (a finite measure on (c,d)
+with a.e.-constant field and finite one-sided pushes at c and d is zero); P.8 ((E1′): f_eq = O((t−α)^{β/2})); P.5 (Theorem 19.12, Lemmas 20.4–20.5, Theorem 20.6 and
+Proposition 20.2 rerun with a′ = a); P.6 (every self-similar k-reflectionless measure satisfies (H1)). [numerical] a model window matches P.3 and P.8.
+Coordinator (2026-12-11 14:18 UTC): hostile audit P (bc-e1a57b06…) and blind reconstruction P (bc-2ff4f8dc…; level 1, R1–R5 of `blind_statements_P.md`) launched.

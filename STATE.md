@@ -2208,6 +2208,8 @@ N129 (is A_∞ = 4? open for ratios > 2); N064 exact order of the length tail; N
 - FINAL ASSEMBLY (05:52 PT, commit 9298f6dd): REPORT.md, paper.pdf (2140 pp., 36.2 MiB), README/OPEN_STATUS/CATALOG current; final-assembly timer removed.
   Post-assembly (05:56 PT): N060 constructor P (bc-b7bb79a9…, 90 min) on the edge case ((H1) at a finite end of S in A′). If verified by ~08:30 PT: paper v14 +
   re-assembly (paper.pdf rebuilt once more); otherwise recorded, the assembled deliverable stands.
+  Constructor P done (06:14 PT): CLAIMS (H1-loc) at finite ends in A′ ⟹ every k-reflectionless measure satisfies (H1) (P.3 (E2), P.8 (E1′), P.7 uniqueness lemma,
+  P.6 self-similar). Hostile P (bc-e1a57b06…) and blind P (bc-2ff4f8dc…; R1–R5) launched (06:18 PT).
 
 ## Next steps
 1. Process returns as above (record verdicts in AUDIT.md/NOTE.md/problems.yaml; sync problem PDFs; papers; audits; revisions; confirmations).
