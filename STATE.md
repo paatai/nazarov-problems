@@ -2177,6 +2177,8 @@ N129 (is A_∞ = 4? open for ratios > 2); N064 exact order of the length tail; N
   Theorems 18.7, 18.8, Cors 18.10–18.12); main.tex 2ee613a5…, main.pdf 1080f5e6…; two paper audits launched (02:18 PT). Constructor N (non-periodic, bc-1da31fd2…) running.
 - Checkpoint 02:30 PT: no external commits; nothing stalled. N060 paper v11 audit 1 (02:28 PT): PASS WITH FIXES (F1 Prop 18.5 proof uses (★) for the limit T;
   F2 §19.1 |S|>0 overclaim; F3 Remark 18.9(b) consecutive atoms; F4a–i remove the two ‡ marks, both thirteenth-pass checks verified them). Audit 2 and constructor N running.
+  Audit 2 (02:38 PT): PASS WITH FIXES (R1–R9: the same ‡ removal, R9 blind file list). Revision 1 (02:40 PT): 13 replacements; main.tex b126f465…, main.pdf
+  9456fe72…, 121 pp.; confirmations requested.
 
 ## Next steps
 1. Process returns as above (record verdicts in AUDIT.md/NOTE.md/problems.yaml; sync problem PDFs; papers; audits; revisions; confirmations).

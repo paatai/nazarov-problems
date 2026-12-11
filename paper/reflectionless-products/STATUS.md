@@ -1,3 +1,16 @@
+## Version 11, revision 1 (coordinator, 2026-12-11 10:40 UTC) — awaiting confirmation by both auditors
+
+Both v11 paper audits: PASS WITH FIXES (audit 1 `AUDIT_paper_1_v11.md`, md5 41b001350404c42abf533dd4efb0dd76: F1–F3, F4a–i; audit 2 `AUDIT_paper_2_v11.md`, md5
+8a709abbb8ace498a026ef8d4feda0c8: R1–R9); no mathematical error in Section 18. Both decided independently that the two ‡ steps (the periodicity of 𝒱 in the proof of
+Lemma potential, the count of the terms in Step 2 of the proof of Lemma periodiccrit) lose their markers, since both checks of the thirteenth pass checked them.
+Revision 1 = 13 exact replacements: (1)–(2) the two ‡ removed (R1, R2 = F4a, F4b); (3) §1.13, audit M (R3 ≈ F4c; audit 2's wording); (4) §1.13, blind M: "no statement
+or step marked in the tenth version" (F4d); (5) §1.13, the marker history sentence (R4 ≈ F4e; audit 2's wording); (6) the legend rule for later checks (R5, audit 2's
+wording, which also covers a ‡ seen by one later check becoming †; used instead of F4f); (7)–(9) the marker sentences at the starts of Sections 16–18 (R6–R8 = F4g–i;
+audit 2's wording for Section 18); (10) §1.13: the blind's files include the description of its role (R9); (11) proof of Proposition 18.5: only the part on T_n is
+free of (★) (F1); (12) §19.1: |S| > 0 only if the non-atomic part is nonzero (F2); (13) Remark 18.9(b): any two atoms a < b < a+1 (F3). `main.tex` md5
+b126f465c2824a2386b1d59112704d2e; `main.pdf` md5 9456fe727c15f655b504576b1f60c050, 121 pages; four passes in `/tmp/refl_v11_rev1_103942`: 0 errors, 0 warnings, 0 boxes,
+no '??'.
+
 ## Version 11 (draft, awaiting two paper audits)
 
 Written by the version-11 paper writer from v10 FINAL. No git write command was run.
