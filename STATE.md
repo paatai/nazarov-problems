@@ -1929,6 +1929,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   **paper version 8 FINAL** (16:46 PT; 72 pp.).
   Hygiene note for the final pass: the prescribed acknowledgment sentence is quoted verbatim in ~200 internal records (allowed by nzsanitize's ALLOWED_LINE);
   BRIEF.md (owner's brief, skipped by the sanitizer) and some audit scripts (grep patterns) contain company names — leave unless the owner asks.
+  FINAL-PASS TODO: two paper auditors flagged STATUS.md files quoting the prescribed acknowledgment sentence; in the final hygiene pass replace that literal
+  sentence in paper/*/STATUS.md (living documents, not hashed records) by '[the prescribed acknowledgment sentence]'; leave audit reports (records) unchanged.
   Checkpoint 10:00 PT: remote in sync; README intro/disks from the generator; nothing stalled; load ~0.3. Added N029 constructor F (10:10 PT, bc-9203ce27…):
   (OM_C) and question (a) for fixed λ ∈ (0,1) and every p (dimension-free gain or ε* → 0).
   N029 constructor F done (13:23 PT): (OM_C) with C = 3 (Theorem F1); gain from outside mass (F2); every body p < p_F(λ) (F2′); **question (a) for balls and
@@ -1940,7 +1942,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   Blind F timed out (16:26 PT) with no report; blind F′ is the level-1 reconstruction.
   Blind F′ (16:28 PT; clean access): R1–R5 proved (own route: flow preserving dc/δ(c)). **VERIFIED → N029 sixth pass** (16:31 PT): question (a) for balls and
   cross-polytopes at every λ; N029 PARTIAL (substantially stronger); AUDIT, NOTE, YAML, sheet (viii), README updated; paper v5 writer launched (16:36 PT,
-  bc-5046d8cf…); v5 written (17:35 PT; 42 pp.; main.tex 16b788f4…, main.pdf ddfa566f…; Theorem F, Section 8); paper v5 audits launched. (A broken
+  bc-5046d8cf…); v5 written (17:35 PT; 42 pp.; main.tex 16b788f4…, main.pdf ddfa566f…; Theorem F, Section 8); paper v5 audits launched; audit 2 (18:08 PT):
+  PASS WITH FIXES (R1 Monte Carlo qualification; R2 Prop 8.21 consequence; R3 'analogue of question (a)'; R4 ≤ for ω = 0). Awaiting audit 1. (A broken
   problems.yaml was pushed in de491ead — an apostrophe in a single-quoted scalar — and fixed in the next commit.)
 - N178 constructor E done (07:15 PT): claims **‖P_t‖_{1→∞} ≤ Cγ^{1/2}log γ (t ≥ 2) ⟹ exponent exactly ½** (Lemma E4 replaces the false (M2D)). Hostile E
   (bc-3705946f…) and blind E (bc-c727e4f2…; R1–R4) launched (07:19 PT).
