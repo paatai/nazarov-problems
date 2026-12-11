@@ -1,0 +1,3 @@
+(i)  96000 profiles: min int_0^(2/lam) Q 1{s>=lam/4} dt = 0.6303   (proved: >= 0.25)
+(ii) 48000 profiles, lam>=0.8: min int_0^(3/2) Q 1{s>=beta} dt = 0.5357   (proved: >= 0.25)
+1D Jacobian identity, 200 cases: median rel. error 1.3e-10, 95% quantile 1.2e-09 (finite differences straddling a breakpoint give the outliers)

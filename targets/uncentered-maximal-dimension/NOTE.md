@@ -1,3 +1,7 @@
+STATUS (2026-12-10 16:31 PT): sixth pass VERIFIED (hostile F + blind F′, clean access): (OM_C) holds (Out_λ(U) ≤ C(1−λ)|U|, every body); for balls and cross-polytopes the
+outside mass is exponentially small in n, so inf_n ε*(n,p,λ) > 0 for every λ ∈ (0,1] and p > 1 (question (a) for these bodies at every λ); every body: dimension-free for
+λ close to 1 (p < p_F(λ)). Open: cubes at fixed λ < 1 and large p (ML_p); question (b). N029 PARTIAL (substantially stronger). See AUDIT.md.
+
 STATUS (2026-12-10 07:38 PT): fourth pass VERIFIED (hostile D + blind D): Question (a) answered — for every p > 1, every dimension and every symmetric convex body,
 ‖M₁f‖_p ≥ (1 + c(p))‖f‖_p with c(p) > 0 independent of n (centred transport + Bourgain's dimension-free L² bound for centred maximal operators). Open: Question (b)
 (λ < 1), sharp constants, (M1). N029 PARTIAL (substantially stronger). See AUDIT.md.

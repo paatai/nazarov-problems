@@ -183,3 +183,25 @@ link checks. Novelty: Theorem F1/Corollary F1 (C = 3), Theorem F4, Corollary F2�
 
 ## Blind reconstruction F (bc-f32bf4cf…) — timed out (2026-12-10 16:26 PT) with no report; the backup blind F′ (bc-042b2da6…, same isolated packet, output
 /tmp/n029_blindF/out2/) carries the level-1 reconstruction.
+
+## Blind reconstruction F′ (bc-042b2da6…, `blind_reconstruction_F.md` (= out2/blind_reconstruction_F_prime.md), md5 4b5407f651ac1207ff277fb7cc069f3a), finished 2026-12-10 16:28 PT — recorded by the coordinator
+Level 1 (`blind_statements_F.md`), from the isolated packet (clean access: only the eight packet files; one `ls` showed the name of the other reconstructor's
+output folder, never opened): **R1–R5 all PROVED; no extra hypothesis.** Its own route: Lemma F (the flow along δ(w)θ preserves dc/δ(c); along a ray
+(log Q)′ = −s, ∫Q = u*/δ(c), ∫Qs = 1) and Proposition O (Out_λ(U) ≤ (8/λ)τ_K(λ/4)|U|; for λ > 4/5, ≤ 6(1 − λⁿ)τ_K(β)|U| with β = 1 − 4(1−λ)/λ). R1 with C = 29
+(Brunn–Minkowski: τ_K(β) ≤ 0.791(1 − β + 1/n)); R2 (ball: ω_n = (8/λ)e^{−nλ²/32}; B₁ⁿ: (8/λ)(e^{−nλ²/512} + e^{−0.19n}), via the exponential representation and
+Chernoff); R3 (η = min{1, ε²/(8A_K²), ε/(2ω)}, from the level-set inequality and Hölder); R4 (n ≥ N(λ,p) by R2 + R3 + Bourgain; IJN Theorem 1 — checked for every
+symmetric body and λ ∈ (0,1], with a harmless misprint and a repaired measurability step — for n < N); R5 (λ_p = max{½, 1 − 1/(174(p−1))}). Remark: cube in cube
+gives Out_λ ≥ ½(1−λ)|U| in every dimension. Numerics (evidence): per-ray inequalities with minima 0.63, 0.54 against ¼; Monte Carlo outside mass → 0 for balls and
+B₁ⁿ, flat for cubes.
+
+## Coordinator's verdict, sixth pass (2026-12-10 16:31 PT)
+**VERIFIED (hostile audit F: no fatal or serious error, fixes minor; blind reconstruction F′, level 1, clean access: R1–R5 proved).** Verified by two passes:
+**Theorem F1 / Corollary F1(a) ((OM_C): Out_λ(U) ≤ C(1−λ)|U| for every body, absolute C; the constructor's C = 3, the blind's 29)** = R1; **Corollary F1(b),(c) (balls and
+cross-polytopes: Out_λ exponentially small in n)** = R2; **Theorem F2 (gain from an outside-mass bound)** = R3; **Theorem F4 (question (a) for Euclidean balls and
+cross-polytopes: inf_n ε*(n,p,λ) > 0 for every λ ∈ (0,1] and every p > 1)** = R4; **Corollary F2′ (every body: a dimension-free gain for λ ∈ [λ_p, 1], i.e. for
+p < p_F(λ) = 1 + λ/((1+λ)ω(λ)) with the constructor's constants)** = R5; Proposition F3 (sharpness of the order 1 − λ, cube in cube; also remarked by the blind).
+Single pass (hostile only): the constructor's Lemmas F1a–F1f as stated (the blind used its own Lemma F and Proposition O), the explicit constants C = 3 and p_F(λ),
+Lemmas F5, F6 and Proposition F7 (cubes). Required fixes: hostile F1b example ([β−2ℓ, β]); F4 quantitative only for n ≥ n₀ (IJN's constant is not explicit for λ < 1);
+cosmetic items. Novelty: NEW AS FAR AS WE CAN TELL. **N029 stays PARTIAL (substantially stronger):** question (a) is answered for every body at λ = 1 (fourth pass), for
+balls and cross-polytopes at every λ ∈ (0,1], and for every body when λ is close to 1 (depending on p); open: cubes (bodies with flat caps) at fixed λ < 1 and large p
+(missing lemma ML_p), question (b), sharp constants. Paper version 5 writer launched.
