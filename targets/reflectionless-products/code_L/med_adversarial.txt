@@ -1,0 +1,57 @@
+beta=0.3 [2,1,1]x4: min unit-unit gap/m=1.0232  min atom gap/(kappa_b W)=2.444  stretch min/m=+6.804e-04  residual=8.9e-11
+beta=0.3 [2,1,1]x16: min unit-unit gap/m=1.0232  min atom gap/(kappa_b W)=2.444  stretch min/m=+1.223e-05  residual=2.2e-11
+beta=0.3 [2,1,1]x64: min unit-unit gap/m=1.0232  min atom gap/(kappa_b W)=2.444  stretch min/m=+2.848e-07  residual=5.6e-12
+beta=0.3 [10,1,1]x4: min unit-unit gap/m=1.2141  min atom gap/(kappa_b W)=1.771  stretch min/m=+4.660e-03  residual=1.5e-10
+beta=0.3 [10,1,1]x16: min unit-unit gap/m=1.2141  min atom gap/(kappa_b W)=1.771  stretch min/m=+8.222e-05  residual=3.7e-11
+beta=0.3 [10,1,1]x64: min unit-unit gap/m=1.2141  min atom gap/(kappa_b W)=1.771  stretch min/m=+1.915e-06  residual=9.3e-12
+beta=0.3 [100,1,1]x4: min unit-unit gap/m=1.9207  min atom gap/(kappa_b W)=1.643  stretch min/m=+1.196e-02  residual=1.7e-10
+beta=0.3 [100,1,1]x16: min unit-unit gap/m=1.9207  min atom gap/(kappa_b W)=1.643  stretch min/m=+2.084e-04  residual=4.4e-11
+beta=0.3 [100,1,1]x64: min unit-unit gap/m=1.9207  min atom gap/(kappa_b W)=1.643  stretch min/m=+4.854e-06  residual=1.1e-11
+beta=0.3 [1000,1,1]x4: min unit-unit gap/m=3.2404  min atom gap/(kappa_b W)=1.640  stretch min/m=+2.127e-02  residual=1.8e-10
+beta=0.3 [1000,1,1]x16: min unit-unit gap/m=3.2404  min atom gap/(kappa_b W)=1.640  stretch min/m=+3.699e-04  residual=4.4e-11
+beta=0.3 [1000,1,1]x64: min unit-unit gap/m=3.2404  min atom gap/(kappa_b W)=1.640  stretch min/m=+8.615e-06  residual=1.1e-11
+beta=0.3 [2,1,1,1]x32: min unit-unit gap/m=1.0150  min atom gap/(kappa_b W)=2.438  stretch min/m=+1.005e-06  residual=8.9e-12
+beta=0.3 [100,1,1,1]x32: min unit-unit gap/m=1.7883  min atom gap/(kappa_b W)=1.632  stretch min/m=+2.866e-05  residual=2.2e-11
+beta=0.3 [100,1,1,2,1,1]x16: min unit-unit gap/m=1.6561  min atom gap/(kappa_b W)=1.611  stretch min/m=+1.610e-04  residual=4.2e-11
+beta=0.3 [1000,1,1,2,1,1]x16: min unit-unit gap/m=2.7534  min atom gap/(kappa_b W)=1.630  stretch min/m=+3.106e-04  residual=4.4e-11
+beta=0.3 dyadic random 40 atoms (seed 0): min unit-unit gap/m=1.9582  min atom gap/(kappa_b W)=1.524  stretch min/m=+3.440e-08  residual=4.5e-13
+beta=0.3 dyadic random 40 atoms (seed 1): min unit-unit gap/m=1.9047  min atom gap/(kappa_b W)=1.514  stretch min/m=+3.382e-08  residual=1.9e-13
+beta=0.3 dyadic random 40 atoms (seed 2): min unit-unit gap/m=1.6466  min atom gap/(kappa_b W)=1.544  stretch min/m=+2.044e-11  residual=2.5e-13
+beta=0.5 [2,1,1]x4: min unit-unit gap/m=1.0377  min atom gap/(kappa_b W)=2.962  stretch min/m=+1.457e-03  residual=1.3e-10
+beta=0.5 [2,1,1]x16: min unit-unit gap/m=1.0377  min atom gap/(kappa_b W)=2.962  stretch min/m=+3.615e-05  residual=3.3e-11
+beta=0.5 [2,1,1]x64: min unit-unit gap/m=1.0377  min atom gap/(kappa_b W)=2.962  stretch min/m=+1.115e-06  residual=8.2e-12
+beta=0.5 [10,1,1]x4: min unit-unit gap/m=1.3460  min atom gap/(kappa_b W)=2.131  stretch min/m=+1.041e-02  residual=2.2e-10
+beta=0.5 [10,1,1]x16: min unit-unit gap/m=1.3460  min atom gap/(kappa_b W)=2.131  stretch min/m=+2.540e-04  residual=5.4e-11
+beta=0.5 [10,1,1]x64: min unit-unit gap/m=1.3460  min atom gap/(kappa_b W)=2.131  stretch min/m=+7.841e-06  residual=1.4e-11
+beta=0.5 [100,1,1]x4: min unit-unit gap/m=2.6302  min atom gap/(kappa_b W)=1.987  stretch min/m=+3.234e-02  residual=2.6e-10
+beta=0.5 [100,1,1]x16: min unit-unit gap/m=2.6302  min atom gap/(kappa_b W)=1.987  stretch min/m=+7.801e-04  residual=6.4e-11
+beta=0.5 [100,1,1]x64: min unit-unit gap/m=2.6302  min atom gap/(kappa_b W)=1.987  stretch min/m=+2.411e-05  residual=1.6e-11
+beta=0.5 [1000,1,1]x4: min unit-unit gap/m=5.6039  min atom gap/(kappa_b W)=1.993  stretch min/m=+7.243e-02  residual=2.6e-10
+beta=0.5 [1000,1,1]x16: min unit-unit gap/m=5.6039  min atom gap/(kappa_b W)=1.993  stretch min/m=+1.744e-03  residual=6.5e-11
+beta=0.5 [1000,1,1]x64: min unit-unit gap/m=5.6039  min atom gap/(kappa_b W)=1.993  stretch min/m=+5.391e-05  residual=1.6e-11
+beta=0.5 [2,1,1,1]x32: min unit-unit gap/m=1.0250  min atom gap/(kappa_b W)=2.950  stretch min/m=+3.564e-06  residual=1.3e-11
+beta=0.5 [100,1,1,1]x32: min unit-unit gap/m=2.3804  min atom gap/(kappa_b W)=1.965  stretch min/m=+1.205e-04  residual=3.2e-11
+beta=0.5 [100,1,1,2,1,1]x16: min unit-unit gap/m=2.1394  min atom gap/(kappa_b W)=1.921  stretch min/m=+5.725e-04  residual=6.2e-11
+beta=0.5 [1000,1,1,2,1,1]x16: min unit-unit gap/m=4.4743  min atom gap/(kappa_b W)=1.970  stretch min/m=+1.377e-03  residual=6.5e-11
+beta=0.5 dyadic random 40 atoms (seed 0): min unit-unit gap/m=2.8088  min atom gap/(kappa_b W)=1.762  stretch min/m=+2.660e-07  residual=4.8e-13
+beta=0.5 dyadic random 40 atoms (seed 1): min unit-unit gap/m=2.6889  min atom gap/(kappa_b W)=1.742  stretch min/m=+2.587e-07  residual=5.0e-13
+beta=0.5 dyadic random 40 atoms (seed 2): min unit-unit gap/m=2.1715  min atom gap/(kappa_b W)=1.806  stretch min/m=+2.405e-10  residual=9.8e-13
+beta=0.9 [2,1,1]x4: min unit-unit gap/m=1.0646  min atom gap/(kappa_b W)=9.478  stretch min/m=+4.043e-03  residual=1.7e-10
+beta=0.9 [2,1,1]x16: min unit-unit gap/m=1.0646  min atom gap/(kappa_b W)=9.478  stretch min/m=+1.867e-04  residual=4.2e-11
+beta=0.9 [2,1,1]x64: min unit-unit gap/m=1.0646  min atom gap/(kappa_b W)=9.478  stretch min/m=+1.007e-05  residual=1.0e-11
+beta=0.9 [10,1,1]x4: min unit-unit gap/m=1.5859  min atom gap/(kappa_b W)=6.725  stretch min/m=+3.122e-02  residual=2.8e-10
+beta=0.9 [10,1,1]x16: min unit-unit gap/m=1.5859  min atom gap/(kappa_b W)=6.725  stretch min/m=+1.408e-03  residual=6.9e-11
+beta=0.9 [10,1,1]x64: min unit-unit gap/m=1.5859  min atom gap/(kappa_b W)=6.725  stretch min/m=+7.597e-05  residual=1.7e-11
+beta=0.9 [100,1,1]x4: min unit-unit gap/m=4.1734  min atom gap/(kappa_b W)=6.317  stretch min/m=+1.279e-01  residual=3.3e-10
+beta=0.9 [100,1,1]x16: min unit-unit gap/m=4.1734  min atom gap/(kappa_b W)=6.317  stretch min/m=+5.656e-03  residual=8.2e-11
+beta=0.9 [100,1,1]x64: min unit-unit gap/m=4.1734  min atom gap/(kappa_b W)=6.317  stretch min/m=+3.054e-04  residual=2.0e-11
+beta=0.9 [1000,1,1]x4: min unit-unit gap/m=12.2516  min atom gap/(kappa_b W)=6.392  stretch min/m=+3.935e-01  residual=3.3e-10
+beta=0.9 [1000,1,1]x16: min unit-unit gap/m=12.2516  min atom gap/(kappa_b W)=6.392  stretch min/m=+1.736e-02  residual=8.3e-11
+beta=0.9 [1000,1,1]x64: min unit-unit gap/m=12.2516  min atom gap/(kappa_b W)=6.392  stretch min/m=+9.373e-04  residual=2.1e-11
+beta=0.9 [2,1,1,1]x32: min unit-unit gap/m=1.0442  min atom gap/(kappa_b W)=9.401  stretch min/m=+2.651e-05  residual=1.7e-11
+beta=0.9 [100,1,1,1]x32: min unit-unit gap/m=3.6558  min atom gap/(kappa_b W)=6.179  stretch min/m=+1.124e-03  residual=4.0e-11
+beta=0.9 [100,1,1,2,1,1]x16: min unit-unit gap/m=3.1716  min atom gap/(kappa_b W)=5.924  stretch min/m=+3.952e-03  residual=7.9e-11
+beta=0.9 [1000,1,1,2,1,1]x16: min unit-unit gap/m=9.1304  min atom gap/(kappa_b W)=6.232  stretch min/m=+1.282e-02  residual=8.3e-11
+beta=0.9 dyadic random 40 atoms (seed 0): min unit-unit gap/m=5.0456  min atom gap/(kappa_b W)=5.106  stretch min/m=+7.196e-06  residual=3.5e-13
+beta=0.9 dyadic random 40 atoms (seed 1): min unit-unit gap/m=4.6980  min atom gap/(kappa_b W)=4.990  stretch min/m=+6.802e-06  residual=7.0e-13
+beta=0.9 dyadic random 40 atoms (seed 2): min unit-unit gap/m=3.4568  min atom gap/(kappa_b W)=5.399  stretch min/m=+1.061e-08  residual=3.9e-13

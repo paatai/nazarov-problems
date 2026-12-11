@@ -415,3 +415,16 @@ discretizations: (LG_κ) ⟹ T_#ν⋆ satisfies PLG, (H1), ν(A″) > 0 and ν_n
 λ ≥ 1/(1+m) at lightest–lightest minima), K.9′ (odd multiples). Single pass: K.6(b); the stronger form of K.7 (λ = 1, blind only); K.9′ for even multiples (F6, hostile
 only); K.3 and K.2 (one pass each beyond what the blind reconstructed). Required fixes F1–F7. **N060 stays PARTIAL (substantially stronger):** (NS) under (H1) is reduced to
 the explicit finite-dimensional inequality (LG_κ) (numerically true, minima 0.66–0.94). Constructor L (twelfth pass, (LG)) is running. Paper version 9 writer launched.
+
+## Twelfth pass (constructor L, finished 2026-12-11 07:54 UTC = 2026-12-10 23:54 PT; `constructor_L.md`, 368 lines, md5 e5ae943f8474870a8acc080cf204470b) — UNAUDITED; audit commissioned
+Target: (LG_κ)/(DG_κ). **Claimed: (DG_{2κ_β²}) for every discrete periodic equilibrium with arbitrary weights (κ_β = (1−β)^{1/β}); with the verified reduction
+(Lemmas 16.5–16.8, Theorem 16.12 of paper v9) (NS) under (H1) is FALSE.** Claimed [proved]: L.1 (comparison principle; L.1a pinned barriers, L.1b uniqueness of equilibria
+up to translation, L.1c reflection, L.1d merging moves the external particles by less than the block span and increases the two gaps next to the block); L.2 (one-sided
+Riemann inequality Φ₁(t+κW) ≥ W^{−1}∫_t^{t+W}Φ₁ for κ ≤ κ_β); L.3 (merging lemma: merging p equally spaced units (spacing ≥ ℓ) gives atom gaps ≥ κ_β pℓ); L.4 (one atom: gaps
+≥ κ_β W); L.H (monotone harmonic measure: the harmonic function η with η_r = 0, η_{r+1} = 1 for the conductances c_σc_τψ(q_σ−q_τ) is strictly decreasing from r+1 to
+r+n, for every configuration; via strict log-convexity of ψ (L.H1), a two-row sign lemma (L.H2) and an open–closed argument); L.9 (merging two neighbours never
+decreases another gap: along the constrained minimizing path q(t) the velocity is η); L.10 (weights in mℤ: unit–unit gaps ≥ m, atom–unit ≥ κ_βW, atom–atom
+≥ 2κ_β²max(W,W′)); L.10′ (all weights, by density); L.11 (with K.4–K.6: the measure T_#ν⋆ for every ν⋆ with (★) and (ν⋆)_na ≠ 0 satisfies PLG(2M⋆/κ_β²), (H1),
+ν(A″) > 0: (NS) false). [numerical] ~9000 random configurations consistent (12 apparent (HM) violations in extreme ranges rechecked at 60 digits: all hold).
+Coordinator (2026-12-11 08:00 UTC): hostile audit L (bc-8f240f8a…) and blind reconstruction L (bc-752455d1…; level 1, R1–R6 of `blind_statements_L.md`, md5
+see file; packet: paper v9, constructor_J/K, blind_reconstruction_K) launched.

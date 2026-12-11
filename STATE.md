@@ -2153,6 +2153,9 @@ N129 (is A_∞ = 4? open for ratios > 2); N064 exact order of the length tail; N
   "would follow from"); main.tex 406947e8…, main.pdf 2021ad24…, 104 pp.; confirmations requested.
   Confirmations: a1 FAIL (one more marker fix: Theorem IP*), a2 PASS (+ optional §1.12 wording). Revision 2 (23:50 PT, 2 replacements): both PASS →
   **paper version 9 FINAL** (23:56 PT; 104 pp.; main.tex 14af7aba…, main.pdf a9ae7f5b…).
+- N060 constructor L done (23:54 PT): CLAIMS (DG_{2κ_β²}) for every discrete periodic equilibrium (κ_β = (1−β)^{1/β}) via a monotone harmonic measure lemma
+  (L.H) and merging monotonicity (L.9) ⟹ with Theorem 16.12: (NS) under (H1) FALSE. Hostile L (bc-8f240f8a…) and blind L (bc-752455d1…; R1–R6) launched
+  (00:00 PT). If VERIFIED by ~01:15 PT: N060 update + paper v10 (writer + 2 audits) before final assembly.
 
 ## Next steps
 1. Process returns as above (record verdicts in AUDIT.md/NOTE.md/problems.yaml; sync problem PDFs; papers; audits; revisions; confirmations).

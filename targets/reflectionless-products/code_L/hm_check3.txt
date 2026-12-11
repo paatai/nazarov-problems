@@ -1,0 +1,2 @@
+worst extreme case: trial 1002, n=173, beta=0.5, double precision increase +2.757e-01
+moderate random configurations (2000 trials): max increase = +7.528e-11, cases above 1e-8: 0

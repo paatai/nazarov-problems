@@ -1,0 +1,13 @@
+trial 425: n=18 beta=0.98 double +4.814e-09 -> 60 digits -4.674e-24
+trial 481: n=44 beta=0.9 double +1.550e-04 -> 60 digits -6.058e-25
+trial 500: n=28 beta=0.9 double +2.207e-08 -> 60 digits -2.74e-24
+trial 664: n=51 beta=0.98 double +2.349e-09 -> 60 digits -5.23e-22
+trial 1517: n=48 beta=0.98 double +1.811e-01 -> 60 digits -3.67e-27
+trial 1758: n=20 beta=0.98 double +1.833e-08 -> 60 digits -2.35e-26
+trial 1933: n=52 beta=0.98 double +3.434e-02 -> 60 digits -5.982e-35
+trial 1972: n=52 beta=0.98 double +2.016e-07 -> 60 digits -6.591e-26
+trial 1977: n=28 beta=0.98 double +1.747e-03 -> 60 digits -2.493e-22
+trial 1986: n=19 beta=0.98 double +4.191e-08 -> 60 digits -5.002e-24
+trial 2148: n=22 beta=0.98 double +1.097e-08 -> 60 digits -3.322e-23
+trial 2773: n=48 beta=0.9 double +5.880e-09 -> 60 digits -1.645e-24
+extreme tests n<=60: apparent violations 18/4000, rechecked 12, max over rechecked (60 digits) -5.982e-35

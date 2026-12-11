@@ -1,0 +1,2 @@
+trial 1271 (n=23, beta=0.572): double precision max increase +1.282e-11; 50 digits: -8.1646e-26
+extreme random configurations (1500 trials): max increase = +2.757e-01
