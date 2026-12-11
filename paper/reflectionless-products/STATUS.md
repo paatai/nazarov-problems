@@ -1,3 +1,10 @@
+## Version 12, revision 1 (coordinator, 2026-12-11 12:20 UTC) — awaiting confirmation by both auditors
+
+Audit 2 (`AUDIT_paper_2_v12.md`, md5 03238273bd29f6a49d85a774ceb8ae1c): PASS, no required fix (4 optional wording suggestions, not adopted). Audit 1
+(`AUDIT_paper_1_v12.md`, md5 f5de393922c51712f08d73c447725742): PASS WITH FIXES, one required fix R1 (the clause after Corollary 19.14 saying that Theorem 19.13 gives no
+density bound at one-sided points of A′ and that "we have no such reduction" is false; Theorem 19.12 needs mass of ν on both sides of a window, not near the point).
+Revision 1 = R1 verbatim (the minimal correction; the optional strengthening O1–O3 is not adopted). `main.tex` md5 6af926be8e866a36f2b8d4c1e621c530; `main.pdf` md5 240030e8df284e0deaceb240e4e8cac5, 131 pages; four clean passes.
+
 ## Version 12 (draft, awaiting two paper audits)
 
 Writer v12, 2026-12-11. Version 12 adds Section 19 (the fourteenth pass, coordinator verdict VERIFIED in `targets/reflectionless-products/AUDIT.md`):
