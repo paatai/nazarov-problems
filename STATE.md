@@ -2227,6 +2227,9 @@ N129 (is A_∞ = 4? open for ratios > 2); N064 exact order of the length tail; N
   Paper v15 writer done (07:57 PT): 148 pp.; new §22 (Theorem 22.4, Cor 22.7 rigidity, Cor 22.9); main.tex c9069556…, main.pdf 9e5a97ea…; two audits launched (07:59 PT).
   v15 audits (08:04, 08:05 PT): both PASS WITH FIXES. Revision 1 (08:08 PT): 3 replacements; main.tex ce0d3c53…, main.pdf 07da709c…; confirmations requested.
   Both confirmations PASS → **paper version 15 FINAL** (08:12 PT; 148 pp.; main.tex ce0d3c53…, main.pdf 07da709c…). Re-assembly follows.
+- RE-ASSEMBLY (08:17 PT, commit 24f0c6c6): REPORT.md, paper.pdf (2149 pp.). Sheet QA (08:20 PT): 0 issues. Owner: continue. Constructor R (bc-851f04d6…,
+  35 min): half-line reflectionless measures of growth o(R^{1+β/2}) are single atoms? Safety rule for the last hours: any v16 is written in a separate draft folder
+  and copied into place only after both paper audits confirm; otherwise v15 and the 08:17 PT assembly stand.
 
 ## Next steps
 1. Process returns as above (record verdicts in AUDIT.md/NOTE.md/problems.yaml; sync problem PDFs; papers; audits; revisions; confirmations).
