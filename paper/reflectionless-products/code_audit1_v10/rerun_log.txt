@@ -1,0 +1,13 @@
+rerun dir: /tmp/refl_v10_audit1_rerun_1796978961/code
+343c719f9f8bdd762037efd2f67a83b8  qmin.py
+9e17fcb1eca890fa413bc8b1d2fcfbf3  hm_test.py
+dc83bea11cedcb629d71b7c28f3f46d5  hm_check2.py
+6f300e5741c75df553fa3b7167ee0835  hm_check4.py
+hm_test exit 0 (4 s wall)
+stderr lines: 2
+/tmp/refl_v10_audit1_rerun_1796978961/code/qmin.py:32: RuntimeWarning: invalid value encountered in multiply
+  out = np.sign(y) * np.abs(y) ** (-b) + phi_reg(y, b)
+hm_test: stdout byte-identical to stored hm_test.txt
+61c4bc078e3afb658879f739e6cccbde  hm_test.rerun.txt
+61c4bc078e3afb658879f739e6cccbde  /workspace/paper/reflectionless-products/code/hm_test.txt
+RERUN_DONE

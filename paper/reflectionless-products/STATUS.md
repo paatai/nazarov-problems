@@ -1,3 +1,15 @@
+## Version 10, revision 1 (coordinator, 2026-12-11 09:02 UTC) — awaiting confirmation by both auditors
+
+Both v10 paper audits: PASS WITH FIXES (audit 1 `AUDIT_paper_1_v10.md`, md5 fc98ec8b695592cb236aa72a4a044946: F1–F7; audit 2 `AUDIT_paper_2_v10.md`, md5
+7b159ce8735991970e8e4e10555d98de: R1a–f, R2–R5); no mathematical error in Section 17. Revision 1 = 13 exact replacements: (1)–(3) † on Lemma 17.2 (comparison
+principle), Corollary 17.3 (pinned barriers), Lemma 17.11 (two rows) (F1–F3 = R1a–c); (4) §1.13: the two-pass and single-pass lists (R1d = F4; audit 2's wording, which
+moves the three tools into the single-pass list and explains why the results proved with them carry no marker); (5) after Corollary 17.4: both checks confirmed the
+statements, by different proofs (F5 = R1e; audit 1's wording); (6) §1.10: the comparison principle split off and marked (F6 = R1f; audit 1's wording); (7) abstract: "each
+gap, divided by the period, …" (F7); (8) Remark 17.19: the continuum gap law normalized as κ_β²ν({a})/M⋆ (R2; the old bound was false numerically); (9)–(10) † on the
+sharpness of κ_β in §1.10 and in the novelty paragraph (R3); (11) §1.13: the audit recomputed the worst and a sample of the suspicious values (R4); (12)–(13) ‡ on the
+extension of Theorem 17.18 to every minimizer, and §1.13 lists it (R5). `main.tex` md5 876f828f23c7676eb7471dbf3188748c; `main.pdf` md5
+de6c77b2fe9338d1571cd9f06a1e9184, 114 pages; four passes in `/tmp/refl_v10_rev1_090137`: 0 errors, 0 warnings, 0 boxes, no '??'.
+
 ## Version 10 (draft, awaiting two paper audits)
 
 - Written by the paper writer (2026-12-11, finished 08:35 UTC) from the twelfth-pass sources below; **not audited**. It incorporates the

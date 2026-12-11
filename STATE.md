@@ -2163,6 +2163,8 @@ N129 (is A_∞ = 4? open for ratios > 2); N064 exact order of the length tail; N
   16 code files; verdict wording corrected (L.1, L.1a, L.H2 single pass as statements); two paper audits launched (00:40 PT).
 - Checkpoint 01:00 PT: no external commits; nothing stalled. N060 paper v10 audit 2 (00:58 PT): PASS WITH FIXES (R1a–f markers for L.1/L.1a/L.H2; R2 Remark
   17.19 normalization κ_β²ν({a})/M⋆; R3 † on sharpness; R4 wording; R5 ‡ for the every-minimizer extension). Audit 1 running (bc-f53eee31…).
+  Audit 1 (01:00 PT): PASS WITH FIXES (F1–F7; F7 abstract: gap divided by the period). Revision 1 (01:02 PT): 13 replacements; main.tex 876f828f…,
+  main.pdf de6c77b2…, 114 pp.; confirmations requested.
 
 ## Next steps
 1. Process returns as above (record verdicts in AUDIT.md/NOTE.md/problems.yaml; sync problem PDFs; papers; audits; revisions; confirmations).
