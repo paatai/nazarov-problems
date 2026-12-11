@@ -2213,6 +2213,8 @@ N129 (is A_∞ = 4? open for ratios > 2); N064 exact order of the length tail; N
   Hostile P (06:28 PT): no fatal error (scope fix). Blind P (06:30 PT): R1–R5 PROVED (re-proved the † Prop 20.10, Lemmas 20.4, 20.5). **VERIFIED → N060
   sixteenth pass** (06:33 PT): EVERY k-reflectionless measure satisfies (H1). AUDIT, NOTE, YAML, sheet item (26), README, OPEN_STATUS updated. Paper v14 writer
   launched (06:35 PT, bc-c59976e1…, 35 min); then 2 audits, then re-assembly (REPORT, paper.pdf).
+  Paper v14 writer done (06:41 PT): 143 pp.; new §21 (Theorem 21.6, Cor 21.7: every reflectionless measure satisfies (H1); Cor 21.8; Rem 21.9 scope);
+  main.tex 6f55c0d7…, main.pdf 8b433b00…; two short audits launched (06:43 PT).
 
 ## Next steps
 1. Process returns as above (record verdicts in AUDIT.md/NOTE.md/problems.yaml; sync problem PDFs; papers; audits; revisions; confirmations).

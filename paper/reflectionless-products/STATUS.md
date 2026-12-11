@@ -1,3 +1,61 @@
+## Version 14 (draft, awaiting two paper audits)
+
+Writer v14, 2026-12-11. Version 14 adds Section 21 `sec:edge` (the sixteenth pass, coordinator verdict VERIFIED in `targets/reflectionless-products/AUDIT.md`):
+(H1-loc) at a finite end of the support lying in A' (Theorem 21.6), hence **every k-reflectionless measure satisfies (H1)** (Corollary 21.7). (H1-loc) is SOLVED; N060
+stays PARTIAL (the full description remains open). No git write command was run.
+
+**Files.** `main.tex` md5 `6f55c0d7f44a7d14016f5bf877cf6e06` (805658 bytes, 4602 lines); `main.pdf` md5 `8b433b0077a1686852a947dbe9928ebe` (1590126 bytes), **143 pages**
+(v13: 139). Old version: v13 FINAL (`main.tex` c942d9e940f65881d2b9a9d24d8ebb3a, `main.pdf` 3ea6a707fa7ce40fe4e42ff64150a53a) is in git history; backups in
+`/tmp/refl_v13_backup_v14writer/` (also `STATUS.md`). No `vN/` directory, as in previous versions.
+
+**Build.** Fresh `/tmp/refl_v14_A_14394955/`, four passes of `SOURCE_DATE_EPOCH=1796791200 FORCE_SOURCE_DATE=1 nice -n 10 pdflatex -interaction=nonstopmode
+-halt-on-error main.tex`: 0 errors, 0 warnings (the only match of "warning" in the log is the package name `infwarerr`), no undefined or multiply defined
+references, no `??` in `pdftotext`, 0 overfull/underfull boxes. A second fresh build (`/tmp/refl_v14_B_14395475/`) gives a byte-identical PDF. `pdfinfo`: Author
+"Curated by Paata Ivanisvili". Title, `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`, `pdfauthor` and the acknowledgment sentence are byte-identical to v13
+(grep against the backup; the sentence occurs once). No URLs except doi.org links; no e-mail addresses; no company or model names except the acknowledgment
+sentence. Bibliography unchanged (39 items, no new reference).
+
+**Sources (md5).** `targets/ROLES.md` 75d172d33b685f923181b853a76e43d5; `constructor_P.md` f4a811a525f579a6c3854e97f2e47b5f; `audit_hostile_P.md`
+aa8a79af05a09dcc131ae9422d2a0b21; `blind_reconstruction_P.md` ba86921acc8421da46d6c5510e8cf996; `blind_statements_P.md` 4d56cc0e6321e301365a72170ac7b61b;
+`AUDIT.md` 23616e442cf77fc9b97f81e9a72107ba (sixteenth-pass verdict).
+
+**Numbering map (constructor P item -> paper).** Section 21 = `sec:edge` (pp. 127-131), subsections 21.1 `subsec:softedge`, 21.2 `subsec:H1edge`; the open
+problems are now Section 22 (`sec:open`).
+
+| P item | paper | marker |
+|---|---|---|
+| §1 setting (x = inf S in A', good window, F = W^Omega - c) | "Setting" paragraph of Section 21 | none |
+| (4.1)-(4.2) (P' = Pi - F < 0 left of alpha) + P.4 (Pi(alpha) <= F(alpha)) | Lemma 21.1 `lem:softpush` (a),(b) | none (blind R1(ii), R2 Step 1) |
+| P.3 ((E2), no stragglers) | Proposition 21.2 `prop:nostragglers`, eq. (21.3) `eq:forcebalance` | none |
+| P.7 (uniqueness lemma) | Lemma 21.4 `lem:uniq` (+ "more precisely" clause: each push alone fixes c_0, as noted by the audit) | none |
+| P.8 ((E1'), soft-edge density) | Proposition 21.5 `prop:softedge` | none |
+| P.5 (H1-loc at a finite end in A'), Steps A-C | Theorem 21.6 `thm:H1edge` (Step B(1) with the audit's F5.2 argument for cells on both sides; F5.3 sentence after the proof) | none |
+| P.5 consequence ((H1) for every k-reflectionless measure; second factor by Theorem A) | Corollary 21.7 `cor:H1all` | none |
+| P.6 (self-similar) | Corollary 21.8 `cor:selfsimH1`, with the blind's direct proof (R5: kappa > beta from admissibility of the edge point; Cor. 20.9; scaling) | none |
+| F5.1 scope fix | Remark 21.9 `rem:H1scope`: (a) general rule (audit) + list of statements (‡, compiled in writing); (b) the four exceptions with the counterexample t_+^{beta/2-1}dt (Proposition G) | (a) list ‡; rest none |
+| P.1, P.2, §7, §9 | not reproduced (P.2 fixes F2.1, F2.2 therefore moot; §1.13 says so) | - |
+
+**Marker changes in Section 20.** Lemma 20.4 `lem:pinned`, Lemma 20.5 `lem:semidiscrete` and Proposition 20.10 `prop:edgewall` lose their dagger (hostile audits of passes
+15-16 + blind P re-proved them in the form used; coordinator verdict). Unchanged: Remark 20.7 and the converse bound in Proposition 20.2(b) keep theirs; the ‡ R^d
+sentence after Corollary 20.9 is reworded (it now points to Corollary 21.7) and keeps ‡. Remark 20.11 `rem:edge` rewritten: the reduction is now proved (Props
+21.2, 21.5, Thm 21.6); no longer says "(H1-loc) remains open".
+
+**Other changes.** Abstract: last sentences now say every reflectionless product measure satisfies the local integrability condition, so it can be dropped from the
+statements above; only the growth question remains open there. §1.9 (`subsec:seventhresults`): two sentences that called (H1) open replaced by Cor. 21.7 + scope (four
+exceptions of Rem. 21.9(b)). §1.5 after Theorem S: "(H1) excludes no k-reflectionless measure". §1.10 summary paragraph of Section 20: new text on Section 21. §1.12
+Scope: fourteenth-version sentence; "We do not know whether (H1) can fail..." removed; Theorem S now "without (H1) by Cor. 21.8". §1.13: "sixteen passes", "tenth to
+sixteenth", new paragraph "Results added in version 14" (hostile P, blind P with its packet: paper v13, write-ups and blind reconstructions of passes 14-15
+(constructor_N/O, blind_reconstruction_N/O), statements blind_statements_P; all five statements proved), Markers paragraph now Sections 11-21 and versions 4-14.
+Organization: Section 21 sentence. Section 17 discussion after Theorem 17.18: "(H1-loc) remains open at a finite end" replaced. Section 22: intro says (H1-loc) is solved
+(statement kept for reference); the (H1-loc) discussion says it holds at the ends by Thm 21.6, and the "If (H1-loc) holds, all statements..." sentence is replaced by
+the scoped version; the periodic-limits sentence is put in the past; the growth-conjecture paragraph no longer mentions self-similar measures violating (H1).
+
+**For the auditors.** (1) Lemma 21.1(a) (P' < 0 on [a, alpha)) is unmarked: constructor (4.2), audit §4, blind R1(ii). (2) Lemma 21.4 states both one-sided identities
+(c_0 = -R_0, c_0 = L_0), which the proof gives and the audit noted (§6). (3) Remark 21.9(a)'s list is phrased by reference to the §1.9 list "as far as they assume (H1)
+for a k-reflectionless measure", not by enumerating theorems; check that nothing there overclaims. (4) Problem 1's discussion in Section 22 still says "only under (H1)
+(Lemma 3.4)" and "Without (H1), Lemma 3.4 ... is not available" (historical, about proofs; not changed). (5) The abstract sentence "Some of these measures also satisfy the
+local integrability condition" (periodic measures of the nowhere-dense construction) is now an understatement, not changed.
+
 ## Version 13: FINAL (2026-12-11 13:44 UTC) — both v13 auditors confirmed revision 1 (PASS, PASS)
 
 Audit 1 (`AUDIT_paper_1_v13.md`) and audit 2 (`AUDIT_paper_2_v13.md`): revision 1 PASS; both rebuilt PDFs byte-identical to the committed one. Final files: `main.tex`
