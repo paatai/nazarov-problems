@@ -1,0 +1,18 @@
+lam=0.333 b=2 p=8: indicator=0.002627 min=0.001662 min/ind=0.6329  p*min/((1+lam)/2)^p=0.3408
+   main drops (cell, from, to): (2,0.99,0.952) (3,0.952,0.783) (4,0.783,7.55e-11)
+lam=0.333 b=2 p=16: indicator=5.285e-05 min=2.435e-05 min/ind=0.4607  p*min/((1+lam)/2)^p=0.2559
+   main drops (cell, from, to): (2,0.976,0.796) (3,0.796,0.00475) (4,0.00475,0.00372) (7,0.00369,0.001) (8,0.001,0.000459)
+lam=0.333 b=2 p=32: indicator=4.082e-08 min=8.95e-08 min/ind=2.1924  p*min/((1+lam)/2)^p=1.2357
+   main drops (cell, from, to): 
+lam=0.500 b=2 p=8: indicator=0.007098 min=0.005973 min/ind=0.8415  p*min/((1+lam)/2)^p=0.4773
+   main drops (cell, from, to): (2,0.977,0.846) (3,0.846,0.000535)
+lam=0.500 b=2 p=16: indicator=0.0003659 min=0.0002608 min/ind=0.7127  p*min/((1+lam)/2)^p=0.4163
+   main drops (cell, from, to): (2,0.987,0.855) (3,0.855,0.000937)
+lam=0.500 b=2 p=32: indicator=1.859e-06 min=1.86e-06 min/ind=1.0004  p*min/((1+lam)/2)^p=0.5925
+   main drops (cell, from, to): (38,1,0)
+lam=0.333 b=4 p=8: indicator=0.002627 min=0.001419 min/ind=0.5402  p*min/((1+lam)/2)^p=0.2909
+   main drops (cell, from, to): (1,1,0.859) (2,0.859,0.776) (3,0.776,0.689) (4,0.689,3.14e-24)
+lam=0.333 b=4 p=16: indicator=5.285e-05 min=1.887e-05 min/ind=0.3571  p*min/((1+lam)/2)^p=0.1984
+   main drops (cell, from, to): (1,1,0.873) (3,0.864,0.702) (4,0.702,0.000835)
+lam=0.333 b=4 p=32: indicator=4.083e-08 min=1.807e-08 min/ind=0.4426  p*min/((1+lam)/2)^p=0.2495
+   main drops (cell, from, to): (3,0.989,0.937) (4,0.937,0.845) (5,0.845,0.00102) (6,0.00102,8.84e-05)

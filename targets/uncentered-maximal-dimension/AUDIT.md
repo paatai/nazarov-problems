@@ -210,3 +210,13 @@ Precision on the sixth-pass verdict (2026-12-11 01:38 UTC; raised by the paper v
 (OM_C) — Out_λ(U) ≤ C(1−λ)|U| with an absolute C — is verified by two passes. The specific inequality of Theorem F1 (with τ_K(μ) and the factor (1 − λⁿ)(1−μ)/(λ−μ)),
 its Lemmas F1a–F1f and the constant C = 3 were checked by the hostile audit only (the blind proved R1 by its own flow argument with C = 29). The paper (v5) marks them
 accordingly.
+
+## Seventh pass (constructor G, finished 2026-12-10 18:57 PT; `constructor_G.md`, md5 a5b57bb1890b03435f4fff62674ab676) — UNAUDITED; no audit commissioned
+Target: cubes at fixed λ < 1, every p. **Not settled; no counterexample.** Claimed [proved] (single pass, unaudited): G1 ((ML_p) ⟺ inf_n c_cube > 1: a restatement);
+G2/G3 (for f = φ(‖x‖_∞), φ non-increasing, the gain is ≥ e^{−1} × that of a one-dimensional model on (ℝ, e^y dy) with window [y − α_n, y + β_n]); G5 (if t ↦ φ(e^t) is
+convex, a dimension-free gain for every p and n ≥ 2(2+λ)/λ); G6, G6′, G7 (profiles convex in log-radius ending in a cut-off, or with several separated drops: gain
+≳ ((1+λ)/2)^p/p uniformly in large n — the correct order in p; small n via IJN Theorem 1); G12 (nested concentric cubes with ratios ≥ e^{2/((2+λ)n)}: an explicit gain
+of order ((1+λ)/2)^p/p in every n, without IJN); G9 ((ML) cannot be proved level by level); G10, G11 (Lemma L, a p-free two-level inequality, would give the target for all
+p with ε* ≳ κ^p; it holds for cube indicators). [numerical] the one-dimensional model's infimum ≈ 0.2–0.5·((1+λ)/2)^p/p for p ≤ 32. Open: Lemma R (radial staircases),
+Lemma L (general f). Coordinator's decision (2026-12-10 19:00 PT): results for special classes of functions that do not change the status of N029 or the open problem
+of the paper (Problem 8.23); recorded unaudited, no audit commissioned.

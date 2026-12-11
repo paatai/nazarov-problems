@@ -1,0 +1,39 @@
+Lemma G4: lam=0.333 n=50: E U_n=-0.14368  bound -lam*sig+1/n=-0.12286  -lam*sig/2=-0.07143
+Lemma G4: lam=0.333 n=1000: E U_n=-0.14290  bound -lam*sig+1/n=-0.14186  -lam*sig/2=-0.07143
+Lemma G4: lam=0.500 n=10: E U_n=-0.20481  bound -lam*sig+1/n=-0.10000  -lam*sig/2=-0.10000
+Lemma G4: lam=0.500 n=50: E U_n=-0.20094  bound -lam*sig+1/n=-0.18000  -lam*sig/2=-0.10000
+Lemma G4: lam=0.500 n=1000: E U_n=-0.20005  bound -lam*sig+1/n=-0.19900  -lam*sig/2=-0.10000
+Lemma G4: lam=0.800 n=10: E U_n=-0.29213  bound -lam*sig+1/n=-0.18571  -lam*sig/2=-0.14286
+Lemma G4: lam=0.800 n=50: E U_n=-0.28696  bound -lam*sig+1/n=-0.26571  -lam*sig/2=-0.14286
+Lemma G4: lam=0.800 n=1000: E U_n=-0.28578  bound -lam*sig+1/n=-0.28471  -lam*sig/2=-0.14286
+
+('convex+edge', np.float64(0.333), 1.5): min over trials of ratio/c6 = 24.8
+('convex+edge', np.float64(0.333), 2.0): min over trials of ratio/c6 = 19.4
+('convex+edge', np.float64(0.333), 4.0): min over trials of ratio/c6 = 9.76
+('convex+edge', np.float64(0.333), 8.0): min over trials of ratio/c6 = 128
+('convex+edge', np.float64(0.5), 1.5): min over trials of ratio/c6 = 12.6
+('convex+edge', np.float64(0.5), 2.0): min over trials of ratio/c6 = 12.2
+('convex+edge', np.float64(0.5), 8.0): min over trials of ratio/c6 = 54.9
+('convex+edge', np.float64(0.8), 1.5): min over trials of ratio/c6 = 4.6
+('convex+edge', np.float64(0.8), 2.0): min over trials of ratio/c6 = 4.38
+('convex+edge', np.float64(0.8), 4.0): min over trials of ratio/c6 = 6.31
+('convex+edge', np.float64(0.8), 8.0): min over trials of ratio/c6 = 21.7
+('indicator', np.float64(0.333), 2.0): min over trials of ratio/c6 = 16.7
+('indicator', np.float64(0.333), 4.0): min over trials of ratio/c6 = 4.2
+('indicator', np.float64(0.333), 8.0): min over trials of ratio/c6 = 2.13
+('indicator', np.float64(0.5), 1.5): min over trials of ratio/c6 = 11.4
+('indicator', np.float64(0.5), 2.0): min over trials of ratio/c6 = 8.09
+('indicator', np.float64(0.5), 8.0): min over trials of ratio/c6 = 2.17
+('indicator', np.float64(0.8), 1.5): min over trials of ratio/c6 = 4.31
+('indicator', np.float64(0.8), 4.0): min over trials of ratio/c6 = 2.9
+('indicator', np.float64(0.8), 8.0): min over trials of ratio/c6 = 2.33
+('steep+small-edge', np.float64(0.333), 2.0): min over trials of ratio/c6 = 49.6
+('steep+small-edge', np.float64(0.333), 4.0): min over trials of ratio/c6 = 52.8
+('steep+small-edge', np.float64(0.333), 8.0): min over trials of ratio/c6 = 296
+('steep+small-edge', np.float64(0.5), 1.5): min over trials of ratio/c6 = 51.7
+('steep+small-edge', np.float64(0.5), 2.0): min over trials of ratio/c6 = 116
+('steep+small-edge', np.float64(0.5), 4.0): min over trials of ratio/c6 = 29.4
+('steep+small-edge', np.float64(0.8), 1.5): min over trials of ratio/c6 = 9.55
+('steep+small-edge', np.float64(0.8), 2.0): min over trials of ratio/c6 = 13.3
+('steep+small-edge', np.float64(0.8), 4.0): min over trials of ratio/c6 = 18.9
+('steep+small-edge', np.float64(0.8), 8.0): min over trials of ratio/c6 = 50.9

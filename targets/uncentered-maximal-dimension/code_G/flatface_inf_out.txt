@@ -1,0 +1,18 @@
+lam=0.333 p=2 N=40 d=0.1429: indicator ratio=0.098275, min ratio found=0.07961, min/indicator=0.8101, ((1+lam)/2)^p/(p+1)=0.1481
+   profile (every few cells): 1 0.999 0.999 0.998 0.998 0.998 0.998 0.998 0.998 0.998 0.998 0.998 0.998 0.998 0.998 0.998 0.998 0.998 0.977 0.836
+lam=0.333 p=4 N=40 d=0.1429: indicator ratio=0.024914, min ratio found=0.019026, min/indicator=0.7637, ((1+lam)/2)^p/(p+1)=0.03951
+   profile (every few cells): 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0.995 0.928
+lam=0.333 p=8 N=40 d=0.1429: indicator ratio=0.0026266, min ratio found=0.001701, min/indicator=0.6476, ((1+lam)/2)^p/(p+1)=0.004335
+   profile (every few cells): 1 0.785 9.29e-06 6.6e-06 3.68e-07 3.52e-07 2.89e-07 2.63e-07 2.52e-07 2.22e-07 5.09e-08 5.07e-09 3.65e-09 1.29e-09 1.22e-09 9.23e-10 8.24e-10 4.87e-10 2.93e-10 2.52e-10
+lam=0.500 p=2 N=40 d=0.1000: indicator ratio=0.13162, min ratio found=0.12024, min/indicator=0.9135, ((1+lam)/2)^p/(p+1)=0.1875
+   profile (every few cells): 1 0.996 0.969 0.778 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+lam=0.500 p=4 N=40 d=0.1000: indicator ratio=0.042117, min ratio found=0.0378, min/indicator=0.8975, ((1+lam)/2)^p/(p+1)=0.06328
+   profile (every few cells): 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0.998 0.958
+lam=0.500 p=8 N=40 d=0.1000: indicator ratio=0.0070976, min ratio found=0.0059306, min/indicator=0.8356, ((1+lam)/2)^p/(p+1)=0.01112
+   profile (every few cells): 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0.996 0.848
+lam=0.800 p=2 N=40 d=0.0714: indicator ratio=0.20548, min ratio found=0.2045, min/indicator=0.9952, ((1+lam)/2)^p/(p+1)=0.27
+   profile (every few cells): 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0.998
+lam=0.800 p=4 N=40 d=0.0714: indicator ratio=0.094296, min ratio found=0.094102, min/indicator=0.9979, ((1+lam)/2)^p/(p+1)=0.1312
+   profile (every few cells): 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+lam=0.800 p=8 N=40 d=0.0714: indicator ratio=0.032846, min ratio found=0.032817, min/indicator=0.9991, ((1+lam)/2)^p/(p+1)=0.04783
+   profile (every few cells): 1 0.997 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
