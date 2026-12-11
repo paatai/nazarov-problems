@@ -615,3 +615,11 @@ hostile audits of passes 15–16 and re-proved by blind P (two passes). Required
 the converse of lem:pointwise, the last line of lem:HS, Remark V(b), lem:dirichlet for general σ-harmonic measures — counterexample t_+^{β/2−1}dt by Proposition G);
 P.2 corrections; Step B(1). Novelty: NEW AS FAR AS WE CAN TELL. **N060 stays PARTIAL (substantially stronger):** the structure questions of the paper about (H1) and
 singular parts are answered for all reflectionless measures on the line; open: the full description. Paper version 14 writer launched.
+
+## Seventeenth pass (constructor Q, finished 2026-12-11 15:32 UTC = 07:32 PT; `constructor_Q.md`, md5 0c15cdbe8adfa7a22b73a1f8bba756c1) — UNAUDITED; audit commissioned
+Target: a variational characterization of all reflectionless measures on the line. **Claimed Theorem Q:** for ν ≠ 0 with restricted growth, (a) k-reflectionless ⟺
+(b) the window identity Γ_Ω(g) = c∫_Ω g dν on every good window (one c) ⟺ (c) id minimizes the confined window energy E_Ω^{(c)} on every good window (one c); "not a single
+atom" not needed; (b)⇒(a), (c)⇒(a) via ℓ_ν(g) = −Γ_Ω(g) for mean-zero g ∈ Lip₀ supported in (a,b) and a two-sided first variation. **Corollary Q (rigidity):** if ν, ν′ are
+k-reflectionless, ν not a single atom, and ν = ν′ off a compact set, then ν = ν′ and c = c′ (no same-mass or same-c hypothesis; the exclusion of single atoms is necessary:
+δ_{0.1} vs δ_{−0.1}). In ℝ^d via Theorem A: reflectionless product measures agreeing outside a slab coincide unless one is a weighted hyperplane.
+Coordinator (2026-12-11 15:36 UTC): hostile audit Q (bc-f869f3d9…, 30 min) and blind reconstruction Q (bc-01d7325e…, 35 min; R1–R3 of `blind_statements_Q.md`) launched.
