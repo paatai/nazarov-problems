@@ -2135,6 +2135,8 @@ N129 (is A_∞ = 4? open for ratios > 2); N064 exact order of the length tail; N
   107 with results, 98 final papers, 2093 pp. (committed REPORT.md restored; the intro now says "December 6–11, 2026", the FINAL-BUILD NOTE of 17:32 PT done);
   build_combined.py → /tmp/combined_dryrun.pdf, 4-page cover + 98 papers, 2097 pp., 37.4 MB, 33 s. Guard: the root paper.pdf now capped at 48 MiB
   (was 1 MiB, which would have refused it). Running: N060 constructor K (bc-291f55cd…; files untracked until it returns).
+  Sheet QA (mechanical, all 237 sheets): paper versions and page counts match every final paper; one stale header fixed (N099: "version~1 final,
+  version~2 in preparation" → "version~3 final"; sheet PDF rebuilt). No new wave: K is the last constructor before final assembly.
 
 ## Next steps
 1. Process returns as above (record verdicts in AUDIT.md/NOTE.md/problems.yaml; sync problem PDFs; papers; audits; revisions; confirmations).
