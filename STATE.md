@@ -2218,6 +2218,9 @@ N129 (is A_∞ = 4? open for ratios > 2); N064 exact order of the length tail; N
   v14 audits (06:51, 06:53 PT): both PASS WITH FIXES (a1 R1–R3 marker for the product statement; a2 ≤ fix, §1.13 files). Revision 1 (06:56 PT): 5 replacements;
   main.tex 49d68b49…, main.pdf 66a89c0d…, 143 pp.; confirmations requested.
   Both confirmations PASS → **paper version 14 FINAL** (07:08 PT; 143 pp.; main.tex 49d68b49…, main.pdf 66a89c0d…). Re-assembly follows.
+- RE-ASSEMBLY (07:12 PT, commit 29f16c3b): REPORT.md, paper.pdf (2144 pp., 36.3 MiB). Owner: continue until 11:00 PT. Post-assembly (07:20 PT): N060
+  constructor Q (bc-ad5df159…, 40 min): variational characterization of ALL reflectionless measures on the line (reflectionless ⟺ window identity ⟺ window
+  minimality) and local rigidity. If verified and written by ~10:00 PT: paper v15 + re-assembly; otherwise recorded; the assembled deliverable stands.
 
 ## Next steps
 1. Process returns as above (record verdicts in AUDIT.md/NOTE.md/problems.yaml; sync problem PDFs; papers; audits; revisions; confirmations).
