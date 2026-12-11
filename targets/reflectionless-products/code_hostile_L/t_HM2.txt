@@ -1,0 +1,17 @@
+seed 2026: 31 cases with double-precision increase > 1e-10; rechecking the worst 12
+trial 1256 kind 2 n=45 beta=0.99: double +1.432e+00 -> 50 dig -9.075e-27, 80 dig -9.075e-27
+trial 40 kind 1 n=31 beta=0.99: double +2.487e-01 -> 50 dig -1.794e-33, 80 dig -1.794e-33
+trial 1061 kind 2 n=46 beta=0.7: double +1.866e-01 -> 50 dig -1.744e-27, 80 dig -1.744e-27
+trial 2177 kind 2 n=39 beta=0.7: double +6.697e-03 -> 50 dig -4.264e-26, 80 dig -4.264e-26
+trial 1856 kind 2 n=49 beta=0.99: double +4.294e-04 -> 50 dig -1.103e-30, 80 dig -1.103e-30
+trial 145 kind 1 n=26 beta=0.5: double +2.818e-04 -> 50 dig -1.194e-30, 80 dig -1.194e-30
+trial 2944 kind 1 n=16 beta=0.99: double +2.415e-04 -> 50 dig -2.854e-26, 80 dig -2.854e-26
+trial 1307 kind 2 n=47 beta=0.9: double +1.126e-04 -> 50 dig -3.975e-33, 80 dig -3.975e-33
+trial 502 kind 1 n=41 beta=0.9: double +6.775e-05 -> 50 dig -7.413e-28, 80 dig -7.413e-28
+trial 1444 kind 1 n=35 beta=0.99: double +1.835e-06 -> 50 dig -9.465e-27, 80 dig -9.465e-27
+trial 1901 kind 2 n=40 beta=0.99: double +1.070e-06 -> 50 dig -1.121e-30, 80 dig -1.121e-30
+trial 592 kind 1 n=28 beta=0.99: double +3.978e-07 -> 50 dig -3.647e-29, 80 dig -3.647e-29
+max over rechecked (80 digits): -1.794e-33
+large extreme n=155 beta=0.5: double -3.997e-15 -> 50 digits -3.955e-15
+large extreme n=143 beta=0.9: double +1.059e-22 -> 50 digits -2.793e-25
+large extreme n=155 beta=0.99: double -2.082e-17 -> 50 digits -2.246e-17

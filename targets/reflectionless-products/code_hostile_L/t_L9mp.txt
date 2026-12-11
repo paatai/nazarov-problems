@@ -1,0 +1,6 @@
+trial 149 beta=0.1 n=19: double min rel change -2.034e-09 -> 40 digits 7.0636e-20 (residuals 7.2e-36, 2.5e-36)
+trial 8 beta=0.9 n=19: double min rel change -3.701e-10 -> 40 digits 3.6515e-11 (residuals 3.2e-35, 3.0e-38)
+trial 92 beta=0.1 n=15: double min rel change -4.770e-11 -> 40 digits 1.8942e-19 (residuals 2.3e-36, 5.7e-37)
+trial 68 beta=0.5 n=19: double min rel change -8.488e-12 -> 40 digits 5.2131e-13 (residuals 1.0e-36, 6.6e-39)
+trial 41 beta=0.1 n=18: double min rel change -7.743e-13 -> 40 digits 3.9848e-19 (residuals 3.0e-39, 1.5e-38)
+trial 95 beta=0.1 n=10: double min rel change +1.111e-16 -> 40 digits 7.1428e-19 (residuals 4.3e-39, 1.8e-36)

@@ -1,0 +1,7 @@
+trial 0: worst L.9 rel change +1.182e-08, L.1d +2.786e-01, L.10' 4.056, L.3 inf, residual 9.2e-15
+trial 25: worst L.9 rel change -3.701e-10, L.1d +9.817e-07, L.10' 4.015, L.3 1.592, residual 7.4e-12
+trial 50: worst L.9 rel change -3.701e-10, L.1d +8.775e-07, L.10' 4.015, L.3 1.592, residual 8.4e-12
+trial 75: worst L.9 rel change -3.701e-10, L.1d +8.775e-07, L.10' 4.015, L.3 1.592, residual 8.4e-12
+trial 100: worst L.9 rel change -3.701e-10, L.1d +8.775e-07, L.10' 4.015, L.3 1.592, residual 8.4e-12
+trial 125: worst L.9 rel change -3.701e-10, L.1d +8.775e-07, L.10' 4.015, L.3 1.592, residual 4.6e-11
+150 trials (seed 11): min relative change of external gaps under merging = -2.034e-09 (L.9 needs >= 0); min of min(D, Gamma-D)/Gamma = +8.775e-07 (L.1d needs > 0); min gap/(kappa^2 (c_r+c_r+1)) = 4.015 (L.10' needs >= 1); min gap/(kappa p l) after block merge = 1.592 (L.3 needs >= 1); max residual 4.6e-11

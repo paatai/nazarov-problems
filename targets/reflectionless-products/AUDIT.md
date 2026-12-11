@@ -428,3 +428,12 @@ decreases another gap: along the constrained minimizing path q(t) the velocity i
 ν(A″) > 0: (NS) false). [numerical] ~9000 random configurations consistent (12 apparent (HM) violations in extreme ranges rechecked at 60 digits: all hold).
 Coordinator (2026-12-11 08:00 UTC): hostile audit L (bc-8f240f8a…) and blind reconstruction L (bc-752455d1…; level 1, R1–R6 of `blind_statements_L.md`, md5
 see file; packet: paper v9, constructor_J/K, blind_reconstruction_K) launched.
+
+## Hostile audit L (bc-8f240f8a…, `audit_hostile_L.md`, md5 8433fcf1afe209833f4c948000dd57d2), finished 2026-12-11 08:13 UTC — recorded by the coordinator
+**VALID WITH FIXES (all minor); no fatal or serious gap.** VALID: Lemma 1.1, L.1, L.1a–L.1d, L.2 (sharp: fails numerically at 1.02·κ_β), L.3, L.4, L.H1, L.H2, Theorem L.H,
+L.10, L.10′. VALID WITH FIXES: L.9 (step (d): "as in (b)" must allow the pinned particle inside a coincidence block — move an end point that is not the pinned particle;
+step (b): cite 𝒱(1−δ) = 𝒱(δ) for pairs whose difference is near 1), L.11 (status labels: K.4–K.6 are verified). Other fixes: credit Georgakopoulos–Kolountzakis in L.1b;
+flag in §10 that double-precision (HM) values are unreliable in extreme ranges. Numerics: high-precision rechecks (40–80 digits) found no violation of L.2, (HM), L.9,
+L.1d, L.3, L.10/L.10′; every apparent double-precision violation had the required sign. Novelty: L.1 known mechanism (Georgakopoulos–Kolountzakis comparison); L.H and
+the merging monotonicity (L.9, L.10) NEW AS FAR AS WE CAN TELL (the Chebyshev-system tools behind L.H are classical). With the verified Theorem 16.12(a): (NS) under (H1)
+refuted, pending the blind reconstruction.

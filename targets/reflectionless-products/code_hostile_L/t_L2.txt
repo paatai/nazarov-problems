@@ -1,0 +1,10 @@
+int_0^1 Phi_1 = 0.0  quad: 2.8937e-28
+int_0^1 Phi_1 = 0.0  quad: -2.8117e-7
+beta=0.02: kappa_beta=0.36417  min relative margin over grid = 9.316e-10 at (t,W)=('0.0', '1.0e-8');  with 1.02*kappa_beta at t=0,W=1e-8: rel margin -0.000198
+beta=0.1: kappa_beta=0.348678  min relative margin over grid = 2.285e-10 at (t,W)=('0.0', '1.0e-8');  with 1.02*kappa_beta at t=0,W=1e-8: rel margin -0.0009901
+beta=0.3: kappa_beta=0.304551  min relative margin over grid = 6.425e-12 at (t,W)=('0.0', '1.0e-8');  with 1.02*kappa_beta at t=0,W=1e-8: rel margin -0.00297
+beta=0.5: kappa_beta=0.25  min relative margin over grid = 1.633e-13 at (t,W)=('0.0', '1.0e-8');  with 1.02*kappa_beta at t=0,W=1e-8: rel margin -0.004951
+beta=0.7: kappa_beta=0.179073  min relative margin over grid = 3.478e-15 at (t,W)=('0.0', '1.0e-8');  with 1.02*kappa_beta at t=0,W=1e-8: rel margin -0.006931
+beta=0.9: kappa_beta=0.0774264  min relative margin over grid = 4.199e-17 at (t,W)=('0.0', '1.0e-8');  with 1.02*kappa_beta at t=0,W=1e-8: rel margin -0.008911
+beta=0.97: kappa_beta=0.0269167  min relative margin over grid = 4.005e-18 at (t,W)=('0.0', '1.0e-8');  with 1.02*kappa_beta at t=0,W=1e-8: rel margin -0.009604
+beta=0.995: kappa_beta=0.00486863  min relative margin over grid = 4.456e-19 at (t,W)=('0.0', '1.0e-8');  with 1.02*kappa_beta at t=0,W=1e-8: rel margin -0.009851

@@ -1,0 +1,25 @@
+beta=0.1 n=26 atoms=6: uu/m 1.0012  au/(kW) 1.702  aa/(2k^2W) inf  res 4.0e-13
+beta=0.5 n=35 atoms=2: uu/m 1.0020  au/(kW) 2.256  aa/(2k^2W) inf  res 2.8e-15
+beta=0.9 n=13 atoms=3: uu/m 1.1908  au/(kW) 5.649  aa/(2k^2W) inf  res 4.3e-13
+beta=0.97 n=25 atoms=5: uu/m 3.7900  au/(kW) 15.392  aa/(2k^2W) 654.234  res 2.7e-14
+beta=0.1 n=16 atoms=1: uu/m 1.3171  au/(kW) 1.429  aa/(2k^2W) inf  res 1.3e-14
+beta=0.5 n=32 atoms=8: uu/m 1.2489  au/(kW) 1.802  aa/(2k^2W) 4.641  res 6.0e-13
+beta=0.9 n=19 atoms=1: uu/m 1.7667  au/(kW) 5.443  aa/(2k^2W) inf  res 6.4e-12
+beta=0.97 n=13 atoms=1: uu/m 1.0049  au/(kW) 26.656  aa/(2k^2W) inf  res 3.7e-14
+beta=0.1 n=29 atoms=5: uu/m 1.2668  au/(kW) 1.426  aa/(2k^2W) 2.057  res 7.0e-15
+beta=0.5 n=17 atoms=4: uu/m 1.5429  au/(kW) 1.855  aa/(2k^2W) inf  res 4.3e-15
+beta=0.9 n=11 atoms=2: uu/m 5.5814  au/(kW) 6.053  aa/(2k^2W) inf  res 6.5e-15
+beta=0.97 n=12 atoms=2: uu/m 2.1796  au/(kW) 15.954  aa/(2k^2W) inf  res 1.4e-14
+beta=0.1 n=31 atoms=6: uu/m 1.0325  au/(kW) 1.417  aa/(2k^2W) 2.073  res 1.1e-14
+beta=0.5 n=34 atoms=7: uu/m 1.7484  au/(kW) 1.803  aa/(2k^2W) inf  res 7.5e-15
+beta=0.9 n=15 atoms=2: uu/m 1.8286  au/(kW) 5.453  aa/(2k^2W) inf  res 8.4e-15
+beta=0.97 n=16 atoms=3: uu/m 5.0849  au/(kW) 17.034  aa/(2k^2W) inf  res 7.2e-14
+beta=0.1 n=23 atoms=2: uu/m 1.0665  au/(kW) 1.420  aa/(2k^2W) inf  res 1.8e-14
+beta=0.5 n=18 atoms=2: uu/m 1.4873  au/(kW) 1.863  aa/(2k^2W) inf  res 1.8e-12
+beta=0.9 n=23 atoms=1: uu/m 1.0894  au/(kW) 5.549  aa/(2k^2W) inf  res 8.2e-14
+beta=0.97 n=35 atoms=3: uu/m 3.8104  au/(kW) 16.545  aa/(2k^2W) 310.096  res 3.0e-14
+beta=0.1 n=29 atoms=3: uu/m 1.0499  au/(kW) 1.417  aa/(2k^2W) 2.080  res 1.1e-14
+beta=0.5 n=25 atoms=3: uu/m 1.0197  au/(kW) 2.264  aa/(2k^2W) inf  res 4.2e-15
+beta=0.9 n=6 atoms=1: uu/m 1.1100  au/(kW) 7.057  aa/(2k^2W) inf  res 3.6e-15
+beta=0.97 n=31 atoms=2: uu/m 1.0694  au/(kW) 15.518  aa/(2k^2W) inf  res 5.1e-13
+overall: min unit-unit/m 1.0012; min atom-unit/(kappa W) 1.417; min atom-atom/(2kappa^2 maxW) 2.057; max res 6.4e-12

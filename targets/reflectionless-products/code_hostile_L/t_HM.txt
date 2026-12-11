@@ -1,0 +1,26 @@
+trial 1 kind 1 n=31 beta=0.5: double -1.901e-15 -> 50 digits -1.901e-15
+trial 2 kind 2 n=27 beta=0.99: double -1.050e-19 -> 50 digits -9.893e-20
+trial 10 kind 1 n=22 beta=0.99: double -4.441e-16 -> 50 digits -3.812e-16
+trial 16 kind 1 n=17 beta=0.3: double -4.772e-15 -> 50 digits -4.771e-15
+trial 19 kind 1 n=38 beta=0.1: double +2.220e-16 -> 50 digits -1.994e-16
+trial 22 kind 1 n=29 beta=0.5: double +1.110e-16 -> 50 digits -1.026e-21
+trial 28 kind 1 n=42 beta=0.3: double +3.469e-18 -> 50 digits -1.582e-19
+trial 34 kind 1 n=31 beta=0.3: double +6.661e-16 -> 50 digits -1.88e-24
+trial 37 kind 1 n=31 beta=0.5: double -1.288e-14 -> 50 digits -1.269e-14
+trial 40 kind 1 n=31 beta=0.99: double +2.487e-01 -> 50 digits -1.794e-33
+trial 43 kind 1 n=30 beta=0.3: double +1.110e-16 -> 50 digits -2.085e-19
+trial 46 kind 1 n=42 beta=0.5: double +3.469e-18 -> 50 digits -2.295e-24
+trial 54 kind 0 n=42 beta=0.99: double -5.905e-15 -> 50 digits -5.907e-15
+trial 55 kind 1 n=32 beta=0.3: double -1.110e-16 -> 50 digits -1.051e-17
+trial 62 kind 2 n=44 beta=0.1: double -2.220e-16 -> 50 digits -4.878e-16
+trial 70 kind 1 n=34 beta=0.9: double +1.694e-21 -> 50 digits -2.561e-26
+trial 76 kind 1 n=47 beta=0.5: double +3.331e-16 -> 50 digits -1.257e-16
+trial 79 kind 1 n=40 beta=0.99: double +1.511e-13 -> 50 digits -8.374e-25
+trial 82 kind 1 n=17 beta=0.1: double -6.939e-18 -> 50 digits -1.29e-17
+trial 88 kind 1 n=30 beta=0.7: double +1.388e-17 -> 50 digits -1.003e-24
+trial 97 kind 1 n=41 beta=0.3: double -1.110e-16 -> 50 digits -5.1e-16
+trial 103 kind 1 n=36 beta=0.99: double +9.812e-18 -> 50 digits -2.356e-24
+trial 104 kind 2 n=47 beta=0.99: double +1.110e-16 -> 50 digits -1.252e-16
+trial 106 kind 1 n=46 beta=0.3: double +0.000e+00 -> 50 digits -1.083e-18
+trial 108 kind 0 n=45 beta=0.7: double -4.441e-16 -> 50 digits -4.535e-16
+3000 trials: max double-precision increase +1.432e+00; flagged 927; rechecked 25; max rechecked (50 digits) -1.794e-33
