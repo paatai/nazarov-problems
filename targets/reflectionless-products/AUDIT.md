@@ -631,3 +631,16 @@ mean zero; numerical check to 4·10⁻¹⁵); Lemma Q.2 VALID; Theorem Q VALID W
 gives only an inequality; say "there exist" in (b₀), (c₀); add "ν ≠ 0, not a single atom" in the form asked); single atoms not needed — VALID; Lemma Q.7 VALID; Corollary Q
 VALID WITH FIXES (it never uses window uniqueness: equal masses and equal c are conclusions; δ_{0.1}/δ_{−0.1} valid); ℝ^d consequence VALID WITH FIXES (same hyperplanes,
 parallel slab).
+
+## Blind reconstruction Q (bc-01d7325e…, `blind_reconstruction_Q.md`, md5 10a37ead1a96a74e1134d08231075c7b), finished 2026-12-11 15:43 UTC — recorded by the coordinator
+Level 1, clean access. **R1–R3 PROVED.** R1 (the equivalence) via Γ_Ω(g) = −ℓ_ν(g) for mean-zero test functions inside a window; good windows and W^Ω need only
+restricted growth; the single-atom exclusion is not needed (a single atom wδ_p satisfies (a)–(c) with c = W_ν(p), with a non-unique minimizer in (c)). R2 (rigidity) also
+needs ν ≠ 0, which the setting gives (ν = 0, ν′ = δ₀ is a counterexample otherwise); its proof does not use Theorem windowmin: Theorem F makes the support unbounded, and
+analyticity of the field of ν − ν′ kills all its moments. R3 via R2, Theorem A and Theorem F.
+
+## Coordinator's verdict, seventeenth pass (2026-12-11 15:47 UTC)
+**VERIFIED (hostile audit Q: VALID WITH FIXES, wording/references; blind reconstruction Q, level 1: R1–R3 proved).** Verified by two passes: **Theorem Q** — for ν ≠ 0
+with restricted growth, k-reflectionless ⟺ window identity on every good window with one c ⟺ window minimality on every good window with one c (single atoms included);
+**Corollary Q** — two k-reflectionless measures (ν ≠ 0 not a single atom) agreeing off a compact set coincide, with equal constants; the ℝ^d consequence for product
+measures (same hyperplane direction, parallel slab), unless one is a weighted hyperplane. Required fixes: hostile F1–F5. Novelty: NEW AS FAR AS WE CAN TELL. **N060 stays
+PARTIAL:** open: an explicit full description. Paper version 15 writer launched.

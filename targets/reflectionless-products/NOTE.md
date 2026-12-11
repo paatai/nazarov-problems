@@ -1,3 +1,7 @@
+STATUS (2026-12-11 15:47 UTC): seventeenth pass VERIFIED (hostile Q + blind Q): variational characterization of ALL reflectionless measures on the line
+(reflectionless ⟺ window identity ⟺ window minimality, one constant) and rigidity (determined by the restriction off any compact set, unless a single atom).
+N060 PARTIAL (open: an explicit full description).
+
 STATUS (2026-12-11 14:33 UTC): sixteenth pass VERIFIED (hostile P + blind P): (H1) at finite ends of S in A′ ⟹ EVERY k-reflectionless measure satisfies (H1); all
 results assuming (H1) for reflectionless measures hold unconditionally (scope: not general σ-harmonic statements). N060 PARTIAL (open: full description).
 
