@@ -2156,6 +2156,9 @@ N129 (is A_∞ = 4? open for ratios > 2); N064 exact order of the length tail; N
 - N060 constructor L done (23:54 PT): CLAIMS (DG_{2κ_β²}) for every discrete periodic equilibrium (κ_β = (1−β)^{1/β}) via a monotone harmonic measure lemma
   (L.H) and merging monotonicity (L.9) ⟹ with Theorem 16.12: (NS) under (H1) FALSE. Hostile L (bc-8f240f8a…) and blind L (bc-752455d1…; R1–R6) launched
   (00:00 PT). If VERIFIED by ~01:15 PT: N060 update + paper v10 (writer + 2 audits) before final assembly.
+  Hostile L (00:13 PT): VALID WITH FIXES (minor). Blind L (00:16 PT): R1–R6 PROVED (own routes; R4 stronger). **VERIFIED → N060 twelfth pass** (00:20 PT):
+  **(NS) under (H1) is FALSE** (measures of Theorem ND satisfy (H1), PLG, ν(A″) > 0, bounded density); N060 PARTIAL (substantially stronger); AUDIT, NOTE, YAML,
+  sheet item (22), README updated. Paper v10 writer launched (00:21 PT, bc-12f5cbc0…).
 
 ## Next steps
 1. Process returns as above (record verdicts in AUDIT.md/NOTE.md/problems.yaml; sync problem PDFs; papers; audits; revisions; confirmations).
