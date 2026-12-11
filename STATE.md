@@ -1919,7 +1919,8 @@ any statement a writer adds beyond the verified list gets its own blind check be
   updated; paper v8 writer launched (14:55 PT, bc-14e6f10f…).
   Paper v8 written (15:53 PT; 72 pp.; main.tex 23e9d03f…, main.pdf 50c62dc3…): Theorem R (two-sided τ_C), Corollary S (formula fails), Theorem T (trapped
   reaction); §§10.7–10.10; † on Lemma 10.17, Remark 10.18(a),(c), Example 10.20 (‡ ramp), Proposition 10.22–Corollary 10.25; Problem 12.4 now asks for the 1/log γ.
-  Paper v8 audits 1 and 2 launched.
+  Paper v8 audits 1 (bc-6a8cd781…) and 2 (bc-740f22cc…) launched. Audit 2 (16:24 PT): PASS WITH FIXES (§1.11 'first bound' of Lemma early; N₀(B) ≥ B in Corollary S;
+  §12.3 'time integral of the trapped mass'). Awaiting audit 1.
   Checkpoint 10:00 PT: remote in sync; README intro/disks from the generator; nothing stalled; load ~0.3. Added N029 constructor F (10:10 PT, bc-9203ce27…):
   (OM_C) and question (a) for fixed λ ∈ (0,1) and every p (dimension-free gain or ε* → 0).
   N029 constructor F done (13:23 PT): (OM_C) with C = 3 (Theorem F1); gain from outside mass (F2); every body p < p_F(λ) (F2′); **question (a) for balls and
