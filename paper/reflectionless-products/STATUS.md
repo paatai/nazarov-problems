@@ -1,4 +1,10 @@
-## Version 9, revision 2 (coordinator, 2026-12-11 07:50 UTC) — awaiting confirmation by both auditors
+## Version 9: FINAL (2026-12-11 07:56 UTC) — both v9 auditors confirmed revision 2 (PASS, PASS)
+
+Audit 1 (`AUDIT_paper_1_v9.md`): revision 1 FAIL with one fix (the Theorem IP* marker), revision 2 PASS. Audit 2 (`AUDIT_paper_2_v9.md`): revision 1 PASS, revision 2
+PASS. Both rebuilt PDFs byte-identical to the committed one. Final files: `main.tex` md5 `14af7aba30ed65835be1b215b6092b0b`, `main.pdf` md5
+`a9ae7f5b94144cefa2c37400e93284ae`, 104 pages. Title unchanged. Version 9 adds Section 16 (the eleventh pass: the reduction of (NS) under (H1) to the gap law (LG)).
+
+## Version 9, revision 2 (coordinator, 2026-12-11 07:50 UTC) (confirmed)
 
 Confirmations of revision 1: audit 1 FAIL with one remaining fix (the marker sentence at the start of Section 16 must also mention the ‡ consequence of Theorem IP*
 in R^d, which Section 16 does not use; `AUDIT_paper_1_v9.md` md5 007e7cc22323877180a6b10e7424c5f4); audit 2 PASS, with one optional note (§1.12 still says the ninth

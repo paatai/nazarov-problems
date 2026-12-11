@@ -448,3 +448,54 @@ The diff touches only nine lines (67, 587, 3026, 3136, 3168, 3204, 3214 twice, 3
   * This is the standard usage of "reduce a question to", and "which it does not prove" already rules out reading it as an equivalence.
   * It could be aligned with the O4 wording at the next revision.
 * The other uses of "reduction" or "reduce" (the Section 16 title, lines 587, 3026, 3143 and 3247) are fine.
+
+## Confirmation of revision 2
+
+**Verdict: PASS.**
+
+* **Version checked.** Commit `77c6798a`; `main.tex` md5 `14af7aba30ed65835be1b215b6092b0b`; `main.pdf` md5 `a9ae7f5b94144cefa2c37400e93284ae`, 104 pages. HEAD's files are identical to those of `77c6798a`.
+* **Independence.** I did not open the other auditor's report or its scratch folder, and I ran no git write command.
+* **Scope of the revision.** The word diff from `08dabc3f` touches only lines 613 and 3026. The rest of `main.tex` is unchanged from revision 1, which I confirmed above.
+
+### Change 1: start of Section 16, line 3026
+
+The marker sentence now ends "…, marked ‡, and the consequence of Theorem IP* in \(\mathbb R^d\), also marked ‡, which we do not use."
+
+I checked the claim with `code_audit2_v9/rev2_markers.py` (output in `rev2_markers.txt`) and, for the two `thmL` statements in §1, by hand. The sentence is accurate and complete.
+
+* **Statements carry no marker, except the one named.** This holds for every result on the list:
+  * Lemmas `local`, `periodic`, `potential`, `periodiccrit`, `rearr`, `nomerge` and `countable`;
+  * Corollary `periodic`;
+  * Proposition `minrefl`;
+  * Theorem ND (lines 558–571).
+
+  The one exception is Theorem IP* (lines 509–511), whose \(\mathbb R^d\) consequence carries ‡ in the statement ("… isolated point of \(S\). ‡ Consequently, if \(m_{d-1}\otimes\nu\) is a reflectionless product measure, …"). The step proving that consequence in the proof of IP* is also marked ‡ (line 2603).
+* **Proofs carry no marker, except the ones named.** The listed proofs are those of Lemma `periodiccrit` and Theorem ND (lines 2953–2965); the proofs of the other listed lemmas, the corollary and the proposition carry no marker either. The only markers are the two ‡ steps the sentence names, at line 2857 (proof of `potential`) and line 2887 (proof of `periodiccrit`).
+* **"Which we do not use" is correct.** Section 16 uses Theorem IP* only on the line, in the proof of Theorem 16.12(a) at line 3157 ("every atom is an isolated point of \(S\)").
+
+### Change 2: §1.12, line 613
+
+The new sentence is: "The ninth version shows that the gap law (LG) for finite periodic configurations, which it does not prove, would imply that the first example after Theorem ND satisfies (H1), and so would refute the statement (NS) under (H1) (Theorem LG)."
+
+* The first example after Theorem ND (line 572) is Lebesgue measure plus atoms of weight \(2^{-j}\) at \(r_j+\mathbb Z\). This is the \(\nu_\star\) of Theorem 16.12(b), where \(\mu=m_1\) and \(M_\star=2\).
+* Theorem 16.12(b) concludes that, under (LG\(_\kappa\)), \(\nu\) satisfies (H1), its non-atomic part is absolutely continuous with a bounded density, and \(\nu(A'')>0\), "so (NS) is false". §17.1 agrees: "If one of these measures satisfies (H1), then (NS) is false".
+* So the sentence states exactly the conditional result, keeps "which it does not prove", and no longer reads as an equivalence. It is grammatical.
+
+### Clean build
+
+* **Setup.**
+  * fresh directory `/tmp/refl_v9r2_audit2_build_*` (`code_audit2_v9/rev2_builddir.txt`);
+  * `main.tex` taken from `git show 77c6798a:` (md5 `14af7aba…`);
+  * `SOURCE_DATE_EPOCH=1796791200 FORCE_SOURCE_DATE=1`;
+  * four `pdflatex` passes, each with exit code 0.
+* **Pass 4.**
+  * 0 errors;
+  * 0 warnings (the only match for "warning" is the `infwarerr` package banner);
+  * 0 undefined references;
+  * 0 overfull or underfull boxes;
+  * no `??`.
+* **Result.**
+  * 104 pages.
+  * Author is "Curated by Paata Ivanisvili"; Creator and Producer are empty.
+  * The md5 is `a9ae7f5b94144cefa2c37400e93284ae`, byte-identical to the committed `main.pdf` (`cmp`).
+  * Both new sentences render correctly in the `pdftotext` output.

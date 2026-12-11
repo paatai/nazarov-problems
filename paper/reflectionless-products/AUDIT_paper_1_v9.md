@@ -404,3 +404,41 @@ New scratch files in `code_audit1_v9/`:
 - `marker_envs.py`: maps each marker to its enclosing environment.
 - `apply_fix_rev1.py`: applies the remaining fix and asserts that the old
   string is unique.
+
+## Confirmation of revision 2
+
+Checked: commit 77c6798a, `main.tex` md5 14af7aba30ed65835be1b215b6092b0b,
+`main.pdf` md5 a9ae7f5b94144cefa2c37400e93284ae, 104 pages.
+
+The diff from 08dabc3f changes exactly two lines of `main.tex` (613 and 3026),
+extracted with `code_audit1_v9/rev1_diff.py`. I did not open the other
+auditor's report.
+
+### Result: PASS
+
+- **Change 1 (start of Section 16).** My remaining fix is applied verbatim:
+  the new string occurs once and the old string does not occur. The marker
+  sentence now names all three markers in the results that Section 16 lists
+  (Lemma `potential`, Lemma `periodiccrit`, and the R^d consequence of
+  Theorem IP*), and it says correctly that the last one is not used.
+- **Change 2 (§1.12, line 613).** Correct, and it does not overclaim.
+  - The new sentence states the implication in one direction, says that
+    (LG) is not proved, and cites Theorem 16.12.
+  - "The first example after Theorem ND" refers to the reference measure that
+    is Lebesgue measure plus atoms of weight 2^{-j} at the rationals. This is
+    the ν⋆ of Theorem 16.12(b), and the same referent as in the earlier
+    wording.
+  - Theorem 16.12(b) gives (H1) under (LG) for the measure of the limit
+    minimizer. Lemma `unique` (†) shows that every minimizer gives a
+    translate of it, and (H1) is invariant under translation, so the
+    sentence is exact.
+  - It agrees with the abstract, the introduction of Section 16 and §17.
+- **Build.** I ran four pdflatex passes on the committed `main.tex` in a fresh
+  /tmp directory with `SOURCE_DATE_EPOCH=1796791200 FORCE_SOURCE_DATE=1`:
+  - every pass exits with 0;
+  - 0 errors, 0 warnings, 0 undefined references, no overfull or underfull
+    boxes;
+  - 104 pages and no `??`;
+  - Author in the PDF metadata is "Curated by Paata Ivanisvili";
+  - the md5 is a9ae7f5b94144cefa2c37400e93284ae, identical to the committed
+    `main.pdf`.
