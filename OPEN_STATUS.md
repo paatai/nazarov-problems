@@ -7,266 +7,269 @@ Compiled by `scripts/build_open_status.py` from `catalog/openness/*.md`.
 
 Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 256).
 
+The column "Our progress" is not a literature verdict: it lists our verified attacks (hostile audit and blind reconstruction,
+recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 114 catalogued problems have one. Details are in the problem sheets.
+
 ## Summary
 
-| Problem | Short title | Status |
-|---|---|---|
-| ATT-anp-lp-relaxation-monotonicity | / P142-Q1: Is the $\varepsilon$-consensus time of asynchronous $\ell^p$-relaxation monotone in $p$? | STILL OPEN |
-| ATT-eiderman-nazarov-riesz-maximum-principle | / P118-Q1 (≈ P082-Q2 / P083-Q3): Maximum principle for Riesz potentials of positive densities below codimension one | STILL OPEN |
-| ATT-hns-endpoint-local-smoothing | Endpoint ($\varepsilon=0$) local smoothing for the wave equation | STILL OPEN |
-| ATT-nazarov-lebesgue-constants-ball-lower-bound | Lebesgue constants $\gtrsim\ln^nN$ for dilates of any bounded set containing a ball | STILL OPEN |
-| ATT-nazarov-shapiro-wat-conjecture | / P044-Q1: The WAT conjecture for composition operators on $H^2$ | STILL OPEN |
-| ATT-nps-doubling-index-conjecture | Average doubling index of Laplace eigenfunctions on surfaces (strong form ≡ P034-Q6 / P067-Q13 / P132-Q3) | STILL OPEN |
-| ATT-nsv-allocation-maxima-graph | / P037-Q7: Skeletons of the gravitational allocation for $N$ uniform points on the sphere (NSV Question 12.6) | STILL OPEN |
-| P004-Q3 | Kislyakov-type conjecture: Λ(p)-sets versus uniform log-integrability | STILL OPEN |
-| P004-Q5 | Sharp constant in Turán's lemma | STILL OPEN |
-| P004-Q6 | / P005-Q6: One-sided uncertainty principle for decay in distribution | STILL OPEN |
-| P005-Q1 | Sharp exponent in the Amrein–Berthier–Nazarov inequality (π/2 conjecture) | STILL OPEN |
-| P005-Q3 | Quantitative Zygmund theorem for a union of two Zygmund spectra | STILL OPEN |
-| P005-Q4 | Optimal exponent β* in the quantitative Zygmund theorem | STILL OPEN |
-| P005-Q5 | Semi-one-sided uniqueness without the logarithmic factor | STILL OPEN |
-| P006-Q1 | / P008: Can L_λ/log²λ converge for a polygon with an irrational slope? | STILL OPEN |
-| P006-Q2 | / P008: Do the almost-sure liminf and limsup coincide (ω = Ω)? | STILL OPEN |
-| P006-Q3 | / P008: Discrete versus continuous Dirichlet kernels for convex domains | STILL OPEN |
-| P007-Q1 | Littlewood-type L¹ inequality for 1-separated real frequencies on an interval of length exactly 1 | STILL OPEN |
-| P011-Q2 | are the five conditions independent? | STILL OPEN |
-| P011-Q3 | are the Green-potential sufficient conditions for the two-weight Hilbert transform necessary? | STILL OPEN |
-| P013-Q4 | characterize the measures that embed analytic vector functions | STILL OPEN |
-| P014-Q1 | Is U(𝕋) large for Bessel systems with ∫/ψ_j/ ≥ β? | STILL OPEN |
-| P014-Q2 | Is H^∞(𝔻) large in H²(𝔻)? | STILL OPEN |
-| P014-Q3 | Duality characterization of large spaces (believed false by the author) | STILL OPEN |
-| P014-Q4 | Is largeness determined by finite subsystems? | STILL OPEN |
-| P026-Q1 | Level sets of logarithmic potentials and the "ideal" bound /E/^c | STILL OPEN |
-| P030-Q2 | Mutual (non-)implications between four weak-boundedness conditions | STILL OPEN |
-| P031-Q1 | $\kappa(\rho)\to1$ as $\rho\to0$ in coarse equidistribution of the argument | STILL OPEN |
-| P031-Q2 | Marshall–Smith angular-mass inequality without univalence | STILL OPEN |
-| P034-Q1 | Remove the $\sqrt{\log\log\lambda}$ loss in the local asymmetry bound on smooth surfaces | STILL OPEN |
-| P034-Q2 | Can the quasiconformal map in $F=\varphi\,(U\circ h)$ be chosen bi-Lipschitz with controlled differential? | STILL OPEN |
-| P034-Q3 | At which scale does local quasisymmetry break? Can the $1/\log\lambda$ asymmetry occur at wavelength scale? | STILL OPEN |
-| P034-Q6 | / P067-Q13 / P132-Q3: Yau's conjecture, upper bound (surfaces: via mean doubling; all dimensions) | STILL OPEN |
-| P037-Q2 | Tail of the length of the gradient curve to the sink | STILL OPEN |
-| P037-Q4 | Tails of the number $N_z$ of neighbouring basins | STILL OPEN |
-| P037-Q6 | / P067-Q12: Almost-sure topological restrictions on finite parts of the skeleton | STILL OPEN |
-| P037-Q7 | Skeletons realized for $N$ uniform points on the sphere | STILL OPEN |
-| P038-Q2 | Real-variable proof of the Beurling–Malliavin "energy" theorem | STILL OPEN |
-| P039-Q1 | / P046-Q1 / P059-Q1: Global regularity or blow-up for supercritical dissipative SQG ($0<\alpha<\frac12$) | STILL OPEN |
-| P040-Q1 | / P067-Q15: Improve $c(\varepsilon)\gtrsim\varepsilon^{15}$ in the exponential concentration of $N(f_n)/n^2$ | STILL OPEN |
-| P040-Q2 | / P067-Q16: Variance $\sim bn^2$ and Gaussian fluctuations of $N(f_n)$ (Bogomolny–Schmit) | STILL OPEN |
-| P044-Q1 | The WAT conjecture | STILL OPEN |
-| P044-Q2 | Characterize the strongly asymptotically Toeplitz composition operators when $\varphi(0)\neq0$ | STILL OPEN |
-| P045-Q1 | Does the set of respectable matrix functions have nonempty interior in L^p? | STILL OPEN |
-| P046-Q2 | / P071-Q1: Finite-time blow-up for inviscid SQG from smooth data | STILL OPEN |
-| P046-Q4 | Continuity at $t=0$ in $H^r$, $0<r<\frac12$, for the critical fractal Burgers equation | STILL OPEN |
-| P051-Q2 | a transport proof of the sharp dilation inequalities | STILL OPEN |
-| P052-Q1 | Exact rate of decay of \(\mathrm{Fav}(\mathcal K_n)\) | STILL OPEN |
-| P053-Q1 | / P083-Q1 / P097-Q1 / P104-Q2 / P108-Q1 / P110-Q2 / P111-Q1: Mateu–Prat–Verdera conjecture for non-integer \(s\) | STILL OPEN |
-| P054-Q1 | Uniformly bounded orthonormal basis of span{e^{iξ_j x}} after a bounded change of density | STILL OPEN |
-| P057-Q1 | Structure of the Bernstein extremal entire function (Conjecture 7.1) | STILL OPEN |
-| P057-Q2 | Closed form of the Bernstein constant μ(p) | STILL OPEN |
-| P058-Q2 | Is μ_a ∗ μ_b absolutely continuous when d_a + d_b > 1 and log b/log a ∉ ℚ? | STILL OPEN |
-| P058-Q3 | Lebesgue measure of C_a + λC_b (Peres–Shmerkin question) and the Pisot case | STILL OPEN |
-| P058-Q4 | Packing measure of C_a + C_b in the subcritical case | STILL OPEN |
-| P064-Q1 | / P067-Q1: Asymptotic normality of $n(R,h)$ for every $h\in C^1_0$ | STILL OPEN |
-| P064-Q2 | / P067-Q2: Is $R^\alpha\sigma(R,h)\to\infty$ sufficient for normality when $h\in C^\alpha_0$? | STILL OPEN |
-| P064-Q3 | / P067-Q3: Normality for $h\in C^\alpha\cap L^2_0$, $-1<\alpha<0$ | STILL OPEN |
-| P065-Q2 | Range of validity of Hypothesis Sph(p, d) | STILL OPEN |
-| P067-Q10 | Zeros as weakly correlated perturbations of the lattice | STILL OPEN |
-| P067-Q14 | Sharp asymptotic upper bound for the number of nodal components of spherical harmonics | STILL OPEN |
-| P067-Q18 | (Question 6.2): Mean number of large nodal components (diameter $\asymp n^{-\alpha}$) | STILL OPEN |
-| P067-Q7 | Tsirelson's moderate deviations under the natural condition $t/r\to0$ | STILL OPEN |
-| P067-Q8 | Large and huge deviations for smooth linear statistics ($t\gtrsim r$) | STILL OPEN |
-| P068-Q2 | / P076-Q2: fixed points of the projection body operator | STILL OPEN |
-| P073-Q1 | / P137-Q2 / P137-Q9: Bonnesen–Klee uniqueness from maximal sections and projections in odd dimensions | STILL OPEN |
-| P073-Q2 | / P137-Q1: constant maximal sections together with constant projections | STILL OPEN |
-| P075-Q1 | / P092-Q1: Unboundedness of the \(s\)-Riesz transform of \(s\)-dimensional measures for non-integer \(s\in(1,d-1)\) | STILL OPEN |
-| P077-Q2 | can one bump only one weight? | STILL OPEN |
-| P082-Q2 | / P083-Q3 / P118-Q1: Maximum principle for Riesz transforms below codimension 1 | STILL OPEN |
-| P086-Q1 | Rectifiability from a bounded \(n\)-Riesz transform in codimension > 1, non-AD-regular version | STILL OPEN |
-| P087-Q3 | does the Bellman function B with properties (27) exist? | STILL OPEN |
-| P089-Q2 | / P107-Q2: is \((p/(p-1))^{1/p}\) sharp for the uncentered maximal function on \(\mathbb R\) and over parallelepipeds? | STILL OPEN |
-| P090-Q2 | Sharp exponent in the distributional inequality for Rademacher Fourier series | STILL OPEN |
-| P091-Q1 | Flatness of AD-regular reflectionless measures for the \(n\)-Riesz transform (higher-dimensional Jaye–Nazarov scheme) | STILL OPEN |
-| P094-Q1 | An AD-regular purely unrectifiable measure with bounded \(\bar z/z^2\) singular integral? | STILL OPEN |
-| P096-Q1 | A probabilistic proof of the conditional-gauge upper bound (reverse Jensen) | STILL OPEN |
-| P097-Q2 | Measures in \(\mathbb C\) whose principal-value Cauchy transform vanishes a.e. on the measure | STILL OPEN |
-| P099-Q3 | / P109-Q2: a Bellman function for the weighted weak-type estimate (sharp supersolution; Monge–Ampère problem for \(\mathbf B_Q\)) | STILL OPEN |
-| P104-Q3 | Growth at infinity of nonzero reflectionless measures for \(R^s\), \(1<s<d-1\) | STILL OPEN |
-| P107-Q1 | the true dependence of \(A(n,p,\lambda)-1\) on the dimension \(n\) and on \(\lambda\) | STILL OPEN |
-| P108-Q2 | Does boundedness of all homogeneous odd CZOs imply the Wolff energy bound? | STILL OPEN |
-| P110-Q4 | Structure of \(\varphi\)-symmetric measures | STILL OPEN |
-| P111-Q2 | Full description of reflectionless measures for \(R^s\), \(s\in(d-1,d)\), without the growth condition | STILL OPEN |
-| P113-Q1 | Spectrum of uniform density zero for a function supported on a set of finite measure | STILL OPEN |
-| P114-Q2 | better matrix-weighted estimates for (positive) sparse operators | STILL OPEN |
-| P117-Q1 | Improved Beckner inequalities on the Hamming cube for p ∈ (1,2) \ {3/2} | STILL OPEN |
-| P117-Q2 | Sharp constant in the L^p Poincaré inequality on the cube, 1 < p < 2 | STILL OPEN |
-| P120-Q4 | Is the two-point Bellman condition necessary for gradient inequalities on the cube? | STILL OPEN |
-| P121-Q1 | Exponentially many maximal self-avoiding paths (non-directed case) | STILL OPEN |
-| P121-Q2 | Countable value sets and unbounded weights | STILL OPEN |
-| P125-Q2 | Heat smoothing conjecture (Mendel–Naor), real-valued case | STILL OPEN |
-| P126-Q1 | Sharpness of the chemotactic half-time bound $\tau_C\lesssim L^2/\gamma+\log\gamma$ | STILL OPEN |
-| P126-Q2 | $\gamma$-free $L^1\to L^\infty$ bound for the Fokker–Planck flow with the flat-top logarithmic potential | STILL OPEN |
-| P127-Q1 | Order of growth of $\operatorname{Var}N(f_n)$ (Bogomolny–Schmit: $n^{2\pm\epsilon}$) | STILL OPEN |
-| P130-Q1 | / P137-Q8: the fifth Busemann–Petty problem | STILL OPEN |
-| P130-Q2 | the eighth Busemann–Petty problem | STILL OPEN |
-| P132-Q1 | Is the boundary doubling index uniformly bounded in Lipschitz domains? | STILL OPEN |
-| P134-Q1 | Bounded decaying solutions of $(Ax)'=-x+\mathcal G(x)$ that are not small in $H^1$ | STILL OPEN |
-| P134-Q2 | Backward uniqueness for $(Ax)'=-x+\mathcal G(x)$ under the smoothness condition (1.2) | STILL OPEN |
-| P134-Q3 | Can backward uniqueness fail for Lipschitz $\mathcal G$ with small Lipschitz constant? | STILL OPEN |
-| P134-Q4 | Existence of large-amplitude Boltzmann shock profiles (the "structure problem") | STILL OPEN |
-| P135-Q1 | the exact constant \(c\) in \(\mathbb B=c\,\Phi\) on \([\sqrt3,\infty)\) (Chang–Wilson–Wolff Bellman function) | STILL OPEN |
-| P135-Q2 | what is \(\mathbb B\) on \((1,\sqrt3)\)? | STILL OPEN |
-| P137-Q3 | Gardner's Problem 7.6 (existence): constant perimeters of central sections | STILL OPEN |
-| P137-Q4 | Gardner's Problem 7.6 (uniqueness) | STILL OPEN |
-| P137-Q5 | the planar Barker–Larman problem | STILL OPEN |
-| P137-Q7 | the Koldobsky–Paouris–Zymonopoulou conjecture (Busemann's inequality for k-intersection bodies) | STILL OPEN |
-| P139-Q2 | the sharp constant in NRY's auxiliary inequality (**) (suspected 1/12) | STILL OPEN |
-| P140-Q1 | the Blaschke–Lebesgue problem in dimensions n ≥ 3 | STILL OPEN |
-| P142-Q1 | Monotonicity in p of the ε-consensus time (absolute constant) | STILL OPEN |
-| P144-Q1 | restricted versions of the homothety conjecture for bodies of flotation (symmetric planar global case) | STILL OPEN |
-| P144-Q2 | a continuum of affinely inequivalent non-elliptic solutions | STILL OPEN |
-| W001-Q10 | Joel Shapiro's question: [z^n] f(z)^n → 0 for self-maps of the disc (WAT conjecture, k = 0) | STILL OPEN |
-| W001-Q11 | Does ∫ f ḡ = 0 hold for integrable f, g with disjoint spectra and /f//g/ integrable? | STILL OPEN |
-| W001-Q2 | Dividing an equilateral triangle into n congruent (possibly disconnected) polygons | STILL OPEN |
-| W001-Q3 | Almost periodicity at the centre from almost periodicity on the circle | STILL OPEN |
-| W001-Q5 | Uniform Zygmund-type inequality for random sparse spectra, /A/ = n^p, 1/2<p<1 | STILL OPEN |
-| W001-Q6 | Turán's lemma with exponent B(/E/)n, B(0+)=0, when E has small measure | STILL OPEN |
-| W001-Q7 | Uniform L^∞ bound for the forced constant-coefficient dyadic chain | STILL OPEN |
-| W001-Q9 | Weak (1,1) bound for the "fancy" maximal function sup_t Σ_k A(f_k, x, λ_k t) | STILL OPEN |
-| ATT-cnp-extended-permanence-conjecture | / P066-Q3 (with P066-Q1, P066-Q2, P066-Q4): Extended Permanence Conjecture for endotactic mass-action systems | PARTIALLY SOLVED |
-| ATT-fnrz-intersection-body-fixed-periodic | / P068-Q1 / P076-Q1: Fixed and periodic points of the intersection body operator | PARTIALLY SOLVED |
-| ATT-jaye-nazarov-reflectionless-rigidity | / P092-Q2 / P104-Q1: Rigidity of reflectionless measures for the $s$-Riesz transform | PARTIALLY SOLVED |
-| ATT-kns-schwartz-convergent-interpolation | / P138-Q1: Schwartz-convergent interpolation formulas for supercritical uniqueness pairs | PARTIALLY SOLVED |
-| ATT-lyons-nazarov-factor-iid-perfect-matchings | / P061-Q4: Which Cayley graphs have a factor-of-i.i.d. perfect matching? | PARTIALLY SOLVED |
-| ATT-nazarov-sodin-nodal-component-questions | Large components and component-count variance for random nodal sets (Sodin's lecture notes) | PARTIALLY SOLVED |
-| ATT-nsv-allocation-basin-neighbours | / P037-Q3 / P037-Q5: Mean number of neighbouring basins ($8/3$) and of basins at a maximum ($8$) | PARTIALLY SOLVED |
-| P004-Q1 | / P005-Q2: Zeros of exponential sums with bounded complex frequencies in discs of radius δl | PARTIALLY SOLVED |
-| P004-Q4 | Havin's question: log-integrability for Zygmund-lacunary spectra | PARTIALLY SOLVED |
-| P011-Q1 | two-weight L^p (p ≠ 2) bounds for the Haar multiplier family: is the copied list equivalent? | PARTIALLY SOLVED |
-| P037-Q1 | / P067-Q9: Matching or transport to GEF zeros (and to $\mathcal S$, $\mathcal G$) with tails $e^{-cR^4}$ | PARTIALLY SOLVED |
-| P037-Q3 | / P067-Q11 (first part): $\mathbb EN_z=8/3$ | PARTIALLY SOLVED |
-| P037-Q5 | / P067-Q11 (second part): Number $M$ of basins meeting at a local maximum: mean $8$ and tails | PARTIALLY SOLVED |
-| P039-Q2 | Sharpness of the KNV double-exponential gradient bound for critical SQG | PARTIALLY SOLVED |
-| P043-Q1, | P077-Q1: real-variable two-weight characterization for Calderón–Zygmund operators (background) | PARTIALLY SOLVED |
-| P046-Q3 | Uniqueness of rough-data ($L^p$) solutions of the critical fractal Burgers equation | PARTIALLY SOLVED |
-| P047-Q1 | Bernoulli-factory rate (Δ_n)^α for integer α (Zygmund case) | PARTIALLY SOLVED |
-| P047-Q2 | Bernoulli factories with a finite α-th moment of the number of tosses | PARTIALLY SOLVED |
-| P049-Q1 | Multidimensional curvature-type criterion for \(L^2\)-boundedness of Riesz transforms | PARTIALLY SOLVED |
-| P058-Q1 | Dimension of convolutions of arbitrary self-similar measures (correlation dimension) | PARTIALLY SOLVED |
-| P061-Q1 | Factor-of-IID chromatic number of regular trees | PARTIALLY SOLVED |
-| P061-Q4 | Is the Cayley graph of ℤ the only Cayley graph without an FIID perfect matching? | PARTIALLY SOLVED |
-| P061-Q5 | Limiting independence ratio of random regular graphs | PARTIALLY SOLVED |
-| P062-Q1 | Radial L^p multiplier characterization for all d ≥ 2, 1 < p < 2d/(d+1) | PARTIALLY SOLVED |
-| P065-Q1 | Cone Bochner–Riesz conjecture (a) and its weak-type endpoint (b) | PARTIALLY SOLVED |
-| P066-Q2 | Extended Persistence Conjecture (endotactic κ-variable systems) | PARTIALLY SOLVED |
-| P066-Q3 | Extended Permanence Conjecture (endotactic κ-variable mass-action / power-law systems) | PARTIALLY SOLVED |
-| P067-Q6 | Exact constants in the Jancovici–Lebowitz–Manificat law | PARTIALLY SOLVED |
-| P068-Q1 | / P076-Q1: fixed and periodic points of the intersection body operator (Lutwak; FNRZ) | PARTIALLY SOLVED |
-| P085-Q1 | Hofmann's local Tb problem without buffering, super-duality range | PARTIALLY SOLVED |
-| P089-Q1 | Lerner's inequality for the centered maximal function (\(n=1\), \(n=2\), and \(n\ge3\) with \(1<p<n/(n-2)\)) | PARTIALLY SOLVED |
-| P092-Q2 | / P104-Q1: Classification of reflectionless measures for the \(s\)-Riesz transform | PARTIALLY SOLVED |
-| P099-Q2 | does allowing multipliers \(/\varepsilon_J/\le1\) instead of \(\pm1\) change the weighted weak-type norm? | PARTIALLY SOLVED |
-| P100-Q1 | Is the nodal domain containing the origin a.s. of finite volume? Tails of $\operatorname{vol}(G_0)$ | PARTIALLY SOLVED |
-| P100-Q2 | Variance of the total number of nodal components for tame ensembles on manifolds | PARTIALLY SOLVED |
-| P100-Q3 | Exponential concentration of the number of nodal components | PARTIALLY SOLVED |
-| P112-Q1 | Sample complexity of worst-case trace reconstruction | PARTIALLY SOLVED |
-| P114-Q3 | does scalar sparse domination imply convex body domination? | PARTIALLY SOLVED |
-| P120-Q2 | Best constants c_p, T_p in the L^p Poincaré/Sobolev inequalities on the cube, 1 ≤ p < 2 | PARTIALLY SOLVED |
-| P129-Q1 | Lebesgue constants of Leja points in the complex plane | PARTIALLY SOLVED |
-| P131-Q1 | Uniqueness of global solutions (one force, one solution) in weak disorder | PARTIALLY SOLVED |
-| P131-Q2 | Factorization formula in the fully continuous setting | PARTIALLY SOLVED |
-| P131-Q3 | Tails of Φ = −ln Z^∞ and growth of the moments of Z^∞ | PARTIALLY SOLVED |
-| P132-Q2 | Boundary uniqueness conjecture (Lin) for harmonic functions in Lipschitz domains | PARTIALLY SOLVED |
-| P138-Q1 | Schwartz-convergent interpolation formula for supercritical pairs | PARTIALLY SOLVED |
-| P139-Q3 | other size functionals and other pairs of centers (A25 in general) | PARTIALLY SOLVED |
-| P142-Q2 | Convergence time to the p-harmonic extension with boundary | PARTIALLY SOLVED |
-| ATT-gmn-gelfand-jet-extremal-bound | / P124-Q1: Sharp $L^\infty$ bound for the extremal solution of the Gelfand turbulent-jet problem | UNCLEAR |
-| ATT-nps-higher-dim-positivity-volume | / P034-Q4: Optimal positivity volume of harmonic functions in terms of the doubling exponent, $n\ge3$ | UNCLEAR |
-| P001-Q1 | Reinhardt's problem (the smoothed octagon is the worst packer) | UNCLEAR |
-| P009-Q2 | is the strong (A_{p,0}) condition sufficient for anything when dim E = ∞? | UNCLEAR |
-| P017 | (note; no catalogued question): open remarks in the 1995 preprint of the complete Turán lemma on 𝕋 | UNCLEAR |
-| P018-Q2 | is solvability of the (interpreted) Bellman equation necessary or sufficient? | UNCLEAR |
-| P022-Q1 | Bounding the Bang degree by the degree or by the Bernstein degree | UNCLEAR |
-| P022-Q2 | Calculus of the Bang degree | UNCLEAR |
-| P022-Q3 | Invariance of the Bang degree under real-analytic diffeomorphisms | UNCLEAR |
-| P024-Q1 | operators that almost intertwine two singular unitary operators | UNCLEAR |
-| P026-Q2 | Disc version with capacity | UNCLEAR |
-| P026-Q3 | Constructive proof and sharp quantitative form of Beurling's theorem | UNCLEAR |
-| P028-Q1 | Jacobi counterpart of Simon's higher-order Szegő conjecture via ⟨A(J₀)dj, dj⟩ | UNCLEAR |
-| P032-Q1 | the Iwaniec conjecture ‖B‖_{L^p→L^p} = p* − 1 for the Beurling–Ahlfors transform | UNCLEAR |
-| P032-Q2 | how to use Burkholder's function without subordination | UNCLEAR |
-| P034-Q4 | Optimal lower bound for $\operatorname{Vol}\{u>0\}$ in terms of doubling for harmonic functions, $n\ge3$ (and asymmetry of eigenfunctions in dimension $\ge3$) | UNCLEAR |
-| P038-Q1 | Common approach to BM1 (positive majorants) and BM2 (majorants vanishing on Λ) | UNCLEAR |
-| P048-Q1 | Erdős–Herzog–Piranian lemniscate conjecture | UNCLEAR |
-| P051-Q1 | deriving the sharp dimensional dilation inequality from the dimension-free one | UNCLEAR |
-| P052-Q3 | Beating the \(n^{-1/4}\) barrier for the upper bound | UNCLEAR |
-| P055-Q1 | symmetric Mahler conjecture | UNCLEAR |
-| P061-Q2 | Invariant random χ-colourings of Cayley graphs (Lyons–Schramm) | UNCLEAR |
-| P062-Q2 | Sogge's local smoothing conjecture | UNCLEAR |
-| P066-Q1 | Persistence Conjecture (weakly reversible mass-action systems are persistent) | UNCLEAR |
-| P066-Q4 | Global Attractor Conjecture (Horn 1974) | UNCLEAR |
-| P067-Q19 | Nodal components of high-energy eigenfunctions on a perturbed sphere | UNCLEAR |
-| P069-Q3 | A direct proof that \(A_2\) implies Helson–Szegő | UNCLEAR |
-| P077-Q3 | how can one bump general (non-absolutely-continuous) measures? | UNCLEAR |
-| P082-Q1 | / P110-Q1: David–Semmes problem in codimension > 1 (AD-regular case) | UNCLEAR |
-| P087-Q1 | the one-sided (separated) bump conjecture | UNCLEAR |
-| P087-Q2 | can the ε-integrability restriction in Theorem 3.1 be removed? | UNCLEAR |
-| P090-Q1 | Range of Gaussian Taylor series in the critical regime (Question 1.4) | UNCLEAR |
-| P103-Q1 | what information is lost when Calderón–Zygmund operators are replaced by sparse operators? | UNCLEAR |
-| P110-Q3 | Direct proof of the implications between square-function and SIO boundedness | UNCLEAR |
-| P120-Q1 | Sharp L¹ Poincaré constant √(2/π) on the Hamming cube | UNCLEAR |
-| P124-Q1 | A uniform upper bound for the extremal solution of the Gelfand problem with strong advection, for general nonlinearities | UNCLEAR |
-| P125-Q1 | Weissler's conjecture on the Hamming cube (complex hypercontractivity, p < q) | UNCLEAR |
-| P128-Q1 | Landis' conjecture (sharp exponential form) for real potentials in the plane | UNCLEAR |
-| P128-Q2 | Landis' conjecture for real potentials in dimensions $n\ge3$ | UNCLEAR |
-| W001-Q1 | The positivity set of a harmonic polynomial in R^3 is not polynomially small | UNCLEAR |
-| ATT-lyons-nazarov-measurable-chromatic-free-group | Measurable chromatic number of the free-group shift graph | SOLVED |
-| ATT-nazarov-bitree-partial-energy | Partial energy without total energy on the bi-tree | SOLVED |
-| ATT-nazarov-density-square-function-wolff | Square function of density differences vs. Wolff energy for non-integer $s$ | SOLVED |
-| ATT-nazarov-peller-weak-type-lipschitz | Weak-type Lipschitz estimate for operator functions (Nazarov–Peller conjecture) | SOLVED |
-| ATT-nazarov-shapiro-adjoint-toeplitz | / P044-Q3: Is the adjoint of a composition operator strongly asymptotically Toeplitz? | SOLVED |
-| ATT-nazarov-sodin-gef-hole-forbidden-region | / P067-Q4: Forbidden region for Gaussian entire function zeros on the hole event | SOLVED |
-| ATT-nazarov-treil-matrix-factorization-extrapolation | / P009-Q3: Jones factorization and Rubio de Francia extrapolation for matrix $\mathcal A_p$ weights | SOLVED |
-| ATT-nazarov-zvavitch-rotation-invariant-surface-area | Maximal $\gamma_p$-surface area of convex bodies | SOLVED |
-| ATT-ntv-analytic-vs-antianalytic-carleson | / P013-Q3: Analytic vs. anti-analytic operator Carleson embeddings | SOLVED |
-| ATT-ntv-two-weight-hilbert-t1 | / P069-Q2: Two-weight T1 theorem for the Hilbert transform | SOLVED |
-| P004-Q2 | Level sets of Cauchy integrals of measures: projections and capacity | SOLVED |
-| P009-Q1 | the exact Bellman function of the dyadic Carleson embedding theorem | SOLVED |
-| P009-Q3 | matrix Jones factorization and Rubio de Francia extrapolation | SOLVED |
-| P013-Q1 | sharp dimensional growth of the vector dyadic Carleson embedding | SOLVED |
-| P013-Q2 | the harmonic (Poisson) embedding instead of the dyadic one | SOLVED |
-| P013-Q3 | a measure that embeds analytic but not antianalytic vector functions | SOLVED |
-| P016-Q1 | Busemann–Petty problem in ℝ^4 | SOLVED |
-| P018-Q1 | solve the Bellman equation for the two-weight inequality (3.1) | SOLVED |
-| P024-Q2 | the NTV conjecture for the two-weight Hilbert transform (background) | SOLVED |
-| P025-Q1 | Milman's question on ψ₂-directions | SOLVED |
-| P027-Q1 | (1.3) without unconditionality | SOLVED |
-| P030-Q1 | Principal values for general CZOs on nonhomogeneous spaces | SOLVED |
-| P034-Q5 | Sharp exponent $k$ in the local Courant (Donnelly–Fefferman) volume bound | SOLVED |
-| P044-Q3 | Is the adjoint $C_\varphi^*$ strongly asymptotically Toeplitz for every non-rotation $\varphi$? | SOLVED |
-| P048-Q2 | Error term below n^{1/2} in /L/ ≤ 2n + O(n^{7/8}) | SOLVED |
-| P052-Q2 | Does \(\mathrm{Fav}(\mathcal K_n)\) decay like \(n^{-1}\)? | SOLVED |
-| P058-Q5 | Furstenberg's projection question for the one-dimensional Sierpiński gasket | SOLVED |
-| P060-Q1 | / P088-Q1: Is the Lipschitz double operator integral bounded from $\mathbf S_1$ to $\mathbf S_{1,\infty}$? (the Nazarov–Peller conjecture) | SOLVED |
-| P061-Q3 | Borel/measurable König theorem for 3-regular bipartite graphs | SOLVED |
-| P061-Q6 | Szegedy's conjecture: independent-set densities in G_{n,d} = FIID densities on T_d | SOLVED |
-| P067-Q17 | (Question 6.1): Upper excursion sets $\{f_n>\varepsilon\}$ have no macroscopic components | SOLVED |
-| P067-Q4 | Number of zeros conditioned on the hole event | SOLVED |
-| P067-Q5 | Hole probability for general domains and the dependence of $\kappa(G)$ on $G$ | SOLVED |
-| P069-Q1 | Is the pivotal condition necessary for two-weight boundedness of the Hilbert transform? | SOLVED |
-| P069-Q2 | Two-weight T1 theorem for the Hilbert transform with no extra assumptions | SOLVED |
-| P071-Q2 | Unbounded growth of a high Sobolev norm for SQG | SOLVED |
-| P083-Q2 | Power-type instead of logarithmic dependence on the number of large-density scales | SOLVED |
-| P099-Q1 | / P109-Q1: is \([w]_{A_1}\log[w]_{A_1}\) sharp for the weighted weak-type norm (Hilbert transform; dyadic martingale transforms)? | SOLVED |
-| P102-Q1 | Haagerup-tensor triple operator integrals, $\mathbf S_p\times\mathbf S_q\to\mathbf S_r$ when $\frac1p+\frac1q>\frac12$ | SOLVED |
-| P102-Q2 | Hilbert–Schmidt Lipschitz estimate for Lipschitz functions of noncommuting pairs | SOLVED |
-| P108-Q3 | Integer-dimensional analogue: is the Girela-Sarrión \(\beta\)-condition necessary? | SOLVED |
-| P114-Q1 | the matrix \(A_2\) conjecture (linear bound for CZOs on \(L^2(W)\)) | SOLVED |
-| P116-Q1 | Grünbaum's inequality for sections (Fradelizi–Meyer–Yaskin question) | SOLVED |
-| P120-Q3 | Discrete surface-measure constant σ(p) (is σ(1) = 1?) | SOLVED |
-| P137-Q6 | Lutwak's question IK = cK | SOLVED |
-| P139-Q1 | the sharp constant D_n for c(Ω) − c(∂Ω) in higher dimensions | SOLVED |
-| W001-Q4 | The Salem (Ingham) inequality in L^p, 0<p<2, for spectra with huge gaps | SOLVED |
-| W001-Q8 | Is every F_σδ subset of the circle a set of convergence of a power series? | SOLVED |
+| Problem | Short title | Status | Our progress |
+|---|---|---|---|
+| ATT-anp-lp-relaxation-monotonicity | / P142-Q1: Is the $\varepsilon$-consensus time of asynchronous $\ell^p$-relaxation monotone in $p$? | STILL OPEN | N217: answered (disproved) |
+| ATT-eiderman-nazarov-riesz-maximum-principle | / P118-Q1 (≈ P082-Q2 / P083-Q3): Maximum principle for Riesz potentials of positive densities below codimension one | STILL OPEN | N047: partial |
+| ATT-hns-endpoint-local-smoothing | Endpoint ($\varepsilon=0$) local smoothing for the wave equation | STILL OPEN | — |
+| ATT-nazarov-lebesgue-constants-ball-lower-bound | Lebesgue constants $\gtrsim\ln^nN$ for dilates of any bounded set containing a ball | STILL OPEN | N223: partial |
+| ATT-nazarov-shapiro-wat-conjecture | / P044-Q1: The WAT conjecture for composition operators on $H^2$ | STILL OPEN | N166: answered |
+| ATT-nps-doubling-index-conjecture | Average doubling index of Laplace eigenfunctions on surfaces (strong form ≡ P034-Q6 / P067-Q13 / P132-Q3) | STILL OPEN | — |
+| ATT-nsv-allocation-maxima-graph | / P037-Q7: Skeletons of the gravitational allocation for $N$ uniform points on the sphere (NSV Question 12.6) | STILL OPEN | N069: partial |
+| P004-Q3 | Kislyakov-type conjecture: Λ(p)-sets versus uniform log-integrability | STILL OPEN | — |
+| P004-Q5 | Sharp constant in Turán's lemma | STILL OPEN | N129: partial |
+| P004-Q6 | / P005-Q6: One-sided uncertainty principle for decay in distribution | STILL OPEN | N130: partial |
+| P005-Q1 | Sharp exponent in the Amrein–Berthier–Nazarov inequality (π/2 conjecture) | STILL OPEN | N131: partial |
+| P005-Q3 | Quantitative Zygmund theorem for a union of two Zygmund spectra | STILL OPEN | N132: partial |
+| P005-Q4 | Optimal exponent β* in the quantitative Zygmund theorem | STILL OPEN | N133: partial |
+| P005-Q5 | Semi-one-sided uniqueness without the logarithmic factor | STILL OPEN | N134: partial |
+| P006-Q1 | / P008: Can L_λ/log²λ converge for a polygon with an irrational slope? | STILL OPEN | N135: answered |
+| P006-Q2 | / P008: Do the almost-sure liminf and limsup coincide (ω = Ω)? | STILL OPEN | N136: answered |
+| P006-Q3 | / P008: Discrete versus continuous Dirichlet kernels for convex domains | STILL OPEN | N137: answered |
+| P007-Q1 | Littlewood-type L¹ inequality for 1-separated real frequencies on an interval of length exactly 1 | STILL OPEN | N138: partial |
+| P011-Q2 | are the five conditions independent? | STILL OPEN | N005: answered (disproved) |
+| P011-Q3 | are the Green-potential sufficient conditions for the two-weight Hilbert transform necessary? | STILL OPEN | N006: answered |
+| P013-Q4 | characterize the measures that embed analytic vector functions | STILL OPEN | — |
+| P014-Q1 | Is U(𝕋) large for Bessel systems with ∫/ψ_j/ ≥ β? | STILL OPEN | — |
+| P014-Q2 | Is H^∞(𝔻) large in H²(𝔻)? | STILL OPEN | N140: answered |
+| P014-Q3 | Duality characterization of large spaces (believed false by the author) | STILL OPEN | N141: partial |
+| P014-Q4 | Is largeness determined by finite subsystems? | STILL OPEN | N142: partial |
+| P026-Q1 | Level sets of logarithmic potentials and the "ideal" bound /E/^c | STILL OPEN | N146: answered |
+| P030-Q2 | Mutual (non-)implications between four weak-boundedness conditions | STILL OPEN | N036: answered |
+| P031-Q1 | $\kappa(\rho)\to1$ as $\rho\to0$ in coarse equidistribution of the argument | STILL OPEN | N061: answered |
+| P031-Q2 | Marshall–Smith angular-mass inequality without univalence | STILL OPEN | N062: partial |
+| P034-Q1 | Remove the $\sqrt{\log\log\lambda}$ loss in the local asymmetry bound on smooth surfaces | STILL OPEN | — |
+| P034-Q2 | Can the quasiconformal map in $F=\varphi\,(U\circ h)$ be chosen bi-Lipschitz with controlled differential? | STILL OPEN | N082: partial |
+| P034-Q3 | At which scale does local quasisymmetry break? Can the $1/\log\lambda$ asymmetry occur at wavelength scale? | STILL OPEN | N083: partial |
+| P034-Q6 | / P067-Q13 / P132-Q3: Yau's conjecture, upper bound (surfaces: via mean doubling; all dimensions) | STILL OPEN | — |
+| P037-Q2 | Tail of the length of the gradient curve to the sink | STILL OPEN | N064: partial |
+| P037-Q4 | Tails of the number $N_z$ of neighbouring basins | STILL OPEN | N066: partial |
+| P037-Q6 | / P067-Q12: Almost-sure topological restrictions on finite parts of the skeleton | STILL OPEN | N068: partial |
+| P037-Q7 | Skeletons realized for $N$ uniform points on the sphere | STILL OPEN | N069: partial |
+| P038-Q2 | Real-variable proof of the Beurling–Malliavin "energy" theorem | STILL OPEN | N151: partial |
+| P039-Q1 | / P046-Q1 / P059-Q1: Global regularity or blow-up for supercritical dissipative SQG ($0<\alpha<\frac12$) | STILL OPEN | — |
+| P040-Q1 | / P067-Q15: Improve $c(\varepsilon)\gtrsim\varepsilon^{15}$ in the exponential concentration of $N(f_n)/n^2$ | STILL OPEN | N087: partial |
+| P040-Q2 | / P067-Q16: Variance $\sim bn^2$ and Gaussian fluctuations of $N(f_n)$ (Bogomolny–Schmit) | STILL OPEN | — |
+| P044-Q1 | The WAT conjecture | STILL OPEN | N166: answered |
+| P044-Q2 | Characterize the strongly asymptotically Toeplitz composition operators when $\varphi(0)\neq0$ | STILL OPEN | N167: answered |
+| P045-Q1 | Does the set of respectable matrix functions have nonempty interior in L^p? | STILL OPEN | N152: answered |
+| P046-Q2 | / P071-Q1: Finite-time blow-up for inviscid SQG from smooth data | STILL OPEN | — |
+| P046-Q4 | Continuity at $t=0$ in $H^r$, $0<r<\frac12$, for the critical fractal Burgers equation | STILL OPEN | N171: answered |
+| P051-Q2 | a transport proof of the sharp dilation inequalities | STILL OPEN | N105: partial |
+| P052-Q1 | Exact rate of decay of \(\mathrm{Fav}(\mathcal K_n)\) | STILL OPEN | — |
+| P053-Q1 | / P083-Q1 / P097-Q1 / P104-Q2 / P108-Q1 / P110-Q2 / P111-Q1: Mateu–Prat–Verdera conjecture for non-integer \(s\) | STILL OPEN | — |
+| P054-Q1 | Uniformly bounded orthonormal basis of span{e^{iξ_j x}} after a bounded change of density | STILL OPEN | N187: partial |
+| P057-Q1 | Structure of the Bernstein extremal entire function (Conjecture 7.1) | STILL OPEN | — |
+| P057-Q2 | Closed form of the Bernstein constant μ(p) | STILL OPEN | — |
+| P058-Q2 | Is μ_a ∗ μ_b absolutely continuous when d_a + d_b > 1 and log b/log a ∉ ℚ? | STILL OPEN | — |
+| P058-Q3 | Lebesgue measure of C_a + λC_b (Peres–Shmerkin question) and the Pisot case | STILL OPEN | — |
+| P058-Q4 | Packing measure of C_a + C_b in the subcritical case | STILL OPEN | N191: partial |
+| P064-Q1 | / P067-Q1: Asymptotic normality of $n(R,h)$ for every $h\in C^1_0$ | STILL OPEN | N070: answered |
+| P064-Q2 | / P067-Q2: Is $R^\alpha\sigma(R,h)\to\infty$ sufficient for normality when $h\in C^\alpha_0$? | STILL OPEN | N071: answered |
+| P064-Q3 | / P067-Q3: Normality for $h\in C^\alpha\cap L^2_0$, $-1<\alpha<0$ | STILL OPEN | N072: answered |
+| P065-Q2 | Range of validity of Hypothesis Sph(p, d) | STILL OPEN | — |
+| P067-Q10 | Zeros as weakly correlated perturbations of the lattice | STILL OPEN | — |
+| P067-Q14 | Sharp asymptotic upper bound for the number of nodal components of spherical harmonics | STILL OPEN | N089: partial |
+| P067-Q18 | (Question 6.2): Mean number of large nodal components (diameter $\asymp n^{-\alpha}$) | STILL OPEN | — |
+| P067-Q7 | Tsirelson's moderate deviations under the natural condition $t/r\to0$ | STILL OPEN | N077: answered |
+| P067-Q8 | Large and huge deviations for smooth linear statistics ($t\gtrsim r$) | STILL OPEN | N078: partial |
+| P068-Q2 | / P076-Q2: fixed points of the projection body operator | STILL OPEN | N108: partial |
+| P073-Q1 | / P137-Q2 / P137-Q9: Bonnesen–Klee uniqueness from maximal sections and projections in odd dimensions | STILL OPEN | N109: partial |
+| P073-Q2 | / P137-Q1: constant maximal sections together with constant projections | STILL OPEN | N110: partial |
+| P075-Q1 | / P092-Q1: Unboundedness of the \(s\)-Riesz transform of \(s\)-dimensional measures for non-integer \(s\in(1,d-1)\) | STILL OPEN | — |
+| P077-Q2 | can one bump only one weight? | STILL OPEN | N018: answered (disproved) |
+| P082-Q2 | / P083-Q3 / P118-Q1: Maximum principle for Riesz transforms below codimension 1 | STILL OPEN | N047: partial |
+| P086-Q1 | Rectifiability from a bounded \(n\)-Riesz transform in codimension > 1, non-AD-regular version | STILL OPEN | — |
+| P087-Q3 | does the Bellman function B with properties (27) exist? | STILL OPEN | N022: answered |
+| P089-Q2 | / P107-Q2: is \((p/(p-1))^{1/p}\) sharp for the uncentered maximal function on \(\mathbb R\) and over parallelepipeds? | STILL OPEN | N024: answered |
+| P090-Q2 | Sharp exponent in the distributional inequality for Rademacher Fourier series | STILL OPEN | N080: partial |
+| P091-Q1 | Flatness of AD-regular reflectionless measures for the \(n\)-Riesz transform (higher-dimensional Jaye–Nazarov scheme) | STILL OPEN | — |
+| P094-Q1 | An AD-regular purely unrectifiable measure with bounded \(\bar z/z^2\) singular integral? | STILL OPEN | N053: partial |
+| P096-Q1 | A probabilistic proof of the conditional-gauge upper bound (reverse Jensen) | STILL OPEN | — |
+| P097-Q2 | Measures in \(\mathbb C\) whose principal-value Cauchy transform vanishes a.e. on the measure | STILL OPEN | — |
+| P099-Q3 | / P109-Q2: a Bellman function for the weighted weak-type estimate (sharp supersolution; Monge–Ampère problem for \(\mathbf B_Q\)) | STILL OPEN | — |
+| P104-Q3 | Growth at infinity of nonzero reflectionless measures for \(R^s\), \(1<s<d-1\) | STILL OPEN | N055: partial |
+| P107-Q1 | the true dependence of \(A(n,p,\lambda)-1\) on the dimension \(n\) and on \(\lambda\) | STILL OPEN | N029: partial |
+| P108-Q2 | Does boundedness of all homogeneous odd CZOs imply the Wolff energy bound? | STILL OPEN | — |
+| P110-Q4 | Structure of \(\varphi\)-symmetric measures | STILL OPEN | N059: answered (disproved) |
+| P111-Q2 | Full description of reflectionless measures for \(R^s\), \(s\in(d-1,d)\), without the growth condition | STILL OPEN | N060: partial |
+| P113-Q1 | Spectrum of uniform density zero for a function supported on a set of finite measure | STILL OPEN | N161: partial |
+| P114-Q2 | better matrix-weighted estimates for (positive) sparse operators | STILL OPEN | N031: answered |
+| P117-Q1 | Improved Beckner inequalities on the Hamming cube for p ∈ (1,2) \ {3/2} | STILL OPEN | N204: answered |
+| P117-Q2 | Sharp constant in the L^p Poincaré inequality on the cube, 1 < p < 2 | STILL OPEN | N205: partial |
+| P120-Q4 | Is the two-point Bellman condition necessary for gradient inequalities on the cube? | STILL OPEN | N209: answered |
+| P121-Q1 | Exponentially many maximal self-avoiding paths (non-directed case) | STILL OPEN | N210: partial |
+| P121-Q2 | Countable value sets and unbounded weights | STILL OPEN | N211: answered |
+| P125-Q2 | Heat smoothing conjecture (Mendel–Naor), real-valued case | STILL OPEN | N213: partial |
+| P126-Q1 | Sharpness of the chemotactic half-time bound $\tau_C\lesssim L^2/\gamma+\log\gamma$ | STILL OPEN | N178: answered (disproved) |
+| P126-Q2 | $\gamma$-free $L^1\to L^\infty$ bound for the Fokker–Planck flow with the flat-top logarithmic potential | STILL OPEN | N179: answered (disproved) |
+| P127-Q1 | Order of growth of $\operatorname{Var}N(f_n)$ (Bogomolny–Schmit: $n^{2\pm\epsilon}$) | STILL OPEN | N096: partial |
+| P130-Q1 | / P137-Q8: the fifth Busemann–Petty problem | STILL OPEN | N112: partial |
+| P130-Q2 | the eighth Busemann–Petty problem | STILL OPEN | — |
+| P132-Q1 | Is the boundary doubling index uniformly bounded in Lipschitz domains? | STILL OPEN | N099: partial |
+| P134-Q1 | Bounded decaying solutions of $(Ax)'=-x+\mathcal G(x)$ that are not small in $H^1$ | STILL OPEN | N180: partial |
+| P134-Q2 | Backward uniqueness for $(Ax)'=-x+\mathcal G(x)$ under the smoothness condition (1.2) | STILL OPEN | N181: partial |
+| P134-Q3 | Can backward uniqueness fail for Lipschitz $\mathcal G$ with small Lipschitz constant? | STILL OPEN | N182: answered (disproved) |
+| P134-Q4 | Existence of large-amplitude Boltzmann shock profiles (the "structure problem") | STILL OPEN | — |
+| P135-Q1 | the exact constant \(c\) in \(\mathbb B=c\,\Phi\) on \([\sqrt3,\infty)\) (Chang–Wilson–Wolff Bellman function) | STILL OPEN | N033: partial |
+| P135-Q2 | what is \(\mathbb B\) on \((1,\sqrt3)\)? | STILL OPEN | N034: partial |
+| P137-Q3 | Gardner's Problem 7.6 (existence): constant perimeters of central sections | STILL OPEN | N114: partial |
+| P137-Q4 | Gardner's Problem 7.6 (uniqueness) | STILL OPEN | N115: partial |
+| P137-Q5 | the planar Barker–Larman problem | STILL OPEN | N116: partial |
+| P137-Q7 | the Koldobsky–Paouris–Zymonopoulou conjecture (Busemann's inequality for k-intersection bodies) | STILL OPEN | — |
+| P139-Q2 | the sharp constant in NRY's auxiliary inequality (**) (suspected 1/12) | STILL OPEN | N120: answered |
+| P140-Q1 | the Blaschke–Lebesgue problem in dimensions n ≥ 3 | STILL OPEN | — |
+| P142-Q1 | Monotonicity in p of the ε-consensus time (absolute constant) | STILL OPEN | N217: answered (disproved) |
+| P144-Q1 | restricted versions of the homothety conjecture for bodies of flotation (symmetric planar global case) | STILL OPEN | N123: partial |
+| P144-Q2 | a continuum of affinely inequivalent non-elliptic solutions | STILL OPEN | N124: answered |
+| W001-Q10 | Joel Shapiro's question: [z^n] f(z)^n → 0 for self-maps of the disc (WAT conjecture, k = 0) | STILL OPEN | N228: answered |
+| W001-Q11 | Does ∫ f ḡ = 0 hold for integrable f, g with disjoint spectra and /f//g/ integrable? | STILL OPEN | N229: answered (disproved) |
+| W001-Q2 | Dividing an equilateral triangle into n congruent (possibly disconnected) polygons | STILL OPEN | N230: partial |
+| W001-Q3 | Almost periodicity at the centre from almost periodicity on the circle | STILL OPEN | N231: answered |
+| W001-Q5 | Uniform Zygmund-type inequality for random sparse spectra, /A/ = n^p, 1/2<p<1 | STILL OPEN | N233: partial |
+| W001-Q6 | Turán's lemma with exponent B(/E/)n, B(0+)=0, when E has small measure | STILL OPEN | N234: partial |
+| W001-Q7 | Uniform L^∞ bound for the forced constant-coefficient dyadic chain | STILL OPEN | N235: partial |
+| W001-Q9 | Weak (1,1) bound for the "fancy" maximal function sup_t Σ_k A(f_k, x, λ_k t) | STILL OPEN | N237: answered (disproved) |
+| ATT-cnp-extended-permanence-conjecture | / P066-Q3 (with P066-Q1, P066-Q2, P066-Q4): Extended Permanence Conjecture for endotactic mass-action systems | PARTIALLY SOLVED | — |
+| ATT-fnrz-intersection-body-fixed-periodic | / P068-Q1 / P076-Q1: Fixed and periodic points of the intersection body operator | PARTIALLY SOLVED | N107: answered |
+| ATT-jaye-nazarov-reflectionless-rigidity | / P092-Q2 / P104-Q1: Rigidity of reflectionless measures for the $s$-Riesz transform | PARTIALLY SOLVED | — |
+| ATT-kns-schwartz-convergent-interpolation | / P138-Q1: Schwartz-convergent interpolation formulas for supercritical uniqueness pairs | PARTIALLY SOLVED | N163: answered |
+| ATT-lyons-nazarov-factor-iid-perfect-matchings | / P061-Q4: Which Cayley graphs have a factor-of-i.i.d. perfect matching? | PARTIALLY SOLVED | — |
+| ATT-nazarov-sodin-nodal-component-questions | Large components and component-count variance for random nodal sets (Sodin's lecture notes) | PARTIALLY SOLVED | — |
+| ATT-nsv-allocation-basin-neighbours | / P037-Q3 / P037-Q5: Mean number of neighbouring basins ($8/3$) and of basins at a maximum ($8$) | PARTIALLY SOLVED | N065: answered (disproved); N067: partial |
+| P004-Q1 | / P005-Q2: Zeros of exponential sums with bounded complex frequencies in discs of radius δl | PARTIALLY SOLVED | N125: partial |
+| P004-Q4 | Havin's question: log-integrability for Zygmund-lacunary spectra | PARTIALLY SOLVED | — |
+| P011-Q1 | two-weight L^p (p ≠ 2) bounds for the Haar multiplier family: is the copied list equivalent? | PARTIALLY SOLVED | N004: answered |
+| P037-Q1 | / P067-Q9: Matching or transport to GEF zeros (and to $\mathcal S$, $\mathcal G$) with tails $e^{-cR^4}$ | PARTIALLY SOLVED | — |
+| P037-Q3 | / P067-Q11 (first part): $\mathbb EN_z=8/3$ | PARTIALLY SOLVED | N065: answered (disproved); N067: partial |
+| P037-Q5 | / P067-Q11 (second part): Number $M$ of basins meeting at a local maximum: mean $8$ and tails | PARTIALLY SOLVED | N067: partial; N065: answered (disproved) |
+| P039-Q2 | Sharpness of the KNV double-exponential gradient bound for critical SQG | PARTIALLY SOLVED | N165: partial |
+| P043-Q1, | P077-Q1: real-variable two-weight characterization for Calderón–Zygmund operators (background) | PARTIALLY SOLVED | — |
+| P046-Q3 | Uniqueness of rough-data ($L^p$) solutions of the critical fractal Burgers equation | PARTIALLY SOLVED | N170: answered |
+| P047-Q1 | Bernoulli-factory rate (Δ_n)^α for integer α (Zygmund case) | PARTIALLY SOLVED | N185: answered |
+| P047-Q2 | Bernoulli factories with a finite α-th moment of the number of tosses | PARTIALLY SOLVED | N186: partial |
+| P049-Q1 | Multidimensional curvature-type criterion for \(L^2\)-boundedness of Riesz transforms | PARTIALLY SOLVED | — |
+| P058-Q1 | Dimension of convolutions of arbitrary self-similar measures (correlation dimension) | PARTIALLY SOLVED | — |
+| P061-Q1 | Factor-of-IID chromatic number of regular trees | PARTIALLY SOLVED | — |
+| P061-Q4 | Is the Cayley graph of ℤ the only Cayley graph without an FIID perfect matching? | PARTIALLY SOLVED | — |
+| P061-Q5 | Limiting independence ratio of random regular graphs | PARTIALLY SOLVED | — |
+| P062-Q1 | Radial L^p multiplier characterization for all d ≥ 2, 1 < p < 2d/(d+1) | PARTIALLY SOLVED | — |
+| P065-Q1 | Cone Bochner–Riesz conjecture (a) and its weak-type endpoint (b) | PARTIALLY SOLVED | — |
+| P066-Q2 | Extended Persistence Conjecture (endotactic κ-variable systems) | PARTIALLY SOLVED | — |
+| P066-Q3 | Extended Permanence Conjecture (endotactic κ-variable mass-action / power-law systems) | PARTIALLY SOLVED | — |
+| P067-Q6 | Exact constants in the Jancovici–Lebowitz–Manificat law | PARTIALLY SOLVED | N076: partial |
+| P068-Q1 | / P076-Q1: fixed and periodic points of the intersection body operator (Lutwak; FNRZ) | PARTIALLY SOLVED | N107: answered |
+| P085-Q1 | Hofmann's local Tb problem without buffering, super-duality range | PARTIALLY SOLVED | — |
+| P089-Q1 | Lerner's inequality for the centered maximal function (\(n=1\), \(n=2\), and \(n\ge3\) with \(1<p<n/(n-2)\)) | PARTIALLY SOLVED | — |
+| P092-Q2 | / P104-Q1: Classification of reflectionless measures for the \(s\)-Riesz transform | PARTIALLY SOLVED | — |
+| P099-Q2 | does allowing multipliers \(/\varepsilon_J/\le1\) instead of \(\pm1\) change the weighted weak-type norm? | PARTIALLY SOLVED | — |
+| P100-Q1 | Is the nodal domain containing the origin a.s. of finite volume? Tails of $\operatorname{vol}(G_0)$ | PARTIALLY SOLVED | — |
+| P100-Q2 | Variance of the total number of nodal components for tame ensembles on manifolds | PARTIALLY SOLVED | — |
+| P100-Q3 | Exponential concentration of the number of nodal components | PARTIALLY SOLVED | N095: partial |
+| P112-Q1 | Sample complexity of worst-case trace reconstruction | PARTIALLY SOLVED | — |
+| P114-Q3 | does scalar sparse domination imply convex body domination? | PARTIALLY SOLVED | N032: partial |
+| P120-Q2 | Best constants c_p, T_p in the L^p Poincaré/Sobolev inequalities on the cube, 1 ≤ p < 2 | PARTIALLY SOLVED | — |
+| P129-Q1 | Lebesgue constants of Leja points in the complex plane | PARTIALLY SOLVED | N162: partial |
+| P131-Q1 | Uniqueness of global solutions (one force, one solution) in weak disorder | PARTIALLY SOLVED | — |
+| P131-Q2 | Factorization formula in the fully continuous setting | PARTIALLY SOLVED | N215: partial |
+| P131-Q3 | Tails of Φ = −ln Z^∞ and growth of the moments of Z^∞ | PARTIALLY SOLVED | N216: answered |
+| P132-Q2 | Boundary uniqueness conjecture (Lin) for harmonic functions in Lipschitz domains | PARTIALLY SOLVED | — |
+| P138-Q1 | Schwartz-convergent interpolation formula for supercritical pairs | PARTIALLY SOLVED | N163: answered |
+| P139-Q3 | other size functionals and other pairs of centers (A25 in general) | PARTIALLY SOLVED | N121: partial |
+| P142-Q2 | Convergence time to the p-harmonic extension with boundary | PARTIALLY SOLVED | N218: partial |
+| ATT-gmn-gelfand-jet-extremal-bound | / P124-Q1: Sharp $L^\infty$ bound for the extremal solution of the Gelfand turbulent-jet problem | UNCLEAR | — |
+| ATT-nps-higher-dim-positivity-volume | / P034-Q4: Optimal positivity volume of harmonic functions in terms of the doubling exponent, $n\ge3$ | UNCLEAR | — |
+| P001-Q1 | Reinhardt's problem (the smoothed octagon is the worst packer) | UNCLEAR | — |
+| P009-Q2 | is the strong (A_{p,0}) condition sufficient for anything when dim E = ∞? | UNCLEAR | — |
+| P017 | (note; no catalogued question): open remarks in the 1995 preprint of the complete Turán lemma on 𝕋 | UNCLEAR | — |
+| P018-Q2 | is solvability of the (interpreted) Bellman equation necessary or sufficient? | UNCLEAR | — |
+| P022-Q1 | Bounding the Bang degree by the degree or by the Bernstein degree | UNCLEAR | — |
+| P022-Q2 | Calculus of the Bang degree | UNCLEAR | — |
+| P022-Q3 | Invariance of the Bang degree under real-analytic diffeomorphisms | UNCLEAR | — |
+| P024-Q1 | operators that almost intertwine two singular unitary operators | UNCLEAR | — |
+| P026-Q2 | Disc version with capacity | UNCLEAR | N147: partial |
+| P026-Q3 | Constructive proof and sharp quantitative form of Beurling's theorem | UNCLEAR | — |
+| P028-Q1 | Jacobi counterpart of Simon's higher-order Szegő conjecture via ⟨A(J₀)dj, dj⟩ | UNCLEAR | — |
+| P032-Q1 | the Iwaniec conjecture ‖B‖_{L^p→L^p} = p* − 1 for the Beurling–Ahlfors transform | UNCLEAR | — |
+| P032-Q2 | how to use Burkholder's function without subordination | UNCLEAR | — |
+| P034-Q4 | Optimal lower bound for $\operatorname{Vol}\{u>0\}$ in terms of doubling for harmonic functions, $n\ge3$ (and asymmetry of eigenfunctions in dimension $\ge3$) | UNCLEAR | — |
+| P038-Q1 | Common approach to BM1 (positive majorants) and BM2 (majorants vanishing on Λ) | UNCLEAR | — |
+| P048-Q1 | Erdős–Herzog–Piranian lemniscate conjecture | UNCLEAR | — |
+| P051-Q1 | deriving the sharp dimensional dilation inequality from the dimension-free one | UNCLEAR | N104: partial |
+| P052-Q3 | Beating the \(n^{-1/4}\) barrier for the upper bound | UNCLEAR | — |
+| P055-Q1 | symmetric Mahler conjecture | UNCLEAR | — |
+| P061-Q2 | Invariant random χ-colourings of Cayley graphs (Lyons–Schramm) | UNCLEAR | — |
+| P062-Q2 | Sogge's local smoothing conjecture | UNCLEAR | — |
+| P066-Q1 | Persistence Conjecture (weakly reversible mass-action systems are persistent) | UNCLEAR | — |
+| P066-Q4 | Global Attractor Conjecture (Horn 1974) | UNCLEAR | — |
+| P067-Q19 | Nodal components of high-energy eigenfunctions on a perturbed sphere | UNCLEAR | — |
+| P069-Q3 | A direct proof that \(A_2\) implies Helson–Szegő | UNCLEAR | — |
+| P077-Q3 | how can one bump general (non-absolutely-continuous) measures? | UNCLEAR | — |
+| P082-Q1 | / P110-Q1: David–Semmes problem in codimension > 1 (AD-regular case) | UNCLEAR | — |
+| P087-Q1 | the one-sided (separated) bump conjecture | UNCLEAR | — |
+| P087-Q2 | can the ε-integrability restriction in Theorem 3.1 be removed? | UNCLEAR | — |
+| P090-Q1 | Range of Gaussian Taylor series in the critical regime (Question 1.4) | UNCLEAR | — |
+| P103-Q1 | what information is lost when Calderón–Zygmund operators are replaced by sparse operators? | UNCLEAR | — |
+| P110-Q3 | Direct proof of the implications between square-function and SIO boundedness | UNCLEAR | — |
+| P120-Q1 | Sharp L¹ Poincaré constant √(2/π) on the Hamming cube | UNCLEAR | — |
+| P124-Q1 | A uniform upper bound for the extremal solution of the Gelfand problem with strong advection, for general nonlinearities | UNCLEAR | — |
+| P125-Q1 | Weissler's conjecture on the Hamming cube (complex hypercontractivity, p < q) | UNCLEAR | — |
+| P128-Q1 | Landis' conjecture (sharp exponential form) for real potentials in the plane | UNCLEAR | — |
+| P128-Q2 | Landis' conjecture for real potentials in dimensions $n\ge3$ | UNCLEAR | — |
+| W001-Q1 | The positivity set of a harmonic polynomial in R^3 is not polynomially small | UNCLEAR | — |
+| ATT-lyons-nazarov-measurable-chromatic-free-group | Measurable chromatic number of the free-group shift graph | SOLVED | — |
+| ATT-nazarov-bitree-partial-energy | Partial energy without total energy on the bi-tree | SOLVED | — |
+| ATT-nazarov-density-square-function-wolff | Square function of density differences vs. Wolff energy for non-integer $s$ | SOLVED | — |
+| ATT-nazarov-peller-weak-type-lipschitz | Weak-type Lipschitz estimate for operator functions (Nazarov–Peller conjecture) | SOLVED | — |
+| ATT-nazarov-shapiro-adjoint-toeplitz | / P044-Q3: Is the adjoint of a composition operator strongly asymptotically Toeplitz? | SOLVED | — |
+| ATT-nazarov-sodin-gef-hole-forbidden-region | / P067-Q4: Forbidden region for Gaussian entire function zeros on the hole event | SOLVED | — |
+| ATT-nazarov-treil-matrix-factorization-extrapolation | / P009-Q3: Jones factorization and Rubio de Francia extrapolation for matrix $\mathcal A_p$ weights | SOLVED | — |
+| ATT-nazarov-zvavitch-rotation-invariant-surface-area | Maximal $\gamma_p$-surface area of convex bodies | SOLVED | — |
+| ATT-ntv-analytic-vs-antianalytic-carleson | / P013-Q3: Analytic vs. anti-analytic operator Carleson embeddings | SOLVED | — |
+| ATT-ntv-two-weight-hilbert-t1 | / P069-Q2: Two-weight T1 theorem for the Hilbert transform | SOLVED | — |
+| P004-Q2 | Level sets of Cauchy integrals of measures: projections and capacity | SOLVED | — |
+| P009-Q1 | the exact Bellman function of the dyadic Carleson embedding theorem | SOLVED | — |
+| P009-Q3 | matrix Jones factorization and Rubio de Francia extrapolation | SOLVED | — |
+| P013-Q1 | sharp dimensional growth of the vector dyadic Carleson embedding | SOLVED | — |
+| P013-Q2 | the harmonic (Poisson) embedding instead of the dyadic one | SOLVED | — |
+| P013-Q3 | a measure that embeds analytic but not antianalytic vector functions | SOLVED | — |
+| P016-Q1 | Busemann–Petty problem in ℝ^4 | SOLVED | — |
+| P018-Q1 | solve the Bellman equation for the two-weight inequality (3.1) | SOLVED | — |
+| P024-Q2 | the NTV conjecture for the two-weight Hilbert transform (background) | SOLVED | — |
+| P025-Q1 | Milman's question on ψ₂-directions | SOLVED | — |
+| P027-Q1 | (1.3) without unconditionality | SOLVED | — |
+| P030-Q1 | Principal values for general CZOs on nonhomogeneous spaces | SOLVED | — |
+| P034-Q5 | Sharp exponent $k$ in the local Courant (Donnelly–Fefferman) volume bound | SOLVED | — |
+| P044-Q3 | Is the adjoint $C_\varphi^*$ strongly asymptotically Toeplitz for every non-rotation $\varphi$? | SOLVED | — |
+| P048-Q2 | Error term below n^{1/2} in /L/ ≤ 2n + O(n^{7/8}) | SOLVED | — |
+| P052-Q2 | Does \(\mathrm{Fav}(\mathcal K_n)\) decay like \(n^{-1}\)? | SOLVED | — |
+| P058-Q5 | Furstenberg's projection question for the one-dimensional Sierpiński gasket | SOLVED | — |
+| P060-Q1 | / P088-Q1: Is the Lipschitz double operator integral bounded from $\mathbf S_1$ to $\mathbf S_{1,\infty}$? (the Nazarov–Peller conjecture) | SOLVED | — |
+| P061-Q3 | Borel/measurable König theorem for 3-regular bipartite graphs | SOLVED | — |
+| P061-Q6 | Szegedy's conjecture: independent-set densities in G_{n,d} = FIID densities on T_d | SOLVED | — |
+| P067-Q17 | (Question 6.1): Upper excursion sets $\{f_n>\varepsilon\}$ have no macroscopic components | SOLVED | — |
+| P067-Q4 | Number of zeros conditioned on the hole event | SOLVED | — |
+| P067-Q5 | Hole probability for general domains and the dependence of $\kappa(G)$ on $G$ | SOLVED | — |
+| P069-Q1 | Is the pivotal condition necessary for two-weight boundedness of the Hilbert transform? | SOLVED | — |
+| P069-Q2 | Two-weight T1 theorem for the Hilbert transform with no extra assumptions | SOLVED | — |
+| P071-Q2 | Unbounded growth of a high Sobolev norm for SQG | SOLVED | — |
+| P083-Q2 | Power-type instead of logarithmic dependence on the number of large-density scales | SOLVED | — |
+| P099-Q1 | / P109-Q1: is \([w]_{A_1}\log[w]_{A_1}\) sharp for the weighted weak-type norm (Hilbert transform; dyadic martingale transforms)? | SOLVED | — |
+| P102-Q1 | Haagerup-tensor triple operator integrals, $\mathbf S_p\times\mathbf S_q\to\mathbf S_r$ when $\frac1p+\frac1q>\frac12$ | SOLVED | — |
+| P102-Q2 | Hilbert–Schmidt Lipschitz estimate for Lipschitz functions of noncommuting pairs | SOLVED | — |
+| P108-Q3 | Integer-dimensional analogue: is the Girela-Sarrión \(\beta\)-condition necessary? | SOLVED | — |
+| P114-Q1 | the matrix \(A_2\) conjecture (linear bound for CZOs on \(L^2(W)\)) | SOLVED | — |
+| P116-Q1 | Grünbaum's inequality for sections (Fradelizi–Meyer–Yaskin question) | SOLVED | — |
+| P120-Q3 | Discrete surface-measure constant σ(p) (is σ(1) = 1?) | SOLVED | — |
+| P137-Q6 | Lutwak's question IK = cK | SOLVED | — |
+| P139-Q1 | the sharp constant D_n for c(Ω) − c(∂Ω) in higher dimensions | SOLVED | — |
+| W001-Q4 | The Salem (Ingham) inequality in L^p, 0<p<2, for spectra with huge gaps | SOLVED | — |
+| W001-Q8 | Is every F_σδ subset of the circle a set of convergence of a power series? | SOLVED | — |
 
 ## Details
 
@@ -302,6 +305,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - G's searches.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=high for writing up the star example, medium for the worst-profile version with $C_{p_1,p_2}$ at fixed $\varepsilon$; key difficulty=no monotone coupling between the dynamics for different $p$;
   suggested angle=(1) a rigorous write-up of the star example; (2) exhaustive numerics over small graphs and profiles at $\varepsilon=1/4$ for the worst-profile version; (3) a proof for trees, where the $p$-mean updates are explicit.
+- Our progress (verified, from `problems.yaml`): N217 — answered (disproved); see [sheet](problems/N217-monotonicity-in-p-of-the-consensus-time-absolute/problem.pdf), `targets/lp-consensus/AUDIT.md`.
 
 ### ATT-cnp-extended-permanence-conjecture / P066-Q3 (with P066-Q1, P066-Q2, P066-Q4): Extended Permanence Conjecture for endotactic mass-action systems
 - Statement: Is every endotactic $\kappa$-variable mass-action system permanent (Craciun–Nazarov–Pantea 2013)? Here rates satisfy $\kappa(t)\in[\eta,1/\eta]$, and permanent means that each positive stoichiometric class contains a compact subset of its relative interior absorbing every positive trajectory. The companion Persistence Conjecture (P066-Q1) asks whether every weakly reversible mass-action system is persistent.
@@ -350,6 +354,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - B's searches.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low-medium; key difficulty=for $s<d-1$ the potential $|x|^{1-s}$ (with $K_s=-\frac1{s-1}\nabla|x|^{1-s}$) is not harmonic off the support, so subharmonicity arguments fail and componentwise principles are false;
   suggested angle=numerical search for large ratios over positive densities on thin sets (unions of $s$-dimensional spheres or annuli in $\mathbb R^3$, $1\le s<2$); if none is found, try sets with rotational symmetry beyond the radial case.
+- Our progress (verified, from `problems.yaml`): N047 — partial; see [sheet](problems/N047-maximum-principle-for-riesz-transforms-below-cod/problem.pdf), `targets/riesz-max-principle/AUDIT.md`.
 
 ### ATT-fnrz-intersection-body-fixed-periodic / P068-Q1 / P076-Q1: Fixed and periodic points of the intersection body operator
 - Statement: For $d\ge3$, are ellipsoids the only origin-symmetric star bodies $L$ with $I^mL=TL$ for some $m\ge1$ and $T\in GL(d)$, i.e. the only fixed or periodic points of $I$ modulo $GL(d)$?
@@ -369,6 +374,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - D's searches: arXiv 21 + 1 + 6; MSY full text; Gardner's update V3.0; MathOverflow.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low for $m\ge3$, medium for the twisted case $I^2K=cRK$, $R\in SO(n)$; key difficulty=no functional is known to be monotone along $I$-iterations, and MSY's variational identity uses $I^2K=cK$;
   suggested angle=rerun MSY's continuous Steiner symmetrization argument for $I^2K=cRK$.
+- Our progress (verified, from `problems.yaml`): N107 — answered; see [sheet](problems/N107-fixed-and-periodic-points-of-the-intersection-bo/problem.pdf), `targets/intersection-twisted/AUDIT.md`.
 
 ### ATT-gmn-gelfand-jet-extremal-bound / P124-Q1: Sharp $L^\infty$ bound for the extremal solution of the Gelfand turbulent-jet problem
 - Statement: Consider the Gordon–Moroz–Nazarov problem on the unit disc: $-\Delta u-\alpha r\varphi(r)\partial_ru=\lambda\psi(r)f(u)$, with $f$ convex and increasing and $\int^\infty ds/f<\infty$. Does the extremal solution satisfy $u^*_\alpha(0)\le cA$, where $f'(A)=C\log\alpha$, for every admissible $f$, without GMN's extra growth hypotheses? Is there a matching lower bound?
@@ -451,6 +457,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - E2's searches: OpenAlex citing works of KNS 30; of Cassese–Ramos 3; arXiv `abs:"Fourier interpolation"` 41; zbMATH 11.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=medium; key difficulty=the construction needs decay bounds on the basis functions that are only available for dense sequences;
   suggested angle=sharpen the basis-function bounds in the Cassese–Ramos construction (the range of $D$ improves automatically), or test the complementedness criterion of Cor. 4.2 for power pairs just above $2/9$.
+- Our progress (verified, from `problems.yaml`): N163 — answered; see [sheet](problems/N163-schwartz-convergent-interpolation-formula-for-su/problem.pdf), `targets/schwartz-interpolation/AUDIT.md`.
 
 ### ATT-lyons-nazarov-factor-iid-perfect-matchings / P061-Q4: Which Cayley graphs have a factor-of-i.i.d. perfect matching?
 - Statement: Is the standard Cayley graph of $\mathbb Z$ the only Cayley graph of an infinite finitely generated group with no factor-of-i.i.d. perfect matching (Lyons–Nazarov, European J. Combin. 32 (2011))?
@@ -534,6 +541,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - WebFetch of the 2026 and 2022 J. Math. Sci. article pages.
 - Attack assessment: precision=precise (the constant may depend on $W$); tractability in a 2-day intense effort=medium for $n=2$, low in general; key difficulty=sets with thin protrusions in every lattice direction defeat fibre-ordering arguments (the weights $1/j$ in Hanson's inequality);
   suggested angle=compute $L_N(W)$ numerically for "disc plus spikes" sets in $\mathbb Z^2$ to see whether $\ln^2N$ survives. If it does, adapt the McGehee–Pigno–Smith test-function construction to the lattice points of the ball part.
+- Our progress (verified, from `problems.yaml`): N223 — partial; see [sheet](problems/N223-lebesgue-constants-nn-for-dilates-of-any-bounded/problem.pdf), `targets/lattice-lebesgue/AUDIT.md`.
 
 ### ATT-nazarov-peller-weak-type-lipschitz: Weak-type Lipschitz estimate for operator functions (Nazarov–Peller conjecture)
 - Statement: For Lipschitz $f$ and self-adjoint $A,B$ with $A-B\in S_1$, is $\|f(A)-f(B)\|_{S_{1,\infty}}\le C\|f'\|_\infty\|A-B\|_{S_1}$?
@@ -592,6 +600,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - TeX source of arXiv:1909.06634, §1, read.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=when $\varphi(0)\ne0$, decay of $\int_E\varphi^n\bar z^{\,n-k}dm$ on $E=\{|\varphi|=1\}$ is a Rajchman-type property of a push-forward measure, with no known handle;
   suggested angle=try a counterexample in which $\varphi|_E$ imitates a non-Rajchman (Riesz-product-like) map, or prove the inner case with $\varphi(0)\ne0$ via Aleksandrov–Clark measures.
+- Our progress (verified, from `problems.yaml`): N166 — answered; see [sheet](problems/N166-the-wat-conjecture/problem.pdf), `targets/wat-conjecture/AUDIT.md`.
 
 ### ATT-nazarov-sodin-gef-hole-forbidden-region / P067-Q4: Forbidden region for Gaussian entire function zeros on the hole event
 - Statement: Condition the planar Gaussian entire function on having no zeros in $|z|<r$. As $r\to\infty$, is there a macroscopic zero-free region next to the hole?
@@ -713,6 +722,8 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - C1's searches: arXiv 6 queries on basins, saddles and spectrogram maxima (8–33 hits each); zbMATH 2; WebSearch 2×5.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=medium-high; key difficulty=deciding on an open set of configurations whether two zeros can be joined by two distinct saddles, and whether skeleton loops occur;
   suggested angle=find explicit entire functions $g$ whose $\log|g|-|z|^2/2$ shows either configuration in a structurally stable way, then transfer to the Gaussian entire function by local approximation with positive probability. If no such $g$ exists, prove simplicity via the flux identity (area of a mountain equals half the sum of the zero-corner angles).
+- Our progress (verified, from `problems.yaml`): N065 — answered (disproved); see [sheet](problems/N065-en-z-8-3/problem.pdf), `targets/gef-basins/AUDIT.md`.
+- Our progress (verified, from `problems.yaml`): N067 — partial; see [sheet](problems/N067-number-m-of-basins-meeting-at-a-local-maximum-me/problem.pdf), `targets/gef-basins/AUDIT.md`.
 
 ### ATT-nsv-allocation-maxima-graph / P037-Q7: Skeletons of the gravitational allocation for $N$ uniform points on the sphere (NSV Question 12.6)
 - Statement: Let $a_1,\dots,a_N$ be i.i.d. uniform on $\widehat{\mathbb C}$ and $V(z)=\sum_i\log|z-a_i|-\frac N2\log(1+|z|^2)$. Describe all skeletons of the gradient flow of $V$ that occur with positive probability. Vertices are the local maxima of $V$, and edges are the basin-boundary curves.
@@ -735,6 +746,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - NSV §12.4 wording checked in `papers/P037.md`.
 - Attack assessment: precision=semi; tractability in a 2-day intense effort=medium for small $N$, low for a full characterization; key difficulty=a realizability theorem needs local surgery of gradient flows of $\log|p|$ minus the spherical weight, with $p$ a polynomial;
   suggested angle=enumerate the skeletons numerically for $N\le6$, formulate the candidate characterization, and prove realizability by structurally stable perturbations of degenerate configurations.
+- Our progress (verified, from `problems.yaml`): N069 — partial; see [sheet](problems/N069-skeletons-realized-for-n-uniform-points-on-the-s/problem.pdf), `targets/sphere-skeletons/AUDIT.md`.
 
 ### ATT-ntv-analytic-vs-antianalytic-carleson / P013-Q3: Analytic vs. anti-analytic operator Carleson embeddings
 - Statement: Let $\phi:\mathbb D\to B(H)$ be analytic, with $\dim H=\infty$. Do the analytic and anti-analytic Carleson embedding conditions on $\phi$ (the two operator BMOA classes) coincide?
@@ -816,6 +828,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
     - three queries on "exponential polynomial with |λ| ≤ 1 has at most n−1 zeros in a disc" (paraphrased, 5 each)
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=medium; key difficulty=the coefficient 1 in front of n−1 must survive when the frequencies fill the disc (Khovanskii–Yakovenko lose ℓ(Λ) ≍ √n, Tijdeman loses a factor 3 in front of n−1);
   suggested angle=first test numerically whether frequencies on a √n × √n grid can force (n−1) + K zeros in a disc of radius O(1) with K unbounded (this would disprove the conjecture); otherwise combine Hayman's local-valency method (l = 1) with a covering argument over scales.
+- Our progress (verified, from `problems.yaml`): N125 — partial; see [sheet](problems/N125-zeros-of-exponential-sums-with-bounded-complex-f/problem.pdf), `targets/exp-sum-zeros/AUDIT.md`.
 
 ### P004-Q2: Level sets of Cauchy integrals of measures: projections and capacity
 - Statement: Let Q_y = {z : |C_μ(z)| > y}. (a) Is m_1(P_ϰ(Q_y)) ≤ A‖μ‖/y for every finite complex measure μ on ℂ, every y > 0 and every line ϰ (P_ϰ = orthogonal projection onto ϰ)? (b) Can the capacity of Q_y be estimated in terms of ‖μ‖/y?
@@ -922,6 +935,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - WebSearch "sharp constant Turan lemma exponential sums 4e" (5, paraphrased); "Turan-Nazarov inequality optimal constant" (5, paraphrased).
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=medium for the asymptotic interval constant (low for measurable sets); key difficulty=the power-sum method falls short of the Chebyshev extremal (2e against 4), and complex exponentials lack the Chebyshev-system structure behind Remez's proof;
   suggested angle=numerically maximise sup_I|p|/sup_J|p| over frequencies and coefficients for small n to see whether exponential sums can beat T_{n−1}; if they cannot, try a proof via Langer's lemma (real zero counts) and interpolation at the zeros.
+- Our progress (verified, from `problems.yaml`): N129 — partial; see [sheet](problems/N129-sharp-constant-in-tur-n-s-lemma/problem.pdf), `targets/turan-constant/AUDIT.md`.
 
 ### P004-Q6 / P005-Q6: One-sided uncertainty principle for decay in distribution
 - Statement: Suppose f and f̂ are both small only on ℝ_−, in the sense of decreasing majorants in distribution there: e.g. decay like e^{−Bx^p} and e^{−B′x^{p′}} with B^{1/p}B′^{1/p′} large, or tails Φ, Ψ with liminf_{a,b→∞} e^{Cab}(∫_a^∞Φ² + ∫_b^∞Ψ²) = 0. Must f ≡ 0?
@@ -939,6 +953,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - WebSearch "one-sided Morgan theorem uncertainty principle decay in distribution rearrangement" (5, paraphrased).
 - Attack assessment: precision=semi; tractability in a 2-day intense effort=low; key difficulty=smallness in distribution on a half-line gives no analyticity in a half-plane, so Phragmén–Lindelöf arguments do not apply;
   suggested angle=first try the order-level statement (1/p + 1/q < 1) by combining the one-sided Amrein–Berthier argument (P005 §2.5) with the semi-one-sided Theorem 2.4.
+- Our progress (verified, from `problems.yaml`): N130 — partial; see [sheet](problems/N130-one-sided-uncertainty-principle-for-decay-in-dis/problem.pdf), `targets/one-sided-distribution-uncertainty/AUDIT.md`.
 
 ### P005-Q1: Sharp exponent in the Amrein–Berthier–Nazarov inequality (π/2 conjecture)
 - Statement: Is C(E, Σ) ≤ A_δ e^{(π/2+δ)|E||Σ|} for all E, Σ ⊂ ℝ of finite measure? Here C(E, Σ) is the best constant in ‖f‖²_2 ≤ C(∫_{ℝ∖E}|f|² + ∫_{ℝ∖Σ}|f̂|²) and f̂(λ) = ∫ f(x)e^{−2πiλx}dx.
@@ -970,6 +985,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - WebSearch "sharp constant Nazarov uncertainty principle annihilating pair exponent optimal" (5, paraphrased).
 - Attack assessment: precision=precise (after the correction π/2 → π); tractability in a 2-day intense effort=low; key difficulty=no rearrangement inequality is known showing that intervals maximise ‖P_ΣP_E‖ among sets of given measures;
   suggested angle=test numerically whether unions of intervals can beat a single pair of intervals (the corrected conjecture could fail as well), then attack the case where E is an interval and Σ is arbitrary.
+- Our progress (verified, from `problems.yaml`): N131 — partial; see [sheet](problems/N131-sharp-exponent-in-the-amrein-berthier-nazarov-in/problem.pdf), `targets/abn-constant/AUDIT.md`.
 
 ### P005-Q3: Quantitative Zygmund theorem for a union of two Zygmund spectra
 - Statement: If Λ = Λ_1 ∪ Λ_2 with R(Λ_1), R(Λ_2) ≤ R, is there F_R : (0, 1] → (0, ∞) with ‖f‖²_{L²(𝕋)} ≤ F_R(μ(E))∫_E|f|² for all E ⊂ 𝕋 with μ(E) > 0 and all f with spec f ⊂ Λ?
@@ -986,6 +1002,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - arXiv abs:lacunary AND abs:Zygmund AND abs:uniqueness (0); abs:"log-integrability" (21); abs:"Zygmund" AND abs:"lacunary" AND abs:"Fourier" (6). The only uncertainty-principle hit is Kovrijkine, arXiv:math/0212129: a Logvinenko–Sereda-type theorem on ℝ for spectra in lacunary unions of intervals and relatively dense sets, not arbitrary sets of positive measure.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=medium (any F_R suffices); key difficulty=the cross differences Λ_1 − Λ_2 can have unbounded multiplicity, which breaks the |f|²-based argument;
   suggested angle=start with the shifted case Λ_2 = Λ_1 + r, i.e. f = u + e^{irt}v with u, v Zygmund-lacunary on the same spectrum (a ℂ²-valued Zygmund theorem), then split general cross differences by multiplicity.
+- Our progress (verified, from `problems.yaml`): N132 — partial; see [sheet](problems/N132-quantitative-zygmund-theorem-for-a-union-of-two/problem.pdf), `targets/zygmund-union/AUDIT.md`.
 
 ### P005-Q4: Optimal exponent β* in the quantitative Zygmund theorem
 - Statement: Let β* = inf{β : C(E, Λ) ≤ exp(B(R(Λ), β)/μ(E)^β) for all Λ with R(Λ) < ∞ and all E}. It is known that 1 ≤ β* ≤ 2. Is β* = 1?
@@ -1004,6 +1021,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
 - Searches done (all 2026-12-06): as for P004-Q4 (same literature): arXiv abs:"log-integrability" (21); abs:"Zygmund" AND abs:"lacunary" AND abs:"Fourier" (6, nothing on β*); OpenAlex fulltext.search "Zygmund lacunary" (19); WebSearch (5, paraphrased).
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=the upper bound comes from a two-step Turán-type argument whose loss seems intrinsic, while the lower bound uses only arcs;
   suggested angle=look for better lower-bound examples using non-arc sets E adapted to a random Zygmund spectrum (pushing β* above 1 may be easier than lowering 2).
+- Our progress (verified, from `problems.yaml`): N133 — partial; see [sheet](problems/N133-optimal-exponent-in-the-quantitative-zygmund-the/problem.pdf), `targets/zygmund-exponent/AUDIT.md`.
 
 ### P005-Q5: Semi-one-sided uniqueness without the logarithmic factor
 - Statement: Is there an absolute C with the following property? If Φ majorizes |f| in distribution on ℝ, Ψ majorizes |f̂| in distribution on ℝ_−, and liminf_{a,b→∞} e^{Cab}(∫_a^∞Φ² + ∫_b^∞Ψ²) = 0, then f ≡ 0. (P005 Theorem 2.4 has e^{97ab log ab}.)
@@ -1017,6 +1035,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - WebSearch "semi one-sided uncertainty principle distribution majorant Fourier half-line" (5, paraphrased).
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=the log factor comes from the H²(𝔻) Turán-type Lemma 2.5 (|c_n| ≤ e^n(1 + log(1/G))^n G), which is sharp for general small sets;
   suggested angle=replace Lemma 2.5 by an estimate that uses the extra information that the small set is a half-line (harmonic measure of a slit domain) rather than an arbitrary set of measure G.
+- Our progress (verified, from `problems.yaml`): N134 — partial; see [sheet](problems/N134-semi-one-sided-uniqueness-without-the-logarithmi/problem.pdf), `targets/semi-one-sided/AUDIT.md`.
 
 ### P006-Q1 / P008: Can L_λ/log²λ converge for a polygon with an irrational slope?
 - Statement: Is there a polygon W with at least one side of irrational slope for which lim_{λ→∞} L_λ(W)/log²λ exists? Equivalently: is there an irrational α for which lim I_λ(α)/log²λ exists, where I_λ(α) = ∫_0^1 |Σ_{0≤v≤λ}{αv}e^{2πivt}| dt?
@@ -1044,6 +1063,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - WebSearch ×3: "Lebesgue constants polygon irrational slope asymptotics log^2", "Nazarov Podkorytov Lebesgue constants polygons liminf limsup", "Kolomoitsev Liflyand Lebesgue constants simplex omega Omega" (paraphrased, 5 each).
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=medium; key difficulty=I_λ(α) mixes all Ostrowski scales of α, and an asymptotic (not just two-sided bounds) is needed;
   suggested angle=take α = golden ratio (constant continued fraction, self-similar three-gap structure), compute I_λ(α) numerically along Fibonacci λ, and try to prove I_{φλ} − I_λ = A log λ + O(1) with control between scales; this gives lim I_λ/log²λ = A/(2 log φ).
+- Our progress (verified, from `problems.yaml`): N135 — answered; see [sheet](problems/N135-can-l-log-converge-for-a-polygon-with-an-irratio/problem.pdf), `targets/polygon-lebesgue/AUDIT.md`.
 
 ### P006-Q2 / P008: Do the almost-sure liminf and limsup coincide (ω = Ω)?
 - Statement: Let ω and Ω be the almost-everywhere constant values of liminf and limsup of I_λ(α)/log²λ. Is ω = Ω, i.e. does lim I_λ(α)/log²λ exist for almost every α?
@@ -1054,6 +1074,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
 - Searches done (all 2026-12-06): same as P006-Q1.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=one needs an almost additive decomposition of I_λ(α) over continued-fraction scales before an ergodic theorem can be applied;
   suggested angle=prove I_λ(α) = Σ_{k : q_k ≤ λ} F(T^kα)·log q_k + o(log²λ) for almost every α (T = Gauss map, F integrable); Birkhoff's theorem then gives ω = Ω and also a positive answer to P006-Q1.
+- Our progress (verified, from `problems.yaml`): N136 — answered; see [sheet](problems/N136-do-the-almost-sure-liminf-and-limsup-coincide/problem.pdf), `targets/polygon-lebesgue/AUDIT.md`.
 
 ### P006-Q3 / P008: Discrete versus continuous Dirichlet kernels for convex domains
 - Statement: Are there absolute constants 0 < c ≤ C with the following property? For every convex W ⊂ ℝ² with 0 in its interior and all λ ≥ λ_0(W), c∫∫_{[−1/2,1/2]²}|𝒟̃_λ| ≤ ∫∫_{[−1/2,1/2]²}|𝒟_λ| ≤ C∫∫_{[−1/2,1/2]²}|𝒟̃_λ|, where 𝒟_λ = Σ_{k∈ℤ²∩λW} e^{2πi⟨k,x⟩} and 𝒟̃_λ = 1̂_{λW}.
@@ -1070,6 +1091,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - arXiv abs:"Dirichlet kernel" AND abs:"convex" AND abs:"Lebesgue constants" (0).
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=for convex curves with infinitely many corners or flat pieces, the lattice-point discrepancy (number theory) and the continuous oscillatory integral can decouple;
   suggested angle=test Podkorytov-type convex domains with intermediate growth, where a counterexample is most likely.
+- Our progress (verified, from `problems.yaml`): N137 — answered; see [sheet](problems/N137-discrete-versus-continuous-dirichlet-kernels-for/problem.pdf), `targets/dirichlet-convex/AUDIT.md`.
 
 ### P007-Q1: Littlewood-type L¹ inequality for 1-separated real frequencies on an interval of length exactly 1
 - Statement: Is there an absolute c > 0 such that ∫_{−1/2}^{1/2} |Σ_{j=1}^N a_j e^{2πiλ_j t}| dt ≥ c Σ_{j=1}^N |a_j|/j for all N, all real λ_1 < … < λ_N with λ_{j+1} − λ_j ≥ 1 and all a_j ∈ ℂ?
@@ -1096,6 +1118,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - WebSearch "Littlewood inequality real frequencies interval of length 1 Nazarov McGehee Pigno Smith" (5, paraphrased).
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=medium (a counterexample search is concrete); key difficulty=the McGehee–Pigno–Smith dual test functions need room T − 1 > 0 for smooth cutoffs, and Ingham's counterexample suggests the inequality may fail at T = 1;
   suggested angle=search numerically for 1-separated real frequencies (Kadec-type perturbations such as λ_j = j ± 1/4) making ∫_{−1/2}^{1/2}|Σ a_j e^{2πiλ_j t}| ≪ Σ|a_j|/j, i.e. try to disprove it first.
+- Our progress (verified, from `problems.yaml`): N138 — partial; see [sheet](problems/N138-littlewood-type-l-inequality-for-1-separated-rea/problem.pdf), `targets/mps-inequality/AUDIT.md`.
 
 ### P009-Q1: the exact Bellman function of the dyadic Carleson embedding theorem
 - Statement: Find B(F,f,M) = sup |I|^{-1} Σ_{J⊂I} μ_J ⟨φ⟩_J², the supremum over φ with ⟨φ⟩_I = f, ⟨φ²⟩_I = F and over Carleson sequences with |J|^{-1} Σ_{J'⊂J} μ_{J'} ≤ 1 for all dyadic J and |I|^{-1} Σ_{J⊂I} μ_J = M.
@@ -1160,6 +1183,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - WebSearch "two weight Haar multipliers L^p p≠2 Sawyer testing fails counterexample Nazarov unpublished" (5);
   - sources of 1412.2127, 1504.05759 and 2301.10046 grepped. 2026-12-06.
 - Attack assessment: precision=semi (precise once the family and the list are fixed); tractability in a 2-day intense effort=medium; key difficulty=the uniform family is a randomized (square-function-type) object, so the single-multiplier example does not transfer directly; suggested angle=reconstruct Nazarov's Bellman obstruction for one multiplier, then test it against the five copied conditions with all signs.
+- Our progress (verified, from `problems.yaml`): N004 — answered; see [sheet](problems/N004-two-weight-l-p-p-2-bounds-for-the-haar-multiplie/problem.pdf), `targets/haar-lp-two-weight/AUDIT.md`.
 
 ### P011-Q2: are the five conditions independent?
 - Statement: For weights v, w on ℝ, is each of the five conditions (1.1) joint A_2, (1.2), (1.3), (T0-1), (T0-2) of P011 (which together characterize sup_σ ‖T_σ‖_{L²(w^{-1})→L²(v)} < ∞) not implied by the other four?
@@ -1169,6 +1193,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
 - Best known results now: (1.1) does not imply (1.2) or (1.3) (Nazarov 1997). In the one-weight case v = w^{-1}, (1.1) implies (1.2) and (1.3).
 - Searches done: OpenAlex citing works of P011 (273, all titles scanned); the OpenAlex and zbMATH queries listed under P011-Q1. 2026-12-06.
 - Attack assessment: precision=precise (once "the five conditions" are fixed as in the catalogue); tractability in a 2-day intense effort=medium-high; key difficulty=making (T0-1)/(T0-2) fail while all Carleson-type conditions hold, which needs multiscale constructions controlling α_I; suggested angle=dyadic step weights built from Bellman extremals, with each non-implication checked numerically on finite trees first.
+- Our progress (verified, from `problems.yaml`): N005 — answered (disproved); see [sheet](problems/N005-are-the-five-conditions-independent/problem.pdf), `targets/five-conditions/AUDIT.md`.
 
 ### P011-Q3: are the Green-potential sufficient conditions for the two-weight Hilbert transform necessary?
 - Statement: Are the sufficient conditions (8.1)–(8.4) of P011 Theorem 8.2 (for example G(|v'|²w) ≤ Cv, with Poisson extensions on the disc) also necessary for H: L²(w^{-1}) → L²(v) to be bounded?
@@ -1178,6 +1203,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
 - Best known results now: sufficiency only.
 - Searches done: OpenAlex citing works of P011 (273); zbMATH "Green potential two weight Hilbert transform" (0). 2026-12-06.
 - Attack assessment: precision=semi (precise as a yes/no question for (8.2)–(8.4)); tractability in a 2-day intense effort=medium; key difficulty=building a pair where H is bounded (verified by testing) but a mixed potential such as G(|∇v|²w) is large; suggested angle=take v oscillating on a thin set where w is concentrated, and use Green's formula to write (8.2) as a Poisson-averaged mixed entropy.
+- Our progress (verified, from `problems.yaml`): N006 — answered; see [sheet](problems/N006-are-the-green-potential-sufficient-conditions-fo/problem.pdf), `targets/green-potential/AUDIT.md`.
 
 ### P013-Q1: sharp dimensional growth of the vector dyadic Carleson embedding
 - Statement: For n×n matrix measures, determine the order in n of sup_μ ‖A‖_{L²(ℂ^n)→L²(μ)} / ‖μ‖_C for the dyadic Carleson embedding A.
@@ -1243,6 +1269,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
 - Searches done (all 2026-12-06): as for P014-Q1.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=there is no explicit nonlinear projection onto the H^∞ ball (for L^∞ it is truncation);
   suggested angle=replace truncation by analytic truncation, i.e. multiplication by the outer function with modulus min(1, 1/|F|), inside Bang's functional.
+- Our progress (verified, from `problems.yaml`): N140 — answered; see [sheet](problems/N140-is-h-large-in-h/problem.pdf), `targets/hinf-large/AUDIT.md`.
 
 ### P014-Q3: Duality characterization of large spaces (believed false by the author)
 - Statement: Let X ⊂ L²(T) with ‖·‖_2 ≤ ‖·‖_X, and let {ψ_j} be an orthonormal (or Bessel) system. Is "X is large" equivalent to the following: there is c > 0 such that for every (b_j) ≥ 0 with Σ b_j² = 1 there is f ∈ X, ‖f‖_X = 1, with Σ_j b_j|(f, ψ_j)| ≥ c?
@@ -1253,6 +1280,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
 - Searches done (all 2026-12-06): as for P014-Q1.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=medium (finite-dimensional counterexample search); key difficulty=one needs spaces where the averaged dual condition holds uniformly but no single f handles all coordinates;
   suggested angle=search families of finite-dimensional normed spaces (ℓ^∞-sums, polytopal norms) numerically, using convex optimisation for the dual constant and combinatorial search for the coefficient constant.
+- Our progress (verified, from `problems.yaml`): N141 — partial; see [sheet](problems/N141-duality-characterization-of-large-spaces-believe/problem.pdf), `targets/large-spaces/AUDIT.md`.
 
 ### P014-Q4: Is largeness determined by finite subsystems?
 - Statement: Let X ↪ L²(T) be a Banach space and {ψ_j} an orthonormal system. Suppose there is C such that for every finite J and every (a_j)_{j∈J} with Σ a_j² = 1, some F ∈ X with ‖F‖_X ≤ C satisfies |(F, ψ_j)| ≥ a_j for j ∈ J. Must X be large for the whole system?
@@ -1266,6 +1294,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
 - Searches done (all 2026-12-06): as for P014-Q1.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=medium; key difficulty=passing from the L²-closure of the ball (e.g. L^∞ for C(T)) back to X needs an approximation principle specific to X;
   suggested angle=adapt the C(T) argument of P014 (finite convex hulls of the truncation ball plus a weighted Bang functional) to U(𝕋) and the disc algebra; or build a counterexample in a space whose ball is L²-dense in a larger L²-closed ball but lacks a uniform approximation property.
+- Our progress (verified, from `problems.yaml`): N142 — partial; see [sheet](problems/N142-is-largeness-determined-by-finite-subsystems/problem.pdf), `targets/large-spaces/AUDIT.md`.
 
 ### P016-Q1: Busemann–Petty problem in ℝ^4
 - Statement: If K, L ⊂ ℝ^4 are origin-symmetric convex bodies with vol_3(K ∩ ξ^⊥) ≤ vol_3(L ∩ ξ^⊥) for every unit vector ξ, must vol_4(K) ≤ vol_4(L)?
@@ -1437,6 +1466,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - WebSearch "sublevel sets logarithmic potential length lower bound |E|^c Remez potential" (4, paraphrased).
 - Attack assessment: precision=precise (in the corrected form ≥ κ(c)|E|^c); tractability in a 2-day intense effort=medium; key difficulty=the deepest part of the sublevel set can sit near an atom whose background potential is raised by the other masses, so the loss must be controlled over all scales;
   suggested angle=reduce to finitely many atoms and use the two-constants theorem locally: a dip of depth (1−c)δ inside {u ≤ −cδ} forces local mass m with (1−c)δ ≤ m·log(C|{u ≤ −cδ}|/|{u ≤ −δ}|). Bound the background offset by the entropy-type quantity seen in the examples, and first run a numerical search for configurations with ratio → 0.
+- Our progress (verified, from `problems.yaml`): N146 — answered; see [sheet](problems/N146-level-sets-of-logarithmic-potentials-and-the-ide/problem.pdf), `targets/mini-observations/AUDIT.md`.
 
 ### P026-Q2: Disc version with capacity
 - Statement: For u as in P026-Q1, with u ≤ 0 on 𝔻 and u ≤ −δ on E ⊂ 𝔻, is cap{z ∈ 𝔻 : u(z) ≤ −cδ} ≥ (cap E)^c, or a similar power bound?
@@ -1451,6 +1481,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
 - Searches done (all 2026-12-06): as for P026-Q1.
 - Attack assessment: precision=vague; tractability in a 2-day intense effort=medium (the capacity version is much closer to exact formulas than P026-Q1); key difficulty=truncation to 𝔻 destroys the exact lemniscate formula;
   suggested angle=prove the truncated version up to a constant factor, using half-disc comparison near boundary atoms.
+- Our progress (verified, from `problems.yaml`): N147 — partial; see [sheet](problems/N147-disc-version-with-capacity/problem.pdf), `targets/disc-capacity/AUDIT.md`.
 
 ### P026-Q3: Constructive proof and sharp quantitative form of Beurling's theorem
 - Statement: Give a proof by constructive function theory of Beurling's theorem (the Bernstein class 𝓕_{e_n} = {f ∈ C[−1, 1] : E_n(f) ≤ e_n} ∖ {0} contains no function vanishing on a set of positive measure if and only if Σ log⁻(e_n)/n² = ∞), together with a quantitative version "in a sharp form".
@@ -1534,6 +1565,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
 - Best known results now: none specific.
 - Searches done: OpenAlex citing P030 (368, titles keyword-filtered for "weak boundedness"); OpenAlex full text "weak boundedness property" (189, first 100 titles scanned, nothing relevant); WebSearch "weak boundedness property cubes balls non-doubling measure counterexample Calderón–Zygmund" (nothing relevant); 2026-12-06.
 - Attack assessment: precision=precise; tractability=medium; key difficulty=little interest, and possibly folklore; suggested angle=build non-doubling measures concentrated near cube faces versus spheres to separate the cube and ball conditions.
+- Our progress (verified, from `problems.yaml`): N036 — answered; see [sheet](problems/N036-mutual-non-implications-between-four-weak-bounde/problem.pdf), `targets/weak-boundedness/AUDIT.md`.
 
 ### P031-Q1: $\kappa(\rho)\to1$ as $\rho\to0$ in coarse equidistribution of the argument
 - Statement: For every $\varepsilon>0$ there is $\rho_0>0$ such that every entire $f$ of order $\rho\in(0,\rho_0)$ has arbitrarily large $r$ with $\operatorname{Area}(f^{-1}S\cap r\mathbb D)/(\pi r^2)\ge(1-\varepsilon)\alpha/2\pi$ simultaneously for all sectors $S$ (vertex $0$) of opening $\alpha$. Equivalently, the optimal constant in NS Theorem 1 tends to $1$ as $\rho\to0^+$.
@@ -1559,6 +1591,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - Choose $r$ with $n(e^{L}r)/n(e^{-L}r)\le e^{3\rho L}$ and $L=\rho^{-1/2}$.
   - Use $\partial_\theta\arg f=\operatorname{Re}(zf'/f)=n(t)+\sum_k[\operatorname{Re}\frac{z}{z-a_k}-\mathbf 1_{|a_k|<t}]$.
   - Show the bracket is $o(n(t))$ on most of each circle, for most $t\in[e^{-L}r,r]$.
+- Our progress (verified, from `problems.yaml`): N061 — answered; see [sheet](problems/N061-1-as-0-in-coarse-equidistribution-of-the-argumen/problem.pdf), `targets/small-order-argument/AUDIT.md`.
 
 ### P031-Q2: Marshall–Smith angular-mass inequality without univalence
 - Statement: For each $\alpha\in(0,2\pi)$, is there $\kappa(\alpha)>0$ with $\int_{f^{-1}S}|f|\,dA\ge\kappa(\alpha)\int_{\mathbb D}|f|\,dA$ for every analytic $f\in L^1_a(\mathbb D)$ with $f(0)=0$ and every sector $S$ of opening $\alpha$?
@@ -1600,6 +1633,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - math.SE: "Bergman space sector preimage" → 0.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=no compactness for non-univalent $f$; the unweighted analogue (NS Thm 4) degrades with the doubling exponent, so a uniform weighted bound may well be false; the problem is equivalent to a 35-year-old quasiconformal conjecture;
   suggested angle=look for a counterexample sequence $f_n\to0$ locally uniformly with $\|f_n\|_1=1$, $f_n(0)=0$ and $\int_{f_n^{-1}\Sigma_\varepsilon}|f_n|\to0$. Candidates are high-degree lacunary polynomials whose mass concentrates near $\partial\mathbb D$ with arguments avoiding $\Sigma_\varepsilon$, as in the MS reduction.
+- Our progress (verified, from `problems.yaml`): N062 — partial; see [sheet](problems/N062-marshall-smith-angular-mass-inequality-without-u/problem.pdf), `targets/bergman-angular-mass/AUDIT.md`.
 
 ### P032-Q1: the Iwaniec conjecture ‖B‖_{L^p→L^p} = p* − 1 for the Beurling–Ahlfors transform
 - Statement: For 1 < p < ∞, the Beurling–Ahlfors transform has L^p(ℂ) norm exactly p* − 1, where p* = max(p, p').
@@ -1649,6 +1683,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
 - Searches done: P034 citing works (55); arXiv queries as in Q1; WebSearch "Schrödinger equation small potential factorization harmonic function quasiconformal homeomorphism bi-Lipschitz 'controlled differential' Nazarov Polterovich Sodin" (5, all irrelevant). Dec 6, 2026.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low-medium; key difficulty=the Beltrami coefficient $\mu=m\,\overline{\partial_z u}/\partial_z u$ (with $m$ small and smooth, $u=F/\varphi$) is discontinuous at every critical point, and with many clustered critical points the distortions could accumulate;
   suggested angle=(my own observation) near a critical point of order $k$, $\mu\approx m\,e^{-2ik\theta}$ has negative winding. The Beurling transform maps $e^{-2ik\theta}$ to a bounded function, so each critical point is Lipschitz-friendly at first order (unlike the radial stretch $z|z|^{\alpha}$, whose $\mu\propto z/\bar z$ has positive winding). Try a Neumann-series proof that $h_z\in L^\infty$, or a cluster of zeros of $\partial_z u$ that defeats it.
+- Our progress (verified, from `problems.yaml`): N082 — partial; see [sheet](problems/N082-can-the-quasiconformal-map-in-f-u-h-be-chosen-bi/problem.pdf), `targets/bilipschitz-factorization/AUDIT.md`.
 
 ### P034-Q3: At which scale does local quasisymmetry break? Can the $1/\log\lambda$ asymmetry occur at wavelength scale?
 - Statement: On the round $\mathbb S^2$, find the slowest decay of $r_i\to0$ for which there are spherical harmonics $f_i$ ($\lambda_i\to\infty$) and discs $D_i$ of radius $r_i$, centred at zeros of $f_i$, with $\operatorname{Area}(\{f_i>0\}\cap D_i)\le C\operatorname{Area}(D_i)/\log\lambda_i$. In particular, is $r_i\asymp\lambda_i^{-1/2}$ possible?
@@ -1659,6 +1694,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
 - Searches done: as in Q1, plus zbMATH "local asymmetry eigenfunctions" 3 (Dec 6, 2026).
 - Attack assessment: precision=semi (the wavelength-scale yes/no question is precise); tractability in a 2-day intense effort=medium-low; key difficulty=at $r\asymp\lambda^{-1/2}$ the Bessel modes $J_m(\sqrt\lambda r)e^{im\theta}$ differ from $r^me^{im\theta}$ by $O(1)$ for small $m$, so the NPS $\exp(\exp z)$ sign pattern must survive this distortion;
   suggested angle=the NPS harmonic examples need doubling $\beta\approx\lambda^{c}$, which is allowed since $\beta\lesssim\sqrt\lambda$. Transplant them with $\beta=\lambda^{1/4}$ by Bessel expansion at radius $K/\sqrt\lambda$ ($K$ large and fixed), then check numerically whether the ratio stays $\lesssim1/\log\lambda$.
+- Our progress (verified, from `problems.yaml`): N083 — partial; see [sheet](problems/N083-at-which-scale-does-local-quasisymmetry-break-ca/problem.pdf), `targets/quasisymmetry-scale/AUDIT.md`.
 
 ### P034-Q4: Optimal lower bound for $\operatorname{Vol}\{u>0\}$ in terms of doubling for harmonic functions, $n\ge3$ (and asymmetry of eigenfunctions in dimension $\ge3$)
 - Statement: For $n\ge3$, find the order of $\Phi_n(\beta)=\inf\{\operatorname{Vol}(\{u>0\}\cap\mathbb B):u$ harmonic in $\mathbb B\subset\mathbb R^n$, $u(0)=0$, $\beta(\mathbb B,u)\le\beta\}$. Is it $\gtrsim1/\log\beta$, or at least $\beta^{-o(1)}$? The entry also asks for the eigenfunction counterpart in higher dimensions.
@@ -1749,6 +1785,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - Web: "gradient flow Gaussian entire function basins skeleton topology length of gradient curve tail number of neighbouring basins answer" → 5 (NSV, Abreu, ETH lecture notes, MaRDI).
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=medium; key difficulty=upper bounds must control winding and long thin tentacles, and the Cauchy–Schwarz route seems to lose the $8/5$;
   suggested angle=first make the $e^{-cR}$ upper bound rigorous via the travel-time law plus Palm small-derivative tails. Then test whether long curves need long basins: compare with the diameter tail $e^{-R(\log R)^{3/2}}$ and the NSV length–area machinery.
+- Our progress (verified, from `problems.yaml`): N064 — partial; see [sheet](problems/N064-tail-of-the-length-of-the-gradient-curve-to-the/problem.pdf), `targets/gradient-curve-tail/AUDIT.md`.
 
 ### P037-Q3 / P067-Q11 (first part): $\mathbb EN_z=8/3$
 - Statement: Prove that the expected number of basins neighbouring $B_z$ (sharing a boundary gradient curve) equals $8/3$.
@@ -1782,6 +1819,8 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   suggested angle=
   - Use positive-probability local approximation of any entire $g$ by the GEF, plus structural stability of saddle-to-sink connections. Then a single explicit entire $g$ whose $\log|g|-|z|^2/2$ has a lens "zero–saddle–zero–saddle" around a maximum disproves $8/3$.
   - Otherwise prove that $D$ is a.s. simple, perhaps via the flux identity $\operatorname{Area}(M(p))=\frac12\sum(\text{angles at zero corners})$.
+- Our progress (verified, from `problems.yaml`): N065 — answered (disproved); see [sheet](problems/N065-en-z-8-3/problem.pdf), `targets/gef-basins/AUDIT.md`.
+- Our progress (verified, from `problems.yaml`): N067 — partial; see [sheet](problems/N067-number-m-of-basins-meeting-at-a-local-maximum-me/problem.pdf), `targets/gef-basins/AUDIT.md`.
 
 ### P037-Q4: Tails of the number $N_z$ of neighbouring basins
 - Statement: find the order of decay of $\mathbb P(N_z>N)$ as $N\to\infty$.
@@ -1797,6 +1836,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
 - Searches done (2026-12-06): as in P037-Q3, plus the web search "gradient flow … tail number of neighbouring basins answer" → 5, none relevant.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low-medium; key difficulty=upper bound: one must show that many boundary saddles force a long or large-perimeter basin;
   suggested angle=check whether NSV's long-basin construction (§9) has $\gtrsim$ diameter-many neighbours. If so, the lower bound $e^{-CN(\log N)^{3/2}}$ is rigorous, and the conjectural answer becomes "same as the diameter tail".
+- Our progress (verified, from `problems.yaml`): N066 — partial; see [sheet](problems/N066-tails-of-the-number-n-z-of-neighbouring-basins/problem.pdf), `targets/basin-tails/AUDIT.md`.
 
 ### P037-Q5 / P067-Q11 (second part): Number $M$ of basins meeting at a local maximum: mean $8$ and tails
 - Statement: for a Palm-typical local maximum $p$ of $U$, show $\mathbb EM=8$, where $M$ is the number of basins whose closures contain $p$, and find the decay of $\mathbb P(M>m)$.
@@ -1812,6 +1852,8 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
 - Searches done (2026-12-06): as in P037-Q3.
 - Attack assessment: precision=semi (the mean is precise; "tails" is open-ended); tractability in a 2-day intense effort=medium (mean) / low (tails); key difficulty=excluding cut vertices or bridges of $S$ a.s., or exhibiting one stably;
   suggested angle=same explicit-configuration and structural-stability approach as P037-Q3 (the two are dual).
+- Our progress (verified, from `problems.yaml`): N067 — partial; see [sheet](problems/N067-number-m-of-basins-meeting-at-a-local-maximum-me/problem.pdf), `targets/gef-basins/AUDIT.md`.
+- Our progress (verified, from `problems.yaml`): N065 — answered (disproved); see [sheet](problems/N065-en-z-8-3/problem.pdf), `targets/gef-basins/AUDIT.md`.
 
 ### P037-Q6 / P067-Q12: Almost-sure topological restrictions on finite parts of the skeleton
 - Statement: Are there non-trivial embedded finite configurations of the skeleton $S$ (a planar multigraph with loops) that a.s. never occur? Equivalently, is every finite configuration realized with positive probability?
@@ -1829,6 +1871,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - Web: "gradient flow … skeleton topology … answer" → 5; "gravitational allocation … skeleton possible graphs characterization … resolved" → 5 (ICM, HPZ, PNAS, ETH notes).
 - Attack assessment: precision=semi ("non-trivial restriction" needs formalising); tractability in a 2-day intense effort=medium; key difficulty=realizability for all patterns needs a constructive local "gluing" of gradient-flow pieces under the constraint $\Delta U=-2$ (flux identity: mountain area $=\frac12\sum$ zero-corner angles);
   suggested angle=reduce to deterministic realizability for $\log|p|-\frac12|z|^2$ with $p$ polynomial, via local approximation and structural stability. Then test the candidate obstructions numerically: degree-1 or degree-2 maxima, bridges, cut vertices.
+- Our progress (verified, from `problems.yaml`): N068 — partial; see [sheet](problems/N068-almost-sure-topological-restrictions-on-finite-p/problem.pdf), `targets/skeleton-topology/AUDIT.md`.
 
 ### P037-Q7: Skeletons realized for $N$ uniform points on the sphere
 - Statement: describe all skeletons of the gradient flow of $V(z)=\sum_i\log|z-a_i|-\frac N2\log(1+|z|^2)$ on $\widehat{\mathbb C}$ that occur with positive probability for i.i.d. uniform $a_1,\dots,a_N$.
@@ -1844,6 +1887,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - Web: "gravitational allocation uniform points sphere skeleton possible graphs characterization Question 12.6 Nazarov Sodin Volberg resolved" → 5 (HPZ, PNAS, ICM, ETH notes).
 - Attack assessment: precision=semi; tractability in a 2-day intense effort=medium (small $N$) / low (full characterization); key difficulty=finite-dimensional, but the configuration space is large and the answer may be "all connected sphere multigraphs with $N$ faces";
   suggested angle=exhaustive numerics for $N\le6$ (sample configurations, compute critical points and separatrices). Conjecture a characterization, then prove sufficiency by explicit perturbative constructions.
+- Our progress (verified, from `problems.yaml`): N069 — partial; see [sheet](problems/N069-skeletons-realized-for-n-uniform-points-on-the-s/problem.pdf), `targets/sphere-skeletons/AUDIT.md`.
 
 ### P038-Q1: Common approach to BM1 (positive majorants) and BM2 (majorants vanishing on Λ)
 - Statement: Find a single method, ideally the real-variable Hilbert-transform method of Havin–Mashreghi–Nazarov, that proves both:
@@ -1890,6 +1934,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - arXiv `all:Beurling AND all:Malliavin`: 27.
   - WebSearch ×1 (paraphrased: "elementary proof Beurling Malliavin theorem energy condition Dirichlet integral").
 - Attack assessment: precision=semi (the theorem is precise, but "elementary method" is informal); tractability in a 2-day intense effort=low–medium; key difficulty=finite energy gives only L²-type control of the oscillation of Ω, while the "pits" construction needs pointwise Hölder or Lipschitz control; suggested angle=split a finite-energy Ω into a V_β part plus a part of small energy, and handle the second part by an L² Hilbert-transform estimate (a Besov-type extension of Vasilyev's argument).
+- Our progress (verified, from `problems.yaml`): N151 — partial; see [sheet](problems/N151-real-variable-proof-of-the-beurling-malliavin-en/problem.pdf), `targets/bm-energy-real-variable/AUDIT.md`.
 
 ### P039-Q1 / P046-Q1 / P059-Q1: Global regularity or blow-up for supercritical dissipative SQG ($0<\alpha<\frac12$)
 - Statement: Take $\theta_t+u\cdot\nabla\theta+(-\Delta)^{\alpha}\theta=0$, $u=\nabla^\perp(-\Delta)^{-1/2}\theta$, on $\mathbb T^2$ or $\mathbb R^2$ with fixed $0<\alpha<\frac12$. Is every solution with smooth data global and smooth, or does some smooth datum blow up in finite time? (P039-Q1 and P059-Q1 also include the endpoint $\alpha=0$. That case is the inviscid problem; see the P046-Q2 / P071-Q1 block.)
@@ -1940,6 +1985,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - OpenAlex citing works of Choi 2023: 2.
   - WebSearch "critical dissipative SQG gradient bound double exponential sharp lower bound Kiselev Nazarov Volberg improved": 5 links (KNV and Choi only).
 - Attack assessment: precision=precise for "is the double exponential sharp" (already answered no), semi for "true growth"; tractability in a 2-day intense effort=medium for a lower bound, low for closing the gap; key difficulty=no quantified mechanism for large gradient growth under critical dissipation; suggested angle=heuristic: a hyperbolic saddle of strain $\sim M/\ell$ compresses level sets until dissipation wins at scale $\sim\ell/M$, which suggests $G(M)\gtrsim M$ and possibly polynomial growth; make this rigorous over the short time $O(\ell\log M/M)$, and separately try to remove the restriction $\gamma>1$ in Choi's argument.
+- Our progress (verified, from `problems.yaml`): N165 — partial; see [sheet](problems/N165-sharpness-of-the-knv-double-exponential-gradient/problem.pdf), `targets/sqg-gradient-growth/AUDIT.md`.
 
 ### P040-Q1 / P067-Q15: Improve $c(\varepsilon)\gtrsim\varepsilon^{15}$ in the exponential concentration of $N(f_n)/n^2$
 - Statement: In $\mathbb P\{|N(f_n)/n^2-a|>\varepsilon\}\le C(\varepsilon)e^{-c(\varepsilon)n}$ for Gaussian spherical harmonics of degree $n$ (Nazarov–Sodin, Amer. J. Math. 131 (2009)), prove $c(\varepsilon)\ge c_0\varepsilon^{p}$ for some $p<15$. The best $p$ is unknown.
@@ -1955,6 +2001,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
 - Searches done: P040 citing works (204, all scanned); OpenAlex full-text "Nazarov-Sodin constant" 8; zbMATH "nodal domains random spherical harmonics" 10; arXiv `all:"Nazarov-Sodin" AND all:"variance"` 0; WebSearch "exponential concentration number of nodal components Kostlan stationary Gaussian field dimension two" (5); TeX source of arXiv:2012.10302 read. Dec 6, 2026.
 - Attack assessment: precision=precise (as "any $p<15$"); tractability in a 2-day intense effort=medium; key difficulty=the power accumulates from several $\varepsilon$-dependent choices (scale parameters, exceptional sets in the stability of $N$ under perturbation, Lévy concentration on $\mathbb S^{2n}$), and each must be made polynomially cheaper;
   suggested angle=redo the NS proof while tracking every loss, and replace the "stable component" counting by Kac–Rice control of near-degenerate saddles (as in NS 2020) to make the Lipschitz control close to linear. Any $p$ also gives $\operatorname{Var}N(f_n)\lesssim n^{4-2/p}$.
+- Our progress (verified, from `problems.yaml`): N087 — partial; see [sheet](problems/N087-improve-c-15-in-the-exponential-concentration-of/problem.pdf), `targets/nodal-concentration/AUDIT.md`.
 
 ### P040-Q2 / P067-Q16: Variance $\sim bn^2$ and Gaussian fluctuations of $N(f_n)$ (Bogomolny–Schmit)
 - Statement: For Gaussian spherical harmonics $f_n$, prove $\operatorname{Var}N(f_n)\sim bn^2$ for some $b>0$ (or at least $\asymp n^2$), and a CLT for $N(f_n)$.
@@ -2019,6 +2066,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - WebSearch "WAT conjecture Nazarov Shapiro composition operator weakly asymptotically Toeplitz counterexample proof": 5 links; still open.
   - WebSearch "Matache "Problems on Weighted and Unweighted Composition Operators" asymptotically Toeplitz Nazarov Shapiro open": 5 links. This 2018 open-problem survey chapter, DOI 10.1007/978-3-319-70154-7_11, covers asymptotic Toeplitzness; its text was not accessible.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=a Rajchman-type property for the push-forward of boundary measure under $\bar\zeta\varphi$ on $\{|\varphi|=1\}$, with no handle when $\varphi(0)\ne0$; suggested angle=try a counterexample in which $\varphi|_E$ behaves like a lacunary/Riesz-product map (non-Rajchman), or prove the conjecture for inner $\varphi$ with $\varphi(0)\neq0$ using Aleksandrov–Clark measures.
+- Our progress (verified, from `problems.yaml`): N166 — answered; see [sheet](problems/N166-the-wat-conjecture/problem.pdf), `targets/wat-conjecture/AUDIT.md`.
 
 ### P044-Q2: Characterize the strongly asymptotically Toeplitz composition operators when $\varphi(0)\neq0$
 - Statement: Find a necessary and sufficient condition on a holomorphic self-map $\varphi$ of the disc with $\varphi(0)\ne0$ for $C_\varphi$ to be SAT on $H^2$, i.e. $S^{*n}C_\varphi S^n\to A$ strongly (necessarily $A=0$ when $\varphi\ne\mathrm{id}$). For $\varphi(0)=0$ the answer is: SAT iff $|\varphi|<1$ a.e. on $\mathbb T$ (Nazarov–Shapiro Props. 3.1–3.2).
@@ -2042,6 +2090,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - WebSearch "strongly asymptotically Toeplitz composition operator characterization phi(0) not zero Hardy space": 5 links (Nazarov–Shapiro, Shapiro's survey, Čučković–Le, Matache, lecture notes); no characterization.
   - WebSearch "Rada 2026 "inner projections" Toeplitzness composition operator strongly asymptotically Toeplitz": 5 links; not a characterization.
 - Attack assessment: precision=semi (a "characterization" with no candidate criterion); tractability in a 2-day intense effort=low; key difficulty=it contains the fine oscillation behaviour of $\varphi^n$ on $\{|\varphi|=1\}$ behind WAT; suggested angle=first decide SAT for the model class where $|\varphi|=1$ exactly on one arc and $\varphi(0)\ne0$, without the condition $\|\varphi'\|_\infty<1$.
+- Our progress (verified, from `problems.yaml`): N167 — answered; see [sheet](problems/N167-characterize-the-strongly-asymptotically-toeplit/problem.pdf), `targets/sat-composition/AUDIT.md`.
 
 ### P044-Q3: Is the adjoint $C_\varphi^*$ strongly asymptotically Toeplitz for every non-rotation $\varphi$?
 - Statement: For every holomorphic self-map $\varphi$ of the disc that is not a rotation $z\mapsto\omega z$ with $\omega\neq1$, does $S^{*n}C_\varphi^*S^n$ converge in the strong operator topology on $H^2$?
@@ -2077,6 +2126,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - WebSearch ×1 (paraphrased: "respectable weird matrix functions Hankel operator L^p analytic approximation"): only the paper.
   - MathOverflow via WebSearch: nothing.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=medium; key difficulty=an L^p-small perturbation can be large on a small arc, so a rank-one dual extremal function need not persist; suggested angle=either prove rank-one stability of dual extremal functions near diag(z̄, 0) by perturbing the maximizing vector of H_Φ, or glue a rescaled §5 weird block onto a small arc to produce weird functions L^p-close to diag(z̄, 0) (which would give empty interior).
+- Our progress (verified, from `problems.yaml`): N152 — answered; see [sheet](problems/N152-does-the-set-of-respectable-matrix-functions-hav/problem.pdf), `targets/respectable-interior/AUDIT.md`.
 
 ### P046-Q2 / P071-Q1: Finite-time blow-up for inviscid SQG from smooth data
 - Statement: Is there smooth initial data (periodic, or compactly supported with finite energy) for $\theta_t+u\cdot\nabla\theta=0$, $u=\nabla^\perp(-\Delta)^{-1/2}\theta$, whose solution develops a singularity in finite time?
@@ -2138,6 +2188,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - WebSearch "critical fractal Burgers equation L^p initial data uniqueness Kiselev Nazarov Shterenberg resolved": 5 links, none resolving.
   - Checked and irrelevant: Jakubowski–Serafin, Nonlinear Anal. 2023, DOI 10.1016/j.na.2023.113269 ($d\ge2$, order in $(1,2)$).
 - Attack assessment: precision=semi (the class is unspecified); tractability in a 2-day intense effort=medium for the residual; key difficulty=a distributional solution with only $C([0,T];L^p)$ regularity need not satisfy entropy inequalities, and at order 1 it is unclear whether the dissipation forces it to; suggested angle=either show every such solution is smooth for $t>0$ (De Giorgi-type regularization for the critical drift-diffusion), then apply the $L^1$ contraction; or adapt the stationary non-entropic shock of Alibaud–Andreianov to $\lambda=1$ to get non-uniqueness.
+- Our progress (verified, from `problems.yaml`): N170 — answered; see [sheet](problems/N170-uniqueness-of-rough-data-l-p-solutions-of-the-cr/problem.pdf), `targets/rough-burgers/AUDIT.md`.
 
 ### P046-Q4: Continuity at $t=0$ in $H^r$, $0<r<\frac12$, for the critical fractal Burgers equation
 - Statement: Let $u_0\in H^r(\mathbb S^1)$ be real with mean zero, $0<r<\frac12$ (so $u_0\in L^p$, $p=2/(1-2r)$). Does the KNS solution satisfy $\|u(t)-u_0\|_{H^r}\to0$ as $t\to0^+$?
@@ -2156,6 +2207,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - the one-sided Oleinik bound $u_x\ge-1/t$ and the maximum principle;
   - a high/low frequency split of $u_0$;
   - alternatively, look for norm inflation driven by many large-amplitude small-scale bumps.
+- Our progress (verified, from `problems.yaml`): N171 — answered; see [sheet](problems/N171-continuity-at-t-0-in-h-r-0-r-12-for-the-critical/problem.pdf), `targets/burgers-continuity/AUDIT.md`.
 
 ### P047-Q1: Bernoulli-factory rate (Δ_n)^α for integer α (Zygmund case)
 - Statement: For α = r + 1 ∈ ℕ and f : [0,1] → [δ, 1−δ] with f^{(r)} in the Zygmund class, are there consistent Bernstein-positive approximations g_n ≤ f ≤ h_n (the conditions of Holtz–Nazarov–Peres) with h_n − g_n ≤ C Δ_n(x)^{α}, Δ_n(x) = max{√(x(1−x)/n), 1/n}, i.e. a factory with P_p(N > n) ≤ C Δ_n(p)^α?
@@ -2181,6 +2233,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - WebFetch of P. Occil's notes "Open Questions on the Bernoulli Factory Problem": no record of the integer case.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=medium; key difficulty=HNP's Lorentz-operator/Taylor step fails at integer smoothness, and the replacement must keep both Bernstein positivity and the endpoint accuracy Δ_n^{r+1};
   suggested angle=combine Taylor's Bernstein-inversion/mixing construction with Ditzian–Totik φ-modulus estimates (ω_φ^{r+2}(f,t) ≲ t^{r+1}) and endpoint-weighted error control.
+- Our progress (verified, from `problems.yaml`): N185 — answered; see [sheet](problems/N185-bernoulli-factory-rate-n-for-integer-zygmund-cas/problem.pdf), `targets/bernoulli-factory/AUDIT.md`.
 
 ### P047-Q2: Bernoulli factories with a finite α-th moment of the number of tosses
 - Statement: For α > 0, characterize the f : [0,1] → (0,1) that admit a factory with E_p(N^α) < ∞, pointwise or uniformly in p ∈ [0,1]. The conjectured answer is a Besov-type smoothness condition adapted to Δ_n.
@@ -2198,6 +2251,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
 - Searches done (2026-12-06): same as P047-Q1.
 - Attack assessment: precision=semi; tractability in a 2-day intense effort=medium-low; key difficulty=sup_p and Σ_n do not commute, so moment bounds do not translate directly into approximation rates;
   suggested angle=conjecture that sup_p E_p N^α < ∞ is achievable iff Σ_k k^{2α−1} E_k(f) < ∞ (a Ditzian–Totik Besov B^{2α}_{∞,1} condition). Prove "if" by running Taylor's construction with summable error budgets, then attack "only if".
+- Our progress (verified, from `problems.yaml`): N186 — partial; see [sheet](problems/N186-bernoulli-factories-with-a-finite-th-moment-of-t/problem.pdf), `targets/factory-moments/AUDIT.md`.
 
 ### P048-Q1: Erdős–Herzog–Piranian lemniscate conjecture
 - Statement: For every n ≥ 1 and every monic polynomial p of degree n, is length{|p| = 1} ≤ length{|zⁿ − 1| = 1} = 2^{1/n}B(1/2, 1/(2n)) = 2n + 4 log 2 + O(1/n)?
@@ -2270,6 +2324,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - MathOverflow "dilation inequality log-concave" (1, irrelevant), "dilation Nazarov" (2, irrelevant); MSE (0/0).
 - Attack assessment: precision=vague; tractability in a 2-day intense effort=medium; key difficulty=A_δ is determined by A, so there is no free scaling parameter to tensorize;
   suggested angle=apply the dimension-free inequality to the sub-bodies K′ ⊂ K and use (A ∩ K′)_δ ⊇ A_δ ∩ K′, or apply it to product/cone liftings of K in R^{n+m}, then optimize.
+- Our progress (verified, from `problems.yaml`): N104 — partial; see [sheet](problems/N104-deriving-the-sharp-dimensional-dilation-inequali/problem.pdf), `targets/dilation-lifting/AUDIT.md`.
 
 ### P051-Q2: a transport proof of the sharp dilation inequalities
 - Statement: Give a proof by transference plans (Knothe-type or other transport maps) of the sharp inequality μ(A) ≥ (δμ(A_δ)^κ + 1 − δ)^{1/κ} for κ-concave probability measures μ, already for measures on an interval.
@@ -2291,6 +2346,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - MathOverflow/MSE as in P051-Q1.
 - Attack assessment: precision=semi; tractability in a 2-day intense effort=medium; key difficulty=A_δ is defined through Lebesgue measure on segments, which transport maps distort, so the dilation structure is not preserved;
   suggested angle=in dimension one, push μ to the extremal κ-affine density by the monotone map and prove the inequality for the image set via convexity of the quantile function. That would give a 1D transport proof, which Knothe maps could then lift.
+- Our progress (verified, from `problems.yaml`): N105 — partial; see [sheet](problems/N105-a-transport-proof-of-the-sharp-dilation-inequali/problem.pdf), `targets/dilation-transport/AUDIT.md`.
 
 ### P052-Q1: Exact rate of decay of \(\mathrm{Fav}(\mathcal K_n)\)
 - Statement: determine \(\phi(n)\) with \(\mathrm{Fav}(\mathcal K_n)\asymp\phi(n)\) for the four-corner Cantor approximants \(\mathcal K_n=\mathcal C_n\times\mathcal C_n\).
@@ -2388,6 +2444,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - WebSearch (bounded orthonormal basis, span of exponentials, change of density): 5, nothing new.
 - Attack assessment: precision=semi (the class of admissible inner products is not fixed by the paper); tractability in a 2-day intense effort=low-medium; key difficulty=an absolute constant for arbitrary frequency configurations, where clusters behave like polynomials and gaps like separated exponentials;
   suggested angle=split the frequencies into separated clusters, apply the two known cases cluster by cluster and glue with a bounded change of density; or adapt the 2026 discrepancy-type constructions for Rudin's problem.
+- Our progress (verified, from `problems.yaml`): N187 — partial; see [sheet](problems/N187-uniformly-bounded-orthonormal-basis-of-span-e-i/problem.pdf), `targets/bounded-onb-exponentials/AUDIT.md`.
 
 ### P055-Q1: symmetric Mahler conjecture
 - Statement: For every origin-symmetric convex body K ⊂ R^n, vol(K)·vol(K°) ≥ 4^n/n!.
@@ -2512,6 +2569,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - OpenAlex full text `"packing measure" "Cantor sets" "Nazarov"`: 10 (none relevant).
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=medium-low; key difficulty=P^s > 0 needs finite lower s-density of μ_a ∗ μ_b almost everywhere, i.e. bounded overlap multiplicity at a positive proportion of scales;
   suggested angle=use the irrational rotation of the scale ratio (log b/log a ∉ ℚ) to show that, at a positive density of scales, the overlap count of the two-scale construction is bounded at typical points; this gives liminf_r (μ_a ∗ μ_b)(B(x,r))/r^s < ∞.
+- Our progress (verified, from `problems.yaml`): N191 — partial; see [sheet](problems/N191-packing-measure-of-c-a-c-b-in-the-subcritical-ca/problem.pdf), `targets/packing-cantor-sums/AUDIT.md`.
 
 ### P058-Q5: Furstenberg's projection question for the one-dimensional Sierpiński gasket
 - Statement: For S = {Σ_i 3^{−i}ω_i : ω_i ∈ {(0,0), (1,0), (0,1)}} ⊂ ℝ², is dim_H π_θ(S) = 1 for every orthogonal projection onto a line of irrational slope?
@@ -2738,6 +2796,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - Web: "asymptotic normality linear statistics zeros Gaussian entire function C^1 test function threshold solved counterexample Nazarov Sodin question" → 5 (P064, P067, ST I only); a second phrasing on the C¹ CLT → 5, none.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=medium; key difficulty=at $\sigma=R^{-1+o(1)}$ the Bernstein-block errors in NS are of the same order as $\sigma$; one needs cumulant bounds controlled by the variance itself;
   suggested angle=prove $|\kappa_m(n(R,h))|\le C_m R^{-(m-2)}\operatorname{Var}n(R,h)$ for Lipschitz $h$. The variance comes from $\asymp\log R$ dyadic frequency shells with weakly dependent contributions, so a martingale or shell-decomposition CLT is natural. Try $h=|x|\psi$ first.
+- Our progress (verified, from `problems.yaml`): N070 — answered; see [sheet](problems/N070-asymptotic-normality-of-n-r-h-for-every-h-c-1-0/problem.pdf), `targets/gef-normality/AUDIT.md`.
 
 ### P064-Q2 / P067-Q2: Is $R^\alpha\sigma(R,h)\to\infty$ sufficient for normality when $h\in C^\alpha_0$?
 - Statement: For $0<\alpha\le1$ and real $h\in C^\alpha_0(\mathbb R^2)$, does $R^{\alpha}\sigma(R,h)\to\infty$ imply asymptotic normality of $n(R,h)$?
@@ -2751,6 +2810,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
 - Searches done (2026-12-06): as in P064-Q1.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low-medium; key difficulty=deciding between a proof and a counterexample built from sparse superpositions $\sum_j c_j|x-x_j|^\alpha\psi_j$ with slowly growing $R^\alpha\sigma$ (variance dominated by $O(1)$ zeros near a few points along subsequences);
   suggested angle=first try the counterexample. Choose singularities at scales $R_k\to\infty$ so that, along $R=R_k$, a single point singularity carries a fixed fraction of the variance. A non-Gaussian limit along that subsequence would answer the question negatively.
+- Our progress (verified, from `problems.yaml`): N071 — answered; see [sheet](problems/N071-is-r-r-h-sufficient-for-normality-when-h-c-0/problem.pdf), `targets/gef-normality/AUDIT.md`.
 
 ### P064-Q3 / P067-Q3: Normality for $h\in C^\alpha\cap L^2_0$, $-1<\alpha<0$
 - Statement: For $-1<\alpha<0$ and compactly supported $h\in L^2$ of negative Hölder–Zygmund order $\alpha$ with $\sigma(R,h)>R^{-\alpha+\varepsilon}$, is $n(R,h)$ asymptotically normal?
@@ -2764,6 +2824,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
 - Searches done (2026-12-06): as in P064-Q1.
 - Attack assessment: precision=semi (the class $C^\alpha$, $\alpha<0$, is not defined in the source); tractability in a 2-day intense effort=medium; key difficulty=the clustering/cumulant method needs $\|h\|_\infty$;
   suggested angle=truncate $h=h\mathbf 1_{|h|\le R^\gamma}+h\mathbf 1_{|h|>R^\gamma}$. Apply the bounded-$h$ CLT with $\|h\|_\infty$-explicit constants to the first part, and kill the second with the exact variance formula (NS Thm 1.1).
+- Our progress (verified, from `problems.yaml`): N072 — answered; see [sheet](problems/N072-normality-for-h-c-l-2-0-1-0/problem.pdf), `targets/gef-normality/AUDIT.md`.
 
 ### P065-Q1: Cone Bochner–Riesz conjecture (a) and its weak-type endpoint (b)
 - Statement: For ρ_λ(ξ, τ) = (1 − |ξ|²/τ²)₊^λ on ℝ^{d+1}:
@@ -2899,6 +2960,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
 - Our verified result (2026-12-08, N089 attack; hostile audit and two blind reconstructions, `targets/spherical-harmonic-components/AUDIT.md`): the component limsup is at least $\frac14+c_0=0.2510820\ldots$ (two-scale construction in degrees $n\in28\mathbb N$); for every such $n\ge2128$ there are nonsingular harmonics of degree $n=2k$ with more than $k^2+k+1$ nodal domains, so the conjecture in Leydold's thesis (Remark, p. 66) is false for these degrees. The literature status of the question (the value of the limsup) remains STILL OPEN.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low-medium (lower-bound side); key difficulty=the upper side needs a Pleijel-type argument that exploits the sphere (the Faber–Krahn loss is intrinsic), and the lower side needs new non-separable configurations. My own count: reconnecting a separable grid yields at most about half the cells as ovals, so perturbing separable harmonics cannot beat $n^2/4$ (correction 2026-12-08: this holds only for small perturbations, in a neighbourhood that is at most exponentially small in $n$ — Theorem 3 of the N089 attack, verified, see `targets/spherical-harmonic-components/AUDIT.md`; a two-scale perturbation of size $n^{-6}$ is claimed to beat $n^2/4$, conditional on a lemma under audit);
   suggested angle=numerical optimization over $\mathcal H_n$ for moderate $n$, looking for nonsingular harmonics with more than $n^2/4$ ovals, followed by a perturbative proof.
+- Our progress (verified, from `problems.yaml`): N089 — partial; see [sheet](problems/N089-sharp-asymptotic-upper-bound-for-the-number-of-n/problem.pdf), `targets/spherical-harmonic-components/AUDIT.md`.
 
 ### P067-Q17 (Question 6.1): Upper excursion sets $\{f_n>\varepsilon\}$ have no macroscopic components
 - Statement: For Gaussian spherical harmonics $f_n$ (unit variance) and fixed $\varepsilon,\eta>0$, show $\lim_{n\to\infty}\mathbb P\{\{f_n>\varepsilon\}$ has a component of diameter $>\eta\}=0$.
@@ -2994,6 +3056,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - Web: two phrasings → 5 each, none new.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=medium-high for $\alpha\in(\frac12,1)$, low for $\alpha\in(1,\frac43]$; key difficulty=moderate range: cumulant bounds for $n(r)$ with explicit $m$-dependence; intermediate range: an upper bound matching GN's lower bound;
   suggested angle=Statulevičius' lemma. If $|\kappa_m(n(r))|\le(m!)^{1+\gamma}C^mr$, the Gaussian MDP holds for $\alpha<\frac12+\frac1{2+4\gamma}$; $\gamma=0$ covers the whole range $(\frac12,1)$. Extract such bounds from Nazarov–Sodin strong clustering (CMP 2012), tracking the $k$-dependence of the clustering constants.
+- Our progress (verified, from `problems.yaml`): N076 — partial; see [sheet](problems/N076-exact-constants-in-the-jancovici-lebowitz-manifi/problem.pdf), `targets/jlm-constants/AUDIT.md`.
 
 ### P067-Q7: Tsirelson's moderate deviations under the natural condition $t/r\to0$
 - Statement: For $h\in C^2_0$, does $\log\mathbb P\{r\,\bar n(r,h)>t\sigma\|\Delta h\|_2\}=(1+o(1))\log\bar\Phi(t)$ hold whenever $t\to\infty$ and $t/r\to0$, rather than under $t\log^2r/r\to0$?
@@ -3007,6 +3070,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - Web: "Tsirelson moderate deviations Gaussian entire function zeros t/r → 0 resolved" → 5, none.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=Tsirelson's hierarchical scheme loses $\log^2r$ in the decoupling scale; one needs cumulants $\kappa_m$ of $r\,n(r,h)$ bounded like $m!\,C^m r^{-(m-2)}$ with no logs;
   suggested angle=try direct cumulant bounds via the Wiener-chaos representation of $\log|F|$. Smooth linear statistics are $\frac1{2\pi}\int\Delta h\log|F|$, which is an explicit chaos expansion.
+- Our progress (verified, from `problems.yaml`): N077 — answered; see [sheet](problems/N077-tsirelson-s-moderate-deviations-under-the-natura/problem.pdf), `targets/tsirelson-moderate/AUDIT.md`.
 
 ### P067-Q8: Large and huge deviations for smooth linear statistics ($t\gtrsim r$)
 - Statement: For $h\in C^2_0$, determine the order (ideally the rate function) of $\log\mathbb P\{r|\bar n(r,h)|>t\}$ when $t\asymp r$ and when $t\gg r$.
@@ -3028,6 +3092,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - Web: "large deviations smooth linear statistics zeros Gaussian entire function" → 5, none new.
 - Attack assessment: precision=semi; tractability in a 2-day intense effort=medium (order of the exponent for $t\asymp r$); key difficulty=at $t\asymp r$ the deviation $\lambda\asymp1$ is microscopic in total charge but must be produced coherently over the support of $h$;
   suggested angle=a lower bound via an explicit Gaussian shift of the coefficients ($\log|F|\to\log|F|+$ a harmonic correction, with cost from Cameron–Martin). For the upper bound, run GN's truncated-polynomial argument unconditionally (the case $p=1$), with the $O(r^2\log^2r)$ error made local.
+- Our progress (verified, from `problems.yaml`): N078 — partial; see [sheet](problems/N078-large-and-huge-deviations-for-smooth-linear-stat/problem.pdf), `targets/gef-deviations/AUDIT.md`.
 
 ### P068-Q1 / P076-Q1: fixed and periodic points of the intersection body operator (Lutwak; FNRZ)
 - Statement: For d ≥ 3, are there origin-symmetric star bodies L ⊂ R^d other than ellipsoids with I^m L = T L for some m ≥ 1 and T ∈ GL(d), that is, fixed or periodic points of I on star bodies modulo GL(d)?
@@ -3050,6 +3115,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - MathOverflow "intersection body operator fixed point" (0), "intersection body" (85, none relevant by title); MSE (1, irrelevant).
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low for m ≥ 3, medium for the twisted case; key difficulty=no functional is known to be monotone along I-iterations; MSY's variational identity uses I²K = cK;
   suggested angle=for I²K = cRK with R ∈ SO(n), redo MSY's continuous-Steiner-symmetrization argument; the first variation of |IK| then pairs ρ_K∘R^{−1} with δ(ρ_K^{n−1}).
+- Our progress (verified, from `problems.yaml`): N107 — answered; see [sheet](problems/N107-fixed-and-periodic-points-of-the-intersection-bo/problem.pdf), `targets/intersection-twisted/AUDIT.md`.
 
 ### P068-Q2 / P076-Q2: fixed points of the projection body operator
 - Statement: Describe all convex bodies K ⊂ R^d, d ≥ 3, that are fixed points of the projection body operator modulo GL(d), that is ΠK = TK for some T ∈ GL(d). A closely related task is classifying all K with Π²K homothetic to K.
@@ -3074,6 +3140,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - MathOverflow "projection body fixed point" (4, irrelevant), "projection body Petty" (0); MSE (8/0, irrelevant).
 - Attack assessment: precision=semi; tractability in a 2-day intense effort=low; key difficulty=the solution set contains non-smooth bodies (Weil's products), so the task is to classify rather than to prove rigidity of ellipsoids;
   suggested angle=restrict to C²₊ bodies (the form of Gardner's Problem 4.4) and try an MSY-type symmetrization combined with Petty's class reduction.
+- Our progress (verified, from `problems.yaml`): N108 — partial; see [sheet](problems/N108-fixed-points-of-the-projection-body-operator/problem.pdf), `targets/projection-body-fixed-points/AUDIT.md`.
 
 ### P069-Q1: Is the pivotal condition necessary for two-weight boundedness of the Hilbert transform?
 - Statement: if \(H_\mu:L^2(\mu)\to L^2(\nu)\) is bounded, must the pivotal condition \(\sum_\alpha P_{I_\alpha}(\chi_{I\setminus I_\alpha}\mu)^2\nu(I_\alpha)\le P\mu(I)\) (and its dual) hold?
@@ -3147,6 +3214,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - MathOverflow "Bonnesen" (17), "constant maximal section function" (31), "Klee sections" (6); the only relevant hit is 70391. MSE (7/36/3, irrelevant).
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=NRZ's construction needs an even number of free moment parameters for a Borsuk–Ulam argument, and this parity fails in odd d;
   suggested angle=look for an equivariant-degree substitute for Borsuk–Ulam, using bodies of revolution with an extra reflection symmetry in R³.
+- Our progress (verified, from `problems.yaml`): N109 — partial; see [sheet](problems/N109-bonnesen-klee-uniqueness-from-maximal-sections-a/problem.pdf), `targets/bonnesen-klee-uniqueness/AUDIT.md`.
 
 ### P073-Q2 / P137-Q1: constant maximal sections together with constant projections
 - Statement: Is there a convex body K ⊂ R^d (d ≥ 3, in particular d = 3) that is not a Euclidean ball but has M_K ≡ c₁ and P_K ≡ c₂ on S^{d−1}? Necessarily c₁ < c₂.
@@ -3162,6 +3230,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
 - Searches done (2026-12-06): the same as in the P073-Q1 block. MathOverflow 70391 and MathOverflow 450310 (2023, about the perimeter analogue, unanswered) are not relevant.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=at the ball, both linearizations (Radon and cosine transforms) vanish on odd perturbations, so the problem is decided at second order;
   suggested angle=a second-order (Lyapunov–Schmidt) analysis of odd perturbations of the ball in R³, starting with bodies of revolution.
+- Our progress (verified, from `problems.yaml`): N110 — partial; see [sheet](problems/N110-constant-maximal-sections-together-with-constant/problem.pdf), `targets/bonnesen-constant-sections/AUDIT.md`.
 
 ### P075-Q1 / P092-Q1: Unboundedness of the \(s\)-Riesz transform of \(s\)-dimensional measures for non-integer \(s\in(1,d-1)\)
 - Statement: for \(d\ge3\), \(s\in(1,d-1)\setminus\mathbb Z\) and a finite \(\mu\ne0\) with \(\mathcal H^s(\operatorname{supp}\mu)<\infty\), is \(R^s_\mu\) necessarily unbounded on \(L^2(\mu)\), equivalently \(\|R^s\mu\|_{L^\infty(m_d)}=\infty\)?
@@ -3195,6 +3264,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
 - Best known results now: a single one-sided bump gives weak type but not strong type, even for the Hilbert transform and with the L^∞ bump.
 - Searches done: citing works of P077 (36) and of P087 (7), all titles scanned; OpenAlex "separated bump conjecture" (11559); zbMATH "separated bump*" (56); WebSearch "site:mathoverflow.net two weight Hilbert transform bump condition one weight" (5, none relevant). 2026-12-06.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=n/a (answered); key difficulty=none; suggested angle=none.
+- Our progress (verified, from `problems.yaml`): N018 — answered (disproved); see [sheet](problems/N018-can-one-bump-only-one-weight/problem.pdf), `targets/mini-observations/AUDIT.md`.
 
 ### P077-Q3: how can one bump general (non-absolutely-continuous) measures?
 - Statement: For arbitrary Radon measures μ, ν, find a "bump"-type strengthening of the two-weight A_2 condition that guarantees L²(μ) → L²(ν) boundedness of all CZOs T_μ.
@@ -3247,6 +3317,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
 - Best known results now: \(0<s<1\), radial measures, and \(s\ge d-1\).
 - Searches done: OpenAlex citing P118 (0 + 0) and P083 (10); OpenAlex full text "maximum principle for the Riesz transform" (3); arXiv `abs:"maximum principle" AND abs:"Riesz transform"` (2), `abs:"Riesz transforms" AND abs:"maximum principle"` (2); zbMATH "maximum principle Riesz transform" (13, only Eiderman–Nazarov relevant); WebSearch (maximum principle / Riesz transform / open); 2026-12-06.
 - Attack assessment: precision=precise for P118-Q1, semi for P082-Q2 and P083-Q3; tractability=medium for P118-Q1 (numerical counterexample search or special classes), low for the others; key difficulty=for \(s<d-1\), \(R^s\mu\) is not the gradient of a potential with a comparison principle; suggested angle=first search numerically for counterexamples in \(d=3\), \(s\in[1,2)\) (densities on shells and annuli), then try superharmonic majorants as in the radial proof.
+- Our progress (verified, from `problems.yaml`): N047 — partial; see [sheet](problems/N047-maximum-principle-for-riesz-transforms-below-cod/problem.pdf), `targets/riesz-max-principle/AUDIT.md`.
 
 ### P083-Q2: Power-type instead of logarithmic dependence on the number of large-density scales
 - Statement: for \(s\in(d-1,d)\) and finite \(\mu\) with \(\|R^s\mu\|_{L^\infty(m_d)}\le1\), is \(\mu\{x:\mathcal L(E(x,\Delta))>T\}\le C(\Delta)T^{-\kappa}\mu(\mathbb R^d)\) for some \(\kappa>0\)? Here \(E(x,\Delta)=\{r:\mu(B(x,r))>\Delta r^s\}\) and \(\mathcal L=dr/r\).
@@ -3333,6 +3404,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
 - Best known results now: non-existence under (31) (P087, Theorem 9.1 and Lemma 9.3).
 - Searches done: citing works of P087 (7, all titles scanned); zbMATH "one-sided bump Bellman" (3: P087, Lacey 2016, Treil–Volberg 2016); local TeX source of P087 read. 2026-12-06.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=medium; key difficulty=passing from local concavity on the non-convex Ω̂ to the concavity of B_0 = sup_L B, which Lemma 9.3 needs; suggested angle=run Lemma 9.3's dyadic Carleson-sequence argument directly on B along admissible splittings, choosing L as a concave function of (u,v) along the extremal process, so that (31) is never needed.
+- Our progress (verified, from `problems.yaml`): N022 — answered; see [sheet](problems/N022-does-the-bellman-function-b-with-properties-27-e/problem.pdf), `targets/bellman-bump/AUDIT.md`.
 
 ### P089-Q1: Lerner's inequality for the centered maximal function (\(n=1\), \(n=2\), and \(n\ge3\) with \(1<p<n/(n-2)\))
 - Statement: for which \((n,p)\) is there \(\varepsilon>0\) with \(\|M_0f\|_p\ge(1+\varepsilon)\|f\|_p\) for all \(0\le f\in L^p(\mathbb R^n)\)? Here \(M_0\) is the centered maximal operator over balls, or over dilates of a symmetric convex body \(K\).
@@ -3397,6 +3469,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - All on 2026-12-06.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=high for writing up and checking \(n=1\), medium for \(n=2\); key difficulty=for rectangles the level sets of \(M_S\) carry \(\log(1/s)\) factors for product-like sets, so one needs non-product sets whose strong maximal function behaves like a one-parameter operator, or a genuinely two-dimensional improvement of the lower bound;
   suggested angle=compute \(\|M_S1_E\|_p^p/|E|\) exactly for unions of axis-parallel rectangles arranged hierarchically in both directions ("staircase" Cantor sets). In parallel, try a two-parameter rising-sun or Bellman argument for a bound \(A^p\ge(p/(p-1))^{1+\delta}\).
+- Our progress (verified, from `problems.yaml`): N024 — answered; see [sheet](problems/N024-is-p-p-1-1-p-sharp-for-the-uncentered-maximal-fu/problem.pdf), `targets/maximal-lower-bound/AUDIT.md`.
 
 ### P090-Q1: Range of Gaussian Taylor series in the critical regime (Question 1.4)
 - Statement: If $a_k$ "decays regularly" with $\sum|a_k|^2<\infty$ and $\sum|a_k|/\sqrt k=\infty$, is $F(\mathbb D)=\mathbb C$ a.s. for $F=\sum\xi_ka_kz^k$ with i.i.d. standard complex Gaussian $\xi_k$?
@@ -3446,6 +3519,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - Web: "Rademacher Fourier series distributional inequality exp(C log^6) exponent improved sharp log-integrability Nazarov Nishry Sodin solved 2026" → 5 (P090, NNS 2015, arXiv:2012.07453; none improve).
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low-medium (some improvement of 6) / low ($\kappa^*=2$); key difficulty=the Turán-type lemma for exponential sums (Nazarov's) with its $\log^{?}$ loss, plus the small-shift step, each cost powers of the logarithm;
   suggested angle=audit the exponent budget in NNS §3–§4 (Turán lemma, small shifts, union over scales). Replacing Nazarov's Turán lemma by a sharp one for random-sign sums, i.e. a Halász/Littlewood–Offord small-ball bound conditioned on $\theta$, may cut the exponent to 4 or less.
+- Our progress (verified, from `problems.yaml`): N080 — partial; see [sheet](problems/N080-sharp-exponent-in-the-distributional-inequality/problem.pdf), `targets/rademacher-exponent/AUDIT.md`.
 
 ### P091-Q1: Flatness of AD-regular reflectionless measures for the \(n\)-Riesz transform (higher-dimensional Jaye–Nazarov scheme)
 - Statement: is every nonzero "good" \(n\)-AD-regular measure in \(\mathbb R^d\) that is reflectionless for the \(n\)-Riesz transform of the form \(c\mathcal H^n|_L\), for an \(n\)-plane \(L\)?
@@ -3495,6 +3569,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
 - Best known results now: AD-regular counterexample only for \(t=-1\); non-AD-regular for \(\bar z/z^2\).
 - Searches done: OpenAlex citing P094 (16); arXiv `au:Chunaev` (17), `au:Chunaev AND abs:rectifiability` (3), `au:Mateu AND au:Prat` (11), `abs:"purely unrectifiable" AND abs:"singular integral"` (3), `ti:"Even singular integral operators"` (3), `ti:"Huovinen transform"` (1); zbMATH "purely unrectifiable singular integral bounded" (9); sources of 1803.02854, 1607.07663, 2210.09522 and 2112.00540 grepped; 2026-12-06.
 - Attack assessment: precision=precise; tractability=medium; key difficulty=the disc trick behind P094 gives zero lower density, so an AD-regular example needs a 1-dimensional reflectionless template; suggested angle=use the 3-fold symmetry of \(e^{-3i\theta}/r\) (Huovinen-style cancellation from lines at \(120^\circ\)) to build a 1-dimensional self-similar set, or prove AD-regular rigidity for this one kernel.
+- Our progress (verified, from `problems.yaml`): N053 — partial; see [sheet](problems/N053-an-ad-regular-purely-unrectifiable-measure-with/problem.pdf), `targets/ad-regular-zbar-kernel/AUDIT.md`.
 
 ### P096-Q1: A probabilistic proof of the conditional-gauge upper bound (reverse Jensen)
 - Statement: Give a probabilistic proof of the Frazier–Nazarov–Verbitsky bound $\mathbb E_{x,y}[e^{\int_0^\zeta q(X_t)dt}]\le\exp(C\,\mathbb E_{x,y}[\int_0^\zeta q(X_t)dt])$. Here $X$ is Brownian motion (or an $\alpha$-stable process) conditioned to hit $y$ before leaving $\Omega$; $\Omega$ has a quasi-metrically modifiable Green kernel; $q\ge0$; and $\|T\|_{L^2(q)\to L^2(q)}<1$.
@@ -3634,6 +3709,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
 - Searches done: OpenAlex searches "Concentration of the number of real roots of random polynomials" (2 read) and "Exponential concentration for the number of roots of random trigonometric polynomials" (2 read); P100 citing works (162); WebSearch "exponential concentration number of nodal components Kostlan stationary Gaussian field dimension two" (5). Dec 6, 2026.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low-medium; key difficulty=NS's argument uses the rigidity of eigenfunctions (Helmholtz equation, stability under small $L^2$ perturbations), which general fields lack;
   suggested angle=Bargmann–Fock in $m=2$: combine Gaussian concentration in the white-noise representation with a quantitative $C^2$-stability bound for $N$ off a small exceptional set. Even $e^{-cR^{1+\delta}}$ for the lower tail would be new.
+- Our progress (verified, from `problems.yaml`): N095 — partial; see [sheet](problems/N095-exponential-concentration-of-the-number-of-nodal/problem.pdf), `targets/nodal-concentration-bf/AUDIT.md`.
 
 ### P102-Q1: Haagerup-tensor triple operator integrals, $\mathbf S_p\times\mathbf S_q\to\mathbf S_r$ when $\frac1p+\frac1q>\frac12$
 - Statement: Let $\Psi\in L^\infty\otimes_{\rm h}L^\infty\otimes_{\rm h}L^\infty$, $T\in\mathbf S_p$, $R\in\mathbf S_q$, with $\frac12<\frac1p+\frac1q\le1$. Must $\iiint\Psi\,dE_1\,T\,dE_2\,R\,dE_3\in\mathbf S_r$, with $\frac1r=\frac1p+\frac1q$?
@@ -3712,6 +3788,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
 - Best known results now: no power lower bound valid for all large \(R\) is known.
 - Searches done: OpenAlex citing P104 (15); WebSearch "reflectionless measure s-Riesz transform growth at infinity mu(B(0,R)) R^{s/2} lower bound Jaye Nazarov" (5 results, all JN papers); 2026-12-06.
 - Attack assessment: precision=precise; tractability=medium; key difficulty=large-scale cancellation for measures whose mass is sparse at large scales; suggested angle=make the Lemma 10.1 argument quantitative (test the reflectionless identity with \(\psi(\cdot/R)\) along doubling radii) and see what growth exponent it forces.
+- Our progress (verified, from `problems.yaml`): N055 — partial; see [sheet](problems/N055-growth-at-infinity-of-nonzero-reflectionless-mea/problem.pdf), `targets/reflectionless-growth/AUDIT.md`.
 
 ### P107-Q1: the true dependence of \(A(n,p,\lambda)-1\) on the dimension \(n\) and on \(\lambda\)
 - Statement: for the almost-centered operators \(M_\lambda\) over dilates of a symmetric convex body \(K\subset\mathbb R^n\), find the order of the best \(\varepsilon(n,p,\lambda)\) in \(\|M_\lambda f\|_p\ge(1+\varepsilon)\|f\|_p\). There are two parts: (a) as \(n\to\infty\), e.g. \(\lambda=1\) with balls or cubes; (b) as \(\lambda\to0\).
@@ -3737,6 +3814,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - All on 2026-12-06.
 - Attack assessment: precision=semi; tractability in a 2-day intense effort=low; key difficulty=every known lower-bound proof goes through a covering lemma with exponential overlap, while known dimension-free maximal estimates are upper bounds;
   suggested angle=numerically evaluate \(\|M_uf\|_p/\|f\|_p\) for radial test functions (Gaussians, ball indicators, truncated powers) for the uncentered ball operator as \(n\) grows. This decides between exponential decay and a dimension-free bound before attempting a proof.
+- Our progress (verified, from `problems.yaml`): N029 — partial; see [sheet](problems/N029-the-true-dependence-of-a-n-p-1-on-the-dimension/problem.pdf), `targets/uncentered-maximal-dimension/AUDIT.md`.
 
 ### P108-Q2: Does boundedness of all homogeneous odd CZOs imply the Wolff energy bound?
 - Statement: for \(s\notin\mathbb Z\) and non-atomic \(\mu\), suppose every operator with kernel \(\Omega(x/|x|)|x|^{-s}\) (\(\Omega\) odd, \(\|\Omega\|_{C^1}\le1\)) is uniformly \(L^2(\mu)\)-bounded. Does \(\mathcal W_2(\mu,Q)\le C\mu(Q)\) follow? Only \(s\in(1,d-1)\), \(d\ge3\), is open.
@@ -3788,6 +3866,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
 - Best known results now: AD-regular \(\Rightarrow\) flat; planar non-discrete classification for \(\chi_{[0,1)}\).
 - Searches done: OpenAlex citing P110 (9); zbMATH "symmetric measures Mattila" (6); OpenAlex full text "symmetric measure" (9459, noise); WebSearch "phi-symmetric measures classification Mattila Preiss …"; 2026-12-06.
 - Attack assessment: precision=semi ("reasonably non-degenerate \(\varphi\)" is left open, though the fixed class makes it precise); tractability=medium for \(d=1\) and low for \(d\ge2\); key difficulty=discrete configurations (unknown even for \(\chi_{[0,1)}\) in the plane); suggested angle=prove the \(d=1\) classification (Lebesgue, or a lattice with weights symmetric about every point) as a warm-up, then treat \(d=2\) under an upper-density bound.
+- Our progress (verified, from `problems.yaml`): N059 — answered (disproved); see [sheet](problems/N059-structure-of-symmetric-measures/problem.pdf), `targets/phi-symmetric-measures/AUDIT.md`.
 
 ### P111-Q2: Full description of reflectionless measures for \(R^s\), \(s\in(d-1,d)\), without the growth condition
 - Statement: classify all diffuse measures with restricted growth at infinity (\(\int_{|x|\ge1}|x|^{-s-1}d\mu<\infty\)) that are reflectionless for \(R^s\), \(s\in(d-1,d)\). JNRT list as examples (not as a conjectured complete list) \(m_d\), \(\mathcal H^{d-1}|_L\), and \(\sum_j\mathcal H^{d-1}|_{L+jv}\), and call a full description an open problem. (Correction of 2026-12-08: an earlier version of this block called this list "conjectural"; the project's target `targets/reflectionless-products/` shows that the reflectionless measures are much richer — two-weight lattices, non-equally-spaced periodic families, no finite list even among product measures.)
@@ -3797,6 +3876,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
 - Best known results now: the examples above; nonexistence under \(s\)-growth.
 - Searches done: OpenAlex citing P111 (14); WebSearch "classification reflectionless measures s-Riesz transform d-1<s<d periodic parallel hyperplanes …"; 2026-12-06.
 - Attack assessment: precision=semi (the list is only conjectural); tractability=low in general, medium for a sub-case; key difficulty=a free-boundary problem for \(\alpha\)-harmonic potentials, \(\alpha=d-s+1\in(1,2)\), with \(\nabla u\) constant on the support; suggested angle=classify measures invariant under \(d-1\) translations, \(\mathcal H^{d-1}|_{\mathbb R^{d-1}}\times\nu\), which reduces to a 1D problem for \(\nu\).
+- Our progress (verified, from `problems.yaml`): N060 — partial; see [sheet](problems/N060-full-description-of-reflectionless-measures-for/problem.pdf), `targets/reflectionless-products/AUDIT.md`.
 
 ### P112-Q1: Sample complexity of worst-case trace reconstruction
 - Statement: For fixed deletion probability q ∈ (0,1), what is the growth of T(n), the least number of i.i.d. traces from which every x ∈ {0,1}^n can be recovered with probability ≥ 1 − δ? In particular, is it polynomial?
@@ -3842,6 +3922,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - WebSearch `function supported on set of finite measure spectrum "uniform density" zero Nazarov Olevskii open question solved` (5): no resolution.
   - MathOverflow via WebSearch: nothing.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=medium–low; key difficulty=the Nazarov–Olevskii iteration F_n = F_{n−1} + F_{n−1}(1−F_{n−1}) cos(k_n t) doubles spectral intervals, and a negative answer would need an uncertainty principle for thick sets ℝ∖Q with S unbounded (no Logvinenko–Sereda-type inequality is available for such S); suggested angle=for a positive answer, replace cos(k_n t) by sparse multi-frequency (Riesz-product-like) modulations whose spectra are spread at all scales; for a negative answer, use uniform density to manufacture "almost periodic" gaps of S and adapt Amit–Olevskii.
+- Our progress (verified, from `problems.yaml`): N161 — partial; see [sheet](problems/N161-spectrum-of-uniform-density-zero-for-a-function/problem.pdf), `targets/density-zero-spectrum/AUDIT.md`.
 
 ### P114-Q1: the matrix \(A_2\) conjecture (linear bound for CZOs on \(L^2(W)\))
 - Statement: is \(\|T\|_{L^2(W)\to L^2(W)}\lesssim[W]_{\mathbf A_2}\) for the Hilbert transform (and other CZOs) and \(d\times d\) matrix weights \(W\), \(d\ge2\)?
@@ -3888,6 +3969,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - All on 2026-12-06.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=medium; key difficulty=positivity of \(L_{\mathcal S}\) does not reduce the matrix problem to a scalar one, and both known \(Q^{3/2}\) examples use either cancellation (DPTV) or weighted averaging (Treil–Volberg);
   suggested angle=numerically evaluate \(\|L_{\mathcal S}\otimes I_2\|_{L^2(W)}\) on the DPTV and Treil–Volberg \(2\times2\) weights, with their sparse families, as \(Q\) grows. If the growth is \(Q^{3/2}\), extract a proof; if it is about \(Q\), look for a stopping-time argument beyond simple families.
+- Our progress (verified, from `problems.yaml`): N031 — answered; see [sheet](problems/N031-better-matrix-weighted-estimates-for-positive-sp/problem.pdf), `targets/sparse-matrix-weights/AUDIT.md`.
 
 ### P114-Q3: does scalar sparse domination imply convex body domination?
 - Statement: if a linear operator \(T\) admits (pointwise or form) sparse domination in the scalar case, does its coordinatewise vector extension admit convex body domination \(Tf(x)\in C\sum_{Q\in\mathcal S}\langle\langle f\rangle\rangle_Q1_Q(x)\), or the corresponding convex-body sparse form?
@@ -3909,6 +3991,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - All on 2026-12-06.
 - Attack assessment: precision=semi (pointwise versus form, and constants); tractability in a 2-day intense effort=medium; key difficulty=pointwise convex-body domination needs one sparse family serving all directions of \(\mathbb C^n\) at once;
   suggested angle=test whether operator-free sparse domination (Lerner–Lorist–Ombrosi: pointwise sparse domination via the grand maximal truncation operator) passes to \(\mathbb C^n\)-valued functions with John-ellipsoid averaging. Also check whether the power of \(n\) in Theorem A can be lowered to \(n^{1/2}\).
+- Our progress (verified, from `problems.yaml`): N032 — partial; see [sheet](problems/N032-does-scalar-sparse-domination-imply-convex-body/problem.pdf), `targets/convex-body-domination/AUDIT.md`.
 
 ### P116-Q1: Grünbaum's inequality for sections (Fradelizi–Meyer–Yaskin question)
 - Statement: For a convex body K ⊂ R^n with centroid at 0, a k-dimensional subspace E, and θ ∈ E ∩ S^{n−1}, find the sharp c(n,k) with vol_k(K ∩ E ∩ {⟨x,θ⟩ ≥ 0}) ≥ c(n,k)·vol_k(K ∩ E).
@@ -3947,6 +4030,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - Keyword scan of the AI-preprint repository and the AI-assisted-paper index: nothing on Beckner or Poincaré on the cube.
 - Attack assessment: precision=semi (precise once M_p is fixed); tractability in a 2-day intense effort=medium; key difficulty=a two-point inequality for a transcendental special function; at p = 3/2 the dual Bellman function is a harmonic cubic, which has no analogue here;
   suggested angle=test the two-point inequality for M_p numerically at p = 4/3 and 5/4. A violation would show this route fails; robust positivity would suggest an interval-arithmetic proof.
+- Our progress (verified, from `problems.yaml`): N204 — answered; see [sheet](problems/N204-improved-beckner-inequalities-on-the-hamming-cub/problem.pdf), `targets/beckner-cube/AUDIT.md`.
 
 ### P117-Q2: Sharp constant in the L^p Poincaré inequality on the cube, 1 < p < 2
 - Statement: For 1 < p < 2, what is the best constant κ_p with κ_p (E|f|^p − |Ef|^p)^{1/p} ≤ (E|∇f|^p)^{1/p} for all n and all real f on {−1,1}^n, and is κ_p = s_{p′} for p near 2?
@@ -3959,6 +4043,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - T. Tao's table of optimization constants, entries 11a and 11b.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=there is no candidate extremizer for 1 < p < 2 (neither half-cubes nor Gaussian limits are known to be extremal);
   suggested angle=exact numerical optimization over small n to locate extremizers, then a Bellman two-point inequality.
+- Our progress (verified, from `problems.yaml`): N205 — partial; see [sheet](problems/N205-sharp-constant-in-the-l-p-poincar-inequality-on/problem.pdf), `targets/poincare-cube-lp/AUDIT.md`.
 
 ### P120-Q1: Sharp L¹ Poincaré constant √(2/π) on the Hamming cube
 - Statement: For every n and every f : {−1,1}^n → ℝ, is √(2/π) · E|f − Ef| ≤ E|∇f|, with |∇f| = (Σ_j ((f(x) − f(S_j x))/2)²)^{1/2}?
@@ -4019,6 +4104,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - Citing works of P117 and P120 (11 and 7).
 - Attack assessment: precision=semi; tractability in a 2-day intense effort=medium-low; key difficulty=cube gradient inequalities lack the concatenation (dyadic) structure that makes Bellman functions necessary;
   suggested angle=look for a counterexample: a valid cube inequality (Õ, F) proved by other means (e.g. Talagrand-type isoperimetry) whose least two-point supersolution exceeds F.
+- Our progress (verified, from `problems.yaml`): N209 — answered; see [sheet](problems/N209-is-the-two-point-bellman-condition-necessary-for/problem.pdf), `targets/two-point-bellman/AUDIT.md`.
 
 ### P121-Q1: Exponentially many maximal self-avoiding paths (non-directed case)
 - Statement: For i.i.d. weights with values in a finite set Θ on ℤ^d (d ≥ 2), is there δ > 0 such that, for all large n, the number of weight-maximizing self-avoiding paths of length n from 0 is at most 2^{δn} with probability at most e^{−δn} (and similarly point to point)?
@@ -4035,6 +4121,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - WebSearch "number of maximal paths last-passage percolation exponentially many geodesics atomic weights unbounded OR countable OR self-avoiding … extension": 5.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=medium; key difficulty=local re-routings must preserve self-avoidance and the fixed length n, and maximal self-avoiding paths have no monotone (directed) structure;
   suggested angle=Nakajima-type resampling: show that a maximal path meets linearly many "switchable" local patterns (e.g. 2×2 squares with suitable weights) where an equal-length, equal-weight detour exists.
+- Our progress (verified, from `problems.yaml`): N210 — partial; see [sheet](problems/N210-exponentially-many-maximal-self-avoiding-paths-n/problem.pdf), `targets/saw-maximal-paths/AUDIT.md`.
 
 ### P121-Q2: Countable value sets and unbounded weights
 - Statement: Do DKNPS's results (exponentially many maximal directed paths with probability ≥ 1 − e^{−δn}) extend to i.i.d. weights with countably many values, and to unbounded atomic weights under moment conditions?
@@ -4045,6 +4132,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
 - Searches done (2026-12-06): as for P121-Q1.
 - Attack assessment: precision=semi (the moment conditions are unspecified); tractability in a 2-day intense effort=medium; key difficulty=the DKNPS argument uses finiteness of Θ (a uniform gap between attainable weight differences and bounded influence of a single site);
   suggested angle=truncation: weights lie in a finite set except at sparse large sites, whose effect on maximal paths is controlled by greedy-lattice-animal bounds (Cox–Gandolfi–Griffin–Kesten; Martin), so that DKNPS's local modifications run away from them.
+- Our progress (verified, from `problems.yaml`): N211 — answered; see [sheet](problems/N211-countable-value-sets-and-unbounded-weights/problem.pdf), `targets/lpp-weights/AUDIT.md`.
 
 ### P124-Q1: A uniform upper bound for the extremal solution of the Gelfand problem with strong advection, for general nonlinearities
 - Statement: In the GMN setting (unit disc, advection of strength $\alpha$, convex nondecreasing $C^1$ Osgood-type $f$, admissible $\varphi,\psi$), does $u^*_\alpha(0)\le cA$ hold with $f'(A)=C\log\alpha$, for all such $f$, without the growth-regularity hypothesis of GMN Theorem 1.3?
@@ -4097,6 +4185,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - Texts of 2401.07699 and 2208.00472 read.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=dimension-free L^p control of the heat semigroup on tail spaces, i.e. a d-linear Bernstein–Markov inequality for scalar functions; the paper's diagonal complex-hypercontractivity route only gives exponent 2 − α_p;
   suggested angle=take the claimed off-diagonal Weissler region (P125-Q1, p < q) as a working hypothesis, feed it into the paper's sector argument, and see how much the exponent improves.
+- Our progress (verified, from `problems.yaml`): N213 — partial; see [sheet](problems/N213-heat-smoothing-conjecture-mendel-naor-real-value/problem.pdf), `targets/heat-smoothing-real/AUDIT.md`.
 
 ### P126-Q1: Sharpness of the chemotactic half-time bound $\tau_C\lesssim L^2/\gamma+\log\gamma$
 - Statement: In the radial setting of KNRY Theorem 1.1, with $\rho_1(\cdot,0)$ located at distance $\sim L$ and $M_0\epsilon/\gamma,\gamma,M_0/\theta\ge B$, prove the matching lower bound $\tau_C\gtrsim L^2/\gamma$, possibly up to a $\log\gamma$ factor. More generally, is $\tau_C\approx L^2/\max\{\gamma,\log(\epsilon M_0)\}$?
@@ -4119,6 +4208,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - zbMATH "chemotaxis reactions biology Kiselev Nazarov": 1.
   - WebSearch "chemotaxis reaction enhancement half-time lower bound sharp Kiselev Nazarov Ryzhik Yao L^2/gamma": 5 links (KNRY and a talk; no lower bound).
 - Attack assessment: precision=semi (the class of data and the meaning of "sharp" are not fixed); tractability in a 2-day intense effort=medium; key difficulty=$\rho_2$ (hence the drift) evolves, so one needs comparison with the strongest admissible radial drift; suggested angle=use the paper's radial mass-comparison principle (Prop. 4.2) against the point-mass drift $-(\gamma/2)\log r$, under which $|X|^2$ is a time-changed squared Bessel process of negative dimension with explicit hitting times; a large-deviation bound should give $\tau_C\gtrsim L^2/(\gamma+\log(\epsilon M_0))$.
+- Our progress (verified, from `problems.yaml`): N178 — answered (disproved); see [sheet](problems/N178-sharpness-of-the-chemotactic-half-time-bound-c-l/problem.pdf), `targets/chemotaxis-bound/AUDIT.md`.
 
 ### P126-Q2: $\gamma$-free $L^1\to L^\infty$ bound for the Fokker–Planck flow with the flat-top logarithmic potential
 - Statement:
@@ -4141,6 +4231,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   2. That mass is then pushed into $|r-1/\sqrt2|\lesssim\gamma^{-1/2}\sqrt{\log\gamma}$.
   3. It diffuses only about $\gamma^{-1/4}$ into the plateau by the end of the window.
   4. Hence $\|\rho\|_\infty\gtrsim\gamma^{1/4}$ at some $t\ge1$; then find the optimal exponent $\beta$.
+- Our progress (verified, from `problems.yaml`): N179 — answered (disproved); see [sheet](problems/N179-free-l-1-l-bound-for-the-fokker-planck-flow-with/problem.pdf), `targets/chemotaxis-bound/AUDIT.md`.
 
 ### P127-Q1: Order of growth of $\operatorname{Var}N(f_n)$ (Bogomolny–Schmit: $n^{2\pm\epsilon}$)
 - Statement: Prove $\operatorname{Var}N(f_n)=n^{2+o(1)}$ for Gaussian spherical harmonics. Intermediate goals: (a) $\operatorname{Var}\lesssim n^{4-\sigma}$ with $\sigma>2/15$; (b) $\operatorname{Var}\gtrsim n^{\sigma}$ with an explicit, larger $\sigma$.
@@ -4151,6 +4242,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
 - Searches done: P127 citing works (14, all checked); arXiv `all:"Nazarov-Sodin" AND all:"variance"` 0; zbMATH "number of nodal domains variance" 4; OpenAlex full-text "number of nodal domains of random spherical harmonics" 34; TeX sources of arXiv:2303.07823 and 2205.09085 checked for spherical-harmonics statements (none). Dec 6, 2026.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=medium (goal (a)); key difficulty=BMM's bound rests on the Euclidean covariance formula and stationarity, so on $\mathbb S^2$ one needs the manifold covariance formula (BMR 2020), uniform non-degeneracy, and the antipodal symmetry (work on $\mathbb{RP}^2$, as NS 2020 do);
   suggested angle=transplant BMM's bound $\operatorname{Var}\le cR^d\int_{\Lambda_{2R}}\widetilde K$ to $\mathbb S^2(n)$. Hilb's estimate $|P_n(\cos\theta)|\lesssim(n\theta)^{-1/2}$ gives $\int\widetilde K\asymp n^{3/2}$, hence $\operatorname{Var}N(f_n)\lesssim n^{7/2}$, which beats $n^{4-2/15}$.
+- Our progress (verified, from `problems.yaml`): N096 — partial; see [sheet](problems/N096-order-of-growth-of-var-n-f-n-bogomolny-schmit-n/problem.pdf), `targets/nodal-variance/AUDIT.md`.
 
 ### P128-Q1: Landis' conjecture (sharp exponential form) for real potentials in the plane
 - Statement: For real measurable $V$ on $\mathbb R^2$ with $|V|\le1$ and real $u$ solving $\Delta u+Vu=0$, does $|u(x)|\le e^{-C|x|}$ (with $C$ a large absolute constant) force $u\equiv0$? Equivalently, can the $\sqrt{\log}$ loss in LMNN be removed?
@@ -4193,6 +4285,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - WebSearch `Totik "The Lebesgue constants for Leja points are subexponential" Journal of Approximation Theory 2023 abstract compact set` (5).
   - MathOverflow via WebSearch: nothing. MO 406249 is the related Sudler-product question, already solved by Hauke, arXiv:2111.12974.
 - Attack assessment: precision=semi (which class of sets is left open); tractability in a 2-day intense effort=medium for a special class; key difficulty=the Andrievskii–Nazarov Key Lemma, I_τ(x₀,…,x_q) ≤ C_τ(D/Δ)^{C_τ}, fails for arbitrary complex points; suggested angle=prove the Key Lemma for points on a chord-arc or C^{1+α} Jordan arc, where the geometry is locally real, to get polynomial bounds for Leja points on smooth arcs and curves (for example a circular arc or an ellipse).
+- Our progress (verified, from `problems.yaml`): N162 — partial; see [sheet](problems/N162-lebesgue-constants-of-leja-points-in-the-complex/problem.pdf), `targets/leja-complex/AUDIT.md`.
 
 ### P130-Q1 / P137-Q8: the fifth Busemann–Petty problem
 - Statement: For n ≥ 3, if an origin-symmetric convex body K ⊂ R^n satisfies h_K(θ)·vol_{n−1}(K ∩ θ^⊥) = C for all θ ∈ S^{n−1}, must K be an ellipsoid?
@@ -4211,6 +4304,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - MathOverflow "Busemann-Petty fifth problem" (0), "Busemann-Petty" (10, none relevant); MSE (0/6).
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=h_K and ρ_K are coupled nonlinearly, and the planar counterexamples show that any proof must use n ≥ 3;
   suggested angle=MSY-type continuous Steiner symmetrization applied to (IK)* = cK; MSY say they do not see how.
+- Our progress (verified, from `problems.yaml`): N112 — partial; see [sheet](problems/N112-the-fifth-busemann-petty-problem/problem.pdf), `targets/busemann-petty-5-8/AUDIT.md`.
 
 ### P130-Q2: the eighth Busemann–Petty problem
 - Statement: For n ≥ 3, if an origin-symmetric convex body K ⊂ R^n has curvature function f_K(θ) = C·vol_{n−1}(K ∩ θ^⊥)^{n+1} on S^{n−1}, must K be an ellipsoid?
@@ -4260,6 +4354,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
 - Searches done (2026-12-06): as for P131-Q1.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low-medium; key difficulty=Brownian paths interact with a continuum of environment, so the discrete chaos/LLT estimates must be replaced by heat-kernel estimates for mollified noise;
   suggested angle=adapt HKNL's passage from discrete to continuous time to continuous space: discretize space at unit scale and control the error with mollifier and heat-kernel estimates.
+- Our progress (verified, from `problems.yaml`): N215 — partial; see [sheet](problems/N215-factorization-formula-in-the-fully-continuous-se/problem.pdf), `targets/continuous-factorization/AUDIT.md`.
 
 ### P131-Q3: Tails of Φ = −ln Z^∞ and growth of the moments of Z^∞
 - Statement: In weak disorder (d ≥ 3, small β, compactly supported i.i.d. ξ), with Z = Z_{0,0}^∞ and Φ = −ln Z: does the density of Φ decay like exp(−c u^{1+d/2}) at −u and like exp(−c u^{1+d}) at +u, with ln⟨Z^l⟩ ≍ l^{1+2/d} as l → ∞?
@@ -4278,6 +4373,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - Texts of 2405.04335 (Theorem 2.1, Corollary 2.8) and 2605.23222 (Theorem 5) read.
 - Attack assessment: precision=semi (log-scale statement, constants unspecified); tractability in a 2-day intense effort=medium for the lower bound, low for the upper bound; key difficulty=an upper bound exp(−c u^{1+d}) needs a lower-tail large-deviation estimate far beyond Talagrand-type concentration;
   suggested angle=prove P(Φ > u) ≥ exp(−C u^{1+d}) rigorously. Use the box construction and control the downstream partition functions at the ≍ u^{d+1} exit points by their power-law tails. Then try a multi-scale bad-box upper bound.
+- Our progress (verified, from `problems.yaml`): N216 — answered; see [sheet](problems/N216-tails-of-ln-z-and-growth-of-the-moments-of-z/problem.pdf), `targets/polymer-tails/AUDIT.md`.
 
 ### P132-Q1: Is the boundary doubling index uniformly bounded in Lipschitz domains?
 - Statement: Let $B=B(x,R)$ be centred on $\partial\Omega$ with $\partial\Omega\cap B$ a Lipschitz graph, and let $h\in C(\overline\Omega)$, $h\not\equiv0$, be harmonic in $\Omega$ with $h=0$ on $\partial\Omega\cap B$. Is $\sup\{N_h(x_0,r):x_0\in\partial\Omega\cap\frac14B,\ 0<r<R/16\}<\infty$?
@@ -4289,6 +4385,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
 - Searches done: arXiv `ti:"boundary unique continuation" OR ti:"unique continuation at the boundary"` 9, `au:Zhao_Zihui` 28, `all:"boundary uniqueness" OR all:"Lin conjecture" OR all:"conjecture of Lin"` 64 (newest 15 scanned); zbMATH "doubling index boundary" 29 and "boundary unique continuation Lipschitz" 97; OpenAlex full-text "doubling index at the boundary" 1 (irrelevant) and "boundary unique continuation" 66; P132 citing works (36); WebSearch "doubling index at the boundary Lipschitz domain bounded harmonic function open problem" (5); TeX sources of 2303.02046 and 2212.01541 read. Dec 6, 2026.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=medium-low; key difficulty=without Dini control of the normal there is no monotonicity formula for the boundary frequency;
   suggested angle=look for a counterexample in $d=3$ in a $C^1$ non-Dini "slowly twisting cone" domain. With a non-summable twisting rate, the coupling between angular modes could pump the frequency upward; Dini summability is exactly what makes the Kukavica–Nyström argument work.
+- Our progress (verified, from `problems.yaml`): N099 — partial; see [sheet](problems/N099-is-the-boundary-doubling-index-uniformly-bounded/problem.pdf), `targets/boundary-doubling-lipschitz/AUDIT.md`.
 
 ### P132-Q2: Boundary uniqueness conjecture (Lin) for harmonic functions in Lipschitz domains
 - Statement: If $\Omega$ is Lipschitz (any constant), $h$ is bounded and harmonic in $\Omega$, $h=0$ on a relatively open $U\subset\partial\Omega$, and $\nabla h=0$ (non-tangentially) on a subset of $U$ of positive surface measure, must $h\equiv0$?
@@ -4326,6 +4423,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - MathOverflow "Boltzmann shock profile existence": 0.
   - WebSearch "Nazarov Zumbrun degenerate evolution equation (Ax)'=-x+G(x) backward uniqueness counterexample Boltzmann shock": 5 links, none.
 - Attack assessment: precision=semi (the class of $\mathcal G$ and the meaning of "not small in $H^1$" are not fixed); tractability in a 2-day intense effort=medium for globally Lipschitz $\mathcal G$ (constant $\le\frac14$), low for the bilinear case; key difficulty=$L^\infty$ control, since the multiplier $(i\omega A+I)^{-1}$ is bounded on $L^2$ but not on $L^\infty$; suggested angle=in the Lipschitz case, perturb $e^{-tA^{-1}}h$, $h\notin\mathrm{Range}|A|^{1/2}$, by an $L^2$ contraction, then use NZ Remark 1.5 for smoothing and pointwise bounds.
+- Our progress (verified, from `problems.yaml`): N180 — partial; see [sheet](problems/N180-bounded-decaying-solutions-of-ax-x-g-x-that-are/problem.pdf), `targets/nonsmooth-decay/AUDIT.md`.
 
 ### P134-Q2: Backward uniqueness for $(Ax)'=-x+\mathcal G(x)$ under the smoothness condition (1.2)
 - Statement: Assume $\mathcal G\in C^\infty$, $\mathcal G(0)=0$, $\sup\|D\mathcal G\|\le\frac14$, and all derivatives bounded. If $x_1,x_2\in L^\infty(0,\infty)$ are weak solutions with $x_1=x_2$ on $[t',\infty)$, must $x_1=x_2$ on $(0,\infty)$?
@@ -4341,6 +4439,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - For positive $A$ and constant $M$, $K=A^{-1/2}(I-M)A^{-1/2}$ has numerical range in the sector $|\arg z|\le\arctan\frac13$, so $-K$ generates an analytic, injective semigroup, which gives backward uniqueness.
   - For $C^\infty$ $\mathcal G$, the derivative $M'(t)$ is bounded on compact subsets of $(0,\infty)$, whereas the cascade mechanism of P134-Q3 needs $\|M'\|\sim L^2/\alpha_n\to\infty$. This suggests the answer is "yes".
   - So try log-convexity for sectorial forms with bounded $M'$.
+- Our progress (verified, from `problems.yaml`): N181 — partial; see [sheet](problems/N181-backward-uniqueness-for-ax-x-g-x-under-the-smoot/problem.pdf), `targets/smooth-backward-uniqueness/AUDIT.md`.
 
 ### P134-Q3: Can backward uniqueness fail for Lipschitz $\mathcal G$ with small Lipschitz constant?
 - Statement: Find, or rule out, the following: a bounded self-adjoint $A$; a Lipschitz $\mathcal G:\mathbb H\to\mathbb H$ with $\mathcal G(0)=0$ and small $\mathrm{Lip}(\mathcal G)$; and two small $L^\infty(0,\infty)$ weak solutions of $(Ax)'=-x+\mathcal G(x)$ that coincide for $t\ge t'$ but not on $(0,t')$.
@@ -4354,6 +4453,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - On window $n$, set $x=r(\cos\theta\,e_n+\sin\theta\,e_{n+1})$, ramping $\theta$ from $0$ to $\pi/2$ with $\theta'\le L/\alpha_n$, and $r'=-\lambda r$ with $\lambda$ moving smoothly from $1/\alpha_n$ to $1/\alpha_{n+1}$.
   - Then $|g|\lesssim(1+c)Lr$ and $|g'|\lesssim L|x'|$, and $|x'|=(1+O(L^2))|r'|$ with $r$ strictly decreasing. Hence $|g(t)-g(s)|\lesssim L|x(t)-x(s)|$ on the curve together with $0$.
   - The windows have length $\sim\alpha_n/L$, so $x$ reaches $0$ at $t'\approx\frac{\pi}{2L}\sum_n\alpha_n<\infty$. Kirszbraun then gives $\mathcal G$, and $x_2\equiv0$ is the second solution.
+- Our progress (verified, from `problems.yaml`): N182 — answered (disproved); see [sheet](problems/N182-can-backward-uniqueness-fail-for-lipschitz-g-wit/problem.pdf), `targets/backward-uniqueness/AUDIT.md`.
 
 ### P134-Q4: Existence of large-amplitude Boltzmann shock profiles (the "structure problem")
 - Statement: For the steady Boltzmann equation (hard spheres), prove that planar shock profiles connecting Maxwellian end states exist at arbitrary (large) amplitude, i.e. at every Mach number $M>1$.
@@ -4397,6 +4497,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   suggested angle=computer-assisted two-sided bounds.
   - Lower bound: monotone step-function iteration rounded downward, which corresponds to explicit Haar sums.
   - Upper bound: a numerical supersolution glued to \(c'\Phi\) beyond \(\sqrt3\), checked with interval arithmetic. The target is something like \(1.28\le c\le1.29\).
+- Our progress (verified, from `problems.yaml`): N033 — partial; see [sheet](problems/N033-the-exact-constant-c-in-b-c-on-3-chang-wilson-wo/problem.pdf), `targets/cww-constant/AUDIT.md`.
 
 ### P135-Q2: what is \(\mathbb B\) on \((1,\sqrt3)\)?
 - Statement: with \(\mathbb B\) as in P135-Q1, describe \(\mathbb B\) on \((1,\sqrt3)\): give a formula, or say which splittings \(\tau\) are extremal. It is known exactly on \((-\infty,1]\) (\(\mathbb B=1-\mathfrak A^{-1}\) on \([0,1]\)) and up to the factor \(c\) on \([\sqrt3,\infty)\).
@@ -4413,6 +4514,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
 - Searches done: as for P135-Q1; 2026-12-06.
 - Attack assessment: precision=semi; tractability in a 2-day intense effort=medium for a numerical or conjectural description, low for a proof; key difficulty=the fractal regime on \([0,1]\) (derivative jumps on a dense set) meets the smooth Gaussian regime beyond \(\sqrt3\);
   suggested angle=solve the fixed-point problem on a fine non-uniform grid. Record the active set of \(\tau\) at each \(x\), then fit piecewise \(\alpha_i\Phi+\beta_i\) on the local-regime intervals, with matching conditions at the long-jump points.
+- Our progress (verified, from `problems.yaml`): N034 — partial; see [sheet](problems/N034-what-is-b-on-1-3/problem.pdf), `targets/cww-constant/AUDIT.md`.
 
 ### P137-Q3: Gardner's Problem 7.6 (existence): constant perimeters of central sections
 - Statement: Is there an origin-symmetric convex body K ⊂ R³, not a ball, all of whose central planar sections have the same perimeter?
@@ -4430,6 +4532,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - MathOverflow/MSE "perimeter central sections ball" (0/0).
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=the perimeter involves derivatives of ρ_K, so the near-ball problem is not a perturbation of an injective Radon-type equation;
   suggested angle=try non-C¹ bodies of revolution, which the HNRZ theorem excludes.
+- Our progress (verified, from `problems.yaml`): N114 — partial; see [sheet](problems/N114-gardner-s-problem-7-6-existence-constant-perimet/problem.pdf), `targets/central-section-perimeters/AUDIT.md`.
 
 ### P137-Q4: Gardner's Problem 7.6 (uniqueness)
 - Statement: If origin-symmetric convex bodies K₁, K₂ ⊂ R³ have central sections of equal perimeter for every plane through 0, must K₁ = K₂?
@@ -4444,6 +4547,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
 - Searches done (2026-12-06): the same as for P137-Q3.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=the same as for P137-Q3;
   suggested angle=none.
+- Our progress (verified, from `problems.yaml`): N115 — partial; see [sheet](problems/N115-gardner-s-problem-7-6-uniqueness/problem.pdf), `targets/central-section-perimeters/AUDIT.md`.
 
 ### P137-Q5: the planar Barker–Larman problem
 - Statement: If convex bodies K₁, K₂ ⊂ R² contain the closed unit disc in their interiors, and every line tangent to the unit circle cuts chords of equal length from K₁ and K₂, must K₁ = K₂?
@@ -4471,6 +4575,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - MathOverflow/MSE "Barker Larman" (0/0), "chords tangent lines disc determine convex body" (0/0).
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low-medium; key difficulty=the linearization at the disc of radius R is f ↦ f(θ+β) + f(θ−β) with cos β = 1/R. Its multiplier on frequency m is 2cos(mβ), so it is invertible when β/π = p/q with q odd, has an infinite kernel when q is even, and has small divisors when β/π is irrational;
   suggested angle=for q odd, try local uniqueness via the Poncelet map. For q even, look for a non-symmetric K whose tangent-chord function is even; then K and −K form a counterexample, consistent with BL's even-N condition.
+- Our progress (verified, from `problems.yaml`): N116 — partial; see [sheet](problems/N116-the-planar-barker-larman-problem/problem.pdf), `targets/barker-larman-planar/AUDIT.md`.
 
 ### P137-Q6: Lutwak's question IK = cK
 - Statement: For n ≥ 3, is every star body K ⊂ R^n with IK = cK for some c > 0 a centered Euclidean ball?
@@ -4528,6 +4633,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - zbMATH `ti:"uniqueness pairs" py:2024-2026`: 11.
   - WebSearch "supercritical Fourier uniqueness pair interpolation formula convergent in Schwartz space Kulikov Nazarov Sodin question answered 2026" (5).
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=medium; key difficulty=passing from s-dependent frames on the Sobolev scale H_{s,p,q} to one Schwartz-convergent dual system needs an s-uniform (tame) right inverse, i.e. complementedness of the sampling image in 𝔰 ⊕ 𝔰; suggested angle=verify the Cassese–Ramos complementedness criterion with Vogt's (DN)/(Ω) splitting theory and the KNS frame bounds, starting with even pairs at p = q = 2.
+- Our progress (verified, from `problems.yaml`): N163 — answered; see [sheet](problems/N163-schwartz-convergent-interpolation-formula-for-su/problem.pdf), `targets/schwartz-interpolation/AUDIT.md`.
 
 ### P139-Q1: the sharp constant D_n for c(Ω) − c(∂Ω) in higher dimensions
 - Statement: For n ≥ 3, is the supremum over convex bodies Ω ⊂ R^n and directions θ of |⟨c(Ω) − c(∂Ω), θ⟩| / w_Ω(θ) equal to the Myroshnychenko–Tatarko–Yaskin constant D_n?
@@ -4565,6 +4671,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
 - Searches done (2026-12-06): the same as for P139-Q1, plus my own numerics (a polygon optimizer, the wide-limit model, and the high-precision check).
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=medium-high; key difficulty=the supremum is approached only in a degenerate limit (ℓ → ∞ with a shear proportional to ℓ), so one must solve the limiting one-dimensional variational problem exactly;
   suggested angle=in the wide limit, c_p − c_a becomes an explicit functional of the width profile and the shear; show that the two-piece (pentagon) profile is optimal by a bang-bang or linear-programming argument, and get the constant in closed form. The importance is modest: it is an auxiliary constant, and NRY's main theorem is unaffected.
+- Our progress (verified, from `problems.yaml`): N120 — answered; see [sheet](problems/N120-the-sharp-constant-in-nry-s-auxiliary-inequality/problem.pdf), `targets/nry-constant/AUDIT.md`.
 
 ### P139-Q3: other size functionals and other pairs of centers (A25 in general)
 - Statement: Determine the sharp constants C in |c(Ω) − c(∂Ω)| ≤ C·size(Ω) for convex Ω ⊂ R^d and natural size functionals (width, diameter, mean width, circumradius, …), and analogous bounds for other pairs of centers.
@@ -4582,6 +4689,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - MathOverflow "center of mass boundary convex body" (2: 374510 and 448830, neither relevant).
 - Attack assessment: precision=vague as posed, but the mean-width case for d ≥ 3 is precise; tractability in a 2-day intense effort=medium; key difficulty=mean width is not compatible with needle localization;
   suggested angle=test thin cones and double cones as extremizers for the mean-width normalization in R³.
+- Our progress (verified, from `problems.yaml`): N121 — partial; see [sheet](problems/N121-other-size-functionals-and-other-pairs-of-center/problem.pdf), `targets/centers-mean-width/AUDIT.md`.
 
 ### P140-Q1: the Blaschke–Lebesgue problem in dimensions n ≥ 3
 - Statement: For n ≥ 3, determine the minimum volume of a convex body of constant width w in R^n and the minimizers. For n = 3 this is Meissner's conjecture, that the minimizers are the Meissner bodies with volume (2/3 − (√3/4)·arccos(1/3))·π·w³ ≈ 0.419860·w³.
@@ -4636,6 +4744,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - Own simulations as above.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=high for the literal question (write up the coupon-collector argument), low-medium for the remaining versions; key difficulty=the star example does not touch the per-instance version with fixed ε and fixed p1 < p2, nor the worst-profile versions (without boundary, and with boundary as in Gan–Peres–Zuo Question 6.1);
   suggested angle=(1) a rigorous write-up of the star counterexample; (2) a cheap computer search over small graphs and profiles for E τ_{p2}(1/4) ≫ E τ_{p1}(1/4) with fixed p1 < p2.
+- Our progress (verified, from `problems.yaml`): N217 — answered (disproved); see [sheet](problems/N217-monotonicity-in-p-of-the-consensus-time-absolute/problem.pdf), `targets/lp-consensus/AUDIT.md`.
 
 ### P142-Q2: Convergence time to the p-harmonic extension with boundary
 - Statement: For a connected graph with boundary B ≠ ∅ (values fixed) and n interior vertices updated uniformly at random by the ℓ^p rule, is E[τ*_p(ε)] ≤ C_p n^{β_p} log(1/ε) for p > 2, with β_p = max{2p/(p−1), 3}? More generally, what are the asymptotics for 1 < p < ∞?
@@ -4653,6 +4762,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
 - Searches done (2026-12-06): as for P142-Q1.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=medium; key difficulty=the log n comes from sup-norm control over all vertices; removing it needs a potential/energy argument with uniform control at a fixed accuracy;
   suggested angle=prove ℓ^p-energy decay at the rate n^{−β_p} per step up to a constant accuracy, then a local smoothing step that converts the energy bound into a sup-norm bound without a union bound.
+- Our progress (verified, from `problems.yaml`): N218 — partial; see [sheet](problems/N218-convergence-time-to-the-p-harmonic-extension-wit/problem.pdf), `targets/lp-boundary/AUDIT.md`.
 
 ### P144-Q1: restricted versions of the homothety conjecture for bodies of flotation (symmetric planar global case)
 - Statement: If an origin-symmetric planar convex body K satisfies K^D = λK for some D ∈ (0, 1/2) and λ > 0, with no closeness to the disc assumed, must K be an ellipse? Other restricted versions are non-symmetric K with D bounded away from 1/2, and higher dimensions.
@@ -4677,6 +4787,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - MathOverflow "homothety conjecture floating body" (0), "floating body" (6, including 507367 on Zindler curves, which is not relevant), "bodies of flotation" (0); MSE (0/22/0, irrelevant).
 - Attack assessment: precision=semi; tractability in a 2-day intense effort=medium-low; key difficulty=a global, non-perturbative statement for a single D;
   suggested angle=for symmetric K, the rescaled K^D tends, as D → 1/2, to a multiple of the polar intersection body (Zawalski's limiting case), so the limit equation is the planar fifth Busemann–Petty problem. Its non-elliptic Radon-curve solutions may continue to symmetric counterexamples for D near 1/2, which ANRSY's local theorem does not exclude.
+- Our progress (verified, from `problems.yaml`): N123 — partial; see [sheet](problems/N123-restricted-versions-of-the-homothety-conjecture/problem.pdf), `targets/flotation-homothety/AUDIT.md`.
 
 ### P144-Q2: a continuum of affinely inequivalent non-elliptic solutions
 - Statement: For fixed odd l = 4k+1 ≥ 5, can the bifurcating solutions K_s (ρ_s = 1 + s·cos(lθ) + φ_s, s small) of K^D = λK be chosen to depend continuously on s, giving a continuum of pairwise affinely inequivalent convex bodies?
@@ -4689,6 +4800,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
 - Searches done (2026-12-06): the same as for P144-Q1.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=high; key difficulty=α(s) is chosen by an intermediate-value argument, so continuity of α(s) and of φ_{s,α} is not automatic;
   suggested angle=prove that the corrector φ_{s,α} depends continuously on (s, α). Then either use the crossing lemma (the zero set of the error E(s, α) on [s₁, s₂] × [α_l − η, α_l + η] contains a connected set joining s = s₁ to s = s₂), or use the implicit function theorem if ∂_α(E/s) ≈ μ_l′(α_l) ≠ 0. The ratio of the l-th Fourier coefficient to the 0-th is then a continuous affine invariant on a connected set, taking all values in an interval.
+- Our progress (verified, from `problems.yaml`): N124 — answered; see [sheet](problems/N124-a-continuum-of-affinely-inequivalent-non-ellipti/problem.pdf), `targets/flotation-continuum/AUDIT.md`.
 
 ### W001-Q1: The positivity set of a harmonic polynomial in R^3 is not polynomially small
 - Statement: For every $d>0$, is there $c_d>0$ with $|\{x\in B:P(x)>0\}|\ge c_dN^{-d}$ for every harmonic polynomial $P$ on $\mathbb R^3$ of degree $N\ge1$ with $P(0)>0$ ($B$ the unit ball)?
@@ -4743,6 +4855,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - Also the attributed entry's December 2026 recheck.
 - Attack assessment: precision=precise (after excluding all rotations); tractability in a 2-day intense effort=low; key difficulty=$f(0)\ne0$ with $|f|=1$ on a set of positive measure, which requires the pushforward of $\zeta^k\mathbf 1_E\,dm$ under $\bar\zeta f$ to have Fourier coefficients tending to $0$;
   suggested angle=saddle-point asymptotics of $[z^n]f^n$ via the Lagrange–Good form, for $f$ with angular derivatives on $\{|f|=1\}$.
+- Our progress (verified, from `problems.yaml`): N228 — answered; see [sheet](problems/N228-joel-shapiro-s-question-z-n-f-z-n-0-for-self-map/problem.pdf), `targets/wat-conjecture/AUDIT.md`.
 
 ### W001-Q11: Does ∫ f ḡ = 0 hold for integrable f, g with disjoint spectra and |f||g| integrable?
 - Statement: If $f,g\in L^1(\mathbb T)$, $|f||g|\in L^1(\mathbb T)$ and $\hat f(n)\hat g(n)=0$ for all $n$ (disjoint spectra), must $\int_{\mathbb T}f\bar g\,dm=0$?
@@ -4772,6 +4885,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
     - "disjoint spectra" AND "integrable" AND "orthogonal" AND "Nazarov" → 2 (unrelated; coordinator's log item 42).
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=medium; key difficulty=for general $L^1$ pairs no summation method makes Parseval's identity work, and no cut separates the spectra;
   suggested angle=look for $g$ with $g,1/g\in L^1$ whose spectrum and the reflected spectrum of $1/g$ are disjoint (e.g. $g$ built from a lacunary or "interlaced" exponent $h$, $g=e^h$ times a correcting factor); otherwise try to prove it via Smirnov-class arguments after splitting the spectra into finitely many cuts.
+- Our progress (verified, from `problems.yaml`): N229 — answered (disproved); see [sheet](problems/N229-does-f-0-hold-for-integrable-f-g-with-disjoint-s/problem.pdf), `targets/nazarov-q11/AUDIT.md`.
 
 ### W001-Q2: Dividing an equilateral triangle into n congruent (possibly disconnected) polygons
 - Statement: Determine the set $S$ of $n$ for which a closed equilateral triangle is the union of $n$ pairwise congruent pieces with disjoint interiors, each piece a finite union of polygons (not necessarily connected).
@@ -4820,6 +4934,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - Crossref author "Patrakeev" + "equilateral triangle congruent" → 1.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=no invariant is known that excludes disconnected polygonal pieces, and computer searches (Damásdi's SAT solver) have found nothing for 7;
   suggested angle=exhaustive search for 7 pieces made of cells of a fine triangular grid, imposing the symmetry types allowed by a 7-fold count of corner angles.
+- Our progress (verified, from `problems.yaml`): N230 — partial; see [sheet](problems/N230-dividing-an-equilateral-triangle-into-n-congruen/problem.pdf), `targets/triangle-dissection/AUDIT.md`.
 
 ### W001-Q3: Almost periodicity at the centre from almost periodicity on the circle
 - Statement: If $f_k\in A(\mathbb D)$ ($k\in\mathbb Z$) and $(f_k(z))_k$ is Bohr almost periodic for every $z\in\mathbb T$, must $(f_k(0))_k$ be almost periodic? The natural version adds $\sup_k\|f_k\|_\infty<\infty$.
@@ -4858,6 +4973,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
     - "almost periodic" sequence "unit circle" "pointwise" → 0.
 - Attack assessment: precision=semi (literal version refuted; the bounded two-sided version is precise); tractability in a 2-day intense effort=medium; key difficulty=the boundary Bohr spectra may vary with $z$ and fill an uncountable set, so the Bochner-integral argument breaks down;
   suggested angle=look for a bounded counterexample in which the frequencies on $\mathbb T$ are given by a continuous function $\lambda(z)$ (e.g. through the arguments of finite Blaschke products), or prove a measurable-selection version of the reduction above.
+- Our progress (verified, from `problems.yaml`): N231 — answered; see [sheet](problems/N231-almost-periodicity-at-the-centre-from-almost-per/problem.pdf), `targets/mini-observations/AUDIT.md`.
 
 ### W001-Q4: The Salem (Ingham) inequality in L^p, 0<p<2, for spectra with huge gaps
 - Statement: For fixed $0<p<2$ and every $\varepsilon>0$, are there $\delta>0$ and $N_0$ such that $\int_J|f|^p\le\varepsilon\int_{\mathbb T}|f|^p$ for every $N\ge N_0$, every trigonometric polynomial $f$ whose frequencies are pairwise more than $N$ apart, and every arc $J$ with $|J|\le\delta$?
@@ -4922,6 +5038,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - Also the P004-Q3 and P005-Q3 searches in `openness/E1_uncertainty.md`.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=a uniform bound over all measurable $E$ of small measure, at densities where differences have unbounded multiplicity;
   suggested angle=iterate a Zygmund-type $|P|^2-\|P\|_2^2$ argument, using that the additive energy of a random set is nearly minimal (the multiplicities concentrate around $n^{2p-1}$).
+- Our progress (verified, from `problems.yaml`): N233 — partial; see [sheet](problems/N233-uniform-zygmund-type-inequality-for-random-spars/problem.pdf), `targets/random-sparse-zygmund/AUDIT.md`.
 
 ### W001-Q6: Turán's lemma with exponent B(|E|)n, B(0+)=0, when E has small measure
 - Statement: Is there $B(x)\to0$ ($x\to0+$) and $\epsilon_n=o(n)$ with $\sup_{[0,1]\setminus E}|P|\ge e^{-B(|E|)n-\epsilon_n}\sup_{[0,1]}|P|$ for all $P(t)=\sum_{k=1}^nc_ke^{i\rho_kt}$ ($\rho_k\in\mathbb R$) and all measurable $E\subset[0,1]$ of small measure?
@@ -4949,6 +5066,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - Also the P004-Q5 and P017 searches in `openness/E1_uncertainty.md`.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=Nazarov's induction on the number of frequencies loses a constant factor per frequency, whatever the size of $E$;
   suggested angle=first prove $B(x)=O(\sqrt x)$ when $E$ is an end interval, then transfer the periodic bound $B(x)=Ax$ to the interval by local approximate periodization.
+- Our progress (verified, from `problems.yaml`): N234 — partial; see [sheet](problems/N234-tur-n-s-lemma-with-exponent-b-e-n-b-0-0-when-e-h/problem.pdf), `targets/turan-small-sets/AUDIT.md`.
 
 ### W001-Q7: Uniform L^∞ bound for the forced constant-coefficient dyadic chain
 - Statement: For $0\le f(t)\le1$ and $0\le u_j(0)\le1$, do the solutions of $u_0'=f-u_0u_1$, $u_j'=u_{j-1}^2-u_ju_{j+1}$ ($j\ge1$) satisfy $\sup_{j,t}u_j(t)\le C$ for an absolute constant $C$ (e.g. 100)?
@@ -4982,6 +5100,7 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - OpenAlex (u_{j-1}^2 OR "dyadic model" OR Obukhov) AND Nazarov → 188 (coordinator's log item 42; mostly dyadic harmonic analysis).
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=medium; key difficulty=bounding the overshoot of moving fronts uniformly in time, under arbitrary switching forcing and infinite-energy data;
   suggested angle=analyse the speed-2 travelling wave for $f\equiv1$, then look for an invariant region of the form $u_j\le\Phi(u_{j-1},u_{j+1})$, or a weighted local energy that moves with the front.
+- Our progress (verified, from `problems.yaml`): N235 — partial; see [sheet](problems/N235-uniform-l-bound-for-the-forced-constant-coeffici/problem.pdf), `targets/energy-chain/AUDIT.md`.
 
 ### W001-Q8: Is every F_σδ subset of the circle a set of convergence of a power series?
 - Statement: Is every $F_{\sigma\delta}$ set $A\subset\mathbb T$ the set of convergence of some $\sum c_kz^k$ with $c_k\to0$?
@@ -5032,4 +5151,5 @@ Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 25
   - Math.SE "maximal function sum of averages weak type (1,1) dilations" → 0.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=medium; key difficulty=the common parameter $t$ couples intervals at $K$ different scales, so the usual Vitali selection is not directly available;
   suggested angle=reduce to point masses and prove a covering lemma for the families $\{(x_k-\lambda_kt,x_k+\lambda_kt)\}_k$ indexed by one $t$; or look for a counterexample with geometric $\lambda_k$ whose level sets overlap.
+- Our progress (verified, from `problems.yaml`): N237 — answered (disproved); see [sheet](problems/N237-weak-1-1-bound-for-the-fancy-maximal-function-su/problem.pdf), `targets/nazarov-q9/AUDIT.md`.
 
