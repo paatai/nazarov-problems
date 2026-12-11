@@ -379,3 +379,72 @@ All are consistent with the paper.
 * `parse_dg.py`: parser for the stored DG outputs.
 * `k7_mm_rerun.py`, `k7_mm_rerun.txt`: the rerun behind R3.
 * `apply_fixes_check.py`: uniqueness check for the old strings, and the patched copy for the test build.
+
+## Confirmation of revision 1
+
+**Verdict: PASS.**
+
+* **Version checked.** Commit `08dabc3f`; `main.tex` md5 `406947e832a21335098b69f51776fc7e`; `main.pdf` md5 `2021ad24032d39e8b0f1e29b491a9ea6`, 104 pages. HEAD's `main.tex` and `main.pdf` are identical to those of `08dabc3f`. Pre-revision commit: `24864869`.
+* **Independence.** I did not open the other auditor's report or its scratch folder, and I ran no git write command.
+
+### (a) My required fixes
+
+* R1–R4 are applied verbatim.
+* In the committed `main.tex`, each new string occurs exactly once and each old string does not occur. This was checked by `code_audit2_v9/rev1_check.py` (output in `rev1_check.txt`) and by the word diff between `24864869` and `08dabc3f`.
+
+### (b) The 11 changes
+
+The diff touches only nine lines (67, 587, 3026, 3136, 3168, 3204, 3214 twice, 3239, 3373 twice). Title, author line and acknowledgment are untouched. None of the 11 changes introduces an error or an overclaim.
+
+1. **Abstract (O4).**
+   * New text: "That some of these measures also satisfy the local integrability condition, …, would follow from an explicit linear lower bound …".
+   * It claims sufficiency only, which is what Theorem 16.12(b) proves.
+   * "These measures" are those of the preceding sentence (support with empty interior, positive mass on the hyperplanes of accumulation). So such a measure satisfying (H1) answers the second listed question positively.
+   * The sentence is grammatical.
+2. **§1.10 (R2).** Verbatim.
+3. **Start of Section 16 (R4).** Verbatim. The two ‡ steps, at lines 2857 and 2887, lie inside the proofs of Lemmas 15.1 and 15.4, which begin at lines 2856 and 2874.
+4. **[GK] (line 3136).** New text: "a repelling force that is a strictly decreasing function of the distance". I checked it against the arXiv text of [GK] (1604.01649):
+   * Their standing hypothesis is "an arbitrary strictly monotone decreasing function F : R+ → R+" (Introduction).
+   * Their Theorem 1 says that an equilibrium with a gap of maximal or minimal length is an arithmetic progression. Their Corollary 3 covers finitely many particles on the circle.
+   * Both are proved by comparing the forces from one side at the two endpoints of the extremal gap.
+   * The sentence is accurate.
+5. **After Theorem 16.12 (O4).** "For this reference measure, (LG) would refute (NS) under (H1)" is exactly Theorem 16.12(b).
+6. **Lemma 16.14 (R1).** Verbatim.
+7. **Remark 16.16.** New text: "The ratios of the gaps between two of the particles \(T_n(x_{n,i})\) are at least 1.008".
+   * `code/k8_test.py`, line 80, computes medium-min over `(kind == 0) & (nxt == 0)`. Kind 0 is the points \(x_{n,i}\) and kind \(j\) is \(r_j\), so the statement now matches the computation.
+   * The stored minimum over the four outputs is 1.0081 (the next value is 1.0113).
+   * The gaps next to \(T_n(r_n)\) are no longer covered by a numerical claim. The bound proved in Lemma 16.10, stated at line 3251, covers them, and it still holds.
+8. **Remark 16.16 (R3).** Verbatim.
+9. **§17.1 (O4).** New text: "by Theorem LG, the statement (LG) below, which holds numerically, would give a counterexample". Given the preceding sentence, this means a counterexample to (NS) under (H1). Correct.
+10. **Item (t).** Same wording as change 7. Correct.
+11. **Item (t).** New text: "Nine of the output files, all except those of `k8_test.py`, `check_medium.py`, `dgmin_test.py` and `k9p_check.py`, also contain one floating-point warning of `qmin.py`".
+    * Item (t) lists 16 output files.
+    * Exactly nine contain one warning each, `qmin.py:32: RuntimeWarning: invalid value encountered in multiply`: `dg_test_run1`, `dg_test2_heavy`, `dg_test2_random`, `dg_test2_cantor`, `dg_refine_atom`, `dg_refine_random`, `dg_adv_b05_n8`, `dg_adv_b09_n8` and `dg_adv_b09_n14`.
+    * The other seven (the four `k8_test` outputs, `check_medium`, `dgmin_test` and `k9p_check`) contain none.
+    * `pot_b05.txt` and `pot_b08.txt` also contain one, but they belong to item (s).
+    * Correct.
+
+### (c) Clean build
+
+* **Setup.**
+  * fresh directory `/tmp/refl_v9r1_audit2_build_sh81Pg` (`code_audit2_v9/rev1_builddir.txt`);
+  * `main.tex` taken from `git show 08dabc3f:` (md5 `406947e8…`);
+  * `SOURCE_DATE_EPOCH=1796791200 FORCE_SOURCE_DATE=1`;
+  * four `pdflatex` passes, each with exit code 0.
+* **Pass 4.**
+  * 0 errors;
+  * 0 warnings (the only match for "warning" is the `infwarerr` package banner);
+  * 0 undefined references;
+  * 0 overfull or underfull boxes;
+  * no `??` in the `pdftotext` output.
+* **Result.**
+  * 104 pages.
+  * Author is "Curated by Paata Ivanisvili"; Creator and Producer are empty.
+  * The md5 is `2021ad24032d39e8b0f1e29b491a9ea6`, byte-identical to the committed `main.pdf` (`cmp`).
+
+### Optional (not required)
+
+* Line 613 (§1.12) still reads: "The ninth version reduces the question whether …, and with it the statement (NS) under (H1), to the gap law (LG) …, which it does not prove".
+  * This is the standard usage of "reduce a question to", and "which it does not prove" already rules out reading it as an equivalence.
+  * It could be aligned with the O4 wording at the next revision.
+* The other uses of "reduction" or "reduce" (the Section 16 title, lines 587, 3026, 3143 and 3247) are fine.

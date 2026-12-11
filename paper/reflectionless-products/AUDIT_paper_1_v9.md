@@ -306,3 +306,101 @@ record:
 - `replay_hostile_K7.py` and its output `replay_hostile_K7.txt`: R3.
 - `k8_test_b0.9_n9_rerun.txt`: (g).
 - `builddir.txt` and `fixbuilddir.txt`: the /tmp build directories.
+
+## Confirmation of revision 1
+
+Checked: commit 08dabc3f, `main.tex` md5 406947e832a21335098b69f51776fc7e,
+`main.pdf` md5 2021ad24032d39e8b0f1e29b491a9ea6, 104 pages.
+
+The diff from 24864869 changes nine lines of `main.tex` (67, 587, 3026, 3136,
+3168, 3204, 3214, 3239, 3373), and these changes are exactly the 11
+replacements listed in `STATUS.md`. Nothing else changed: the title, the
+author line and the acknowledgment are as before. I did not open the other
+auditor's report or scratch folder.
+
+### Result: FAIL
+
+There is one remaining fix, given below. Everything else passes.
+
+### (a) My required fixes
+
+- **R1, R2, R4, R6.** Applied verbatim: each new string occurs once in the
+  revised `main.tex`, and each old string does not occur.
+- **R3.** Applied in equivalent wording ("in none of which, apart from four
+  random ones with equal weights, where all ratios equal $1$, …"). This is
+  accurate. It agrees with my replay in `replay_hostile_K7.txt`: trials 17,
+  29, 37 and 49 have all weights equal and all ratios 1 ± 1e-15.
+- **R5, part correctly applied.** The new wording also names the ‡ step in
+  the proof of Lemma `potential`, and that is right.
+  - Section 16 uses this step: the proof of Lemma 16.7 says "Since
+    $(u,v)\mapsto\cV(u-v)$ is continuous on $\TT^2$ (Lemma
+    potential)".
+  - That continuity needs the periodicity of 𝒱, which is the ‡ step.
+  - My statement in the original report that this step is not used was wrong.
+- **R5, part not applied.** The new wording drops my qualifier "in the parts
+  that we use", and that qualifier was what covered Theorem IP*.
+  - Theorem IP* is in Section 16's list of results it uses.
+  - Its second sentence, the consequence in R^d (line 510), and the last
+    sentence of its proof (line 2603) are marked ‡.
+  - Section 16 uses only the first sentence of IP*, through the proofs of
+    Lemma `nomerge` and Theorem ND, so nothing mathematical is affected.
+  - But the claim "none of these carries a marker, except one step in each of
+    the proofs of Lemmas potential and periodiccrit" is now false.
+- **Marker inventory.** I mapped all 17 `\newinpaper` and all `\onepass` and
+  `\numerical` markers to their environments with
+  `code_audit1_v9/marker_envs.py`. Within the listed results there are exactly
+  three markers: the step in the proof of Lemma `potential`, the step in the
+  proof of Lemma `periodiccrit`, and the R^d consequence of Theorem IP*.
+
+**Remaining required fix (start of Section 16).** The old string occurs
+exactly once in the `main.tex` of 08dabc3f.
+
+old:
+```
+none of these carries a marker, except one step in each of the proofs of Lemmas~\ref{lem:potential} and~\ref{lem:periodiccrit}, marked \newinpaper.
+```
+new:
+```
+none of these carries a marker, except one step in each of the proofs of Lemmas~\ref{lem:potential} and~\ref{lem:periodiccrit}, marked \newinpaper, and the consequence of Theorem~\ref{thm:IPs} in $\R^d$, also marked \newinpaper, which we do not use.
+```
+
+I applied this with `code_audit1_v9/apply_fix_rev1.py` and built the result
+with four passes in a fresh /tmp directory and the same SOURCE_DATE_EPOCH
+setting:
+
+- every pass exits with 0;
+- 0 warnings, no overfull or underfull boxes, no undefined references;
+- 104 pages and no `??`;
+- the fixed `main.tex` has md5 84100eee83684182fbef21f37f0381db.
+
+### (b) The other changes
+
+None of them introduces an error or an overclaim.
+
+- **Lemma 16.14, the case γ_r > 1/8.** Correct. The inequality
+  λ = γ_r/(pm) ≥ 2γ_r > 1/4 holds because pm = μ_r ≤ 1/2, and it is stated
+  in the proof of the second statement.
+- **§1.10, "and add up to $1$ per period".** Correct; it matches the
+  normalization of Lemma 16.10.
+- **"would follow from" (abstract), "would refute" (after Theorem 16.12),
+  "would give a counterexample" (§17).** Each states one direction only, the
+  grammar is correct, and none overclaims.
+
+### (c) Build
+
+I ran four pdflatex passes on the committed `main.tex` in a fresh /tmp
+directory with `SOURCE_DATE_EPOCH=1796791200 FORCE_SOURCE_DATE=1`:
+
+- every pass exits with 0;
+- 0 errors, 0 warnings, 0 undefined references, no overfull or underfull boxes;
+- 104 pages and no `??`;
+- Author in the PDF metadata is "Curated by Paata Ivanisvili";
+- the md5 is 2021ad24032d39e8b0f1e29b491a9ea6, identical to the committed
+  `main.pdf`.
+
+New scratch files in `code_audit1_v9/`:
+
+- `rev1_diff.py`: extracts the changed segments between two commits.
+- `marker_envs.py`: maps each marker to its enclosing environment.
+- `apply_fix_rev1.py`: applies the remaining fix and asserts that the old
+  string is unique.

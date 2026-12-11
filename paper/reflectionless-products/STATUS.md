@@ -1,4 +1,13 @@
-## Version 9, revision 1 (coordinator, 2026-12-11 07:42 UTC) — awaiting confirmation by both auditors
+## Version 9, revision 2 (coordinator, 2026-12-11 07:50 UTC) — awaiting confirmation by both auditors
+
+Confirmations of revision 1: audit 1 FAIL with one remaining fix (the marker sentence at the start of Section 16 must also mention the ‡ consequence of Theorem IP*
+in R^d, which Section 16 does not use; `AUDIT_paper_1_v9.md` md5 007e7cc22323877180a6b10e7424c5f4); audit 2 PASS, with one optional note (§1.12 still says the ninth
+version "reduces" (NS) under (H1) to (LG); `AUDIT_paper_2_v9.md` md5 7cec611d31ae0426e323ba2319f2cd89). Revision 2 = 2 exact replacements: (1) audit 1's fix verbatim;
+(2) §1.12: "The ninth version shows that the gap law (LG) for finite periodic configurations, which it does not prove, would imply that the first example after
+Theorem ND satisfies (H1), and so would refute the statement (NS) under (H1) (Theorem LG)." `main.tex` md5 14af7aba30ed65835be1b215b6092b0b; `main.pdf` md5
+a9ae7f5b94144cefa2c37400e93284ae, 104 pages; four passes in `/tmp/refl_v9_rev2_075006`: 0 errors, 0 warnings, 0 boxes, no '??'.
+
+## Version 9, revision 1 (coordinator, 2026-12-11 07:42 UTC) (audit 1: one more fix; audit 2: PASS)
 
 Both v9 paper audits: PASS WITH FIXES (audit 1 `AUDIT_paper_1_v9.md`, md5 20e311e48f87839773c9a5c75ef651dc: R1–R6; audit 2 `AUDIT_paper_2_v9.md`, md5
 f3a8689f66f3dffef77ac8b4d4b5fd94: R1–R4, optional O1–O8); no mathematical error. Revision 1 = 11 exact replacements: (1) Lemma 16.14: the case γ_r > 1/8 (a2 R1);
