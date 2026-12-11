@@ -437,3 +437,24 @@ flag in §10 that double-precision (HM) values are unreliable in extreme ranges.
 L.1d, L.3, L.10/L.10′; every apparent double-precision violation had the required sign. Novelty: L.1 known mechanism (Georgakopoulos–Kolountzakis comparison); L.H and
 the merging monotonicity (L.9, L.10) NEW AS FAR AS WE CAN TELL (the Chebyshev-system tools behind L.H are classical). With the verified Theorem 16.12(a): (NS) under (H1)
 refuted, pending the blind reconstruction.
+
+## Blind reconstruction L (bc-752455d1…, `blind_reconstruction_L.md`, md5 c0f08d57acf7e56b23b23ad127ede0d0), finished 2026-12-11 08:16 UTC — recorded by the coordinator
+Level 1, clean access (paper v9, constructor_J/K, blind_reconstruction_K, `blind_statements_L.md`). **R1–R6 PROVED; no correction; R4 in a stronger form.** Own routes:
+R1 (one-sided Riemann inequality) by splitting Φ₁ = y^{−β} + F with a power-mean step and F decreasing and concave; R2(a) (existence and uniqueness of equilibria) by
+convexity and minimization, without the †-marked Theorem 15.12; R2(b) (merging lemma) from R4, the force balance at the neighbour and R1 at t = 0 (the hypothesis on the
+gap on the other side is not needed); R3(a) (log-convexity of ψ) by Cauchy–Schwarz on the series; R3(b) (monotone harmonic measure) by a four-point inequality
+("non-crossing beats crossing", from log-convexity and symmetry of ψ), weak-to-strict monotonicity and continuity in the weights; R4 (merging never shrinks the other
+gaps) by integrating η along the constrained equilibria, strict, and also for the two gaps next to the merged particle; R5(a), (b) by merging from the equally spaced
+configuration and rational approximation; R6 from R5(b) and Theorem 16.12(a). Black boxes: Lemma 3.6, Corollary 3.7, Lemma 15.1, Theorem 16.12(a), the statement (NS).
+
+## Coordinator's verdict, twelfth pass (2026-12-11 08:20 UTC)
+**VERIFIED (hostile audit L: VALID WITH FIXES, all minor; blind reconstruction L, level 1: R1–R6 proved by independent routes).** Verified by two passes: the comparison
+principle and uniqueness of equilibria (L.1, L.1b; R2(a)); the one-sided Riemann inequality (L.2; R1); the merging lemma (L.3; R2(b)); the strict log-convexity of ψ and
+the monotone harmonic measure theorem (L.H1, L.H; R3); merging never shrinks the other gaps (L.9; R4); the gap theorem (L.10, L.10′; R5): every discrete periodic
+k-reflectionless configuration satisfies γ_r ≥ κ_β²(c_r+c_{r+1})/Σc, κ_β = (1−β)^{1/β}; and, with the verified Theorem 16.12(a), **Corollary L.11 (R6): for every
+1-periodic ν⋆ with (★) and (ν⋆)_na ≠ 0, the measure T_#ν⋆ for the limit minimizer is k-reflectionless, satisfies PLG(2M⋆/κ_β²) and (H1), has ν(A″) = (ν⋆)_na([0,1)) > 0
+and ν_na ≤ (2M⋆/κ_β²)m₁. Hence (NS) under (H1) is FALSE.** Single pass: L.4 and L.1c/L.1d as stated (L.1d's strict increase of the adjacent gaps also follows from the
+blind's stronger R4); the blind's stronger forms of R2(b) and R4. Required fixes: hostile L's (labels of K.4–K.6 as verified; L.9(d) pinned particle in a coincidence
+block; L.9(b) 𝒱(1−δ) = 𝒱(δ); credit Georgakopoulos–Kolountzakis in L.1b; §10 double-precision caveat). Novelty: L.H and the merging monotonicity NEW AS FAR AS WE CAN
+TELL. **N060 stays PARTIAL (substantially stronger):** the structure statement (NS) of the paper fails even under (H1); open: whether (H1) holds near accumulation points
+of atoms in general (H1-loc), whether the non-atomic part can be singular, the full description. Paper version 10 writer launched.

@@ -1,3 +1,7 @@
+STATUS (2026-12-11 08:20 UTC): twelfth pass VERIFIED (hostile L + blind L): every discrete periodic equilibrium has gaps ≥ κ_β²(c_r+c_{r+1})/Σc, κ_β = (1−β)^{1/β}
+(monotone harmonic measure; merging never shrinks the other gaps); with Theorem 16.12: **(NS) under (H1) is FALSE** — the measures of Theorem ND satisfy (H1), PLG,
+ν(A″) > 0, bounded density. N060 PARTIAL (substantially stronger). See AUDIT.md.
+
 STATUS (2026-12-11 06:58 UTC): eleventh pass VERIFIED (hostile K + blind K): (NS) under (H1) reduced to one explicit inequality (LG_κ) for finite periodic equilibria
 (gaps next to atoms ≥ κ × mean endpoint weight, uniformly in the discretization); (LG_κ) ⟹ the measure T_#ν⋆ of the tenth pass satisfies (H1), ν(A″) > 0, bounded density.
 Ingredients: straddle (stress) characterization, PLG ⟹ (H1), convergence of discrete minimizers, discrete maximum principle K.7. N060 PARTIAL. See AUDIT.md.

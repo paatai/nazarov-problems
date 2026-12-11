@@ -1,0 +1,27 @@
+/workspace/targets/reflectionless-products/code_blind_L/core.py:36: RuntimeWarning: divide by zero encountered in power
+  s = ((zz + n) ** (-b - 1) + (1 - zz + n) ** (-b - 1)).sum(axis=0)
+beta=0.1
+  R1 min(Phi1(t+k W)-avg) = 0.00032033106941575795
+  R3 (bad, min step) = (0, np.float64(3.1718210186215787e-12))
+  R4 (min nonadj diff, min adj diff, max residual) = (np.float64(1.729427712149345e-11), np.float64(0.00011758420036771591), np.float64(4.334310688136611e-13))
+  R5b min gap/((c_r+c_r+1)/sum c)/kappa^2 = (np.float64(4.023625595904816), np.float64(4.073995334619701e-11))
+beta=0.3
+  R1 min(Phi1(t+k W)-avg) = 0.0004610972300440608
+  R3 (bad, min step) = (0, np.float64(6.112887973586112e-13))
+  R4 (min nonadj diff, min adj diff, max residual) = (np.float64(1.8136880886032714e-11), np.float64(0.0001577959709255783), np.float64(8.739675649849232e-13))
+  R5b min gap/((c_r+c_r+1)/sum c)/kappa^2 = (np.float64(5.053281022957004), np.float64(4.639256166727183e-12))
+beta=0.5
+  R1 min(Phi1(t+k W)-avg) = 0.0006530940023168341
+  R3 (bad, min step) = (0, np.float64(1.942890293094024e-13))
+  R4 (min nonadj diff, min adj diff, max residual) = (np.float64(1.8012768832065262e-08), np.float64(0.00017463927167327142), np.float64(1.3216094885137863e-12))
+  R5b min gap/((c_r+c_r+1)/sum c)/kappa^2 = (np.float64(7.087210190777701), np.float64(2.376054908381775e-11))
+beta=0.8
+  R1 min(Phi1(t+k W)-avg) = 0.0011029927627532743
+  R3 (bad, min step) = (0, np.float64(1.7791567915106943e-14))
+  R4 (min nonadj diff, min adj diff, max residual) = (np.float64(7.322847783708397e-08), np.float64(0.00029859559588529816), np.float64(5.542233338928781e-13))
+  R5b min gap/((c_r+c_r+1)/sum c)/kappa^2 = (np.float64(22.959879736552615), np.float64(4.799544003540043e-10))
+beta=0.95
+  R1 min(Phi1(t+k W)-avg) = 0.0014722179166710703
+  R3 (bad, min step) = (0, np.float64(2.4342590821148087e-15))
+  R4 (min nonadj diff, min adj diff, max residual) = (np.float64(8.590141453712619e-08), np.float64(0.00015227872341364718), np.float64(7.247535904753022e-13))
+  R5b min gap/((c_r+c_r+1)/sum c)/kappa^2 = (np.float64(223.02591335773386), np.float64(1.974370889001875e-09))
