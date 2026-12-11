@@ -1,0 +1,5 @@
+R1: new occurs 1, old occurs 0 -> APPLIED VERBATIM
+R2: new occurs 1, old occurs 0 -> APPLIED VERBATIM
+R3: new occurs 1, old occurs 0 -> APPLIED VERBATIM
+R4: new occurs 1, old occurs 0 -> APPLIED VERBATIM
+ALL APPLIED VERBATIM
