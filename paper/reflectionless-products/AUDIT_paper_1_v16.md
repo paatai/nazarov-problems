@@ -124,3 +124,19 @@ and Lemma~\ref{lem:vague} is applied along sequences. Its other fixes, on the no
 - In the proof of Theorem 23.4, the consequence could add that κ < 0 is impossible because N is nondecreasing and eventually positive.
 
 Neither fix changes the page count significantly; after applying them, rebuild with the four-pass procedure and record the new PDF md5.
+
+## Confirmation of revision 1
+
+**PASS.** Checked revision 1 (commit d5da3328) of `v16_draft/main.tex`.
+
+- **Source.** md5 is b28c06d7b543bbd1530a3aa6708d6e8d, as stated. Compared with the audited draft (9bc0f95b…), `diff` shows two changed lines,
+  672 (§1.13) and 4489 (the remark after Theorem 23.2), and nothing else. I applied Fix 1 and Fix 2 above verbatim to the audited draft, and the
+  result is byte-identical to the new file (same md5 b28c06d7…). Each new string occurs once, and neither old string remains.
+- **Build.** Fresh `/tmp/audit1_v16_rev1_1797008543`, four passes of `SOURCE_DATE_EPOCH=1796791200 FORCE_SOURCE_DATE=1 pdflatex
+  -interaction=nonstopmode -halt-on-error main.tex`, all with exit code 0.
+  - Log: 0 errors; 0 warnings (the only match is the package name `infwarerr`); 0 overfull or underfull boxes; no undefined or multiply defined
+    references.
+  - `pdftotext` contains no `??`.
+  - 152 pages; `pdfinfo` Author is "Curated by Paata Ivanisvili".
+  - md5 of main.pdf is **de870f3230111de75dc49802f366db34**, identical to `v16_draft/main.pdf`.
+- **Formalities.** The Acknowledgments sentence occurs once. All 30 links are doi.org; there is no other URL.

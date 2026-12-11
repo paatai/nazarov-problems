@@ -904,3 +904,5 @@
 - 2026-12-11 08:12 PT — reflectionless-products (N060): paper version 15 FINAL (148 pp.; Section 22: variational characterization and rigidity); both paper audits PASS WITH FIXES, revision 1 confirmed by both. Re-assembly follows.
 - 2026-12-11 08:15 PT — RE-ASSEMBLY after paper v15: REPORT.md regenerated, combined paper.pdf rebuilt (98 final papers, 2149 pp.), STATE.md final summary updated.
 - 2026-12-11 08:46 PT — reflectionless-products (N060): eighteenth pass VERIFIED (hostile + blind): a reflectionless measure on a half-line whose mass grows regularly with index below 1+beta/2, or comparably to a power R^kappa with beta <= kappa < 1+beta/2, is a single atom; vague limits with uniformly small tails stay reflectionless. Open: irregular growth.
+- 2026-12-11 09:10 PT — reflectionless-products (N060): paper version 16 FINAL (152 pp.; Section 23: half-line growth), drafted separately and copied into place after both paper audits confirmed; re-assembly follows.
+- 2026-12-11 09:14 PT — RE-ASSEMBLY after paper v16: REPORT.md regenerated, combined paper.pdf rebuilt (98 final papers, 2153 pp.), STATE.md final summary updated.

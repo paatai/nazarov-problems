@@ -1,6 +1,6 @@
 # STATE (resume point for a follow-up run)
 
-Last updated: 2026-12-11 08:15 PT (= 16:15 UTC). **FINAL ASSEMBLY DONE (re-assembled at 08:15 PT after paper v15)** (deadline 11:00 PT): REPORT.md (237 problems: 43 solved in the literature; 42 solved in this repository, 32 answered and 10 disproved; 65 partially solved here; 87 open with no verified result); 98 final papers, each passed two independent paper audits; combined paper.pdf (4-page cover + 98 papers, 2149 pp., 36.3 MiB); README index (public intro, compact table) and problem PDFs current; OPEN_STATUS.md (literature verdicts + our-progress column) and CATALOG.md current. Final day, N060 reflectionless measures (paper v15, 148 pp.): (NS) false even under (H1); every periodic reflectionless measure is its own energy minimizer with bounded density; no reflectionless measure has a singular continuous part; every reflectionless measure satisfies (H1); reflectionless measures on the line are characterized variationally (window identity / window minimality) and are determined by their restriction outside any compact set; open: an explicit full description. Also N178 answered for radial data (chemotaxis v8); N029 question (a) for balls and cross-polytopes at every λ (v5). No agent running.
+Last updated: 2026-12-11 09:14 PT (= 17:14 UTC). **FINAL ASSEMBLY DONE (re-assembled at 09:14 PT after paper v16)** (deadline 11:00 PT): REPORT.md (237 problems: 43 solved in the literature; 42 solved in this repository, 32 answered and 10 disproved; 65 partially solved here; 87 open with no verified result); 98 final papers, each passed two independent paper audits; combined paper.pdf (4-page cover + 98 papers, 2153 pp., 36.4 MiB); README index (public intro, compact table) and problem PDFs current; OPEN_STATUS.md (literature verdicts + our-progress column) and CATALOG.md current. Final day, N060 reflectionless measures (paper v16, 152 pp.): (NS) false even under (H1); every periodic reflectionless measure is its own energy minimizer with bounded density; no reflectionless measure has a singular continuous part; every reflectionless measure satisfies (H1); variational characterization of all reflectionless measures on the line and rigidity off compact sets; half-line measures with regularly varying or power growth below R^{1+β/2} are single atoms (exceptional index 1+β not excluded); open: irregular half-line growth, an explicit full description. Also N178 answered for radial data (chemotaxis v8); N029 question (a) for balls and cross-polytopes at every λ (v5). No agent running.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).
 Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRESS.md: stamps before 04:00 PT on Dec 6 ran up to ~1 h fast).
@@ -49,7 +49,7 @@ mini-observations (9, version 2), mps-inequality (25, version 3), nazarov-q11 (1
 nodal-concentration-bf (15), nodal-variance (12), nonsmooth-decay (19), nry-constant (14), one-sided-morgan-distribution (20),
 packing-cantor-sums (15), phi-symmetric-measures (19), poincare-cube-lp (14), polygon-lebesgue (20), polymer-tails (16),
 projection-body-fixed-points (41, version 4), quasisymmetry-scale (28, version 2), rademacher-exponent (48, version 4),
-random-sparse-zygmund (26, version 2), reflectionless-growth (25, version 2), reflectionless-products (148, version 15), respectable-interior (16),
+random-sparse-zygmund (26, version 2), reflectionless-growth (25, version 2), reflectionless-products (152, version 16), respectable-interior (16),
 riesz-max-principle (16), rough-burgers (18), sat-composition (13), saw-maximal-paths (19), schwartz-interpolation (20),
 semi-one-sided (21, version 2), skeleton-topology (33, version 2), small-order-argument (13), smooth-backward-uniqueness (26, version 2),
 sparse-matrix-weights (23), sphere-skeletons (34, version 2), spherical-harmonic-components (22), sqg-gradient-growth (15),
@@ -2235,6 +2235,8 @@ N129 (is A_∞ = 4? open for ratios > 2); N064 exact order of the length tail; N
   YAML, NOTE, README, OPEN_STATUS updated. Paper v16 writer launched in paper/reflectionless-products/v16_draft/ (08:48 PT, bc-a37e2779…, 20 min).
   v16 draft done (08:52 PT): 152 pp., v16_draft/main.tex 9bc0f95b…, main.pdf 5044924b… (main.tex in place still v15). Correction recorded: the blind does not
   exclude κ = 1+β. Two paper audits on the draft launched (08:56 PT).
+  v16 audits: a2 PASS, a1 PASS WITH FIXES (2 wording); draft revision 1 confirmed by both → copied into place; **paper version 16 FINAL** (09:10 PT; 152 pp.;
+  main.tex b28c06d7…, main.pdf de870f32…); v16_draft/ removed. Re-assembly follows.
 
 ## Next steps
 1. Process returns as above (record verdicts in AUDIT.md/NOTE.md/problems.yaml; sync problem PDFs; papers; audits; revisions; confirmations).

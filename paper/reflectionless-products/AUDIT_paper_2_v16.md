@@ -96,3 +96,23 @@ None.
 O1 (Theorem 23.4, consequence; the case κ < 0):
 - old: `which excludes $0<\kappa<\beta$ and gives a single atom for $\kappa=0$.`
 - new: `which excludes $0<\kappa<\beta$ and gives a single atom for $\kappa=0$; $\kappa<0$ is impossible, since $N$ is nondecreasing and positive for large $R$.`
+
+## Confirmation of revision 1
+
+**PASS.** Revision 1 is `v16_draft/main.tex` md5 b28c06d7b543bbd1530a3aa6708d6e8d and `v16_draft/main.pdf` md5 de870f3230111de75dc49802f366db34 (both confirmed). The other auditor's report was not opened, and no git write command was run.
+
+**Changes.** A diff against the audited draft (md5 9bc0f95b…) shows exactly two changed lines, 672 and 4489. Nothing else changed, and optional fix O1 was not adopted, which is fine.
+
+1. Line 4489, after Theorem 23.2. The new sentence is verbatim: "The index $1+\frac\beta2$ is also attained by the translate by $1$ of the $k$-reflectionless measure of Theorem~\ref{thm:J} and, by Theorem~\ref{thm:X}(v), by the measures of Theorem~\ref{thm:X}." It is correct:
+   - Theorem J's measure lives on $[-1,\infty)$. Its translate by $1$ is $k$-reflectionless (Remark `rem:dilation`) and supported in $[0,\infty)$, and its $N(R)\sim c_\beta\frac{2-\beta}{2\beta}R^{1+\beta/2}/(1+\frac\beta2)$ is regularly varying with index $1+\frac\beta2$.
+   - Theorem X(v) gives $N(R)=\frac{b}{1+\beta/2}R^{1+\beta/2}+O(R^{\beta/2})$. Here $b>0$, since otherwise Theorem K would make $\nu$ a single atom. So $N$ is regularly varying with index $1+\frac\beta2$.
+2. Line 672, §1.13. The new text is verbatim: "… and Lemma~\ref{lem:vague} is applied along sequences. Its other fixes, on the normalization of $\rho$ and on two justifications in the write-up's proof of the case $\kappa=\beta$, concern parts of the write-up that are not reproduced here." It is accurate:
+   - The paper's $\rho$ is the one of the blind's proof and lives on $[0,\infty)$.
+   - The paper's case $\kappa=\beta$ is the blind's Step 5′, not the write-up's proof.
+
+**Build.** Four passes in the fresh directory `/tmp/refl_v16_audit2_rev1_1797008542/` with `SOURCE_DATE_EPOCH=1796791200 FORCE_SOURCE_DATE=1 pdflatex -interaction=nonstopmode -halt-on-error`:
+- All passes exited with code 0, with 0 errors. The log's only "warning" is the package name `infwarerr`.
+- 0 overfull/underfull boxes, no undefined references, and 0 `??` in `pdftotext`.
+- 152 pages, and `pdfinfo` reports Author "Curated by Paata Ivanisvili".
+- Every URL is a doi.org link, and the acknowledgment occurs once.
+- The PDF md5 is **de870f3230111de75dc49802f366db34**, identical to `v16_draft/main.pdf`.
