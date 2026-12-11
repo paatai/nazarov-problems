@@ -514,3 +514,14 @@ exterior as a ground node); N.6, N.6′ (merging never shrinks other gaps in a w
 atoms, discrete minimizers converge); N.11 (one-sided atom gap law); N.12a (its support is an interval with a C^∞ density, by elliptic regularity); N.12 (ν_na ≤ C_* m₁
 on (a′,b′) via run stretching and counting); N.12′; N.12″. Conditional: N.7–N.10 (superseded for (B); (A) via (Base_win), (Atom_win), supported numerically).
 Coordinator (2026-12-11 11:20 UTC): hostile audit N (bc-335e690d…) and blind reconstruction N (bc-0328391e…; level 1, R1–R7 of `blind_statements_N.md`) launched.
+
+## Blind reconstruction N (bc-0328391e…, `blind_reconstruction_N.md`, md5 b593249cbcbc947b9d93f94092983e87), finished 2026-12-11 11:32 UTC — recorded by the coordinator
+Level 1, clean access (paper v11, constructor_J–M, blind_reconstruction_K–M, `blind_statements_N.md`; black boxes: the definitions, the window field, Proposition WI in its
+verified case, Theorem F; no numerics). **R1–R7 PROVED; R2(c) PROVED WITH CORRECTION; two implicit hypotheses made explicit.** R1 (window minimality) for ν ≠ 0 (for
+ν = 0 the field is not strictly decreasing and c is not unique), via the window straddle identity a.e., Fatou for bounds at every point, and an exact tangent-line
+identity; R2(a), (b) proved; **R2(c) correction:** the atom cells must approach the atoms uniformly, Σ_{j≤n}(|J_j^{(n)}| − w_j) → 0 (e.g. J_j^{(n)} = J_j); with the
+per-j reading only, a long cell around J_n can survive and produce a spurious atom (whether a reflectionless ν realizing this exists was not decided) — the
+constructor's standard partitions satisfy the uniform condition (Σ ≤ 2n m_n ≤ 1/n); R3 (window harmonic measure) via the ground node as a node of the cycle,
+log-convexity of ψ, a two-row sign lemma and connectedness; R4 (window merging, walls allowed) by adding atoms of mass ε at a and b (particles stay off the walls), the
+R3 harmonic measure as the velocity of the constrained minimizers, then ε → 0; R5 (continuum window equilibrium) for m > 0; R6(a), (b) (no singular continuous part)
+by R4 with finitely many imposed atoms, the R5 limit for the atom-free partitions, then infinitely many atoms; R7 from R6.
