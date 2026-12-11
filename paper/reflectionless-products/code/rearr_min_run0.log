@@ -1,0 +1,6 @@
+beta=0.5 L=3 n_light=200 c=0.4 atoms=207 newton_it=200 E0-E*=1.018e-02 max|field|=7.90e-11 (term scale ~2.8e+00) time=25.4s
+  light-light spacing: min=3.147e-03 median=3.277e-03 max=4.438e-03 (reference 1/n=5.000e-03)
+  level 1: weight 0.2000, gaps left/right mean 5.566e-02/5.566e-02, mean gap / w^(1/beta) = 1.391
+  level 2: weight 0.1000, gaps left/right mean 2.917e-02/2.917e-02, mean gap / w^(1/beta) = 2.917
+  level 3: weight 0.0500, gaps left/right mean 1.583e-02/1.583e-02, mean gap / w^(1/beta) = 6.331
+  total length of gaps next to heavy atoms per period = 0.3546
