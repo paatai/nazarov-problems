@@ -1588,3 +1588,6 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   and 11 VALID; Corollary 12 VALID WITH FIXES; novelty NEW AS FAR AS WE CAN TELL for non-abelian groups with non-bipartite
   generating sets (the abelian case is Weilacher's Theorem 2). Five minor fixes (wording, citations) sent to the constructor
   (bc-7815b580) for version 2. The coordinator verdict waits for blind reconstruction E (bc-d4712279).
+- 2026-12-21 04:47 PT — N095(a) analytic upper tail: constructor version 2 confirmed by its hostile auditor (bc-f5e9a055; version 2 reproduced
+  byte for byte from version 1 plus the audit's fixes); target closed. N095(b) Kostlan upper tail: constructor version 2 (fixes
+  F1–F3) committed; confirmation requested from its hostile auditor (bc-d9ad4f6d).

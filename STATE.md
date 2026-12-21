@@ -125,7 +125,8 @@ Status at 2026-12-21 02:58 PT:
       speed √n), B′_K (m = 2, large components, speed n), C (every m ≥ 2, speed √n), B″ (m ≥ 3, large components, speed
       n^{m/(2(m−1))}); full speed for m ≥ 3 conditional on Lemma U_K^{(k)}. Hostile audit A bc-d9ad4f6d and blind A (level 1,
       claims U1–U5) bc-7c0f4b39 launched about 03:41 PT. Blind A FINAL 04:37 PT: U1–U4 VALID, U5 NEW AS FAR AS WE CAN TELL. Hostile
-      audit A FINAL 04:41 PT: no gap, fixes F1–F3. VERIFIED 04:43 PT → recorded above (item (10)); F1–F3 sent to the constructor;
+      audit A FINAL 04:41 PT: no gap, fixes F1–F3. VERIFIED 04:43 PT → recorded above (item (10)). Constructor version 2 DONE
+      04:45 PT (md5 677e13fc…, 686 lines); confirmation requested from the auditor;
     - rank 6, N225: the random plane wave at levels ℓ ≠ 0 (concentration ε^{3+γ}R, Var ≤ R^{10/3+γ}); the Faber–Krahn
       count fails on the peak side (tiny loops), so the easy excursion side comes first (bc-38dbfcfa,
       `targets/plane-wave-level/`, launched 2026-12-21 03:13 PT);
@@ -136,7 +137,7 @@ Status at 2026-12-21 02:58 PT:
       R^{1/𝔰}, R^{2/𝔰}. Hostile audit A bc-f5e9a055 and blind A (level 1, claims Y1–Y5) bc-e35ea72a launched about 03:57 PT.
       Blind A FINAL 04:26 PT: Y1–Y4 VALID (Gevrey route at 𝔰 = 1 also re-proves Y1, Y2), Y5 NEW AS FAR AS WE CAN TELL. Hostile audit
       A FINAL 04:38 PT: VALID WITH FIXES (F1–F4). VERIFIED 04:40 PT → recorded above (item (9)). Constructor version 2 DONE 04:42 PT
-      (md5 4a92c13e…, 769 lines); confirmation requested from the auditor;
+      (md5 4a92c13e…, 769 lines), CONFIRMED by the auditor 04:45 PT; target closed;
     - rank 3, N225 Q2 / BMM25 Question 1: Var N(R) ≥ cR^d for q*W without ∫q > 0 and with β₀ < 9d, by rank 1's
       big-bump route on white-noise blocks (bc-a860b72b, `targets/whitenoise-variance-lower/`, launched about 03:33 PT): constructor A
       DONE 04:22 PT, PROVED — Theorem A (Var N ≥ cR^d for q*W, q ∈ C³, decay β > d for |α| ≤ 3, no condition on ∫q, every level,
