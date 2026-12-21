@@ -68,3 +68,48 @@ the cells and finite-range cut-off of the verified Kostlan lower tail, use compl
 place of stationarity, take the mean from the global NS16 mean, and handle m ≥ 3 by a face recursion. The blind's uniform estimates
 (Lemmas 3.1–3.4, including the decorrelation lemma for the gradient) and its bookkeeping are its own. Coordinator verdict after
 hostile audit A (bc-d9ad4f6d, running).
+
+## Hostile audit A (bc-d9ad4f6d; final 2026-12-21 04:41 PT)
+`audit_hostile_A.md` (md5 cf5ba8ed…, 388 lines) and `code_audit_A/` (four scripts, all files under 25 KB). Audited version:
+`constructor_A.md` md5 16cc21d1…, 681 lines (unchanged at 04:40 PT). The auditor did not read `AUDIT.md`, the blind files or the
+analytic target.
+
+**Verdicts:** no gap found.
+- Theorem A₊ (m = 2, speed √n): **VALID**. Corollary A₊1 (two-sided at speed √n): **VALID**, given sheet item (8); with Theorem C it
+  extends to every m ≥ 2.
+- Theorem B′_K (m = 2, components of diameter ≥ δ/√n at speed n): **VALID WITH FIX F1** (a dependency statement; the proof is complete).
+- Theorem C (every m ≥ 2, speed √n) and Theorem B″ (m ≥ 3, large components at speed n^{m/(2(m−1))}): **VALID WITH FIX F2** (a
+  constant depending only on m).
+- §12.10 (full speed n^{m/2} for m ≥ 3, conditional on Lemma U_K^{(k)}): valid as a conditional statement; Lemma U_K^{(k)} is open.
+- Items: Lemma K, (5.1)–(5.2), Lemma N; Proposition E_K, Lemma 6.1; Propositions J_K, J_K^mix; §§8–9; §10 assembly, parameter order
+  and antipodal symmetry: all VALID. In §12 the change lists 12.7 and 12.8 are complete; (E1_k), (E3) and (iii′) were re-derived. The
+  exponent n^{m/(2(m−1))} is correct: the slowest events, (E1_{m−1}) and (iii′), run at speed |J|^{1/(m−1)} with |J| ≍ n^{m/2}.
+
+**Required fixes** (minor):
+- F1 (§11, ledger row 12): Theorem B′_K still uses the one-chart mean C₁(√2) of Proposition J_K, through Lemma 9.4 and (s2), and n₀ keeps
+  n_J(√2); the sentence "Proposition J_K and Lemma H are not used" is replaced (wording in the audit).
+- F2 ((12.4), (E1₁), (s1_m)): admissibility is defined at the arc midpoints but (12.4) counts face centres, which are within 1/(2√n);
+  so 𝒢^{(1)} is (3/2)^m A_𝒢-admissible, and θ_E, C_E are evaluated at that constant.
+- F3 (§2): arXiv:2501.10226 is by Ancona, Gass, Letendre and Stecconi; the statement that concentration for Kostlan polynomials is not
+  known in either direction is Rivera–Vanneuville §1, not Lakshmi Priya; add McAuley arXiv:2601.04002.
+
+**Novelty:** NEW AS FAR AS WE CAN TELL (seven web searches, 25 arXiv queries; the closest papers read in the source). Nothing covers the
+upper tail near the mean for Kostlan's ensemble; the rarefaction bounds (Gayet–Welschinger, Diatta–Lerario, Ancona) concern counts of the
+order of the maximal count. New are the Kostlan-specific inputs replacing stationarity (Lemma K, Lemma N, the uniform one-cell
+estimates, the face recursion with Lemma T_k, Lemma H_a); the mechanism is that of sheet items (5)–(6).
+
+**Numerics (evidence only):** an adversarial test of Lemma K (the first inequality is attained only at δ = 0; the second holds with
+margin about e^{−(13/3)ρ²}, matching a small-angle computation); (N3) off-diagonal covariance entries at most 1.4·10⁻¹⁴ times the
+Lemma K bound; the mean number of zeros on one arc 0.312 against the Kac–Rice value 0.318.
+
+## Coordinator verdict (2026-12-21 04:43 PT)
+**VERIFIED: Theorems A₊, B′_K, C, B″ and Corollary A₊1** (with F1, F2; §12.10 stays conditional and is not recorded as proved). Hostile
+audit A: no gap, fixes F1–F3 (a dependency statement, a constant depending only on m, citations). Blind reconstruction A (level 1):
+U1–U4 VALID with complete proofs of its own along the same outline, and U5 NEW AS FAR AS WE CAN TELL. Both checks pass.
+- Recorded on the N095 sheet as item (10) (the auditor's text, renumbered because item (9) is now the analytic upper tail) and in
+  `problems.yaml`. For Kostlan's ensemble on S^m, every m ≥ 2: the upper tail at speed √n, so with item (8) two-sided concentration at
+  speed √n; components of diameter ≥ δ/√n at speed n for m = 2 and n^{m/(2(m−1))} for m ≥ 3. The disk stays half: speed n^{m/2} for all
+  components is open (for m = 2 it is the Kostlan analogue of Lemma U), and the trigonometric ensemble is open in both directions.
+- Credit: the mechanism of the verified Bargmann–Fock items (5)–(6), run on the finite-range decomposition of item (8); Rivera–Vanneuville
+  for the earlier openness statement; Gayet–Welschinger, Diatta–Lerario and Ancona for low-degree approximation.
+- Fixes F1–F3 sent to the constructor (bc-af724f07) for version 2.

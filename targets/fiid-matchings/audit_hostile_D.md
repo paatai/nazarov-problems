@@ -12,7 +12,8 @@ Started 2026-12-21 03:38 AM PST (Pacific time).
 COMPLETE (finished 2026-12-21 04:33 AM PST). No item is INVALID. Theorems A, B, B″, D, D′, D″, Lemma 6.1 and
 Corollaries D‴, F: VALID. Corollaries C, C′: VALID WITH FIXES (wording; both known). Sheet text §8: VALID WITH FIXES.
 Nine minor fixes, none touching a proof (list at the end). Novelty: NEW AS FAR AS WE CAN TELL for T, T*, A, B, B″, D,
-D′, D″, D‴, F; C, C′ KNOWN.
+D′, D″, D‴, F; C, C′ KNOWN. Version 2 (md5 ce9c4ec8919a5af7b5c3b4a60aa8a4db) CONFIRMED at 04:40 AM PST: all nine fixes
+applied, nothing else changed (last section).
 
 Files read: `targets/ROLES.md`, `constructor_D.md`, `code_D/*`, `problems/N196-*/problem.tex`, `AUDIT.md`. Not read (by
 instruction): `blind_statements_D.md`, `blind_reconstruction_D.md`, `code_blind_D/`, `constructor_E.md`,
@@ -423,3 +424,24 @@ C, C′ are KNOWN (BKS Theorem 1.4, plus the coset lift for C′).
 
 Optional: the cosmetic notes in Items 1 and 6 (wording of Claim 3(d); the list of Lemma 6.1 starts at (ii)), and a remark
 in §7 that many random torus instances contain no switch and that a fixed P₀ biases the cases that occur (Item 9).
+
+## Confirmation of version 2
+
+Checked 2026-12-21, 04:40 AM PST. Version 2 of `constructor_D.md`: md5 ce9c4ec8919a5af7b5c3b4a60aa8a4db, 895 lines
+(commit 5491a72b), compared with version 1 (md5 0cbd27ecde87670ed28bcf9242951095, commit dbfffe6d) by `git diff` and a
+word-level diff (34 insertions, 25 deletions).
+
+**Verdict: CONFIRMED.** Fixes 1–9 are applied as specified, nothing else changed, and I accept the resulting §8 text.
+
+* Fixes 1, 2, 4, 6, 7 and 8 use my replacement wording verbatim. Fix 1 rechecked against the paper: Weilacher's note
+  under Problem 4 says that by Theorem 2 the answer is "No" for abelian Γ.
+* Fix 3: the model now has matched edges = a-rungs of class-1 and class-2 columns and unmatched edges = c^{±1}-edges
+  between columns and a-edges inside a column, which is what the (unchanged) proof of Proposition 6.3 uses.
+* Fix 5: "a smallest example (|S| = 4)" in ledger row D and in §8; the two open 4-element sets are added in §8 and in
+  O2 (§6.5).
+* Fix 9: in Theorem D″ case 4 the positions u, u′ are renamed x₂, x₂′; definitions, edges and parities are unchanged.
+* Nothing else: the word-level diff contains only these edits and a version note (lines 7–8) that lists them correctly.
+  No statement, proof, constant, tag or numerical claim changed, and there is no new mathematics.
+* §8 as a whole is accurate and not overclaimed. It keeps the constructor's arrangement rather than my Item 11 text,
+  which is fine.
+* Optional cosmetic: line 9 still says "This version: 2026-12-21, 3:27 AM PST", which contradicts the version 2 note.

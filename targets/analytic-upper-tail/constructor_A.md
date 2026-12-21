@@ -9,6 +9,7 @@ References: **BF-A**, **BF-B** = `targets/nodal-concentration-bf/constructor_A.m
 **audit** = `targets/nodal-concentration-bf/AUDIT.md`; **paper** = `paper/nodal-concentration-bf/main.tex` (lemma labels as there).
 
 ## Status log (PT)
+**Version 2 (04:42 PT):** applies exactly the required fixes F1–F4 of `audit_hostile_A.md` §1, in the audit's wording; nothing else changed (version 1: md5 `3da34340…`, 760 lines). F1: proof of Remark 1.1 (imaginary contour shift). F2: finite-range wording (§0 table, §10 title, Theorem GU). F3: literature details in §2. F4: credit for the low-degree approximation (§2, §12.2).
 - 03:05 Started. Read `targets/ROLES.md`, `targets/SEVENTH_PASS_CANDIDATES.md` §5, the N095 sheet, BF-A, BF-B, the audit,
   `audit_hostile_B.md`, the paper §§2–7.
 - 03:10 Folder created. Literature search (arXiv API, OpenAlex citation lists, one web search); McAuley's TeX source read in /tmp.
@@ -36,7 +37,7 @@ Throughout, $F=q*W$, ν is its Nazarov–Sodin constant ($\nu>0$), $S$ is a boun
 | (c) | **Corollary AC.** For $q\in\mathcal A$: $\mathbb P\{|N_S(R;F)-\nu\operatorname{vol}S(R)|>\varepsilon\operatorname{vol}S(R)\}\le Ce^{-c\sqrt{\operatorname{vol}S(R)}}+2e^{-c\operatorname{vol}S(R)}$ (with BF-A Theorem 1 = paper Theorem 1.1) (§7) | [proved] |
 | (b′) | **Corollary AL′.** For $q\in\mathcal A$, only components of diameter $<\delta$ can obstruct speed $R^2$ for the upper tail (§8) | [proved] |
 | tools | **Proposition E^τ** (joint exponential moments of zeros on families of axis-parallel segments) and **Proposition J^τ** (joint tails $e^{-c\sqrt k}$ of box counts), for $q\in\mathcal A$ (§§5–6) | [proved] |
-| beyond | **Theorems GU, GL** (§10): for Gevrey kernels, $|\partial^\alpha q(x)|\le AB^{|\alpha|}(|\alpha|!)^{\mathfrak s}(1+|x|)^{-\beta}$ for all α, with $\mathfrak s\ge1$. Compactly supported $q$, i.e. finite-range fields, are included for $\mathfrak s>1$ (Lemma G0). Upper tail $\le Ce^{-c(\operatorname{vol}S(R))^{1/(2\mathfrak s)}}$ (speed $R^{1/\mathfrak s}$); large components $\le Ce^{-c(\operatorname{vol}S(R))^{1/\mathfrak s}}$ (speed $R^{2/\mathfrak s}$); two-sided Corollary GC | [proved] |
+| beyond | **Theorems GU, GL** (§10): for Gevrey kernels, $|\partial^\alpha q(x)|\le AB^{|\alpha|}(|\alpha|!)^{\mathfrak s}(1+|x|)^{-\beta}$ for all α, with $\mathfrak s\ge1$. Compactly supported Gevrey kernels exist for every $\mathfrak s>1$ (Lemma G0), so some finite-range fields are included (not all: a $C_c^\infty$ kernel need not be Gevrey). Upper tail $\le Ce^{-c(\operatorname{vol}S(R))^{1/(2\mathfrak s)}}$ (speed $R^{1/\mathfrak s}$); large components $\le Ce^{-c(\operatorname{vol}S(R))^{1/\mathfrak s}}$ (speed $R^{2/\mathfrak s}$); two-sided Corollary GC | [proved] |
 
 **Dictionary (§3).** Every Bargmann–Fock-specific step of BF-B/BF-A is listed with its replacement (26 items). The changes are these.
 - The complexification lives on the tube $T_{\tau/2}$ only, so Cauchy estimates are used on polydiscs of radius $\le\ell_\tau=\min(1,\tau/4)$.
@@ -112,9 +113,9 @@ replaces them by Gevrey bounds and real-variable remainders.
 
 **Remark 1.1 (spectral form) [proved].** If $q\in\mathcal A(\tau,A,\beta)$ and $0<\tau'<\tau$, then $|\hat q(\lambda)|\le Ac_\beta e^{-\tau'|\lambda|}$, where $\hat q(\lambda)=\int q(x)e^{-i\lambda\cdot x}dx$. So the
 spectral density $|\hat q|^2$ of $F$ decays exponentially, and $\mathcal A$ is a planar analogue of the "exponential spectral moments" case of Basu–Dembo–Feldheim–Zeitouni.
-*Proof.* Fix $\lambda\ne0$, put $y=-\tau'\lambda/|\lambda|$, $g(z)=q(z)e^{-i\lambda\cdot z}$ (holomorphic on $T_\tau$) and $I(t)=\int g(x+ty)dx$, $t\in[0,1]$. Cauchy estimates on
-polydiscs of radius $(\tau-\tau')/(2\sqrt2)$ (as in Lemma 0) give $|\partial^\alpha q(x+ty)|\le C(1+|x|)^{-\beta}$ for $|\alpha|\le1$, so differentiation under the integral is
-allowed. By holomorphy, $\frac{d}{dt}g(x+ty)=\sum_ky_k(\partial_{z_k}g)(x+ty)=\sum_ky_k\partial_{x_k}[g(x+ty)]$, and $\int\partial_{x_k}[g(x+ty)]dx=0$ because $g(\cdot+ty)$ and its
+*Proof.* Fix $\lambda\ne0$, put $y=-\tau'\lambda/|\lambda|$, $g(z)=q(z)e^{-i\lambda\cdot z}$ (holomorphic on $T_\tau$) and $I(t)=\int g(x+ity)dx$, $t\in[0,1]$. Cauchy estimates on
+polydiscs of radius $(\tau-\tau')/(2\sqrt2)$ (as in Lemma 0) give $|\partial^\alpha q(x+ity)|\le C(1+|x|)^{-\beta}$ for $|\alpha|\le1$, so differentiation under the integral is
+allowed. By holomorphy, $\frac{d}{dt}g(x+ity)=\sum_k iy_k(\partial_{z_k}g)(x+ity)=\sum_k iy_k\partial_{x_k}[g(x+ity)]$, and $\int\partial_{x_k}[g(x+ity)]dx=0$ because $g(\cdot+ity)$ and its
 gradient are integrable. So $I(1)=I(0)=\hat q(\lambda)$ and $|I(1)|\le\int A(1+|x|)^{-\beta}e^{\lambda\cdot y}dx=Ac_\beta e^{-\tau'|\lambda|}$. $\square$
 
 ## 2. Literature check (2026-12-21, 03:10–03:20 PT)
@@ -130,18 +131,22 @@ gradient are integrable. So $I(1)=I(0)=\hat q(\lambda)$ and $|I(1)|\le\int A(1+|
 - *Corollary 2.5 ("Superpolynomial concentration")*: in the setting of Theorem 2.4, if CovDecay-Pol(β) holds **for all β>d**, then $\mathbb P(|\bar\Phi(\Lambda_R)|>\epsilon R^d)=O(R^{-N})$ for every $N$. This is two-sided and superpolynomial, not exponential.
 - *For the class $\mathcal A$.* The covariance $K$ of $F$ and $\nabla K$ decay like $(1+|x|)^{-\beta}$ (Lemma A2), and for (E3) not faster.
   - If $q$ decays faster than every power (E1, E2), Corollary 2.5 gives $O(R^{-N})$.
-  - For (E3) with fixed γ, only Theorem 2.4(2) applies, and Markov's inequality gives $O(R^{-6n/5+\epsilon})$ for $n<\gamma-1$.
+  - For (E3) with fixed γ: if γ>3, Theorem 2.4(2) with integers $2\le n<\gamma-1$ and Markov's inequality give $O(R^{-6n/5+\epsilon})$; if $1<\gamma\le3$, only Theorem 2.3 (variance asymptotics, under CovDecay-Int) applies, and Chebyshev's inequality gives $O(R^{-2})$.
   - Theorem AU and Corollary AC give $e^{-cR}$ in both cases.
 
 **Other work found (none gives an upper tail for a non-eigenfunction planar field).**
 - Lakshmi Priya (AIHP 2026; arXiv:2012.10302): eigenfunction fields; speed $R$ is sharp for the planar monochromatic wave (Theorems 1.6 and 1.8 there).
 - Beliaev–McAuley–Muirhead (arXiv:2205.09085 v2) and their covariance formula: variance and CLT, no tails.
-- McAuley 2026, "Three (quantitative) central limit theorems for the unbounded excursion component": CLTs.
-- "Critical point holes in smooth Gaussian fields" (Dec 2026): hole probabilities, i.e. lower-tail type.
-- "A sharp transition in zero overcrowding and undercrowding" (Dec 2025): one variable.
-- "Zeros and critical points of Gaussian fields: cumulants" (2025): local functionals.
+- M. McAuley, arXiv:2403.03033 (2024), "Three central limit theorems for the unbounded excursion component of a Gaussian field": CLTs, no tail bounds.
+- Y. Cheng, S.-H. Liu, Q.-M. Shao, J.-Y. Xu, arXiv:2610.37240 (Oct. 2026), "Three quantitative central limit theorems for the unbounded excursion component of a Gaussian field": CLTs, no tail bounds.
+- A. Hegde, arXiv:2612.12353 (Dec. 2026), "Critical point holes in smooth Gaussian fields": hole probabilities, i.e. lower-tail type.
+- N. Feldheim, O. Feldheim, Lakshmi Priya, arXiv:2303.14808 (2023), "A sharp transition in zero overcrowding and undercrowding": one variable.
+- M. Ancona, L. Gass, T. Letendre, M. Stecconi, arXiv:2501.10226 (2025), "Zeros and critical points of Gaussian fields: cumulants …": local functionals.
 - In one variable, Basu–Dembo–Feldheim–Zeitouni (arXiv:1709.06760) prove exponential concentration of zeros under exponential spectral moments.
   Proposition E^τ is the planar version of their §§3–4 mechanism, as in BF-B.
+- The bound for the count in one box by low-degree approximation (BF-B Lemma T and Proposition J, hence Lemma J₀, Proposition J^τ and Proposition J$_{\mathfrak s}$ here)
+  follows the mechanism of Diatta–Lerario (Theorem 8 of the arXiv version, arXiv:1812.10137) and Ancona (Theorem 1.5, arXiv:2009.11951) in the rarefaction literature for
+  Kostlan polynomials, which began with Gayet–Welschinger (Theorem 1). Those results concern counts of the order of the maximal count, not concentration near $\nu\operatorname{vol}$.
 
 **Verdict: NEW AS FAR AS WE CAN TELL.** We found no exponential or stretched-exponential upper tail for nodal component counts of any planar field other
 than eigenfunction fields and the Bargmann–Fock field. The Bargmann–Fock result is this repository's verified Theorem B (sheet item (5)), which is unpublished.
@@ -447,7 +452,7 @@ The missing statement (§12) is therefore the same for every $q\in\mathcal A$ as
 **9.3 (what is not transferred).** Sheet item (2), optimality of the lower-tail speed, uses $K>0$ and Pitt's theorem. We expect its proof to carry over to
 $q\in\mathcal A$ with $K\ge0$ (e.g. $q\ge0$, as in (E1)–(E3)). This is not checked, not needed here, and not claimed.
 
-## 10. Gevrey kernels, including finite-range fields
+## 10. Gevrey kernels, including some finite-range fields
 This section goes beyond the task. It removes analyticity and keeps only Gevrey bounds, at the cost of the speed. In this section the Gevrey
 order is written $\mathfrak s$, because $s$ remains the tile side of §§7–8.
 
@@ -608,7 +613,8 @@ Chebyshev then gives $\mathbb P\{\sum_{J_a}\min(Y_j,x)\ge x\}\le e^{-\theta x+\t
 ### 10.5 The theorems
 **Theorem GU [proved].** Let $q\in\mathcal G^{\mathfrak s}(B,A,\beta)$ with $\mathfrak s\ge1$, $F=q*W$, and let ν and $S$ be as before. For every ε>0 there are $c>0$ and $C,R_0<\infty$ with
 $$\mathbb P\{N_S(R;F)>(\nu+\varepsilon)\operatorname{vol}S(R)\}\le C\exp\big(-c(\operatorname{vol}S(R))^{1/(2\mathfrak s)}\big)\qquad(R\ge R_0).$$
-This is speed $R^{1/\mathfrak s}$. It includes finite-range fields (Lemma G0) at every speed $R^{1/\mathfrak s}$, $\mathfrak s>1$.
+This is speed $R^{1/\mathfrak s}$. It applies to finite-range fields whose kernel is a compactly supported Gevrey function. For the kernel of Lemma G0(ii), which lies in every $\mathcal G^{\mathfrak s}$ with
+$\mathfrak s>1$, it gives every speed $R^{1/\mathfrak s}$, $\mathfrak s>1$.
 *Proof.* The proof of Theorem AU (§7) is followed verbatim, with the setting, (7.0)–(7.2), (a) and (c), except for the grid term, step (b) and the parameters below. In (c), paper
 Lemma sigma applies to $\partial_iG_r$ because $|\partial_iq|\le AB(1+|x|)^{-\beta}$ by (G).
 *Parameters.* Let $p_E=\lceil D_e\rceil$ and $P_E=2p_E^2$.
@@ -725,6 +731,9 @@ This summarises §3 (items D1–D26) and the proofs above.
   - BF-B Theorem 10.2 → Remark 9.2 [sketch].
 - **New** (no BF counterpart): Lemmas P, D, Col, G0, Θ, R, H$_\gamma$; Propositions E$_{\mathfrak s}$, J$_{\mathfrak s}$; Theorems GU, GL.
 - **Not needed:** BF-A's explicit $K_{G_r}$ bounds, Pitt / positive association (BF-A Proposition 5), and an analytic cut-off.
+- The bound for the count in one box by low-degree approximation (BF-B Lemma T and Proposition J, hence Lemma J₀, Proposition J^τ and Proposition J$_{\mathfrak s}$ here)
+  follows the mechanism of Diatta–Lerario (Theorem 8 of the arXiv version, arXiv:1812.10137) and Ancona (Theorem 1.5, arXiv:2009.11951) in the rarefaction literature for
+  Kostlan polynomials, which began with Gayet–Welschinger (Theorem 1). Those results concern counts of the order of the maximal count, not concentration near $\nu\operatorname{vol}$.
 
 ### 12.3 Obstacles
 - (O1)–(O3) of BF-B §10.2 apply unchanged to every $q\in\mathcal A$:

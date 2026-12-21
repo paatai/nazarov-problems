@@ -119,3 +119,7 @@ claims its route has its own details, and its Gevrey argument at 𝔰 = 1 re-pro
 - Credit: the mechanism of the verified Bargmann–Fock items (5)–(6); Basu–Dembo–Feldheim–Zeitouni for zeros on edges; Diatta–Lerario,
   Ancona and Gayet–Welschinger for the box count by low-degree approximation.
 - Fixes F1–F4 sent to the constructor (bc-0b578ce3) for version 2.
+
+Constructor A version 2 (2026-12-21 04:43 PT): `constructor_A.md` md5 4a92c13e…, 769 lines (bc-0b578ce3, 04:42 PT), applying F1–F4 in the audit's
+wording (with the optional §10 title change of F2) and nothing else, per the constructor. Confirmation requested from the hostile auditor
+(bc-f5e9a055). The verified record above is unchanged.

@@ -310,3 +310,8 @@ Fixes 1–9 sent to the constructor (bc-4d58070e) for version 2 (04:34 PT). Coor
 Constructor D version 2 (2026-12-21 04:38 PT): `constructor_D.md` md5 ce9c4ec8…, 895 lines (bc-4d58070e, 04:37 PT); it applies fixes 1–9 of
 hostile audit D one by one (not the auditor's Item 11 text), and also lists the two open 4-element sets under O2. Version 1 is commit
 dbfffe6d (md5 0cbd27ec…); diff: 34 insertions, 25 deletions. Confirmation requested from the hostile auditor (bc-58f728db).
+
+Constructor D version 2 CONFIRMED by the hostile auditor (bc-58f728db) at 04:40 PT ("Confirmation of version 2" in `audit_hostile_D.md`,
+now md5 c602d44c…, 447 lines): all nine fixes applied as specified (1, 2, 4, 6, 7, 8 verbatim), nothing else changed, no new mathematics,
+and the resulting §8 sheet text is accepted. Optional and not applied: line 9 still reads "This version: 2026-12-21, 3:27 AM PST"; the
+version-2 note at the top supersedes it. The coordinator verdict waits for blind reconstruction D (bc-10b05b70).
