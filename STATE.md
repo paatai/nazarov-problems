@@ -14,16 +14,19 @@ Log: PROGRESS.md section "Continuation run"; literature log `catalog/recheck/LOG
 Build PDFs with `TZ=America/Los_Angeles` set: the machine clock is UTC, and LaTeX's \today (the "Status as of" line) would
 otherwise show the next day in the evening. Write all dates and times in Pacific time.
 
-Status at 2026-12-20 21:24 PT:
+Status at 2026-12-20 22:02 PT:
 - Disks: 46 yellow, 42 green, 66 half, 83 red. At the start of the run they were 43, 42, 65, 87.
 - Literature: N044, N079, N177 found solved (preprints, each checked independently in full).
 - Verified this run:
   - N100, partial: a localization of Tolsa's theorem. Recorded in `targets/lin-boundary-uniqueness/AUDIT.md`.
   - N186: the tilt inequality. The attack was stopped by the policy on AI-claimed problems.
 - Pending:
-  - N196, constructor B. Hostile audit `audit_hostile_B.md`; blind reconstruction from `blind_statements_B.md`; both in
-    `targets/fiid-matchings/`.
-  - Constructors on N191, N095, N138, N116, N162, and Bang degree invariance.
+  - N196: hostile audit B VALID; blind reconstruction B running. If it passes, red → half (every Cayley graph of p3).
+    Constructor C works on b₁(Γ) ≥ 2.
+  - N191: hostile audit C VALID (C1‴ fixes); blind C running. Half stays half.
+  - N095: constructor B claims the speed-R upper tail; hostile audit B and blind B running.
+  - N162: constructor B claims CKL_sep fails on the disc under (H); hostile audit B and blind B running.
+  - Constructors on N138, N116 and Bang degree; fifth-pass planner.
   - See PROGRESS.md for each worker.
 
 ## Previous run (Dec 5-11, 2026; final state below, unchanged)

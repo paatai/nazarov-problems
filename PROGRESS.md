@@ -1103,3 +1103,17 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   - Committed at e0131aab (md5 0f43b510).
   - Launched a hostile audit B (bc-7c5f1124, `audit_hostile_B.md`) and a blind reconstruction B (bc-d29aa395, level 1,
     R1–R3 in `blind_statements_B.md`). N162 stays half.
+- 2026-12-20 22:02 PT — Heartbeat. Disks unchanged: 46 yellow, 42 green, 66 half, 83 red.
+  - Audits finished:
+    - N196 hostile audit B: VALID; Theorem 6.4 / Corollary 6.5 (every Cayley graph of p3) NEW; attribution fixes F1–F6 sent
+      to constructor B for version 5.
+    - N191 hostile audit C: no claim invalid; the badly approximable results are NEW as far as we can tell; fixes R1–R4 for
+      Corollary C1‴ sent to constructor C for version 2.
+  - Running: blind reconstructions for N196 (bc-8dad3de0), N191 (bc-6c499663), N095 (bc-f5a614c5) and N162 (bc-d29aa395);
+    hostile audits for N095 (bc-2e0ddd20) and N162 (bc-7c5f1124); constructors on N138 (bc-f47a4d02), N116 (bc-ced3458f) and
+    Bang degree (bc-560ea44f).
+  - New:
+    - N196 constructor C (bc-d5e30055, `targets/fiid-matchings/constructor_C.md`): the auditor's remark that b₁(Γ) ≥ 2 gives
+      FIID perfect matchings for every Cayley graph (Csóka–Lippner for non-amenable Γ; BKS for a bipartite one-ended
+      subgroup plus J1 for amenable Γ); then b₁ ≤ 1 wallpaper groups.
+    - Fifth-pass planner (bc-d37c7cc8, `targets/FIFTH_PASS_CANDIDATES.md`): red → half candidates among the unranked red problems.
