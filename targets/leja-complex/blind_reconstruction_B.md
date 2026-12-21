@@ -385,3 +385,105 @@ The last column decreases towards $\log2/(\log6)^2\approx0.216$, because $\log(D
 | R3 | VALID WITH FIXES (proved without (H); "strictly stronger" holds for $\tau=1$ and growth polynomial for each sequence started in $\mathbb D$, not for $\tau<1$ or uniform exponents: Section 5.3) | none |
 
 No claim is NOT RECONSTRUCTED, so there is no missing step.
+
+## Errata after hostile audit C
+
+**Status.** Written 2026-12-20, 23:03 PT (Pacific).
+- Source: `targets/leja-complex/audit_hostile_C.md`, §10 "Required fixes". The audit covered this file at md5 `2e730dd57fa6c9e58fbfcd45704f25d8` (387 lines).
+- Sections 0–9 above are left exactly as audited, and the line numbers below refer to them. Where a quoted passage conflicts with this section, the text given here replaces it.
+- No fix changes a verdict. R1 is VALID, R2 is VALID and R3 is VALID WITH FIXES, all without (H).
+- For F3 and F7 I re-read both arXiv versions of [Ch15], v1 (5 Mar 2015) and v2 (16 May 2015), downloaded to `/tmp/blindB_lit/`.
+- For F7 I re-ran the separation check of [D] in memory, writing no file.
+
+### F1 (line 207, remark after Theorem 3.1): applied
+
+**Original:** "By Fact 1.3, the violation holds for every admissible pair, in particular for $(D^*,\Delta^*)$."
+
+This is false for $A>0$. If $(D,\Delta)$ is admissible, so is $(D,\varepsilon\Delta)$ for every $\varepsilon\in(0,1]$, and $C\big(D/(\varepsilon\Delta)\big)^A\to\infty$ as $\varepsilon\to0$. So for admissible pairs with a large enough ratio, the inequality of `def:ckl` holds. Fact 1.3 itself (line 57) is correct: the canonical pair has the smallest ratio, so a violation for some admissible pair is equivalent to a violation for $(D^*,\Delta^*)$.
+
+**Corrected text:** "By Fact 1.3, the violation is also witnessed by the canonical pair $(D^*,\Delta^*)$, the admissible pair with the smallest ratio $D/\Delta$."
+
+The remark is used nowhere. Theorem 3.1 uses the explicit pair $(1,3^{1-L}2^{-p})$, and Theorem 4.1 uses only $1\le D^*/\Delta^*\le D/\Delta$.
+
+### F2 (lines 188–192, canonical pair of a binary stack): applied
+
+**Original:** "All the minimising pairs found in the proof of Lemma 2.4(b) occur among $y_0,\dots,y_{q-1}$: … $r_1w_1$ with $r_2w_1$."
+
+The proof of Lemma 2.4(b) bounds cross-block distances only by $(1-\lambda^{-1})r_1=\frac23r_1$. For $p\le3$ this is smaller than $r_1\min\{1,\sigma(w)\}$, so those bounds do not determine $\Delta^*$. Also, the pair $r_1w_1$, $r_2w_1$ is not a minimising pair.
+
+**Corrected argument.** Let $L\ge2$, $\lambda=3$ and $w=\beta^{(2^p)}$, so $\sigma(w)=2\sin(\pi2^{-p})$.
+- With $y_0$: $|y_j-y_0|=r_{\beta(j)}\ge r_1$, with equality for every point of block 1.
+- Inside block $k$: $|y_i-y_j|\ge r_k\sigma(w)\ge r_1\sigma(w)$, with equality for a closest pair of block 1.
+- Across blocks $k<k'$: $|y_i-y_j|\ge r_{k'}-r_k\ge r_{k+1}-r_k\ge r_2-r_1=2r_1>r_1$. Equality holds for $r_1w_1$ and $r_2w_1$, so cross-block pairs never attain the minimum.
+
+Hence $\Delta^*=r_1\min\{1,\sigma(w)\}=3^{1-L}\min\{1,2\sin(\pi2^{-p})\}$. It is attained by $y_0$ with a point of block 1, or by two points of block 1. All of these have indices at most $N\le q-1$, because $L\ge2$, so they are among the points constrained by `def:ckl`. Also $D^*=r_L=1$.
+
+This confirms the formula at line 192 and in Theorem 4.1(i); table [F] agrees with it to $4.8\cdot10^{-14}$. The formula is not load-bearing.
+
+### F3 (line 76 and §8, item 4: equation number in [Ch15]): applied
+
+**Original, line 76:** "… in bit-reversal order [Ch15, (2.4)] …"
+
+**Original, §8 item 4:** "[Ch15] … arXiv:1503.01731. Its formula (2.4) is the bit-reversal sequence $v_k$ …"
+
+The equation number depends on the arXiv version:
+- In arXiv:1503.01731v1 the bit-reversal formula, $e_k=\exp(i\pi\sum_ja_j2^{-j})$ for $k=\sum_ja_j2^j$, is (2.4).
+- In v2, whose title matches the published chapter and main.tex, the same formula is (2.3). There (2.4) is the unrelated identity $\lambda_{F_k,2}(z)=\lambda_{E_k,2}(z/\rho)\Rightarrow\mathbb L_{F_k,2}=\mathbb L_{E_k,2}$.
+- Theorem 2.2 keeps its number and its second bullet in both versions.
+
+**Corrected text for line 76:** "$(v_k)$ is the Leja sequence of $\mathbb T$ started at $1$ in bit-reversal order (the bit-reversal formula of [Ch15, §2]: (2.4) in arXiv:1503.01731v1, (2.3) in arXiv:1503.01731v2), and the identity is [Ch15, Theorem 2.2] …"
+
+**Corrected text for §8, item 4:** "[Ch15] M. A. Chkifa, Curves and Surfaces, Lecture Notes in Comput. Sci. 9213 (2015), 109–128; arXiv:1503.01731 (v1 of 5 Mar 2015, v2 of 16 May 2015). The bit-reversal formula of its §2 ((2.4) in v1, (2.3) in v2) is the sequence $v_k$, and its Theorem 2.2 (the same in both versions) gives $|w_{E_k}(e_k)|=\sup_{\partial U}|w_{E_k}|=2^{\sigma_1(k)}$, which is Lemma 2.1."
+
+### F4 (Step 3 of Lemma 2.4(c), lines 153–161): applied
+
+**Original:** "Let $\nu_1<\dots<\nu_p=\mu_k$ be the switching points in $B_k$ … Then $\mathbf n'=(0,\nu'_1,\dots,\nu'_p)$ is a switching sequence for $w^{(M_k)}$ …" Line 161 then adds: "This holds also when $M_k=0$, where both sides equal $1$."
+
+The definition of $\mathbf n'$ assumes that $B_k$ contains a switching point. Insert the following case split before it.
+- **Case 1: $B_k$ contains no switching point.** Then $\mu_k=s_k$ is not a switching point and $M_k=0$. No index is internal, and $\mathbf n'$ is not defined; it is not needed. All $N-1$ indices $s_k\le j\le t_k-1$ are external. The internal product is empty, and the claim reads $1\ge I_1(w^{(0)})=I_1(w_0,w_1)=1$.
+- **Case 2: $B_k$ contains a switching point.** Then $p\ge1$, and the paragraph applies as written. This includes $M_k=0$, where $\mu_k=s_k$ is the only switching point in $B_k$, $\mathbf n'=(0,1)$ and $R_{\mathbf n'}(w^{(0)})=1$.
+
+In both cases the chain displayed after line 161 holds unchanged. In Case 1, by Step 1 with $M=0$, it reads
+$$\prod_{j=s_k}^{t_k-1}\rho_j\ \ge\ (\lambda-1)^{N-1}\ \ge\ I_1(w)\Big(\frac{\lambda-1}{2}\Big)^{N-1}\ \ge\ I_1(w).$$
+
+### F5 (line 373, author name): applied
+
+**Original:** "[BCC] L. Białas-Cieź and J.-P. Calvi, …"
+
+**Corrected text:** "[BCC] L. Białas-Cież and J.-P. Calvi, …", as in main.tex (`Bia{\l}as-Cie{\.z}`).
+
+### F6 (line 350, golden stack at $m=9$): applied
+
+**Original:** "… against the lower bound $29.23$ of Lemma 2.4(c) and the upper bound $34.77$ of Lemma 2.4(d)."
+
+The upper bound is $8\log\frac43+32.4747=34.7762$, so "34.77" was a truncation.
+
+**Corrected text:** "… against the lower bound $29.23$ of Lemma 2.4(c) and the upper bound $34.78$ of Lemma 2.4(d)."
+
+The other two values in the sentence are correctly rounded: $30.08$ for $30.0847$ and $29.23$ for $29.2310$.
+
+### F7 (line 335, table row [D], and the attribution of [Ch15, Theorem 2.2]): applied
+
+**Original row [D]:** "… both bounds, and separation with $\Delta=\lambda^{1-L}\min(\sigma,2/3)$ | … separation holds in all cases"
+
+The script (`checks_blind_B.py`, line 280) uses this threshold for every $\lambda$.
+- For $\lambda=3$ it equals $\Delta_Y=\lambda^{1-L}\min\{\sigma,1-\lambda^{-1}\}$ of Lemma 2.4(b). For $\lambda\in\{4,10\}$ it is weaker.
+- One gap beyond audit C: the helper `sep_data` takes the minimum over pairs among $y_0,\dots,y_{q-1}$ only. Lemma 2.4(b) claims separation over all pairs, including $y_q$.
+
+**Corrected text for the row:** "… both bounds, and separation $\ge\lambda^{1-L}\min(\sigma,2/3)$ among $y_0,\dots,y_{q-1}$; this equals $\Delta_Y$ for $\lambda=3$ and is weaker for $\lambda\in\{4,10\}$ | … holds in all cases."
+
+**Supplementary check.** I ran the same 774 stacks in memory: the same blocks, the same seed and the helpers of `checks_blind_B.py`, with no file written. I used the exact threshold $\lambda^{1-L}\min\{\sigma(w),1-\lambda^{-1}\}$ and took the minimum over all pairs $0\le i<j\le q$.
+- The smallest ratio of minimal distance to $\Delta_Y$ is $1.000000000000$, attained in 630 cases.
+- $|y_i|\le1$ throughout.
+
+This agrees with audit C's own check (b).
+
+**Attribution note** (the optional part of F7). [Ch15] does not prove its Theorem 2.2; it refers to earlier work.
+- v1 says "The proofs of these properties can be found in [3, 5, 6]". These are [CP], [Ch13], and a further paper of Chkifa on hierarchical sampling.
+- v2 says the properties "can be easily checked for the simple sequence defined in (2.3) and are given in [3, 6] for more general Leja sequences". These are [CP] and [Ch13].
+
+The proof of Lemma 2.1 in §2.1 is self-contained, so nothing depends on this.
+
+### Another correction found while applying the fixes (not in audit C)
+
+The docstring of `check_binary_stack_exact` in `code_blind_B/checks_blind_B.py` (line 291) calls the exact value of binary stacks "Corollary 3.2". In this report it is Corollary 2.5. The printed output line [D'] carries no such label. I did not change the script, because this errata is the only edit permitted.

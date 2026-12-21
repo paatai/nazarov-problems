@@ -179,3 +179,10 @@ for every τ ∈ (0,1], A ≥ 0 and C > 0, **unconditionally**.
 
 Downstream: NOTE.md C6 and constructor_A §6.4/§7 are marked superseded. The paper's paragraph after prob:ckl and its
 localization remark are to be updated in a separate pass.
+
+## Blind reconstruction B: errata after hostile audit C (23:05 PT)
+- `blind_reconstruction_B.md` now has a final section "Errata after hostile audit C" (md5 2ff75a32…, 489 lines).
+- Lines 1–387 are byte-identical to the audited version (md5 2e730dd5…).
+- F1–F7 are applied and none is disputed. F1 fixes the false remark at line 207, which is used nowhere.
+- In F7 the 774 cases were re-run with the exact Δ_Y and all pairs: the minimum ratio is exactly 1.
+- Verdicts unchanged: R1 VALID, R2 VALID, R3 VALID WITH FIXES, all without (H).
