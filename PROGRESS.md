@@ -1138,3 +1138,7 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   - Launched N094 constructor (bc-b203b854): Kostlan ensemble on S^m, Var N(f_n) ≤ C n^{m/2}, transplanting the verified N096 proof.
   - Deferred N225 (too long for the remaining window). Skipped N063: its only solution claim is an unrefereed manuscript of
     unknown origin, posted 15 Dec and withdrawn 18 Dec.
+- 2026-12-20 22:33 PT — N162 (Leja, separated Key Lemma): blind B returned R1–R3 VALID, and found an UNCONDITIONAL proof: binary Leja
+  blocks stacked on concentric circles give I_1 = (2/3)^{p−1}2^{p²} against D/Δ = 2^p3^{p−1}, so CKL_sep fails on D̄ for
+  every τ, A, C without (H). Launched hostile audit C (bc-7c5f1124) and a fresh blind B2 (bc-53d8f326) on the unconditional
+  claims. Constructor B v2 (golden rings, (H)) in progress.

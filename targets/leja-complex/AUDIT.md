@@ -89,3 +89,23 @@ Downstream, if recorded:
   counterexample.
 
 Fixes F1–F11 were sent to constructor B for version 2. The blind reconstruction of B is in flight.
+
+## Blind reconstruction B (2026-12-20 22:33 PT)
+Blind reconstructor: `blind_reconstruction_B.md` (md5 2e730dd5…, 387 lines), code in `code_blind_B/` (ALL CHECKS PASSED).
+
+**Verdicts.** R1 VALID, R2 VALID, R3 VALID WITH FIXES. No claim is NOT RECONSTRUCTED.
+- R3 fix: "strictly stronger" holds only for τ = 1 and per-sequence polynomial growth. This matches the hostile audit's
+  INVALID on the overstated form.
+
+**Main finding: (H) is not needed.**
+- Binary (bit-reversal) Leja blocks of 𝕋 with centre 0 have I_1 = 2^{s(q−1)} exactly (Lemma 2.2).
+- Stacking L copies on circles of radii 3^{k−L} gives I_1 between (2/3)^{L−1}I_1(w)^L and (4/3)^{L−1}I_1(w)^L (Lemma 2.4).
+- With L = p: I_1 = (2/3)^{p−1}2^{p²}, D/Δ = 2^p3^{p−1} (Theorem 4.1). So CKL_sep(τ;A,C) fails on D̄ for every τ, A, C,
+  unconditionally (Theorem 3.1).
+- The golden-rings proof of the constructor is a second proof under (H) (Theorem 4.3).
+
+The coordinator checked Lemmas 2.1, 2.2 and 2.4(c) line by line and found no gap.
+
+**Next.** The unconditional claims come from inside the hunt, so they get their own checks:
+- hostile audit C (the auditor of B, `audit_hostile_C.md`);
+- a fresh blind reconstruction B2 from the statements-only brief `blind_statements_B2.md` (claims U1–U3).
