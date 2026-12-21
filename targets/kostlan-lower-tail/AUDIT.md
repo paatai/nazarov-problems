@@ -142,3 +142,35 @@ this one check.
 0.87 for n = 5 to 51.
 
 Awaiting blind B (bc-7a5e5959) on K5 before recording odd-n optimality.
+
+## Blind reconstruction B: claim K5 (2026-12-21 03:08 PT)
+`blind_reconstruction_B.md` (md5 bfe5aea4…, 367 lines) and `code_blind_B/` (4 files), by bc-7a5e5959, at level 1 from
+`blind_statements_B.md` only. It opened no other file in this folder, so it did not compare with the written proof.
+
+**Verdict: K5 VALID.** Theorem B: for every odd n ≥ 9, P{Z(f_n) ≅ S^{m−1}} ≥ exp(−C″n^{m/2}). Corollary B: the speed n^{m/2} is
+optimal along every subsequence of degrees.
+
+**Independent mechanism.**
+- A Cameron–Martin shift by λ·H_n/μ_n, with H_n(x) = ∫ sgn(y_0)(x·y)^n dσ(y) and μ_n = E|Y_0|^n ≍ n^{−m/2}. On S^m this is
+  G_n(x_0), a sigmoid of height 1 and width n^{−1/2}, with squared Bombieri–Weyl norm ≤ 1/μ_n = O(n^{m/2}).
+- A small-ball factor P{sup|f_n| ≤ 1, sup|∇_T f_n| ≤ √n} ≥ e^{−O(n^{m/2})}, from the Gaussian correlation inequality (Royen;
+  Latała–Matlak) over O(n^{m/2}) caps of radius ≍ n^{−1/2}, with a one-cap bound uniform in n (affine chart, rescaled
+  coefficients ≤ 1).
+- A deterministic lemma: f_n has the sign of x_0 off the band |x_0| ≤ 1/(2√n) and is increasing along meridians inside it.
+- Remark 9.2 reproves the even-degree bound (shift by the constant 1) without Pitt/EPW.
+
+**Weakest points it lists.** GCI is the one deep input (its hypotheses hold exactly); the uniform one-cap bound (Lemma 6(d));
+the Corollary uses item (8)'s verified upper bound.
+
+**Literature.** m = 1, even degree: Dembo–Mukherjee 2015, Remark 1.9. m = 1, odd degree: no statement found for Kostlan, and no
+novelty claimed. m ≥ 2: nothing found.
+
+## Coordinator verdict: K5 VERIFIED (2026-12-21 03:08 PT)
+Hostile audit A2 on the written proof (`blind_reconstruction_A.md` §6.2, Proposition 6.1) is VALID WITH FIXES. Its fixes F1–F3
+apply to that file: 0.4299, the Chernoff exponent 0.0965, and the cross-reference §6.2. Blind B is VALID by a different
+construction. Both pass, so K5 is recorded on the sheet as part of item (8) (2026-12-21 03:08 PT):
+- the speed n^{m/2} is optimal along every sequence of degrees;
+- for odd n ≥ n_*, Z(f_n) ≅ S^{m−1} with probability ≥ e^{−C′n^{m/2}} (N = 1 for m ≥ 2, N = 2 for m = 1).
+
+The sheet adds this mechanism to the proof sketch and adds credit: GCI (Royen 2014; Latała–Matlak 2017); DPSZ02 Theorem 1.2 is
+the Kac analogue for m = 1; new for m ≥ 2, no novelty claimed for m = 1. The disk stays half; this strengthens item (8).

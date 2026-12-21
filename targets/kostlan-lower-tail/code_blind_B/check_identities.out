@@ -1,0 +1,32 @@
+(A) closed form of Gt vs direct quadrature on S^m
+  m=1 n=  5  max |formula - quadrature| over 7 values of t = 7.77e-16
+  m=1 n= 11  max |formula - quadrature| over 7 values of t = 2.11e-15
+  m=1 n= 21  max |formula - quadrature| over 7 values of t = 3.55e-15
+  m=2 n=  5  max |formula - quadrature| over 7 values of t = 3.33e-16
+  m=2 n= 11  max |formula - quadrature| over 7 values of t = 1.44e-15
+  m=2 n= 21  max |formula - quadrature| over 7 values of t = 1.44e-15
+  m=3 n=  5  max |formula - quadrature| over 7 values of t = 2.46e-10
+  m=3 n= 11  max |formula - quadrature| over 7 values of t = 1.91e-09
+  m=3 n= 21  max |formula - quadrature| over 7 values of t = 6.96e-11
+(B) RKHS norm of H_n: coefficients vs int sgn(y_0) H_n dsigma vs mu_n
+  m=1 n=  5  ||H_n||^2 (coeffs) = 2.683885575593e-01   int sgn*H = 2.683885575593e-01   mu_n = 3.395305e-01   ratio ||H_n||^2/mu_n = 0.7905
+  m=1 n= 11  ||H_n||^2 (coeffs) = 2.004786781756e-01   int sgn*H = 2.004786781756e-01   mu_n = 2.351727e-01   ratio ||H_n||^2/mu_n = 0.8525
+  m=1 n= 21  ||H_n||^2 (coeffs) = 1.533545657187e-01   int sgn*H = 1.533545657187e-01   mu_n = 1.720530e-01   ratio ||H_n||^2/mu_n = 0.8913
+  m=1 n= 41  ||H_n||^2 (coeffs) = 1.141253708630e-01   int sgn*H = 1.141253708630e-01   mu_n = 1.238512e-01   ratio ||H_n||^2/mu_n = 0.9215
+  m=2 n=  5  ||H_n||^2 (coeffs) = 1.145833333333e-01   int sgn*H = 1.145833333333e-01   mu_n = 1.666667e-01   ratio ||H_n||^2/mu_n = 0.6875
+  m=2 n= 11  ||H_n||^2 (coeffs) = 6.453450520833e-02   int sgn*H = 6.453450520833e-02   mu_n = 8.333333e-02   ratio ||H_n||^2/mu_n = 0.7744
+  m=2 n= 21  ||H_n||^2 (coeffs) = 3.780963204124e-02   int sgn*H = 3.780963204124e-02   mu_n = 4.545455e-02   ratio ||H_n||^2/mu_n = 0.8318
+  m=3 n=  5  ||H_n||^2 (coeffs) = 6.014021095288e-02   int sgn*H = 6.014021095288e-02   mu_n = 9.700873e-02   ratio ||H_n||^2/mu_n = 0.6199
+  m=3 n= 11  ||H_n||^2 (coeffs) = 2.604660451731e-02   int sgn*H = 2.604660451731e-02   mu_n = 3.618041e-02   ratio ||H_n||^2/mu_n = 0.7199
+(C) n^{m/2} mu_n
+  m=1: n=11: 0.7800  n=101: 0.7959  n=1001: 0.7977  n=10001: 0.7979  n=100001: 0.7979
+  m=2: n=11: 0.9167  n=101: 0.9902  n=1001: 0.9990  n=10001: 0.9999  n=100001: 1.0000
+  m=3: n=11: 1.3200  n=101: 1.5609  n=1001: 1.5922  n=10001: 1.5954  n=100001: 1.5957
+  m=4: n=11: 2.1607  n=101: 2.8849  n=1001: 2.9881  n=10001: 2.9988  n=100001: 2.9999
+(D) uniform lower bounds (a = 1/2): min_{t >= a/sqrt n} Gt(t), min_{|t| <= a/sqrt n} Gt'(t)/sqrt n
+  n=    11  min Gt outside band = 0.3931  (proof bound Psi(a/2)/2 = 0.0987);  min Gt'/sqrt n in band = 0.7276  (proof bound sqrt(2/pi) e^(-8a^2)/4 = 0.0270)
+  n=    51  min Gt outside band = 0.3851  (proof bound Psi(a/2)/2 = 0.0987);  min Gt'/sqrt n in band = 0.7091  (proof bound sqrt(2/pi) e^(-8a^2)/4 = 0.0270)
+  n=   201  min Gt outside band = 0.3835  (proof bound Psi(a/2)/2 = 0.0987);  min Gt'/sqrt n in band = 0.7054  (proof bound sqrt(2/pi) e^(-8a^2)/4 = 0.0270)
+  n=  1001  min Gt outside band = 0.3830  (proof bound Psi(a/2)/2 = 0.0987);  min Gt'/sqrt n in band = 0.7044  (proof bound sqrt(2/pi) e^(-8a^2)/4 = 0.0270)
+  n=  5001  min Gt outside band = 0.3829  (proof bound Psi(a/2)/2 = 0.0987);  min Gt'/sqrt n in band = 0.7042  (proof bound sqrt(2/pi) e^(-8a^2)/4 = 0.0270)
+  n= 20001  min Gt outside band = 0.3829  (proof bound Psi(a/2)/2 = 0.0987);  min Gt'/sqrt n in band = 0.7041  (proof bound sqrt(2/pi) e^(-8a^2)/4 = 0.0270)

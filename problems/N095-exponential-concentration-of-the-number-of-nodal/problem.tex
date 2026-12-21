@@ -46,7 +46,7 @@ Ce^{-cR}$, where previously only super-polynomial bounds were known, and more th
 at least $\delta$ occur with probability at most $Ce^{-cR^2}$ (both new as far as we can tell); the upper tail at speed $R^2$ remains open (for the
 Bargmann--Fock field it would follow from an open joint exponential-moment bound, Lemma~U, or from joint exponential tails for the number of local
 extrema with tiny values, and for finite-range fields an exponential tail of the count in one unit square is necessary); in part (b), for
-Kostlan's ensemble on $\mathbb S^m$, every $m\ge1$, the lower tail holds at the speed $n^{m/2}$, which is optimal along even degrees (the
+Kostlan's ensemble on $\mathbb S^m$, every $m\ge1$, the lower tail holds at the speed $n^{m/2}$, which is optimal along every sequence of degrees (the
 previous best speed was $n^{m/(m+2)}$; new for $m\ge2$ as far as we can tell), while the upper tail for Kostlan's ensemble and both tails for the
 trigonometric ensemble remain open; paper final for items (1)--(4) --- see the section \emph{Our progress} below.
 
@@ -181,7 +181,9 @@ Nazarov--Sodin constant of the Bargmann--Fock field on $\R^m$ (covariance $e^{-|
 \[
 \P\{N(f_n)<(\nu_{BF}-\varepsilon)\operatorname{vol}(\mathbb S^m)\,n^{m/2}\}\le Ce^{-cn^{m/2}}\qquad(n\ge1).
 \]
-The speed $n^{m/2}$ is optimal along even degrees: there are $C'$ and $n_*$ with $\P\{N(f_n)=0\}\ge e^{-C'n^{m/2}}$ for every even $n\ge n_*$.
+The speed $n^{m/2}$ is optimal along every sequence of degrees: there are $C'$ and $n_*$ with $\P\{N(f_n)=0\}\ge e^{-C'n^{m/2}}$ for every
+even $n\ge n_*$, and, for every odd $n\ge n_*$ (when $f_n$ is odd, so $Z(f_n)\ne\emptyset$), $Z(f_n)$ is homeomorphic to $\mathbb S^{m-1}$ with
+probability at least $e^{-C'n^{m/2}}$; thus $N(f_n)=1$ for $m\ge2$ and $N(f_n)=2$ for $m=1$ on that event.
 The previous best speed was $n^{m/(m+2)}$ \cite[Corollary~2.18 of arXiv v3]{BMR20}; for $m=1$ (real zeros) the lower tail at speed $\sqrt n$, up to
 a logarithmic factor, is due to Aguirre--Nguyen--Wang \cite[Theorem~2.9]{ANW25}.
 \end{itemize}
@@ -216,7 +218,10 @@ the direction of the variable gives a field of finite range (projective angle of
 uniformly in $n$. Cells of a cube-sphere decomposition of a fundamental domain of $x\mapsto-x$ replace the squares of (1); a uniform Bulinskaya
 estimate and a coupling with the Bargmann--Fock field give lower bounds for the means of the truncated cell counts that are uniform in $n$, and
 the rest of the proof of (1) carries over. For even $n$ the covariance is nonnegative, so the field is positively associated, and optimality
-follows as in (2).
+follows as in (2). For odd $n$, a Cameron--Martin shift by a function of $x_0$ that is a sigmoid of height $1$ and width $n^{-1/2}$ (squared
+Cameron--Martin norm $O(n^{m/2})$) is combined with a small-ball bound for $f_n$ and its tangential gradient, obtained from the Gaussian correlation
+inequality \cite{Roy14,LM17} over $O(n^{m/2})$ caps of radius $n^{-1/2}$; on the resulting event $f_n$ has the sign of $x_0$ off a band of width
+$n^{-1/2}$ around the equator and is monotone along meridians inside it, so $Z(f_n)$ is a graph over the equator.
 
 \emph{Credit.} (1) is new as far as we can tell. Its probabilistic scheme is the one-dimensional lower-tail argument of Basu, Dembo, Feldheim and
 Zeitouni \cite{BDFZ20} (approximation by a finite-range moving average, Hoeffding's inequality over residue classes, and an exponential bound for
@@ -239,7 +244,9 @@ A finite-range approximation of Kostlan's ensemble on $\mathbb S^2$, on compact 
 Muirhead--Wigman \cite[Proposition~3.5]{MW26}; new here are the exact global white-noise representation, the cut-off on all of $\mathbb S^m$
 for every $m$, and remainder bounds to order three that are uniform in $n$. The optimality along even degrees is elementary (Pitt's theorem
 \cite{Pit82} and the inequality of Esary, Proschan and Walkup \cite{EPW67}); for $m=1$ it is known, with the exact exponent, from
-Dembo--Mukherjee \cite[Remark~1.9]{DM15}.
+Dembo--Mukherjee \cite[Remark~1.9]{DM15}. The odd-degree statement is new for $m\ge2$ as far as we can tell; for $m=1$ it says that a Kostlan
+polynomial of odd degree has exactly one real root with probability at least $e^{-C'\sqrt n}$, for which we found no reference (for Kac polynomials the
+analogous statement, at polynomial speed, is \cite[Theorem~1.2]{DPSZ02}); no novelty is claimed for $m=1$.
 
 \noindent\emph{Still open:} the upper tail at speed $R^2$ for every planar field that is not an eigenfunction field, in particular Lemma~U for the
 Bargmann--Fock field, or the joint tail bound for local extrema with tiny values in (7); the upper tail at any exponential speed for fields $q*W$
@@ -294,6 +301,12 @@ volume concentration}, Probab.\ Theory Related Fields \textbf{194} (2026), no.~3
 arXiv:2406.09659.
 \bibitem{DM15} A.~Dembo, S.~Mukherjee, \emph{No zero-crossings for random polynomials and the heat equation}, Ann.\ Probab.\
 \textbf{43} (2015), no.~1, 85--118, DOI 10.1214/13-AOP852; arXiv:1208.2382.
+\bibitem{DPSZ02} A.~Dembo, B.~Poonen, Q.-M.~Shao, O.~Zeitouni, \emph{Random polynomials having few or no real zeros}, J.\ Amer.\ Math.\ Soc.\
+\textbf{15} (2002), no.~4, 857--892.
+\bibitem{LM17} R.~Lata{\l}a, D.~Matlak, \emph{Royen's proof of the Gaussian correlation inequality}, in: Geometric Aspects of Functional Analysis,
+Lecture Notes in Math.\ \textbf{2169}, Springer, 2017, 265--275; arXiv:1512.08776.
+\bibitem{Roy14} T.~Royen, \emph{A simple proof of the Gaussian correlation conjecture extended to some multivariate gamma distributions}, Far East
+J.\ Theor.\ Stat.\ \textbf{48} (2014), no.~2, 139--145; arXiv:1408.1028.
 \bibitem{EPW67} J.~D.~Esary, F.~Proschan, D.~W.~Walkup, \emph{Association of random variables, with applications}, Ann.\ Math.\ Statist.\
 \textbf{38} (1967), no.~5, 1466--1474.
 \bibitem{MV20} S.~Muirhead, H.~Vanneuville, \emph{The sharp phase transition for level set percolation of smooth planar Gaussian fields}, Ann.\
