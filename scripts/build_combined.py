@@ -66,7 +66,7 @@ as it stands in the repository (\texttt{paper/<slug>/main.pdf}); page numbers be
 Problems & Title & Page\\ \hline\endhead
 %s
 \end{longtable}
-\noindent This work was done with Grok Bot and Cursor agents.
+\noindent The proofs in this paper were generated using Grok Bot using Grok Build.
 \end{document}
 """ % (len(entries), "\n".join(rows))
             open(os.path.join(tmp, "cover.tex"), "w").write(tex)
