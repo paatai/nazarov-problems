@@ -2053,3 +2053,13 @@ full two-point rank, two-point bounds uniform in T); the Euclidean counterpart o
 Theorem 4. Hostile audit A (bc-52b8030f): VALID WITH FIXES (sheet text only). Blind A (bc-6f47321a, level 1): P1–P5 VALID with its own
 proofs. Recorded in commits 49c21f51 (sheet, files) and the following one (problems.yaml, README). The order of the variance (between
 T^m and T^{3m/2}) stays open; the upgrade to T^{(3m−1)/2} on every closed manifold is a follow-up target under construction.
+
+2026-12-21 11:46 PT — **N095: high-frequency spectral spikes give nodal holes, verified (N095 item (23)).**
+For a stationary Gaussian field on R^m, m ≥ 2, with 2+2a moments, P{N_S(R) = 0} ≥ ⅛exp(−C log R/ρ^♯(c/R)), where ρ^♯(r) is the largest
+spectral mass of a radius-r ball at frequency at least 1: with positive probability the field imitates a strong plane wave, which
+has no compact nodal component. Consequences: a lower tail at speed R^m forces ρ(B(λ, r)) ≲ r^m log(1/r) at high frequencies and, for
+C² fields, a density p = O(log(2+|λ|)); smooth positive densities with all moments finite can have holes of probability ≥ e^{−R^ε};
+for planar monochromatic waves Lakshmi Priya's speed is sharp up to log R for every atomless spectral measure. New as far as we can
+tell; the mechanism is Feldheim–Feldheim–Lakshmi Priya's for m = 1. Hostile audit A (bc-2b012092): VALID WITH FIXES (sheet wording and
+credit). Blind A (bc-dc5c0378, level 1): P1–P6 VALID with its own proofs. Recorded in commits 8522c49c (sheet, files) and the
+following one (problems.yaml, README).

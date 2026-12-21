@@ -139,6 +139,8 @@ Status at 2026-12-21 11:46 PT:
     for nodal domains; 4 vol_g(ℝX)σ²_BF on the double cover; Kostlan on ℝP^m along all n (even n for m ≥ 3 new; self-antipodal
     variance o(n^{m/2})). Proof of item (6) run on ℝX with an integral over the base point (one singular point per crossing; DLM06,
     MM15). New for m ≥ 2 (m = 1 known). Hostile audit A (F1–F4) and blind A (P1–P5 VALID, one theorem with weights 1, 2, 0) passed.
+  - N095 high-frequency spectral spikes (nodal holes from spectral mass at high frequency), item (23), half (2026-12-21 11:46 PT;
+    `targets/spike-lower-tail/`, recorded_commit 8522c49c).
   - N094 band-limited upper bound T^{3m/2} (T^{(3m−1)/2} on spheres and flat tori), item (9), half (2026-12-21 11:33 PT;
     `targets/bandlimited-variance-upper/`, recorded_commit 49c21f51).
   - N095 long-range fields, half (stronger) (2026-12-21 09:57 PT; `targets/longrange-lower-tail/`, recorded_commit 2bfe4313,
