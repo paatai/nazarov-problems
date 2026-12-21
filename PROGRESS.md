@@ -1611,3 +1611,6 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   perfect-matching version of Weilacher's gluing lemma and its own switches and gadgets) both passed. Recorded as item (5) of the
   N196 sheet and in problems.yaml (commit 90bd2933): Borel, hence FIID, perfect matchings for the tricosm and hexacosm groups with
   generators t^{±1}, e₁^{±1}, and for many other generating sets; open examples with |S| = 4 listed. The disk stays half.
+- 2026-12-21 05:22 PT — N225 positivity (`targets/whitenoise-variance-lower/`): constructor A version 2 (bc-a860b72b; md5 0f985615…, 655
+  lines, commit c84a4d0d) applies the required fix F1 and the optional items R1–R7 of hostile audit A. Confirmation requested
+  from the auditor (bc-f66ed789). The blind reconstruction (bc-2d359117) is still running; nothing recorded yet.
