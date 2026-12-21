@@ -109,3 +109,11 @@ The coordinator checked Lemmas 2.1, 2.2 and 2.4(c) line by line and found no gap
 **Next.** The unconditional claims come from inside the hunt, so they get their own checks:
 - hostile audit C (the auditor of B, `audit_hostile_C.md`);
 - a fresh blind reconstruction B2 from the statements-only brief `blind_statements_B2.md` (claims U1–U3).
+
+## Constructor B version 2 (2026-12-20 22:35 PT)
+- File: `constructor_B.md` v2 (md5 92caeecc…, 233 lines). Fixes F1–F11 applied.
+- The invalid side claim C-B6(3) is replaced by the precise (i)–(iv) of audit §5.5. The z(F′_m − 1) index is corrected.
+  The overclaims are dropped. The target-map characterisation is fixed.
+- New and unaudited: an unconditional O(L²) upper bound for the golden rings (via Mestel–Verschueren). It is a side remark
+  about the conditional construction and will not be recorded on the sheet.
+- The auditor's confirmation of F1–F4 is requested after hostile audit C.
