@@ -186,3 +186,20 @@ localization remark are to be updated in a separate pass.
 - F1–F7 are applied and none is disputed. F1 fixes the false remark at line 207, which is used nowhere.
 - In F7 the 774 cases were re-run with the exact Δ_Y and all pairs: the minimum ratio is exactly 1.
 - Verdicts unchanged: R1 VALID, R2 VALID, R3 VALID WITH FIXES, all without (H).
+
+## Coordinator's verdict on the τ-Leja tails (2026-12-21 01:42 PT)
+**VERIFIED — added to the N162 sheet; the disk stays half.**
+- **Claim:** for τ < 1, every L and all large p, the stack Y_{L,3}(V_{2^p}) of the counterexample to the separated Key Lemma
+  is a tail of a τ-Leja sequence of a regular compact set K, namely a finite union of small discs depending on L, p and τ.
+  The threshold is τ < ∏_{j=1}^{L−2}(1 − 3^{−j2^p}). So a Key Lemma restricted to τ-Leja configurations fails with
+  constants independent of K. This is Remark 8.9(4) of `paper/leja-complex/` and the negative answer to the
+  K-independent form of its Problem 10.1.
+- **Checks:**
+  - It was found by paper audit 4 (R1.6, with a proof sketch and 320-digit numerics).
+  - Blind check T1 (bc-a22b74a9, `paper/leja-complex/blind_T1.md`): T1 and T2 VALID, from a statements-only brief, with
+    explicit parameters.
+  - Paper audit 3 (Round 3.2 confirmation, `paper/leja-complex/AUDIT_paper_3.md`) re-derived Remark 8.9(4) stage by stage;
+    the threshold is exact and sharp for the family.
+  - Paper audit 4 confirmed the written version (revisions 3.2 and 3.3).
+- **Scope:** the configurations are never 1-Leja, so τ = 1 stays open. So does the version with constants depending on K
+  (Problem 10.1 of the paper).

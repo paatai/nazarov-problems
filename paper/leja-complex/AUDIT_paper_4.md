@@ -684,3 +684,29 @@ New:
 ```latex
 At $0$ and on the circle of radius $r_1$ the ratio is $1-o(1)$, because apart from the factors controlled by Lemma~\ref{lem:binary} the polynomial depends only on $z^N$ and $|z|$, and the discs $B_{\ell,t}$ contribute $O(\eps_\ell)$.
 ```
+
+## Round 3.3 check (2026-12-21 01:39 PST)
+
+**Verdict: CONFIRMED.**
+
+- **The change.** Revision 3.3 (commit a40d4b95) has `main.tex` md5 bfd8307bad74b214a8550e586f0183d9 and `main.pdf`
+  md5 bbb21ad829e37d8df48e588fb9d50d74 (20 pp.). The read-only `git diff 9a047993 a40d4b95 --
+  paper/leja-complex/main.tex` shows a single hunk at l.787, and the word diff is exactly the stated change: "The" became
+  "For $\tau<1$ the", and "$\tau<1$ and" was removed after "for". The committed `main.tex` equals the working copy.
+- **Correctness.** The new sentence is correct, and it is the precise form of the claim:
+  - for each τ < 1 and each L, the threshold ∏_{j=1}^{L−2}(1 − 3^{−jN}) exceeds τ for all large p, so Remark 8.9(4) applies;
+  - with Theorem 8.7, this excludes K-independent constants;
+  - for τ = 1 the sequences of (4) are never 1-Leja (blind T1 §2.9: at a_2v_0 if L ≥ 3, at 0 if L = 2), so nothing is
+    claimed there, and τ = 1 stays open.
+- **Consistency.** This removes the residual ambiguity I had accepted in round 3.2, where the qualifier τ < 1 sat only
+  inside the justification. The sentence agrees with:
+  - Remark 8.9(4) ("Hence, for τ < 1, …"; "constants independent of K");
+  - Problem 10.1, which still allows A and C to depend on τ and K for every τ ∈ (0,1]: a weaker question, not a claim;
+  - O2, whose examples satisfy the scale-pair version, so it is unaffected;
+  - Problem 10.4, which concerns 𝔻̄ and is unaffected.
+- **Build.** Rebuilt in /tmp (TZ=America/Los_Angeles, three passes): 0 warnings, no undefined references, no overfull or
+  underfull boxes, 20 pp.
+  - The `pdftotext` output is identical to that of the committed `main.pdf`.
+  - Against my revision-3.2 build, the PDF text differs only in these words.
+  - No label number changed, and the metadata is unchanged.
+- **O3.** It remains optional, and not applying it does not affect the verdict.

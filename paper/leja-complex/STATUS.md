@@ -163,7 +163,7 @@ Both scripts are single-threaded (numpy, mpmath) and each output file reproduces
   - |Q(a)|, Λ′ and Λ_n for disc Leja sequences started at a ∈ {0.3, 0.7, 0.9}.
 
 ## Status
-**REVISION 3.3 — FINAL PENDING AUDIT 4'S CHECK OF N2** (2026-12-21 01:40 PT).
+**FINAL — REVISION 3.3** (2026-12-21 01:42 PT). Paper audits 3 and 4 both confirmed revision 3.3.
 - **Revision 2** (2026-12-20 23:27 PT; `REVISIONS.md`, Round 2): main.tex md5 21b81314…, main.pdf md5 c0b04691…, 20 pp.
   - The verified negative answer to the former Problem 9.1 (CKL_sep fails on 𝔻̄ for every τ, A, C) is recorded in the new
     §8, with complete proofs.
@@ -224,8 +224,11 @@ Both scripts are single-threaded (numpy, mpmath) and each output file reproduces
 - **Revision 3.3** (2026-12-21 01:39 PT; `REVISIONS.md`, Round 3.3): N2 applied verbatim by the coordinator, with nothing
   else changed. main.tex md5 bfd8307b… (identical to audit 3's patched copy), main.pdf md5 bbb21ad8…, 20 pp. The build is
   clean, and the PDF text differs from 3.2 only in that sentence.
-- **Next:**
-  - Auditor 4 checks N2 (a one-sentence narrowing). Then the paper is marked FINAL.
+- **Round-3.3 check:** paper audit 4 (2026-12-21 01:39 PT): **CONFIRMED**, no objection (`AUDIT_paper_4.md`, "Round 3.3
+  check", md5 d19af67c…). The diff from 3.2 is the single N2 hunk, and the sentence is correct and consistent with Remark
+  8.9(4), Problem 10.1, O2 and Problem 10.4. The rebuilt text is identical to the committed PDF.
+- **FINAL** (2026-12-21 01:42 PT): revision 3.3, main.tex md5 bfd8307b…, main.pdf md5 bbb21ad8…, 20 pp. The N162 sheet
+  records the τ-Leja tails of Remark 8.9(4).
 - N1, the acknowledgments line, is house convention and stays.
 
 Previous status: **FINAL** (passed two independent paper audits; both round-1 re-reviews PASS on main.tex md5 c2799049…, main.pdf md5
