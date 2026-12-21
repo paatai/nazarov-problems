@@ -1117,3 +1117,18 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
       FIID perfect matchings for every Cayley graph (Csóka–Lippner for non-amenable Γ; BKS for a bipartite one-ended
       subgroup plus J1 for amenable Γ); then b₁ ≤ 1 wallpaper groups.
     - Fifth-pass planner (bc-d37c7cc8, `targets/FIFTH_PASS_CANDIDATES.md`): red → half candidates among the unranked red problems.
+- 2026-12-20 22:15 PT — N191 (packing measure of C_a + C_b): constructor C's badly approximable results VERIFIED (hostile audit C + blind
+  reconstruction C). Half disk, stronger.
+  - Verified:
+    - Theorem C1: transversality for Ahlfors-regular parameter measures of dimension > σ₊.
+    - C1': H^{δ_K}-a.e. ratio with partial quotients ≤ K in (0, δ_K/d_a − 1); for a = 1/8, a.e. α ∈ E₃.
+    - C1'': a set of b of Hausdorff dimension 1 with badly approximable ratio and P^s > 0.
+    - C1‴: a computable such ratio (version 2 algorithm).
+    - C1-box.
+  - These are the first pairs with badly approximable ratio known to have positive packing measure (new as far as we can tell;
+    the closest result is Peres–Simon–Solomyak 2000, Prop. 1.3).
+  - The blind proved δ₃ ≥ 3/5 in exact rationals for the a = 1/8 instance. My brief omitted C1‴'s nonempty-range hypothesis; the
+    constructor's statement has it.
+  - Records: sheet item (7), header, credit, "still open" (now: explicitly given pairs, e.g. the golden pair), Grok Build
+    sentence; `problems.yaml` (recorded_commit de1c85cf); README; AUDIT.md.
+  - The auditor's confirmation of the version 2 algorithm text is pending.
