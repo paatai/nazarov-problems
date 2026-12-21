@@ -1793,3 +1793,11 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   - The proof of item (8) carries over with Bergman-kernel asymptotics. The optimality argument needs no sign condition, which matters
     because the covariance can be negative for metrics close to Fubini–Study.
   - Hostile audit and level-1 blind launched.
+- 2026-12-21 07:40 PT — **N225, long-range white-noise fields: constructor finished** (`targets/whitenoise-longrange/`).
+  - The claim: for q*W in every dimension d ≥ 2 with q decaying only like |x|^{−β}, β > d/2 (so the covariance need not be integrable),
+    the number of level-set or excursion-set components in a cube or a ball has variance at least cR^d at every level, under a condition
+    on one derivative of q. Examples include q = (1 + |x|²)^{−β/2} and the Cauchy covariances.
+  - The new idea is a derivative bump, whose effect on the field decays like the derivative of q, which is integrable although q is not.
+  - New as far as the constructor can tell for d ≥ 3; in the plane a stronger published bound applies at levels where its conditions
+    are verified, which the constructor did not find for any field of this class.
+  - Hostile audit and level-1 blind launched.

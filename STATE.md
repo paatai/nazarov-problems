@@ -278,7 +278,11 @@ Status at 2026-12-21 02:58 PT:
   - Ninth pass: planner (bc-81fbcffc) DONE 06:24 PT (`targets/NINTH_PASS_CANDIDATES.md`, md5 6c000c31…, 295 lines), five candidates.
     Four constructors launched by 06:30 PT (same VM):
     - rank 1, N225 long-range white-noise positivity (d/2 < β ≤ d; derivative bumps) (bc-2cdbde13, `targets/whitenoise-longrange/`,
-      due 10:00 PT); rank 5 (the ball version) is folded into it;
+      due 10:00 PT); rank 5 (the ball version) is folded into it. Constructor A DONE 07:36 PT (md5 8a5aef2d…, 954 lines, no code),
+      PROVED — Theorem LR ((H′) β > d/2 + (D) on q̃ = (ω·∇)^{2k}q ⇒ Var N_⋆ ≥ cR^d, every ℓ, LS and ES), Corollary LR, Examples 1–3
+      (Cauchy: cR^d ≤ Var ≤ CR^{2d−a}), Theorem Ball (open ball B(R), both classes), Theorem LR_P and Example 4; Example 5 conditional.
+      d ≥ 3 NEW; d = 2 partly covered by BMM22 Thm 2.7 where its level condition is verified (none found for this class). Would be N225
+      item (8). Hostile audit A bc-c93f023c and blind A (level 1, claims W1–W6) bc-1f34826a launched 07:40 PT;
     - rank 2, N196 lemma O2: hexacosm (w,2) with w ∉ (I+ρ)Z², then the tricosm set {(e₁t³)^{±1}, (t⁴)^{±1}} (bc-1b38f570,
       `targets/fiid-o2/`, due 10:30 PT);
     - rank 3, N095(b) lower tail at speed d^{m/2} for real algebraic (Kodaira) ensembles (bc-fed0662f, `targets/kodaira-lower-tail/`,
