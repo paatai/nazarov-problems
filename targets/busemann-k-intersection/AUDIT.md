@@ -34,3 +34,6 @@ bodies with a transitive symmetry in both halves. Open: k ∤ n, first case (n, 
 Paper in preparation: `paper/busemann-k-intersection/`.
 
 **Addendum (14:44 PT).** The auditor revised Section 5 (novelty) of `audit_hostile_A.md` after the report; the verdicts, the fixes and the patch are unchanged. New md5 73023e0f0969f6526e71e8060f1c4c15. The constructor's report now starts with a note on the corrections F1–F3.
+
+**Addendum (14:50 PT): final version of the blind reconstruction** (md5 bad504035af961a1d85f97d9ebca79ea). Verdicts unchanged: C1–C7 VALID, C8 VALID WITH A CORRECTION. New remark, now on the sheet: Question 3 of Koldobsky–Paouris–Zymonopoulou is printed for all 1 ≤ k ≤ n − 1; by the
+reversed inequality its answer is negative for k > n/2 when n − k divides n, so the restriction k < n/2 in the later form of the conjecture is needed.
