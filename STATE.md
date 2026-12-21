@@ -1,9 +1,9 @@
 # STATE (resume point for a follow-up run)
 
 ## CONTINUATION RUN (24 hours from Sun 2026-12-20 ~19:05 PT) - current section
-Pull request #2 (https://github.com/paatai/nazarov-problems/pull/2, branch `cursor/nazarov-hunt-continuation-6ceb`) was merged into
-main by the owner at 2026-12-21 11:20 PT (merge commit cd409d70). Later work is on the branch `cursor/nazarov-hunt-final-6ceb`
-(created 11:20 PT from that merge commit; follow-up pull request into main, not merged). Repository root on this machine:
+Pull request #2 (https://github.com/paatai/nazarov-problems/pull/2) was merged into main by the owner at 2026-12-21 11:20 PT
+(merge commit cd409d70). Later work is on the head branch of pull request #3 (https://github.com/paatai/nazarov-problems/pull/3),
+created 11:20 PT from that merge commit (follow-up pull request into main, not merged). Repository root on this machine:
 `/agent/repos/nazarov-problems`. Commit with `/home/ubuntu/bin/nzcommit "msg" [nopush]` (author and committer Paata Ivanishvili
 <ivanishvili.paata@gmail.com>; hooks dir `/home/ubuntu/nz-hooks` = secret scanners only, so no trailer; `/home/ubuntu/bin/nzsanitize.py`
 refuses staged text with a company e-mail). If the machine is new, recreate both from the description in PROGRESS.md (continuation run).
