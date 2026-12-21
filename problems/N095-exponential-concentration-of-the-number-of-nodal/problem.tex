@@ -128,7 +128,9 @@ verified (passed hostile audit and blind reconstruction) --- partial result.
 \begin{quote}
 \textbf{Answer (partial): in every dimension $m\ge2$ and at every level, the lower tail in part (a) holds at the speed $R^m$ for the
 white-noise fields $q*W$ with a $C^3$ kernel, $|q(x)|\le A(1+|x|)^{-\beta}$, $\beta>m$ (a sharp condition), among them the Bargmann--Fock field
-on $\R^m$, for which this speed is optimal; for the Bargmann--Fock field, and more generally for
+on $\R^m$, for which this speed is optimal; for long-range kernels, $|\partial^\alpha q|\le A(1+|x|)^{-\beta}$ ($|\alpha|\le3$) with $\frac m2<\beta\le m$, the lower tail holds in every
+dimension $m\ge1$ and at every level at the speed $R^{2\beta-m}$ ($R^m/\log^2R$ for $\beta=m$), which is the exact speed when moreover
+$q\ge a(1+|x|)^{-\beta}$, for instance for $q=(1+|x|^2)^{-\beta/2}$; for the Bargmann--Fock field, and more generally for
 kernels that are holomorphic in a tube with power decay, the upper tail holds at speed $R$ in every dimension, so the count concentrates at
 speed $R$ in both directions (in the plane also at speed $R^{1/\mathfrak s}$ for Gevrey kernels of order $\mathfrak s$); the upper tail at speed
 $R^m$ remains open. Under a Cameron--Martin restriction estimate, for instance for the band-limited limit fields, the lower
@@ -358,6 +360,25 @@ for $T\ge T_0$. For $V=0$ these ensembles therefore have the nodal lower concent
 $T^m\operatorname{vol}_g(M)/\mathcal N(f_T)\to1/\nu_\alpha$ in mean along every sequence $T\to\infty$, where
 $\mathcal N$ is the number of nodal domains \cite[Theorem~1.8]{BMW19}. The constant in \cite[(1.4)]{SW19} is
 $\beta_{m,\alpha}=(2\pi)^m\nu_\alpha/\omega_m$, with $\omega_m$ the volume of the unit ball (cf.\ \cite[\S4.1]{SW19}).
+\item[(20)] \emph{Long-range fields: the speed of the lower tail.} Let $m\ge1$, let $W$ be white noise on $\R^m$ and $F=q*W$, where
+$q\in C^3(\R^m)$ is real, $q\not\equiv0$, and $|\partial^\alpha q(x)|\le A(1+|x|)^{-\beta}$ for all $x$ and $|\alpha|\le3$, for some $A<\infty$
+and $\frac m2<\beta\le m$; so (W1$_m$) and (W3) of (11) hold, but neither $q$ nor the covariance of $F$ need be integrable. Define $S$,
+$N(F-\ell;U)$, $N_S(R;F-\ell)$ and $\nu(\ell)$ as in (11) (also for $m=1$), and let $N^+(F-\ell;U)$ be the number of components of
+$\{F\ge\ell\}$ contained in $U$. Then $\nu(\ell)=\lim_{t\to\infty}t^{-m}\E N(F-\ell;(-\frac t2,\frac t2)^m)$ exists, equals the supremum over
+$t$, and $0<\nu(\ell)<\infty$; the same holds for $\nu^+(\ell)$, defined with $N^+$ in place of $N$, and $\nu^+(\ell)\le\nu(\ell)$. Put
+$\Psi_\beta(R)=R^{2\beta-m}$ for $\beta<m$ and $\Psi_m(R)=R^m/\log^2R$. For every $\ell\in\R$ and every $\kappa<\nu(\ell)$ there are $c>0$ and
+$R_0<\infty$ (depending on $\kappa,\ell,q,S$) with
+\[
+\P\{N_S(R;F-\ell)<\kappa\operatorname{vol}(RS)\}\le\tfrac12e^{-c\Psi_\beta(R)}\qquad(R\ge R_0),
+\]
+and the same holds for $N^+(F-\ell;RS)$ and every $\kappa<\nu^+(\ell)$. If moreover $q(x)\ge a(1+|x|)^{-\beta}$ for some $a>0$ (for example
+$q=(1+|x|^2)^{-\beta/2}$), then for every $\ell$ and every $\kappa>0$ there are $C,R_0<\infty$ with
+$\P\{N_S(R;F-\ell)<\kappa\operatorname{vol}(RS)\}\ge\frac14e^{-C\Psi_\beta(R)}$ for $R\ge R_0$. Hence for these kernels and $0<\kappa<\nu(\ell)$ the
+lower tail has speed exactly $R^{2\beta-m}$ ($\frac m2<\beta<m$; $2\beta-m$ is the decay exponent of the covariance) and $R^m/\log^2R$
+($\beta=m$), at every level. The same two-sided statement, with speed $R^{2\beta-m}$, $\frac m2<\beta<m$, holds for every centred stationary
+Gaussian field on $\R^m$ with covariance $\int e^{i\lambda\cdot x}p(\lambda)\,d\lambda$, where $p\not\equiv0$ satisfies $p(\lambda)\le A|\lambda|^{2\beta-2m}$
+for $0<|\lambda|\le1$, $p(\lambda)\le A|\lambda|^{-2m-7}$ for $|\lambda|\ge1$, and $p(\lambda)\ge a|\lambda|^{2\beta-2m}$ near $0$ (the upper bound
+needs only the two upper bounds on $p$).
 \end{itemize}
 For the Bargmann--Fock field the previous lower-tail bounds were $e^{-c_0R}$ \cite[Theorem~1.4]{RV19} and $e^{-\gamma R}$ for every $\gamma>0$
 \cite[Corollary~1.6]{BMR20} (numbering of the arXiv versions).
@@ -511,6 +532,26 @@ the rest of $f_T$ is at most a constant times $D_T^{1/2}$ in sup norm with proba
 shifting the coefficient of $\varphi_0$ by a constant times $D_T^{1/2}$ costs $e^{-O(D_T)}$ and makes $f_T>0$.
 Our blind reconstruction proved (19) on its own, with disjoint exponential-map cells and stable sublevel counts, including the
 level version, the identification of the constant and the optimality for $\alpha=0$.
+(20): the lower-deviation step of \cite{NS09}, run on the coordinates of the white noise. Expanding $W$ in an orthonormal basis $(e_i)$
+of $L^2(\R^m)$, $F$ is the limit, uniformly on compact sets in probability, of $f_y=\sum_{i\le n}y_i\,q*e_i$ with $y\in\R^n$ standard
+Gaussian. Truncated counts of stable components in cubes of a fixed side survive perturbations that are small in sup norm on the cube,
+and the mean bound from $\nu(\ell)=\sup_tt^{-m}\E N(F-\ell;(-\frac t2,\frac t2)^m)$ and stationarity gives a set of vectors $y$ of probability
+bounded below on which the truncated count exceeds $\kappa'\operatorname{vol}(RS)$, for a fixed $\kappa'\in(\kappa,\nu(\ell))$. A perturbation $q*\Phi$ with $\|\Phi\|_2\le r$ is split
+at distance $R$: the far part is at most $CR^{m/2-\beta}r$ in sup norm, and by a Schur test the sum over cubes of
+$\sup|(q\mathbf 1_{\{|x|\le R\}})*\Phi|^2$ is at most $C\Psi^\sharp_\beta(R)^2r^2$, $\Psi^\sharp_\beta(R)=R^{m-\beta}$ ($\log R$ for $\beta=m$), which is
+sharp (take $\Phi=\mathbf 1_{B(0,R)}$ and $q=(1+|x|^2)^{-\beta/2}$). For $r=s\Psi_\beta(R)^{1/2}$ the perturbation is therefore not small on at most
+$Cs^2R^m$ cubes, and Gaussian isoperimetry in $\R^n$, $n\to\infty$ at fixed $R$, gives $e^{-cs^2\Psi_\beta(R)}$; no decorrelation estimate is
+used. Excursion sets: the same with stable components of $\{F\ge\ell\}$, and $\nu^+(\ell)>0$ by the positive-probability approximation of
+a bump \cite[Lemma~11]{NS16} (for $m=1$, by the non-degeneracy of $(F(-1),F(0),F(1))$). The converse: the Cameron--Martin shift
+$h=t\,q*\mathbf 1_{B(0,2R')}$, $R'=R\max_{\bar S}|x|$, satisfies $h\ge H$ and $|\nabla h|+\|\nabla^2h\|=O(H/R)$ on $RS$ for a suitable $t$, at cost
+$\|t\mathbf 1_{B(0,2R')}\|_2^2\asymp H^2\Psi_\beta(R)$ (here $q\ge a(1+|x|)^{-\beta}$ is used). By a one-direction Cameron--Martin inequality it
+suffices that $\E N(F+h-\ell;RS)\le\frac12\kappa\operatorname{vol}(RS)$, which holds for large $H$ by a Kac--Rice bound for the non-degenerate zeros
+of $(G,\partial_{w_2}G,\dots,\partial_{w_m}G)$, $G=F+h-\ell$: for almost every orthonormal frame $(w_1,\dots,w_m)$ the highest point in the
+direction $w_1$ of each component of $Z(G)$ is such a zero (Sard's theorem for the Gauss map). The spectral version splits the spectrum
+at $|\lambda|=1/R$ instead, and shifts by the low-frequency bump $\int_{|\lambda|<\epsilon}\cos(\lambda\cdot x)p(\lambda)\,d\lambda$, $\epsilon\asymp1/R$.
+Our blind reconstruction proved (20) independently, the upper bound by the block scheme of (11) (truncation $F=F_r+G_r$, Hoeffding
+over residue classes, the Borell--TIS inequality for the few bad cubes) with the variance of the long-range remainder of order
+$R^m/\Psi_\beta(R)$ as the only new input, and the converse by a flat shift and the same Kac--Rice bound.
 
 \emph{Credit.} (1) is new as far as we can tell when the covariance is not compactly supported; for compactly supported covariances it follows
 from the block argument of \cite{RV19,BMR20} run at a fixed scale (see the credit for (11)). Its probabilistic scheme is the one-dimensional lower-tail argument of Basu, Dembo, Feldheim and
@@ -654,6 +695,23 @@ interior elliptic estimates, and local convergence in law) are standard. Because
 law is used, every window width $\eta\to\infty$, $\eta=o(T)$, and every potential $V$ are allowed. The optimality for
 $\alpha=0$ uses the positive ground state and the Gaussian correlation inequality \cite{Roy14,LM17}, as in (13).
 
+(20) is new as far as we can tell for fields with a spectral singularity at the origin, such as $q*W$ with $q$ as in (20) or covariances
+$\asymp|x|^{-\alpha}$, $0<\alpha<m$: no lower-tail bound faster than polynomial was found for them. Polynomial bounds follow, for
+covariances regularly varying with index $\alpha\in(0,m)$, from the variance bound $\operatorname{Var}N\le cR^{2m-\alpha}L(R)$ in cubes
+\cite[Corollary~2]{BMM25} ($L$ slowly varying), the law of large numbers in mean and Chebyshev's inequality, at the rate
+$R^{-\alpha}L(R)$; this consequence is not stated there. For general fields with covariance $O(|x|^{-\alpha})$
+the earlier lower-tail bounds are polynomial of order $R^{2m-\alpha+\delta}$ \cite[Corollary~1.6]{BMR20}, \cite{RV19}, void for $\alpha\le2m$,
+and \cite{McA26} needs fast covariance decay. The exponential lower tails known for non-integrable covariances concern oscillating ones,
+without a spectral singularity at the origin: the planar monochromatic wave (covariance $J_0(|x|)$ for the random plane wave), at
+speed $R$, which is sharp \cite{Pri26}, and for $m=1$ under a bounded continuous spectral density \cite[Proposition~1.3]{BDFZ20}. The upper
+bound is the lower-deviation step of \cite{NS09} (Gaussian isoperimetry), as in (13), (15), (16) and (19), applied to the coordinates of the white noise in an orthonormal
+basis, with witnesses of nodal components in cubes of a fixed side; no decorrelation, mixing or independence estimate is used (the mean
+per cube comes from stationarity), and the decay of $q$ enters only through $\|q\mathbf 1_{\{|x|>R\}}\|_2\lesssim R^{m/2-\beta}$ and
+$\sum_{\text{unit cubes }Q}\sup_Q|(q\mathbf 1_{\{|x|\le R\}})*\Phi|^2\lesssim R^{2(m-\beta)}\|\Phi\|_2^2$ ($\log^2R$ for $\beta=m$), which is sharp. The lower
+bound is a Cameron--Martin shift of bounded height on $RS$, costing $\asymp\Psi_\beta(R)$, the order of the capacity of $RS$ in the sense of
+\cite{FFM26}, followed by a Kac--Rice bound for the shifted field. For $\frac m2<\beta<m$ and $\ell\ge0$ the persistence event
+$\{F>\ell\text{ on }RS\}$ costs one more factor $\log R$ \cite[Theorem~3 and Example~2]{FFM26}: the logarithm in the sharpness statement of
+(11) belongs to persistence, not to the lower tail.
 \noindent\emph{Still open:} the upper tail at speed $R^2$ for every planar field that is not an eigenfunction field, in particular Lemma~U for the
 Bargmann--Fock field, or the joint tail bound for local extrema with tiny values in (7); the upper tail at any exponential or stretched-exponential
 speed for kernels outside every Gevrey class (for example $C^\infty$ kernels that are not Gevrey, or kernels of finite smoothness), the optimality of
@@ -671,8 +729,12 @@ for the band-limited ensembles of (19): the upper tail, the optimality of the sp
 windows (every function in these ensembles changes sign, so the shift along the ground state is not available), windows
 of bounded width $\eta=O(1)$, including single eigenvalue clusters, where even the local limit needs hypotheses on the
 geodesic flow \cite{CH15};
-the lower tail for long-range fields ($\beta\le m$ in (W2$_m$), where speed $R^m$ can fail, by (11)): the correct speed, which for the kernels
-$(1+|x|^2)^{-\beta/2}$, $\frac m2<\beta<m$, is at most $R^{2\beta-m}\log R$ by (11) (and $R^m/\log R$ for $\beta=m$); the lower tail at speed $R^m$ for stationary fields with a bounded spectral density outside the
+for long-range fields, the speed of the lower tail for kernels as in (20) without the lower bound $q\ge a(1+|x|)^{-\beta}$ and whose spectral
+density is not comparable to $|\lambda|^{2\beta-2m}$ near $0$ (by (20) it is at least $\Psi_\beta(R)$; for $m\ge2$ it is $R^m$ for the
+Bargmann--Fock kernel, which satisfies the hypotheses of (20), by (11)), and the order of $-\log\P\{N_S(R;F)=0\}$, which for
+$(1+|x|^2)^{-\beta/2}$ lies between $R^{2\beta-m}$ and
+$R^{2\beta-m}\log R$ ($\frac m2<\beta<m$), resp. between $R^m/\log^2R$ and $R^m/\log R$ ($\beta=m$), by (20) and, for $m\ge2$, (11) (for $m=1$, by
+(20) and \cite[Theorem~5]{FFM26}); the lower tail at speed $R^m$ for stationary fields with a bounded spectral density outside the
 Cameron--Martin condition of (16), and for locally bounded spectral densities that are unbounded at infinity (between (16) and (18));
 an explicit $c(\varepsilon)$ in (1).
 \end{quote}
@@ -681,7 +743,7 @@ The proofs in this section were generated using Grok Bot using Grok Build.
 
 {\raggedright
 Audit record: \texttt{targets/nodal-concentration-bf/AUDIT.md} (items (5)--(7): constructor B, hostile audit B and blind reconstruction B);
-item (8): \texttt{targets/kostlan-lower-tail/AUDIT.md}; item (9): \texttt{targets/analytic-upper-tail/AUDIT.md}; item (10): \texttt{targets/kostlan-upper-tail/AUDIT.md}; item (11): \texttt{targets/rm-lower-tail/AUDIT.md}; item (12): \texttt{targets/rm-upper-tail/AUDIT.md}; item (13): \texttt{targets/trig-lower-tail/AUDIT.md}; item (14): \texttt{targets/trig-upper-tail/AUDIT.md}; item (15): \texttt{targets/kodaira-lower-tail/AUDIT.md}; items (16)--(18): \texttt{targets/ns09-lower-tail/AUDIT.md}; item (19): \texttt{targets/bandlimited-lower-tail/AUDIT.md}.\\
+item (8): \texttt{targets/kostlan-lower-tail/AUDIT.md}; item (9): \texttt{targets/analytic-upper-tail/AUDIT.md}; item (10): \texttt{targets/kostlan-upper-tail/AUDIT.md}; item (11): \texttt{targets/rm-lower-tail/AUDIT.md}; item (12): \texttt{targets/rm-upper-tail/AUDIT.md}; item (13): \texttt{targets/trig-lower-tail/AUDIT.md}; item (14): \texttt{targets/trig-upper-tail/AUDIT.md}; item (15): \texttt{targets/kodaira-lower-tail/AUDIT.md}; items (16)--(18): \texttt{targets/ns09-lower-tail/AUDIT.md}; item (19): \texttt{targets/bandlimited-lower-tail/AUDIT.md}; item (20): \texttt{targets/longrange-lower-tail/AUDIT.md}.\\
 Paper: Curated by Paata Ivanisvili, \emph{The lower tail of the number of nodal components of planar Gaussian fields at the optimal speed}
 (\texttt{paper/nodal-concentration-bf/main.pdf}, 15~pp.; paper final, passed two independent paper audits).\par}
 
@@ -765,6 +827,7 @@ arXiv:1411.0658.
 \bibitem{EGK26} S.~Eswarathasan, A.~Greenleaf, B.~Keeler, \emph{Pointwise Weyl laws for quantum completely integrable
 systems}, Forum Math.\ (2026), DOI 10.1515/forum-2025-0485; arXiv:2411.10401.
 \bibitem{MW26b} S.~Muirhead, I.~Wigman, \emph{Sign-balance of random Laplace eigenfunctions}, arXiv:2604.22567 (2026).
+\bibitem{BMM25} D.~Beliaev, M.~McAuley, S.~Muirhead, \emph{A covariance formula for the number of excursion set components of Gaussian fields and applications}, Ann.\ Inst.\ Henri Poincar\'e Probab.\ Stat.\ \textbf{61} (2025), no.~1, 713--745. DOI~10.1214/23-AIHP1430; arXiv:2303.07823.
 \end{thebibliography}
 }
 \end{document}

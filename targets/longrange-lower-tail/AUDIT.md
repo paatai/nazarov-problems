@@ -54,4 +54,36 @@ integrability (checked one by one, §4); nothing is taken from `ns09-lower-tail`
   capacity of the shift, and the F1 example.
 - Sheet text: §7.
 
-**Open:** blind A (bc-42464854).
+## Blind reconstruction A (bc-42464854; level 1; final 2026-12-21 09:44 PT)
+`blind_reconstruction_A.md` (md5 f1390481…, 520 lines) and `code_blind_A/` (`covariance_checks.py`, `output.txt`; m = 1, evidence
+only). Reading record: the brief, ROLES.md, the N095 and N225 sheets, `rm-lower-tail/` (constructor and AUDIT.md),
+`kostlan-lower-tail/constructor_A.md` §9, literature in /tmp; no forbidden file, no git history.
+
+**Verdicts:** Q1–Q7 VALID, each with a full proof; Q8 (novelty) INVALID as stated.
+- Q1 (ν(ℓ) exists, 0 < ν < ∞; m = 1 directly, finiteness also by a Kac–Rice bound). Q2 (upper bound at speed Ψ_β) by a different
+  route from the constructor's: the block scheme of `rm-lower-tail` (truncation F = F_r + G_r, stability, Hoeffding over residue
+  classes, Borell–TIS for few bad cubes), whose only new input is the variance of the long-range remainder, ≲ R^m/Ψ_β(R). Q3
+  (excursion sets; a new stability lemma for compact excursion components). Q4 (converse: one-direction Cameron–Martin for a flat
+  shift of height H on RS at cost ≍ H²Ψ_β(R), then Markov with a Kac–Rice bound via Sard for the Gauss map). Q5 (exact speed).
+  Q6 (spectral version, by a positive spectral majorant and a band-limited shift). Q7 ({N = 0} between Ψ_β and Ψ_β log R).
+- Q8: lower-tail bounds for non-integrable covariances are in print: Priya (random plane wave, speed R), BDFZ20 Proposition 1.3
+  (m = 1, bounded spectral density), and, at polynomial speed, Beliaev–McAuley–Muirhead (AIHP 2025, arXiv:2303.07823) Corollary 2(1)
+  (Var N_⋆(R) ≤ cR^{2d−β′}L(R) for covariances regularly varying with index β′ ∈ (0, d)) plus the law of large numbers in mean and
+  Chebyshev, an immediate consequence not stated there. Narrower version that holds as far as its searches go: no stretched-
+  exponential lower tail was published for fields with a spectral singularity at 0.
+- Also: the upper bound of Q2 is not sharp for every kernel of the class (a Gaussian kernel has speed R^m); it is sharp under
+  q ≥ a(1 + |x|)^{−β} or the spectral lower bound, as the statements say.
+
+## Coordinator verdict (09:55 PT)
+**VERIFIED.** Hostile audit A: VALID WITH FIXES (F1–F5; no theorem changes). Blind A: Q1–Q7 VALID by its own proofs (the upper bound
+by a different route). Both checks reject the novelty claim as stated and agree on its restriction. Recorded as N095 item (20) with the
+audit's §7 text, with these coordinator changes:
+- Numbered (20) (items (16)–(19) were recorded earlier today); inserted after (19).
+- Credit: the blind's Q8 finding is added. "No lower-tail bound at any speed was found" becomes "no lower-tail bound faster than
+  polynomial", with the polynomial bounds that follow from [BMM25, Corollary 2] (quoted in `targets/whitenoise-longrange/
+  blind_reconstruction_A.md` §3.2, a verified target) and Chebyshev's inequality; bibitem BMM25 added to the N095 sheet (as on N225).
+- Credit: the isoperimetric step is named "as in (13), (15), (16) and (19)" ((16) is now verified; the audit's R2 asked not to cite
+  ns09-A while it was unverified).
+- One sentence on the blind's route added to the proof notes.
+- R10.1 (BMW for long-range fields) stays off the sheet, as the audit recommends (R6).
+TARGET CLOSED.
