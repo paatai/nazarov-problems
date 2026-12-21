@@ -33,8 +33,10 @@ Status at 2026-12-20 22:59 PT:
     contraction C4: hostile audit C (bc-17a415fc) and blind C (bc-bf9dbcd7, brief `blind_statements_C.md`) running.
   - N094 constructor A claims Var N ≤ C_m n^{m/2} for Kostlan on S^m (volume order; red → half if verified): hostile
     audit A (bc-bb6f7c14) and blind A (bc-319b9f16, brief `blind_statements_A.md`) running.
+  - N052 constructor A claims flatness of reflectionless h·H^{d−1} on two-sided UR boundaries and vanishing of
+    rotation-invariant ones (0 < s ≤ d−1): hostile audit A (bc-4e6a7583) and blind A (bc-afdb36ec) running.
   - Constructors: Bang degree N143–N145 (bc-dbc0465b, relaunched after bc-560ea44f errored), N116 (bc-ced3458f),
-    N052 (bc-d00c9f49), N225 Q2 (bc-9f840f3a). Any claim gets a hostile audit and a blind reconstruction.
+    N225 Q2 (bc-9f840f3a). Any claim gets a hostile audit and a blind reconstruction.
   - Finished without a sheet change: N138 constructor D (route obstruction recorded in its AUDIT.md).
   - See PROGRESS.md for each worker.
 
