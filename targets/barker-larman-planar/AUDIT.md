@@ -117,3 +117,33 @@ partial report `constructor_F.md` (md5 a00e86da…, 161 lines) and `code_F/` are
 **Assessment:** no sheet change. The exact counterexample now hinges on the single linear hypothesis (H_F). Phase 2's L*₁
 needed tame estimates and Nash–Moser constants; constructor E needed a tame inverse uniform as δ → 0. A continuation
 (constructor G) is launched on (H_F).
+
+## Coordinator note on constructor G (2026-12-21 02:24 PT)
+Constructor G (bc-6be64b4e) attacked (H_F): `constructor_G.md` (md5 43646c43…, 709 lines) and `code_G/`. STATUS: PARTIAL.
+(H_F) is neither proved nor refuted, and there is no exact counterexample.
+
+**Results (not audited, not recorded on the sheet):**
+- G0 [proved]: a gap in F3 as written, and its repair. F3 used the real-line defect 2.44e−90 as the strip-norm ε₀, but the
+  certificate bounds the defect only on the real line. Three-lines with |D| ≤ 4.53 on |Im θ| ≤ 0.2 (phase 2, Lemma 2) gives
+  |F(ρ̄)| ≤ 1.9e−82 on |Im θ| ≤ 0.02, so F3 holds with s₀ = 0.024 and ε₀ = 1e−81. F3 was never recorded; no recorded
+  result is affected.
+- G1, G2, G3, G4, G8, G9, G10 and G13 [proved, unaudited]:
+  - DF(u)h = f is equivalent to a two-orbit-sum problem with no end conditions;
+  - analytic orbit sums cost a multiplicative loss of strip width;
+  - (H_F) on the iterate set is equivalent to quantitative solvability of that problem;
+  - the range is dense in C^∞;
+  - Galerkin bounds give a right inverse;
+  - F1 tolerates sub-exponential losses;
+  - finite sections are stable;
+  - Lemma M is necessary.
+- G11 [conditional on Lemma M and (Fin)]: an exact counterexample, via F3 and G0, if the constants meet F3's conditions.
+- The precise obstruction is **Lemma M**: uniform weighted-Galerkin stabilisation above frequency 1000 over the iterate set.
+  It is exactly the high-frequency part of (H_F).
+- [numerical, float64]: a right inverse at ρ̄ with constant 4.4–7.1 and no s^{−k} loss, stable under perturbation and in δ.
+- Main risk [heuristic]: Stokes-type (Écalle–Voronin) effects at the parabolic 4-cycle. They would act near frequency 3e5
+  and cost about e^{164/s}, which is beyond the numerics and beyond what G9 tolerates.
+
+**Decision:** no audit commissioned (reductions and conditional statements only), as for constructors E and F. **N116 stays
+PARTIAL (modest)**; the sheet is unchanged. The attack on N116 is paused: the Stokes risk suggests the analytic route may not
+close, and capacity goes to the seventh-pass targets unless the planner ranks N116 again. Wherever F3 is cited later,
+G0's correction applies.

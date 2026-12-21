@@ -1,0 +1,15 @@
+# ../code_A/hp_gn_coeffs_d0.08_M256.txt  NG=32768  (Fin) at N0=1000: rows 500, unknowns 2001
+s=0.000 gamma=1.2  sigma_1 = 6.18e-03  sigma_2 = 0.1312  sigma_3 = 0.1696  C_N0 = 6.9602   t=1s
+s=0.006 gamma=1.2  sigma_1 = 1.27e-04  sigma_2 = 0.1396  sigma_3 = 0.2056  C_N0 = 6.1544   t=2s
+s=0.006 gamma=1.5  sigma_1 = 2.96e-04  sigma_2 = 0.1398  sigma_3 = 0.2088  C_N0 = 6.1436   t=2s
+s=0.006 gamma=2.0  sigma_1 = 6.88e-04  sigma_2 = 0.1400  sigma_3 = 0.2114  C_N0 = 6.1344   t=2s
+s=0.012 gamma=1.2  sigma_1 = 1.87e-06  sigma_2 = 0.1449  sigma_3 = 0.2297  C_N0 = 5.6714   t=3s
+s=0.012 gamma=1.5  sigma_1 = 1.01e-05  sigma_2 = 0.1451  sigma_3 = 0.2339  C_N0 = 5.6563   t=3s
+s=0.012 gamma=2.0  sigma_1 = 5.52e-05  sigma_2 = 0.1454  sigma_3 = 0.2380  C_N0 = 5.6434   t=4s
+s=0.018 gamma=1.2  sigma_1 = 2.89e-08  sigma_2 = 0.1490  sigma_3 = 0.2475  C_N0 = 5.3248   t=4s
+s=0.018 gamma=1.5  sigma_1 = 3.55e-07  sigma_2 = 0.1493  sigma_3 = 0.2532  C_N0 = 5.3054   t=4s
+s=0.018 gamma=2.0  sigma_1 = 4.42e-06  sigma_2 = 0.1495  sigma_3 = 0.2588  C_N0 = 5.2889   t=5s
+s=0.024 gamma=1.2  sigma_1 = 4.61e-10  sigma_2 = 0.1527  sigma_3 = 0.2626  C_N0 = 5.0453   t=5s
+s=0.024 gamma=1.5  sigma_1 = 1.28e-08  sigma_2 = 0.1530  sigma_3 = 0.2698  C_N0 = 5.0215   t=6s
+s=0.024 gamma=2.0  sigma_1 = 3.61e-07  sigma_2 = 0.1532  sigma_3 = 0.2769  C_N0 = 5.0012   t=6s
+DONE
