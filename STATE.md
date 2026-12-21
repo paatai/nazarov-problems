@@ -14,7 +14,7 @@ Log: PROGRESS.md section "Continuation run"; literature log `catalog/recheck/LOG
 Build PDFs with `TZ=America/Los_Angeles` set: the machine clock is UTC, and LaTeX's \today (the "Status as of" line) would
 otherwise show the next day in the evening. Write all dates and times in Pacific time.
 
-Status at 2026-12-21 11:04 PT:
+Status at 2026-12-21 11:08 PT:
 - Disks: 46 yellow, 43 green, 74 half, 74 red. At the start of the run they were 43, 42, 65, 87.
 - Literature: N044, N079, N177 found solved (preprints, each checked independently in full).
 - Verified this run (hostile audit + blind reconstruction; recorded on the sheets, in problems.yaml and in each AUDIT.md):
@@ -348,6 +348,10 @@ Status at 2026-12-21 11:04 PT:
         (6) (commit a41c495f). Constructor version 2 DONE 08:06 PT (md5 c2660cdb…, 809 lines; statements unchanged; F1–F5, R1–R8);
         CONFIRMED WITH REMARKS 08:18 PT (C1, C2 editorial); version 2.1 (08:26 PT, md5 bb7a445a…) checked by the coordinator
         against the diff; target closed;
+  - Thirteenth pass (last): planner bc-db42cc84 launched 11:08 PT (`targets/THIRTEENTH_PASS_CANDIDATES.md`, due 11:55 PT; up to
+    three short grade-A candidates, constructors to deliver by about 13:30 PT). Twelfth-pass reserve R1 launched at the same
+    time as its own target: N180, a Dini modulus of DG forces C¹ solutions for every A, stretch the square-Dini conjecture B6
+    (constructor bc-e50a70df, `targets/dini-threshold/`, grade B, due about 13:15 PT).
   - Twelfth pass: planner (bc-d143410a) DONE 10:18 PT, `targets/TWELFTH_PASS_CANDIDATES.md` (md5 29d3d16a…, 414 lines): two
     candidates, both in the nodal block with a grade-A core; outside it nothing reached grade A (reserves: R1 the N180 Dini
     threshold, grade B; R2 Theorem S(e) as its own target; R3 N145 gap case, grade C; R4 the N095 (19) upper tail, only after
