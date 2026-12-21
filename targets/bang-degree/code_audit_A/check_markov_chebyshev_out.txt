@@ -1,0 +1,42 @@
+(1) T_d^(j)(1) = prod (d^2-i^2)/(2i+1) for 0<=d<=16, 0<=j<=d+1: mismatches = 0
+(2) max_[-1,1] |T_d^(j)| vs T_d^(j)(1), 1<=d<=16, 0<=j<=d: max relative gap = 4.44e-16
+(3) Markov on [0,1]: 126 random starts + Nelder-Mead, 1<=j<=d<=6: max ||P^(j)||/(2^j T_d^(j)(1)||P||) = 1.000000  (must be <= 1, up to grid error)
+(4) A(j)=j/r, r=0.25: 2 arcsinh(sqrt r) = 0.962424 = arccosh(1+2r) = 0.962424
+    d=    10: Lambda=       7.6709  Lambda-c*d=  -1.9533  (log d= 2.303)  log T_d(1+2r)-Lambda= 1.2602 in [0, log(d+1)=2.398]: True  maxBang/(e^(e/r) c d)=0.77986
+    d=   100: Lambda=      93.1826  Lambda-c*d=  -3.0597  (log d= 4.605)  log T_d(1+2r)-Lambda= 2.3666 in [0, log(d+1)=4.615]: True  maxBang/(e^(e/r) c d)=0.97151
+    d=  1000: Lambda=     958.2180  Lambda-c*d=  -4.2057  (log d= 6.908)  log T_d(1+2r)-Lambda= 3.5125 in [0, log(d+1)=6.909]: True  maxBang/(e^(e/r) c d)=0.99592
+    d= 10000: Lambda=    9618.8797  Lambda-c*d=  -5.3568  (log d= 9.210)  log T_d(1+2r)-Lambda= 4.6636 in [0, log(d+1)=9.210]: True  maxBang/(e^(e/r) c d)=0.99940
+    d=100000: Lambda=   96235.8570  Lambda-c*d=  -6.5080  (log d=11.513)  log T_d(1+2r)-Lambda= 5.8149 in [0, log(d+1)=11.513]: True  maxBang/(e^(e/r) c d)=0.99993
+(4) A(j)=j/r, r=1.0: 2 arcsinh(sqrt r) = 1.762747 = arccosh(1+2r) = 1.762747
+    d=    10: Lambda=      15.6955  Lambda-c*d=  -1.9319  (log d= 2.303)  log T_d(1+2r)-Lambda= 1.2388 in [0, log(d+1)=2.398]: True  maxBang/(e^(e/r) c d)=0.87597
+    d=   100: Lambda=     173.2232  Lambda-c*d=  -3.0515  (log d= 4.605)  log T_d(1+2r)-Lambda= 2.3584 in [0, log(d+1)=4.615]: True  maxBang/(e^(e/r) c d)=0.98379
+    d=  1000: Lambda=    1758.5472  Lambda-c*d=  -4.1999  (log d= 6.908)  log T_d(1+2r)-Lambda= 3.5068 in [0, log(d+1)=6.909]: True  maxBang/(e^(e/r) c d)=0.99756
+    d= 10000: Lambda=   17622.1209  Lambda-c*d=  -5.3509  (log d= 9.210)  log T_d(1+2r)-Lambda= 4.6577 in [0, log(d+1)=9.210]: True  maxBang/(e^(e/r) c d)=0.99971
+    d=100000: Lambda=  176268.2153  Lambda-c*d=  -6.5021  (log d=11.513)  log T_d(1+2r)-Lambda= 5.8090 in [0, log(d+1)=11.513]: True  maxBang/(e^(e/r) c d)=0.99996
+(4) A(j)=j/r, r=4.0: 2 arcsinh(sqrt r) = 2.887271 = arccosh(1+2r) = 2.887271
+    d=    10: Lambda=      27.2559  Lambda-c*d=  -1.6168  (log d= 2.303)  log T_d(1+2r)-Lambda= 0.9237 in [0, log(d+1)=2.398]: True  maxBang/(e^(e/r) c d)=0.93037
+    d=   100: Lambda=     286.0161  Lambda-c*d=  -2.7110  (log d= 4.605)  log T_d(1+2r)-Lambda= 2.0179 in [0, log(d+1)=4.615]: True  maxBang/(e^(e/r) c d)=0.99005
+    d=  1000: Lambda=    2883.4117  Lambda-c*d=  -3.8593  (log d= 6.908)  log T_d(1+2r)-Lambda= 3.1661 in [0, log(d+1)=6.909]: True  maxBang/(e^(e/r) c d)=0.99848
+    d= 10000: Lambda=   28867.6992  Lambda-c*d=  -5.0103  (log d= 9.210)  log T_d(1+2r)-Lambda= 4.3171 in [0, log(d+1)=9.210]: True  maxBang/(e^(e/r) c d)=0.99979
+    d=100000: Lambda=  288720.9336  Lambda-c*d=  -6.1615  (log d=11.513)  log T_d(1+2r)-Lambda= 5.4683 in [0, log(d+1)=11.513]: True  maxBang/(e^(e/r) c d)=0.99998
+(5) r=0.25: max_dG_r g = 0.96242365 at z = 1.2500+0.0000j; 2 arcsinh(sqrt r) = 0.96242365
+    d=3: log|T_d(-2r-1)| = 2.197225 >= 2d arcsinh(sqrt r) - log 2 = 2.194124: True
+    d=8: log|T_d(-2r-1)| = 7.006242 >= 2d arcsinh(sqrt r) - log 2 = 7.006242: True
+    d=15: log|T_d(-2r-1)| = 13.743208 >= 2d arcsinh(sqrt r) - log 2 = 13.743208: True
+    Bernstein-Walsh, 600 random real polynomials: max [log(||P||_dG/||P||_[0,1]) - d max g] = -0.8515 (<= ~0)
+(5) r=1.0: max_dG_r g = 1.76274717 at z = 2.0000+0.0000j; 2 arcsinh(sqrt r) = 1.76274717
+    d=3: log|T_d(-2r-1)| = 4.595120 >= 2d arcsinh(sqrt r) - log 2 = 4.595094: True
+    d=8: log|T_d(-2r-1)| = 13.408830 >= 2d arcsinh(sqrt r) - log 2 = 13.408830: True
+    d=15: log|T_d(-2r-1)| = 25.748060 >= 2d arcsinh(sqrt r) - log 2 = 25.748060: True
+    Bernstein-Walsh, 600 random real polynomials: max [log(||P||_dG/||P||_[0,1]) - d max g] = -1.1044 (<= ~0)
+(5) r=4.0: max_dG_r g = 2.88727095 at z = 5.0000+0.0000j; 2 arcsinh(sqrt r) = 2.88727095
+    d=3: log|T_d(-2r-1)| = 7.968666 >= 2d arcsinh(sqrt r) - log 2 = 7.968666: True
+    d=8: log|T_d(-2r-1)| = 22.405020 >= 2d arcsinh(sqrt r) - log 2 = 22.405020: True
+    d=15: log|T_d(-2r-1)| = 42.615917 >= 2d arcsinh(sqrt r) - log 2 = 42.615917: True
+    Bernstein-Walsh, 600 random real polynomials: max [log(||P||_dG/||P||_[0,1]) - d max g] = -1.2095 (<= ~0)
+(6) A=j log(j+e), d=      10: Lambda=         11.95  log Lambda/log d=1.0775  log N_A(e^-Lambda)/log Lambda=15.2386  log N/log d=16.4203  (e^e=15.1543)
+(6) A=j log(j+e), d=     100: Lambda=        106.39  log Lambda/log d=1.0134  log N_A(e^-Lambda)/log Lambda=15.1704  log N/log d=15.3745  (e^e=15.1543)
+(6) A=j log(j+e), d=    1000: Lambda=        869.47  log Lambda/log d=0.9798  log N_A(e^-Lambda)/log Lambda=15.1552  log N/log d=14.8483  (e^e=15.1543)
+(6) A=j log(j+e), d=   10000: Lambda=       7355.63  log Lambda/log d=0.9667  log N_A(e^-Lambda)/log Lambda=15.1543  log N/log d=14.6490  (e^e=15.1543)
+(6) A=j log(j+e), d=  100000: Lambda=      64586.20  log Lambda/log d=0.9620  log N_A(e^-Lambda)/log Lambda=15.1543  log N/log d=14.5788  (e^e=15.1543)
+(6) A=j log(j+e), d= 1000000: Lambda=     581947.76  log Lambda/log d=0.9608  log N_A(e^-Lambda)/log Lambda=15.1543  log N/log d=14.5604  (e^e=15.1543)

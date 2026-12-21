@@ -1,0 +1,7 @@
+(a) A(j) = j/e, f = 1/2 + 0.3x: |f'| = 0.3 <= M_1 = 1/e = 0.3679; ||f||_[0,1] = 0.800, n_f = 0;
+    literal (1.8) with exponent 2 n_f = 0 would give ||f||_[0,1] <= ||f||_[0,0.1] = 0.530: false.
+    form with n = max(n_f,1) = 1: (Gamma(2n)|I|/|E|)^(2n) ||f||_E = 1.868e+07 >= 0.800: True
+(b) trial 0: M' >= W: True; max_L [N_M'(e^-L) - floor(L)] = 1 (<= 1)
+(b) trial 1: M' >= W: True; max_L [N_M'(e^-L) - floor(L)] = 1 (<= 1)
+(b) trial 2: M' >= W: True; max_L [N_M'(e^-L) - floor(L)] = 1 (<= 1)
+(c) N_(A_+1)(e^-L') = N_A(e^-(L'+1)) - 1 on 200 random non-decreasing A, random L': mismatches = 0

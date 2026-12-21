@@ -1,0 +1,52 @@
+== (a) A(j) = j/r: Lemma 4.1(c): e^{e/r}floor(L)-1 <= N_A(e^-L) < e^{e/r}(floor(L)+1) ==
+r=0.5: 244 values of L, violations = 0; N_A(e^-1000)/(1000 e^(e/r)) = 1.000494
+r=1.0: 244 values of L, violations = 0; N_A(e^-1000)/(1000 e^(e/r)) = 1.000445
+r=2.0: 244 values of L, violations = 0; N_A(e^-1000)/(1000 e^(e/r)) = 1.000296
+
+== (b) A(j) = j log(j+e): Cor. 4.9(iv) two-sided bounds (log scale) ==
+theta=2.7183 L=   3: log N=    22.0159  lower e^th log m=    16.6487  upper e^(th+eta)log(m+1)=    29.9199  logN/logL=20.0398 (e^th=15.1543)  ok=True
+theta=2.7183 L=   5: log N=    27.6846  lower e^th log m=    24.3898  upper e^(th+eta)log(m+1)=    31.2681  logN/logL=17.2014 (e^th=15.1543)  ok=True
+theta=2.7183 L=  10: log N=    36.5191  lower e^th log m=    34.8940  upper e^(th+eta)log(m+1)=    37.9341  logN/logL=15.8600 (e^th=15.1543)  ok=True
+theta=2.7183 L=  20: log N=    46.1786  lower e^th log m=    45.3981  upper e^(th+eta)log(m+1)=    46.7863  logN/logL=15.4148 (e^th=15.1543)  ok=True
+theta=2.7183 L=  40: log N=    56.2738  lower e^th log m=    55.9022  upper e^(th+eta)log(m+1)=    56.5477  logN/logL=15.2550 (e^th=15.1543)  ok=True
+theta=2.7183 L=  80: log N=    66.5833  lower e^th log m=    66.4064  upper e^(th+eta)log(m+1)=    66.7105  logN/logL=15.1946 (e^th=15.1543)  ok=True
+theta=2.7183 L= 160: log N=    76.9951  lower e^th log m=    76.9105  upper e^(th+eta)log(m+1)=    77.0553  logN/logL=15.1709 (e^th=15.1543)  ok=True
+theta=2.7183 L= 640: log N=    97.9384  lower e^th log m=    97.9188  upper e^(th+eta)log(m+1)=    97.9524  logN/logL=15.1573 (e^th=15.1543)  ok=True
+theta=4.0774 L=   3: log N=    85.7046  lower e^th log m=    64.8107  upper e^(th+eta)log(m+1)=   116.4738  logN/logL=78.0117 (e^th=58.9932)  ok=True
+theta=4.0774 L=   5: log N=   107.7721  lower e^th log m=    94.9459  upper e^(th+eta)log(m+1)=   121.7219  logN/logL=66.9626 (e^th=58.9932)  ok=True
+theta=4.0774 L=  10: log N=   142.1632  lower e^th log m=   135.8369  upper e^(th+eta)log(m+1)=   147.6717  logN/logL=61.7407 (e^th=58.9932)  ok=True
+theta=4.0774 L=  20: log N=   179.7661  lower e^th log m=   176.7279  upper e^(th+eta)log(m+1)=   182.1320  logN/logL=60.0074 (e^th=58.9932)  ok=True
+theta=4.0774 L=  40: log N=   219.0653  lower e^th log m=   217.6189  upper e^(th+eta)log(m+1)=   220.1314  logN/logL=59.3853 (e^th=58.9932)  ok=True
+theta=4.0774 L=  80: log N=   259.1987  lower e^th log m=   258.5099  upper e^(th+eta)log(m+1)=   259.6937  logN/logL=59.1504 (e^th=58.9932)  ok=True
+theta=4.0774 L= 160: log N=   299.7302  lower e^th log m=   299.4009  upper e^(th+eta)log(m+1)=   299.9645  logN/logL=59.0581 (e^th=58.9932)  ok=True
+theta=4.0774 L= 640: log N=   381.2592  lower e^th log m=   381.1829  upper e^(th+eta)log(m+1)=   381.3137  logN/logL=59.0050 (e^th=58.9932)  ok=True
+
+== Lemma 4.1(d), A(j) = j log(j+e): log(N^(1.2e)/N^(e)) grows without bound ==
+L=   3: log N^(1.2e) - log N^(e) =      15.9019
+L=  10: log N^(1.2e) - log N^(e) =      26.3775
+L=  40: log N^(1.2e) - log N^(e) =      40.6461
+L= 160: log N^(1.2e) - log N^(e) =      55.6130
+L= 640: log N^(1.2e) - log N^(e) =      70.7402
+
+== Cor. 4.9(iv), A(j) = j log(j+e): log N^(kappa e)/log N^(e) -> e^{e(kappa-1)} ==
+kappa=1.1: L=       5: ratio=   1.3124   limit e^(e(kappa-1))=   1.3124
+kappa=1.1: L=      40: ratio=   1.3124   limit e^(e(kappa-1))=   1.3124
+kappa=1.1: L=     320: ratio=   1.3124   limit e^(e(kappa-1))=   1.3124
+kappa=1.1: L=   10000: ratio=   1.3124   limit e^(e(kappa-1))=   1.3124
+kappa=1.1: L= 1000000: ratio=   1.3124   limit e^(e(kappa-1))=   1.3124
+kappa=1.5: L=       5: ratio=   3.8928   limit e^(e(kappa-1))=   3.8928
+kappa=1.5: L=      40: ratio=   3.8928   limit e^(e(kappa-1))=   3.8928
+kappa=1.5: L=     320: ratio=   3.8928   limit e^(e(kappa-1))=   3.8928
+kappa=1.5: L=   10000: ratio=   3.8928   limit e^(e(kappa-1))=   3.8928
+kappa=1.5: L= 1000000: ratio=   3.8928   limit e^(e(kappa-1))=   3.8928
+
+== (c) A(j) = j log(j+e) loglog(j+e^e): loglog N^(e) - e^e loglog L (should tend to 0, slowly) ==
+L=      3: log N=         8508.57   loglog N - e^e loglog L =    7.6236   relative: loglog N/(e^e loglog L) =   6.3491
+L=      5: log N=         70667.4   loglog N - e^e loglog L =    3.9541   relative: loglog N/(e^e loglog L) =   1.5483
+L=      8: log N=          563730   loglog N - e^e loglog L =    2.1479   relative: loglog N/(e^e loglog L) =   1.1936
+L=     12: log N=     3.43102e+06   loglog N - e^e loglog L =    1.2544   relative: loglog N/(e^e loglog L) =   1.0909
+L=     20: log N=     3.11903e+07   loglog N - e^e loglog L =    0.6285   relative: loglog N/(e^e loglog L) =   1.0378
+L=     40: log N=     4.97121e+08   loglog N - e^e loglog L =    0.2431   relative: loglog N/(e^e loglog L) =   1.0123
+L=    100: log N=     1.20591e+10   loglog N - e^e loglog L =    0.0698   relative: loglog N/(e^e loglog L) =   1.0030
+L=   1000: log N=     5.26091e+12   loglog N - e^e loglog L =    0.0035   relative: loglog N/(e^e loglog L) =   1.0001
+L= 100000: log N=      1.2064e+16   loglog N - e^e loglog L =    0.0000   relative: loglog N/(e^e loglog L) =   1.0000
