@@ -57,3 +57,51 @@ LR_P, Theorem Ball); the auditor's own list of those uses matches A1–A22. Exam
 - The LaTeX the auditor would accept for the N225 sheet is its §10.
 
 **Open:** blind reconstruction A (bc-1f34826a).
+
+## Blind reconstruction A (bc-1f34826a; level 1; final 2026-12-21 08:51 PT)
+`blind_reconstruction_A.md` (md5 43e4e1a9…, 853 lines) and `code_blind_A/`. Reading record (§0): the brief, ROLES.md, the N225 sheet,
+the short-range folder `targets/whitenoise-variance-lower/` (allowed by the brief) and the literature; nothing else in this folder, no
+STATE/PROGRESS, no git. To separate its own search-result files from other agents' in a shared tool folder it looked at their first
+~120 characters only.
+
+**Verdicts:** W1, W2, W3(a)–(c), W4 and W5 VALID, each with a complete proof of its own; W6, first bullet (d ≥ 3) VALID as far as a
+search can tell; W6, second bullet INVALID as literally worded, VALID once restricted to non-integrable covariance.
+- Route for W1 (Theorem A): the condition (D) is weakened to (D₀): some real polynomial P ≢ 0 with P(∂)q a function decaying like
+  (1 + |x|)^{−β′}, β′ > d. The white noise is split with bumps e_j = κ₀P(∂)e₀₀(· − Lj) (e₀₀ a fixed compactly supported bump), so each
+  response ψ_j = κ₀(P(∂)q)*e₀₀(· − Lj) decays like |x|^{−β′} although q is not integrable; ψ_j ≢ 0 because q̂ ≠ 0 on a set of positive
+  measure and P(iξ)ê₀₀ vanishes only on a null set. Non-degeneracy of jets is proved for every q ∈ L², q ≢ 0 (positive measure plus
+  analyticity; Riemann–Lebesgue). The rest follows the verified short-range blind reconstruction, with the box lemmas of BMM25 replaced
+  by its own flow-isotopy, local-change and path-jump lemmas (count change ≤ 1 at boundary crossings, ≤ 4 at interior crossings,
+  exactly +1 at the designated maximum).
+- W4 (ball): the tangential flow near the sphere, local connectivity in a small cylinder at boundary crossings, genericity and Kac–Rice
+  in graph charts uniform in R ≥ 1, and a uniform bound for surface integrals over the sphere; no BMM25 lemma is used.
+- W3(b): the upper bound is BMM25 Corollary 2, with its hypotheses checked; the symbol estimates for K̂ are done by hand.
+- §11 lists where the short-range proofs used integrability of q and what replaces each use. The mechanism differs from the
+  constructor's: resampling one small bump (an isolated concave maximum pushed across the level, then Bessel's inequality), not a
+  box-sized plane-wave window with the support theorem.
+- W6, second bullet: the Bargmann–Fock field belongs to the class of W1 and BMM22 Corollary 2.12 verifies the conditions of its
+  Theorem 2.7 for it (at order R², the order of W1). Restricted to non-integrable covariance the bullet holds as far as the blind could
+  tell, with its three sub-items (ℓ = 0, Cauchy fields, non-isotropic kernels). The blind did not find the route through BMM18
+  Corollary 1.19 that the hostile audit found (F1); the two findings are consistent once both restrictions are made.
+- Numerics (evidence only): for d = 2 and q = ⟨x⟩^{−β}, β = 1.25, 1.75 and the control β = 3, Var N/R² stays bounded below in all 18
+  series, including the level-set count at ℓ = 0.
+- Weakest points (its own list): its topological lemmas have not been checked by anyone else; dropping q̂(ω) ≠ 0 rests on two short
+  identities, so the stronger form (D₀) is not part of what is recorded.
+
+## Coordinator verdict (2026-12-21 09:02 PT)
+**VERIFIED: Theorem LR (sheet item (8)), with Corollary LR, Examples 1–3 (Cauchy: cR^d ≤ Var ≤ CR^{2d−a}), Theorem LR_P (the stretch,
+any P(∂) with P(iω) ≠ 0) and Theorem Ball (the open ball, for this class and for that of item (3)).** The hostile audit found the
+mathematics valid; the blind reconstruction proved W1–W5 independently, by a different bump and its own topological lemmas.
+- Recorded as N225 sheet item (8), placed after the block (5)–(7), from the audit's §10 text (fixes F1–F5 included) with these changes:
+  - "In the plane, for kernels whose covariance is not integrable, (8) is new as far as we can tell at the other levels …" and the
+    example "q = cos(η·x)(1 + |x|²)^{−β/2} with 1 < β ≤ 2" (the blind's W6 correction: the Bargmann–Fock field is in the class and is
+    covered by BMM22 Corollary 2.12);
+  - "for β > d, (8) is contained in (3)";
+  - a sentence on the blind's independent route;
+  - the third bullet of "What remains" replaced by the audit's text; the audit-record line extended to item (8); BMM18 and McA26 added;
+  - the header sentence (R6), and one sentence in "Previous results" (long-range bullet) on the planar bound BMM22 + BMM18 at
+    |ℓ| > √2/χ.
+- Not recorded: Example 5 (conditional), and the blind's stronger form (D₀) (dropping q̂(ω) ≠ 0), which no hostile audit has checked.
+- The constructor's file is not revised: the fixes F1–F5 concern the sheet text and the novelty statements, all applied in the recorded
+  text; R1–R8 are optional (R5's standard upper bound for K is used only in a descriptive "decays like").
+- TARGET CLOSED.

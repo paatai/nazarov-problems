@@ -332,7 +332,9 @@ Status at 2026-12-21 02:58 PT:
       d ≥ 3 NEW; d = 2 partly covered by BMM22 Thm 2.7 where its level condition is verified (none found for this class). Would be N225
       item (8). Hostile audit A bc-c93f023c and blind A (level 1, claims W1–W6) bc-1f34826a launched 07:40 PT. Hostile audit A
       DONE 08:30 PT (md5 b0126d4a…, 506 lines): VALID WITH FIXES (mathematics valid; F1 the d = 2 novelty is partly known via BMM18
-      Cor. 1.19 + BMM22 Thm 2.7(2) at |ℓ| > √2/χ; F2 d ≥ 3 wording and McA26 §1.1; F3–F5 citations and sheet mechanics). Open: blind A;
+      Cor. 1.19 + BMM22 Thm 2.7(2) at |ℓ| > √2/χ; F2 d ≥ 3 wording and McA26 §1.1; F3–F5 citations and sheet mechanics). Blind A DONE 08:51 PT (md5 43e4e1a9…,
+      853 lines): W1–W5 VALID (own proofs, small differentiated bump, (D) weakened to (D₀)); W6 first bullet VALID; second bullet
+      INVALID as worded (Bargmann–Fock is in the class), VALID for non-integrable covariance. VERIFIED 09:02 PT → N225 item (8);
     - rank 2, N196 lemma O2: hexacosm (w,2) with w ∉ (I+ρ)Z², then the tricosm set {(e₁t³)^{±1}, (t⁴)^{±1}} (bc-1b38f570,
       `targets/fiid-o2/`, due 10:30 PT): constructor A DONE 08:23 PT (md5 32648750…, 1048 lines, 9 scripts), PROVED — (a) Theorem H,
       Corollaries H1–H3 (hexacosm (w,±2), w ∉ (I+ρ)Z²; with Corollary F every S with t-exponent ±2, both groups); (b) Corollary Z:
