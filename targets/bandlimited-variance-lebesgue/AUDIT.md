@@ -74,4 +74,35 @@ independent write-ups of the same finite-propagation-speed method. Until a prima
 to a theorem number; it may say that bounds of this order are classical (Hörmander's method; Sogge 2002 for the dyadic argument;
 special manifolds: Gronwall, Kushpel) and that Colzani–Travaglini 1991 treat the general case according to its review.
 
-**Open:** hostile audit A (bc-12209c6d).
+## Hostile audit A (bc-12209c6d; delivered 12:18 PT)
+`audit_hostile_A.md` md5 adac7a02e06c0795b2226a6f3fb086be, 387 lines; code `code_audit_A/` (`sphere_bands.py`, `torus_potential.py`,
+`torus_tail_v0.py`, each with its output). md5 of `constructor_A.md` unchanged from start to end.
+
+**VALID WITH FIXES.** (L1), (L2), (L3) hold on every closed manifold, for every smooth V and every 0 ≤ α < 1, with the sheet's band.
+Every step of §§2–5 was checked line by line; no gap. (L3) is unconditional, since (V1) is the verified first bound of item (9). All
+six fixes concern the proposed sheet text:
+- **F1** cite the sharp local Weyl law as [Hörmander 1968, Theorem 1.1] for the second-order operator −Δ_g + V + c (elliptic, formally
+  positive); Seeley's theorem is not needed.
+- **F2** the multiplier to be smoothed is the even indicator 1_{[−λ,λ]} (with 1_{[0,λ]} the kernel of g(Q) is not supported near the
+  diagonal); the lower projector is strict, onto [0, λ_−); window bound (1+k)^{m−1}.
+- **F3** the old sentence on the blind reconstruction is restricted to the first bound of (9).
+- **F4** credit: the L² bound is [Hörmander 1969, Theorem 6.1] with the remainder of [Hörmander 1968, Theorem 1.1]; (L1) itself is in print
+  in [Seeger 1991, p. 472] (Riesz means of the square root of a positive second-order elliptic operator, order 0 ≤ δ < (m−1)/2, after
+  Christ–Sogge); Colzani–Travaglini 1991 described neutrally (primary source still not read).
+- **F5** keep "The same bounds hold for Var Ω" (both bounds). **F6** bibliography: Sze out; Hor68, Hor69, Sog02, Seeg91 in.
+Remarks R1–R6 optional; R5: on round spheres with α = 0 the Lebesgue constants are of exact order T^{(m−1)/2}.
+Numerics reproduced and extended (𝕊², 𝕊³ bands; 𝕋² with a potential that has 4 negative eigenvalues; negative controls grow at the
+predicted rates). Novelty of (L3): fresh searches of 21 December 2026, NEW AS FAR AS WE CAN TELL.
+
+## Coordinator verdict (12:35 PT): VERIFIED
+Both checks passed: hostile audit A (VALID WITH FIXES, sheet text only) and blind reconstruction A, level 1 (P1–P4 VALID with its own
+proofs). The credit question left open by the blind (P5, the source of the L¹ bound) is settled by the audit's reading of
+Hörmander 1968/1969 and Seeger 1991. The two proofs of (L1) use the same method (finite propagation speed, unit-window Weyl bound, dyadic
+Cauchy–Schwarz) in different arrangements: the constructor smooths at every dyadic scale r, the blind once at a fixed scale with a
+second use of finite propagation speed for the L² mass outside B(x, r).
+
+**Recorded:** N094 item (9) upgraded: sup_x∫|K_T(x,y)|dV(y) ≤ CT^{(m−1)/2}, hence ∬|K̃_T| ≤ CT^{−(m+1)/2} and Var N(f_T), Var Ω(f_T) ≤
+CT^{(3m−1)/2} on every closed manifold. All corrections (a)–(j) of `audit_hostile_A.md` §6 applied. Two additions by the coordinator: the
+multiplier is called h (the letter g is the metric), and a sentence says that the L¹ bounds are sharp on 𝕊^m for V = 0, α = 0 (claim P4 of
+the blind; Gronwall 1914 for m = 2, Kushpel, arXiv:1505.00190, Theorem 1), so that this route gives no smaller exponent there. The sheet
+stays half: the order of the variance between T^m and T^{(3m−1)/2} is open. TARGET CLOSED.

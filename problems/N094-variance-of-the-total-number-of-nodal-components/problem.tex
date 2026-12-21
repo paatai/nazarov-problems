@@ -42,7 +42,7 @@ nodal domains; for random trigonometric polynomials on $\mathbb T^m$, $m\ge2$,
 $c_mL^m\le\operatorname{Var}N(f_L)\le C_mL^m(1+\log L)^m$ (degree at most $L$ in each variable) and
 $c_mL^m\le\operatorname{Var}N(f_L)\le C_mL^{(3m-1)/2}$ (frequencies in the ball $|k|\le L$), and the same lower bounds hold for
 nodal domains; for random real algebraic hypersurfaces of a real projective manifold of dimension $m\ge2$ (Kostlan's
-hypersurfaces of $\R P^m$ included), $\operatorname{Var}N_d\sim\operatorname{vol}(\R X)\,\sigma^2_{BF}(m)\,d^{m/2}$ (volume for the metric defined by the curvature of $L$), with $\E N_d\asymp d^{m/2}$, also for nodal domains; for the band-limited ensembles $f_T=\sum_{\alpha^2T^2\le\mu_j\le T^2}\xi_j\varphi_j$ of $-\Delta_g+V$ on a closed Riemannian manifold of dimension $m\ge2$ ($0\le\alpha<1$), $c\,T^m\le\operatorname{Var}N(f_T)\le C\,T^{3m/2}$, with $C\,T^{(3m-1)/2}$ on round spheres and flat tori, also for nodal
+hypersurfaces of $\R P^m$ included), $\operatorname{Var}N_d\sim\operatorname{vol}(\R X)\,\sigma^2_{BF}(m)\,d^{m/2}$ (volume for the metric defined by the curvature of $L$), with $\E N_d\asymp d^{m/2}$, also for nodal domains; for the band-limited ensembles $f_T=\sum_{\alpha^2T^2\le\mu_j\le T^2}\xi_j\varphi_j$ of $-\Delta_g+V$ on a closed Riemannian manifold of dimension $m\ge2$ ($0\le\alpha<1$), $c\,T^m\le\operatorname{Var}N(f_T)\le C\,T^{(3m-1)/2}$, also for nodal
 domains --- see the
 section \emph{Our progress} below.
 
@@ -209,16 +209,15 @@ $\tilde K_T(x,y)=K_T(x,y)/(K_T(x,x)K_T(y,y))^{1/2}$.
 \begin{itemize}
 \item[(9)] \emph{Band-limited ensembles: upper bounds.} For every $T\ge T_0$,
 $\operatorname{Var}N(f_T)\le C\,T^m\big(1+T^m\iint_{M\times M}|\tilde K_T(x,y)|\,dV(x)\,dV(y)\big)$ and
-$\iint_{M\times M}|\tilde K_T|\,dV\,dV\le C\,T^{-m/2}$; hence $\operatorname{Var}N(f_T)\le C\,T^{3m/2}$. On the round $\mathbb S^m$ and on
-the flat $\mathbb T^m=\R^m/2\pi\Z^m$, with $V$ constant, $\iint|\tilde K_T|\le C\,T^{-(m+1)/2}$, hence
+$\sup_{x\in M}\int_M|K_T(x,y)|\,dV(y)\le C\,T^{(m-1)/2}$, so that $\iint_{M\times M}|\tilde K_T|\,dV\,dV\le C\,T^{-(m+1)/2}$; hence
 $\operatorname{Var}N(f_T)\le C\,T^{(3m-1)/2}$. The same bounds hold for $\operatorname{Var}\Omega(f_T)$. The constants $C$, $T_0$
 depend on $(M,g,V,\alpha)$ and are not effective.
 \end{itemize}
-So $T^m\lesssim\operatorname{Var}N(f_T)\lesssim T^{3m/2}$ on every closed manifold, by (7) and (9), and
-$\operatorname{Var}N(f_T)\lesssim T^{(3m-1)/2}$ on round spheres and flat tori. No upper bound of order $T^m$ is known for these
-ensembles: the normalized kernel decays only like $(1+T\,d(x,y))^{-(m+1)/2}$ near the diagonal, and $T^m\iint|\tilde K_T|\to\infty$,
+So $T^m\lesssim\operatorname{Var}N(f_T)\lesssim T^{(3m-1)/2}$ on every closed manifold, by (7) and (9). No upper bound of order $T^m$
+is known for these ensembles: the normalized kernel decays only like $(1+T\,d(x,y))^{-(m+1)/2}$ near the diagonal, and $T^m\iint|\tilde K_T|\to\infty$,
 because the covariance of the local limit of (7) (spectral measure uniform on an annulus) is not integrable; so the first bound of (9)
-never gives the order $T^m$.
+never gives the order $T^m$. On the round $\mathbb S^m$ with $V=0$ and $\alpha=0$ the $L^1$ bounds of (9) are sharp in order
+(\cite{Gro14} for $m=2$, \cite[Theorem~1]{Kus} for $m\ge2$), so there the first bound of (9) gives no exponent below $(3m-1)/2$.
 \end{quote}
 
 \noindent\emph{Proof in brief.}
@@ -346,16 +345,26 @@ gap $1-\rho_2^2$ in the canonical correlations of $(f,\nabla f)(p)$ and $(f,\nab
 $c\min(d_T,1)^2$: near the diagonal by Taylor's formula and the conditional non-degeneracy of the Hessian, at larger distances by the
 two-point non-degeneracy of (7). For full rank near the diagonal, third-order divided differences converge, uniformly on $M$, to a jet
 of the limit field (spectral measure uniform on an annulus). That jet has positive definite covariance, because a polynomial that
-vanishes on an open set is zero. Splitting at $d_T=1$ gives the first bound. The second follows by Cauchy--Schwarz and
-$\iint K_T^2=\int K_T(x,x)\,dV(x)$, with $K_T(x,x)\asymp T^m$ uniformly (the local limit used for (7)). On $\mathbb S^m$, Szeg\H{o}'s
-summation formula \cite[(4.5.3)]{Sze} gives $\sum_{l\le n}Z_l(x,y)=c_{m,n}P_n^{(m/2,m/2-1)}(\cos d(x,y))$ with $c_{m,n}\lesssim n^{m/2}$,
-where $Z_l$ is the reproducing kernel of the harmonics of degree $l$, and \cite[Theorem~7.32.2]{Sze} gives
-$\int|\sum_{l\le n}Z_l(x,y)|\,dV(y)\lesssim n^{(m-1)/2}$ (for $m=2$ this is Gronwall's classical bound \cite{Gro14}). On
-$\mathbb T^m$, the Lebesgue constants of lattice balls of real radius $R$ are $\lesssim R^{(m-1)/2}$, by Yudin's argument as in (3).
+vanishes on an open set is zero. Splitting at $d_T=1$ gives the first bound. The second is a Lebesgue-constant bound. Let $c=\max(1,1-\min V)$, $Q=(-\Delta_g+V+c)^{1/2}$, $\nu_j=(\mu_j+c)^{1/2}$, and let
+$\chi_\lambda$ be the kernel of the spectral projector of $Q$ onto $[0,\lambda]$. Then $K_T$ is the kernel of the difference of the
+spectral projectors of $Q$ onto $[0,\lambda_+]$ and $[0,\lambda_-)$, $\lambda_+=(T^2+c)^{1/2}$, $\lambda_-=(\alpha^2T^2+c)^{1/2}$ (for
+$\alpha=0$ the second one removes the negative eigenvalues). For $1/\lambda\le r\le r_0=\min(1,\operatorname{inj}(M,g)/2)$ let
+$h=\mathbf 1_{[-\lambda,\lambda]}*\rho_r$, with $\rho_r$ real and even and $\hat\rho_r$ supported in $|t|\le r/2$. Then
+$h(Q)=(2\pi)^{-1}\int\hat h(t)\cos(tQ)\,dt$, and finite propagation speed for $\cos(tQ)$ (energy method, $V+c\ge1$) shows that the
+kernel of $h(Q)$ vanishes for $d(x,y)>r/2$. On the spectrum of $Q$, $|\mathbf 1_{[0,\lambda]}(\tau)-h(\tau)|\le C_N(1+r|\tau-\lambda|)^{-N}$, so
+orthogonality and the window bound $\sum_{k\le\nu_j<k+1}\varphi_j(x)^2\lesssim(1+k)^{m-1}$, which follows from the sharp local Weyl law
+for $-\Delta_g+V+c$ \cite[Theorem~1.1]{Hor68}, give $\int_{d(x,y)>r/2}|\chi_\lambda(x,y)|^2\,dV(y)\lesssim\lambda^{m-1}/r$; this is also
+\cite[Theorem~6.1]{Hor69} with the remainder of \cite[Theorem~1.1]{Hor68}. Cauchy--Schwarz on the shells $d(x,y)\approx2^k/\lambda$
+gives $\int_M|\chi_\lambda(x,y)|\,dV(y)\lesssim\lambda^{(m-1)/2}$, uniformly in $x$; this is the argument of \cite[\S3]{Sog02} (there for
+Riesz means of order $\delta>(m-1)/2$) at $\delta=0$. With $K_T(x,x)\asymp T^m$ uniformly (the local Weyl law again),
+$\iint|\tilde K_T|\lesssim T^{-(m+1)/2}$.
 Nodal domains: as in (7).
-Our blind reconstruction proved (9) along the same lines, with its own normalization: it works with the pointwise normalized field
-$f_T/K_T(x,x)^{1/2}$, whose discriminant normals have inner product $\tilde K_T$, and on $\mathbb S^m$ it derives the summation formula
-by orthogonality.
+Our blind reconstruction proved the first bound of (9) along the same lines, with its own normalization: it works with the pointwise
+normalized field $f_T/K_T(x,x)^{1/2}$, whose discriminant normals have inner product $\tilde K_T$. A second blind reconstruction proved
+the Lebesgue-constant bound by the same method, arranged differently: the projector is split once, at a fixed scale, into a part
+supported near the diagonal and a remainder concentrated within $O(1)$ of the spectral edge; the remainder is bounded in $L^2$ by the
+window bound, and for the first part finite propagation speed is used a second time to bound its $L^2$ mass outside $B(x,r)$ by
+$O(\log^2(2/r)\,\lambda^{m-1}/r)$, where the logarithm is absorbed by the dyadic sum.
 \end{itemize}
 
 \noindent\emph{Novelty and credit.}
@@ -443,14 +452,17 @@ bound $N(f_T)\le C_mT^m$ (refined B\'ezout \cite[Example~8.4.6]{Ful}, after ster
 not stated there. The first bound of (9) is the compact-manifold counterpart of \cite[Theorem~4]{BMM25} and of the remark after it, where
 $R^d\int\widetilde K$ is replaced by $\iint|K(x-y)|$; it is proved along their route, with the pivotal intensity bounded by the
 two-point critical-point intensity and near-diagonal integrability. \cite{BMM25} concerns one fixed stationary field on $\R^d$. Applied to
-the local limit field (annulus spectral measure), \cite[Theorem~4]{BMM25} gives $R^{(3m-1)/2}$, the exponent of (9) on spheres; that case
+the local limit field (annulus spectral measure), \cite[Theorem~4]{BMM25} gives $R^{(3m-1)/2}$, the exponent of (9); that case
 is not stated there. The covariance formula of \cite{BMR20} is proved on manifolds, but the consequences drawn there on manifolds are
 mixing bounds for topological events and, for Kostlan's ensemble, lower concentration; none bounds $\operatorname{Var}N$. New are the
 identity on a general closed manifold with a potential (truncation in place of an almost-sure bound), the frame-free two-point bounds
-uniform in $T$ and in the base point, full two-point rank near the diagonal, and the bound $T^{-m/2}$ for the $L^1$ norm of the
-normalized kernel from the local Weyl law. The Lebesgue-constant bounds behind the last bound of (9) are classical (\cite{Gro14} on
-$\mathbb S^2$, \cite[Theorem~1.1]{Lif} for lattice balls, and \cite{CT91} for eigenfunction expansions on compact manifolds); on
-$\mathbb S^m$ we derive them from Szeg\H{o}'s formulas \cite{Sze}. For $\alpha=0$, $V=0$ on $\mathbb T^m$, (9) is the ball case of (3).
+uniform in $T$ and in the base point, full two-point rank near the diagonal, and the resulting bound $T^{(3m-1)/2}$ on every closed
+manifold. The Lebesgue-constant bound $\sup_x\int_M|K_T(x,y)|\,dV(y)\lesssim T^{(m-1)/2}$ is classical. It follows from
+H\"ormander's $L^2$ bound \cite[Theorem~6.1]{Hor69}, with the remainder of \cite[Theorem~1.1]{Hor68}, by Cauchy--Schwarz on dyadic
+shells, and it is stated, for Riesz means of every order $0\le\delta<(m-1)/2$ of the eigenfunction expansion of the square root of a
+positive second-order elliptic operator, in \cite[p.~472]{Seeg91}; \cite{CT91} estimates the Riesz kernels of such expansions,
+\cite{Gro14} and \cite[Theorem~1.1]{Lif} treat $\mathbb S^2$ and lattice balls, and \cite{Kus} the compact rank-one symmetric spaces.
+Our proof of it follows \cite[\S3]{Sog02}. For $\alpha=0$, $V=0$ on $\mathbb T^m$, (9) is the ball case of (3).
 \end{itemize}
 
 \noindent\emph{What remains.}
@@ -464,9 +476,7 @@ $L^{(3m-1)/2}$ versus $L^m$ (ball); effective constants in (4).
 \item For real algebraic manifolds: a central limit theorem for $N_d$, with the normalization $d^{m/4}$ that (8) shows to be the right
 one; effective constants.
 \item For band-limited ensembles on compact manifolds: the order of $\operatorname{Var}N(f_T)$, which lies between $T^m$ (7) and
-$T^{3m/2}$ (9), with $T^{(3m-1)/2}$ on round spheres and flat tori. On a general closed manifold the first bound of (9) gives
-$T^{(3m-1)/2}$ as soon as $\sup_x\int_M|K_T(x,y)|\,dV(y)\lesssim T^{(m-1)/2}$; bounds of this order for the Lebesgue constants of
-eigenfunction expansions on compact manifolds are in \cite{CT91}, and this step has not been checked. Reaching $T^m$ requires the
+$T^{(3m-1)/2}$ (9). Reaching $T^m$ requires the
 signs of $\tilde K_T$ and of the jumps, which the proof of (9) discards. Monochromatic windows ($\alpha=1$), where the proofs of (7)
 and (9) fail (no smooth multiplier fits in the band, and antipodal-type correlations need not decay). Effective constants in (7)
 and (9).
@@ -496,7 +506,8 @@ The proofs in this section were generated using Grok Bot using Grok Build.
 \item item (6): \texttt{targets/kostlan-variance-limit/AUDIT.md};
 \item item (7): \texttt{targets/bandlimited-variance/AUDIT.md};
 \item item (8): \texttt{targets/algebraic-variance-limit/AUDIT.md};
-\item item (9): \texttt{targets/bandlimited-variance-upper/AUDIT.md}.
+\item item (9): \texttt{targets/bandlimited-variance-upper/AUDIT.md} and, for the Lebesgue-constant bound,
+\texttt{targets/bandlimited-variance-lebesgue/AUDIT.md}.
 \end{itemize}
 
 \begin{thebibliography}{99}
@@ -548,11 +559,20 @@ Related Fields \textbf{190} (2024), no.~3--4, 1167--1197, DOI 10.1007/s00440-024
 theorem}, Ann.\ H.\ Lebesgue \textbf{4} (2021), 1659--1703, DOI 10.5802/ahl.113; arXiv:1911.12182.
 \bibitem{Dal15} F.~Dalmao, \emph{Asymptotic variance and CLT for the number of zeros of Kostlan Shub Smale random polynomials},
 C.\ R.\ Math.\ Acad.\ Sci.\ Paris \textbf{353} (2015), no.~12, 1141--1145, DOI 10.1016/j.crma.2015.09.016; arXiv:1504.05355.
-\bibitem{Sze} G.~Szeg\H{o}, \emph{Orthogonal Polynomials}, 4th ed., Amer.\ Math.\ Soc.\ Colloq.\ Publ.\ \textbf{23},
-Amer.\ Math.\ Soc., Providence, RI, 1975.
 \bibitem{Gro14} T.~H.~Gronwall, \emph{On the degree of convergence of Laplace's series}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{15}
 (1914), no.~1, 1--30, DOI 10.1090/S0002-9947-1914-1500962-6.
 \bibitem{CT91} L.~Colzani, G.~Travaglini, \emph{Estimates for Riesz kernels of eigenfunction expansions of elliptic differential
 operators on compact manifolds}, J.\ Funct.\ Anal.\ \textbf{96} (1991), no.~1, 1--30, DOI 10.1016/0022-1236(91)90070-L.
+\bibitem{Hor68} L.~H\"ormander, \emph{The spectral function of an elliptic operator}, Acta Math.\ \textbf{121} (1968), 193--218,
+DOI 10.1007/BF02391913.
+\bibitem{Hor69} L.~H\"ormander, \emph{On the Riesz means of spectral functions and eigenfunction expansions for elliptic differential
+operators}, in: Some Recent Advances in the Basic Sciences, Vol.~2 (Proc.\ Annual Sci.\ Conf., Belfer Grad.\ School Sci., Yeshiva
+Univ., New York, 1965--1966), Yeshiva Univ., New York, 1969, 155--202; Russian transl.\ in Matematika \textbf{12} (1968), no.~5,
+91--130.
+\bibitem{Sog02} C.~D.~Sogge, \emph{Eigenfunction and Bochner Riesz estimates on manifolds with boundary}, Math.\ Res.\ Lett.\
+\textbf{9} (2002), no.~2, 205--216, DOI 10.4310/MRL.2002.v9.n2.a7; arXiv:math/0202032.
+\bibitem{Seeg91} A.~Seeger, \emph{Endpoint estimates for multiplier transformations on compact manifolds}, Indiana Univ.\ Math.\ J.\
+\textbf{40} (1991), no.~2, 471--533, DOI 10.1512/iumj.1991.40.40024.
+\bibitem{Kus} A.~Kushpel, \emph{Lebesgue constants on compact manifolds}, arXiv:1505.00190 (2015).
 \end{thebibliography}
 \end{document}
