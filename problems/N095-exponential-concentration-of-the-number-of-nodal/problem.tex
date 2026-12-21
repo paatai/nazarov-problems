@@ -133,7 +133,8 @@ kernels that are holomorphic in a tube with power decay, the upper tail holds at
 speed $R$ in both directions (in the plane also at speed $R^{1/\mathfrak s}$ for Gevrey kernels of order $\mathfrak s$); the upper tail at speed
 $R^m$ remains open. In part (b), Kostlan's
 ensemble on $\mathbb S^m$ satisfies the lower tail at the optimal speed $n^{m/2}$ for every $m\ge1$, and the upper tail at speed $\sqrt n$ for
-every $m\ge2$. For the trigonometric ensembles on $\mathbb T^m$, $m\ge2$ (cube and ball cutoffs), the lower tail holds at the optimal speed
+every $m\ge2$; the same lower tail holds, at the optimal speed $d^{m/2}$, for the random real sections of $L^d$ over every real projective
+manifold. For the trigonometric ensembles on $\mathbb T^m$, $m\ge2$ (cube and ball cutoffs), the lower tail holds at the optimal speed
 $L^m$ and the upper tail at speed $L$.} Let $W$ be white
 noise on $\R^2$ (an isonormal Gaussian process on $L^2(\R^2)$) and $F=q*W$, i.e.\ $F(x)=W(q(x-\cdot))$, where
 \begin{itemize}
@@ -274,6 +275,26 @@ for $m=2$ the second bound has the natural speed $L^2$. With (13), the count con
 values $f_L(2\pi j/(2L+1))$ of the cube ensemble are i.i.d.\ $N(0,1)$, but the natural deterministic shortcut fails as in (7): there is no
 bound $N(u;Q)\le C(1+\log(M_Q/|u(x_Q)|))^m$ with $C$ independent of $L$ for trigonometric polynomials $u$ with frequencies in $\Lambda_L$,
 with $Q$ a cell of side $1/L$, $x_Q$ its centre and $M_Q$ the maximum of $|u|$ on a complex polydisc of radius $1/L$.
+\item[(15)] \emph{Part (b): the lower tail for real algebraic ensembles.} Let $X$ be a smooth real projective manifold of complex
+dimension $m\ge1$ with real locus $\mathbb RX\ne\emptyset$, and $(L,h)$ a real Hermitian holomorphic line bundle on $X$ with positive
+curvature. Put $\omega=\frac{i}{2\pi}R^h$ and $\mathbf g=\pi g_\omega$, where $g_\omega$ is the K\"ahler metric of $\omega$ (for
+$X=\mathbb CP^m$ and $L=\mathcal O(1)$ with the Fubini--Study metric, $\mathbf g$ restricts on $\mathbb RP^m$ to the round metric of
+$\mathbb S^m/\{\pm1\}$). Let $s_d$ be the standard Gaussian vector of $\mathbb RH^0(X,L^d)$ for the $L^2$ product of $h^d$ and
+$\omega^m/m!$, let $N_d$ be the number of connected components of $Z(s_d)\cap\mathbb RX$, and let $\tilde N_d$ be the number of
+connected components of the zero set of the function $e\mapsto h^d(s_d,e^{\otimes d})$ on the double cover $\tilde X$ of $\mathbb RX$
+formed by the unit vectors $e$ of $\mathbb RL$. Then $\E N_d=(\nu_{BF}+o(1))\operatorname{vol}_{\mathbf g}(\mathbb RX)\,d^{m/2}$
+\cite[Theorem~3]{NS16}, and for every $\varepsilon>0$ there are $c,C>0$ with
+\[
+\P\{N_d<(\nu_{BF}-\varepsilon)\operatorname{vol}_{\mathbf g}(\mathbb RX)\,d^{m/2}\}\le Ce^{-cd^{m/2}}\qquad(d\ge1);
+\]
+the same bound holds for $\tilde N_d$, with $2\operatorname{vol}_{\mathbf g}(\mathbb RX)$ in place of $\operatorname{vol}_{\mathbf g}(\mathbb RX)$,
+and $\P\{N_d<(1-\varepsilon)\E N_d\}\le Ce^{-cd^{m/2}}$ for all large $d$. The speed $d^{m/2}$ is optimal along every sequence of
+degrees: if $\tau$ is a smooth section of $\mathbb RL\to\mathbb RX$ transversal to the zero section, there are $C'$ and $d_*$ such that
+$\P\{N_d=0\}\ge e^{-C'd^{m/2}}$ for every even $d\ge d_*$, and $Z(s_d)\cap\mathbb RX$ is homeomorphic to $Z(\tau)$ with probability at
+least $e^{-C'd^{m/2}}$ for every odd $d\ge d_*$. For $m=1$ (real zeros on a real curve, $\nu_{BF}=1/\pi$) the bound reads
+$\P\{N_d<(\frac1\pi-\varepsilon)\operatorname{length}_{\mathbf g}(\mathbb RX)\sqrt d\}\le Ce^{-c\sqrt d}$. For $X=\mathbb CP^m$ and
+$L=\mathcal O(1)$ with the Fubini--Study metric, $s_d$ is Kostlan's ensemble up to a constant factor, $\tilde X=\mathbb S^m$, and the
+statement for $\tilde N_d$ is (8).
 \end{itemize}
 For the Bargmann--Fock field the previous lower-tail bounds were $e^{-c_0R}$ \cite[Theorem~1.4]{RV19} and $e^{-\gamma R}$ for every $\gamma>0$
 \cite[Corollary~1.6]{BMR20} (numbering of the arXiv versions).
@@ -364,6 +385,27 @@ hypotheses hold for both cutoffs) by packing disjoint translates; for $m\ge3$ th
 coordinate subtori. $N^{\ge\delta}(f_L)$ is measurable: on the open set of coefficient vectors of full measure where $0$ is a regular value,
 it is upper semicontinuous. Our blind reconstruction proved (14) by its own route: a smooth majorant and a smooth minorant of the sharp
 cut-off for the variance and density bounds, and a deterministic bound, from the degree, for the components that meet the grid hyperplanes.
+(15): the shorter proof is the lower-deviation step of \cite{NS09}, as for (13). In normal coordinates at points of $\mathbb RX$,
+rescaled by $\sqrt d$, the normalised covariance of $s_d$ converges with derivatives to $e^{-|u-v|^2/2}$ in $\mathbf g$-units, uniformly
+over $\mathbb RX$, by the near-diagonal expansion of the Bergman kernel \cite[Theorem~4.18$'$]{DLM06} (see also
+\cite[Theorem~4.1.24]{MM07}), which is real on $\mathbb RX$ in real frames. With cells of a finite atlas of $\mathbb RX$ at scale
+$d^{-1/2}$ and a uniform Bulinskaya bound, this bounds below the means of the truncated counts of stable components in the cells. Stable
+components survive perturbations that are small in sup norm on the cell; by the sub-mean-value inequality for holomorphic sections on
+complex balls of radius $d^{-1/2}$, $\sum_{\rm cells}d^{-m}\sup_{\rm cell}|\sigma|_{h^d}^2\le C\|\sigma\|_{L^2}^2$ for every
+$\sigma\in H^0(X,L^d)$, so a perturbation of the coefficient vector of norm $t\,d^{m/4}$ is not small on at most $Ct^2d^{m/2}$ cells, and
+Gaussian isoperimetry gives $e^{-cd^{m/2}}$. Components contained in cells lift to two components each on $\tilde X$. A longer proof
+follows (8): the real Bergman kernel $P_d$ represents $s_d$ as white noise on the real $L^2$ sections of $L^d$ over $X$, cutting
+$P_d(\cdot,x)$ off at distance $r/\sqrt d$ gives a field of finite range, and the exponential off-diagonal decay of $P_d$ with
+derivatives \cite[Theorem~0.1]{MM15} makes the remainder small in $C^3$ uniformly in $d$; no global frame of $\mathbb RL^d$ is needed.
+The hypotheses of \cite[Theorem~3]{NS16} hold on $\tilde X$ chart by chart, and the components of $Z(s_d)\cap\mathbb RX$ with connected
+preimage have diameter bounded below and are few, which gives the mean. Positive association is not available: the sign of the real
+Bergman kernel is not controlled, and for each even degree it can be negative for metrics close to Fubini--Study. The optimality uses
+instead the mechanism of (8) for odd $n$, in all degrees: a Cameron--Martin shift by $\int_{\mathbb RX}P_d(\cdot,y)u_d(y)\,dy$ of squared
+norm $O(d^{m/2})$, where $u_d$ is the unit direction of $\tau\otimes e^{\otimes(d-1)/2}$ ($e$ the canonical frame of $\mathbb RL^{2}$;
+$u_d=e^{\otimes d/2}$ for even $d$), combined with a $C^1$ small-ball bound from the Gaussian correlation inequality \cite{Roy14,LM17}
+over $O(d^{m/2})$ cells.
+Our blind reconstruction proved (15) independently: the lower tail by the same lower-deviation route, and the optimality by projecting a
+target section with the Bergman kernel.
 
 \emph{Credit.} (1) is new as far as we can tell when the covariance is not compactly supported; for compactly supported covariances it follows
 from the block argument of \cite{RV19,BMR20} run at a fixed scale (see the credit for (11)). Its probabilistic scheme is the one-dimensional lower-tail argument of Basu, Dembo, Feldheim and
@@ -432,6 +474,16 @@ coupling for the means. The optimality statement is elementary.
 non-eigenfunction ensembles, the eigenfunction results \cite{NS09,Roz,Pri26} rely on the absence of small components, and the results for
 $m=1$ \cite{NZ24,ANW25} concern real roots. The mechanism is that of (5), (6), (9) and (10); new are the tube-integral and density bounds
 that need no decay of correlations, and the smooth spectral split.
+(15) is new as far as we can tell for every $m\ge1$ outside Kostlan's ensemble, where the statement for $\tilde N_d$ is (8) (for
+$m=1$ see \cite{ANW25}): the rarefaction results \cite{GW11,Anc20} concern counts of the order of the maximal count, and the published
+deviation bounds near the mean decay faster than every power of $d$ but not exponentially (\cite[Theorem~1.1]{Anc21} for the number of
+real zeros on real curves; \cite[Corollary~1.11]{AGLS25} for volumes of zero sets). The mean is not new: it is \cite[Theorem~3]{NS16}
+for these ensembles, stated in this generality as a theorem of Nazarov and Sodin in \cite[Theorem~1.5.3]{AncHDR}, and for $m=1$ it is
+\cite[Theorem~1.1]{GW16}. No new probabilistic method is claimed: the shorter proof is the lower-deviation step of \cite{NS09}, with
+the sub-mean-value inequality for holomorphic sections at scale $d^{-1/2}$ as the analytic input; the longer proof follows (8), with
+the Bergman-kernel inputs \cite{MM15,DLM06} (see also \cite[Theorems~4.1.24 and 4.2.1]{MM07}). The facts used about the real structure
+(reality of the kernel in real frames, parallel real unit frames, total geodesy of $\mathbb RX$) are standard. The optimality statement
+is new as far as we can tell outside Kostlan's ensemble; its mechanism is that of the odd-degree statement of (8).
 
 \noindent\emph{Still open:} the upper tail at speed $R^2$ for every planar field that is not an eigenfunction field, in particular Lemma~U for the
 Bargmann--Fock field, or the joint tail bound for local extrema with tiny values in (7); the upper tail at any exponential or stretched-exponential
@@ -445,6 +497,7 @@ $N^{\ge\delta}$ from exponential joint tails for the component counts of the $k$
 $O(n^{-1/2})$, $2\le k\le m-1$, a Kostlan analogue of Lemma~U), and the upper tail for the trigonometric ensembles on $\mathbb T^m$ at the natural speed $L^m$
 (proved in (14) for $N^{\ge\delta}$ when $m=2$; for $m\ge3$ it would follow for $N^{\ge\delta}$ from exponential joint tails for the component
 counts of $f_L$ restricted to coordinate $k$-subtori in separated boxes of size $O(1/L)$, $2\le k\le m-1$, a torus analogue of Lemma~U);
+the upper tail at speed $d^{m/2}$ for the real algebraic ensembles of (15);
 the lower tail for long-range fields ($\beta\le m$ in (W2$_m$), where speed $R^m$ can fail, by (11)): the correct speed, which for the kernels
 $(1+|x|^2)^{-\beta/2}$, $\frac m2<\beta<m$, is at most $R^{2\beta-m}\log R$ by (11) (and $R^m/\log R$ for $\beta=m$); an explicit $c(\varepsilon)$ in (1).
 \end{quote}
@@ -453,7 +506,7 @@ The proofs in this section were generated using Grok Bot using Grok Build.
 
 {\raggedright
 Audit record: \texttt{targets/nodal-concentration-bf/AUDIT.md} (items (5)--(7): constructor B, hostile audit B and blind reconstruction B);
-item (8): \texttt{targets/kostlan-lower-tail/AUDIT.md}; item (9): \texttt{targets/analytic-upper-tail/AUDIT.md}; item (10): \texttt{targets/kostlan-upper-tail/AUDIT.md}; item (11): \texttt{targets/rm-lower-tail/AUDIT.md}; item (12): \texttt{targets/rm-upper-tail/AUDIT.md}; item (13): \texttt{targets/trig-lower-tail/AUDIT.md}; item (14): \texttt{targets/trig-upper-tail/AUDIT.md}.\\
+item (8): \texttt{targets/kostlan-lower-tail/AUDIT.md}; item (9): \texttt{targets/analytic-upper-tail/AUDIT.md}; item (10): \texttt{targets/kostlan-upper-tail/AUDIT.md}; item (11): \texttt{targets/rm-lower-tail/AUDIT.md}; item (12): \texttt{targets/rm-upper-tail/AUDIT.md}; item (13): \texttt{targets/trig-lower-tail/AUDIT.md}; item (14): \texttt{targets/trig-upper-tail/AUDIT.md}; item (15): \texttt{targets/kodaira-lower-tail/AUDIT.md}.\\
 Paper: Curated by Paata Ivanisvili, \emph{The lower tail of the number of nodal components of planar Gaussian fields at the optimal speed}
 (\texttt{paper/nodal-concentration-bf/main.pdf}, 15~pp.; paper final, passed two independent paper audits).\par}
 
@@ -510,6 +563,20 @@ J.\ Theor.\ Stat.\ \textbf{48} (2014), no.~2, 139--145; arXiv:1408.1028.
 Inst.\ Henri Poincar\'e Probab.\ Stat.\ \textbf{56} (2020), no.~2, 1358--1390; arXiv:1806.11545.
 \bibitem{DRRV} H.~Duminil-Copin, A.~Rivera, P.-F.~Rodriguez, H.~Vanneuville, \emph{Existence of an unbounded nodal hypersurface for smooth
 Gaussian fields in dimension $d\ge3$}, arXiv:2108.08008v3.
+\bibitem{MM15} X.~Ma, G.~Marinescu, \emph{Exponential estimate for the asymptotics of Bergman kernels}, Math.\ Ann.\ \textbf{362}
+(2015), no.~3--4, 1327--1347; arXiv:1310.3776.
+\bibitem{DLM06} X.~Dai, K.~Liu, X.~Ma, \emph{On the asymptotic expansion of Bergman kernel}, J.\ Differential Geom.\ \textbf{72}
+(2006), no.~1, 1--41; arXiv:math/0404494.
+\bibitem{MM07} X.~Ma, G.~Marinescu, \emph{Holomorphic Morse inequalities and Bergman kernels}, Progr.\ Math.\ \textbf{254},
+Basel, 2007.
+\bibitem{Anc21} M.~Ancona, \emph{Random sections of line bundles over real Riemann surfaces}, Int.\ Math.\ Res.\ Not.\ IMRN
+\textbf{2021}, no.~9, 7004--7059, DOI 10.1093/imrn/rnz051; arXiv:1806.10481.
+\bibitem{GW16} D.~Gayet, J.-Y.~Welschinger, \emph{Betti numbers of random real hypersurfaces and determinants of random symmetric
+matrices}, J.\ Eur.\ Math.\ Soc.\ (JEMS) \textbf{18} (2016), no.~4, 733--772; arXiv:1207.1579.
+\bibitem{AGLS25} M.~Ancona, L.~Gass, T.~Letendre, M.~Stecconi, \emph{Zeros and critical points of Gaussian fields: cumulants
+asymptotics and limit theorems}, arXiv:2501.10226 (2025).
+\bibitem{AncHDR} M.~Ancona, \emph{Topology and geometry of random projective submanifolds}, M\'emoire d'habilitation \`a diriger des
+recherches, Universit\'e C\^ote d'Azur, 2025.
 \end{thebibliography}
 }
 \end{document}
