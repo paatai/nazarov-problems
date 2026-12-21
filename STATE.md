@@ -14,7 +14,7 @@ Log: PROGRESS.md section "Continuation run"; literature log `catalog/recheck/LOG
 Build PDFs with `TZ=America/Los_Angeles` set: the machine clock is UTC, and LaTeX's \today (the "Status as of" line) would
 otherwise show the next day in the evening. Write all dates and times in Pacific time.
 
-Status at 2026-12-21 11:01 PT:
+Status at 2026-12-21 11:04 PT:
 - Disks: 46 yellow, 43 green, 74 half, 74 red. At the start of the run they were 43, 42, 65, 87.
 - Literature: N044, N079, N177 found solved (preprints, each checked independently in full).
 - Verified this run (hostile audit + blind reconstruction; recorded on the sheets, in problems.yaml and in each AUDIT.md):
@@ -357,6 +357,10 @@ Status at 2026-12-21 11:01 PT:
         wave leaves no compact component); criterion for speed R^m; locally bounded C^∞ example with cost R^ε log R; Lakshmi
         Priya's speed sharp up to log R for atomless measures on S¹; stretch (e) log R → log(2+|λ|) (bc-cf60b105,
         `targets/spike-lower-tail/`, grade A, stretch B);
+        Constructor A DONE 10:58 PT (md5 0bf476e3…, 771 lines; code_A checks), PROVED: S(a)–(d), the stretch S(e) (via ns09 Lemmas
+        8.1–8.3) and C10.1 (a lower tail at speed R^m forces p ≤ C log(2+|λ|)). Mechanism credited to Feldheim–Feldheim–Lakshmi
+        Priya Prop. 1.1 (m = 1) and item (18); new as far as we can tell. Hostile audit A bc-2b012092 and blind A (level 1, claims
+        P1–P7) bc-dc5c0378 launched 11:04 PT, due about 12:50 PT.
       - rank 2, N094: Var N(f_T) ≤ CT^m(1 + T^m∫∫|K̃_T|) ≤ CT^{3m/2} for band-limited ensembles (0 ≤ α < 1) on every closed
         manifold; fallbacks the round S^m and annular torus cutoffs (bc-e521c3b0, `targets/bandlimited-variance-upper/`, grade A−).
         Constructor A DONE 10:58 PT (md5 86deabbe…, 801 lines; code_A sphere checks), PROVED: (V1), (V2) Var N, Var Ω ≤ CT^{3m/2} on
