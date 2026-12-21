@@ -1162,3 +1162,17 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   - Records: sheet (header, Our progress, credit, "still open", Grok Build sentence, references checked against sources);
     `problems.yaml` (recorded_commit 6eb85a0a); README; OPEN_STATUS.
   - Disks now: half 67, red 82.
+- 2026-12-20 22:57 PT — N162 (Leja, complex Key Lemma): the separated complex Key Lemma is FALSE on the disc and in ℂ, unconditionally,
+  for every τ, A, C.
+  - Verified by hostile audits B and C plus blind reconstructions B and B2.
+  - Binary Leja blocks stacked on concentric circles: I_1 = (2/3)^{p−1}2^{p²} vs D/Δ = 2^p3^{p−1}. The proof was found by
+    blind B; the golden-rings proof of constructor B is a second proof under (H).
+  - Half disk, stronger.
+  - Records:
+    - sheet: header; disc clause clarified to Leja with an interior start; the new paragraph with scope, proof and credit;
+      "still open"; Grok Build sentence;
+    - `problems.yaml` (recorded_commit a3dc90b7);
+    - README;
+    - AUDIT.md;
+    - NOTE C6 and constructor_A §6.4/§7 marked superseded.
+  - Paper update (the prob:ckl paragraph and the localization remark) is still to do.

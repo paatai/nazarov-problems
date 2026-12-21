@@ -26,8 +26,9 @@
 \textbf{Source:} V.~Andrievskii, F.~Nazarov, \emph{A simple upper bound for Lebesgue constants associated with Leja points on the real line}, J.\ Approx.\ Theory \textbf{275} (2022), Art.~105699; arXiv:2111.04607, DOI 10.1016/j.jat.2022.105699 \cite{AN}. Location: \S2 ``Main results'', paragraph after Theorem~1, p.~5 of the arXiv version.\\
 \textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: polynomial Lebesgue constants for Leja and
-$\tau$-Leja points on every regular compact subset of a circle and on the disc with any interior starting point --- see the section
-\emph{Our progress} below.
+$\tau$-Leja points on every regular compact subset of a circle, and for Leja points ($\tau=1$) on the disc with any interior starting point
+(exponent depending on the start); the natural planar substitute for the Key Lemma, a Key Lemma for mutually separated points, is false: it
+fails on the closed disc for every $\tau$ and every polynomial bound (new as far as we can tell) --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -72,18 +73,49 @@ $\Lambda_n\le C_\tau\,n\,[\operatorname{diam}K\,e^{nG(\delta)}/(\tau\delta)]^{2\
 $\tau$-Leja sequences on the unit circle (any $\tau\in(0,1]$), on arcs, finite unions of arcs and uniformly perfect Cantor subsets of circles; for
 Leja points on an arc shorter than a semicircle, $\Lambda_n=O(n^{13/4})$.
 
-\textbf{Discs.} For a Leja sequence on the closed unit disc (or an annulus, or the circle with finitely many interior points added) started at any
-point $x_0=a$ of the open disc, $\Lambda_n=O(n^{A(a)})$.
+\textbf{Discs.} For a Leja sequence ($\tau=1$) on the closed unit disc (or an annulus, or the circle with finitely many interior points added)
+started at any point $x_0=a$ of the open disc, $\Lambda_n=O(n^{A(a)})$, with an exponent $A(a)$ that depends on $a$ (the proved bound degenerates as $|a|\to1$; for $|a|=1$,
+$\Lambda_n\le n$ by \cite{Ou}).
 
 \textbf{The obstruction.} The Key Lemma of \cite{AN} in its original form (without mutual separation of the points) fails in $\mathbb C$: for
 $y_0=0$ and points $e^{2\pi i(j-1)\alpha}$ on the unit circle, $I_1$ is a minimum of products of Sudler products, and it is unbounded for the golden
 ratio $\alpha$ (by a cited computer-assisted estimate; numerically $I_1\approx q^{0.9}$).
 
-\noindent\emph{Still open:} polynomial growth for general uniformly perfect $K\subset\mathbb C$; it would follow from a Key Lemma for mutually separated
-points, which is proved here only on lines and circles (next cases: two circles, analytic curves, $\tau$-Leja points on the disc).
+\textbf{The separated Key Lemma fails as well.} Call $\mathrm{CKL}_{\rm sep}(\tau;A,C)$ the statement that $I_\tau(y_0,\dots,y_q)\le C(D/\Delta)^A$
+whenever $y_0,\dots,y_q$ are distinct, $|y_i-y_j|\ge\Delta$ for $0\le i<j\le q-1$ and $|y_i-y_0|\le D$ for $1\le i\le q$; it would imply polynomial
+growth of $\Lambda_n$ for every uniformly perfect $K$, and it holds on lines and circles (by \cite{AN} and the M\"obius transfer). It fails on the closed
+unit disc, and hence in $\mathbb C$, for every $\tau\in(0,1]$, $A\ge0$ and $C>0$. For $k\ge0$ let $v_k=e^{2\pi i\phi_2(k)}$, where $\phi_2(k)$ reverses
+the binary digits of $k$ behind the binary point, so that $v_0,\dots,v_{2^p-1}$ are the $2^p$-th roots of unity in bit-reversal order. For $p,L\ge1$
+put $y_0=0$ and let the next $L2^p$ points be $L$ copies of $v_0,\dots,v_{2^p-1}$ on the circles of radii $3^{k-L}$, $k=1,\dots,L$, innermost first.
+These points lie in the closed disc, are mutually separated by $\Delta=3^{1-L}2^{-p}$, and $|y_j-y_0|\le D=1$, while
+\[
+I_\tau\ \ge\ I_1\ =\ (2/3)^{L-1}\,2^{pL},\qquad \frac D\Delta=2^p3^{L-1}.
+\]
+Taking $L>A$ and $p\to\infty$ violates every bound $C(D/\Delta)^A$; with $L=p$, $I_1\ge\exp(c(\log(D/\Delta))^2)$ with $c=\log2/(2(\log6)^2)$. These
+configurations are not tails of $\tau$-Leja sequences of the disc, so the question itself is not decided: what fails is every route that uses only
+mutual separation, and a proof for general $K$, or for $\tau$-Leja points on the disc, must use more of the $\tau$-Leja property. On the centre plus
+$L$ concentric circles any admissible exponent is at least $L$.
+
+\emph{Proof in brief.} One block, the centre followed by $v_0,\dots,v_{q-1}$, has $I_1=2^{s(q-1)}$, where $s$ is the binary digit sum: the
+bit-reversal sequence is a Leja sequence of the disc with $\prod_{j<k}|v_k-v_j|=\max_{|z|\le1}\prod_{j<k}|z-v_j|=2^{s(k)}$ \cite{CP,Ch}, and with this
+identity the products in $I_1$ telescope. In a stack, every point whose reference point lies on an outer circle contributes a factor at least
+$3-1=2$, which compensates the factor at most $2$ lost by truncating a block; each passage to the next circle costs at most a factor $2/3$; so
+$I_1$ of the stack is at least $(2/3)^{L-1}$ times the product of the values of the $L$ blocks, and the choice of switching points at the ends of
+the blocks gives equality.
+
+\emph{Credit.} New as far as we can tell: no mutually separated planar configuration with $I_\tau$ super-polynomial in $D/\Delta$ was found in the
+literature, and \cite{AN} state only that their Key Lemma ``fails for complex points''; the real examples of \cite{AN} and \cite[Remark~1.1]{Po} are
+polynomial in $D/\Delta$. The ingredients are classical: the bit-reversal Leja sequence of the disc and its extremal values $2^{s(k)}$
+(\cite{CP}; \cite[Theorem~2.2]{Ch}), and the quotient $I_\tau$ of \cite{AN}. A second proof, with golden-ratio rotations on the circles in place of
+binary blocks, works under the Sudler-product hypothesis used above.
+
+\noindent\emph{Still open:} polynomial growth for general uniformly perfect $K\subset\mathbb C$, and for $\tau$-Leja points ($\tau<1$) on the disc. A Key
+Lemma for mutually separated points is proved here on lines and circles and is false on the disc; it is open on two circles and on analytic curves.
 \end{quote}
 
-Audit record: \texttt{targets/leja-complex/AUDIT.md}.\\
+The proofs in this section were generated using Grok Bot using Grok Build.
+
+\noindent Audit record: \texttt{targets/leja-complex/AUDIT.md} (the separated Key Lemma: blind reconstructions B and B2, hostile audits B and C).\\
 Paper: Curated by Paata Ivanisvili, \emph{Polynomial Lebesgue constants for Leja points on circles and discs via a M\"obius transfer}
 (\texttt{paper/leja-complex/main.pdf}, 15~pp.; paper final, passed two independent paper audits).
 

@@ -3684,7 +3684,7 @@ problems:
   year: 2021
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the Andrievskii–Nazarov ratio transforms under Möbius maps with a one-signed factor, so putting the pole at the antipode maps a circle to a line without loss and the real Key Lemma applies; hence the Lebesgue constants of tau-Leja sequences grow polynomially on every regular compact subset of a circle (unit circle with any tau, arcs, unions of arcs, uniformly perfect Cantor sets; O(n^{13/4}) for Leja points on arcs shorter than a semicircle), and for Leja sequences on the closed disc started at any interior point; the original form of the Key Lemma fails in the complex plane (an exact identity with Sudler products, unbounded by a cited computer-assisted estimate); open: general uniformly perfect sets, reduced to a separated complex Key Lemma'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the Andrievskii–Nazarov ratio transforms under Möbius maps with a one-signed factor, so putting the pole at the antipode maps a circle to a line without loss and the real Key Lemma applies; hence the Lebesgue constants of tau-Leja sequences grow polynomially on every regular compact subset of a circle (unit circle with any tau, arcs, unions of arcs, uniformly perfect Cantor sets; O(n^{13/4}) for Leja points on arcs shorter than a semicircle), and for Leja sequences (tau = 1) on the closed disc started at any interior point (exponent depending on the start); the original form of the Key Lemma fails in the complex plane (an exact identity with Sudler products, unbounded by a cited computer-assisted estimate), and so does the separated complex Key Lemma, unconditionally: binary Leja blocks of the circle stacked on concentric circles give I_1 = (2/3)^(p−1) 2^(p^2) against D/Delta = 2^p 3^(p−1), so no polynomial bound in D/Delta holds on the disc for any tau (new as far as we can tell); open: general uniformly perfect sets and tau-Leja points on the disc, which need more of the tau-Leja property than separation'
   openness_file: catalog/openness/E2_approx_fourier.md
   target: leja-complex
   status_refs:
@@ -3697,7 +3697,7 @@ problems:
     locator: Thms 1.1–1.2
   progress: partial
   result: partial
-  short_title: Polynomial Lebesgue constants of Leja points on circles and discs
+  short_title: Polynomial Lebesgue constants of Leja points on circles and discs; the separated complex Key Lemma is false
   keywords:
   - Leja points
   - Lebesgue constants
@@ -3706,8 +3706,8 @@ problems:
   - potential theory
   - Green function
   - Sudler products
-  recorded: 2026-12-07 11:52 PT
-  recorded_commit: 7228f26
+  recorded: '2026-12-20 22:57 PT'
+  recorded_commit: a3dc90b7
 - id: N163
   slug: schwartz-convergent-interpolation-formula-for-su
   title: Schwartz-convergent interpolation formula for supercritical pairs
