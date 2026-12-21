@@ -1,0 +1,4 @@
+cutoff=cube L=8 n=256 samples=400 seed=31: frac(tri != ms)=0.0075 min(tri-ms)=0 max(tri-ms)=1 mean(tri-ms)=+0.0075 lone-centre cells=3
+cutoff=ball L=8 n=256 samples=400 seed=32: frac(tri != ms)=0.0025 min(tri-ms)=0 max(tri-ms)=1 mean(tri-ms)=+0.0025 lone-centre cells=1
+cutoff=cube L=16 n=512 samples=200 seed=33: frac(tri != ms)=0.0250 min(tri-ms)=0 max(tri-ms)=2 mean(tri-ms)=+0.0300 lone-centre cells=6
+cutoff=ball L=16 n=512 samples=200 seed=34: frac(tri != ms)=0.0050 min(tri-ms)=0 max(tri-ms)=1 mean(tri-ms)=+0.0050 lone-centre cells=1

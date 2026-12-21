@@ -1,0 +1,15 @@
+Fresh-seed reruns, cube cutoff, grid n = 32L (run in /tmp copies: code_A/mc_var.py and code_audit_A/mc_audit.py; nothing in code_A/ was written)
+
+code_A/mc_var.py, seed 777 (2000 pairs = 4000 samples):
+{"cutoff": "cube", "L": 4, "grid": 128, "samples": 4000, "seed": 777, "mean": 4.1785, "se_mean": 0.024777770722575008, "var": 2.455751687921981, "se_var": 0.057466184693354995, "var_over_L2": 0.1534844804951238}
+{"cutoff": "cube", "L": 8, "grid": 256, "samples": 4000, "seed": 777, "mean": 12.2865, "se_mean": 0.04830825870868113, "var": 9.334751437859465, "se_var": 0.20336484280833517, "var_over_L2": 0.14585549121655414}
+
+code_audit_A/mc_audit.py, seed 778 (4000 samples):
+cutoff=cube L=4 n=128 samples=4000 seed=778 EN=4.237+-0.025 VarN=2.511+-0.055 VarN/L^2=0.1569+-0.0035 EN/L^2=0.2648 time=5s
+cutoff=cube L=8 n=256 samples=4000 seed=778 EN=12.251+-0.048 VarN=9.122+-0.197 VarN/L^2=0.1425+-0.0031 EN/L^2=0.1914 time=25s
+
+code_A/mc_var.py, seed 779 (10000 pairs = 20000 samples):
+{"cutoff": "cube", "L": 8, "grid": 256, "samples": 20000, "seed": 779, "mean": 12.1854, "se_mean": 0.021308778594801254, "var": 9.081280904045203, "se_var": 0.09242530604970449, "var_over_L2": 0.1418950141257063}
+
+code_audit_A/mc_audit.py, seed 780 (20000 samples):
+cutoff=cube L=8 n=256 samples=20000 seed=780 EN=12.204+-0.021 VarN=9.046+-0.092 VarN/L^2=0.1413+-0.0014 EN/L^2=0.1907 time=123s

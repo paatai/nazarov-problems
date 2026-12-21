@@ -1,0 +1,11 @@
+cos x + 0.3                  expected=2     counts(n=64,128,256,512)=[2, 2, 2, 2] OK
+cos x + cos y + 0.5          expected=1     counts(n=64,128,256,512)=[1, 1, 1, 1] OK
+sin x sin y + 0.1            expected=2     counts(n=64,128,256,512)=[2, 2, 2, 2] OK
+cos 2x + 0.3                 expected=4     counts(n=64,128,256,512)=[4, 4, 4, 4] OK
+cos x cos 3y + 0.2           expected=6     counts(n=64,128,256,512)=[6, 6, 6, 6] OK
+cos(x+2y) + 0.5              expected=2     counts(n=64,128,256,512)=[2, 2, 2, 2] OK
+cos 4x + cos 4y + 1.2        expected=16    counts(n=64,128,256,512)=[16, 16, 16, 16] OK
+cos x + 0.5 cos 2y           expected=2     counts(n=64,128,256,512)=[2, 2, 2, 2] OK
+cos x + 0.999                expected=2     counts(n=64,128,256,512)=[2, 2, 2, 2] OK
+sin x + sin y + 1.9          expected=1     counts(n=64,128,256,512)=[1, 1, 1, 1] OK
+cos x cos y + 0.5 cos 2x     expected=None  counts(n=64,128,256,512)=[2, 2, 2, 2] n/a

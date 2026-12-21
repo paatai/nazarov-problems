@@ -2120,11 +2120,11 @@ problems:
   year: 2015
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: for Kostlan''s ensemble on S^m, Var N(f_n) ≤ C_m n^{m/2} = C_m L^m for all m ≥ 2 and n ≥ 1 (effective C_m), the upper half of the natural guess Var N ≍ L^m; the same for nodal domains (= N + 1 a.s.). Spherical counterpart of the Euclidean bound of Beliaev–McAuley–Muirhead; before, only bounds of order n^m up to logarithms were derivable. Open: the matching lower bound, an asymptotic formula, other ensembles'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: for Kostlan''s ensemble on S^m, Var N(f_n) ≤ C_m n^{m/2} = C_m L^m for all m ≥ 2 and n ≥ 1 (effective C_m), the upper half of the natural guess Var N ≍ L^m; the same for nodal domains (= N + 1 a.s.). Spherical counterpart of the Euclidean bound of Beliaev–McAuley–Muirhead; before, only bounds of order n^m up to logarithms were derivable. For random trigonometric polynomials on T^m, m >= 2: Var N(f_L) <= C_m L^m (1 + log L)^m for the Nazarov–Sodin ensemble (degree <= L in each variable) and <= C_m L^((3m−1)/2) for the ball cutoff |k| <= L, from Var N <= C_m L^m (1 + L^m ||K_L||_1); before, only o(L^(2m)) was derivable. Open: the matching lower bounds, an asymptotic formula, spherical harmonics, the log factor (cube) and the gap to L^m (ball)'
   progress: partial
   result: partial
   target: kostlan-variance
-  short_title: Variance of the number of nodal components (Kostlan's ensemble)
+  short_title: Variance of the number of nodal components (Kostlan's ensemble and trigonometric ensembles)
   keywords:
   - nodal components
   - Kostlan ensemble
@@ -2132,7 +2132,8 @@ problems:
   - Kac–Rice
   - pivotal identity
   - random polynomials
-  recorded: '2026-12-21 00:20 PT'
+  - trigonometric polynomials
+  recorded: '2026-12-21 03:25 PT'
   recorded_commit: 4a06fabd
   openness_file: catalog/openness/C2_nodal.md
   status_refs:

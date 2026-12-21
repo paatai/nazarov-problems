@@ -59,3 +59,41 @@ did not open constructor_A.md, code_A/, any audit file or the planning notes, an
 **Numerics (evidence only):** Monte Carlo on T² up to L = 128 gives Var N/L² ≈ 0.13 (cube) and 0.09–0.10 (ball).
 
 Awaiting hostile audit A (bc-102882b0) before the coordinator's verdict.
+
+## Hostile audit A (2026-12-21 03:25 PT)
+`audit_hostile_A.md` (md5 49643a73…, 493 lines) and `code_audit_A/`, by bc-102882b0, on `constructor_A.md` (md5 faf2ef8b…,
+823 lines, unchanged). It did not read the blind files or the planning notes.
+
+**Verdict:** Theorems A, 1, 2 and Prop. 11.1 are VALID; no mathematical gap. Every step of §§5–11 was re-derived by hand:
+- the jump bound ≤ 1 and the stability of Δ_reg;
+- the null singular discriminant;
+- the pivotal identity;
+- §8 (Lemma 8.3 bounds only σ̃_2, which is all Lemma 7.4 needs; c_3 is not effective);
+- the normalizations, §9 and §10.
+
+**Sheet fixes (required, minor):**
+- F1: "within a factor (log L)^m of the volume order", since the natural guess is stated for short-range ensembles.
+- F2: full rank off the diagonal for every L ≥ 2, with the uniform statements only for σ̃_2 ≥ c min(|w|,1)² and for σ̃_1 ≥ c
+  when |w| ≥ ρ_0. The smallest eigenvalue σ̃_1 vanishes like |w|^6 at the diagonal.
+- F3: the far-range term "is at most" C L^{2m}‖K_L‖_1.
+- F4: novelty. For arithmetic random waves on T^d, d ≥ 5, Rozenshein (IMRN 2017, Theorem 1.3) together with Courant gives a
+  power-saving variance bound (not stated there). So the novelty claim is restricted to the cube and ball ensembles.
+- F5: bibliography [Lif], [Ful], [Roz].
+
+**Record fixes (constructor file only):** R1–R4. R1: Prop. 11.1 also needs the a.s. bound N ≤ (2mL)^m + m − 1. R2: Gass
+2005.06389 is mis-described. R3: the ARW clause. R4: the §12.2 minima are grid minima. Nothing uses them.
+
+**Novelty:** NEW AS FAR AS WE CAN TELL for the cube (NS16) and ball cutoffs (20 arXiv queries and an OpenAlex sweep of 291 works
+citing NS16).
+
+**Numerics (independent):** they corroborate. Var N/L² ≈ 0.13–0.15 (cube) and 0.09–0.10 (ball) for 4 ≤ L ≤ 64. The constructor's
+cube L = 8 entry is a 2.5σ fluctuation.
+
+## Coordinator verdict: VERIFIED (2026-12-21 03:25 PT)
+Hostile audit A (no gap; sheet fixes F1–F5) and blind A (T1–T5 VALID, independent) both pass. Recorded on the N094 sheet as item
+(3), with F1–F5 applied and the recommended "finite but not effective" constant:
+- Var N(f_L) ≤ C_m L^m (1 + L^m‖K_L‖_1);
+- hence ≤ C_m L^m (1 + log L)^m for the NS16 cube ensemble and ≤ C_m L^{(3m−1)/2} for the ball cutoff, every m ≥ 2, L ≥ 1.
+
+Previous results now include NS16 Thm 3 + refined Bézout ⇒ o(L^{2m}), and Rozenshein's ARW consequence for d ≥ 5. The disk
+stays half. Remark 10.1 (any convex cutoff, L^{3m/2}) was not audited separately and is not recorded.

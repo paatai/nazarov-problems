@@ -1,0 +1,89 @@
+ERR HTTP Error 429: Too Many Requests
+NS16 page 2 64 count 164
+NS09 page 2 100 count 201
+ERR HTTP Error 429: Too Many Requests
+ERR HTTP Error 429: Too Many Requests
+NS09 page 3 1 count 201
+total distinct citing 291 keyword-selected 82
+2008 | Nodal domains on graphs—how to count them and why? | https://doi.org/10.1090/pspum/077/2459862 | NS09
+2011 | Exponential rarefaction of real curves with many components | https://doi.org/10.1007/s10240-011-0033-3 | NS09
+2012 | Restriction of toral eigenfunctions to hypersurfaces and nodal sets | https://doi.org/10.1007/s00039-012-0186-3 | NS09
+2012 | What is the total Betti number of a random real hypersurface? | https://doi.org/10.1515/crelle-2012-0062 | NS09
+2012 | Nodal domains of a non-separable problem—the right-angled isosceles triangle | https://doi.org/10.1088/1751-8113/45/8/085209 | NS09
+2013 | Nodal length fluctuations for arithmetic random waves | https://doi.org/10.4007/annals.2013.177.2.8 | NS09
+2013 | Nodal Domains of Maass Forms I | https://doi.org/10.1007/s00039-013-0237-4 | NS09
+2013 | Conformal Invariants from Nodal Sets. I. Negative Eigenvalues and Curvature Prescription | https://doi.org/10.1093/imrn/rns295 | NS09
+2014 | Lower estimates for the expected Betti numbers of random real hypersurfaces | https://doi.org/10.1112/jlms/jdu018 | NS09
+2014 | On toral eigenfunctions and the random wave model | https://doi.org/10.1007/s11856-014-1037-z | NS09
+2015 | On the number of connected components of random algebraic hypersurfaces | https://doi.org/10.1016/j.geomphys.2015.04.006 | NS09
+2015 | Gap Probabilities and Betti Numbers of a Random Intersection of Quadrics | https://doi.org/10.1007/s00454-015-9741-7 | NS09
+2015 | Arithmetic, Zeros, and Nodal Domains on the Sphere | https://doi.org/10.1007/s00220-015-2391-z | NS09
+2015 | The minimum numbers of nodal domains of spherical Grushin-harmonics | https://doi.org/10.1016/j.na.2015.04.011 | NS09
+2016 | On the Number of Nodal Domains of Toral Eigenfunctions | https://doi.org/10.1007/s00023-016-0476-7 | NS09,NS16
+2016 | The Number of Nodal Components of Arithmetic Random Waves | https://doi.org/10.1093/imrn/rnw226 | NS09,NS16
+2016 | Asymptotic Laws for the Spatial Distribution and the Number of Connected Components of Zero Sets of Gaussian Random Functions | https://doi.org/10.15407/mag12.03.205 | NS09
+2016 | Betti numbers of random real hypersurfaces and determinants of random symmetric matrices | https://doi.org/10.4171/jems/601 | NS09
+2016 | Number of nodal domains and singular points of eigenfunctions of negatively curved surfaces with an isometric involution | https://doi.org/10.4310/jdg/1452002877 | NS09
+2016 | Universal Components of Random Nodal Sets | https://doi.org/10.1007/s00220-016-2595-x | NS09
+2016 | Quantitative Quantum Ergodicity and the Nodal Domains of Hecke–Maass Cusp Forms | https://doi.org/10.1007/s00220-016-2694-8 | NS09
+2017 | The complexity of spherical $p$-spin models—A second moment approach | https://doi.org/10.1214/16-aop1139 | NS09,NS16
+2017 | Volume distribution of nodal domains of random band-limited functions | https://doi.org/10.1007/s00440-017-0813-x | NS09,NS16
+2017 | Betti numbers of random nodal sets of elliptic pseudo-differential operators | https://doi.org/10.4310/ajm.2017.v21.n5.a2 | NS09
+2017 | Fluctuations of the total number of critical points of random spherical harmonics | https://doi.org/10.1016/j.spa.2017.02.013 | NS09
+2017 | Nodal domains of Maass forms, II | https://doi.org/10.1353/ajm.2017.0035 | NS09
+2018 | Topology and Nesting of the Zero Set Components of Monochromatic Random Waves | https://doi.org/10.1002/cpa.21795 | NS09,NS16
+2018 | Variance of the volume of random real algebraic submanifolds | https://doi.org/10.1090/tran/7478 | NS09,NS16
+2018 | Tilings, packings and expected Betti numbers in simplicial complexes | https://doi.org/10.48550/arxiv.1806.05084 | NS09,NS16
+2018 | A quantitative central limit theorem for the Euler–Poincaré characteristic of random spherical eigenfunctions | https://doi.org/10.1214/17-aop1245 | NS09
+2018 | Exponential Concentration for Zeroes of Stationary Gaussian Processes | https://doi.org/10.1093/imrn/rny277 | NS09
+2018 | Expected number of nodal components for cut‐off fractional Gaussian fields | https://doi.org/10.1112/jlms.12190 | NS09,NS16
+2018 | Betti Numbers of Gaussian Excursions in the Sparse Regime | https://doi.org/10.48550/arxiv.1807.11018 | NS16
+2019 | Variance of the volume of random real algebraic submanifolds II | https://doi.org/10.1512/iumj.2019.68.7830 | NS16
+2019 | Counting nodal components of boundary-adapted arithmetic random waves | None | NS09,NS16,Roz
+2019 | Sup-Norm and Nodal Domains of Dihedral Maass Forms | https://doi.org/10.1007/s00220-019-03335-5 | NS09
+2020 | A covariance formula for topological events of smooth Gaussian fields | https://doi.org/10.1214/20-aop1438 | NS16
+2020 | Fluctuations in the number of nodal domains | https://doi.org/10.1063/5.0018588 | NS09,NS16
+2020 | A second moment bound for critical points of planar Gaussian fields in shrinking height windows | https://doi.org/10.1016/j.spl.2020.108698 | BMR20
+2020 | New conformal bootstrap solutions and percolation models on the torus | https://doi.org/10.70675/2ff88844z7743z403fza756z6f22de2731d6 | BMR20
+2020 | Planck-scale number of nodal domains for toral eigenfunctions | https://doi.org/10.1016/j.jfa.2020.108663 | NS16
+2020 | Lower bounds for the number of nodal domains for sums of two distorted plane waves in non-positive curvature | https://doi.org/10.4310/ajm.2020.v24.n3.a2 | NS09,NS16
+2020 | Asymptotics for the Expected Number of Nodal Components for Random Lemniscates | https://doi.org/10.1093/imrn/rnaa146 | NS09,NS16
+2020 | Asymptotics for the Nodal Components of Non-Identically Distributed Monochromatic Random Waves | https://doi.org/10.1093/imrn/rnaa178 | NS09,NS16
+2020 | Topology of the Nodal Set of Random Equivariant Spherical Harmonics on 𝕊3 | https://doi.org/10.1093/imrn/rnz348 | NS16
+2020 | Direction distribution for nodal components of random band-limited functions on surfaces | https://doi.org/10.1090/tran/8153 | NS09,NS16
+2020 | Bounding the number of nodal domains of eigenfunctions without singular points on the square | https://doi.org/10.1007/s11856-020-2021-0 | NS09
+2021 | Roots of Kostlan polynomials: moments, strong Law of Large Numbers and Central Limit Theorem | https://doi.org/10.5802/ahl.113 | NS16
+2021 | Central Limit Theorem for the number of real roots of Kostlan Shub Smale random polynomial systems | https://doi.org/10.1353/ajm.2021.0026 | NS16
+2021 | On the expected Betti numbers of the nodal set of random fields | https://doi.org/10.2140/apde.2021.14.1797 | NS16
+2021 | Fluctuations of nodal sets on the 3-torus and general cancellation phenomena | https://doi.org/10.30757/alea.v18-43 | Roz
+2021 | The defect of toral Laplace eigenfunctions and arithmetic random waves | https://doi.org/10.1088/1361-6544/ac17c8 | NS16
+2022 | Small Scale CLTs for the Nodal Length of Monochromatic Waves | https://doi.org/10.1007/s00220-022-04422-w | NS16
+2022 | Fluctuations of the number of excursion sets of planar Gaussian fields | https://doi.org/10.2140/pmp.2022.3.105 | BMR20,NS09,NS16
+2022 | Central Limit Theorem for the volume of the zero set of Kostlan-Shub-Smale random polynomial systems | https://doi.org/10.1016/j.jco.2022.101668 | NS16
+2023 | Spectral Multiplicity and Nodal Domains of Torus-Invariant Metrics | https://doi.org/10.1093/imrn/rnad102 | NS09,NS16
+2023 | Concentration of the number of intersections of random eigenfunctions on flat tori | https://doi.org/10.1090/proc/16396 | NS09,Roz
+2023 | Asymptotics for the critical level and a strong invariance principle for high intensity shot noise fields | https://doi.org/10.1214/22-aihp1303 | NS16
+2023 | Asymptotic Nodal Length and Log-Integrability of Toral Eigenfunctions | https://doi.org/10.1007/s00220-023-04752-3 | NS16
+2024 | A central limit theorem for the number of excursion set components of Gaussian fields | https://doi.org/10.1214/23-aop1672 | BMR20,NS16
+2024 | Exponential concentration for the number of roots of random trigonometric polynomials | https://doi.org/10.1214/23-aihp1366 | NS09
+2024 | Upper estimates for the expected Betti numbers of random subcomplexes | https://doi.org/10.1016/j.topol.2024.109010 | NS09,NS16
+2024 | Existence of real algebraic hypersurfaces with many prescribed components | https://doi.org/10.4310/mrl.250210224623 | NS09
+2025 | Quantitative CLTs in deep neural networks | https://doi.org/10.1007/s00440-025-01360-1 | NS16
+2025 | Fluctuations of the Nodal Number in the Two-Energy Planar Berry’s Random Wave Model | https://doi.org/10.30757/alea.v22-01 | NS16
+2025 | Concentration of the number of real roots of random polynomials | https://doi.org/10.1214/25-ejp1383 | NS09,NS16,Roz
+2025 | A covariance formula for the number of excursion set components of Gaussian fields and applications | https://doi.org/10.1214/23-aihp1430 | BMR20,NS16
+2025 | The giant component of excursion sets of spherical Gaussian ensembles: existence, uniqueness, and volume concentration | https://doi.org/10.1007/s00440-025-01367-8 | NS16
+2025 | Asymptotic Betti numbers of random subcomplexes | https://doi.org/10.1016/j.topol.2025.109476 | NS09,NS16
+2025 | Nodal Count for Orthogonally Invariant Ensembles | https://doi.org/10.48550/arxiv.2511.02784 | NS09
+2025 | GL(n,Zp)-invariant Gaussian measures on the space of p-adic polynomials | https://doi.org/10.1214/25-ejp1325 | NS09
+2026 | Concentration for the nodal component count of Gaussian Laplace eigenfunctions | https://doi.org/10.1214/25-aihp1574 | NS09,NS16,Roz
+2026 | Three central limit theorems for the unbounded excursion component of a Gaussian field | https://doi.org/10.1214/25-aap2228 | BMM25,NS16
+2026 | Functional central limit theorem for topological functionals of Gaussian critical points | https://doi.org/10.1214/26-aap2333 | NS16
+2026 | Statistics on Yau's conjecture: Variance asymptotics | https://doi.org/10.48550/arxiv.2607.09946 | NS16
+2026 | Three quantitative central limit theorems for the unbounded excursion component of a Gaussian field | https://doi.org/10.48550/arxiv.2610.37240 | BMR20,NS16
+2026 | On the number of nodal domains of homogeneous caloric polynomials | https://doi.org/10.5802/ahl.266 | NS09
+2026 | Central limit theorem for real zeros of random Weyl polynomials with general coefficients | https://doi.org/10.48550/arxiv.2609.06754 | NS09
+2026 | A quantitative CLT for the zeros of random trigonometric polynomials | https://doi.org/10.48550/arxiv.2610.16986 | BMR20
+2026 | Zeros of Melnikov functions for periodically perturbed Hamiltonian systems with random coefficients | https://doi.org/10.48550/arxiv.2610.33620 | NS16
+2026 | On Nests and Large Components of Random Real Algebraic Curves | https://doi.org/10.48550/arxiv.2604.18350 | NS09
+2026 | Asymptotics of the Number of Components of Random Polynomial Lemniscates | https://doi.org/10.48550/arxiv.2605.29095 | NS09

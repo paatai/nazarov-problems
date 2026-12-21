@@ -1,0 +1,13 @@
+== F. off-grid minima: min sigma~_1 over 2<=|w|<=3 and 5<=|w|<=6 (angles 0..pi/4 step pi/720, radii step 0.01)
+cube L=2: min_s1(|w|>=2) ~ 0.0204 at |w|=2.00, angle=0.0deg; min_s1(|w|>=5) ~ 0.6541 at |w|=6.00, angle=0.0deg
+cube L=4: min_s1(|w|>=2) ~ 0.0171 at |w|=2.00, angle=0.0deg; min_s1(|w|>=5) ~ 0.8136 at |w|=6.00, angle=0.0deg
+cube L=8: min_s1(|w|>=2) ~ 0.0139 at |w|=2.00, angle=0.0deg; min_s1(|w|>=5) ~ 0.8227 at |w|=5.00, angle=0.0deg
+cube L=16: min_s1(|w|>=2) ~ 0.0120 at |w|=2.00, angle=0.0deg; min_s1(|w|>=5) ~ 0.7909 at |w|=5.00, angle=0.0deg
+cube L=32: min_s1(|w|>=2) ~ 0.0111 at |w|=2.00, angle=0.0deg; min_s1(|w|>=5) ~ 0.7715 at |w|=5.00, angle=0.0deg
+cube L=64: min_s1(|w|>=2) ~ 0.0106 at |w|=2.00, angle=0.0deg; min_s1(|w|>=5) ~ 0.7609 at |w|=5.00, angle=0.0deg
+ball L=2: min_s1(|w|>=2) ~ 0.0021 at |w|=2.00, angle=45.0deg; min_s1(|w|>=5) ~ 0.3266 at |w|=5.00, angle=45.0deg
+ball L=4: min_s1(|w|>=2) ~ 0.0056 at |w|=2.00, angle=45.0deg; min_s1(|w|>=5) ~ 0.6054 at |w|=5.00, angle=45.0deg
+ball L=8: min_s1(|w|>=2) ~ 0.0065 at |w|=2.00, angle=0.0deg; min_s1(|w|>=5) ~ 0.6403 at |w|=5.00, angle=0.0deg
+ball L=16: min_s1(|w|>=2) ~ 0.0067 at |w|=2.00, angle=0.0deg; min_s1(|w|>=5) ~ 0.6593 at |w|=5.00, angle=0.0deg
+ball L=32: min_s1(|w|>=2) ~ 0.0069 at |w|=2.00, angle=0.0deg; min_s1(|w|>=5) ~ 0.6674 at |w|=5.00, angle=0.0deg
+ball L=64: min_s1(|w|>=2) ~ 0.0070 at |w|=2.00, angle=0.0deg; min_s1(|w|>=5) ~ 0.6720 at |w|=5.00, angle=0.0deg

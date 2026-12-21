@@ -1,0 +1,7 @@
+== G. constructor Remark 8.8 [numerical]: min sigma~_1 over 1<=|w|<=2 and min sigma~_2 over 1<=|w|<=5 (angles 0..pi/4 step pi/360; radii step 0.01 resp. 0.02)
+cube L=16: min sigma1 (1<=|w|<=2) = 1.90e-04 at |w|=1.00; min sigma2 (1<=|w|<=5) = 0.1314 at |w|=1.00
+cube L=32: min sigma1 (1<=|w|<=2) = 1.75e-04 at |w|=1.00; min sigma2 (1<=|w|<=5) = 0.1281 at |w|=1.00
+cube L=64: min sigma1 (1<=|w|<=2) = 1.68e-04 at |w|=1.00; min sigma2 (1<=|w|<=5) = 0.1263 at |w|=1.00
+ball L=16: min sigma1 (1<=|w|<=2) = 1.05e-04 at |w|=1.00; min sigma2 (1<=|w|<=5) = 0.1514 at |w|=1.00
+ball L=32: min sigma1 (1<=|w|<=2) = 1.07e-04 at |w|=1.00; min sigma2 (1<=|w|<=5) = 0.1530 at |w|=1.00
+ball L=64: min sigma1 (1<=|w|<=2) = 1.09e-04 at |w|=1.00; min sigma2 (1<=|w|<=5) = 0.1544 at |w|=1.00
