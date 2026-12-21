@@ -117,3 +117,13 @@ It applies the required fixes F1–F4 of `audit_hostile_A.md` §5 and the option
 - §8 gives the sheet wording as recorded; the sheet is unchanged.
 
 **Confirmation requested 07:29 PT** from the hostile auditor (bc-06e3eeac), against version 1 at commit 407f3971.
+
+**Version 2 CONFIRMED** by the hostile auditor (bc-06e3eeac) at 07:38 PT: `audit_hostile_A.md` §"Version 2 confirmation" (file now md5
+de4488de…, 661 lines). It checked all 24 diff hunks between 407f3971 and 1277f3ed:
+- F1–F4 are applied correctly (F3 against the NS20 source, F4 against BMM25 §1.2.1, McA26 §1 and the BMM22 record);
+- R1–R8 and R10 are correct where applied (the R5 citation [Lif, Theorem 1.1] matches the sheet's citation for item (3) and is used in
+  no proof);
+- no statement changed and no new error was introduced;
+- the §8 LaTeX blocks are verbatim substrings of the sheet as recorded at d73f10a2.
+
+Target closed.

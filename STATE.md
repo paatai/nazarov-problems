@@ -230,7 +230,7 @@ Status at 2026-12-21 02:58 PT:
         VALID WITH FIXES (F1, F2 constructor file only; F3–F5, R10 sheet). Blind A bc-a902751e DONE 07:10 PT (md5 1d63efb6…,
         532 lines): V1, V2 VALID by the large-bump route, V1 NEW. VERIFIED 07:16 PT → N094 sheet item (4) (audit §7 blocks
         (a)–(i); §13 → §14 slip fixed). Constructor version 2 DONE 07:26 PT (md5 d32cf67f…, 1010 lines, F1–F4, R1–R8, R10);
-        confirmation requested from bc-06e3eeac 07:29 PT (against 407f3971);
+        CONFIRMED by bc-06e3eeac 07:38 PT. TARGET CLOSED;
       - rank 2, N095(b): lower tail at speed L^m for the trigonometric ensembles (m = 2 first), by a smooth spectral split
         f_L = f_χ + r with f_χ a q*W field on the flat torus of side 2πL, plus Plancherel–Pólya for r (bc-b8691219,
         `targets/trig-lower-tail/`, due 09:30 PT): constructor A DONE 06:20 PT (md5 711c5bd4…, 749 lines), PROVED — Theorem A
