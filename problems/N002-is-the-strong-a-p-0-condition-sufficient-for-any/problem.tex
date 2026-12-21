@@ -15,6 +15,7 @@
 \newtheorem*{problem*}{Problem}
 \newtheorem*{conjecture*}{Conjecture}
 \newtheorem*{question*}{Question}
+\newtheorem{theorem}{Theorem}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Z}{\mathbb{Z}}
@@ -32,7 +33,9 @@
 \noindent\textbf{Area:} Weighted inequalities, Bellman functions and dyadic analysis.\\
 \textbf{Source:} F.~L. Nazarov and S.~R. Treil, \emph{The hunt for a Bellman function: applications to estimates of singular integral operators and to other classical problems in harmonic analysis}, Algebra i Analiz \textbf{8} (1996), no.~5, 32--162 (Russian); English transl.\ in St.\ Petersburg Math.\ J.\ \textbf{8} (1997), no.~5; zbMATH 0873.42011 (no arXiv version, no DOI). Location: \S11.5.4 ``Final remarks'', item~3), p.~94 of the compiled archived \TeX{} draft \texttt{fulbel.tex} dated May~1, 1996 (page numbers refer to that compilation); the strong form of $(\mathcal A_{p,0})$ is introduced in \S11.4.\\
 \textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); answer: when $\dim E=\infty$, the condition is sufficient for a dimension-free part of the
+$A_\infty$ theory, but not for the imbedding theorem for which \cite{NT} introduces $(\mathcal A_{2,0})$; for $p=2$ the exact exponent of the loss is determined --- see
+Section~\ref{sec:our}.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -57,14 +60,105 @@ Let $\dim E=\infty$. Does the strong $(\mathcal A_{p,0})$ condition (alone, or t
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
 \item \emph{In the source.} The main theorem of \cite{NT} is the boundedness of the Hilbert transform on $L^p(W)$, $\dim E<\infty$, under $(\mathcal A_{p,q})$. For $\dim E=n<\infty$ the volume form and the strong form of $(\mathcal A_{p,0})$ are equivalent (\cite{NT}, \S11.5.4, item 2)), and they are used to build the Bellman function for $L^p(W)$. All constants depend on $n$: by item 1) the auxiliary function $\Xi'(x,x_1)$ ``behaves like $\gamma x^{-R}x_1^{-R}$ where $\gamma, R>0$ are some constants depending on $n=\dim E$ only''.
-\item \emph{Infinite-dimensional ``no-go'' results.} In infinite dimensions natural extensions fail: the dyadic Carleson embedding theorem fails for operator-valued measures \cite{NTV97}. Hyt\"onen, Li, Yang and Yuan \cite{HLYY} prove that every infinite-dimensional Banach space carries an operator-valued $A_p$ weight $V$ for which the Hilbert transform is unbounded on $L^p(V)$; on the positive side they show that a weak reverse H\"older inequality, which follows from the operator $A_p$ condition, suffices for the Besov and Triebel--Lizorkin theory.
-\item \emph{Positive results under other conditions.} Sufficient conditions for operator-weighted estimates in infinite dimensions: Pott \cite{Pott} (operator-weighted martingale transforms and the Hilbert transform), Aleman and Constantin \cite{AC} (Bergman projection with operator weights), Limani and Pott \cite{LP} (sparse Lerner operators in infinite dimensions). None of these papers uses the strong $(\mathcal A_{p,0})$ condition.
-\item \emph{Why UNCLEAR.} No work studying the strong $(\mathcal A_{p,0})$ condition in infinite dimensions was found, so nothing answers the question; but the question is open-ended (``sufficient for anything''), so it cannot be counted as a precise open problem either. Natural precise versions are: does strong $(\mathcal A_{p,0})$ imply the weak reverse H\"older property of \cite{HLYY}, or Pott's sufficient condition \cite{Pott}?
+\item \emph{The same condition in finite dimension.} Volberg \cite{V97} calls the strong $(\mathcal A_{p,0})$ condition $A_{p,\infty}$. For $\dim E<\infty$ he proves under it that the
+scalar weights $\rho_t(x)^p$ are $A_\infty$ and satisfy a reverse H\"older inequality, uniformly in $x$ (\cite{V97}, (3.12) and (3.13)), and an $L^q$ version of the imbedding
+theorem of \cite{NT} (\cite{V97}, Theorem~3.2).
+\item \emph{Infinite-dimensional ``no-go'' results.} In infinite dimensions natural extensions fail: the dyadic Carleson embedding theorem fails for operator-valued measures \cite{NTV97}. Gillespie, Pott, Treil and Volberg construct operator
+weights that satisfy $(\mathcal A_{2,2})$, for which a dyadic martingale transform \cite{Gi01} and the Hilbert transform \cite{Gi04} are unbounded. Hyt\"onen, Li, Yang and Yuan \cite{HLYY} prove that every infinite-dimensional Banach space carries an operator-valued $A_p$ weight $V$ for which the Hilbert transform is unbounded on $L^p(V)$; on the positive side they show that a weak reverse H\"older inequality, which follows from the operator $A_p$ condition, suffices for the Besov and Triebel--Lizorkin theory.
+\item \emph{Positive results under other conditions.} Sufficient conditions for operator-weighted estimates in infinite dimensions: Pott \cite{Pott} (operator-weighted martingale transforms and the Hilbert transform), Aleman and Constantin \cite{AC} (Bergman projection with operator weights), Limani and Pott \cite{LP} (sparse Lerner operators in infinite dimensions), Lauzon \cite{La07} (maximal functions and
+martingale transforms under a reverse H\"older condition). None of these papers uses the strong $(\mathcal A_{p,0})$ condition.
+\item \emph{Why UNCLEAR.} No work studying the strong $(\mathcal A_{p,0})$ condition in infinite dimensions was found, so nothing answers the question; but the question is open-ended (``sufficient for anything''), so it cannot be counted as a precise open problem either. Natural precise versions are: does strong $(\mathcal A_{p,0})$ imply the weak reverse H\"older property of \cite{HLYY}, or Pott's sufficient condition \cite{Pott}? Section~\ref{sec:our} answers both.
 \item \emph{Most recent confirmation of openness} (of the general area, not of this exact question): in 2026, Hyt\"onen, Li, Yang and Yuan write that ``much of what is known concerns `no go' theorems pointing to the failure of natural extensions of familiar results from finite dimensions, even in the supposedly simplest case of $p=2$ and a Hilbert space'' \cite{HLYY}.
 \end{itemize}
 
-\section{Our progress}
-No progress yet.
+\section{Our progress}\label{sec:our}
+verified (passed hostile audit and blind reconstruction)
+
+\begin{quote}
+\textbf{Answer.} When $\dim E=\infty$, the strong $(\mathcal A_{p,0})$ condition is sufficient for a dimension-free part of the $A_\infty$ theory, including estimates in $L^p(W)$
+(Theorem~\ref{thm:pos}). It is not sufficient for the imbedding theorem for which \cite{NT} introduces $(\mathcal A_{2,0})$; for $p=2$ we find the exact exponent of the loss
+(Theorem~\ref{thm:imb}). Of the two precise versions in Section~\ref{sec:prev}, the first has a positive answer and the second a negative one.
+\end{quote}
+Below $E$ is a separable Hilbert space, $1\le\dim E\le\infty$, and no constant depends on $\dim E$. The $A_2$ constant of $W$ is
+$\sup_I\|\langle W\rangle_I^{1/2}\langle W^{-1}\rangle_I^{1/2}\|^2$. For $Q\ge1$ put $\beta(Q)=\frac2\pi\arccos Q^{-1/2}\in[0,1)$.
+
+\begin{theorem}[$1<p<\infty$]\label{thm:pos}
+If the strong $(\mathcal A_{p,0})$ condition holds with constant $C$, then there are $s,\delta,C_1>0$, depending only on $p$ and $C$, such that for all intervals $I$, all $g$, and all scalar
+Carleson sequences ($\alpha_I\ge0$, $\sum_{J\subset I}\alpha_J\le|I|$; $I$, $J$ dyadic)
+\[
+\langle\rho\rangle_{I,p(1+s)}\le C_1\langle\rho\rangle_{I,p},\qquad \langle\rho^*\rangle_{I,\delta}\le C_1\langle\rho\rangle_{I,p}^*,\qquad
+\sum_I\alpha_I\bigl[\langle\rho\rangle_{I,p}^*(\langle g\rangle_I)\bigr]^q\le C_1\int_{\R}\rho_t^*(g(t))^q\,dt .
+\]
+On dyadic intervals the first and the third inequality are equivalent. The second one (for some $\delta>0$) is equivalent to the strong condition. Moreover, $(\mathcal A_{p,q})$ holds if and only if
+$\{\rho_t\}$ satisfies the strong $(\mathcal A_{p,0})$ condition and $\{\rho_t^*\}$ satisfies the strong $(\mathcal A_{q,0})$ condition.
+\end{theorem}
+
+Let $p=2$, let $\mathcal D$ be the family of dyadic subintervals of $[0,1)$, with Haar functions $h_I$ and $\operatorname{gen}(I)=\log_2(1/|I|)$, and let $K_N(W)$ be the best constant in the imbedding
+theorem for $N$ generations,
+\[
+\sum_{I\in\mathcal D,\ \operatorname{gen}(I)<N}\bigl\|\langle W\rangle_I^{-1/2}(\varphi,h_I)\bigr\|^2\le K_N(W)\int_0^1\|W(t)^{-1/2}\varphi(t)\|^2\,dt .
+\]
+By \cite{NT}, $\sup_NK_N(W)<\infty$ if $\dim E<\infty$ and $W$ satisfies $(\mathcal A_{2,0})$. Always $K_N(W)\le N$.
+
+\begin{theorem}[the imbedding theorem]\label{thm:imb}
+\begin{itemize}
+\item[(i)] If $W$ satisfies the strong $(\mathcal A_{2,0})$ condition on $\mathcal D$ with constant $C$, then $K_N(W)\le C_\varepsilon N^{\beta(C^2)+\varepsilon}$ for every
+$\varepsilon>0$, where $C_\varepsilon$ depends only on $C$ and $\varepsilon$. The exponent $\beta(C^2)=\frac2\pi\arccos\frac1C<1$ is best possible for every $C>1$, even if $W$ and $W^{-1}$
+both satisfy the condition with constant $C$.
+\item[(ii)] If $W$ has $A_2$ constant at most $Q>1$ on $\mathcal D$, then $K_N(W)$ and the norms on $L^2(W)$ of all Haar multipliers
+$f\mapsto\sum_{\operatorname{gen}(I)<N}\sigma_I(f,h_I)h_I$, $|\sigma_I|\le1$, are at most $C_QN^{\beta(Q)}$. Both orders are attained, for every $Q>1$, by $N\times N$ matrix weights.
+\item[(iii)] For every $Q>1$ there is one operator weight $W$ on $\ell^2$ with $A_2$ constant at most $Q$ on $\mathcal D$ and $K_N(W)\ge cN^{\beta(Q)}$ for all $N\ge4$. So the imbedding theorem
+fails for $W$, although $W$ and $W^{-1}$ satisfy the strong condition. For every $1<p<\infty$ the norms $\rho_t(x)=\|W(t)^{1/2}x\|$ satisfy $(\mathcal A_{p,q})$ on
+$\mathcal D$, but the Haar multiplier $\sigma_I=(-1)^{\operatorname{gen}(I)}$ is unbounded on the $L^p$ space with these norms.
+\item[(iv)] If only the scalar weights $(W(t)x,x)$, $x\in E$, are uniformly $A_\infty$, nothing is gained: $K_N(W)\ge(N+1)/2$ is possible for every $N$.
+\end{itemize}
+\end{theorem}
+
+\begin{theorem}[bases of Hilbert spaces; the main tool]\label{thm:bases}
+Let a Hilbert space be the direct sum of closed subspaces $\mathcal K_0,\dots,\mathcal K_{N-1}$, let $P_m$ be the projection onto
+$\mathcal K_0\dotplus\dots\dotplus\mathcal K_{m-1}$ along the other summands, and let $\|P_m\|\le b$ for $1\le m<N$, where $b>1$. Then
+$\|\sum x_k\|^2\le C_bN^{\beta(b^2)}\sum\|x_k\|^2$ for all $x_k\in\mathcal K_k$. A basis of an $N$-dimensional Hilbert space with $\max_m\|P_m\|\le b$ has unconditional constant
+at most $C_b'N^{1-\varepsilon}$, $\varepsilon=\frac2\pi\arcsin\frac1b$. Both exponents are best possible for every $b>1$.
+\end{theorem}
+
+\begin{proof}[Proof of the first bound]
+Let $\beta=\beta(b^2)$ and $r_0=(1-b^{-2})^{1/2}=\sin\frac{\pi\beta}2$. If $u\in\mathcal K_0\dotplus\dots\dotplus\mathcal K_{m-1}$ and $v\in\mathcal K_m\dotplus\dots\dotplus\mathcal K_{N-1}$, then
+$\|P_m\|\le b$ gives $|\langle v,u\rangle|\le r_0\|v\|\|u\|$. Parrott's lemma, applied diagonal by diagonal, gives an operator $X$ with $\|X\|\le r_0$ and
+$\langle Xv,u\rangle=\langle v,u\rangle$ for all such $u$, $v$, $m$. So the form $\tau(v,u)=\langle(1-X)v,u\rangle$ vanishes for $v\in\mathcal K_l$, $u\in\mathcal K_k$, $k<l$, and
+$|\tau(a,a)-\|a\|^2|\le r_0\|a\|^2$ for all $a$. Let $a=\sum x_k$ and $\phi(z)=\sum_{l\le k}z^{k-l}\tau(x_l,x_k)$. If $|z|=1$, then $\phi(z)=\tau(a_z,a_z)$ with
+$a_z=\sum z^{-l}x_l$, so $|\arg\phi(z)|\le\pi\beta/2$ or $\phi(z)=0$. By the Poisson formula the same holds for $|z|<1$, and $\phi$ has no zero there unless $\phi\equiv0$. The
+Schwarz--Pick inequality for $\phi^{1/\beta}$ gives $|\phi(r)|\le|\phi(0)|\bigl(\frac{1+r}{1-r}\bigr)^\beta$, and $|\phi(0)|\le(1+r_0)\sum\|x_k\|^2$. Take $r=1-\frac1N$. Polarization, applied to
+$r^kx_k$ and $r^{-k}x_k$, removes the powers of $r$ and costs a factor $2e$. So $(1-r_0)\|a\|^2\le|\tau(a,a)|\le2e(1+r_0)(2N)^\beta\sum\|x_k\|^2$.
+\end{proof}
+
+\noindent\emph{Idea of the proof of Theorem~\ref{thm:imb}.} If $W$ has $A_2$ constant $Q$, Theorem~\ref{thm:bases} applies in $L^2(W)$ to the generations of the Haar system, with $b^2=Q$. Under the
+strong $(\mathcal A_{2,0})$ condition alone the $P_m$ need not be uniformly bounded on $L^2(W)$. But the scalar weights $\rho_t^*(y)^{-2}$ are uniformly $A_\infty$, and this gives
+$\|P_m\|^2\le(1+\eta)C^2$ in the norm $\bigl(\|f\|_{L^2(W)}^2+M_\eta\sum_I(\langle W\rangle_If_I,f_I)\bigr)^{1/2}$, $f=\sum f_Ih_I$, for every $\eta>0$. The extremal weights are $W(t)=D(t)GD(t)$:
+$D(t)$ is the diagonal matrix of the first $N$ Rademacher functions, and $G$ is the Gram matrix of $e^{iks}$, $0\le k<N$, in $L^2(|\cot\frac s2|^{\beta}ds)$. Lacunary exponentials
+in place of the Rademacher functions give the next theorem.
+
+\begin{theorem}[all intervals; growth in the dimension]\label{thm:dim}
+For all $\beta\in(0,1)$, $\varepsilon>0$ and $n\ge2$ there is an $n\times n$ matrix weight $W$ on $\R$ whose $A_2$ constant over all intervals is at most
+$(1+\varepsilon)\frac{1+\sin(\pi\beta/2)}{1-\sin(\pi\beta/2)}$ and for which the Hilbert transform on $L^2(W)$ has norm at least $n^\beta/\pi$. So for every bound larger than $1$ on the $A_2$
+constant the norm can grow like a positive power of $n$.
+\end{theorem}
+
+\noindent\emph{What was known.} The first inequality of Theorem~\ref{thm:pos} is (3.13) in \cite{V97}, with a proof that does not use $\dim E<\infty$. It settles the first precise version in
+Section~\ref{sec:prev}; the dual inequality in \cite{HLYY} follows in the same way from the strong condition for $\{\rho_t^*\}$. If $\dim E<\infty$, the second inequality and its equivalence with
+the condition are in \cite[Proposition~4.1]{BHYY}. For the second version use the weights of
+\cite{Gi04,HLYY}: they satisfy $(\mathcal A_{2,2})$, hence both strong conditions, but not Pott's condition, because the Hilbert transform is unbounded. The unbounded martingale transforms of
+\cite{Gi01} imply that the imbedding theorem fails for some $W$ with $(\mathcal A_{2,2})$; the rates are new. The earlier lower bounds for the growth in $n$ were logarithmic \cite{Gi01,Gi04}.
+In Theorem~\ref{thm:bases}, \cite{MS65} has a non-sharp $\varepsilon$ of order $b^{-2}$, and the extremal basis is in \cite[\S4]{Ni14}, where it is called ``still unclear'' whether the sharp
+$\varepsilon$ has order $b^{-2}$ or $b^{-1}$; we found no later answer. The number $\frac2\pi\arccos\frac1b$ and its extremality for bases of exponentials in weighted
+$L^2$ spaces are in \cite{KLM02}, and the growth for power weights is in \cite{An23}; so the sharpness half of Theorem~\ref{thm:bases} combines known facts, and its new part is the upper
+bound with the sharp exponent for all bases and direct sums. As far as we can tell, the exponents in Theorem~\ref{thm:imb}, this upper bound and the power growth in
+Theorem~\ref{thm:dim} are new.
+
+\noindent\emph{Open:} upper bounds for $p\ne2$ in Theorem~\ref{thm:imb}; the exact growth in $n$; which operator weights admit the imbedding theorem.
+
+\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+
+\noindent Audit record: \texttt{targets/strong-ap0-infinite/AUDIT.md}.
 
 \begin{thebibliography}{99}
 \bibitem{NT} F.~L. Nazarov and S.~R. Treil, \emph{The hunt for a Bellman function: applications to estimates of singular integral operators and to other classical problems in harmonic analysis}, Algebra i Analiz \textbf{8} (1996), no.~5, 32--162 (Russian); English transl.\ in St.\ Petersburg Math.\ J.\ \textbf{8} (1997), no.~5.
@@ -73,5 +167,14 @@ No progress yet.
 \bibitem{Pott} S.~Pott, \emph{A sufficient condition for the boundedness of operator-weighted martingale transforms and Hilbert transform}, Studia Math.\ \textbf{182} (2007), 99--111; DOI 10.4064/sm182-2-1.
 \bibitem{AC} A.~Aleman and O.~Constantin, \emph{The Bergman projection on vector-valued $L^2$-spaces with operator-valued weights}, J. Funct.\ Anal.\ \textbf{262} (2012), 2359--2378; DOI 10.1016/j.jfa.2011.12.005.
 \bibitem{LP} A.~Limani and S.~Pott, \emph{Sparse Lerner operators in infinite dimensions}, arXiv:2103.17005 (2021).
+\bibitem{V97} A.~Volberg, \emph{Matrix $A_p$ weights via $S$-functions}, J. Amer.\ Math.\ Soc.\ \textbf{10} (1997), no.~2, 445--466; DOI 10.1090/S0894-0347-97-00233-6.
+\bibitem{Gi01} T.~A. Gillespie, S.~Pott, S.~Treil and A.~Volberg, \emph{Logarithmic growth for matrix martingale transforms}, J. London Math.\ Soc.\ (2) \textbf{64} (2001), no.~3, 624--636; DOI 10.1112/S0024610701002599.
+\bibitem{Gi04} T.~A. Gillespie, S.~Pott, S.~Treil and A.~Volberg, \emph{Logarithmic growth for weighted Hilbert transforms and vector Hankel operators}, J. Operator Theory \textbf{52} (2004), 103--112.
+\bibitem{BHYY} F.~Bu, T.~Hyt\"onen, D.~Yang and W.~Yuan, \emph{New characterizations and properties of matrix $A_\infty$ weights}, Acta Math.\ Sin.\ (Engl.\ Ser.) \textbf{42} (2026), no.~3, 687--722; DOI 10.1007/s10114-025-5143-9; arXiv:2311.05974.
+\bibitem{La07} M.~Lauzon, \emph{Maximal functions and Calder\'on--Zygmund theory for vector-valued functions with operator weights}, Indiana Univ.\ Math.\ J.\ \textbf{56} (2007), no.~4, 1723--1748; DOI 10.1512/iumj.2007.56.2916.
+\bibitem{MS65} C.~A. McCarthy and J.~Schwartz, \emph{On the norm of a finite Boolean algebra of projections, and applications to theorems of Kreiss and Morton}, Comm.\ Pure Appl.\ Math.\ \textbf{18} (1965), 191--201; DOI 10.1002/cpa.3160180118.
+\bibitem{Ni14} N.~Nikolski, \emph{Sublinear dimension growth in the Kreiss matrix theorem}, St.\ Petersburg Math.\ J.\ \textbf{25} (2014), no.~3, 361--396; DOI 10.1090/S1061-0022-2014-01295-2.
+\bibitem{KLM02} N.~J. Kalton and C.~Le Merdy, \emph{Solution of a problem of Peller concerning similarity}, J. Operator Theory \textbf{47} (2002), no.~2, 379--387.
+\bibitem{An23} J.~L. Ansorena, \emph{Fourier coefficients of functions in power-weighted $L_2$-spaces and conditionality constants of bases in Banach spaces}, Proc.\ Roy.\ Soc.\ Edinburgh Sect.~A \textbf{153} (2023), no.~3, 784--810; DOI 10.1017/prm.2022.16; arXiv:2109.09643.
 \end{thebibliography}
 \end{document}

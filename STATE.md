@@ -22,6 +22,7 @@ Status at 2026-12-21 14:27 PT:
 - Verified this run (hostile audit + blind reconstruction; recorded on the sheets, in problems.yaml and in each AUDIT.md):
   - N081, red → green: the double logarithm is removed from the local asymmetry bound (`targets/local-asymmetry-sharp/`, 14:26 PT).
   - N083, half → green: question (a), the wavelength is the slowest scale (same target, 14:26 PT).
+  - N002, red → green: the strong (A_{p,0}) condition in infinite dimensions; what it gives, and the sharp power loss in the imbedding theorem (`targets/strong-ap0-infinite/`, 15:39 PT).
   - N194, red → green: negative answer to the question of Lyons and Schramm in a strong form (`targets/invariant-colouring-gap/`, 14:20 PT).
   - N155, red → green: Conjecture 7.1 of Nazarov–Peherstorfer–Volberg–Yuditskii with the right-hand side sgn(x)|x|^p (`targets/bernstein-extremal-structure/`, 14:20 PT).
   - N100, red → half: a localization of Tolsa's theorem (`targets/lin-boundary-uniqueness/`).

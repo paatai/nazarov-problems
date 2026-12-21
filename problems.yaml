@@ -42,7 +42,7 @@ problems:
   year: 1996
   literature_status: UNCLEAR
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — answer: in infinite dimensions the strong (A_{p,0}) condition is sufficient for a dimension-free part of the A_infinity theory, but not for the imbedding theorem for which Nazarov and Treil introduce it; the question was not posed in a precise form, and both precise versions on the sheet are answered (the weak reverse Hölder property: yes; Pott''s sufficient condition: no). Positive part: a reverse Hölder inequality, its dual form and a weighted Carleson imbedding theorem with constants that do not depend on the dimension. Negative part, p = 2: over N dyadic generations the constant of the imbedding theorem is at most C_eps N^(beta+eps), beta = (2/pi) arccos(1/C) with C the constant of the condition, and the exponent is sharp for every C > 1; under the A_2 condition with constant Q the order is exactly N^beta, beta = (2/pi) arccos(Q^(−1/2)), also for the norms of Haar multipliers. The main tool is the sharp exponent for direct sums of subspaces of a Hilbert space: a basis of an N-dimensional space whose partial sum projections have norm at most b has unconditional constant at most C N^(1−eps), eps = (2/pi) arcsin(1/b), and this is best possible; Nikolski (2014) had called the order of eps in b unclear. For matrix weights of size n with A_2 constant close to 1 the norm of the Hilbert transform can grow like a positive power of n (the earlier lower bounds were logarithmic). New as far as we can tell are the exponents, the upper bound for bases and the power growth; that the imbedding theorem fails for some operator weights follows from known examples of Gillespie, Pott, Treil and Volberg. Open: upper bounds for p ≠ 2, the exact growth in n, and which operator weights admit the imbedding theorem'
   openness_file: catalog/openness/A1_bellman.md
   status_refs:
   - label: 'T. Hytönen, Y. Li, D. Yang, W. Yuan, arXiv preprint (2026); related: operator-valued A_p weights in infinite dimensions (H unbounded; weak reverse Hölder)'
@@ -50,6 +50,20 @@ problems:
     locator: Thm 10.1; Prop. 5.1
   - label: 'S. Pott, Studia Math. 182 (2007); related: a sufficient condition for operator-weighted martingale transforms and H'
     url: https://doi.org/10.4064/sm182-2-1
+  target: strong-ap0-infinite
+  progress: full
+  result: solved
+  short_title: 'The strong (A_{p,0}) condition in infinite dimensions — what it gives, and the sharp power loss N^β in the imbedding theorem; sharp exponent for unconditional constants of bases of Hilbert spaces'
+  keywords:
+  - operator weights
+  - matrix weights
+  - A_infinity condition
+  - Carleson imbedding theorem
+  - Haar multipliers
+  - unconditional bases
+  - Hilbert transform
+  recorded: '2026-12-21 15:39 PT'
+  recorded_commit: ''
 - id: N003
   slug: matrix-jones-factorization-and-rubio-de-francia
   title: matrix Jones factorization and Rubio de Francia extrapolation
