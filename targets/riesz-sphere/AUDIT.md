@@ -95,3 +95,20 @@ directly reproduce the output digit for digit.
 - Remark 12 (the matching lower bound (1+ρ_m(s)²)^{1/2} within the sphere class) is pending. This target's blind proved it
   independently (B6, Theorem 7.1). The hostile auditor, who could not see the blind, has been asked to adjudicate B6;
   the lower bound will be recorded only if it confirms.
+
+## Adjudication of blind A on B6 by the hostile auditor (2026-12-21 02:29 PT)
+`audit_hostile_A.md` now has md5 0cdabd6c… (365 lines), with the section "Adjudication of blind A on B6 (2026-12-21
+02:28 PT)" appended by bc-b4be13c2 at the coordinator's request.
+- The blind's Theorem 7.1 (B6) is a CORRECT AND COMPLETE proof of C_sph(m,d,s) ≥ (1+ρ_m(s)²)^{1/2} for m ≥ 2,
+  d ≥ m+1, 1 < s < m, inside the sphere class. No gap and no fix are required.
+- The imports [H](c),(d), [Tr] and [Sh](a) are used within their hypotheses. The reflection symmetry H∘J = J∘H is proved
+  inline. The auditor re-derived the blind's Lemmas 2.4(d), 2.5, (★), (T) and 1.1(c), and checked Steps 1–5.
+- The auditor reproduced four rows of the §8.3 table by its own nested quadrature.
+- **Doubly verified:** the lower bound now has hostile-audited proofs (the sphere-carried variant of riesz-max-principle
+  Thm 4.7, audited there and here) and an independent blind proof (Theorem 7.1). The earlier "record the upper bound only"
+  is withdrawn. Remark 12's remaining fixes concern provenance only.
+
+## Coordinator verdict, updated (2026-12-21 02:29 PT)
+**VERIFIED, including Remark 12 (sharpness).** Added to item (F) of the N047 sheet: for every 1 < s < m the best constant
+for fσ on round m-spheres is at least (1+ρ_m(s)²)^{1/2}. So for m−1 ≤ s < m, s > 1, it is of exact order (m−s)^{−1} as
+s ↑ m. N047 stays half; disks unchanged.

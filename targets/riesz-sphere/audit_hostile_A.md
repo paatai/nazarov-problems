@@ -315,3 +315,51 @@ relative error ≤ 2.4·10^{−8} (|ξ| ≤ 300). A first planar version without
   lists the general case as open). Known ingredients, to be credited: BDS 2014 Theorem 5 (scalar sphere maximum
   principle, which contains the scalar half of Proposition 11), the Kelvin/stereographic transform of Riesz potentials
   (M. Riesz 1938; BDS (54)-(57)), ENV14 §5 (growth lemma, m = 2) and §17 (in-plane maximum principle, compact support).
+
+## Adjudication of blind A on B6 (2026-12-21 02:28 PT)
+
+Read at the coordinator's request, after this audit closed: `blind_statements_A.md` (B6, line 68),
+`blind_reconstruction_A.md` (md5 29c99fd3a55d1733181db3caa2a50e78) §0.2, Lemma 1.1, §2 (Lemmas 2.1-2.5, used by §7),
+§7, §8.3, §9; `code_blind_A/b6_check.py` and `b6_check.txt`; the paper's Section 4 (main.tex lines 332-399).
+
+**1. Theorem 7.1 is a correct and complete proof** of C_sph(m,d,s) ≥ (1+ρ_m(s)²)^{1/2} for m ≥ 2, d ≥ m+1, 1 < s < m,
+inside the sphere class. No gap, no fix required. Checked by hand:
+* Imports: [H](c),(d), [Tr] and [Sh](a) hold for m ≥ 1, 0 < s < m in ℝ^{m+1} ⊃ ℝ^m×{0} (main.tex line 334) and are used
+  there (V ≅ ℝ^{m+1}, Π = ℝ^m×{0}); c_F > 0 is [Sh](a). H(−e_N) = N_0e_N uses H∘J = J∘H for J: x_N ↦ −x_N; this is not
+  in [H](b) as stated but follows from the definition of H (J fixes the plane, K∘J = J∘K), as the blind shows inline.
+* Class: ν_ε has a continuous compactly supported density on L, so Lemma 2.4(d) gives κ_ε ∈ 𝒮 and ν_{κ_ε,p} = ν_ε
+  (ι∘ι = id); σ + bκ_ε has density ≥ 1, so its support is S.
+* Lemma 2.5 (U), (★), (T) re-derived: |x'−ιy|^{1−s}|ιy−p|^{s−1} = |ιx'−y|^{1−s}|ιx'−p|^{s−1}; Dι = λ(I−2nn^T) is
+  symmetric; the Π-part of z−p is z−x0. The C¹ potentials come from Lemma 1.1(c) (segments are null since β = m > 1).
+* Step 1: κ_ε(S) ≤ 2^{1−s}|S^{m−1}|ε^s/s; sup_L U_{ν_ε} ≤ |S^{m−1}|ε is a correct use of the Hardy-Littlewood inequality
+  (|ξ'−y|^{1−s} has rearrangement |y|^{1−s} because s > 1); far region |y−x0| ≥ √2. Step 2: (T) solved for Q_zT, with
+  |F_{ν_ε}(z)| ≤ c_F·g(ε log(|z−x0|/r0)) + η(ε) and g = 0 for |z−x0| ≥ ε. Step 3: T_{κ_ε} ⊥ y on S, so there is no
+  cross term. Step 4: x_ε = ι((1−r0)e_N) = ((2+r0)/(2−r0))e_N lies outside S; the e_N-component of (★) with n = e_N
+  gives −e_N·R^sκ_ε(x_ε) ≥ 4^{−s}(2−r0)^{s+1}(N_0 − η(ε)) (U_{ν_ε} ≥ 0), and −e_N·R^sσ(x_ε) → A. Signs correct.
+  Step 5: B = b2^{1−s}c_F is fixed, and the limit (A+ρB)/(A²+B²)^{1/2} equals (1+ρ²)^{1/2} at B = ρA.
+* §9 weakest points: 1 (imports, ε bookkeeping) and 4 (C¹ potentials for (★)) are covered above; 2, 3 and 5 do not
+  concern B6 (B2; unbounded supports, whereas ν_ε has compact support; the endpoint s = m−1 of Lemma 1.3).
+* Numerics: the §8.3 table agrees with `b6_check.txt` to all printed digits, and the code implements the stated density
+  f̃(θ) = (2tan(θ/2))^{s−2}g(ε log(2tan(θ/2)/r0))(2/cos(θ/2))^{1−s}cos(θ/2)^{−4} (re-derived here) and the point x_ε.
+  A scratch check (nested adaptive quadrature in (θ,φ), with neither the closed forms nor the inversion identities;
+  not saved, because only this section may be written) reproduces Λ/A, |R^sμ^ε(x_ε)|/A and the ratio to all printed
+  digits at (s,ε) = (1.5,0.5): 3.19975, 5.16490, 1.61416; (1.5,0.25): 3.04027, 6.34844, 2.08811; (1.8,0.1): 7.49111,
+  29.91853, 3.99387; (1.2,0.05): 2.06219, 4.20110, 2.03720. The convergence in ε is slow; this is evidence only.
+
+**2. Doubly verified: yes.** The lower bound C_sph(m,d,s) ≥ (1+ρ_m(s)²)^{1/2} for 1 < s < m (the range claimed in
+Remark 12) now has a hostile-audited proof (the sphere-carried variant of riesz-max-principle constructor_A Thm 4.7:
+that target's hostile audit and my re-check above) and an independent blind reconstruction (blind A Thm 7.1, a
+different construction made from the statements only), which I have also checked line by line. The upper bound
+C_sph(m,d,s) = O((m−s)^{−1}) is Theorem 9 (C_θ = O(ρ_m(s)) and C_1(d,s) explicit and bounded in s; VALID above) and
+B1 of the same blind reconstruction (C_sph ≤ 2^{s+1}ρ_m(s) + 2^s; not audited by me). So **C_sph(m,d,s) ≍ (m−s)^{−1}
+as s ↑ m (fixed m ≥ 2, d ≥ m+1) can be recorded**, with the explicit lower bound (1+ρ_m(s)²)^{1/2} for all 1 < s < m.
+
+**Effect on my Remark 12 verdict.** It stays VALID WITH FIXES, but the fixes now concern provenance only, and "record
+the upper bound only" (STATUS line and Verdicts above, left unchanged) is withdrawn. Fixes 1-3 above are replaced by:
+1. Remark 12 heading: replace "[proved, importing riesz-max-principle constructor_A Thm 4.7, VERIFIED in that target's
+   AUDIT.md]" by "[proved, importing the sphere-carried proof of riesz-max-principle constructor_A Thm 4.7
+   (hostile-audited there and here); independently reconstructed in this target's blind reconstruction A,
+   Theorem 7.1]".
+2. Ledger row R12: keep "[proved]"; in the source column replace "(passed hostile audit; see the caution in
+   Remark 12)" by "(passed hostile audits); blind reconstruction A Thm 7.1 (independent proof)".
+3. §8, item (F): no change needed; its sentence on the order (m−s)^{−1} is now correct as written.
