@@ -260,7 +260,11 @@ Status at 2026-12-21 02:58 PT:
         Hostile audit A DONE 08:54 PT (md5 4bac531a…, 753 lines): VALID WITH FIXES (F1 Lemma K volume bound for s ≤ π/2, F2 domains
         vs components for BMW, F3 ν(ℓ) ∈ [0, ∞] under weaker hypotheses, F4 Theorem 4(a) constants, F5 Kac–Rice step of 4(b) (then
         [proved]), F6 drop "no decay of correlations", F7 Lemma K is standard, F8 sheet text, F9 Remark 7.5). Items (1), (8), (11)
-        keep "new as far as we can tell". Version 2 requested 08:59 PT; open: blind A, version 2, verdict;
+        keep "new as far as we can tell". Version 2 requested 08:59 PT. Blind A DONE 09:05 PT (md5 033a82cf…, 657 lines): Z1–Z6
+        VALID (own proofs; Z5(b) unconditional by a Gauss-map bound and a co-area first-moment bound). New credit: Hegde
+        arXiv:2612.12353 (Dec 2026; Lemma 4.1 restriction estimate ~ (CM); Theorem 1.3 critical-point holes give special cases
+        of Theorem 4(b)) and Lakshmi Priya Theorem 1.8 / Lemma 5.1; sent to the constructor for version 2 at 09:07 PT. Open:
+        version 2, its confirmation, verdict;
       - rank 3, N095(b): upper tail at speed L and large components at speed L^2 (m = 2) or L^{m/(m−1)} (m ≥ 3) for the
         trigonometric ensembles (bc-d873605b, `targets/trig-upper-tail/`, due 10:00 PT): constructor A DONE 06:20 PT (md5
         9e7f096c…, 409 lines), PROVED — Theorem A (speed L, every m ≥ 2, cube and ball), Theorem B (N^{≥δ}, speed L^{m/(m−1)}); B⁺

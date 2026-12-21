@@ -107,6 +107,44 @@ Optional remarks R1–R11 (constant slips and citations). R9 confirms the scale-
 - Items (1), (8) and (11) keep "new as far as we can tell"; replacement credit lines and sheet items are in the audit's §7.
 - Limitation: no forward-citation screen (rate-limited); 24 arXiv-API queries and source reading.
 
-**Version 2 requested 08:59 PT** from the constructor (bc-eef35e70): F1–F9 and the accepted remarks. **Open:** blind reconstruction A
-(bc-c433fae5); constructor version 2; then the coordinator verdict and the credit changes to items (1), (8), (11) and (15) (the
-latter is the open point O1 of `kodaira-lower-tail`).
+**Version 2 requested 08:59 PT** from the constructor (bc-eef35e70): F1–F9 and the accepted remarks.
+
+## Blind reconstruction A (bc-c433fae5; level 1; final 2026-12-21 09:05 PT)
+`blind_reconstruction_A.md` (md5 033a82cf…, 657 lines) and `code_blind_A/z2d_example.py` (numerical illustration of Z2(d) only).
+Reading: ROLES.md, the brief, the N095 sheet and third-party literature (in /tmp); no other file of this target, no other target
+folder, no paper folder, no planning notes. (Early on it re-ran pdftotext in the shared /tmp/lit, regenerating identical files.)
+
+**Verdicts:** Z1, Z2(a)–(d), Z3, Z4, Z5(a), Z5(b) and Z6 VALID, each with its own proof.
+- Z1: robust counts, a reverse-Markov good set of probability ≥ δt^m/M (no mixing), (CM) bounds the cubes an H-shift of norm r can
+  spoil by 3^m C_CM r²/a², then Borell's isoperimetry; c does not depend on S; ν(0) is the Nazarov–Sodin constant by NS16 Theorem 1.
+  Beyond the claim: (ρ1′) with α > (m−1)/(m+1) suffices, and ν(ℓ) = ∞ is allowed.
+- Z2: (c) with density ≤ 2(2π)^{−m}C_CM; (d) with an explicit example (ε_n = e^{−n}, blocks of n atoms on 2πℤe₁; an exact Poisson
+  identity, checked numerically).
+- Z3: its own Lemma K (Bombieri norm and the sub-mean-value property of |P|² on complex tangent planes), a packing lemma, local
+  convergence to Bargmann–Fock and the portmanteau theorem.
+- Z4: ν(0) < ∞ by Kac–Rice for critical points, ν(0) > 0 by a bump in H, a shift and Anderson's inequality; the tail from Z1.
+- Z5(a): with ½ in place of ¼, for R ≥ 2 (agrees with F4 of the audit).
+- Z5(b): VALID UNCONDITIONALLY by its own route: the Gauss map of a compact level component is onto S^{m−1}, so N ≤
+  |S^{m−1}|^{−1}∫|curvature| (Lemma G), and a first-moment bound for the shifted field via co-area and Gaussian regression (Lemma KR);
+  no Kac–Rice upper bound is needed. This independently confirms Theorem 4(b), which the audit made unconditional by another route (F5).
+- Z6: Z1 + Z2(a) give the displays of items (1) and (11) at every level, with c independent of S and no factor 2; Z3 gives item (8).
+  Not given by Z1–Z3: ν(ℓ) < ∞ (from Lemma KR), ν(ℓ) > 0 for ℓ ≠ 0 (sketched), almost-sure and L² convergence, sharpness for
+  β ∈ (m/2, m] (it follows from Z5(a)), optimality for Bargmann–Fock at every level, the optimality parts of item (8).
+
+**Literature (blind, 8 searches and targeted reading):** agrees with the constructor and the audit on Z1 (NEW for fields that are
+not eigenfunction fields, m ≥ 2; best printed speeds s in RV19 and s^{2d/(d+2)} in BMR20), Z3 (NEW for m ≥ 2; m = 1 essentially
+KNOWN up to a logarithm, Aguirre–Nguyen–Wang Theorem 2.9) and Z4 (NEW; BMW19 §2.1.3). New credit points:
+- Hegde, *Critical point holes in smooth Gaussian fields*, arXiv:2612.12353 (December 2026; coordinator checked the abstract page,
+  Theorem 1.3 and Lemma 4.1). Lemma 4.1 (a restriction estimate for derivatives of Cameron–Martin functions over balls, combined
+  with a local Sobolev bound) is a close relative of (CM) and Proposition 2, used there for critical-point holes. Theorem 1.3
+  (compactly supported s-Ahlfors-regular spectra: −log P{no critical point in B_R} ≤ CR^s(log R)^{d+1}) gives special cases of
+  Theorem 4(b) at the better rate e^{−R^{s+o(1)}}, since a compact component of Z(F) inside RS encloses an extremum of F.
+- Lakshmi Priya, Theorem 1.8 (m = 2, a positive C⁵ density on the unit circle: P{N_R/πR² ≤ κ} ≥ e^{−C_κR}) is another special case
+  of Theorem 4(b); her Lemma 5.1 is another restriction estimate of the (CM) kind.
+- So Theorem 4(b) is NEW AS FAR AS WE CAN TELL only in its generality (every ρ without a locally bounded density, m ≥ 2).
+
+**Sent to the constructor 09:07 PT** for version 2: cite Hegde (Lemma 4.1 next to (CM) and Proposition 2; Theorem 1.3 with the
+enclosed-extremum remark as special cases of Theorem 4(b)) and Lakshmi Priya Theorem 1.8 and Lemma 5.1.
+
+**Open:** constructor version 2 and the auditor's confirmation of it; then the coordinator verdict and the credit changes to items
+(1), (8), (11) and (15) (the latter is the open point O1 of `kodaira-lower-tail`).
