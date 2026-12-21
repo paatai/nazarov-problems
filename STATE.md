@@ -14,15 +14,15 @@ Log: PROGRESS.md section "Continuation run"; literature log `catalog/recheck/LOG
 Build PDFs with `TZ=America/Los_Angeles` set: the machine clock is UTC, and LaTeX's \today (the "Status as of" line) would
 otherwise show the next day in the evening. Write all dates and times in Pacific time.
 
-Status at 2026-12-20 21:04 PT:
-- Disks: 45 yellow, 42 green, 66 half, 84 red. At the start of the run they were 43, 42, 65, 87.
+Status at 2026-12-20 21:24 PT:
+- Disks: 46 yellow, 42 green, 66 half, 83 red. At the start of the run they were 43, 42, 65, 87.
+- Literature: N044, N079, N177 found solved (preprints, each checked independently in full).
 - Verified this run:
   - N100, partial: a localization of Tolsa's theorem. Recorded in `targets/lin-boundary-uniqueness/AUDIT.md`.
   - N186: the tilt inequality. The attack was stopped by the policy on AI-claimed problems.
 - Pending:
   - N196, constructor B. Hostile audit `audit_hostile_B.md`; blind reconstruction from `blind_statements_B.md`; both in
     `targets/fiid-matchings/`.
-  - The N177 proof check.
   - Constructors on N191, N095, N138, N116, N162, and Bang degree invariance.
   - See PROGRESS.md for each worker.
 
