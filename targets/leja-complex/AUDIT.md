@@ -57,3 +57,35 @@ disc Leja sequence (started on 𝕋) under the exterior conformal map Φ onto �
 general not Leja sequences of K, so Theorems A–C remain new as far as we can tell, but novelty statements must be restricted to Leja and τ-Leja
 sequences (missed by the openness check and the hostile audit). The N162 sheet's "Previous results" is corrected.
 
+
+## Hostile audit B of constructor B (concentric golden rings; 2026-12-20 22:24 PT)
+Auditor: `audit_hostile_B.md` (531 lines), independent code in `code_hostile_B/`. Audited `constructor_B.md` at e0131aab
+(md5 0f43b510…).
+
+**Verdict: the main theorem survives.** Under the Sudler hypothesis (H), CKL_sep(τ;A,C) fails on C and on D̄ for every
+τ ∈ (0,1] and all A, C, so `prob:ckl` has a negative answer under (H). No link of C-B2 → C-B1 → C-B4 → C-B5 breaks.
+
+**Individual verdicts.**
+- VALID: C-B3(i), C-B3(ii), C-B2, C-B5 (under (H)), C-B5′ (under (H); equivalent to C-B5 by similarity), C-B6(2), (H).
+  - (H) is the paper's eq:H in the same form.
+- VALID WITH FIXES:
+  - target-map reformulation (F4): not all non-decreasing maps arise;
+  - C-B1, the unconditional reduction: expository fix F5; the bound holds on 1926 switching sequences and on exact values for
+    L ≤ 11;
+  - C-B4 (F2: z(F′_m − 1) = ⌊m/2⌋; F3: "proved ρ_H" and "certified proof" overclaimed);
+  - C-B6(1) (F7);
+  - C-B7, numerics reproduced to every printed digit (F9, F10).
+- **INVALID: C-B6(3)** and its echoes (lines 28, 181, 226): "(P) holds on D̄; CKL_sep is strictly stronger than (P)".
+  - Theorem C covers τ = 1 only, with constants depending on the start.
+  - Refuting the converse of prop:ckl-P on D̄ is equivalent to q:main itself.
+  - The precise replacement is in audit §5.5.
+
+**Novelty:** new as far as we can tell. **Sheet:** stays half. The disc clause should say Leja (τ = 1) with an interior start.
+Add the conditional paragraph in audit §8.
+
+Downstream, if recorded:
+- mark NOTE.md C6 and constructor_A §6.4/§7 superseded;
+- the paper's paragraph after prob:ckl and the localization remark after prob:curve should mention the conditional
+  counterexample.
+
+Fixes F1–F11 were sent to constructor B for version 2. The blind reconstruction of B is in flight.
