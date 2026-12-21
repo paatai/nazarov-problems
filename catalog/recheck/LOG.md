@@ -172,3 +172,5 @@ problem as stated; the outcome of that check is recorded below. Times are Pacifi
 - Dates: report dates written in UTC (Dec 21) were changed to the Pacific date (Dec 20) in this log, the batch reports and the sheets.
   All 33 sheets rebuilt in this run were rebuilt again in Pacific time so that their "Status as of" line shows December 20; the
   Grok Build sentence was added to the rebuilt sheets with our proofs that lacked it (N031, N032, N047, N230, N234; also N205, N215).
+- N190(b) (2026-12-21, found by a constructor of the sixteenth pass): two unrefereed preprints of December 2026 (Branch; Anonymous, AI assistance disclosed) give λ with Leb(C_a + λC_b) = 0 for
+  multiplicatively independent integers 1/a, 1/b ≥ 3. Sheet, `problems.yaml` and `G_prob_comb.md` updated; status stays PARTIALLY SOLVED (part (a) for E × E and non-integer Pisot pairs remain).

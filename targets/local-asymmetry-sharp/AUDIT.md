@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # AUDIT — target `local-asymmetry-sharp` (N081 and N083(a); fourteenth pass, analytic functions and evolution questions)
 
-Origin: `targets/FOURTEENTH_PASS_BRIEF.md`; the constructor (own choice within its area) chose N081 at 12:58 PT.
+Origin: `targets/FOURTEENTH_PASS_BRIEF.md`; the constructor (own choice within its area) chose N081 at 12:54 PT.
 
 ## Constructor A (bc-b9112bfb; delivered 13:26 PT)
 `constructor_A.md` md5 9eef120d2e0b8f190ec599116855df35, 445 lines; `code_A/check_similarity.py` (evidence only).
