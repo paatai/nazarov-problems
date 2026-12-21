@@ -36,6 +36,12 @@ Status at 2026-12-20 22:59 PT:
     all m ≥ 2 (volume order; the upper half of the natural guess), and the same for nodal domains. Credit: the spherical
     counterpart of BMM25's Euclidean bound; before, only ≈ n^m up to logarithms was derivable (Diatta–Lerario + NS16).
 - In flight:
+  - Sixth pass (`targets/SIXTH_PASS_CANDIDATES.md`, launched 2026-12-21 00:31 PT), four constructors:
+    - N067(b), tails of M at a typical maximum (bc-c9c35db9, `targets/maxima-basin-tails/`);
+    - N095(b), the Kostlan lower tail at speed n^{m/2} (bc-a53d650e, `targets/kostlan-lower-tail/`);
+    - N047, the maximum principle on round spheres for 1 < s < 2 (bc-5bbed882, `targets/riesz-sphere/`);
+    - N094 follow-up, the trigonometric ensemble on T^m (bc-644584fa, `targets/trig-variance/`).
+    Ranks 4 (N196, tricosm and hexacosm) and 5 (N180, the C^{1,α} threshold) are grade B and held for free capacity.
   - N162 paper revision 2 written (new §8; 20 pp.). Paper audit 3: PASS WITH MINOR REVISIONS (scope wording R1–R6, one
     unproved sentence). Paper audit 4 (bc-1fd6cbe1) running; one revision will apply both. The paper's STATUS is "revision 2, paper audit pending" until both pass.
   - Late confirmations of the constructor v2 files for N162 and N095: both CONFIRMED (N095 credit sentence corrected on the sheet).

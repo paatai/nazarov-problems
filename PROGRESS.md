@@ -1285,3 +1285,15 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   - N225 Q2 hostile audit A (bc-5bbd016f): Theorem C′ VALID WITH FIXES (M1, measurability wording only), Corollary V VALID.
     Blind A running.
   - Disks: 46 yellow, 42 green, 70 half, 79 red.
+- 2026-12-21 00:31 PT — Leja paper revision 3 committed (c787679b).
+  - It applies the required fixes of paper audits 3 and 4, merged. R1.6, audit 4's new claim, waits for its blind check.
+  - Both auditors were asked to confirm. STATUS.md now reads "revision 3, confirmation pending".
+- 2026-12-21 00:31 PT — Sixth pass: the planner (bc-22e39506) ranked five candidates (`targets/SIXTH_PASS_CANDIDATES.md`).
+  - Launched four constructors:
+    - N067(b), tails of the number of basins at a typical maximum, transplanting N066 (bc-c9c35db9);
+    - N095(b), the Kostlan lower tail at the optimal speed, transplanting N095 (1) (bc-a53d650e);
+    - N047, the maximum principle on round spheres for 1 < s < 2, by stereographic projection and ENV14 (bc-5bbed882);
+    - the N094 follow-up, the variance for the trigonometric ensemble on T^m, transplanting the verified Kostlan proof
+      (bc-644584fa).
+  - N196 (tricosm and hexacosm) and N180 (the C^{1,α} threshold) are grade B and held.
+
