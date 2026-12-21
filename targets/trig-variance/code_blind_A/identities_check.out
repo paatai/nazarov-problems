@@ -1,0 +1,12 @@
+(1) heat identity residual: 0
+(2) half-angle identity, max relative error: 1.4457782841092166e-15
+(3) det Sigma_t factorisation, max relative error: 1.5252187580339985e-15   eigenvalues of S~ in [0,1]: True
+(4) L=1 cube relation d1 f(p) + d1 f(p + pi e1), max |value|: 3.1086244689504383e-15
+(5) L=    1: int|D_L| =   9.0226 <= 6 + 2 pi log(pi L) =  13.1925
+(5) L=    2: int|D_L| =  10.3182 <= 6 + 2 pi log(pi L) =  17.5477
+(5) L=    3: int|D_L| =  11.1735 <= 6 + 2 pi log(pi L) =  20.0953
+(5) L=    5: int|D_L| =  12.3236 <= 6 + 2 pi log(pi L) =  23.3049
+(5) L=   10: int|D_L| =  13.9698 <= 6 + 2 pi log(pi L) =  27.6601
+(5) L=  100: int|D_L| =  19.7215 <= 6 + 2 pi log(pi L) =  42.1277
+(5) L= 1000: int|D_L| =  25.5736 <= 6 + 2 pi log(pi L) =  56.5953
+(5) all hold: True
