@@ -4225,7 +4225,7 @@ problems:
   year: 2022
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (Lipschitz version of the question): bounded exponentially decaying solutions that are not Lipschitz (not differentiable, not C¹) exist for every Lipschitz constant γ > 0 whenever A has non-closed range and some positive spectrum, even non-differentiable on a dense G_δ; for A = diag(2^{−n}) also with a C¹ nonlinearity of small derivative, but not with a C^{1,α} one: if 𝒢 ∈ C¹ with sup‖D𝒢‖ ≤ γ < 1, every bounded weak solution has x′ ∈ L^p_loc for all p < ∞, and if moreover D𝒢 is Hölder on bounded sets it is C¹ (any bounded self-adjoint A; γ = 1 fails), so the C¹ example is sharp in the Hölder scale; with closed range bounded solutions are Lipschitz; the source''s question for the motivating bilinear model 𝒢(x) = B(x,x) remains open (for the class (1.2) as a whole it is trivial: the class contains 𝒢 ≡ 0); paper final'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (Lipschitz version of the question): bounded exponentially decaying solutions that are not Lipschitz (not differentiable, not C¹) exist for every Lipschitz constant γ > 0 whenever A has non-closed range and some positive spectrum, even non-differentiable on a dense G_δ; for A = diag(2^{−n}) also with a C¹ nonlinearity of small derivative, but not with a C^{1,α} one: if 𝒢 ∈ C¹ with sup‖D𝒢‖ ≤ γ < 1, every bounded weak solution has x′ ∈ L^p_loc for all p < ∞, and if moreover D𝒢 is Hölder on bounded sets it is C¹ (any bounded self-adjoint A; γ = 1 fails), so the C¹ example is sharp in the Hölder scale; with closed range bounded solutions are Lipschitz; the source''s question for the motivating bilinear model 𝒢(x) = B(x,x) remains open (for the class (1.2) as a whole it is trivial: the class contains 𝒢 ≡ 0); paper final. Also (verified later): a Dini modulus of D𝒢 on bounded sets already forces C¹ solutions, for every bounded self-adjoint A and every γ < 1, with an explicit modulus of continuity for x′; if D𝒢 is α-Hölder, 0 < α < 1, then x′ is locally α-Hölder. The Hölder case, and the case A ≥ 0, are not new in substance; what is new as far as we can tell is the Dini case for indefinite A. Open for this version: moduli between Dini and (log 1/r)^{−1/2}'
   progress: partial
   result: partial
   short_title: Bounded decaying solutions of (Ax)′ = −x + 𝒢(x) that are not smooth
@@ -4237,10 +4237,11 @@ problems:
   - Kirszbraun extension
   - stable manifold
   - operator-valued Fourier multipliers
+  - Dini continuity
   openness_file: catalog/openness/F_operators_pde.md
   target: nonsmooth-decay
-  recorded: '2026-12-21 02:13 PT'
-  recorded_commit: 085695dd
+  recorded: '2026-12-21 12:52 PT'
+  recorded_commit: aa578254
 - id: N181
   slug: backward-uniqueness-for-ax-x-g-x-under-the-smoot
   title: Backward uniqueness for $(Ax)'=-x+\mathcal G(x)$ under the smoothness condition (1.2)

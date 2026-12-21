@@ -2115,3 +2115,16 @@ following one (problems.yaml, README).
   within one area each (weighted inequalities; Riesz transforms; convex geometry; uncertainty and lacunary series; probability and the
   cube; analytic functions and evolution equations). Reports due 13:45–14:45 PT; nothing is recorded before a fresh hostile audit and a
   blind reconstruction.
+- 2026-12-21 12:52 PT — **N180: a Dini modulus of D𝒢 forces C¹ solutions for every bounded self-adjoint A, verified (new item (viii)).**
+  - Result: if sup‖D𝒢‖ ≤ γ < 1 and D𝒢 is Dini continuous on bounded sets, every bounded weak solution of (Ax)′ = −x + 𝒢(x) is C¹ on (0, ∞),
+    with an explicit modulus for x′; if D𝒢 is α-Hölder, 0 < α < 1, then x′ is locally α-Hölder (the endpoint of item (vii)). The C¹ example of
+    item (v) has modulus of exact order (log 1/r)^{−1/2} at its singular point, so for Lipschitz solutions the open window is
+    (log 1/r)^{−β} with 1/2 < β ≤ 1.
+  - Method: freeze D𝒢(x(t)); the kernel identity K′A = −K(I − P₀) gives an interior estimate that does not see ‖A‖ or its sign; an L²
+    Campanato iteration closes with the Dini sum.
+  - Hostile audit: valid with fixes, all to the sheet text and the credits. Blind reconstruction: all claims proved, with a different key
+    lemma. Credits corrected: the Hölder statements, also in the old item (vii), and the case A ≥ 0 follow from known theorems (Tanabe 1960;
+    Campanato 1975; Acquistapace–Terreni 1985; Muramatu–Tojima 2001; Arendt–Batty–Bu 2004). New as far as we can tell: the Dini case for
+    indefinite A.
+  - Sheet: N180 header, item (viii), mechanism, "Also open", credits, bibliography; paper revision 2.2 (credits only); commit aa578254. N180
+    stays half: the bilinear model of the source is untouched.

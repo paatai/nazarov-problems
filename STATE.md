@@ -16,7 +16,7 @@ Log: PROGRESS.md section "Continuation run"; literature log `catalog/recheck/LOG
 Build PDFs with `TZ=America/Los_Angeles` set: the machine clock is UTC, and LaTeX's \today (the "Status as of" line) would
 otherwise show the next day in the evening. Write all dates and times in Pacific time.
 
-Status at 2026-12-21 12:49 PT:
+Status at 2026-12-21 12:52 PT:
 - Disks: 46 yellow, 43 green, 74 half, 74 red. At the start of the run they were 43, 42, 65, 87.
 - Literature: N044, N079, N177 found solved (preprints, each checked independently in full).
 - Verified this run (hostile audit + blind reconstruction; recorded on the sheets, in problems.yaml and in each AUDIT.md):
@@ -139,6 +139,10 @@ Status at 2026-12-21 12:49 PT:
     for nodal domains; 4 vol_g(ℝX)σ²_BF on the double cover; Kostlan on ℝP^m along all n (even n for m ≥ 3 new; self-antipodal
     variance o(n^{m/2})). Proof of item (6) run on ℝX with an integral over the base point (one singular point per crossing; DLM06,
     MM15). New for m ≥ 2 (m = 1 known). Hostile audit A (F1–F4) and blind A (P1–P5 VALID, one theorem with weights 1, 2, 0) passed.
+  - N180 Dini nonlinearities, item (viii), half (2026-12-21 12:52 PT; `targets/dini-threshold/`, recorded_commit aa578254): D𝒢 Dini
+    on bounded sets, sup‖D𝒢‖ < 1 ⇒ C¹ solutions for every bounded self-adjoint A; α-Hölder endpoint. New as far as we can tell only for
+    indefinite A (A ≥ 0: Muramatu–Tojima 2001; Hölder: Tanabe, Campanato, Acquistapace–Terreni, Arendt–Batty–Bu). Hostile audit A
+    (F1–F5) and blind A (P1–P7 VALID, own key lemma) both passed.
   - N095 high-frequency spectral spikes (nodal holes from spectral mass at high frequency), item (23), half (2026-12-21 11:46 PT;
     `targets/spike-lower-tail/`, recorded_commit 8522c49c).
   - N094 band-limited upper bound, item (9), half (2026-12-21 11:33 PT; `targets/bandlimited-variance-upper/`, recorded_commit
@@ -369,8 +373,9 @@ Status at 2026-12-21 12:49 PT:
     Constructor A DONE 12:11 PT (md5 80dc4590…, 773 lines): PROVED Theorem D (Dini modulus of DG ⇒ C¹ solutions, any A; identity
     K′A = −K(I−P_0), interior estimate uniform in A, L² Campanato iteration), Corollary D′ (α-Hölder endpoint of (vii)), Cm (commuting
     ⇒ Lipschitz, no modulus), S (example (v): no Dini modulus along the curve, exact order (log 1/r)^{−1/2}); B6 NOT CLAIMED (Lemma W
-    proved false, Proposition WF). Fresh hostile audit A bc-14742999 and blind A (level 1, claims P1–P7) bc-2e832ca7 launched
-    12:16 PT, due about 13:45 PT.
+    proved false, Proposition WF). Hostile audit A (bc-14742999, 12:47 PT, md5 79dc62f0…): VALID WITH FIXES, sheet text and credits only.
+    Blind A (bc-2e832ca7, 12:49 PT, md5 39d37663…): P1–P7 VALID. **VERIFIED 12:52 PT → N180 item (viii)** (commit aa578254; paper revision
+    2.2, credits only). Target closed.
     Planner DONE 11:37 PT, `targets/THIRTEENTH_PASS_CANDIDATES.md` (md5 0d563156…, 459 lines; it ran one read-only git status,
     nothing else). Two candidates, both in the nodal block. Constructors launched 11:40 PT (same VM):
       - rank 1, N225: Theorem M — Morse inequalities ν_ES(ℓ) − ν_ES(ℓ+δ) ≥ ∫(p_d − p_{d−1}) (and with −p_0 for ν_LS), the
