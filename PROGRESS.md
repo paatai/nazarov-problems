@@ -1650,3 +1650,8 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   eighth-pass constructors (due 09:30–11:00 PT), blind E of fiid-matchings (two-ended groups; partial verdicts so far, still
   writing). Load is low, so a ninth-pass planner was launched (bc-81fbcffc); it evaluates first the two candidates the eighth pass
   deferred (N225 long-range positivity, N196 lemma O2).
+- 2026-12-21 06:08 PT — N196 two-ended groups (constructor E): blind E level 1 FINAL (bc-d4712279, md5 dc3885d4…). X1(i), X1(iii), the "only if"
+  of the gcd criterion and X2 VALID; X1(ii), X3, X4 VALID except in one case, B′ (S ∩ Δ = ∅ and no even π-value coprime to an odd
+  one), where the blind could not exclude one-vertex-per-level clusters; nothing INVALID. Both checks agree wherever the blind
+  reconstructed. Level 2 (statements of the constructor's Lemmas 1–8 and Steps 1–4, no proofs; `blind_statements_E2.md`) sent to
+  the same blind; the verdict waits for it.

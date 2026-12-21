@@ -398,3 +398,38 @@ W8 as far as checked. Both checks pass.
   Weilacher's gluing lemma and the asymptotic separation index of Conley–Jackson–Marks–Seward–Tucker-Drob.
 - Still open for these two groups: the generating sets of Lemma 6.1 not covered by Corollary F, e.g. tricosm
   {(e₁t³)^{±1}, (t⁴)^{±1}} and hexacosm {(e₁t³)^{±1}, (e₁t²)^{±1}} (|S| = 4).
+
+## Blind reconstruction E, level 1 (bc-d4712279; final 2026-12-21 06:05 PT)
+`blind_reconstruction_E.md` (md5 dc3885d4…, 518 lines) and `code_blind_E/`. Level 1, from `blind_statements_E.md` (claims X1–X5).
+The blind did not read constructor E, the hostile audit or this file (reading record in its file).
+
+**Verdicts:**
+- X1(i), X1(iii) and the "only if" half of the gcd statement: VALID.
+- X2 (Corollary 10): VALID. The blind's own proof (Theorem 4.10 with Lemma 4.11) also gives it for every ℓ, not only odd ℓ;
+  this stronger form passed only this check and is not recorded.
+- X1(ii): NOT RECONSTRUCTED in full. It is VALID when S ∩ Δ ≠ ∅ (this includes π(s) = 0), and when π(S) contains a positive
+  even a and an odd b with gcd(a,b) = 1.
+  - Reduction: X1(ii) is equivalent to Lemma O ("some odd slab has a perfect matching"), because 2π(s) ∈ P and P + P ⊆ P.
+  - Mechanism when S ∩ Δ ≠ ∅: the Gallai–Edmonds sets are unions of levels, and a window/counting lemma on the level graph gives
+    A = ∅.
+  - Mechanism in the coprime case: a level cycle lifts to a Δ-invariant 2-factor of odd cycles, and contracting it gives a
+    vertex-transitive graph.
+  - Open case B′: S ∩ Δ = ∅, and no even element of π(S) is coprime to an odd one (e.g. π-values {3, 5, 30}). Clusters with one
+    vertex per level could not be excluded there. Evidence: in 117 of 117 targeted case-B′ instances, 41 ∈ P.
+- X3 (Corollary 11): NOT RECONSTRUCTED in full.
+  - "Only if": VALID.
+  - "If": VALID for Γ/Δ ≅ D_∞, for bipartite G (BKS Lemma 9.1(ii)) and for non-bipartite G whenever Lemma O holds. Open only for
+    non-bipartite G with Γ non-abelian, in case B′. Abelian Γ is Weilacher's theorem (arXiv:2104.14646), as constructor E version 4
+    already credits.
+- X4 (Corollary 12): same status as X3, via Borel versions (Kechris–Solecki–Todorcevic).
+- X5: X1(ii) is new as far as we can tell. X3 for non-bipartite G is new for non-abelian Γ and known for abelian Γ (Weilacher), so
+  the brief's wording was too broad. This matches the hostile audit and version 4.
+
+**Agreement:** no item INVALID in either check. The two checks agree on everything the blind reconstructed. The only gap is the
+blind's case B′ of X1(ii), where the constructor's counting argument (Lemmas 5–8 and Steps 1–4 of Theorem 9(ii)) passed the hostile
+audit only.
+
+**Level 2 launched 06:08 PT:** the brief `blind_statements_E2.md` gives the statements, without proofs, of constructor E's Lemmas
+1–8 and Steps 1–4 of Theorem 9(ii). It was sent to the same blind (bc-d4712279), which writes `blind_reconstruction_E2.md`. The
+coordinator verdict on constructor E waits for level 2. If level 2 does not close case B′, only the parts both checks pass will be
+recorded.
