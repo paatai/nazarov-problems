@@ -28,3 +28,34 @@ literal question (a) fails for non-bipartite graphs too (e.g. Cay(Z, {±1, ±2})
 Constructor B (bc-f0a8bb23, `constructor_B.md`) was redirected to the genuinely open case: an FIID perfect matching of the kagome
 lattice (and of other Cayley graphs of virtually abelian or polynomial-growth one-ended groups), after checking whether
 Weilacher-type methods already give it.
+
+## Continuation run — constructor B, version 4 (`constructor_B.md`, commit 28ed27d4, md5 1b017d35)
+Claims B1–B12: Lemmas 1.1/1.2 and 2.1 (FIID T-joins); Theorem 3.1 and Corollaries 3.2–3.5 (kagome lattice, triangular lattice over
+G_T, all generating sets of p3 but one family, two elements of order 3); Propositions 4.1–4.3 (Γ/Δ ≅ Z or D_∞; slab criterion;
+Remark 4.4 examples); §6 Lemmas 6.1–6.3, Theorem 6.4 and Corollary 6.5 (the triangles-and-lines Cayley graphs; every Cayley graph
+of p3 has an FIID perfect matching).
+
+### Hostile audit B (bc-17a415fc, `audit_hostile_B.md`, md5 5172c74c), finished 2026-12-20 21:56 PT — recorded by the coordinator
+**Overall VALID.** No mathematical error in any [proved] claim.
+- Checks: exact Eisenstein arithmetic for six translation vectors; an exhaustive check of the 1560 local triangle
+  configurations; an independent torus implementation run with adversarial inputs and labels; exact recomputation of the
+  Remark 4.4 examples with certificates.
+- Required fixes:
+  - F1 (attribution): the one-ended spanning-tree route gives B2–B7 in a few lines (Timár, ECP 24 (2019) no. 72, Thm 1;
+    Bowen–Girão–Jardón-Sánchez–Terlov, arXiv:2509.15000, Cor. 1.3; CGMT, arXiv:2104.07431, Cor. 2.13). Replace "appears to be
+    new" by "not found in print; a short consequence of known results".
+  - F2 (references): van den Dries–Wilkie, Gromov, Bass, Guivarc'h for Fact G; Fabrykowski–Gupta, Bartholdi–Pochon,
+    Gupta–Sidki, Bartholdi–Kaimanovich–Nekrashevych for Corollary 3.5.
+  - F3: add Weilacher Cor. 2 and Murray arXiv:2612.10338 to the Remark 4.4 coverage list (the count of 27 uncovered examples
+    stays).
+  - F4–F6: cosmetic.
+- Novelty:
+  - Theorem 6.4 and Corollary 6.5 are NEW; Corollary 6.5 answers Bowen–Kun–Sabok Question 1.5 for the group p3.
+  - Theorem 3.1 and Corollaries 3.2–3.5 (kagome included) are not in print as stated, but are short corollaries of known
+    one-ended FIID spanning-tree results.
+  - Propositions 4.1 and 4.2 are known in substance (BKS Lemma 9.1(i) and the proof of Prop. 9.7; Weilacher Prop. 1).
+  - Proposition 4.3 is a standard flexibility argument; the Remark 4.4 examples are new.
+- Auditor's side remark, not part of the claims and checked by no one else: if b₁(Γ) ≥ 2, every Cayley graph of Γ has an FIID
+  perfect matching. The coordinator notes that this needs "not two-ended" plus Lyons–Nazarov in the infinitely-ended case,
+  not one-endedness.
+- Status: hostile audit passed; awaiting blind reconstruction B (bc-8dad3de0, level 1, `blind_statements_B.md`).
