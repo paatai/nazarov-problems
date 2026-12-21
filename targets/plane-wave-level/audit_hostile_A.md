@@ -503,3 +503,57 @@ component counts, which agrees with the constructor's §2.5.
   (1 thread, nice 10); they are evidence only.
 - **Literature search limits:** OpenAlex citation index plus the arXiv API (rate-limited during the search). No
   MathSciNet or zbMATH. Works not indexed by these services could have been missed.
+
+## 9. Confirmation of version 2
+
+Time: 2026-12-21 06:42 PST (from `TZ=America/Los_Angeles date`).
+
+**Versions compared:**
+- Version 2: `constructor_A.md`, md5 1f55fd59ae0ff493c881276e94e32bd7, 1052 lines (verified).
+- Version 1: commit 867f83aa, md5 2900714b346291151fbd75cad51272d5, 1030 lines (verified with `git show`).
+- Method: read-only `git diff 867f83aa -- targets/plane-wave-level/constructor_A.md`. It has 13 hunks (+44 / −22 lines),
+  and I read every hunk. I read no blind_* file and nothing in code_blind_A/.
+
+**Verdict: CONFIRMED.** Version 2 applies F1 and R1–R5 as specified in §7. It makes no other change of mathematical
+content: no theorem, proof step, constant (other than 180 → 167 in R5) or tag changed.
+
+**Fix by fix:**
+- **Changelog** (new, after the preamble). It lists F1 and R1–R5 accurately.
+- **F1** is applied in all three places.
+  - §2.5 cites DST24 (arXiv:2406.01725; ALEA 23 (2026)). It defines their φ(f, T, u) as #extrema − #saddles above u in
+    the interior, which is χ_int on squares. It states their variance limit for every u ∈ ℝ, with the factor
+    φ(u)²u²(u² − 1)², where φ(u) is the Gaussian density (checked in the TeX). It says Lemma K is in print for squares
+    and is an independent proof for discs.
+  - Lemma K now carries a parenthetical pointing to DST24.
+  - Remark C.2 says the square-box bound "can be cited instead of re-proved".
+  - The constant c₀ ≈ 0.0094 > 0 is left unnamed and is distinguished from Lemma K's c_0. That is correct.
+- **R1** (Remark C.2): C R → C R². The added clause "where one coordinate has modulus ≥ 1/√2" is true and is the reason
+  ∫_{S¹}|1̂_{Λ_R}|²dσ ≤ CR. It is within R1's scope.
+- **R2** (Remark A.2(3)): the layer is now RD ∖ (R − (1 + L)/r_D)D, exactly as specified.
+- **R3** (Lemmas ∂ and ∂′): "+|ℓ|" now appears in all five places.
+  - Lemma ∂: the Jensen bound, and the second moment E log²(2e^{870}M_j + |ℓ| + 1).
+  - Lemma ∂′: X_j; the event "2e^{870}M_j + |ℓ| > 2^{s/2}"; and the condition 2^{s/2} ≥ 2|ℓ|.
+  - No "+ℓ" is left in either lemma. The remaining "+ℓ" in Lemma G_ℓ, Lemma 7′_−, k_0, A.1 and Theorem D are used only at
+    ℓ ≥ 0, as §7 R3 said, so no change is needed there.
+- **R4** (Proposition O, Consequence 1): it now reads "no Φ bounded on {sup_{D(z,20)}|u| ≤ 1.2c, s_A ≥ 0.5c}".
+  - It adds "in particular, no Φ nondecreasing in sup|u| and nonincreasing in s_A". "In particular" is the correct
+    logical relation, and the "equivalently" in §7 R4 overstated it. A finite monotone Φ is bounded on that set by
+    Φ(1.2c, 0.5c), so the first statement implies the second. The converse can fail, because a monotone Φ must also work
+    outside the set.
+  - The same weakening is applied to the restatements in §1 (Proposition O summary; Theorem B paragraph), §7.1 and §9
+    item 1. This is declared in the changelog and only brings over-strong wording down to what is proved.
+  - §9 item 1 still says "the local Bezout bound must use more than (sup|u|, s^ℓ_A)". This is an informal outlook
+    sentence. Read as "a bound of the form of [Nodal] Lemma 7′", it is correct, so no change is needed.
+- **R5** (Proposition R proof): 180 log R → 167 log R, in both cases.
+  - 167 ≥ 1/(ln 2/60 − 1/180) ≈ 166.75, so CR·2^{−εR/60} ≤ Ce^{−εR/180} holds.
+  - The trivial case still gives ε^pR ≤ (167 log R)³/R² ≤ C′.
+  - The other two R5 remarks were marked "no change needed", and none was made.
+- Everything else in the diff is line re-wrapping of the edited sentences.
+
+**Informational, no change needed.** DST24 take N to be a positive integer. For real R, compare Λ_R with Λ_{2⌊R/2⌋}. The
+frame between them has area O(R), so its critical-point count has second moment O(R²) by Minkowski over O(R) unit discs.
+So the citation in Remark C.2 covers all R. Remark C.2 also keeps its own proof.
+
+**Updated verdicts for version 2.** Ledger items #1, #7, #13, #17, #18 and #20 move from VALID WITH FIXES to VALID. All
+other verdicts in §1 carry over unchanged, because the diff touches no other proof. The novelty verdict of §6.3 is
+unchanged. There are no open F or R items.

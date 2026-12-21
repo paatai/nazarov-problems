@@ -153,3 +153,11 @@ Corollary C′ pass only the hostile audit for now.
 **Level 2 launched 06:39 PT:** the brief `blind_statements_A2.md` gives the statements, without proofs, of Lemmas E, MF, K and ∂,
 the identity of §6.5 and the rectangle changes of Remark C.2. It was sent to the same blind, which writes
 `blind_reconstruction_A2.md`. The coordinator verdict waits for level 2 and for the auditor's confirmation of version 2.
+
+**Version 2 CONFIRMED** by the hostile auditor (bc-9fd207ed) at 06:42 PT. The record is §9 "Confirmation of version 2" in
+`audit_hostile_A.md`, now md5 bb21a95c…, 559 lines.
+- The auditor read all 13 hunks of the read-only diff against commit 867f83aa. F1 and R1–R5 are applied as specified, with no
+  other mathematical change.
+- The weakening in R4 is carried to its restatements in §1, §7.1 and §9, and the changelog is accurate.
+- Ledger items #1, #7, #13, #17, #18 and #20 move from VALID WITH FIXES to VALID, and no fix remains open.
+- The coordinator verdict waits only for blind level 2.

@@ -116,3 +116,48 @@ It shares the outline with the constructor: the tube, refined Bézout on faces, 
 speed R^m under (W1_m)–(W3), and neither check had seen it. If every q ∈ 𝒜_m satisfies (W1_m)–(W3), Corollary 2S(b) is
 unconditional: two-sided concentration at speed R for every q ∈ 𝒜_m. Both checkers were asked by 06:45 PT to confirm this hypothesis
 check independently, as an addendum to their files. The coordinator verdict follows their answers.
+
+**Addenda (06:44–06:45 PT):** both checkers answered YES independently.
+- Hostile audit: `audit_hostile_A.md` is now md5 836c1cab…, 334 lines; its first 307 lines are unchanged.
+- Blind: `blind_reconstruction_A.md` is now md5 49e729c7…, 587 lines; its first 555 lines are unchanged. The blind read only
+  lines 195–254 of the sheet for this.
+- The reasons agree:
+  - (W3) and (W2_m) are part of the definition of 𝒜_m (the latter at y = 0);
+  - (W1_m) follows from Cauchy estimates on polydiscs of radius τ/(4√m) inside the tube, which give |∂^αq(x)| ≲ (1 + |x|)^{−β}
+    for every α, and 2β > m;
+  - at ℓ = 0, item (11) counts the same components in the same sets RS;
+  - ν(0) is the same Nazarov–Sodin constant.
+- So the probability that |N_S − ν vol(RS)| > ε vol(RS) is at most Ce^{−cR} + 2e^{−c vol(RS)} for every q ∈ 𝒜_m, with no
+  covariance hypothesis. Corollary 2S(a) becomes a special case, still correct.
+
+## Coordinator verdict (2026-12-21 06:50 PT)
+**VERIFIED: Theorems U and L, and two-sided concentration at speed R for every q ∈ 𝒜_m (Corollary 2S(b) with sheet item (11)).**
+- For every m ≥ 2 and every kernel q holomorphic in a tube with |q(x + iy)| ≤ A(1 + |x|)^{−β}, β > m:
+  - the count exceeds (ν + ε)vol(RS) with probability ≤ Ce^{−cR};
+  - components of diameter ≥ δ do so with probability ≤ Ce^{−cR^{m/(m−1)}};
+  - with (11), the count concentrates at speed R in both directions.
+- For m = 2 these are items (5), (6) and (9).
+
+**Both checks pass.**
+- Hostile audit: no fatal error, and two one-sentence fixes, F1 and F2, both to the constructor's file.
+- Blind: V1–V4 VALID with proofs of its own, including measurability of N^{≥δ}, and V5 NEW AS FAR AS WE CAN TELL.
+- Both checks confirmed the hypothesis match with item (11) independently.
+
+**Records:**
+- N095 sheet item (12), the next free number (the constructor proposed (11)). The text is the constructor's §9 with R2 and R5
+  applied. The two-sided statement comes from (11) instead of BMR20, which stays in the credit as a second route for covariances
+  O(e^{−b|x|^α}), α ≥ m/(m − 1).
+- Sheet changes: the Answer sentence (the upper tail at speed R in every dimension; open: speed R^m), item (12), the proof in
+  brief, the credit, "Still open" (speed R^m in m ≥ 3 and its reduction to joint tails on k-faces), the audit line and DRRV v3 in
+  the bibliography.
+- The sheet keeps the convention of items (6), (9) and (10) for N^{≥δ} (R3).
+- `problems.yaml`: our_status, short_title and a keyword.
+- F1 and F2, the optional R1 and R5, and the tag of ledger row 15 go to the constructor (bc-5f99e869) for a version 2. The record
+  above does not depend on them.
+
+**Not recorded:**
+- speed R^m under (OBT_k), and Proposition 7.3, which passed the hostile audit only;
+- Remark 2.11 claims no necessity.
+
+N095 stays half: the upper tail at speed R^m (R² in the plane) is open, and so is the trigonometric ensemble, whose two tails are
+under review. Target closed, apart from the version-2 confirmation.

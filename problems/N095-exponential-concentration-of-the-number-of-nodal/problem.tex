@@ -127,8 +127,9 @@ verified (passed hostile audit and blind reconstruction) --- partial result.
 \textbf{Answer (partial): in every dimension $m\ge2$ and at every level, the lower tail in part (a) holds at the speed $R^m$ for the
 white-noise fields $q*W$ with a $C^3$ kernel, $|q(x)|\le A(1+|x|)^{-\beta}$, $\beta>m$ (a sharp condition), among them the Bargmann--Fock field
 on $\R^m$, for which this speed is optimal; for the Bargmann--Fock field, and more generally for
-kernels that are holomorphic in a tube with power decay, the upper tail holds at speed $R$, so the count concentrates at speed $R$ in both
-directions (at speed $R^{1/\mathfrak s}$ for Gevrey kernels of order $\mathfrak s$); the upper tail at speed $R^2$ remains open. In part (b), Kostlan's
+kernels that are holomorphic in a tube with power decay, the upper tail holds at speed $R$ in every dimension, so the count concentrates at
+speed $R$ in both directions (in the plane also at speed $R^{1/\mathfrak s}$ for Gevrey kernels of order $\mathfrak s$); the upper tail at speed
+$R^m$ remains open. In part (b), Kostlan's
 ensemble on $\mathbb S^m$ satisfies the lower tail at the optimal speed $n^{m/2}$ for every $m\ge1$, and the upper tail at speed $\sqrt n$ for
 every $m\ge2$.} Let $W$ be white
 noise on $\R^2$ (an isonormal Gaussian process on $L^2(\R^2)$) and $F=q*W$, i.e.\ $F(x)=W(q(x-\cdot))$, where
@@ -236,6 +237,18 @@ with this $\beta$, and, for $R\ge R_0$ with $C,R_0<\infty$ depending on $m$, $\b
 ($\beta<m$) and $\P\{N_S(R;F)=0\}\ge\frac14e^{-CR^m/\log R}$ ($\beta=m$); in particular $\beta>2$ in (1) cannot be replaced by $\beta\ge2$. For the
 Bargmann--Fock field on $\R^m$ (covariance $e^{-|x-y|^2/2}$) and every $\ell$, $\P\{N_S(R;F-\ell)=0\}\ge p_0^{(1+\sqrt m/(r_SR))^m\operatorname{vol}(RS)}$,
 where $p_0=\P\{\min_{[0,1]^m}F>0\}>0$ and $B(0,r_S)\subset S$; so for this field the speed $R^m$ is optimal at every level.
+\item[(12)] \emph{Dimensions $m\ge3$: the upper tail.} Let $m\ge2$, let $W$ be white noise on $\R^m$ and $F=q*W$, where $q$ is real, $q\not\equiv0$,
+and $q$ extends holomorphically to $T_\tau=\{x+iy\in\C^m:|y|<\tau\}$, $\tau>0$, with $|q(x+iy)|\le A(1+|x|)^{-\beta}$ on $T_\tau$ for some
+$A<\infty$ and $\beta>m$; then (W1$_m$)--(W3) of (11) hold. Examples: the Bargmann--Fock field on $\R^m$, $q=(2/\pi)^{m/4}e^{-|x|^2}$, for every
+$\tau$ and $\beta$, and $(1+|x|^2)^{-\gamma}$ with $\gamma>m/2$ and $\tau<1$, whose covariance decays only like $|x|^{-2\gamma}$. Let $\nu>0$ be the
+Nazarov--Sodin constant of $F$, and let $S$, $N_S(R;F)$ and $N^{\ge\delta}_S(R;F)$ be as above, in $\R^m$. For every $\varepsilon>0$ and
+$\delta\in(0,1]$ there are $c>0$ and $C,R_0<\infty$ with
+\[
+\P\{N_S(R;F)>(\nu+\varepsilon)\operatorname{vol}(RS)\}\le Ce^{-cR},\qquad\P\{N^{\ge\delta}_S(R;F)>(\nu+\varepsilon)\operatorname{vol}(RS)\}\le
+Ce^{-cR^{m/(m-1)}}\qquad(R\ge R_0).
+\]
+For $m=2$ these are (5), (6) and (9). With (11), $\P\{|N_S(R;F)-\nu\operatorname{vol}(RS)|>\varepsilon\operatorname{vol}(RS)\}\le Ce^{-cR}$ for
+$R\ge R_0$: the count concentrates at speed $R$ in both directions, in every dimension.
 \end{itemize}
 For the Bargmann--Fock field the previous lower-tail bounds were $e^{-c_0R}$ \cite[Theorem~1.4]{RV19} and $e^{-\gamma R}$ for every $\gamma>0$
 \cite[Corollary~1.6]{BMR20} (numbering of the arXiv versions).
@@ -290,6 +303,16 @@ exists by superadditivity, and it is positive and finite, uniformly in $\ell$, b
 example is a Cameron--Martin shift in one direction, with the Borell--TIS inequality for the independent remainder, and optimality for the
 Bargmann--Fock field follows as in (2). Our blind reconstruction proved (11) independently, with its own proofs that $\nu(\ell)$ is finite (a bound
 for the number of critical points) and positive (a Cameron--Martin cosine bump).
+(12): the proofs of (9) are run in $\R^m$. Tiles are unions of small cubes of a cubical complex of mesh $\ell\le\tau/(4\sqrt m)$. The components
+that meet the tile boundaries are counted by a recursion over the faces of the complex, by components of $Z(F)$ restricted to $k$-dimensional
+faces, $1\le k\le m-1$, as in (10). On a $k$-face the count is bounded by a $k$-dimensional version of the box-count bound (refined B\'ezout
+theorem) applied to the Taylor polynomial of degree $d$ of the restriction, whose error is controlled by Cauchy estimates for the complexified
+field on polydiscs inside the tube; this gives joint tails $\prod_iCe^{-cn_i^{1/k}}$ for the counts $n_i$ in separated $k$-dimensional faces.
+Stationarity replaces the uniform kernel bounds of (10). The $m$-dimensional cells limit the speed to $R$; for components of diameter at least
+$\delta$ the cells are not needed, and the facets limit the speed to $R^{m/(m-1)}$. Every $q$ in the class satisfies (W1$_m$)--(W3) by Cauchy
+estimates on polydiscs inside the tube, so (11) gives the lower tail. Our blind reconstruction proved (12) independently by its own route
+(Jensen's formula on the edges, Taylor polynomials of adaptive degree and a minimal-face lemma), and proved that $N^{\ge\delta}_S(R;F)$ is
+measurable.
 
 \emph{Credit.} (1) is new as far as we can tell when the covariance is not compactly supported; for compactly supported covariances it follows
 from the block argument of \cite{RV19,BMR20} run at a fixed scale (see the credit for (11)). Its probabilistic scheme is the one-dimensional lower-tail argument of Basu, Dembo, Feldheim and
@@ -338,11 +361,21 @@ used. The persistence lower bounds in the sharpness statement also follow from t
 \cite[Theorem~5]{FFM26}, which for $\frac m2<\beta<m$ give the exact order $R^{2\beta-m}\log R$ \cite[Theorem~3 and Example~2]{FFM26}; no novelty is
 claimed for them. New, as far as we can tell, is the consequence for the component count: $\beta>m$ is sharp in (11), and $\beta>2$ cannot be
 replaced by $\beta\ge2$ in (1).
+(12) is new as far as we can tell: for $m\ge3$ no exponential or stretched-exponential upper tail was known for the nodal component count of a
+field that is not an eigenfunction field. The super-polynomial bounds of \cite[Corollary~2.5]{McA26} require an arm-decay hypothesis that fails
+at the nodal level when the critical level is positive, as it is for the Bargmann--Fock field in dimension $m\ge3$ \cite{DRRV}. For that field
+the best previous two-sided bound was polynomial (variance asymptotics \cite[Theorem~2.3]{McA26} and Chebyshev's inequality), and the lower tail
+alone was known at speed $R^{2m/(m+2)}$ \cite[Corollary~1.6]{BMR20}. For covariances with $|K(x)|\le Ce^{-b|x|^\alpha}$, $\alpha\ge m/(m-1)$,
+the lower tail of \cite[Corollary~1.6]{BMR20}, at speed $R^{m\alpha/(m+\alpha)}\ge R$, also gives the two-sided statement. The mechanism is that
+of (5), (6), (9) and (10).
 
 \noindent\emph{Still open:} the upper tail at speed $R^2$ for every planar field that is not an eigenfunction field, in particular Lemma~U for the
 Bargmann--Fock field, or the joint tail bound for local extrema with tiny values in (7); the upper tail at any exponential or stretched-exponential
 speed for kernels outside every Gevrey class (for example $C^\infty$ kernels that are not Gevrey, or kernels of finite smoothness), the optimality of
-the speeds $R$ and $R^{1/\mathfrak s}$ in (9), and the question for which fields $q*W$ the upper tail holds at speed $R^2$; in part (b), the upper tail
+the speeds $R$ and $R^{1/\mathfrak s}$ in (9), and the question for which fields $q*W$ the upper tail holds at speed $R^2$; in dimensions
+$m\ge3$, the upper tail at speed $R^m$ (by the proof of (12) it would follow from exponential joint tails for the component counts of $F$ restricted
+to separated $k$-dimensional cubes, $2\le k\le m$, and for $N^{\ge\delta}_S$ from those with $2\le k\le m-1$: an $\R^m$ analogue of Lemma~U),
+and Gevrey kernels; in part (b), the upper tail
 for Kostlan's ensemble at the natural speed $n^{m/2}$ (proved in (10) for $N^{\ge\delta}$ when $m=2$; for $m\ge3$ it would follow for
 $N^{\ge\delta}$ from exponential joint tails for the component counts of the $k$-dimensional Kostlan ensemble in separated boxes of size
 $O(n^{-1/2})$, $2\le k\le m-1$, a Kostlan analogue of Lemma~U), and both tails for the trigonometric ensemble on the torus;
@@ -354,7 +387,7 @@ The proofs in this section were generated using Grok Bot using Grok Build.
 
 {\raggedright
 Audit record: \texttt{targets/nodal-concentration-bf/AUDIT.md} (items (5)--(7): constructor B, hostile audit B and blind reconstruction B);
-item (8): \texttt{targets/kostlan-lower-tail/AUDIT.md}; item (9): \texttt{targets/analytic-upper-tail/AUDIT.md}; item (10): \texttt{targets/kostlan-upper-tail/AUDIT.md}; item (11): \texttt{targets/rm-lower-tail/AUDIT.md}.\\
+item (8): \texttt{targets/kostlan-lower-tail/AUDIT.md}; item (9): \texttt{targets/analytic-upper-tail/AUDIT.md}; item (10): \texttt{targets/kostlan-upper-tail/AUDIT.md}; item (11): \texttt{targets/rm-lower-tail/AUDIT.md}; item (12): \texttt{targets/rm-upper-tail/AUDIT.md}.\\
 Paper: Curated by Paata Ivanisvili, \emph{The lower tail of the number of nodal components of planar Gaussian fields at the optimal speed}
 (\texttt{paper/nodal-concentration-bf/main.pdf}, 15~pp.; paper final, passed two independent paper audits).\par}
 
@@ -407,6 +440,8 @@ J.\ Theor.\ Stat.\ \textbf{48} (2014), no.~2, 139--145; arXiv:1408.1028.
 \textbf{38} (1967), no.~5, 1466--1474.
 \bibitem{MV20} S.~Muirhead, H.~Vanneuville, \emph{The sharp phase transition for level set percolation of smooth planar Gaussian fields}, Ann.\
 Inst.\ Henri Poincar\'e Probab.\ Stat.\ \textbf{56} (2020), no.~2, 1358--1390; arXiv:1806.11545.
+\bibitem{DRRV} H.~Duminil-Copin, A.~Rivera, P.-F.~Rodriguez, H.~Vanneuville, \emph{Existence of an unbounded nodal hypersurface for smooth
+Gaussian fields in dimension $d\ge3$}, arXiv:2108.08008v3.
 \end{thebibliography}
 }
 \end{document}

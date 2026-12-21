@@ -169,7 +169,7 @@ Status at 2026-12-21 02:58 PT:
       (md5 6cb40f6d…): L1 (Theorem A), L3 (Theorem D, with a better power ε⁶) and L5 (Proposition O) VALID; L6 NEW; L2 (Theorem C)
       and the C′ part of L4 NOT RECONSTRUCTED (its multiplicity route for islands at ℓ > 0 fails by L5); nothing INVALID. Level 2
       (`blind_statements_A2.md`: Lemmas E, MF, K, ∂, the assembly and the rectangle version, statements only) sent to the same blind
-      06:39 PT;
+      06:39 PT. Version 2 CONFIRMED by the auditor at 06:42 PT (md5 bb21a95c…, §9); the verdict waits only for blind level 2;
     - rank 5, N095(a): upper tail at speed R and large components at speed R² for analytic q*W (q holomorphic in a tube,
       decay β > 2) (bc-0b578ce3, `targets/analytic-upper-tail/`, launched 2026-12-21 03:13 PT): constructor A DONE 03:55 PT, all
       [proved] — Theorems AU (speed R), AL (large components, speed R²), Corollary AC (two-sided, speed R) for the class 𝒜
@@ -214,7 +214,10 @@ Status at 2026-12-21 02:58 PT:
       N^{≥δ} proved), V5 NEW AFAWCT. Hostile audit A FINAL 06:41 PT (md5 72b3ec33…): no fatal error; F1 (outer probability for
       N^{≥δ}) and F2 (Remark 5.3 cites [AU] Lemma J₀, not Prop. J^τ); R1–R5 optional. BOTH PASS. Before the verdict, both checkers
       were asked (by 06:45 PT) to confirm that every q ∈ 𝒜_m satisfies (W1_m)–(W3) of item (11), which would make Corollary 2S(b)
-      unconditional (two-sided at speed R for every q ∈ 𝒜_m). Then the verdict, and the item goes on the sheet;
+      unconditional (two-sided at speed R for every q ∈ 𝒜_m). Both answered YES (addenda 06:44–06:45 PT). VERIFIED 06:50 PT →
+      N095 sheet item (12) (upper tail at speed R and N^{≥δ} at speed R^{m/(m−1)} for every q ∈ 𝒜_m, m ≥ 2; with (11),
+      two-sided at speed R). F1, F2, R1, R5 and the row-15 tag sent to the constructor (bc-5f99e869) for version 2 at 06:51 PT;
+      then the auditor confirms. Target closed apart from that;
     - eighth-pass planner (bc-83e49025, `targets/EIGHTH_PASS_CANDIDATES.md`): DONE 05:21 PT (md5 64c85a57…, 323 lines), five
       candidates; all five launched 05:36 PT (neutral prompts, same-VM workers):
       - rank 1, N094: Var N(f_L) ≥ c L^m for the trigonometric ensembles (cube and ball) on T^m, m ≥ 2, by smooth band-limited
@@ -240,7 +243,11 @@ Status at 2026-12-21 02:58 PT:
         rank 1, renumber when recorded. Hostile audit A bc-991be565 and blind A (level 1, claims G1–G5, brief
         `blind_statements_A.md`) bc-6aa19ef9 launched 06:45 PT;
       - rank 5 (grade B), N094: the limit of n^{−m/2} Var N for Kostlan and a CLT, by the BMM24 martingale method; obstruction
-        report if uniform stabilization does not close (bc-2dba8c15, `targets/kostlan-variance-limit/`, due 11:00 PT).
+        report if uniform stabilization does not close (bc-2dba8c15, `targets/kostlan-variance-limit/`, due 11:00 PT): constructor
+        A DONE 06:47 PT (md5 1d47310c…, 676 lines, no code), PARTIAL — Theorem A (lim n^{−m/2} Var N = 2|𝕊^m|σ²_BF(m), every
+        m ≥ 2; Palm uniqueness for Bargmann–Fock from Severo), Corollaries A.1–A.3 (positivity, nodal domains, ℝP^m counts),
+        Proposition C (N(𝕊^m) = 2N(ℝP^m) − N_self; for m ≥ 3 and even n ≥ 4, P(N_self ≥ 2) > 0, which agrees with K3 of
+        `algebraic-variance`); Theorem B (CLT) NOT proved, the missing lemma is a stratified BV structure for block counts.
   - Ninth pass: planner (bc-81fbcffc) DONE 06:24 PT (`targets/NINTH_PASS_CANDIDATES.md`, md5 6c000c31…, 295 lines), five candidates.
     Four constructors launched by 06:30 PT (same VM):
     - rank 1, N225 long-range white-noise positivity (d/2 < β ≤ d; derivative bumps) (bc-2cdbde13, `targets/whitenoise-longrange/`,
