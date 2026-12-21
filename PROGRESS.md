@@ -1606,3 +1606,8 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   optional precision items. Novelty: ∫q = 0 NEW AS FAR AS WE CAN TELL; ∫q ≠ 0 known for β > 9d (BMM24) and partially known in
   d = 2 (BMM22), new otherwise. Fixes sent to the constructor (bc-a860b72b) for version 2; the verdict waits for blind A
   (bc-2d359117).
+- 2026-12-21 05:20 PT — N196 tricosm and hexacosm VERIFIED (`targets/fiid-matchings/`, constructor D): hostile audit D (bc-58f728db; no item
+  INVALID; nine minor fixes, version 2 confirmed) and blind reconstruction D, level 1 (bc-10b05b70; W1–W7 VALID with its own
+  perfect-matching version of Weilacher's gluing lemma and its own switches and gadgets) both passed. Recorded as item (5) of the
+  N196 sheet and in problems.yaml (commit 90bd2933): Borel, hence FIID, perfect matchings for the tricosm and hexacosm groups with
+  generators t^{±1}, e₁^{±1}, and for many other generating sets; open examples with |S| = 4 listed. The disk stays half.

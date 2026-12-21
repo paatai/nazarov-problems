@@ -4583,7 +4583,7 @@ problems:
   - nilpotent groups
   - lamplighter groups
   recorded: '2026-12-21 05:20 PT'
-  recorded_commit: 6eb85a0a
+  recorded_commit: 90bd2933
 - id: N197
   slug: limiting-independence-ratio-of-random-regular-gr
   title: Limiting independence ratio of random regular graphs

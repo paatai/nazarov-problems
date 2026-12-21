@@ -89,6 +89,12 @@ Status at 2026-12-21 02:58 PT:
     for every m ≥ 2, P{N(f_n) > (ν_BF+ε)V_n} ≤ Ce^{−c√n}, so with item (8) two-sided concentration at speed √n; components of diameter
     ≥ δ/√n at speed n (m = 2) and n^{m/(2(m−1))} (m ≥ 3). Hostile audit A (no gap; F1 dependency statement, F2 a constant in m, F3
     citations) and blind A (U1–U4 VALID) both passed. Open: speed n^{m/2} (Kostlan analogue of Lemma U).
+  - N196 tricosm and hexacosm, half (stronger) (2026-12-21 05:18 PT; `targets/fiid-matchings/` constructor D, recorded_commit
+    90bd2933, item (5)): Borel perfect matchings for every free Borel action, hence FIID perfect matchings, for S = {t^{±1}, e₁^{±1}}
+    in both groups, for every S with an odd element and a translation, an element of t-exponent ±1 and an even element outside its
+    cyclic group, or t^{±2}, and (by automorphisms) for further S; FIID for S whose odd elements generate a finite-index subgroup
+    (known, BKS); open examples with |S| = 4 listed. Hostile audit D (nine minor fixes, version 2 confirmed) and blind D (W1–W7 VALID,
+    own gluing lemma and gadgets) both passed.
 - In flight:
   - Sixth pass (`targets/SIXTH_PASS_CANDIDATES.md`, launched 2026-12-21 00:31 PT), four constructors:
     - N094 follow-up, the trigonometric ensemble on T^m (bc-644584fa, `targets/trig-variance/`): VERIFIED 2026-12-21 03:25 PT
@@ -99,8 +105,8 @@ Status at 2026-12-21 02:58 PT:
       Corollaries C, C′, D‴ (every S ∋ t^{±2}), F (automorphisms); open: missing lemma O2. Hostile audit D bc-58f728db and blind D
       (level 1, claims W1–W8) bc-10b05b70 launched about 03:37 PT. Hostile audit D FINAL 04:33 PT: no item INVALID; A, B, B″, D, D′, D″,
       6.1, D‴, F VALID; C, C′ VALID WITH FIXES (known); nine minor fixes (wording, sheet text, two more open 4-element sets) sent to the
-      constructor for version 2 (04:34 PT). Version 2 DONE 04:37 PT (md5 ce9c4ec8…) and CONFIRMED by audit D (04:40 PT); blind D
-      running;
+      constructor for version 2 (04:34 PT). Version 2 DONE 04:37 PT (md5 ce9c4ec8…) and CONFIRMED by audit D (04:40 PT). Blind D
+      FINAL 05:16 PT: W1–W7 VALID, W8 as far as checked. VERIFIED 05:18 PT → recorded above (item (5)); closed;
     - N116 constructor G (bc-6be64b4e) done (2026-12-21 02:24 PT): PARTIAL, (H_F) neither proved nor refuted. The obstruction is
       Lemma M (high-frequency Galerkin stabilisation over the iterate set, equivalent to (H_F) given (Fin)). G0 repairs
       the ε₀ of the unaudited F3 (strip norm, via three-lines). No audit, no sheet change; N116 attack paused (Stokes risk).
