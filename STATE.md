@@ -62,9 +62,10 @@ Status at 2026-12-21 01:35 PT:
       audit B bc-f579f63e and blind B bc-47166326.
   - N116 constructor G (bc-6be64b4e, `targets/barker-larman-planar/constructor_G.md`), launched 2026-12-21 00:55 PT, on the hypothesis
     (H_F) of constructor F: a right inverse near the certified body, which would give an exact counterexample.
-  - N162 paper: revision 3.2 as amended (20 pp.; new Remark 8.9(4), blind T1 VALID: a Key Lemma with constants independent
-    of K fails for every τ < 1). Paper audit 4 CONFIRMED it (01:26 PT); paper audit 3 (bc-eab44888) is confirming. Then
-    `paper/leja-complex/STATUS.md` is marked FINAL.
+  - N162 paper FINAL (2026-12-21 01:42 PT): revision 3.3, 20 pp. Both paper audits confirmed it; audit 3's scope fix N2
+    limits the K-dependence claim to τ < 1. The N162 sheet now records Remark 8.9(4) (blind T1 VALID, audit 3 re-derived
+    it): a Key Lemma restricted to τ-Leja configurations fails with K-independent constants for every τ < 1. N162 stays
+    half (recorded_commit 74b249f2).
   - Late confirmations of the constructor v2 files for N162 and N095: both CONFIRMED (N095 credit sentence corrected on the sheet).
   - N196 constructor C VERIFIED (hostile audit C + blind C; fixes F1–F7, F4 = lamplighters need B ≠ 1): all 17 wallpaper
     groups, the (Z/2)²-quotient criterion, the nilpotent dichotomy and odd-coset contraction. Sheet item (4) recorded; stays half.
