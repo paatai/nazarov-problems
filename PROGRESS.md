@@ -926,3 +926,24 @@ new PDF states that the proof was generated using Grok Bot using Grok Build. Wor
   refuses staged text containing a company e-mail). Test build of the N186 sheet OK.
 - 2026-12-20 19:20 PT — Literature re-check launched for all 152 open or partial problems in 9 batches
   (`catalog/recheck/INSTRUCTIONS.md`, log `catalog/recheck/LOG.md`).
+- 2026-12-20 19:25 PT — Issue #1 (N186): read the nonadaptive manuscript line by line. Verdict: it does NOT resolve N186. Its
+  Theorem M is for budgets fixed in advance (nonadaptive), as the manuscript itself says; our verified item (2) gives adaptive
+  factories for functions that have no nonadaptive one. Written up in `targets/factory-moments/ISSUE1_VERDICT.md`. Nothing posted
+  on the issue.
+- 2026-12-20 19:30 PT — N186 attack (coordinator): an elementary "tilt inequality" for Bernoulli factories (write the stopping
+  probabilities in the logistic coordinate and apply Jensen): |∫ f(x_v) dμ(v) − f(x0)| ≤ P_{x0}(N > n) + (σ²/8) E_{x0}[N; N ≤ n]
+  for every mean-zero μ with variance σ². Consequences claimed for 0 < α < 1: the cusp ½ + c|x−½|^{2α} fails even the pointwise
+  version (P) (open item of the sheet), and the "only if" half of the sheet's local-characterization conjecture holds pointwise
+  and on compact subintervals. Claims in `targets/factory-moments/constructor_B.md`; hostile audit (bc-d2dec446) and level-1 blind
+  reconstruction (bc-ed386823) launched; constructor C (bc-1e268f7f) attacks sufficiency, endpoints and α ≥ 1.
+- 2026-12-20 19:40 PT — N196 (FIID perfect matchings): our sheet lists "non-bipartite Cayley graphs of Z² such as the triangular
+  lattice" as open, but every Cayley graph Cay(Γ,S) containing a sub-Cayley graph Cay(⟨T⟩,T), T ⊆ S, with an FIID perfect matching
+  inherits one (glue over cosets); with Timár's theorem this settles all Cayley graphs of Z^d, d ≥ 2. Claim in
+  `targets/fiid-matchings/constructor_A.md`; hostile audit (bc-aca1ab91), blind reconstruction (bc-04d42338) and constructor B
+  (bc-f0a8bb23: kagome lattice = (3,3,3) von Dyck group, virtually-Z^d groups, two-ended groups) launched.
+- 2026-12-20 19:45 PT — Planner (bc-9fb7ef42) launched to rank the next attack targets (`targets/FOURTH_PASS_CANDIDATES.md`).
+- 2026-12-20 19:55 PT — Prior art found for N186: the Lean archive [TT] cited by the issue #1 manuscript (the-omega-institute/
+  trureturing, committed 2026-10-12, automated, unrefereed, not compiled by us) states E_{p0} N^{β/2} = ∞ at a one-sided
+  non-integer power singularity, for every non-integer β, pointwise. This anticipates our cusp results (item (3) of the sheet,
+  and constructor B's Corollary 7) and, if correct, covers the open orders β ≥ 2. Constructor C asked to write a full proof;
+  the hostile auditor asked to assess novelty against [TT].
