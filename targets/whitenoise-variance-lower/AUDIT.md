@@ -39,3 +39,39 @@ plane-wave bump on a box of side 32 lowers the mean count by much more than 1.
 - hostile audit A (bc-f66ed789), writing `audit_hostile_A.md` and `code_audit_A/`;
 - blind reconstruction A (bc-2d359117), level 1, from `blind_statements_A.md` (claims P1–P3), writing
   `blind_reconstruction_A.md` and `code_blind_A/`.
+
+## Hostile audit A (bc-f66ed789; final 2026-12-21 05:13 PT)
+`audit_hostile_A.md` (md5 48b9c2ec…, 390 lines) and `code_audit_A/`, on `constructor_A.md` md5 851696da… (unchanged during the
+audit). The auditor did not read `blind_reconstruction_A.md` or `code_blind_A/`; the sources (BMM20, BMM22, BMM24, BMM25, HLR24,
+McAuley 2026, McAuley–Muirhead 2025) were kept in /tmp.
+
+**Verdicts:** no fatal error.
+- Theorem A (d ≥ 2, q ∈ C³, decay for |α| ≤ 3 with β > d, any ∫q; Var N_⋆ ≥ cR^d for every level, LS and ES, components contained
+  in the open cube (−R, R)^d): **VALID WITH FIXES** (F1 only).
+- Corollary B (σ² > 0 in BMM25 Theorem 3, decay for |α| ≤ 4): **VALID WITH FIXES** (F1, inherited), conditional on BMM25 Theorem 3
+  as published; the box convention, the open-box count, Assumption 1 and K ∈ L¹ were checked against the source.
+- Side claim (for ∫q > 0, BMM24's threshold 5d/2 becomes β > d): VALID as a comparison, with more precise wording (R3).
+- The hardest attacks failed: Lemma 5.4 and Proposition 5.5 (BMM25's proof of Lemma 2 at boundary points needs ∇g ≠ 0, which fails
+  at vertices under their convention; the constructor's strong non-degeneracy, proved a.s. in Corollary 6.3(b2), closes exactly that
+  gap); Corollary 6.3(b5), Lemmas 5.1–5.3, terms (I)–(V) of Proposition 9.2; Lemma 8.1 and the parameter order (no circularity).
+
+**Required fix** F1 (citation scope, §3 "Measurability"): BMM25 prove their Lemma 1 only through their Lemma 12, which needs C²;
+replace the sentence by the C² version proved from BMM25 Lemma 12 (exact text in audit §2). **Optional** R1–R7: R1 the projection
+P^⊥ onto span{φ_j : j ∈ J_R}^⊥; R2 rename the point count q in Lemma 5.4; R3 the side-claim wording (BMM24 prove σ > 0 for β > 9d;
+5d/2 concerns their formula (e:sigma)); R4 credit BMM22's planar results for ∫q ≠ 0; R5 spell out the Fubini step in Proposition
+9.2; R6 the open cube (−R, R)^d in the overview; R7 Corollary 6.3(a) also states that h_{s₀} is ℓ-regular on B.
+
+**Novelty:** ∫q = 0: NEW AS FAR AS WE CAN TELL. ∫q ≠ 0: KNOWN for β > 9d (BMM24 Theorem 1.3); PARTIALLY KNOWN in d = 2 (BMM22
+Corollaries 2.12 and 2.14: isotropic, positively correlated fields with spectral density positive at 0, only at levels where the
+mean-count constant has non-zero derivative, which excludes the nodal level for LS); new otherwise (e.g. d ≥ 3 with d < β ≤ 9d,
+all levels in d = 2, C³ kernels). HLR24 needs ∫q ≠ 0 and very fast decay; McAuley 2026 defers positivity to BMM22, BMM24, HLR24.
+About 30 arXiv queries and 5 web searches; two wrong search-engine summaries were rejected after reading the sources. The second
+half of claim P3 in `blind_statements_A.md` ("none in the range d < β ≤ 5d/2 even when ∫q > 0") is too strong in d = 2 because of
+BMM22; the constructor's text does not make that claim, and the record will use the auditor's wording.
+
+**Numerics (evidence only):** the core error of Lemma 9.1(a) depends on w, not on L; tangency densities match the exact Kac–Rice
+values and decay like e^{−cM²}; for q₂ = ∂₁e^{−|x|²/2} (∫q₂ = 0) Var/(2R)² is stable and paired drops are 2–14 (at least 1 needed);
+code_A reproduced exactly; Lemma 5.2(c) never violated on 1200 random boxes.
+
+F1 and R1–R7 sent to the constructor (bc-a860b72b) for version 2 (05:14 PT). Coordinator verdict after blind reconstruction A
+(bc-2d359117, running).
