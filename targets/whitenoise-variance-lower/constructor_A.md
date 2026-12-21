@@ -1,10 +1,12 @@
 **STATUS: PROVED** — Theorem A: for $F=q*W$ on $\mathbb R^d$, $d\ge2$, with $q\in C^3$, $q\not\equiv0$ and $|\partial^\alpha q(x)|\le A(1+|x|)^{-\beta}$ ($|\alpha|\le3$) for some $\beta>d$, and **no condition on $\int q$** ($\int q=0$ allowed), $\operatorname{Var}N_\star(\Lambda_R,\ell)\ge cR^d$ for all $R\ge R_0$, at every level $\ell$, for both the level-set and the excursion-set component counts. The threshold is $\beta_0=d$ (integrability of $q$), and only first moments (Kac–Rice) are used. Corollary B: with [BMM25, Theorem 3] (decay for $|\alpha|\le4$, so that $F\in C^3$), $\sigma^2>0$, so BMM25's Question 1 has a positive answer for this whole class. Inputs cited without proof are all published: BMM25 Lemmas 2 and 12 (stratified Morse lemmas, used in Lemma 5.4), the Kac–Rice formula, the Gaussian support theorem, and BMM25 Theorem 3 (for Corollary B only). Constants are ineffective: $c$ contains $P(\xi\in[t_1,t_1+1])$ with $t_1\asymp ML^{d/2}$. This is the constructor's claim; independent audit pending.
 
+Version 2 (Mon Dec 21, 2026, 05:19 PT): applies F1 and R1–R7 of `audit_hostile_A.md` and nothing else (version 1: md5 851696daf78b007649309c815c1cd8fc, 634 lines).
+
 **Overview.** Let $F=q*W$ on $\mathbb R^d$, $d\ge2$, where $W$ is white noise, $q\in C^3$, $q\not\equiv0$, and
 $|\partial^\alpha q(x)|\le A(1+|x|)^{-\beta}$ for $|\alpha|\le3$, for **some $\beta>d$** (so $\beta_0=d$). There is **no condition on $\int q$**; in particular
 $\int q=0$ is allowed. We prove (Theorem A) that for every level $\ell\in\mathbb R$ and for both the level-set count and the excursion-set count,
 $\operatorname{Var}N_\star(\Lambda_R,\ell)\ge cR^d$ for all $R\ge R_0$, where $N_\star(\Lambda_R,\ell)$ counts the components of $\{F=\ell\}$ (resp. $\{F\ge\ell\}$) contained in
-$[-R,R]^d$. With [BMM25, Theorem 3] this gives $\sigma^2>0$ (Corollary B; needs the decay for $|\alpha|\le4$ so that $F\in C^3$), i.e. a positive answer to
+the open cube $(-R,R)^d$. With [BMM25, Theorem 3] this gives $\sigma^2>0$ (Corollary B; needs the decay for $|\alpha|\le4$ so that $F\in C^3$), i.e. a positive answer to
 Question 1 of BMM25 for this whole class of white-noise fields. The scheme is BMM24's (Hoeffding projection onto independent local pieces of
 the white noise, plus a large local "bump" that destroys the components inside a box), in the form of the rank-1 Kostlan file. The two new ingredients
 are: (1) the level shift (which needs $\hat q(0)=\int q\ne0$) is replaced by an **oscillating plane-wave bump** $\varphi_j\propto\mathbf 1_{Q_j}\cos(\omega\cdot y)$
@@ -62,8 +64,9 @@ positivity results: $q=\Delta(e^{-|x|^2/2})$ (spectral density $\propto|\lambda|
 Schwartz $q\not\equiv0$ with $\hat q(0)=0$.
 
 **Remarks.** (1) *Threshold.* $\beta>d$ is exactly integrability of $q$; it is used to have $\hat q$ continuous (to choose $\omega$) and to make the
-bump's tail cost $o(L^d)$ (Lemma 9.1(c)). BMM24 needs $\beta>9d$ for its CLT and $\beta>5d/2$ for its positivity proof (with $\int q>0$); its closing
-remark suggests a similar strategy might give volume-order variance for all $\beta>d$. Theorem A confirms this, with no sign condition.
+bump's tail cost $o(L^d)$ (Lemma 9.1(c)). BMM24 prove $\sigma>0$ for $\beta>9d$ when $\int q>0$; their argument gives positivity of the expression
+(e:sigma) for $\beta>5d/2$, and their closing remark suggests volume-order variance for all $\beta>d$. Theorem A proves the variance lower bound for all
+$\beta>d$ and any $\int q$. Corollary B gives $\sigma^2>0$ in BMM25's sense under $C^4$ decay.
 (2) Only first moments enter (Kac–Rice upper bounds); no higher moment bounds for critical points are used.
 (3) The lower bound holds for every $R\ge R_0$, not only asymptotically.
 (4) $(F(0),\nabla F(0))$ is automatically non-degenerate (Lemma 4.1(c)), so no extra hypothesis is needed.
@@ -118,9 +121,13 @@ boxes; for balls see §12.
 - $\#\mathrm{meet}_\star(u;B)$ is the number of components of $X_\star(u)$ that meet $B$, and $b_0(S)$ the number of connected components of a set $S$.
 - For an open stratum $f$ of dimension $k\ge1$ and a unit $v\in T_f$:
   $\mathrm{Tan}_v(u;f):=\{x\in f:\ u(x)=\ell,\ \nabla_fu(x)\in\mathbb Rv\}$. For $k=1$ this is $f\cap\{u=\ell\}$.
-- *Measurability.* The set $\mathrm{Reg}$ of $u\in C^1(\Lambda_R)$ that are $\ell$-regular on $\Lambda_R$ is open (lower semicontinuity of
-  $\Theta_u(x):=|\nabla_{F_x}u(x)|+|u(x)-\ell|$, see the proof of Lemma 5.4), and $N_\star(\Lambda_R;\cdot)$ is locally constant on $\mathrm{Reg}$ by
-  [BMM25, Lemma 1], hence Borel on $\mathrm{Reg}$. Every random field to which we apply $N_\star$ lies in $\mathrm{Reg}$ a.s. (Corollary 6.3), so all counts below are
+- *Measurability.* Fix a bounded open $U_R\supset\Lambda_R$ and let $\mathrm{Reg}$ be the set of $u\in C^2(\overline{U_R})$ that are $\ell$-regular on
+  $\Lambda_R$, with the norm $\|u\|_{C^1}:=\sup_{U_R}|u|+\sup_{U_R}|\nabla u|$. $\mathrm{Reg}$ is open (lower semicontinuity of
+  $\Theta_u(x):=|\nabla_{F_x}u(x)|+|u(x)-\ell|$, see the proof of Lemma 5.4), and $N_\star(\Lambda_R;\cdot)$ is locally constant on $\mathrm{Reg}$: if
+  $\Theta_u\ge\varepsilon$ on $\Lambda_R$ and $\|u'-u\|_{C^1}<\varepsilon/2$, then $u+\theta(u'-u)$ is $\ell$-regular on $\Lambda_R$ for every $\theta\in[0,1]$, and
+  [BMM25, Lemma 12] gives $N_\star(\Lambda_R;u')=N_\star(\Lambda_R;u)$. (This is [BMM25, Lemma 1]; BMM25 state it for $C^1$ functions but prove it
+  through their Lemma 12, which needs $C^2$; all fields here are $C^2$.) Hence $N_\star(\Lambda_R;\cdot)$ is Borel on $\mathrm{Reg}$, and likewise
+  $N_\star(B;\cdot)$ on the set of $u\in C^2(\overline{U_R})$ that are $\ell$-regular on a closed box $B\subset\Lambda_R$. Every random field to which we apply $N_\star$ lies in $\mathrm{Reg}$ a.s. (Corollary 6.3), so all counts below are
   random variables (up to null sets). Also, $(t,\omega)\mapsto N_\star(\Lambda_R;F^{(j)}(\omega)+t\psi_j)$ is jointly measurable on the measurable set
   $\{(t,\omega):F^{(j)}(\omega)+t\psi_j\in\mathrm{Reg}\}$, whose $t$-sections have full probability. This suffices for Fubini and for $\Psi_j(t)$ below.
 
@@ -249,8 +256,8 @@ We use two results of [BMM25, Section 5] (stated for $\star\in\{\mathrm{ES},\mat
   this (take $F'=B^\circ$). At vertices it is exactly what our strong non-degeneracy adds, so we only use Lemma 2 under hypotheses its proof covers.)
 
 **Lemma 5.4 (multi-point jump lemma).** Let $B$ be a closed box, $U\supset B$ open, $g,k\in C^2(U)$. Suppose the stratified critical points of $g$ at level $\ell$ in $B$
-are finitely many points $x_1,\dots,x_q$, each strongly non-degenerate, with $k(x_i)\ne0$ for all $i$. Then there is $\kappa_0>0$ such that
-$|N_\star(B;g+\kappa k)-N_\star(B;g-\kappa k)|\le q$ for all $0<\kappa<\kappa_0$.
+are finitely many points $x_1,\dots,x_r$, each strongly non-degenerate, with $k(x_i)\ne0$ for all $i$. Then there is $\kappa_0>0$ such that
+$|N_\star(B;g+\kappa k)-N_\star(B;g-\kappa k)|\le r$ for all $0<\kappa<\kappa_0$.
 
 *Proof.* *Lower semicontinuity.* For $u\in C^1(U)$ let $\Theta_u(x):=|\nabla_{F_x}u(x)|+|u(x)-\ell|$ ($F_x$ the stratum of $x$; $\nabla_{F_x}:=0$ at vertices). $\Theta_u$ is lower
 semicontinuous on $B$: if $x_n\to x$ with $x_n$ in a stratum $f'$, then $x\in\overline{f'}$, $T_{F_x}\subset T_{f'}$, and
@@ -258,7 +265,7 @@ $|\nabla_{f'}u(x_n)|\to|P_{T_{f'}}\nabla u(x)|\ge|\nabla_{F_x}u(x)|$. Hence if $
 $\Theta_u\ge\varepsilon>0$ on $S$, and every $u'$ with $\|u'-u\|_{C^1(U)}<\varepsilon/2$ has none on $S$ either.
 
 *Set-up.* Choose disjoint open neighbourhoods $V_i\ni x_i$ on which $k$ has constant sign $\sigma_i$, and $\rho_i\in C^\infty_c(V_i)$, $0\le\rho_i\le1$, with $\rho_i=1$ on a
-neighbourhood $N_i$ of $x_i$. Put $k_0:=(1-\sum_i\rho_i)k$, which vanishes on $\bigcup N_i$, and for $a=(a_0,\dots,a_q)\in\mathbb R^{q+1}$ let
+neighbourhood $N_i$ of $x_i$. Put $k_0:=(1-\sum_i\rho_i)k$, which vanishes on $\bigcup N_i$, and for $a=(a_0,\dots,a_r)\in\mathbb R^{r+1}$ let
 $g_a:=g+a_0k_0+\sum_ia_i\rho_ik$. Then $g\pm\kappa k=g_{\pm\kappa(1,\dots,1)}$, and on $N_i$, $g_a=g+a_ik$.
 
 *Claim 1. There is $a_*>0$ such that for $|a|_\infty<a_*$, the level-$\ell$ stratified critical points of $g_a$ in $B$ are exactly the $x_i$ with $a_i=0$.*
@@ -269,7 +276,7 @@ Its value $c(a_i):=(g+a_ik)(y(a_i))$ satisfies $c'(a_i)=k(y(a_i))+\nabla_{f_i}(g
 If $m=0$, the value at the vertex is $\ell+a_ik(x_i)$. Outside $\bigcup N_i$, $g$ has no level-$\ell$ stratified critical point on the compact set $B\setminus\bigcup N_i$, and
 $\|g_a-g\|_{C^1}\le|a|_\infty C$, so the semicontinuity remark applies.
 
-*Claim 2. On each set $A_\epsilon:=\{|a|_\infty<a_*,\ \operatorname{sign}a_i=\epsilon_i\ (1\le i\le q)\}$, $\epsilon\in\{\pm1\}^q$, $N_\star(B;g_a)$ is constant.* $A_\epsilon$ is convex, and for
+*Claim 2. On each set $A_\epsilon:=\{|a|_\infty<a_*,\ \operatorname{sign}a_i=\epsilon_i\ (1\le i\le r)\}$, $\epsilon\in\{\pm1\}^r$, $N_\star(B;g_a)$ is constant.* $A_\epsilon$ is convex, and for
 $a,a'\in A_\epsilon$, $g_{a+\theta(a'-a)}=g_a+\theta(g_{a'}-g_a)$ has no level-$\ell$ stratified critical point for $\theta\in[0,1]$ (Claim 1). Apply [BMM25, Lemma 12].
 
 *Claim 3. If $|a|_\infty<a_*$, $a_i=0$ and $a_j\ne0$ for $j\ne i$ ($j\ge1$), then $|N_\star(B;g_{a+\kappa'e_i})-N_\star(B;g_{a-\kappa'e_i})|\le1$ for small $\kappa'>0$.* By Claim 1, $x_i$
@@ -281,10 +288,10 @@ near $x_i$ has value $\ell+\kappa'k(x_i)+o(\kappa')\ne\ell$. On the rest of $B$,
 $\kappa'$ no $u_\theta$ has one, and [BMM25, Lemma 12] gives $N_\star(B;g_{a+\kappa'e_i})=N_\star(B;g_a+\kappa'\sigma_ih_W)$. Likewise
 $N_\star(B;g_{a-\kappa'e_i})=N_\star(B;g_a-\kappa'\sigma_ih_W)$. By Lemma 2 these two numbers are $k$ and $k'$ in some order.
 
-*Conclusion.* Let $0<\kappa<a_*$. Go from $a^-:=-\kappa(1,\dots,1)$ to $a^+:=\kappa(1,\dots,1)$ by flipping $a_1,\dots,a_q$ one at a time from $-\kappa$ to $+\kappa$, and finally $a_0$.
+*Conclusion.* Let $0<\kappa<a_*$. Go from $a^-:=-\kappa(1,\dots,1)$ to $a^+:=\kappa(1,\dots,1)$ by flipping $a_1,\dots,a_r$ one at a time from $-\kappa$ to $+\kappa$, and finally $a_0$.
 Flipping $a_i$ moves between two sets $A_\epsilon$ that differ only in the sign of $a_i$. By Claim 2 the count equals its value at $b\mp\kappa'e_i$, where $b$ is the
 current point with $a_i$ set to $0$. By Claim 3 these differ by at most $1$. Flipping $a_0$ stays inside one $A_\epsilon$. In total
-$|N_\star(B;g+\kappa k)-N_\star(B;g-\kappa k)|\le q$. $\square$ [proved, conditional on BMM25 Lemmas 2 and 12]
+$|N_\star(B;g+\kappa k)-N_\star(B;g-\kappa k)|\le r$. $\square$ [proved, conditional on BMM25 Lemmas 2 and 12]
 
 **Proposition 5.5 (accounting inequality).** Let $\Lambda$ be a closed box, $B\subset\Lambda^\circ$ a closed box, and $\chi\in C^\infty(\mathbb R^d)$ with $0\le\chi\le1$ and $\chi=0$ off $B^\circ$.
 Let $\phi,k\in C^2(\mathbb R^d)$, $s_0\ne t$, $I:=[s_0\wedge t,s_0\vee t]$, $h_s:=\phi+sk$, $k_*:=(1-\chi)k$, and
@@ -322,12 +329,12 @@ probability $\le C(A,n,D_0,U'')\,\epsilon^{\gamma/(1+\gamma)}\to0$. Then let $A\
 
 **Corollary 6.3 (genericity).** Let $\Phi$ be a Gaussian field on $\mathbb R^d$ with locally $C^{2,\gamma}$ paths and $\operatorname{Cov}(\Phi(x),\nabla\Phi(x))\ge\lambda I_{d+1}$ for all $x$
 ($\lambda>0$). Let $\Lambda,B,\chi$ be as in Proposition 5.5, $\psi\in C^3$ deterministic, $s_0\ne t$ deterministic, and $\gamma_s:=\Phi+(t\chi+s(1-\chi))\psi$,
-$h_s:=\Phi+s\psi$, $k_*:=(1-\chi)\psi$. Then a.s.: (a) $h_{s_0}$, $h_t$, $g:=\gamma_{s_0}$ are $\ell$-regular on $\Lambda$, and $g$ is $\ell$-regular on $B$; (b) hypothesis (ii) of
+$h_s:=\Phi+s\psi$, $k_*:=(1-\chi)\psi$. Then a.s.: (a) $h_{s_0}$, $h_t$, $g:=\gamma_{s_0}$ are $\ell$-regular on $\Lambda$, $g$ is $\ell$-regular on $B$, and $h_{s_0}$ is $\ell$-regular on $B$; (b) hypothesis (ii) of
 Proposition 5.5 holds (with $\phi=\Phi$, $k=\psi$).
 
 *Proof.* For a stratum $f$ of dimension $m$ (of $\Lambda$ or of $B$), coordinates $e_{i}$ spanning $T_f$, and any field $u=\Phi+\mu$ with $\mu$ deterministic, the vector
 $(u(x)-\ell,\nabla_fu(x))$ is Gaussian with covariance a principal submatrix of $\operatorname{Cov}(\Phi,\nabla\Phi)(x)\ge\lambda I$, so its density is $\le(2\pi\lambda)^{-(m+1)/2}$.
-(a) Lemma 6.1 for $x\mapsto(u-\ell,\nabla_fu)$ on the affine hull of $f$ ($n'=m+1>m=n$; compact $K=\bar f$), for each stratum and each $u\in\{h_{s_0},h_t,g\}$. At
+(a) Lemma 6.1 for $x\mapsto(u-\ell,\nabla_fu)$ on the affine hull of $f$ ($n'=m+1>m=n$; compact $K=\bar f$), for each stratum (of $\Lambda$ and of $B$, which covers $h_{s_0}$ on $B$) and each $u\in\{h_{s_0},h_t,g\}$. At
 vertices, $P(u(v)=\ell)=0$.
 (b) Fix a stratum $f$ of $\Lambda$, $m=\dim f$, and let $Z_f(s,x):=(\gamma_s(x)-\ell,\nabla_f\gamma_s(x))$ on $\mathbb R\times\operatorname{aff}(f)\cong\mathbb R^{m+1}$. Its covariance does not
 depend on $s$ and is $\ge\lambda I$, and its paths are $C^{1,\gamma}$. ($b_1$) For $m\ge1$, Lemma 6.2 on $K=I\times\bar f$: every zero is non-degenerate. At a zero,
@@ -443,10 +450,18 @@ Require $R_0\ge4L$ and $R_0>2(w'+1)$, so that $B\subset\Lambda_{R/2+w'+1}\subset
 Fix $s_0\ne t$. By Lemma 4.2, $\Phi$ satisfies the hypotheses of Corollary 6.3 and Lemmas 7.1–7.2 with $\lambda=\lambda_0/2$, $\Lambda=\Lambda_0$. By Corollary 6.3, a.s. the
 hypotheses of Proposition 5.5 hold for $\phi=\Phi$, $k=\psi$ and $\Lambda=\Lambda_R$. With $h_{s_0}=\Phi+s_0\psi$ and $h_t=\Phi+t\psi$, Proposition 5.5 and Lemma 5.2(c) give a.s.
 $$N_\star(\Lambda_R;h_t)\le N_\star(\Lambda_R;h_{s_0})+\#\mathcal E+\#\mathrm{Tan}_v(g;Q^-)+\#\mathrm{Tan}_v(g;B^\circ\setminus Q^-)+\mathcal B(g)-N_\star(B^\circ;h_{s_0}),$$
-where $\mathcal B(g)$ is the boundary sum of Lemma 5.2(c) (faces of $\partial B$ and edges), and $g=\gamma_{s_0}=\Phi+\mu$ with $\mu:=(t\chi+s_0(1-\chi))\psi$. Now put $s_0=\xi$:
-$\xi$ is independent of $\Phi$, $h_\xi=F$, $\mathbb EN_\star(\Lambda_R;h_t)=\Psi_j(t)$, and $P(\xi=t)=0$. Taking expectations (Fubini, conditionally on $\xi$),
+where $\mathcal B(g)$ is the boundary sum of Lemma 5.2(c) (faces of $\partial B$ and edges), and $g=\gamma_{s_0}=\Phi+\mu$ with $\mu:=(t\chi+s_0(1-\chi))\psi$.
+
+*Taking expectations.* For each fixed $s_0\ne t$, take $\mathbb E$ over $\Phi$ in this a.s. inequality. All terms are non-negative with finite expectation
+($N_\star(B^\circ;h_{s_0})\le N_\star(\Lambda_R;h_{s_0})$ by Lemma 5.3(a), and $\mathbb EN_\star(\Lambda_R;h_{s_0})<\infty$ by Lemmas 5.2(c) and 7.1). The expected middle terms are
+bounded by the explicit $s_0$-dependent bounds of Lemmas 7.1–7.2 in (I), (II), (IV), (V) below, where we keep writing $\xi$ for $s_0$: "conditionally on $\xi$"
+means "for fixed $s_0=\xi$", and "$\mathbb E$ over $\xi$" means the integral in $s_0$ against $N(0,1)$. For (III), $g=h_{s_0}$ on $\partial B$, so the integral in $s_0$ of
+$\mathbb E\mathcal B(g)$ is $\mathbb E\mathcal B(F)$ by the Fubini step below. Then integrate in $s_0$ against $N(0,1)$ (the point $s_0=t$ is a null set). The maps
+$s_0\mapsto\mathbb EN_\star(\Lambda_R;\Phi+s_0\psi)$ and $s_0\mapsto\mathbb EN_\star(B^\circ;\Phi+s_0\psi)$ are measurable by the measurability remark of §3 and joint
+measurability. Since $\xi\sim N(0,1)$ is independent of $\Phi$ and $\Phi+\xi\psi=F$, Fubini turns their integrals into $\mathbb EN(R)$ and $\mathbb EN_\star(B^\circ;F)$,
+while the left side is $\mathbb EN_\star(\Lambda_R;h_t)=\Psi_j(t)$ for every $s_0$. Hence
 $$\Psi_j(t)-\mathbb EN(R)\le\mathrm{(I)}+\mathrm{(II)}+\mathrm{(III)}+\mathrm{(IV)}+\mathrm{(V)}-\mathbb EN_\star(B^\circ;F),$$
-with the five terms bounded as follows. Write $u:=\omega\cdot(x-c)+\theta_0$.
+where (I)–(V) are the integrals in $s_0$ of the five expected middle terms, bounded as follows. Write $u:=\omega\cdot(x-c)+\theta_0$.
 
 **(I) Core:** $\mathbb E\#\mathrm{Tan}_v(g;Q^-)\le\frac{c_*}4L^d$. On $Q^-\subset Q^+$, $\chi=1$ and $\mu=t\psi$. By Lemma 9.1(a) and step 4,
 $\mu=M_t(\cos u+e_0)$, $\nabla\mu=M_t(-\omega\sin u+e_1)$, $\nabla^2\mu=M_t(-\omega\omega^T\cos u+e_2)$ with $|e_0|+|e_1|+\|e_2\|\le ta_LC_dA\tau(w)/M_t\le\varepsilon_\omega$. Hence
@@ -483,7 +498,8 @@ $\Psi_j(t)-\mathbb EN(R)\le\frac{c_*}4L^d+\frac{c_*}4L^d+1-c_*L^d=1-\frac{c_*}2L
 
 **Proof of Theorem A.** $\mathbb EN(R)<\infty$: a.s. $F$ is $\ell$-regular on $\Lambda_R$ (Lemma 6.1 as in Corollary 6.3(a)), so Lemma 5.2(c) and Lemma 7.1 (with $\mu=0$) apply. By Lemma 4.2, $N(R)=N_\star(\Lambda_R;F^{(j)}+\xi_j\psi_j)$ with $F^{(j)}$ independent of
 $\xi_j$, so $\mathbb E[N(R)\mid\xi_j]=\Psi_j(\xi_j)$ a.s. (Fubini) and $\mathbb E\Psi_j(\xi_j)=\mathbb EN(R)$. Lemma 4.3 (with $Y:=$ the Gaussian field
-$W(P^\perp q(x-\cdot))$, $P^\perp$ the projection onto $\{\varphi_j\}^\perp$, and $\xi=(\xi_j)_{j\in J_R}$; $N(R)$ is a function of $(Y,\xi)$), Proposition 9.2 and Lemma 4.4 give, for
+$W(P^\perp q(x-\cdot))$, $P^\perp$ the orthogonal projection of $L^2(\mathbb R^d)$ onto $\operatorname{span}\{\varphi_j:j\in J_R\}^\perp$, and $\xi=(\xi_j)_{j\in J_R}$; then
+$F=Y+\sum_{j\in J_R}\xi_j\psi_j$ with $Y$ independent of $(\xi_j)_{j\in J_R}$, and $N(R)$ is a function of $(Y,\xi)$), Proposition 9.2 and Lemma 4.4 give, for
 $R\ge R_0$,
 $$\operatorname{Var}N(R)\ \ge\ \sum_{j\in J_R}\operatorname{Var}\Psi_j(\xi_j)\ \ge\ \#J_R\,p(t_1)\ \ge\ (2L)^{-d}p(t_1)\,R^d .\qquad\square$$
 [proved]
@@ -574,8 +590,9 @@ $p(t_1)$ with $t_1\asymp ML^{d/2}$, is astronomically small; the numerics say no
 
 - **BMM24** (Beliaev–McAuley–Muirhead, arXiv:2205.09085, Ann. Probab.): CLT for $N_\star$ for $q*W$ with $\beta>9d$. Theorem 1.3: $\sigma>0$ *if $\int q>0$*. Its proof
   conditions on independent local averages of the white noise and uses a level shift, and therefore needs $\hat q(0)\ne0$ (their Remark 1.4: "we do not
-  expect this condition to be necessary"). Its closing remark: positivity needs only $\beta>5d/2$, and with higher moment bounds $\beta>d$, "suggest[ing]
-  that a similar strategy could show that $\operatorname{Var}[N_\star(R,\ell)]$ is of at least volume order for all $\beta>d$". **The core idea used here — resample
+  expect this condition to be necessary"). BMM24 prove $\sigma>0$ for $\beta>9d$ when $\int q>0$; their argument gives positivity of the expression (e:sigma)
+  for $\beta>5d/2$, and their closing remark suggests volume-order variance for all $\beta>d$. Theorem A proves the variance lower bound for all $\beta>d$ and
+  any $\int q$. Corollary B gives $\sigma^2>0$ in BMM25's sense under $C^4$ decay. **The core idea used here — resample
   independent local pieces of the white noise and show that a large local perturbation removes order-volume many components — is theirs.**
 - **BMM25** (arXiv:2303.07823, published 2025): covariance formula; Theorem 3: $\operatorname{Var}N_\star(R)=\sigma^2R^d+o(R^d)$ for $K\in L^1$; **Question 1: is $\sigma^2>0$ in general?**
   It gives a heuristic route to $\sigma^2>0$ under $\int K>0$ and $\hat I^+\ne\hat I^-$; "we do not believe [$\int K>0$] to be necessary". We use its stratified
@@ -592,7 +609,11 @@ $p(t_1)$ with $t_1\asymp ML^{d/2}$, is astronomically small; the numerics say no
 - **New here (as far as our searches show, Dec 2026):** (1) plane-wave bumps, which exist for every $q\not\equiv0$; (2) the tangency lemma (Lemma 5.1/5.2), which
   makes the bump's internal cost exponentially small in $M$ although the bumped field has $\asymp L^d$ critical points; (3) the box accounting inequality with
   a complete multi-point jump lemma (Lemma 5.4, assembled from BMM25 Lemmas 2 and 12); (4) the gain via the Gaussian support theorem (standard idea,
-  avoids NS16); (5) the threshold $\beta>d$ with first moments only. Consequence: **Question 1 of BMM25 is answered positively for all $q*W$ with
+  avoids NS16); (5) the threshold $\beta>d$ with first moments only. (Note that in $d=2$, BMM22 (Theorem 2.7, Corollaries 2.12 and 2.14, using BMM20
+  (arXiv:1905.09759) and the one-arm bounds they cite) already give $\operatorname{Var}N_\star\ge cR^2$ for some fields with $\int q\ne0$ under polynomial decay,
+  at certain level ranges, which do not include the nodal level for LS. Those fields are isotropic and positively correlated, with spectral density positive
+  at $0$. So in the plane the new part of "$\beta>d$" is: $\int q=0$, the remaining levels (including LS at $\ell=0$), and fields outside BMM22's
+  assumptions.) Consequence: **Question 1 of BMM25 is answered positively for all $q*W$ with
   $q\in C^4$, $\max_{|\alpha|\le4}|\partial^\alpha q|\le A(1+|x|)^{-\beta}$, $\beta>d$, $q\not\equiv0$.** Novelty search: arXiv API (keywords "excursion"+"variance"+"components",
   "nodal", "component count", "level set components"; authors Muirhead, McAuley, Beliaev, Lachièze-Rey in math.PR, newest first) and web search, December
   2026.
@@ -601,7 +622,7 @@ $p(t_1)$ with $t_1\asymp ML^{d/2}$, is astronomically small; the numerics say no
 
 ## 15. Steps an auditor should attack hardest
 
-1. **Lemma 5.4 (multi-point jump lemma).** The $(q+1)$-parameter family $g_a$: Claim 1 (only the $x_i$ with $a_i=0$ are level-$\ell$ critical points; the envelope
+1. **Lemma 5.4 (multi-point jump lemma).** The $(r+1)$-parameter family $g_a$: Claim 1 (only the $x_i$ with $a_i=0$ are level-$\ell$ critical points; the envelope
    computation $c'(a_i)=k(y(a_i))$; the role of strong non-degeneracy at vertices). Claim 3: the homotopy from $\rho_ik$ to the small bump $\rho'|k|$ required by
    BMM25 Lemma 2, and whether BMM25 Lemma 2's proof at boundary points and vertices really only needs $\nabla g(x)\ne0$.
 2. **Corollary 6.3 ($b_5$): finiteness of the event set**, and the use of Lemma 6.1/6.2 on $\mathbb R\times\operatorname{aff}(f)$ for every stratum, including vertices.

@@ -75,3 +75,11 @@ code_A reproduced exactly; Lemma 5.2(c) never violated on 1200 random boxes.
 
 F1 and R1–R7 sent to the constructor (bc-a860b72b) for version 2 (05:14 PT). Coordinator verdict after blind reconstruction A
 (bc-2d359117, running).
+
+Constructor A version 2 (05:22 PT): `constructor_A.md` md5 0f985615…, 655 lines (bc-a860b72b, stamped 05:19 PT), applying F1 and
+R1–R7 of hostile audit A and nothing else, per the constructor (43 insertions, 22 deletions against version 1, md5 851696da…,
+commit b5c00055). Consequential edits, as reported: R1 also adds the audit's follow-up sentence (F = Y + Σ_{j∈J_R} ξ_jψ_j with Y
+independent of (ξ_j)); R2 renames the count to r (n is already used for a sequence in the same proof) and changes "(q+1)-parameter
+family" in §15 to "(r+1)"; R4 cites BMM20 inline by its arXiv number, with no bibliography entry. The STATUS line still says the
+independent audit is pending. Confirmation requested from the hostile auditor (bc-f66ed789). Coordinator verdict after blind
+reconstruction A (bc-2d359117, running).
