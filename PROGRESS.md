@@ -1473,3 +1473,7 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
 - 2026-12-21 02:40 PT — Launched rank 2, the N095(b) upper tail for Kostlan (bc-af724f07, `targets/kostlan-upper-tail/`), and the two
   checks of the blind's odd-n Proposition 6.1: hostile audit A2 (bc-009f636f) and a fresh blind B (bc-7a5e5959, from
   `blind_statements_B.md`, claim K5).
+- 2026-12-21 02:57 PT — paper/nonsmooth-decay revision 2 DONE (bc-807e24b9; 25 pp.; commit adc1efd3): new Section 12 (N180 (vii)), fix H1,
+  corrected remark after Theorem 7, answered open problem; the Acknowledgments now read exactly the disclosure sentence, per
+  ROLES.md lines 7–9, like exp-sum-zeros and large-spaces. Paper audits 3 (bc-fa278117) and 4 (bc-35341f02) launched.
+  Leja paper: revision 3.4 requested (bc-4e2592b0), acknowledgments only, for the same rule.
