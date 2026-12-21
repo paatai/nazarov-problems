@@ -89,17 +89,17 @@ Status at 2026-12-21 02:58 PT:
     for every m ≥ 2, P{N(f_n) > (ν_BF+ε)V_n} ≤ Ce^{−c√n}, so with item (8) two-sided concentration at speed √n; components of diameter
     ≥ δ/√n at speed n (m = 2) and n^{m/(2(m−1))} (m ≥ 3). Hostile audit A (no gap; F1 dependency statement, F2 a constant in m, F3
     citations) and blind A (U1–U4 VALID) both passed. Open: speed n^{m/2} (Kostlan analogue of Lemma U).
-  - N225 white-noise fields, half (stronger) (2026-12-21 05:28 PT; `targets/whitenoise-variance-lower/`, recorded_commit 215d5cc5,
-    items (3)–(4)): for F = q*W on R^d, d ≥ 2, q ∈ C³, q ≢ 0, |∂^α q| ≤ A(1+|x|)^{−β} for |α| ≤ 3 with β > d, and no condition on
-    ∫q, Var N_⋆ ≥ cR^d at every level for level-set and excursion-set components in cubes; σ² > 0 in BMM25 Theorem 3 for C⁴
-    kernels (BMM25 Question 1 for this class). New for ∫q = 0; known for ∫q ≠ 0 when β > 9d, partly in d = 2. Hostile audit A
-    (F1 citation scope; R1–R7 optional) and blind A (P1, P2 VALID by a different mechanism) both passed.
   - N196 tricosm and hexacosm, half (stronger) (2026-12-21 05:18 PT; `targets/fiid-matchings/` constructor D, recorded_commit
     90bd2933, item (5)): Borel perfect matchings for every free Borel action, hence FIID perfect matchings, for S = {t^{±1}, e₁^{±1}}
     in both groups, for every S with an odd element and a translation, an element of t-exponent ±1 and an even element outside its
     cyclic group, or t^{±2}, and (by automorphisms) for further S; FIID for S whose odd elements generate a finite-index subgroup
     (known, BKS); open examples with |S| = 4 listed. Hostile audit D (nine minor fixes, version 2 confirmed) and blind D (W1–W7 VALID,
     own gluing lemma and gadgets) both passed.
+  - N225 white-noise fields, half (stronger) (2026-12-21 05:28 PT; `targets/whitenoise-variance-lower/`, recorded_commit 215d5cc5,
+    items (3)–(4)): for F = q*W on R^d, d ≥ 2, q ∈ C³, q ≢ 0, |∂^α q| ≤ A(1+|x|)^{−β} for |α| ≤ 3 with β > d, and no condition on
+    ∫q, Var N_⋆ ≥ cR^d at every level for level-set and excursion-set components in cubes; σ² > 0 in BMM25 Theorem 3 for C⁴
+    kernels (BMM25 Question 1 for this class). New for ∫q = 0; known for ∫q ≠ 0 when β > 9d, partly in d = 2. Hostile audit A
+    (F1 citation scope; R1–R7 optional) and blind A (P1, P2 VALID by a different mechanism) both passed.
 - In flight:
   - Sixth pass (`targets/SIXTH_PASS_CANDIDATES.md`, launched 2026-12-21 00:31 PT), four constructors:
     - N094 follow-up, the trigonometric ensemble on T^m (bc-644584fa, `targets/trig-variance/`): VERIFIED 2026-12-21 03:25 PT
