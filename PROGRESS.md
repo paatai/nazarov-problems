@@ -1498,3 +1498,8 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
 - 2026-12-21 03:26 PT — N094 item (3) VERIFIED and recorded (commit 8dc1c316): trigonometric ensembles on T^m, Var N ≤ C_m L^m (1+log L)^m
   (NS16 cube) and ≤ C_m L^{(3m−1)/2} (ball). Hostile audit A (bc-102882b0): no gap; sheet fixes F1–F5 applied (scope of the
   natural guess, the uniformity statement, "at most", Rozenshein's ARW d ≥ 5 consequence, bibliography). Blind A: T1–T5 VALID.
+- 2026-12-21 03:34 PT — N094 lower bound (seventh pass, rank 1): constructor A done, STATUS PROVED — Var N(f_n) ≥ c_m n^{m/2} for Kostlan on
+  𝕊^m, m ≥ 2 (with the verified upper bound, Var N ≍ n^{m/2}), via a Gershgorin decomposition, a Hoeffding projection and a
+  big-bump lemma (deterministic accounting inequality + first-moment Kac–Rice terms). Hostile audit A (bc-bcece81a) and blind
+  reconstruction A, level 1 (bc-e62fdc82), launched. Rank 3 (BMM25 Question 1, positivity of the volume-order variance for
+  q*W without ∫q > 0) launched: bc-a860b72b, `targets/whitenoise-variance-lower/`, due 10:00 PT.
