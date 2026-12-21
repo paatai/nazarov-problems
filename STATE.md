@@ -408,7 +408,9 @@ Status at 2026-12-21 12:00 PT:
         PROVED (L1) sup_x∫|K_T(x,·)| ≲ T^{(m−1)/2} on every closed manifold (Sogge 2002 §3 finite-propagation-speed route, local Weyl
         law cited), (L2) ∬|K̃_T| ≲ T^{−(m+1)/2}, (L3) Var N, Var Ω ≲ T^{(3m−1)/2} with (V1); proposes an upgrade of item (9).
         Fresh hostile audit A bc-12209c6d and blind A (level 1, claims P1–P5; bandlimited-variance-upper forbidden to it) bc-56786bad
-        launched 11:49 PT, due about 13:15 PT.
+        launched 11:49 PT, due about 13:15 PT. Blind A DONE 12:08 PT (md5 cb958aa4…, 326 lines): P1–P4 VALID (own proofs; P1 by
+        smoothing + finite propagation speed + Hörmander 1968 Thm 5.1 cluster bound; P4 by Darboux, also Kushpel Thm 1), P5: P3 part
+        confirmed, P1 part not certified (Colzani–Travaglini 1991 not obtainable; review only). Waiting for hostile audit A.
   - Eleventh pass: planner (bc-b9c7a872) DONE 09:31 PT, `targets/ELEVENTH_PASS_CANDIDATES.md` (md5 961061fe…, 375 lines): three
     candidates, all transplants or short arguments on half sheets; nothing outside the nodal block reached grade A (best reserve:
     the N180 Dini threshold, grade B). Constructors launched 09:36 PT (same VM):

@@ -2071,3 +2071,7 @@ following one (problems.yaml, README).
     `bandlimited-upper-tail` (N095(b), tori first, then spheres, due 13:35 PT); the N180 `dini-threshold` constructor (due 13:15 PT).
   - Since the 11:00 PT heartbeat: N094 items (8) and (9) and N095 item (23) verified and recorded; pull request #2 merged by the
     owner at 11:20 PT, work continues in pull request #3.
+- 2026-12-21 12:08 PT — `bandlimited-variance-lebesgue` (N094): blind reconstruction A delivered. P1–P4 VALID with its own proofs
+  (the L¹ bound by smoothing, finite propagation speed and Hörmander's cluster bound; sharpness on spheres by Darboux's formula);
+  the novelty of the variance bound is confirmed; that the L¹ bound itself is classical on every closed manifold could not be
+  certified from a primary source (Colzani–Travaglini 1991 not obtainable). Waiting for the hostile audit.

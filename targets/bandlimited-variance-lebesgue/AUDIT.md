@@ -38,4 +38,40 @@ audit-record line adjusted; bibitem Sze deleted (no longer cited), Hor68, See67,
 **Launched 11:48 PT:** hostile audit A (bc-12209c6d, fresh auditor) → `audit_hostile_A.md`, `code_audit_A/`; blind reconstruction A, level 1
 (bc-56786bad, fresh), brief `blind_statements_A.md` (claims P1–P5) → `blind_reconstruction_A.md`, `code_blind_A/`. Both due about 13:15 PT.
 
-**Open:** hostile audit A (bc-12209c6d); blind A (bc-56786bad).
+## Blind reconstruction A, level 1 (bc-56786bad; delivered 12:08 PT)
+`blind_reconstruction_A.md` md5 cb958aa45ca22823e8c22ec9e6bdfd8f, 326 lines; code `code_blind_A/sphere_lebesgue.py` and
+`code_blind_A/torus_potential_lebesgue.py`, each with its `.out`. Reading record: the brief, `ROLES.md` and the N094 sheet only (file
+names listed, none opened, in the two allowed verified folders); third-party sources kept in /tmp. No forbidden file opened.
+
+- **P1 VALID** (own proof, independent route in its details): Q = (P+c)^{1/2}; 1_{[0,λ]}(Q) = smoothed part (multiplier with Fourier
+  support in |t| < ε) + remainder concentrated within O(1) of λ. Remainder: Cauchy–Schwarz on M with the sharp cluster bound
+  Σ_{a≤ν_j<a+1} φ_j(x)² ≤ C(1+a)^{m−1}, from Hörmander, Acta Math. 121 (1968), Theorem 5.1 (5.3) / Theorem 1.1, applied to the
+  order-2 operator −Δ+V+c (hypotheses checked against the journal version). Smoothed part: finite propagation speed (own energy
+  proof) puts it in d < ε; a second use shows that off B(x,r) it equals a multiplier of size O(log(2/r)(1+r|τ−λ|)^{−k}), so its L²
+  mass outside B(x,r) is O(log²(2/r)λ^{m−1}/r); Cauchy–Schwarz on dyadic shells gives λ^{(m−1)/2}. No parametrix, no hypothesis on
+  geodesics; constants depend on (M,g,V) only.
+- **P2 VALID**: the same theorem of Hörmander gives K_T(x,x) = (2π)^{−m}ω_m(1−α^m)T^m + O(T^{m−1}) uniformly in x (both α = 0
+  conventions); then |K̃_T| ≤ |K_T|/min K_T(x,x) and P1 give ∬|K̃_T| ≤ CT^{−(m+1)/2}.
+- **P3 VALID** given the first bound of item (9) (verified 11:33 PT; not re-verified by the blind, as the brief allowed). For Ω the
+  blind does not import item (7): a.s. 0 is a regular value (Sard, using K_T(x,x) > 0), and deterministically 0 ≤ N − Ω + 1 ≤ b_1(M;ℚ)
+  (graph of nodal components and domains, injective map of its cycle space into H_1(M;ℚ)); hence Var Ω ≤ 2 Var N + 2b_1².
+- **P4 VALID** (own proof): the kernel is c_n P_n^{(m/2,m/2−1)}(x·y), c_n ≍ n^{m/2}; Darboux's formula (DLMF 18.15.4_5, v1.2.9) on
+  [π/4, 3π/4] gives ∫|K_T| ≥ c n^{(m−1)/2}. Exact citation also found and checked: Kushpel, arXiv:1505.00190, Theorem 1 (sharp
+  asymptotics on S^d, d ≥ 2).
+- **P5:** the P3 part is confirmed (no published o(T^{2m}) bound with a rate for Var N(f_T) on a general closed manifold; web
+  searches and OpenAlex, 111 works citing Nazarov–Sodin 2016 matching "variance", 50 titles checked). The P1 part is **not certified**:
+  Colzani–Travaglini (J. Funct. Anal. 96 (1991), 1–30) could not be obtained (publisher blocks automated access, no open copy); by
+  its zbMATH review, its Theorems 1–2 give sharp L¹/L^∞ estimates of Riesz means R^δ_Λ, δ ≥ 0, for positive self-adjoint elliptic
+  second-order operators on compact manifolds without boundary, which would cover P+c, but no statement or theorem number is
+  certified. Verified print sources cover special manifolds only (Kushpel: compact rank-one symmetric spaces; Gronwall 1914 for 𝕊²
+  as cited by Kushpel; Giulini–Travaglini 1986, compact Lie groups, abstract only).
+- Numerics (evidence only): S², S³ reproducing identity to 6 digits; L¹/n^{(m−1)/2} at n = 256: 1.562 (m = 2; Kushpel's constant
+  1.596), 0.815 (m = 3; 0.811). Flat T² with V = 2cos x₁ + cos(x₁+2x₂), exact diagonalization: at α = 0, max_x L¹/T^{1/2} stays in
+  1.95–1.97 for T = 4..20; at α = 0.5 it creeps from 2.03 to 2.19 (pre-asymptotic, within the triangle-inequality bound from α = 0).
+
+**Coordinator note on P5.** P1 is a credit question, not a mathematical one: both the constructor and the blind prove it, by
+independent write-ups of the same finite-propagation-speed method. Until a primary source is read, the sheet must not attribute P1
+to a theorem number; it may say that bounds of this order are classical (Hörmander's method; Sogge 2002 for the dyadic argument;
+special manifolds: Gronwall, Kushpel) and that Colzani–Travaglini 1991 treat the general case according to its review.
+
+**Open:** hostile audit A (bc-12209c6d).
