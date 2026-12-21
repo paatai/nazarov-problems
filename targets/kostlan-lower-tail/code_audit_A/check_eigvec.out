@@ -1,0 +1,5 @@
+m=1: sup sin(delta)/(2|zeta|/|w|) found = 0.511673 (claim <= 1);  sup tan(delta/2)/(|zeta|/|w|) found = 0.511673 (proof gives <= 1)
+m=2: sup sin(delta)/(2|zeta|/|w|) found = 0.513107 (claim <= 1);  sup tan(delta/2)/(|zeta|/|w|) found = 0.513107 (proof gives <= 1)
+m=3: sup sin(delta)/(2|zeta|/|w|) found = 0.500000 (claim <= 1);  sup tan(delta/2)/(|zeta|/|w|) found = 0.500000 (proof gives <= 1)
+m=5: sup sin(delta)/(2|zeta|/|w|) found = 0.500000 (claim <= 1);  sup tan(delta/2)/(|zeta|/|w|) found = 0.500000 (proof gives <= 1)
+EXIT 0

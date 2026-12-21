@@ -53,7 +53,7 @@ Determine $\kappa^*$, the optimal exponent in $C(E,\Sigma)\le A_\delta e^{(\kapp
 \item \textbf{Lower bound in the source.} The Gaussian $f=e^{-\pi x^2}$ with $E=\Sigma=[-a,a]$ gives $\kappa^*\ge\pi/2$ \cite{N93}.
 \item \textbf{Intervals.} For $E=[-a,a]$, $\Sigma=[-b,b]$, $\|P_\Sigma P_E\|^2=\lambda_0(c)$ is the top eigenvalue of the time--frequency limiting (sinc-kernel) operator with $c=2\pi ab=\frac\pi2\mu(E)\mu(\Sigma)$, and $1-\lambda_0(c)\sim4\sqrt\pi\,c^{1/2}e^{-2c}$ as $c\to\infty$ (Fuchs \cite{Fuc}, Slepian \cite{Sle}); non-asymptotic bounds are in Bonami--Jaming--Karoui \cite{BJK}. With the formula $C=1/(1-\cos\alpha)$ this gives $C([-a,a],[-b,b])\sim e^{\pi\mu(E)\mu(\Sigma)}/(\pi\sqrt{2\mu(E)\mu(\Sigma)})$, so the exponent for intervals is $\pi$, and the literal value $\pi/2$ cannot be the answer. This combination was not found in the literature; it is recorded in the project's openness check and its audit is part of the project target (Section~3). A numerical check there ($a=b=1.5$) gives $\log C/(\mu(E)\mu(\Sigma))\approx2.86$.
 \item \textbf{What remains open.} The optimal exponent for general sets: only $\pi\le\kappa^*\le w<10.6$ is known (the lower bound by the interval computation above; $66$ in place of $w$ as stated in Theorem~2.2). No rearrangement inequality showing that intervals maximize $\|P_\Sigma P_E\|$ among sets of given measures is known.
-\item \textbf{Most recent confirmation of openness.} Recent papers still use Nazarov's inequality in the form $Ce^{C'\mu(E)\mu(\Sigma)}$ with unspecified constants, e.g.\ Gan--Yang \cite{GY} (2026): ``how to control the size of the constant governing the inequality is more important''. No sharp exponent for general sets was found (openness check of 6 December 2026).
+\item \textbf{Most recent confirmation of openness.} Recent papers still use Nazarov's inequality in the form $Ce^{C'\mu(E)\mu(\Sigma)}$ with unspecified constants, e.g.\ Gan--Yang \cite{GY} (2026), whose first version says ``how to control the size of the constant governing the inequality is more important'' (\S1 of v1; the second version of 7 December 2026 drops this sentence and says that ``Nazarov in one dimension and Jaming in higher dimensions gave quantitative estimates in terms of the size or geometry of the sets''). No sharp exponent for general sets was found (openness check of 6 December 2026; confirmed by the literature re-check of December 2026).
 \end{itemize}
 
 \section{Our progress}
@@ -69,6 +69,8 @@ the other has finite measure, then $C(E,\Sigma)\le(\frac{2\pi}{\eta}+\frac32)e^{
 (exponent $\pi$) holds in this case, and $\pi$ is sharp. For two general sets the optimal exponent remains open.
 \end{itemize}
 
+The proofs in this section were generated using Grok Bot using Grok Build.
+
 Audit record: \texttt{targets/abn-constant/AUDIT.md}. Paper: Curated by Paata Ivanisvili, \emph{On the exponent in the Amrein--Berthier--Nazarov
 uncertainty inequality} (\texttt{paper/abn-constant/main.pdf}, 7~pp.; paper final, passed two independent paper audits).
 
@@ -80,6 +82,6 @@ uncertainty inequality} (\texttt{paper/abn-constant/main.pdf}, 7~pp.; paper fina
 \bibitem{Fuc} W.~H.~J.~Fuchs, \emph{On the eigenvalues of an integral equation arising in the theory of band-limited signals}, J.\ Math.\ Anal.\ Appl.\ \textbf{9} (1964), no.~3, 317--330, DOI 10.1016/0022-247X(64)90017-4.
 \bibitem{Sle} D.~Slepian, \emph{Some asymptotic expansions for prolate spheroidal wave functions}, J.\ Math.\ and Phys.\ \textbf{44} (1965), 99--140, DOI 10.1002/sapm196544199.
 \bibitem{BJK} A.~Bonami, P.~Jaming, A.~Karoui, \emph{Non-asymptotic behavior of the spectrum of the sinc-kernel operator and related applications}, J.\ Math.\ Phys.\ \textbf{62} (2021), no.~3, 033511, DOI 10.1063/1.5140496.
-\bibitem{GY} W.~Gan, Y.~Yang, \emph{Uncertainty principle on $\mathbb T^m\times\mathbb R^n$}, arXiv:2611.11361 (2026).
+\bibitem{GY} W.~Gan, Y.~Yang, \emph{Uncertainty principle on $\mathbb T^m\times\mathbb R^n$}, arXiv:2611.11361 (v1 8 November 2026, v2 7 December 2026).
 \end{thebibliography}
 \end{document}

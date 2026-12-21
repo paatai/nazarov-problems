@@ -1,0 +1,26 @@
+(a) Step 1: max over truncations of log I_1(w^(M)) - log I_1(w^(M-1)) - log 2 (must be <= 0)
+   Setting S, 600 random blocks, N <= 12: -3.789e-09
+   control (|w_t| in [1/2, 1], outside Setting S), 300 blocks: 2.904e-01
+(b),(c),(d) Setting S blocks, lam in {3, 4, 10}, L <= 5
+   min ratio (min separation over all pairs incl. y_q) / Delta_Y = 1.000000 (>= 1 required)
+   min log-slack of lower bound (c) = -4.619e-14 (>= 0 required)
+   min log-slack of upper bound (d) = 0.000e+00 (>= 0 required)
+(c') lam < 3, Setting S blocks: does (1 - 1/lam)^{L-1} I_1(w)^L <= I_1(Y) survive?
+   lam = 1.2: violations 14 / 450 ; worst log-slack -0.392
+   lam = 1.5: violations 0 / 450 ; worst log-slack -0.000
+   lam = 2.0: violations 0 / 450 ; worst log-slack -0.000
+   lam = 2.5: violations 0 / 450 ; worst log-slack -0.000
+   lam = 2.9: violations 0 / 450 ; worst log-slack -0.000
+   binary blocks p <= 4, L <= 4, lam in {1.2,...,2.9}: min log-slack -1.60e-14
+(e) Steps 2-3 on random switching sequences, Setting S blocks (lam in {3, 4.5}, L <= 5, N <= 8)
+   4000 switching sequences, 3751 blocks without switching points
+   factorisation (1.1) error 9.24e-14 ; min rho_0 = 1.0000 ; min rho_{t_k}/(1-1/lam) = 1.0000
+   internal product = R_{n'}(w^(M_k)): max log error 1.01e-12 ; min log[internal / I_1(w^(M_k))] = -1.46e-13
+   min external/(lam-1) = 1.0000 ; external count = N-1-M_k always: True
+   min log[block / (I_1(w^(M_k)) (lam-1)^(N-1-M_k))] = -1.46e-13 ; min log[block / I_1(w)] = -0.0000
+(e') the same for control blocks with |w_t| in [1/2, 1] (outside Setting S)
+   2000 switching sequences, 1968 blocks without switching points
+   factorisation (1.1) error 5.68e-14 ; min rho_0 = 0.5066 ; min rho_{t_k}/(1-1/lam) = 0.4246
+   internal product = R_{n'}(w^(M_k)): max log error 6.80e-01 ; min log[internal / I_1(w^(M_k))] = -8.88e-16
+   min external/(lam-1) = 0.4021 ; external count = N-1-M_k always: True
+   min log[block / (I_1(w^(M_k)) (lam-1)^(N-1-M_k))] = -1.83e+00 ; min log[block / I_1(w)] = -0.2666

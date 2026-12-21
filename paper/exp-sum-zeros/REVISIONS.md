@@ -231,3 +231,12 @@ coefficient bound of [Ha, Lemma 1] that Hayman uses on p. 129 of [Ha] to $|b_k|\
 of [Ha, Lemma 1] that Hayman uses on p. 129 of [Ha] by the factor $2^{-k/2}$ in the $k$-th coefficient ($k\ge2$)'. Nothing else changed.
 main.tex md5 a7c76bdf591eba4a3a9462ac78e475ba (778 lines), main.pdf md5 b6c307ecd5df2ee9f61fec7c58a9cfa8 (15 pp.); clean 3-pass build; metadata unchanged.
 
+## Credit correction (2026-12-20 20:24 PT, continuation run; no mathematical change, not re-audited)
+Source: the literature re-check of 2026-12-20 (`catalog/recheck/F.md`). Tijdeman's Theorem 1, (2.2) (checked through Waldschmidt's restatement,
+Numdam STNB_1971____A4_0): for all real s > 1, t > 0, N ≤ (1/log s){(n−1)log((st+s+t)/t) + (st+s+2t)RΔ + 1/s}; with s = t large this is
+(1+ε)(n−1) + C(ε)RΔ, i.e. Theorem D. Van der Poorten (Enseign. Math. 23 (1977), p. 29) reports Voorhoeve's δ = 1/8 for l = 1, n > 4.
+Changes: abstract items (1) and (4); §1 known-results items on Tijdeman (now Theorem 1, (2.2), restated by [Wa]; the quoted case 3(n−1)+4rΔ kept)
+and on the case l = 1 (Voorhoeve's 1/8 via [vdP]); Theorem D's header ("already in [Ti, Theorem 1]"); the Novelty sentence on Theorem D;
+acknowledgment "This work was done with ..." replaced by "The proofs in this paper were generated using Grok Bot using Grok Build."; new
+references [vdP], [Wa]. Three pdflatex passes: no warnings, no over/underfull boxes, no '??'; 15 pp.; metadata unchanged.
+main.tex md5 dda2da7f64b0e5f6027cceb9a2517049 (784 lines), main.pdf md5 74a3245bdf32edc581c8cff693c456d4.

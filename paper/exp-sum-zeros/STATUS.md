@@ -25,9 +25,9 @@ Numbering as in the compiled paper. Theorems A–E in §1.3 summarize the result
 | Cor. 2.4, Ex. 2.5 | collinear spectra: (P′) with δ = π/2 via Langer's lemma, sharp | KNOWN (Langer; Nazarov Lemma 1.3); verified list |
 | end of §2.2 | non-collinear spectra: Khovanskii–Yakovenko Theorem 2 (path length), δ ≍ n^{-1/2} in general | KNOWN, cited (F1) |
 | Lemmas 3.1–3.2, Thm. 3.3, Remark 3.5 | Turán's lemma and its interval version; N ≤ g(K)(n−1) + C_K r for all K > 1; K = 6 gives Nazarov's 4(n−1)+7r; two slips in Nazarov's proof of Lemma 4.2; Voorhoeve's 2(n−1)+(4/π)r is better at ε = 1 | KNOWN argument (Nazarov), re-optimised; verified list (F3) |
-| Cor. 3.4 = Thm. D | N ≤ (1+ε)(n−1) + C(ε)r; (P) for l ≥ εn with δ(ε) | routine, not found stated; verified list (credit to Nazarov's argument) |
+| Cor. 3.4 = Thm. D | N ≤ (1+ε)(n−1) + C(ε)r; (P) for l ≥ εn with δ(ε) | KNOWN: Tijdeman 1971, Theorem 1 (2.2) with s = t large (found by the literature re-check of 2026-12-20; credit corrected in the paper); our proof re-optimises Nazarov's argument; verified list |
 | Lemmas 4.1, 4.2, Thm. 4.3 = Thm. E, Remark 4.4, Lemmas 4.5, 4.6 | Newton–Hermite; HCIZ for complex arguments; zero criterion Φ_Λ(x) = 0; factorisation p = C∏(w−a_j)g(w); Weingarten second moments, Lipschitz constant 2√n s | HCIZ classical; criterion new as a stated tool as far as we can tell; verified list (F5) |
-| Lemmas 5.1–5.2, Thm. 5.3, Cor. 5.4 = Thm. A | RMS spread ≤ 0.26 ⟹ no p ∈ 𝓔_n vanishes on the n points; every open disc of radius 0.26 has ≤ n−1 zeros (Hayman: 0.025; 0.0508 with the refinements of Rahman–Stankiewicz) | NEW as far as we can tell; verified list; constants in `code/concentration_constants.txt` |
+| Lemmas 5.1–5.2, Thm. 5.3, Cor. 5.4 = Thm. A | RMS spread ≤ 0.26 ⟹ no p ∈ 𝓔_n vanishes on the n points; every open disc of radius 0.26 has ≤ n−1 zeros (Hayman: 0.025; 0.0508 with the refinements of Rahman–Stankiewicz; 1/8 for n > 4 attributed to Voorhoeve by van der Poorten 1977, p. 29) | NEW as far as we can tell; verified list; constants in `code/concentration_constants.txt` |
 | Cor. 5.5 | further zero after n−1 zeros; 0.26 n/√(n−1) after an (n−1)-fold zero; N = n−1 in D(ā, 0.24√n) if s_a ≤ 0.1 | immediate from Thm. 5.3; **beyond the verified list**, checked by both paper audits |
 | Prop. 5.6 | Cor. 5.4 for Hayman's quasi-polynomials (divided-difference approximation + Hurwitz) | audit fix F4; **beyond the verified list**, blind-checked by paper audit 1 |
 | Prop. 5.7, Thm. 5.8 | SU(n) log-Sobolev constant 2/n ⟹ for s(x) ≤ 0.3358, \|e^{−in x̄ λ̄}Φ_Λ(x) − 1\| < 0.99978, so \|Φ_Λ(x)\| > 2.2·10⁻⁴\|e^{in x̄ λ̄}\|; radius 0.3358 in the second statement of Thm. 5.3, in Cor. 5.4 and in the displayed inequality of Cor. 5.5 (statement reworded after paper audit 2, R1) | NEW as far as we can tell; **beyond the verified list**, blind-checked by paper audit 1; `code/sun_constants.txt` |
@@ -70,7 +70,7 @@ and Rahman–Stankiewicz in §1.2); F9 (§8.1: j_{(n−1)/2,1} for the two-point
 The revisions requested by the two paper audits (`AUDIT_paper_1.md`, `AUDIT_paper_2.md`) are listed in `REVISIONS.md`.
 
 ## References
-Twenty items. Checked against the sources (kept in `/tmp`, not in the repository): [Ha] Hayman 1973, Theorem 7 (max{0.025,
+Twenty-two items. Checked against the sources (kept in `/tmp`, not in the repository): [Ha] Hayman 1973, Theorem 7 (max{0.025,
 0.15n^{-1/2}}), Theorem A (Tijdeman) and p. 118; [KY] Theorem 2, (1.10a)–(1.10c), §3.3 with Voorhoeve's bound (3.4), §3.4
 (Chebyshev excess question); [RS] title, volume, pages, Lemma A′ (1.5) and Theorem 6′ (pp. 166–167), which inserted into Hayman's
 deduction of Theorem 7 [Ha, pp. 129–130] give (√5−1)/(4e√5) > 0.0508 in place of 0.025 (RS do not discuss Theorem 7;
@@ -78,8 +78,8 @@ checked during the revisions, see `REVISIONS.md`); [McS] (1.2), (1.3), and the i
 Vol. 67, No. 3/4; Crossref lists issue 3); [MM] Lemma 16, Theorem 15 and its proof (constants 6/N on U(N), 2/N on SU(N),
 Hilbert–Schmidt metric), Corollary 17 (exp(−Nt²/(12L²))), appendix conventions; [Na1] Russian text against
 `catalog/papers/P004.md`, DOI from `NOTE.md`; [Na2] archived `paper.tex`: Lemma 1.3, (1.2), §4.1, Lemma 4.2 and its proof (lines 4642–4677), lines 4773–4792; [DLMF] 10.9.4,
-10.21.40; [Fr] arXiv metadata (cited neutrally as an unrefereed preprint). Cited only through secondary sources: [Ti] (via
-[Ha]), [Vo] (via [KY]), [Le] Theorem 5.3 (via [MM]). Bibliographic data of [Ca], [dB], [HC], [IZ], [La], [MBN], [Ro], [Tu]
+10.21.40; [Fr] arXiv metadata (cited neutrally as an unrefereed preprint). Cited only through secondary sources: [Ti] (Theorem A via
+[Ha]; Theorem 1, (2.2), via its restatement in [Wa], Numdam STNB_1971____A4_0), [Vo] (via [KY]; the 1/8 result via [vdP], p. 29, read from a poor scan), [Le] Theorem 5.3 (via [MM]). Bibliographic data of [Ca], [dB], [HC], [IZ], [La], [MBN], [Ro], [Tu]
 not re-checked against the originals.
 
 ## Code
@@ -91,6 +91,8 @@ the outputs. Rerun again after the revision, unchanged: exit code 0, outputs byt
 
 ## Status
 **FINAL** (passed two independent paper audits; both round-3 confirmations PASS on main.tex md5 a7c76bdf…, main.pdf md5 b6c307ec…; `REVISIONS.md` rounds 1–3).
+Credit correction of 2026-12-20 (no mathematical change, not re-audited): Theorem D credited to Tijdeman's Theorem 1, (2.2); Voorhoeve's 1/8 for n > 4
+(as reported by van der Poorten) added; acknowledgment replaced by the Grok Build sentence. Now main.tex md5 dda2da7f…, main.pdf md5 74a3245b…; see `REVISIONS.md`.
 
 ## Audits
 - 2026-12-06 20:03 PT: paper audit 1 (bc-f1c6cf9a…) and paper audit 2 (bc-6f60e92c…) launched. Blind checks of the statements beyond the verified list:
@@ -117,3 +119,4 @@ the outputs. Rerun again after the revision, unchanged: exit code 0, outputs byt
 - 2026-12-06 21:50 PT: paper audit 1 round-2 confirmation **PASS** (R4′ the only change; 0.0508 verified against the page images of [Ha] and [RS]: Lemma A′ (1.5) bounds the b_k of P(D) = ∏(D − ω′_ν), radius (√5−1)/(4e√5Δ) = 0.0508397…, exactly 2× Hayman's 0.0254). Round 3: audit 2's optional note applied (l. 114 restated without the undefined symbols b_k, ρ₀; `REVISIONS.md`), main.tex md5 a7c76bdf…, main.pdf md5 b6c307ec…; round-3 confirmations requested from both auditors.
 - 2026-12-06 21:52 PT: paper audit 2 round-3 confirmation (md5 a7c76bdf…): **PASS** — the l. 114 clause is the only change and accurately describes Lemma A′ (with ρ₀ = Δ′ its bound (n/2)^{k/2}Δ′^k is Hayman's Δ′^k n^{k/2} times 2^{−k/2}, k ≥ 2); clean build, PDF current, metadata unchanged. Paper audit 1 round-3 confirmation pending.
 - 2026-12-06 21:54 PT: paper audit 1 round-3 confirmation (md5 a7c76bdf…): **PASS** — the l. 114 clause is the only change and accurately describes Lemma A′ (factor 2^{−k/2} in the k-th coefficient, k ≥ 2; verified on both page images); clean build, PDF current, metadata unchanged. Status: **FINAL** (passed two independent paper audits).
+- 2026-12-20 20:24 PT: credit correction after the literature re-check (batch F): Theorem D is Tijdeman's Theorem 1, (2.2), with s = t large; Voorhoeve's δ = 1/8 for l = 1, n > 4 (as reported by van der Poorten) cited in the abstract and §1; acknowledgment now "The proofs in this paper were generated using Grok Bot using Grok Build." No statement or proof changed; clean 3-pass build (no warnings, no boxes, no '??'), 15 pp.

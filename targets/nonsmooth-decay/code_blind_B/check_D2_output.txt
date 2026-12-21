@@ -1,0 +1,48 @@
+[part1] gamma=0.5: max ||m||(1-g)=1.0000 (bound 1), max ||w m'||(1-g)^2=0.2498 (bound 2), max ||w^2 m''||(1-g)^3=0.1924 (bound 8)
+[part1] gamma=0.9: max ||m||(1-g)=1.0000 (bound 1), max ||w m'||(1-g)^2=0.0750 (bound 2), max ||w^2 m''||(1-g)^3=0.0146 (bound 8)
+[part1] gamma=0.99: max ||m||(1-g)=1.0000 (bound 1), max ||w m'||(1-g)^2=0.0050 (bound 2), max ||w^2 m''||(1-g)^3=0.0001 (bound 8)
+[part1] max finite-difference error of the identities (relative to the bounds): 1.41e-04
+[part2] gamma=0.5 gauss        S=    0.403 B=    0.417  S(1-g)=0.201 B(1-g)=0.209 B(1-g)^2=0.1043  cond(V)=1.5e+00 scales=2.2e+05
+[part2] gamma=0.5 gauss        S=    0.443 B=    0.501  S(1-g)=0.221 B(1-g)=0.251 B(1-g)^2=0.1253  cond(V)=1.5e+00 scales=1.3e+04
+[part2] gamma=0.5 orth         S=    0.658 B=    0.604  S(1-g)=0.329 B(1-g)=0.302 B(1-g)^2=0.1510  cond(V)=1.9e+00 scales=2.8e+05
+[part2] gamma=0.5 orth         S=    0.669 B=    0.564  S(1-g)=0.335 B(1-g)=0.282 B(1-g)^2=0.1409  cond(V)=2.4e+00 scales=1.4e+04
+[part2] gamma=0.5 jordan       S=    0.577 B=    0.475  S(1-g)=0.288 B(1-g)=0.238 B(1-g)^2=0.1189  cond(V)=2.2e+00 scales=1.2e+05
+[part2] gamma=0.5 jordan       S=    0.615 B=    0.615  S(1-g)=0.307 B(1-g)=0.307 B(1-g)^2=0.1536  cond(V)=2.2e+00 scales=3.3e+03
+[part2] gamma=0.5 rank1        S=    0.412 B=    0.455  S(1-g)=0.206 B(1-g)=0.228 B(1-g)^2=0.1139  cond(V)=2.4e+00 scales=1.1e+05
+[part2] gamma=0.5 rank1        S=    0.387 B=    0.477  S(1-g)=0.193 B(1-g)=0.239 B(1-g)^2=0.1193  cond(V)=1.4e+00 scales=9.8e+03
+[part2] gamma=0.5 scale-swap   S=    0.658 B=    0.742  S(1-g)=0.329 B(1-g)=0.371 B(1-g)^2=0.1855  cond(V)=1.6e+00 scales=2.9e+03
+[part2] gamma=0.5 scale-swap   S=    0.720 B=    0.672  S(1-g)=0.360 B(1-g)=0.336 B(1-g)^2=0.1680  cond(V)=1.6e+00 scales=8.7e+03
+[part2] gamma=0.5 scale-jordan S=    0.539 B=    0.547  S(1-g)=0.269 B(1-g)=0.273 B(1-g)^2=0.1367  cond(V)=1.2e+01 scales=3.8e+05
+[part2] gamma=0.5 scale-jordan S=    0.540 B=    0.428  S(1-g)=0.270 B(1-g)=0.214 B(1-g)^2=0.1071  cond(V)=1.9e+02 scales=1.2e+05
+[part2] gamma=0.5 scalar       S=    0.736 B=    0.828  S(1-g)=0.368 B(1-g)=0.414 B(1-g)^2=0.2070  cond(V)=1.0e+00 scales=2.8e+05
+[part2] gamma=0.5 scalar       S=    0.736 B=    0.960  S(1-g)=0.368 B(1-g)=0.480 B(1-g)^2=0.2400  cond(V)=1.0e+00 scales=1.8e+05
+[part2] gamma=0.9 gauss        S=    0.704 B=    0.524  S(1-g)=0.070 B(1-g)=0.052 B(1-g)^2=0.0052  cond(V)=3.0e+00 scales=1.1e+04
+[part2] gamma=0.9 gauss        S=    0.558 B=    0.550  S(1-g)=0.056 B(1-g)=0.055 B(1-g)^2=0.0055  cond(V)=2.7e+00 scales=3.0e+02
+[part2] gamma=0.9 orth         S=    2.464 B=    1.678  S(1-g)=0.246 B(1-g)=0.168 B(1-g)^2=0.0168  cond(V)=5.3e+00 scales=2.9e+04
+[part2] gamma=0.9 orth         S=    2.716 B=    1.794  S(1-g)=0.272 B(1-g)=0.179 B(1-g)^2=0.0179  cond(V)=9.4e+00 scales=1.1e+05
+[part2] gamma=0.9 jordan       S=    1.361 B=    1.099  S(1-g)=0.136 B(1-g)=0.110 B(1-g)^2=0.0110  cond(V)=3.6e+00 scales=1.7e+04
+[part2] gamma=0.9 jordan       S=    1.543 B=    1.094  S(1-g)=0.154 B(1-g)=0.109 B(1-g)^2=0.0109  cond(V)=5.3e+00 scales=2.4e+05
+[part2] gamma=0.9 rank1        S=    0.805 B=    0.695  S(1-g)=0.080 B(1-g)=0.070 B(1-g)^2=0.0070  cond(V)=2.3e+00 scales=8.1e+03
+[part2] gamma=0.9 rank1        S=    0.629 B=    0.502  S(1-g)=0.063 B(1-g)=0.050 B(1-g)^2=0.0050  cond(V)=4.2e+00 scales=1.6e+05
+[part2] gamma=0.9 scale-swap   S=    3.678 B=    3.156  S(1-g)=0.368 B(1-g)=0.316 B(1-g)^2=0.0316  cond(V)=2.3e+00 scales=3.4e+05
+[part2] gamma=0.9 scale-swap   S=    3.631 B=    4.595  S(1-g)=0.363 B(1-g)=0.459 B(1-g)^2=0.0459  cond(V)=2.4e+00 scales=1.0e+02
+[part2] gamma=0.9 scale-jordan S=    1.207 B=    0.849  S(1-g)=0.121 B(1-g)=0.085 B(1-g)^2=0.0085  cond(V)=2.9e+01 scales=8.0e+04
+[part2] gamma=0.9 scale-jordan S=    0.861 B=    0.927  S(1-g)=0.086 B(1-g)=0.093 B(1-g)^2=0.0093  cond(V)=1.1e+01 scales=1.2e+03
+[part2] gamma=0.9 scalar       S=    3.679 B=    4.487  S(1-g)=0.368 B(1-g)=0.449 B(1-g)^2=0.0449  cond(V)=1.0e+00 scales=6.4e+02
+[part2] gamma=0.9 scalar       S=    3.679 B=    4.239  S(1-g)=0.368 B(1-g)=0.424 B(1-g)^2=0.0424  cond(V)=1.0e+00 scales=5.5e+04
+[part2] gamma=0.99 gauss        S=    0.716 B=    0.577  S(1-g)=0.007 B(1-g)=0.006 B(1-g)^2=0.0001  cond(V)=1.1e+01 scales=5.3e+04
+[part2] gamma=0.99 gauss        S=    0.514 B=    0.544  S(1-g)=0.005 B(1-g)=0.005 B(1-g)^2=0.0001  cond(V)=3.0e+00 scales=4.1e+05
+[part2] gamma=0.99 orth         S=    1.317 B=    1.116  S(1-g)=0.013 B(1-g)=0.011 B(1-g)^2=0.0001  cond(V)=5.5e+00 scales=1.4e+05
+[part2] gamma=0.99 orth         S=    6.156 B=    5.701  S(1-g)=0.062 B(1-g)=0.057 B(1-g)^2=0.0006  cond(V)=9.2e+00 scales=4.6e+04
+[part2] gamma=0.99 jordan       S=    1.201 B=    1.157  S(1-g)=0.012 B(1-g)=0.012 B(1-g)^2=0.0001  cond(V)=5.3e+00 scales=3.0e+04
+[part2] gamma=0.99 jordan       S=    1.550 B=    1.149  S(1-g)=0.016 B(1-g)=0.011 B(1-g)^2=0.0001  cond(V)=4.0e+00 scales=2.7e+04
+[part2] gamma=0.99 rank1        S=    0.444 B=    0.477  S(1-g)=0.004 B(1-g)=0.005 B(1-g)^2=0.0000  cond(V)=2.6e+00 scales=1.1e+05
+[part2] gamma=0.99 rank1        S=    1.041 B=    0.692  S(1-g)=0.010 B(1-g)=0.007 B(1-g)^2=0.0001  cond(V)=7.2e+00 scales=1.2e+05
+[part2] gamma=0.99 scale-swap   S=   36.641 B=   30.432  S(1-g)=0.366 B(1-g)=0.304 B(1-g)^2=0.0030  cond(V)=2.4e+00 scales=1.4e+05
+[part2] gamma=0.99 scale-swap   S=   36.606 B=   40.975  S(1-g)=0.366 B(1-g)=0.410 B(1-g)^2=0.0041  cond(V)=1.0e+01 scales=6.7e+04
+[part2] gamma=0.99 scale-jordan S=    1.310 B=    1.127  S(1-g)=0.013 B(1-g)=0.011 B(1-g)^2=0.0001  cond(V)=4.0e+02 scales=8.0e+04
+[part2] gamma=0.99 scale-jordan S=    1.232 B=    1.228  S(1-g)=0.012 B(1-g)=0.012 B(1-g)^2=0.0001  cond(V)=2.5e+01 scales=1.9e+04
+[part2] gamma=0.99 scalar       S=   36.788 B=   43.339  S(1-g)=0.368 B(1-g)=0.433 B(1-g)^2=0.0043  cond(V)=1.0e+00 scales=1.9e+04
+[part2] gamma=0.99 scalar       S=   36.788 B=   45.404  S(1-g)=0.368 B(1-g)=0.454 B(1-g)^2=0.0045  cond(V)=1.0e+00 scales=3.1e+05
+done in 310.8s; wrote /agent/repos/nazarov-problems/targets/nonsmooth-decay/code_blind_B/check_D2_results.json
+EXIT=0

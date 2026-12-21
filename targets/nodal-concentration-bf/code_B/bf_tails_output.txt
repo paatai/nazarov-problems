@@ -1,0 +1,48 @@
+samples=960, torus side T=100.0, grid H=0.05, total area=9600000, time=77s
+mean Var F = 0.9990 (should be ~1)
+
+(1) N(F;Q) = components of Z(F) contained in a box Q of side s
+  s=4: n=552960, mean=0.0826, var/mean=0.964, observed max=4
+    k: P(>=k) [Poisson(mean)]  0:1.00e+00[1.0e+00]  1:8.08e-02[7.9e-02]  2:1.87e-03[3.2e-03]  3:1.45e-05[8.8e-05]  4:1.81e-06[1.8e-06]
+    E N/s^2 = 0.0052
+  s=8: n=138240, mean=0.5576, var/mean=0.939, observed max=6
+    k: P(>=k) [Poisson(mean)]  0:1.00e+00[1.0e+00]  1:4.38e-01[4.3e-01]  2:1.03e-01[1.1e-01]  3:1.54e-02[1.9e-02]  4:1.43e-03[2.6e-03]  5:1.09e-04[2.8e-04]  6:7.23e-06[2.6e-05]
+    E N/s^2 = 0.0087
+  s=16: n=34560, mean=3.0231, var/mean=0.916, observed max=13
+    k: P(>=k) [Poisson(mean)]  0:1.00e+00[1.0e+00]  1:9.58e-01[9.5e-01]  2:8.18e-01[8.0e-01]  3:5.92e-01[5.8e-01]  4:3.57e-01[3.6e-01]  5:1.78e-01[1.9e-01]  6:7.73e-02[8.6e-02]  7:2.99e-02[3.5e-02]  8:9.52e-03[1.2e-02]  9:2.17e-03[4.0e-03]  10:5.21e-04[1.2e-03]  11:1.16e-04[3.1e-04]  12:2.89e-05[7.7e-05]  13:2.89e-05[1.7e-05]
+    E N/s^2 = 0.0118
+
+(2) density of components (edge-corrected), and of components of diameter < delta (proxy diam = H*sqrt(ext_i^2+ext_j^2))
+  nu-hat = 0.01718 per unit area
+  delta=0.25: density=0.00014, fraction of nu-hat: 0.008
+  delta=0.5: density=0.00058, fraction of nu-hat: 0.034
+  delta=1.0: density=0.00211, fraction of nu-hat: 0.123
+  delta=2.0: density=0.00606, fraction of nu-hat: 0.353
+
+(3) critical points
+  density crit=0.3674 (BF theory 2/(sqrt3 pi)=0.3676), extrema=0.1837 (theory 1/(sqrt3 pi)=0.1838); index/det-sign mismatches=3014, Newton steps > 2H: 5192
+  C(F;U), unit boxes: n=9600000, mean=0.3674, var/mean=0.818, observed max=6
+    k: P(>=k) [Poisson(mean)]  0:1.00e+00[1.0e+00]  1:3.35e-01[3.1e-01]  2:3.12e-02[5.3e-02]  3:1.30e-03[6.3e-03]  4:9.71e-05[5.7e-04]  5:2.71e-06[4.1e-05]  6:3.13e-07[2.5e-06]
+  C(F;Q), boxes of side 2: n=2400000, mean=1.4695, var/mean=0.658, observed max=10
+    k: P(>=k) [Poisson(mean)]  0:1.00e+00[1.0e+00]  1:8.54e-01[7.7e-01]  2:4.44e-01[4.3e-01]  3:1.35e-01[1.8e-01]  4:3.05e-02[6.2e-02]  5:4.69e-03[1.7e-02]  6:5.90e-04[4.0e-03]  7:6.29e-05[8.2e-04]  8:6.25e-06[1.5e-04]  9:1.25e-06[2.4e-05]  10:4.17e-07[3.4e-06]
+  E_eta (extrema) with |value|<=eta, boxes of side 2; Kac-Rice prediction for the mean = 4*eta*0.0527
+    eta=0.002: mean=0.00042 (KR 0.00042), #boxes>=1: 997, >=2: 1 [Poisson 0.21], >=3: 0 [Poisson 0.000]; P(>=2|>=1)=0.0010 [Poisson 0.0002]
+    eta=0.005: mean=0.00106 (KR 0.00105), #boxes>=1: 2533, >=2: 1 [Poisson 1.34], >=3: 0 [Poisson 0.000]; P(>=2|>=1)=0.0004 [Poisson 0.0005]
+    eta=0.01: mean=0.00208 (KR 0.00211), #boxes>=1: 4986, >=2: 8 [Poisson 5.19], >=3: 0 [Poisson 0.004]; P(>=2|>=1)=0.0016 [Poisson 0.0010]
+    eta=0.02: mean=0.00414 (KR 0.00421), #boxes>=1: 9901, >=2: 30 [Poisson 20.49], >=3: 0 [Poisson 0.028]; P(>=2|>=1)=0.0030 [Poisson 0.0021]
+    eta=0.05: mean=0.01046 (KR 0.01053), #boxes>=1: 24950, >=2: 160 [Poisson 130.45], >=3: 1 [Poisson 0.455]; P(>=2|>=1)=0.0064 [Poisson 0.0052]
+    eta=0.1: mean=0.02110 (KR 0.02107), #boxes>=1: 50044, >=2: 596 [Poisson 526.88], >=3: 4 [Poisson 3.699]; P(>=2|>=1)=0.0119 [Poisson 0.0105]
+    eta=0.2: mean=0.04262 (KR 0.04213), #boxes>=1: 100117, >=2: 2124 [Poisson 2118.48], >=3: 39 [Poisson 29.987]; P(>=2|>=1)=0.0212 [Poisson 0.0212]
+  X_eta (all critical points) with |value|<=eta, boxes of side 2
+    eta=0.002: mean=0.00184, #boxes>=1: 4387, >=2: 30 [Poisson 4.06], >=3: 1 [Poisson 0.002]; P(>=2|>=1)=0.0068 [Poisson 0.0009]; boxes with >=2 containing both an extremum and a saddle: 28/30
+    eta=0.005: mean=0.00461, #boxes>=1: 10864, >=2: 194 [Poisson 25.42], >=3: 5 [Poisson 0.039]; P(>=2|>=1)=0.0179 [Poisson 0.0023]; boxes with >=2 containing both an extremum and a saddle: 171/194
+    eta=0.01: mean=0.00924, #boxes>=1: 21552, >=2: 613 [Poisson 101.93], >=3: 22 [Poisson 0.314]; P(>=2|>=1)=0.0284 [Poisson 0.0046]; boxes with >=2 containing both an extremum and a saddle: 526/613
+    eta=0.02: mean=0.01850, #boxes>=1: 42387, >=2: 1883 [Poisson 405.56], >=3: 116 [Poisson 2.497]; P(>=2|>=1)=0.0444 [Poisson 0.0092]; boxes with >=2 containing both an extremum and a saddle: 1569/1883
+    eta=0.05: mean=0.04616, #boxes>=1: 101901, >=2: 8001 [Poisson 2479.34], >=3: 802 [Poisson 38.000]; P(>=2|>=1)=0.0785 [Poisson 0.0229]; boxes with >=2 containing both an extremum and a saddle: 6540/8001
+    eta=0.1: mean=0.09272, #boxes>=1: 195820, >=2: 23163 [Poisson 9699.50], >=3: 3092 [Poisson 297.435]; P(>=2|>=1)=0.1183 [Poisson 0.0456]; boxes with >=2 containing both an extremum and a saddle: 18716/23163
+    eta=0.2: mean=0.18498, #boxes>=1: 366820, >=2: 63337 [Poisson 36330.35], >=3: 11695 [Poisson 2205.125]; P(>=2|>=1)=0.1727 [Poisson 0.0896]; boxes with >=2 containing both an extremum and a saddle: 51307/63337
+
+(4) zeros on unit edges of Z^2
+  #(Z(F) cap e): n=19200000, mean=0.3183, var/mean=0.763, observed max=3
+    k: P(>=k) [Poisson(mean)]  0:1.00e+00[1.0e+00]  1:3.05e-01[2.7e-01]  2:1.28e-02[4.1e-02]  3:5.28e-05[4.2e-03]
+    theory for the mean (Rice, unit segment): 1/pi=0.3183

@@ -1,0 +1,6 @@
+exact (Fractions), q=1..4: I_1(beta^(q))^2 == 4^{s(q-1)}  OK
+brute force, q=1..16, tau in (1, 0.8, 0.5): max |log I - log(tau^-1 2^s(q-1))| = 1.33e-15
+DP (50 digits), q=1..1025, tau=1: max |log I_tau - log(tau^-1 2^s(q-1))| = 4.70e-49
+DP (50 digits), q=1..1025, tau=0.5: max |log I_tau - log(tau^-1 2^s(q-1))| = 4.70e-49
+a=1..128: max | |omega_a(v_a)| - 2^s(a) | = 1.71e-48; max_grid |omega_a| / 2^s(a) = 1.000000000000 (must be <= 1)
+U1 checks passed in 17.4 s

@@ -1,0 +1,19 @@
+name | n | k | det rho | det(I-rho) | det(I+rho) | SNF(rho-I) | rho^{k/2}=-I | J_{e1} | odd in J_{e1} | random e with odd J_e | rho^m eigenvalue +-1 (m odd) | e1 cyclic over Z | F0 F1 F2 F3 F4 F6
+tricosm | 2 | 3 | 1 | 3 | 1 | [1, 3] | None | [0] | True | 40/40 | 1:- 3:+1 5:- 7:- 9:+1 | True | ok ok ok ok ok ok
+hexacosm | 2 | 6 | 1 | 1 | 3 | [1, 1] | True | [0, 3] | True | 40/40 | 1:- 3:-1 5:- 7:- 9:-1 | True | ok ok ok ok ok ok
+Phi5 | 4 | 5 | 1 | 5 | 1 | [1, 1, 1, 5] | None | [0] | True | 40/40 | 1:- 3:- 5:+1 7:- 9:- | True | ok ok ok ok ok ok
+Phi10 | 4 | 10 | 1 | 1 | 5 | [1, 1, 1, 1] | True | [0, 5] | True | 40/40 | 1:- 3:- 5:-1 7:- 9:- | True | ok ok ok ok ok ok
+Phi12 | 4 | 12 | 1 | 1 | 1 | [1, 1, 1, 1] | True | [0, 6] | False | 0/40 | 1:- 3:- 5:- 7:- 9:- | True | ok ok ok ok ok ok
+Phi7 | 6 | 7 | 1 | 7 | 1 | [1, 1, 1, 1, 1, 7] | None | [0] | True | 40/40 | 1:- 3:- 5:- 7:+1 9:- | True | ok ok ok ok ok ok
+Phi9 | 6 | 9 | 1 | 3 | 1 | [1, 1, 1, 1, 1, 3] | None | [0] | True | 40/40 | 1:- 3:- 5:- 7:- 9:+1 | True | ok ok ok ok ok ok
+Phi14 | 6 | 14 | 1 | 1 | 7 | [1, 1, 1, 1, 1, 1] | True | [0, 7] | True | 40/40 | 1:- 3:- 5:- 7:-1 9:- | True | ok ok ok ok ok ok
+Phi18 | 6 | 18 | 1 | 1 | 3 | [1, 1, 1, 1, 1, 1] | True | [0, 9] | True | 40/40 | 1:- 3:- 5:- 7:- 9:-1 | True | ok ok ok ok ok ok
+Phi3+Phi6 | 4 | 6 | 1 | 3 | 3 | [1, 1, 1, 3] | False | [0, 3] | True | 1/40 | 1:- 3:+1-1 5:- 7:- 9:+1-1 | False | ok ok ok ok ok ok
+comp(Phi3*Phi6) | 4 | 6 | 1 | 3 | 3 | [1, 1, 1, 3] | False | [0] | False | 5/40 | 1:- 3:+1-1 5:- 7:- 9:+1-1 | True | ok ok ok ok ok ok
+Phi3+Phi12 | 6 | 12 | 1 | 3 | 1 | [1, 1, 1, 1, 1, 3] | False | [0, 3, 6, 9] | True | 0/40 | 1:- 3:+1 5:- 7:- 9:+1 | False | ok ok ok ok ok ok
+Phi3+Phi3 | 4 | 3 | 1 | 9 | 1 | [1, 1, 3, 3] | None | [0] | True | 40/40 | 1:- 3:+1 5:- 7:- 9:+1 | False | ok ok ok ok ok ok
+Phi5+Phi3 | 6 | 15 | 1 | 15 | 1 | [1, 1, 1, 1, 1, 15] | None | [0, 5, 10] | True | 40/40 | 1:- 3:+1 5:+1 7:- 9:+1 | False | ok ok ok ok ok ok
+Phi20 | 8 | 20 | 1 | 1 | 1 | [1, 1, 1, 1, 1, 1, 1, 1] | True | [0, 10] | False | 0/40 | 1:- 3:- 5:- 7:- 9:- | True | ok ok ok ok ok ok
+Phi24 | 8 | 24 | 1 | 1 | 1 | [1, 1, 1, 1, 1, 1, 1, 1] | True | [0, 12] | False | 0/40 | 1:- 3:- 5:- 7:- 9:- | True | ok ok ok ok ok ok
+Phi15 | 8 | 15 | 1 | 1 | 1 | [1, 1, 1, 1, 1, 1, 1, 1] | None | [0] | True | 40/40 | 1:- 3:- 5:- 7:- 9:- | True | ok ok ok ok ok ok
+examples with a failed check: 0

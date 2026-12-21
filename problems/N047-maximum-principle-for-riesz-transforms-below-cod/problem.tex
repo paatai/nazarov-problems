@@ -40,8 +40,9 @@
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- the best constant $C^*(d,s)$ satisfies
 $C^*(d,s)\ge(1+\rho_m(s)^2)^{1/2}$ for every integer $1\le m\le d-1$ and $0<s<m$, where $\rho_m(s)$ is an explicit ratio of Gamma functions that
 tends to $\infty$ as $s\uparrow m$ (so $C^*(3,1)>1.8620$, and the constant of Eiderman--Nazarov for $0<s<1$ blows up as $s\uparrow1$), and
-$\rho_m(s)$ is the sharp constant for measures on $m$-planes when $m-1\le s<m$; whether $C^*(d,s)<\infty$ for $1\le s<d-1$ remains open; paper
-final --- see the section \emph{Our progress} below.
+$\rho_m(s)$ is the sharp constant for measures on $m$-planes when $m-1\le s<m$; the maximum principle holds for measures $f\,d\sigma$ on round
+spheres in $\R^3$ for every $0<s<2$, and on round $m$-spheres in $\R^d$ for $m-1\le s<m$, $s>1$; whether $C^*(d,s)<\infty$ for $1\le s<d-1$
+remains open; paper final --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -76,7 +77,7 @@ Let $1\le s<d-1$. Is there $C=C(d,s)$ such that $\sup_{\R^d}|R^s\mu|\le C\sup_{\
 \item \emph{Radial densities:} the conjecture holds for $d\mu=h(|x|)\,dm_d(x)$ and all $s\in(0,d)$ \cite[Proposition~3.1]{EN18}.
 \item \emph{Counterexamples to stronger versions:} for $0<s<d-1$ the inequality fails for each individual component of $R^s\mu$, even with an arbitrarily large constant \cite[Proposition~2.1]{EN18}; it fails for signed measures, even radial ones with $C^\infty$ density ($d=5$, $s=2$; \cite[\S4]{EN18}), which disproves Conjecture~7.3 of the survey \cite{VE13}, where it was formulated for signed measures.
 \item \emph{David--Semmes motivation of (2):} an unrefereed 2026 preprint claims the David--Semmes problem in codimension $>1$ by a different route (problem N046); this does not settle the maximum principle itself.
-\item \emph{Most recent confirmation of openness:} Tolsa, ICM 2026 \cite{Tol26}: ``The main obstacle to answer this question by the same techniques as in [NToV] is the absence of a suitable maximum principle for functions of the form $\mathcal R^n\eta$ for $n<d-1$.'' OpenAlex records no works citing \cite{EN18} (openness check, 2026-12-06).
+\item \emph{Most recent confirmation of openness:} V.~Ya.~Eiderman, abstract of a talk at the St.~Petersburg seminar on operator theory and function theory, 7~December 2026 \cite{Eid26}: the maximum principle ``has been proved for $0<s<1$ and $d-1\le s<d$, and is an open problem in the general case. As far as I know, the latest results related to this problem were obtained in 2018'' (translated from Russian). Earlier: Tolsa, ICM 2026 \cite{Tol26}: ``The main obstacle to answer this question by the same techniques as in [NToV] is the absence of a suitable maximum principle for functions of the form $\mathcal R^n\eta$ for $n<d-1$.'' OpenAlex records no works citing \cite{EN18} (openness check, 2026-12-06).
 \end{itemize}
 
 \section{Our progress}
@@ -110,6 +111,14 @@ $\sup_{\R^d}|R^s\mu|\le\sup_{\operatorname{supp}\mu}|R^s\mu|+C_1\theta_\mu$ with
 $C_1=\frac73\,4^s+8\max(1,s)\,4^{d+1}+(s+1)\max(1,s)\,2^s$; for $0<s<d-1$, $\theta_\mu\le c_2\sup_{\R^d}|R^s\mu|$ with $c_2=d\,2^{s+1}/(d-s-1)$.
 Hence, for $0<s<d-1$, $C^*(d,s)<\infty$ if and only if $\theta_\mu\le C'\sup_{\operatorname{supp}\mu}|R^s\mu|$ for all such $\mu$, for some
 $C'<\infty$.
+\item[(F)] \emph{Round spheres, $s>1$.} Let $m\ge2$, $d\ge m+1$, $m-1\le s<m$ and $s>1$. Let $S\subset\R^d$ be a round $m$-sphere, $f\ge0$
+continuous on $S$, $f\not\equiv0$, $\mu=f\,d\sigma$, and $\Lambda=\sup_{\operatorname{supp}\mu}|R^s\mu|$. Then $\theta_\mu\le C_\theta(m,s)\Lambda$ and
+$\sup_{\R^d}|R^s\mu|\le(1+C_1C_\theta(m,s))\Lambda$, with $C_1$ as in (E) and $C_\theta(m,s)=O((m-s)^{-1})$ as $s\uparrow m$; moreover
+$\sup_S|R^s\mu|\le\sqrt3\,\Lambda$. The order $(m-s)^{-1}$ is sharp: for every $1<s<m$ the best constant for this class of measures is at least
+$(1+\rho_m(s)^2)^{1/2}$ (a uniformly charged sphere plus a rescaled planar profile carried by the sphere near a pole), so for $m-1\le s<m$ it is of
+exact order $(m-s)^{-1}$ as $s\uparrow m$. With (D) and \cite[Theorem~2.3]{EN18} (transferred to $f\,d\sigma$ by thickening), round spheres in $\R^3$
+satisfy the maximum principle for every $0<s<2$. For $m\ge3$ and $1<s<m-1$ the same conclusion on round $m$-spheres would follow from
+$C^*(m,s)<\infty$.
 \end{itemize}
 
 \emph{Proof in brief.} For a planar measure, the field at a point off the plane is an average, against a positive kernel (the Poisson kernel of the
@@ -118,25 +127,35 @@ $1$ (for $m-1<s<m$ this is the theorem of Eiderman--Nazarov--Volberg \cite{ENV14
 logarithmic scales give sharpness, and thickening the planar extremals into continuous densities in $\R^d$ gives (B). For (C), the scaled extremal
 profile is placed at the pole of a round $m$-sphere carrying its uniform measure, whose field is normal to the sphere: on the support the two fields
 are orthogonal, while just above the pole they are parallel. (D) combines the constancy of the normal component with a direct estimate; (E) is a
-Cotlar-type inequality together with a flux estimate.
+Cotlar-type inequality together with a flux estimate. For (F): on $S$ the normal component of $R^s\mu$ is $-U/2$, where
+$U=\int|x-y|^{1-s}\,d\mu(y)$. Stereographic projection (the Kelvin-type transform with exponent $s-1$ \cite{BDS14}) carries $\mu$ to a finite
+measure $\nu$ on $\R^m$ with continuous density, whose planar field is controlled by $|R^s\mu|$ at the corresponding point. The in-plane maximum
+principle of \cite{ENV14} (here for measures without compact support) and a growth lemma from the extension identity give
+$\nu(B(\xi,r))\lesssim\Lambda r^s$; pulling back from two antipodal poles gives $\theta_\mu\lesssim\Lambda$, and (E) concludes.
 
 \emph{Credit.} As far as we can tell, (A), (B) and (C) are new; their ingredients are classical. The sphere result (D) is partly known: the constancy
 of the normal component is elementary and classical, while we did not find the maximum principle on spheres in the literature. (E) is known in
 essence (a Cotlar-type inequality, and one half of the flux estimate \cite[Lemma~2.2]{EN18}); the explicit constants are a routine variant. The
 identity $\int|R^1\mu|^2\,d\mu=c^2(\mu)/6$ with the Menger curvature $c^2(\mu)$, used in the discussion of $s=1$, is known \cite{MV95,Far00}.
+(F) is new as far as we can tell; its ingredients are classical: the Kelvin and stereographic transform of Riesz potentials (going back to
+M.~Riesz), \cite{ENV14}, the Caffarelli--Silvestre kernel and (E). The scalar maximum principle on the sphere is due to Brauchart, Dragnev and
+Saff \cite[Theorem~5]{BDS14}; it contains the statement $\sup_SU=\sup_{\operatorname{supp}\mu}U$ used in (F).
 
 \noindent\emph{Still open:} the problem itself, i.e.\ whether $C^*(d,s)<\infty$ for $1\le s<d-1$; the first open case is $d=3$, $1\le s<2$. Two
 missing lemmas are isolated: for non-integer $s\in(1,d-1)$, that every $s$-reflectionless measure $\nu$ with $\nu(B(x,r))\le Cr^s$ is zero; and, for
 $s=1$, a stability statement for lines. Either would give the maximum principle in $\R^3$ only together with a compactness step that has not been
 verified for $s\ge1$ and, for $s=1$, the flatness of $1$-reflectionless measures in $\R^3$. Also open: whether $(2-s)C^*(3,s)$ stays bounded as
-$s\uparrow2$; whether $C^*(3,1)>(1+\pi^2/4)^{1/2}$; and the maximum principle on round spheres for $1<s<2$.
+$s\uparrow2$; whether $C^*(3,1)>(1+\pi^2/4)^{1/2}$; and the maximum principle on round $m$-spheres for $1\le s<m-1$ ($m\ge3$).
 \end{quote}
 
 {\raggedright
-Audit record: \texttt{targets/riesz-max-principle/AUDIT.md}.\\
-Paper: Curated by Paata Ivanisvili, \emph{The maximum principle for Riesz transforms below codimension one: sharp planar constants and lower bounds} (\texttt{paper/riesz-max-principle/main.pdf}, 16~pp.; paper final, passed two independent paper audits).\par}
+The proofs in this section were generated using Grok Bot using Grok Build.
+
+Audit record: \texttt{targets/riesz-max-principle/AUDIT.md}; for (F), \texttt{targets/riesz-sphere/AUDIT.md}.\\
+Paper: Curated by Paata Ivanisvili, \emph{The maximum principle for Riesz transforms below codimension one: sharp planar constants and lower bounds} (\texttt{paper/riesz-max-principle/main.pdf}, 16~pp.; paper final, passed two independent paper audits; it covers (A)--(E)).\par}
 
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
+\bibitem{BDS14} J.~S.~Brauchart, P.~D.~Dragnev, E.~B.~Saff, \emph{Riesz external field problems on the hypersphere and optimal point separation}, Potential Anal.\ \textbf{41} (2014), 647--678; arXiv:1310.2765.
 \bibitem{EN18} V.~Eiderman, F.~Nazarov, \emph{On the maximum principle for the Riesz transform}, in: 50 Years with Hardy Spaces, Oper.\ Theory Adv.\ Appl.\ \textbf{261}, Birkh\"auser, Cham, 2018, 257--266; arXiv:1701.04500.
 \bibitem{NToV14} F.~Nazarov, X.~Tolsa, A.~Volberg, \emph{On the uniform rectifiability of AD-regular measures with bounded Riesz transform operator: the case of codimension~1}, Acta Math.\ \textbf{213} (2014), no.~2, 237--321; arXiv:1212.5229.
 \bibitem{JNV13} B.~Jaye, F.~Nazarov, A.~Volberg, \emph{The fractional Riesz transform and an exponential potential}, St.~Petersburg Math.~J.\ \textbf{24} (2013), no.~6, 903--938; arXiv:1204.2135.
@@ -144,6 +163,7 @@ Paper: Curated by Paata Ivanisvili, \emph{The maximum principle for Riesz transf
 \bibitem{ENV14} V.~Eiderman, F.~Nazarov, A.~Volberg, \emph{The $s$-Riesz transform of an $s$-dimensional measure in $\R^2$ is unbounded for $1<s<2$}, J.\ Anal.\ Math.\ \textbf{122} (2014), 1--23; arXiv:1109.2260.
 \bibitem{PT15} L.~Prat, X.~Tolsa, \emph{Non-existence of reflectionless measures for the $s$-Riesz transform when $0<s<1$}, Ann.\ Acad.\ Sci.\ Fenn.\ Math.\ \textbf{40} (2015), 957--968.
 \bibitem{VE13} A.~L.~Volberg, V.~Ya.~Eiderman, \emph{Nonhomogeneous harmonic analysis: 16 years of development}, Uspekhi Mat.\ Nauk \textbf{68} (2013), no.~6, 3--58; English transl.\ Russian Math.\ Surveys \textbf{68} (2013), no.~6, 973--1026.
+\bibitem{Eid26} V.~Ya.~Eiderman, \emph{The maximum principle for vector Riesz potentials} (in Russian), talk at the Seminar on Operator Theory and Function Theory, St.~Petersburg Department of the Steklov Institute, 7 December 2026; abstract at \url{https://www.mathnet.ru/eng/present53008}.
 \bibitem{Tol26} X.~Tolsa, \emph{Interactions between quantitative rectifiability, singular integrals, and boundary value problems for harmonic functions}, Proc.\ Int.\ Congr.\ Math.\ 2026, Vol.~2, 313--340. DOI~10.1137/25M1804054; arXiv:2607.16457.
 \bibitem{CS07} L.~Caffarelli, L.~Silvestre, \emph{An extension problem related to the fractional Laplacian}, Comm.\ Partial Differential Equations \textbf{32} (2007), no.~8, 1245--1260. DOI~10.1080/03605300600987306.
 \bibitem{MV95} M.~Melnikov, J.~Verdera, \emph{A geometric proof of the $L^2$ boundedness of the Cauchy integral on Lipschitz graphs}, Internat.\ Math.\ Res.\ Notices 1995, no.~7, 325--331. DOI~10.1155/S1073792895000249.

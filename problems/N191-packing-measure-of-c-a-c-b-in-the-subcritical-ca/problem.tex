@@ -28,9 +28,12 @@
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- for every $a$ and Lebesgue-almost every
 $b$ with $d_a+d_b<1$, hence for almost every pair, $\mathcal P^{d_a+d_b}(C_a+C_b)>0$; on the critical line $d_a+d_b=1$ the packing measure vanishes
 for every pair, by Ero\v{g}lu's theorem, so the question as printed (with $d_a+d_b\le1$) has a negative answer there; the packing measure is always
-finite; for a given pair the problem reduces to a weighted shrinking-target statement for the rotation by $\log a/\log b$, and for very Liouville
-ratios the natural correlation ratio is unbounded, so that only a $\liminf$ argument can work; positivity for a given pair with $d_a+d_b<1$ and
-$\log b/\log a\notin\mathbb Q$ remains open; paper final --- see the section \emph{Our progress} below.
+finite; positivity also holds for a set of $b$ of Hausdorff dimension $1$ for which $\log a/\log b$ is badly approximable (for
+$\mathcal H^{\delta_K}$-almost every ratio with partial quotients at most $K$, in a range), including one computable ratio --- the first pairs with
+badly approximable ratio known to have positive packing measure; for a given pair the problem reduces to a weighted shrinking-target statement for
+the rotation by $\log a/\log b$, and for very Liouville ratios the natural correlation ratio is unbounded, so that only a $\liminf$ argument can
+work; positivity for an explicitly given pair with $d_a+d_b<1$ and $\log b/\log a\notin\mathbb Q$ (for instance $a=\frac18$, $b=8^{-(1+\sqrt5)/2}$)
+remains open; paper final for items (1)--(6) --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -66,7 +69,8 @@ Let $0<a,b<1/2$ with $s:=d_a+d_b\le1$ and $\log b/\log a\notin\mathbb Q$. Is $\m
 verified (passed hostile audit and blind reconstruction) --- partial result.
 
 \begin{quote}
-\textbf{Answer (partial): yes for almost every pair, no on the critical line $d_a+d_b=1$; open for every given pair with $d_a+d_b<1$.} Write
+\textbf{Answer (partial): yes for almost every pair, and for a set of pairs with badly approximable $\log a/\log b$ of full dimension,
+including a computable one; no on the critical line $d_a+d_b=1$; open for every explicitly given pair with $d_a+d_b<1$.} Write
 $s=d_a+d_b$ and $\nu=\mu_a*\mu_b$ for the natural measure on $C_a+C_b$, let $C_\nu(r)=(\nu\times\nu)(\{(z,z'):|z-z'|\le r\})$ be its correlation
 integral and $E(r)=r^{-s}C_\nu(r)$, and put $\alpha=\log a/\log b$.
 \begin{itemize}
@@ -99,6 +103,19 @@ which by the identity is a weighted shrinking-target statement for the rotation 
 \item[(6)] \emph{Very Liouville ratios.} If $\alpha$ is irrational and $\limsup_{q\to\infty}q^{-1}\log(1/\|q\alpha\|)=\infty$, then
 $\sup_nE(a^n)=\infty$. For such pairs the correlation ratio is unbounded, so a proof for every irrational ratio has to use the $\liminf$ in (4) and
 cannot rest on a uniform bound.
+\item[(7)] \emph{Badly approximable ratios.} For $K\ge2$ let $E_K=\{[0;c_1,c_2,\dots]:1\le c_i\le K\}$, let $F_K=\mathbb Z+E_K$ (the numbers whose
+partial quotients after the integer part are at most $K$; they are badly approximable), and let $\delta_K=\dim_HE_K$ (so $\delta_2\approx0.531$,
+$\delta_3\approx0.706$, and $\delta_K\to1$). Let $0<a<\frac12$ and $K\ge2$ with $\delta_K>d_a$. Then for $\mathcal H^{\delta_K}$-almost every
+$\alpha\in F_K\cap(0,\delta_K/d_a-1)$ the pair $(a,b)=(a,a^{1/\alpha})$, for which $\log a/\log b=\alpha$, satisfies $d_a+d_b<1$ and
+$\mathcal P^{d_a+d_b}(C_a+C_b)>0$. For $a=\frac18$ this covers $\mathcal H^{\delta_3}$-almost every $\alpha\in E_3$, that is, almost every ratio (in the
+natural $\delta_3$-dimensional sense) whose partial quotients all lie in $\{1,2,3\}$. Consequently, for every $a\in(0,\frac12)$ the set of
+$b\in(0,b^*(a))$ such that $\log a/\log b$ is badly approximable and $\mathcal P^{d_a+d_b}(C_a+C_b)>0$ has Hausdorff dimension $1$. Moreover, if $a$ is
+rational and $E_K\cap(0,\delta_K/d_a-1)\ne\emptyset$ (for $a=\frac18$: $K=3$), there is a computable $\alpha\in E_K$ --- an algorithm prints its partial
+quotients --- with $\mathcal P^{d_a+d_b}(C_a+C_b)>0$ for $b=a^{1/\alpha}$. The underlying estimate is (1) with Lebesgue measure replaced by a parameter
+measure: if $\pi$ is a finite Borel measure on $[b_1,b_2]$ with $\pi(B(x,\rho))\le C\rho^\beta$ for some $\beta>d_a+d_{b_2}$, and if $\pi$ is moreover
+Ahlfors $\beta$-regular on its support, then $\sup_{0<r\le1/2}\int r^{-s(b)}C_{\nu_b}(r)\,d\pi(b)<\infty$, so $\mathcal P^{s(b)}(C_a+C_b)>0$ for
+$\pi$-almost every $b$. The same conclusion holds if the lower regularity is replaced by a box-counting bound
+$N(\operatorname{supp}\pi,\rho_i)\le C\rho_i^{-\beta}$ along a sequence $\rho_i\to0$, the supremum being taken over $r_i=e^{-1/\rho_i}$.
 \end{itemize}
 
 \emph{Proof in brief.} For (1), one passes to the subcopy $C_a+b^mC_b$ because the family $b\mapsto C_a+b^mC_b$ is transversal for every pair of
@@ -110,22 +127,37 @@ is exact: two independent $\nu$-distributed points are split according to the fi
 $C_b$-components differ; equal signs of these two digit differences contribute $O(r^s)$, and opposite signs give the cross-correlation
 $\P(|\tilde X-\lambda\tilde Y|\le\rho)$ of the two off-diagonal first-level pieces of $C_a\times C_b$ at the relative scale $\lambda=\lambda_{jk}$. (6)
 uses one denominator $q$ with very small $\|q\alpha\|$ and an arithmetic progression of indices $j$ of step $q$ that keeps hitting the spike.
+For (7), in the proof of (1) the parameters $b$ for which a fixed pair of digit sequences produces a near-coincidence at scale $r$ form an interval
+inside a window of length $\asymp1/k$ determined by a leading index $k$. The upper bound on $\pi$, together with its lower regularity (or a box
+count at the single parameter scale $\asymp1/\log(1/r)$), bounds the $\pi$-measure of that interval by a constant times $(r/|A|)^\beta$ times the
+mass of the window, and $\beta>d_a+d_{b_2}$ makes the sum over digit levels converge. This is applied to the image, under $\alpha\mapsto a^{1/\alpha}$,
+of $\mathcal H^{\delta_K}$ restricted to $F_K$, which is Ahlfors regular because $E_K$ is the limit set of a finite conformal iterated function system
+\cite{MU}; letting $K\to\infty$ and using $\delta_K\to1$ \cite{Jar} gives dimension $1$. The computable ratio comes from a nested search over
+continued-fraction cylinders, with certified rational bounds on correlation sums at scales $r_i\to0$.
 
 \emph{Credit.} (1) is new as far as we can tell, but routine: it combines the transversality method of Peres--Solomyak \cite{PSol} with the
 packing-measure argument of Peres--Simon--Solomyak \cite{PSS} (self-similar sets of zero Hausdorff and positive packing measure); the new point is
 the sum $C_a+C_b$ itself, that is, the dilation $\lambda=1$ in $C_a+\lambda C_b$, reached by varying the contraction ratio $b$ instead of $\lambda$.
 (2) is immediate from \cite{Ero}, (3) is the easy finiteness noted in \cite{NPS}, and (4) is standard. (5) and (6) are new as far as we can
 tell, and elementary; (6) is the analogue for $C_a+C_b$, in a weaker form (for $\sup$ rather than $\liminf$), of the Liouville obstruction behind
-Orponen's self-similar set of dimension $s<1$ with zero $s$-dimensional packing measure \cite{Orp}.
+Orponen's self-similar set of dimension $s<1$ with zero $s$-dimensional packing measure \cite{Orp}. (7) is new as far as we can tell: no specific
+irrational pair, and no pair with badly approximable ratio, was previously known to have positive packing measure, and (1) gives none, since the
+badly approximable numbers form a Lebesgue-null set. The method is the transversality argument of (1) for Ahlfors-regular parameter measures; the
+closest result in print is \cite[Prop.~1.3]{PSS} (exceptional sets for packing measures of projections), which gives $\mathcal P^s(C_a+\lambda C_b)>0$
+for every $\lambda$ outside a set of dimension at most $s$, but nothing at $\lambda=1$.
 
-\noindent\emph{Still open:} positivity of $\mathcal P^s(C_a+C_b)$ for any given pair with $s<1$ and $\log b/\log a\notin\mathbb Q$, that is, the
-bound $\liminf_{n\to\infty}E(a^n)<\infty$ along the orbit of a single rotation; the natural first case is $\alpha$ badly approximable. Numerically,
+\noindent\emph{Still open:} positivity of $\mathcal P^s(C_a+C_b)$ for any explicitly given pair with $s<1$ and $\log b/\log a\notin\mathbb Q$, for
+instance $a=\frac18$, $b=8^{-(1+\sqrt5)/2}$, that is, the bound $\liminf_{n\to\infty}E(a^n)<\infty$ along the orbit of a single rotation. Item (7)
+gives badly approximable ratios with positive packing measure, but no explicit one: an almost-everywhere statement cannot single out a given
+number such as the golden ratio. Numerically,
 $E$ stays bounded over the computed range of scales for several sampled pairs (evidence only), while (6) and \cite{Orp} leave room for a negative
 answer for suitably Liouville ratios.
 \end{quote}
 
+The proofs in this section were generated using Grok Bot using Grok Build.
+
 {\raggedright
-Audit record: \texttt{targets/packing-cantor-sums/AUDIT.md}.\\
+Audit record: \texttt{targets/packing-cantor-sums/AUDIT.md} (item (7): constructor C, hostile audit C and blind reconstruction C).\\
 Paper: Curated by Paata Ivanisvili, \emph{Packing measure of sums of Cantor sets: almost every pair, and the critical line}
 (\texttt{paper/packing-cantor-sums/main.pdf}, 15~pp.; paper final, passed two independent paper audits).\par}
 
@@ -137,5 +169,7 @@ Paper: Curated by Paata Ivanisvili, \emph{Packing measure of sums of Cantor sets
 \bibitem{PSol} Y.~Peres, B.~Solomyak, \emph{Self-similar measures and intersections of Cantor sets}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{350} (1998), 4065--4087.
 \bibitem{PSS} Y.~Peres, K.~Simon, B.~Solomyak, \emph{Self-similar sets of zero Hausdorff measure and positive packing measure}, Israel J.\ Math.\ \textbf{117} (2000), 353--379.
 \bibitem{Orp} T.~Orponen, \emph{On the packing measure of self-similar sets}, Nonlinearity \textbf{26} (2013), 2929--2934; arXiv:1212.4813.
+\bibitem{MU} R.~D.~Mauldin, M.~Urba\'nski, \emph{Dimensions and measures in infinite iterated function systems}, Proc.\ London Math.\ Soc.\ (3) \textbf{73} (1996), 105--154.
+\bibitem{Jar} V.~Jarn\'ik, \emph{Zur metrischen Theorie der diophantischen Approximationen}, Prace Mat.-Fiz.\ \textbf{36} (1928/29), 91--106.
 \end{thebibliography}
 \end{document}

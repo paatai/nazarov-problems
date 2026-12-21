@@ -1,0 +1,122 @@
+== 1. Index cross-checks of constructor A, section 7.3 ({(e1 t^3), t^4} non-generation indices)
+  hexacosm         index of <e1 t^3, t^4> = 3 (constructor: 3) OK
+  Phi10            index of <e1 t^3, t^4> = 5 (constructor: 5) OK
+  Phi12            index of <e1 t^3, t^4> = 9 (constructor: 9) OK
+  Phi14            index of <e1 t^3, t^4> = 7 (constructor: 7) OK
+  Phi18            index of <e1 t^3, t^4> = 3 (constructor: 3) OK
+  comp(Phi3*Phi6)  index of <e1 t^3, t^4> = 3 (constructor: 3) OK
+  Phi20            index of <e1 t^3, t^4> = 25 (constructor: 25) OK
+  tricosm          index of <e1 t^3, t^4> = 1 (constructor: 1) OK
+  Phi5             index of <e1 t^3, t^4> = 1 (constructor: 1) OK
+  Phi7             index of <e1 t^3, t^4> = 1 (constructor: 1) OK
+  Phi9             index of <e1 t^3, t^4> = 1 (constructor: 1) OK
+  Phi15            index of <e1 t^3, t^4> = 1 (constructor: 1) OK
+  Phi24            index of <e1 t^3, t^4> = 1 (constructor: 1) OK
+== 2. Examples of the constructor and of the sheet
+tricosm (N)(b) example {(e1t3),(t3),(t4)}                  generates=True (index 1)
+      existing   T={((1, 0), 3), ((0, 0), 3)}               (4)(a) on <T>: dim H1(<T>;F2) = 2
+      existing   T={((1, 0), 3), ((0, 0), 3)}               (4)(b), A = 1: <T> not cyclic, f = 1 on T
+      new_direct T=S_odd                                    Corollary 3: <S_odd> not cyclic
+tricosm sheet (5)(d) example                               generates=True (index 1)
+      covered by NOTHING (sheet (4)(a)/(4)(b)/(5)(a)-(b) on subsets, Theorems 1/2 on S or on subgroups, Corollary 3)
+tricosm S_e1 = {(e1t3),(e1t4)}                             generates=True (index 1)
+      covered by NOTHING (sheet (4)(a)/(4)(b)/(5)(a)-(b) on subsets, Theorems 1/2 on S or on subgroups, Corollary 3)
+hexacosm (N)(b) example {(e1t3),(t3),(t4)}                 generates=True (index 1)
+      existing   T={((1, 0), 3), ((0, 0), 3)}               (4)(a) on <T>: dim H1(<T>;F2) = 2
+      existing   T={((1, 0), 3), ((0, 0), 3)}               (4)(b), A = 1: <T> not cyclic, f = 1 on T
+      new_direct T=S_odd                                    Corollary 3: <S_odd> not cyclic
+hexacosm sheet (5)(d) example                              generates=True (index 1)
+      covered by NOTHING (sheet (4)(a)/(4)(b)/(5)(a)-(b) on subsets, Theorems 1/2 on S or on subgroups, Corollary 3)
+hexacosm S_e1 = {(e1t3),(e1t4)}                            generates=True (index 1)
+      covered by NOTHING (sheet (4)(a)/(4)(b)/(5)(a)-(b) on subsets, Theorems 1/2 on S or on subgroups, Corollary 3)
+Phi5 S_e1 = {(e1t3),(e1t4)}                                generates=True (index 1)
+      covered by NOTHING (sheet (4)(a)/(4)(b)/(5)(a)-(b) on subsets, Theorems 1/2 on S or on subgroups, Corollary 3)
+Phi5 {(t3),(e1t4)}                                         generates=True (index 1)
+      covered by NOTHING (sheet (4)(a)/(4)(b)/(5)(a)-(b) on subsets, Theorems 1/2 on S or on subgroups, Corollary 3)
+Phi12 S_e1 = {(e1t3),(e1t4)}                               generates=True (index 1)
+      covered by NOTHING (sheet (4)(a)/(4)(b)/(5)(a)-(b) on subsets, Theorems 1/2 on S or on subgroups, Corollary 3)
+Phi12 {(t3),(e1t4)}                                        generates=False (index 4)
+      covered by NOTHING (sheet (4)(a)/(4)(b)/(5)(a)-(b) on subsets, Theorems 1/2 on S or on subgroups, Corollary 3)
+Phi10 S_e1 = {(e1t3),(e1t4)}                               generates=True (index 1)
+      covered by NOTHING (sheet (4)(a)/(4)(b)/(5)(a)-(b) on subsets, Theorems 1/2 on S or on subgroups, Corollary 3)
+Phi10 {(t3),(e1t4)}                                        generates=True (index 1)
+      covered by NOTHING (sheet (4)(a)/(4)(b)/(5)(a)-(b) on subsets, Theorems 1/2 on S or on subgroups, Corollary 3)
+Phi7 S_e1 = {(e1t3),(e1t4)}                                generates=True (index 1)
+      covered by NOTHING (sheet (4)(a)/(4)(b)/(5)(a)-(b) on subsets, Theorems 1/2 on S or on subgroups, Corollary 3)
+Phi7 {(t3),(e1t4)}                                         generates=True (index 1)
+      covered by NOTHING (sheet (4)(a)/(4)(b)/(5)(a)-(b) on subsets, Theorems 1/2 on S or on subgroups, Corollary 3)
+Phi3+Phi6 7.3(c) {(e1t3),(t4),(e3t4)}                      generates=True (index 1)
+      existing   T={((0, 0, 0, 0), 4), ((0, 0, 1, 0), 4)}   (4)(b), A = 1: <T> not cyclic, f = 1 on T
+Phi3+Phi12 7.3(c) {(e1t3),(t4),(e3t4)}                     generates=True (index 1)
+      existing   T={((0, 0, 0, 0, 0, 0), 4), ((0, 0, 1, 0, 0, 0), 4)} (4)(b), A = 1: <T> not cyclic, f = 1 on T
+Phi3+Phi3 7.3(c) {(e1t3),(t4),(e3t4)}                      generates=True (index 1)
+      existing   T={((0, 0, 0, 0), 4), ((0, 0, 1, 0), 4)}   (4)(b), A = 1: <T> not cyclic, f = 1 on T
+Phi5+Phi3 {(e5t3),(e1t4)}                                  generates=True (index 1)
+      covered by NOTHING (sheet (4)(a)/(4)(b)/(5)(a)-(b) on subsets, Theorems 1/2 on S or on subgroups, Corollary 3)
+  -- candidates considered and rejected by this audit (all must be covered):
+Phi3+Phi6 {(t4),(e1t5),(e3t6)}                             generates=True (index 1)
+      existing   T={((0, 0, 0, 0), 4), ((0, 0, 1, 0), 6)}   (5)(b) exponent-2 clause on <T> (d = 2): tricosm type, h/d = +-2
+Phi3+Phi6 {(e1t3),(t4),(e3t2)}                             generates=True (index 1)
+      existing   T={((0, 0, 0, 0), 4), ((0, 0, 1, 0), 2)}   (5)(a)/(b) first clauses = Theorem 1 on <T> (d = 2, rank 2)
+      existing   T={((0, 0, 0, 0), 4), ((0, 0, 1, 0), 2)}   (5)(b) exponent-2 clause on <T> (d = 2): tricosm type, h/d = +-2
+Phi3+Phi6 {(e1t3),(t4),(e3t8)}                             generates=True (index 1)
+      existing   T={((0, 0, 0, 0), 4), ((0, 0, 1, 0), 8)}   (5)(a)/(b) first clauses = Theorem 1 on <T> (d = 4, rank 2)
+      existing   T={((0, 0, 0, 0), 4), ((0, 0, 1, 0), 8)}   (5)(b) exponent-2 clause on <T> (d = 4): tricosm type, h/d = +-2
+  -- replacement examples proposed by this audit (must be covered by nothing):
+Phi3+Phi6 {(t5),(e3t6),(e1t8)}                             generates=True (index 1)
+      covered by NOTHING (sheet (4)(a)/(4)(b)/(5)(a)-(b) on subsets, Theorems 1/2 on S or on subgroups, Corollary 3)
+Phi3+Phi3 {(t5),(e3t6),(e1t8)}                             generates=True (index 1)
+      covered by NOTHING (sheet (4)(a)/(4)(b)/(5)(a)-(b) on subsets, Theorems 1/2 on S or on subgroups, Corollary 3)
+Phi3+Phi12 {(t4),(e4t5),((e2+e4)t6)}                       generates=True (index 1)
+      covered by NOTHING (sheet (4)(a)/(4)(b)/(5)(a)-(b) on subsets, Theorems 1/2 on S or on subgroups, Corollary 3)
+  -- controls for the exponent-2 clauses (n = 2):
+tricosm {(e1t3),(e1t2)}  [expected: exponent-2 clause]     generates=True (index 1)
+      existing   T={((1, 0), 3), ((1, 0), 2)}               (5)(b) exponent-2 clause on <T> (d = 1): tricosm type, h/d = +-2
+hexacosm {(t2),(e1t3),(e1t4)}  [expected: exponent-2 clause on S] generates=True (index 1)
+      existing   T={((0, 0), 2), ((1, 0), 4)}               (5)(a)/(b) first clauses = Theorem 1 on <T> (d = 2, rank 2)
+      existing   T={((0, 0), 2), ((1, 0), 4)}               (5)(b) exponent-2 clause on <T> (d = 2): tricosm type, h/d = +-2
+      existing   T={((0, 0), 2), ((1, 0), 3), ((1, 0), 4)}  (5)(b) exponent-2 clause on <T> (d = 1): hexacosm type, h/d = +-2, M-part in (I + sigma)M
+hexacosm {(e1t3),(e1t2)} = sheet (5)(d)  [expected: nothing] generates=True (index 1)
+      covered by NOTHING (sheet (4)(a)/(4)(b)/(5)(a)-(b) on subsets, Theorems 1/2 on S or on subgroups, Corollary 3)
+== 3. Lemma 4(b) cross-check on random generating sets (2-3 generators, |h| <= 6)
+  tricosm    generating sets tested 186; Lemma 4(b) agrees with direct check in 186; left over by Theorems 1, 2, Cor 3: 56, of which covered by existing sheet items (4)(a)/(4)(b)/(5)(a)-(b) on a subset (or on S): 37, by Theorem 1/2 on a subgroup of rank >= 4 only: 0, by nothing: 19
+  hexacosm   generating sets tested 161; Lemma 4(b) agrees with direct check in 161; left over by Theorems 1, 2, Cor 3: 38, of which covered by existing sheet items (4)(a)/(4)(b)/(5)(a)-(b) on a subset (or on S): 29, by Theorem 1/2 on a subgroup of rank >= 4 only: 0, by nothing: 9
+  Phi5       generating sets tested 202; Lemma 4(b) agrees with direct check in 202; left over by Theorems 1, 2, Cor 3: 57, of which covered by existing sheet items (4)(a)/(4)(b)/(5)(a)-(b) on a subset (or on S): 18, by Theorem 1/2 on a subgroup of rank >= 4 only: 9, by nothing: 30
+  Phi12      generating sets tested 188; Lemma 4(b) agrees with direct check in 188; left over by Theorems 1, 2, Cor 3: 41, of which covered by existing sheet items (4)(a)/(4)(b)/(5)(a)-(b) on a subset (or on S): 24, by Theorem 1/2 on a subgroup of rank >= 4 only: 0, by nothing: 17
+  Phi3+Phi6  generating sets tested 81; Lemma 4(b) agrees with direct check in 81; left over by Theorems 1, 2, Cor 3: 19, of which covered by existing sheet items (4)(a)/(4)(b)/(5)(a)-(b) on a subset (or on S): 19, by Theorem 1/2 on a subgroup of rank >= 4 only: 0, by nothing: 0
+== 4. Search: 6-element generating sets of the block sums covered by nothing
+   (generators (v, h) with 2 <= h1 <= h2 <= h3, v in a fixed set of 10 vectors; levels by max h; the search
+    finishes the first level max h = H at which uncovered sets occur, and reports all of them)
+  Phi3+Phi6: generating sets tested 22998; minimal max h with an uncovered set: 8; uncovered sets at that level: 1136; t-exponent triples: [(5, 6, 8), (6, 7, 8)]; first ones:
+      [((0, 0, 0, 0), 5), ((0, 0, 0, 1), 6), ((0, 1, 0, 0), 8)]
+      [((0, 0, 0, 0), 5), ((0, 0, 0, 1), 6), ((0, 1, 0, 1), 8)]
+      [((0, 0, 0, 0), 5), ((0, 0, 0, 1), 6), ((0, 1, 1, 0), 8)]
+      [((0, 0, 0, 0), 5), ((0, 0, 0, 1), 6), ((1, 0, -1, 0), 8)]
+      [((0, 0, 0, 0), 5), ((0, 0, 0, 1), 6), ((1, 0, 0, 0), 8)]
+      [((0, 0, 0, 0), 5), ((0, 0, 0, 1), 6), ((1, 0, 0, 1), 8)]
+      [((0, 0, 0, 0), 5), ((0, 0, 0, 1), 6), ((1, 0, 1, 0), 8)]
+      [((0, 0, 0, 0), 5), ((0, 0, 1, 0), 6), ((0, 1, 0, 0), 8)]
+      [((0, 0, 0, 0), 5), ((0, 0, 1, 0), 6), ((0, 1, 0, 1), 8)]
+      [((0, 0, 0, 0), 5), ((0, 0, 1, 0), 6), ((0, 1, 1, 0), 8)]
+  Phi3+Phi12: generating sets tested 8427; minimal max h with an uncovered set: 6; uncovered sets at that level: 640; t-exponent triples: [(4, 5, 6)]; first ones:
+      [((0, 0, 0, 0, 0, 0), 4), ((0, 0, 0, 1, 0, 0), 5), ((0, 1, 0, 1, 0, 0), 6)]
+      [((0, 0, 0, 0, 0, 0), 4), ((0, 0, 0, 1, 0, 0), 5), ((0, 1, 1, 0, 0, 0), 6)]
+      [((0, 0, 0, 0, 0, 0), 4), ((0, 0, 0, 1, 0, 0), 5), ((1, 0, -1, 0, 0, 0), 6)]
+      [((0, 0, 0, 0, 0, 0), 4), ((0, 0, 0, 1, 0, 0), 5), ((1, 0, 0, 1, 0, 0), 6)]
+      [((0, 0, 0, 0, 0, 0), 4), ((0, 0, 0, 1, 0, 0), 5), ((1, 0, 1, 0, 0, 0), 6)]
+      [((0, 0, 0, 0, 0, 0), 4), ((0, 0, 1, 0, 0, 0), 5), ((0, 1, 0, 1, 0, 0), 6)]
+      [((0, 0, 0, 0, 0, 0), 4), ((0, 0, 1, 0, 0, 0), 5), ((0, 1, 1, 0, 0, 0), 6)]
+      [((0, 0, 0, 0, 0, 0), 4), ((0, 0, 1, 0, 0, 0), 5), ((1, 0, -1, 0, 0, 0), 6)]
+      [((0, 0, 0, 0, 0, 0), 4), ((0, 0, 1, 0, 0, 0), 5), ((1, 0, 0, 1, 0, 0), 6)]
+      [((0, 0, 0, 0, 0, 0), 4), ((0, 0, 1, 0, 0, 0), 5), ((1, 0, 1, 0, 0, 0), 6)]
+  Phi3+Phi3: generating sets tested 17856; minimal max h with an uncovered set: 8; uncovered sets at that level: 891; t-exponent triples: [(5, 6, 8), (6, 7, 8)]; first ones:
+      [((0, 0, 0, 0), 5), ((0, 0, 0, 1), 6), ((0, 1, 0, 0), 8)]
+      [((0, 0, 0, 0), 5), ((0, 0, 0, 1), 6), ((0, 1, 0, 1), 8)]
+      [((0, 0, 0, 0), 5), ((0, 0, 0, 1), 6), ((0, 1, 1, 0), 8)]
+      [((0, 0, 0, 0), 5), ((0, 0, 0, 1), 6), ((1, 0, -1, 0), 8)]
+      [((0, 0, 0, 0), 5), ((0, 0, 0, 1), 6), ((1, 0, 0, 0), 8)]
+      [((0, 0, 0, 0), 5), ((0, 0, 0, 1), 6), ((1, 0, 0, 1), 8)]
+      [((0, 0, 0, 0), 5), ((0, 0, 0, 1), 6), ((1, 0, 1, 0), 8)]
+      [((0, 0, 0, 0), 5), ((0, 0, 1, 0), 6), ((0, 1, 0, 0), 8)]
+      [((0, 0, 0, 0), 5), ((0, 0, 1, 0), 6), ((0, 1, 0, 1), 8)]
+      [((0, 0, 0, 0), 5), ((0, 0, 1, 0), 6), ((0, 1, 1, 0), 8)]

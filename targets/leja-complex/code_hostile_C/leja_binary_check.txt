@@ -1,0 +1,14 @@
+(1) Lemma 2.1
+   max_k<=2048 | log|omega_k(v_k)| - s(k) log 2 | = 5.31e-13
+   k in 1..129 and 8 larger k: max (log max_T|omega_k| - s(k) log 2) = 3.20e-13 ; max |.| = 3.20e-13
+(2) (V1), (V2)
+   V1 for p <= 10: True   V2 for p <= 9: True
+(3) Lemma 2.2
+   q <= 399 and 10 larger q: max |log I_1(beta^(q)) - s(q-1) log 2| = 2.29e-13 ; n=(0,q) attains it to 4.98e-13
+   brute force over all switching sequences, q <= 14: max diff = 4.44e-16
+   40-digit DP q= 4: log I_1 = 1.38629436111989061883446424292 ; s(q-1) log 2 = 1.38629436111989061883446424292 ; diff = -2.3e-41
+   40-digit DP q= 7: log I_1 = 1.38629436111989061883446424292 ; s(q-1) log 2 = 1.38629436111989061883446424292 ; diff = 2.3e-41
+   40-digit DP q= 8: log I_1 = 2.07944154167983592825169636437 ; s(q-1) log 2 = 2.07944154167983592825169636437 ; diff = 0.0
+   40-digit DP q=12: log I_1 = 2.07944154167983592825169636437 ; s(q-1) log 2 = 2.07944154167983592825169636437 ; diff = 4.59e-41
+   40-digit DP q=16: log I_1 = 2.77258872223978123766892848583 ; s(q-1) log 2 = 2.77258872223978123766892848583 ; diff = 9.18e-41
+   telescoping: min over 0 <= a < b <= 128 of log Pi(a,b) - log(|omega_b(v_b)|/|omega_a(v_a)|) = -2.62e-14

@@ -1,0 +1,6 @@
+(3.5)(a) max |psi_(c,O)(u*+h) - psi_(c',O')(T'(u*+h))| over 20000 trials: 1.96e-12
+(3.5)(b) trials with a singular value of DT'(u*) outside [rho*^-2, rho*^-1]: 0
+(3.5)(b) max |D^2T'(u*)[v,v]| / 2! over unit v: 0.0408  (claim <= 1)
+(3.5)(c) max |T'(u*+h)| / (2|h|) when |u*||h| <= n/2: 0.9513  (claim <= 1)
+(3.8) max |T_j(u)| / (sqrt(m) s) over u in Q_j: 0.4777  (claim <= 1)
+(3.8) segment-to-segment failures of T_j on Q_j: 0

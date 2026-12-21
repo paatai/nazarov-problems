@@ -57,3 +57,149 @@ disc Leja sequence (started on 𝕋) under the exterior conformal map Φ onto �
 general not Leja sequences of K, so Theorems A–C remain new as far as we can tell, but novelty statements must be restricted to Leja and τ-Leja
 sequences (missed by the openness check and the hostile audit). The N162 sheet's "Previous results" is corrected.
 
+
+## Hostile audit B of constructor B (concentric golden rings; 2026-12-20 22:24 PT)
+Auditor: `audit_hostile_B.md` (531 lines), independent code in `code_hostile_B/`. Audited `constructor_B.md` at e0131aab
+(md5 0f43b510…).
+
+**Verdict: the main theorem survives.** Under the Sudler hypothesis (H), CKL_sep(τ;A,C) fails on C and on D̄ for every
+τ ∈ (0,1] and all A, C, so `prob:ckl` has a negative answer under (H). No link of C-B2 → C-B1 → C-B4 → C-B5 breaks.
+
+**Individual verdicts.**
+- VALID: C-B3(i), C-B3(ii), C-B2, C-B5 (under (H)), C-B5′ (under (H); equivalent to C-B5 by similarity), C-B6(2), (H).
+  - (H) is the paper's eq:H in the same form.
+- VALID WITH FIXES:
+  - target-map reformulation (F4): not all non-decreasing maps arise;
+  - C-B1, the unconditional reduction: expository fix F5; the bound holds on 1926 switching sequences and on exact values for
+    L ≤ 11;
+  - C-B4 (F2: z(F′_m − 1) = ⌊m/2⌋; F3: "proved ρ_H" and "certified proof" overclaimed);
+  - C-B6(1) (F7);
+  - C-B7, numerics reproduced to every printed digit (F9, F10).
+- **INVALID: C-B6(3)** and its echoes (lines 28, 181, 226): "(P) holds on D̄; CKL_sep is strictly stronger than (P)".
+  - Theorem C covers τ = 1 only, with constants depending on the start.
+  - Refuting the converse of prop:ckl-P on D̄ is equivalent to q:main itself.
+  - The precise replacement is in audit §5.5.
+
+**Novelty:** new as far as we can tell. **Sheet:** stays half. The disc clause should say Leja (τ = 1) with an interior start.
+Add the conditional paragraph in audit §8.
+
+Downstream, if recorded:
+- mark NOTE.md C6 and constructor_A §6.4/§7 superseded;
+- the paper's paragraph after prob:ckl and the localization remark after prob:curve should mention the conditional
+  counterexample.
+
+Fixes F1–F11 were sent to constructor B for version 2. The blind reconstruction of B is in flight.
+
+## Blind reconstruction B (2026-12-20 22:33 PT)
+Blind reconstructor: `blind_reconstruction_B.md` (md5 2e730dd5…, 387 lines), code in `code_blind_B/` (ALL CHECKS PASSED).
+
+**Verdicts.** R1 VALID, R2 VALID, R3 VALID WITH FIXES. No claim is NOT RECONSTRUCTED.
+- R3 fix: "strictly stronger" holds only for τ = 1 and per-sequence polynomial growth. This matches the hostile audit's
+  INVALID on the overstated form.
+
+**Main finding: (H) is not needed.**
+- Binary (bit-reversal) Leja blocks of 𝕋 with centre 0 have I_1 = 2^{s(q−1)} exactly (Lemma 2.2).
+- Stacking L copies on circles of radii 3^{k−L} gives I_1 between (2/3)^{L−1}I_1(w)^L and (4/3)^{L−1}I_1(w)^L (Lemma 2.4).
+- With L = p: I_1 = (2/3)^{p−1}2^{p²}, D/Δ = 2^p3^{p−1} (Theorem 4.1). So CKL_sep(τ;A,C) fails on D̄ for every τ, A, C,
+  unconditionally (Theorem 3.1).
+- The golden-rings proof of the constructor is a second proof under (H) (Theorem 4.3).
+
+The coordinator checked Lemmas 2.1, 2.2 and 2.4(c) line by line and found no gap.
+
+**Next.** The unconditional claims come from inside the hunt, so they get their own checks:
+- hostile audit C (the auditor of B, `audit_hostile_C.md`);
+- a fresh blind reconstruction B2 from the statements-only brief `blind_statements_B2.md` (claims U1–U3).
+
+## Constructor B version 2 (2026-12-20 22:35 PT)
+- File: `constructor_B.md` v2 (md5 92caeecc…, 233 lines). Fixes F1–F11 applied.
+- The invalid side claim C-B6(3) is replaced by the precise (i)–(iv) of audit §5.5. The z(F′_m − 1) index is corrected.
+  The overclaims are dropped. The target-map characterisation is fixed.
+- New and unaudited: an unconditional O(L²) upper bound for the golden rings (via Mestel–Verschueren). It is a side remark
+  about the conditional construction and will not be recorded on the sheet.
+- The auditor's confirmation of F1–F4 is requested after hostile audit C.
+- **CONFIRMED (23:02 PT)** by the auditor (`audit_hostile_B.md`, section "Confirmation of version 2";
+  check `code_hostile_B/v2_upper_bound_check.py`):
+  - F1–F4 are applied correctly, and F5–F11 are applied.
+  - The O(L²) upper bound is VALID: Zeckendorf blocks, the Sudler products of Fibonacci length bounded by Verschueren–Mestel
+    (J. Math. Anal. Appl. 433 (2016)), and a factor of at most 4 per ring escape. So log I₁ = Θ(L²) under (H).
+  - Residual one-line points, none blocking:
+    - line 182 misdescribes the reductions (R1)/(R2);
+    - line 60 should read "can give", with an example;
+    - a stale print in `code_B/separation.py`;
+    - a missing reference entry.
+  - None of these affects the sheet. The side remark is not recorded.
+
+## Blind reconstruction B2 of the unconditional claims (2026-12-20 22:51 PT)
+Fresh blind reconstructor, statements-only brief `blind_statements_B2.md`: `blind_reconstruction_B2.md` (md5 34c11ca6…, 345 lines).
+Code in `code_blind_B2/`: exact rational dynamic programming, 50-digit dynamic programming and brute force agree.
+
+**Verdicts.** U1, U2(a), U2(b), U2(c), U3(a), U3(b) and U3(c) are all VALID. Nothing is NOT RECONSTRUCTED.
+- U1 holds for every τ: I_τ(β^{(q)}) = τ^{−1}2^{s(q−1)}.
+- U2(b) needs a lower bound on λ. There is an exact counterexample to the inequality at λ = 6/5; this affects neither λ = 3
+  nor U3.
+- U3 was checked against `def:ckl` exactly. The explicit c = 1/(2 log² 6) is valid for all p ≥ 1.
+
+Literature: no separated planar configuration with super-polynomial I_τ, and nothing settling `prob:ckl`. One automatic
+search summary claimed Andrievskii–Nazarov contains a concentric-circle counterexample; checked against the arXiv text,
+the claim is false.
+
+Awaiting hostile audit C of the same proof (blind B's §§1–5).
+
+## Hostile audit C of the unconditional proof (2026-12-20 22:56 PT)
+Auditor: `audit_hostile_C.md` (341 lines), code in `code_hostile_C/`. Audited: `blind_reconstruction_B.md` (md5 2e730dd5…).
+
+**Bottom line: the unconditional refutation survives.**
+- VALID: Lemmas 2.1, 2.2 and 2.4(a)–(d); Corollary 2.5; Theorems 3.1 and 4.1, checked against `def:ckl` verbatim; §§5–6.
+- Independent numerics: I_1 of binary stacks equals (2/3)^{L−1}2^{pL} exactly for p, L ≤ 7, and along Y_p for p ≤ 10.
+  Brute force and 40-digit arithmetic agree.
+- Fixes, all local; none changes a verdict:
+  - F1: a false remark on line 207. The violation is witnessed by the canonical pair, not by every admissible pair.
+  - F2: the canonical-pair justification.
+  - F3: version-independent citation of Chkifa.
+  - F4: the empty-block case.
+  - F5–F7: cosmetic.
+- Novelty: new as far as we can tell. The ingredients are classical: the bit-reversal Leja identity and I_τ.
+
+## Coordinator's verdict on the separated Key Lemma (2026-12-20 22:56 PT)
+**VERIFIED (hostile audits B and C + blind reconstructions B and B2):** CKL_sep(τ;A,C) fails on the closed unit disc, hence on ℂ,
+for every τ ∈ (0,1], A ≥ 0 and C > 0, **unconditionally**.
+- The binary stacks give I_1 = (2/3)^{p−1}2^{p²} against D/Δ = 2^p3^{p−1}. The proof is due to blind reconstruction B.
+- Problem `prob:ckl` of our paper has a negative answer.
+- The golden-rings construction of constructor B (v2) is a second proof under (H).
+- Scope:
+  - The configurations are not τ-Leja tails, so q:main and prob:disc stay open.
+  - On the centre plus L circles, any exponent must be at least L. Two circles and analytic curves remain open for CKL_sep.
+- The side claim "(P) holds on D̄; CKL_sep strictly stronger" is INVALID and is not recorded.
+
+**N162 stays half.** Sheet updated:
+- the disc clause now says Leja (τ = 1) with an interior start, exponent depending on the start;
+- a new paragraph records the separated Key Lemma failing unconditionally;
+- "still open" is revised;
+- the Grok Build sentence is added.
+
+Downstream: NOTE.md C6 and constructor_A §6.4/§7 are marked superseded. The paper's paragraph after prob:ckl and its
+localization remark are to be updated in a separate pass.
+
+## Blind reconstruction B: errata after hostile audit C (23:05 PT)
+- `blind_reconstruction_B.md` now has a final section "Errata after hostile audit C" (md5 2ff75a32…, 489 lines).
+- Lines 1–387 are byte-identical to the audited version (md5 2e730dd5…).
+- F1–F7 are applied and none is disputed. F1 fixes the false remark at line 207, which is used nowhere.
+- In F7 the 774 cases were re-run with the exact Δ_Y and all pairs: the minimum ratio is exactly 1.
+- Verdicts unchanged: R1 VALID, R2 VALID, R3 VALID WITH FIXES, all without (H).
+
+## Coordinator's verdict on the τ-Leja tails (2026-12-21 01:42 PT)
+**VERIFIED — added to the N162 sheet; the disk stays half.**
+- **Claim:** for τ < 1, every L and all large p, the stack Y_{L,3}(V_{2^p}) of the counterexample to the separated Key Lemma
+  is a tail of a τ-Leja sequence of a regular compact set K, namely a finite union of small discs depending on L, p and τ.
+  The threshold is τ < ∏_{j=1}^{L−2}(1 − 3^{−j2^p}). So a Key Lemma restricted to τ-Leja configurations fails with
+  constants independent of K. This is Remark 8.9(4) of `paper/leja-complex/` and the negative answer to the
+  K-independent form of its Problem 10.1.
+- **Checks:**
+  - It was found by paper audit 4 (R1.6, with a proof sketch and 320-digit numerics).
+  - Blind check T1 (bc-a22b74a9, `paper/leja-complex/blind_T1.md`): T1 and T2 VALID, from a statements-only brief, with
+    explicit parameters.
+  - Paper audit 3 (Round 3.2 confirmation, `paper/leja-complex/AUDIT_paper_3.md`) re-derived Remark 8.9(4) stage by stage;
+    the threshold is exact and sharp for the family.
+  - Paper audit 4 confirmed the written version (revisions 3.2 and 3.3).
+- **Scope:** the configurations are never 1-Leja, so τ = 1 stays open. So does the version with constants depending on K
+  (Problem 10.1 of the paper).

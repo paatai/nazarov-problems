@@ -1,0 +1,7 @@
+(1) max rel. error of chordal identity 4.70e-16; of |Phi-N|^2 identity 8.88e-16
+vMF(kappa=4, centre (1,1,1))     s=1.25: (2) rel.err 6.0e-16  (3) rel.err 6.7e-11  max|F|/mid = 0.3996 (<=1)  max|F|/|R mu| = 0.8095 (<=4)  normal-component identity err 2.2e-15
+vMF(kappa=4, centre (1,1,1))     s=1.5: (2) rel.err 9.9e-16  (3) rel.err 2.8e-10  max|F|/mid = 0.5104 (<=1)  max|F|/|R mu| = 0.7991 (<=4)  normal-component identity err 2.6e-10
+vMF(kappa=4, centre (1,1,1))     s=1.75: (2) rel.err 1.5e-15  (3) rel.err 3.1e-07  max|F|/mid = 0.4642 (<=1)  max|F|/|R mu| = 0.8797 (<=4)  normal-component identity err 5.2e-06
+two bumps (one near N)           s=1.25: (2) rel.err 8.8e-16  (3) rel.err 1.3e-10  max|F|/mid = 0.4682 (<=1)  max|F|/|R mu| = 1.0351 (<=4)  normal-component identity err 1.2e-13
+two bumps (one near N)           s=1.5: (2) rel.err 1.7e-15  (3) rel.err 1.1e-10  max|F|/mid = 0.8077 (<=1)  max|F|/|R mu| = 1.0698 (<=4)  normal-component identity err 9.4e-11
+two bumps (one near N)           s=1.75: (2) rel.err 2.3e-15  (3) rel.err 1.1e-06  max|F|/mid = 0.8312 (<=1)  max|F|/|R mu| = 0.8950 (<=4)  normal-component identity err 6.2e-05

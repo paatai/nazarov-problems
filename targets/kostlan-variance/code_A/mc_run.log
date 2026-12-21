@@ -1,0 +1,10 @@
+n=64 res=6 M=2000 lmax=60 dropped_w=4.9e-17 kernel_err=3.9e-14: mean N = 16.041 (mean/area = 0.01995), Var N = 23.700 +- 0.750, Var/n = 0.3703 +- 0.0117, Var/area = 0.02947, time 1s
+n=64 res=10 M=2000 lmax=60 dropped_w=4.9e-17 kernel_err=3.9e-14: mean N = 16.040 (mean/area = 0.01994), Var N = 24.030 +- 0.760, Var/n = 0.3755 +- 0.0119, Var/area = 0.02988, time 1s
+n=64 res=16 M=2000 lmax=60 dropped_w=4.9e-17 kernel_err=3.9e-14: mean N = 16.043 (mean/area = 0.01995), Var N = 24.020 +- 0.760, Var/n = 0.3753 +- 0.0119, Var/area = 0.02987, time 2s
+n=16 res=10 M=4000 lmax=16 dropped_w=0.0e+00 kernel_err=1.6e-15: mean N = 5.342 (mean/area = 0.02657), Var N = 5.618 +- 0.126, Var/n = 0.3512 +- 0.0079, Var/area = 0.02794, time 1s
+n=32 res=10 M=4000 lmax=32 dropped_w=0.0e+00 kernel_err=3.9e-15: mean N = 9.016 (mean/area = 0.02242), Var N = 12.043 +- 0.269, Var/n = 0.3763 +- 0.0084, Var/area = 0.02995, time 2s
+n=64 res=10 M=4000 lmax=60 dropped_w=4.9e-17 kernel_err=3.9e-14: mean N = 16.060 (mean/area = 0.01997), Var N = 23.232 +- 0.520, Var/n = 0.3630 +- 0.0081, Var/area = 0.02889, time 2s
+n=128 res=10 M=4000 lmax=88 dropped_w=1.2e-15 kernel_err=4.3e-15: mean N = 30.256 (mean/area = 0.01881), Var N = 50.915 +- 1.139, Var/n = 0.3978 +- 0.0089, Var/area = 0.03165, time 5s
+n=256 res=10 M=4000 lmax=128 dropped_w=1.3e-15 kernel_err=4.4e-14: mean N = 58.099 (mean/area = 0.01806), Var N = 97.217 +- 2.174, Var/n = 0.3798 +- 0.0085, Var/area = 0.03022, time 13s
+n=512 res=10 M=4000 lmax=184 dropped_w=1.2e-15 kernel_err=2.4e-14: mean N = 113.255 (mean/area = 0.01760), Var N = 201.239 +- 4.500, Var/n = 0.3930 +- 0.0088, Var/area = 0.03128, time 23s
+n=1024 res=10 M=4000 lmax=260 dropped_w=2.2e-15 kernel_err=5.1e-13: mean N = 224.891 (mean/area = 0.01748), Var N = 391.000 +- 8.744, Var/n = 0.3818 +- 0.0085, Var/area = 0.03039, time 80s

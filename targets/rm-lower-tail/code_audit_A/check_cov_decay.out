@@ -1,0 +1,6 @@
+beta=1.75: K(rho) rho^(2beta-3) / C_R at rho=1e1..1e4: 0.9474, 0.9969, 0.9998, 1.0000
+beta=2.25: K(rho) rho^(2beta-3) / C_R at rho=1e1..1e4: 0.7698, 0.9594, 0.9928, 0.9987
+beta=2.75: K(rho) rho^(2beta-3) / C_R at rho=1e1..1e4: 0.3796, 0.6545, 0.8058, 0.8908
+beta=3: K(rho) rho^3 / (8 pi log rho) at rho=1e1..1e4: 0.8458, 0.9331, 0.9556, 0.9667
+beta=3.5: K(rho) rho^beta / (2 int q) at rho=1e1..1e4: 0.6486, 0.8979, 0.9678, 0.9898
+beta=4.0: K(rho) rho^beta / (2 int q) at rho=1e1..1e4: 0.9246, 0.9992, 1.0000, 1.0000

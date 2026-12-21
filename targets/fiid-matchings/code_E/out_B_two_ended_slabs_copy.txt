@@ -1,0 +1,24 @@
+C4, phi=inversion        |Delta|= 4: non-bipartite 17/17 with gcd(P)=1 (not covered by known results: 0/0); bipartite 10/23
+V4, phi of order 3       |Delta|= 4: non-bipartite 31/31 with gcd(P)=1 (not covered by known results: 7/7); bipartite 0/9
+V4, phi = id             |Delta|= 4: non-bipartite 14/14 with gcd(P)=1 (not covered by known results: 0/0); bipartite 22/26
+S3, phi inner            |Delta|= 6: non-bipartite 21/21 with gcd(P)=1 (not covered by known results: 0/0); bipartite 8/19
+C6, phi=inversion        |Delta|= 6: non-bipartite 25/25 with gcd(P)=1 (not covered by known results: 0/0); bipartite 5/15
+D4, phi inner            |Delta|= 8: non-bipartite 8/8 with gcd(P)=1 (not covered by known results: 0/0); bipartite 22/32
+A4, phi outer            |Delta|=12: non-bipartite 30/30 with gcd(P)=1 (not covered by known results: 9/9); bipartite 0/10
+A4, phi = id             |Delta|=12: non-bipartite 30/30 with gcd(P)=1 (not covered by known results: 11/11); bipartite 0/10
+C2^3, phi of order 3     |Delta|= 8: non-bipartite 25/25 with gcd(P)=1 (not covered by known results: 0/0); bipartite 8/15
+TOTAL: {'nonbip': 201, 'nonbip_gcd1': 201, 'uncov': 27, 'uncov_gcd1': 27, 'bip': 159, 'bip_gcd1': 75}
+first uncovered non-bipartite examples (level, index of Delta element):
+   V4, phi of order 3 S = [(-2, 1), (-1, 1), (1, 3), (2, 2)] P = [2, 3, 4, 5, 6, 7]
+   V4, phi of order 3 S = [(-2, 3), (-1, 2), (1, 1), (2, 1)] P = [2, 3, 4, 5, 6, 7]
+   V4, phi of order 3 S = [(-2, 1), (-1, 3), (1, 2), (2, 2)] P = [2, 3, 4, 5, 6, 7]
+   V4, phi of order 3 S = [(-2, 1), (-1, 0), (1, 0), (2, 2)] P = [2, 3, 4, 5, 6, 7]
+   V4, phi of order 3 S = [(-2, 0), (-1, 1), (1, 3), (2, 0)] P = [2, 3, 4, 5, 6, 7]
+   V4, phi of order 3 S = [(-2, 0), (-1, 1), (1, 3), (2, 0)] P = [2, 3, 4, 5, 6, 7]
+Z x A4 example: covered = ('abelian infinite subgroup with even kernel', [(-2, 3), (-1, 0), (1, 0), (2, 3)])
+Z x A4, S = {(+-1,c),(0,c'^+-1)}: covered = None  P = [2, 3, 4, 5, 6, 7]
+ALL CHECKS PASSED
+
+real	0m2.625s
+user	0m3.400s
+sys	0m0.008s

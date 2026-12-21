@@ -1,0 +1,174 @@
+# Literature re-check log (continuation run from Dec 20, 2026)
+
+Resume point for the literature part of the continuation run. Instructions and batch lists: `catalog/recheck/INSTRUCTIONS.md`.
+Each batch report is saved verbatim as `catalog/recheck/<batch>.md` when it arrives. A proposed SOLVED verdict changes
+`literature_status` in `problems.yaml` (yellow disk) only after a second, independent check of the cited theorem against the
+problem as stated; the outcome of that check is recorded below. Times are Pacific (PST).
+
+## Batches
+| Batch | Area | Problems | Worker | Status |
+|---|---|--:|---|---|
+| A | Weighted inequalities, Bellman functions | 18 | bc-1da8b6d1-7f16-5432-a4d8-1c25e9195439 | done 20:01 → `A.md`: 5 CLAIMED (N015, N020, N021 unchanged; N032 upgraded claim), 13 NO CHANGE; corrections N028 (refereed), N010 (quote) |
+| B | Nonhomogeneous harmonic analysis, Riesz transforms | 18 | bc-d7ea033b-a730-52df-84de-54a7c4695ee9 | done 19:47 → `B.md`: 1 SOLVED (preprint) proposal (N044), 3 CLAIMED (N038 new; N040, N046 unchanged), 14 NO CHANGE |
+| C | Random zeros; attributed problems; Nazarov's own page | 20 | bc-6cafdab9-0941-5db8-a53d-1c2a643a097e | done 19:58 → `C.md`: 1 SOLVED (preprint) proposal (N079), 1 new partial result (N234), 2 CLAIMED (N063 removed claim; N227 unchanged), 16 NO CHANGE; sheet correction N230 |
+| D | Nodal sets, eigenfunctions, unique continuation | 18 | bc-244e38ba-8b4c-5acd-a605-76d99b4a3b7f | done 20:01 → `D.md`: 5 CLAIMED (N084, N097, N098 unchanged; N086 newly found), 15 NO CHANGE |
+| E | Convex and geometric analysis | 16 | bc-33c564f9-5fbb-5e51-877f-416f1e42e274 | done 20:01 → `E.md`: 4 CLAIMED (N101 correction, N106 unchanged, N122 new), 12 NO CHANGE |
+| F | Uncertainty principles, exponential sums | 18 | bc-a717dea2-7b53-59b5-81b0-9fe9dc2d752b | done by 20:15 → `F.md`: no status change, nothing CLAIMED; credit corrections N125 (Tijdeman 1971; Voorhoeve via van der Poorten), N141 (Lust-Piquard 1997), N131 (Gan–Yang quote is v1 only) |
+| G | Approximation theory; operators and PDE | 20 | bc-596916fd-a88a-5c37-90dd-f2ae85b0bf0e | done 20:08 → `G.md`: 3 CLAIMED (N153, N158 unchanged; N169 newly found), 17 NO CHANGE |
+| H1 | Probability and combinatorics (part 1) | 12 | bc-b118d386-9ded-5ef5-b487-b2a496a441ae | done by 20:15 → `H1.md`: N189, N190 → PARTIALLY SOLVED (Shmerkin 2014); N197, N200 → UNCLEAR; new partial results N188 (Shmerkin–Usuki 2026); CLAIMED unchanged N186, N194, N199; NO CHANGE N187, N191, N193, N196 |
+| H2 | Probability, combinatorics, Hamming cube (part 2) | 12 | bc-22147e24-5af9-5962-b39e-46c80572d694 | done by 20:30 → `H2.md`: N201 PARTIALLY SOLVED → UNCLEAR and N213 STILL OPEN → UNCLEAR (AI-generated or AI-assisted claims); CLAIMED unchanged N202 (new claims), N206, N212 (a second claimed proof); NO CHANGE N203, N205, N207, N210, N214, N215, N218; corrections N205 (sheet glitch), N215 (an AI-generated preprint) |
+
+## Second checks of proposed SOLVED verdicts
+- N044 (batch B: SOLVED (preprint), Grigoriadis–Paparizos–Psaromiligkos, arXiv:2610.32922, direct proof A₂ ⇒ Helson–Szegő):
+  second check commissioned 19:50 (bc-e02a7e3a, `second_check_N044.md`: full reading of the proof, provenance, reception).
+  Reported 20:20: CONFIRMED SOLVED (preprint). Every lemma and Propositions 2.8, 3.1 checked line by line, no gap (typos only); direct (no
+  weighted norm inequality for H), quantitative, not constructive (Hahn–Banach); circle-to-line transfer routine; authors are harmonic
+  analysts with refereed work in the area; no disclosure of automated tools; only v1, no citing work or dispute. Applied 20:28.
+- N079 (batch C: SOLVED (preprint), Nishry–Paquette, arXiv:2403.19380, Thm 1.4: F(𝔻) = ℂ a.s. for every unbounded critical-regular GAF):
+  second check commissioned 20:00 (bc-61a27149, `second_check_N079.md`). Reported by 20:35: CONFIRMED SOLVED (preprint). Theorem 1.4
+  covers the whole critical-regular class, both endpoints β = 1/2 and β = 1 included (at β = 1/2 Lemma 4.6 and two displayed
+  asymptotics are stated only for β > 1/2, but the route the proof takes there does not use them); for this class (1.1) is exactly
+  Remark 1.5 and implies unboundedness; established authors (Nishry co-authored the source), talks in May and Oct 2024, no dispute,
+  no journal version, no citing work. Caveat: the source does not define "decaying regularly"; the sheet now states the
+  critical-regular reading and lists a regular-looking sequence outside the class as open. Applied 20:40.
+- N177 (UNCLEAR since the openness check of Dec 6: a single unrefereed student preprint, Czemerinski–Mikheyenko–Tannas–Yao,
+  arXiv:2607.22306, lower bound unchecked): deep proof check commissioned 20:45 (bc-0c55e125, `second_check_N177.md`). Reported
+  21:22: CONFIRMED. Theorem 1.1 (u*_α(0) ≤ cA, f′(A) = C log α, every admissible f, no growth-regularity hypothesis) and
+  Theorem 1.2 (matching lower bound) checked line by line, no gap: typos, swapped cross-references, a factor 2 in Lemma 4.2 that
+  changes only a constant, and three one-line omissions. A numerical check covered four nonlinearities, α up to 10¹². Provenance:
+  - v1 only, unrefereed, undisputed, no citing work;
+  - human-written, with no AI statement;
+  - an undergraduate summer research project supervised by Gordon and Nazarov, two of the three source authors. The
+    acknowledgement, the conference programme of the talk and the programme page document this.
+  Coordinator decision 21:24: the supervision by the source's authors plus our complete independent check meets the purpose of
+  the policy's "established researchers" clause. Clarification added to `catalog/INSTRUCTIONS_openness.md`.
+- N234 (batch C: new partial result): coordinator check 20:00. Zhang, arXiv:2607.10501v2, Theorem 1.1 read in the PDF (complex
+  coefficients, arbitrary real frequencies, |g(1+δ)| ≲ k e^{4k√δ}‖g‖_{L²[−1,1]}); acknowledgments thank the SODA reviewers; AI assistance
+  disclosed, author-verified. The interval case of the question follows by an affine map of the longer component of I∖[a,a+η] onto
+  [−1,1] (δ ≤ 4η/(1−η) ≤ 4.6η, so 4k√δ ≤ 9k√η). Refereed venue, so it counts as literature.
+- N038 (batch B: CLAIMED): coordinator check 19:55. The Hexagon record 2612.01998v2 (Peng–Tang–Zheng, 14 Dec 2026) exists (HTTP
+  200), states Theorem 1.1 (Fav(K_n) ~ C log n/n; c log n/n ≤ Fav(K_n) ≤ B log n/n), and declares "a mix of human-written and
+  AI-generated" text with AI tools used for derivations, certificates and the Lean formalization. Under the policy: UNCLEAR.
+
+- N092 (UNCLEAR; the sheet called reading (i) "plausibly known but not written up"): literature second check 07:59–08:45
+  (bc-090bf2ba, `second_check_N092.md`). CONFIRMED UNCLEAR, with three precisions:
+  - reading (i) for long windows (η → ∞, η = o(T)) on every smooth metric is in refereed print: Sarnak–Wigman, CPAM 72 (2019),
+    (1.1)–(1.4), from Nazarov–Sodin 2016, Theorem 3 (in probability and in mean; no potential, no rate);
+  - unit windows for generic metrics (Canzani–Hanin 2020, Remark 3, with Canzani–Hanin 2018 and Sogge–Zelditch 2002, Lemma 6.1):
+    the conclusion is said in words, not stated; single clusters and potentials: not found;
+  - no exponential (or o(λ^{−1})) lower tail for any window ensemble on a surface (BMW 2021, §2.1.3, and Eswarathasan–Greenleaf–
+    Keeler 2026, §1.4.2, list it as open).
+  Sheet ("Why UNCLEAR", the reading (i) bullet split in two, eight bibitems, CH20 pages) and `C2_nodal.md` updated 08:54.
+
+## Status changes applied
+- N038: STILL OPEN → UNCLEAR (19:55; disk stays red). Sheet (claim paragraph, bibliography), `problems.yaml` (status_refs),
+  `catalog/openness/B_riesz.md` (P052-Q1 block and summary table). N040 (already UNCLEAR): the same preprint recorded as a second claim.
+
+- N234: STILL OPEN → PARTIALLY SOLVED (20:01; disk stays half, our verified partial result is unchanged and not anticipated).
+  Sheet (new bullet, best known results, bibliography), `problems.yaml` (status_refs), `catalog/openness/W001_unsolved_page.md`.
+- N086: STILL OPEN → UNCLEAR (20:07; disk stays red). Three AI-generated preprints of 6 Oct 2026 (organizational author; DOIs
+  10.83295/hjra-nn68, /duty-da3s, /pfjx-26d3) claim Yau's upper bound on closed surfaces and counterexamples in every dimension ≥ 3;
+  DataCite record checked by the coordinator (organizational creator, preprint, 2026-10-06). The openness check of Dec 6 had missed
+  them. Sheet, `problems.yaml`, `C2_nodal.md` (P034-Q6 / P067-Q13 / P132-Q3), `ATT_attributed.md` (ATT-nps-doubling-index-conjecture).
+- N122: STILL OPEN → UNCLEAR (20:07; disk stays red). M. Liu, Zenodo 10.5281/zenodo.25122121 (12 Dec 2026), claims Meissner's
+  conjecture (n = 3); record checked (Hexagon page: "A mix of human-written and AI-generated" text, human understanding "some
+  parts"); n ≥ 4 open. Same treatment as N084 (claim covering part of the question). Sheet, `problems.yaml`, `D_convex.md`.
+- N032: PARTIALLY SOLVED → UNCLEAR (20:07; disk stays half). Laukkarinen–Lorist v2 (10 Dec 2026) claims both the form and the
+  pointwise versions with sharp dependence on the vector dimension; AI-use disclosure; unrefereed. Policy of 2026-12-05 ("AI-assisted
+  unrefereed preprints": UNCLEAR), as for N020/N021. Consequence: the pointwise sub-question (planner rank 9) is not attacked.
+  Sheet, `problems.yaml`, `A2_weights.md` (block and summary table).
+- N186: PARTIALLY SOLVED → UNCLEAR (20:13; disk stays half). Found by the hostile audit of our own claim (not by a batch):
+  C. D. Long, Hexagon 2612.01357v1 (12 Dec 2026), written in response to our 8 Dec manuscript, claims a characterization of the
+  attainable moment budgets, the cusp at every non-integer order, and that our local conjecture is false (necessity fails for α ≥ 1,
+  sufficiency for every α). Record checked by the coordinator ("Primarily AI-generated text", "Independent review of the proofs is
+  pending"). Sheet (status, claimed-solution, Lean-archive and nonadaptive-manuscript bullets; second-pass progress with credit),
+  `problems.yaml`, `G_prob_comb.md` (P047-Q2 block and summary table). The attack on N186 stops (constructors C and D told to write up).
+- N169: STILL OPEN → UNCLEAR (20:14; disk stays red). L. Silvestre, "Formation of singularities for the surface quasi-geostrophic
+  equation" (preliminary version, Dec 2026; https://math.uchicago.edu/~luis/sqg.pdf; Hexagon 2612.02082v1, 14 Dec 2026), Theorem 1.1:
+  a C^∞ zero-average datum on 𝕋² with finite maximal time of smooth existence. Coordinator check: PDF downloaded (front page "This
+  article was produced using AI"; §1.3 "I have no intention to submit this paper for publication to a peer-reviewed journal");
+  Hexagon record "Primarily AI-generated text". Sheet (claim bullet, bibliography), `problems.yaml` (status_refs),
+  `F_operators_pde.md` (P046-Q2 / P071-Q1 block and result line). N164 (α > 0) is not affected.
+
+- N189, N190: STILL OPEN → PARTIALLY SOLVED (by 20:25; disks stay red: no progress of ours). Batch H1 found P. Shmerkin, "On the
+  exceptional set for absolute continuity of Bernoulli convolutions", Geom. Funct. Anal. 24 (2014) 946–958, Theorem 1.3: there is a set
+  E with dim_H E = 0 such that μ_a ∗ μ_b (resp. C_a + λC_b, λ ≠ 0) is absolutely continuous with L² density (resp. has positive measure)
+  whenever a ∉ E or b ∉ E. Coordinator check: the theorem matches the sheets' questions outside E×E; open on E×E (e.g. 1/4, 1/3, all
+  Pisot pairs) and for every explicit pair; N190 part (b) untouched. Jin–Sahlsten (2026) confirms openness. Sheets, `problems.yaml`,
+  `G_prob_comb.md` (P058-Q2, P058-Q3, summary).
+- N197: PARTIALLY SOLVED → UNCLEAR (by 20:25; disk stays red). D. Goel (15 Dec 2026) claims the Mézard–Parisi formula for α*_d for
+  every d ≥ 3; the preprint states the work was "done overwhelmingly by AI models"; unrefereed. Sheet, `problems.yaml`, `G_prob_comb.md`
+  (P061-Q5).
+- N200: PARTIALLY SOLVED → UNCLEAR (by 20:25; disk stays red). AI-assisted Zenodo deposits (Correia; Mislan, with a claimed Lean
+  formalization; Shimizu; Hu, 12–13 Dec 2026) claim the full statement or its bounded-trajectory version; unrefereed. Same treatment as
+  N199. Sheet, `problems.yaml`, `G_prob_comb.md` (P066-Q2).
+- N044: UNCLEAR → SOLVED (preprint) (20:28; disk turns yellow). Grigoriadis–Paparizos–Psaromiligkos, arXiv:2610.32922 (23 Oct 2026),
+  Theorem 1, Proposition 3.1, confirmed by the second check above. Sheet (status line, bullets), `problems.yaml` (solution_citation,
+  solution_refs), `B_riesz.md` (P069-Q3 block, summary table).
+
+- N201: PARTIALLY SOLVED → UNCLEAR (by 20:35; disk stays red). Batch H2: a Lean formalization in a public registry of machine-checked
+  proofs (Mislan, registered 9 Oct 2026; AI-reviewed) with its primarily AI-generated Hexagon write-up 2610.00321v1, and an AI-assisted
+  Zenodo preprint (Correia, 13 Dec 2026, DOI 10.5281/zenodo.25154258), claim permanence of endotactic networks with measurable rates
+  bounded above and away from 0, in every dimension; Hu (Zenodo, 12 Dec 2026) claims the related persistence of bounded trajectories.
+  Same treatment as N200. Refereed partial results (d = 2; strongly endotactic; first order) kept. Sheet, `problems.yaml`,
+  `G_prob_comb.md` (P066-Q3).
+- N213: STILL OPEN → UNCLEAR (by 20:35; disk stays half: our verified partial results are unchanged and not anticipated). Batch H2:
+  the Heilman–Ivanisvili note of 18 Nov 2026, already listed on the sheet, states "The proofs in this paper were produced by AI." It
+  claims that the conjecture fails for 1 < p < 2. A primarily AI-generated Hexagon preprint (2612.03357v2, 17 Dec 2026, with a Lean
+  development) claims λ = (p−1)d/(256p²L(d)²) for p ≥ 2, i.e. linear up to log² d. Policy: UNCLEAR. The heat smoothing
+  constructor D (bc-fedb23c3; prob:L1 at p = 4) was told to stop and write up. Sheet, `problems.yaml`, `G_prob_comb.md` (P125-Q2).
+- N079: UNCLEAR → SOLVED (preprint) (20:40; disk turns yellow). Nishry–Paquette, arXiv:2403.19380v2, Definition 1.3, Theorem 1.4,
+  Remark 1.5, confirmed by the second check above, under the critical-regular reading of "decaying regularly". Sheet (status line,
+  precise restatement, bullets, bibliography), `problems.yaml` (solution_citation, solution_refs), `C1_random_zeros.md` (P090-Q1).
+
+- N177: UNCLEAR → SOLVED (preprint) (21:24; disk turns yellow). Czemerinski–Mikheyenko–Tannas–Yao, arXiv:2607.22306v1,
+  Theorems 1.1 and 1.2, confirmed by the deep check above. Updated: the sheet (status line, solution bullet, the reason it counts,
+  caveats, best bounds including the L^p consequence not stated in the preprint), `problems.yaml` (solution_citation,
+  solution_refs), `F_operators_pde.md` (P124-Q1), `ATT_attributed.md` (ATT-gmn-gelfand-jet-extremal-bound).
+
+## Other sheet updates from the re-check (no status change)
+- N230: correction — Beeson's arXiv:2607.19572 (cited as [Bee3]) was withdrawn on 24 Sep 2026; the statement is now claimed in an
+  unrefereed manuscript (Bonfioli, Zenodo 2026) with proof-assistant checks.
+- N063: a removed repository manuscript (posted 15 Dec 2026, removed 18 Dec 2026) claimed the GEF and Ginibre parts; noted, not counted.
+- N101: correction — Xue's and Schmutz's proofs were called "independent human proofs"; both declare substantial AI involvement.
+  Hales' streamlining note (Hexagon 2611.01057) added.
+- N028, N031, N030: Domelevo–Petermichl–Treil–Volberg, "The matrix A_2 conjecture fails", is now refereed (Invent. Math., online
+  15 Dec 2026, DOI 10.1007/s00222-026-01466-w); citations updated (N030 is yellow; the "preprint" qualifier dropped).
+- N010: the Rydhe quote is in the abstract of the arXiv PDF (the arXiv metadata abstract differs); symbol corrected to BMOA_NP.
+- Not applied (minor; details kept in the batch reports): new confirmations of openness for N114 (Gardner, update V3.0, Sep 2026),
+  N116 (Fish–Ryabogin–Sun–Yaskin, Oct 2026), N081/N083 (Muirhead–Wigman 2026); reception notes for N097, N098, N106; an older related
+  example for N121.
+- N046: reception of the claimed solution (Hoffman, arXiv:2610.32534v2; Cao, arXiv:2612.21895); no independent check exists.
+- N047: new confirmation of openness (Eiderman, St. Petersburg seminar abstract, 7 Dec 2026).
+- Batch G, not applied (minor): N165 remark (if the N169 claim is correct, a rescaling argument would give G_𝕋(M) → ∞; conditional on
+  an unverified claim, no rate); confirmations of openness for N174, N183 and others (details in `G.md`).
+- N196 (from the hostile audit of our own claim, not from a batch): literature correction citing Weilacher (Israel J. Math. 2024,
+  Thm 2: all abelian groups settled) and Bencs–Hrušková–Tóth (2024); the triangular lattice was wrongly listed as open.
+- N188 (batch H1): Shmerkin–Usuki, arXiv:2611.00962 (Oct 2026), prove the identity for every L^q dimension and every r ≠ 0, with
+  arbitrary weights, under the open set condition (or strong exponential separation) plus a Diophantine condition on the ratios;
+  sheet bullet, new confirmation of openness and remaining open part added. Status stays PARTIALLY SOLVED.
+- N125 (batch F): credit correction. Tijdeman, Indag. Math. 33 (1971), Theorem 1, (2.2) (checked through Waldschmidt's restatement,
+  Numdam STNB_1971____A4_0), with s = t large gives (1+ε)(n−1) + C(ε)RΔ zeros, i.e. our Theorem D. Van der Poorten (Enseign. Math.
+  1977, p. 29) reports Voorhoeve's δ = 1/8 for l = 1, n > 4 (our 0.26 still improves it). Sheet, `problems.yaml`, `E1_uncertainty.md`,
+  and the paper `paper/exp-sum-zeros` (abstract, §1, Theorem D header, novelty, bibliography; see its `REVISIONS.md`; 20:24).
+- N141 (batch F): credit correction. Lust-Piquard, J. Funct. Anal. 149 (1997), last section: Example (c) restates condition (D) as
+  ℓ² ⊂ E₀(X); Proposition 15 and her question (ii) give the per-space form of our finite-dimensional question; not the reduction
+  theorem, the construction, the sections principle or the link to Ball's question. Sheet, `problems.yaml` (status_ref),
+  `E1_uncertainty.md`, and the paper `paper/large-spaces` (novelty paragraph, bibliography; 20:27).
+- N131 (batch F): the Gan–Yang quote is in v1 of arXiv:2611.11361 only; the sheet and `E1_uncertainty.md` now say so and give v2's wording.
+- Rebuilt sheets with our proofs now carry "The proofs in this section were generated using Grok Bot using Grok Build." (N125, N131,
+  N141); the two revised papers carry the same sentence in their acknowledgments.
+- N205 (batch H2): the sheet's openness quote had been cut by a misplaced insertion of our progress section (earlier run);
+  repaired: the full Durcik–Ivanisvili–Roos–Xie quote is restored, our progress sits in its own section, and the empty duplicate is gone.
+- N215 (batch H2): Shmalo's Zenodo preprint (4 Dec 2026, DOI 10.5281/zenodo.24847035) is labelled AI-generated (its declaration says AI
+  agents proposed the theorems and proofs and wrote the paper).
+- N212 (batch H2): a second claimed proof of the two-point inequality for every p ≤ q (D. Wu, arXiv:2612.29479, Theorem 1.2 with
+  Remark 1.3; AI tools acknowledged for parts of the proof). Status stays UNCLEAR.
+- N202 (batch H2): a formalization-only claim of the full Global Attractor Conjecture (Shah–Guo, Nov 2026, Lean 4; AI-written,
+  unrefereed, resting on an AI-generated persistence proof) and AI-assisted claims for special classes (Liu–Huang, Lv–Ni–Wang–He,
+  Wiuf, Fischetti) recorded. Status stays UNCLEAR.
+- N186 (batch H1, applied 20:47): Taylor's arXiv:2610.38964, on which the sheet's two-sided uniform tail bounds rest, discloses AI
+  assistance; sheet, `problems.yaml` and `G_prob_comb.md` now say so, and the refereed basis (HNP, Theorem 8) is named.
+- Dates: report dates written in UTC (Dec 21) were changed to the Pacific date (Dec 20) in this log, the batch reports and the sheets.
+  All 33 sheets rebuilt in this run were rebuilt again in Pacific time so that their "Status as of" line shows December 20; the
+  Grok Build sentence was added to the rebuilt sheets with our proofs that lacked it (N031, N032, N047, N230, N234; also N205, N215).

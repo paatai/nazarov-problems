@@ -1,0 +1,5 @@
+cutoff=cube L=4 n=128 samples=4000 seed=20261221 EN=4.197+-0.024 VarN=2.384+-0.052 VarN/L^2=0.1490+-0.0033 EN/L^2=0.2623 time=5s
+cutoff=cube L=8 n=256 samples=4000 seed=20261221 EN=12.220+-0.047 VarN=8.870+-0.206 VarN/L^2=0.1386+-0.0032 EN/L^2=0.1909 time=23s
+cutoff=cube L=16 n=512 samples=4000 seed=20261221 EN=43.063+-0.095 VarN=35.952+-0.821 VarN/L^2=0.1404+-0.0032 EN/L^2=0.1682 time=100s
+cutoff=cube L=32 n=1024 samples=4000 seed=20261221 EN=163.862+-0.185 VarN=136.818+-2.979 VarN/L^2=0.1336+-0.0029 EN/L^2=0.1600 time=463s
+cutoff=cube L=64 n=2048 samples=2000 seed=20261223 EN=641.886+-0.509 VarN=517.656+-16.723 VarN/L^2=0.1264+-0.0041 EN/L^2=0.1567 time=1116s

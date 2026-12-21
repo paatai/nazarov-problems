@@ -1,0 +1,34 @@
+[A] DP vs brute force (float64): 576 cases (q <= 12, tau in {1, 0.7, 0.3}), max |log I_dp - log I_brute| = 8.44e-15
+[A'] DP vs brute force in 50-digit arithmetic on 4 configurations x 2 values of tau: max difference = 2.14e-50
+[B] Proposition prop:sudler: max |log I_1(Sudler_q) - log f_alpha(q-1)| over q = 1, 8, ..., 400: 1.03e-11
+[C] Binary block: max |log I_1(0, v_0..v_(q-1)) - s(q-1) log 2| over 1 <= q <= 1024: 1.24e-13
+[C'] Leja values on T: max_k<=256 |log prod_(j<k)|v_k - v_j| - s(k) log 2| = 6.66e-14; max_k (log max_grid |omega_k| - s(k) log 2) = 0.00e+00 (<= 0 expected)
+[D] Stacking lemma on 774 cases (Sudler, binary and random circle blocks; lambda in {3,4,10}; L <= 6):
+    min [log I_1(Y) - lower bound] = -1.830e-12 (>= 0 expected)
+    min [upper bound - log I_1(Y)] = 0.000e+00 (>= 0 expected)
+    separation hypothesis with D = 1, Delta = lambda^(1-L) min(sigma(w), 2/3): holds in all cases
+[D'] Binary stacks, lambda = 3: max |log I_1(Y) - log[(2/3)^(L-1) 2^(pL)]| over p, L <= 6: 5.37e-12
+[E] I_tau >= I_1: min (log I_tau - log I_1) over 2 stacked configurations, tau in {0.9, 0.5, 0.1}: 3.161e-01
+[F] R2 along Y_p = stack(binary block with N = 2^p, L = p, lambda = 3):
+    p      q   log I_1(Y)  proven lower  log(D*/Delta*)  log I_1/(log(D*/Delta*))^2   I_(1/2)/I_1
+    1       2      0.6931        0.6931          0.0000              (D*/Delta* = 1)           2
+    2       8      2.3671        2.3671          1.0986                       1.9612           4
+    3      24      5.4274        5.4274          2.4646                       0.8935           8
+    4      64      9.8740        9.8740          4.2370                       0.5500          16
+    5     160     15.7068       15.7068          6.0239                       0.4328          32
+    6     384     22.9260       22.9260          7.8145                       0.3754          64
+    7     896     31.5314       31.5314          9.6059                       0.3417         128
+    8    2048     41.5232       41.5232         11.3976                       0.3196           -
+    9    4608     52.9012       52.9012         13.1894                       0.3041           -
+    max over 2 <= p <= 9 of |log(D*/Delta*) - log(3^(p-1) / min(1, 2 sin(pi 2^-p)))| = 4.80e-14
+[G] Golden Sudler blocks (evidence for the (H)-route): Y = stack(Sudler_N, L = m, lambda = 3), N = F_m:
+    m     N      q   log f_alpha(N-1)   log I_1(Y)   L*log f_alpha(N-1)   log(D*/Delta*)
+    2      2      4             0.6228       0.8401               1.2455           1.0986
+    3      3      9             0.9236       1.9598               2.7708           2.1972
+    4      5     20             1.4241       4.6797               5.6965           3.4181
+    5      8     40             1.8327       7.8394               9.1633           4.9760
+    6     13     78             2.2768      12.1838              13.6606           6.5476
+    7     21    147             2.7245      17.1888              19.0716           8.1242
+    8     34    272             3.1459      23.3510              25.1673           9.7028
+    9     55    495             3.6083      30.0847              32.4747          11.2822
+ALL CHECKS PASSED

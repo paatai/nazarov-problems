@@ -1,0 +1,10 @@
+y = T_m f for f = sum_n 1_{I_n} e_n (||f||_inf = 1, ||f||_p <= 1); columns ||y||_p for p = 2, 4, 8, 16, and ||y||_inf
+  A = diag(s_n 2^-n), signs all +, g = 0.9:
+    N=24: max over couplings  L2 2.198  L4 2.857  L8 4.193  L16 6.206  | Linf 12.833 (P0=0: 1.322, /sqrt(N) = 0.270)
+    N=28: max over couplings  L2 2.207  L4 2.875  L8 4.248  L16 6.422  | Linf 14.751 (P0=0: 1.401, /sqrt(N) = 0.265)
+    N=32: max over couplings  L2 2.211  L4 2.882  L8 4.273  L16 6.538  | Linf 16.533 (P0=0: 1.476, /sqrt(N) = 0.261)
+    N=40: max over couplings  L2 2.213  L4 2.887  L8 4.288  L16 6.623  | Linf 19.744 (P0=0: 1.616, /sqrt(N) = 0.256)
+
+real	0m28.052s
+user	0m27.976s
+sys	0m0.060s

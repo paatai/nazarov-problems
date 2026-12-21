@@ -1,0 +1,10 @@
+d=2 s=0.5 phi=exp(-(rho-1.2)^2): S_MC = -7.40706 +- 0.00082   formula = -7.407629
+d=2 s=0.5 phi=1{rho in [0.8, 2]} (vanishes on two shells): S_MC = -7.47424 +- 0.00090   formula = -7.474848
+d=3 s=1.5 phi=exp(-(rho-1.2)^2): S_MC = -5.68759 +- 0.00057   formula = -5.687567
+d=3 s=1.5 phi=1{rho in [0.8, 2]} (vanishes on two shells): S_MC = -5.60295 +- 0.00071   formula = -5.603161
+d=3 s=2.0 phi=exp(-(rho-1.2)^2): S_MC = -5.62196 +- 0.00333   formula = -5.617211  [s = d-1]
+d=3 s=2.0 phi=1{rho in [0.8, 2]} (vanishes on two shells): S_MC = -5.38373 +- 0.00340   formula = -5.379412  [s = d-1]
+d=4 s=2.5 phi=exp(-(rho-1.2)^2): S_MC = -5.11959 +- 0.00305   formula = -5.117243
+d=4 s=2.5 phi=1{rho in [0.8, 2]} (vanishes on two shells): S_MC = -4.64074 +- 0.00309   formula = -4.637931
+d=4 s=3.0 phi=exp(-(rho-1.2)^2): S_MC = -5.74181 +- 0.02445   formula = -5.729391  [s = d-1]
+d=4 s=3.0 phi=1{rho in [0.8, 2]} (vanishes on two shells): S_MC = -4.83616 +- 0.02490   formula = -4.811419  [s = d-1]

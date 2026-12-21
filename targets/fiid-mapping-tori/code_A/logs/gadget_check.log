@@ -1,0 +1,19 @@
+example | k | T1: gadgets, bad, max explicit path length D, ell | T2: gadgets, bad, cases | pairs-only obstruction for S={t,e1} (k even and all joining levels of each Delta of one parity)
+tricosm | 3 | 504, 0, 18, 10 | 225, 0, pair+quad | False
+hexacosm | 6 | 384, 0, 20, 13 | 180, 0, quad | False
+Phi5 | 5 | 384, 0, 14, 12 | 315, 0, pair+quad | False
+Phi10 | 10 | 288, 0, 32, 17 | 300, 0, pair+quad | False
+Phi12 | 12 | 288, 0, 36, 19 | 180, 0, quad | True
+Phi7 | 7 | 360, 0, 26, 14 | 180, 0, quad | False
+Phi9 | 9 | 312, 0, 26, 16 | 285, 0, pair+quad | False
+Phi14 | 14 | 288, 0, 32, 21 | 180, 0, quad | False
+Phi18 | 18 | 288, 0, 48, 25 | 180, 0, quad | False
+Phi3+Phi6 | 6 | 384, 0, 20, 13 | 180, 0, quad | False
+comp(Phi3*Phi6) | 6 | 384, 0, 24, 13 | 180, 0, quad | True
+Phi3+Phi12 | 12 | 288, 0, 36, 19 | 180, 0, quad | False
+Phi3+Phi3 | 3 | 504, 0, 16, 10 | 210, 0, pair+quad | False
+Phi5+Phi3 | 15 | 288, 0, 42, 22 | 180, 0, quad | False
+Phi20 | 20 | 288, 0, 48, 27 | 180, 0, quad | True
+Phi24 | 24 | 288, 0, 60, 31 | 180, 0, quad | True
+Phi15 | 15 | 288, 0, 38, 22 | 180, 0, quad | False
+TOTAL gadgets 9303, bad 0

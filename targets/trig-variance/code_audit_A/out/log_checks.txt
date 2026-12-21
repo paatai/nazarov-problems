@@ -1,0 +1,20 @@
+cutoff=cube L=8 n=256 samples=400 seed=31: frac(tri != ms)=0.0075 min(tri-ms)=0 max(tri-ms)=1 mean(tri-ms)=+0.0075 lone-centre cells=3
+cutoff=ball L=8 n=256 samples=400 seed=32: frac(tri != ms)=0.0025 min(tri-ms)=0 max(tri-ms)=1 mean(tri-ms)=+0.0025 lone-centre cells=1
+cutoff=cube L=16 n=512 samples=200 seed=33: frac(tri != ms)=0.0250 min(tri-ms)=0 max(tri-ms)=2 mean(tri-ms)=+0.0300 lone-centre cells=6
+cutoff=ball L=16 n=512 samples=200 seed=34: frac(tri != ms)=0.0050 min(tri-ms)=0 max(tri-ms)=1 mean(tri-ms)=+0.0050 lone-centre cells=1
+cutoff=cube L=8 samples=300 g=16: frac(count != count at g=128)=0.1800 mean(count - ref)=+0.0467 VarN=9.910 EN=12.420
+cutoff=cube L=8 samples=300 g=32: frac(count != count at g=128)=0.0200 mean(count - ref)=+0.0133 VarN=9.890 EN=12.387
+cutoff=cube L=8 samples=300 g=64: frac(count != count at g=128)=0.0100 mean(count - ref)=-0.0100 VarN=9.864 EN=12.363
+cutoff=cube L=8 samples=300 g=128: frac(count != count at g=128)=0.0000 mean(count - ref)=+0.0000 VarN=9.820 EN=12.373
+cutoff=ball L=8 samples=300 g=16: frac(count != count at g=128)=0.0567 mean(count - ref)=-0.0033 VarN=5.721 EN=8.540
+cutoff=ball L=8 samples=300 g=32: frac(count != count at g=128)=0.0267 mean(count - ref)=-0.0067 VarN=5.748 EN=8.537
+cutoff=ball L=8 samples=300 g=64: frac(count != count at g=128)=0.0133 mean(count - ref)=+0.0000 VarN=5.747 EN=8.543
+cutoff=ball L=8 samples=300 g=128: frac(count != count at g=128)=0.0000 mean(count - ref)=+0.0000 VarN=5.761 EN=8.543
+cutoff=cube L=16 samples=100 g=16: frac(count != count at g=128)=0.4100 mean(count - ref)=-0.1600 VarN=38.054 EN=43.690
+cutoff=cube L=16 samples=100 g=32: frac(count != count at g=128)=0.1600 mean(count - ref)=-0.0700 VarN=38.052 EN=43.780
+cutoff=cube L=16 samples=100 g=64: frac(count != count at g=128)=0.0100 mean(count - ref)=+0.0100 VarN=37.273 EN=43.860
+cutoff=cube L=16 samples=100 g=128: frac(count != count at g=128)=0.0000 mean(count - ref)=+0.0000 VarN=37.220 EN=43.850
+cutoff=ball L=16 samples=100 g=16: frac(count != count at g=128)=0.2200 mean(count - ref)=-0.2000 VarN=23.687 EN=30.900
+cutoff=ball L=16 samples=100 g=32: frac(count != count at g=128)=0.1000 mean(count - ref)=-0.0200 VarN=24.014 EN=31.080
+cutoff=ball L=16 samples=100 g=64: frac(count != count at g=128)=0.0200 mean(count - ref)=-0.0200 VarN=24.377 EN=31.080
+cutoff=ball L=16 samples=100 g=128: frac(count != count at g=128)=0.0000 mean(count - ref)=+0.0000 VarN=24.293 EN=31.100

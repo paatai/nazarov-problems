@@ -1,0 +1,1 @@
+checked 60 generating sets, 192 slabs without a perfect matching: (C1) identity, (C2), (C3) all hold; odd D-components with |K| = h_J |J| verified; every barrier certified exactly.  (C3) tight in 11 slabs.  time 264.1s

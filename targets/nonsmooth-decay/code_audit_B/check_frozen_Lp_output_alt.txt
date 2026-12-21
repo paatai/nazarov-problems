@@ -1,0 +1,15 @@
+y = T_m f for f = sum_n 1_{I_n} e_n (||f||_inf = 1, ||f||_p <= 1); columns ||y||_p for p = 2, 4, 8, 16, and ||y||_inf
+  A = diag(s_n 2^-n), signs alternating, g = 0.5:
+    N= 8: max over couplings  L2 0.784  L4 0.792  L8 0.891  L16 1.003  | Linf 1.282 (P0=0: 0.974, /sqrt(N) = 0.345)
+    N=12: max over couplings  L2 0.790  L4 0.802  L8 0.904  L16 1.023  | Linf 1.392 (P0=0: 1.030, /sqrt(N) = 0.297)
+    N=16: max over couplings  L2 0.791  L4 0.802  L8 0.906  L16 1.026  | Linf 1.477 (P0=0: 1.081, /sqrt(N) = 0.270)
+    N=20: max over couplings  L2 0.791  L4 0.802  L8 0.906  L16 1.026  | Linf 1.556 (P0=0: 1.130, /sqrt(N) = 0.253)
+  A = diag(s_n 2^-n), signs alternating, g = 0.9:
+    N= 8: max over couplings  L2 1.394  L4 1.399  L8 1.543  L16 1.700  | Linf 2.125 (P0=0: 0.974, /sqrt(N) = 0.345)
+    N=12: max over couplings  L2 1.595  L4 1.642  L8 1.855  L16 2.099  | Linf 2.774 (P0=0: 1.030, /sqrt(N) = 0.297)
+    N=16: max over couplings  L2 1.676  L4 1.748  L8 2.014  L16 2.347  | Linf 3.376 (P0=0: 1.081, /sqrt(N) = 0.270)
+    N=20: max over couplings  L2 1.710  L4 1.794  L8 2.090  L16 2.496  | Linf 3.942 (P0=0: 1.130, /sqrt(N) = 0.253)
+
+real	0m21.917s
+user	0m21.866s
+sys	0m0.044s

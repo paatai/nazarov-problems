@@ -1,0 +1,36 @@
+r0 = 0.5
+(K) Kostlan RP^2:  n, min det S_hat over rho >= r0, at rho, theta
+  n=3      min=7.15229e-6     rho=0.50333    theta=0.2906
+  n=4      min=1.43644e-5     rho=0.50265    theta=0.25133
+  n=6      min=2.39037e-5     rho=0.50019    theta=0.2042
+  n=10     min=4.10819e-5     rho=0.50915    theta=0.16101
+  n=30     min=6.49133e-5     rho=0.51622    theta=0.094248
+  n=100    min=6.51542e-5     rho=0.51051    theta=0.051051
+  n=1000   min=0.000400864    rho=0.62091    theta=0.019635
+(T) O(d,2d) torus:  d, min det S_hat over rho >= r0, at rho, (t1, t2)
+  d=2      min=-6.07941e-41   rho=1.8882     t=(1.335, 0.0)
+  d=3      min=1.10924e-5     rho=0.5029     t=(0.288, 0.02618)
+  d=4      min=2.7324e-5      rho=0.5236     t=(0.2618, 0.0)
+  d=5      min=3.83415e-5     rho=0.50017    t=(0.02618, 0.1571)
+  d=10     min=4.74561e-5     rho=0.51034    t=(0.1571, 0.02618)
+  d=20     min=6.21857e-5     rho=0.51034    t=(0.02618, 0.07854)
+  d=50     min=8.303e-5       rho=0.5236     t=(0.0, 0.05236)
+
+r0 = 2
+(K) Kostlan RP^2:  n, min det S_hat over rho >= r0, at rho, theta
+  n=3      min=0.483647       rho=2.0065     theta=1.1585
+  n=4      min=0.55492        rho=2.0028     theta=1.0014
+  n=6      min=0.601014       rho=2.0008     theta=0.81681
+  n=10     min=0.637743       rho=2.0118     theta=0.63617
+  n=30     min=0.649641       rho=2.0003     theta=0.36521
+  n=100    min=0.657909       rho=2.0028     theta=0.20028
+  n=1000   min=0.737687       rho=2.1111     theta=0.066759
+(T) O(d,2d) torus:  d, min det S_hat over rho >= r0, at rho, (t1, t2)
+  d=2      min=-4.9689e-41    rho=2.1104     t=(1.492, 0.0)
+  d=3      min=0.496806       rho=2.0044     t=(1.152, 0.07854)
+  d=4      min=0.566956       rho=2.002      t=(0.9948, 0.07854)
+  d=5      min=0.599276       rho=2.0058     t=(0.8901, 0.07854)
+  d=10     min=0.633766       rho=2.0007     t=(0.6283, 0.05236)
+  d=20     min=0.653511       rho=2.0007     t=(0.05236, 0.3142)
+  d=50     min=0.663285       rho=2.0109     t=(0.2618, 0.07854)
+

@@ -1,0 +1,17 @@
+I2: 420 (factory, x0, sigma) cases
+  max e / min_n[P(N>n) + (sigma^2/8)E(N;N<=n)] = 0.3178   (proof: <= 2.5)
+  max e / E[1 - exp(-N sigma^2/8)]             = 0.3178
+I3: sum_j 2^{j alpha} e_j  (direct j<=26, + rigorous tail bound)  vs  C_alpha E N^alpha
+  Markov(S=4,fair_stop=True)   x0=0.763 alpha=0.3: sum=0.0601 (<= 0.0601)  bound=14.5618
+  Markov(S=4,fair_stop=True)   x0=0.763 alpha=0.6: sum=0.1039 (<= 0.1040)  bound=9.2435
+  Markov(S=4,fair_stop=True)   x0=0.763 alpha=0.9: sum=0.3695 (<= 0.4448)  bound=11.2707
+  Markov(S=4,fair_stop=True)   x0=0.231 alpha=0.3: sum=0.0926 (<= 0.0926)  bound=15.4849
+  Markov(S=4,fair_stop=True)   x0=0.231 alpha=0.6: sum=0.1604 (<= 0.1605)  bound=10.5120
+  Markov(S=4,fair_stop=True)   x0=0.231 alpha=0.9: sum=0.5727 (<= 0.6898)  bound=13.7692
+  Markov(S=3,fair_stop=True)   x0=0.834 alpha=0.3: sum=0.0444 (<= 0.0444)  bound=14.1286
+  Markov(S=3,fair_stop=True)   x0=0.834 alpha=0.6: sum=0.0763 (<= 0.0764)  bound=8.6382
+  Markov(S=3,fair_stop=True)   x0=0.834 alpha=0.9: sum=0.2690 (<= 0.3236)  bound=10.0531
+  Markov(S=3,fair_stop=True)   x0=0.186 alpha=0.3: sum=0.0370 (<= 0.0370)  bound=16.4755
+  Markov(S=3,fair_stop=True)   x0=0.186 alpha=0.6: sum=0.0629 (<= 0.0629)  bound=12.0679
+  Markov(S=3,fair_stop=True)   x0=0.186 alpha=0.9: sum=0.2178 (<= 0.2613)  bound=17.3174
+  ... 180 rows; max (sum incl. tail bound)/(C_alpha E N^alpha) = 0.0577

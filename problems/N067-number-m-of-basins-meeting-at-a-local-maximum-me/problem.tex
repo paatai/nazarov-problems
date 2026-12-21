@@ -39,7 +39,8 @@ Vol.~III, 1450--1484; arXiv:1003.4237; DOI 10.1142/9789814324359\_0106~\cite{NS1
 (p.~14 of the arXiv v1 PDF).\\
 \textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: (a) answered negatively,
-$\E^0M<8$, while the Palm mean of the number of boundary curves ending at the maximum is exactly $8$; (b) open; paper final
+$\E^0M<8$, while the Palm mean of the number of boundary curves ending at the maximum is exactly $8$; (b) partial:
+$e^{-Cm^2}\le\P^0\{M>m\}\le Ce^{-c\sqrt m(\log m)^{3/2}}$ for $m\ge2$, and the order of decay is open; paper final for (a)
 (passed two independent paper audits). See the section \emph{Our progress} below.
 
 \section{Statement}
@@ -116,7 +117,11 @@ maxima \cite{Ab22}; this is the identity behind the prediction.
 separatrices end at the same local maximum $m$. Almost surely $M(m)\le\deg(m)-1$ at the maximum of every bridge, i.e.\ some
 basin occupies two of its sectors. Consequently $\E^0M<8$.
 \end{itemize}
-\textbf{Part (b)} (the decay of $\P^0\{M>m\}$) remains open; nothing is proved there.
+\textbf{Part (b): two-sided tail bounds.} There are absolute constants $C,c>0$ such that for every $m\ge2$
+\[
+e^{-Cm^2}\ \le\ \P^0\{M>m\}\ \le\ C\exp\big(-c\sqrt m\,(\log m)^{3/2}\big).
+\]
+The order of decay remains open.
 \end{quote}
 Mechanism: (A) is proved as in problem N065, by perturbing $f$ along polynomial directions (a Melnikov-type integral shows that
 saddle connections form a null event) followed by mass transport. For (B), the bridge of $g_B(z)=ze^z$ (a saddle near $-0.618$
@@ -125,8 +130,32 @@ $f$ with $\sup_{|z|\le3.5}|f-g_B|\le10^{-7}$, and this event has positive probab
 not proof) give $\E^0M\approx7.922$, the deficit coming from bridges (about $2\%$ of the saddles), and an empirical tail
 $\P^0\{M>20\}\approx7\cdot10^{-4}$, with $\P^0\{M>m+1\}/\P^0\{M>m\}$ decreasing slowly, from $0.56$ to $0.49$ for $m=15,\dots,20$.
 
-\noindent Audit record: \texttt{targets/gef-basins/AUDIT.md}.\\
-Paper: Curated by Paata Ivanisvili, \emph{Neighbouring basins of the gradient flow of the Gaussian entire function potential} (\texttt{paper/gef-basins/main.pdf}, 23~pp.; paper final, passed two independent paper audits).
+\noindent\emph{Proof of (b) in brief.}
+\begin{itemize}
+\item \emph{Upper bound.} Almost surely every basin has area $\pi$ \cite[Theorem~1.2]{NSV07}. So $N$ distinct basins whose
+closures contain a local maximum lie in the disc around it whose radius is their largest diameter, and one of them has
+diameter at least $\sqrt N$. Then a gradient curve of length of order $\sqrt N$ passes near the maximum, which is unlikely by
+the theorem on long gradient curves \cite[Theorem~1.4]{NSV07} (as in Lemma~U2 of N066). The passage to the Palm measure uses
+Cauchy--Schwarz and a finite second moment of the number of local maxima in a unit square, from \cite[Theorem~1.1]{GS24}
+applied to $f'-\bar zf$.
+\item \emph{Lower bound.} Let $N$ be large, $\frac12\le R\le\sqrt N/3$, and let $f$ be entire with
+$\sup_{|z|\le R+1/2}|f-\lambda(z^N-R^N)|\le|\lambda|(R/2)^N/(100N)$ for some $\lambda\ne0$. Then $\log|f|-|z|^2/2$ has a
+nondegenerate local maximum within $2^{-N}$ of $0$, and the closures of the basins of the $N$ zeros near the circle $|z|=R$
+all contain it, so $M\ge N$ there. For $R=\sqrt N/3$ a small-ball estimate gives this event probability at least $e^{-CN^2}$,
+and the Palm formula transfers the bound to $\P^0$. With $R=\frac12$, as in the perturbations of $z^n-1$ suggested in
+\cite{NSV07}, the cost is $e^{-\frac12N^2\log N-O(N^2)}$.
+\end{itemize}
+
+\noindent\emph{Novelty and credit for (b).} No tail bound for $M$ was found in the literature, including the works citing
+\cite{NSV07} and \cite{Ab22}. The upper bound combines the area-$\pi$ property and the long-curve theorem of \cite{NSV07} with
+\cite{GS24}. The lower bound makes the suggestion of \cite{NSV07} rigorous, and the radius $R\asymp\sqrt N$ removes the term
+$\frac12N^2\log N$. The construction places $N$ zeros in a disc where about $N/9$ are expected, so $e^{-CN^2}$ is its natural
+limit.
+
+The proofs in this section were generated using Grok Bot using Grok Build.
+
+\noindent Audit record: \texttt{targets/gef-basins/AUDIT.md}; for (b), \texttt{targets/maxima-basin-tails/AUDIT.md}.\\
+Paper (part (a)): Curated by Paata Ivanisvili, \emph{Neighbouring basins of the gradient flow of the Gaussian entire function potential} (\texttt{paper/gef-basins/main.pdf}, 23~pp.; paper final, passed two independent paper audits).
 
 \begin{thebibliography}{99}
 \bibitem{Ab22} L.~D.~Abreu, \emph{Local maxima of white noise spectrograms and Gaussian entire functions}, J.\ Fourier Anal.\
@@ -135,6 +164,8 @@ Appl.\ \textbf{28} (2022); DOI 10.1007/s00041-022-09979-7; arXiv:2210.06721.
 Phys.\ \textbf{252} (2004), 325--358; arXiv:math/0402326.
 \bibitem{GN19} S.~Ghosh and A.~Nishry, \emph{Gaussian complex zeros on the hole event: the emergence of a forbidden region},
 Comm.\ Pure Appl.\ Math.\ \textbf{72} (2019); DOI 10.1002/cpa.21800; arXiv:1609.00084.
+\bibitem{GS24} L.~Gass and M.~Stecconi, \emph{The number of critical points of a Gaussian field: finiteness of moments},
+Probab.\ Theory Related Fields \textbf{190} (2024), 1167--1197; DOI 10.1007/s00440-024-01273-5; arXiv:2305.17586.
 \bibitem{NS10} F.~Nazarov and M.~Sodin, \emph{Random complex zeroes and random nodal lines}, Proceedings of the International
 Congress of Mathematicians (Hyderabad, 2010), Vol.~III, Hindustan Book Agency, New Delhi, 2010, 1450--1484; arXiv:1003.4237.
 \bibitem{NSV07} F.~Nazarov, M.~Sodin and A.~Volberg, \emph{Transportation to random zeroes by the gradient flow}, Geom.\

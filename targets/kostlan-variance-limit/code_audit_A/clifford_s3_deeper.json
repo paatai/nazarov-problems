@@ -1,0 +1,223 @@
+{
+ "normalised_middle_extremum": {
+  "Q1Q4": -0.05625000000000001,
+  "Q(1/2)Q2": -0.125
+ },
+ "perturbations": [
+  {
+   "n": 4,
+   "eps": 0.0,
+   "trials": 3,
+   "N_self_values": [
+    2
+   ],
+   "frac_N_self_ge_2": 1.0,
+   "N_values": [
+    2
+   ],
+   "all_tree": true,
+   "all_anti_consistent": true,
+   "example": "Q(1/2)Q2"
+  },
+  {
+   "n": 4,
+   "eps": 0.02,
+   "trials": 20,
+   "N_self_values": [
+    2
+   ],
+   "frac_N_self_ge_2": 1.0,
+   "N_values": [
+    2
+   ],
+   "all_tree": true,
+   "all_anti_consistent": true,
+   "example": "Q(1/2)Q2"
+  },
+  {
+   "n": 4,
+   "eps": 0.05,
+   "trials": 20,
+   "N_self_values": [
+    1,
+    2
+   ],
+   "frac_N_self_ge_2": 0.65,
+   "N_values": [
+    1,
+    2
+   ],
+   "all_tree": true,
+   "all_anti_consistent": true,
+   "example": "Q(1/2)Q2"
+  },
+  {
+   "n": 4,
+   "eps": 0.1,
+   "trials": 20,
+   "N_self_values": [
+    1
+   ],
+   "frac_N_self_ge_2": 0.0,
+   "N_values": [
+    1
+   ],
+   "all_tree": true,
+   "all_anti_consistent": true,
+   "example": "Q(1/2)Q2"
+  },
+  {
+   "n": 4,
+   "eps": 0.2,
+   "trials": 20,
+   "N_self_values": [
+    1
+   ],
+   "frac_N_self_ge_2": 0.0,
+   "N_values": [
+    1
+   ],
+   "all_tree": true,
+   "all_anti_consistent": true,
+   "example": "Q(1/2)Q2"
+  },
+  {
+   "n": 6,
+   "eps": 0.0,
+   "trials": 3,
+   "N_self_values": [
+    2
+   ],
+   "frac_N_self_ge_2": 1.0,
+   "N_values": [
+    2
+   ],
+   "all_tree": true,
+   "all_anti_consistent": true,
+   "example": "Q(1/2)Q2"
+  },
+  {
+   "n": 6,
+   "eps": 0.02,
+   "trials": 20,
+   "N_self_values": [
+    2
+   ],
+   "frac_N_self_ge_2": 1.0,
+   "N_values": [
+    2
+   ],
+   "all_tree": true,
+   "all_anti_consistent": true,
+   "example": "Q(1/2)Q2"
+  },
+  {
+   "n": 6,
+   "eps": 0.05,
+   "trials": 20,
+   "N_self_values": [
+    1,
+    2
+   ],
+   "frac_N_self_ge_2": 0.65,
+   "N_values": [
+    1,
+    2
+   ],
+   "all_tree": true,
+   "all_anti_consistent": true,
+   "example": "Q(1/2)Q2"
+  },
+  {
+   "n": 6,
+   "eps": 0.1,
+   "trials": 20,
+   "N_self_values": [
+    1
+   ],
+   "frac_N_self_ge_2": 0.0,
+   "N_values": [
+    1
+   ],
+   "all_tree": true,
+   "all_anti_consistent": true,
+   "example": "Q(1/2)Q2"
+  },
+  {
+   "n": 6,
+   "eps": 0.2,
+   "trials": 20,
+   "N_self_values": [
+    1
+   ],
+   "frac_N_self_ge_2": 0.0,
+   "N_values": [
+    1,
+    3
+   ],
+   "all_tree": true,
+   "all_anti_consistent": true,
+   "example": "Q(1/2)Q2"
+  },
+  {
+   "n": 4,
+   "eps": 0.005,
+   "trials": 20,
+   "N_self_values": [
+    2
+   ],
+   "frac_N_self_ge_2": 1.0,
+   "N_values": [
+    2
+   ],
+   "all_tree": true,
+   "all_anti_consistent": true,
+   "example": "Q1Q4"
+  },
+  {
+   "n": 4,
+   "eps": 0.01,
+   "trials": 20,
+   "N_self_values": [
+    2
+   ],
+   "frac_N_self_ge_2": 1.0,
+   "N_values": [
+    2
+   ],
+   "all_tree": true,
+   "all_anti_consistent": true,
+   "example": "Q1Q4"
+  },
+  {
+   "n": 6,
+   "eps": 0.005,
+   "trials": 20,
+   "N_self_values": [
+    2
+   ],
+   "frac_N_self_ge_2": 1.0,
+   "N_values": [
+    2
+   ],
+   "all_tree": true,
+   "all_anti_consistent": true,
+   "example": "Q1Q4"
+  },
+  {
+   "n": 6,
+   "eps": 0.01,
+   "trials": 20,
+   "N_self_values": [
+    2
+   ],
+   "frac_N_self_ge_2": 1.0,
+   "N_values": [
+    2
+   ],
+   "all_tree": true,
+   "all_anti_consistent": true,
+   "example": "Q1Q4"
+  }
+ ]
+}

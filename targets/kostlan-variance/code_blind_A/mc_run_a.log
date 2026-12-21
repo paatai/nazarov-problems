@@ -1,0 +1,5 @@
+n=16 M=4000 res=30 Nlat=120 L=16 tail=0.0e+00 seed=101: E N=5.453 (E N/n=0.3408), Var N=5.766 +- 0.136, Var N/n=0.3604 +- 0.0085, time 3s
+n=36 M=4000 res=30 Nlat=180 L=36 tail=0.0e+00 seed=102: E N=9.891 (E N/n=0.2747), Var N=12.777 +- 0.304, Var N/n=0.3549 +- 0.0084, time 5s
+n=64 M=3000 res=30 Nlat=240 L=64 tail=0.0e+00 seed=103: E N=16.031 (E N/n=0.2505), Var N=23.297 +- 0.606, Var N/n=0.3640 +- 0.0095, time 6s
+n=100 M=3000 res=30 Nlat=300 L=90 tail=5.4e-23 seed=104: E N=23.971 (E N/n=0.2397), Var N=36.731 +- 0.948, Var N/n=0.3673 +- 0.0095, time 10s
+n=100 M=1500 res=50 Nlat=500 L=90 tail=5.4e-23 seed=105: E N=24.084 (E N/n=0.2408), Var N=37.856 +- 1.522, Var N/n=0.3786 +- 0.0152, time 17s

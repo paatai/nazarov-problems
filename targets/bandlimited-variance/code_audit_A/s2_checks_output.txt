@@ -1,0 +1,37 @@
+(i) exact check of the Remark 7.2 identity for all 0 <= l0 <= l1 <= 300:
+    mismatches: 0
+
+=== alpha = 0.0 ===
+  T= 25 band l=0..24: K(x,-x)/K(x,x)=+0.040000 formula=+0.040000  (ii) max|k_T-k| D<=4: 0.0002
+         (iii) max entry over D>=R: R=10:0.376 R=20:0.133 R=40:0.041 R=80:0.040 R=160:0.040; at antipode: 0.0400 (T*that=1.000)
+               det ratio at exact D (finite differences, ~1e-6 relative accuracy): D=2:4.130e-09 (limit 4.215e-09) D=4:3.663e-06 (limit 3.758e-06) D=16:2.847e-01 (limit 2.878e-01)
+  T= 50 band l=0..49: K(x,-x)/K(x,x)=-0.020000 formula=-0.020000  (ii) max|k_T-k| D<=4: 0.0000
+         (iii) max entry over D>=R: R=10:0.376 R=20:0.132 R=40:0.040 R=80:0.020 R=160:0.020 R=320:0.020; at antipode: 0.0200 (T*that=1.000)
+               det ratio at exact D (finite differences, ~1e-6 relative accuracy): D=2:4.135e-09 (limit 4.215e-09) D=4:3.735e-06 (limit 3.758e-06) D=16:2.870e-01 (limit 2.878e-01)
+  T=100 band l=0..99: K(x,-x)/K(x,x)=-0.010000 formula=-0.010000  (ii) max|k_T-k| D<=4: 0.0000
+         (iii) max entry over D>=R: R=10:0.375 R=20:0.132 R=40:0.040 R=80:0.016 R=160:0.010 R=320:0.010; at antipode: 0.0100 (T*that=1.000)
+               det ratio at exact D (finite differences, ~1e-6 relative accuracy): D=2:4.012e-09 (limit 4.215e-09) D=4:3.745e-06 (limit 3.758e-06) D=16:2.876e-01 (limit 2.878e-01)
+  T=200 band l=0..199: K(x,-x)/K(x,x)=-0.005000 formula=-0.005000  (ii) max|k_T-k| D<=4: 0.0000
+         (iii) max entry over D>=R: R=10:0.375 R=20:0.132 R=40:0.040 R=80:0.016 R=160:0.006 R=320:0.005; at antipode: 0.0050 (T*that=1.000)
+               det ratio at exact D (finite differences, ~1e-6 relative accuracy): D=2:4.582e-09 (limit 4.215e-09) D=4:3.830e-06 (limit 3.758e-06) D=16:2.878e-01 (limit 2.878e-01)
+
+=== alpha = 0.5 ===
+  T= 25 band l=13..24: K(x,-x)/K(x,x)=+0.026316 formula=+0.026316  (ii) max|k_T-k| D<=4: 0.0022
+         (iii) max entry over D>=R: R=10:0.320 R=20:0.312 R=40:0.058 R=80:0.038 R=160:0.030; at antipode: 0.0263 (T*that=0.658)
+               det ratio at exact D (finite differences, ~1e-6 relative accuracy): D=2:4.163e-09 (limit 4.236e-09) D=4:3.664e-06 (limit 3.754e-06) D=16:2.544e-01 (limit 2.596e-01)
+  T= 50 band l=25..49: K(x,-x)/K(x,x)=-0.040000 formula=-0.040000  (ii) max|k_T-k| D<=4: 0.0000
+         (iii) max entry over D>=R: R=10:0.311 R=20:0.305 R=40:0.051 R=80:0.040 R=160:0.040 R=320:0.040; at antipode: 0.0400 (T*that=2.000)
+               det ratio at exact D (finite differences, ~1e-6 relative accuracy): D=2:4.145e-09 (limit 4.236e-09) D=4:3.728e-06 (limit 3.754e-06) D=16:2.587e-01 (limit 2.596e-01)
+  T=100 band l=50..99: K(x,-x)/K(x,x)=-0.006667 formula=-0.006667  (ii) max|k_T-k| D<=4: 0.0000
+         (iii) max entry over D>=R: R=10:0.310 R=20:0.305 R=40:0.051 R=80:0.029 R=160:0.013 R=320:0.008; at antipode: 0.0067 (T*that=0.667)
+               det ratio at exact D (finite differences, ~1e-6 relative accuracy): D=2:4.003e-09 (limit 4.236e-09) D=4:3.739e-06 (limit 3.754e-06) D=16:2.594e-01 (limit 2.596e-01)
+  T=200 band l=100..199: K(x,-x)/K(x,x)=-0.003333 formula=-0.003333  (ii) max|k_T-k| D<=4: 0.0000
+         (iii) max entry over D>=R: R=10:0.310 R=20:0.305 R=40:0.051 R=80:0.029 R=160:0.013 R=320:0.005; at antipode: 0.0033 (T*that=0.667)
+               det ratio at exact D (finite differences, ~1e-6 relative accuracy): D=2:4.675e-09 (limit 4.236e-09) D=4:3.834e-06 (limit 3.754e-06) D=16:2.596e-01 (limit 2.596e-01)
+
+(iv) negative control: one degree l (monochromatic): K(x,-x)/K(x,x)
+  l=25: -1.000000
+  l=50: +1.000000
+  l=100: +1.000000
+  l=200: +1.000000
+  l=201: -1.000000

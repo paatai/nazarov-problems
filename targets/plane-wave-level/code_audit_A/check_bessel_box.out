@@ -1,0 +1,17 @@
+[O] j_(1,2) = 7.015587;  J0(r0) = 0.300116;  1/J0(r0) = 3.3320 (claimed < 3.34)
+[O] J0(r0-1/2) = 0.262458, J0(r0+1/2) = 0.264202, J0(r0)-0.035 = 0.265116
+[O] margins: J0(r0)-0.035-J0(r0-1/2) = 0.002658, J0(r0)-0.035-J0(r0+1/2) = 0.000914 (must be > 0)
+[O] max_[r0-1/2,r0+1/2] J0 - J0(r0) = 0.00e+00 (must be <= 0)
+[O] J0(r0-2.5) = -0.316909;  J0(r0) - J0(r0-2.5) = 0.617024 (claimed >= 0.61)
+[O] 3.76^20/20! = 1.311e-07 (claimed < 2e-7);  2.26^20/20! = 4.966e-12 (claimed < 1e-11 after factor 1/10)
+[O] J_n(r) <= (r/2)^n/n! on [0.5,7.52] for n in 20,21,30,50,100: True; J_n > 0 wherever representable: True; j_(20,1) = 25.417 (> 7.52)
+[O] #k with (2|k|+1)pi/n <= 0.19 is >= n/17 - 2 for 20 <= n <= 5000: True
+[O] max over sector |rho e^(i phi) - r0| = 1.4655 (must be < 2)
+[C.2] R=   10: int_S1 |1hat_box|^2 dsigma / R = 14.8189;   disc: (2 pi R J1(R))^2 / R = 0.7461
+[C.2] R=   30: int_S1 |1hat_box|^2 dsigma / R = 7.6910;   disc: (2 pi R J1(R))^2 / R = 16.7015
+[C.2] R=  100: int_S1 |1hat_box|^2 dsigma / R = 1.7093;   disc: (2 pi R J1(R))^2 / R = 23.4952
+[C.2] R=  300: int_S1 |1hat_box|^2 dsigma / R = 8.4311;   disc: (2 pi R J1(R))^2 / R = 12.0426
+[C.2] R= 1000: int_S1 |1hat_box|^2 dsigma / R = 3.4633;   disc: (2 pi R J1(R))^2 / R = 0.8826
+[C.2] R= 3000: int_S1 |1hat_box|^2 dsigma / R = 15.7071;   disc: (2 pi R J1(R))^2 / R = 17.9384
+[U0] Var F from Hessian covariance = 0.9992 (must be 1)
+[U0] max_v E[|det H| 1(F in dv)]/dv = 0.1001 (claimed bound 1/(2 sqrt(2pi)) = 0.1995)

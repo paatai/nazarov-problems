@@ -1,0 +1,12 @@
+Part 1: Bargmann-Fock, window of (2W)^m unit cubes
+m=1 W=60 sub=32: lam_c=2.5058 (Toeplitz limit sum_k K(k) = 2.5066), ascent 2.5458 -> 3.0466, Prop 2(a) bound = 8.164
+m=2 W=12 sub=6: lam_c=6.1874 (Toeplitz limit sum_k K(k) = 6.2832), ascent 7.0091 -> 8.6182, Prop 2(a) bound = 88.048
+
+Part 2: Proposition 2(d) block, m = 1 (ratio is a lower bound for C_CM of the block)
+L=  1  ratio=   7.2106  ratio/L=7.2106
+L=  2  ratio=   9.3602  ratio/L=4.6801
+L=  4  ratio=  11.8254  ratio/L=2.9563
+L=  8  ratio=  16.7545  ratio/L=2.0943
+L= 16  ratio=  25.8019  ratio/L=1.6126
+L= 32  ratio=  44.1047  ratio/L=1.3783
+L= 64  ratio=  80.6096  ratio/L=1.2595

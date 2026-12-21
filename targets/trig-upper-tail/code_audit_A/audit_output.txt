@@ -1,0 +1,34 @@
+(A) Lemma S: Poisson summation / normalisation of k_b, and decay
+  m=1 L= 10 D=  21: max|direct-Poisson|=1.06e-05; k_b(0)=0.6429, 1-k_b(0)=sigma_S^2=0.3571 (2m*omega=0.4); max|k_b| vs max|k_L| on |w|>=15: 5.1e-02 vs 6.5e-02;
+  m=1 L= 25 D=  51: max|direct-Poisson|=1.68e-08; k_b(0)=0.6680, 1-k_b(0)=sigma_S^2=0.3320 (2m*omega=0.4); max|k_b| vs max|k_L| on |w|>=15: 5.6e-02 vs 5.9e-02; |w|>=40: 1.2e-02 vs 2.7e-02;
+  m=1 L= 60 D= 121: max|direct-Poisson|=3.11e-12; k_b(0)=0.6755, 1-k_b(0)=sigma_S^2=0.3245 (2m*omega=0.4); max|k_b| vs max|k_L| on |w|>=15: 5.6e-02 vs 5.8e-02; |w|>=40: 1.1e-02 vs 2.4e-02; |w|>=80: 1.1e-03 vs 1.3e-02;
+  m=2 ball L=   8 D=  197: max|direct-Poisson|=7.70e-05; sigma_S^2=0.5203 (2m*omega=0.8); V_L/D=12.825 <= A_2=79.0
+  m=2 ball L=  16 D=  797: max|direct-Poisson|=1.14e-06; sigma_S^2=0.5310 (2m*omega=0.8); V_L/D=12.681 <= A_2=79.0
+  m=2 ball L=  30 D= 2821: max|direct-Poisson|=2.72e-07; sigma_S^2=0.5343 (2m*omega=0.8); V_L/D=12.595 <= A_2=79.0
+(B) Lemma Q: tube identity and diagonal bound
+  m=1 L=6 tau=0.7: tube integral 43.5774446642, diagonal formula 43.5774446642, rel.err 9.8e-16; max_k prod w = 1.9043 <= (2tau)^m e^(2m tau) = 5.6773
+  m=2 L=4 tau=0.7: tube integral 1683.9624121808, diagonal formula 1683.9624121808, rel.err 1.8e-15; max_k prod w = 3.6264 <= (2tau)^m e^(2m tau) = 32.2315
+(C) Lemma D: lambda_min of Cov((F, grad F)(y_i))_i, m = 2
+  cube L=12 D= 625 single point 0.3611; full grids: s=3:0.000(3n/D=3.00) s=4:0.000(3n/D=1.56) s=5:0.000(3n/D=1.08) s=6:0.162(3n/D=0.69) s=7:0.104(3n/D=0.48) s=8:0.073(3n/D=0.39) s=10:0.157(3n/D=0.24) s=12:0.267(3n/D=0.17)
+  cube L=24 D=2401 single point 0.3472; full grids: s=3:0.000(3n/D=3.12) s=4:0.000(3n/D=1.71) s=5:0.000(3n/D=1.12) s=6:0.000(3n/D=0.78) s=7:0.120(3n/D=0.55) s=8:0.075(3n/D=0.40) s=10:0.197(3n/D=0.28) s=12:0.268(3n/D=0.18)
+  ball L=12 D= 441 single point 0.2437; full grids: s=3:0.000(3n/D=4.25) s=4:0.000(3n/D=2.20) s=5:0.000(3n/D=1.53) s=6:0.000(3n/D=0.98) s=7:0.118(3n/D=0.68) s=8:0.100(3n/D=0.55) s=10:0.139(3n/D=0.33) s=12:0.122(3n/D=0.24)
+  ball L=24 D=1793 single point 0.2477; full grids: s=3:0.000(3n/D=4.18) s=4:0.000(3n/D=2.29) s=5:0.000(3n/D=1.51) s=6:0.000(3n/D=1.05) s=7:0.059(3n/D=0.74) s=8:0.098(3n/D=0.54) s=10:0.166(3n/D=0.38) s=12:0.120(3n/D=0.24)
+  adversarial search, cube, L=24, 24 points, 6x250 steps: min lambda_min s=3:0.0000 s=4:0.0120 s=6:0.1263 s=8:0.1762
+  adversarial search, ball, L=24, 24 points, 6x250 steps: min lambda_min s=3:0.0000 s=4:0.0004 s=6:0.0916 s=8:0.1418
+(D) Remark 6.2 with eps = 5^{-n}, L = n (smallest admissible) and L = 3n
+  n= 4 L=  4: ovals=  1 (0.39n-1= 0.56, n/2-1= 1.0), M_Q=0.8228, |u(0)|=0.00340, (1+log(M_Q/|u(0)|))^2=42.11
+  n= 4 L= 12: ovals=  1 (0.39n-1= 0.56, n/2-1= 1.0), M_Q=0.8210, |u(0)|=0.00340, (1+log(M_Q/|u(0)|))^2=42.08
+  n= 8 L=  8: ovals=  3 (0.39n-1= 2.12, n/2-1= 3.0), M_Q=0.7237, |u(0)|=0.00500, (1+log(M_Q/|u(0)|))^2=35.71
+  n= 8 L= 24: ovals=  3 (0.39n-1= 2.12, n/2-1= 3.0), M_Q=0.7230, |u(0)|=0.00500, (1+log(M_Q/|u(0)|))^2=35.70
+  n=12 L= 12: ovals=  5 (0.39n-1= 3.68, n/2-1= 5.0), M_Q=0.6680, |u(0)|=0.00500, (1+log(M_Q/|u(0)|))^2=34.75
+  n=12 L= 36: ovals=  5 (0.39n-1= 3.68, n/2-1= 5.0), M_Q=0.6678, |u(0)|=0.00500, (1+log(M_Q/|u(0)|))^2=34.75
+  n=16 L= 16: ovals=  7 (0.39n-1= 5.24, n/2-1= 7.0), M_Q=0.6380, |u(0)|=0.00500, (1+log(M_Q/|u(0)|))^2=34.21
+  n=16 L= 48: ovals=  7 (0.39n-1= 5.24, n/2-1= 7.0), M_Q=0.6379, |u(0)|=0.00500, (1+log(M_Q/|u(0)|))^2=34.21
+  n=24 L= 24: ovals= 11 (0.39n-1= 8.36, n/2-1=11.0), M_Q=0.6139, |u(0)|=0.00500, (1+log(M_Q/|u(0)|))^2=33.76
+  n=24 L= 72: ovals= 11 (0.39n-1= 8.36, n/2-1=11.0), M_Q=0.6139, |u(0)|=0.00500, (1+log(M_Q/|u(0)|))^2=33.76
+  n=32 L= 32: ovals= 15 (0.39n-1=11.48, n/2-1=15.0), M_Q=0.6073, |u(0)|=0.00500, (1+log(M_Q/|u(0)|))^2=33.64
+  n=32 L= 96: ovals= 15 (0.39n-1=11.48, n/2-1=15.0), M_Q=0.6074, |u(0)|=0.00500, (1+log(M_Q/|u(0)|))^2=33.64
+  n=40 L= 40: ovals= 19 (0.39n-1=14.60, n/2-1=19.0), M_Q=0.6056, |u(0)|=0.00500, (1+log(M_Q/|u(0)|))^2=33.60
+  n=40 L=120: ovals= 19 (0.39n-1=14.60, n/2-1=19.0), M_Q=0.6056, |u(0)|=0.00500, (1+log(M_Q/|u(0)|))^2=33.60
+  n=60 L= 60: ovals= 29 (0.39n-1=22.40, n/2-1=29.0), M_Q=0.6050, |u(0)|=0.00500, (1+log(M_Q/|u(0)|))^2=33.59
+  n=60 L=180: ovals= 29 (0.39n-1=22.40, n/2-1=29.0), M_Q=0.6050, |u(0)|=0.00500, (1+log(M_Q/|u(0)|))^2=33.59

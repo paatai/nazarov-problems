@@ -1,0 +1,10 @@
+y = [0.  0.  0.7]: chi(y) = 0.5352614285
+  Theta_int = -2.6001632380   predicted  P - (omega/2) chi(y) = -2.6001632380
+  Theta_ext = -4.1261302484   predicted -P - (omega/2) chi(y) = -4.1261302484
+  Theta_int + Theta_ext = -6.7262934863   predicted -omega chi(y) = -6.7262934863
+  Theta_int - Theta_ext = +1.5259670104   predicted 2P = +1.5259670104
+y = [1.5 0.  0. ]: chi(y) = 0.5858319987
+  Theta_int = -1.4010345601   predicted  P - (omega/2) chi(y) = -1.4010345601
+  Theta_ext = -5.9607474527   predicted -P - (omega/2) chi(y) = -5.9607474527
+  Theta_int + Theta_ext = -7.3617820129   predicted -omega chi(y) = -7.3617820129
+  Theta_int - Theta_ext = +4.5597128926   predicted 2P = +4.5597128926

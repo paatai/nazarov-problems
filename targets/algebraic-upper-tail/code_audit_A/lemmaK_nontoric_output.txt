@@ -1,0 +1,40 @@
+# CP^1, O(1), psi = log(1+|z|^2) + eps*chi, eps = 0.02; chi: three C^infty bumps (centres (0.4+0.5j), (0.4-0.5j), 1.3)
+# curvature ratio psi_zzbar/psi_zzbar^FS on |Re|,|Im|<=3: min 0.328, max 3.446 (positive: admissible metric)
+# max eps*chi on R: 0.0074
+(0) eps=0, d=80: max |Gram - I| = 4.91e-12
+length_g(RX) = 3.154891  (Fubini-Study: pi = 3.141593; ratio 1.0042)
+   d=40: Gram built (max |imag FFT| 1.2e-16, cond 1.39e+00)
+   d=80: Gram built (max |imag FFT| 1.3e-16, cond 1.92e+00)
+   d=160: Gram built (max |imag FFT| 1.3e-16, cond 3.57e+00)
+   d=320: Gram built (max |imag FFT| 1.3e-16, cond 1.24e+01)
+
+(1)+(2) diagonal: E|P_v(0)|^2 and max_{|w|=rho} E|P_v(w)|^2, normalised / unnormalised (negative control)
+  v = 0.0
+    d=  40  E|P_v(0)|^2=1.0192   rho=1:    2.895 /  2.90e+00   rho=2:   55.856 /  5.59e+01   rho=3: 4518.298 /  4.52e+03
+    d=  80  E|P_v(0)|^2=1.0027   rho=1:    2.827 /  2.83e+00   rho=2:   62.580 /  6.26e+01   rho=3: 7738.134 /  7.74e+03
+    d= 160  E|P_v(0)|^2=0.9981   rho=1:    2.744 /  2.74e+00   rho=2:   63.245 /  6.32e+01   rho=3: 10631.596 /  1.06e+04
+    d= 320  E|P_v(0)|^2=0.9998   rho=1:    2.722 /  2.72e+00   rho=2:   58.452 /  5.85e+01   rho=3: 11304.224 /  1.13e+04
+  v = 0.4
+    d=  40  E|P_v(0)|^2=1.0536   rho=1:    2.694 /  1.39e+02   rho=2:   38.576 /  4.07e+04   rho=3: 2801.446 /  1.96e+07
+    d=  80  E|P_v(0)|^2=1.0418   rho=1:    2.778 /  8.56e+02   rho=2:   43.312 /  1.71e+06   rho=3: 3442.975 /  6.56e+09
+    d= 160  E|P_v(0)|^2=1.0306   rho=1:    2.881 /  1.10e+04   rho=2:   50.460 /  3.09e+08   rho=3: 4515.804 /  1.92e+13
+    d= 320  E|P_v(0)|^2=1.0174   rho=1:    2.971 /  4.06e+05   rho=2:   59.767 /  4.47e+11   rho=3: 6383.343 /  1.20e+18
+  v = 1.3
+    d=  40  E|P_v(0)|^2=0.9069   rho=1:    1.285 /  3.58e+02   rho=2:    3.718 /  1.11e+05   rho=3:   22.301 /  2.70e+07
+    d=  80  E|P_v(0)|^2=0.9112   rho=1:    1.271 /  4.37e+03   rho=2:    3.489 /  1.62e+07   rho=3:   19.545 /  4.69e+10
+    d= 160  E|P_v(0)|^2=0.9685   rho=1:    1.344 /  1.64e+05   rho=2:    3.583 /  2.07e+10   rho=3:   18.677 /  1.99e+15
+    d= 320  E|P_v(0)|^2=1.0227   rho=1:    1.430 /  2.82e+07   rho=2:    3.883 /  5.76e+14   rho=3:   20.308 /  8.60e+21
+
+(3) off-diagonal, rho=2 torus: identity check (exact because the Gram matrix is real, i.e. h is c_X-invariant)
+    and decay; c_eff = -log(G)/(sqrt(d) d_RX), c_inc = -(log G(d) - log G(d_prev))/((sqrt d - sqrt d_prev) d_RX)
+  v=0.2, v'=0.6, d_RX=0.373:  d=40: G=2.59e+01, c_eff=-1.38, id.err=0e+00; d=80: G=2.05e+01, c_eff=-0.90, c_inc=0.24, id.err=0e+00; d=160: G=8.01e+00, c_eff=-0.44, c_inc=0.68, id.err=0e+00; d=320: G=1.64e-01, c_eff= 0.27, c_inc=1.99, id.err=0e+00
+  v=0.2, v'=1.0, d_RX=0.627:  d=40: G=4.40e+00, c_eff=-0.37, id.err=0e+00; d=80: G=2.59e-01, c_eff= 0.24, c_inc=1.72, id.err=0e+00; d=160: G=4.42e-04, c_eff= 0.97, c_inc=2.74, id.err=0e+00; d=320: G=3.16e-08, c_eff= 1.54, c_inc=2.91, id.err=0e+00
+  v=0.4, v'=1.6, d_RX=0.623:  d=40: G=3.59e-01, c_eff= 0.26, id.err=0e+00; d=80: G=9.09e-03, c_eff= 0.84, c_inc=2.25, id.err=0e+00; d=160: G=4.45e-06, c_eff= 1.56, c_inc=3.30, id.err=0e+00; d=320: G=1.09e-10, c_eff= 2.06, c_inc=3.25, id.err=0e+00
+  v=-0.5, v'=1.3, d_RX=1.410:  d=40: G=2.85e-06, c_eff= 1.43, id.err=0e+00; d=80: G=1.41e-11, c_eff= 1.98, c_inc=3.31, id.err=0e+00; d=160: G=1.01e-17, c_eff= 2.19, c_inc=2.71, id.err=0e+00; d=320: G=1.34e-21, c_eff= 1.91, c_inc=1.21, id.err=0e+00
+
+(4) Kac-Rice mean vs (1/pi) length_g sqrt(d)  [negative control: length_{g_omega} = length_g/sqrt(pi)]
+  d=  40: E N_d = 6.34202, (1/pi) l_g sqrt(d) = 6.35133, ratio = 0.99853, d*(ratio-1) = -0.059;  with g_omega: ratio = 1.7699
+  d=  80: E N_d = 8.96477, (1/pi) l_g sqrt(d) = 8.98213, ratio = 0.99807, d*(ratio-1) = -0.155;  with g_omega: ratio = 1.7690
+  d= 160: E N_d = 12.68643, (1/pi) l_g sqrt(d) = 12.70265, ratio = 0.99872, d*(ratio-1) = -0.204;  with g_omega: ratio = 1.7702
+  d= 320: E N_d = 17.97362, (1/pi) l_g sqrt(d) = 17.96427, ratio = 1.00052, d*(ratio-1) = +0.167;  with g_omega: ratio = 1.7734
+  Fubini-Study check, d=160: E N_d = 12.649111 (Kostlan: sqrt(160) = 12.649111)

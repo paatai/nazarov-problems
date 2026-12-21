@@ -1,0 +1,17 @@
+(1) golden stacks
+   m = 2, F_m =   2, q =    4: log I_1 = 0.8401 ; Lemma 2.4(c) 0.8401 ; Lemma 2.4(d) 1.5332
+   m = 3, F_m =   3, q =    9: log I_1 = 1.9598 ; Lemma 2.4(c) 1.9598 ; Lemma 2.4(d) 3.3461
+   m = 4, F_m =   5, q =   20: log I_1 = 4.6797 ; Lemma 2.4(c) 4.4801 ; Lemma 2.4(d) 6.5595
+   m = 5, F_m =   8, q =   40: log I_1 = 7.8394 ; Lemma 2.4(c) 7.5415 ; Lemma 2.4(d) 10.3141
+   m = 6, F_m =  13, q =   78: log I_1 = 12.1838 ; Lemma 2.4(c) 11.6332 ; Lemma 2.4(d) 15.0990
+   m = 7, F_m =  21, q =  147: log I_1 = 17.1888 ; Lemma 2.4(c) 16.6388 ; Lemma 2.4(d) 20.7977
+   m = 8, F_m =  34, q =  272: log I_1 = 23.3510 ; Lemma 2.4(c) 22.3291 ; Lemma 2.4(d) 27.1811
+   m = 9, F_m =  55, q =  495: log I_1 = 30.0847 ; Lemma 2.4(c) 29.2310 ; Lemma 2.4(d) 34.7761
+(2) Lemma 4.2
+   N < 400: min sigma(g^(N)) / [4 / (sqrt5 (N-1) + 1/2)] = 1.2751 (>= 1 required)
+(3) Section 6 threshold
+   f_alpha(2) = I_1(g^(3)) = 2.518315 ; log((2/3) f_alpha(2)) / log 3 = 0.4716
+(4) tau-Leja continuation through the centre
+   tau = 0.5: smallest admissible radius of x_6 after (1, i, -1, -i, 0) = 0.755 (claim: >= tau)
+   tau = 0.3: smallest admissible radius of x_6 after (1, i, -1, -i, 0) = 0.550 (claim: >= tau)
+   tau = 0.1: smallest admissible radius of x_6 after (1, i, -1, -i, 0) = 0.200 (claim: >= tau)

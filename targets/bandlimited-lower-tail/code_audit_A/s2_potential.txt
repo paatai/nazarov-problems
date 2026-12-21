@@ -1,0 +1,19 @@
+# Round S^2, P = -Delta + c z^2, c = 40.  Window lo <= sqrt(lambda) <= T, T^2 = n(n+1) + c/4 (cluster centre),
+# lo^2 = m(m+1) - m with m = n - round(eta) (between clusters).
+#    n eta         eta      D_T       diag    off_mer    off_par  1/eta+eta/T
+    40 T^0.5      6.62      468    0.05131    0.18097    0.16632       0.3140
+    40 T^0.7     13.62      895    0.02686    0.30996    0.29710       0.4087
+    40 1/2clus    0.62       24    1.00000    1.03347    0.86672       1.6277
+    80 T^0.5      9.56     1407    0.03412    0.13400    0.12402       0.2233
+    80 T^0.7     22.56     3084    0.01557    0.28361    0.27348       0.3244
+    80 1/2clus    0.56       48    1.00000    1.02156    0.91183       1.7910
+   160 T^0.5     13.53     4085    0.02301    0.09536    0.08939       0.1582
+   160 T^0.7     35.53    10069    0.00934    0.23914    0.23388       0.2495
+   160 1/2clus    0.53       94    1.00000    1.02188    0.91617       1.8888
+   320 T^0.5     18.52    11384    0.01651    0.06485    0.06134       0.1118
+   320 T^0.7     57.52    33419    0.00563    0.20085    0.19737       0.1968
+   320 1/2clus    0.52      188    1.00000    0.99910    0.92387       1.9426
+# Controls at n = 160, eta = T^0.5: c = 0 (round sphere: diag must be ~0), and the same window with the
+# top edge between clusters (T^2 = n(n+1) + n), where V's clusters are complete.
+  c=0, centre    D_T=   4312 diag=0.00000 off_mer=0.09479 off_par=0.09479
+  c=40, between  D_T=   4312 diag=0.00000 off_mer=0.10100 off_par=0.10171

@@ -1,0 +1,9 @@
+(1a) Prop E: sum_(l>=4) 3(l+3)e^(-l^2/2) = 7.135e-03  (< 1/2: True)
+(1b) Prop J (gamma): max over L of 6*sum exp(-(|c-c'|/2+10)^2/4) = 5.584e-63  (< 1/2: True)
+(2a) Prop J Step 1: violations for 24<=k<=1e6: 0; k<24 where it fails: [1, 2, 5, 6, 7, 8, 17, 18]
+(2b) Thm 10.2: 2*floor(sqrt(k)/2)^2 <= k/2 violations for k<=1e6: 0
+(3) closed form rel. error 1.3e-15; max ratio to 2(d+2)q^d = 1.0000 (<= 1); (B3) identity at q=1/2 rel. error 0.0e+00
+(4) Lemma H: 1/sqrt2 - sqrt2/4 = 0.35355 (>= 0.35: True)
+(5) Thm B' (iii): max number of squares Q_j^(+2) met by one edge (s=8..40, h<=1/2): 4 (<= 4: True)
+(6) Prop 3.1: grid count vs formula mismatches: 0/204; min(count - (K/2pi - 1/2)) = 0.0833 (>= 1/12 = 0.0833); if the borderline oval is lost (polynomial version): min margin 0.0833 (>= 0)
+(7) Lemma T: (i) violations 0/80; (ii) violations 0/320 (cases with tall components, N > E_2tau: 16; the bound 2(m-1)^2 is far from tight here)

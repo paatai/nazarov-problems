@@ -1,0 +1,52 @@
+Curated by Paata Ivanisvili
+
+# Audit record — target `spike-lower-tail` (N095, twelfth pass, rank 1)
+
+## Constructor A (bc-cf60b105; twelfth pass, rank 1; final 2026-12-21 10:58 PT)
+`constructor_A.md` (md5 0bf476e3…, 771 lines); `code_A/checks.py` (md5 9000bcc4…, 94 lines) with `code_A/checks_output.txt`
+(md5 de062979…, 27 lines).
+STATUS: PROVED (constructor's claim) for Theorem S (a)–(d) and the stretch (e), with Corollary 10.1.
+
+**Setting:** F a centred stationary Gaussian field on ℝ^m, m ≥ 2, spectral measure ρ (finite, symmetric; convention e^{iλ·x}) with
+M_{2+2a} = ∫|λ|^{2+2a}dρ < ∞; S a bounded open set; N_S(R;F) the number of components of Z(F) contained in RS;
+ρ^♯(r) = sup_{|λ|≥1} ρ(B(λ, r)).
+
+**Claims (ledger):**
+- L1: spectral split F = Re(A e^{iλ_0·x}) + G for 0 < r ≤ |λ_0|; A circular with spectrum in B(0, r), E|A(0)|² = 4ρ(B(λ_0, r));
+  G independent of A with spectral measure at most ρ.
+- L2 (Lemma 3.1): deterministic lemma, m ≥ 2: if |a| ≥ t, |∇a| ≤ t|λ_0|/4, |g| ≤ t/4, |∇g| ≤ t|λ_0|/4 on the closure of RS,
+  then |∂_u f| ≥ 0.46t|λ_0| at every zero and no component of Z(Re(a e^{iλ_0·x}) + g) lies in RS (any bounded S).
+- L3: the amplitude event {inf|A| ≥ t, sup|∇A| ≤ t/4} has probability ≥ (3/8)exp(−t²/ρ(B(λ_0, c/R))), uniformly in λ_0 and ρ
+  (regression on A(0), Dudley).
+- L4: sup(|G|, |∇G|) ≤ C_1√(log R) on the closure of RS with probability ≥ ½, uniformly in λ_0 and the removed balls (Borell–TIS,
+  union bound over unit cubes).
+- S(a): P{N_S(R;F) = 0} ≥ ⅛exp(−C log R/ρ^♯(c/R)) for R ≥ R_0; c = c(m, ρ_S); C, R_0 depend only on m, a, ρ_S and upper bounds
+  for M_0, M_2, M_{2+2min(a,1)} (Remark 6.2(v)); the threshold 1 in ρ^♯ can be any λ_min > 0 (Remark 6.2(iii)).
+- S(b): if limsup ρ^♯(r)/(r^m log(1/r)) = ∞ then liminf R^{−m}(−log P{N_S = 0}) = 0; hence a lower tail at speed R^m forces
+  ρ(B(λ, r)) ≤ Cr^m log(1/r) for |λ| ≥ 1 and small r.
+- S(c), (c′): for every ε ∈ (0, m) an explicit even C^∞ density p > 0, bounded on bounded sets, all moments finite, (ρ1)–(ρ4)
+  (via NS16 App. C.2), with −log P{N_S = 0} ≤ CR^ε log R; for every ω(R) → ∞ a density of the same kind with
+  P{N_S = 0} ≥ R^{−ω(R)}.
+- S(d): planar monochromatic waves, every atomless symmetric ν on S¹: P{N_R = 0} ≥ ⅛exp(−C log R/ω*_ν(c/R)) with absolute
+  constants; with Lakshmi Priya's Theorem 1.6 her speed 1/ω_ν(1/R) is sharp up to log R for every atomless ν and every
+  κ ∈ [0, c_NS(ν)) (c_NS(ν) > 0 by NS16 App. C.3); her Theorem 1.8 is the special case √ψ ∈ C⁵ (stronger there: no log R).
+- S(e): for κ > 0, C² paths, (ρ1), (ρ3), any bounded open S: P{N_S(R;F) < κ vol(RS)} ≥ ¼exp(−C_κ log(2+|λ_0|)/ρ(B(λ_0, c/R)))
+  for all R ≥ 1 and |λ_0| ≥ 1 (uses Lemmas 8.1–8.3 of `targets/ns09-lower-tail/constructor_A.md`, verified there).
+- C10.1: m ≥ 2, C² paths, (ρ1)–(ρ3), S convex with 0 ∈ S, a lower tail at speed R^m for one κ > 0 ⟹ ρ = p dλ with p locally
+  bounded and p(λ) ≤ C log(2+|λ|) (with (18)(b) for |λ| ≤ 1).
+- N1 (numerics, evidence only): the elementary inequalities on grids; a planar illustration of L2 (no nodal domain inside the box
+  at the lemma's threshold or at half of it; 29–42 at t = 0).
+- Literature (§11): S(a)–(e) and C10.1 NEW AS FAR AS WE CAN TELL; the lemma techniques are known. Credits: the mechanism to
+  Feldheim–Feldheim–Lakshmi Priya (J. Anal. Math. 158 (2026) 211–232, Proposition 1.1, m = 1, overcrowding); sheet item (18);
+  Hegde (arXiv:2612.12353, Theorem 1.3, Ahlfors-regular case up to (log R)^{m+1}); Lakshmi Priya Theorems 1.6 and 1.8;
+  Kurlberg–Wigman (Adv. Math. 330 (2018), Appendix, atomic case).
+
+**Other notes:** the attack list is §12 (Lemma 3.1; circularity and independence in Lemma 2.1; uniformity in Lemmas 4.1 and 5.1;
+|v_e|² ≥ 0.8A² and the conditional Jacobian moment in §10; the Besicovitch step in C10.1). The proposed sheet text is §13 (Answer-box
+clause, item (N) parts (a)–(e), proof in brief, credit following (22), "Still open" replacement, bibitems FFP26 and KW18 checked
+against Crossref).
+
+**Launched 11:04 PT:** hostile audit A (bc-2b012092) → `audit_hostile_A.md`, `code_audit_A/`; blind reconstruction A, level 1
+(bc-dc5c0378), brief `blind_statements_A.md` (claims P1–P7) → `blind_reconstruction_A.md`, `code_blind_A/`. Both due about 12:50 PT.
+
+**Open:** hostile audit A (bc-2b012092); blind A (bc-dc5c0378).

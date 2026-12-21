@@ -295,7 +295,7 @@ All growth is modest (slope $\lesssim1$). For $\mathbb T$ the values of $n$ are 
 - $\min_{1\le\ell\le20000}P_\ell(\varphi_g)=P_1=1.864$.
 - Every computed value is an exact evaluation up to floating point, so for $q=17711$ there is a configuration with $D/\Delta=1$ and $I_1\ge e^{8.8}>6000$.
 
-**6.4 Separated configurations** (`ckl_sep.py`). Lattice points of $\mathbb Z^2$ in $1\le|z|\le D$ (mutually 1-separated), with the order and $y_q$ optimised by swap annealing:
+**6.4 Separated configurations** (`ckl_sep.py`). *[Superseded 2026-12-20 PT: CKL$_{\rm sep}$ is false on $\overline{\mathbb D}$ for every $\tau$, $A$, $C$; this small lattice search (D ≤ 8) is far from the counterexamples, which are binary Leja blocks stacked on concentric circles. See `AUDIT.md`.]* Lattice points of $\mathbb Z^2$ in $1\le|z|\le D$ (mutually 1-separated), with the order and $y_q$ optimised by swap annealing:
 
 | $D$ (#points) | 2 (12) | 3 (28) | 4 (48) | 6 (112) | 8 (196) |
 |---|---|---|---|---|---|
@@ -357,7 +357,7 @@ Consequences:
    - A *localisation principle* for $I_\tau$ (splitting into dyadic scales around $y_0$ with $O(1)$ cost per scale) would suffice, and would also give ML-2C.
 3. **ML-disc ($\tau$-Leja on $\overline{\mathbb D}$, $\tau<1$; T2 second half).** This is a genuinely two-dimensional CKL$_{\rm sep}$. The lattice search of §6.4 is the relevant evidence.
 
-Evidence for CKL$_{\rm sep}$: Propositions 4.1 and 7.3 (exact on lines and circles); the searches of §6.4 and §6.2 (no exponential growth); the Lebesgue constants of
+*[Superseded 2026-12-20 PT: CKL$_{\rm sep}$ is false in the plane; see `AUDIT.md`.]* Evidence for CKL$_{\rm sep}$: Propositions 4.1 and 7.3 (exact on lines and circles); the searches of §6.4 and §6.2 (no exponential growth); the Lebesgue constants of
 §6.1 on an ellipse and on two discs (slopes $\le0.9$).
 
 Evidence against: none found. The only super-constant growth found at fixed $D/\Delta$ (§6.3) disappears under mutual separation.

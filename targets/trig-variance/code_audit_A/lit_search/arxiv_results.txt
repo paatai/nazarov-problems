@@ -1,0 +1,79 @@
+### all:"trigonometric polynomials" AND all:nodal 7
+   2612.30202v1 2026-12-18 | Roots of random trigonometric polynomials with heavy-tailed coefficients | Jürgen Angst, Paul Mansanarez, Viet-Hung Pham, Guillaume Poly
+   2611.33436v1 2026-11-24 | Quantitative Convergence of the Nodal Length of Random Trigonometric Polynomials | Laure Coutin, Liliana Peralta
+   2112.08247v3 2021-12-15 | Cumulants asymptotics for the zeros counting measure of real Gaussian processes | Louis Gass
+   2005.06389v4 2020-05-13 | Almost sure asymptotics for Riemannian random waves | Louis Gass
+   1912.09928v1 2019-12-20 | Variations on Salem--Zygmund results for random trigonometric polynomials. Application to almost sure nodal asymptotics | Jürgen Angst, Guillaume Poly
+   1610.05360v1 2016-10-17 | Universality of the nodal length of bivariate random trigonometric polynomials | Jürgen Angst, Guillaume Poly, Hung Pham Viet
+   0707.4588v1 2007-07-31 | Probabilistic validation of homology computations for nodal domains | Konstantin Mischaikow, Thomas Wanner
+### all:"trigonometric polynomials" AND all:"connected components" 0
+### all:"trigonometric" AND all:"nodal domains" 1
+   0707.4588v1 2007-07-31 | Probabilistic validation of homology computations for nodal domains | Konstantin Mischaikow, Thomas Wanner
+### all:"nodal domains" AND all:torus AND all:variance 0
+### all:"nodal components" AND all:torus 3
+   2610.23836v1 2026-10-16 | Uniform restriction lower bounds and nongeodesic common nodal curves in integrable systems | Xianchao Wu, Xiao Xiao
+   2111.06810v1 2021-11-12 | Localization properties of high energy eigenfunctions on flat tori | Alberto Enciso, Alba García-Ruiz, Daniel Peralta-Salas
+   1604.00638v2 2016-04-03 | The Number of Nodal Components of Arithmetic Random Waves | Yoni Rozenshein
+### all:"nodal components" AND all:variance 2
+   1910.14622v2 2019-10-31 | Asymptotics for the nodal components of non-identically distributed monochromatic random waves | Alberto Enciso, Daniel Peralta-Salas, Álvaro Romaniega
+   1801.06999v2 2018-01-22 | Expected number of nodal components for cut-off fractional Gaussian fields | Alejandro Rivera
+### all:"number of nodal domains" AND all:fluctuations 2
+   2006.07730v1 2020-06-13 | Fluctuations in the number of nodal domains | Fedor Nazarov, Mikhail Sodin
+   nlin/0305020v1 2003-05-12 | Nodal domains on quantum graphs | Sven Gnutzmann, Uzy Smilansky, Joachim Weber
+### all:"band-limited" AND all:nodal 10
+   2608.12319v1 2026-08-12 | Emergent heavy fermion and superconductivity near Mott transition in twisted bilayer graphene | Ya-Hui Zhang
+   2311.07545v3 2023-11-13 | Optical manifestations and bounds of topological Euler class | Wojciech J. Jankowski, Arthur S. Morris, Adrien Bouhon, F. Nur Ünal
+   2302.01156v2 2023-02-02 | No smooth Phase Transition for the Nodal Length of Band-limited Spherical Random Fields | Anna Paola Todino
+   2102.11689v2 2021-02-23 | Expected nodal volume for non-Gaussian random band-limited functions | Zakhar Kabluchko, Andrea Sartori, Igor Wigman
+   1910.10784v1 2019-10-23 | Direction distribution for nodal components of random band-limited functions on surfaces | Suresh Eswarathasan, Igor Wigman
+   1703.02055v3 2017-03-06 | Quasiparticle interference and resonant states in normal and superconducting line nodal semimetals | Chandan Setty, Philip W. Phillips, Awadhesh Narayan
+   1606.05766v2 2016-06-18 | Volume distribution of nodal domains of random band-limited functions | Dmitry Beliaev, Igor Wigman
+   1510.08500v2 2015-10-28 | Topologies of nodal sets of random band limited functions | Peter Sarnak, Igor Wigman
+   1312.7858v2 2013-12-30 | Topologies of nodal sets of random band limited functions | Peter Sarnak, Igor Wigman
+   cond-mat/0308504v1 2003-08-25 | From nodal liquid to nodal Mottness in a frustrated Hubbard model | J. Hopkinson, K. Le Hur
+### all:"band limited" AND all:"nodal" 10
+   2608.12319v1 2026-08-12 | Emergent heavy fermion and superconductivity near Mott transition in twisted bilayer graphene | Ya-Hui Zhang
+   2311.07545v3 2023-11-13 | Optical manifestations and bounds of topological Euler class | Wojciech J. Jankowski, Arthur S. Morris, Adrien Bouhon, F. Nur Ünal
+   2302.01156v2 2023-02-02 | No smooth Phase Transition for the Nodal Length of Band-limited Spherical Random Fields | Anna Paola Todino
+   2102.11689v2 2021-02-23 | Expected nodal volume for non-Gaussian random band-limited functions | Zakhar Kabluchko, Andrea Sartori, Igor Wigman
+   1910.10784v1 2019-10-23 | Direction distribution for nodal components of random band-limited functions on surfaces | Suresh Eswarathasan, Igor Wigman
+   1703.02055v3 2017-03-06 | Quasiparticle interference and resonant states in normal and superconducting line nodal semimetals | Chandan Setty, Philip W. Phillips, Awadhesh Narayan
+   1606.05766v2 2016-06-18 | Volume distribution of nodal domains of random band-limited functions | Dmitry Beliaev, Igor Wigman
+   1510.08500v2 2015-10-28 | Topologies of nodal sets of random band limited functions | Peter Sarnak, Igor Wigman
+   1312.7858v2 2013-12-30 | Topologies of nodal sets of random band limited functions | Peter Sarnak, Igor Wigman
+   cond-mat/0308504v1 2003-08-25 | From nodal liquid to nodal Mottness in a frustrated Hubbard model | J. Hopkinson, K. Le Hur
+### all:"excursion set" AND all:components AND all:variance 8
+   2612.08914v1 2026-12-05 | The asymptotic distribution of the size of a superthreshold cluster in a non-stationary Gaussian random field | Samuel Davenport
+   2403.17538v2 2024-03-26 | Sojourn functionals of time-dependent $χ^2$-random fields on two-point homogeneous spaces | Alessia Caponera, Maurizia Rossi, María Dolores Ruiz Medina
+   2303.07823v2 2023-03-14 | A covariance formula for the number of excursion set components of Gaussian fields and applications | Dmitry Beliaev, Michael McAuley, Stephen Muirhead
+   2011.02856v1 2020-11-05 | Asymptotic Behaviour of Level Sets of Needlet Random Fields | Radomyra Shevchenko, Anna Paola Todino
+   1908.10708v2 2019-08-28 | Fluctuations of the number of excursion sets of planar Gaussian fields | Dmitry Beliaev, Michael McAuley, Stephen Muirhead
+   1812.07678v1 2018-12-18 | Unexpected Topology of the Temperature Fluctuations in the Cosmic Microwave Background | Pratyush Pranav, Robert J. Adler, Thomas Buchert, Herbert Edelsbrunner
+   1603.09588v2 2016-03-31 | A Quantitative Central Limit Theorem for the Euler-Poincaré Characteristic of Random Spherical Eigenfunctions | Valentina Cammarota, Domenico Marinucci
+   astro-ph/0011293v1 2000-11-15 | Tree structure of the percolating Universe | Stephane Colombi, Dmitry Pogosyan, Tarun Souradeep
+### all:"connected components" AND all:"zero set" AND all:variance AND all:Gaussian 2
+   2006.07730v1 2020-06-13 | Fluctuations in the number of nodal domains | Fedor Nazarov, Mikhail Sodin
+   1801.06999v2 2018-01-22 | Expected number of nodal components for cut-off fractional Gaussian fields | Alejandro Rivera
+### all:"Betti numbers" AND all:random AND all:variance AND all:nodal 1
+   1801.06999v2 2018-01-22 | Expected number of nodal components for cut-off fractional Gaussian fields | Alejandro Rivera
+### all:"random waves" AND all:"nodal domains" AND all:concentration 0
+### all:"arithmetic random waves" AND all:"nodal domains" 0
+### all:"Nazarov-Sodin" AND all:variance 0
+### all:"Nazarov-Sodin constant" 4
+   2208.04208v1 2022-08-08 | On the universality of the Nazarov-Sodin constant | Andrea Sartori
+   1807.10209v2 2018-07-26 | On the number of excursion sets of planar Gaussian fields | Dmitry Beliaev, Michael McAuley, Stephen Muirhead
+   1707.00766v3 2017-07-03 | Variation of the Nazarov-Sodin constant for random plane waves and arithmetic random waves | Par Kurlberg, Igor Wigman
+   1406.7449v2 2014-06-29 | Non-universality of the Nazarov-Sodin constant | Par Kurlberg, Igor Wigman
+### all:"component count" AND all:Gaussian 9
+   2609.14266v1 2026-09-13 | Sharp Norms from Finite Structure: Graph Matrices and Structured Chaoses | Huibo Xu, Shi Fu, Youming Qiao, Dacheng Tao
+   2608.00561v1 2026-08-01 | Through the LENS: Local Geometric Decomposition of Vision-Language Model Representations | Shalom Kachko, Raz Lapid, Margarita Vald, Almog Dubin
+   2607.01946v2 2026-07-02 | Second-order fluctuations for a phase transition in random partitions | Jaime Garza, Yizao Wang
+   2511.23228v1 2025-11-28 | SlotFlow: Amortized Trans-Dimensional Inference with Slot-Based Normalizing Flows | Niklas Houba, Giovanni Giarda, Lorenzo Speri
+   2303.07823v2 2023-03-14 | A covariance formula for the number of excursion set components of Gaussian fields and applications | Dmitry Beliaev, Michael McAuley, Stephen Muirhead
+   2012.10302v1 2020-12-18 | Concentration for nodal component count of Gaussian Laplace eigenfunctions | Lakshmi Priya
+   1909.02688v6 2019-09-06 | AutoGMM: Automatic Gaussian Mixture Modeling in Python | Tingshan Liu, Thomas L. Athey, Benjamin D. Pedigo, Joshua T. Vogelstein
+   1709.10424v2 2017-09-29 | Central limit theorem for exponentially quasi-local statistics of spin models on Cayley graphs | Tulasi Ram Reddy, Sreekar Vadlamani, D. Yogeshwaran
+   1506.08191v2 2015-06-26 | Concentration for Poisson functionals: component counts in random geometric graphs | Sascha Bachmann
+### all:"periodic" AND all:"Gaussian field" AND all:"nodal" AND all:"components" 0
+### all:"Riemannian random waves" AND all:components 0
+### all:"nodal set" AND all:"connected components" AND all:"variance" 0

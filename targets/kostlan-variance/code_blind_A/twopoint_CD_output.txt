@@ -1,0 +1,23 @@
+Part C: I(rho) = int_0^1 det(Sigma_t)^(-1/2) dt, lambda_2 bound shape, Minkowski majorant (n = 100)
+  m=2 rho=0.3   I=4.498        I*rho^(m-1)=1.3494     I/(1+l2^-(m-1)/2)=1.017     Mink=11.602       Mink*rho^(m-1)=3.4807
+  m=2 rho=0.1   I=13.212       I*rho^(m-1)=1.3212     I/(1+l2^-(m-1)/2)=1.193     Mink=70.998       Mink*rho^(m-1)=7.0998
+  m=2 rho=0.03  I=43.932       I*rho^(m-1)=1.318      I/(1+l2^-(m-1)/2)=1.273     Mink=526.91       Mink*rho^(m-1)=15.807
+  m=2 rho=0.01  I=131.77       I*rho^(m-1)=1.3177     I/(1+l2^-(m-1)/2)=1.298     Mink=3287.4       Mink*rho^(m-1)=32.874
+  m=3 rho=0.3   I=10.233       I*rho^(m-1)=0.92093    I/(1+l2^-(m-1)/2)=0.8039    Mink=37.997       Mink*rho^(m-1)=3.4197
+  m=3 rho=0.1   I=81.262       I*rho^(m-1)=0.81262    I/(1+l2^-(m-1)/2)=0.7927    Mink=951.66       Mink*rho^(m-1)=9.5166
+  m=3 rho=0.03  I=884.0        I*rho^(m-1)=0.7956     I/(1+l2^-(m-1)/2)=0.7866    Mink=35010.0      Mink*rho^(m-1)=31.509
+  m=3 rho=0.01  I=7936.4       I*rho^(m-1)=0.79364    I/(1+l2^-(m-1)/2)=0.7856    Mink=9.4482e+5    Mink*rho^(m-1)=94.482
+  m=4 rho=0.3   I=26.42        I*rho^(m-1)=0.71334    I/(1+l2^-(m-1)/2)=0.6417    Mink=125.15       Mink*rho^(m-1)=3.379
+  m=4 rho=0.1   I=619.63       I*rho^(m-1)=0.61963    I/(1+l2^-(m-1)/2)=0.6053    Mink=11477.0      Mink*rho^(m-1)=11.477
+  m=4 rho=0.03  I=22563.0      I*rho^(m-1)=0.6092     I/(1+l2^-(m-1)/2)=0.5997    Mink=1.7874e+6    Mink*rho^(m-1)=48.26
+  m=4 rho=0.01  I=6.0828e+5    I*rho^(m-1)=0.60828    I/(1+l2^-(m-1)/2)=0.5991    Mink=1.8024e+8    Mink*rho^(m-1)=180.24
+Part D: int_eps^0.5 rho^(m-1) X(rho) d rho for X = true time integral / Minkowski majorant (n = 100)
+  m=2 eps=0.01   true=0.65988    Minkowski=2.679
+  m=2 eps=0.001  true=0.67126    Minkowski=3.2071
+  m=2 eps=0.0001 true=0.67176    Minkowski=3.4519
+  m=3 eps=0.01   true=0.44461    Minkowski=3.8097
+  m=3 eps=0.001  true=0.45126    Minkowski=5.9848
+  m=3 eps=0.0001 true=0.45127    Minkowski=8.1597
+  m=4 eps=0.01   true=0.34709    Minkowski=5.0342
+  m=4 eps=0.001  true=0.35209    Minkowski=10.304
+  m=4 eps=0.0001 true=0.35196    Minkowski=18.656

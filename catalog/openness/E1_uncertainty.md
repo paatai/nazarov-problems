@@ -28,6 +28,7 @@
     - In general it holds with δ ≍ n^{−1/2}.
     - The method goes back to Voorhoeve's index, M. Voorhoeve, Math. Z. 151 (1976) 277–294, DOI 10.1007/BF01214940.
   - What remains open: 2 ≤ l < Cn when the frequencies are spread over the unit disc (ℓ(Λ) ≫ 1).
+  - Re-check of 2026-12-20 (`catalog/recheck/F.md`): Tijdeman's Theorem 1, (2.2) (restated by M. Waldschmidt, Sém. Théorie des Nombres de Bordeaux 1970–71, exposé 4, Numdam STNB_1971____A4_0) gives, for all real s > 1 and t > 0, at most (1/log s){(n−1)log((st+s+t)/t) + (st+s+2t)RΔ + 1/s} zeros in a disc of radius R; with s = t large this is (1+ε)(n−1) + C(ε)RΔ, so the problem has a positive answer for l ≥ εn (the project's Theorem D is therefore Tijdeman's). Van der Poorten, Enseign. Math. 23 (1977), p. 29 (DOI 10.5169/seals-48918), reports Voorhoeve's δ = 1/8 for l = 1 and n > 4. The open range is 2 ≤ l < εn.
 - Most recent confirmation of openness: No paper restating Problem 1 was found. The Khovanskii–Yakovenko bound (1996, with the √n loss) is the latest general zero count found. None of its 36 OpenAlex citing works addresses this question. All titles were scanned, and "Rolle models in the real and complex world" (2024) and "Sharp zero estimates for trajectories of polynomial vector fields" (2026) were checked on arXiv.
 - Best known results now: any disc of radius r contains at most this many zeros:
   - min{3(n−1) + 4r (Tijdeman), (n−1) + (2r/π)ℓ(Λ) (Khovanskii–Yakovenko)}, where the Khovanskii–Yakovenko term is < (n−1) + 8(√n + 1)r for |λ_k| ≤ 1;
@@ -190,7 +191,7 @@
     - log C/(|E||Σ|) = 2.857, compared with π/2 = 1.571.
   - Upper bound: P005 Theorem 2.2 states the exponent 66. Its proof gives w = inf_{0<α<1}(2/α)log(16e/(π(1−α))) ≈ 10.59, attained at α ≈ 0.81 (my evaluation).
 - Most recent confirmation of openness (corrected version): Recent papers still quote Nazarov's inequality only in the form Ce^{C′|S||Σ|} with unspecified constants:
-  - W. Gan and Y. Yang, "Uncertainty principle on 𝕋^m × ℝ^n", arXiv:2611.11361 (2026): "how to control the size of the constant governing the inequality is more important";
+  - W. Gan and Y. Yang, "Uncertainty principle on 𝕋^m × ℝ^n", arXiv:2611.11361 (2026): "how to control the size of the constant governing the inequality is more important" (§1 of v1, 8 Nov 2026; v2 of 7 Dec 2026 drops the sentence and says "Nazarov in one dimension and Jaming in higher dimensions gave quantitative estimates in terms of the size or geometry of the sets"; re-check of 2026-12-20, `catalog/recheck/F.md`);
   - P. Jaming, "Nazarov's uncertainty principles in higher dimension", J. Approx. Theory 149 (2007) 30–41, arXiv:math/0612367.
   - No sharp exponent for general sets was found anywhere.
 - Best known results now:
@@ -366,6 +367,7 @@
 - Statement: Let X ⊂ L²(T) with ‖·‖_2 ≤ ‖·‖_X, and let {ψ_j} be an orthonormal (or Bessel) system. Is "X is large" equivalent to the following: there is c > 0 such that for every (b_j) ≥ 0 with Σ b_j² = 1 there is f ∈ X, ‖f‖_X = 1, with Σ_j b_j|(f, ψ_j)| ≥ c?
 - Status: STILL OPEN. The author believed it false, and no counterexample was found in the literature.
 - Evidence: none found.
+- Re-check of 2026-12-20 (`catalog/recheck/F.md`): still open. F. Lust-Piquard, J. Funct. Anal. 149 (1997) 352–376, DOI 10.1006/jfan.1997.3111 (Nazarov's reference [4]), last section: Example (c) restates the dual condition as ℓ² ⊂ E₀(X); Proposition 15 and her question (ii) (is N(g) = inf{‖f‖_X : |g| ≤ |f|} equivalent to a norm on finitely supported g) give the per-space form of the project's finite-dimensional question. She neither states nor settles the conjecture.
 - Most recent confirmation of openness: none (no later work found).
 - Best known results now: the forward implication is trivial. The converse holds in every case where largeness is known (P014).
 - Searches done (all 2026-12-06): as for P014-Q1.

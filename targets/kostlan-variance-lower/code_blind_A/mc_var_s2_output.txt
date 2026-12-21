@@ -1,0 +1,17 @@
+Kostlan on S^2, N = #domains - 1, seed 20261221, 2000 samples per n
+    n    Nt     mean N      Var N    Var/n  s.e.(Var/n)   mean/n    sec
+    8    92      3.417      2.454   0.3068       0.0106   0.4272      1
+   16   128      5.454      5.761   0.3600       0.0143   0.3409      2
+   32   182      9.055     11.985   0.3745       0.0116   0.2830      4
+   64   256     16.136     23.943   0.3741       0.0117   0.2521      6
+  128   364     30.110     46.794   0.3656       0.0116   0.2352     14
+
+Kostlan on S^2, N = #domains - 1, seed 20261221, 1500 samples per n
+    n    Nt     mean N      Var N    Var/n  s.e.(Var/n)   mean/n    sec
+  256   512     58.466    103.260   0.4034       0.0142   0.2284     45
+
+Kostlan on S^2, N = #domains - 1, seed 20261221, 2000 samples per n, Nt = 2*ceil(32*sqrt(n))
+    n    Nt     mean N      Var N    Var/n  s.e.(Var/n)   mean/n    sec
+   64   512     16.213     23.892   0.3733       0.0116   0.2533     23
+
+Paired grid check, n=64, 500 polynomials, Nt=2*ceil(16 sqrt n) vs 2*ceil(32 sqrt n): N differs in 0.060 of samples, mean diff -0.080, mean |diff| 0.128

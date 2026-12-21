@@ -1,0 +1,15 @@
+ell = 0.5, R = 10, 20 samples: mean N_gt 1.9, N_lt 0.0, chi 7.8, P_R 6.0, chi_int 4.7, chi_bd 3.2, critical points in D(R) 29.1
+  identity (E)  N_gt - N_lt = chi - P_R      holds in 20/20 samples; failures: []
+  identity (MF) chi = chi_int + chi_bd       holds in 20/20 samples; failures: []
+  pixel components merged along boundary arcs (pixel cuts): 2 in 1 samples
+  samples re-run on the grid of step h/2 after a mismatch at step h (pixel effects): 0 []
+ell = 1.0, R = 10, 20 samples: mean N_gt 3.9, N_lt 0.0, chi 8.8, P_R 4.9, chi_int 6.3, chi_bd 2.4, critical points in D(R) 29.1
+  identity (E)  N_gt - N_lt = chi - P_R      holds in 20/20 samples; failures: []
+  identity (MF) chi = chi_int + chi_bd       holds in 20/20 samples; failures: []
+  pixel components merged along boundary arcs (pixel cuts): 2 in 2 samples
+  samples re-run on the grid of step h/2 after a mismatch at step h (pixel effects): 0 []
+ell = -0.5, R = 10, 20 samples: mean N_gt 0.1, N_lt 2.2, chi -0.7, P_R 1.4, chi_int -4.0, chi_bd 3.3, critical points in D(R) 29.1
+  identity (E)  N_gt - N_lt = chi - P_R      holds in 20/20 samples; failures: []
+  identity (MF) chi = chi_int + chi_bd       holds in 20/20 samples; failures: []
+  pixel components merged along boundary arcs (pixel cuts): 3 in 3 samples
+  samples re-run on the grid of step h/2 after a mismatch at step h (pixel effects): 0 []

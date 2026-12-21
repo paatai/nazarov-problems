@@ -1,0 +1,51 @@
+(R1) <phi_x,phi_y> = (x.y)^n by Monte Carlo under the tilted law at x
+    m=1: done
+    m=2: done
+    m=3: done
+    max |MC - (x.y)^n| / s.e. over all cases = 2.47  (should be O(1))
+    multinomial expansion: max relative error 4.51e-16
+    Gram matrix of conj(z)^alpha/sqrt(alpha!) (MC, N=2000000): max |G - I| = 0.007
+(R2) finite range of the truncation: product chi(kappa_x) chi(kappa_y)
+    m=2 n=  100 r=1.0: delta/(2theta0)=0.90  #z with product != 0:   27881  max product 4.297e-03
+    m=2 n=  100 r=1.0: delta/(2theta0)=0.99  #z with product != 0:     971  max product 5.071e-33
+    m=2 n=  100 r=1.0: delta/(2theta0)=1.01  #z with product != 0:       0  max product 0.000e+00
+    m=2 n=  100 r=1.0: delta/(2theta0)=1.20  #z with product != 0:       0  max product 0.000e+00
+    m=2 n= 1000 r=2.0: delta/(2theta0)=0.90  #z with product != 0:   72722  max product 4.543e-03
+    m=2 n= 1000 r=2.0: delta/(2theta0)=0.99  #z with product != 0:    3404  max product 9.310e-33
+    m=2 n= 1000 r=2.0: delta/(2theta0)=1.01  #z with product != 0:       0  max product 0.000e+00
+    m=2 n= 1000 r=2.0: delta/(2theta0)=1.20  #z with product != 0:       0  max product 0.000e+00
+    m=2 n=10000 r=3.0: delta/(2theta0)=0.90  #z with product != 0:  113459  max product 4.671e-03
+    m=2 n=10000 r=3.0: delta/(2theta0)=0.99  #z with product != 0:    7077  max product 1.308e-32
+    m=2 n=10000 r=3.0: delta/(2theta0)=1.01  #z with product != 0:       0  max product 0.000e+00
+    m=2 n=10000 r=3.0: delta/(2theta0)=1.20  #z with product != 0:       0  max product 0.000e+00
+    m=3 n=  100 r=1.0: delta/(2theta0)=0.90  #z with product != 0:   14952  max product 4.265e-03
+    m=3 n=  100 r=1.0: delta/(2theta0)=0.99  #z with product != 0:     169  max product 1.698e-33
+    m=3 n=  100 r=1.0: delta/(2theta0)=1.01  #z with product != 0:       0  max product 0.000e+00
+    m=3 n=  100 r=1.0: delta/(2theta0)=1.20  #z with product != 0:       0  max product 0.000e+00
+    m=3 n= 1000 r=2.0: delta/(2theta0)=0.90  #z with product != 0:   60564  max product 4.535e-03
+    m=3 n= 1000 r=2.0: delta/(2theta0)=0.99  #z with product != 0:    1176  max product 8.561e-33
+    m=3 n= 1000 r=2.0: delta/(2theta0)=1.01  #z with product != 0:       0  max product 0.000e+00
+    m=3 n= 1000 r=2.0: delta/(2theta0)=1.20  #z with product != 0:       0  max product 0.000e+00
+    m=3 n=10000 r=3.0: delta/(2theta0)=0.90  #z with product != 0:  105756  max product 4.669e-03
+    m=3 n=10000 r=3.0: delta/(2theta0)=0.99  #z with product != 0:    3496  max product 1.070e-32
+    m=3 n=10000 r=3.0: delta/(2theta0)=1.01  #z with product != 0:       0  max product 0.000e+00
+    m=3 n=10000 r=3.0: delta/(2theta0)=1.20  #z with product != 0:       0  max product 0.000e+00
+(R3) Cov F_r(x,y) = <Psi_x,Psi_y> versus (x.y)^n, x.y = cos(tau/sqrt n)
+    n=  100 r=1.0: tau= 0.00: +0.8848 vs 1.0000  tau= 0.50: +0.7476 vs 0.8825  tau= 1.00: +0.4591 vs 0.6060  tau= 2.00: +0.0590 vs 0.1335  tau= 4.02: +0.0000 vs 0.0002  tau= 4.03: +0.0000 vs 0.0002
+    n=  100 r=2.0: tau= 0.00: +0.9997 vs 1.0000  tau= 0.50: +0.8824 vs 0.8825  tau= 1.00: +0.6051 vs 0.6060  tau= 2.00: +0.1331 vs 0.1335  tau= 8.22: +0.0000 vs 0.0000  tau= 8.24: +0.0000 vs 0.0000
+    n=  100 r=3.0: tau= 0.00: +1.0000 vs 1.0000  tau= 0.50: +0.8819 vs 0.8825  tau= 1.00: +0.6068 vs 0.6060  tau= 2.00: +0.1324 vs 0.1335  tau=12.86: +0.0000 vs 0.0000  tau=12.88: +0.0000 vs 0.0000
+    n=10000 r=1.0: tau= 0.00: +0.8827 vs 1.0000  tau= 0.50: +0.7446 vs 0.8825  tau= 1.00: +0.4555 vs 0.6065  tau= 2.00: +0.0576 vs 0.1353  tau= 4.00: +0.0000 vs 0.0003  tau= 4.00: +0.0000 vs 0.0003
+    n=10000 r=2.0: tau= 0.00: +0.9996 vs 1.0000  tau= 0.50: +0.8823 vs 0.8825  tau= 1.00: +0.6059 vs 0.6065  tau= 2.00: +0.1336 vs 0.1353  tau= 7.99: +0.0000 vs 0.0000  tau= 8.01: +0.0000 vs 0.0000
+    n=10000 r=3.0: tau= 0.00: +1.0000 vs 1.0000  tau= 0.50: +0.8824 vs 0.8825  tau= 1.00: +0.6065 vs 0.6065  tau= 2.00: +0.1353 vs 0.1353  tau=12.00: +0.0000 vs 0.0000  tau=12.02: +0.0000 vs 0.0000
+(R4) Var G_r(x) = E_tilted (1-chi(kappa_x))^2
+    m=2 n=    12: r=1,1.5,2,2.5,3 -> 5.00e-02  8.06e-04  1.37e-05  1.55e-07  6.28e-13
+    m=2 n=    50: r=1,1.5,2,2.5,3 -> 6.25e-02  2.17e-03  2.45e-05  3.34e-08  4.61e-15
+    m=2 n=  1000: r=1,1.5,2,2.5,3 -> 6.71e-02  2.87e-03  4.85e-05  2.14e-07  1.29e-10
+    m=2 n=100000: r=1,1.5,2,2.5,3 -> 6.68e-02  2.91e-03  5.14e-05  4.96e-07  1.33e-10
+    m=4 n=    12: r=1,1.5,2,2.5,3 -> 1.76e-01  4.76e-03  8.25e-05  1.09e-06  2.71e-12
+    m=4 n=    50: r=1,1.5,2,2.5,3 -> 2.26e-01  1.35e-02  2.29e-04  1.19e-06  2.22e-11
+    m=4 n=  1000: r=1,1.5,2,2.5,3 -> 2.41e-01  1.86e-02  5.17e-04  4.50e-06  5.61e-09
+    m=4 n=100000: r=1,1.5,2,2.5,3 -> 2.42e-01  1.88e-02  5.05e-04  8.06e-06  7.17e-09
+(R5) Lemma 7.4: |<Phi_x,Phi_y>| <= int|phi_x||phi_y| <= S(n,delta) = sum a^j b^(n-j) <= 3 exp(-n delta^2/(2pi^2))
+    max |Cov G_r(x,y)| / (3 e^(-n delta^2/(2pi^2))) = 0.039;  max int|phi_x||phi_y| / S = 1.003
+EXIT 0

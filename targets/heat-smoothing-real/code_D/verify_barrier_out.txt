@@ -1,0 +1,33 @@
+p=4.0 eps=0.25 C=10.0: J=1 N=16 V=1.31072e+6 d=1.45519e-14 B=16.0 u0=0.00625  dV^3*eps^6/8=1.0
+  Lemma 2.2, j=0: K_j(1,1)*(2j+1)*eps = 0.015625  (must be <= 1)
+  Lemma 2.2, j=1: K_j(1,1)*(2j+1)*eps = 0.046883431  (must be <= 1)
+  Lemma 2.2 worst = 0.046883431
+  admissibility: max LHS/RHS over 200 random P (deg<= 7), q in {2,6,10} = 0.23529411  (must be <= 1)
+  ratio int|a-b|^p dnu/(2^p int|a|^p dmu) = 0.86956522  (bound 1/(1+2/C) = 0.83333333)
+p=4.0 eps=0.1 C=10.0: J=4 N=136 V=3.2e+8 d=2.44141e-19 B=40.0 u0=0.0025  dV^3*eps^6/8=1.0
+  Lemma 2.2, j=0: K_j(1,1)*(2j+1)*eps = 0.0025  (must be <= 1)
+  Lemma 2.2, j=1: K_j(1,1)*(2j+1)*eps = 0.007500014  (must be <= 1)
+  Lemma 2.2, j=2: K_j(1,1)*(2j+1)*eps = 0.012500373  (must be <= 1)
+  Lemma 2.2, j=3: K_j(1,1)*(2j+1)*eps = 0.017503265  (must be <= 1)
+  Lemma 2.2, j=4: K_j(1,1)*(2j+1)*eps = 0.022516795  (must be <= 1)
+  Lemma 2.2 worst = 0.022516795
+  admissibility: max LHS/RHS over 200 random P (deg<= 9), q in {2,6,10} = 0.24390243  (must be <= 1)
+  ratio int|a-b|^p dnu/(2^p int|a|^p dmu) = 0.86956522  (bound 1/(1+2/C) = 0.83333333)
+p=3.0 eps=0.1 C=10.0: J=4 N=136 V=371327.0 d=1.5625e-10 B=40.0 u0=6.25e-6  dV^3*eps^6/8=1.0
+  Lemma 2.2, j=0: K_j(1,1)*(2j+1)*eps = 0.0024999927  (must be <= 1)
+  Lemma 2.2, j=1: K_j(1,1)*(2j+1)*eps = 0.0074999783  (must be <= 1)
+  Lemma 2.2, j=2: K_j(1,1)*(2j+1)*eps = 0.012500236  (must be <= 1)
+  Lemma 2.2, j=3: K_j(1,1)*(2j+1)*eps = 0.017502925  (must be <= 1)
+  Lemma 2.2, j=4: K_j(1,1)*(2j+1)*eps = 0.02251615  (must be <= 1)
+  Lemma 2.2 worst = 0.02251615
+  admissibility: max LHS/RHS over 100 random P (deg<= 9), q in {2,6,10} = 0.24389673  (must be <= 1)
+  ratio int|a-b|^p dnu/(2^p int|a|^p dmu) = 0.85714012  (bound 1/(1+2/C) = 0.83333333)
+p=5.0 eps=0.1 C=10.0: J=4 N=136 V=2.048e+17 d=9.31323e-46 B=40.0 u0=0.0184202  dV^3*eps^6/8=1.0
+  Lemma 2.2, j=0: K_j(1,1)*(2j+1)*eps = 0.0025  (must be <= 1)
+  Lemma 2.2, j=1: K_j(1,1)*(2j+1)*eps = 0.0075000135  (must be <= 1)
+  Lemma 2.2, j=2: K_j(1,1)*(2j+1)*eps = 0.012500361  (must be <= 1)
+  Lemma 2.2, j=3: K_j(1,1)*(2j+1)*eps = 0.017503162  (must be <= 1)
+  Lemma 2.2, j=4: K_j(1,1)*(2j+1)*eps = 0.022516264  (must be <= 1)
+  Lemma 2.2 worst = 0.022516264
+  admissibility: max LHS/RHS over 100 random P (deg<= 9), q in {2,6,10} = 0.24390244  (must be <= 1)
+  ratio int|a-b|^p dnu/(2^p int|a|^p dmu) = 0.87719324  (bound 1/(1+2/C) = 0.83333333)

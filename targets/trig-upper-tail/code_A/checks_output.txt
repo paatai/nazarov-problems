@@ -1,0 +1,17 @@
+(1) cube DFT grid, max |Cov - I|:
+   m=2 L=3: 2.42e-16
+   m=2 L=6: 2.82e-15
+   m=3 L=2: 1.78e-16
+   m=3 L=3: 2.69e-16
+(2) ball grid, max |eig - M^m n_kappa / D|, min and max predicted eigenvalue:
+   m=2 L=6 M=9: err=2.22e-15  min=0.717  max=1.434
+   m=2 L=10.5 M=15: err=4.22e-15  min=0.645  max=1.289
+   m=3 L=4 M=5: err=2.44e-15  min=0.486  max=1.459
+   m=3 L=5.2 M=7: err=3.77e-15  min=0.554  max=1.662
+(3) counterexample to N(F;Q) <= C(1+log(M_Q/|F(x_Q)|))^m (L = 60):
+   n= 4: ovals in box= 1  M_Q=   1.041  |u(0)|=0.00189  (1+log(M_Q/|u(0)|))^2=  53.43  oval width<=1.6e-01
+   n= 8: ovals in box= 3  M_Q=   1.061  |u(0)|=0.00499  (1+log(M_Q/|u(0)|))^2=  40.45  oval width<=8.8e-03
+   n=16: ovals in box= 7  M_Q=   1.078  |u(0)|=0.00500  (1+log(M_Q/|u(0)|))^2=  40.63  oval width<=2.7e-05
+   n=32: ovals in box=15  M_Q=   1.091  |u(0)|=0.00500  (1+log(M_Q/|u(0)|))^2=  40.77  oval width<=2.6e-10
+   n=48: ovals in box=23  M_Q=   1.095  |u(0)|=0.00500  (1+log(M_Q/|u(0)|))^2=  40.82  oval width<=2.5e-15
+   n=60: ovals in box=29  M_Q=   1.097  |u(0)|=0.00500  (1+log(M_Q/|u(0)|))^2=  40.85  oval width<=4.4e-19

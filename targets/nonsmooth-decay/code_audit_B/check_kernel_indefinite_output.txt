@@ -1,0 +1,22 @@
+Kernel of (i w A + I - P0)^{-1}, A = diag(s_n 2^{-n}) indefinite, P0 non-normal with ||P0|| = g
+(P0 = 0, A > 0: sup|t||K| = 1/e = 0.368, sup t^2|K'| = 4/e^2 = 0.541; Hormander integral <= 16/e^2 = 2.17)
+  alternating g=0.25 N= 8: FT check rel.err 8.0e-15 | sup|t||K|  0.414 (rank1 low->all) | sup t^2|K'|  0.610 | sup_s Hormander  0.532 (gauss)
+  alternating g=0.25 N=16: FT check rel.err 4.4e-13 | sup|t||K|  0.413 (gauss) | sup t^2|K'|  0.608 | sup_s Hormander  0.544 (gauss)
+  alternating g=0.25 N=24: FT check rel.err 3.3e-10 | sup|t||K|  0.399 (rank1 low->all) | sup t^2|K'|  0.587 | sup_s Hormander  0.542 (gauss)
+  alternating g=0.25 N=32: FT check rel.err 2.9e-08 | sup|t||K|  0.396 (rank1 low->all) | sup t^2|K'|  0.583 | sup_s Hormander  0.536 (down-shift)
+  alternating g=0.90 N= 8: FT check rel.err 3.7e-15 | sup|t||K|  0.703 (rank1 low->all) | sup t^2|K'|  1.035 | sup_s Hormander  0.859 (down-shift)
+  alternating g=0.90 N=16: FT check rel.err 4.5e-13 | sup|t||K|  0.770 (up-shift) | sup t^2|K'|  1.076 | sup_s Hormander  1.040 (up-shift)
+  alternating g=0.90 N=24: FT check rel.err 3.4e-11 | sup|t||K|  0.791 (down-shift) | sup t^2|K'|  1.100 | sup_s Hormander  1.085 (down-shift)
+  alternating g=0.90 N=32: FT check rel.err 1.0e-08 | sup|t||K|  0.796 (up-shift) | sup t^2|K'|  1.105 | sup_s Hormander  1.100 (down-shift)
+  random      g=0.25 N= 8: FT check rel.err 3.3e-15 | sup|t||K|  0.433 (gauss) | sup t^2|K'|  0.636 | sup_s Hormander  0.493 (up-shift)
+  random      g=0.25 N=16: FT check rel.err 5.2e-13 | sup|t||K|  0.416 (up-shift) | sup t^2|K'|  0.597 | sup_s Hormander  0.523 (down-shift)
+  random      g=0.25 N=24: FT check rel.err 1.2e-10 | sup|t||K|  0.415 (down-shift) | sup t^2|K'|  0.597 | sup_s Hormander  0.554 (down-shift)
+  random      g=0.25 N=32: FT check rel.err 5.4e-08 | sup|t||K|  0.413 (down-shift) | sup t^2|K'|  0.596 | sup_s Hormander  0.541 (gauss)
+  random      g=0.90 N= 8: FT check rel.err 6.7e-15 | sup|t||K|  0.986 (up-shift) | sup t^2|K'|  1.554 | sup_s Hormander  0.992 (up-shift)
+  random      g=0.90 N=16: FT check rel.err 4.3e-13 | sup|t||K|  1.506 (down-shift) | sup t^2|K'|  2.343 | sup_s Hormander  1.527 (down-shift)
+  random      g=0.90 N=24: FT check rel.err 7.4e-11 | sup|t||K|  1.435 (down-shift) | sup t^2|K'|  2.271 | sup_s Hormander  1.449 (down-shift)
+  random      g=0.90 N=32: FT check rel.err 3.7e-08 | sup|t||K|  1.399 (down-shift) | sup t^2|K'|  2.166 | sup_s Hormander  1.406 (down-shift)
+
+real	1m27.414s
+user	1m27.373s
+sys	0m0.025s

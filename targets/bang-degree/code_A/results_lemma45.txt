@@ -1,0 +1,30 @@
+Output of check_lemma45.py (evidence only; [numerical]).
+phi(x) = x/(x + s(1-x)), s = 2/3, kappa = max phi' = phi'(0) = 1.5; A(j) = j log(j+e);
+Psi(x) = 1.4 * int_0^x exp(-4u^2) du; theta = Psi o phi^{-1}; max theta' on [0,1] = 0.9900 (< 1 as required).
+Grid of 401 points x_c in [0,1] (y = phi(x_c)); orders k <= K = 4j checked.
+
+max theta' on [0,1] = 0.9900114816956176
+kappa = 1.5  kappa' = 1.4  nu = 4.0
+j=  10 lam=   25.43 K=  40 E_eff=   0.746 (at k=  12) E/j= 0.075 (j!b_j/lam^j)^(1/j)=1.4908  R_j=1.3837
+j=  20 lam=   62.46 K=  80 E_eff=   1.145 (at k=  23) E/j= 0.057 (j!b_j/lam^j)^(1/j)=1.4727  R_j=1.3908
+j=  40 lam=  150.19 K= 160 E_eff=   1.641 (at k=  44) E/j= 0.041 (j!b_j/lam^j)^(1/j)=1.4559  R_j=1.3974
+j=  80 lam=  353.24 K= 320 E_eff=   2.294 (at k=  87) E/j= 0.029 (j!b_j/lam^j)^(1/j)=1.4430  R_j=1.4022
+j= 120 lam=  577.19 K= 480 E_eff=   2.772 (at k= 129) E/j= 0.023 (j!b_j/lam^j)^(1/j)=1.4371  R_j=1.4043
+j= 160 lam=  814.72 K= 640 E_eff=   3.163 (at k= 170) E/j= 0.020 (j!b_j/lam^j)^(1/j)=1.4336  R_j=1.4055
+(j = 240 overflows in double precision with K = 4j; not used.)
+With K = 3j (no overflow):
+j= 160 K= 480 E_eff=3.1632 (at k= 170) E/j=0.0198 R_j=1.40552
+j= 200 K= 600 E_eff=3.4966 (at k= 212) E/j=0.0175 R_j=1.40632
+j= 240 K= 720 E_eff=3.7877 (at k= 253) E/j=0.0158 R_j=1.40692
+j= 280 K= 840 E_eff=4.0489 (at k= 295) E/j=0.0145 R_j=1.40737
+
+Sensitivity (j, K/j, grid points): E_eff and R_j unchanged to 4 digits.
+40 4.0 1601 E_eff=1.6411 at k=44 R=1.39741
+40 7.0 401 E_eff=1.6410 at k=44 R=1.39742
+80 4.0 1601 E_eff=2.2941 at k=87 R=1.40223
+80 5.0 401 E_eff=2.2940 at k=87 R=1.40223
+
+Reading: with a = M_j lam^{-j} e^{-E_eff}, the function f_j = a Re(i^{-j} e^{i lam theta}) satisfies
+|f_j^{(k)}| <= M_k for all k <= K on the grid, and (f_j o phi)^{(j)}(0) = a j! b_j, so
+(W_j / M_j)^{1/j} >= R_j.  R_j stays at about kappa' = 1.4 while E_eff / j decreases. This is consistent with Lemma 4.5 and
+Corollary 4.6, which predict liminf R_j >= kappa' (the excess (j! b_j / lam^j)^{1/j} - kappa' decays only like 1/log j).

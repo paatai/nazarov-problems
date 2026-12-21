@@ -1,0 +1,146 @@
+
+====================================================================================================
+A1  Example (E3): q(z) = (1+z.z)^(-gamma) on the tube T_tau = {|Im z| < tau}
+====================================================================================================
+gamma= 1.2 tau= 0.50: Re w >= 1-tau^2+|x|^2: True;  max |q|/bound1 = 1.000000;  max bound1/bound2 = 0.851941
+gamma= 1.2 tau= 0.90: Re w >= 1-tau^2+|x|^2: True;  max |q|/bound1 = 1.000000;  max bound1/bound2 = 0.536316
+gamma= 1.2 tau= 0.99: Re w >= 1-tau^2+|x|^2: True;  max |q|/bound1 = 1.000000;  max bound1/bound2 = 0.445690
+gamma= 2.0 tau= 0.50: Re w >= 1-tau^2+|x|^2: True;  max |q|/bound1 = 1.000000;  max bound1/bound2 = 0.765625
+gamma= 2.0 tau= 0.90: Re w >= 1-tau^2+|x|^2: True;  max |q|/bound1 = 1.000000;  max bound1/bound2 = 0.354025
+gamma= 2.0 tau= 0.99: Re w >= 1-tau^2+|x|^2: True;  max |q|/bound1 = 1.000000;  max bound1/bound2 = 0.260049
+gamma= 3.5 tau= 0.50: Re w >= 1-tau^2+|x|^2: True;  max |q|/bound1 = 1.000000;  max bound1/bound2 = 0.626655
+gamma= 3.5 tau= 0.90: Re w >= 1-tau^2+|x|^2: True;  max |q|/bound1 = 1.000000;  max bound1/bound2 = 0.162484
+gamma= 3.5 tau= 0.99: Re w >= 1-tau^2+|x|^2: True;  max |q|/bound1 = 1.000000;  max bound1/bound2 = 0.094699
+z=(0, i*0.9): |q(z)| = 2.7701e+01  (= (1-t^2)^(-gamma) = 2.7701e+01)
+z=(0, i*0.99): |q(z)| = 2.5252e+03  (= (1-t^2)^(-gamma) = 2.5252e+03)
+z=(0, i*0.999): |q(z)| = 2.5025e+05  (= (1-t^2)^(-gamma) = 2.5025e+05)
+z=(0, i*0.9999): |q(z)| = 2.5003e+07  (= (1-t^2)^(-gamma) = 2.5003e+07)
+=> q is singular at z=(0,i): (E3) is in class A exactly for tau<1, as stated.
+
+====================================================================================================
+A2  Remark 1.1 for (E3): hat q(lambda) = int q(x) e^{-i lambda.x} dx
+====================================================================================================
+gamma=2.0: rho=0.5: closed form 2.6019316269e+00, Hankel quadrature 2.6019316163e+00, rel. diff 4.1e-09
+gamma=2.0: rho=2.0: closed form 8.7880325361e-01, Hankel quadrature 8.7880325492e-01, rel. diff 1.5e-09
+gamma=2.0: rho=5.0: closed form 6.3532639434e-02, Hankel quadrature 6.3532639755e-02, rel. diff 5.1e-09
+gamma=2.5: rho=0.5: closed form 1.9054722647e+00, Hankel quadrature 1.9054722647e+00, rel. diff 1.4e-11
+gamma=2.5: rho=2.0: closed form 8.5033666318e-01, Hankel quadrature 8.5033666318e-01, rel. diff 3.9e-12
+gamma=2.5: rho=5.0: closed form 8.4671539170e-02, Hankel quadrature 8.4671539171e-02, rel. diff 9.5e-12
+gamma=3.5: rho=0.5: closed form 1.2067991010e+00, Hankel quadrature 1.2067991010e+00, rel. diff 1.8e-16
+gamma=3.5: rho=2.0: closed form 7.3695844142e-01, Hankel quadrature 7.3695844142e-01, rel. diff 0.0e+00
+gamma=3.5: rho=5.0: closed form 1.2136253948e-01, Hankel quadrature 1.2136253948e-01, rel. diff 5.7e-16
+
+Contour shift (corrected form x -> x+iy): I(1) should equal hat q(lambda) = I(0).
+gamma=2.0 rho=1.0 tau'=0.5: I(1) = +1.8909473328e+00 +0.0e+00i ; hat q = +1.8909473325e+00 ; rel. diff 1.2e-10
+gamma=2.0 rho=3.0 tau'=0.9: I(1) = +3.7846544708e-01 +0.0e+00i ; hat q = +3.7846544708e-01 ; rel. diff 1.0e-11
+gamma=2.0 rho=6.0 tau'=0.9: I(1) = +2.5332289873e-02 +0.0e+00i ; hat q = +2.5332289874e-02 ; rel. diff 9.0e-12
+gamma=3.5 rho=1.0 tau'=0.5: I(1) = +1.0786788598e+00 +5.6e-33i ; hat q = +1.0786788598e+00 ; rel. diff 2.1e-16
+gamma=3.5 rho=3.0 tau'=0.9: I(1) = +4.3794992704e-01 -5.3e-32i ; hat q = +4.3794992704e-01 ; rel. diff 2.5e-16
+gamma=3.5 rho=6.0 tau'=0.9: I(1) = +5.9182945175e-02 +3.3e-34i ; hat q = +5.9182945175e-02 ; rel. diff 4.7e-16
+
+Bound |hat q(lambda)| <= A c_beta e^{-tau'|lambda|} with q in A(tau, (2/(1-tau^2))^gamma, 2 gamma), tau' < tau < 1:
+gamma=1.2 tau=0.5 tau'=0.45: max_rho |hat q| e^(tau' rho)/(A c_beta) = 4.315e-01
+gamma=1.2 tau=0.95 tau'=0.9: max_rho |hat q| e^(tau' rho)/(A c_beta) = 3.730e-02
+gamma=1.2 tau=0.999 tau'=0.99: max_rho |hat q| e^(tau' rho)/(A c_beta) = 3.515e-04
+gamma=2.0 tau=0.5 tau'=0.45: max_rho |hat q| e^(tau' rho)/(A c_beta) = 4.427e-01
+gamma=2.0 tau=0.95 tau'=0.9: max_rho |hat q| e^(tau' rho)/(A c_beta) = 1.304e-02
+gamma=2.0 tau=0.999 tau'=0.99: max_rho |hat q| e^(tau' rho)/(A c_beta) = 1.623e-05
+gamma=3.5 tau=0.5 tau'=0.45: max_rho |hat q| e^(tau' rho)/(A c_beta) = 2.796e-01
+gamma=3.5 tau=0.95 tau'=0.9: max_rho |hat q| e^(tau' rho)/(A c_beta) = 3.224e-03
+gamma=3.5 tau=0.999 tau'=0.99: max_rho |hat q| e^(tau' rho)/(A c_beta) = 1.885e-07
+
+For tau'>1 the weighted transform is unbounded (so the strip width 1 is sharp):
+gamma=2.0 tau'=1.0: hat q(rho) e^(tau' rho) at rho=10,40,160,640: 1.290e+01, 2.513e+01, 4.992e+01, 9.967e+01
+gamma=2.0 tau'=1.05: hat q(rho) e^(tau' rho) at rho=10,40,160,640: 2.128e+01, 1.857e+02, 1.488e+05, 7.870e+15
+gamma=2.0 tau'=1.2: hat q(rho) e^(tau' rho) at rho=10,40,160,640: 9.535e+01, 7.492e+04, 3.942e+15, inf
+
+====================================================================================================
+A3  Lemma P: sum_{y != x} (1+|x-y|)^(-beta) <= S_beta(D) = 64 D^(-beta)/(1-2^(2-beta)), and the b-version
+====================================================================================================
+D=  1.0 beta=2.05: lattice sum (+tail bound) 1.3746e+02, S_beta(D) 1.8788e+03, ratio 0.073 | b=0.5: ratio 0.018 | b=2.0: ratio 0.021 | b=5.0: ratio 0.032
+D=  1.0 beta=2.20: lattice sum (+tail bound) 2.9574e+01, S_beta(D) 4.9440e+02, ratio 0.060 | b=0.5: ratio 0.014 | b=2.0: ratio 0.024 | b=5.0: ratio 0.055
+D=  1.0 beta=2.50: lattice sum (+tail bound) 9.0986e+00, S_beta(D) 2.1851e+02, ratio 0.042 | b=0.5: ratio 0.009 | b=2.0: ratio 0.026 | b=5.0: ratio 0.073
+D=  1.0 beta=3.00: lattice sum (+tail bound) 3.1269e+00, S_beta(D) 1.2800e+02, ratio 0.024 | b=0.5: ratio 0.005 | b=2.0: ratio 0.023 | b=5.0: ratio 0.076
+D=  1.0 beta=4.00: lattice sum (+tail bound) 8.2028e-01, S_beta(D) 8.5333e+01, ratio 0.010 | b=0.5: ratio 0.001 | b=2.0: ratio 0.014 | b=5.0: ratio 0.056
+D=  1.0 beta=8.00: lattice sum (+tail bound) 2.6930e-02, S_beta(D) 6.5016e+01, ratio 0.000 | b=0.5: ratio 0.000 | b=2.0: ratio 0.001 | b=5.0: ratio 0.005
+D=  1.5 beta=2.05: lattice sum (+tail bound) 6.0858e+01, S_beta(D) 8.1828e+02, ratio 0.074 | b=0.5: ratio 0.018 | b=2.0: ratio 0.021 | b=5.0: ratio 0.030
+D=  1.5 beta=2.20: lattice sum (+tail bound) 1.2930e+01, S_beta(D) 2.0262e+02, ratio 0.064 | b=0.5: ratio 0.015 | b=2.0: ratio 0.024 | b=5.0: ratio 0.047
+D=  1.5 beta=2.50: lattice sum (+tail bound) 3.8604e+00, S_beta(D) 7.9294e+01, ratio 0.049 | b=0.5: ratio 0.010 | b=2.0: ratio 0.026 | b=5.0: ratio 0.060
+D=  1.5 beta=3.00: lattice sum (+tail bound) 1.2473e+00, S_beta(D) 3.7926e+01, ratio 0.033 | b=0.5: ratio 0.006 | b=2.0: ratio 0.025 | b=5.0: ratio 0.064
+D=  1.5 beta=4.00: lattice sum (+tail bound) 2.8123e-01, S_beta(D) 1.6856e+01, ratio 0.017 | b=0.5: ratio 0.002 | b=2.0: ratio 0.022 | b=5.0: ratio 0.061
+D=  1.5 beta=8.00: lattice sum (+tail bound) 4.2882e-03, S_beta(D) 2.5368e+00, ratio 0.002 | b=0.5: ratio 0.000 | b=2.0: ratio 0.008 | b=5.0: ratio 0.035
+D=  3.0 beta=2.05: lattice sum (+tail bound) 1.5040e+01, S_beta(D) 1.9760e+02, ratio 0.076 | b=0.5: ratio 0.018 | b=2.0: ratio 0.019 | b=5.0: ratio 0.022
+D=  3.0 beta=2.20: lattice sum (+tail bound) 3.0789e+00, S_beta(D) 4.4097e+01, ratio 0.070 | b=0.5: ratio 0.015 | b=2.0: ratio 0.016 | b=5.0: ratio 0.024
+D=  3.0 beta=2.50: lattice sum (+tail bound) 8.4431e-01, S_beta(D) 1.4017e+01, ratio 0.060 | b=0.5: ratio 0.011 | b=2.0: ratio 0.013 | b=5.0: ratio 0.024
+D=  3.0 beta=3.00: lattice sum (+tail bound) 2.3153e-01, S_beta(D) 4.7407e+00, ratio 0.049 | b=0.5: ratio 0.006 | b=2.0: ratio 0.009 | b=5.0: ratio 0.022
+D=  3.0 beta=4.00: lattice sum (+tail bound) 3.5822e-02, S_beta(D) 1.0535e+00, ratio 0.034 | b=0.5: ratio 0.002 | b=2.0: ratio 0.004 | b=5.0: ratio 0.020
+D=  3.0 beta=8.00: lattice sum (+tail bound) 9.5792e-05, S_beta(D) 9.9094e-03, ratio 0.010 | b=0.5: ratio 0.000 | b=2.0: ratio 0.000 | b=5.0: ratio 0.017
+D= 10.0 beta=2.05: lattice sum (+tail bound) 1.3051e+00, S_beta(D) 1.6745e+01, ratio 0.078 | b=0.5: ratio 0.017 | b=2.0: ratio 0.009 | b=5.0: ratio 0.003
+D= 10.0 beta=2.20: lattice sum (+tail bound) 2.3835e-01, S_beta(D) 3.1195e+00, ratio 0.076 | b=0.5: ratio 0.010 | b=2.0: ratio 0.003 | b=5.0: ratio 0.001
+D= 10.0 beta=2.50: lattice sum (+tail bound) 5.1195e-02, S_beta(D) 6.9099e-01, ratio 0.074 | b=0.5: ratio 0.004 | b=2.0: ratio 0.001 | b=5.0: ratio 0.000
+D= 10.0 beta=3.00: lattice sum (+tail bound) 9.0703e-03, S_beta(D) 1.2800e-01, ratio 0.071 | b=0.5: ratio 0.001 | b=2.0: ratio 0.000 | b=5.0: ratio 0.000
+D= 10.0 beta=4.00: lattice sum (+tail bound) 5.5385e-04, S_beta(D) 8.5333e-03, ratio 0.065 | b=0.5: ratio 0.000 | b=2.0: ratio 0.000 | b=5.0: ratio 0.000
+D= 10.0 beta=8.00: lattice sum (+tail bound) 2.8675e-08, S_beta(D) 6.5016e-07, ratio 0.044 | b=0.5: ratio 0.000 | b=2.0: ratio 0.000 | b=5.0: ratio 0.000
+worst ratio, first inequality: 0.078;  second inequality: 0.076  (must be <= 1)
+
+Jammed random sequential adsorption sets (D-separated), centre point x = nearest point to 0:
+D=1.0 (7822 points) beta=2.2: sum 6.1471e+00 vs S_beta(D) 4.9440e+02, ratio 0.012 (finite box)
+D=1.0 (7822 points) beta=3.0: sum 1.1981e+00 vs S_beta(D) 1.2800e+02, ratio 0.009 (finite box)
+D=1.0 (7822 points) beta=5.0: sum 9.6537e-02 vs S_beta(D) 7.3143e+01, ratio 0.001 (finite box)
+D=2.0 (7769 points) beta=2.2: sum 1.7343e+00 vs S_beta(D) 1.0760e+02, ratio 0.016 (finite box)
+D=2.0 (7769 points) beta=3.0: sum 2.8038e-01 vs S_beta(D) 1.6000e+01, ratio 0.018 (finite box)
+D=2.0 (7769 points) beta=5.0: sum 1.4228e-02 vs S_beta(D) 2.2857e+00, ratio 0.006 (finite box)
+
+====================================================================================================
+A4  Lemma D: sum_i (1+(|x-x_i|-b)_+)^(-beta) <= N_0 Sigma_beta(b);  Lemma Col: P = N_0 (floor(2D)+2)^2 classes suffice
+====================================================================================================
+N0=1 centres                  beta=2.2 b=0.0: max_x sum 2.7422e+01, N0*Sigma_beta(b) 4.2250e+01, ratio 0.649
+N0=1 centres                  beta=2.2 b=0.5: max_x sum 3.0672e+01, N0*Sigma_beta(b) 4.8228e+01, ratio 0.636
+N0=1 centres                  beta=2.2 b=2.0: max_x sum 5.0401e+01, N0*Sigma_beta(b) 9.0099e+01, ratio 0.559
+N0=1 centres                  beta=3.0 b=0.0: max_x sum 3.7161e+00, N0*Sigma_beta(b) 1.4159e+01, ratio 0.262
+N0=1 centres                  beta=3.0 b=0.5: max_x sum 5.8714e+00, N0*Sigma_beta(b) 1.8136e+01, ratio 0.324
+N0=1 centres                  beta=3.0 b=2.0: max_x sum 2.2329e+01, N0*Sigma_beta(b) 5.7392e+01, ratio 0.389
+N0=1 random-interior          beta=2.2 b=0.0: max_x sum 2.7319e+01, N0*Sigma_beta(b) 4.2250e+01, ratio 0.647
+N0=1 random-interior          beta=2.2 b=0.5: max_x sum 3.1525e+01, N0*Sigma_beta(b) 4.8228e+01, ratio 0.654
+N0=1 random-interior          beta=2.2 b=2.0: max_x sum 5.0260e+01, N0*Sigma_beta(b) 9.0099e+01, ratio 0.558
+N0=1 random-interior          beta=3.0 b=0.0: max_x sum 3.4804e+00, N0*Sigma_beta(b) 1.4159e+01, ratio 0.246
+N0=1 random-interior          beta=3.0 b=0.5: max_x sum 6.7969e+00, N0*Sigma_beta(b) 1.8136e+01, ratio 0.375
+N0=1 random-interior          beta=3.0 b=2.0: max_x sum 2.2294e+01, N0*Sigma_beta(b) 5.7392e+01, ratio 0.388
+N0=1 clustered-near-corners   beta=2.2 b=0.0: max_x sum 3.2338e+01, N0*Sigma_beta(b) 4.2250e+01, ratio 0.765
+N0=1 clustered-near-corners   beta=2.2 b=0.5: max_x sum 3.6988e+01, N0*Sigma_beta(b) 4.8228e+01, ratio 0.767
+N0=1 clustered-near-corners   beta=2.2 b=2.0: max_x sum 6.3315e+01, N0*Sigma_beta(b) 9.0099e+01, ratio 0.703
+N0=1 clustered-near-corners   beta=3.0 b=0.0: max_x sum 7.5230e+00, N0*Sigma_beta(b) 1.4159e+01, ratio 0.531
+N0=1 clustered-near-corners   beta=3.0 b=0.5: max_x sum 1.0971e+01, N0*Sigma_beta(b) 1.8136e+01, ratio 0.605
+N0=1 clustered-near-corners   beta=3.0 b=2.0: max_x sum 3.4136e+01, N0*Sigma_beta(b) 5.7392e+01, ratio 0.595
+N0=3 centres                  beta=2.2 b=0.0: max_x sum 8.2265e+01, N0*Sigma_beta(b) 1.2675e+02, ratio 0.649
+N0=3 centres                  beta=2.2 b=0.5: max_x sum 9.2017e+01, N0*Sigma_beta(b) 1.4468e+02, ratio 0.636
+N0=3 centres                  beta=2.2 b=2.0: max_x sum 1.5120e+02, N0*Sigma_beta(b) 2.7030e+02, ratio 0.559
+N0=3 centres                  beta=3.0 b=0.0: max_x sum 1.1148e+01, N0*Sigma_beta(b) 4.2478e+01, ratio 0.262
+N0=3 centres                  beta=3.0 b=0.5: max_x sum 1.7614e+01, N0*Sigma_beta(b) 5.4408e+01, ratio 0.324
+N0=3 centres                  beta=3.0 b=2.0: max_x sum 6.6987e+01, N0*Sigma_beta(b) 1.7218e+02, ratio 0.389
+N0=3 random-interior          beta=2.2 b=0.0: max_x sum 8.1658e+01, N0*Sigma_beta(b) 1.2675e+02, ratio 0.644
+N0=3 random-interior          beta=2.2 b=0.5: max_x sum 9.2988e+01, N0*Sigma_beta(b) 1.4468e+02, ratio 0.643
+N0=3 random-interior          beta=2.2 b=2.0: max_x sum 1.4960e+02, N0*Sigma_beta(b) 2.7030e+02, ratio 0.553
+N0=3 random-interior          beta=3.0 b=0.0: max_x sum 1.0186e+01, N0*Sigma_beta(b) 4.2478e+01, ratio 0.240
+N0=3 random-interior          beta=3.0 b=0.5: max_x sum 1.8777e+01, N0*Sigma_beta(b) 5.4408e+01, ratio 0.345
+N0=3 random-interior          beta=3.0 b=2.0: max_x sum 6.5275e+01, N0*Sigma_beta(b) 1.7218e+02, ratio 0.379
+N0=3 clustered-near-corners   beta=2.2 b=0.0: max_x sum 9.7014e+01, N0*Sigma_beta(b) 1.2675e+02, ratio 0.765
+N0=3 clustered-near-corners   beta=2.2 b=0.5: max_x sum 1.1096e+02, N0*Sigma_beta(b) 1.4468e+02, ratio 0.767
+N0=3 clustered-near-corners   beta=2.2 b=2.0: max_x sum 1.8994e+02, N0*Sigma_beta(b) 2.7030e+02, ratio 0.703
+N0=3 clustered-near-corners   beta=3.0 b=0.0: max_x sum 2.2569e+01, N0*Sigma_beta(b) 4.2478e+01, ratio 0.531
+N0=3 clustered-near-corners   beta=3.0 b=0.5: max_x sum 3.2913e+01, N0*Sigma_beta(b) 5.4408e+01, ratio 0.605
+N0=3 clustered-near-corners   beta=3.0 b=2.0: max_x sum 1.0241e+02, N0*Sigma_beta(b) 1.7218e+02, ratio 0.595
+worst ratio for Lemma D: 0.767 (must be <= 1)
+
+Lemma Col (greedy colouring, classes must be D-separated, at most P classes):
+N0=1 D=1.0: points 2500, max #neighbours within D = 5 (<= P-1 = 15), colours used 4 <= P = 16: True, classes D-separated: True
+N0=1 D=1.7: points 2500, max #neighbours within D = 13 (<= P-1 = 24), colours used 8 <= P = 25: True, classes D-separated: True
+N0=1 D=3.0: points 2500, max #neighbours within D = 33 (<= P-1 = 63), colours used 16 <= P = 64: True, classes D-separated: True
+N0=2 D=1.0: points 5000, max #neighbours within D = 10 (<= P-1 = 31), colours used 7 <= P = 32: True, classes D-separated: True
+N0=2 D=1.7: points 5000, max #neighbours within D = 25 (<= P-1 = 49), colours used 14 <= P = 50: True, classes D-separated: True
+N0=2 D=3.0: points 5000, max #neighbours within D = 64 (<= P-1 = 127), colours used 29 <= P = 128: True, classes D-separated: True
+N0=4 D=1.0: points 10000, max #neighbours within D = 19 (<= P-1 = 63), colours used 11 <= P = 64: True, classes D-separated: True
+N0=4 D=1.7: points 10000, max #neighbours within D = 46 (<= P-1 = 99), colours used 22 <= P = 100: True, classes D-separated: True
+N0=4 D=3.0: points 10000, max #neighbours within D = 128 (<= P-1 = 255), colours used 52 <= P = 256: True, classes D-separated: True
+
+Done.

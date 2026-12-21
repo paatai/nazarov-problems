@@ -1,0 +1,46 @@
+# Lemma K_X numerical check on CP^1, O(1), phi(t)=log(1+t)+a t/(1+t)
+# (1) quadrature vs exact Fubini-Study norms (a=0): max |log n_k - exact|
+d=  50  max abs error = 4.75e-12
+d= 100  max abs error = 4.84e-12
+d= 200  max abs error = 4.89e-12
+d= 400  max abs error = 5.15e-12
+d= 800  max abs error = 5.23e-12
+
+## a = 0.0
+# (2) diagonal, v=1.0: max_{|w|=rho} E|P_v(w)|^2, normalised vs unnormalised weight
+#   d    E|P_v(0)|^2   rho=1: norm / unnorm      rho=2: norm / unnorm      rho=3: norm / unnorm
+   50      1.0200       1.681 /  1.176e+03       7.509 /  1.213e+06      91.698 /  1.044e+09
+  100      1.0100       1.663 /  2.191e+04       7.463 /  4.368e+08      90.082 /  7.526e+12
+  200      1.0050       1.656 /  1.378e+06       7.415 /  1.774e+12      90.441 /  2.040e+18
+  400      1.0025       1.652 /  4.825e+08       7.373 /  2.218e+17      90.027 /  9.362e+25
+  800      1.0012       1.651 /  1.913e+12       7.380 /  3.536e+24      89.310 /  6.135e+36
+# (3) off-diagonal, v=0.3, rho=2: G = max_{|w|=|w'|=2} |E P_v(w) conj P_v'(w')|; c_eff = -log(G)/(sqrt(d)*dist)
+v'=0.5, dist_g=0.172:  d=50: G=2.70e+01, c_eff=-2.71; d=100: G=2.49e+01, c_eff=-1.87; d=200: G=2.07e+01, c_eff=-1.24; d=400: G=1.39e+01, c_eff=-0.76; d=800: G=4.37e+00, c_eff=-0.30
+v'=0.8, dist_g=0.383:  d=50: G=9.77e+00, c_eff=-0.84; d=100: G=4.34e+00, c_eff=-0.38; d=200: G=3.57e-01, c_eff=0.19; d=400: G=1.33e-04, c_eff=1.16; d=800: G=2.85e-13, c_eff=2.66
+v'=1.3, dist_g=0.624:  d=50: G=5.19e-01, c_eff=0.15; d=100: G=3.06e-03, c_eff=0.93; d=200: G=5.21e-09, c_eff=2.16; d=400: G=1.92e-22, c_eff=4.01; d=800: G=5.01e-52, c_eff=6.70
+
+## a = 0.5
+# (2) diagonal, v=1.0: max_{|w|=rho} E|P_v(w)|^2, normalised vs unnormalised weight
+#   d    E|P_v(0)|^2   rho=1: norm / unnorm      rho=2: norm / unnorm      rho=3: norm / unnorm
+   50      1.0224       1.909 /  6.101e+03      12.386 /  2.571e+07     282.935 /  7.302e+10
+  100      1.0112       1.886 /  2.360e+05      12.319 /  3.970e+10     276.516 /  4.594e+15
+  200      1.0056       1.877 /  4.176e+07      12.223 /  1.273e+15     278.709 /  2.733e+22
+  400      1.0028       1.873 /  6.322e+10      12.132 /  2.971e+21     277.056 /  1.005e+32
+  800      1.0014       1.870 /  1.988e+15      12.154 /  2.977e+30     273.881 /  3.270e+45
+# (3) off-diagonal, v=0.3, rho=2: G = max_{|w|=|w'|=2} |E P_v(w) conj P_v'(w')|; c_eff = -log(G)/(sqrt(d)*dist)
+v'=0.5, dist_g=0.201:  d=50: G=1.05e+02, c_eff=-3.28; d=100: G=9.13e+01, c_eff=-2.25; d=200: G=6.63e+01, c_eff=-1.48; d=400: G=3.29e+01, c_eff=-0.87; d=800: G=5.97e+00, c_eff=-0.31
+v'=0.8, dist_g=0.433:  d=50: G=1.99e+01, c_eff=-0.98; d=100: G=5.75e+00, c_eff=-0.40; d=200: G=2.20e-01, c_eff=0.25; d=400: G=9.56e-06, c_eff=1.33; d=800: G=8.12e-17, c_eff=3.03
+v'=1.3, dist_g=0.672:  d=50: G=4.83e-01, c_eff=0.15; d=100: G=1.44e-03, c_eff=0.97; d=200: G=3.39e-10, c_eff=2.29; d=400: G=8.94e-26, c_eff=4.29; d=800: G=2.80e-60, c_eff=7.21
+
+## a = -0.5
+# (2) diagonal, v=1.0: max_{|w|=rho} E|P_v(w)|^2, normalised vs unnormalised weight
+#   d    E|P_v(0)|^2   rho=1: norm / unnorm      rho=2: norm / unnorm      rho=3: norm / unnorm
+   50      1.0224       1.487 /  2.276e+02       4.573 /  5.751e+04      29.859 /  1.498e+07
+  100      1.0112       1.470 /  2.038e+03       4.532 /  4.817e+06      29.417 /  1.236e+10
+  200      1.0056       1.463 /  4.551e+04       4.504 /  2.475e+09      29.384 /  1.525e+14
+  400      1.0028       1.459 /  3.684e+06       4.484 /  1.657e+13      29.272 /  8.728e+19
+  800      1.0014       1.457 /  1.841e+09       4.482 /  4.201e+18      29.132 /  1.151e+28
+# (3) off-diagonal, v=0.3, rho=2: G = max_{|w|=|w'|=2} |E P_v(w) conj P_v'(w')|; c_eff = -log(G)/(sqrt(d)*dist)
+v'=0.5, dist_g=0.137:  d=50: G=7.03e+00, c_eff=-2.01; d=100: G=6.89e+00, c_eff=-1.40; d=200: G=6.63e+00, c_eff=-0.97; d=400: G=6.19e+00, c_eff=-0.66; d=800: G=3.20e+00, c_eff=-0.30
+v'=0.8, dist_g=0.325:  d=50: G=5.15e+00, c_eff=-0.71; d=100: G=3.62e+00, c_eff=-0.40; d=200: G=5.77e-01, c_eff=0.12; d=400: G=1.85e-03, c_eff=0.97; d=800: G=1.00e-09, c_eff=2.25
+v'=1.3, dist_g=0.567:  d=50: G=5.73e-01, c_eff=0.14; d=100: G=6.53e-03, c_eff=0.89; d=200: G=8.03e-08, c_eff=2.04; d=400: G=4.14e-19, c_eff=3.74; d=800: G=8.99e-44, c_eff=6.19

@@ -6,7 +6,7 @@ Counts in this file: STILL OPEN 7, PARTIALLY SOLVED 7, UNCLEAR 2, SOLVED 10 (tot
 
 Changes relative to `ATTRIBUTED_INDEX.md` (12 solved, 4 partial, 9 open, 1 claimed):
 - `fnrz-intersection-body-fixed-periodic`: counted solved, now PARTIALLY SOLVED. Period $m\ge3$ and the twisted case are open (as in `D_convex.md`).
-- `gmn-gelfand-jet-extremal-bound`: solved, now UNCLEAR. The only source is one unrefereed preprint (as in `F_operators_pde.md`, P124-Q1).
+- `gmn-gelfand-jet-extremal-bound`: solved; SOLVED (preprint) again since 2026-12-20, after a complete independent proof check (as in `F_operators_pde.md`, P124-Q1).
 - `jaye-nazarov-reflectionless-rigidity`: open, now PARTIALLY SOLVED (as in `B_riesz.md`, P092-Q2 / P104-Q1).
 - `nazarov-sodin-nodal-component-questions`: open, now PARTIALLY SOLVED. Question 6 is solved for the random plane wave, and Question 2 for short-range fields.
 - `nsv-allocation-maxima-graph`: partial, now STILL OPEN. The attributed note misreads NSV Question 12.6 (as in `C1_random_zeros.md`, P037-Q7).
@@ -173,7 +173,8 @@ Changes relative to `ATTRIBUTED_INDEX.md` (12 solved, 4 partial, 9 open, 1 claim
 - Statement: On a closed smooth surface, cover $M$ by $\sim\lambda$ discs $B_i$ of radius $C\lambda^{-1/2}$, centred on the nodal set of $\varphi_\lambda$ and with bounded overlap.
   - Strong form: $\frac1{\#B_i}\sum_iN(B_i)\le C$. This is equivalent to $\mathcal H^1(Z_{\varphi_\lambda})\le C\sqrt\lambda$.
   - Weak form: at least half of the $B_i$ have $N(B_i)\le C$. This implies quasi-symmetry, $c<|\{\varphi_\lambda>0\}|/|\{\varphi_\lambda<0\}|<C$.
-- Status: STILL OPEN
+- Status: UNCLEAR (re-check of 2026-12-20; was STILL OPEN)
+- Claimed solution (why UNCLEAR): the strong form is equivalent to $\mathcal H^1(Z)\le C\sqrt\lambda$ on surfaces, which an AI-generated unrefereed preprint of 2026-10-06 ("Sharp nodal length on smooth surfaces", DOI 10.83295/hjra-nn68, organizational author) claims to prove; the strong form implies the weak form. See the block P034-Q6 / P067-Q13 / P132-Q3 in `C2_nodal.md`. Not counted under the policy for AI-generated claims.
 - Evidence:
   - Logunov–Malinnikova, Current Developments in Mathematics 2018, arXiv:1908.01639, §3.5, state both forms.
   - Neither form is stated in NPS 2005 itself: its §7.3 (arXiv v2 TeX) contains only the reformulation of Yau's conjecture as "the expectation of the doubling exponent of $f_\lambda$ on a random metric disc of radius $\sim1/\sqrt\lambda$ is bounded". The attribution to Nazarov, Polterovich and Sodin is through Logunov–Malinnikova §3.5.
@@ -278,16 +279,17 @@ Changes relative to `ATTRIBUTED_INDEX.md` (12 solved, 4 partial, 9 open, 1 claim
   - Bowen–Kun–Sabok, arXiv:2106.01988 (v2), Thm 1.4: a bipartite Cayley graph has a factor-of-i.i.d. perfect matching iff $\Gamma$ is not of the form $\mathbb Z\ltimes\Delta$ with $\Delta$ finite normal of odd order.
     - Read literally, the Lyons–Nazarov question therefore has a negative answer.
     - Example: $\mathbb Z\times\mathbb Z/3$ with generators $(1,0)$ and $(1,1)$. The graph is bipartite (2-colour by the parity of the first coordinate) and has no factor-of-i.i.d. perfect matching.
-  - Timár: standard Cayley graphs of $\mathbb Z^d$, $d\ge2$.
+  - Timár: standard Cayley graphs of $\mathbb Z^d$, $d\ge2$ (attribution of the source; complete proofs in Weilacher and in BKS Thm 1.4).
+  - F. Weilacher, Israel J. Math. 263 (2024), arXiv:2104.14646, Thm 2 and Prop. 1: every Cayley graph of a finitely generated abelian group of free rank $\ge2$ has a Borel (hence factor-of-i.i.d.) perfect matching, for every generating set; for $\mathbb Z\times\Delta$ the answer is yes iff $|\Delta|$ is even (recheck of 2026-12-20).
   - The verdict agrees with `G_prob_comb.md`.
 - Most recent confirmation of openness: BKS Question 1.5: "Does every one-ended Cayley graph admit a factor of iid perfect matching a.s.?" None of the 19 citers of BKS since 2025 answers it. The nearest are Kun–Tóth arXiv:2512.17071, Bernshteyn–Bowen–Weilacher arXiv:2606.11558, Murray arXiv:2501.07352, and Bowen–Girão–Jardón-Sánchez–Terlov arXiv:2509.15000.
-- Best known results now: yes for non-amenable groups; a complete characterization in the bipartite case; open for amenable non-bipartite Cayley graphs, e.g. the triangular lattice and other non-bipartite one-ended graphs.
+- Best known results now: yes for non-amenable groups and for abelian groups (every generating set; exceptions exactly $\mathbb Z\times\Delta$ with $|\Delta|$ odd); a complete characterization in the bipartite case; open for non-bipartite Cayley graphs of amenable non-abelian groups, e.g. the kagome lattice (a Cayley graph of the wallpaper group $\langle a,b\mid a^3=b^3=(ab)^3=1\rangle$) and other one-ended examples.
 - Searches done (2026-12-06):
   - OpenAlex citing works of Lyons–Nazarov: 78.
   - OpenAlex citing works of BKS since 2025: 19, rechecked in G.
   - arXiv abstract page of 2106.01988 (v2).
 - Attack assessment: precision=precise (as BKS Question 1.5); tractability in a 2-day intense effort=low-medium; key difficulty=there is no measurable augmenting-path technique for non-bipartite amenable graphings;
-  suggested angle=round a Borel fractional perfect matching (Murray) to an integral one using one-ended factor-of-i.i.d. spanning trees (Bowen–Girão–Jardón-Sánchez–Terlov); start with the triangular lattice.
+  suggested angle=round a Borel fractional perfect matching (Murray) to an integral one using one-ended factor-of-i.i.d. spanning trees (Bowen–Girão–Jardón-Sánchez–Terlov); start with the kagome lattice.
 
 ### ATT-fnrz-intersection-body-fixed-periodic / P068-Q1 / P076-Q1: Fixed and periodic points of the intersection body operator
 - Statement: For $d\ge3$, are ellipsoids the only origin-symmetric star bodies $L$ with $I^mL=TL$ for some $m\ge1$ and $T\in GL(d)$, i.e. the only fixed or periodic points of $I$ modulo $GL(d)$?
@@ -373,7 +375,7 @@ Changes relative to `ATTRIBUTED_INDEX.md` (12 solved, 4 partial, 9 open, 1 claim
 
 ### ATT-gmn-gelfand-jet-extremal-bound / P124-Q1: Sharp $L^\infty$ bound for the extremal solution of the Gelfand turbulent-jet problem
 - Statement: Consider the Gordon–Moroz–Nazarov problem on the unit disc: $-\Delta u-\alpha r\varphi(r)\partial_ru=\lambda\psi(r)f(u)$, with $f$ convex and increasing and $\int^\infty ds/f<\infty$. Does the extremal solution satisfy $u^*_\alpha(0)\le cA$, where $f'(A)=C\log\alpha$, for every admissible $f$, without GMN's extra growth hypotheses? Is there a matching lower bound?
-- Status: UNCLEAR (claimed solved in a single unrefereed preprint)
+- Status: SOLVED (preprint), since 2026-12-20; earlier UNCLEAR (claimed solved in a single unrefereed preprint). Both proofs were checked line by line on 2026-12-20 (`catalog/recheck/second_check_N177.md`), no gap; the work was supervised by Gordon and Nazarov.
 - Evidence:
   - Czemerinski–Mikheyenko–Tannas–Yao, arXiv:2607.22306 (v1, Jul 2026), an REU project that thanks Gordon and Nazarov:
     - Thm 1.1: $u^*_\alpha(0)\le cA$ with $f'(A)=C\log\alpha$, for all admissible $\varphi,\psi,f$ and $\alpha\ge\alpha_0$;

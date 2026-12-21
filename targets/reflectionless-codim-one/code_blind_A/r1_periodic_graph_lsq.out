@@ -1,0 +1,15 @@
+== A(t) = sin t ==
+a=0.0   sigma_min(N=64,128,256) = 1.091e-15, 9.347e-16, 3.113e-15;  minimiser (N=256): min/max = +1.000
+a=0.01  sigma_min(N=64,128,256) = 2.221e-02, 2.221e-02, 2.221e-02;  minimiser (N=256): min/max = +1.000
+a=0.05  sigma_min(N=64,128,256) = 1.110e-01, 1.110e-01, 1.110e-01;  minimiser (N=256): min/max = +0.999
+a=0.1   sigma_min(N=64,128,256) = 2.219e-01, 2.219e-01, 2.219e-01;  minimiser (N=256): min/max = +0.995
+a=0.2   sigma_min(N=64,128,256) = 4.421e-01, 4.421e-01, 4.421e-01;  minimiser (N=256): min/max = +0.980
+a=0.4   sigma_min(N=64,128,256) = 8.710e-01, 8.710e-01, 8.710e-01;  minimiser (N=256): min/max = +0.915
+== A(t) = sin t + 0.5 cos 3t ==
+a=0.0   sigma_min(N=64,128,256) = 1.091e-15, 9.347e-16, 3.113e-15;  minimiser (N=256): min/max = +1.000
+a=0.01  sigma_min(N=64,128,256) = 4.004e-02, 4.004e-02, 4.004e-02;  minimiser (N=256): min/max = +1.000
+a=0.05  sigma_min(N=64,128,256) = 1.999e-01, 1.999e-01, 1.999e-01;  minimiser (N=256): min/max = +0.993
+a=0.1   sigma_min(N=64,128,256) = 3.979e-01, 3.979e-01, 3.979e-01;  minimiser (N=256): min/max = +0.972
+a=0.2   sigma_min(N=64,128,256) = 7.811e-01, 7.811e-01, 7.811e-01;  minimiser (N=256): min/max = +0.890
+a=0.4   sigma_min(N=64,128,256) = 1.460e+00, 1.460e+00, 1.460e+00;  minimiser (N=256): min/max = +0.584
+flat line, h = 1: max |T(h sigma)| = 1.6662412158840194e-15

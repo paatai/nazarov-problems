@@ -1,0 +1,5 @@
+cutoff=ball L=4 n=128 samples=4000 seed=20261222 EN=2.991+-0.019 VarN=1.466+-0.033 VarN/L^2=0.0916+-0.0021 EN/L^2=0.1870 time=5s
+cutoff=ball L=8 n=256 samples=4000 seed=20261222 EN=8.510+-0.039 VarN=6.084+-0.141 VarN/L^2=0.0951+-0.0022 EN/L^2=0.1330 time=22s
+cutoff=ball L=16 n=512 samples=4000 seed=20261222 EN=30.782+-0.080 VarN=25.380+-0.583 VarN/L^2=0.0991+-0.0023 EN/L^2=0.1202 time=94s
+cutoff=ball L=32 n=1024 samples=4000 seed=20261222 EN=120.788+-0.155 VarN=96.135+-2.165 VarN/L^2=0.0939+-0.0021 EN/L^2=0.1180 time=444s
+cutoff=ball L=64 n=2048 samples=2000 seed=20261224 EN=477.994+-0.455 VarN=414.715+-12.867 VarN/L^2=0.1012+-0.0031 EN/L^2=0.1167 time=1082s

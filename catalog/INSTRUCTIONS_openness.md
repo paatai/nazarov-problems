@@ -58,6 +58,9 @@ Never write company names (technology companies, AI labs, their products or emai
 - Refereed publication, or a preprint by established human researchers that is not disputed: SOLVED (say "preprint" if unrefereed).
 - Claims made only in AI-generated / AI-assisted unrefereed preprints, or supported only by machine-checked formalizations without a
   refereed human-readable proof: UNCLEAR (write "claimed solved by ..."). We do not attack such problems either way.
+- Clarification (coordinator, 2026-12-20): an undisputed human-written preprint by students counts under the first bullet
+  when the work was done under the documented supervision of established researchers in the area, and the project has
+  checked all of its proofs line by line in an independent check that found no gap (first applied to N177, P124-Q1).
 
 ## Repository hygiene
 Do not save third-party paper sources (arXiv TeX/PDF downloads) inside the repository except under data/src/ or data/pdf/ (git-ignored); put them in /tmp. Keep data files small (< 1 MB each); do not save large .npy/.npz arrays.

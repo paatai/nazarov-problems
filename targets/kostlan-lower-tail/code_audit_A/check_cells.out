@@ -1,0 +1,26 @@
+(T1) Lemma 8.1 identities and derivative bounds
+    (a) max |y_i(u/sqrt n) - psi(T u)| = 4.79e-16;  (d) max rel |T^-1 T u - u| = 7.11e-15
+    (b) min sv(L) rho0^2 = 1.000000 (>=1),  max sv(L) rho0 = 1.000000 (<=1),  max ||det L| rho0^(m+1) - 1| = 4.19e-11
+    (c) max |D^jT(u0)[h^j]|/j!: j=2 0.0937, j=3 0.0123 (claim <= 1);  divided by n^-(j-1)/2: j=2 0.3248, j=3 0.1481 (<= 1 means the sharper bound holds)
+(T2) Proposition B containment T_j(Q_j) in Bbar(0, sqrt(m) s), s = 16, n >= 256 m
+    m=1: max |T(u0+h)| / (sqrt(m) s) = 0.5000  (claim <= 1)
+    m=2: max |T(u0+h)| / (sqrt(m) s) = 0.4929  (claim <= 1)
+    m=3: max |T(u0+h)| / (sqrt(m) s) = 0.4742  (claim <= 1)
+(C1) Lemma 8.3(a),(b): volumes of the cells
+    m=2 n=  256 K=2 s'=16.000: sum vol_n / (vol(S^m) n^(m/2)/2) = 1.00011;  min vol/lower bound = 10.884 (>=1),  max vol / s^m = 0.524 (<=1)
+    m=2 n= 1000 K=4 s'=15.811: sum vol_n / (vol(S^m) n^(m/2)/2) = 1.00003;  min vol/lower bound = 6.613 (>=1),  max vol / s^m = 0.787 (<=1)
+    m=2 n= 4096 K=8 s'=16.000: sum vol_n / (vol(S^m) n^(m/2)/2) = 1.00001;  min vol/lower bound = 5.177 (>=1),  max vol / s^m = 0.942 (<=1)
+    m=3 n=  256 K=2 s'=16.000: sum vol_n / (vol(S^m) n^(m/2)/2) = 1.00017;  min vol/lower bound = 39.485 (>=1),  max vol / s^m = 0.308 (<=1)
+    m=3 n= 1000 K=4 s'=15.811: sum vol_n / (vol(S^m) n^(m/2)/2) = 1.00004;  min vol/lower bound = 17.307 (>=1),  max vol / s^m = 0.637 (<=1)
+    m=3 n= 4096 K=8 s'=16.000: sum vol_n / (vol(S^m) n^(m/2)/2) = 1.00001;  min vol/lower bound = 11.820 (>=1),  max vol / s^m = 0.888 (<=1)
+(C2) Lemma 8.3(c),(d),(e) for m=2, n=4096, s=16.0
+    t=  0.0: max #neighbours (conservative) =    9, bound A_m(2t/s+2 sqrt m)^m =    130.6
+    t=  1.0: max #neighbours (conservative) =    9, bound A_m(2t/s+2 sqrt m)^m =    142.4
+    t=  4.0: max #neighbours (conservative) =    9, bound A_m(2t/s+2 sqrt m)^m =    180.8
+    t= 10.0: max #neighbours (conservative) =   20, bound A_m(2t/s+2 sqrt m)^m =    271.5
+    t= 30.0: max #neighbours (conservative) =   52, bound A_m(2t/s+2 sqrt m)^m =    706.4
+    r=1.0: greedy colours = 5, bound P = 214.2, valid = True, max degree = 8
+    r=2.0: greedy colours = 11, bound P = 316.9, valid = True, max degree = 17
+    r=4.0: greedy colours = 17, bound P = 582.8, valid = True, max degree = 29
+    row sums sum_k exp(-n delta^2/(2 pi^2)) (with lower bounds for delta): max = 9.8, S_m = 7311.5
+EXIT 0

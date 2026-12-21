@@ -1,0 +1,10 @@
+regenerated 360 examples: 201 non-bipartite, 159 bipartite, 75 bipartite with gcd(P cap [1,7]) = 1 (B's randomized P)
+classes: {'LP': 84, 'non-bipartite': 201, 'bipartite, not LP': 75}
+least odd l in P (certified), over all examples without level parity: {1: 3, 3: 263, 5: 10}
+examples without level parity but gcd(P cap [1,7]) != 1 in B's window: 0
+range one, odd l <= 7 : {'l not in P (odd components)': 12, 'l in P (explicit matching)': 36}
+Theorem 9 criterion confirmed on all 360 examples; time 2.7s
+
+real	0m2.761s
+user	0m2.752s
+sys	0m0.009s

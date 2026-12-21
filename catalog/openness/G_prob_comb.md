@@ -7,9 +7,9 @@
   - claims made only in AI-generated or AI-assisted unrefereed preprints, or supported only by machine-checked formalizations, are UNCLEAR ("claimed solved by …") and are not attacked.
 - Status counts (35 IDs):
   - SOLVED: 5 (P016-Q1, P058-Q5, P061-Q3, P061-Q6, P120-Q3). P120-Q3 rests on an unrefereed, computer-assisted Feb 2026 preprint by established researchers.
-  - PARTIALLY SOLVED: 13 (P047-Q1, P047-Q2, P058-Q1, P061-Q1, P061-Q4, P061-Q5, P066-Q2, P066-Q3, P112-Q1, P120-Q2, P131-Q1, P131-Q3, P142-Q2).
-  - STILL OPEN: 12 (P054-Q1, P058-Q2, P058-Q3, P058-Q4, P117-Q1, P117-Q2, P120-Q4, P121-Q1, P121-Q2, P125-Q2, P131-Q2, P142-Q1).
-  - UNCLEAR: 5 (P061-Q2, P066-Q1, P066-Q4, P120-Q1, P125-Q1). All are claimed solved in unrefereed 2026 work.
+  - PARTIALLY SOLVED: 11 (P047-Q1, P058-Q1, P058-Q2, P058-Q3, P061-Q1, P061-Q4, P112-Q1, P120-Q2, P131-Q1, P131-Q3, P142-Q2).
+  - STILL OPEN: 9 (P054-Q1, P058-Q4, P117-Q1, P117-Q2, P120-Q4, P121-Q1, P121-Q2, P131-Q2, P142-Q1).
+  - UNCLEAR: 10 (P047-Q2, P061-Q2, P061-Q5, P066-Q1, P066-Q2, P066-Q3, P066-Q4, P120-Q1, P125-Q1, P125-Q2). All are claimed solved, wholly or in part, in unrefereed 2026 work. P047-Q2, P061-Q5, P066-Q2 and P066-Q3 moved from PARTIALLY SOLVED, and P125-Q2 from STILL OPEN, in the re-check of 2026-12-20.
 - Borderline case P066-Q4 (global attractor conjecture): the claimed proof is a human preprint by an established researcher (G. Craciun, v3 of Sep 2026) and nobody disputes it. I kept it UNCLEAR because the most recent expert statement (Feliu, Oct 2026) says it still awaits validation. The persistence claim of P066-Q1, which would also imply it, is AI-generated. Reclassify as SOLVED (preprint) if the policy is meant literally; it is not a target either way.
 - Note on P142-Q1: it is open in the literature, but an elementary star-graph argument (sketched in its block, with simulations) appears to answer the literal question negatively.
 
@@ -35,7 +35,7 @@
 - Statement: For α = r + 1 ∈ ℕ and f : [0,1] → [δ, 1−δ] with f^{(r)} in the Zygmund class, are there consistent Bernstein-positive approximations g_n ≤ f ≤ h_n (the conditions of Holtz–Nazarov–Peres) with h_n − g_n ≤ C Δ_n(x)^{α}, Δ_n(x) = max{√(x(1−x)/n), 1/n}, i.e. a factory with P_p(N > n) ≤ C Δ_n(p)^α?
 - Status: PARTIALLY SOLVED. The uniform-in-p version is now characterized for all exponents, including integers. The boundary-adapted envelope Δ_n^α in the integer case is still open.
 - Evidence:
-  - J. Taylor, "Dice enterprises and polynomial approximation: uniform query tails", arXiv:2610.38964 (28 Oct 2026, unrefereed).
+  - J. Taylor, "Dice enterprises and polynomial approximation: uniform query tails", arXiv:2610.38964 (28 Oct 2026, unrefereed; AI assistance disclosed, so not counted as established literature under the policy; noted in the re-check of 2026-12-20).
     - For continuous f with values in (0,1) and every q > 0: some factory has sup_p P_p(N > n) = O(n^{−q}) iff E_k(f) = O(k^{−2q}), where E_k is the error of best uniform polynomial approximation. An oblivious factory attains the bound, and the result extends to dice on simplices.
     - Since f^{(r)} Zygmund implies E_k(f) = O(k^{−(r+1)}), this gives the integer case with the uniform envelope O(n^{−α/2}). That equals Δ_n^α only away from the endpoints; HNP's envelope requires O(n^{−α}) at p ∈ {0, 1}.
     - Taylor says so himself: HNP's envelope "requires faster decay near the endpoints than a uniform power-tail bound". He also counts only input tosses, not fair-coin flips.
@@ -58,7 +58,8 @@
 
 ### P047-Q2: Bernoulli factories with a finite α-th moment of the number of tosses
 - Statement: For α > 0, characterize the f : [0,1] → (0,1) that admit a factory with E_p(N^α) < ∞, pointwise or uniformly in p ∈ [0,1]. The conjectured answer is a Besov-type smoothness condition adapted to Δ_n.
-- Status: PARTIALLY SOLVED (uniform version up to an endpoint, via Taylor 2026); the exact Besov-type characterization is open.
+- Status: UNCLEAR (re-check of 2026-12-20; was PARTIALLY SOLVED: uniform version up to an endpoint, via Taylor 2026).
+- Claimed solution: C. D. Long, "Stopping-time moments of Bernoulli factories", Hexagon preprint 2612.01357v1 (12 Dec 2026), https://hexagonmath.org/abs/2612.01357v1, written in response to this project's manuscript of 8 Dec 2026. Abstract: "We characterize the stopping-time moment budgets attainable by adaptive Bernoulli factories with free auxiliary randomness through inequalities on finitely many target values." It also claims the pointwise failure for the cusp at every non-integer α (Thm 2.1), the necessity half of the project's local conjecture for α < 1 (Prop. 2.4), its failure for α ≥ 1 (Thm 2.2), and the failure of the sufficiency half for every α > 0 (Thm 2.5, Prop. 2.7). The record declares primarily AI-generated text with independent review of the proofs pending; unrefereed. Found by the hostile audit of 2026-12-20 (targets/factory-moments/audit_hostile_B.md §11). Related: the automated Lean archive trureturing (Oct 2026) states the pointwise cusp obstruction for 2α ∉ ℕ; a nonadaptive variant is settled in an AI-generated manuscript of 25 Nov 2026 (targets/factory-moments/ISSUE1_VERDICT.md).
 - Evidence:
   - Taylor, arXiv:2610.38964 (Oct 2026, unrefereed), Theorem 1.1 together with Markov's inequality gives two bounds on the class with sup_p E_p N^α < ∞:
     - it contains every f with E_k(f) = O(k^{−2q}) for some q > α;
@@ -118,7 +119,8 @@
 
 ### P058-Q2: Is μ_a ∗ μ_b absolutely continuous when d_a + d_b > 1 and log b/log a ∉ ℚ?
 - Statement: For 0 < a, b < 1/2 with log 2/log(1/a) + log 2/log(1/b) > 1 and log b/log a ∉ ℚ, is the convolution μ_a ∗ μ_b (λ = 1) of the Cantor–Lebesgue measures absolutely continuous?
-- Status: STILL OPEN.
+- Status: PARTIALLY SOLVED (re-check of 2026-12-20; was STILL OPEN).
+- Re-check of 2026-12-20: P. Shmerkin, "On the exceptional set for absolute continuity of Bernoulli convolutions", Geom. Funct. Anal. 24 (2014), 946–958, DOI 10.1007/s00039-014-0285-4, arXiv:1303.3992, Theorem 1.3: there is E ⊂ (0,1) with dim_H E = 0 such that for homogeneous self-similar systems with SSC, ratios λ1 ∉ E and λ2 with log λ2/log λ1 ∉ Q and similarity dimensions summing to more than 1, μ1 ∗ (S_r μ2) is absolutely continuous (L² fractional derivatives) for every r ≠ 0; "in particular, A(F1) + rA(F2) has positive Lebesgue measure". E is not explicit and contains all Pisot and Salem reciprocals. For C_a, C_b this answers the question whenever a ∉ E or b ∉ E; open for pairs in E × E (all Pisot pairs, e.g. a = 1/4, b = 1/3) and for every explicit pair. Missed on 2026-12-06; found by re-check batch H1 (`catalog/recheck/H1.md`); theorem checked by the coordinator in the arXiv PDF.
 - Evidence:
   - NPS itself: for a = 1/4, b = 1/3 (which satisfy the hypotheses), μ_{1/4} ∗ (S_t)_#μ_{1/3} is singular for a dense G_δ set of t. So no version for all λ holds, and the question at λ = 1 remains.
   - A. Algom, F. Rodriguez Hertz, Z. Wang, "Absolutely continuous convolutions and projections of fractal measures", arXiv:2609.36035 (28 Sep 2026). Absolute continuity holds when the dimensions sum to more than 1, provided one measure is self-conformal and not C²-conjugate to linear. This excludes linear Cantor measures.
@@ -135,7 +137,8 @@
 
 ### P058-Q3: Lebesgue measure of C_a + λC_b (Peres–Shmerkin question) and the Pisot case
 - Statement: (a) For 0 < a, b < 1/2 with d_a + d_b > 1 and log b/log a ∉ ℚ, is Leb(C_a + C_b) > 0? (b) If moreover 1/a and 1/b are Pisot (e.g. a = 1/4, b = 1/3), is there λ ≠ 0 with Leb(C_a + λC_b) = 0?
-- Status: STILL OPEN (both parts).
+- Status: PARTIALLY SOLVED (re-check of 2026-12-20; was STILL OPEN): part (a) holds whenever a ∉ E or b ∉ E; part (b) untouched.
+- Re-check of 2026-12-20: P. Shmerkin, "On the exceptional set for absolute continuity of Bernoulli convolutions", Geom. Funct. Anal. 24 (2014), 946–958, DOI 10.1007/s00039-014-0285-4, arXiv:1303.3992, Theorem 1.3: there is E ⊂ (0,1) with dim_H E = 0 such that for homogeneous self-similar systems with SSC, ratios λ1 ∉ E and λ2 with log λ2/log λ1 ∉ Q and similarity dimensions summing to more than 1, μ1 ∗ (S_r μ2) is absolutely continuous (L² fractional derivatives) for every r ≠ 0; "in particular, A(F1) + rA(F2) has positive Lebesgue measure". E is not explicit and contains all Pisot and Salem reciprocals. Part (a) is answered outside E × E; open for pairs in E × E and every explicit pair beyond the thickness range; part (b) (Pisot pairs, which lie in E × E) unchanged. Missed on 2026-12-06; found by re-check batch H1 (`catalog/recheck/H1.md`); theorem checked by the coordinator in the arXiv PDF.
 - Evidence:
   - Y. Takahashi, "Sums of two homogeneous Cantor sets", Trans. Amer. Math. Soc. (2019), arXiv:1710.10066: arbitrarily small perturbations inside the class of homogeneous Cantor sets create an interval in the sum. The "mysterious region" between dimension > 1 and the thickness condition remains.
   - Newhouse thickness gives an interval when ab/((1−2a)(1−2b)) ≥ 1.
@@ -243,21 +246,23 @@
 - Evidence:
   - E. Csóka, G. Lippner, "Invariant random perfect matchings in Cayley graphs", Groups Geom. Dyn. 11 (2017), arXiv:1211.2374: every Cayley graph of a non-amenable group has an FIID perfect matching.
   - Bowen–Kun–Sabok, arXiv:2106.01988, Theorem 1.4: a bipartite Cayley graph has an FIID perfect matching iff Γ is not of the form ℤ ⋉ Δ with Δ finite normal of odd order. For example, bipartite Cayley graphs of ℤ × C_3 are further exceptions.
-  - Timár: the standard Cayley graphs of ℤ^d, d ≥ 2, have FIID perfect matchings.
+  - Timár: the standard Cayley graphs of ℤ^d, d ≥ 2, have FIID perfect matchings (attribution of the source; the arXiv preprint 0909.1090 states two-colour matching theorems, and complete proofs for the lattices are in Weilacher, BKS Thm 1.4 and Bencs–Hrušková–Tóth Cor. 5.1).
+  - F. Weilacher, "Borel edge colorings for finite-dimensional groups", Israel J. Math. 263 (2024), 737–780, arXiv:2104.14646, Theorem 2 and Proposition 1: abelian groups are settled for every generating set. Free rank ≥ 2: the Borel edge-chromatic number is |S|, so every Cayley graph has a Borel (hence FIID) perfect matching (e.g. the triangular lattice as a Cayley graph of ℤ²). ℤ × Δ: Borel perfect matchings for |Δ| even; for |Δ| odd no Cayley graph has a Baire-measurable perfect matching, and the same parity argument with the mixing of the Bernoulli shift excludes FIID ones (e.g. Cay(ℤ, {±1, ±2})). (Added in the recheck of 2026-12-20; the earlier version of this entry wrongly listed the triangular lattice as open.)
 - Most recent confirmation of openness:
   - BKS Question 1.5: "Does every one-ended Cayley graph admit a factor of iid perfect matching a.s.?"
-  - Recheck of the 19 works citing BKS since 2025 (see `catalog/attributed/lyons-nazarov-factor-iid-perfect-matchings.md`): none answers it. The nearest are Kun–Tóth arXiv:2512.17071, Bernshteyn–Bowen–Weilacher arXiv:2606.11558, Murray arXiv:2501.07352 (fractional perfect matchings) and Bowen–Girão–Jardón-Sánchez–Terlov arXiv:2509.15000 (one-ended FIID spanning trees).
-- Best known results now: yes for non-amenable groups; a complete characterization in the bipartite case; open for amenable non-bipartite Cayley graphs, in particular one-ended ones such as non-bipartite Cayley graphs of ℤ².
+  - Recheck of the 19 works citing BKS since 2025 (see `catalog/attributed/lyons-nazarov-factor-iid-perfect-matchings.md`), and of all 26 OpenAlex citers on 2026-12-20: none answers it. The nearest are Kun–Tóth arXiv:2512.17071, Bernshteyn–Bowen–Weilacher arXiv:2606.11558, Murray arXiv:2501.07352 (fractional perfect matchings) and Bowen–Girão–Jardón-Sánchez–Terlov arXiv:2509.15000 (one-ended FIID spanning trees).
+- Best known results now: yes for non-amenable groups, for abelian groups (every generating set; exceptions exactly ℤ × Δ with |Δ| odd) and in the bipartite case (complete characterization); open for non-bipartite Cayley graphs of amenable non-abelian groups, in particular one-ended ones such as the kagome lattice Cay(⟨a,b | a³ = b³ = (ab)³ = 1⟩, {a^±1, b^±1}) (Bencs–Hrušková–Tóth, Discrete Math. 347 (2024), construct FIID Schreier decorations of it but no perfect matching).
 - Searches done (2026-12-06):
   - OpenAlex citing works of Lyons–Nazarov: 78 listed.
   - OpenAlex citing works of BKS since 2025: 19 (from the attributed note, rechecked).
   - arXiv abstracts of 2210.14300 and 2509.15000.
 - Attack assessment: precision=precise (as BKS Question 1.5); tractability in a 2-day intense effort=low-medium; key difficulty=no measurable augmenting-path technology for non-bipartite amenable graphings;
-  suggested angle=round a Borel fractional perfect matching (Murray 2025) to an integral FIID one using one-ended FIID spanning trees (BGJT 2025). The triangular lattice is a natural first case.
+  suggested angle=round a Borel fractional perfect matching (Murray 2025) to an integral FIID one using one-ended FIID spanning trees (BGJT 2025). The kagome lattice (a Cayley graph of a virtually ℤ² wallpaper group) is a natural first case.
 
 ### P061-Q5: Limiting independence ratio of random regular graphs
 - Statement: For fixed d ≥ 3, determine α_d* = lim α(G_{n,d})/n (in probability), where G_{n,d} is the uniform random d-regular graph on n vertices.
-- Status: PARTIALLY SOLVED (large d solved; small d open).
+- Status: UNCLEAR (re-check of 2026-12-20; was PARTIALLY SOLVED: large d solved, small d open).
+- Claimed solution: D. Goel, "Mézard–Parisi's (2001) Spin-Glass Formula Holds and Gives Exact Max-Cut on Random Regular Graphs", Hexagon preprint 2612.02323v1 (15 Dec 2026), https://hexagonmath.org/abs/2612.02323v1; Zenodo DOI 10.5281/zenodo.25230913 (v2, 17 Dec 2026). Thm 1.2(iii): for every fixed d ≥ 3, α*_d equals the variational infimum (1.16); "setting p = 2 determines the exact independence ratio α*(d) ... for every fixed d ≥ 3". Record: "A mix of human-written and AI-generated text"; provenance: "This work was done overwhelmingly by AI models, steered by the author". Unrefereed. Found by re-check batch H1; PDF and record checked by the coordinator.
 - Evidence:
   - J. Ding, A. Sly, N. Sun, "Maximum independent sets on random regular graphs", Acta Math. 217 (2016), arXiv:1310.4787: for d ≥ d_0 the limit equals the explicit 1RSB formula.
   - V. Harangi, "Improved replica bounds for the independence ratio of random regular graphs", arXiv:2204.01353 (v4, Dec 2022): rigorous r-RSB upper bounds for 3 ≤ d ≤ 19.
@@ -304,7 +309,8 @@
 
 ### P066-Q2: Extended Persistence Conjecture (endotactic κ-variable systems)
 - Statement: For every d, is every endotactic network on d species persistent when its rates are κ-variable, κ(t) ∈ (η, 1/η)^R piecewise differentiable?
-- Status: PARTIALLY SOLVED (proved for subclasses; open in general for d ≥ 3).
+- Status: UNCLEAR (re-check of 2026-12-20; was PARTIALLY SOLVED: proved for subclasses, open in general for d ≥ 3).
+- Claimed solutions (AI-generated or AI-assisted, unrefereed): T. Correia, Zenodo 10.5281/zenodo.25154257 (13 Dec 2026; "AI-assisted mathematical development, verification, and exposition"), claims constructive quantitative permanence for every finite ordinary endotactic mass-action network with measurable rates in a fixed positive interval, in every dimension; M. Mislan, Zenodo 10.5281/zenodo.23442568 (17 Oct 2026; Hexagon 2610.00321v1, "Primarily AI-generated text"), now with a claimed machine-checked formalization; K. Hu, Zenodo 10.5281/zenodo.25106401 (12 Dec 2026; human–AI collaboration), bounded trajectories only. Treated as N199 (P066-Q1). Found by re-check batch H1; records checked by the coordinator.
 - Evidence:
   - The paper itself (Craciun–Nazarov–Pantea, SIAM J. Appl. Math. 73 (2013)): d = 2.
   - M. Gopalkrishnan, E. Miller, A. Shiu, "A geometric approach to the global attractor conjecture", SIAM J. Appl. Dyn. Syst. 13 (2014), arXiv:1305.5303: strongly endotactic κ-variable ("tempered") networks are permanent, hence persistent, in every dimension.
@@ -320,7 +326,8 @@
 
 ### P066-Q3: Extended Permanence Conjecture (endotactic κ-variable mass-action / power-law systems)
 - Statement: In the setting of P066-Q2, is there for every stoichiometric compatibility class Σ an ε > 0 such that every trajectory starting in Σ ∩ ℝ^d_{>0} eventually satisfies ε < c_i(t) < 1/ε for all i? The same is asked for power-law systems with real exponents.
-- Status: PARTIALLY SOLVED (subclasses, as in P066-Q2).
+- Status: UNCLEAR (re-check of 2026-12-20; was PARTIALLY SOLVED: subclasses, as in P066-Q2).
+- Re-check of 2026-12-20 (`catalog/recheck/H2.md`): the full statement (endotactic networks with arbitrary real complexes and measurable rates bounded above and away from 0, which covers the κ-variable and power-law versions) is claimed by M. Mislan (Zenodo DOI 10.5281/zenodo.23442568, Oct 2026; Hexagon 2610.00321v1, labelled primarily AI-generated; a Lean 4 formalization registered on 9 Oct 2026 in a public registry of machine-checked proofs) and, in a constructive quantitative form, by T. Correia (Zenodo DOI 10.5281/zenodo.25154258, 13 Dec 2026, AI-assisted, "Independent human specialist peer review remains pending"). Related: K. Hu (Zenodo DOI 10.5281/zenodo.25106402, 12 Dec 2026), persistence of bounded trajectories only. None is refereed; the refereed partial results below stand.
 - Evidence:
   - Craciun–Nazarov–Pantea (2013): d = 2, including power-law systems.
   - Gopalkrishnan–Miller–Shiu (2014): strongly endotactic, all d.
@@ -505,7 +512,8 @@
 
 ### P125-Q2: Heat smoothing conjecture (Mendel–Naor), real-valued case
 - Statement: For each p ∈ (1,∞), are there c, C > 0 such that ‖e^{−tΔ}f‖_p ≤ C e^{−cdt}‖f‖_p for all t ≥ 0, all n ≥ d and all real f on {−1,1}^n with Walsh spectrum in {|S| ≥ d}?
-- Status: STILL OPEN (only weaker versions are known).
+- Status: UNCLEAR (re-check of 2026-12-20; was STILL OPEN: only weaker versions are known).
+- Re-check of 2026-12-20 (`catalog/recheck/H2.md`): S. Heilman, P. Ivanisvili, "Markov–Bernstein inequalities and heat smoothing below L²" (note of 18 Nov 2026; its abstract states that the proofs were produced by AI; no arXiv version or DOI) claims failure for 1 < p < 2 in Gauss space and on the cube. A Hexagon preprint, 2612.03357v2 (17 Dec 2026; primarily AI-generated, no part checked by a human; machine-checked formalization), claims ‖e^{−tΔ}f‖_p ≤ e^{−λt}‖f‖_p with λ = (p−1)d/(256p²L(d)²), L(d) = 1 + ⌊log₂ d⌋, for 2 ≤ p < ∞. Both are unrefereed, so the problem is UNCLEAR and is not attacked further.
 - Evidence:
   - K. Domelevo, P. Durcik, V. Fragkiadaki, O. Klein, D. Oliveira e Silva, L. Slavíková, B. Wróbel, "Dimension-free estimates for low degree functions on the Hamming cube", Studia Math. (2025), arXiv:2401.07699v2, Proposition 1.8.
     - ‖e^{−tΔ}f‖_p ≤ exp(−c(p,ε)td)‖f‖_2^{1−θ}‖f‖_{p_ε}^θ; in particular ‖e^{−tΔ}f‖_p ≤ e^{−ctd}‖f‖_{p+ε} for p ≥ 2.

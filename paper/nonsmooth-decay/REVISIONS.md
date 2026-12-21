@@ -6,6 +6,10 @@ O1–O6). Every required change was made. All optional suggestions were adopted 
 were adopted in a reduced form. Each is listed below, with the reasons. Section, lemma and line references are to the revised paper
 unless stated otherwise.
 
+This first part describes Revision 1 (19 pages). Revision 2, which adds the results for C^1 and C^{1,α} nonlinearities, is described
+at the end, under "Revision 2"; its section, lemma and line numbers refer to the Revision 2 paper. Revision 2.1, the fixes requested by
+paper audits 3 and 4 of Revision 2, follows under "Revision 2.1".
+
 ## Audit 1 — required
 
 - **R1(a), §1.1 (old line 68).** *Asked:* the sentence "For a smooth nonlinearity such as the bilinear model, every bounded solution
@@ -118,3 +122,284 @@ unless stated otherwise.
   changed as described. The other scripts and outputs are unchanged.
 - The mandated acknowledgment is still the last line before the bibliography. No other names of companies, labs or software agents
   appear in any file of this directory.
+
+---
+
+## Revision 2 — C^1 and C^{1,α} nonlinearities (applied 2026-12-21 02:49 PST; acknowledgments corrected 02:55 PST)
+
+Revision 2 adds the verified result of the continuation run on the C^{1,α} threshold and the corrections that came with it. Sources:
+- `targets/nonsmooth-decay/constructor_B.md`: claims B1–B5.
+- `targets/nonsmooth-decay/audit_hostile_B.md`: no mathematical error; attribution fix H1; optional edits in §7 and §9.
+- `targets/nonsmooth-decay/blind_reconstruction_B.md`: D1–D5 VALID with independent proofs. It also contributes the wording issue at
+  old l. 619 (§8.2), an energy-only proof for α > 1/2 (§6.4), and the question of norm versus strong continuity (§8.3).
+- The coordinator verdict in `targets/nonsmooth-decay/AUDIT.md` (2026-12-21 02:13 PT): B1, B2, B3, B4′ and B5 verified. Credit goes to
+  NZ Remark 1.2, NZ Remark 1.4, the 2023 talk abstract, Prüss–Schnaubelt and Benedek–Calderón–Panzone. The open question about the
+  weakest modulus of continuity of DG also comes from this verdict.
+- The two optional points of the audit 1 re-review of Revision 1 (`AUDIT_paper_1.md`, "Optional (not blocking)").
+- The reviser brief for Revision 2: the new section, the open problems and the disclosure sentence.
+
+Line numbers below are those of the Revision 2 main.tex (1010 lines). "Old" line numbers refer to Revision 1 (832 lines).
+
+### New Section 12, "Regularity for C^1 and C^{1,α} nonlinearities" (lines 784–939)
+
+- **What.** The new section is inserted before "Open problems", which becomes Section 13. It introduces the hypothesis (C^1_γ):
+  G ∈ C^1(H; H), with G Fréchet differentiable and DG continuous in the operator norm, G(0) = 0 and sup‖DG‖ ≤ γ.
+  - §12.1. Lemma 12.1 gives bounds on the frozen symbol m_{A,P_0}(ω) = (iωA + I − P_0)^{−1}, with no commutation between A and P_0
+    assumed: ‖m‖ ≤ (1−γ)^{−1}, ‖ωm′‖ ≤ 2(1−γ)^{−2} and ‖ω^2 m″‖ ≤ 8(1−γ)^{−3}. Lemma 12.2 gives the uniform L^p bound
+    C_{p,γ} ≤ C_1(1−γ)^{−3} max{p, (p−1)^{−1}}. Its proof goes through Theorem 8.1: a dyadic decomposition of the symbol, the kernel
+    bounds, the Hörmander condition, and duality via T_{A,P_0}^* = T_{−A,P_0^*}. Lemma 12.3 is the frozen identity v = T_{A,P_0}F.
+  - §12.2. Lemma 12.4 derives the differentiated equation (Ay)′ = −y + Py, where P(t) = DG(x(t)) is norm-continuous and Ay = −x + G(x)
+    is bounded. **Proposition 12.5 is B1:** x′ ∈ L^p_loc for every p < ∞. The proof freezes P on short windows, sums a Neumann series in
+    L^2 ∩ L^p, and concludes by uniqueness in L^2.
+  - §12.3. Lemma 12.6: L^p differences of order β > 1/p give Hölder continuity of order β − 1/p. **Theorem 12.7 is B2:** if DG is
+    α-Hölder on bounded sets, then x ∈ C^1, x′ is locally θ-Hölder for every θ < α, and x is locally Lipschitz.
+  - §12.4. Corollary 12.8 has three parts.
+    - (a) Corollary 10.3 is sharp in the Hölder scale (**B3**).
+    - (b) γ_p^{opt,1} = 1 for every p < ∞, and γ_p^{opt} = 1 for p ≤ 2 (**B4′**).
+    - (c) The case γ = 1 fails, by A = 0 and G = Id (**B5**).
+- **Why and source.** These are constructor B's claims B1–B5, verified in the coordinator verdict of 2026-12-21 02:13 PT. The proofs
+  are written in the style of the paper and reuse Theorem 8.1 (BCP), the proof of Lemma 8.2 (invertibility of I + iωA, duality) and
+  Lemma 2.8 (NZ Lemma 2.3). The paper says that Lemma 12.2 is known in substance. It states Weis's operator-valued Mikhlin theorem
+  [We, Theorem 3.4] with its hypotheses; R-boundedness is automatic in a Hilbert space, as hostile audit B §7 notes. The paper's own
+  proof goes through Theorem 8.1, as for Lemma 8.2, because the uniformity in A and P_0 and the dependence on p and γ are used.
+- **Remarks folded in.**
+  - Remark 12.9(a): a locally Hölder DG suffices, and in particular so does every G ∈ C^2 with γ < 1. Source: hostile audit B, §5.2 and
+    the verdicts on B2 and B3 ("a locally α-Hölder DG suffices"; "can be relaxed to G ∈ C^2"). This gives the C^1_loc part of the case
+    r = 2 of NZ Remark 1.4, with γ < 1 in place of 1/4.
+  - Remark 12.9(b): norm versus strong continuity of DG (blind reconstruction B §8.3). Proposition 12.5 uses norm continuity, and it is
+    not known whether it holds when DG is only strongly continuous. For Theorem 12.7 the distinction does not arise, by the uniform
+    boundedness principle.
+  - Remark 12.9(c): p = ∞ cannot be reached (Corollary 12.8(a)). The curve of Theorem 9.1 is not a solution for any G satisfying
+    (C^1_γ) with γ < 1. Source: blind reconstruction B §8.2.
+  - Remark 12.10: an energy-only proof of x ∈ C^1 for α > 1/2, and the reason the iteration stalls for α ≤ 1/2 (blind reconstruction B
+    §6.4).
+- **Not adopted.** Hostile audit B (§9, verdict on B1) notes that B1 holds locally for every weak L^2_loc solution, bounded or not. The
+  paper treats bounded solutions throughout and takes the continuity of x from Lemma 2.9.
+
+### H1: Lemma 2.9 for every γ < 1 (lines 72, 78, 101, 127, 286–301, 604, 631, 705)
+
+- **Asked.** Hostile audit B, fix H1, and item 3 of the brief. NZ steps 1–2 work for every γ < 1, as the footnote to NZ Remark 1.2 says.
+  Update old lines 101, 127 and 289 and the remark after Theorem 8.3, citing NZ Remark 1.2. A short alternative proof may be included,
+  credited as an alternative.
+- **Done.**
+  - Lemma 2.9 (l. 286) is now stated for (H_γ) with γ < 1. Its proof (l. 290) attributes it to NZ steps 1–2 together with NZ Remark 1.2
+    and its footnote, and lists the changes:
+    - the energy inequalities have −2(1−γ);
+    - ‖AΔ_τx(t)‖ ≤ (1+γ)∫_t^{t+τ}‖x‖ replaces the bound with 2;
+    - NZ Corollary 2.2 is applied to h := AΔ_τx/(2(1−γ)τ) and Δ_τx/τ;
+    - the rate e^{−t} becomes e^{−2(1−γ)t}.
+
+    The case A = 0 is treated separately. These changes were checked against the NZ source (arXiv:2203.14862v1: (2.3), (2.5),
+    Corollary 2.2, and the footnote to Remark 1.2).
+  - Old l. 289 ("only a sketch of the changes is given there. We use Lemma 2.9 only as stated, for γ ≤ 1/4") is replaced by a short
+    alternative proof of the local part x ∈ H^1_loc (l. 293–301). It is credited as an integrated form of the energy argument of NZ that
+    uses only Lemma 2.8, which is how hostile audit B §3.1 describes the constructor's Lemma H.
+  - l. 72 (§1.1) now reads "Steps 1 and 2 of the proof of [NZ, Theorem 1.3] use only (H_{1/4}), and, as noted in [NZ, Remark 1.2], they
+    work for every γ < 1", and it states the conclusion for γ < 1.
+  - l. 101 and l. 127: "for γ ≤ 1/4" becomes "for γ < 1". The pointer "for 1/4 < γ < 1 see the comment after Lemma 2.9" is removed.
+  - The novelty list (l. 176) says that Lemma 2.9 consists of NZ steps 1–2, which work for γ < 1 by NZ Remark 1.2.
+  - Consequence for Theorem 8.3 (l. 604): γ_p := min{1/4, 1/(2C_p)} becomes γ_p := 1/(2C_p). Step 0 needs Lemma 2.9 only for γ ≤ 1/2,
+    since C_p ≥ 1. The same change is made in §1.3 (l. 150) and in Remark 9.3(a) (l. 705). The lower bound c_0/p of Corollary 9.2 is
+    unchanged.
+  - Abstract: "For γ < 1 their argument still shows that bounded solutions lie in H^1_loc and decay exponentially."
+  - l. 78: see "Other changes" below.
+
+### The remark after Theorem 8.3 (old l. 619, now l. 631)
+
+- **Asked.** Item 2 of the brief, blind reconstruction B §8.2, hostile audit B §4.2 and §9, and the coordinator verdict. The sentence
+  "The same proof with G ∈ C^1 and sup‖DG‖ ≤ γ_p gives nothing more, since B(t) is then DG(x(t)), still only a bounded measurable
+  family" gives a wrong reason, because DG(x(t)) is then norm-continuous in t.
+- **Done.** The remark now says the following.
+  - For p = 2 the conclusion holds for every γ < 1, by Lemma 2.9.
+  - For p = ∞ it fails for every γ > 0, by Theorem A, and also for G ∈ C^1, by Corollary 10.3.
+  - The proof uses only that B(t) is measurable with ‖B(t)‖ ≤ γ, and it absorbs the perturbation on the whole line, which needs
+    γ ≤ γ_p.
+  - If G ∈ C^1, then B(t) can be replaced by DG(x(t)), which depends continuously on t in the operator norm. Freezing it on short time
+    intervals gives x′ ∈ L^p_loc for every p < ∞ and every γ < 1 (Proposition 12.5).
+
+### Open problems (Section 13, lines 941–947)
+
+- "Intermediate regularity" is answered and replaced by "The modulus of continuity of DG" (l. 945).
+  - The Hölder case is settled (Theorem 12.7, Corollary 12.8(a)), and continuity alone is not enough (Corollary 10.3).
+  - The question asks for the weakest modulus of continuity of DG that forces all bounded solutions to be locally Lipschitz.
+  - The proof of Theorem 12.7 needs a power modulus: it uses L^p with p < ∞, and Lemma 12.6 requires β > 1/p.
+  - Along the curve of Corollary 10.3, the modulus at x(1) is logarithmic, of order (log(1/r))^{−1/2} (Remark 10.4(b)).
+  - The item asks whether the square-Dini condition ∫_0^{1/2} ω(r)^2 dr/r < ∞ suffices. (log(1/r))^{−1/2} just fails this condition,
+    and (log(1/r))^{−1/2−ε} satisfies it.
+
+  It is stated as a question. Source: item 4 of the brief and the coordinator verdict.
+- "The bilinear model" and "The singular set" are unchanged.
+
+### Abstract and introduction
+
+- Abstract (l. 44): one new sentence on the result ("This is sharp in the Hölder scale: if G ∈ C^1, G(0) = 0 and sup‖DG‖ ≤ γ < 1, then
+  for every A bounded solutions have derivatives in L^p_loc for every p < ∞, and they are C^1 if DG is in addition Hölder continuous on
+  bounded sets."), plus the γ < 1 form of the H^1 statement (H1).
+- §1.3 (l. 150–158).
+  - The dependency sentence now covers Section 12.
+  - γ_p := 1/(2C_p).
+  - The "Third" paragraph now cites Proposition 12.5 (W^{1,p}_loc for every p < ∞ when γ < 1) in place of Lemma 2.9 with 1/4.
+  - A new "Fourth" paragraph summarizes Proposition 12.5, Theorem 12.7 and Corollary 12.8.
+- §1.5, new paragraph (l. 174), on the background of Section 12.
+  - The case r = 2 of NZ Remark 1.4, which NZ state without a separate proof.
+  - The talk abstract [Zu] (K. Zumbrun, Analysis of Fluids and Related Topics seminar, Princeton University, 9 February 2023, joint work
+    with F. Nazarov), cited as an announcement of C^1 regularity for small solutions when |dG| ≤ γ < 1. Read for nonlinearities that
+    are only C^1, the announcement is contradicted by Corollary 10.3, whose solutions are arbitrarily small (hostile audit B §7). The
+    paper says that presumably the smoothness assumptions of NZ are understood there.
+  - The freezing device is credited to Prüss–Schnaubelt [PS], and the multiplier bound to Benedek–Calderón–Panzone [BCP].
+- §1.5, novelty list (l. 176).
+  - Proposition 12.5 and Theorem 12.7 join the results on which the novelty rests, with "the methods are standard, and C^1 regularity
+    was announced in [Zu]".
+  - Lemmas 12.1, 12.3, 12.4 and 12.6 are called elementary, and Lemma 12.2 known in substance [We, Theorem 3.4].
+  - Corollary 12.8 is listed as a combination of Corollary 10.3, Proposition 12.5, Theorem 12.7 and the example A = 0, G = Id.
+- Organization (l. 179): "Sections 8–12 contain the further results".
+- Bibliography (new entries).
+  - [PS] J. Prüss and R. Schnaubelt, J. Math. Anal. Appl. 256 (2001), no. 2, 405–430 (l. 990–991).
+  - [We] L. Weis, Math. Ann. 319 (2001), no. 4, 735–758 (l. 999–1000).
+  - [Zu] the talk abstract (l. 1005–1006).
+
+  The publication data were checked online.
+
+### Other changes
+
+- Remark 10.4(b) (l. 759) now makes the logarithmic modulus at x(1) explicit, using the clock:
+  ‖DG(x(t)) − DG(x(1))‖ ≤ C(log(1/‖x(t) − x(1)‖))^{−1/2}. The old "So the construction does not give G ∈ C^{1,α}" is replaced by the
+  consequence of Theorem 12.7: no G ∈ C^1 with G(0) = 0, sup‖DG‖ < 1 and DG Hölder on bounded sets has this x as a solution.
+- Remark 10.4(c) (l. 761): the curve of Theorem 9.1 is not a solution for any such C^1 nonlinearity (Remark 12.9(c)).
+- Audit 1 re-review, optional point 1 (old l. 570, now l. 582). Done: "and its failure for p = ∞, for a particular diagonal A, in
+  [PZ1, Example 4.7]; this gives the failure for p = 1 for the same A".
+- Audit 1 re-review, optional point 2 (l. 78). Done: "for Lipschitz nonlinearities with constant γ < 1, bounded decaying solutions are
+  H^1 in time but need not be Lipschitz". This uses γ < 1 rather than the suggested 1/4, because of H1.
+- Revision 1 items that were not done are now addressed.
+  - Audit 1 O1 ("Lemma 2.9 is not extended to γ < 1, and the 1/4 in γ_p is not relaxed") is addressed by H1, after hostile audit B
+    checked the extension against the NZ source.
+  - Audit 2 O2 (the operator-valued Mikhlin theorem) is addressed by the paragraph after Lemma 12.2, which states [We, Theorem 3.4] with
+    its hypotheses (checked by hostile audit B). The paragraph after Lemma 8.2 is unchanged except for optional point 1.
+
+### Acknowledgments (lines 949–950)
+
+- The Acknowledgments subsection now reads exactly "The proofs in this paper were generated using Grok Bot using Grok Build.", and the
+  earlier acknowledgment ("This work was done with ...") is deleted. Source: `targets/ROLES.md` lines 7–9, the continuation-run rule,
+  which for new versions supersedes the exception at line 67, as the coordinator confirmed after the first Revision 2 build. This
+  matches `paper/exp-sum-zeros/` and `paper/large-spaces/`.
+- The author line is unchanged ("Curated by Paata Ivanisvili"). There is no affiliation or e-mail, and no other product or company
+  names.
+
+### Compilation and files (Revision 2)
+
+- main.tex: 1010 lines, md5 2b1badbd40c0e76a00f60c94f20c39c0. main.pdf: **25 pages**, md5 69004c048b971ee65e32763f4111f16a.
+- Built with `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`, three runs. The log has no warnings, overfull or
+  underfull boxes, or undefined references, and the auxiliary files are removed.
+- PDF metadata: Author "Curated by Paata Ivanisvili", empty Creator and Producer. The font set is the same as in Revision 1, all fonts
+  embedded.
+- code/ is unchanged: Section 12 has no numerics. AUDIT_paper_1.md and AUDIT_paper_2.md are unchanged; they audit Revision 1.
+
+---
+
+## Revision 2.1 — fixes after paper audits 3 and 4 (applied 2026-12-21 03:27 PST)
+
+Paper audits 3 and 4 of Revision 2 (main.tex md5 2b1badbd…, main.pdf md5 69004c04…) both returned **PASS WITH FIXES** and found no
+mathematical error:
+- `AUDIT_paper_3.md` (md5 ebd81a23…): required R1, optional O1–O5;
+- `AUDIT_paper_4.md` (md5 d3ddd25f…): required R1 and R2, optional O1–O6.
+
+As the coordinator's brief asked, all three required changes were made, together with the optional items that are pure wording or
+citation: audit 3 O1–O5 and audit 4 O3–O6. Audit 4 O5 is the same URL as audit 3 O5. Audit 4 O1 and O2 were not adopted; they are new
+mathematical claims, and the brief excludes them. No theorem, lemma, proof, constant or numbering changed, and neither did the author
+line or the Acknowledgments.
+
+Line numbers below are those of the Revision 2.1 main.tex (1010 lines). They are the same as in Revision 2, because the one preamble
+addition shares line 4 with `\usepackage[hidelinks]{hyperref}`.
+
+### Required
+
+- **Audit 4 R1 — abstract (l. 44).** The old sentence contradicted Theorem 8.3 and two later sentences of the abstract: W^{1,p}_loc for
+  γ ≤ γ_p; W^{1,p}_loc for every p < ∞, and C^1, for C^1 and C^{1,α} nonlinearities.
+  - Old: "We show that no smoothing beyond this holds."
+  - New: "We show that they need not be locally Lipschitz."
+
+  "They" refers to the bounded solutions of the preceding sentence; the next sentence, the construction for A = diag(2^{−n}),
+  elaborates it.
+- **Audit 4 R2 — §1.5, background paragraph (l. 174): the reading of [Zu].** Corollary 10.3 uses a different G for each ε. So it
+  contradicts a literal C^1 reading of [Zu] only if the smallness threshold depends on γ and A alone. The wording fix was used, not
+  the alternative construction of audit 4 O1.
+  - Old: "Read for nonlinearities that are only $C^1$, the second statement would contradict Corollary~\ref{cor:C1}, whose solutions
+    are arbitrarily small; presumably the smoothness assumptions of \cite{NZ} are understood there."
+  - New: "Read for nonlinearities that are only $C^1$, with a smallness threshold that depends only on $\gamma$ and $A$, the second
+    statement would contradict Corollary~\ref{cor:C1}, whose solutions are arbitrarily small; presumably the smoothness assumptions
+    of \cite{NZ} are understood there."
+- **Audit 3 R1 — Remark 12.10 (l. 938).** At α = 1, which Theorem 12.7 allows, the two sides are equal. "After finitely many steps"
+  needs only "≥", since (2α−1)/(2α) > 0.
+  - Old: "$\eta_{k+1}-\eta_k=\frac12-(1-\alpha)\eta_k>\frac{2\alpha-1}{2\alpha}$"
+  - New: "$\eta_{k+1}-\eta_k=\frac12-(1-\alpha)\eta_k\ge\frac{2\alpha-1}{2\alpha}$"
+
+### Optional (wording and citations only)
+
+- **Audit 3 O1 — the idea paragraph of Section 12 (l. 792).** Theorem 8.1 needs bounds on the kernel. The proof of Lemma 12.2 obtains
+  them through a dyadic decomposition, and the range is 1 < p < ∞.
+  - Old: "Theorem~\ref{thm:BCP} turns them into $L^p$ bounds for every $p<\infty$, and the variation of $P(t)$ ..."
+  - New: "Through a dyadic decomposition of the kernel, Theorem~\ref{thm:BCP} turns them into $L^p$ bounds for $1<p<\infty$, and the
+    variation of $P(t)$ ..."
+- **Audit 3 O2 and audit 4 O3 — the dependency sentence in §1.3 (l. 150).** Audit 3: Corollary 12.8(b) uses the definition of
+  γ_p^opt in Section 9. Audit 4: some remarks refer across sections, namely Remark 10.4(b),(c), the remark after Corollary 12.8 and
+  Remark 12.9(c).
+  - Old: "Sections~\ref{s:sobolev}--\ref{s:spiral} depend only on Sections~\ref{s:prelim} and~\ref{s:A}, except that
+    Corollary~\ref{cor:threshold} also uses Theorem~\ref{thm:sobolev}; Section~\ref{s:holder} uses Sections~\ref{s:prelim}
+    and~\ref{s:sobolev}, and, for Corollary~\ref{cor:holder}(a), Corollary~\ref{cor:C1}."
+  - New: "Sections~\ref{s:sobolev}--\ref{s:spiral} depend only on Sections~\ref{s:prelim} and~\ref{s:A} (apart from remarks), except
+    that Corollary~\ref{cor:threshold} also uses Theorem~\ref{thm:sobolev}; Section~\ref{s:holder} uses Sections~\ref{s:prelim}
+    and~\ref{s:sobolev}, the definition of $\gamma_p^{\mathrm{opt}}$ in Section~\ref{s:power}, and, for
+    Corollary~\ref{cor:holder}(a), Corollary~\ref{cor:C1}."
+- **Audit 3 O3 — NZ Remark 1.4 for r = 2 (l. 174).** In NZ the remark is made under (1.2).
+  - Old: "gives $C^1$ solutions for $\cG\in C^2$."
+  - New: "gives $C^1$ solutions for $\cG\in C^2$ satisfying the size conditions of \eqref{eq:NZhyp}."
+- **Audit 3 O4 — Section 13, "The bilinear model" (l. 943).** The paper uses NZ Remark 1.2 (γ < 1) elsewhere, so the threshold 1/4
+  should not read as essential.
+  - Old: "... but not directly to solutions whose values reach the region where $\|D\cG\|>\frac14$."
+  - New: "... but not directly to solutions whose values reach the region where $\|D\cG\|>\frac14$ (or $\|D\cG\|\ge1$, if
+    \cite[Remark~1.2]{NZ} is used)."
+- **Audit 3 O5 and audit 4 O5 — URL of the event page in [Zu] (l. 1006).**
+  - Old: "..., Princeton University, 9~February 2023."
+  - New: "..., Princeton University, 9~February 2023,
+    \url{https://www.math.princeton.edu/events/instantaneous-smoothing-and-exponential-decay-solutions-degenerate-evolution-equation}."
+
+  The URL is the event page of the Princeton Mathematics department, under its canonical events path. On 2026-12-21 at 03:24 PST it
+  returned HTTP 200 without a redirect, and it showed the title, the date (9 February 2023), the seminar series and the name of
+  Nazarov. Audit 3 had checked the same page. To typeset the URL without underfull boxes, line 4 now reads
+  `\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}` (hyperref loads url.sty), so a URL may break after a hyphen.
+  No other `\url` or `\nolinkurl` argument in the paper contains a hyphen, so no other line break changes. The link target is the full
+  URL (checked with `pdfinfo -url`).
+- **Audit 4 O4 — Corollary 12.8(a) (l. 912).** For uniformity with Theorem 12.7.
+  - Old: "H\"older continuous of some order $\alpha>0$ on bounded sets"
+  - New: "H\"older continuous of some order $\alpha\in(0,1]$ on bounded sets"
+- **Audit 4 O6 — Theorem 8.3 (l. 604).** This makes visible what Steps 0 and 3 use; both facts follow from Lemma 8.2 (l. 585).
+  - Old: "Let $2<p<\infty$ and $\gamma_p:=\frac1{2C_p}$, with $C_p$ as in Lemma~\ref{lem:multiplier}."
+  - New: "Let $2<p<\infty$ and $\gamma_p:=\frac1{2C_p}$, with $C_p$ as in Lemma~\ref{lem:multiplier} (so $\gamma_p\le\frac12$, since
+    $C_p\ge1$)."
+
+### Not adopted
+
+- **Audit 4 O1.** A single C^1 nonlinearity with non-Lipschitz solutions of arbitrarily small supremum norm, built from orthogonal
+  copies of the construction of Corollary 10.3. It would be a new mathematical claim that needs its own check, and the brief excludes
+  it. The conditional wording of R2 does not need it.
+- **Audit 4 O2.** W^{2,p}_loc for every p < ∞ in Remark 12.9(a), when DG is locally Lipschitz. This is also a new claim, excluded by
+  the brief. Remark 12.9(a) still claims only "the C^1_loc part" of the case r = 2 of NZ Remark 1.4, which audit 4 calls accurate.
+- **Audit 4, note for the coordinator.** The N180 sheet still describes Revision 1. It is `problems/N180-…/problem.tex`, outside this
+  folder, and is left to the coordinator.
+
+### Compilation and files (Revision 2.1)
+
+- main.tex: 1010 lines, md5 605a47b34767824cbd6ddf84d7e7a433.
+- main.pdf: **25 pages**, md5 1164abab790d67ff63b9459b9191eeca, 567036 bytes.
+- Built with `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`, three runs. The log has no warnings, overfull or
+  underfull boxes, undefined references or rerun requests, and the auxiliary files are removed.
+- **Word diff against Revision 2.** There are twelve changes in the body, all listed above: lines 44, 150 (two), 174 (two), 604,
+  792 (two), 912, 938, 943 and 1006. The preamble line 4 also changed. The `pdftotext` output of a fresh Revision 2 build differs from
+  that of the new PDF only in these items, apart from reflow.
+- PDF metadata: Author "Curated by Paata Ivanisvili", empty Creator and Producer. All fonts are embedded. The only new font is CMTT8,
+  the typewriter font of the URL in the bibliography.
+- Unchanged:
+  - the author line (l. 38);
+  - the Acknowledgments (l. 949–950), exactly "The proofs in this paper were generated using Grok Bot using Grok Build.";
+  - all numbering;
+  - code/, AUDIT_paper_1.md to AUDIT_paper_4.md, code_audit3/ and code_audit4/.

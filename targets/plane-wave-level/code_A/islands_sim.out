@@ -1,0 +1,35 @@
+ell = 0.3: window [-40,40]^2 x 10 samples; islands 514, unit cells 60840, islands per cell mean 0.0084, max 1
+  max over each sample of #islands with argmax in a radius-3 disc of cells: [2, 2, 2, 2, 2, 2, 2, 2, 2, 2] (mean per such disc ~ 0.313)
+  islands-per-cell histogram: [60326, 514]
+  fraction of islands with height < 0.1: 0.00000   (ratio to t: 0.000)
+  fraction of islands with height < 0.03: 0.00000   (ratio to t: 0.000)
+  fraction of islands with height < 0.01: 0.00000   (ratio to t: 0.000)
+  fraction of islands with height < 0.003: 0.00000   (ratio to t: 0.000)
+  fraction of islands with height < 0.001: 0.00000   (ratio to t: 0.000)
+  pits: 23, min area 20.85 (Faber-Krahn bound 18.17), mean area 27.73
+ell = 0.6: window [-40,40]^2 x 10 samples; islands 900, unit cells 60840, islands per cell mean 0.0148, max 1
+  max over each sample of #islands with argmax in a radius-3 disc of cells: [3, 3, 3, 3, 2, 3, 3, 3, 3, 3] (mean per such disc ~ 0.547)
+  islands-per-cell histogram: [59940, 900]
+  fraction of islands with height < 0.1: 0.01111   (ratio to t: 0.111)
+  fraction of islands with height < 0.03: 0.00556   (ratio to t: 0.185)
+  fraction of islands with height < 0.01: 0.00222   (ratio to t: 0.222)
+  fraction of islands with height < 0.003: 0.00222   (ratio to t: 0.741)
+  fraction of islands with height < 0.001: 0.00222   (ratio to t: 2.222)
+  pits: 3, min area 25.38 (Faber-Krahn bound 18.17), mean area 26.64
+ell = 1.0: window [-40,40]^2 x 10 samples; islands 1113, unit cells 60840, islands per cell mean 0.0183, max 1
+  max over each sample of #islands with argmax in a radius-3 disc of cells: [3, 4, 3, 3, 3, 3, 2, 3, 3, 3] (mean per such disc ~ 0.676)
+  islands-per-cell histogram: [59728, 1112]
+  fraction of islands with height < 0.1: 0.03414   (ratio to t: 0.341)
+  fraction of islands with height < 0.03: 0.01258   (ratio to t: 0.419)
+  fraction of islands with height < 0.01: 0.00270   (ratio to t: 0.270)
+  fraction of islands with height < 0.003: 0.00000   (ratio to t: 0.000)
+  fraction of islands with height < 0.001: 0.00000   (ratio to t: 0.000)
+ell = 1.5: window [-40,40]^2 x 10 samples; islands 921, unit cells 60840, islands per cell mean 0.0151, max 1
+  max over each sample of #islands with argmax in a radius-3 disc of cells: [2, 3, 3, 2, 3, 2, 3, 3, 3, 3] (mean per such disc ~ 0.558)
+  islands-per-cell histogram: [59923, 917]
+  fraction of islands with height < 0.1: 0.09338   (ratio to t: 0.934)
+  fraction of islands with height < 0.03: 0.03149   (ratio to t: 1.050)
+  fraction of islands with height < 0.01: 0.00869   (ratio to t: 0.869)
+  fraction of islands with height < 0.003: 0.00326   (ratio to t: 1.086)
+  fraction of islands with height < 0.001: 0.00109   (ratio to t: 1.086)
+EXIT 0

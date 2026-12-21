@@ -1,0 +1,35 @@
+-- A = j log(j+e), q = 1.5, c = 1.0 --
+L=    10: violations=0; sup defect (greedy family)=  0.18201 at a'/(q A(L+1))= 0.9863; sup defect (random)=  0.07465; max_N R(L,N) at that a' =    1.5151
+L=    30: violations=0; sup defect (greedy family)=  0.15214 at a'/(q A(L+1))= 0.8323; sup defect (random)=  0.00894; max_N R(L,N) at that a' =    1.2439
+L=   100: violations=0; sup defect (greedy family)=  0.11897 at a'/(q A(L+1))= 0.8424; sup defect (random)=  0.01371; max_N R(L,N) at that a' =    0.9549
+L=   300: violations=0; sup defect (greedy family)=  0.09587 at a'/(q A(L+1))= 0.8860; sup defect (random)=  0.00099; max_N R(L,N) at that a' =    0.7638
+L=  1000: violations=0; sup defect (greedy family)=  0.07791 at a'/(q A(L+1))= 0.8947; sup defect (random)=  0.00056; max_N R(L,N) at that a' =    0.6251
+L=  3000: violations=0; sup defect (greedy family)=  0.06621 at a'/(q A(L+1))= 0.9036; sup defect (random)=  0.00009; max_N R(L,N) at that a' =    0.5344
+-- A = j log(j+e), q = 1.2, c = 0.05 --
+L=    10: violations=0; sup defect (greedy family)=  0.29097 at a'/(q A(L+1))= 0.6329; sup defect (random)=  0.07193; max_N R(L,N) at that a' =    2.3184
+L=    30: violations=0; sup defect (greedy family)=  0.20626 at a'/(q A(L+1))= 0.8093; sup defect (random)=  0.01558; max_N R(L,N) at that a' =    1.6219
+L=   100: violations=0; sup defect (greedy family)=  0.15240 at a'/(q A(L+1))= 0.8219; sup defect (random)=  0.00717; max_N R(L,N) at that a' =    1.2119
+L=   300: violations=0; sup defect (greedy family)=  0.12080 at a'/(q A(L+1))= 0.8788; sup defect (random)=  0.00132; max_N R(L,N) at that a' =    0.9595
+L=  1000: violations=0; sup defect (greedy family)=  0.09763 at a'/(q A(L+1))= 0.8925; sup defect (random)=  0.00039; max_N R(L,N) at that a' =    0.7825
+L=  3000: violations=0; sup defect (greedy family)=  0.08283 at a'/(q A(L+1))= 0.9029; sup defect (random)=  0.00012; max_N R(L,N) at that a' =    0.6683
+-- A = j log^2(j+e), q = 1.5, c = 0.3 --
+L=    10: violations=0; sup defect (greedy family)=  0.09134 at a'/(q A(L+1))= 0.7006; sup defect (random)=  0.04056; max_N R(L,N) at that a' =    0.7119
+L=    30: violations=0; sup defect (greedy family)=  0.05358 at a'/(q A(L+1))= 0.6392; sup defect (random)=  0.00530; max_N R(L,N) at that a' =    0.4244
+L=   100: violations=0; sup defect (greedy family)=  0.03045 at a'/(q A(L+1))= 0.6703; sup defect (random)=  0.00078; max_N R(L,N) at that a' =    0.2387
+L=   300: violations=0; sup defect (greedy family)=  0.01934 at a'/(q A(L+1))= 0.7270; sup defect (random)=  0.00045; max_N R(L,N) at that a' =    0.1508
+L=  1000: violations=0; sup defect (greedy family)=  0.01267 at a'/(q A(L+1))= 0.7930; sup defect (random)=  0.00003; max_N R(L,N) at that a' =    0.0986
+L=  3000: violations=0; sup defect (greedy family)=  0.00913 at a'/(q A(L+1))= 0.8121; sup defect (random)=  0.00001; max_N R(L,N) at that a' =    0.0719
+-- A = j^1.5, q = 2.0, c = 0.3 --
+L=    10: violations=0; sup defect (greedy family)=  0.13248 at a'/(q A(L+1))= 0.7249; sup defect (random)=  0.05102; max_N R(L,N) at that a' =    1.0582
+L=    30: violations=0; sup defect (greedy family)=  0.08442 at a'/(q A(L+1))= 0.6352; sup defect (random)=  0.01246; max_N R(L,N) at that a' =    0.6887
+L=   100: violations=0; sup defect (greedy family)=  0.04853 at a'/(q A(L+1))= 0.6927; sup defect (random)=  0.00292; max_N R(L,N) at that a' =    0.3815
+L=   300: violations=0; sup defect (greedy family)=  0.02853 at a'/(q A(L+1))= 0.6810; sup defect (random)=  0.00025; max_N R(L,N) at that a' =    0.2238
+L=  1000: violations=0; sup defect (greedy family)=  0.01574 at a'/(q A(L+1))= 0.6758; sup defect (random)=  0.00004; max_N R(L,N) at that a' =    0.1235
+L=  3000: violations=0; sup defect (greedy family)=  0.00912 at a'/(q A(L+1))= 0.6740; sup defect (random)=  0.00001; max_N R(L,N) at that a' =    0.0715
+Control (Remark after Lemma 4.7): A(j) = j, where A(j)/j does not tend to infinity
+-- A = j, q = 1.5, c = 1.0 --
+L=    10: violations=0; sup defect (greedy family)=  0.39482 at a'/(q A(L+1))= 1.0989; sup defect (random)=  0.08322; max_N R(L,N) at that a' =    3.7540
+L=    30: violations=0; sup defect (greedy family)=  0.44183 at a'/(q A(L+1))= 1.0609; sup defect (random)=  0.06155; max_N R(L,N) at that a' =    3.8670
+L=   100: violations=0; sup defect (greedy family)=  0.46512 at a'/(q A(L+1))= 1.0196; sup defect (random)=  0.01580; max_N R(L,N) at that a' =    3.9525
+L=   300: violations=0; sup defect (greedy family)=  0.47344 at a'/(q A(L+1))= 1.0047; sup defect (random)=  0.00705; max_N R(L,N) at that a' =    3.9851
+L=  1000: violations=0; sup defect (greedy family)=  0.47697 at a'/(q A(L+1))= 0.9984; sup defect (random)=  0.00121; max_N R(L,N) at that a' =    3.9971

@@ -1,0 +1,68 @@
+even cusp at 1/2, p=0.5, alpha=0.4, m_p=2
+  l= 4: e_n=2.969e-02  bound=2.199e+00  2^(l a) e_n=0.0900  2^(j a) eps_j=0.1304
+  l= 8: e_n=9.794e-03  bound=4.619e-01  2^(l a) e_n=0.0900  2^(j a) eps_j=0.1318
+  l=12: e_n=3.231e-03  bound=1.358e-01  2^(l a) e_n=0.0900  2^(j a) eps_j=0.1319
+  l=16: e_n=1.066e-03  bound=4.374e-02  2^(l a) e_n=0.0900  2^(j a) eps_j=0.1319
+  l=20: e_n=3.516e-04  bound=1.436e-02  2^(l a) e_n=0.0900  2^(j a) eps_j=0.1319
+  l=24: e_n=1.160e-04  bound=4.734e-03  2^(l a) e_n=0.0900  2^(j a) eps_j=0.1319
+  l=28: e_n=3.826e-05  bound=1.561e-03  2^(l a) e_n=0.0900  2^(j a) eps_j=0.1319
+  l=32: e_n=1.262e-05  bound=5.151e-04  2^(l a) e_n=0.0900  2^(j a) eps_j=0.1319
+  l=36: e_n=4.163e-06  bound=1.699e-04  2^(l a) e_n=0.0900  2^(j a) eps_j=0.1319
+  max e_n/bound = 0.0245 (lemma: <= 1);  partial sums: local 3.150, logistic 4.604
+cusp at 0.3 (f = 1/2 + c|x-0.3|^{2a}), p=0.3, alpha=0.4, m_p=3
+  l= 4: e_n=1.538e-02  bound=3.610e+00  2^(l a) e_n=0.0466  2^(j a) eps_j=0.0631
+  l= 8: e_n=5.074e-03  bound=4.298e-01  2^(l a) e_n=0.0466  2^(j a) eps_j=0.0637
+  l=12: e_n=1.674e-03  bound=9.495e-02  2^(l a) e_n=0.0466  2^(j a) eps_j=0.0637
+  l=16: e_n=5.522e-04  bound=2.841e-02  2^(l a) e_n=0.0466  2^(j a) eps_j=0.0637
+  l=20: e_n=1.822e-04  bound=9.191e-03  2^(l a) e_n=0.0466  2^(j a) eps_j=0.0637
+  l=24: e_n=6.009e-05  bound=3.021e-03  2^(l a) e_n=0.0466  2^(j a) eps_j=0.0637
+  l=28: e_n=1.982e-05  bound=9.957e-04  2^(l a) e_n=0.0466  2^(j a) eps_j=0.0637
+  l=32: e_n=6.539e-06  bound=3.284e-04  2^(l a) e_n=0.0466  2^(j a) eps_j=0.0637
+  l=36: e_n=2.157e-06  bound=1.083e-04  2^(l a) e_n=0.0466  2^(j a) eps_j=0.0637
+  max e_n/bound = 0.0199 (lemma: <= 1);  partial sums: local 1.585, logistic 2.164
+even cusp at 1/2, p=0.5, alpha=0.8, m_p=2
+  l= 4: e_n=1.731e-02  bound=1.430e+00  2^(l a) e_n=0.1591  2^(j a) eps_j=0.0815
+  l= 8: e_n=1.893e-03  bound=1.138e-01  2^(l a) e_n=0.1598  2^(j a) eps_j=0.0893
+  l=12: e_n=2.060e-04  bound=9.528e-03  2^(l a) e_n=0.1598  2^(j a) eps_j=0.0900
+  l=16: e_n=2.241e-05  bound=8.562e-04  2^(l a) e_n=0.1598  2^(j a) eps_j=0.0900
+  l=20: e_n=2.439e-06  bound=8.187e-05  2^(l a) e_n=0.1598  2^(j a) eps_j=0.0900
+  l=24: e_n=2.654e-07  bound=8.202e-06  2^(l a) e_n=0.1598  2^(j a) eps_j=0.0900
+  l=28: e_n=2.888e-08  bound=8.484e-07  2^(l a) e_n=0.1598  2^(j a) eps_j=0.0900
+  l=32: e_n=3.143e-09  bound=8.956e-08  2^(l a) e_n=0.1598  2^(j a) eps_j=0.0900
+  l=36: e_n=3.420e-10  bound=9.573e-09  2^(l a) e_n=0.1598  2^(j a) eps_j=0.0900
+  max e_n/bound = 0.0357 (lemma: <= 1);  partial sums: local 5.562, logistic 3.095
+cusp at 0.3 (f = 1/2 + c|x-0.3|^{2a}), p=0.3, alpha=0.8, m_p=3
+  l= 4: e_n=8.161e-03  bound=3.227e+00  2^(l a) e_n=0.0750  2^(j a) eps_j=0.0368
+  l= 8: e_n=9.146e-04  bound=2.134e-01  2^(l a) e_n=0.0772  2^(j a) eps_j=0.0385
+  l=12: e_n=9.952e-05  bound=1.498e-02  2^(l a) e_n=0.0772  2^(j a) eps_j=0.0379
+  l=16: e_n=1.083e-05  bound=1.126e-03  2^(l a) e_n=0.0772  2^(j a) eps_j=0.0378
+  l=20: e_n=1.178e-06  bound=9.113e-05  2^(l a) e_n=0.0772  2^(j a) eps_j=0.0378
+  l=24: e_n=1.282e-07  bound=7.953e-06  2^(l a) e_n=0.0772  2^(j a) eps_j=0.0378
+  l=28: e_n=1.396e-08  bound=7.428e-07  2^(l a) e_n=0.0772  2^(j a) eps_j=0.0378
+  l=32: e_n=1.519e-09  bound=7.316e-08  2^(l a) e_n=0.0772  2^(j a) eps_j=0.0378
+  l=36: e_n=1.652e-10  bound=7.482e-09  2^(l a) e_n=0.0772  2^(j a) eps_j=0.0378
+  max e_n/bound = 0.0221 (lemma: <= 1);  partial sums: local 2.618, logistic 1.285
+random fair-stop Markov factory, p=0.2, alpha=0.6, m_p=3
+  l= 4: e_n=1.652e-03  bound=8.444e+00  2^(l a) e_n=0.0087  2^(j a) eps_j=0.0282
+  l= 8: e_n=1.733e-04  bound=5.310e-01  2^(l a) e_n=0.0048  2^(j a) eps_j=0.0124
+  l=12: e_n=1.329e-05  bound=3.320e-02  2^(l a) e_n=0.0020  2^(j a) eps_j=0.0044
+  l=16: e_n=9.007e-07  bound=2.075e-03  2^(l a) e_n=0.0007  2^(j a) eps_j=0.0015
+  l=20: e_n=5.774e-08  bound=1.297e-04  2^(l a) e_n=0.0002  2^(j a) eps_j=0.0005
+  l=22: e_n=1.450e-08  bound=3.243e-05  2^(l a) e_n=0.0001  2^(j a) eps_j=0.0003
+  max e_n/bound = 0.0004 (lemma: <= 1);  partial sums: local 0.061, logistic 0.172
+random fair-stop Markov factory, p=0.5, alpha=0.6, m_p=2
+  l= 4: e_n=1.759e-03  bound=1.593e+00  2^(l a) e_n=0.0093  2^(j a) eps_j=0.0175
+  l= 8: e_n=2.003e-04  bound=1.044e-01  2^(l a) e_n=0.0056  2^(j a) eps_j=0.0073
+  l=12: e_n=1.553e-05  bound=6.617e-03  2^(l a) e_n=0.0023  2^(j a) eps_j=0.0026
+  l=16: e_n=1.034e-06  bound=4.150e-04  2^(l a) e_n=0.0008  2^(j a) eps_j=0.0009
+  l=20: e_n=6.566e-08  bound=2.596e-05  2^(l a) e_n=0.0003  2^(j a) eps_j=0.0003
+  l=22: e_n=1.646e-08  bound=6.492e-06  2^(l a) e_n=0.0002  2^(j a) eps_j=0.0002
+  max e_n/bound = 0.0025 (lemma: <= 1);  partial sums: local 0.077, logistic 0.128
+random fair-stop Markov factory, p=0.85, alpha=0.6, m_p=3
+  l= 4: e_n=4.883e-04  bound=1.463e+01  2^(l a) e_n=0.0026  2^(j a) eps_j=0.0277
+  l= 8: e_n=6.053e-05  bound=9.123e-01  2^(l a) e_n=0.0017  2^(j a) eps_j=0.0120
+  l=12: e_n=5.208e-06  bound=5.689e-02  2^(l a) e_n=0.0008  2^(j a) eps_j=0.0043
+  l=16: e_n=3.662e-07  bound=3.553e-03  2^(l a) e_n=0.0003  2^(j a) eps_j=0.0014
+  l=20: e_n=2.368e-08  bound=2.220e-04  2^(l a) e_n=0.0001  2^(j a) eps_j=0.0005
+  l=22: e_n=5.954e-09  bound=5.551e-05  2^(l a) e_n=0.0001  2^(j a) eps_j=0.0003
+  max e_n/bound = 0.0001 (lemma: <= 1);  partial sums: local 0.021, logistic 0.169

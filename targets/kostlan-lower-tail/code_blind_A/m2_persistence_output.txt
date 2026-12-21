@@ -1,0 +1,9 @@
+m=2 Kostlan persistence P{N(f_n)=0}, n even
+  n=2 eigenvalue check: P{A definite} = 0.04938 ; closed form 2(pi - 2 sqrt 2)/(4 pi) = 0.04984
+  n    samples    G_fine  P(grid G)    P(grid 4G)   -log P / n
+  2    1000000    400     5.045e-02    5.008e-02    1.497
+  4    2000000    960     2.160e-03    2.130e-03    1.538
+  6    4000000    2160    9.225e-05    9.100e-05    1.551
+  8    8000000    3840    4.500e-06    4.375e-06    1.542
+  10   16000000   6000    6.250e-08    6.250e-08    1.659
+  12   32000000   8640    0.000e+00    0.000e+00    nan

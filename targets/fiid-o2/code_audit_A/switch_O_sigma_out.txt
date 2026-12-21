@@ -1,0 +1,11 @@
+q=1 w=(1, 0) k=1 L=1: hops=0, hops with sigma=-1: 0 -> break2 vacuous; 3|q: False -> break1 perturbs
+q=5 w=(1, 0) k=1 L=5: hops=8, hops with sigma=-1: 8 -> break2 perturbs; 3|q: False -> break1 perturbs
+q=5 w=(1, 1) k=1 L=5: hops=8, hops with sigma=-1: 8 -> break2 perturbs; 3|q: False -> break1 perturbs
+q=7 w=(1, 0) k=1 L=7: hops=12, hops with sigma=-1: 0 -> break2 vacuous; 3|q: False -> break1 perturbs
+q=5 w=(2, -1) k=2 L=5: hops=8, hops with sigma=-1: 4 -> break2 perturbs; 3|q: False -> break1 perturbs
+q=7 w=(0, 1) k=1 L=7: hops=12, hops with sigma=-1: 0 -> break2 vacuous; 3|q: False -> break1 perturbs
+q=3 w=(1, 0) k=1 L=1: hops=0, hops with sigma=-1: 0 -> break2 vacuous; 3|q: True -> break1 vacuous
+q=9 w=(1, -1) k=1 L=3: hops=4, hops with sigma=-1: 0 -> break2 vacuous; 3|q: True -> break1 vacuous
+q=11 w=(1, 0) k=1 L=11: hops=20, hops with sigma=-1: 8 -> break2 perturbs; 3|q: False -> break1 perturbs
+q=15 w=(1, 2) k=1 L=5: hops=8, hops with sigma=-1: 4 -> break2 perturbs; 3|q: True -> break1 vacuous
+q=5 w=(1, 0) k=5 L=1: hops=0, hops with sigma=-1: 0 -> break2 vacuous; 3|q: False -> break1 perturbs

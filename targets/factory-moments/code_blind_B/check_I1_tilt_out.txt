@@ -1,0 +1,7 @@
+I1 chain checked on 3200 (factory, x0, mu) triples; violations: 0
+  max ratio LHS/T1   = 1.0000
+  max ratio T1/T2    = 0.9974
+  max ratio T2/RHS   = 1.0000
+  max ratio LHS/RHS  = 0.5846
+identity  int f(x_v)dmu - f(x0) = E[Y(M_N-1)]  (fair-stop family, 750 cases): max |diff| = 4.27e-16
+f(p)=p, two-point mu: max LHS / min(1, s2/8) = 0.7588 (I1 asserts <= 1)

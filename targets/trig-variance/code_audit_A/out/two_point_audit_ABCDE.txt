@@ -1,0 +1,47 @@
+== A. basis Gram matrix vs kernel formula (5.1); kappa_L (F1)
+cube L=1 D=9 kappa_L=0.666667 (L+1)/(3L)=0.666667 max|A_gram-diag(1,k,k)|=2.2e-16 max|B_gram-B_(5.1)|=2.2e-16
+cube L=2 D=25 kappa_L=0.500000 (L+1)/(3L)=0.500000 max|A_gram-diag(1,k,k)|=2.2e-16 max|B_gram-B_(5.1)|=5.6e-17
+cube L=3 D=49 kappa_L=0.444444 (L+1)/(3L)=0.444444 max|A_gram-diag(1,k,k)|=4.4e-16 max|B_gram-B_(5.1)|=1.8e-16
+cube L=4 D=81 kappa_L=0.416667 (L+1)/(3L)=0.416667 max|A_gram-diag(1,k,k)|=2.2e-16 max|B_gram-B_(5.1)|=8.3e-17
+cube L=8 D=289 kappa_L=0.375000 (L+1)/(3L)=0.375000 max|A_gram-diag(1,k,k)|=6.7e-16 max|B_gram-B_(5.1)|=2.2e-16
+ball L=1 D=5 kappa_L=0.400000 max|A_gram-diag(1,k,k)|=0.0e+00 max|B_gram-B_(5.1)|=1.1e-16
+ball L=2 D=13 kappa_L=0.269231 max|A_gram-diag(1,k,k)|=2.2e-16 max|B_gram-B_(5.1)|=1.1e-16
+ball L=3 D=29 kappa_L=0.260536 max|A_gram-diag(1,k,k)|=2.2e-16 max|B_gram-B_(5.1)|=1.5e-16
+ball L=4 D=49 kappa_L=0.244898 max|A_gram-diag(1,k,k)|=4.4e-16 max|B_gram-B_(5.1)|=5.6e-17
+ball L=8 D=197 kappa_L=0.245241 max|A_gram-diag(1,k,k)|=2.2e-15 max|B_gram-B_(5.1)|=5.6e-17
+== B. sigma~_1 at special points w = L*theta (Lemma 8.1: > 0 for L >= 2; ball L = 1 has D = 5 < 6)
+cube L=1 D=9 sigma1 at theta in [(pi,0),(0,pi),(pi,pi),(pi/2,0),(2pi/3,0),(pi,pi/2),(pi/2,pi/2),(0.3,0),(2,1)]: 0.00e+00 0.00e+00 8.89e-01 2.78e-17 -1.11e-16 8.89e-01 2.54e-01 -5.42e-20 1.87e-01
+cube L=2 D=25 sigma1 at theta in [(pi,0),(0,pi),(pi,pi),(pi/2,0),(2pi/3,0),(pi,pi/2),(pi/2,pi/2),(0.3,0),(2,1)]: 6.40e-01 6.40e-01 9.86e-01 2.35e-01 6.67e-01 9.69e-01 9.42e-01 1.47e-05 9.32e-01
+cube L=3 D=49 sigma1 at theta in [(pi,0),(0,pi),(pi,pi),(pi/2,0),(2pi/3,0),(pi,pi/2),(pi/2,pi/2),(0.3,0),(2,1)]: 8.16e-01 8.16e-01 9.96e-01 8.16e-01 7.61e-01 9.96e-01 9.85e-01 1.58e-04 9.75e-01
+ball L=1 D=5 sigma1 at theta in [(pi,0),(0,pi),(pi,pi),(pi/2,0),(2pi/3,0),(pi,pi/2),(pi/2,pi/2),(0.3,0),(2,1)]: 0.00e+00 0.00e+00 -4.11e-48 -2.78e-17 0.00e+00 2.22e-17 -1.71e-33 -5.42e-20 4.50e-17
+ball L=2 D=13 sigma1 at theta in [(pi,0),(0,pi),(pi,pi),(pi/2,0),(2pi/3,0),(pi,pi/2),(pi/2,pi/2),(0.3,0),(2,1)]: 8.16e-01 8.16e-01 4.90e-01 2.30e-01 6.73e-01 6.36e-01 1.97e-01 1.22e-05 5.52e-01
+ball L=3 D=29 sigma1 at theta in [(pi,0),(0,pi),(pi,pi),(pi/2,0),(2pi/3,0),(pi,pi/2),(pi/2,pi/2),(0.3,0),(2,1)]: 8.30e-01 8.30e-01 9.69e-01 6.40e-01 9.42e-01 8.75e-01 9.26e-01 8.55e-05 9.23e-01
+== C. near diagonal: min over directions and 0.02<=|w|<=1 of sigma~_2/|w|^2; log-slope of sigma~_1 on [0.05,0.2]
+cube L=2: min sigma2/|w|^2 = 0.1602; log-slope of sigma1: min 6.001 max 6.001
+cube L=4: min sigma2/|w|^2 = 0.1478; log-slope of sigma1: min 6.000 max 6.001
+cube L=8: min sigma2/|w|^2 = 0.1376; log-slope of sigma1: min 6.000 max 6.001
+cube L=16: min sigma2/|w|^2 = 0.1314; log-slope of sigma1: min 6.000 max 6.001
+cube L=32: min sigma2/|w|^2 = 0.1281; log-slope of sigma1: min 6.000 max 6.001
+cube L=64: min sigma2/|w|^2 = 0.1263; log-slope of sigma1: min 6.000 max 6.001
+ball L=2: min sigma2/|w|^2 = 0.0687; log-slope of sigma1: min 6.000 max 6.001
+ball L=4: min sigma2/|w|^2 = 0.1402; log-slope of sigma1: min 6.000 max 6.000
+ball L=8: min sigma2/|w|^2 = 0.1478; log-slope of sigma1: min 6.000 max 6.000
+ball L=16: min sigma2/|w|^2 = 0.1514; log-slope of sigma1: min 6.000 max 6.000
+ball L=32: min sigma2/|w|^2 = 0.1530; log-slope of sigma1: min 6.000 max 6.000
+ball L=64: min sigma2/|w|^2 = 0.1544; log-slope of sigma1: min 6.000 max 6.000
+== D. Lemma 8.4: max over w of |w|_inf * max_{|alpha|<=2} |d^alpha k_L(w)| (FFT grid step pi/8 on Q_L, plus fine grid |w|_inf<=6)
+cube: L=1:2.094 L=2:1.885 L=4:1.745 L=8:1.663 L=16:1.618 L=32:1.595 L=64:1.583   (constructor's C_2 = 4.71)
+ball: L=1:1.885 L=2:2.417 L=4:1.478 L=8:1.337 L=16:1.168 L=32:1.164 L=64:1.164   (constructor's C_2 = 56.55)
+== E. far/middle range on the FFT grid (step pi/8): min sigma~_1 (|w|>=2, |w|>=5), max ||B~|| (|w|>=40), max J0*min(|w|,1)
+cube L=2: kappa=0.5000 min_s1(|w|>=2)=0.0319 min_s1(|w|>=5)=0.6400 max||B~||(|w|>=40)=nan max J0*min(|w|,1) on grid |w|>=1: 2.524
+cube L=4: kappa=0.4167 min_s1(|w|>=2)=0.0239 min_s1(|w|>=5)=0.7952 max||B~||(|w|>=40)=nan max J0*min(|w|,1) on grid |w|>=1: 2.670
+cube L=8: kappa=0.3750 min_s1(|w|>=2)=0.0188 min_s1(|w|>=5)=0.8183 max||B~||(|w|>=40)=nan max J0*min(|w|,1) on grid |w|>=1: 2.778
+cube L=16: kappa=0.3542 min_s1(|w|>=2)=0.0162 min_s1(|w|>=5)=0.8181 max||B~||(|w|>=40)=0.0942 max J0*min(|w|,1) on grid |w|>=1: 2.844
+cube L=32: kappa=0.3438 min_s1(|w|>=2)=0.0149 min_s1(|w|>=5)=0.8002 max||B~||(|w|>=40)=0.0761 max J0*min(|w|,1) on grid |w|>=1: 2.881
+ball L=2: kappa=0.2692 min_s1(|w|>=2)=0.0040 min_s1(|w|>=5)=0.3832 max||B~||(|w|>=40)=nan max J0*min(|w|,1) on grid |w|>=1: 3.229
+ball L=4: kappa=0.2449 min_s1(|w|>=2)=0.0079 min_s1(|w|>=5)=0.6246 max||B~||(|w|>=40)=nan max J0*min(|w|,1) on grid |w|>=1: 3.259
+ball L=8: kappa=0.2452 min_s1(|w|>=2)=0.0066 min_s1(|w|>=5)=0.6762 max||B~||(|w|>=40)=nan max J0*min(|w|,1) on grid |w|>=1: 3.287
+ball L=16: kappa=0.2477 min_s1(|w|>=2)=0.0068 min_s1(|w|>=5)=0.6834 max||B~||(|w|>=40)=0.0417 max J0*min(|w|,1) on grid |w|>=1: 3.272
+ball L=32: kappa=0.2494 min_s1(|w|>=2)=0.0070 min_s1(|w|>=5)=0.6872 max||B~||(|w|>=40)=0.0310 max J0*min(|w|,1) on grid |w|>=1: 3.261
+cube: max over 0.02<=|w|<=1 of J0(w)*|w| (radial lines): L=2:2.770 L=8:3.053 L=32:3.168
+ball: max over 0.02<=|w|<=1 of J0(w)*|w| (radial lines): L=2:3.757 L=8:3.624 L=32:3.595

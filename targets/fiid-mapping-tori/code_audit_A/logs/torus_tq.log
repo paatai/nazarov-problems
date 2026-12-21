@@ -1,0 +1,147 @@
+## Phi12 S={t,e1} | Thm1 a=((0, 0, 0, 0), 1) b=((1, 0, 0, 0), 0) m'=0 | n=4 k=12 L=4 H=576 |V|=147456 | D(torus)=8 ell=13 c=8 R=47 N=96
+  bubbles  seed 0: ok=True |C|=6 phase-changing C=4 switches=256 (N below 128, F below 128; skewed 0; types 128/128) groups with both orientations in one C=0 wrap=0 bad=0 
+  bubbles  seed 1: ok=True |C|=5 phase-changing C=1 switches=128 (N below 64, F below 64; skewed 0; types 64/64) groups with both orientations in one C=64 wrap=0 bad=0 
+  bubbles  seed 2: ok=True |C|=5 phase-changing C=3 switches=256 (N below 128, F below 128; skewed 0; types 128/128) groups with both orientations in one C=64 wrap=0 bad=0 
+  bubbles  seed 3: ok=True |C|=4 phase-changing C=3 switches=384 (N below 192, F below 192; skewed 0; types 192/192) groups with both orientations in one C=192 wrap=0 bad=0 
+  islands  seed 0: ok=True |C|=4 phase-changing C=2 switches=256 (N below 128, F below 128; skewed 0; types 128/128) groups with both orientations in one C=128 wrap=0 bad=0 
+  islands  seed 1: ok=True |C|=4 phase-changing C=2 switches=256 (N below 128, F below 128; skewed 0; types 128/128) groups with both orientations in one C=128 wrap=0 bad=0 
+  islands  seed 2: ok=True |C|=4 phase-changing C=2 switches=256 (N below 128, F below 128; skewed 0; types 128/128) groups with both orientations in one C=128 wrap=0 bad=0 
+  islands  seed 3: ok=True |C|=4 phase-changing C=1 switches=128 (N below 64, F below 64; skewed 0; types 64/64) groups with both orientations in one C=64 wrap=0 bad=0 
+  mixed    seed 0: ok=True |C|=2 phase-changing C=1 switches=128 (N below 64, F below 64; skewed 0; types 64/64) groups with both orientations in one C=64 wrap=0 bad=0 
+  mixed    seed 1: ok=True |C|=2 phase-changing C=1 switches=128 (N below 64, F below 64; skewed 0; types 64/64) groups with both orientations in one C=64 wrap=0 bad=0 
+  mixed    seed 2: ok=True |C|=2 phase-changing C=0 switches=0 (N below 0, F below 0; skewed 0; types 0/0) groups with both orientations in one C=0 wrap=0 bad=0 
+  mixed    seed 3: ok=True |C|=3 phase-changing C=2 switches=256 (N below 128, F below 128; skewed 0; types 128/128) groups with both orientations in one C=128 wrap=0 bad=0 
+## Phi12 a=e2t b=e1t^-2 +e3t^2 | Thm1 a=((0, 1, 0, 0), 1) b=((1, 0, 0, 0), -2) m'=-2 | n=4 k=12 L=4 H=576 |V|=147456 | D(torus)=6 ell=15 c=6 R=41 N=84
+  bubbles  seed 0: ok=True |C|=3 phase-changing C=1 switches=128 (N below 64, F below 64; skewed 128; types 64/64) groups with both orientations in one C=64 wrap=0 bad=0 
+  bubbles  seed 1: ok=True |C|=2 phase-changing C=0 switches=0 (N below 0, F below 0; skewed 0; types 0/0) groups with both orientations in one C=0 wrap=0 bad=0 
+  bubbles  seed 2: ok=True |C|=3 phase-changing C=2 switches=128 (N below 64, F below 64; skewed 128; types 64/64) groups with both orientations in one C=0 wrap=0 bad=0 
+  bubbles  seed 3: ok=True |C|=3 phase-changing C=1 switches=128 (N below 64, F below 64; skewed 128; types 64/64) groups with both orientations in one C=64 wrap=0 bad=0 
+  islands  seed 0: ok=True |C|=2 phase-changing C=1 switches=128 (N below 64, F below 64; skewed 128; types 64/64) groups with both orientations in one C=64 wrap=0 bad=0 
+  islands  seed 1: ok=True |C|=2 phase-changing C=1 switches=128 (N below 64, F below 64; skewed 128; types 64/64) groups with both orientations in one C=64 wrap=0 bad=0 
+  islands  seed 2: ok=True |C|=2 phase-changing C=1 switches=128 (N below 64, F below 64; skewed 128; types 64/64) groups with both orientations in one C=64 wrap=0 bad=0 
+  islands  seed 3: ok=True |C|=2 phase-changing C=1 switches=128 (N below 64, F below 64; skewed 128; types 64/64) groups with both orientations in one C=64 wrap=0 bad=0 
+  mixed    seed 0: ok=True |C|=45 phase-changing C=22 switches=128 (N below 64, F below 64; skewed 128; types 64/64) groups with both orientations in one C=64 wrap=0 bad=0 
+  mixed    seed 1: ok=True |C|=101 phase-changing C=51 switches=128 (N below 64, F below 64; skewed 128; types 64/64) groups with both orientations in one C=64 wrap=0 bad=0 
+  mixed    seed 2: ok=True |C|=83 phase-changing C=41 switches=0 (N below 0, F below 0; skewed 0; types 0/0) groups with both orientations in one C=0 wrap=0 bad=0 
+  mixed    seed 3: ok=True |C|=56 phase-changing C=26 switches=128 (N below 64, F below 64; skewed 128; types 64/64) groups with both orientations in one C=64 wrap=0 bad=0 
+## Phi12 a=(e2,-1) b=(e1+e3)t^2 +t^4 | Thm1 a=((0, 0, -1, 0), 1) b=((1, 0, 1, 0), 2) m'=2 | n=4 k=12 L=4 H=576 |V|=147456 | D(torus)=6 ell=15 c=6 R=41 N=84
+  bubbles  seed 0: ok=True |C|=2 phase-changing C=0 switches=0 (N below 0, F below 0; skewed 0; types 0/0) groups with both orientations in one C=0 wrap=0 bad=0 
+  bubbles  seed 1: ok=True |C|=1 phase-changing C=0 switches=0 (N below 0, F below 0; skewed 0; types 0/0) groups with both orientations in one C=0 wrap=0 bad=0 
+  bubbles  seed 2: ok=True |C|=2 phase-changing C=0 switches=0 (N below 0, F below 0; skewed 0; types 0/0) groups with both orientations in one C=0 wrap=0 bad=0 
+  bubbles  seed 3: ok=True |C|=2 phase-changing C=0 switches=0 (N below 0, F below 0; skewed 0; types 0/0) groups with both orientations in one C=0 wrap=0 bad=0 
+  islands  seed 0: ok=False |C|=1 phase-changing C=0 switches=0 (N below 0, F below 0; skewed 0; types 0/0) groups with both orientations in one C=0 wrap=64 bad=147444 matching not perfect at 147444 vertices; wrap: C=0 key=(0, 0, 0, 0); wrap: C=0 key=(0, 0, 0, 2); wrap: C=0 key=(0, 0, 2, 0); wrap: C=0 key=(0, 0, 2, 2); wrap: C=0 key=(0, 1, 0, 0); wrap: C=0 key=(0, 1
+  islands  seed 1: ok=False |C|=1 phase-changing C=0 switches=0 (N below 0, F below 0; skewed 0; types 0/0) groups with both orientations in one C=0 wrap=64 bad=147390 matching not perfect at 147390 vertices; wrap: C=0 key=(0, 0, 0, 0); wrap: C=0 key=(0, 0, 0, 2); wrap: C=0 key=(0, 0, 2, 0); wrap: C=0 key=(0, 0, 2, 2); wrap: C=0 key=(0, 1, 0, 0); wrap: C=0 key=(0, 1
+  islands  seed 2: ok=False |C|=1 phase-changing C=0 switches=0 (N below 0, F below 0; skewed 0; types 0/0) groups with both orientations in one C=0 wrap=64 bad=147454 matching not perfect at 147454 vertices; wrap: C=0 key=(0, 0, 0, 0); wrap: C=0 key=(0, 0, 0, 2); wrap: C=0 key=(0, 0, 2, 0); wrap: C=0 key=(0, 0, 2, 2); wrap: C=0 key=(0, 1, 0, 0); wrap: C=0 key=(0, 1
+  islands  seed 3: ok=False |C|=1 phase-changing C=0 switches=0 (N below 0, F below 0; skewed 0; types 0/0) groups with both orientations in one C=0 wrap=64 bad=147432 matching not perfect at 147432 vertices; wrap: C=0 key=(0, 0, 0, 0); wrap: C=0 key=(0, 0, 0, 2); wrap: C=0 key=(0, 0, 2, 0); wrap: C=0 key=(0, 0, 2, 2); wrap: C=0 key=(0, 1, 0, 0); wrap: C=0 key=(0, 1
+  mixed    seed 0: ok=True |C|=1 phase-changing C=0 switches=0 (N below 0, F below 0; skewed 0; types 0/0) groups with both orientations in one C=0 wrap=0 bad=0 
+  mixed    seed 1: ok=True |C|=1 phase-changing C=0 switches=0 (N below 0, F below 0; skewed 0; types 0/0) groups with both orientations in one C=0 wrap=0 bad=0 
+  mixed    seed 2: ok=True |C|=1 phase-changing C=0 switches=0 (N below 0, F below 0; skewed 0; types 0/0) groups with both orientations in one C=0 wrap=0 bad=0 
+  mixed    seed 3: ok=True |C|=1 phase-changing C=0 switches=0 (N below 0, F below 0; skewed 0; types 0/0) groups with both orientations in one C=0 wrap=0 bad=0 
+## Phi3+Phi6 a=t b=e1+e3 +e2t^2 | Thm1 a=((0, 0, 0, 0), 1) b=((1, 0, 1, 0), 0) m'=0 | n=4 k=6 L=4 H=480 |V|=122880 | D(torus)=6 ell=7 c=6 R=33 N=68
+  bubbles  seed 0: ok=True |C|=3 phase-changing C=1 switches=128 (N below 64, F below 64; skewed 0; types 64/64) groups with both orientations in one C=64 wrap=0 bad=0 
+  bubbles  seed 1: ok=True |C|=3 phase-changing C=0 switches=0 (N below 0, F below 0; skewed 0; types 0/0) groups with both orientations in one C=0 wrap=0 bad=0 
+  bubbles  seed 2: ok=True |C|=3 phase-changing C=0 switches=0 (N below 0, F below 0; skewed 0; types 0/0) groups with both orientations in one C=0 wrap=0 bad=0 
+  bubbles  seed 3: ok=True |C|=3 phase-changing C=1 switches=128 (N below 64, F below 64; skewed 0; types 64/64) groups with both orientations in one C=64 wrap=0 bad=0 
+  islands  seed 0: ok=True |C|=2 phase-changing C=0 switches=0 (N below 0, F below 0; skewed 0; types 0/0) groups with both orientations in one C=0 wrap=0 bad=0 
+  islands  seed 1: ok=True |C|=2 phase-changing C=1 switches=128 (N below 64, F below 64; skewed 0; types 64/64) groups with both orientations in one C=64 wrap=0 bad=0 
+  islands  seed 2: ok=True |C|=2 phase-changing C=1 switches=128 (N below 64, F below 64; skewed 0; types 64/64) groups with both orientations in one C=64 wrap=0 bad=0 
+  islands  seed 3: ok=True |C|=2 phase-changing C=2 switches=256 (N below 128, F below 128; skewed 0; types 128/128) groups with both orientations in one C=128 wrap=0 bad=0 
+  mixed    seed 0: ok=True |C|=2 phase-changing C=1 switches=128 (N below 64, F below 64; skewed 0; types 64/64) groups with both orientations in one C=64 wrap=0 bad=0 
+  mixed    seed 1: ok=True |C|=1 phase-changing C=0 switches=0 (N below 0, F below 0; skewed 0; types 0/0) groups with both orientations in one C=0 wrap=0 bad=0 
+  mixed    seed 2: ok=True |C|=2 phase-changing C=0 switches=0 (N below 0, F below 0; skewed 0; types 0/0) groups with both orientations in one C=0 wrap=0 bad=0 
+  mixed    seed 3: ok=True |C|=2 phase-changing C=1 switches=128 (N below 64, F below 64; skewed 0; types 64/64) groups with both orientations in one C=64 wrap=0 bad=0 
+## Phi12 Thm2-Q a=e2t^3 b=e1 +t^2 | Thm2-Q a=((0, 1, 0, 0), 3) b=((1, 0, 0, 0), 0) | n=4 k=12 L=4 H=1152 |V|=294912 | D(torus)=4 ell=13 c=4 R=31 N=64
+  bubbles  seed 0: ok=True |C|=7 phase-changing C=2 switches=384 (N below 384, F below 0; skewed 0; types 0/384) groups with both orientations in one C=0 wrap=0 bad=0 
+  bubbles  seed 1: ok=True |C|=5 phase-changing C=3 switches=768 (N below 384, F below 384; skewed 0; types 576/192) groups with both orientations in one C=192 wrap=0 bad=0 
+  bubbles  seed 2: ok=True |C|=6 phase-changing C=3 switches=768 (N below 384, F below 384; skewed 0; types 576/192) groups with both orientations in one C=192 wrap=0 bad=0 
+  bubbles  seed 3: ok=True |C|=7 phase-changing C=4 switches=768 (N below 384, F below 384; skewed 0; types 192/576) groups with both orientations in one C=0 wrap=0 bad=0 
+  islands  seed 0: ok=True |C|=4 phase-changing C=2 switches=704 (N below 352, F below 352; skewed 0; types 352/352) groups with both orientations in one C=352 wrap=0 bad=0 
+  islands  seed 1: ok=True |C|=4 phase-changing C=3 switches=812 (N below 406, F below 406; skewed 0; types 406/406) groups with both orientations in one C=406 wrap=0 bad=0 
+  islands  seed 2: ok=True |C|=4 phase-changing C=2 switches=710 (N below 355, F below 355; skewed 0; types 355/355) groups with both orientations in one C=355 wrap=0 bad=0 
+  islands  seed 3: ok=True |C|=4 phase-changing C=0 switches=0 (N below 0, F below 0; skewed 0; types 0/0) groups with both orientations in one C=0 wrap=0 bad=0 
+  mixed    seed 0: ok=True |C|=2 phase-changing C=0 switches=0 (N below 0, F below 0; skewed 0; types 0/0) groups with both orientations in one C=0 wrap=0 bad=0 
+  mixed    seed 1: ok=True |C|=2 phase-changing C=1 switches=376 (N below 188, F below 188; skewed 0; types 188/188) groups with both orientations in one C=188 wrap=0 bad=0 
+  mixed    seed 2: ok=True |C|=2 phase-changing C=1 switches=384 (N below 192, F below 192; skewed 0; types 192/192) groups with both orientations in one C=192 wrap=0 bad=0 
+  mixed    seed 3: ok=True |C|=2 phase-changing C=0 switches=0 (N below 0, F below 0; skewed 0; types 0/0) groups with both orientations in one C=0 wrap=0 bad=0 
+## Phi3+Phi6 Thm2-P a=e2t^3 b=e3 +t^2 | Thm2-P a=((0, 1, 0, 0), 3) b=((0, 0, 1, 0), 0) | n=4 k=6 L=4 H=1152 |V|=294912 | D(torus)=1 ell=2 c=1 R=8 N=18
+  bubbles  seed 0: ok=True |C|=17 phase-changing C=9 switches=4608 (N below 2688, F below 1920; skewed 0; types 1152/3456) groups with both orientations in one C=1152 wrap=0 bad=0 
+  bubbles  seed 1: ok=True |C|=15 phase-changing C=5 switches=2380 (N below 1190, F below 1190; skewed 0; types 1190/1190) groups with both orientations in one C=806 wrap=0 bad=0 
+  bubbles  seed 2: ok=True |C|=16 phase-changing C=7 switches=2230 (N below 1499, F below 731; skewed 0; types 1499/731) groups with both orientations in one C=347 wrap=0 bad=0 
+  bubbles  seed 3: ok=True |C|=18 phase-changing C=8 switches=3388 (N below 1694, F below 1694; skewed 0; types 2078/1310) groups with both orientations in one C=542 wrap=0 bad=0 
+  islands  seed 0: ok=True |C|=11 phase-changing C=7 switches=1416 (N below 708, F below 708; skewed 0; types 708/708) groups with both orientations in one C=708 wrap=0 bad=0 
+  islands  seed 1: ok=True |C|=11 phase-changing C=5 switches=812 (N below 406, F below 406; skewed 0; types 406/406) groups with both orientations in one C=406 wrap=0 bad=0 
+  islands  seed 2: ok=True |C|=11 phase-changing C=6 switches=96 (N below 48, F below 48; skewed 0; types 48/48) groups with both orientations in one C=48 wrap=0 bad=0 
+  islands  seed 3: ok=True |C|=11 phase-changing C=5 switches=876 (N below 438, F below 438; skewed 0; types 438/438) groups with both orientations in one C=438 wrap=0 bad=0 
+  mixed    seed 0: ok=True |C|=4 phase-changing C=3 switches=816 (N below 408, F below 408; skewed 0; types 408/408) groups with both orientations in one C=408 wrap=0 bad=0 
+  mixed    seed 1: ok=True |C|=2 phase-changing C=1 switches=80 (N below 40, F below 40; skewed 0; types 40/40) groups with both orientations in one C=39 wrap=0 bad=0 
+  mixed    seed 2: ok=True |C|=4 phase-changing C=1 switches=128 (N below 64, F below 64; skewed 0; types 64/64) groups with both orientations in one C=64 wrap=0 bad=0 
+  mixed    seed 3: ok=True |C|=4 phase-changing C=4 switches=910 (N below 455, F below 455; skewed 0; types 455/455) groups with both orientations in one C=455 wrap=0 bad=0 
+## Phi3+Phi6 Thm2-P(eps=+1) a=e2t^3 b=e1 +t^2,e3 | Thm2-P a=((0, 1, 0, 0), 3) b=((1, 0, 0, 0), 0) | n=4 k=6 L=4 H=1152 |V|=294912 | D(torus)=1 ell=2 c=1 R=8 N=18
+  bubbles  seed 0: ok=True |C|=16 phase-changing C=7 switches=2396 (N below 814, F below 1582; skewed 0; types 1966/430) groups with both orientations in one C=430 wrap=0 bad=0 
+  bubbles  seed 1: ok=True |C|=13 phase-changing C=4 switches=2304 (N below 1152, F below 1152; skewed 0; types 1152/1152) groups with both orientations in one C=768 wrap=0 bad=0 
+  bubbles  seed 2: ok=True |C|=18 phase-changing C=4 switches=1536 (N below 0, F below 1536; skewed 0; types 1536/0) groups with both orientations in one C=0 wrap=0 bad=0 
+  bubbles  seed 3: ok=True |C|=13 phase-changing C=6 switches=2572 (N below 1286, F below 1286; skewed 0; types 1286/1286) groups with both orientations in one C=902 wrap=0 bad=0 
+  islands  seed 0: ok=True |C|=11 phase-changing C=5 switches=1276 (N below 638, F below 638; skewed 0; types 638/638) groups with both orientations in one C=638 wrap=0 bad=0 
+  islands  seed 1: ok=True |C|=11 phase-changing C=6 switches=396 (N below 198, F below 198; skewed 0; types 198/198) groups with both orientations in one C=198 wrap=0 bad=0 
+  islands  seed 2: ok=True |C|=11 phase-changing C=7 switches=1024 (N below 512, F below 512; skewed 0; types 512/512) groups with both orientations in one C=512 wrap=0 bad=0 
+  islands  seed 3: ok=True |C|=11 phase-changing C=5 switches=532 (N below 266, F below 266; skewed 0; types 266/266) groups with both orientations in one C=266 wrap=0 bad=0 
+  mixed    seed 0: ok=True |C|=3 phase-changing C=1 switches=68 (N below 34, F below 34; skewed 0; types 34/34) groups with both orientations in one C=34 wrap=0 bad=0 
+  mixed    seed 1: ok=True |C|=3 phase-changing C=3 switches=1004 (N below 502, F below 502; skewed 0; types 502/502) groups with both orientations in one C=502 wrap=0 bad=0 
+  mixed    seed 2: ok=True |C|=3 phase-changing C=3 switches=1020 (N below 510, F below 510; skewed 0; types 510/510) groups with both orientations in one C=510 wrap=0 bad=0 
+  mixed    seed 3: ok=True |C|=3 phase-changing C=1 switches=768 (N below 384, F below 384; skewed 0; types 384/384) groups with both orientations in one C=384 wrap=0 bad=0 
+## Phi5 S={t,e1} | Thm1 a=((0, 0, 0, 0), 1) b=((1, 0, 0, 0), 0) m'=0 | n=4 k=5 L=4 H=400 |V|=102400 | D(torus)=8 ell=6 c=8 R=40 N=82
+  bubbles  seed 0: ok=True |C|=3 phase-changing C=2 switches=256 (N below 128, F below 128; skewed 0; types 128/128) groups with both orientations in one C=128 wrap=0 bad=0 
+  bubbles  seed 1: ok=True |C|=3 phase-changing C=0 switches=0 (N below 0, F below 0; skewed 0; types 0/0) groups with both orientations in one C=0 wrap=0 bad=0 
+  bubbles  seed 2: ok=True |C|=4 phase-changing C=1 switches=128 (N below 64, F below 64; skewed 0; types 64/64) groups with both orientations in one C=64 wrap=0 bad=0 
+  bubbles  seed 3: ok=True |C|=4 phase-changing C=1 switches=128 (N below 64, F below 64; skewed 0; types 64/64) groups with both orientations in one C=64 wrap=0 bad=0 
+  islands  seed 0: ok=True |C|=3 phase-changing C=1 switches=128 (N below 64, F below 64; skewed 0; types 64/64) groups with both orientations in one C=64 wrap=0 bad=0 
+  islands  seed 1: ok=True |C|=3 phase-changing C=1 switches=128 (N below 64, F below 64; skewed 0; types 64/64) groups with both orientations in one C=64 wrap=0 bad=0 
+  islands  seed 2: ok=True |C|=3 phase-changing C=1 switches=128 (N below 64, F below 64; skewed 0; types 64/64) groups with both orientations in one C=64 wrap=0 bad=0 
+  islands  seed 3: ok=True |C|=3 phase-changing C=1 switches=128 (N below 64, F below 64; skewed 0; types 64/64) groups with both orientations in one C=64 wrap=0 bad=0 
+  mixed    seed 0: ok=True |C|=2 phase-changing C=1 switches=256 (N below 128, F below 128; skewed 0; types 128/128) groups with both orientations in one C=64 wrap=0 bad=0 
+  mixed    seed 1: ok=True |C|=2 phase-changing C=1 switches=128 (N below 64, F below 64; skewed 0; types 64/64) groups with both orientations in one C=64 wrap=0 bad=0 
+  mixed    seed 2: ok=True |C|=2 phase-changing C=1 switches=128 (N below 64, F below 64; skewed 0; types 64/64) groups with both orientations in one C=64 wrap=0 bad=0 
+  mixed    seed 3: ok=True |C|=2 phase-changing C=2 switches=256 (N below 128, F below 128; skewed 0; types 128/128) groups with both orientations in one C=128 wrap=0 bad=0 
+== TOTAL positive runs: {'inst': 96, 'ok': 92, 'vertices': 18628608, 'switch': 44838, 'N_below': 22227, 'F_below': 22611, 'CQ_both': 15378, 'skew': 1280, 'C_change': 325, 'type0': 23571, 'type1': 21267} time 320s
+## CONTROL pairs Phi12 S={t,e1} | PAIRS (control) e=(1, 0, 0, 0) J_e mod k=[0, 6] | D(torus)=6 ell=13 R=39
+  bubbles  seed 0: ok=True switches=256 missing gadgets=0 bad vertices=0 
+  bubbles  seed 1: ok=False switches=768 missing gadgets=256 bad vertices=512 matching not perfect at 512 vertices; no gadget of type 1 in [557, 569]; no gadget of type 1 in [558, 570]; no gadget of type 1 in [559, 571]; no gadget of type
+  bubbles  seed 2: ok=True switches=0 missing gadgets=0 bad vertices=0 
+  bubbles  seed 3: ok=False switches=256 missing gadgets=128 bad vertices=256 matching not perfect at 256 vertices; no gadget of type 1 in [573, 585]; no gadget of type 1 in [574, 586]; no gadget of type 1 in [575, 587]; no gadget of type
+  islands  seed 0: ok=False switches=938 missing gadgets=469 bad vertices=938 matching not perfect at 938 vertices; no gadget of type 1 in [535, 547]; no gadget of type 1 in [536, 548]; no gadget of type 1 in [537, 549]; no gadget of type
+  islands  seed 1: ok=False switches=496 missing gadgets=248 bad vertices=496 matching not perfect at 496 vertices; no gadget of type 1 in [513, 525]; no gadget of type 1 in [514, 526]; no gadget of type 1 in [515, 527]; no gadget of type
+  islands  seed 2: ok=False switches=256 missing gadgets=128 bad vertices=256 matching not perfect at 256 vertices; no gadget of type 1 in [527, 539]; no gadget of type 1 in [528, 540]; no gadget of type 1 in [529, 541]; no gadget of type
+  islands  seed 3: ok=False switches=694 missing gadgets=347 bad vertices=694 matching not perfect at 694 vertices; no gadget of type 1 in [569, 581]; no gadget of type 1 in [570, 582]; no gadget of type 1 in [571, 583]; no gadget of type
+  mixed    seed 0: ok=True switches=0 missing gadgets=0 bad vertices=0 
+  mixed    seed 1: ok=False switches=256 missing gadgets=128 bad vertices=256 matching not perfect at 256 vertices; no gadget of type 1 in [521, 533]; no gadget of type 1 in [522, 534]
+  mixed    seed 2: ok=False switches=742 missing gadgets=371 bad vertices=742 matching not perfect at 742 vertices; no gadget of type 1 in [515, 527]; no gadget of type 1 in [516, 528]; no gadget of type 1 in [517, 529]; no gadget of type
+  mixed    seed 3: ok=True switches=0 missing gadgets=0 bad vertices=0 
+  -> control detected failure in 8 of 12 runs
+## CONTROL wrong gadget type, Phi12 S={t,e1} | Thm1 a=((0, 0, 0, 0), 1) b=((1, 0, 0, 0), 0) m'=0 | D(torus)=8 ell=13 R=47
+  bubbles  seed 0: ok=False switches=256 missing gadgets=0 bad vertices=2048 matching not perfect at 2048 vertices; transported hole parity differs from the low phase
+  bubbles  seed 1: ok=False switches=256 missing gadgets=0 bad vertices=2048 matching not perfect at 2048 vertices; transported hole parity differs from the low phase
+  bubbles  seed 2: ok=False switches=256 missing gadgets=0 bad vertices=2048 matching not perfect at 2048 vertices; transported hole parity differs from the low phase
+  bubbles  seed 3: ok=False switches=512 missing gadgets=0 bad vertices=4096 matching not perfect at 4096 vertices; transported hole parity differs from the low phase
+  islands  seed 0: ok=False switches=128 missing gadgets=0 bad vertices=1024 matching not perfect at 1024 vertices; transported hole parity differs from the low phase
+  islands  seed 1: ok=False switches=128 missing gadgets=0 bad vertices=1024 matching not perfect at 1024 vertices; transported hole parity differs from the low phase
+  islands  seed 2: ok=False switches=256 missing gadgets=0 bad vertices=2048 matching not perfect at 2048 vertices; transported hole parity differs from the low phase
+  islands  seed 3: ok=True switches=0 missing gadgets=0 bad vertices=0 
+  mixed    seed 0: ok=True switches=0 missing gadgets=0 bad vertices=0 
+  mixed    seed 1: ok=False switches=384 missing gadgets=0 bad vertices=3072 matching not perfect at 3072 vertices; transported hole parity differs from the low phase
+  mixed    seed 2: ok=True switches=0 missing gadgets=0 bad vertices=0 
+  mixed    seed 3: ok=True switches=0 missing gadgets=0 bad vertices=0 
+  -> control detected failure in 8 of 12 runs
+## CONTROL absolute instead of relative parity, Phi12 a=e2t b=e1t^-2 | Thm1 a=((0, 1, 0, 0), 1) b=((1, 0, 0, 0), -2) m'=-2 | D(torus)=6 ell=15 R=41
+  bubbles  seed 0: ok=True switches=0 missing gadgets=0 bad vertices=0 
+  bubbles  seed 1: ok=False switches=128 missing gadgets=0 bad vertices=1024 matching not perfect at 1024 vertices; transported hole parity differs from the low phase
+  bubbles  seed 2: ok=False switches=128 missing gadgets=0 bad vertices=512 matching not perfect at 512 vertices; transported hole parity differs from the low phase
+  bubbles  seed 3: ok=False switches=128 missing gadgets=0 bad vertices=1024 matching not perfect at 1024 vertices; transported hole parity differs from the low phase
+  islands  seed 0: ok=True switches=0 missing gadgets=0 bad vertices=0 
+  islands  seed 1: ok=True switches=0 missing gadgets=0 bad vertices=0 
+  islands  seed 2: ok=True switches=0 missing gadgets=0 bad vertices=0 
+  islands  seed 3: ok=True switches=0 missing gadgets=0 bad vertices=0 
+  mixed    seed 0: ok=False switches=128 missing gadgets=0 bad vertices=512 matching not perfect at 512 vertices; transported hole parity differs from the low phase
+  mixed    seed 1: ok=False switches=128 missing gadgets=0 bad vertices=1024 matching not perfect at 1024 vertices; transported hole parity differs from the low phase
+  mixed    seed 2: ok=False switches=128 missing gadgets=0 bad vertices=1024 matching not perfect at 1024 vertices; transported hole parity differs from the low phase
+  mixed    seed 3: ok=True switches=0 missing gadgets=0 bad vertices=0 
+  -> control detected failure in 6 of 12 runs

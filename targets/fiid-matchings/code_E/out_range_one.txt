@@ -1,0 +1,4 @@
+range one: 130 generating sets (15 with |<S cap Delta>| even), 1950 slabs l <= 15:
+  formula verified exactly: 1835 slabs with an explicit perfect matching, 115 slabs with all components odd
+  histogram of the least l with W([1,l],1) = Delta (None: not reached by LMAX): {1: 5, 2: 105, 3: 20}
+time 1.6s

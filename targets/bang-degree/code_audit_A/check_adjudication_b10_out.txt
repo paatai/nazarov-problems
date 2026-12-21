@@ -1,0 +1,44 @@
+== 1. Theorem B as printed fails at n_f = 0 ==
+A(j)=j/e, f=1/2+0.3x: |f'|=0.3 <= M_1=0.3679; L_f=0.2231; n_f=0; ||f||_[0,1]=0.80 > ||f||_[0,0.1]=0.53
+A=1/e,   f=0.8+0.1x:  |f'|=0.1 <= M_1=0.3679; L_f=0.1054; n_f=0; ||f||_[0,1]=0.90 > ||f||_[0,1/2]=0.85
+
+== 2. Intermediate claim min B_f > e^{-n_f-1} (NSV, proof of Claim 4.10) fails ==
+f in C_A: True (||f^(j)|| = [0.33495482601061644, 0.26796386080849316, 0.13398193040424658] vs e^-j); L_f = 1.09376
+floor n_f = 1, fractional = 2, ceiling = 2
+min B_f = B_f(0) = 0.133982;  e^(-n_f-1) = 0.135335  -> claim fails: True
+fractional/ceiling forms: min B_f > e^(-2-1) = 0.049787: True
+
+== 3. Random polynomials: violations of min B_f > e^{-N-1} (N = None: degree > 2e6, no violation possible) ==
+A=1/e               : 3000 trials (3000 with L_f not an integer); violations: floor = 543, fractional = 0, ceiling = 0
+A=j (Cauchy, r=1)   : 3000 trials (3000 with L_f not an integer); violations: floor = 0, fractional = 0, ceiling = 0
+A=j log(j+e)        : 3000 trials (3000 with L_f not an integer); violations: floor = 0, fractional = 0, ceiling = 0
+
+== 4. Blind's family: A(1)=A(2)=0.3, A(j)=0.3(j/2)^3 (2<=j<=J), A(j)=A(J)j/J (j>=J); f = e^-1.5 ==
+J=  10: floor degree = 1; ceiling degree = e^5.29; sum_(3..J) 1/A = 1.9342; gamma(piecewise linear) = 4.7500
+J=  30: floor degree = 1; ceiling degree = e^26.29; sum_(3..J) 1/A = 2.0405; gamma(piecewise linear) = 4.7500
+J= 100: floor degree = 1; ceiling degree = e^253.89; sum_(3..J) 1/A = 2.0535; gamma(piecewise linear) = 4.7500
+J= 300: floor degree = 1; ceiling degree = e^2245.28; sum_(3..J) 1/A = 2.0547; gamma(piecewise linear) = 4.7500
+f with 1 < L_f < 2 in this family: m_2 = M_2/2 = 0.0450 < e^-2/2 = 0.0677 < ||f||/2, so (4.1) with n = 1 gives ||f|| <= 2 (2e/|E|) ||f||_E
+
+== 5. Cauchy class A = j/r: ceiling vs floor ==
+max ceiling/(floor+1) over r in [0.05,100], L in (0,60] = 3.0000 at (r, L, floor, ceiling) = (3, 0.167, 0, 3); bound 6 holds: True
+
+== 6. A = j log(j+e): (N_A(e^-(m+1)) + 1)/(N_A(e^-m) + 1) ==
+m=     0: ratio =    1121.2745
+m=     1: ratio =     149.9137
+m=     2: ratio =      46.1042
+m=     3: ratio =      21.9260
+m=     4: ratio =      13.2110
+m=     5: ratio =       9.1610
+m=     7: ratio =       5.6004
+m=    10: ratio =       3.6329
+m=    15: ratio =       2.4789
+m=    20: ratio =       2.0133
+m=    30: ratio =       1.6152
+m=    50: ratio =       1.3417
+m=   100: ratio =       1.1610
+m=   300: ratio =       1.0516
+m=  1000: ratio =       1.0152
+m= 10000: ratio =       1.0015
+m=100000: ratio =       1.0002
+max over listed m = 1121.2745 (tends to 1 as m grows)

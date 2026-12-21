@@ -1,5 +1,559 @@
 # STATE (resume point for a follow-up run)
 
+## CONTINUATION RUN (24 hours from Sun 2026-12-20 ~19:05 PT) - current section
+Branch of pull request #2 (https://github.com/paatai/nazarov-problems/pull/2; into main, not merged). Repository root on this machine:
+`/agent/repos/nazarov-problems`. Commit with `/home/ubuntu/bin/nzcommit "msg" [nopush]` (author and committer Paata Ivanishvili
+<ivanishvili.paata@gmail.com>; hooks dir `/home/ubuntu/nz-hooks` = secret scanners only, so no trailer; `/home/ubuntu/bin/nzsanitize.py`
+refuses staged text with a company e-mail). If the machine is new, recreate both from the description in PROGRESS.md (continuation run).
+Owner rules for this run: green disk only after a hostile audit AND a blind reconstruction by this hunt; yellow = solved in the
+literature (citation); half = partial; red = open. Author line exactly "Curated by Paata Ivanisvili". Every NEW PDF says that the proof was
+generated using Grok Bot using Grok Build. No constant chasing. No company e-mail anywhere. README intro unchanged.
+Tasks: (1) literature re-check of the 152 open/partial problems (`catalog/recheck/`); (2) attacks on open/partial problems
+(`targets/`); (3) issue #1 (nonadaptive Bernoulli-factory moments manuscript vs N186): verdict in `targets/factory-moments/`.
+Log: PROGRESS.md section "Continuation run"; literature log `catalog/recheck/LOG.md`.
+Build PDFs with `TZ=America/Los_Angeles` set: the machine clock is UTC, and LaTeX's \today (the "Status as of" line) would
+otherwise show the next day in the evening. Write all dates and times in Pacific time.
+
+Status at 2026-12-21 11:11 PT:
+- Disks: 46 yellow, 43 green, 74 half, 74 red. At the start of the run they were 43, 42, 65, 87.
+- Literature: N044, N079, N177 found solved (preprints, each checked independently in full).
+- Verified this run (hostile audit + blind reconstruction; recorded on the sheets, in problems.yaml and in each AUDIT.md):
+  - N100, red → half: a localization of Tolsa's theorem (`targets/lin-boundary-uniqueness/`).
+  - N186: the tilt inequality. The attack was stopped by the policy on AI-claimed problems.
+  - N191, half (stronger): positive packing measure for badly approximable ratios (a.e. bounded-type ratio,
+    a dimension-1 set of b, one computable ratio).
+  - N095, half (stronger): upper tail at speed R (two-sided concentration at speed R), speed R² for large components,
+    second conditional route; (LB2) false.
+  - N196, red → half: two finite subgroups generating an infinite group; every Cayley graph of p3; two-ended dichotomy;
+    then (constructor C) all 17 wallpaper groups, the (Z/2)²-quotient criterion and the nilpotent dichotomy.
+  - N162, half (stronger): the separated complex Key Lemma fails on the disc for every τ, A, C (binary Leja stacks).
+  - N052, red → half (2026-12-21 00:16 PT; `targets/reflectionless-codim-one/`):
+    - a reflectionless h·H^{d−1} (0 < h ≤ C) on the boundary of a UR domain forces a half-space and constant h, which covers
+      Lipschitz graphs and two-sided chord-arc and NTA domains;
+    - every rotation-invariant reflectionless measure with 0 < s ≤ d−1 is zero.
+    Recorded on N051 too (red → half; the case n = d−1 for supports bounding UR domains).
+  - N094, red → half (2026-12-21 00:20 PT; `targets/kostlan-variance/`): Var N ≤ C_m n^{m/2} for Kostlan's ensemble on S^m,
+    all m ≥ 2 (volume order; the upper half of the natural guess), and the same for nodal domains. Credit: the spherical
+    counterpart of BMM25's Euclidean bound; before, only ≈ n^m up to logarithms was derivable (Diatta–Lerario + NS16).
+    Item (3), trigonometric ensembles on T^m, recorded 2026-12-21 03:25 PT (recorded_commit 8dc1c316; `targets/trig-variance/`):
+    Var N ≤ C_m L^m (1 + L^m‖K_L‖_1), hence C_m L^m (1 + log L)^m for the NS16 cube ensemble and C_m L^{(3m−1)/2} for the
+    ball cutoff, every m ≥ 2 (non-effective C_m). Hostile audit A (no gap; sheet fixes F1–F5, including Rozenshein's ARW
+    consequence for d ≥ 5 in Previous results) and blind A (T1–T5 VALID) both passed.
+    Lower bound, item (1)(b), recorded 2026-12-21 04:20 PT (recorded_commit d6f9c15a; `targets/kostlan-variance-lower/`): Var N ≥
+    c_m n^{m/2} for n ≥ n_0(m) (ineffective), so Var N ≍ n^{m/2} for every m ≥ 2, also for nodal domains. Hostile audit A
+    (Theorem 1 VALID; fixes F1–F4, credit and notation, sent to the constructor for version 2) and blind A (L1, L2 VALID by an
+    independent route: conditioning on the background, index-0 crossings, a two-point bound uniform in n) both passed. Credit:
+    the mechanism of BMM24 Theorem 1.3; NS20's blinking circles; for m = 2 a bound n^σ probably adapts from NS20 §13 (blind's
+    assessment). The sheet stays half.
+  - N145, red → half, and N143, red → green (2026-12-21 00:48 PT; `targets/bang-degree/`).
+    - N145: under a real-analytic φ the Bang degree is invariant exactly up to e ↦ κe (κ = max|φ′|); a linear bound holds
+      iff sup A(j)/j < ∞ (for A(j)/j bounded or tending to ∞).
+    - N143: an exact Chebyshev formula for polynomials in a fixed class, and two-sided Bernstein-degree bounds. This
+      answers the question under its two natural normalizations; the result is elementary.
+  - N144, red → half (2026-12-21 01:30 PT; `targets/bang-degree/`): a derivative rule, and a product rule for the Bang
+    degree computed from ⌈log(1/‖f‖)⌉ in every regular class and for 𝔫_f itself (linear) in the Cauchy classes. Open: the
+    floor-degree product rule in general, sums and quotients. NSV's printed proof of Theorem B treats log(1/‖f‖) as an
+    integer (both checks); the N143 sheet now says so, and N145 points to it (no N145 result uses Theorems A or B).
+  - N225 Q2, red → half (2026-12-21 00:57 PT; `targets/plane-wave-variance/`): for the random plane wave, for every γ > 0,
+    P(|N(R) − m_R| > εR²) ≤ C_γ exp(−c_γ ε^{3+γ} R) and Var N(R) ≤ C_γ R^{10/3+γ}, improving ε^{16} (Priya, AIHP 2026)
+    and R^{7/2} (BMM25) at the nodal level. Transplant of the verified N087 proof (recorded_commit e42cac5a).
+  - N067(b), half+ (2026-12-21 01:57 PT; `targets/maxima-basin-tails/`, recorded_commit a863d12a): for m ≥ 2,
+    exp(−Cm²) ≤ P⁰{M > m} ≤ C exp(−c√m (log m)^{3/2}); the order of decay is open. Upper bound: area-π basins and NSV's
+    long-gradient-curve theorem, with the Palm conversion via the Gass–Stecconi second moment. Lower bound: a robust
+    perturbed star z^N − R^N with R ≍ √N. Hostile audit A (fixes only) and blind A (G1–G6 VALID) both passed.
+  - N180 (vii), half+ (2026-12-21 02:13 PT; `targets/nonsmooth-decay/constructor_B.md`, recorded_commit 085695dd): for
+    every bounded self-adjoint A, γ < 1 and 𝒢 ∈ C¹ with 𝒢(0) = 0, sup‖D𝒢‖ ≤ γ, bounded weak solutions have x′ ∈ L^p_loc for
+    all p < ∞, and are C¹ if D𝒢 is Hölder on bounded sets (γ = 1 fails). The C¹ example (v) is sharp in the Hölder scale.
+    Hostile audit B (no math error; attribution fix H1: NZ Remark 1.2) and blind B (D1–D5 VALID) both passed. The paper
+    `paper/nonsmooth-decay/` is unchanged; the sheet notes that its remark after Theorem 7 is superseded.
+  - N047 (F), half+ (2026-12-21 02:20 PT; `targets/riesz-sphere/`, first recorded_commit 7bf65e32): the maximum principle holds for
+    μ = fσ on round m-spheres in ℝ^d for m−1 ≤ s < m, s > 1, with constant O((m−s)^{−1}); in ℝ³ for every 0 < s < 2 (with
+    (D) and EN18); sup_S|R^sμ| ≤ √3Λ; a reduction for 1 < s < m−1. Hostile audit A (all VALID; Remark 12 status fix) and
+    blind A (B1–B7 VALID) both passed. Sharpness recorded 2026-12-21 02:29 PT (recorded_commit 3e1d172c) after the auditor
+    adjudicated blind B6 (Theorem 7.1) as correct and complete: the best constant in this class is at least
+    (1+ρ_m(s)²)^{1/2} for 1 < s < m, so it is of exact order (m−s)^{−1}.
+  - N095(b) lower tail, half+ (2026-12-21 02:39 PT; `targets/kostlan-lower-tail/`, recorded_commit 9f14c26c, item (8)): for Kostlan's
+    ensemble on S^m, every m ≥ 1, P{N(f_n) < (ν_BF−ε)vol(S^m)n^{m/2}} ≤ Ce^{−cn^{m/2}}, optimal along even n (previous
+    speed n^{m/(m+2)}, BMR20). Hostile audit A (no math error; credit fix F1 Muirhead–Wigman Prop. 3.5; F2) and blind A
+    (K0–K4 VALID, independent route for K1) both passed. Odd degrees (claim K5) recorded 2026-12-21 03:08 PT (recorded_commit
+    f71a23a3): for odd n ≥ n_*, Z(f_n) ≅ S^{m−1} with probability ≥ e^{−C′n^{m/2}}, so the speed is optimal along every sequence of
+    degrees. Hostile audit A2 of the blind's Proposition 6.1 (VALID WITH FIXES, cosmetic) and a fresh blind B (VALID, by a sigmoid
+    Cameron–Martin shift plus the Gaussian correlation inequality) both passed. Credit: Dembo–Mukherjee 2015 (m = 1, even
+    degree, exact exponent); DPSZ02 Theorem 1.2 (Kac analogue); no novelty claimed for m = 1.
+  - N095(a) beyond Bargmann–Fock, half (stronger) (2026-12-21 04:41 PT; `targets/analytic-upper-tail/`, recorded_commit 56da91c8, item (9)):
+    for q holomorphic in a tube {|Im z| < τ} with |q(x+iy)| ≤ A(1+|x|)^{−β}, β > 2 (e.g. (1+|x|²)^{−γ}, γ > 1, power-law correlations), the
+    upper tail at speed R, large components at speed R², two-sided concentration at speed R; for Gevrey kernels of order 𝔰 (some
+    finite-range fields included) the speeds R^{1/𝔰}, R^{2/𝔰}. Hostile audit A (VALID WITH FIXES F1–F4: unused-remark typo, finite-range
+    wording, literature, credit) and blind A (Y1–Y4 VALID, own Gevrey route) both passed.
+  - N095(b) upper tail for Kostlan, half (stronger) (2026-12-21 04:44 PT; `targets/kostlan-upper-tail/`, recorded_commit aacf8582, item (10)):
+    for every m ≥ 2, P{N(f_n) > (ν_BF+ε)V_n} ≤ Ce^{−c√n}, so with item (8) two-sided concentration at speed √n; components of diameter
+    ≥ δ/√n at speed n (m = 2) and n^{m/(2(m−1))} (m ≥ 3). Hostile audit A (no gap; F1 dependency statement, F2 a constant in m, F3
+    citations) and blind A (U1–U4 VALID) both passed. Open: speed n^{m/2} (Kostlan analogue of Lemma U).
+  - N196 tricosm and hexacosm, half (stronger) (2026-12-21 05:18 PT; `targets/fiid-matchings/` constructor D, recorded_commit
+    90bd2933, item (5)): Borel perfect matchings for every free Borel action, hence FIID perfect matchings, for S = {t^{±1}, e₁^{±1}}
+    in both groups, for every S with an odd element and a translation, an element of t-exponent ±1 and an even element outside its
+    cyclic group, or t^{±2}, and (by automorphisms) for further S; FIID for S whose odd elements generate a finite-index subgroup
+    (known, BKS); open examples with |S| = 4 listed. Hostile audit D (nine minor fixes, version 2 confirmed) and blind D (W1–W7 VALID,
+    own gluing lemma and gadgets) both passed.
+  - N225 white-noise fields, half (stronger) (2026-12-21 05:28 PT; `targets/whitenoise-variance-lower/`, recorded_commit 215d5cc5,
+    items (3)–(4)): for F = q*W on R^d, d ≥ 2, q ∈ C³, q ≢ 0, |∂^α q| ≤ A(1+|x|)^{−β} for |α| ≤ 3 with β > d, and no condition on
+    ∫q, Var N_⋆ ≥ cR^d at every level for level-set and excursion-set components in cubes; σ² > 0 in BMM25 Theorem 3 for C⁴
+    kernels (BMM25 Question 1 for this class). New for ∫q = 0; known for ∫q ≠ 0 when β > 9d, partly in d = 2. Hostile audit A
+    (F1 citation scope; R1–R7 optional) and blind A (P1, P2 VALID by a different mechanism) both passed.
+  - N225 long-range white-noise fields, half (stronger) (2026-12-21 09:04 PT; `targets/whitenoise-longrange/`, recorded_commit
+    ffab0c7a, item (8)): q ∈ C³, |∂^α q| ≤ A(1+|x|)^{−β}, |α| ≤ 3, β > d/2, and (ω·∇)^{2k}q decaying like |x|^{−β′}, β′ > d, with
+    q̂(ω) ≠ 0 ⇒ Var N_⋆ ≥ cR^d at every level, cubes and balls (balls also under item (3)). New for d ≥ 3; planar novelty only for
+    non-integrable covariance away from BMM22 + BMM18 at |ℓ| > √2/χ. Hostile audit A (F1–F5 sheet/credit fixes) and blind A
+    (W1–W5 VALID by a different bump; W6 restricted) both passed.
+  - N094 band-limited ensembles, half (stronger) (2026-12-21 09:45 PT; `targets/bandlimited-variance/`, recorded_commit 11d0b9cf,
+    item (7)): for f_T = Σ_{α²T² ≤ μ_j ≤ T²} ξ_jφ_j of −Δ_g + V on every closed (M, g), m ≥ 2, α ∈ [0, 1): Var N(f_T) ≥ cT^m (ineffective),
+    also for nodal domains (Ω − 1 ≤ N ≤ Ω − 1 + b_1(M; ℚ)). Theorem C of item (4) on (M, (4T)²g); kernel inputs from the heat kernel
+    expansion and finite propagation speed (local Weyl law type, known in substance for V = 0). New for the volume order on a general
+    closed manifold and any power of T outside the round S². Hostile audit A (F1–F4 sheet text; Theorem C re-checked for manifolds)
+    and blind A (V1–V5 VALID, own verification of the hypotheses) both passed.
+  - N092 and N095(b) single clusters of −Δ+V, half (stronger) (2026-12-21 10:01 PT; `targets/potential-clusters/`, recorded_commit
+    8133dd70, N095 item (21), N092 items (1)–(4)): round S², every smooth real V, n > ‖V‖_∞: 2n + 1 eigenvalues in the cluster,
+    ‖Π_n^V − Π_n‖ ≤ ‖V‖_∞/n, C^r kernel comparison (relative error O(1/n)); E|N/n² − a| → 0 and P{N < (a − ε)n²} ≤ e^{−cn}, also
+    for nodal domains. LLN known in substance (NS16 + Weinstein–Guillemin; Zoll: CGK25); lower tail new; no new method. Upper tail
+    open (NS09 Claims 2.3–2.4 fail on the clusters). Hostile audit A (F1–F9 textual) and blind A (P1–P7 VALID) both passed.
+  - N196 tricosm and hexacosm groups, every generating set, half (stronger) (2026-12-21 10:27 PT; `targets/fiid-o2/`,
+    recorded_commit 90897b68, item (8)): FIID perfect matching for every Cayley graph; Borel-matchable whenever ⟨S_odd⟩ has
+    infinite index (all of (5)(d), both listed examples); hence every Cayley graph of all 10 closed flat 3-manifold groups (BKS
+    Question 1.5 for these groups). One-step phase switches spliced (Lemmas S, Sp, G, Proposition C), helical columns (Theorems
+    H, K), odd columns (B‴ with Gallai's lemma; Theorem O). Borel open for e.g. {t^{±1}, (e₁t)^{±1}}. Hostile audit A (F1 scope,
+    F2–F4) and blinds A (level 1: (a), first sentence of (b)) and B (level 2: the rest of (b), (c)) all passed.
+  - N225 long-range variance order, half (stronger) (2026-12-21 10:43 PT; `targets/longrange-variance-order/`, recorded_commit
+    d3960dc8, item (9)): F = q∗W, K regularly varying with index α ∈ (0, 2), every d ≥ 2: Var N_⋆(R) ≥ cR^{2d−α}L(R) at every level
+    with a sign-definite one-sided Dini derivative of ν_⋆ (positive-measure sets in every half-line); ≍ with BMM25 Theorem 4 +
+    Karamata; example R^{3d−2β}. First moments only (HCR + sensitivity). Expected; new for ℝ^d, d ≥ 3; lattice analogue MM25
+    (arXiv:2501.14707 Thms 1.4, 1.10); planar case essentially BMM22. Hostile audit A (F1–F3) and blind A (P1–P6 VALID) passed.
+  - N095(b) real algebraic upper tail, half (stronger) (2026-12-21 10:54 PT; `targets/algebraic-upper-tail/`, recorded_commit
+    80d5bc74, item (22)): every real projective manifold, every m ≥ 1: P{N_d > (ν_BF + ε)V_d} ≤ Ce^{−c√d}; N^{≥δ}_d at speed d
+    (m = 2) and d^{m/(2(m−1))} (m ≥ 3); double cover; two-sided at speed √d with item (15) (optimal for m = 1). Item (10) with MM15
+    exponential decay at complex points after second-order normalisation of real frames. New outside Kostlan; ANW25 Thm 2.9 (Kostlan,
+    m = 1) up to log, removed here. Hostile audit A (F1–F4 local) and blind A (P1–P6 VALID, isoperimetric bulk) both passed.
+  - N094 variance limit on real projective manifolds, half (stronger) (2026-12-21 11:10 PT; `targets/algebraic-variance-limit/`,
+    recorded_commit 30493f94, item (8)): lim d^{−m/2} Var N_d = vol_g(ℝX)σ²_BF(m) on every real projective manifold, m ≥ 2, also
+    for nodal domains; 4 vol_g(ℝX)σ²_BF on the double cover; Kostlan on ℝP^m along all n (even n for m ≥ 3 new; self-antipodal
+    variance o(n^{m/2})). Proof of item (6) run on ℝX with an integral over the base point (one singular point per crossing; DLM06,
+    MM15). New for m ≥ 2 (m = 1 known). Hostile audit A (F1–F4) and blind A (P1–P5 VALID, one theorem with weights 1, 2, 0) passed.
+  - N095 long-range fields, half (stronger) (2026-12-21 09:57 PT; `targets/longrange-lower-tail/`, recorded_commit 2bfe4313,
+    item (20)): F = q*W, |∂^αq| ≤ A(1+|x|)^{−β} (|α| ≤ 3), m/2 < β ≤ m: lower tail at speed R^{2β−m} (R^m/log²R for β = m) in every
+    dimension and at every level, exact when q ≥ a(1+|x|)^{−β}; spectral version for p ≍ |λ|^{2β−2m} near 0; {N = 0} within log R.
+    New for a spectral singularity at 0 (only polynomial bounds before: BMM25 Cor. 2 + Chebyshev). No new method (NS09 step on the
+    white-noise coordinates; Cameron–Martin shift). Hostile audit A (F1–F5 credit) and blind A (Q1–Q7 VALID, own route) both passed.
+  - N095(b) band-limited ensembles, half (stronger), and N092, red → half (2026-12-21 09:50 PT; `targets/bandlimited-lower-tail/`,
+    recorded_commit 57695e1f, N095 item (19)): on every closed (M, g), m ≥ 2, every V, bands α ∈ [0, 1) and windows η → ∞, η = o(T),
+    P{N(f_T) < (ν_α vol − ε)T^m} ≤ e^{−cD_T} at every level, optimal for α = 0 (ground state + GCI); for V = 0 BMW's nodal lower
+    concentration for the ensembles (with (16) for the limit fields: both halves of their belief for α < 1). N092: the window reading
+    of question (i) on (S², g), any V, exponential lower tail (LLN for V = 0 known: SW (1.4), BW18 (1.6)). No new method (NS09 step;
+    Hörmander's pointwise Weyl law at order zero). Hostile audit A (F1–F4 scope/credit) and blind A (W1–W7 VALID) both passed.
+  - N095 credit check, half (stronger) (2026-12-21 09:41 PT; `targets/ns09-lower-tail/`, recorded_commit 57ed9acb, items (16)–(18)):
+    (16) under a Cameron–Martin restriction estimate (Σ_cubes sup|h|² ≤ C‖h‖²_H) and 2+2α spectral moments, α > m/(m+1), the lower tail
+    at speed vol(RS) at every level (BMW's nodal lower concentration property for the band-limited limit fields, exponentially);
+    (17) Kostlan at every level and on every open set; (18) converse: mass at the origin ⇒ e^{−o(R^m)}; m ≥ 2, C² paths and no locally
+    bounded density ⇒ no volume speed. Credit: the NS09 lower-deviation step without its exceptional set, no new method; Hegde
+    arXiv:2612.12353 (same architecture for critical-point holes; Theorem 1.3 special cases of (18)(b)) and Lakshmi Priya Thm 1.8 /
+    Lemma 5.1. Credit sentences after items (1), (8), (11) name this route; (15) unchanged. Hostile audit A (F1–F9; version 2
+    CONFIRMED WITH REMARKS, V2-1–V2-4 sheet text) and blind A (Z1–Z6 VALID by its own routes) both passed.
+  - N095(a) in every dimension and at every level, half (stronger) (2026-12-21 06:24 PT; `targets/rm-lower-tail/`, recorded_commit
+    c58c49a4, item (11)): for q*W on R^m, m ≥ 2, with three L² derivatives and decay β > m, the lower tail at speed R^m at every level ℓ;
+    ν(ℓ) exists with 0 < ν(ℓ) < ∞; β > m is sharp; the speed is optimal for Bargmann–Fock. New as far as we can tell when the
+    covariance is not compactly supported (folklore for finite range: RV19/BMR20 block argument). Hostile audit A (all VALID; F1
+    novelty framing, F2 wording) and blind A (T1–T6 VALID) both passed.
+  - N196 two-ended groups, half (stronger) (2026-12-21 06:32 PT; `targets/fiid-matchings/` constructor E, recorded_commit 221b8278,
+    item (6)): for Γ/Δ ≅ Z, the slabs have perfect matchings for all large lengths iff |Δ| is even and some π(s) is even (P = all
+    lengths if ⟨S∩Δ⟩ is even; P ⊆ 2Z otherwise); range-one formula; hence a Cayley graph of a two-ended group has an FIID perfect
+    matching iff the group is not Z ⋉ Δ with |Δ| odd, for every S, and then every free Borel action has a Borel perfect matching.
+    New for non-abelian Γ with non-bipartite S (bipartite: BKS; abelian: Weilacher Thm 2). Hostile audit E (F1–F5, version 4
+    confirmed) and blind E (level 1, then level 2 from the lemma statements: everything VALID, case B′ included) both passed.
+- In flight:
+  - Sixth pass (`targets/SIXTH_PASS_CANDIDATES.md`, launched 2026-12-21 00:31 PT), four constructors:
+    - N094 follow-up, the trigonometric ensemble on T^m (bc-644584fa, `targets/trig-variance/`): VERIFIED 2026-12-21 03:25 PT
+      (hostile A bc-102882b0 + blind A bc-88530cfb) → recorded above as item (3).
+  - Ranks 4 and 5 (grade B; told to report a precise obstruction if no new idea), launched 2026-12-21 00:55 PT:
+    - N196, the tricosm and hexacosm groups (bc-4d58070e, `targets/fiid-matchings/constructor_D.md`): constructor D DONE
+      03:27 PT — Theorem A (Borel, hence FIID, perfect matchings for S = {t^{±1}, e₁^{±1}}, both groups), Theorems B, B″, D–D″,
+      Corollaries C, C′, D‴ (every S ∋ t^{±2}), F (automorphisms); open: missing lemma O2. Hostile audit D bc-58f728db and blind D
+      (level 1, claims W1–W8) bc-10b05b70 launched about 03:37 PT. Hostile audit D FINAL 04:33 PT: no item INVALID; A, B, B″, D, D′, D″,
+      6.1, D‴, F VALID; C, C′ VALID WITH FIXES (known); nine minor fixes (wording, sheet text, two more open 4-element sets) sent to the
+      constructor for version 2 (04:34 PT). Version 2 DONE 04:37 PT (md5 ce9c4ec8…) and CONFIRMED by audit D (04:40 PT). Blind D
+      FINAL 05:16 PT: W1–W7 VALID, W8 as far as checked. VERIFIED 05:18 PT → recorded above (item (5)); closed;
+    - N116 constructor G (bc-6be64b4e) done (2026-12-21 02:24 PT): PARTIAL, (H_F) neither proved nor refuted. The obstruction is
+      Lemma M (high-frequency Galerkin stabilisation over the iterate set, equivalent to (H_F) given (Fin)). G0 repairs
+      the ε₀ of the unaudited F3 (strip norm, via three-lines). No audit, no sheet change; N116 attack paused (Stokes risk).
+  - Seventh pass (`targets/SEVENTH_PASS_CANDIDATES.md`, planner bc-fe9b5e00; launched 2026-12-21 02:35 PT):
+    - rank 1, N094: Kostlan on S^m, m ≥ 2, Var N(f_n) ≥ c_m n^{m/2} (matching the verified upper bound), by independent
+      Gershgorin bumps, a Hoeffding projection and a big-bump lemma (bc-3bdd1a35, `targets/kostlan-variance-lower/`):
+      constructor A DONE 03:26 PT, claims PROVED (Theorems 1–3, Proposition 4); hostile audit A bc-bcece81a and blind A
+      (level 1) bc-e62fdc82 launched about 03:32 PT. Hostile audit A FINAL 04:15 PT: Theorems 1, 2 VALID; Theorem 3,
+      Proposition 4 VALID WITH FIX F2; minor fixes F1–F4 + R1–R3 sent to the constructor for version 2 (04:16 PT). Blind A FINAL
+      04:17 PT: L1, L2 VALID by an independent route (L3, the Proposition 4 analogue, split). VERIFIED 04:19 PT → recorded above
+      (commit d6f9c15a). Constructor version 2 DONE 04:18 PT (md5 e4199606…, 747 lines; F1–F4, R1–R3 only), CONFIRMED by hostile
+      audit A at 04:23 PT. Closed;
+    - rank 4, N196: two-ended Γ with |Δ| even and non-bipartite Cay(Γ,S), gcd(P) = 1, range one first (bc-7815b580,
+      `targets/fiid-matchings/constructor_E.md`): constructor E DONE 03:49 PT, PROVED — Theorem 9 (P cofinite iff |Δ| even and
+      some π(s) even; P ⊆ 2ℤ otherwise), Corollary 10 (range one), Corollary 11 (two-ended groups: FIID perfect matching iff
+      not ℤ ⋉ (odd), for every S), Corollary 12 (Borel). Hostile audit E bc-0825d6dc and blind E (level 1, claims X1–X5)
+      bc-d4712279 launched about 03:51 PT. Hostile audit E FINAL 04:43 PT: Theorem 9, Corollaries 10–11 VALID, Corollary 12 VALID
+      WITH FIXES, novelty NEW (abelian case known: Weilacher Thm 2); fixes F1–F5 (wording, citations) applied in constructor_E.md
+      "version 4" (04:49 PT, md5 49220995…, commit d35c4274), CONFIRMED by the auditor 04:51 PT. Blind E level 1 FINAL 06:05 PT
+      (md5 dc3885d4…): X1(i), X1(iii), "only if", X2 VALID; X1(ii), X3, X4 NOT RECONSTRUCTED only in case B′ (S ∩ Δ = ∅ and no
+      even π-value coprime to an odd one); nothing INVALID. Level 2 (brief `blind_statements_E2.md`: Lemmas 1–8 and Steps 1–4 of
+      Theorem 9(ii), statements only) sent to the same blind 06:08 PT. Blind E level 2 FINAL 06:21 PT (md5 63679444…): L1–L8 and
+      Steps 1–4 VALID with its own proofs; X1(ii), X3, X4 VALID in full, case B′ included. VERIFIED 06:32 PT → recorded above
+      (item (6)); target closed;
+    - rank 2, N095(b) upper tail for Kostlan (m = 2 at speed √n; large components at full speed for all m), launched
+      2026-12-21 02:40 PT (bc-af724f07, `targets/kostlan-upper-tail/`): constructor A DONE 03:36 PT, PARTIAL — Theorems A₊ (m = 2,
+      speed √n), B′_K (m = 2, large components, speed n), C (every m ≥ 2, speed √n), B″ (m ≥ 3, large components, speed
+      n^{m/(2(m−1))}); full speed for m ≥ 3 conditional on Lemma U_K^{(k)}. Hostile audit A bc-d9ad4f6d and blind A (level 1,
+      claims U1–U5) bc-7c0f4b39 launched about 03:41 PT. Blind A FINAL 04:37 PT: U1–U4 VALID, U5 NEW AS FAR AS WE CAN TELL. Hostile
+      audit A FINAL 04:41 PT: no gap, fixes F1–F3. VERIFIED 04:43 PT → recorded above (item (10)). Constructor version 2 DONE
+      04:45 PT (md5 677e13fc…, 686 lines), CONFIRMED by the auditor 04:50 PT; target closed;
+    - rank 6, N225: the random plane wave at levels ℓ ≠ 0 (concentration ε^{3+γ}R, Var ≤ R^{10/3+γ}); the Faber–Krahn
+      count fails on the peak side (tiny loops), so the easy excursion side comes first (bc-38dbfcfa,
+      `targets/plane-wave-level/`, launched 2026-12-21 03:13 PT): constructor A DONE 05:44 PT (md5 2900714b…, 1030 lines), PARTIAL —
+      Theorem A (pits N^<_ℓ, ℓ ≥ 0: concentration ε^{3+6/m} at speed R, Var ≤ R^{10/3+γ}; = N_ES at ℓ ≤ 0), Corollary A′ (R³ ≲ Var
+      N_ES ≲ R^{10/3+γ}, ℓ < 0, rectangles), Theorem C ((b) at every level: Var N_ℓ + Var N^> + Var N^< ≤ R^{10/3+γ}, via
+      N^> − N^< = χ(E_R) − P_R, Morse formula, Kac–Rice Var χ_int ≤ R³), Corollary C′ (BMM's N_ES, N_LS on boxes/rectangles),
+      Theorem D (lower tail of N_ℓ and N^>_ℓ at speed R, exponent ε⁸), Proposition O (obstruction), Proposition R ((a) ⟺
+      concentration of χ_int); (a) for N_ℓ open (Lemmas χ, U, M_ℓ). Hostile audit A bc-9fd207ed and blind A (level 1, claims
+      L1–L6, brief `blind_statements_A.md`) bc-4ac6b6fb launched 05:48 PT. Hostile audit A FINAL 06:19 PT (md5 be96bc14…): no item
+      INVALID; F1 (attribution: DST24, arXiv:2406.01725, has Lemma K's ingredient for squares) and R1–R5 (minor) sent to the
+      constructor before 06:27 PT for version 2; the verdict waits for blind A. Version 2 DONE 06:32 PT (md5 1f55fd59…, 1052
+      lines; F1, R1–R5 only, per the constructor); confirmation requested from the auditor 06:39 PT. Blind A level 1 FINAL 06:30 PT
+      (md5 6cb40f6d…): L1 (Theorem A), L3 (Theorem D, with a better power ε⁶) and L5 (Proposition O) VALID; L6 NEW; L2 (Theorem C)
+      and the C′ part of L4 NOT RECONSTRUCTED (its multiplicity route for islands at ℓ > 0 fails by L5); nothing INVALID. Level 2
+      (`blind_statements_A2.md`: Lemmas E, MF, K, ∂, the assembly and the rectangle version, statements only) sent to the same blind
+      06:39 PT. Version 2 CONFIRMED by the auditor at 06:42 PT (md5 bb21a95c…, §9). Blind level 2 FINAL 07:12 PT (md5 5fc59769…,
+      638 lines): E, MF, K, ∂, assembly, rectangles VALID with its own proofs; L2 and L4 VALID. VERIFIED 07:22 PT → N225 sheet items
+      (5) (Theorem A), (6) (Theorem C, Corollaries A′, C′), (7) (Theorem D), Proposition O as a remark; target closed;
+    - rank 5, N095(a): upper tail at speed R and large components at speed R² for analytic q*W (q holomorphic in a tube,
+      decay β > 2) (bc-0b578ce3, `targets/analytic-upper-tail/`, launched 2026-12-21 03:13 PT): constructor A DONE 03:55 PT, all
+      [proved] — Theorems AU (speed R), AL (large components, speed R²), Corollary AC (two-sided, speed R) for the class 𝒜
+      (including power-law kernels (1 + |x|²)^{−γ}); Theorems GU, GL for Gevrey kernels (finite-range fields included) at speeds
+      R^{1/𝔰}, R^{2/𝔰}. Hostile audit A bc-f5e9a055 and blind A (level 1, claims Y1–Y5) bc-e35ea72a launched about 03:57 PT.
+      Blind A FINAL 04:26 PT: Y1–Y4 VALID (Gevrey route at 𝔰 = 1 also re-proves Y1, Y2), Y5 NEW AS FAR AS WE CAN TELL. Hostile audit
+      A FINAL 04:38 PT: VALID WITH FIXES (F1–F4). VERIFIED 04:40 PT → recorded above (item (9)). Constructor version 2 DONE 04:42 PT
+      (md5 4a92c13e…, 769 lines), CONFIRMED by the auditor 04:45 PT; target closed;
+    - rank 3, N225 Q2 / BMM25 Question 1: Var N(R) ≥ cR^d for q*W without ∫q > 0 and with β₀ < 9d, by rank 1's
+      big-bump route on white-noise blocks (bc-a860b72b, `targets/whitenoise-variance-lower/`, launched about 03:33 PT): constructor A
+      DONE 04:22 PT, PROVED — Theorem A (Var N ≥ cR^d for q*W, q ∈ C³, decay β > d for |α| ≤ 3, no condition on ∫q, every level,
+      both counts, cubes; plane-wave bump + tangency count), Corollary B (σ² > 0 in BMM25 Theorem 3, decay for |α| ≤ 4; answers BMM25
+      Question 1 for this class); balls conditional. Hostile audit A bc-f66ed789 and blind A (level 1, claims P1–P3) bc-2d359117
+      launched about 04:24 PT. Hostile audit A FINAL 05:13 PT: Theorem A, Corollary B VALID WITH FIXES (F1, citation scope);
+      novelty: ∫q = 0 NEW; ∫q ≠ 0 known for β > 9d (BMM24), partially known in d = 2 (BMM22), new otherwise. F1 and R1–R7 sent to
+      the constructor for version 2 (version 2 DONE 05:19 PT, md5 0f985615…; confirmation by the auditor requested 05:22 PT).
+      Blind A FINAL 05:24 PT: P1, P2 VALID (own proof: resampling moves a concave local maximum across ℓ); P3(a) NEW, P3(b) too
+      strong in d = 2. VERIFIED 05:28 PT → recorded above (items (3)–(4)). Version 2 CONFIRMED by the auditor 05:32 PT; target
+      closed;
+  - Eighth pass (launched 2026-12-21 05:04 PT after the seventh-pass list was used up):
+    - N095(a) lower tail at speed R^m for q*W on R^m, m ≥ 3 (Theorem A), optimality for Bargmann–Fock (Theorem B), levels ℓ ≠ 0
+      (Theorem C, secondary); the seventh-pass note 5 transplant of the all-m Kostlan lower-tail machinery (bc-b8c20a3b,
+      `targets/rm-lower-tail/`, due 08:00 PT): constructor A DONE 05:43 PT (md5 50d3a4f9…, 739 lines), PROVED — Theorem A (speed R^m,
+      every m ≥ 2, three L² derivatives, β > m used only in the variance row sum), Theorem B (Bargmann–Fock, every level, speed
+      R^m optimal), Theorem C (every level: ν(ℓ) by superadditivity, 0 < ν(ℓ) ≤ C(q), lower tail, L¹ law; (d) = McAuley's constant
+      under C⁵), Proposition D (β > m sharp: (1+|x|²)^{−β/2}, β ∈ (m/2, m]; so β > 2 in item (1) is sharp). Hostile audit A
+      bc-5a94a7f4 and blind A (level 1, claims T1–T7, brief `blind_statements_A.md`) bc-2abe4b95 launched 05:51 PT. Blind A FINAL
+      06:16 PT (md5 5087fb98…): T1–T6 VALID (T4 conditional on McAuley Thm 2.2, as in the constructor), T7 NEW AFAWCT (caveat:
+      compactly supported q may be folklore); nothing INVALID. Hostile audit A FINAL 06:19 PT
+      (md5 2f1017d6…): all VALID; F1 (novelty: finite-range case folklore, BMR20 R^{mα/(m+α)}, FFM26 persistence bounds) and F2
+      (R ≥ R_0; "can fail") applied in the sheet wording. VERIFIED 06:24 PT → N095 sheet item (11) (with R1, R5, R7: the planar
+      item (1) credit gets the finite-range caveat); paper nodal-concentration-bf novelty sentence flagged for the final rebuild.
+      Target closed;
+    - N095(a) upper tail in R^m, m ≥ 3: speed R for Bargmann–Fock and the analytic class, large components at speed R^{m/(m−1)}
+      expected, via the face recursion of the Kostlan upper tail (bc-5f99e869, `targets/rm-upper-tail/`, due 08:30 PT): constructor A
+      DONE 05:57 PT (md5 57cfd6d7…, 490 lines), PROVED — Theorem U (speed R, Bargmann–Fock and every q ∈ 𝒜_m, β > m), Theorem L
+      (diameter ≥ δ, speed R^{m/(m−1)}), Proposition 4.3 (joint tails ∏e^{−cκ^{1/k}} on separated k-faces; Taylor–Cauchy in the
+      tube), Corollary 2S(a) (two-sided at speed R for Bargmann–Fock and |K| ≤ e^{−b|x|^α}, α ≥ m/(m−1), with BMR20 Cor. 1.6);
+      speed R^m conditional on (OBT_k). Hostile audit A bc-4a8a12b2 and blind A (level 1, claims V1–V5, brief
+      `blind_statements_A.md`) bc-61f4e6e8 launched 06:00 PT. Sheet-item number clash with `rm-lower-tail` (both propose (11));
+      the next free number is (12). Blind A FINAL 06:37 PT (md5 228eb26a…): V1–V4 VALID with its own proofs (measurability of
+      N^{≥δ} proved), V5 NEW AFAWCT. Hostile audit A FINAL 06:41 PT (md5 72b3ec33…): no fatal error; F1 (outer probability for
+      N^{≥δ}) and F2 (Remark 5.3 cites [AU] Lemma J₀, not Prop. J^τ); R1–R5 optional. BOTH PASS. Before the verdict, both checkers
+      were asked (by 06:45 PT) to confirm that every q ∈ 𝒜_m satisfies (W1_m)–(W3) of item (11), which would make Corollary 2S(b)
+      unconditional (two-sided at speed R for every q ∈ 𝒜_m). Both answered YES (addenda 06:44–06:45 PT). VERIFIED 06:50 PT →
+      N095 sheet item (12) (upper tail at speed R and N^{≥δ} at speed R^{m/(m−1)} for every q ∈ 𝒜_m, m ≥ 2; with (11),
+      two-sided at speed R). F1, F2, R1, R5 and the row-15 tag sent to the constructor (bc-5f99e869) for version 2 at 06:50 PT;
+      version 2 DONE 06:52 PT (md5 06242ff7…, 508 lines), CONFIRMED by the auditor 06:54 PT. TARGET CLOSED;
+    - eighth-pass planner (bc-83e49025, `targets/EIGHTH_PASS_CANDIDATES.md`): DONE 05:21 PT (md5 64c85a57…, 323 lines), five
+      candidates; all five launched 05:36 PT (neutral prompts, same-VM workers):
+      - rank 1, N094: Var N(f_L) ≥ c L^m for the trigonometric ensembles (cube and ball) on T^m, m ≥ 2, by smooth band-limited
+        bumps (Gram matrix Schwartz in L(c − c')) plus the verified Hoeffding/one-bump route (bc-89a2f881,
+        `targets/trig-variance-lower/`, due 09:30 PT): constructor A DONE 06:25 PT (md5 5527513a…, 916 lines), PROVED — Theorem A
+        (Var N ≥ c_mL^m, every m ≥ 2, cube and ball, non-effective constants), Corollary B (N ≤ V ≤ N + 1 on 𝕋^m), Theorem C (a
+        one-bump theorem without decay of correlations). Hostile audit A bc-06e3eeac DONE 07:12 PT (md5 0580da40…, 585 lines):
+        VALID WITH FIXES (F1, F2 constructor file only; F3–F5, R10 sheet). Blind A bc-a902751e DONE 07:10 PT (md5 1d63efb6…,
+        532 lines): V1, V2 VALID by the large-bump route, V1 NEW. VERIFIED 07:16 PT → N094 sheet item (4) (audit §7 blocks
+        (a)–(i); §13 → §14 slip fixed). Constructor version 2 DONE 07:26 PT (md5 d32cf67f…, 1010 lines, F1–F4, R1–R8, R10);
+        CONFIRMED by bc-06e3eeac 07:38 PT. TARGET CLOSED;
+      - rank 2, N095(b): lower tail at speed L^m for the trigonometric ensembles (m = 2 first), by a smooth spectral split
+        f_L = f_χ + r with f_χ a q*W field on the flat torus of side 2πL, plus Plancherel–Pólya for r (bc-b8691219,
+        `targets/trig-lower-tail/`, due 09:30 PT): constructor A DONE 06:20 PT (md5 711c5bd4…, 749 lines), PROVED — Theorem A
+        (speed L^m, every m ≥ 2, cube and ball), Theorem B (speed L^m optimal). Hostile audit A bc-9817fdc6 and blind A (level 1,
+        claims Y1–Y4, brief `blind_statements_A.md`) bc-2a0ca797 launched 06:30 PT. Blind A DONE 06:58 PT (md5 12db2750…, 457
+        lines): Y1–Y3 VALID (own proofs; Y3 stronger: P{N = 0} ≥ e^{−C′L^m}), Y4 NEW AS FAR AS WE CAN TELL — by a different route,
+        the lower-deviation half of NS09 (Gaussian isoperimetry on the coefficient vector); credit NS09's mechanism. Hostile audit A
+        DONE 07:02 PT (md5 538db7ce…, 468 lines): no mathematical error; F1 (narrow the credit, MW26 §3.3), F2 (header and Answer box).
+        VERIFIED 07:10 PT → N095 sheet item (13) (lower tail at speed L^m, optimal, m ≥ 2, cube and ball). TARGET CLOSED;
+      - CREDIT CHECK (launched 07:06 PT, bc-eef35e70, `targets/ns09-lower-tail/`, due ~09:45 PT). The trig blind's Remark 4
+        suggests that the recorded lower tails at the volume speed (N095 items (1), (8), (11), and the paper
+        `paper/nodal-concentration-bf`) also follow in about a page from NS09's lower-deviation argument in the Cameron–Martin
+        space, once Σ_cubes sup|h|² ≤ C‖h‖²_H (true for q*W with sup-integrable q, β > m). The constructor writes the proof,
+        checks which items it reproves, searches the literature (Pri26, RV19, BMR20, NS16, Roz, …), tries the converse
+        (spectral density not bounded ⇒ volume speed fails), and proposes credit changes. No recorded text changes until this
+        is verified. Constructor A DONE 08:01 PT (md5 98063993…, 782 lines),
+        COMPLETE: Theorem 1 (criterion (CM) ⇒ lower tail at the volume speed, every level, every convex S, no decay), Proposition 2
+        ((CM) for ∫sup_{|y|≤1}|q(x+y)|dx < ∞ and for amalgam densities; (CM) ⇒ bounded density), Theorem 3 (Kostlan, every m ≥ 1,
+        every level, every open U), Remark 7.4 (BMW limit fields, α < 1), Theorem 4 (converse; (b) conditional on Kac–Rice).
+        Verdicts: items (1), (8), (11) reproved (lower tails only), none known, none wrong; credit lines to name the NS09 route.
+        Hostile audit A (bc-23ee4aad, due 10:20 PT) and blind A (level 1, Z1–Z7; bc-c433fae5, due 10:45 PT) launched 08:15 PT.
+        Hostile audit A DONE 08:54 PT (md5 4bac531a…, 753 lines): VALID WITH FIXES (F1 Lemma K volume bound for s ≤ π/2, F2 domains
+        vs components for BMW, F3 ν(ℓ) ∈ [0, ∞] under weaker hypotheses, F4 Theorem 4(a) constants, F5 Kac–Rice step of 4(b) (then
+        [proved]), F6 drop "no decay of correlations", F7 Lemma K is standard, F8 sheet text, F9 Remark 7.5). Items (1), (8), (11)
+        keep "new as far as we can tell". Version 2 requested 08:59 PT. Blind A DONE 09:05 PT (md5 033a82cf…, 657 lines): Z1–Z6
+        VALID (own proofs; Z5(b) unconditional by a Gauss-map bound and a co-area first-moment bound). New credit: Hegde
+        arXiv:2612.12353 (Dec 2026; Lemma 4.1 restriction estimate ~ (CM); Theorem 1.3 critical-point holes give special cases
+        of Theorem 4(b)) and Lakshmi Priya Theorem 1.8 / Lemma 5.1; sent to the constructor for version 2 at 09:07 PT. Version 2
+        DONE 09:19 PT (md5 20d99f50…, 1088 lines; F1–F9, R1–R11, C1–C2); confirmation requested 09:21 PT from bc-23ee4aad.
+        CONFIRMED WITH REMARKS 09:37 PT (audit md5 436de5b0…; V2-1–V2-4 sheet text, final LaTeX in §9.7; (15) needs no change).
+        VERIFIED 09:41 PT → N095 items (16)–(18), credit sentences for (1), (8), (11), bib Heg26 (commit 57ed9acb). TARGET CLOSED
+        (optional constructor v2.1: V2-5);
+      - rank 3, N095(b): upper tail at speed L and large components at speed L^2 (m = 2) or L^{m/(m−1)} (m ≥ 3) for the
+        trigonometric ensembles (bc-d873605b, `targets/trig-upper-tail/`, due 10:00 PT): constructor A DONE 06:20 PT (md5
+        9e7f096c…, 409 lines), PROVED — Theorem A (speed L, every m ≥ 2, cube and ball), Theorem B (N^{≥δ}, speed L^{m/(m−1)}); B⁺
+        (speed L^m for m ≥ 3) conditional on Lemma U_T^{(k)}. Hostile audit A bc-2aa6367e and blind A (level 1, claims Z1–Z4)
+        bc-dbff938c launched 06:30 PT. Both trig targets proposed item (11), which is now taken: renumber when recorded. Hostile
+        audit A DONE 07:02 PT (md5 17113b8d…, 325 lines): VALID WITH FIXES (F1 measurability in Theorem B; W1, W2 sheet text;
+        C1–C4). F1, C1–C3, W1 sent to the constructor for version 2 at 07:11 PT. Blind A DONE 07:12 PT (md5 6de231a3…, 597 lines):
+        Z1–Z3 VALID (own route; Z3 for outer probability), Z4 NEW. VERIFIED 07:14 PT → N095 sheet item (14), merged with (13) in the
+        header, Answer box and Still open. Version 2 (md5 c4e5490c…) CONFIRMED by the auditor 07:19 PT; target closed;
+      - rank 4, N094: Var N_d ≍ d^{m/2} for every real algebraic (Kodaira) ensemble, transplanting both Kostlan bounds via
+        Bergman-kernel asymptotics (bc-a30cd328, `targets/algebraic-variance/`, due 10:30 PT): constructor A DONE 06:36 PT (md5
+        f7898082…, 883 lines, no code), PROVED — Theorem A (Var N_d ≤ Cd^{m/2}), Theorem B (≥ cd^{m/2}, d ≥ d_0), Corollaries C
+        (≍ E N_d) and D (nodal domains), K1–K3 (Kostlan on ℝP^m; Var N(𝕊²) = 4 Var N(ℝP²)). Also proposes N094 item (4): clash with
+        rank 1, renumber when recorded. Hostile audit A bc-991be565 and blind A (level 1, claims G1–G5, brief
+        `blind_statements_A.md`) bc-6aa19ef9 launched 06:45 PT. Blind A DONE 07:25 PT (md5 f789e64c…, 627 lines): G1–G4 VALID
+        (own proofs; G2 non-effective; G3 via |Ω_d − N_d − b_0(ℝX)| ≤ b_1(ℝX; F_2)), G5 NEW. Hostile audit A DONE 07:29 PT (md5
+        c6cf3ba4…, 437 lines): VALID WITH FIXES, no gap (F1–F3 constants only, constructor file; F4 citations, F5 item number).
+        VERIFIED 07:33 PT → N094 sheet item (5). Constructor version 2 DONE 07:47 PT (md5 520bddfa…, 958 lines; F1–F5 and
+        R1–R8 applied, no statement changed). Version 2 CONFIRMED WITH REMARKS 07:57 PT; version 2.1 (08:04 PT, md5 f971948f…; the §12 label and a K4 note for odd n)
+        checked by the coordinator against the diff; target closed;
+      - rank 5 (grade B), N094: the limit of n^{−m/2} Var N for Kostlan and a CLT, by the BMM24 martingale method; obstruction
+        report if uniform stabilization does not close (bc-2dba8c15, `targets/kostlan-variance-limit/`, due 11:00 PT): constructor
+        A DONE 06:47 PT (md5 1d47310c…, 676 lines, no code), PARTIAL — Theorem A (lim n^{−m/2} Var N = 2|𝕊^m|σ²_BF(m), every
+        m ≥ 2; Palm uniqueness for Bargmann–Fock from Severo), Corollaries A.1–A.3 (positivity, nodal domains, ℝP^m counts),
+        Proposition C (N(𝕊^m) = 2N(ℝP^m) − N_self; for m ≥ 3 and even n ≥ 4, P(N_self ≥ 2) > 0, which agrees with K3 of
+        `algebraic-variance`); Theorem B (CLT) NOT proved, the missing lemma is a stratified BV structure for block counts.
+        Hostile audit A bc-4e816bf1 and blind A (level 1, claims H1–H5, brief `blind_statements_A.md`) bc-8d69c466 launched
+        06:52 PT. Also proposes N094 item (4) (third claimant; it becomes item (6) if verified). Blind A DONE 07:40 PT (md5 86a76716…,
+        506 lines): H1–H4 VALID (own proofs; its own Palm transfer lemma carries H1), H5 NEW. Hostile audit A DONE 07:49 PT (md5
+        622287a2…, 555 lines): VALID WITH FIXES (F1 a quantifier in Lemma 6.1(iii), F2–F3 measurability, F4 §11 wording, F5 sheet
+        text incl. the remark after item (5): the identity holds for odd n in every dimension). VERIFIED 07:50 PT → N094 sheet item
+        (6) (commit a41c495f). Constructor version 2 DONE 08:06 PT (md5 c2660cdb…, 809 lines; statements unchanged; F1–F5, R1–R8);
+        CONFIRMED WITH REMARKS 08:18 PT (C1, C2 editorial); version 2.1 (08:26 PT, md5 bb7a445a…) checked by the coordinator
+        against the diff; target closed;
+  - Thirteenth pass (last): planner bc-db42cc84 launched 11:08 PT (`targets/THIRTEENTH_PASS_CANDIDATES.md`, due 11:55 PT; up to
+    three short grade-A candidates, constructors to deliver by about 13:30 PT). Twelfth-pass reserve R1 launched at the same
+    time as its own target: N180, a Dini modulus of DG forces C¹ solutions for every A, stretch the square-Dini conjecture B6
+    (constructor bc-e50a70df, `targets/dini-threshold/`, grade B, due about 13:15 PT).
+  - Twelfth pass: planner (bc-d143410a) DONE 10:18 PT, `targets/TWELFTH_PASS_CANDIDATES.md` (md5 29d3d16a…, 414 lines): two
+    candidates, both in the nodal block with a grade-A core; outside it nothing reached grade A (reserves: R1 the N180 Dini
+    threshold, grade B; R2 Theorem S(e) as its own target; R3 N145 gap case, grade C; R4 the N095 (19) upper tail, only after
+    `algebraic-upper-tail` reports). Constructors launched 10:21 PT (same VM), due about 12:15–12:20 PT; checks then due about
+    14:30 PT, everything recordable before 17:30 PT:
+      - rank 1, N095: P{N_S(R) = 0} ≥ ⅛exp(−C log R/ρ^♯(c/R)), ρ^♯(r) = sup_{|λ|≥1} ρ(B(λ, r)) (a strong high-frequency plane
+        wave leaves no compact component); criterion for speed R^m; locally bounded C^∞ example with cost R^ε log R; Lakshmi
+        Priya's speed sharp up to log R for atomless measures on S¹; stretch (e) log R → log(2+|λ|) (bc-cf60b105,
+        `targets/spike-lower-tail/`, grade A, stretch B);
+        Constructor A DONE 10:58 PT (md5 0bf476e3…, 771 lines; code_A checks), PROVED: S(a)–(d), the stretch S(e) (via ns09 Lemmas
+        8.1–8.3) and C10.1 (a lower tail at speed R^m forces p ≤ C log(2+|λ|)). Mechanism credited to Feldheim–Feldheim–Lakshmi
+        Priya Prop. 1.1 (m = 1) and item (18); new as far as we can tell. Hostile audit A bc-2b012092 and blind A (level 1, claims
+        P1–P7) bc-dc5c0378 launched 11:04 PT, due about 12:50 PT.
+      - rank 2, N094: Var N(f_T) ≤ CT^m(1 + T^m∫∫|K̃_T|) ≤ CT^{3m/2} for band-limited ensembles (0 ≤ α < 1) on every closed
+        manifold; fallbacks the round S^m and annular torus cutoffs (bc-e521c3b0, `targets/bandlimited-variance-upper/`, grade A−).
+        Constructor A DONE 10:58 PT (md5 86deabbe…, 801 lines; code_A sphere checks), PROVED: (V1), (V2) Var N, Var Ω ≤ CT^{3m/2} on
+        every closed manifold (truncation N_K = min(N, K); local Weyl law only), (V3) T^{(3m−1)/2} on round S^m and flat T^m (constant V;
+        Szegő, Yudin). Euclidean (V1) known (BMM25 Thm 4); rest new as far as we can tell. Hostile audit A bc-52b8030f and blind A
+        (level 1, claims P1–P6) bc-6f47321a launched 11:01 PT, due about 12:45 PT.
+  - Eleventh pass: planner (bc-b9c7a872) DONE 09:31 PT, `targets/ELEVENTH_PASS_CANDIDATES.md` (md5 961061fe…, 375 lines): three
+    candidates, all transplants or short arguments on half sheets; nothing outside the nodal block reached grade A (best reserve:
+    the N180 Dini threshold, grade B). Constructors launched 09:36 PT (same VM):
+      - rank 1, N095(b): upper tail e^{−c√d} for N_d on every real projective manifold (m = 2 core, then m ≥ 3), two-sided
+        concentration with item (15) (bc-c32d90b9, `targets/algebraic-upper-tail/`, due about 12:00 PT);
+        Constructor A DONE 10:12 PT (md5 998463fa…, 739 lines; code_A kernel check), PROVED: Theorem U_X (a) P{N_d > (ν+ε)V_d}
+        ≤ Ce^{−c√d} for every m ≥ 2, (b) large components at speed d (m = 2) and d^{m/(2(m−1))} (m ≥ 3), (c) double cover,
+        (d) two-sided with item (15), (e) m = 1. Route: [KU] plus Lemma K_X (Ma–Marinescu off-diagonal decay at complex points).
+        New as far as we can tell. Hostile audit A bc-1124f72b and blind A (level 1, claims P1–P6) launched 10:15 PT, due about
+        12:10 PT. Audit DONE 10:48 PT (md5 449a64fe…, 384 lines; code_audit_A non-toric Lemma K check): VALID WITH FIXES (F1 m = 1
+        stability step, F2–F3 citations, F4 list of symmetry uses; sheet text = audit §6); new as far as we can tell; ANW25 Thm 2.9
+        (Kostlan, m = 1) up to log, removed by (e). Blind A DONE 10:51 PT (md5 7deb7c02…, 584 lines): P1–P5 VALID (own route:
+        isoperimetric bulk, quadratic form at complex points), P6 VALID. VERIFIED 10:53 PT → N095 item (22). TARGET CLOSED.
+      - rank 2, N094: lim d^{−m/2} Var N_d = vol_g(ℝX)σ²_BF(m) on every real projective manifold; fallback first: Kostlan on ℝP^m,
+        all degrees, m ≥ 3 (bc-15d967da, `targets/algebraic-variance-limit/`, due about 12:15 PT);
+        Constructor A DONE 10:07 PT (md5 d34579c4…, 566 lines; no code), PROVED: Theorem V_X(a) lim d^{−m/2} Var N_d =
+        vol_g(ℝX)σ²_BF(m), (b) nodal domains, (d) double cover; Theorem C Kostlan on ℝP^m along all n (self-antipodal variance
+        o(n^{m/2})). New as far as we can tell (m = 1 known). Hostile audit A bc-a58f5bea and blind A (level 1, claims P1–P6)
+        bc-a7fa2ee4 launched 10:13 PT (due about 12:00 PT). Audit DONE 10:48 PT (md5 292a4b9a…, 410 lines; code_audit_A torus
+        Monte Carlo): VALID WITH FIXES (F1 false summary inequality, F2 reduction to connected X, F3 bibliography, F4 sheet text =
+        audit §6); new as far as we can tell (m ≥ 2). Blind A DONE 11:05 PT (md5 e0b2f275…, 608 lines): P1–P5 VALID (one theorem
+        for N_d, Ñ_d, N_conn with weights 1, 2, 0; deck-involution equivariance), P6 consistent. VERIFIED 11:10 PT → N094 item (8)
+        (placed after (7)). TARGET CLOSED.
+      - rank 3, N225: Var N_⋆ ≥ cR^{2d−α_K} for long-range q∗W in d ≥ 3, α_K < 2, at every level with a sign-definite Dini
+        derivative of ν_⋆; order R^{2d−α_K} with BMM25 (bc-c6f7df72, `targets/longrange-variance-order/`, due about 11:20 PT;
+        novelty caveat: BMM22 end of §2 and McA26 §1.1).
+        Constructor A DONE 10:07 PT (md5 9e79732f…, 1051 lines; no code), PROVED: Theorem S(a) Var N_⋆ ≥ cR^{2d−α}L(R) at every
+        (DC) level under a corrected (LF) (the planner's literal (LF) is false for the example, Remark 1.3), every d ≥ 2, both
+        counts, first moments only (Hammersley–Chapman–Robbins + path sensitivity); (b) (DC) levels of positive measure; (RV) ⟹ (LF);
+        (c) matching upper bound via BMM25; example ≍ R^{3d−2β}. d = 2 essentially BMM22; d ≥ 3 new as far as we can tell but
+        expected. Hostile audit A bc-a78b3958 and blind A (level 1, claims P1–P7) bc-51036594 launched 10:10 PT (due about 11:55 PT).
+        Audit DONE 10:35 PT (md5 9b859739…, 514 lines): VALID WITH FIXES — no gap; (a) for all R ≥ R_0; F1 credit: McAuley–Muirhead
+        arXiv:2501.14707 (lattice GFF, every d ≥ 3, exact order R^{d+2}; lattice lower bounds), so "new for fields on ℝ^d, d ≥ 3;
+        expected; lattice analogue known"; F2 Prop 7.2(i) "every k ≥ 1" → "2k > d − β"; F3 sheet normalisation (2R)^{−d}, drop
+        "generic". Blind A DONE 10:40 PT (md5 22a46af1…, 513 lines): P1–P6 VALID (own routes), P7 VALID for fields on ℝ^d,
+        INVALID "for any field" (MM25). VERIFIED 10:43 PT → N225 item (9) (commit d3960dc8). TARGET CLOSED.
+  - Tenth pass: planner (bc-f4d8a3a0) DONE 07:52 PT, `targets/TENTH_PASS_CANDIDATES.md` (md5 08189515…, 377 lines; committed): three
+    candidates, not five; the long-range lower-tail speed is deferred until `ns09-lower-tail` reports. Constructors launched 07:59 PT,
+    due about 11:15 PT:
+      - rank 1, N092 (red → half) and N095(b): law of large numbers and lower tail e^{−cn} for the n-th cluster of −Δ+V on S², every
+        smooth V; stretch: the upper tail (bc-34c8adcb, `targets/potential-clusters/`). Constructor A DONE 08:55 PT (md5
+        17b46b24…, 1067 lines), PROVED for (a) the law of large numbers in mean, (b) the lower tail e^{−cn}, and nodal domains;
+        (c) the upper tail failed (conditional on a missing lemma). Hostile audit A bc-8929971a and blind A (level 1, claims P1–P7)
+        bc-38f772df launched 08:59 PT. Blind DONE 09:35 PT (md5 7f8d670e…): P1–P6 VALID, P7 VALID with the CGK25 Zoll caveat.
+        Audit DONE 09:57 PT (md5 6a33caeb…): VALID WITH FIXES F1–F9 (textual; §6 rebased on items (19), (20)). VERIFIED 10:01 PT →
+        N095 item (21), N092 items (1)–(4) + R8 (commit 8133dd70). TARGET CLOSED;
+      - rank 2, N094: Var N(f_T) ≥ cT^m for band-limited ensembles (α < 1) of −Δ_g+V on every closed manifold, m ≥ 2, and nodal
+        domains, via Theorem C of `trig-variance-lower` (bc-cbfe66ff, `targets/bandlimited-variance/`). Constructor A DONE 08:45 PT
+        (md5 54d47c94…, 747 lines), PROVED — Theorem 2(a) Var N ≥ cT^m (every (M, g, V), α ∈ [0, 1), m ≥ 2; spectral input only
+        [BGV, Thm 2.30] and finite propagation speed; (H4) at all large distances by the smooth/edge split, Proposition 4.3), Lemma
+        6.1 and Theorem 2(b) (nodal domains), Remark 7.2 (antipodal values on S²). Hostile audit A bc-d68cbe29 and blind A (level 1,
+        claims V1–V5, brief `blind_statements_A.md`) bc-00302033 launched 08:53 PT. Blind A DONE 09:24 PT (md5 6b0e23c8…, 580
+        lines): V1–V4 VALID (own route: smoothed-cutoff field + the order Cov f_T ≥ Cov g_T), V5 VALID with a caveat (NS20 gives
+        T^σ on the round S² with constant V); Theorem C used as a black box, so the auditor was asked at 09:26 PT to give it its own
+        row and re-check its proof for manifolds. Hostile audit A DONE 09:39 PT (md5 8e32f75a…, 418 lines): VALID WITH FIXES (F1–F4
+        sheet text only: band by μ_j, SW (1.4) on (S^n, g) + Remark 1.3, bib, credit of local Weyl law type [SW §2.1]); row TC:
+        Theorem C's proof holds on closed manifolds with tailed bumps. VERIFIED 09:45 PT → N094 item (7) (commit 11d0b9cf).
+        TARGET CLOSED;
+      - rank 3, N095(b): lower tail at speed D_T for band-limited ensembles on every closed manifold (the Beliaev–Muirhead–Wigman
+        conjecture in exponential form), windows second (bc-7c70a74e, `targets/bandlimited-lower-tail/`). Constructor A DONE
+        08:48 PT (md5 ca16b0ca…, 988 lines), PROVED — Theorem 3(a), (a′) (every (M, g, V), bands α ∈ [0, 1) and windows η → ∞,
+        η = o(T); NS09 lower-deviation route; kernel input only Hörmander's zeroth-order pointwise Weyl law), (b) optimal at α = 0
+        (Royen), (c) levels, Proposition I (mean; SW (1.4) constant = ν_α Vol), Corollary 12.2 (BMW Definition 1.7 holds, hence
+        BMW Theorem 1.8), Corollary 12.3 (N092(i) window reading with exponential lower tail). Not obtained: bounded windows,
+        optimality for α > 0. Hostile audit A bc-a90cb948 and blind A (level 1, claims W1–W8, brief `blind_statements_A.md`)
+        bc-56dfc015 launched 08:53 PT. Blind A DONE 09:31 PT (md5 7d388e6f…, 637 lines): W1–W7 VALID (own proofs), W8 VALID as far
+        as a search can tell; caveat: Hörmander's local Weyl law for V ≠ 0 quoted from memory (passed to the auditor 09:35 PT as a
+        citation point; BMW Def. 1.7 misprint N(F;R) → N(Φ_L)). Hostile audit A DONE 09:38 PT (md5 4777d5c9…, 693 lines): VALID
+        WITH FIXES (F1 BMW scope: (1.11) not known for the limit field, belief for both; F2 LLN for V = 0 in print [SW (1.4), BW18
+        (1.6)], a = 4πν_1 [BW18 (1.2)]; F3 N092 sentence; F4 cite sign-balance MW (Gaussian isoperimetry, volume bias) and EGK26);
+        Hörmander Thm 5.1 read on the journal pages. VERIFIED 09:50 PT → N095 item (19) (renumbered; credit: (16) is the limit-field
+        half of BMW's belief; (13) credit reworded) and N092 red → half (growing windows) (commit 57695e1f). TARGET CLOSED.
+      - rank 4 (deferred, launched 08:15 PT after the credit check reported), N095: lower-tail speed R^{2β−m} for long-range
+        q*W, m/2 < β ≤ m, matching Proposition D up to a logarithm (bc-7fb583b9, `targets/longrange-lower-tail/`, due 10:45 PT).
+        Constructor A DONE 08:52 PT (md5 2069a995…, 843 lines), PROVED: speed exactly R^{2β−m} (β < m) and R^m/log²R (β = m) at
+        every level, upper bound for the whole class, converse with no logarithm when q ≥ a(1 + |x|)^{−β}; spectral densities; the
+        event {N = 0} open within one log. Hostile audit A bc-05f985ee and blind A (level 1, claims Q1–Q8) bc-42464854 launched
+        08:59 PT. Audit DONE 09:39 PT (md5 bd96b5ee…): VALID WITH FIXES F1–F5 (novelty only for a spectral singularity at 0: Pri26,
+        BDFZ20 cover oscillating non-integrable covariances). Blind DONE 09:44 PT (md5 f1390481…): Q1–Q7 VALID (upper bound by the
+        rm-lower-tail block scheme), Q8 INVALID as stated (BMM25 Cor. 2(1) + Chebyshev gives polynomial lower tails). VERIFIED 09:57 PT
+        → N095 item (20) (credit: no bound faster than polynomial was known) (commit 2bfe4313). TARGET CLOSED.
+    N092 literature second check (bc-090bf2ba, writes `catalog/recheck/second_check_N092.md`, due 09:45 PT): the planner's note that
+    Sarnak–Wigman (1.4) already gives the in-probability law for long windows on (S², g); the sheet changes only after this check.
+    DONE 08:45 PT (md5 5c11a484…, 299 lines): CONFIRMED, keep UNCLEAR (long windows known in probability and in mean; unit windows
+    for generic metrics said in words only; clusters, potentials and exponential concentration not found). Applied 08:54 PT (commit
+    8c1cbd14): sheet, `C2_nodal.md`, status_refs, recheck LOG.
+  - Ninth pass: planner (bc-81fbcffc) DONE 06:24 PT (`targets/NINTH_PASS_CANDIDATES.md`, md5 6c000c31…, 295 lines), five candidates.
+    Four constructors launched by 06:30 PT (same VM):
+    - rank 1, N225 long-range white-noise positivity (d/2 < β ≤ d; derivative bumps) (bc-2cdbde13, `targets/whitenoise-longrange/`,
+      due 10:00 PT); rank 5 (the ball version) is folded into it. Constructor A DONE 07:36 PT (md5 8a5aef2d…, 954 lines, no code),
+      PROVED — Theorem LR ((H′) β > d/2 + (D) on q̃ = (ω·∇)^{2k}q ⇒ Var N_⋆ ≥ cR^d, every ℓ, LS and ES), Corollary LR, Examples 1–3
+      (Cauchy: cR^d ≤ Var ≤ CR^{2d−a}), Theorem Ball (open ball B(R), both classes), Theorem LR_P and Example 4; Example 5 conditional.
+      d ≥ 3 NEW; d = 2 partly covered by BMM22 Thm 2.7 where its level condition is verified (none found for this class). Would be N225
+      item (8). Hostile audit A bc-c93f023c and blind A (level 1, claims W1–W6) bc-1f34826a launched 07:40 PT. Hostile audit A
+      DONE 08:30 PT (md5 b0126d4a…, 506 lines): VALID WITH FIXES (mathematics valid; F1 the d = 2 novelty is partly known via BMM18
+      Cor. 1.19 + BMM22 Thm 2.7(2) at |ℓ| > √2/χ; F2 d ≥ 3 wording and McA26 §1.1; F3–F5 citations and sheet mechanics). Blind A DONE 08:51 PT (md5 43e4e1a9…,
+      853 lines): W1–W5 VALID (own proofs, small differentiated bump, (D) weakened to (D₀)); W6 first bullet VALID; second bullet
+      INVALID as worded (Bargmann–Fock is in the class), VALID for non-integrable covariance. VERIFIED 09:02 PT → N225 item (8);
+    - rank 2, N196 lemma O2: hexacosm (w,2) with w ∉ (I+ρ)Z², then the tricosm set {(e₁t³)^{±1}, (t⁴)^{±1}} (bc-1b38f570,
+      `targets/fiid-o2/`, due 10:30 PT): constructor A DONE 08:23 PT (md5 32648750…, 1048 lines, 9 scripts), PROVED — (a) Theorem H,
+      Corollaries H1–H3 (hexacosm (w,±2), w ∉ (I+ρ)Z²; with Corollary F every S with t-exponent ±2, both groups); (b) Corollary Z:
+      in both groups EVERY generating set is Borel-matchable ((5)(d) empty), via Theorem K (h(c) = ±2m, 3 ∤ m, ac ≠ ca), K4
+      (t-exponent ±4), B‴/B5 (tricosm; Gallai's lemma), Lemma O.2 + Theorem O + O1 (hexacosm), and Lemma G of blind D (not
+      separately audited before). With (4)(a): every Cayley graph of all ten closed flat 3-manifold groups. Hostile audit A
+      bc-7020f510 and blind A (level 1, claims Q0–Q8, brief `blind_statements_A.md`) bc-31736bd0 launched 08:26 PT. Blind A DONE
+      09:29 PT (md5 fd4eb612…, 509 lines): Q0–Q4 VALID (part (a), both examples, t-exponent ±4); Q5–Q7 NOT RECONSTRUCTED (no
+      counterexample; missing SL, BAL, P; names hexacosm {t^{±5}, (e₁t⁶)^{±1}} as uncovered by its tools; Lemma O obstructs
+      two-phase switching for bipartite S). Hostile audit A DONE 09:30 PT (md5 2c0cbffc…, 867 lines): VALID WITH FIXES — every proof
+      checks; F1 Corollaries B4, B5, Z overclaim: Borel only when ⟨S_odd⟩ has infinite index (FIID for every S; the whole class of
+      (5)(d) is Borel; residue e.g. {t^{±1}, (e₁t)^{±1}}); F2 credit of the O2 sets; F3 Gallai = LP Theorem 3.1.13; F4 sheet text
+      §9 as item (8)(a)–(c). Blind B (level 2, brief `blind_statements_B.md`, claims P0–P7: Theorems B‴, O, the case splits)
+      bc-51e45295 launched 09:33 PT; constructor version 2 (F1–F4) requested 09:34 PT, DONE 09:38 PT (md5 c43bfcaa…, 1045
+      lines; Remark R1 added); CONFIRMED WITH REMARKS by the auditor 09:56 PT (§10; wording only, §9 unchanged). Blind B DONE
+      10:23 PT (md5 ad8f35b3…, 624 lines): P0–P6 VALID (own proofs; K, B, B″ as verified inputs); P7 (the coordinator's scope
+      wording) INVALID as worded (e.g. {t^{±1}, (e₁t)^{±1}, (e₁t⁶)^{±1}} is Borel by Theorem O / B‴(i)), VALID corrected (no Borel
+      route when every element is odd); no sheet change. VERIFIED 10:27 PT → N196 item (8) (commit 90897b68). TARGET CLOSED;
+    - rank 3, N095(b) lower tail at speed d^{m/2} for real algebraic (Kodaira) ensembles (bc-fed0662f, `targets/kodaira-lower-tail/`,
+      due 10:30 PT): constructor A DONE 07:32 PT (md5 c51623ec…, 1032 lines), PROVED — Theorem A′ (speed d^{m/2}, every (X, L, h),
+      m ≥ 1, volumes in 𝐠 = πg_ω), Corollary A″ (E N_d ~ ν_BF vol d^{m/2}; the requested form), Proposition B (optimal along every
+      sequence of degrees: Cameron–Martin + Royen), m = 1, Lemma 14.2 (Pitt fails near Fubini–Study). Would be N095 item (15). Credit
+      question: NS09 lower deviation (see the ns09-lower-tail check). Hostile audit A bc-520cc4d7 and blind A (level 1, claims L0–L6,
+      brief `blind_statements_A.md`) bc-7d4879ad launched 07:37 PT. Blind A DONE 08:26 PT (md5 f06190fb…, 567 lines): L0–L5 VALID
+      (own proofs; L1 by the NS09 route directly), L6 VALID as far as a search can tell. Hostile audit A DONE 08:27 PT (md5
+      74211962…, 588 lines): VALID WITH FIXES (F1 a false variance constant, F2 a strict inequality in a cited hypothesis, F3 double-cover
+      form in the item, F4 the mean is NS16 Thm 3, F5 NS09 credit, F6 numerics record). VERIFIED 08:31 PT → N095 sheet item (15) (commit
+      f53436eb). Constructor version 2 DONE 08:53 PT (md5 2b7b111c…, 1218 lines; statements unchanged except Corollaries 7.1′(b), 7.3;
+      new §12.5′ with the NS09 proof); CONFIRMED WITH REMARKS 09:05 PT (R1–R3, numerics wording); version 2.1 (09:12 PT,
+      md5 0c10262f…) checked against the diff. O1 closed 09:41 PT (the credit of (8) now names the NS09 route; (15) unchanged).
+      TARGET CLOSED;
+    - rank 4, N196 flat mapping tori Z^n ⋊_ρ Z with ρ of finite order and det(I−ρ) odd (bc-4fcf4f7a, `targets/fiid-mapping-tori/`,
+      due 10:30 PT): constructor A DONE 07:25 PT (md5 75265e9d…, 768 lines), COMPLETE — Theorem 1 (a with h(a) = ±1 and an even
+      b ∉ ⟨a⟩ ⇒ Borel-matchable, via groups of four columns and Lemma TQ), Theorem 2 (odd element + translation), Corollary 3
+      (⟨S_odd⟩ not cyclic ⇒ FIID, BKS), Proposition P (pairs fail for comp(Φ₁₂)), Lemma 4 and examples (uncovered class).
+      Hostile audit A bc-7903e2a2 and blind A (level 1, claims M0–M6, brief `blind_statements_A.md`) bc-ab13ee08 launched 07:27 PT.
+      Blind A DONE 08:06 PT (md5 5437c4f5…, 729 lines): M0–M5 VALID (own proofs; CJMST asymptotic separation index the only black box),
+      M6 VALID as far as a search can tell. Hostile audit A DONE 08:43 PT (md5 c4600e90…, 656 lines): VALID WITH FIXES (mathematics
+      holds; F1 the 7.3(c) set is covered by (4)(b) through a subset, replacement uncovered example for Φ₃ ⊕ Φ₆; F2 "Still open" must
+      include subsets; F3 Corollary 3 is (4)(b) with T = S_odd; F4 a parity sentence). VERIFIED 08:47 PT → N196 sheet item (7).
+  - N095(b), odd-n optimality (claim K5): VERIFIED 2026-12-21 03:08 PT (hostile A2 bc-009f636f + blind B bc-7a5e5959) →
+    recorded above.
+  - Paper revision 2 of `paper/nonsmooth-decay/` (bc-807e24b9): DONE 2026-12-21 02:57 PT (25 pp.; main.tex md5 2b1badbd…, main.pdf
+    md5 69004c04…; commit adc1efd3): Section 12 (N180 (vii)), fix H1, corrected remark after Theorem 7, answered open problem,
+    acknowledgments exactly the disclosure sentence (ROLES.md lines 7–9). Paper audits 3 (bc-fa278117) and 4 (bc-35341f02)
+    launched 2026-12-21 02:57 PT; the sheet keeps "paper final (revision 1)" until both pass. Both PASS WITH FIXES (03:2x PT; three
+    one-line required fixes). Revision 2.1 (bc-807e24b9) DONE 03:29 PT, committed 22ebdbca (main.tex md5 605a47b3…, main.pdf md5
+    1164abab…, 25 pp.): all three required fixes and the optional wording/citation items; audit 4's O1, O2 (new claims) not
+    adopted. Confirmation of revision 2.1 requested from paper audits 3 and 4 (about 03:36 PT). Paper audit 4 CONFIRMED revision 2.1
+    (03:41 PT; ten changed lines, nothing else; fresh build identical text, 25 pp.); paper audit 3 CONFIRMED (03:45 PT). FINAL:
+    revision 2.1, 25 pp.; paper STATUS.md updated; N180 sheet updated (25 pp., revision 2.1, four paper audits, covers (i)–(vii); the
+    "superseded remark" clause removed, since revision 2 corrected that remark); sheet PDF and README index rebuilt (03:46 PT).
+  - Leja paper revision 3.4 DONE 2026-12-21 02:58 PT (bc-4e2592b0; commit cad35b78): acknowledgments only, per ROLES.md lines 7–9; no
+    mathematical change; 20 pp.; main.pdf md5 86b530b1…; FINAL.
+  - Seventh-pass planning (bc-fe9b5e00, launched 2026-12-21 02:00 PT): writes `targets/SEVENTH_PASS_CANDIDATES.md` (transplants of
+    this run's verified proofs, next steps on half sheets, red entries with a new angle; also ranks the N095(b) upper tail).
+  - N116 constructor G (bc-6be64b4e, `targets/barker-larman-planar/constructor_G.md`), launched 2026-12-21 00:55 PT, on the hypothesis
+    (H_F) of constructor F: a right inverse near the certified body, which would give an exact counterexample.
+  - N162 paper FINAL (2026-12-21 01:42 PT): revision 3.3, 20 pp. Both paper audits confirmed it; audit 3's scope fix N2
+    limits the K-dependence claim to τ < 1. The N162 sheet now records Remark 8.9(4) (blind T1 VALID, audit 3 re-derived
+    it): a Key Lemma restricted to τ-Leja configurations fails with K-independent constants for every τ < 1. N162 stays
+    half (recorded_commit 74b249f2).
+  - Late confirmations of the constructor v2 files for N162 and N095: both CONFIRMED (N095 credit sentence corrected on the sheet).
+  - N196 constructor C VERIFIED (hostile audit C + blind C; fixes F1–F7, F4 = lamplighters need B ≠ 1): all 17 wallpaper
+    groups, the (Z/2)²-quotient criterion, the nilpotent dichotomy and odd-coset contraction. Sheet item (4) recorded; stays half.
+  - N094 constructor A VERIFIED (hostile audit A: VALID WITH FIXES, credit only; blind A: K1–K4 VALID) → recorded above.
+  - N052 constructor A VERIFIED (hostile audit A: no error or gap, fixes F1–F7 editorial; blind A: all VALID) → recorded above.
+  - N225 Q2 constructor A VERIFIED (hostile audit A: VALID WITH FIXES, M1 measurability wording; blind A: W1–W6 VALID)
+    → recorded above.
+  - Bang degree: N145, N143 and N144 VERIFIED → recorded above. For N144 the hostile auditor's adjudication (bc-c4c28f54)
+    agreed with the blind: the floor-degree product rule is open, and the ceiling and Cauchy forms are recorded.
+  - N116 constructor F (bc-ced3458f) was stopped at 00:46 PT by an automated content filter (a false positive). Its partial
+    report is committed (72887334): F1 (Newton's method in analytic scales with multiplicative width loss) and F2 are proved,
+    F3 (an exact counterexample) is conditional on (H_F), and F4 (ellipse rigidity) is elementary. There is no sheet change;
+    constructor G continues on (H_F).
+  - Finished without a sheet change: N138 constructor D (route obstruction recorded in its AUDIT.md).
+  - See PROGRESS.md for each worker.
+
+## Previous run (Dec 5-11, 2026; final state below, unchanged)
+
 Last updated: 2026-12-11 09:58 PT (= 17:58 UTC). **FINAL ASSEMBLY DONE (re-assembled at 09:58 PT after paper v17)** (deadline 11:00 PT): REPORT.md (237 problems: 43 solved in the literature; 42 solved in this repository, 32 answered and 10 disproved; 65 partially solved here; 87 open with no verified result); 98 final papers, each passed two independent paper audits; combined paper.pdf (4-page cover + 98 papers, 2155 pp., 36.4 MiB); README index (public intro, compact table) and problem PDFs current; OPEN_STATUS.md (literature verdicts + our-progress column) and CATALOG.md current. Final day, N060 reflectionless measures (paper v17, 154 pp.): (NS) false even under (H1); every periodic reflectionless measure is its own energy minimizer with bounded density; no reflectionless measure has a singular continuous part; every reflectionless measure satisfies (H1); variational characterization of all reflectionless measures on the line and rigidity off compact sets; the half-line growth conjecture (growth o(R^{1+β/2}) forces a single atom; otherwise growth ≍ R^{1+β/2}); open: half-line measures of critical growth beyond the examples, an explicit full description. Also N178 answered for radial data (chemotaxis v8); N029 question (a) for balls and cross-polytopes at every λ (v5). No agent running.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).

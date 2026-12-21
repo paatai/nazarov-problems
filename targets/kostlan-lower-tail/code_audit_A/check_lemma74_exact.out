@@ -1,0 +1,4 @@
+max over even n <= 800, delta in (0, pi/2] of I_n / S_n = 0.99992385  (claim <= 1)
+max over n <= 10^4, delta in (0, pi/2] of S_n / (3 exp(-n delta^2/(2 pi^2))) = 0.37771615 at (n, delta) = (1, 1.5707963267948966)  (claim <= 1)
+delta -> 0: I_n = S_n = 1 (a=1, b=0), e.g. I_10 = 1.0
+EXIT 0

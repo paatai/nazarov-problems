@@ -1,0 +1,33 @@
+(a) constants quoted in step (2)
+    Phibar(1/(4 sqrt 2)) = 0.429841897599   (proof uses <= 0.4298: FALSE)
+    max_(2<=n<=2e5) 2 sqrt(n) tan(1/(4 sqrt n)) = 0.505274  (proof: <= 0.508)
+    sqrt(2/pi) = 0.797885  (proof: 0.797)
+    Wendel: Gamma(n/2)/(sqrt(pi) Gamma((n+1)/2)) >= sqrt(2/(pi n)) for n in [1,2000] + 10^4..10^7: True
+
+(b) P{chi^2_{n+1} < n/2} vs exp(-c (n+1))   [log scale; margin = log P + c (n+1), must be <= 0]
+    n=       71: log P =   -9.28609684867   c=0.0966:    -2.3309   c=0.0965:    -2.3381
+    n=      101: log P =   -12.3399821278   c=0.0966:   -2.48678   c=0.0965:   -2.49698
+    n=     1001: log P =    -100.35617134   c=0.0966:   -3.56297   c=0.0965:   -3.66317
+    n=     9469: log P =   -919.259631029   c=0.0966:   -4.45763   c=0.0965:   -5.40463
+    n=    10000: log P =   -970.567455267   c=0.0966:   -4.47086   c=0.0965:   -5.47096
+    n=   100000: log P =   -9663.34134124   c=0.0966:   -3.24474   c=0.0965:   -13.2448
+    n=   200000: log P =   -19321.0469133   c=0.0966:  -0.950313   c=0.0965:   -20.9504
+    n=   300000: log P =   -28978.6086639   c=0.0966:    1.48794   c=0.0965:   -28.5122
+    n=   500000: log P =   -48293.5821249   c=0.0966:    6.51448   c=0.0965:   -43.4856
+    n=  1000000: log P =   -96580.7238325   c=0.0966:    19.3728   c=0.0965:   -80.6273
+    n= 10000000: log P =   -965744.187639   c=0.0966:    255.909   c=0.0965:   -744.091
+    the bound with c = 0.0966 first fails at n = 239387 (and stays false beyond, the gap growing linearly)
+    Chernoff exponent per degree of freedom at a -> 1/2: (ln 2 - 1/2)/2 = 0.09657359
+
+(c) agreement of the closed forms with the Gaussian-coordinates integral
+    max |W-ratio - incomplete beta|      = 3.44e-41  (40-digit arithmetic)
+    max |W-ratio - Gaussian coordinates| = 5.43e-39  (direct chi_(n+1) quadrature of 1 - 2E[Phibar(|X| tan phi)])
+    max |W-ratio - Student t cdf|        = 3.89e-16  (double precision)
+    max_n |n M_(n-1) M_1/M_n * W_n(pi/2) - 1| over odd n < 400: 3.44e-41
+
+(d) exact shape margins vs the proof's bounds, odd n
+    min over odd n of exact h/T at phi = 1/(4 sqrt n): 0.197413 (at n = 10000001); limit 2 Phi(1/4) - 1 = 0.197413
+    min over odd n of exact band slope / (T sqrt n): 0.773336 (at n = 10000001); limit exp(-1/32) sqrt(2/pi) = 0.773336
+    proof's bounds (n >= 71) hold (>= 0.13, >= 0.28) and lie below the exact values: min gaps 0.0571, 0.4755
+    n checked: 1016 values, max n = 10000001; both exact margins nonincreasing in n along this list: True
+    rigorous all-n bounds (cos t <= e^(-t^2/2), Bernoulli): h/T >= (31/128) sqrt(2/pi) = 0.193238, slope/(T sqrt n) >= (31/32) sqrt(2/pi) = 0.772951

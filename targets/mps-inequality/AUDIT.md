@@ -91,3 +91,21 @@ Coordinator's correction (08:18 PT): the constructor's constants as recorded in 
 wrong direction; the bounds that hold are c_G(10⁻³) ≥ 1/166.82 and C_H(10⁻³) ≤ 583.66 (paper version 3 writer, interval arithmetic). The paper uses the
 blind reconstruction's better constants 1/66.46 and 272.68. No statement changes.
 
+
+## Constructor D (continuation run; coordinator's note, 2026-12-20 23:01 PT)
+`constructor_D.md` (STATUS complete, 23:00 PT) and `code_D/`.
+
+- **No new claim for the sheet, so nothing is audited.** N138 stays PARTIAL.
+- **The question of the paper (q:junction at jump ½, C(1) > 0) is not decided.**
+  - The single-junction step holds numerically, with an explicit family that does not depend on r.
+  - The logarithm is removed with a proof in a constant-weight two-run model.
+- **No counterexample.** The exact dual constant is flat (1.83–1.85 up to N = 1013) on the q:dyadic sets with jumps ½.
+- **New obstruction [numerical]:**
+  - On the q:dyadic sets, every dual of the MPS form needs ν to grow geometrically, by about 1.2–1.3 per junction.
+  - So the route "q:junction, then combine as in Theorem G" fails for q:dyadic at jump ½.
+  - One mechanism is proved: the copy term lands on the same-coset run two steps below.
+- **The missing lemma** is q:dyadic for jumps ½ in dual form, whose dual must be non-local.
+- **Remark 6.3 [proved]:** with unrestricted spectrum the MPS form contains every bounded T. All the content therefore lies in
+  the spectral restriction.
+- **Use for a later pass:** these lemmas, and the open local question (Q) (q:junction for general targets), are inputs for a
+  later pass. They are not recorded on the sheet.

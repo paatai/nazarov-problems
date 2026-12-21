@@ -1,0 +1,5 @@
+/agent/repos/nazarov-problems/targets/kostlan-variance-limit/code_blind_A/check_bf3d.py:33: DeprecationWarning: `axes` should not be `None` if `s` is not `None` (Deprecated in NumPy 2.0). In a future version of NumPy, this will raise an error and `s[i]` will correspond to the size along the transformed axis specified by `axes[i]`. To retain current behaviour, pass a sequence [0, ..., k-1] to `axes` for an array of dimension k.
+  f = np.fft.irfftn(np.fft.rfftn(w) * qhat, s=(n, n, n)) * h ** 1.5
+{"L": 12, "h": 0.25, "nsamp": 600, "mean": 0.4166666666666667, "var": 0.4471341124095714, "se_var": 0.03818896865858065, "var_over_vol": 0.00025875816690368715, "se_var_over_vol": 2.2100097603345286e-05}
+{"L": 18, "h": 0.25, "nsamp": 500, "mean": 1.612, "var": 1.5886332665330662, "se_var": 0.10795261380610362, "var_over_vol": 0.0002723993941243255, "se_var_over_vol": 1.8510393313803775e-05}
+{"L": 24, "h": 0.25, "nsamp": 300, "mean": 3.8133333333333335, "var": 4.292798216276477, "se_var": 0.34225543988697515, "var_over_vol": 0.0003105322783764813, "se_var_over_vol": 2.4758061334416606e-05}

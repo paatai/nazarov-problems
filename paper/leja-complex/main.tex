@@ -41,7 +41,7 @@
 \keywords{Leja points, Lebesgue constants, Lagrange interpolation, M\"obius transformations, Green function, uniformly perfect sets, Sudler products}
 
 \begin{abstract}
-Andrievskii and Nazarov proved that the Lebesgue constants $\Lambda_n$ of Leja and $\tau$-Leja sequences on a regular compact set $K\subset\R$ satisfy $\Lambda_n\le 2\tau^{-2}n\,[\diam(K)\,e^{nG(\delta)}/(\tau\delta)]^{\kappa}$ for every $\delta>0$, where $\kappa=\frac98+\frac2\lambda\log\frac1\tau$, $\lambda\approx0.2457$, and $G(\delta)$ is the maximum of the Green function of $K$ over the $2\delta$-neighbourhood of $K$. They remarked that their Key Lemma fails for complex points and that they do not know a substitute for it. We observe that the quantity estimated by the Key Lemma is covariant under M\"obius transformations, with a distortion factor in which every point other than the base point appears with an exponent of the same sign. For points on a circle we put the pole at a point of the circle that is at least as far from the base point as from all other points; the circle becomes a line, the distortion factor is at most one, and the real Key Lemma applies. We obtain: (A) on a regular compact subset of a circle without antipodal pairs, the bound of Andrievskii and Nazarov holds with the same exponent $\kappa$ and an additional geometric factor, so that $\Lambda_n=O(n^{13/4})$ for Leja sequences on a circular arc of angle less than $\pi$; (B) on every regular compact subset of a circle the same type of bound holds with exponent $2\kappa$, which gives polynomial growth for $\tau$-Leja sequences on the unit circle for every $\tau\in(0,1]$, on finite unions of arcs, and on uniformly perfect subsets of a circle; (C) a Leja sequence of the closed unit disc started at a point $a$ of the open disc satisfies $\Lambda_n=O(n^{(1+2\kappa_a)(1+|a|)/(1-|a|)})$ with $\kappa_a=\frac98+\frac2\lambda\log\frac{1+|a|}{1-|a|}$. We formulate a separated complex Key Lemma, which would give polynomial growth on every uniformly perfect compact subset of the plane and which holds on lines and circles. Finally, an explicit configuration built from Sudler products shows that the Key Lemma in the form of Andrievskii and Nazarov fails in the plane: its constant fails already for four points, and the quantity is unbounded under a lower bound for Sudler products of the golden ratio that is implicit in a computer-assisted proof of Hauke.
+Andrievskii and Nazarov proved that the Lebesgue constants $\Lambda_n$ of Leja and $\tau$-Leja sequences on a regular compact set $K\subset\R$ satisfy $\Lambda_n\le 2\tau^{-2}n\,[\diam(K)\,e^{nG(\delta)}/(\tau\delta)]^{\kappa}$ for every $\delta>0$, where $\kappa=\frac98+\frac2\lambda\log\frac1\tau$, $\lambda\approx0.2457$, and $G(\delta)$ is the maximum of the Green function of $K$ over the $2\delta$-neighbourhood of $K$. They remarked that their Key Lemma fails for complex points and that they do not know a substitute for it. We observe that the quantity estimated by the Key Lemma is covariant under M\"obius transformations, with a distortion factor in which every point other than the base point appears with an exponent of the same sign. For points on a circle we put the pole at a point of the circle that is at least as far from the base point as from all other points; the circle becomes a line, the distortion factor is at most one, and the real Key Lemma applies. We obtain: (A) on a regular compact subset of a circle without antipodal pairs, the bound of Andrievskii and Nazarov holds with the same exponent $\kappa$ and an additional geometric factor, so that $\Lambda_n=O(n^{13/4})$ for Leja sequences on a circular arc of angle less than $\pi$; (B) on every regular compact subset of a circle the same type of bound holds with exponent $2\kappa$, which gives polynomial growth for $\tau$-Leja sequences on the unit circle for every $\tau\in(0,1]$, on finite unions of arcs, and on uniformly perfect subsets of a circle; (C) a Leja sequence of the closed unit disc started at a point $a$ of the open disc satisfies $\Lambda_n=O(n^{(1+2\kappa_a)(1+|a|)/(1-|a|)})$ with $\kappa_a=\frac98+\frac2\lambda\log\frac{1+|a|}{1-|a|}$. We formulate a separated complex Key Lemma, which would give polynomial growth on every uniformly perfect compact subset of the plane and which holds on lines and circles. An explicit configuration built from Sudler products shows that the Key Lemma in the form of Andrievskii and Nazarov fails in the plane: its constant fails already for four points, and the quantity is unbounded under a lower bound for Sudler products of the golden ratio that is implicit in a computer-assisted proof of Hauke. Finally, we show without any hypothesis that the separated complex Key Lemma fails on the closed unit disc for every $\tau\in(0,1]$: the centre, together with copies of the first $2^p$ Leja points of the unit circle in bit-reversal order placed on concentric circles, gives mutually separated configurations for which the quantity grows faster than any power of the ratio of their diameter to their separation. With many circles, these configurations are not tails of $\tau$-Leja sequences of the closed disc, and the quantity only bounds the Lagrange polynomials from above, so polynomial growth on uniformly perfect subsets of the plane remains open; a proof along the lines of Andrievskii and Nazarov must use more of the $\tau$-Leja property than separation.
 \end{abstract}
 
 \maketitle
@@ -149,7 +149,7 @@ Examples are the closed disc $\Dbar$, closed annuli $\{\rho\le|z|\le1\}$ contain
 \emph{The mechanism.} The Key Lemma bounds a quantity $I_\tau(y_0,\dots,y_q)$, defined in \eqref{eq:Itau} below as a minimum of quotients of two products of $q$ distances. Under a M\"obius map $\varphi$ we have $|\varphi(z)-\varphi(w)|^2=|\varphi'(z)||\varphi'(w)||z-w|^2$, so each quotient changes by a product of powers of $|\varphi'(y_i)|$. Lemma~\ref{lem:mobius} computes the exponents: every point $y_i$ with $i\ge1$ occurs in the numerator at least as often as in the denominator. If $\varphi$ has its pole at $p$, then $|\varphi'(z)|=|A|/|z-p|^2$, and the distortion factor is at most one as soon as $y_0$ is a farthest point from $p$ among $y_0,\dots,y_q$ (Lemma~\ref{lem:pole}). For points on a circle the antipode of $y_0$ is such a point, and a Cayley map with pole there sends the circle onto the real line. Hence $I_\tau(y)\le I_\tau(\varphi(y))$ with $\varphi(y)$ real, and the real Key Lemma applies to $\varphi(y)$; what remains is to control how $\varphi$ distorts the two distance scales $D$ and $\Delta$ of the Key Lemma. This is easy if $K$ has no antipodal pairs (Theorem~\ref{thm:A}). In general the nodes can accumulate near the antipode of $y_0$; we then choose the pole near the antipode, at distance at least $\Delta/8$ from all points (Lemma~\ref{lem:voronoi}), at the price of the exponent $2\kappa$ (Theorem~\ref{thm:B}). Theorem~\ref{thm:C} reduces to Theorem~\ref{thm:B} on $\T$ by the Poisson representation of $\log\prod_{j\ge1}|z-x_j|$.
 
 \smallskip
-\emph{A missing lemma, and the failure of the Key Lemma in the plane.} The proofs use the Leja property only through two reductions of \cite{AN}, which hold verbatim in $\C$ (Lemmas~\ref{lem:R1} and~\ref{lem:R2}): $|L_{k,n}(x)|\le I_\tau(x_k,\dots,x_{n-1},x)$, and the nodes are mutually separated at scale $\tau\delta e^{-nG(\delta)}$. In Section~\ref{sec:sep} we isolate a \emph{separated complex Key Lemma}, which bounds $I_\tau(y)$ by $C_\tau(D/\Delta)^{A_\tau}$ under mutual separation of $y_0,\dots,y_{q-1}$ (Definition~\ref{def:ckl}). It would answer Question~\ref{q:main} affirmatively for every regular compact $K\subset\C$ (Proposition~\ref{prop:ckl-P}); it holds on lines \cite{AN} and on circles (Proposition~\ref{prop:ckl-known}). In the plane, the separation from $y_0$ assumed in \cite{AN} does not suffice for the conclusion of the Key Lemma, and under a lower bound for Sudler products it does not suffice for any bound $C(D/\Delta)^A$: for $y_0=0$ and $y_j=e^{2\pi i(j-1)\alpha}$ with $\alpha=(\sqrt5-1)/2$ all distances $|y_j-y_0|$ equal $1$, and $I_1(y)$ is a minimum of products of Sudler products (Proposition~\ref{prop:sudler}). For four points this already exceeds the constant $2$ of the Key Lemma (Corollary~\ref{cor:q3}), and $I_1(y)$ is unbounded in $q$ under a lower bound for Sudler products that is implicit in a computer-assisted proof of Hauke \cite{Ha} (Proposition~\ref{prop:unbounded}); numerically $I_1(y)\approx q^{0.9}$.
+\emph{A missing lemma, and the failure of the Key Lemma in the plane.} The proofs use the Leja property only through two reductions of \cite{AN}, which hold verbatim in $\C$ (Lemmas~\ref{lem:R1} and~\ref{lem:R2}): $|L_{k,n}(x)|\le I_\tau(x_k,\dots,x_{n-1},x)$, and the nodes are mutually separated at scale $\tau\delta e^{-nG(\delta)}$. In Section~\ref{sec:sep} we isolate a \emph{separated complex Key Lemma}, which bounds $I_\tau(y)$ by $C_\tau(D/\Delta)^{A_\tau}$ under mutual separation of $y_0,\dots,y_{q-1}$ (Definition~\ref{def:ckl}). If it held in the plane, it would answer Question~\ref{q:main} affirmatively for every regular compact $K\subset\C$ (Proposition~\ref{prop:ckl-P}); it holds on lines \cite{AN} and on circles (Proposition~\ref{prop:ckl-known}). In the plane, the separation from $y_0$ assumed in \cite{AN} does not suffice for the conclusion of the Key Lemma, and under a lower bound for Sudler products it does not suffice for any bound $C(D/\Delta)^A$: for $y_0=0$ and $y_j=e^{2\pi i(j-1)\alpha}$ with $\alpha=(\sqrt5-1)/2$ all distances $|y_j-y_0|$ equal $1$, and $I_1(y)$ is a minimum of products of Sudler products (Proposition~\ref{prop:sudler}). For four points this already exceeds the constant $2$ of the Key Lemma (Corollary~\ref{cor:q3}), and $I_1(y)$ is unbounded in $q$ under a lower bound for Sudler products that is implicit in a computer-assisted proof of Hauke \cite{Ha} (Proposition~\ref{prop:unbounded}); numerically $I_1(y)\approx q^{0.9}$. In Section~\ref{sec:fail} we show, without any hypothesis, that mutual separation does not suffice either, and hence neither does separation from $y_0$: for the centre $0$ together with $L$ copies of the first $2^p$ Leja points of $\T$ in bit-reversal order, placed on the circles of radii $3^{k-L}$, $1\le k\le L$, we have $I_1=(2/3)^{L-1}2^{pL}$ and $D/\Delta=2^p3^{L-1}$, so that $\mathrm{CKL}_{\rm sep}(\tau;A,C)$ fails on $\Dbar$ for every $\tau\in(0,1]$, $A\ge0$ and $C>0$, and $I_1\ge\exp(c(\log(D/\Delta))^2)$ for $L=p$ (Theorems~\ref{thm:fail} and~\ref{thm:quant}). Theorem~\ref{thm:fail} refutes only a sufficient condition: Lemma~\ref{lem:R1} is only an upper bound for $|L_{k,n}(x)|$, and for $3^{1-L}<\tau$ these configurations are not tails of $\tau$-Leja sequences of $\Dbar$ (Remark~\ref{rem:fail-scope}(1)). So Question~\ref{q:main} remains open for general regular compact sets, and a proof through Lemma~\ref{lem:R1} must use the $\tau$-Leja property beyond the separation of Lemma~\ref{lem:R2} (Problem~\ref{prob:ckl}).
 
 \smallskip
 \emph{Novelty.} As far as we can tell, polynomial bounds for Lebesgue constants of Leja and $\tau$-Leja sequences were known only on subsets of the real line \cite{AN,Po} and for Leja sequences ($\tau=1$) of the closed unit disc started on the unit circle \cite{CP,Ch13,Ch15,Ou}; for general compact sets in the plane only subexponential growth was known \cite{TT,To}. For other point sets in the plane, Calvi and Phung \cite{CP} and Irigoyen \cite[Theorem~1.3 and Corollary~1.4]{Ir} proved polynomial bounds (in \cite{Ir}, $\Lambda_N=O(N^{1+2A/\log2})$ with $A$ depending on $K$) for the images $\Phi(x_0),\Phi(x_1),\dots$ of a Leja sequence of $\Dbar$ started on $\T$, where $\partial K$ is an Alper-smooth Jordan curve and $\Phi$ maps $\Cbar\setminus\Dbar$ conformally onto $\Cbar\setminus K$; these points are in general not a Leja sequence of $K$. In particular, as far as we can tell, the polynomial bounds of Theorems~\ref{thm:A}--\ref{thm:C} for $\tau$-Leja sequences on $\T$ with $\tau<1$, for Leja and $\tau$-Leja sequences on circular arcs, finite unions of arcs and uniformly perfect subsets of circles, and for Leja sequences of the disc started at $a\in\D\setminus\{0\}$, are new. The identity $|\varphi(z)-\varphi(w)|^2=|\varphi'(z)||\varphi'(w)||z-w|^2$ is classical; we have not found its use for the quotient $I_\tau$ in the literature.
@@ -162,7 +162,7 @@ Examples are the closed disc $\Dbar$, closed annuli $\{\rho\le|z|\le1\}$ contain
 \end{itemize}
 
 \subsection{Organization}
-Section~\ref{sec:prelim} collects the reductions of \cite{AN} in the plane, the real Key Lemma, and estimates for Green functions. Section~\ref{sec:mobius} contains the M\"obius transfer. Theorems~\ref{thm:A}, \ref{thm:B} and~\ref{thm:C} are proved in Sections~\ref{sec:A}, \ref{sec:B} and~\ref{sec:C}. Section~\ref{sec:sep} discusses the separated complex Key Lemma and the Sudler configuration, Section~\ref{sec:numerics} reports numerical evidence, and Section~\ref{sec:open} lists open problems.
+Section~\ref{sec:prelim} collects the reductions of \cite{AN} in the plane, the real Key Lemma, and estimates for Green functions. Section~\ref{sec:mobius} contains the M\"obius transfer. Theorems~\ref{thm:A}, \ref{thm:B} and~\ref{thm:C} are proved in Sections~\ref{sec:A}, \ref{sec:B} and~\ref{sec:C}. Section~\ref{sec:sep} discusses the separated complex Key Lemma and the Sudler configuration, Section~\ref{sec:fail} shows that the separated complex Key Lemma fails on the closed unit disc, Section~\ref{sec:numerics} reports numerical evidence, and Section~\ref{sec:open} lists open problems.
 
 \section{Preliminaries}\label{sec:prelim}
 
@@ -487,7 +487,7 @@ I_\tau(y_0,\dots,y_q)\le C\Bigl(\frac D\Delta\Bigr)^A
 for all $q\ge1$, all $D\ge\Delta>0$ and all pairwise distinct $y_0,\dots,y_q\in E$ with $|y_i-y_j|\ge\Delta$ for $0\le i<j\le q-1$ and $|y_i-y_0|\le D$ for $1\le i\le q$. We say that it holds if it holds on $E=\C$.
 \end{definition}
 
-Compared with Theorem~\ref{thm:KL}, the separation is required between all pairs among $y_0,\dots,y_{q-1}$, and not only from $y_0$; the last point $y_q$ remains unrestricted. Lemma~\ref{lem:R2} provides exactly this separation for the configurations of Lemma~\ref{lem:R1}.
+Compared with Theorem~\ref{thm:KL}, the separation is required between all pairs among $y_0,\dots,y_{q-1}$, and not only from $y_0$; the last point $y_q$ remains unrestricted. Lemma~\ref{lem:R2} provides exactly this separation for the configurations of Lemma~\ref{lem:R1}. In the plane this separation does not suffice: $\mathrm{CKL}_{\rm sep}(\tau;A,C)$ fails on $\Dbar$ for all $\tau$, $A$ and $C$ (Theorem~\ref{thm:fail}). We use Definition~\ref{def:ckl} for restricted sets $E$, such as lines and circles.
 
 \begin{proposition}\label{prop:ckl-P}
 Let $E\subset\C$ and suppose that $\mathrm{CKL}_{\rm sep}(\tau;A,C)$ holds on $E$. Let $K\subset E$ be a regular compact set and $x_0,\dots,x_{n-1}$ a $\tau$-Leja sequence in $K$, $n\ge2$. Then for every $\delta>0$
@@ -501,7 +501,7 @@ If moreover $G(\delta)\le M\delta^\beta$ for $\delta\le\delta_0$ (for instance i
 Let $\Delta=\tau\delta e^{-nG(\delta)}$. At a node $\sum_k|L_{k,n}|=1$, which is at most the claimed bound; let $x\in K$ not be a node. For $k\le n-2$ the configuration $(x_k,\dots,x_{n-1},x)$ satisfies the hypotheses of Definition~\ref{def:ckl} with $D=\diam(K)\ge\Delta$, by Lemma~\ref{lem:R2}, so $|L_{k,n}(x)|\le C(\diam(K)/\Delta)^A$ by Lemma~\ref{lem:R1}. For $k=n-1$, $|L_{n-1,n}(x)|\le\tau^{-1}$. Since $\diam(K)/\Delta\ge1$, every term is at most $\max(C,\tau^{-1})(\diam(K)/\Delta)^A$; summing over $k$ gives the first claim, and $\delta=n^{-1/\beta}$ gives the second.
 \end{proof}
 
-In particular, if $\mathrm{CKL}_{\rm sep}(\tau;A_\tau,C_\tau)$ holds for every $\tau\in(0,1]$, then Question~\ref{q:main} has a positive answer for every regular compact $K\subset\C$, and $\Lambda_n=O(n^{1+A_\tau/\beta})$ for every uniformly perfect compact $K\subset\C$. Since $q$ mutually separated points cannot be packed too densely, the dependence on $q$ that one might expect in a planar Key Lemma is harmless:
+Proposition~\ref{prop:ckl-P} applies on lines and circles (Proposition~\ref{prop:ckl-known}), but not with $E=\C$, nor with any $E$ that contains a closed disc, because $\mathrm{CKL}_{\rm sep}(\tau;A,C)$ fails on $\Dbar$ for every $\tau$, $A$ and $C$ (Theorem~\ref{thm:fail}). Its proof uses the inequality of Definition~\ref{def:ckl} only for the configurations $(x_k,\dots,x_{n-1},x)$ of Lemma~\ref{lem:R1}, so a bound for these configurations would suffice (Problem~\ref{prob:ckl}). Since $q$ mutually separated points cannot be packed too densely, the dependence on $q$ that one might expect in a planar Key Lemma is harmless:
 
 \begin{proposition}\label{prop:packing}
 Under the hypotheses of Definition~\textup{\ref{def:ckl}} we have $q\le(1+2D/\Delta)^2\le9(D/\Delta)^2$. Consequently, $\mathrm{CKL}_{\rm sep}(\tau;A,C)$ implies the weaker bound $I_\tau(y)\le C(qD/\Delta)^A$ for the same configurations, and conversely this weaker bound implies $\mathrm{CKL}_{\rm sep}(\tau;3A,9^AC)$.
@@ -551,7 +551,7 @@ Let $\alpha=(\sqrt5-1)/2$ and $q=3$. Then $I_1(y_0,y_1,y_2,y_3)=P_2(\alpha)=2.51
 By Proposition~\ref{prop:sudler}, $I_1=f_\alpha(2)=\min(P_2(\alpha),P_1(\alpha)^2)$. Here $P_1(\alpha)=2\sin(\pi\alpha)=1.8640\ldots$ and $|2\sin(2\pi\alpha)|=1.3509\ldots$, so $P_2(\alpha)=2.5183\ldots<P_1(\alpha)^2=3.4747\ldots$. The right-hand side of Theorem~\ref{thm:KL} equals $2$.
 \end{proof}
 
-To see that no bound $C(D/\Delta)^A$ can hold without mutual separation, we need lower bounds for Sudler products. Let $F_1=1$, $F_2=2$ and $F_{k+1}=F_k+F_{k-1}$. By Zeckendorf's theorem \cite{Ze}, every integer $N\ge1$ is in a unique way a sum of distinct, pairwise non-consecutive $F_k$; let $z(N)$ be the number of terms, and $z(0)=0$. We consider the hypothesis
+To see that $I_1(y)$ is unbounded for this configuration, we need lower bounds for Sudler products; Remark~\ref{rem:block} gives a configuration with the same property without any hypothesis. Let $F_1=1$, $F_2=2$ and $F_{k+1}=F_k+F_{k-1}$. By Zeckendorf's theorem \cite{Ze}, every integer $N\ge1$ is in a unique way a sum of distinct, pairwise non-consecutive $F_k$; let $z(N)$ be the number of terms, and $z(0)=0$. We consider the hypothesis
 \begin{equation}\label{eq:H}
 \text{(H)}\qquad\text{there is }\rho>1\text{ such that }P_N\bigl(\tfrac{\sqrt5-1}2\bigr)\ge\rho^{z(N)}\text{ for all }N\ge1.
 \end{equation}
@@ -581,7 +581,168 @@ As far as we can tell, (H) follows from the work of Hauke \cite[\S\S2.2, 2.3 and
 \end{remark}
 
 \begin{remark}[Numerical evidence]\label{rem:golden-num}
-The minimum $f_\alpha(N)$ can be computed exactly, up to rounding, by the recursion $\log f_\alpha(N)=\min_{1\le\ell\le N}(\log f_\alpha(N-\ell)+\log P_\ell(\alpha))$. For $q-1=F_m-1$ we find $\log I_1(y)=4.021$, $6.247$, $8.004$ and $8.882$ at $q-1=88$, $986$, $6764$ and $17710$, and $\log I_1(y)/\log q\in[0.89,0.91]$ for all $q-1=F_m-1$ with $54\le q-1\le17710$; in all these cases the optimal composition of $F_m-1$ found by the recursion consists of its Zeckendorf terms. This suggests that $I_1(y)$ grows roughly like $q^{0.9}$ along $q=F_m$. Moreover, in double precision $\min_{1\le N\le10^5}P_N(\alpha)^{1/z(N)}=P_1(\alpha)$, so (H) appears to hold with $\rho=P_1(\alpha)=1.864\ldots$. These computations are evidence, not proofs. For $q\ge3$ the mutual separation of $y_1,\dots,y_{q-1}$ is at most $2\pi/(q-1)$, so in this configuration $D/\Delta\ge(q-1)/(2\pi)$ for every admissible $\Delta$ in Definition~\ref{def:ckl}; the computed growth is therefore compatible with $\mathrm{CKL}_{\rm sep}(1;1,C)$ for a suitable $C$.
+The minimum $f_\alpha(N)$ can be computed exactly, up to rounding, by the recursion $\log f_\alpha(N)=\min_{1\le\ell\le N}(\log f_\alpha(N-\ell)+\log P_\ell(\alpha))$. For $q-1=F_m-1$ we find $\log I_1(y)=4.021$, $6.247$, $8.004$ and $8.882$ at $q-1=88$, $986$, $6764$ and $17710$, and $\log I_1(y)/\log q\in[0.89,0.91]$ for all $q-1=F_m-1$ with $54\le q-1\le17710$; in all these cases the optimal composition of $F_m-1$ found by the recursion consists of its Zeckendorf terms. This suggests that $I_1(y)$ grows roughly like $q^{0.9}$ along $q=F_m$. Moreover, in double precision $\min_{1\le N\le10^5}P_N(\alpha)^{1/z(N)}=P_1(\alpha)$, so (H) appears to hold with $\rho=P_1(\alpha)=1.864\ldots$. These computations are evidence, not proofs. For $q\ge3$ the mutual separation of $y_1,\dots,y_{q-1}$ is at most $2\pi/(q-1)$, so in this configuration $D/\Delta\ge(q-1)/(2\pi)$ for every admissible $\Delta$ in Definition~\ref{def:ckl}; the computed growth is therefore compatible with the inequality of $\mathrm{CKL}_{\rm sep}(1;1,C)$ for this configuration and a suitable $C$, although $\mathrm{CKL}_{\rm sep}(1;A,C)$ fails for all $A$ and $C$ (Theorem~\ref{thm:fail}).
+\end{remark}
+
+\section{The separated Key Lemma fails in the plane}\label{sec:fail}
+The proofs in this section were generated using Grok Bot using Grok Build.
+
+We show that $\mathrm{CKL}_{\rm sep}(\tau;A,C)$ fails on the closed unit disc for every $\tau\in(0,1]$, $A\ge0$ and $C>0$ (Theorem~\ref{thm:fail}), and that under its hypotheses $I_1$ can be as large as $\exp(c(\log(D/\Delta))^2)$ (Theorem~\ref{thm:quant}). No hypothesis on Sudler products is used. The configurations consist of the centre $0$ and of $L$ copies of the first $2^p$ Leja points of $\T$ in bit-reversal order, placed on the circles of radii $3^{k-L}$, $1\le k\le L$.
+
+Let $y=(y_0,\dots,y_q)$ consist of pairwise distinct points of $\C$, and let $\bn$ be a switching sequence. For $0\le j\le q-1$ let $\nu(j)$ be the smallest switching point $n_l$ with $n_l>j$, so that $X_j=y_{\nu(j)}$ in \eqref{eq:Xj}. Pairing the numerator factor of $j$ in \eqref{eq:Xj} with the denominator factor of $j+1$ gives
+\begin{equation}\label{eq:xi}
+R_\bn(y)=\prod_{j=0}^{q-1}\xi_j,\qquad\xi_j=\frac{|X_j-y_j|}{|y_0-y_{j+1}|}.
+\end{equation}
+Since $\tau^{-m(\bn)}\ge\tau^{-1}\ge1$, we have $I_\tau(y)\ge\tau^{-1}I_1(y)\ge I_1(y)$. We call $(D,\Delta)$ a \emph{scale pair} for $y$ if $D\ge\Delta>0$, $|y_i-y_j|\ge\Delta$ for $0\le i<j\le q-1$, and $|y_i-y_0|\le D$ for $1\le i\le q$; these are the conditions of Definition~\ref{def:ckl}. If $q\ge2$, the \emph{canonical scale pair} is given by $D^*=\max_{1\le i\le q}|y_i-y_0|$ and $\Delta^*=\min_{0\le i<j\le q-1}|y_i-y_j|$. It is a scale pair, because $\Delta^*\le|y_1-y_0|\le D^*$, and every scale pair satisfies $D\ge D^*$ and $\Delta\le\Delta^*$. Thus $(D^*,\Delta^*)$ is the scale pair with the smallest ratio $D/\Delta$, and for $A\ge0$ the inequality $I_\tau(y)\le C(D/\Delta)^A$ fails for some scale pair if and only if it fails for $(D^*,\Delta^*)$.
+
+\subsection{Binary blocks}
+For an integer $k=\sum_{l\ge0}\epsilon_l2^l\ge0$ with digits $\epsilon_l\in\{0,1\}$ let $\sigma_1(k)=\sum_l\epsilon_l$ be the number of ones in its binary expansion, as in Section~\ref{sec:intro-known}, and put
+\[
+\theta_k=\sum_{l\ge0}\epsilon_l2^{-l-1}\in[0,1),\qquad v_k=e^{2\pi i\theta_k},\qquad\omega_k(z)=\prod_{j<k}(z-v_j)\quad(\omega_0=1).
+\]
+Thus $v_0,v_1,v_2,v_3,\dots=1,-1,i,-i,\dots$. We use two facts.
+\begin{enumerate}[label=\textup{(B\arabic*)},leftmargin=*]
+\item For $h\ge0$ the map $k\mapsto2^h\theta_k=\sum_{l<h}\epsilon_l2^{h-1-l}$ reverses the $h$ lowest binary digits, so it is a bijection of $\{0,\dots,2^h-1\}$. Hence $v_0,\dots,v_{2^h-1}$ are the $2^h$-th roots of unity, each taken once, and $\omega_{2^h}(z)=z^{2^h}-1$. In particular the points $v_k$ are pairwise distinct.
+\item For $0\le r<2^h$ we have $\theta_{2^h+r}=\theta_r+2^{-h-1}$, so $v_{2^h+r}=\zeta_hv_r$ with $\zeta_h=e^{i\pi/2^h}$, and $\zeta_h^{2^h}=-1$.
+\end{enumerate}
+
+\begin{lemma}[{\cite[Theorem~2.2]{Ch15}}]\label{lem:binary}
+For every $k\ge0$ we have $|\omega_k(z)|\le2^{\sigma_1(k)}$ for $|z|\le1$, and $|\omega_k(v_k)|=2^{\sigma_1(k)}$.
+\end{lemma}
+
+Thus $(v_k)$ is a Leja sequence of $\T$ started at $1$. It is the bit-reversal sequence of \cite[\S2]{Ch15}, formula (2.4) in arXiv:1503.01731v1 and (2.3) in arXiv:1503.01731v2, and Lemma~\ref{lem:binary} is \cite[Theorem~2.2]{Ch15} (see also \cite{CP,Ch13}) for this sequence. We include the short proof.
+
+\begin{proof}
+We use induction on $k$; for $k=0$ both sides equal $1$. Let $k\ge1$ and write $k=2^h+r$ with $0\le r<2^h$, so that $\sigma_1(k)=1+\sigma_1(r)$. By (B1) and (B2),
+\[
+\omega_k(z)=(z^{2^h}-1)\prod_{j<r}(z-\zeta_hv_j)=\zeta_h^r\,(z^{2^h}-1)\,\omega_r(\zeta_h^{-1}z).
+\]
+For $|z|\le1$ the first factor has modulus at most $2$ and, by the induction hypothesis, $|\omega_r(\zeta_h^{-1}z)|\le2^{\sigma_1(r)}$; hence $|\omega_k(z)|\le2^{\sigma_1(k)}$. At $z=v_k=\zeta_hv_r$ we have $v_k^{2^h}=\zeta_h^{2^h}v_r^{2^h}=-1$, because $v_r^{2^h}=1$ by (B1), and $|\omega_r(v_r)|=2^{\sigma_1(r)}$ by the induction hypothesis; hence $|\omega_k(v_k)|=2\cdot2^{\sigma_1(r)}=2^{\sigma_1(k)}$.
+\end{proof}
+
+\begin{lemma}\label{lem:block}
+For $q\ge1$ let $V_q=(0,v_0,v_1,\dots,v_{q-1})$, that is, $y_0=0$ and $y_j=v_{j-1}$ for $1\le j\le q$. Then $|y_j-y_0|=1$ for $1\le j\le q$, and $I_\tau(V_q)=\tau^{-1}2^{\sigma_1(q-1)}$ for $\tau\in(0,1]$. In particular $I_1(V_{2^p})=2^p$ for $p\ge0$.
+\end{lemma}
+
+\begin{proof}
+The denominator of $R_\bn(V_q)$ equals $1$. Let $\bn=(n_0,\dots,n_m)$ and $a_l=n_l-1$ for $1\le l\le m$, so that $0\le a_1<\dots<a_m=q-1$. In the block $0\le j<n_1$ the reference point is $v_{a_1}$; the factor with $j=0$ is $|v_{a_1}-0|=1$, and the factors with $1\le j<n_1$ are $|v_{a_1}-v_{j-1}|$ with $0\le j-1<a_1$. So this block contributes $|\omega_{a_1}(v_{a_1})|=2^{\sigma_1(a_1)}$, by Lemma~\ref{lem:binary}. For $1\le l\le m-1$ the block $n_l\le j<n_{l+1}$ contributes
+\[
+\prod_{a_l\le i<a_{l+1}}|v_{a_{l+1}}-v_i|=\frac{|\omega_{a_{l+1}}(v_{a_{l+1}})|}{|\omega_{a_l}(v_{a_{l+1}})|}\ge\frac{2^{\sigma_1(a_{l+1})}}{2^{\sigma_1(a_l)}}
+\]
+by Lemma~\ref{lem:binary}: the numerator equals $2^{\sigma_1(a_{l+1})}$, and the denominator, which is not zero because the points $v_i$ are distinct, is at most $2^{\sigma_1(a_l)}$ because $|v_{a_{l+1}}|=1$. The product over the blocks telescopes, so $R_\bn(V_q)\ge2^{\sigma_1(a_m)}=2^{\sigma_1(q-1)}$, with equality for $\bn=(0,q)$. Since $\tau^{-m(\bn)}\ge\tau^{-1}$, with equality for $\bn=(0,q)$, we obtain $I_\tau(V_q)=\tau^{-1}2^{\sigma_1(q-1)}$. Finally $\sigma_1(2^p-1)=p$.
+\end{proof}
+
+\begin{remark}\label{rem:block}
+The sequence $0,v_0,v_1,\dots$ is a Leja sequence of $\Dbar$ started at $0$, since $\max_{\Dbar}|z\,\omega_k(z)|=2^{\sigma_1(k)}=|v_k\,\omega_k(v_k)|$ by Lemma~\ref{lem:binary}. For its first $q$ points and $x=v_{q-1}$ we have $|L_{0,q}(x)|=|\omega_{q-1}(v_{q-1})|=2^{\sigma_1(q-1)}=I_1(V_q)$, so Lemma~\ref{lem:R1} is an equality for these configurations. The configuration $V_{2^p}$ satisfies the hypotheses of Theorem~\ref{thm:KL}, transplanted to $\C$, with $D=\Delta=1$, and $I_1(V_{2^p})=2^p$. So the qualitative conclusion of Proposition~\ref{prop:unbounded}, that separation from $y_0$ allows no bound for $I_1$ in terms of $D/\Delta$, holds without (H). On its own, $V_{2^p}$ does not contradict $\mathrm{CKL}_{\rm sep}$: for $p\ge3$ its canonical scale pair has $D^*=1$ and $\Delta^*=2\sin(\pi2^{-p})$, so $D^*/\Delta^*$ is of order $2^p=I_1(V_{2^p})$. Stacking copies of it on concentric circles makes the growth super-polynomial.
+\end{remark}
+
+\subsection{Stacking}
+Let $N\ge2$ and let $w=(w_0,\dots,w_N)$, where $w_0=0$ and $w_1,\dots,w_N$ are pairwise distinct points of $\T$; put $d(w)=\min_{1\le s<t\le N}|w_s-w_t|$. Let $b>1$, $L\ge1$ and $r_k=b^{k-L}$ for $1\le k\le L$. The \emph{stack} $Y=Y_{L,b}(w)=(y_0,\dots,y_q)$ has $q=LN$, $y_0=0$ and
+\[
+y_{(k-1)N+t}=r_kw_t\qquad(1\le k\le L,\ 1\le t\le N).
+\]
+We call $B_k=\{(k-1)N+1,\dots,kN\}$ the $k$-th block; thus $|y_i|=r_k$ for $i\in B_k$, and the blocks are placed on the circles $|z|=r_k$ from the inside out.
+
+\begin{lemma}\label{lem:stack}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item $Y\subset\Dbar$, $|y_i-y_0|\le1$ for $1\le i\le q$, and $|y_i-y_j|\ge\Delta_Y:=b^{1-L}\min\{d(w),1-b^{-1}\}$ for $0\le i<j\le q$. In particular the points of $Y$ are pairwise distinct.
+\item If $b\ge3$, then $I_1(Y)\ge(1-b^{-1})^{L-1}I_1(w)^L$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) For $i\in B_k$ we have $|y_i-y_0|=r_k$, and $r_1\le r_k\le r_L=1$. Two points of $B_k$ are at distance at least $r_kd(w)\ge r_1d(w)$. If $i\in B_k$ and $j\in B_{k'}$ with $k<k'$, then $|y_i-y_j|\ge r_{k'}-r_k\ge r_{k'}-r_{k'-1}=(1-b^{-1})r_{k'}\ge(1-b^{-1})r_1$. The smallest of these lower bounds is $\Delta_Y>0$, because $1-b^{-1}<1$.
+
+(b) \emph{Step 1: truncations.} For $0\le M\le N-1$ let $w^{(M)}=(w_0,\dots,w_{M+1})$, so that $w^{(N-1)}=w$. Let $1\le M\le N-1$, let $\bn''$ be a switching sequence for $w^{(M-1)}$, which ends with $M$, and append $M+1$. This gives a switching sequence for $w^{(M)}$ in which the reference points of $w_0,\dots,w_{M-1}$ are unchanged and $w_M$ has the reference point $w_{M+1}$. Both denominators equal $1$, because $w_0=0$ and $|w_t|=1$ for $t\ge1$, so $R$ is multiplied by $|w_{M+1}-w_M|\le2$. Minimizing over $\bn''$ gives $I_1(w^{(M)})\le2I_1(w^{(M-1)})$, and hence
+\begin{equation}\label{eq:trunc}
+I_1(w^{(M)})\ge2^{-(N-1-M)}I_1(w)\qquad(0\le M\le N-1).
+\end{equation}
+
+\emph{Step 2: the factors $\xi_j$.} Fix a switching sequence $\bn$ for $Y$ and write $R_\bn(Y)$ as in \eqref{eq:xi}. For $1\le k\le L$ let $J_k=\{(k-1)N+1,\dots,kN-1\}$ be the set of $j$ with $j,j+1\in B_k$. Then $\{0,\dots,q-1\}$ is the disjoint union of $\{0,N,\dots,(L-1)N\}$ and $J_1,\dots,J_L$. Recall that $\nu(j)\ge j+1$.
+\begin{itemize}[leftmargin=*]
+\item $\xi_0=|y_{\nu(0)}|/|y_1|\ge1$, because $|y_1|=r_1\le|y_i|$ for $i\ge1$.
+\item Let $j=kN$ with $1\le k\le L-1$. Then $|y_j|=r_k$, $|y_{j+1}|=r_{k+1}$ and $\nu(j)\ge kN+1$, so $|X_j|\ge r_{k+1}$ and $\xi_j\ge(r_{k+1}-r_k)/r_{k+1}=1-b^{-1}$.
+\item Let $j\in J_k$, so that $|y_j|=|y_{j+1}|=r_k$. We call $j$ \emph{internal} if $\nu(j)\in B_k$; then $\xi_j=|w_s-w_t|$, where $y_j=r_kw_t$ and $X_j=r_kw_s$. Otherwise $\nu(j)>kN$, and we call $j$ \emph{external}; then $k\le L-1$ and $|X_j|\ge r_{k+1}=br_k$, so $\xi_j\ge b-1$.
+\end{itemize}
+
+\emph{Step 3: one block.} Fix $k$. We show that $\prod_{j\in J_k}\xi_j\ge I_1(w)$.
+
+\emph{Case 1: $B_k$ contains no switching point.} Then every $j\in J_k$ is external, and by \eqref{eq:trunc} with $M=0$, where $I_1(w^{(0)})=I_1(w_0,w_1)=1$,
+\[
+\prod_{j\in J_k}\xi_j\ge(b-1)^{N-1}\ge2^{N-1}\ge I_1(w).
+\]
+
+\emph{Case 2: $B_k$ contains the switching points $\nu_1<\dots<\nu_h$, $h\ge1$.} Put $\nu'_i=\nu_i-(k-1)N$ and $M_k=\nu'_h-1\in\{0,\dots,N-1\}$. An index $j=(k-1)N+t\in J_k$ is internal if $t\le M_k$, because then $j<\nu_h\le kN$, and external if $t>M_k$, because then no switching point of $B_k$ exceeds $j$; so there are $N-1-M_k$ external indices. Since $1\le\nu'_1$ and $\nu'_h=M_k+1$, the sequence $\bn'=(0,\nu'_1,\dots,\nu'_h)$ is a switching sequence for $w^{(M_k)}$. For an internal index $j=(k-1)N+t$ we have $\nu(j)=\nu_i$ with $i$ minimal such that $\nu'_i>t$, so $\xi_j=|w_{\nu'_i}-w_t|$ is the factor of $t$ in the numerator of $R_{\bn'}(w^{(M_k)})$. In $R_{\bn'}(w^{(M_k)})$ the factor of $t=0$ is $|w_{\nu'_1}-0|=1$ and the denominator is $1$. Hence the internal indices contribute $R_{\bn'}(w^{(M_k)})\ge I_1(w^{(M_k)})$; for $M_k=0$ there are no internal indices, $\bn'=(0,1)$, and both sides equal $1$. By \eqref{eq:trunc} and $b\ge3$,
+\[
+\prod_{j\in J_k}\xi_j\ge I_1(w^{(M_k)})\,(b-1)^{N-1-M_k}\ge I_1(w)\Bigl(\frac{b-1}2\Bigr)^{N-1-M_k}\ge I_1(w).
+\]
+
+\emph{Step 4.} By Steps 2 and 3, $R_\bn(Y)=\xi_0\prod_{k=1}^{L-1}\xi_{kN}\prod_{k=1}^L\prod_{j\in J_k}\xi_j\ge(1-b^{-1})^{L-1}I_1(w)^L$. Minimizing over $\bn$ gives (b).
+\end{proof}
+
+\begin{remark}\label{rem:b3}
+The hypothesis $b\ge3$ is used only in Step~3. Some lower bound on $b$ is needed in Lemma~\ref{lem:stack}(b): for $b=6/5$, $L=3$ and $w=\bigl(0,\frac{7-24i}{25},\frac{-7-24i}{25},\frac{4-3i}5\bigr)$, an exact computation in rational arithmetic over the $2^8$ switching sequences gives
+\[
+I_1(Y)^2=\tfrac{286049569}{1008189504}\,(1-b^{-1})^{2(L-1)}\,I_1(w)^{2L},
+\]
+so the inequality of (b) fails. We use only $b=3$.
+\end{remark}
+
+\begin{corollary}\label{cor:binstack}
+Let $p\ge1$, $L\ge1$ and $Y=Y_{L,3}(V_{2^p})$. Then $Y\subset\Dbar$, $q=L2^p$, all mutual distances of the points of $Y$ are at least $\Delta=3^{1-L}2^{-p}$, and $(1,\Delta)$ is a scale pair for $Y$, with ratio $2^p3^{L-1}$. Moreover $I_\tau(Y)\ge I_1(Y)=(2/3)^{L-1}2^{pL}$ for $\tau\in(0,1]$. If $L\ge2$, then the canonical scale pair is given by $D^*=1$ and $\Delta^*=3^{1-L}\min\{1,2\sin(\pi2^{-p})\}$.
+\end{corollary}
+
+\begin{proof}
+Here $N=2^p$, and $w_1,\dots,w_N$ are the $2^p$-th roots of unity by (B1), so $d(w)=2\sin(\pi2^{-p})\ge4\cdot2^{-p}$, since $\sin x\ge2x/\pi$ on $[0,\pi/2]$. Hence $\min\{d(w),\frac23\}\ge2^{-p}$, and Lemma~\ref{lem:stack}(a) gives the first claims. By Lemma~\ref{lem:block}, $I_1(w)=2^p$, and Lemma~\ref{lem:stack}(b) gives $I_1(Y)\ge(2/3)^{L-1}2^{pL}$. For the reverse inequality let $\bn=(0,N,2N,\dots,LN)$. Then $\xi_0=|r_1w_N|/r_1=1$. For $j\in J_k$ the reference point is $r_kw_N$, and
+\[
+\prod_{j\in J_k}\xi_j=\prod_{t=1}^{N-1}|w_N-w_t|=\prod_{i=0}^{N-2}|v_{N-1}-v_i|=|\omega_{N-1}(v_{N-1})|=2^p
+\]
+by Lemma~\ref{lem:binary}. For $j=kN$ with $1\le k\le L-1$ we have $X_j=r_{k+1}w_N$ and $y_j=r_kw_N$, so $\xi_j=(r_{k+1}-r_k)/r_{k+1}=\frac23$. Hence $R_\bn(Y)=(2/3)^{L-1}2^{pL}$.
+
+Let $L\ge2$. For $j\in B_k$ we have $|y_j-y_0|=r_k\ge r_1$, with equality on $B_1$, and $D^*=r_L=1$. Two points of $B_k$ are at distance at least $r_kd(w)\ge r_1d(w)$, with equality for a closest pair in $B_1$. Two points in blocks $k<k'$ are at distance at least $r_{k'}-r_k\ge r_{k+1}-r_k\ge r_2-r_1=2r_1>r_1$, so such pairs never attain the minimum. All the pairs that attain it have indices at most $N\le q-1$, so $\Delta^*=r_1\min\{1,d(w)\}$.
+\end{proof}
+
+\subsection{Failure of the separated Key Lemma}
+\begin{theorem}\label{thm:fail}
+For every $\tau\in(0,1]$, $A\ge0$ and $C>0$, $\mathrm{CKL}_{\rm sep}(\tau;A,C)$ fails on $\Dbar$. Hence it fails on every set that contains a closed disc of positive radius, in particular on $\C$.
+\end{theorem}
+
+\begin{proof}
+Fix $\tau$, $A$, $C$ and an integer $L>A$. For $p\ge1$ let $Y=Y_{L,3}(V_{2^p})$. By Corollary~\ref{cor:binstack}, $Y$ consists of $q+1$ pairwise distinct points of $\Dbar$, and $(D,\Delta)=(1,3^{1-L}2^{-p})$ is a scale pair for $Y$, so $Y$ satisfies the hypotheses of Definition~\ref{def:ckl}. Moreover
+\[
+\frac{I_\tau(Y)}{C(D/\Delta)^A}\ge\frac{(2/3)^{L-1}2^{pL}}{C\,2^{pA}3^{A(L-1)}}=\frac{(2/3)^{L-1}}{C\,3^{A(L-1)}}\,2^{p(L-A)}\longrightarrow\infty\qquad(p\to\infty).
+\]
+So the inequality of Definition~\ref{def:ckl} fails for large $p$. Since $I_\tau(\alpha y+\beta)=I_\tau(y)$, and $(D,\Delta)$ is a scale pair for $y$ if and only if $(|\alpha|D,|\alpha|\Delta)$ is one for $\alpha y+\beta$, the configurations $z_0+sY$ give the same conclusion in every set that contains the closed disc $\{|z-z_0|\le s\}$, $s>0$.
+\end{proof}
+
+Thus the question whether $\mathrm{CKL}_{\rm sep}(\tau;A_\tau,C_\tau)$ holds for some $A_\tau,C_\tau$ has a negative answer for every $\tau\in(0,1]$. The configurations $Y$ are separated at scale $\Delta$ among all of $y_0,\dots,y_q$, so the exemption of the last point in Definition~\ref{def:ckl} is not used. By the discussion of scale pairs above, the failure is also witnessed by the canonical scale pair $(D^*,\Delta^*)$, the scale pair with the smallest ratio $D/\Delta$. By Proposition~\ref{prop:packing}, no bound $I_\tau(y)\le C(qD/\Delta)^A$ holds on $\Dbar$ either. Under (H), a second construction, with blocks of golden-ratio rotations as in Proposition~\ref{prop:sudler} placed on concentric circles, also shows that $\mathrm{CKL}_{\rm sep}(\tau;A,C)$ fails for all $\tau$, $A$ and $C$: if $w$ is the configuration of Proposition~\ref{prop:sudler} with $\alpha=(\sqrt5-1)/2$ and $q=N=F_m$, then $I_1(w)\ge\rho^{-1/2}N^{\log\rho/(2\log\phi)}$ by Proposition~\ref{prop:unbounded}, and $d(w)\ge4/(3N)$, because the distance from $j\alpha$ to the nearest integer exceeds $1/(3j)$ for every integer $j\ge1$ (if $n$ is the integer nearest to $j\alpha$, then $n^2+nj-j^2=(n-j\alpha)(n+j\phi)$ is a non-zero integer and $|n+j\phi|\le\sqrt5\,j+\frac12<3j$). So Lemma~\ref{lem:stack} with $b=3$ and $L>2A\log\phi/\log\rho$ applies as in the proof of Theorem~\ref{thm:fail}, with $m\to\infty$.
+
+\begin{theorem}\label{thm:quant}
+For $p\ge1$ let $Y_p=Y_{p,3}(V_{2^p})$. Then $Y_p\subset\Dbar$, $q=p2^p$, and $(D,\Delta)=(1,3^{1-p}2^{-p})$ is a scale pair for $Y_p$, with $D/\Delta=2^p3^{p-1}$. For every $\tau\in(0,1]$,
+\[
+I_\tau(Y_p)\ge I_1(Y_p)=\Bigl(\frac23\Bigr)^{p-1}2^{p^2}\ge\exp\Bigl(c\Bigl(\log\frac D\Delta\Bigr)^2\Bigr),\qquad c=\frac{\log2}{2(\log6)^2},
+\]
+and the same lower bound holds with $D/\Delta$ replaced by the ratio $D^*/\Delta^*$ of the canonical scale pair.
+\end{theorem}
+
+\begin{proof}
+The first claims are Corollary~\ref{cor:binstack} with $L=p$. We have $\log I_1(Y_p)=p^2\log2-(p-1)\log\frac32\ge\frac12p^2\log2$, because the quadratic polynomial $\frac12p^2\log2-p\log\frac32+\log\frac32$ has the negative discriminant $\log\frac32\,(\log\frac32-2\log2)$. Moreover $0<\log\frac D\Delta=p\log2+(p-1)\log3<p\log6$, so $c(\log\frac D\Delta)^2<\frac12p^2\log2$. The last claim holds because $1\le D^*/\Delta^*\le D/\Delta$.
+\end{proof}
+
+Since $\log q=p\log2+\log p\le2p$, also $I_1(Y_p)\ge\exp(\frac{\log2}8(\log q)^2)$.
+
+\begin{remark}[Scope]\label{rem:fail-scope}
+(1) \emph{The configurations are not $\tau$-Leja configurations of $\Dbar$.} Let $x_0,\dots,x_{n-1}$ be a $\tau$-Leja sequence in $\Dbar$ with $x_k=0$ and $x_{k+1}=r_1w_1$, where $r_1=3^{1-L}$ and $|w_1|=1$, and let $P(z)=\prod_{j<k}(z-x_j)$. By \eqref{eq:tauleja} at the index $k+1$ and the maximum principle,
+\[
+r_1|P(x_{k+1})|\ge\tau\max_{\Dbar}|zP(z)|=\tau\max_\T|P|\ge\tau|P(x_{k+1})|>0,
+\]
+so $3^{1-L}\ge\tau$. Hence, if $3^{1-L}<\tau$, no stack $Y_{L,3}(w)$, for which $q\ge2$, is of the form $(x_k,\dots,x_{n-1},x)$ of Lemma~\ref{lem:R1} for a $\tau$-Leja sequence of $\Dbar$. The argument uses only $\max_K|zP(z)|\ge\max_\T|P|$, so the same holds for $\tau$-Leja sequences of every compact set $K\supset\T$; for other compact sets the conclusion can fail, see (4). Theorem~\ref{thm:fail} refutes the separated Key Lemma as a statement about all mutually separated configurations. It does not bear on a Key Lemma restricted to the configurations $(x_k,\dots,x_{n-1},x)$ generated by $\tau$-Leja sequences of a fixed compact set $K\supset\T$, which is all that Lemma~\ref{lem:R1} needs for such $K$ (Problem~\ref{prob:ckl}). Question~\ref{q:main} and Problem~\ref{prob:disc} remain open.
+
+(2) \emph{Leja sequences of the disc.} For a Leja sequence ($\tau=1$) of $\Dbar$ the points $x_k$ with $k\ge1$ lie on $\T$, by the maximum principle as in the proof of Theorem~\ref{thm:C}(i), and $\Lambda_n$ is a maximum over $\T$. So the configurations $(x_k,\dots,x_{n-1},x)$ with $k\ge1$ that matter lie on $\T$, where $\mathrm{CKL}_{\rm sep}$ holds (Proposition~\ref{prop:ckl-known}(ii)). Theorem~\ref{thm:fail} concerns configurations with points inside the disc, as they can occur for $\tau<1$ (Remark~\ref{rem:C}(2)). Leja sequences of $\Dbar$ have polynomially bounded Lebesgue constants, with an exponent that depends on the starting point (Theorem~\ref{thm:C} and \cite{Ou}), by proofs that do not use $\mathrm{CKL}_{\rm sep}$ on $\Dbar$. Whether Question~\ref{q:main} has a positive answer for $K=\Dbar$ is open: for $\tau<1$ this is Problem~\ref{prob:disc}, and for $\tau=1$ the exponent in Theorem~\ref{thm:C} depends on the starting point.
+
+(3) \emph{Finitely many circles.} The stacks $Y_{L,3}(V_{2^p})$, $p\ge1$, lie in the set $E_L=\{0\}\cup\bigcup_{k=1}^L3^{k-L}\T$, the centre together with $L$ concentric circles. The proof of Theorem~\ref{thm:fail} shows that $\mathrm{CKL}_{\rm sep}(\tau;A,C)$ fails on $E_L$ whenever $A<L$. So every exponent $A$ for which $\mathrm{CKL}_{\rm sep}(\tau;A,C)$ holds on $E_L$ with some $C$ satisfies $A\ge L$, whereas on one circle the exponent $2\kappa(\tau)$ suffices (Proposition~\ref{prop:ckl-known}(ii)). The construction needs the common centre and an unbounded number of circles; it does not bear on two circles or on a single analytic curve (Problems~\ref{prob:2c} and~\ref{prob:curve}).
+
+(4) \emph{Other compact sets.} The argument of (1) uses $\T\subset K$, and without it the conclusion can fail. Let $L\ge2$, $p\ge1$, $N=2^p$ and $\tau<\prod_{j=1}^{L-2}(1-3^{-jN})$; for $L=2$ every $\tau<1$ is allowed. Choose $0<\eta<\eps_L<\dots<\eps_2\ll1$, put $a_m=r_m(1+\eps_m)$ for $2\le m\le L$, and let $K$ be the union of the closed discs of radius $\eta$ about $0$ and about the points $r_1v_t$, and of the closed discs $B_{m,t}$ with diameter $[r_mv_t,a_mv_t]$, $2\le m\le L$, $0\le t<N$. These discs are pairwise disjoint, so $K$ is regular. Consider the sequence $a_Lv_0,\dots,a_Lv_{N-1},a_{L-1}v_0,\dots,a_2v_{N-1},0,r_1v_0,\dots,r_1v_{N-1},\dots,r_Lv_0,\dots,r_Lv_{N-2}$ and $x=r_Lv_{N-1}$, so that $(x_k,\dots,x_{n-1},x)=Y_{L,3}(V_N)$ for $k=(L-1)N$. It is $\tau$-Leja in $K$ if $\eta\ll\eps_L$, and $\eps_{m'}\ll\eps_m$ and $\eps_m^2\ll\eps_{m'}$ for $m<m'$, with constants depending only on $N$, $L$ and $\tau$. Indeed, at the point $a_mv_t$ the polynomial in \eqref{eq:tauleja} is $\prod_{\ell>m}(z^N-a_\ell^N)\cdot a_m^t\omega_t(z/a_m)$. On the discs in $\{|z|\le a_m\}$, Lemma~\ref{lem:binary} bounds the second factor by its value at $a_mv_t$, and $z^N$ is within $o(1)$ of a non-negative number below $a_\ell^N$; the discs $B_{\ell,t}$, $\ell>m$, contribute $O(\eps_\ell)$. So the ratio in \eqref{eq:tauleja} is at least $\prod_{\ell>m}(1-3^{-N(\ell-m)})-o(1)$. At $0$ and on the circle of radius $r_1$ the ratio is $1-o(1)$, because apart from the factors controlled by Lemma~\ref{lem:binary} the polynomial depends only on $z^N$ and $|z|$. At $r_mv_j$, $m\ge2$, the value is of order $\eps_m$, because the node $a_mv_j$ is at distance $r_m\eps_m$. On an unused disc $B_{m,t}$ the point $r_mv_t$ is the point farthest from the node $a_mv_t$, the other factors vary by a factor $1+O(\eps_m)$ on it, and Lemma~\ref{lem:binary} compares the points $r_mv_t$. The used discs contribute $O(\eps_\ell^2+\eta)$, and the discs $B_{\ell,t}$, $\ell>m$, contribute $O(\eps_\ell)$. Hence, for $\tau<1$, every $L$ and all large $p$, the stack $Y_{L,3}(V_{2^p})$ is a tail $(x_k,\dots,x_{n-1},x)$ of a $\tau$-Leja sequence of a regular compact set that depends on $L$, $p$ and $\tau$. By Theorem~\ref{thm:fail}, the inequality of Definition~\ref{def:ckl} for such tails cannot hold with constants independent of $K$ (Problem~\ref{prob:ckl}).
 \end{remark}
 
 \section{Numerical evidence}\label{sec:numerics}
@@ -619,24 +780,24 @@ two unit discs centred at $\pm1.5$, Leja & $8.77$ & $20.92$ & $32.82$ & $48.29$\
 
 \section{Open problems}\label{sec:open}
 
-\begin{problem}[The separated complex Key Lemma]\label{prob:ckl}
-Does $\mathrm{CKL}_{\rm sep}(\tau;A_\tau,C_\tau)$ hold for every $\tau\in(0,1]$, with some $A_\tau,C_\tau$?
+\begin{problem}[A Key Lemma for $\tau$-Leja configurations]\label{prob:ckl}
+Let $\tau\in(0,1]$ and let $K\subset\C$ be a regular compact set. Are there $A,C$, depending only on $\tau$ and $K$, such that $I_\tau(y)\le C(D/\Delta)^{A}$ for every $\tau$-Leja sequence $x_0,\dots,x_{n-1}$ in $K$, every $0\le k\le n-2$, every $x\in K\setminus\{x_k,\dots,x_{n-1}\}$, and all $D\ge\Delta>0$ for which $y=(x_k,\dots,x_{n-1},x)$ satisfies the hypotheses of Definition~\ref{def:ckl}?
 \end{problem}
 
-By Proposition~\ref{prop:ckl-P}, a positive answer would answer Question~\ref{q:main} affirmatively for every regular compact $K\subset\C$, and by Proposition~\ref{prop:packing} it is equivalent, up to $(A,C)\mapsto(3A,9^AC)$, to a bound $C(qD/\Delta)^A$. Proposition~\ref{prop:ckl-known} settles it on lines and circles. Without mutual separation the bound of Theorem~\ref{thm:KL} fails in the plane already for $\tau=1$ and four points (Corollary~\ref{cor:q3}), and under (H) no bound of the form $C(D/\Delta)^A$ holds (Proposition~\ref{prop:unbounded}). The following special cases seem natural next steps.
+This is the inequality of Definition~\ref{def:ckl}, restricted to the configurations to which Lemma~\ref{lem:R1} is applied. Without this restriction the answer is negative for $K=\Dbar$: $\mathrm{CKL}_{\rm sep}(\tau;A,C)$ fails on $\Dbar$ for every $\tau\in(0,1]$ and all $A,C$ (Theorem~\ref{thm:fail}), and for $K=\Dbar$, or any compact $K\supset\T$, the configurations used there are not of the above form once $3^{1-L}<\tau$ (Remark~\ref{rem:fail-scope}(1)). For $\tau<1$ the constants must be allowed to depend on $K$: for all large $p$ these configurations are of the above form for suitable finite unions of discs, which depend on $L$, $p$ and $\tau$ (Remark~\ref{rem:fail-scope}(4)), so by Theorem~\ref{thm:fail} no $A,C$ serve all $K$ at once. By the proof of Proposition~\ref{prop:ckl-P}, a positive answer for $K$ would give the bound of Question~\ref{q:main} for $K$, with constants depending on $\tau$ and $K$, and in particular polynomial growth of $\Lambda_n$ if $K$ is uniformly perfect; by Proposition~\ref{prop:packing} it is equivalent, up to $(A,C)\mapsto(3A,9^AC)$, to the bound $C(qD/\Delta)^A$ for the same configurations. Proposition~\ref{prop:ckl-known} gives a positive answer for sets $K$ contained in a line or a circle. One may instead keep $A,C$ independent of $K$ and restrict to the scale pair $(D,\Delta)=(\diam(K),\tau\delta e^{-nG(\delta)})$, $\delta>0$, of Lemma~\ref{lem:R2}, which is all that the proof of Proposition~\ref{prop:ckl-P} uses; a positive answer to this version would answer Question~\ref{q:main} as stated. In the examples of Remark~\ref{rem:fail-scope}(4) the nodes $a_Lv_0$ and $r_Lv_0$ are at distance $\eps_L$, so $\tau\delta e^{-nG(\delta)}\le\eps_L$ for every $\delta>0$ by Lemma~\ref{lem:R2}, and the inequality of this version holds there for the tail $Y_{L,3}(V_N)$ with $A=1$ and $C=\tau^{-1}$ once $\eps_L$ is small enough. Without mutual separation the bound of Theorem~\ref{thm:KL} fails in the plane already for $\tau=1$ and four points (Corollary~\ref{cor:q3}), and no bound of the form $C(D/\Delta)^A$ holds (Remark~\ref{rem:block}; under (H) also Proposition~\ref{prop:unbounded}). The following special cases of $\mathrm{CKL}_{\rm sep}$ seem natural next steps; the construction of Section~\ref{sec:fail} needs a common centre and an unbounded number of concentric circles, so it does not bear on them (Remark~\ref{rem:fail-scope}(3)).
 
 \begin{problem}[Two circles]\label{prob:2c}
-Prove $\mathrm{CKL}_{\rm sep}$ on the union of two disjoint circles $S_1\cup S_2$.
+Does $\mathrm{CKL}_{\rm sep}$ hold on the union of two disjoint circles $S_1\cup S_2$?
 \end{problem}
-By Proposition~\ref{prop:ckl-P} this would give polynomial growth for $\tau$-Leja sequences on $S_1\cup S_2$ and, by the maximum principle, for Leja sequences on the union of the two closed discs started on their boundary. Lemma~\ref{lem:mobius} still applies, but no M\"obius map sends two disjoint circles into one line, so the reduction to the real Key Lemma used in Sections~\ref{sec:A} and~\ref{sec:B} is not available. For a general M\"obius map the distortion factor in \eqref{eq:mobius} is only bounded by $(\max_i|\varphi'(y_0)|/|\varphi'(y_i)|)^{(q-1)/2}$, which can be exponential in $q$.
+By Proposition~\ref{prop:ckl-P} a positive answer would give polynomial growth for $\tau$-Leja sequences on $S_1\cup S_2$ and, by the maximum principle, for Leja sequences on the union of the two closed discs started on their boundary. Lemma~\ref{lem:mobius} still applies, but no M\"obius map sends two disjoint circles into one line, so the reduction to the real Key Lemma used in Sections~\ref{sec:A} and~\ref{sec:B} is not available. For a general M\"obius map the distortion factor in \eqref{eq:mobius} is only bounded by $(\max_i|\varphi'(y_0)|/|\varphi'(y_i)|)^{(q-1)/2}$, which can be exponential in $q$.
 
 \begin{problem}[Analytic curves]\label{prob:curve}
-Prove $\mathrm{CKL}_{\rm sep}$ on a fixed analytic Jordan curve or arc, for instance an ellipse.
+Does $\mathrm{CKL}_{\rm sep}$ hold on a fixed analytic Jordan curve or arc, for instance an ellipse?
 \end{problem}
-For a conformal map $f$ the identity \eqref{eq:distortion} holds only up to factors $1+O(|z-w|^2)$, with constants controlled by the Schwarzian derivative of $f$, and these factors accumulate over the $q$ factors of $R_\bn$. We do not know whether $I_\tau$ satisfies a localization principle, with a bounded cost for each dyadic scale around $y_0$; such a principle would be one route to Problems~\ref{prob:2c} and~\ref{prob:curve}.
+For a conformal map $f$ the identity \eqref{eq:distortion} holds only up to factors $1+O(|z-w|^2)$, with constants controlled by the Schwarzian derivative of $f$, and these factors accumulate over the $q$ factors of $R_\bn$. A localization principle for $I_\tau$, with a bounded cost for each dyadic scale around $y_0$, would give a bound $C(D/\Delta)^A$, because there are about $\log_2(D/\Delta)$ such scales between $\Delta$ and $D$. By Theorem~\ref{thm:fail}, no such principle holds in the plane, even under mutual separation. We do not know whether it holds on a single analytic curve or on the union of two circles; the construction of Section~\ref{sec:fail} needs the centre and an unbounded number of concentric circles. On these sets such a principle would be one route to Problems~\ref{prob:2c} and~\ref{prob:curve}.
 
 \begin{problem}[$\tau$-Leja sequences of the disc]\label{prob:disc}
-Are the Lebesgue constants of $\tau$-Leja sequences of $\Dbar$, $\tau<1$, polynomially bounded? Our method would need a two-dimensional version of $\mathrm{CKL}_{\rm sep}$ here, since the points need not lie on $\T$ (Remark~\ref{rem:C}(2)).
+Are the Lebesgue constants of $\tau$-Leja sequences of $\Dbar$, $\tau<1$, polynomially bounded? Here the points need not lie on $\T$ (Remark~\ref{rem:C}(2)), and $\mathrm{CKL}_{\rm sep}$ fails on $\Dbar$ (Theorem~\ref{thm:fail}), so a proof must use the $\tau$-Leja property beyond the separation of Lemma~\ref{lem:R2}, for instance through a positive answer to Problem~\ref{prob:ckl} for $K=\Dbar$. The configurations of Section~\ref{sec:fail} with $3^{1-L}<\tau$ are not tails of $\tau$-Leja sequences of $\Dbar$ (Remark~\ref{rem:fail-scope}(1)), so they do not answer this problem.
 \end{problem}
 
 \begin{problem}[Exponents]\label{prob:exp}
@@ -644,7 +805,7 @@ Can the exponent $2\kappa$ in Theorem~\ref{thm:B}(i) be replaced by $\kappa$ (Re
 \end{problem}
 
 \subsection*{Acknowledgments}
-This work was done with Grok Bot and Cursor agents.
+The proofs in this paper were generated using Grok Bot using Grok Build.
 
 \begin{thebibliography}{BCC12}
 

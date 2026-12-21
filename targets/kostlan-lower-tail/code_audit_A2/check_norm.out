@@ -1,0 +1,31 @@
+(1) coefficient-level checks (reproducing property), T = 1
+    m=1 n= 3: max|h_coef - h_closed| = 7.22e-16, sum a^2 = 1.7500000000, T c_n int|h| = 1.7500000000, bound 1/E|y_e|^n = 2.356194
+    m=1 n= 5: max|h_coef - h_closed| = 1.55e-15, sum a^2 = 2.3281250000, T c_n int|h| = 2.3281250000, bound 1/E|y_e|^n = 2.945243
+    m=1 n= 7: max|h_coef - h_closed| = 9.99e-16, sum a^2 = 2.8138020833, T c_n int|h| = 2.8138020833, bound 1/E|y_e|^n = 3.436117
+    m=1 n=11: max|h_coef - h_closed| = 1.89e-15, sum a^2 = 3.6248870850, T c_n int|h| = 3.6248870850, bound 1/E|y_e|^n = 4.252195
+    m=1 n=15: max|h_coef - h_closed| = 1.89e-15, sum a^2 = 4.3058609622, T c_n int|h| = 4.3058609622, bound 1/E|y_e|^n = 4.935583
+    m=2 n= 3: max|h_coef - h_closed| = 3.30e-14, sum a^2 = 2.5000000000, T c_n int|h| = 2.5000000000, bound 1/E|y_e|^n = 4.000000
+    m=2 n= 5: max|h_coef - h_closed| = 2.89e-15, sum a^2 = 4.1250000000, T c_n int|h| = 4.1250000000, bound 1/E|y_e|^n = 6.000000
+    m=2 n= 7: max|h_coef - h_closed| = 1.35e-13, sum a^2 = 5.8125000000, T c_n int|h| = 5.8125000000, bound 1/E|y_e|^n = 8.000000
+    m=2 n=11: max|h_coef - h_closed| = 6.08e-14, sum a^2 = 9.2929687500, T c_n int|h| = 9.2929687500, bound 1/E|y_e|^n = 12.000000
+    m=2 n=15: max|h_coef - h_closed| = 4.96e-14, sum a^2 = 12.8579101562, T c_n int|h| = 12.8579101563, bound 1/E|y_e|^n = 16.000000
+
+(2) ||h||_H^2 / T^2 versus the proof's bound and n^{m/2}
+    m=1 n=     3: ||h||^2/T^2 =         1.75  bound =    2.3561945  ratio = 0.742723  bound/n^(m/2) = 1.36035 (limit 1.253314)
+    m=1 n=    11: ||h||^2/T^2 =    3.6248871  bound =    4.2521947  ratio = 0.852474  bound/n^(m/2) = 1.28208 (limit 1.253314)
+    m=1 n=    71: ||h||^2/T^2 =    9.9627294  bound =    10.597862  ratio = 0.94007  bound/n^(m/2) = 1.25773 (limit 1.253314)
+    m=1 n=  1001: ||h||^2/T^2 =    39.026475  bound =    39.662989  ratio = 0.983952  bound/n^(m/2) = 1.25363 (limit 1.253314)
+    m=1 n= 10001: ||h||^2/T^2 =     124.7042  bound =    125.34081  ratio = 0.994921  bound/n^(m/2) = 1.25335 (limit 1.253314)
+    m=1 n=100001: ||h||^2/T^2 =    395.69908  bound =     396.3357  ratio = 0.998394  bound/n^(m/2) = 1.25332 (limit 1.253314)
+    m=2 n=     3: ||h||^2/T^2 =          2.5  bound =          4.0  ratio = 0.625  bound/n^(m/2) = 1.33333 (limit 1.000000)
+    m=2 n=    11: ||h||^2/T^2 =    9.2929688  bound =         12.0  ratio = 0.774414  bound/n^(m/2) = 1.09091 (limit 1.000000)
+    m=2 n=    71: ||h||^2/T^2 =    65.253191  bound =         72.0  ratio = 0.906294  bound/n^(m/2) = 1.01408 (limit 1.000000)
+    m=2 n=  1001: ||h||^2/T^2 =    976.74976  bound =       1002.0  ratio = 0.9748  bound/n^(m/2) = 1.001 (limit 1.000000)
+    m=2 n= 10001: ||h||^2/T^2 =    9922.2056  bound =      10002.0  ratio = 0.992022  bound/n^(m/2) = 1.0001 (limit 1.000000)
+    m=2 n=100001: ||h||^2/T^2 =    99749.685  bound =     100002.0  ratio = 0.997477  bound/n^(m/2) = 1.00001 (limit 1.000000)
+    m=3 n=     3: ||h||^2/T^2 =         3.25  bound =    5.8904862  ratio = 0.551737  bound/n^(m/2) = 1.13362 (limit 0.626657)
+    m=3 n=    11: ||h||^2/T^2 =    19.897757  bound =    27.639266  ratio = 0.719909  bound/n^(m/2) = 0.757596 (limit 0.626657)
+    m=3 n=    71: ||h||^2/T^2 =    340.87991  bound =    386.82197  ratio = 0.881232  bound/n^(m/2) = 0.646582 (limit 0.626657)
+    m=3 n=  1001: ||h||^2/T^2 =     19252.99  bound =    19890.989  ratio = 0.967925  bound/n^(m/2) = 0.628066 (limit 0.626657)
+    m=3 n= 10001: ||h||^2/T^2 =     620524.5  bound =    626892.08  ratio = 0.989843  bound/n^(m/2) = 0.626798 (limit 0.626657)
+    m=3 n=100001: ||h||^2/T^2 =   19753716.0  bound =   19817380.0  ratio = 0.996787  bound/n^(m/2) = 0.626671 (limit 0.626657)

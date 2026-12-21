@@ -63,3 +63,67 @@ O(log N) (Baker–Wüstholz); (iv) a model measure with the same local structure
 golden-mean pairs flat up to N = 2^{20}. Decision: not audited (no change of status; the paper uses the verified material only); the file stays as the
 attack record for the fixed-pair problem.
 
+
+## Constructor C (bc-4aa15d2b…, `constructor_C.md`, commit 5aa1e80d, md5 f778a567), continuation run 2026-12-20/21
+Claims:
+- Theorem C1: the paper's Theorem 5.1 for Ahlfors-regular parameter measures of dimension β > σ₊.
+- Corollaries C1' and C1'': H^{δ_K}-a.e. ratio with partial quotients ≤ K in (0, δ_K/d_a − 1) gives P^s > 0; the set of b with
+  badly approximable ratio and P^s > 0 has Hausdorff dimension 1.
+- Lemma C1-loc and Corollary C1‴: a computable badly approximable ratio with P^s > 0.
+- Theorem C1-box; Corollary C1-exc (conditional on (Reg_β)).
+- The SNR analysis: Propositions C1.2–C1.4, Corollary C1.2', Lemma C4.1.
+- Not proved for any explicit pair; the golden pair a = 1/8, b = 8^(−φ) stays open.
+
+### Hostile audit C (bc-0b6a4264…, `audit_hostile_C.md`, md5 5731b1b6), finished 2026-12-20 21:58 PT — recorded by the coordinator
+**No claim invalid, no fatal gap.**
+- Verdicts:
+  - VALID: Theorem C1, fact (F), C1', the a = 1/8 instances (δ₂ = 0.5312805, δ₃ = 0.7056609 recomputed), C1'', C1-loc, C1-box,
+    C1-exc (as a conditional statement), (Reg_β) for uniform Cantor sets, C1.2, C1.2', C1.4 and C4.1.
+  - C1.3: VALID; one sentence on uniformity needed.
+  - **C1‴: VALID WITH FIXES.**
+- Required fixes for C1‴:
+  - R1: the acceptance test may not halt in a gray zone. Use a soft two-sided test, or dovetail over the cylinders.
+  - R2: replace exact real comparisons by rational safe bounds.
+  - R3: define r₀.
+  - R4: state that L, Z₀ and the bounds for Λ, Λ' and C₈ are hard-wired constants.
+- Recommended: N1–N5 (drop π ≤ π̄ and "S closed"; |k − k'| ≤ N_* − 1; precise references for (F) and δ_K; cite PSS Prop. 1.3,
+  Kaufman, Falconer, Peres–Schlag Thm 5.12; uniformity in C1.3).
+- Novelty: NEW AS FAR AS WE CAN TELL for C1, C1-box, C1', C1'' and C1‴. No specific irrational pair, and no pair with badly
+  approximable ratio, was known to have P^s > 0. The closest result is Peres–Simon–Solomyak, Israel J. Math. 117 (2000), Prop. 1.3
+  (projections). The method is routine; the new point is the localisation to T_k(A).
+- Status: hostile audit passed. C1‴ will be revised (fixes R1–R4) by the constructor. Awaiting blind reconstruction C
+  (bc-6c499663…, level 1, R1–R4 of `blind_statements_C.md`).
+
+### Blind reconstruction C (bc-6c499663…, level 1, `blind_reconstruction_C.md`, md5 870eb6bd), finished 2026-12-20 22:08 PT — recorded by the coordinator
+All four claims reconstructed with independent proofs; the forbidden files were not opened.
+- R1 (Theorem C1): VALID. Different route: (L) enters only through a box-counting bound N(supp π, ρ) ≲ ρ^(−β), combined with a
+  count of the admissible windows T_k(A) met by an interval of length ρ.
+- R2(a) (Corollary C1'): VALID. The case a = 1/8, K = 3 needs δ₃ > 0.5971; the blind proves δ₃ ≥ 3/5 in exact rationals (Lemma G),
+  so this instance does not rest on the numerical value of δ₃.
+- R2(b) (Corollary C1''): VALID, via Jarník's dim_H Bad = 1 and the bi-Lipschitz map α ↦ a^(1/α).
+- R3 (Corollary C1‴): VALID WITH FIXES. It needs E_K ∩ (0, δ_K/d_a − 1) ≠ ∅. The constructor's statement already has this; the brief
+  omitted it. Without it the claim fails (a = 49/100, K = 2). The blind's algorithm uses exact rational certificates and a uniform
+  bound ∫F_r dπ_w ≤ M₀ μ_w over cylinders.
+- R4 (Theorem C1-box): VALID (Proposition Q).
+- Literature: no earlier positivity result for any specific pair. Peres–Simon–Solomyak, Israel J. Math. 117 (2000), Prop. 1.3,
+  gives P^s(C_a + λC_b) > 0 off a set of λ of dimension ≤ s, but nothing at λ = 1.
+- Status: blind passed. The coordinator's verdict waits for constructor C version 2 (audit fixes R1–R4 for C1‴).
+
+## Coordinator's verdict on constructor C (2026-12-20 22:13 PT)
+**VERIFIED (hostile audit C + blind reconstruction C):**
+- Theorem C1: the paper's Theorem 5.1 for Ahlfors-regular parameter measures of dimension β > σ₊.
+- Corollary C1': H^{δ_K}-a.e. ratio in F_K ∩ (0, δ_K/d_a − 1) gives P^s(C_a + C_b) > 0; for a = 1/8, a.e. α ∈ E₃.
+- Corollary C1'': for every a, the set of b with badly approximable log a/log b and P^s > 0 has Hausdorff dimension 1.
+- Corollary C1‴: a computable badly approximable ratio with P^s > 0, assuming E_K ∩ (0, δ_K/d_a − 1) ≠ ∅.
+  - Version 2 algorithm: halting soft test, rational certificates.
+  - The blind proved the statement independently with its own certified algorithm.
+  - The auditor CONFIRMED the version 2 text (2026-12-20 22:19 PT, `audit_hostile_C.md` §10): C1‴ VALID.
+- Theorem C1-box: a Frostman bound plus a box count at one parameter scale.
+
+Credit: new as far as we can tell (both checks). The method is routine (the transversality argument for Ahlfors-regular
+parameter measures). The closest result is Peres–Simon–Solomyak, Israel J. Math. 117 (2000), Prop. 1.3.
+
+Audited only (not blind-checked; not put on the sheet): the SNR analysis (Propositions C1.2–C1.4, Corollary C1.2'), Lemma C4.1,
+(Reg_β) for uniform Cantor sets. Corollary C1-exc is conditional on (Reg_β).
+
+**N191 stays half (stronger).** Sheet item (7) added. The explicit pairs remain open (golden pair a = 1/8, b = 8^(−φ)).

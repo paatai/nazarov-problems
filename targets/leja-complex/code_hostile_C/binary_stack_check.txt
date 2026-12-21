@@ -1,0 +1,31 @@
+(1) exact I_1 of binary stacks
+   p, L <= 7: max |log I_1 - [(L-1) log(2/3) + pL log 2]| = 3.94e-13
+   n = (0, t_1, ..., t_L) attains the value to 3.27e-13
+   cases where the dynamic program returned another optimal sequence: 25 (ties)
+   Y_p, p =  8, q =  2048: log I_1 = 41.5231637991 ; p^2 log 2 - (p-1) log(3/2) = 41.5231637991 ; diff -2.0e-12
+   Y_p, p =  9, q =  4608: log I_1 = 52.9012007605 ; p^2 log 2 - (p-1) log(3/2) = 52.9012007605 ; diff 3.6e-13
+   Y_p, p = 10, q = 10240: log I_1 = 65.6655320830 ; p^2 log 2 - (p-1) log(3/2) = 65.6655320830 ; diff -1.8e-11
+   brute force over all switching sequences, 15 cases with q <= 16: max diff 4.88e-15
+   40-digit DP p=1, L=3 (q= 6): log I_1 - exact = -1.38e-40
+   40-digit DP p=2, L=2 (q= 8): log I_1 - exact = -9.18e-41
+   40-digit DP p=2, L=3 (q=12): log I_1 - exact = -1.84e-40
+   40-digit DP p=3, L=2 (q=16): log I_1 - exact = -2.3e-40
+   40-digit DP p=2, L=4 (q=16): log I_1 - exact = -1.84e-40
+(2) canonical pair and admissible pair
+   p, L <= 7: max |D* - 1| = 2.2e-16 ; max |Delta*/formula - 1| = 7.4e-15
+   min over cases of (min separation incl. y_q) / (3^{1-L} 2^-p) = 2.0000 ; of Delta*/(3^{1-L} 2^-p) = 2.0000
+(3) I_tau >= I_1 / tau on binary stacks
+   p, L <= 5: min log[I_tau tau / I_1] = 0.00e+00 (>= 0 required)
+(4) Theorem 4.1(ii) chain along Y_p, c = log 2 / (2 (log 6)^2) = 0.107953
+   p <= 40: log I_1 >= (log 2 / 2) p^2 >= c log^2(D/Delta) >= c log^2(D*/Delta*): True
+   p = 3: log I_1 = 5.4274 ; log(D*/Delta*) = 2.4646 ; ratio 0.89
+   p = 5: log I_1 = 15.7068 ; log(D*/Delta*) = 6.0239 ; ratio 0.43
+   p = 7: log I_1 = 31.5314 ; log(D*/Delta*) = 9.6059 ; ratio 0.34
+   p = 9: log I_1 = 52.9012 ; log(D*/Delta*) = 13.1894 ; ratio 0.30
+(5) Theorem 3.1: log[I_1 / (C (D/Delta)^A)] with D/Delta = 2^p 3^{L-1}
+   A = 1, C = 1, L = 2: p = 5, 10, 20, 40, 80, 160 -> 2.0, 5.4, 12.4, 26.2, 53.9, 109.4
+   A = 3, C = 1, L = 4: p = 5, 10, 20, 40, 80, 160 -> -7.6, -4.2, 2.8, 16.6, 44.3, 99.8
+   A = 3, C = 1e+06, L = 4: p = 5, 10, 20, 40, 80, 160 -> -21.5, -18.0, -11.1, 2.8, 30.5, 86.0
+   A = 10, C = 1, L = 11: p = 5, 10, 20, 40, 80, 160 -> -110.5, -107.0, -100.1, -86.2, -58.5, -3.0
+(6) the real example x_0 = 0, x_j = (-Lambda)^{j-1}, Lambda = 1 + 1/tau
+   tau in {1, 0.7, 0.3}, q <= 24: max |log I_tau - log[tau^-1 (tau^-1 + (tau+1)^-1)^{q-1}]| = 1.35e-13

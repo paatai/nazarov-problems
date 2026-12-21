@@ -1,0 +1,29 @@
+y=(1.5, 0.0) [side]: chi(y)=0.4218926654  P=+1.0710976338
+   Theta_+ = -0.2543172643   P - alpha chi(y) = -0.2543172643   err 5.6e-16
+   Theta_- = -2.3965125319  -P - (2pi - alpha) chi(y) = -2.3965125319   err 8.9e-16
+   with the side-point constant pi instead: Theta_+ - (P - pi chi) = +5.551e-16
+y=(2.0, 0.5) [side]: chi(y)=0.3013529338  P=+1.0617788552
+   Theta_+ = +0.1150506921   P - alpha chi(y) = +0.1150506921   err 8.3e-17
+   Theta_- = -2.0085070182  -P - (2pi - alpha) chi(y) = -2.0085070182   err 4.4e-16
+   with the side-point constant pi instead: Theta_+ - (P - pi chi) = +8.327e-17
+y=(1.3, 1.0) [side next to reflex corner]: chi(y)=0.9296377609  P=+0.3152535978
+   Theta_+ = -2.6052895624   P - alpha chi(y) = -2.6052895624   err 8.9e-16
+   Theta_- = -3.2357967579  -P - (2pi - alpha) chi(y) = -3.2357967579   err 5.8e-15
+   with the side-point constant pi instead: Theta_+ - (P - pi chi) = +8.882e-16
+y=(1.0, 1.6) [side next to reflex corner]: chi(y)=0.4392564609  P=+0.1678039537
+   Theta_+ = -1.2121609169   P - alpha chi(y) = -1.2121609169   err 0.0e+00
+   Theta_- = -1.5477688242  -P - (2pi - alpha) chi(y) = -1.5477688242   err 2.2e-16
+   with the side-point constant pi instead: Theta_+ - (P - pi chi) = +0.000e+00
+y=(0.0, 1.2) [side]: chi(y)=0.2294735034  P=+1.0631049034
+   Theta_+ = +0.3421926310   P - alpha chi(y) = +0.3421926310   err 5.6e-16
+   Theta_- = -1.7840171757  -P - (2pi - alpha) chi(y) = -1.7840171757   err -4.4e-16
+   with the side-point constant pi instead: Theta_+ - (P - pi chi) = +5.551e-16
+y=(2.0, 0.0) [convex corner (alpha = pi/2)]: chi(y)=0.1630094690  P=+0.5423533770
+   Theta_+ = +0.2862987019   P - alpha chi(y) = +0.2862987019   err 2.8e-16
+   Theta_- = -1.3105174023  -P - (2pi - alpha) chi(y) = -1.3105174023   err -4.4e-16
+   with the side-point constant pi instead: Theta_+ - (P - pi chi) = +2.561e-01
+y=(1.0, 1.0) [reflex corner (alpha = 3pi/2)]: chi(y)=1.0341520181  P=+1.3409482354
+   Theta_+ = -3.5323783388   P - alpha chi(y) = -3.5323783388   err -4.4e-16
+   Theta_- = -2.9653904269  -P - (2pi - alpha) chi(y) = -2.9653904269   err -1.3e-15
+   with the side-point constant pi instead: Theta_+ - (P - pi chi) = -1.624e+00
+max error of Lemma A.5(a) at side points: 5.8e-15

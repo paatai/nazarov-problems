@@ -652,12 +652,12 @@ problems:
   source_short: Nazarov–Petermichl–Treil–Volberg
   year: 2017
   literature_status: SOLVED
-  solution_citation: '- Domelevo–Petermichl–Treil–Volberg, "The matrix \(A_2\) conjecture fails, i.e. \(3/2>1\)", arXiv:2402.06961 (Feb 2024; preprint, no journal reference found). - Theorem 1.1: there is \(c>0\) such that for all large \(Q\) there exist a \(2\times2\) real weight \(W\) with \([W]_{\mathbf A_2}\le Q\) and \(g\ne0\) with \(\|Hg\|_{L^2(W)}\ge cQ^{3/2}\|g\|_{L^2(W)}\). - Lower bounds are also proved for a'
+  solution_citation: '- Domelevo–Petermichl–Treil–Volberg, "The matrix \(A_2\) conjecture fails, i.e. \(3/2>1\)", Invent. Math. (online 15 Dec 2026), DOI 10.1007/s00222-026-01466-w; arXiv:2402.06961 (Feb 2024). - Theorem 1.1: there is \(c>0\) such that for all large \(Q\) there exist a \(2\times2\) real weight \(W\) with \([W]_{\mathbf A_2}\le Q\) and \(g\ne0\) with \(\|Hg\|_{L^2(W)}\ge cQ^{3/2}\|g\|_{L^2(W)}\). - Lower bounds are also proved for a'
   our_status: No progress yet.
   openness_file: catalog/openness/A2_weights.md
   solution_refs:
-  - label: K. Domelevo, S. Petermichl, S. Treil and A. Volberg, The matrix A_2 conjecture fails, i.e. 3/2 > 1, arXiv:2402.06961 (2024)
-    url: https://arxiv.org/abs/2402.06961
+  - label: K. Domelevo, S. Petermichl, S. Treil and A. Volberg, The matrix A_2 conjecture fails, i.e. 3/2 > 1, Invent. Math. (2026); arXiv:2402.06961
+    url: https://doi.org/10.1007/s00222-026-01466-w
     locator: Theorem 1.1
 - id: N031
   slug: better-matrix-weighted-estimates-for-positive-sp
@@ -695,13 +695,13 @@ problems:
   source: Nazarov–Petermichl–Treil–Volberg, Convex body domination and weighted estimates with matrix weights, Advances in Mathematics 318, no. , 279-306 (2017), arXiv:1701.01907
   source_short: Nazarov–Petermichl–Treil–Volberg
   year: 2017
-  literature_status: PARTIALLY SOLVED
+  literature_status: UNCLEAR
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the dependence on the vector dimension n is determined up to logarithms for sparse forms: the constant must grow at least linearly in n already for a dyadic Haar shift and for the Hilbert transform (so the factor n is necessary), and at least like √n for pointwise domination; for Calderón–Zygmund operators (Dini kernels) pointwise convex body domination holds with constant of order n (previously n²) and the sparse form bound with order n log n; open: whether scalar pointwise sparse domination implies pointwise convex body domination in general'
   openness_file: catalog/openness/A2_weights.md
   target: convex-body-domination
   status_refs:
-  - label: A. Laukkarinen, E. Lorist, unrefereed 2026 preprint; proves the sparse-form version
+  - label: A. Laukkarinen, E. Lorist, unrefereed AI-assisted 2026 preprint (v2, 10 Dec 2026); claims the form and the pointwise versions with sharp dependence on the vector dimension
     url: https://arxiv.org/abs/2608.24802
     locator: 'Thm A (dyadic: Thms 2.6, 2.8)'
   - label: T. Hytönen, J. Math. Anal. Appl. 529 (2024); localized sparse bounds imply convex body domination
@@ -853,10 +853,14 @@ problems:
   source: Nazarov–Peres–Volberg, The power law for the Buffon needle probability of the four-corner Cantor set, St. Petersburg Mathematical Journal 22, no. 1, 61-72 (2011), arXiv:0801.2942
   source_short: Nazarov–Peres–Volberg
   year: 2008
-  literature_status: STILL OPEN
+  literature_status: UNCLEAR
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/B_riesz.md
+  status_refs:
+  - label: Y. Peng, H. Tang, Z. Zheng, unrefereed AI-assisted 2026 preprint (Hexagon 2612.01998v2); claims Fav(K_n) ~ C log n/n
+    url: https://hexagonmath.org/2612.01998v2
+    locator: Thm 1.1
 - id: N039
   slug: does-fav-k-n-decay-like-n-1
   title: Does \(\mathrm{Fav}(\mathcal K_n)\) decay like \(n^{-1}\)?
@@ -892,6 +896,9 @@ problems:
   - label: C. Marshall, arXiv preprint (2025, rev. 2026); exponent 1/5 (v1's 1/4 claim withdrawn)
     url: https://arxiv.org/abs/2509.02882
     locator: Thm 1.2 (v2)
+  - label: Y. Peng, H. Tang, Z. Zheng, unrefereed AI-assisted 2026 preprint (Hexagon 2612.01998v2); claims Fav(K_n) <= B log n/n, i.e. every exponent p < 1
+    url: https://hexagonmath.org/2612.01998v2
+    locator: Thm 1.1
 - id: N041
   slug: mateu-prat-verdera-conjecture-for-non-integer-s
   title: Mateu–Prat–Verdera conjecture for non-integer \(s\)
@@ -958,14 +965,14 @@ problems:
   source: Nazarov–Treil–Volberg, Two weight estimate for the Hilbert transform and corona decomposition for non-doubling measures, Preprint, arXiv:1003.1596 [math.AP] (2010), arXiv:1003.1596
   source_short: Nazarov–Treil–Volberg
   year: 2010
-  literature_status: UNCLEAR
-  solution_citation: ''
-  our_status: No progress yet.
+  literature_status: SOLVED
+  solution_citation: 'C. Grigoriadis, M. Paparizos, G. Psaromiligkos, "A direct proof of the equivalence of the A2 and the Helson–Szegő conditions", arXiv:2610.32922 (23 Oct 2026; preprint, unrefereed), Theorem 1; the direction A2 ⇒ HS is Proposition 3.1 (on the circle; the line follows by the Cayley map, §1.1). Direct (no weighted norm inequality for H): an explicit superharmonic function gives |∫ f log w| ≤ M‖f‖₁ + (π/2+η)‖Hf‖₁ (Prop. 2.8), and Hahn–Banach gives u, v with ‖v‖∞ ≤ α(Q_w) < π/2. Not constructive. Confirmed by two independent checks of the project (2026-12-20/21).'
+  our_status: found already solved in the literature (Grigoriadis–Paparizos–Psaromiligkos 2026 preprint, checked independently twice)
   openness_file: catalog/openness/B_riesz.md
-  status_refs:
-  - label: C. Grigoriadis, M. Paparizos, G. Psaromiligkos, unrefereed 2026 preprint; claims a direct proof
+  solution_refs:
+  - label: C. Grigoriadis, M. Paparizos, G. Psaromiligkos, A direct proof of the equivalence of the A2 and the Helson–Szegő conditions, arXiv:2610.32922 (2026; preprint)
     url: https://arxiv.org/abs/2610.32922
-    locator: Thm 1
+    locator: Theorem 1, Proposition 3.1
 - id: N045
   slug: unboundedness-of-the-s-riesz-transform-of-s-dime
   title: Unboundedness of the \(s\)-Riesz transform of \(s\)-dimensional measures for non-integer \(s\in(1,d-1)\)
@@ -1018,8 +1025,8 @@ problems:
   year: 2012
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the maximum principle sup over space of |R^s mu| <= C sup over supp mu of |R^s mu| (measures with continuous density, 1 <= s < d-1) is neither proved nor refuted, but its best constant C*(d,s) is pinned down on natural subclasses. For measures with continuous density on an m-plane, m-1 <= s < m, the sharp constant is exactly rho_m(s) = Gamma((m-s)/2)Gamma((m+1)/2)/(Gamma(m/2)Gamma((m+1-s)/2)) (approached, never attained; pi/2 in R^3 at s = 1). Consequently C*(d,s) >= rho_m(s), which tends to infinity as s increases to m, for every integer m <= d-1 and all 0 < s < m: no constant is uniform near the integers, and the Eiderman–Nazarov constant for 0 < s < 1 must blow up as s increases to 1. A curvature construction (a uniformly charged sphere plus a rescaled planar profile at a pole) gives C*(d,s) >= (1 + rho_m(s)^2)^(1/2), for instance C*(3,1) >= 1.8620. Also: the principle holds at s = 1 for measures on round
-    spheres in R^3, and for 0 < s < d-1 it is equivalent to a density form. New as far as we can tell, except the Menger-curvature identity at s = 1 (Melnikov–Verdera). Open: the principle itself, in particular d = 3 and 1 <= s < 2.'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the maximum principle sup over space of |R^s mu| <= C sup over supp mu of |R^s mu| (measures with continuous density, 1 <= s < d-1) is neither proved nor refuted, but its best constant C*(d,s) is pinned down on natural subclasses. For measures with continuous density on an m-plane, m-1 <= s < m, the sharp constant is exactly rho_m(s) = Gamma((m-s)/2)Gamma((m+1)/2)/(Gamma(m/2)Gamma((m+1-s)/2)) (approached, never attained; pi/2 in R^3 at s = 1). Consequently C*(d,s) >= rho_m(s), which tends to infinity as s increases to m, for every integer m <= d-1 and all 0 < s < m: no constant is uniform near the integers, and the Eiderman–Nazarov constant for 0 < s < 1 must blow up as s increases to 1. A curvature construction (a uniformly charged sphere plus a rescaled planar profile at a pole) gives C*(d,s) >= (1 + rho_m(s)^2)^(1/2), for instance C*(3,1) >= 1.8620. Also: the principle holds for measures f dσ on round
+    spheres in R^3 for every 0 < s < 2 (s = 1 first, then 1 < s < 2 by stereographic projection and the in-plane principle of Eiderman–Nazarov–Volberg; likewise on round m-spheres in R^d for m-1 <= s < m, s > 1, with best constant of exact order (m-s)^(-1) as s increases to m), and for 0 < s < d-1 it is equivalent to a density form. New as far as we can tell, except the Menger-curvature identity at s = 1 (Melnikov–Verdera). Open: the principle itself, in particular d = 3 and 1 <= s < 2.'
   openness_file: catalog/openness/B_riesz.md
   target: riesz-max-principle
   progress: partial
@@ -1033,8 +1040,9 @@ problems:
   - Gamma function identities
   - lower bounds
   - nonhomogeneous harmonic analysis
-  recorded: 2026-12-07 16:57 PT
-  recorded_commit: 9a28133
+  - round spheres
+  recorded: '2026-12-21 02:29 PT'
+  recorded_commit: 3e1d172c
 - id: N048
   slug: power-type-instead-of-logarithmic-dependence-on
   title: Power-type instead of logarithmic dependence on the number of large-density scales
@@ -1096,7 +1104,19 @@ problems:
   year: 2013
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial, recorded from N052: for n = d−1, a good (d−1)-AD-regular reflectionless measure whose support bounds a UR domain (e.g. a Lipschitz graph, the boundary of a two-sided chord-arc or NTA domain with AR boundary) is c·H^{d−1} on a hyperplane. Open for supports not bounding a UR domain and for 2 ≤ n ≤ d−2'
+  progress: partial
+  result: partial
+  target: reflectionless-codim-one
+  short_title: Flatness of AD-regular reflectionless measures (n-Riesz transform)
+  keywords:
+  - reflectionless measures
+  - Riesz transform
+  - uniform rectifiability
+  - UR domains
+  - two-phase gluing
+  recorded: '2026-12-21 00:13 PT'
+  recorded_commit: 60374fc0
   openness_file: catalog/openness/B_riesz.md
 - id: N052
   slug: classification-of-reflectionless-measures-for-th
@@ -1111,7 +1131,20 @@ problems:
   year: 2013
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: (b) in codimension one when the support bounds a UR domain (μ = hσ with 0 < h ≤ C reflectionless ⇒ half-space, h constant; Lipschitz graphs, two-sided chord-arc and NTA domains with AR boundary); every rotation-invariant reflectionless measure with 0 < s ≤ d−1 is zero (new for 1 ≤ s ≤ d−1). Open: other codimension-one supports, codimension ≥ 2, (a) for general measures with s ∈ (1, d−1)'
+  progress: partial
+  result: partial
+  target: reflectionless-codim-one
+  short_title: Rigidity of reflectionless measures for the s-Riesz transform
+  keywords:
+  - reflectionless measures
+  - Riesz transform
+  - UR domains
+  - two-phase gluing
+  - rotation-invariant measures
+  - Newton's shell theorem
+  recorded: '2026-12-21 00:13 PT'
+  recorded_commit: 60374fc0
   openness_file: catalog/openness/B_riesz.md
   status_refs:
   - label: L. Prat, X. Tolsa, Ann. Acad. Sci. Fenn. Math. 40 (2015); (a) for 0 < s < 1
@@ -1458,7 +1491,7 @@ problems:
   year: 2005
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: verified (passed hostile audit and blind reconstruction) — Palm E deg = 8 but E M < 8 (expected value 8 fails); tail question open; paper final
+  our_status: 'verified (passed hostile audit and blind reconstruction) — (a) Palm E deg = 8 but E M < 8 (expected value 8 fails), paper final; (b) two-sided tail bounds exp(−Cm²) ≤ P⁰{M > m} ≤ C exp(−c√m (log m)^{3/2}) for m ≥ 2 (upper bound from the area-π basins and the long-gradient-curve theorem of Nazarov–Sodin–Volberg, with the Palm conversion via Gass–Stecconi; lower bound from a robust perturbed star z^N − R^N with R ≍ √N); the order of decay is open'
   progress: partial
   result: partial
   short_title: 'Basins meeting at a local maximum: mean 8 and tails'
@@ -1475,8 +1508,8 @@ problems:
   - label: L. D. Abreu, J. Fourier Anal. Appl. 28 (2022); saddle and maximum densities; leaves the mean-8 identity open
     url: https://doi.org/10.1007/s00041-022-09979-7
     locator: Thm 1; Remark 6
-  recorded: 2026-12-05 23:31 PT
-  recorded_commit: 8d89eb6
+  recorded: '2026-12-21 01:57 PT'
+  recorded_commit: a863d12a
 - id: N068
   slug: almost-sure-topological-restrictions-on-finite-p
   title: Almost-sure topological restrictions on finite parts of the skeleton
@@ -1765,14 +1798,14 @@ problems:
   source: Nazarov–Nishry–Sodin, Log-integrability of Rademacher Fourier series, with applications to random analytic functions, Algebra i Analiz 25 (2013), no. 3, 147--184, arXiv:1301.0529
   source_short: Nazarov–Nishry–Sodin
   year: 2013
-  literature_status: UNCLEAR
-  solution_citation: ''
-  our_status: No progress yet.
+  literature_status: SOLVED
+  solution_citation: 'A. Nishry, E. Paquette, "The image of random analytic functions: coverage of the complex plane via branching processes", arXiv:2403.19380v2 (23 May 2024; v1 28 Mar 2024; preprint, unrefereed), Definition 1.3, Theorem 1.4, Remark 1.5: every unbounded critical-regular Gaussian analytic function satisfies F(D) = C almost surely. This answers Question 1.4 when "decaying regularly" is read as critical-regular (a_n = n^{-1/2}(log(n+1))^{-β}ω(log(n+1)), β ∈ [1/2,1], ω slowly varying); for this class the conditions (1.1) are those of Remark 1.5 and imply unboundedness. Confirmed by two independent checks of the project (2026-12-20).'
+  our_status: found already solved in the literature (Nishry–Paquette 2024 preprint, checked independently twice)
   openness_file: catalog/openness/C1_random_zeros.md
-  status_refs:
-  - label: A. Nishry, E. Paquette, unrefereed preprint (2024); claims a positive answer for critical-regular coefficients
+  solution_refs:
+  - label: 'A. Nishry, E. Paquette, The image of random analytic functions: coverage of the complex plane via branching processes, arXiv:2403.19380 (2024; preprint)'
     url: https://arxiv.org/abs/2403.19380
-    locator: Thm 1.4
+    locator: Definition 1.3, Theorem 1.4, Remark 1.5
 - id: N080
   slug: sharp-exponent-in-the-distributional-inequality
   title: Sharp exponent in the distributional inequality for Rademacher Fourier series
@@ -1920,10 +1953,17 @@ problems:
   source: Nazarov–Polterovich–Sodin, Sign and area in nodal geometry of Laplace eigenfunctions, American Journal Math. 127 (2005), 879-910, arXiv:math/0402412
   source_short: Nazarov–Polterovich–Sodin
   year: 2004
-  literature_status: STILL OPEN
+  literature_status: UNCLEAR
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/C2_nodal.md
+  status_refs:
+  - label: unrefereed AI-generated 2026 preprint (organizational author), Sharp nodal length on smooth surfaces; claims Yau's upper bound on every closed smooth surface
+    url: https://doi.org/10.83295/hjra-nn68
+    locator: Thm 1.1
+  - label: unrefereed AI-generated 2026 preprints (same source); claim counterexamples to Yau's upper bound in every dimension n ≥ 3
+    url: https://doi.org/10.83295/duty-da3s
+    locator: Thms 1.1-1.2 (dimensions 3, 4); DOI 10.83295/pfjx-26d3 (dimension 5 and higher)
 - id: N087
   slug: improve-c-15-in-the-exponential-concentration-of
   title: Improve $c(\varepsilon)\gtrsim\varepsilon^{15}$ in the exponential concentration of $N(f_n)/n^2$
@@ -2035,12 +2075,31 @@ problems:
   year: 2010
   literature_status: UNCLEAR
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial, recorded from N095 (item (19)): reading (i) for windows of growing width, with an exponential lower tail and every potential. For every smooth metric g on S^2 of area 4π and every real V, the Gaussian combination f of the eigenfunctions of −Δ_g + V with eigenvalues in [(√λ − η)^2, λ], η = η(λ) → ∞, η = o(√λ), satisfies E|N(f)/λ − a| → 0 and P{N(f) < (a − ε)λ} ≤ exp(−cη√λ) for all large λ, with c independent of η, where a is the Nazarov–Sodin constant of random spherical harmonics. For V = 0 the law of large numbers was known (Sarnak–Wigman (1.4) in probability, Beliaev–Wigman (1.6) in mean); new are the exponential lower tail and the potential. The proof is Nazarov–Sodin''s 2009 lower-deviation step with Hörmander''s pointwise Weyl law at order zero. Also (verified later): on the round sphere, reading (i) holds for single clusters of −Δ + V, for every smooth real V, not necessarily small. For n > ‖V‖_∞ the n-th cluster has exactly 2n + 1 eigenvalues, and its Gaussian combination f satisfies E|N(f)/n^2 − a| → 0 and P{N(f) < (a − ε)n^2} ≤ exp(−cn), also for nodal domains; the key step is a C^r comparison of the cluster kernel with the spherical-harmonic kernel, with relative error O(1/n). The law of large numbers is known in substance (Nazarov–Sodin 2016 Theorem 3 with the Weinstein–Guillemin averaging; for Zoll metrics, Canzani–Galkowski–Keeler); the lower tail is new as far as we can tell; no new method. Open: windows of bounded width on perturbed metrics, in particular single clusters (the reading of the question; the law of large numbers is known in substance for Zoll metrics), the upper tail, and reading (ii)'
+  progress: partial
+  result: partial
+  target: bandlimited-lower-tail
+  short_title: Nodal components on a perturbed sphere — exponential lower tail for growing spectral windows (every metric and potential) and for single clusters of −Δ+V on the round sphere
+  keywords:
+  - nodal components
+  - Laplace eigenfunctions
+  - band-limited functions
+  - spectral windows
+  - Schrödinger operators
+  - concentration
+  - Gaussian random fields
+  - eigenvalue clusters
+  - spherical harmonics
+  recorded: '2026-12-21 10:01 PT'
+  recorded_commit: 8133dd70
   openness_file: catalog/openness/C2_nodal.md
   status_refs:
-  - label: Y. Canzani, B. Hanin, Comm. Math. Phys. 378 (2020) — random-plane-wave local limits on manifolds without self-focal points (reading (i), with Nazarov–Sodin)
+  - label: P. Sarnak, I. Wigman, Comm. Pure Appl. Math. 72 (2019) — reading (i) for long spectral windows on every smooth metric, in probability (from Nazarov–Sodin 2016, Thm 3); no potential, no rate
+    url: https://doi.org/10.1002/cpa.21794
+    locator: (1.1)–(1.4)
+  - label: Y. Canzani, B. Hanin, Comm. Math. Phys. 378 (2020) — random-plane-wave local limits for unit windows at generic metrics (reading (i) for such windows said in words, not stated)
     url: https://doi.org/10.1007/s00220-020-03826-w
-    locator: Thms 1–2
+    locator: Thms 1–2, Remark 3
   - label: M. Ingremeau, Tunis. J. Math. 3 (2021) — local weak limits of eigenfunctions (conditional results, reading (ii))
     url: https://doi.org/10.2140/tunis.2021.3.481
     locator: Thm 1
@@ -2080,7 +2139,27 @@ problems:
   year: 2015
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: for Kostlan''s ensemble on S^m, lim n^{−m/2} Var N(f_n) = 2|S^m| σ²_BF(m) for every m ≥ 2, where σ²_BF(m) > 0 is the Bargmann–Fock constant of Beliaev–McAuley–Muirhead and McAuley, so Var N ≍ L^m (the natural guess) with an asymptotic formula; the same for nodal domains (= N + 1 a.s.), and for Kostlan''s hypersurfaces of RP^m the limit is vol(RP^m) σ²_BF(m) (m = 2 along all n; m ≥ 3 along odd n, where N(S^m) = 2N(RP^m) − 1 a.s.). The limit localizes the jumps of N at the two singular points, with an antipodal factor 2, and transfers Severo''s uniqueness of the unbounded component to conditioned Bargmann–Fock fields; new as far as we can tell (McAuley anticipated limit theorems on manifolds). Before it, the order: c_m n^{m/2} ≤ Var N(f_n) ≤ C_m n^{m/2} (upper bound for every n ≥ 1 with an effective C_m; lower bound for n ≥ n_0(m) with ineffective constants). The upper bound is the spherical counterpart of the Euclidean bound of Beliaev–McAuley–Muirhead; the lower bound splits the field into about n^{m/2} independent kernel bumps and shows that one large bump kills at least one component on average (the mechanism of their positivity proof). Before, only upper bounds of order n^m up to logarithms were derivable, and no lower bound was stated (for m = 2 a small power n^σ is probably within reach of Nazarov–Sodin 2020). For random trigonometric polynomials on T^m, m >= 2: Var N(f_L) <= C_m L^m (1 + log L)^m for the Nazarov–Sodin ensemble (degree <= L in each variable) and <= C_m L^((3m−1)/2) for the ball cutoff |k| <= L, from Var N <= C_m L^m (1 + L^m ||K_L||_1); before, only o(L^(2m)) was derivable. Lower bound: Var N(f_L) >= c_m L^m for both cutoffs, every m >= 2 (ineffective constants; new as far as we can tell, as no lower bound of any power of L was known for T^m), so L^m <~ Var N <~ L^m (log L)^m for the cube; the same lower bound holds for nodal domains, since N <= V <= N + 1 a.s. on T^m. Two independent proofs: blinking ovals at near-zero local minima with a one-bump theorem that needs no decay of correlations, and large band-limited bumps. For random real algebraic hypersurfaces of any real projective manifold of dimension m >= 2 (Kostlan''s hypersurfaces of RP^m included): Var N_d ≍ d^{m/2} ≍ E N_d (upper bound for all d, lower bound for d >= d_0, ineffective constants), and the same for nodal domains; both Kostlan proofs carry over with Bergman-kernel asymptotics (Dai–Liu–Ma, Ma–Marinescu) and a two-point non-degeneracy of the rescaled Bergman kernel uniform down to the diagonal; new as far as we can tell (only the expectation, by Gayet–Welschinger, and the variance of the volume, by Letendre, were known). Also (verified later): for the band-limited ensembles f_T = sum over alpha^2 T^2 <= mu_j <= T^2 of xi_j phi_j of -Delta_g + V on every closed Riemannian manifold of dimension m >= 2 (0 <= alpha < 1; Sarnak–Wigman''s ensembles when V = 0), Var N(f_T) >= c T^m for T >= T_0 (ineffective constants), and the same for nodal domains (Omega - 1 <= N <= Omega - 1 + b_1(M; Q)); the one-bump theorem of the trigonometric lower bound applied on (M, (4T)^2 g), with kernel inputs from the heat kernel expansion and finite propagation speed (of local Weyl law type, known in substance for V = 0); new as far as we can tell for the volume order on a general closed manifold and for any power of T outside the round S^2. Also (verified later): on every real projective manifold of dimension m ≥ 2, lim d^{−m/2} Var N_d = vol_g(RX) σ²_BF(m), with g the metric defined by the curvature of L, and the same for nodal domains; for the double cover of RX by the unit vectors of RL the limit is 4 vol_g(RX) σ²_BF(m); for Kostlan''s hypersurfaces of RP^m the limit ½|S^m| σ²_BF(m) holds along all n for every m ≥ 2, and the number of self-antipodal components on S^m has variance o(n^{m/2}); the proof of the Kostlan limit is run on RX with an integral over the base point (one singular point per crossing; near-diagonal expansion and exponential decay of the Bergman kernel); new as far as we can tell (for m = 1 known: Dalmao, Letendre–Puchol, Ancona–Letendre). Open: a CLT for Kostlan and on real algebraic manifolds; spherical harmonics; the log factor (cube) and the gap to L^m (ball) for the trigonometric ensembles; an upper bound of order T^m and monochromatic windows for band-limited ensembles'
+  progress: partial
+  result: partial
+  target: kostlan-variance
+  short_title: Variance of the number of nodal components — asymptotic formula for Kostlan's ensemble and on every real projective manifold; lower bound of volume order with upper bounds up to logarithms for the trigonometric ensembles
+  keywords:
+  - nodal components
+  - Kostlan ensemble
+  - variance
+  - Kac–Rice
+  - pivotal identity
+  - random polynomials
+  - trigonometric polynomials
+  - real algebraic hypersurfaces
+  - Bergman kernel
+  - Bargmann–Fock field
+  - band-limited functions
+  - heat kernel
+  - variance asymptotics
+  recorded: '2026-12-21 11:11 PT'
+  recorded_commit: 30493f94
   openness_file: catalog/openness/C2_nodal.md
   status_refs:
   - label: 'D. Beliaev, M. McAuley, S. Muirhead, Ann. Probab. 52 (2024) — Euclidean short-range fields: CLT, variance of order R^d'
@@ -2103,7 +2182,7 @@ problems:
   year: 2015
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the lower tail at the optimal speed. For the planar Bargmann–Fock field, and more generally for every white-noise field q∗W on the plane with q of class C^3 decaying faster than |x|^(−2), the number of nodal components in RS falls below (nu − epsilon) area(RS) with probability at most 2 exp(−c area(RS)); previously the best bounds for Bargmann–Fock were exp(−c R) for every c. The speed R^2 cannot be improved (the probability of having no nodal component in RS is at least exp(−C R^2)). The proof transfers the one-dimensional lower-tail argument of Basu–Dembo–Feldheim–Zeitouni to the plane (truncation to a finite-range field, Hoeffding over separated boxes, a Gaussian supremum bound for the remainder, and a stability lemma for components); new as far as we can tell. Open: the upper tail (reduced to joint exponential moments of unit-box counts) and non-eigenfunction ensembles on compact manifolds'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the lower tail at the optimal speed. For the planar Bargmann–Fock field, and more generally for every white-noise field q∗W on the plane with q of class C^3 decaying faster than |x|^(−2), the number of nodal components in RS falls below (nu − epsilon) area(RS) with probability at most 2 exp(−c area(RS)); previously the best bounds for Bargmann–Fock were exp(−c R) for every c. The speed R^2 cannot be improved (the probability of having no nodal component in RS is at least exp(−C R^2)). The proof transfers the one-dimensional lower-tail argument of Basu–Dembo–Feldheim–Zeitouni to the plane (truncation to a finite-range field, Hoeffding over separated boxes, a Gaussian supremum bound for the remainder, and a stability lemma for components); new as far as we can tell when the covariance is not compactly supported (for compactly supported covariances it follows from the block argument of Rivera–Vanneuville and Beliaev–Muirhead–Rivera). The same lower tail holds in every dimension m >= 2 and at every level l, at speed R^m, for kernels with three derivatives in L^2 decaying faster than |x|^(−m), and this decay condition is sharp: for the kernels (1+|x|^2)^(−beta/2), m/2 < beta <= m, the speed R^m fails (new as far as we can tell for m >= 3, and for l != 0 in every dimension, when the covariance is not compactly supported). For the Bargmann–Fock field the upper tail also holds at speed R, unconditionally, so the count concentrates at speed R in both directions (previously only super-polynomial bounds), and more than (nu + epsilon) area(RS) components of diameter at least delta occur with probability at most exp(−c area(RS)); both new as far as we can tell. Both extend to every kernel q that is holomorphic in a tube around the plane with |q(x+iy)| <= A(1+|x|)^(−beta), beta > 2, there (for example (1+|x|^2)^(−gamma), gamma > 1, whose correlations decay only polynomially), and hold at the speeds R^(1/s) and R^(2/s) for Gevrey kernels of order s >= 1, which include some finite-range fields (new as far as we can tell). In every dimension m >= 3 the upper tail also holds at speed R for kernels holomorphic in a tube around R^m with |q(x+iy)| <= A(1+|x|)^(−beta), beta > m (the Bargmann–Fock field among them), and more than (nu + epsilon) vol(RS) components of diameter at least delta occur with probability at most C exp(−c R^(m/(m−1))); with the lower tail, the count concentrates at speed R in both directions in every dimension (new as far as we can tell). In part (b), for Kostlan''s ensemble on the sphere S^m, every m >= 1, the lower tail holds at the speed n^(m/2): fewer than (nu_BF − epsilon) vol(S^m) n^(m/2) components with probability at most C exp(−c n^(m/2)), previously exp(−c n^(m/(m+2))) (Beliaev–Muirhead–Rivera); the speed is optimal along every sequence of degrees (for odd n the zero set is a single (m−1)-sphere with probability at least exp(−C n^(m/2)), by a Cameron–Martin shift and the Gaussian correlation inequality); new for m >= 2 as far as we can tell (an exact Fock-space white-noise representation with a finite-range cut-off on all of S^m, uniform in n; a local finite-range approximation on S^2 is due to Muirhead–Wigman). The upper tail for Kostlan''s ensemble holds at speed sqrt(n) for every m >= 2, so the count concentrates at speed sqrt(n) in both directions, and more than (nu_BF + epsilon) vol(S^m) n^(m/2) components of geodesic diameter at least delta/sqrt(n) occur with probability at most C exp(−c n) for m = 2 and C exp(−c n^(m/(2(m−1)))) for m >= 3 (new as far as we can tell). For the trigonometric ensembles on the torus T^m, m >= 2 (cube and ball cutoffs), the lower tail holds at the optimal speed L^m: fewer than (nu_B − epsilon)(2 pi L)^m components with probability at most C exp(−c L^m) (new as far as we can tell; Nazarov–Sodin could not prove concentration for these ensembles, and a shorter proof is the lower-deviation step of Nazarov–Sodin 2009); the upper tail holds at speed L, so the count concentrates at speed L in both directions, and more than (nu_B + epsilon)(2 pi L)^m components of diameter at least delta/L occur with probability at most C exp(−c L^2) for m = 2 and C exp(−c L^(m/(m−1))) for m >= 3 (new as far as we can tell). For the random real sections of L^d over every real projective manifold of dimension m >= 1 (real algebraic ensembles; Kostlan''s ensemble is the case of projective space), the lower tail holds at the optimal speed d^(m/2): fewer than (nu_BF − epsilon) vol(RX) d^(m/2) components of the real zero set with probability at most C exp(−c d^(m/2)), and the speed is optimal along every sequence of degrees (new as far as we can tell outside Kostlan''s ensemble; the mean is Nazarov–Sodin''s, and the proof is the lower-deviation step of Nazarov–Sodin 2009). Also partial: under a Cameron–Martin restriction estimate (the sum over unit cubes of sup |h|^2 is at most C times the squared Cameron–Martin norm of h; it holds for q∗W with q continuous and sup-integrable, and for spectral densities with summable local suprema), every stationary field whose spectral measure has moments of order 2+2a, a > m/(m+1), and is not supported on a hyperplane satisfies the lower tail at speed R^m at every level; this gives the nodal lower concentration property of Beliaev–Muirhead–Wigman for their band-limited limit fields with an exponentially small bound. Kostlan''s lower tail holds at speed n^(m/2) at every level and on every open subset of the sphere. For m >= 2 and C^2 paths, a lower tail at speed R^m forces a locally bounded spectral density (new as far as we can tell in this generality; special cases with rates are due to Hegde and to Lakshmi Priya). The route is the lower-deviation step of Nazarov–Sodin 2009 without its exceptional set, with no new method (Hegde''s proof of his Theorem 1.1 has the same architecture for critical-point holes); it also reproves the lower tails of the white-noise and Kostlan results above. Also (verified later): for the band-limited ensembles of −Delta_g + V on every closed Riemannian manifold of dimension m >= 2 (eigenvalues in [alpha^2 T^2, T^2], 0 <= alpha < 1) and for spectral windows of width eta -> infinity, eta = o(T), the lower tail holds at speed D_T (the number of terms) at every level, optimal for alpha = 0. For V = 0 this gives the nodal lower concentration property of Beliaev–Muirhead–Wigman for the ensembles; with the item above for their limit fields, both halves of their belief hold for 0 <= alpha < 1. New as far as we can tell; no new method (the lower-deviation step of Nazarov–Sodin 2009, with Hörmander''s pointwise Weyl law at order zero as the only kernel input). Also (verified later): for long-range fields F = q*W with |derivatives of q up to order 3| <= A(1+|x|)^(-beta), m/2 < beta <= m (covariance not integrable), the lower tail holds in every dimension and at every level at speed R^(2 beta - m) (R^m/log^2 R for beta = m), exactly this speed when moreover q >= a(1+|x|)^(-beta), for instance for (1+|x|^2)^(-beta/2), and the same for the spectral version with density comparable to |lambda|^(2 beta - 2m) near 0. New as far as we can tell for fields with a spectral singularity at the origin, for which only polynomial bounds were available (from a variance bound of Beliaev–McAuley–Muirhead and Chebyshev''s inequality); no new method (the lower-deviation step of Nazarov–Sodin 2009 on the white-noise coordinates, and a Cameron–Martin shift). Also (verified later): for the single eigenvalue clusters of −Δ + V on the round S^2, every smooth real V (an ensemble outside Laplace eigenfunctions, of dimension 2n + 1), P{N < (a − ε)n^2} ≤ exp(−cn) at the natural speed n, with the law of large numbers; new as far as we can tell, no new method (the lower half of Nazarov–Sodin 2009 via a coupling to spherical harmonics, or stable counts and Gaussian isoperimetry). Also (verified later): for the random real sections of L^d over every real projective manifold, P{N_d > (ν + ε)V_d} ≤ C exp(−c√d) for every m ≥ 1 (for m = 1, the number of real zeros on a real curve), and components of diameter at least δd^(−1/2) at speed d for m = 2 and d^(m/(2(m−1))) for m ≥ 3, so that with the lower tail the count concentrates at speed √d in both directions, optimally for m = 1; new as far as we can tell outside Kostlan''s ensemble (for one-variable Kostlan polynomials Aguirre–Nguyen–Wang had the two-sided bound up to a power of log n), no new probabilistic method (the proof of the Kostlan upper tail with the exponential decay of the Bergman kernel of Ma–Marinescu). Open: the upper tail at speed R^m (in the plane reduced to joint exponential moments of unit-box counts, or to joint exponential tails for local extrema with tiny values), any exponential speed for kernels outside every Gevrey class, the upper tail for Kostlan''s ensemble at the natural speed n^(m/2), the upper tail for the trigonometric ensembles at the natural speed L^m, the upper tail for the real algebraic ensembles at the natural speed d^(m/2), m ≥ 2, the lower tail at speed R^m for bounded spectral densities outside the Cameron–Martin condition, the upper tail and windows of bounded width for the band-limited ensembles, the order of −log P{N = 0} for long-range fields (known within a factor log R), and the upper tail and the optimality of speed n for the clusters of −Δ + V with V non-constant'
   openness_file: catalog/openness/C2_nodal.md
   status_refs:
   - label: 'R. Basu, A. Dembo, N. Feldheim, O. Zeitouni, Int. Math. Res. Not. IMRN 2020 — m = 1: exponential concentration for zeros of stationary Gaussian processes (under spectral conditions)'
@@ -2118,7 +2197,7 @@ problems:
   target: nodal-concentration-bf
   progress: partial
   result: partial
-  short_title: Lower tail of the nodal component count at the optimal speed
+  short_title: Nodal component count — lower tail at the optimal speed in every dimension and at every level, for Kostlan's ensemble, for every real algebraic ensemble and for the trigonometric ensembles, two-sided concentration at speed R for Bargmann–Fock and analytic kernels in every dimension, at speed sqrt(n) for Kostlan and sqrt(d) for every real algebraic ensemble, and at speed L for the trigonometric ensembles
   keywords:
   - nodal components
   - Gaussian random fields
@@ -2127,8 +2206,19 @@ problems:
   - Nazarov-Sodin constant
   - white-noise representation
   - concentration
-  recorded: 2026-12-08 09:56 PT
-  recorded_commit: 4a0949b
+  - Kostlan ensemble
+  - level sets
+  - upper tail
+  - trigonometric polynomials
+  - real algebraic hypersurfaces
+  - Bergman kernel
+  - Cameron-Martin space
+  - band-limited functions
+  - long-range correlations
+  - eigenvalue clusters
+  - real algebraic curves
+  recorded: '2026-12-21 10:54 PT'
+  recorded_commit: 80d5bc74
 - id: N096
   slug: order-of-growth-of-var-n-f-n-bogomolny-schmit-n
   title: 'Order of growth of $\operatorname{Var}N(f_n)$ (Bogomolny–Schmit: $n^{2\pm\epsilon}$)'
@@ -2229,7 +2319,21 @@ problems:
   year: 2021
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial, modest (an observation derived from Tolsa''s local theorem): Lin''s conjecture holds whenever σ(U ∩ K_τ0) = 0, where K_τ0 is the set of boundary points near which ∂Ω is not a Lipschitz graph of slope at most τ0(d) in any frame; hence for every Lipschitz constant when near U the boundary is C¹ off a closed null set (including non-convex polyhedra), quasiconvex (Cai''s theorem by another route), a difference of convex graphs plus a C¹ graph (e.g. exteriors of convex bodies), or a finite max or min of C¹ graphs. Open when σ(U ∩ K_τ0) > 0'
+  progress: partial
+  result: partial
+  target: lin-boundary-uniqueness
+  short_title: Lin's boundary uniqueness conjecture in Lipschitz domains
+  keywords:
+  - boundary unique continuation
+  - harmonic functions
+  - Lipschitz domains
+  - Lin's conjecture
+  - Tolsa's theorem
+  - polyhedral domains
+  - quasiconvex domains
+  recorded: '2026-12-20 21:03 PT'
+  recorded_commit: ab8e599a
   openness_file: catalog/openness/C2_nodal.md
   status_refs:
   - label: X. Tolsa, Comm. Pure Appl. Math. 76 (2023) — C¹ domains and Lipschitz domains with small constant
@@ -2257,10 +2361,10 @@ problems:
   status_refs:
   - label: T.-A. Vu-Le, unrefereed 2026 preprint with a machine-checked Lean 4 proof — claims a solution
     url: https://aixiv.online/abs/2611.01240
-  - label: F. Xue, unrefereed 2026 preprint (about 430 pp.) — claims a solution
+  - label: F. Xue, unrefereed AI-assisted 2026 preprint (about 430 pp.) — claims a solution
     url: https://arxiv.org/abs/2611.21470
     locator: Thm 1.1
-  - label: L. Schmutz, unrefereed 2026 preprint (Zenodo) — claims a solution
+  - label: L. Schmutz, unrefereed AI-assisted 2026 preprint (Zenodo) — claims a solution
     url: https://doi.org/10.5281/zenodo.24268922
 - id: N102
   slug: milman-s-question-on-directions
@@ -2748,10 +2852,14 @@ problems:
   source: Arman et al., Small volume bodies of constant width, International Mathematics Research Notices, 2025 (2025), no. 4, 1-7, arXiv:2405.18501
   source_short: Arman et al.
   year: 2024
-  literature_status: STILL OPEN
+  literature_status: UNCLEAR
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/D_convex.md
+  status_refs:
+  - label: M. Liu, unrefereed AI-assisted 2026 preprint; claims Meissner's conjecture (n = 3, minimum volume and minimizers); n ≥ 4 open
+    url: https://doi.org/10.5281/zenodo.25122121
+    locator: Thm 1.1
 - id: N123
   slug: restricted-versions-of-the-homothety-conjecture
   title: restricted versions of the homothety conjecture for bodies of flotation (symmetric planar global case)
@@ -2819,7 +2927,7 @@ problems:
   year: 1992
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: every disc of radius 0.26 contains at most n−1 zeros (Hayman 1973: 0.025), i.e. the case l = 1 with δ = 0.26; N ≤ (1+ε)(n−1) + C(ε)r, so the question has a positive answer for l ≥ εn; a zero of order n−1 repels all other zeros to distance n/40 (n ≥ 117); near a tight cluster of n−1 zeros the conjectured bound holds with δ ≈ 0.15; sharp answer for two-term sums (δ = π/2); a random-matrix (HCIZ) criterion for common zeros; open; paper final'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: every disc of radius 0.26 contains at most n−1 zeros (Hayman 1973: 0.025; Voorhoeve: 1/8 for n > 4, as reported by van der Poorten 1977), i.e. the case l = 1 with δ = 0.26; N ≤ (1+ε)(n−1) + C(ε)r, so the question has a positive answer for l ≥ εn (this part already follows from Tijdeman 1971, Theorem 1); a zero of order n−1 repels all other zeros to distance n/40 (n ≥ 117); near a tight cluster of n−1 zeros the conjectured bound holds with δ ≈ 0.15; sharp answer for two-term sums (δ = π/2); a random-matrix (HCIZ) criterion for common zeros; open; paper final'
   progress: partial
   result: partial
   short_title: Zeros of exponential sums in discs of radius δl
@@ -2836,8 +2944,9 @@ problems:
   - label: 'W. K. Hayman, Pacific J. Math. 44 (1973) — settles l = 1: at most n − 1 zeros in discs of radius 0.025 (normalized spectrum)'
     url: https://doi.org/10.2140/pjm.1973.44.117
     locator: Thm 7
-  - label: R. Tijdeman, Indag. Math. (Proc.) 74 (1971) — at most 3(n−1) + 4r zeros in a disc of radius r (|λ_k| ≤ 1)
+  - label: R. Tijdeman, Indag. Math. (Proc.) 74 (1971) — for every ε > 0 at most (1+ε)(n−1) + C(ε)r zeros in a disc of radius r (|λ_k| ≤ 1); the case 3(n−1) + 4r is the one quoted by Hayman; settles l ≥ εn
     url: https://doi.org/10.1016/S1385-7258(71)80003-3
+    locator: Thm 1, (2.2)
   - label: A. Khovanskii, S. Yakovenko, J. Dynam. Control Systems 2 (1996) — at most (n−1) + (2r/π)ℓ zeros, ℓ = path length of the spectrum
     url: https://doi.org/10.1007/BF02259625
     locator: Thm 2
@@ -3227,7 +3336,7 @@ problems:
   year: 1997
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: for Banach spaces the duality characterisation is equivalent to a finite-dimensional core plus N142 (so a counterexample to N142 would disprove it); the core holds for unconditional bodies, ellipsoids and L^p-images; the normed-space reading is false; open; paper final'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: for Banach spaces the duality characterisation is equivalent to a finite-dimensional core plus N142 (so a counterexample to N142 would disprove it); the core holds for unconditional bodies, ellipsoids and L^p-images; the normed-space reading is false; framework partly anticipated by Lust-Piquard (J. Funct. Anal. 1997); open; paper final'
   progress: partial
   result: partial
   short_title: Duality characterisation of large subspaces (Banach-space version)
@@ -3239,6 +3348,10 @@ problems:
   - finite-dimensional convex bodies
   - Banach spaces
   openness_file: catalog/openness/E1_uncertainty.md
+  status_refs:
+  - label: F. Lust-Piquard, J. Funct. Anal. 149 (1997) — restates the dual condition as ℓ² ⊂ E₀(X) and asks the per-space finite question; does not settle the conjecture
+    url: https://doi.org/10.1006/jfan.1997.3111
+    locator: last section, Example (c), Prop. 15
   target: large-spaces
   recorded: 2026-12-06 16:04 PT
   recorded_commit: 6c9a1f9
@@ -3279,7 +3392,19 @@ problems:
   year: 2002
   literature_status: UNCLEAR
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — answered under the two natural normalizations (the source fixes none): the largest Bang degree of a real polynomial of degree ≤ d with ‖P‖_{C_A} = 1 is exactly N_A(e^{−Λ_A(d)}), attained by a rescaled Chebyshev polynomial (V. A. Markov), which is e^{e/r}(2 arcsinh(√r) d + O(log d)) in the Cauchy class and d^{e^e+o(1)} for j log j; for f analytic with ‖f‖_G = 1 on the r-neighbourhood G, e^{e/r}⌊𝔅_f⌋ − 1 ≤ 𝔫_f < e^{e/r}(⌊𝔅_f⌋ + 1). Elementary'
+  progress: full
+  result: solved
+  target: bang-degree
+  short_title: Bang degree of polynomials and analytic functions
+  keywords:
+  - Bang degree
+  - polynomials
+  - Chebyshev polynomials
+  - Markov inequality
+  - Bernstein degree
+  recorded: '2026-12-21 00:48 PT'
+  recorded_commit: b9032ddf
   openness_file: catalog/openness/E1_uncertainty.md
   status_refs:
   - label: A. Rainer, arXiv preprint (2026) — Bang-degree variant; says the analogy with polynomial degree is limited (no bound by the degree)
@@ -3296,7 +3421,19 @@ problems:
   year: 2002
   literature_status: UNCLEAR
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: derivative rule (if f vanishes somewhere, f′/A(1) has Bang degree ≤ N_A(e^{−(𝔫_f+2+log⁺A(1))}) − 1 in the shifted class); product rule fg ∈ C_{2A} with 𝔫^{(2A)}_{fg} ≤ N_A^{(2e)}(e^{−C_γ(𝔫_f+𝔫_g+1)}) in every regular class for the Bang degree computed from ⌈log(1/‖f‖)⌉, and for 𝔫_f itself (linear, uniformly in r) in the Cauchy classes. Open: the floor-normalized product rule in general regular classes (needs NSV Theorem B in its stated normalization for 𝔫_f ≥ 1); sums and quotients'
+  progress: partial
+  result: partial
+  target: bang-degree
+  short_title: Product and derivative rules for the Bang degree
+  keywords:
+  - Bang degree
+  - Denjoy-Carleman classes
+  - Remez inequality
+  - product rule
+  - quasianalytic functions
+  recorded: '2026-12-21 01:30 PT'
+  recorded_commit: 26e6b600
   openness_file: catalog/openness/E1_uncertainty.md
   status_refs:
   - label: A. Rainer, arXiv preprint (2026) — shift rule for Bang degrees of derivatives (bookkeeping only; no bound in terms of the Bang degree of f)
@@ -3313,7 +3450,19 @@ problems:
   year: 2002
   literature_status: UNCLEAR
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: answered under the natural reading when A(j)/j is bounded or tends to ∞. Under a real-analytic diffeomorphism φ the Bang degree is invariant exactly up to the change of threshold e ↦ κe, κ = max|φ′| (sharp in both directions when A(j)/j → ∞); a linear bound holds in some admissible class iff sup A(j)/j < ∞ (yes for analytic-type classes, no for every quasianalytic class with A(j)/j → ∞ and φ not affine). For A(j) = j log j the sharp exponent is exp(e(κ−1)). Open: classes with A(j)/j unbounded but liminf A(j)/j < ∞'
+  progress: partial
+  result: partial
+  target: bang-degree
+  short_title: Bang degree under real-analytic changes of variable
+  keywords:
+  - Bang degree
+  - quasianalytic classes
+  - Denjoy–Carleman classes
+  - composition
+  - change of variables
+  recorded: '2026-12-21 00:48 PT'
+  recorded_commit: b9032ddf
   openness_file: catalog/openness/E1_uncertainty.md
 - id: N146
   slug: level-sets-of-logarithmic-potentials-and-the-ide
@@ -3647,7 +3796,7 @@ problems:
   year: 2021
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the Andrievskii–Nazarov ratio transforms under Möbius maps with a one-signed factor, so putting the pole at the antipode maps a circle to a line without loss and the real Key Lemma applies; hence the Lebesgue constants of tau-Leja sequences grow polynomially on every regular compact subset of a circle (unit circle with any tau, arcs, unions of arcs, uniformly perfect Cantor sets; O(n^{13/4}) for Leja points on arcs shorter than a semicircle), and for Leja sequences on the closed disc started at any interior point; the original form of the Key Lemma fails in the complex plane (an exact identity with Sudler products, unbounded by a cited computer-assisted estimate); open: general uniformly perfect sets, reduced to a separated complex Key Lemma'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the Andrievskii–Nazarov ratio transforms under Möbius maps with a one-signed factor, so putting the pole at the antipode maps a circle to a line without loss and the real Key Lemma applies; hence the Lebesgue constants of tau-Leja sequences grow polynomially on every regular compact subset of a circle (unit circle with any tau, arcs, unions of arcs, uniformly perfect Cantor sets; O(n^{13/4}) for Leja points on arcs shorter than a semicircle), and for Leja sequences (tau = 1) on the closed disc started at any interior point (exponent depending on the start); the original form of the Key Lemma fails in the complex plane (an exact identity with Sudler products, unbounded by a cited computer-assisted estimate), and so does the separated complex Key Lemma, unconditionally: binary Leja blocks of the circle stacked on concentric circles give I_1 = (2/3)^(p−1) 2^(p^2) against D/Delta = 2^p 3^(p−1), so no polynomial bound in D/Delta holds on the disc for any tau (new as far as we can tell); for tau < 1 these stacks are tails of tau-Leja sequences of suitable finite unions of discs, so a Key Lemma restricted to tau-Leja configurations fails with constants independent of K; open: general uniformly perfect sets and tau-Leja points on the disc, which need more of the tau-Leja property than separation'
   openness_file: catalog/openness/E2_approx_fourier.md
   target: leja-complex
   status_refs:
@@ -3660,7 +3809,7 @@ problems:
     locator: Thms 1.1–1.2
   progress: partial
   result: partial
-  short_title: Polynomial Lebesgue constants of Leja points on circles and discs
+  short_title: Polynomial Lebesgue constants of Leja points on circles and discs; the separated complex Key Lemma is false
   keywords:
   - Leja points
   - Lebesgue constants
@@ -3669,8 +3818,8 @@ problems:
   - potential theory
   - Green function
   - Sudler products
-  recorded: 2026-12-07 11:52 PT
-  recorded_commit: 7228f26
+  recorded: '2026-12-21 01:42 PT'
+  recorded_commit: 74b249f2
 - id: N163
   slug: schwartz-convergent-interpolation-formula-for-su
   title: Schwartz-convergent interpolation formula for supercritical pairs
@@ -3834,10 +3983,14 @@ problems:
   source: Kiselev–Nazarov–Shterenberg, Blow up and regularity for fractal Burgers equation, Dynamics of Partial Differential Equations 5, no. 3, 211-240 (2008), arXiv:0804.3549
   source_short: Kiselev–Nazarov–Shterenberg
   year: 2008
-  literature_status: STILL OPEN
+  literature_status: UNCLEAR
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/F_operators_pde.md
+  status_refs:
+  - label: L. Silvestre, preliminary version, Dec 2026 (also Hexagon 2612.02082v1); produced using AI, not to be submitted, unrefereed; claims a C^∞ zero-mean datum on the torus with finite-time blow-up
+    url: https://math.uchicago.edu/~luis/sqg.pdf
+    locator: Thm 1.1; §1.3
 - id: N170
   slug: uniqueness-of-rough-data-l-p-solutions-of-the-cr
   title: Uniqueness of rough-data ($L^p$) solutions of the critical fractal Burgers equation
@@ -3999,12 +4152,12 @@ problems:
   source: Gordon–Moroz–Nazarov, Gelfand-type problem for turbulent jets, J. Differential Equations 269 (2020), 5959-5996, arXiv:1905.11504
   source_short: Gordon–Moroz–Nazarov
   year: 2019
-  literature_status: UNCLEAR
-  solution_citation: ''
-  our_status: No progress yet.
+  literature_status: SOLVED
+  solution_citation: 'A. Czemerinski, A. Mikheyenko, N. Tannas, P. Yao, "Gelfand-type problem for turbulent jets: sharp L^∞ bound on extremal solutions", arXiv:2607.22306v1 (24 Jul 2026; preprint, unrefereed; an undergraduate summer-programme project carried out under the guidance of P. Gordon and F. Nazarov), Theorem 1.1: u*_α(0) ≤ cA with f′(A) = C log α for every admissible f, φ, ψ and α ≥ α₀, without the growth-regularity hypothesis of GMN Theorem 1.3; Theorem 1.2: the matching lower bound u*_α(0) ≥ c̃Ã with f′(Ã) = C̃ log α. Both proofs confirmed by an independent line-by-line check of the project (2026-12-20).'
+  our_status: found already solved in the literature (Czemerinski–Mikheyenko–Tannas–Yao 2026 preprint, supervised by Gordon and Nazarov; both proofs checked independently)
   openness_file: catalog/openness/F_operators_pde.md
-  status_refs:
-  - label: A. Czemerinski, A. Mikheyenko, N. Tannas, P. Yao, arXiv:2607.22306 (unrefereed 2026 preprint); claims a solution, with a matching lower bound
+  solution_refs:
+  - label: 'A. Czemerinski, A. Mikheyenko, N. Tannas, P. Yao, Gelfand-type problem for turbulent jets: sharp L^∞ bound on extremal solutions, arXiv:2607.22306 (2026; preprint)'
     url: https://arxiv.org/abs/2607.22306
     locator: Thm 1.1 (upper bound), Thm 1.2 (lower bound)
 - id: N178
@@ -4070,7 +4223,7 @@ problems:
   year: 2022
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (Lipschitz version of the question): bounded exponentially decaying solutions that are not Lipschitz (not differentiable, not C¹) exist for every Lipschitz constant γ > 0 whenever A has non-closed range and some positive spectrum, even non-differentiable on a dense G_δ; for A = diag(2^{−n}) also with a C¹ nonlinearity of small derivative; with closed range bounded solutions are Lipschitz; the source''s question for the motivating bilinear model 𝒢(x) = B(x,x) remains open (for the class (1.2) as a whole it is trivial: the class contains 𝒢 ≡ 0); paper final'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (Lipschitz version of the question): bounded exponentially decaying solutions that are not Lipschitz (not differentiable, not C¹) exist for every Lipschitz constant γ > 0 whenever A has non-closed range and some positive spectrum, even non-differentiable on a dense G_δ; for A = diag(2^{−n}) also with a C¹ nonlinearity of small derivative, but not with a C^{1,α} one: if 𝒢 ∈ C¹ with sup‖D𝒢‖ ≤ γ < 1, every bounded weak solution has x′ ∈ L^p_loc for all p < ∞, and if moreover D𝒢 is Hölder on bounded sets it is C¹ (any bounded self-adjoint A; γ = 1 fails), so the C¹ example is sharp in the Hölder scale; with closed range bounded solutions are Lipschitz; the source''s question for the motivating bilinear model 𝒢(x) = B(x,x) remains open (for the class (1.2) as a whole it is trivial: the class contains 𝒢 ≡ 0); paper final'
   progress: partial
   result: partial
   short_title: Bounded decaying solutions of (Ax)′ = −x + 𝒢(x) that are not smooth
@@ -4081,10 +4234,11 @@ problems:
   - regularity
   - Kirszbraun extension
   - stable manifold
+  - operator-valued Fourier multipliers
   openness_file: catalog/openness/F_operators_pde.md
   target: nonsmooth-decay
-  recorded: 2026-12-06 10:43 PT
-  recorded_commit: 97fd27e
+  recorded: '2026-12-21 02:13 PT'
+  recorded_commit: 085695dd
 - id: N181
   slug: backward-uniqueness-for-ax-x-g-x-under-the-smoot
   title: Backward uniqueness for $(Ax)'=-x+\mathcal G(x)$ under the smoothness condition (1.2)
@@ -4207,12 +4361,15 @@ problems:
   source: Holtz–Nazarov–Peres, New coins from old, smoothly, Constr. Approx. 33 (2011), no. 3, 331-363, arXiv:0808.1936
   source_short: Holtz–Nazarov–Peres
   year: 2008
-  literature_status: PARTIALLY SOLVED
+  literature_status: UNCLEAR
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: for the uniform version (a factory with the alpha-th moment of the number of tosses bounded uniformly in p, in the model of Holtz–Nazarov–Peres), the Besov-type condition sum_k k^(2 alpha − 1) E_k(f) < infinity on best polynomial approximation is sufficient (a routine consequence of a construction of Taylor) but not necessary: a sum of small separated bumps has such a factory although E_k(f) decays only like k^(−2 alpha). For 0 < alpha < 1 the cusp 1/2 + c|x − 1/2|^(2 alpha) has the same approximation numbers but admits no such factory, so no condition on the approximation numbers alone characterizes the property; the characterization must be local (new as far as we can tell). Open: a local characterization (conjectured), the cusp for alpha ≥ 1, and the pointwise version'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: for the uniform version (a factory with the alpha-th moment of the number of tosses bounded uniformly in p, in the model of Holtz–Nazarov–Peres), the Besov-type condition sum_k k^(2 alpha − 1) E_k(f) < infinity on best polynomial approximation is sufficient (a routine consequence of a construction of Taylor) but not necessary: a sum of small separated bumps has such a factory although E_k(f) decays only like k^(−2 alpha). For 0 < alpha < 1 the cusp 1/2 + c|x − 1/2|^(2 alpha) has the same approximation numbers but admits no such factory, so no condition on the approximation numbers alone characterizes the property; the characterization must be local (new as far as we can tell). Second pass (Dec 2026, verified): a tilt inequality for Bernoulli factories shows that for 0 < alpha < 1 the cusp fails even the pointwise version and that the ''only if'' half of the conjectured local characterization holds on compact subintervals; these consequences are anticipated, in stronger forms, by the claims of an AI-generated unrefereed preprint (Long, Dec 2026), which also claims a characterization and that the local conjecture is false. The tilt inequality itself appears new'
   openness_file: catalog/openness/G_prob_comb.md
   status_refs:
-  - label: J. Taylor, arXiv:2610.38964 (unrefereed 2026 preprint); uniform-tail characterization, giving two-sided bounds on the class with sup_p E_p N^α < ∞
+  - label: C. D. Long, Hexagon preprint 2612.01357v1 (12 Dec 2026; primarily AI-generated, unrefereed); claims a characterization of the attainable moment budgets and that the conjectured local characterization fails
+    url: https://hexagonmath.org/abs/2612.01357v1
+    locator: Abstract; Thms 2.1, 2.2, 2.5; Prop. 2.4
+  - label: J. Taylor, arXiv:2610.38964 (unrefereed 2026 preprint; AI assistance disclosed); uniform-tail characterization, giving two-sided bounds on the class with sup_p E_p N^α < ∞
     url: https://arxiv.org/abs/2610.38964
     locator: Thm 1.1 with Markov's inequality
   - label: S. Nacu, Y. Peres, Ann. Appl. Probab. 15 (2005); relates bounded moments to C^k smoothness and asks if this is an equivalence
@@ -4292,10 +4449,14 @@ problems:
   source: Nazarov–Peres–Shmerkin, Convolutions of Cantor measures without resonance, Israel J. Math. 187 (2012), 93--116, arXiv:0905.3850
   source_short: Nazarov–Peres–Shmerkin
   year: 2009
-  literature_status: STILL OPEN
+  literature_status: PARTIALLY SOLVED
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/G_prob_comb.md
+  status_refs:
+  - label: P. Shmerkin, Geom. Funct. Anal. 24 (2014); absolute continuity of the convolution for every pair with a or b outside a zero-dimensional, non-explicit exceptional set containing all Pisot reciprocals
+    url: https://doi.org/10.1007/s00039-014-0285-4
+    locator: Thm 1.3; remark after Prop. 2.3
 - id: N190
   slug: lebesgue-measure-of-c-a-c-b-peres-shmerkin-quest
   title: Lebesgue measure of C_a + λC_b (Peres–Shmerkin question) and the Pisot case
@@ -4305,10 +4466,14 @@ problems:
   source: Nazarov–Peres–Shmerkin, Convolutions of Cantor measures without resonance, Israel J. Math. 187 (2012), 93--116, arXiv:0905.3850
   source_short: Nazarov–Peres–Shmerkin
   year: 2009
-  literature_status: STILL OPEN
+  literature_status: PARTIALLY SOLVED
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/G_prob_comb.md
+  status_refs:
+  - label: P. Shmerkin, Geom. Funct. Anal. 24 (2014); positive measure of C_a + λC_b for every λ ≠ 0 when a or b lies outside a zero-dimensional, non-explicit exceptional set; part (b) untouched
+    url: https://doi.org/10.1007/s00039-014-0285-4
+    locator: Thm 1.3; remark after Prop. 2.3
   target: cantor-sums-measure
 - id: N191
   slug: packing-measure-of-c-a-c-b-in-the-subcritical-ca
@@ -4321,7 +4486,7 @@ problems:
   year: 2009
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: for every a and almost every b with d_a + d_b < 1 (hence for almost every pair), the sum C_a + C_b has positive packing measure in its dimension (the subcopy C_a + b^m C_b moves transversally in b for every digit sequence; new as far as we can tell, a routine combination of the transversality method of Peres–Solomyak with the packing-measure argument of Peres–Simon–Solomyak). On the critical line d_a + d_b = 1 the packing measure is zero for every pair, by the theorem of Eroğlu, so the range printed in the question is negative there; the packing measure is always finite. Open: positivity for a single given pair with irrational log b/log a; it reduces exactly to a shrinking-target statement for the rotation by log a/log b, and for very Liouville ratios the natural correlation ratio is unbounded, so only a liminf argument can work there (verified)'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: for every a and almost every b with d_a + d_b < 1 (hence for almost every pair), the sum C_a + C_b has positive packing measure in its dimension (the subcopy C_a + b^m C_b moves transversally in b for every digit sequence; new as far as we can tell, a routine combination of the transversality method of Peres–Solomyak with the packing-measure argument of Peres–Simon–Solomyak). The same bound holds for Ahlfors-regular parameter measures of dimension above d_a + d_b2, which gives the first pairs with badly approximable log a/log b known to have positive packing measure: for almost every ratio (in the natural dim E_K sense) with partial quotients at most K in a range, a set of b of Hausdorff dimension 1, and one computable ratio (new as far as we can tell). On the critical line d_a + d_b = 1 the packing measure is zero for every pair, by the theorem of Eroğlu, so the range printed in the question is negative there; the packing measure is always finite. Open: positivity for an explicitly given pair with irrational log b/log a, e.g. a = 1/8, b = 8^(-golden ratio); it reduces exactly to a shrinking-target statement for the rotation by log a/log b, and for very Liouville ratios the natural correlation ratio is unbounded, so only a liminf argument can work there (verified)'
   openness_file: catalog/openness/G_prob_comb.md
   target: packing-cantor-sums
   progress: partial
@@ -4335,8 +4500,8 @@ problems:
   - self-similar measures
   - irrational rotation
   - correlation dimension
-  recorded: 2026-12-08 05:50 PT
-  recorded_commit: 98b7f17
+  recorded: '2026-12-20 22:14 PT'
+  recorded_commit: de1c85cf
 - id: N192
   slug: furstenberg-s-projection-question-for-the-one-di
   title: Furstenberg's projection question for the one-dimensional Sierpiński gasket
@@ -4426,7 +4591,7 @@ problems:
   year: 2009
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: every Cayley graph of each of the 17 wallpaper groups has an FIID perfect matching; for the one-ended, amenable, non-abelian group p3 this answers Bowen–Kun–Sabok Question 1.5 (new as far as we can tell). Every Cayley graph of an infinite group surjecting onto (Z/2)^2 has one (a short consequence of Bowen–Kun–Sabok Thm 1.4); hence for infinite nilpotent groups every Cayley graph has one unless the group is Z ⋉ (finite of odd order), when none does. Contracting the cosets of a finite subgroup of odd order (not necessarily normal) gives further examples, such as the lamplighters B ≀ Z with B ≠ 1 of odd order (new as far as we can tell). Every Cayley graph whose generating set contains two finite subgroups generating an infinite group has one; this settles the kagome lattice (a short consequence of one-ended FIID spanning forests). For the tricosm and hexacosm groups (the two closed flat 3-manifold groups not covered otherwise), every generating set whose odd elements generate a subgroup of infinite index, such as t^±1, e_1^±1, has Borel perfect matchings for every free Borel action (new as far as we can tell; verified first for the standard generators and some further sets, then, verified later, for all such sets: one-step phase switches, helical columns, Gallai''s lemma); with Bowen–Kun–Sabok Thm 1.4 for the remaining generating sets, every Cayley graph of each of the 10 closed flat 3-manifold groups has an FIID perfect matching. The same holds for every group Z^n ⋊_ρ Z with ρ of finite order and det(I − ρ) odd (exactly the mapping tori of finite order with a single homomorphism onto Z/2, such as the companion matrices of the cyclotomic polynomials Φ_5 and Φ_12 for n = 4): a generating set containing an element of t-exponent ±1 and an even element outside its cyclic group, or an odd element and a translation, has Borel perfect matchings for every free Borel action, for example {t^±1, e^±1} with e a cyclic vector of ρ (new as far as we can tell for n >= 4; cosets are switched in groups of four, since pairs do not suffice). For two-ended groups the question is settled: a Cayley graph has an FIID perfect matching iff the group is not Z ⋉ (finite of odd order), whatever the generating set; the slabs of Z ⋉ Δ have perfect matchings for all large lengths iff |Δ| is even and some generator has even level (Gallai–Edmonds on slabs; new as far as we can tell for non-abelian groups with non-bipartite Cayley graphs), and then every free Borel action has a Borel perfect matching. Open: Question 1.5 in general, e.g. BS(1,2) with generators a^±1, t^±1; Borel perfect matchings for the tricosm and hexacosm groups when every generator is odd, e.g. t^±1, (e_1 t)^±1'
   openness_file: catalog/openness/G_prob_comb.md
   status_refs:
   - label: E. Csóka, G. Lippner, Groups Geom. Dyn. 11 (2017); every non-amenable Cayley graph has an FIID perfect matching
@@ -4435,6 +4600,30 @@ problems:
   - label: M. Bowen, G. Kun, M. Sabok, arXiv:2106.01988 (preprint); characterizes bipartite Cayley graphs with FIID perfect matchings, giving further two-ended exceptions
     url: https://arxiv.org/abs/2106.01988
     locator: Thm 1.4, Question 1.5
+  - label: F. Weilacher, Israel J. Math. 263 (2024); every Cayley graph of a finitely generated abelian group of free rank at least 2 has a Borel (hence FIID) perfect matching, for every generating set
+    url: https://doi.org/10.1007/s11856-024-2640-y
+    locator: Thm 2, Prop. 1
+  target: fiid-matchings
+  progress: partial
+  result: partial
+  short_title: FIID perfect matchings for every Cayley graph of the 17 wallpaper groups, of the 10 closed flat 3-manifold groups, of every group with a (Z/2)^2 quotient, and of every two-ended group other than Z ⋉ (odd); Borel matchings for the standard generators of finite-order mapping tori with det(I − ρ) odd
+  keywords:
+  - factor of iid
+  - perfect matchings
+  - Cayley graphs
+  - amenable groups
+  - one-ended spanning forests
+  - wallpaper groups
+  - kagome lattice
+  - nilpotent groups
+  - lamplighter groups
+  - two-ended groups
+  - Gallai–Edmonds decomposition
+  - Borel matchings
+  - mapping tori
+  - flat 3-manifold groups
+  recorded: '2026-12-21 10:27 PT'
+  recorded_commit: 90897b68
 - id: N197
   slug: limiting-independence-ratio-of-random-regular-gr
   title: Limiting independence ratio of random regular graphs
@@ -4444,11 +4633,14 @@ problems:
   source: Lyons–Nazarov, Perfect Matchings as IID Factors on Non-Amenable Groups, Europ. J. Combin. 32 (2011), 1115--1125, arXiv:0911.0092
   source_short: Lyons–Nazarov
   year: 2009
-  literature_status: PARTIALLY SOLVED
+  literature_status: UNCLEAR
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/G_prob_comb.md
   status_refs:
+  - label: D. Goel, Hexagon preprint 2612.02323v1 (15 Dec 2026; overwhelmingly AI-generated by its own statement, unrefereed); claims the exact variational formula for every d ≥ 3
+    url: https://hexagonmath.org/abs/2612.02323v1
+    locator: Thm 1.2(iii), (1.16)
   - label: J. Ding, A. Sly, N. Sun, Acta Math. 217 (2016); exact limit for d ≥ d_0
     url: https://doi.org/10.1007/s11511-017-0145-9
     locator: Thm 1
@@ -4509,11 +4701,17 @@ problems:
   source: Craciun–Nazarov–Pantea, Persistence and permanence of mass-action and power-law dynamical systems, SIAM Journal on Applied Mathematics 73, no. 1, 305-329 (2013), arXiv:1010.3050
   source_short: Craciun–Nazarov–Pantea
   year: 2010
-  literature_status: PARTIALLY SOLVED
+  literature_status: UNCLEAR
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/G_prob_comb.md
   status_refs:
+  - label: T. Correia, Zenodo deposit (13 Dec 2026; AI-assisted, unrefereed); claims quantitative permanence for every ordinary endotactic network with measurable rates in a fixed positive interval
+    url: https://doi.org/10.5281/zenodo.25154257
+    locator: abstract (first result)
+  - label: M. Mislan, Zenodo deposit (17 Oct 2026; primarily AI-generated, unrefereed); claims an absorbing compact set in every positive class
+    url: https://doi.org/10.5281/zenodo.23442568
+    locator: Thm 2.2
   - label: M. Gopalkrishnan, E. Miller, A. Shiu, SIAM J. Appl. Dyn. Syst. 13 (2014); strongly endotactic networks are permanent in every dimension
     url: https://doi.org/10.1137/130928170
     locator: Thm 1.1
@@ -4529,7 +4727,7 @@ problems:
   source: Craciun–Nazarov–Pantea, Persistence and permanence of mass-action and power-law dynamical systems, SIAM Journal on Applied Mathematics 73, no. 1, 305-329 (2013), arXiv:1010.3050
   source_short: Craciun–Nazarov–Pantea
   year: 2010
-  literature_status: PARTIALLY SOLVED
+  literature_status: UNCLEAR
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/G_prob_comb.md
@@ -4540,6 +4738,10 @@ problems:
   - label: C. Xu, J. Math. Biol. 92 (2026); first-order endotactic networks
     url: https://doi.org/10.1007/s00285-026-02378-2
     locator: Thm 6.5 (arXiv:2409.01598v2 numbering)
+  - label: M. Mislan, Zenodo deposit and Hexagon preprint (Oct 2026), with a machine-checked formalization; primarily AI-generated, unrefereed; claims the full statement
+    url: https://doi.org/10.5281/zenodo.23442568
+  - label: T. Correia, Zenodo deposit (13 Dec 2026); AI-assisted, unrefereed; claims a constructive quantitative version
+    url: https://doi.org/10.5281/zenodo.25154258
 - id: N202
   slug: global-attractor-conjecture-horn-1974
   title: Global Attractor Conjecture (Horn 1974)
@@ -4806,10 +5008,15 @@ problems:
   source: Ivanisvili–Nazarov, On Weissler's conjecture on the Hamming cube I, IMRN. International Mathematics Research Notices 2022, no. 9, 6991-7020 (2022), arXiv:1907.11359
   source_short: Ivanisvili–Nazarov
   year: 2019
-  literature_status: STILL OPEN
+  literature_status: UNCLEAR
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (modest): the weak form ||Δf||_p ≥ c′d||f||_p and the semigroup form of the conjecture are equivalent (analytic semigroups; known in substance); for tail functions of level d ≥ θn the weak form, the constant-one form ||e^(−tΔ)f||_p ≤ e^(−cdt)||f||_p, the semigroup form and the dimension-dependent Bernstein inequality ||Δg||_p ≤ (1−c)n||g||_p on polynomials of degree at most (1−θ)n are equivalent (a Clarkson splitting inequality ||Δg||_p^r + ||(n−Δ)g||_p^r ≤ n^r||g||_p^r plus the reflection by the full parity character); near the top level the conjecture holds with the sharp rate (constant K_p^(n−d)) and with constant one for n − d ≤ (n/20)^(1/α_p), in every Banach space for n − d ≤ √(n/2); functions with narrow spectrum satisfy it in every Banach space with constant T_m(3); and for p = 6 exact rational arithmetic shows that the best constant in the weak form is at most 0.3673 (new as far as we can tell, elementary) Second pass: for p = 6, 10, 14, … (p/2 odd) and every real or complex polynomial g of degree at most k on the cube, Σ_i ||D_i g||_p^p ≤ (p/2) k ||g||_p^p; hence the dimension-dependent Bernstein inequality ||Δg||_p ≤ (1 − c) n ||g||_p holds for degrees at most εn, ε < 2/p (Problem prob:L1, and so the symmetric problem, at these p), and the conjecture holds on tail functions of level d ≥ θn for every θ > 1 − 2/p; the Bernstein inequality at an exponent q transfers to every odd multiple of q, so the range 1 < p ≤ 3 decides it for all p (new as far as we can tell). Literature: a November 2026 note (Heilman–Ivanisvili), not journal-refereed, claims that the conjecture fails for 1 < p < 2 (examples with d/n → 0)'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (modest): the weak form ||Δf||_p ≥ c′d||f||_p and the semigroup form of the conjecture are equivalent (analytic semigroups; known in substance); for tail functions of level d ≥ θn the weak form, the constant-one form ||e^(−tΔ)f||_p ≤ e^(−cdt)||f||_p, the semigroup form and the dimension-dependent Bernstein inequality ||Δg||_p ≤ (1−c)n||g||_p on polynomials of degree at most (1−θ)n are equivalent (a Clarkson splitting inequality ||Δg||_p^r + ||(n−Δ)g||_p^r ≤ n^r||g||_p^r plus the reflection by the full parity character); near the top level the conjecture holds with the sharp rate (constant K_p^(n−d)) and with constant one for n − d ≤ (n/20)^(1/α_p), in every Banach space for n − d ≤ √(n/2); functions with narrow spectrum satisfy it in every Banach space with constant T_m(3); and for p = 6 exact rational arithmetic shows that the best constant in the weak form is at most 0.3673 (new as far as we can tell, elementary) Second pass: for p = 6, 10, 14, … (p/2 odd) and every real or complex polynomial g of degree at most k on the cube, Σ_i ||D_i g||_p^p ≤ (p/2) k ||g||_p^p; hence the dimension-dependent Bernstein inequality ||Δg||_p ≤ (1 − c) n ||g||_p holds for degrees at most εn, ε < 2/p (Problem prob:L1, and so the symmetric problem, at these p), and the conjecture holds on tail functions of level d ≥ θn for every θ > 1 − 2/p; the Bernstein inequality at an exponent q transfers to every odd multiple of q, so the range 1 < p ≤ 3 decides it for all p (new as far as we can tell). Literature: a November 2026 note (Heilman–Ivanisvili) whose proofs were produced by AI claims that the conjecture fails for 1 < p < 2 (examples with d/n → 0), and a primarily AI-generated preprint (17 Dec 2026) claims smoothing at rate d/log² d for p ≥ 2; both unrefereed, so the problem is UNCLEAR and not attacked further'
   openness_file: catalog/openness/G_prob_comb.md
+  status_refs:
+  - label: S. Heilman, P. Ivanisvili, note of 18 Nov 2026 (proofs produced by AI; unrefereed); claims failure for 1 < p < 2
+    url: https://paatai.github.io/ai-proofs/markov-bernstein-heat-smoothing-below-L2/markov-bernstein-heat-smoothing-below-L2.pdf
+  - label: Hexagon preprint 2612.03357v2 (17 Dec 2026; primarily AI-generated, unrefereed); claims rate d/log² d for p ≥ 2
+    url: https://hexagonmath.org/2612.03357v2
   target: heat-smoothing-real
   progress: partial
   result: partial
@@ -5083,7 +5290,26 @@ problems:
   year: ''
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (Q2, random plane wave, nodal level): for every γ > 0, P(|N(R) − m_R| > εR²) ≤ C_γ exp(−c_γ ε^{3+γ} R) for all R ≥ 1 and ε ∈ (0,1), hence Var N(R) ≤ C_γ R^{10/3+γ}, improving the concentration exponent ε^{16} (Priya 2026) and the variance bound R^{7/2} (Beliaev–McAuley–Muirhead 2025). Transplant of the verified N087 sphere argument into Priya''s planar framework. Also partial (Q2, random plane wave, every level ℓ): the pits (bounded components of {F < ℓ}, ℓ >= 0; equivalently excursion-set components at ℓ <= 0) concentrate at speed R with exponent ε^{3+γ}; Var N_ℓ(R) <= C_γ R^{10/3+γ} for the level-set count at every level, and the same for Beliaev–McAuley–Muirhead''s level-set and excursion-set counts on rectangles, so with their R^3 lower bound R^3 <~ Var <~ R^{10/3+γ} at most levels (the Euler characteristic of the excursion set carries the variance from the pits to all level curves); the level-set count has a lower tail at speed R (exponent ε^8); new as far as we can tell (the variance of the signed critical-point count on squares is Di Bernardino–Shevchenko–Todino''s). Also partial (Q2, short-range white-noise fields q*W in every dimension d ≥ 2, kernel and three derivatives decaying like |x|^(−β) with β > d, no condition on ∫q): Var N ≥ cR^d at every level for level-set and excursion-set components in cubes, so the limiting variance of Beliaev–McAuley–Muirhead is positive for C^4 kernels (their Question 1 for this class); new for ∫q = 0 as far as we can tell (known for ∫q ≠ 0 when β > 9d, and partly in the plane). Also partial (Q2, long-range white-noise fields in every dimension d ≥ 2: kernel and three derivatives decaying like |x|^(−β) with only β > d/2, plus integrable decay of one even-order directional derivative (ω·∇)^{2k}q with q̂(ω) ≠ 0): Var N ≥ cR^d at every level for level-set and excursion-set components, in cubes and in balls (balls also for the short-range class), although the covariance need not be integrable; examples are q = (1+|x|^2)^(−β/2) and the Cauchy fields, where cR^d ≤ Var ≤ CR^{2d−a}; new for d ≥ 3 as far as we can tell, and in the plane for non-integrable covariance except at high levels for isotropic kernels with a spectral singularity at the origin (Beliaev–McAuley–Muirhead). Also (verified later): if the covariance is regularly varying with index α ∈ (0, 2), the variance is at least cR^{2d−α}L(R) at every level where the mean density has a non-zero one-sided Dini derivative (sets of levels of positive measure in every half-line), in every dimension d ≥ 2, which is the exact order with the upper bound of Beliaev–McAuley–Muirhead; expected, and new for fields on R^d, d ≥ 3, as far as we can tell (the lattice analogue for the Gaussian free field is due to McAuley–Muirhead; in the plane it is essentially Beliaev–McAuley–Muirhead). Open: for the random plane wave, the order of the variance (between R^3 and R^{10/3+γ} at most levels ℓ ≠ 0; unclear at the nodal level) and the upper tail at speed R at ℓ ≠ 0; the order of the variance for long-range white-noise fields with α ≥ 2 and at the remaining levels; Q5'
+  progress: partial
+  result: partial
+  target: plane-wave-variance
+  short_title: 'Variance of component counts: random plane wave at every level and white-noise fields'
+  keywords:
+  - random plane wave
+  - nodal components
+  - variance
+  - concentration
+  - Gaussian isoperimetry
+  - white noise
+  - limiting variance
+  - excursion sets
+  - Euler characteristic
+  - long-range dependence
+  - regular variation
+  - Cameron–Martin shifts
+  recorded: '2026-12-21 10:43 PT'
+  recorded_commit: d3960dc8
   openness_file: catalog/openness/ATT_attributed.md
   status_refs:
   - label: S. Muirhead, A. Rivera, H. Vanneuville, ..., Ann. Probab. 51 (2023); answers Question 6
@@ -5296,7 +5522,7 @@ problems:
   source: F. Nazarov, Unsolved problems (web page, archived 2006–2010)
   source_short: Nazarov (web page)
   year: 2008
-  literature_status: STILL OPEN
+  literature_status: PARTIALLY SOLVED
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the answer is yes whenever the spread of the frequencies times |E| is o(n) (explicit bound e^{7.2u(n−1)}), with the sharp rate log((1+√x)/(1−√x)) when the spread is o(n); yes for any fixed number of polynomial-like clusters at arbitrary positions, and for any number of bounded-size clusters on a lattice (every spacing); the sup form is equivalent to an L² concentration form. Second pass: the answer is yes for progressions of clusters of size s = o(n), dense and at any spacing, in particular for the configuration left open in the paper (about √n clusters of about √n terms, every spacing), and for groups at arbitrary positions separated by gaps of order their size; the key is a vector form of the zero-counting lemma, independent of the number of clusters (new as far as we can tell). Open in general (frequency sets without scale separation, e.g. quadratic or Cantor-type, and sparse clusters at intermediate spacing);
     paper final'
@@ -5315,6 +5541,10 @@ problems:
   target: turan-small-sets
   recorded: 2026-12-06 18:34 PT
   recorded_commit: d719cc7
+  status_refs:
+  - label: R. Zhang, arXiv:2607.10501 (accepted at SODA 2027); extrapolation bound for k-term sums with real frequencies, which gives B(x) = O(√x) when E is an interval
+    url: https://arxiv.org/abs/2607.10501
+    locator: Thm 1.1
 - id: N235
   slug: uniform-l-bound-for-the-forced-constant-coeffici
   title: Uniform L^∞ bound for the forced constant-coefficient dyadic chain

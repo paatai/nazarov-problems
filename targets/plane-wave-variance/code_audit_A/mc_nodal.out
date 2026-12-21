@@ -1,0 +1,16 @@
+=== mc_nodal.py: RPW Monte Carlo, grid h = 0.10, M = 256 directions
+max |trapezoid covariance - J0(r)| for r <= 232: 2.39e-15
+R= 10 n=4000  E N/R^2=0.0059  N/R^2 range [0.0000, 0.0400]  FK bound N/R^2<=0.1729  Var N=0.5 (boot sd 0.0)
+        E Z_grid/R^2=1.386 (Rice 1.414)  max Z_grid/LemmaG bound=5.02e-04  max (N(R)-N(R-1))/R^1.5=0.095  Lemma3' L=4.64 worst n_large/(Z/(L/2))=0.068 ok=True
+R= 20 n=2000  E N/R^2=0.0093  N/R^2 range [0.0000, 0.0300]  FK bound N/R^2<=0.1729  Var N=3.5 (boot sd 0.1)
+        E Z_grid/R^2=1.402 (Rice 1.414)  max Z_grid/LemmaG bound=4.80e-04  max (N(R)-N(R-1))/R^1.5=0.034  Lemma3' L=7.37 worst n_large/(Z/(L/2))=0.071 ok=True
+R= 40 n=1000  E N/R^2=0.0116  N/R^2 range [0.0037, 0.0213]  FK bound N/R^2<=0.1729  Var N=17.8 (boot sd 0.8)
+        E Z_grid/R^2=1.410 (Rice 1.414)  max Z_grid/LemmaG bound=4.73e-04  max (N(R)-N(R-1))/R^1.5=0.020  Lemma3' L=11.70 worst n_large/(Z/(L/2))=0.034 ok=True
+R= 80 n= 400  E N/R^2=0.0132  N/R^2 range [0.0081, 0.0175]  FK bound N/R^2<=0.1729  Var N=80.2 (boot sd 5.7)
+        E Z_grid/R^2=1.412 (Rice 1.414)  max Z_grid/LemmaG bound=4.68e-04  max (N(R)-N(R-1))/R^1.5=0.010  Lemma3' L=18.57 worst n_large/(Z/(L/2))=0.023 ok=True
+rough variance growth exponents (log Var ratio / log R ratio):
+   R 10 -> 20: 2.78
+   R 20 -> 40: 2.33
+   R 40 -> 80: 2.17
+elapsed 105 s
+ALL OK

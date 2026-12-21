@@ -1,0 +1,16 @@
+n=9 K=9 Neta=24 Nphi=96 max discarded variance=3.66e-15
+deterministic kernel check: max |synthesis kernel - (x.y)^n| = 1.44e-15
+FFT synthesis vs direct evaluation: max error 9.99e-16
+empirical Var f at grid points (should be ~1): 0.990 1.043 0.977
+  offset (1,0,0): empirical cov 0.973, (x.y)^n = 0.981
+  offset (0,3,0): empirical cov 0.944, (x.y)^n = 0.953
+  offset (0,0,4): empirical cov 0.760, (x.y)^n = 0.799
+  offset (2,5,7): empirical cov 0.378, (x.y)^n = 0.411
+n=25 K=25 Neta=25 Nphi=100 max discarded variance=3.33e-15
+deterministic kernel check: max |synthesis kernel - (x.y)^n| = 3.33e-16
+FFT synthesis vs direct evaluation: max error 1.72e-15
+empirical Var f at grid points (should be ~1): 0.978 1.007 0.961
+  offset (1,0,0): empirical cov 0.945, (x.y)^n = 0.952
+  offset (0,3,0): empirical cov 0.887, (x.y)^n = 0.891
+  offset (0,0,4): empirical cov 0.548, (x.y)^n = 0.555
+  offset (2,5,7): empirical cov 0.142, (x.y)^n = 0.100

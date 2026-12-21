@@ -1,0 +1,43 @@
+Theorem 3: |int F dmu - F(0)| <= T(n) + sigma^2 M_n / 8
+  x0 in [0.02, 0.2, 0.5, 0.8, 0.97]; n in [0, 1, 2, 3, 5, 8, 13, 21, 34, 55]; 22 mean-zero measures (symmetric, two-point, Gaussian, heavy-tailed, random atoms)
+  [p^2, always 2 tosses] identity err 0.0e+00; failures 0/1100; min slack +2.65e-06 (x0,n,mu=0.5,2,atoms); max lhs/rhs 0.4996; min one-sided slack +0.00e+00
+  [p^2, stop at first tail] identity err 0.0e+00; failures 0/1100; min slack +1.49e-06 (x0,n,mu=0.2,2,atoms); max lhs/rhs 0.4996; min one-sided slack +0.00e+00
+  [1-(1-p)^2, stop at first head] identity err 5.6e-17; failures 0/1100; min slack +1.49e-06 (x0,n,mu=0.8,2,atoms); max lhs/rhs 0.4991; min one-sided slack +0.00e+00
+  [(1+p)/2, fair coin, N=0 allowed] identity err 0.0e+00; failures 0/1100; min slack +5.44e-07 (x0,n,mu=0.2,1,atoms); max lhs/rhs 0.4800; min one-sided slack -1.67e-16
+  [(1+p)/2, HNP round model (N=1)] identity err 0.0e+00; failures 0/1100; min slack +1.43e-06 (x0,n,mu=0.2,1,atoms); max lhs/rhs 0.2400; min one-sided slack +0.00e+00
+  [p/(1+p), von Neumann type (unbounded N)] identity err 5.6e-17; failures 0/1100; min slack +1.68e-06 (x0,n,mu=0.02,13,atoms); max lhs/rhs 0.2424; min one-sided slack +0.00e+00
+  [1/(2-p), fair-coin geometric budget] identity err 2.2e-16; failures 0/1100; min slack +7.09e-07 (x0,n,mu=0.2,34,atoms); max lhs/rhs 0.4899; min one-sided slack -1.67e-16
+  [random stopping tree, depth 6] identity err 2.2e-16; failures 0/1100; min slack +1.46e-06 (x0,n,mu=0.97,8,atoms); max lhs/rhs 0.1606; min one-sided slack -2.78e-17
+  [random stopping tree, depth 3] identity err 0.0e+00; failures 0/1100; min slack +3.76e-06 (x0,n,mu=0.97,3,atoms); max lhs/rhs 0.2951; min one-sided slack +0.00e+00
+  [random stopping tree, depth 7] identity err 0.0e+00; failures 0/1100; min slack +1.71e-06 (x0,n,mu=0.2,8,atoms); max lhs/rhs 0.4132; min one-sided slack +0.00e+00
+  [random stopping tree, depth 6] identity err 0.0e+00; failures 0/1100; min slack +5.79e-06 (x0,n,mu=0.5,8,atoms); max lhs/rhs 0.0920; min one-sided slack +0.00e+00
+  [random stopping tree, depth 7] identity err 2.2e-16; failures 0/1100; min slack +3.62e-06 (x0,n,mu=0.97,8,atoms); max lhs/rhs 0.1376; min one-sided slack -4.34e-19
+  [random stopping tree, depth 4] identity err 1.1e-16; failures 0/1100; min slack +3.40e-06 (x0,n,mu=0.97,5,atoms); max lhs/rhs 0.2621; min one-sided slack +0.00e+00
+  [random stopping tree, depth 6] identity err 2.2e-16; failures 0/1100; min slack +1.82e-06 (x0,n,mu=0.02,8,atoms); max lhs/rhs 0.2319; min one-sided slack +0.00e+00
+  [random stopping tree, depth 4] identity err 2.2e-16; failures 0/1100; min slack +2.50e-06 (x0,n,mu=0.97,5,atoms); max lhs/rhs 0.1038; min one-sided slack +0.00e+00
+  [random stopping tree, depth 7] identity err 0.0e+00; failures 0/1100; min slack +2.27e-06 (x0,n,mu=0.97,8,atoms); max lhs/rhs 0.2485; min one-sided slack -1.67e-16
+  [random stopping tree, depth 7] identity err 2.2e-16; failures 0/1100; min slack +2.30e-06 (x0,n,mu=0.8,8,atoms); max lhs/rhs 0.1977; min one-sided slack -1.39e-17
+  [random stopping tree, depth 6] identity err 1.1e-16; failures 0/1100; min slack +3.94e-06 (x0,n,mu=0.02,8,atoms); max lhs/rhs 0.1686; min one-sided slack -1.39e-17
+  [random stopping tree, depth 6] identity err 2.2e-16; failures 0/1100; min slack +3.31e-06 (x0,n,mu=0.2,8,atoms); max lhs/rhs 0.1679; min one-sided slack +0.00e+00
+  TOTAL: 0 failures (tolerance 1e-12) in 20900 (factory, x0, n, mu) cases (each also checks the two one-sided inequalities)
+
+Corollary 4: e(f;x0;sigma) <= 6B with the constructor's slope a = S(sigma)  [reported: max of e_at_S/(6B)]
+  [p^2, always 2 tosses] max e_at_S/(6B) = 0.0577  (x0,sigma,n = 0.3,0.03,2; e = 6.867e-05, e(a=S) = 7.794e-05, B = 2.250e-04)
+  [p^2, stop at first tail] max e_at_S/(6B) = 0.0888  (x0,sigma,n = 0.3,0.03,2; e = 6.867e-05, e(a=S) = 7.794e-05, B = 1.463e-04)
+  [1-(1-p)^2, stop at first head] max e_at_S/(6B) = 0.0718  (x0,sigma,n = 0.5,0.03,2; e = 6.942e-05, e(a=S) = 7.273e-05, B = 1.688e-04)
+  [p/(1+p), von Neumann type (unbounded N)] max e_at_S/(6B) = 0.0288  (x0,sigma,n = 0.05,0.03,16; e = 2.042e-05, e(a=S) = 2.043e-05, B = 1.184e-04)
+  [1/(2-p), fair-coin geometric budget] max e_at_S/(6B) = 0.0693  (x0,sigma,n = 0.3,0.03,32; e = 2.317e-05, e(a=S) = 2.752e-05, B = 6.618e-05)
+  [random stopping tree, depth 6] max e_at_S/(6B) = 0.0190  (x0,sigma,n = 0.9,0.03,8; e = 1.225e-05, e(a=S) = 1.248e-05, B = 1.095e-04)
+  [random stopping tree, depth 3] max e_at_S/(6B) = 0.0183  (x0,sigma,n = 0.9,0.03,4; e = 2.416e-05, e(a=S) = 2.828e-05, B = 2.582e-04)
+  [random stopping tree, depth 7] max e_at_S/(6B) = 0.0514  (x0,sigma,n = 0.3,0.03,8; e = 3.952e-05, e(a=S) = 4.689e-05, B = 1.520e-04)
+  [random stopping tree, depth 6] max e_at_S/(6B) = 0.0158  (x0,sigma,n = 0.3,0.03,8; e = 3.143e-05, e(a=S) = 3.850e-05, B = 4.060e-04)
+
+Corollary 10: |f(x_v)+f(x_-v)-2f(x0)| <= v^2 E_x0 N / 4  [reported: max ratio lhs/rhs over x0, v in (0,30]]
+  [p^2, always 2 tosses] max ratio = 0.2500
+  [p^2, stop at first tail] max ratio = 0.3333
+  [p/(1+p), von Neumann type (unbounded N)] max ratio = 0.1185
+  [1/(2-p), fair-coin geometric budget] max ratio = 0.2765
+  [random stopping tree, depth 6] max ratio = 0.0993
+  [random stopping tree, depth 3] max ratio = 0.0576
+  [random stopping tree, depth 7] max ratio = 0.2441
+  [random stopping tree, depth 6] max ratio = 0.0429

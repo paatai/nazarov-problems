@@ -1,0 +1,18 @@
+(1) J_0 = A (xi0, xi1, xi2)^T with A = [[0, 1, 0], [-1, 0, sqrt(2)], [I, 0, sqrt(2)*I]]
+    dependence of J_0 on xi_3..xi_6 (must be all 0): [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    det A = 2*sqrt(2)*I  (constructor: 2*sqrt(2)*i)
+    real determinant of A as a map of R^6 = |det A|^2 = 8
+(2) F_f(x0+z) - e^{z conj(x0)+|x0|^2/2} F_{T_x0 f}(z) simplifies to: 0
+(3) kernel covariance of J_x = (F, F_x, F_y)(x):  det vs 8 e^{3|x|^2}, min eigenvalue / max eigenvalue
+    x = 0j                     det/pred = 1.0   min ev = 1.000e+00  max ev = 4.000e+00
+    x = (0.5+0.5j)             det/pred = 1.0   min ev = 1.260e+00  max ev = 8.633e+00
+    x = (1+0j)                 det/pred = 1.0   min ev = 1.706e+00  max ev = 1.732e+01
+    x = 1j                     det/pred = 1.0   min ev = 1.706e+00  max ev = 1.732e+01
+    x = (-0.7+0.2j)            det/pred = 1.0   min ev = 1.281e+00  max ev = 9.015e+00
+    x = (1.3-1.1j)             det/pred = 1.0   min ev = 6.979e+00  max ev = 1.893e+02
+    x = (-1.8124842739732498-1.7169000899292999j) det/pred = 1.0   min ev = 1.182e+02  max ev = 8.775e+03
+    x = (-0.2134812605090337-1.7342736353289157j) det/pred = 1.0   min ev = 7.894e+00  max ev = 2.274e+02
+    x = (1.7692990373447706-1.4733546450803354j) det/pred = 1.0   min ev = 5.230e+01  max ev = 3.077e+03
+    x = (-1.7823919673054673-1.2217121343350725j) det/pred = 1.0   min ev = 3.035e+01  max ev = 1.499e+03
+    x = (0.5734209912384887+0.013374582578923544j) det/pred = 1.0   min ev = 1.151e+00  max ev = 6.711e+00
+    x = (1.0786364143318687+0.46335706434318835j) det/pred = 1.0   min ev = 2.204e+00  max ev = 2.857e+01

@@ -1,0 +1,24 @@
+Cross-check of the integration by parts against direct quadrature (small t):
+  t=   3.0  r_ibp=+3.539403e-01  r_direct=+3.539403e-01
+  t=  10.0  r_ibp=+1.299913e-02  r_direct=+1.299913e-02
+  t=  30.0  r_ibp=-1.090341e-02  r_direct=-1.090341e-02
+  t= 100.0  r_ibp=-2.114802e-03  r_direct=-2.114801e-03
+
+Envelope: 2|K(t)| log t (prediction -> 2, slowly; |K| log t = 1 + O(1/log t)):
+  t=   1e+01  r(t)=+1.300e-02  2|K|log t=1.1503
+  t=   1e+02  r(t)=-2.115e-03  2|K|log t=1.4268
+  t=   1e+03  r(t)=+1.687e-04  2|K|log t=1.6411
+  t=   1e+04  r(t)=-2.984e-06  2|K|log t=1.7102
+  t=   1e+05  r(t)=+2.397e-07  2|K|log t=1.7615
+  t=   1e+06  r(t)=-5.781e-08  2|K|log t=1.7970
+  t=   1e+07  r(t)=+5.655e-09  2|K|log t=1.8234
+
+Control p = (1-|lam|)_+: envelope 4/t^2 times t log t -> 0:
+  t=   1e+01  0.92103
+  t=   1e+02  0.18421
+  t=   1e+03  0.02763
+  t=   1e+04  0.00368
+
+real	0m0.392s
+user	0m0.563s
+sys	0m0.052s

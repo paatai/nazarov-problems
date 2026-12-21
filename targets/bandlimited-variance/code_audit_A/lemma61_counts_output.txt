@@ -1,0 +1,25 @@
+positive controls (known counts):
+  torus cos x: N=2, Omega=2 (expected (2, 2)), N-Omega+1=1
+  torus cos x + cos y + 0.5: N=1, Omega=2 (expected (1, 2)), N-Omega+1=0
+  torus sin x sin y + 0.1: N=2, Omega=3, N-Omega+1=0
+  Klein cos 2x: N=2, Omega=2 (expected (2, 2)), N-Omega+1=1
+  Klein cos 2x + 0.5: N=2, Omega=2 (expected (2, 2)), N-Omega+1=1
+  Klein cos(x) sin(y) + 0.3: N=1, Omega=2, N-Omega+1=0
+  Klein cos(2y) + 0.2: N=2, Omega=3, N-Omega+1=0
+
+negative control: f = sin x sin y on the torus, zero lines on the grid (0 not a regular value)
+  N=1, Omega=4, N-Omega+1=-2  (violates Omega-1 <= N: the hypothesis is needed)
+
+random band-limited fields, alpha=0.5 (and 0), histogram of N-Omega+1:
+  Klein bottle T= 3 alpha=0.5: dim=  10, mean N=   1.6, N-Omega+1 histogram {0: 171, 1: 29}
+  Klein bottle T= 3 alpha=0.0: dim=  14, mean N=   1.5, N-Omega+1 histogram {0: 196, 1: 4}
+  Klein bottle T= 6 alpha=0.5: dim=  44, mean N=   2.5, N-Omega+1 histogram {0: 192, 1: 8}
+  Klein bottle T= 6 alpha=0.0: dim=  57, mean N=   3.7, N-Omega+1 histogram {0: 198, 1: 2}
+  Klein bottle T=12 alpha=0.5: dim= 167, mean N=   7.3, N-Omega+1 histogram {0: 195, 1: 5}
+  Klein bottle T=12 alpha=0.0: dim= 221, mean N=  10.6, N-Omega+1 histogram {0: 197, 1: 3}
+  torus (b=sqrt2) T= 3 alpha=0.5: dim=  32, mean N=   2.5, N-Omega+1 histogram {0: 102, 1: 98}
+  torus (b=sqrt2) T= 3 alpha=0.0: dim=  43, mean N=   3.0, N-Omega+1 histogram {0: 124, 1: 76}
+  torus (b=sqrt2) T= 6 alpha=0.5: dim= 120, mean N=   6.1, N-Omega+1 histogram {0: 115, 1: 85}
+  torus (b=sqrt2) T= 6 alpha=0.0: dim= 161, mean N=   7.5, N-Omega+1 histogram {0: 118, 1: 82}
+  torus (b=sqrt2) T=12 alpha=0.5: dim= 474, mean N=  20.1, N-Omega+1 histogram {0: 109, 1: 91}
+  torus (b=sqrt2) T=12 alpha=0.0: dim= 633, mean N=  25.4, N-Omega+1 histogram {0: 121, 1: 79}

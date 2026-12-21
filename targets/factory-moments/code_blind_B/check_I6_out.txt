@@ -1,0 +1,3 @@
+(a) FixedN, 300 random (k<=30, g): max sup|Phi''| / (K/4) = 0.5000  (I6 proof: <= 1)
+(b) fair-stop Markov, 200 random: max sup|Phi''| / (K/4) = 0.3849  (I6 proof: <= 1)
+(c) 3983 random (factory, t, h): violations of |D^2_h Phi| <= 2E[1-e^(-N h^2/8)] <= h^2 E N/4: 0; max ratio to the sharp bound = 0.5590

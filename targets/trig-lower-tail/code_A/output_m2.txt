@@ -1,0 +1,10 @@
+Lemma PP check (m=2, L=6): body, D, max ratio, mean ratio  [lemma: ratio <= 1]
+  cube D= 169  max=0.1163  mean=0.1125
+  ball D= 113  max=0.1059  mean=0.1019
+Monte Carlo N(f_L)/V_L (m=2): body, L, grid, mean, sd, sd*sqrt(V_L), 5% quantile, min
+  cube L=   8 G=  432  mean=0.00458  sd=0.00109  sd*sqrt(V)=0.0550  q05=0.00315  min=0.00237
+  cube L=  16 G=  848  mean=0.00420  sd=0.00055  sd*sqrt(V)=0.0553  q05=0.00336  min=0.00287
+  cube L=  24 G= 1264  mean=0.00417  sd=0.00038  sd*sqrt(V)=0.0576  q05=0.00360  min=0.00334
+  ball L=   8 G=  432  mean=0.00327  sd=0.00092  sd*sqrt(V)=0.0465  q05=0.00158  min=0.00119
+  ball L=  16 G=  848  mean=0.00293  sd=0.00049  sd*sqrt(V)=0.0497  q05=0.00218  min=0.00178
+  ball L=  24 G= 1264  mean=0.00296  sd=0.00027  sd*sqrt(V)=0.0404  q05=0.00255  min=0.00207

@@ -35,7 +35,7 @@
 random analytic functions}, Algebra i Analiz \textbf{25} (2013), no.~3, 147--184; English transl.\ St.\ Petersburg Math.\ J.\
 \textbf{25} (2014), no.~3, 467--494; arXiv:1301.0529; DOI 10.1090/S1061-0022-2014-01300-3~\cite{NNS14}, Section~1.3 ``The range
 of random Taylor series in the unit disk'', Question~1.4 (p.~4 of the arXiv v1 PDF) and the remark after it (p.~5).\\
-\textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
+\textbf{Literature status:} SOLVED (preprint): Nishry--Paquette \cite{NP24}, reading ``decaying regularly'' as critical-regular (see Section~\ref{sec:prev}).\\
 \textbf{Our progress:} No progress yet.
 
 \section{Statement}
@@ -64,12 +64,12 @@ yields that, a.s., $F$ is unbounded in $\mathbb D$.
 
 \subsection*{Precise restatement}
 \begin{question*}
-Let $a_k\ge0$ be a regularly decaying sequence, for instance $a_k=k^{-1/2}(\log(k+1))^{-\beta}\omega(\log(k+1))$ with
-$\beta\in[\frac12,1]$ and $\omega$ slowly varying at infinity, such that $\sum_ka_k^2<\infty$ and $\sum_ka_k/\sqrt k=\infty$.
+Let $a_k=k^{-1/2}(\log(k+1))^{-\beta}\omega(\log(k+1))$ with
+$\beta\in[\frac12,1]$ and $\omega\ge0$ slowly varying at infinity, such that $\sum_ka_k^2<\infty$ and $\sum_ka_k/\sqrt k=\infty$.
 Let $\xi_k$ be i.i.d.\ standard complex Gaussian random variables and $F(z)=\sum_{k\ge0}\xi_ka_kz^k$. Is
 $F(\mathbb D)=\C$ almost surely?
 \end{question*}
-\noindent The source does not define ``decaying regularly''; the example class is the one treated in \cite{NP24}. The question
+\noindent The source does not define ``decaying regularly''. We read it as the critical-regular class of \cite[Definition~1.3]{NP24} used above: Nishry, a co-author of the source and of the question, presents \cite[Theorem~1.4]{NP24} as answering it ``with sufficient regularity'', and in his thesis \cite{Ni13} ``very regular'' coefficients are those given by an asymptotic formula, which is what regular variation formalises. Regular-looking sequences outside this class are listed in Section~\ref{sec:prev} under what remains. The question
 is a special case of Kahane's dichotomy question \cite[Section~10]{Ka92}, as quoted in \cite{NP24}: ``Is it true that either such
 a series represents a.s.\ a continuous function on the closed disk $|z|\le1$, or that it maps a.s.\ onto the whole plane
 $\mathbb C$?''
@@ -86,21 +86,26 @@ $\mathbb C$?''
 \item \emph{Dense image} (Nishry--Paquette \cite[Theorem~1.1]{NP24}, preprint): if the $\zeta_n$ are i.i.d.\ rotation-invariant
   with $\E|\zeta_n|^2=1$, $\sum a_n^2<\infty$, $\limsup a_n^{1/n}=1$, and $F$ is a.s.\ unbounded on $\mathbb D$, then,
   almost surely, $F(\mathbb D)$ is dense.
-\item \emph{Claimed answer for critical-regular coefficients} (\cite[Definition~1.3, Theorem~1.4, Remark~1.5]{NP24}, preprint):
+\item \emph{Answer for critical-regular coefficients} (\cite[Definition~1.3, Theorem~1.4, Remark~1.5]{NP24}, preprint):
   a GAF with $a_n=n^{-1/2}(\log(n+1))^{-\beta}\omega(\log(n+1))$, $\beta\in[\frac12,1]$, $\omega$ slowly varying, is called
   critical-regular; Theorem~1.4 states that every unbounded critical-regular GAF satisfies $F(\mathbb D)=\C$ a.s. Remark~1.5
   works under $\sum_mm^{-2\beta}\omega^2(m)<\infty$ and $\sum_mm^{-\beta}\omega(m)=\infty$; comparing dyadic blocks, these are
   the two conditions in (1.1) for this class. The authors write that this ``answers a long-standing open question of
   J.-P.~Kahane, with sufficient regularity''. Their method encodes $F$ by blocks
   $X_k=\sum_{2^{L(k-1)}\le n<2^{Lk}}\zeta_na_nz^n$ as an approximate spatial branching random walk.
-\item \emph{Why the status is UNCLEAR rather than SOLVED:} the answer is in an unrefereed arXiv preprint (v2, 2024-05-23); no
-  journal version and no citing work were found (OpenAlex, 2026-12-06). Also, ``decaying regularly'' is not defined in the
-  source, so it is not clear whether the critical-regular class covers what was intended.
-\item \emph{What remains:} irregular coefficient sequences (Kahane's general dichotomy) and the Rademacher analogue
+\item \emph{Why SOLVED (preprint).} The answer is in an unrefereed arXiv preprint (v1 28 Mar 2024, v2 23 May 2024) by established
+  researchers, one of whom co-authored the source; it was presented in talks in May and October 2024 and is undisputed. No
+  journal version and no citing work were found (December 2026). Two independent literature checks of the project confirmed the
+  match (\texttt{catalog/recheck/C.md} and \texttt{catalog/recheck/second\_check\_N079.md}). The second check traced the endpoint
+  $\beta=\frac12$: Lemma~4.6 and two displayed asymptotics of \cite{NP24} are stated only for $\beta>\frac12$, but the route the
+  proof takes there (the case $\beta<1$) does not use them; it found only harmless slips. For this class, unboundedness is
+  automatic under (1.1), complex $a_k$ reduce to $|a_k|$ by rotation invariance, and the term $k=0$ is a constant shift.
+\item \emph{What remains:} regular-looking sequences outside the critical-regular class, for example
+  $a_k=k^{-1/2}(\log k)^{-3/4}(2+\sin\log\log k)$, $k\ge3$ (eventually decreasing, satisfies (1.1), within a factor~$3$ of a
+  critical-regular sequence, but $2+\sin\log x$ is not slowly varying); irregular coefficient sequences (Kahane's general dichotomy); and the Rademacher analogue
   \cite[Question~1.9]{NP24}: ``For an unbounded Rademacher analytic function $F:\mathbb D\to\mathbb C$ with
   $\sum a_n^2<\infty$, is $F(\mathbb D)=\mathbb C$?'' Related: \cite[Question~1.6]{NP24} (coverage within a Stolz sector).
-\item \emph{Most recent confirmation of openness:} Nishry--Paquette (2024) \cite{NP24}, which settles only the critical-regular
-  Gaussian case and poses the questions above. No other later paper addressing Question~1.4 was found.
+\item \emph{Later work:} no other paper addressing Question~1.4 was found, and no work citing \cite{NP24} (December 2026).
 \end{itemize}
 
 \section{Our progress}
@@ -119,6 +124,7 @@ Probabilistic and Stochastic Methods in Analysis, with Applications, 1992, 481--
 \bibitem{NNS14} F.~Nazarov, A.~Nishry and M.~Sodin, \emph{Log-integrability of Rademacher Fourier series, with applications to
 random analytic functions}, Algebra i Analiz \textbf{25} (2013), no.~3, 147--184; St.\ Petersburg Math.\ J.\ \textbf{25}
 (2014), no.~3, 467--494; arXiv:1301.0529.
+\bibitem{Ni13} A.~Nishry, \emph{Topics in the value distribution of random analytic functions}, PhD thesis, Tel Aviv University, 2013; arXiv:1310.7542.
 \bibitem{NP24} A.~Nishry and E.~Paquette, \emph{The image of random analytic functions: coverage of the complex plane via
 branching processes}, preprint (2024); arXiv:2403.19380.
 \bibitem{Of72} A.~C.~Offord, \emph{The distribution of values of a random function in the unit disk}, Studia Math.\

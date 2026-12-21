@@ -1,0 +1,80 @@
+== Part C: matching routine vs brute force on random graphs
+   400 random graphs: blossom matching size = brute force; certificates verified
+== Part A: Gamma = Z x A4, S = {(+-1,c), (0,c'^+-1)}, c = (0 1 2), c' = (1 2 3)
+   S generates Gamma: pi(<S>) = Z and <S> cap Delta = A4 (exact Schreier computation)
+   Cay(Gamma,S) is not bipartite (contains the triangles of <c'>-cosets)
+   <(1,c)> is infinite cyclic with trivial intersection with Delta; <c'> has order 3
+   exact P cap [1,7] = [2, 3, 4, 5, 6, 7]
+   l = 1: the slab is 4 disjoint triangles (12 vertices, 12 edges, U = {} leaves 4 odd components): 1 not in P
+   l = 2: explicit perfect matching (12 edges; vertex (n, image of 0123); edge = vertex -- vertex*s):
+      (1,0123) -- (1,0312)   via s = (0,0231)^-1
+      (1,0231) -- (2,2301)   via s = (-1,2013)^-1
+      (1,1032) -- (1,1320)   via s = (0,0231)
+      (1,1203) -- (2,2013)   via s = (-1,2013)^-1
+      (1,2013) -- (1,2130)   via s = (0,0231)
+      (1,2301) -- (2,3021)   via s = (-1,2013)^-1
+      (1,3021) -- (2,0231)   via s = (-1,2013)^-1
+      (1,3102) -- (2,1032)   via s = (-1,2013)^-1
+      (1,3210) -- (2,2130)   via s = (-1,2013)^-1
+      (2,0123) -- (2,0312)   via s = (0,0231)^-1
+      (2,1203) -- (2,1320)   via s = (0,0231)^-1
+      (2,3102) -- (2,3210)   via s = (0,0231)^-1
+   l = 3: explicit perfect matching (18 edges; vertex (n, image of 0123); edge = vertex -- vertex*s):
+      (1,0123) -- (1,0312)   via s = (0,0231)^-1
+      (1,0231) -- (2,2301)   via s = (-1,2013)^-1
+      (1,1032) -- (1,1320)   via s = (0,0231)
+      (1,1203) -- (2,2013)   via s = (-1,2013)^-1
+      (1,2013) -- (1,2130)   via s = (0,0231)
+      (1,2301) -- (2,3021)   via s = (-1,2013)^-1
+      (1,3021) -- (1,3102)   via s = (0,0231)^-1
+      (1,3210) -- (2,2130)   via s = (-1,2013)^-1
+      (2,0123) -- (2,0312)   via s = (0,0231)^-1
+      (2,0231) -- (3,2301)   via s = (-1,2013)^-1
+      (2,1032) -- (3,0312)   via s = (-1,2013)^-1
+      (2,1203) -- (3,2013)   via s = (-1,2013)^-1
+      (2,1320) -- (3,3210)   via s = (-1,2013)^-1
+      (2,3102) -- (3,1032)   via s = (-1,2013)^-1
+      (2,3210) -- (3,2130)   via s = (-1,2013)^-1
+      (3,0123) -- (3,0231)   via s = (0,0231)
+      (3,1203) -- (3,1320)   via s = (0,0231)^-1
+      (3,3021) -- (3,3102)   via s = (0,0231)^-1
+   symmetric T in S: {(+-1,c)} [<T> = Z, trivial kernel], {(0,c'^+-1)} [<T> = C3, odd], S [kernel A4, not bipartite, not abelian; S cap N for normal N in {1, V4, A4}: empty, empty, {c'^+-1} whose Cayley graph is a triangle, class 2]
+   coverage by earlier results: NONE
+== Part B: regenerate the examples of code_B/two_ended_slabs.py (seed 4242) and recheck exactly
+   regenerated: 360 examples, 201 non-bipartite, 27 'uncovered' by code_B's test
+   exact P (certified) agrees with code_B's randomized P on 27/27 uncovered examples; all have gcd(P) = 1
+   of the 27: covered by Weilacher Cor. 2 (with J1): 0; covered by another listed criterion under the exact subgroup computation: 0; still uncovered: 27
+       V4, phi of order 3 S = [(-2, '1032'), (-1, '1032'), (1, '3210'), (2, '2301')] P = [2, 3, 4, 5, 6, 7]
+       V4, phi of order 3 S = [(-2, '3210'), (-1, '2301'), (1, '1032'), (2, '1032')] P = [2, 3, 4, 5, 6, 7]
+       V4, phi of order 3 S = [(-2, '1032'), (-1, '3210'), (1, '2301'), (2, '2301')] P = [2, 3, 4, 5, 6, 7]
+       V4, phi of order 3 S = [(-2, '1032'), (-1, '0123'), (1, '0123'), (2, '2301')] P = [2, 3, 4, 5, 6, 7]
+       V4, phi of order 3 S = [(-2, '0123'), (-1, '1032'), (1, '3210'), (2, '0123')] P = [2, 3, 4, 5, 6, 7]
+       V4, phi of order 3 S = [(-2, '0123'), (-1, '1032'), (1, '3210'), (2, '0123')] P = [2, 3, 4, 5, 6, 7]
+       V4, phi of order 3 S = [(-2, '3210'), (-1, '3210'), (1, '2301'), (2, '1032')] P = [2, 3, 4, 5, 6, 7]
+       A4, phi outer S = [(-2, '1320'), (-1, '0231'), (1, '3102'), (2, '3021')] P = [2, 4, 5, 6, 7]
+       A4, phi outer S = [(-1, '2130'), (0, '2130'), (0, '3102'), (1, '0312')] P = [2, 3, 4, 5, 6, 7]
+       A4, phi outer S = [(-2, '0312'), (-1, '2301'), (0, '2130'), (0, '3102'), (1, '3210'), (2, '0231')] P = [2, 3, 4, 5, 6, 7]
+       A4, phi outer S = [(-1, '3021'), (0, '1203'), (0, '2013'), (1, '3021')] P = [2, 3, 4, 5, 6, 7]
+       A4, phi outer S = [(-1, '0312'), (0, '1203'), (0, '2013'), (1, '2130')] P = [2, 3, 4, 5, 6, 7]
+       A4, phi outer S = [(-2, '0231'), (-1, '2301'), (1, '3210'), (2, '0312')] P = [2, 4, 5, 6, 7]
+       A4, phi outer S = [(-2, '1203'), (-1, '3210'), (1, '2301'), (2, '2013')] P = [2, 4, 5, 6, 7]
+       A4, phi outer S = [(-1, '2130'), (0, '2130'), (0, '3102'), (1, '0312')] P = [2, 3, 4, 5, 6, 7]
+       A4, phi outer S = [(-2, '1203'), (-1, '0231'), (1, '3102'), (2, '2013')] P = [2, 4, 5, 6, 7]
+       A4, phi = id S = [(-2, '1203'), (-1, '3021'), (1, '1320'), (2, '2013')] P = [2, 4, 5, 6, 7]
+       A4, phi = id S = [(-2, '3102'), (-1, '0231'), (0, '1203'), (0, '2013'), (1, '0312'), (2, '2130')] P = [2, 3, 4, 5, 6, 7]
+       A4, phi = id S = [(-2, '1320'), (-1, '2301'), (1, '2301'), (2, '3021')] P = [2, 4, 5, 6, 7]
+       A4, phi = id S = [(-2, '1032'), (-1, '1203'), (1, '2013'), (2, '1032')] P = [2, 4, 5, 6, 7]
+       A4, phi = id S = [(-2, '0312'), (-1, '2130'), (1, '3102'), (2, '0231')] P = [2, 4, 5, 6, 7]
+       A4, phi = id S = [(-2, '0312'), (-1, '1203'), (0, '1320'), (0, '3021'), (1, '2013'), (2, '0231')] P = [2, 3, 4, 5, 6, 7]
+       A4, phi = id S = [(-2, '0123'), (-2, '0231'), (-1, '2301'), (0, '0231'), (0, '0312'), (1, '2301'), (2, '0123'), (2, '0312')] P = [2, 3, 4, 5, 6, 7]
+       A4, phi = id S = [(-1, '3210'), (0, '1203'), (0, '2013'), (1, '3210')] P = [2, 3, 4, 5, 6, 7]
+       A4, phi = id S = [(-2, '0231'), (-1, '0231'), (0, '1203'), (0, '2013'), (1, '0312'), (2, '0312')] P = [2, 3, 4, 5, 6, 7]
+       A4, phi = id S = [(-2, '1203'), (-1, '2301'), (1, '2301'), (2, '2013')] P = [2, 4, 5, 6, 7]
+       A4, phi = id S = [(-2, '3210'), (-1, '2130'), (1, '3102'), (2, '3210')] P = [2, 4, 5, 6, 7]
+   (time 0.5s)
+SUMMARY: Z x A4 example: P cap [1,7] = [2..7] (certified), not covered; code_B 'uncovered' examples: 27, of which 0 are covered by Weilacher Cor. 2, 27 remain uncovered.  Total time 3.1s
+ALL EXACT SLAB CHECKS PASSED
+
+real	0m3.177s
+user	0m3.947s
+sys	0m0.012s

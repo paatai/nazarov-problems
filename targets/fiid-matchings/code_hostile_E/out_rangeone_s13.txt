@@ -1,0 +1,6 @@
+mode rangeone seed 13 per 25 time 78.5s
+classes {'Heven': 315, 'cor10_slabs': 16375, 'cor10_odd_not_in_P': 160, 'nonLP_nonbip': 160}
+least odd ell in P (non-LP, |Delta| even, |H| odd or even): {('Heven', 1): 315, ('nonLP_nonbip', 3): 160}
+non-PM slabs fully checked (GE certified, Lemmas 2-7, (C1)-(C3) exact): 160 ; (C3) tight: 160
+certified conductors c (P contains [c, oo)) for non-LP |Delta| even: {1: 315, 2: 160}
+flagged (non-LP, |Delta| even, no odd ell in P up to LMAX): 0

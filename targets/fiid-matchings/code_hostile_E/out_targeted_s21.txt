@@ -1,0 +1,6 @@
+mode targeted seed 21 per 40 time 117.2s
+classes {'nonLP_nonbip': 442, 'nonLP_bip': 158}
+least odd ell in P (non-LP, |Delta| even, |H| odd or even): {('nonLP_bip', 3): 46, ('nonLP_bip', 5): 49, ('nonLP_bip', 7): 45, ('nonLP_bip', 9): 18, ('nonLP_nonbip', 3): 128, ('nonLP_nonbip', 5): 134, ('nonLP_nonbip', 7): 134, ('nonLP_nonbip', 9): 41, ('nonLP_nonbip', 11): 2, ('nonLP_nonbip', 13): 3}
+non-PM slabs fully checked (GE certified, Lemmas 2-7, (C1)-(C3) exact): 2255 ; (C3) tight: 134
+certified conductors c (P contains [c, oo)) for non-LP |Delta| even: {2: 174, 4: 163, 6: 78, 8: 49, 10: 26, 12: 51, 18: 29, 32: 9}
+flagged (non-LP, |Delta| even, no odd ell in P up to LMAX): 0

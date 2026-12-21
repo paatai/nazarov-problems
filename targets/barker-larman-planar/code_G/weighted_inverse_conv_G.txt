@@ -1,0 +1,44 @@
+# ../code_A/hp_gn_coeffs_d0.08_M256.txt  NG=32768  Galerkin convergence, data band D=100, Mt in [200, 300, 500, 800]
+Mt= 200 s=0.020 gamma=1.2  C(Mt) =   5.2068   |h|_(s/g)/|y|_s =   0.8354   min sv 1.2e-03, next 0.150   t=0s
+Mt= 200 s=0.020 gamma=1.5  C(Mt) =   5.1862   |h|_(s/g)/|y|_s =   0.6757   min sv 2.1e-03, next 0.151   t=0s
+Mt= 200 s=0.020 gamma=2.0  C(Mt) =   5.1684   |h|_(s/g)/|y|_s =   0.5476   min sv 3.7e-03, next 0.151   t=0s
+Mt= 200 s=0.040 gamma=1.2  C(Mt) =   4.4714   |h|_(s/g)/|y|_s =   0.5267   min sv 7.3e-05, next 0.161   t=0s
+Mt= 200 s=0.040 gamma=1.5  C(Mt) =   4.4352   |h|_(s/g)/|y|_s =   0.3365   min sv 2.3e-04, next 0.161   t=0s
+Mt= 200 s=0.040 gamma=2.0  C(Mt) =   4.4042   |h|_(s/g)/|y|_s =   0.2173   min sv 7.2e-04, next 0.162   t=0s
+Mt= 300 s=0.020 gamma=1.2  C(Mt) =   5.2070   |h|_(s/g)/|y|_s =   0.9650   min sv 2.4e-04, next 0.150   t=1s
+Mt= 300 s=0.020 gamma=1.5  C(Mt) =   5.1865   |h|_(s/g)/|y|_s =   0.7883   min sv 5.6e-04, next 0.151   t=1s
+Mt= 300 s=0.020 gamma=2.0  C(Mt) =   5.1687   |h|_(s/g)/|y|_s =   0.6472   min sv 1.3e-03, next 0.151   t=1s
+Mt= 300 s=0.040 gamma=1.2  C(Mt) =   4.4714   |h|_(s/g)/|y|_s =   0.5254   min sv 3.5e-06, next 0.161   t=1s
+Mt= 300 s=0.040 gamma=1.5  C(Mt) =   4.4352   |h|_(s/g)/|y|_s =   0.3360   min sv 1.9e-05, next 0.161   t=1s
+Mt= 300 s=0.040 gamma=2.0  C(Mt) =   4.4042   |h|_(s/g)/|y|_s =   0.2191   min sv 1.1e-04, next 0.162   t=1s
+Mt= 500 s=0.020 gamma=1.2  C(Mt) =   5.2070   |h|_(s/g)/|y|_s =   1.6402   min sv 1.1e-05, next 0.150   t=1s
+Mt= 500 s=0.020 gamma=1.5  C(Mt) =   5.1865   |h|_(s/g)/|y|_s =   1.3499   min sv 4.5e-05, next 0.151   t=1s
+Mt= 500 s=0.020 gamma=2.0  C(Mt) =   5.1687   |h|_(s/g)/|y|_s =   1.1154   min sv 1.9e-04, next 0.151   t=1s
+Mt= 500 s=0.040 gamma=1.2  C(Mt) =   4.4714   |h|_(s/g)/|y|_s =   1.1317   min sv 1.0e-08, next 0.161   t=1s
+Mt= 500 s=0.040 gamma=1.5  C(Mt) =   4.4352   |h|_(s/g)/|y|_s =   0.7575   min sv 1.7e-07, next 0.161   t=2s
+Mt= 500 s=0.040 gamma=2.0  C(Mt) =   4.4042   |h|_(s/g)/|y|_s =   0.5082   min sv 2.8e-06, next 0.162   t=2s
+Mt= 800 s=0.020 gamma=1.2  C(Mt) =   5.2070   |h|_(s/g)/|y|_s =   1.6791   min sv 1.3e-07, next 0.150   t=3s
+Mt= 800 s=0.020 gamma=1.5  C(Mt) =   5.1865   |h|_(s/g)/|y|_s =   1.4286   min sv 1.2e-06, next 0.151   t=3s
+Mt= 800 s=0.020 gamma=2.0  C(Mt) =   5.1687   |h|_(s/g)/|y|_s =   1.2326   min sv 1.2e-05, next 0.151   t=3s
+Mt= 800 s=0.040 gamma=1.2  C(Mt) =   4.4714   |h|_(s/g)/|y|_s =   1.0831   min sv 1.0e-10, next 0.161   t=3s
+Mt= 800 s=0.040 gamma=1.5  C(Mt) =   4.4352   |h|_(s/g)/|y|_s =   0.7338   min sv 7.0e-09, next 0.161   t=4s
+Mt= 800 s=0.040 gamma=2.0  C(Mt) =   4.4042   |h|_(s/g)/|y|_s =   0.5071   min sv 4.8e-07, next 0.162   t=4s
+s=0.020 gamma=1.2  |h_Mt - h_800|_(s/g) / |h_800|_(s/g) at Mt=200: 1.56e+00
+s=0.020 gamma=1.2  |h_Mt - h_800|_(s/g) / |h_800|_(s/g) at Mt=300: 1.73e+00
+s=0.020 gamma=1.2  |h_Mt - h_800|_(s/g) / |h_800|_(s/g) at Mt=500: 7.90e-01
+s=0.020 gamma=1.5  |h_Mt - h_800|_(s/g) / |h_800|_(s/g) at Mt=200: 1.50e+00
+s=0.020 gamma=1.5  |h_Mt - h_800|_(s/g) / |h_800|_(s/g) at Mt=300: 1.69e+00
+s=0.020 gamma=1.5  |h_Mt - h_800|_(s/g) / |h_800|_(s/g) at Mt=500: 8.74e-01
+s=0.020 gamma=2.0  |h_Mt - h_800|_(s/g) / |h_800|_(s/g) at Mt=200: 1.44e+00
+s=0.020 gamma=2.0  |h_Mt - h_800|_(s/g) / |h_800|_(s/g) at Mt=300: 1.63e+00
+s=0.020 gamma=2.0  |h_Mt - h_800|_(s/g) / |h_800|_(s/g) at Mt=500: 9.67e-01
+s=0.040 gamma=1.2  |h_Mt - h_800|_(s/g) / |h_800|_(s/g) at Mt=200: 1.71e+00
+s=0.040 gamma=1.2  |h_Mt - h_800|_(s/g) / |h_800|_(s/g) at Mt=300: 1.90e+00
+s=0.040 gamma=1.2  |h_Mt - h_800|_(s/g) / |h_800|_(s/g) at Mt=500: 5.40e-01
+s=0.040 gamma=1.5  |h_Mt - h_800|_(s/g) / |h_800|_(s/g) at Mt=200: 1.66e+00
+s=0.040 gamma=1.5  |h_Mt - h_800|_(s/g) / |h_800|_(s/g) at Mt=300: 1.83e+00
+s=0.040 gamma=1.5  |h_Mt - h_800|_(s/g) / |h_800|_(s/g) at Mt=500: 6.07e-01
+s=0.040 gamma=2.0  |h_Mt - h_800|_(s/g) / |h_800|_(s/g) at Mt=200: 1.60e+00
+s=0.040 gamma=2.0  |h_Mt - h_800|_(s/g) / |h_800|_(s/g) at Mt=300: 1.77e+00
+s=0.040 gamma=2.0  |h_Mt - h_800|_(s/g) / |h_800|_(s/g) at Mt=500: 7.17e-01
+DONE

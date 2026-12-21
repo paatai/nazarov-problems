@@ -1,0 +1,16 @@
+(a) random tests: max over samples and frequencies of the ratios to the claimed bounds
+  g= 0.25:  ||m||(1-g) <= 0.9985   ||w m'||(1-g)^2/2 <= 0.2024   ||w^2 m''||(1-g)^3/8 <= 0.0637
+  g= 0.50:  ||m||(1-g) <= 0.9614   ||w m'||(1-g)^2/2 <= 0.1101   ||w^2 m''||(1-g)^3/8 <= 0.0230
+  g= 0.90:  ||m||(1-g) <= 0.5996   ||w m'||(1-g)^2/2 <= 0.0120   ||w^2 m''||(1-g)^3/8 <= 0.0005
+  g= 0.99:  ||m||(1-g) <= 0.8300   ||w m'||(1-g)^2/2 <= 0.0015   ||w^2 m''||(1-g)^3/8 <= 0.0000
+(b) adversarial search (Nelder-Mead, random restarts): sup of each ratio found
+  g=0.25:  ||m||(1-g) -> 1.0000   ||w m'||(1-g)^2/2 -> 0.2119   ||w^2 m''||(1-g)^3/8 -> 0.0675
+  g=0.50:  ||m||(1-g) -> 1.0000   ||w m'||(1-g)^2/2 -> 0.1694   ||w^2 m''||(1-g)^3/8 -> 0.0421
+  g=0.90:  ||m||(1-g) -> 1.0000   ||w m'||(1-g)^2/2 -> 0.0732   ||w^2 m''||(1-g)^3/8 -> 0.0076
+  (scalar case A=1, P0=g: sup|w m'| = 1/(2(1-g)), ratio (1-g)/4; sup|m|(1-g) = 1 at w=0, P0=g I)
+(c) identities i w A m = I-(I-P0)m and m i w A = I-m(I-P0): max residual
+  relative residual <= 2.14e-09
+
+real	2m20.191s
+user	2m15.957s
+sys	0m0.053s

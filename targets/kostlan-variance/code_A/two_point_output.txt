@@ -1,0 +1,53 @@
+(a) max |A - I| = 6.66e-14;  max |B_ambient - B_block| = 5.13e-14
+(b) max spectral change of S under random frame rotations = 2.00e-15
+(c) rho_* = 0.5345, c_* = 0.00142
+   m=2 n=     3: min sigma2/rho^2 on (0,rho_*] = 0.6160 (>=1/6: True), min sigma2 on [rho_*, pi sqrt n/2] = 0.1760 (>=c_*: True), symmetry err 7.8e-16, |B(pi sqrt n/2)| = 1.2e-16  OK
+   m=2 n=     4: min sigma2/rho^2 on (0,rho_*] = 0.6824 (>=1/6: True), min sigma2 on [rho_*, pi sqrt n/2] = 0.1950 (>=c_*: True), symmetry err 1.2e-15, |B(pi sqrt n/2)| = 1.1e-32  OK
+   m=2 n=     5: min sigma2/rho^2 on (0,rho_*] = 0.7213 (>=1/6: True), min sigma2 on [rho_*, pi sqrt n/2] = 0.2061 (>=c_*: True), symmetry err 8.9e-16, |B(pi sqrt n/2)| = 9.2e-49  OK
+   m=2 n=     6: min sigma2/rho^2 on (0,rho_*] = 0.7468 (>=1/6: True), min sigma2 on [rho_*, pi sqrt n/2] = 0.2134 (>=c_*: True), symmetry err 1.6e-15, |B(pi sqrt n/2)| = 7.0e-65  OK
+   m=2 n=     8: min sigma2/rho^2 on (0,rho_*] = 0.7783 (>=1/6: True), min sigma2 on [rho_*, pi sqrt n/2] = 0.2224 (>=c_*: True), symmetry err 2.3e-15, |B(pi sqrt n/2)| = 3.7e-97  OK
+   m=2 n=    12: min sigma2/rho^2 on (0,rho_*] = 0.8093 (>=1/6: True), min sigma2 on [rho_*, pi sqrt n/2] = 0.2312 (>=c_*: True), symmetry err 2.3e-15, |B(pi sqrt n/2)| = 8.2e-162  OK
+   m=2 n=    20: min sigma2/rho^2 on (0,rho_*] = 0.8337 (>=1/6: True), min sigma2 on [rho_*, pi sqrt n/2] = 0.2382 (>=c_*: True), symmetry err 1.2e-15, |B(pi sqrt n/2)| = 2.8e-291  OK
+   m=2 n=    50: min sigma2/rho^2 on (0,rho_*] = 0.8555 (>=1/6: True), min sigma2 on [rho_*, pi sqrt n/2] = 0.2444 (>=c_*: True), symmetry err 1.2e-14, |B(pi sqrt n/2)| = 0.0e+00  OK
+   m=2 n=   200: min sigma2/rho^2 on (0,rho_*] = 0.8662 (>=1/6: True), min sigma2 on [rho_*, pi sqrt n/2] = 0.2475 (>=c_*: True), symmetry err 3.9e-14, |B(pi sqrt n/2)| = 0.0e+00  OK
+   m=2 n=  1000: min sigma2/rho^2 on (0,rho_*] = 0.8691 (>=1/6: True), min sigma2 on [rho_*, pi sqrt n/2] = 0.2483 (>=c_*: True), symmetry err 4.9e-14, |B(pi sqrt n/2)| = 0.0e+00  OK
+   m=2 n= 10000: min sigma2/rho^2 on (0,rho_*] = 0.8698 (>=1/6: True), min sigma2 on [rho_*, pi sqrt n/2] = 0.2485 (>=c_*: True), symmetry err 4.4e-15, |B(pi sqrt n/2)| = 0.0e+00  OK
+   m=2 n=100000: min sigma2/rho^2 on (0,rho_*] = 0.8698 (>=1/6: True), min sigma2 on [rho_*, pi sqrt n/2] = 0.2485 (>=c_*: True), symmetry err 1.3e-14, |B(pi sqrt n/2)| = 0.0e+00  OK
+   m=3 n=     3: min sigma2/rho^2 on (0,rho_*] = 0.6160 (>=1/6: True), min sigma2 on [rho_*, pi sqrt n/2] = 0.1760 (>=c_*: True), symmetry err 7.8e-16, |B(pi sqrt n/2)| = 1.2e-16  OK
+   m=3 n=     4: min sigma2/rho^2 on (0,rho_*] = 0.6824 (>=1/6: True), min sigma2 on [rho_*, pi sqrt n/2] = 0.1950 (>=c_*: True), symmetry err 1.2e-15, |B(pi sqrt n/2)| = 1.1e-32  OK
+   m=3 n=     5: min sigma2/rho^2 on (0,rho_*] = 0.7213 (>=1/6: True), min sigma2 on [rho_*, pi sqrt n/2] = 0.2061 (>=c_*: True), symmetry err 8.9e-16, |B(pi sqrt n/2)| = 9.2e-49  OK
+   m=3 n=     6: min sigma2/rho^2 on (0,rho_*] = 0.7468 (>=1/6: True), min sigma2 on [rho_*, pi sqrt n/2] = 0.2134 (>=c_*: True), symmetry err 1.6e-15, |B(pi sqrt n/2)| = 7.0e-65  OK
+   m=3 n=     8: min sigma2/rho^2 on (0,rho_*] = 0.7783 (>=1/6: True), min sigma2 on [rho_*, pi sqrt n/2] = 0.2224 (>=c_*: True), symmetry err 2.3e-15, |B(pi sqrt n/2)| = 3.7e-97  OK
+   m=3 n=    12: min sigma2/rho^2 on (0,rho_*] = 0.8093 (>=1/6: True), min sigma2 on [rho_*, pi sqrt n/2] = 0.2312 (>=c_*: True), symmetry err 2.3e-15, |B(pi sqrt n/2)| = 8.2e-162  OK
+   m=3 n=    20: min sigma2/rho^2 on (0,rho_*] = 0.8337 (>=1/6: True), min sigma2 on [rho_*, pi sqrt n/2] = 0.2382 (>=c_*: True), symmetry err 1.2e-15, |B(pi sqrt n/2)| = 2.8e-291  OK
+   m=3 n=    50: min sigma2/rho^2 on (0,rho_*] = 0.8555 (>=1/6: True), min sigma2 on [rho_*, pi sqrt n/2] = 0.2444 (>=c_*: True), symmetry err 1.2e-14, |B(pi sqrt n/2)| = 0.0e+00  OK
+   m=3 n=   200: min sigma2/rho^2 on (0,rho_*] = 0.8662 (>=1/6: True), min sigma2 on [rho_*, pi sqrt n/2] = 0.2475 (>=c_*: True), symmetry err 3.9e-14, |B(pi sqrt n/2)| = 0.0e+00  OK
+   m=3 n=  1000: min sigma2/rho^2 on (0,rho_*] = 0.8691 (>=1/6: True), min sigma2 on [rho_*, pi sqrt n/2] = 0.2483 (>=c_*: True), symmetry err 4.9e-14, |B(pi sqrt n/2)| = 0.0e+00  OK
+   m=3 n= 10000: min sigma2/rho^2 on (0,rho_*] = 0.8698 (>=1/6: True), min sigma2 on [rho_*, pi sqrt n/2] = 0.2485 (>=c_*: True), symmetry err 4.4e-15, |B(pi sqrt n/2)| = 0.0e+00  OK
+   m=3 n=100000: min sigma2/rho^2 on (0,rho_*] = 0.8698 (>=1/6: True), min sigma2 on [rho_*, pi sqrt n/2] = 0.2485 (>=c_*: True), symmetry err 1.3e-14, |B(pi sqrt n/2)| = 0.0e+00  OK
+   m=5 n=     3: min sigma2/rho^2 on (0,rho_*] = 0.6160 (>=1/6: True), min sigma2 on [rho_*, pi sqrt n/2] = 0.1760 (>=c_*: True), symmetry err 7.8e-16, |B(pi sqrt n/2)| = 1.2e-16  OK
+   m=5 n=     4: min sigma2/rho^2 on (0,rho_*] = 0.6824 (>=1/6: True), min sigma2 on [rho_*, pi sqrt n/2] = 0.1950 (>=c_*: True), symmetry err 1.2e-15, |B(pi sqrt n/2)| = 1.1e-32  OK
+   m=5 n=     5: min sigma2/rho^2 on (0,rho_*] = 0.7213 (>=1/6: True), min sigma2 on [rho_*, pi sqrt n/2] = 0.2061 (>=c_*: True), symmetry err 8.9e-16, |B(pi sqrt n/2)| = 9.2e-49  OK
+   m=5 n=     6: min sigma2/rho^2 on (0,rho_*] = 0.7468 (>=1/6: True), min sigma2 on [rho_*, pi sqrt n/2] = 0.2134 (>=c_*: True), symmetry err 1.6e-15, |B(pi sqrt n/2)| = 7.0e-65  OK
+   m=5 n=     8: min sigma2/rho^2 on (0,rho_*] = 0.7783 (>=1/6: True), min sigma2 on [rho_*, pi sqrt n/2] = 0.2224 (>=c_*: True), symmetry err 2.3e-15, |B(pi sqrt n/2)| = 3.7e-97  OK
+   m=5 n=    12: min sigma2/rho^2 on (0,rho_*] = 0.8093 (>=1/6: True), min sigma2 on [rho_*, pi sqrt n/2] = 0.2312 (>=c_*: True), symmetry err 2.3e-15, |B(pi sqrt n/2)| = 8.2e-162  OK
+   m=5 n=    20: min sigma2/rho^2 on (0,rho_*] = 0.8337 (>=1/6: True), min sigma2 on [rho_*, pi sqrt n/2] = 0.2382 (>=c_*: True), symmetry err 1.2e-15, |B(pi sqrt n/2)| = 2.8e-291  OK
+   m=5 n=    50: min sigma2/rho^2 on (0,rho_*] = 0.8555 (>=1/6: True), min sigma2 on [rho_*, pi sqrt n/2] = 0.2444 (>=c_*: True), symmetry err 1.2e-14, |B(pi sqrt n/2)| = 0.0e+00  OK
+   m=5 n=   200: min sigma2/rho^2 on (0,rho_*] = 0.8662 (>=1/6: True), min sigma2 on [rho_*, pi sqrt n/2] = 0.2475 (>=c_*: True), symmetry err 3.9e-14, |B(pi sqrt n/2)| = 0.0e+00  OK
+   m=5 n=  1000: min sigma2/rho^2 on (0,rho_*] = 0.8691 (>=1/6: True), min sigma2 on [rho_*, pi sqrt n/2] = 0.2483 (>=c_*: True), symmetry err 4.9e-14, |B(pi sqrt n/2)| = 0.0e+00  OK
+   m=5 n= 10000: min sigma2/rho^2 on (0,rho_*] = 0.8698 (>=1/6: True), min sigma2 on [rho_*, pi sqrt n/2] = 0.2485 (>=c_*: True), symmetry err 4.4e-15, |B(pi sqrt n/2)| = 0.0e+00  OK
+   m=5 n=100000: min sigma2/rho^2 on (0,rho_*] = 0.8698 (>=1/6: True), min sigma2 on [rho_*, pi sqrt n/2] = 0.2485 (>=c_*: True), symmetry err 1.3e-14, |B(pi sqrt n/2)| = 0.0e+00  OK
+(d) n= 3 (m=2, explicit basis, D=10): max |Cov_basis - Cov_ambient| = 4.4e-16; Var H11 = 2.333333 (3-2/n = 2.333333), Var H12 = 0.666667, Cov(H11, f) = -1.000000, Cov(H11, d_1 f) = -4.5e-17
+(d) n= 5 (m=2, explicit basis, D=21): max |Cov_basis - Cov_ambient| = 1.3e-15; Var H11 = 2.600000 (3-2/n = 2.600000), Var H12 = 0.800000, Cov(H11, f) = -1.000000, Cov(H11, d_1 f) = 4.0e-16
+(d) n= 9 (m=2, explicit basis, D=55): max |Cov_basis - Cov_ambient| = 4.3e-15; Var H11 = 2.777778 (3-2/n = 2.777778), Var H12 = 0.888889, Cov(H11, f) = -1.000000, Cov(H11, d_1 f) = 1.0e-16
+(d) n=14 (m=2, explicit basis, D=120): max |Cov_basis - Cov_ambient| = 6.7e-15; Var H11 = 2.857143 (3-2/n = 2.857143), Var H12 = 0.928571, Cov(H11, f) = -1.000000, Cov(H11, d_1 f) = -5.0e-16
+(e) high-precision small-rho behaviour (block formulas, mpmath)
+   m=2 n=    3: log-slope sigma_2 = [1.999 2.    2.   ] (expect 2); log-slope det S = [ 9.997 10.    10.   ] (expect 10)
+   m=2 n=   10: log-slope sigma_2 = [1.998 2.    2.   ] (expect 2); log-slope det S = [ 9.995 10.    10.   ] (expect 10)
+   m=2 n= 1000: log-slope sigma_2 = [1.998 2.    2.   ] (expect 2); log-slope det S = [ 9.994 10.    10.   ] (expect 10)
+   m=3 n=    3: log-slope sigma_2 = [1.999 2.    2.   ] (expect 2); log-slope det S = [11.996 12.    12.   ] (expect 12)
+   m=3 n=   10: log-slope sigma_2 = [1.998 2.    2.   ] (expect 2); log-slope det S = [11.993 12.    12.   ] (expect 12)
+   m=3 n= 1000: log-slope sigma_2 = [1.998 2.    2.   ] (expect 2); log-slope det S = [11.991 12.    12.   ] (expect 12)
+   m=4 n=    3: log-slope sigma_2 = [1.999 2.    2.   ] (expect 2); log-slope det S = [13.995 14.    14.   ] (expect 14)
+   m=4 n=   10: log-slope sigma_2 = [1.998 2.    2.   ] (expect 2); log-slope det S = [13.991 14.    14.   ] (expect 14)
+   m=4 n= 1000: log-slope sigma_2 = [1.998 2.    2.   ] (expect 2); log-slope det S = [13.989 14.    14.   ] (expect 14)

@@ -1,0 +1,32 @@
+s=1.2: rho_2(s)=1.839547  limit (1+rho^2)^(1/2)=2.093784  A=6.077589  b=2.710343  ring-kernel selftest err=1.2e-15
+  uniform sphere: max |R + A y|/A = 5.9e-12
+  eps=0.500 r0=6.767e-02: Lambda/A=1.90017 (at theta=1.224e-01; (1+rho^2)^(1/2)=2.09378)  |R(x_eps)|/A=3.04827 (1+rho^2=4.38393)  ratio=1.60421  normal-comp err on S=3.0e-16  refinement gain=0.0e+00
+  eps=0.250 r0=4.579e-03: Lambda/A=1.96780 (at theta=8.842e-03; (1+rho^2)^(1/2)=2.09378)  |R(x_eps)|/A=3.57263 (1+rho^2=4.38393)  ratio=1.81554  normal-comp err on S=3.5e-16  refinement gain=1.2e-05
+  eps=0.100 r0=4.540e-06: Lambda/A=2.03383 (at theta=8.886e-06; (1+rho^2)^(1/2)=2.09378)  |R(x_eps)|/A=4.02460 (1+rho^2=4.38393)  ratio=1.97883  normal-comp err on S=2.9e-16  refinement gain=2.0e-05
+  eps=0.050 r0=1.031e-10: Lambda/A=2.06219 (at theta=2.018e-10; (1+rho^2)^(1/2)=2.09378)  |R(x_eps)|/A=4.20110 (1+rho^2=4.38393)  ratio=2.03720  normal-comp err on S=2.9e-16  refinement gain=3.1e-05
+  eps=0.030 r0=1.001e-16: Lambda/A=2.07445 (at theta=1.953e-16; (1+rho^2)^(1/2)=2.09378)  |R(x_eps)|/A=4.27350 (1+rho^2=4.38393)  ratio=2.06007  normal-comp err on S=2.2e-16  refinement gain=3.9e-06
+  eps=0.020 r0=3.857e-24: Lambda/A=2.08077 (at theta=7.523e-24; (1+rho^2)^(1/2)=2.09378)  |R(x_eps)|/A=4.31007 (1+rho^2=4.38393)  ratio=2.07138  normal-comp err on S=2.9e-16  refinement gain=9.6e-06
+  eps=0.015 r0=1.672e-31: Lambda/A=2.08398 (at theta=3.274e-31; (1+rho^2)^(1/2)=2.09378)  |R(x_eps)|/A=4.32844 (1+rho^2=4.38393)  ratio=2.07701  normal-comp err on S=2.9e-16  refinement gain=3.5e-06
+s=1.5: rho_2(s)=2.622058  limit (1+rho^2)^(1/2)=2.806276  A=5.923844  b=7.650953  ring-kernel selftest err=2.4e-15
+  uniform sphere: max |R + A y|/A = 5.9e-16
+  eps=0.500 r0=6.767e-02: Lambda/A=3.19975 (at theta=1.255e-01; (1+rho^2)^(1/2)=2.80628)  |R(x_eps)|/A=5.16490 (1+rho^2=7.87519)  ratio=1.61416  normal-comp err on S=3.0e-16  refinement gain=2.6e-05
+  eps=0.250 r0=4.579e-03: Lambda/A=3.04027 (at theta=9.410e-03; (1+rho^2)^(1/2)=2.80628)  |R(x_eps)|/A=6.34844 (1+rho^2=7.87519)  ratio=2.08811  normal-comp err on S=2.6e-16  refinement gain=3.5e-05
+  eps=0.100 r0=4.540e-06: Lambda/A=2.89074 (at theta=9.503e-06; (1+rho^2)^(1/2)=2.80628)  |R(x_eps)|/A=7.17932 (1+rho^2=7.87519)  ratio=2.48356  normal-comp err on S=2.9e-16  refinement gain=2.3e-05
+  eps=0.050 r0=1.031e-10: Lambda/A=2.84597 (at theta=2.149e-10; (1+rho^2)^(1/2)=2.80628)  |R(x_eps)|/A=7.51786 (1+rho^2=7.87519)  ratio=2.64158  normal-comp err on S=2.2e-16  refinement gain=3.0e-05
+  eps=0.030 r0=1.001e-16: Lambda/A=2.82948 (at theta=2.095e-16; (1+rho^2)^(1/2)=2.80628)  |R(x_eps)|/A=7.65906 (1+rho^2=7.87519)  ratio=2.70688  normal-comp err on S=3.0e-16  refinement gain=5.6e-07
+  eps=0.020 r0=3.857e-24: Lambda/A=2.82154 (at theta=8.068e-24; (1+rho^2)^(1/2)=2.80628)  |R(x_eps)|/A=7.73052 (1+rho^2=7.87519)  ratio=2.73982  normal-comp err on S=3.7e-16  refinement gain=1.6e-05
+  eps=0.015 r0=1.672e-31: Lambda/A=2.81765 (at theta=3.486e-31; (1+rho^2)^(1/2)=2.80628)  |R(x_eps)|/A=7.76647 (1+rho^2=7.87519)  ratio=2.75637  normal-comp err on S=3.0e-16  refinement gain=1.1e-05
+s=1.8: rho_2(s)=5.661543  limit (1+rho^2)^(1/2)=5.749180  A=6.014571  b=50.049465  ring-kernel selftest err=3.0e-15
+  uniform sphere: max |R + A y|/A = 1.9e-14
+  eps=0.500 r0=6.767e-02: Lambda/A=12.85565 (at theta=1.404e-01; (1+rho^2)^(1/2)=5.74918)  |R(x_eps)|/A=19.43996 (1+rho^2=33.05307)  ratio=1.51217  normal-comp err on S=4.2e-16  refinement gain=1.9e-05
+  eps=0.250 r0=4.579e-03: Lambda/A=10.03954 (at theta=1.187e-02; (1+rho^2)^(1/2)=5.74918)  |R(x_eps)|/A=25.84220 (1+rho^2=33.05307)  ratio=2.57404  normal-comp err on S=4.0e-16  refinement gain=0.0e+00
+  eps=0.100 r0=4.540e-06: Lambda/A=7.49111 (at theta=1.243e-05; (1+rho^2)^(1/2)=5.74918)  |R(x_eps)|/A=29.91853 (1+rho^2=33.05307)  ratio=3.99387  normal-comp err on S=3.7e-16  refinement gain=2.8e-05
+  eps=0.050 r0=1.031e-10: Lambda/A=6.61388 (at theta=2.823e-10; (1+rho^2)^(1/2)=5.74918)  |R(x_eps)|/A=31.40571 (1+rho^2=33.05307)  ratio=4.74845  normal-comp err on S=3.7e-16  refinement gain=2.6e-06
+  eps=0.030 r0=1.001e-16: Lambda/A=6.26632 (at theta=2.732e-16; (1+rho^2)^(1/2)=5.74918)  |R(x_eps)|/A=32.04859 (1+rho^2=33.05307)  ratio=5.11442  normal-comp err on S=3.7e-16  refinement gain=2.5e-05
+  eps=0.020 r0=3.857e-24: Lambda/A=6.09334 (at theta=1.052e-23; (1+rho^2)^(1/2)=5.74918)  |R(x_eps)|/A=32.37989 (1+rho^2=33.05307)  ratio=5.31398  normal-comp err on S=4.4e-16  refinement gain=8.8e-08
+  eps=0.015 r0=1.672e-31: Lambda/A=6.00707 (at theta=4.577e-31; (1+rho^2)^(1/2)=5.74918)  |R(x_eps)|/A=32.54704 (1+rho^2=33.05307)  ratio=5.41812  normal-comp err on S=4.4e-16  refinement gain=4.6e-07
+NGL=24 repeat:
+s=1.8: rho_2(s)=5.661543  limit (1+rho^2)^(1/2)=5.749180  A=6.014571  b=50.049465  ring-kernel selftest err=2.8e-15
+  uniform sphere: max |R + A y|/A = 5.5e-14
+  eps=0.050 r0=1.031e-10: Lambda/A=6.61388 (at theta=2.823e-10; (1+rho^2)^(1/2)=5.74918)  |R(x_eps)|/A=31.40571 (1+rho^2=33.05307)  ratio=4.74845  normal-comp err on S=3.7e-16  refinement gain=2.6e-06
+  eps=0.020 r0=3.857e-24: Lambda/A=6.09334 (at theta=1.052e-23; (1+rho^2)^(1/2)=5.74918)  |R(x_eps)|/A=32.37989 (1+rho^2=33.05307)  ratio=5.31398  normal-comp err on S=3.0e-16  refinement gain=8.8e-08

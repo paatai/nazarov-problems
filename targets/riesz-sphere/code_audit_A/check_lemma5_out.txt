@@ -1,0 +1,30 @@
+== calibration with f = 1 (exact: R^s sigma = -B_s x; planar field from (I1), V from (I0)) ==
+s=1.25: sphere rel err 2.2e-16; planar rel err 1.1e-08
+s=1.75: sphere rel err 1.1e-16; planar rel err 2.4e-08
+s=1.25 vMF(k=4, generic axis):
+   mass rel err 1.6e-15; (5.1) max err/scale 1.1e-09; Lemma5(b) max rel err 1.7e-09; |x.R+U/2|/U 3.7e-15;
+   max |R2 nu|/(U+2|T|) = 0.4899 (<=1 claimed); max |R2 nu(xi)|/|R mu(Phi xi)| = 1.3509 (<= 2 sqrt2 = 2.8284 claimed)
+s=1.25 bump through N (C^3 edge, supp nu unbounded):
+   mass rel err 6.4e-11; (5.1) max err/scale 3.4e-08; Lemma5(b) max rel err 4.8e-08; |x.R+U/2|/U 5.7e-14;
+   max |R2 nu|/(U+2|T|) = 0.0996 (<=1 claimed); max |R2 nu(xi)|/|R mu(Phi xi)| = 0.2492 (<= 2 sqrt2 = 2.8284 claimed)
+s=1.25 vMF near N + bump near S-pole + equator bump:
+   mass rel err 5.1e-10; (5.1) max err/scale 4.1e-08; Lemma5(b) max rel err 6.0e-08; |x.R+U/2|/U 2.0e-14;
+   max |R2 nu|/(U+2|T|) = 0.4017 (<=1 claimed); max |R2 nu(xi)|/|R mu(Phi xi)| = 1.0962 (<= 2 sqrt2 = 2.8284 claimed)
+s=1.5 vMF(k=4, generic axis):
+   mass rel err 1.3e-13; (5.1) max err/scale 1.5e-09; Lemma5(b) max rel err 2.4e-09; |x.R+U/2|/U 4.4e-15;
+   max |R2 nu|/(U+2|T|) = 0.4985 (<=1 claimed); max |R2 nu(xi)|/|R mu(Phi xi)| = 1.3673 (<= 2 sqrt2 = 2.8284 claimed)
+s=1.5 bump through N (C^3 edge, supp nu unbounded):
+   mass rel err 6.6e-12; (5.1) max err/scale 4.2e-08; Lemma5(b) max rel err 6.1e-08; |x.R+U/2|/U 1.4e-14;
+   max |R2 nu|/(U+2|T|) = 0.0990 (<=1 claimed); max |R2 nu(xi)|/|R mu(Phi xi)| = 0.2480 (<= 2 sqrt2 = 2.8284 claimed)
+s=1.5 vMF near N + bump near S-pole + equator bump:
+   mass rel err 3.7e-10; (5.1) max err/scale 5.2e-08; Lemma5(b) max rel err 5.4e-08; |x.R+U/2|/U 7.1e-15;
+   max |R2 nu|/(U+2|T|) = 0.4632 (<=1 claimed); max |R2 nu(xi)|/|R mu(Phi xi)| = 1.2946 (<= 2 sqrt2 = 2.8284 claimed)
+s=1.75 vMF(k=4, generic axis):
+   mass rel err 6.5e-12; (5.1) max err/scale 1.9e-09; Lemma5(b) max rel err 3.3e-09; |x.R+U/2|/U 2.7e-15;
+   max |R2 nu|/(U+2|T|) = 0.5076 (<=1 claimed); max |R2 nu(xi)|/|R mu(Phi xi)| = 1.3840 (<= 2 sqrt2 = 2.8284 claimed)
+s=1.75 bump through N (C^3 edge, supp nu unbounded):
+   mass rel err 1.2e-09; (5.1) max err/scale 5.2e-08; Lemma5(b) max rel err 7.8e-08; |x.R+U/2|/U 2.9e-14;
+   max |R2 nu|/(U+2|T|) = 0.0985 (<=1 claimed); max |R2 nu(xi)|/|R mu(Phi xi)| = 0.2469 (<= 2 sqrt2 = 2.8284 claimed)
+s=1.75 vMF near N + bump near S-pole + equator bump:
+   mass rel err 4.8e-10; (5.1) max err/scale 6.4e-08; Lemma5(b) max rel err 6.9e-08; |x.R+U/2|/U 1.7e-14;
+   max |R2 nu|/(U+2|T|) = 0.5253 (<=1 claimed); max |R2 nu(xi)|/|R mu(Phi xi)| = 1.4856 (<= 2 sqrt2 = 2.8284 claimed)

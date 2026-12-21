@@ -1,0 +1,20 @@
+n = 400, arcs of length 1/sqrt(n) on one great circle, 20000 samples, grid mesh (1/sqrt n)/50
+single arc: mean = 0.3116 (Kac-Rice 1/pi = 0.3183); max observed = 2
+  P(Z >= 1) = 3.00e-01
+  P(Z >= 2) = 1.14e-02
+  P(Z >= 3) = 0.00e+00
+  P(Z >= 4) = 0.00e+00
+  P(Z >= 5) = 0.00e+00
+  E exp(0.5 Z) = 1.2070
+  E exp(1.0 Z) = 1.5690
+  E exp(2.0 Z) = 3.4545
+
+per-arc exponential moment L_k(theta) = (1/k) log E exp(theta sum_{e<k} Z_e)  [bounded in k <=> C^k behaviour]
+  D = 1, theta = 0.5: k=1: 0.1881  k=2: 0.1854  k=4: 0.1832  k=8: 0.1831  k=16: 0.1832
+  D = 1, theta = 1.0: k=1: 0.4504  k=2: 0.4302  k=4: 0.4207  k=8: 0.4181  k=16: 0.4166
+  D = 2, theta = 0.5: k=1: 0.1881  k=2: 0.1898  k=4: 0.1920  k=8: 0.1922  k=16: 0.1923
+  D = 2, theta = 1.0: k=1: 0.4504  k=2: 0.4560  k=4: 0.4588  k=8: 0.4601  k=16: 0.4643
+  D = 4, theta = 0.5: k=1: 0.1881  k=2: 0.1917  k=4: 0.1917  k=8: 0.1914  k=16: 0.1916
+  D = 4, theta = 1.0: k=1: 0.4504  k=2: 0.4584  k=4: 0.4599  k=8: 0.4569  k=16: 0.4711
+
+max over samples of sum of Z_e over 16 arcs (D = 1, i.e. an arc of length 16/sqrt n): 12 ; mean: 5.089 (Kac-Rice 16/pi = 5.093)

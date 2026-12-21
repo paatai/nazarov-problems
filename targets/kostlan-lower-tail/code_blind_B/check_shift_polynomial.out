@@ -1,0 +1,5 @@
+m=1 n= 11: max|h~ - closed form| = 6.11e-15; |c|^2 = 3.6249 <= 1/mu_n = 4.2522; samples with #zeros != 2: 0/200
+m=1 n= 21: max|h~ - closed form| = 5.55e-15; |c|^2 = 5.1805 <= 1/mu_n = 5.8122; samples with #zeros != 2: 0/200
+m=1 n= 41: max|h~ - closed form| = 1.64e-14; |c|^2 = 7.4401 <= 1/mu_n = 8.0742; samples with #zeros != 2: 0/200
+m=2 n= 11: max|h~ - closed form| = 6.66e-15; |c|^2 = 9.2930 <= 1/mu_n = 12.0000; samples with a meridian not crossing exactly once: 0/40
+m=2 n= 21: max|h~ - closed form| = 3.22e-15; |c|^2 = 18.2999 <= 1/mu_n = 22.0000; samples with a meridian not crossing exactly once: 0/40

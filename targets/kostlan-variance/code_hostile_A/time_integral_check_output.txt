@@ -1,0 +1,21 @@
+(1) J(rho) / [C1_m sigma_2^{-(m-1)/2}] (Lemma 5.4' claims <= 1) and rho^{m-1} J(rho) as rho -> 0
+   m=2 n=   3: max ratio = 0.187;  rho^(m-1) J at rho=1e-3, 1.3e-3, 1.7e-3: [1.6057 1.6057 1.6057]
+   m=2 n=  10: max ratio = 0.186;  rho^(m-1) J at rho=1e-3, 1.3e-3, 1.7e-3: [1.3819 1.3819 1.3819]
+   m=2 n=1000: max ratio = 0.186;  rho^(m-1) J at rho=1e-3, 1.3e-3, 1.7e-3: [1.3117 1.3117 1.3117]
+   m=2 n=  BF: max ratio = 0.186;  rho^(m-1) J at rho=1e-3, 1.3e-3, 1.7e-3: [1.311 1.311 1.311]
+   m=3 n=   3: max ratio = 0.132;  rho^(m-1) J at rho=1e-3, 1.3e-3, 1.7e-3: [1.1781 1.1781 1.1781]
+   m=3 n=  10: max ratio = 0.129;  rho^(m-1) J at rho=1e-3, 1.3e-3, 1.7e-3: [0.8727 0.8727 0.8727]
+   m=3 n=1000: max ratio = 0.128;  rho^(m-1) J at rho=1e-3, 1.3e-3, 1.7e-3: [0.7862 0.7862 0.7862]
+   m=3 n=  BF: max ratio = 0.129;  rho^(m-1) J at rho=1e-3, 1.3e-3, 1.7e-3: [0.7854 0.7854 0.7854]
+   m=4 n=   3: max ratio = 0.082;  rho^(m-1) J at rho=1e-3, 1.3e-3, 1.7e-3: [1.1006 1.1006 1.1006]
+   m=4 n=  10: max ratio = 0.080;  rho^(m-1) J at rho=1e-3, 1.3e-3, 1.7e-3: [0.7016 0.7016 0.7016]
+   m=4 n=1000: max ratio = 0.079;  rho^(m-1) J at rho=1e-3, 1.3e-3, 1.7e-3: [0.6 0.6 0.6]
+   m=4 n=  BF: max ratio = 0.080;  rho^(m-1) J at rho=1e-3, 1.3e-3, 1.7e-3: [0.5991 0.5991 0.5991]
+   m=6 n=   3: max ratio = 0.027;  rho^(m-1) J at rho=1e-3, 1.3e-3, 1.7e-3: [1.2043 1.2043 1.2043]
+   m=6 n=  10: max ratio = 0.027;  rho^(m-1) J at rho=1e-3, 1.3e-3, 1.7e-3: [0.5687 0.5687 0.5687]
+   m=6 n=1000: max ratio = 0.026;  rho^(m-1) J at rho=1e-3, 1.3e-3, 1.7e-3: [0.4381 0.4381 0.4381]
+   m=6 n=  BF: max ratio = 0.027;  rho^(m-1) J at rho=1e-3, 1.3e-3, 1.7e-3: [0.437 0.437 0.437]
+(2) V_n = n^{-m/2} iint |K| J dV dV
+   m=2: n=3: 307.05, n=10: 302.58, n=100: 307.44, n=BF: 308.20
+   m=3: n=3: 962.89, n=10: 996.06, n=100: 1068.05, n=BF: 1078.79
+   (integration in rho over [1e-7, min(14, pi sqrt(n)/2)]: |K| <= e^{-98} beyond 14, and rho^{m-1} J is bounded near 0, so both cut-offs are negligible)
