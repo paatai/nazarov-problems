@@ -12,17 +12,22 @@
   - It holds with exponent 2κ for every regular compact subset of a circle (Theorem B). This covers τ-Leja sequences on 𝕋 for every τ,
     finite unions of arcs, and uniformly perfect subsets of circles.
   - Leja sequences on 𝕋 ⊂ K ⊂ 𝔻̄ started at a ∈ 𝔻 have Λ_n = O(n^{(1+2κ_a)(1+|a|)/(1−|a|)}) (Theorem C).
-  - **Open:** polynomial growth for general regular (or uniformly perfect) K ⊂ ℂ. It is reduced to the separated complex Key Lemma
-    CKL_sep (Problem 9.1), whose next cases are two circles, analytic curves and τ-Leja sequences of the disc (Problems 9.2–9.4).
-  - **Not claimed:** polynomial growth for general regular K.
-  - The abstract, §1.4 and §9 all say this.
-- Paper: `main.tex` / `main.pdf`, **15 pp.**, titled "Polynomial Lebesgue constants for Leja points on circles and discs via a Möbius transfer".
+  - **Negative result (revision 2, §8):** the separated complex Key Lemma CKL_sep(τ;A,C) fails on the closed unit disc, hence on ℂ, for
+    every τ ∈ (0,1], A ≥ 0 and C > 0, without any hypothesis (Theorem 8.7). Binary Leja blocks with centre 0 on circles of radii 3^{k−L}
+    give I_1 = (2/3)^{L−1}2^{pL} with D/Δ = 2^p3^{L−1}; L = p gives I_1 ≥ exp(c(log(D/Δ))²) (Theorem 8.8). The stacks are not τ-Leja tails
+    once 3^{1−L} < τ (Remark 8.9), so the result does not decide Question 1.1.
+  - **Open:** polynomial growth for general regular (or uniformly perfect) K ⊂ ℂ. The reduction to CKL_sep is no longer available in the
+    plane; the remaining route through Lemma 2.2 is a Key Lemma restricted to τ-Leja configurations (Problem 10.1). Next cases of CKL_sep:
+    two circles and analytic curves (Problems 10.2, 10.3); τ-Leja sequences of the disc (Problem 10.4).
+  - **Not claimed:** polynomial growth for general regular K; that (P) holds on 𝔻̄; that CKL_sep is strictly stronger than (P).
+  - The abstract, §1.4, §8 and §10 all say this.
+- Paper: `main.tex` / `main.pdf`, **20 pp.**, titled "Polynomial Lebesgue constants for Leja points on circles and discs via a Möbius transfer".
   - Author line "Curated by Paata Ivanisvili" (amsart, `\NoCaseChange`). PDF Author is "Curated by Paata Ivanisvili", with Creator and
     Producer empty. hyperref is loaded with `hypertexnames=false`.
-  - Built with three pdflatex passes: no warnings, no undefined references, no over- or underfull boxes. The build ran in /tmp, so there are
-    no auxiliary files in the repository.
-  - The only mention of companies or software agents is the required last line before the bibliography. Pouchol's preprint is called "an
-    unrefereed 2026 preprint".
+  - Built with three pdflatex passes (revision 2 built with TZ=America/Los_Angeles): no warnings, no undefined references, no over- or
+    underfull boxes. The build ran in /tmp, so there are no auxiliary files in the repository.
+  - The only mentions of companies or software agents are the required last line before the bibliography and the required attribution
+    sentence that opens §8. Pouchol's preprint is called "an unrefereed 2026 preprint".
 - Written from `targets/leja-complex/` (`NOTE.md`, `AUDIT.md`, `constructor_A.md`, `audit_hostile.md`, `blind_reconstruction.md`,
   `blind_statements.md`) and the AN source.
   - Lemma 5.1, Proposition 5.2 and the constants of Theorem B follow the blind reconstruction (Lemma V, improved constants 16rD/Δ², 32r²/Δ²,
@@ -31,6 +36,9 @@
   - Theorem C uses the blind's sharper exponent 1/τ_a = (1+|a|)/(1−|a|). The constructor had 1 + 4|a|/(1−|a|²); that version was
     hostile-checked.
   - The Sudler part (Lemma 7.7, Proposition 7.8, the q = 3 example) follows the blind's L5 (Lemma Z, Proposition 5.1, elementary remark).
+  - §8 (revision 2) is written from `blind_reconstruction_B.md` (Lemmas 2.1, 2.2, 2.4, Corollary 2.5, Theorems 3.1, 4.1, §5.4, and its
+    "Errata after hostile audit C" for F1–F4), `audit_hostile_C.md` §10, `blind_reconstruction_B2.md` (τ-form of the block identity,
+    b ≥ 3, the b = 6/5 example), `audit_hostile_B.md` §5.5 and §8, and the last two sections of `AUDIT.md`.
   - Literature tags are those of `audit_hostile.md`:
     - The Möbius distance identity is KNOWN (classical); its one-signed use for the AN ratio is new as far as we can tell.
     - The polynomial bounds for τ-Leja on 𝕋, arcs, unions of arcs and Cantor subsets of circles, and for the disc with x_0 ∈ 𝔻∖{0}, are new
@@ -81,8 +89,19 @@ audits.
 | Prop 7.8 | Under (H): I_1(y) ≥ ρ^{z(q−1)}; q = F_m: ≥ ρ^{−1/2}q^{log ρ/(2 log φ)} | blind (Prop. 5.1), conditional on (H); explicit power BEYOND |
 | Remark 7.9 | (H) with ρ = ρ_H = min{P(−0.19), P(0.3)} ≈ 1.13 from Hauke (N ≥ 22: decomposition §2.2 with shifts (19)–(21), minorant (29) with (28) and Corollary 5(i), evaluation in the proof of (32), Thm 2(ii)); N ≤ 21 finite check | blind's reading; re-checked against the arXiv v1 text; computer-assisted part not re-verified |
 | Remark 7.10 | Numerics: log I_1 = 4.021, 6.247, 8.004, 8.882 at q−1 = 88, 986, 6764, 17710; ratio 0.89–0.91; Zeckendorf-optimal compositions; min P_N^{1/z(N)} = P_1 for N ≤ 10⁵ | numerical evidence (reproduced by `code/checks.py`) |
-| §8, Table 1 | Lebesgue constants of discrete Leja/τ-Leja sequences; \|Q(a)\| ∈ [0.70, 7.55]; random checks of (3.1) and of the antipodal transfer | numerical evidence (`code/`) |
-| §9 | Problems 9.1–9.5 | open |
+| §8 (opening) | Pairing R_n = ∏ξ_j (8.1); I_τ ≥ τ⁻¹I_1; scale pairs; the canonical scale pair has the smallest D/Δ | verified (B Fact 1.3; audit C) |
+| Lemma 8.1 | \|ω_k\| ≤ 2^{σ_1(k)} on 𝔻̄ with equality at v_k (bit reversal); cited [Ch15, Thm 2.2], formula (2.4) v1 / (2.3) v2 | verified (B Lemma 2.1; F3 applied) |
+| Lemma 8.2 | I_τ(V_q) = τ⁻¹2^{σ_1(q−1)}; I_1(V_{2^p}) = 2^p | verified (B Lemma 2.2 for τ = 1; B2 Theorem 1.2 for all τ) |
+| Remark 8.3 | (0,v_0,v_1,…) is a Leja sequence of 𝔻̄ and Lemma 2.2 is an equality for it; separation from y_0 allows no bound without (H); V_{2^p} alone has D*/Δ* ≍ q (p ≥ 3) | verified (B Remark 2.3; "p ≥ 3" is the editor's precision: for p = 2, Δ* = 1) |
+| Lemma 8.4 | Stacking: (a) separation b^{1−L}min{d(w), 1−b⁻¹} over all pairs; (b) b ≥ 3 ⟹ I_1(Y) ≥ (1−b⁻¹)^{L−1}I_1(w)^L | verified (B Lemma 2.4; F4 applied) |
+| Remark 8.5 | b ≥ 3 used only in Step 3; b = 6/5, L = 3 example: ratio² = 286049569/1008189504 | B2 (exact computation, `code_blind_B2/check_U2.py` Part F); reproduced by the editor in scratch; not hostile-audited |
+| Cor 8.6 | Binary stacks: Y ⊂ 𝔻̄, separation 3^{1−L}2^{−p}, I_1 = (2/3)^{L−1}2^{pL}; canonical pair for L ≥ 2 | verified (B Corollary 2.5; F2 applied) |
+| Thm 8.7 | CKL_sep(τ;A,C) fails on 𝔻̄ (every set containing a closed disc) for all τ, A, C | verified (B Theorem 3.1; F1 applied to the remark after it) |
+| Thm 8.8 | L = p: I_1 = (2/3)^{p−1}2^{p²} ≥ exp(c(log(D/Δ))²), c = log2/(2(log6)²); also with D*/Δ*; I_1 ≥ exp((log2/8)(log q)²) | verified (B Theorem 4.1; c′ = log2/8 from audit C) |
+| Remark 8.9 | Scope: not τ-Leja tails once 3^{1−L} < τ; Leja sequences of the disc; on {0} ∪ L circles every exponent is ≥ L | verified ((1), (2): B §5.4; (3): B §5.2(iii), also B2 and `AUDIT.md`) |
+| §8, one sentence | Golden-ratio blocks on concentric circles also refute CKL_sep under (H) | verified (B Theorem 4.3; not reproduced) |
+| §9, Table 1 | Lebesgue constants of discrete Leja/τ-Leja sequences; \|Q(a)\| ∈ [0.70, 7.55]; random checks of (3.1) and of the antipodal transfer | numerical evidence (`code/`) |
+| §10 | Problems 10.1–10.5; Problem 10.1 is now a Key Lemma restricted to τ-Leja configurations | open |
 
 ## Statements beyond the verified list (each needs a blind check by the paper audits)
 1. Lemma 2.6, as written: Steps 1–4 (Joukowski comparison g_A ≤ g_E∘T, the bound g_{[−1,1]}(w) ≤ √(2 dist(w,[−1,1])) via the ellipse
@@ -107,6 +126,9 @@ audits.
     min_N P_N = P_1 (Theorem 2(ii)). Hence P_N(α) ≥ P_1(α)ρ_H^{z(N)−1} ≥ ρ_H^{z(N)} for N ≥ 22; the finite check covers N ≤ 21.
 12. Remark 5.4 (Cantor subset of an arc; bi-Lipschitz invariance with constant γℓ/L) and Remark 5.5 (conditional exponent (1+s)κ).
 13. Remark 2.5: the arithmetic 1 + 2γ* ≈ 2.261 and 1 + 4γ* ≈ 3.522 (conditional on [Po]).
+14. Remark 8.5 (revision 2): the b = 6/5, L = 3 example with ratio² = 286049569/1008189504, from B2's exact computation (reproduced by the
+    editor in scratch); not hostile-audited. Not used in any proof.
+15. Remark 8.3 (revision 2): the canonical pair of V_{2^p} alone is stated for p ≥ 3 (for p = 2 the adjacent chord √2 exceeds 1, so Δ* = 1).
 
 ## References
 Sixteen items.
@@ -140,6 +162,12 @@ Both scripts are single-threaded (numpy, mpmath) and each output file reproduces
   - |Q(a)|, Λ′ and Λ_n for disc Leja sequences started at a ∈ {0.3, 0.7, 0.9}.
 
 ## Status
-**FINAL** (passed two independent paper audits; both round-1 re-reviews PASS on main.tex md5 c2799049…, main.pdf md5 ae7d9cee…,
-15 pp.). All required changes of both audits are applied (see `REVISIONS.md`); novelty restricted to Leja and τ-Leja sequences, crediting
-Calvi–Phung and Irigoyen for conformal images of disc Leja sequences; Hauke-dependent statements conditional. Marked final 2026-12-07 13:22 PT.
+**REVISION 2 — PAPER AUDIT PENDING** (2026-12-20 23:27 PT). The verified negative answer to the former Problem 9.1 (CKL_sep fails on 𝔻̄ for
+every τ, A, C) is recorded in the new §8, with complete proofs, and Problem 10.1 is rewritten as a Key Lemma restricted to τ-Leja
+configurations (see `REVISIONS.md`, Round 2). Current files: main.tex md5 21b81314…, main.pdf md5 c0b04691…, 20 pp. The revision needs a
+paper audit, in particular of the transcription of §8 (F1–F4 applied), the Remark 8.5 example and the edited paragraphs of §§1, 7 and 10.
+
+Previous status: **FINAL** (passed two independent paper audits; both round-1 re-reviews PASS on main.tex md5 c2799049…, main.pdf md5
+ae7d9cee…, 15 pp.). All required changes of both audits are applied (see `REVISIONS.md`); novelty restricted to Leja and τ-Leja sequences,
+crediting Calvi–Phung and Irigoyen for conformal images of disc Leja sequences; Hauke-dependent statements conditional. Marked final
+2026-12-07 13:22 PT.

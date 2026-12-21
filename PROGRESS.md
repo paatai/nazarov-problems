@@ -1221,3 +1221,9 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   - rotation-invariant reflectionless measures vanish for 0 < s ≤ d−1.
   - Red → half if verified.
   - Fresh hostile audit A and blind A (brief `blind_statements_A.md`) launched.
+- 2026-12-20 23:29 PT — N162 paper revision 2 done (bc-4e2592b0).
+  - `paper/leja-complex/main.pdf` is now 20 pp., md5 c0b04691…; main.tex md5 21b81314…
+  - New §8 "The separated Key Lemma fails in the plane", which opens with the attribution sentence.
+  - prob:ckl is rewritten as a Key Lemma restricted to τ-Leja configurations; prob:disc and the localization remark are corrected;
+    the abstract and introduction are updated.
+  - STATUS: revision 2, paper audit pending. Two independent paper audits launched.
