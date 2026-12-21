@@ -54,8 +54,8 @@ extrema with tiny values, and for finite-range fields an exponential tail of the
 Kostlan's ensemble on $\mathbb S^m$, every $m\ge1$, the lower tail holds at the speed $n^{m/2}$, which is optimal along every sequence of degrees (the
 previous best speed was $n^{m/(m+2)}$; new for $m\ge2$ as far as we can tell), and for every $m\ge2$ the upper tail holds at speed $\sqrt n$, so
 the count concentrates at speed $\sqrt n$ in both directions, with components of diameter at least $\delta/\sqrt n$ at speed $n$ for $m=2$ and
-$n^{m/(2(m-1))}$ for $m\ge3$ (new as far as we can tell), while the upper tail at the natural speed $n^{m/2}$ and both tails for the trigonometric
-ensemble remain open; paper final for items (1)--(4) --- see the section \emph{Our progress} below.
+$n^{m/(2(m-1))}$ for $m\ge3$ (new as far as we can tell), while the upper tail at the natural speed $n^{m/2}$ remains open; for the trigonometric ensembles on $\mathbb T^m$, $m\ge2$ (cube and ball
+cutoffs), the lower tail holds at the optimal speed $L^m$ (new as far as we can tell), while the upper tail remains open; paper final for items (1)--(4) --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -131,7 +131,8 @@ kernels that are holomorphic in a tube with power decay, the upper tail holds at
 speed $R$ in both directions (in the plane also at speed $R^{1/\mathfrak s}$ for Gevrey kernels of order $\mathfrak s$); the upper tail at speed
 $R^m$ remains open. In part (b), Kostlan's
 ensemble on $\mathbb S^m$ satisfies the lower tail at the optimal speed $n^{m/2}$ for every $m\ge1$, and the upper tail at speed $\sqrt n$ for
-every $m\ge2$.} Let $W$ be white
+every $m\ge2$. For the trigonometric ensembles on $\mathbb T^m$, $m\ge2$ (cube and ball cutoffs), the lower tail holds at the optimal speed
+$L^m$.} Let $W$ be white
 noise on $\R^2$ (an isonormal Gaussian process on $L^2(\R^2)$) and $F=q*W$, i.e.\ $F(x)=W(q(x-\cdot))$, where
 \begin{itemize}
 \item[(W1)] $q\in C^3(\R^2)$ and $\partial^\alpha q\in L^2(\R^2)$ for every multi-index $\alpha$ with $|\alpha|\le3$;
@@ -249,6 +250,18 @@ Ce^{-cR^{m/(m-1)}}\qquad(R\ge R_0).
 \]
 For $m=2$ these are (5), (6) and (9). With (11), $\P\{|N_S(R;F)-\nu\operatorname{vol}(RS)|>\varepsilon\operatorname{vol}(RS)\}\le Ce^{-cR}$ for
 $R\ge R_0$: the count concentrates at speed $R$ in both directions, in every dimension.
+\item[(13)] \emph{Part (b): the lower tail for the trigonometric ensembles on the torus.} Let $m\ge2$, let $B$ be the cube $[-1,1]^m$ or the
+closed unit ball of $\R^m$, $\Lambda_L=\Z^m\cap LB$, $D=\#\Lambda_L$, and let
+$f_L(x)=D^{-1/2}\bigl(\xi_0+\sum_{k\in\Lambda_L^+}\sqrt2(\xi_k\cos k\cdot x+\eta_k\sin k\cdot x)\bigr)$ on $\mathbb T^m=\R^m/2\pi\Z^m$ with i.i.d.\
+$N(0,1)$ coefficients ($\Lambda_L^+$ contains one of $\pm k$ for each $k\in\Lambda_L\setminus\{0\}$); $N(f_L)$ is the number of connected
+components of $Z(f_L)$. Let $\nu_B$ be the Nazarov--Sodin constant of the stationary field on $\R^m$ with covariance
+$|B|^{-1}\int_Be^{i\lambda\cdot x}d\lambda$; then $\nu_B>0$ and $\E N(f_L)=(\nu_B+o(1))(2\pi L)^m$ \cite[Theorem~1 with Appendix~C.2; Theorem~3
+with \S2.1 for the cube]{NS16} (for the ball, the hypotheses of \cite[Theorem~3]{NS16} are checked in the same way). For every $\varepsilon>0$
+there are $c,C>0$, depending only on $m$, $B$ and $\varepsilon$, with
+\[
+\P\{N(f_L)<(\nu_B-\varepsilon)(2\pi L)^m\}\le Ce^{-cL^m}\qquad(L\ge1).
+\]
+The speed is optimal: for every $\varepsilon'>0$ there is $C'$ with $\P\{N(f_L)\le\varepsilon'(2\pi L)^m\}\ge e^{-C'L^m}$ for all $L\ge1$.
 \end{itemize}
 For the Bargmann--Fock field the previous lower-tail bounds were $e^{-c_0R}$ \cite[Theorem~1.4]{RV19} and $e^{-\gamma R}$ for every $\gamma>0$
 \cite[Corollary~1.6]{BMR20} (numbering of the arXiv versions).
@@ -313,6 +326,21 @@ $\delta$ the cells are not needed, and the facets limit the speed to $R^{m/(m-1)
 estimates on polydiscs inside the tube, so (11) gives the lower tail. Our blind reconstruction proved (12) independently by its own route
 (Jensen's formula on the edges, Taylor polynomials of adaptive degree and a minimal-face lemma), and proved that $N^{\ge\delta}_S(R;F)$ is
 measurable.
+(13): a smooth spectral cut-off $\chi$ ($\chi=1$ on $(1-\eta)B$, supported in $B$) splits $f_L=f_\chi+r$ into independent parts, and by
+Poisson summation $f_\chi(\cdot/L)$ is, up to a factor bounded above and below, the white-noise convolution $q^{\rm per}*W$ on the torus
+$\R^m/2\pi L\Z^m$, where $q$ is the inverse Fourier transform of $\chi$ and does not depend on $L$. The proof of (1) (in dimension $m$, with
+the tools of (8)) runs for $q^{\rm per}*W$: the covariance bounds for the periodized remainder, and hence the Borell--TIS step, are uniform in
+$L$. The boundary-shell remainder $r$, whose covariance has unbounded row sums, is handled by a Plancherel--P\'olya inequality: the sum over
+unit cubes of $\sup|r(\cdot/L)|^2$ is at most $4^m(2\pi L)^m\|r\|_2^2$, where $\|r\|_2^2=(2\pi)^{-m}\int_{\mathbb T^m}r^2$ is a weighted
+chi-square with mean $O(\eta)$, so $r$ is small on all but a small fraction of the tiles outside an event of probability $e^{-cD}$. The means of
+the truncated tile counts are bounded below uniformly in $L$ by an explicit spectral white-noise coupling of $f_L(\cdot/L)$ with the limit
+field. Our blind reconstruction found a shorter proof, the lower-deviation step of the concentration argument of \cite{NS09}: truncated counts
+of stable components in cubes of a fixed side survive perturbations that are small in sup norm on the cube; by Parseval and a Bernstein
+inequality, a perturbation of the coefficient vector of Euclidean norm $t\sqrt D$ is not small on at most $Ct^2(2\pi L)^m$ cubes; the mean
+bound gives a set of coefficient vectors of probability bounded below on which the truncated count is large; and Gaussian isoperimetry in
+$\R^D$, $D\asymp L^m$, gives $e^{-cD}$. No decay of the covariance is used. Optimality: shifting the constant coefficient by $t\sqrt D$ costs
+$e^{-t^2D}$ (Cameron--Martin), and by Morse theory the number of components of $\{f_L=-t\}$ is at most the number of critical points below
+$-t$, whose mean is $O(e^{-t^2/4}L^m)$ by a Kac--Rice bound, uniformly in $L$.
 
 \emph{Credit.} (1) is new as far as we can tell when the covariance is not compactly supported; for compactly supported covariances it follows
 from the block argument of \cite{RV19,BMR20} run at a fixed scale (see the credit for (11)). Its probabilistic scheme is the one-dimensional lower-tail argument of Basu, Dembo, Feldheim and
@@ -368,6 +396,15 @@ the best previous two-sided bound was polynomial (variance asymptotics \cite[The
 alone was known at speed $R^{2m/(m+2)}$ \cite[Corollary~1.6]{BMR20}. For covariances with $|K(x)|\le Ce^{-b|x|^\alpha}$, $\alpha\ge m/(m-1)$,
 the lower tail of \cite[Corollary~1.6]{BMR20}, at speed $R^{m\alpha/(m+\alpha)}\ge R$, also gives the two-sided statement. The mechanism is that
 of (5), (6), (9) and (10).
+(13) is new as far as we can tell: \cite[\S1.6.3]{NS16} state that exponential concentration could not be proved for the non-eigenfunction
+ensembles there, which include the trigonometric ensemble, and no lower-tail bound at any speed was found. Beliaev, Muirhead and Wigman
+\cite{BMW19} state that even their much weaker nodal lower concentration property is not known for band-limited ensembles, and conjecture it;
+on the flat torus the band-limited ensemble with $\alpha=0$ is the ball ensemble. For $m=1$ the number of roots concentrates exponentially
+\cite{NZ24}. No new method is claimed: the shorter proof is the lower-deviation step of \cite{NS09}. In the longer proof, new as far as we can
+tell are the smoothing of the spectral cut-off, which by Poisson summation turns the smooth part into white noise convolved with a Schwartz
+kernel independent of $L$ on $\R^m/2\pi L\Z^m$ (moving-average representations with a truncated kernel were used for band-limited ensembles on
+$\mathbb S^2$ in \cite[\S3.3]{MW26}, with the exact, slowly decaying kernel), the Plancherel--P\'olya control of the boundary shell, and the
+coupling for the means. The optimality statement is elementary.
 
 \noindent\emph{Still open:} the upper tail at speed $R^2$ for every planar field that is not an eigenfunction field, in particular Lemma~U for the
 Bargmann--Fock field, or the joint tail bound for local extrema with tiny values in (7); the upper tail at any exponential or stretched-exponential
@@ -378,7 +415,7 @@ to separated $k$-dimensional cubes, $2\le k\le m$, and for $N^{\ge\delta}_S$ fro
 and Gevrey kernels; in part (b), the upper tail
 for Kostlan's ensemble at the natural speed $n^{m/2}$ (proved in (10) for $N^{\ge\delta}$ when $m=2$; for $m\ge3$ it would follow for
 $N^{\ge\delta}$ from exponential joint tails for the component counts of the $k$-dimensional Kostlan ensemble in separated boxes of size
-$O(n^{-1/2})$, $2\le k\le m-1$, a Kostlan analogue of Lemma~U), and both tails for the trigonometric ensemble on the torus;
+$O(n^{-1/2})$, $2\le k\le m-1$, a Kostlan analogue of Lemma~U), and the upper tail for the trigonometric ensemble on the torus;
 the lower tail for long-range fields ($\beta\le m$ in (W2$_m$), where speed $R^m$ can fail, by (11)): the correct speed, which for the kernels
 $(1+|x|^2)^{-\beta/2}$, $\frac m2<\beta<m$, is at most $R^{2\beta-m}\log R$ by (11) (and $R^m/\log R$ for $\beta=m$); an explicit $c(\varepsilon)$ in (1).
 \end{quote}
@@ -387,7 +424,7 @@ The proofs in this section were generated using Grok Bot using Grok Build.
 
 {\raggedright
 Audit record: \texttt{targets/nodal-concentration-bf/AUDIT.md} (items (5)--(7): constructor B, hostile audit B and blind reconstruction B);
-item (8): \texttt{targets/kostlan-lower-tail/AUDIT.md}; item (9): \texttt{targets/analytic-upper-tail/AUDIT.md}; item (10): \texttt{targets/kostlan-upper-tail/AUDIT.md}; item (11): \texttt{targets/rm-lower-tail/AUDIT.md}; item (12): \texttt{targets/rm-upper-tail/AUDIT.md}.\\
+item (8): \texttt{targets/kostlan-lower-tail/AUDIT.md}; item (9): \texttt{targets/analytic-upper-tail/AUDIT.md}; item (10): \texttt{targets/kostlan-upper-tail/AUDIT.md}; item (11): \texttt{targets/rm-lower-tail/AUDIT.md}; item (12): \texttt{targets/rm-upper-tail/AUDIT.md}; item (13): \texttt{targets/trig-lower-tail/AUDIT.md}.\\
 Paper: Curated by Paata Ivanisvili, \emph{The lower tail of the number of nodal components of planar Gaussian fields at the optimal speed}
 (\texttt{paper/nodal-concentration-bf/main.pdf}, 15~pp.; paper final, passed two independent paper audits).\par}
 
@@ -425,6 +462,8 @@ arXiv:1812.10137.
 \bibitem{Anc20} M.~Ancona, \emph{Exponential rarefaction of maximal real algebraic hypersurfaces}, arXiv:2009.11951.
 \bibitem{Pit82} L.~D.~Pitt, \emph{Positively correlated normal variables are associated}, Ann.\ Probab.\ \textbf{10} (1982), no.~2,
 496--499.
+\bibitem{BMW19} D.~Beliaev, S.~Muirhead, I.~Wigman, \emph{Mean conservation of nodal volume and connectivity measures for Gaussian
+ensembles}, arXiv:1901.09000.
 \bibitem{MW26} S.~Muirhead, I.~Wigman, \emph{The giant component of excursion sets of spherical Gaussian ensembles: existence, uniqueness, and
 volume concentration}, Probab.\ Theory Related Fields \textbf{194} (2026), no.~3--4, 2099--2172, DOI 10.1007/s00440-025-01367-8;
 arXiv:2406.09659.

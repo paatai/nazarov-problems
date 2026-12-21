@@ -75,3 +75,74 @@ speed R^m for every stationary field on ℝ^m with a bounded, compactly supporte
   integrable, which is the case β > m.
 - This is being checked separately as `targets/ns09-lower-tail/`. Nothing recorded so far changes until that check is verified.
 - The verdict for this target waits for the hostile audit (bc-9817fdc6).
+
+## Hostile audit A (bc-9817fdc6; finished 07:02 PT)
+`audit_hostile_A.md` (md5 538db7ce…, 468 lines) and `code_audit_A/` (4 scripts with outputs, each < 5 kB). It audited
+`constructor_A.md` md5 711c5bd4… and re-checked at 06:58 PT that the file was unchanged. It opened no blind file and no in-flight
+folder.
+
+**Verdict: no mathematical error.**
+- VALID: Theorem A (m = 2 and m ≥ 3, cube and ball), Theorem B; Lemmas S, P, V, PP, X, G, C, M and U, Proposition T, R, Mo, KR
+  and CM; F1–F3; Lemma 1.1; T1–T7.
+- VALID WITH FIXES: the credit and the sheet text.
+
+**Priority checks:**
+- Poisson summation and c_L² = (2πL)^m/D are exact. f_χ and r are independent. Lemma V's finite range and stationarity are exact.
+- Lemma G is uniform in L for both cutoffs.
+- The boundary-shell remainder never enters Borell–TIS; it is handled only by Plancherel–Pólya and a chi-square bound.
+- NS16 checked against the source: Theorem 1 for convex S ∋ 0, (ρ4) via Appendix C.2, and tameness for both cutoffs (NS16
+  does not treat the ball).
+- Stage 2: every hypothesis of the Kostlan tools 8.4, 9.1–9.3 and 9.5 holds.
+- Theorem B: the Cameron–Martin cost, the Kac–Rice constant, and the Morse step N ≤ c_0 + c_{m−1} (exact sequence of the pair
+  plus Lefschetz duality) are right.
+
+**Required fixes (text only):**
+- F1: narrow the credit. Muirhead–Wigman (MW26, §3.3) already write band-limited ensembles on 𝕊² as white-noise moving
+  averages with a truncated kernel, and Poisson summation and Plancherel–Pólya are classical. New are the smoothing of the
+  spectral cut-off (an L-independent Schwartz kernel), the boundary-shell control and the coupling for the means.
+- F2: update the sheet's header paragraph and the Answer box, which still say that both trigonometric tails are open.
+
+**Optional:** O1–O6 (notation, the NS16 §1.4.1 citation, internal references, the normalized L² norm, a cross-reference, and the
+BMW19 remark).
+
+**Literature:** NEW AS FAR AS WE CAN TELL.
+- About 30 arXiv queries and 2 web searches; BMR20, McAuley, MW26, BMW19, Rozenshein and Lakshmi Priya were read at the relevant
+  passages.
+- Beliaev–Muirhead–Wigman (arXiv:1901.09000) state that even their weak nodal lower concentration is unknown for band-limited
+  ensembles, and conjecture it. The ball ensemble on the flat torus is their case α = 0.
+
+**Numerics (evidence only):** Poisson summation to 2e−11; the adversarial PP ratio is ≤ 0.162; no Morse violation in 1440 tests;
+the Kac–Rice margins are 20–100×; an independent marching-squares mean of 0.0045 (cube) and 0.0031–0.0035 (ball) matches the
+constructor.
+
+## Coordinator verdict (2026-12-21 07:10 PT)
+**VERIFIED: Theorem A (lower tail at speed L^m, every m ≥ 2, cube and ball cutoffs) and Theorem B (the speed is optimal).**
+
+**Both checks pass:**
+- the hostile audit found no mathematical error, with required fixes F1 and F2 to the text only;
+- the blind (level 1) found Y1–Y3 VALID with complete proofs of its own, by a different and shorter route, and Y4 NEW AS FAR AS
+  WE CAN TELL.
+
+The two literature checks and the constructor agree on novelty.
+
+**Records:**
+- N095 sheet item (13), the next free number (the constructor proposed (11)): the constructor's §12 statement.
+- Proof in brief: the constructor's text with O4 (the normalized L² norm), plus the blind's shorter route (the lower-deviation step
+  of NS09).
+- Credit, with F1 applied:
+  - new as far as we can tell (NS16 §1.6.3, and BMW19's conjecture of even weak lower concentration);
+  - no new method claimed, since the shorter proof is the lower-deviation step of NS09;
+  - the novelty of the longer proof narrowed, with MW26 §3.3 cited, as F1 asks.
+- F2: the header paragraph and the Answer box.
+- "Still open": only the upper tail of the trigonometric ensemble remains. Audit line, and the BMW19 bibitem (O6).
+- `problems.yaml` updated.
+
+**Not recorded:**
+- the blind's stronger P{N(f_L) = 0} ≥ e^{−C′L^m}, which only the blind checked;
+- the blind's Remark 4 (bounded spectral densities), which is under the separate credit check `targets/ns09-lower-tail/`.
+
+The constructor's file stays as written; its §10/§12 novelty wording is superseded by F1. O1–O3 and O5 concern only the
+constructor's file and are not applied. **Target closed.**
+
+If the trigonometric upper tail (`targets/trig-upper-tail/`) is verified, the header, Answer box and "Still open" will be
+merged with it.

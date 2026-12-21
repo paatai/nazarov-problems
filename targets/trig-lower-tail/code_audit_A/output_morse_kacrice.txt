@@ -1,0 +1,42 @@
+cube L=3 D=49 grid=144 samples=60: Euler-check failures=3, min|det Hess| at crit=1.03e+00
+   t=0.0  #(N_t > c0+c1)=0  #(N_t > #crit<-t)=0  #(N_t = c0+c1)=0  E#crit<-t / L^2=2.267  C_KR e^{-t^2/4}=48.97
+   t=0.5  #(N_t > c0+c1)=0  #(N_t > #crit<-t)=0  #(N_t = c0+c1)=1  E#crit<-t / L^2=1.613  C_KR e^{-t^2/4}=46.01
+   t=1.0  #(N_t > c0+c1)=0  #(N_t > #crit<-t)=0  #(N_t = c0+c1)=13  E#crit<-t / L^2=1.078  C_KR e^{-t^2/4}=38.14
+   t=1.5  #(N_t > c0+c1)=0  #(N_t > #crit<-t)=0  #(N_t = c0+c1)=44  E#crit<-t / L^2=0.630  C_KR e^{-t^2/4}=27.90
+   t=2.0  #(N_t > c0+c1)=0  #(N_t > #crit<-t)=0  #(N_t = c0+c1)=58  E#crit<-t / L^2=0.302  C_KR e^{-t^2/4}=18.02
+   t=2.5  #(N_t > c0+c1)=0  #(N_t > #crit<-t)=0  #(N_t = c0+c1)=59  E#crit<-t / L^2=0.128  C_KR e^{-t^2/4}=10.27
+cube L=5 D=121 grid=240 samples=40: Euler-check failures=1, min|det Hess| at crit=2.87e+00
+   t=0.0  #(N_t > c0+c1)=0  #(N_t > #crit<-t)=0  #(N_t = c0+c1)=0  E#crit<-t / L^2=2.102  C_KR e^{-t^2/4}=54.41
+   t=0.5  #(N_t > c0+c1)=0  #(N_t > #crit<-t)=0  #(N_t = c0+c1)=0  E#crit<-t / L^2=1.527  C_KR e^{-t^2/4}=51.12
+   t=1.0  #(N_t > c0+c1)=0  #(N_t > #crit<-t)=0  #(N_t = c0+c1)=0  E#crit<-t / L^2=0.994  C_KR e^{-t^2/4}=42.38
+   t=1.5  #(N_t > c0+c1)=0  #(N_t > #crit<-t)=0  #(N_t = c0+c1)=19  E#crit<-t / L^2=0.557  C_KR e^{-t^2/4}=31.00
+   t=2.0  #(N_t > c0+c1)=0  #(N_t > #crit<-t)=0  #(N_t = c0+c1)=32  E#crit<-t / L^2=0.292  C_KR e^{-t^2/4}=20.02
+   t=2.5  #(N_t > c0+c1)=0  #(N_t > #crit<-t)=0  #(N_t = c0+c1)=40  E#crit<-t / L^2=0.118  C_KR e^{-t^2/4}=11.41
+cube L=7 D=225 grid=336 samples=20: Euler-check failures=0, min|det Hess| at crit=8.95e+00
+   t=0.0  #(N_t > c0+c1)=0  #(N_t > #crit<-t)=0  #(N_t = c0+c1)=0  E#crit<-t / L^2=1.960  C_KR e^{-t^2/4}=57.13
+   t=0.5  #(N_t > c0+c1)=0  #(N_t > #crit<-t)=0  #(N_t = c0+c1)=0  E#crit<-t / L^2=1.390  C_KR e^{-t^2/4}=53.67
+   t=1.0  #(N_t > c0+c1)=0  #(N_t > #crit<-t)=0  #(N_t = c0+c1)=0  E#crit<-t / L^2=0.943  C_KR e^{-t^2/4}=44.50
+   t=1.5  #(N_t > c0+c1)=0  #(N_t > #crit<-t)=0  #(N_t = c0+c1)=5  E#crit<-t / L^2=0.560  C_KR e^{-t^2/4}=32.55
+   t=2.0  #(N_t > c0+c1)=0  #(N_t > #crit<-t)=0  #(N_t = c0+c1)=15  E#crit<-t / L^2=0.265  C_KR e^{-t^2/4}=21.02
+   t=2.5  #(N_t > c0+c1)=0  #(N_t > #crit<-t)=0  #(N_t = c0+c1)=20  E#crit<-t / L^2=0.088  C_KR e^{-t^2/4}=11.98
+ball L=3 D=29 grid=144 samples=60: Euler-check failures=0, min|det Hess| at crit=5.32e-01
+   t=0.0  #(N_t > c0+c1)=0  #(N_t > #crit<-t)=0  #(N_t = c0+c1)=0  E#crit<-t / L^2=1.243  C_KR e^{-t^2/4}=83.54
+   t=0.5  #(N_t > c0+c1)=0  #(N_t > #crit<-t)=0  #(N_t = c0+c1)=5  E#crit<-t / L^2=0.850  C_KR e^{-t^2/4}=78.48
+   t=1.0  #(N_t > c0+c1)=0  #(N_t > #crit<-t)=0  #(N_t = c0+c1)=27  E#crit<-t / L^2=0.602  C_KR e^{-t^2/4}=65.06
+   t=1.5  #(N_t > c0+c1)=0  #(N_t > #crit<-t)=0  #(N_t = c0+c1)=51  E#crit<-t / L^2=0.365  C_KR e^{-t^2/4}=47.60
+   t=2.0  #(N_t > c0+c1)=0  #(N_t > #crit<-t)=0  #(N_t = c0+c1)=59  E#crit<-t / L^2=0.181  C_KR e^{-t^2/4}=30.73
+   t=2.5  #(N_t > c0+c1)=0  #(N_t > #crit<-t)=0  #(N_t = c0+c1)=60  E#crit<-t / L^2=0.041  C_KR e^{-t^2/4}=17.51
+ball L=5 D=81 grid=240 samples=40: Euler-check failures=0, min|det Hess| at crit=8.53e-01
+   t=0.0  #(N_t > c0+c1)=0  #(N_t > #crit<-t)=0  #(N_t = c0+c1)=0  E#crit<-t / L^2=1.286  C_KR e^{-t^2/4}=83.79
+   t=0.5  #(N_t > c0+c1)=0  #(N_t > #crit<-t)=0  #(N_t = c0+c1)=0  E#crit<-t / L^2=0.903  C_KR e^{-t^2/4}=78.72
+   t=1.0  #(N_t > c0+c1)=0  #(N_t > #crit<-t)=0  #(N_t = c0+c1)=2  E#crit<-t / L^2=0.580  C_KR e^{-t^2/4}=65.26
+   t=1.5  #(N_t > c0+c1)=0  #(N_t > #crit<-t)=0  #(N_t = c0+c1)=29  E#crit<-t / L^2=0.363  C_KR e^{-t^2/4}=47.74
+   t=2.0  #(N_t > c0+c1)=0  #(N_t > #crit<-t)=0  #(N_t = c0+c1)=40  E#crit<-t / L^2=0.188  C_KR e^{-t^2/4}=30.83
+   t=2.5  #(N_t > c0+c1)=0  #(N_t > #crit<-t)=0  #(N_t = c0+c1)=40  E#crit<-t / L^2=0.073  C_KR e^{-t^2/4}=17.56
+ball L=7 D=149 grid=336 samples=20: Euler-check failures=0, min|det Hess| at crit=4.29e+00
+   t=0.0  #(N_t > c0+c1)=0  #(N_t > #crit<-t)=0  #(N_t = c0+c1)=0  E#crit<-t / L^2=1.167  C_KR e^{-t^2/4}=89.88
+   t=0.5  #(N_t > c0+c1)=0  #(N_t > #crit<-t)=0  #(N_t = c0+c1)=0  E#crit<-t / L^2=0.823  C_KR e^{-t^2/4}=84.44
+   t=1.0  #(N_t > c0+c1)=0  #(N_t > #crit<-t)=0  #(N_t = c0+c1)=0  E#crit<-t / L^2=0.570  C_KR e^{-t^2/4}=70.00
+   t=1.5  #(N_t > c0+c1)=0  #(N_t > #crit<-t)=0  #(N_t = c0+c1)=5  E#crit<-t / L^2=0.371  C_KR e^{-t^2/4}=51.21
+   t=2.0  #(N_t > c0+c1)=0  #(N_t > #crit<-t)=0  #(N_t = c0+c1)=18  E#crit<-t / L^2=0.176  C_KR e^{-t^2/4}=33.07
+   t=2.5  #(N_t > c0+c1)=0  #(N_t > #crit<-t)=0  #(N_t = c0+c1)=18  E#crit<-t / L^2=0.064  C_KR e^{-t^2/4}=18.84

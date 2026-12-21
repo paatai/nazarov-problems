@@ -1,0 +1,11 @@
+Lemma PP adversarial search (m=2): body, L, #unit cubes, D, max ratio found over offsets  [lemma: <= 1]
+  cube L=1.0  cubes=  36  D=  9  max ratio=0.1522
+  cube L=1.5  cubes=  81  D=  9  max ratio=0.1206
+  cube L=2.0  cubes= 144  D= 25  max ratio=0.1601
+  cube L=3.0  cubes= 324  D= 49  max ratio=0.1554
+  cube L=4.0  cubes= 625  D= 81  max ratio=0.1618
+  ball L=1.0  cubes=  36  D=  5  max ratio=0.1192
+  ball L=1.5  cubes=  81  D=  9  max ratio=0.1206
+  ball L=2.0  cubes= 144  D= 13  max ratio=0.1198
+  ball L=3.0  cubes= 324  D= 29  max ratio=0.1196
+  ball L=4.0  cubes= 625  D= 49  max ratio=0.1278

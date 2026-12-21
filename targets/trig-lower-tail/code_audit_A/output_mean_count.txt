@@ -1,0 +1,7 @@
+m=2: body, L, D, samples, grid, mean N/V_L, sd(N/V_L)*sqrt(V_L)
+  cube L= 5.0 D= 121 S= 60 G= 160  mean=0.00599  sd*sqrt(V)=0.0640
+  cube L= 8.0 D= 289 S= 40 G= 256  mean=0.00453  sd*sqrt(V)=0.0608
+  cube L=12.0 D= 625 S= 24 G= 384  mean=0.00450  sd*sqrt(V)=0.0758
+  ball L= 5.0 D=  81 S= 60 G= 160  mean=0.00405  sd*sqrt(V)=0.0540
+  ball L= 8.0 D= 197 S= 40 G= 256  mean=0.00346  sd*sqrt(V)=0.0472
+  ball L=12.0 D= 441 S= 24 G= 384  mean=0.00305  sd*sqrt(V)=0.0521
