@@ -108,3 +108,12 @@ polynomials of degree O(√n)); prob:sym reduces to a weighted Bernstein inequal
 E[g³Δg] ≤ k E g⁴ fails for k ≥ 2. Missing lemma (AML₄) (equivalent to prob:L1 at p = 4). (The constructor removed a bytecode cache it wrote into code_B.)
 Coordinator's decision (2026-12-10 06:21 PT, owner directive): modest results that do not change the status of N213 (PARTIAL (stronger)); recorded unaudited, no
 audit commissioned now.
+
+## Fourth pass (constructor D, continuation run; finished 2026-12-20 PT; `constructor_D.md`, md5 2739dd515fcc3e17ae91098b99dee4ba) — UNAUDITED; stopped by policy
+Target: Problem prob:L1 at p = 4 (or any p > 2 outside {2} ∪ (4ℕ+2)). **Not proved**, no counterexample. Claimed: [numerical] for n ≤ 14 the p = 4
+influence ratio never exceeds k/n; [proved] a barrier theorem (pointwise two-point inequalities plus the known Bernstein inequalities, applied to
+polynomials of g, cannot prove prob:L1 at any p ∈ (2, 6)), realised by high-degree functions on cubes, and a two-block modification that also
+satisfies L² Bernstein inequalities for Δ^ℓ, ℓ ≤ L. Coordinator's decision (2026-12-20 20:35 PT): the literature re-check (batch H2) moved
+N213 to UNCLEAR (an AI-produced note claims failure for 1 < p < 2; a primarily AI-generated preprint claims an almost linear rate for p ≥ 2), so
+under the project's policy the attack stopped and the constructor wrote up; recorded unaudited, no audit commissioned. The disk stays half (our
+verified partial results of the first and second passes are unchanged).

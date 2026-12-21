@@ -1025,3 +1025,9 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   second claimed proof), N202 (formalization-only and special-class claims). Dates normalized to Pacific time; the 33 sheets rebuilt
   in this run were rebuilt again in Pacific time (their "Status as of" line had shown the UTC date), and the Grok Build sentence was
   added to N031, N032, N047, N230, N234.
+- 2026-12-20 20:45 PT — Wave 3 launched: N177 deep proof check of the student preprint arXiv:2607.22306 (bc-0c55e125,
+  `catalog/recheck/second_check_N177.md`; the policy blocks attacks only on AI-claimed items, and N177 is UNCLEAR only because the
+  authors are students); N162 constructor B (bc-bdecf922, `targets/leja-complex/constructor_B.md`: the separated complex Key Lemma for
+  uniformly perfect sets, else new classes); N116 constructor F (bc-ced3458f, `targets/barker-larman-planar/constructor_F.md`: an exact
+  counterexample by Newton–Kantorovich in analytic norms from the certified near-solution). Not launched: N069 (needs the fold lemma
+  first; cannot move the disk), N227 and N194 (AI-assisted claims: not attacked under the policy), N032 (now UNCLEAR).
