@@ -1,0 +1,6 @@
+n=16 samples=4000 h=0.1 K=40 vertices=38402 D=153 seed=116: EN=5.422 (se 0.038), VarN=5.759 (se 0.136), VarN/n=0.3600 (se 0.0085), EN/(4 pi n)=0.02697, time=19s
+n=32 samples=4000 h=0.1 K=57 vertices=77978 D=561 seed=132: EN=9.016 (se 0.055), VarN=12.059 (se 0.285), VarN/n=0.3768 (se 0.0089), EN/(4 pi n)=0.02242, time=50s
+n=64 samples=3000 h=0.1 K=80 vertices=153602 D=2145 seed=164: EN=16.048 (se 0.088), VarN=23.192 (se 0.593), VarN/n=0.3624 (se 0.0093), EN/(4 pi n)=0.01995, time=192s
+n=32 samples=2000 h=0.07 K=81 vertices=157466 D=561 seed=232: EN=9.029 (se 0.078), VarN=12.117 (se 0.377), VarN/n=0.3787 (se 0.0118), EN/(4 pi n)=0.02245, time=64s
+n=32 samples=2000 h=0.14 K=41 vertices=40346 D=561 seed=332: EN=9.005 (se 0.076), VarN=11.582 (se 0.380), VarN/n=0.3619 (se 0.0119), EN/(4 pi n)=0.02239, time=12s
+n=128 samples=1500 h=0.1 K=114 vertices=311906 D=8385 seed=228: EN=30.072 (se 0.181), VarN=49.164 (se 1.778), VarN/n=0.3841 (se 0.0139), EN/(4 pi n)=0.01870, time=1034s

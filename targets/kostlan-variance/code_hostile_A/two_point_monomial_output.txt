@@ -1,0 +1,33 @@
+(1) spectrum of S from monomials vs closed form (Lemma 6.1); A = I check
+   m=2,3,4; n in 3..16; 7 distances each: max |spec(S) - closed form| = 6.6e-15, max |A - I| = 8.1e-15
+(2) one-point covariance of (f, grad f, Hess f) at p, and conditional law given U(p)=0
+   m=2 n= 3: Var H_aa=[2.33333333 2.33333333] (3-2/n=2.333333333333); Var H_ab=[0.66666667] (1-1/n=0.666666666667); Cov(H_aa,H_bb)=[1.]; Cov(H_aa,f)=[-1. -1.]; max|Cov(H,grad f)|=4.1e-16
+          given U(p)=0: Var H_aa=[1.33333333 1.33333333] (2(1-1/n)=1.333333333333); Var H_ab=[0.66666667]; Cov(H_aa,H_bb)=[-0.]; other covariances max 1.4e-16  -> sqrt(1-1/n) GOE
+   m=2 n= 5: Var H_aa=[2.6 2.6] (3-2/n=2.600000000000); Var H_ab=[0.8] (1-1/n=0.800000000000); Cov(H_aa,H_bb)=[1.]; Cov(H_aa,f)=[-1. -1.]; max|Cov(H,grad f)|=2.0e-16
+          given U(p)=0: Var H_aa=[1.6 1.6] (2(1-1/n)=1.600000000000); Var H_ab=[0.8]; Cov(H_aa,H_bb)=[0.]; other covariances max 1.3e-16  -> sqrt(1-1/n) GOE
+   m=2 n=10: Var H_aa=[2.8 2.8] (3-2/n=2.800000000000); Var H_ab=[0.9] (1-1/n=0.900000000000); Cov(H_aa,H_bb)=[1.]; Cov(H_aa,f)=[-1. -1.]; max|Cov(H,grad f)|=1.1e-15
+          given U(p)=0: Var H_aa=[1.8 1.8] (2(1-1/n)=1.800000000000); Var H_ab=[0.9]; Cov(H_aa,H_bb)=[0.]; other covariances max 7.1e-16  -> sqrt(1-1/n) GOE
+   m=2 n=16: Var H_aa=[2.875 2.875] (3-2/n=2.875000000000); Var H_ab=[0.9375] (1-1/n=0.937500000000); Cov(H_aa,H_bb)=[1.]; Cov(H_aa,f)=[-1. -1.]; max|Cov(H,grad f)|=6.9e-16
+          given U(p)=0: Var H_aa=[1.875 1.875] (2(1-1/n)=1.875000000000); Var H_ab=[0.9375]; Cov(H_aa,H_bb)=[0.]; other covariances max 1.0e-15  -> sqrt(1-1/n) GOE
+   m=3 n= 3: Var H_aa=[2.33333333 2.33333333 2.33333333] (3-2/n=2.333333333333); Var H_ab=[0.66666667 0.66666667 0.66666667] (1-1/n=0.666666666667); Cov(H_aa,H_bb)=[1. 1. 1.]; Cov(H_aa,f)=[-1. -1. -1.]; max|Cov(H,grad f)|=3.2e-16
+          given U(p)=0: Var H_aa=[1.33333333 1.33333333 1.33333333] (2(1-1/n)=1.333333333333); Var H_ab=[0.66666667 0.66666667 0.66666667]; Cov(H_aa,H_bb)=[ 0. -0. -0.]; other covariances max 2.5e-16  -> sqrt(1-1/n) GOE
+   m=3 n= 5: Var H_aa=[2.6 2.6 2.6] (3-2/n=2.600000000000); Var H_ab=[0.8 0.8 0.8] (1-1/n=0.800000000000); Cov(H_aa,H_bb)=[1. 1. 1.]; Cov(H_aa,f)=[-1. -1. -1.]; max|Cov(H,grad f)|=6.8e-16
+          given U(p)=0: Var H_aa=[1.6 1.6 1.6] (2(1-1/n)=1.600000000000); Var H_ab=[0.8 0.8 0.8]; Cov(H_aa,H_bb)=[0. 0. 0.]; other covariances max 6.2e-16  -> sqrt(1-1/n) GOE
+   m=3 n=10: Var H_aa=[2.8 2.8 2.8] (3-2/n=2.800000000000); Var H_ab=[0.9 0.9 0.9] (1-1/n=0.900000000000); Cov(H_aa,H_bb)=[1. 1. 1.]; Cov(H_aa,f)=[-1. -1. -1.]; max|Cov(H,grad f)|=7.7e-16
+          given U(p)=0: Var H_aa=[1.8 1.8 1.8] (2(1-1/n)=1.800000000000); Var H_ab=[0.9 0.9 0.9]; Cov(H_aa,H_bb)=[-0.  0.  0.]; other covariances max 1.1e-15  -> sqrt(1-1/n) GOE
+   m=3 n=16: Var H_aa=[2.875 2.875 2.875] (3-2/n=2.875000000000); Var H_ab=[0.9375 0.9375 0.9375] (1-1/n=0.937500000000); Cov(H_aa,H_bb)=[1. 1. 1.]; Cov(H_aa,f)=[-1. -1. -1.]; max|Cov(H,grad f)|=1.1e-15
+          given U(p)=0: Var H_aa=[1.875 1.875 1.875] (2(1-1/n)=1.875000000000); Var H_ab=[0.9375 0.9375 0.9375]; Cov(H_aa,H_bb)=[-0. -0. -0.]; other covariances max 5.9e-16  -> sqrt(1-1/n) GOE
+(3) smallest singular value of [M(p); M(q)] (2m+2 rows), i.e. sqrt(lambda_min(Sigma_1)); positive = (ND_n)
+   m=2 n= 3: min singular value over 13 distances in [0.2, pi sqrt(n)-0.2] = 5.461e-04
+   m=2 n= 4: min singular value over 13 distances in [0.2, pi sqrt(n)-0.2] = 7.088e-04
+   m=2 n= 5: min singular value over 13 distances in [0.2, pi sqrt(n)-0.2] = 8.016e-04
+   m=2 n= 6: min singular value over 13 distances in [0.2, pi sqrt(n)-0.2] = 8.620e-04
+   m=2 n= 8: min singular value over 13 distances in [0.2, pi sqrt(n)-0.2] = 9.365e-04
+   m=2 n=12: min singular value over 13 distances in [0.2, pi sqrt(n)-0.2] = 1.010e-03
+   m=3 n= 3: min singular value over 13 distances in [0.2, pi sqrt(n)-0.2] = 5.461e-04
+   m=3 n= 4: min singular value over 13 distances in [0.2, pi sqrt(n)-0.2] = 7.088e-04
+   m=3 n= 5: min singular value over 13 distances in [0.2, pi sqrt(n)-0.2] = 8.016e-04
+   m=3 n= 6: min singular value over 13 distances in [0.2, pi sqrt(n)-0.2] = 8.620e-04
+   m=3 n= 8: min singular value over 13 distances in [0.2, pi sqrt(n)-0.2] = 9.365e-04
+   m=3 n=12: min singular value over 13 distances in [0.2, pi sqrt(n)-0.2] = 1.010e-03
+   control n=2, m=2 at rho = pi sqrt(n)/2: D=6 = 2m+2, singular values [1.414214 1.       1.       1.       1.       0.      ] (rank 5 < 6: (ND_n) fails for n=2, as expected)
