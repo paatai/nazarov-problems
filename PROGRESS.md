@@ -1368,4 +1368,14 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   - Lower bound: a deterministic robust star of radius up to √N/3, which beats the planned ½N² log N, then a small ball.
   - Hostile audit A (bc-9942a56a) and blind A (bc-1392fc9b, brief `blind_statements_A.md`, G1–G6) launched. Running: 13
     workers.
+- 2026-12-21 01:27 PT — **N180 constructor B (bc-778eef81) reports PROVED, direction (ii):** for any bounded self-adjoint A and
+  sup‖D𝒢‖ ≤ γ < 1:
+  - 𝒢 ∈ C¹ gives x′ ∈ L^p_loc for all p < ∞;
+  - 𝒢 ∈ C^{1,α} gives x ∈ C¹, hence locally Lipschitz.
+
+  So the open item "non-Lipschitz examples with 𝒢 ∈ C^{1,α}" has a negative answer, and the verified C¹ example (v) is
+  sharp. Also H¹_loc for all Lipschitz γ < 1, where NZ has γ ≤ 1/4.
+  - Hostile audit B (bc-f579f63e) and blind B (bc-47166326, brief `blind_statements_B.md`, D1–D5) launched.
+  - Leja revision 3.2 amended in place (a further commit): ε₂ ≪ 1 (an L = 2 gap found by the reviser), "can fail", and
+    the level index renamed to ℓ. Both paper auditors were asked to confirm.
 
