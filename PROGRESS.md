@@ -1830,7 +1830,6 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   - constructors: N196 tricosm/hexacosm (due 10:30 PT), Kostlan variance limit version 2 (N094 item (6)), the three tenth-pass
     constructors (due 11:15 PT), and a bookkeeping note for the real algebraic variance (N094 item (5)), whose version 2 the auditor
     confirmed at 07:57 PT.
-\n
 - 2026-12-21 08:15 PT — **Credit check delivered (N095), sent to checks.** The lower-deviation half of Nazarov–Sodin's 2009
   argument works for general stationary fields without its exceptional set. One counts only components "witnessed" by a set on whose
   boundary |F| > μ and inside which F changes sign; such components survive every perturbation of sup norm at most μ. Then one
