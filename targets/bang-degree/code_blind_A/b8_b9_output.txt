@@ -1,0 +1,39 @@
+identity 2^j T_d^(j)(1)/j! = 4^j d/(d+j) C(d+j,2j): verified exactly for d <= 40; numpy check d <= 20
+V. A. Markov on [0,1], 400 random polynomials of degree <= 10: max ratio = 0.9746 (theorem: <= 1)
+
+B8, A = j/r: Lambda(d) vs 2 asinh(sqrt r) d, and N_A(e^{-Lambda}) vs e^{e/r} 2 asinh(sqrt r) d
+ r | d | Lambda | (2asinh(sqrt r)d - Lambda)/log d | N_A(e^-Lambda) | N/(e^{e/r} 2asinh d) | (N e^{-e/r} - 2asinh d)/log d
+0.25 | 10 | 7.67 | 0.848 | 395840 | 0.77986 | -0.920
+0.25 | 100 | 93.18 | 0.664 | 4931202 | 0.97151 | -0.595
+0.25 | 1000 | 958.22 | 0.609 | 50551183 | 0.99592 | -0.568
+0.25 | 10000 | 9618.88 | 0.582 | 507278601 | 0.99940 | -0.623
+0.25 | 100000 | 96235.86 | 0.565 | 5075449377 | 0.99993 | -0.596
+1.0 | 10 | 15.70 | 0.839 | 234 | 0.87597 | -0.949
+1.0 | 100 | 173.22 | 0.663 | 2628 | 0.98379 | -0.621
+1.0 | 1000 | 1758.55 | 0.608 | 26648 | 0.99756 | -0.622
+1.0 | 10000 | 17622.12 | 0.581 | 267055 | 0.99971 | -0.547
+1.0 | 100000 | 176268.22 | 0.565 | 2671218 | 0.99996 | -0.546
+4.0 | 10 | 27.26 | 0.702 | 53 | 0.93037 | -0.873
+4.0 | 100 | 286.02 | 0.589 | 564 | 0.99005 | -0.624
+4.0 | 1000 | 2883.41 | 0.559 | 5688 | 0.99848 | -0.636
+4.0 | 10000 | 28867.70 | 0.544 | 56955 | 0.99979 | -0.645
+4.0 | 100000 | 288720.93 | 0.535 | 569653 | 0.99998 | -0.627
+
+B9: e^{e/r} m - 1 <= N_{j/r}(e^{-L}) < e^{e/r}(m+1)
+r = 0.1: inequalities hold for all 306 values of m: True; min slack lower 319387551744.000, upper 280128765432.494
+r = 0.3: inequalities hold for all 306 values of m: True; min slack lower 4305.624, upper 3778.237
+r = 1.0: inequalities hold for all 306 values of m: True; min slack lower 7.084, upper 7.154
+r = 3.0: inequalities hold for all 306 values of m: True; min slack lower 0.739, upper 1.739
+r = 10.0: inequalities hold for all 306 values of m: True; min slack lower 0.157, upper 1.158
+
+B8, A = j log(j+e): Lambda(d) <= d log 16 and log Lambda / log d
+d = 10: Lambda = 11.95, Lambda/(d log 16) = 0.4312, log Lambda/log d = 1.0775, argmax j/d = 0.6000
+d = 100: Lambda = 106.4, Lambda/(d log 16) = 0.3837, log Lambda/log d = 1.0134, argmax j/d = 0.4500
+d = 1000: Lambda = 869.5, Lambda/(d log 16) = 0.3136, log Lambda/log d = 0.9798, argmax j/d = 0.3790
+d = 10000: Lambda = 7356, Lambda/(d log 16) = 0.2653, log Lambda/log d = 0.9667, argmax j/d = 0.3314
+d = 100000: Lambda = 6.459e+04, Lambda/(d log 16) = 0.2329, log Lambda/log d = 0.9620, argmax j/d = 0.2975
+d = 1000000: Lambda = 5.819e+05, Lambda/(d log 16) = 0.2099, log Lambda/log d = 0.9608, argmax j/d = 0.2720
+
+real	0m1.847s
+user	0m2.741s
+sys	0m0.452s

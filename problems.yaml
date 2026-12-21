@@ -3354,7 +3354,18 @@ problems:
   year: 2002
   literature_status: UNCLEAR
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — answered under the two natural normalizations (the source fixes none): the largest Bang degree of a real polynomial of degree ≤ d with ‖P‖_{C_A} = 1 is exactly N_A(e^{−Λ_A(d)}), attained by a rescaled Chebyshev polynomial (V. A. Markov), which is e^{e/r}(2 arcsinh(√r) d + O(log d)) in the Cauchy class and d^{e^e+o(1)} for j log j; for f analytic with ‖f‖_G = 1 on the r-neighbourhood G, e^{e/r}⌊𝔅_f⌋ − 1 ≤ 𝔫_f < e^{e/r}(⌊𝔅_f⌋ + 1). Elementary'
+  progress: full
+  result: solved
+  target: bang-degree
+  short_title: Bang degree of polynomials and analytic functions
+  keywords:
+  - Bang degree
+  - polynomials
+  - Chebyshev polynomials
+  - Markov inequality
+  - Bernstein degree
+  recorded: '2026-12-21 00:48 PT'
   openness_file: catalog/openness/E1_uncertainty.md
   status_refs:
   - label: A. Rainer, arXiv preprint (2026) — Bang-degree variant; says the analogy with polynomial degree is limited (no bound by the degree)
@@ -3388,7 +3399,18 @@ problems:
   year: 2002
   literature_status: UNCLEAR
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: answered under the natural reading when A(j)/j is bounded or tends to ∞. Under a real-analytic diffeomorphism φ the Bang degree is invariant exactly up to the change of threshold e ↦ κe, κ = max|φ′| (sharp in both directions when A(j)/j → ∞); a linear bound holds in some admissible class iff sup A(j)/j < ∞ (yes for analytic-type classes, no for every quasianalytic class with A(j)/j → ∞ and φ not affine). For A(j) = j log j the sharp exponent is exp(e(κ−1)). Open: classes with A(j)/j unbounded but liminf A(j)/j < ∞'
+  progress: partial
+  result: partial
+  target: bang-degree
+  short_title: Bang degree under real-analytic changes of variable
+  keywords:
+  - Bang degree
+  - quasianalytic classes
+  - Denjoy–Carleman classes
+  - composition
+  - change of variables
+  recorded: '2026-12-21 00:48 PT'
   openness_file: catalog/openness/E1_uncertainty.md
 - id: N146
   slug: level-sets-of-logarithmic-potentials-and-the-ide

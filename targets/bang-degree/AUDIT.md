@@ -86,3 +86,56 @@ audited file is constructor_A.md md5 4c717c82… (v4, 610 lines), unchanged. The
   bounds…".
 
 **Status:** passes, with F1–F4 to be applied in the recorded statements. The verdict waits for blind A (bc-8140629d).
+
+## Blind reconstruction A (2026-12-21 00:46 PT)
+`blind_reconstruction_A.md` (md5 40bba7c2…, 438 lines) and `code_blind_A/` (4 scripts with outputs), by bc-8140629d,
+from the brief `blind_statements_A.md` (claims B1–B10). Its reading stayed within the brief.
+
+**Verdicts:**
+- **B1 VALID** (analytic type: a linear bound).
+- **B2 VALID** (upper threshold (κ+δ)e, by Faà di Bruno with a saddle-point bound on the Bell polynomials).
+- **B3 VALID**, by a new proof, independent of the constructor's Lemma 4.12. P_j(λ) = Q_j(iλa), with Q_j monic; Jensen's
+  formula bounds the large zeros, and a Chebyshev argument works on the window [(1−η)A(j), A(j)].
+- **B4 VALID**, with an explicit sharp R_L.
+- **B5, B6 and B7 VALID:** the lower threshold κe, the dichotomy, and j log j with γ = exp(e(κ−1)).
+- **B8 VALID** (N143(a): V. A. Markov plus entropy bounds; Λ = 2 arcsinh(√r)·d + O(log d)).
+- **B9 VALID** (N143(b)).
+- **B10(b) VALID** (the derivative rule: Rainer's shift rule plus ‖f‖ ≤ ‖f′‖).
+- **B10(a) NOT RECONSTRUCTED as stated** (the product rule, Proposition 5.4).
+  - (i) As printed, NSV Theorem B fails at 𝔫_f = 0. This agrees with hostile F1, by another example.
+  - (ii) NSV's proof of Theorem B covers only integer log(1/‖f‖), i.e. the ceiling degree. Claim 4.10 uses
+    min B_f > e^{−𝔫_f−1} from Cor. 2.3, and that intermediate claim fails for A ≡ 1/e, f = 0.99e^{−2}(1+x+x²/2).
+  - With the ceiling degree, B10(a) is VALID (C_γ = 1 + 4 log(16e^{4+γ})). With the floor degree it is VALID in the Cauchy
+    class (linear).
+  - The floor and ceiling degrees are not comparable uniformly in γ. No counterexample to B10(a) was found.
+- **Reading of N145:** without log-convexity the bound is trivial (C = 1, C′ = 2). With it, B6 gives the dichotomy.
+- **Literature:** no printed lower bound for the Bang degree under a change of variables, and none of B1–B10 in print. B9
+  is a sharper form of Rainer arXiv:2606.08183 Prop. A.1. B10(b) is Lemma 2.8 there plus one line.
+- **Weakest point, by its own account:** B3, its own argument, which converges very slowly.
+
+## Coordinator verdict (2026-12-21 00:46 PT)
+**N145: VERIFIED — red → half.**
+- B1–B7 pass both checks. The hostile audit passed Theorems 4.8 and 4.13 and Lemmas 4.7 and 4.12 (F2 and F4 are wording),
+  and the blind reproved them, B3 by a different method.
+- Recorded:
+  - the dichotomy for A(j)/j bounded or tending to ∞;
+  - the sharp threshold e ↦ κe;
+  - the j log j exponent in the corrected F2 form.
+- Open: quasianalytic classes with A(j)/j unbounded but liminf A(j)/j < ∞.
+
+**N143: VERIFIED — red → green**, under the two natural normalizations (the source fixes none).
+- B8 and B9 pass both checks (F3 is a citation fix).
+- Recorded:
+  - the exact maximum of 𝔫_P over deg P ≤ d with ‖P‖_{C_A} = 1, attained by Chebyshev, with the Cauchy and j log j
+    asymptotics;
+  - the two-sided bound in terms of the Bernstein degree.
+- The asymptotic for j log j log log (Corollary 5.2(c)) was checked by the hostile audit only, and is not recorded.
+- Novelty is low (elementary consequences of V. A. Markov's inequality and the definition), but the question is answered
+  under both natural normalizations. This is the reason for a full rather than a partial disk.
+- Credit: Rainer 2023 §6.1 (bounds for his variant with an adapted weight) and Rainer 2026 Prop. A.1.
+
+**N144: PENDING.**
+- B10(b) (the derivative rule) passes both checks.
+- The product rule passes the hostile audit (with F1), but the blind reconstructs it only in the Cauchy class, or with the
+  ceiling degree, and disputes NSV's proof of Theorem B for the floor degree.
+- The hostile auditor (bc-c4c28f54) was asked to adjudicate. N144 is recorded after the adjudication.

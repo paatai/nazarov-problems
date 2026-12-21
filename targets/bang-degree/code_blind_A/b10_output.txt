@@ -1,0 +1,13 @@
+1. f = 0.8+0.1x in C_(1/e): |f'| = 0.1 <= e^-1 = 0.368; L_f = 0.1054, n_f = 0; ||f||_[0,1] = 0.90 > ||f||_[0,1/2] = 0.85
+2. f = 0.99e^-2(1+x+x^2/2): in C_(1/e): True; L_f = 1.0938; floor degree = 1, ceiling degree = 2; B_f(0) = 0.13398 vs e^(-n_f-1) = 0.13534; min_[0,1] f / max f = 0.400
+3. A(1)=A(2)=0.3, A(j)=0.3(j/2)^3 (2<=j<=J), A(j)=A(J) j/J (j>=J); f = e^{-3/2} (L_f = 1.5)
+   (8/0.3)(zeta(3)-9/8) = 2.0549 < e
+   J = 10: floor degree = 1, ceiling degree = 198, gamma (piecewise linear extension) = 4.750
+   J = 50: floor degree = 1, ceiling degree = >1e7, gamma (piecewise linear extension) = 4.750
+   J = 200: floor degree = 1, ceiling degree = >1e7, gamma (piecewise linear extension) = 4.750
+   J = 1000: floor degree = 1, ceiling degree = >1e7, gamma (piecewise linear extension) = 4.750
+4. Cauchy class: max ceiling/(floor+1) over the grid = 3.000 (bound used: 2e = 5.437)
+
+real	0m6.673s
+user	0m6.669s
+sys	0m0.004s

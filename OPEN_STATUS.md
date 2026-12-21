@@ -8,7 +8,7 @@ Compiled by `scripts/build_open_status.py` from `catalog/openness/*.md`.
 Counts: STILL OPEN: 112, PARTIALLY SOLVED: 45, UNCLEAR: 47, SOLVED: 52 (total 256).
 
 The column "Our progress" is not a literature verdict: it lists our verified attacks (hostile audit and blind reconstruction,
-recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 121 catalogued problems have one. Details are in the problem sheets.
+recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 123 catalogued problems have one. Details are in the problem sheets.
 
 ## Summary
 
@@ -177,9 +177,9 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 121 catalogu
 | P009-Q2 | is the strong (A_{p,0}) condition sufficient for anything when dim E = ∞? | UNCLEAR | — |
 | P017 | (note; no catalogued question): open remarks in the 1995 preprint of the complete Turán lemma on 𝕋 | UNCLEAR | — |
 | P018-Q2 | is solvability of the (interpreted) Bellman equation necessary or sufficient? | UNCLEAR | — |
-| P022-Q1 | Bounding the Bang degree by the degree or by the Bernstein degree | UNCLEAR | — |
+| P022-Q1 | Bounding the Bang degree by the degree or by the Bernstein degree | UNCLEAR | N143: answered |
 | P022-Q2 | Calculus of the Bang degree | UNCLEAR | — |
-| P022-Q3 | Invariance of the Bang degree under real-analytic diffeomorphisms | UNCLEAR | — |
+| P022-Q3 | Invariance of the Bang degree under real-analytic diffeomorphisms | UNCLEAR | N145: partial |
 | P024-Q1 | operators that almost intertwine two singular unitary operators | UNCLEAR | — |
 | P026-Q2 | Disc version with capacity | UNCLEAR | N147: partial |
 | P026-Q3 | Constructive proof and sharp quantitative form of Beurling's theorem | UNCLEAR | — |
@@ -1386,6 +1386,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 121 catalogu
   - WebSearch "Bang degree quasianalytic Remez inequality polynomial degree" (5, paraphrased).
 - Attack assessment: precision=vague; tractability in a 2-day intense effort=medium (once a sharp version is formulated); key difficulty=the problem must first be made precise (class, normalization);
   suggested angle=fix the Cauchy-class normalization of (ii) and ask for the optimal K(r) in 𝔫_P ≤ K(r)·deg P, testing Chebyshev polynomials as extremals.
+- Our progress (verified, from `problems.yaml`): N143 — answered; see [sheet](problems/N143-bounding-the-bang-degree-by-the-degree-or-by-the/problem.pdf), `targets/bang-degree/AUDIT.md`.
 
 ### P022-Q2: Calculus of the Bang degree
 - Statement: Estimate 𝔫_{f+g}, 𝔫_{fg}, 𝔫_{f/g} and 𝔫_{f′} in terms of 𝔫_f and 𝔫_g, for f and g in a fixed (or modified) Denjoy–Carleman class.
@@ -1409,6 +1410,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 121 catalogu
 - Searches done (all 2026-12-06): as for P022-Q1.
 - Attack assessment: precision=vague; tractability in a 2-day intense effort=medium once made precise (Faà di Bruno estimates); key difficulty=choosing the modified class so that both sides are comparable;
   suggested angle=use the Cauchy-class normalization of P022-Q1 (ii), where 𝔫 is comparable to 𝔅, and the Bernstein degree is quasi-invariant under analytic changes of variable (G ↦ φ(G)).
+- Our progress (verified, from `problems.yaml`): N145 — partial; see [sheet](problems/N145-invariance-of-the-bang-degree-under-real-analyti/problem.pdf), `targets/bang-degree/AUDIT.md`.
 
 ### P024-Q1: operators that almost intertwine two singular unitary operators
 - Statement: For unitary U1, U2 with purely singular spectra, describe the bounded Z with ZU1 − U2Z compact (or of rank one); this is a "singular" substitute for wave operators.
