@@ -357,7 +357,10 @@ Status at 2026-12-21 02:58 PT:
       in both groups EVERY generating set is Borel-matchable ((5)(d) empty), via Theorem K (h(c) = ±2m, 3 ∤ m, ac ≠ ca), K4
       (t-exponent ±4), B‴/B5 (tricosm; Gallai's lemma), Lemma O.2 + Theorem O + O1 (hexacosm), and Lemma G of blind D (not
       separately audited before). With (4)(a): every Cayley graph of all ten closed flat 3-manifold groups. Hostile audit A
-      bc-7020f510 and blind A (level 1, claims Q0–Q8, brief `blind_statements_A.md`) bc-31736bd0 launched 08:26 PT;
+      bc-7020f510 and blind A (level 1, claims Q0–Q8, brief `blind_statements_A.md`) bc-31736bd0 launched 08:26 PT. Blind A DONE
+      09:29 PT (md5 fd4eb612…, 509 lines): Q0–Q4 VALID (part (a), both examples, t-exponent ±4); Q5–Q7 NOT RECONSTRUCTED (no
+      counterexample; missing SL, BAL, P; names hexacosm {t^{±5}, (e₁t⁶)^{±1}} as uncovered by its tools; Lemma O obstructs
+      two-phase switching for bipartite S). If the audit passes part (b), a level-2 blind B follows. Open: hostile audit A;
     - rank 3, N095(b) lower tail at speed d^{m/2} for real algebraic (Kodaira) ensembles (bc-fed0662f, `targets/kodaira-lower-tail/`,
       due 10:30 PT): constructor A DONE 07:32 PT (md5 c51623ec…, 1032 lines), PROVED — Theorem A′ (speed d^{m/2}, every (X, L, h),
       m ≥ 1, volumes in 𝐠 = πg_ω), Corollary A″ (E N_d ~ ν_BF vol d^{m/2}; the requested form), Proposition B (optimal along every
