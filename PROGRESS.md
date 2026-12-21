@@ -1456,3 +1456,7 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   maximum principle for fσ on round m-spheres (m−1 ≤ s < m, s > 1; constant O((m−s)^{−1})), and in ℝ³ for every
   0 < s < 2. N047 stays half; disks unchanged. Commit 7bf65e32. The sphere-class lower bound (blind B6) has been sent to
   the hostile auditor for adjudication.
+- 2026-12-21 02:24 PT — N095(b) hostile audit A (bc-009f636f) done: no mathematical error; credit fix F1 (Muirhead–Wigman Prop. 3.5
+  finite-range approximation), citation fix F2, numerics wording F3. Awaiting blind A (bc-6b665fa9).
+- 2026-12-21 02:24 PT — N116 constructor G (bc-6be64b4e) done: PARTIAL, obstruction Lemma M (necessary and sufficient for (H_F) on the
+  iterate set, given (Fin)); G0 repairs the ε₀ of the unaudited F3. No audit, no sheet change; attack paused.
