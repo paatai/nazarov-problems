@@ -966,3 +966,16 @@ new PDF states that the proof was generated using Grok Bot using Grok Build. Wor
 - 2026-12-20 19:50 PT — Literature batch B reported (N037–N060 range): proposed SOLVED (preprint) for N044 (direct proof
   A₂ ⇒ Helson–Szegő, Grigoriadis–Paparizos–Psaromiligkos, arXiv:2610.32922); second check commissioned (bc-e02a7e3a,
   `catalog/recheck/second_check_N044.md`) before any status change. N038: a new AI-assisted claim (would move STILL OPEN → UNCLEAR).
+- 2026-12-20 19:55 PT — N038 STILL OPEN → UNCLEAR applied (disk stays red): Peng–Tang–Zheng, Hexagon preprint 2612.01998v2
+  (14 Dec 2026), claims Fav(K_n) ~ C log n/n; the record declares mixed human-written and AI-generated text; unrefereed. N040, N046,
+  N047 sheets updated (second claim; reception; Eiderman's 7 Dec 2026 confirmation of openness). Report saved as
+  `catalog/recheck/B.md`; ledger in `catalog/recheck/LOG.md`.
+- 2026-12-20 19:56 PT — N186: blind reconstruction B (bc-ed386823, `targets/factory-moments/blind_reconstruction_B.md`) rates all
+  six claims of constructor B (I1 tilt inequality, I2 local linear approximation, I3 dyadic sum, I4 both cusps for every
+  0 < α < 1 pointwise, I5 necessity half of Conjecture D on compact subintervals, I6 C^{1,1} in the logistic variable when
+  sup E_p N < ∞) VALID, with independent proofs. Waiting for the hostile audit (bc-d2dec446) before any verdict.
+- 2026-12-20 19:58 PT — Bang degree (N145, with N143, N144): locked note `targets/bang-degree/NOTE.md`; constructor A launched
+  (bc-560ea44f). N180 not attacked: by NZ Theorem 1.3 a bilinear nonlinearity satisfies (1.2) near 0, so bounded solutions that
+  stay small are C^∞ (the planner's small-amplitude route cannot work), and for an arbitrary bilinear B the question is trivial
+  (B = 0, as for 𝒢 = 0); only the specific Boltzmann B remains, which is out of reach. N069 (audit of constructor C) deferred:
+  it cannot move the disk (N ≥ 4 stays open).
