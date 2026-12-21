@@ -63,3 +63,33 @@ O(log N) (Baker–Wüstholz); (iv) a model measure with the same local structure
 golden-mean pairs flat up to N = 2^{20}. Decision: not audited (no change of status; the paper uses the verified material only); the file stays as the
 attack record for the fixed-pair problem.
 
+
+## Constructor C (bc-4aa15d2b…, `constructor_C.md`, commit 5aa1e80d, md5 f778a567), continuation run 2026-12-20/21
+Claims:
+- Theorem C1: the paper's Theorem 5.1 for Ahlfors-regular parameter measures of dimension β > σ₊.
+- Corollaries C1' and C1'': H^{δ_K}-a.e. ratio with partial quotients ≤ K in (0, δ_K/d_a − 1) gives P^s > 0; the set of b with
+  badly approximable ratio and P^s > 0 has Hausdorff dimension 1.
+- Lemma C1-loc and Corollary C1‴: a computable badly approximable ratio with P^s > 0.
+- Theorem C1-box; Corollary C1-exc (conditional on (Reg_β)).
+- The SNR analysis: Propositions C1.2–C1.4, Corollary C1.2', Lemma C4.1.
+- Not proved for any explicit pair; the golden pair a = 1/8, b = 8^(−φ) stays open.
+
+### Hostile audit C (bc-0b6a4264…, `audit_hostile_C.md`, md5 5731b1b6), finished 2026-12-20 21:58 PT — recorded by the coordinator
+**No claim invalid, no fatal gap.**
+- Verdicts:
+  - VALID: Theorem C1, fact (F), C1', the a = 1/8 instances (δ₂ = 0.5312805, δ₃ = 0.7056609 recomputed), C1'', C1-loc, C1-box,
+    C1-exc (as a conditional statement), (Reg_β) for uniform Cantor sets, C1.2, C1.2', C1.4 and C4.1.
+  - C1.3: VALID; one sentence on uniformity needed.
+  - **C1‴: VALID WITH FIXES.**
+- Required fixes for C1‴:
+  - R1: the acceptance test may not halt in a gray zone. Use a soft two-sided test, or dovetail over the cylinders.
+  - R2: replace exact real comparisons by rational safe bounds.
+  - R3: define r₀.
+  - R4: state that L, Z₀ and the bounds for Λ, Λ' and C₈ are hard-wired constants.
+- Recommended: N1–N5 (drop π ≤ π̄ and "S closed"; |k − k'| ≤ N_* − 1; precise references for (F) and δ_K; cite PSS Prop. 1.3,
+  Kaufman, Falconer, Peres–Schlag Thm 5.12; uniformity in C1.3).
+- Novelty: NEW AS FAR AS WE CAN TELL for C1, C1-box, C1', C1'' and C1‴. No specific irrational pair, and no pair with badly
+  approximable ratio, was known to have P^s > 0. The closest result is Peres–Simon–Solomyak, Israel J. Math. 117 (2000), Prop. 1.3
+  (projections). The method is routine; the new point is the localisation to T_k(A).
+- Status: hostile audit passed. C1‴ will be revised (fixes R1–R4) by the constructor. Awaiting blind reconstruction C
+  (bc-6c499663…, level 1, R1–R4 of `blind_statements_C.md`).
