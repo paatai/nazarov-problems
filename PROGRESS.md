@@ -1591,3 +1591,5 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
 - 2026-12-21 04:47 PT — N095(a) analytic upper tail: constructor version 2 confirmed by its hostile auditor (bc-f5e9a055; version 2 reproduced
   byte for byte from version 1 plus the audit's fixes); target closed. N095(b) Kostlan upper tail: constructor version 2 (fixes
   F1–F3) committed; confirmation requested from its hostile auditor (bc-d9ad4f6d).
+- 2026-12-21 04:50 PT — N196 two-ended groups: the constructor applied the five audit fixes (`constructor_E.md` "version 4", commit d35c4274);
+  confirmation requested from the hostile auditor (bc-0825d6dc). Blind reconstruction E still running.
