@@ -1896,3 +1896,22 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   - Blind reconstruction: all claims proved by its own route (a small differentiated bump and its own topological lemmas).
   - Also: checks launched for two more tenth-pass constructors (the lower-tail speed R^{2β−m} for long-range fields, N095; random
     combinations in the clusters of −Δ+V on the sphere, N092); the NS09 lower-tail credit audit asked for a version 2.
+- 2026-12-21 09:41 PT — **N095: lower tails by Nazarov–Sodin's 2009 route, verified (sheet items (16)–(18)); credit of (1), (8),
+  (11) updated.** The check asked whether the recorded lower tails at the volume speed follow from the lower-deviation half of
+  Nazarov–Sodin's 2009 argument. They do, and the route gives more.
+  - (16): every stationary field whose Cameron–Martin space satisfies a restriction estimate (sup of |h|² summed over unit cubes
+    bounded by the squared norm), with a mild moment condition, has the lower tail at the volume speed at every level. Examples:
+    q∗W with q continuous and sup-integrable, and spectral densities with summable local suprema. For the band-limited limit
+    fields this gives the nodal lower concentration property of Beliaev–Muirhead–Wigman with an exponentially small bound.
+  - (17): Kostlan's ensemble at every level and on every open subset of the sphere, at speed n^(m/2).
+  - (18): a converse. Spectral mass concentrated at the origin gives e^{−o(R^m)} for having no component; for m ≥ 2 and C² paths,
+    a lower tail at the volume speed forces a locally bounded spectral density (new in this generality as far as we can tell).
+  - Credit: no new method. Nazarov–Sodin's step is run without its exceptional set, as in the shorter proofs of (13) and (15).
+    Hegde (arXiv:2612.12353, Dec 2026) uses the same architecture for critical-point holes, and his Theorem 1.3 gives special cases
+    of (18)(b); Lakshmi Priya's Lemma 5.1 is a restriction estimate of the same kind. The credits of (1), (8) and (11) now name
+    the route; their novelty statements stand. Item (15) is unchanged.
+  - Hostile audit: valid with fixes (nine), including a converse step made unconditional. The revised version was confirmed with
+    four corrections to the sheet text. Blind reconstruction: all claims proved by its own routes.
+  - Also: the tricosm/hexacosm audit is valid but restricts the Borel claim (a level-2 blind now checks it); two more blinds
+    passed (band-limited lower tail; clusters of −Δ+V on the sphere, with a Zoll-metric caveat on novelty); three eleventh-pass
+    constructors launched (real algebraic upper tail and variance limit; long-range variance order in d ≥ 3).

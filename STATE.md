@@ -105,6 +105,14 @@ Status at 2026-12-21 02:58 PT:
     q̂(ω) ≠ 0 ⇒ Var N_⋆ ≥ cR^d at every level, cubes and balls (balls also under item (3)). New for d ≥ 3; planar novelty only for
     non-integrable covariance away from BMM22 + BMM18 at |ℓ| > √2/χ. Hostile audit A (F1–F5 sheet/credit fixes) and blind A
     (W1–W5 VALID by a different bump; W6 restricted) both passed.
+  - N095 credit check, half (stronger) (2026-12-21 09:41 PT; `targets/ns09-lower-tail/`, recorded_commit 57ed9acb, items (16)–(18)):
+    (16) under a Cameron–Martin restriction estimate (Σ_cubes sup|h|² ≤ C‖h‖²_H) and 2+2α spectral moments, α > m/(m+1), the lower tail
+    at speed vol(RS) at every level (BMW's nodal lower concentration property for the band-limited limit fields, exponentially);
+    (17) Kostlan at every level and on every open set; (18) converse: mass at the origin ⇒ e^{−o(R^m)}; m ≥ 2, C² paths and no locally
+    bounded density ⇒ no volume speed. Credit: the NS09 lower-deviation step without its exceptional set, no new method; Hegde
+    arXiv:2612.12353 (same architecture for critical-point holes; Theorem 1.3 special cases of (18)(b)) and Lakshmi Priya Thm 1.8 /
+    Lemma 5.1. Credit sentences after items (1), (8), (11) name this route; (15) unchanged. Hostile audit A (F1–F9; version 2
+    CONFIRMED WITH REMARKS, V2-1–V2-4 sheet text) and blind A (Z1–Z6 VALID by its own routes) both passed.
   - N095(a) in every dimension and at every level, half (stronger) (2026-12-21 06:24 PT; `targets/rm-lower-tail/`, recorded_commit
     c58c49a4, item (11)): for q*W on R^m, m ≥ 2, with three L² derivatives and decay β > m, the lower tail at speed R^m at every level ℓ;
     ν(ℓ) exists with 0 < ν(ℓ) < ∞; β > m is sharp; the speed is optimal for Bargmann–Fock. New as far as we can tell when the
@@ -264,8 +272,10 @@ Status at 2026-12-21 02:58 PT:
         VALID (own proofs; Z5(b) unconditional by a Gauss-map bound and a co-area first-moment bound). New credit: Hegde
         arXiv:2612.12353 (Dec 2026; Lemma 4.1 restriction estimate ~ (CM); Theorem 1.3 critical-point holes give special cases
         of Theorem 4(b)) and Lakshmi Priya Theorem 1.8 / Lemma 5.1; sent to the constructor for version 2 at 09:07 PT. Version 2
-        DONE 09:19 PT (md5 20d99f50…, 1088 lines; F1–F9, R1–R11, C1–C2); confirmation requested 09:21 PT from bc-23ee4aad. Open:
-        confirmation, verdict;
+        DONE 09:19 PT (md5 20d99f50…, 1088 lines; F1–F9, R1–R11, C1–C2); confirmation requested 09:21 PT from bc-23ee4aad.
+        CONFIRMED WITH REMARKS 09:37 PT (audit md5 436de5b0…; V2-1–V2-4 sheet text, final LaTeX in §9.7; (15) needs no change).
+        VERIFIED 09:41 PT → N095 items (16)–(18), credit sentences for (1), (8), (11), bib Heg26 (commit 57ed9acb). TARGET CLOSED
+        (optional constructor v2.1: V2-5);
       - rank 3, N095(b): upper tail at speed L and large components at speed L^2 (m = 2) or L^{m/(m−1)} (m ≥ 3) for the
         trigonometric ensembles (bc-d873605b, `targets/trig-upper-tail/`, due 10:00 PT): constructor A DONE 06:20 PT (md5
         9e7f096c…, 409 lines), PROVED — Theorem A (speed L, every m ≥ 2, cube and ball), Theorem B (N^{≥δ}, speed L^{m/(m−1)}); B⁺
@@ -386,7 +396,8 @@ Status at 2026-12-21 02:58 PT:
       form in the item, F4 the mean is NS16 Thm 3, F5 NS09 credit, F6 numerics record). VERIFIED 08:31 PT → N095 sheet item (15) (commit
       f53436eb). Constructor version 2 DONE 08:53 PT (md5 2b7b111c…, 1218 lines; statements unchanged except Corollaries 7.1′(b), 7.3;
       new §12.5′ with the NS09 proof); CONFIRMED WITH REMARKS 09:05 PT (R1–R3, numerics wording); version 2.1 (09:12 PT,
-      md5 0c10262f…) checked against the diff. O1 (credit of (8)) waits for ns09-lower-tail;
+      md5 0c10262f…) checked against the diff. O1 closed 09:41 PT (the credit of (8) now names the NS09 route; (15) unchanged).
+      TARGET CLOSED;
     - rank 4, N196 flat mapping tori Z^n ⋊_ρ Z with ρ of finite order and det(I−ρ) odd (bc-4fcf4f7a, `targets/fiid-mapping-tori/`,
       due 10:30 PT): constructor A DONE 07:25 PT (md5 75265e9d…, 768 lines), COMPLETE — Theorem 1 (a with h(a) = ±1 and an even
       b ∉ ⟨a⟩ ⇒ Borel-matchable, via groups of four columns and Lemma TQ), Theorem 2 (odd element + translation), Corollary 3
