@@ -1031,3 +1031,7 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   uniformly perfect sets, else new classes); N116 constructor F (bc-ced3458f, `targets/barker-larman-planar/constructor_F.md`: an exact
   counterexample by Newton–Kantorovich in analytic norms from the certified near-solution). Not launched: N069 (needs the fold lemma
   first; cannot move the disk), N227 and N194 (AI-assisted claims: not attacked under the policy), N032 (now UNCLEAR).
+- 2026-12-20 20:49 PT — Heartbeat: 8 workers running (N100 audit and blind; constructors on N191, N196, Bang degree, N162, N116;
+  N177 proof check). Machine lightly loaded, so two more constructors were launched: N095 constructor B (bc-629442a9, Lemma U, the
+  upper tail at speed R² for Bargmann–Fock) and N138 constructor D (bc-f47a4d02, the L¹ junction estimate at twist jump ½, or a
+  numerical search for a negative answer). N186: Taylor's preprint relabelled AI-assisted (batch H1 caveat).
