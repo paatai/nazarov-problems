@@ -57,3 +57,48 @@ By F ↦ −F, islands at ℓ correspond to pits at −ℓ.
 
 **Next:** a hostile audit (`audit_hostile_A.md`) and a blind reconstruction A from the statements-only brief
 `blind_statements_A.md` (claims L1–L6).
+
+## Hostile audit A (bc-9fd207ed; final 2026-12-21 06:25 PT)
+`audit_hostile_A.md` (md5 be96bc14…, 505 lines) and `code_audit_A/` (check_bessel_box.py and its output). It audited
+`constructor_A.md` (md5 2900714b…, 1030 lines), unchanged.
+
+**Verdicts:** no fatal error and no mathematical must-fix. Numbers are ledger numbers.
+- Theorem C (#19): VALID. The chain behind it:
+  - Lemma T, Lemma E (Alexander duality; N^> counts the components that miss ∂D(R)), Lemma MF, Proposition R and the §6.5
+    assembly, for ℓ ≥ 0 and ℓ < 0: VALID.
+  - Lemma K (#17): VALID on the mathematics, but needs F1. Muirhead's conditions were checked in the source; the C² smoothness of Φ,
+    the linear term and the R³ remainder all hold.
+  - Lemmas ∂ and ∂′ (#18): VALID WITH FIXES (R3).
+  - Remark C.2 and Corollary C′ (#20): VALID WITH FIXES (R1).
+- Theorem A (#12): VALID.
+  - Checked: the P3^− test function is in H¹_0; Lemma 2^± is measurable; Lemmas G_ℓ, 3′_−, B_−, 5′_ℓ, 7′_−, 8′_ℓ and 9′_ℓ,
+    Proposition 11′_−, the concentration step and A(b) all hold.
+  - Corollary A′: VALID. BMM22's lower bound was confirmed: open rectangles, matching levels and normalisation.
+  - Remarks A.1–A.3 (#13): VALID WITH FIXES (R2).
+- Theorem D(i)–(iii) (#32–34): VALID. Checked: Lemma U₀ (Monte Carlo sup ≈ 0.100 against the claimed 0.2), Lemma H (the
+  retraction), M^H, (∗), the losses T0/T1/L1a/L1b/L2/L3, measurability of Ñ, the one-sided Lévy step, the exponents and the
+  median comparisons.
+- Proposition O (#7): VALID WITH FIXES (R4); all Bessel margins were recomputed.
+- Proposition S (#22): VALID.
+- Theorem B (#25): the conditional statement and the reduction are correctly stated.
+- #26 and #30: VALID. #28–29 are numerical and consistent. #23, #24, #27 and #35 are correctly labelled open or failed.
+
+**Fixes:**
+- F1 (attribution, must-fix): cite Di Bernardino–Shevchenko–Todino, arXiv:2406.01725 (ALEA 23 (2026)), in §2.5, at Lemma K
+  and at Remark C.2.
+  - Their φ(f,T,u) is χ_int, and their variance proposition gives (2N)^{−3}Var φ(f,[−N,N]²,u) → c₀φ(u)²u²(u²−1)² for every u.
+  - So Lemma K for squares is in print; the constructor's Lemma K is an independent proof for discs. No theorem changes.
+- R1: the Fourier bound in Remark C.2 is C R²·min·min, not C R·…; the conclusion stands.
+- R2: the boundary layer in Remark A.2(3) is RD ∖ (R − (1+L)/r_D)D.
+- R3: write +|ℓ| for ℓ < 0 in Lemmas ∂ and ∂′.
+- R4: Proposition O, Consequence 1 proves "no Φ bounded on {sup ≤ 1.2c, s_A ≥ 0.5c}", not "no function Φ".
+- R5: cosmetic.
+
+**Literature:** the readings of Priya, BMM25 and BMM22 were confirmed in the sources. Forward-citation and keyword searches found
+nothing better than R^{7/2} and no speed-R concentration of component counts at ℓ ≠ 0. Novelty: Theorems A, C, D and Corollaries
+A′, C′ are NEW AS FAR AS WE CAN TELL; Lemma K's ingredient is DST24 for squares (F1).
+
+**Not checked:** the AT/AW book texts verbatim, DST24's proofs, and a re-run of code_A.
+
+**Next:** F1 and R1–R5 were sent to the constructor (bc-38dbfcfa) before 06:27 PT for version 2; the auditor will confirm it.
+The verdict waits for blind A (bc-4ac6b6fb, running).
