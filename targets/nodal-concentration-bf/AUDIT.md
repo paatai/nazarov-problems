@@ -30,3 +30,32 @@ Bargmann–Fock; with the Lemma 1 repair), **Proposition 5** (speed R² optimal 
 speed R² forces an exponential one-box tail). Theorem 2 (upper tail) conditional on Lemma U. Credit Basu–Dembo–Feldheim–Zeitouni for the mechanism. **N095 PARTIAL**:
 the upper tail (Lemma U) and the tame non-eigenfunction ensembles on manifolds remain open.
 
+
+## Hostile audit B of constructor B (2026-12-20 22:39 PT)
+Auditor: `audit_hostile_B.md`, independent code in `code_hostile_B/` (7 checks pass). Audited `constructor_B.md` at d2e3d5ae
+(md5 2df879f5…, 454 lines).
+
+**Verdict: no counterexample, no fatal gap.**
+- VALID WITH FIXES (bookkeeping and wording only):
+  - Theorem B: speed-R upper tail for the Bargmann–Fock component count (F3, F4, F5).
+  - Corollary B1: two-sided concentration at speed R (F6).
+  - Theorem B′: speed-R² upper tail for components of diameter ≥ δ (F2, F3, F4, F8).
+- VALID: (B1)–(B10), Proposition 3.1 ((LB2) refuted), Lemma T, Propositions E and J, Corollary E′, Lemmas C, H, H′ and S,
+  Corollary B′1, Proposition 10.1, Theorem 10.2, Proposition 10.3, (E1).
+- INCORRECT AS STATED, though no proof is affected (F1). The §10 ordering of the missing statements is wrong. By Theorem
+  10.2 the chain is (U-flat) ⇒ (MEP_joint) ⇒ (OBT) ⇒ (U). So (OBT) is the weakest sufficient missing statement, not
+  (MEP_joint).
+- NEEDS CREDIT (F7): Basu–Dembo–Feldheim–Zeitouni (Proposition E mechanism); the Kostlan rarefaction literature (Lemma T,
+  Proposition J).
+- F2: Theorem B′ bounds P{N^{≥δ} > (ν+ε)vol} with ν the constant of all components. It is not concentration of N^{≥δ} about
+  its own mean.
+
+**Novelty.**
+- Theorem B appears new: no exponential or stretched-exponential upper tail at any speed was known for this field. The best
+  prior result is McAuley 2026, Corollary 2.5 (superpolynomial).
+- Corollary B1 appears to be the first two-sided speed-R concentration for a planar non-eigenfunction field.
+- Theorem B′ appears new.
+
+**Sheet:** N095 stays half: (a) asks for speed R² in both tails. Suggested wording is in the auditor's report.
+
+Fixes F1–F9 were sent to constructor B for version 2. The blind reconstruction of B is in flight.
