@@ -1470,3 +1470,6 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
 - 2026-12-21 02:39 PT — **N095(b) lower tail VERIFIED** (hostile audit A bc-009f636f: no mathematical error, fixes F1–F3 on credit and
   wording; blind A bc-6b665fa9: K0–K4 VALID). Recorded on the N095 sheet as item (8): Kostlan on S^m, every m ≥ 1, lower
   tail at speed n^{m/2}, optimal along even n; Muirhead–Wigman credited. N095 stays half; disks unchanged. Commit 9f14c26c.
+- 2026-12-21 02:40 PT — Launched rank 2, the N095(b) upper tail for Kostlan (bc-af724f07, `targets/kostlan-upper-tail/`), and the two
+  checks of the blind's odd-n Proposition 6.1: hostile audit A2 (bc-009f636f) and a fresh blind B (bc-7a5e5959, from
+  `blind_statements_B.md`, claim K5).

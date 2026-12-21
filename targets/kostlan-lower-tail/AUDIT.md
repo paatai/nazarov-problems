@@ -108,3 +108,9 @@ this one check.
   - F2: BMR20 is cited as Cor. 2.18 of arXiv v3;
   - F3 concerns a numerics sentence of the constructor's file, not the sheet.
 - The blind's odd-n Proposition 6.1 is not recorded; it needs its own hostile audit and blind check.
+
+## Checks launched on the blind's odd-n Proposition 6.1 (2026-12-21 02:40 PT)
+- Hostile audit A2 by bc-009f636f (the first auditor, now allowed to read the blind file), writing `audit_hostile_A2.md`.
+- Blind reconstruction B by bc-7a5e5959 (fresh), from `blind_statements_B.md` (claim K5), writing
+  `blind_reconstruction_B.md`.
+- If both pass, the sheet's item (8) will say that the speed is optimal along all n.
