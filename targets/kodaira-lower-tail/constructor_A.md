@@ -150,6 +150,7 @@ and is not for this file), and replaces the proposed sheet text by the recorded 
   byte for byte by a script. The old bibliography proposal is gone with it.
 - **Other.** The title, the STATUS paragraph and the log line; §1, a bullet on the version 2 readings and sources; the "Parts" line; the
   ledger's introductory sentence.
+- **Version 2.1** (saved Mon Dec 21 09:12 AM PST 2026; remarks R1–R3 of the audit's check of version 2): §17.2, the smallest tested margin at $d=64$ is $5.4\cdot10^{-39}$ ($b=0.5$), and the 60-digit check is needed for $d=64$ and for $(b,d)=(0.5,32)$; §3, AGLS25's $d$ in $O(R^{-pd})$ is the dimension.
 
 *Statements.* Changed, as F1 requires: Corollary 7.1′(b) (the bound $2$ becomes $16$) and Corollary 7.3 ($4+2C_A$ becomes $32+2C_A$). Added:
 Lemma 12.6′, in §12.5′. The quoted hypothesis (0.6) in (K1) is now a strict inequality, used with $\varepsilon=\pi$; this is a citation, not a
@@ -304,7 +305,8 @@ AND exponential`; `"real zeros" AND exponential AND concentration`.
   polynomials and of real sections over real curves in the complex Fubini–Study model; Ancona–Letendre (arXiv:2307.10659) and Gass–Stecconi
   (arXiv:2305.17586): finiteness of moments; Ancona–Gass–Letendre–Stecconi (arXiv:2501.10226): cumulants of nodal volumes for stationary
   fields and, more generally, for families with a stationary local scaling limit, Kostlan polynomials included; their concentration corollary
-  (Corollary 1.11) gives $O(R^{-pd})$ for every $p$ for a fixed relative deviation of the nodal volume, faster than every power but not
+  (Corollary 1.11) gives $O(R^{-pd})$ for every $p$ for a fixed relative deviation of the nodal volume (in their notation $d$ is the
+  dimension, not our degree, and $R$ the scale parameter, $R=\sqrt n$ for Kostlan polynomials of degree $n$), faster than every power but not
   exponential. Ancona's habilitation (Corollary 1.5.7) states this volume bound for general real algebraic manifolds.
 - *$m=1$, general real curves*: Ancona (IMRN 2021, arXiv:1806.10481), Theorem 1.1: $\mu\{|\#Z-\mathbb E\#Z|>c(d)\sqrt d\}=O\bigl(c(d)^{-k}d^{-(1+\alpha)/2}\bigr)$
   for every $k$; for a fixed relative deviation this decays faster than every power of $d$ ("goes to zero faster than all polynomials", in
@@ -1213,6 +1215,7 @@ of size $<10^{-15}$ with $|K|/\sum|\text{terms}|<10^{-15}$ at the minimiser, i.e
 orthogonal points). So no negative covariance was found for this family. This does not contradict Lemma 14.2, whose metrics depend on $d$ and are not
 toric. The audit confirmed the absence of a negative covariance in 60-digit arithmetic (`audit_hostile_A.md`, §5.2): in real frames the
 even-degree covariance is a positive factor times $P(xy)$ with $P(t)=\sum_kt^k/\|z^k\|^2$, and the minimum of $P(t)/\sum_k|t|^k/\|z^k\|^2$ over
-$t<0$ is positive for every tested $b\ne0$ and $d\le64$, down to $6.8\cdot10^{-28}$ for $b=\pm0.9$ at $d=64$. The margin decays like $e^{-cd}$, so
-double precision cannot decide the sign beyond $d\approx32$; for $d=64$ the conclusion rests on the audit's computation. It plays no role in the
-proofs.
+$t<0$ is positive for every tested $b\ne0$ and $d\le64$. The margin decays like $e^{-cd}$: the smallest tested margin at $d=64$ is
+$5.4\cdot10^{-39}$ ($b=0.5$; for example $6.8\cdot10^{-28}$ for $b=\pm0.9$), and at $d=32$ it is already $2.0\cdot10^{-20}$ for $b=0.5$, below
+double-precision rounding. So, for the pairs of our double-precision scan, the 60-digit check is needed for $d=64$ and for $(b,d)=(0.5,32)$
+($b=-0.6$ was tested only in 60 digits), and there the conclusion rests on the audit's computation. It plays no role in the proofs.

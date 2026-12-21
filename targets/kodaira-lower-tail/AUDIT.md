@@ -151,4 +151,8 @@ version 1 (commit c394511d, md5 c51623ec…).
   double precision already fails at (b, d) = (0.5, 32), margin 2.0e−20), R3 (optional, §3: AGLS25's d is the dimension).
 
 **Version 2.1 requested 09:09 PT** from the constructor (bc-fed0662f): R1–R3 only, to be checked by the coordinator against the diff.
-**Open:** version 2.1; O1 (the credit of item (8)), which waits for the verdict of `ns09-lower-tail`.
+**Version 2.1** (saved 09:12 PT; md5 0c10262f…, 1221 lines) checked by the coordinator against the diff with version 2: three
+hunks (§0.5 change-log line; §3, AGLS25's d is the dimension and R = √n; §17.2, the smallest margin at d = 64 is 5.4e−39 at b = 0.5,
+and the 60-digit check is needed for d = 64 and for (b, d) = (0.5, 32)). R1–R3 applied; nothing else changed. The constructor also
+recomputed the 60-digit margins independently (in /tmp; they agree with the audit's values).
+**Open:** only O1 (the credit of item (8)), which waits for the verdict of `ns09-lower-tail`.
