@@ -380,7 +380,9 @@ Status at 2026-12-21 11:30 PT:
         (level 1, claims P1–P6) bc-6f47321a launched 11:01 PT, due about 12:45 PT.
         Hostile audit A DONE 11:24 PT (md5 8b13927c…, 426 lines): VALID WITH FIXES (F1 placement after item (8), F2 header, F3 Lebesgue
         constants classical, F4 neutral What remains); R3: T^{(3m−1)/2} on every closed manifold by the classical Lebesgue-constant
-        bound, recommended as a follow-up target. Waiting for blind A.
+        bound, recommended as a follow-up target. Waiting for blind A. Follow-up target `targets/bandlimited-variance-lebesgue/`
+        (Theorem L: sup_x∫|K_T(x,·)| ≲ T^{(m−1)/2} on every closed manifold, hence T^{(3m−1)/2} with (V1)) sent to constructor
+        bc-e521c3b0 at 11:31 PT, due about 12:15 PT; then a fresh hostile audit and blind.
   - Eleventh pass: planner (bc-b9c7a872) DONE 09:31 PT, `targets/ELEVENTH_PASS_CANDIDATES.md` (md5 961061fe…, 375 lines): three
     candidates, all transplants or short arguments on half sheets; nothing outside the nodal block reached grade A (best reserve:
     the N180 Dini threshold, grade B). Constructors launched 09:36 PT (same VM):
