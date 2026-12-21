@@ -333,7 +333,9 @@ Status at 2026-12-21 02:58 PT:
       (⟨S_odd⟩ not cyclic ⇒ FIID, BKS), Proposition P (pairs fail for comp(Φ₁₂)), Lemma 4 and examples (uncovered class).
       Hostile audit A bc-7903e2a2 and blind A (level 1, claims M0–M6, brief `blind_statements_A.md`) bc-ab13ee08 launched 07:27 PT.
       Blind A DONE 08:06 PT (md5 5437c4f5…, 729 lines): M0–M5 VALID (own proofs; CJMST asymptotic separation index the only black box),
-      M6 VALID as far as a search can tell. Open: hostile audit A.
+      M6 VALID as far as a search can tell. Hostile audit A DONE 08:43 PT (md5 c4600e90…, 656 lines): VALID WITH FIXES (mathematics
+      holds; F1 the 7.3(c) set is covered by (4)(b) through a subset, replacement uncovered example for Φ₃ ⊕ Φ₆; F2 "Still open" must
+      include subsets; F3 Corollary 3 is (4)(b) with T = S_odd; F4 a parity sentence). VERIFIED 08:47 PT → N196 sheet item (7).
   - N095(b), odd-n optimality (claim K5): VERIFIED 2026-12-21 03:08 PT (hostile A2 bc-009f636f + blind B bc-7a5e5959) →
     recorded above.
   - Paper revision 2 of `paper/nonsmooth-decay/` (bc-807e24b9): DONE 2026-12-21 02:57 PT (25 pp.; main.tex md5 2b1badbd…, main.pdf

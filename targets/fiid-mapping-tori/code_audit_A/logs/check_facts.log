@@ -1,0 +1,130 @@
+== (R) and Lemma 2.1
+Phi3           n=2 k=3   det(I-rho)=3     dimH1(F2)=1 (R)=True  u,rho u indep (sampled)=True
+Phi5           n=4 k=5   det(I-rho)=5     dimH1(F2)=1 (R)=True  u,rho u indep (sampled)=True
+Phi6           n=2 k=6   det(I-rho)=1     dimH1(F2)=1 (R)=True  u,rho u indep (sampled)=True
+Phi7           n=6 k=7   det(I-rho)=7     dimH1(F2)=1 (R)=True  u,rho u indep (sampled)=True
+Phi9           n=6 k=9   det(I-rho)=3     dimH1(F2)=1 (R)=True  u,rho u indep (sampled)=True
+Phi10          n=4 k=10  det(I-rho)=1     dimH1(F2)=1 (R)=True  u,rho u indep (sampled)=True
+Phi12          n=4 k=12  det(I-rho)=1     dimH1(F2)=1 (R)=True  u,rho u indep (sampled)=True
+Phi14          n=6 k=14  det(I-rho)=1     dimH1(F2)=1 (R)=True  u,rho u indep (sampled)=True
+Phi15          n=8 k=15  det(I-rho)=1     dimH1(F2)=1 (R)=True  u,rho u indep (sampled)=True
+Phi18          n=6 k=18  det(I-rho)=1     dimH1(F2)=1 (R)=True  u,rho u indep (sampled)=True
+Phi20          n=8 k=20  det(I-rho)=1     dimH1(F2)=1 (R)=True  u,rho u indep (sampled)=True
+Phi24          n=8 k=24  det(I-rho)=1     dimH1(F2)=1 (R)=True  u,rho u indep (sampled)=True
+Phi30          n=8 k=30  det(I-rho)=1     dimH1(F2)=1 (R)=True  u,rho u indep (sampled)=True
+Phi3+Phi6      n=4 k=6   det(I-rho)=3     dimH1(F2)=1 (R)=True  u,rho u indep (sampled)=True
+Phi3+Phi3      n=4 k=3   det(I-rho)=9     dimH1(F2)=1 (R)=True  u,rho u indep (sampled)=True
+Phi6+Phi6      n=4 k=6   det(I-rho)=1     dimH1(F2)=1 (R)=True  u,rho u indep (sampled)=True
+Phi3+Phi12     n=6 k=12  det(I-rho)=3     dimH1(F2)=1 (R)=True  u,rho u indep (sampled)=True
+Phi5+Phi10     n=8 k=10  det(I-rho)=5     dimH1(F2)=1 (R)=True  u,rho u indep (sampled)=True
+Phi3+Phi5      n=6 k=15  det(I-rho)=15    dimH1(F2)=1 (R)=True  u,rho u indep (sampled)=True
+Phi6+Phi10     n=6 k=30  det(I-rho)=1     dimH1(F2)=1 (R)=True  u,rho u indep (sampled)=True
+Phi7+Phi14     n=12 k=14  det(I-rho)=7     dimH1(F2)=1 (R)=True  u,rho u indep (sampled)=True
+Phi3^P         n=2 k=3   det(I-rho)=3     dimH1(F2)=1 (R)=True  u,rho u indep (sampled)=True
+Phi5^P         n=4 k=5   det(I-rho)=5     dimH1(F2)=1 (R)=True  u,rho u indep (sampled)=True
+Phi6^P         n=2 k=6   det(I-rho)=1     dimH1(F2)=1 (R)=True  u,rho u indep (sampled)=True
+Phi7^P         n=6 k=7   det(I-rho)=7     dimH1(F2)=1 (R)=True  u,rho u indep (sampled)=True
+Phi9^P         n=6 k=9   det(I-rho)=3     dimH1(F2)=1 (R)=True  u,rho u indep (sampled)=True
+Phi10^P        n=4 k=10  det(I-rho)=1     dimH1(F2)=1 (R)=True  u,rho u indep (sampled)=True
+Phi3+Phi6^P    n=4 k=6   det(I-rho)=3     dimH1(F2)=1 (R)=True  u,rho u indep (sampled)=True
+Phi4           n=2 k=4   det(I-rho)=2     dimH1(F2)=2 (R)=False  u,rho u indep (sampled)=True
+Phi8           n=4 k=8   det(I-rho)=2     dimH1(F2)=2 (R)=False  u,rho u indep (sampled)=True
+Phi2+Phi3      n=3 k=6   det(I-rho)=6     dimH1(F2)=2 (R)=False  u,rho u indep (sampled)=False
+Phi1+Phi3      n=3 k=3   det(I-rho)=0     dimH1(F2)=2 (R)=False  u,rho u indep (sampled)=False
+Phi4+Phi3      n=4 k=12  det(I-rho)=6     dimH1(F2)=2 (R)=False  u,rho u indep (sampled)=True
+Phi16          n=8 k=16  det(I-rho)=2     dimH1(F2)=2 (R)=False  u,rho u indep (sampled)=True
+== Proposition P: J_e for comp(Phi_m)
+Phi3   n=2  det(I-rho)=3   J_e = [3]Z for all sampled e; J_e in 2Z: False
+Phi4   n=2  det(I-rho)=2   J_e = [2]Z for all sampled e; J_e in 2Z: True
+Phi5   n=4  det(I-rho)=5   J_e = [5]Z for all sampled e; J_e in 2Z: False
+Phi6   n=2  det(I-rho)=1   J_e = [3]Z for all sampled e; J_e in 2Z: False
+Phi7   n=6  det(I-rho)=7   J_e = [7]Z for all sampled e; J_e in 2Z: False
+Phi8   n=4  det(I-rho)=2   J_e = [4]Z for all sampled e; J_e in 2Z: True
+Phi9   n=6  det(I-rho)=3   J_e = [9]Z for all sampled e; J_e in 2Z: False
+Phi10  n=4  det(I-rho)=1   J_e = [5]Z for all sampled e; J_e in 2Z: False
+Phi11  n=10 det(I-rho)=11  J_e = [11]Z for all sampled e; J_e in 2Z: False
+Phi12  n=4  det(I-rho)=1   J_e = [6]Z for all sampled e; J_e in 2Z: True
+Phi13  n=12 det(I-rho)=13  J_e = [13]Z for all sampled e; J_e in 2Z: False
+Phi14  n=6  det(I-rho)=1   J_e = [7]Z for all sampled e; J_e in 2Z: False
+Phi15  n=8  det(I-rho)=1   J_e = [15]Z for all sampled e; J_e in 2Z: False
+Phi16  n=8  det(I-rho)=2   J_e = [8]Z for all sampled e; J_e in 2Z: True
+Phi17  n=16 det(I-rho)=17  J_e = [17]Z for all sampled e; J_e in 2Z: False
+Phi18  n=6  det(I-rho)=1   J_e = [9]Z for all sampled e; J_e in 2Z: False
+Phi20  n=8  det(I-rho)=1   J_e = [10]Z for all sampled e; J_e in 2Z: True
+Phi21  n=12 det(I-rho)=1   J_e = [21]Z for all sampled e; J_e in 2Z: False
+Phi22  n=10 det(I-rho)=1   J_e = [11]Z for all sampled e; J_e in 2Z: False
+Phi24  n=8  det(I-rho)=1   J_e = [12]Z for all sampled e; J_e in 2Z: True
+Phi26  n=12 det(I-rho)=1   J_e = [13]Z for all sampled e; J_e in 2Z: False
+Phi28  n=12 det(I-rho)=1   J_e = [14]Z for all sampled e; J_e in 2Z: True
+Phi30  n=8  det(I-rho)=1   J_e = [15]Z for all sampled e; J_e in 2Z: False
+Phi32  n=16 det(I-rho)=2   J_e = [16]Z for all sampled e; J_e in 2Z: True
+Phi34  n=16 det(I-rho)=1   J_e = [17]Z for all sampled e; J_e in 2Z: False
+Phi36  n=12 det(I-rho)=1   J_e = [18]Z for all sampled e; J_e in 2Z: True
+Phi40  n=16 det(I-rho)=1   J_e = [20]Z for all sampled e; J_e in 2Z: True
+Phi42  n=12 det(I-rho)=1   J_e = [21]Z for all sampled e; J_e in 2Z: False
+Phi48  n=16 det(I-rho)=1   J_e = [24]Z for all sampled e; J_e in 2Z: True
+Phi60  n=16 det(I-rho)=1   J_e = [30]Z for all sampled e; J_e in 2Z: True
+== Theorem 1: (E), gadgets, window ell = k + 1 + |m'|; controls: window ell - 1, pairs {kappa_v, kappa_{v+U}}
+Phi3           k=3   instances=12  gadgets checked=300   [control] instances where ell-1 window fails: 12; instances where pairs have one type only: 0
+Phi5           k=5   instances=12  gadgets checked=240   [control] instances where ell-1 window fails: 12; instances where pairs have one type only: 0
+Phi6           k=6   instances=11  gadgets checked=220   [control] instances where ell-1 window fails: 0; instances where pairs have one type only: 0
+Phi7           k=7   instances=12  gadgets checked=228   [control] instances where ell-1 window fails: 12; instances where pairs have one type only: 0
+Phi9           k=9   instances=12  gadgets checked=204   [control] instances where ell-1 window fails: 12; instances where pairs have one type only: 0
+Phi10          k=10  instances=12  gadgets checked=192   [control] instances where ell-1 window fails: 0; instances where pairs have one type only: 0
+Phi12          k=12  instances=12  gadgets checked=192   [control] instances where ell-1 window fails: 0; instances where pairs have one type only: 12
+Phi14          k=14  instances=12  gadgets checked=192   [control] instances where ell-1 window fails: 0; instances where pairs have one type only: 0
+Phi15          k=15  instances=12  gadgets checked=192   [control] instances where ell-1 window fails: 12; instances where pairs have one type only: 0
+Phi18          k=18  instances=12  gadgets checked=192   [control] instances where ell-1 window fails: 0; instances where pairs have one type only: 0
+Phi20          k=20  instances=12  gadgets checked=192   [control] instances where ell-1 window fails: 0; instances where pairs have one type only: 12
+Phi24          k=24  instances=12  gadgets checked=192   [control] instances where ell-1 window fails: 0; instances where pairs have one type only: 12
+Phi30          k=30  instances=12  gadgets checked=192   [control] instances where ell-1 window fails: 0; instances where pairs have one type only: 0
+Phi3+Phi6      k=6   instances=12  gadgets checked=240   [control] instances where ell-1 window fails: 0; instances where pairs have one type only: 12
+Phi3+Phi3      k=3   instances=12  gadgets checked=300   [control] instances where ell-1 window fails: 12; instances where pairs have one type only: 0
+Phi6+Phi6      k=6   instances=12  gadgets checked=240   [control] instances where ell-1 window fails: 0; instances where pairs have one type only: 0
+Phi3+Phi12     k=12  instances=12  gadgets checked=192   [control] instances where ell-1 window fails: 0; instances where pairs have one type only: 12
+Phi5+Phi10     k=10  instances=12  gadgets checked=192   [control] instances where ell-1 window fails: 0; instances where pairs have one type only: 12
+Phi3+Phi5      k=15  instances=12  gadgets checked=192   [control] instances where ell-1 window fails: 12; instances where pairs have one type only: 0
+Phi6+Phi10     k=30  instances=12  gadgets checked=192   [control] instances where ell-1 window fails: 0; instances where pairs have one type only: 0
+Phi7+Phi14     k=14  instances=12  gadgets checked=192   [control] instances where ell-1 window fails: 0; instances where pairs have one type only: 12
+Phi3^P         k=3   instances=12  gadgets checked=300   [control] instances where ell-1 window fails: 12; instances where pairs have one type only: 0
+Phi5^P         k=5   instances=12  gadgets checked=240   [control] instances where ell-1 window fails: 12; instances where pairs have one type only: 0
+Phi6^P         k=6   instances=12  gadgets checked=240   [control] instances where ell-1 window fails: 0; instances where pairs have one type only: 0
+Phi7^P         k=7   instances=12  gadgets checked=228   [control] instances where ell-1 window fails: 12; instances where pairs have one type only: 0
+Phi9^P         k=9   instances=12  gadgets checked=204   [control] instances where ell-1 window fails: 12; instances where pairs have one type only: 0
+Phi10^P        k=10  instances=12  gadgets checked=192   [control] instances where ell-1 window fails: 0; instances where pairs have one type only: 0
+Phi3+Phi6^P    k=6   instances=12  gadgets checked=240   [control] instances where ell-1 window fails: 0; instances where pairs have one type only: 12
+Theorem 1 gadgets checked in total: 6112
+== Theorem 2: columns, (E2), cases P/Q, gadgets, windows
+Phi3           k=3   case P instances=1, case Q instances=6, gadgets checked=273
+Phi5           k=5   case P instances=3, case Q instances=7, gadgets checked=408
+Phi6           k=6   case P instances=3, case Q instances=7, gadgets checked=492
+Phi7           k=7   case P instances=0, case Q instances=10, gadgets checked=324
+Phi9           k=9   case P instances=1, case Q instances=9, gadgets checked=486
+Phi10          k=10  case P instances=5, case Q instances=5, gadgets checked=750
+Phi12          k=12  case P instances=0, case Q instances=10, gadgets checked=378
+Phi14          k=14  case P instances=1, case Q instances=9, gadgets checked=536
+Phi15          k=15  case P instances=0, case Q instances=10, gadgets checked=450
+Phi18          k=18  case P instances=5, case Q instances=5, gadgets checked=1890
+Phi20          k=20  case P instances=0, case Q instances=10, gadgets checked=504
+Phi24          k=24  case P instances=0, case Q instances=10, gadgets checked=270
+Phi30          k=30  case P instances=0, case Q instances=10, gadgets checked=396
+Phi3+Phi6      k=6   case P instances=0, case Q instances=10, gadgets checked=432
+Phi3+Phi3      k=3   case P instances=5, case Q instances=5, gadgets checked=492
+Phi6+Phi6      k=6   case P instances=6, case Q instances=4, gadgets checked=528
+Phi3+Phi12     k=12  case P instances=0, case Q instances=10, gadgets checked=468
+Phi5+Phi10     k=10  case P instances=0, case Q instances=10, gadgets checked=414
+Phi3+Phi5      k=15  case P instances=0, case Q instances=10, gadgets checked=450
+Phi6+Phi10     k=30  case P instances=0, case Q instances=10, gadgets checked=522
+Phi7+Phi14     k=14  case P instances=0, case Q instances=10, gadgets checked=468
+Phi3^P         k=3   case P instances=5, case Q instances=4, gadgets checked=369
+Phi5^P         k=5   case P instances=4, case Q instances=6, gadgets checked=454
+Phi6^P         k=6   case P instances=2, case Q instances=8, gadgets checked=384
+Phi7^P         k=7   case P instances=3, case Q instances=7, gadgets checked=648
+Phi9^P         k=9   case P instances=0, case Q instances=10, gadgets checked=414
+Phi10^P        k=10  case P instances=3, case Q instances=7, gadgets checked=540
+Phi3+Phi6^P    k=6   case P instances=0, case Q instances=10, gadgets checked=342
+Theorem 2 gadgets checked in total: 14082
+== Corollary 1a: exact S-lengths of F = {(rho^i Delta, 0)} for S = {t^+-1, e1^+-1} (BFS in Gamma)
+comp(Phi5): k=5, |F|=30, explicit-word bound 2*floor(k/2)+4 = 8 (realised max 8), exact max length = 8, table D = 8, BFS ball size 6027
+comp(Phi12): k=12, |F|=36, explicit-word bound 2*floor(k/2)+4 = 16 (realised max 16), exact max length = 8, table D = 16, BFS ball size 5739
+== BAD count: 0

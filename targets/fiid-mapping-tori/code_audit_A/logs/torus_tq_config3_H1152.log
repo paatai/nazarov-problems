@@ -1,0 +1,14 @@
+## Phi12 a=(e2,-1) b=(e1+e3)t^2 +t^4 [H=1152 rerun] | Thm1 a=((0, 0, -1, 0), 1) b=((1, 0, 1, 0), 2) m'=2 | n=4 k=12 L=4 H=1152 |V|=294912 | D(torus)=6 ell=15 c=6 R=41 N=84
+  bubbles  seed 0: ok=True |C|=3 phase-changing C=1 switches=128 (N below 64, F below 64; skewed 128; types 64/64) groups with both orientations in one C=64 wrap=0 bad=0 
+  bubbles  seed 1: ok=True |C|=2 phase-changing C=1 switches=128 (N below 64, F below 64; skewed 128; types 64/64) groups with both orientations in one C=64 wrap=0 bad=0 
+  bubbles  seed 2: ok=True |C|=2 phase-changing C=0 switches=0 (N below 0, F below 0; skewed 0; types 0/0) groups with both orientations in one C=0 wrap=0 bad=0 
+  bubbles  seed 3: ok=True |C|=3 phase-changing C=1 switches=128 (N below 64, F below 64; skewed 128; types 64/64) groups with both orientations in one C=64 wrap=0 bad=0 
+  islands  seed 0: ok=True |C|=3 phase-changing C=3 switches=384 (N below 192, F below 192; skewed 384; types 192/192) groups with both orientations in one C=192 wrap=0 bad=0 
+  islands  seed 1: ok=True |C|=3 phase-changing C=1 switches=128 (N below 64, F below 64; skewed 128; types 64/64) groups with both orientations in one C=64 wrap=0 bad=0 
+  islands  seed 2: ok=True |C|=3 phase-changing C=1 switches=128 (N below 64, F below 64; skewed 128; types 64/64) groups with both orientations in one C=64 wrap=0 bad=0 
+  islands  seed 3: ok=True |C|=3 phase-changing C=1 switches=128 (N below 64, F below 64; skewed 128; types 64/64) groups with both orientations in one C=64 wrap=0 bad=0 
+  mixed    seed 0: ok=True |C|=2 phase-changing C=0 switches=0 (N below 0, F below 0; skewed 0; types 0/0) groups with both orientations in one C=0 wrap=0 bad=0 
+  mixed    seed 1: ok=True |C|=2 phase-changing C=1 switches=128 (N below 64, F below 64; skewed 128; types 64/64) groups with both orientations in one C=64 wrap=0 bad=0 
+  mixed    seed 2: ok=True |C|=2 phase-changing C=0 switches=0 (N below 0, F below 0; skewed 0; types 0/0) groups with both orientations in one C=0 wrap=0 bad=0 
+  mixed    seed 3: ok=True |C|=2 phase-changing C=1 switches=128 (N below 64, F below 64; skewed 128; types 64/64) groups with both orientations in one C=64 wrap=0 bad=0 
+== TOTAL positive runs: {'inst': 12, 'ok': 12, 'vertices': 3538944, 'switch': 1408, 'N_below': 704, 'F_below': 704, 'CQ_both': 704, 'skew': 1408, 'C_change': 11, 'type0': 704, 'type1': 704} time 68s
