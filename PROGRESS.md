@@ -1296,4 +1296,19 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
     - the N094 follow-up, the variance for the trigonometric ensemble on T^m, transplanting the verified Kostlan proof
       (bc-644584fa).
   - N196 (tricosm and hexacosm) and N180 (the C^{1,α} threshold) are grade B and held.
+- 2026-12-21 00:49 PT — **N145 red → half; N143 red → green** (Bang degree, `targets/bang-degree/`).
+  - Hostile audit A (bc-c4c28f54): no INVALID result. F1 is one proof step of the N144 product rule: NSV Theorem B as printed
+    fails at 𝔫_f = 0. F2–F4 are wording and citation fixes.
+  - Blind A (bc-8140629d): B1–B9 and B10(b) VALID, with B3 reproved by a different method. B10(a), the N144 product rule, is
+    not reconstructed as stated: the blind finds NSV's proof of Theorem B covers only the ceiling degree, and proves the rule
+    in the Cauchy class and for the ceiling degree.
+  - Records:
+    - N145: the sharp threshold e ↦ κe and the dichotomy;
+    - N143: the exact Chebyshev formula and the two-sided Bernstein-degree bound (elementary; answered under both natural
+      normalizations);
+    - problems.yaml (recorded_commit b9032ddf), README, OPEN_STATUS and AUDIT.md.
+  - N144 waits for the hostile auditor's adjudication of the product rule.
+  - Leja paper: audit 4 confirmed revision 3; audit 3 confirmed with one verbatim fix, applied as revision 3.1. The R1.6 blind
+    check is still running.
+  - Disks: 46 yellow, 43 green, 71 half, 77 red.
 

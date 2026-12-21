@@ -15,7 +15,7 @@ Build PDFs with `TZ=America/Los_Angeles` set: the machine clock is UTC, and LaTe
 otherwise show the next day in the evening. Write all dates and times in Pacific time.
 
 Status at 2026-12-20 22:59 PT:
-- Disks: 46 yellow, 42 green, 70 half, 79 red. At the start of the run they were 43, 42, 65, 87.
+- Disks: 46 yellow, 43 green, 71 half, 77 red. At the start of the run they were 43, 42, 65, 87.
 - Literature: N044, N079, N177 found solved (preprints, each checked independently in full).
 - Verified this run (hostile audit + blind reconstruction; recorded on the sheets, in problems.yaml and in each AUDIT.md):
   - N100, red → half: a localization of Tolsa's theorem (`targets/lin-boundary-uniqueness/`).
@@ -35,6 +35,13 @@ Status at 2026-12-20 22:59 PT:
   - N094, red → half (2026-12-21 00:20 PT; `targets/kostlan-variance/`): Var N ≤ C_m n^{m/2} for Kostlan's ensemble on S^m,
     all m ≥ 2 (volume order; the upper half of the natural guess), and the same for nodal domains. Credit: the spherical
     counterpart of BMM25's Euclidean bound; before, only ≈ n^m up to logarithms was derivable (Diatta–Lerario + NS16).
+  - N145, red → half, and N143, red → green (2026-12-21 00:48 PT; `targets/bang-degree/`).
+    - N145: under a real-analytic φ the Bang degree is invariant exactly up to e ↦ κe (κ = max|φ′|); a linear bound holds
+      iff sup A(j)/j < ∞ (for A(j)/j bounded or tending to ∞).
+    - N143: an exact Chebyshev formula for polynomials in a fixed class, and two-sided Bernstein-degree bounds. This
+      answers the question under its two natural normalizations; the result is elementary.
+    - N144 is pending: the hostile auditor is adjudicating the blind's objection to NSV Theorem B (floor vs ceiling degree)
+      for the product rule.
 - In flight:
   - Sixth pass (`targets/SIXTH_PASS_CANDIDATES.md`, launched 2026-12-21 00:31 PT), four constructors:
     - N067(b), tails of M at a typical maximum (bc-c9c35db9, `targets/maxima-basin-tails/`);
@@ -52,9 +59,9 @@ Status at 2026-12-20 22:59 PT:
   - N225 Q2 constructor A claims Var N(R) ≤ C_γ R^{10/3+γ} for the random plane wave (beats R^{7/2}), via ε^{3+γ}
     concentration: hostile audit A (bc-5bbd016f) VALID WITH FIXES (M1, measurability wording only); blind A (bc-0443e231)
     running.
-  - Bang degree N143–N145 constructor A claims the threshold invariance e ↦ κe (sharp), the dichotomy for N145, an exact
-    Chebyshev formula for N143, and product/derivative rules for N144: hostile audit A (bc-c4c28f54) and blind A
-    (bc-8140629d) running.
+  - Bang degree: N145 and N143 VERIFIED → recorded above. N144: the derivative rule passes both checks. For the product rule,
+    the blind reconstructs only the Cauchy-class and ceiling-degree versions; the adjudication by the hostile auditor
+    (bc-c4c28f54) is running.
   - Constructor running: N116 (bc-ced3458f). Any claim gets a hostile audit and a blind reconstruction.
   - Finished without a sheet change: N138 constructor D (route obstruction recorded in its AUDIT.md).
   - See PROGRESS.md for each worker.
