@@ -322,6 +322,8 @@ Status at 2026-12-21 09:50 PT:
         (6) (commit a41c495f). Constructor version 2 DONE 08:06 PT (md5 c2660cdb…, 809 lines; statements unchanged; F1–F5, R1–R8);
         CONFIRMED WITH REMARKS 08:18 PT (C1, C2 editorial); version 2.1 (08:26 PT, md5 bb7a445a…) checked by the coordinator
         against the diff; target closed;
+  - Twelfth pass: planner bc-d143410a launched 09:53 PT (writes `targets/TWELFTH_PASS_CANDIDATES.md`; constructors at about 10:30 PT,
+    due about 14:00 PT; everything recordable before 17:30 PT).
   - Eleventh pass: planner (bc-b9c7a872) DONE 09:31 PT, `targets/ELEVENTH_PASS_CANDIDATES.md` (md5 961061fe…, 375 lines): three
     candidates, all transplants or short arguments on half sheets; nothing outside the nodal block reached grade A (best reserve:
     the N180 Dini threshold, grade B). Constructors launched 09:36 PT (same VM):
