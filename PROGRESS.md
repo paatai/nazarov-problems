@@ -1207,3 +1207,8 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   - constructors on N052, N094, N116, Bang degree and N225.
   - Save reminders sent to the N052, N094 and N116 constructors; the N052 and N094 reports did not exist yet, and N116 was
     last saved at 21:24.
+- 2026-12-20 23:10 PT — N095: the auditor confirmed constructor B version 2 for the mathematics.
+  - Two citation errors in the credit were checked against the arXiv sources.
+  - The N095 sheet's credit sentence for the low-degree mechanism is now precise: Diatta–Lerario Theorem 8 and Ancona Theorem
+    1.5, with Gayet–Welschinger Theorem 1 as the first rarefaction result.
+  - PDF rebuilt; no change to the results.

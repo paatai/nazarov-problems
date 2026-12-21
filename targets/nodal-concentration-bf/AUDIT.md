@@ -87,3 +87,21 @@ New as far as we can tell (both checks). The best previous upper bound was super
 **N095 stays half (stronger).** Part (a) asks for speed R² in both tails; the upper tail at speed R² remains open. Sheet
 items (5)–(7) added, with the credits of audit F6–F7. Constructor B version 2 (wording, credits, the F1 order of the
 missing statements) is in progress; the sheet uses only statements verified by both checks.
+
+## Constructor B version 2 confirmed (2026-12-20 23:10 PT)
+The auditor appended §15 "Confirmation of version 2" to `audit_hostile_B.md` (md5 c2a5ffb0…, 472 lines).
+
+- **CONFIRMED for the mathematics.**
+  - F1–F9 are applied correctly. F4 goes further than asked: outer probability is used for C and E_η too.
+  - The parameter order and the conditions M ≥ max(ηs², M_0) and |J+| ≥ p_1²/(ηs²) of §8 check out, as do §9 and Theorem 10.2.
+- **Two citation errors in the credit text.** Both come from the audit's own F7 wording; neither changes any verdict.
+  - E1: Diatta–Lerario's Theorem 8 is proved by projecting onto polynomials of degree L = (α/c)^{1/n}d, not of degree
+    O(√(d log d)); the latter is their Theorem A.
+  - E2: the low-degree mechanism is Diatta–Lerario's Theorem 8 and Ancona's Theorem 1.5. Gayet–Welschinger's Theorem 1, the
+    first exponential rarefaction result, uses laminar currents, and Ancona stresses after his Theorem 1.3 that his
+    techniques differ.
+  - The coordinator checked both against the arXiv sources: arXiv:1812.10137, the `thm` counter gives Theorem 8; arXiv:2009.11951,
+    Theorems 1.3 and 1.5.
+- **The N095 sheet sentence was corrected accordingly** ("follows the mechanism of Diatta–Lerario [Theorem 8 of the arXiv
+  version] and Ancona [Theorem 1.5] … which began with Gayet–Welschinger [Theorem 1] (proved by other means)") and the PDF was
+  rebuilt.

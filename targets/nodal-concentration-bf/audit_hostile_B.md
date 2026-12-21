@@ -408,3 +408,65 @@ components".
 - `targets/nodal-concentration-bf/code_hostile_B/checks_B.py` and `checks_B_output.txt` (written for this audit).
 - arXiv TeX sources in /tmp: 2601.04002 (v2), 2012.10302, 2012.10857, 2303.14808, 1709.06760, 1711.05009, 1811.08169, 1812.10137, 2009.11951,
   2305.17586, 2307.10659, 1901.11336, 2209.04150, 2612.12353. DOI record of 10.1093/imrn/rnac035. arXiv abstract searches (§12).
+
+## §15. Confirmation of version 2
+
+Date: 2026-12-20 23:08 PST. Target: `constructor_B.md` version 2, commit 6ec1350b, **md5 028b534ca2ac27b87b8774410f690257**, 599 lines, read through
+`git diff d2e3d5ae` and a word diff against version 1. The new §8 and §9 were checked line by line against the paper (`main.tex` lines 240–375 and
+466–540: hoeffding, stab, cor:count, fewbad, sigma, (P1)–(P4) and the proof of Theorem thm:upper) and against A (Lemmas 1–4, §7, (F3), (F4), (F8)).
+
+**Verdict: CONFIRMED for the mathematics.** F1–F9 are applied correctly, the written-out §8 and §9 are correct, and nothing else in the mathematics
+changed. Two citation errors remain in the credit text (E1, E2 below). Both come from this audit's own §12 and F7, which version 2 follows faithfully;
+they change no verdict, and each needs a one-line fix.
+
+*F1–F9.*
+- F1 ✓. §0, §10 and §12 give the chain (U♭) ⇒ (MEP$_{\rm joint}$) ⇒ (OBT) ⇒ target (U). (OBT) is called the weakest sufficient missing statement
+  isolated (its single-box form is necessary for finite-range analogues), and (MEP$_{\rm joint}$) a stronger sufficient one. "Smallest missing lemma"
+  survives only as A's description of (LB2). No relation (OBT) ↔ (MEP$_1$) is claimed.
+- F2 ✓. Theorem B′ is described everywhere as a bound for $\{N^{\ge\delta}_S(R;F)>(\nu+\varepsilon)\operatorname{vol}S(R)\}$, with ν the constant of all
+  components, not as concentration about $\nu_\delta\operatorname{vol}S(R)$. No optimality is claimed, and the §0 bullet now says $\delta\in(0,1]$, as the
+  theorem does.
+- F3 ✓; details below.
+- F4 ✓. (B11) is correct. Version 2 uses outer probability for $N^{\ge\delta}$ and also for $C$ and $E_\eta$. Every step that uses it (monotonicity,
+  countable subadditivity, Markov and Hölder through measurable majorants) is valid for outer measure.
+- F5 ✓. Every clash listed in F5 is renamed, and no old symbol survives in a conflicting role.
+- F6 ✓. The rate is written as speed $R$, i.e. $e^{-c\sqrt{\operatorname{vol}S(R)}}$, throughout. McAuley is cited as Corollary 2.5. Lakshmi Priya's
+  Theorems 1.6 and 1.8 were checked against the arXiv source (numbering and content). The lower-tail term $2e^{-c\operatorname{vol}S(R)}$ in Corollary B1
+  is A's Theorem 1.
+- F7 ✓, except E1 and E2. The Basu–Dembo–Feldheim–Zeitouni credit and title, the IMRN reference and DOI, the Gayet–Welschinger bibliographic data and
+  Ancona's theorem numbers are correct.
+- F8 ✓. $n_h$ is a maximum over $j$, with no integrality assumption on $s/h$.
+- F9 ✓. The borderline-oval argument is correct, and Lemma S states Lemma T's hypotheses. The `bf_tails.py` mismatch (docstring "{2,4,8}",
+  `BOX_SIDES = (4, 8, 16)`; the code is unchanged) is recorded in §11, which is enough for a cosmetic item.
+
+*§8 and §9 (F3).*
+- Order of choices: (s1); (s2), then $L=s+4$, $D_0$, $C_J$, $c_J$ and $p_1=\lceil D_0/s\rceil$; (M); (μ); (r), then $p=\lceil(4r+4)/s\rceil+2$; (R).
+  Each choice depends only on earlier ones.
+- $M\ge\max(\eta s^2,M_0(C_J,c_J,\eta s^2,p_1^2))$ is right. $M\ge\eta s^2$ gives $\delta=\eta s^2/(3M)\in(0,1]$, as fewbad requires; this condition is in
+  the paper's (P2) but missing from A §7. $M\ge M_0$ is Lemma H's condition with $\eta s^2$ in place of η and $P=p_1^2$ classes. Lemma H has no
+  restriction η ≤ 1, so $\eta s^2>1$ is allowed.
+- $|J^+|\ge p_1^2/(\eta s^2)$ is exactly Lemma H's condition $|J|\ge P/\eta$ under the same substitution, and it holds for large $R$ by (8.0).
+- (8.0) (Steiner) and (8.0′) (closed tiles; Lemma 2 with ℓ = 1) are correct. (8.1), (8.2), steps (a)–(c) and the conclusion
+  $(\nu+7\eta)|J^+|s^2\le(\nu+\varepsilon)\operatorname{vol}S(R)$ reproduce the paper's proof, with Lemma U replaced by Proposition E and Lemma H. Checked
+  individually: the independence distance $(p-1)s-4>4r$, both Hoeffding exponents, the admissibility condition $m_H\le\mu\sqrt\delta/(2\sqrt2)$,
+  $3\delta=\eta s^2/M$, and $1+3+1+2=7$.
+- §9 changes exactly what it should. (r) uses $\bar\delta$. $M\ge\eta s^2$ is kept, and $M\ge M_0$ is replaced by $e^{-\theta'M}C_h^{n_h}\le\theta'\eta s^2/2$.
+  $p_1$ and the first condition of (R) are dropped, since Lemma H is not used. Theorem 10.2 takes $M\ge M_0'$ from Lemma H′ and drops the first
+  condition of (R); this is correct, since Lemma H′ has no condition on $|J|$.
+
+*No other change.* §4 and §7 have no hunks. Every other hunk is one of F1–F9 or an F5 rename. No statement or proof changed outside the F-fixes.
+
+*Remaining: citation errors in the credit text (errata to this audit's §12 and F7).*
+- **E1.** §2 says that Diatta–Lerario's Theorem 8 is proved "via approximation by polynomials of degree $O(\sqrt{d\log d})$". That degree belongs to
+  their Theorem A (approximation with probability $1-O(d^{-a})$). The proof of Theorem 8 projects onto degree $L=(\alpha/c)^{1/n}d$, which is linear in
+  $d$; that is what gives the rate $e^{-\gamma_2d}$. Fix: "via projection onto polynomials of degree $L=(\alpha/c)^{1/n}d$".
+- **E2.** §2 ("The mechanism … is that of: Gayet–Welschinger, …") and Remark 6.1 attribute the mechanism "low-degree approximation plus a
+  Bezout/Harnack bound" to Gayet–Welschinger. Their proof of Theorem 1 uses currents of integration and weakly laminar currents (their §0.4), and
+  Ancona (arXiv:2009.11951, after Theorem 1.3) stresses that his techniques differ from theirs. Fix: credit the mechanism to Diatta–Lerario (Theorem 8)
+  and Ancona (Theorem 1.5, used for Theorems 1.2 and 1.3), and cite Gayet–Welschinger (Theorem 1) as the first exponential rarefaction result, proved
+  with laminar currents.
+- Neither changes the novelty assessment of §12: all three works concern counts of Harnack/Milnor order, far above the mean.
+
+Sources re-read for this section: Diatta–Lerario arXiv:1812.10137 (Theorem A, Theorem 8 and its proof, Remark 5); Ancona arXiv:2009.11951 (TeX:
+Theorems 1.2, 1.3, 1.5 and the paragraph after Theorem 1.3); Gayet–Welschinger, §0.4; Lakshmi Priya arXiv:2012.10302 (TeX, numbering of §1); the
+arXiv abstract page of 1709.06760 (title).
