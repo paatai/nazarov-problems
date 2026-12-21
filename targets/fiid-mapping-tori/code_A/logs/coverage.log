@@ -1,0 +1,24 @@
+cross-check: comp(Phi12), S = {(e1,3),(0,4)}: index 9 (expected 9)
+example | k | e1 cyclic | {e1 t^3, t^4} index | first |S|=4 example {c,d}, h(c)=3, h(d)=4 (generating; no translation, no exponent +-1, <S_odd> = <c> cyclic) | {e1 t^3, t^3, t^4} generates
+tricosm | 3 | True | 1 | {((1, 0),3),((0, 0),4)} | True
+hexacosm | 6 | True | 3 | {((1, 0),3),((1, 0),4)} | True
+Phi5 | 5 | True | 1 | {((0, 0, 0, 0),3),((1, 0, 0, 0),4)} | True
+Phi10 | 10 | True | 5 | {((0, 0, 0, 0),3),((1, 0, 0, 0),4)} | True
+Phi12 | 12 | True | 9 | {((1, 0, 0, 0),3),((1, 0, 0, 0),4)} | True
+Phi7 | 7 | True | 1 | {((0, 0, 0, 0, 0, 0),3),((1, 0, 0, 0, 0, 0),4)} | True
+Phi9 | 9 | True | 1 | {((1, 0, 0, 0, 0, 0),3),((0, 0, 0, 0, 0, 0),4)} | True
+Phi14 | 14 | True | 7 | {((0, 0, 0, 0, 0, 0),3),((1, 0, 0, 0, 0, 0),4)} | True
+Phi18 | 18 | True | 3 | {((0, 0, 0, 0, 0, 0),3),((1, 0, 0, 0, 0, 0),4)} | True
+Phi3+Phi6 | 6 | False | 0 | none found | False
+comp(Phi3*Phi6) | 6 | True | 3 | {((1, 0, 0, 0),3),((1, 0, 0, 0),4)} | True
+Phi3+Phi12 | 12 | False | 0 | none found | False
+Phi3+Phi3 | 3 | False | 0 | none found | False
+Phi5+Phi3 | 15 | False | 0 | {((0, 0, 0, 0, 1, 0),3),((1, 0, 0, 0, 0, 0),4)} | False
+Phi20 | 20 | True | 25 | {((0, 0, 0, 0, 0, 0, 0, 0),3),((1, 0, 0, 0, 0, 0, 0, 0),4)} | True
+Phi24 | 24 | True | 1 | {((1, 0, 0, 0, 0, 0, 0, 0),3),((0, 0, 0, 0, 0, 0, 0, 0),4)} | True
+Phi15 | 15 | True | 1 | {((1, 0, 0, 0, 0, 0, 0, 0),3),((0, 0, 0, 0, 0, 0, 0, 0),4)} | True
+non-cyclic modules | random l with Z[rho] l = Z^n (out of 300) | first uncovered |S| = 6 example {(x,3),(y1,4),(y2,4)}
+Phi3+Phi6 | 0 | {((1, 0, 0, 0),3),((0, 0, 0, 0),4),((0, 0, 1, 0),4)}
+Phi3+Phi12 | 0 | {((1, 0, 0, 0, 0, 0),3),((0, 0, 0, 0, 0, 0),4),((0, 0, 1, 0, 0, 0),4)}
+Phi3+Phi3 | 0 | {((1, 0, 0, 0),3),((0, 0, 0, 0),4),((0, 0, 1, 0),4)}
+failures: 0

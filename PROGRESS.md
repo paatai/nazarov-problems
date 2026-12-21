@@ -1767,3 +1767,11 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
     count is credited to Di Bernardino–Shevchenko–Todino for squares.
   - The upper tail of the level-set count at speed R stays open. A recorded example shows why the cell-by-cell method cannot
     reach it.
+- 2026-12-21 07:27 PT — **N196 flat mapping tori: constructor finished** (`targets/fiid-mapping-tori/`).
+  - The claim covers every group Zⁿ ⋊_ρ Z with ρ of finite order, no eigenvalue 1 and det(I − ρ) odd. These are exactly the
+    cases left open by the sheet's mod-2 homology criterion; examples include n = 4 and n = 6.
+  - The claim: a generating set with an element of t-exponent ±1 and an even element outside its cyclic group is
+    Borel-matchable, hence has a factor-of-iid perfect matching; so is a set with an odd element and a translation.
+  - The new idea: switch the matching on groups of four columns at once. Pairs of columns, which worked for the two
+    3-dimensional groups, provably fail for some of these groups.
+  - Hostile audit and level-1 blind launched.

@@ -280,7 +280,10 @@ Status at 2026-12-21 02:58 PT:
     - rank 3, N095(b) lower tail at speed d^{m/2} for real algebraic (Kodaira) ensembles (bc-fed0662f, `targets/kodaira-lower-tail/`,
       due 10:30 PT);
     - rank 4, N196 flat mapping tori Z^n ⋊_ρ Z with ρ of finite order and det(I−ρ) odd (bc-4fcf4f7a, `targets/fiid-mapping-tori/`,
-      due 10:30 PT).
+      due 10:30 PT): constructor A DONE 07:25 PT (md5 75265e9d…, 768 lines), COMPLETE — Theorem 1 (a with h(a) = ±1 and an even
+      b ∉ ⟨a⟩ ⇒ Borel-matchable, via groups of four columns and Lemma TQ), Theorem 2 (odd element + translation), Corollary 3
+      (⟨S_odd⟩ not cyclic ⇒ FIID, BKS), Proposition P (pairs fail for comp(Φ₁₂)), Lemma 4 and examples (uncovered class).
+      Hostile audit A bc-7903e2a2 and blind A (level 1, claims M0–M6, brief `blind_statements_A.md`) bc-ab13ee08 launched 07:27 PT.
   - N095(b), odd-n optimality (claim K5): VERIFIED 2026-12-21 03:08 PT (hostile A2 bc-009f636f + blind B bc-7a5e5959) →
     recorded above.
   - Paper revision 2 of `paper/nonsmooth-decay/` (bc-807e24b9): DONE 2026-12-21 02:57 PT (25 pp.; main.tex md5 2b1badbd…, main.pdf

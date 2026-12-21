@@ -1,0 +1,32 @@
+Phi12, S={t,e1} seed 0 random: D=16 ell=13 R=79 |V|=122880 (H=480) |A|=3407 |B_far|=26069 buffer comps=2 -> bad 0
+Phi12, S={t,e1} seed 0 forced: D=16 ell=13 R=79 |V|=122880 (H=480) |A|=3407 |B_far|=26069 buffer comps=2 -> bad 0
+Phi12, S={t,e1} seed 1 random: D=16 ell=13 R=79 |V|=122880 (H=480) |A|=3584 |B_far|=26196 buffer comps=2 -> bad 0
+Phi12, S={t,e1} seed 1 forced: D=16 ell=13 R=79 |V|=122880 (H=480) |A|=3584 |B_far|=26196 buffer comps=2 -> bad 0
+Phi12, S={t,e1} seed 2 random: D=16 ell=13 R=79 |V|=122880 (H=480) |A|=3495 |B_far|=23356 buffer comps=2 -> bad 0
+Phi12, S={t,e1} seed 2 forced: D=16 ell=13 R=79 |V|=122880 (H=480) |A|=3495 |B_far|=23356 buffer comps=2 -> bad 0
+Phi12, S={t,e1 t^2} (skewed) seed 0 random: D=18 ell=15 R=89 |V|=227328 (H=888) |A|=3407 |B_far|=29454 buffer comps=2 -> bad 0
+Phi12, S={t,e1 t^2} (skewed) seed 0 forced: D=18 ell=15 R=89 |V|=227328 (H=888) |A|=3407 |B_far|=29454 buffer comps=2 -> bad 0
+Phi12, S={t,e1 t^2} (skewed) seed 1 random: D=18 ell=15 R=89 |V|=227328 (H=888) |A|=3584 |B_far|=29510 buffer comps=2 -> bad 0
+Phi12, S={t,e1 t^2} (skewed) seed 1 forced: D=18 ell=15 R=89 |V|=227328 (H=888) |A|=3584 |B_far|=29510 buffer comps=2 -> bad 0
+Phi12, S={t,e1 t^2} (skewed) seed 2 random: D=18 ell=15 R=89 |V|=227328 (H=888) |A|=3495 |B_far|=26687 buffer comps=2 -> bad 0
+Phi12, S={t,e1 t^2} (skewed) seed 2 forced: D=18 ell=15 R=89 |V|=227328 (H=888) |A|=3495 |B_far|=26687 buffer comps=2 -> bad 0
+Phi12, S={e2 t,e1} (a != t) seed 0 random: D=16 ell=13 R=79 |V|=122880 (H=480) |A|=3407 |B_far|=26073 buffer comps=78 -> bad 0
+Phi12, S={e2 t,e1} (a != t) seed 0 forced: D=16 ell=13 R=79 |V|=122880 (H=480) |A|=3407 |B_far|=26073 buffer comps=78 -> bad 0
+Phi12, S={e2 t,e1} (a != t) seed 1 random: D=16 ell=13 R=79 |V|=122880 (H=480) |A|=3584 |B_far|=26188 buffer comps=108 -> bad 0
+Phi12, S={e2 t,e1} (a != t) seed 1 forced: D=16 ell=13 R=79 |V|=122880 (H=480) |A|=3584 |B_far|=26188 buffer comps=108 -> bad 0
+Phi12, S={e2 t,e1} (a != t) seed 2 random: D=16 ell=13 R=79 |V|=122880 (H=480) |A|=3495 |B_far|=23358 buffer comps=68 -> bad 0
+Phi12, S={e2 t,e1} (a != t) seed 2 forced: D=16 ell=13 R=79 |V|=122880 (H=480) |A|=3495 |B_far|=23358 buffer comps=68 -> bad 0
+Phi5, S={t,e1} seed 0 random: D=8 ell=6 R=40 |V|=81920 (H=320) |A|=3407 |B_far|=25148 buffer comps=2 -> bad 0
+Phi5, S={t,e1} seed 0 forced: D=8 ell=6 R=40 |V|=81920 (H=320) |A|=3407 |B_far|=25148 buffer comps=2 -> bad 0
+Phi5, S={t,e1} seed 1 random: D=8 ell=6 R=40 |V|=81920 (H=320) |A|=3584 |B_far|=25262 buffer comps=2 -> bad 0
+Phi5, S={t,e1} seed 1 forced: D=8 ell=6 R=40 |V|=81920 (H=320) |A|=3584 |B_far|=25262 buffer comps=2 -> bad 0
+Phi5, S={t,e1} seed 2 random: D=8 ell=6 R=40 |V|=81920 (H=320) |A|=3495 |B_far|=22421 buffer comps=2 -> bad 0
+Phi5, S={t,e1} seed 2 forced: D=8 ell=6 R=40 |V|=81920 (H=320) |A|=3495 |B_far|=22421 buffer comps=2 -> bad 0
+comp(Phi3*Phi6), S={t,e1} seed 0 random: D=10 ell=7 R=49 |V|=92160 (H=360) |A|=3407 |B_far|=26084 buffer comps=2 -> bad 0
+comp(Phi3*Phi6), S={t,e1} seed 0 forced: D=10 ell=7 R=49 |V|=92160 (H=360) |A|=3407 |B_far|=26084 buffer comps=2 -> bad 0
+comp(Phi3*Phi6), S={t,e1} seed 1 random: D=10 ell=7 R=49 |V|=92160 (H=360) |A|=3584 |B_far|=26207 buffer comps=2 -> bad 0
+comp(Phi3*Phi6), S={t,e1} seed 1 forced: D=10 ell=7 R=49 |V|=92160 (H=360) |A|=3584 |B_far|=26207 buffer comps=2 -> bad 0
+comp(Phi3*Phi6), S={t,e1} seed 2 random: D=10 ell=7 R=49 |V|=92160 (H=360) |A|=3495 |B_far|=23362 buffer comps=2 -> bad 0
+comp(Phi3*Phi6), S={t,e1} seed 2 forced: D=10 ell=7 R=49 |V|=92160 (H=360) |A|=3495 |B_far|=23362 buffer comps=2 -> bad 0
+totals: {'bad': 0, 'buffer_components': 556, 'gadget_kind_0': 2161, 'gadget_kind_1': 2063, 'instances': 30, 'phase_changing_C': 274, 'skew': 512, 'switch_F_below': 2112, 'switch_N_below': 2112, 'vertices': 3883008}
+TOTAL bad 0 
