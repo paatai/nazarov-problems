@@ -14,7 +14,7 @@ Log: PROGRESS.md section "Continuation run"; literature log `catalog/recheck/LOG
 Build PDFs with `TZ=America/Los_Angeles` set: the machine clock is UTC, and LaTeX's \today (the "Status as of" line) would
 otherwise show the next day in the evening. Write all dates and times in Pacific time.
 
-Status at 2026-12-21 10:28 PT:
+Status at 2026-12-21 10:36 PT:
 - Disks: 46 yellow, 43 green, 74 half, 74 red. At the start of the run they were 43, 42, 65, 87.
 - Literature: N044, N079, N177 found solved (preprints, each checked independently in full).
 - Verified this run (hostile audit + blind reconstruction; recorded on the sheets, in problems.yaml and in each AUDIT.md):
@@ -373,6 +373,10 @@ Status at 2026-12-21 10:28 PT:
         counts, first moments only (Hammersley–Chapman–Robbins + path sensitivity); (b) (DC) levels of positive measure; (RV) ⟹ (LF);
         (c) matching upper bound via BMM25; example ≍ R^{3d−2β}. d = 2 essentially BMM22; d ≥ 3 new as far as we can tell but
         expected. Hostile audit A bc-a78b3958 and blind A (level 1, claims P1–P7) bc-51036594 launched 10:10 PT (due about 11:55 PT).
+        Audit DONE 10:35 PT (md5 9b859739…, 514 lines): VALID WITH FIXES — no gap; (a) for all R ≥ R_0; F1 credit: McAuley–Muirhead
+        arXiv:2501.14707 (lattice GFF, every d ≥ 3, exact order R^{d+2}; lattice lower bounds), so "new for fields on ℝ^d, d ≥ 3;
+        expected; lattice analogue known"; F2 Prop 7.2(i) "every k ≥ 1" → "2k > d − β"; F3 sheet normalisation (2R)^{−d}, drop
+        "generic". Waiting for blind A.
   - Tenth pass: planner (bc-f4d8a3a0) DONE 07:52 PT, `targets/TENTH_PASS_CANDIDATES.md` (md5 08189515…, 377 lines; committed): three
     candidates, not five; the long-range lower-tail speed is deferred until `ns09-lower-tail` reports. Constructors launched 07:59 PT,
     due about 11:15 PT:

@@ -41,4 +41,37 @@ The proposed sheet text is §12 (N225 item (N)); the attack list is §11.
 - hostile audit A: bc-a78b3958;
 - blind reconstruction A (level 1, brief `blind_statements_A.md`, claims P1–P7): bc-51036594.
 
-**Open:** hostile audit A (bc-a78b3958); blind A (bc-51036594).
+## Hostile audit A (bc-a78b3958; final 2026-12-21 10:35 PT)
+`audit_hostile_A.md` (md5 9b859739…, 514 lines) and `code_audit_A/` (`lf_numerics.py`, md5 d2b07273…, 129 lines;
+`lf_numerics_output.txt`, md5 5884b896…, 64 lines). Audited `constructor_A.md` md5 9e79732f… (unchanged from 10:10 to 10:35 PT).
+
+**Verdict: VALID WITH FIXES (F1–F3).** C1–C18 check; no gap in the mathematics.
+- Theorem S(a) holds for all R ≥ R_0, not only along a sequence: each of the four Dini forms gives |Δν_⋆| ≥ ch for all small h
+  of one sign. α < 2 enters only through Tσ_T → ∞ (C²-control of the shift; R^{d−1} = o(R^dσ_{κR})). The order of choices is not
+  circular. No import needs integrability of q or K beyond (H′).
+- Imports checked in the arXiv v2 sources: BMM25 Assumption 1, Lemmas 2 and 12, Theorem 4, Corollary 2(1); BMM22 Assumptions 2.1
+  and 2.5, Theorem 2.7, Remark 2.10.
+- F1 (credit): McAuley–Muirhead [MM25] (arXiv:2501.14707v2) is missing. Its Theorem 1.4 gives Var N_R(ℓ) ∼ β_{d,1}μ′(ℓ)²R^{d+2}
+  = R^{2d−α} (α = d − 2) for the lattice Gaussian free field in every d ≥ 3 at levels with μ′ ≠ 0 (including α ≥ 2), Theorem 1.10
+  the lower bound for a class of lattice fields, and its §1.3 says BMM22's lower bound "translated to the setting of the GFF" gives
+  R^{d+2}. Replacement texts for C19, §10, summary item 8, §12 and §13 are in the audit.
+- F2: Prop 7.2(i) "for every k ≥ 1" is false (Corollary LR needs 2k > d − β); should read "every integer k with 2k > d − β".
+  Nothing depends on it.
+- F3 (sheet text): normalise ν_⋆ := lim (2R)^{−d}E N_⋆(R) for the sheet's cube (−R, R)^d, with the matching sandwich; drop "at
+  generic levels" (part (b) gives positive-measure sets in every half-line).
+- Optional remarks R1–R8 (choice of κ_i at event times; D := max(1, 2ρ_ψ); "at most of order 1/κ"; BMM22 also allows
+  non-isotropic fields; reference data for McA26b, Ham50, CR51; how routine d ≥ 3 is; (S) a genuine extra hypothesis of (c); the
+  BMM25 typo R^{2−β} for R^{4−β} confirmed).
+- Literature: lattice fields KNOWN ([MM25] Theorems 1.4, 1.6, 1.10, exact asymptotics); stationary Gaussian fields on ℝ^d, d ≥ 3:
+  NEW AS FAR AS WE CAN TELL (arXiv topic and author queries, citers of BMM22 (15) and BMM25 (5) in two citation indexes, web
+  search, the Beliaev survey, McAuley's thesis), but expected and stated as known by specialists (BMM22 §2.3, McA26 §1.1, McA26b
+  §1, MM25 §1.3, all citing only the planar BMM22). Suggested label: "new as far as we can tell for fields on ℝ^d, d ≥ 3; expected;
+  the lattice analogue is [MM25]". The first-moment route (Hammersley–Chapman–Robbins plus path sensitivity) differs from
+  BMM22's planar second-moment route.
+- Numerics (evidence only): d = 3, β = 2: Tσ_T² → I and m_T(0) from 1.00002 to 1.3936 (limit U(0)/I = 1.3943), confirming
+  Remark 1.3; β = 1.8: r^{0.6}K(r) ↑ 35.23; negative controls: Gaussian kernel (σ_T² ~ T^{−3}, (LF1) fails) and β = 2.6 (Tσ_T
+  bounded).
+- LaTeX the auditor would accept (item (N), proof in brief, credit, a "Previous results" clause on MM25, the "What remains"
+  replacement, audit-record line, bibitems BMM22, MM25 v2, Ham50, CR51, BGT87): section "LaTeX I would accept".
+
+**Open:** blind A (bc-51036594).
