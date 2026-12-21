@@ -162,7 +162,12 @@ Both scripts are single-threaded (numpy, mpmath) and each output file reproduces
   - |Q(a)|, Λ′ and Λ_n for disc Leja sequences started at a ∈ {0.3, 0.7, 0.9}.
 
 ## Status
-**REVISION 2 — PAPER AUDIT PENDING** (2026-12-20 23:27 PT). The verified negative answer to the former Problem 9.1 (CKL_sep fails on 𝔻̄ for
+**REVISION 2 — PAPER AUDIT PENDING** (2026-12-20 23:27 PT). Paper audit 3 (bc-eab44888, 2026-12-21 00:03 PT): **PASS WITH MINOR
+REVISIONS** (`AUDIT_paper_3.md`, md5 c6d0f37a…; `code_audit3/`, all checks PASS). §8 is correct and fully proved except one
+unproved sentence (R5: the Sudler-route sentence at l.718; prove it in 5 lines or delete it). Required changes R1–R6 are scope wording:
+"not tails of τ-Leja sequences *of the closed disc*", Theorem 8.8 refutes only a sufficient condition, Remark 8.9(1), Problem 10.1
+paragraph, and Remark 7.10 made consistent with §8. Old→new LaTeX is in §6 of the audit file. Paper audit 4 (bc-1fd6cbe1) is
+still running; both sets of fixes will go into one revision. The verified negative answer to the former Problem 9.1 (CKL_sep fails on 𝔻̄ for
 every τ, A, C) is recorded in the new §8, with complete proofs, and Problem 10.1 is rewritten as a Key Lemma restricted to τ-Leja
 configurations (see `REVISIONS.md`, Round 2). Current files: main.tex md5 21b81314…, main.pdf md5 c0b04691…, 20 pp. The revision needs a
 paper audit, in particular of the transcription of §8 (F1–F4 applied), the Remark 8.5 example and the edited paragraphs of §§1, 7 and 10.
