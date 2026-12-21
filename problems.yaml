@@ -3366,6 +3366,7 @@ problems:
   - Markov inequality
   - Bernstein degree
   recorded: '2026-12-21 00:48 PT'
+  recorded_commit: b9032ddf
   openness_file: catalog/openness/E1_uncertainty.md
   status_refs:
   - label: A. Rainer, arXiv preprint (2026) — Bang-degree variant; says the analogy with polynomial degree is limited (no bound by the degree)
@@ -3411,6 +3412,7 @@ problems:
   - composition
   - change of variables
   recorded: '2026-12-21 00:48 PT'
+  recorded_commit: b9032ddf
   openness_file: catalog/openness/E1_uncertainty.md
 - id: N146
   slug: level-sets-of-logarithmic-potentials-and-the-ide
