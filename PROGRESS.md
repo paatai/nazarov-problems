@@ -1227,3 +1227,8 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   - prob:ckl is rewritten as a Key Lemma restricted to τ-Leja configurations; prob:disc and the localization remark are corrected;
     the abstract and introduction are updated.
   - STATUS: revision 2, paper audit pending. Two independent paper audits launched.
+- 2026-12-20 23:36 PT — N225 Q2 constructor A done (bc-9f840f3a). It claims, for the random plane wave,
+  P(|N(R) − m_R| > εR²) ≤ C_γ exp(−c_γ ε^{3+γ}R) and Var N(R) ≤ C_γ R^{10/3+γ}, improving R^{7/2} (BMM25, Cor. 2).
+  - Method: a transplant of verified N087 to discs (isoperimetry on ℓ², Agmon–Hörmander, grid-zero Lemma G, boundary-layer Lemma B).
+  - Committed with AUDIT.md and the blind brief (W1–W6). Hostile audit A (bc-5bbd016f) and blind A (bc-0443e231) launched.
+  - No sheet change until verified.

@@ -36,8 +36,10 @@ Status at 2026-12-20 22:59 PT:
     audit A (bc-bb6f7c14) and blind A (bc-319b9f16, brief `blind_statements_A.md`) running.
   - N052 constructor A claims flatness of reflectionless h·H^{d−1} on two-sided UR boundaries and vanishing of
     rotation-invariant ones (0 < s ≤ d−1): hostile audit A (bc-4e6a7583) and blind A (bc-afdb36ec) running.
-  - Constructors: Bang degree N143–N145 (bc-dbc0465b, relaunched after bc-560ea44f errored), N116 (bc-ced3458f),
-    N225 Q2 (bc-9f840f3a). Any claim gets a hostile audit and a blind reconstruction.
+  - N225 Q2 constructor A claims Var N(R) ≤ C_γ R^{10/3+γ} for the random plane wave (beats R^{7/2}), via ε^{3+γ}
+    concentration: hostile audit A (bc-5bbd016f) and blind A (bc-0443e231) running.
+  - Constructors: Bang degree N143–N145 (bc-dbc0465b, relaunched after bc-560ea44f errored), N116 (bc-ced3458f).
+    Any claim gets a hostile audit and a blind reconstruction.
   - Finished without a sheet change: N138 constructor D (route obstruction recorded in its AUDIT.md).
   - See PROGRESS.md for each worker.
 
