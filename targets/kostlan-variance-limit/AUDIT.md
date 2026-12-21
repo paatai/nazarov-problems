@@ -126,3 +126,15 @@ Bargmann–Fock fields, and the identification of the limit; through N(f_n) = 2N
 d^{−m/2} Var N_d on a real projective manifold that we know of (Kostlan's ℝP^m; along odd n if m ≥ 3).
 
 **Open:** constructor version 2 with F1–F4 (and R1–R8; §13 to quote the recorded sheet text), to be confirmed by the auditor.
+
+**Constructor version 2 (bc-2dba8c15; 08:06 PT; md5 c2660cdb…, 809 lines; version 1 was md5 1d47310c…, 676 lines):**
+- No theorem statement changed: a script compared all 26 labelled statements of versions 1 and 2. Only Lemma 6.1 changed, through F1
+  ((iii) now holds for each fixed r almost surely, hence simultaneously for countably many r; the uniform version is false).
+- F2 (balls instead of cubes in §7, with the local constancy of the counts from the Ehresmann lemma with corners of [KV]), F3 (the
+  Lusin–Souslin and product-measurability paragraph before Lemma 7.2), F4 (§11: "a first missing lemma"; (B3) needs truncated arm-event
+  bounds under the Palm measures of McAuley §4.3) and F5 (citations and credit: McAuley's anticipation, Severo IMRN 2024, BMM24 Ann.
+  Probab. 2024) are applied, with R1–R8. §13 now quotes the recorded sheet text from commit a41c495f, byte-identical by script.
+- Two points flagged by the constructor: F3 is applied with C³(ℝ^m) in place of the audit's C¹(ℝ^m), because the flows of Lemma 4.2
+  are C³; and the short proof that the avoidance set Z_n is empty for n ≥ 3 (§2.1) is new text, though the fact is the kostlan-variance
+  audit's K-F2 and nothing depends on it.
+- Sent to the auditor (bc-4e816bf1) for confirmation at 08:09 PT.

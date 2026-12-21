@@ -58,6 +58,11 @@ the audit's required fixes (§4 there) and optional remarks (§5 there). F1–F3
 - Also: the title, STATUS line and §0 record the verification; §11 adds the audit's novelty nuance; §13 points to the audit's answers;
   §15 logs version 2.
 
+**Version 2.1** (after the auditor's confirmation of version 2, `audit_hostile_A.md`, "Confirmation of version 2 (07:57 PT)"; version 2:
+md5 `520bddfafb85680702f0340a81119d59`, 958 lines). Two bookkeeping edits; no statement changed. §12 labels its quote "as recorded in commit
+`fd7630c6`" and notes that commit `a41c495f` corrected the remark (for odd $n$ the identity holds in every dimension). §10, K4: for odd $n$,
+$N(f_n)=2N_n-1$ almost surely for every $m\ge2$, so K4 holds along odd $n$ and remains open for even $n\ge4$. §15 logs version 2.1.
+
 ---
 
 ## 0. Claim ledger
@@ -800,6 +805,14 @@ hyperplane $H$ (a non-contractible loop has intersection number $1$ with $H$), s
 $H\cong\mathbb RP^{m-1}$. This bounds $\mathbb EN_{self}^2$ only by $O(n^{m-1})$, which is not $o(n^{m/2})$, so it does not transfer the order from one count to the
 other. Both orders hold independently: on $\mathbb S^m$ by the sheet's item (1) ([KV], [KVL-B]), on $\mathbb RP^m$ by Theorems A and B.
 
+*Odd $n$ (version 2.1).* For odd $n$, $N(f_n)=2N_n-1$ almost surely in every dimension $m\ge2$: exactly one component of $Z(P_n)$ has connected
+preimage. (The class of $Z(P_n)$ in $H_{m-1}(\mathbb RP^m;\mathbb Z/2)$ is $n$ times the hyperplane class, hence non-zero, so some component $O$ has
+non-zero class; $O$ has connected preimage, since otherwise its inclusion would factor through $\mathbb S^m$. Any other component with connected
+preimage would contain a loop that is non-contractible in $\mathbb RP^m$, and such a loop meets $O$ (mod-2 intersection number $1$).) This was
+verified with N094 item (6) (`targets/kostlan-variance-limit/AUDIT.md`) and checked independently by the auditor (`audit_hostile_A.md`,
+"Confirmation of version 2"). So the exact relation that K4 asks for holds along odd $n$, with $\operatorname{Var}N(f_n)=4\operatorname{Var}N_n$.
+K4 remains open for even $n\ge4$.
+
 ---
 
 ## 11. Literature check — verdict: **NEW AS FAR AS WE CAN TELL** (agreed in audit §7)
@@ -866,8 +879,8 @@ Version 1 proposed a sheet text here, as a new item (4). The audit accepted it w
 F4, cite [GW16, Theorem 1.1] in the journal numbering and complete the bibliographic data of GW16 and MM15; F5, number the item (5), since N094
 already has an item (4). The coordinator recorded that text as N094 item (5), with the matching bullets in "Proof in brief", "Novelty and
 credit" and "What remains", and with the additions listed under "Records" in the coordinator verdict of `AUDIT.md`. The version-1 proposal is
-superseded and is not repeated here. The recorded block of item (5), quoted verbatim from
-`problems/N094-variance-of-the-total-number-of-nodal-components/problem.tex` (lines 146–160):
+superseded and is not repeated here. The block of item (5) as recorded in commit `fd7630c6`, quoted verbatim from
+`problems/N094-variance-of-the-total-number-of-nodal-components/problem.tex` (lines 146–160 at that commit):
 
 ```latex
 \smallskip
@@ -886,6 +899,9 @@ $\operatorname{Var}N(f_n)=4\operatorname{Var}N_n$ and (5) is equivalent to (1) i
 components with connected preimage in $\mathbb S^m$ occur with positive probability for every even $n\ge4$), and (1) and (5) are proved
 independently.
 ```
+
+Commit `a41c495f`, which recorded item (6), later corrected the last sentence of this remark, since for odd $n$ the identity holds in every
+dimension (see K4 in §10), and rewrote the real-algebraic bullet of "What remains".
 
 ---
 
@@ -955,4 +971,8 @@ Version 2:
   R6, R7); sheet confirmed unchanged since its commit of 07:33:37.
 - 07:47:03 — §§11–14 edited (audit nuance; §12 replaced by the note and the verbatim quote of sheet lines 146–160, compared line by line by
   script; §13 note; bibliography data); leftover version-1 phrases checked; list of changes checked against the text. File final.
+
+Version 2.1:
+- 08:04:14 — after the auditor's confirmation of version 2 (07:57 PT): the sheet diff between commits `fd7630c6` and `a41c495f` checked;
+  §12 quote labelled with commit `fd7630c6` and the correction by `a41c495f` noted; K4 note on odd $n$ added; Version 2.1 note added. File final.
 

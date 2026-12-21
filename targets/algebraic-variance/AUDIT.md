@@ -161,3 +161,7 @@ version 2" (file now md5 b66cb04f…, 568 lines; 131 lines appended, nothing ear
 
 **Bookkeeping request sent 08:01 PT** to the constructor (bc-a30cd328): label the §12 quote "as recorded in commit fd7630c6" with a
 pointer to a41c495f, and add a note to K4 for odd n. These are labels and notes only, checked by the coordinator against the diff.
+
+**Version 2.1 (08:04 PT; md5 f971948f…, 978 lines), checked by the coordinator against the diff of version 2:** 22 inserted and 2
+changed lines, exactly the two requested edits (the §12 label with the pointer to a41c495f; the K4 note for odd n, with a correct
+mod-2 homology argument) plus the version note and the log line. No statement changed. **Target closed.**

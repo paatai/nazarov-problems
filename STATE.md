@@ -270,7 +270,8 @@ Status at 2026-12-21 02:58 PT:
         (own proofs; G2 non-effective; G3 via |Ω_d − N_d − b_0(ℝX)| ≤ b_1(ℝX; F_2)), G5 NEW. Hostile audit A DONE 07:29 PT (md5
         c6cf3ba4…, 437 lines): VALID WITH FIXES, no gap (F1–F3 constants only, constructor file; F4 citations, F5 item number).
         VERIFIED 07:33 PT → N094 sheet item (5). Constructor version 2 DONE 07:47 PT (md5 520bddfa…, 958 lines; F1–F5 and
-        R1–R8 applied, no statement changed). Version 2 CONFIRMED WITH REMARKS 07:57 PT; open: a label for the §12 quote and a K4 note (bc-a30cd328, 08:01 PT);
+        R1–R8 applied, no statement changed). Version 2 CONFIRMED WITH REMARKS 07:57 PT; version 2.1 (08:04 PT, md5 f971948f…; the §12 label and a K4 note for odd n)
+        checked by the coordinator against the diff; target closed;
       - rank 5 (grade B), N094: the limit of n^{−m/2} Var N for Kostlan and a CLT, by the BMM24 martingale method; obstruction
         report if uniform stabilization does not close (bc-2dba8c15, `targets/kostlan-variance-limit/`, due 11:00 PT): constructor
         A DONE 06:47 PT (md5 1d47310c…, 676 lines, no code), PARTIAL — Theorem A (lim n^{−m/2} Var N = 2|𝕊^m|σ²_BF(m), every
@@ -282,7 +283,8 @@ Status at 2026-12-21 02:58 PT:
         506 lines): H1–H4 VALID (own proofs; its own Palm transfer lemma carries H1), H5 NEW. Hostile audit A DONE 07:49 PT (md5
         622287a2…, 555 lines): VALID WITH FIXES (F1 a quantifier in Lemma 6.1(iii), F2–F3 measurability, F4 §11 wording, F5 sheet
         text incl. the remark after item (5): the identity holds for odd n in every dimension). VERIFIED 07:50 PT → N094 sheet item
-        (6) (commit a41c495f). Open: constructor version 2 (F1–F4, R1–R8; sent to bc-2dba8c15 07:53 PT) and the auditor's confirmation;
+        (6) (commit a41c495f). Constructor version 2 DONE 08:06 PT (md5 c2660cdb…, 809 lines; statements unchanged; F1–F5, R1–R8);
+        open: the auditor's confirmation (sent to bc-4e816bf1 08:09 PT);
   - Tenth pass: planner (bc-f4d8a3a0) DONE 07:52 PT, `targets/TENTH_PASS_CANDIDATES.md` (md5 08189515…, 377 lines; committed): three
     candidates, not five; the long-range lower-tail speed is deferred until `ns09-lower-tail` reports. Constructors launched 07:59 PT,
     due about 11:15 PT:
@@ -317,6 +319,8 @@ Status at 2026-12-21 02:58 PT:
       b ∉ ⟨a⟩ ⇒ Borel-matchable, via groups of four columns and Lemma TQ), Theorem 2 (odd element + translation), Corollary 3
       (⟨S_odd⟩ not cyclic ⇒ FIID, BKS), Proposition P (pairs fail for comp(Φ₁₂)), Lemma 4 and examples (uncovered class).
       Hostile audit A bc-7903e2a2 and blind A (level 1, claims M0–M6, brief `blind_statements_A.md`) bc-ab13ee08 launched 07:27 PT.
+      Blind A DONE 08:06 PT (md5 5437c4f5…, 729 lines): M0–M5 VALID (own proofs; CJMST asymptotic separation index the only black box),
+      M6 VALID as far as a search can tell. Open: hostile audit A.
   - N095(b), odd-n optimality (claim K5): VERIFIED 2026-12-21 03:08 PT (hostile A2 bc-009f636f + blind B bc-7a5e5959) →
     recorded above.
   - Paper revision 2 of `paper/nonsmooth-decay/` (bc-807e24b9): DONE 2026-12-21 02:57 PT (25 pp.; main.tex md5 2b1badbd…, main.pdf

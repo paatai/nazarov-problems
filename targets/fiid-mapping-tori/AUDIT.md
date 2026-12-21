@@ -50,3 +50,29 @@ traced to a talk on bipartite graphings and not used.
 
 **Checks launched 07:27 PT:** hostile audit A (bc-7903e2a2; `audit_hostile_A.md`, `code_audit_A/`) and blind reconstruction A
 (bc-ab13ee08), level 1, from `blind_statements_A.md` (claims M0–M6).
+
+## Blind reconstruction A (bc-ab13ee08; level 1, claims M0–M6; final 2026-12-21 08:06 PT)
+`blind_reconstruction_A.md` (md5 5437c4f5…, 729 lines) and `code_blind_A/` (common.py, check_algebra.py, check_transition.py; both
+checkers print ALL CHECKS PASSED; evidence only).
+
+**Verdicts:** M0, M1, M2, M3, M4(a)–(c) and M5 VALID, with its own proofs; M6 VALID as far as a literature search can establish it.
+- M1, its own proof; the only black box is the asymptotic separation index of Conley–Jackson–Marks–Seward–Tucker-Drob (CJMST Theorem 1.3
+  / 6.4 with the series {1} ◁ ℤⁿ ◁ Γ, then Theorem 4.8(a), Lemma 3.1(2′) and Definition 3.2): a Borel partition X = U ⊔ V in which all
+  components of G^{≤N}[U] and G^{≤N}[V] are finite. Then a toggle lemma on a-columns, a block system with gadgets of each parity in
+  every window, a transition lemma, a gluing lemma with N = 2r + 2, and blocks of four columns {q, q+U, q+ρU, q+U+ρU}; U and ρU are
+  independent because ρ has no real eigenvalue (M0). For the complement of Φ₁₂ with e = e₁: W = 24, D = 8 (exact search), r = 33,
+  N = 68. Four columns are needed because of M5, which is also why Lemma T (H2) of constructor D fails here.
+- M2 by sheets of h mod |m| (blocks of four, or pairs in the eigenvector case, which occurs); M3 from Bowen–Kun–Sabok Theorem 1.4
+  applied to ⟨S_odd⟩, then a coset lift.
+- M6: no source for M1, M2 or M5 found (Weilacher Theorems 1–2 and Problem 4, BKS Theorem 1.4 and Question 1.5, all 101 OpenAlex citers
+  of BKS, Weilacher and CJMST, 11 arXiv queries); the n = 2 cases exist only in the repository's verified item (5).
+
+**Weakest points (blind):** the CJMST import, including their unproved remark that asdim_B does not depend on τ (Corollary 5.5 is
+an alternative route); the measurability in Step 3 of the gluing lemma is sketched; M3 uses BKS as a black box; M6 is a negative
+literature claim.
+
+**Incident (recorded in the blind's file):** at 08:04:35 PT a move of the blind's cached web pages from the shared tool-output folder
+(outside the repository) into /tmp also took four files written there by other workers; the blind saw about 110 characters of each
+(none about this target or a forbidden file) and restored them at 08:05:51 PT.
+
+**Open:** hostile audit A (bc-7903e2a2).

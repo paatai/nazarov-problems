@@ -1,10 +1,10 @@
 Curated by Paata Ivanisvili
 
-**STATUS: PARTIAL** — Theorem A (existence and identification of $\lim_n n^{-m/2}\operatorname{Var}N(f_n)$) is PROVED for every $m\ge2$ [constructor's proof; audit pending]. Theorem B (CLT with normalisation $n^{m/4}$) is NOT proved; §11 names the smallest missing lemma.
+**STATUS: PARTIAL** — Theorem A (existence and identification of $\lim_n n^{-m/2}\operatorname{Var}N(f_n)$) is PROVED for every $m\ge2$ and VERIFIED (coordinator verdict 07:50 PT). The hostile audit A found it VALID WITH FIXES, and all fixes are applied in this version 2; the level-1 blind reconstruction A proved H1–H4 independently. It is recorded as item (6) of the N094 sheet in commit a41c495f. Theorem B (CLT with normalisation $n^{m/4}$) is NOT proved; §11 names a first missing lemma.
 
 *Summary.* For Kostlan's ensemble $f_n$ on $\mathbb S^m$, $m\ge2$, we prove
 $$\lim_{n\to\infty}n^{-m/2}\operatorname{Var}N(f_n)=2\,|\mathbb S^m|\,\sigma^2_{BF}(m)\in(0,\infty).$$
-Here $|\mathbb S^m|$ is the volume of the unit sphere and $\sigma^2_{BF}(m)=\lim_{R\to\infty}\operatorname{Var}N_{BF}(\Lambda_R)/\operatorname{vol}(\Lambda_R)$ is the Bargmann–Fock (BF) nodal-count constant. It is the constant of [BMM24, Thm 1.2] and of [McA26, Thm 2.3(1)], and it is positive by [BMM24, Thm 1.3]. This confirms the planner's guess $2\operatorname{vol}(\mathbb S^m)\sigma^2_{BF}$. The proof is the planner's Route 2, made exact:
+Here $|\mathbb S^m|$ is the volume of the unit sphere and $\sigma^2_{BF}(m)=\lim_{R\to\infty}\operatorname{Var}N_{BF}(\Lambda_R)/\operatorname{vol}(\Lambda_R)$ is the Bargmann–Fock (BF) nodal-count constant. It is the constant of [BMM24, Thm 1.2] and of [McA26, Theorem 2.3(1)] (arXiv v2 numbering), and it is positive by [BMM24, Thm 1.3]. This confirms the planner's guess $2\operatorname{vol}(\mathbb S^m)\sigma^2_{BF}$. The proof is the planner's Route 2, made exact:
 - The finite-$n$ identity $\operatorname{Var}N=\int_0^1\Phi'$ of `targets/kostlan-variance` is rewritten as a signed two-point Kac–Rice integral whose weights are the jumps of $N$ at the two singular points.
 - On a "good" event, the jump at a singular point equals twice a jump computed inside a ball of fixed radius $R$ around it. The factor $2$ is the antipodal copy.
 - The Palm (conditioned) local fields converge to Palm BF fields.
@@ -17,7 +17,41 @@ Planner checks:
 - $N_{self}\in\{0,1\}$ holds for $m=2$ (where $N_{self}=n\bmod 2$) and for odd $n$ (where $N_{self}=1$). It is false for $m\ge3$ and even $n\ge4$: Clifford-type tori occur with positive probability.
 - BMM24's $\sigma^2$ is the variance per unit volume of the cube $[-R,R]^d$, the same constant as McAuley's.
 
-Literature verdict: NEW AS FAR AS WE CAN TELL (§12).
+Literature verdict: NEW AS FAR AS WE CAN TELL (§12). The hostile audit agrees, provided McAuley's anticipation [McA26, §2.5] is credited; §12 credits it.
+
+## Version 2 changes
+
+Version 1: md5 `1d47310c84c5f0ef27ff705b5cb6e9a4`, 676 lines, commit a74c0575. Version 2 applies the required fixes F1–F5 and the optional remarks R1–R8 of the hostile audit `audit_hostile_A.md` (md5 `622287a2d8818a89b18ec596a3ac95fb`, §§7–8).
+
+No theorem statement is changed: Theorem A, Corollaries A.1–A.3, Proposition C and the target Theorem B read as in version 1. The only changed statement is Lemma 6.1(iii) (F1). Its new form is what the proof gives, and it is all that is used.
+
+| Change | Where |
+|---|---|
+| STATUS line: the verification is recorded; "a first missing lemma" (F4) | header |
+| literature verdict: the audit's agreement and the McAuley credit | header |
+| tags: the audit's verdicts; Thm B row "A first missing lemma (B1)" (F4); §9.4 row (R6) | §0 |
+| "[McA26, Theorem 2.3] (arXiv v2 numbering)" (F5(d)) | summary, §1, §2.2, §9.3, §11 |
+| $c(\xi_0+\kappa Y(p_0))=\kappa+o(\kappa)$ is a consequence of [KV, Lemma 3.1(b)], not part of it (R5) | §2.1 |
+| $Z_n=\emptyset$ for $n\ge3$, with a short proof (R3) | §2.1 |
+| [BMM24]: Ann. Probab. 52 (2024), no. 3, 882–922 (R8) | §2.3, §15 |
+| [Sev23]: IMRN 2024, no. 11, 9002–9009 (F5(e)); Lemma 2.4 is stated for product-measurable sets (F3) | §2.4, §15 |
+| the avoidance set $\mathcal Z$ is kept, and noted to be empty (R3) | §4 |
+| general $x$ (R2) | §5, proof of Lemma 5.3 |
+| item (iii) for each fixed $r$, with a remark on the false uniform version (F1) | §6, Lemma 6.1 |
+| in (i)(b), the $\Sigma_\rho$ step is noted vacuous (R3) and the bullet "near $\pm p_0$" is removed (R4) | §6, Lemma 6.1 |
+| balls instead of cubes; $\mathcal O\subset C^3(\mathbb R^m)$; local constancy by Lemma 4.2's argument (F2(a)) | §7 preamble |
+| Lusin–Souslin and joint measurability before Step 1 (F3); Bulinskaya on spheres in Steps 1–2 (F2(a)) | §7, Lemma 7.2 |
+| $r_4:=\max(r_2(1,u),r_3)$, fixed before $\kappa_2\le1$ (R1) | §7, Lemma 7.3 |
+| the audit's BF Monte Carlo as an independent check (R6) | §9.4 |
+| $Q_{1/2}Q_2$ is numerically more robust than $Q_1Q_4$ (R7); the audit's tree proof of $N_{self}=1$ | §10 |
+| heading; "Expected to follow by the method of Theorem A (not written)"; (B3) rewritten; (B4) cites [McA26, §5.3]; the opinion is marked (F4) | §11 |
+| credit for [McA26, §2.5] (F5(c)); the audit's additional works and searches | §12 |
+| the proposed text is replaced by a note and verbatim quotes of the recorded blocks of a41c495f, checked by script (F5) | §13 |
+| the audit's verdict on each attack point | §14 |
+| references updated; the audit file added | §15 |
+| version-2 entries | §16 |
+
+F3 is applied with $C^3(\mathbb R^m)$ in place of $C^1(\mathbb R^m)$. $C^3$ is the topology of §4, so Lemma 4.2 applies verbatim to the paths used in the §7 preamble; the measure-theoretic content of F3 is unchanged.
 
 ---
 
@@ -25,23 +59,23 @@ Literature verdict: NEW AS FAR AS WE CAN TELL (§12).
 
 | # | Claim | Tag |
 |---|---|---|
-| Thm A | $\lim n^{-m/2}\operatorname{Var}N(f_n)=2\lvert\mathbb S^m\rvert\sigma^2_{BF}(m)$, every $m\ge2$ | [proved — full proof below; audit pending] |
-| Cor A.1 | the limit is $>0$; for every $c<2\lvert\mathbb S^m\rvert\sigma^2_{BF}$, $\operatorname{Var}N(f_n)\ge c\,n^{m/2}$ for $n\ge n_0(c,m)$ | [proved, from Thm A and [BMM24, Thm 1.3]] |
-| Cor A.2 | same limit for the number of nodal domains | [proved, from Thm A and `kostlan-variance` §8.1] |
-| Cor A.3 | for $m=2$ (all $n$), and along odd $n$ (all $m$): $n^{-m/2}\operatorname{Var}N_{\mathbb{RP}^m}(f_n)\to\operatorname{vol}(\mathbb{RP}^m)\,\sigma^2_{BF}$ | [proved, from Thm A and Prop C] |
-| Prop 3.1, Cor 3.2 | signed two-point formula for $\Phi'(t)$ with jump weights $j_p$; reduction to one point with an $n$-uniform majorant | [proved — full proof below; audit pending] |
-| Lemmas 4.0–4.6 | gluing; local graphs stable along admissible paths; resolved local graphs $\Gamma^\pm$; stability under $C^2$ limits; Borel measurability | [proved — full proof below; audit pending] |
-| Lemma 5.2 | localisation on the sphere: $j_p(\xi)=2\,\mathsf j_R(g)$ on $\mathsf{Good}_R$ | [proved — full proof below; audit pending] |
-| Lemma 5.3 | localisation in BF: McAuley's $d_0\Phi_\infty=\mathsf j_R$ on $\mathsf{Good}_R$ | [proved — full proof below; audit pending] |
-| Lemmas 6.1–6.2 | Palm regularity on the sphere and in BF (Bulinskaya) | [proved — full proof below; audit pending] |
-| Lemmas 7.1–7.3 | small values; transfer of [Sev23] to the Palm BF fields; compactly supported resolutions | [proved — full proof below; audit pending] |
-| Prop 7.4 | Palm BF: $\mathsf{Good}_R$ holds for all large $R$, a.s. (via [Sev23]) | [proved — full proof below; audit pending] |
-| Lemmas 8.1–8.2 | local convergence of kernels; Palm local fields converge in law in $C^3$ | [proved — full proof below; audit pending] |
-| Prop C(a) | $N(\mathbb S^m)=2N(\mathbb{RP}^m)-N_{self}$ | [proved — elementary] |
-| Prop C(b) | $n$ odd: $N_{self}=1$; $m=2$: $N_{self}=n\bmod2$ | [proved — full proof below; audit pending] |
-| Prop C(c) | planner's "$N_{self}\in\{0,1\}$" for $m\ge3$, $n$ even $\ge4$ | [failed — false with positive probability; explicit examples] |
-| Thm B | CLT: $(N-\mathbb EN)/n^{m/4}\Rightarrow N(0,2\lvert\mathbb S^m\rvert\sigma^2_{BF})$ | [failed — not proved; open. Smallest missing lemma (B1), §11] |
-| §9.4 | implied numerical values of $\sigma^2_{BF}(2)$, $\sigma^2_{BF}(3)$ | [numerical — evidence only; derived from the sheet's Monte Carlo through Thm A, not an independent check] |
+| Thm A | $\lim n^{-m/2}\operatorname{Var}N(f_n)=2\lvert\mathbb S^m\rvert\sigma^2_{BF}(m)$, every $m\ge2$ | [proved; VERIFIED — hostile audit A: VALID WITH FIXES (F1–F3, applied in v2); blind reconstruction A, level 1; recorded as N094 item (6)] |
+| Cor A.1 | the limit is $>0$; for every $c<2\lvert\mathbb S^m\rvert\sigma^2_{BF}$, $\operatorname{Var}N(f_n)\ge c\,n^{m/2}$ for $n\ge n_0(c,m)$ | [proved, from Thm A and [BMM24, Thm 1.3]; audit: VALID] |
+| Cor A.2 | same limit for the number of nodal domains | [proved, from Thm A and `kostlan-variance` §8.1; audit: VALID] |
+| Cor A.3 | for $m=2$ (all $n$), and along odd $n$ (all $m$): $n^{-m/2}\operatorname{Var}N_{\mathbb{RP}^m}(f_n)\to\operatorname{vol}(\mathbb{RP}^m)\,\sigma^2_{BF}$ | [proved, from Thm A and Prop C; audit: VALID] |
+| Prop 3.1, Cor 3.2 | signed two-point formula for $\Phi'(t)$ with jump weights $j_p$; reduction to one point with an $n$-uniform majorant | [proved; audit: VALID] |
+| Lemmas 4.0–4.6 | gluing; local graphs stable along admissible paths; resolved local graphs $\Gamma^\pm$; stability under $C^2$ limits; Borel measurability | [proved; audit: VALID] |
+| Lemma 5.2 | localisation on the sphere: $j_p(\xi)=2\,\mathsf j_R(g)$ on $\mathsf{Good}_R$ | [proved; audit: VALID] |
+| Lemma 5.3 | localisation in BF: McAuley's $d_0\Phi_\infty=\mathsf j_R$ on $\mathsf{Good}_R$ | [proved; audit: VALID (R2, applied)] |
+| Lemmas 6.1–6.2 | Palm regularity on the sphere and in BF (Bulinskaya) | [proved; audit: Lemma 6.1 VALID WITH FIX (F1: item (iii) now for each fixed $r$), Lemma 6.2 VALID] |
+| §7 preamble, Lemmas 7.1–7.3 | Borel measurability of $N_\infty$; small values; transfer of [Sev23] to the Palm BF fields; compactly supported resolutions | [proved; audit: preamble VALID WITH FIX (F2, applied), Lemma 7.1 VALID, Lemma 7.2 VALID WITH FIX (F3, applied), Lemma 7.3 VALID (R1, applied)] |
+| Prop 7.4 | Palm BF: $\mathsf{Good}_R$ holds for all large $R$, a.s. (via [Sev23]) | [proved; audit: VALID] |
+| Lemmas 8.1–8.2 | local convergence of kernels; Palm local fields converge in law in $C^3$ | [proved; audit: VALID] |
+| Prop C(a) | $N(\mathbb S^m)=2N(\mathbb{RP}^m)-N_{self}$ | [proved — elementary; audit: VALID] |
+| Prop C(b) | $n$ odd: $N_{self}=1$; $m=2$: $N_{self}=n\bmod2$ | [proved; audit: VALID, with a second proof for odd $n$] |
+| Prop C(c) | planner's "$N_{self}\in\{0,1\}$" for $m\ge3$, $n$ even $\ge4$ | [failed — false with positive probability; explicit examples; audit: VALID (R7)] |
+| Thm B | CLT: $(N-\mathbb EN)/n^{m/4}\Rightarrow N(0,2\lvert\mathbb S^m\rvert\sigma^2_{BF})$ | [failed — not proved; open. A first missing lemma (B1), §11] |
+| §9.4 | implied numerical values of $\sigma^2_{BF}(2)$, $\sigma^2_{BF}(3)$ | [numerical — evidence only; for $m=2$ the audit's independent BF Monte Carlo agrees to within 3–6%] |
 
 No step of any proof depends on numerics. No constant is optimised (owner directive).
 
@@ -55,7 +89,7 @@ $F$ is the BF field on $\mathbb R^m$, $\mathbb EF(x)F(y)=e^{-|x-y|^2/2}$. $N_{BF
 contained in the cube $\Lambda_R$ (meeting $\Lambda_R$ but not $\partial\Lambda_R$), and
 $$\sigma^2_{BF}(m):=\lim_{R\to\infty}\frac{\operatorname{Var}N_{BF}(\Lambda_R)}{\operatorname{vol}(\Lambda_R)} .$$
 The limit exists and does not depend on the normalisation of the cube: [BMM24, Thm 1.2] use $\Lambda_R=[-R,R]^m$ and divide by
-$\operatorname{Vol}(\Lambda_R)$; [McA26, Thm 2.3(1)] use $\Lambda_R=[-R/2,R/2]^m$ and divide by $R^m=\operatorname{vol}(\Lambda_R)$. Both are the same functional (the
+$\operatorname{Vol}(\Lambda_R)$; [McA26, Theorem 2.3(1)] (arXiv v2 numbering) uses $\Lambda_R=[-R/2,R/2]^m$ and divides by $R^m=\operatorname{vol}(\Lambda_R)$. Both are the same functional (the
 component count, level $0$) of the same field, so the two limits coincide.
 
 **Theorem A.** For every $m\ge2$,
@@ -93,13 +127,14 @@ Notation [KV §2]:
 - $\Delta$ and $\Delta_{reg}=\{\xi\in\Delta: C_0(\xi)=\{\pm p\},\ H_\xi(p)\text{ non-degenerate}\}$.
 - $X^t=tX+\bar t\tilde X$ with $\bar t=\sqrt{1-t^2}$; $\gamma_t$ the density of $(X,X^t)$; $\Phi(t)=\mathbb E[N(X)N(X^t)]$.
 - $B(p,q)=\operatorname{Cov}(U_X(p),U_X(q))$, $S=I-B^TB$, $\Sigma_t=\begin{pmatrix}I&tB\\tB^T&I\end{pmatrix}$.
-- $Z_n\subset(0,\pi\sqrt n)$ is the zero set of $s_n=\det S$, which is countable and closed [KV, Lemma 6.4].
+- $Z_n\subset(0,\pi\sqrt n)$ is the zero set of $s_n=\det S$, which is countable and closed in $(0,\pi\sqrt n)$ [KV, Lemma 6.4].
+- In fact $Z_n=\emptyset$ for $n\ge3$ (K-F2 of `targets/kostlan-variance/AUDIT.md`). Let $q\ne\pm p$. Any two distinct points of $\mathbb{RP}^m$ lie in one affine chart, and there polynomials of degree $\le3$ take arbitrary values and gradients at two distinct points: with the points at $0$ and $e_1$, use $a+\alpha\cdot x+x_1^2(c_1+c_2x_1)+x_1\,\delta\cdot(x_2,\dots,x_m)$. Homogenising with the chart coordinate, the 1-jets at $p$ and $q$ of forms of degree $n\ge3$ are jointly onto. So $(U_X(p),U_X(q))$ is non-degenerate, i.e. $S(p,q)=I-B^TB$ is invertible. We keep the sets $Z_n$ below; this is harmless (R3).
 
 Facts used:
 - **F1** $\operatorname{Cov}U_X(p)=I_{m+1}$, $|Y(p)|=1$.
 - **F3** $f_\xi(-x)=(-1)^nf_\xi(x)$, $Y(-x)=(-1)^nY(x)$, $U_\xi(-p)=(-1)^nU_\xi(p)$, $H_\xi(-p)=(-1)^nH_\xi(p)$ in transported frames.
 - **F5** For $R\in O(m+1)$ there is an orthogonal $\varrho(R)$ with $f_\xi\circ R^{-1}=f_{\varrho(R)\xi}$, $N\circ\varrho(R)=N$, and $X$ is $\varrho$-invariant.
-- **Lemma 3.1(b)** For $\xi_0\in\Delta_{reg}$ with $C_0(\xi_0)=\{\pm p_0\}$, $\Delta_{reg}$ is near $\xi_0$ a smooth hypersurface $\{c=0\}$ with unit normal $Y(p(\xi))$, and $c(\xi_0+\kappa Y(p_0))=\kappa+o(\kappa)$.
+- **Lemma 3.1(b)** For $\xi_0\in\Delta_{reg}$ with $C_0(\xi_0)=\{\pm p_0\}$, $\Delta_{reg}$ is near $\xi_0$ a smooth hypersurface $\{c=0\}$. Here $c(\xi):=f_\xi(p(\xi))$, with $p(\xi)$ the non-degenerate critical point near $p_0$, and $\nabla c(\xi)=Y(p(\xi))$, a unit vector. Consequently $c(\xi_0+\kappa Y(p_0))=\kappa+o(\kappa)$; this is a consequence of the lemma, not part of its statement (R5).
 - **(★)** [KV, Lemma 3.2] For Borel $g\ge0$: $\int\sum_{p\in C_0(\xi)}g(p,\xi)\,dH^{D-1}(\xi)=\int_{\mathbf M}\int_{L_p}g(p,\xi)|\det H_\xi(p)|\,dH^{D-m-1}(\xi)\,dV(p)$.
 - **Lemma 3.4′** $H^{D-1}(\Delta_{sing})=0$ for $n\ge3$.
 - **Lemma 3.5′** $N$ is locally constant off $\Delta$. At $\xi_0\in\Delta_{reg}$, $N\equiv N_\pm$ on the two sides, with $J(\xi_0)=N_+-N_-$ and $|J|\le2$, where $+$ is the side into which $Y(p(\xi_0))$ points.
@@ -125,18 +160,18 @@ $\Phi'(t)=\iint_{\Delta_{reg}^2}J(\xi)J(\eta)K(p(\xi),p(\eta))\gamma_t\,dH^{D-1}
 - **Lemma 3.1.** Under Basic, for distinct $x,y$ and $t\in[0,1)$, conditionally on $A^t_{x,y}$: a.s. $f\in\mathrm{Morse}_x(D_1)$ and $f^t\in\mathrm{Morse}_y(D_2)$, for any regular affine stratified $D_1,D_2$ (e.g. cubes). The proof uses the non-degeneracy of values, gradients and Hessians of $(f,\tilde f)$ at distinct points [BMM25, Lemma 13].
 - **Lemma 3.9.** For a bounded excursion/level-set functional, $|d_x\Phi|\le3\sup|\varphi|$; for the component count $\varphi\equiv1$, so $|d_x\Phi|\le3$.
 - **Lemma 4.4 (stabilisation).** Let $g\in C^2(\mathbb R^d)$ have a non-degenerate critical point $x$ at level $\ell$ and no other critical point at level $\ell$, and let $\Phi$ be an excursion/level-set functional. Then there are $R_0$ and $d_x\Phi_\infty(g)$ with $d_x\Phi(\Lambda_R,g)=d_x\Phi_\infty(g)$ for all $R\ge R_0$ such that $g\in\mathrm{Morse}_x(\Lambda_R)$.
-- **Theorem 2.3(1).** Under Basic and CovDecay-Int, $\operatorname{Var}[\Phi(\Lambda_R,f)]/R^d\to\sigma^2:=\int K(x)\int_0^1\mu^t_{x,0}(d_x\Phi_\infty d_0^t\Phi_\infty)\,dt\,dx$, where $\Lambda_R=[-R/2,R/2]^d$.
+- **Theorem 2.3(1)** (arXiv v2 numbering). Under Basic and CovDecay-Int, $\operatorname{Var}[\Phi(\Lambda_R,f)]/R^d\to\sigma^2:=\int K(x)\int_0^1\mu^t_{x,0}(d_x\Phi_\infty d_0^t\Phi_\infty)\,dt\,dx$, where $\Lambda_R=[-R/2,R/2]^d$.
 
-### 2.3 Beliaev–McAuley–Muirhead [BMM24] (Ann. Probab. 52 (2024); arXiv:2205.09085, v2 Oct 2025 has the same numbering)
+### 2.3 Beliaev–McAuley–Muirhead [BMM24] (Ann. Probab. 52 (2024), no. 3, 882–922; arXiv:2205.09085, v2 Oct 2025 has the same numbering)
 - **Assumption 1.1.** $f=q*W$ with: $q\ne0$ Hermitian; $\partial^\alpha q\in L^1\cap C$ for $|\alpha|\le4$ and $K=q*q\in C^{10}$; $\max_{|\alpha|\le2}|\partial^\alpha q(x)|\le c|x|^{-\beta}$ for $|x|\ge1$ with $\beta>9d$.
 - **Thm 1.2.** Under Assumption 1.1, with $N_{LS}(R,\ell)$ the number of components of $\{f=\ell\}$ contained in $\Lambda_R=[-R,R]^d$: $\operatorname{Var}N_{LS}/\operatorname{Vol}(\Lambda_R)\to\sigma^2$, and the CLT holds.
 - **Thm 1.3.** If moreover $\int q>0$, then $\sigma>0$.
 - BF: $q(x)=(2/\pi)^{m/4}e^{-|x|^2}$, since $q*q=e^{-|x|^2/2}$; $\int q>0$.
 
-### 2.4 Severo [Sev23] (IMRN 2023; arXiv:2208.04340)
+### 2.4 Severo [Sev23] (Int. Math. Res. Not. IMRN 2024, no. 11, 9002–9009; arXiv:2208.04340)
 - **Assumptions.** I: $\kappa\in C^8$. II: $(f(0),\nabla f(0))$ is non-degenerate. III: $\hat\kappa$ has uniformly positive density near $0$. BF satisfies I–III [Sev23, Remark 1.3].
 - **Cor. 1.2.** Under I–III, for every $\ell$, a.s. $\{f=\ell\}$ has at most one unbounded component.
-- **Lemma 2.4 (Cameron–Martin).** For $h$ in the Cameron–Martin space $H$ of $f$ and measurable $E$: $\mathbb P[f\in E]>0\iff\mathbb P[f+h\in E]>0$. Every $\kappa(\cdot-x)$ lies in $H$, by the definition of $H$ in [Sev23, §2]. (In the arXiv source, Remark 2.3 shares the theorem counter, so the Cameron–Martin lemma is Lemma 2.4.)
+- **Lemma 2.4 (Cameron–Martin).** For $h$ in the Cameron–Martin space $H$ of $f$ and $E\subset\mathbb R^{\mathbb R^d}$ measurable for the product $\sigma$-algebra: $\mathbb P[f\in E]>0\iff\mathbb P[f+h\in E]>0$. Every $\kappa(\cdot-x)$ lies in $H$, by the definition of $H$ in [Sev23, §2]. (In the arXiv source, Remark 2.3 shares the theorem counter, so the Cameron–Martin lemma is Lemma 2.4.)
 
 ### 2.5 Standard tools
 - **Bulinskaya** [AT07, Lemma 11.2.10], as used in [McA26]: let $T$ be a compact subset of a $C^1$ manifold of dimension $d'$, and $\varphi:T\to\mathbb R^{d'+1}$ a.s. $C^1$ with the densities of $\varphi(x)$ bounded uniformly in $x\in T$. Then a.s. $\varphi$ has no zero on $T$.
@@ -180,7 +215,7 @@ $\square$
 
 ## 4. Local graphs
 
-Fix once and for all $r_1\in[\frac12,1]\setminus\mathcal Z$ and radii $R_k\in[k,k+1]\setminus\mathcal Z$ ($k\ge2$), where $\mathcal Z:=\bigcup_{n\ge3}Z_n$ is countable. $B_r$ is the open Euclidean ball in $\mathbb R^m$, $A_R:=\bar B_R\setminus B_{r_1}$. All functions below are $C^3$ (our fields are $C^\infty$; $C^3$ is the topology).
+Fix once and for all $r_1\in[\frac12,1]\setminus\mathcal Z$ and radii $R_k\in[k,k+1]\setminus\mathcal Z$ ($k\ge2$), where $\mathcal Z:=\bigcup_{n\ge3}Z_n$ is countable. In fact $\mathcal Z=\emptyset$ (§2.1, R3), so the avoidance is vacuous; it is kept so that nothing below depends on that remark. $B_r$ is the open Euclidean ball in $\mathbb R^m$, $A_R:=\bar B_R\setminus B_{r_1}$. All functions below are $C^3$ (our fields are $C^\infty$; $C^3$ is the topology).
 
 **Definition 4.1.** $h\in C^3(\bar B_R)$ is *$R$-admissible* if $(h,\nabla h)\ne0$ on $\bar B_R$, and $0$ is a regular value of $h|_{\partial B_{r_1}}$ and of $h|_{\partial B_R}$. Its *local graph* $\Gamma(h;R)$ has:
 - *inner vertices* $\pi_0(Z(h)\cap\bar B_{r_1})$;
@@ -282,7 +317,7 @@ Therefore $j_p(\xi)=N(f_\kappa)-N(f_{-\kappa})=2(a^+-a^-)=2\mathsf j_R(g)$. $\sq
 
 **Lemma 5.3 (BF; McAuley's derivative).** Let $g\in C^3(\mathbb R^m)$ have a non-degenerate critical point at $x$ at level $0$ and no other level-$0$ critical point. Assume $g\in\mathrm{Morse}_x(\Lambda_L,\mathcal F_L,0)$ for all integers $L\ge L_0$, and that $\tilde g:=g(x+\cdot)|_{\bar B_{R+1}}$ is $R$-regular. Then $\mathsf{Good}_R(\tilde g)\Rightarrow d_x\Phi_\infty(g)=\mathsf j_R(\tilde g)$, where $\Phi$ is the nodal component count. Moreover $|d_x\Phi_\infty(g)|\le3$.
 
-*Proof.* Take $x=0$. By [McA26, Lemma 4.4] choose an integer $L\ge\max(R_0,L_0)$ with $\Lambda_L\supset\bar B_{R+1}$; then $d_0\Phi(\Lambda_L,g)=d_0\Phi_\infty(g)$.
+*Proof.* We write the proof for $x=0$. For general $x$, the same proof applies verbatim around $x$, with $L$ chosen so that $\Lambda_L\supset x+\bar B_{R+1}$ (R2); only $x\in\{0,u\}$ is used (§9.1). By [McA26, Lemma 4.4] choose an integer $L\ge\max(R_0,L_0)$ with $\Lambda_L\supset\bar B_{R+1}$; then $d_0\Phi(\Lambda_L,g)=d_0\Phi_\infty(g)$.
 - For $\epsilon$ small, $\operatorname{supp}\rho_{\delta,\epsilon,0}\subset B_{1/4}$. For $\delta$ then small, $\rho_{\delta,\epsilon,0}\in\mathcal P_R(\tilde g;\cdot)$, because:
   - $\|D^2\rho_{\delta,\epsilon}\|=\delta\epsilon^{-2}\|D^2\rho\|$;
   - $\|\rho_{\delta,\epsilon}\|_{C^1}\le\delta(\|\rho\|_\infty+\epsilon^{-1}\|\nabla\rho\|_\infty)$;
@@ -300,10 +335,12 @@ On $\mathsf{Good}_R$ this gives $\Phi(\Lambda_L,g+\rho)-\Phi(\Lambda_L,g-\rho)=a
 
 **Sphere Palm vectors.** Fix $n\ge3$, $t\in[0,1)$, $p_0$, and $q\notin\{\pm p_0\}$. $(X^c,X^{t,c})$ is the regression version of $(X,X^t)$ given $(U_X(p_0),U_{X^t}(q))=0$. The conditioning vector is non-degenerate: its covariance is $\Sigma_t\ge(1-t)I$, since $\|B\|\le1$ by Cauchy–Schwarz and F1.
 
-**Lemma 6.1.** Almost surely:
-- (i) $X^c\in\Delta_{reg}$ with $C_0(X^c)=\{\pm p_0\}$;
-- (ii) $X^{t,c}\in\Delta_{reg}$ with $C_0(X^{t,c})=\{\pm q\}$;
-- (iii) for every $r\in(0,\pi\sqrt n/2)\setminus Z_n$, $Z(f_{X^c})\pitchfork\partial B(p_0,r)$ and $Z(f_{X^{t,c}})\pitchfork\partial B(q,r)$.
+**Lemma 6.1.**
+- (i) Almost surely, $X^c\in\Delta_{reg}$ with $C_0(X^c)=\{\pm p_0\}$;
+- (ii) almost surely, $X^{t,c}\in\Delta_{reg}$ with $C_0(X^{t,c})=\{\pm q\}$;
+- (iii) for each fixed $r\in(0,\pi\sqrt n/2)$, almost surely $Z(f_{X^c})\pitchfork\partial B(p_0,r)$ and $Z(f_{X^{t,c}})\pitchfork\partial B(q,r)$; in particular, almost surely this holds simultaneously for all $r\in\{r_1\}\cup\{R_k\}$.
+
+*Remark (F1).* Version 1 stated (iii) almost surely for all $r$ at once. That uniform version is false with positive probability, for every $m\ge2$ and $n\ge4$ (audit §3.4). The law of $X^c$ is a non-degenerate Gaussian on $\{\xi:U_\xi(p_0)=0\}$. This space contains $f=|x'|^2(|x'|^2-ax_0^2)x_0^{n-4}$ (with $p_0=\sqrt n\,e_0$, $x=(x_0,x')$, $a>0$ small), whose zero set contains a regular oval at constant distance from $p_0$. For every $\xi$ near $f$ in that space, $Z(f_\xi)$ has a component $C$ near the oval, inside $B(p_0,\pi\sqrt n/2)\setminus\{p_0\}$. At a maximum point of $d(p_0,\cdot)|_C$, $C$ is tangent to a sphere $\partial B(p_0,r)$. Only the fixed radii $r_1,R_k$ are used (§9.1, through Lemma 5.2).
 
 *Proof.* (i) Since $U_{X^c}(p_0)=0$, we need: (a) $H_{X^c}(p_0)$ is non-degenerate; (b) $f_{X^c}$ has no level-$0$ critical point $q'\ne\pm p_0$.
 
@@ -311,12 +348,13 @@ On $\mathsf{Good}_R$ this gives $\Phi(\Lambda_L,g+\rho)-\Phi(\Lambda_L,g-\rho)=a
 
 (b) Let $q'$ satisfy $\rho':=d(p_0,q')\in(0,\pi\sqrt n)$, i.e. $q'\ne\pm p_0$. The conditional covariance of $U_X(q')$ given $(U_X(p_0),U_{X^t}(q))$ has rank $\operatorname{rank}(U_X(q'),U_X(p_0))-(m+1)=\operatorname{rank}S(p_0,q')$, by the $\bar t$-trick. This rank is $m+1$ off $Z_n$ and $m$ on $Z_n$ [KV, Lemma 6.4].
 - Cover $\mathbf M\setminus(\{\pm p_0\}\cup\bigcup_{\rho\in Z_n}\Sigma_\rho)$, where $\Sigma_\rho:=\{d(p_0,\cdot)=\rho\}$, by countably many compacts. On each, the $(m+1)$-dimensional conditional density of $U_{X^c}$ is bounded, and Bulinskaya applies (dimension $m<m+1$).
-- On each $\Sigma_\rho$, $\rho\in Z_n$ (countably many): $U_{X^c}(q')$ lies a.s., simultaneously for all $q'$ by continuity, in the $m$-dimensional range $V(q')$ of the conditional covariance. $V(q')$ has constant rank and is smooth on $\Sigma_\rho$. In local smooth orthonormal frames of $V$, Bulinskaya applies to an $\mathbb R^m$-valued field on the $(m-1)$-manifold $\Sigma_\rho$.
-- Near $\pm p_0$ there is no other critical point, by (a), the inverse function theorem and F3.
+- On each $\Sigma_\rho$, $\rho\in Z_n$ (countably many): $U_{X^c}(q')$ lies a.s., simultaneously for all $q'$ by continuity, in the $m$-dimensional range $V(q')$ of the conditional covariance. $V(q')$ has constant rank and is smooth on $\Sigma_\rho$. In local smooth orthonormal frames of $V$, Bulinskaya applies to an $\mathbb R^m$-valued field on the $(m-1)$-manifold $\Sigma_\rho$. This step is vacuous, since $Z_n=\emptyset$ (§2.1, R3).
+
+These cover $\mathbf M\setminus\{\pm p_0\}$, so no separate argument near $\pm p_0$ is needed (R4).
 
 (ii) is symmetric. Exchange the roles of $X$ and $X^t$, using $(X,X^t)\overset d=(X^t,X)$.
 
-(iii) On the $(m-1)$-sphere $\partial B(p_0,r)$ with $r\notin Z_n$, the $\mathbb R^m$-valued field $(f,\nabla_{tan}f)$ of $X^c$ is a compression of a non-degenerate $(m+1)$-dimensional Gaussian vector; apply Bulinskaya. The sphere around $q$ is symmetric. $\square$
+(iii) Fix $r$. Since $r\notin Z_n=\emptyset$, on the $(m-1)$-sphere $\partial B(p_0,r)$ the $\mathbb R^m$-valued field $(f,\nabla_{tan}f)$ of $X^c$ is a compression of a non-degenerate $(m+1)$-dimensional Gaussian vector; apply Bulinskaya. The sphere around $q$ is symmetric. The last assertion follows because the set of radii is countable. (Without §2.1's remark the argument applies to every $r\notin Z_n$, which covers $r_1$ and the $R_k$.) $\square$
 
 **BF Palm pair.** Let $t\in[0,1)$ and $u\in\mathbb R^m\setminus\{0\}$. Let $F,\tilde F$ be independent BF fields, $F^t=tF+\bar t\tilde F$, and $V:=(F(0),\nabla F(0),F^t(u),\nabla F^t(u))$. Its covariance is $\Sigma^{BF}_t(u)=\begin{pmatrix}I&tB\\tB^T&I\end{pmatrix}\ge(1-t)I$. Put
 $$(G,G^t):=(F,F^t)-\operatorname{Cov}((F,F^t)(\cdot),V)\,\Sigma^{BF}_t(u)^{-1}V,\qquad h:=G^t(u+\cdot),\qquad W:=|\det D^2G(0)|\,|\det D^2G^t(u)|.$$
@@ -338,10 +376,10 @@ The same holds for $G^t$ at $u$. Hence $G|_{\bar B_{R_k+1}}$ and $h|_{\bar B_{R_
 
 $N_\infty(\psi)$ is the number of unbounded components of $Z(\psi)$.
 
-*Measurability.* Let $\mathcal O\subset C^1(\mathbb R^m)$ be the set of $\psi$ such that $0$ is a regular value of $\psi$ and of its restrictions to all faces of the cubes $\Lambda_s$, $s\in\mathbb N$. $\mathcal O$ is a $G_\delta$ set, and our fields lie in it a.s. (Bulinskaya). For integers $s<r<r'$ let $K_{s,r,r'}(\psi)$ be the number of classes of components of $Z(\psi)\cap\Lambda_r$ meeting $\Lambda_s$ and $\partial\Lambda_r$, two components being equivalent when they are joined in $Z(\psi)\cap\Lambda_{r'}$.
-- On $\mathcal O$, $K_{s,r,r'}$ is locally constant: a $C^1$-small perturbation moves $Z\cap\Lambda_{r'}$ by an isotopy respecting all faces (stratified Ehresmann, as in [KV, Lemma 3.5′.E]). So $K_{s,r,r'}$ is Borel.
-- As $r'\to\infty$, $K_{s,r,r'}$ decreases to the number of components of $Z(\psi)$ containing a crossing from $\Lambda_s$ to $\partial\Lambda_r$, since a path is compact.
-- As $r\to\infty$ this number is eventually equal to the number of unbounded components meeting $\Lambda_s$. Only finitely many components meet $\Lambda_s$; the bounded ones stop reaching $\partial\Lambda_r$, and each unbounded one contains such a crossing.
+*Measurability.* $C^3(\mathbb R^m)$ carries the topology of uniform convergence on compacts of derivatives of order $\le3$; it is a Polish space. Let $\mathcal O\subset C^3(\mathbb R^m)$ be the set of $\psi$ such that $0$ is a regular value of $\psi$ and of $\psi|_{\partial B_s}$ for every $s\in\mathbb N$ (F2(a): balls replace the cubes of version 1). $\mathcal O$ is a $G_\delta$ set. The fields to which $N_\infty$ is applied below lie in it a.s.: $F+\kappa b$; $G+\kappa b$, and $G+\kappa b+c\cdot v$ for a.e. $v$ ($\kappa\ne0$); $G\pm\kappa\rho$; and their analogues at $u$. This follows from Bulinskaya on compacts and on the spheres $\partial B_s$, as in Lemma 6.2, and from Lemma 7.3(i) for $G\pm\kappa\rho$. For integers $1\le s<r<r'$ let $K_{s,r,r'}(\psi)$ be the number of classes of components of $Z(\psi)\cap\bar B_r$ meeting $\bar B_s$ and $\partial B_r$, two components being equivalent when they are joined in $Z(\psi)\cap\bar B_{r'}$.
+- On $\mathcal O$, $K_{s,r,r'}$ is locally constant. Let $\psi\in\mathcal O$, and let $\psi'\in C^3$ be $C^1$-close to $\psi$ on $\bar B_{r'}$. Along the linear path from $\psi$ to $\psi'$, a $C^3$ family, $0$ stays a regular value on $\bar B_{r'}$ and on $\partial B_s,\partial B_r,\partial B_{r'}$, since these conditions are open in $C^1$. Apply [KV, Lemma 3.5′.E] on the three pieces $\bar B_s$, $\bar B_r\setminus B_s$ and $\bar B_{r'}\setminus B_r$, together with the trivial fibrations of the zero sets on the three spheres. This gives bijections between the components of the zero sets on the pieces and on the spheres, compatible with incidences. By Lemma 4.0 these determine the components of $Z\cap\bar B_r$ and of $Z\cap\bar B_{r'}$, the inclusions between them, and which of them meet $\bar B_s$ and $\partial B_r$. This is exactly Lemma 4.2's argument. So $K_{s,r,r'}(\psi')=K_{s,r,r'}(\psi)$, and $K_{s,r,r'}$ is Borel on $\mathcal O$.
+- As $r'\to\infty$, $K_{s,r,r'}$ decreases to the number of components of $Z(\psi)$ containing a crossing from $\bar B_s$ to $\partial B_r$, since a path is compact.
+- As $r\to\infty$ this number is eventually equal to the number of unbounded components meeting $\bar B_s$. Only finitely many components meet $\bar B_s$; the bounded ones stop reaching $\partial B_r$, and each unbounded one contains such a crossing.
 - Letting $s\to\infty$ gives $N_\infty$.
 
 So $N_\infty$ is Borel on $\mathcal O$. The event used below is $E:=\{\psi\in\mathcal O:N_\infty(\psi)\ge2\}$. Let $b:=e^{-|\cdot|^2/2}$, $b_u:=b(\cdot-u)$, $A_r:=\{r\le|x|\le r+1\}$ and $\eta_r:=e^{-r^2/16}$.
@@ -358,9 +396,11 @@ Then $\mathbb P(\exists x\in Q:|\psi(x)|\le\eta,|\nabla\psi(x)|\le\eta)\le C_3\e
 
 *Proof.* Write $F=G+c\cdot V$ with $c(x):=\operatorname{Cov}(F(x),V)\Sigma^{-1}$. Each entry of $c$ and $\nabla c$ is bounded by $C(1+|x|)^3e^{-\min(|x|,|x-u|)^2/2}$.
 
-*Step 1.* $\mathbb P(F\in E)=0$ by [Sev23, Cor. 1.2]. Since $\kappa b=\kappa K(\cdot-0)\in H$, [Sev23, Lemma 2.4] gives $\mathbb P(F+\kappa b\in E)=0$. As $F+\kappa b\in\mathcal O$ a.s. (Bulinskaya), $N_\infty(F+\kappa b)\le1$ a.s.
+*Measurability (F3).* $E\subset\mathcal O$ is Borel in $C^3(\mathbb R^m)$. The inclusion $C^3(\mathbb R^m)\hookrightarrow C(\mathbb R^m)$ is continuous and injective, so by Lusin–Souslin $E$ is Borel in $C(\mathbb R^m)$. The Borel $\sigma$-algebra of $C(\mathbb R^m)$ is the trace of the product $\sigma$-algebra of $\mathbb R^{\mathbb R^m}$, so $E=\mathbf E\cap C(\mathbb R^m)$ with $\mathbf E$ product-measurable. Since $F$ and $F+\kappa b$ have continuous paths, $\mathbb P(F\in E)=\mathbb P(F\in\mathbf E)$ and $\mathbb P(F+\kappa b\in E)=\mathbb P(F+\kappa b\in\mathbf E)$, and [Sev23, Lemma 2.4] applies to $\mathbf E$. The map $(g,v)\mapsto g+\kappa b+c\cdot v$ is continuous from $C^3(\mathbb R^m)\times\mathbb R^{2m+2}$ to $C^3(\mathbb R^m)$. Hence $\{(\omega,v):G(\omega)+\kappa b+c\cdot v\in E\}$, and likewise the set with $\mathcal O\setminus E$ in place of $E$, is jointly measurable, which justifies the Fubini steps 2 and 4.
 
-*Step 2.* $V$ is independent of $G$, with law equivalent to Lebesgue measure. So Fubini gives $\mathbb P(G+\kappa b+c\cdot v\in E)=0$ for Lebesgue-a.e. $v$. For a.e. $v$, also $G+\kappa b+c\cdot v\in\mathcal O$ a.s.: its value at $0$ is $\kappa+v_1$ ($v_1$ the $F(0)$-coordinate), and Bulinskaya applies off $0$. Hence for a.e. $v$, a.s. $N_\infty(G+\kappa b+c\cdot v)\le1$.
+*Step 1.* $\mathbb P(F\in E)=0$ by [Sev23, Cor. 1.2]. Since $\kappa b=\kappa K(\cdot-0)\in H$, [Sev23, Lemma 2.4] gives $\mathbb P(F+\kappa b\in E)=0$. As $F+\kappa b\in\mathcal O$ a.s. (Bulinskaya on compacts and on the spheres $\partial B_s$), $N_\infty(F+\kappa b)\le1$ a.s.
+
+*Step 2.* $V$ is independent of $G$, with law equivalent to Lebesgue measure. So Fubini gives $\mathbb P(G+\kappa b+c\cdot v\in E)=0$ for Lebesgue-a.e. $v$. For a.e. $v$, also $G+\kappa b+c\cdot v\in\mathcal O$ a.s.: its value at $0$ is $\kappa+v_1$ ($v_1$ the $F(0)$-coordinate), and Bulinskaya applies on compacts of $\mathbb R^m\setminus\{0\}$ and on the spheres $\partial B_s$, as in Lemma 6.2. Hence for a.e. $v$, a.s. $N_\infty(G+\kappa b+c\cdot v)\le1$.
 
 *Step 3 (stability in $v$).* Almost surely:
 - (α) $G+\kappa b$ has no level-$0$ critical point. Off $0$ this is Lemma 6.2's argument, as the mean is irrelevant for Bulinskaya; at $0$ the value is $\kappa\ne0$.
@@ -374,7 +414,7 @@ Choose $r_2=r_2(\kappa,u)$ with $|\kappa'b|+|\kappa'\nabla b|+|c\cdot v|+|\nabla
 
 The $C^1$ vector field $(-\partial_sH_s\nabla H_s/|\nabla H_s|^2,\,1)$ on the manifold $\{H_s(x)=0\}$ is bounded. Its flow gives a homeomorphism $Z(H_0)\to Z(H_1)$ moving points by $\le1$, so $N_\infty(G+\kappa b+c\cdot v)=N_\infty(G+\kappa b)$ for $|v|<v_0$.
 
-*Step 4.* By Fubini on $\Omega\times B_1$, a.s. some $v$ with $|v|<v_0(\omega)$ lies in the full-measure set of Step 2. So $N_\infty(G+\kappa b)\le1$. The case $G^t$ is identical, with $F^t$ and $b_u$. $\square$
+*Step 4.* By Fubini on $\Omega\times B_1$, applied to the jointly measurable set of the measurability paragraph, a.s. some $v$ with $|v|<v_0(\omega)$ lies in the full-measure set of Step 2. So $N_\infty(G+\kappa b)\le1$. The case $G^t$ is identical, with $F^t$ and $b_u$. $\square$
 
 **Lemma 7.3 (compactly supported resolutions).** Fix a radial $\rho\in C^\infty_c(B_{1/4})$ with $0\le\rho\le1$ and $\rho(0)=1$, and put $\kappa_j:=2^{-j}$. Almost surely there is $\kappa_2(\omega)>0$ such that for $0<\kappa<\kappa_2$:
 - (i) $G\pm\kappa\rho$ has no level-$0$ critical point in $\mathbb R^m$;
@@ -383,7 +423,7 @@ The $C^1$ vector field $(-\partial_sH_s\nabla H_s/|\nabla H_s|^2,\,1)$ on the ma
 
 Consequently, a.s. $N_\infty(G\pm\kappa_j\rho)\le1$ for every $j$ with $\kappa_j<\kappa_2$. The same holds for $h$ (equivalently for $G^t$ at $u$).
 
-*Proof.* Let $(\delta,M_2)$ be as in Definition 4.3 for $G$ at $0$, and $\mu_c:=\min_{\delta\le|x|\le1/4}(|G|+|\nabla G|)>0$.
+*Proof.* Let $(\delta,M_2)$ be as in Definition 4.3 for $G$ at $0$, and $\mu_c:=\min_{\delta\le|x|\le1/4}(|G|+|\nabla G|)>0$. Put $r_4:=\max(r_2(1,u),r_3)$, with $r_2,r_3$ from Lemma 7.2. Since $r_2(1,u)$ serves every $|\kappa'|\le1$, $r_4$ does not depend on $\kappa$. It is fixed first, and $\kappa_2$ is then chosen with $\kappa_2\le1$ (R1).
 
 (i) For $\kappa<\min(\lambda_0/(8\|D^2\rho\|_\infty),\mu_c/(2\|\rho\|_{C^1}))$, the near-$0$ argument of Lemma 4.4 applies, since $\nabla\rho(0)=0$. This handles $\bar B_{1/4}$; outside it, $G\pm\kappa\rho=G$.
 
@@ -391,8 +431,8 @@ Consequently, a.s. $N_\infty(G\pm\kappa_j\rho)\le1$ for every $j$ with $\kappa_j
 
 (iii) Use the path $H_s:=G\pm\kappa[(1-s)b+s\rho]$.
 - On $B_\delta$: $\nabla b(0)=\nabla\rho(0)=0$ gives $|\nabla H_s(x)|\ge\frac{\lambda_0}2|x|$ for small $\kappa$. Also $H_s(0)=\pm\kappa$, and $|\rho-b|(x)\le C|x|^2$, so the speed is $\le C\kappa\delta/\lambda_0$.
-- On $\delta\le|x|\le r_4$: compactness, as in Lemma 7.2.
-- On $|x|\ge r_4$ (where $\rho=0$): Lemma 7.2(β).
+- On $\delta\le|x|\le r_4$: compactness, as in Lemma 7.2. Here $|G|+|\nabla G|$ has a positive minimum, which fixes how small $\kappa_2$ must be.
+- On $|x|\ge r_4$ (where $\rho=0$): Lemma 7.2(β), with $|\kappa(1-s)|\le1$.
 
 The flow argument of Lemma 7.2 applies, and the "Consequently" follows from Lemma 7.2 for the countably many $\kappa_j$. $\square$
 
@@ -464,9 +504,16 @@ $$\lim_nn^{-m/2}\operatorname{Var}N(f_n)=\frac{|\mathbb S^m|}2\int_{\mathbb R^m}
 
 **9.3 Identification.** Since $(F,F^t)\overset d=(F^t,F)$, exchanging the two fields maps $A^t_{0,u}$ to $A^t_{u,0}$ and swaps the determinants. So
 $$\mu^t_{0,u}(d_0\Phi_\infty(f)\,d_u\Phi_\infty(f^t))=\mu^t_{u,0}(d_u\Phi_\infty(f)\,d_0\Phi_\infty(f^t)).$$
-The last integral is therefore $\int e^{-|x|^2/2}\int_0^1\mu^t_{x,0}(d_x\Phi_\infty d^t_0\Phi_\infty)\,dt\,dx=\sigma^2$ of [McA26, Thm 2.3(1)], and BF satisfies its hypotheses (§2.2). As explained in §1, $\sigma^2=\sigma^2_{BF}(m)$ of [BMM24, Thm 1.2]. Positivity is [BMM24, Thm 1.3]. This proves Theorem A and Corollaries A.1–A.3. $\blacksquare$
+The last integral is therefore $\int e^{-|x|^2/2}\int_0^1\mu^t_{x,0}(d_x\Phi_\infty d^t_0\Phi_\infty)\,dt\,dx=\sigma^2$ of [McA26, Theorem 2.3(1)] (arXiv v2 numbering), and BF satisfies its hypotheses (§2.2). As explained in §1, $\sigma^2=\sigma^2_{BF}(m)$ of [BMM24, Thm 1.2]. Positivity is [BMM24, Thm 1.3]. This proves Theorem A and Corollaries A.1–A.3. $\blacksquare$
 
-**9.4 Consistency with existing numerics** [numerical — evidence only]. The N094 sheet reports Monte Carlo values $\operatorname{Var}N/n\approx0.35$–$0.40$ on $\mathbb S^2$ ($16\le n\le1600$) and $\operatorname{Var}N/n^{3/2}\approx0.013$–$0.015$ on $\mathbb S^3$ ($16\le n\le400$). Through Theorem A these correspond to $\sigma^2_{BF}(2)\approx(0.35\text{–}0.40)/(8\pi)\approx0.014$–$0.016$ and $\sigma^2_{BF}(3)\approx(0.013\text{–}0.015)/(4\pi^2)\approx3.3$–$3.8\cdot10^{-4}$. These are predictions for the BF constants, not an independent check: no BF simulation was run in this target, and no step of the proof uses them.
+**9.4 Consistency with existing numerics** [numerical — evidence only]. The N094 sheet reports Monte Carlo values $\operatorname{Var}N/n\approx0.35$–$0.40$ on $\mathbb S^2$ ($16\le n\le1600$) and $\operatorname{Var}N/n^{3/2}\approx0.013$–$0.015$ on $\mathbb S^3$ ($16\le n\le400$). Through Theorem A these correspond to $\sigma^2_{BF}(2)\approx(0.35\text{–}0.40)/(8\pi)\approx0.014$–$0.016$ and $\sigma^2_{BF}(3)\approx(0.013\text{–}0.015)/(4\pi^2)\approx3.3$–$3.8\cdot10^{-4}$. These are predictions for the BF constants; no step of the proof uses them.
+
+*Independent check for $m=2$ (R6; audit §5, scripts in `code_audit_A/`).* Version 1 ran no BF simulation; the hostile audit did.
+- Planar BF, extrapolated in the box side: $\sigma^2_{BF}(2)\approx0.0149$–$0.0151$, i.e. $8\pi\sigma^2_{BF}(2)\approx0.375\pm0.006$ (statistical error), or $0.38\pm0.02$ including the grid factor.
+- Kostlan on $\mathbb S^2$, $n=100$–$200$: $\operatorname{Var}N/n\approx0.385$–$0.387$ at grid step $0.1$, and $0.401$–$0.408$ at grid step $0.05$.
+- The two sides agree to within 3–6%, a gap of 1.3–1.4 standard errors. A missing or extra factor $2$ (predicting about $0.19$ or $0.75$) is excluded.
+
+This is numerical evidence only.
 
 *Heuristic cross-check.* The formula matches the guess "$N(\mathbb S^m)\approx2N(\mathbb{RP}^m)$ with $N(\mathbb{RP}^m)$ BF-like on volume $\frac12|\mathbb S^m|n^{m/2}$". That guess gives $4\cdot\frac12|\mathbb S^m|n^{m/2}\sigma^2_{BF}$, and Cor. A.3 makes it exact for $m=2$ and odd $n$.
 
@@ -489,6 +536,8 @@ The last integral is therefore $\int e^{-|x|^2/2}\int_0^1\mu^t_{x,0}(d_x\Phi_\in
 - *Conclusion for $n$ odd.* The number of one-sided components is $\equiv n\pmod 2$, so for $n$ odd it equals $1$, and $N_{self}=1$.
 - *$m=2$, $n$ even.* A self-antipodal $C$ gives a circle $D$ containing a loop that is non-contractible in $\mathbb{RP}^2$, namely $D$ itself. Such a circle is one-sided, which is impossible for $n$ even. So $N_{self}=0$. $\square$
 
+*Second proof of $N_{self}=1$ for odd $n$ (audit §3.9).* The graph whose vertices are the nodal domains and whose edges are the nodal components is a tree: it is connected, with $N+1$ vertices (Cor A.2) and $N$ edges. For odd $n$, $f(-x)=-f(x)$, so the antipodal map is an involution of this tree that fixes no vertex. Such an involution flips exactly one edge, and the flipped edges are exactly the self-antipodal components.
+
 *Proof of (c).* Let $m\ge3$, $x=(x_1,\dots,x_{m+1})$ and $x''=(x_3,\dots,x_{m+1})$, and put
 $$Q_c(x):=x_1^2+x_2^2-c|x''|^2,\qquad f_*:=Q_1Q_4\,|x|^{n-4}\quad(n\ \text{even}\ \ge4).$$
 - *The zero set.* On $\mathbb S^m$, $Z(f_*)=T_1\sqcup T_4$ with $T_c=\{x_1^2+x_2^2=c|x''|^2\}\cong S^1\times S^{m-2}$. Each $T_c$ is connected for $m\ge3$ and self-antipodal, and $T_1\cap T_4=\emptyset$.
@@ -498,36 +547,39 @@ $$Q_c(x):=x_1^2+x_2^2-c|x''|^2,\qquad f_*:=Q_1Q_4\,|x|^{n-4}\quad(n\ \text{even}
 
 More factors $Q_{c_1}\cdots Q_{c_k}$ give $N_{self}=k$ at degree $2k$. $\square$
 
+*Remark (R7; audit §5).* The example $Q_1Q_4$ is numerically fragile: the middle domain of $f_*$ has normalised depth $0.056$. The pair $Q_{1/2}Q_2$ (depth $0.125$) is more robust. The proof applies to it verbatim: $T_{1/2}\cap T_2=\emptyset$, $Q_2=-1$ on $T_{1/2}$ and $Q_{1/2}=\frac12$ on $T_2$. The proof of (c) is unaffected. In 5100 pure Kostlan samples on $\mathbb S^3$ ($n=4,6,8$) the audit found $N_{self}\in\{0,1\}$; this is consistent with the expectation $N_{self}=O(1)$ below, and does not bear on $\mathbb P(N_{self}\ge2)>0$.
+
 *Consequence for Route 1.* The identity (a) holds, but $N_{self}$ is not deterministic for $m\ge3$ and even $n$. The RP$^m$ route would need $\operatorname{Var}N_{self}=o(n^{m/2})$, which we did not prove; we expect $N_{self}=O(1)$ in probability, because of the giant component in $m\ge3$ [DRRV23], [MW24], but this is not proved here. The proof of Theorem A above works on $\mathbb S^m$ directly and never uses $N_{self}$.
 
 ---
 
-## 11. Theorem B (CLT): assessment and the smallest missing lemma
+## 11. Theorem B (CLT): assessment and a first missing lemma
 
 **Status: [failed — not proved].** We did not attempt a full proof; what follows is an assessment.
 
-*Natural route.* McAuley's quasi-association proof of [McA26, Thm 2.3(2)], transplanted to the sphere with blocks of rescaled size $r$, $1\ll r\ll\sqrt n$. Its steps are:
+*Natural route.* McAuley's quasi-association proof of [McA26, Theorem 2.3(2)] (arXiv v2 numbering), transplanted to the sphere with blocks of rescaled size $r$, $1\ll r\ll\sqrt n$. Its steps are:
 - partition $\mathbf M$ into antipodally symmetric pairs of cells (blocks), needed because $|K(p,-p)|=1$;
 - approximate $N$ by the sum of block counts $N_Q$ (components contained in a block);
 - control covariances between distant blocks by a pivotal (quasi-association) bound;
 - run the characteristic-function argument with a third-moment bound.
 
-What is already available:
-- the block-variance asymptotics. A block has fixed rescaled size $r$, so $n\to\infty$ is handled by Lemma 8.2, stability of $N_Q$ at regular fields, and uniform moment bounds for critical points; then $r\to\infty$ by [McA26, Thm 2.3(1)]. This is easier than Theorem A, but not written out here;
-- third moments of critical-point counts in caps, uniformly in $n$: plausibly from [AGLS25] (cumulants for critical points, Kostlan included), not checked in detail;
-- the interior part of the pivotal formula (this file and [KV]).
+What is already available: the interior part of the pivotal formula (this file and [KV]).
+
+Expected to follow by the method of Theorem A (not written): the block-variance asymptotics. A block has fixed rescaled size $r$, so $n\to\infty$ would be handled by Lemma 8.2, stability of $N_Q$ at regular fields, and uniform moment bounds for critical points; then $r\to\infty$ by [McA26, Theorem 2.3(1)] (arXiv v2 numbering).
+
+Plausible, not checked in detail: third moments of critical-point counts in caps, uniformly in $n$, from [AGLS25] (cumulants for critical points, Kostlan included).
 
 Missing:
-- **(B1) Smallest missing lemma: stratified BV structure for block counts.** For a geodesic cell $Q\subset\mathbf M$ with piecewise smooth boundary, and $N_Q(\xi):=\#\{$components of $Z(f_\xi)$ contained in $\operatorname{int}Q\}$:
+- **(B1) A first missing lemma: stratified BV structure for block counts.** For a geodesic cell $Q\subset\mathbf M$ with piecewise smooth boundary, and $N_Q(\xi):=\#\{$components of $Z(f_\xi)$ contained in $\operatorname{int}Q\}$:
   - $N_Q\in BV_{loc}(\mathbb R^D)$, with jump set the stratified discriminant $\Delta_Q=\Delta\cup\Delta_{\partial Q}$ (level-$0$ critical points of $f_\xi$ in $\operatorname{int}Q$, and of $f_\xi|_F$ on each boundary stratum $F$);
   - the singular part of $\Delta_Q$ is $H^{D-1}$-null;
   - the jumps are bounded;
   - (★) holds on each boundary stratum with Jacobian $|\det H_{\xi|F}|$.
 
   With (B1), the heat-flow identity of [KV, §4] gives $\operatorname{Cov}(\phi(N_{Q_1}),\psi(N_{Q_2}))$ for Lipschitz $\phi,\psi$ as a stratified two-point integral. Its absolute value is bounded by $\|\phi\|_{Lip}\|\psi\|_{Lip}\iint_{Q_1\times Q_2}|K|\,p^{strat}_t$ (quasi-association). What is proved toward (B1): the interior stratum (this file and [KV]). Missing are the boundary strata — the analogue of [KV, Lemmas 3.1–3.6] for $f_\xi|_F$ — and an $n$-uniform two-point non-degeneracy for pairs of boundary points (the analogue of [KV, §6] for $(f,\nabla_Ff)$).
-- **(B2) Quasi-association bound.** Needed with $n$-uniform constants and Gaussian decay; it follows from (B1) and the Lemma 6.2/6.3-type bounds.
-- **(B3) Additivity.** $\operatorname{Var}\big(N-\sum_QN_Q\big)\le Cn^{m/2}/r$. The difference is the number of components of $Z$ meeting $\bigcup_Q\partial Q$, a set of rescaled $(m-1)$-volume $\asymp n^{m/2}/r$. Its variance is controlled by the same stratified pivotal formula, so (B3) also reduces to (B1)–(B2).
-- **(B4) Characteristic functions.** Newman's argument for quasi-associated arrays, as in [McA26, §4]; routine once (B1)–(B3) hold.
+- **(B2) Quasi-association bound.** Needed with $n$-uniform constants and Gaussian decay. We expect it to follow from (B1) and bounds of the type of [KV, Lemmas 6.2–6.3].
+- **(B3) Additivity.** One needs $\operatorname{Var}\big(N-\sum_QN_Q\big)=o(n^{m/2})$ in the joint limit $n\to\infty$, $r\to\infty$, $r\ll\sqrt n$. The difference is the number of components of $Z$ meeting $\bigcup_Q\partial Q$; it is not a local functional. Besides (B1)–(B2), (B3) needs truncated arm-event bounds under the Palm measures, as in [McA26, §4.3]. At the nodal level, McAuley's quantitative additivity gives at best an $O(R^{-\epsilon})$ relative error in $d=2$, where the nodal level is critical. It is not known to apply for $d\ge3$: the non-critical arm decay is recorded only for levels $|\ell|>\ell_c$, and $\ell_c>0$ for BF in $d\ge3$ [DRRV23].
+- **(B4) Characteristic functions.** Newman's argument for quasi-associated arrays, as in [McA26, §5.3] (arXiv v2); we expect it to be routine once (B1)–(B3) hold.
 
 *Alternative route.* The BMM24 Penrose martingale on $\mathbb{RP}^m$. It needs:
 - a white-noise representation $f_n=q_n*W$ on $\mathbb S^m$ with $q_n$ of Gaussian decay uniformly in $n$ in rescaled units;
@@ -536,23 +588,37 @@ Missing:
 
 Each step parallels [BMM24, §3–4]. None is written, and the $N_{self}$ issue (Prop C(c)) adds a term for $m\ge3$.
 
-*Evidence that the CLT is true.* The normalisation $n^{m/4}$ is now justified (Theorem A, with positive limit). [BMM24] and [McA26] prove the BF CLT. Kostlan is locally BF, with $n$-uniform Gaussian decay away from antipodes. The obstruction is technical (stratified discriminants), not conceptual. For $m=2$ nothing simplifies in (B1).
+*Evidence that the CLT is true.* The normalisation $n^{m/4}$ is now justified (Theorem A, with positive limit). [BMM24] and [McA26] prove the BF CLT. Kostlan is locally BF, with $n$-uniform Gaussian decay away from antipodes. In the constructor's opinion, the obstruction is technical (stratified discriminants, and arm-event bounds for (B3)), not conceptual. For $m=2$ nothing simplifies in (B1).
 
 ---
 
 ## 12. Literature
 
-**Verdict for Theorem A: NEW AS FAR AS WE CAN TELL.** We found no statement of $\lim n^{-m/2}\operatorname{Var}N(f_n)$, or of any asymptotic (rather than order-of-magnitude) variance formula for the number of nodal components of Kostlan polynomials, in any dimension. Theorem B remains open as far as we can tell.
+**Verdict for Theorem A: NEW AS FAR AS WE CAN TELL.** We found no statement of $\lim n^{-m/2}\operatorname{Var}N(f_n)$, or of any asymptotic (rather than order-of-magnitude) variance formula for the number of nodal components of Kostlan polynomials, in any dimension. Theorem B remains open as far as we can tell. The hostile audit's independent searches (audit §6) reached the same verdict.
+
+**Credit (F5(c)).** McAuley anticipated limit theorems on manifolds: in [McA26, §2.5] (Discussion, paragraph "Further extensions") he points to the covariance formula of [BMR20] as a route to them. Theorem A carries this out for the variance of the component count of Kostlan's ensemble, by a different route: it uses the finite-dimensional identity of [KV] instead of [BMR20]. What is new is the execution:
+- the localisation of the sphere jump, with its antipodal factor $2$;
+- the transfer of Severo's uniqueness theorem to the Palm BF fields;
+- the identification of the limit with McAuley's formula.
 
 Closest known results:
 - **[Dal15] (arXiv:1504.05355); [AADL17] (arXiv:1703.08163); [AADL18] (arXiv:1801.06331, arXiv:1808.02967); [AL19] (arXiv:1911.12182); [AGLS25] (arXiv:2501.10226).** Variance asymptotics and CLTs for the number of real roots, or the nodal volume / critical points of Kostlan(-type) fields. These are *local* functionals, handled by Kac–Rice/Hermite methods; none treats the component count.
-- **[BMM24] (arXiv:2205.09085, v2 Oct 2025); [BMM25] (arXiv:2303.07823); [McA26] (arXiv:2601.04002, v2 Feb 2026).** Variance asymptotics and CLT for component counts of *stationary Euclidean* fields, including BF. McAuley remarks that the covariance formula on manifolds [BMR20] may give a route to limit theorems on manifolds. No sphere/Kostlan result.
+- **[BMM24] (arXiv:2205.09085, v2 Oct 2025); [BMM25] (arXiv:2303.07823); [McA26] (arXiv:2601.04002, v2 Feb 2026).** Variance asymptotics and CLT for component counts of *stationary Euclidean* fields, including BF. McAuley anticipates limit theorems on manifolds via [BMR20] ([McA26, §2.5]; credited above). No sphere/Kostlan result.
 - **[NS20] (arXiv:2006.07730).** Lower bound $\operatorname{Var}N\ge L^{\sigma}$ for regular ensembles; Kostlan is not covered as stated (see the N094 sheet).
 - **[GW14], [GW16], [LL15] (arXiv:1404.5349), [NS16] (arXiv:1507.02017), [Wig21] (arXiv:1903.00538).** Expectations only.
 - **[KB26] (arXiv:2604.18350).** Large components and nests of Kostlan curves; expectations only.
 - **[Sev23] (arXiv:2208.04340); [DRRV23]; [MW24] (arXiv:2406.09659).** Uniqueness/existence of unbounded/giant components (used here as input, or as context for $N_{self}$).
 - **[McA24] (arXiv:2403.03033); [MM25] (arXiv:2501.14707).** CLTs for the unbounded excursion component / GFF clusters; different functionals.
 - **[ADD26] (arXiv:2606.17665); arXiv:2611.09459 (2026).** Tail bounds for the Kostlan–Shub–Smale field and spherical spin-glass complexity; not about components.
+- **Found by the hostile audit (audit §6; not re-read here).** All are Euclidean, lattice or local:
+  - arXiv:2610.37240: CLTs for the unbounded excursion component (Euclidean);
+  - a functional CLT for topological functionals of Gaussian critical points (Ann. Appl. Probab. 2026; Euclidean);
+  - arXiv:2610.04452: a lattice model;
+  - arXiv:2512.17076: chaos-level cancellations for uniform random waves, including Betti numbers;
+  - arXiv:2606.15630: excursion volume fluctuations;
+  - arXiv:2607.09946: nodal volume variance;
+  - arXiv:2603.04588: common zeros;
+  - arXiv:1608.05658: variance of the volume of random real algebraic submanifolds.
 
 **Searches done (Dec 21, 2026).**
 
@@ -584,6 +650,8 @@ Closest known results:
 - "nodal domains/nodal components variance asymptotic sphere Kostlan Bargmann-Fock limit n^{m/2} 2026 arXiv"
 - "arXiv 2604.18350 On Nests and Large Components of Random Real Algebraic Curves"
 
+*Searches by the hostile audit (audit §6).* 34 arXiv API queries in two batches, lookups of the works citing [BMM24], [BMM25] and [McA26], four web searches, and a check of the journal data of [BMM24], [BMM25] and [Sev23].
+
 *Sources read in full (in `/tmp`).*
 - [BMM24] TeX source (Assumption 1.1, Thms 1.2, 1.3, §3);
 - [McA26] TeX source (§2, §3.1–3.3, §4.2, §5.1 variance proof);
@@ -592,50 +660,112 @@ Closest known results:
 
 ---
 
-## 13. Proposed text for the N094 sheet (Section "Our progress")
+## 13. Sheet text: recorded as N094 item (6)
 
-*(After audit only. Insert into the first `itemize` of the quoted partial result, after item (2). It is labelled (4) so that the existing labels (1)–(3), and the audit-record references to them, stay valid. The status line at the top of the section, and the summary line "Our progress" near the start of the sheet, would need a matching update. The existing disclosure sentence of the section stays unchanged.)*
+The sheet text proposed here in version 1 (labelled (4)) is withdrawn (F5). The result was recorded as item (6) of the N094 sheet in commit a41c495f, from the text of audit §9 with the coordinator's changes. Compared with audit §9, the recorded blocks differ as follows:
+- spelling: "normalized" (item (6)), "localization" (novelty bullet) and "normalization" ("What remains");
+- the remark after item (5) is reworded: "(see (6)); for even $n\ge4$ it fails, since …" replaces "(see (6)), but not for even $n\ge4$: …";
+- the proof-in-brief bullet ends with a sentence on the blind reconstruction.
 
-> \item[(4)] \emph{Variance asymptotics.} For Kostlan's ensemble on $\mathbb S^m$, $m\ge2$,
-> $\lim_{n\to\infty}n^{-m/2}\operatorname{Var}N(f_n)=2|\mathbb S^m|\,\sigma^2_{BF}(m)$, where $\sigma^2_{BF}(m)>0$ is the limiting variance per unit
-> volume of the number of nodal components of the Bargmann--Fock field on $\mathbb R^m$ \cite[Theorems~1.2--1.3]{BMM24}, \cite[Theorem~2.3]{McA26}.
-> The same holds for the number of nodal domains. For $m=2$, and for odd $n$ in every dimension, the number of components in $\mathbb{RP}^m$
-> has $n^{-m/2}\operatorname{Var}\to\operatorname{vol}(\mathbb{RP}^m)\sigma^2_{BF}(m)$.
->
-> \emph{Proof in brief.} The variance identity of (1) is rewritten as a signed two-point Kac--Rice integral whose weights are the jumps
-> of $N$ at the two singular points. On a good event the jump equals twice the jump of a local count in a ball of fixed radius $R$ around the
-> singular point; the factor $2$ is the antipodal copy. The Palm local fields converge to Palm Bargmann--Fock fields, and the uniform
-> two-point bounds of (1) give dominated convergence. The good event has probability tending to $1$ as $R\to\infty$ because a Palm
-> Bargmann--Fock field has at most one unbounded nodal component almost surely; this follows from Severo's uniqueness theorem
-> \cite{Sev23} by the Cameron--Martin theorem and a stability argument. The limit is McAuley's formula for $\sigma^2_{BF}$.
->
-> \emph{Novelty.} We found no asymptotic variance formula for the nodal component count of Kostlan's ensemble in the literature; the
-> Euclidean results \cite{BMM24,McA26} concern stationary fields on $\mathbb R^m$.
+The same commit also updates the sheet's header and status lines, the numerics paragraph, the audit-record list and the [BMM24] and [Sev23] bibitems; these are not quoted here.
 
-Update "What remains" to: "A central limit theorem for Kostlan's ensemble (normalisation $n^{m/4}$, now justified by (4)); effective
-constants in (1)(b); ...". Add the bibitem [Sev23] F. Severo, *Uniqueness of unbounded component for level sets of smooth Gaussian fields*,
-Int. Math. Res. Not. IMRN 2023; arXiv:2208.04340. Audit record line: `targets/kostlan-variance-limit/AUDIT.md` (to be created by the auditor).
+The blocks below are quoted verbatim from `problems/N094-variance-of-the-total-number-of-nodal-components/problem.tex` as committed in a41c495f (md5 `5ead493f7cd7ae85c941d5c71d9a2397`, 389 lines). A script compared each block with the stated line range of `git show a41c495f:<path>`; all five are byte-identical.
+
+**(a) Item (6)** (lines 163–173):
+
+```latex
+\smallskip
+\noindent For Kostlan's ensemble $f_n$ on $\mathbb S^m$, $m\ge2$, the normalized variance in (1) converges:
+\begin{itemize}
+\item[(6)] \emph{Variance asymptotics.} $\lim_{n\to\infty}n^{-m/2}\operatorname{Var}N(f_n)=2|\mathbb S^m|\,\sigma^2_{BF}(m)$, where
+$|\mathbb S^m|$ is the volume of the unit sphere and $\sigma^2_{BF}(m)>0$ is the limiting variance per unit volume of the number of nodal
+components contained in a cube for the Bargmann--Fock field on $\R^m$, the stationary Gaussian field with covariance $e^{-|x|^2/2}$
+\cite[Theorems~1.2--1.3]{BMM24}, \cite[Theorem~2.3]{McA26} (arXiv v2 numbering). The same limit holds for the number of nodal domains.
+Let $N_n$ be the number of components of $Z(f_n)$ in $\R P^m$, as in (5) with $X=\mathbb CP^m$ and $d=n$. If $m=2$, or if $n$ is odd,
+then $N(f_n)=2N_n-\mathbf 1\{n\text{ odd}\}$ almost surely, so $\operatorname{Var}N_n=\frac14\operatorname{Var}N(f_n)$ and
+$n^{-m/2}\operatorname{Var}N_n\to\frac12|\mathbb S^m|\,\sigma^2_{BF}(m)$, for $m=2$ along all $n$ and for $m\ge3$ along odd $n$.
+\end{itemize}
+```
+
+**(b) The remark after item (5), as corrected** (lines 157–161):
+
+```latex
+Here $\E N_d\asymp d^{m/2}$ is due to Gayet and Welschinger \cite[Theorem~1.1]{GW16}, \cite[Corollary~1.3]{GW14}. For Kostlan's ensemble
+with $m=2$, $N(f_n)=2N_n-\mathbf 1\{n\text{ odd}\}$ almost surely, where $N_n$ counts the components in $\R P^2$, so
+$\operatorname{Var}N(f_n)=4\operatorname{Var}N_n$ and (5) is equivalent to (1) in that case. For $m\ge3$ the same identity holds for odd
+$n$ (see (6)); for even $n\ge4$ it fails, since two components with connected preimage in $\mathbb S^m$ then occur with positive
+probability. For $m\ge3$, (1) and (5) are proved independently.
+```
+
+**(c) "Proof in brief", the bullet for (6)** (lines 244–256):
+
+```latex
+\item \emph{The limit} (6). The variance identity behind (1) is rewritten as a signed two-point Kac--Rice integral; its weight at a pair
+of points is the product of the jumps of $N$ for two zero sets conditioned to be singular at these points. On an event of probability
+close to $1$, the jump equals twice the jump of the number of components of the zero set in a ball of fixed radius $R$, in the scale
+$n^{-1/2}$, around the singular point; the factor $2$ comes from the antipodal singular point. In the scale $n^{-1/2}$ the conditioned
+fields converge to Bargmann--Fock fields conditioned to have singular zeros at two points, and the two-point bounds behind (1), uniform
+in $n$, give dominated convergence. The probability of the good event tends to $1$ as $R\to\infty$ because a conditioned Bargmann--Fock
+field has at most one unbounded nodal component almost surely; this follows from Severo's uniqueness theorem \cite{Sev23} by the
+Cameron--Martin theorem and a stability argument. The limit is McAuley's formula for $\sigma^2_{BF}(m)$ \cite[Theorem~2.3]{McA26},
+which is positive by \cite[Theorem~1.3]{BMM24}. For $\R P^m$, the antipodal map permutes the components of $Z(f_n)$, and a
+homology computation in $\R P^m$ shows that the number of self-antipodal components is $n\bmod2$ if $m=2$ and $1$ if $n$ is odd. Our
+blind reconstruction gives a second proof along the same lines, with its own transfer of the uniqueness of the unbounded component;
+for odd $n$ it uses the tree of nodal domains and nodal components, on which the antipodal map acts as an involution that fixes no
+vertex and therefore reverses exactly one edge.
+```
+
+**(d) "Novelty and credit", the bullet for (6)** (lines 308–314):
+
+```latex
+\item Item (6): we found no asymptotic formula for the variance of the number of nodal components of Kostlan's ensemble, in any
+dimension, in the literature (searches of Dec.~21, 2026); the Euclidean results \cite{BMM24,BMM25,McA26} concern stationary fields on
+$\R^m$. McAuley \cite[\S2.5]{McA26} anticipated limit theorems on manifolds through the covariance formula of \cite{BMR20} (see
+above); we use instead the finite-dimensional identity behind (1). New are the localization of the jumps on the sphere, with the
+antipodal factor $2$, and the transfer of Severo's uniqueness theorem to the conditioned Bargmann--Fock field. Through the identity
+$N(f_n)=2N_n-\mathbf 1\{n\text{ odd}\}$, (6) also gives the first limit of $d^{-m/2}\operatorname{Var}N_d$ on a real projective
+manifold that we know of (Kostlan's hypersurfaces of $\R P^m$; along odd $n$ if $m\ge3$).
+```
+
+**(e) "What remains"** (lines 317–328):
+
+```latex
+\noindent\emph{What remains.}
+\begin{itemize}
+\item A central limit theorem for Kostlan's ensemble, with the normalization $n^{m/4}$ that (6) shows to be the right one; effective
+constants in (1)(b).
+\item Lower bounds for long-range ensembles: the order of $\operatorname{Var}N$ for spherical harmonics (only $L^\sigma$ is known
+\cite{NS20}; the first step of the proof of (1)(b), the decomposition into many independent bumps, fails there).
+\item For trigonometric polynomials: sharpening the upper bounds of (3), i.e.\ removing $(\log L)^m$ (cube) and closing
+$L^{(3m-1)/2}$ versus $L^m$ (ball); effective constants in (4).
+\item For real algebraic manifolds: the existence of $\lim_d d^{-m/2}\operatorname{Var}N_d$ and a central limit theorem; effective
+constants. For Kostlan's hypersurfaces of $\R P^m$ the limit follows from (6) when $m=2$, and along odd $d$ when $m\ge3$; along even
+$d$ it would follow if the number of components of $Z(f_d)\subset\mathbb S^m$ invariant under $x\mapsto-x$ had variance $o(d^{m/2})$.
+\end{itemize}
+```
 
 ---
 
-## 14. Where an auditor should attack
+## 14. Attack points of version 1, with the audit's verdicts
 
-1. **Lemma 5.2, Steps 3–4.**
+Version 1 listed the points below for the auditor. The hostile audit checked each of them (audit §3); its verdict is added in brackets. The one false statement it found, the quantifier in Lemma 6.1(iii) (F1), was not on this list.
+
+1. **Lemma 5.2, Steps 3–4.** [VALID, audit §3.3]
    - The contraction argument: that marked components without inner vertices are singletons, and that $T$ is sign-independent.
    - That on $\mathsf{Good}_R$ the quotient graphs coincide, including when $T=\emptyset$.
    - The use of exact antipodal symmetry for the factor $2$.
-2. **Lemma 4.4/4.6.** The convex set $\mathcal P_R$ and the choice of parameter triples: whether every resolution used (sphere $\kappa b$, McAuley's $\rho_{\delta,\epsilon}$, the compact bump $\kappa\rho$) really lies in a common class, so that all local graphs agree.
+2. **Lemma 4.4/4.6.** The convex set $\mathcal P_R$ and the choice of parameter triples: whether every resolution used (sphere $\kappa b$, McAuley's $\rho_{\delta,\epsilon}$, the compact bump $\kappa\rho$) really lies in a common class, so that all local graphs agree. [VALID, audit §3.2]
 3. **Lemma 7.2.**
-   - The order of quantifiers in Fubini (a.e. $v$, then stability in $v$).
-   - Measurability of $\{N_\infty\ge2\}$ (§7, preamble: the limits $r'\to\infty$, $r\to\infty$, $s\to\infty$, and local constancy of $K_{s,r,r'}$ on $\mathcal O$).
-   - The bounded-displacement flow on the non-compact manifold $\{H_s=0\}$.
-   - Whether Severo's Cor. 1.2 applies verbatim to $F$ (BF satisfies I–III by [Sev23, Remark 1.3]).
-4. **Lemma 7.3(iii).** The near-$0$ speed bound uses $\nabla\rho(0)=\nabla b(0)=0$ and $\rho(0)=b(0)$.
-5. **§9.1.** The Skorokhod step: the functionals are Borel and locally constant on $\mathcal G_R$; all a.s. properties used on the Skorokhod space are properties of the laws.
-6. **§9.2.** The $t$-domination near $t=1$ uses only $\sigma_2$ and the factor $(1-t^2)^{-1/2}$, uniformly in $n$; the $u$-domination is the [KV] §7 bound.
-7. **§9.3.** Identification with McAuley's $\sigma^2$ through the exchange symmetry, and with BMM24's constant (the same functional, cubes of different parametrisation).
-8. **Lemma 6.1(i)(b).** Bulinskaya on the rank-$m$ spheres $\Sigma_\rho$, $\rho\in Z_n$, through a smooth frame of the range bundle.
-9. **Prop. C(b).** The homological facts: one-sided iff $[D]\ne0$ (via $a^2\ne0$ and separation); $[Z/\pm]=n\cdot$hyperplane class.
+   - The order of quantifiers in Fubini (a.e. $v$, then stability in $v$). [VALID]
+   - Measurability of $\{N_\infty\ge2\}$ (§7, preamble: the limits $r'\to\infty$, $r\to\infty$, $s\to\infty$, and local constancy of $K_{s,r,r'}$ on $\mathcal O$). [VALID WITH FIXES: F2, cubes need Ehresmann with corners, and F3, the measurability sentence for [Sev23, Lemma 2.4] and for Fubini; both applied in v2]
+   - The bounded-displacement flow on the non-compact manifold $\{H_s=0\}$. [VALID]
+   - Whether Severo's Cor. 1.2 applies verbatim to $F$ (BF satisfies I–III by [Sev23, Remark 1.3]). [VALID, audit §1]
+4. **Lemma 7.3(iii).** The near-$0$ speed bound uses $\nabla\rho(0)=\nabla b(0)=0$ and $\rho(0)=b(0)$. [VALID; R1 applied, audit §3.5]
+5. **§9.1.** The Skorokhod step: the functionals are Borel and locally constant on $\mathcal G_R$; all a.s. properties used on the Skorokhod space are properties of the laws. [VALID, audit §3.7]
+6. **§9.2.** The $t$-domination near $t=1$ uses only $\sigma_2$ and the factor $(1-t^2)^{-1/2}$, uniformly in $n$; the $u$-domination is the [KV] §7 bound. [VALID, audit §3.7]
+7. **§9.3.** Identification with McAuley's $\sigma^2$ through the exchange symmetry, and with BMM24's constant (the same functional, cubes of different parametrisation). [VALID, audit §3.7; the factor $2|\mathbb S^m|$ was recomputed independently, audit §2]
+8. **Lemma 6.1(i)(b).** Bulinskaya on the rank-$m$ spheres $\Sigma_\rho$, $\rho\in Z_n$, through a smooth frame of the range bundle. [VALID, audit §3.4; the step is vacuous since $Z_n=\emptyset$ (R3)]
+9. **Prop. C(b).** The homological facts: one-sided iff $[D]\ne0$ (via $a^2\ne0$ and separation); $[Z/\pm]=n\cdot$hyperplane class. [VALID, audit §3.9, with a second proof for odd $n$ (§10)]
 
 ---
 
@@ -649,22 +779,23 @@ Int. Math. Res. Not. IMRN 2023; arXiv:2208.04340. Audit record line: `targets/ko
 - [AL19] M. Ancona, T. Letendre, *Roots of Kostlan polynomials: moments, strong LLN and CLT*, arXiv:1911.12182.
 - [Ale96] K. S. Alexander, *Boundedness of level lines for two-dimensional random fields*, Ann. Probab. 24 (1996).
 - [BG17] V. Beffara, D. Gayet, *Percolation of random nodal lines*, Publ. Math. IHÉS 126 (2017).
-- [BMM24] D. Beliaev, M. McAuley, S. Muirhead, *A central limit theorem for the number of excursion set components of Gaussian fields*, Ann. Probab. 52 (2024), no. 3; arXiv:2205.09085.
+- [BMM24] D. Beliaev, M. McAuley, S. Muirhead, *A central limit theorem for the number of excursion set components of Gaussian fields*, Ann. Probab. 52 (2024), no. 3, 882–922, DOI 10.1214/23-AOP1672; arXiv:2205.09085.
 - [BMM25] D. Beliaev, M. McAuley, S. Muirhead, *A covariance formula for the number of excursion set components of Gaussian fields and applications*, Ann. Inst. Henri Poincaré Probab. Stat. 61 (2025); arXiv:2303.07823.
 - [BMR20] D. Beliaev, S. Muirhead, A. Rivera, *A covariance formula for topological events of smooth Gaussian fields*, Ann. Probab. 48 (2020); arXiv:1811.08169.
 - [Dal15] F. Dalmao, *Asymptotic variance and CLT for the number of real roots of Kostlan–Shub–Smale random polynomials*, C. R. Math. Acad. Sci. Paris 353 (2015); arXiv:1504.05355.
 - [DRRV23] H. Duminil-Copin, A. Rivera, P.-F. Rodriguez, H. Vanneuville, *Existence of an unbounded nodal hypersurface for smooth Gaussian fields in dimension $d\ge3$*, Ann. Probab. 51 (2023).
 - [GW14], [GW16] D. Gayet, J.-Y. Welschinger, lower/upper bounds for expected Betti numbers of random real hypersurfaces (J. London Math. Soc. 2014; J. Eur. Math. Soc. 2016).
 - [KB26] A. Ü. Ö. Kişisel, T. Bayraktar, *On nests and large components of random real algebraic curves*, arXiv:2604.18350.
-- [KV] `targets/kostlan-variance/constructor_A.md` (this repository).
+- [KV] `targets/kostlan-variance/constructor_A.md` (this repository); its audit record, including the remark K-F2, is `targets/kostlan-variance/AUDIT.md`.
+- [audit] `targets/kostlan-variance-limit/audit_hostile_A.md` (md5 `622287a2d8818a89b18ec596a3ac95fb`), the hostile audit of version 1. "audit §k" refers to its sections.
 - [LL15] A. Lerario, E. Lundberg, *On the number of connected components of random algebraic hypersurfaces*, J. Geom. Phys. (2015); arXiv:1404.5349.
 - [McA24] M. McAuley, *Three central limit theorems for the unbounded excursion component of a Gaussian field*, arXiv:2403.03033.
-- [McA26] M. McAuley, *Limit theorems for non-local functionals of smooth Gaussian fields via quasi-association*, arXiv:2601.04002 (v2, 25 Feb 2026).
+- [McA26] M. McAuley, *Limit theorems for non-local functionals of smooth Gaussian fields via quasi-association*, arXiv:2601.04002 (v2, 25 Feb 2026). Theorem, lemma and section numbers in this file are those of v2; v1 numbers the variance/CLT theorem 2.5.
 - [MM25] M. McAuley, S. Muirhead, *Limit theorems for the number of sign and level-set clusters of the Gaussian free field*, arXiv:2501.14707.
 - [MW24] S. Muirhead, I. Wigman, *The giant component of excursion sets of spherical Gaussian ensembles: existence, uniqueness, and volume concentration*, arXiv:2406.09659.
 - [NS16] F. Nazarov, M. Sodin, *Asymptotic laws for the spatial distribution and the number of connected components of zero sets of Gaussian random functions*, J. Math. Phys. Anal. Geom. 12 (2016); arXiv:1507.02017.
 - [NS20] F. Nazarov, M. Sodin, *Fluctuations in the number of nodal domains*, J. Math. Phys. 61 (2020); arXiv:2006.07730.
-- [Sev23] F. Severo, *Uniqueness of unbounded component for level sets of smooth Gaussian fields*, Int. Math. Res. Not. IMRN 2023; arXiv:2208.04340.
+- [Sev23] F. Severo, *Uniqueness of unbounded component for level sets of smooth Gaussian fields*, Int. Math. Res. Not. IMRN 2024, no. 11, 9002–9009, DOI 10.1093/imrn/rnad262; arXiv:2208.04340.
 - [Wig21] I. Wigman, *On the expected Betti numbers of the nodal set of random fields*, Anal. PDE 14 (2021), 1797–1816; arXiv:1903.00538.
 
 ---
@@ -674,3 +805,5 @@ Int. Math. Res. Not. IMRN 2023; arXiv:2208.04340. Audit record line: `targets/ko
 - 06:23 — citation numbers checked against the sources (BMM24 Thms 1.2/1.3; McAuley v2 Thm 2.3, Lemmas 3.1, 3.9, 4.4; Severo Cor. 1.2).
 - 06:34 — full write-up started (this file); Theorem A closed in the design; Theorem B assessed only.
 - 06:47 — write-up complete. Proofread done: Severo's Cameron–Martin lemma is Lemma 2.4 of the arXiv source (Remark 2.3 shares the counter); the measurability argument for $\{N_\infty\ge2\}$ was added; reference details were checked against the local bibliographies. Status: PARTIAL (Theorem A proved for all $m\ge2$, audit pending; Theorem B not proved).
+- 07:53 — version 2 started, after the coordinator's verdict (07:50: Theorem A VERIFIED; recorded as N094 item (6) in commit a41c495f). Read `audit_hostile_A.md` (VALID WITH FIXES) and the committed sheet blocks.
+- 08:06 — version 2 written: F1–F5 and R1–R8 applied (see "Version 2 changes"). Checked by script that the five quoted sheet blocks of §13 are byte-identical to lines 163–173, 157–161, 244–256, 308–314 and 317–328 of the sheet at a41c495f, and that every statement other than Lemma 6.1 is unchanged from version 1. Status: PARTIAL (Theorem A verified; Theorem B not proved).
