@@ -1448,3 +1448,6 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   bc-47166326: D1–D5 VALID). Recorded on the N180 sheet as item (vii): for every bounded self-adjoint A and γ < 1, C¹
   nonlinearities with sup‖D𝒢‖ ≤ γ give x′ ∈ L^p_loc for every p < ∞, and C^{1,α} ones give C¹ solutions. γ = 1 fails, and
   example (v) is sharp in the Hölder scale. N180 stays half; disks unchanged at 46/43/73/75. Commit 085695dd.
+- 2026-12-21 02:14 PT — Paper revision 2 of `paper/nonsmooth-decay/` launched (bc-807e24b9): new section with N180 (vii), the
+  corrected remark after Theorem 7, fix H1, the answered open problem and the disclosure sentence. Two paper audits will
+  follow.

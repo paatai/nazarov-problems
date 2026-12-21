@@ -67,6 +67,9 @@ Status at 2026-12-21 02:13 PT:
       bc-102882b0 and blind A bc-88530cfb.
   - Ranks 4 and 5 (grade B; told to report a precise obstruction if no new idea), launched 2026-12-21 00:55 PT:
     - N196, the tricosm and hexacosm groups (bc-4d58070e, `targets/fiid-matchings/constructor_D.md`);
+  - Paper revision 2 of `paper/nonsmooth-decay/` (bc-807e24b9, launched 2026-12-21 02:14 PT): adds N180 (vii) as a new section, corrects
+    the remark after Theorem 7, applies fix H1 (NZ Remark 1.2), answers the "Intermediate regularity" open problem. Two
+    independent paper audits to follow; the sheet keeps "paper final (revision 1)" until then.
   - Seventh-pass planning (bc-fe9b5e00, launched 2026-12-21 02:00 PT): writes `targets/SEVENTH_PASS_CANDIDATES.md` (transplants of
     this run's verified proofs, next steps on half sheets, red entries with a new angle; also ranks the N095(b) upper tail).
   - N116 constructor G (bc-6be64b4e, `targets/barker-larman-planar/constructor_G.md`), launched 2026-12-21 00:55 PT, on the hypothesis
