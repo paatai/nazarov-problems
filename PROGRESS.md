@@ -1435,3 +1435,7 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   started. It writes only `targets/SEVENTH_PASS_CANDIDATES.md` (same format as the sixth pass), looking first for
   transplants of this run's verified proofs and the next steps on half sheets. Still running: checks for N047, N095(b)
   and N180, and constructors for N094 (trigonometric ensemble), N196 (tricosm and hexacosm groups) and N116 (G).
+- 2026-12-21 02:01 PT — **N180 blind B** (bc-47166326): D1–D5 all VALID, each with its own proof. D4 settles the sheet's open question:
+  no non-Lipschitz bounded solutions when 𝒢 ∈ C^{1,α} with sup‖D𝒢‖ < 1, for any bounded self-adjoint A. It flags a
+  wording point in the paper's remark after Theorem 7. Recorded in `targets/nonsmooth-decay/AUDIT.md`; awaiting hostile
+  audit B (bc-f579f63e).

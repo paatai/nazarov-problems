@@ -64,3 +64,46 @@ direction (ii).
 **Checks launched:**
 - hostile audit B (bc-f579f63e), writing `audit_hostile_B.md`;
 - blind reconstruction B (bc-47166326), from `blind_statements_B.md` (claims D1–D5), writing `blind_reconstruction_B.md`.
+
+## Blind reconstruction B (2026-12-21 02:02 PT)
+`blind_reconstruction_B.md` (md5 c87dc455…, 393 lines) and `code_blind_B/`, by bc-47166326, from `blind_statements_B.md`. It
+kept the reading restrictions (it saw only the 10-line summary above).
+
+**Verdicts:** D1–D5 all VALID, each with its own proof.
+- D1: an energy estimate on difference quotients. C(γ) = 2√2(1+γ)/(1−γ), independent of A and of the space H.
+- D2: accretivity gives ‖m‖ ≤ 1/(1−γ). The exact identities ωm′ = −Qm and ω²m″ = 2Q²m, with Q = I − m(I−P₀), give the
+  Mikhlin constants. The L^p bound comes from Benedek–Calderón–Panzone (hypotheses checked through a dyadic decomposition),
+  uniformly in H, A and P₀. Weis's theorem is a cross-check.
+- D3: freeze P(t) = D𝒢(x(t)), which is norm-continuous. A contraction on L² ∩ L^p plus uniqueness in L² gives x′ ∈ L^p_loc
+  for all p < ∞ and every γ < 1.
+- D4: valid for all α ∈ (0,1]. Difference quotients of y = x′ in L^p plus an averaging lemma give y ∈ C^θ for every θ < α,
+  so x is C¹ and locally Lipschitz. For α > 1/2 there is a second, energy-only proof that uses neither D2 nor D3.
+- D5: valid (direct check).
+
+**Hypotheses:**
+- D4 needs nothing beyond its Hölder hypothesis: strong α-Hölder continuity of D𝒢 on bounded sets is automatically
+  operator-norm Hölder, by uniform boundedness.
+- D3 uses norm continuity of t ↦ D𝒢(x(t)). With D𝒢 only strongly continuous, D3 is open in its analysis.
+
+**Consistency:** no conflict with items (v), (vi) or any verified statement. D4 settles the sheet's open question: there are
+no non-Lipschitz bounded solutions with 𝒢 ∈ C^{1,α} and sup‖D𝒢‖ < 1, for any bounded self-adjoint A.
+
+**Wording in the paper** (not a theorem error): the remark after Theorem 7 (`paper/nonsmooth-decay/main.tex`, line 619) says
+the same proof with 𝒢 ∈ C¹ "gives nothing more, since B(t) is then D𝒢(x(t)), still only a bounded measurable family". In
+fact B(t) is norm-continuous, and freezing gives D3. Reword this if D3 and D4 are recorded.
+
+**Literature:**
+- D3 and D4 are not in NZ (Remark 1.4 there needs 𝒢 ∈ C² for C¹ solutions), PZ1, PZ2, Z1 or the paper.
+- The P₀ = 0 case of D2 is in Z1, NZ §5 and the paper. The self-adjoint P₀ case is qualitatively in PZ1 §4, but not the
+  non-normal P₀ that D3 and D4 need.
+
+**Numerics (evidence only):** 324 multiplier instances and 42 kernel instances. Every bound holds.
+
+**Weakest points, by its own account:**
+- The operator-valued bookkeeping in D2's use of BCP is terse.
+- D3 and D4 rely on D2; for α ≤ 1/2 there is no independent check.
+- The standard facts F1–F5 are only sketched; its averaging lemma F6 should be checked.
+- D3 is qualitative.
+- The novelty search is limited.
+
+Awaiting hostile audit B (bc-f579f63e).
