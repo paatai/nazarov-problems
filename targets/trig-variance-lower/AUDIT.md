@@ -106,3 +106,14 @@ the blind's route is added to the proof in brief, and the numerics line records 
 - N ≤ V ≤ N + 1: elementary; for m = 2 remarked in BW16, and Rozenshein Prop. 4.5 gives V − 1 ≤ N ≤ V + m − 1.
 
 Not recorded: Theorem C as a separate statement (it appears in the proof in brief only), §6.1 (m = 1, conditional) and §6.2.
+
+## Constructor A, version 2 (bc-89a2f881; finished 07:26 PT)
+`constructor_A.md` rewritten in place (md5 d32cf67f…, 1010 lines). Version 1 was md5 5527513a…, 916 lines, committed in 407f3971.
+It applies the required fixes F1–F4 of `audit_hostile_A.md` §5 and the optional remarks R1–R8 and R10; no theorem statement changed.
+- F1: the covering argument of §3.6 now uses the lower bound |dE_q(v)η| ≥ ½|η| and curve lifting.
+- F2: the "maximum principle" sentence of §6.2 (and the summary) is replaced by the trace bound F(v) = −tr∇²F(v) ≤ −mλ_min.
+- F3: [NS20] is cited as §14 for spherical harmonics, with its two mechanisms (§13.5, §13.6) and Faber–Krahn (§14.3.1).
+- F4: the [BMM22] sentence of the audit is added.
+- §8 gives the sheet wording as recorded; the sheet is unchanged.
+
+**Confirmation requested 07:29 PT** from the hostile auditor (bc-06e3eeac), against version 1 at commit 407f3971.

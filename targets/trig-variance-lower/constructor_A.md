@@ -1,8 +1,33 @@
 Curated by Paata Ivanisvili
 
-# trig-variance-lower — Constructor A (N094, lower bound for trigonometric ensembles)
+# trig-variance-lower — Constructor A (N094, lower bound for trigonometric ensembles), version 2
 
-**STATUS: PROVED**
+**STATUS: PROVED** — Theorem A and Corollary B are VERIFIED (`targets/trig-variance-lower/AUDIT.md`, coordinator verdict of
+Dec. 21, 2026, 07:16 PT) and recorded as item (4) of the N094 sheet.
+
+## Version 2 changes
+
+Version 2 applies the required fixes F1–F4 of the hostile audit (`audit_hostile_A.md` §5) and its optional remarks R1–R8 and R10
+(§6). Version 1 was md5 5527513a37d28c13886757c22370725f, 916 lines. No theorem statement changed, and no proof changed in substance:
+F1 corrects a justification, and F2 corrects a sentence that no proof uses.
+- **F1** (§3.6, chart bookkeeping): the geodesic ball of radius $\frac12$ about $q$ lies in $E_q(B(0,1))$ because of the *lower* bound
+  $|dE_q(v)\eta|\ge\frac12|\eta|$ (lifting of curves), not because of $|dE_q|\le2$, which gives the opposite inclusion.
+- **F2** (§6.2 and the summary): the claim that non-degenerate minima of a Laplace eigenfunction lie at levels bounded away from $0$
+  is replaced by the trace bound $F(v)=-\operatorname{tr}\nabla^2F(v)\le-m\lambda_{\min}(\nabla^2F(v))$: minima with $\nabla^2F\ge cI$ lie at level
+  $\le-mc$.
+- **F3** (§§6.2, 7.1, 7.3): the spherical-harmonics case of [NS20] is its §14, not §13. Its two mechanisms are described
+  (Bogomolny–Schmit loops at near-zero saddles, §13.5; blinking circles at near-zero extrema, §13.6), and Theorem C uses the second.
+  [NS20, §14.3.1] is credited for the observation that blinking circles cannot occur for spherical harmonics (Faber–Krahn).
+- **F4** (§7.3, §8(e)): [BMM22] also covers the random plane wave. For oscillating long-range correlations the recorded lower bounds
+  are planar, Euclidean, and exclude the nodal level.
+- **§8**: the sheet text was recorded by the coordinator as audit §7 prescribes, with the status marker deleted (F5); §8 now says
+  so and gives the recorded wording of the blocks that changed.
+- **Optional remarks**: R1 (§1.3, continuity in $z$), R2 (§3.3, measurability), R3 (§3.4, entry bound), R4 (§4.4, error term
+  $O_N(L^{-N})$), R5 (§4.4, source of the Lebesgue-constant lower bounds), R6 (§6.4, the audit's numerics), R7 (§7.2, all five authors
+  of arXiv:2512.17076), R8 (§6.2, scope of the failure), R10 (§7, "arXiv v2 numbering" for [Roz] Proposition 4.5). R9 asks for no
+  change.
+- **Also**: the audit status is added below the ledger (§0) and in §9; [BMM22] (with its arXiv number) and [Lif] are added to §10; one
+  progress-log line in §11.
 
 **Summary.** For the random trigonometric polynomials $f_L$ of N094 on $\mathbb T^m$, $m\ge2$, with the cube cutoff (the ensemble of
 [NS16]) or the ball cutoff, we prove $\operatorname{Var}N(f_L)\ge c_mL^m$ for all $L\ge L_0(m)$, with constants that are not effective
@@ -18,8 +43,9 @@ kernels are covered. The proof follows the blind route of `kostlan-variance-lowe
 local minimum of the background whose value lies in a window of width $\delta$; every other event costs $O(\delta^2)$). The jump
 accounting is done with the verified path-genericity lemmas of `kostlan-variance-lower/constructor_A.md` and a new index-0 lemma, instead
 of semialgebraic genericity. The route fails for arithmetic random waves, first at the 2-jet hypothesis (the Laplace equation forces
-$\operatorname{tr}\nabla^2F=-F$, so there are no non-degenerate local minima near level $0$) and again at the bump hypothesis (the
-dimension $r_m(n)$ is $o(L^m)$). Literature: Theorem A is NEW AS FAR AS WE CAN TELL, in every dimension $m\ge2$ and for both cutoffs.
+$\operatorname{tr}\nabla^2F=-F$, so local minima with $\nabla^2F\ge cI$ lie at levels $\le-mc$, and none has its value in a window of
+width $\delta<mc$ around $0$) and again at the bump hypothesis (the dimension $r_m(n)$ is $o(L^m)$). Literature: Theorem A is NEW AS FAR
+AS WE CAN TELL, in every dimension $m\ge2$ and for both cutoffs.
 
 ---
 
@@ -57,6 +83,11 @@ route, but its §4 proof had no separate hostile audit, so every step of it is r
 | num | Bump and Gram constants, and the 2-jet constant $\gamma_L$. | [numerical] §6.4, `code_A/` |
 
 Apart from the $m=1$ sanity check (row 6.1), no claim is conditional. The weakest points are listed in §9.
+
+*Audit status (version 1).* Hostile audit A (`audit_hostile_A.md`): Theorem A, A′, Corollary B and B′ VALID; Theorem C and Lemma 3.8
+VALID WITH FIXES (F1, applied in §3.6); all other lemmas of the ledger VALID; §6.1 correctly tagged as conditional; §6.2 VALID WITH
+FIXES (F2, F3, applied); §7 VALID WITH FIXES (F3, F4, applied); §8 ACCEPTED WITH FIXES and recorded. Blind reconstruction A: Theorem A
+and Corollary B VALID by an independent large-bump route (`AUDIT.md`). Coordinator verdict: Theorem A and Corollary B VERIFIED.
 
 ---
 
@@ -124,15 +155,17 @@ $\mathbb E\,\Sigma_A(g)\ge\int_A\mathcal I(t;g)\,dt$.
 (b) *Regression.* $(DW(t),\mathcal Y)=(R_t,\mathcal Y_t)+(\beta_tW(t),b_tW(t))$ with $(R_t,\mathcal Y_t)$ jointly Gaussian and independent of $W(t)$, and
 $\beta_t,b_t$ linear maps depending continuously on $t$. Hence $\mathbb E[h(W(t))\Psi(DW(t),\mathcal Y)]=\int h(z)\,\mathcal J_z(t;\Psi)\,dz$ with
 $\mathcal J_z(t;\Psi):=\mathbb E[\Psi(R_t+\beta_tz,\mathcal Y_t+b_tz)]\,p_{W(t)}(z)$, and $\mathcal I(t;g)=\mathcal J_0(t;|\det|\,g(t,\cdot))$. If $g$ is bounded and
-continuous, $z\mapsto\mathcal J_z(t;|\det|g(t,\cdot))$ is continuous, locally uniformly in $t$ (dominated convergence: $|\det A|\le\|A\|^d$ and
-the Gaussian moments are locally bounded in $(t,z)$).
+continuous, then for fixed $t$ the map $z\mapsto\mathcal J_z(t;|\det|g(t,\cdot))$ is continuous, by dominated convergence with the majorant
+$\|g\|_\infty(\|R_t\|+\|\beta_t\|)^d$ for $|z|\le1$ (as $|\det A|\le\|A\|^d$); and $\mathcal J_z(t;|\det|)$ is bounded on $\bar O\times\bar B(0,1)$ for every
+open $O$ with $\bar O\subset U$ compact (the densities $p_{W(t)}$ and the Gaussian moments are bounded there).
 *Step 1: $g$ continuous, $A$ replaced by an open $O$ with $\bar O\subset U$ compact.* Almost surely the zeros of $W$ in $\bar O$ are
 non-degenerate, hence isolated, hence finitely many. By the inverse function theorem, for small $\varepsilon$ every zero $t_j\in O$ has a
 neighbourhood $V_j\subset O$ (pairwise disjoint) mapped by $W$ diffeomorphically onto $B(0,\varepsilon)$, so by change of variables and the
 continuity of $g$,
 $$\Sigma_O(g)\le\liminf_{\varepsilon\to0}\frac1{\omega_d\varepsilon^d}\int_O\mathbf 1\{|W(t)|<\varepsilon\}\,|\det DW(t)|\,g(t,DW(t),\mathcal Y)\,dt$$
 (the integrand is $\ge0$ off $\bigcup V_j$). Fatou's lemma, Fubini and the regression formula give
-$\mathbb E\Sigma_O(g)\le\liminf_\varepsilon\int_O\frac1{\omega_d\varepsilon^d}\int_{|z|<\varepsilon}\mathcal J_z(t;|\det|g)\,dz\,dt=\int_O\mathcal I(t;g)\,dt$.
+$\mathbb E\Sigma_O(g)\le\liminf_\varepsilon\int_O\frac1{\omega_d\varepsilon^d}\int_{|z|<\varepsilon}\mathcal J_z(t;|\det|g)\,dz\,dt=\int_O\mathcal I(t;g)\,dt$ (for each $t$ the inner
+average tends to $\mathcal J_0(t;|\det|g)=\mathcal I(t;g)$, and the $t$-integral converges by dominated convergence, with the bound just stated).
 *Step 2: $A$ compact.* Take open $O_k\downarrow A$ with $\bar O_1\subset U$ compact; $\mathcal I(\cdot;g)$ is bounded on $\bar O_1$, so
 $\int_{O_k}\mathcal I\to\int_A\mathcal I$, and $\Sigma_A(g)\le\Sigma_{O_k}(g)$.
 *Step 3: $g$ upper semicontinuous.* A bounded upper semicontinuous $g\ge0$ on a metric space is the pointwise limit of a decreasing sequence of
@@ -289,7 +322,11 @@ constant $\Lambda\ge1$ of Lemma D, and $r:=1/(4\Lambda)$. Define:
 - $L_i:=\big\{\sum_{j\ne i}|\zeta_j|\,\|\varphi_j^p\|_{C^3(\bar B(0,3))}>\frac14\big\}$;
 - on $T^0$, $M_{out}:=\#\{(t,x)\in\mathcal Z_i:\ x\notin E_p(B(v^*,r))\}$; $M_{out}:=0$ off $T^0$.
 
-$T^0,v^*,\tau^*$ are functions of $X_1$; $T$ and $\sigma$ are $\mathcal H_i$-measurable; $L_i$ is a function of $(\zeta_j)_{j\ne i}$, hence independent of
+$T^0,v^*,\tau^*$ are measurable functions of $X_1$. Indeed, on $A_\Lambda$ the set
+$K:=\{v\in\bar B(0,1):\nabla F(v)=0,\ |F(v)|\le\delta\Phi(v),\ \nabla^2F(v)\ge I\}$ is a random compact set (closed conditions on a continuous
+field), finite by (D3); $T^0=A_\Lambda\cap\{K\ne\emptyset\}$ is an event (an intersection over $n$ of countable unions, over a dense set of $v$,
+of the conditions relaxed by $1/n$); and the lexicographic minimum of a non-empty random compact set is a measurable selection. So
+$T$ and $\sigma$ are $\mathcal H_i$-measurable; $L_i$ is a function of $(\zeta_j)_{j\ne i}$, hence independent of
 $\mathcal H_i$. Since $\tau^*\in[-1,1]$, on $T^0$ the event $\{\zeta_i\in[-3,-2],\zeta'_i\in[2,3]\}$ lies in $\{\sigma=1\}\cap S$, and symmetrically for
 $\sigma=-1$; so with $c_S:=2P(\zeta\in[-3,-2])P(\zeta\in[2,3])>0$,
 $$P(T)\ \ge\ c_S\,P(T^0).\tag{3.1}$$
@@ -304,7 +341,8 @@ $\frac12\lambda_1I$ and $(m+1)\Lambda_1I$, so its density satisfies $p_{\min}\le
 $p_{\min}:=(2\pi(m+1)\Lambda_1)^{-(m+1)/2}e^{-1/\lambda_1}$ and $p_{\max}:=(\pi\lambda_1)^{-(m+1)/2}$.
 
 *(D0) Hessian law.* Let $\Sigma$ be the covariance of $(J(v),\nabla^2F(v))\in\mathbb R^{m+1}\times\operatorname{Sym}_m$. By Lemma 3.2, $\Sigma$ lies in the set $\mathcal S$
-of positive semi-definite matrices with all entries bounded by $\Lambda_1$, $\Sigma_{11}\ge\frac12\lambda_1I$, and Schur complement
+of positive semi-definite matrices with all entries bounded by $\Lambda_1$ (entries taken in the basis of matrix units of $\operatorname{Sym}_m$;
+in an orthonormal basis the bound is $2\Lambda_1$, which is immaterial), $\Sigma_{11}\ge\frac12\lambda_1I$, and Schur complement
 $\Sigma_{22}-\Sigma_{21}\Sigma_{11}^{-1}\Sigma_{12}\ge\frac12\lambda_3|\cdot|^2$ (as a quadratic form on $\operatorname{Sym}_m$). $\mathcal S$ is closed and bounded, hence compact.
 Given $J(v)=(s,0)$, $\nabla^2F(v)$ is Gaussian with mean $\Sigma_{21}\Sigma_{11}^{-1}(s,0)^T$ and covariance the Schur complement, both continuous on
 $\mathcal S\times[-1,1]$, the covariance non-degenerate. Let $h(\Sigma,s)$ be the probability that this law charges the non-empty open set
@@ -384,7 +422,9 @@ $\sigma=-1$ it reads $N(g_{t^*+\kappa})=N(g_{t^*-\kappa})+1$, i.e. $D_i=-1$. $\s
 
 *Chart bookkeeping.* Fix a maximal $\frac12$-separated set $\{q_\alpha\}\subset M_L$ and a Borel partition $M_L=\bigsqcup_\alpha M_\alpha$ with
 $M_\alpha\subset E_{q_\alpha}(B(0,1))$ (possible: every $x$ is within $\frac12$ of some $q_\alpha$, and $E_q(B(0,1))$ contains the geodesic ball of radius
-$\frac12$ about $q$ because $|dE_q|\le2$). Put $B_\alpha:=E_{q_\alpha}^{-1}(M_\alpha)\subset B(0,1)$. Since $|\det dE_q|\ge2^{-m}$, $dw\le2^m\,dV(E_q(w))$.
+$\frac12$ about $q$ because $|dE_q(v)\eta|\ge\frac12|\eta|$. A curve from $q$ of length $<\frac12$ pulls back, as long as it stays in $E_q(B(0,4))$, to a
+curve from $0$ of Euclidean length $<1$, so it stays in $E_q(B(0,1))$; this is the argument of the distance fact below).
+Put $B_\alpha:=E_{q_\alpha}^{-1}(M_\alpha)\subset B(0,1)$. Since $|\det dE_q|\ge2^{-m}$, $dw\le2^m\,dV(E_q(w))$.
 
 *Distance fact.* If $|v|\le1$, $r\le\frac14$, $x\in M_L$ and $d_L(E_p(v),x)<r/2$, then $x\in E_p(B(v,r))$. (Pull a minimizing geodesic from $E_p(v)$ to
 $x$ back by $E_p$ as long as it stays in $E_p(B(0,4))$: its Euclidean length is $<r$, so it stays in $B(v,r)\subset B(0,2)$ and never reaches
@@ -534,7 +574,8 @@ $\sum_kg(k)=\sum_n\hat g(2\pi n)$ (valid for $g\in C_c^\infty$) gives both formu
 second. (c) $L^m/S_L\to1/\hat\chi(0)$ and $DL^m/S_L^2\to|\mathcal K|/\hat\chi(0)^2$, so both prefactors are bounded for $L\ge L_\chi$. If $y\in Q_L$ represents
 $u-c$, then $|y-2\pi Ln|\ge\pi L|n|_\infty$ for $n\ne0$, so the terms $n\ne0$ of the periodization of a Schwartz function contribute
 $O_N(L^{-N-m})=O_N((1+|y|)^{-N})$ (as $|y|\le\sqrt m\,\pi L$), and the term $n=0$ is $O_N((1+|y|)^{-N})$. The same for the Gram entries.
-(d) $\Phi_c(c+v)=\frac{L^m\hat\chi(0)}{S_L}\big(\hat\chi(v)/\hat\chi(0)+O(L^{-1})\big)\ge(1-o(1))(0.54-o(1))\ge\frac12$ for $L\ge L_\chi$. $\square$ [proved]
+(d) For $|v|\le4$, $n\ne0$ and $L\ge2$, $|v-2\pi Ln|\ge2\pi L|n|_\infty-4\ge\pi L|n|_\infty$, so by (a)
+$\Phi_c(c+v)=\frac{L^m\hat\chi(0)}{S_L}\big(\hat\chi(v)/\hat\chi(0)+O_N(L^{-N})\big)\ge(1-o(1))(0.54-o(1))\ge\frac12$ for $L\ge L_\chi$. $\square$ [proved]
 
 **Choice of sites.** Let $\rho_0:=8$, $\rho\ge\rho_0$ and $L\ge L_5(\rho):=\max(L_\chi,\rho)$. Put $n_L:=\lfloor2\pi L/\rho\rfloor\ge6$, $\rho':=2\pi L/n_L\in[\rho,2\rho]$,
 and let $\{c_1,\dots,c_J\}:=\rho'\mathbb Z^m/2\pi L\mathbb Z^m$, so $J=n_L^m\ge(\pi L/\rho)^m=(2\rho)^{-m}\operatorname{vol}\mathbf M_L$, and the torus distance of $c_i\ne c_j$
@@ -552,7 +593,9 @@ $\varphi_j:=\Phi_{c_j}$ (with $N:=m+1$ in Lemma 4.3(c)). Then:
 All constants are independent of $L$ and $\rho$. So (H5) holds with $c_J(\rho)=(2\rho)^{-m}$. [proved]
 
 (Why not use $K_L$ itself as the bump: the Dirichlet-type sections $k_L(\cdot-c)$ have $\int_{\mathbf M_L}|k_L|=L^m\|K_L\|_{L^1(\mathbb T^m)}\asymp(\log L)^m$ for
-the cube and $\asymp L^{(m-1)/2}$ for the ball ([TV] §9), and their Gram rows are not summable; (H5)(ii)–(iv) would fail. Smoothing the
+the cube and $\asymp L^{(m-1)/2}$ for the ball, and their Gram rows are not summable. The upper bounds are [TV] §9; the lower bounds are the
+classical ones for Lebesgue constants: for the cube $K_L$ is a product of one-dimensional Dirichlet kernels, whose Lebesgue constants are
+$\asymp\log L$, and for the ball see [Lif, Theorem 1.1], as cited on the sheet. Hence (H5)(ii)–(iv) would fail. Smoothing the
 spectral cutoff by $\chi$ is what makes the bumps Schwartz.)
 
 ### 4.5 Theorem A
@@ -635,8 +678,10 @@ For $f(x)=r_m(n)^{-1/2}\sum_{|k|^2=n}a_ke^{ik\cdot x}$ on $\mathbb T^m$ (with $a
 
 - **(H3) and Lemma D fail.** $\operatorname{tr}\nabla^2F=-F$, so $\operatorname{Var}(\langle I,\nabla^2F\rangle\mid F,\nabla F)=0$. Worse, the event $T^0$ is empty
   once $\delta\|\Phi\|_\infty<m$: a critical point with $\nabla^2F(v)\ge I$ has $-F(v)=\operatorname{tr}\nabla^2F(v)\ge m$, so $|F(v)|\le\delta\Phi(v)$ is impossible.
-  Non-degenerate local minima of a Laplace eigenfunction sit at negative levels bounded away from $0$ (maximum principle), so the
-  "blinking oval" mechanism has nothing to act on. This is the first point of failure, at step (D0)–(D1).
+  In general, at a local minimum $v$, $F(v)=-\operatorname{tr}\nabla^2F(v)\le-m\lambda_{\min}(\nabla^2F(v))<0$ when the minimum is non-degenerate. So
+  minima with $\nabla^2F(v)\ge cI$ lie at level $\le-mc$, and a window of width $\delta<mc$ around $0$ contains none. The "blinking oval"
+  mechanism of Theorem C, which needs such minima in such a window (Lemma D), has nothing to act on. This is the first point of
+  failure, at step (D0)–(D1).
 - **(H5) fails as well.** If $h\in H$ and $h(p)\ge\frac12$, then $\|h\|_H\ge\frac12$, and by Parseval (the spectral weights are flat)
   $\|h\|_{L^2(\mathbf M)}^2=\operatorname{vol}(\mathbf M)\|h\|_H^2/r_m(n)$, while $\|h\|_{L^2}^2\le\|h\|_\infty\|h\|_{L^1}\le\|h\|_H\|h\|_{L^1}$. So
   $\int_{\mathbf M}|h|\ge(2\pi\sqrt n)^m/(2r_m(n))\to\infty$, since $r_m(n)=o(n^{m/2})$ for every $m\ge2$: (H5)(iii) fails. Also, $J\asymp n^{m/2}$ such bumps
@@ -644,6 +689,12 @@ For $f(x)=r_m(n)^{-1/2}\sum_{|k|^2=n}a_ke^{ik\cdot x}$ on $\mathbb T^m$ (with $a
 
 Both obstructions also hold for random spherical harmonics ($\Delta f=-n(n+1)f$, dimension $2n+1=o(n^2)$), in line with the sheet's remark
 that the decomposition into many independent bumps fails there. [proved]
+
+*Credit and scope.* For spherical harmonics, [NS20, §14.3.1] already observes that blinking circles cannot occur: by the Faber–Krahn
+inequality, every nodal domain of a spherical harmonic on $\mathbb S^2(n)$ has area at least a positive numerical constant. [NS20] obtains
+its $L^\sigma$ lower bound for spherical harmonics from its other mechanism, the Bogomolny–Schmit loops at saddle points with values
+near $0$ (§13.5). What is ours here is only the diagnosis through (H3) and (H5) for arithmetic random waves. The failure of this route
+is therefore not evidence against a volume-order variance for arithmetic random waves.
 
 ### 6.3 Other ensembles the theorem covers (remarks, not claimed)
 
@@ -664,6 +715,10 @@ Scripts and full output: `code_A/README.md`. Nothing here is used in a proof. [n
   $64$; tail sums $\sum_{j\ne i}\sup_{|v|\le3}|\Phi_{c_j}(c_i+v)|$ about $3$, $0.45$ and $0.04$ at spacings $16$, $32$, $64$. All stable in $L$ at fixed
   spacing. This is the behaviour of Lemma 4.3 and (H5)(ii)–(iv); the constants are large for this $\chi$, which does not matter for a
   qualitative theorem.
+- *Independent numerics of the hostile audit* (`audit_hostile_A.md` §3, `code_audit_A/`). They reproduce the numbers above, confirm the
+  two-point determinants of Lemma 4.2 (positive and stable in $L$ at fixed $r$), and confirm the bump and Gram bounds with a different
+  (product) cutoff $\chi$. Monte Carlo on $\mathbb T^2$, $4\le L\le64$: $\operatorname{Var}N/L^2$ decreases slowly from $0.158$ ($L=4$) and stabilizes
+  near $0.13$ for the cube, and is $0.09$–$0.10$ for the ball. In all 10,100 samples $V-N\in\{0,1\}$, and both values occur.
 
 ---
 
@@ -676,11 +731,14 @@ Full texts were read from local copies kept outside the repository, except [Pri]
 - **[NS16]** (arXiv:1507.02017). This is the law of large numbers $\mathbb EN(f_L)\sim n_\infty L^m$ on manifolds. The cube ensemble is their
   "Trigonometric ensemble" example; its local limit kernel is a product of sinc functions. On the variance it has only the open question
   quoted on the sheet. KNOWN: the mean.
-- **[NS20]** (arXiv:2006.07730, including §13). Proves $\operatorname{Var}N\ge L^\sigma$, with a small unquantified $\sigma$, for sufficiently regular
-  ensembles on $\mathbb S^2(L)$ that are invariant under the isometries of the sphere and whose correlations decay like a power of the
-  scaled distance. §13 treats spherical harmonics by passing to $\mathbb{RP}^2$. The mechanism is the "blinking circles": small ovals around
-  extrema with values near $0$ that appear or disappear when part of the randomness is resampled. The theorem is stated only for
-  isotropic ensembles on $\mathbb S^2$, so it does not cover $\mathbb T^m$ for any $m$. Its mechanism is the ancestor of ours (§7.3).
+- **[NS20]** (arXiv:2006.07730, including §§13–14). Proves $\operatorname{Var}N\ge L^\sigma$, with a small unquantified $\sigma$, for sufficiently
+  regular ensembles on $\mathbb S^2(L)$ that are invariant under the isometries of the sphere and whose correlations decay like a power of
+  the scaled distance. The proof (§13) has two sources of fluctuations: Bogomolny–Schmit loops at saddle points with values near $0$
+  (§13.5; the "random loop ensemble on planar graphs of degree four" of the abstract), and "blinking circles", small ovals around
+  extrema with values near $0$ that appear or disappear when part of the randomness is resampled (§13.6). §14 treats spherical
+  harmonics (§14.1 passes to $\mathbb{RP}^2$); by §14.3.1 blinking circles cannot occur there (Faber–Krahn), so only the loops are used. The
+  theorem is stated only for isotropic ensembles on $\mathbb S^2$, so it does not cover $\mathbb T^m$ for any $m$. Its blinking-circle mechanism
+  (§13.6) is the ancestor of ours (§7.3); Theorem C does not use the loops.
 - **[GW11]** (arXiv:0809.1848). For $m=1$ (Qualls' ensemble): $\operatorname{Var}Z(X_N)\sim cN$ and a central limit theorem.
 - **[BMR20]** (arXiv:1811.08169). A covariance formula for topological events, proved on general manifolds. Its consequences for
   component counts are concentration bounds; it gives no variance lower bound.
@@ -696,7 +754,7 @@ Full texts were read from local copies kept outside the repository, except [Pri]
 - **[McA26]** (arXiv:2601.04002), §1, paragraph "Variance asymptotics". [NS20] is the only polynomial lower bound under minimal
   assumptions. For long-range dependence, lower bounds are known only for positively correlated $K(x)\sim|x|^{-\alpha}$ at generic levels.
   Nothing is stated for oscillating long-range correlations or for ensembles on manifolds; [BMR20] is suggested as a possible route.
-- **[Roz]** (arXiv:1604.00638). Exponential concentration of $N_L/L^d$ for arithmetic random waves on $\mathbb T^d$. Its Proposition 4.5 gives
+- **[Roz]** (arXiv:1604.00638). Exponential concentration of $N_L/L^d$ for arithmetic random waves on $\mathbb T^d$. Its Proposition 4.5 (arXiv v2 numbering) gives
   $r-1\le k\le r+d-1$ for $k$ components and $r$ domains.
 - **[BW16]** (arXiv:1511.04382), §1.2. Remarks, without proof, that on $\mathbb T^2$ the numbers of nodal domains and nodal components
   "may differ by at most $1$".
@@ -715,7 +773,7 @@ Full texts were read from local copies kept outside the repository, except [Pri]
    1610.05360 (nodal length, bivariate); Gass 2112.08247 and 2005.06389 (zeros). All concern nodal volume or zeros, not component counts.
 4. `abs:torus AND abs:nodal AND abs:variance`. Nodal length and nodal intersections of arithmetic random waves (Krishnapur–Kurlberg–Wigman,
    Rudnick–Wigman–Yesha, Maffucci, Cherubini–Laaksonen, Notarnicola), and Lachièze-Rey 2104.07290. Nodal volume only.
-5. `abs:"connected components" AND abs:Gaussian AND abs:variance`. Gass–Marinucci–Peccati–Pistolato 2512.17076 (abstract read:
+5. `abs:"connected components" AND abs:Gaussian AND abs:variance`. Gass–Marinucci–Peccati–Pistolato–Stecconi 2512.17076 (abstract read:
    norm-constrained, non-Gaussian "uniform random waves", including components above a threshold). This is a different model.
 6. `abs:"excursion set" AND abs:components AND abs:variance`. Nothing relevant (cluster sizes, sojourn functionals).
 7. `abs:"nodal domains" AND abs:fluctuations`, 8. `abs:"number of nodal" AND abs:variance`. No hits since mid-2023.
@@ -738,12 +796,15 @@ none either.
 ### 7.3 Verdicts
 
 - **Theorem A** ($\operatorname{Var}N(f_L)\ge c_mL^m$ on $\mathbb T^m$, every $m\ge2$, cube and ball): **NEW AS FAR AS WE CAN TELL.** We found no lower bound
-  of order $L^m$, or of any power of $L$, for trigonometric ensembles. [NS20] covers only isotropic ensembles on $\mathbb S^2$. [BMM24],
-  [BMM22] and [BMM25] concern stationary fields on $\mathbb R^d$ with integrable (or positively correlated) covariance, and the torus local
-  limits have neither property. [McA26] (Jan. 2026) records no result for oscillating long-range correlations. A′ (two-sided bounds) is new
+  of order $L^m$, or of any power of $L$, for trigonometric ensembles. [NS20] covers only isotropic ensembles on $\mathbb S^2$. [BMM24] (fast
+  decay) and [BMM25] (integrable covariance) concern stationary fields on $\mathbb R^d$; for positively correlated long-range covariance,
+  lower bounds from [BMM22] are recorded in [BMM25, §1.2.1] and [McA26, §1]. The torus local limits are neither integrable nor positively
+  correlated. For oscillating long-range correlations the recorded lower bounds ([BMM22] for the random plane wave, quoted in
+  [BMM25, §1.2.1]) are planar, Euclidean, and exclude the nodal level, and [McA26] (Jan. 2026) records none. A′ (two-sided bounds) is new
   together with item (3).
-- **Theorem C** (one-bump theorem): **NEW IN THIS FORM AS FAR AS WE CAN TELL; the method is KNOWN.** The mechanism is the blinking ovals of
-  [NS20], here at local minima with value in a $\delta$-window, together with the first-order Hoeffding projection over independent bumps
+- **Theorem C** (one-bump theorem): **NEW IN THIS FORM AS FAR AS WE CAN TELL; the method is KNOWN.** The mechanism is the blinking circles of
+  [NS20, §13.6] (the second of its two mechanisms; the Bogomolny–Schmit loops of §13.5 are not used), here at local minima with value
+  in a $\delta$-window, together with the first-order Hoeffding projection over independent bumps
   of [KVL]/[BR]. Resampling arguments of this kind also underlie [BMM24]. The new features are: (i) the hypotheses ask for no decay of
   the covariance kernel, only for localized elements of the reproducing-kernel space; (ii) the jump accounting uses path genericity
   instead of semialgebraic structure; (iii) the density of good minima is uniform in $L$ by compactness of the admissible 2-jet
@@ -751,18 +812,32 @@ none either.
 - **Lemma 4.3** (band-limited bumps): an elementary use of smoothed spectral projectors and exact Poisson summation. The technique is
   standard; only its use here is new.
 - **Corollary B / Lemma 5.1** ($N\le V\le N+1$ on $\mathbb T^m$): on $\mathbb T^2$ the statement "differ by at most $1$" is KNOWN (remarked in
-  [BW16]). For $m\ge3$ the published bound we found is $r-1\le k\le r+d-1$ [Roz, Proposition 4.5]. The sharp form is elementary and probably
-  folklore, but we found no statement of it. The variance consequence is immediate from Theorem A.
+  [BW16]). For $m\ge3$ the published bound we found is $r-1\le k\le r+d-1$ [Roz, Proposition 4.5] (arXiv v2 numbering). The sharp
+  form is elementary and probably folklore, but we found no statement of it. The variance consequence is immediate from Theorem A.
 - **$m=1$**: KNOWN, with asymptotics and a CLT [GW11]. Our route gives only the order.
-- **Failure for arithmetic random waves** (§6.2): our observation. It is consistent with the sheet's remark that the decomposition into
-  many independent bumps fails for spherical harmonics.
+- **Failure for arithmetic random waves** (§6.2): the diagnosis through (H3) and (H5) is ours. That blinking circles cannot occur for
+  spherical harmonics is KNOWN ([NS20, §14.3.1], via Faber–Krahn); [NS20] gets its $L^\sigma$ bound there from the Bogomolny–Schmit loops
+  instead, so the failure of this route is not evidence against a volume-order variance for Laplace eigenfunctions. It is consistent
+  with the sheet's remark that the decomposition into many independent bumps fails for spherical harmonics.
 
 ---
 
-## 8. Proposed text for the N094 sheet (item (4), after item (3))
+## 8. Text for the N094 sheet (item (4), after item (3)): recorded
 
-The status of item (4) should be "claimed, audit pending" until `targets/trig-variance-lower/AUDIT.md` exists. The blocks below are in the
-sheet's style. The sheet's disclosure line is left as it is and is not repeated here.
+**Recorded.** The coordinator recorded item (4) on the N094 sheet (`AUDIT.md`, coordinator verdict of Dec. 21, 2026, 07:16 PT), using
+the text accepted in `audit_hostile_A.md` §7, blocks (a)–(i). The sheet is authoritative; the constructor did not edit it.
+Compared with the version 1 proposal of this section:
+- the status marker "(claimed, audit pending)" of audit §7 was deleted, since `AUDIT.md` records verification (F5);
+- block (d): "The two-point input is the full-rank statement proved for (3)" became "The two-point input is the non-degeneracy, at
+  every fixed positive distance and uniformly in $L$, proved for (3)", and a sentence on the large-bump route of the blind
+  reconstruction was added;
+- block (e): the credit was corrected per F3, F4 and R10;
+- block (i), new: in the existing Kostlan novelty bullet, "\cite[\S13]{NS20}" was corrected to "\cite[\S14]{NS20}" (F3);
+- the numerics paragraph now also records that the number of nodal domains was $N$ or $N+1$ in all 10,100 Monte Carlo samples of
+  the audit on $\mathbb T^2$.
+
+Blocks (a)–(c) and (f)–(h) were recorded as proposed in version 1; blocks (d) and (e) below give the recorded wording, and (i), (j)
+record the two further changes. The sheet's disclosure line is unchanged and is not repeated here.
 
 **(a) Header, "Our progress"** (replace the clause on trigonometric polynomials):
 
@@ -790,7 +865,7 @@ $(\log L)^m$. (The natural guess of the problem statement is stated for short-ra
 decay only like a power of the distance.)
 ```
 
-**(d) Proof in brief**, a new bullet after the bullet "On the torus (item (3))":
+**(d) Proof in brief**, a new bullet after the bullet "On the torus (item (3))" (recorded wording):
 
 ```latex
 \item \emph{The lower bound} (4) follows the blind route of (1)(b), in a form that needs no decay of correlations. A general
@@ -801,28 +876,33 @@ and the reproducing-kernel space contains $\gtrsim\operatorname{vol}M_L$ separat
 matrix and summable tails. Then $\operatorname{Var}N\gtrsim\operatorname{vol}M_L$. On $\mathbb T^m$ the localized elements
 are $\Phi_c(x)=S_L^{-1}\sum_k\chi(k/L)e^{ik\cdot(x-c)}$, with $\chi$ smooth, even, non-negative and supported in
 $\{|\lambda|\le\frac14\}$. Poisson summation is then exact, so $\Phi_c$ is a Schwartz function of $L(x-c)$. The two-point
-input is the full-rank statement proved for (3). The Hessian input is the positivity of the variance of $\lambda^TA\lambda$
-under the uniform measure on $\Lambda_L/L$. The background field $g$ in $f_L=g+\delta\sum_j\zeta_j\Phi_{c_j}$ (Gershgorin)
-inherits all of these up to constant factors. With probability of order $\delta$, $g$ has a non-degenerate local minimum near
-a site with value in a window of width $\delta$; moving the bump at that site then creates or removes exactly one small oval.
-Every other configuration costs $O(\delta^2)$, by two-point Kac--Rice bounds in which each far crossing carries the factor
-$\delta|\Phi_c|$ and $\int|\Phi_c|$ is bounded. Nodal domains: the de Rham classes dual to the nodal components span a
-subspace of $H^1(\mathbb T^m)$ on which the cup product vanishes, so it has dimension at most $1$. Hence the graph of nodal
-domains and nodal components has first Betti number at most $1$, which gives $N\le V\le N+1$.
+input is the non-degeneracy, at every fixed positive distance and uniformly in $L$, proved for (3). The Hessian input is the
+positivity of the variance of $\lambda^TA\lambda$ under the uniform measure on $\Lambda_L/L$. The background field $g$ in
+$f_L=g+\delta\sum_j\zeta_j\Phi_{c_j}$ (Gershgorin) inherits all of these up to constant factors. With probability of order
+$\delta$, $g$ has a non-degenerate local minimum near a site with value in a window of width $\delta$; moving the bump at that
+site then creates or removes exactly one small oval. Every other configuration costs $O(\delta^2)$, by two-point Kac--Rice
+bounds in which each far crossing carries the factor $\delta|\Phi_c|$ and $\int|\Phi_c|$ is bounded. Our blind reconstruction
+gives a second proof, along the first route of (1)(b): band-limited plateau bumps whose Gram matrix is computed exactly by
+Poisson summation, and a large bump that removes the components near its site, switched on along a path whose crossings of
+the discriminant are counted by one-point Kac--Rice bounds; no estimate involves two distant points. Nodal domains: the de Rham
+classes dual to the nodal components span a subspace of $H^1(\mathbb T^m)$ on which the cup product vanishes, so it has
+dimension at most $1$. Hence the graph of nodal domains and nodal components has first Betti number at most $1$, which gives
+$N\le V\le N+1$.
 ```
 
-**(e) Novelty and credit**, a new bullet after the bullet "Item (3)":
+**(e) Novelty and credit**, a new bullet after the bullet "Item (3)" (recorded wording, corrected per F3, F4 and R10):
 
 ```latex
-\item Item (4): we found no lower bound of order $L^m$, or of any power of $L$, for the variance of the number of nodal
-components of random trigonometric polynomials on $\mathbb T^m$ (searches of Dec.~21, 2026). \cite{NS20} proves $L^\sigma$
-for isotropic ensembles on $\mathbb S^2$ and does not cover $\mathbb T^m$. \cite[Theorem~1.3]{BMM24} proves volume-order
+\item Item (4): we found no lower bound of order $L^m$, or of any power of $L$, for the variance of the
+number of nodal components of random trigonometric polynomials on $\mathbb T^m$ (searches of Dec.~21, 2026). \cite{NS20} proves
+$L^\sigma$ for isotropic ensembles on $\mathbb S^2$ and does not cover $\mathbb T^m$. \cite[Theorem~1.3]{BMM24} proves volume-order
 positivity for stationary fields on $\R^d$ with fast decay of correlations, whereas the local limits of the trigonometric
-ensembles have non-integrable oscillating correlations, a case for which \cite{BMM25,McA26} record no lower bound. The
-mechanism (ovals that blink at local minima near the zero level, and a Hoeffding projection over independent bumps) is that
-of \cite{NS20} combined with the decomposition of (1)(b). New are the one-bump theorem without decay assumptions, the
+ensembles have non-integrable oscillating correlations; for such correlations the lower bounds recorded in
+\cite[\S1.2.1]{BMM25} (the random plane wave) are planar and exclude the nodal level, and \cite{McA26} records none. The
+mechanism (ovals that blink at local minima near the zero level, \cite[\S13.6]{NS20}, and a Hoeffding projection over
+independent bumps) is combined with the decomposition of (1)(b). New are the one-bump theorem without decay assumptions, the
 band-limited bumps on $\mathbb T^m$, and the two-jet non-degeneracy uniform in $L$. The relation $N\le V\le N+1$ on
-$\mathbb T^m$ is elementary; for $m=2$ it is remarked in \cite{BW16}, and \cite[Proposition~4.5]{Roz} gives
+$\mathbb T^m$ is elementary; for $m=2$ it is remarked in \cite{BW16}, and \cite[Proposition~4.5]{Roz} (arXiv v2 numbering) gives
 $V-1\le N\le V+m-1$.
 ```
 
@@ -842,9 +922,17 @@ $L^{(3m-1)/2}$ versus $L^m$ (ball); effective constants in (4).
 Poincar\'e \textbf{17} (2016); arXiv:1511.04382.
 ```
 
+**(i) Existing sheet text** (F3, recorded): in the Kostlan novelty bullet, "\cite[\S13]{NS20}" became "\cite[\S14]{NS20}".
+
+**(j) Numerics** (recorded): the sentence "In 10{,}100 samples on $\mathbb T^2$ the number of nodal domains was always $N$ or $N+1$." was
+appended to the numerics paragraph.
+
 ---
 
 ## 9. Weakest points (for the auditors)
+
+(Version 1 list, kept as it was. The audit's answers are in `audit_hostile_A.md` §2.14; every point was checked, and only point 6 needed
+a fix, F1, now applied.)
 
 1. **Lemma 1.1(b), (c).** These one-sided Rice inequalities with semicontinuous marks are proved here, not cited: local inversion, Fatou,
    and Baire approximation of upper semicontinuous marks. Check the liminf inequality of Step 1, the continuity of $z\mapsto\mathcal J_z$,
@@ -860,7 +948,7 @@ Poincar\'e \textbf{17} (2016); arXiv:1511.04382.
 5. **Lemma 3.8, (E1).** Check the open set $U_\alpha$, the use of (H4) for the background at distance $r/4$, and [KVL] Lemma 6.2 on compact
    subsets of $U_\alpha$. The domain $\mathcal A_\alpha$ is Borel but not compact, which Lemma 1.1(a) allows.
 6. **Chart bookkeeping in Theorem C** on a general manifold (the distance fact and the partition $\{M_\alpha\}$). On the torus the charts are
-   translations and this is trivial.
+   translations and this is trivial. (Version 2: the covering sentence of §3.6 is corrected per F1.)
 7. **Lemma 4.2.** It transplants the proof of [TV] Lemma 8.6 from the fixed $\rho_0$ to an arbitrary $r\in(0,1]$.
 8. **Lemma 5.1.** Check the deformation-retract claim and the lifting of edge cycles of $\Gamma$ to loops crossing collars along fibres.
 9. **Non-effective constants.** $\gamma_\sharp$, $c(r)$ and $c_H$ come from compactness, hence so do $c_m$ and $L_0(m)$. This is allowed by the
@@ -872,11 +960,13 @@ Poincar\'e \textbf{17} (2016); arXiv:1511.04382.
 
 Repository sources: [TV] `targets/trig-variance/constructor_A.md`; [KVL] `targets/kostlan-variance-lower/constructor_A.md`;
 [BR] `targets/kostlan-variance-lower/blind_reconstruction_A.md`; the N094 sheet
-`problems/N094-variance-of-the-total-number-of-nodal-components/problem.tex`.
+`problems/N094-variance-of-the-total-number-of-nodal-components/problem.tex`. Audit of this file (read for version 2):
+`targets/trig-variance-lower/audit_hostile_A.md` and `targets/trig-variance-lower/AUDIT.md`.
 
 - [AW09] J.-M. Azaïs, M. Wschebor, *Level Sets and Extrema of Random Processes and Fields*, Wiley, 2009.
 - [BMM22] D. Beliaev, M. McAuley, S. Muirhead, *Fluctuations of the number of excursion sets of planar Gaussian fields*, Probab. Math.
-  Phys. 3 (2022) (cited through [BMM24, BMM25]).
+  Phys. 3 (2022); arXiv:1908.10708 (abstract read: lower bounds for planar fields, including the random plane wave at certain levels;
+  otherwise cited through [BMM24, BMM25]).
 - [BMM24] D. Beliaev, M. McAuley, S. Muirhead, *A central limit theorem for the number of excursion set components of Gaussian fields*,
   Ann. Probab. (2024); arXiv:2205.09085.
 - [BMM25] D. Beliaev, M. McAuley, S. Muirhead, *A covariance formula for the number of excursion set components of Gaussian fields and
@@ -886,6 +976,8 @@ Repository sources: [TV] `targets/trig-variance/constructor_A.md`; [KVL] `target
 - [BW16] J. Buckley, I. Wigman, *On the number of nodal domains of toral eigenfunctions*, Ann. Henri Poincaré 17 (2016); arXiv:1511.04382.
 - [GW11] A. Granville, I. Wigman, *The distribution of the zeros of random trigonometric polynomials*, Amer. J. Math. 133 (2011);
   arXiv:0809.1848.
+- [Lif] E. R. Liflyand, *Lebesgue constants of multiple Fourier series*, Online J. Anal. Comb. 1 (2006), Art. 5 (cited as on the N094 sheet;
+  not re-read here).
 - [McA26] M. McAuley, *Limit theorems for non-local functionals of smooth Gaussian fields via quasi-association*, arXiv:2601.04002 (2026).
 - [NS09] F. Nazarov, M. Sodin, *On the number of nodal domains of random spherical harmonics*, Amer. J. Math. 131 (2009); arXiv:0706.2409.
 - [NS16] F. Nazarov, M. Sodin, *Asymptotic laws for the spatial distribution and the number of connected components of zero sets of
@@ -914,3 +1006,5 @@ Repository sources: [TV] `targets/trig-variance/constructor_A.md`; [KVL] `target
 - 06:20 Wrote §§7–11.
 - 06:24 Final pass: section and theorem numbers of [BMM24] and [BMM25] checked against their sources; wording of §8 adjusted; a formal
   statement of Theorem A added to §4.5; ledger row 6.1 (the $m=1$ sketch) retagged as conditional.
+- 07:25 Version 2: read `AUDIT.md` and `audit_hostile_A.md`; checked F3, F4 and R7 against [NS20] §§13–14, [BMM25] §1.2.1, [McA26] §1
+  and the arXiv records of [BMM22] and arXiv:2512.17076; applied F1–F4 and R1–R8, R10; §8 updated to the recorded sheet text.

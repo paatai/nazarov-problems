@@ -1775,3 +1775,7 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   - The new idea: switch the matching on groups of four columns at once. Pairs of columns, which worked for the two
     3-dimensional groups, provably fail for some of these groups.
   - Hostile audit and level-1 blind launched.
+- 2026-12-21 07:29 PT — **N094, real algebraic ensembles: the blind reconstruction passed.** It proved all four mathematical claims
+  (Var N_d ≍ d^{m/2} on every real projective manifold, nodal domains, and the Kostlan comparison) by its own proofs, and found the
+  result new as far as it could tell. The verdict waits for the hostile audit. The trigonometric lower bound (N094 item (4)) has its
+  version 2 with the audit's fixes; the auditor is checking it.

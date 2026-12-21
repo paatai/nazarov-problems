@@ -229,7 +229,8 @@ Status at 2026-12-21 02:58 PT:
         one-bump theorem without decay of correlations). Hostile audit A bc-06e3eeac DONE 07:12 PT (md5 0580da40…, 585 lines):
         VALID WITH FIXES (F1, F2 constructor file only; F3–F5, R10 sheet). Blind A bc-a902751e DONE 07:10 PT (md5 1d63efb6…,
         532 lines): V1, V2 VALID by the large-bump route, V1 NEW. VERIFIED 07:16 PT → N094 sheet item (4) (audit §7 blocks
-        (a)–(i); §13 → §14 slip fixed). Open: constructor version 2 (F1–F4) and the auditor's confirmation;
+        (a)–(i); §13 → §14 slip fixed). Constructor version 2 DONE 07:26 PT (md5 d32cf67f…, 1010 lines, F1–F4, R1–R8, R10);
+        confirmation requested from bc-06e3eeac 07:29 PT (against 407f3971);
       - rank 2, N095(b): lower tail at speed L^m for the trigonometric ensembles (m = 2 first), by a smooth spectral split
         f_L = f_χ + r with f_χ a q*W field on the flat torus of side 2πL, plus Plancherel–Pólya for r (bc-b8691219,
         `targets/trig-lower-tail/`, due 09:30 PT): constructor A DONE 06:20 PT (md5 711c5bd4…, 749 lines), PROVED — Theorem A
@@ -260,7 +261,8 @@ Status at 2026-12-21 02:58 PT:
         f7898082…, 883 lines, no code), PROVED — Theorem A (Var N_d ≤ Cd^{m/2}), Theorem B (≥ cd^{m/2}, d ≥ d_0), Corollaries C
         (≍ E N_d) and D (nodal domains), K1–K3 (Kostlan on ℝP^m; Var N(𝕊²) = 4 Var N(ℝP²)). Also proposes N094 item (4): clash with
         rank 1, renumber when recorded. Hostile audit A bc-991be565 and blind A (level 1, claims G1–G5, brief
-        `blind_statements_A.md`) bc-6aa19ef9 launched 06:45 PT;
+        `blind_statements_A.md`) bc-6aa19ef9 launched 06:45 PT. Blind A DONE 07:25 PT (md5 f789e64c…, 627 lines): G1–G4 VALID
+        (own proofs; G2 non-effective; G3 via |Ω_d − N_d − b_0(ℝX)| ≤ b_1(ℝX; F_2)), G5 NEW. Verdict waits for the audit;
       - rank 5 (grade B), N094: the limit of n^{−m/2} Var N for Kostlan and a CLT, by the BMM24 martingale method; obstruction
         report if uniform stabilization does not close (bc-2dba8c15, `targets/kostlan-variance-limit/`, due 11:00 PT): constructor
         A DONE 06:47 PT (md5 1d47310c…, 676 lines, no code), PARTIAL — Theorem A (lim n^{−m/2} Var N = 2|𝕊^m|σ²_BF(m), every
