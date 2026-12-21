@@ -412,7 +412,8 @@ Status at 2026-12-21 14:27 PT:
         13:03 PT), VERIFIED 13:34 PT → recorded above (item (24)); target closed.
     Reserves: R1 split rank 2 between sphere and torus constructors; R2 N225 (9) for 2 ≤ α < d at very high levels (grade C).
   - Papers in progress (launched 14:22 PT): `paper/invariant-colouring-gap/` (N194, bc-069d37e7, draft due 15:30 PT) and `paper/bernstein-extremal-structure/`
-    (N155, bc-4c5c2bab, draft due 15:35 PT); each needs two independent paper audits.
+    (N155, bc-4c5c2bab, draft due 15:35 PT), and `paper/local-asymmetry-sharp/` (N081/N083(a), bc-6d4e00e4, launched 14:28 PT, draft due 15:40 PT); each needs two
+    independent paper audits.
   - Natural-speed attack on N095 (upper tail at speed (linear scale)², natural for m = 2): plan `targets/NATURAL_SPEED_BRIEF.md` (peaks,
     deterministic counts, averaging lemma, k chosen points, Kergin–window decoupling, big boxes; unverified). Four constructors launched
     13:32 PT, same VM, report due 14:50 PT, hard 15:00 PT; then fresh hostile audits and level-1 blinds, recording before 17:30 PT:
