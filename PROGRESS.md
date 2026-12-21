@@ -2044,3 +2044,12 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
     involution); P6 confirmed by its own search.
   - Sheet: N094 item (8) (placed after (7)), top summary, remark after (5), item (6), proof in brief with the blind's route, credit,
     What remains, numerics, audit record, bibitems LP19, AL21, Dal15 (commit 30493f94). N094 stays half.
+
+2026-12-21 11:33 PT — **N094: a power-saving upper bound for band-limited ensembles on every closed manifold, verified (N094 item (9)).**
+For the band-limited ensembles of item (7), Var N(f_T) ≤ C T^m (1 + T^m ∬|K̃_T|) ≤ C T^{3m/2}, the first power saving over the trivial
+T^{2m}; on round spheres and flat tori ∬|K̃_T| ≤ C T^{−(m+1)/2}, so Var N(f_T) ≤ C T^{(3m−1)/2}; the same for nodal domains. The proof
+carries the pivotal-identity route of the trigonometric upper bound to closed manifolds (a truncation in place of an almost-sure bound,
+full two-point rank, two-point bounds uniform in T); the Euclidean counterpart of the first bound is Beliaev–McAuley–Muirhead's
+Theorem 4. Hostile audit A (bc-52b8030f): VALID WITH FIXES (sheet text only). Blind A (bc-6f47321a, level 1): P1–P5 VALID with its own
+proofs. Recorded in commits 49c21f51 (sheet, files) and the following one (problems.yaml, README). The order of the variance (between
+T^m and T^{3m/2}) stays open; the upgrade to T^{(3m−1)/2} on every closed manifold is a follow-up target under construction.
