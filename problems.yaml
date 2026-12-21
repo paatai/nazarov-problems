@@ -1115,6 +1115,7 @@ problems:
   - UR domains
   - two-phase gluing
   recorded: '2026-12-21 00:13 PT'
+  recorded_commit: 60374fc0
   openness_file: catalog/openness/B_riesz.md
 - id: N052
   slug: classification-of-reflectionless-measures-for-th
@@ -1142,6 +1143,7 @@ problems:
   - rotation-invariant measures
   - Newton's shell theorem
   recorded: '2026-12-21 00:13 PT'
+  recorded_commit: 60374fc0
   openness_file: catalog/openness/B_riesz.md
   status_refs:
   - label: L. Prat, X. Tolsa, Ann. Acad. Sci. Fenn. Math. 40 (2015); (a) for 0 < s < 1

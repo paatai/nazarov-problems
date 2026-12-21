@@ -1252,3 +1252,16 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   - Sixth-pass planning launched (bc-22e39506, `targets/SIXTH_PASS_CANDIDATES.md`), covering half-disk next steps and the
     remaining red problems.
   - PR #2 body updated.
+- 2026-12-21 00:16 PT — **N052 red → half; N051 red → half (cross-record).**
+  - Hostile audit A (bc-4e6a7583): Theorem A and the corollaries VALID; Theorem C VALID (s = d−1) and VALID WITH FIXES
+    (0 < s < d−1, d = 2 step F4). No error and no gap; F1–F7 are editorial.
+  - Blind A (bc-afdb36ec): R1–R3 VALID by independent proofs.
+  - Records:
+    - the N052 sheet: progress items (1)–(3), proofs in brief, credit (Kenig–Toro and Kenig–Preiss–Toro gluing, HMT/MMMMM22,
+      the MMM22 §5.10 half-space lemma, JN19 §10), JN14 Proposition 8.5 (F6) and the L² hypothesis of PT15 (F5);
+    - the N051 sheet: the case n = d−1 for supports bounding UR domains, pointing to N052;
+    - problems.yaml (recorded_commit 60374fc0), README, OPEN_STATUS and AUDIT.md.
+  - Also this hour:
+    - Kostlan (N094) hostile audit A: VALID WITH FIXES (credit only); blind A pending.
+    - Leja paper audit 3: PASS WITH MINOR REVISIONS; audit 4 pending.
+  - Disks: 46 yellow, 42 green, 69 half, 80 red.
