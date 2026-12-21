@@ -5250,18 +5250,20 @@ problems:
   year: ''
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (Q2, random plane wave, nodal level): for every γ > 0, P(|N(R) − m_R| > εR²) ≤ C_γ exp(−c_γ ε^{3+γ} R) for all R ≥ 1 and ε ∈ (0,1), hence Var N(R) ≤ C_γ R^{10/3+γ}, improving the concentration exponent ε^{16} (Priya 2026) and the variance bound R^{7/2} (Beliaev–McAuley–Muirhead 2025). Transplant of the verified N087 sphere argument into Priya''s planar framework. Open: the order of the variance, levels ℓ ≠ 0, Q5'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (Q2, random plane wave, nodal level): for every γ > 0, P(|N(R) − m_R| > εR²) ≤ C_γ exp(−c_γ ε^{3+γ} R) for all R ≥ 1 and ε ∈ (0,1), hence Var N(R) ≤ C_γ R^{10/3+γ}, improving the concentration exponent ε^{16} (Priya 2026) and the variance bound R^{7/2} (Beliaev–McAuley–Muirhead 2025). Transplant of the verified N087 sphere argument into Priya''s planar framework. Also partial (Q2, short-range white-noise fields q*W in every dimension d ≥ 2, kernel and three derivatives decaying like |x|^(−β) with β > d, no condition on ∫q): Var N ≥ cR^d at every level for level-set and excursion-set components in cubes, so the limiting variance of Beliaev–McAuley–Muirhead is positive for C^4 kernels (their Question 1 for this class); new for ∫q = 0 as far as we can tell (known for ∫q ≠ 0 when β > 9d, and partly in the plane). Open: for the random plane wave, the order of the variance and the levels ℓ ≠ 0; white-noise fields with β ≤ d; Q5'
   progress: partial
   result: partial
   target: plane-wave-variance
-  short_title: Variance of the nodal component count of the random plane wave
+  short_title: 'Variance of component counts: random plane wave and white-noise fields'
   keywords:
   - random plane wave
   - nodal components
   - variance
   - concentration
   - Gaussian isoperimetry
-  recorded: '2026-12-21 00:50 PT'
+  - white noise
+  - limiting variance
+  recorded: '2026-12-21 05:29 PT'
   recorded_commit: e42cac5a
   openness_file: catalog/openness/ATT_attributed.md
   status_refs:

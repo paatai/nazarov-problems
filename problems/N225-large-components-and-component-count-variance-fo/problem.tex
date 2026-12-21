@@ -33,10 +33,13 @@
 \noindent\textbf{Area:} Problems attributed to Nazarov in later papers (random nodal sets, planar Gaussian percolation).\\
 \textbf{Source:} M.~Sodin, \emph{Lectures on random nodal portraits}, in: Probability and Statistical Physics in St.~Petersburg, Proc.\ Sympos.\ Pure Math.\ \textbf{91}, Amer.\ Math.\ Soc., Providence, RI, 2016, 395--422 (lecture notes of the St.~Petersburg Summer School, June 2012); \S1.5, Question~2, and \S4.1, Questions~4--6 \cite{Sod16}. The abstract states: ``The results presented in these lectures were obtained in joint works with Fedor Nazarov.'' The attribution to Nazarov is therefore indirect (questions in the coauthor's notes on joint work).\\
 \textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial (Q2, random plane wave, nodal
-level). $\operatorname{Var}N(R;F)\le C_\gamma R^{10/3+\gamma}$ for every $\gamma>0$, improving $R^{7/2}$. This comes from
-concentration at speed $\exp(-c_\gamma\varepsilon^{3+\gamma}R)$, improving $\varepsilon^{16}$ --- see the section
-\emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial (Q2). For the random plane wave
+at the nodal level, $\operatorname{Var}N(R;F)\le C_\gamma R^{10/3+\gamma}$ for every $\gamma>0$, improving $R^{7/2}$. This
+comes from concentration at speed $\exp(-c_\gamma\varepsilon^{3+\gamma}R)$, improving $\varepsilon^{16}$. For short-range
+white-noise fields $q*W$ in every dimension $d\ge2$ (kernel and three derivatives decaying like $|x|^{-\beta}$, $\beta>d$),
+with no condition on $\int q$, the number of level-set or excursion-set components in a cube of side $2R$ has variance at least
+$cR^d$ at every level, so the limiting variance of Beliaev--McAuley--Muirhead is positive (new for $\int q=0$ as far as we can
+tell) --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -80,7 +83,7 @@ Question~4 is not a precise mathematical question and is not part of this proble
 \end{itemize}
 
 \section{Our progress}
-verified (passed hostile audit and blind reconstruction) --- partial result on Q2.
+verified (passed hostile audit and blind reconstruction) --- partial results on Q2.
 
 \begin{quote}
 \textbf{Partial result (Q2, random plane wave, nodal level); the order of the variance remains open.}
@@ -132,17 +135,82 @@ nodal count of the random plane wave in the literature.
 integration is as for N096.
 \end{itemize}
 
+\begin{quote}
+\textbf{Partial result (Q2, short-range white-noise fields in every dimension): volume-order variance with no sign condition.}
+
+Let $d\ge2$, let $W$ be white noise on $\R^d$, and let $F=q*W$, where $q\in C^3$, $q\not\equiv0$, and
+$|\partial^\alpha q(x)|\le A(1+|x|)^{-\beta}$ for all $x$ and all $|\alpha|\le3$, for some $A<\infty$ and $\beta>d$. There is
+no condition on $\int q$; $\int q=0$ is allowed. For a level $\ell\in\R$, let $N_{\mathrm{LS}}(R)$ and $N_{\mathrm{ES}}(R)$ be
+the numbers of connected components of $\{F=\ell\}$ and of $\{F\ge\ell\}$ contained in the open cube $(-R,R)^d$.
+\begin{itemize}
+\item[(3)] \emph{Volume-order lower bound.} For every $\ell\in\R$ and $\star\in\{\mathrm{LS},\mathrm{ES}\}$ there are $c>0$
+and $R_0<\infty$ such that $\operatorname{Var}N_\star(R)\ge cR^d$ for all $R\ge R_0$.
+\item[(4)] \emph{Positivity of the limiting variance.} If in addition $q\in C^4$ and the decay bound holds for $|\alpha|\le4$,
+then the limit $\sigma^2_\star(\ell)$ of $\operatorname{Var}N_\star$ divided by the volume, given by \cite[Theorem~3]{BMM25},
+is strictly positive for every $\ell$ and $\star$. So the variance is of exact volume order at every level, including the nodal
+one, and Question~1 of \cite{BMM25} (``Is the constant $\sigma^2\ge0$ in Theorem~3 strictly positive in general?'') has a
+positive answer for this class.
+\end{itemize}
+Examples with $\int q=0$: $q=\Delta(e^{-|x|^2/2})$, whose spectral density vanishes at the origin, and
+$q=\partial_1(e^{-|x|^2/2})$.
+\end{quote}
+
+\noindent\emph{Proof in brief of (3)--(4).} The scheme is that of \cite{BMM24}: split the white noise into independent pieces
+attached to disjoint boxes of a large fixed side $L$, bound $\operatorname{Var}N_\star(R)$ below by the sum over the boxes of
+the variances of the conditional expectations given a single piece, and show that a large value of one piece changes the count
+by order $L^d$. Their perturbation is a level shift, which needs $\int q\ne0$. Two new ingredients remove that condition.
+\begin{itemize}
+\item \emph{Plane-wave bump.} The piece attached to a box $Q$ is the coefficient of the normalized function
+$\mathbf 1_Q(y)\cos(\omega\cdot y)$, where $\hat q(\omega)\ne0$; such an $\omega$ exists for every $q\not\equiv0$. When the
+coefficient is large, the field on $Q$, away from a boundary layer of fixed width, is a large multiple of a plane wave
+$\cos(\omega\cdot x+\theta)$ up to a small relative error, and a plane wave has no compact level or excursion components.
+\item \emph{Tangency count.} A plane wave has many critical points, so the critical-point count used with the level shift fails.
+Instead, every compact component has a point where its normal is parallel to a fixed direction $v\perp\omega$. For the perturbed
+field such points are atypical, and a Kac--Rice bound makes their density exponentially small in the amplitude. So a large
+coefficient destroys the components inside $Q$ at small cost, while by the Gaussian support theorem the field has on average at
+least $cL^d$ components inside $Q$.
+\item \emph{Accounting.} Stratified Morse lemmas of \cite{BMM25}, with a non-degeneracy condition at the corners of the box that
+holds almost surely, bound the change of the count. The influence of the far field is of lower order for every $\beta>d$. Only
+first moments (Kac--Rice bounds) are used.
+\item \emph{(4).} The class of (4) satisfies the hypotheses of \cite[Theorem~3]{BMM25}: $C^3$ sample paths, decaying derivatives of
+the covariance, a spectral measure whose support contains an open set, and an integrable covariance. With their box
+$[-R/2,R/2]^d$, (3) gives $\sigma^2_\star(\ell)\ge c\,2^{-d}>0$.
+\end{itemize}
+The blind reconstruction proved (3) and (4) from the statements alone by a different local mechanism: resampling one coefficient
+of an exact Gaussian decomposition moves the value of an isolated, strongly concave local maximum of the background across $\ell$,
+which creates or destroys exactly one small component. The sign of $\int q$ plays no role there either.
+
+\noindent\emph{Novelty and credit for (3)--(4).}
+\begin{itemize}
+\item For $\int q=0$, (3) and (4) are new as far as we can tell. All earlier volume-order lower bounds for these counts assume
+$\int q\ne0$, equivalently a spectral density bounded below at the origin, which the level-shift mechanism behind them needs
+\cite{BMM22,BMM24,HLR24}; \cite{BMM25} leave the positivity of $\sigma^2$ open (their Question~1).
+\item For $\int q\ne0$ (the sign does not matter, since $q*W$ and $(-q)*W$ have the same law), positivity was known for
+$\beta>9d$ \cite[Theorem~1.3]{BMM24}. In the plane, \cite{BMM22}, with the arm-decay inputs of \cite{BMM20,MV20}, gives
+$\operatorname{Var}\ge cR^2$ for symmetric, positively correlated fields at the levels where the derivative of the mean-count
+constant is non-zero, which excludes the nodal level for the level-set count. The rest is new as far as we can tell: $d\ge3$
+with $d<\beta\le9d$, the remaining planar levels (including the nodal level for the level-set count), fields outside those
+classes, and $C^3$ kernels.
+\item The scheme (independent local pieces of the white noise, conditional expectations given one piece, and a large local
+perturbation) is Beliaev--McAuley--Muirhead's \cite{BMM24}, and McAuley--Muirhead \cite[Proposition~5.1]{MM25} is its discrete
+prototype for the Gaussian free field. The stratified Morse lemmas are from \cite{BMM25}. New as far as we can tell: the
+plane-wave bump, the tangency count and the accounting inequality for boxes.
+\end{itemize}
+
 \noindent\emph{What remains.}
 \begin{itemize}
-\item The order of $\operatorname{Var}N(R;F)$: super-volume order $R^3$ is expected at most levels, and the nodal level is
-unclear.
-\item The levels $\ell\ne0$, where \cite{BMM25} remains the best upper bound.
+\item For the random plane wave, the order of $\operatorname{Var}N(R;F)$: super-volume order $R^3$ is expected at most
+levels, and the nodal level is unclear.
+\item For the random plane wave at the levels $\ell\ne0$, \cite{BMM25} remains the best upper bound.
+\item For white-noise fields $q*W$, volume-order variance when the kernel decays more slowly ($\beta\le d$), where the
+covariance need not be integrable.
 \item Q5.
 \end{itemize}
 
 The proofs in this section were generated using Grok Bot using Grok Build.
 
-\noindent Audit record: \texttt{targets/plane-wave-variance/AUDIT.md} (hostile audit and blind reconstruction, December 2026).
+\noindent Audit record: items (1)--(2): \texttt{targets/plane-wave-variance/AUDIT.md}; items (3)--(4):
+\texttt{targets/whitenoise-variance-lower/AUDIT.md} (hostile audits and blind reconstructions, December 2026).
 
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
 \bibitem{Sod16} M.~Sodin, \emph{Lectures on random nodal portraits}, in: Probability and Statistical Physics in St.~Petersburg, Proc.\ Sympos.\ Pure Math.\ \textbf{91}, Amer.\ Math.\ Soc., Providence, RI, 2016, 395--422.
@@ -151,6 +219,10 @@ The proofs in this section were generated using Grok Bot using Grok Build.
 \bibitem{BMM24} D.~Beliaev, M.~McAuley, S.~Muirhead, \emph{A central limit theorem for the number of excursion set components of Gaussian fields}, Ann.\ Probab.\ \textbf{52} (2024), no.~3, 882--922. DOI~10.1214/23-AOP1672; arXiv:2205.09085.
 \bibitem{BMM22} D.~Beliaev, M.~McAuley, S.~Muirhead, \emph{Fluctuations of the number of excursion sets of planar Gaussian fields}, Probab.\ Math.\ Phys.\ \textbf{3} (2022), no.~1, 105--144.
 \bibitem{BMM25} D.~Beliaev, M.~McAuley, S.~Muirhead, \emph{A covariance formula for the number of excursion set components of Gaussian fields and applications}, Ann.\ Inst.\ Henri Poincar\'e Probab.\ Stat.\ \textbf{61} (2025), no.~1, 713--745. DOI~10.1214/23-AIHP1430; arXiv:2303.07823.
+\bibitem{BMM20} D.~Beliaev, M.~McAuley, S.~Muirhead, \emph{Smoothness and monotonicity of the excursion set density of planar Gaussian fields}, Electron.\ J.\ Probab.\ \textbf{25} (2020); arXiv:1905.09759.
+\bibitem{MV20} S.~Muirhead, H.~Vanneuville, \emph{The sharp phase transition for level set percolation of smooth planar Gaussian fields}, Ann.\ Inst.\ Henri Poincar\'e Probab.\ Stat.\ \textbf{56} (2020), no.~2, 1358--1390; arXiv:1806.11545.
+\bibitem{HLR24} C.~Hirsch, R.~Lachi\`eze-Rey, \emph{Functional central limit theorem for topological functionals of Gaussian critical points}, arXiv:2411.11429.
+\bibitem{MM25} M.~McAuley, S.~Muirhead, \emph{Limit theorems for the number of sign and level-set clusters of the Gaussian free field}, arXiv:2501.14707.
 \bibitem{NS20} F.~Nazarov, M.~Sodin, \emph{Fluctuations in the number of nodal domains}, J.\ Math.\ Phys.\ \textbf{61} (2020), no.~12, 123302.
 \bibitem{Pri26} L.~Priya M.E., \emph{Concentration for the nodal component count of Gaussian Laplace eigenfunctions}, Ann.\ Inst.\ Henri Poincar\'e Probab.\ Stat.\ \textbf{62} (2026), no.~3, 1926--1968. DOI~10.1214/25-AIHP1574; arXiv:2012.10302.
 \bibitem{NS09} F.~Nazarov, M.~Sodin, \emph{On the number of nodal domains of random spherical harmonics}, Amer.\ J.\ Math.\ \textbf{131} (2009), no.~5, 1337--1357.
