@@ -60,3 +60,35 @@ of p3 has an FIID perfect matching).
   not one-endedness.
 - Status: hostile audit passed; awaiting blind reconstruction B (bc-8dad3de0, level 1, `blind_statements_B.md`).
 - 2026-12-20 22:06 PT: constructor B version 5 (md5 2ac6edfe, 454 lines) applies fixes F1–F6. The coordinator checked the diff against version 4: attribution, references and wording only; no statement, proof or tag changed.
+
+### Blind reconstruction B (bc-8dad3de0, `blind_reconstruction_B.md`, 827 lines; code in `code_blind_B/`) — recorded 2026-12-20 22:53 PT
+**All five claims VALID; none NOT RECONSTRUCTED.**
+- M1 (two finite subgroups; kagome): VALID. Parity on the coset graph plus one-ended spanning forests (CGMT Thm 2.1).
+- M2 (every Cayley graph of p3): VALID, with an independent proof.
+  - Reduction to "triangles plus lines".
+  - Odd-degree edge sets on the triangular lattice with one edge per direction class.
+  - A new local lemma: every finite connected even set carries one.
+  - BKS toast (Prop. 5.2) with a peeling lemma.
+  - Run as an algorithm on all 380,221 connected even sets of size ≤ 10 and 1,015 random sets of size ≤ 200.
+- M3 (two elements of order 3; Fabrykowski–Gupta and Gupta–Sidki facts): VALID, references checked.
+- M4 (two-ended, (a) and (b)): VALID. Known in substance (BKS Lemma 9.1(i) and Prop. 9.7; Weilacher Prop. 1).
+- M5 (slab criterion; Z × A₄ example): VALID, P ∩ {1,2,3,4} = {2,3,4}.
+
+Literature: Csóka–Lippner covers M1 only for non-amenable groups. Nothing found covering M1 in the amenable case, M2, or the M5(b)
+example.
+
+## Coordinator's verdict on constructor B (2026-12-20 22:53 PT)
+**VERIFIED (hostile audit B + blind reconstruction B):**
+- Theorem 3.1 and Corollaries 3.2–3.5: two finite subgroups; the kagome lattice; the triangular lattice over G_T; two elements of
+  order 3, including the Fabrykowski–Gupta and Gupta–Sidki groups.
+- Theorem 6.4 and Corollary 6.5: every Cayley graph of p3 has an FIID perfect matching.
+- Propositions 4.1–4.3 and the Z × A₄ example.
+
+**Credit:**
+- Corollary 6.5 is NEW; it answers Bowen–Kun–Sabok Question 1.5 for the group p3.
+- Theorem 3.1 and its corollaries are not in print as stated, but are short consequences of one-ended FIID spanning forests (Timár
+  2019; BGJT 2025; CGMT). They settle the two examples the sheet listed as open: the kagome lattice, and the triangular lattice over
+  G_T.
+- Propositions 4.1 and 4.2 are known in substance.
+
+**N196: red → half.** Records: sheet, `problems.yaml`, README, OPEN_STATUS.
