@@ -57,3 +57,39 @@ book) found no prior tail bound for M. The result is new and answers N067(b) par
 - The lower bound is a rigorous robust star. Taking R ≍ √N removes the ½N² log N term of the shape NSV suggest.
 
 Awaiting blind reconstruction A (bc-1392fc9b) before the coordinator's verdict.
+
+## Blind reconstruction A (2026-12-21 01:57 PT)
+`blind_reconstruction_A.md` (md5 2830185f…, 485 lines) and `code_blind_A/`, by bc-1392fc9b, from `blind_statements_A.md`. It
+kept the reading restrictions.
+
+**Verdicts:** G1–G6 all VALID.
+- G2: with c = 1. N disjoint basins of area π lie in the closed disc around m whose radius is the largest diameter (NSV
+  Thm 1.2).
+- G3: Gass–Stecconi Thm 1.1 with p = d = 2 for F = f′ − z̄f. The 1-jet is non-degenerate at 0, and at every z by
+  translation covariance. A second route is arXiv:2510.06821, Thm 1.1.
+- G1: a gradient curve joining ∂Q(w,R) and ∂Q(w,2R), R = √N/32, for one of at most N lattice points w. Then NSV Thm 1.4,
+  Cauchy–Schwarz with E X² from G3, and the Palm identity of [P].
+- G4: proved as stated (tolerance (R/2)^N/(100N), ½ ≤ R ≤ √N/3, N₀ = 10⁴), by its own route: log coordinates, a saddle box
+  lemma, two traps, Rouché, a topological closure lemma and rotation.
+- G5: cost 6N² for R = √N/3, and ½N² log N + 4N² for R = ½.
+- G6: C = 6N₀².
+- The method's natural lower bound is exp(−CN²): the construction puts N zeros where about N/9 are expected
+  (heuristic, not used).
+
+**Literature:** no tail bound for M is known.
+
+**Weakest points, by its own account:**
+- NSV Thm 1.4 and Gass–Stecconi Thm 1.1 are imported, with their hypotheses checked.
+- G4's explicit inequalities (L3 and I2) are checked numerically for the model only.
+- The topological Lemma 4.6.
+- Measurability relies on [P].
+
+## Coordinator verdict on N067(b) (2026-12-21 01:57 PT)
+**N067(b): VERIFIED — recorded on the sheet; N067 stays half.**
+- The hostile audit (nothing INVALID; fixes U-a, U-b, S-1, S-2, L-1 are editorial or in the 4th decimal) and the blind
+  reconstruction (G1–G6 VALID, with its own proofs) both pass.
+- Recorded: exp(−Cm²) ≤ P⁰{M > m} ≤ C exp(−c√m (log m)^{3/2}) for m ≥ 2 (equivalently, for P⁰{M ≥ N}, N ≥ 3). The order of
+  decay remains open.
+- Novelty: no tail bound for M was found by the constructor, the auditor or the blind.
+- Credit: NSV (area π, long gradient curves, and the suggestion to perturb z^n − 1), Gass–Stecconi (second moment), and
+  Abreu 2022 (the intensity of maxima).

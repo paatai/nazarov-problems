@@ -1490,7 +1490,7 @@ problems:
   year: 2005
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: verified (passed hostile audit and blind reconstruction) — Palm E deg = 8 but E M < 8 (expected value 8 fails); tail question open; paper final
+  our_status: 'verified (passed hostile audit and blind reconstruction) — (a) Palm E deg = 8 but E M < 8 (expected value 8 fails), paper final; (b) two-sided tail bounds exp(−Cm²) ≤ P⁰{M > m} ≤ C exp(−c√m (log m)^{3/2}) for m ≥ 2 (upper bound from the area-π basins and the long-gradient-curve theorem of Nazarov–Sodin–Volberg, with the Palm conversion via Gass–Stecconi; lower bound from a robust perturbed star z^N − R^N with R ≍ √N); the order of decay is open'
   progress: partial
   result: partial
   short_title: 'Basins meeting at a local maximum: mean 8 and tails'
@@ -1507,7 +1507,7 @@ problems:
   - label: L. D. Abreu, J. Fourier Anal. Appl. 28 (2022); saddle and maximum densities; leaves the mean-8 identity open
     url: https://doi.org/10.1007/s00041-022-09979-7
     locator: Thm 1; Remark 6
-  recorded: 2026-12-05 23:31 PT
+  recorded: '2026-12-21 01:57 PT'
   recorded_commit: 8d89eb6
 - id: N068
   slug: almost-sure-topological-restrictions-on-finite-p
