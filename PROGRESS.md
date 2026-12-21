@@ -1419,3 +1419,7 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   - Verification: found by audit 4, blind T1 VALID, re-derived by audit 3. Coordinator verdict in
     `targets/leja-complex/AUDIT.md`.
   - The paper line is updated (20 pp., four paper audits). N162 stays half (commit 74b249f2).
+- 2026-12-21 01:51 PT — **N047 blind A** (bc-fc189656): B1–B7 all VALID, by an independent inversion method (radius 2
+  about a point of the sphere, transfer identities for the potential, field and tangential part). B3 holds with √2 in place
+  of √3. The potential half of B3 is known (Brauchart–Dragnev–Saff 2014, Thm 5); B1 and the field half are new as far as
+  it found. Recorded in `targets/riesz-sphere/AUDIT.md`. Awaiting hostile audit A (bc-b4be13c2).

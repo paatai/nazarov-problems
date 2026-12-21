@@ -1,0 +1,11 @@
+cap0.5       s=1.80  Lam=1.9436e+00  maxS|R|/Lam=1.0000  maxS|T|/Lam=0.9890  maxS U/maxsupp U=1.00000  off-S ratio=1.5675  (bound 42.91)  normal-comp err=1.3e-09
+two-caps     s=1.80  Lam=8.6395e+00  maxS|R|/Lam=1.0000  maxS|T|/Lam=0.9983  maxS U/maxsupp U=1.00000  off-S ratio=1.0537  (bound 42.91)  normal-comp err=4.3e-09
+ring         s=1.80  Lam=2.5674e+00  maxS|R|/Lam=1.0000  maxS|T|/Lam=0.9859  maxS U/maxsupp U=1.00000  off-S ratio=1.1286  (bound 42.91)  normal-comp err=1.1e-09
+hemisph      s=1.80  Lam=2.5511e+00  maxS|R|/Lam=1.0000  maxS|T|/Lam=0.8896  maxS U/maxsupp U=1.00000  off-S ratio=1.8538  (bound 42.91)  normal-comp err=3.5e-10
+6-caps       s=1.80  Lam=6.7410e+00  maxS|R|/Lam=1.0000  maxS|T|/Lam=0.9980  maxS U/maxsupp U=1.00000  off-S ratio=1.1291  (bound 42.91)  normal-comp err=2.3e-09
+cap0.5       s=1.95  Lam=2.6714e+00  maxS|R|/Lam=1.0000  maxS|T|/Lam=0.9891  maxS U/maxsupp U=1.00000  off-S ratio=1.7692  (bound 163.71)  normal-comp err=1.1e-08
+two-caps     s=1.95  Lam=1.4351e+01  maxS|R|/Lam=1.0000  maxS|T|/Lam=0.9985  maxS U/maxsupp U=1.00000  off-S ratio=1.0072  (bound 163.71)  normal-comp err=3.1e-08
+ring         s=1.95  Lam=3.8085e+00  maxS|R|/Lam=1.0000  maxS|T|/Lam=0.9907  maxS U/maxsupp U=1.00000  off-S ratio=1.1734  (bound 163.71)  normal-comp err=1.0e-08
+hemisph      s=1.95  Lam=2.9691e+00  maxS|R|/Lam=1.0000  maxS|T|/Lam=0.8915  maxS U/maxsupp U=1.00000  off-S ratio=2.2641  (bound 163.71)  normal-comp err=3.4e-09
+6-caps       s=1.95  Lam=1.1116e+01  maxS|R|/Lam=1.0000  maxS|T|/Lam=0.9987  maxS U/maxsupp U=1.00000  off-S ratio=1.0486  (bound 163.71)  normal-comp err=1.9e-08
+DONE-B
