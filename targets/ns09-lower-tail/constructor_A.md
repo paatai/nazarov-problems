@@ -2,8 +2,8 @@ Curated by Paata Ivanisvili
 
 # N095 credit check: the lower-deviation half of NS09 for general stationary fields (constructor A)
 
-STATUS (09:19 PT, Mon Dec 21 2026): VERSION 2, COMPLETE (constructor A; revision after hostile audit A, with credit points
-C1 (Hegde) and C2 (Lakshmi Priya) from the coordinator). Ready for the auditor's confirmation. No git write commands were run.
+STATUS (09:55 PT, Mon Dec 21 2026): VERSION 2.1, VERIFIED (hostile audit A, version 2 confirmed with remarks; blind reconstruction A):
+recorded as N095 items (16)–(18) and the credit sentences after items (1), (8), (11) (commit 57ed9acb).
 
 ## Version 2 changes
 
@@ -40,8 +40,10 @@ All of R1–R11 are accepted; none is declined. R4 and R7 offered two options ea
 supplied by the coordinator from the literature check of this target's blind reconstruction (the blind files were not opened);
 each citation was checked here against the arXiv source in /tmp (statements read, numbering confirmed by compiling). Also
 updated: this STATUS line, the claim ledger, §0 (the audit was read; the blind files of this target were not opened), §9.1 and
-§10. The version-1 sentence in (17)(b) on the monochromatic wave is dropped from the sheet text (§9.4 notes). Nothing else
+§10. The version-1 sentence in (17)(b) on the monochromatic wave is dropped from the sheet text (§9.7 of audit_hostile_A.md (the recorded text; §9.4 here is now a pointer)). Nothing else
 changed in substance.
+
+Version 2.1 (09:43 PT): V2-5; §9.4 replaced by a pointer to the recorded text.
 
 Conventions. Every claim carries one tag: [proved] (complete proof here, standard facts cited), [conditional] (proof complete
 modulo a named statement that is not proved here), [heuristic], [numerical], [failed]. "Item (k)" is item (k) of the N095 sheet
@@ -79,7 +81,7 @@ from copies in `/tmp/ns09lit/` only; nothing third-party is stored in the reposi
 | T4a | **Theorem 4(a)**: $\rho(B_r(0))/(r^m\log\frac1r)\to\infty$ $\Rightarrow$ $\P\{N_S(R;F)=0\}\ge e^{-o(R^m)}$; reproduces item (11)'s sharpness bounds | [proved] |
 | T4b | **Theorem 4(b)**: $m\ge2$, $C^2$ paths, no bounded density on some bounded open set $\Rightarrow$ $\P\{N_S(R;F)<\varepsilon\operatorname{vol}(RS)\}=e^{-o(R^m)}$ for every $\varepsilon>0$. Special cases with rates: Hegde's Theorem 1.3 ($s$-Ahlfors-regular spectra, $s<m$, $e^{-R^{s+o(1)}}$, via critical-point holes) and Lakshmi Priya's Theorem 1.8 ($m=2$, random-wave class); new only in this generality | [proved] (v1: conditional on (KR); now via Lemma 8.3) |
 | T4c | **Theorem 4(c)**: the $m=1$ analogue, with the threshold $\lvert\lambda_\infty\rvert/\pi$ | [heuristic] |
-| MRW | Monochromatic random wave on $\R^d$, $d\ge2$: lower tail $\ge\frac14e^{-C_\varepsilon R^{d-1}}$ (for $d=2$ weaker than Lakshmi Priya's Theorem 1.8; Hegde's Theorem 1.3 gives $\P\{N_S=0\}\ge e^{-CR^{d-1}\log R}$ in every $d$; no novelty claimed) | [proved] (v1: conditional on (KR)) |
+| MRW | Monochromatic random wave on $\R^d$, $d\ge2$: lower tail $\ge\frac14e^{-C_\varepsilon R^{d-1}}$ (for $d=2$ the same rate $e^{-CR}$ as Lakshmi Priya's Theorem 1.8, which is stated for discs; only her Theorems 1.6 and 1.8 together, which give sharpness, are stronger; Hegde's Theorem 1.3 gives $\P\{N_S=0\}\ge e^{-CR^{d-1}\log R}$ in every $d$; no novelty claimed) | [proved] (v1: conditional on (KR)) |
 | LIT | Literature (§6.3): the lower-deviation step is KNOWN for eigenfunction ensembles (NS09, Rozenshein, Lakshmi Priya), the volume-speed lower tail is KNOWN for $m=1$ (BDFZ20 Prop. 1.3), Lemma K is a standard mean-value inequality, (CM)-type restriction estimates are KNOWN (Lakshmi Priya Lemma 5.1, Hegde Lemma 4.1), an argument of the same architecture is KNOWN for critical-point holes (Hegde Theorem 1.1); the use of the step without exceptional set for nodal counts of fields that are not eigenfunction fields, $m\ge2$, is NEW AS FAR AS WE CAN TELL, as a routine adaptation with no new method | (search record, §6) |
 
 ## 0. Reading record
@@ -1008,68 +1010,8 @@ lemma.)
 
 ### 9.4 Proposed sheet text for Theorems 1, 3, 4 (to be recorded only after audit, per `targets/ROLES.md`)
 
-> (N) *Lower tail under a Cameron--Martin condition.* Let $F$ be a centred stationary Gaussian field on $\R^m$, $m\ge1$, whose
-> spectral measure $\rho$ satisfies $\int|\lambda|^{2+2\alpha}d\rho<\infty$ for some $\alpha>\frac m{m+1}$ and is not supported on a
-> linear hyperplane. Let $H$ be its Cameron--Martin space, and suppose $\sum_{k\in\Z^m}\sup_{k+[0,1]^m}|h|^2\le C_{CM}\|h\|_H^2$ for
-> $h\in H$. This condition holds:
->
-> * for $q*W$ when $\int\sup_{|y|\le1}|q(x+y)|\,dx<\infty$;
-> * when $\rho$ has a density $p$ with $\sum_{j\in\Z^m}\operatorname{ess\,sup}_{j+[0,1)^m}p<\infty$, for instance
->   $p\le C(1+|\lambda|)^{-m-\eta}$, or $p$ bounded with compact support.
->
-> It implies that $\rho$ has a bounded density, and it does not follow from that.
->
-> For $\ell\in\R$ let $\nu(\ell)=\sup_{t>0}t^{-m}\E N(F-\ell;(-\frac t2,\frac t2)^m)\in[0,\infty]$. Then for every $\ell$, every
-> $\kappa<\nu(\ell)$ and every bounded open convex $S\ni0$ there are $c=c(\kappa,\ell,F)>0$, not depending on $S$, and
-> $R_0=R_0(\kappa,\ell,F,S)$ with
-> $\P\{N_S(R;F-\ell)<\kappa\operatorname{vol}(RS)\}\le e^{-c\operatorname{vol}(RS)}$ for $R\ge R_0$.
->
-> In particular, consider the limit fields of the band-limited ensembles of \cite{BMW19} (spectral measure uniform on
-> $\{\alpha\le|\lambda|\le1\}$, $0\le\alpha<1$, $d\ge2$). The number of their nodal domains lying in $B(R)$ satisfies the nodal
-> lower concentration property of \cite{BMW19}, with an exponentially small bound. (The number of nodal domains in $B(R)$ lies
-> between the numbers of nodal components in $B(R)$ and in $B(R+1)$.)
->
-> (N+1) *Kostlan's ensemble: every level and every open set.* Let $f_n$ be as in (8). Let $\nu_{BF}(\ell)$ be the constant
-> $\nu(\ell)$ of (N) for the Bargmann--Fock field on $\R^m$, so $\nu_{BF}(0)=\nu_{BF}$, and let $N(f_n-\ell;U)$ be the number of
-> components of $\{f_n=\ell\}$ contained in $U$. For every $m\ge1$, $\ell\in\R$, non-empty open $U\subset\mathbb S^m$ and
-> $\kappa<\nu_{BF}(\ell)$ there are $c=c(\kappa,\ell,m)>0$ and $n_0=n_0(\kappa,\ell,m,U)$ with
-> $\P\{N(f_n-\ell;U)<\kappa\operatorname{vol}(U)n^{m/2}\}\le e^{-c\operatorname{vol}(U)n^{m/2}}$ for $n\ge n_0$.
->
-> (N+2) *The spectral density must be bounded.* Let $F$ satisfy $(\rho1)$--$(\rho3)$ of \cite{NS16}, and let $S$ be a bounded open
-> convex set containing $0$.
->
-> (a) If $\rho(B_r(0))/(r^m\log\frac1r)\to\infty$ as $r\to0$, then
-> $\P\{N_S(R;F)=0\}\ge\frac14\exp\bigl(-C\log R/\rho(B_{c/R}(0))\bigr)=e^{-o(R^m)}$, with $c=c(S)$.
->
-> (b) Suppose $m\ge2$, $F$ has $C^2$ paths, and the restriction of $\rho$ to some bounded open set is not absolutely continuous
-> with a bounded density. Then $R^{-m}\log\P\{N_S(R;F)<\varepsilon\operatorname{vol}(RS)\}\to0$ for every $\varepsilon>0$.
->
-> Credit: (N) and (N+1) are the lower-deviation half of the argument of \cite{NS09}. New as far as we can tell is the observation
-> that, for the lower tail alone, no exceptional set is needed (witnessed components, truncation per tile, a reverse-Markov bound
-> for the mean), so that the argument applies to fields that are not eigenfunction fields; the same route gives the shorter proof
-> of (13). The Cameron--Martin condition is a restriction estimate of a known kind (compare \cite[Lemma 5.1]{Pri26} and
-> \cite[Lemma 4.1]{Heg26}), and \cite{Heg26} uses an argument of the same architecture, with Gaussian concentration, for
-> critical-point holes; no novelty is claimed for the condition or the method. The resulting statements are new as far as we can
-> tell beyond (1), (8), (11) and (13). Examples are the band-limited limit fields, for which \cite{BMW19} state that even the nodal
-> lower concentration property is not known, and (N+1) for $\ell\ne0$ or $U\ne\mathbb S^m$. For $m=1$, level $0$ and a bounded
-> continuous spectral density, the volume-speed lower tail is due to \cite{BDFZ20}. The mean-value inequality for the Bombieri
-> norm used in (N+1) is standard. (N+2)(a) is the shift argument of the sharpness part of (11) (see also \cite{FFM26}); no novelty
-> is claimed. (N+2)(b) is new as far as we can tell in this generality (every $\rho$ whose restriction to some bounded open set
-> has no bounded density, $m\ge2$). Special cases are known with rates: a compact component of $Z(F)$ contained in $RS$ bounds a
-> domain in $RS$ on which $F$ has an interior extremum, so $N_S(R;F)=0$ whenever $\nabla F$ has no zero in a ball containing $RS$,
-> and \cite[Theorem 1.3]{Heg26} bounds the probability of the latter below by $e^{-R^{s+o(1)}}$ for symmetric, compactly
-> supported, $s$-Ahlfors-regular spectral measures spanning $\R^m$ under its conditions (A) or (B), which for $s<m$ have no
-> bounded density; for $m=2$ and spectral measures on the unit circle with a positive density whose square root is $C^5$,
-> \cite[Theorem 1.8]{Pri26} gives $\P\{N_R/\pi R^2\le\kappa\}\ge e^{-C_\kappa R}$ for every small $\kappa>0$.
-
-Notes on this text:
-
-* Bibliography: NS09, NS16, Pri26, BMW19, BDFZ20 and FFM26 exist in the sheet's bibliography (the audit checked all but Pri26;
-  Pri26 checked here). Heg26 (A. Hegde, *Critical point holes in smooth Gaussian fields*, arXiv:2612.12353, 2026) is a new entry.
-  The paper (`paper/nodal-concentration-bf`) has NS09 and LP26 but no Hegde entry.
-* The monochromatic-wave sentence that version 1 had in (17)(b) is dropped: for $d=2$ it is weaker than Lakshmi Priya's sharp
-  result, and in every $d\ge2$ Hegde's Theorem 1.3 (sphere clause) gives $\P\{N_S(R;F)=0\}\ge e^{-CR^{d-1}\log R}$ (§8).
-* "Not depending on $S$" in (N) is Theorem 1's $c$ (the audit confirmed the bookkeeping).
+Superseded: the recorded sheet text is §9.7 of audit_hostile_A.md, recorded as N095 items (16)–(18) and the credit sentences
+after items (1), (8), (11) (commit 57ed9acb).
 
 ## 10. Open points and limits of this note
 

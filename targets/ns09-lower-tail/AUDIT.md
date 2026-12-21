@@ -192,4 +192,5 @@ routes, Z5(b) unconditional by another route). Recorded on the N095 sheet from �
 Not recorded: the constructor's own sheet proposal (superseded by §9.7). Item (15) unchanged. This closes O1 of `kodaira-lower-tail`
 (the credit of item (8) now carries the NS09 route).
 
-**Open:** optional version 2.1 of the constructor file (V2-5, and §9.4 replaced by a pointer to the recorded text).
+**Constructor version 2.1 DONE 09:55 PT** (`constructor_A.md` md5 0e5e9bd5…, 1030 lines): V2-5 applied, §9.4 replaced by a pointer
+to the recorded text (§9.7 of `audit_hostile_A.md`), STATUS line updated to VERIFIED. No change to the mathematics. TARGET CLOSED.

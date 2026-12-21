@@ -865,3 +865,95 @@ Sentence-by-sentence check of the constructor's (N) and (N+1) against this text:
 - (N+1), last sentence: correct. Kept in the last sentences of 9.7.
 - "(5)(d) and its list of uncovered examples can be removed": replaced by 9.4, because the characterization in (5)(d)
   is used by (8)(c) and by the proof in brief of (7) (9.5).
+
+## 10. Confirmation of version 2 (09:51–09:56 PT)
+
+**Verdict: CONFIRMED WITH REMARKS.** F1–F4 are applied exactly as specified. The new remark is correct and claims
+nothing beyond what I verified. Nothing else in the mathematics changed. The two remarks below (V2-R1, V2-R2) are
+optional wording points that do not affect correctness. §9 needs no change.
+
+Version checked: `targets/fiid-o2/constructor_A.md` version 2, md5 c43bfcaa0db59f0130e710f16db99cc2, 1045 lines
+(commit e4805800). It was compared by `diff` with the version audited above (md5 326487503f4ab8747eb7d9028590460f,
+1048 lines, taken from commit 130211cc with the read-only `git show`). Both copies are in `/tmp/hostA_o2/`. In this
+section, "v2 NNN" refers to version 2.
+
+Reading record:
+- 09:51 v2 md5, line count and header checked.
+- 09:52 v1 extracted from commit 130211cc and diffed: 16 hunks.
+- 09:52–09:55 every hunk read. v2 lines 1–90, 770–830 and 915–960, and 966–1045 read in full.
+- 09:55 searches of v2 for remaining unrestricted Borel claims. Mechanical check that each replacement text of §6
+  occurs verbatim in v2 (whitespace normalized) and that the old phrases are gone: all 16 texts present, all 5 old
+  phrases absent.
+- 09:55 the statements of Lovász–Plummer quoted in §1 re-read. The sheet re-checked: md5
+  3b3a88c3c0abbe3074d05d1c109c034e, 315 lines, no commit since 7a0d94ee.
+- 09:55–09:56 this section written.
+- Not opened: any blind file of `fiid-o2`, including `blind_reconstruction_B.md` and `code_blind_B/`, which are now in
+  the checkout.
+
+**1. F1, everywhere.** The 16 hunks are:
+
+| v1 → v2 lines | Change | Check |
+|---|---|---|
+| 4a5–9 | version header | accurate ("No other change to the mathematics") |
+| 7–11 → 12–18 | STATUS (b) and the c.11 sentence | F1 items 1 and 8, verbatim |
+| 49–50 → 56–57 | ledger rows 10.1/B‴ and B4/B5 | F1 item 2 and F3, verbatim |
+| 55 → 62 | ledger row Z | F1 item 3, verbatim |
+| 70–71 → 77–81 | §0 readings: Gallai citation; note on what was read for v2 | F3 |
+| 655–659 → 665–674 | "The O2 examples" | F2, verbatim |
+| 764–766 → 779–782 | Gallai's lemma, citation | F3, verbatim |
+| 768 → 784–786 | alternative via Exercise 3.2.5 / Theorem 5.5.24 | F3 (optional part), verbatim |
+| 776 → 794–795 | Corollary B4, statement | F1 item 4 (see V2-R2) |
+| 778 → 797–799 | Corollary B4, proof, first sentence | F1 item 5, verbatim |
+| 789–790 → 810–812 | Corollary B5, statement | F1 item 6, verbatim |
+| 921–922 → 943–945 | Corollary Z, statement | F1 item 7, verbatim |
+| 924–925 → 947–948 | Corollary Z, proof | F1 item 7, verbatim |
+| 929a953–958 | Remark on the Borel residue | see 3 below |
+| 1012 → 1041 | list item 14 | F1 item 9, verbatim |
+| 1016–1048 → 1045 | proposed sheet text | F4: "Superseded by audit_hostile_A.md §9" |
+
+The remaining unconditional "Borel-matchable" statements in v2 belong to results with their own hypotheses: H, H1–H3,
+G/C, K, K1, K″/K4, K⁺/K5, B‴, O, and O1, which is restricted to (ii)–(iv), i.e. the class of (5)(d). None of their
+proofs uses Corollary C′, so F1 does not touch them. The unchanged proof of B5 supports the new statement. Its first
+branch is B4 as restricted. In its second branch every odd element is central, so ⟨S_odd⟩ ⊆ ⟨t³⟩ has infinite index,
+and B‴(iv) gives Borel. The proof of Z is the corrected chain C′ / B, B″ / B5, O1. The titles "Corollary B5 (tricosm:
+every generating set)" and "Corollary Z (every generating set)" are accurate, because the FIID statement covers every
+generating set; they match F1 item 7. F1 item 10 concerns the coordinator's `AUDIT.md` and is not checked here.
+
+**2. F2, F3, F4.** F2 and F3 are verbatim. Also checked: the alternative added at v2 784–786 follows from both cited
+results. By Exercise 3.2.5, a connected vertex-transitive graph is factor-critical or has a perfect matching, and a
+factor-critical graph has odd order. By Theorem 5.5.24, for even order it is elementary bipartite, which has a perfect
+matching by definition, or bicritical: for an edge uv, a perfect matching of G − u − v plus uv is one of G. G_F is
+finite, connected, vertex-transitive and of even order (v2 776–778), so either route applies. F4: v2 1043–1045 defers
+to §9, and the header says so.
+
+**3. The new remark (v2 953–957).** Correct, and it claims nothing beyond R1 of §7, which I verified. It leaves out
+R1's clause on the literature, which only weakens the claim. Check:
+- Every element of S = {t^{±1}, (e₁t)^{±1}} is odd, so h mod 2 properly 2-colors Cay(Γ,S).
+- A measurable proper 2-coloring f of the Schreier graph of the Bernoulli shift would satisfy f(g·x) = f(x) a.e. for
+  every even g, because an even element is a product of an even number of elements of S.
+- The Bernoulli shift restricted to any infinite subgroup is mixing, hence ergodic. So f is a.e. constant, which
+  contradicts f(t·x) ≠ f(x).
+- "Bipartite Borel tools do not apply directly" is a hedged statement, and the open question is stated as not settled.
+
+**4. Nothing else changed.** All lines outside the 16 hunks are identical to the audited version. So Lemmas 2.1–2.4,
+Theorem H, Corollaries H1–H4 and every other result listed in §8, with their proofs, the examples of §§10–11, and the
+numerical claims of §5 and §12 are byte-identical to what §§2–4 verified. The only exceptions are the statements of
+B4, B5 and Z and the proof lines of B4 and Z listed above. My §8 verdicts therefore stand. With F1 applied, Corollaries
+B4, B5 and Z are now VALID as stated.
+
+**Remarks (optional, wording only):**
+- **V2-R1.** In the new remark, the step from "f(t²x) = f(x)" to "the even subgroup acts ergodically" needs one more
+  link. Either f is invariant under every even element, or ⟨t²⟩ already acts ergodically. Suggested: "(such a coloring
+  f would satisfy f(gx) = f(x) for every even g, for instance g = t², and the even subgroup acts ergodically)". The
+  same applies to R1 of §7, from which the sentence was taken.
+- **V2-R2.** The statement of Corollary B4 (v2 793–795) is not a complete sentence; my F1 item 4 replacement produced
+  this. Suggested: "In the tricosm group, let S be a finite symmetric generating set that contains an odd element outside
+  ⟨t³⟩ (i.e. a non-central odd element). Then Cay(Γ,S) has an FIID perfect matching, and S is Borel-matchable if
+  ⟨S_odd⟩ has infinite index in Γ."
+
+**§9 sheet text: no change needed.** The sheet is unchanged since 7a0d94ee, against which §9 was written. §9 already:
+- uses the restricted Borel scope ((8)(c));
+- cites Gallai's lemma as [LP, Theorem 3.1.13], with Exercise 3.2.5;
+- names {t^{±1}, (e₁t)^{±1}} as the open Borel case in "Still open", in agreement with v2's remark.
+
+None of the results that §9 relies on (H, K, K4, B‴(i), B‴(iv), O, O1 and Z as corrected) changed in v2.

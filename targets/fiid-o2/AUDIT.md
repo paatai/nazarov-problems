@@ -106,4 +106,10 @@ Corollaries B4, B5 and Z VALID WITH FIX F1.
 **Constructor version 2 DONE 09:38 PT** (`constructor_A.md` md5 c43bfcaa…, 1045 lines): F1 (Borel scope of B4, B5, Z), F2, F3,
 F4 applied; Remark R1 added after Corollary Z. Confirmation requested from the auditor (bc-7020f510) at 09:51 PT.
 
-**Open:** blind reconstruction B (bc-51e45295); auditor's confirmation of version 2.
+**Auditor's confirmation of version 2: CONFIRMED WITH REMARKS** (09:56 PT; §10 of `audit_hostile_A.md`, md5 3f483b5e…, 959 lines).
+All 16 hunks checked against version 1 (F1 items 1–9, F2, F3 verbatim; F4 defers to §9); every line outside them is byte-identical, so
+the §8 verdicts stand and B4, B5, Z are VALID as restricted. The new remark (no measurable 2-coloring for {t^{±1}, (e₁t)^{±1}}) is
+correct. Optional wording only: V2-R1 (one more link in the ergodicity step of that remark; not in the §9 sheet text) and V2-R2
+(the statement of B4 as a full sentence). §9 sheet text: no change needed.
+
+**Open:** blind reconstruction B (bc-51e45295).
