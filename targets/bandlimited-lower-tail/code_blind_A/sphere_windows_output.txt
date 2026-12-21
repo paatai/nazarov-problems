@@ -1,0 +1,5 @@
+selftest components (expect 1, 2, 2): 1 2 2 | addition theorem max error: 2.886579864025407e-15
+T=30 eta=5 samples=400: D_T=275 (2*eta*T-eta^2=275); N/T^2 mean=0.0524 sd=0.0067 min=0.0311; N/lambda_bar mean=0.0619 (T^2/lambda_bar=1.181); frac(N/T^2 < 0.9*mean)=0.203
+T=60 eta=8 samples=400: D_T=896 (2*eta*T-eta^2=896); N/T^2 mean=0.0529 sd=0.0035 min=0.0428; N/lambda_bar mean=0.0604 (T^2/lambda_bar=1.142); frac(N/T^2 < 0.9*mean)=0.060
+T=90 eta=10 samples=200: D_T=1700 (2*eta*T-eta^2=1700); N/T^2 mean=0.0546 sd=0.0024 min=0.0480; N/lambda_bar mean=0.0610 (T^2/lambda_bar=1.117); frac(N/T^2 < 0.9*mean)=0.010
+T=120 eta=12 samples=100: D_T=2736 (2*eta*T-eta^2=2736); N/T^2 mean=0.0552 sd=0.0019 min=0.0506; N/lambda_bar mean=0.0609 (T^2/lambda_bar=1.105); frac(N/T^2 < 0.9*mean)=0.000

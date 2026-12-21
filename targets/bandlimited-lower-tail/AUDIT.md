@@ -34,3 +34,23 @@ Nazarov–Sodin constant of the limit field (spectral measure uniform on the ann
 **Launched 08:53 PT:**
 - hostile audit A: bc-a90cb948;
 - blind reconstruction A (level 1, brief `blind_statements_A.md`, claims W1–W8): bc-56dfc015.
+
+## Blind reconstruction A (bc-56dfc015; level 1; final 2026-12-21 09:31 PT)
+`blind_reconstruction_A.md` (md5 7d388e6f…, 637 lines) and `code_blind_A/` (sphere_windows.py and output). Read only the brief,
+ROLES.md, the N095/N092/N094 sheets and the verified `targets/trig-lower-tail/` audit and blind files.
+- W1 VALID (own proof on the coefficient space: ≍ T^m disjoint exponential-map cells, stable sublevel counts, uniform local
+  convergence in law in C¹ from the local Weyl law and interior elliptic estimates, a Plancherel–Pólya inequality on M, reverse
+  Markov, Gaussian isoperimetry). W2 VALID (c independent of η; only the O(T^{m−1}) remainder is used, so every η → ∞, η = o(T)).
+- W3 VALID (ground state with independent coefficient and Royen's Gaussian correlation inequality). W4 VALID (level version;
+  ν_α(ℓ) exists and is finite). W5 VALID (NS16 Theorem 3; the constant of SW (1.4) is ν_α Vol(M)).
+- W6 VALID, reading the printed N(F;R) in BMW Definition 1.7 as N(Φ_L) (a misprint; BMW §5 uses it so), for the normalized
+  ensemble f_T/s_T. W7 VALID (window reading of N092(i) on the round sphere).
+- W8 VALID as far as a search can tell: published manifold results are for eigenspace ensembles only (NS09 and Lakshmi Priya on
+  the sphere; Rozenshein and Lakshmi Priya on flat tori); NS16 §1.6.3 and BMW §2.1.3 state the band-limited case as open. The
+  scan of BMW's citers was rate-limited.
+- Caveat (§12.1): for V ≠ 0 the blind used Hörmander's pointwise Weyl law in its general-operator form, quoted from memory (the
+  1968 paper could not be downloaded); the V = 0 cases rest on the restatements in Canzani–Hanin. Sent to the auditor at 09:34 PT as a
+  citation point to check (no proof content passed).
+- Numerics: window ensembles on the round sphere (T up to 120): N/λ̄ ≈ 0.060–0.062 and shrinking lower deviations.
+
+**Open:** hostile audit A (bc-a90cb948).
