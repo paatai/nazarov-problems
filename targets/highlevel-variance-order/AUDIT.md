@@ -41,4 +41,25 @@ the asymptotics of the nodal density at high levels, not its increments.
 **Launched 12:33 PT:** hostile audit A (bc-4220ce21, fresh auditor) → `audit_hostile_A.md`, `code_audit_A/`; blind reconstruction A, level 1
 (bc-2a0bde17, fresh), brief `blind_statements_A.md` (claims P1–P7) → `blind_reconstruction_A.md`, `code_blind_A/`. Both due about 13:45 PT.
 
-**Open:** hostile audit A (bc-4220ce21); blind A (bc-2a0bde17).
+## Hostile audit A (bc-4220ce21; delivered 13:11 PT): VALID WITH FIXES
+`audit_hostile_A.md` md5 6f29183767a7acae49de1cc7255cb2d1; `code_audit_A/`. Every lemma and theorem of §§2–6 re-derived, no gap: (a), (b), (c)
+for all 0 < α < d, (d), (e). For 2 ≤ α < d every input taken from item (9) was re-proved for α < d. Fixes:
+- F1 (credit): for the Gaussian free field on ℤ^d, d ≥ 3, McAuley–Muirhead [MM25, Lemma 4.2 with Theorem 1.4] already give the lattice analogue
+  at all sufficiently high levels, including α = d − 2 ≥ 2.
+- F2: the isotropic formula for ℓ_* needs k(0) = 1. F3: the display in "Proof in brief" must carry P_⋆ = p_d − p_{d−1} (− p_0), not the cruder
+  difference. F4: for excursion sets only ℓ > ℓ_* is proved. F5: undefined references in the proposed sheet text.
+- F6: one sentence in Prop 6.1, so that the conclusions of Theorem 6.2(ii)–(iii) (balls) also hold at the levels beyond ℓ_* (same proof).
+F1–F5 are in `code_audit_A/n225_item10.patch`, which was applied; F6 is recorded here (the sheet states the ball bound at ℓ_*, which the added
+sentence proves).
+
+## Blind reconstruction A, level 1 (bc-2a0bde17; delivered 12:59 PT): VALID
+`blind_reconstruction_A.md` md5 fffb30ee2d5bedeb3b4fb9560b4d6e06; `code_blind_A/` (evidence only). P1–P6 proved as stated; P7 (literature) valid
+with corrections of attribution only, all in the sheet. One inequality (its Theorem A) for the change of the mean count when a
+deterministic h > 0 is subtracted from F, with boundary error CR^{d−1} sup h, for cubes and balls; constant h gives (a), a Cameron–Martin h
+gives (c). Slightly stronger: the error in (a) at finite R is CR^{d−1}δ uniformly in ℓ, and the lower bound in (c) holds at every single
+level with p_d − p_{d−1} − 1{LS}p_0 > 0. The balls at ℓ_* are included in its proof (P6), which also covers F6.
+
+## Verdict (coordinator, 2026-12-21 13:36 PT): VERIFIED
+Both checks passed on the constructor's file (md5 082918c0…). Recorded as item (10) of the N225 sheet with the audit's patch, one bullet on the
+route of the blind reconstruction, and the hypotheses of the planar alternative through [BMM22, Theorem 2.7]. N225 stays half: the variance at
+the remaining levels, in particular at the nodal level, and Question 5 are open.

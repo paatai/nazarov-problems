@@ -1,0 +1,9 @@
+d = 2: grid 400^2, h = 0.1, 3000 samples, total volume 3468000, 107 s
+  [1,1.5]: 2h 0.00770, h 0.00762, extrapolated 0.00759 (s.e. 0.00009); int P_ES = 0.00740; difference +0.00019 = +2.0 s.e.
+  [1.5,2]: 2h 0.01375, h 0.01375, extrapolated 0.01375 (s.e. 0.00007); int P_ES = 0.01371; difference +0.00004 = +0.5 s.e.
+  [2,2.5]: 2h 0.01019, h 0.01026, extrapolated 0.01028 (s.e. 0.00005); int P_ES = 0.01021; difference +0.00007 = +1.4 s.e.
+  [2.5,3]: 2h 0.00480, h 0.00486, extrapolated 0.00487 (s.e. 0.00004); int P_ES = 0.00486; difference +0.00002 = +0.4 s.e.
+d = 3: grid 108^3, h = 0.15, 260 samples, total volume 275914, 77 s
+  [1.5,2]: 2h 0.00095, h 0.00057, extrapolated 0.00044 (s.e. 0.00022); int P_ES = -0.00028; difference +0.00072 = +3.3 s.e.
+  [2,2.5]: 2h 0.00463, h 0.00460, extrapolated 0.00459 (s.e. 0.00017); int P_ES = 0.00440; difference +0.00019 = +1.1 s.e.
+  [2.5,3]: 2h 0.00342, h 0.00350, extrapolated 0.00352 (s.e. 0.00012); int P_ES = 0.00359; difference -0.00007 = -0.6 s.e.

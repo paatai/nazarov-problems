@@ -1,0 +1,7 @@
+degrees 20..20, grid factor 8: mean N = 28.31, N/L^2 = 0.0708, sd/L = 0.338
+degrees 30..30, grid factor 8: mean N = 58.87, N/L^2 = 0.0654, sd/L = 0.347
+degrees 40..40, grid factor 8: mean N = 102.80, N/L^2 = 0.0642, sd/L = 0.376
+degrees 15..29, grid factor 8: mean N = 29.16, N/L^2 = 0.0347, sd/L = 0.162
+degrees 15..29, grid factor 14: mean N = 28.96, N/L^2 = 0.0344, sd/L = 0.165
+degrees 0..29, grid factor 8: mean N = 35.75, N/L^2 = 0.0425, sd/L = 0.183
+degrees 0..29, grid factor 14: mean N = 36.00, N/L^2 = 0.0428, sd/L = 0.184

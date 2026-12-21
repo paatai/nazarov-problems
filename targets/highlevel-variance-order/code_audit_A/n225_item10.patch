@@ -1,0 +1,195 @@
+--- a/problems/N225-large-components-and-component-count-variance-fo/problem.tex
++++ b/problems/N225-large-components-and-component-count-variance-fo/problem.tex
+@@ -42,7 +42,7 @@
+ white-noise fields $q*W$ in every dimension $d\ge2$ (kernel and three derivatives decaying like $|x|^{-\beta}$, $\beta>d$),
+ with no condition on $\int q$, the number of level-set or excursion-set components in a cube of side $2R$ has variance at least
+ $cR^d$ at every level, so the limiting variance of Beliaev--McAuley--Muirhead is positive (new for $\int q=0$ as far as we can
+-tell). For long-range white-noise fields ($\beta>d/2$, with integrable decay of one even-order directional derivative of $q$) the same $cR^d$ lower bound holds in every dimension $d\ge2$, also for balls; for $d\ge3$ this is new as far as we can tell. If the covariance is regularly varying with index $\alpha\in(0,2)$, the variance is at least $cR^{2d-\alpha}L(R)$, its exact order under mild extra conditions, on sets of levels of positive measure in every half-line, in every dimension (expected; new for $d\ge3$ as far as we can tell, while the lattice analogue is due to McAuley--Muirhead) --- see the section \emph{Our progress} below.
++tell). For long-range white-noise fields ($\beta>d/2$, with integrable decay of one even-order directional derivative of $q$) the same $cR^d$ lower bound holds in every dimension $d\ge2$, also for balls; for $d\ge3$ this is new as far as we can tell. If the covariance is regularly varying with index $\alpha\in(0,d)$, the variance is at least $cR^{2d-\alpha}L(R)$, its exact order under mild extra conditions, at every sufficiently high level (large $|\ell|$ for level sets, large $\ell$ for excursion sets) and, if $\alpha<2$, on sets of levels of positive measure in every half-line, in every dimension (expected; new for $d\ge3$ as far as we can tell, while the lattice analogue is due to McAuley--Muirhead) --- see the section \emph{Our progress} below.
+ 
+ \section{Statement}
+ \subsection*{Verbatim statement}
+@@ -80,7 +80,7 @@
+ \item \emph{Q6 is solved.} Muirhead--Rivera--Vanneuville (appendix by K\"ohler-Schindler) \cite[Corollary~1.10]{MRV23}: let $f$ be isotropic, a.s.\ $C^3$, with $(f(0),f(x),\nabla f(0),\nabla f(x))$ non-degenerate for $x\ne0$, and with covariance $\kappa$ satisfying $|\kappa(x)|\log^{(k)}|x|\to0$ for some $k\ge1$ ($k$-fold iterated logarithm). Then for each $\ell<0$ and $\varepsilon>0$, ``$\P[\{f\ge-\ell\}\cap B_0(R)$ has a component with diameter greater than $\varepsilon R]\to0$''. They state: ``For the RPW, this answers a question of Sodin [Question 6]''; the random plane wave qualifies since $J_0(r)=O(r^{-1/2})$.
+ \item \emph{Q5 is open.} \cite[Theorem~1.3]{MRV23}: for $D_4$-symmetric fields as above (including the random plane wave), the level lines at every level $\ell\ne0$ are a.s.\ bounded, and (under isotropy and $|\kappa(x)|(\log\log|x|)^{2+\delta}\to0$) $\{f\ge-\ell\}$ has a unique unbounded component for $\ell>0$. At the nodal level, boundedness is known when $\kappa\ge0$ (Alexander \cite{Ale96}), which excludes the random plane wave. \cite[Conjecture~1.11]{MRV23}: ``Let $f$ be a Gaussian field satisfying Assumption [above] that is $D_4$-symmetric (e.g.\ $f$ is the RPW). Then $\{f=0\}$ has no unbounded connected components.''
+ \item \emph{Q2, short-range fields (answered).} Beliaev--McAuley--Muirhead \cite[Theorems~1.2--1.3]{BMM24}: if $f=q*W$ ($W$ white noise) with $q$ smooth and $\max_{|\alpha|\le2}|\partial^\alpha q(x)|\le c|x|^{-\beta}$ for some $\beta>9d$, then the number of components of $\{f\ge\ell\}$ or $\{f=\ell\}$ in the cube $[-R,R]^d$ satisfies $\operatorname{Var}/\operatorname{Vol}\to\sigma^2$ together with a central limit theorem, and $\sigma>0$ if $\int q>0$. For the Bargmann--Fock field this gives volume-order variance at every level, including the nodal one.
+-\item \emph{Q2, long-range fields (open).} For the random plane wave: $\operatorname{Var}\ge cR^3$ at levels $\ell\ne0$ under a derivative condition on the mean component density \cite{BMM22}, so the variance is not of volume order there; $\operatorname{Var}\le cR^{(3d+1)/2}$ (i.e.\ $cR^{7/2}$ in the plane) at all levels for monochromatic random waves \cite[Corollary~2]{BMM25}. At the nodal level only $\operatorname{Var}\ge cR^\eta$ with a small unquantified $\eta>0$ is known, proved by Nazarov--Sodin \cite{NS20} for nodal sets of Gaussian ensembles on $\mathbb S^2$ with local limits \cite[\S1]{BMM25}. Priya \cite[Theorem~1.6]{Pri26} proves concentration for the nodal count of the random plane wave, $\P(|N(R;F)/(\pi R^2)-c|>\varepsilon)\le Ae^{-a\varepsilon^{16}R}$, with the rate $R$ sharp; integrating gives $\operatorname{Var}N(R;F)\lesssim R^{4-1/8}$, which \cite{BMM25} superseded. For planar isotropic fields whose spectral density is unbounded at the origin, \cite[Theorem~2.7]{BMM22} with the proof of \cite[Corollary~1.19]{BMM18} gives $\operatorname{Var}\ge cR^2g(1/R)$, where $g(r)$ is the infimum of the spectral density over the disc of radius $2r$, at the levels $|\ell|>\sqrt2/\chi$ (see the credit for (8)). So, before our work, the order of $\operatorname{Var}N(R;F)$ for the random plane wave was known to lie between $R^\eta$ and $R^{7/2}$; our result lowers the upper bound to $R^{10/3+\gamma}$ (Section~Our progress). For the Gaussian free field on $\mathbb Z^d$, $d\ge3$, McAuley--Muirhead \cite[Theorem~1.4]{MM25} prove $\operatorname{Var}N_R(\ell)\sim\beta_{d,1}\mu'(\ell)^2R^{d+2}$ for the number $N_R(\ell)$ of clusters of $\{f>\ell\}$ and $\{f<\ell\}$ in a box of side $2R$, with density $\mu(\ell)$, at non-critical levels with $\mu'(\ell)\ne0$ (smaller orders occur where $\mu'(\ell)=0$); this is the lattice analogue of the order $R^{2d-\alpha}$ with $\alpha=d-2$.
++\item \emph{Q2, long-range fields (open).} For the random plane wave: $\operatorname{Var}\ge cR^3$ at levels $\ell\ne0$ under a derivative condition on the mean component density \cite{BMM22}, so the variance is not of volume order there; $\operatorname{Var}\le cR^{(3d+1)/2}$ (i.e.\ $cR^{7/2}$ in the plane) at all levels for monochromatic random waves \cite[Corollary~2]{BMM25}. At the nodal level only $\operatorname{Var}\ge cR^\eta$ with a small unquantified $\eta>0$ is known, proved by Nazarov--Sodin \cite{NS20} for nodal sets of Gaussian ensembles on $\mathbb S^2$ with local limits \cite[\S1]{BMM25}. Priya \cite[Theorem~1.6]{Pri26} proves concentration for the nodal count of the random plane wave, $\P(|N(R;F)/(\pi R^2)-c|>\varepsilon)\le Ae^{-a\varepsilon^{16}R}$, with the rate $R$ sharp; integrating gives $\operatorname{Var}N(R;F)\lesssim R^{4-1/8}$, which \cite{BMM25} superseded. For planar isotropic fields whose spectral density is unbounded at the origin, \cite[Theorem~2.7]{BMM22} with the proof of \cite[Corollary~1.19]{BMM18} gives $\operatorname{Var}\ge cR^2g(1/R)$, where $g(r)$ is the infimum of the spectral density over the disc of radius $2r$, at the levels $|\ell|>\sqrt2/\chi$ (see the credit for (8)). So, before our work, the order of $\operatorname{Var}N(R;F)$ for the random plane wave was known to lie between $R^\eta$ and $R^{7/2}$; our result lowers the upper bound to $R^{10/3+\gamma}$ (Section~Our progress). For the Gaussian free field on $\mathbb Z^d$, $d\ge3$, McAuley--Muirhead \cite[Theorem~1.4]{MM25} prove $\operatorname{Var}N_R(\ell)\sim\beta_{d,1}\mu'(\ell)^2R^{d+2}$ for the number $N_R(\ell)$ of clusters of $\{f>\ell\}$ and $\{f<\ell\}$ in a box of side $2R$, with density $\mu(\ell)$, at non-critical levels with $\mu'(\ell)\ne0$, which include all sufficiently large $|\ell|$ \cite[Lemma~4.2]{MM25} (smaller orders occur where $\mu'(\ell)=0$); this is the lattice analogue of the order $R^{2d-\alpha}$ with $\alpha=d-2$.
+ \item \emph{What remains:} Q5; Q2 beyond short-range fields, in particular the order of the variance of the nodal component count of the random plane wave.
+ \item \emph{Most recent confirmation of openness:} for Q5, \cite[\S1.5]{MRV23}: ``The most fundamental question still to be answered for planar Gaussian percolation is whether the nodal lines (i.e.\ the $\ell=0$ level lines) are bounded \ldots\ This is known in the case that $\kappa\ge0$, but not for several important examples such as the RPW.'' For Q2, \cite[\S1]{BMM25}: ``Outside of the short-range correlated fields covered by the result in [BMM24], the existing second-order results are limited to variance bounds which are mostly sub-optimal and apply only to planar fields.'' No later resolution was found (searches through December 2026).
+ \end{itemize}
+@@ -430,7 +430,7 @@
+ bound $\operatorname{Var}N_R(\ell)\ge\beta_{d,1}\mu'(\ell)^2R^{d+2}(1+o(1))$ at every level with $\mu'(\ell)\ne0$, for lattice fields whose
+ covariance is non-negative, invariant under coordinate reflections and permutations, and equal to $c|x|^{2-d}+O(|x|^{-d})$, and which have
+ an independent i.i.d.\ component. These results include $\alpha\ge2$ ($d\ge4$), which
+-(9) does not reach.
++(9) does not reach (for fields on $\R^d$ at high levels, (10) does).
+ \item The strategy (shift the level by an almost constant Cameron--Martin vector, and use a non-zero Dini derivative of the mean count) is
+ that of \cite{BMM22}. Their proof combines Chatterjee's lemma with a planar second-moment bound for critical points in shrinking height
+ windows. The proof of (9) uses only first moments (the Cameron--Martin bound and the sensitivity bound above), which makes the extension to
+@@ -438,8 +438,107 @@
+ \item In the plane, (9) is essentially \cite[Theorem~2.7]{BMM22} (with \cite[Corollary~1.19]{BMM18} for explicit levels of isotropic
+ fields). The differences are minor: (9) assumes the decay of $K$ in physical space rather than a spectral density bounded below near the
+ origin, the domains are squares for every kernel, and the conclusion is a variance bound rather than a fluctuation bound.
+-\item Not covered: $\alpha\ge2$; levels at which no one-sided Dini derivative of $\nu_\star$ has the required sign (presumably including
+-the nodal level of $N_{\mathrm{LS}}$); explicit levels in $d\ge3$; balls.
++\item Not covered by (9): $\alpha\ge2$; levels at which no one-sided Dini derivative of $\nu_\star$ has the required sign (presumably
++including the nodal level of $N_{\mathrm{LS}}$); explicit levels in $d\ge3$; balls. At high levels (10) covers $2\le\alpha<d$, explicit levels
++and, for the lower bound, balls.
++\end{itemize}
++
++\begin{quote}
++\textbf{Partial result (Q2, white-noise fields in every dimension): Morse inequalities for the mean number of components, and variance of order $R^{2d-\alpha}$ at every high level for all $0<\alpha<d$.}
++
++Let $d\ge2$ and $F=q*W$ with $q$ as in (9): $q\in C^3$ is real, $q\not\equiv0$, and $|\partial^\gamma q(x)|\le A(1+|x|)^{-\beta}$ for all $x$
++and all $|\gamma|\le3$, for some $A<\infty$ and $\beta>d/2$. Isotropy is not assumed, and (a) and (b) need no further hypothesis on the
++covariance $K$. Write $N_\star(R;\ell)$ for the count $N_\star(R)$ of (3) at the level $\ell$, and $\nu_\star(\ell)$ for its mean density as in
++(9) (the limit exists for every such $q$). Put $\sigma^2=K(0)$, $\Lambda=\operatorname{Cov}\nabla F(0)$ and
++$Z=\nabla^2F(0)+\sigma^{-2}F(0)\Lambda$. The Gaussian matrix $Z$ is independent of $(F(0),\nabla F(0))$, so that, given $F(0)=u$ and
++$\nabla F(0)=0$, the Hessian $\nabla^2F(0)$ has the law of $H_u:=-u\sigma^{-2}\Lambda+Z$. For $0\le k\le d$ let
++\[
++p_k(u)=\frac{\phi_\sigma(u)}{(2\pi)^{d/2}(\det\Lambda)^{1/2}}\,\mathbb E\bigl[|\det H_u|\,\mathbf 1\{\operatorname{ind}H_u=k\}\bigr],
++\]
++where $\operatorname{ind}$ is the number of negative eigenvalues and $\phi_\sigma$ is the density of $N(0,\sigma^2)$. By the Kac--Rice formula,
++$p_k$ is the mean density, per unit volume and in the height $u$, of the critical points of $F$ of index $k$.
++\begin{itemize}
++\item[(10)] \emph{Morse inequalities and high levels.}
++(a) For all $\ell\in\R$ and $\delta>0$,
++\[
++\begin{aligned}
++\nu_{\mathrm{ES}}(\ell)-\nu_{\mathrm{ES}}(\ell+\delta)&\ge\int_\ell^{\ell+\delta}(p_d-p_{d-1})\,du,\\
++\nu_{\mathrm{LS}}(\ell)-\nu_{\mathrm{LS}}(\ell+\delta)&\ge\int_\ell^{\ell+\delta}(p_d-p_{d-1}-p_0)\,du.
++\end{aligned}
++\]
++(b) There are $c,C,u_0>0$ with $p_d(u)\ge cu^d\phi_\sigma(u)$ and $p_0(u)+\dots+p_{d-1}(u)\le Ce^{-cu^2}p_d(u)$ for $u\ge u_0$. Let
++$\lambda_{\min}\le\lambda_{\max}$ be the extreme eigenvalues of $\Lambda$, let $s^2=\mathbb E\|Z\|_F^2$ (Frobenius norm), and put
++\[
++\ell_*=\frac{s\,\sigma^2}{\lambda_{\min}}\,\max\Bigl(2\sqrt2,\ \bigl(2^{d+1}(1+\lambda_{\max}/\lambda_{\min})^d\,(2d-1)!!\bigr)^{1/(2d)}\Bigr).
++\]
++Then $p_d>p_0+\dots+p_{d-1}$ on $(\ell_*,\infty)$. Consequently, for every $\ell>\ell_*$ there is $c_\ell>0$ with
++$\nu_\star(\ell+\delta)-\nu_\star(\ell)\le-c_\ell\delta$ for $0<\delta\le1$ and both $\star$; in particular $D^+\nu_\star(\ell)<0$ for
++$\ell>\ell_*$ and, since $\nu_{\mathrm{LS}}$ is even, $D_-\nu_{\mathrm{LS}}(\ell)>0$ for $\ell<-\ell_*$.
++
++(c) Assume that $K(x)=|x|^{-\alpha}L(|x|)\bigl(\Theta(x/|x|)+o(1)\bigr)$ as $|x|\to\infty$, with $L$ and $\Theta$ as in (9) and
++$0<\alpha<d$. For $N_{\mathrm{ES}}$ at every level $\ell>\ell_*$, and for $N_{\mathrm{LS}}$ at every level with $|\ell|>\ell_*$, there are $c>0$
++and $R_0<\infty$ such that $\operatorname{Var}N_\star(R;\ell)\ge cR^{2d-\alpha}L(R)$ for all $R\ge R_0$. The same lower bound holds for the
++numbers of components contained in the open ball $B(R)$. If moreover $q\in C^4$ with the same decay for $|\gamma|\le4$, and the support of
++$|\hat q(\xi)|^2d\xi$ contains a non-empty open set, then for the cube $\operatorname{Var}N_\star(R;\ell)\asymp R^{2d-\alpha}L(R)$ at these levels.
++\end{itemize}
++By $F\mapsto-F$, the statements about $N_{\mathrm{ES}}$ at the levels $\ell>\ell_*$ hold for the number of components of $\{F\le\ell\}$ at the
++levels $\ell<-\ell_*$. If $K(x)=k(|x|^2)$ with $k(0)=1$, then
++$\ell_*=2\,(2\,(2d-1)!!)^{1/(2d)}\sqrt{d(d+2)k''(0)-d\,k'(0)^2}\,/\,|k'(0)|$. For $q=(1+|x|^2)^{-\beta/2}$ with $d/2<\beta<d$ all the
++hypotheses hold with $\alpha=2\beta-d$ and $L\equiv1$, so $\operatorname{Var}N_\star(R;\ell)\asymp R^{3d-2\beta}$ at these levels; for $d\ge3$
++and $\beta\ge d/2+1$ this is outside the range of (9).
++\end{quote}
++
++\noindent\emph{Proof in brief of (10).}
++\begin{itemize}
++\item \emph{Jumps.} For a generic $C^2$ function the count in a closed box, as a function of the level, changes only at the values of
++stratified critical points. Let the level decrease through the value of an interior critical point of index $k$, the only stratified critical
++point with that value. Then $N_{\mathrm{ES}}$ changes by $+1$ if $k=d$, by $0$ or $-1$ if $k=d-1$, and not at all if $k\le d-2$, while
++$N_{\mathrm{LS}}$ changes by $+1$ if $k=d$, by $-1$ if $k=0$, by at least $-1$ if $k=d-1$, and by at least $0$ if $1\le k\le d-2$. To see
++this, make the function exactly quadratic near the critical point, replace the change of level by a local bump (both by the Morse continuity
++lemma of \cite{BMM25}), describe the two local pieces, and glue them to the rest. A stratified critical point on the boundary changes either
++count by at most $1$, by the jump lemma of (3). Almost surely no two stratified critical points of $F$ in the box have the same value, by
++Bulinskaya's lemma applied to pairs of points.
++\item \emph{Mean counts.} By the Kac--Rice formula with marks \cite[Theorems~6.2 and~6.4]{AW09}, and since $\nabla F(0)$ is independent of
++$(F(0),\nabla^2F(0))$, the expected number of critical points of index $k$ in $(-R,R)^d$ with value in an interval $I$ is $(2R)^d\int_Ip_k$.
++The expected number of stratified critical points on the boundary of the cube with value in $(\ell,\ell+\delta)$ is at most
++$C(1+|\ell|+\delta)^{d-1}R^{d-1}\delta$ for $R\ge1$; the factor $\delta$ is essential for (c). With $P_{\mathrm{ES}}:=p_d-p_{d-1}$ and
++$P_{\mathrm{LS}}:=p_d-p_{d-1}-p_0$ this gives
++\[
++\mathbb EN_\star(R;\ell)-\mathbb EN_\star(R;\ell+\delta)\ge(2R)^d\int_\ell^{\ell+\delta}P_\star\,du-C(1+|\ell|+\delta)^{d-1}R^{d-1}\delta,
++\]
++and (a) follows on dividing by $(2R)^d$ and letting $R\to\infty$. Both $P_\star$ are at least $p_d-p_0-\dots-p_{d-1}$.
++\item \emph{High levels.} If $\|Z\|<u\lambda_{\min}/(2\sigma^2)$, then $H_u$ is negative definite and
++$|\det H_u|\ge(u\lambda_{\min}/(2\sigma^2))^d$; if $\operatorname{ind}H_u<d$, then $\|Z\|\ge u\lambda_{\min}/\sigma^2$. Gaussian moment bounds
++for $Z$ give (b).
++\item \emph{Variance.} The proof of (9) is used with two changes. First, the mean counts at the two levels are compared at finite $R$ by the
++last display, whose error is proportional to the level shift, and not through $\nu_\star$ and the mean-count bounds of (9), whose error
++$R^{d-1}$ needs $\alpha<2$. Second, regular variation bounds the first and second derivatives of the shift $q*\varphi$ by $C\sigma_T/T$ on
++$\{|x|\le T\}$ for every $\alpha<d$. The other steps of (9), including the upper bound and the example, use only $\alpha<d$. For the ball,
++the stratified Morse lemmas are those of (8).
++\end{itemize}
++
++\noindent\emph{Novelty and credit for (10).}
++\begin{itemize}
++\item For fields on $\R^d$ with $d\ge3$, (a), (b) and (c) are new as far as we can tell, and so is a proof of any lower bound of order
++$R^{2d-\alpha}$ with $2\le\alpha<d$. The authors of \cite{BMM18} expect their planar identities to extend to higher dimensions
++\cite[Remark~1.11]{BMM18}; (a) is a one-sided form of such an extension, which avoids classifying the critical points of index $1$ and $d-1$.
++For fields with $C^8$ covariance, \cite[Theorem~1.11]{Gay22} gives $\nu_{\mathrm{LS}}(u)$ as $u\to\infty$ up to a relative error
++$O(e^{-cu^2})$, in every dimension, and his Remark~1.12 the same for $\nu_{\mathrm{ES}}$; this does not control one-sided derivatives.
++\cite[\S1.1]{McA26} states the two-sided variance bound for all $0<\alpha<d$ (see the credit for (9)), the lower one under ``some condition
++which should hold for generic $\ell$''. \cite[Remark~5]{BMM25} gives a general lower bound that would imply this order, conditionally on a
++differentiability property of their interpolation formula.
++\item The lattice analogue is known. For the Gaussian free field on $\mathbb Z^d$, $d\ge3$, \cite[Lemma~4.2]{MM25} proves $\mu'(\ell)\ne0$ for
++all sufficiently large $|\ell|$, so that at all these levels \cite[Theorem~1.4]{MM25} gives
++$\operatorname{Var}N_R(\ell)\sim\beta_{d,1}\mu'(\ell)^2R^{d+2}$ (notation as in the credit for (9)); this includes $\alpha=d-2\ge2$. The
++reason is the same as in (b): given that the field has a high value at a site, the site is a local maximum with probability close to $1$.
++\item In the plane, (a) follows from the identities of \cite[Theorem~1.9]{BMM18}, and \cite[Corollary~1.19]{BMM18} is proved in this way: for
++isotropic fields both mean densities are strictly decreasing at the levels $\ell>\sqrt2/\chi$ (with $\chi$ and the unit of level as in the
++credit for (8)). This threshold is much better than $\ell_*$: for the Bargmann--Fock field it is $\sqrt2$, lowered to $1.03$ in
++\cite[Proposition~2.21]{BMM20}, while $\ell_*\approx7.7$. So for planar isotropic fields (c) is (9), or \cite[Theorem~2.7]{BMM22}, combined
++with \cite[Corollary~1.19]{BMM18}.
++\item The strategy is that of \cite{BMM18,BMM22}: Morse theory and the Kac--Rice formula give the sign of the derivative of the mean density,
++and a shift of the level by an almost constant Cameron--Martin vector gives the variance. For isotropic fields the densities $p_k$ are
++explicit in every dimension \cite{CS18,AD22,KMI26}; we did not use this to improve $\ell_*$.
+ \end{itemize}
+ 
+ \noindent\emph{What remains.}
+@@ -448,12 +547,13 @@
+ between $R^3$ and $R^{10/3+\gamma}$ by (6), where the exponent $10/3$ comes only from the pits; the nodal level is unclear.
+ \item For the random plane wave at the levels $\ell\ne0$, the upper tail of $N_\ell(R)$ at speed $R$; by the example after
+ (7), the cell-by-cell bounds behind (1) cannot give it.
+-\item For long-range white-noise fields, the order of the variance. When the covariance is regularly varying with index $\alpha<2$, (9)
+-gives a lower bound of order $R^{2d-\alpha}L(R)$ on sets of levels of positive measure in every half-line, and this is the exact order under
+-the additional hypotheses of (9). Open: $\alpha\ge2$ (possible for $d\ge3$), where for fields on $\R^d$ only (8)
+-and the upper bounds of \cite{BMM25} are known, although for the lattice Gaussian free field ($\alpha=d-2$) the order
+-$R^{d+2}=R^{2d-\alpha}$ is proved in \cite{MM25}; the remaining levels, including the nodal level of the level-set count; and explicit levels
+-in $d\ge3$.
++\item For long-range white-noise fields, the order of the variance. When the covariance is regularly varying with index $\alpha<d$, (10) gives a
++lower bound of order $R^{2d-\alpha}L(R)$ for the level-set count at every level $|\ell|>\ell_*$ and for the excursion-set count at every level
++$\ell>\ell_*$; for $\alpha<2$, (9) gives it on sets of levels of positive measure in every half-line. Under the additional hypotheses of (9) this
++is the exact order. Open: the remaining levels, including the nodal level of the level-set count and the low levels of the excursion-set
++count; there, for $\alpha\ge2$ (possible for $d\ge3$) and fields on $\R^d$, only (8) and the upper bounds of \cite{BMM25} are known, although for
++the lattice Gaussian free field ($\alpha=d-2$) the order $R^{d+2}=R^{2d-\alpha}$ is proved in \cite{MM25} at every non-critical level with
++$\mu'(\ell)\ne0$. Also open in $d\ge3$: a good threshold ($\ell_*$ is crude).
+ \item Q5.
+ \end{itemize}
+ 
+@@ -461,8 +561,8 @@
+ 
+ \noindent Audit record: items (1)--(2): \texttt{targets/plane-wave-variance/AUDIT.md}; items (3)--(4):
+ \texttt{targets/whitenoise-variance-lower/AUDIT.md}; items (5)--(7): \texttt{targets/plane-wave-level/AUDIT.md}; item (8):
+-\texttt{targets/whitenoise-longrange/AUDIT.md}; item (9): \texttt{targets/longrange-variance-order/AUDIT.md} (hostile audits and
+-blind reconstructions, December 2026).
++\texttt{targets/whitenoise-longrange/AUDIT.md}; item (9): \texttt{targets/longrange-variance-order/AUDIT.md}; item (10):
++\texttt{targets/highlevel-variance-order/AUDIT.md} (hostile audits and blind reconstructions, December 2026).
+ 
+ \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
+ \bibitem{Sod16} M.~Sodin, \emph{Lectures on random nodal portraits}, in: Probability and Statistical Physics in St.~Petersburg, Proc.\ Sympos.\ Pure Math.\ \textbf{91}, Amer.\ Math.\ Soc., Providence, RI, 2016, 395--422.
+@@ -471,11 +571,11 @@
+ \bibitem{BMM24} D.~Beliaev, M.~McAuley, S.~Muirhead, \emph{A central limit theorem for the number of excursion set components of Gaussian fields}, Ann.\ Probab.\ \textbf{52} (2024), no.~3, 882--922. DOI~10.1214/23-AOP1672; arXiv:2205.09085.
+ \bibitem{BMM22} D.~Beliaev, M.~McAuley, S.~Muirhead, \emph{Fluctuations of the number of excursion sets of planar Gaussian fields}, Probab.\ Math.\ Phys.\ \textbf{3} (2022), no.~1, 105--144. DOI~10.2140/pmp.2022.3.105; arXiv:1908.10708.
+ \bibitem{BMM25} D.~Beliaev, M.~McAuley, S.~Muirhead, \emph{A covariance formula for the number of excursion set components of Gaussian fields and applications}, Ann.\ Inst.\ Henri Poincar\'e Probab.\ Stat.\ \textbf{61} (2025), no.~1, 713--745. DOI~10.1214/23-AIHP1430; arXiv:2303.07823.
+-\bibitem{BMM20} D.~Beliaev, M.~McAuley, S.~Muirhead, \emph{Smoothness and monotonicity of the excursion set density of planar Gaussian fields}, Electron.\ J.\ Probab.\ \textbf{25} (2020); arXiv:1905.09759.
++\bibitem{BMM20} D.~Beliaev, M.~McAuley, S.~Muirhead, \emph{Smoothness and monotonicity of the excursion set density of planar Gaussian fields}, Electron.\ J.\ Probab.\ \textbf{25} (2020), paper no.~93, 1--37. DOI~10.1214/20-EJP470; arXiv:1905.09759.
+ \bibitem{BMM18} D.~Beliaev, M.~McAuley, S.~Muirhead, \emph{On the number of excursion sets of planar Gaussian fields}, Probab.\ Theory Related Fields \textbf{178} (2020), no.~3--4, 655--698. DOI~10.1007/s00440-020-00984-9; arXiv:1807.10209.
+ \bibitem{McA26} M.~McAuley, \emph{Limit theorems for non-local functionals of smooth Gaussian fields via quasi-association}, arXiv:2601.04002 (2026).
+ \bibitem{MV20} S.~Muirhead, H.~Vanneuville, \emph{The sharp phase transition for level set percolation of smooth planar Gaussian fields}, Ann.\ Inst.\ Henri Poincar\'e Probab.\ Stat.\ \textbf{56} (2020), no.~2, 1358--1390; arXiv:1806.11545.
+-\bibitem{HLR24} C.~Hirsch, R.~Lachi\`eze-Rey, \emph{Functional central limit theorem for topological functionals of Gaussian critical points}, arXiv:2411.11429.
++\bibitem{HLR24} C.~Hirsch, R.~Lachi\`eze-Rey, \emph{Functional central limit theorem for topological functionals of Gaussian critical points}, Ann.\ Appl.\ Probab.\ \textbf{36} (2026), no.~5, 4430--4464. DOI~10.1214/26-AAP2333; arXiv:2411.11429.
+ \bibitem{MM25} M.~McAuley, S.~Muirhead, \emph{Limit theorems for the number of sign and level-set clusters of the Gaussian free field}, arXiv:2501.14707 (v2, 2026).
+ \bibitem{NS20} F.~Nazarov, M.~Sodin, \emph{Fluctuations in the number of nodal domains}, J.\ Math.\ Phys.\ \textbf{61} (2020), no.~12, 123302.
+ \bibitem{Pri26} L.~Priya M.E., \emph{Concentration for the nodal component count of Gaussian Laplace eigenfunctions}, Ann.\ Inst.\ Henri Poincar\'e Probab.\ Stat.\ \textbf{62} (2026), no.~3, 1926--1968. DOI~10.1214/25-AIHP1574; arXiv:2012.10302.
+@@ -486,5 +586,10 @@
+ \bibitem{Ham50} J.~M.~Hammersley, \emph{On estimating restricted parameters}, J.\ Roy.\ Statist.\ Soc.\ Ser.\ B \textbf{12} (1950), no.~2, 192--229. DOI~10.1111/j.2517-6161.1950.tb00056.x.
+ \bibitem{CR51} D.~G.~Chapman, H.~Robbins, \emph{Minimum variance estimation without regularity assumptions}, Ann.\ Math.\ Statist.\ \textbf{22} (1951), no.~4, 581--586. DOI~10.1214/aoms/1177729548.
+ \bibitem{BGT87} N.~H.~Bingham, C.~M.~Goldie, J.~L.~Teugels, \emph{Regular Variation}, Encyclopedia Math.\ Appl.\ \textbf{27}, Cambridge University Press, Cambridge, 1987. DOI~10.1017/CBO9780511721434.
++\bibitem{AW09} J.-M.~Aza\"is, M.~Wschebor, \emph{Level Sets and Extrema of Random Processes and Fields}, John Wiley \& Sons, Hoboken, NJ, 2009. DOI~10.1002/9780470434642.
++\bibitem{Gay22} D.~Gayet, \emph{Asymptotic topology of excursion and nodal sets of Gaussian random fields}, J.\ Reine Angew.\ Math.\ \textbf{790} (2022), 149--195. DOI~10.1515/crelle-2022-0027; arXiv:2104.05276.
++\bibitem{CS18} D.~Cheng, A.~Schwartzman, \emph{Expected number and height distribution of critical points of smooth isotropic Gaussian random fields}, Bernoulli \textbf{24} (2018), no.~4B, 3422--3446. DOI~10.3150/17-BEJ964; arXiv:1511.06835.
++\bibitem{AD22} J.-M.~Aza\"is, C.~Delmas, \emph{Mean number and correlation function of critical points of isotropic Gaussian fields and some results on GOE random matrices}, Stochastic Process.\ Appl.\ \textbf{150} (2022), 411--445. DOI~10.1016/j.spa.2022.04.013; arXiv:1911.02300.
++\bibitem{KMI26} S.~Kuriki, T.~Matsubara, S.~Iso, \emph{Expected number density of critical points of smooth Gaussian random fields in arbitrary dimensions}, arXiv:2607.23903 (2026).
+ \end{thebibliography}
+ \end{document}
