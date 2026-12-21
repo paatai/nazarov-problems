@@ -89,6 +89,11 @@ Status at 2026-12-21 02:58 PT:
     for every m ≥ 2, P{N(f_n) > (ν_BF+ε)V_n} ≤ Ce^{−c√n}, so with item (8) two-sided concentration at speed √n; components of diameter
     ≥ δ/√n at speed n (m = 2) and n^{m/(2(m−1))} (m ≥ 3). Hostile audit A (no gap; F1 dependency statement, F2 a constant in m, F3
     citations) and blind A (U1–U4 VALID) both passed. Open: speed n^{m/2} (Kostlan analogue of Lemma U).
+  - N225 white-noise fields, half (stronger) (2026-12-21 05:28 PT; `targets/whitenoise-variance-lower/`, recorded_commit 215d5cc5,
+    items (3)–(4)): for F = q*W on R^d, d ≥ 2, q ∈ C³, q ≢ 0, |∂^α q| ≤ A(1+|x|)^{−β} for |α| ≤ 3 with β > d, and no condition on
+    ∫q, Var N_⋆ ≥ cR^d at every level for level-set and excursion-set components in cubes; σ² > 0 in BMM25 Theorem 3 for C⁴
+    kernels (BMM25 Question 1 for this class). New for ∫q = 0; known for ∫q ≠ 0 when β > 9d, partly in d = 2. Hostile audit A
+    (F1 citation scope; R1–R7 optional) and blind A (P1, P2 VALID by a different mechanism) both passed.
   - N196 tricosm and hexacosm, half (stronger) (2026-12-21 05:18 PT; `targets/fiid-matchings/` constructor D, recorded_commit
     90bd2933, item (5)): Borel perfect matchings for every free Borel action, hence FIID perfect matchings, for S = {t^{±1}, e₁^{±1}}
     in both groups, for every S with an odd element and a translation, an element of t-exponent ±1 and an even element outside its
@@ -151,7 +156,9 @@ Status at 2026-12-21 02:58 PT:
       Question 1 for this class); balls conditional. Hostile audit A bc-f66ed789 and blind A (level 1, claims P1–P3) bc-2d359117
       launched about 04:24 PT. Hostile audit A FINAL 05:13 PT: Theorem A, Corollary B VALID WITH FIXES (F1, citation scope);
       novelty: ∫q = 0 NEW; ∫q ≠ 0 known for β > 9d (BMM24), partially known in d = 2 (BMM22), new otherwise. F1 and R1–R7 sent to
-      the constructor for version 2; blind A running;
+      the constructor for version 2 (version 2 DONE 05:19 PT, md5 0f985615…; confirmation by the auditor requested 05:22 PT).
+      Blind A FINAL 05:24 PT: P1, P2 VALID (own proof: resampling moves a concave local maximum across ℓ); P3(a) NEW, P3(b) too
+      strong in d = 2. VERIFIED 05:28 PT → recorded above (items (3)–(4));
   - Eighth pass (launched 2026-12-21 05:04 PT after the seventh-pass list was used up):
     - N095(a) lower tail at speed R^m for q*W on R^m, m ≥ 3 (Theorem A), optimality for Bargmann–Fock (Theorem B), levels ℓ ≠ 0
       (Theorem C, secondary); the seventh-pass note 5 transplant of the all-m Kostlan lower-tail machinery (bc-b8c20a3b,

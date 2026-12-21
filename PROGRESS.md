@@ -1614,3 +1614,10 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
 - 2026-12-21 05:22 PT — N225 positivity (`targets/whitenoise-variance-lower/`): constructor A version 2 (bc-a860b72b; md5 0f985615…, 655
   lines, commit c84a4d0d) applies the required fix F1 and the optional items R1–R7 of hostile audit A. Confirmation requested
   from the auditor (bc-f66ed789). The blind reconstruction (bc-2d359117) is still running; nothing recorded yet.
+- 2026-12-21 05:30 PT — N225 white-noise positivity VERIFIED (`targets/whitenoise-variance-lower/`): hostile audit A (bc-f66ed789; Theorem A and
+  Corollary B valid with one citation-scope fix) and blind reconstruction A, level 1 (bc-2d359117; P1 and P2 VALID by its own
+  proof, in which resampling one coefficient moves an isolated concave local maximum across the level) both passed. Recorded as
+  items (3)–(4) of the N225 sheet and in problems.yaml (commit 215d5cc5): for short-range white-noise fields q*W in every
+  dimension d ≥ 2 with no condition on ∫q, the number of level-set or excursion-set components in a cube has variance at least
+  cR^d at every level, so σ² > 0 in Beliaev–McAuley–Muirhead's Theorem 3 (their Question 1 for this class). New for ∫q = 0 as far
+  as we can tell. The disk stays half.

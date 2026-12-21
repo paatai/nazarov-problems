@@ -5264,7 +5264,7 @@ problems:
   - white noise
   - limiting variance
   recorded: '2026-12-21 05:29 PT'
-  recorded_commit: e42cac5a
+  recorded_commit: 215d5cc5
   openness_file: catalog/openness/ATT_attributed.md
   status_refs:
   - label: S. Muirhead, A. Rivera, H. Vanneuville, ..., Ann. Probab. 51 (2023); answers Question 6
