@@ -123,4 +123,4 @@ the audit's wording, and nothing else.
 - C3: "by the proof of [KL] 8.4".
 - W1: the proposed sheet text says "with C independent of L" (already on the sheet).
 W2 (header text) was applied by the coordinator to the sheet; C4 was not applied. The constructor did not read the blind files.
-Confirmation requested from the hostile auditor (bc-2aa6367e) at 07:20 PT, against commit 9dea9766.
+Confirmation requested from the hostile auditor (bc-2aa6367e) at 07:18 PT, against commit 9dea9766.
