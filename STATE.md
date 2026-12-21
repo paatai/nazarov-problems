@@ -16,7 +16,7 @@ Log: PROGRESS.md section "Continuation run"; literature log `catalog/recheck/LOG
 Build PDFs with `TZ=America/Los_Angeles` set: the machine clock is UTC, and LaTeX's \today (the "Status as of" line) would
 otherwise show the next day in the evening. Write all dates and times in Pacific time.
 
-Status at 2026-12-21 11:40 PT:
+Status at 2026-12-21 11:46 PT:
 - Disks: 46 yellow, 43 green, 74 half, 74 red. At the start of the run they were 43, 42, 65, 87.
 - Literature: N044, N079, N177 found solved (preprints, each checked independently in full).
 - Verified this run (hostile audit + blind reconstruction; recorded on the sheets, in problems.yaml and in each AUDIT.md):
@@ -387,6 +387,8 @@ Status at 2026-12-21 11:40 PT:
         Blind A DONE 11:35 PT (md5 c74bc24b…, 462 lines): P1–P6 VALID (own proofs; P1 with ½ for ⅛; inner probabilities for P1–P3,
         Lemma 6.1 measurability for P5–P6), P7 VALID as far as the searches go (Hegde one-line special cases noted). Waiting for
         hostile audit A.
+        Hostile audit A DONE 11:43 PT (md5 24367aeb…, 437 lines): VALID WITH FIXES (F1–F4, F9 sheet text; F5–F8 record);
+        NEW AS FAR AS WE CAN TELL. VERIFIED 11:46 PT → N095 item (23) (after (22)). TARGET CLOSED.
       - rank 2, N094: Var N(f_T) ≤ CT^m(1 + T^m∫∫|K̃_T|) ≤ CT^{3m/2} for band-limited ensembles (0 ≤ α < 1) on every closed
         manifold; fallbacks the round S^m and annular torus cutoffs (bc-e521c3b0, `targets/bandlimited-variance-upper/`, grade A−).
         Constructor A DONE 10:58 PT (md5 86deabbe…, 801 lines; code_A sphere checks), PROVED: (V1), (V2) Var N, Var Ω ≤ CT^{3m/2} on
