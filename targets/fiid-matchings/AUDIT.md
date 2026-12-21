@@ -359,3 +359,42 @@ Constructor E version 4 CONFIRMED by the hostile auditor (bc-0825d6dc) at 04:51 
 `audit_hostile_E.md`, now md5 e1b40ab2…): F1–F5 applied (F1, F5 and the F4 sentence verbatim; F2 keeps "⊆ Γ" for the same vertex set,
 accepted; F3 relabels the citation in all three places), nothing else changed. Theorem 9 and Corollaries 10–12 are all VALID; novelty
 NEW AS FAR AS WE CAN TELL. The coordinator verdict waits for blind reconstruction E (bc-d4712279).
+
+## Blind reconstruction D (bc-10b05b70; final 2026-12-21 05:16 PT)
+`blind_reconstruction_D.md` (md5 fbb94997…, 410 lines) and `code_blind_D/`. Level 1, from `blind_statements_D.md` (claims W1–W8).
+Reading record: the brief, `targets/ROLES.md` and the N196 sheet; the directory `targets/fiid-matchings/` was listed (names only)
+and no other file in it was opened; no planning file, STATE, PROGRESS or git history; one filename search in a tool-output folder
+shared with other sessions, none of whose files was opened. Sources (BKS, Weilacher, CJMST, Conway–Rossetti) in /tmp only.
+
+**Verdicts:** W1 (Theorem A) VALID; W2 (Theorem B) VALID, and in a stronger form (any S containing a translation); W3 (Theorem B″)
+VALID; W4 (Corollaries C, C′, FIID only) VALID; W5 (Lemma 6.1) VALID; W6 (Corollary D‴, every S ∋ t^{±2}, so Theorems D, D′, D″)
+VALID; W7 (Corollary F, automorphisms, including the non-existence statement in the hexacosm) VALID; W8 (novelty) VALID as far as
+checked: none of W1–W7 found in print (Weilacher's Theorems 1–2, Proposition 1, Problem 4; BKS Theorem 1.4 and Question 1.5; the works
+citing BKS); the all-odd case of W4 is immediate from BKS Theorem 1.4; Weilacher's Problem 4 (edge colourings) is not settled.
+
+**Route:** the blind's own perfect-matching version of Weilacher's gluing lemma (asymptotic separation index ≤ 1 from CJMST Theorems
+1.3 and 4.8(a), hypotheses checked), "vertical protocols" (a-columns matched in pairs at alternating levels, two phases) switched by
+one b-rung per pair of columns below and above the finite set (Theorem V: a, b ∈ S with h(a) ≠ 0, b = (w,0)a^e, w ≠ 0, e even), and,
+for t^{±2}, its Theorem W: ⟨t²⟩-columns with four classes and two- or three-rung gadgets through odd columns. The constructor's route
+(switching lemma T on column systems, Lemma T* with four phases and bridge gadgets) has the same overall shape — the single import
+CJMST and column pairing — while the gluing lemma, the switches and the gadgets are written independently. Its weakest points, by its
+own account: the CJMST input, the adaptation of Weilacher's lemma (leftover vertices are matched inside their finite component, written
+out in full), and the parity bookkeeping (checked by hand and by machine in 16 cases, both groups).
+
+**Numerics (evidence only):** `verify_switch.py` builds the switched matchings for random finite sets (Theorem V, three exponents;
+Theorem W, both directions and two gadget types) and checks them locally: ALL OK. An earlier harness bound error was found and fixed.
+
+The stronger form of W2 has passed only this check and is not recorded.
+
+## Coordinator verdict on constructor D (2026-12-21 05:18 PT)
+**VERIFIED: Theorems A, B, B″, D, D′, D″ and Corollaries D‴, F** (Borel perfect matchings for every free Borel action, hence FIID
+perfect matchings, for the tricosm and hexacosm groups with S = {t^{±1}, e₁^{±1}} and the generating sets listed); **Corollaries C, C′
+VERIFIED and KNOWN** (BKS Theorem 1.4 plus the coset lift; credited as such); Lemma 6.1 VERIFIED. Hostile audit D: no item INVALID,
+nine minor fixes, applied in version 2 and confirmed (04:40 PT). Blind reconstruction D: W1–W7 VALID with complete independent proofs,
+W8 as far as checked. Both checks pass.
+- Recorded on the N196 sheet as item (5), from constructor version 2's §8 as accepted by the auditor; Lemma 6.2 and Proposition 6.3
+  (obstructions within a model) passed only the hostile audit and are not recorded. Novelty: new as far as we can tell (the Cayley
+  graphs are not bipartite, so BKS Theorem 1.4 does not apply directly; Weilacher's Theorem 2 is for abelian groups); method credit:
+  Weilacher's gluing lemma and the asymptotic separation index of Conley–Jackson–Marks–Seward–Tucker-Drob.
+- Still open for these two groups: the generating sets of Lemma 6.1 not covered by Corollary F, e.g. tricosm
+  {(e₁t³)^{±1}, (t⁴)^{±1}} and hexacosm {(e₁t³)^{±1}, (e₁t²)^{±1}} (|S| = 4).

@@ -4556,7 +4556,7 @@ problems:
   year: 2009
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: every Cayley graph of each of the 17 wallpaper groups has an FIID perfect matching; for the one-ended, amenable, non-abelian group p3 this answers Bowen–Kun–Sabok Question 1.5 (new as far as we can tell). Every Cayley graph of an infinite group surjecting onto (Z/2)^2 has one (a short consequence of Bowen–Kun–Sabok Thm 1.4); hence for infinite nilpotent groups every Cayley graph has one unless the group is Z ⋉ (finite of odd order), when none does. Contracting the cosets of a finite subgroup of odd order (not necessarily normal) gives further examples, such as the lamplighters B ≀ Z with B ≠ 1 of odd order (new as far as we can tell). Every Cayley graph whose generating set contains two finite subgroups generating an infinite group has one; this settles the kagome lattice (a short consequence of one-ended FIID spanning forests). For two-ended groups, a slab criterion settles further examples such as Z × A_4. Open: Question 1.5 in general, e.g. BS(1,2) with generators a^±1, t^±1'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: every Cayley graph of each of the 17 wallpaper groups has an FIID perfect matching; for the one-ended, amenable, non-abelian group p3 this answers Bowen–Kun–Sabok Question 1.5 (new as far as we can tell). Every Cayley graph of an infinite group surjecting onto (Z/2)^2 has one (a short consequence of Bowen–Kun–Sabok Thm 1.4); hence for infinite nilpotent groups every Cayley graph has one unless the group is Z ⋉ (finite of odd order), when none does. Contracting the cosets of a finite subgroup of odd order (not necessarily normal) gives further examples, such as the lamplighters B ≀ Z with B ≠ 1 of odd order (new as far as we can tell). Every Cayley graph whose generating set contains two finite subgroups generating an infinite group has one; this settles the kagome lattice (a short consequence of one-ended FIID spanning forests). For the tricosm and hexacosm groups (the two closed flat 3-manifold groups not covered otherwise), the Cayley graphs with generators t^±1, e_1^±1, and every generating set containing an odd element and a translation, an element of t-exponent ±1 with an even element outside its cyclic group, or t^±2, have Borel perfect matchings for every free Borel action, hence FIID perfect matchings (new as far as we can tell). For two-ended groups, a slab criterion settles further examples such as Z × A_4. Open: Question 1.5 in general, e.g. BS(1,2) with generators a^±1, t^±1, or the tricosm group with generators (e_1 t^3)^±1, (t^4)^±1'
   openness_file: catalog/openness/G_prob_comb.md
   status_refs:
   - label: E. Csóka, G. Lippner, Groups Geom. Dyn. 11 (2017); every non-amenable Cayley graph has an FIID perfect matching
@@ -4582,7 +4582,7 @@ problems:
   - kagome lattice
   - nilpotent groups
   - lamplighter groups
-  recorded: '2026-12-20 22:54 PT'
+  recorded: '2026-12-21 05:20 PT'
   recorded_commit: 6eb85a0a
 - id: N197
   slug: limiting-independence-ratio-of-random-regular-gr
