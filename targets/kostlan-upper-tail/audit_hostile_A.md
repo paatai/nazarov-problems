@@ -14,6 +14,9 @@ fixes: F1 (a wrong dependency sentence in §11) and F2 (an admissibility constan
 Overall: Theorem A₊ VALID; Corollary A₊1 VALID (given item (8) of the sheet); Theorem B′\_K VALID WITH FIX F1; Theorem C VALID WITH FIX F2;
 Theorem B″ VALID WITH FIX F2; §12.10 VALID as a conditional statement. Novelty: NEW AS FAR AS WE CAN TELL.
 
+Version 2 CONFIRMED (04:50 AM PST): `constructor_A.md` md5 `677e13fcdd124f016add95830fe619ba` (686 lines) applies F1–F3 exactly as specified and
+changes nothing else (§13).
+
 Not read (independence rules): `targets/kostlan-upper-tail/blind_statements_A.md`, every `blind_reconstruction*` file, every `code_blind*`
 directory, `targets/SEVENTH_PASS_CANDIDATES.md`, `targets/analytic-upper-tail/`. Also not read, by choice: `targets/kostlan-upper-tail/AUDIT.md`.
 
@@ -386,3 +389,22 @@ $2\le k\le m-1$, a Kostlan analogue of Lemma~U.
 In "Still open", the clause "in part (b), the upper tail for Kostlan's ensemble on $\mathbb S^m$, $m\ge2$, at any exponential speed (natural rate
 $e^{-cn^{m/2}}$)" would become "in part (b), the upper tail for Kostlan's ensemble at the natural speed $n^{m/2}$ (proved for $N^{\ge\delta}$ when
 $m=2$)"; the trigonometric ensemble stays open in both directions.
+
+## 13. Confirmation of version 2
+
+**CONFIRMED** (04:50 AM PST, Mon Dec 21 2026). `constructor_A.md` version 2 has md5 `677e13fcdd124f016add95830fe619ba` and 686 lines, and
+equals HEAD. I checked it against `git diff aacf8582 HEAD` (version 1 at aacf8582 has md5 `16cc21d1…`; 12 insertions, 7 deletions, six hunks).
+It applies F1–F3 exactly as specified in §1 and changes nothing else.
+- **F1.** The sentence in §11 is my replacement word for word. Ledger row 12 now reads "as 11 without Lemma H; 5 only through its one-chart
+  mean (Lemma 9.4); 3 for the grid arcs". Keeping "; 3 for the grid arcs" is correct: F1 replaced only the quoted phrase, and the clause is true,
+  because row 3 is Proposition E\_K, which §11(iii) applies to the δ-grid arcs $\mathcal E^{(\delta)}$.
+- **F2.** (12.4) now says $(\frac32)^mA_{\mathcal G}$-admissible, and (E1$_1$) and (s1$_m$) evaluate $\theta_{\rm E}$, $C_{\rm E}$ at
+  $(\frac32)^mA_{\mathcal G}$. No other place uses the admissibility constant of $\mathcal G^{(1)}$; B″ inherits (s1$_m$) from 12.7.
+- **F3.** arXiv:2501.10226 is credited to Ancona, Gass, Letendre and Stecconi, with its title. Lakshmi Priya is no longer cited for "not known",
+  which now cites Rivera–Vanneuville §1 alone, with the quotation. McAuley is added. Its description is word for word that of F3 and is accurate:
+  the sheet lists arXiv:2601.04002 as its most recent confirmation of openness, and Corollary 2.5 there is superpolynomial concentration for
+  stationary fields on $\mathbb R^d$ (under covariance decay faster than every power).
+- The only other change is the "Version 2" note under STATUS, which describes the changes accurately.
+
+Optional, not required: the one-line reason for the constant in F2 ($c_e$ and $c_G$ lie on one arc of length $\le n^{-1/2}$, so
+$\delta(c_e,c_G)\le1/(2\sqrt n)$) is given in §1 and could be added to the proof of (12.4).

@@ -126,7 +126,7 @@ Status at 2026-12-21 02:58 PT:
       n^{m/(2(m−1))}); full speed for m ≥ 3 conditional on Lemma U_K^{(k)}. Hostile audit A bc-d9ad4f6d and blind A (level 1,
       claims U1–U5) bc-7c0f4b39 launched about 03:41 PT. Blind A FINAL 04:37 PT: U1–U4 VALID, U5 NEW AS FAR AS WE CAN TELL. Hostile
       audit A FINAL 04:41 PT: no gap, fixes F1–F3. VERIFIED 04:43 PT → recorded above (item (10)). Constructor version 2 DONE
-      04:45 PT (md5 677e13fc…, 686 lines); confirmation requested from the auditor;
+      04:45 PT (md5 677e13fc…, 686 lines), CONFIRMED by the auditor 04:50 PT; target closed;
     - rank 6, N225: the random plane wave at levels ℓ ≠ 0 (concentration ε^{3+γ}R, Var ≤ R^{10/3+γ}); the Faber–Krahn
       count fails on the peak side (tiny loops), so the easy excursion side comes first (bc-38dbfcfa,
       `targets/plane-wave-level/`, launched 2026-12-21 03:13 PT);

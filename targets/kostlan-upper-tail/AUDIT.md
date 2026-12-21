@@ -118,3 +118,9 @@ Constructor A version 2 (04:47 PT): `constructor_A.md` md5 677e13fc…, 686 line
 hostile audit A in the audit's wording and nothing else, per the constructor (12 insertions, 7 deletions against version 1, commit
 aacf8582). In ledger row 12 the fix replaces the quoted phrase and keeps the unflagged clause "3 for the grid arcs". Confirmation
 requested from the hostile auditor (bc-d9ad4f6d). The verified record above is unchanged.
+
+Constructor A version 2 CONFIRMED by the hostile auditor (bc-d9ad4f6d) at 04:50 PT (§13 "Confirmation of version 2" in
+`audit_hostile_A.md`, now md5 93dede0e…, 410 lines): F1–F3 applied exactly as specified, nothing else changed. Keeping "3 for the grid
+arcs" in ledger row 12 is correct (Proposition E_K is applied to the δ-grid arcs in §11(iii)), and the McAuley sentence is the audit's
+F3 description word for word. Optional and not applied: the proof of (12.4) could state F2's one-line reason δ(c_e, c_G) ≤ 1/(2√n).
+Target closed.
