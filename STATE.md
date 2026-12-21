@@ -175,7 +175,12 @@ Status at 2026-12-21 02:58 PT:
       under C⁵), Proposition D (β > m sharp: (1+|x|²)^{−β/2}, β ∈ (m/2, m]; so β > 2 in item (1) is sharp). Hostile audit A
       bc-5a94a7f4 and blind A (level 1, claims T1–T7, brief `blind_statements_A.md`) bc-2abe4b95 launched 05:51 PT;
     - N095(a) upper tail in R^m, m ≥ 3: speed R for Bargmann–Fock and the analytic class, large components at speed R^{m/(m−1)}
-      expected, via the face recursion of the Kostlan upper tail (bc-5f99e869, `targets/rm-upper-tail/`, due 08:30 PT);
+      expected, via the face recursion of the Kostlan upper tail (bc-5f99e869, `targets/rm-upper-tail/`, due 08:30 PT): constructor A
+      DONE 05:57 PT (md5 57cfd6d7…, 490 lines), PROVED — Theorem U (speed R, Bargmann–Fock and every q ∈ 𝒜_m, β > m), Theorem L
+      (diameter ≥ δ, speed R^{m/(m−1)}), Proposition 4.3 (joint tails ∏e^{−cκ^{1/k}} on separated k-faces; Taylor–Cauchy in the
+      tube), Corollary 2S(a) (two-sided at speed R for Bargmann–Fock and |K| ≤ e^{−b|x|^α}, α ≥ m/(m−1), with BMR20 Cor. 1.6);
+      speed R^m conditional on (OBT_k). Hostile audit A bc-4a8a12b2 and blind A (level 1, claims V1–V5, brief
+      `blind_statements_A.md`) bc-61f4e6e8 launched 06:00 PT. Sheet-item number clash with `rm-lower-tail` (both propose (11));
     - eighth-pass planner (bc-83e49025, `targets/EIGHTH_PASS_CANDIDATES.md`): DONE 05:21 PT (md5 64c85a57…, 323 lines), five
       candidates; all five launched 05:36 PT (neutral prompts, same-VM workers):
       - rank 1, N094: Var N(f_L) ≥ c L^m for the trigonometric ensembles (cube and ball) on T^m, m ≥ 2, by smooth band-limited

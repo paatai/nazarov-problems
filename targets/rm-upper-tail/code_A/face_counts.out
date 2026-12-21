@@ -1,0 +1,5 @@
+m=2: facet multiplicity (m-l)2^(m-1-l), facets of a cube through a k-face = m-k, centres determine faces: OK
+m=3: facet multiplicity (m-l)2^(m-1-l), facets of a cube through a k-face = m-k, centres determine faces: OK
+m=4: facet multiplicity (m-l)2^(m-1-l), facets of a cube through a k-face = m-k, centres determine faces: OK
+m=5: facet multiplicity (m-l)2^(m-1-l), facets of a cube through a k-face = m-k, centres determine faces: OK
+binom(n+k-1,k-1) <= (n+1)^(k-1) for k<=7, n<60: OK

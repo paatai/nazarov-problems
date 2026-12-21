@@ -1642,3 +1642,7 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   q*W in every m ≥ 2 and at every level (β > m, three L² derivatives), optimality for Bargmann–Fock, ν(ℓ) ∈ (0, C(q)], and
   sharpness of β > m (Proposition D). AUDIT.md started; hostile audit A (bc-5a94a7f4) and blind A (bc-2abe4b95, level 1, claims
   T1–T7) launched.
+- 2026-12-21 06:00 PT — N095(a) in ℝ^m, upper tail (`targets/rm-upper-tail/`): constructor A (bc-5f99e869) DONE 05:57 PT, PROVED: Theorem U (speed R,
+  Bargmann–Fock and the tube class 𝒜_m, m ≥ 3), Theorem L (diameter ≥ δ, speed R^{m/(m−1)}), Corollary 2S(a) (two-sided at speed R for
+  Bargmann–Fock, with BMR20's lower tail); speed R^m conditional on joint k-face tails. AUDIT.md started; hostile audit A (bc-4a8a12b2)
+  and blind A (bc-61f4e6e8, level 1, claims V1–V5) launched.
