@@ -117,3 +117,19 @@ The coordinator checked Lemmas 2.1, 2.2 and 2.4(c) line by line and found no gap
 - New and unaudited: an unconditional O(L²) upper bound for the golden rings (via Mestel–Verschueren). It is a side remark
   about the conditional construction and will not be recorded on the sheet.
 - The auditor's confirmation of F1–F4 is requested after hostile audit C.
+
+## Blind reconstruction B2 of the unconditional claims (2026-12-20 22:51 PT)
+Fresh blind reconstructor, statements-only brief `blind_statements_B2.md`: `blind_reconstruction_B2.md` (md5 34c11ca6…, 345 lines).
+Code in `code_blind_B2/`: exact rational dynamic programming, 50-digit dynamic programming and brute force agree.
+
+**Verdicts.** U1, U2(a), U2(b), U2(c), U3(a), U3(b) and U3(c) are all VALID. Nothing is NOT RECONSTRUCTED.
+- U1 holds for every τ: I_τ(β^{(q)}) = τ^{−1}2^{s(q−1)}.
+- U2(b) needs a lower bound on λ. There is an exact counterexample to the inequality at λ = 6/5; this affects neither λ = 3
+  nor U3.
+- U3 was checked against `def:ckl` exactly. The explicit c = 1/(2 log² 6) is valid for all p ≥ 1.
+
+Literature: no separated planar configuration with super-polynomial I_τ, and nothing settling `prob:ckl`. One automatic
+search summary claimed Andrievskii–Nazarov contains a concentric-circle counterexample; checked against the arXiv text,
+the claim is false.
+
+Awaiting hostile audit C of the same proof (blind B's §§1–5).

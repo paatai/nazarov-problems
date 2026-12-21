@@ -1,0 +1,17 @@
+Part A: 120 random cases (lam >= 3, L*N <= 15) by brute force: (a),(b),(c) hold; min log-margin in (b) = -3.109e-15; max |brute - DP| = 5.3e-15
+Part B: 486 cases (N<=8, L in 2,4,6, lam in 3,4,7; beta, roots of unity, random) by 50-digit DP: (a),(b),(c) hold; min log-margin in (b) = -6.308e-49
+Part C: 60 exact cases (Pythagorean w, lam in 3, 7/2, 4, 5, L<=4): (b),(c) hold exactly
+Part D: 150 random cases with 1 < lam < 3: (a),(c) hold; inequality (b) violated in 2 cases
+   most negative log-margin of (b): -0.4196 at N=3, L=3, lam=1.2, w angles/(2pi) = [0.95, 0.8458, 0.102]
+   exact w=(0,1,-1), lam=2, L=2: I_1(Y)^2 = 4, [(1-1/lam)^(L-1) I_1(w)^L]^2 = 4, (b) holds; optimal sequence [0, 1, 2, 4]
+   exact w=(0,1,-1), lam=2, L=3: I_1(Y)^2 = 4, [(1-1/lam)^(L-1) I_1(w)^L]^2 = 4, (b) holds; optimal sequence [0, 1, 2, 4, 6]
+   exact w=(0,1,-1), lam=5/2, L=2: I_1(Y)^2 = 144/25, [(1-1/lam)^(L-1) I_1(w)^L]^2 = 144/25, (b) holds; optimal sequence [0, 1, 2, 4]
+   exact w=(0,1,-1), lam=5/2, L=3: I_1(Y)^2 = 5184/625, [(1-1/lam)^(L-1) I_1(w)^L]^2 = 5184/625, (b) holds; optimal sequence [0, 1, 2, 4, 6]
+   exact w=(0,1,-1), lam=3, L=2: I_1(Y)^2 = 64/9, [(1-1/lam)^(L-1) I_1(w)^L]^2 = 64/9, (b) holds; optimal sequence [0, 1, 2, 4]
+   exact w=(0,1,-1), lam=3, L=3: I_1(Y)^2 = 1024/81, [(1-1/lam)^(L-1) I_1(w)^L]^2 = 1024/81, (b) holds; optimal sequence [0, 1, 2, 4, 6]
+Part F: exact w=(0, (7-24i)/25, (-7-24i)/25, (4-3i)/5), lam=6/5, L=3: I_1(Y)^2 / [(1-1/lam)^(L-1) I_1(w)^L]^2 = 286049569/1008189504 = 0.283726 < 1; optimal sequence for Y: [0, 1, 4, 7, 8, 9] (blocks end at 3, 6, 9)
+Part G: lam=3/2: 400 exact random cases (N<=3, L<=3), failures of (b): 0, min ratio^2 = 1.000000
+Part G: lam=2: 400 exact random cases (N<=3, L<=3), failures of (b): 0, min ratio^2 = 1.000000
+Part G: lam=5/2: 400 exact random cases (N<=3, L<=3), failures of (b): 0, min ratio^2 = 1.000000
+Part G: lam=14/5: 400 exact random cases (N<=3, L<=3), failures of (b): 0, min ratio^2 = 1.000000
+U2 checks finished in 4.3 s
