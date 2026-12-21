@@ -100,6 +100,17 @@ Status at 2026-12-21 02:58 PT:
     ∫q, Var N_⋆ ≥ cR^d at every level for level-set and excursion-set components in cubes; σ² > 0 in BMM25 Theorem 3 for C⁴
     kernels (BMM25 Question 1 for this class). New for ∫q = 0; known for ∫q ≠ 0 when β > 9d, partly in d = 2. Hostile audit A
     (F1 citation scope; R1–R7 optional) and blind A (P1, P2 VALID by a different mechanism) both passed.
+  - N095(a) in every dimension and at every level, half (stronger) (2026-12-21 06:24 PT; `targets/rm-lower-tail/`, recorded_commit
+    c58c49a4, item (11)): for q*W on R^m, m ≥ 2, with three L² derivatives and decay β > m, the lower tail at speed R^m at every level ℓ;
+    ν(ℓ) exists with 0 < ν(ℓ) < ∞; β > m is sharp; the speed is optimal for Bargmann–Fock. New as far as we can tell when the
+    covariance is not compactly supported (folklore for finite range: RV19/BMR20 block argument). Hostile audit A (all VALID; F1
+    novelty framing, F2 wording) and blind A (T1–T6 VALID) both passed.
+  - N196 two-ended groups, half (stronger) (2026-12-21 06:32 PT; `targets/fiid-matchings/` constructor E, recorded_commit PENDING,
+    item (6)): for Γ/Δ ≅ Z, the slabs have perfect matchings for all large lengths iff |Δ| is even and some π(s) is even (P = all
+    lengths if ⟨S∩Δ⟩ is even; P ⊆ 2Z otherwise); range-one formula; hence a Cayley graph of a two-ended group has an FIID perfect
+    matching iff the group is not Z ⋉ Δ with |Δ| odd, for every S, and then every free Borel action has a Borel perfect matching.
+    New for non-abelian Γ with non-bipartite S (bipartite: BKS; abelian: Weilacher Thm 2). Hostile audit E (F1–F5, version 4
+    confirmed) and blind E (level 1, then level 2 from the lemma statements: everything VALID, case B′ included) both passed.
 - In flight:
   - Sixth pass (`targets/SIXTH_PASS_CANDIDATES.md`, launched 2026-12-21 00:31 PT), four constructors:
     - N094 follow-up, the trigonometric ensemble on T^m (bc-644584fa, `targets/trig-variance/`): VERIFIED 2026-12-21 03:25 PT
@@ -133,7 +144,9 @@ Status at 2026-12-21 02:58 PT:
       "version 4" (04:49 PT, md5 49220995…, commit d35c4274), CONFIRMED by the auditor 04:51 PT. Blind E level 1 FINAL 06:05 PT
       (md5 dc3885d4…): X1(i), X1(iii), "only if", X2 VALID; X1(ii), X3, X4 NOT RECONSTRUCTED only in case B′ (S ∩ Δ = ∅ and no
       even π-value coprime to an odd one); nothing INVALID. Level 2 (brief `blind_statements_E2.md`: Lemmas 1–8 and Steps 1–4 of
-      Theorem 9(ii), statements only) sent to the same blind 06:08 PT; verdict waits for `blind_reconstruction_E2.md`;
+      Theorem 9(ii), statements only) sent to the same blind 06:08 PT. Blind E level 2 FINAL 06:21 PT (md5 63679444…): L1–L8 and
+      Steps 1–4 VALID with its own proofs; X1(ii), X3, X4 VALID in full, case B′ included. VERIFIED 06:32 PT → recorded above
+      (item (6)); target closed;
     - rank 2, N095(b) upper tail for Kostlan (m = 2 at speed √n; large components at full speed for all m), launched
       2026-12-21 02:40 PT (bc-af724f07, `targets/kostlan-upper-tail/`): constructor A DONE 03:36 PT, PARTIAL — Theorems A₊ (m = 2,
       speed √n), B′_K (m = 2, large components, speed n), C (every m ≥ 2, speed √n), B″ (m ≥ 3, large components, speed
@@ -149,7 +162,9 @@ Status at 2026-12-21 02:58 PT:
       N^> − N^< = χ(E_R) − P_R, Morse formula, Kac–Rice Var χ_int ≤ R³), Corollary C′ (BMM's N_ES, N_LS on boxes/rectangles),
       Theorem D (lower tail of N_ℓ and N^>_ℓ at speed R, exponent ε⁸), Proposition O (obstruction), Proposition R ((a) ⟺
       concentration of χ_int); (a) for N_ℓ open (Lemmas χ, U, M_ℓ). Hostile audit A bc-9fd207ed and blind A (level 1, claims
-      L1–L6, brief `blind_statements_A.md`) bc-4ac6b6fb launched 05:48 PT;
+      L1–L6, brief `blind_statements_A.md`) bc-4ac6b6fb launched 05:48 PT. Hostile audit A FINAL 06:19 PT (md5 be96bc14…): no item
+      INVALID; F1 (attribution: DST24, arXiv:2406.01725, has Lemma K's ingredient for squares) and R1–R5 (minor) sent to the
+      constructor before 06:27 PT for version 2; the verdict waits for blind A;
     - rank 5, N095(a): upper tail at speed R and large components at speed R² for analytic q*W (q holomorphic in a tube,
       decay β > 2) (bc-0b578ce3, `targets/analytic-upper-tail/`, launched 2026-12-21 03:13 PT): constructor A DONE 03:55 PT, all
       [proved] — Theorems AU (speed R), AL (large components, speed R²), Corollary AC (two-sided, speed R) for the class 𝒜
@@ -197,16 +212,28 @@ Status at 2026-12-21 02:58 PT:
         `targets/trig-variance-lower/`, due 09:30 PT);
       - rank 2, N095(b): lower tail at speed L^m for the trigonometric ensembles (m = 2 first), by a smooth spectral split
         f_L = f_χ + r with f_χ a q*W field on the flat torus of side 2πL, plus Plancherel–Pólya for r (bc-b8691219,
-        `targets/trig-lower-tail/`, due 09:30 PT);
+        `targets/trig-lower-tail/`, due 09:30 PT): constructor A DONE 06:20 PT (md5 711c5bd4…, 749 lines), PROVED — Theorem A
+        (speed L^m, every m ≥ 2, cube and ball), Theorem B (speed L^m optimal). Hostile audit A bc-9817fdc6 and blind A (level 1,
+        claims Y1–Y4, brief `blind_statements_A.md`) bc-2a0ca797 launched 06:30 PT;
       - rank 3, N095(b): upper tail at speed L and large components at speed L^2 (m = 2) or L^{m/(m−1)} (m ≥ 3) for the
-        trigonometric ensembles (bc-d873605b, `targets/trig-upper-tail/`, due 10:00 PT);
+        trigonometric ensembles (bc-d873605b, `targets/trig-upper-tail/`, due 10:00 PT): constructor A DONE 06:20 PT (md5
+        9e7f096c…, 409 lines), PROVED — Theorem A (speed L, every m ≥ 2, cube and ball), Theorem B (N^{≥δ}, speed L^{m/(m−1)}); B⁺
+        (speed L^m for m ≥ 3) conditional on Lemma U_T^{(k)}. Hostile audit A bc-2aa6367e and blind A (level 1, claims Z1–Z4)
+        bc-dbff938c launched 06:30 PT. Both trig targets proposed item (11), which is now taken: renumber when recorded;
       - rank 4, N094: Var N_d ≍ d^{m/2} for every real algebraic (Kodaira) ensemble, transplanting both Kostlan bounds via
         Bergman-kernel asymptotics (bc-a30cd328, `targets/algebraic-variance/`, due 10:30 PT);
       - rank 5 (grade B), N094: the limit of n^{−m/2} Var N for Kostlan and a CLT, by the BMM24 martingale method; obstruction
         report if uniform stabilization does not close (bc-2dba8c15, `targets/kostlan-variance-limit/`, due 11:00 PT).
-  - Ninth pass: planner launched 06:02 PT (bc-81fbcffc, `targets/NINTH_PASS_CANDIDATES.md`, due about 06:35 PT); unblocked candidates
-    to evaluate first: the N225 long-range extension (d/2 < β ≤ d) of the white-noise positivity, and N196 lemma O2 (remaining
-    tricosm/hexacosm generating sets).
+  - Ninth pass: planner (bc-81fbcffc) DONE 06:24 PT (`targets/NINTH_PASS_CANDIDATES.md`, md5 6c000c31…, 295 lines), five candidates.
+    Four constructors launched by 06:30 PT (same VM):
+    - rank 1, N225 long-range white-noise positivity (d/2 < β ≤ d; derivative bumps) (bc-2cdbde13, `targets/whitenoise-longrange/`,
+      due 10:00 PT); rank 5 (the ball version) is folded into it;
+    - rank 2, N196 lemma O2: hexacosm (w,2) with w ∉ (I+ρ)Z², then the tricosm set {(e₁t³)^{±1}, (t⁴)^{±1}} (bc-1b38f570,
+      `targets/fiid-o2/`, due 10:30 PT);
+    - rank 3, N095(b) lower tail at speed d^{m/2} for real algebraic (Kodaira) ensembles (bc-fed0662f, `targets/kodaira-lower-tail/`,
+      due 10:30 PT);
+    - rank 4, N196 flat mapping tori Z^n ⋊_ρ Z with ρ of finite order and det(I−ρ) odd (bc-4fcf4f7a, `targets/fiid-mapping-tori/`,
+      due 10:30 PT).
   - N095(b), odd-n optimality (claim K5): VERIFIED 2026-12-21 03:08 PT (hostile A2 bc-009f636f + blind B bc-7a5e5959) →
     recorded above.
   - Paper revision 2 of `paper/nonsmooth-decay/` (bc-807e24b9): DONE 2026-12-21 02:57 PT (25 pp.; main.tex md5 2b1badbd…, main.pdf

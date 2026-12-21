@@ -433,3 +433,55 @@ audit only.
 1–8 and Steps 1–4 of Theorem 9(ii). It was sent to the same blind (bc-d4712279), which writes `blind_reconstruction_E2.md`. The
 coordinator verdict on constructor E waits for level 2. If level 2 does not close case B′, only the parts both checks pass will be
 recorded.
+
+## Blind reconstruction E, level 2 (bc-d4712279; final 2026-12-21 06:21 PT)
+`blind_reconstruction_E2.md` (md5 63679444…, 248 lines), with `code_blind_E/check_ge_l2.py` and `code_blind_E/check_lemmas_l2.py`. The
+brief `blind_statements_E2.md` gave the statements, without proofs, of constructor E's Lemmas 1–8 (as L1–L8) and of Steps 1–4 of
+Theorem 9(ii). At level 2 the blind opened only the brief, its own level-1 file and code, and the claims section of the level-1 brief.
+It did not open constructor E, the hostile audit, this file, STATE, PROGRESS or the git history (reading record in its file).
+
+**Verdicts:**
+- L1–L8, Steps 1–4 and [ℓ*, ∞) ⊆ P: VALID, with the blind's own proofs.
+  - L5 (splitting) is the step its level-1 file lacked; the proof uses Tutte–Berge and a level translation.
+  - L6 and L7 are proved by double counting and by subadditivity.
+- X1(ii) (Theorem 9(ii)): **VALID in full, including case B′**. In case B′, S∩Δ = ∅ and the step S₀ = ∅ of Step 4 uses only that
+  π(S) contains an even number (L8(b)), never coprimality. Clusters with one vertex per level are handled by L5 and the counting
+  bound (C3).
+- The gcd statement, both directions: VALID.
+- X3 (Corollary 11) and X4 (Corollary 12): **VALID in full**. The bipartite sub-case (every π(s) odd) cites BKS Lemma 9.1(ii), as
+  constructor E does; the hostile audit checked that proof line by line (audit §7.3).
+- X5 is unchanged from level 1: new as far as we can tell, except abelian Γ (Weilacher) and the bipartite case (BKS).
+
+**Numerics (evidence only):**
+- `check_ge_l2.py`: 302 instances, 15 of them in case B′, and 1033 slabs without a perfect matching. It checks the
+  Gallai–Edmonds structure L3(a)–(d), the double count behind (C1), the budget 2σ_Q and L5, with 0 violations.
+- `check_lemmas_l2.py`: 268 sets Q and 15083 sets J, checking L7, L8 and the progression claim of Step 1, with 0 violations.
+
+**Weakest points, by its own account:**
+- L5, on which case B′ hinges; it was checked twice by hand and the numerics agree;
+- the BKS citation in the bipartite sub-case;
+- standard results cited rather than reproved: Gallai–Edmonds, Tutte–Berge, Scott–Wall and Kechris–Solecki–Todorcevic;
+- ℓ* is astronomically large, so the numerics test the lemmas and not the conclusion near ℓ*.
+
+## Coordinator verdict on constructor E (2026-12-21 06:32 PT)
+**VERIFIED: Theorem 9 (i)–(iii) and the gcd criterion, Corollary 10 (range one), Corollary 11 (question (a) for two-ended groups:
+an FIID perfect matching iff Γ is not Z ⋉ Δ with |Δ| odd, for every S) and Corollary 12 (Borel version).**
+
+**Hostile audit E:** no item INVALID; fixes F1–F5 applied in version 4 (md5 49220995…) and confirmed at 04:51 PT.
+
+**Blind reconstruction E:**
+- Level 1 gave X1(i), X1(iii), X2 and the "only if" halves VALID, and X1(ii) VALID outside case B′.
+- Level 2 gave everything VALID in full, including case B′. Its own proofs cover every step except the bipartite sub-case of
+  Corollaries 11–12, where both the constructor and the blind cite BKS Lemma 9.1(ii), checked line by line by the hostile auditor.
+
+Both checks pass.
+
+**Recorded on the N196 sheet as item (6):**
+- Statements (a)–(e), following the hostile auditor's accepted text (§11 of its file) and version 4.
+- The header and the Answer box now say that two-ended groups are settled.
+- The "complete characterisation for two-ended groups" was removed from "Still open".
+- Credit: new as far as we can tell for non-abelian Γ with non-bipartite Cayley graphs. Credited as known before: BKS (bipartite
+  case), Weilacher Thm 2 (abelian case) and Cor. 2 (class-1 part in Δ), and Grebík–Rozhoň (the Borel statement also follows from
+  the FIID one through their theorem).
+
+**Not recorded** (passed only one check): the blind's stronger form of X2 (all ℓ, not only odd ℓ) and the constructor's numerics.

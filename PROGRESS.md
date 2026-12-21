@@ -1664,3 +1664,25 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   fields with three L² derivatives and decay β > m have the lower tail at speed R^m; β > m is sharp; the speed is optimal for
   Bargmann–Fock. New as far as we can tell when the covariance is not compactly supported; folklore for finite range. The planar
   item (1) credit now carries the same caveat (flagged for the paper in the final rebuild). N095 stays half.
+- 2026-12-21 06:33 PT — Five workers finished at 06:19–06:24 PT, all processed.
+  - Two constructors are done; each now has a hostile audit and a level-1 blind (launched 06:30 PT):
+    - N095(b) trigonometric lower tail (`targets/trig-lower-tail/`), PROVED: speed L^m for every m ≥ 2, cube and ball, and
+      optimality. Hostile audit bc-9817fdc6; blind bc-2a0ca797 (claims Y1–Y4).
+    - N095(b) trigonometric upper tail (`targets/trig-upper-tail/`), PROVED: speed L, and speed L^{m/(m−1)} for components of
+      diameter ≥ δ/L. Hostile audit bc-2aa6367e; blind bc-dbff938c (claims Z1–Z4).
+  - N225 plane wave at ℓ ≠ 0: hostile audit A is final, with no item INVALID. One attribution fix (Di Bernardino–Shevchenko–Todino
+    already have Lemma K's ingredient for squares) and five minor ones were sent to the constructor for version 2. The verdict
+    waits for blind A.
+  - Ninth-pass planner done (`targets/NINTH_PASS_CANDIDATES.md`). Four constructors launched:
+    - N225 long-range white-noise positivity (`targets/whitenoise-longrange/`);
+    - N196 lemma O2 (`targets/fiid-o2/`);
+    - N095(b) lower tail for real algebraic ensembles (`targets/kodaira-lower-tail/`);
+    - N196 flat mapping tori with det(I−ρ) odd (`targets/fiid-mapping-tori/`).
+- 2026-12-21 06:32 PT — **N196 two-ended groups VERIFIED (sheet item (6)).**
+  - Blind E at level 2 (from the statements of the constructor's lemmas, without proofs) proved everything, including case B′,
+    which level 1 had left open. The hostile audit had passed version 4 at 04:51 PT.
+  - Recorded: for Γ/Δ ≅ Z, the slabs have perfect matchings for all large lengths iff |Δ| is even and some generator has even
+    level. Hence a Cayley graph of a two-ended group has an FIID perfect matching iff the group is not Z ⋉ Δ with |Δ| odd,
+    whatever the generating set, and then every free Borel action has a Borel perfect matching.
+  - New as far as we can tell for non-abelian groups with non-bipartite Cayley graphs (bipartite: BKS; abelian: Weilacher).
+  - The "complete characterisation for two-ended groups" is removed from the open list. N196 stays half.
