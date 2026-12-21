@@ -2075,3 +2075,11 @@ following one (problems.yaml, README).
   (the L¹ bound by smoothing, finite propagation speed and Hörmander's cluster bound; sharpness on spheres by Darboux's formula);
   the novelty of the variance bound is confirmed; that the L¹ bound itself is classical on every closed manifold could not be
   certified from a primary source (Colzani–Travaglini 1991 not obtainable). Waiting for the hostile audit.
+- 2026-12-21 12:16 PT — **N180: a Dini modulus of DG forces C¹ solutions for every A, sent to checks.** The constructor for
+  `dini-threshold` (twelfth-pass reserve) proves that if DG is Dini continuous on bounded sets (and sup‖DG‖ ≤ γ < 1), every bounded
+  weak solution is C¹, with an explicit modulus, for every bounded self-adjoint A. The key is an exact identity for the kernel of
+  the frozen operator, K′(t)A = −K(t)(I − P_0), which gives an interior estimate that does not see A; an L² Campanato iteration then
+  closes with the Dini sum. Also: the α-Hölder endpoint left open in item (vii); Lipschitz solutions with no modulus when DG(x(t))
+  commutes with A; example (v) has modulus of exact order (log 1/r)^{−1/2} at its singular point, so the Lipschitz question is open
+  only for (log 1/r)^{−β}, 1/2 < β ≤ 1. The square-Dini conjecture is not claimed: the natural frozen square-function bound that
+  would give it is false (a Hilbert-type coupling of well-separated scales). Hostile audit and blind reconstruction launched.

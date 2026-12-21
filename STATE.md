@@ -363,6 +363,11 @@ Status at 2026-12-21 12:00 PT:
     three short grade-A candidates, constructors to deliver by about 13:30 PT). Twelfth-pass reserve R1 launched at the same
     time as its own target: N180, a Dini modulus of DG forces C¹ solutions for every A, stretch the square-Dini conjecture B6
     (constructor bc-e50a70df, `targets/dini-threshold/`, grade B, due about 13:15 PT).
+    Constructor A DONE 12:11 PT (md5 80dc4590…, 773 lines): PROVED Theorem D (Dini modulus of DG ⇒ C¹ solutions, any A; identity
+    K′A = −K(I−P_0), interior estimate uniform in A, L² Campanato iteration), Corollary D′ (α-Hölder endpoint of (vii)), Cm (commuting
+    ⇒ Lipschitz, no modulus), S (example (v): no Dini modulus along the curve, exact order (log 1/r)^{−1/2}); B6 NOT CLAIMED (Lemma W
+    proved false, Proposition WF). Fresh hostile audit A bc-14742999 and blind A (level 1, claims P1–P7) bc-2e832ca7 launched
+    12:16 PT, due about 13:45 PT.
     Planner DONE 11:37 PT, `targets/THIRTEENTH_PASS_CANDIDATES.md` (md5 0d563156…, 459 lines; it ran one read-only git status,
     nothing else). Two candidates, both in the nodal block. Constructors launched 11:40 PT (same VM):
       - rank 1, N225: Theorem M — Morse inequalities ν_ES(ℓ) − ν_ES(ℓ+δ) ≥ ∫(p_d − p_{d−1}) (and with −p_0 for ν_LS), the
