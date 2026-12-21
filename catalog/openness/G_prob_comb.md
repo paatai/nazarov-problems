@@ -35,7 +35,7 @@
 - Statement: For α = r + 1 ∈ ℕ and f : [0,1] → [δ, 1−δ] with f^{(r)} in the Zygmund class, are there consistent Bernstein-positive approximations g_n ≤ f ≤ h_n (the conditions of Holtz–Nazarov–Peres) with h_n − g_n ≤ C Δ_n(x)^{α}, Δ_n(x) = max{√(x(1−x)/n), 1/n}, i.e. a factory with P_p(N > n) ≤ C Δ_n(p)^α?
 - Status: PARTIALLY SOLVED. The uniform-in-p version is now characterized for all exponents, including integers. The boundary-adapted envelope Δ_n^α in the integer case is still open.
 - Evidence:
-  - J. Taylor, "Dice enterprises and polynomial approximation: uniform query tails", arXiv:2610.38964 (28 Oct 2026, unrefereed).
+  - J. Taylor, "Dice enterprises and polynomial approximation: uniform query tails", arXiv:2610.38964 (28 Oct 2026, unrefereed; AI assistance disclosed, so not counted as established literature under the policy; noted in the re-check of 2026-12-20).
     - For continuous f with values in (0,1) and every q > 0: some factory has sup_p P_p(N > n) = O(n^{−q}) iff E_k(f) = O(k^{−2q}), where E_k is the error of best uniform polynomial approximation. An oblivious factory attains the bound, and the result extends to dice on simplices.
     - Since f^{(r)} Zygmund implies E_k(f) = O(k^{−(r+1)}), this gives the integer case with the uniform envelope O(n^{−α/2}). That equals Δ_n^α only away from the endpoints; HNP's envelope requires O(n^{−α}) at p ∈ {0, 1}.
     - Taylor says so himself: HNP's envelope "requires faster decay near the endpoints than a uniform power-tail bound". He also counts only input tosses, not fair-coin flips.

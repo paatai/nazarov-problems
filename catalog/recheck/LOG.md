@@ -141,6 +141,8 @@ problem as stated; the outcome of that check is recorded below. Times are Pacifi
 - N202 (batch H2): a formalization-only claim of the full Global Attractor Conjecture (Shah–Guo, Nov 2026, Lean 4; AI-written,
   unrefereed, resting on an AI-generated persistence proof) and AI-assisted claims for special classes (Liu–Huang, Lv–Ni–Wang–He,
   Wiuf, Fischetti) recorded. Status stays UNCLEAR.
+- N186 (batch H1, applied 20:47): Taylor's arXiv:2610.38964, on which the sheet's two-sided uniform tail bounds rest, discloses AI
+  assistance; sheet, `problems.yaml` and `G_prob_comb.md` now say so, and the refereed basis (HNP, Theorem 8) is named.
 - Dates: report dates written in UTC (Dec 21) were changed to the Pacific date (Dec 20) in this log, the batch reports and the sheets.
   All 33 sheets rebuilt in this run were rebuilt again in Pacific time so that their "Status as of" line shows December 20; the
   Grok Build sentence was added to the rebuilt sheets with our proofs that lacked it (N031, N032, N047, N230, N234; also N205, N215).

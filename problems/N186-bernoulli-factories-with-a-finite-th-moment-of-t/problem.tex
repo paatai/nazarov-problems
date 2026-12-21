@@ -76,12 +76,12 @@ and
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
 \item \textbf{What the source gives.} By \cite[Theorem~8]{HNP}, if $f\in C^\beta[0,1]$ with $\beta\notin\N$ and $f$ takes values in $(0,1)$, then $\P_p(N>n)=O(\Delta_n(p)^\beta)$ uniformly on $[0,1]$, i.e.\ $O(n^{-\beta/2})$ for interior $p$ and $O(n^{-\beta})$ at $p\in\{0,1\}$. Since $\Delta_n\le n^{-1/2}$, this gives $\sup_p\E_p(N^\alpha)<\infty$ as soon as $\beta>2\alpha$. Nothing sharper is proved there, and the necessity half of Theorem~8 gives no sharp moment criterion.
-\item \textbf{Uniform version, two-sided bounds (unrefereed preprint).} J.~Taylor \cite{Tay}, Theorem~1.1: for continuous $f:[0,1]\to(0,1)$ and $q>0$, some factory has $\sup_p\P_p(N>n)=O(n^{-q})$ iff $E_k(f)=O(k^{-2q})$, where $E_k(f)$ is the error of best uniform approximation of $f$ by polynomials of degree $\le k$. Combined with Markov's inequality, this shows that the class of $f$ with $\sup_p\E_pN^\alpha<\infty$
+\item \textbf{Uniform version, two-sided bounds (AI-assisted unrefereed preprint).} J.~Taylor \cite{Tay}, Theorem~1.1: for continuous $f:[0,1]\to(0,1)$ and $q>0$, some factory has $\sup_p\P_p(N>n)=O(n^{-q})$ iff $E_k(f)=O(k^{-2q})$, where $E_k(f)$ is the error of best uniform approximation of $f$ by polynomials of degree $\le k$. Combined with Markov's inequality, this shows that the class of $f$ with $\sup_p\E_pN^\alpha<\infty$
 \begin{itemize}
 \item contains every $f$ with $E_k(f)=O(k^{-2q})$ for some $q>\alpha$;
 \item is contained in $\{f: E_k(f)=O(k^{-2\alpha})\}$, because $\sup_p\E_pN^\alpha<\infty$ implies $\sup_p\P_p(N>n)\le Cn^{-\alpha}$.
 \end{itemize}
-Taylor's $N$ counts tosses of the input coin only, whereas \cite{HNP} count rounds containing one input toss and one fair-coin toss.
+Taylor's $N$ counts tosses of the input coin only, whereas \cite{HNP} count rounds containing one input toss and one fair-coin toss. The preprint discloses that AI tools were used ``for mathematical exploration, proof development, literature review, and manuscript editing'' (the author takes responsibility), so under the project's policy these two-sided bounds are not counted as established literature; the refereed basis remains \cite[Theorem~8]{HNP}.
 \item \textbf{Earlier related question.} S.~Nacu and Y.~Peres \cite{NP} (before \cite{HNP}): their Proposition~22 relates uniformly bounded $k$-th moments with uniform tails to $C^k$ smoothness, and their Question~3 asks whether this is an equivalence.
 \item \emph{Claimed solution (why UNCLEAR).} C.~D.~Long \cite{Lon} (Hexagon preprint, 12~December 2026), written in response to our manuscript of 8~December 2026 (Section~\emph{Our progress}), claims a characterization of the moment budgets attainable by adaptive factories ``through inequalities on finitely many target values''. Among its claims: a pointwise necessary condition for every $\alpha>0$, by which the cusp $\frac12+c|x-\frac12|^{2\alpha}$ fails (P) for every non-integer $\alpha$; the ``only if'' half of the local characterization conjectured in Section~\emph{Our progress} for $0<\alpha<1$, on all of $[0,1]$; and counterexamples showing that this half fails for $\alpha\ge1$ and that the ``if'' half fails for every $\alpha>0$. The record of \cite{Lon} declares the text primarily AI-generated, with independent review of the proofs pending; it is unrefereed. Under our literature policy the problem is therefore UNCLEAR.
 \item \emph{Lean archive (automated, unrefereed).} The archive \cite{TT} (October 2026) states, for adaptive factories with auxiliary randomness, that a one-sided power singularity of non-integer order $\beta$ at an interior point $p_0$ forces $\E_{p_0}N^{\beta/2}=\infty$. If correct, this gives the failure of (P) for the cusp whenever $2\alpha\notin\N$. We did not compile it.
@@ -203,7 +203,7 @@ cusp for $2\alpha\notin\N$ also in \cite{TT}.
 The proofs in this section were generated using Grok Bot using Grok Build.
 
 {\raggedright
-Audit record: \texttt{targets/factory-moments/AUDIT.md} (first pass, 8~December 2026; second pass, 20--21~December 2026).\\
+Audit record: \texttt{targets/factory-moments/AUDIT.md} (first pass, 8~December 2026; second pass, 20~December 2026).\\
 Paper: Curated by Paata Ivanisvili, \emph{Finite moments of the number of tosses in Bernoulli factories: the Besov condition is sufficient but not
 necessary} (\texttt{paper/factory-moments/main.pdf}, 18~pp.; paper final, passed two independent paper audits; it covers items (1)--(4)).\par}
 
@@ -212,7 +212,7 @@ necessary} (\texttt{paper/factory-moments/main.pdf}, 18~pp.; paper final, passed
 \bibitem{NP} S.~Nacu, Y.~Peres, \emph{Fast simulation of new coins from old}, Ann.\ Appl.\ Probab.\ \textbf{15} (2005), no.~1A, 93--115; arXiv:math/0309222.
 \bibitem{DL} R.~A.~DeVore, G.~G.~Lorentz, \emph{Constructive Approximation}, Grundlehren Math.\ Wiss.\ 303, Springer, Berlin, 1993.
 \bibitem{DT} Z.~Ditzian, V.~Totik, \emph{Moduli of Smoothness}, Springer Series in Computational Mathematics~9, Springer, New York, 1987.
-\bibitem{Tay} J.~Taylor, \emph{Dice enterprises and polynomial approximation: uniform query tails}, arXiv:2610.38964 (28 Oct 2026), unrefereed preprint.
+\bibitem{Tay} J.~Taylor, \emph{Dice enterprises and polynomial approximation: uniform query tails}, arXiv:2610.38964 (28 Oct 2026), unrefereed preprint; AI assistance disclosed.
 \bibitem{Lon} C.~D.~Long, \emph{Stopping-time moments of Bernoulli factories}, Hexagon preprint 2612.01357v1 (12 Dec 2026),
 \url{https://hexagonmath.org/abs/2612.01357v1}; primarily AI-generated text, independent review of the proofs pending, unrefereed.
 \bibitem{TT} Public Lean source archive \texttt{trureturing}, files \texttt{BernoulliCommonEndpointCharge.lean} and

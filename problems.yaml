@@ -4242,7 +4242,7 @@ problems:
   - label: C. D. Long, Hexagon preprint 2612.01357v1 (12 Dec 2026; primarily AI-generated, unrefereed); claims a characterization of the attainable moment budgets and that the conjectured local characterization fails
     url: https://hexagonmath.org/abs/2612.01357v1
     locator: Abstract; Thms 2.1, 2.2, 2.5; Prop. 2.4
-  - label: J. Taylor, arXiv:2610.38964 (unrefereed 2026 preprint); uniform-tail characterization, giving two-sided bounds on the class with sup_p E_p N^α < ∞
+  - label: J. Taylor, arXiv:2610.38964 (unrefereed 2026 preprint; AI assistance disclosed); uniform-tail characterization, giving two-sided bounds on the class with sup_p E_p N^α < ∞
     url: https://arxiv.org/abs/2610.38964
     locator: Thm 1.1 with Markov's inequality
   - label: S. Nacu, Y. Peres, Ann. Appl. Probab. 15 (2005); relates bounded moments to C^k smoothness and asks if this is an equivalence
