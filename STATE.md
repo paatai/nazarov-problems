@@ -210,6 +210,11 @@ Status at 2026-12-21 02:58 PT:
       tube), Corollary 2S(a) (two-sided at speed R for Bargmann–Fock and |K| ≤ e^{−b|x|^α}, α ≥ m/(m−1), with BMR20 Cor. 1.6);
       speed R^m conditional on (OBT_k). Hostile audit A bc-4a8a12b2 and blind A (level 1, claims V1–V5, brief
       `blind_statements_A.md`) bc-61f4e6e8 launched 06:00 PT. Sheet-item number clash with `rm-lower-tail` (both propose (11));
+      the next free number is (12). Blind A FINAL 06:37 PT (md5 228eb26a…): V1–V4 VALID with its own proofs (measurability of
+      N^{≥δ} proved), V5 NEW AFAWCT. Hostile audit A FINAL 06:41 PT (md5 72b3ec33…): no fatal error; F1 (outer probability for
+      N^{≥δ}) and F2 (Remark 5.3 cites [AU] Lemma J₀, not Prop. J^τ); R1–R5 optional. BOTH PASS. Before the verdict, both checkers
+      were asked (by 06:45 PT) to confirm that every q ∈ 𝒜_m satisfies (W1_m)–(W3) of item (11), which would make Corollary 2S(b)
+      unconditional (two-sided at speed R for every q ∈ 𝒜_m). Then the verdict, and the item goes on the sheet;
     - eighth-pass planner (bc-83e49025, `targets/EIGHTH_PASS_CANDIDATES.md`): DONE 05:21 PT (md5 64c85a57…, 323 lines), five
       candidates; all five launched 05:36 PT (neutral prompts, same-VM workers):
       - rank 1, N094: Var N(f_L) ≥ c L^m for the trigonometric ensembles (cube and ball) on T^m, m ≥ 2, by smooth band-limited
@@ -229,7 +234,11 @@ Status at 2026-12-21 02:58 PT:
         (speed L^m for m ≥ 3) conditional on Lemma U_T^{(k)}. Hostile audit A bc-2aa6367e and blind A (level 1, claims Z1–Z4)
         bc-dbff938c launched 06:30 PT. Both trig targets proposed item (11), which is now taken: renumber when recorded;
       - rank 4, N094: Var N_d ≍ d^{m/2} for every real algebraic (Kodaira) ensemble, transplanting both Kostlan bounds via
-        Bergman-kernel asymptotics (bc-a30cd328, `targets/algebraic-variance/`, due 10:30 PT);
+        Bergman-kernel asymptotics (bc-a30cd328, `targets/algebraic-variance/`, due 10:30 PT): constructor A DONE 06:36 PT (md5
+        f7898082…, 883 lines, no code), PROVED — Theorem A (Var N_d ≤ Cd^{m/2}), Theorem B (≥ cd^{m/2}, d ≥ d_0), Corollaries C
+        (≍ E N_d) and D (nodal domains), K1–K3 (Kostlan on ℝP^m; Var N(𝕊²) = 4 Var N(ℝP²)). Also proposes N094 item (4): clash with
+        rank 1, renumber when recorded. Hostile audit A bc-991be565 and blind A (level 1, claims G1–G5, brief
+        `blind_statements_A.md`) bc-6aa19ef9 launched 06:45 PT;
       - rank 5 (grade B), N094: the limit of n^{−m/2} Var N for Kostlan and a CLT, by the BMM24 martingale method; obstruction
         report if uniform stabilization does not close (bc-2dba8c15, `targets/kostlan-variance-limit/`, due 11:00 PT).
   - Ninth pass: planner (bc-81fbcffc) DONE 06:24 PT (`targets/NINTH_PASS_CANDIDATES.md`, md5 6c000c31…, 295 lines), five candidates.

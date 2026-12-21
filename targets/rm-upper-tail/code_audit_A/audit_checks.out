@@ -1,0 +1,8 @@
+(1) chain counts (k-l)! for k<=5: OK
+(2) Prop 4.3 degree and Taylor-tail inequalities (k<=6, kappa<=2e5, d<300): OK
+(3) Cor 4.5 exponent inequality: OK
+(4) Lemma 7.1, Bargmann-Fock, smallest eigenvalue of Cov(F(0),grad F(0),F(w),grad F(w)) (positive = nondegenerate):
+    m=2: min eigenvalue over |w| in [0.02,8] = 1.333e-12 (at |w|=0.020); along e_1: |w|=0.4: 8.51e-05, |w|=0.2: 1.33e-06, |w|=0.1: 2.08e-08, |w|=0.05: 3.26e-10
+    m=3: min eigenvalue over |w| in [0.02,8] = 1.333e-12 (at |w|=0.020); along e_1: |w|=0.4: 8.51e-05, |w|=0.2: 1.33e-06, |w|=0.1: 2.08e-08, |w|=0.05: 3.26e-10
+    m=4: min eigenvalue over |w| in [0.02,8] = 1.333e-12 (at |w|=0.020); along e_1: |w|=0.4: 8.51e-05, |w|=0.2: 1.33e-06, |w|=0.1: 2.08e-08, |w|=0.05: 3.26e-10
+(5) m*alpha/(m+alpha) >= 1 iff alpha >= m/(m-1), m=2..11: OK; Bargmann-Fock lower-tail exponent 2m/(m+2): m=2: 1.000, m=3: 1.200, m=4: 1.333, m=5: 1.429

@@ -1696,3 +1696,15 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
     The variance at every level (Theorem C) was not reconstructed: the blind's multiplicity route for islands at ℓ > 0 fails
     because of the obstruction. Level 2 was sent to the same blind; it gives the statements of the constructor's
     Euler-characteristic route (Lemmas E, MF, K, ∂).
+- 2026-12-21 06:46 PT — Three more workers reported.
+  - N095(a) upper tail in dimensions m ≥ 3 (`targets/rm-upper-tail/`): both checks passed.
+    - The hostile audit found no fatal error. It asked for two one-sentence fixes: the outer-probability convention for large
+      components, and a cross-reference.
+    - The blind reconstruction proved every claim from the statements alone by its own route. It also proved that the
+      large-component count is measurable.
+    - Item (11), verified at 06:24 PT, gives the lower tail at speed R^m in every dimension. If its hypotheses hold for every
+      kernel in the analytic class, the count concentrates at speed R in both directions for that whole class in every
+      dimension. Both checkers were asked to confirm this hypothesis check before the verdict.
+  - N094 real algebraic ensembles (`targets/algebraic-variance/`): the constructor finished at 06:36 PT. It claims
+    Var N_d ≍ d^{m/2} on every real projective manifold with a positive line bundle, the same for nodal domains, and, for m = 2,
+    Var N(𝕊²) = 4 Var N(ℝP²) for Kostlan. Hostile audit (bc-991be565) and level-1 blind (bc-6aa19ef9) launched.

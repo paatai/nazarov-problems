@@ -41,3 +41,78 @@ which also uses (11).
 
 **Next:** a hostile audit (`audit_hostile_A.md`) and a blind reconstruction A from the statements-only brief
 `blind_statements_A.md` (claims V1–V5).
+
+## Blind reconstruction A, level 1 (bc-61f4e6e8; final 2026-12-21 06:37 PT)
+`blind_reconstruction_A.md` (md5 228eb26a…, 555 lines) and `code_blind_A/` (check_examples.py and its 3.5 KB output). The reading
+record lists no forbidden file: nothing else in this folder, nothing in `targets/rm-lower-tail/`. Sources were kept in /tmp.
+
+**Verdicts:** V1, V2, V3 and V4 VALID, with complete proofs of its own; V5 NEW AS FAR AS WE CAN TELL.
+- V1 (Theorem U): its own route, as follows.
+  - Complexification on the tube, with covariance bounds uniform in the imaginary parts.
+  - Edges: Jensen's formula on the edges, giving exponential moments.
+  - k-faces: Taylor polynomials of adaptive degree with refined Bézout, plus Borell–TIS and Gershgorin bounds. This gives joint
+    tails e^{−ck^{1/k}}, and a minimal-face lemma turns them into box tails e^{−ck^{1/m}}.
+  - Tiles: the truncation F = F_r + G_r, the stability lemma, Hoeffding over residue classes and few bad tiles.
+  - Truncated sums: Lemma 7.1 of the verified Kostlan upper tail, with a = 1/m.
+- V2 (Theorem L): as V1, with every component of diameter ≥ δ charged to a face of dimension ≤ m − 1. Lemma 8.2 proves that
+  N^{≥δ} is measurable, so the bound is on a true probability.
+- V3 (Corollary 2S(a)): V1 plus BMR20 Corollary 1.6, with every hypothesis checked. Caveat: BMR20 state their law of large numbers
+  for every affine stratified set; the blind verified it for convex sets and read their proof, which uses it only for cubes.
+- V4 (examples): Bargmann–Fock and (1 + |x|²)^{−γ}, γ > m/2, τ < 1, whose covariance is ≍ (1 + |x|)^{−2γ}.
+- V5: 31 arXiv and 4 OpenAlex queries. Exponential concentration was known only for eigenfunction fields in dimension 2; the
+  other results give lower tails or super-polynomial bounds only.
+
+**Answers to the brief's questions:**
+- In V1 the speed R comes from the one-box tail e^{−ck^{1/m}}; in V2 it comes from the facets, as in the constructor's account.
+- An ℝ^m Lemma U, with face counts in place of the boundary points, would give speed R^m.
+- β > m enters only through summability of (1 + |x|)^{−β} on ℝ^m. The blind's first draft needed β > m + 1, from a ball count;
+  it corrected this to the shell count before finishing.
+
+## Hostile audit A (bc-4a8a12b2; final 2026-12-21 06:41 PT)
+`audit_hostile_A.md` (md5 72b3ec33…, 307 lines) and `code_audit_A/` (audit_checks.py and its output). It audited
+`constructor_A.md` (md5 57cfd6d7…, 490 lines), unchanged at 06:14 and 06:38 PT. The auditor did not open the blind's files.
+Sources were kept in /tmp: BMR20 v3, McA26 v2, DRRV and NS16.
+
+**Verdicts:** no fatal error.
+- VALID:
+  - Proposition 4.3 and Lemma 4.2, checked line by line: no independence or finite range is used;
+  - Lemmas 2.1–2.10, 3.1, 3.2, Remark 2.11, Proposition 4.1 and Corollaries 4.4–4.5;
+  - Theorem U, whose slowest event, (E3), is at speed R;
+  - Corollary 2S(a) and Lemma 7.1, checked against the BMR20 source: the two-sided bound on |K| is what the proof needs, and the
+    law of large numbers is used only for closed cubes;
+  - Propositions 7.2 and 7.3. Corollary 2S(b) and the speed-R^m statements are correctly tagged conditional;
+  - the examples and the proposed sheet text, with no overclaim.
+- VALID WITH FIX:
+  - Theorem L (F1);
+  - Remark 5.3 (F2).
+
+**Must fix:**
+- F1: say that measurability of N^{≥δ} is not checked, so P is an outer probability, and the proof bounds the event, on Ω_*, by
+  a finite union of measurable events. This is the convention of the earlier upper-tail items.
+- F2: in Remark 5.3, the m = 2 case of Proposition 4.3 is the argument of Lemma J₀ of `targets/analytic-upper-tail/` (boxes of
+  side ℓ ≤ ℓ_τ), up to constants and open versus closed boxes. It is not Proposition J^τ.
+
+**Optional:**
+- R1: BMR20's law of large numbers is stated for every affine stratified set; only its use for closed cubes is verified.
+- R2: write ∏ C e^{−cn^{1/k}} in the proof in brief.
+- R3: keep the outer-probability convention consistent on the sheet.
+- R4: C_m = (m−2)!(m−1)2^{m−2} suffices.
+- R5: cite DRRV as arXiv:2108.08008v3, the corrected version.
+
+**Novelty:**
+- Theorems U and L for m ≥ 3: NEW AS FAR AS WE CAN TELL.
+- Corollary 2S(a): its lower-tail half is KNOWN (BMR20), and the two-sided concentration at speed R is NEW AS FAR AS WE CAN TELL.
+- The searches: 15 arXiv queries, and forward citations of BMR20 (27), NS16 (178) and McA26 (2).
+- Readings confirmed against the sources:
+  - McAuley's super-polynomial bounds need d = 2 or an arm-decay assumption that the source says fails at non-critical levels in
+    d ≥ 3;
+  - DRRV Theorem 1.1;
+  - the "weaker concentration bounds" sentence of arXiv:2303.07823.
+
+**Agreement:** both checks pass. The blind's route is its own: Jensen on edges, an adaptive Taylor degree and a minimal-face lemma.
+It shares the outline with the constructor: the tube, refined Bézout on faces, and the tiles of the verified planar proofs.
+
+**Before the verdict:** item (11) of the N095 sheet (`targets/rm-lower-tail/`, verified 06:24 PT) gives the lower tail at
+speed R^m under (W1_m)–(W3), and neither check had seen it. If every q ∈ 𝒜_m satisfies (W1_m)–(W3), Corollary 2S(b) is
+unconditional: two-sided concentration at speed R for every q ∈ 𝒜_m. Both checkers were asked by 06:45 PT to confirm this hypothesis
+check independently, as an addendum to their files. The coordinator verdict follows their answers.
