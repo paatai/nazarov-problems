@@ -1569,3 +1569,11 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   FAR AS WE CAN TELL. Same outline as the constructor (the Bargmann–Fock mechanism on the lower-tail cells, complexified charts,
   refined Bézout), with its own uniform estimates. Recorded in `targets/kostlan-upper-tail/AUDIT.md`; the coordinator verdict waits
   for hostile audit A (bc-d9ad4f6d).
+- 2026-12-21 04:42 PT — N095(a) upper tail beyond Bargmann–Fock VERIFIED (`targets/analytic-upper-tail/`, rank 5 of the seventh pass): hostile
+  audit A (bc-f5e9a055; VALID WITH FIXES, no mathematical gap; F1–F4 are a typo in an unused remark, the finite-range wording,
+  literature details and one credit sentence) and blind reconstruction A, level 1 (bc-e35ea72a; Y1–Y4 VALID) both passed. For
+  kernels q holomorphic in a tube with |q(x+iy)| ≤ A(1+|x|)^{−β}, β > 2 (power-law kernels such as (1+|x|²)^{−γ}, γ > 1, included):
+  the upper tail at speed R, large components at speed R², and two-sided concentration at speed R; for Gevrey kernels of order 𝔰
+  (including the finite-range fields with a compactly supported Gevrey kernel) the speeds R^{1/𝔰} and R^{2/𝔰}. Recorded as item (9)
+  of the N095 sheet and in problems.yaml (commit 56da91c8); the disk stays half (speed R² is open). Fixes sent to the constructor
+  (bc-0b578ce3) for version 2.

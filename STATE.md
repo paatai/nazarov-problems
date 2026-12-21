@@ -80,6 +80,11 @@ Status at 2026-12-21 02:58 PT:
     degrees. Hostile audit A2 of the blind's Proposition 6.1 (VALID WITH FIXES, cosmetic) and a fresh blind B (VALID, by a sigmoid
     Cameron–Martin shift plus the Gaussian correlation inequality) both passed. Credit: Dembo–Mukherjee 2015 (m = 1, even
     degree, exact exponent); DPSZ02 Theorem 1.2 (Kac analogue); no novelty claimed for m = 1.
+  - N095(a) beyond Bargmann–Fock, half (stronger) (2026-12-21 04:41 PT; `targets/analytic-upper-tail/`, recorded_commit 56da91c8, item (9)):
+    for q holomorphic in a tube {|Im z| < τ} with |q(x+iy)| ≤ A(1+|x|)^{−β}, β > 2 (e.g. (1+|x|²)^{−γ}, γ > 1, power-law correlations), the
+    upper tail at speed R, large components at speed R², two-sided concentration at speed R; for Gevrey kernels of order 𝔰 (some
+    finite-range fields included) the speeds R^{1/𝔰}, R^{2/𝔰}. Hostile audit A (VALID WITH FIXES F1–F4: unused-remark typo, finite-range
+    wording, literature, credit) and blind A (Y1–Y4 VALID, own Gevrey route) both passed.
 - In flight:
   - Sixth pass (`targets/SIXTH_PASS_CANDIDATES.md`, launched 2026-12-21 00:31 PT), four constructors:
     - N094 follow-up, the trigonometric ensemble on T^m (bc-644584fa, `targets/trig-variance/`): VERIFIED 2026-12-21 03:25 PT
@@ -122,7 +127,9 @@ Status at 2026-12-21 02:58 PT:
       [proved] — Theorems AU (speed R), AL (large components, speed R²), Corollary AC (two-sided, speed R) for the class 𝒜
       (including power-law kernels (1 + |x|²)^{−γ}); Theorems GU, GL for Gevrey kernels (finite-range fields included) at speeds
       R^{1/𝔰}, R^{2/𝔰}. Hostile audit A bc-f5e9a055 and blind A (level 1, claims Y1–Y5) bc-e35ea72a launched about 03:57 PT.
-      Blind A FINAL 04:26 PT: Y1–Y4 VALID (Gevrey route at 𝔰 = 1 also re-proves Y1, Y2), Y5 NEW AS FAR AS WE CAN TELL; audit running;
+      Blind A FINAL 04:26 PT: Y1–Y4 VALID (Gevrey route at 𝔰 = 1 also re-proves Y1, Y2), Y5 NEW AS FAR AS WE CAN TELL. Hostile audit
+      A FINAL 04:38 PT: VALID WITH FIXES (F1–F4). VERIFIED 04:40 PT → recorded above (item (9)); F1–F4 sent to the constructor for
+      version 2;
     - rank 3, N225 Q2 / BMM25 Question 1: Var N(R) ≥ cR^d for q*W without ∫q > 0 and with β₀ < 9d, by rank 1's
       big-bump route on white-noise blocks (bc-a860b72b, `targets/whitenoise-variance-lower/`, launched about 03:33 PT): constructor A
       DONE 04:22 PT, PROVED — Theorem A (Var N ≥ cR^d for q*W, q ∈ C³, decay β > d for |α| ≤ 3, no condition on ∫q, every level,
