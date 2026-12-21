@@ -1,0 +1,15 @@
+Poisson summation L=16: max|sum - periodised FT| = 4.5e-04, rel. error of S_L formula = 4.2e-04
+Poisson summation L=64: max|sum - periodised FT| = 1.9e-07, rel. error of S_L formula = 1.3e-07
+Poisson summation L=256: max|sum - periodised FT| = 1.1e-13, rel. error of S_L formula = 1.0e-13
+cube L=32 rho=16 J=144: ||G||=1093.259 (Schur row sum 1294.931, G_ii=117.261); C3-tail=9.922e+00 (C0 part 9.922e+00); site sum C2=8.462; int|Phi|=2330.47; min_B4 Phi=0.980
+cube L=64 rho=16 J=625: ||G||=1197.693 (Schur row sum 1438.337, G_ii=118.604); C3-tail=1.262e+01 (C0 part 1.262e+01); site sum C2=10.457; int|Phi|=2612.41; min_B4 Phi=0.980
+cube L=64 rho=32 J=144: ||G||=275.949 (Schur row sum 370.254, G_ii=118.604); C3-tail=1.585e+00 (C0 part 1.585e+00); site sum C2=2.897; int|Phi|=2612.41; min_B4 Phi=0.980
+cube L=128 rho=32 J=625: ||G||=296.876 (Schur row sum 407.660, G_ii=117.592); C3-tail=2.043e+00 (C0 part 2.043e+00); site sum C2=3.033; int|Phi|=2613.30; min_B4 Phi=0.980
+cube L=128 rho=64 J=144: ||G||=142.185 (Schur row sum 147.993, G_ii=117.592); C3-tail=2.421e-01 (C0 part 2.421e-01); site sum C2=1.141; int|Phi|=2613.30; min_B4 Phi=0.980
+cube L=256 rho=64 J=625: ||G||=143.739 (Schur row sum 151.335, G_ii=117.137); C3-tail=3.189e-01 (C0 part 3.189e-01); site sum C2=1.207; int|Phi|=2618.14; min_B4 Phi=0.980
+ball L=32 rho=16 J=144: ||G||=830.359 (Schur row sum 983.535, G_ii=89.063); C3-tail=9.922e+00 (C0 part 9.922e+00); site sum C2=8.462; int|Phi|=2330.47; min_B4 Phi=0.980
+ball L=64 rho=16 J=625: ||G||=925.062 (Schur row sum 1110.928, G_ii=91.606); C3-tail=1.262e+01 (C0 part 1.262e+01); site sum C2=10.457; int|Phi|=2612.41; min_B4 Phi=0.980
+ball L=64 rho=32 J=144: ||G||=213.134 (Schur row sum 285.973, G_ii=91.606); C3-tail=1.585e+00 (C0 part 1.585e+00); site sum C2=2.897; int|Phi|=2612.41; min_B4 Phi=0.980
+ball L=128 rho=32 J=625: ||G||=231.180 (Schur row sum 317.448, G_ii=91.570); C3-tail=2.043e+00 (C0 part 2.043e+00); site sum C2=3.033; int|Phi|=2613.30; min_B4 Phi=0.980
+ball L=128 rho=64 J=144: ||G||=110.720 (Schur row sum 115.244, G_ii=91.570); C3-tail=2.421e-01 (C0 part 2.421e-01); site sum C2=1.141; int|Phi|=2613.30; min_B4 Phi=0.980
+ball L=256 rho=64 J=625: ||G||=112.438 (Schur row sum 118.380, G_ii=91.629); C3-tail=3.189e-01 (C0 part 3.189e-01); site sum C2=1.207; int|Phi|=2618.14; min_B4 Phi=0.980

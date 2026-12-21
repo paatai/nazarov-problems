@@ -224,8 +224,10 @@ Status at 2026-12-21 02:58 PT:
         bumps (Gram matrix Schwartz in L(c − c')) plus the verified Hoeffding/one-bump route (bc-89a2f881,
         `targets/trig-variance-lower/`, due 09:30 PT): constructor A DONE 06:25 PT (md5 5527513a…, 916 lines), PROVED — Theorem A
         (Var N ≥ c_mL^m, every m ≥ 2, cube and ball, non-effective constants), Corollary B (N ≤ V ≤ N + 1 on 𝕋^m), Theorem C (a
-        one-bump theorem without decay of correlations). Hostile audit A bc-06e3eeac and blind A (level 1, claims V1–V3, brief
-        `blind_statements_A.md`) bc-a902751e launched 06:40 PT;
+        one-bump theorem without decay of correlations). Hostile audit A bc-06e3eeac DONE 07:12 PT (md5 0580da40…, 585 lines):
+        VALID WITH FIXES (F1, F2 constructor file only; F3–F5, R10 sheet). Blind A bc-a902751e DONE 07:10 PT (md5 1d63efb6…,
+        532 lines): V1, V2 VALID by the large-bump route, V1 NEW. VERIFIED 07:16 PT → N094 sheet item (4) (audit §7 blocks
+        (a)–(i); §13 → §14 slip fixed). Open: constructor version 2 (F1–F4) and the auditor's confirmation;
       - rank 2, N095(b): lower tail at speed L^m for the trigonometric ensembles (m = 2 first), by a smooth spectral split
         f_L = f_χ + r with f_χ a q*W field on the flat torus of side 2πL, plus Plancherel–Pólya for r (bc-b8691219,
         `targets/trig-lower-tail/`, due 09:30 PT): constructor A DONE 06:20 PT (md5 711c5bd4…, 749 lines), PROVED — Theorem A

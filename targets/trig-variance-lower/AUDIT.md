@@ -38,3 +38,71 @@ moving the bump there creates or removes exactly one oval (the index-0 Lemma 3.5
 **Checks launched 06:40 PT:**
 - hostile audit A (bc-06e3eeac), writing `audit_hostile_A.md` and `code_audit_A/`;
 - blind reconstruction A (bc-a902751e), level 1, from `blind_statements_A.md` (claims V1–V3).
+
+## Hostile audit A (bc-06e3eeac; finished 07:12 PT)
+`audit_hostile_A.md` (md5 0580da40…, 585 lines) and `code_audit_A/` (jets.py, bumps_check.py, mc_var.py with outputs, README.md;
+evidence only).
+
+**Overall: VALID WITH FIXES.** There is no mathematical gap in Theorem C ⇒ Theorem A or in Lemma 5.1 ⇒ Corollary B.
+- Theorem A, A′, Corollary B and B′: VALID.
+- Theorem C: VALID WITH FIXES (F1).
+- Lemma D: VALID, uniformly in L and in the site.
+- Lemma 3.8: the O(δ²) far-field bound with a non-integrable kernel is VALID.
+- The transplanted two-point lemma, the bump lemma (Lemma 4.3) and the topology of Lemma 5.1: VALID.
+
+**Fixes:**
+- F1: Lemma 3.8 chart bookkeeping; a wrong justification of a true statement.
+- F2: one false sentence in §6.2 (arithmetic random waves); not used.
+- F3: [NS20] — the spherical-harmonics case is §14, not §13; there are two mechanisms (saddle loops §13.5, blinking circles §13.6);
+  §14.3.1 already notes that blinking circles cannot occur for spherical harmonics. The same §13 slip was on the N094 sheet.
+- F4: [BMM22] also covers the random plane wave; the recorded lower bounds for oscillating correlations are planar, Euclidean,
+  and exclude the nodal level.
+- F5: the status marker in the proposed sheet text.
+- R1–R10: optional. R10: [Roz] Proposition 4.5 is in arXiv v2 numbering.
+
+**Numerics:** 2-jet constant, two-point determinants, bump and Gram bounds confirmed. Var N/L² ≈ 0.13 (cube) and 0.09–0.10 (ball)
+on 𝕋²; V − N ∈ {0,1} in all 10,100 samples, both values occurring.
+
+**Literature (nine searches):** Theorem A NEW AS FAR AS WE CAN TELL (no lower bound of any power of L for 𝕋^m). Theorem C new in
+this form, method known. Corollary B: |V − N| ≤ 1 for m = 2 known (remark in BW16), V − 1 ≤ N ≤ V + m − 1 known (Rozenshein,
+Prop. 4.5); the sharp N ≤ V for m ≥ 3 probably folklore, not found. §6 accepted sheet text: §8 ACCEPTED WITH FIXES (F3–F5),
+blocks (a)–(i) in audit §7.
+
+## Blind reconstruction A (bc-a902751e; level 1; finished 07:10 PT)
+`blind_reconstruction_A.md` (md5 1d63efb6…, 532 lines). The reading record is §0; no forbidden file was opened.
+
+**Verdicts:**
+- V1 (Var N ≥ c_mL^m, every m ≥ 2, cube and ball): VALID, with its own complete proof.
+- V2 (N ≤ V ≤ N + 1, both values occur; Var V ≥ c′_mL^m): VALID, with its own proof (mod-2 cup products on 𝕋^m).
+- V3: V1 NEW AS FAR AS WE CAN TELL (for L^m and for any power of L). V ≤ N + 1 and N ≤ V + m − 1 KNOWN (Rozenshein Prop. 4.5);
+  |V − N| ≤ 1 for m = 2 stated without proof in BW16; the sharp N ≤ V for m ≥ 3 not found (elementary).
+
+**Its route differs from the constructor's.** It takes the first (large-bump) route of (1)(b), not the blinking ovals:
+- band-limited plateau bumps whose Gram matrix is exact by Poisson summation;
+- the Hoeffding projection, comparing two intervals of the bump coefficient;
+- a large bump that removes the components near its site, switched on along a path whose crossings are counted by one-point
+  Kac–Rice bounds;
+- a local count from barrier events for the stationary field.
+No estimate involves two distant points, so the slow decay of the kernel never needs to be controlled.
+
+**Weak points it lists:** standard tools cited (Kac–Rice, Morse cobordisms, Gaussian support theorem); Lemma 6 (surgery count) at the
+level of a careful sketch; chart-wise Kac–Rice on the sphere in Lemma 8(a) sketched; non-effective constants.
+
+## Coordinator verdict (2026-12-21 07:16 PT)
+**VERIFIED: Theorem A (Var N(f_L) ≥ c_mL^m on 𝕋^m, every m ≥ 2, cube and ball cutoffs, L ≥ L_0(m), non-effective constants) and
+Corollary B (N ≤ V ≤ N + 1 almost surely; the same lower bound for nodal domains).**
+
+**Both checks pass:**
+- Hostile audit: VALID WITH FIXES (F1 and F2 concern only the constructor file; F3–F5 and R10 are applied to the sheet).
+- Blind (level 1): V1 and V2 VALID with its own proofs, by a different route; V1 NEW AS FAR AS WE CAN TELL.
+- Two independent proofs of Theorem A now exist (blinking ovals with a general one-bump theorem; large bumps).
+
+**Records:** N094 sheet item (4), as audit §7 blocks (a)–(i), with the status marker deleted (F5), the two changes to block (d),
+the corrected credit of block (e) (F3, F4, R10), and the existing slip "\cite[\S13]{NS20}" corrected to §14 (F3). One sentence on
+the blind's route is added to the proof in brief, and the numerics line records V − N ∈ {0,1} in the audit's 10,100 samples.
+
+**Credit, as recorded:**
+- Theorem A: new as far as we can tell; the mechanism is that of [NS20, §13.6] with a Hoeffding projection over independent bumps.
+- N ≤ V ≤ N + 1: elementary; for m = 2 remarked in BW16, and Rozenshein Prop. 4.5 gives V − 1 ≤ N ≤ V + m − 1.
+
+Not recorded: Theorem C as a separate statement (it appears in the proof in brief only), §6.1 (m = 1, conditional) and §6.2.

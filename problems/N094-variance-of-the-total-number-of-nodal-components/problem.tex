@@ -37,8 +37,9 @@ arXiv v1 PDF).\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result: for Kostlan's ensemble on
 $\mathbb S^m$, $c_mn^{m/2}\le\operatorname{Var}N(f_n)\le C_m n^{m/2}$ for all $m\ge2$ and large $n$, so $\operatorname{Var}N(f_n)\asymp L^m$, the natural
 guess up to constants; the same holds for nodal domains; for random trigonometric polynomials on $\mathbb T^m$, $m\ge2$,
-$\operatorname{Var}N(f_L)\le C_mL^m(1+\log L)^m$ (degree at most $L$ in each variable) and $\operatorname{Var}N(f_L)\le C_mL^{(3m-1)/2}$
-(frequencies in the ball $|k|\le L$) --- see the section \emph{Our progress} below.
+$c_mL^m\le\operatorname{Var}N(f_L)\le C_mL^m(1+\log L)^m$ (degree at most $L$ in each variable) and
+$c_mL^m\le\operatorname{Var}N(f_L)\le C_mL^{(3m-1)/2}$ (frequencies in the ball $|k|\le L$), and the same lower bounds hold for
+nodal domains --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -102,7 +103,7 @@ on compact manifolds.
 
 \section{Our progress}
 verified (passed hostile audit and blind reconstruction) --- partial results (the order of the variance for Kostlan's ensemble;
-upper bounds for trigonometric ensembles).
+two-sided bounds for trigonometric ensembles).
 
 \begin{quote}
 \textbf{Partial result; the problem remains open.}
@@ -130,9 +131,15 @@ $K_L(x)=D^{-1}\sum_{k\in\Lambda_L}e^{ik\cdot x}$, and $N(f_L)$ is the number of 
 \item[(3)] \emph{Trigonometric ensembles.} $\operatorname{Var}N(f_L)\le C_mL^m\big(1+L^m\|K_L\|_{L^1(\mathbb T^m)}\big)$ for every $L\ge1$,
 with a constant $C_m$ that is finite but not effective. Hence $\operatorname{Var}N(f_L)\le C_mL^m(1+\log L)^m$ for the cube and
 $\operatorname{Var}N(f_L)\le C_mL^{(3m-1)/2}$ for the ball.
+\item[(4)] \emph{Trigonometric ensembles: lower bound.} For both cutoffs, $\operatorname{Var}N(f_L)\ge c_mL^m$ for every
+$L\ge L_0(m)$, with constants $c_m>0$ and $L_0(m)$ that are not effective. Hence
+$L^m\lesssim\operatorname{Var}N(f_L)\lesssim L^m(1+\log L)^m$ for the cube and
+$L^m\lesssim\operatorname{Var}N(f_L)\lesssim L^{(3m-1)/2}$ for the ball. Almost surely the number of nodal domains of $f_L$
+on $\mathbb T^m$ is $N(f_L)$ or $N(f_L)+1$, so the same bounds hold for nodal domains.
 \end{itemize}
-Since $\E N(f_L)\asymp L^m$, the bound for the cube is within a factor $(\log L)^m$ of the volume order $L^m$. (The natural guess of
-the problem statement is stated for short-range ensembles; the trigonometric kernels decay only like a power of the distance.)
+Since $\E N(f_L)\asymp L^m$, (3) and (4) determine the order of $\operatorname{Var}N(f_L)$ for the cube up to a factor
+$(\log L)^m$. (The natural guess of the problem statement is stated for short-range ensembles; the trigonometric kernels
+decay only like a power of the distance.)
 \end{quote}
 
 \noindent\emph{Proof in brief.}
@@ -170,6 +177,26 @@ $c\min(|w|,1)^2$, and the smallest is at least $c$ for $|w|\ge\rho_0$ (near the 
 the limit field and compactness, far away by a summation-by-parts bound $L^{-|\alpha|}|\partial^\alpha K_L(x)|\lesssim1/(L|x|_\infty)$,
 $|\alpha|\le2$). The far-range contribution is at most $CL^{2m}\|K_L\|_1$, and $L^{2m}\|K_L\|_1$ is $\asymp L^m(\log L)^m$ for the cube
 (Lebesgue constants of the Dirichlet kernel) and $\asymp L^{(3m-1)/2}$ for the ball (spherical Lebesgue constants \cite[Theorem~1.1]{Lif}).
+\item \emph{The lower bound} (4) follows the blind route of (1)(b), in a form that needs no decay of correlations. A general
+one-bump theorem: let $f_L$ be a finite-dimensional Gaussian ensemble on a closed manifold $M_L$ (in the rescaled metric) such
+that, uniformly in $L$ and in the points, $(f_L,\nabla f_L)$ is non-degenerate, the Hessian is non-degenerate given
+$(f_L,\nabla f_L)$, the values of $(f_L,\nabla f_L)$ at two points at any fixed positive distance are jointly non-degenerate,
+and the reproducing-kernel space contains $\gtrsim\operatorname{vol}M_L$ separated localized elements with bounded Gram
+matrix and summable tails. Then $\operatorname{Var}N\gtrsim\operatorname{vol}M_L$. On $\mathbb T^m$ the localized elements
+are $\Phi_c(x)=S_L^{-1}\sum_k\chi(k/L)e^{ik\cdot(x-c)}$, with $\chi$ smooth, even, non-negative and supported in
+$\{|\lambda|\le\frac14\}$. Poisson summation is then exact, so $\Phi_c$ is a Schwartz function of $L(x-c)$. The two-point
+input is the non-degeneracy, at every fixed positive distance and uniformly in $L$, proved for (3). The Hessian input is the
+positivity of the variance of $\lambda^TA\lambda$ under the uniform measure on $\Lambda_L/L$. The background field $g$ in
+$f_L=g+\delta\sum_j\zeta_j\Phi_{c_j}$ (Gershgorin) inherits all of these up to constant factors. With probability of order
+$\delta$, $g$ has a non-degenerate local minimum near a site with value in a window of width $\delta$; moving the bump at that
+site then creates or removes exactly one small oval. Every other configuration costs $O(\delta^2)$, by two-point Kac--Rice
+bounds in which each far crossing carries the factor $\delta|\Phi_c|$ and $\int|\Phi_c|$ is bounded. Our blind reconstruction
+gives a second proof, along the first route of (1)(b): band-limited plateau bumps whose Gram matrix is computed exactly by
+Poisson summation, and a large bump that removes the components near its site, switched on along a path whose crossings of
+the discriminant are counted by one-point Kac--Rice bounds; no estimate involves two distant points. Nodal domains: the de Rham
+classes dual to the nodal components span a subspace of $H^1(\mathbb T^m)$ on which the cup product vanishes, so it has
+dimension at most $1$. Hence the graph of nodal domains and nodal components has first Betti number at most $1$, which gives
+$N\le V\le N+1$.
 \end{itemize}
 
 \noindent\emph{Novelty and credit.}
@@ -191,7 +218,7 @@ explicit two-point non-degeneracy of the Kostlan field, uniform in $n$.
 \item The lower bound (1)(b) is new as far as we can tell for the order $n^{m/2}$, in every dimension $m\ge2$, and for any power of $n$
 when $m\ge3$. For $m=2$, the lower bound $\operatorname{Var}N\ge L^\sigma$ of \cite{NS20} does not apply as stated, because the Kostlan
 kernel does not decay at antipodal points, but its treatment of the antipodally symmetric case of spherical harmonics
-\cite[\S13]{NS20} probably adapts to Kostlan's ensemble and gives $\operatorname{Var}N(f_n)\ge n^\sigma$ for a small $\sigma>0$ (an
+\cite[\S14]{NS20} probably adapts to Kostlan's ensemble and gives $\operatorname{Var}N(f_n)\ge n^\sigma$ for a small $\sigma>0$ (an
 assessment of our blind reconstruction, not written out). The mechanism of the first proof, a large local perturbation that removes
 a number of components proportional to its volume at a cost proportional to its boundary, is that of the positivity proof of
 Beliaev--McAuley--Muirhead \cite[Theorem~1.3]{BMM24} for $q*W$ with $\int q>0$, which covers the Euclidean Bargmann--Fock field;
@@ -204,6 +231,17 @@ different ensemble (Section~\ref{sec:prev}). \cite[Theorem~4]{BMM25} does not ap
 which fails for periodic fields, and it concerns one fixed field. The proof is the torus form of the Kostlan argument; new are the
 null singular discriminant via full two-point rank, the two-point non-degeneracy uniform in $L$ (in particular a uniform decay bound
 along the coordinate axes, where the cube kernel decays only like $1/|w|$), and the reduction to kernel $L^1$ norms.
+\item Item (4): we found no lower bound of order $L^m$, or of any power of $L$, for the variance of the
+number of nodal components of random trigonometric polynomials on $\mathbb T^m$ (searches of Dec.~21, 2026). \cite{NS20} proves
+$L^\sigma$ for isotropic ensembles on $\mathbb S^2$ and does not cover $\mathbb T^m$. \cite[Theorem~1.3]{BMM24} proves volume-order
+positivity for stationary fields on $\R^d$ with fast decay of correlations, whereas the local limits of the trigonometric
+ensembles have non-integrable oscillating correlations; for such correlations the lower bounds recorded in
+\cite[\S1.2.1]{BMM25} (the random plane wave) are planar and exclude the nodal level, and \cite{McA26} records none. The
+mechanism (ovals that blink at local minima near the zero level, \cite[\S13.6]{NS20}, and a Hoeffding projection over
+independent bumps) is combined with the decomposition of (1)(b). New are the one-bump theorem without decay assumptions, the
+band-limited bumps on $\mathbb T^m$, and the two-jet non-degeneracy uniform in $L$. The relation $N\le V\le N+1$ on
+$\mathbb T^m$ is elementary; for $m=2$ it is remarked in \cite{BW16}, and \cite[Proposition~4.5]{Roz} (arXiv v2 numbering) gives
+$V-1\le N\le V+m-1$.
 \end{itemize}
 
 \noindent\emph{What remains.}
@@ -212,17 +250,19 @@ along the coordinate axes, where the cube kernel decays only like $1/|w|$), and 
 limit theorem; effective constants in (1)(b).
 \item Lower bounds for long-range ensembles: the order of $\operatorname{Var}N$ for spherical harmonics (only $L^\sigma$ is known
 \cite{NS20}; the first step of the proof of (1)(b), the decomposition into many independent bumps, fails there).
-\item For trigonometric polynomials: removing $(\log L)^m$ (cube), closing $L^{(3m-1)/2}$ versus $L^m$ (ball), and lower bounds.
+\item For trigonometric polynomials: sharpening the upper bounds of (3), i.e.\ removing $(\log L)^m$ (cube) and closing
+$L^{(3m-1)/2}$ versus $L^m$ (ball); effective constants in (4).
 \end{itemize}
 
 \noindent\emph{Numerics (evidence only).} Monte Carlo gives $\operatorname{Var}N/n\approx0.35$--$0.40$ on $\mathbb S^2$ for
 $16\le n\le1600$, and $\operatorname{Var}N/n^{3/2}\approx0.013$--$0.015$ on $\mathbb S^3$ for $16\le n\le400$. On $\mathbb T^2$ it gives
-$\operatorname{Var}N/L^2\approx0.13$--$0.16$ for the cube and $\approx0.09$--$0.10$ for the ball ($4\le L\le64$).
+$\operatorname{Var}N/L^2\approx0.13$--$0.16$ for the cube and $\approx0.09$--$0.10$ for the ball ($4\le L\le64$). In 10{,}100
+samples on $\mathbb T^2$ the number of nodal domains was always $N$ or $N+1$.
 
 The proofs in this section were generated using Grok Bot using Grok Build.
 
 \noindent Audit record: \texttt{targets/kostlan-variance/AUDIT.md} (hostile audit and blind reconstruction, December 2026); item (1)(b):
-\texttt{targets/kostlan-variance-lower/AUDIT.md}; item (3): \texttt{targets/trig-variance/AUDIT.md}.
+\texttt{targets/kostlan-variance-lower/AUDIT.md}; item (3): \texttt{targets/trig-variance/AUDIT.md}; item (4): \texttt{targets/trig-variance-lower/AUDIT.md}.
 
 \begin{thebibliography}{99}
 \bibitem{NS16} F.~Nazarov, M.~Sodin, \emph{Asymptotic laws for the spatial distribution and the number of connected
@@ -245,6 +285,8 @@ fields}, Ann.\ Probab.\ \textbf{48} (2020), no.~6, 2845--2893; arXiv:1811.08169.
 \textbf{22} (2022), no.~1, 77--97; arXiv:1812.10137.
 \bibitem{Roz} Y.~Rozenshein, \emph{The number of nodal components of arithmetic random waves}, Int.\ Math.\ Res.\ Not.\ IMRN
 \textbf{2017}, no.~22, 6990--7027; arXiv:1604.00638.
+\bibitem{BW16} J.~Buckley, I.~Wigman, \emph{On the number of nodal domains of toral eigenfunctions}, Ann.\ Henri
+Poincar\'e \textbf{17} (2016); arXiv:1511.04382.
 \bibitem{Ful} W.~Fulton, \emph{Intersection Theory}, 2nd ed., Springer, Berlin, 1998.
 \bibitem{Lif} E.~R.~Liflyand, \emph{Lebesgue constants of multiple Fourier series}, Online J.\ Anal.\ Comb.\ \textbf{1} (2006), Art.~5.
 \end{thebibliography}
