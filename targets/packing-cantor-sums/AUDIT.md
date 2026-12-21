@@ -93,3 +93,18 @@ Claims:
   (projections). The method is routine; the new point is the localisation to T_k(A).
 - Status: hostile audit passed. C1‴ will be revised (fixes R1–R4) by the constructor. Awaiting blind reconstruction C
   (bc-6c499663…, level 1, R1–R4 of `blind_statements_C.md`).
+
+### Blind reconstruction C (bc-6c499663…, level 1, `blind_reconstruction_C.md`, md5 870eb6bd), finished 2026-12-20 22:08 PT — recorded by the coordinator
+All four claims reconstructed with independent proofs; the forbidden files were not opened.
+- R1 (Theorem C1): VALID. Different route: (L) enters only through a box-counting bound N(supp π, ρ) ≲ ρ^(−β), combined with a
+  count of the admissible windows T_k(A) met by an interval of length ρ.
+- R2(a) (Corollary C1'): VALID. The case a = 1/8, K = 3 needs δ₃ > 0.5971; the blind proves δ₃ ≥ 3/5 in exact rationals (Lemma G),
+  so this instance does not rest on the numerical value of δ₃.
+- R2(b) (Corollary C1''): VALID, via Jarník's dim_H Bad = 1 and the bi-Lipschitz map α ↦ a^(1/α).
+- R3 (Corollary C1‴): VALID WITH FIXES. It needs E_K ∩ (0, δ_K/d_a − 1) ≠ ∅. The constructor's statement already has this; the brief
+  omitted it. Without it the claim fails (a = 49/100, K = 2). The blind's algorithm uses exact rational certificates and a uniform
+  bound ∫F_r dπ_w ≤ M₀ μ_w over cylinders.
+- R4 (Theorem C1-box): VALID (Proposition Q).
+- Literature: no earlier positivity result for any specific pair. Peres–Simon–Solomyak, Israel J. Math. 117 (2000), Prop. 1.3,
+  gives P^s(C_a + λC_b) > 0 off a set of λ of dimension ≤ s, but nothing at λ = 1.
+- Status: blind passed. The coordinator's verdict waits for constructor C version 2 (audit fixes R1–R4 for C1‴).
