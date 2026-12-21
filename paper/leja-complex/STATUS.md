@@ -201,16 +201,18 @@ Both scripts are single-threaded (numpy, mpmath) and each output file reproduces
   - T2 **VALID**: Problem 10.1 with constants independent of K has a negative answer for every τ < 1.
   - T3: no bearing on Question 1.1, on τ = 1, or on Problem 10.1 with constants depending on K. The tails satisfy the
     inequality used in the proof of Proposition 7.2, for the scale pair (diam K, τδe^{−nG(δ)}), with A = 1 and C = 1/τ.
-- **Revision 3.2** (2026-12-21 01:08 PT, bc-4e2592b0; `REVISIONS.md`, Round 3.2): main.tex md5 8a3701a7…, main.pdf md5
-  069f81b0…, 20 pp. The build is clean: three passes, no warnings, no undefined references, no over- or underfull boxes.
+- **Revision 3.2** (2026-12-21 01:08 PT, bc-4e2592b0; `REVISIONS.md`, Round 3.2; amended in place 01:18 PT, "Round 3.2,
+  amendments"): main.tex md5 3f8c9779…, main.pdf md5 fb6edbec…, 20 pp. (as committed in a81a9fe1, before the amendments:
+  8a3701a7…, 069f81b0…). The build is clean: three passes, no warnings, no undefined references, no over- or underfull boxes.
   - Audit 4 R1.6 (new Remark 8.9(4)), the R1.3 clause and the R1.5 sentence are applied in full, with blind T1's τ wording
     fix: the smallness constants depend on N, L and τ, and the sets on L, p and τ.
   - Audit 4 O2 is applied after Problem 10.1. Its last sentence is the coordinator's precise form, limited to the tail
     Y_{L,3}(V_N).
-  - Editor's flag, not applied: for L = 2 the conditions in Remark 8.9(4) do not force ε_2 ≪ 1, but both the τ-Leja
-    property and the disjointness of the discs need it. Proposed fix: "Choose 0 < η < ε_L < ⋯ < ε_2 ≪ 1".
+  - Amendments (editor's flags, accepted by the coordinator): in Remark 8.9(4), "Choose 0 < η < ε_L < ⋯ < ε_2 ≪ 1", so that
+    ε_2 is small also for L = 2, as the τ-Leja property and the disjointness of the discs need; "the conclusion can fail" in
+    Remark 8.9(1) and in (4); in (4) the index of the levels above m is ℓ (j is already used in (4)).
 - **Next:**
-  - Auditors 3 and 4 confirm revision 3.2, and the coordinator decides the L = 2 flag. Then the paper is marked FINAL.
+  - Auditors 3 and 4 confirm revision 3.2 as amended. Then the paper is marked FINAL.
 - N1, the acknowledgments line, is house convention and stays.
 
 Previous status: **FINAL** (passed two independent paper audits; both round-1 re-reviews PASS on main.tex md5 c2799049…, main.pdf md5

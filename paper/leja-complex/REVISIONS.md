@@ -127,3 +127,43 @@ Build (TZ=America/Los_Angeles): main.tex copied to /tmp, three pdflatex passes, 
 over/underfull boxes; 20 pp.; Author "Curated by Paata Ivanisvili", Creator and Producer empty. The rendered text of the
 four changes was read in the PDF (pp. 17–19). The author line, the attribution sentence of §8 and the acknowledgments are
 unchanged.
+
+## Round 3.2, amendments (2026-12-21 01:18 PT)
+The coordinator accepted the editor's flags, and revision 3.2 was amended in place before the auditors confirm. Before: the
+committed revision 3.2 (a81a9fe1; main.tex md5 8a3701a7…, main.pdf md5 069f81b0…). After: main.tex md5
+3f8c97797d026e515de1e3a17fba6508, main.pdf md5 fb6edbec0ca595bb02ff20ea5f6fd877, 20 pp. Only lines 739 and 745 changed. A
+script confirmed that the new `main.tex` is revision 3.2 plus exactly these three changes.
+1. L = 2 gap, Remark 8.9(4). "Choose $0<\eta<\eps_L<\dots<\eps_2<1$" became "Choose $0<\eta<\eps_L<\dots<\eps_2\ll1$". Now
+   ε_2 is small for every L ≥ 2, under the same "constants depending only on $N$, $L$ and $\tau$". Before, the conditions
+   forced this only for L ≥ 3, through ε_2² ≪ ε_3 < ε_2.
+2. "the conclusion fails" became "the conclusion can fail", both in the clause of Remark 8.9(1) ("; for other compact sets
+   the conclusion can fail, see (4)") and in the first sentence of (4).
+3. In (4) only, the index of the levels above m is renamed: ∏_{ℓ>m}(z^N − a_ℓ^N), "below $a_\ell^N$", "the discs
+   $B_{\ell,t}$, $\ell>m$, contribute $O(\eps_\ell)$" (twice), ∏_{ℓ>m}(1 − 3^{−N(ℓ−m)}) and "$O(\eps_\ell^2+\eta)$"; that is
+   12 replacements of k by ℓ. The k in "$(x_k,\dots,x_{n-1},x)$" (twice) and in "$k=(L-1)N$" is kept. The coordinator
+   proposed j, subject to a check that j is not already used in (4). The check failed: j is the index of the threshold
+   product ∏_{j=1}^{L−2}(1 − 3^{−jN}), where it counts level differences, and the position index in "At $r_mv_j$ … the
+   node $a_mv_j$", two sentences before the used-disc clause. So the editor used ℓ, which appears nowhere in §§8–10.
+
+Numerics behind the L = 2 flag (editor's scratch check outside the repository; evidence only). For L = 2 the script takes
+the sequence of (4) with η = 10^{−9}. At each step it computes the ratio in (1.1): |P(x_k)| divided by the maximum of |P| on
+K, sampled at 20000 points of each boundary circle (the maximum principle puts the maximum there). The table gives the
+minimum over the steps. In every case the worst step is the last point on the circle of radius r_1, where (4) says the
+ratio is 1 − o(1).
+
+| N | ε_2 | minimal ratio |
+|---|---|---|
+| 2 | 0.5 | 0.237 |
+| 2 | 0.1 | 0.872 |
+| 2 | 10^{−3} | 1 − 4·10^{−9} |
+| 4 | 0.2 | 0.056 |
+| 4 | 10^{−4} | 1 − 7·10^{−9} |
+
+So ε_2 < 1 alone does not make the sequence τ-Leja for a given τ < 1, and small ε_2 does. Disjointness also needs small
+parameters. For N ≥ 4 the closed discs B_{m,t}, 0 ≤ t < N, of one level are pairwise disjoint if and only if
+ε_m < 2 sin(π/N)/(1 − sin(π/N)); for N = 2 they always are. The bound exceeds 1 for N ≤ 8, but it is 0.485 for N = 16
+and 0.217 for N = 32. Blind T1's parameters (ε_2 = ϑ^L ≤ 3^{−4L³N}) satisfy every such condition.
+
+Build (TZ=America/Los_Angeles): main.tex copied to /tmp, three pdflatex passes, 0 warnings, no undefined references, no
+over/underfull boxes; 20 pp.; Author "Curated by Paata Ivanisvili", Creator and Producer empty. The rendered text of Remark
+8.9(1) (p. 17) and of (4) (p. 18) was read in the PDF.
