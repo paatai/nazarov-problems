@@ -211,8 +211,14 @@ Both scripts are single-threaded (numpy, mpmath) and each output file reproduces
   - Amendments (editor's flags, accepted by the coordinator): in Remark 8.9(4), "Choose 0 < η < ε_L < ⋯ < ε_2 ≪ 1", so that
     ε_2 is small also for L = 2, as the τ-Leja property and the disjointness of the discs need; "the conclusion can fail" in
     Remark 8.9(1) and in (4); in (4) the index of the levels above m is ℓ (j is already used in (4)).
+- **Round-3.2 confirmations:**
+  - Paper audit 4 (2026-12-21 01:26 PT): **CONFIRMED**, no required changes (`AUDIT_paper_4.md`, "Round 3.2 confirmation",
+    md5 daba61ab…). The amendments are correct. In particular, the L = 2 failure without ε_2 ≪ 1 is reproduced, and
+    nothing else changed between the revisions. Optional O3 (a clause on the discs B_{ℓ,t} in Remark 8.9(4)) is deferred
+    unless audit 3 requires changes.
+  - Paper audit 3: pending.
 - **Next:**
-  - Auditors 3 and 4 confirm revision 3.2 as amended. Then the paper is marked FINAL.
+  - Auditor 3 confirms revision 3.2 as amended. Then the paper is marked FINAL.
 - N1, the acknowledgments line, is house convention and stays.
 
 Previous status: **FINAL** (passed two independent paper audits; both round-1 re-reviews PASS on main.tex md5 c2799049…, main.pdf md5

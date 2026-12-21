@@ -572,3 +572,115 @@ Proposition~\ref{prop:ckl-known} gives a positive answer for sets $K$ contained 
   - the clause "; for other compact sets the conclusion fails, see (4)" of R1.3;
   - the sentence "The constants must be allowed to depend on $K$: … no $A,C$ serve all $K$ at once." of R1.5.
 - I will check that addendum when it is ready.
+
+## Round 3.2 confirmation (2026-12-21 01:26 PST)
+
+**Verdict: CONFIRMED.** No required changes. One optional clarification (O3) is given at the end.
+
+**Sources.**
+- Revision 3.2 as committed: `main.tex` md5 3f8c97797d026e515de1e3a17fba6508 (862 lines, commit 9a047993) and
+  `main.pdf` md5 fb6edbec0ca595bb02ff20ea5f6fd877 (20 pp.).
+- `REVISIONS.md`: "Round 3.1", "Round 3.2" and "Round 3.2, amendments".
+- `blind_T1.md`, read now as permitted.
+- The diffs were read from the git history (read-only): revision 3 (c787679b, md5 ed96ee32…), then 3.1 (d3516d14, md5
+  1eb6ff5d…), then 3.2 (a81a9fe1, md5 8a3701a7…), then the amended 3.2 (9a047993).
+
+**Nothing else changed.**
+- **3 → 3.1.** One phrase at l.785: "the answer is negative:" became "the answer is negative for $K=\Dbar$:". This is
+  correct and more precise, because the unrestricted inequality holds on lines and circles (Proposition 7.4).
+- **3.1 → 3.2 (amended).** Hunks only at l.739, l.744–745 (a blank line and the new item (4)) and l.787. The amendment
+  itself (a81a9fe1 → 9a047993) touches only l.739 and l.745.
+- **Comparison with my texts.** I compared each insertion token by token with the new texts of §7, imported from
+  `code_audit4/apply_required_changes.py`. The only differences are deviations 1–5:
+  - item (4): "fails" became "can fail"; "\eps_2<1" became "\eps_2\ll1"; "$N$ and $L$" became "$N$, $L$ and $\tau$";
+    "$L$ and $p$" became "$L$, $p$ and $\tau$"; and there are 12 replacements of k by ℓ. Only level indices changed; the
+    k of "(x_k,…,x_{n−1},x)" and of "k=(L−1)N" is kept;
+  - l.739: the clause of R1.3, with "can fail";
+  - l.787: the sentence of R1.5, with "$L$, $p$ and $\tau$"; the first sentence of O2 verbatim; and a replaced last
+    sentence of O2.
+- **Numbering.** I compared `main.aux` with revision 2 label by label, and no number changed. In §§8–10, ℓ occurs only in
+  item (4).
+
+**Rendered text and build.**
+- I read pp. 17–19 of the committed PDF with `pdftotext`:
+  - Remark 8.9(1), p. 17, ends "… every compact set K ⊃ T; for other compact sets the conclusion can fail, see (4).";
+  - item (4) is on p. 18, after item (3);
+  - in the paragraph after Problem 10.1 (p. 19), the R1.5 sentence follows "(Remark 8.9(1))", and O2 follows "… a line or
+    a circle.".
+- All of this reads correctly, and the references resolve: Remark 8.9(4), Lemma 2.3, Theorem 8.7, Proposition 7.2 and
+  Question 1.1.
+- Build in /tmp (TZ=America/Los_Angeles, three passes):
+  - 0 warnings, no undefined references, no overfull or underfull boxes, 20 pp.;
+  - `pdftotext` output identical to that of the committed `main.pdf`;
+  - Author "Curated by Paata Ivanisvili", Creator and Producer empty.
+
+**Deviations (all correct and justified).**
+1. **τ-dependence.** The constants now depend "only on N, L and τ", and K "depends on L, p and τ", also in the R1.5
+   sentence. This is necessary, and my texts were wrong here.
+   - The shadow step gives a ratio of at least ∏_{ℓ>m}(1 − 3^{−N(ℓ−m)}) − o(1) ≥ T − o(1). The o(1) must be below T − τ,
+     so the smallness depends on τ; blind T1 uses ϑ ≤ (1 − τ/T)/(12LN).
+   - No single K serves all τ < T. For fixed parameters, the ratio at a_2v_0 (L ≥ 3), or at 0 (L = 2), is strictly
+     below T (blind §2.9).
+   - In Problem 10.1, τ is fixed before K, so a τ-dependent K is harmless for the R1.5 sentence.
+2. **The L = 2 gap ("ε_2 ≪ 1").** Necessary; my text had this gap. For L ≥ 3, the conditions ε_2² ≪ ε_3 < ε_2 force
+   ε_2 ≪ 1, but for L = 2 nothing did. My own numerics used ε_2 = δ ≪ 1, so they did not detect it.
+   - Independent check: numpy in /tmp, η = 10^{−9}, 20000 points per boundary circle. The minimal ratio in (1.1) is
+     always at the last point on the circle of radius r_1:
+
+     | N | ε_2 | minimal ratio |
+     |---|---|---|
+     | 2 | 0.5 | 0.2375 |
+     | 2 | 0.1 | 0.8721 |
+     | 2 | 10^{−3} | 1 − O(10^{−9}) |
+     | 4 | 0.2 | 0.0558 |
+     | 4 | 10^{−4} | 1 − O(10^{−9}) |
+
+   - For N = 2 and ε_2 = 0.5 the maximum is on B_{2,1}: |P| ≈ 2.0 near −1.25 + 0.25i, against 0.475 at −1/3.
+   - Disjointness also fails without the fix. For N ≥ 3, the closed discs B_{m,t}, 0 ≤ t < N, are pairwise disjoint if and
+     only if ε_m < 2 sin(π/N)/(1 − sin(π/N)): the centres are 2r_m(1 + ε_m/2) sin(π/N) apart and the radii are r_mε_m/2.
+     The bound is 4.83, 1.24, 0.485 and 0.217 for N = 4, 8, 16 and 32, so "ε_2 < 1" does not give disjointness for N ≥ 16.
+   - The reviser's table is reproduced exactly.
+3. **"can fail".** Correct. Item (1) proves the conclusion for K ⊃ T, and (4) shows that it fails for some other K;
+   "fails" would claim this for every K ⊅ T.
+4. **k → ℓ.** Correct and consistent: 12 replacements, all of them level indices. ℓ is new in §§8–10, so it clashes with
+   nothing. j keeps two local meanings in (4), the index of the threshold product and the position index; both are bound
+   locally and read unambiguously.
+5. **O2, last sentence.** Correct.
+   - Lemma 2.3 gives |x_i − x_j| ≥ τδe^{−nG(δ)} for all 0 ≤ i < j ≤ n − 1. Both x_0 = a_Lv_0 and r_Lv_0 are nodes (N ≥ 2),
+     at distance a_L − r_L = ε_L because r_L = 1. So Δ_δ ≤ ε_L for every δ > 0.
+   - diam K ≥ 2a_L > 2, and I_τ(Y_{L,3}(V_N)) is a fixed finite number: Y depends on neither η nor the ε_m. So
+     I_τ(Y) ≤ τ^{−1}diam(K)/Δ_δ for every δ once τε_L I_τ(Y) ≤ 2.
+   - That is achievable within the family of (4): take ϑ → 0 in blind T1's parameters.
+   - The sentence is limited to the tail Y_{L,3}(V_N), which is what blind T1 §4 checked. It shows that these examples do
+     not refute the K-uniform scale-pair version, and claims nothing more. This agrees with version (B) in §3.2.
+
+**The inserted text as a whole.**
+- Item (4) with the deviations states satisfiable conditions:
+  - η ≪ ε_L; ε_{m′} ≪ ε_m and ε_m² ≪ ε_{m′} for m < m′; ε_2 ≪ 1;
+  - constants depending on N, L and τ.
+- Blind T1's family satisfies all of them: ε_m² = ϑ^{2L−4+2m} ≪ ϑ^{L−2+m′} = ε_{m′}, since L − 2 + 2m > m′. The conditions
+  make the discs disjoint and are exactly those used in the case analysis.
+- The threshold T = ∏_{j=1}^{L−2}(1 − 3^{−jN}) is the case m = 2 of the shadow bound. It is sharp for the family (blind
+  §2.9), consistent with my round-2 table, where the minimal ratios sat just below T.
+- The last two sentences of (4) and the R1.5 sentence are qualified by τ < 1. The case τ = 1 is untouched (blind T3), and
+  no inserted sentence claims otherwise.
+- Remark 8.9(1) for K ⊃ T, the K-dependent Problem 10.1, the abstract and §1.4 are unchanged and consistent with (4).
+
+**Optional (O3, not required).**
+- The sketch in (4) does not say why the discs B_{ℓ,t} are harmless at the point 0 and on the circle of radius r_1, which is
+  exactly where the L = 2 gap showed up.
+- Each such disc contains one node a_ℓv_t, within r_ℓε_ℓ of all its points, and the other factors are bounded in terms of N
+  and L. So it contributes O(ε_ℓ).
+- The old string below occurs once in `main.tex`, and a /tmp copy with the change builds cleanly (20 pp., 0 warnings).
+
+Old:
+
+```latex
+At $0$ and on the circle of radius $r_1$ the ratio is $1-o(1)$, because apart from the factors controlled by Lemma~\ref{lem:binary} the polynomial depends only on $z^N$ and $|z|$.
+```
+
+New:
+
+```latex
+At $0$ and on the circle of radius $r_1$ the ratio is $1-o(1)$, because apart from the factors controlled by Lemma~\ref{lem:binary} the polynomial depends only on $z^N$ and $|z|$, and the discs $B_{\ell,t}$ contribute $O(\eps_\ell)$.
+```
