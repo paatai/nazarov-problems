@@ -1042,7 +1042,7 @@ problems:
   - nonhomogeneous harmonic analysis
   - round spheres
   recorded: '2026-12-21 02:29 PT'
-  recorded_commit: 7bf65e32
+  recorded_commit: 3e1d172c
 - id: N048
   slug: power-type-instead-of-logarithmic-dependence-on
   title: Power-type instead of logarithmic dependence on the number of large-density scales

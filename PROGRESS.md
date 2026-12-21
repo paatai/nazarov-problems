@@ -1460,3 +1460,6 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   finite-range approximation), citation fix F2, numerics wording F3. Awaiting blind A (bc-6b665fa9).
 - 2026-12-21 02:24 PT — N116 constructor G (bc-6be64b4e) done: PARTIAL, obstruction Lemma M (necessary and sufficient for (H_F) on the
   iterate set, given (Fin)); G0 repairs the ε₀ of the unaudited F3. No audit, no sheet change; attack paused.
+- 2026-12-21 02:29 PT — N047 (F) sharpness recorded: the hostile auditor (bc-b4be13c2) adjudicated blind B6 (Theorem 7.1) as a
+  correct and complete proof of the lower bound (1+ρ_m(s)²)^{1/2} in the sphere class, so it is doubly verified. The best
+  constant is of exact order (m−s)^{−1}. Commit 3e1d172c.

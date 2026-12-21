@@ -14,7 +14,7 @@ Log: PROGRESS.md section "Continuation run"; literature log `catalog/recheck/LOG
 Build PDFs with `TZ=America/Los_Angeles` set: the machine clock is UTC, and LaTeX's \today (the "Status as of" line) would
 otherwise show the next day in the evening. Write all dates and times in Pacific time.
 
-Status at 2026-12-21 02:24 PT:
+Status at 2026-12-21 02:29 PT:
 - Disks: 46 yellow, 43 green, 73 half, 75 red. At the start of the run they were 43, 42, 65, 87.
 - Literature: N044, N079, N177 found solved (preprints, each checked independently in full).
 - Verified this run (hostile audit + blind reconstruction; recorded on the sheets, in problems.yaml and in each AUDIT.md):
@@ -56,11 +56,12 @@ Status at 2026-12-21 02:24 PT:
     all p < ∞, and are C¹ if D𝒢 is Hölder on bounded sets (γ = 1 fails). The C¹ example (v) is sharp in the Hölder scale.
     Hostile audit B (no math error; attribution fix H1: NZ Remark 1.2) and blind B (D1–D5 VALID) both passed. The paper
     `paper/nonsmooth-decay/` is unchanged; the sheet notes that its remark after Theorem 7 is superseded.
-  - N047 (F), half+ (2026-12-21 02:20 PT; `targets/riesz-sphere/`, recorded_commit 7bf65e32): the maximum principle holds for
+  - N047 (F), half+ (2026-12-21 02:20 PT; `targets/riesz-sphere/`, first recorded_commit 7bf65e32): the maximum principle holds for
     μ = fσ on round m-spheres in ℝ^d for m−1 ≤ s < m, s > 1, with constant O((m−s)^{−1}); in ℝ³ for every 0 < s < 2 (with
     (D) and EN18); sup_S|R^sμ| ≤ √3Λ; a reduction for 1 < s < m−1. Hostile audit A (all VALID; Remark 12 status fix) and
-    blind A (B1–B7 VALID) both passed. The matching lower bound (Remark 12 / blind B6) awaits the auditor's adjudication of
-    B6 (bc-b4be13c2).
+    blind A (B1–B7 VALID) both passed. Sharpness recorded 2026-12-21 02:29 PT (recorded_commit 3e1d172c) after the auditor
+    adjudicated blind B6 (Theorem 7.1) as correct and complete: the best constant in this class is at least
+    (1+ρ_m(s)²)^{1/2} for 1 < s < m, so it is of exact order (m−s)^{−1}.
 - In flight:
   - Sixth pass (`targets/SIXTH_PASS_CANDIDATES.md`, launched 2026-12-21 00:31 PT), four constructors:
     - N095(b), the Kostlan lower tail at speed n^{m/2} (bc-a53d650e, `targets/kostlan-lower-tail/`): claim under review,
