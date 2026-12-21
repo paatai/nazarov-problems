@@ -1176,3 +1176,9 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
     - AUDIT.md;
     - NOTE C6 and constructor_A §6.4/§7 marked superseded.
   - Paper update (the prob:ckl paragraph and the localization remark) is still to do.
+- 2026-12-20 22:59 PT — Workers:
+  - Bang degree constructor A (bc-560ea44f) ended with an error before saving anything. It was relaunched as
+    bc-dbc0465b, with incremental saving required.
+  - N162 paper revision launched (bc-4e2592b0): a new section on the failure of the separated Key Lemma; prob:ckl, prob:disc
+    and the localization remark updated. A paper audit follows.
+  - PR #2 description updated.
