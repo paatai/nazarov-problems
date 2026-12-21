@@ -27,7 +27,8 @@ Status at 2026-12-20 22:59 PT:
   - N196, red → half: two finite subgroups generating an infinite group; every Cayley graph of p3; two-ended dichotomy.
   - N162, half (stronger): the separated complex Key Lemma fails on the disc for every τ, A, C (binary Leja stacks).
 - In flight:
-  - N162 paper revision (bc-4e2592b0); then a paper audit.
+  - N162 paper revision 2 written (new §8; 20 pp.); paper audits 3 (bc-eab44888) and 4 (bc-1fd6cbe1, independent,
+    paper-only) running. The paper's STATUS is "revision 2, paper audit pending" until both pass.
   - Late confirmations of the constructor v2 files for N162 and N095: both CONFIRMED (N095 credit sentence corrected on the sheet).
   - N196 constructor C claims (Z/2)²-quotient criterion, nilpotent dichotomy, all 17 wallpaper groups, odd-coset
     contraction C4: hostile audit C (bc-17a415fc) and blind C (bc-bf9dbcd7, brief `blind_statements_C.md`) running.
