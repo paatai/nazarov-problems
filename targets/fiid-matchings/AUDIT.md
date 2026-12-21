@@ -59,3 +59,4 @@ of p3 has an FIID perfect matching).
   perfect matching. The coordinator notes that this needs "not two-ended" plus Lyons–Nazarov in the infinitely-ended case,
   not one-endedness.
 - Status: hostile audit passed; awaiting blind reconstruction B (bc-8dad3de0, level 1, `blind_statements_B.md`).
+- 2026-12-20 22:06 PT: constructor B version 5 (md5 2ac6edfe, 454 lines) applies fixes F1–F6. The coordinator checked the diff against version 4: attribution, references and wording only; no statement, proof or tag changed.
