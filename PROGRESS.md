@@ -1265,3 +1265,11 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
     - Kostlan (N094) hostile audit A: VALID WITH FIXES (credit only); blind A pending.
     - Leja paper audit 3: PASS WITH MINOR REVISIONS; audit 4 pending.
   - Disks: 46 yellow, 42 green, 69 half, 80 red.
+- 2026-12-21 00:19 PT — Leja paper (N162) revision 2: paper audit 4 PASS WITH MINOR REVISIONS (bc-1fd6cbe1).
+  - Every §8 proof re-derives. Required: scope wording R1.1–R1.5, and R2, a proof of the (H) sentence.
+  - New claim F1 (R1.6): the stacks are tails of τ-Leja sequences of finite unions of discs, so Problem 10.1 with
+    K-independent constants fails for τ < 1.
+  - Plan:
+    - blind check T1–T3 of F1 (bc-a22b74a9, brief `paper/leja-complex/blind_T1_statements.md`);
+    - revision 3 by bc-4e2592b0 applies audit 3 R1–R6 and audit 4 R1.1–R1.5 and R2, merged, without R1.6;
+    - R1.6 is added if T1 is VALID; then both auditors confirm.
