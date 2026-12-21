@@ -300,9 +300,16 @@ Status at 2026-12-21 02:58 PT:
         (6) (commit a41c495f). Constructor version 2 DONE 08:06 PT (md5 c2660cdb…, 809 lines; statements unchanged; F1–F5, R1–R8);
         CONFIRMED WITH REMARKS 08:18 PT (C1, C2 editorial); version 2.1 (08:26 PT, md5 bb7a445a…) checked by the coordinator
         against the diff; target closed;
-  - Eleventh pass: planner (bc-b9c7a872) launched 09:12 PT, writes `targets/ELEVENTH_PASS_CANDIDATES.md` (up to four candidates,
-    due about 09:50 PT; at least one serious evaluation outside the nodal block; no overlap with the five targets in flight).
-    Constructors to launch about 09:55 PT, recordable before 17:30 PT.
+  - Eleventh pass: planner (bc-b9c7a872) DONE 09:31 PT, `targets/ELEVENTH_PASS_CANDIDATES.md` (md5 961061fe…, 375 lines): three
+    candidates, all transplants or short arguments on half sheets; nothing outside the nodal block reached grade A (best reserve:
+    the N180 Dini threshold, grade B). Constructors launched 09:36 PT (same VM):
+      - rank 1, N095(b): upper tail e^{−c√d} for N_d on every real projective manifold (m = 2 core, then m ≥ 3), two-sided
+        concentration with item (15) (bc-c32d90b9, `targets/algebraic-upper-tail/`, due about 12:00 PT);
+      - rank 2, N094: lim d^{−m/2} Var N_d = vol_g(ℝX)σ²_BF(m) on every real projective manifold; fallback first: Kostlan on ℝP^m,
+        all degrees, m ≥ 3 (bc-15d967da, `targets/algebraic-variance-limit/`, due about 12:15 PT);
+      - rank 3, N225: Var N_⋆ ≥ cR^{2d−α_K} for long-range q∗W in d ≥ 3, α_K < 2, at every level with a sign-definite Dini
+        derivative of ν_⋆; order R^{2d−α_K} with BMM25 (bc-c6f7df72, `targets/longrange-variance-order/`, due about 11:20 PT;
+        novelty caveat: BMM22 end of §2 and McA26 §1.1).
   - Tenth pass: planner (bc-f4d8a3a0) DONE 07:52 PT, `targets/TENTH_PASS_CANDIDATES.md` (md5 08189515…, 377 lines; committed): three
     candidates, not five; the long-range lower-tail speed is deferred until `ns09-lower-tail` reports. Constructors launched 07:59 PT,
     due about 11:15 PT:
@@ -327,7 +334,9 @@ Status at 2026-12-21 02:58 PT:
         (Royen), (c) levels, Proposition I (mean; SW (1.4) constant = ν_α Vol), Corollary 12.2 (BMW Definition 1.7 holds, hence
         BMW Theorem 1.8), Corollary 12.3 (N092(i) window reading with exponential lower tail). Not obtained: bounded windows,
         optimality for α > 0. Hostile audit A bc-a90cb948 and blind A (level 1, claims W1–W8, brief `blind_statements_A.md`)
-        bc-56dfc015 launched 08:53 PT.
+        bc-56dfc015 launched 08:53 PT. Blind A DONE 09:31 PT (md5 7d388e6f…, 637 lines): W1–W7 VALID (own proofs), W8 VALID as far
+        as a search can tell; caveat: Hörmander's local Weyl law for V ≠ 0 quoted from memory (passed to the auditor 09:35 PT as a
+        citation point; BMW Def. 1.7 misprint N(F;R) → N(Φ_L)). Open: hostile audit A.
       - rank 4 (deferred, launched 08:15 PT after the credit check reported), N095: lower-tail speed R^{2β−m} for long-range
         q*W, m/2 < β ≤ m, matching Proposition D up to a logarithm (bc-7fb583b9, `targets/longrange-lower-tail/`, due 10:45 PT).
         Constructor A DONE 08:52 PT (md5 2069a995…, 843 lines), PROVED: speed exactly R^{2β−m} (β < m) and R^m/log²R (β = m) at
@@ -360,7 +369,12 @@ Status at 2026-12-21 02:58 PT:
       bc-7020f510 and blind A (level 1, claims Q0–Q8, brief `blind_statements_A.md`) bc-31736bd0 launched 08:26 PT. Blind A DONE
       09:29 PT (md5 fd4eb612…, 509 lines): Q0–Q4 VALID (part (a), both examples, t-exponent ±4); Q5–Q7 NOT RECONSTRUCTED (no
       counterexample; missing SL, BAL, P; names hexacosm {t^{±5}, (e₁t⁶)^{±1}} as uncovered by its tools; Lemma O obstructs
-      two-phase switching for bipartite S). If the audit passes part (b), a level-2 blind B follows. Open: hostile audit A;
+      two-phase switching for bipartite S). Hostile audit A DONE 09:30 PT (md5 2c0cbffc…, 867 lines): VALID WITH FIXES — every proof
+      checks; F1 Corollaries B4, B5, Z overclaim: Borel only when ⟨S_odd⟩ has infinite index (FIID for every S; the whole class of
+      (5)(d) is Borel; residue e.g. {t^{±1}, (e₁t)^{±1}}); F2 credit of the O2 sets; F3 Gallai = LP Theorem 3.1.13; F4 sheet text
+      §9 as item (8)(a)–(c). Blind B (level 2, brief `blind_statements_B.md`, claims P0–P7: Theorems B‴, O, the case splits)
+      bc-51e45295 launched 09:33 PT; constructor version 2 (F1–F4) requested 09:34 PT. Item (8) is recorded after blind B; if
+      blind B fails, (8)(a) and the doubly checked parts of (8)(b) (Theorem K, K1, K4) are recorded alone;
     - rank 3, N095(b) lower tail at speed d^{m/2} for real algebraic (Kodaira) ensembles (bc-fed0662f, `targets/kodaira-lower-tail/`,
       due 10:30 PT): constructor A DONE 07:32 PT (md5 c51623ec…, 1032 lines), PROVED — Theorem A′ (speed d^{m/2}, every (X, L, h),
       m ≥ 1, volumes in 𝐠 = πg_ω), Corollary A″ (E N_d ~ ν_BF vol d^{m/2}; the requested form), Proposition B (optimal along every
