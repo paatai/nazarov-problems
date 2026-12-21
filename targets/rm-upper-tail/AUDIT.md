@@ -170,3 +170,10 @@ against version 1 of commit b47c9984).
   constructor and the coordinator's reading of the diff.
 - The changelog notes that §9 still calls this result "(11)", the number proposed in version 1; the sheet records it as (12).
 - Confirmation requested from the hostile auditor (bc-4a8a12b2) at 06:53 PT. The verified record above is unchanged.
+
+**Version 2 CONFIRMED** by the hostile auditor (bc-4a8a12b2) at 06:54 PT. The record is "Confirmation of version 2", appended to
+`audit_hostile_A.md` (now md5 f3403edb…, 356 lines; the first 334 lines are unchanged).
+- The diff against b47c9984 makes exactly the six changes: F1, F2, R1, R5 (two places), the row-15 tag and the changelog.
+- The conditional wording of Corollary 2S(b) in the Summary, §1.3 and §7 is still true and its proviso is now met; aligning it is
+  optional.
+- **Target closed.**

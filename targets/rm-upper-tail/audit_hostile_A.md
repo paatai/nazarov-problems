@@ -332,3 +332,25 @@ P{|N_S(R;F) − ν vol S(R)| > ε vol S(R)} ≤ Ce^{−cR} + 2e^{−c·vol(RS)} 
 The upper tail (Theorem U, speed R) is the bottleneck, and the lower tail has speed R^m. For m = 2 this is the remark in item (9) of the sheet
 (l. 199–207). Corollary 2S(a) becomes a special case: its input from BMR20 (speed R^{mα/(m+α)}) is superseded by item (11), but it remains correct.
 Ledger row 15 may then be tagged [proved] (Theorem U together with sheet item (11)). The rest of this file is unchanged.
+
+## Confirmation of version 2
+
+Written 2026-12-21, 06:54 PT, from the read-only `git diff b47c9984 -- targets/rm-upper-tail/constructor_A.md`. Version 1 (commit b47c9984):
+md5 57cfd6d779835e72c9ea87f58acbdec6, 490 lines. Version 2 (working tree): md5 06242ff72302cf3fb16afdcb49491869, 508 lines.
+
+**Answer: CONFIRMED.** The diff has 23 insertions and 5 deletions (490 + 23 − 5 = 508), in exactly six places:
+
+| Change | Version 2 | As specified? |
+|---|---|---|
+| F1 | new paragraph after the statement of Theorem L, §1.3 (l. 84–85) | yes, the sentence of §3 F1 verbatim (in LaTeX) |
+| F2 | Remark 5.3 (l. 338) | yes, the replacement of §3 F2 verbatim; the rest of the remark is unchanged |
+| R1 | §7, proof of Corollary 2S(a) (l. 373–374) | yes, one clause (scope of the law of large numbers in [BMR20, Cor. 1.6]; only its use for closed cubes is verified) |
+| R5 | §8 findings (l. 432) and bibitem DRRV in §9 (l. 492) | yes, both now read arXiv:2108.08008v3 |
+| Ledger row 15 | l. 52 | yes, tag [proved], by Theorem U (row 11) and sheet item (11), citing the Addendum; the claim text is unchanged |
+| Changelog | new section at the end (l. 495–508) | lists exactly these five changes; the md5 and line count it gives for version 1 are correct |
+
+No other line changed. The list of sources read in §8 (l. 426) still says "2108.08008" without a version. That is right, since it records what was read.
+As the changelog says, Corollary 2S(b) keeps its conditional wording in the Summary, in §1.3 and in the heading of its proof in §7 (l. 380, tag
+[conditional on (LT_m)]). That wording remains true and its proviso is met by sheet item (11) (Addendum), so this is not an error. Aligning those
+three places with row 15 is optional. The changelog's statement that the result is now N095 sheet item (12) matches the current sheet
+(item (12), "Dimensions m ≥ 3: the upper tail").
