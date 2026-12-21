@@ -2008,3 +2008,22 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
     found the lattice paper independently.
   - Sheet: N225 item (9), header sentence, Previous results clause, credit for (8), What remains, bibliography (commit d3960dc8).
     N225 stays half.
+- 2026-12-21 10:54 PT — **N095(b): the upper tail for every real algebraic ensemble, verified (N095 item (22)).**
+  - Result: for the random real sections s_d of L^d over a real projective manifold X of dimension m (positive real Hermitian
+    line bundle, Kostlan's normalisation in general), the number N_d of components of the real zero set satisfies
+    P{N_d > (ν_BF + ε)V_d} ≤ C exp(−c√d), V_d = vol(ℝX) d^(m/2), for every m ≥ 1. Components of diameter at least δd^(−1/2) have the
+    upper tail at speed d for m = 2 and d^(m/(2(m−1))) for m ≥ 3; the same holds on the double cover. With the lower tail of item (15),
+    N_d concentrates at speed √d in both directions; for m = 1 (real zeros on a real curve) this speed is optimal.
+  - Method: the proof of item (10) (Kostlan's ensemble) run on the cells and local estimates of item (15), with the exponential
+    off-diagonal decay of the Bergman kernel (Ma–Marinescu) in place of the Gaussian decay of Kostlan's kernel, after a real
+    holomorphic frame is normalised to second order at a real centre; cells cover ℝX chart by chart, no antipodal symmetry.
+  - Credit: new as far as we can tell for m ≥ 2 outside Kostlan's ensemble, and for real zeros on real curves outside Kostlan's
+    ensemble. For one-variable Kostlan polynomials, Aguirre–Nguyen–Wang (EJP 2025, Thm 2.9) had the two-sided bound with a loss of a
+    power of log n; (22) removes it for Gaussian coefficients. Gayet–Welschinger and Ancona's rarefaction results concern counts far
+    above the mean; Ancona's 2021 bound near the mean is super-polynomial, not exponential (its Remark 1.2 calls the exponential bound
+    work in progress). No new probabilistic method.
+  - Hostile audit: valid with four local fixes (an inference in the m = 1 stability step, two citations, the list of replaced
+    symmetries). Blind reconstruction: P1–P5 proved by a different route in the two main steps (Gaussian isoperimetry for the bulk of
+    the cells; a Gaussian quadratic form, with on-diagonal kernel asymptotics only, at complex points); P6 confirmed by its own search.
+  - Sheet: N095 header, Answer box, item (22), proof in brief, credit, Previous results (m = 1 Kostlan: ANW25 settled), Still open,
+    bibitems ANW25 and Anc20 completed (commit 80d5bc74). N095 stays half.
