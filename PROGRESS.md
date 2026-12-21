@@ -1479,3 +1479,6 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   Leja paper: revision 3.4 requested (bc-4e2592b0), acknowledgments only, for the same rule.
 - 2026-12-21 02:58 PT — Leja paper revision 3.4 committed (cad35b78; acknowledgments only). N094 trigonometric ensembles: blind A
   (bc-88530cfb) T1–T5 VALID (T3(a),(b) for L ≥ 2 as stated); awaiting hostile audit A (bc-102882b0).
+- 2026-12-21 02:59 PT — N095(b) odd-n optimality (K5): hostile audit A2 (bc-009f636f) VALID WITH FIXES (cosmetic constants 0.4299,
+  0.0965, a cross-reference). Credit added to the sheet's item (8): for m = 1 the even-degree optimality is Dembo–Mukherjee,
+  Ann. Probab. 43 (2015), Remark 1.9 (reference checked). Awaiting blind B (bc-7a5e5959).
