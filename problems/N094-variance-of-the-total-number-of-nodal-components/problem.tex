@@ -35,8 +35,9 @@ no.~3, 205--278; arXiv:1507.02017, DOI~10.15407/mag12.03.205; \S1.5.2, remark af
 arXiv v1 PDF).\\
 \textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result: for Kostlan's ensemble on
-$\mathbb S^m$, $c_mn^{m/2}\le\operatorname{Var}N(f_n)\le C_m n^{m/2}$ for all $m\ge2$ and large $n$, so $\operatorname{Var}N(f_n)\asymp L^m$, the natural
-guess up to constants; the same holds for nodal domains; for random trigonometric polynomials on $\mathbb T^m$, $m\ge2$,
+$\mathbb S^m$, $\operatorname{Var}N(f_n)\sim2|\mathbb S^m|\sigma^2_{BF}(m)\,n^{m/2}$ for all $m\ge2$, with $\sigma^2_{BF}(m)>0$ the
+Bargmann--Fock constant, which confirms the natural guess $\operatorname{Var}N\asymp L^m$ with an asymptotic formula; the same holds for
+nodal domains; for random trigonometric polynomials on $\mathbb T^m$, $m\ge2$,
 $c_mL^m\le\operatorname{Var}N(f_L)\le C_mL^m(1+\log L)^m$ (degree at most $L$ in each variable) and
 $c_mL^m\le\operatorname{Var}N(f_L)\le C_mL^{(3m-1)/2}$ (frequencies in the ball $|k|\le L$), and the same lower bounds hold for
 nodal domains; for random real algebraic hypersurfaces of a real projective manifold of dimension $m\ge2$ (Kostlan's
@@ -104,8 +105,8 @@ on compact manifolds.
 \end{itemize}
 
 \section{Our progress}
-verified (passed hostile audit and blind reconstruction) --- partial results (the order of the variance for Kostlan's ensemble
-and on every real projective manifold; two-sided bounds for trigonometric ensembles).
+verified (passed hostile audit and blind reconstruction) --- partial results (an asymptotic formula for the variance for Kostlan's
+ensemble, and its order on every real projective manifold; two-sided bounds for trigonometric ensembles).
 
 \begin{quote}
 \textbf{Partial result; the problem remains open.}
@@ -155,9 +156,21 @@ $\operatorname{Var}N_d\asymp d^{m/2}\asymp\E N_d$. The same holds for the number
 \end{itemize}
 Here $\E N_d\asymp d^{m/2}$ is due to Gayet and Welschinger \cite[Theorem~1.1]{GW16}, \cite[Corollary~1.3]{GW14}. For Kostlan's ensemble
 with $m=2$, $N(f_n)=2N_n-\mathbf 1\{n\text{ odd}\}$ almost surely, where $N_n$ counts the components in $\R P^2$, so
-$\operatorname{Var}N(f_n)=4\operatorname{Var}N_n$ and (5) is equivalent to (1) in that case. For $m\ge3$ no such identity holds (two
-components with connected preimage in $\mathbb S^m$ occur with positive probability for every even $n\ge4$), and (1) and (5) are proved
-independently.
+$\operatorname{Var}N(f_n)=4\operatorname{Var}N_n$ and (5) is equivalent to (1) in that case. For $m\ge3$ the same identity holds for odd
+$n$ (see (6)); for even $n\ge4$ it fails, since two components with connected preimage in $\mathbb S^m$ then occur with positive
+probability. For $m\ge3$, (1) and (5) are proved independently.
+
+\smallskip
+\noindent For Kostlan's ensemble $f_n$ on $\mathbb S^m$, $m\ge2$, the normalized variance in (1) converges:
+\begin{itemize}
+\item[(6)] \emph{Variance asymptotics.} $\lim_{n\to\infty}n^{-m/2}\operatorname{Var}N(f_n)=2|\mathbb S^m|\,\sigma^2_{BF}(m)$, where
+$|\mathbb S^m|$ is the volume of the unit sphere and $\sigma^2_{BF}(m)>0$ is the limiting variance per unit volume of the number of nodal
+components contained in a cube for the Bargmann--Fock field on $\R^m$, the stationary Gaussian field with covariance $e^{-|x|^2/2}$
+\cite[Theorems~1.2--1.3]{BMM24}, \cite[Theorem~2.3]{McA26} (arXiv v2 numbering). The same limit holds for the number of nodal domains.
+Let $N_n$ be the number of components of $Z(f_n)$ in $\R P^m$, as in (5) with $X=\mathbb CP^m$ and $d=n$. If $m=2$, or if $n$ is odd,
+then $N(f_n)=2N_n-\mathbf 1\{n\text{ odd}\}$ almost surely, so $\operatorname{Var}N_n=\frac14\operatorname{Var}N(f_n)$ and
+$n^{-m/2}\operatorname{Var}N_n\to\frac12|\mathbb S^m|\,\sigma^2_{BF}(m)$, for $m=2$ along all $n$ and for $m\ge3$ along odd $n$.
+\end{itemize}
 \end{quote}
 
 \noindent\emph{Proof in brief.}
@@ -228,6 +241,19 @@ oval. Nodal domains: with $\mathbb Z/2$ coefficients, the exact sequence of the 
 number $\Omega_d$ of components of $\R X\setminus Z$ equals $b_0(\R X)+N_d-\operatorname{rank}\big(H_{m-1}(Z)\to H_{m-1}(\R X)\big)$,
 so $\Omega_d-N_d$ is confined to an interval of length $b_1(\R X;\mathbb Z/2)$. Our blind reconstruction proves the two-point
 non-degeneracy and the nodal-domain bound on its own.
+\item \emph{The limit} (6). The variance identity behind (1) is rewritten as a signed two-point Kac--Rice integral; its weight at a pair
+of points is the product of the jumps of $N$ for two zero sets conditioned to be singular at these points. On an event of probability
+close to $1$, the jump equals twice the jump of the number of components of the zero set in a ball of fixed radius $R$, in the scale
+$n^{-1/2}$, around the singular point; the factor $2$ comes from the antipodal singular point. In the scale $n^{-1/2}$ the conditioned
+fields converge to Bargmann--Fock fields conditioned to have singular zeros at two points, and the two-point bounds behind (1), uniform
+in $n$, give dominated convergence. The probability of the good event tends to $1$ as $R\to\infty$ because a conditioned Bargmann--Fock
+field has at most one unbounded nodal component almost surely; this follows from Severo's uniqueness theorem \cite{Sev23} by the
+Cameron--Martin theorem and a stability argument. The limit is McAuley's formula for $\sigma^2_{BF}(m)$ \cite[Theorem~2.3]{McA26},
+which is positive by \cite[Theorem~1.3]{BMM24}. For $\R P^m$, the antipodal map permutes the components of $Z(f_n)$, and a
+homology computation in $\R P^m$ shows that the number of self-antipodal components is $n\bmod2$ if $m=2$ and $1$ if $n$ is odd. Our
+blind reconstruction gives a second proof along the same lines, with its own transfer of the uniqueness of the unbounded component;
+for odd $n$ it uses the tree of nodal domains and nodal components, on which the antipodal map acts as an involution that fixes no
+vertex and therefore reverses exactly one edge.
 \end{itemize}
 
 \noindent\emph{Novelty and credit.}
@@ -279,26 +305,36 @@ including Kostlan's hypersurfaces of $\R P^m$, in the literature (searches of De
 \cite{DLM06,MM15}, in the form collected in \cite[Section~3]{Let19}. For Kostlan's ensemble, the case $m=2$ is equivalent to (1), and
 for $m\ge3$ the proof is that of (1) without the antipodal pair. New are the general $(X,L,h)$, the two-point non-degeneracy of the
 rescaled Bergman kernel uniformly down to the diagonal, and the transplant of both proofs of (1).
+\item Item (6): we found no asymptotic formula for the variance of the number of nodal components of Kostlan's ensemble, in any
+dimension, in the literature (searches of Dec.~21, 2026); the Euclidean results \cite{BMM24,BMM25,McA26} concern stationary fields on
+$\R^m$. McAuley \cite[\S2.5]{McA26} anticipated limit theorems on manifolds through the covariance formula of \cite{BMR20} (see
+above); we use instead the finite-dimensional identity behind (1). New are the localization of the jumps on the sphere, with the
+antipodal factor $2$, and the transfer of Severo's uniqueness theorem to the conditioned Bargmann--Fock field. Through the identity
+$N(f_n)=2N_n-\mathbf 1\{n\text{ odd}\}$, (6) also gives the first limit of $d^{-m/2}\operatorname{Var}N_d$ on a real projective
+manifold that we know of (Kostlan's hypersurfaces of $\R P^m$; along odd $n$ if $m\ge3$).
 \end{itemize}
 
 \noindent\emph{What remains.}
 \begin{itemize}
-\item An asymptotic formula for Kostlan's ensemble, i.e.\ the existence of $\lim_n n^{-m/2}\operatorname{Var}N(f_n)$, and a central
-limit theorem; effective constants in (1)(b).
+\item A central limit theorem for Kostlan's ensemble, with the normalization $n^{m/4}$ that (6) shows to be the right one; effective
+constants in (1)(b).
 \item Lower bounds for long-range ensembles: the order of $\operatorname{Var}N$ for spherical harmonics (only $L^\sigma$ is known
 \cite{NS20}; the first step of the proof of (1)(b), the decomposition into many independent bumps, fails there).
 \item For trigonometric polynomials: sharpening the upper bounds of (3), i.e.\ removing $(\log L)^m$ (cube) and closing
 $L^{(3m-1)/2}$ versus $L^m$ (ball); effective constants in (4).
 \item For real algebraic manifolds: the existence of $\lim_d d^{-m/2}\operatorname{Var}N_d$ and a central limit theorem; effective
-constants; for $m\ge3$, an exact relation between $\operatorname{Var}N(f_n)$ on $\mathbb S^m$ and $\operatorname{Var}N_n$ on $\R P^m$
-for Kostlan's ensemble.
+constants. For Kostlan's hypersurfaces of $\R P^m$ the limit follows from (6) when $m=2$, and along odd $d$ when $m\ge3$; along even
+$d$ it would follow if the number of components of $Z(f_d)\subset\mathbb S^m$ invariant under $x\mapsto-x$ had variance $o(d^{m/2})$.
 \end{itemize}
 
 \noindent\emph{Numerics (evidence only).} Monte Carlo gives $\operatorname{Var}N/n\approx0.35$--$0.40$ on $\mathbb S^2$ for
 $16\le n\le1600$, and $\operatorname{Var}N/n^{3/2}\approx0.013$--$0.015$ on $\mathbb S^3$ for $16\le n\le400$. On $\mathbb T^2$ it gives
 $\operatorname{Var}N/L^2\approx0.13$--$0.16$ for the cube and $\approx0.09$--$0.10$ for the ball ($4\le L\le64$). In 10{,}100
 samples on $\mathbb T^2$ the number of nodal domains was always $N$ or $N+1$. In 2400 samples of Kostlan's ensemble on
-$\mathbb S^2$ ($4\le n\le25$) the identity $N(f_n)=2N_n-\mathbf 1\{n\text{ odd}\}$ held in every sample.
+$\mathbb S^2$ ($4\le n\le25$) the identity $N(f_n)=2N_n-\mathbf 1\{n\text{ odd}\}$ held in every sample. For the Bargmann--Fock field
+on $\R^2$, Monte Carlo in boxes of side up to $128$ gives $\sigma^2_{BF}(2)\approx0.0145$--$0.016$, so
+$2|\mathbb S^2|\sigma^2_{BF}(2)=8\pi\sigma^2_{BF}(2)\approx0.36$--$0.40$, consistent with the values of $\operatorname{Var}N/n$ on
+$\mathbb S^2$ above.
 
 The proofs in this section were generated using Grok Bot using Grok Build.
 
@@ -308,7 +344,8 @@ The proofs in this section were generated using Grok Bot using Grok Build.
 \item item (1)(b): \texttt{targets/kostlan-variance-lower/AUDIT.md};
 \item item (3): \texttt{targets/trig-variance/AUDIT.md};
 \item item (4): \texttt{targets/trig-variance-lower/AUDIT.md};
-\item item (5): \texttt{targets/algebraic-variance/AUDIT.md}.
+\item item (5): \texttt{targets/algebraic-variance/AUDIT.md};
+\item item (6): \texttt{targets/kostlan-variance-limit/AUDIT.md}.
 \end{itemize}
 
 \begin{thebibliography}{99}
@@ -316,12 +353,14 @@ The proofs in this section were generated using Grok Bot using Grok Build.
 components of zero sets of Gaussian random functions}, J.\ Math.\ Phys.\ Anal.\ Geom.\ \textbf{12} (2016), no.~3,
 205--278; arXiv:1507.02017.
 \bibitem{BMM24} D.~Beliaev, M.~McAuley, S.~Muirhead, \emph{A central limit theorem for the number of excursion set
-components of Gaussian fields}, Ann.\ Probab.\ (2024), DOI 10.1214/23-AOP1672; arXiv:2205.09085.
+components of Gaussian fields}, Ann.\ Probab.\ \textbf{52} (2024), no.~3, 882--922, DOI 10.1214/23-AOP1672; arXiv:2205.09085.
 \bibitem{BMM25} D.~Beliaev, M.~McAuley, S.~Muirhead, \emph{A covariance formula for the number of excursion set
 components of Gaussian fields and applications}, Ann.\ Inst.\ Henri Poincar\'e Probab.\ Stat.\ \textbf{61} (2025), no.~1,
 713--745; arXiv:2303.07823.
 \bibitem{McA26} M.~McAuley, \emph{Limit theorems for non-local functionals of smooth Gaussian fields via
 quasi-association}, arXiv:2601.04002 (2026).
+\bibitem{Sev23} F.~Severo, \emph{Uniqueness of unbounded component for level sets of smooth Gaussian fields}, Int.\ Math.\ Res.\ Not.\
+IMRN \textbf{2024}, no.~11, 9002--9009; arXiv:2208.04340.
 \bibitem{NS20} F.~Nazarov, M.~Sodin, \emph{Fluctuations in the number of nodal domains}, J.\ Math.\ Phys.\ \textbf{61}
 (2020), 123302; arXiv:2006.07730.
 \bibitem{NS09} F.~Nazarov, M.~Sodin, \emph{On the number of nodal domains of random spherical harmonics}, Amer.\ J.\

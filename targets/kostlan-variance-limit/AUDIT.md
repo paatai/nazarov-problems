@@ -70,4 +70,59 @@ small outputs). The reading record heads the file; no forbidden file was opened.
 - the Skorokhod coupling through chart restrictions, and the non-degeneracy of the Palm law;
 - the majorant is a rearrangement of verified lemmas, which should be checked.
 
-**Verdict:** waits for hostile audit A (bc-4e816bf1).
+## Hostile audit A (bc-4e816bf1; finished 07:49 PT)
+`audit_hostile_A.md` (md5 622287a2…, 555 lines); code in `code_audit_A/` (planar Bargmann–Fock and Kostlan 𝕊² Monte Carlo, Clifford-type
+examples on 𝕊³). Audited file: `constructor_A.md` (md5 1d47310c…, 676 lines), unchanged during the audit. No blind file was opened.
+
+**Overall: Theorem A is VALID WITH FIXES (F1–F3); all three are local repairs and the architecture is unchanged.**
+- F1 (Lemma 6.1(iii)): transversality to the spheres ∂B(p_0, r) "for every r" is false with positive probability (explicit
+  counterexample for every m ≥ 2 and n ≥ 4: an oval at constant distance from p_0). The fixed-r version is true and is all that is used.
+- F2 (§7 preamble, Borel measurability of N_∞): local constancy on cubes needs Ehresmann's theorem with corners; replace the cubes by
+  balls (then Lemma 4.2's argument applies verbatim) or cite a stratified first-isotopy lemma.
+- F3 (Lemma 7.2): a Lusin–Souslin / product-σ-algebra sentence before Severo's Lemma 2.4 (Cameron–Martin), and the joint measurability
+  needed for the Fubini steps.
+- F4 (§11, Theorem B, which is correctly marked as not proved; no CLT is claimed): four overstatements to reword ("already available"
+  becomes "expected, not written"; the (B3) rate and its reduction to (B1)–(B2) are dropped, since McAuley's quantitative additivity
+  gives at best O(R^{−ε}) at the planar nodal level and is not known to apply for m ≥ 3; Newman's argument is McA26 §5.3; "technical,
+  not conceptual" is an opinion, and the "smallest missing lemma" is "a first missing lemma").
+- F5 (proposed sheet text): item label (6); "along odd n" for ℝP^m when m ≥ 3; credit McAuley's anticipation [McA26, §2.5]; cite
+  "Theorem 2.3 (arXiv v2 numbering)"; the Sev23 bibitem is IMRN 2024, no. 11, 9002–9009; a proof-in-brief and a novelty bullet; the
+  status lines, "What remains" and the audit-record line. F5(h): Proposition C(b) gives N(f_n) = 2N_n − 1 almost surely for odd n in
+  every dimension (checked independently through the involution of the tree of nodal domains), so the remark after item (5), "For m ≥ 3
+  no such identity holds", must be restricted to even n, and the real-algebraic bullet of "What remains" narrowed.
+- Valid with no fix: Corollaries A.1–A.3, Proposition C(a)–(c), and every other lemma (table in audit §0). Optional remarks R1–R8.
+- The factor 2|𝕊^m| was recomputed independently (audit §2). Published inputs were checked against the sources: BMM24 Theorems 1.2–1.3
+  and Assumption 1.1; McAuley arXiv:2601.04002 v2 Theorem 2.3(1) and Lemmas 3.1, 3.9, 4.4 (Theorem 2.5 in v1); Severo Corollary 1.2,
+  Remark 1.3 and Lemma 2.4; the cube normalizations of BMM24 and McAuley agree; the facts quoted from `targets/kostlan-variance/` match.
+- Novelty: NEW AS FAR AS WE CAN TELL (34 arXiv queries, OpenAlex citers of BMM24, McA26 and BMM25, 4 web searches, Crossref), provided
+  McAuley's explicit anticipation of limit theorems on manifolds is credited.
+- Numerics (evidence only): planar Bargmann–Fock boxes of side 16–128 give 8πσ²_BF(2) = 0.38 ± 0.02; Kostlan on 𝕊², n = 100–200, gives
+  Var N/n = 0.386 ± 0.006 (step 0.1) and 0.404 ± 0.009 (step 0.05). A missing or extra factor 2 is excluded. On 𝕊³ the Clifford-type
+  examples have N_self = 2 and survive small Kostlan perturbations; in 5100 pure Kostlan samples (n = 4, 6, 8) N_self was 0 or 1.
+
+## Coordinator verdict (2026-12-21 07:50 PT)
+**VERIFIED: Theorem A (lim n^{−m/2} Var N(f_n) = 2|𝕊^m|σ²_BF(m) for every m ≥ 2), Corollaries A.1–A.3 (the limit is positive; the
+same limit for nodal domains; the ℝP^m limit vol(ℝP^m)σ²_BF(m) for m = 2 along all n and for m ≥ 3 along odd n) and Proposition C
+(N(𝕊^m) = 2N(ℝP^m) − N_self; N_self = 1 for odd n and N_self = 0 for m = 2 and even n; P(N_self ≥ 2) > 0 for m ≥ 3 and even n ≥ 4).
+Theorem B (the CLT) is not proved and is not recorded.**
+
+**Both checks pass:**
+- Hostile audit: VALID WITH FIXES, no gap in the argument. F1–F3 are local repairs (a quantifier, two measurability statements) and
+  concern the constructor file; F4 concerns its §11 assessment; F5 is applied to the sheet.
+- Blind (level 1): H1–H4 VALID with its own proofs, including its own transfer of the uniqueness of the unbounded component to the
+  conditioned Bargmann–Fock fields and a tree argument for N_self = 1 at odd n; H5 NEW AS FAR AS WE CAN TELL.
+- The two independent numerical checks of the constant (the audit's planar Bargmann–Fock Monte Carlo and the blind's) agree with the
+  Kostlan Monte Carlo on 𝕊² through the factor 2|𝕊²| = 8π.
+
+**Records:** N094 sheet item (6), from audit §9 (i)–(ix), with two changes:
+- in edit (ii), "but not for even n ≥ 4" becomes "for even n ≥ 4 it fails", so that the sentence says nothing about n = 2;
+- the proof in brief adds one sentence on the blind's independent proof.
+Also problems.yaml, README (rebuilt), PROGRESS and STATE.
+
+**Credit, as recorded:** σ²_BF(m), its positivity and McAuley's formula are Beliaev–McAuley–Muirhead's and McAuley's; McAuley
+anticipated limit theorems on manifolds through the covariance formula of BMR20; the uniqueness of the unbounded component is Severo's.
+New: the localization of the jumps on the sphere with the antipodal factor 2, the transfer of Severo's theorem to the conditioned
+Bargmann–Fock fields, and the identification of the limit; through N(f_n) = 2N_n − 𝟏{n odd}, also the first limit of
+d^{−m/2} Var N_d on a real projective manifold that we know of (Kostlan's ℝP^m; along odd n if m ≥ 3).
+
+**Open:** constructor version 2 with F1–F4 (and R1–R8; §13 to quote the recorded sheet text), to be confirmed by the auditor.

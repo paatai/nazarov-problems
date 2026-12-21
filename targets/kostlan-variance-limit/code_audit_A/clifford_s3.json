@@ -1,0 +1,220 @@
+{
+ "grid": [
+  28,
+  72,
+  72
+ ],
+ "fstar_perturbations": [
+  {
+   "n": 4,
+   "eps": 0.0,
+   "trials": 3,
+   "N_self_values": [
+    2
+   ],
+   "frac_N_self_ge_2": 1.0,
+   "N_values": [
+    2
+   ],
+   "all_tree": true,
+   "all_anti_consistent": true
+  },
+  {
+   "n": 4,
+   "eps": 0.02,
+   "trials": 20,
+   "N_self_values": [
+    1,
+    2
+   ],
+   "frac_N_self_ge_2": 0.95,
+   "N_values": [
+    1,
+    2
+   ],
+   "all_tree": true,
+   "all_anti_consistent": true
+  },
+  {
+   "n": 4,
+   "eps": 0.05,
+   "trials": 20,
+   "N_self_values": [
+    1,
+    2
+   ],
+   "frac_N_self_ge_2": 0.05,
+   "N_values": [
+    1,
+    2
+   ],
+   "all_tree": true,
+   "all_anti_consistent": true
+  },
+  {
+   "n": 4,
+   "eps": 0.1,
+   "trials": 20,
+   "N_self_values": [
+    1
+   ],
+   "frac_N_self_ge_2": 0.0,
+   "N_values": [
+    1
+   ],
+   "all_tree": true,
+   "all_anti_consistent": true
+  },
+  {
+   "n": 4,
+   "eps": 0.2,
+   "trials": 20,
+   "N_self_values": [
+    0,
+    1
+   ],
+   "frac_N_self_ge_2": 0.0,
+   "N_values": [
+    1,
+    2
+   ],
+   "all_tree": true,
+   "all_anti_consistent": true
+  },
+  {
+   "n": 4,
+   "eps": 0.4,
+   "trials": 20,
+   "N_self_values": [
+    0,
+    1
+   ],
+   "frac_N_self_ge_2": 0.0,
+   "N_values": [
+    1,
+    2
+   ],
+   "all_tree": true,
+   "all_anti_consistent": true
+  },
+  {
+   "n": 6,
+   "eps": 0.0,
+   "trials": 3,
+   "N_self_values": [
+    2
+   ],
+   "frac_N_self_ge_2": 1.0,
+   "N_values": [
+    2
+   ],
+   "all_tree": true,
+   "all_anti_consistent": true
+  },
+  {
+   "n": 6,
+   "eps": 0.02,
+   "trials": 20,
+   "N_self_values": [
+    1,
+    2
+   ],
+   "frac_N_self_ge_2": 0.9,
+   "N_values": [
+    1,
+    2
+   ],
+   "all_tree": true,
+   "all_anti_consistent": true
+  },
+  {
+   "n": 6,
+   "eps": 0.05,
+   "trials": 20,
+   "N_self_values": [
+    1
+   ],
+   "frac_N_self_ge_2": 0.0,
+   "N_values": [
+    1
+   ],
+   "all_tree": true,
+   "all_anti_consistent": true
+  },
+  {
+   "n": 6,
+   "eps": 0.1,
+   "trials": 20,
+   "N_self_values": [
+    1
+   ],
+   "frac_N_self_ge_2": 0.0,
+   "N_values": [
+    1
+   ],
+   "all_tree": true,
+   "all_anti_consistent": true
+  },
+  {
+   "n": 6,
+   "eps": 0.2,
+   "trials": 20,
+   "N_self_values": [
+    0,
+    1
+   ],
+   "frac_N_self_ge_2": 0.0,
+   "N_values": [
+    1,
+    2
+   ],
+   "all_tree": true,
+   "all_anti_consistent": true
+  },
+  {
+   "n": 6,
+   "eps": 0.4,
+   "trials": 20,
+   "N_self_values": [
+    0,
+    1
+   ],
+   "frac_N_self_ge_2": 0.0,
+   "N_values": [
+    1,
+    2
+   ],
+   "all_tree": true,
+   "all_anti_consistent": true
+  }
+ ],
+ "pure_kostlan": [
+  {
+   "n": 4,
+   "trials": 3000,
+   "N_self_histogram": {
+    "0": 327,
+    "1": 2673
+   },
+   "frac_tree": 1.0
+  },
+  {
+   "n": 6,
+   "trials": 1500,
+   "N_self_histogram": {
+    "0": 41,
+    "1": 1459
+   },
+   "frac_tree": 1.0
+  },
+  {
+   "n": 8,
+   "trials": 600,
+   "N_self_histogram": {
+    "0": 1,
+    "1": 599
+   },
+   "frac_tree": 1.0
+  }
+ ]
+}
