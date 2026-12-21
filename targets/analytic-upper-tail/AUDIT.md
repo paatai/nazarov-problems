@@ -71,3 +71,51 @@ the finite-range piece). For the Gevrey claims both use a random Gevrey bound fo
 summation lemma for stretched-exponential tails; the blind's details (sub-squares of side about d^{1−𝔰}, the truncated grid term) are its
 own, and its Gevrey route at 𝔰 = 1 gives a second proof of Y1 and Y2 without complex analysis. Coordinator verdict after hostile
 audit A (bc-f5e9a055, running).
+
+## Hostile audit A (bc-f5e9a055; final 2026-12-21 04:38 PT)
+`audit_hostile_A.md` (md5 e1e4b329…, 408 lines) and `code_audit_A/` (all checks pass; the constructor's `code_A/`, rerun from a copy
+in /tmp, reproduces its saved output exactly). Audited version: `constructor_A.md` md5 3da34340…, 760 lines (unchanged). The auditor did
+not read the blind files.
+
+**Verdict: VALID WITH FIXES; no mathematical gap in any proof.**
+- Theorem AU, Corollary AC, Theorem AL, Corollary AL′: **VALID**. Corollaries GC, GL′ and Theorem GL: **VALID**. Theorem GU: **VALID WITH
+  FIXES** (F2, the finite-range sentence only).
+- Lemma 0, Remark 1.1 and examples (E1)–(E3): VALID WITH FIXES (F1, a typo in the proof of Remark 1.1, which no proof uses; (E3) is
+  correct for τ < 1 with the principal branch, and τ < 1 is sharp because of the singularity at z = (0, i)). Lemmas A1, A2, P, D, Col,
+  Proposition E^τ, Corollary E′^τ, Lemma J₀, Proposition J^τ, and §§7–8 with every reused BF-B step and paper lemma: VALID.
+- Decoupling for power-law kernels (the point flagged in the task): the remainder G_r, of size about r^{1−β}, never touches the speed.
+  It enters only through single-tile quantities, which tend to 0 by the paper's remainder lemma (r is chosen after M, δ, μ and before
+  R), and through the exponent of the few-bad-tiles lemma, whose variance proxy is uniform in r. Propositions E^τ and J^τ are applied to
+  F itself, with no independence, so no analytic cut-off is needed.
+- §10 (Gevrey kernels): speeds correct, and consistent with sheet item (3): speed R^a for a finite-range field forces single-square tails
+  e^{−ck^{a/2}}, and GU's a = 1/𝔰 matches Proposition J_𝔰.
+- Remark 9.2 is a sketch and is not covered; Remark 9.3 is not claimed.
+
+**Required fixes** (all minor):
+- F1: in the proof of Remark 1.1 the contour shift must be imaginary (g(x + ity) for g(x + ty)).
+- F2: Theorems GU, GL cover finite-range fields only when the kernel is a compactly supported Gevrey function (Lemma G0); a compactly
+  supported C^∞ kernel need not be Gevrey.
+- F3: literature details in §2 (McAuley's Theorem 2.4 needs n ≥ 2, so for (E3) with 1 < γ ≤ 3 only Chebyshev's O(R^{−2}) follows; two
+  conflated central-limit-theorem papers, McAuley arXiv:2403.03033 and Cheng–Liu–Shao–Xu arXiv:2610.37240; Feldheim–Feldheim–Lakshmi
+  Priya is arXiv:2303.14808 (2023); authors and numbers for Hegde arXiv:2612.12353 and Ancona–Gass–Letendre–Stecconi arXiv:2501.10226).
+- F4: credit the low-degree approximation behind Lemma J₀ and Propositions J^τ, J_𝔰 to Diatta–Lerario (Theorem 8, arXiv:1812.10137) and
+  Ancona (Theorem 1.5, arXiv:2009.11951), and exponential rarefaction to Gayet–Welschinger (Theorem 1), as the sheet already does for
+  items (5)–(6).
+
+**Novelty:** NEW AS FAR AS WE CAN TELL for all eight results (31 arXiv keyword queries, author queries for 18 authors, citation lists of
+seven papers; McAuley and Lakshmi Priya read in the source). McAuley's Corollary 2.5 gives two-sided super-polynomial bounds only under
+covariance decay faster than every power, so it covers Gaussian kernels and compactly supported C^∞ kernels but not power-law kernels
+such as (1 + |x|²)^{−γ}; exponential upper tails were known only for eigenfunction fields. The auditor's proposed sheet text is §11 of
+its file.
+
+## Coordinator verdict (2026-12-21 04:40 PT)
+**VERIFIED: Theorems AU, AL, Corollaries AC, AL′ (class 𝒜) and Theorems GU, GL, Corollaries GC, GL′ (Gevrey kernels).** Hostile audit A:
+VALID WITH FIXES (F1–F4: a typo in an unused remark, the finite-range wording, literature details and one credit sentence; none touches
+a proof). Blind reconstruction A (level 1): Y1–Y4 VALID with complete proofs of its own, and Y5 NEW AS FAR AS WE CAN TELL. For the Gevrey
+claims its route has its own details, and its Gevrey argument at 𝔰 = 1 re-proves Y1 and Y2 without complex analysis. Both checks pass.
+- Recorded on the N095 sheet as item (9), with F2's wording (some finite-range fields: those with a compactly supported Gevrey kernel)
+  and F4's credit, and in `problems.yaml`. The disk stays half: the question asks for speed R² for all components, which remains open,
+  as do any exponential speed for kernels outside every Gevrey class and the optimality of the speeds R and R^{1/𝔰}.
+- Credit: the mechanism of the verified Bargmann–Fock items (5)–(6); Basu–Dembo–Feldheim–Zeitouni for zeros on edges; Diatta–Lerario,
+  Ancona and Gayet–Welschinger for the box count by low-degree approximation.
+- Fixes F1–F4 sent to the constructor (bc-0b578ce3) for version 2.

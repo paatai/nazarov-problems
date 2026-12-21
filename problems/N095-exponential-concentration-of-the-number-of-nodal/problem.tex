@@ -43,7 +43,10 @@ Bargmann--Fock field the speed $R^2$ is optimal; the proof transfers the one-dim
 to the plane, with a stability lemma for components and a Borell--TIS bound for the remainder (new as far as we can tell); for the
 Bargmann--Fock field the upper tail holds at speed $R$, so that $\P\{|N_S(R;F)-\nu\operatorname{vol}(RS)|>\varepsilon\operatorname{vol}(RS)\}\le
 Ce^{-cR}$, where previously only super-polynomial bounds were known, and more than $(\nu+\varepsilon)\operatorname{vol}(RS)$ components of diameter
-at least $\delta$ occur with probability at most $Ce^{-cR^2}$ (both new as far as we can tell); the upper tail at speed $R^2$ remains open (for the
+at least $\delta$ occur with probability at most $Ce^{-cR^2}$ (both new as far as we can tell); both bounds extend to every kernel $q$ that is
+holomorphic in a tube around $\R^2$ with $|q(x+iy)|\le A(1+|x|)^{-\beta}$, $\beta>2$, there (for example $(1+|x|^2)^{-\gamma}$, $\gamma>1$, whose
+correlations decay only polynomially), and they hold at the speeds $R^{1/\mathfrak s}$ and $R^{2/\mathfrak s}$ for Gevrey kernels of order
+$\mathfrak s\ge1$, which include some finite-range fields; the upper tail at speed $R^2$ remains open (for the
 Bargmann--Fock field it would follow from an open joint exponential-moment bound, Lemma~U, or from joint exponential tails for the number of local
 extrema with tiny values, and for finite-range fields an exponential tail of the count in one unit square is necessary); in part (b), for
 Kostlan's ensemble on $\mathbb S^m$, every $m\ge1$, the lower tail holds at the speed $n^{m/2}$, which is optimal along every sequence of degrees (the
@@ -118,8 +121,9 @@ verified (passed hostile audit and blind reconstruction) --- partial result.
 
 \begin{quote}
 \textbf{Answer (partial): in the plane, the lower tail in part (a) holds at the optimal speed $R^2$ for the white-noise fields $q*W$ with a
-$C^3$ kernel, $|q(x)|\le A(1+|x|)^{-\beta}$, $\beta>2$, among them the Bargmann--Fock field; for the Bargmann--Fock field the upper tail holds at
-speed $R$, so the count concentrates at speed $R$ in both directions; the upper tail at speed $R^2$ remains open. In part (b), Kostlan's
+$C^3$ kernel, $|q(x)|\le A(1+|x|)^{-\beta}$, $\beta>2$, among them the Bargmann--Fock field; for the Bargmann--Fock field, and more generally for
+kernels that are holomorphic in a tube with power decay, the upper tail holds at speed $R$, so the count concentrates at speed $R$ in both
+directions (at speed $R^{1/\mathfrak s}$ for Gevrey kernels of order $\mathfrak s$); the upper tail at speed $R^2$ remains open. In part (b), Kostlan's
 ensemble on $\mathbb S^m$ satisfies the lower tail at the optimal speed $n^{m/2}$ for every $m\ge1$.} Let $W$ be white
 noise on $\R^2$ (an isonormal Gaussian process on $L^2(\R^2)$) and $F=q*W$, i.e.\ $F(x)=W(q(x-\cdot))$, where
 \begin{itemize}
@@ -186,6 +190,21 @@ even $n\ge n_*$, and, for every odd $n\ge n_*$ (when $f_n$ is odd, so $Z(f_n)\ne
 probability at least $e^{-C'n^{m/2}}$; thus $N(f_n)=1$ for $m\ge2$ and $N(f_n)=2$ for $m=1$ on that event.
 The previous best speed was $n^{m/(m+2)}$ \cite[Corollary~2.18 of arXiv v3]{BMR20}; for $m=1$ (real zeros) the lower tail at speed $\sqrt n$, up to
 a logarithmic factor, is due to Aguirre--Nguyen--Wang \cite[Theorem~2.9]{ANW25}.
+\item[(9)] \emph{Analytic and Gevrey kernels.} Let $q$ be real, $q\not\equiv0$, and suppose that $q$ extends holomorphically to a tube
+$T_\tau=\{x+iy\in\mathbb C^2:|y|<\tau\}$, $\tau>0$, with $|q(x+iy)|\le A(1+|x|)^{-\beta}$ on $T_\tau$ for some $A<\infty$ and $\beta>2$; then
+(W1)--(W3) hold. Examples: Gaussian kernels $e^{-x^{\mathsf T}Mx}$ with $M$ positive definite (among them the Bargmann--Fock field),
+$\operatorname{sech}x_1\operatorname{sech}x_2$, and $(1+|x|^2)^{-\gamma}$ with $\gamma>1$, whose covariance decays only like $|x|^{-2\gamma}$. For
+every $\varepsilon>0$ and $\delta\in(0,1]$ there are $c>0$ and $C,R_0<\infty$ with
+\[
+\P\{N_S(R;F)>(\nu+\varepsilon)\operatorname{vol}(RS)\}\le Ce^{-cR},\qquad\P\{N^{\ge\delta}_S(R;F)>(\nu+\varepsilon)\operatorname{vol}(RS)\}\le
+Ce^{-c\operatorname{vol}(RS)}\qquad(R\ge R_0),
+\]
+so, with (1), the count concentrates at speed $R$ in both directions. If instead $q$ is real, smooth, $q\not\equiv0$, and
+$|\partial^\alpha q(x)|\le AB^{|\alpha|}(|\alpha|!)^{\mathfrak s}(1+|x|)^{-\beta}$ for all multi-indices $\alpha$ and all $x$, for some
+$\mathfrak s\ge1$, $A,B<\infty$ and $\beta>2$ (a Gevrey class of order $\mathfrak s$), the same holds with $e^{-cR}$ replaced by $e^{-cR^{1/\mathfrak
+s}}$ and $e^{-c\operatorname{vol}(RS)}$ by $e^{-cR^{2/\mathfrak s}}$. For $\mathfrak s>1$ these classes contain compactly supported kernels, so the
+result covers the finite-range fields whose kernel is a compactly supported Gevrey function (not every finite-range field: a compactly supported
+$C^\infty$ kernel need not be Gevrey).
 \end{itemize}
 For the Bargmann--Fock field the previous lower-tail bounds were $e^{-c_0R}$ \cite[Theorem~1.4]{RV19} and $e^{-\gamma R}$ for every $\gamma>0$
 \cite[Corollary~1.6]{BMR20} (numbering of the arXiv versions).
@@ -221,7 +240,14 @@ the rest of the proof of (1) carries over. For even $n$ the covariance is nonneg
 follows as in (2). For odd $n$, a Cameron--Martin shift by a function of $x_0$ that is a sigmoid of height $1$ and width $n^{-1/2}$ (squared
 Cameron--Martin norm $O(n^{m/2})$) is combined with a small-ball bound for $f_n$ and its tangential gradient, obtained from the Gaussian correlation
 inequality \cite{Roy14,LM17} over $O(n^{m/2})$ caps of radius $n^{-1/2}$; on the resulting event $f_n$ has the sign of $x_0$ off a band of width
-$n^{-1/2}$ around the equator and is monotone along meridians inside it, so $Z(f_n)$ is a graph over the equator.
+$n^{-1/2}$ around the equator and is monotone along meridians inside it, so $Z(f_n)$ is a graph over the equator. (9): the proofs of (5) and (6)
+are rerun with three changes. Jensen's formula and Cauchy estimates are used at a fixed radius inside the tube, on subdivided edges and on
+small boxes that tile the large ones. Gaussian decay of correlations is replaced by sums of $(1+|x|)^{-\beta}$ over separated sets, which are
+finite because $\beta>2$. Rotation invariance is not used. Independence is used only for the finite-range part $F_r$ and analyticity only for
+$F$ itself, so no analytic cut-off is needed, and the power-law remainder $G_r$ enters only through quantities of a single tile, as in (1).
+For Gevrey kernels, Taylor and interpolation remainders replace the complex analysis, and a summation lemma for joint tails $e^{-ck^a}$ gives
+the speeds $R^{1/\mathfrak s}$ and $R^{2/\mathfrak s}$. Our blind reconstruction proved (9) independently; its Gevrey argument at
+$\mathfrak s=1$ also proves the analytic case without complex analysis.
 
 \emph{Credit.} (1) is new as far as we can tell. Its probabilistic scheme is the one-dimensional lower-tail argument of Basu, Dembo, Feldheim and
 Zeitouni \cite{BDFZ20} (approximation by a finite-range moving average, Hoeffding's inequality over residue classes, and an exponential bound for
@@ -247,10 +273,15 @@ for every $m$, and remainder bounds to order three that are uniform in $n$. The 
 Dembo--Mukherjee \cite[Remark~1.9]{DM15}. The odd-degree statement is new for $m\ge2$ as far as we can tell; for $m=1$ it says that a Kostlan
 polynomial of odd degree has exactly one real root with probability at least $e^{-C'\sqrt n}$, for which we found no reference (for Kac polynomials the
 analogous statement, at polynomial speed, is \cite[Theorem~1.2]{DPSZ02}); no novelty is claimed for $m=1$.
+(9) is new as far as we can tell. Before it, exponential upper tails were known only for eigenfunction fields \cite{Pri26}, and two-sided
+super-polynomial bounds \cite[Corollary~2.5]{McA26} only for covariances decaying faster than every power, which excludes kernels such as
+$(1+|x|^2)^{-\gamma}$. The mechanisms are those of (5) and (6): \cite{BDFZ20} for the zeros on edges (with Taylor--Rolle remainders in place of
+Jensen's formula in the Gevrey case), and low-degree approximation \cite{DL22,Anc20,GW11} for the count in one box.
 
 \noindent\emph{Still open:} the upper tail at speed $R^2$ for every planar field that is not an eigenfunction field, in particular Lemma~U for the
-Bargmann--Fock field, or the joint tail bound for local extrema with tiny values in (7); the upper tail at any exponential speed for fields $q*W$
-other than the Bargmann--Fock field, and the question for which fields $q*W$ the upper tail holds at speed $R^2$; in part (b), the upper tail
+Bargmann--Fock field, or the joint tail bound for local extrema with tiny values in (7); the upper tail at any exponential or stretched-exponential
+speed for kernels outside every Gevrey class (for example $C^\infty$ kernels that are not Gevrey, or kernels of finite smoothness), the optimality of
+the speeds $R$ and $R^{1/\mathfrak s}$ in (9), and the question for which fields $q*W$ the upper tail holds at speed $R^2$; in part (b), the upper tail
 for Kostlan's ensemble on $\mathbb S^m$, $m\ge2$, at any exponential speed (natural rate $e^{-cn^{m/2}}$), and both tails for the
 trigonometric ensemble on the torus;
 dimensions $m\ge3$, other levels and long-range fields, which are not treated; an explicit $c(\varepsilon)$ in (1).
@@ -260,7 +291,7 @@ The proofs in this section were generated using Grok Bot using Grok Build.
 
 {\raggedright
 Audit record: \texttt{targets/nodal-concentration-bf/AUDIT.md} (items (5)--(7): constructor B, hostile audit B and blind reconstruction B);
-item (8): \texttt{targets/kostlan-lower-tail/AUDIT.md}.\\
+item (8): \texttt{targets/kostlan-lower-tail/AUDIT.md}; item (9): \texttt{targets/analytic-upper-tail/AUDIT.md}.\\
 Paper: Curated by Paata Ivanisvili, \emph{The lower tail of the number of nodal components of planar Gaussian fields at the optimal speed}
 (\texttt{paper/nodal-concentration-bf/main.pdf}, 15~pp.; paper final, passed two independent paper audits).\par}
 
