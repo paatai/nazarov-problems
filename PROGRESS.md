@@ -955,3 +955,14 @@ new PDF states that the proof was generated using Grok Bot using Grok Build. Wor
   (bc-9eb6fd29, `targets/lin-boundary-uniqueness/`); N191 packing measure for explicit (badly approximable) pairs (bc-4aa15d2b,
   `targets/packing-cantor-sums/constructor_C.md`); N213 Bernstein inequality prob:L1 at p = 4 (bc-fedb23c3,
   `targets/heat-smoothing-real/constructor_D.md`). Next batch candidates: N145/N143/N144 (Bang degree readings), N180, N069.
+- 2026-12-20 19:50 PT — N196 verdict: the spanning-subgraph observation passed the blind reconstruction (bc-04d42338; one fix: the
+  generating subset T must be nonempty) and the hostile audit (bc-aca1ab91: VALID WITH FIXES), but it is NOT NEW: Weilacher
+  (Israel J. Math. 263 (2024), Thm 2) already gives Borel, hence FIID, perfect matchings for every Cayley graph of an abelian group of
+  free rank ≥ 2, and the gluing is folklore. No status change (N196 stays red). Literature correction applied: our sheet and the
+  openness catalogue wrongly listed the triangular lattice as open; now Weilacher and Bencs–Hrušková–Tóth are cited and the kagome
+  lattice (a Cayley graph of the wallpaper group ⟨a,b | a³ = b³ = (ab)³ = 1⟩) is the example of an open case. Also recorded: every
+  Cayley graph of Z × Δ with |Δ| odd is an exception (Weilacher Prop. 1 plus mixing). `targets/fiid-matchings/AUDIT.md`.
+  Constructor B redirected to the kagome lattice.
+- 2026-12-20 19:50 PT — Literature batch B reported (N037–N060 range): proposed SOLVED (preprint) for N044 (direct proof
+  A₂ ⇒ Helson–Szegő, Grigoriadis–Paparizos–Psaromiligkos, arXiv:2610.32922); second check commissioned (bc-e02a7e3a,
+  `catalog/recheck/second_check_N044.md`) before any status change. N038: a new AI-assisted claim (would move STILL OPEN → UNCLEAR).

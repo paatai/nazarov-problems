@@ -243,17 +243,18 @@
 - Evidence:
   - E. Csóka, G. Lippner, "Invariant random perfect matchings in Cayley graphs", Groups Geom. Dyn. 11 (2017), arXiv:1211.2374: every Cayley graph of a non-amenable group has an FIID perfect matching.
   - Bowen–Kun–Sabok, arXiv:2106.01988, Theorem 1.4: a bipartite Cayley graph has an FIID perfect matching iff Γ is not of the form ℤ ⋉ Δ with Δ finite normal of odd order. For example, bipartite Cayley graphs of ℤ × C_3 are further exceptions.
-  - Timár: the standard Cayley graphs of ℤ^d, d ≥ 2, have FIID perfect matchings.
+  - Timár: the standard Cayley graphs of ℤ^d, d ≥ 2, have FIID perfect matchings (attribution of the source; the arXiv preprint 0909.1090 states two-colour matching theorems, and complete proofs for the lattices are in Weilacher, BKS Thm 1.4 and Bencs–Hrušková–Tóth Cor. 5.1).
+  - F. Weilacher, "Borel edge colorings for finite-dimensional groups", Israel J. Math. 263 (2024), 737–780, arXiv:2104.14646, Theorem 2 and Proposition 1: abelian groups are settled for every generating set. Free rank ≥ 2: the Borel edge-chromatic number is |S|, so every Cayley graph has a Borel (hence FIID) perfect matching (e.g. the triangular lattice as a Cayley graph of ℤ²). ℤ × Δ: Borel perfect matchings for |Δ| even; for |Δ| odd no Cayley graph has a Baire-measurable perfect matching, and the same parity argument with the mixing of the Bernoulli shift excludes FIID ones (e.g. Cay(ℤ, {±1, ±2})). (Added in the recheck of 2026-12-21; the earlier version of this entry wrongly listed the triangular lattice as open.)
 - Most recent confirmation of openness:
   - BKS Question 1.5: "Does every one-ended Cayley graph admit a factor of iid perfect matching a.s.?"
-  - Recheck of the 19 works citing BKS since 2025 (see `catalog/attributed/lyons-nazarov-factor-iid-perfect-matchings.md`): none answers it. The nearest are Kun–Tóth arXiv:2512.17071, Bernshteyn–Bowen–Weilacher arXiv:2606.11558, Murray arXiv:2501.07352 (fractional perfect matchings) and Bowen–Girão–Jardón-Sánchez–Terlov arXiv:2509.15000 (one-ended FIID spanning trees).
-- Best known results now: yes for non-amenable groups; a complete characterization in the bipartite case; open for amenable non-bipartite Cayley graphs, in particular one-ended ones such as non-bipartite Cayley graphs of ℤ².
+  - Recheck of the 19 works citing BKS since 2025 (see `catalog/attributed/lyons-nazarov-factor-iid-perfect-matchings.md`), and of all 26 OpenAlex citers on 2026-12-21: none answers it. The nearest are Kun–Tóth arXiv:2512.17071, Bernshteyn–Bowen–Weilacher arXiv:2606.11558, Murray arXiv:2501.07352 (fractional perfect matchings) and Bowen–Girão–Jardón-Sánchez–Terlov arXiv:2509.15000 (one-ended FIID spanning trees).
+- Best known results now: yes for non-amenable groups, for abelian groups (every generating set; exceptions exactly ℤ × Δ with |Δ| odd) and in the bipartite case (complete characterization); open for non-bipartite Cayley graphs of amenable non-abelian groups, in particular one-ended ones such as the kagome lattice Cay(⟨a,b | a³ = b³ = (ab)³ = 1⟩, {a^±1, b^±1}) (Bencs–Hrušková–Tóth, Discrete Math. 347 (2024), construct FIID Schreier decorations of it but no perfect matching).
 - Searches done (2026-12-06):
   - OpenAlex citing works of Lyons–Nazarov: 78 listed.
   - OpenAlex citing works of BKS since 2025: 19 (from the attributed note, rechecked).
   - arXiv abstracts of 2210.14300 and 2509.15000.
 - Attack assessment: precision=precise (as BKS Question 1.5); tractability in a 2-day intense effort=low-medium; key difficulty=no measurable augmenting-path technology for non-bipartite amenable graphings;
-  suggested angle=round a Borel fractional perfect matching (Murray 2025) to an integral FIID one using one-ended FIID spanning trees (BGJT 2025). The triangular lattice is a natural first case.
+  suggested angle=round a Borel fractional perfect matching (Murray 2025) to an integral FIID one using one-ended FIID spanning trees (BGJT 2025). The kagome lattice (a Cayley graph of a virtually ℤ² wallpaper group) is a natural first case.
 
 ### P061-Q5: Limiting independence ratio of random regular graphs
 - Statement: For fixed d ≥ 3, determine α_d* = lim α(G_{n,d})/n (in probability), where G_{n,d} is the uniform random d-regular graph on n vertices.

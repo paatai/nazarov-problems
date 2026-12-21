@@ -278,16 +278,17 @@ Changes relative to `ATTRIBUTED_INDEX.md` (12 solved, 4 partial, 9 open, 1 claim
   - Bowen–Kun–Sabok, arXiv:2106.01988 (v2), Thm 1.4: a bipartite Cayley graph has a factor-of-i.i.d. perfect matching iff $\Gamma$ is not of the form $\mathbb Z\ltimes\Delta$ with $\Delta$ finite normal of odd order.
     - Read literally, the Lyons–Nazarov question therefore has a negative answer.
     - Example: $\mathbb Z\times\mathbb Z/3$ with generators $(1,0)$ and $(1,1)$. The graph is bipartite (2-colour by the parity of the first coordinate) and has no factor-of-i.i.d. perfect matching.
-  - Timár: standard Cayley graphs of $\mathbb Z^d$, $d\ge2$.
+  - Timár: standard Cayley graphs of $\mathbb Z^d$, $d\ge2$ (attribution of the source; complete proofs in Weilacher and in BKS Thm 1.4).
+  - F. Weilacher, Israel J. Math. 263 (2024), arXiv:2104.14646, Thm 2 and Prop. 1: every Cayley graph of a finitely generated abelian group of free rank $\ge2$ has a Borel (hence factor-of-i.i.d.) perfect matching, for every generating set; for $\mathbb Z\times\Delta$ the answer is yes iff $|\Delta|$ is even (recheck of 2026-12-21).
   - The verdict agrees with `G_prob_comb.md`.
 - Most recent confirmation of openness: BKS Question 1.5: "Does every one-ended Cayley graph admit a factor of iid perfect matching a.s.?" None of the 19 citers of BKS since 2025 answers it. The nearest are Kun–Tóth arXiv:2512.17071, Bernshteyn–Bowen–Weilacher arXiv:2606.11558, Murray arXiv:2501.07352, and Bowen–Girão–Jardón-Sánchez–Terlov arXiv:2509.15000.
-- Best known results now: yes for non-amenable groups; a complete characterization in the bipartite case; open for amenable non-bipartite Cayley graphs, e.g. the triangular lattice and other non-bipartite one-ended graphs.
+- Best known results now: yes for non-amenable groups and for abelian groups (every generating set; exceptions exactly $\mathbb Z\times\Delta$ with $|\Delta|$ odd); a complete characterization in the bipartite case; open for non-bipartite Cayley graphs of amenable non-abelian groups, e.g. the kagome lattice (a Cayley graph of the wallpaper group $\langle a,b\mid a^3=b^3=(ab)^3=1\rangle$) and other one-ended examples.
 - Searches done (2026-12-06):
   - OpenAlex citing works of Lyons–Nazarov: 78.
   - OpenAlex citing works of BKS since 2025: 19, rechecked in G.
   - arXiv abstract page of 2106.01988 (v2).
 - Attack assessment: precision=precise (as BKS Question 1.5); tractability in a 2-day intense effort=low-medium; key difficulty=there is no measurable augmenting-path technique for non-bipartite amenable graphings;
-  suggested angle=round a Borel fractional perfect matching (Murray) to an integral one using one-ended factor-of-i.i.d. spanning trees (Bowen–Girão–Jardón-Sánchez–Terlov); start with the triangular lattice.
+  suggested angle=round a Borel fractional perfect matching (Murray) to an integral one using one-ended factor-of-i.i.d. spanning trees (Bowen–Girão–Jardón-Sánchez–Terlov); start with the kagome lattice.
 
 ### ATT-fnrz-intersection-body-fixed-periodic / P068-Q1 / P076-Q1: Fixed and periodic points of the intersection body operator
 - Statement: For $d\ge3$, are ellipsoids the only origin-symmetric star bodies $L$ with $I^mL=TL$ for some $m\ge1$ and $T\in GL(d)$, i.e. the only fixed or periodic points of $I$ modulo $GL(d)$?
