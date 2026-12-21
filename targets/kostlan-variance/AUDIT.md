@@ -57,3 +57,48 @@ results give only expectations or local functionals, and none implies the compon
 in §"Suggested sheet wording" of the audit file.
 
 **Verdict pending** the blind reconstruction A (bc-319b9f16, running).
+
+## Blind reconstruction A (2026-12-21 00:20 PT)
+`blind_reconstruction_A.md` (md5 c931aae6…, 637 lines) and `code_blind_A/`, by bc-319b9f16, from the statements-only brief.
+Its reading was within the brief: the N094 sheet, the N096 paper, `targets/nodal-variance/` and the literature.
+
+**Verdicts:**
+- **K1: VALID** (Var N ≤ C_m n^{m/2} for all n ≥ 1 and m ≥ 2; Theorem 4.3 and §4.4).
+  - For n ≤ 2, N is bounded.
+  - For n ≥ 3: the K3(d) identity, a two-point Kac–Rice bound with Hessian moments, and the time-integral Lemma 2.5 with
+    Proposition 2.4.
+- **K2: VALID.** Almost surely #nodal domains = N + 1, by Alexander and Poincaré duality.
+- **K3(a)–(d): VALID.**
+  - On the regular part of the discriminant, the singular zeros are exactly one antipodal pair, of any Morse index 0..m.
+  - N jumps by at most 2 (Morse surgery and a partition argument), and N is BV_loc by the divergence theorem.
+  - Var N = ∫_0^1 Φ′(t) dt follows from the heat equation for the Gaussian density.
+- **K4: VALID for n ≥ 3** in a precise form:
+  - non-degeneracy for v ≠ ±u;
+  - λ₂(S) ≥ (1/20)·min(ρ, π√n − ρ, 1)², uniformly in n ≥ 3, with the antipodal range handled through f(−u) = (−1)^n f(u);
+  - the time-integral bound, and det S ≍ ρ^{2m+6} near the diagonal.
+
+  K4 fails for n ∈ {1, 2} (rank deficiency) and at v = −u; neither case is needed.
+- **The N096 near-diagonal (Minkowski) route works only for m = 2.** It diverges logarithmically for m = 3 and like a power
+  for m ≥ 4. The replacement time-integral lemma needs only λ₂, which gives an integrable ρ^{−(m−1)} singularity in every
+  dimension. This agrees with the hostile audit.
+- **Literature:** no variance bound of order n^{m/2}, and none better than the trivial one, is stated in print. The closest
+  results are BMR20 (mixing between separated sets, lower tail), Diatta–Lerario (upper tail), NS20 (which excludes Kostlan),
+  and BMM24/25 and McAuley 2026 (Euclidean).
+- **Numerics** (evidence only): on S², Var N/n ∈ [0.35, 0.40] for n = 16–1600. On S³ (exact Hopf-coordinate synthesis),
+  Var N/n^{3/2} ∈ [0.013, 0.015] for n = 16–400, with a 10–20% grid sensitivity at n = 64.
+
+## Coordinator verdict (2026-12-21 00:20 PT): VERIFIED — N094 red → half
+Both checks pass. The hostile audit A found no mathematical error, and blind A proved K1–K4 independently.
+
+**Recorded on the sheet:**
+- Theorem 1 (Var N ≤ C_m n^{m/2} for Kostlan on S^m, all m ≥ 2, n ≥ 1, effective C_m) and Corollary 2 (nodal domains).
+- Credit (K-F3): the spherical counterpart of the Euclidean volume-order bound of Beliaev–McAuley–Muirhead [BMM25], along
+  their route.
+  - Their near-diagonal estimates [BMM25, Lemmas 6–7, Prop. 2] already work in every dimension.
+  - The pivotal identity is N096's finite-dimensional BV/heat-flow identity.
+  - The new ingredients are the jump bound in every dimension and Morse index, the null singular discriminant, and the
+    explicit two-point non-degeneracy, uniform in n.
+- Prior bounds (K-F1): none is stated in print. Bounds of order n^m up to logarithms follow from Diatta–Lerario (FoCM 2022)
+  with Milnor's bound and NS16 Theorem 3. The constructor's "only the trivial n^{2m}" is not used.
+- [BMR20] is completed (K-F4). K-F2 (Z_n = ∅ for n ≥ 3) is not needed.
+- Open: the matching lower bound (NS20 does not apply as stated), an asymptotic formula, and the other ensembles.

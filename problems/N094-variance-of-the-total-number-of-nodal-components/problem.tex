@@ -34,7 +34,9 @@ components of zero sets of Gaussian random functions}, J.\ Math.\ Phys.\ Anal.\ 
 no.~3, 205--278; arXiv:1507.02017, DOI~10.15407/mag12.03.205; \S1.5.2, remark after Theorems~2 and~3 (p.~13 of the
 arXiv v1 PDF).\\
 \textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result: for Kostlan's ensemble on
+$\mathbb S^m$, $\operatorname{Var}N(f_n)\le C_m n^{m/2}=C_mL^m$ for all $m\ge2$ and $n\ge1$, the upper half of the natural
+guess; the same bound holds for nodal domains --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -77,8 +79,10 @@ monochromatic case. McAuley \cite{McA26} obtains variance asymptotics, distribut
 bounds.
 \item \emph{Compact manifolds: only weak bounds.} $\operatorname{Var}N(f_L)\ge L^\sigma$ with a small unquantified
 $\sigma>0$ for regular isotropic ensembles on $\mathbb S^2(L)$ and for spherical harmonics (Nazarov--Sodin 2020
-\cite{NS20}); $\operatorname{Var}N(f_n)\lesssim n^{4-2/15}$ for spherical harmonics, from \cite{NS09}. Nothing was found
-for Kostlan's ensemble on $\mathbb S^m$ or for trigonometric ensembles on $\mathbb T^m$.
+\cite{NS20}); $\operatorname{Var}N(f_n)\lesssim n^{4-2/15}$ for spherical harmonics, from \cite{NS09}. No variance bound is stated
+for Kostlan's ensemble on $\mathbb S^m$ or for trigonometric ensembles on $\mathbb T^m$. For Kostlan's ensemble, bounds of order
+$n^m$ up to logarithmic factors follow from the low-degree approximation theorem of Diatta--Lerario \cite{DL22}, combined with
+Milnor's bound and \cite[Theorem~3]{NS16}; this consequence is not stated in either paper.
 \item \emph{What remains}: every compact-manifold ensemble listed above (Kostlan, spherical harmonics, trigonometric),
 and all long-range Euclidean fields. Beliaev--McAuley--Muirhead \cite{BMM25} also ask: ``Is the constant $\sigma^2\ge0$
 in Theorem [Asymptotic] strictly positive in general?''
@@ -90,7 +94,71 @@ on compact manifolds.
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction) --- partial result (Kostlan's ensemble, upper bound).
+
+\begin{quote}
+\textbf{Partial result; the problem remains open.}
+
+Let $f_n$ be Kostlan's ensemble of homogeneous polynomials of degree $n$ on $\mathbb S^m$, $m\ge2$ (so $L=\sqrt n$), and let
+$N(f_n)$ be the number of connected components of $Z(f_n)$.
+\begin{itemize}
+\item[(1)] \emph{Volume-order upper bound.} $\operatorname{Var}N(f_n)\le C_m\,n^{m/2}=C_mL^m$ for every $n\ge1$, with an
+effective constant $C_m$.
+\item[(2)] \emph{Nodal domains.} Almost surely the number of nodal domains of $f_n$ on $\mathbb S^m$ equals $N(f_n)+1$, so
+(1) also holds for the number of nodal domains.
+\end{itemize}
+Since $\E N(f_n)\asymp n^{m/2}$, (1) is the upper half of the natural guess $\operatorname{Var}N\asymp L^m$ for Kostlan's
+ensemble. The best bound derivable before was of order $n^m$ up to logarithms (Section~\ref{sec:prev}).
+\end{quote}
+
+\noindent\emph{Proof in brief.}
+\begin{itemize}
+\item \emph{The variance as a time integral.} Interpolate the Gaussian coefficient vector of $f_n$ with an independent
+copy. By the heat equation for the Gaussian density, $\operatorname{Var}N$ is a time integral of the covariance of the jumps
+of $N$ across the discriminant, the set of polynomials whose zero set on $\mathbb S^m$ is singular. This is the
+finite-dimensional BV/heat-flow identity used for problem N096.
+\item \emph{The jumps.} On the regular part of the discriminant the singular zeros form exactly one antipodal pair, of any
+Morse index $0,\dots,m$, and $N$ jumps by at most $2$ there. The rest of the discriminant is a null set.
+\item \emph{The two-point integral.} The variance is thereby bounded by a two-point Kac--Rice integral. That integral is
+controlled by an explicit non-degeneracy of the two-point covariance of $(f_n,\nabla f_n)$, uniform in $n\ge3$; antipodal
+pairs are handled through $f_n(-u)=(-1)^nf_n(u)$.
+\item \emph{The near diagonal.} A time-integral lemma that uses only the second-smallest eigenvalue of the conditional
+covariance makes the near-diagonal singularity integrable in every dimension. It replaces the Minkowski step of N096, which
+works only for $m=2$.
+\end{itemize}
+
+\noindent\emph{Novelty and credit.}
+\begin{itemize}
+\item We found no variance bound of order $n^{m/2}$ for Kostlan's ensemble in the literature.
+\item The result is the spherical counterpart, for Kostlan's ensemble, of the Euclidean volume-order variance bound of
+Beliaev--McAuley--Muirhead \cite[Theorem~4]{BMM25}, and it is proved along their route:
+\begin{itemize}
+\item a time-interpolation formula for the variance;
+\item the pivotal term bounded by a two-point Kac--Rice density;
+\item near-diagonal estimates, which in \cite[Lemmas~6--7, Proposition~2]{BMM25} (arXiv numbering) already work in every
+dimension.
+\end{itemize}
+\item On the sphere, the covariance formula of \cite{BMR20,BMM25} is replaced by the finite-dimensional identity of N096.
+\item McAuley \cite{McA26} anticipated that the covariance formula of \cite{BMR20}, proved on manifolds, may offer a route to
+limit theorems on manifolds.
+\item The new ingredients are the jump bound in every dimension and Morse index, the null singular discriminant, and the
+explicit two-point non-degeneracy of the Kostlan field, uniform in $n$.
+\end{itemize}
+
+\noindent\emph{What remains.}
+\begin{itemize}
+\item The matching lower bound $\operatorname{Var}N(f_n)\gtrsim n^{m/2}$. The lower bound of \cite{NS20} does not apply as
+stated, because the Kostlan kernel does not decay at antipodal points.
+\item An asymptotic formula.
+\item The other ensembles (spherical harmonics, trigonometric polynomials).
+\end{itemize}
+
+\noindent\emph{Numerics (evidence only).} Monte Carlo gives $\operatorname{Var}N/n\approx0.35$--$0.40$ on $\mathbb S^2$ for
+$16\le n\le1600$, and $\operatorname{Var}N/n^{3/2}\approx0.013$--$0.015$ on $\mathbb S^3$ for $16\le n\le400$.
+
+The proofs in this section were generated using Grok Bot using Grok Build.
+
+\noindent Audit record: \texttt{targets/kostlan-variance/AUDIT.md} (hostile audit and blind reconstruction, December 2026).
 
 \begin{thebibliography}{99}
 \bibitem{NS16} F.~Nazarov, M.~Sodin, \emph{Asymptotic laws for the spatial distribution and the number of connected
@@ -108,6 +176,8 @@ quasi-association}, arXiv:2601.04002 (2026).
 \bibitem{NS09} F.~Nazarov, M.~Sodin, \emph{On the number of nodal domains of random spherical harmonics}, Amer.\ J.\
 Math.\ \textbf{131} (2009), no.~5, 1337--1357; arXiv:0706.2409.
 \bibitem{BMR20} D.~Beliaev, S.~Muirhead, A.~Rivera, \emph{A covariance formula for topological events of smooth Gaussian
-fields}, Ann.\ Probab.\ \textbf{48} (2020); arXiv:1811.08169.
+fields}, Ann.\ Probab.\ \textbf{48} (2020), no.~6, 2845--2893; arXiv:1811.08169.
+\bibitem{DL22} D.~N.~Diatta, A.~Lerario, \emph{Low-degree approximation of random polynomials}, Found.\ Comput.\ Math.\
+\textbf{22} (2022), no.~1, 77--97; arXiv:1812.10137.
 \end{thebibliography}
 \end{document}

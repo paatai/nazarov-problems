@@ -8,7 +8,7 @@ Compiled by `scripts/build_open_status.py` from `catalog/openness/*.md`.
 Counts: STILL OPEN: 112, PARTIALLY SOLVED: 45, UNCLEAR: 47, SOLVED: 52 (total 256).
 
 The column "Our progress" is not a literature verdict: it lists our verified attacks (hostile audit and blind reconstruction,
-recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 120 catalogued problems have one. Details are in the problem sheets.
+recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 121 catalogued problems have one. Details are in the problem sheets.
 
 ## Summary
 
@@ -158,7 +158,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 120 catalogu
 | P092-Q2 | / P104-Q1: Classification of reflectionless measures for the \(s\)-Riesz transform | PARTIALLY SOLVED | N052: partial |
 | P099-Q2 | does allowing multipliers \(/\varepsilon_J/\le1\) instead of \(\pm1\) change the weighted weak-type norm? | PARTIALLY SOLVED | — |
 | P100-Q1 | Is the nodal domain containing the origin a.s. of finite volume? Tails of $\operatorname{vol}(G_0)$ | PARTIALLY SOLVED | — |
-| P100-Q2 | Variance of the total number of nodal components for tame ensembles on manifolds | PARTIALLY SOLVED | — |
+| P100-Q2 | Variance of the total number of nodal components for tame ensembles on manifolds | PARTIALLY SOLVED | N094: partial |
 | P100-Q3 | Exponential concentration of the number of nodal components | PARTIALLY SOLVED | N095: partial |
 | P112-Q1 | Sample complexity of worst-case trace reconstruction | PARTIALLY SOLVED | — |
 | P120-Q2 | Best constants c_p, T_p in the L^p Poincaré/Sobolev inequalities on the cube, 1 ≤ p < 2 | PARTIALLY SOLVED | — |
@@ -3716,6 +3716,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 120 catalogu
 - Searches done: P100 citing works (162); zbMATH "number of nodal domains variance" 4; OpenAlex full-text "Nazarov-Sodin constant" 8; WebSearch "variance number of nodal domains random spherical harmonics Bogomolny-Schmit n^2 proof" (5); TeX sources of arXiv:2205.09085, 2303.07823 and 2601.04002 read. Dec 6, 2026.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=medium-low; key difficulty=transferring the martingale, pivotal-measure and quasi-association machinery to curved, non-stationary settings with $L$-dependent kernels;
   suggested angle=Kostlan on $\mathbb S^2$ (local limit Bargmann–Fock): prove $\operatorname{Var}N(f_n)\sim\sigma^2n$ with $\sigma>0$, using BMR's manifold covariance formula and BMM's Euclidean argument in charts, as McAuley suggests.
+- Our progress (verified, from `problems.yaml`): N094 — partial; see [sheet](problems/N094-variance-of-the-total-number-of-nodal-components/problem.pdf), `targets/kostlan-variance/AUDIT.md`.
 
 ### P100-Q3: Exponential concentration of the number of nodal components
 - Statement: (a) Show $\mathbb P\{|N_S(R;F)/\operatorname{vol}S(R)-\nu|>\varepsilon\}\le C(\varepsilon)e^{-c(\varepsilon)R^m}$ for stationary Gaussian $F$ on $\mathbb R^m$ (for $m=1$: zeros of stationary processes). (b) Show the same for tame ensembles that are not Laplace eigenfunctions, e.g. Kostlan with rate $e^{-cn^{m/2}}$, or trigonometric ensembles.

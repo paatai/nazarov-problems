@@ -1,0 +1,6 @@
+n=16 M=4000 res=10 Neta=20 Nphi=80 K=16 tail=2.2e-15 seed=501: E N=1.431 (E N/n^1.5=0.0224), Var N=0.924 +- 0.042, Var N/n^1.5=0.0144 +- 0.0007, time 50s
+n=36 M=3000 res=10 Neta=30 Nphi=120 K=36 tail=1.2e-14 seed=502: E N=2.340 (E N/n^1.5=0.0108), Var N=2.843 +- 0.097, Var N/n^1.5=0.0132 +- 0.0004, time 103s
+n=64 M=2000 res=10 Neta=40 Nphi=160 K=64 tail=4.8e-14 seed=503: E N=4.202 (E N/n^1.5=0.0082), Var N=6.999 +- 0.277, Var N/n^1.5=0.0137 +- 0.0005, time 166s
+n=64 M=1000 res=14 Neta=56 Nphi=224 K=64 tail=4.8e-14 seed=504: E N=3.950 (E N/n^1.5=0.0077), Var N=5.787 +- 0.324, Var N/n^1.5=0.0113 +- 0.0006, time 177s
+n=64 M=500 res=20 Neta=80 Nphi=320 K=64 tail=4.8e-14 seed=505: E N=3.816 (E N/n^1.5=0.0075), Var N=6.531 +- 0.480, Var N/n^1.5=0.0128 +- 0.0009, time 221s
+n=100 M=1500 res=10 Neta=50 Nphi=200 K=90 tail=3.8e-14 seed=506: E N=7.177 (E N/n^1.5=0.0072), Var N=13.746 +- 0.570, Var N/n^1.5=0.0137 +- 0.0006, time 268s

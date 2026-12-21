@@ -1,0 +1,40 @@
+Part B1: min over sigma in (0,1] of T_N(sigma)/min(N sigma,1)  (proof uses >= 0.38)
+  N=2       min = 1.00119
+  N=3       min = 0.965136
+  N=4       min = 0.947315
+  N=5       min = 0.936287
+  N=10      min = 0.915223
+  N=30      min = 0.904372
+  N=100     min = 0.898206
+  N=1000    min = 0.896546
+  N=100000  min = 0.896364
+Part B2: min over rho in (0, pi sqrt(n)/2] of lambda_2(S)/min(rho,1)^2 (m=2; m>2 only repeats the transverse value)
+  n=3      min lambda_2/min(rho,1)^2 = 0.5071 at rho = 0.9999
+  n=4      min lambda_2/min(rho,1)^2 = 0.544057 at rho = 0.9975
+  n=5      min lambda_2/min(rho,1)^2 = 0.563933 at rho = 1.001
+  n=6      min lambda_2/min(rho,1)^2 = 0.576098 at rho = 1.0
+  n=8      min lambda_2/min(rho,1)^2 = 0.591079 at rho = 0.9996
+  n=10     min lambda_2/min(rho,1)^2 = 0.602616 at rho = 0.9935
+  n=20     min lambda_2/min(rho,1)^2 = 0.617117 at rho = 1.001
+  n=50     min lambda_2/min(rho,1)^2 = 0.6261 at rho = 0.9996
+  n=100    min lambda_2/min(rho,1)^2 = 0.638565 at rho = 0.9817
+  n=1000   min lambda_2/min(rho,1)^2 = 0.635268 at rho = 0.9935
+  n=10000  min lambda_2/min(rho,1)^2 = 0.689997 at rho = 0.8913
+Part B3: det S / rho^(2m+6) for small rho (two-sided bound expected), m = 2,3,4
+  m=2 n=3      det S/rho^(2m+6) at rho=.2,.05,.01,.002: 0.0079961, 0.0082156, 0.0082299, 0.0082304
+  m=2 n=10     det S/rho^(2m+6) at rho=.2,.05,.01,.002: 0.046202, 0.048446, 0.048594, 0.0486
+  m=2 n=100    det S/rho^(2m+6) at rho=.2,.05,.01,.002: 0.074705, 0.078949, 0.079229, 0.079241
+  m=2 n=10000  det S/rho^(2m+6) at rho=.2,.05,.01,.002: 0.078451, 0.08298, 0.083279, 0.083291
+  m=3 n=3      det S/rho^(2m+6) at rho=.2,.05,.01,.002: 0.0052718, 0.0054733, 0.0054864, 0.0054869
+  m=3 n=10     det S/rho^(2m+6) at rho=.2,.05,.01,.002: 0.040869, 0.043555, 0.043733, 0.04374
+  m=3 n=100    det S/rho^(2m+6) at rho=.2,.05,.01,.002: 0.072517, 0.078063, 0.078433, 0.078448
+  m=3 n=10000  det S/rho^(2m+6) at rho=.2,.05,.01,.002: 0.076895, 0.082868, 0.083267, 0.083283
+  m=4 n=3      det S/rho^(2m+6) at rho=.2,.05,.01,.002: 0.0034757, 0.0036463, 0.0036575, 0.003658
+  m=4 n=10     det S/rho^(2m+6) at rho=.2,.05,.01,.002: 0.036152, 0.039157, 0.039358, 0.039366
+  m=4 n=100    det S/rho^(2m+6) at rho=.2,.05,.01,.002: 0.070394, 0.077187, 0.077645, 0.077663
+  m=4 n=10000  det S/rho^(2m+6) at rho=.2,.05,.01,.002: 0.075371, 0.082756, 0.083254, 0.083274
+Part B4: smallest eigenvalue lambda_1/rho^6 and lambda_2/rho^2 for small rho (m=3)
+  n=3      rho=0.1: l1/rho^6=0.0092747 l2/rho^2=0.66482; rho=0.01: l1/rho^6=0.0092594 l2/rho^2=0.66665; rho=0.001: l1/rho^6=0.0092593 l2/rho^2=0.66667
+  n=10     rho=0.1: l1/rho^6=0.030015 l2/rho^2=0.89611; rho=0.01: l1/rho^6=0.03 l2/rho^2=0.89996; rho=0.001: l1/rho^6=0.03 l2/rho^2=0.9
+  n=100    rho=0.1: l1/rho^6=0.040427 l2/rho^2=0.98513; rho=0.01: l1/rho^6=0.040425 l2/rho^2=0.98995; rho=0.001: l1/rho^6=0.040425 l2/rho^2=0.99
+  n=10000  rho=0.1: l1/rho^6=0.041654 l2/rho^2=0.99492; rho=0.01: l1/rho^6=0.041654 l2/rho^2=0.99985; rho=0.001: l1/rho^6=0.041654 l2/rho^2=0.9999

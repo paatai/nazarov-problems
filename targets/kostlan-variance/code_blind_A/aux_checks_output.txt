@@ -1,0 +1,13 @@
+1. heat equation residual: 0
+2. n=3: E[D2F(e_i,e_j) D2F(e_k,e_l)] = n(n-1)(d_ik d_jl + d_il d_jk): True; Cov(D2F, F) entries: (0, 0)
+2. n=5: E[D2F(e_i,e_j) D2F(e_k,e_l)] = n(n-1)(d_ik d_jl + d_il d_jk): True; Cov(D2F, F) entries: (0, 0)
+2. n=8: E[D2F(e_i,e_j) D2F(e_k,e_l)] = n(n-1)(d_ik d_jl + d_il d_jk): True; Cov(D2F, F) entries: (0, 0)
+3. n=3: m4,m6,m8 = 7/3, 61/9, 547/27; formulas match: (True, True, True); D4 = 16/9 = 12(1-1/n)^2(1-2/n): True
+   derivative check: [True, True, True]
+3. n=4: m4,m6,m8 = 5/2, 17/2, 65/2; formulas match: (True, True, True); D4 = 27/8 = 12(1-1/n)^2(1-2/n): True
+   derivative check: [True, True, True]
+3. n=7: m4,m6,m8 = 19/7, 541/49, 19279/343; formulas match: (True, True, True); D4 = 2160/343 = 12(1-1/n)^2(1-2/n): True
+   derivative check: [True, True, True]
+3. n=20: m4,m6,m8 = 29/10, 677/50, 21359/250; formulas match: (True, True, True); D4 = 9747/1000 = 12(1-1/n)^2(1-2/n): True
+   derivative check: [True, True, True]
+4. tr S_2 closed form residual: cos(theta)**(2*n) - Abs(cos(theta))**(2*n)  numeric spot check: [-9.36750677027476e-17, 0, 0]
