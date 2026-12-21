@@ -3852,10 +3852,14 @@ problems:
   source: Kiselev–Nazarov–Shterenberg, Blow up and regularity for fractal Burgers equation, Dynamics of Partial Differential Equations 5, no. 3, 211-240 (2008), arXiv:0804.3549
   source_short: Kiselev–Nazarov–Shterenberg
   year: 2008
-  literature_status: STILL OPEN
+  literature_status: UNCLEAR
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/F_operators_pde.md
+  status_refs:
+  - label: L. Silvestre, preliminary version, Dec 2026 (also Hexagon 2612.02082v1); produced using AI, not to be submitted, unrefereed; claims a C^∞ zero-mean datum on the torus with finite-time blow-up
+    url: https://math.uchicago.edu/~luis/sqg.pdf
+    locator: Thm 1.1; §1.3
 - id: N170
   slug: uniqueness-of-rough-data-l-p-solutions-of-the-cr
   title: Uniqueness of rough-data ($L^p$) solutions of the critical fractal Burgers equation

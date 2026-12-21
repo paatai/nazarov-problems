@@ -14,7 +14,7 @@ problem as stated; the outcome of that check is recorded below. Times are Pacifi
 | D | Nodal sets, eigenfunctions, unique continuation | 18 | bc-244e38ba-8b4c-5acd-a605-76d99b4a3b7f | done 20:01 → `D.md`: 5 CLAIMED (N084, N097, N098 unchanged; N086 newly found), 15 NO CHANGE |
 | E | Convex and geometric analysis | 16 | bc-33c564f9-5fbb-5e51-877f-416f1e42e274 | done 20:01 → `E.md`: 4 CLAIMED (N101 correction, N106 unchanged, N122 new), 12 NO CHANGE |
 | F | Uncertainty principles, exponential sums | 18 | bc-a717dea2-7b53-59b5-81b0-9fe9dc2d752b | launched 19:20 |
-| G | Approximation theory; operators and PDE | 20 | bc-596916fd-a88a-5c37-90dd-f2ae85b0bf0e | launched 19:20 |
+| G | Approximation theory; operators and PDE | 20 | bc-596916fd-a88a-5c37-90dd-f2ae85b0bf0e | done 20:08 → `G.md`: 3 CLAIMED (N153, N158 unchanged; N169 newly found), 17 NO CHANGE |
 | H1 | Probability and combinatorics (part 1) | 12 | bc-b118d386-9ded-5ef5-b487-b2a496a441ae | launched 19:20 |
 | H2 | Probability, combinatorics, Hamming cube (part 2) | 12 | bc-22147e24-5af9-5962-b39e-46c80572d694 | launched 19:20 |
 
@@ -55,6 +55,12 @@ problem as stated; the outcome of that check is recorded below. Times are Pacifi
   sufficiency for every α). Record checked by the coordinator ("Primarily AI-generated text", "Independent review of the proofs is
   pending"). Sheet (status, claimed-solution, Lean-archive and nonadaptive-manuscript bullets; second-pass progress with credit),
   `problems.yaml`, `G_prob_comb.md` (P047-Q2 block and summary table). The attack on N186 stops (constructors C and D told to write up).
+- N169: STILL OPEN → UNCLEAR (20:14; disk stays red). L. Silvestre, "Formation of singularities for the surface quasi-geostrophic
+  equation" (preliminary version, Dec 2026; https://math.uchicago.edu/~luis/sqg.pdf; Hexagon 2612.02082v1, 14 Dec 2026), Theorem 1.1:
+  a C^∞ zero-average datum on 𝕋² with finite maximal time of smooth existence. Coordinator check: PDF downloaded (front page "This
+  article was produced using AI"; §1.3 "I have no intention to submit this paper for publication to a peer-reviewed journal");
+  Hexagon record "Primarily AI-generated text". Sheet (claim bullet, bibliography), `problems.yaml` (status_refs),
+  `F_operators_pde.md` (P046-Q2 / P071-Q1 block and result line). N164 (α > 0) is not affected.
 
 ## Other sheet updates from the re-check (no status change)
 - N230: correction — Beeson's arXiv:2607.19572 (cited as [Bee3]) was withdrawn on 24 Sep 2026; the statement is now claimed in an
@@ -70,5 +76,7 @@ problem as stated; the outcome of that check is recorded below. Times are Pacifi
   example for N121.
 - N046: reception of the claimed solution (Hoffman, arXiv:2610.32534v2; Cao, arXiv:2612.21895); no independent check exists.
 - N047: new confirmation of openness (Eiderman, St. Petersburg seminar abstract, 7 Dec 2026).
+- Batch G, not applied (minor): N165 remark (if the N169 claim is correct, a rescaling argument would give G_𝕋(M) → ∞; conditional on
+  an unverified claim, no rate); confirmations of openness for N174, N183 and others (details in `G.md`).
 - N196 (from the hostile audit of our own claim, not from a batch): literature correction citing Weilacher (Israel J. Math. 2024,
   Thm 2: all abelian groups settled) and Bencs–Hrušková–Tóth (2024); the triangular lattice was wrongly listed as open.

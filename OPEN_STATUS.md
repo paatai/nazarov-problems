@@ -5,7 +5,7 @@ OpenAlex full-text search, arXiv search, web search, MathOverflow, surveys) up t
 SOLVED (with citation), PARTIALLY SOLVED (what remains), STILL OPEN (searches done + most recent confirmation), UNCLEAR.
 Compiled by `scripts/build_open_status.py` from `catalog/openness/*.md`.
 
-Counts: STILL OPEN: 116, PARTIALLY SOLVED: 46, UNCLEAR: 46, SOLVED: 48 (total 256).
+Counts: STILL OPEN: 115, PARTIALLY SOLVED: 46, UNCLEAR: 47, SOLVED: 48 (total 256).
 
 The column "Our progress" is not a literature verdict: it lists our verified attacks (hostile audit and blind reconstruction,
 recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 114 catalogued problems have one. Details are in the problem sheets.
@@ -56,7 +56,6 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 114 catalogu
 | P044-Q1 | The WAT conjecture | STILL OPEN | N166: answered |
 | P044-Q2 | Characterize the strongly asymptotically Toeplitz composition operators when $\varphi(0)\neq0$ | STILL OPEN | N167: answered |
 | P045-Q1 | Does the set of respectable matrix functions have nonempty interior in L^p? | STILL OPEN | N152: answered |
-| P046-Q2 | / P071-Q1: Finite-time blow-up for inviscid SQG from smooth data | STILL OPEN | — |
 | P046-Q4 | Continuity at $t=0$ in $H^r$, $0<r<\frac12$, for the critical fractal Burgers equation | STILL OPEN | N171: answered |
 | P051-Q2 | a transport proof of the sharp dilation inequalities | STILL OPEN | N105: partial |
 | P053-Q1 | / P083-Q1 / P097-Q1 / P104-Q2 / P108-Q1 / P110-Q2 / P111-Q1: Mateu–Prat–Verdera conjecture for non-integer \(s\) | STILL OPEN | — |
@@ -195,6 +194,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 114 catalogu
 | P034-Q4 | Optimal lower bound for $\operatorname{Vol}\{u>0\}$ in terms of doubling for harmonic functions, $n\ge3$ (and asymmetry of eigenfunctions in dimension $\ge3$) | UNCLEAR | — |
 | P034-Q6 | / P067-Q13 / P132-Q3: Yau's conjecture, upper bound (surfaces: via mean doubling; all dimensions) | UNCLEAR | — |
 | P038-Q1 | Common approach to BM1 (positive majorants) and BM2 (majorants vanishing on Λ) | UNCLEAR | — |
+| P046-Q2 | / P071-Q1: Finite-time blow-up for inviscid SQG from smooth data | UNCLEAR | — |
 | P047-Q2 | Bernoulli factories with a finite α-th moment of the number of tosses | UNCLEAR | N186: partial |
 | P048-Q1 | Erdős–Herzog–Piranian lemniscate conjecture | UNCLEAR | — |
 | P051-Q1 | deriving the sharp dimensional dilation inequality from the dimension-free one | UNCLEAR | N104: partial |
@@ -2133,7 +2133,8 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 114 catalogu
 
 ### P046-Q2 / P071-Q1: Finite-time blow-up for inviscid SQG from smooth data
 - Statement: Is there smooth initial data (periodic, or compactly supported with finite energy) for $\theta_t+u\cdot\nabla\theta=0$, $u=\nabla^\perp(-\Delta)^{-1/2}\theta$, whose solution develops a singularity in finite time?
-- Status: STILL OPEN
+- Status: UNCLEAR (re-check of 2026-12-21; was STILL OPEN)
+- Claimed solution: L. Silvestre, "Formation of singularities for the surface quasi-geostrophic equation", preliminary version, December 2026, https://math.uchicago.edu/~luis/sqg.pdf (also Hexagon 2612.02082v1, 14 Dec 2026). Theorem 1.1: a C^∞ zero-average datum on 𝕋² whose smooth solution has finite maximal time of existence. Front page: "This article was produced using AI"; §1.3: "I have no intention to submit this paper for publication to a peer-reviewed journal." The Hexagon record says "Primarily AI-generated text", human understanding "some parts". Unrefereed; no independent check found as of 21 Dec 2026. Found by literature re-check batch G (`catalog/recheck/G.md`); PDF and record checked by the coordinator.
 - Evidence: No proof of blow-up and no proof of global regularity exists. All 2016–2026 blow-up results concern modified models: patches, half-plane gSQG at other parameters, forced equations, or 1D reductions. They are listed below.
 - Most recent confirmation of openness:
   - Chen–Miao–Xie, arXiv:2610.12011 (Oct 2026): "It remains open whether solutions of the inviscid SQG equation with smooth initial data can become singular in finite time."

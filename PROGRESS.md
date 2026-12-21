@@ -1000,3 +1000,6 @@ new PDF states that the proof was generated using Grok Bot using Grok Build. Wor
   explicit second-difference bound. Applied: N186 literature status PARTIALLY SOLVED → UNCLEAR (disk stays half); sheet rebuilt with
   the second-pass results, credit to [L] and [TT], the issue #1 manuscript as related work, and the Grok Build sentence. Constructors
   C (bc-1e268f7f) and D (bc-34046d64) told at 20:09 to stop and write up (policy: no attacks on AI-claimed items).
+- 2026-12-20 20:14 PT — Literature batch G reported (`catalog/recheck/G.md`). N169 (inviscid SQG blow-up) STILL OPEN → UNCLEAR:
+  L. Silvestre's manuscript of 14 Dec 2026 (produced using AI, machine-checked formalization, not to be submitted) claims a C^∞
+  zero-mean datum on 𝕋² with finite-time blow-up; PDF and Hexagon record checked by the coordinator. No other change in batch G.
