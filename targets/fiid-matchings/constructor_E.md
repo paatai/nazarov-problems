@@ -1,10 +1,11 @@
-**STATUS: PROVED** — Let Γ be a finitely generated group with a finite normal subgroup Δ and Γ/Δ ≅ Z (quotient map π), let S be a finite symmetric generating set, and let P be the set of ℓ ≥ 1 for which the slab π^{-1}([1,ℓ]) of Cay(Γ,S) has a perfect matching. Theorem 9: if |Δ| is even and some s ∈ S has π(s) even (in particular whenever Cay(Γ,S) is not bipartite), then P contains every sufficiently large integer, and P = {1,2,3,…} if ⟨S ∩ Δ⟩ has even order; if |Δ| is odd or every s ∈ S has π(s) odd, P contains no odd number. So gcd(P) = 1 exactly in the first case; this proves constructor B's conjecture (Remark 4.4) in a sharper form. The proof applies the Gallai–Edmonds structure theorem to the slabs. Δ acts transitively on each level, so the Gallai–Edmonds sets D, A, C are unions of levels; every (odd) component of the D-part lies over a set J of levels that is connected in the level graph Λ = Cay(Z, ±π(S)) and has h_J·|J| vertices, where h_J, the order of a "loop group" in Δ, is odd. An exact double count of the edges of Λ at the D-levels shows that a slab without a perfect matching has only boundedly many exceptional levels. A long run of ordinary levels would 2-colour Λ on an interval (impossible when π(S) contains an even number ≠ 0) or would contain two adjacent A-levels (impossible when S ∩ Δ ≠ ∅). A long run of C-levels is excluded by a splitting argument that only uses that P is infinite. In range one (π(S) ⊆ {−1,0,1}) there is an exact formula for P (Corollary 10). With B's Propositions 4.1–4.3 (audited VALID) and Bowen–Kun–Sabok Thm 1.4 this settles question (a) of N196 for all two-ended groups (Corollary 11): a Cayley graph of a two-ended group has an FIID perfect matching iff the group is not of the form Z ⋉ Δ with |Δ| odd. A marker-set version of B's slab argument upgrades this to Borel perfect matchings for every free Borel action (Corollary 12). The numerics agree in every case tested: the identity of Lemma 6 was checked exactly on 192 slabs without a perfect matching, the range-one formula exactly in both directions on 1950 slabs, and all 918 random examples without level parity have an odd ℓ ∈ P. On B's own sample (360 examples, regenerated exactly), gcd(P) = 1 holds for exactly the examples without level parity; this also explains the 75 bipartite examples with gcd(P) = 1 that B recorded. Novelty: no earlier proof found; the non-bipartite two-ended case was open in every source checked (§8).
+**STATUS: PROVED** — Let Γ be a finitely generated group with a finite normal subgroup Δ and Γ/Δ ≅ Z (quotient map π), let S be a finite symmetric generating set, and let P be the set of ℓ ≥ 1 for which the slab π^{-1}([1,ℓ]) of Cay(Γ,S) has a perfect matching. Theorem 9: if |Δ| is even and some s ∈ S has π(s) even (in particular whenever Cay(Γ,S) is not bipartite), then P contains every sufficiently large integer, and P = {1,2,3,…} if ⟨S ∩ Δ⟩ has even order; if |Δ| is odd or every s ∈ S has π(s) odd, P contains no odd number. So gcd(P) = 1 exactly in the first case; this proves constructor B's conjecture (Remark 4.4) in a sharper form. The proof applies the Gallai–Edmonds structure theorem to the slabs. Δ acts transitively on each level, so the Gallai–Edmonds sets D, A, C are unions of levels; every (odd) component of the D-part lies over a set J of levels that is connected in the level graph Λ = Cay(Z, ±π(S)) and has h_J·|J| vertices, where h_J, the order of a "loop group" in Δ, is odd. An exact double count of the edges of Λ at the D-levels shows that a slab without a perfect matching has only boundedly many exceptional levels. A long run of ordinary levels would 2-colour Λ on an interval (impossible when π(S) contains an even number ≠ 0) or would contain two adjacent A-levels (impossible when S ∩ Δ ≠ ∅). A long run of C-levels is excluded by a splitting argument that only uses that P is infinite. In range one (π(S) ⊆ {−1,0,1}) there is an exact formula for P (Corollary 10). With B's Propositions 4.1–4.3 (audited VALID) and Bowen–Kun–Sabok Thm 1.4 this settles question (a) of N196 for all two-ended groups (Corollary 11): a Cayley graph of a two-ended group has an FIID perfect matching iff the group is not of the form Z ⋉ Δ with |Δ| odd. A marker-set version of B's slab argument upgrades this to Borel perfect matchings for every free Borel action (Corollary 12). The numerics agree in every case tested: the identity of Lemma 6 was checked exactly on 192 slabs without a perfect matching, the range-one formula exactly in both directions on 1950 slabs, and all 918 random examples without level parity have an odd ℓ ∈ P. On B's own sample (360 examples, regenerated exactly), gcd(P) = 1 holds for exactly the examples without level parity; this also explains the 75 bipartite examples with gcd(P) = 1 that B recorded. Novelty: no earlier proof found; the non-bipartite two-ended case was known only for abelian groups (Weilacher, Israel J. Math. 2024, Thm 2) and in special cases (§8).
 
 # Constructor E — target `fiid-matchings` (problem N196): two-ended groups, B's slab conjecture
 
 This version: 2026-12-21, 3:49 AM PST (Pacific time), version 3 (v1 saved 3:31 AM PST: proofs; v2, 3:40 AM PST: Corollary 12,
 the literature section and the logged numerics; v3: §5.1, the planning sketch checked step by step, and N5, Theorem 9 on B's
 sample).
+Version 4 (2026-12-21, 4:49 AM PST): applies fixes F1–F5 of `audit_hostile_E.md` and nothing else.
 
 Scope. Question (a) of N196 asks which Cayley graphs admit an FIID perfect matching. For two-ended groups, constructor B
 (`constructor_B.md` §4, Props 4.1–4.3, all audited VALID in `audit_hostile_B.md`) reduced the remaining case
@@ -27,7 +28,7 @@ the statement in a sharper form (Theorem 9), with an exact formula in range one 
 | E9 | **Theorem 9** (main): (i) \|⟨S∩Δ⟩\| even ⇒ P = N_{≥1}; (ii) \|Δ\| even and some π(s) even ⇒ P ⊇ [ℓ*,∞), explicit ℓ*; (iii) \|Δ\| odd or all π(s) odd ⇒ P ⊆ 2Z. Hence gcd(P) = 1 iff \|Δ\| even and some π(s) even; in particular if \|Δ\| is even and Cay(Γ,S) is not bipartite | [proved] §4 | E1–E8 |
 | E10 | **Corollary 10** (range one): if π(S) ⊆ {−1,0,1} and S ∩ Δ ≠ ∅, then P = {ℓ : ℓ even or \|W([1,ℓ],1)\| even} | [proved] §5 | E1–E4, E6, E9(i) |
 | E11 | **Corollary 11** (question (a), two-ended groups): Cay(Γ,S) has an FIID perfect matching iff Γ has no finite normal subgroup of odd order with infinite cyclic quotient | [proved], given the cited results | E9; B Props 4.1, 4.2, 4.3 (audited VALID); BKS Thm 1.4; structure theorem for two-ended groups |
-| E12 | **Corollary 12** (Borel version): if Γ is two-ended and not Z ⋉ (odd), the Schreier graph of every free Borel action of Γ has a Borel perfect matching | [proved], given the cited results | E9; BKS Lemma 9.1(ii); Borel maximal discrete sets (Kechris–Miller Lemma 7.3) |
+| E12 | **Corollary 12** (Borel version): if Γ is two-ended and not Z ⋉ (odd), the Schreier graph of every free Borel action of Γ has a Borel perfect matching | [proved], given the cited results | E9; BKS Lemma 9.1(ii); Borel maximal independent sets (Kechris–Solecki–Todorcevic Prop. 4.2) |
 | N1 | (C1)–(C3), odd D-components with \|K\| = h_J\|J\|, exact barrier certificates: 192 slabs without a perfect matching, 60 random generating sets | [numerical] §7 | `code_E/check_identity.py` |
 | N2 | Range-one formula, certified exactly in both directions | [numerical] §7 | `code_E/check_range_one.py` |
 | N3 | Random examples with \|Δ\| even: every non-LP example has an odd ℓ ∈ P (certified), no LP example has one | [numerical] §7 | `code_E/explore_odd.py` |
@@ -86,9 +87,9 @@ Cited results (exact hypotheses).
 * [SW] A finitely generated group is two-ended iff it has a finite normal subgroup with quotient Z or D_∞ (Wall, Ann. Math. 1967,
   Lemma 4.1; Scott–Wall, *Topological methods in group theory*, 1979, Thm 5.12, which is the reference used by BKS; used in the same
   form by B §4).
-* [KM] Kechris–Miller, *Topics in orbit equivalence*, Lemma 7.3 (as used in BKS Lemma 9.1(ii)): a locally finite Borel graph has a
-  Borel maximal independent set; applied to y ~ T^j y (1 ≤ |j| < L) it gives a Borel maximal L-discrete set for a Borel
-  bijection T.
+* [KST] Kechris–Solecki–Todorcevic, Adv. Math. 141 (1999), Prop. 4.2: a locally finite Borel graph has a Borel maximal
+  independent set (also [KM, Lemma 7.3], Kechris–Miller, *Topics in orbit equivalence*, as cited in BKS); applied to y ~ T^j y
+  (1 ≤ |j| < L) it gives a Borel maximal L-discrete set for a Borel bijection T.
 
 ## 2. Levels, loop groups, and the Gallai–Edmonds decomposition of a slab
 
@@ -105,7 +106,8 @@ gcd is 2·gcd(Q) = 2; a numerical semigroup with gcd 2 contains all large even n
 W(J,n) := {s_1⋯s_k : k ≥ 0, s_i ∈ S, π(s_1⋯s_k) = 0, and n + π(s_1⋯s_i) ∈ J for 1 ≤ i ≤ k} ⊆ Δ
 ("words whose prefix levels, started at n, stay in J").
 
-**Lemma 2 (components over a set of levels) [proved].** Let J ⊆ Z be finite and connected in Λ, and n ∈ J.
+**Lemma 2 (components over a set of levels) [proved].** Let J ⊆ Z be finite with Λ[J] (the subgraph of Λ induced on J)
+connected, and n ∈ J.
 (a) W(J,n) is a subgroup of Δ containing H; W(J+k, n+k) = W(J,n) for k ∈ Z; W(J,n) ⊆ W(J',n) if J ⊆ J'.
 (b) For every component K of G_J and x ∈ K ∩ L_n: K ∩ L_n = x·W(J,n).
 (c) Every component K of G_J meets every level L_{n'}, n' ∈ J, in exactly h_J := |W(J,n)| vertices, and h_J does not depend on
@@ -390,11 +392,12 @@ least point y of the cycle is Borel.
 (level parity), and [BKS, Lemma 9.1(ii)] applies.
 *Γ/Δ ≅ Z and some π(s) even.* |Δ| is even, so by Theorem 9 there is L₀ with [L₀, ∞) ⊆ P. Let Y := X/Δ (the space of Δ-orbits,
 standard Borel since Δ is finite) and T(Δx) := Δγ₁x, a Borel bijection of Y (Δγ₁ = γ₁Δ), aperiodic because the action is free
-and π(γ₁^k) = k ≠ 0 for k ≠ 0. By [KM] there is a Borel set Z ⊆ Y, maximal with the property that distinct points of Z in a
+and π(γ₁^k) = k ≠ 0 for k ≠ 0. By [KST] there is a Borel set Z ⊆ Y, maximal with the property that distinct points of Z in a
 T-orbit are at T-distance ≥ L₀. Maximality gives: Z meets every T-orbit, is unbounded in both directions in it, and consecutive
 points of Z in an orbit are at T-distance in [L₀, 2L₀−1] (if z, T^k z ∈ Z are consecutive with k ≥ 2L₀, then T^{L₀} z could be
 added). For consecutive z, T^k z ∈ Z, the union X_z of the Δ-orbits T z, …, T^k z induces in 𝒢 a copy of the slab Σ_k: with x ∈ z,
-the isomorphisms above map X_z onto π^{-1}([1,k])·x, hence onto π^{-1}([−k,−1]) ⊆ Γ, and G_{[−k,−1]} ≅ Σ_k by (F3). As k ≥ L₀,
+X_z = π^{-1}([1,k])·x; the inverse of g ↦ g·x maps it onto π^{-1}([1,k]) in the left Cayley graph, and g ↦ g^{-1} maps this onto
+π^{-1}([−k,−1]) ⊆ Γ, and G_{[−k,−1]} ≅ Σ_k by (F3). As k ≥ L₀,
 this finite graph has a perfect matching; take the lexicographically least one (for the Borel order). The sets X_z partition X,
 and the union of the chosen matchings is a Borel perfect matching of 𝒢. ∎
 
@@ -460,8 +463,9 @@ Sources checked (abstracts and the relevant sections; nothing downloaded into th
   plus total ergodicity) does not use bipartiteness; this is B's Prop 4.1. Lemma 9.1(ii) (|Δ| even, bipartite: a Borel perfect
   matching for every free Borel action) is proved by blocks and gaps and Hall's condition on the gaps (Claims 9.3–9.6). It uses
   bipartiteness essentially: the bipartition of Δ (Claim 9.3), Hall's theorem, and a finite bipartite regular quotient
-  (Claim 9.5). Prop 9.7 handles D_∞ through a generator of even order. For the non-bipartite case BKS only say that it "is much
-  more technical" and cite Csóka–Lippner (non-amenable). Question 1.5 asks about one-ended graphs.
+  (Claim 9.5). Lemma 9.1(ii) was checked line by line in `audit_hostile_E.md` §7.3: statement correct, proof correct after the
+  minor repairs R1–R5 listed there. Prop 9.7 handles D_∞ through a generator of even order. For the non-bipartite case BKS
+  only say that it "is much more technical" and cite Csóka–Lippner (non-amenable). Question 1.5 asks about one-ended graphs.
 * Csóka–Lippner, Groups Geom. Dyn. 2017: every non-amenable Cayley graph has an FIID perfect matching, and every Cayley graph has
   an invariant random perfect matching. Two-ended groups are amenable, so they are not covered.
 * Lyons–Nazarov, Europ. J. Combin. 2011: bipartite Cayley graphs of non-amenable groups; they note the Z obstruction.
@@ -508,8 +512,8 @@ searches and the papers above), not an exhaustive one.
 6. Corollary 11: uniqueness of Δ (the torsion set), exclusion of the D_∞ case, and the exact hypotheses of [BKS] Thm 1.4 and of
    B's Props 4.1–4.3. The level-parity case rests entirely on [BKS]. Its proof (Lemma 9.1(ii)) writes "γ ∈ Σ" for an element of
    level 1, but the matchings there are induced by an arbitrary σ ∈ Σ of positive level l, and the Hall argument on the gaps
-   uses only the quotient line; this looseness looks harmless, but it is the one place where a cited proof was not checked
-   line by line.
+   uses only the quotient line; checked line by line in `audit_hostile_E.md` §7.3: statement correct, proof correct after the
+   minor repairs R1–R5 listed there.
 7. Corollary 12: the identification of the union of the Δ-orbits T z, …, T^k z with a slab Σ_k (left vs right Cayley graphs,
    sign of the levels), and the gap bounds for a Borel maximal L₀-discrete set.
 

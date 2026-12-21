@@ -350,3 +350,7 @@ Corollary 10 is exact on 16585 slabs.
 
 The auditor's proposed sheet text is §11 of its file. Fixes F1–F5 sent to the constructor (bc-7815b580) for version 2 (04:46 PT).
 Coordinator verdict after blind reconstruction E (bc-d4712279, running).
+
+Constructor E version 2 of the audited text (04:49 PT): `constructor_E.md` "version 4", md5 49220995…, 530 lines (bc-7815b580, stamped
+04:49 PT), applying F1–F5 of hostile audit E and nothing else, per the constructor (16 insertions, 12 deletions against version 3,
+commit 0f659050). The optional Grebík–Rozhoň note of F4 was not added. Confirmation requested from the hostile auditor (bc-0825d6dc).
