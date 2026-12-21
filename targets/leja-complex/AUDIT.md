@@ -133,3 +133,38 @@ search summary claimed Andrievskii–Nazarov contains a concentric-circle counte
 the claim is false.
 
 Awaiting hostile audit C of the same proof (blind B's §§1–5).
+
+## Hostile audit C of the unconditional proof (2026-12-20 22:56 PT)
+Auditor: `audit_hostile_C.md` (341 lines), code in `code_hostile_C/`. Audited: `blind_reconstruction_B.md` (md5 2e730dd5…).
+
+**Bottom line: the unconditional refutation survives.**
+- VALID: Lemmas 2.1, 2.2 and 2.4(a)–(d); Corollary 2.5; Theorems 3.1 and 4.1, checked against `def:ckl` verbatim; §§5–6.
+- Independent numerics: I_1 of binary stacks equals (2/3)^{L−1}2^{pL} exactly for p, L ≤ 7, and along Y_p for p ≤ 10.
+  Brute force and 40-digit arithmetic agree.
+- Fixes, all local; none changes a verdict:
+  - F1: a false remark on line 207. The violation is witnessed by the canonical pair, not by every admissible pair.
+  - F2: the canonical-pair justification.
+  - F3: version-independent citation of Chkifa.
+  - F4: the empty-block case.
+  - F5–F7: cosmetic.
+- Novelty: new as far as we can tell. The ingredients are classical: the bit-reversal Leja identity and I_τ.
+
+## Coordinator's verdict on the separated Key Lemma (2026-12-20 22:56 PT)
+**VERIFIED (hostile audits B and C + blind reconstructions B and B2):** CKL_sep(τ;A,C) fails on the closed unit disc, hence on ℂ,
+for every τ ∈ (0,1], A ≥ 0 and C > 0, **unconditionally**.
+- The binary stacks give I_1 = (2/3)^{p−1}2^{p²} against D/Δ = 2^p3^{p−1}. The proof is due to blind reconstruction B.
+- Problem `prob:ckl` of our paper has a negative answer.
+- The golden-rings construction of constructor B (v2) is a second proof under (H).
+- Scope:
+  - The configurations are not τ-Leja tails, so q:main and prob:disc stay open.
+  - On the centre plus L circles, any exponent must be at least L. Two circles and analytic curves remain open for CKL_sep.
+- The side claim "(P) holds on D̄; CKL_sep strictly stronger" is INVALID and is not recorded.
+
+**N162 stays half.** Sheet updated:
+- the disc clause now says Leja (τ = 1) with an interior start, exponent depending on the start;
+- a new paragraph records the separated Key Lemma failing unconditionally;
+- "still open" is revised;
+- the Grok Build sentence is added.
+
+Downstream: NOTE.md C6 and constructor_A §6.4/§7 are marked superseded. The paper's paragraph after prob:ckl and its
+localization remark are to be updated in a separate pass.
