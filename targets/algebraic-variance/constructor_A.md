@@ -1,8 +1,10 @@
 Curated by Paata Ivanisvili
 
-# algebraic-variance — Constructor A (problem N094)
+# algebraic-variance — Constructor A (problem N094), version 2
 
-**STATUS: PROVED**
+**STATUS: PROVED** — verified: the hostile audit (`audit_hostile_A.md`) found no gap, and the level-1 blind reconstruction
+(`blind_reconstruction_A.md`) proved the main claims independently; coordinator verdict at the end of `AUDIT.md`. Recorded as N094 sheet
+item (5).
 
 *Summary.* Let $X$ be a smooth real projective manifold of complex dimension $m\ge2$ with real locus $\mathbb RX\neq\emptyset$, let
 $(L,h)$ be a real Hermitian holomorphic line bundle of positive curvature, let $s_d$ be the standard Gaussian vector of
@@ -26,6 +28,36 @@ $\operatorname{Var}N(\mathbb S^2)=4\operatorname{Var}N(\mathbb RP^2)$ exactly; f
 components with connected preimage, which can be $\ge2$, and the two orders are proved independently. Literature verdict: **NEW AS
 FAR AS WE CAN TELL** (§11).
 
+## Version 2 changes
+
+Version 1: md5 `f789808215eae37a95c488364170568b`, 883 lines (final 06:36 PT), the file audited in `audit_hostile_A.md`. Version 2 applies
+the audit's required fixes (§4 there) and optional remarks (§5 there). F1–F3 change constants only. No theorem statement is changed.
+- **F1** (Prop. 5.1(a); §6 "Local frames", definition of $\Theta$; Cor. 6.2′(a); proof of Theorem A). The threshold is now $C_1/d\le\frac1{2m}$, and
+  Prop. 5.1(a) proves $\Theta\in[\frac12,2]$ from it. Version 1 derived this from $C_1/d\le\frac12$, which is not enough for $m\ge2$.
+- **F2** (Prop. 5.1(b)). (I4) is applied with $k=a+b$ to each entry, instead of $k=2$.
+- **F3** ((I4) in §2; §1; Lemma 3.3(c)–(d); (3.4) and the integral bound after it; Prop. 5.1(b) and its far range; the far integral in the
+  proof of Theorem A; (E2)).
+  - The decay is now stated with the distance $d_X$ of $X$, as in [MM15], and the false comparability parenthesis is removed.
+  - A new paragraph "Distances on $\mathbb RX$" in §2 adds three facts: (DX1) $d_X=\rho_g$ below the injectivity radius; (DX2) $\rho_g\le K\,d_X$
+    within each component; (DX3) $d_X\ge\delta_0>0$ across components.
+  - The decay bounds now carry $e^{-c_*\hat\rho_d}$, with $c_*:=C'/K$ and $\hat\rho_d$ equal to $\rho_d$ within a component and to
+    $\sqrt d\,\delta_0$ across components. Cross-component terms are absorbed because $e^{-c_*\delta_0\sqrt d}$ beats every polynomial factor.
+- **F4, F5** (§12; also (I5), Cor. C and §14). §12 now notes that the sheet text was recorded as item (5) from audit §9, and quotes the
+  recorded block verbatim. The file's own citations add the journal number [GW16, Theorem 1.1], and §14 completes the data of GW16 and
+  MM15 as checked in the audit (and adds the issue numbers of Let19 and DLM06 from the audit's bibliography entries).
+- **R1** ((I4)): cites the holomorphic case of [MM15] directly.
+- **R2** ((I3)): names DLM's arXiv "Theorem 3.18′" and notes that only uniform $o(1)$ errors are used.
+- **R3** (§1; §6 "Local frames"): the parallel-frame fact is stated for unit sections of $\mathbb RL^d$ over open subsets of $\mathbb RX$, so it
+  covers the frames of §6.
+- **R4** (§8, Kac–Rice tools): "smooth paths" replaces "real-analytic paths".
+- **R5** ((I6)): the unused Tarski–Seidenberg sentence is dropped, and the BCR theorem numbers (confirmed in the audit) are no longer
+  flagged as from memory.
+- **R6** (§6): $\mathbb RX$ may be disconnected even when $X$ is connected.
+- **R7** (remark after Prop. 5.1): the threshold $d\ge d_1$ cannot be removed.
+- **R8** (§0; also §13): the numerics row points to `code_audit_A/` (audit §6).
+- Also: the title, STATUS line and §0 record the verification; §11 adds the audit's novelty nuance; §13 points to the audit's answers;
+  §15 logs version 2.
+
 ---
 
 ## 0. Claim ledger
@@ -46,9 +78,10 @@ FAR AS WE CAN TELL** (§11).
 | K2 | $m=2$: $\operatorname{Var}N(\mathbb S^2)=4\operatorname{Var}N(\mathbb RP^2)$ | [proved] |
 | K3 | $m\ge3$: two components with connected preimage in $\mathbb S^m$ occur with positive probability ($n=4$) | [proved] |
 | K4 | $m\ge3$: an exact relation between $\operatorname{Var}N(\mathbb S^m)$ and $\operatorname{Var}N(\mathbb RP^m)$ | [open] (not needed) |
-| — | numerics | none; no `code_A/` was written |
+| — | numerics | none by the constructor (no `code_A/`); independent evidence in `code_audit_A/` (audit §6): the limit $\det\hat S/\rho^{10}\to\frac1{12}$ of Lemma 5.2 for $m=2$, the middle and far range scan, and K1–K2 in 2400 Kostlan samples |
 
-Every cited theorem is stated with its hypotheses in §2; the hypotheses are checked where the theorem is used.
+Every cited theorem is stated with its hypotheses in §2; the hypotheses are checked where the theorem is used. Theorems A, B, Corollaries
+C, D and K1–K3 are verified (hostile audit and level-1 blind reconstruction; `AUDIT.md`).
 
 ---
 
@@ -64,7 +97,8 @@ metric ($c_L^*h=\bar h$) whose Chern curvature $R^L$ is positive.
 constant; this multiplies $s_d$ by a deterministic constant and does not change the law of $Z(s_d)$. It rescales $g$ by $\lambda$, which
 changes only constants. So "the curvature volume form" may be read in either convention.) Since $c_X^*\omega=-\omega$, $c_X$ is a
 $g$-isometry, so $\mathbb RX$ is totally geodesic. We keep the letter $g$ for the restriction to $\mathbb RX$, with geodesic distance
-$\rho_g$ and volume $dV_g$.
+$\rho_g$ and volume $dV_g$; $\rho_g(x,y)=+\infty$ when $x,y$ lie in different components of $\mathbb RX$. The distance $d_X$ of $(X,g)$ enters
+only through the decay estimate (I4); see "Distances on $\mathbb RX$" in §2.
 
 **Rescaled metric.** $g_d:=d\,g$ on $\mathbb RX$, with distance $\rho_d=\sqrt d\,\rho_g$ and volume $dV_d=d^{m/2}dV_g$; so
 $\operatorname{Vol}_{g_d}(\mathbb RX)=d^{m/2}\operatorname{Vol}_g(\mathbb RX)$. *Kostlan check:* for $(\mathbb CP^m,\mathcal O(1),h_{FS})$ with
@@ -83,10 +117,12 @@ $N_d:=N(X)$.
 is its norm and $E_d(x,x)=\sum_j|S_j(x)|^2_{h^d}$. Put $c_d:=(d/\pi)^{m/2}$ and
 $$\hat K(x,y):=\frac{|E_d(x,y)|}{\sqrt{E_d(x,x)E_d(y,y)}}\in[0,1].$$
 
-**Real unit frames are parallel along $\mathbb RX$.** *If $\zeta$ is a local section of $L^d$ with $c_{L^d}\circ\zeta=\zeta\circ c_X$ and
-$|\zeta|_{h^d}=1$, then $\nabla_v\zeta=0$ for every $v\in T\mathbb RX$ ($\nabla$ the Chern connection).* Indeed, the Chern connection is real
+**Real unit frames are parallel along $\mathbb RX$.** *If $\zeta$ is a section of $\mathbb RL^d$ over an open subset $U\subset\mathbb RX$ with
+$|\zeta|_{h^d}=1$, then $\nabla_v\zeta=0$ for every $v\in TU$ ($\nabla$ the Chern connection).* Indeed, near each point of $U$, $\zeta$ is the restriction
+of a real local section of $L^d$ (extend it smoothly to a section $\sigma$ near $U$ and take $\frac12(\sigma+c_{L^d}\circ\sigma\circ c_X)$). The Chern connection is real
 [Let19, Lemma 3.4], so $\nabla_v\zeta(x)\in\mathbb RL^d_x$ for real $v$ [Let19, Rem. 3.3]; hence $\nabla_v\zeta=\lambda\zeta(x)$ with
-$\lambda=h^d(\nabla_v\zeta,\zeta)\in\mathbb R$, and metric compatibility gives $0=v|\zeta|^2=2\lambda$. $\square$ Consequently, for a real section $s$
+$\lambda=h^d(\nabla_v\zeta,\zeta)\in\mathbb R$, and metric compatibility gives $0=v|\zeta|^2=2\lambda$. $\square$ This covers the real normal frames $\zeta_x$ of
+(I2) and the frames $\zeta_\alpha$ of §6; on a connected open set two unit sections of $\mathbb RL^d$ differ by a constant sign. Consequently, for a real section $s$
 and $f:=\langle s,\zeta\rangle$ on $\mathbb RX$, the covariant derivatives of $s$ in real directions are $\nabla^ks=(\nabla^{LC})^kf\otimes\zeta$, with
 $\nabla^{LC}$ the Levi-Civita connection of $(\mathbb RX,g)$. All jets below are jets of such real functions; replacing $\zeta$ by $-\zeta$ changes
 their sign.
@@ -125,23 +161,46 @@ $\zeta^0\in\mathbb RL^d_x$ defines a unitary frame $\zeta_x$ of $L^d$ on $B_X(x,
 $y\in\mathbb RX$.* In this trivialization $E_d(z,w)$ ($z,w\in B_{T_xX}(0,2R_X)$) denotes the number with
 $E_d(\exp_xz,\exp_xw)\zeta_x(\exp_xw)=E_d(z,w)\,\zeta_x(\exp_xz)$; it is real for $z,w\in T_x\mathbb RX$.
 
-**(I3) Near-diagonal expansion** [DLM06, Thm 4.18′] (Thm 3.18′ in arXiv:math/0404494v2), in the form of [Let19, Thm 3.5] (proved there as a
+**(I3) Near-diagonal expansion** [DLM06, Thm 4.18′] (in arXiv:math/0404494v2 the hand-labelled "Theorem 3.18′" following Theorem 3.18), in the form of [Let19, Thm 3.5] (proved there as a
 weak form of [MM07, Thm 4.2.1] with $\mathcal F_1=0$). *There is $C'>0$ such that for every $p\in\mathbb N$ there is $C_p$ with: for all
 $k\in\{0,\dots,p\}$, all $d\ge1$, all $x\in\mathbb RX$ and all $z,w\in B_{T_xX}(0,R_X)$,*
 $$\Big\|D^k_{(z,w)}\Big(E_d(z,w)-\Big(\frac d\pi\Big)^m\frac{\exp\big(-\frac d2(\|z\|^2+\|w\|^2-2\langle z,w\rangle)\big)}{\sqrt{\varkappa(z)\varkappa(w)}}\Big)\Big\|
 \le C_pd^{m+\frac p2-1}\big(1+\sqrt d(\|z\|+\|w\|)\big)^{2m+6+p}e^{-C'\sqrt d\|z-w\|}+O(d^{-\infty}),$$
 *where $\varkappa$ is the density of $dV_X$ in the chart $\exp_x$, $\varkappa(z)=1+O(\|z\|^2)$ uniformly in $x$, and the constants and the
-$O(d^{-\infty})$ term do not depend on $x,z,w,d$.* For $z,w$ real, $\|z\|^2+\|w\|^2-2\langle z,w\rangle=\|z-w\|^2$.
+$O(d^{-\infty})$ term do not depend on $x,z,w,d$.* For $z,w$ real, $\|z\|^2+\|w\|^2-2\langle z,w\rangle=\|z-w\|^2$. Only the fact that the errors of
+Lemma 3.1 below tend to $0$ uniformly in $x$ is used later; the rate $1/d$ is not needed.
 
-**(I4) Exponential decay** [MM15, Thm 0.1], in the form of [Let19, Thm 3.9]. [MM15, Thm 0.1] assumes a complete manifold with bounded
-geometry and $iR^L(\cdot,J\cdot)>\varepsilon g^{TX}$; both hold for compact Kähler $X$ with $g^{TX}=g$. For $p\ge p_0$ the Bergman projection
-of the spin$^c$ Dirac operator there is the projection onto $H^0(X,L^p)$, by Kodaira vanishing. *There are $C'>0$ and $d_0$ such that for every
-$k$ there is $C_k$ with $\|E_d(x,y)\|_{\mathcal C^k}\le C_kd^{m+k/2}e^{-C'\sqrt d\rho_g(x,y)}$ for all $d\ge d_0$ and $x,y\in\mathbb RX$.* Here
-$\|\cdot\|_{\mathcal C^k}$ is the maximum of the norms (from $h^d$ and $g$) of the derivatives of order $\le k$ in both variables, in real
-directions, for the Chern connection and the Levi-Civita connection of $(\mathbb RX,g)$. (On the compact submanifold $\mathbb RX$ the distance
-of $X$ and $\rho_g$ are comparable, so the decay may be written with $\rho_g$.)
+**(I4) Exponential decay** [MM15], in the form of [Let19, Thm 3.9] but with the distance of $X$. [MM15, Thm 0.1] assumes a complete manifold
+with bounded geometry and $iR^L(\cdot,J\cdot)>\varepsilon g^{TX}$; both hold for compact Kähler $X$ with $g^{TX}=g$. The case of the orthogonal
+projection onto $H^0(X,L^p)$ is the theorem of the subsection "Theorem 0.1 in the holomorphic case" of [MM15] (Theorem 3.1 in arXiv:1310.3776,
+whose sections are numbered from $0$; cited as "thm. 5" in [Let19]): for Kähler $g^{TX}$ the operator $\sqrt2(\bar\partial+\bar\partial^*)$ is a Dirac
+operator whose kernel is $H^0$ for $p$ large. *There are $C'>0$ and $d_{MM}$ such that for every $k$ there is $C_k$ with*
+$$\|E_d(x,y)\|_{\mathcal C^k}\le C_kd^{m+k/2}e^{-C'\sqrt d\,d_X(x,y)}\qquad(d\ge d_{MM},\ x,y\in\mathbb RX),$$
+*where $d_X$ is the Riemannian distance of $(X,g)$.* Here $\|\cdot\|_{\mathcal C^k}$ is the maximum of the norms (from $h^d$ and $g$) of the derivatives
+of order $\le k$ in both variables, in real directions, for the Chern connection and the Levi-Civita connection of $(\mathbb RX,g)$; this is at most
+the norm of [MM15], since the Levi-Civita connection of $\mathbb RX$ is the restriction of that of $X$. [Let19, Thm 3.9] writes the geodesic
+distance $\rho_g$ of $\mathbb RX$ in place of $d_X$. That reading is correct up to the constant in the exponent for points of one component
+((DX2) below), but not for points of different components, where $\rho_g=+\infty$; we use only the form above.
 
-**(I5) Expected number of components.** [GW16, Theorem 1] (arXiv:1207.1579; J. Eur. Math. Soc. 2016): *if $X$ is a smooth real projective
+**Distances on $\mathbb RX$.** Let $\iota_X>0$ be the injectivity radius of $(X,g)$ (so $2R_X<\iota_X$ in (I2)).
+- (DX1) *If $x,y\in\mathbb RX$ and $d_X(x,y)<\iota_X$, then $x,y$ lie in the same component of $\mathbb RX$ and $d_X(x,y)=\rho_g(x,y)$.* The minimizing
+  geodesic $\gamma$ of $X$ from $x$ to $y$ is unique; $c_X\circ\gamma$ is a geodesic from $x$ to $y$ of the same length, so $c_X\circ\gamma=\gamma$ and
+  $\gamma\subset\operatorname{Fix}(c_X)=\mathbb RX$. Hence $\rho_g(x,y)\le\operatorname{length}(\gamma)=d_X(x,y)\le\rho_g(x,y)$. So every statement in
+  charts of $g$-radius $<\iota_X$ (all of §3 and §5) is the same for both distances.
+- (DX2) *There is $K\ge1$ with $\rho_g(x,y)\le K\,d_X(x,y)$ whenever $x,y$ lie in the same component of $\mathbb RX$.* If $d_X(x,y)<\iota_X$ use (DX1);
+  otherwise $\rho_g(x,y)\le\operatorname{diam}_{\rho_g}(\text{component})\le(\operatorname{diam}_{\rho_g}(\text{component})/\iota_X)\,d_X(x,y)$. So
+  $K:=\max\{1,\ \max_{\text{components}}\operatorname{diam}_{\rho_g}/\iota_X\}$ works (finitely many compact components).
+- (DX3) *$\delta_0:=\inf\{d_X(x,y):x,y\text{ in different components of }\mathbb RX\}\ge\iota_X>0$*, by (DX1). (If $\mathbb RX$ is connected there are no
+  such pairs.)
+
+Put $c_*:=C'/K\le C'$, and for $x,y\in\mathbb RX$ let $\hat\rho_d(x,y):=\rho_d(x,y)$ if $x,y$ lie in the same component of $\mathbb RX$ and
+$\hat\rho_d(x,y):=\sqrt d\,\delta_0$ otherwise. By (DX2) and (DX3),
+$$e^{-C'\sqrt d\,d_X(x,y)}\le e^{-c_*\hat\rho_d(x,y)}\qquad(x,y\in\mathbb RX).\tag{2.1}$$
+For cross-component pairs the right side is $e^{-c_*\delta_0\sqrt d}$, which is smaller than every negative power of $d$. Below it is only ever
+multiplied by polynomially many factors: at most $Cd^{m/2}$ sites, and volumes $\operatorname{Vol}_{g_d}(\mathbb RX)=d^{m/2}\operatorname{Vol}_g(\mathbb RX)$.
+
+**(I5) Expected number of components.** [GW16, Theorem 1.1] (journal numbering, J. Eur. Math. Soc. 18 (2016); Theorem 1 in arXiv:1207.1579,
+which writes $b_i$ for the Morse numbers): *if $X$ is a smooth real projective
 manifold of dimension $n>0$ and $(L,h)$ a real Hermitian line bundle of positive curvature, then
 $\limsup_{d\to\infty}d^{-n/2}\mathbb E(m_i)\le\frac1{\sqrt\pi}e_{\mathbb R}(i,n-1-i)\operatorname{Vol}_h(\mathbb RX)$*, where $m_i$ is the $i$-th Morse
 number of $Z(s_d)\cap\mathbb RX$ (the infimum over Morse functions of the number of critical points of index $i$). Since $b_0\le m_0$, this
@@ -153,10 +212,9 @@ law of $Z(s_d)$ is the same.)
 
 **(I6) Real algebraic geometry** [BCR98]. Hardt's triviality theorem [BCR98, Thm 9.3.2]: *for a continuous semialgebraic map
 $f:S\to\mathbb R^k$ there is a finite partition of $\mathbb R^k$ into semialgebraic sets $B_l$ over each of which $f$ is semialgebraically
-trivial* (so the fibres over $B_l$ are all homeomorphic). Tarski–Seidenberg: projections of semialgebraic sets are semialgebraic, and a
-semialgebraic subset of $\mathbb R$ is a finite union of points and open intervals [BCR98, §2.2]. A semialgebraic set has finitely many
-connected components [BCR98, Thm 2.4.4]. $\mathbb RP^n$ is semialgebraically homeomorphic to a real algebraic subset of a Euclidean space,
-via $[y]\mapsto yy^T/|y|^2$ [BCR98, Thm 3.4.4]. (Theorem numbers in [BCR98] are from memory; the statements are the standard ones.)
+trivial* (so the fibres over $B_l$ are all homeomorphic). A semialgebraic set has finitely many connected components [BCR98, Thm 2.4.4].
+$\mathbb RP^n$ is semialgebraically homeomorphic to a real algebraic subset of a Euclidean space, via $[y]\mapsto yy^T/|y|^2$ [BCR98, Thm 3.4.4].
+(These theorem numbers were confirmed in the audit, §2 (I6).)
 Kodaira's embedding theorem: $L^k$ is very ample for all $k\ge k_0$.
 
 **(I7) Verified results of this repository.**
@@ -207,25 +265,30 @@ $|\nabla^k_{g_d}f|_{g_d}=d^{-k/2}|\nabla^k_gf|_g$. $\square$ [proved]
 $|Y(q)|^2=E_d(q,q)$, and $\hat Y(q):=Y(q)/|Y(q)|$, $\varphi_q:=s_{\hat Y(q)}=E_d(\cdot,q)\zeta^0_q/\sqrt{E_d(q,q)}$. For $d\ge d_*$:
 - (a) $E_d(q,q)=c_d^2(1+O(1/d))$ uniformly in $q$;
 - (b) $[\varphi_q]_q(u)=k_{d,q}(u,0)/\sqrt{k_{d,q}(0,0)}$, so $\|[\varphi_q]_q-e^{-|u|^2/2}\|_{\mathcal C^k(\bar B(0,R_1))}\le C_{k,R_1}/d$;
-- (c) for every $a$: $\|\varphi_q\|_{a,(y)}\le C_ae^{-c_*\rho_d(y,q)}$ for all $y\in\mathbb RX$, with $c_*:=C'$ of (I4); and
-  $|\partial^\alpha_u[\varphi_q]_x(u)|\le C_{a,R_1}e^{-c_*\rho_d(x,q)}$ for $|\alpha|\le a$, $|u|\le R_1$;
-- (d) $\langle\hat Y(p),\hat Y(q)\rangle=\pm\hat K(p,q)$ and $\hat K(p,q)\le Ce^{-c_*\rho_d(p,q)}$.
+- (c) for every $a$: $\|\varphi_q\|_{a,(y)}\le C_ae^{-c_*\hat\rho_d(y,q)}$ for all $y\in\mathbb RX$, with $c_*=C'/K$ and $\hat\rho_d$ as in (2.1); and
+  $|\partial^\alpha_u[\varphi_q]_x(u)|\le C_{a,R_1}e^{-c_*\hat\rho_d(x,q)}$ for $|\alpha|\le a$, $|u|\le R_1$;
+- (d) $\langle\hat Y(p),\hat Y(q)\rangle=\pm\hat K(p,q)$ and $\hat K(p,q)\le Ce^{-c_*\hat\rho_d(p,q)}$.
 
 *Proof.* (a) is (a) of Lemma 3.1 at $u=v=0$. (b) $\langle\varphi_q(y),\zeta_q(y)\rangle=\langle E_d(y,q)\zeta^0_q,\zeta_q(y)\rangle/|Y(q)|$, which in the
 trivialization at $q$ is $E_d(u/\sqrt d,0)/\sqrt{E_d(0,0)}$; divide by $c_d$. (c) $\nabla^k_y\varphi_q(y)=(\nabla^k_yE_d)(y,q)\zeta^0_q/\sqrt{E_d(q,q)}$,
-so by (I4) and (a), $c_d^{-1}d^{-k/2}|\nabla^k\varphi_q(y)|\le C_kd^{m}e^{-C'\sqrt d\rho_g(y,q)}/c_d^2\cdot\sqrt2\le C'_ke^{-c_*\rho_d(y,q)}$. The chart
-bound follows from Lemma 3.2 and $\rho_d(E_xu,q)\ge\rho_d(x,q)-R_1(1+C/d)$. (d) $\langle\hat Y(p),\hat Y(q)\rangle=\langle E_d(p,q)\zeta^0_q,\zeta^0_p\rangle/|Y(p)||Y(q)|$;
-use (I4) with $k=0$ and (a). $\square$ [proved]
+so by (I4), (2.1) and (a), $c_d^{-1}d^{-k/2}|\nabla^k\varphi_q(y)|\le\sqrt2\,C_kd^{m}e^{-C'\sqrt d\,d_X(y,q)}/c_d^2\le\sqrt2\,\pi^mC_ke^{-c_*\hat\rho_d(y,q)}$. The
+chart bound follows from Lemma 3.2 and $\hat\rho_d(E_xu,q)\ge\hat\rho_d(x,q)-R_1(1+C/d)$ ($E_xu$ lies in the component of $x$; within one component
+this is the triangle inequality, and across components $\hat\rho_d(E_xu,q)=\hat\rho_d(x,q)=\sqrt d\,\delta_0$).
+(d) $\langle\hat Y(p),\hat Y(q)\rangle=\langle E_d(p,q)\zeta^0_q,\zeta^0_p\rangle/|Y(p)||Y(q)|$; use (I4) with $k=0$, (2.1) and (a). $\square$ [proved]
 
 **Packing (3.4).** There are $c_V,C_V,s_0>0$ with $c_Vs^m\le\operatorname{Vol}_{g_d}(B_{g_d}(y,s))$ for $s\le s_0\sqrt d$ and
 $\operatorname{Vol}_{g_d}(B_{g_d}(y,s))\le C_Vs^m$ for all $s>0$, uniformly in $y$ and $d$ (scale the corresponding facts for the compact
-manifold $(\mathbb RX,g)$). Let $1\le R\le s_0\sqrt d$ and let $p_1,\dots,p_k$ be pairwise $R$-separated for $\rho_d$. The balls
-$B(p_j,R/2)$ are disjoint, so $\#\{j:\rho_d(x,p_j)<l\}\le C(1+l/R)^m$ for all $x$ and $l\ge0$. With Lemma 3.3(c)–(d), for every $a$ and
-$R\ge R_a$:
+manifold $(\mathbb RX,g)$). Let $1\le R\le s_0\sqrt d$ and let $p_1,\dots,p_k$ be pairwise $R$-separated for $\rho_d$ (points of different components
+are separated automatically). The balls $B(p_j,R/2)$ are disjoint, so $\#\{j:\rho_d(x,p_j)<l\}\le C(1+l/R)^m$ for all $x$ and $l\ge0$, and
+$k\le C\,d^{m/2}$. With Lemma 3.3(c)–(d), for every $a$ and $R\ge R_a$, and for $d\ge d_a(R)$:
 $$\textstyle\sum_j\|\varphi_{p_j}\|_{a,(y)}\le C_a,\qquad \sum_{j:\rho_d(p_j,x)\ge R}\|[\varphi_{p_j}]_x\|_{\mathcal C^a(\bar B(0,8))}\le C_ae^{-c_*R/2},\qquad
-\sum_{j\ne i}\hat K(p_i,p_j)\le Ce^{-c_*R/2},\tag{3.4}$$
-and $\int_{\mathbb RX}c_d^{-1}|\varphi_q(y)|\,dV_d(y)\le C$ for every $q$ (sum the bound of Lemma 3.3(c) over the shells
-$\{l\le\rho_d(y,q)<l+1\}$, of volume $\le C_V(l+1)^m$). [proved]
+\sum_{j\ne i}\hat K(p_i,p_j)\le Ce^{-c_*R/2}.\tag{3.4}$$
+For the sites in the component of the base point ($y$, $x$ or $p_i$), sum the bounds of Lemma 3.3 over the shells $\{l\le\rho_d<l+1\}$. The sites
+in other components contribute at most $C_a\,k\,e^{-c_*\delta_0\sqrt d}\le C_ad^{m/2}e^{-c_*\delta_0\sqrt d}$ (by (2.1)). This is bounded in $d$, so the
+first bound holds for all $d\ge d_*$; it is at most $e^{-c_*R/2}$ once $d\ge d_a(R)$, which gives the other two. Likewise
+$\int_{\mathbb RX}c_d^{-1}|\varphi_q(y)|\,dV_d(y)\le C$ for every $q$ and $d\ge d_*$. On the component of $q$, sum the bound of Lemma 3.3(c) over the shells
+$\{l\le\rho_d(y,q)<l+1\}$, of volume $\le C_V(l+1)^m$. The other components contribute at most
+$Ce^{-c_*\delta_0\sqrt d}\operatorname{Vol}_{g_d}(\mathbb RX)\le Cd^{m/2}e^{-c_*\delta_0\sqrt d}\le C$. [proved]
 
 ---
 
@@ -308,18 +371,24 @@ $a^TS'a=\rho^2\,b^T\operatorname{Cov}(\Upsilon_\rho\mid U_0)\,b\ge\rho^2\frac{\l
 $G_d(\rho)$, so its smallest eigenvalue is at least $\lambda_{\min}(G_d(\rho))$. Hence $\hat\sigma_2\ge\rho^2\lambda_0/8$. $\square$ [proved]
 
 **Proposition 5.1 (uniform non-degeneracy).** There are $d_1$, $C_1$ and $c_1>0$ such that for $d\ge d_1$ and $x\neq y$ in $\mathbb RX$, with
-$\rho:=\rho_d(x,y)$:
-- (a) $\|A_x-I\|\le C_1/d\le\frac12$; in particular $\frac12I\le A_x\le2I$, and $\det\operatorname{Cov}(\nabla F_x(0)\mid F_x(0))\in[\frac12,2]$;
-- (b) $\|B(x,y)\|+\|C(x,y)\|+\hat K(x,y)\le C_1e^{-c_*\rho}$;
+$\rho:=\rho_d(x,y)\in(0,\infty]$ ($\rho=\infty$ for points of different components) and $\hat\rho:=\hat\rho_d(x,y)$ as in (2.1):
+- (a) $\|A_x-I\|\le C_1/d\le\frac1{2m}$; in particular $\frac12I\le A_x\le2I$, and $\det\operatorname{Cov}(\nabla F_x(0)\mid F_x(0))\in[\frac12,2]$;
+- (b) $\|B(x,y)\|+\|C(x,y)\|+\hat K(x,y)\le C_1e^{-c_*\hat\rho}$;
 - (c) $\hat\sigma_2(x,y)\ge c_1\min(\rho,1)^2$;
 - (d) $\det\hat S(x,y)\ge c_1\min(\rho,1)^{2m+6}$; in particular $\Sigma_1(x,y)>0$ (full rank $2m+2$ of the pair of 1-jets).
 
 *Proof.* (a) The entries of $A_x$ are chart derivatives of $k_{d,x}$ at $(0,0)$ of order $\le1$ in each variable; for $k_{BF}$ they give
-$I_{m+1}$. Apply Lemma 3.1(a). (b) The entries of $B(x,y)$ are $c_d^{-2}d^{-(a+b)/2}$ times derivatives of $E_d$ of order $a\le1$ in $x$ and
-$b\le1$ in $y$, applied to unit real vectors, so (I4) with $k=2$ bounds them by $Ce^{-C'\rho}$; then use (a) for $C$, and note that
-$\hat K(x,y)=|B_{11}|/\sqrt{(A_x)_{11}(A_y)_{11}}\le2|B_{11}|$.
+$I_{m+1}$. Apply Lemma 3.1(a), and take $d_1\ge2mC_1$. Then the eigenvalues of $A_x$ lie in $[1-\frac1{2m},1+\frac1{2m}]\subset[\frac12,2]$. The
+inverse of the Schur complement $S:=\operatorname{Cov}(\nabla F_x(0)\mid F_x(0))$ is the $\nabla\nabla$ block of $A_x^{-1}$, a compression of $A_x^{-1}$. So the
+eigenvalues of $S^{-1}$ lie in $[(1+\frac1{2m})^{-1},(1-\frac1{2m})^{-1}]$, and those of the $m\times m$ matrix $S$ in $[1-\frac1{2m},1+\frac1{2m}]$. Hence
+$\det S\in[(1-\frac1{2m})^m,(1+\frac1{2m})^m]\subset[\frac12,e^{1/2}]\subset[\frac12,2]$, by Bernoulli's inequality and $1+t\le e^t$. (b) The entries of $B(x,y)$
+are $c_d^{-2}d^{-(a+b)/2}$ times derivatives of $E_d$ of order $a\le1$ in $x$ and $b\le1$ in $y$, applied to unit real vectors. (I4) with $k=a+b$,
+applied to each entry, bounds it by $c_d^{-2}d^{-(a+b)/2}C_{a+b}d^{m+(a+b)/2}e^{-C'\sqrt d\,d_X(x,y)}\le\pi^mC_{a+b}e^{-c_*\hat\rho}$, by (2.1). Then use (a)
+for $C$, and note that $\hat K(x,y)=|B_{11}|/\sqrt{(A_x)_{11}(A_y)_{11}}\le2|B_{11}|$.
 
-*Far range.* Let $R_0\ge1$ be such that $C_1e^{-c_*R_0}\le\frac12$. For $\rho\ge R_0$, $\|C\|\le\frac12$, so $\hat S\ge\frac34I$.
+*Far range.* Let $R_0\ge1$ be such that $C_1e^{-c_*R_0}\le\frac12$, and take $d_1\ge(R_0/\delta_0)^2$. If $\hat\rho\ge R_0$, then $\|C\|\le\frac12$, so
+$\hat S\ge\frac34I$, which gives (c) and (d) there. This covers every pair of points in different components, where $\hat\rho=\sqrt d\,\delta_0\ge R_0$.
+Otherwise $x,y$ lie in one component and $\rho=\hat\rho<R_0$.
 
 *Middle range* $r_0\le\rho\le R_0$ ($r_0$ from Lemma 5.2). Then $y=E_x(v)$ with $|v|=\rho$. The covariance $G_d(v)$ of
 $(F_x(0),\nabla F_x(0),F_x(v),\nabla F_x(v))$ consists of derivatives of $k_{d,x}$ of order $\le1$ in each variable, so by Lemma 3.1(a) (with
@@ -334,20 +403,30 @@ $\hat\sigma_2\ge\hat\sigma_1\ge\det\hat S$.
 diagonal $\hat\sigma_1$ is much smaller than $\rho^2$ (for Kostlan it is $\asymp\rho^6$, [KV] after Lemma 5.4′), so the time integral must use
 $\hat\sigma_2$ (Lemma 7.4); (d) is used only for the full rank in Lemma 6.3 and in §8.
 
+*Remark (the threshold $d_1$ cannot be removed).* Take $X=\mathbb CP^1\times\mathbb CP^1$ with the standard real structure, $L=\mathcal O(1,2)$ and $d=2$, so
+$L^d=\mathcal O(2,4)$ and $\mathbb RX=\mathbb RP^1\times\mathbb RP^1$ is a torus. On a coordinate circle $\mathbb RP^1\times\{t\}$ every real section restricts to a
+binary quadric in the first pair of variables, an element of a 3-dimensional space. For $p\ne q$ on that circle, the values and derivatives along the
+circle at $p$ and $q$ are four linear forms on that space, hence linearly dependent, and $\Sigma_1(p,q)$ is singular. The audit's numerics (§6
+there) find $\det\hat S\equiv0$ along this direction for $d=2$. So Prop. 5.1 genuinely needs $d\ge d_1$, and the use of Lemma 4.1 for $d<d_1$ in the
+proof of Theorem A is not a formality.
+
 ---
 
 ## 6. The discriminant and the pivotal identity ($d\ge d_1$)
 
 Throughout this section $d\ge d_1$ (Prop. 5.1), so $E_d(x,x)>0$ and $A_x>0$ for every $x\in\mathbb RX$. From here on (§§6–8) we assume $X$ connected; for disconnected $X$
 the restrictions of $s_d$ to distinct $c_X$-invariant components are independent (the $L^2$ product is orthogonal across components), $N_d$ is the
-sum of the counts over the invariant components that meet $\mathbb RX$, and the variances add.
+sum of the counts over the invariant components that meet $\mathbb RX$, and the variances add. ($\mathbb RX$ may still be disconnected when $X$ is
+connected, e.g. for a real cubic surface with $\mathbb RX=\mathbb RP^2\sqcup\mathbb S^2$; this is why (I4) is used with $d_X$ and (2.1).)
 
 **Local frames.** Cover $\mathbb RX$ by finitely many connected open sets $O_\alpha$ carrying a smooth $g_d$-orthonormal frame $(e_1,\dots,e_m)$ of
-$T\mathbb RX$ and a real unit section $\zeta_\alpha$ of $L^d$ (local trivializations of the real line bundle $\mathbb RL^d$, normalized). On $O_\alpha$ put
+$T\mathbb RX$ and a unit section $\zeta_\alpha$ of $\mathbb RL^d$ over $O_\alpha$ (a normalized local trivialization of the real line bundle $\mathbb RL^d$; it is
+parallel along $\mathbb RX$ by §1). On $O_\alpha$ put
 $f_\xi:=c_d^{-1}\langle s_\xi,\zeta_\alpha\rangle$, $U_\xi(x):=(f_\xi(x),e_1f_\xi(x),\dots,e_mf_\xi(x))=M(x)\xi$ (so $M(x)\in\mathbb R^{(m+1)\times D}$ has rows
 $c_d^{-1}Y(x),c_d^{-1}e_1Y(x),\dots$ with $Y(x)=(\langle S_j(x),\zeta_\alpha(x)\rangle)_j$), and let $H_\xi(x)$ be the $g_d$-Riemannian Hessian of $f_\xi$ in the
 frame. By the parallel-frame fact (§1) $U_X(x)$ is $\tilde U(x)$ up to $\operatorname{diag}(\pm1,O)$, so $M(x)M(x)^T$ is conjugate to $A_x$, and
-$\Theta(x):=\det\operatorname{Cov}(\nabla f_X(x)\mid f_X(x))\in[\frac12,2]$ does not depend on the frame. The following do not depend on the frames
+$\Theta(x):=\det\operatorname{Cov}(\nabla f_X(x)\mid f_X(x))$ equals $\det\operatorname{Cov}(\nabla F_x(0)\mid F_x(0))\in[\frac12,2]$ (Prop. 5.1(a)) and does not
+depend on the frame. The following do not depend on the frames
 either, because real unit frames are unique up to sign on connected sets and the Hessian at a critical point is tensorial:
 $C_0(\xi):=\{x\in\mathbb RX:s_\xi(x)=0,\ \nabla s_\xi(x)=0\}=\{x:U_\xi(x)=0\}$, $L_x:=\ker M(x)=\{\xi:x\in C_0(\xi)\}$, and $|\det H_\xi(x)|$ for $\xi\in L_x$.
 
@@ -387,7 +466,7 @@ Sum over a countable Borel partition of $\mathbb RX$ subordinate to such domains
 
 **Corollary 6.2′.** (a) $H^{D-1}(\Delta\cap B_R)\le C_dR^{D-1}$. (b) $\Delta_{deg}$ is $H^{D-1}$-null. (c) If $Z\subset\mathbb RX$ is Borel and $V_d(Z)=0$, then
 $\{\xi\in\Delta:C_0(\xi)\cap Z\ne\emptyset\}$ is $H^{D-1}$-null.
-*Proof.* (a) $g=\mathbf 1_{B_R}(\xi)$ in (★); on $\Delta$, $\#C_0\ge1$; $|\det H_\xi(p)|\le C_d|\xi|^m$ and $\Theta\ge\frac12$. (b) $g=\mathbf 1\{\det H_\xi(p)=0\}$.
+*Proof.* (a) $g=\mathbf 1_{B_R}(\xi)$ in (★); on $\Delta$, $\#C_0\ge1$; $|\det H_\xi(p)|\le C_d|\xi|^m$ and $\Theta\ge\frac12$ (Prop. 5.1(a)). (b) $g=\mathbf 1\{\det H_\xi(p)=0\}$.
 (c) $g=\mathbf 1_Z(p)$. $\square$ [proved]
 
 **Lemma 6.3 (singular part is null).** $H^{D-1}(\Delta_{sing})=0$.
@@ -493,11 +572,13 @@ $\hat\sigma_2>0$, then for $m\ge2$, $\int_0^1\prod_{i=1}^{m+1}(1-t^2+t^2\hat\sig
 
 **Proof of Theorem A.** Let $d\ge d_1$. By Theorem P, $|J|\le1$ and Prop. 7.2,
 $$\operatorname{Var}N_d=\int_0^1\Phi'(t)\,dt\le\int_0^1\iint_{\Delta_{reg}^2}\hat K(p(\xi),p(\eta))\gamma_t\,dH^{D-1}dH^{D-1}dt=\int_0^1\iint_{\mathbb RX^2}\hat K\,p_t\,dV_d\,dV_d\,dt .$$
-By $\Theta\ge\frac12$ (Prop. 5.1(a)), Lemma 7.3, Tonelli, Lemma 7.4 and Prop. 5.1(c) (the diagonal is null in $\mathbb RX^2$):
+By $\Theta\ge\frac12$ (Prop. 5.1(a), with the threshold $C_1/d\le\frac1{2m}$), Lemma 7.3, Tonelli, Lemma 7.4 and Prop. 5.1(c) (the diagonal is null in
+$\mathbb RX^2$):
 $$\operatorname{Var}N_d\le2(2\pi)^{-(m+1)}c^H_mC^{(1)}_m\iint\hat K(p,q)\,\hat\sigma_2(p,q)^{-\frac{m-1}2}dV_d\,dV_d\le C\iint_{\mathbb RX^2}\hat K(p,q)\min(\rho_d(p,q),1)^{1-m}\,dV_d(p)\,dV_d(q).$$
-For fixed $p$: on $\{\rho_d<1\}$ use $\hat K\le1$ and dyadic shells, $\int_{B_{g_d}(p,1)}\rho_d^{1-m}dV_d\le\sum_{k\ge0}2^{(k+1)(m-1)}C_V2^{-km}\le2^mC_V$; on
-$\{\rho_d\ge1\}$ use $\hat K\le C_1e^{-c_*\rho_d}$ (Prop. 5.1(b)) and unit shells, $\sum_{l\ge1}C_1e^{-c_*l}C_V(l+1)^m\le C$. Hence
-$\operatorname{Var}N_d\le C\operatorname{Vol}_{g_d}(\mathbb RX)=C\operatorname{Vol}_g(\mathbb RX)\,d^{m/2}$. For $1\le d<d_1$, $\operatorname{Var}N_d\le M_d^2<\infty$ (Lemma 4.1), and
+Fix $p$. On $\{\rho_d<1\}$ use $\hat K\le1$ and dyadic shells: $\int_{B_{g_d}(p,1)}\rho_d^{1-m}dV_d\le\sum_{k\ge0}2^{(k+1)(m-1)}C_V2^{-km}\le2^mC_V$. On the rest of the
+component of $p$, where $\rho_d\ge1$, use $\hat K\le C_1e^{-c_*\rho_d}$ (Prop. 5.1(b)) and unit shells: $\sum_{l\ge1}C_1e^{-c_*l}C_V(l+1)^m\le C$. On the other
+components $\min(\rho_d,1)=1$ and $\hat K\le C_1e^{-c_*\delta_0\sqrt d}$ (Prop. 5.1(b), (2.1)), so they contribute at most
+$C_1e^{-c_*\delta_0\sqrt d}\operatorname{Vol}_{g_d}(\mathbb RX)\le C$. Hence $\operatorname{Var}N_d\le C\operatorname{Vol}_{g_d}(\mathbb RX)=C\operatorname{Vol}_g(\mathbb RX)\,d^{m/2}$. For $1\le d<d_1$, $\operatorname{Var}N_d\le M_d^2<\infty$ (Lemma 4.1), and
 there are finitely many such $d$. $\blacksquare$ [proved]
 
 ---
@@ -516,8 +597,9 @@ antipodal copy (the jump is $\pm1$, not $\pm2$), Bergman peak sections and chart
 transversality argument (Claim 8.1) in place of semialgebraicity of $\Delta$. All constants below depend only on the data; "$d$ large" means
 $d\ge\max(d_1,\dots)$ with thresholds depending on the displayed parameters.
 
-**Kac–Rice tools.** As in [KVL-B] §3 (KR): the fields below are, conditionally on finitely many auxiliary variables, Gaussian in $X_1$ with real-analytic
-paths on finite-dimensional manifolds (with boundary) built from $\mathbb RX$, with non-degenerate one-point laws whose densities are bounded on compacts.
+**Kac–Rice tools.** As in [KVL-B] §3 (KR): the fields below are, conditionally on finitely many auxiliary variables, Gaussian in $X_1$ with smooth
+paths on finite-dimensional manifolds (with boundary) built from $\mathbb RX$, with non-degenerate one-point laws whose densities are bounded on
+compacts. (The paths need not be real-analytic, since $h$ is only $\mathcal C^\infty$; [AW09] needs $\mathcal C^2$ paths of the fields, i.e. $\mathcal C^3$ of $f$.)
 Then a.s. there are no degenerate zeros, and the Rice formula holds with marks [AW09, Prop. 6.5, Thms 6.2–6.4] (applied in charts and local frames).
 
 ### Step 1 (sites)
@@ -614,7 +696,9 @@ $\mathbb E[M_{out}\mathbf 1_{T_i}]\le C(r)\cdot2\delta\cdot\delta\cdot|B(0,1)|\c
 
 *Proof.* [KVL-B] (E2) verbatim: the Rice formula for $(t,x)\mapsto U_{g_t}(x)$ on $[0,1]\times\mathbb RX$ (the density of $U_{X_1}(x)$ is $\le(2\pi)^{-(m+1)/2}4^{(m+1)/2}$ by
 (P), and the conditional mean of $H_{X_1}(x)$ given $U_{X_1}(x)=-U_{\mu_t}(x)$ is bounded by $C\|\mu_t\|_{2,(x)}$) gives $\mathbb E[M_{tot}\mid\zeta_{all}]\le\delta W_i$ with
-$W_i:=C|\zeta'_i-\zeta_i|\int_{\mathbb RX}c_d^{-1}|\varphi_i(x)|(1+\sup_t\|\mu_t\|_{2,(x)})^mdV_d(x)$ and $\mathbb EW_i^2\le C$. As $L_i$ is $\zeta_{all}$-measurable,
+$W_i:=C|\zeta'_i-\zeta_i|\int_{\mathbb RX}c_d^{-1}|\varphi_i(x)|(1+\sup_t\|\mu_t\|_{2,(x)})^mdV_d(x)$ and $\mathbb EW_i^2\le C$. The last bound follows from Minkowski's
+integral inequality, the uniform moment bounds for $\sup_t\|\mu_t\|_{2,(x)}$ (coefficients summing to $\le C$ by (3.4)), and $\int_{\mathbb RX}c_d^{-1}|\varphi_i|dV_d\le C$ (§3,
+after (3.4)). In that integral, the components of $\mathbb RX$ other than that of $p_i$ contribute $O(d^{m/2}e^{-c_*\delta_0\sqrt d})=O(1)$ by Lemma 3.3(c) and (2.1). As $L_i$ is $\zeta_{all}$-measurable,
 $\mathbb E[M_{tot}\mathbf 1_{L_i}]\le\delta P(L_i)^{1/2}(\mathbb EW_i^2)^{1/2}$. $\square$ [proved]
 
 ### Step 8 (conclusion; order of constants)
@@ -652,7 +736,8 @@ $$\operatorname{Var}N_d\ \ge\ \tfrac12\sum_{i=1}^k\tfrac14P(T'_i)\ \ge\ \tfrac1{
 **Corollary C (order of the variance).** There are $0<c\le C$ and $d_0$ with
 $c\,d^{m/2}\le\operatorname{Var}N_d\le C\,d^{m/2}$ and $c\,d^{m/2}\le\mathbb EN_d\le C\,d^{m/2}$ for $d\ge d_0$. Hence $\operatorname{Var}N_d\asymp d^{m/2}\asymp\mathbb EN_d$.
 
-*Proof.* Theorems A and B for the variance. For the mean: $\mathbb EN_d\le\mathbb Em_0\le C\,d^{m/2}$ for $d$ large by [GW16, Theorem 1] ($i=0$), and
+*Proof.* Theorems A and B for the variance. For the mean: $\mathbb EN_d\le\mathbb Em_0\le C\,d^{m/2}$ for $d$ large by [GW16, Theorem 1.1] ($i=0$; Theorem 1
+on arXiv), and
 $\mathbb EN_d\ge c_m\operatorname{Vol}_h(\mathbb RX)d^{m/2}/2$ for $d$ large by [GW14, Corollary 1.0.3] ($i=0$); see (I5) for the hypotheses, which are those of §1.
 $\square$ [proved, using (I5)]
 
@@ -717,11 +802,16 @@ other. Both orders hold independently: on $\mathbb S^m$ by the sheet's item (1) 
 
 ---
 
-## 11. Literature check — verdict: **NEW AS FAR AS WE CAN TELL**
+## 11. Literature check — verdict: **NEW AS FAR AS WE CAN TELL** (agreed in audit §7)
 
 **Verdict.** We found no bound of the order $d^{m/2}$, upper or lower, for $\operatorname{Var}N_d$, and no variance bound with a power saving over $d^m$, for the
 number of components of random real algebraic hypersurfaces in a general real projective manifold, including Kostlan hypersurfaces of $\mathbb RP^m$. The
 order $d^{m/2}$ for $\mathbb S^m$ (Kostlan) is the repository's own N094 item (1).
+
+**Nuance (audit §7).** For Kostlan curves in $\mathbb RP^2$, Theorems A–B (sheet item (5)) are equivalent to item (1) through K2,
+$\operatorname{Var}N(f_n)=4\operatorname{Var}N_n$. For Kostlan hypersurfaces of $\mathbb RP^m$ with $m\ge3$ the statement is new, but its proof is that of (1)
+without the antipodal pair. What is new is the general $(X,L,h)$: the uniform two-point non-degeneracy of the rescaled Bergman kernel down to the
+diagonal (Prop. 5.1), and the transplant of both proofs. The audit's own searches (audit §7) found no further relevant result.
 
 **What is known (papers read, at least the statements).**
 - Expectation: Gayet–Welschinger [GW16] (upper bounds for expected Morse numbers, arXiv:1207.1579) and [GW14] (lower bounds for expected Betti numbers,
@@ -770,9 +860,14 @@ semialgebraicity of $\Delta$), the nodal-domain formula of Corollary D, and the 
 
 ---
 
-## 12. Proposed text for the N094 sheet (new item (4))
+## 12. Sheet text (recorded as N094 item (5))
 
-To be inserted in "Our progress" after item (3), with a matching bullet in "Proof in brief", "Novelty and credit" and "What remains". (Pending audit.)
+Version 1 proposed a sheet text here, as a new item (4). The audit accepted it with two corrections and gave the accepted text in audit §9:
+F4, cite [GW16, Theorem 1.1] in the journal numbering and complete the bibliographic data of GW16 and MM15; F5, number the item (5), since N094
+already has an item (4). The coordinator recorded that text as N094 item (5), with the matching bullets in "Proof in brief", "Novelty and
+credit" and "What remains", and with the additions listed under "Records" in the coordinator verdict of `AUDIT.md`. The version-1 proposal is
+superseded and is not repeated here. The recorded block of item (5), quoted verbatim from
+`problems/N094-variance-of-the-total-number-of-nodal-components/problem.tex` (lines 146–160):
 
 ```latex
 \smallskip
@@ -781,55 +876,25 @@ real Hermitian holomorphic line bundle of positive curvature, let $s_d$ be the s
 product defined by $h^d$ and the curvature volume form, and let $N_d$ be the number of connected components of $Z(s_d)\cap\R X$. For
 $(\mathbb CP^m,\mathcal O(1),h_{FS})$ these are Kostlan's hypersurfaces of $\R P^m$, with $d=n$.
 \begin{itemize}
-\item[(4)] \emph{Real algebraic manifolds.} $\operatorname{Var}N_d\le C\,d^{m/2}$ for every $d\ge1$, and $\operatorname{Var}N_d\ge c\,d^{m/2}$
+\item[(5)] \emph{Real algebraic manifolds.} $\operatorname{Var}N_d\le C\,d^{m/2}$ for every $d\ge1$, and $\operatorname{Var}N_d\ge c\,d^{m/2}$
 for every $d\ge d_0$, with constants $C,c>0$ and $d_0$ that depend on $(X,L,h)$ and are not effective. Hence
 $\operatorname{Var}N_d\asymp d^{m/2}\asymp\E N_d$. The same holds for the number of components of $\R X\setminus Z(s_d)$.
 \end{itemize}
-Here $\E N_d\asymp d^{m/2}$ is due to Gayet and Welschinger \cite[Theorem~1]{GW16}, \cite[Corollary~1.3]{GW14}. For Kostlan's ensemble
+Here $\E N_d\asymp d^{m/2}$ is due to Gayet and Welschinger \cite[Theorem~1.1]{GW16}, \cite[Corollary~1.3]{GW14}. For Kostlan's ensemble
 with $m=2$, $N(f_n)=2N_n-\mathbf 1\{n\text{ odd}\}$ almost surely, where $N_n$ counts the components in $\R P^2$, so
-$\operatorname{Var}N(f_n)=4\operatorname{Var}N_n$. For $m\ge3$ no such identity holds (two components with connected preimage in
-$\mathbb S^m$ occur with positive probability for every even $n\ge4$), and (1) and (4) are proved independently.
-
-% Proof in brief, new bullet:
-\item \emph{Real algebraic manifolds} (item (4)). Both proofs of (1) carry over, with the Bergman kernel of $(L^d,h^d)$ in place of
-$(x\cdot y)^n$. In normal charts of radius $R\,d^{-1/2}$ and real normal trivializations, the normalized Bergman kernel is
-$C^k$-close to the Bargmann--Fock kernel $e^{-|u-v|^2/2}$ (Dai--Liu--Ma, Ma--Marinescu) and decays like
-$e^{-c\sqrt d\,\mathrm{dist}}$ (Ma--Marinescu). The two-point non-degeneracy of $(s_d,\nabla s_d)$, uniform in $d$, follows: near the
-diagonal from a divided-difference computation at the Bargmann--Fock limit, in the middle range from Bargmann--Fock non-degeneracy and
-compactness, and far away from the decay. There is no antipodal symmetry, so the regular part of the discriminant has one singular
-zero and the jump is at most $1$. Finiteness of $N_d$ for each $d$ comes from Hardt's triviality theorem. For the lower bound, the bumps
-are the Bergman peak sections at the sites, and one bump near a non-degenerate level-zero local minimum of the background creates or
-removes exactly one oval.
-
-% Novelty and credit, new bullet:
-\item Item (4): we found no bound of the order $d^{m/2}$, upper or lower, for $\operatorname{Var}N_d$ on a real projective manifold,
-including Kostlan's hypersurfaces of $\R P^m$, in the literature. Known results concern the expectation \cite{GW14,GW16} and the
-variance of the volume and of linear statistics of $Z(s_d)$ \cite{Let19}. The Bergman inputs are \cite{DLM06,MM15}, in the form
-collected in \cite[Section~3]{Let19}. New are the two-point non-degeneracy of the rescaled Bergman kernel uniformly down to the
-diagonal, and the transplant of both proofs of (1).
-
-% What remains, new bullet:
-\item For real algebraic manifolds: the existence of $\lim_d d^{-m/2}\operatorname{Var}N_d$ and a central limit theorem; for $m\ge3$,
-an exact relation between the counts on $\mathbb S^m$ and on $\R P^m$ for Kostlan's ensemble.
-
-% Audit record, to be appended: item (4): \texttt{targets/algebraic-variance/AUDIT.md} (pending).
-
-% New bibliography entries:
-\bibitem{GW14} D.~Gayet, J.-Y.~Welschinger, \emph{Lower estimates for the expected Betti numbers of random real hypersurfaces},
-J.\ London Math.\ Soc.\ (2) \textbf{90} (2014), 105--120.
-\bibitem{GW16} D.~Gayet, J.-Y.~Welschinger, \emph{Betti numbers of random real hypersurfaces and determinants of random symmetric
-matrices}, J.\ Eur.\ Math.\ Soc.\ \textbf{18} (2016); arXiv:1207.1579.
-\bibitem{Let19} T.~Letendre, \emph{Variance of the volume of random real algebraic submanifolds}, Trans.\ Amer.\ Math.\ Soc.\
-\textbf{371} (2019), 4129--4192.
-\bibitem{DLM06} X.~Dai, K.~Liu, X.~Ma, \emph{On the asymptotic expansion of Bergman kernel}, J.\ Differential Geom.\ \textbf{72}
-(2006), 1--41.
-\bibitem{MM15} X.~Ma, G.~Marinescu, \emph{Exponential estimate for the asymptotics of Bergman kernels}, Math.\ Ann.\ \textbf{362}
-(2015); arXiv:1310.3776.
+$\operatorname{Var}N(f_n)=4\operatorname{Var}N_n$ and (5) is equivalent to (1) in that case. For $m\ge3$ no such identity holds (two
+components with connected preimage in $\mathbb S^m$ occur with positive probability for every even $n\ge4$), and (1) and (5) are proved
+independently.
 ```
 
 ---
 
 ## 13. Where an auditor should attack
+
+(Version 1 list, kept as written. The audit answered every item in its §8 and found each correct; for item 8, GW16 is Theorem 1.1 in the
+journal numbering (F4). The audit also found defects outside the list: F1–F3, fixed in version 2 (see "Version 2 changes"), and F5, a sheet
+matter. Independent numerics for item 1 (the constant of Lemma 5.2), for the middle and far ranges of Prop. 5.1 and for K1–K2 of §10:
+`code_audit_A/`, audit §6.)
 
 1. **Lemma 3.1(a) and Lemma 5.2.** The conversion of (I3) to $\mathcal C^k$ bounds in rescaled charts (applied for each order $k\le8$ separately), and the claim
    that the covariance of $F_x$ is exactly the kernel of (I3) in the real normal trivialization. The near-diagonal bound $\det\hat S\ge c\rho^{2m+6}$ rests on
@@ -850,17 +915,18 @@ matrices}, J.\ Eur.\ Math.\ Soc.\ \textbf{18} (2016); arXiv:1207.1579.
 - [AW09] J.-M. Azaïs, M. Wschebor, *Level Sets and Extrema of Random Processes and Fields*, Wiley, 2009.
 - [BCR98] J. Bochnak, M. Coste, M.-F. Roy, *Real Algebraic Geometry*, Springer, 1998.
 - [BMM24], [BMM25], [NS16], [NS20], [McA26]: as in the N094 sheet.
-- [DLM06] X. Dai, K. Liu, X. Ma, On the asymptotic expansion of Bergman kernel, J. Differential Geom. 72 (2006), 1–41; arXiv:math/0404494.
+- [DLM06] X. Dai, K. Liu, X. Ma, On the asymptotic expansion of Bergman kernel, J. Differential Geom. 72 (2006), no. 1, 1–41; arXiv:math/0404494.
 - [Fed69] H. Federer, *Geometric Measure Theory*, Springer, 1969.
 - [GW14] D. Gayet, J.-Y. Welschinger, Lower estimates for the expected Betti numbers of random real hypersurfaces, J. London Math. Soc. (2) 90 (2014),
   105–120; arXiv:1303.3035.
-- [GW16] D. Gayet, J.-Y. Welschinger, Betti numbers of random real hypersurfaces and determinants of random symmetric matrices, J. Eur. Math. Soc. 18 (2016);
-  arXiv:1207.1579.
+- [GW16] D. Gayet, J.-Y. Welschinger, Betti numbers of random real hypersurfaces and determinants of random symmetric matrices, J. Eur. Math. Soc. 18 (2016),
+  no. 4, 733–772; arXiv:1207.1579 (Theorem 1.1 of the journal version is Theorem 1 of the arXiv version).
 - [KV] `targets/kostlan-variance/constructor_A.md` and `targets/kostlan-variance/AUDIT.md` (this repository).
 - [KVL-B] `targets/kostlan-variance-lower/blind_reconstruction_A.md` and `targets/kostlan-variance-lower/AUDIT.md` (this repository).
-- [Let19] T. Letendre, Variance of the volume of random real algebraic submanifolds, Trans. Amer. Math. Soc. 371 (2019), 4129–4192; arXiv:1608.05658.
+- [Let19] T. Letendre, Variance of the volume of random real algebraic submanifolds, Trans. Amer. Math. Soc. 371 (2019), no. 6, 4129–4192; arXiv:1608.05658.
 - [MM07] X. Ma, G. Marinescu, *Holomorphic Morse Inequalities and Bergman Kernels*, Progress in Math. 254, Birkhäuser, 2007.
-- [MM15] X. Ma, G. Marinescu, Exponential estimate for the asymptotics of Bergman kernels, Math. Ann. 362 (2015); arXiv:1310.3776.
+- [MM15] X. Ma, G. Marinescu, Exponential estimate for the asymptotics of Bergman kernels, Math. Ann. 362 (2015), no. 3–4, 1327–1347; arXiv:1310.3776
+  (the holomorphic case of Theorem 0.1 is Theorem 3.1 of the arXiv version).
 - N096: the BV/heat-flow identity, as used in [KV] §4.
 
 Third-party sources were kept in `/tmp` only.
@@ -880,4 +946,13 @@ Third-party sources were kept in `/tmp` only.
 - 06:36:13 — full proofread: (I3) rechecked against [Let19, Thm 3.5]; formula for $\hat K$ in Prop. 5.1(b) and the middle-range constant corrected;
   §8 constants renamed ($C_{E1},C_{E2},C_{D2},c_J(r)$) to avoid clashes with Prop. 5.1 and (I3)–(I4); statement of Theorem A added in §7; analyticity
   argument in Claim 8.1 stated in a holomorphic frame; search times in §11 corrected. File final.
+
+Version 2:
+- 07:34:42 — version 2 started: audit §§4–9, the coordinator verdict in `AUDIT.md` and sheet item (5) read; [MM15] (arXiv source) rechecked
+  for the distance in Thm 0.1 and the number of the holomorphic-case theorem.
+- 07:38:48 — header, "Version 2 changes", §0 and §§1–2 edited (F3 in (I4) and "Distances on $\mathbb RX$"; R1, R2, R3, R5; F4 in (I5)).
+- 07:43:25 — §3 (Lemma 3.3, (3.4)), Prop. 5.1 and the new remark, §6, Cor. 6.2′, the proof of Theorem A, §8 and Cor. C edited (F1–F4, R4,
+  R6, R7); sheet confirmed unchanged since its commit of 07:33:37.
+- 07:47:03 — §§11–14 edited (audit nuance; §12 replaced by the note and the verbatim quote of sheet lines 146–160, compared line by line by
+  script; §13 note; bibliography data); leftover version-1 phrases checked; list of changes checked against the text. File final.
 

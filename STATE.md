@@ -264,7 +264,8 @@ Status at 2026-12-21 02:58 PT:
         `blind_statements_A.md`) bc-6aa19ef9 launched 06:45 PT. Blind A DONE 07:25 PT (md5 f789e64c…, 627 lines): G1–G4 VALID
         (own proofs; G2 non-effective; G3 via |Ω_d − N_d − b_0(ℝX)| ≤ b_1(ℝX; F_2)), G5 NEW. Hostile audit A DONE 07:29 PT (md5
         c6cf3ba4…, 437 lines): VALID WITH FIXES, no gap (F1–F3 constants only, constructor file; F4 citations, F5 item number).
-        VERIFIED 07:33 PT → N094 sheet item (5). Open: constructor version 2 (F1–F3) and the auditor's confirmation;
+        VERIFIED 07:33 PT → N094 sheet item (5). Constructor version 2 DONE 07:47 PT (md5 520bddfa…, 958 lines; F1–F5 and
+        R1–R8 applied, no statement changed). Open: the auditor's confirmation (sent to bc-991be565 07:49 PT);
       - rank 5 (grade B), N094: the limit of n^{−m/2} Var N for Kostlan and a CLT, by the BMM24 martingale method; obstruction
         report if uniform stabilization does not close (bc-2dba8c15, `targets/kostlan-variance-limit/`, due 11:00 PT): constructor
         A DONE 06:47 PT (md5 1d47310c…, 676 lines, no code), PARTIAL — Theorem A (lim n^{−m/2} Var N = 2|𝕊^m|σ²_BF(m), every

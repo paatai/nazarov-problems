@@ -132,3 +132,18 @@ Bergman kernel uniformly down to the diagonal, and the transplant.
 
 **Open:** constructor version 2 with F1–F3 (and the optional remarks), to be confirmed by the auditor. The kostlan-variance-limit
 claim, if verified, becomes item (6).
+
+## Constructor version 2 (bc-a30cd328; final 07:47 PT)
+`constructor_A.md` version 2: md5 520bddfa…, 958 lines. Version 1 (md5 f7898082…, 883 lines) is recorded in its new "Version 2 changes"
+section. No theorem statement changed.
+- **F1:** the threshold is now C_1/d ≤ 1/(2m). Proposition 5.1(a) proves Θ = det Cov(∇F | F) ∈ [1/2, e^{1/2}] ⊂ [1/2, 2] (the inverse
+  Schur complement is a compression of A_x^{−1}; Bernoulli's inequality), and its three later uses cite it.
+- **F2:** (I4) is applied with k = a + b to each entry.
+- **F3:** (I4) is stated with the distance d_X of X, as in [MM15]; the false comparability parenthesis is removed. A new §2 paragraph
+  adds d_X = ρ_g below the injectivity radius, ρ_g ≤ K d_X within each component, and d_X ≥ δ_0 > 0 across components. Every decay bound
+  carries e^{−c_* ρ̂_d}, with ρ̂_d = √d·δ_0 across components, so every cross-component term is at most C d^{m/2} e^{−c_* δ_0 √d}.
+- **F4, F5:** §12 is a short note plus a verbatim quote of the recorded sheet block (checked line by line by script); (I5) and
+  Corollary C cite [GW16, Theorem 1.1]; §14 completes the data of GW16 and MM15.
+- **R1–R8** applied. R7 adds an example (O(2,4) on ℂP¹ × ℂP¹ at d = 2) showing the threshold d ≥ d_1 cannot be removed.
+
+**Open:** the auditor's confirmation of version 2 (sent to bc-991be565 at 07:49 PT).
