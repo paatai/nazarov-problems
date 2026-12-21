@@ -138,7 +138,8 @@ ensemble on $\mathbb S^m$ satisfies the lower tail at the optimal speed $n^{m/2}
 subset), and the upper tail at speed $\sqrt n$ for
 every $m\ge2$; the same lower tail holds, at the optimal speed $d^{m/2}$, for the random real sections of $L^d$ over every real projective
 manifold. For the trigonometric ensembles on $\mathbb T^m$, $m\ge2$ (cube and ball cutoffs), the lower tail holds at the optimal speed
-$L^m$ and the upper tail at speed $L$.} Let $W$ be white
+$L^m$ and the upper tail at speed $L$. On every closed Riemannian manifold the band-limited ensembles of $-\Delta_g+V$, and their spectral windows of growing
+width, satisfy the lower tail at the speed given by their dimension, which is optimal for the low-pass ensembles.} Let $W$ be white
 noise on $\R^2$ (an isonormal Gaussian process on $L^2(\R^2)$) and $F=q*W$, i.e.\ $F(x)=W(q(x-\cdot))$, where
 \begin{itemize}
 \item[(W1)] $q\in C^3(\R^2)$ and $\partial^\alpha q\in L^2(\R^2)$ for every multi-index $\alpha$ with $|\alpha|\le3$;
@@ -335,6 +336,28 @@ with
 continuous with a bounded density. Then $R^{-m}\log\P\{N_S(R;F)<\varepsilon\operatorname{vol}(RS)\}\to0$ as $R\to\infty$, for every
 $\varepsilon>0$. So for $m\ge2$ and $C^2$ paths, a lower tail at speed $R^m$ (for some $\varepsilon\in(0,\nu)$) forces $\rho$ to
 have a locally bounded density.
+\item[(19)] \emph{Part (b): the lower tail for band-limited ensembles on closed manifolds.} Let $(M,g)$ be a closed
+connected Riemannian manifold of dimension $m\ge2$, $V\in C^\infty(M)$ real, and $(\varphi_j)$ a real orthonormal
+eigenbasis of $-\Delta_g+V$ with eigenvalues $\lambda_j$. For $0\le\alpha<1$ let $f_T=\sum\xi_j\varphi_j$, the sum over
+$\alpha^2T^2\le\lambda_j\le T^2$ (over all $\lambda_j\le T^2$ if $\alpha=0$); for windows let the sum run over
+$(T-\eta)^2\le\lambda_j\le T^2$, where $\eta=\eta(T)\to\infty$ and $\eta=o(T)$, and put $\alpha:=1$. The $\xi_j$ are
+i.i.d.\ $N(0,1)$ and $D_T$ is the number of terms, so $D_T\asymp T^m$ for $\alpha<1$ and $D_T\asymp\eta T^{m-1}$ for
+windows. Let $\nu_\alpha$ be the Nazarov--Sodin constant (components per unit volume) of the stationary field on $\R^m$
+with covariance $\int e^{i\langle x,\xi\rangle}\,d\hat\rho_\alpha(\xi)$, where $\hat\rho_\alpha$ is the normalized
+Lebesgue measure on $\{\alpha\le|\xi|\le1\}$ (the normalized surface measure on $\{|\xi|=1\}$ if $\alpha=1$). Then
+$\E|N(f_T)/T^m-\nu_\alpha\operatorname{vol}_g(M)|\to0$ (for $V=0$ this is stated in \cite[(1.6)]{BW18}, and in
+probability in \cite[(1.4)]{SW19}, as a consequence of \cite[Theorem~3]{NS16}), and for every $\varepsilon>0$ there are
+$c>0$ (for windows independent of $\eta$) and $T_0$ with
+\[
+\P\{N(f_T)<(\nu_\alpha\operatorname{vol}_g(M)-\varepsilon)T^m\}\le e^{-cD_T}\qquad(T\ge T_0).
+\]
+The same holds for the components of $\{f_T=\ell(D_T/\operatorname{vol}_g(M))^{1/2}\}$, $\ell\in\R$, with the level-$\ell$
+constant of the limit field in place of $\nu_\alpha$. For $\alpha=0$ the speed is optimal: $\P\{N(f_T)=0\}\ge e^{-CD_T}$
+for $T\ge T_0$. For $V=0$ these ensembles therefore have the nodal lower concentration property of
+\cite[Definition~1.7]{BMW19} (read with the count for $\Phi_L$ in place of $\mathcal N(F;R)$), and
+$T^m\operatorname{vol}_g(M)/\mathcal N(f_T)\to1/\nu_\alpha$ in mean along every sequence $T\to\infty$, where
+$\mathcal N$ is the number of nodal domains \cite[Theorem~1.8]{BMW19}. The constant in \cite[(1.4)]{SW19} is
+$\beta_{m,\alpha}=(2\pi)^m\nu_\alpha/\omega_m$, with $\omega_m$ the volume of the unit ball (cf.\ \cite[\S4.1]{SW19}).
 \end{itemize}
 For the Bargmann--Fock field the previous lower-tail bounds were $e^{-c_0R}$ \cite[Theorem~1.4]{RV19} and $e^{-\gamma R}$ for every $\gamma>0$
 \cite[Corollary~1.6]{BMR20} (numbering of the arXiv versions).
@@ -470,6 +493,24 @@ Our blind reconstruction proved (16)--(18) independently: (16) with robust count
 mean-value lemma for the Bombieri norm, and (18)(b) by bounding the number of compact components by the total curvature of $Z(F)$ (the
 Gauss map of each compact component is onto the sphere) together with a first-moment bound for the shifted field, without a Kac--Rice
 upper bound.
+(19): the proof is the lower-deviation step of \cite{NS09}, as for (13), (15) and (16). The only input on the covariance is
+H\"ormander's pointwise Weyl law \cite[Theorem~5.1]{Hor68} for the positive operator $-\Delta_g+V+C$,
+$C=1+\max(0,-\min V)$, with remainder $O(T^{m-1})$. Used only at order zero, it gives in normal coordinates at scale
+$1/T$, uniformly over $M$, the limit covariance of the bands, and that of the windows with relative error
+$O(1/\eta+\eta/T)$ for every $\eta\to\infty$, $\eta=o(T)$; $V$ enters only the remainder. Interior elliptic estimates for
+$T^{-2}(-\Delta_g+V)$ at scale $1/T$ give a Plancherel--P\'olya inequality
+$\sum_{\rm cells}\sup_{\rm cell}|h|^2\le CT^m\|h\|_{L^2(M)}^2$ for $h$ in the span of the $\varphi_j$ with $\lambda_j\le T^2$,
+for the cells of side $R/T$ of a finite atlas, with $C$ independent of $R$, $T$ and $\eta$. The same estimates give
+tightness in $C^1$, hence local convergence in law uniformly over $M$, which bounds below the means of the truncated
+counts of stable components in the cells. A perturbation of the coefficient vector of norm $t\sqrt{D_T}$ is not small on
+at most $Ct^2T^m$ cells, and Gaussian isoperimetry in $\R^{D_T}$ gives $e^{-cD_T}$, with $c$ independent of $\eta$. The
+law of large numbers is \cite[Theorem~3]{NS16}, whose hypotheses follow from the same two inputs. For nodal domains,
+$N+1-b_1(M;\mathbb F_2)\le\mathcal N\le N+1$ almost surely for large $T$. Optimality for $\alpha=0$: the band contains
+the positive ground state $\varphi_0$; by the Gaussian correlation inequality \cite{Roy14,LM17} over $O(T^m)$ tiles,
+the rest of $f_T$ is at most a constant times $D_T^{1/2}$ in sup norm with probability at least $e^{-O(T^m)}$, and
+shifting the coefficient of $\varphi_0$ by a constant times $D_T^{1/2}$ costs $e^{-O(D_T)}$ and makes $f_T>0$.
+Our blind reconstruction proved (19) on its own, with disjoint exponential-map cells and stable sublevel counts, including the
+level version, the identification of the constant and the optimality for $\alpha=0$.
 
 \emph{Credit.} (1) is new as far as we can tell when the covariance is not compactly supported; for compactly supported covariances it follows
 from the block argument of \cite{RV19,BMR20} run at a fixed scale (see the credit for (11)). Its probabilistic scheme is the one-dimensional lower-tail argument of Basu, Dembo, Feldheim and
@@ -554,7 +595,8 @@ the lower tail of \cite[Corollary~1.6]{BMR20}, at speed $R^{m\alpha/(m+\alpha)}\
 of (5), (6), (9) and (10).
 (13) is new as far as we can tell: \cite[\S1.6.3]{NS16} state that exponential concentration could not be proved for the non-eigenfunction
 ensembles there, which include the trigonometric ensemble, and no lower-tail bound at any speed was found. Beliaev, Muirhead and Wigman
-\cite{BMW19} state that even their much weaker nodal lower concentration property is not known for band-limited ensembles, and conjecture it;
+\cite{BMW19} state that even their much weaker nodal lower concentration property is not known for the limit field of the band-limited
+ensembles, and conjecture it for the limit field and for the ensembles;
 on the flat torus the band-limited ensemble with $\alpha=0$ is the ball ensemble. For $m=1$ the number of roots concentrates exponentially
 \cite{NZ24}. No new method is claimed: the shorter proof is the lower-deviation step of \cite{NS09}. In the longer proof, new as far as we can
 tell are the smoothing of the spectral cut-off, which by Poisson summation turns the smooth part into white noise convolved with a Schwartz
@@ -595,6 +637,22 @@ for symmetric, compactly supported, $s$-Ahlfors-regular spectral measures whose 
 (B); for $s<m$ these measures have no bounded density. For $m=2$ and spectral measures on the unit circle with a positive density
 whose square root is $C^5$, \cite[Theorem~1.8]{Pri26} gives $\P\{N(R;F)\le\kappa\pi R^2\}\ge e^{-C_\kappa R}$ for every small
 $\kappa>0$.
+(19) is new as far as we can tell. No lower-tail bound for the number of nodal components, at any speed, was found for
+band-limited or window ensembles on a closed manifold, apart from the eigenspaces of the round sphere \cite{NS09,Pri26}
+and of flat tori \cite{Roz,Pri26}, and the ball ensemble on the flat torus, which is (13). Beliaev, Muirhead and
+Wigman \cite[\S2.1.3]{BMW19} state that the nodal lower concentration property is not known for the limit field of the
+band-limited ensembles, and believe that it holds both for the limit field and for the ensembles; (19) proves the part
+about the ensembles, at exponential speed; the part about the limit fields of the bands ($0\le\alpha<1$) is (16). Eswarathasan, Greenleaf and Keeler
+\cite[\S1.4.2]{EGK26} list exponential concentration of nodal counts beyond $\mathbb S^2$ and the torus as a question
+for further research. The decay-based results on $\R^m$ \cite{RV19,BMR20,McA26} do not apply: the limit covariance
+decays only like $|x|^{-(m+1)/2}$ (like $|x|^{-(m-1)/2}$ for windows). For $V=0$ the law of large numbers is not new
+(\cite[(1.4)]{SW19}, \cite[(1.6)]{BW18}, both from \cite[Theorem~3]{NS16}). No new method is claimed: the proof is the
+lower-deviation step of \cite{NS09}, as in (13) and (16). Gaussian isoperimetry was used for window ensembles on closed
+manifolds by Muirhead and Wigman \cite[Theorem~1.6]{MW26b}, for the volume of excursion sets in balls rather than for
+the count. The analytic inputs (H\"ormander's pointwise Weyl law at order zero, a Plancherel--P\'olya inequality from
+interior elliptic estimates, and local convergence in law) are standard. Because no derivative version of the local Weyl
+law is used, every window width $\eta\to\infty$, $\eta=o(T)$, and every potential $V$ are allowed. The optimality for
+$\alpha=0$ uses the positive ground state and the Gaussian correlation inequality \cite{Roy14,LM17}, as in (13).
 
 \noindent\emph{Still open:} the upper tail at speed $R^2$ for every planar field that is not an eigenfunction field, in particular Lemma~U for the
 Bargmann--Fock field, or the joint tail bound for local extrema with tiny values in (7); the upper tail at any exponential or stretched-exponential
@@ -609,6 +667,10 @@ $O(n^{-1/2})$, $2\le k\le m-1$, a Kostlan analogue of Lemma~U), and the upper ta
 (proved in (14) for $N^{\ge\delta}$ when $m=2$; for $m\ge3$ it would follow for $N^{\ge\delta}$ from exponential joint tails for the component
 counts of $f_L$ restricted to coordinate $k$-subtori in separated boxes of size $O(1/L)$, $2\le k\le m-1$, a torus analogue of Lemma~U);
 the upper tail at speed $d^{m/2}$ for the real algebraic ensembles of (15);
+for the band-limited ensembles of (19): the upper tail, the optimality of the speed $D_T$ for $0<\alpha<1$ and for
+windows (every function in these ensembles changes sign, so the shift along the ground state is not available), windows
+of bounded width $\eta=O(1)$, including single eigenvalue clusters, where even the local limit needs hypotheses on the
+geodesic flow \cite{CH15};
 the lower tail for long-range fields ($\beta\le m$ in (W2$_m$), where speed $R^m$ can fail, by (11)): the correct speed, which for the kernels
 $(1+|x|^2)^{-\beta/2}$, $\frac m2<\beta<m$, is at most $R^{2\beta-m}\log R$ by (11) (and $R^m/\log R$ for $\beta=m$); the lower tail at speed $R^m$ for stationary fields with a bounded spectral density outside the
 Cameron--Martin condition of (16), and for locally bounded spectral densities that are unbounded at infinity (between (16) and (18));
@@ -619,7 +681,7 @@ The proofs in this section were generated using Grok Bot using Grok Build.
 
 {\raggedright
 Audit record: \texttt{targets/nodal-concentration-bf/AUDIT.md} (items (5)--(7): constructor B, hostile audit B and blind reconstruction B);
-item (8): \texttt{targets/kostlan-lower-tail/AUDIT.md}; item (9): \texttt{targets/analytic-upper-tail/AUDIT.md}; item (10): \texttt{targets/kostlan-upper-tail/AUDIT.md}; item (11): \texttt{targets/rm-lower-tail/AUDIT.md}; item (12): \texttt{targets/rm-upper-tail/AUDIT.md}; item (13): \texttt{targets/trig-lower-tail/AUDIT.md}; item (14): \texttt{targets/trig-upper-tail/AUDIT.md}; item (15): \texttt{targets/kodaira-lower-tail/AUDIT.md}; items (16)--(18): \texttt{targets/ns09-lower-tail/AUDIT.md}.\\
+item (8): \texttt{targets/kostlan-lower-tail/AUDIT.md}; item (9): \texttt{targets/analytic-upper-tail/AUDIT.md}; item (10): \texttt{targets/kostlan-upper-tail/AUDIT.md}; item (11): \texttt{targets/rm-lower-tail/AUDIT.md}; item (12): \texttt{targets/rm-upper-tail/AUDIT.md}; item (13): \texttt{targets/trig-lower-tail/AUDIT.md}; item (14): \texttt{targets/trig-upper-tail/AUDIT.md}; item (15): \texttt{targets/kodaira-lower-tail/AUDIT.md}; items (16)--(18): \texttt{targets/ns09-lower-tail/AUDIT.md}; item (19): \texttt{targets/bandlimited-lower-tail/AUDIT.md}.\\
 Paper: Curated by Paata Ivanisvili, \emph{The lower tail of the number of nodal components of planar Gaussian fields at the optimal speed}
 (\texttt{paper/nodal-concentration-bf/main.pdf}, 15~pp.; paper final, passed two independent paper audits).\par}
 
@@ -658,8 +720,6 @@ arXiv:1812.10137.
 \bibitem{Anc20} M.~Ancona, \emph{Exponential rarefaction of maximal real algebraic hypersurfaces}, arXiv:2009.11951.
 \bibitem{Pit82} L.~D.~Pitt, \emph{Positively correlated normal variables are associated}, Ann.\ Probab.\ \textbf{10} (1982), no.~2,
 496--499.
-\bibitem{BMW19} D.~Beliaev, S.~Muirhead, I.~Wigman, \emph{Mean conservation of nodal volume and connectivity measures for Gaussian
-ensembles}, arXiv:1901.09000.
 \bibitem{MW26} S.~Muirhead, I.~Wigman, \emph{The giant component of excursion sets of spherical Gaussian ensembles: existence, uniqueness, and
 volume concentration}, Probab.\ Theory Related Fields \textbf{194} (2026), no.~3--4, 2099--2172, DOI 10.1007/s00440-025-01367-8;
 arXiv:2406.09659.
@@ -691,6 +751,20 @@ matrices}, J.\ Eur.\ Math.\ Soc.\ (JEMS) \textbf{18} (2016), no.~4, 733--772; ar
 asymptotics and limit theorems}, arXiv:2501.10226 (2025).
 \bibitem{AncHDR} M.~Ancona, \emph{Topology and geometry of random projective submanifolds}, M\'emoire d'habilitation \`a diriger des
 recherches, Universit\'e C\^ote d'Azur, 2025.
+\bibitem{BMW19} D.~Beliaev, S.~Muirhead, I.~Wigman, \emph{Mean conservation of nodal volume and connectivity measures for Gaussian
+ensembles}, Adv.\ Math.\ \textbf{378} (2021), 107521, DOI 10.1016/j.aim.2020.107521; arXiv:1901.09000.
+\bibitem{Hor68} L.~H\"ormander, \emph{The spectral function of an elliptic operator}, Acta Math.\ \textbf{121} (1968),
+193--218, DOI 10.1007/BF02391913.
+\bibitem{SW19} P.~Sarnak, I.~Wigman, \emph{Topologies of nodal sets of random band-limited functions}, Comm.\ Pure
+Appl.\ Math.\ \textbf{72} (2019), no.~2, 275--342, DOI 10.1002/cpa.21794; arXiv:1510.08500.
+\bibitem{BW18} D.~Beliaev, I.~Wigman, \emph{Volume distribution of nodal domains of random band-limited functions},
+Probab.\ Theory Related Fields \textbf{172} (2018), no.~1--2, 453--492, DOI 10.1007/s00440-017-0813-x; arXiv:1606.05766.
+\bibitem{CH15} Y.~Canzani, B.~Hanin, \emph{Scaling limit for the kernel of the spectral projector and remainder
+estimates in the pointwise Weyl law}, Anal.\ PDE \textbf{8} (2015), no.~7, 1707--1731, DOI 10.2140/apde.2015.8.1707;
+arXiv:1411.0658.
+\bibitem{EGK26} S.~Eswarathasan, A.~Greenleaf, B.~Keeler, \emph{Pointwise Weyl laws for quantum completely integrable
+systems}, Forum Math.\ (2026), DOI 10.1515/forum-2025-0485; arXiv:2411.10401.
+\bibitem{MW26b} S.~Muirhead, I.~Wigman, \emph{Sign-balance of random Laplace eigenfunctions}, arXiv:2604.22567 (2026).
 \end{thebibliography}
 }
 \end{document}

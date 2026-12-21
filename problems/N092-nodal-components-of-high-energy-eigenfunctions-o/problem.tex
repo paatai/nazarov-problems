@@ -33,7 +33,8 @@
 (Hyderabad), Vol.~III, 1450--1484, Hindustan Book Agency; arXiv:1003.4237, DOI~10.1142/9789814324359\_0106; \S6.5
 ``Comments and questions'', last two paragraphs (p.~30 of the arXiv v1 PDF).\\
 \textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result (reading (i) for windows of growing
+width, with an exponential lower tail; see the section \emph{Our progress}).
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -114,7 +115,30 @@ nothing more specific than the works cited above.
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction) --- partial result, recorded from problem N095 (item (19)).
+
+\begin{quote}
+\textbf{Partial result (reading (i) for windows of growing width); the problem remains open.}
+
+Reading (i) holds for windows of growing width, with an exponential lower tail and for every potential: for every
+smooth metric $g$ on $\mathbb S^2$ of area $4\pi$ and every real $V\in C^\infty(\mathbb S^2)$, if $f=\sum\xi_j\varphi_j$
+over the eigenvalues $\lambda_j$ of $-\Delta_g+V$ in $[(\sqrt\lambda-\eta)^2,\lambda]$, with $\eta=\eta(\lambda)\to\infty$
+and $\eta=o(\sqrt\lambda)$, then $\E|N(f)/\lambda-a|\to0$ and, for every $\varepsilon>0$,
+$\P\{N(f)<(a-\varepsilon)\lambda\}\le e^{-c\eta\sqrt\lambda}$ for all large $\lambda$, with $c>0$ independent of $\eta$
+(N095, item (19)); for $V=0$ the law of large numbers was known \cite[(1.4)]{SW19}, \cite[(1.6)]{BW18}, while windows of
+bounded width, in particular single clusters, and the upper tail remain open.
+\end{quote}
+
+\noindent\emph{Proof in brief.} This is item (19) of the progress section of problem N095, with $M=\mathbb S^2$, $m=2$,
+$\operatorname{vol}_g(\mathbb S^2)=4\pi$ and $D_T\ge\eta T$ terms; the constant of the windows is $4\pi\nu_1=a$, where $\nu_1$ is the
+Nazarov--Sodin constant of the random plane wave (\cite[(1.2)]{BW18}; the Mehler--Heine asymptotics). The proof is the lower-deviation
+step of \cite{NS09} on the coefficient vector of $f$, with H\"ormander's pointwise Weyl law at order zero as the only input on the
+kernel, so every potential and every window width $\eta\to\infty$, $\eta=o(\sqrt\lambda)$, are allowed. The N095 sheet has the full
+statement and the credits.
+
+The proofs in this section were generated using Grok Bot using Grok Build.
+
+\noindent Audit record: \texttt{targets/bandlimited-lower-tail/AUDIT.md}.
 
 \begin{thebibliography}{99}
 \bibitem{NS10} F.~Nazarov, M.~Sodin, \emph{Random complex zeroes and random nodal lines}, Proc.\ ICM 2010, Vol.~III,

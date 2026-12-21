@@ -53,4 +53,42 @@ ROLES.md, the N095/N092/N094 sheets and the verified `targets/trig-lower-tail/` 
   citation point to check (no proof content passed).
 - Numerics: window ensembles on the round sphere (T up to 120): N/λ̄ ≈ 0.060–0.062 and shrinking lower deviations.
 
-**Open:** hostile audit A (bc-a90cb948).
+## Hostile audit A (bc-a90cb948; final 2026-12-21 09:38 PT)
+`audit_hostile_A.md` (md5 4777d5c9…, 693 lines) and `code_audit_A/` (`s2_windows.py`, `torus_windows.py`, `s2_potential.py` and
+outputs). `constructor_A.md` unchanged during the audit (md5 ca16b0ca…).
+
+**Verdict: VALID WITH FIXES.** No gap in any proof: Theorem 3(a), (a′), (b), (c), Proposition I, Corollaries 12.2 and 12.3 correct as
+stated.
+- Hörmander: [Hö68, Theorem 5.1] (differential operators, diagonal remainder (5.3)) read on the journal pages, so the case V ≠ 0
+  rests on text the auditor opened (this answers the blind's caveat). The window estimate holds for every η → ∞, η = o(T).
+- Required fixes (scope and credit only): F1 BMW §2.1.3 says (1.11) is not known for the limit field F and believes it for both F
+  and {Φ_T}; Corollary 12.2 proves the {Φ_T} half only. F2 for V = 0 the law of large numbers is in print ([SW, (1.4)] in
+  probability on (S^n, g); [BW18, (1.6)] in mean on any compact M; BMW (1.17)) and a = 4πν_1 is [BW18, (1.2)]. F3 the N092
+  sentence (growing windows only; SW19 and BW18 already on that sheet). F4 cite Muirhead–Wigman, sign-balance (arXiv:2604.22567,
+  Theorem 1.6: Gaussian isoperimetry for window ensembles on closed manifolds, for the volume bias, not the count) and
+  Eswarathasan–Greenleaf–Keeler §1.4.2 (exponential concentration beyond S² and the torus listed as open).
+- Optional R1–R7 (Hörmander 4.4 vs 5.1; why β < 1/2 is not needed; BMW discrete index sets; C11 wording; a bookkeeping ε′;
+  Plancherel–Pólya is standard; CH15 numbering).
+- Numerics (evidence only): constructor's code rerun byte-identical; own checks on S² (Christoffel–Darboux), the flat torus, and S²
+  with V = 40z² (Galerkin; non-uniformity ≈ 0.32/η, the size of the remainder), with negative controls (bounded windows, single
+  circles).
+- Literature: NEW AS FAR AS WE CAN TELL for the lower tail (any speed) of band-limited and growing-window ensembles on a general
+  closed manifold, and for the optimality at α = 0 outside the flat torus. No new method (NS09's lower-deviation step).
+- Sheet text: §7 (N095 item numbered (16) there; N092 sentence §7.8).
+
+## Coordinator verdict (09:49 PT)
+**VERIFIED.** Hostile audit A: no mathematical gap, fixes F1–F4 to scope and credit only. Blind A: W1–W7 VALID by its own proofs, W8
+as far as a search can tell. Recorded with the audit's §7 text, with these coordinator changes:
+- The item is numbered (19), since (16)–(18) were recorded at 09:41 PT from `ns09-lower-tail`.
+- (16) proves BMW's nodal lower concentration property for the limit fields of the bands (spectral measure uniform on
+  {a ≤ |λ| ≤ 1}, a < 1). So the credit of (19) says that (19) proves the half of BMW's belief about the ensembles and (16) the half
+  about the limit fields of the bands, and the clause "the nodal lower concentration property of the limit fields themselves" is
+  dropped from the still-open list (for windows, α = 1, nothing is claimed either way).
+- The credit of (13) said that BMW state lower concentration is not known "for band-limited ensembles"; by F1's quotation it is
+  the limit field, with the belief for both. Reworded accordingly.
+- One sentence on the blind's route added to the proof notes; "as in (13) and (16)" in the credit.
+- N092 (red → half): the audit's §7.8 sentence (W7: the window reading of question (i), any metric of area 4π, any V, η → ∞,
+  η = o(T)), recorded from N095 item (19) with a short proof note and the audit record. Clusters (bounded windows), the reading of
+  the question, stay open.
+TARGET CLOSED.
+
