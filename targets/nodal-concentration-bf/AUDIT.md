@@ -59,3 +59,31 @@ Auditor: `audit_hostile_B.md`, independent code in `code_hostile_B/` (7 checks p
 **Sheet:** N095 stays half: (a) asks for speed R² in both tails. Suggested wording is in the auditor's report.
 
 Fixes F1–F9 were sent to constructor B for version 2. The blind reconstruction of B is in flight.
+
+## Blind reconstruction B (2026-12-20 22:44 PT)
+Blind reconstructor: `blind_reconstruction_B.md` (743 lines), code in `code_blind_B/`. The verdicts rest on independent proofs.
+- **R1 VALID:** (LB2) is false, already for polynomials. The blind proves a corrected substitute:
+  N(u; int U) ≤ E_η(u;U) + 2(d+1)², with d ≤ C(1 + log⁺(M₂/η)).
+- **R2 VALID:** upper tail at speed R for the Bargmann–Fock field, unconditional. The blind's own route uses joint
+  stretched-exponential tails of T_i on separated boxes and exponential moments of the edge zeros. A large-deviation cost
+  e^{−c√t}, with t of order R², limits the speed to R.
+- **R3 VALID:** two-sided concentration at speed R.
+- **R4 VALID:** components of diameter ≥ δ, at speed R².
+- **R5 VALID:** (MEP_joint(c₁)) ⇒ the upper tail at speed R².
+
+Literature: nothing proves R2–R4 or any exponential upper tail for the planar Bargmann–Fock field.
+
+## Coordinator's verdict on constructor B (2026-12-20 22:44 PT)
+**VERIFIED (hostile audit B + blind reconstruction B):**
+- Theorem B: P{N_S(R;F) > (ν+ε)vol S(R)} ≤ Ce^{−cR} for the Bargmann–Fock field, unconditionally.
+- Corollary B1: two-sided concentration at speed R.
+- Theorem B′: P{N^{≥δ}_S(R;F) > (ν+ε)vol S(R)} ≤ Ce^{−c vol S(R)}. Here ν is the constant of ALL components, so this is
+  not concentration of N^{≥δ} about its own mean (audit F2).
+- Proposition 3.1: (LB2) false.
+- The conditional statement (MEP_joint) ⇒ speed-R² upper tail.
+
+New as far as we can tell (both checks). The best previous upper bound was super-polynomial (McAuley 2026, Corollary 2.5).
+
+**N095 stays half (stronger).** Part (a) asks for speed R² in both tails; the upper tail at speed R² remains open. Sheet
+items (5)–(7) added, with the credits of audit F6–F7. Constructor B version 2 (wording, credits, the F1 order of the
+missing statements) is in progress; the sheet uses only statements verified by both checks.
