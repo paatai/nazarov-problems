@@ -323,3 +323,25 @@ Open:
 - 04:13: second save (item-by-item report, numerics, sheet text).
 - 04:14: Lemma 7.4 quadrature re-run with an extra column at the smallest admissible $T$ (Table C).
 - 04:15: final consistency pass; status FINAL.
+
+---
+
+## Confirmation of version 2
+
+**Verdict: CONFIRMED** (04:23 PST, Mon Dec 21, 2026). Version 2 of `constructor_A.md` (md5 `e4199606101f4d6bf190cbd00ff74e1d`, 747 lines) applies
+F1–F4 and R1–R3 as specified above, and nothing else changed. The verdicts of this audit carry over to version 2 unchanged.
+
+Version 2 is already committed (commit `44955991`, identical to the working tree). I therefore compared it with version 1 at commit `db759f1d`
+(md5 `9687cdbf…`, 737 lines); the diff has 8 hunks, 25 insertions and 15 deletions.
+- **F1:** §2 "Counts" (c) now reads "$u\in C^2$ on a neighbourhood of $\bar U$".
+- **F2 (first option):** Theorem 3(a) now cites the non-symmetric clause of Lemma 5.2 (any closed $M$; $C_0=\{x:Z(s_i,x)=0\}$, finite by (G-ii)).
+  The sentence on pairs $\pm p$ is kept as a parenthetical remark.
+- **F3:** Remarks (1)–(2) now say "would give … (sketch, not claimed; §10.1 / §10.2)". Remark (3) now says "fails at step (i) (rank obstruction,
+  §10.3) and, heuristically, at step (iii)".
+- **F4:** ledger row L7.4 now states $T\ge1$ and $T\ge e^{R^2/2-1}R^{-(m+2)}$ (constant $C(m,\lambda)$).
+- **R1:** "ineffective constants $c_m,n_0(m)$" appears in the STATUS line and in the §12 verdict.
+- **R2:** §11 observation (1) now carries "not reproduced in audit A".
+- **R3:** the §12 verdict claims novelty for Theorem 1 and the big-bump lemma only, and describes the decomposition and the Hoeffding projection as
+  an elementary reduction.
+- **Other changes:** only a version-2 note under the STATUS line (lines 5–11) listing these fixes. It contains no mathematics, and no statement,
+  proof, constant or reference changed otherwise.

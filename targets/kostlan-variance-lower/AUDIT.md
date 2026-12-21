@@ -91,3 +91,9 @@ for Kostlan's ensemble on 𝕊^m, every m ≥ 2: the natural guess of the proble
   circles. Constants are ineffective; none is quoted.
 - Sheet N094 and `problems.yaml` updated; the disk stays half (the problem asks about all tame ensembles; spherical harmonics and
   the trigonometric lower bound remain open).
+
+## Constructor A version 2, confirmed (2026-12-21 04:27 PT)
+`constructor_A.md` version 2 (md5 e4199606…, 747 lines; bc-3bdd1a35, 04:18 PT) applies fixes F1–F4 and recommendations R1–R3 of
+hostile audit A and nothing else. The hostile auditor (bc-bcece81a) confirmed this at 04:23 PT against version 1 (commit db759f1d,
+md5 9687cdbf…): 8 hunks, no new mathematics; the audit's verdicts carry over unchanged ("Confirmation of version 2" in
+`audit_hostile_A.md`, now md5 337f2eb4…, 347 lines). The verified record above is unchanged.

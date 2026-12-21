@@ -99,8 +99,8 @@ Status at 2026-12-21 02:58 PT:
       (level 1) bc-e62fdc82 launched about 03:32 PT. Hostile audit A FINAL 04:15 PT: Theorems 1, 2 VALID; Theorem 3,
       Proposition 4 VALID WITH FIX F2; minor fixes F1–F4 + R1–R3 sent to the constructor for version 2 (04:16 PT). Blind A FINAL
       04:17 PT: L1, L2 VALID by an independent route (L3, the Proposition 4 analogue, split). VERIFIED 04:19 PT → recorded above
-      (commit d6f9c15a). Constructor version 2 DONE 04:18 PT (md5 e4199606…, 747 lines; F1–F4, R1–R3 only); confirmation requested
-      from hostile audit A (04:22 PT);
+      (commit d6f9c15a). Constructor version 2 DONE 04:18 PT (md5 e4199606…, 747 lines; F1–F4, R1–R3 only), CONFIRMED by hostile
+      audit A at 04:23 PT. Closed;
     - rank 4, N196: two-ended Γ with |Δ| even and non-bipartite Cay(Γ,S), gcd(P) = 1, range one first (bc-7815b580,
       `targets/fiid-matchings/constructor_E.md`): constructor E DONE 03:49 PT, PROVED — Theorem 9 (P cofinite iff |Δ| even and
       some π(s) even; P ⊆ 2ℤ otherwise), Corollary 10 (range one), Corollary 11 (two-ended groups: FIID perfect matching iff

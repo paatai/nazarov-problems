@@ -1552,3 +1552,5 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   [BMM25, Theorem 3], σ² > 0, a positive answer to Question 1 of Beliaev–McAuley–Muirhead for this class (Corollary B). New
   ingredients: a plane-wave bump in place of the level shift, which needs ∫q ≠ 0, and a tangency count in place of the
   critical-point count. Hostile audit A (bc-f66ed789) and blind reconstruction A, level 1 (bc-2d359117), launched.
+- 2026-12-21 04:27 PT — N094 lower bound: the hostile auditor confirmed the constructor's version 2 (exactly fixes F1–F4 and R1–R3, no new
+  mathematics); the verified record is unchanged and the target is closed.
