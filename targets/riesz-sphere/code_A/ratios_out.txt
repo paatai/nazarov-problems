@@ -1,0 +1,19 @@
+  planar ENV south cap (disc)         s=1.25: max on supp nu = 2.52865e+00, max off supp nu = 2.98558e-01
+  planar ENV north cap (|xi|>=r0)     s=1.25: max on supp nu = 6.28607e-02, max off supp nu = 9.82637e-03
+  planar ENV south cap (disc)         s=1.50: max on supp nu = 3.19825e+00, max off supp nu = 2.17195e-01
+  planar ENV north cap (|xi|>=r0)     s=1.50: max on supp nu = 5.18996e-02, max off supp nu = 1.79211e-02
+  planar ENV south cap (disc)         s=1.75: max on supp nu = 4.20151e+00, max off supp nu = 1.58091e-01
+  planar ENV north cap (|xi|>=r0)     s=1.75: max on supp nu = 4.45852e-02, max off supp nu = 2.48068e-02
+south cap psi0=1.0                 s=1.25  Lambda=1.3271e+00  sup_S/Lambda=1.0000  sup_R3/Lambda=1.2275 (at r=1.1165, theta=3.141)  theta_mu/Lambda>=0.9521
+north cap psi0=0.3                 s=1.25  Lambda=5.3647e-01  sup_S/Lambda=1.0000  sup_R3/Lambda=1.0958 (at r=1.0300, theta=0.105)  theta_mu/Lambda>=0.9630
+band |y3|<0.3                      s=1.25  Lambda=1.2961e+00  sup_S/Lambda=1.0000  sup_R3/Lambda=1.2630 (at r=1.1165, theta=1.571)  theta_mu/Lambda>=0.7367
+full support 1+y3                  s=1.25  Lambda=6.8855e+00  sup_S/Lambda=1.0000  sup_R3/Lambda=1.3795 (at r=1.2029, theta=0.000)  theta_mu/Lambda>=0.8823
+south cap psi0=1.0                 s=1.50  Lambda=1.6817e+00  sup_S/Lambda=1.0000  sup_R3/Lambda=1.3606 (at r=1.1165, theta=3.141)  theta_mu/Lambda>=0.9231
+north cap psi0=0.3                 s=1.50  Lambda=9.1248e-01  sup_S/Lambda=1.0000  sup_R3/Lambda=1.2620 (at r=1.0300, theta=0.000)  theta_mu/Lambda>=0.9336
+band |y3|<0.3                      s=1.50  Lambda=1.7191e+00  sup_S/Lambda=1.0000  sup_R3/Lambda=1.2648 (at r=1.0300, theta=1.571)  theta_mu/Lambda>=0.6011
+full support 1+y3                  s=1.50  Lambda=6.9921e+00  sup_S/Lambda=1.0000  sup_R3/Lambda=1.5479 (at r=1.1165, theta=0.000)  theta_mu/Lambda>=0.8084
+south cap psi0=1.0                 s=1.75  Lambda=2.2230e+00  sup_S/Lambda=1.0000  sup_R3/Lambda=1.6658 (at r=1.0300, theta=3.141)  theta_mu/Lambda>=0.9125
+north cap psi0=0.3                 s=1.75  Lambda=1.6185e+00  sup_S/Lambda=1.0000  sup_R3/Lambda=1.4897 (at r=1.0200, theta=0.000)  theta_mu/Lambda>=0.9277
+band |y3|<0.3                      s=1.75  Lambda=2.5436e+00  sup_S/Lambda=1.0000  sup_R3/Lambda=1.3740 (at r=1.0200, theta=1.571)  theta_mu/Lambda>=0.6454
+full support 1+y3                  s=1.75  Lambda=7.4236e+00  sup_S/Lambda=1.0000  sup_R3/Lambda=1.7820 (at r=1.0300, theta=0.000)  theta_mu/Lambda>=0.7395
+DONE
