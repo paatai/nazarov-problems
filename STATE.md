@@ -316,7 +316,10 @@ Status at 2026-12-21 02:58 PT:
         (md5 54d47c94…, 747 lines), PROVED — Theorem 2(a) Var N ≥ cT^m (every (M, g, V), α ∈ [0, 1), m ≥ 2; spectral input only
         [BGV, Thm 2.30] and finite propagation speed; (H4) at all large distances by the smooth/edge split, Proposition 4.3), Lemma
         6.1 and Theorem 2(b) (nodal domains), Remark 7.2 (antipodal values on S²). Hostile audit A bc-d68cbe29 and blind A (level 1,
-        claims V1–V5, brief `blind_statements_A.md`) bc-00302033 launched 08:53 PT;
+        claims V1–V5, brief `blind_statements_A.md`) bc-00302033 launched 08:53 PT. Blind A DONE 09:24 PT (md5 6b0e23c8…, 580
+        lines): V1–V4 VALID (own route: smoothed-cutoff field + the order Cov f_T ≥ Cov g_T), V5 VALID with a caveat (NS20 gives
+        T^σ on the round S² with constant V); Theorem C used as a black box, so the auditor was asked at 09:26 PT to give it its own
+        row and re-check its proof for manifolds. Open: hostile audit A;
       - rank 3, N095(b): lower tail at speed D_T for band-limited ensembles on every closed manifold (the Beliaev–Muirhead–Wigman
         conjecture in exponential form), windows second (bc-7c70a74e, `targets/bandlimited-lower-tail/`). Constructor A DONE
         08:48 PT (md5 ca16b0ca…, 988 lines), PROVED — Theorem 3(a), (a′) (every (M, g, V), bands α ∈ [0, 1) and windows η → ∞,
