@@ -105,7 +105,7 @@ Status at 2026-12-21 02:58 PT:
     ν(ℓ) exists with 0 < ν(ℓ) < ∞; β > m is sharp; the speed is optimal for Bargmann–Fock. New as far as we can tell when the
     covariance is not compactly supported (folklore for finite range: RV19/BMR20 block argument). Hostile audit A (all VALID; F1
     novelty framing, F2 wording) and blind A (T1–T6 VALID) both passed.
-  - N196 two-ended groups, half (stronger) (2026-12-21 06:32 PT; `targets/fiid-matchings/` constructor E, recorded_commit PENDING,
+  - N196 two-ended groups, half (stronger) (2026-12-21 06:32 PT; `targets/fiid-matchings/` constructor E, recorded_commit 221b8278,
     item (6)): for Γ/Δ ≅ Z, the slabs have perfect matchings for all large lengths iff |Δ| is even and some π(s) is even (P = all
     lengths if ⟨S∩Δ⟩ is even; P ⊆ 2Z otherwise); range-one formula; hence a Cayley graph of a two-ended group has an FIID perfect
     matching iff the group is not Z ⋉ Δ with |Δ| odd, for every S, and then every free Borel action has a Borel perfect matching.
