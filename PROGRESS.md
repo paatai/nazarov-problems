@@ -1491,3 +1491,5 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   Cameron–Martin shift plus the Gaussian correlation inequality, every odd n ≥ 9). With hostile A2 (VALID WITH FIXES), item (8)
   now reads: the lower-tail speed n^{m/2} is optimal along every sequence of degrees; for odd n, Z(f_n) ≅ S^{m−1} with
   probability ≥ e^{−C′n^{m/2}}. Credit: GCI (Royen; Latała–Matlak); DPSZ02 Theorem 1.2 (Kac analogue); no novelty for m = 1.
+- 2026-12-21 03:20 PT — paper/nonsmooth-decay Revision 2: paper audit 4 (bc-35341f02) PASS WITH FIXES (R1 abstract sentence, R2 [Zu] threshold
+  qualifier; no mathematical error). Waiting for paper audit 3 (bc-fa278117) to apply both lists in one revision.

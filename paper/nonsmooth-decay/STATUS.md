@@ -181,3 +181,12 @@
   (targets/ROLES.md lines 7–9, confirmed by the coordinator); the earlier acknowledgment line deleted. Rebuilt (three runs, clean log,
   auxiliary files removed): main.tex 1010 lines (md5 2b1badbd40c0e76a00f60c94f20c39c0), main.pdf 25 pages
   (md5 69004c048b971ee65e32763f4111f16a). **REVISION 2 — pending two independent paper audits.**
+- 2026-12-21 03:20 PT: paper audit 4 (bc-35341f02…) on Revision 2 (main.tex md5 2b1badbd…, main.pdf md5 69004c04…): **PASS WITH FIXES**, no
+  mathematical error. AUDIT_paper_4.md (md5 d3ddd25f…); Section 12 was re-derived independently and matches.
+  - R1 (abstract, l. 44): "We show that no smoothing beyond this holds." → "We show that they need not be locally Lipschitz."
+    The old sentence is contradicted by Theorem 8.3.
+  - R2 (l. 174, the [Zu] sentence): add "with a smallness threshold that depends only on γ and A". Corollary 10.3 uses a
+    different 𝒢 for each ε.
+  - Optional: O1 (one C¹ 𝒢 with arbitrarily small non-Lipschitz solutions), O2 (W^{2,p}_loc in Remark 12.9(a)), O3–O6
+    (wording).
+  To be applied together with paper audit 3's list (bc-fa278117…, running).
