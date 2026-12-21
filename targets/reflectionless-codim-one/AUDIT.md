@@ -23,3 +23,38 @@ Curated by Paata Ivanisvili.
 
 **Next:** a fresh hostile audit (`audit_hostile_A.md`) and a fresh blind reconstruction A from the statements-only brief
 `blind_statements_A.md` (claims R1–R3).
+
+## Blind reconstruction A (2026-12-20 23:59 PT)
+`blind_reconstruction_A.md` (md5 ed89e705…, 533 lines) and `code_blind_A/`, by bc-afdb36ec, from the statements-only brief.
+It read nothing outside the brief's allowed list.
+
+**Verdicts:**
+- **R1 (Theorem A): VALID,** by an independent proof. Smoothed fields and the maximal bound HMT Prop. 3.2.1 give the setup. A
+  weak-compactness step shows the boundary limit of the field is constant; this is the only place h > 0 enters. Gauss–Green
+  with σ = H^{d−1} on the reduced boundary and the half-density limit make the glued field (1 − 2·1_Ω)(F − c) divergence- and
+  curl-free. Liouville then gives a constant normal and h, and H^{d−1}(∂Ω∖∂_*Ω) = 0 gives the half-space. It needs no a.e.
+  principal values and no transpose identity. Only proviso: Ω ≠ ∅, which is part of HMT Definition 3.1.7.
+- **R2(a): VALID,** since Lipschitz graph domains are UR domains.
+- **R2(b): VALID,** via HMT Cor. 3.1.9 and Prop. 3.1.5 (David–Jerison), with corkscrews at all scales r < R (R = ∞ for
+  unbounded boundary). This is the standard convention; small-scale-only corkscrews are not covered.
+- **R3 (Theorem C): VALID,** by an elementary proof:
+  - polar disintegration and the test functions g(|x|)x₁/|x| reduce it to a one-dimensional identity;
+  - for s < d−1, div K_s > 0 makes every sphere's field strictly outward;
+  - for s = d−1, the smoothed shell theorem forces ν = 0.
+
+**Definitions:** the proofs use the JN19 definition. JN13-reflectionless implies JN19-reflectionless, and the two agree for
+μ = hσ.
+
+**Literature:**
+- R1 for d ≥ 3 is a special case of Tolsa (ICM 2026) Question 4.10, stated there as open.
+- R1 is not in Chen–Liu–Liu 2026, which needs finite energy, two-sided density and L² deviation.
+- For d = 2, R1 is in Jaye–Nazarov 2014 Prop. 8.5 only when h ≥ c > 0.
+- R3 is known only in special cases: 0 < s < 1 (Prat–Tolsa 2015, assuming L² boundedness), and finite-energy radial measures
+  (JN19 Prop. 10.2).
+- Folklore assessment: the ingredients are classical (cf. the Kenig–Preiss–Toro two-phase gluing), but the statements are
+  not in print.
+
+**Numerics** (evidence only): the R3 kernel positivity and the shell formula hold in d = 2–5. For non-flat periodic graphs in
+d = 2, T(hσ) stays a distance ≈ 2.2a from the constants, against ≈ 1e−15 for the flat line.
+
+**Verdict pending** the hostile audit A (bc-4e6a7583, running).

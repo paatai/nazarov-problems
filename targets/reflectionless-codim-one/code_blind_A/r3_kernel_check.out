@@ -1,0 +1,35 @@
+== s < d-1: positivity and Lemma 3.1 lower bound ==
+d=2 s=0.050: min k = 4.750e-03, min k/lowerbound = 1.011
+d=2 s=0.200: min k = 4.000e-03, min k/lowerbound = 1.012
+d=2 s=0.350: min k = 3.250e-03, min k/lowerbound = 1.014
+d=2 s=0.500: min k = 2.500e-03, min k/lowerbound = 1.015
+d=2 s=0.650: min k = 1.750e-03, min k/lowerbound = 1.017
+d=2 s=0.800: min k = 1.000e-03, min k/lowerbound = 1.018
+d=2 s=0.950: min k = 2.500e-04, min k/lowerbound = 1.020
+d=3 s=0.050: min k = 6.500e-03, min k/lowerbound = 1.011
+d=3 s=0.367: min k = 5.444e-03, min k/lowerbound = 1.014
+d=3 s=0.683: min k = 4.389e-03, min k/lowerbound = 1.017
+d=3 s=1.000: min k = 3.333e-03, min k/lowerbound = 1.020
+d=3 s=1.317: min k = 2.278e-03, min k/lowerbound = 1.023
+d=3 s=1.633: min k = 5.412e-04, min k/lowerbound = 1.027
+d=3 s=1.950: min k = 1.259e-04, min k/lowerbound = 1.030
+d=4 s=0.050: min k = 7.375e-03, min k/lowerbound = 1.010
+d=4 s=0.533: min k = 6.167e-03, min k/lowerbound = 1.015
+d=4 s=1.017: min k = 4.958e-03, min k/lowerbound = 1.020
+d=4 s=1.500: min k = 1.000e-03, min k/lowerbound = 1.025
+d=4 s=1.983: min k = 1.080e-04, min k/lowerbound = 1.030
+d=4 s=2.467: min k = 1.166e-05, min k/lowerbound = 1.035
+d=4 s=2.950: min k = 1.259e-06, min k/lowerbound = 1.040
+d=5 s=0.050: min k = 7.900e-03, min k/lowerbound = 1.010
+d=5 s=0.700: min k = 6.600e-03, min k/lowerbound = 1.017
+d=5 s=1.350: min k = 1.995e-03, min k/lowerbound = 1.024
+d=5 s=2.000: min k = 9.999e-05, min k/lowerbound = 1.030
+d=5 s=2.650: min k = 5.012e-06, min k/lowerbound = 1.037
+d=5 s=3.300: min k = 2.512e-07, min k/lowerbound = 1.044
+d=5 s=3.950: min k = 1.259e-08, min k/lowerbound = 1.051
+smallest k/lowerbound over all cases: 1.010 (must be >= 1)
+== s = d-1: shell theorem ==
+d=2: max relative deviation from shell formula = 7.47e-16
+d=3: max relative deviation from shell formula = 4.33e-15
+d=4: max relative deviation from shell formula = 1.12e-14
+d=5: max relative deviation from shell formula = 1.99e-14
