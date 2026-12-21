@@ -61,3 +61,52 @@ will be renumbered when recorded.
 **Literature:** NEW AS FAR AS WE CAN TELL (nine searches).
 
 F1, C1–C3 and W1 sent to the constructor (bc-d873605b) for a version 2 at 07:11 PT. The verdict waits for blind A (bc-dbff938c).
+
+## Blind reconstruction A (bc-dbff938c; level 1; finished 07:12 PT)
+`blind_reconstruction_A.md` (md5 6de231a3…, 597 lines) and `code_blind_A/` (arxiv_search.py and quadform_check.py with outputs;
+evidence only). The reading record is §1; no forbidden file was opened.
+
+**Verdicts:**
+- Z2: VALID, with its own proof, for every m ≥ 2 and both cutoffs (the cube with L ∈ ℕ, the ball with real L ≥ 1).
+- Z3: VALID for outer probability (it does not claim measurability), at speed L² for m = 2 and L^{m/(m−1)} for m ≥ 3.
+- Z1: VALID by citation (NS16 Theorem 1 with Appendix C.2, and Theorem 3; its own tameness check for the ball).
+- Z4: NEW AS FAR AS WE CAN TELL for Z2 and Z3; Z1 is KNOWN (NS16).
+
+**Its route:** no covariance is ever summed.
+- The sharp cut-off is sandwiched between smooth majorants and minorants, with Poisson summation (Lemma 4.1).
+- A finite-range decomposition puts the sharp cut-off into a remainder that is controlled by exact Fourier diagonalization
+  (Lemma 6.2).
+- A deterministic bound from the degree controls the components that meet the grid hyperplanes (Lemma 3.1).
+- The rest: flow stability, quasi-components, minimal faces, joint tails of face counts (Proposition 5.1), the summation lemma
+  (Kostlan Lemma 7.1(i), reproved) and Hoeffding over colourings.
+
+**Weak points it lists:**
+- the NS16 mean bound;
+- measurability for cubes in tori, which is extended without proof (the audit's F1 fix settles it);
+- Proposition 5.1;
+- the parameter order through Lemma 6.1(d);
+- non-effective constants.
+
+## Coordinator verdict (2026-12-21 07:14 PT)
+**VERIFIED: Theorem A (upper tail at speed L, every m ≥ 2, cube and ball cutoffs) and Theorem B (components of diameter ≥ δ/L at
+speed L² for m = 2 and L^{m/(m−1)} for m ≥ 3).**
+
+**Both checks pass:**
+- Hostile audit: VALID WITH FIXES (F1, a measurability step in Theorem B; W1 and W2, sheet text; C1–C4, cosmetic).
+- Blind (level 1): Z1–Z3 VALID with its own proofs and its own route; Z4 NEW AS FAR AS WE CAN TELL.
+- The constructor, the audit (nine searches) and the blind (15 arXiv queries and 3 web searches) agree on novelty.
+
+**Records:**
+- N095 sheet item (14), the next free number (the constructor proposed (11)). It is the constructor's §14 text in the notation of
+  item (13), with W1 ("with C independent of L"), the sentence "With (13), the count concentrates at speed L in both directions",
+  and the optional "(whose hypotheses hold for both cutoffs)".
+- Proof in brief: the constructor's text, plus the audit's F1 measurability argument (N^{≥δ} is upper semicontinuous on the open
+  full-measure set where 0 is a regular value) and one sentence on the blind's route.
+- Credit: the constructor's text, unchanged.
+- W2: the header paragraph and the Answer box, merged with item (13).
+- "Still open": the upper tail at the natural speed L^m, with its reduction to a torus analogue of Lemma U.
+- Audit line, and `problems.yaml`.
+
+**Not recorded:** B⁺ (speed L^m for m ≥ 3, conditional on U_T^{(k)}).
+
+The constructor's version 2 (F1, C1–C3, W1; requested 07:11 PT) will be confirmed by the auditor. The record does not depend on it.

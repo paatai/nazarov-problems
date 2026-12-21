@@ -1,0 +1,29 @@
+QUERY all:"nodal components" AND all:trigonometric : 0 results
+QUERY all:"nodal components" AND all:concentration : 3 results
+   2012.10302v1 2020 Concentration for nodal component count of Gaussian Laplace eigenfunctions
+   1604.00638v2 2016 The Number of Nodal Components of Arithmetic Random Waves
+   1711.05009v3 2017 Quasi-independence for nodal lines
+QUERY all:"nodal domains" AND all:"exponential concentration" : 1 results
+   0706.2409v1 2007 On the Number of Nodal Domains of Random Spherical Harmonics
+QUERY all:"number of nodal" AND all:"upper tail" : 0 results
+QUERY all:"nodal set" AND all:"random trigonometric polynomials" AND all:torus : 0 results
+QUERY all:"connected components" AND all:"zero set" AND all:"trigonometric polynomials" : 0 results
+QUERY all:"Nazarov-Sodin" AND all:concentration : 2 results
+   2012.10302v1 2020 Concentration for nodal component count of Gaussian Laplace eigenfunctions
+   0807.0080v1 2008 Concentration inequalities for $s$-concave measures of dilations of Borel sets and applications
+QUERY all:"Nazarov" AND all:"Sodin" AND all:"large deviations" : 0 results
+QUERY all:"nodal" AND all:"band-limited" AND all:concentration : 1 results
+   2102.11689v2 2021 Expected nodal volume for non-Gaussian random band-limited functions
+QUERY all:"random band-limited functions" AND all:"nodal" : 5 results
+   1606.05766v2 2016 Volume distribution of nodal domains of random band-limited functions
+   1910.10784v1 2019 Direction distribution for nodal components of random band-limited functions on surfaces
+   2102.11689v2 2021 Expected nodal volume for non-Gaussian random band-limited functions
+   1510.08500v2 2015 Topologies of nodal sets of random band limited functions
+   1312.7858v2 2013 Topologies of nodal sets of random band limited functions
+QUERY all:"exponential concentration" AND all:"zero set" AND all:"Gaussian" : 0 results
+QUERY all:"concentration" AND all:"number of nodal domains" AND all:"random" : 1 results
+   0706.2409v1 2007 On the Number of Nodal Domains of Random Spherical Harmonics
+QUERY all:"upper tail" AND all:"nodal domains" : 0 results
+QUERY all:"deviation" AND all:"nodal components" AND all:"Gaussian fields" : 0 results
+QUERY all:"stretched exponential" AND all:"nodal" : 1 results
+   1409.3738v2 2014 Beyond the Power Law: Uncovering Stylized Facts in Interbank Networks
