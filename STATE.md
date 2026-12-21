@@ -14,8 +14,8 @@ Log: PROGRESS.md section "Continuation run"; literature log `catalog/recheck/LOG
 Build PDFs with `TZ=America/Los_Angeles` set: the machine clock is UTC, and LaTeX's \today (the "Status as of" line) would
 otherwise show the next day in the evening. Write all dates and times in Pacific time.
 
-Status at 2026-12-21 00:55 PT:
-- Disks: 46 yellow, 43 green, 72 half, 76 red. At the start of the run they were 43, 42, 65, 87.
+Status at 2026-12-21 01:35 PT:
+- Disks: 46 yellow, 43 green, 73 half, 75 red. At the start of the run they were 43, 42, 65, 87.
 - Literature: N044, N079, N177 found solved (preprints, each checked independently in full).
 - Verified this run (hostile audit + blind reconstruction; recorded on the sheets, in problems.yaml and in each AUDIT.md):
   - N100, red → half: a localization of Tolsa's theorem (`targets/lin-boundary-uniqueness/`).
@@ -40,24 +40,30 @@ Status at 2026-12-21 00:55 PT:
       iff sup A(j)/j < ∞ (for A(j)/j bounded or tending to ∞).
     - N143: an exact Chebyshev formula for polynomials in a fixed class, and two-sided Bernstein-degree bounds. This
       answers the question under its two natural normalizations; the result is elementary.
-    - N144 is pending: the hostile auditor is adjudicating the blind's objection to NSV Theorem B (floor vs ceiling degree)
-      for the product rule.
+  - N144, red → half (2026-12-21 01:30 PT; `targets/bang-degree/`): a derivative rule, and a product rule for the Bang
+    degree computed from ⌈log(1/‖f‖)⌉ in every regular class and for 𝔫_f itself (linear) in the Cauchy classes. Open: the
+    floor-degree product rule in general, sums and quotients. NSV's printed proof of Theorem B treats log(1/‖f‖) as an
+    integer (both checks); the N143 sheet now says so, and N145 points to it (no N145 result uses Theorems A or B).
   - N225 Q2, red → half (2026-12-21 00:57 PT; `targets/plane-wave-variance/`): for the random plane wave, for every γ > 0,
     P(|N(R) − m_R| > εR²) ≤ C_γ exp(−c_γ ε^{3+γ} R) and Var N(R) ≤ C_γ R^{10/3+γ}, improving ε^{16} (Priya, AIHP 2026)
     and R^{7/2} (BMM25) at the nodal level. Transplant of the verified N087 proof (recorded_commit e42cac5a).
 - In flight:
   - Sixth pass (`targets/SIXTH_PASS_CANDIDATES.md`, launched 2026-12-21 00:31 PT), four constructors:
-    - N067(b), tails of M at a typical maximum (bc-c9c35db9, `targets/maxima-basin-tails/`);
+    - N067(b), tails of M at a typical maximum (bc-c9c35db9, `targets/maxima-basin-tails/`): claim under review, hostile
+      audit A bc-9942a56a and blind A bc-1392fc9b;
     - N095(b), the Kostlan lower tail at speed n^{m/2} (bc-a53d650e, `targets/kostlan-lower-tail/`);
-    - N047, the maximum principle on round spheres for 1 < s < 2 (bc-5bbed882, `targets/riesz-sphere/`);
+    - N047, the maximum principle on round spheres for 1 < s < 2 (bc-5bbed882, `targets/riesz-sphere/`): claim under review,
+      hostile audit A bc-b4be13c2 and blind A bc-fc189656;
     - N094 follow-up, the trigonometric ensemble on T^m (bc-644584fa, `targets/trig-variance/`).
   - Ranks 4 and 5 (grade B; told to report a precise obstruction if no new idea), launched 2026-12-21 00:55 PT:
     - N196, the tricosm and hexacosm groups (bc-4d58070e, `targets/fiid-matchings/constructor_D.md`);
-    - N180, the C^{1,α} threshold (bc-778eef81, `targets/nonsmooth-decay/constructor_B.md`).
+    - N180, the C^{1,α} threshold (bc-778eef81, `targets/nonsmooth-decay/constructor_B.md`): claim under review, hostile
+      audit B bc-f579f63e and blind B bc-47166326.
   - N116 constructor G (bc-6be64b4e, `targets/barker-larman-planar/constructor_G.md`), launched 2026-12-21 00:55 PT, on the hypothesis
     (H_F) of constructor F: a right inverse near the certified body, which would give an exact counterexample.
-  - N162 paper revision 2 written (new §8; 20 pp.). Paper audit 3: PASS WITH MINOR REVISIONS (scope wording R1–R6, one
-    unproved sentence). Paper audit 4 (bc-1fd6cbe1) running; one revision will apply both. The paper's STATUS is "revision 2, paper audit pending" until both pass.
+  - N162 paper: revision 3.2 as amended (20 pp.; new Remark 8.9(4), blind T1 VALID: a Key Lemma with constants independent
+    of K fails for every τ < 1). Paper audit 4 CONFIRMED it (01:26 PT); paper audit 3 (bc-eab44888) is confirming. Then
+    `paper/leja-complex/STATUS.md` is marked FINAL.
   - Late confirmations of the constructor v2 files for N162 and N095: both CONFIRMED (N095 credit sentence corrected on the sheet).
   - N196 constructor C VERIFIED (hostile audit C + blind C; fixes F1–F7, F4 = lamplighters need B ≠ 1): all 17 wallpaper
     groups, the (Z/2)²-quotient criterion, the nilpotent dichotomy and odd-coset contraction. Sheet item (4) recorded; stays half.
@@ -65,9 +71,8 @@ Status at 2026-12-21 00:55 PT:
   - N052 constructor A VERIFIED (hostile audit A: no error or gap, fixes F1–F7 editorial; blind A: all VALID) → recorded above.
   - N225 Q2 constructor A VERIFIED (hostile audit A: VALID WITH FIXES, M1 measurability wording; blind A: W1–W6 VALID)
     → recorded above.
-  - Bang degree: N145 and N143 VERIFIED → recorded above. N144: the derivative rule passes both checks. For the product rule,
-    the blind reconstructs only the Cauchy-class and ceiling-degree versions; the adjudication by the hostile auditor
-    (bc-c4c28f54) is running.
+  - Bang degree: N145, N143 and N144 VERIFIED → recorded above. For N144 the hostile auditor's adjudication (bc-c4c28f54)
+    agreed with the blind: the floor-degree product rule is open, and the ceiling and Cauchy forms are recorded.
   - N116 constructor F (bc-ced3458f) was stopped at 00:46 PT by an automated content filter (a false positive). Its partial
     report is committed (72887334): F1 (Newton's method in analytic scales with multiplicative width loss) and F2 are proved,
     F3 (an exact counterexample) is conditional on (H_F), and F4 (ellipse rigidity) is elementary. There is no sheet change;

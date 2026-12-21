@@ -1379,3 +1379,15 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   - Leja revision 3.2 amended in place (a further commit): ε₂ ≪ 1 (an L = 2 gap found by the reviser), "can fail", and
     the level index renamed to ℓ. Both paper auditors were asked to confirm.
 
+- 2026-12-21 01:35 PT — **N144 VERIFIED (partial): red → half** (disks 46/43/73/75; commit 26e6b600). The hostile auditor's
+  adjudication (bc-c4c28f54) agrees with blind A: NSV's proof of Theorem B (Claim 4.10) treats log(1/‖f‖) as an integer,
+  and its intermediate bound fails for f = 0.99e^{−2}(1 + x + x²/2), A ≡ 1/e. So Proposition 5.4 as stated (floor degree,
+  constant depending only on γ) is open.
+  - Recorded: the derivative rule; the product rule fg ∈ C_{2A} for the ceiling degree in every regular class; the linear
+    floor-degree rule in the Cauchy classes (C = 13C_1).
+  - Not recorded (hostile audit only): the K_A comparison, the j log(j+e) bullet, the (1 + 1/j)A variant.
+  - N143's remark on Theorem B was replaced by the adjudicated wording (the Theorem A point is attributed to one check). N145
+    gets a pointer to it; no N145 result uses Theorems A or B.
+- 2026-12-21 01:35 PT — Leja paper: audit 4 CONFIRMED revision 3.2 as amended (`AUDIT_paper_4.md`, "Round 3.2 confirmation",
+  md5 daba61ab…; commit a35f3a4a). It reproduces the L = 2 failure without ε₂ ≪ 1, and nothing else changed. Its optional O3
+  is deferred unless audit 3 requires changes. Awaiting audit 3 (bc-eab44888).
