@@ -14,7 +14,7 @@ Log: PROGRESS.md section "Continuation run"; literature log `catalog/recheck/LOG
 Build PDFs with `TZ=America/Los_Angeles` set: the machine clock is UTC, and LaTeX's \today (the "Status as of" line) would
 otherwise show the next day in the evening. Write all dates and times in Pacific time.
 
-Status at 2026-12-21 10:36 PT:
+Status at 2026-12-21 10:43 PT:
 - Disks: 46 yellow, 43 green, 74 half, 74 red. At the start of the run they were 43, 42, 65, 87.
 - Literature: N044, N079, N177 found solved (preprints, each checked independently in full).
 - Verified this run (hostile audit + blind reconstruction; recorded on the sheets, in problems.yaml and in each AUDIT.md):
@@ -122,6 +122,11 @@ Status at 2026-12-21 10:36 PT:
     Question 1.5 for these groups). One-step phase switches spliced (Lemmas S, Sp, G, Proposition C), helical columns (Theorems
     H, K), odd columns (B‴ with Gallai's lemma; Theorem O). Borel open for e.g. {t^{±1}, (e₁t)^{±1}}. Hostile audit A (F1 scope,
     F2–F4) and blinds A (level 1: (a), first sentence of (b)) and B (level 2: the rest of (b), (c)) all passed.
+  - N225 long-range variance order, half (stronger) (2026-12-21 10:43 PT; `targets/longrange-variance-order/`, recorded_commit
+    d3960dc8, item (9)): F = q∗W, K regularly varying with index α ∈ (0, 2), every d ≥ 2: Var N_⋆(R) ≥ cR^{2d−α}L(R) at every level
+    with a sign-definite one-sided Dini derivative of ν_⋆ (positive-measure sets in every half-line); ≍ with BMM25 Theorem 4 +
+    Karamata; example R^{3d−2β}. First moments only (HCR + sensitivity). Expected; new for ℝ^d, d ≥ 3; lattice analogue MM25
+    (arXiv:2501.14707 Thms 1.4, 1.10); planar case essentially BMM22. Hostile audit A (F1–F3) and blind A (P1–P6 VALID) passed.
   - N095 long-range fields, half (stronger) (2026-12-21 09:57 PT; `targets/longrange-lower-tail/`, recorded_commit 2bfe4313,
     item (20)): F = q*W, |∂^αq| ≤ A(1+|x|)^{−β} (|α| ≤ 3), m/2 < β ≤ m: lower tail at speed R^{2β−m} (R^m/log²R for β = m) in every
     dimension and at every level, exact when q ≥ a(1+|x|)^{−β}; spectral version for p ≍ |λ|^{2β−2m} near 0; {N = 0} within log R.
@@ -376,7 +381,8 @@ Status at 2026-12-21 10:36 PT:
         Audit DONE 10:35 PT (md5 9b859739…, 514 lines): VALID WITH FIXES — no gap; (a) for all R ≥ R_0; F1 credit: McAuley–Muirhead
         arXiv:2501.14707 (lattice GFF, every d ≥ 3, exact order R^{d+2}; lattice lower bounds), so "new for fields on ℝ^d, d ≥ 3;
         expected; lattice analogue known"; F2 Prop 7.2(i) "every k ≥ 1" → "2k > d − β"; F3 sheet normalisation (2R)^{−d}, drop
-        "generic". Waiting for blind A.
+        "generic". Blind A DONE 10:40 PT (md5 22a46af1…, 513 lines): P1–P6 VALID (own routes), P7 VALID for fields on ℝ^d,
+        INVALID "for any field" (MM25). VERIFIED 10:43 PT → N225 item (9) (commit d3960dc8). TARGET CLOSED.
   - Tenth pass: planner (bc-f4d8a3a0) DONE 07:52 PT, `targets/TENTH_PASS_CANDIDATES.md` (md5 08189515…, 377 lines; committed): three
     candidates, not five; the long-range lower-tail speed is deferred until `ns09-lower-tail` reports. Constructors launched 07:59 PT,
     due about 11:15 PT:

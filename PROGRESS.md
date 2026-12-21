@@ -1989,3 +1989,22 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
     never claimed it.
   - Sheet: N196 item (8); header, Answer box, (4)(a), (5)(d), (7)(c) and its proof, credit and Still open updated (commit
     90897b68). N196 stays half.
+- 2026-12-21 10:43 PT — **N225: variance of order R^(2d−α) for long-range white-noise fields in every dimension, verified (N225 item (9)).**
+  - Result: for F = q∗W on ℝ^d, d ≥ 2, with q and three derivatives decaying like |x|^(−β), β > d/2, and covariance regularly varying
+    with index α ∈ (0, 2), the number of level-set or excursion-set components in a cube of side 2R has variance at least
+    cR^(2d−α)L(R) at every level where the mean component density has a non-zero one-sided Dini derivative; such levels form sets of
+    positive measure in every half-line. With the upper bound of Beliaev–McAuley–Muirhead this is the exact order; for
+    q = (1+|x|²)^(−β/2), d/2 < β < d/2 + 1, the variance is of order R^(3d−2β).
+  - Method: shift the level by an almost constant Cameron–Martin vector at scale κR, and compare first moments only (the
+    Hammersley–Chapman–Robbins form of the Cameron–Martin bound plus a sensitivity bound for the count under deterministic
+    perturbations); no second moments of critical points.
+  - Credit: expected, and stated as known by specialists, who cite only the planar case (Beliaev–McAuley–Muirhead 2022, which it
+    essentially recovers in the plane). For fields on ℝ^d, d ≥ 3, no written proof was found: new as far as we can tell. The lattice
+    analogue is proved: McAuley–Muirhead (arXiv:2501.14707) give the exact order R^(d+2) for the lattice Gaussian free field and a
+    lower bound for lattice fields with an independent i.i.d. component; the N225 credit for item (8) was corrected accordingly.
+    Open: α ≥ 2, the remaining levels (presumably including the nodal level), explicit levels in d ≥ 3.
+  - Hostile audit: valid with three fixes (the lattice credit, a false parenthetical, the sheet normalisation). Blind reconstruction:
+    every mathematical claim proved on its own route (regression on the low-frequency average, a tangency count for the mean); it
+    found the lattice paper independently.
+  - Sheet: N225 item (9), header sentence, Previous results clause, credit for (8), What remains, bibliography (commit d3960dc8).
+    N225 stays half.
