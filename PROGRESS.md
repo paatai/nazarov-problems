@@ -936,13 +936,13 @@ new PDF states that the proof was generated using Grok Bot using Grok Build. Wor
   version (P) (open item of the sheet), and the "only if" half of the sheet's local-characterization conjecture holds pointwise
   and on compact subintervals. Claims in `targets/factory-moments/constructor_B.md`; hostile audit (bc-d2dec446) and level-1 blind
   reconstruction (bc-ed386823) launched; constructor C (bc-1e268f7f) attacks sufficiency, endpoints and α ≥ 1.
-- 2026-12-20 19:40 PT — N196 (FIID perfect matchings): our sheet lists "non-bipartite Cayley graphs of Z² such as the triangular
+- 2026-12-20 19:30 PT — N196 (FIID perfect matchings): our sheet lists "non-bipartite Cayley graphs of Z² such as the triangular
   lattice" as open, but every Cayley graph Cay(Γ,S) containing a sub-Cayley graph Cay(⟨T⟩,T), T ⊆ S, with an FIID perfect matching
   inherits one (glue over cosets); with Timár's theorem this settles all Cayley graphs of Z^d, d ≥ 2. Claim in
   `targets/fiid-matchings/constructor_A.md`; hostile audit (bc-aca1ab91), blind reconstruction (bc-04d42338) and constructor B
   (bc-f0a8bb23: kagome lattice = (3,3,3) von Dyck group, virtually-Z^d groups, two-ended groups) launched.
-- 2026-12-20 19:45 PT — Planner (bc-9fb7ef42) launched to rank the next attack targets (`targets/FOURTH_PASS_CANDIDATES.md`).
-- 2026-12-20 19:55 PT — Prior art found for N186: the Lean archive [TT] cited by the issue #1 manuscript (the-omega-institute/
+- 2026-12-20 19:30 PT — Planner (bc-9fb7ef42) launched to rank the next attack targets (`targets/FOURTH_PASS_CANDIDATES.md`).
+- 2026-12-20 19:35 PT — Prior art found for N186: the Lean archive [TT] cited by the issue #1 manuscript (the-omega-institute/
   trureturing, committed 2026-10-12, automated, unrefereed, not compiled by us) states E_{p0} N^{β/2} = ∞ at a one-sided
   non-integer power singularity, for every non-integer β, pointwise. This anticipates our cusp results (item (3) of the sheet,
   and constructor B's Corollary 7) and, if correct, covers the open orders β ≥ 2. Constructor C asked to write a full proof;
