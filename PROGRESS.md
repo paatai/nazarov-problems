@@ -1528,3 +1528,8 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   tail at speed R, large components at speed R², and two-sided concentration at speed R; for Gevrey kernels, including
   finite-range fields, the upper tail at speed R^{1/𝔰} and large components at speed R^{2/𝔰}. Hostile audit A (bc-f5e9a055)
   and blind reconstruction A, level 1 (bc-e35ea72a), launched.
+- 2026-12-21 04:00 PT — Heartbeat: 12 workers running, none finished since the last entries. Checks (hostile audit + blind each):
+  N094 variance lower bound, N196 tricosm/hexacosm (constructor D), N095(b) Kostlan upper tail, N196 two-ended groups
+  (constructor E), N095(a) analytic upper tail. Constructors: N225 levels ℓ ≠ 0 (due 08:30 PT), N225 variance positivity for
+  white-noise fields (due 10:00 PT). Since the 03:05 PT heartbeat: four constructors received and sent to checks, and the
+  nonsmooth-decay paper (N180) became FINAL as revision 2.1.
