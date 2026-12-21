@@ -1467,3 +1467,6 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   rank 1, N094 Kostlan variance lower bound (bc-3bdd1a35, `targets/kostlan-variance-lower/`), and rank 4, N196
   two-ended groups with |Δ| even (bc-7815b580, `targets/fiid-matchings/constructor_E.md`). Rank 2 waits for the N095(b)
   lower-tail verdict; rank 3 for rank 1's big-bump lemma.
+- 2026-12-21 02:39 PT — **N095(b) lower tail VERIFIED** (hostile audit A bc-009f636f: no mathematical error, fixes F1–F3 on credit and
+  wording; blind A bc-6b665fa9: K0–K4 VALID). Recorded on the N095 sheet as item (8): Kostlan on S^m, every m ≥ 1, lower
+  tail at speed n^{m/2}, optimal along even n; Muirhead–Wigman credited. N095 stays half; disks unchanged. Commit 9f14c26c.

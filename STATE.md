@@ -14,7 +14,7 @@ Log: PROGRESS.md section "Continuation run"; literature log `catalog/recheck/LOG
 Build PDFs with `TZ=America/Los_Angeles` set: the machine clock is UTC, and LaTeX's \today (the "Status as of" line) would
 otherwise show the next day in the evening. Write all dates and times in Pacific time.
 
-Status at 2026-12-21 02:35 PT:
+Status at 2026-12-21 02:39 PT:
 - Disks: 46 yellow, 43 green, 73 half, 75 red. At the start of the run they were 43, 42, 65, 87.
 - Literature: N044, N079, N177 found solved (preprints, each checked independently in full).
 - Verified this run (hostile audit + blind reconstruction; recorded on the sheets, in problems.yaml and in each AUDIT.md):
@@ -62,10 +62,12 @@ Status at 2026-12-21 02:35 PT:
     blind A (B1–B7 VALID) both passed. Sharpness recorded 2026-12-21 02:29 PT (recorded_commit 3e1d172c) after the auditor
     adjudicated blind B6 (Theorem 7.1) as correct and complete: the best constant in this class is at least
     (1+ρ_m(s)²)^{1/2} for 1 < s < m, so it is of exact order (m−s)^{−1}.
+  - N095(b) lower tail, half+ (2026-12-21 02:39 PT; `targets/kostlan-lower-tail/`, recorded_commit 9f14c26c, item (8)): for Kostlan's
+    ensemble on S^m, every m ≥ 1, P{N(f_n) < (ν_BF−ε)vol(S^m)n^{m/2}} ≤ Ce^{−cn^{m/2}}, optimal along even n (previous
+    speed n^{m/(m+2)}, BMR20). Hostile audit A (no math error; credit fix F1 Muirhead–Wigman Prop. 3.5; F2) and blind A
+    (K0–K4 VALID, independent route for K1) both passed. The blind's odd-n Proposition 6.1 is not recorded (single check).
 - In flight:
   - Sixth pass (`targets/SIXTH_PASS_CANDIDATES.md`, launched 2026-12-21 00:31 PT), four constructors:
-    - N095(b), the Kostlan lower tail at speed n^{m/2} (bc-a53d650e, `targets/kostlan-lower-tail/`): claim under review,
-      hostile audit A bc-009f636f and blind A bc-6b665fa9;
     - N094 follow-up, the trigonometric ensemble on T^m (bc-644584fa, `targets/trig-variance/`): claim under review
       (Var N ≤ C_m L^m (1 + log L)^m for the NS16 cube cutoff, C_m L^{(3m−1)/2} for the ball cutoff), hostile audit A
       bc-102882b0 and blind A bc-88530cfb.
