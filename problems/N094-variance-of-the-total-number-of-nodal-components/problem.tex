@@ -35,8 +35,8 @@ no.~3, 205--278; arXiv:1507.02017, DOI~10.15407/mag12.03.205; \S1.5.2, remark af
 arXiv v1 PDF).\\
 \textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result: for Kostlan's ensemble on
-$\mathbb S^m$, $\operatorname{Var}N(f_n)\le C_m n^{m/2}=C_mL^m$ for all $m\ge2$ and $n\ge1$, the upper half of the natural
-guess; the same bound holds for nodal domains; for random trigonometric polynomials on $\mathbb T^m$, $m\ge2$,
+$\mathbb S^m$, $c_mn^{m/2}\le\operatorname{Var}N(f_n)\le C_m n^{m/2}$ for all $m\ge2$ and large $n$, so $\operatorname{Var}N(f_n)\asymp L^m$, the natural
+guess up to constants; the same holds for nodal domains; for random trigonometric polynomials on $\mathbb T^m$, $m\ge2$,
 $\operatorname{Var}N(f_L)\le C_mL^m(1+\log L)^m$ (degree at most $L$ in each variable) and $\operatorname{Var}N(f_L)\le C_mL^{(3m-1)/2}$
 (frequencies in the ball $|k|\le L$) --- see the section \emph{Our progress} below.
 
@@ -101,8 +101,8 @@ on compact manifolds.
 \end{itemize}
 
 \section{Our progress}
-verified (passed hostile audit and blind reconstruction) --- partial results (upper bounds for Kostlan's ensemble and for
-trigonometric ensembles).
+verified (passed hostile audit and blind reconstruction) --- partial results (the order of the variance for Kostlan's ensemble;
+upper bounds for trigonometric ensembles).
 
 \begin{quote}
 \textbf{Partial result; the problem remains open.}
@@ -110,13 +110,15 @@ trigonometric ensembles).
 Let $f_n$ be Kostlan's ensemble of homogeneous polynomials of degree $n$ on $\mathbb S^m$, $m\ge2$ (so $L=\sqrt n$), and let
 $N(f_n)$ be the number of connected components of $Z(f_n)$.
 \begin{itemize}
-\item[(1)] \emph{Volume-order upper bound.} $\operatorname{Var}N(f_n)\le C_m\,n^{m/2}=C_mL^m$ for every $n\ge1$, with an
-effective constant $C_m$.
+\item[(1)] \emph{Volume order.} (a) $\operatorname{Var}N(f_n)\le C_m\,n^{m/2}=C_mL^m$ for every $n\ge1$, with an
+effective constant $C_m$. (b) $\operatorname{Var}N(f_n)\ge c_m\,n^{m/2}$ for every $n\ge n_0(m)$, with constants $c_m>0$ and $n_0(m)$
+that are not effective. Hence $\operatorname{Var}N(f_n)\asymp n^{m/2}=L^m$.
 \item[(2)] \emph{Nodal domains.} Almost surely the number of nodal domains of $f_n$ on $\mathbb S^m$ equals $N(f_n)+1$, so
 (1) also holds for the number of nodal domains.
 \end{itemize}
-Since $\E N(f_n)\asymp n^{m/2}$, (1) is the upper half of the natural guess $\operatorname{Var}N\asymp L^m$ for Kostlan's
-ensemble. The best bound derivable before was of order $n^m$ up to logarithms (Section~\ref{sec:prev}).
+Since $\E N(f_n)\asymp n^{m/2}$, (1) confirms the natural guess $\operatorname{Var}N\asymp L^m$ for Kostlan's ensemble, up to
+constants. The best bound derivable before was of order $n^m$ up to logarithms (Section~\ref{sec:prev}), and no lower bound was
+stated for Kostlan's ensemble (see the credit below for $m=2$).
 
 \smallskip
 \noindent Let $f_L(x)=D^{-1/2}\big(\xi_0+\sum_{k\in\Lambda_L^+}\sqrt2\,(\xi_k\cos k\cdot x+\eta_k\sin k\cdot x)\big)$ on
@@ -147,6 +149,20 @@ pairs are handled through $f_n(-u)=(-1)^nf_n(u)$.
 \item \emph{The near diagonal.} A time-integral lemma that uses only the second-smallest eigenvalue of the conditional
 covariance makes the near-diagonal singularity integrable in every dimension. It replaces the Minkowski step of N096, which
 works only for $m=2$.
+\item \emph{The lower bound} (1)(b). Choose about $n^{m/2}$ centres $c_j$, pairwise separated in projective distance by a large
+multiple of $n^{-1/2}$, and write $f_n=g+\frac12\sum_j\xi_jK_{c_j}$ in distribution, where $K_c(x)=(c\cdot x)^n$, the $\xi_j$ are i.i.d.\
+$N(0,1)$ and $g$ is an independent Gaussian field; this is possible because the Gram matrix of the $K_{c_j}$ has norm at most $2$
+(Gershgorin, with the antipodes $-c_j$ taken into account). The first-order Hoeffding projection gives
+$\operatorname{Var}N\ge\sum_j\operatorname{Var}\Psi_j(\xi_j)$, $\Psi_j(t)=\E[N\mid\xi_j=t]$, so it suffices to show
+$\Psi_j(t)\le\E N-1$ for $t$ in a fixed interval, uniformly in $j$ and $n$. A bump of large height $t$ is cut off outside the two
+antipodal caps of radius about $\sqrt{2\log t}\,n^{-1/2}$ around $\pm c_j$ and switched back on along a path. A deterministic
+accounting inequality bounds the change of $N$ along the path by the crossings of the discriminant, and first-moment Kac--Rice
+bounds make their expected number of the order of the boundary of the caps. In the caps the bump dominates, so the components
+that the field would have there without it, about $\nu_{BF}$ times the volume of the caps in the scale $n^{-1/2}$, disappear (the
+Nazarov--Sodin local count and the Bargmann--Fock coupling used for the lower tail in problem N095). Our blind reconstruction gives a second proof. It conditions on
+the background field. With probability of order $\delta$ the background has a non-degenerate local minimum with value in a window
+of width $\delta$ near a site, and moving the bump at that site then creates or removes exactly one small oval and its antipodal
+copy. Every other event costs $O(\delta^2)$, by a two-point Kac--Rice bound with a two-point non-degeneracy uniform in $n$.
 \item \emph{On the torus} (item (3)), the regular part of the discriminant has one singular zero, so the jump is at most $1$. The
 two-point covariance of $(f_L,\nabla f_L)$ has full rank off the diagonal for every $L\ge2$. Quantitatively, uniformly in $L$ and in the
 rescaled distance $|w|=L\cdot\mathrm{dist}$, the second-smallest eigenvalue of the normalized conditional covariance is at least
@@ -172,6 +188,15 @@ dimension.
 limit theorems on manifolds.
 \item The new ingredients are the jump bound in every dimension and Morse index, the null singular discriminant, and the
 explicit two-point non-degeneracy of the Kostlan field, uniform in $n$.
+\item The lower bound (1)(b) is new as far as we can tell for the order $n^{m/2}$, in every dimension $m\ge2$, and for any power of $n$
+when $m\ge3$. For $m=2$, the lower bound $\operatorname{Var}N\ge L^\sigma$ of \cite{NS20} does not apply as stated, because the Kostlan
+kernel does not decay at antipodal points, but its treatment of the antipodally symmetric case of spherical harmonics
+\cite[\S13]{NS20} probably adapts to Kostlan's ensemble and gives $\operatorname{Var}N(f_n)\ge n^\sigma$ for a small $\sigma>0$ (an
+assessment of our blind reconstruction, not written out). The mechanism of the first proof, a large local perturbation that removes
+a number of components proportional to its volume at a cost proportional to its boundary, is that of the positivity proof of
+Beliaev--McAuley--Muirhead \cite[Theorem~1.3]{BMM24} for $q*W$ with $\int q>0$, which covers the Euclidean Bargmann--Fock field;
+the second proof uses the ``blinking circles'' of \cite{NS20}. New are the exact decomposition into independent bumps on the
+sphere, the deterministic accounting inequality with its Kac--Rice bounds uniform in $n$, and the reduction to one bump.
 \item Item (3): we found no variance bound with a power saving for the component count of the trigonometric ensemble of \cite{NS16}
 or of the ball cutoff on $\mathbb T^m$, $m\ge2$, stated in or derivable from the literature (only $o(L^{2m})$; see
 Section~\ref{sec:prev}). Power savings derivable from the literature exist only for arithmetic random waves on $\mathbb T^d$, $d\ge5$, a
@@ -183,11 +208,11 @@ along the coordinate axes, where the cube kernel decays only like $1/|w|$), and 
 
 \noindent\emph{What remains.}
 \begin{itemize}
-\item The matching lower bound $\operatorname{Var}N(f_n)\gtrsim n^{m/2}$. The lower bound of \cite{NS20} does not apply as
-stated, because the Kostlan kernel does not decay at antipodal points.
-\item An asymptotic formula.
-\item Spherical harmonics; for trigonometric polynomials, removing $(\log L)^m$ (cube), closing $L^{(3m-1)/2}$ versus $L^m$ (ball), and
-lower bounds.
+\item An asymptotic formula for Kostlan's ensemble, i.e.\ the existence of $\lim_n n^{-m/2}\operatorname{Var}N(f_n)$, and a central
+limit theorem; effective constants in (1)(b).
+\item Lower bounds for long-range ensembles: the order of $\operatorname{Var}N$ for spherical harmonics (only $L^\sigma$ is known
+\cite{NS20}; the first step of the proof of (1)(b), the decomposition into many independent bumps, fails there).
+\item For trigonometric polynomials: removing $(\log L)^m$ (cube), closing $L^{(3m-1)/2}$ versus $L^m$ (ball), and lower bounds.
 \end{itemize}
 
 \noindent\emph{Numerics (evidence only).} Monte Carlo gives $\operatorname{Var}N/n\approx0.35$--$0.40$ on $\mathbb S^2$ for
@@ -196,8 +221,8 @@ $\operatorname{Var}N/L^2\approx0.13$--$0.16$ for the cube and $\approx0.09$--$0.
 
 The proofs in this section were generated using Grok Bot using Grok Build.
 
-\noindent Audit record: \texttt{targets/kostlan-variance/AUDIT.md} (hostile audit and blind reconstruction, December 2026); item (3):
-\texttt{targets/trig-variance/AUDIT.md}.
+\noindent Audit record: \texttt{targets/kostlan-variance/AUDIT.md} (hostile audit and blind reconstruction, December 2026); item (1)(b):
+\texttt{targets/kostlan-variance-lower/AUDIT.md}; item (3): \texttt{targets/trig-variance/AUDIT.md}.
 
 \begin{thebibliography}{99}
 \bibitem{NS16} F.~Nazarov, M.~Sodin, \emph{Asymptotic laws for the spatial distribution and the number of connected

@@ -52,3 +52,42 @@ components) is credited to BMM24's positivity proof, which needs ∫q > 0, stabi
 - Numerics (independent exact sampler on 𝕊², n = 400 and 900): no violation of the accounting inequality in 9000 checks;
   Ψ(t) ≤ E N − 1 at T = 10⁸ by 7.6–11.6 standard errors.
 - Fixes F1–F4 and R1–R3 sent to the constructor (bc-3bdd1a35) for version 2 (about 04:16 PT); blind reconstruction A still running.
+
+## Blind reconstruction A (bc-e62fdc82; level 1; final 2026-12-21 04:17 PT)
+`blind_reconstruction_A.md` (md5 001fe9ca…, 486 lines) and `code_blind_A/`, from `blind_statements_A.md` (claims L1–L3). Reading
+record: the brief, ROLES.md, the N094 and N096 sheets, `targets/kostlan-variance/` (AUDIT.md and constructor §§2–10), a keyword
+search of `targets/kostlan-lower-tail/AUDIT.md`; no forbidden file opened.
+- **L1 (Var N(f_n) ≥ c_m n^{m/2}, m ≥ 2): VALID, own proof by a different route.** About n^{m/2} sites separated in projective
+  distance; an exact split X = X₁ + δ Σ ζ_j Y(p_j); Var N ≥ ½ Σ_i E[(E[N(X) − N(X^{(i)}) | X₁, ζ_i, ζ_i′])²] by Hoeffding
+  projections conditional on the background X₁ (this defeats the symmetry f ↦ −f). With probability of order δ the background has a
+  non-degenerate local minimum near p_i with value in a window of width about δ; moving ζ_i then crosses the regular discriminant
+  once, at an index-0 point, and N jumps by exactly ±2 (one oval and its antipodal copy; verified [KV] Lemma 3.5′). Every other
+  crossing costs O(δ²) (two-point Kac–Rice with a new two-point determinant bound uniform in n, Lemma C) or a factor e^{−cR²}.
+  Constants depend only on m and are not effective.
+- **L2 (nodal domains = N + 1): VALID** (Alexander duality with ℤ/2 coefficients).
+- **L3 (novelty): split.** For the order n^{m/2} in every m ≥ 2, and for any power when m ≥ 3: NEW AS FAR AS WE CAN TELL. For
+  m = 2, a small power n^σ is "known up to a routine adaptation": NS20's theorem does not apply as stated (the Kostlan kernel does
+  not decay at antipodal points), but its §13 (spherical harmonics, antipodal pairs) should adapt to Kostlan, with blinking circles
+  kept in antipodal pairs because Faber–Krahn is unavailable. This is the reconstructor's judgement from NS20's outline, not a
+  written adaptation.
+- Weakest points listed: Kac–Rice with marks and path-functional weights (theorem numbers of Azaïs–Wschebor cited from memory);
+  non-effective constants; the index-0 jump read from the proof of [KV] Lemma 3.5′; a compressed genericity claim; the m = 2
+  literature judgement.
+- Numerics (evidence only): [KV] Lemma 6.1's closed form matches a direct covariance determinant (relative error 6·10⁻¹¹); the
+  two-point determinant at projective distance ≥ r is bounded below uniformly in n; Monte Carlo on 𝕊²: Var N/n ≈ 0.37–0.40 for
+  8 ≤ n ≤ 256.
+
+## Coordinator verdict (2026-12-21 04:19 PT)
+**VERIFIED: Theorem 1 (Var N(f_n) ≥ c_m n^{m/2} for n ≥ n₀(m), every m ≥ 2, ineffective constants) and the same for nodal
+domains.** The hostile audit rates Theorem 1 VALID (its fixes F1–F4 touch a restated hypothesis, a clause of Theorem 3 that
+Theorem 1 does not use, remarks and a ledger row; they are being applied in version 2), and the blind reconstruction proves L1
+and L2 independently by a different route. With the verified upper bound (`targets/kostlan-variance/`), Var N(f_n) ≍ n^{m/2}
+for Kostlan's ensemble on 𝕊^m, every m ≥ 2: the natural guess of the problem, up to constants.
+- Also verified (hostile audit only, as part of the same proof): Theorem 2 (big-bump lemma); Theorem 3 and Proposition 4 with
+  fix F2.
+- Credit on the sheet: new for the order n^{m/2} (every m ≥ 2) and for any power when m ≥ 3. For m = 2, a weaker bound n^σ is
+  probably within reach of NS20 §13 (our blind's assessment, not written out). The mechanism is that of Beliaev–McAuley–Muirhead's
+  positivity proof (BMM24, Theorem 1.3), which covers the Euclidean Bargmann–Fock field; the blind's proof uses NS20's blinking
+  circles. Constants are ineffective; none is quoted.
+- Sheet N094 and `problems.yaml` updated; the disk stays half (the problem asks about all tame ensembles; spherical harmonics and
+  the trigonometric lower bound remain open).
