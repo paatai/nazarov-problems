@@ -1601,3 +1601,8 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   m ≥ 3 — the lower tail at the optimal speed R^m for q*W (bc-b8c20a3b, `targets/rm-lower-tail/`) and the upper tail at speed
   R for Bargmann–Fock and analytic kernels (bc-5f99e869, `targets/rm-upper-tail/`) — and a planner for further targets
   (bc-83e49025, `targets/EIGHTH_PASS_CANDIDATES.md`).
+- 2026-12-21 05:14 PT — N225 positivity (`targets/whitenoise-variance-lower/`, rank 3): hostile audit A (bc-f66ed789) FINAL, no fatal error.
+  Theorem A and Corollary B VALID WITH FIXES (F1: a citation-scope fix, BMM25 Lemma 1 is proved only for C² functions); seven
+  optional precision items. Novelty: ∫q = 0 NEW AS FAR AS WE CAN TELL; ∫q ≠ 0 known for β > 9d (BMM24) and partially known in
+  d = 2 (BMM22), new otherwise. Fixes sent to the constructor (bc-a860b72b) for version 2; the verdict waits for blind A
+  (bc-2d359117).

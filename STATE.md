@@ -138,6 +138,14 @@ Status at 2026-12-21 02:58 PT:
       Blind A FINAL 04:26 PT: Y1–Y4 VALID (Gevrey route at 𝔰 = 1 also re-proves Y1, Y2), Y5 NEW AS FAR AS WE CAN TELL. Hostile audit
       A FINAL 04:38 PT: VALID WITH FIXES (F1–F4). VERIFIED 04:40 PT → recorded above (item (9)). Constructor version 2 DONE 04:42 PT
       (md5 4a92c13e…, 769 lines), CONFIRMED by the auditor 04:45 PT; target closed;
+    - rank 3, N225 Q2 / BMM25 Question 1: Var N(R) ≥ cR^d for q*W without ∫q > 0 and with β₀ < 9d, by rank 1's
+      big-bump route on white-noise blocks (bc-a860b72b, `targets/whitenoise-variance-lower/`, launched about 03:33 PT): constructor A
+      DONE 04:22 PT, PROVED — Theorem A (Var N ≥ cR^d for q*W, q ∈ C³, decay β > d for |α| ≤ 3, no condition on ∫q, every level,
+      both counts, cubes; plane-wave bump + tangency count), Corollary B (σ² > 0 in BMM25 Theorem 3, decay for |α| ≤ 4; answers BMM25
+      Question 1 for this class); balls conditional. Hostile audit A bc-f66ed789 and blind A (level 1, claims P1–P3) bc-2d359117
+      launched about 04:24 PT. Hostile audit A FINAL 05:13 PT: Theorem A, Corollary B VALID WITH FIXES (F1, citation scope);
+      novelty: ∫q = 0 NEW; ∫q ≠ 0 known for β > 9d (BMM24), partially known in d = 2 (BMM22), new otherwise. F1 and R1–R7 sent to
+      the constructor for version 2; blind A running;
   - Eighth pass (launched 2026-12-21 05:04 PT after the seventh-pass list was used up):
     - N095(a) lower tail at speed R^m for q*W on R^m, m ≥ 3 (Theorem A), optimality for Bargmann–Fock (Theorem B), levels ℓ ≠ 0
       (Theorem C, secondary); the seventh-pass note 5 transplant of the all-m Kostlan lower-tail machinery (bc-b8c20a3b,
@@ -145,12 +153,6 @@ Status at 2026-12-21 02:58 PT:
     - N095(a) upper tail in R^m, m ≥ 3: speed R for Bargmann–Fock and the analytic class, large components at speed R^{m/(m−1)}
       expected, via the face recursion of the Kostlan upper tail (bc-5f99e869, `targets/rm-upper-tail/`, due 08:30 PT);
     - eighth-pass planner (bc-83e49025, `targets/EIGHTH_PASS_CANDIDATES.md`, due 05:50 PT).
-    - rank 3, N225 Q2 / BMM25 Question 1: Var N(R) ≥ cR^d for q*W without ∫q > 0 and with β₀ < 9d, by rank 1's
-      big-bump route on white-noise blocks (bc-a860b72b, `targets/whitenoise-variance-lower/`, launched about 03:33 PT): constructor A
-      DONE 04:22 PT, PROVED — Theorem A (Var N ≥ cR^d for q*W, q ∈ C³, decay β > d for |α| ≤ 3, no condition on ∫q, every level,
-      both counts, cubes; plane-wave bump + tangency count), Corollary B (σ² > 0 in BMM25 Theorem 3, decay for |α| ≤ 4; answers BMM25
-      Question 1 for this class); balls conditional. Hostile audit A bc-f66ed789 and blind A (level 1, claims P1–P3) bc-2d359117
-      launched about 04:24 PT.
   - N095(b), odd-n optimality (claim K5): VERIFIED 2026-12-21 03:08 PT (hostile A2 bc-009f636f + blind B bc-7a5e5959) →
     recorded above.
   - Paper revision 2 of `paper/nonsmooth-decay/` (bc-807e24b9): DONE 2026-12-21 02:57 PT (25 pp.; main.tex md5 2b1badbd…, main.pdf
