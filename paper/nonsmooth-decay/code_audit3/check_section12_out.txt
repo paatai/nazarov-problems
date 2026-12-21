@@ -1,0 +1,31 @@
+== Part 1: Lemma 12.1 bounds (ratios must be <= 1) ==
+random cases: 22500 (A,P0,omega) triples; max ratios [m, w m', w^2 m''] = [1.     0.25   0.0962]
+identity checks (max rel. error): m' 4.3e-09 (difference of m), m'' 2.3e-09 (difference of m'), Q=I-m(I-P0) 2.8e-14, conj(m(w))=m(-w) 0.0e+00
+adversarial local search (n=2,3; maximize each ratio over symmetric A, P0 with ||P0||=g, omega=1):
+  gamma=0.5: max ratios [m, w m', w^2 m''] = [1.     0.1466 0.0406]
+  gamma=0.9: max ratios [m, w m', w^2 m''] = [1.     0.0372 0.0075]
+== Part 2: elementary sums in the proof of Lemma 12.2 ==
+max_t |t| * sum_j min(2^j, 2^-j t^-2) = 3.000000  (paper: <= 4)
+int min(2^(2j), 4 t^-2) dt / (8*2^j) for j=-5,0,7: [1. 1. 1.]  (paper: = 1)
+sup_s sum_(2^j|s|<=1) 8|s|2^j = 16.0000 (paper: <= 16);  sup_s sum_(2^j|s|>1) 4*2^-j/|s| = 7.9976 (paper: <= 8)
+segment check: min |r|/(|t|/2) over 100093 samples = 1.0146 (>= 1); min |t-s|/|s| = 1.0000 (> 1)
+== Part 3: Lemma 12.6, Hoelder constant vs C_sigma*M ==
+  |t-0.4|^0.3          p=2: sigma=0.3, M~1.030, Hoelder const~0.982, C_sigma*M=12.008, ratio=0.082 (<= 1)
+  |t-0.4|^0.3          p=4: sigma=0.3, M~0.669, Hoelder const~0.982, C_sigma*M=7.798, ratio=0.126 (<= 1)
+  |t-0.4|^0.7*sign     p=2: sigma=0.7, M~15.787, Hoelder const~1.231, C_sigma*M=97.920, ratio=0.013 (<= 1)
+  |t-0.4|^0.7*sign     p=4: sigma=0.7, M~1.454, Hoelder const~1.231, C_sigma*M=9.020, ratio=0.136 (<= 1)
+  Weierstrass th=0.5   p=2: sigma=0.5, M~634.475, Hoelder const~11.142, C_sigma*M=4966.944, ratio=0.002 (<= 1)
+  Weierstrass th=0.5   p=4: sigma=0.5, M~52.670, Hoelder const~11.142, C_sigma*M=412.324, ratio=0.027 (<= 1)
+== Part 4: Remark 12.10 recursion eta_{k+1} = 1/2 + alpha*eta_k ==
+  alpha=0.51: 4 steps to alpha*eta>1/2; min increment 0.033826 vs (2a-1)/(2a)=0.019608; strict '>' holds: True
+  alpha=0.6: 2 steps to alpha*eta>1/2; min increment 0.180000 vs (2a-1)/(2a)=0.166667; strict '>' holds: True
+  alpha=0.75: 1 steps to alpha*eta>1/2; min increment 0.375000 vs (2a-1)/(2a)=0.333333; strict '>' holds: True
+  alpha=0.9: 1 steps to alpha*eta>1/2; min increment 0.450000 vs (2a-1)/(2a)=0.444444; strict '>' holds: True
+  alpha=1.0: 1 steps to alpha*eta>1/2; min increment 0.500000 vs (2a-1)/(2a)=0.500000; strict '>' holds: False
+  alpha=0.2: eta_k increases to 1/(2(1-a))=0.625000; 1/2 - a*lim = 0.375000; min_k (1/2 - a*eta_k) over k<60 = 3.750e-01 (> 0)
+  alpha=0.4: eta_k increases to 1/(2(1-a))=0.833333; 1/2 - a*lim = 0.166667; min_k (1/2 - a*eta_k) over k<60 = 1.667e-01 (> 0)
+  alpha=0.5: eta_k increases to 1/(2(1-a))=1.000000; 1/2 - a*lim = 0.000000; min_k (1/2 - a*eta_k) over k<60 = 4.337e-19 (> 0)
+== Part 5: square-Dini integrals int_0^{1/2} omega(r)^2 dr/r, substitution u = log(1/r) ==
+  omega=(log 1/r)^(-1/2-0.0): partial integrals to u=1e2,1e4,1e8,1e16: [ 4.9717  9.5769 18.7872 37.2079] -> diverges (grows like log U)
+  omega=(log 1/r)^(-1/2-0.05): partial integrals to u=1e2,1e4,1e8,1e16: [ 4.0637  6.3922  8.7884 10.1221] -> converges to 10.3733
+  omega=(log 1/r)^(-1/2-0.25): partial integrals to u=1e2,1e4,1e8,1e16: [2.2022 2.3822 2.402  2.4022] -> converges to 2.4022

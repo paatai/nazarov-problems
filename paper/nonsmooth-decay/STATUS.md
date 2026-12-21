@@ -190,3 +190,8 @@
   - Optional: O1 (one C¹ 𝒢 with arbitrarily small non-Lipschitz solutions), O2 (W^{2,p}_loc in Remark 12.9(a)), O3–O6
     (wording).
   To be applied together with paper audit 3's list (bc-fa278117…, running).
+- 2026-12-21 03:23 PT: paper audit 3 (bc-fa278117…) on Revision 2 (same md5s): **PASS WITH FIXES**, no mathematical error; Section 12 was checked line
+  by line. AUDIT_paper_3.md (md5 ebd81a23…).
+  - R1 (l. 938, Remark 12.10): "> (2α−1)/(2α)" → "≥ (2α−1)/(2α)" (the two sides are equal at α = 1, which Theorem 12.7 allows).
+  - Optional: O1–O5 (BCP range, the Section 9 dependency, NZ Remark 1.4 size conditions, γ < 1 at l. 943, URL for [Zu]).
+  Both lists go to the writer (bc-807e24b9…) as Revision 2.1; then confirmation by both auditors.
