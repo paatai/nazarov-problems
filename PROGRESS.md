@@ -1495,3 +1495,6 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   qualifier; no mathematical error). Waiting for paper audit 3 (bc-fa278117) to apply both lists in one revision.
 - 2026-12-21 03:23 PT — paper/nonsmooth-decay Revision 2: paper audit 3 (bc-fa278117) PASS WITH FIXES (Remark 12.10: > → ≥). Both audits pass
   with three required one-line fixes in total; the writer (bc-807e24b9) is making Revision 2.1, then both auditors confirm.
+- 2026-12-21 03:26 PT — N094 item (3) VERIFIED and recorded (commit 8dc1c316): trigonometric ensembles on T^m, Var N ≤ C_m L^m (1+log L)^m
+  (NS16 cube) and ≤ C_m L^{(3m−1)/2} (ball). Hostile audit A (bc-102882b0): no gap; sheet fixes F1–F5 applied (scope of the
+  natural guess, the uniformity statement, "at most", Rozenshein's ARW d ≥ 5 consequence, bibliography). Blind A: T1–T5 VALID.

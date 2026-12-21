@@ -35,6 +35,10 @@ Status at 2026-12-21 02:58 PT:
   - N094, red → half (2026-12-21 00:20 PT; `targets/kostlan-variance/`): Var N ≤ C_m n^{m/2} for Kostlan's ensemble on S^m,
     all m ≥ 2 (volume order; the upper half of the natural guess), and the same for nodal domains. Credit: the spherical
     counterpart of BMM25's Euclidean bound; before, only ≈ n^m up to logarithms was derivable (Diatta–Lerario + NS16).
+    Item (3), trigonometric ensembles on T^m, recorded 2026-12-21 03:25 PT (recorded_commit 8dc1c316; `targets/trig-variance/`):
+    Var N ≤ C_m L^m (1 + L^m‖K_L‖_1), hence C_m L^m (1 + log L)^m for the NS16 cube ensemble and C_m L^{(3m−1)/2} for the
+    ball cutoff, every m ≥ 2 (non-effective C_m). Hostile audit A (no gap; sheet fixes F1–F5, including Rozenshein's ARW
+    consequence for d ≥ 5 in Previous results) and blind A (T1–T5 VALID) both passed.
   - N145, red → half, and N143, red → green (2026-12-21 00:48 PT; `targets/bang-degree/`).
     - N145: under a real-analytic φ the Bang degree is invariant exactly up to e ↦ κe (κ = max|φ′|); a linear bound holds
       iff sup A(j)/j < ∞ (for A(j)/j bounded or tending to ∞).
@@ -72,9 +76,8 @@ Status at 2026-12-21 02:58 PT:
     degree, exact exponent); DPSZ02 Theorem 1.2 (Kac analogue); no novelty claimed for m = 1.
 - In flight:
   - Sixth pass (`targets/SIXTH_PASS_CANDIDATES.md`, launched 2026-12-21 00:31 PT), four constructors:
-    - N094 follow-up, the trigonometric ensemble on T^m (bc-644584fa, `targets/trig-variance/`): claim under review
-      (Var N ≤ C_m L^m (1 + log L)^m for the NS16 cube cutoff, C_m L^{(3m−1)/2} for the ball cutoff), hostile audit A
-      bc-102882b0 (running) and blind A bc-88530cfb (DONE 2026-12-21 02:58 PT: T1–T5 VALID).
+    - N094 follow-up, the trigonometric ensemble on T^m (bc-644584fa, `targets/trig-variance/`): VERIFIED 2026-12-21 03:25 PT
+      (hostile A bc-102882b0 + blind A bc-88530cfb) → recorded above as item (3).
   - Ranks 4 and 5 (grade B; told to report a precise obstruction if no new idea), launched 2026-12-21 00:55 PT:
     - N196, the tricosm and hexacosm groups (bc-4d58070e, `targets/fiid-matchings/constructor_D.md`);
     - N116 constructor G (bc-6be64b4e) done (2026-12-21 02:24 PT): PARTIAL, (H_F) neither proved nor refuted. The obstruction is

@@ -2134,7 +2134,7 @@ problems:
   - random polynomials
   - trigonometric polynomials
   recorded: '2026-12-21 03:25 PT'
-  recorded_commit: 4a06fabd
+  recorded_commit: 8dc1c316
   openness_file: catalog/openness/C2_nodal.md
   status_refs:
   - label: 'D. Beliaev, M. McAuley, S. Muirhead, Ann. Probab. 52 (2024) — Euclidean short-range fields: CLT, variance of order R^d'
