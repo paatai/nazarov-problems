@@ -1,6 +1,13 @@
 **STATUS: PROVED** — main claim (Theorem 1): $\operatorname{Var}N(f_n)\ge c_m\,n^{m/2}$ for Kostlan's ensemble on $\mathbb S^m$, every $m\ge2$ and
-$n\ge n_0(m)$; with the verified upper bound, $\operatorname{Var}N(f_n)\asymp n^{m/2}$ (also for the number of nodal domains). Constructor's claim,
+$n\ge n_0(m)$, with ineffective constants $c_m,n_0(m)$; with the verified upper bound, $\operatorname{Var}N(f_n)\asymp n^{m/2}$ (also for the number of nodal domains). Constructor's claim,
 audit pending. *(Saves 2026-12-21: shortly after 02:58, 03:08, 03:25 PST; final save 03:26 PST, see §15.)*
+
+Version 2 (2026-12-21 04:18 PST): fixes of hostile audit A (`audit_hostile_A.md`, md5 6eb1160b…) applied, nothing else changed (version 1: md5
+9687cdbf…). F1: §2 "Counts" (c), $u\in C^2$ on a neighbourhood of $\bar U$. F2: Theorem 3(a) now cites the non-symmetric clause of Lemma 5.2 (the
+audit's first option; the sentence on pairs $\pm p$ kept as a remark). F3: §1 Remarks (1)–(3) reworded (sketch, not claimed; rank obstruction,
+heuristically step (iii)). F4: ledger row L7.4, correct hypothesis. R1: the constants $c_m,n_0(m)$ are stated to be ineffective (STATUS line, §12).
+R2: §11 observation (1), "not reproduced in audit A". R3: §12 verdict, novelty claimed for Theorem 1 and the big-bump lemma only; the decomposition
+and the Hoeffding projection are an elementary reduction.
 
 Summary. For the Kostlan ensemble $f_n$ on $\mathbb S^m$, $m\ge2$, we prove $\operatorname{Var}N(f_n)\ge c_m n^{m/2}$ for $n\ge n_0(m)$,
 which together with the verified upper bound gives $\operatorname{Var}N(f_n)\asymp n^{m/2}$. The proof has three parts. (i) *Gershgorin
@@ -33,7 +40,7 @@ boundaries, and discriminant crossings along the path, weighted by the bump outs
 | L7.1 | $\mathbb E\lvert\det(D+H)\rvert\le C_m\prod_i(1+\lvert\lambda_i(D)\rvert)$ | [proved — elementary] | — |
 | L7.2 | Far-field crossing count (Kac–Rice in $(s,x)$) | [proved — audit pending] | Kac–Rice [AW09, Thm 6.2], L6.1, L7.1 |
 | L7.3 | Near-field critical points of Gaussian field $+$ deterministic $\mu$: $\le C\int\prod_i(1+\lvert\lambda_i(\nabla^2\mu)\rvert+\lvert\nabla\mu\rvert)e^{-\lambda\lvert\nabla\mu\rvert^2/2}$ | [proved — audit pending] | Kac–Rice, L7.1 |
-| L7.4 | Gaussian-shaped bump: the L7.3 integral over $B(0,R)$ is $\le C_m(1+R^{m-1})$ when $T R^{m+2}e^{-R^2/2}\le1$ | [proved — calculus] | explicit formulas |
+| L7.4 | Gaussian-shaped bump: the L7.3 integral over $B(0,R)$ is $\le C_m(1+R^{m-1})$ when $T\ge1$ and $T\ge e^{R^2/2-1}R^{-(m+2)}$ (constant $C(m,\lambda)$) | [proved — calculus] | explicit formulas |
 | L7.5 | Boundary terms on a chart sphere | [proved — audit pending] | Kac–Rice, L7.1 |
 | L8.1 | Chart covariance $k_n\to e^{-\lvert u-v\rvert^2/2}$ in $C^k_{loc}$; uniform non-degeneracy of $f^{(j)}$ in the chart | [proved — elementary] | — |
 | L8.2 | Explicit bump derivatives (chart and global) | [proved — calculus] | — |
@@ -96,11 +103,11 @@ $o(\operatorname{vol}B)$), (b) it is *negligible outside* $B$ (the first integra
 $B^\circ$ is of order $\operatorname{vol}B$. For Kostlan, $B$ is the pair of antipodal caps of chart radius $R'+1$ with
 $R'^2\approx2\log t$, (a)–(c) give $O(R'^{m-1})$, $o(1)$ and $\asymp R'^m$ respectively (§9).
 
-**Remarks.** (1) $m=1$ (zeros of Kostlan polynomials on $\mathbb S^1$): the same proof, with Rolle's theorem replacing Lemma 5.1 and jump $4$
-instead of $2$, gives $\operatorname{Var}\ge c\sqrt n$, matching the known order [Dal15] (§10.1). (2) Bargmann–Fock on $\mathbb R^m$: the same scheme
-gives $\operatorname{Var}N(F;\Lambda_R)\ge cR^m$ — known by [BMM24, Thm 1.3] — once the jump lemma is extended to the box count (§10.2; sketch).
-(3) For random spherical harmonics and random plane waves the scheme fails at step (i) and at step (iii) (§10.3), consistent with the fact that
-only $\operatorname{Var}\ge n^\sigma$ is known there [NS20].
+**Remarks.** (1) $m=1$ (zeros of Kostlan polynomials on $\mathbb S^1$): the same scheme, with Rolle's theorem replacing Lemma 5.1 and jump $4$
+instead of $2$, would give $\operatorname{Var}\ge c\sqrt n$ (sketch, not claimed; §10.1), matching the known order [Dal15]. (2) Bargmann–Fock on
+$\mathbb R^m$: the same scheme would give $\operatorname{Var}N(F;\Lambda_R)\ge cR^m$ — known by [BMM24, Thm 1.3] — once the jump lemma is extended
+to the box count (sketch, not claimed; §10.2). (3) For random spherical harmonics and random plane waves the scheme fails at step (i) (rank
+obstruction, §10.3) and, heuristically, at step (iii), consistent with the fact that only $\operatorname{Var}\ge n^\sigma$ is known there [NS20].
 
 ---
 
@@ -126,7 +133,7 @@ only $\operatorname{Var}\ge n^\sigma$ is known there [NS20].
 - **Counts.** For $u\in C^1(\mathbb S^m)$ with $0$ a regular value, $N(u)$ is the number of components of $Z(u)$, and $N(u;U)$ the number contained in
   an open $U$. We use from KLT 9.2: (a) *locality* — the components of $Z(u)$ contained in $U$ are exactly the components of $Z(u)\cap\bar U$ contained
   in $U$, so $N(u;U)$ depends only on $u|_{\bar U}$; (b) *superadditivity* — $N(u;U_1\cup U_2)\ge N(u;U_1)+N(u;U_2)$ for disjoint open $U_i$, and
-  $N(u)\ge N(u;U)$; (c) *lower semicontinuity* — if $u\in C^1(\bar U)$, $|u|+|\nabla u|>0$ on $\bar U$ and $\bar U$ is compact, then $N(u;U)<\infty$
+  $N(u)\ge N(u;U)$; (c) *lower semicontinuity* — if $u\in C^2$ on a neighbourhood of $\bar U$, $|u|+|\nabla u|>0$ on $\bar U$ and $\bar U$ is compact, then $N(u;U)<\infty$
   and $N(v;U)\ge N(u;U)$ whenever $\sup_{\bar U}|v-u|$ is small enough. (These are purely topological, proved in KLT §9.2 for open subsets of
   $\mathbb R^m$; they transfer to $\mathbb S^m$ verbatim, or through charts by KLT Lemma 8.4.)
 - **BF constant.** $F_{BF}$ is the centred Gaussian field on $\mathbb R^m$ with covariance $e^{-|u-v|^2/2}$; $\nu=\nu_m>0$ is its Nazarov–Sodin
@@ -278,9 +285,10 @@ component of $I\setminus\{s_1,\dots,s_r\}$, $\gamma_s$ has no singular zero, so 
 makes sense for all $s\in\mathbb R$, and the set of $s$ at which $\gamma_s$ has a singular zero is closed, $M$ being compact, and misses the endpoints
 of $I$ by (G-i), so the two end intervals can be enlarged to open intervals without singular zeros). At $s=s_i$, the singular
 zeros of $\gamma_{s_i}$ are the $x$ with $Z(s_i,x)=0$; by (G-ii) they are non-degenerate critical points at which the direction
-$k_*:=\partial_s\gamma_s=(1-\chi)k$ does not vanish, and in the symmetric case they come in pairs $\pm p$ ($\gamma_s$ and $k_*$ have parity
-$\varepsilon$). Lemma 5.2 applied to $\varphi_0=\gamma_{s_i}$, $k=k_*$ (note $\gamma_{s_i+\kappa}=\gamma_{s_i}+\kappa k_*$) gives
-$|N(\gamma_{s_i+\kappa})-N(\gamma_{s_i-\kappa})|\le\#\{x:Z(s_i,x)=0\}$ for small $\kappa>0$. Since $\gamma_t=h_t$ and $\gamma_{s_0}=g$,
+$k_*:=\partial_s\gamma_s=(1-\chi)k$ does not vanish. The non-symmetric clause of Lemma 5.2 (any closed $M$; $C_0=\{x:Z(s_i,x)=0\}$, finite by
+(G-ii)) applied to $\varphi_0=\gamma_{s_i}$, $k=k_*$ (note $\gamma_{s_i+\kappa}=\gamma_{s_i}+\kappa k_*$) gives
+$|N(\gamma_{s_i+\kappa})-N(\gamma_{s_i-\kappa})|\le\#\{x:Z(s_i,x)=0\}$ for small $\kappa>0$. (Remark: in the symmetric case these singular zeros come
+in pairs $\pm p$, since $\gamma_s$ and $k_*$ have parity $\varepsilon$.) Since $\gamma_t=h_t$ and $\gamma_{s_0}=g$,
 summing gives $|N(h_t)-N(g)|\le\#Z^{-1}(0)$.
 
 *(b) Bookkeeping on the caps.* Let $O:=M\setminus B$ (open). Every component of $Z(g)$ is either contained in $O$ or meets $B$, so
@@ -600,7 +608,7 @@ latitude–longitude grid of spacing $1/\text{res}$ in the metric of $\mathbb S^
 
 Observations. (1) $\Phi(y)-\mathbb EN$ is negative for every $y\ge2$ tested (point estimates) and decreases without apparent bound, roughly
 linearly in $\log y$ (i.e. in the dead area). Its dependence on $n$ at fixed $y$ is moderate: $n=400$ shows smaller losses than $n=900$ at
-$y\ge10^4$ (by $2$–$3$ standard errors), while $n=900$ and $n=1600$ agree at $r=12$ ($-9.75\pm0.48$ and $-9.23\pm0.61$, second table below) — consistent
+$y\ge10^4$ (by $2$–$3$ standard errors; not reproduced in audit A), while $n=900$ and $n=1600$ agree at $r=12$ ($-9.75\pm0.48$ and $-9.23\pm0.61$, second table below) — consistent
 with a local limit as $n\to\infty$, which is the regime of Theorem 2. (2) $\Phi(0)-\mathbb EN$
 is $0.09\pm0.03$ ($n=100$) and $0.00\pm0.05$ ($n=196$): conditioning on a zero at $c$ changes the count by $O(1)$ at most. (3) For cap radii $r\le12$
 the loss is only $0.3$–$0.6$ of the naive bulk count. The reason is visible in a direct measurement of the two sides of the accounting inequality
@@ -665,9 +673,11 @@ Letendre–Puchol, arXiv:1707.09771).
 - The bound "components meeting a ball $\le$ critical points + boundary critical points" (Lemma 5.1) and Kac–Rice upper bounds for critical points
   are standard tools (e.g. in [NS16] and [BMM24]); the "inner adjacent nodal domain" injection is classical.
 
-**Verdict.** NEW AS FAR AS WE CAN TELL: Theorem 1 (the lower bound $\operatorname{Var}N(f_n)\gtrsim n^{m/2}$ for Kostlan, $m\ge2$), the Gershgorin–
-Hoeffding reduction for compact-manifold ensembles, and the first-moment big-bump criterion (Theorem 3 + Proposition 4). The core heuristic
-(large local perturbations kill volume-many components) is due to [BMM24] and is credited as such.
+**Verdict.** NEW AS FAR AS WE CAN TELL: Theorem 1 (the lower bound $\operatorname{Var}N(f_n)\gtrsim n^{m/2}$ for Kostlan, $m\ge2$, with
+ineffective constants $c_m,n_0(m)$) and the big-bump lemma (Theorem 2, with Theorem 3 + Proposition 4 as the general first-moment criterion). The
+Gershgorin decomposition and the first-order Hoeffding projection (§§3–4) are an elementary reduction (splitting a Gaussian vector by a covariance
+inequality; a classical projection bound), not a separate new result. The core heuristic (large local perturbations kill volume-many components)
+is due to [BMM24] and is credited as such.
 
 ---
 

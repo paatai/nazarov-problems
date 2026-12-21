@@ -1543,3 +1543,6 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   Beliaev–McAuley–Muirhead's positivity proof (2024, Theorem 1.3) and Nazarov–Sodin's blinking circles (2020); for m = 2 a
   bound n^σ probably adapts from Nazarov–Sodin 2020 §13 (the blind's assessment). The constructor's version 2 (fixes F1–F4)
   is pending.
+- 2026-12-21 04:22 PT — N094 lower bound: the constructor's version 2 of `targets/kostlan-variance-lower/constructor_A.md` is in (md5
+  e4199606…, 747 lines; fixes F1–F4 and recommendations R1–R3 of hostile audit A, nothing else). Confirmation requested from the
+  hostile auditor (bc-bcece81a).
