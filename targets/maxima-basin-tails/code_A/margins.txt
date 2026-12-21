@@ -1,0 +1,157 @@
+beta(v)=v/(1-e^{-v}) on |v|<=1: min Re beta = 0.58198 (claim >= 0.415), max |beta| = 1.58198 (claim <= 1.585)
+
+N = 100, R = 0.5000
+  M: bound for |w_f| (<1)                              1.24956e-25
+  M: bound for Re(zf'/f)/|z|^2 on |z|=R/2 (<1)         1.26218e-27
+  C: min(-W_gx/|z|^2) on T (>=1)                       1
+  C: max |E|bound/(-W_gx) on T (<1)                    6.85239e-34
+  C: min W_gy/(N t) on top side (>=0.214)              0.479426
+  C: max |E|bound/W_gy on top side (<1)                3.01723e-06
+  D: min <grad W_g,v>/N on |v|=1 (>0)                  0.584427
+  D: max |E|bound/<grad W_g,v> on |v|=1 (<1)           1.26545e-34
+  D: min |e^v-1| on |v|=1 (>=0.232)                    0.632121
+  D: max |z||f|/|f'| bound on |v|<=1 (<1)              0.00421064
+
+N = 100, R = 3.3333
+  M: bound for |w_f| (<1)                              2.8115e-27
+  M: bound for Re(zf'/f)/|z|^2 on |z|=R/2 (<1)         2.83991e-29
+  C: min(-W_gx/|z|^2) on T (>=1)                       1
+  C: max |E|bound/(-W_gx) on T (<1)                    1.85038e-34
+  C: min W_gy/(N t) on top side (>=0.214)              0.479426
+  C: max |E|bound/W_gy on top side (<1)                2.01149e-05
+  D: min <grad W_g,v>/N on |v|=1 (>0)                  0.690888
+  D: max |E|bound/<grad W_g,v> on |v|=1 (<1)           1.19836e-34
+  D: min |e^v-1| on |v|=1 (>=0.232)                    0.632121
+  D: max |z||f|/|f'| bound on |v|<=1 (<1)              0.18714
+
+N = 150, R = 0.5000
+  M: bound for |w_f| (<1)                              2.50552e-40
+  M: bound for Re(zf'/f)/|z|^2 on |z|=R/2 (<1)         1.68156e-42
+  C: min(-W_gx/|z|^2) on T (>=1)                       1
+  C: max |E|bound/(-W_gx) on T (<1)                    4.04393e-49
+  C: min W_gy/(N t) on top side (>=0.214)              0.479426
+  C: max |E|bound/W_gy on top side (<1)                1.34547e-06
+  D: min <grad W_g,v>/N on |v|=1 (>0)                  0.583621
+  D: max |E|bound/<grad W_g,v> on |v|=1 (<1)           7.45872e-50
+  D: min |e^v-1| on |v|=1 (>=0.232)                    0.632121
+  D: max |z||f|/|f'| bound on |v|<=1 (<1)              0.00282587
+
+N = 150, R = 4.0825
+  M: bound for |w_f| (<1)                              3.75828e-42
+  M: bound for Re(zf'/f)/|z|^2 on |z|=R/2 (<1)         2.52234e-44
+  C: min(-W_gx/|z|^2) on T (>=1)                       1
+  C: max |E|bound/(-W_gx) on T (<1)                    1.07869e-49
+  C: min W_gy/(N t) on top side (>=0.214)              0.479426
+  C: max |E|bound/W_gy on top side (<1)                1.09857e-05
+  D: min <grad W_g,v>/N on |v|=1 (>0)                  0.691616
+  D: max |E|bound/<grad W_g,v> on |v|=1 (<1)           6.96976e-50
+  D: min |e^v-1| on |v|=1 (>=0.232)                    0.632121
+  D: max |z||f|/|f'| bound on |v|<=1 (<1)              0.188391
+
+N = 200, R = 0.5000
+  M: bound for |w_f| (<1)                              3.96282e-55
+  M: bound for Re(zf'/f)/|z|^2 on |z|=R/2 (<1)         1.99137e-57
+  C: min(-W_gx/|z|^2) on T (>=1)                       1
+  C: max |E|bound/(-W_gx) on T (<1)                    2.68931e-64
+  C: min W_gy/(N t) on top side (>=0.214)              0.479426
+  C: max |E|bound/W_gy on top side (<1)                7.58089e-07
+  D: min <grad W_g,v>/N on |v|=1 (>0)                  0.583214
+  D: max |E|bound/<grad W_g,v> on |v|=1 (<1)           4.95703e-65
+  D: min |e^v-1| on |v|=1 (>=0.232)                    0.632121
+  D: max |z||f|/|f'| bound on |v|<=1 (<1)              0.00212648
+
+N = 200, R = 4.7140
+  M: bound for |w_f| (<1)                              4.45817e-57
+  M: bound for Re(zf'/f)/|z|^2 on |z|=R/2 (<1)         2.24029e-59
+  C: min(-W_gx/|z|^2) on T (>=1)                       1
+  C: max |E|bound/(-W_gx) on T (<1)                    7.11853e-65
+  C: min W_gy/(N t) on top side (>=0.214)              0.479426
+  C: max |E|bound/W_gy on top side (<1)                7.14733e-06
+  D: min <grad W_g,v>/N on |v|=1 (>0)                  0.691982
+  D: max |E|bound/<grad W_g,v> on |v|=1 (<1)           4.59325e-65
+  D: min |e^v-1| on |v|=1 (>=0.232)                    0.632121
+  D: max |z||f|/|f'| bound on |v|<=1 (<1)              0.189021
+
+N = 400, R = 0.5000
+  M: bound for |w_f| (<1)                              9.88905e-115
+  M: bound for Re(zf'/f)/|z|^2 on |z|=R/2 (<1)         2.47846e-117
+  C: min(-W_gx/|z|^2) on T (>=1)                       1
+  C: max |E|bound/(-W_gx) on T (<1)                    8.34691e-125
+  C: min W_gy/(N t) on top side (>=0.214)              0.479426
+  C: max |E|bound/W_gy on top side (<1)                1.89997e-07
+  D: min <grad W_g,v>/N on |v|=1 (>0)                  0.582599
+  D: max |E|bound/<grad W_g,v> on |v|=1 (<1)           1.537e-125
+  D: min |e^v-1| on |v|=1 (>=0.232)                    0.632121
+  D: max |z||f|/|f'| bound on |v|<=1 (<1)              0.00106857
+
+N = 400, R = 6.6667
+  M: bound for |w_f| (<1)                              5.56259e-117
+  M: bound for Re(zf'/f)/|z|^2 on |z|=R/2 (<1)         1.39413e-119
+  C: min(-W_gx/|z|^2) on T (>=1)                       1
+  C: max |E|bound/(-W_gx) on T (<1)                    2.1757e-125
+  C: min W_gy/(N t) on top side (>=0.214)              0.479426
+  C: max |E|bound/W_gy on top side (<1)                2.53329e-06
+  D: min <grad W_g,v>/N on |v|=1 (>0)                  0.692534
+  D: max |E|bound/<grad W_g,v> on |v|=1 (<1)           1.40033e-125
+  D: min |e^v-1| on |v|=1 (>=0.232)                    0.632121
+  D: max |z||f|/|f'| bound on |v|<=1 (<1)              0.189968
+
+N = 1000, R = 0.5000
+  M: bound for |w_f| (<1)                              1.49173e-294
+  M: bound for Re(zf'/f)/|z|^2 on |z|=R/2 (<1)         1.49322e-297
+  C: min(-W_gx/|z|^2) on T (>=1)                       1
+  C: max |E|bound/(-W_gx) on T (<1)                    8.0341e-306
+  C: min W_gy/(N t) on top side (>=0.214)              0.479426
+  C: max |E|bound/W_gy on top side (<1)                3.04451e-08
+  D: min <grad W_g,v>/N on |v|=1 (>0)                  0.582226
+  D: max |E|bound/<grad W_g,v> on |v|=1 (<1)           1.47849e-306
+  D: min |e^v-1| on |v|=1 (>=0.232)                    0.632121
+  D: max |z||f|/|f'| bound on |v|<=1 (<1)              0.000428712
+
+N = 1000, R = 10.5409
+  M: bound for |w_f| (<1)                              3.35639e-297
+  M: bound for Re(zf'/f)/|z|^2 on |z|=R/2 (<1)         3.35975e-300
+  C: min(-W_gx/|z|^2) on T (>=1)                       1
+  C: max |E|bound/(-W_gx) on T (<1)                    2.06401e-306
+  C: min W_gy/(N t) on top side (>=0.214)              0.479426
+  C: max |E|bound/W_gy on top side (<1)                6.41839e-07
+  D: min <grad W_g,v>/N on |v|=1 (>0)                  0.692866
+  D: max |E|bound/<grad W_g,v> on |v|=1 (<1)           1.32553e-306
+  D: min |e^v-1| on |v|=1 (>=0.232)                    0.632121
+  D: max |z||f|/|f'| bound on |v|<=1 (<1)              0.190539
+
+N = 3000, R = 0.5000
+  M: bound for |w_f| (<1)                              0
+  M: bound for Re(zf'/f)/|z|^2 on |z|=R/2 (<1)         0
+  C: min(-W_gx/|z|^2) on T (>=1)                       1
+  C: max |E|bound/(-W_gx) on T (<1)                    0
+  C: min W_gy/(N t) on top side (>=0.214)              0.479426
+  C: max |E|bound/W_gy on top side (<1)                3.38505e-09
+  D: min <grad W_g,v>/N on |v|=1 (>0)                  0.58206
+  D: max |E|bound/<grad W_g,v> on |v|=1 (<1)           0
+  D: min |e^v-1| on |v|=1 (>=0.232)                    0.632121
+  D: max |z||f|/|f'| bound on |v|<=1 (<1)              0.000143095
+
+N = 3000, R = 18.2574
+  M: bound for |w_f| (<1)                              0
+  M: bound for Re(zf'/f)/|z|^2 on |z|=R/2 (<1)         0
+  C: min(-W_gx/|z|^2) on T (>=1)                       1
+  C: max |E|bound/(-W_gx) on T (<1)                    0
+  C: min W_gy/(N t) on top side (>=0.214)              0.479426
+  C: max |E|bound/W_gy on top side (<1)                1.23604e-07
+  D: min <grad W_g,v>/N on |v|=1 (>0)                  0.693014
+  D: max |E|bound/<grad W_g,v> on |v|=1 (<1)           0
+  D: min |e^v-1| on |v|=1 (>=0.232)                    0.632121
+  D: max |z||f|/|f'| bound on |v|<=1 (<1)              0.190793
+
+Small-ball exponents (Phi = -log of the lower bound for the probability)
+ N   | R=1/2: K, (Phi - N^2 log N / 2)/N^2 [claim <= 7.5] | R=sqrt(N)/3: K, Phi/N^2 [claim <= 10], tail ok, log-slack
+   100 |   161  3.9097 |    300  3.7288  True  -164.3
+   150 |   233  3.6593 |    450  3.4291  True  -261.5
+   200 |   304  3.5261 |    600  3.2719  True  -360.3
+   300 |   444  3.3825 |    900  3.1059  True  -560.9
+   500 |   720  3.2529 |   1500  2.9615  True  -968.1
+  1000 |  1395  3.1342 |   3000  2.8388  True  -2001.8
+  2000 |  2718  3.0546 |   6000  2.7658  True  -4094.2
+  5000 |  6603  2.9828 |  15000  2.7111  True  -10432.4
+ 10000 | 12969  2.9431 |  30000  2.6872  True  -21059.9
