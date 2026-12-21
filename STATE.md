@@ -65,7 +65,11 @@ Status at 2026-12-21 02:58 PT:
   - N095(b) lower tail, half+ (2026-12-21 02:39 PT; `targets/kostlan-lower-tail/`, recorded_commit 9f14c26c, item (8)): for Kostlan's
     ensemble on S^m, every m ≥ 1, P{N(f_n) < (ν_BF−ε)vol(S^m)n^{m/2}} ≤ Ce^{−cn^{m/2}}, optimal along even n (previous
     speed n^{m/(m+2)}, BMR20). Hostile audit A (no math error; credit fix F1 Muirhead–Wigman Prop. 3.5; F2) and blind A
-    (K0–K4 VALID, independent route for K1) both passed. The blind's odd-n Proposition 6.1 is not recorded (single check).
+    (K0–K4 VALID, independent route for K1) both passed. Odd degrees (claim K5) recorded 2026-12-21 03:08 PT (recorded_commit
+    f71a23a3): for odd n ≥ n_*, Z(f_n) ≅ S^{m−1} with probability ≥ e^{−C′n^{m/2}}, so the speed is optimal along every sequence of
+    degrees. Hostile audit A2 of the blind's Proposition 6.1 (VALID WITH FIXES, cosmetic) and a fresh blind B (VALID, by a sigmoid
+    Cameron–Martin shift plus the Gaussian correlation inequality) both passed. Credit: Dembo–Mukherjee 2015 (m = 1, even
+    degree, exact exponent); DPSZ02 Theorem 1.2 (Kac analogue); no novelty claimed for m = 1.
 - In flight:
   - Sixth pass (`targets/SIXTH_PASS_CANDIDATES.md`, launched 2026-12-21 00:31 PT), four constructors:
     - N094 follow-up, the trigonometric ensemble on T^m (bc-644584fa, `targets/trig-variance/`): claim under review
@@ -89,9 +93,8 @@ Status at 2026-12-21 02:58 PT:
     - rank 5, N095(a): upper tail at speed R and large components at speed R² for analytic q*W (q holomorphic in a tube,
       decay β > 2) (bc-0b578ce3, `targets/analytic-upper-tail/`, launched 2026-12-21 03:13 PT);
     - queued: rank 3 (BMM25 Question 1, σ² > 0 without ∫q > 0) after rank 1's big-bump lemma.
-  - N095(b), odd-n optimality (the blind's Proposition 6.1; claim K5): hostile audit A2 (bc-009f636f) DONE 2026-12-21 02:58 PT,
-    VALID WITH FIXES (constants 0.4299, 0.0965, a cross-reference); fresh blind B bc-7a5e5959 (`blind_statements_B.md`)
-    running. Credit added to item (8): m = 1, even degree is Dembo–Mukherjee, Ann. Probab. 43 (2015), Remark 1.9.
+  - N095(b), odd-n optimality (claim K5): VERIFIED 2026-12-21 03:08 PT (hostile A2 bc-009f636f + blind B bc-7a5e5959) →
+    recorded above.
   - Paper revision 2 of `paper/nonsmooth-decay/` (bc-807e24b9): DONE 2026-12-21 02:57 PT (25 pp.; main.tex md5 2b1badbd…, main.pdf
     md5 69004c04…; commit adc1efd3): Section 12 (N180 (vii)), fix H1, corrected remark after Theorem 7, answered open problem,
     acknowledgments exactly the disclosure sentence (ROLES.md lines 7–9). Paper audits 3 (bc-fa278117) and 4 (bc-35341f02)

@@ -1487,3 +1487,7 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   rank 6 (N225, random plane wave at ℓ ≠ 0; bc-38dbfcfa, `targets/plane-wave-level/`) and rank 5 (N095(a), upper tail
   for analytic q*W; bc-0b578ce3, `targets/analytic-upper-tail/`), both due 08:30 PT. Rank 6 prompt flags that the
   Faber–Krahn count survives only on the side opposite the peaks.
+- 2026-12-21 03:09 PT — N095(b) K5 VERIFIED and recorded (commit f71a23a3): blind B (bc-7a5e5959) VALID by an independent route (sigmoid
+  Cameron–Martin shift plus the Gaussian correlation inequality, every odd n ≥ 9). With hostile A2 (VALID WITH FIXES), item (8)
+  now reads: the lower-tail speed n^{m/2} is optimal along every sequence of degrees; for odd n, Z(f_n) ≅ S^{m−1} with
+  probability ≥ e^{−C′n^{m/2}}. Credit: GCI (Royen; Latała–Matlak); DPSZ02 Theorem 1.2 (Kac analogue); no novelty for m = 1.
