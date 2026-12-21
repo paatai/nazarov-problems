@@ -123,3 +123,8 @@ claims its route has its own details, and its Gevrey argument at 𝔰 = 1 re-pro
 Constructor A version 2 (2026-12-21 04:43 PT): `constructor_A.md` md5 4a92c13e…, 769 lines (bc-0b578ce3, 04:42 PT), applying F1–F4 in the audit's
 wording (with the optional §10 title change of F2) and nothing else, per the constructor. Confirmation requested from the hostile auditor
 (bc-f5e9a055). The verified record above is unchanged.
+
+Constructor A version 2 CONFIRMED by the hostile auditor (bc-f5e9a055) at 04:45 PT ("Confirmation of version 2" in `audit_hostile_A.md`,
+now md5 d948da2f…, 426 lines): applying the audit's §1 replacements verbatim to version 1 (commit 56da91c8), plus the constructor's
+one-line version note, reproduces version 2 byte for byte (20 insertions, 11 deletions). With the fixes, AU, AC, AL, AL′, GU, GC, GL and
+GL′ are all VALID. Target closed.

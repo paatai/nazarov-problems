@@ -19,6 +19,7 @@ Auditor's code: `code_audit_A/audit_checks.py`, output `code_audit_A/audit_check
 - 04:33 PT The constructor's `code_A/check_lemmas.py`, run from a copy in /tmp, reproduces `check_lemmas_output.txt` exactly.
 - 04:34 PT Audit written. **Final verdict: VALID WITH FIXES** (fixes F1–F4, all minor; no gap in any proof). Novelty: NEW AS FAR AS WE CAN TELL.
 - 04:38 PT Final pass: precision edits in F4 (location), §6.1 (conclusion arithmetic) and §6.3 (the quantities of condition (r)). Verdicts unchanged.
+- 04:45 PT Version 2 of the constructor file (md5 `4a92c13e…`) checked: **CONFIRMED** (see "Confirmation of version 2" at the end).
 
 ## 0. Verdict
 
@@ -406,3 +407,20 @@ These numerics test the elementary lemmas and the example. They are not part of 
   and the proofs of Theorems thm:lower and thm:upper.
 - **Not read:** the files listed at the top.
 - **Third-party (in /tmp only):** McAuley arXiv:2601.04002 v2 (TeX), Lakshmi Priya arXiv:2012.10302 (TeX), and arXiv abstracts for the search above.
+
+## Confirmation of version 2
+04:45 PT, Mon Dec 21 2026. Checked: `constructor_A.md` version 2, **md5 `4a92c13e8153f875d6af655279819f1b`** (769 lines), against version 1
+(md5 `3da34340…`, 760 lines, commit 56da91c8) with `git diff 56da91c8` (read-only).
+
+**Verdict: CONFIRMED.** Each of F1–F4 is applied as specified, in this audit's wording. Nothing else changed, and there is no new mathematics.
+- **F1** (Remark 1.1, lines 117–119). $x+ty$ becomes $x+ity$ in $I(t)$, in the Cauchy estimate, in the derivative (now with the factor $iy_k$), in the
+  integral of $\partial_{x_k}$, and in $g(\cdot+ity)$. No real shift is left.
+- **F2.** Applied in the §0 table (line 40), the §10 title (line 455, the optional change) and Theorem GU (lines 616–617). The other mentions of
+  finite range concern $F_r$, compactly supported Gevrey kernels (Remark 10.2 at lines 658–661, and line 744) or the open problem, and are
+  correct.
+- **F3.** (a) at line 134; (b)–(d) at lines 140–144. The overcrowding paper is now dated 2023.
+- **F4.** Inserted verbatim in §2 (lines 147–149) and at the end of the §12.2 list (lines 734–736).
+- **Check.** Applying the F1–F4 replacements of §1 verbatim to version 1, plus the constructor's one-line status entry (line 12, bookkeeping only),
+  reproduces version 2 byte for byte. So the diff (20 insertions, 11 deletions) contains nothing else. The script was kept in /tmp only.
+
+With the fixes applied, version 2 is VALID: AU, AC, AL, AL′, GU, GC, GL and GL′ are all VALID.

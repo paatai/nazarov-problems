@@ -113,3 +113,8 @@ U1–U4 VALID with complete proofs of its own along the same outline, and U5 NEW
 - Credit: the mechanism of the verified Bargmann–Fock items (5)–(6), run on the finite-range decomposition of item (8); Rivera–Vanneuville
   for the earlier openness statement; Gayet–Welschinger, Diatta–Lerario and Ancona for low-degree approximation.
 - Fixes F1–F3 sent to the constructor (bc-af724f07) for version 2.
+
+Constructor A version 2 (04:47 PT): `constructor_A.md` md5 677e13fc…, 686 lines (bc-af724f07, stamped 04:45 PT), applying F1–F3 of
+hostile audit A in the audit's wording and nothing else, per the constructor (14 insertions, 7 deletions against version 1, commit
+aacf8582). In ledger row 12 the fix replaces the quoted phrase and keeps the unflagged clause "3 for the grid arcs". Confirmation
+requested from the hostile auditor (bc-d9ad4f6d). The verified record above is unchanged.

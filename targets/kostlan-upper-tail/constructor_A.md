@@ -1,5 +1,7 @@
 **STATUS: PARTIAL**
 
+Version 2 (04:45 AM PST, Mon Dec 21 2026): applies exactly the required fixes F1–F3 of `audit_hostile_A.md` §1, in the audit's wording; nothing else changed (version 1: md5 `16cc21d1…`, 681 lines). F1: the dependency sentence of §11 (Theorem B′\_K) and ledger row 12. F2: $\mathcal G^{(1)}$ is $(\frac32)^mA_{\mathcal G}$-admissible in (12.4), and $\theta_{\rm E}$, $C_{\rm E}$ are evaluated at $(\frac32)^mA_{\mathcal G}$ in (E1$_1$) and (s1$_m$) of 12.7. F3: §2 literature (arXiv:2501.10226 by Ancona, Gass, Letendre and Stecconi; Rivera–Vanneuville alone for "not known"; McAuley added).
+
 (a) is proved, (b) is proved for $m=2$, and (c) is proved for every $m\ge3$ at speed $\sqrt n$; (b) for $m\ge3$ is proved only at the slower speed
 $n^{m/(2(m-1))}$, and the full speed is reduced to one explicit missing lemma. For Kostlan's ensemble $f_n$ on $\mathbb S^2$:
 $\mathbb P\{N(f_n)>(\nu_{BF}+\varepsilon)4\pi n\}\le Ce^{-c\sqrt n}$ (Theorem A₊) and, at the full speed, $\mathbb P\{N^{\ge\delta}(f_n)>(\nu_{BF}+\varepsilon)4\pi n\}\le Ce^{-cn}$ (Theorem B′\_K). The planar
@@ -36,7 +38,7 @@ Tags as in `targets/ROLES.md`: [proved] (full proof written here; audit pending)
 | 9 | Lemma 9.7: joint near-critical points, $\mathbb P(\bigcap_S\{\mathrm{Crit}_\mu\ne\varnothing\})\le q^{\lvert S\rvert}$ (§9) | [proved; new] | 2, Remark 5.3 |
 | 10 | Lemma 9.8: few bad cells, at speed $\lvert J\rvert$ (§9) | [proved] | 9, [KL] 6.3, 7.4, 9.4, 9.5 |
 | 11 | **Theorem A₊** ($m=2$, (a)): $\mathbb P\{N(f_n)>(\nu_{BF}+\varepsilon)4\pi n\}\le Ce^{-c\sqrt n}$; Corollary A₊1 (two-sided, with [KL]) (§10) | [proved] | 3–10, [CB] Lemma H, NS16 mean |
-| 12 | **Theorem B′\_K** ($m=2$, (b), full speed): $\mathbb P\{N^{\ge\delta}(f_n)>(\nu_{BF}+\varepsilon)4\pi n\}\le Ce^{-cn}$; Corollary B′\_K1 (§11) | [proved] | as 11 without 5 and Lemma H; 3 for the grid arcs |
+| 12 | **Theorem B′\_K** ($m=2$, (b), full speed): $\mathbb P\{N^{\ge\delta}(f_n)>(\nu_{BF}+\varepsilon)4\pi n\}\le Ce^{-cn}$; Corollary B′\_K1 (§11) | [proved] | as 11 without Lemma H; 5 only through its one-chart mean (Lemma 9.4); 3 for the grid arcs |
 | 13 | Lemma T\_k ($k\ge2$): $N(u;Q)\le2(d-1)^k+E_{2\tau}(u;Q)$ (§12.2) | [proved] | [CB] Lemma T, Jordan–Brouwer, refined Bézout (Fulton Ex. 8.4.6) |
 | 14 | Proposition J\_K^mix: joint tails $\prod C_Je^{-c_J\kappa_a^{1/k_a}}$ for mixed families of $k$-charts (§12.3) | [proved] | 2, 13, [KL] 10.2 on $\mathbb S^k$ |
 | 15 | Lemma 12.1 and (12.1)–(12.4): face recursion, boundary family, packing (§12.4) | [proved] | [KL] 8.1, 8.4, 9.2 |
@@ -84,8 +86,11 @@ abs:"upper tail" ∧ nodal; abs:Kostlan ∧ "large deviation"; abs:Kostlan ∧ r
   number of *large* components and nests of Kostlan curves, a lower-bound/barrier statement); Muirhead–Wigman, arXiv:2406.09659 (giant
   component of *excursion sets*, volume concentration); Subag, arXiv:2303.11924 (zeros of large polynomial *systems*, $N\to\infty$
   variables); Azaïs–Dalmao–De Castro, arXiv:2606.17665 (Jun 2026; tails of the *supremum* of the Kostlan–Shub–Smale field);
-  Gass, arXiv:2501.10226 (cumulants/CLT for zero-set volumes of Kostlan). Lakshmi Priya (arXiv:2012.10302) and the
-  quasi-independence paper arXiv:1711.05009 (Rivera–Vanneuville) state that concentration for Kostlan is not known.
+  Ancona, Gass, Letendre and Stecconi, arXiv:2501.10226 ("Zeros and critical points of Gaussian fields: cumulants asymptotics
+  and limit theorems"). Rivera–Vanneuville, arXiv:1711.05009 (v3), §1, state that for Kostlan polynomials "the concentration
+  inequality (1.1) is not known (neither from below nor from above)". McAuley, arXiv:2601.04002, is the sheet's most recent
+  confirmation of openness (only weaker *lower* concentration bounds for general fields; superpolynomial concentration, its
+  Corollary 2.5, for stationary fields on $\mathbb R^d$).
 - **Verdict.** No upper-tail (exponential or stretched-exponential) bound near $\nu V_n$ for the nodal component count of Kostlan's
   ensemble in dimension $m\ge2$ was found. Theorems A₊, B′\_K, C and B″ below are **new as far as we can tell**; their mechanism is the planar
   Theorems B, B′ of [CB] (so "new" means: new statement, transplanted mechanism, new Kostlan-specific inputs Lemma K, Lemma N,
@@ -449,7 +454,7 @@ $\mathcal E^{(\delta)}_B=(\psi_j(\sigma))_{j\in B,\sigma\in\mathcal G_j}$ is $A^
 expanding the product,
 $$\mathbb Ee^{\theta_1\sum_J(S^{(\delta)}_j-M)_+}\le\sum_{B\subset J}e^{-\theta_1M|B|}\,\mathbb Ee^{\theta_1\sum_{\mathcal E^{(\delta)}_B}\#(Z\cap e)}\le(1+e^{-\theta_1M}C_1'^{\,n_h})^{|J|}.$$
 In (M) replace $M\ge M_0$ by $e^{-\theta_1M}C_1'^{\,n_h}\le\theta_1\eta v_{\min}/2$ (keep $M\ge\eta v_{\min}$); Chebyshev and $\log(1+y)\le y$ give
-$\mathbb P\{\sum_J(S^{(\delta)}_j-M)_+>\eta v_{\min}|J|\}\le e^{-\theta_1\eta v_{\min}|J|/2}$. This replaces (E3); Proposition J\_K and Lemma H are not used ($P_1$ and the condition $|J|\ge P_1/(\eta v_{\min})$ are dropped).
+$\mathbb P\{\sum_J(S^{(\delta)}_j-M)_+>\eta v_{\min}|J|\}\le e^{-\theta_1\eta v_{\min}|J|/2}$. This replaces (E3); Lemma H and the joint (multi-chart) part of Proposition J\_K are not used ($P_1$ and the condition $|J|\ge P_1/(\eta v_{\min})$ are dropped); the one-chart mean $C_1(\sqrt2)$ of Proposition J\_K still enters through Lemma 9.4 and (s2), and $n_0$ keeps $n_J(\sqrt2)$.
 *Conclusion.* (E1), (E2), (E4)–(E6) are unchanged (the variables $\tilde X_j$, $B_i$ do not involve δ). Outside the six events, $N^{\ge\delta}(f)\le(\nu+7\eta)V$ exactly as in §10, and now all six
 probabilities are $\le Ce^{-c|J|}\le Ce^{-c'n}$. $\blacksquare$
 
@@ -526,7 +531,7 @@ $\mathcal G^{(k)}$ = those with $\dim\Phi'=k$, $\mathcal G(j)$ = those coming fr
 - **(12.2)** $|\mathcal G(j)|\le2m3^{m-1}(s+1)^{m-1}$, so $|\mathcal G^{(k)}|\le2m3^{m-1}(s+1)^{m-1}|J|$.
 - **(12.3)** Every $G\in\mathcal G^{(k)}$ is a $k$-piece $G=\psi_G(E_G)$, $\psi_G=\psi_{c_G,O_G}$, with $c_G=y_i(u_{\Phi'}/\sqrt n)\in C_j$ ($u_{\Phi'}$ the centre of $\Phi'$) and $E_G\subset\bar B(0,\sqrt m)$ compact
   convex; for $k=1$, $G$ is an arc (§6).
-- **(12.4)** For $x\in\mathbb S^m$, $t\ge0$: $\#\{G\in\mathcal G:\delta(c_G,x)\le t/\sqrt n\}\le A_{\mathcal G}(1+t)^m$, $A_{\mathcal G}=A_{\mathcal G}(m)$ (independent of $s,n$). In particular $\mathcal G^{(1)}$ is $A_{\mathcal G}$-admissible.
+- **(12.4)** For $x\in\mathbb S^m$, $t\ge0$: $\#\{G\in\mathcal G:\delta(c_G,x)\le t/\sqrt n\}\le A_{\mathcal G}(1+t)^m$, $A_{\mathcal G}=A_{\mathcal G}(m)$ (independent of $s,n$). In particular $\mathcal G^{(1)}$ is $(\frac32)^mA_{\mathcal G}$-admissible.
 
 *Proofs.* (12.1): as (9.1): a component of $Z(f)$ meeting $B=\bigcup_J\partial C_j$ meets some $y_i(\Phi/\sqrt n)$ (these cover $\partial C_j=y_i(\partial Q_j/\sqrt n)$), hence contains a component of
 $Z(f)\cap y_i(\Phi/\sqrt n)$ — injectively, by disjointness; apply Lemma 12.1 ($k=m-1$, $(m-1-\dim\Phi')!\le(m-1)!$). (12.2): $\lceil s'\rceil\le s+1$, and an $(m-1)$-cube has $\le3^{m-1}$ faces.
@@ -567,8 +572,8 @@ $E\subset\bar B(0,\sqrt m)$ (an arc if $k=1$); all means are $\le C_2$. $\square
 
 *Proof.* The proof of Theorem A₊ with these changes ($V=V_n$, $\eta=\varepsilon/7$). (1) (12.1) replaces (9.1): the last term of (10.1) becomes $2(m-1)!\sum_{\mathcal G}N^\circ(G)$. (2) Lemma 12.6
 replaces Lemma 9.4, and (s2) becomes $C'_{\rm fr}(s+1)^{m-1}\le\eta v_{\min}$ (possible: $v_{\min}\asymp s^m$). (3) (E1) is replaced by the events
-(E1$_k$) $\sum_{\mathcal G^{(k)}}N^\circ(G)>x:=\eta v_{\min}|J|/((m-1)(m-1)!)$, $k=1,\dots,m-1$. For $k=1$, Proposition E\_K ((12.4): $\mathcal G^{(1)}$ is $A_{\mathcal G}$-admissible) and Chebyshev give
-$\le\exp(-\theta_{\rm E}x+|\mathcal G^{(1)}|\log C_{\rm E})\le e^{-\theta_{\rm E}x/2}$ under **(s1$_m$)** $4m3^{m-1}(s+1)^{m-1}\log C_{\rm E}(A_{\mathcal G},m)\le\theta_{\rm E}(A_{\mathcal G},m)\,\eta v_{\min}/((m-1)(m-1)!)$.
+(E1$_k$) $\sum_{\mathcal G^{(k)}}N^\circ(G)>x:=\eta v_{\min}|J|/((m-1)(m-1)!)$, $k=1,\dots,m-1$. For $k=1$, Proposition E\_K ((12.4): $\mathcal G^{(1)}$ is $(\frac32)^mA_{\mathcal G}$-admissible) and Chebyshev give
+$\le\exp(-\theta_{\rm E}x+|\mathcal G^{(1)}|\log C_{\rm E})\le e^{-\theta_{\rm E}x/2}$ ($\theta_{\rm E}$, $C_{\rm E}$ evaluated at $(\frac32)^mA_{\mathcal G}$) under **(s1$_m$)** $4m3^{m-1}(s+1)^{m-1}\log C_{\rm E}((\frac32)^mA_{\mathcal G},m)\le\theta_{\rm E}((\frac32)^mA_{\mathcal G},m)\,\eta v_{\min}/((m-1)(m-1)!)$.
 For $k\ge2$, colour $\mathcal G^{(k)}$ greedily into $P_{\mathcal G}\le1+A_{\mathcal G}(1+D_J(\sqrt m))^m$ classes with $\delta(c_G,c_{G'})\ge D_J(\sqrt m)/\sqrt n$ inside a class ((12.4)); Proposition J\_K^mix ($R=\sqrt m$,
 (12.3)) gives the hypothesis of Lemma H$_{1/k}$ for $\tilde N_G:=N(P_{c_G,O_G};E_G)\ge N^\circ(G)$, and Lemma H$_{1/k}$(ii) gives $\mathbb P\{\sum_{\mathcal G^{(k)}}\tilde N_G\ge x\}\le P_{\mathcal G}\exp(-\frac{c_J}8(x/P_{\mathcal G})^{1/k})$,
 provided **(s1$_m'$)** $4m3^{m-1}P_{\mathcal G}C''(s+1)^{m-1}\le\eta v_{\min}/((m-1)(m-1)!)$ and $x\ge P_{\mathcal G}$ (true for $n\ge n_0$). (4) (E3): Proposition J\_K^mix ($k_a=m$, $E_j=K_j^{+2}\subset\bar B(0,R_s)$)
