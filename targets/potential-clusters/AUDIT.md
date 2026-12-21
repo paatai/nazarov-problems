@@ -34,3 +34,21 @@ random spherical harmonics (NS09). This is the source's own potential version of
 **Launched 08:59 PT:**
 - hostile audit A: bc-8929971a;
 - blind reconstruction A (level 1, brief `blind_statements_A.md`, claims P1–P7): bc-38f772df.
+
+## Blind reconstruction A (bc-38f772df; level 1; final 2026-12-21 09:35 PT)
+`blind_reconstruction_A.md` (md5 7f8d670e…, 582 lines) and `code_blind_A/` (clusters_check.py, results.txt). Read only the brief,
+ROLES.md, the N092 and N095 sheets and the verified `targets/trig-lower-tail/blind_reconstruction_A.md`.
+- P1 VALID (min-max: |μ_j − λ_j| ≤ ‖V‖_∞). P2 VALID (Riesz projections, ‖Q − P‖ ≤ v_∞/(n − v_∞); C^r kernel comparison
+  O(n^{a+b}) against n^{1+a+b}; Mehler–Heine in C^r). P3 VALID (tameness in every C² chart, NS16 Theorem 3; a = 4πν_RPW via NS09).
+- P4 VALID (own proof: truncated stable counts on geodesic squares of side T/n, local L²→sup lemma, reverse Markov, Gaussian
+  isoperimetry in ℝ^{2n+1}). P5 VALID (Sard and Alexander duality: #domains = N + 1). P6 VALID (degree windows).
+- P7 VALID as far as searched, WITH A CAVEAT: nothing found for V ≢ 0, nor P4 for any non-round metric; but for non-round Zoll
+  metrics on S² the analogue of P3 follows directly from Canzani–Galkowski–Keeler (arXiv:2211.09644, J. Spectr. Theory 15 (2025)
+  995–1044, Theorem 2 and Corollary 1.2 with N = 1; every Zoll S² is SC_T) plus NS16 Theorem 3, and CGK point to this in words
+  after (1.17). So "or any non-round metric" must not be claimed for the law of large numbers. The citation-index search was
+  rate-limited and the zbMATH API failed.
+- Upper tail: not claimed, not proved (NS09 Claims 2.3–2.4 fail on H_n^V); consistent with the constructor.
+- Numerics (V = x₃ + x₁x₂, n = 8, 16, 24): 2n + 1 eigenvalues in the window; ‖Q − P‖ ≈ 0.34/n; kernel → J₀ at rate ≈ 1/n.
+- The CGK finding was sent to the auditor at 09:38 PT as a literature note (no proof content).
+
+**Open:** hostile audit A (bc-8929971a).
