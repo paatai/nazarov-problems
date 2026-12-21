@@ -1864,3 +1864,14 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   - Blind reconstruction: all claims proved by its own arguments, the lower tail by the same 2009 route.
   - Also: the N196 mapping-tori blind passed, the Kostlan variance limit (N094 item (6)) and the real algebraic variance (item (5))
     files were closed, and the tricosm/hexacosm claim went to checks.
+- 2026-12-21 08:47 PT — **N196: finite-order mapping tori with det(I − ρ) odd, verified (sheet item (7)).** These groups ℤⁿ ⋊_ρ ℤ are
+  exactly the mapping tori of finite order that the (ℤ/2)² criterion leaves open; the tricosm and hexacosm groups are the case n = 2.
+  - Result: a generating set with an element of t-exponent ±1 and an even element outside its cyclic group, or with an odd element
+    and a translation, has a Borel perfect matching for every free Borel action, hence an FIID perfect matching. Example:
+    {t^±1, e^±1} for a cyclic vector e, as for the companion matrices of Φ₅ and Φ₁₂.
+  - Method: cosets are switched in groups of four, because pairs provably do not suffice for Φ₁₂.
+  - Hostile audit: all mathematics valid, with fixes in placement. One corollary is the existing item (4)(b), and the proposed
+    "uncovered" example is covered through a subset. The audit supplied an uncovered replacement for Φ₃ ⊕ Φ₆, which the
+    coordinator re-checked by hand, and the exact "still open" criterion.
+  - Blind reconstruction: all claims proved by its own route.
+  - Also: N225 long-range hostile audit done (valid; the planar novelty is partly known at high levels), blind running.

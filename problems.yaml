@@ -4564,7 +4564,7 @@ problems:
   year: 2009
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: every Cayley graph of each of the 17 wallpaper groups has an FIID perfect matching; for the one-ended, amenable, non-abelian group p3 this answers Bowen–Kun–Sabok Question 1.5 (new as far as we can tell). Every Cayley graph of an infinite group surjecting onto (Z/2)^2 has one (a short consequence of Bowen–Kun–Sabok Thm 1.4); hence for infinite nilpotent groups every Cayley graph has one unless the group is Z ⋉ (finite of odd order), when none does. Contracting the cosets of a finite subgroup of odd order (not necessarily normal) gives further examples, such as the lamplighters B ≀ Z with B ≠ 1 of odd order (new as far as we can tell). Every Cayley graph whose generating set contains two finite subgroups generating an infinite group has one; this settles the kagome lattice (a short consequence of one-ended FIID spanning forests). For the tricosm and hexacosm groups (the two closed flat 3-manifold groups not covered otherwise), the Cayley graphs with generators t^±1, e_1^±1, and every generating set containing an odd element and a translation, an element of t-exponent ±1 with an even element outside its cyclic group, or t^±2, have Borel perfect matchings for every free Borel action, hence FIID perfect matchings (new as far as we can tell). For two-ended groups the question is settled: a Cayley graph has an FIID perfect matching iff the group is not Z ⋉ (finite of odd order), whatever the generating set; the slabs of Z ⋉ Δ have perfect matchings for all large lengths iff |Δ| is even and some generator has even level (Gallai–Edmonds on slabs; new as far as we can tell for non-abelian groups with non-bipartite Cayley graphs), and then every free Borel action has a Borel perfect matching. Open: Question 1.5 in general, e.g. BS(1,2) with generators a^±1, t^±1, or the tricosm group with generators (e_1 t^3)^±1, (t^4)^±1'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: every Cayley graph of each of the 17 wallpaper groups has an FIID perfect matching; for the one-ended, amenable, non-abelian group p3 this answers Bowen–Kun–Sabok Question 1.5 (new as far as we can tell). Every Cayley graph of an infinite group surjecting onto (Z/2)^2 has one (a short consequence of Bowen–Kun–Sabok Thm 1.4); hence for infinite nilpotent groups every Cayley graph has one unless the group is Z ⋉ (finite of odd order), when none does. Contracting the cosets of a finite subgroup of odd order (not necessarily normal) gives further examples, such as the lamplighters B ≀ Z with B ≠ 1 of odd order (new as far as we can tell). Every Cayley graph whose generating set contains two finite subgroups generating an infinite group has one; this settles the kagome lattice (a short consequence of one-ended FIID spanning forests). For the tricosm and hexacosm groups (the two closed flat 3-manifold groups not covered otherwise), the Cayley graphs with generators t^±1, e_1^±1, and every generating set containing an odd element and a translation, an element of t-exponent ±1 with an even element outside its cyclic group, or t^±2, have Borel perfect matchings for every free Borel action, hence FIID perfect matchings (new as far as we can tell). The same holds for every group Z^n ⋊_ρ Z with ρ of finite order and det(I − ρ) odd (exactly the mapping tori of finite order with a single homomorphism onto Z/2, such as the companion matrices of the cyclotomic polynomials Φ_5 and Φ_12 for n = 4): a generating set containing an element of t-exponent ±1 and an even element outside its cyclic group, or an odd element and a translation, has Borel perfect matchings for every free Borel action, for example {t^±1, e^±1} with e a cyclic vector of ρ (new as far as we can tell for n >= 4; cosets are switched in groups of four, since pairs do not suffice). For two-ended groups the question is settled: a Cayley graph has an FIID perfect matching iff the group is not Z ⋉ (finite of odd order), whatever the generating set; the slabs of Z ⋉ Δ have perfect matchings for all large lengths iff |Δ| is even and some generator has even level (Gallai–Edmonds on slabs; new as far as we can tell for non-abelian groups with non-bipartite Cayley graphs), and then every free Borel action has a Borel perfect matching. Open: Question 1.5 in general, e.g. BS(1,2) with generators a^±1, t^±1, or the tricosm group with generators (e_1 t^3)^±1, (t^4)^±1'
   openness_file: catalog/openness/G_prob_comb.md
   status_refs:
   - label: E. Csóka, G. Lippner, Groups Geom. Dyn. 11 (2017); every non-amenable Cayley graph has an FIID perfect matching
@@ -4579,7 +4579,7 @@ problems:
   target: fiid-matchings
   progress: partial
   result: partial
-  short_title: FIID perfect matchings for every Cayley graph of the 17 wallpaper groups, of every group with a (Z/2)^2 quotient, and of every two-ended group other than Z ⋉ (odd)
+  short_title: FIID perfect matchings for every Cayley graph of the 17 wallpaper groups, of every group with a (Z/2)^2 quotient, and of every two-ended group other than Z ⋉ (odd); Borel matchings for the standard generators of finite-order mapping tori with det(I − ρ) odd
   keywords:
   - factor of iid
   - perfect matchings
@@ -4592,8 +4592,10 @@ problems:
   - lamplighter groups
   - two-ended groups
   - Gallai–Edmonds decomposition
-  recorded: '2026-12-21 06:32 PT'
-  recorded_commit: 221b8278
+  - Borel matchings
+  - mapping tori
+  recorded: '2026-12-21 08:47 PT'
+  recorded_commit: 7a0d94ee
 - id: N197
   slug: limiting-independence-ratio-of-random-regular-gr
   title: Limiting independence ratio of random regular graphs
