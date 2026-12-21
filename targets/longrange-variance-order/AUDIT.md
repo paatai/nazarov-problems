@@ -74,4 +74,41 @@ The proposed sheet text is §12 (N225 item (N)); the attack list is §11.
 - LaTeX the auditor would accept (item (N), proof in brief, credit, a "Previous results" clause on MM25, the "What remains"
   replacement, audit-record line, bibitems BMM22, MM25 v2, Ham50, CR51, BGT87): section "LaTeX I would accept".
 
-**Open:** blind A (bc-51036594).
+## Blind reconstruction A (bc-51036594; level 1; final 2026-12-21 10:40 PT)
+`blind_reconstruction_A.md` (md5 22a46af1…, 513 lines) and `code_blind_A/` (`p6_covariance_check.py`, md5 2e2f9336…, 48 lines, with
+its output `.out`, md5 596aeb32…; evidence only). Brief `blind_statements_A.md` (claims P1–P7); third-party sources in /tmp only; no
+forbidden file opened; no git commands.
+
+**Verdicts (own proofs):**
+- P1 VALID: superadditivity (limit = sup, upper bound); every component contains a tangency point (F = ℓ, ∇F ∥ e₁), whose Kac–Rice
+  count gives finiteness, decay in ℓ and ℓ-uniform constants; positivity from density of the Cameron–Martin space in C(ball),
+  Anderson's inequality and a bump; local Lipschitz continuity from a path-jump lemma and a Kac–Rice crossing count; the R^{d−1}
+  defect by a face recursion with C independent of ℓ (stronger than claimed).
+- P2 VALID: regression F = F⊥ + Z m_T with Z = ∫Fψ_T; the Cameron–Martin identity for E[N·Y_t]; the shift split into a constant
+  of order σ_T and an error of sup-norm ≤ |a|η (LF3), the error costing O(|a|ηR^d); (DC) and P1 give the constant shift's effect
+  ≥ c|a|R^d; Cauchy–Schwarz. α < 2 is used so that R^dσ_T ≫ R^{d−1}.
+- P3 VALID (ν locally Lipschitz, positive, tends to 0, so ∫ν′ < 0 on intervals); P4 VALID (scaling, uniform convergence theorem,
+  Potter bounds); P5 VALID through BMM25 v2 Theorem 4 (Assumption 1 checked) with Karamata — BMM25 Corollary 2(1) does not apply as
+  stated when Θ is not constant; P6 VALID (monotone convergence; q̂ > 0 by Gamma subordination; numerics in d = 3).
+- P7: the d = 2 comparison VALID with precisions (BMM22 Theorem 2.7 is the planar P2 under spectral hypotheses; its Dini condition
+  is (DC); the upper bound comes from BMM25, whose §1 misprints BMM22's bound as R^{2−β}L(R)). The novelty sentence is VALID for
+  fields on ℝ^d as far as its searches tell, INVALID as worded "for any field": McAuley–Muirhead arXiv:2501.14707 (Theorem 1.4,
+  already in v1 of January 2025) prove Var ∼ βμ′(ℓ)²R^{d+2} = R^{2d−α} for the lattice GFF in every d ≥ 3, and Theorem 1.10 a lower
+  bound for lattice fields with an i.i.d. component. It also notes that the N225 sheet's sentence on [MM25] in the credit for (8)
+  ("through an independent i.i.d. component") undersells this.
+
+## Coordinator verdict (2026-12-21 10:43 PT): VERIFIED
+- Theorem S (a)–(c) and the example passed both checks: the audit (C1–C18, no gap; (a) for all R ≥ R_0) and the blind (P1–P6 by
+  its own routes). The novelty claim passed in the form both checks give independently: new as far as we can tell for fields on
+  ℝ^d, d ≥ 3, expected and stated as known by specialists; the lattice analogue is McAuley–Muirhead's; in the plane, essentially
+  BMM22 Theorem 2.7.
+- F2 (Prop 7.2(i): "every integer k with 2k > d − β", not "every k ≥ 1") is recorded here as a correction to `constructor_A.md`;
+  nothing depends on it, and it does not reach the sheet.
+- Sheet N225: the audit's LaTeX (with F1 and F3 applied) recorded as item (9), with the "Previous results" clause on [MM25], the
+  "What remains" replacement, the audit-record line and the bibitems (BMM22 with DOI and arXiv, MM25 v2, Ham50, CR51, BGT87).
+  Coordinator changes: one sentence on the blind reconstruction after the proof in brief; in "What remains", the exact order is
+  attributed to "the additional hypotheses of (9)" and the α ≥ 2 upper bound to "the upper bounds of [BMM25]" (the blind's P5 remark:
+  Corollary 2(1) needs a radial kernel); the [MM25] sentence in the credit for (8) rewritten to state Theorems 1.4 and 1.10 (the
+  blind's remark); one header sentence. PDF 13 pages, no unresolved references. N225 stays half.
+
+TARGET CLOSED.
