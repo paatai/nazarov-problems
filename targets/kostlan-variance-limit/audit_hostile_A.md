@@ -553,3 +553,68 @@ Optionally, complete [BMM24] to "Ann. Probab. **52** (2024), no. 3, 882--922" (R
 - 07:08 — citations checked (including McAuley v1 numbering and arXiv version histories); factor $2|\mathbb S^m|$ recomputed; first line-by-line pass of §§3–10; verdict table saved.
 - 07:26 — numerics: BF sides 16–96, Kostlan $\mathbb S^2$, $\mathbb S^3$ Prop C(c) runs done; literature searches done; journal data checked (Crossref); full write-up of §§3–9.
 - 07:46 — BF side 128 and the step-$0.05$ runs (BF sides 32 and 64; Kostlan $n=100$, $200$) done; extrapolation fits (`fit_bf.json`); constructor_A.md re-checked unchanged. The N094 sheet gained items (4) and (5) during the audit (md5 393856b3…, 350 lines): the label is now (6), §9 was rewritten for that sheet, and a consistency edit of the item-(5) remark was added (F5(h), §3.9).
+
+---
+
+## Confirmation of version 2 (08:18 PT)
+
+**Object.** `constructor_A.md` version 2: md5 `c2660cdbc0559f4609b5d50d929d9036`, 809 lines, commit 0e3a5a2e, re-checked unchanged before writing. Version 1 (md5 `1d47310c84c5f0ef27ff705b5cb6e9a4`, commit a74c0575) was extracted with `git show` for the comparison. I read the "Version 2 changes" table, mapped every hunk of the version 1 → version 2 diff to its rows (no hunk falls outside the listed locations), and re-read every changed passage in context. The text above this section is unchanged; its md5 is the `622287a2…` cited in v2 §15, so v2's "audit §k" references stay valid. New evidence in `code_audit_A/`: `check_v2.py` → `check_v2.json` (points 4 and 6) and `zn_empty_check.py` → `zn_empty_check.json` (point 5).
+
+**Verdict: CONFIRMED WITH REMARKS.** F1–F5 (with F5(h)) and R1–R8 are applied correctly. No statement other than Lemma 6.1 changed, and Lemma 6.1 changed exactly as F1 required. Sheet item (6) is unaffected. Remarks C1 and C2 at the end are editorial and optional; no new version is needed.
+
+**1. F1, Lemma 6.1(iii): VALID.**
+- (iii) now holds almost surely for each fixed $r\in(0,\pi\sqrt n/2)$, hence simultaneously for any countable set of such radii.
+- The proof applies Bulinskaya on the fixed $(m-1)$-sphere to $(f,\nabla_{tan}f)$, whose law is non-degenerate because $S(p_0,q')$ is invertible. The parenthesis covers every $r\notin Z_n$ without §2.1.
+- The rank count also holds at $q'=q$. $U_{X^t}(q)=tU_X(q)+\bar tU_{\tilde X}(q)$ is an observation with independent non-degenerate noise, so conditioning on it does not lower the rank of the conditional covariance of $U_X(q')$ given $U_X(p_0)$.
+- (iii) is used only in §9.1, through Lemma 5.2. Its hypothesis is transversality at $r_1$ and at one fixed $R=R_k$, with $n$ large enough that $R+1<\pi\sqrt n/2$ (v2 line 486). Nothing needs all $r$ at once.
+- The Remark (F1) states the counterexample of §3.4 above correctly.
+
+**2. F2, §7 preamble with balls: VALID; the corner and boundary bookkeeping is right.**
+- $\mathcal O\subset C^3(\mathbb R^m)$ is a $G_\delta$ set. The listed fields lie in it a.s., by Bulinskaya as in Lemma 6.2 and, for $G\pm\kappa\rho$, by Lemma 7.3(i).
+- The pieces $\bar B_s$, $\bar B_r\setminus B_s$ and $\bar B_{r'}\setminus B_r$ are compact manifolds whose boundary components $\partial B_s,\partial B_r,\partial B_{r'}$ are pairwise disjoint, so no corners occur.
+- Along the linear $C^3$ path, $0$ stays a regular value on $\bar B_{r'}$ and on the three spheres, since both conditions are open in $C^1$ on compacts. On each piece the zero sets therefore form a proper $C^3$ family with $\pi$ and $\pi|_\partial$ submersions. [KV, Lemma 3.5′.E] gives a flow preserving each boundary sphere separately, and on the spheres the zero sets fibre trivially.
+- Each sphere bounds only its two neighbouring pieces ($\partial B_{r'}$ only one), and $\bar B_s\cap(\bar B_{r'}\setminus B_r)=\emptyset$. Lemma 4.0 therefore applies to $Z\cap\bar B_r$ (two pieces) and to $Z\cap\bar B_{r'}$ (three pieces). It determines the components, the inclusions, and which components meet $\bar B_s$ and $\partial B_r$.
+- The three limits are correct. In $r'$ the limit is monotone and holds because paths are compact. In $r$ the sequence is eventually constant, because only finitely many components meet $\bar B_s$. In $s$ it is monotone. So $N_\infty$ is Borel on $\mathcal O$.
+- Cubes remain in §7 only in Lemma 7.1 and its use for (β) in Lemma 7.2, which are probability estimates with no topology.
+
+**3. F3 on $C^3$: consistent with the path regularity of the fields.**
+- $C^3(\mathbb R^m)$ is Polish and $E$ is Borel in it (point 2). Lusin–Souslin through the continuous injection $C^3\hookrightarrow C$, the trace of the product $\sigma$-algebra on $C(\mathbb R^m)$, and continuity of paths give $\mathbb P(F\in E)=\mathbb P(F\in\mathbf E)$, and likewise for $F+\kappa b$. [Sev23, Lemma 2.4] then applies to $\mathbf E$.
+- Every field entering §7 has $C^\infty$ paths a.s.: $F$; $G=F-c\cdot V$ with $c\in C^\infty$ (Lemma 6.2); and the shifts $\kappa b$, $\kappa b_u$, $c\cdot v$ and $\kappa\rho$ with $\rho\in C^\infty_c(B_{1/4})$. So each is a random element of $C^3(\mathbb R^m)$.
+- $(g,v)\mapsto g+\kappa b+c\cdot v$ is continuous from $C^3\times\mathbb R^{2m+2}$ to $C^3$. This gives the joint measurability for steps 2 and 4 of Lemma 7.2, also with $\mathcal O\setminus E$.
+- $C^3$ is the better class. The linear paths of point 2 are then $C^3$ families and the Ehresmann field is $C^2$, as Lemma 4.2 needs. On $C^1$, as in §§3.5 and 7 above, local constancy would have needed an extra smoothing step.
+
+**4. F4 and F5: applied.**
+- §11. Only the interior part of the pivotal formula is called available. The block-variance asymptotics are "Expected to follow by the method of Theorem A (not written)". (B3) is rewritten: the boundary count is non-local, arm-event bounds as in [McA26, §4.3] are needed, and there is a $d\ge3$ caveat citing [DRRV23]. (B4) cites [McA26, §5.3], and the CLT assessment is marked as the constructor's opinion. No "smallest missing lemma" claim remains.
+- Citations. McA26 numbers are labelled arXiv v2 throughout. [Sev23] is cited as Lemma 2.4 and Cor. 1.2. BMM24 has its volume, issue, pages and DOI (R8), and [DRRV23] is listed. §12 credits McAuley's anticipation of limit theorems on manifolds ([McA26, §2.5]).
+- §13. The five quoted blocks (a)–(e) are byte-identical to lines 163–173, 157–161, 244–256, 308–314 and 317–328 of the sheet at a41c495f (`check_v2.json`: 5 blocks, all identical). That sheet has md5 `5ead493f7cd7ae85c941d5c71d9a2397` and 389 lines, the same as the current working tree.
+- I also compared the recorded sheet with my §9 proposals:
+  - item (6) differs from (i) only in the spelling "normalized";
+  - the item-(5) remark is reworded with the content of (ii);
+  - the bullet of (iii) is followed by a sentence on the blind reconstruction;
+  - (iv) and the first bullet of (v) differ only in the spellings "localization" and "normalization";
+  - the numerics paragraph contains the sentence of (vi), reflowed;
+  - the audit-record line (vii) and the Sev23 bibitem (ix) are identical;
+  - the BMM24 bibitem is completed (R8);
+  - the header and status lines (viii) state the asymptotic formula.
+
+**5. R1–R8 and §2.1: applied; the proof that $Z_n=\emptyset$ is correct.**
+- R1–R8 are each applied as recommended:
+  - R1 (Lemma 7.3): $r_4$ is fixed before $\kappa_2\le1$, and $r_2(1,u)$ serves all $|\kappa'|\le1$;
+  - R2: Lemma 5.3 for general $x$;
+  - R3: §§2.1, 4 and 6;
+  - R4: the bullet "near $\pm p_0$" is removed;
+  - R5 (§2.1): the consequence of Lemma 3.1(b), with $\nabla c=Y(p(\xi))$ derived correctly;
+  - R6: §9.4;
+  - R7: §10, $Q_{1/2}Q_2$;
+  - R8: the BMM24 citation.
+- §2.1. Two distinct points of $\mathbb{RP}^m$ lie in one affine chart, and after an affine change they are $0$ and $e_1$. The cubic family with $2(m+1)$ parameters has a block-triangular jet map with determinant $\det\begin{pmatrix}1&1\\2&3\end{pmatrix}=1$. Homogenising with the chart coordinate (degree $3\le n$) and the radial projection give a triangular isomorphism onto the spherical 1-jets. The Kostlan law has full support on forms of degree $n$. Hence $(U_X(p),U_X(q))$ is non-degenerate, and $S=I-B^TB$ is invertible (Schur complement).
+- Numerical cross-check (`zn_empty_check.json`, evidence only). The jet determinant is $1$ for $m=2,\dots,6$. For $m\in\{2,3,4\}$ and $n\in\{3,4,5,6,8,12\}$, $\lambda_{min}(S)>0$ at all 4000 grid angles in $[0.02,\pi-0.02]$. There is no interior dip: on $[0.1,\pi-0.1]$ the minimum, at least $2.6\cdot10^{-7}$, is attained at the end points, and $\lambda_{min}(S)$ decays like $\theta^6$ and $(\pi-\theta)^6$ towards $0$ and $\pi$.
+
+**6. Statements and sheet item (6): unchanged.**
+- `check_v2.json`: both versions have the same 26 labelled statements, and only Lemma 6.1 differs. In (i)–(ii) the quantifier moved into each item with the same content; (iii) changed as F1 required, and the new form is weaker and suffices.
+- Outside the statements, every hunk is a citation form, one of F1–F5 or R1–R8, or new text listed in the table.
+- Theorem A, Corollaries A.1–A.3, Proposition C and Theorem B are word-for-word as in version 1, and the sheet has not changed since a41c495f. So N094 item (6) is unaffected: the limit $2|\mathbb S^m|\sigma^2_{BF}(m)$ for every $m\ge2$, the same limit for nodal domains, the $\mathbb{RP}^m$ statement for $m=2$ or odd $n$, and the corrected item-(5) remark.
+
+**Remarks (editorial, optional).**
+- **C1 (§10, second proof of $N_{self}=1$).** "Such an involution flips exactly one edge" is stated with a pointer to §3.9 above, where the two-line reason is given: the centre of the tree is invariant and is not a vertex, so it is a flipped edge, and two flipped edges would contradict distance preservation. Copying that reason would make the file self-contained. Nothing depends on it, since the homology proof of Proposition C(b) stands alone.
+- **C2 (Lemma 6.1(iii), last clause).** "Simultaneously for all $r\in\{r_1\}\cup\{R_k\}$" tacitly means the radii below $\pi\sqrt n/2$, since (iii) is stated only for those. §9.1 fixes $R=R_k$ and takes $n$ with $R+1<\pi\sqrt n/2$, so the use is correct as written.

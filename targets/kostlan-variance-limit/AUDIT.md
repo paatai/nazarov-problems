@@ -138,3 +138,18 @@ d^{−m/2} Var N_d on a real projective manifold that we know of (Kostlan's ℝP
   are C³; and the short proof that the avoidance set Z_n is empty for n ≥ 3 (§2.1) is new text, though the fact is the kostlan-variance
   audit's K-F2 and nothing depends on it.
 - Sent to the auditor (bc-4e816bf1) for confirmation at 08:09 PT.
+
+**Auditor's confirmation of version 2 (bc-4e816bf1; 08:18 PT): CONFIRMED WITH REMARKS.** `audit_hostile_A.md` has a new section
+"Confirmation of version 2" (md5 6c47e50e…, 620 lines); its first 55,799 bytes are unchanged (md5 622287a2…, checked by the
+coordinator), so the constructor's "audit §k" references stay valid.
+- F1–F5 VALID as applied. On F2: the three pieces have pairwise disjoint boundary spheres, so there are no corners. On F3: C³ is
+  consistent with the paths of all conditioned Bargmann–Fock fields (C^∞ almost surely), and is better than the audit's C¹ (the
+  Ehresmann flow needs C³ families).
+- R1–R8 applied; the new proof that Z_n is empty is correct (jet determinant 1, numerical cross-check in
+  `code_audit_A/zn_empty_check.py`).
+- Statements: the same 26 labels, only Lemma 6.1 changed (as F1 requires); the five quoted blocks of §13 are byte-identical to the
+  sheet at a41c495f (`code_audit_A/check_v2.py`). Sheet item (6) is unaffected.
+- Optional remarks: C1, §10's second proof of N_self = 1 should give the two-line reason (the centre of the tree; distance
+  preservation) instead of pointing to audit §3.9; C2, the last clause of Lemma 6.1(iii) should say explicitly that the radii lie
+  below π√n/2 (§9.1's use is correct as written).
+- Version 2.1 with C1 and C2 requested from the constructor (bc-2dba8c15) at 08:23 PT; the coordinator checks it against the diff.

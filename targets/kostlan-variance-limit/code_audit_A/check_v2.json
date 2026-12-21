@@ -1,0 +1,82 @@
+{
+ "section13": {
+  "n_blocks": 5,
+  "a": {
+   "lines": [
+    163,
+    173
+   ],
+   "identical": true,
+   "n_lines": 11
+  },
+  "b": {
+   "lines": [
+    157,
+    161
+   ],
+   "identical": true,
+   "n_lines": 5
+  },
+  "c": {
+   "lines": [
+    244,
+    256
+   ],
+   "identical": true,
+   "n_lines": 13
+  },
+  "d": {
+   "lines": [
+    308,
+    314
+   ],
+   "identical": true,
+   "n_lines": 7
+  },
+  "e": {
+   "lines": [
+    317,
+    328
+   ],
+   "identical": true,
+   "n_lines": 12
+  }
+ },
+ "statements": {
+  "n_v1": 26,
+  "n_v2": 26,
+  "only_in_v1": [],
+  "only_in_v2": [],
+  "changed": [
+   "Lemma 6.1"
+  ],
+  "labels": [
+   "Corollary 3.2",
+   "Corollary A.1",
+   "Corollary A.2",
+   "Corollary A.3",
+   "Definition 3.0",
+   "Definition 4.1",
+   "Definition 4.3",
+   "Definition 4.5",
+   "Lemma 4.0",
+   "Lemma 4.2",
+   "Lemma 4.4",
+   "Lemma 4.6",
+   "Lemma 5.2",
+   "Lemma 5.3",
+   "Lemma 6.1",
+   "Lemma 6.2",
+   "Lemma 7.1",
+   "Lemma 7.2",
+   "Lemma 7.3",
+   "Lemma 8.1",
+   "Lemma 8.2",
+   "Proposition 3.1",
+   "Proposition 7.4",
+   "Proposition C",
+   "Theorem A",
+   "Theorem B"
+  ]
+ }
+}
