@@ -61,3 +61,8 @@ Folder `targets/u-large-bang/`. Sheet: `problems/N139-*/problem.tex`. Source: Na
 The a priori information at the maximum: f = T*(Ψ'(S*g)) with T the linearized partial sum operator, ‖f‖_2 ≤ δ, ∫Ψ'(S*g)S*g ≤ δ‖g‖_2.
 *Obstruction to understand.* Contact of S_nF with the wall at the same points for all n in a long frequency interval. One may start with bounded test functions h_0 = ψ·1_{|ψ| ≤ L}, for which S*h_0 is exponentially
 integrable. The dyadic (Walsh) model is a good testing ground; a complete answer for the Walsh system would be a result.
+
+## Correction (14:29 PT)
+**Target H (N149):** the main claim planned here, for A = U_l² (condition (r2) and dj ∈ ℓ⁴), is already in the source: Theorem 6.4 of Nazarov–Peherstorfer–Volberg–Yuditskii, arXiv:math/0311469v3, Appendix. The constructor found this
+at 14:26 PT and I checked it in the source. The sheet N149 had overlooked it and is corrected. The constructor continues with the other polynomials: all nonnegative A with interior double zeros at arbitrary positions, and the failure of (r2)
+at zeros of higher multiplicity.

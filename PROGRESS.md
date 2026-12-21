@@ -2193,3 +2193,5 @@ following one (problems.yaml, README).
 - 2026-12-21 14:27 PT — **Two extensions of N081/N083 go to a separate audit and blind check** (nothing on the sheets yet): the sharp bound for all planar equations div(A∇u) = 0 with measurable coefficients, and log² in place of log on larger discs.
 - 2026-12-21 14:27 PT — **N095 at natural speed: all four constructors report proofs.** New: Bargmann–Fock (speed R² for every m ≥ 2, every level, exact for m = 2) and band-limited ensembles on tori, spheres and ℝ^m (speed T²).
   Hostile audits and blind reconstructions of both launched 14:25 PT. For m ≥ 3 the speed of the volume stays open in all four classes. Nothing recorded yet.
+- 2026-12-21 14:29 PT — **N149: the sheet is corrected; a planned claim of the fifteenth pass is already known.** For A = U_l² the Jacobi counterpart of Simon's conjecture (the quadratic condition together with dj ∈ ℓ⁴) is Theorem 6.4 of the
+  source paper itself; the sheet had overlooked it. The constructor found this and goes on with the remaining polynomials. Status of N149 unchanged (no result of this project).
