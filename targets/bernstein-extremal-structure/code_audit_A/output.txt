@@ -1,0 +1,248 @@
+Curated by Paata Ivanisvili
+
+Saved outputs of the scripts in this folder (floating point, evidence only), 21 December 2026.
+
+== poly_structure.py p_num p_den m [Estar]   (runs that satisfy the hypothesis e > E_{2m-2}(p) of Lemma 4.3)
+p=3/1 m=8 type M=9 (m+1)  scaled error n^p e = 0.588645280272068216  iterations 7 delta 3.35e-58
+  signs of sigma(-1)^k r_k: [1, 1, -1, -1, -1, -1, -1, -1, -1]  [alpha] = 1
+  max |g|/e on [0,1] minus 1: -6.49e-57
+  c = 0.0  zeros of g-ce in the slit plane, zeros in (0,1): (9, 9)  expected 9
+  c = 0.93  zeros of g-ce in the slit plane, zeros in (0,1): (9, 9)  expected 9
+  c = -0.93  zeros of g-ce in the slit plane, zeros in (0,1): (9, 9)  expected 9
+  range of v_m on the slit: 7.2995e-7 3.1415927 ; at x = 10^6: 3.1415927
+  Lemma 7.1, exact form at node j=1: lhs 1.08344043566678  rhs 1.08344043566678
+  Lemma 7.1, exact form at node j=2: lhs 1.45417972154161  rhs 1.45417972154161
+  Lemma 7.1, exact form at node j=4: lhs 1.35263100581256  rhs 1.35263100581256
+  Lemma 7.1, exact form at node j=8: lhs 0.302092823739361  rhs 0.302092823739361
+p=5/2 m=9 type M=10 (m+1)  scaled error n^p e = 0.273776810752642425  iterations 11 delta 1.81e-57
+  signs of sigma(-1)^k r_k: [1, 1, -1, -1, -1, -1, -1, -1, -1, -1]  [alpha] = 1
+  max |g|/e on [0,1] minus 1: 1.41e-56
+  c = 0.0  zeros of g-ce in the slit plane, zeros in (0,1): (10, 10)  expected 10
+  c = 0.93  zeros of g-ce in the slit plane, zeros in (0,1): (10, 10)  expected 10
+  c = -0.93  zeros of g-ce in the slit plane, zeros in (0,1): (10, 10)  expected 10
+  range of v_m on the slit: 2.6253e-5 3.1415927 ; at x = 10^6: 3.1415927
+  Lemma 7.1, exact form at node j=1: lhs 1.23431347642878  rhs 1.23431347642878
+  Lemma 7.1, exact form at node j=2: lhs 1.63457612286306  rhs 1.63457612286306
+  Lemma 7.1, exact form at node j=5: lhs 1.35257876381687  rhs 1.35257876381687
+  Lemma 7.1, exact form at node j=9: lhs 0.287743454130039  rhs 0.287743454130039
+p=5/2 m=9 type M=9 (m+0)  scaled error n^p e = 0.6  iterations 8 delta 1.24e-58
+  signs of sigma(-1)^k r_k: [1, 1, -1, -1, 1, 1, 1, 1, 1, 1]  [alpha] = 1
+  max |g|/e on [0,1] minus 1: -2.03e-58
+  c = 0.0  zeros of g-ce in the slit plane, zeros in (0,1): (9, 9)  expected 9
+  c = 0.93  zeros of g-ce in the slit plane, zeros in (0,1): (9, 9)  expected 9
+  c = -0.93  zeros of g-ce in the slit plane, zeros in (0,1): (9, 9)  expected 9
+  range of v_m on the slit: 6.08e-76 2.1424272 ; at x = 10^6: 6.0799572e-76
+  Lemma 7.1, exact form at node j=1: lhs 0.842299741862901  rhs 0.842299741862901
+  Lemma 7.1, exact form at node j=2: lhs 0.858003696097829  rhs 0.858003696097829
+  Lemma 7.1, exact form at node j=4: lhs 0.531885972365267  rhs 0.531885972365267
+  Lemma 7.1, exact form at node j=8: lhs 0.0874771399863995  rhs 0.0874771399863995
+p=1/2 m=7 type M=8 (m+1)  scaled error n^p e = 0.348266841549177397  iterations 7 delta 5.08e-44
+  signs of sigma(-1)^k r_k: [1, -1, -1, -1, -1, -1, -1, -1]  [alpha] = 0
+  max |g|/e on [0,1] minus 1: 5.42e-58
+  c = 0.0  zeros of g-ce in the slit plane, zeros in (0,1): (8, 8)  expected 8
+  c = 0.93  zeros of g-ce in the slit plane, zeros in (0,1): (8, 8)  expected 8
+  c = -0.93  zeros of g-ce in the slit plane, zeros in (0,1): (8, 8)  expected 8
+  range of v_m on the slit: 0.39492 3.1415927 ; at x = 10^6: 3.1415927
+  Lemma 7.1, exact form at node j=1: lhs 2.12058073378271  rhs 2.12058073378271
+  Lemma 7.1, exact form at node j=2: lhs 2.27232111554768  rhs 2.27232111554768
+  Lemma 7.1, exact form at node j=4: lhs 1.64540636135512  rhs 1.64540636135512
+  Lemma 7.1, exact form at node j=7: lhs 0.420655466314718  rhs 0.420655466314718
+p=9/2 m=9 type M=10 (m+1)  scaled error n^p e = 2.50969432322026285  iterations 8 delta 5.34e-57
+  signs of sigma(-1)^k r_k: [1, 1, 1, -1, -1, -1, -1, -1, -1, -1]  [alpha] = 2
+  max |g|/e on [0,1] minus 1: 7.61e-57
+  c = 0.0  zeros of g-ce in the slit plane, zeros in (0,1): (10, 10)  expected 10
+  c = 0.93  zeros of g-ce in the slit plane, zeros in (0,1): (10, 10)  expected 10
+  c = -0.93  zeros of g-ce in the slit plane, zeros in (0,1): (10, 10)  expected 10
+  range of v_m on the slit: 5.3765e-12 3.1415927 ; at x = 10^6: 3.1415927
+  Lemma 7.1, exact form at node j=1: lhs 0.817007939849934  rhs 0.817007939849934
+  Lemma 7.1, exact form at node j=2: lhs 1.19240555946515  rhs 1.19240555946515
+  Lemma 7.1, exact form at node j=5: lhs 1.12051447055554  rhs 1.12051447055554
+  Lemma 7.1, exact form at node j=9: lhs 0.248256181310646  rhs 0.248256181310646
+p=9/2 m=9 type M=9 (m+0)  scaled error n^p e = 12.0  iterations 14 delta 1.68e-42
+  signs of sigma(-1)^k r_k: [1, 1, 1, -1, 1, 1, 1, 1, 1, 1]  [alpha] = 2
+  max |g|/e on [0,1] minus 1: 3.33e-56
+  c = 0.0  zeros of g-ce in the slit plane, zeros in (0,1): (9, 9)  expected 9
+  c = 0.93  zeros of g-ce in the slit plane, zeros in (0,1): (9, 9)  expected 9
+  c = -0.93  zeros of g-ce in the slit plane, zeros in (0,1): (9, 9)  expected 9
+  range of v_m on the slit: 2.4191e-65 1.1325596 ; at x = 10^6: 2.4191423e-65
+  Lemma 7.1, exact form at node j=1: lhs 0.358409139798031  rhs 0.358409139798031
+  Lemma 7.1, exact form at node j=2: lhs 0.400263917526943  rhs 0.400263917526943
+  Lemma 7.1, exact form at node j=4: lhs 0.274750828993184  rhs 0.274750828993184
+  Lemma 7.1, exact form at node j=8: lhs 0.0476114742267356  rhs 0.0476114742267356
+p=1/1 m=8 type M=9 (m+1)  scaled error n^p e = 0.279488837594507448  iterations 7 delta 1.08e-57
+  signs of sigma(-1)^k r_k: [1, -1, -1, -1, -1, -1, -1, -1, -1]  [alpha] = 0
+  max |g|/e on [0,1] minus 1: -1.56e-56
+  c = 0.0  zeros of g-ce in the slit plane, zeros in (0,1): (9, 9)  expected 9
+  c = 0.93  zeros of g-ce in the slit plane, zeros in (0,1): (9, 9)  expected 9
+  c = -0.93  zeros of g-ce in the slit plane, zeros in (0,1): (9, 9)  expected 9
+  range of v_m on the slit: 0.059812 3.1415927 ; at x = 10^6: 3.1415927
+  Lemma 7.1, exact form at node j=1: lhs 1.7917434171071  rhs 1.7917434171071
+  Lemma 7.1, exact form at node j=2: lhs 2.08688576837173  rhs 2.08688576837173
+  Lemma 7.1, exact form at node j=4: lhs 1.69992025433543  rhs 1.69992025433543
+  Lemma 7.1, exact form at node j=8: lhs 0.355781060144932  rhs 0.355781060144932
+p=1/1 m=8 type M=8 (m+0)  scaled error n^p e = 0.5  iterations 7 delta 5.29e-59
+  signs of sigma(-1)^k r_k: [1, -1, 1, 1, 1, 1, 1, 1, 1]  [alpha] = 0
+  max |g|/e on [0,1] minus 1: 3.68e-58
+  c = 0.0  zeros of g-ce in the slit plane, zeros in (0,1): (8, 8)  expected 8
+  c = 0.93  zeros of g-ce in the slit plane, zeros in (0,1): (8, 8)  expected 8
+  c = -0.93  zeros of g-ce in the slit plane, zeros in (0,1): (8, 8)  expected 8
+  range of v_m on the slit: 1.6415e-75 2.0525542 ; at x = 10^6: 1.6414772e-75
+  Lemma 7.1, exact form at node j=1: lhs 1.11476992176119  rhs 1.11476992176119
+  Lemma 7.1, exact form at node j=2: lhs 0.778626352138252  rhs 0.778626352138252
+  Lemma 7.1, exact form at node j=4: lhs 0.359543629030587  rhs 0.359543629030587
+  Lemma 7.1, exact form at node j=7: lhs 0.0731445988596839  rhs 0.0731445988596839
+p=3/1 m=8 type M=8 (m+0)  scaled error n^p e = 1.0  iterations 7 delta 2.14e-58
+  signs of sigma(-1)^k r_k: [1, 1, -1, -1, -1, -1, -1, 1, 1]  [alpha] = 1
+  max |g|/e on [0,1] minus 1: 9.56e-58
+  c = 0.0  zeros of g-ce in the slit plane, zeros in (0,1): (8, 8)  expected 8
+  c = 0.93  zeros of g-ce in the slit plane, zeros in (0,1): (8, 8)  expected 8
+  c = -0.93  zeros of g-ce in the slit plane, zeros in (0,1): (8, 8)  expected 8
+  range of v_m on the slit: 2.8021e-63 3.1034671 ; at x = 10^6: 2.8020553e-63
+  Lemma 7.1, exact form at node j=1: lhs 0.96678664062253  rhs 0.96678664062253
+  Lemma 7.1, exact form at node j=2: lhs 1.20241207736746  rhs 1.20241207736746
+  Lemma 7.1, exact form at node j=4: lhs 0.925028892904108  rhs 0.925028892904108
+  Lemma 7.1, exact form at node j=7: lhs 0.228240298958265  rhs 0.228240298958265
+p=1/2 m=7 type M=7 (m+0)  scaled error n^p e = 0.5  iterations 7 delta 9.13e-42
+  signs of sigma(-1)^k r_k: [1, -1, 1, 1, 1, 1, 1, 1]  [alpha] = 0
+  max |g|/e on [0,1] minus 1: 1.05e-57
+  c = 0.0  zeros of g-ce in the slit plane, zeros in (0,1): (7, 7)  expected 7
+  c = 0.93  zeros of g-ce in the slit plane, zeros in (0,1): (7, 7)  expected 7
+  c = -0.93  zeros of g-ce in the slit plane, zeros in (0,1): (7, 7)  expected 7
+  range of v_m on the slit: 2.9184e-69 2.2964558 ; at x = 10^6: 2.9183771e-69
+  Lemma 7.1, exact form at node j=1: lhs 1.41566349986106  rhs 1.41566349986106
+  Lemma 7.1, exact form at node j=2: lhs 0.826190509035187  rhs 0.826190509035187
+  Lemma 7.1, exact form at node j=3: lhs 0.513438033322  rhs 0.513438033322
+  Lemma 7.1, exact form at node j=6: lhs 0.0948317752343843  rhs 0.0948317752343843
+
+== monotonicity_check.py
+p=1/1 m=12: (10.1) sign pattern exact, min(N-p) = 0.068119; relative defect of (10.2) 3.3e-36, of (10.3) 1.2e-36; v'>0 at all points; u'>0 at all points: True
+   Lemma 7.1 at 12 random points of the half-plane: B between 0.0853684 and 2.69324 (must lie in [0, pi])
+p=3/1 m=12: (10.1) sign pattern exact, min(N-p) = 0.10847; relative defect of (10.2) 1.1e-36, of (10.3) 6.0e-38; v'>0 at all points; u'>0 at all points: True
+   Lemma 7.1 at 12 random points of the half-plane: B between 0.0824509 and 2.57685 (must lie in [0, pi])
+p=9/2 m=12: (10.1) sign pattern exact, min(N-p) = 0.13759; relative defect of (10.2) 1.4e-35, of (10.3) 5.3e-38; v'>0 at all points; u'>0 at all points: True
+   Lemma 7.1 at 12 random points of the half-plane: B between 0.080247 and 2.52729 (must lie in [0, pi])
+p=1/2 m=12: (10.1) sign pattern exact, min(N-p) = 0.056559; relative defect of (10.2) 5.2e-36, of (10.3) 1.1e-36; v'>0 at all points; u'>0 at all points: True
+   Lemma 7.1 at 12 random points of the half-plane: B between 0.086165 and 2.79319 (must lie in [0, pi])
+
+== limit_family.py 1 1 0.5 12 16 20 24 28 32   (second family, p = 1, E = 0.5)
+m=12: converged True, it 6, E*=0.5, signs change at k=[1, 2], y_k/pi = 0.643767296 1.73180564 2.75902222 3.705892 4.57107632
+m=16: converged True, it 6, E*=0.5, signs change at k=[1, 2], y_k/pi = 0.643885492 1.73670345 2.78335203 3.77178042 4.70699083
+m=20: converged True, it 6, E*=0.5, signs change at k=[1, 2], y_k/pi = 0.643940449 1.7389696 2.79462029 3.80239362 4.77043315
+m=24: converged True, it 6, E*=0.5, signs change at k=[1, 2], y_k/pi = 0.643970369 1.74020039 2.80074333 3.81905445 4.80503908
+m=28: converged True, it 6, E*=0.5, signs change at k=[1, 2], y_k/pi = 0.643988431 1.74094245 2.80443605 3.82911119 4.8259545
+m=32: converged True, it 6, E*=0.5, signs change at k=[1, 2], y_k/pi = 0.644000164 1.74142406 2.80683306 3.83564278 4.83954928
+extrapolated E*        : 0.5  (last difference 0.0 )
+extrapolated y_k/pi    : 0.6440385401 1.742997157 2.814664935 3.857003411 4.884068318 5.902681683 6.916213603 
+   last differences    : 4.8e-16 1.7e-13 1.4e-12 5.5e-12 3.3e-11 2.0e-10 9.5e-10
+x                      : 0.5 1.0 2.0 3.0 5.0 8.0 10.0
+v(x)                   : 0.9779734126 1.348721901 1.795397628 2.024089296 1.304448876 0.02764701467 0.003579462352
+u(x)                   : 1.019642044 1.465929091 2.119409052 2.596933847 3.033948972 7.05410157 9.321424263
+f_0,...,f_4            : 0.5 0.2498441482 0.0008409810337 -0.000220227621 5.702733632e-6
+
+== limit_family.py 1 1 0.29 40 46 52 58 64 70   (second family, p = 1, E = 0.29, close to mu(1) = 0.28017)
+m=40: converged True, it 10, E*=0.29, signs change at k=[1, 30], y_k/pi = 0.396445131 1.23243296 2.19111315 3.18472616 4.18821417
+m=46: converged True, it 10, E*=0.29, signs change at k=[1, 30], y_k/pi = 0.396450492 1.23255217 2.19174973 3.18665752 4.19260352
+m=52: converged True, it 10, E*=0.29, signs change at k=[1, 30], y_k/pi = 0.396454107 1.23263256 2.19217908 3.18796033 4.19556506
+m=58: converged True, it 10, E*=0.29, signs change at k=[1, 30], y_k/pi = 0.396456659 1.23268932 2.19248226 3.18888042 4.19765691
+m=64: converged True, it 10, E*=0.29, signs change at k=[1, 30], y_k/pi = 0.396458528 1.23273089 2.19270427 3.18955422 4.19918899
+m=70: converged True, it 10, E*=0.29, signs change at k=[1, 30], y_k/pi = 0.396459937 1.23276223 2.19287169 3.19006239 4.20034454
+extrapolated E*        : 0.29  (last difference 2.8e-40 )
+extrapolated y_k/pi    : 0.3964671177 1.232921936 2.193724837 3.192652266 4.206235047 5.226338871 6.249501524 
+   last differences    : 4.1e-20 1.9e-18 1.4e-16 4.0e-15 3.7e-14 4.7e-14 1.7e-12
+x                      : 0.5 1.0 2.0 3.0 5.0 8.0 10.0
+v(x)                   : 1.274811551 1.749137931 2.323127427 2.663974821 2.998297432 3.12520831 3.138335695
+u(x)                   : 1.351663833 1.966777493 2.941535447 3.807384601 5.486749492 8.121936964 9.960569824
+f_0,...,f_4            : 0.29 0.4577038048 -0.01924935899 0.000493604313 -7.454688588e-6
+
+== limit_family.py 3 1 1.2 ... and 1 1 best ...
+m=14: converged True, it 6, E*=1.2, signs change at k=[2, 5], y_k/pi = 0.730677126 1.67918365 2.67854121 3.65361009 4.57553012
+m=18: converged True, it 6, E*=1.2, signs change at k=[2, 5], y_k/pi = 0.73118912 1.68295381 2.69333216 3.6932044 4.65899904
+m=22: converged True, it 6, E*=1.2, signs change at k=[2, 5], y_k/pi = 0.731448674 1.68486775 2.70084306 3.71332214 4.70148157
+m=26: converged True, it 6, E*=1.2, signs change at k=[2, 5], y_k/pi = 0.731598073 1.68597023 2.70517026 3.72491637 4.72598791
+m=30: converged True, it 6, E*=1.2, signs change at k=[2, 5], y_k/pi = 0.731691851 1.68666256 2.70788793 3.73219958 4.74139091
+m=34: converged True, it 6, E*=1.2, signs change at k=[2, 5], y_k/pi = 0.731754542 1.68712553 2.70970537 3.73707091 4.7516969
+extrapolated E*        : 1.2  (last difference 6.9e-41 )
+extrapolated y_k/pi    : 0.7319750621 1.688754852 2.716102404 3.754221538 4.788005888 5.81544497 6.837413019 
+   last differences    : 1.4e-15 1.2e-14 7.0e-12 7.6e-11 2.6e-10 3.9e-10 1.3e-11
+x                      : 0.5 1.0 2.0 3.0 5.0 8.0 10.0
+v(x)                   : 0.103090675 0.335256014 0.8572642415 1.31273945 1.98352023 2.507622411 2.341556406
+u(x)                   : 0.8899946399 1.659360442 2.873108519 3.840796766 5.426863058 7.272811417 7.750708779
+f_0,...,f_4            : -1.2 2.029266186 0.142407395 -0.001056261918 4.198067765e-6
+m=12: converged True, it 7, E*=0.2798654321237933, signs change at k=[1], y_k/pi = 0.382378916 1.18466256 2.08951317 2.99785205 3.87118688
+m=16: converged True, it 9, E*=0.2799981519563167, signs change at k=[1], y_k/pi = 0.382663376 1.18751224 2.10266858 3.03593089 3.95555729
+m=20: converged True, it 9, E*=0.2800597447604232, signs change at k=[1], y_k/pi = 0.382795362 1.18883518 2.10878645 3.05368906 3.99505759
+m=24: converged True, it 9, E*=0.2800932459388085, signs change at k=[1], y_k/pi = 0.382867143 1.18955487 2.1121174 3.06337092 4.01663433
+m=28: converged True, it 9, E*=0.2801134608899503, signs change at k=[1], y_k/pi = 0.382910454 1.18998917 2.11412847 3.06922087 4.0296853
+m=32: converged True, it 9, E*=0.2801265871387319, signs change at k=[1], y_k/pi = 0.382938576 1.1902712 2.11543478 3.07302259 4.03817237
+extrapolated E*        : 0.2801694990238691  (last difference 3.2e-15 )
+extrapolated y_k/pi    : 0.3830305065 1.191193269 2.119707845 3.085468284 4.065987439 5.053573146 6.045022069 
+   last differences    : 4.3e-15 1.0e-14 2.1e-14 3.2e-13 2.0e-12 5.3e-12 3.6e-12
+x                      : 0.5 1.0 2.0 3.0 5.0 8.0 10.0
+v(x)                   : 1.295625036 1.775742599 2.352883127 2.691204787 3.013957305 3.128473814 3.139169468
+u(x)                   : 1.37655806 2.00495919 3.004388151 3.89621884 5.63625284 8.378683931 10.29076592
+f_0,...,f_4            : 0.280169499 0.4737664428 -0.02134989612 0.0005867763036 -9.502271698e-6
+
+== limit_family.py 3 1 best ... and 5 2 best ...
+m=12: converged True, it 6, E*=0.5899861888068705, signs change at k=[2], y_k/pi = 0.583452212 1.3641489 2.22373087 3.09601881 3.94264682
+m=16: converged True, it 7, E*=0.5904711062784982, signs change at k=[2], y_k/pi = 0.584295002 1.36916976 2.24130796 3.14084573 4.03588765
+m=20: converged True, it 7, E*=0.5906983883170513, signs change at k=[2], y_k/pi = 0.584686703 1.37150582 2.2495053 3.16181923 4.07969597
+m=24: converged True, it 7, E*=0.5908226126639067, signs change at k=[2], y_k/pi = 0.584899911 1.37277803 2.25397461 3.17327228 4.10366712
+m=28: converged True, it 7, E*=0.5908977773213418, signs change at k=[2], y_k/pi = 0.585028616 1.37354623 2.25667507 3.1801986 4.11818041
+m=32: converged True, it 7, E*=0.5909466677137715, signs change at k=[2], y_k/pi = 0.585112209 1.37404527 2.25843004 3.18470231 4.12762408
+extrapolated E*        : 0.5911069586273008  (last difference 5.4e-13 )
+extrapolated y_k/pi    : 0.5853856101 1.375677896 2.264175333 3.199459837 4.158605304 5.130966616 6.111218684 
+   last differences    : 1.7e-13 3.7e-13 5.9e-13 3.0e-12 2.0e-11 9.0e-11 2.8e-10
+x                      : 0.5 1.0 2.0 3.0 5.0 8.0 10.0
+v(x)                   : 0.1581505791 0.4792815019 1.126593478 1.653733823 2.388787589 2.937194362 3.073980119
+u(x)                   : 1.104230906 2.011033598 3.401542184 4.51830459 6.427474689 9.051887732 10.82138466
+f_0,...,f_4            : -0.5911069586 1.591114752 0.185161988 -0.00262552459 3.414251723e-5
+m=12: converged True, it 7, E*=0.2742914670587626, signs change at k=[2], y_k/pi = 0.546838358 1.32776603 2.19451822 3.07379163 3.92609977
+m=16: converged True, it 7, E*=0.2745847560751469, signs change at k=[2], y_k/pi = 0.547558428 1.33230501 2.21109095 3.1170545 4.01725627
+m=20: converged True, it 7, E*=0.2747214535590553, signs change at k=[2], y_k/pi = 0.547892999 1.33441604 2.21881555 3.13728212 4.06005138
+m=24: converged True, it 7, E*=0.2747959631827961, signs change at k=[2], y_k/pi = 0.548075084 1.33556548 2.22302597 3.14832413 4.08345915
+m=28: converged True, it 7, E*=0.2748409771693466, signs change at k=[2], y_k/pi = 0.548184992 1.33625947 2.22556961 3.1550006 4.0976283
+m=32: converged True, it 7, E*=0.2748702281466292, signs change at k=[2], y_k/pi = 0.548256374 1.33671028 2.2272225 3.15934133 4.10684681
+extrapolated E*        : 0.2749659750796951  (last difference 1.2e-13 )
+extrapolated y_k/pi    : 0.548489815 1.338184935 2.232632783 3.173562044 4.137082658 5.112736115 6.095490758 
+   last differences    : 8.8e-14 1.9e-13 2.9e-13 1.8e-12 1.3e-11 5.8e-11 1.7e-10
+x                      : 0.5 1.0 2.0 3.0 5.0 8.0 10.0
+v(x)                   : 0.2989227514 0.7032043674 1.389203954 1.902540148 2.571188228 3.012656173 3.10427831
+u(x)                   : 1.218754497 2.089054226 3.388269639 4.440418217 6.277516898 8.887493081 10.68275378
+f_0,...,f_4            : -0.2749659751 1.346874861 0.05369279858 -0.0009931883608 1.382471718e-5
+
+== second_branch.py 1 0.02 -16 4.2 5 1 0.5 0.4   (independent solution of the equation in the class v -> 0, prescribed L)
+p=1.0 E=5: residual 1.4e-14 it 4; max v = 0.195505; X(v=pi/2 downwards) = 0.0000; d = 0.326649; 0<phi-x<pi: True
+    y_k/pi: 0.9745032 1.9849447 2.9894804 3.9919567 4.9935030 5.9945561 6.9953180
+    v at x=1,2,3,5,8,10: 0.185243 0.124299 0.067310 0.014610 0.001124 0.000188  u-x+d/x at x=30: -6.46e-05
+p=1.0 E=1: residual 7.1e-15 it 5; max v = 0.953752; X(v=pi/2 downwards) = 0.0000; d = 1.978658; 0<phi-x<pi: True
+    y_k/pi: 0.8508590 1.9091196 2.9363100 3.9512779 4.9606406 5.9670202 6.9716359
+    v at x=1,2,3,5,8,10: 0.869365 0.927868 0.628216 0.114841 0.007136 0.001128  u-x+d/x at x=30: -5.09e-04
+p=1.0 E=0.5: residual 7.1e-15 it 6; max v = 2.059988; X(v=pi/2 downwards) = 4.7588; d = 5.860851; 0<phi-x<pi: True
+    y_k/pi: 0.6440386 1.7429972 2.8146650 3.8570034 4.8840683 5.9026817 6.9162136
+    v at x=1,2,3,5,8,10: 1.348722 1.795390 2.024070 1.303118 0.027658 0.003586  u-x+d/x at x=30: -2.65e-03
+p=1.0 E=0.4: residual 7.1e-15 it 24; max v = 2.720322; X(v=pi/2 downwards) = 7.0993; d = 10.272417; 0<phi-x<pi: True
+    y_k/pi: 0.5401286 1.5979948 2.6915546 3.7565008 4.8004931 5.8315715 6.8544981
+    v at x=1,2,3,5,8,10: 1.509190 2.031225 2.357413 2.691059 0.135913 0.008903  u-x+d/x at x=30: -8.22e-03
+
+== second_branch.py 3 0.02 -8 4.2 40 5 2 1.2
+p=3.0 E=40: residual 7.1e-15 it 3; max v = 0.067732; X(v=pi/2 downwards) = 0.0000; d = 0.196399; 0<phi-x<pi: True
+    y_k/pi: 0.9910544 1.9928351 2.9944337 3.9955332 4.9962980 5.9968507 6.9972653
+    v at x=1,2,3,5,8,10: 0.020481 0.053839 0.067670 0.043896 0.008898 0.002332  u-x+d/x at x=30: -1.54e-04
+p=3.0 E=5: residual 2.3e-12 it 4; max v = 0.560733; X(v=pi/2 downwards) = 0.0000; d = 1.737737; 0<phi-x<pi: True
+    y_k/pi: 0.9281854 1.9386859 2.9515126 3.9608252 4.9674285 5.9722435 6.9758721
+    v at x=1,2,3,5,8,10: 0.130921 0.358009 0.518746 0.472274 0.096130 0.023113  u-x+d/x at x=30: -1.56e-03
+p=3.0 E=2: residual 9.8e-14 it 5; max v = 1.479903; X(v=pi/2 downwards) = 0.0000; d = 5.351168; 0<phi-x<pi: True
+    y_k/pi: 0.8259119 1.8290708 2.8579351 3.8828133 4.9015674 5.9156410 6.9264153
+    v at x=1,2,3,5,8,10: 0.249037 0.665378 1.027552 1.455550 0.634299 0.107578  u-x+d/x at x=30: -6.57e-03
+p=3.0 E=1.2: residual 1.3e-12 it 14; max v = 2.544944; X(v=pi/2 downwards) = 10.5910; d = 12.174588; 0<phi-x<pi: True
+    y_k/pi: 0.7319751 1.6887548 2.7161024 3.7542215 4.7880059 5.8154450 6.8374130
+    v at x=1,2,3,5,8,10: 0.335291 0.857248 1.312551 1.983520 2.507651 2.337771  u-x+d/x at x=30: -2.60e-02
+
+== poly_structure.py 3 1 8 0.8   (hypothesis of Lemma 4.3 violated: 0.8 < 16^3 E_14(3) = 0.8776; r_m gets the other sign, the solution is NOT of type m)
+p=3/1 m=8 type M=8 (m+0)  scaled error n^p e = 0.8  iterations 8 delta 3.5e-43
+  signs of sigma(-1)^k r_k: [1, 1, -1, -1, -1, -1, -1, -1, -1]  [alpha] = 1
+  max |g|/e on [0,1] minus 1: -9.56e-58
+  c = 0.0  zeros of g-ce in the slit plane, zeros in (0,1): (9, 8)  expected 8
+  c = 0.93  zeros of g-ce in the slit plane, zeros in (0,1): (9, 8)  expected 8
+  c = -0.93  zeros of g-ce in the slit plane, zeros in (0,1): (9, 8)  expected 8
+  range of v_m on the slit: 5.9481e-7 3.1415927 ; at x = 10^6: 3.1415927

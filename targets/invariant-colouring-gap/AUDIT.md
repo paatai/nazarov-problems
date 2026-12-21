@@ -15,3 +15,20 @@ F_2 with χ = 3 that is a set of measurable recurrence (Bergelson–McCutcheon, 
 finitely generated non-amenable groups, with finitely many orbits. A: F_N × ℤ^n, χ_inv = 2^n. B: ⟨a, b | a^5 = b^m⟩, χ = 3, χ_inv = 5.
 
 **Launched 13:38 PT:** hostile audit A (bc-517a3cb9), blind A at level 1 (bc-282ee91a; claims C1–C8 in `blind_statements_A.md`), both due 14:50 PT.
+
+## Hostile audit A (bc-517a3cb9; delivered 14:04 PT): VALID WITH FIXES
+`audit_hostile_A.md` md5 26ba460144ea0a05355dc90b5b1a5222, 170 lines; `code_audit_A/`. No fatal error and no gap: Theorems 1–6, A, B and Propositions 7–9 are valid. F1: all groups
+are countable (one sentence). F2: Question 10.5 of Aldous and Lyons is already negative for c = χ = 3 by Ferudun's preprint; new is every c ≥ 3; the planar case c = 4 is not
+touched. F3: conventions of Bergelson and McCutcheon (T_1 need not be the identity); their Question 4.3 C is answered. F4: Theorem 6, Steps 1–2 are the "paradoxical subshift" of
+Barbieri, Sablik and Salo (arXiv:2104.05141). F5, F6: wording of the sheet text. F7, F8: cosmetic. The auditor checked Ferudun's proof line by line and found it correct.
+Independent programs test the colourings on about 2.3 million edges.
+
+## Blind reconstruction A, level 1 (bc-282ee91a; delivered 14:05 PT): VALID
+`blind_reconstruction_A.md` md5 525de235c691cd5226da669b10de077e, 372 lines; `code_blind_A/` (evidence only). C1–C7 proved with own proofs, C8 (literature) confirmed with two citations
+to add (both are on the sheet). No correction to the statements. Same principle for the lower bounds (a pigeonhole argument along a line, Poincaré recurrence for the infinite set) and
+the tree of cosets for the upper bounds; own arguments for the rigid decoration (C5), the encoding of a 2-to-1 map by 3-colourings (C6) and the finite pictures (C7).
+
+## Verdict (coordinator, 2026-12-21 14:20 PT): VERIFIED
+Both checks passed on the constructor's file (md5 a144020b…). Recorded on the N194 sheet with the audit's patch, which contains the fixes F1–F6. The answer to the question of Lyons and Schramm
+is negative. The first negative answer (one group with torsion, χ = 3, χ_inv = 4) is due to Ferudun's unrefereed preprint; the result here is independent of it and stronger, and the sheet says so.
+F7 and F8 concern only wording and script labels in the constructor's file, which stays as delivered.
