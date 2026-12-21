@@ -14,19 +14,23 @@ Log: PROGRESS.md section "Continuation run"; literature log `catalog/recheck/LOG
 Build PDFs with `TZ=America/Los_Angeles` set: the machine clock is UTC, and LaTeX's \today (the "Status as of" line) would
 otherwise show the next day in the evening. Write all dates and times in Pacific time.
 
-Status at 2026-12-20 22:02 PT:
-- Disks: 46 yellow, 42 green, 66 half, 83 red. At the start of the run they were 43, 42, 65, 87.
+Status at 2026-12-20 22:59 PT:
+- Disks: 46 yellow, 42 green, 67 half, 82 red. At the start of the run they were 43, 42, 65, 87.
 - Literature: N044, N079, N177 found solved (preprints, each checked independently in full).
-- Verified this run:
-  - N100, partial: a localization of Tolsa's theorem. Recorded in `targets/lin-boundary-uniqueness/AUDIT.md`.
+- Verified this run (hostile audit + blind reconstruction; recorded on the sheets, in problems.yaml and in each AUDIT.md):
+  - N100, red → half: a localization of Tolsa's theorem (`targets/lin-boundary-uniqueness/`).
   - N186: the tilt inequality. The attack was stopped by the policy on AI-claimed problems.
-- Pending:
-  - N196: hostile audit B VALID; blind reconstruction B running. If it passes, red → half (every Cayley graph of p3).
-    Constructor C works on b₁(Γ) ≥ 2.
-  - N191: hostile audit C VALID (C1‴ fixes); blind C running. Half stays half.
-  - N095: constructor B claims the speed-R upper tail; hostile audit B and blind B running.
-  - N162: constructor B claims CKL_sep fails on the disc under (H); hostile audit B and blind B running.
-  - Constructors on N138, N116 and Bang degree; fifth-pass planner.
+  - N191, half (stronger): positive packing measure for badly approximable ratios (a.e. bounded-type ratio,
+    a dimension-1 set of b, one computable ratio).
+  - N095, half (stronger): upper tail at speed R (two-sided concentration at speed R), speed R² for large components,
+    second conditional route; (LB2) false.
+  - N196, red → half: two finite subgroups generating an infinite group; every Cayley graph of p3; two-ended dichotomy.
+  - N162, half (stronger): the separated complex Key Lemma fails on the disc for every τ, A, C (binary Leja stacks).
+- In flight:
+  - N162 paper revision (bc-4e2592b0); then a paper audit.
+  - Late confirmations of constructor v2 files (no effect on records): N162 audit B (bc-7c5f1124), N095 audit B (bc-2e0ddd20).
+  - Constructors: N196 C (b₁ ≥ 2, bc-d5e30055), Bang degree N143–N145 (bc-560ea44f), N116 (bc-ced3458f),
+    N138 (bc-f47a4d02), N052 (bc-d00c9f49), N094 (bc-b203b854). Any claim gets a hostile audit and a blind reconstruction.
   - See PROGRESS.md for each worker.
 
 ## Previous run (Dec 5-11, 2026; final state below, unchanged)
