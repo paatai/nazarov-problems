@@ -1,5 +1,7 @@
 # Constructor C — packing-cantor-sums (N191), fixed pair / badly approximable ratio
 
+Version 2 (2026-12-20 22:11 PST): fixes R1–R4 and N1–N5 of audit_hostile_C.md applied
+
 Task: positivity of $P^s(C_a+C_b)$, $s=d_a+d_b<1$, for explicit pairs, in particular when $\alpha=\log a/\log b$ is badly
 approximable (e.g. $a=1/8$, $b=a^{\phi}$, so $\alpha=1/\phi$). Notation as in `NOTE.md`, `constructor_A.md` §6 and
 `constructor_B.md` (B). Tags: [proved], [conditional on X], [numerical], [failed], [to prove].
@@ -17,7 +19,9 @@ done:
   (main corner) part, which is $O(1)$ (Prop. C1.3 [proved]). The $\log^*n$ of L10 is harmless: the corner count has bounded
   Cesàro means (Prop. C1.4 [proved]). The obstruction is the deep spikes (heavy points of all depths).
 - **New positive result (§2).** Theorem C1 [proved]: the paper's transversality bound holds for every Ahlfors-regular
-  parameter measure of dimension $>\sigma_+$. Consequences: for $\mathcal H^{\delta_K}$-a.e. $\alpha$ with partial
+  parameter measure of dimension $>\sigma_+$ (the Ahlfors-regular analogue, for this family, of the exceptional-parameter
+  bounds of Kaufman, Falconer, Peres–Simon–Solomyak Prop. 1.3 and Peres–Schlag Thm 5.12; references in §2.1).
+  Consequences: for $\mathcal H^{\delta_K}$-a.e. $\alpha$ with partial
   quotients $\le K$ and $\alpha<\delta_K/d_a-1$, $P^s(C_a+C_{a^{1/\alpha}})>0$ (C1'; for $a=\frac18$: a.e. $\alpha\in E_3$);
   the $b$ with badly approximable ratio and $P^s>0$ have Hausdorff dimension 1 (C1''); and there is a **computable**
   badly approximable $\alpha$ (partial quotients $\le3$ when $a=\frac18$) with $P^s>0$ (C1‴, via a localised bound).
@@ -125,9 +129,10 @@ Hence the sum is $\le C'''\cdot O(1)\cdot\Lambda_0^{d_b}(N+1)$ and the normalise
 
 So L10 is consistent with SNR, and the two-term relations (exact corner coincidences included, cf. B Remark 4.3) cost
 $O(1)$ in the normalised sum. The same argument shows that **every single** heavy point $\omega_{u,v}$ costs
-$O(2^{-\#u-\#v})$ in the normalised SNR sum, uniformly in $N$ [proved, same proof with $\lambda_*$ replaced by
-$w_{u,v}$]. The difficulty is purely the number of heavy points: there are $\asymp a^{-ms}$ (in weight) of depth $m$, and
-depths up to $N-j$ matter.
+$O(2^{-\#u-\#v})$ in the normalised SNR sum, uniformly in $N$ and in $(u,v)$ [proved, same proof with $\lambda_*$ replaced by
+$w_{u,v}$]. The constant depends only on $a,b,c_\alpha$: whatever $(u,v)$ is, every relevant $\lambda$ lies in
+$[1-2a-\rho,\Lambda_0]$ ($\rho\le C_wa^n$), by the support statement of A's Lemma 6.1 used in Prop. C1.2. The difficulty
+is purely the number of heavy points: there are $\asymp a^{-ms}$ (in weight) of depth $m$, and depths up to $N-j$ matter.
 
 ### 1.4 The $\log^*n$ factor of L10 is not an obstacle [proved]
 
@@ -176,7 +181,7 @@ Notation of the paper §5 (`main.tex` lines 311–409): $0<a<\frac12$, $I=[b_1,b
 $c_1=1-2b_2$, integer $m\ge4/c_1$, $\nu_b=\mu_a*(\mu_b\circ S_{b^m}^{-1})$, $s(b)=d_a+d_b$, $d_+=d_{b_2}$, $C_2=3/(2c_1b_1^m)$,
 $A,B_b$ the difference variables, $J,K$ their leading indices, $T_k(A)=\{b\in I:\frac12|A|\le b^{m+k}\le\frac{3|A|}{2c_1}\}$.
 
-**Theorem C1.** Let $\beta\in(\sigma_+,1]$ and let $\pi\le\bar\pi$ be finite Borel measures, $\pi$ carried by $I$, such that
+**Theorem C1.** Let $\beta\in(\sigma_+,1]$ and let $\pi,\bar\pi$ be finite Borel measures, $\pi$ carried by $I$, such that
 for some $0<c_\pi\le C_\pi<\infty$:
 - (U) $\pi(B(x,\rho))\le C_\pi\rho^\beta$ for all $x\in\mathbb R$, $\rho>0$;
 - (L) $\bar\pi(B(x,\rho))\ge c_\pi\rho^\beta$ for all $x\in\operatorname{supp}\pi$ and $0<\rho\le b_1/2$.
@@ -203,7 +208,7 @@ $|\log y-\log x|\le|y-x|/\min(x,y)\le\frac1{m+k}$ and $y^{m+k}\in[e^{-1}x^{m+k},
 $k<k'$ then $y^{k'-k}\ge c_1/(3e^2)$, and $y\le b_2+b_1/2<\frac34$.
 *Claim 3: for every $\varepsilon'$ with $K=k$, the set $S=\{b\in I:|A+b^mB_b|\le r\}$ satisfies
 $\pi(S)\le\frac{C_\pi}{c_\pi}\big(\frac{8r}{c_1b_1|A|}\big)^\beta\,\bar\pi(\tilde T_k(A))$.* If $\pi(S)>0$, pick
-$x\in S\cap\operatorname{supp}\pi$ ($S$ is closed). By the paper's Lemma 5.2, $S$ is an interval of length
+$x\in S\cap\operatorname{supp}\pi$. By the paper's Lemma 5.2, $S$ is an interval of length
 $\le\frac{4r}{c_1(m+k)|A|}$ contained in $T_k(A)$, so by (U), $\pi(S)\le C_\pi|S|^\beta$; by (L) and Claim 1,
 $\bar\pi(\tilde T_k(A))\ge\bar\pi(B(x,\ell_k))\ge c_\pi\ell_k^\beta$; and $|S|/\ell_k\le\frac{8r}{c_1b_1|A|}$.
 
@@ -216,10 +221,13 @@ using $\beta>\sigma_+$ and $a^{-j_r}\le1/(2r)$. This gives the bound for $\Phi_2
 from (5.1) to $P^{s(b)}>0$ (u.s.c. in $b$, Fatou along $r_i=2^{-i}$, Lemma 4.1(i), $C_a+b^mC_b\subset C_a+C_b$) are word for
 word the paper's §5.4 with $db$ replaced by $d\pi(b)$. ∎
 
-Credit: routine (the paper's proof plus the localisation Claim 3); new for this problem as far as we can tell. An
-exceptional-set bound $\dim_H\{b\in I:P^{s(b)}=0\}\le\sigma_+$, in the style of Peres–Simon–Solomyak, would imply Theorem C1
-for all Frostman measures; we did not prove it [to prove]: with merely Frostman (non-regular) $\pi$ the same argument loses
-a factor $\approx(\log1/r)^{1-\beta}$ in the sum over $k$, because the sets $T_k(A)$ have length $\asymp1/k$ while a
+Credit: routine (the paper's proof plus the localisation Claim 3); new for this problem as far as we can tell. It is the
+Ahlfors-regular analogue, for the $b$-family, of the classical exceptional-parameter bounds obtained by integrating against
+a fractal measure on the parameters: Kaufman, Mathematika 15 (1968) 153–155; Falconer, Mathematika 29 (1982) 109–115;
+Peres–Simon–Solomyak, Israel J. Math. 117 (2000) 353–379, Prop. 1.3; Peres–Schlag, Duke Math. J. 102 (2000) 193–251,
+Thm 5.12. An exceptional-set bound $\dim_H\{b\in I:P^{s(b)}=0\}\le\sigma_+$, in the style of Peres–Simon–Solomyak (Prop. 1.3),
+would imply Theorem C1 for all Frostman measures; we did not prove it [to prove]: with merely Frostman (non-regular) $\pi$
+the same argument loses a factor $\approx(\log1/r)^{1-\beta}$ in the sum over $k$, because the sets $T_k(A)$ have length $\asymp1/k$ while a
 Frostman measure may put mass $\asymp k^{-\beta}$ on each of them. §2.4 shows that the loss disappears at every scale where
 $\operatorname{supp}\pi$ has the right box count at one parameter scale, and reduces the exceptional-set bound to a
 regularisation statement (Reg$_\beta$).
@@ -230,11 +238,18 @@ For $K\ge2$ let $E_K=\{[0;c_1,c_2,\dots]:1\le c_i\le K\}$, $F_K=\mathbb Z+E_K$ (
 the integer part are all $\le K$; these are badly approximable, $q\|q\alpha\|\ge1/(K+2)$), and $\delta_K=\dim_HE_K$.
 
 (F) [cited, standard] $E_K$ is the limit set of the conformal IFS $\{x\mapsto1/(c+x)\}_{c=1}^K$ on $[\frac1{K+1},1]$
-(uniformly contracting there, bounded distortion, images pairwise disjoint), so $\mathcal H^{\delta_K}|_{E_K}$ is Ahlfors
-$\delta_K$-regular: $c\rho^{\delta_K}\le\mathcal H^{\delta_K}(E_K\cap B(x,\rho))\le C\rho^{\delta_K}$ for $x\in E_K$,
-$\rho\le1$ (Mauldin–Urbański, Proc. LMS 1996, finite conformal IFS with OSC; or Falconer, *Techniques in Fractal
-Geometry*, cookie-cutters). Also $\delta_K\to1$ (Jarník), with $\delta_2\approx0.5313$, $\delta_3\approx0.7057$,
-$\delta_4\approx0.7889$ (Hensley; Jenkinson–Pollicott) [cited].
+(uniformly contracting there, bounded distortion, images pairwise disjoint: strong separation on $[\frac1{K+1},1]$), so
+$\mathcal H^{\delta_K}|_{E_K}$ is Ahlfors $\delta_K$-regular: $c\rho^{\delta_K}\le\mathcal H^{\delta_K}(E_K\cap B(x,\rho))\le
+C\rho^{\delta_K}$ for $x\in E_K$, $\rho\le1$. References: Mauldin–Urbański, Proc. London Math. Soc. (3) 73 (1996) 105–154,
+Lemma 3.14 (for a finite system the $h$-conformal measure $m$ satisfies $C^{-1}\le m(B(x,r))/r^h\le C$ for $x\in J$,
+$r\le\operatorname{diam}X$) and Corollary 4.18 (for a finite system $\mathcal H^h|_J$ is a constant multiple of $m$); this
+numbering was reconstructed from the authors' preprint and agrees with the numbers cited in Mauldin–Urbański, Trans. Amer.
+Math. Soc. 351 (1999) 4995–5025. Or Falconer, *Techniques in Fractal Geometry* (1997), Ch. 4 (cookie-cutters and bounded
+distortion), Corollaries 4.3, 4.4 and 4.6, stated there for two branches; the proofs are the same for $K$ branches. Since
+$E_K\subset[\frac1{K+1},1)$, the translates $n+E_K$, $n\in\mathbb Z$, are separated by gaps $\ge\frac1{K+1}$. Also
+$\delta_K\to1$ (Jarník, Prace Mat.-Fiz. 36 (1928/29) 91–106), with $\delta_2\approx0.5313$, $\delta_3\approx0.7057$,
+$\delta_4\approx0.7889$ (Hensley, J. Number Theory 40 (1992) 336–358; Jenkinson–Pollicott, Ergodic Theory Dynam. Systems 21
+(2001) 1429–1445; Jenkinson, Stoch. Dyn. 4 (2004) 63–76; recomputed to 10 digits in `audit_hostile_C.md` §2.4) [cited].
 
 **Corollary C1'.** Let $0<a<\frac12$ and $K\ge2$ with $\delta_K>d_a$. For $\mathcal H^{\delta_K}$-almost every
 $\alpha\in F_K\cap(0,\frac{\delta_K}{d_a}-1)$, the pair $(a,b)=(a,a^{1/\alpha})$ (so $\log a/\log b=\alpha$) satisfies
@@ -304,30 +319,63 @@ $P^{d_a+d_b}(C_a+C_b)>0$ for $b=a^{1/\alpha}$.
 
 *Proof.* Take a continued-fraction cylinder $Z_0$ of $E_K$ (the $\alpha\in E_K$ with prescribed first partial quotients)
 with $\overline{Z_0}\subset(0,\delta_K/d_a-1)$, small enough that $\rho_{Z_0}\le\rho_0/2$ below; let $I$ be the convex hull of
-$\Psi(Z_0)$, $\pi=\Psi_*(\mathcal H^{\delta_K}|_{Z_0})$, $\beta=\delta_K$, and $\bar\pi$ as in C1'. By (F) and bounded
+$\Psi(Z_0)$, $\pi=\Psi_*(\mathcal H^{\delta_K}|_{Z_0})$, $\beta=\delta_K$, and $\bar\pi$ as in C1'. Here $\rho_0:=b_1/2$, so the
+condition reads $\rho_{Z_0}\le b_1/4$. This is not circular: both sides depend only on $Z_0$, and the condition holds for
+every deep enough cylinder inside a fixed one, since $\rho_{Z_0}\to0$ while $b_1$ stays bounded below. By (F) and bounded
 distortion [standard], $\pi$ satisfies (U), $\bar\pi$ satisfies (L) and the upper bound, $\pi$ is lower regular on its
-support for $\rho\le\rho_0$, and every cylinder $Z\subset Z_0$ satisfies $\pi(\Psi(Z))\ge c\,\rho_Z^\beta$,
+support for $\rho\le\rho_0$ (for $\rho\in[\rho_{Z_0},\rho_0]$ trivially, with constant $\pi(\mathbb R)/\rho_0^\beta$), and every
+cylinder $Z\subset Z_0$ satisfies $\pi(\Psi(Z))\ge c\,\rho_Z^\beta$,
 $\rho_Z:=\operatorname{diam}\Psi(Z)$. So Lemma C1-loc (with $J=B(x,\rho_Z)\supset\Psi(Z)$, $x\in\Psi(Z)\cap\operatorname{supp}\pi$) gives
 $\int_{\Psi(Z)}F_r\,d\pi\le C_{10}\,\pi(\Psi(Z))$ for $r\le r_{\rho_Z}$, where $F_r(b)=r^{-s(b)}\mathcal C_{\nu_b}(r)$.
 There are $\Lambda,\Lambda'$ with $|b^mB_b-b'^mB_{b'}|\le\Lambda|b-b'|$ (all digit sequences) and $|s(b)-s(b')|\le\Lambda'|b-b'|$
 on $[b_1/2,b_2+b_1/2]$; hence $\mathcal C_{\nu_{b'}}(t)\le\mathcal C_{\nu_b}(t+\Lambda|b-b'|)$.
 
-*Algorithm (parameter $L$).* Given $Z_{i-1}$, let $r_i=\min(r_{\rho_{Z_{i-1}}}/4,\,r_{i-1}/2)$,
-$\delta_i=\min\big(\frac{r_i}{4\Lambda},\frac1{\Lambda'\log(1/r_i)}\big)$, and list the subcylinders $Z\subset Z_{i-1}$ of the
-least level at which all have $\rho_Z\le\delta_i$. For each, let $\alpha_Z=[0;c_1,\dots,c_\ell,\overline1]\in Z$,
-$b_Z=\Psi(\alpha_Z)$, and compute (pruned enumeration of §3 with tail and rounding errors $\le r_i/4$) a number $U_Z$ with
-$\mathcal C_{\nu_{b_Z}}(r_i)\le U_Z\le\mathcal C_{\nu_{b_Z}}(2r_i)$. Accept as $Z_i$ the first $Z$ for which interval
-arithmetic certifies $U_Z\le2L\,r_i^{s(b_Z)}$ (a test that always terminates when $U_Z\le L\,r_i^{s(b_Z)}$; exact
-comparison of reals is avoided).
+*Constants.* The algorithm uses the cylinder $Z_0$ (of level $\ell_0$), the integer $m$, a rational $L\ge8eC_{10}$, and rationals
+$\hat\Lambda\ge\Lambda$, $\hat\Lambda'\ge\Lambda'$, $\hat C_8\ge C_8$. These are fixed constants hard-wired into the algorithm. Only
+their existence is used, since computability of $\alpha$ only requires that some algorithm prints its partial quotients. So
+the algorithm exists, but it is not exhibited: $C_{10}$, hence $L$, was never computed.
 
-*Accepted cylinders are good:* for $b\in\Psi(Z_i)$, $\mathcal C_{\nu_b}(r_i/2)\le\mathcal C_{\nu_{b_Z}}(r_i)\le2Lr_i^{s(b_Z)}$,
-so $F_{r_i/2}(b)\le4e\,L$. *Some cylinder is accepted if $L\ge8eC_{10}$:* by Lemma C1-loc at radius $4r_i\le r_{\rho}$ and
-Markov's inequality, some $b^\star\in\Psi(Z_{i-1})\cap\operatorname{supp}\pi$ has $F_{4r_i}(b^\star)\le2C_{10}$; for the
-listed $Z$ containing $\Psi^{-1}(b^\star)$, $U_Z\le\mathcal C_{\nu_{b_Z}}(2r_i)\le\mathcal C_{\nu_{b^\star}}(4r_i)\le
-2C_{10}(4r_i)^{s(b^\star)}\le8eC_{10}r_i^{s(b_Z)}\le Lr_i^{s(b_Z)}$, so the certified test passes for this $Z$ (or
-for an earlier one). Hence for such $L$ every step terminates and the algorithm runs forever; the nested cylinders shrink
-to a point $\alpha\in E_K$ whose partial quotients it prints, and $F_{r_i/2}(\Psi(\alpha))\le4eL$ for all $i$, $r_i\to0$.
-Lemma 4.1(i) of the paper and $C_a+b^mC_b\subset C_a+C_b$ give $P^s>0$. ∎
+*Algorithm.* Put $r_0=\frac12$. The algorithm compares only rationals; the reals $\rho_Z$, $b_Z$ and $r_i^{s(b_Z)}$ enter only
+through rational bounds computed to finite precision. Given $Z_{i-1}$ (of level $\ell_{i-1}$) and $r_{i-1}=2^{-n_{i-1}}$:
+1. Compute a rational $\check\rho_{i-1}$ with $0<\check\rho_{i-1}\le\rho_{Z_{i-1}}$ (possible since $\rho_{Z_{i-1}}>0$), and put
+   $q_i=2^{-\lceil2\hat C_8/\check\rho_{i-1}\rceil}$ and $r_i=\min(q_i/4,\,r_{i-1}/2)=2^{-n_i}$. Since $2^{-\lceil2x\rceil}\le e^{-x}$
+   for $x>0$, $\hat C_8\ge C_8$, $\check\rho_{i-1}\le\rho_{Z_{i-1}}$ and $q_i\le\frac12$, we have $q_i\le r_{\rho_{Z_{i-1}}}$ ($r_\rho$
+   increases with $\rho$). So $r_i\le\min(r_{\rho_{Z_{i-1}}}/4,\,r_{i-1}/2)$.
+2. Put $\check\delta_i=\min\big(\frac{r_i}{4\hat\Lambda},\frac1{\hat\Lambda'n_i}\big)$. Then
+   $\check\delta_i\le\delta_i:=\min\big(\frac{r_i}{4\Lambda},\frac1{\Lambda'\log(1/r_i)}\big)$, because $\log(1/r_i)=n_i\log2\le n_i$.
+   For a cylinder $Z$ of level $\ell$ let $\hat\rho_Z$ be a rational with $\rho_Z\le\hat\rho_Z\le\rho_Z+2^{-\ell}$ (the endpoints
+   of the convex hull of $Z$ are quadratic irrationals and $\Psi$ is computable). List, in a fixed order, the subcylinders
+   $Z\subset Z_{i-1}$ of the least level $\ell\ge\ell_{i-1}$ at which all have $\hat\rho_Z\le\check\delta_i$. This level exists
+   because $\hat\rho_Z\le\rho_Z+2^{-\ell}$ and the largest $\rho_Z$ at level $\ell$ tends to $0$ as $\ell\to\infty$. Every listed
+   $Z$ has $\rho_Z\le\delta_i$.
+3. For each listed $Z$ let $\alpha_Z=[0;c_1,\dots,c_\ell,\overline1]\in Z$ and $b_Z=\Psi(\alpha_Z)$. Compute a rational
+   $\tilde b\in[\frac{b_Z}2,b_Z]$ with $b_Z-\tilde b\le\frac{r_i}{12\hat\Lambda}$ (by approximating $b_Z$ from below, which halts
+   since $b_Z>0$; then $\tilde b\in[b_1/2,b_2]$, where $\Lambda$ applies), and the least integers $n,n'$ with $a^n\le\frac{r_i}{12}$
+   and $\tilde b^{m+n'}\le\frac{r_i}{12}$. Let $\hat S$ be $A+\tilde b^mB_{\tilde b}$ with $A$ truncated after $n$ digits and
+   $B_{\tilde b}$ after $n'$ digits. For every digit sequence,
+   $|\hat S-(A+b_Z^mB_{b_Z})|\le a^n+\Lambda(b_Z-\tilde b)+\tilde b^{m+n'}\le\frac{r_i}4$. Let $U_Z=\mathbb P(|\hat S|\le\frac54r_i)$.
+   This is an exact dyadic rational: a sum over the $3^{n+n'}$ strings of digit differences, each of probability a product
+   of factors $\frac14,\frac12,\frac14$, with exact comparisons of rationals (the pruned enumeration of §3 computes the same
+   number). Hence $\mathcal C_{\nu_{b_Z}}(r_i)\le U_Z\le\mathcal C_{\nu_{b_Z}}(\frac32r_i)\le\mathcal C_{\nu_{b_Z}}(2r_i)$.
+4. *Soft test.* Let $y_Z=L\,r_i^{s(b_Z)}$ and compute a rational $\hat y_Z$ with $y_Z\le\hat y_Z\le\frac43y_Z$ (possible since
+   $y_Z>0$). Accept as $Z_i$ the first listed $Z$ with $U_Z\le\frac32\hat y_Z$. Acceptance implies $U_Z\le2y_Z$, and $U_Z\le y_Z$
+   implies acceptance.
+
+Each of these computations halts: it consists of finitely many exact rational operations, evaluations of positive
+computable reals to finite precision, and comparisons of rationals. So the test of step 4 halts for every listed $Z$, and
+the scan cannot hang at an earlier $Z$.
+
+*Accepted cylinders are good:* for $b\in\Psi(Z_i)$ we have $|b-b_Z|\le\rho_{Z_i}\le\delta_i$, so $\Lambda|b-b_Z|\le\frac{r_i}4$ and
+$|s(b)-s(b_Z)|\le1/\log(1/r_i)$. Hence $\mathcal C_{\nu_b}(r_i/2)\le\mathcal C_{\nu_{b_Z}}(r_i)\le U_Z\le2Lr_i^{s(b_Z)}\le
+2eLr_i^{s(b)}$, so $F_{r_i/2}(b)\le4e\,L$. *Some cylinder is accepted if $L\ge8eC_{10}$:* by Lemma C1-loc at radius
+$4r_i\le r_{\rho_{Z_{i-1}}}$ and Markov's inequality, some $b^\star\in\Psi(Z_{i-1})\cap\operatorname{supp}\pi$ has
+$F_{4r_i}(b^\star)\le2C_{10}$. The listed $Z$ partition $Z_{i-1}$; for the one containing $\Psi^{-1}(b^\star)$ we have
+$\Lambda|b_Z-b^\star|\le\frac{r_i}4$ and $|s(b^\star)-s(b_Z)|\le1/\log(1/r_i)$, so $U_Z\le\mathcal C_{\nu_{b_Z}}(2r_i)\le
+\mathcal C_{\nu_{b^\star}}(4r_i)\le2C_{10}(4r_i)^{s(b^\star)}\le8eC_{10}r_i^{s(b_Z)}\le y_Z\le\hat y_Z$. So this $Z$ passes the
+test, unless an earlier one was accepted. Hence for such $L$ every step terminates and the algorithm runs forever. Since
+$\rho_{Z_i}\le\delta_i\le\frac{r_i}{4\Lambda}\to0$, the nested cylinders shrink to a point $\alpha\in E_K$ whose partial quotients
+it prints, and $F_{r_i/2}(\Psi(\alpha))\le4eL$ for all $i$. Lemma 4.1(i) of the paper and $C_a+b^mC_b\subset C_a+C_b$ give
+$P^s>0$. ∎
 
 (The algorithm is hopelessly slow: $r_i=e^{-C/\rho}$. Its existence is the point.)
 
@@ -345,8 +393,9 @@ $(1-2a)a^j\le|A|\le a^j$ and $j\le j_r$ ($a^{j_r}\ge2r>a^{j_r+1}$).
 (i) If $T_k(A)\ne\emptyset$ then $b_1^{m+k}\le\frac{3a^j}{2c_1}$ and $b_2^{m+k}\ge\frac{(1-2a)a^j}2$, so $m+k\in[h_j,H_j]$ with
 $h_j,H_j\asymp j+1$ (constants depending on $a,I,m$).
 (ii) Cover $\operatorname{supp}\pi$ by $N(\operatorname{supp}\pi,\rho)$ intervals $Q$ of length $\rho:=b_1/(2H_j)\le\ell_k$. If
-$T_k(A)$ and $T_{k'}(A)$ both meet $Q$, at $x$ and $x'$, then $|x-x'|\le\ell_k$, so $x'\in\tilde T_k(A)\cap\tilde T_{k'}(A)$
-(Claim 1) and $|k-k'|<N_*$ (Claim 2). Hence at most $N_*N(\operatorname{supp}\pi,\rho)$ indices $k$ have
+$T_k(A)$ and $T_{k'}(A)$ both meet $Q\cap\operatorname{supp}\pi$, at $x$ and $x'$, then $|x-x'|\le\ell_k$, so
+$x'\in\tilde T_k(A)\cap\tilde T_{k'}(A)$ (Claim 1) and $|k-k'|\le N_*-1$ (proof of Claim 2), so at most $\lfloor N_*\rfloor$
+indices per interval $Q$. Hence at most $\lfloor N_*\rfloor N(\operatorname{supp}\pi,\rho)$ indices $k$ have
 $T_k(A)\cap\operatorname{supp}\pi\ne\emptyset$.
 (iii) For those $k$ and every $\varepsilon'$ with $K=k$, Lemma 5.2 and (U) give $\pi(S)\le C_\pi(4r/(c_1h_j|A|))^\beta$. With the
 paper's bound $2^{-k-1}r^{-s(b)}\le\frac12r^{-d_a}(C_2|A|/r)^{d_+}$ on $T_k(A)$,
