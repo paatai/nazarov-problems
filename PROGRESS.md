@@ -1646,3 +1646,7 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   Bargmann–Fock and the tube class 𝒜_m, m ≥ 3), Theorem L (diameter ≥ δ, speed R^{m/(m−1)}), Corollary 2S(a) (two-sided at speed R for
   Bargmann–Fock, with BMR20's lower tail); speed R^m conditional on joint k-face tails. AUDIT.md started; hostile audit A (bc-4a8a12b2)
   and blind A (bc-61f4e6e8, level 1, claims V1–V5) launched.
+- 2026-12-21 06:02 PT — Heartbeat. Running: three audit/blind pairs (plane-wave-level, rm-lower-tail, rm-upper-tail; due 07:30–08:00 PT), the five
+  eighth-pass constructors (due 09:30–11:00 PT), blind E of fiid-matchings (two-ended groups; partial verdicts so far, still
+  writing). Load is low, so a ninth-pass planner was launched (bc-81fbcffc); it evaluates first the two candidates the eighth pass
+  deferred (N225 long-range positivity, N196 lemma O2).

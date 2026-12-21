@@ -195,6 +195,9 @@ Status at 2026-12-21 02:58 PT:
         Bergman-kernel asymptotics (bc-a30cd328, `targets/algebraic-variance/`, due 10:30 PT);
       - rank 5 (grade B), N094: the limit of n^{−m/2} Var N for Kostlan and a CLT, by the BMM24 martingale method; obstruction
         report if uniform stabilization does not close (bc-2dba8c15, `targets/kostlan-variance-limit/`, due 11:00 PT).
+  - Ninth pass: planner launched 06:02 PT (bc-81fbcffc, `targets/NINTH_PASS_CANDIDATES.md`, due about 06:35 PT); unblocked candidates
+    to evaluate first: the N225 long-range extension (d/2 < β ≤ d) of the white-noise positivity, and N196 lemma O2 (remaining
+    tricosm/hexacosm generating sets).
   - N095(b), odd-n optimality (claim K5): VERIFIED 2026-12-21 03:08 PT (hostile A2 bc-009f636f + blind B bc-7a5e5959) →
     recorded above.
   - Paper revision 2 of `paper/nonsmooth-decay/` (bc-807e24b9): DONE 2026-12-21 02:57 PT (25 pp.; main.tex md5 2b1badbd…, main.pdf
