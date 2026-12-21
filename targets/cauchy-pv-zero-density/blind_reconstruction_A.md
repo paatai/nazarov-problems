@@ -15,8 +15,9 @@ Read: the brief `blind_statements_A.md`, `targets/ROLES.md`, `problems/N054-*/pr
 | **C4** | **VALID** | reduction to C1 with general h + Tolsa's Theorem 1.1 (Section 5) |
 | **C6** | **VALID** | Section 6 |
 | **C7** | **VALID with one attribution** | C1, C2, C3 not found in print; the last part of C5 (uniqueness of the positive ν for given P/Q) is exactly Proposition 5.23 of Martínez-Finkelshtein–Rakhmanov (Section 7) |
+| *Beyond the claims* | *additional result, complete proof, not audited* | C1 holds for **all finite complex measures** (Theorem A, 9.2), from a localized Radó theorem (Theorem R, 9.1: f continuous, ∂̄f a complex measure ⟹ ∂̄f does not charge {f=0}); C2 holds for complex measures of finite upper density (Theorem B, 9.3) |
 
-Level of the reconstruction: 1 (statements only). No mathematical statement had to be corrected; the only change I ask for is the attribution in C7. Small points that a written proof must not skip are collected in Section 8. No forbidden file was opened
+Level of the reconstruction: 1 (statements only). No mathematical statement had to be corrected; the only change I ask for is the attribution in C7. In C4 the hypothesis on the phase is not needed for the last assertion (Section 9). Small points that a written proof must not skip are collected in Section 8. No forbidden file was opened
 and no forbidden content was seen.
 
 Notation. B(z,r) closed disc; C_tμ(z) = ∫_{|w−z|>t} dμ(w)/(z−w); θ(z,t) = μ(B(z,t))/t; dA = area. ∂̄(1/z) = πδ_0, so ∂̄(Cμ) = πμ. For real V, ∇V is read as
@@ -125,15 +126,15 @@ W = ½(V + Λ + χ(V−Λ)) for 0<|z|≤3. Then W = V for |z| ≤ 8/5 and W = Λ
 As δ → 0 the right side tends to −∞ (q(δ) → 0, μ(E) > 0, a, M_1 fixed). Contradiction. So μ(N) = 0. ∎
 
 Positivity of μ is used twice: the maximum principle (simply connected sublevel sets, N(t) ≥ 1 with no negative terms), and the sign of λ in the upper bound. No growth, curvature, or maximal function hypothesis is used, and no
-imported theorem beyond coarea, Sard, Hopf's Umlaufsatz and Egorov.
+imported theorem beyond the coarea formula, Sard's theorem, Hopf's Umlaufsatz and Egorov's theorem.
 
 ### 1.4 Attempts to refute C1 (what was tried, and why it fails)
 1. *Continuous case.* If Cμ is continuous and vanishes on supp μ, then Cμ is holomorphic off its zero set, so Radó's theorem gives μ = 0. The dangerous case is a part E of μ on which Cμ = 0 while Cμ is wild near E.
 2. *Exponent/Cantor type measures.* Measures of dimension in (1,2) or with density going to 0 slowly (tangent measures flat, H¹ on a line). Splitting a line of density θ into parallel lines of smaller density creates a field of size ≈ θ on
  the outer lines, which must be cancelled there by new mass. By Gauss' law the cancelling mass on the outer lines cannot be spread; the cheapest exact cancellation is by small arcs placed in a constant field F:
- (Cν + F)² = F²(z−p)/(z−q), dν = π^{−1}|F|√((p−x)/(x−q)) dx on [q,p]. For it |field|/|F| = √((p−x)/(x−q)) on the two sides and E_ν[log(|field|/|F|)] = B-function computation = ½(ψ(3/2) − ψ(1/2)) = 1 per unit of mass ν(ℂ) = |F|(p−q)/2.
- So at first order in the moved mass δ the average of log(density) is **conserved**: −2δ (loss on the main line) + 2δ·1. This is what suggested the entropy inequality of Lemma 1: log(density) behaves like a submartingale, and a
- submartingale cannot go to −∞ on a set of positive measure unless its positive part explodes elsewhere.
+ (Cν + F)² = F²(z−p)/(z−q), dν = π^{−1}|F|√((p−x)/(x−q)) dx on [q,p] (suitable direction of [q,p]). On both sides |field|/|F| = √((p−x)/(x−q)), and the ν-average of log(|field|/|F|) is exactly 1 (Beta integral; ν(ℂ) = |F|(p−q)/2).
+ So if a proportion m of the mass is moved, the average of log(density) is **conserved** at first order: log(1−m) ≈ −m on the main line, +1·m on the moved mass. This is what suggested the entropy inequality of Lemma 1: log(density) behaves like a
+ submartingale, and a submartingale cannot go to −∞ on a set of positive measure unless its positive part explodes elsewhere.
 3. *Letting the positive part explode elsewhere.* This is possible in principle for irregular μ (the complement of E may carry atoms or infinite densities). It is what Lemma 2 removes: outside E the measure is smeared at the scale of the distance
  to E, where the field is still bounded by the data on E.
 4. *Fields h ≠ 0, non-compact supports, infinite logarithmic energy.* All local, removed by the gluing step.
@@ -227,14 +228,14 @@ C_{Mr}μ(x) − C_rμ(x) = ∫_{1<|η|≤M}η^{−1}dμ_{x,r}(η) → g(x)∫_{1
 Let r → 0, then M → ∞. ∎
 
 **Proof of C3.** Conjugating (8): ∇U(x+rζ) = conj(C_rμ(x)) + πg(x) n sgn Re(ζn̄) + o(1) in L¹(B(0,1)) (9).
-(a)⇒(b): by C2, μ = gH¹|E with E countably 1-rectifiable (disjointify the Γ_i and let E = {g>0}). At μ-a.e. x both (T) and C_rμ(x)→0 hold, and (9) gives the convergence with V_± = ±πg(x)n.
+(a)⇒(b): by C2, μ = gH¹|E with E countably 1-rectifiable (g = Σ_i 1_{Γ_i}g_i on ∪Γ_i, E = {g>0}). At μ-a.e. x both (T) and C_rμ(x)→0 hold, and (9) gives the convergence with V_± = ±πg(x)n.
 (b)⇒(a): at μ-a.e. x (T) and the convergence in (b) hold. On each half disc (9) gives conj(C_rμ(x)) → V_+ − πg(x)n and → V_− + πg(x)n. So C_rμ(x) converges, and twice the conjugate of the limit is V_+ + V_− = 0. So C(μ)(x) = 0 and V_± = ±πg(x)n. ∎
 ((9) shows more: at a point where (T) holds, C(μ)(x) exists iff the blow-ups of ∇U converge, and C(μ)(x) = conj((V_+ + V_−)/2).)
 
 ---
 
 ## 5. Claim C4
-Let D be an open disc as in the claim (centred at a given point), ν|D = hμ, μ ≥ 0 finite on D, h holomorphic and zero-free near the closure of D. Then |ν| and μ are mutually absolutely continuous on D with densities bounded above and below, and μ has no atoms. For
+Let D be an open disc as in the claim (centred at a given point), ν|D = hμ, μ ≥ 0 finite and carried by D (extended by 0), h holomorphic and zero-free near the closure of D. Then |ν| and μ are mutually absolutely continuous on D with densities bounded above and below, and μ has no atoms. For
 z ∈ D let K(z,w) = (h(z)−h(w))/(z−w), K(z,z) = h'(z): bounded on D×D, holomorphic in z. Since h(w)/(z−w) = h(z)/(z−w) − K(z,w), for 0<ε<dist(z,∂D):
 
   C_εν(z) = h(z)C_εμ(z) − ∫_{D∖B(z,ε)}K(z,w)dμ(w) + q_1(z), q_1 = C(ν|D^c), holomorphic in D.
@@ -286,15 +287,64 @@ be attributed (the short energy proof in 3.3 is independent of theirs). New in C
 3. In C5 the total variation |ν|(B(z,r)) need not be O(r) uniformly (sets of finite perimeter A can have large perimeter in small discs), so the bound for C_*ν must come from the circular mean formula (7), not from growth of |ν|.
 4. In Lemma 1 the critical points of W may be degenerate or fill sets of positive area; the regularization κ and Sard's theorem take care of this. No Morse assumption is needed.
 
-## 9. Remarks (not needed for the verdicts)
-1. *Reduction to continuous Cauchy transforms.* With δ = 0 in Lemma 2 (k_0 = 1/z, principal value on E) the proof shows: in the situation of 1.3 the function f_0 = C(μ_0), μ_0 = μ|E + ∫_{ℂ∖E}ψ_{d(w)/2}(·−w)dμ(w), is **continuous on ℂ**, f_0 = h on E, and μ_0(ℂ) = μ(ℂ). So C1 is
- equivalent to its special case of measures with continuous Cauchy transform; there one may mollify at a constant scale.
-2. *Weaker density hypothesis.* By Tolsa's Theorem 1.1, at μ-a.e. point where C(μ) exists the density θ exists, and is 0, or positive and finite, or the point is an atom. So in C1 "zero linear density" may be replaced by liminf_{r→0} μ(B(z,r))/r = 0.
-3. *Complex measures.* The reduction in 1 works for complex ν (with |ν|(B(z,r)) = o(r)). So the analogue of C1 for complex ν is equivalent to the following localized Radó problem: *f continuous, ∂̄f = πν a finite complex measure; is |ν|({f=0}) = 0?* (If f = 0 |ν|-a.e., this is Radó's theorem.)
- The proof above does not give it: Lemma 1 needs a real potential (2∂V = f), and for real sign-changing ν the superlevel sets contribute with the opposite sign. C4 is the case where the phase can be divided out. I make no claim here.
-4. *Lemma 1 as an identity.* a log a − a + b − min W + ∫_{min W}^∞(N(t)−1)dt = ∫log|∇W|dλ (the only inequality in the proof is N ≥ 1; the set {∇W=0} carries no λ because D²W = 0 a.e. on it). For generic W the last integral is Σ(W(saddle) − W(minimum)) over the pairs given by merging of sublevel components.
+## 9. Beyond the claims: C1 holds for all complex measures
+*This section is not part of C1–C7. It is an additional result found during the reconstruction, with a complete proof that uses C1 (positive measures, general h). It has not been audited by anybody else.*
+
+### 9.1 Theorem R (localized Radó theorem)
+**Theorem R.** Let Ω ⊂ ℂ be open, f ∈ C(Ω) and ∂̄f = πν in 𝒟'(Ω), where ν is a complex measure with locally finite variation. Then |ν|({f = 0}) = 0. (Apply it to f − h: ν does not charge {f = h} for h holomorphic in Ω.)
+
+*Proof.* It suffices to show ν|E = 0 for each compact E ⊂ {f=0}. For a bounded open D ⊃ E with closure in Ω let 𝒫(D) = {ψ ∈ C_c^∞(D;ℂ) : Re ψ ≥ 0 in D, Re ψ ≥ 1 on E}, a non-empty convex set.
+
+*Step 1. If g ∈ L^∞(D), |g| ≤ 1, and ∂̄(fg) = πμ in 𝒟'(D) with a positive Radon measure μ, then μ(E) = 0.* Let G = fg, E ⊂ D' ⋐ D, D' open, μ' = μ|D' (finite). H := C(μ') − G is holomorphic in D'. Let e ∈ E, m(r) = sup_{B(e,r)}|f| → 0. Testing ∂̄G = πμ with
+a cut-off χ (= 1 on B(e,r), supported in B(e,2r), |∂̄χ| ≤ 1/r) gives πμ(B(e,r)) ≤ 4πr m(2r), so μ(B(e,r)) = o(r). The mean of 1/(·−w) over B(e,r) is 1/(e−w) for |w−e|>r and conj(e−w)/r² for |w−e|≤r, so
+C_rμ'(e) = mean_{B(e,r)}(C(μ')) + O(μ'(B(e,r))/r) = mean_{B(e,r)}(H + G) + o(1) → H(e), because |mean G| ≤ m(r). So every e ∈ E belongs to the exceptional set of C1 for the positive measure μ', U = D' and the holomorphic function H. By C1, μ(E) = 0.
+
+*Step 2 (duality). inf_{ψ∈𝒫(D)} ∫_D |f||∂̄ψ| dA = 0.* Suppose the infimum is α > 0. Then the convex set {f∂̄ψ : ψ ∈ 𝒫(D)} ⊂ L¹(D) does not meet the open ball of radius α, and by Hahn–Banach there is g ∈ L^∞(D), ‖g‖_∞ = 1, with −Re∫_D g f ∂̄ψ dA ≥ α for all ψ ∈ 𝒫(D).
+In other words, T := ∂̄(fg) satisfies Re⟨T,ψ⟩ ≥ α on 𝒫(D). If ψ_0 ∈ C_c^∞(D) and Re ψ_0 ≥ 0, then ψ + tψ_0 ∈ 𝒫(D) for all t>0, so Re⟨T,ψ_0⟩ ≥ 0. Taking ψ_0 = ±iη, η real, ⟨T,η⟩ is real; taking ψ_0 = η ≥ 0, ⟨T,η⟩ ≥ 0. So T = πμ with a positive Radon measure μ,
+and π∫η dμ ≥ α for all real η ∈ 𝒫(D); letting η decrease to 1_E, πμ(E) ≥ α > 0. This contradicts Step 1.
+
+*Step 3 (bounded test functions).* Let D_j = {dist(·,E) < 1/j}, j large, and by Step 2 ψ_j ∈ 𝒫(D_j) with ∫|f||∂̄ψ_j|dA ≤ j^{−2}. The function Θ_j(w) = jw/(1+jw) is holomorphic for Re w > −1/j, Θ_j(0) = 0, and for Re w ≥ 0: |Θ_j(w)| ≤ 1,
+|Θ_j'(w)| = j|1+jw|^{−2} ≤ j, |1−Θ_j(w)| = |1+jw|^{−1} ≤ (1+j Re w)^{−1}. So χ_j := Θ_j∘ψ_j ∈ C_c^∞(D_j), |χ_j| ≤ 1, |1−χ_j| ≤ 1/(1+j) on E, and ∂̄χ_j = Θ_j'(ψ_j)∂̄ψ_j gives ∫|f||∂̄χ_j|dA ≤ 1/j.
+
+*Step 4.* For φ ∈ C_c^∞(Ω): π∫φχ_j dν = −∫f∂̄(φχ_j)dA = −∫fφ∂̄χ_j dA − ∫fχ_j∂̄φ dA. The first integral is ≤ ‖φ‖_∞/j, the second ≤ ‖∂̄φ‖_∞∫_{D_j}|f|dA → ‖∂̄φ‖_∞∫_E|f|dA = 0. On the left χ_j → 1_E everywhere, |χ_j| ≤ 1: the limit is π∫_Eφ dν.
+So ∫_E φ dν = 0 for all φ, ν|E = 0. ∎
+
+(For f = 0 ν-a.e. this is Radó's theorem. The positivity needed in Lemma 1 is created by the dual function g; the original ν is arbitrary.)
+
+### 9.2 Theorem A (C1 for complex measures)
+**Theorem A.** Let ν be a finite complex Borel measure on ℂ, U open, h holomorphic in U. The set N of z ∈ U such that |ν|(B(z,r)) = o(r), C(ν)(z) exists and C(ν)(z) = h(z) is |ν|-null. *In particular ν = 0 if |ν| has zero linear density |ν|-a.e. and C(ν) = 0 |ν|-a.e. (or C(ν) takes only
+countably many values |ν|-a.e.).*
+
+*Proof.* Suppose |ν|(N) > 0. Normalize as in 1.3: h holomorphic near B(0,4), E ⊂ N∩B(0,1) compact, |ν|(E)>0, ω(r) → 0 (θ defined with |ν|). Use Lemma 2 with δ = 0: d(w) = dist(w,E),
+
+  ν_0 = ν|E + (∫_{ℂ∖E}ψ_{d(w)/2}(·−w)dν(w)) dA, f_0(z) = ∫_E dν(w)/(z−w) + ∫_{ℂ∖E}k_{d(w)/2}(z−w)dν(w) (principal values for z ∈ E).
+
+The bumps live in ℂ∖E, so ν_0|E = ν|E; |ν_0|(ℂ) ≤ |ν|(ℂ); f_0 = C(ν_0) a.e. (Fubini), so ∂̄f_0 = πν_0. For z = e ∈ E: k_{d(w)/2}(e−w) = 1/(e−w) as d(w) ≤ |e−w|, so f_0(e) = C(ν)(e) = h(e). Off E f_0 is smooth, and the proof of (4) (only |ν| enters, ρ = d(z)>0) gives
+|f_0(z) − C_{4ρ}ν(e)| ≤ cΣ_k 2^{−k}|ν|(B(e,2^{k+2}ρ))/(2^{k+2}ρ) for |z−e| = d(z). So f_0(z) − h(e) → 0 uniformly as d(z) → 0, and f_0 is **continuous on ℂ**. Theorem R for f = f_0 − h in {|z|<3} gives |ν|(E) = |ν_0|(E) = 0, a contradiction. ∎
+
+*Consistency.* For ν = u dA, u ∈ L¹, |ν|(B(z,r)) = O(r²) a.e., so Theorem A contains Tolsa–Verdera, Theorem 1, and MPV, Corollary 4.4. *Consequence for C4:* its last assertion holds for every finite complex ν; the hypothesis on the phase is superfluous there.
+
+### 9.3 Theorem B (structure for complex measures of finite upper density)
+**Theorem B.** Let ν be a finite complex measure without atoms, C(ν) exists |ν|-a.e. and takes countably many values |ν|-a.e. (e.g. 0), and limsup_{r→0}|ν|(B(z,r))/r < ∞ for |ν|-a.e. z. Then |ν| is absolutely continuous with respect to H¹ restricted to a countable union of rectifiable curves.
+
+*Proof.* By Theorem A |ν| is carried by the set F where C(ν) exists and 0 < limsup|ν|(B(z,r))/r < ∞. By the standard density theorems F is σ-finite for H¹ and |ν|⌞F ≪ H¹. Split F = F_r ∪ F_u into a countably rectifiable and a purely unrectifiable part and suppose |ν|(F_u)>0. Then there is a compact E ⊂ F_u with
+|ν|(E)>0, H¹(E)<∞ and S = sup_{e∈E}sup_t(|C_tν(e)| + |ν|(B(e,t))/t) < ∞. By Lemma 2 (for ν; f_δ(z) = f_0(z) if δ ≤ d(z)/3) f_0 is bounded a.e., ∂̄f_0 = πν_0, ν_0|E = ν|E. Now repeat Steps 1–4 of 9.1 for f_0 with the weight |f| replaced by the constant 1:
+*Step 1':* if |g| ≤ 1 in D and ∂̄g = πμ, μ ≥ 0, then μ(B(z,r)) ≤ Cr near E and, by averaging, C_*μ' is bounded on E. By Tolsa's Theorem 1.1, μ'|E = Σg_iH¹|Γ_i + Σσ_i (no atoms). The first part vanishes on the purely unrectifiable E; σ_i(E) = 0 since H¹(E)<∞ and σ_i has zero linear density. So μ(E) = 0.
+*Steps 2, 3:* there are χ_j ∈ C_c^∞(D_j), |χ_j| ≤ 1, χ_j → 1_E everywhere, ∫|∂̄χ_j|dA → 0. *Step 4:* π∫φχ_jdν_0 = −∫f_0φ∂̄χ_j − ∫f_0χ_j∂̄φ → 0, because f_0 is bounded and E has area 0. So ν|E = 0, a contradiction. ∎
+
+For positive ν the finiteness of the upper density follows from C_*ν<∞ (Tolsa 2007). For complex ν I do not know whether it can be removed; this is the only difference between C2 and its complex version.
+
+### 9.4 Remarks
+1. *Weaker density hypothesis in C1.* By Tolsa's Theorem 1.1, for positive μ, at μ-a.e. point where C(μ) exists the density exists and is 0, or positive and finite, or the point is an atom. So "zero linear density" in C1 may be replaced by liminf_{r→0}μ(B(z,r))/r = 0.
+2. *Lemma 1 as an identity.* a log a − a + b − min W + ∫_{min W}^∞(N(t)−1)dt = ∫log|∇W|dλ (the only inequality in the proof is N ≥ 1; the set {∇W=0} carries no λ because D²W = 0 a.e. on it). For generic W the last integral is Σ(W(saddle) − W(minimum)) over the pairs given by merging of sublevel components.
+3. *Shorter organization of all proofs.* In Step 1 of 9.1 the field G = fg satisfies |G| ≤ |f| with f continuous, so one can mollify at a constant scale instead of using Lemma 2. So the logical order Lemma 1 → Step 1 → Theorem R → (Lemma 2 with δ=0) → Theorem A proves C1 and its complex version together.
+4. *Literature for Section 9 (quick search only).* Radó's theorem and variants (J. Král for harmonic functions; |∂̄f| ≤ K|f| off {f=0}, arXiv:0708.1726) concern the case ∂̄f = 0, or ∂̄f controlled by f, off {f=0}. I did not find Theorem R. For the divergence operator alone the analogous locality is false: G. Alberti, S. Bianchini, G. Crippa,
+ *Structure of level sets and Sard-type properties of Lipschitz maps*, Ann. Sc. Norm. Super. Pisa (2013), Section 5 (bounded planar b with bounded divergence, div b ≠ 0 on {b=0}). There is no conflict: ∂̄f controls divergence and curl, and in their example the curl is not a measure and b is not continuous. A systematic search is needed before any claim of novelty.
 
 ## 10. Files
 - `code_blind_A/entropy_check.py`, `entropy_check.out`: Lemma 1 for 8 random mixtures of Gaussians, with the exact count of merging sublevel components; agreement up to about 4·10⁻⁴.
+- `code_blind_A/smearing_check.py`, `smearing_check.out`: estimate (4) of Lemma 2 for atomic measures with many atoms extremely close to E; the ratio of the two sides stays below 8 in all runs.
+- `code_blind_A/duality_check.py`, `duality_check.out`: the minimization problem of Step 2 of Theorem R on generations n = 1, 2, 3 of a 4-corner Cantor set of dimension 1.32 (values at admissible test functions, so upper bounds). Quotient (complex test functions)/(real cut-offs) = 0.748, 0.715, 0.691;
+ on a finer grid (385², n = 3, separate run) 0.626. The decrease is slow, as expected (Lemma 1 suggests a rate of order 1/n). This illustrates Step 2, it does not test it at large n.
 - `code_blind_A/checks_C5_C3.py`, `checks_C5_C3.out`: a complex example (n=2, arcsine measure plus a circle) and a positive example (n=4, two intervals) for C5, principal values 0; signs and constants in C3.
 Numerics are evidence only; no proof uses them.

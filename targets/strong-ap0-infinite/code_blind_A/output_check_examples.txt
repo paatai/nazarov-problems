@@ -1,0 +1,25 @@
+1. Theta(j,k): exponent beta' = 2 gamma - 1 against beta
+   beta'=0.40: Theta*n^beta' at n=4,16,64: ['+1.07328', '+1.19618', '+1.21605']  Theta*n^(1+gamma): ['+6.507', '+43.969', '+271.011']
+   beta'=0.50: Theta*n^beta' at n=4,16,64: ['-0.23326', '-0.04053', '-0.00714']  Theta*n^(1+gamma): ['-1.319', '-1.297', '-1.293']
+   beta'=0.60: Theta*n^beta' at n=4,16,64: ['-1.58042', '-1.26830', '-1.21037']  Theta*n^(1+gamma): ['-8.342', '-35.332', '-177.965']
+2./3. power weight and Haar weight
+   beta=0.25 N=   8: A2=1.1499 <= Q=1.1716; K_N>= 1.779, |T|>= 1.840, (N/pi)^beta=1.263;
+   beta=0.25 N=  32: A2=1.1645 <= Q=1.1716; K_N>= 2.517, |T|>= 2.604, (N/pi)^beta=1.786; local exponents K_N: 0.250, T: 0.250
+   beta=0.25 N= 128: A2=1.1692 <= Q=1.1716; K_N>= 3.560, |T|>= 3.682, (N/pi)^beta=2.526; local exponents K_N: 0.250, T: 0.250
+   beta=0.25 N= 512: A2=1.1708 <= Q=1.1716; K_N>= 5.034, |T|>= 5.207, (N/pi)^beta=3.573; local exponents K_N: 0.250, T: 0.250
+   beta=0.5 N=   8: A2=1.7760 <= Q=2.0000; K_N>= 3.025, |T|>= 3.504, (N/pi)^beta=1.596;
+   beta=0.5 N=  32: A2=1.8912 <= Q=2.0000; K_N>= 6.054, |T|>= 7.013, (N/pi)^beta=3.192; local exponents K_N: 0.500, T: 0.500
+   beta=0.5 N= 128: A2=1.9461 <= Q=2.0000; K_N>= 12.109, |T|>= 14.026, (N/pi)^beta=6.383; local exponents K_N: 0.500, T: 0.500
+   beta=0.5 N= 512: A2=1.9731 <= Q=2.0000; K_N>= 24.219, |T|>= 28.052, (N/pi)^beta=12.766; local exponents K_N: 0.500, T: 0.500
+   beta=0.75 N=   8: A2=4.1798 <= Q=6.8284; K_N>= 4.981, |T|>= 7.549, (N/pi)^beta=2.016;
+   beta=0.75 N=  32: A2=4.9664 <= Q=6.8284; K_N>= 14.095, |T|>= 21.363, (N/pi)^beta=5.702; local exponents K_N: 0.750, T: 0.750
+   beta=0.75 N= 128: A2=5.5129 <= Q=6.8284; K_N>= 39.868, |T|>= 60.425, (N/pi)^beta=16.127; local exponents K_N: 0.750, T: 0.750
+   beta=0.75 N= 512: A2=5.8983 <= Q=6.8284; K_N>= 112.765, |T|>= 170.907, (N/pi)^beta=45.613; local exponents K_N: 0.750, T: 0.750
+4. lacunary weight on R (C6)
+   beta=0.3 n=6: max sampled A2 = 1.2114, (1+rho)/(1-rho) = 2.6629; |H| >= 1.911 >= n^beta/pi = 0.545
+   beta=0.5 n=6: max sampled A2 = 1.7283, (1+rho)/(1-rho) = 5.8284; |H| >= 3.033 >= n^beta/pi = 0.780
+   beta=0.7 n=6: max sampled A2 = 3.1716, (1+rho)/(1-rho) = 17.3497; |H| >= 5.185 >= n^beta/pi = 1.116
+5. C3(b): best constant for test functions D(t)a
+   N=4: 2.500 against (N+1)/2 = 2.5
+   N=16: 8.500 against (N+1)/2 = 8.5
+   N=64: 32.500 against (N+1)/2 = 32.5

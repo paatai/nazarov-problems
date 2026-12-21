@@ -1,0 +1,14 @@
+Theorem 1(vi): scalar A_infinity constant sampled over intervals (bounded in delta) and the strong constant on [0,pi] (>= 1/(2 sqrt2 delta))
+  delta=0.3: scalar constant 1.363; strong constant on [0,pi] 1.600 >= 1.179
+  delta=0.03: scalar constant 2.710; strong constant on [0,pi] 12.144 >= 11.785
+  delta=0.003: scalar constant 3.261; strong constant on [0,pi] 118.205 >= 117.851
+  delta=0.0003: scalar constant 3.493; strong constant on [0,pi] 1178.865 >= 1178.511
+Theorem 3(b): W_N = Id + r x r: worst scalar A_infinity constant found by maximisation over x (<= 18), strong constant, K_N >= (N+1)/2
+  N=2: scalar constant 1.155; strong constant >= 1.155 >= 0.866; <Wf,f>/D(f) for f=sum r_k e_k: 1.500 = 1.5
+  N=5: scalar constant 1.291; strong constant >= 1.414 >= 1.225; <Wf,f>/D(f) for f=sum r_k e_k: 3.000 = 3.0
+  N=8: scalar constant 1.332; strong constant >= 1.667 >= 1.500; <Wf,f>/D(f) for f=sum r_k e_k: 4.500 = 4.5
+  N=11: scalar constant 1.338; strong constant >= 1.871 >= 1.732; <Wf,f>/D(f) for f=sum r_k e_k: 6.000 = 6.0
+Theorem 2 (c), p=2, d=2: sum beta_I |<W>_I^(-1/2)<g>_I|^2 / int |W^(-1/2)g|^2 for W_delta-type weights with bounded scalar A_infinity constant and unbounded strong constant
+  delta=0.3: strong constant >= 1.60; largest best constant in (c) over 40 Carleson sequences: 2.162
+  delta=0.03: strong constant >= 12.75; largest best constant in (c) over 40 Carleson sequences: 2.363
+  delta=0.003: strong constant >= 127.25; largest best constant in (c) over 40 Carleson sequences: 2.379

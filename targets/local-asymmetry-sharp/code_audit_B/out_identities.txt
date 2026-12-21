@@ -1,0 +1,10 @@
+(1) K_w + 1/K_w = (|xi|^2+|A xi|^2)/<A xi,xi>; violations of <= Lam+Lam^3: 0  max quotient 0.9601
+    symmetric A, eigenvalues in [1/Lam,Lam]: max K_w/Lam = 0.999964
+(2) psi L(phi u) - div(phi psi A grad u) - b.grad u = 0
+    div b - (psi div(A grad phi) - phi div(A^T grad psi)) = 0
+    div(theta J grad u) - b.grad u for b = (theta_y,-theta_x): 0
+(3) min over samples of L(w) - log^+|w| + 2 = 1.0002 (must be >= 0)
+(4) K= 1.5: min log-quotients for (0.1), (0.2): 3.81, 4.07 (must be >= 0)
+(4) K= 2.0: min log-quotients for (0.1), (0.2): 4.85, 5.38 (must be >= 0)
+(4) K= 5.0: min log-quotients for (0.1), (0.2): 11.09, 13.32 (must be >= 0)
+(4) K=20.0: min log-quotients for (0.1), (0.2): 42.28, 54.07 (must be >= 0)

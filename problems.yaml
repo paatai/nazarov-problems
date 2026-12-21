@@ -2247,7 +2247,7 @@ problems:
   - real algebraic curves
   - spectral measures
   recorded: '2026-12-21 15:35 PT'
-  recorded_commit: '8bf11ff8'
+  recorded_commit: '2b2f5d55'
 - id: N096
   slug: order-of-growth-of-var-n-f-n-bogomolny-schmit-n
   title: 'Order of growth of $\operatorname{Var}N(f_n)$ (Bogomolny–Schmit: $n^{2\pm\epsilon}$)'

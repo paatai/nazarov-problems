@@ -1,0 +1,29 @@
+random decompositions: Q, beta, max corner/rho (=1), min ||X||/rho (=1), wrong-side entries, arg/(pi beta/2)<=1, growth ratio<=1, K, bound
+(1, 1, 1, 1) 0.5 4.13036 0.672498 1 1 3.23571e-11 0.492724 0.996833 2.82801 318.116
+(2, 1, 3) 0.4 2.38932 0.552098 1 1 1.71067e-14 0.606606 0.999458 2.02193 108.516
+(2, 2, 2, 2) 0.5 3.00071 0.608226 1 1 2.29722e-13 0.331449 0.999968 2.18237 190.688
+(1, 2, 1, 2, 1) 0.8 42.1209 0.901516 1 1 1.46111e-13 0.183592 0.997339 2.54677 7214.34
+(3, 3) 1.5 33.5091 0.889469 1 1 3.10245e-14 0.203607 0.998114 1.98497 2463.25
+(1, 1, 1, 1, 1, 1, 1) 0.6 15.0777 0.834181 1 1 2.19912e-13 0.569747 0.998284 3.75683 2864.33
+(2, 2, 2, 2, 2) 0.3 1.7096 0.445668 1 1 5.74748e-09 0.357443 0.99902 2.06537 70.1177
+extremal K*(N): N, K*, local exponent log K*(2N)/K*(N) / log 2, beta
+ rho=0.1 N=2 K*=1.10000 K*/N^beta=1.0524 beta=0.0638 (doubling exponent log2(1+rho)=0.1375)
+ rho=0.1 N=4 K*=1.19301 K*/N^beta=1.0921 local exponent 0.1171 beta=0.0638 (doubling exponent log2(1+rho)=0.1375)
+ rho=0.1 N=8 K*=1.27378 K*/N^beta=1.1156 local exponent 0.0945 beta=0.0638 (doubling exponent log2(1+rho)=0.1375)
+ rho=0.1 N=16 K*=1.34711 K*/N^beta=1.1288 local exponent 0.0808 beta=0.0638 (doubling exponent log2(1+rho)=0.1375)
+ rho=0.3 N=2 K*=1.30000 K*/N^beta=1.1365 beta=0.1940 (doubling exponent log2(1+rho)=0.3785)
+ rho=0.3 N=4 K*=1.64222 K*/N^beta=1.2550 local exponent 0.3371 beta=0.1940 (doubling exponent log2(1+rho)=0.3785)
+ rho=0.3 N=8 K*=2.00188 K*/N^beta=1.3374 local exponent 0.2857 beta=0.1940 (doubling exponent log2(1+rho)=0.3785)
+ rho=0.3 N=16 K*=2.38004 K*/N^beta=1.3900 local exponent 0.2496 beta=0.1940 (doubling exponent log2(1+rho)=0.3785)
+ rho=0.5 N=2 K*=1.50000 K*/N^beta=1.1906 beta=0.3333 (doubling exponent log2(1+rho)=0.5850)
+ rho=0.5 N=4 K*=2.18320 K*/N^beta=1.3753 local exponent 0.5415 beta=0.3333 (doubling exponent log2(1+rho)=0.5850)
+ rho=0.5 N=8 K*=3.04847 K*/N^beta=1.5242 local exponent 0.4816 beta=0.3333 (doubling exponent log2(1+rho)=0.5850)
+ rho=0.5 N=16 K*=4.11655 K*/N^beta=1.6337 local exponent 0.4334 beta=0.3333 (doubling exponent log2(1+rho)=0.5850)
+ rho=0.8 N=2 K*=1.80000 K*/N^beta=1.1955 beta=0.5903 (doubling exponent log2(1+rho)=0.8480)
+ rho=0.8 N=4 K*=3.18749 K*/N^beta=1.4062 local exponent 0.8244 beta=0.5903 (doubling exponent log2(1+rho)=0.8480)
+ rho=0.8 N=8 K*=5.50127 K*/N^beta=1.6119 local exponent 0.7873 beta=0.5903 (doubling exponent log2(1+rho)=0.8480)
+ rho=0.8 N=16 K*=9.25608 K*/N^beta=1.8013 local exponent 0.7506 beta=0.5903 (doubling exponent log2(1+rho)=0.8480)
+ rho=0.95 N=2 K*=1.95000 K*/N^beta=1.1217 beta=0.7978 (doubling exponent log2(1+rho)=0.9635)
+ rho=0.95 N=4 K*=3.78544 K*/N^beta=1.2525 local exponent 0.9570 beta=0.7978 (doubling exponent log2(1+rho)=0.9635)
+ rho=0.95 N=8 K*=7.29350 K*/N^beta=1.3881 local exponent 0.9462 beta=0.7978 (doubling exponent log2(1+rho)=0.9635)
+ rho=0.95 N=16 K*=13.93773 K*/N^beta=1.5258 local exponent 0.9343 beta=0.7978 (doubling exponent log2(1+rho)=0.9635)
