@@ -2201,3 +2201,6 @@ following one (problems.yaml, README).
 - 2026-12-21 14:41 PT — **N118 verified (red → half): Busemann's inequality for k-intersection bodies.** Hostile audit and blind reconstruction both passed. The conjecture of Koldobsky, Paouris and Zymonopoulou holds for all origin-symmetric star bodies when k divides n, with equality only for
   centred ellipsoids; for all k < n/2 it holds up to a factor 1 + O((log n/n)^(2/3)) in the volume radius; for even n and bodies with a transitive symmetry in both halves it holds for every k. Two classes of invariant bodies were known (Saroglou–Wannerer 2025) and are credited. Open: k not dividing n, first
   case n = 5, k = 2. A paper is being written.
+- 2026-12-21 14:43 PT — **N054 verified (red → half): positive measures with vanishing principal-value Cauchy transform.** Hostile audit and blind reconstruction both passed. If a finite positive measure without atoms has C(μ) = 0 μ-almost everywhere, it is carried by countably many rectifiable curves and is
+  absolutely continuous with respect to arc length. For every finite positive μ, the points of zero linear density where the principal value vanishes (or equals a given holomorphic function) form a null set. Credits corrected: the log identity and the strategy go back to Carleson and to Jones–Wolff. Open: general
+  complex measures. A paper is being written.
