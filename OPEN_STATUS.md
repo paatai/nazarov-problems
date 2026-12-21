@@ -8,7 +8,7 @@ Compiled by `scripts/build_open_status.py` from `catalog/openness/*.md`.
 Counts: STILL OPEN: 112, PARTIALLY SOLVED: 45, UNCLEAR: 47, SOLVED: 52 (total 256).
 
 The column "Our progress" is not a literature verdict: it lists our verified attacks (hostile audit and blind reconstruction,
-recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 115 catalogued problems have one. Details are in the problem sheets.
+recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 117 catalogued problems have one. Details are in the problem sheets.
 
 ## Summary
 
@@ -130,7 +130,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 115 catalogu
 | ATT-fnrz-intersection-body-fixed-periodic | / P068-Q1 / P076-Q1: Fixed and periodic points of the intersection body operator | PARTIALLY SOLVED | N107: answered |
 | ATT-jaye-nazarov-reflectionless-rigidity | / P092-Q2 / P104-Q1: Rigidity of reflectionless measures for the $s$-Riesz transform | PARTIALLY SOLVED | — |
 | ATT-kns-schwartz-convergent-interpolation | / P138-Q1: Schwartz-convergent interpolation formulas for supercritical uniqueness pairs | PARTIALLY SOLVED | N163: answered |
-| ATT-lyons-nazarov-factor-iid-perfect-matchings | / P061-Q4: Which Cayley graphs have a factor-of-i.i.d. perfect matching? | PARTIALLY SOLVED | — |
+| ATT-lyons-nazarov-factor-iid-perfect-matchings | / P061-Q4: Which Cayley graphs have a factor-of-i.i.d. perfect matching? | PARTIALLY SOLVED | N196: partial |
 | ATT-nazarov-sodin-nodal-component-questions | Large components and component-count variance for random nodal sets (Sodin's lecture notes) | PARTIALLY SOLVED | — |
 | ATT-nsv-allocation-basin-neighbours | / P037-Q3 / P037-Q5: Mean number of neighbouring basins ($8/3$) and of basins at a maximum ($8$) | PARTIALLY SOLVED | N065: answered (disproved); N067: partial |
 | P004-Q1 | / P005-Q2: Zeros of exponential sums with bounded complex frequencies in discs of radius δl | PARTIALLY SOLVED | N125: partial |
@@ -148,7 +148,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 115 catalogu
 | P058-Q2 | Is μ_a ∗ μ_b absolutely continuous when d_a + d_b > 1 and log b/log a ∉ ℚ? | PARTIALLY SOLVED | — |
 | P058-Q3 | Lebesgue measure of C_a + λC_b (Peres–Shmerkin question) and the Pisot case | PARTIALLY SOLVED | — |
 | P061-Q1 | Factor-of-IID chromatic number of regular trees | PARTIALLY SOLVED | — |
-| P061-Q4 | Is the Cayley graph of ℤ the only Cayley graph without an FIID perfect matching? | PARTIALLY SOLVED | — |
+| P061-Q4 | Is the Cayley graph of ℤ the only Cayley graph without an FIID perfect matching? | PARTIALLY SOLVED | N196: partial |
 | P062-Q1 | Radial L^p multiplier characterization for all d ≥ 2, 1 < p < 2d/(d+1) | PARTIALLY SOLVED | — |
 | P065-Q1 | Cone Bochner–Riesz conjecture (a) and its weak-type endpoint (b) | PARTIALLY SOLVED | — |
 | P067-Q6 | Exact constants in the Jancovici–Lebowitz–Manificat law | PARTIALLY SOLVED | N076: partial |
@@ -479,6 +479,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 115 catalogu
   - arXiv abstract page of 2106.01988 (v2).
 - Attack assessment: precision=precise (as BKS Question 1.5); tractability in a 2-day intense effort=low-medium; key difficulty=there is no measurable augmenting-path technique for non-bipartite amenable graphings;
   suggested angle=round a Borel fractional perfect matching (Murray) to an integral one using one-ended factor-of-i.i.d. spanning trees (Bowen–Girão–Jardón-Sánchez–Terlov); start with the kagome lattice.
+- Our progress (verified, from `problems.yaml`): N196 — partial; see [sheet](problems/N196-is-the-cayley-graph-of-the-only-cayley-graph-wit/problem.pdf), `targets/fiid-matchings/AUDIT.md`.
 
 ### ATT-lyons-nazarov-measurable-chromatic-free-group: Measurable chromatic number of the free-group shift graph
 - Statement: Let $G_n$ be the Schreier graph of the Bernoulli shift of $\mathbb F_n$ with respect to free generators; its components are $2n$-regular trees. What is the correct value, as $n\to\infty$, of its measurable chromatic number $\chi_\mu(G_n)$ (Lyons–Nazarov 2011)?
@@ -2694,6 +2695,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 115 catalogu
   - arXiv abstracts of 2210.14300 and 2509.15000.
 - Attack assessment: precision=precise (as BKS Question 1.5); tractability in a 2-day intense effort=low-medium; key difficulty=no measurable augmenting-path technology for non-bipartite amenable graphings;
   suggested angle=round a Borel fractional perfect matching (Murray 2025) to an integral FIID one using one-ended FIID spanning trees (BGJT 2025). The kagome lattice (a Cayley graph of a virtually ℤ² wallpaper group) is a natural first case.
+- Our progress (verified, from `problems.yaml`): N196 — partial; see [sheet](problems/N196-is-the-cayley-graph-of-the-only-cayley-graph-wit/problem.pdf), `targets/fiid-matchings/AUDIT.md`.
 
 ### P061-Q5: Limiting independence ratio of random regular graphs
 - Statement: For fixed d ≥ 3, determine α_d* = lim α(G_{n,d})/n (in probability), where G_{n,d} is the uniform random d-regular graph on n vertices.

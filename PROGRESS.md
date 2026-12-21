@@ -1152,3 +1152,13 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   - Records: sheet items (5)–(7), header, credit (BDFZ, Kostlan rarefaction literature), "still open", Grok Build sentence;
     `problems.yaml` (recorded_commit e1de65d3, new short title); README; AUDIT.md.
   - Constructor B version 2 (wording and credits) in progress.
+- 2026-12-20 22:55 PT — **N196 (FIID perfect matchings): red → half.** Constructor B VERIFIED (hostile audit B + blind B).
+  - Every Cayley graph of the wallpaper group p3 has an FIID perfect matching. This is new and answers BKS Question 1.5
+    for p3; the blind found a second, independent proof.
+  - The two-finite-subgroups criterion settles the kagome lattice and the triangular lattice over the (3,3,3) triangle
+    group (the sheet's two open examples), plus the Fabrykowski–Gupta and Gupta–Sidki groups. This is a short consequence
+    of one-ended FIID spanning forests.
+  - Two-ended dichotomy (known in substance) and a slab criterion with a new Z × A₄ example.
+  - Records: sheet (header, Our progress, credit, "still open", Grok Build sentence, references checked against sources);
+    `problems.yaml` (recorded_commit 6eb85a0a); README; OPEN_STATUS.
+  - Disks now: half 67, red 82.
