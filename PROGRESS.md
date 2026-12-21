@@ -1336,4 +1336,14 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   - N116 constructor G on (H_F) (bc-6be64b4e).
 
   Ranks 4 and 5 are told to report a precise obstruction if the new idea does not appear. Running: 9 workers.
+- 2026-12-21 00:57 PT — Leja paper: the blind check of R1.6 (bc-a22b74a9, `paper/leja-complex/blind_T1.md`, committed 70d31070) is done.
+  - T1 is VALID. Its threshold τ < ∏_{j≤L−2}(1 − 3^{−jN}) is exact, and sharp for the family. T2 is VALID.
+  - T3: the examples bear on none of these: Question 1.1, τ = 1, or Problem 10.1 with K-dependent constants.
+  - T3 also shows that the examples satisfy the inequality that the proof of Proposition 7.2 uses, with A = 1 and
+    C = 1/τ. This independently confirms audit 4's optional O2.
+  - The reviser (bc-4e2592b0) is making revision 3.2:
+    - R1.6, with "constants depending only on N, L and τ" (the blind's proof needs τ);
+    - the two deferred pieces of R1.3 and R1.5;
+    - O2.
+  - Then both paper auditors confirm, and the paper is marked FINAL.
 
