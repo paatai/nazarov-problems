@@ -1093,3 +1093,13 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   - Launched a hostile audit B (bc-2e0ddd20, `audit_hostile_B.md`) and a blind reconstruction B (bc-f5a614c5, level 1,
     R1–R5 in `blind_statements_B.md`; the verified paper is allowed reading). N095 stays half; if both pass, the
     result is added to the partial result.
+- 2026-12-20 21:55 PT — N162 constructor B (bc-bdecf922) report: a negative finding.
+  - Claim (conditional on the paper's (H)): the separated complex Key Lemma CKL_sep, the paper's Problem prob:ckl,
+    FAILS on the closed unit disc for every τ and all A, C. The construction is "concentric golden rings" with
+    Δ = 3 and D/Δ = 3^L, giving log I_1 ≥ cL² − L log 3.
+  - The reduction I_1 ≥ 3^(−L) ∏ g(N_i) is unconditional; exact numerics give log I_1 ≈ 0.47 L² through L = 11.
+  - Consequence: the route "CKL_sep ⟹ (P)" is dead. (P) itself, Problem prob:2c (two circles) and Problem prob:curve
+    (analytic curves) are untouched.
+  - Committed at e0131aab (md5 0f43b510).
+  - Launched a hostile audit B (bc-7c5f1124, `audit_hostile_B.md`) and a blind reconstruction B (bc-d29aa395, level 1,
+    R1–R3 in `blind_statements_B.md`). N162 stays half.
