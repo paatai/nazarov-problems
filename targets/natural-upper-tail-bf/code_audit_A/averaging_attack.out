@@ -1,0 +1,66 @@
+Curated by Paata Ivanisvili -- output of averaging_attack.py (evidence only)
+m=2 chain critical profile (t+1)^(-m/(m+1)), T=10              ratio    0.1539  lambda_B   2.15  avg l      2.19
+m=2 chain critical profile (t+1)^(-m/(m+1)), T=100             ratio    0.1722  lambda_B   2.15  avg l      2.66
+m=2 chain critical profile (t+1)^(-m/(m+1)), T=1000            ratio    0.2038  lambda_B   2.15  avg l      2.90
+m=2 chain critical profile (t+1)^(-m/(m+1)), T=10000           ratio    0.2410  lambda_B   2.15  avg l      3.00
+m=2 chain profile (t+1)^(-0.3), T=2000                         ratio    0.2489  lambda_B   2.15  avg l     35.37
+m=2 chain profile (t+1)^(-0.5), T=2000                         ratio    0.2667  lambda_B   2.15  avg l      6.24
+m=2 chain profile (t+1)^(-0.7), T=2000                         ratio    0.2046  lambda_B   2.15  avg l      2.68
+m=2 chain profile (t+1)^(-1.0), T=2000                         ratio    0.1392  lambda_B   2.15  avg l      1.79
+m=2 chain profile (t+1)^(-1.5), T=2000                         ratio    0.1268  lambda_B   2.15  avg l      1.51
+m=2 2 copies of the critical chain, T=1000                     ratio    0.2025  lambda_B   2.15  avg l      2.01
+m=2 5 copies of the critical chain, T=1000                     ratio    0.1573  lambda_B   2.15  avg l      1.48
+m=2 20 copies of the critical chain, T=1000                    ratio    0.1256  lambda_B   2.15  avg l      1.22
+m=2 Cantor type: 2 children, contraction e^-0.7                ratio    0.1301  lambda_B   2.15  avg l      1.99
+m=2 Cantor type: 2 children, contraction e^-3.0                ratio    0.1232  lambda_B   2.15  avg l      4.24
+m=2 Cantor type: 2 children, contraction e^-30.0               ratio    0.1404  lambda_B   2.15  avg l     31.18
+m=2 Cantor type: 2 children, contraction e^-1000.0             ratio    0.1437  lambda_B   2.15  avg l    999.21
+m=2 Cantor type: 4 children, contraction e^-0.7                ratio    0.1267  lambda_B   2.15  avg l      1.58
+m=2 Cantor type: 4 children, contraction e^-3.0                ratio    0.1316  lambda_B   2.15  avg l      2.31
+m=2 Cantor type: 4 children, contraction e^-30.0               ratio    0.1785  lambda_B   2.15  avg l     11.28
+m=2 Cantor type: 4 children, contraction e^-1000.0             ratio    0.1901  lambda_B   2.15  avg l    333.66
+m=2 Cantor type: 10 children, contraction e^-0.7               ratio    0.1263  lambda_B   2.15  avg l      1.45
+m=2 Cantor type: 10 children, contraction e^-3.0               ratio    0.1263  lambda_B   2.15  avg l      1.69
+m=2 Cantor type: 10 children, contraction e^-30.0              ratio    0.2673  lambda_B   2.15  avg l      4.67
+m=2 Cantor type: 10 children, contraction e^-1000.0            ratio    0.3539  lambda_B   2.15  avg l    111.88
+m=2 Cantor type: 50 children, contraction e^-0.7               ratio    0.1266  lambda_B   2.15  avg l      1.40
+m=2 Cantor type: 50 children, contraction e^-3.0               ratio    0.1274  lambda_B   2.15  avg l      1.44
+m=2 Cantor type: 50 children, contraction e^-30.0              ratio    0.2668  lambda_B   2.15  avg l      1.98
+m=2 Cantor type: 50 children, contraction e^-1000.0            ratio    0.8599  lambda_B   2.15  avg l     21.47
+m=2 random trees: 4000 samples, smallest ratio 0.1071 (lambda_B 2.15, avg l 174.08)
+m=2 optimised chain profile over 13 dyadic blocks of scales (T=4096): ratio 0.1293
+m=3 chain critical profile (t+1)^(-m/(m+1)), T=10              ratio    0.1596  lambda_B   1.33  avg l      2.03
+m=3 chain critical profile (t+1)^(-m/(m+1)), T=100             ratio    0.2014  lambda_B   1.33  avg l      2.30
+m=3 chain critical profile (t+1)^(-m/(m+1)), T=1000            ratio    0.2556  lambda_B   1.33  avg l      2.39
+m=3 chain critical profile (t+1)^(-m/(m+1)), T=10000           ratio    0.3143  lambda_B   1.33  avg l      2.42
+m=3 chain profile (t+1)^(-0.3), T=2000                         ratio    0.3516  lambda_B   1.33  avg l     35.42
+m=3 chain profile (t+1)^(-0.5), T=2000                         ratio    0.4269  lambda_B   1.33  avg l      6.25
+m=3 chain profile (t+1)^(-0.7), T=2000                         ratio    0.3045  lambda_B   1.33  avg l      2.69
+m=3 chain profile (t+1)^(-1.0), T=2000                         ratio    0.1837  lambda_B   1.33  avg l      1.79
+m=3 chain profile (t+1)^(-1.5), T=2000                         ratio    0.1519  lambda_B   1.33  avg l      1.51
+m=3 2 copies of the critical chain, T=1000                     ratio    0.2729  lambda_B   1.33  avg l      1.76
+m=3 5 copies of the critical chain, T=1000                     ratio    0.2730  lambda_B   1.33  avg l      1.39
+m=3 20 copies of the critical chain, T=1000                    ratio    0.2153  lambda_B   1.33  avg l      1.20
+m=3 Cantor type: 2 children, contraction e^-0.7                ratio    0.1228  lambda_B   1.33  avg l      1.99
+m=3 Cantor type: 2 children, contraction e^-3.0                ratio    0.1667  lambda_B   1.33  avg l      4.25
+m=3 Cantor type: 2 children, contraction e^-30.0               ratio    0.2079  lambda_B   1.33  avg l     31.23
+m=3 Cantor type: 2 children, contraction e^-1000.0             ratio    0.2141  lambda_B   1.33  avg l   1000.87
+m=3 Cantor type: 4 children, contraction e^-0.7                ratio    0.1428  lambda_B   1.33  avg l      1.58
+m=3 Cantor type: 4 children, contraction e^-3.0                ratio    0.1650  lambda_B   1.33  avg l      2.32
+m=3 Cantor type: 4 children, contraction e^-30.0               ratio    0.2864  lambda_B   1.33  avg l     11.31
+m=3 Cantor type: 4 children, contraction e^-1000.0             ratio    0.3165  lambda_B   1.33  avg l    334.46
+m=3 Cantor type: 10 children, contraction e^-0.7               ratio    0.1523  lambda_B   1.33  avg l      1.45
+m=3 Cantor type: 10 children, contraction e^-3.0               ratio    0.1503  lambda_B   1.33  avg l      1.69
+m=3 Cantor type: 10 children, contraction e^-30.0              ratio    0.3884  lambda_B   1.33  avg l      4.69
+m=3 Cantor type: 10 children, contraction e^-1000.0            ratio    0.5171  lambda_B   1.33  avg l    112.36
+m=3 Cantor type: 50 children, contraction e^-0.7               ratio    0.1579  lambda_B   1.33  avg l      1.40
+m=3 Cantor type: 50 children, contraction e^-3.0               ratio    0.1531  lambda_B   1.33  avg l      1.44
+m=3 Cantor type: 50 children, contraction e^-30.0              ratio    0.5302  lambda_B   1.33  avg l      1.99
+m=3 Cantor type: 50 children, contraction e^-1000.0            ratio    1.5631  lambda_B   1.33  avg l     21.73
+m=3 random trees: 1500 samples, smallest ratio 0.1186 (lambda_B 1.33, avg l 446.07)
+m=3 optimised chain profile over 13 dyadic blocks of scales (T=4096): ratio 0.1352
+m=1 (outside the hypothesis) critical chain T=    10: min avg G / K =   0.7629, avg l =   2.678, lambda_B = 10.01
+m=1 (outside the hypothesis) critical chain T=   100: min avg G / K =   0.7807, avg l =   4.187, lambda_B = 10.01
+m=1 (outside the hypothesis) critical chain T=  1000: min avg G / K =   0.8774, avg l =   5.774, lambda_B = 10.01
+m=1 (outside the hypothesis) critical chain T= 10000: min avg G / K =   0.9769, avg l =   7.368, lambda_B = 10.01
+m=1 (outside the hypothesis) critical chain T= 40000: min avg G / K =   1.0369, avg l =   8.327, lambda_B = 10.01

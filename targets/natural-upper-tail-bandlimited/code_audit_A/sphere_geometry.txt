@@ -1,0 +1,5 @@
+m=2: J(0)=1.000000, J on |w|<1/8 in [0.985, 1.016]; max |Im chi|/|Im w| = 1.0078 (<=1.13); max angle/|w| = 1.0022 (<=1.03)
+m=3: J(0)=1.000000, J on |w|<1/8 in [0.977, 1.015]; max |Im chi|/|Im w| = 1.0071 (<=1.13); max angle/|w| = 1.0021 (<=1.03)
+m=4: J(0)=1.000000, J on |w|<1/8 in [0.970, 1.015]; max |Im chi|/|Im w| = 1.0066 (<=1.13); max angle/|w| = 0.9997 (<=1.03)
+(c) min |1-z.c|/(D/T)^2 = 0.2018 (used: >= 0.1, except near the antipode where 1-a.c >= 1); max(|Im theta|-|Im z|) = 0.00e+00 (<= 0)
+(d) one ball at the peak: LHS/||h||^2 = 0.154; 60 overlapping balls: LHS/(Theta ||h||^2) = 0.0155

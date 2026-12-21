@@ -1,0 +1,7 @@
+e=2  numeric 11.9985  exact 12.0000
+e=3  numeric 7.1427  exact 7.1433
+e=1  S=1e2: 37.44   S=1e4: 92.71 (diverges)
+uniform   max over p of [mean interaction]*sqrt(n)/Psi_p = 1.352
+line      max over p of [mean interaction]*sqrt(n)/Psi_p = 1.524
+clusters  max over p of [mean interaction]*sqrt(n)/Psi_p = 1.261
+nested    max over p of [mean interaction]*sqrt(n)/Psi_p = 1.399

@@ -31,7 +31,9 @@ Status at 2026-12-21 14:27 PT:
   - N095, half (stronger): upper tail at speed R (two-sided concentration at speed R), speed R² for large components,
     second conditional route; (LB2) false.
   - N095, half (stronger), 2026-12-21 15:03 PT (`targets/natural-upper-tail-tube/`, item (25)): the upper tail at the speed of the area for planar white-noise fields with a kernel holomorphic in a tube and
-    ∫e^(−b|ξ|)|q̂|^(−2) < ∞, every level; so part (a) holds for them. Siblings (Bargmann–Fock, Kostlan, band-limited) under audit and blind reconstruction.
+    ∫e^(−b|ξ|)|q̂|^(−2) < ∞, every level; so part (a) holds for them.
+  - N095, half (stronger), 2026-12-21 15:35 PT (`targets/natural-upper-tail-{bf,kostlan,bandlimited}/`, items (26)–(28)): the upper tail at speed R², n, T² for Bargmann–Fock and all spectral densities between two Gaussians,
+    Kostlan's ensemble, trigonometric and band-limited ensembles, every m ≥ 2; for m = 2 both parts of the question hold for these fields and ensembles. Lemma U is proved. Open: the natural speed of the upper tail for m ≥ 3.
   - N196, red → half: two finite subgroups generating an infinite group; every Cayley graph of p3; two-ended dichotomy;
     then (constructor C) all 17 wallpaper groups, the (Z/2)²-quotient criterion and the nilpotent dichotomy.
   - N162, half (stronger): the separated complex Key Lemma fails on the disc for every τ, A, C (binary Leja stacks).

@@ -1,0 +1,8 @@
+alpha=0.0 L=1.2: big box r=5 + 22 unit boxes: -225.793 /47 =  -4.804 | two boxes r=4:   -0.783 /32 =  -0.024
+alpha=0.0 L=2.0: big box r=5 + 22 unit boxes:  -25.869 /47 =  -0.550 | two boxes r=4:   -0.991 /32 =  -0.031
+alpha=0.0 L=4.0: big box r=5 + 22 unit boxes:   -1.488 /47 =  -0.032 | two boxes r=4:   -0.025 /32 =  -0.001
+alpha=0.8 L=1.2: big box r=5 + 22 unit boxes: -328.207 /47 =  -6.983 | two boxes r=4:   -9.327 /32 =  -0.291
+alpha=0.8 L=2.0: big box r=5 + 22 unit boxes:  -86.994 /47 =  -1.851 | two boxes r=4:   -1.672 /32 =  -0.052
+alpha=0.8 L=4.0: big box r=5 + 22 unit boxes:   -9.495 /47 =  -0.202 | two boxes r=4:   -0.375 /32 =  -0.012
+time 2s
+done

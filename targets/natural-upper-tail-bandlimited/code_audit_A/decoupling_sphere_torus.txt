@@ -1,0 +1,23 @@
+(S) S^2, T = 60: boxes at c and -c (antipodal), radii 3 and 2, k = 3 and 2 points
+    log det Gamma - sum_i log det Gamma_i   [Lemma 5.4: >= -C sum k_i r_i = -C*13]
+    flat                 alpha=0.0  generic   -0.015  cluster   -0.016  line   -0.020 | exact antipodes   -0.002
+    flat                 alpha=0.8  generic   -0.040  cluster   -0.049  line   -0.049 | exact antipodes   -0.018
+    odd degrees x 0.05   alpha=0.0  generic   -7.709  cluster  -10.684  line  -10.587 | exact antipodes   -5.270
+    random in [0.1,1]    alpha=0.5  generic   -0.015  cluster   -0.024  line   -0.024 | exact antipodes   -0.002
+    even only            alpha=0.0  generic  -78.053  cluster -136.661  line -100.218 | exact antipodes     -inf
+(S1) one box on S^2 (T = 60): (-log det Gamma - 12 sum ell)/(k r)   [Lemma 5.3: bounded above], annular band alpha = 0.8 and full band
+    alpha=0.0 r=k=1: generic   10.20 cluster   10.20 line   10.20
+    alpha=0.0 r=k=3: generic   -1.83 cluster   -7.75 line   -0.83
+    alpha=0.0 r=k=5: generic   -4.32 cluster  -12.94 line   -3.87
+    alpha=0.8 r=k=1: generic   12.13 cluster   12.13 line   12.13
+    alpha=0.8 r=k=3: generic   -0.16 cluster   -6.34 line   -0.24
+    alpha=0.8 r=k=5: generic   -4.52 cluster  -11.92 line   -3.52
+(T) T^2, T = 14, coefficients equal to 1 only on two opposite balls of radius 0.25 T (centre 0.7 e_1 T), else 0 or 0.2-irregular
+    two balls                              D= 8: log det - sum =  -1.7268; one box: (-log det - 12 ell)/(k r) = 4.32
+    two balls                              D=20: log det - sum =  -0.0766; one box: (-log det - 12 ell)/(k r) = 3.32
+    two balls                              D=40: log det - sum =  -0.0101; one box: (-log det - 12 ell)/(k r) = 3.55
+    two balls + a heavy line of low modes  D= 8: log det - sum =  -2.6786; one box: (-log det - 12 ell)/(k r) = 0.94
+    two balls + a heavy line of low modes  D=20: log det - sum =  -0.9224; one box: (-log det - 12 ell)/(k r) = 0.83
+    two balls + a heavy line of low modes  D=40: log det - sum =  -0.5724; one box: (-log det - 12 ell)/(k r) = 2.53
+time 2s
+done
