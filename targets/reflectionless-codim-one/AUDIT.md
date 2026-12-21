@@ -58,3 +58,49 @@ It read nothing outside the brief's allowed list.
 d = 2, T(hσ) stays a distance ≈ 2.2a from the constants, against ≈ 1e−15 for the flat line.
 
 **Verdict pending** the hostile audit A (bc-4e6a7583, running).
+
+## Hostile audit A (2026-12-21 00:12 PT)
+`audit_hostile_A.md` (md5 713d764e…, 364 lines) and `code_hostile_A/` (4 scripts with outputs), by bc-4e6a7583, on
+constructor_A.md md5 cff52ce1… (unchanged). The auditor did not read the blind file. **There is no mathematical error and no gap.**
+
+**Verdicts:**
+- **Theorem A:** VALID (editorial fixes F1, F2, F7). Corollary A.1 (Lipschitz graphs): VALID.
+- **Corollary A.2:** VALID, checked against MMMMM22 (2.47)–(2.48), after David–Jerison. It covers two-sided corkscrew domains
+  with AR boundary, NTA domains with AR boundary, and two-sided chord-arc domains.
+- **Lemma A.4, Lemma A.5(a),(b), Steps 3–5, Remarks R4–R6:** VALID.
+- **Theorem C(ii)** (s = d−1): VALID. **Theorem C(i)** (0 < s < d−1): VALID WITH FIXES. F4 repairs the d = 2 step of the
+  shell lemma; for d ≥ 3 it is valid as written.
+- **The report's "Known parts" sentences:** INVALID as worded (F5).
+- **Novelty:** no prior statement of A or C found.
+- **Numerics:** code_A re-runs byte-identically. Four independent scripts agree: the shell lemma for d = 2–6, the Theorem C
+  pairing by Monte Carlo, Lemma A.4(2) on a wedge and a slab, and Lemma A.5(a) on a non-convex polygon.
+
+**Fixes** (none changes a proof):
+- **F1.** JN13 Definition 4.2 pairs T_μ(1) with ψ. For Λ-good μ, ⟨T_μ(1),ψ⟩_JN13 = −⟨T(ψμ),1⟩_JN19, and hσ is Λ-good.
+- **F2.** Cite the half-space lemma: Mitrea–Mitrea–Mitrea, Geometric Harmonic Analysis I, §5.10, after Hofmann–Mitrea–Taylor
+  2007.
+- **F3.** Credit JN19 §10, Proposition 10.2 (coordinate tests) for Theorem C.
+- **F4.** Lemma C.2 for d = 2: use O(d)-equivariance and the reflection in the line ℝy.
+- **F5.** JN19 Proposition 3.3 and JN13 Proposition 1.3 concern nice measures, and PT15 assumes an L²-bounded Riesz transform.
+  Theorem C is new for 1 ≤ s ≤ d−1; for 0 < s < 1 it reproves the rotation-invariant case of PT15 without the L² hypothesis.
+- **F6.** The JN14 flatness result is Proposition 8.5 of arXiv:1307.1156v1 (the only arXiv version). The sheet's
+  "Proposition 9.1" is corrected.
+- **F7.** Credit line: two-phase gluing (Kenig–Toro, Kenig–Preiss–Toro) applied to the renormalized single-layer potential.
+  JN14 Lemma 9.2 (the resolvent identity) is the planar analogue.
+
+## Coordinator verdict (2026-12-21 00:12 PT): VERIFIED — N052 red → half
+Both checks pass. The blind reconstruction A proved R1, R2(a), R2(b) and R3 VALID by independent routes, and the hostile audit
+found no error or gap.
+
+**Recorded on the sheet:**
+- Theorem A for UR domains (Ω ≠ ∅, as in HMT Definition 3.1.7), with 0 < h ≤ C.
+- The corollaries for Lipschitz graphs, two-sided chord-arc domains and two-sided corkscrew/NTA domains with AR boundary
+  (corkscrews at all scales).
+- Theorem C for rotation-invariant measures, 0 < s ≤ d−1, with F4 applied in the brief proof.
+
+Credit follows F2, F3, F5 and F7. The sheet's previous results get F6 (Proposition 8.5) and the L² hypothesis of PT15 (F5).
+
+**Cross-record on N051** (famous list, recording only, no attack). An n-AD-regular measure with support ∂Ω, for a UR domain
+Ω, has the form hσ with h bounded above and below. By F1 and the blind's definitions check, the JN13/JN14 "good reflectionless"
+class falls under Theorem A. So N051's question holds for n = d−1 whenever the support bounds a UR domain. N051 red → half,
+with a short note pointing to N052.

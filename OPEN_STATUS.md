@@ -8,7 +8,7 @@ Compiled by `scripts/build_open_status.py` from `catalog/openness/*.md`.
 Counts: STILL OPEN: 112, PARTIALLY SOLVED: 45, UNCLEAR: 47, SOLVED: 52 (total 256).
 
 The column "Our progress" is not a literature verdict: it lists our verified attacks (hostile audit and blind reconstruction,
-recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 117 catalogued problems have one. Details are in the problem sheets.
+recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 120 catalogued problems have one. Details are in the problem sheets.
 
 ## Summary
 
@@ -82,7 +82,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 117 catalogu
 | P087-Q3 | does the Bellman function B with properties (27) exist? | STILL OPEN | N022: answered |
 | P089-Q2 | / P107-Q2: is \((p/(p-1))^{1/p}\) sharp for the uncentered maximal function on \(\mathbb R\) and over parallelepipeds? | STILL OPEN | N024: answered |
 | P090-Q2 | Sharp exponent in the distributional inequality for Rademacher Fourier series | STILL OPEN | N080: partial |
-| P091-Q1 | Flatness of AD-regular reflectionless measures for the \(n\)-Riesz transform (higher-dimensional Jaye–Nazarov scheme) | STILL OPEN | — |
+| P091-Q1 | Flatness of AD-regular reflectionless measures for the \(n\)-Riesz transform (higher-dimensional Jaye–Nazarov scheme) | STILL OPEN | N051: partial |
 | P094-Q1 | An AD-regular purely unrectifiable measure with bounded \(\bar z/z^2\) singular integral? | STILL OPEN | N053: partial |
 | P096-Q1 | A probabilistic proof of the conditional-gauge upper bound (reverse Jensen) | STILL OPEN | — |
 | P097-Q2 | Measures in \(\mathbb C\) whose principal-value Cauchy transform vanishes a.e. on the measure | STILL OPEN | — |
@@ -128,7 +128,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 117 catalogu
 | W001-Q9 | Weak (1,1) bound for the "fancy" maximal function sup_t Σ_k A(f_k, x, λ_k t) | STILL OPEN | N237: answered (disproved) |
 | ATT-cnp-extended-permanence-conjecture | / P066-Q3 (with P066-Q1, P066-Q2, P066-Q4): Extended Permanence Conjecture for endotactic mass-action systems | PARTIALLY SOLVED | — |
 | ATT-fnrz-intersection-body-fixed-periodic | / P068-Q1 / P076-Q1: Fixed and periodic points of the intersection body operator | PARTIALLY SOLVED | N107: answered |
-| ATT-jaye-nazarov-reflectionless-rigidity | / P092-Q2 / P104-Q1: Rigidity of reflectionless measures for the $s$-Riesz transform | PARTIALLY SOLVED | — |
+| ATT-jaye-nazarov-reflectionless-rigidity | / P092-Q2 / P104-Q1: Rigidity of reflectionless measures for the $s$-Riesz transform | PARTIALLY SOLVED | N052: partial |
 | ATT-kns-schwartz-convergent-interpolation | / P138-Q1: Schwartz-convergent interpolation formulas for supercritical uniqueness pairs | PARTIALLY SOLVED | N163: answered |
 | ATT-lyons-nazarov-factor-iid-perfect-matchings | / P061-Q4: Which Cayley graphs have a factor-of-i.i.d. perfect matching? | PARTIALLY SOLVED | N196: partial |
 | ATT-nazarov-sodin-nodal-component-questions | Large components and component-count variance for random nodal sets (Sodin's lecture notes) | PARTIALLY SOLVED | — |
@@ -155,7 +155,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 117 catalogu
 | P068-Q1 | / P076-Q1: fixed and periodic points of the intersection body operator (Lutwak; FNRZ) | PARTIALLY SOLVED | N107: answered |
 | P085-Q1 | Hofmann's local Tb problem without buffering, super-duality range | PARTIALLY SOLVED | — |
 | P089-Q1 | Lerner's inequality for the centered maximal function (\(n=1\), \(n=2\), and \(n\ge3\) with \(1<p<n/(n-2)\)) | PARTIALLY SOLVED | — |
-| P092-Q2 | / P104-Q1: Classification of reflectionless measures for the \(s\)-Riesz transform | PARTIALLY SOLVED | — |
+| P092-Q2 | / P104-Q1: Classification of reflectionless measures for the \(s\)-Riesz transform | PARTIALLY SOLVED | N052: partial |
 | P099-Q2 | does allowing multipliers \(/\varepsilon_J/\le1\) instead of \(\pm1\) change the weighted weak-type norm? | PARTIALLY SOLVED | — |
 | P100-Q1 | Is the nodal domain containing the origin a.s. of finite volume? Tails of $\operatorname{vol}(G_0)$ | PARTIALLY SOLVED | — |
 | P100-Q2 | Variance of the total number of nodal components for tame ensembles on manifolds | PARTIALLY SOLVED | — |
@@ -436,6 +436,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 117 catalogu
   - B's searches.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low for (a) and (b), medium for the growth question P104-Q3; key difficulty=below codimension one there is no maximum principle or positivity for $R^s$ (see ATT-eiderman-nazarov-riesz-maximum-principle);
   suggested angle=attack the growth bound $\mu(B(0,R))\gtrsim R^{s/2+\varepsilon}$ through the Jaye–Nazarov Wolff-potential identities.
+- Our progress (verified, from `problems.yaml`): N052 — partial; see [sheet](problems/N052-classification-of-reflectionless-measures-for-th/problem.pdf), `targets/reflectionless-codim-one/AUDIT.md`.
 
 ### ATT-kns-schwartz-convergent-interpolation / P138-Q1: Schwartz-convergent interpolation formulas for supercritical uniqueness pairs
 - Statement: Let $(\Lambda,M)$ be a supercritical pair (Kulikov–Nazarov–Sodin): $\limsup|\lambda_j|^{p-1}(\lambda_{j+1}-\lambda_j)<1/2$ and $\limsup|\mu_j|^{q-1}(\mu_{j+1}-\mu_j)<1/2$, with $1/p+1/q=1$. Is there a formula $f=\sum_\lambda f(\lambda)a_\lambda+\sum_\mu\hat f(\mu)b_\mu$, with $a_\lambda,b_\mu\in\mathcal S$, that converges in the topology of $\mathcal S$ for every $f\in\mathcal S$?
@@ -3555,6 +3556,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 117 catalogu
 - Best known results now: \(n=1\) in full; special classes (Chen–Liu–Liu) for all \(n\).
 - Searches done: OpenAlex citing P091 (8); OpenAlex full text "reflectionless measures" (50); arXiv `abs:reflectionless AND abs:Riesz` (4); zbMATH "reflectionless Riesz" (9) and "Riesz transform reflectionless" (7); WebSearch; 2026-12-06.
 - Attack assessment: precision=precise; tractability=low (medium for subclasses); key difficulty=no curvature or monotonicity identity for \(n\ge2\); suggested angle=remove the finite-\(\dot H^{1/2}\) assumption in Chen–Liu–Liu's graph rigidity.
+- Our progress (verified, from `problems.yaml`): N051 — partial; see [sheet](problems/N051-flatness-of-ad-regular-reflectionless-measures-f/problem.pdf), `targets/reflectionless-codim-one/AUDIT.md`.
 
 ### P092-Q2 / P104-Q1: Classification of reflectionless measures for the \(s\)-Riesz transform
 - Statement: (a) for \(s\notin\mathbb Z\), is every \(\Lambda\)-nice, \(\Lambda\)-good reflectionless measure for \(R^s\) zero? (b) For \(s\in\mathbb Z\), is every AD-regular reflectionless measure equal to \(c\mathcal H^s|_L\)?
@@ -3569,6 +3571,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 117 catalogu
 - Best known results now: as listed.
 - Searches done: OpenAlex citing P092 (2) and P104 (15); OpenAlex full text "reflectionless measures" (50); arXiv `abs:reflectionless AND abs:Riesz` (4); zbMATH "reflectionless Riesz" (9); WebSearch; 2026-12-06.
 - Attack assessment: precision=precise; tractability=low; key difficulty=no rigidity tool for \(1<s<d-1\), or for integer \(s\ge2\); suggested angle=(a) for restricted classes, e.g. measures invariant under a lattice or supported on product sets.
+- Our progress (verified, from `problems.yaml`): N052 — partial; see [sheet](problems/N052-classification-of-reflectionless-measures-for-th/problem.pdf), `targets/reflectionless-codim-one/AUDIT.md`.
 
 ### P094-Q1: An AD-regular purely unrectifiable measure with bounded \(\bar z/z^2\) singular integral?
 - Statement: is there a 1-dimensional AD-regular measure on \(\mathbb C\) with purely unrectifiable support for which the operator with kernel \(\bar z/z^2\) is \(L^2(\mu)\)-bounded (equivalently \(\|T_\mu1\|_{L^\infty(\mathbb C\setminus\operatorname{supp}\mu)}<\infty\))?

@@ -1103,7 +1103,18 @@ problems:
   year: 2013
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial, recorded from N052: for n = d−1, a good (d−1)-AD-regular reflectionless measure whose support bounds a UR domain (e.g. a Lipschitz graph, the boundary of a two-sided chord-arc or NTA domain with AR boundary) is c·H^{d−1} on a hyperplane. Open for supports not bounding a UR domain and for 2 ≤ n ≤ d−2'
+  progress: partial
+  result: partial
+  target: reflectionless-codim-one
+  short_title: Flatness of AD-regular reflectionless measures (n-Riesz transform)
+  keywords:
+  - reflectionless measures
+  - Riesz transform
+  - uniform rectifiability
+  - UR domains
+  - two-phase gluing
+  recorded: '2026-12-21 00:13 PT'
   openness_file: catalog/openness/B_riesz.md
 - id: N052
   slug: classification-of-reflectionless-measures-for-th
@@ -1118,7 +1129,19 @@ problems:
   year: 2013
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: (b) in codimension one when the support bounds a UR domain (μ = hσ with 0 < h ≤ C reflectionless ⇒ half-space, h constant; Lipschitz graphs, two-sided chord-arc and NTA domains with AR boundary); every rotation-invariant reflectionless measure with 0 < s ≤ d−1 is zero (new for 1 ≤ s ≤ d−1). Open: other codimension-one supports, codimension ≥ 2, (a) for general measures with s ∈ (1, d−1)'
+  progress: partial
+  result: partial
+  target: reflectionless-codim-one
+  short_title: Rigidity of reflectionless measures for the s-Riesz transform
+  keywords:
+  - reflectionless measures
+  - Riesz transform
+  - UR domains
+  - two-phase gluing
+  - rotation-invariant measures
+  - Newton's shell theorem
+  recorded: '2026-12-21 00:13 PT'
   openness_file: catalog/openness/B_riesz.md
   status_refs:
   - label: L. Prat, X. Tolsa, Ann. Acad. Sci. Fenn. Math. 40 (2015); (a) for 0 < s < 1

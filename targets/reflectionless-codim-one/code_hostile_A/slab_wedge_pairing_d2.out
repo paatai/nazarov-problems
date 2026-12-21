@@ -1,0 +1,15 @@
+WEDGE (rays at angle a = 0.4 above the horizontal; h = 1)
+  R~mu(0.5 u1) - R~mu(u1) = [ 2.22044605e-16 -5.39848452e-01]   log(t)(u1+u2) = [-0.         -0.53984845]
+  R~mu(2.0 u1) - R~mu(u1) = [7.21644966e-16 5.39848452e-01]   log(t)(u1+u2) = [0.         0.53984845]
+  R~mu(4.0 u1) - R~mu(u1) = [-1.11022302e-16  1.07969690e+00]   log(t)(u1+u2) = [0.        1.0796969]
+  -int f R~mu dmu (p.v. quadrature)     = [-3.98393256e-17  1.53563321e-01]
+  -(u1+u2) int f(t) log t dt (homogeneity) = [0.         0.15356332]
+  JN pairing <T(f mu),1>, cutoff L =  10.0: [9.21138166e-14 1.53563321e-01]   |diff| = 1.60e-13
+  JN pairing <T(f mu),1>, cutoff L =  20.0: [9.13002313e-14 1.53563321e-01]   |diff| = 1.59e-13
+  JN pairing <T(f mu),1>, cutoff L =  40.0: [8.93998417e-14 1.53563321e-01]   |diff| = 1.57e-13
+
+SLAB (lines x_2 = 0, density 1, and x_2 = 1, density 1/2)
+  -int f R~mu dmu = -pi c2 (c1+c2) int g e_2 = [ 0.         -0.41845431]
+  JN pairing <T(f mu),1>, cutoff L =  10.0: [ 2.66402026e-16 -4.18454313e-01]   |diff| = 1.96e-13
+  JN pairing <T(f mu),1>, cutoff L =  20.0: [-1.94180609e-16 -4.18454313e-01]   |diff| = 2.01e-13
+  JN pairing <T(f mu),1>, cutoff L =  40.0: [-1.66153983e-17 -4.18454313e-01]   |diff| = 1.91e-13

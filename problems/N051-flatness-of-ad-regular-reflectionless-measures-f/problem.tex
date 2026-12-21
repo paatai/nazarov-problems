@@ -33,7 +33,9 @@
 \noindent\textbf{Area:} Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability.\\
 \textbf{Source:} B.~Jaye, F.~Nazarov, \emph{Reflectionless measures and the Mattila--Melnikov--Verdera uniform rectifiability theorem}, in: Geometric Aspects of Functional Analysis, Israel Seminar (GAFA) 2011--2013, Lecture Notes in Math.\ \textbf{2116}, Springer, Cham, 2014, 199--229, DOI~10.1007/978-3-319-09477-9\_15; arXiv:1307.1156; \S1 Introduction, p.~1, together with Proposition~9.1 \cite{JN14}.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result, recorded from problem
+N052: the case $n=d-1$ when the support bounds a uniformly rectifiable domain (for example a Lipschitz graph, or the boundary
+of a two-sided chord-arc domain) --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -57,14 +59,50 @@ By the blow-up scheme of \cite{JN14} (and \cite[Proposition~3.1]{JN19} for gener
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
-\item \emph{$n=1$ (Cauchy transform):} Jaye--Nazarov \cite[Proposition~9.1]{JN14}, by showing that the Cauchy transform of a reflectionless good measure is constant in each component of $\C\setminus\operatorname{supp}\mu$ (\S10 of \cite{JN14}); this yields a curvature-free proof of the Mattila--Melnikov--Verdera theorem \cite{MMV96}.
+\item \emph{$n=1$ (Cauchy transform):} Jaye--Nazarov \cite[Proposition~8.5 of the arXiv version]{JN14}, by showing that the Cauchy transform of a reflectionless good measure is constant in each component of $\C\setminus\operatorname{supp}\mu$ (\S10 of \cite{JN14}); this yields a curvature-free proof of the Mattila--Melnikov--Verdera theorem \cite{MMV96}.
 \item \emph{$n\ge2$:} open, \emph{including} the AD-regular codimension-one case $n=d-1$. Although AD-regular measures with bounded $(d-1)$-Riesz transform are uniformly rectifiable \cite{NToV14}, uniform rectifiability does not force flatness of reflectionless measures; for the same reason the unrefereed 2026 David--Semmes claim (N046) does not settle this problem.
 \item \emph{Special classes, all $n$:} Chen--Liu--Liu \cite{CLL26} (arXiv:2609.32179, September 2026, unrefereed) prove flatness, under polynomial growth and a large-scale lower mass bound, for (i) measures on Lipschitz graphs with finite $\dot H^{1/2}$ energy and an $L^2$-perturbed density, and (ii) measures that are flat outside a compact set.
 \item \emph{Most recent confirmation of openness:} Tolsa, ICM 2026 \cite[Question~4.10]{Tol26}: ``Only in the case $n=1$ is the answer to this question known, and it is true, as shown by Jaye and Nazarov''. Tolsa \cite{Tol25}: ``It is not known if they are all $n$-flat even in the $n$-Ahlfors regular case with $n=d-1$''. Chen--Liu--Liu \cite{CLL26}: ``That survey records the classification for $n=1$ and lists the case $2\le n\le d-1$ as open, including the AD-regular codimension-one case.''
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction) --- partial result, recorded from problem N052.
+
+\begin{quote}
+\textbf{Partial result ($n=d-1$); the problem remains open.}
+
+Let $d\ge3$ and $n=d-1$. Let $\mu$ be a non-trivial good $(d-1)$-AD-regular measure on $\R^d$ that is reflectionless for
+the $(d-1)$-Riesz transform. Suppose $\operatorname{supp}\mu=\partial\Omega$ for a UR domain $\Omega$: a nonempty open set
+with uniformly rectifiable boundary and $\mathcal H^{d-1}(\partial\Omega\setminus\partial_*\Omega)=0$
+\cite[Definition~3.1.7]{HMT10}. Then $\Omega$ is an open half-space and $\mu=c\,\mathcal H^{d-1}|_{\partial\Omega}$.
+
+This covers supports that are Lipschitz graphs, boundaries of two-sided chord-arc domains, and boundaries of two-sided
+corkscrew (for example NTA) domains with Ahlfors regular boundary.
+\end{quote}
+
+\noindent\emph{Proof in brief.}
+\begin{itemize}
+\item $\mu$ and $\sigma=\mathcal H^{d-1}|_{\partial\Omega}$ are Ahlfors regular with the same support, so $\mu=h\sigma$ with
+$h$ bounded above and below.
+\item For such measures the reflectionless condition used here agrees with the definition of \cite[\S2.3]{JN19}, because the
+two pairings agree up to sign by antisymmetry.
+\item The claim is then item~(1) of the progress section of problem N052. It is proved there by a two-phase gluing argument
+for the renormalized Riesz transform, in the style of Kenig--Toro and Kenig--Preiss--Toro, followed by Liouville's theorem
+and the characterization of half-spaces among UR domains by a constant normal.
+\end{itemize}
+The N052 sheet has the full statement and credits, and the results on rotation-invariant measures. For $d=2$ the
+corresponding statement is contained in \cite[Proposition~8.5 of the arXiv version]{JN14}.
+
+\noindent\emph{What remains.}
+\begin{itemize}
+\item $n=d-1$ for supports that do not bound a UR domain, for example one-sided or non-separating supports;
+\item $2\le n\le d-2$.
+\end{itemize}
+
+The proofs in this section were generated using Grok Bot using Grok Build.
+
+\noindent Audit record: \texttt{targets/reflectionless-codim-one/AUDIT.md} (hostile audit and blind reconstruction,
+December 2026).
 
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
 \bibitem{JN14} B.~Jaye, F.~Nazarov, \emph{Reflectionless measures and the Mattila--Melnikov--Verdera uniform rectifiability theorem}, in: Geometric Aspects of Functional Analysis, Lecture Notes in Math.\ \textbf{2116}, Springer, Cham, 2014, 199--229; arXiv:1307.1156.
@@ -77,5 +115,6 @@ No progress yet.
 \bibitem{CLL26} L.~Chen, H.~Liu, H.~Liu, \emph{Rigidity of reflectionless Riesz measures and Sobolev estimates for Riesz transforms on Lipschitz graphs}, arXiv:2609.32179 (September 2026), unrefereed.
 \bibitem{Tol25} X.~Tolsa, \emph{New criteria for the rectifiability of Radon measures in terms of Riesz transforms}, arXiv:2512.14534 (v2 February 2026).
 \bibitem{Tol26} X.~Tolsa, \emph{Interactions between quantitative rectifiability, singular integrals, and boundary value problems for harmonic functions}, Proc.\ Int.\ Congr.\ Math.\ 2026, Vol.~2, 313--340. DOI~10.1137/25M1804054; arXiv:2607.16457.
+\bibitem{HMT10} S.~Hofmann, M.~Mitrea, M.~Taylor, \emph{Singular integrals and elliptic boundary problems on regular Semmes--Kenig--Toro domains}, Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2010}, no.~14, 2567--2865.
 \end{thebibliography}
 \end{document}

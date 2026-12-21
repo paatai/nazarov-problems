@@ -36,7 +36,10 @@
 (2) B.~Jaye, F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators}, arXiv:1309.6661 (2013); \S1, Question~1.2, p.~3 (follow-up p.~4) \cite{JN13}.
 Later restated by Tolsa \cite[Question~4.10]{Tol26} and Chen--Liu--Liu \cite{CLL26} (attribution).\\
 \textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result:
+(b) holds in codimension one when the support bounds a uniformly rectifiable domain (for example a Lipschitz graph, or the
+boundary of a two-sided chord-arc or NTA domain with Ahlfors regular boundary), and every rotation-invariant reflectionless
+measure with $0<s\le d-1$ is zero --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -65,8 +68,9 @@ Let $d\ge2$, $0<s<d$, $K(x)=x/|x|^{s+1}$. Following \cite[\S2.3]{JN19}, a measur
 \begin{itemize}
 \item \emph{Why it matters:} by \cite[Proposition~3.1]{JN19}, if the only $s$-AD regular reflectionless measures for an $s$-dimensional CZO $T$ are flat, then $T$ bounded on $L^2(\mu)$ for $s$-AD regular $\mu$ implies uniform rectifiability (so (b) implies the David--Semmes problem, N046); by \cite[Proposition~3.2]{JN19}, if the only nice reflectionless measure for $T$ is $0$, then $\int_Q\mathbb W_p(\chi_Q\mu)\,d\mu\le C\mu(Q)$ for some $p=p(d,s,\alpha)\in(0,\infty)$ (so (a) implies a Wolff-potential bound of Mateu--Prat--Verdera type, N041).
 \item \emph{(a), $s\in(d-1,d)$:} Jaye--Nazarov \cite[Proposition~3.3]{JN19} (also \cite[Proposition~1.3]{JN13}), via the maximum principle for $(-\Delta)^\alpha$, $\alpha\le1$; the sharp exponent $p=2$ was then obtained in \cite{JNRT20}.
-\item \emph{(a), $s\in(0,1)$:} Prat--Tolsa \cite{PT15}.
-\item \emph{(b), $s=1$:} Jaye--Nazarov \cite[Proposition~9.1]{JN14} (Cauchy transform in the plane); Tolsa \cite{Tol26} records the case $n=1$ as settled by Jaye and Nazarov.
+\item \emph{(a), $s\in(0,1)$:} Prat--Tolsa \cite{PT15}, for measures whose $s$-Riesz transform is bounded in $L^2(\mu)$
+(the setting of \cite{JN13}).
+\item \emph{(b), $s=1$:} Jaye--Nazarov \cite[Proposition~8.5 of the arXiv version]{JN14} (Cauchy transform in the plane); Tolsa \cite{Tol26} records the case $n=1$ as settled by Jaye and Nazarov.
 \item \emph{Structure for all $s\in(0,d)$:} a reflectionless measure with $\mu(B(x,r))\le r^s$ has nowhere dense support \cite[\S9.2]{JN19}, \cite[Theorem~1.4]{JN13}, and if $\mu\neq0$ it has infinite energy $\iint|x-y|^{1-s}\,d\mu(x)\,d\mu(y)=\infty$ \cite[Proposition~10.2]{JN19}. Neither property holds for general CZOs ($m_2|_{\mathbb D}$ is reflectionless for the kernel $\bar z/z^2$).
 \item \emph{(b), special classes:} Chen--Liu--Liu \cite{CLL26} (September 2026, unrefereed) prove flatness for $n$-reflectionless measures with polynomial growth and a large-scale lower mass bound that are (i) Lipschitz-graph measures with finite $\dot H^{1/2}$ energy and $L^2$ density deviation, or (ii) flat outside a compact set.
 \item \emph{What remains:} (a) for non-integer $s\in(1,d-1)$ (so $d\ge3$), where even the qualitative unboundedness ``remains an open problem'' \cite[p.~4]{JN19}; (b) for integers $2\le s\le d-1$, \emph{including} codimension one, where the David--Semmes theorem is known \cite{NToV14} but the classification is not.
@@ -74,7 +78,89 @@ Let $d\ge2$, $0<s<d$, $K(x)=x/|x|^{s+1}$. Following \cite[\S2.3]{JN19}, a measur
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction) --- partial result.
+
+\begin{quote}
+\textbf{Partial result; the question remains open.}
+
+Write $\sigma=\mathcal H^{d-1}|_{\partial\Omega}$. A \emph{UR domain} is a nonempty open set $\Omega\subset\R^d$ whose
+boundary is uniformly rectifiable (in particular $(d-1)$-Ahlfors regular) and satisfies
+$\mathcal H^{d-1}(\partial\Omega\setminus\partial_*\Omega)=0$, where $\partial_*\Omega$ is the reduced boundary
+\cite[Definition~3.1.7]{HMT10}.
+\begin{itemize}
+\item[(1)] \emph{Codimension one.} Let $d\ge2$, let $\Omega$ be a UR domain, and let $\mu=h\sigma$ with $0<h\le C$
+$\sigma$-a.e. If $\mu$ is reflectionless for the $(d-1)$-Riesz transform, then $\Omega$ is an open half-space and $h$ is
+constant, so $\mu=c\,\mathcal H^{d-1}|_L$ for a hyperplane $L$.
+\item[(2)] \emph{Consequences.} Item (1) applies to:
+\begin{itemize}
+\item the region above a Lipschitz graph;
+\item two-sided chord-arc domains;
+\item two-sided corkscrew domains (for example NTA domains) with Ahlfors regular boundary, the corkscrew condition holding at
+all scales \cite{DJ90}, \cite[(2.47)--(2.48)]{MMMMM22}.
+\end{itemize}
+An $s$-AD regular measure whose support is such a boundary has the form $h\sigma$ with $h$ bounded above and below. Hence
+(b) holds for $s=d-1$ whenever $\operatorname{supp}\mu$ is a Lipschitz graph or the boundary of such a domain.
+\item[(3)] \emph{Rotation-invariant measures.} If $0<s\le d-1$ and $\mu$ is rotation-invariant, satisfies
+$\mu(B(x,r))\le Cr^s$, and is reflectionless for the $s$-Riesz transform, then $\mu=0$. In particular (a) holds for
+rotation-invariant measures for every non-integer $s\in(0,d-1)$, including the open range $s\in(1,d-1)$.
+\end{itemize}
+\end{quote}
+
+\noindent\emph{Proofs in brief.}
+\begin{itemize}
+\item \emph{Item (1).} Reflectionlessness of $\mu$ is equivalent to the renormalized principal value $\widetilde R\mu$ being
+a constant $A$ $\sigma$-a.e.\ on $\partial\Omega$. The fields $\widetilde R\mu-A$ on $\Omega$ and $A-\widetilde R\mu$ on
+$\R^d\setminus\overline\Omega$ glue to a field on $\R^d$ that is divergence- and curl-free, hence harmonic. It grows at most
+logarithmically (here $h\le C$ is used), so it is constant by Liouville's theorem. It follows that the outward normal of
+$\Omega$ and the density $h$ are constant. A UR domain with constant normal is a half-space \cite[\S5.10]{MMM22}, after
+\cite{HMT07}.
+\item \emph{Item (3).} Test reflectionlessness with $f_i=x_i\varphi(|x|)$ and sum over $i$. This reduces the pairing to the
+interaction of pairs of concentric spheres, which has a strict sign:
+\begin{itemize}
+\item for $s<d-1$, because $\operatorname{div}(x/|x|^{s+1})=(d-1-s)|x|^{-s-1}>0$;
+\item for $s=d-1$, by Newton's shell theorem.
+\end{itemize}
+If $\mu\ne0$, a suitable $\varphi\ge0$ makes the sum nonzero, a contradiction. For $d=2$ the radial symmetry of the sphere
+field comes from invariance under the reflection in the line through the point, not from rotations.
+\end{itemize}
+
+\noindent\emph{Novelty and credit.}
+\begin{itemize}
+\item We found no written statement of (1) or (3).
+\item For $d\ge3$, item (1) answers Tolsa's Question~4.10 \cite{Tol26} with $n=d-1$ for Ahlfors regular measures whose
+support bounds a UR domain.
+\item In codimension one, item (1) removes the energy, $L^2$-deviation, lower-density and large-scale mass hypotheses of
+\cite{CLL26}, and it goes beyond graphs.
+\item For $d=2$, item (1) is contained in \cite[Proposition~8.5 of the arXiv version]{JN14} when $h\ge c>0$.
+\item The ingredients of (1) are standard:
+\begin{itemize}
+\item the two-phase gluing argument of Kenig--Toro \cite{KT06} and Kenig--Preiss--Toro \cite{KPT09}, applied to the
+renormalized single-layer potential;
+\item singular integrals on UR domains \cite{HMT10}, \cite[Proposition~3.4]{MMMMM22};
+\item the constant-normal characterization of half-spaces.
+\end{itemize}
+In the plane, Jaye and Nazarov obtained the analogous two-value structure through a resolvent identity
+\cite[Lemma~9.2]{JN14}. Experts may regard the gluing step as folklore, but we found no source that applies it to
+reflectionless measures.
+\item Item (3) tests with radial truncations of the coordinate functions, as in \cite[\S10, Proposition~10.2]{JN19}, where
+finite energy forces $\mu=0$. The new ingredient is the sign of the sphere interaction.
+\item For $0<s<1$, item (3) reproves the rotation-invariant case of \cite{PT15} without the $L^2$ hypothesis. It is new for
+$1\le s\le d-1$.
+\item The proofs use the definition of \cite[\S2.3]{JN19}. For $\mu=h\sigma$ as in (1), and more generally for $\Lambda$-good
+measures, it agrees with the definition of \cite{JN13}, because the two pairings agree up to sign by antisymmetry.
+\end{itemize}
+
+\noindent\emph{What remains.}
+\begin{itemize}
+\item (b) for codimension-one supports that do not bound a UR domain, for example one-sided or non-separating supports;
+\item (b) in codimension at least $2$;
+\item (a) for general measures with non-integer $s\in(1,d-1)$.
+\end{itemize}
+
+The proofs in this section were generated using Grok Bot using Grok Build.
+
+\noindent Audit record: \texttt{targets/reflectionless-codim-one/AUDIT.md} (hostile audit and blind reconstruction,
+December 2026).
 
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
 \bibitem{JN19} B.~Jaye, F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators II: Wolff potentials and rectifiability}, J.\ Eur.\ Math.\ Soc.\ \textbf{21} (2019), no.~2, 549--583; arXiv:1507.08329.
@@ -86,5 +172,12 @@ No progress yet.
 \bibitem{CLL26} L.~Chen, H.~Liu, H.~Liu, \emph{Rigidity of reflectionless Riesz measures and Sobolev estimates for Riesz transforms on Lipschitz graphs}, arXiv:2609.32179 (September 2026), unrefereed.
 \bibitem{Tol25} X.~Tolsa, \emph{New criteria for the rectifiability of Radon measures in terms of Riesz transforms}, arXiv:2512.14534 (v2 February 2026).
 \bibitem{Tol26} X.~Tolsa, \emph{Interactions between quantitative rectifiability, singular integrals, and boundary value problems for harmonic functions}, Proc.\ Int.\ Congr.\ Math.\ 2026, Vol.~2, 313--340. DOI~10.1137/25M1804054; arXiv:2607.16457.
+\bibitem{HMT07} S.~Hofmann, M.~Mitrea, M.~Taylor, \emph{Geometric and transformational properties of Lipschitz domains, Semmes--Kenig--Toro domains, and other classes of finite perimeter domains}, J.\ Geom.\ Anal.\ \textbf{17} (2007), 593--647.
+\bibitem{HMT10} S.~Hofmann, M.~Mitrea, M.~Taylor, \emph{Singular integrals and elliptic boundary problems on regular Semmes--Kenig--Toro domains}, Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2010}, no.~14, 2567--2865.
+\bibitem{MMM22} D.~Mitrea, I.~Mitrea, M.~Mitrea, \emph{Geometric Harmonic Analysis I}, Developments in Mathematics \textbf{72}, Springer, Cham, 2022.
+\bibitem{MMMMM22} J.~J.~Mar\'in, J.~M.~Martell, D.~Mitrea, I.~Mitrea, M.~Mitrea, \emph{Singular Integral Operators, Quantitative Flatness, and Boundary Problems}, Progr.\ Math.\ \textbf{344}, Birkh\"auser, Cham, 2022.
+\bibitem{DJ90} G.~David, D.~Jerison, \emph{Lipschitz approximation to hypersurfaces, harmonic measure, and singular integrals}, Indiana Univ.\ Math.\ J.\ \textbf{39} (1990), 831--845.
+\bibitem{KT06} C.~Kenig, T.~Toro, \emph{Free boundary regularity below the continuous threshold: 2-phase problems}, J.\ Reine Angew.\ Math.\ \textbf{596} (2006), 1--44.
+\bibitem{KPT09} C.~Kenig, D.~Preiss, T.~Toro, \emph{Boundary structure and size in terms of interior and exterior harmonic measures in higher dimensions}, J.\ Amer.\ Math.\ Soc.\ \textbf{22} (2009), 771--796.
 \end{thebibliography}
 \end{document}
