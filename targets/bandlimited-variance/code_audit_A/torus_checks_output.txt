@@ -1,0 +1,52 @@
+
+##### non-square torus: R^2/(2pi Z x 2pi*1.414214 Z), V=0, kappa=4
+
+=== alpha = 0.0 ===
+  T= 20 modes=  1765 grid=504x712  (a) max|k_T-k| on D<=4: 0.0015
+         (b) max entry over D>=R: R=10:0.401 R=20:0.134 R=40:0.044 R=80:0.018 R=160:0.010 R=320:0.008
+             at half periods (pi,0),(0,pi b),(pi,pi b): 0.0062, 0.0074, 0.0074
+         (c) min det ratio over r<=D<=64: r=1:1.28e-10 r=4:4.61e-06 r=16:2.84e-01
+  T= 40 modes=  7087 grid=1006x1422  (a) max|k_T-k| on D<=4: 0.0007
+         (b) max entry over D>=R: R=10:0.396 R=20:0.133 R=40:0.042 R=80:0.018 R=160:0.008 R=320:0.005
+             at half periods (pi,0),(0,pi b),(pi,pi b): 0.0047, 0.0001, 0.0001
+         (c) min det ratio over r<=D<=64: r=1:1.33e-10 r=4:4.85e-06 r=16:2.85e-01
+  T= 80 modes= 28409 grid=2012x2844  (a) max|k_T-k| on D<=4: 0.0002
+         (b) max entry over D>=R: R=10:0.395 R=20:0.132 R=40:0.041 R=80:0.017 R=160:0.007 R=320:0.003
+             at half periods (pi,0),(0,pi b),(pi,pi b): 0.0019, 0.0007, 0.0005
+         (c) min det ratio over r<=D<=64: r=1:1.34e-10 r=4:4.95e-06 r=16:2.88e-01
+
+=== alpha = 0.5 ===
+  T= 20 modes=  1322 grid=504x712  (a) max|k_T-k| on D<=4: 0.0016
+         (b) max entry over D>=R: R=10:0.313 R=20:0.311 R=40:0.065 R=80:0.035 R=160:0.021 R=320:0.017
+             at half periods (pi,0),(0,pi b),(pi,pi b): 0.0045, 0.0045, 0.0136
+         (c) min det ratio over r<=D<=64: r=1:1.29e-10 r=4:4.60e-06 r=16:2.55e-01
+  T= 40 modes=  5324 grid=1006x1422  (a) max|k_T-k| on D<=4: 0.0010
+         (b) max entry over D>=R: R=10:0.311 R=20:0.308 R=40:0.058 R=80:0.030 R=160:0.015 R=320:0.008
+             at half periods (pi,0),(0,pi b),(pi,pi b): 0.0038, 0.0023, 0.0023
+         (c) min det ratio over r<=D<=64: r=1:1.33e-10 r=4:4.84e-06 r=16:2.56e-01
+  T= 80 modes= 21322 grid=2012x2844  (a) max|k_T-k| on D<=4: 0.0003
+         (b) max entry over D>=R: R=10:0.311 R=20:0.308 R=40:0.056 R=80:0.029 R=160:0.014 R=320:0.006
+             at half periods (pi,0),(0,pi b),(pi,pi b): 0.0010, 0.0008, 0.0007
+         (c) min det ratio over r<=D<=64: r=1:1.35e-10 r=4:4.94e-06 r=16:2.60e-01
+
+##### two-point 1-jet determinant ratio at exact rescaled distances (direct sums, 3 directions)
+      vs the annulus limit field (Bessel, 50 digits)
+  alpha=0.0 D=  0.5: limit 4.1984e-15; max relative deviation of the torus value, T=20,40,80: 7.22e-02, 2.89e-02, 9.81e-03
+  alpha=0.0 D=  1.0: limit 4.2620e-12; max relative deviation of the torus value, T=20,40,80: 7.21e-02, 2.89e-02, 9.80e-03
+  alpha=0.0 D=  4.0: limit 3.7579e-06; max relative deviation of the torus value, T=20,40,80: 6.99e-02, 2.79e-02, 9.49e-03
+  alpha=0.0 D= 16.0: limit 2.8782e-01; max relative deviation of the torus value, T=20,40,80: 3.80e-02, 1.45e-02, 4.98e-03
+  alpha=0.5 D=  0.5: limit 4.2267e-15; max relative deviation of the torus value, T=20,40,80: 7.55e-02, 3.02e-02, 1.04e-02
+  alpha=0.5 D=  1.0: limit 4.2891e-12; max relative deviation of the torus value, T=20,40,80: 7.54e-02, 3.01e-02, 1.04e-02
+  alpha=0.5 D=  4.0: limit 3.7539e-06; max relative deviation of the torus value, T=20,40,80: 7.32e-02, 2.91e-02, 1.00e-02
+  alpha=0.5 D= 16.0: limit 2.5959e-01; max relative deviation of the torus value, T=20,40,80: 4.14e-02, 1.49e-02, 5.20e-03
+
+##### negative control: monochromatic band |xi|^2 = n on the square torus R^2/(2pi Z)^2
+  n=    65 (#modes= 16): normalized K at (pi,pi) = -1.000000 at rescaled distance 143.3
+  n=   325 (#modes= 24): normalized K at (pi,pi) = -1.000000 at rescaled distance 320.4
+  n=  1105 (#modes= 32): normalized K at (pi,pi) = -1.000000 at rescaled distance 590.8
+  n=  5525 (#modes= 48): normalized K at (pi,pi) = -1.000000 at rescaled distance 1321.0
+  n= 27625 (#modes= 64): normalized K at (pi,pi) = -1.000000 at rescaled distance 2953.8
+  same point, thick band alpha=0.5 on the square torus (no such symmetry):
+  T= 20: normalized K at (pi,pi) = +0.016807
+  T= 40: normalized K at (pi,pi) = +0.005291
+  T= 80: normalized K at (pi,pi) = +0.000796

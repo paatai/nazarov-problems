@@ -41,7 +41,7 @@ nodal domains; for random trigonometric polynomials on $\mathbb T^m$, $m\ge2$,
 $c_mL^m\le\operatorname{Var}N(f_L)\le C_mL^m(1+\log L)^m$ (degree at most $L$ in each variable) and
 $c_mL^m\le\operatorname{Var}N(f_L)\le C_mL^{(3m-1)/2}$ (frequencies in the ball $|k|\le L$), and the same lower bounds hold for
 nodal domains; for random real algebraic hypersurfaces of a real projective manifold of dimension $m\ge2$ (Kostlan's
-hypersurfaces of $\R P^m$ included), $\operatorname{Var}N_d\asymp d^{m/2}\asymp\E N_d$, also for nodal domains --- see the
+hypersurfaces of $\R P^m$ included), $\operatorname{Var}N_d\asymp d^{m/2}\asymp\E N_d$, also for nodal domains; for the band-limited ensembles $f_T=\sum_{\alpha^2T^2\le\mu_j\le T^2}\xi_j\varphi_j$ of $-\Delta_g+V$ on a closed Riemannian manifold of dimension $m\ge2$ ($0\le\alpha<1$), $\operatorname{Var}N(f_T)\ge c\,T^m$, also for nodal domains --- see the
 section \emph{Our progress} below.
 
 \section{Statement}
@@ -106,7 +106,7 @@ on compact manifolds.
 
 \section{Our progress}
 verified (passed hostile audit and blind reconstruction) --- partial results (an asymptotic formula for the variance for Kostlan's
-ensemble, and its order on every real projective manifold; two-sided bounds for trigonometric ensembles).
+ensemble, and its order on every real projective manifold; two-sided bounds for trigonometric ensembles; a volume-order lower bound for band-limited ensembles on every closed manifold).
 
 \begin{quote}
 \textbf{Partial result; the problem remains open.}
@@ -171,6 +171,21 @@ Let $N_n$ be the number of components of $Z(f_n)$ in $\R P^m$, as in (5) with $X
 then $N(f_n)=2N_n-\mathbf 1\{n\text{ odd}\}$ almost surely, so $\operatorname{Var}N_n=\frac14\operatorname{Var}N(f_n)$ and
 $n^{-m/2}\operatorname{Var}N_n\to\frac12|\mathbb S^m|\,\sigma^2_{BF}(m)$, for $m=2$ along all $n$ and for $m\ge3$ along odd $n$.
 \end{itemize}
+\smallskip
+\noindent Let $(M,g)$ be a closed connected Riemannian manifold of dimension $m\ge2$, $V\in C^\infty(M)$ real, and $P=-\Delta_g+V$ with a
+real orthonormal eigenbasis $P\varphi_j=\mu_j\varphi_j$. For $\alpha\in[0,1)$ and $T\ge1$ let $f_T=\sum_{\alpha^2T^2\le\mu_j\le T^2}\xi_j\varphi_j$
+with $\xi_j$ i.i.d.\ $N(0,1)$ (the finitely many negative eigenvalues are never in the band; for $V=0$ these are the band-limited
+ensembles of Sarnak--Wigman \cite{SW}). Let $N(f_T)$ and $\Omega(f_T)$ be the numbers of components of $Z(f_T)$ and of $M\setminus Z(f_T)$.
+\begin{itemize}
+\item[(7)] \emph{Band-limited ensembles on compact manifolds.} $\operatorname{Var}N(f_T)\ge c\,T^m$ for every $T\ge T_0$, with constants
+$c>0$ and $T_0$ that depend on $(M,g,V,\alpha)$ and are not effective. Almost surely $\Omega-1\le N\le\Omega-1+b_1(M;\mathbb Q)$, so
+$\operatorname{Var}\Omega(f_T)\ge c'\,T^m$ for $T\ge T_0'$.
+\end{itemize}
+For $V=0$, $N(f_T)/T^m$ converges in probability to a positive constant: \cite[(1.4)]{SW} states this for spheres with an arbitrary
+smooth metric, as a consequence of \cite[Theorem~3]{NS16}, and \cite[Remark~1.3]{SW} extends their results to all closed manifolds. So
+(7) gives the volume order from below. For $M=\mathbb T^m$, $V=0$ and $\alpha=0$, $f_T$ is a multiple of the ball ensemble of (4) with
+$L=T$, so (7) contains the ball case of (4). No upper bound of order $T^m$ is known for these ensembles; the normalized kernel decays
+only like $(1+T\,d(x,y))^{-(m+1)/2}$ near the diagonal.
 \end{quote}
 
 \noindent\emph{Proof in brief.}
@@ -254,6 +269,20 @@ homology computation in $\R P^m$ shows that the number of self-antipodal compone
 blind reconstruction gives a second proof along the same lines, with its own transfer of the uniqueness of the unbounded component;
 for odd $n$ it uses the tree of nodal domains and nodal components, on which the antipodal map acts as an involution that fixes no
 vertex and therefore reverses exactly one edge.
+\item \emph{Band-limited ensembles} (item (7)). The one-bump theorem behind (4) is applied on $(M,(4T)^2g)$, with bumps
+$\chi(\sqrt{P+c}/T)(\cdot,p)$, $0\le\chi\in C^\infty_c((\alpha,1))$, $c$ a constant with $P+c\ge1$. Its hypotheses follow from two inputs:
+the small-time heat kernel expansion of $P+c$ \cite[Theorem~2.30]{BGV}, and finite propagation speed for $\cos(t\sqrt{P+c})$. Gaussian
+multipliers, then continuous ones (Stone--Weierstrass), then sharp windows give the local limit of the rescaled kernel with all
+derivatives, uniformly on $M$: the stationary field on $\R^m$ whose spectral measure is uniform on an annulus. Finite propagation speed
+gives $|\partial^\alpha_x\partial^\beta_y\chi(\sqrt{P+c}/T)(x,y)|\le C_NT^{m+|\alpha|+|\beta|}(1+T\,d(x,y))^{-N}$, which controls the Gram matrix and
+the tails of the bumps. Two-point non-degeneracy at large distances, including points joined by many geodesics (antipodal points of the
+round sphere, where the kernel is of order $T^{m-1}$), comes from splitting the band indicator into a smooth multiplier, negligible at
+large rescaled distance, and two thin edge windows, small by Cauchy--Schwarz against the diagonal. Finite second moments follow from
+Gass--Stecconi \cite[Theorem~1.6]{GS}, since $N,\Omega\le\#\mathrm{Crit}(f_T)+b_1(M;\mathbb Q)$. Nodal domains: by the Mayer--Vietoris
+sequence for $M=W\cup(M\setminus Z)$, $W$ a collar of $Z$, the first Betti number $N-\Omega+1$ of the graph of nodal domains and nodal
+components is the dimension of a quotient of $H_1(M;\mathbb Q)$. Our blind reconstruction verifies the hypotheses differently: it proves every lower bound for an auxiliary field with a smooth
+spectral cutoff inside the band, whose kernel decays at every distance, and transfers it to $f_T$ through the order
+$\operatorname{Cov}f_T\ge\operatorname{Cov}g_T$ of the covariance operators.
 \end{itemize}
 
 \noindent\emph{Novelty and credit.}
@@ -312,6 +341,15 @@ above); we use instead the finite-dimensional identity behind (1). New are the l
 antipodal factor $2$, and the transfer of Severo's uniqueness theorem to the conditioned Bargmann--Fock field. Through the identity
 $N(f_n)=2N_n-\mathbf 1\{n\text{ odd}\}$, (6) also gives the first limit of $d^{-m/2}\operatorname{Var}N_d$ on a real projective
 manifold that we know of (Kostlan's hypersurfaces of $\R P^m$; along odd $n$ if $m\ge3$).
+\item Item (7): we found no lower bound of order $T^m$, or of any power of $T$, for the variance of the number of nodal components of
+band-limited ensembles on a general closed manifold or for $m\ge3$ (searches of Dec.~21, 2026). On the round $\mathbb S^2$ with $V=0$ and
+$\alpha<1$ the ensemble is isotropic and its correlations decay like a power of the distance (at antipodal points the normalized kernel
+is of order $1/T$), so the bound $T^\sigma$ of \cite{NS20} for regular isotropic ensembles appears to apply (our blind reconstruction checked
+its decay hypothesis, with exponent $1$, from Szeg\H{o}'s bounds for Jacobi polynomials); this case is not stated there. The proof is the one-bump theorem of (4), used without change. Its inputs on the kernel are of local Weyl law type: for $V=0$
+the local limit of the kernel and the decay of its values at large rescaled distance follow from the quantitative local Weyl law
+recalled in \cite[\S2.1]{SW}, which uses no hypothesis on the geodesic flow; here they are derived, with a potential and with
+derivatives uniformly on $M$, from the heat kernel expansion and finite propagation speed. New are the volume order, general $(M,g)$
+and $V$, all $m\ge2$, and the verification of the hypotheses of the one-bump theorem on a general closed manifold.
 \end{itemize}
 
 \noindent\emph{What remains.}
@@ -325,6 +363,9 @@ $L^{(3m-1)/2}$ versus $L^m$ (ball); effective constants in (4).
 \item For real algebraic manifolds: the existence of $\lim_d d^{-m/2}\operatorname{Var}N_d$ and a central limit theorem; effective
 constants. For Kostlan's hypersurfaces of $\R P^m$ the limit follows from (6) when $m=2$, and along odd $d$ when $m\ge3$; along even
 $d$ it would follow if the number of components of $Z(f_d)\subset\mathbb S^m$ invariant under $x\mapsto-x$ had variance $o(d^{m/2})$.
+\item For band-limited ensembles on compact manifolds: an upper bound of order $T^m$ for $\operatorname{Var}N(f_T)$; monochromatic
+windows ($\alpha=1$), where the proof of (7) fails (no smooth multiplier fits in the band, and antipodal-type correlations need not
+decay); effective constants in (7).
 \end{itemize}
 
 \noindent\emph{Numerics (evidence only).} Monte Carlo gives $\operatorname{Var}N/n\approx0.35$--$0.40$ on $\mathbb S^2$ for
@@ -345,7 +386,8 @@ The proofs in this section were generated using Grok Bot using Grok Build.
 \item item (3): \texttt{targets/trig-variance/AUDIT.md};
 \item item (4): \texttt{targets/trig-variance-lower/AUDIT.md};
 \item item (5): \texttt{targets/algebraic-variance/AUDIT.md};
-\item item (6): \texttt{targets/kostlan-variance-limit/AUDIT.md}.
+\item item (6): \texttt{targets/kostlan-variance-limit/AUDIT.md};
+\item item (7): \texttt{targets/bandlimited-variance/AUDIT.md}.
 \end{itemize}
 
 \begin{thebibliography}{99}
@@ -385,5 +427,11 @@ matrices}, J.\ Eur.\ Math.\ Soc.\ \textbf{18} (2016), no.~4, 733--772; arXiv:120
 (2006), no.~1, 1--41; arXiv:math/0404494.
 \bibitem{MM15} X.~Ma, G.~Marinescu, \emph{Exponential estimate for the asymptotics of Bergman kernels}, Math.\ Ann.\ \textbf{362}
 (2015), no.~3--4, 1327--1347; arXiv:1310.3776.
+\bibitem{SW} P.~Sarnak, I.~Wigman, \emph{Topologies of nodal sets of random band-limited functions}, Comm.\ Pure Appl.\ Math.\
+\textbf{72} (2019), no.~2, 275--342, DOI 10.1002/cpa.21794; arXiv:1510.08500.
+\bibitem{BGV} N.~Berline, E.~Getzler, M.~Vergne, \emph{Heat Kernels and Dirac Operators}, Grundlehren Math.\ Wiss.\ \textbf{298},
+Springer, Berlin, 1992.
+\bibitem{GS} L.~Gass, M.~Stecconi, \emph{The number of critical points of a Gaussian field: finiteness of moments}, Probab.\ Theory
+Related Fields \textbf{190} (2024), no.~3--4, 1167--1197, DOI 10.1007/s00440-024-01273-5; arXiv:2305.17586.
 \end{thebibliography}
 \end{document}
