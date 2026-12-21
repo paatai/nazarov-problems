@@ -246,7 +246,10 @@ Status at 2026-12-21 02:58 PT:
         trigonometric ensembles (bc-d873605b, `targets/trig-upper-tail/`, due 10:00 PT): constructor A DONE 06:20 PT (md5
         9e7f096c…, 409 lines), PROVED — Theorem A (speed L, every m ≥ 2, cube and ball), Theorem B (N^{≥δ}, speed L^{m/(m−1)}); B⁺
         (speed L^m for m ≥ 3) conditional on Lemma U_T^{(k)}. Hostile audit A bc-2aa6367e and blind A (level 1, claims Z1–Z4)
-        bc-dbff938c launched 06:30 PT. Both trig targets proposed item (11), which is now taken: renumber when recorded;
+        bc-dbff938c launched 06:30 PT. Both trig targets proposed item (11), which is now taken: renumber when recorded. Hostile
+        audit A DONE 07:02 PT (md5 17113b8d…, 325 lines): VALID WITH FIXES (F1 measurability in Theorem B; W1, W2 sheet text;
+        C1–C4). F1, C1–C3, W1 sent to the constructor for version 2 at 07:11 PT. Verdict waits for blind A; then item (14),
+        merged with (13) in the header, Answer box and Still open;
       - rank 4, N094: Var N_d ≍ d^{m/2} for every real algebraic (Kodaira) ensemble, transplanting both Kostlan bounds via
         Bergman-kernel asymptotics (bc-a30cd328, `targets/algebraic-variance/`, due 10:30 PT): constructor A DONE 06:36 PT (md5
         f7898082…, 883 lines, no code), PROVED — Theorem A (Var N_d ≤ Cd^{m/2}), Theorem B (≥ cd^{m/2}, d ≥ d_0), Corollaries C

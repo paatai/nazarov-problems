@@ -1729,3 +1729,11 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
     (11), and the main theorem of the planar paper.
   - The constructor checks this, searches the literature, and proposes credit changes. Nothing recorded changes until the
     check is verified.
+- 2026-12-21 07:11 PT — **N095(b) trigonometric lower tail VERIFIED (sheet item (13)).**
+  - The result: for the trigonometric ensembles on 𝕋^m, every m ≥ 2, with the cube or the ball cutoff, the count falls below
+    (ν_B − ε)(2πL)^m with probability at most Ce^{−cL^m}, and this speed is optimal.
+  - Nazarov–Sodin wrote that they could not prove concentration for these ensembles.
+  - The hostile audit found no mathematical error; its fixes narrow the credit (MW26 §3.3) and complete the sheet text. The
+    blind passed by the shorter route, the lower-deviation step of NS09. The credit line names that route and claims no new
+    method.
+  - The trigonometric upper tail: its hostile audit passed with minor fixes, sent to the constructor; the blind is still running.
