@@ -145,3 +145,14 @@ Recorded on the N225 sheet as items (3) (Theorem A) and (4) (Corollary B):
   the plane-wave bump, the tangency count and the box accounting inequality.
 - Not recorded: the brief's clause P3(b), which is too strong in d = 2; the blind's remark that its excursion-set proof also works
   in d = 1 (claimed by neither).
+
+Constructor A version 2 CONFIRMED by the hostile auditor (bc-f66ed789) at 05:32 PT ("Confirmation of version 2" in
+`audit_hostile_A.md`, now md5 3c54d57c…, 431 lines): version 2 applies exactly F1 and R1–R7 and nothing else; all 15 changed spans
+belong to a fix, and F1, R1, R3, R6 are the audit's text verbatim. The four reported consequential edits are acceptable: the R1
+follow-up sentence is the audit's own; the rename to r is right, since n already indexes a sequence in the same proof; BMM20 is
+arXiv:1905.09759, checked against its source; the R5 Fubini expansion is correct, adds no claim, and leaves (I)–(V) byte-identical.
+Two unlisted edits are also acceptable: the version line, and a parenthetical in the proof of Corollary 6.3(a) that states what R7
+says the proof already does. Rechecked against the BMM22 source: its level-set results need |ℓ| > 2/χ with χ ≥ 1, so the nodal
+level is excluded, as recorded. Verdicts for version 2: Theorem A VALID; Corollary B VALID, conditional on BMM25 Theorem 3 as
+published. Notational remark only (unchanged from version 1, no new version needed): Claim 3 of Lemma 5.4 writes (k, k') for the
+integer pair of BMM25 Lemma 2 next to the function k. The verified record above is unchanged. Target closed.

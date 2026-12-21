@@ -158,7 +158,8 @@ Status at 2026-12-21 02:58 PT:
       novelty: ∫q = 0 NEW; ∫q ≠ 0 known for β > 9d (BMM24), partially known in d = 2 (BMM22), new otherwise. F1 and R1–R7 sent to
       the constructor for version 2 (version 2 DONE 05:19 PT, md5 0f985615…; confirmation by the auditor requested 05:22 PT).
       Blind A FINAL 05:24 PT: P1, P2 VALID (own proof: resampling moves a concave local maximum across ℓ); P3(a) NEW, P3(b) too
-      strong in d = 2. VERIFIED 05:28 PT → recorded above (items (3)–(4));
+      strong in d = 2. VERIFIED 05:28 PT → recorded above (items (3)–(4)). Version 2 CONFIRMED by the auditor 05:32 PT; target
+      closed;
   - Eighth pass (launched 2026-12-21 05:04 PT after the seventh-pass list was used up):
     - N095(a) lower tail at speed R^m for q*W on R^m, m ≥ 3 (Theorem A), optimality for Bargmann–Fock (Theorem B), levels ℓ ≠ 0
       (Theorem C, secondary); the seventh-pass note 5 transplant of the all-m Kostlan lower-tail machinery (bc-b8c20a3b,

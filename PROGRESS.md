@@ -1630,3 +1630,5 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   - rank 3, N095(b) trigonometric upper tail at speed L and large components (bc-d873605b, `targets/trig-upper-tail/`);
   - rank 4, N094 Var N_d ≍ d^{m/2} for every real algebraic ensemble (bc-a30cd328, `targets/algebraic-variance/`);
   - rank 5 (grade B), N094 variance limit and CLT for Kostlan (bc-2dba8c15, `targets/kostlan-variance-limit/`).
+- 2026-12-21 05:36 PT — N225 white-noise positivity: constructor version 2 (md5 0f985615…) CONFIRMED by the hostile auditor (bc-f66ed789; 05:32 PT):
+  exactly F1 and R1–R7, nothing else. Target closed; the record on the sheet is unchanged.

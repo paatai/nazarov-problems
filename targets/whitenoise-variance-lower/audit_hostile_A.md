@@ -388,3 +388,44 @@ both LS and ES.
   remark after the proof of Theorem 1.3 (line 1084).
 - BMM22 = arXiv:1908.10708 (web text): Assumptions 2.1, 2.5, 2.6, 2.13; Theorem 2.7; Corollaries 2.12, 2.14.
 - BMM20 = arXiv:1905.09759; HLR24 = arXiv:2411.11429; McAuley 2026 = arXiv:2601.04002; McAuley–Muirhead 2025 = arXiv:2501.14707 (Proposition 5.1).
+
+---
+
+## Confirmation of version 2
+
+**CONFIRMED** (05:32 PT, Mon Dec 21, 2026). Version 2 of `constructor_A.md` (md5 0f985615a36696a93ce033090cf1ae96, 655 lines, commit c84a4d0d) applies exactly
+F1 and R1–R7. It was compared with version 1 (md5 851696daf78b007649309c815c1cd8fc, from `git show b5c00055`) by a line diff (43 insertions, 22 deletions),
+a word diff, and exact string matching of my fix texts after whitespace normalisation. Every one of the 15 changed spans belongs to a fix:
+- **F1:** my §2 text, verbatim, replaces exactly the version 1 sentence.
+- **R1, R3 (both places), R6:** verbatim. **R7:** the statement adds "and $h_{s_0}$ is $\ell$-regular on $B$".
+- **R2:** all eight uses of $q$ as the point count in Lemma 5.4 are now $r$; none is left.
+- **R4, R5:** edits 3 and 4 below.
+
+Two small edits are not in the constructor's list, and both are acceptable:
+- a version line under the STATUS line, stamped 05:19 PT, before the 05:22 PT commit (the STATUS line itself is unchanged);
+- in the proof of Corollary 6.3(a), the parenthetical "(of $\Lambda$ and of $B$, which covers $h_{s_0}$ on $B$)". It states in the proof what R7 says the proof already does.
+
+The four reported edits are all acceptable:
+1. **R1 follow-up sentence.** It is the second sentence of my R1, and it is correct. The $\varphi_j$ are orthonormal, so $F=Y+\sum_{j\in J_R}\xi_j\psi_j$, and
+   $Y$ and $(\xi_j)_{j\in J_R}$ are jointly Gaussian and uncorrelated, hence independent.
+2. **$r$ instead of $n$, and "(r+1)" in §15 item 1.** In the same proof, $n$ already indexes the sequence $x_n$ (lower-semicontinuity step). The letter $r$
+   has no other use in Lemma 5.4, Proposition 5.5 or §15 item 1.
+3. **BMM20 cited inline by its arXiv number.** arXiv:1905.09759 is the right paper: Beliaev–McAuley–Muirhead, "Smoothness and monotonicity of the excursion
+   set density of planar Gaussian fields", Electron. J. Probab. 25 (2020). This was checked against its source and against the bibliographies of BMM24 and
+   BMM25. A §16 entry would be optional. The BMM22 note matches my novelty finding, rechecked against the BMM22 source:
+   - $d=2$;
+   - LS is covered only for $|\ell|>2/\chi$ with $\chi\ge1$ (Corollary 2.14), so the added clause "which do not include the nodal level for LS" is correct;
+   - the spectral density is bounded below near $0$ (Assumption 2.5);
+   - the fields are isotropic (Assumption 2.13), and BMM22's arm-decay conditions are verified for positively correlated fields.
+4. **R5.** The expanded text is correct, adds no new claim, and leaves (I)–(V) unchanged. The text from "**(I) Core:**" to the end of the proof of
+   Proposition 9.2 is identical to version 1, and so are Lemma 5.3 and Proposition 5.5.
+   - The finiteness statement follows from Lemma 5.3(a) with $O_2=\emptyset$ and from the argument already used for $\mathbb EN(R)<\infty$ in the proof of Theorem A.
+   - The convention "$\xi$ for $s_0$" matches how (I), (II), (IV) and (V) are written.
+   - The (III) step uses $g=h_{s_0}$ off $B^\circ$ (Proposition 5.5).
+   - Integrating the expected counts in $s_0$ uses only the standard joint measurability of zero counts, which version 1 already used.
+   - "Five" middle terms counts $\#\mathcal E$ as (IV) plus (V), as in version 1.
+
+No discrepancies remain. Verdicts for version 2: **Theorem A VALID; Corollary B VALID**, conditional on [BMM25, Theorem 3] as published; **side claim VALID**.
+
+Outside this check (not a discrepancy; no new version needed): Claim 3 of Lemma 5.4 uses $(k,k')$ for the integer pair of [BMM25, Lemma 2] next to the
+function $k$. This is unchanged from version 1 and only notational.
