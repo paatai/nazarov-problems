@@ -35,7 +35,11 @@ arXiv:2104.09012, DOI~10.1007/s00039-021-00581-5; \S2.1 ``Smoothness of the boun
 The conjecture is recalled there, not posed; it goes back to F.-H.~Lin \cite{Lin91} (attribution confirmed by
 Tolsa \cite[\S1]{Tol23}, see Section~\ref{sec:prev}).\\
 \textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result, modest: the conjecture
+holds whenever the boundary points of $U$ near which $\partial\Omega$ is not a graph of slope at most $\tau_0(d)$ form a
+$\sigma$-null set (a localization of Tolsa's theorem). This covers non-convex polyhedral and piecewise $C^1$ domains,
+exteriors of convex bodies, differences of convex graphs, and minima of $C^1$ graphs, for every Lipschitz constant ---
+see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -84,7 +88,73 @@ Adolfsson, Escauriaza, and Kenig \cite{AEK95}, \cite{AE97}''; this agrees with t
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction) --- partial result (modest: an observation derived from
+Tolsa's local theorem).
+
+\begin{quote}
+\textbf{Partial result; the conjecture remains open.}
+
+Tolsa's theorem \cite[Theorem~1.1]{Tol23} is local. It needs only that, for a ball $B$ centred on $\partial\Omega$, the
+set $B\cap\partial\Omega$ is a Lipschitz graph of slope at most $\tau_0=\tau_0(d)$ in some orthonormal frame. The rest of
+the boundary may have any Lipschitz constant. For $\tau>0$, call $Q\in\partial\Omega$ \emph{$\tau$-flat} if, for some
+$r>0$ and some orthonormal frame, $\Omega\cap B(Q,r)$ is the region above the graph of a function with Lipschitz constant
+at most $\tau$. Let $K_\tau$ be the relatively closed set of points of $\partial\Omega$ that are not $\tau$-flat.
+
+Throughout, $d\ge2$ and the Lipschitz constant of $\Omega$ is arbitrary. ``$h=0$ on $U$'' may mean continuous vanishing,
+or vanishing non-tangential limits $\sigma$-a.e.\ on~$U$; for bounded $h$ the second implies the first.
+\begin{itemize}
+\item[(i)] \emph{Localization.} Let $h$, $U$, $E$ be as in the conjecture. If $\sigma(E\setminus K_{\tau_0})>0$, then
+$h\equiv0$. Hence the conjecture holds for $(\Omega,U)$ whenever $\sigma(U\cap K_{\tau_0})=0$. The proof applies Tolsa's
+theorem to a small cylinder domain around a density point of $E\setminus K_{\tau_0}$.
+\item[(ii)] \emph{Flatness at density points.} Let $A\subset\partial\Omega$ be a Borel set. Suppose there are $r_0>0$
+and $\eta$ with $\eta(s)\to0$ as $s\to0$ such that
+$(y-z)\cdot\nu(y)\ge-|y-z|\,\eta(|y-z|)$ for every $z\in A$ and $\sigma$-a.e.\ $y\in\partial\Omega$ with $|y-z|<r_0$.
+No Dini condition is needed. Then $\sigma(A\cap K_\tau)=0$ for every $\tau>0$.
+\item[(iii)] \emph{Classes.} Consequently the conjecture holds whenever, near $U$, the boundary is one of the following:
+\begin{itemize}
+\item[(a)] $C^1$ off a relatively closed $\sigma$-null set. Examples: polyhedral and curvilinear polyhedral domains,
+including non-convex ones with reflex edges, and cones over $C^1$ domains of the sphere and their complements.
+\item[(b)] Quasiconvex in the sense of Zhu--Zhuge \cite[Definition~1.1]{ZZ26}. This recovers Cai's theorem \cite{Cai25}
+for harmonic functions by a different route.
+\item[(c)] Locally the graph of $\psi_1-\psi_2+\chi$, with $\Omega$ above it, where $\psi_1,\psi_2$ are convex and
+$\chi\in C^1$. Example: exteriors of convex bodies.
+\item[(d)] Locally the graph of a maximum, or of a minimum, of finitely many $C^1$ functions.
+\end{itemize}
+\item[(iv)] \emph{A flat piece, without Tolsa's theorem.} Suppose $\partial\Omega\cap U$ contains a relatively open
+piece $F$ of a hyperplane with $\sigma(E\cap F)>0$. Then $h\equiv0$. The proof uses odd reflection across $F$ and the
+real analyticity of $\partial_\nu h$ on~$F$.
+\end{itemize}
+\end{quote}
+
+\noindent\emph{Novelty and credit.} Items (i)--(iii) are a short consequence of the local form of Tolsa's theorem.
+\begin{itemize}
+\item The same density-point mechanism appears in work on boundary observability and boundary spectral inequalities:
+Apraiz--Escauriaza--Wang--Zhang \cite[Remark~11]{AEWZ14} and Chen--Liu--Liu \cite{CLL26}.
+\item For relatively open $A$, item (ii) is classical in nonsmooth analysis. The condition is approximate convexity
+\cite{NLT00,DG04}, and approximately convex functions are strictly differentiable at every point of differentiability
+\cite[Proposition~3.4]{Zaj08}.
+\item Sub-cases already known:
+\begin{itemize}
+\item convex domains, in particular convex polyhedra \cite{AEK95};
+\item $C^1$ domains \cite{Tol23};
+\item quasiconvex domains \cite{Cai25}. These include bounded domains whose whole boundary is semiconvex, or is locally
+a maximum of finitely many $C^1$ graphs.
+\end{itemize}
+\item We did not find Lin's conjecture stated in the literature for any of these: non-convex Lipschitz polyhedra,
+piecewise $C^1$ domains with reflex edges, exteriors of convex bodies, differences of convex graphs, minima of $C^1$
+graphs.
+\end{itemize}
+
+\noindent\emph{What remains.} By (i), a counterexample must have $E\subset K_{\tau_0}$ up to a $\sigma$-null set, so
+$\sigma(U\cap K_{\tau_0})>0$. So the boundary must fail to be $\tau_0$-flat at every point of a set of positive surface
+measure. In every neighbourhood of such a point, the gradient of a local graph then has essential oscillation at least
+$c(\tau_0,L)>0$, where $L$ is the Lipschitz constant; otherwise a tilted frame would make the point $\tau_0$-flat. This
+case is left open, and the conjecture remains open for general Lipschitz domains in $d\ge3$.
+
+The proofs in this section were generated using Grok Bot using Grok Build.
+
+\noindent Audit record: \texttt{targets/lin-boundary-uniqueness/AUDIT.md} (hostile audit and blind reconstruction,
+December 2026).
 
 {\small
 \begin{thebibliography}{99}
@@ -117,6 +187,16 @@ Math.\ (2026), DOI 10.1016/j.aim.2026.111150; arXiv:2303.02046.
 \bibitem{TolCV} X.~Tolsa, curriculum vitae, version of 23 Dec.~2025 (web page).
 \bibitem{KZ26} C.~Kenig, Z.~Zhao, \emph{Interior and boundary unique continuation}, La Matematica (2026), DOI
 10.1007/s44007-026-00218-9.
+\bibitem{AEWZ14} J.~Apraiz, L.~Escauriaza, G.~Wang, C.~Zhang, \emph{Observability inequalities and measurable sets},
+J.\ Eur.\ Math.\ Soc.\ \textbf{16} (2014), 2433--2475; arXiv:1202.4876.
+\bibitem{CLL26} L.~Chen, H.~Liu, H.~Liu, \emph{Boundary spectral inequalities from measurable sets on $W^{2,\infty}$
+manifolds and their applications}, arXiv:2608.21039 (2026).
+\bibitem{NLT00} H.~V.~Ngai, D.~T.~Luc, M.~Th\'era, \emph{Approximate convex functions}, J.\ Nonlinear Convex Anal.\
+\textbf{1} (2000), 155--176.
+\bibitem{DG04} A.~Daniilidis, P.~Georgiev, \emph{Approximate convexity and submonotonicity}, J.\ Math.\ Anal.\ Appl.\
+\textbf{291} (2004), 292--301.
+\bibitem{Zaj08} L.~Zaj\'{\i}\v{c}ek, \emph{Differentiability of approximately convex, semiconcave and strongly
+paraconvex functions}, J.\ Convex Anal.\ \textbf{15} (2008), 1--15.
 \end{thebibliography}
 }
 \end{document}

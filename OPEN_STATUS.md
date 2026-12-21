@@ -8,7 +8,7 @@ Compiled by `scripts/build_open_status.py` from `catalog/openness/*.md`.
 Counts: STILL OPEN: 112, PARTIALLY SOLVED: 45, UNCLEAR: 49, SOLVED: 50 (total 256).
 
 The column "Our progress" is not a literature verdict: it lists our verified attacks (hostile audit and blind reconstruction,
-recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 114 catalogued problems have one. Details are in the problem sheets.
+recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 115 catalogued problems have one. Details are in the problem sheets.
 
 ## Summary
 
@@ -166,7 +166,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 114 catalogu
 | P131-Q1 | Uniqueness of global solutions (one force, one solution) in weak disorder | PARTIALLY SOLVED | — |
 | P131-Q2 | Factorization formula in the fully continuous setting | PARTIALLY SOLVED | N215: partial |
 | P131-Q3 | Tails of Φ = −ln Z^∞ and growth of the moments of Z^∞ | PARTIALLY SOLVED | N216: answered |
-| P132-Q2 | Boundary uniqueness conjecture (Lin) for harmonic functions in Lipschitz domains | PARTIALLY SOLVED | — |
+| P132-Q2 | Boundary uniqueness conjecture (Lin) for harmonic functions in Lipschitz domains | PARTIALLY SOLVED | N100: partial |
 | P138-Q1 | Schwartz-convergent interpolation formula for supercritical pairs | PARTIALLY SOLVED | N163: answered |
 | P139-Q3 | other size functionals and other pairs of centers (A25 in general) | PARTIALLY SOLVED | N121: partial |
 | P142-Q2 | Convergence time to the p-harmonic extension with boundary | PARTIALLY SOLVED | N218: partial |
@@ -4422,6 +4422,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 114 catalogu
 - Searches done: as in P132-Q1, plus WebSearch "Lin conjecture boundary unique continuation harmonic functions Lipschitz domains resolved" (5) and a WebFetch of Tolsa's CV. Dec 6, 2026.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=Tolsa's method needs flatness at all scales, while large-constant Lipschitz domains have non-flat (cone-like) blow-ups;
   suggested angle=polyhedral or piecewise-$C^1$ Lipschitz domains with large constant (Cai's quasiconvex technique at cone points combined with Tolsa's at flat points), or a negative answer via an unbounded-frequency example (P132-Q1).
+- Our progress (verified, from `problems.yaml`): N100 — partial; see [sheet](problems/N100-boundary-uniqueness-conjecture-lin-for-harmonic/problem.pdf), `targets/lin-boundary-uniqueness/AUDIT.md`.
 
 ### P134-Q1: Bounded decaying solutions of $(Ax)'=-x+\mathcal G(x)$ that are not small in $H^1$
 - Statement: For the degenerate equation $(d/dt)(Ax)=-x+\mathcal G(x)$, with $A$ bounded self-adjoint (possibly one-to-one but not boundedly invertible), construct weak solutions $x\in L^\infty(0,\infty)$ that decay as $t\to\infty$ but do not lie in the small-$H^1(0,\infty)$ stable manifold of Pogan–Zumbrun. The motivating case is the bilinear Boltzmann nonlinearity $\mathcal G(x)=B(x,x)$, small only locally. Equivalently, extend trajectories of that manifold backward in time while keeping them bounded.

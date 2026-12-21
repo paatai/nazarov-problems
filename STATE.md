@@ -14,6 +14,18 @@ Log: PROGRESS.md section "Continuation run"; literature log `catalog/recheck/LOG
 Build PDFs with `TZ=America/Los_Angeles` set: the machine clock is UTC, and LaTeX's \today (the "Status as of" line) would
 otherwise show the next day in the evening. Write all dates and times in Pacific time.
 
+Status at 2026-12-20 21:04 PT:
+- Disks: 45 yellow, 42 green, 66 half, 84 red. At the start of the run they were 43, 42, 65, 87.
+- Verified this run:
+  - N100, partial: a localization of Tolsa's theorem. Recorded in `targets/lin-boundary-uniqueness/AUDIT.md`.
+  - N186: the tilt inequality. The attack was stopped by the policy on AI-claimed problems.
+- Pending:
+  - N196, constructor B. Hostile audit `audit_hostile_B.md`; blind reconstruction from `blind_statements_B.md`; both in
+    `targets/fiid-matchings/`.
+  - The N177 proof check.
+  - Constructors on N191, N095, N138, N116, N162, and Bang degree invariance.
+  - See PROGRESS.md for each worker.
+
 ## Previous run (Dec 5-11, 2026; final state below, unchanged)
 
 Last updated: 2026-12-11 09:58 PT (= 17:58 UTC). **FINAL ASSEMBLY DONE (re-assembled at 09:58 PT after paper v17)** (deadline 11:00 PT): REPORT.md (237 problems: 43 solved in the literature; 42 solved in this repository, 32 answered and 10 disproved; 65 partially solved here; 87 open with no verified result); 98 final papers, each passed two independent paper audits; combined paper.pdf (4-page cover + 98 papers, 2155 pp., 36.4 MiB); README index (public intro, compact table) and problem PDFs current; OPEN_STATUS.md (literature verdicts + our-progress column) and CATALOG.md current. Final day, N060 reflectionless measures (paper v17, 154 pp.): (NS) false even under (H1); every periodic reflectionless measure is its own energy minimizer with bounded density; no reflectionless measure has a singular continuous part; every reflectionless measure satisfies (H1); variational characterization of all reflectionless measures on the line and rigidity off compact sets; the half-line growth conjecture (growth o(R^{1+β/2}) forces a single atom; otherwise growth ≍ R^{1+β/2}); open: half-line measures of critical growth beyond the examples, an explicit full description. Also N178 answered for radial data (chemotaxis v8); N029 question (a) for balls and cross-polytopes at every λ (v5). No agent running.

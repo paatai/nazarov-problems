@@ -2243,7 +2243,21 @@ problems:
   year: 2021
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial, modest (an observation derived from Tolsa''s local theorem): Lin''s conjecture holds whenever σ(U ∩ K_τ0) = 0, where K_τ0 is the set of boundary points near which ∂Ω is not a Lipschitz graph of slope at most τ0(d) in any frame; hence for every Lipschitz constant when near U the boundary is C¹ off a closed null set (including non-convex polyhedra), quasiconvex (Cai''s theorem by another route), a difference of convex graphs plus a C¹ graph (e.g. exteriors of convex bodies), or a finite max or min of C¹ graphs. Open when σ(U ∩ K_τ0) > 0'
+  progress: partial
+  result: partial
+  target: lin-boundary-uniqueness
+  short_title: Lin's boundary uniqueness conjecture in Lipschitz domains
+  keywords:
+  - boundary unique continuation
+  - harmonic functions
+  - Lipschitz domains
+  - Lin's conjecture
+  - Tolsa's theorem
+  - polyhedral domains
+  - quasiconvex domains
+  recorded: '2026-12-20 21:03 PT'
+  recorded_commit: ab8e599a
   openness_file: catalog/openness/C2_nodal.md
   status_refs:
   - label: X. Tolsa, Comm. Pure Appl. Math. 76 (2023) — C¹ domains and Lipschitz domains with small constant
