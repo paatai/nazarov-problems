@@ -1737,3 +1737,20 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
     blind passed by the shorter route, the lower-deviation step of NS09. The credit line names that route and claims no new
     method.
   - The trigonometric upper tail: its hostile audit passed with minor fixes, sent to the constructor; the blind is still running.
+- 2026-12-21 07:14 PT — **N095(b) trigonometric upper tail VERIFIED (sheet item (14)).**
+  - The result: for the trigonometric ensembles on 𝕋^m, every m ≥ 2, cube and ball cutoffs, the count exceeds (ν_B + ε)(2πL)^m
+    with probability at most Ce^{−cL}. Components of diameter at least δ/L do so with probability at most Ce^{−cL^{m/(m−1)}},
+    which is the natural speed L² when m = 2.
+  - With item (13), the count concentrates at speed L in both directions. Only the upper tail at the natural speed L^m stays open.
+  - The hostile audit asked for one measurability step, now in the proof in brief, and wording fixes, sent to the constructor
+    for a version 2. The blind proved everything by its own route, with no covariance sums at all.
+- 2026-12-21 07:16 PT — **N094 trigonometric variance lower bound VERIFIED (sheet item (4)).**
+  - The result: Var N(f_L) ≥ c_mL^m for the trigonometric ensembles on 𝕋^m, every m ≥ 2, cube and ball. With item (3), the order
+    of the variance for the cube is pinned down up to (log L)^m. The same lower bound holds for nodal domains, because almost
+    surely N ≤ V ≤ N + 1 on the torus.
+  - No lower bound of any power of L was known on the torus.
+  - There are two independent proofs. The constructor used ovals that blink at near-zero local minima, with a one-bump theorem
+    that needs no decay of correlations. The blind used large band-limited bumps, with no estimate at two distant points.
+  - The audit's credit fixes are on the sheet: the Nazarov–Sodin section is §14, not §13 (an older slip on the sheet, also
+    fixed), and the random plane wave bounds exclude the nodal level. Its two fixes to the constructor's file went to the
+    constructor for a version 2.
