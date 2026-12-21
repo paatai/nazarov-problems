@@ -88,7 +88,9 @@ Status at 2026-12-21 02:58 PT:
     - N196, the tricosm and hexacosm groups (bc-4d58070e, `targets/fiid-matchings/constructor_D.md`): constructor D DONE
       03:27 PT — Theorem A (Borel, hence FIID, perfect matchings for S = {t^{±1}, e₁^{±1}}, both groups), Theorems B, B″, D–D″,
       Corollaries C, C′, D‴ (every S ∋ t^{±2}), F (automorphisms); open: missing lemma O2. Hostile audit D bc-58f728db and blind D
-      (level 1, claims W1–W8) bc-10b05b70 launched about 03:37 PT;
+      (level 1, claims W1–W8) bc-10b05b70 launched about 03:37 PT. Hostile audit D FINAL 04:33 PT: no item INVALID; A, B, B″, D, D′, D″,
+      6.1, D‴, F VALID; C, C′ VALID WITH FIXES (known); nine minor fixes (wording, sheet text, two more open 4-element sets) sent to the
+      constructor for version 2 (04:34 PT); blind D running;
     - N116 constructor G (bc-6be64b4e) done (2026-12-21 02:24 PT): PARTIAL, (H_F) neither proved nor refuted. The obstruction is
       Lemma M (high-frequency Galerkin stabilisation over the iterate set, equivalent to (H_F) given (Fin)). G0 repairs
       the ε₀ of the unaudited F3 (strip norm, via three-lines). No audit, no sheet change; N116 attack paused (Stokes risk).

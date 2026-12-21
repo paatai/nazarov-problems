@@ -265,3 +265,44 @@ exactly for the 276 examples without level parity (this explains B's 75 bipartit
 - hostile audit E (bc-0825d6dc), writing `audit_hostile_E.md` and `code_hostile_E/`;
 - blind reconstruction E (bc-d4712279), level 1, from `blind_statements_E.md` (claims X1–X5), writing
   `blind_reconstruction_E.md` and `code_blind_E/`.
+
+## Hostile audit D (bc-58f728db; final 2026-12-21 04:33 PT)
+`audit_hostile_D.md` (md5 80e8b7ea…, 425 lines) and `code_hostile_D/`, on `constructor_D.md` (md5 0cbd27ec…, version 03:27 PT).
+The auditor did not read the blind files or constructor E; sources (CJMST arXiv:2009.06721, BKS arXiv:2106.01988, Weilacher
+arXiv:2104.14646) were kept in /tmp.
+
+**Verdicts:** no item is INVALID.
+- Theorem A (S = {t^{±1}, e₁^{±1}} in both groups: a Borel perfect matching for every free Borel action, hence an FIID perfect matching):
+  **VALID**, with Lemma T, the import of CJMST's asymptotic separation index and the FIID reduction all VALID.
+- Theorems B, B″, Lemma 6.1, Theorems D, D′, D″, Corollaries D‴ and F (with Lemma F0 and the hexacosm remark), Lemmas T*, 6.2, 6.4:
+  **VALID**.
+- Corollaries C, C′: **VALID WITH FIXES** (wording); both are known (BKS Theorem 1.4; the standard coset lift) and credited as such.
+- Proposition 6.3: valid within its stated model (fixed-pairing bridge gadgets, zone-fixed bridge phases); the conclusions drawn from it
+  are overstated (Fixes 3, 4, 7).
+- §8 sheet text: **VALID WITH FIXES** (Fixes 5–8); the auditor's accepted text is Item 11 of its file.
+
+**Required fixes** (all minor, none touches a proof):
+1. §2: Weilacher's Problem 4 asks whether the bound |S| + 1 is attained for a group that is not a finite extension of ℤ, not for χ′_B = |S|.
+2. §6.3: "covered only by C′" → "covered by C′ but not by B or B″ (Corollary D‴ also covers it)".
+3. §6.4: the model of Proposition 6.3 also allows unmatched a-edges inside a column.
+4. §6.4: "two phases on a-columns do not suffice" holds "within the model of Proposition 6.3".
+5. "the smallest example" → "a smallest example (|S| = 4)"; the 4-element sets tricosm {(e₁t³)^{±1}, (t⁴)^{±1}} and hexacosm
+   {(e₁t³)^{±1}, (e₁t²)^{±1}} are covered by none of the results (generation checked exactly and by hand) and are listed as open.
+6. §8: delete the clause about "the other eight groups" (sheet item (4)(a) already covers them); "remains open exactly" → "the results
+   above leave exactly".
+7. §8: Proposition 6.3 excludes two phases only within its model; O2 is a sufficient missing lemma, not a necessary one.
+8. §8: the method note needs its hypothesis, that free Borel actions have Borel asymptotic separation index ≤ 1 (e.g. polycyclic
+   groups, CJMST).
+9. Cosmetic: in Theorem D″ case 4, the letter u denotes both a column index and a position.
+
+**Novelty:** NEW AS FAR AS WE CAN TELL for Lemmas T, T*, Theorems A, B, B″, D, D′, D″ and Corollaries D‴, F; Corollaries C, C′ KNOWN.
+Closest work found: Gao–Jackson–Krohne–Seward (arXiv:2401.13866, free ℤⁿ-actions), Weilacher's Theorem 2 (abelian groups), the
+bipartite results of Bowen–Poulin–Zomback and Bowen–Weilacher; none covers a Cayley graph of the tricosm or hexacosm group. The
+Cayley graphs are not bipartite (an odd relator of length 7 in the tricosm), so BKS does not apply directly.
+
+**Numerics:** independent re-implementations of Lemma T (48 torus instances, 16,058 switches, 0 bad), Lemma T* with the D/D′/D″
+gadgets (104 instances, 28,628 gadgets, 0 bad) and a gadget checker (27,372 gadgets, 0 bad), each with a failing negative control.
+Evidence only; they say nothing about infinite orbits, Borelness or the separation index.
+
+Fixes 1–9 sent to the constructor (bc-4d58070e) for version 2 (04:34 PT). Coordinator verdict after blind reconstruction D
+(bc-10b05b70, running).

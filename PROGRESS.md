@@ -1559,3 +1559,8 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   fields, at speeds R^{1/𝔰} and R^{2/𝔰}) all VALID; Y5 NEW AS FAR AS WE CAN TELL. Its Gevrey route at 𝔰 = 1 gives a second proof of
   Y1 and Y2 without complex analysis. Recorded in `targets/analytic-upper-tail/AUDIT.md`; the coordinator verdict waits for hostile
   audit A (bc-f5e9a055).
+- 2026-12-21 04:34 PT — N196 tricosm/hexacosm (constructor D): hostile audit D (bc-58f728db) final, no item INVALID. Theorem A (Borel, hence
+  FIID, perfect matchings for S = {t^{±1}, e₁^{±1}} in both groups) VALID, and so are Theorems B, B″, D, D′, D″, Lemma 6.1 and
+  Corollaries D‴, F; Corollaries C, C′ (known, credited) need wording fixes. Nine minor fixes, none touching a proof: literature
+  wording (Weilacher's Problem 4), the scope of Proposition 6.3, the sheet text, and two further open generating sets of size 4.
+  Fixes sent to the constructor for version 2; the coordinator verdict waits for blind reconstruction D (bc-10b05b70).
