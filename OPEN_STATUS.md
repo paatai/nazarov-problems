@@ -8,7 +8,7 @@ Compiled by `scripts/build_open_status.py` from `catalog/openness/*.md`.
 Counts: STILL OPEN: 112, PARTIALLY SOLVED: 45, UNCLEAR: 47, SOLVED: 52 (total 256).
 
 The column "Our progress" is not a literature verdict: it lists our verified attacks (hostile audit and blind reconstruction,
-recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 123 catalogued problems have one. Details are in the problem sheets.
+recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 124 catalogued problems have one. Details are in the problem sheets.
 
 ## Summary
 
@@ -131,7 +131,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 123 catalogu
 | ATT-jaye-nazarov-reflectionless-rigidity | / P092-Q2 / P104-Q1: Rigidity of reflectionless measures for the $s$-Riesz transform | PARTIALLY SOLVED | N052: partial |
 | ATT-kns-schwartz-convergent-interpolation | / P138-Q1: Schwartz-convergent interpolation formulas for supercritical uniqueness pairs | PARTIALLY SOLVED | N163: answered |
 | ATT-lyons-nazarov-factor-iid-perfect-matchings | / P061-Q4: Which Cayley graphs have a factor-of-i.i.d. perfect matching? | PARTIALLY SOLVED | N196: partial |
-| ATT-nazarov-sodin-nodal-component-questions | Large components and component-count variance for random nodal sets (Sodin's lecture notes) | PARTIALLY SOLVED | — |
+| ATT-nazarov-sodin-nodal-component-questions | Large components and component-count variance for random nodal sets (Sodin's lecture notes) | PARTIALLY SOLVED | N225: partial |
 | ATT-nsv-allocation-basin-neighbours | / P037-Q3 / P037-Q5: Mean number of neighbouring basins ($8/3$) and of basins at a maximum ($8$) | PARTIALLY SOLVED | N065: answered (disproved); N067: partial |
 | P004-Q1 | / P005-Q2: Zeros of exponential sums with bounded complex frequencies in discs of radius δl | PARTIALLY SOLVED | N125: partial |
 | P004-Q4 | Havin's question: log-integrability for Zygmund-lacunary spectra | PARTIALLY SOLVED | — |
@@ -641,6 +641,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 123 catalogu
   - OpenAlex title searches for the three journal versions.
 - Attack assessment: precision=precise for Questions 5 and 6, semi for Question 2 ("under some assumptions"); tractability in a 2-day intense effort=low; key difficulty=the random plane wave has no positive association, and sprinkling arguments give no finite-size criterion at the critical level;
   suggested angle=none for Question 5 in a short effort; for Question 2, try to lower the $R^{7/2}$ upper bound for the random plane wave using oscillation of $J_0$ in the covariance formula of arXiv:2303.07823.
+- Our progress (verified, from `problems.yaml`): N225 — partial; see [sheet](problems/N225-large-components-and-component-count-variance-fo/problem.pdf), `targets/plane-wave-variance/AUDIT.md`.
 
 ### ATT-nazarov-treil-matrix-factorization-extrapolation / P009-Q3: Jones factorization and Rubio de Francia extrapolation for matrix $\mathcal A_p$ weights
 - Statement: Do the Jones factorization theorem and Rubio de Francia extrapolation hold for $d\times d$ matrix weights in the class $\mathcal A_p$ (Nazarov–Treil 1996, §11.5.4)?

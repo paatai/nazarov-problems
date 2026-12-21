@@ -5234,7 +5234,18 @@ problems:
   year: ''
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (Q2, random plane wave, nodal level): for every γ > 0, P(|N(R) − m_R| > εR²) ≤ C_γ exp(−c_γ ε^{3+γ} R) for all R ≥ 1 and ε ∈ (0,1), hence Var N(R) ≤ C_γ R^{10/3+γ}, improving the concentration exponent ε^{16} (Priya 2026) and the variance bound R^{7/2} (Beliaev–McAuley–Muirhead 2025). Transplant of the verified N087 sphere argument into Priya''s planar framework. Open: the order of the variance, levels ℓ ≠ 0, Q5'
+  progress: partial
+  result: partial
+  target: plane-wave-variance
+  short_title: Variance of the nodal component count of the random plane wave
+  keywords:
+  - random plane wave
+  - nodal components
+  - variance
+  - concentration
+  - Gaussian isoperimetry
+  recorded: '2026-12-21 00:50 PT'
   openness_file: catalog/openness/ATT_attributed.md
   status_refs:
   - label: S. Muirhead, A. Rivera, H. Vanneuville, ..., Ann. Probab. 51 (2023); answers Question 6

@@ -62,3 +62,57 @@ by bc-5bbd016f. The auditor re-derived every step and did not read the blind.
   planar Gaussian framework. The planar ingredients (Lemma G, Lemma B, the Agmon–Hörmander bound) are elementary.
 
 **Status:** passes, with M1 to be applied in the recorded statement. The verdict waits for blind A.
+
+## Blind reconstruction A (2026-12-21 00:50 PT)
+`blind_reconstruction_A.md` (md5 873d6e81…, 692 lines) and `code_blind_A/` (constants, rpw_sim), by bc-0443e231, from the
+brief `blind_statements_A.md` (claims W1–W6). Its reading stayed within the brief: the sheet, the verified N087 material and
+the literature.
+
+**Verdicts:** all VALID, each with its own complete proof.
+- W1 (concentration exp(−c_γ ε^{3+γ}R), all R ≥ 1, ε ∈ (0,1), any median): Theorem 5.3.
+- W2 (Var N(R) ≤ C_γ R^{10/3+γ}): Corollary 5.4.
+- W3 (grid zeros ≤ 36R² off an e^{−R} event): Proposition 2.4.
+- W4 (boundary layer ≤ CR^{3/2}): Proposition 2.6.
+- W5(a): Proposition 2.7, with one event covering every P.
+- W5(b) (multiplicity): Proposition 3.6.
+- W6 (exceptional set): Proposition 4.1, for all R ≥ 1.
+
+**Answers to the brief's questions:**
+- Gaussian isoperimetry on the infinite product space is derived from the finite-dimensional inequality, with the
+  Cameron–Martin space identified.
+- N(R) is measurable (Lemma 1.9), and all exceptional sets are measurable. This independently covers hostile fix M1.
+- The missing nodal-length bound is replaced by the grid-zero count W3.
+- The multiplicity bound W5(b) is what beats R^{7/2}. With W5(a) only, the tail is exp(−cε⁹R/log²(e/ε)), i.e.
+  R^{34/9}(log R)^{4/9}.
+- No exponent better than ε^{16}, and no variance bound below R^{7/2}, is in print (search not exhaustive).
+
+**Weak points, by its own account:**
+- The flow-box lemma and N087 Lemmas 7.1–7.2 were re-checked but not rewritten.
+- Faber–Krahn and the Jordan-curve topology are standard but only sketched.
+- The constants are non-effective.
+
+**Numerics** (evidence only):
+- grid zeros per R² ≈ 1.39–1.42 (Rice predicts √2);
+- N(R)/R² rises from 0.006 to 0.012 for R = 10–80;
+- the boundary layer averages ≈ 1–1.5 at R = 80.
+
+## Coordinator verdict (2026-12-21 00:50 PT): VERIFIED — N225 red → half
+Both checks pass. The hostile audit A passed Theorem C′ (fix M1, measurability wording) and Corollary V, and blind A proved
+W1–W6 independently.
+
+**Recorded on the N225 sheet (Q2, random plane wave, nodal level):**
+- for every γ > 0, P(|N(R) − m_R| > εR²) ≤ C_γ exp(−c_γ ε^{3+γ}R), for all R ≥ 1 and ε ∈ (0,1);
+- hence Var N(R) ≤ C_γ R^{10/3+γ}.
+
+This improves ε^{16} (Priya, AIHP 62 (2026), Theorem 1.6) and R^{7/2} (BMM25, Corollary 2) at the nodal level.
+
+**Credit:**
+- Nazarov–Sodin 2009 (the architecture);
+- Priya (the planar Gaussian framework);
+- this project's verified N087 (local stability, Hessian truncation, the multiplicity lemma) and N096 (the tail integration);
+- BMM25 (the benchmark).
+
+**Open:**
+- the order of Var N(R) (conjecturally ≍ R³ or R²);
+- levels ℓ ≠ 0, where BMM25 remains the best bound;
+- Q5.

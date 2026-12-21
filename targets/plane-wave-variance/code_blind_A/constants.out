@@ -1,0 +1,21 @@
+Lemma 3.1: beta=1.50 kappa=28.50 q=0.9139 log C_M=30.952 radius=35.557 (<36)
+Lemma 3.2: (2p+1)ell=3.1416 (>= pi=3.1416), beta/(2 ell)=2.1486, C_J=1.0529e+04, C_B=3.2591e+05
+j_{0,1}=2.404826  pi j_{0,1}^2=18.1684  1/j_{0,1}^2=0.1729
+Lemma 3.3: small-ball constants (w_j = 2.5 exp(2 pi i j/m))
+  m= 1  min eig=1.000e+00  log det=    0.000  log C_m=   -0.226  C_m^(2/m)=6.366e-01
+  m= 2  min eig=8.224e-01  log det=   -0.032  log C_m=   -0.436  C_m^(2/m)=6.469e-01
+  m= 3  min eig=2.886e-01  log det=   -0.634  log C_m=   -0.360  C_m^(2/m)=7.864e-01
+  m= 4  min eig=5.291e-02  log det=   -2.147  log C_m=    0.170  C_m^(2/m)=1.089e+00
+  m= 5  min eig=1.551e-02  log det=   -3.287  log C_m=    0.514  C_m^(2/m)=1.228e+00
+  m= 6  min eig=1.426e-02  log det=   -3.626  log C_m=    0.458  C_m^(2/m)=1.165e+00
+  m= 7  min eig=1.640e-02  log det=   -4.356  log C_m=    0.597  C_m^(2/m)=1.186e+00
+  m= 8  min eig=1.873e-02  log det=   -6.069  log C_m=    1.228  C_m^(2/m)=1.359e+00
+  m= 9  min eig=2.107e-02  log det=   -8.717  log C_m=    2.326  C_m^(2/m)=1.677e+00
+  m=10  min eig=7.606e-03  log det=  -12.777  log C_m=    4.130  C_m^(2/m)=2.284e+00
+  m=11  min eig=4.380e-03  log det=  -17.908  log C_m=    6.470  C_m^(2/m)=3.243e+00
+  m=12  min eig=4.283e-04  log det=  -24.795  log C_m=    9.688  C_m^(2/m)=5.026e+00
+(H2): sup_{n<=120, 1<=rho<=150} (2pi/rho) int_0^rho J_n^2 r dr = 2.7050 at n=0, rho=1.40
+  n=  0 rho=150: 2.0002
+  n=  1 rho=150: 1.9999
+  n= 10 rho=150: 1.9915
+  n= 50 rho=150: 1.8923
