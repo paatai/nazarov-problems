@@ -1,0 +1,29 @@
+== tri (exhaustive: 77 classes g^+-1 in the box |x|,|y|<=1, |n|<=7; pairs and triples; plus 4000 random and 4000 targeted sets)
+  B or B2: 21290
+  C' + Borel result: 11287
+  C'-only (FIID only): 10044
+  d-class B4-T1 (B3(i)) ok: 10461
+  d-class B4-T2 (K) ok: 5518
+  d-class B5 (B3(iv)) ok: 243
+  gen: 58843
+  nongen: 25233
+  example C'-only set: [(-2, -1, -7), (-1, -1, -3), (-1, 1, 7), (1, 1, 3)]
+  example C'-only set: [(-2, -1, -7), (-1, -1, -1), (-1, 0, 1), (-1, 1, 7)]
+  example C'-only set: [(-2, -1, -7), (-1, -1, 3), (-1, 1, 7), (1, 1, -3)]
+  negative control (non-generating sets with (ii), (iii), (iv)): router failed on 939 of 1044 (must be > 0)
+== hex (exhaustive: 77 classes g^+-1 in the box |x|,|y|<=1, |n|<=7; pairs and triples; plus 4000 random and 4000 targeted sets)
+  B or B2: 20794
+  C' + Borel result: 10971
+  C'-only (FIID only): 9538
+  d-class O1-A (K) ok: 13426
+  d-class O1-B (O) ok: 1250
+  gen: 55979
+  nongen: 28097
+  example C'-only set: [(-2, -1, -5), (-1, -1, 1), (1, -1, 5), (1, 0, -1)]
+  example C'-only set: [(-2, -1, -5), (-1, -1, 7), (1, -1, 5), (1, 0, -7)]
+  example C'-only set: [(-2, -1, -5), (-1, 0, 1), (0, -1, -1), (1, -1, 5)]
+  negative control (non-generating sets with (ii), (iii), (iv)): router failed on 878 of 1262 (must be > 0)
+== tri: S = {t^+-1, (e1 t)^+-1} generates: True; covered by B/B''/C': (False, False, True); Borel results applicable: []
+== hex: S = {t^+-1, (e1 t)^+-1} generates: True; covered by B/B''/C': (False, False, True); Borel results applicable: []
+TOTAL bad = 0
+exit 0

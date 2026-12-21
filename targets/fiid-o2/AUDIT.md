@@ -65,4 +65,42 @@ and literature in /tmp; no other file of this folder (it saw the names of the au
 the hostile audit finds Corollary Z valid, a level-2 blind B will be given the statements of Theorems K, O, B‴, Lemma O.2 and
 Corollary O1, and asked in particular about S = {t^{±5}, (e₁t⁶)^{±1}} and about bipartite S (Lemma O).
 
-**Open:** hostile audit A (bc-7020f510).
+## Hostile audit A (bc-7020f510; final 2026-12-21 09:30 PT)
+`audit_hostile_A.md` (md5 2c0cbffc…, 867 lines) and `code_audit_A/` (gamma.py, case_split.py, subset_check.py, switch_O.py,
+switch_O_sigma.py and outputs). Audited `constructor_A.md` md5 32648750… (unchanged during the audit); sheet compared at 7a0d94ee.
+
+**Verdict: VALID WITH FIXES (F1–F4).** Every proof checks; no gap needs a new lemma. Per result (§8): Lemmas 2.1–2.4, Theorem H,
+Corollaries H1–H4, Lemma G, Lemma S, Lemma Sp, Proposition C, Lemmas 7.1–7.2, Proposition 7.3, Theorems K, K″, K⁺ and Corollaries
+K1, K4, K5, Lemma 10.1, Theorem B‴ (i)–(iv) (F3 citation only), Lemma O.1, Lemma S⁺, Lemma O.2, Theorem O and Corollary O1 VALID;
+Corollaries B4, B5 and Z VALID WITH FIX F1.
+- F1 (scope): B4, B5 and Z claim Borel-matchability for every generating set, but sets with ⟨S_odd⟩ of finite index are sent to
+  Corollary C′ (sheet (5)(c)), which is FIID only. Corrected (Z′): in both groups every Cay(Γ,S) has an FIID perfect matching, and S
+  is Borel-matchable whenever ⟨S_odd⟩ has infinite index; this includes the whole class of (5)(d), so target (b) stands. Borel
+  residue, not claimed: e.g. S = {t^{±1}, (e₁t)^{±1}} (all elements odd; the case split leaves 10044 tricosm and 9538 hexacosm sets
+  of its search box with no Borel route). This matches the blind's Lemma O and its missing "BAL".
+- F2 (credit, c.655–659): the two three-element sets of constructor D's lemma O2 were already covered through subsets ((5)(b) for
+  the hexacosm one; (4)(b) for the tricosm one, K4 adding Borel). The two (5)(d) examples need no caveat.
+- F3: Gallai's lemma = Lovász–Plummer Theorem 3.1.13 (or Exercise 3.2.5 / Theorem 5.5.24).
+- F4: the sheet text is rewritten against commit 7a0d94ee as a new item (8)(a)–(c) after (7) (§9.1–§9.10: header, Answer box,
+  (4)(a), (5)(d), (7)(c) and its proof in brief, item (8), its proof in brief, credit, Still open, audit record line).
+- Remarks R1–R7 (R1: the Borel residue; R2: Z uses only B, B″, C′, K, O, O.2, F0 (hexacosm) and B, B″, C′, B‴(i), K, B‴(iv)
+  (tricosm); R6: BKS Question 1.5 answered for these one-ended groups).
+- Numerics: all nine constructor scripts reproduced; case_split.py routes all 58843 tricosm and 55979 hexacosm generating sets of
+  its box with 0 bad; switch_O.py: 1332 one-step switches and 73 (TL) chains, 0 bad; negative controls fail where they change
+  anything (R4).
+- Novelty: H, K, K″, K⁺, B‴, O and their corollaries, and the Borel part of Z′: NEW AS FAR AS WE CAN TELL; the FIID part of Z′ for
+  ⟨S_odd⟩ of finite index is KNOWN (BKS Theorem 1.4 via (5)(c)). Limitation: the citer lists of BKS and Weilacher were not
+  retrievable (rate limits).
+
+## Coordinator assessment (09:32 PT)
+- Passed both checks: part (a) (Theorem H, Corollaries H1–H3: blind Q1, Q2), Corollary K1 (Q3), Corollary K4 (Q4), and Theorem K
+  (the blind's Proposition H is the same statement, proved by its own route). These are recordable.
+- Passed the audit only: the Borel statement of Z′ for all of (5)(d) (Theorems B‴ and O with Lemmas 10.1, O.1, O.2, S⁺, Corollaries
+  B4/B5 and O1 as corrected). The blind did not reconstruct it (level 1), found no counterexample, and its "uncovered" hexacosm set
+  {t^{±5}, (e₁t⁶)^{±1}} is in the scope of Theorem O (t^q with q = 5 and the non-central e₁t⁶ of t-exponent 6).
+- Decision: blind reconstruction B at level 2 (`blind_statements_B.md`: the statements of Lemma S, Lemma Sp, Proposition C, Lemma
+  S⁺, Lemma 10.1, Theorem B‴, Lemma O.1, Lemma O.2, Theorem O and the corrected case split), to be launched now; constructor
+  version 2 with F1–F3 requested. Recording of item (8) waits for blind B; if blind B fails, (8)(a) and the parts of (8)(b) that
+  passed both checks are recorded alone.
+
+**Open:** blind reconstruction B; constructor version 2.
