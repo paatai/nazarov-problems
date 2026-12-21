@@ -110,3 +110,17 @@ speed L² for m = 2 and L^{m/(m−1)} for m ≥ 3).**
 **Not recorded:** B⁺ (speed L^m for m ≥ 3, conditional on U_T^{(k)}).
 
 The constructor's version 2 (F1, C1–C3, W1; requested 07:11 PT) will be confirmed by the auditor. The record does not depend on it.
+
+## Constructor A, version 2 (bc-d873605b; 2026-12-21 07:13 PT)
+`constructor_A.md` md5 c4e5490c…, 424 lines. Version 1 is commit 9dea9766 (md5 9e7f096c…, 409 lines); the diff is 21 insertions
+and 6 deletions, in this file only, with a changelog at the end. By the constructor's account it applies F1, C1, C2, C3 and W1 in
+the audit's wording, and nothing else.
+- F1: a new paragraph in §10, "Measurability of N^{≥δ}". The set of polynomials with 0 as a regular value is open and of full
+  measure. On it, nearby zero sets are normal graphs, so component diameters converge and N^{≥δ} is upper semicontinuous, hence
+  measurable. "Outer probability" is dropped from Theorem B (§10 for m = 2, §11 for m ≥ 3).
+- C1: NS16 tameness is §1.2.6, the seminorm is §1.2.3, controllability is §1.2.5.
+- C2: "= 16^m e^{4m} n" becomes "≤", since |U_e| = (4π)^m.
+- C3: "by the proof of [KL] 8.4".
+- W1: the proposed sheet text says "with C independent of L" (already on the sheet).
+W2 (header text) was applied by the coordinator to the sheet; C4 was not applied. The constructor did not read the blind files.
+Confirmation requested from the hostile auditor (bc-2aa6367e) at 07:20 PT, against commit 9dea9766.
