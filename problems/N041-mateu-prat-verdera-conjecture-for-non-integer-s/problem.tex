@@ -43,7 +43,9 @@
 \item[(7)] B.~Jaye, F.~Nazarov, M.~C.~Reguera, X.~Tolsa, \emph{The Riesz transform of codimension smaller than one and the Wolff energy}, Mem.\ Amer.\ Math.\ Soc.\ \textbf{266} (2020), no.~1293, DOI~10.1090/memo/1293; arXiv:1602.02821; \S1, p.~3 \cite{JNRT20}.
 \end{itemize}
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); modest partial result --- the conjectured Wolff energy bound holds, also for $s\in(1,d-1)$, for balanced
+measures on Cantor-type sets in which every cell has many well-spread children; the conjecture remains open --- see the section
+\emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -75,13 +77,102 @@ The open case is $d\ge3$, $s\in(1,d-1)\setminus\Z$, which is exactly the range o
 \item \emph{Sufficiency, all $s\in(0,d)$:} the Wolff energy condition implies boundedness of all $s$-dimensional singular integrals with smooth odd kernels (MPV's method; see \cite[Theorem~B]{JNT18} and \cite[Appendix~A]{JN19}); in capacity form, $\gamma_{s,+}(E)\ge c\,C_{\frac23(d-s),\frac32}(E)$ for all $0<s<d$ \cite[Corollary~4.8]{ENV10}. Volberg's comparability $\gamma_{s,+}\asymp\gamma_{\rm op}$ \cite{Vol03} links the capacity and measure forms.
 \item \emph{$s\in(d-1,d)$: proved.} After the qualitative result of Eiderman--Nazarov--Volberg \cite{ENV14} and the partial quantitative results \cite{JNV13} (an exponential potential) and \cite[Theorem~1.3]{JN19} ($\int W_p^\mu\,d\mu<\infty$ for some large $p$, $W^\mu_p$ defined like $W^\mu$ with exponent $p$), Jaye--Nazarov--Reguera--Tolsa \cite[Theorem~1.1]{JNRT20} proved that $R^s_\mu$ is bounded on $L^2(\mu)$ iff the Wolff energy condition holds (quantitative form: \cite[Theorem~4.1]{JNRT20}). Hence (3) is solved as stated, and (1), (2), (4) are solved on $(0,1)\cup(d-1,d)$.
 \item \emph{Larger operator classes, all non-integer $s$:} all $s$-dimensional CZOs with antisymmetric kernels bounded $\Leftrightarrow$ Wolff condition \cite{JN16}; all Mattila--Preiss-type SIOs, or the associated square function, bounded $\Leftrightarrow$ Wolff condition \cite{JNT18}.
-\item \emph{Special supports:} uniformly disconnected sets (Reguera--Tolsa \cite{RT16}); Cantor sets (Tolsa \cite{Tol11}, Eiderman--Volberg \cite{EV11}).
+\item \emph{Special supports:} arbitrary measures on uniformly disconnected sets, $s\in(d-1,d)$ (Reguera--Tolsa \cite{RT16}); natural measures
+on symmetric Cantor sets, all $s\in(0,d)$ (Mateu--Tolsa \cite{MT04}, Tolsa \cite{Tol11}, Eiderman--Volberg \cite{EV11}).
 \item \emph{$s\in(1,d-1)\setminus\Z$:} only Vihtil\"a's qualitative theorem \cite{Vih96} (unboundedness if the lower $s$-density is positive $\mu$-a.e.) is known; even the qualitative ENV-type statement is open (problem N045).
 \item \emph{Most recent confirmation of openness:} the quotes of \cite{JNRT20} (2020) and \cite{JN16} above. No 2021--2026 paper revisits the conjecture; Tolsa's ICM 2026 survey does not discuss non-integer $s$ (openness check, 2026-12-06).
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+\textbf{Modest partial result; the conjecture remains open.} We prove the conjectured bound for a special class of measures: balanced
+measures on Cantor-type sets in which every cell has many well-spread children. The positions of the children and the masses are otherwise
+arbitrary. The proof works for every $s\in(0,d)$, integer or not, but the result is new only for $1<s<d-1$; outside this range it is
+contained in known theorems (see below).
+
+\smallskip\noindent\emph{The class.} Let $n_0\ge2$ and $0<c_1\le1$. A compact set $E\subset\R^d$ with $\operatorname{diam}E>0$ has an
+\emph{$(n_0,c_1)$-branching structure} if there is a family of compact subsets of $E$, called \emph{cells}, which consists of $E$ and its
+iterated children, where every cell $P$ with $\operatorname{diam}P>0$ is the disjoint union of finitely many cells $P_1,\dots,P_n$ (its
+\emph{children}), $n=n(P)\ge n_0$, with
+\[
+\operatorname{dist}(P_i,P_j)\ge c_1n^{-1/d}\operatorname{diam}P\quad(i\ne j),\qquad
+\operatorname{diam}P_i\le\tfrac{c_1}2\,n^{-1/d}\operatorname{diam}P .
+\]
+The number $n(P)$ may change from cell to cell and need not be bounded. A finite Borel measure $\mu$ on $E$ is \emph{$A$-balanced}
+($A\ge1$) if $\mu(P_i)\le A\,\mu(P)/n(P)$ for every child $P_i$ of every cell $P$ with $\operatorname{diam}P>0$.
+
+\begin{quote}
+\textbf{Theorem.} Let $0<s<d$, $A\ge1$ and $0<c_1\le1$. There are $n_0$ and $C$, depending only on $d,s,A,c_1$, with the following
+property. Let $E$ have an $(n_0,c_1)$-branching structure, and let $\mu$ be a finite non-atomic $A$-balanced measure on $E$ such that
+$R^s_\mu$ is bounded on $L^2(\mu)$, with norm $\|R^s_\mu\|$ (the supremum of the norms of the truncations). Then
+\[
+\mathcal W(\mu,Q)\le C\|R^s_\mu\|^2\mu(Q)\quad\text{for every cube }Q.
+\]
+Moreover, $\mu(B(x,r))=o(r^s)$ as $r\to0$ for $\mu$-a.e.\ $x$,
+and if $\mathcal H^s(\operatorname{supp}\mu)<\infty$, then $\mu=0$.
+\end{quote}
+The displayed inequality is the bound of the conjecture. Since the Wolff energy condition is sufficient for every $s\in(0,d)$, $R^s_\mu$ is
+bounded on $L^2(\mu)$ if and only if $\mathcal W(\mu,Q)\le C\mu(Q)$ for all cubes $Q$, for these measures.
+
+\noindent For integer $s$ the conjectured bound fails, for example, for surface measure on an $s$-plane. Such measures are not in the class: a
+balanced measure is spread in all $d$ directions inside every cell.
+
+\smallskip\noindent\emph{Examples.} Divide a cube of side $\ell$ into $m^d$ equal cubes, put a cube of side $\lambda\ell$,
+$\lambda\le1/(16\sqrt d\,m)$, anywhere in the concentric half-size cube of each of them (independently for all cubes of all generations), and repeat this inside the new cubes, with parameters $m_k\ge2$ and $\lambda_k$ in
+step $k$. The limit set $E$ has a branching structure with $c_1=1/(2\sqrt d)$ and $n=m_k^d$, and the measure $\mu$ that gives equal mass to the
+cubes of each generation is $1$-balanced. If $\lambda_{2j-1}=(j/m_{2j-1}^d)^{1/s}$ and $\lambda_{2j}=(jm_{2j}^d)^{-1/s}$, where $m_k$ is large
+enough depending on $k$, then $0<\mathcal H^s(E)<\infty$, $\mu$ is comparable to $\mathcal H^s|_E$, and its lower $s$-density is zero at every
+point of $E$, so that Vihtil\"a's theorem does not apply. If $\lambda_k=((k+1)/(km_k^d))^{1/s}$, again with $m_k$ large, then $R^s_\mu$ is
+bounded on $L^2(\mu)$.
+
+\smallskip\noindent\emph{Proof in brief.} Put $D(P)=\mu(P)/(\operatorname{diam}P)^s$. For $x$ in the child $P(x)$ of $P$ let
+$T_P(x)=\int_{P\setminus P(x)}\frac{x-y}{|x-y|^{s+1}}\,d\mu(y)$, and let $T_P=0$ outside $P$.
+\begin{itemize}[nosep,leftmargin=1.5em]
+\item \emph{Truncations.} The truncation of $R^s\mu$ at the level $t$ differs from the sum of $T_P$ over the cells with
+$\operatorname{diam}P>t$ by at most $C\sup_PD(P)$, and $D(P)\le C\|R^s_\mu\|$ by a theorem of David on the growth of $\mu$.
+\item \emph{Growth inside a cell.} Because of the gaps and of the balance condition, $\mu$ has $d$-dimensional growth inside $P$ down to the
+scale $n^{-1/d}\operatorname{diam}P$ of the gaps. Hence $|T_P|\le CD(P)$. The children are not larger than the gaps, and $s<d$; so $T_P$
+oscillates on each child by at most $\omega(n(P))D(P)$, where $\omega(n)\to0$ as $n\to\infty$.
+\item \emph{Different cells.} By antisymmetry $\int_QT_Q\,d\mu=0$. So for a cell $Q\subset P$ that lies $j\ge1$ generations below $P$,
+\[
+\Bigl|\int\langle T_P,T_Q\rangle\,d\mu\Bigr|\le C2^{-j}\omega(n(P))D(P)D(Q)\mu(Q),
+\]
+and the sum over all pairs is at most $C\sup_{n\ge n_0}\omega(n)\sum_PD(P)^2\mu(P)$.
+\item \emph{One cell.} By the growth inside $P$, slabs of width $w\operatorname{diam}P$ contain at most a quarter of the mass of $P$ if $w$
+is a small constant and $n(P)\ge n_1$. So a hyperplane divides $P$ into two parts, and each part has a quarter of the mass of $P$ at distance at least
+$\frac w2\operatorname{diam}P$ from the hyperplane. By antisymmetry, the integral over one part of the normal component of $T_P$
+contains only the interaction with the other part, which has a constant sign. This gives
+$\|T_P\|_{L^2(\mu)}^2\ge\kappa D(P)^2\mu(P)$ with $\kappa$ depending only on $d,A,c_1$. (Compare \cite[Lemma~3.7]{GPT06}.) A second proof tests $T_P$
+against $x-x_P$, $x_P\in P$: by symmetrization the integral of $T_P\cdot(x-x_P)$ is $\frac12\iint|x-y|^{1-s}\,d\mu\,d\mu$ over the pairs in different children.
+\item For $n_0$ large the interactions between different cells are absorbed, and $\sum_{P'\subset P}D(P')^2\mu(P')\le C\|R^s_\mu\|^2\mu(P)$ for
+every cell $P$. This sum controls the Wolff energy of the cells; a stopping-time argument (Carleson embedding) gives the bound for all cubes.
+\end{itemize}
+\noindent Full proofs: \texttt{targets/riesz-wolff-separated/constructor\_A.md}, \texttt{audit\_hostile\_A.md} (Section~5) and \texttt{blind\_reconstruction\_A.md}.
+
+\smallskip\noindent\emph{Novelty and credit.} For $s\in(0,1)$ and $s\in(d-1,d)$ the bound is known for all measures
+\cite{MPV05,JNRT20}. For $s=1$ and $s=d-1$ it follows for our class from the theory of general measures, by Menger curvature and by
+\cite[Theorem~1.2]{DT26}, because in every cell a balanced measure is far from all lines and hyperplanes. For $1<s<d-1$, estimates of
+$\|R^s\mu\|_{L^2(\mu)}$ from below by the densities of the cells were known for natural measures on symmetric Cantor sets: Mateu--Tolsa
+\cite{MT04} (non-increasing densities), Tolsa \cite{Tol11}, Eiderman--Volberg \cite{EV11}; for randomly displaced cubes such an estimate
+holds with positive probability \cite[\S8 of the arXiv version]{ENV10}. Irregular positions were treated by Garnett--Prat--Tolsa \cite{GPT06} for $s=d-1$
+(bilipschitz images of symmetric sets, natural measure, non-increasing densities), and arbitrary measures on uniformly disconnected sets by
+Reguera--Tolsa \cite{RT16} for $d-1<s<d$. For $1<s<d-1$ we found no result for arbitrary positions of the children or for unequal masses, and in
+this range the theorem is new as far as we can tell. (Tolsa \cite[\S6]{Tol11} asked about Cantor sets with different ratios in the same
+generation, and noted that the homogeneity of the set is essential in his proof.) The method is not new. The almost orthogonality of different generations goes back to \cite{MT04}; that it holds with a small constant, for every $s<d$,
+when the cells are much smaller than the gaps is \cite[Lemma~4.2]{EV11} for symmetric sets; extremal points are used in \cite{GPT06}. What we
+add is that many well-spread children suffice for this, and that the bound for one cell needs no symmetry. The growth of $\mu$ is due to David
+\cite[Part~III, Proposition~1.4]{Dav91}.
+
+\smallskip\noindent\emph{What remains.} The class is special: inside a cell the measure looks $d$-dimensional down to the scale of the gaps,
+and therefore the generations decouple. The difficulties of the general problem for $1<s<d-1$, the lack of a maximum principle and of a
+classification of reflectionless measures, do not appear. For non-integer $s\in(1,d-1)$ the following remain open: sets with few children
+per cell (already the non-homogeneous corner Cantor sets of \cite[\S6]{Tol11}); measures that concentrate on few children; the capacity form of
+the conjecture for the sets $E$ of our class, because the measures in the definition of $\gamma_{s,+}(E)$ need not be balanced; and general
+measures.
+
+\smallskip
+\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+
+\noindent Audit record: \texttt{targets/riesz-wolff-separated/AUDIT.md}.
 
 {\small
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
@@ -99,6 +190,10 @@ No progress yet.
 \bibitem{Tol11} X.~Tolsa, \emph{Calder\'on--Zygmund capacities and Wolff potentials on Cantor sets}, J.\ Geom.\ Anal.\ \textbf{21} (2011), no.~1, 195--223.
 \bibitem{EV11} V.~Eiderman, A.~Volberg, \emph{$L^2$-norm and estimates from below for Riesz transforms on Cantor sets}, Indiana Univ.\ Math.\ J.\ \textbf{60} (2011), no.~4, 1077--1112.
 \bibitem{Vih96} M.~Vihtil\"a, \emph{The boundedness of Riesz $s$-transforms of measures in $\R^n$}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{124} (1996), no.~12, 3797--3804.
+\bibitem{MT04} J.~Mateu, X.~Tolsa, \emph{Riesz transforms and harmonic $\mathrm{Lip}_1$-capacity in Cantor sets}, Proc.\ London Math.\ Soc.\ (3) \textbf{89} (2004), no.~3, 676--696. DOI~10.1112/S0024611504014790.
+\bibitem{GPT06} J.~Garnett, L.~Prat, X.~Tolsa, \emph{Lipschitz harmonic capacity and bilipschitz images of Cantor sets}, Math.\ Res.\ Lett.\ \textbf{13} (2006), no.~6, 865--884. DOI~10.4310/MRL.2006.v13.n6.a3.
+\bibitem{DT26} D.~Dabrowski, X.~Tolsa, \emph{The measures with $L^2$-bounded Riesz transform and the Painlev\'e problem}, Mem.\ Amer.\ Math.\ Soc.\ \textbf{321} (2026), no.~1634. DOI~10.1090/memo/1634; arXiv:2402.08615.
+\bibitem{Dav91} G.~David, \emph{Wavelets and singular integrals on curves and surfaces}, Lecture Notes in Math.\ \textbf{1465}, Springer, 1991. DOI~10.1007/BFb0091544.
 \end{thebibliography}
 }
 \end{document}

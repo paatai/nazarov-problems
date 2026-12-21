@@ -11,6 +11,12 @@ Example (ii): psi_j = (2/3)(e_j + e_{j+1}/2)
   max |(G_j,psi_i) - (2/3) delta_ij|: 3.3306690738754696e-16
   max ||G_j||_inf: 2.827736590780188 <= 2 sqrt 2 = 2.8284271247461903
 
+P2 test functions for the pairs of example (iii), t = (1, 1/2)
+  m=    21: ||G||_4 = 1.4678, ||psi^+||_4 = 1.7789, (G,psi^+) = 0.9833, (G,psi^-) = 0.8400
+  m=   100: ||G||_4 = 1.4870, ||psi^+||_4 = 2.5453, (G,psi^+) = 0.9771, (G,psi^-) = 0.9068
+  m=  1000: ||G||_4 = 1.4932, ||psi^+||_4 = 4.4888, (G,psi^+) = 0.9644, (G,psi^-) = 0.9411
+  m= 10000: ||G||_4 = 1.4944, ||psi^+||_4 = 7.9756, (G,psi^+) = 0.9583, (G,psi^-) = 0.9507
+
 Conference-matrix system: worst ||w||_2 over random blocks (the proof needs <= 4 for 4n^2 <= N-1)
   N=102 n= 1: worst ||w||_2 = 1.414
   N=102 n= 2: worst ||w||_2 = 1.421
@@ -18,3 +24,8 @@ Conference-matrix system: worst ||w||_2 over random blocks (the proof needs <= 4
   N=102 n= 5: worst ||w||_2 = 1.456
   N=102 n=10: worst ||w||_2 = 1.521
   N=102 n=20: worst ||w||_2 = 1.750
+
+Small conference-matrix system, N = 6, block B = {0,1}, V = psi_0 + (combination outside B)
+  m=   100: Gram error 7.3e-14, min ||psi_j||_1 = 0.6326, ||V||_2 = 1.5811, ||V||_1.5 = 0.7045, ||V||_1 = 0.1652
+  m=  1000: Gram error 4.6e-13, min ||psi_j||_1 = 0.5925, ||V||_2 = 1.5811, ||V||_1.5 = 0.4806, ||V||_1 = 0.0525
+  m= 10000: Gram error 3.3e-12, min ||psi_j||_1 = 0.5799, ||V||_2 = 1.5811, ||V||_1.5 = 0.3276, ||V||_1 = 0.0166

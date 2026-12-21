@@ -72,24 +72,24 @@ for d, s, ms in ((3, 1.5, (3, 3, 2)), (3, 1.5, (2, 3, 3)), (3, 2.0, (3, 3, 2)), 
         diag = np.trace(G); S2 = G.sum()
         print(f'  d={d} s={s} m={ms} A={A:.0f} jitter={jit}: points={len(X)}  sum||T_P||^2/E={diag/E.sum():.3f}  cross/diag={(S2-diag)/diag:+.3f}  ||S||^2/E={S2/E.sum():.3f}  by level ||T_k||^2/E_k={np.round(np.diag(G)/E,2)}', flush=True)
 
-print('(2) Lemma 4 for Q = child of P: max over children of the oscillation of T_P on the child, divided by D(P); omega(n)')
+print('(2) Lemma 4 for Q = child of P: mean and max over children of the oscillation of T_P on a ball of radius c_1/(4m) around the child, divided by D(P)')
 def omega(n, d, s):
     h = 1.0 if s+1 < d-1e-12 else (1+np.log(n) if abs(s+1-d) < 1e-12 else n**((s+1-d)/d))
     return n**(-1/d)*h
 for d, s in ((3, 1.5), (3, 2.0), (3, 2.5), (4, 2.0)):
     out = []
-    for m in ((2, 3, 4, 6, 8, 10) if d == 3 else (2, 3, 4, 5, 6)):
-        rng = np.random.default_rng(m); n = m**d
-        c = grid_children(m, d, rng, 0.8); w = rng.uniform(0, 3, n); w = np.minimum(w/w.sum(), 3/n); w /= w.sum()
-        D = 1/diam(c)**s; rad = 0.5*0.2*0.5/m   # (B2): child diameter <= half of the separation (0.2/m)
-        osc = 0.0
-        for i in rng.permutation(n)[:60]:
+    for m in ((3, 5, 8, 12, 16, 22) if d == 3 else (3, 4, 6, 8, 10)):
+        rng = np.random.default_rng(m); n = m**d; jit = 0.3
+        c = grid_children(m, d, rng, jit); w = rng.uniform(0, 3, n); w = np.minimum(w/w.sum(), 3/n); w /= w.sum()
+        D = 1/diam(c)**s; rad = 0.25*(1-jit)/m   # (B2): child diameter <= half of the separation (1-jitter)/m
+        osc = []
+        for i in rng.permutation(n)[:150]:
             y = np.delete(c, i, 0); wy = np.delete(w, i)
             pts = c[i]+rad*np.vstack([np.eye(d), -np.eye(d)])
             v = np.array([((p-y)*((((p-y)**2).sum(1))**(-(s+1)/2)*wy)[:, None]).sum(0) for p in pts])
-            osc = max(osc, np.sqrt(((v[:, None]-v[None])**2).sum(-1)).max())
-        out.append((n, osc/D, osc/D/omega(n, d, s)))
-    print(f'  d={d} s={s}: '+'  '.join(f'n={n}: {o:.3f} (/omega {q:.2f})' for n, o, q in out), flush=True)
+            osc.append(np.sqrt(((v[:, None]-v[None])**2).sum(-1)).max()/D)
+        out.append((n, np.mean(osc), np.max(osc), np.max(osc)/omega(n, d, s)))
+    print(f'  d={d} s={s}: '+'  '.join(f'n={n}: mean {a:.3f} max {b:.3f} (max/omega {q:.2f})' for n, a, b, q in out), flush=True)
 
 print('(3) Lemma 3: ||T_P||^2/(D^2 mu) for one cell; irregular shapes; half-space lower bound')
 for d, s in ((3, 1.5), (3, 2.0), (4, 2.0), (3, 2.9), (3, 0.2)):
@@ -110,10 +110,10 @@ for d, s in ((3, 1.5), (3, 2.0), (4, 2.0), (3, 2.9), (3, 0.2)):
             e = e/np.linalg.norm(e); pr = c@e; o = np.argsort(pr); t = pr[o][np.searchsorted(np.cumsum(w[o]), 0.5)]
             up = pr > t; mu2 = w[up].sum()
             I = (w[up]*(F[up]@e)).sum()                                      # = int_{E2} <T_P,e> dmu, only pairs across the hyperplane count
-            J = sum(w[i]*w[j]*(pr[i]-pr[j])*r2[i, j]**(-(s+1)/2) for i in np.where(up)[0][::7] for j in np.where(~up)[0][::7])*49
+            J = (w[up][:, None]*w[~up][None]*(pr[up][:, None]-pr[~up][None])*r2[np.ix_(up, ~up)]**(-(s+1)/2)).sum()
             best = max(best, I**2/mu2*dm**(2*s))
         res.append((val, best, J/I))
-    print(f'  d={d} s={s}: '+'  '.join(f'{v:.2f}>={b:.2f}' for v, b, _ in res)+f'   (check of the antisymmetry identity, subsampled ratio {np.mean([r for _,_,r in res]):.2f})', flush=True)
+    print(f'  d={d} s={s}: '+'  '.join(f'{v:.2f}>={b:.2f}' for v, b, _ in res)+f'   (antisymmetry identity: max |ratio-1| = {max(abs(r-1) for _,_,r in res):.1e})', flush=True)
 
 print('(4) example (b): d=3, s=1.5')
 d, s = 3, 1.5; l = 1.0; mu = 1.0; ok = True; rows = []
@@ -127,3 +127,24 @@ for k in range(1, 13):
 print('  theta_k:', np.round(rows, 4), ' size conditions hold:', bool(ok))
 print('  diameter of a grid cell / side for small m (claim "l_k <= diam P" fails when < 1):',
       {(d_, m_): round(np.sqrt(d_)*(1-1/m_-1/(16*np.sqrt(d_)*m_)), 3) for d_ in (1, 2, 3) for m_ in (2, 3, 10, 50)})
+
+print('(5) supplement S1 (no dilation): sum_P (nu(P)/diam^s)^2 nu(P) <= (3/2) K mu(F) for nu = chi_F mu, K = packing constant; random cubes F')
+d, s = 2, 1.3; worst = 0
+for seed in range(4):
+    rng = np.random.default_rng(seed); X, M, lab = build((3, 3, 3), d, s, rng, 0.7, 3.0); L = len(lab)-1
+    cells = []                                                                 # (level, index set, diam)
+    for k in range(L):
+        for u in range(lab[k].max()+1):
+            idx = np.where(lab[k] == u)[0]; cells.append((k, idx, diam(X[idx])))
+    al = np.array([(M[i].sum()/dm**s)**2*M[i].sum() for _, i, dm in cells])
+    first = np.array([i[0] for _, i, _ in cells]); K = 0
+    for (k, i, dm) in cells:
+        inside = np.array([kk >= k and lab[k][f] == lab[k][i[0]] for (kk, _, _), f in zip(cells, first)])
+        K = max(K, al[inside].sum()/M[i].sum())
+    for _ in range(400):
+        q = X[rng.integers(len(X))]+rng.normal(size=d)*0.02; h = 10**rng.uniform(-3, 0)
+        F = (np.abs(X-q) <= h/2).all(1)
+        if not F.any(): continue
+        nu = M*F; lhs = sum((nu[i].sum()/dm**s)**2*nu[i].sum() for _, i, dm in cells)
+        worst = max(worst, lhs/(1.5*K*nu.sum()))
+print(f'  max of lhs/((3/2) K mu(F)) over 1600 random cubes: {worst:.3f}')

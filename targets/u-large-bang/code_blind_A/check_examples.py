@@ -96,7 +96,52 @@ def conference_blocks(q=101, trials=300, seed=0):
         print(f"  N={N} n={n:2d}: worst ||w||_2 = {worst:.3f}")
 
 
+def p2_test_functions():
+    """G = P_Lambda(t_1 sign psi^+ + t_2 sign psi^-) for example (iii): L^4 norm bounded, coefficients not small."""
+    print("\nP2 test functions for the pairs of example (iii), t = (1, 1/2)")
+    for m, N in ((21, 400), (100, 1600), (1000, 6400), (10000, 102400)):
+        M = 2 ** 20
+        x = grid(M)
+        phi, _ = fejer_normalised(m, x)
+        pp = np.cos(N * x) + np.sin(N * x) * phi
+        pm = np.cos(N * x) - np.sin(N * x) * phi
+        h = np.sign(pp) + 0.5 * np.sign(pm)
+        c = np.fft.fft(h)
+        k = np.abs(np.fft.fftfreq(M, 1 / M))
+        c[(k < N - m) | (k > N + m)] = 0
+        G = np.fft.ifft(c).real
+        print(f"  m={m:6d}: ||G||_4 = {nrm(G,4):.4f}, ||psi^+||_4 = {nrm(pp,4):.4f}, "
+              f"(G,psi^+) = {np.mean(G*pp):.4f}, (G,psi^-) = {np.mean(G*pm):.4f}")
+
+
+def conference_small():
+    """N = 6: orthonormal system psi_j = u_j + v_j; for a block B = {j,k} the function V = sum w_k psi_k
+    contains no flat part, so the L^q distance (q < 2) to the functions outside B tends to 0."""
+    print("\nSmall conference-matrix system, N = 6, block B = {0,1}, V = psi_0 + (combination outside B)")
+    N = 6
+    Pi = 0.5 * (np.eye(N) + conference_matrix(5) / np.sqrt(5))
+    lam, vec = np.linalg.eigh(Pi)
+    E, E1 = vec[:, lam < 0.5], vec[:, lam > 0.5]
+    B = [0, 1]
+    z = np.zeros(N)
+    z[B] = np.linalg.solve(Pi[np.ix_(B, B)], [1.0, 0.0])
+    w = Pi @ z
+    for m in (100, 1000, 10000):
+        M = 2 ** 20
+        x = grid(M)
+        phi, _ = fejer_normalised(m, x)
+        f = np.array([np.sqrt(2) * np.cos(5 ** l * x) for l in (1, 2, 3)])
+        g = np.array([np.sqrt(2) * np.cos(r * x) * phi for r in (30000, 60000, 90000)])
+        psi = E @ f + E1 @ g
+        V = w @ psi
+        gram_err = np.abs(psi @ psi.T / M - np.eye(N)).max()
+        print(f"  m={m:6d}: Gram error {gram_err:.1e}, min ||psi_j||_1 = {min(nrm(p,1) for p in psi):.4f}, "
+              f"||V||_2 = {nrm(V,2):.4f}, ||V||_1.5 = {nrm(V,1.5):.4f}, ||V||_1 = {nrm(V,1):.4f}")
+
+
 if __name__ == "__main__":
     example_i_iii()
     example_ii()
+    p2_test_functions()
     conference_blocks()
+    conference_small()

@@ -930,8 +930,20 @@ problems:
   year: 2008
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (modest): for compact sets E with a Cantor-type cell structure in which every cell has at least n_0 well separated children, at arbitrary positions, and for measures that give every child at most a constant times its equal share, boundedness of the s-Riesz transform in L²(μ) implies the Wolff energy bound of the conjecture for every cube, for every 0 < s < d, integer or not. So for these measures the boundedness of the Riesz transform is equivalent to the Wolff energy condition, also in the open range 1 < s < d − 1. The class is special: inside a cell the measure looks d-dimensional down to the scale of the gaps, so different generations decouple. For 1 < s < d − 1 the result is new as far as we can tell (outside this range it is contained in known theorems; symmetric Cantor sets were treated by Mateu–Tolsa, Tolsa and Eiderman–Volberg). Open: sets with few children per cell, the capacity form for these sets, and general measures'
   openness_file: catalog/openness/B_riesz.md
+  target: riesz-wolff-separated
+  progress: partial
+  result: partial
+  short_title: 'The Mateu–Prat–Verdera conjecture for measures on Cantor-type sets with large branching, every 0 < s < d'
+  keywords:
+  - Riesz transforms
+  - Wolff energy
+  - Cantor sets
+  - non-integer dimension
+  - Riesz capacities
+  - almost orthogonality
+  recorded: '2026-12-21 15:58 PT'
 - id: N042
   slug: is-the-pivotal-condition-necessary-for-two-weigh
   title: Is the pivotal condition necessary for two-weight boundedness of the Hilbert transform?
@@ -999,8 +1011,20 @@ problems:
   year: 2011
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (modest): for compact sets E with a Cantor-type cell structure in which every cell has at least n_0 well separated children, at arbitrary positions, and for measures that give every child at most a constant times its equal share, boundedness of the s-Riesz transform in L²(μ) implies the Wolff energy bound of the conjecture for every cube, for every 0 < s < d, integer or not. Consequently such a measure has zero s-dimensional density almost everywhere, and it is zero if its support has finite s-dimensional Hausdorff measure. So on these sets the s-Riesz transform of a nonzero s-dimensional measure is unbounded, also for 1 < s < d − 1 and also when the lower density vanishes at every point. New for 1 < s < d − 1 as far as we can tell, for arbitrary positions of the children and unequal masses. Open: general measures with vanishing lower density, already on non-symmetric Cantor-type sets with few children per cell'
   openness_file: catalog/openness/B_riesz.md
+  target: riesz-wolff-separated
+  progress: partial
+  result: partial
+  short_title: 'The s-Riesz transform of s-dimensional measures on Cantor-type sets with large branching is unbounded'
+  keywords:
+  - Riesz transforms
+  - Hausdorff measure
+  - Cantor sets
+  - non-integer dimension
+  - Wolff energy
+  - density of measures
+  recorded: '2026-12-21 15:58 PT'
 - id: N046
   slug: david-semmes-problem-in-codimension-1-ad-regular
   title: David–Semmes problem in codimension > 1 (AD-regular case)
@@ -3364,9 +3388,20 @@ problems:
   year: 1997
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the space U(𝕋) of functions with uniformly bounded partial sums is large, in the sense of the coefficient problem, for two classes of real Bessel systems with ∫|ψ_j| ≥ β: systems whose spectra lie in disjoint symmetric blocks, each a union of boundedly many intervals, with a bounded number of arbitrary functions per block (not orthogonal, almost parallel, unbounded in L^p for p > 2 are allowed); and systems that are uniformly minimal in L^q for some q < 2. Both follow from a general criterion with test functions that are bounded in L^p, p > 2. New as far as we can tell. Open: general Bessel systems, that is, a bound that does not depend on the number of functions per block; Bang''s argument for the unit ball of U is reduced to one non-degeneracy statement'
   openness_file: catalog/openness/E1_uncertainty.md
-  target: u-large-bessel
+  target: u-large-bang
+  progress: partial
+  result: partial
+  short_title: 'U(𝕋) is large for systems with boundedly many functions per spectral block and for uniformly minimal systems'
+  keywords:
+  - coefficient problem
+  - Bang solution
+  - Bessel systems
+  - uniformly convergent Fourier series
+  - uniform minimality
+  - large spaces
+  recorded: '2026-12-21 15:58 PT'
 - id: N140
   slug: is-h-large-in-h
   title: Is H^∞(𝔻) large in H²(𝔻)?

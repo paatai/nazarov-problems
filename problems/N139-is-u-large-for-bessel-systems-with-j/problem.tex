@@ -26,7 +26,7 @@
 \noindent\textbf{Area:} Uncertainty principles, exponential sums and quasianalyticity (topic: coefficient problems and plank-type arguments).\\
 \textbf{Source:} F.~L.~Nazarov, \emph{The Bang solution of the coefficient problem}, Algebra i Analiz \textbf{9} (1997), no.~2, 272--287 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{9} (1998), no.~2, 407--419; no arXiv version \cite{N97}. Part~3, subsection ``How about $U(\T)$?'', and Part~5, ``Concluding remarks (written a year later)''.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- $U(\T)$ is large with respect to all systems of real functions $\psi_j$ with $\|\psi_j\|_2\le1$ and $\int_\T|\psi_j|\,d\mu\ge\beta$ whose spectra lie in pairwise disjoint frequency blocks (symmetric unions of at most $K$ intervals), with at most $n$ functions in each block, and with respect to all real Bessel systems that are uniformly minimal in $L^q(\T)$ for some $q<2$. The question for all Bessel systems remains open, also for finite systems with a bound that depends only on $\beta$ --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -49,15 +49,61 @@ Let real-valued $\psi_j\in L^2(\T)$ satisfy $\|\sum_jc_j\psi_j\|_2\le(\sum_jc_j^
 \begin{itemize}
 \item \textbf{Main theorems of the source} \cite[Parts~2--3]{N97}. Under the same Bessel assumption, $L^p(T)$, $2\le p\le\infty$, is large as soon as $\|\psi_j\|_q\ge\beta$ ($\frac1p+\frac1q=1$), with $\|F\|_p\le(\frac{3\pi}2)^{1-2/p}\beta^{-2}\le5\beta^{-2}$; and $C(T)$ is large when $\int|\psi_j|\ge\beta$ (for topological $T$ with $C(T)$ dense in $L^2(T)$). The proof runs Bang's plank argument with the metric projection onto a ball of $L^\infty$ (truncation).
 \item \textbf{Partial result for $U(\T)$} \cite[Part~3, Proposition]{N97}: if $a_j\in(0,\frac12)$ and $\sum_ja_j^2|\log a_j|^\gamma<\infty$ for some $\gamma>2$, then there is $F\in U(\T)$ with $|(F,\psi_j)|\ge a_j$ for all $j$. Equivalently, for every $(a_j)$ with $\sum a_j^2=1$ one gets $|(F,\psi_j)|\ge a_j/|\log a_j|^{\gamma/2}$. The proof combines the $C(T)$ argument with Kislyakov's correction theorem (as stated in \cite{N97}: if $\|f\|_\infty\le1$ and $\delta\in(0,\frac12)$, there is $g\in U(\T)$ with $\|f-g\|_2\le\delta$ and $\|g\|_U\le C\log\frac1\delta$), whose logarithmic loss produces the factor $|\log a_j|^{\gamma/2}$.
-\item \textbf{Orthonormal bounded systems.} $U(\T)$ is large with respect to any orthonormal system with $\sup_j\|\psi_j\|_\infty<\infty$ \cite[Part~1]{N97} (de Leeuw--Kahane--Katznelson-type random-sign technique).
+\item \textbf{Orthonormal bounded systems.} $U(\T)$ is large with respect to any orthonormal system with $\sup_j\|\psi_j\|_\infty<\infty$ \cite[Part~1]{N97} (de Leeuw--Kahane--Katznelson-type random-sign technique). Kislyakov \cite[Part~II, Theorem~4 and the remark at the end of \S1]{Ki88} proved this for orthonormal systems with $\sup_j\|\psi_j\|_s<\infty$ for some $s>2$.
 \item \textbf{Most recent confirmation of openness.} Verreault's survey of plank theorems \cite{Ver} (\S5.3) discusses Bang's lemma and Nazarov's solution of the coefficient problem but reports no progress on this question. No later work on the coefficient problem for $U(\T)$ was found (openness check of 6 December 2026). Best known: the $|\log a_j|^{\gamma/2}$ loss above.
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+Partial; the question remains open.
+
+\begin{quote}
+\textbf{Theorem 1 (disjoint frequency blocks).} Let $0<\beta\le1$ and let $n,K\ge1$ be integers. Let $\{\psi_j\}$ be a finite or countable system of real functions in $L^2(\T)$ with
+\[
+\|\psi_j\|_2\le1,\qquad \int_\T|\psi_j|\,d\mu\ge\beta ,
+\]
+and let $\Lambda_i=-\Lambda_i\subset\Z$ be pairwise disjoint sets, each of them a union of at most $K$ intervals of $\Z$. Suppose that the spectrum $\{m:\hat\psi_j(m)\ne0\}$ of every $\psi_j$ lies in one of the $\Lambda_i$, and that every $\Lambda_i$ contains the spectra of at most $n$ of the $\psi_j$. Then for all $a_j\ge0$ with $\sum_ja_j^2\le1$ there is a real $F\in U(\T)$ with
+\[
+|(F,\psi_j)|\ge a_j\ \text{ for all }j,\qquad \|F\|_U\le C(\beta,n,K).
+\]
+In particular, $U(\T)$ is large with respect to $\{\psi_j\}$.
+
+An example of such blocks is $\Lambda_i=\{m:N_i\le|m|<N_{i+1}\}$, $0=N_0<N_1<\cdots$ ($K=2$). Functions with spectra in different blocks are orthogonal. The functions in one block are arbitrary: they may be nearly parallel, and they may be unbounded in every $L^p(\T)$ with $p>2$.
+
+\textbf{Theorem 2 (criterion).} Let $p>2$, $M\ge1$ and $0<\kappa\le1$. Let $\{\psi_j\}$ be a finite or countable real system that satisfies the Bessel assumption of the Problem and is divided into groups. Suppose that for every group there is a real function $G\in L^p(\T)$ with $\|G\|_p\le M$, $|(G,\psi_j)|\ge\kappa$ for all $\psi_j$ of this group, and $(G,\psi_j)=0$ for all other $\psi_j$. Then the conclusion of Theorem~1 holds with a constant $C(p,M,\kappa)$. (By the Bessel assumption such a group has at most $M^2/\kappa^2$ elements.)
+
+\textbf{Corollary 3 (uniformly minimal systems).} Let $1<q<2$ and $\rho>0$. Let a real system $\{\psi_j\}$ satisfy the Bessel assumption and
+\[
+\Bigl\|\psi_j-\sum_{k\ne j}c_k\psi_k\Bigr\|_q\ge\rho\qquad\text{for all $j$ and all finitely supported real }(c_k).
+\]
+Then the conclusion of Theorem~1 holds with a constant $C(q,\rho)$. The hypothesis means that there are real functions $G_j$ with $\|G_j\|_{q'}\le1/\rho$, $\frac1q+\frac1{q'}=1$, and $(G_j,\psi_k)=\delta_{jk}$ for all $j,k$.
+
+\textbf{The number of functions in a block.} In Theorem~1 the constant must grow with $n$: for the functions $\psi_j(e^{i\theta})=\sqrt2\cos(N\theta-\pi j/n)$, $1\le j\le n$, and $a_j=n^{-1/2}$, every real $F$ with $|(F,\psi_j)|\ge a_j$ for all $j$ has $\|F\|_2\ge\frac2\pi\sqrt n$ (compare \cite[Part~2, Remark~1]{N97}; the complex function $\sqrt2\,z^N$ is a solution, so the example is special to real $F$). This system satisfies the Bessel assumption only after division by a number of order $\sqrt n$. Under the Bessel assumption no bound independent of $n$ is known, even for one block, and this is the whole question for finite systems. Indeed, let finitely many $\psi_j$ satisfy the assumptions of the Problem. For large $D$ the partial sums $\sigma_j=\sum_{|m|\le D}\hat\psi_j(m)z^m$ satisfy them with $\beta/2$ in place of $\beta$, and their spectra lie in the single block $\{|m|\le D\}$. If $F$ solves the problem for $\{\sigma_j\}$, then $\sum_{|m|\le D}\hat F(m)z^m$ solves it for $\{\psi_j\}$, and its norm in $U(\T)$ is not larger.
+\end{quote}
+
+\emph{Proof in brief.} \emph{Theorem 2.} We may assume that $p\le4$. Let $J_i$ be the groups, $G_i$ their test functions, $n$ the largest number of elements of a group, and $B_i=(\sum_{j\in J_i}a_j^2)^{1/2}$. We construct $F$ with $|(F,\psi_j)|\ge B_i$ for all $i$ and all $j\in J_i$, by the ``minor corrections'' of de Leeuw, Kahane and Katznelson (\cite{LKK77}, \cite[Part~1]{N97}). Suppose that a real $F_k\in U(\T)$ has this property for all groups except those with $i\in I_k$, where $\sum_{i\in I_k}B_i^2\le4^{-k}$; at the start, $F_0=0$.
+\begin{itemize}
+\item[(a)] For every $i\in I_k$ there is one number $s_i\in[0,4nB_i/\kappa]$ with $|(F_k,\psi_j)\pm s_i(G_i,\psi_j)|\ge B_i$ for both signs and all $j\in J_i$. Indeed, for each $j$ the numbers $s\ge0$ for which this fails form an interval of length at most $2B_i/\kappa$.
+\item[(b)] By Khinchine's inequality there are signs $\varepsilon_i$ for which $f=\sum_{i\in I_k}\varepsilon_is_iG_i$ satisfies $\|f\|_p\le C2^{-k}$. The function $F_k+f$ has the required property for all groups, because $G_i$ does not change the coefficients of the other groups.
+\item[(c)] Truncate $f$ at the height $2^{-k}\lambda_k$, $\lambda_k=\lambda_02^{k/2}$, and apply Kislyakov's correction theorem to the bounded part, in the form quoted in Section~\ref{sec:prev} (see also \cite[Theorem~4]{Ki95}). This gives $f=g+h$ with $\|g\|_U\le C2^{-k}\lambda_k\log\lambda_k$ and $\|h\|_2\le C_12^{-k}\lambda_k^{-(p-2)/2}$. Put $c_k=2C_1\lambda_k^{-(p-2)/2}$, which is at most $\frac12$ if $\lambda_0$ is large, and $F_{k+1}=(F_k+g)/(1-c_k)$. If the group $J_i$ fails for $F_{k+1}$, then $|(h,\psi_j)|>c_kB_i$ for some $j\in J_i$. By the Bessel assumption the sum of $B_i^2$ over these groups is at most $c_k^{-2}\|h\|_2^2\le4^{-k-1}$.
+\end{itemize}
+The series $\sum_kc_k$ and $\sum_k2^{-k}\lambda_k\log\lambda_k$ converge. Hence $F_k$ converges in the norm of $U(\T)$, and the limit has the required property. The argument treats infinite systems directly.
+
+\emph{Theorem 1.} Divide all $\psi_j$ by $\sqrt n$; then the Bessel assumption holds. For the functions $\psi_1,\dots,\psi_m$ $(m\le n)$ with spectra in one block $\Lambda$, a suitable combination $h=\frac1m\sum_lu_l\operatorname{sgn}\psi_l$ with $|u_l|\le1$ satisfies $|h|\le1$ and $|(h,\psi_l)|\ge\frac1{2m^2}\int_\T|\psi_l|\,d\mu$ for all $l\le m$; independent random $u_l$, uniform on $[-1,1]$, have this property with probability at least $\frac12$. By M.~Riesz's theorem the projection $G=\sum_{m\in\Lambda}\hat h(m)z^m$ is bounded in $L^4(\T)$ by a constant that depends only on $K$. Moreover $(G,\psi_l)=(h,\psi_l)$ for $l\le m$, and $(G,\psi_j)=0$ for all $\psi_j$ with spectra in other blocks. So Theorem~2 applies with $p=4$. Corollary~3 is the case of groups with one element; the $G_j$ exist by the Hahn--Banach theorem.
+
+\emph{What was known.} For real orthonormal systems with $\sup_j\|\psi_j\|_s<\infty$ for some $s>2$ the largeness of $U(\T)$ is due to Kislyakov \cite[Part~II, Theorem~4 and the remark at the end of \S1]{Ki88}, applied to $X=U(\T)$ (his hypothesis A1 follows from Vinogradov's weak type inequality, see \cite[\S2.5]{Ki95}); this is the case $G_j=\psi_j$ of Corollary~3. His theorem on massive sets \cite[Part~II, Lemma~4 and its Corollary]{Ki88} also gives the following case of Theorem~1, with a complex-valued $F$ and a constant independent of $n$: the blocks are $\pm[\alpha_i,\beta_i]$ with $\alpha_{i+1}\ge B\beta_i$ for some $B>1$, and the functions of each block have a common Fourier coefficient that is bounded away from zero. In the generality stated above, Theorems~1 and~2, and Corollary~3 for systems that are not orthogonal, are new as far as we can tell. The scheme of the proof is the classical one of \cite{LKK77}. Kislyakov \cite{Ki88} combined it with interpolation inequalities; here his correction theorem takes their place. The additions are the test functions $G_i$, which replace the $\psi_j$ in the random sums, and the choice (a) of one number for a whole group. They are needed because in a system that is not orthogonal one can in general not correct one coefficient without influencing the others \cite[Part~1]{N97}.
+
+\emph{What remains open.} The Problem for Bessel systems with unboundedly many functions whose spectra overlap, in particular for general orthonormal systems with $\int_\T|\psi_j|\,d\mu\ge\beta$. Even for finite systems no bound $\|F\|_U\le C(\beta)$ is known.
+
+\smallskip
+\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+
+\noindent Audit record: \texttt{targets/u-large-bang/AUDIT.md}.
 
 \begin{thebibliography}{99}
 \bibitem{N97} F.~L.~Nazarov, \emph{The Bang solution of the coefficient problem}, Algebra i Analiz \textbf{9} (1997), no.~2, 272--287 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{9} (1998), no.~2, 407--419.
 \bibitem{Ver} W.~Verreault, \emph{Plank theorems and their applications: a survey}, Bull.\ Lond.\ Math.\ Soc.\ \textbf{58} (2026), no.~1, e70230 (published online 2025), DOI 10.1112/blms.70230, arXiv:2203.05540.
+\bibitem{Ki88} S.~V.~Kislyakov, \emph{Fourier coefficients of continuous functions and a class of multipliers}, Ann.\ Inst.\ Fourier (Grenoble) \textbf{38} (1988), no.~2, 147--183, DOI 10.5802/aif.1138.
+\bibitem{Ki95} S.~V.~Kisliakov, \emph{A sharp correction theorem}, Studia Math.\ \textbf{113} (1995), no.~2, 177--196, DOI 10.4064/sm-113-2-177-196.
+\bibitem{LKK77} K.~de~Leeuw, Y.~Katznelson, J.-P.~Kahane, \emph{Sur les coefficients de Fourier des fonctions continues}, C.~R.\ Acad.\ Sci.\ Paris S\'er.~A \textbf{285} (1977), 1001--1003.
 \end{thebibliography}
 \end{document}

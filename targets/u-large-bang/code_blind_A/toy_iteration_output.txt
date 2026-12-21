@@ -1,0 +1,22 @@
+Gram error: 6.241889871725498e-13
+max |(G_i,psi_j)| over j outside the block: 1.1467025821997132e-13
+kappa = 0.0804648941975927  max ||G_i||_4 = 1.4801134063244625
+
+truncation level 0.8 * ||Phi||_2
+  step 0: |B_k| = 60, sigma_k = 9.722e-01, ||F_k||_inf = 0.000
+  step 1: |B_k| = 39, sigma_k = 9.363e-01, ||F_k||_inf = 2.564
+  step 2: |B_k| =  8, sigma_k = 1.824e-01, ||F_k||_inf = 10.308
+  step 3: |B_k| =  0, sigma_k = 0.000e+00, ||F_k||_inf = 12.517
+  final min |(F,psi_j)|/a_j = 1.3377637342881892
+
+truncation level 1.2 * ||Phi||_2
+  step 0: |B_k| = 60, sigma_k = 9.644e-01, ||F_k||_inf = 0.000
+  step 1: |B_k| = 28, sigma_k = 2.482e-01, ||F_k||_inf = 3.872
+  step 2: |B_k| =  0, sigma_k = 0.000e+00, ||F_k||_inf = 6.888
+  final min |(F,psi_j)|/a_j = 1.2877776537248813
+
+truncation level 2.0 * ||Phi||_2
+  step 0: |B_k| = 60, sigma_k = 9.650e-01, ||F_k||_inf = 0.000
+  step 1: |B_k| =  1, sigma_k = 2.252e-02, ||F_k||_inf = 6.223
+  step 2: |B_k| =  0, sigma_k = 0.000e+00, ||F_k||_inf = 6.398
+  final min |(F,psi_j)|/a_j = 1.5010497536398522

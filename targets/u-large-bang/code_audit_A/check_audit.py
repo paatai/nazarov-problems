@@ -52,6 +52,31 @@ for L, sep in ((12, False), (4, True)):
     print("(2) E3, %d blocks, separated=%s: |Gram - I| = %.1e, min int|psi| = %.4f, ||psi_+ - psi_-||_1.5: %.3f -> %.3f"
           % (L, sep, np.abs(gram - np.eye(2 * L)).max(), np.mean(np.abs(psi), axis=1).min(), d15[0], d15[-1]))
 
+# ---------------------------------------------------------------- example E1' of the audit (Rudin--Shapiro plus a spike)
+def rudin_shapiro(l):
+    p, q = np.array([1.0]), np.array([1.0])
+    for _ in range(l):
+        p, q = np.concatenate([p, q]), np.concatenate([p, -q])
+    return p
+
+
+print("(2') E1': psi_i = (4 u_i + w_i)/5, blocks +-[2^(i+1), 3*2^i]; int|psi| > 1/7, max|Fourier coeff| -> 0, ||psi||_p -> infinity")
+for i in (1, 4, 8, 12, 14):
+    M, N, K = 2 ** i, 2 ** (i + 1), 2 ** (i - 1)
+    c = np.zeros(Ng, complex)
+    c[N:N + M] = rudin_shapiro(i)
+    u = np.sqrt(2 / M) * (np.fft.ifft(c) * Ng).real
+    w = fejer(K) * np.cos((N + K) * th)
+    w /= np.sqrt(np.mean(w ** 2))
+    psi = (4 * u + w) / 5
+    fc = np.abs(np.fft.fft(psi) / Ng)
+    out = np.ones(Ng, bool)
+    out[N:N + M + 1] = False
+    out[-N - M:-N + 1] = False
+    print("    i = %2d: ||u||_2 = %.4f, max|u| = %.3f, ||psi||_2 = %.3f, int|psi| = %.3f, max coeff = %.4f, outside block %.0e, ||psi||_3 = %.2f, ||psi||_6 = %.2f"
+          % (i, np.sqrt(np.mean(u ** 2)), np.abs(u).max(), np.sqrt(np.mean(psi ** 2)), np.mean(np.abs(psi)), fc.max(), fc[out].max(),
+             np.mean(np.abs(psi) ** 3) ** (1 / 3), np.mean(psi ** 6) ** (1 / 6)))
+
 # ---------------------------------------------------------------- growth in n when (B) is not assumed
 print("(3) psi_j = sqrt2 cos(N theta - pi j/n), a_j = n^(-1/2): least ||F||_2 of a real F, divided by sqrt(n)")
 for n in (4, 16, 64, 256, 1024):
