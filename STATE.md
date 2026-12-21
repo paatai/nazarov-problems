@@ -82,7 +82,7 @@ Status at 2026-12-21 02:58 PT:
     - N196, the tricosm and hexacosm groups (bc-4d58070e, `targets/fiid-matchings/constructor_D.md`): constructor D DONE
       03:27 PT — Theorem A (Borel, hence FIID, perfect matchings for S = {t^{±1}, e₁^{±1}}, both groups), Theorems B, B″, D–D″,
       Corollaries C, C′, D‴ (every S ∋ t^{±2}), F (automorphisms); open: missing lemma O2. Hostile audit D bc-58f728db and blind D
-      (level 1, claims W1–W8) bc-10b05b70 launched about 03:44 PT;
+      (level 1, claims W1–W8) bc-10b05b70 launched about 03:37 PT;
     - N116 constructor G (bc-6be64b4e) done (2026-12-21 02:24 PT): PARTIAL, (H_F) neither proved nor refuted. The obstruction is
       Lemma M (high-frequency Galerkin stabilisation over the iterate set, equivalent to (H_F) given (Fin)). G0 repairs
       the ε₀ of the unaudited F3 (strip norm, via three-lines). No audit, no sheet change; N116 attack paused (Stokes risk).
@@ -111,7 +111,7 @@ Status at 2026-12-21 02:58 PT:
     launched 2026-12-21 02:57 PT; the sheet keeps "paper final (revision 1)" until both pass. Both PASS WITH FIXES (03:2x PT; three
     one-line required fixes). Revision 2.1 (bc-807e24b9) DONE 03:29 PT, committed 22ebdbca (main.tex md5 605a47b3…, main.pdf md5
     1164abab…, 25 pp.): all three required fixes and the optional wording/citation items; audit 4's O1, O2 (new claims) not
-    adopted. Confirmation of revision 2.1 requested from paper audits 3 and 4 (about 03:40 PT).
+    adopted. Confirmation of revision 2.1 requested from paper audits 3 and 4 (about 03:36 PT).
   - Leja paper revision 3.4 DONE 2026-12-21 02:58 PT (bc-4e2592b0; commit cad35b78): acknowledgments only, per ROLES.md lines 7–9; no
     mathematical change; 20 pp.; main.pdf md5 86b530b1…; FINAL.
   - Seventh-pass planning (bc-fe9b5e00, launched 2026-12-21 02:00 PT): writes `targets/SEVENTH_PASS_CANDIDATES.md` (transplants of
