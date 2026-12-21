@@ -90,7 +90,8 @@ Status at 2026-12-21 02:58 PT:
     - rank 1, N094: Kostlan on S^m, m ≥ 2, Var N(f_n) ≥ c_m n^{m/2} (matching the verified upper bound), by independent
       Gershgorin bumps, a Hoeffding projection and a big-bump lemma (bc-3bdd1a35, `targets/kostlan-variance-lower/`):
       constructor A DONE 03:26 PT, claims PROVED (Theorems 1–3, Proposition 4); hostile audit A bc-bcece81a and blind A
-      (level 1) bc-e62fdc82 launched about 03:32 PT;
+      (level 1) bc-e62fdc82 launched about 03:32 PT. Hostile audit A FINAL 04:15 PT: Theorems 1, 2 VALID; Theorem 3,
+      Proposition 4 VALID WITH FIX F2; minor fixes F1–F4 + R1–R3 sent to the constructor for version 2 (04:16 PT); blind A running;
     - rank 4, N196: two-ended Γ with |Δ| even and non-bipartite Cay(Γ,S), gcd(P) = 1, range one first (bc-7815b580,
       `targets/fiid-matchings/constructor_E.md`): constructor E DONE 03:49 PT, PROVED — Theorem 9 (P cofinite iff |Δ| even and
       some π(s) even; P ⊆ 2ℤ otherwise), Corollary 10 (range one), Corollary 11 (two-ended groups: FIID perfect matching iff
