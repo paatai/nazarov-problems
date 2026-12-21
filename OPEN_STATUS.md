@@ -8,7 +8,7 @@ Compiled by `scripts/build_open_status.py` from `catalog/openness/*.md`.
 Counts: STILL OPEN: 112, PARTIALLY SOLVED: 45, UNCLEAR: 47, SOLVED: 52 (total 256).
 
 The column "Our progress" is not a literature verdict: it lists our verified attacks (hostile audit and blind reconstruction,
-recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 124 catalogued problems have one. Details are in the problem sheets.
+recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 125 catalogued problems have one. Details are in the problem sheets.
 
 ## Summary
 
@@ -178,7 +178,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 124 catalogu
 | P017 | (note; no catalogued question): open remarks in the 1995 preprint of the complete Turán lemma on 𝕋 | UNCLEAR | — |
 | P018-Q2 | is solvability of the (interpreted) Bellman equation necessary or sufficient? | UNCLEAR | — |
 | P022-Q1 | Bounding the Bang degree by the degree or by the Bernstein degree | UNCLEAR | N143: answered |
-| P022-Q2 | Calculus of the Bang degree | UNCLEAR | — |
+| P022-Q2 | Calculus of the Bang degree | UNCLEAR | N144: partial |
 | P022-Q3 | Invariance of the Bang degree under real-analytic diffeomorphisms | UNCLEAR | N145: partial |
 | P024-Q1 | operators that almost intertwine two singular unitary operators | UNCLEAR | — |
 | P026-Q2 | Disc version with capacity | UNCLEAR | N147: partial |
@@ -1401,6 +1401,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 124 catalogu
 - Searches done (all 2026-12-06): as for P022-Q1.
 - Attack assessment: precision=vague; tractability in a 2-day intense effort=low; key difficulty=cancellation makes sums and derivatives uncontrollable without lower bounds on norms;
   suggested angle=formulate the calculus for normalized quantities (e.g. relative to ‖f‖_{[0,1]}), where the Remez-type inequality of P022 (Theorem B) controls cancellation.
+- Our progress (verified, from `problems.yaml`): N144 — partial; see [sheet](problems/N144-calculus-of-the-bang-degree/problem.pdf), `targets/bang-degree/AUDIT.md`.
 
 ### P022-Q3: Invariance of the Bang degree under real-analytic diffeomorphisms
 - Statement: For a real-analytic diffeomorphism φ of [0, 1], is 𝔫_{f∘φ} ≤ C(φ)𝔫_f + C′(φ), with f∘φ taken in a suitably modified Denjoy–Carleman class?

@@ -139,3 +139,33 @@ from the brief `blind_statements_A.md` (claims B1–B10). Its reading stayed wit
 - The product rule passes the hostile audit (with F1), but the blind reconstructs it only in the Cauchy class, or with the
   ceiling degree, and disputes NSV's proof of Theorem B for the floor degree.
 - The hostile auditor (bc-c4c28f54) was asked to adjudicate. N144 is recorded after the adjudication.
+
+## Adjudication of blind A on B10(a) by the hostile auditor (2026-12-21 01:27 PT)
+File: `audit_hostile_A.md`, section "Adjudication of blind A on B10(a)" (md5 ba0b15be17ff7b13a6ec593562c5427a, 635 lines);
+script `code_audit_A/check_adjudication_b10.py` with output.
+- **The blind's point is correct.** NSV's proof of Theorem B (Claim 4.10, via Corollary 2.3) treats log(1/‖f‖) as an
+  integer. The intermediate bound min B_f > e^{−𝔫_f−1} fails for A ≡ 1/e, f = 0.99e^{−2}(1 + x + x²/2) (𝔫_f = 1). The
+  printed proof gives Theorem B for the ceiling degree 𝔫^⌈⌉_f = N_A(e^{−⌈L_f⌉}) (Rainer's normalization), for every integer
+  exponent parameter n ≥ max(𝔫^⌈⌉_f, 1). The auditor reports the same issue in the proof of Theorem A; the blind did not
+  examine Theorem A.
+- The earlier fix F1 does not survive.
+- **Revised verdicts on Proposition 5.4:**
+  - as stated (floor degree, constant depending only on γ): INVALID as proved; the statement is open;
+  - ceiling form: VALID WITH FIXES (F1′);
+  - Cauchy-class bullet: VALID WITH FIXES (F5: C_1 → 13C_1);
+  - j log(j+e) bullet: VALID (through a new comparison constant K_A).
+
+## Coordinator verdict on N144 (2026-12-21 01:30 PT)
+**N144: VERIFIED (partial) — red → half.**
+- Recorded, because both checks pass it:
+  - the derivative rule (B10(b));
+  - the product rule fg ∈ C_{2A}, 𝔫^{(2A)}_{fg} ≤ N_A^{(2e)}(e^{−C_γ(𝔫^⌈⌉_f+𝔫^⌈⌉_g+1)}) in every regular class (the
+    blind's (a′) and the hostile's F1′);
+  - the linear rule with the floor degree in the Cauchy classes (C = 13C_1, in both checks).
+- Not recorded, because only the hostile audit checked them:
+  - the K_A comparison and the j log(j+e) bullet;
+  - the variant in the class (1 + 1/j)A.
+- Open, as stated on the sheet: the floor-degree product rule in general regular classes with a constant depending only on
+  γ. The two degrees are not comparable uniformly over regular classes (the blind's example).
+- The N143 sheet's remark on Theorem B is replaced by the adjudicated wording. The Theorem A point is attributed to one
+  check only. N145 gets a pointer to it; no N145 result uses Theorem A or B.

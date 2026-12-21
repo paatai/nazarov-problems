@@ -3383,7 +3383,18 @@ problems:
   year: 2002
   literature_status: UNCLEAR
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: derivative rule (if f vanishes somewhere, f′/A(1) has Bang degree ≤ N_A(e^{−(𝔫_f+2+log⁺A(1))}) − 1 in the shifted class); product rule fg ∈ C_{2A} with 𝔫^{(2A)}_{fg} ≤ N_A^{(2e)}(e^{−C_γ(𝔫_f+𝔫_g+1)}) in every regular class for the Bang degree computed from ⌈log(1/‖f‖)⌉, and for 𝔫_f itself (linear, uniformly in r) in the Cauchy classes. Open: the floor-normalized product rule in general regular classes (needs NSV Theorem B in its stated normalization for 𝔫_f ≥ 1); sums and quotients'
+  progress: partial
+  result: partial
+  target: bang-degree
+  short_title: Product and derivative rules for the Bang degree
+  keywords:
+  - Bang degree
+  - Denjoy-Carleman classes
+  - Remez inequality
+  - product rule
+  - quasianalytic functions
+  recorded: '2026-12-21 01:30 PT'
   openness_file: catalog/openness/E1_uncertainty.md
   status_refs:
   - label: A. Rainer, arXiv preprint (2026) — shift rule for Bang degrees of derivatives (bookkeeping only; no bound in terms of the Bang degree of f)

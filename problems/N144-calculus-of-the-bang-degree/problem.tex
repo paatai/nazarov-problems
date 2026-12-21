@@ -25,7 +25,9 @@
 \noindent\textbf{Area:} Uncertainty principles, exponential sums and quasianalyticity (topic: quasianalytic Remez-type inequalities).\\
 \textbf{Source:} F.~Nazarov, M.~Sodin, A.~Volberg, \emph{Lower bounds for quasianalytic functions, I. How to control smooth functions?}, Math.\ Scand.\ \textbf{95} (2004), no.~1, 59--79, DOI 10.7146/math.scand.a-14449, arXiv:math/0208233 \cite{NSV}. \S1 (``Motivation and the results''), paragraph after Theorem~B, p.~5 of arXiv v2.\\
 \textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial. A derivative rule, and a
+product rule: in every regular class for the Bang degree computed from $\lceil\log\|f\|^{-1}_{[0,1]}\rceil$, and for
+$\mathfrak n_f$ itself, with a linear bound, in the Cauchy classes. Sums and quotients are not addressed.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -50,7 +52,71 @@ Estimate $\mathfrak n_{f+g}$, $\mathfrak n_{fg}$, $\mathfrak n_{f/g}$ (when the 
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction) --- partial.
+
+\noindent Notation:
+\begin{itemize}
+\item $A(j)=M_j/M_{j-1}$, extended to $[1,\infty)$ as in \cite[(1.7)]{NSV}; the class is \emph{regular} if
+$\gamma:=\sup_{s\ge1}sA'(s)/A(s)<\infty$;
+\item $N^{(\kappa)}_A(\varepsilon)$ is the largest $N$ with $\sum_{\log(1/\varepsilon)<j\le N}1/A(j)<\kappa$, and
+$N_A=N^{(e)}_A$, so that $\mathfrak n_f=N_A(\|f\|_{[0,1]})$;
+\item $\mathcal C_{2A}$ is the class with $M_j$ replaced by $2^jM_j$, and $\mathfrak n^{(2A)}$ is the Bang degree in it;
+\item $L_f=\log\|f\|^{-1}_{[0,1]}$, and $\mathfrak n^{\lceil\rceil}_f:=N_A(e^{-\lceil L_f\rceil})$ is the Bang degree computed
+from the integer level $\lceil L_f\rceil$ (the normalization of \cite{Rai1}); $\mathfrak n_f\le\mathfrak n^{\lceil\rceil}_f$,
+with equality when $L_f\in\Z$.
+\end{itemize}
+\begin{itemize}
+\item[(1)] \emph{Derivatives.} Let $f\in\mathcal C_A$, $f\not\equiv0$, vanish somewhere on $[0,1]$. Then $f'/A(1)$ lies in
+the class of the shifted weight $A(\cdot+1)$, and its Bang degree in that class is at most
+$N_A\big(e^{-(\mathfrak n_f+2+\log^+A(1))}\big)-1$.
+\item[(2)] \emph{Products in regular classes.} For nonzero $f,g\in\mathcal C_A$ in a regular class, $fg\in\mathcal C_{2A}$ and
+\[
+\mathfrak n^{(2A)}_{fg}\le N^{(2e)}_A\big(e^{-C_\gamma(\mathfrak n^{\lceil\rceil}_f+\mathfrak n^{\lceil\rceil}_g+1)}\big),
+\]
+with $C_\gamma$ depending only on $\gamma$.
+\item[(3)] \emph{Products in the Cauchy classes.} For $M_j=j!\,r^{-j}$, $0<r\le1$, the bound in (2) holds with
+$\mathfrak n_f,\mathfrak n_g$ in place of $\mathfrak n^{\lceil\rceil}_f,\mathfrak n^{\lceil\rceil}_g$ and an absolute constant,
+and it is linear:
+\[
+\mathfrak n^{(2A)}_{fg}<e^{2e/r}\big(C(\mathfrak n_f+\mathfrak n_g+1)+1\big),\qquad C\ \text{absolute}.
+\]
+\end{itemize}
+
+\noindent\emph{Proofs in brief.}
+\begin{itemize}
+\item (1) Rainer's shift rule \cite[Lemma~2.8]{Rai1} gives the Bang degree of $f'/A(1)$ as $N_A(e^{-(\tilde L+1)})-1$ with
+$\tilde L=\log(A(1)/\|f'\|_{[0,1]})$. Since $f$ vanishes somewhere, $\|f\|_{[0,1]}\le\|f'\|_{[0,1]}$, and $L_f<\mathfrak n_f+1$.
+\item (2) The Leibniz rule and log-convexity give $|(fg)^{(j)}|\le2^jM_j$, so everything reduces to a lower bound for
+$\|fg\|_{[0,1]}$. Theorem~B of \cite{NSV} shows that the sets $\{|f|\le\tau\|f\|\}$ and $\{|g|\le\tau\|g\|\}$ have measure at
+most $1/4$ for $\tau=(16e^{4+\gamma})^{-2n}$, $n=\max(\mathfrak n^{\lceil\rceil}_f,\mathfrak n^{\lceil\rceil}_g,1)$, so
+$\|fg\|\ge\tau^2\|f\|\|g\|$ (if $\mathfrak n^{\lceil\rceil}_f=0$, the mean value theorem gives this for $f$). Theorem~B is used in the form its proof establishes, with the exponent
+$2\mathfrak n^{\lceil\rceil}_f$ (apply the proof to $e^{L_f-\lceil L_f\rceil}f$; cf.\ \cite[Theorem~B.1]{Rai1}). On this
+normalization see the remark on Theorem~B in N143.
+\item (3) In the Cauchy classes a direct computation of the Bang sums gives $\mathfrak n^{\lceil\rceil}_f\le6(\mathfrak n_f+1)$
+uniformly in $r$, and $N^{(2e)}_A(e^{-L})<e^{2e/r}(L+1)$.
+\end{itemize}
+
+\noindent\emph{Novelty and credit.}
+\begin{itemize}
+\item We did not find product or derivative rules for the Bang degree in print.
+\item Rainer's shift rule \cite[Lemma~2.8]{Rai1} is the bookkeeping step in (1). (2) and (3) rest on \cite[Theorem~B]{NSV},
+in the normalization of \cite{Rai1}.
+\end{itemize}
+
+\noindent\emph{What remains open.}
+\begin{itemize}
+\item Whether (2) holds with $\mathfrak n_f,\mathfrak n_g$ in place of $\mathfrak n^{\lceil\rceil}_f,\mathfrak n^{\lceil\rceil}_g$
+and a constant depending only on $\gamma$. The two degrees are not comparable uniformly over regular classes: there are
+regular classes with $\gamma\le5$ and constant functions $f$ with $\mathfrak n_f=1$ and $\mathfrak n^{\lceil\rceil}_f$
+arbitrarily large. What is missing is Theorem~B of \cite{NSV} in its stated normalization when $\mathfrak n_f\ge1$, in the
+weaker form $|\{|f|\le\tau\|f\|\}|\le\Gamma'\tau^{1/(C_\gamma(\mathfrak n_f+1))}$.
+\item Sums, which need additional information such as a lower bound for $\|f+g\|_{[0,1]}$ (Section~\ref{sec:prev}), and
+quotients.
+\end{itemize}
+
+The proofs in this section were generated using Grok Bot using Grok Build.
+
+\noindent Audit record: \texttt{targets/bang-degree/AUDIT.md} (hostile audit and blind reconstruction, December 2026).
 
 \begin{thebibliography}{99}
 \bibitem{NSV} F.~Nazarov, M.~Sodin, A.~Volberg, \emph{Lower bounds for quasianalytic functions, I. How to control smooth functions?}, Math.\ Scand.\ \textbf{95} (2004), no.~1, 59--79, DOI 10.7146/math.scand.a-14449, arXiv:math/0208233.
