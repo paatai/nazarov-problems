@@ -44,3 +44,10 @@ r_i√λ_i is bounded; with the earlier passes both questions of N083 are answer
 - **E1**: the lower bound c(K)/log(3+β) for the real part of every K-quasiregular map, hence for all planar equations div(A∇u) = 0 with measurable coefficients (remark after Theorem 4.2 in `blind_reconstruction_A.md`).
 - **E2** = R1 of the audit: ratio ≥ (b/log λ)(1 + log² min(R√λ, log λ)).
 - Hostile audit B (bc-019c1e60), due 15:35 PT; blind B at level 1 (bc-6762e399; claims B1–B4 in `blind_statements_B.md`), due 15:40 PT.
+
+## Hostile audit B (`audit_hostile_B.md`, md5 aea7f46145f83fa14328dc0a97f0ff41) and blind reconstruction B (`blind_reconstruction_B.md`, md5 cea888e525246992a6ac706c7920edfa)
+- **E1**: VALID WITH FIXES (F1–F5; every fix is written out in §2 of the audit; the symmetry of A is not needed). Blind: B1, B2 VALID by a complete independent proof, which gives every sector of values.
+- **E2**: VALID (F6: constants in the last step). Blind: B3 VALID. B4: nothing found in print; the counting lemma behind the square is known on the square grid (Balister et al., PNAS 2018, Theorem 4) and is now cited.
+
+**STATUS of both extensions: VERIFIED**, 15:36 PT. Sheets N081 and N083 changed with the auditor's diffs, plus the citation required by the blind reconstruction and Logunov's talk of 2022.
+The paper `paper/local-asymmetry-sharp/` contains both extensions; its two paper audits are running.

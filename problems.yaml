@@ -1859,7 +1859,7 @@ problems:
   year: 2004
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — answer YES: the factor sqrt(log log λ) can be removed. On every smooth closed surface there is a = a(g) > 0 such that for every λ ≥ 3, every eigenfunction and every metric disc D whose concentric half-disc meets the positivity set, that set occupies at least a/log λ of D; the order is sharp by the examples of Nazarov, Polterovich and Sodin. The companion bound for Schrödinger equations with a small bounded potential holds as well. Short proof: in place of the quasiconformal change of variables, the similarity principle of Bers and Vekua for φu + iv/φ together with a theorem of Nazarov and Sodin (2004) on the argument of analytic functions in a sector (the combination is new as far as we can tell). On discs of radius R beyond the wavelength the bound improves by the factor 1 + log min(R sqrt(λ), log λ). A second, independent proof works with the quasiregular map and a length–area argument. Open: the bi-Lipschitz factorization itself (N082) and higher dimensions (N084)'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — answer YES: the factor sqrt(log log λ) can be removed. On every smooth closed surface there is a = a(g) > 0 such that for every λ ≥ 3, every eigenfunction and every metric disc D whose concentric half-disc meets the positivity set, that set occupies at least a/log λ of D; the order is sharp by the examples of Nazarov, Polterovich and Sodin. The companion bound for Schrödinger equations with a small bounded potential holds as well. Short proof: in place of the quasiconformal change of variables, the similarity principle of Bers and Vekua for φu + iv/φ together with a theorem of Nazarov and Sodin (2004) on the argument of analytic functions in a sector (the combination is new as far as we can tell). On discs of radius R beyond the wavelength the bound improves by the factor 1 + (log min(R sqrt(λ), log λ))^2. A second, independent proof works with the quasiregular map and a length–area argument; it extends to every planar equation div(A∇u) = 0 with bounded measurable, uniformly elliptic, not necessarily symmetric coefficients: in the disc of radius 1/4 about a zero, the set u > 0 has area at least c/log(3 + growth exponent), with c depending only on the ellipticity (new as far as we can tell; the change of variables with the area distortion theorem gives only a power of the logarithm that depends on the ellipticity). Open: the bi-Lipschitz factorization itself (N082) and higher dimensions (N084)'
   openness_file: catalog/openness/C2_nodal.md
   progress: full
   result: solved
@@ -1873,7 +1873,7 @@ problems:
   - doubling exponent
   - Schrodinger equation
   target: local-asymmetry-sharp
-  recorded: '2026-12-21 14:26 PT'
+  recorded: '2026-12-21 15:36 PT'
   recorded_commit: '89e7b929'
 - id: N082
   slug: can-the-quasiconformal-map-in-f-u-h-be-chosen-bi
@@ -1913,7 +1913,7 @@ problems:
   year: 2004
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — both questions answered. (a) The wavelength is the slowest possible scale: if the positivity set occupies at most C/log λ_i of discs of radius r_i centred at zeros, then r_i sqrt(λ_i) stays bounded, on every smooth closed surface; on the round sphere a sequence of radii is admissible if and only if r_i sqrt(λ_i) is bounded. More precisely, on discs of radius R ≥ λ^(-1/2) the fraction is at least (b/log λ)(1 + log min(R sqrt(λ), log λ)) (third pass, new as far as we can tell). (b) YES: for every c > 0 and all large n there is a nonzero spherical harmonic of degree n vanishing at the north pole whose positive set occupies at most 8.1k/log of the eigenvalue of the cap of radius c/n when c < j_{k,1}, the first zero of J_k (for c < j_{0,1}, about 2.405: at most 17/log n); the thresholds are sharp for the star-shaped sign patterns used, and radii c_n/n with c_n tending to infinity slowly give a fraction at most 4.04 max(1, log log n)/log n, which tends to 0 (first and second pass). Open: the exact order of the smallest fraction on discs of radius K wavelengths as a function of K (between log K and K, divided by log λ)'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — both questions answered. (a) The wavelength is the slowest possible scale: if the positivity set occupies at most C/log λ_i of discs of radius r_i centred at zeros, then r_i sqrt(λ_i) stays bounded, on every smooth closed surface; on the round sphere a sequence of radii is admissible if and only if r_i sqrt(λ_i) is bounded. More precisely, on discs of radius R ≥ λ^(-1/2) the fraction is at least (b/log λ)(1 + (log min(R sqrt(λ), log λ))^2) (third pass, new as far as we can tell; the counting step is known on the square grid from the theory of optimal channel networks). (b) YES: for every c > 0 and all large n there is a nonzero spherical harmonic of degree n vanishing at the north pole whose positive set occupies at most 8.1k/log of the eigenvalue of the cap of radius c/n when c < j_{k,1}, the first zero of J_k (for c < j_{0,1}, about 2.405: at most 17/log n); the thresholds are sharp for the star-shaped sign patterns used, and radii c_n/n with c_n tending to infinity slowly give a fraction at most 4.04 max(1, log log n)/log n, which tends to 0 (first and second pass). Open: the exact order of the smallest fraction on discs of radius K wavelengths as a function of K (between (log K)^2 and K, divided by log λ)'
   openness_file: catalog/openness/C2_nodal.md
   target: quasisymmetry-scale
   progress: full
@@ -1928,7 +1928,7 @@ problems:
   - sign asymmetry
   - Bessel functions
   - doubling exponent
-  recorded: '2026-12-21 14:26 PT'
+  recorded: '2026-12-21 15:36 PT'
   recorded_commit: '89e7b929'
 - id: N084
   slug: optimal-lower-bound-for-vol-u-0-in-terms-of-doub
