@@ -105,6 +105,12 @@ Status at 2026-12-21 02:58 PT:
     q̂(ω) ≠ 0 ⇒ Var N_⋆ ≥ cR^d at every level, cubes and balls (balls also under item (3)). New for d ≥ 3; planar novelty only for
     non-integrable covariance away from BMM22 + BMM18 at |ℓ| > √2/χ. Hostile audit A (F1–F5 sheet/credit fixes) and blind A
     (W1–W5 VALID by a different bump; W6 restricted) both passed.
+  - N094 band-limited ensembles, half (stronger) (2026-12-21 09:45 PT; `targets/bandlimited-variance/`, recorded_commit 11d0b9cf,
+    item (7)): for f_T = Σ_{α²T² ≤ μ_j ≤ T²} ξ_jφ_j of −Δ_g + V on every closed (M, g), m ≥ 2, α ∈ [0, 1): Var N(f_T) ≥ cT^m (ineffective),
+    also for nodal domains (Ω − 1 ≤ N ≤ Ω − 1 + b_1(M; ℚ)). Theorem C of item (4) on (M, (4T)²g); kernel inputs from the heat kernel
+    expansion and finite propagation speed (local Weyl law type, known in substance for V = 0). New for the volume order on a general
+    closed manifold and any power of T outside the round S². Hostile audit A (F1–F4 sheet text; Theorem C re-checked for manifolds)
+    and blind A (V1–V5 VALID, own verification of the hypotheses) both passed.
   - N095 credit check, half (stronger) (2026-12-21 09:41 PT; `targets/ns09-lower-tail/`, recorded_commit 57ed9acb, items (16)–(18)):
     (16) under a Cameron–Martin restriction estimate (Σ_cubes sup|h|² ≤ C‖h‖²_H) and 2+2α spectral moments, α > m/(m+1), the lower tail
     at speed vol(RS) at every level (BMW's nodal lower concentration property for the band-limited limit fields, exponentially);
@@ -336,7 +342,10 @@ Status at 2026-12-21 02:58 PT:
         claims V1–V5, brief `blind_statements_A.md`) bc-00302033 launched 08:53 PT. Blind A DONE 09:24 PT (md5 6b0e23c8…, 580
         lines): V1–V4 VALID (own route: smoothed-cutoff field + the order Cov f_T ≥ Cov g_T), V5 VALID with a caveat (NS20 gives
         T^σ on the round S² with constant V); Theorem C used as a black box, so the auditor was asked at 09:26 PT to give it its own
-        row and re-check its proof for manifolds. Open: hostile audit A;
+        row and re-check its proof for manifolds. Hostile audit A DONE 09:39 PT (md5 8e32f75a…, 418 lines): VALID WITH FIXES (F1–F4
+        sheet text only: band by μ_j, SW (1.4) on (S^n, g) + Remark 1.3, bib, credit of local Weyl law type [SW §2.1]); row TC:
+        Theorem C's proof holds on closed manifolds with tailed bumps. VERIFIED 09:45 PT → N094 item (7) (commit 11d0b9cf).
+        TARGET CLOSED;
       - rank 3, N095(b): lower tail at speed D_T for band-limited ensembles on every closed manifold (the Beliaev–Muirhead–Wigman
         conjecture in exponential form), windows second (bc-7c70a74e, `targets/bandlimited-lower-tail/`). Constructor A DONE
         08:48 PT (md5 ca16b0ca…, 988 lines), PROVED — Theorem 3(a), (a′) (every (M, g, V), bands α ∈ [0, 1) and windows η → ∞,

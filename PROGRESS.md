@@ -1915,3 +1915,15 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   - Also: the tricosm/hexacosm audit is valid but restricts the Borel claim (a level-2 blind now checks it); two more blinds
     passed (band-limited lower tail; clusters of −Δ+V on the sphere, with a Zoll-metric caveat on novelty); three eleventh-pass
     constructors launched (real algebraic upper tail and variance limit; long-range variance order in d ≥ 3).
+- 2026-12-21 09:45 PT — **N094: volume-order variance for band-limited ensembles on every closed manifold, verified (sheet item (7)).**
+  - Result: for the band-limited ensembles of −Δ_g + V on a closed Riemannian manifold of dimension m ≥ 2 (eigenvalues μ_j in
+    [α²T², T²], 0 ≤ α < 1; Sarnak–Wigman's ensembles when V = 0), Var N(f_T) ≥ cT^m for large T, with ineffective constants; the
+    same for nodal domains, since Ω − 1 ≤ N ≤ Ω − 1 + b_1(M; ℚ).
+  - Method: the one-bump theorem behind the trigonometric lower bound (item (4)), applied on (M, (4T)²g). Its hypotheses come from the
+    small-time heat kernel expansion and finite propagation speed; far two-point non-degeneracy, including antipodal-type points,
+    from splitting the band into a smooth multiplier and two thin edge windows.
+  - Credit: for V = 0 the kernel inputs are of local Weyl law type (Sarnak–Wigman §2.1), so only the volume order on general
+    manifolds, the potential, all m ≥ 2, and the verification of the one-bump hypotheses are new. On the round S² a bound T^σ of
+    Nazarov–Sodin 2020 appears to apply but is not stated there.
+  - Hostile audit: valid with four fixes to the sheet text; at our request it also re-checked the proof of the one-bump theorem line
+    by line on manifolds and found it holds. Blind reconstruction: all five claims proved, the hypotheses by its own route.
