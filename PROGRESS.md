@@ -2128,3 +2128,18 @@ following one (problems.yaml, README).
     indefinite A.
   - Sheet: N180 header, item (viii), mechanism, "Also open", credits, bibliography; paper revision 2.2 (credits only); commit aa578254. N180
     stays half: the bilinear model of the source is untouched.
+- 2026-12-21 13:38 PT — **N095(b): upper tail for band-limited ensembles on spheres and tori, verified (new item (24)).**
+  - Result: for combinations of eigenfunctions of −Δ with frequencies between αT and T on the unit sphere 𝕊^m or on ℝ^m/2πℤ^m, m ≥ 2, more than
+    (ν_α vol + ε)T^m nodal components occur with probability at most Ce^{−cT}; components of diameter ≥ δ/T at speed T² (m = 2) and
+    T^{m/(m−1)} (m ≥ 3). With item (19) the count, and the number of nodal domains, concentrate at speed T in both directions.
+  - Hostile audit: no gap, six fixes to the sheet text and one credit. Blind reconstruction: all claims proved by another route (isoperimetry
+    from the law of large numbers, harmonic extension, deterministic boundary counts). New as far as we can tell on the sphere.
+- 2026-12-21 13:38 PT — **N225: variance of order R^{2d−α} at every high level for all 0 < α < d, verified (new item (10)).**
+  - Result: Morse inequalities for the mean number of excursion-set and level-set components in every dimension; so both mean densities are
+    strictly decreasing above an explicit crude level, and for regularly varying covariance of index α ∈ (0, d) the variance is at least
+    cR^{2d−α}L(R) at those levels, also in balls. Item (9) needed α < 2 and did not give explicit levels in d ≥ 3.
+  - Hostile audit: no gap; fixes to credit (the lattice analogue at high levels is in McAuley–Muirhead) and sheet text. Blind
+    reconstruction: all claims proved from one inequality.
+- 2026-12-21 13:32 PT — **New attack: the upper tail of the nodal count at natural speed (N095).** A new plan (`targets/NATURAL_SPEED_BRIEF.md`,
+  unverified) aims at the speed R² for Bargmann–Fock and analytic fields, n for Kostlan and T² for band-limited ensembles in every dimension
+  m ≥ 2, which is the natural speed for m = 2. Four constructors launched.
