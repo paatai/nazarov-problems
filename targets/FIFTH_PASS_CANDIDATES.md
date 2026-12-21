@@ -349,3 +349,11 @@ Precedent: N096 went red → half on exactly this kind of exponent improvement.
   re-scope.
 - **N063.** It needs your ruling on the removed 15–18 Dec 2026 manuscript under the AI-claim rule before launch.
 - **Literature team.** N092 reading (i), N040 and N206 (the last two were already assigned in the fourth pass).
+
+## Coordinator rulings
+- Ranks 1–3 were launched. N052 constructor A: hostile audit running, blind A VALID. N094 and N225: audits and blinds
+  running.
+- **N063 is not launched** (2026-12-21 00:00 PT). Literature batch C (`catalog/recheck/C.md`) classified the only solution claim, the
+  manuscript posted 15 Dec and removed 18 Dec 2026, as an unrefereed AI-assisted claim. The AI-claim rule therefore
+  excludes N063 from attack.
+- Remaining capacity goes to a sixth-pass planning note (`SIXTH_PASS_CANDIDATES.md`).
