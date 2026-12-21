@@ -16,10 +16,12 @@ Log: PROGRESS.md section "Continuation run"; literature log `catalog/recheck/LOG
 Build PDFs with `TZ=America/Los_Angeles` set: the machine clock is UTC, and LaTeX's \today (the "Status as of" line) would
 otherwise show the next day in the evening. Write all dates and times in Pacific time.
 
-Status at 2026-12-21 14:21 PT:
-- Disks: 46 yellow, 45 green, 74 half, 72 red. At the start of the run they were 43, 42, 65, 87.
+Status at 2026-12-21 14:27 PT:
+- Disks: 46 yellow, 47 green, 73 half, 71 red. At the start of the run they were 43, 42, 65, 87.
 - Literature: N044, N079, N177 found solved (preprints, each checked independently in full).
 - Verified this run (hostile audit + blind reconstruction; recorded on the sheets, in problems.yaml and in each AUDIT.md):
+  - N081, red → green: the double logarithm is removed from the local asymmetry bound (`targets/local-asymmetry-sharp/`, 14:26 PT).
+  - N083, half → green: question (a), the wavelength is the slowest scale (same target, 14:26 PT).
   - N194, red → green: negative answer to the question of Lyons and Schramm in a strong form (`targets/invariant-colouring-gap/`, 14:20 PT).
   - N155, red → green: Conjecture 7.1 of Nazarov–Peherstorfer–Volberg–Yuditskii with the right-hand side sgn(x)|x|^p (`targets/bernstein-extremal-structure/`, 14:20 PT).
   - N100, red → half: a localization of Tolsa's theorem (`targets/lin-boundary-uniqueness/`).
@@ -409,11 +411,17 @@ Status at 2026-12-21 14:21 PT:
         bc-2d89f62d and blind A (level 1, claims P1–P5) bc-ce7e77bb launched 12:33 PT, due about 13:50 PT. Both DONE (12:57 and
         13:03 PT), VERIFIED 13:34 PT → recorded above (item (24)); target closed.
     Reserves: R1 split rank 2 between sphere and torus constructors; R2 N225 (9) for 2 ≤ α < d at very high levels (grade C).
+  - Papers in progress (launched 14:22 PT): `paper/invariant-colouring-gap/` (N194, bc-069d37e7, draft due 15:30 PT) and `paper/bernstein-extremal-structure/`
+    (N155, bc-4c5c2bab, draft due 15:35 PT); each needs two independent paper audits.
   - Natural-speed attack on N095 (upper tail at speed (linear scale)², natural for m = 2): plan `targets/NATURAL_SPEED_BRIEF.md` (peaks,
     deterministic counts, averaging lemma, k chosen points, Kergin–window decoupling, big boxes; unverified). Four constructors launched
     13:32 PT, same VM, report due 14:50 PT, hard 15:00 PT; then fresh hostile audits and level-1 blinds, recording before 17:30 PT:
-      - A, Bargmann–Fock on ℝ^m: bc-6fff0d9f, `targets/natural-upper-tail-bf/`;
-      - B, band-limited on 𝕋^m and 𝕊^m: bc-99ca1e52, `targets/natural-upper-tail-bandlimited/`;
+      - A, Bargmann–Fock on ℝ^m: bc-6fff0d9f, `targets/natural-upper-tail-bf/`. DONE 14:20 PT (md5 6ee07822…, 588 lines): CLAIMED PROVED, speed R² for every
+        m ≥ 2 and every level (exact for m = 2), joint tails without separation, one-box tail, components of diameter ≥ δ at speed R³ for m = 3.
+        Audit bc-e5f75880 (due 15:50 PT), blind bc-dae673fc (due 15:55 PT), launched 14:25 PT;
+      - B, band-limited on 𝕋^m and 𝕊^m: bc-99ca1e52, `targets/natural-upper-tail-bandlimited/`. DONE 14:18 PT (md5 44227920…, 453 lines): CLAIMED PROVED,
+        speed T² on tori, spheres and (R²) for stationary band-limited fields on ℝ^m. Audit bc-d88e212e (due 15:50 PT), blind bc-9548e850 (due 15:55 PT),
+        launched 14:25 PT;
       - C, Kostlan on 𝕊^m: bc-1741304f, `targets/natural-upper-tail-kostlan/`. DONE 14:05 PT (md5 eaecf64b…, 513 lines): CLAIMED PROVED, speed n for every
         m ≥ 2 and every level (natural for m = 2), joint tails, optimality for m = 2. Audit bc-a427735f, blind bc-3cd01510, launched 14:19 PT, due 15:40–15:45 PT;
       - D, tube class on ℝ^m (simplest case): bc-6b7143ec, `targets/natural-upper-tail-tube/`. DONE 14:15 PT (md5 c71ebba5…, 529 lines): CLAIMED PROVED, speed R²
@@ -437,7 +445,9 @@ Status at 2026-12-21 14:21 PT:
         The last one chose N081 and N083(a), `targets/local-asymmetry-sharp/`. DONE 13:26 PT (md5 9eef120d…, 445 lines): CLAIMED PROVED,
         ratio ≥ a(g)/log λ on every smooth closed surface (no loss), and radii of asymmetry ≤ C/log λ are O(λ^{−1/2}); similarity
         principle for g = φu + iv/φ. Hostile audit A bc-8e7c34ae and blind A (claims A1–A5) bc-91f96be2 launched 13:38 PT, due 14:55 PT.
-        Audit DONE 14:03 PT (md5 3f85bc50…): VALID WITH FIXES (wording and credit only); its Remark R1 (a better rate in Theorem 4) is unverified. Blind pending.
+        Audit DONE 14:03 PT (md5 3f85bc50…): VALID WITH FIXES (wording and credit only); its Remark R1 (a better rate in Theorem 4) is unverified.
+        Blind DONE 14:18 PT (md5 3dbb643f…): A1–A4 VALID by a different route. VERIFIED 14:26 PT → N081 green, N083 green (commit 89e7b929). Extensions E1 (measurable coefficients)
+        and E2 = R1 (log²): audit B bc-019c1e60, blind B bc-6762e399, launched 14:26 PT, due 15:35–15:40 PT.
         The other five DONE 13:35–13:49 PT, all with claims; hostile audits and level-1 blinds launched about 14:10 PT, due 15:25–15:40 PT:
           - N207 and N205, `targets/cube-poincare-duality/` (md5 11c33c87…, 273 lines): CLAIMED PROVED, E|f|^p − |Ef|^p ≤ E|∇f|^p for real f on the
             cube, every n, 4/3 ≤ p ≤ 2; so c_p = T_p = 1 there (exact sum-of-squares certificate at q = 4, interpolation, duality).

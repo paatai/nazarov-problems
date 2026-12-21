@@ -2182,3 +2182,14 @@ following one (problems.yaml, README).
 - 2026-12-21 14:21 PT — **N095 at natural speed: two of the four constructors report proofs; checks launched, nothing recorded yet.** Kostlan's ensemble (speed n in every dimension, natural on 𝕊²;
   `targets/natural-upper-tail-kostlan/`) and white-noise fields with kernels holomorphic in a tube and a lower bound on the spectral density (speed R², natural in the plane;
   `targets/natural-upper-tail-tube/`). The Bargmann–Fock and band-limited reports are still being written.
+- 2026-12-21 14:27 PT — **N081 (local asymmetry of Laplace eigenfunctions): solved, answer yes, verified. N083(a): solved, so both questions of N083 are answered.**
+  - N081: Nazarov, Polterovich and Sodin (2005) proved that on a smooth closed surface the positivity set of an eigenfunction occupies at least a/(log λ · sqrt(log log λ)) of every disc in which it comes near the centre, and asked to remove
+    the double logarithm. Result: the bound a/log λ holds. The order is sharp by their examples.
+  - Method: they pass to a harmonic function by a quasiconformal map, which distorts areas. We use instead φu + iv/φ, which is e^s times a holomorphic function with |s| ≤ 1/2 (similarity principle), so nothing is
+    moved; a theorem of Nazarov and Sodin (2004) on sectors finishes the proof. The proof is short.
+  - N083(a): the wavelength is the slowest scale at which an asymmetry of order 1/log λ is possible. On discs of radius R ≥ λ^(-1/2) the fraction is at least (b/log λ)(1 + log min(R sqrt λ, log λ)).
+  - Hostile audit: valid, no gap; one-word fix, two credits (Kenig–Silvestre–Wang 2015; Nazarov–Sodin 2004). Blind reconstruction: all claims proved by a different route (counting solutions of u + iv = ic; length–area).
+  - Sheets N081, N083 and one remark on N082: commit 89e7b929. N081 red → green, N083 half → green.
+- 2026-12-21 14:27 PT — **Two extensions of N081/N083 go to a separate audit and blind check** (nothing on the sheets yet): the sharp bound for all planar equations div(A∇u) = 0 with measurable coefficients, and log² in place of log on larger discs.
+- 2026-12-21 14:27 PT — **N095 at natural speed: all four constructors report proofs.** New: Bargmann–Fock (speed R² for every m ≥ 2, every level, exact for m = 2) and band-limited ensembles on tori, spheres and ℝ^m (speed T²).
+  Hostile audits and blind reconstructions of both launched 14:25 PT. For m ≥ 3 the speed of the volume stays open in all four classes. Nothing recorded yet.

@@ -1845,8 +1845,22 @@ problems:
   year: 2004
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — answer YES: the factor sqrt(log log λ) can be removed. On every smooth closed surface there is a = a(g) > 0 such that for every λ ≥ 3, every eigenfunction and every metric disc D whose concentric half-disc meets the positivity set, that set occupies at least a/log λ of D; the order is sharp by the examples of Nazarov, Polterovich and Sodin. The companion bound for Schrödinger equations with a small bounded potential holds as well. Short proof: in place of the quasiconformal change of variables, the similarity principle of Bers and Vekua for φu + iv/φ together with a theorem of Nazarov and Sodin (2004) on the argument of analytic functions in a sector (the combination is new as far as we can tell). On discs of radius R beyond the wavelength the bound improves by the factor 1 + log min(R sqrt(λ), log λ). A second, independent proof works with the quasiregular map and a length–area argument. Open: the bi-Lipschitz factorization itself (N082) and higher dimensions (N084)'
   openness_file: catalog/openness/C2_nodal.md
+  progress: full
+  result: solved
+  short_title: 'Local asymmetry of Laplace eigenfunctions on surfaces without the double logarithm'
+  keywords:
+  - Laplace eigenfunctions
+  - nodal sets
+  - quasisymmetry
+  - similarity principle
+  - pseudoanalytic functions
+  - doubling exponent
+  - Schrodinger equation
+  target: local-asymmetry-sharp
+  recorded: '2026-12-21 14:26 PT'
+  recorded_commit: '89e7b929'
 - id: N082
   slug: can-the-quasiconformal-map-in-f-u-h-be-chosen-bi
   title: Can the quasiconformal map in $F=\varphi\,(U\circ h)$ be chosen bi-Lipschitz with controlled differential?
@@ -1858,7 +1872,7 @@ problems:
   year: 2004
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (modest, negative for the natural construction): the quasiconformal map constructed by Nazarov, Polterovich and Sodin is not uniformly bi-Lipschitz on the half disc, already for constant potentials q, so no bound depending only on the norm of q holds for that map (new as far as we can tell). Also: every admissible map has a forced Beltrami phase and only its amplitude is free; exact models (one critical point of any order, plane waves) are uniformly bi-Lipschitz; a residue formula shows that the first-order term of the distortion is unbounded (it grows like log N for N zeros on a ring with a gap). Second pass: the local scale factor of the NPS map is bounded below uniformly in the number of zeros, without any derivative bound, so the one-sided Lipschitz bound fails for the NPS map as well (new as far as we can tell). Open: whether some other admissible map is uniformly bi-Lipschitz (or one-sided Lipschitz), which would remove the sqrt(log log lambda) loss'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (modest, negative for the natural construction): the quasiconformal map constructed by Nazarov, Polterovich and Sodin is not uniformly bi-Lipschitz on the half disc, already for constant potentials q, so no bound depending only on the norm of q holds for that map (new as far as we can tell). Also: every admissible map has a forced Beltrami phase and only its amplitude is free; exact models (one critical point of any order, plane waves) are uniformly bi-Lipschitz; a residue formula shows that the first-order term of the distortion is unbounded (it grows like log N for N zeros on a ring with a gap). Second pass: the local scale factor of the NPS map is bounded below uniformly in the number of zeros, without any derivative bound, so the one-sided Lipschitz bound fails for the NPS map as well (new as far as we can tell). Open: whether some other admissible map is uniformly bi-Lipschitz (or one-sided Lipschitz). The sqrt(log log lambda) loss, the motivation for the question, has since been removed without such a map (N081)'
   openness_file: catalog/openness/C2_nodal.md
   target: bilipschitz-factorization
   progress: partial
@@ -1885,13 +1899,12 @@ problems:
   year: 2004
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: question (b) answered YES. For every c < j_{0,1} (the first zero of J_0, about 2.405) and all large n there is a nonzero spherical harmonic of degree n vanishing at the north pole whose positive set occupies at most 17/log n (so at most 35/log of the eigenvalue) of the cap of radius c/n, and for each radius r up to c/n a nonzero harmonic depending on r gives ratio at most 3/log n; so the 1/log(eigenvalue) sign asymmetry of Nazarov–Polterovich–Sodin occurs at the wavelength scale (new as far as we can tell). The construction deforms the contour in a transplantation formula for their example. Folklore complement: every cap of radius larger than the first zero of the zonal harmonic (less than j_{0,1}/(n+1/2)) meets the positive set of every nonzero harmonic. Second pass (verified): the same holds on caps of radius c/n for every c > 0, with ratio at most 8.1k/log of the eigenvalue when c < j_{k,1} (the first zero
-    of J_k): the harmonic changes sign along k diameters and is glued from an entire jump function; radii c_n/n with c_n tending to infinity slowly give ratio at most 4.04 max(1, log log n)/log n, which tends to 0; each threshold j_{k,1} is sharp for its star-shaped sign pattern (by the inequality of Barta). Open: question (a) with a fixed constant at radii much larger than the wavelength (the constant above grows like c), and the slowest admissible decay of the radii.'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — both questions answered. (a) The wavelength is the slowest possible scale: if the positivity set occupies at most C/log λ_i of discs of radius r_i centred at zeros, then r_i sqrt(λ_i) stays bounded, on every smooth closed surface; on the round sphere a sequence of radii is admissible if and only if r_i sqrt(λ_i) is bounded. More precisely, on discs of radius R ≥ λ^(-1/2) the fraction is at least (b/log λ)(1 + log min(R sqrt(λ), log λ)) (third pass, new as far as we can tell). (b) YES: for every c > 0 and all large n there is a nonzero spherical harmonic of degree n vanishing at the north pole whose positive set occupies at most 8.1k/log of the eigenvalue of the cap of radius c/n when c < j_{k,1}, the first zero of J_k (for c < j_{0,1}, about 2.405: at most 17/log n); the thresholds are sharp for the star-shaped sign patterns used, and radii c_n/n with c_n tending to infinity slowly give a fraction at most 4.04 max(1, log log n)/log n, which tends to 0 (first and second pass). Open: the exact order of the smallest fraction on discs of radius K wavelengths as a function of K (between log K and K, divided by log λ)'
   openness_file: catalog/openness/C2_nodal.md
   target: quasisymmetry-scale
-  progress: partial
-  result: partial
-  short_title: Wavelength-scale sign asymmetry of spherical harmonics
+  progress: full
+  result: solved
+  short_title: 'The scale of sign asymmetry: the wavelength is the slowest possible scale'
   keywords:
   - spherical harmonics
   - nodal sets
@@ -1900,9 +1913,9 @@ problems:
   - wavelength scale
   - sign asymmetry
   - Bessel functions
-  - contour deformation
-  recorded: 2026-12-07 15:50 PT
-  recorded_commit: '6971500'
+  - doubling exponent
+  recorded: '2026-12-21 14:26 PT'
+  recorded_commit: '89e7b929'
 - id: N084
   slug: optimal-lower-bound-for-vol-u-0-in-terms-of-doub
   title: Optimal lower bound for $\operatorname{Vol}\{u>0\}$ in terms of doubling for harmonic functions, $n\ge3$ (and asymmetry of eigenfunctions in dimension $\ge3$)
