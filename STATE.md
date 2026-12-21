@@ -14,7 +14,7 @@ Log: PROGRESS.md section "Continuation run"; literature log `catalog/recheck/LOG
 Build PDFs with `TZ=America/Los_Angeles` set: the machine clock is UTC, and LaTeX's \today (the "Status as of" line) would
 otherwise show the next day in the evening. Write all dates and times in Pacific time.
 
-Status at 2026-12-21 10:22 PT:
+Status at 2026-12-21 10:28 PT:
 - Disks: 46 yellow, 43 green, 74 half, 74 red. At the start of the run they were 43, 42, 65, 87.
 - Literature: N044, N079, N177 found solved (preprints, each checked independently in full).
 - Verified this run (hostile audit + blind reconstruction; recorded on the sheets, in problems.yaml and in each AUDIT.md):
@@ -116,6 +116,12 @@ Status at 2026-12-21 10:22 PT:
     ‖Π_n^V − Π_n‖ ≤ ‖V‖_∞/n, C^r kernel comparison (relative error O(1/n)); E|N/n² − a| → 0 and P{N < (a − ε)n²} ≤ e^{−cn}, also
     for nodal domains. LLN known in substance (NS16 + Weinstein–Guillemin; Zoll: CGK25); lower tail new; no new method. Upper tail
     open (NS09 Claims 2.3–2.4 fail on the clusters). Hostile audit A (F1–F9 textual) and blind A (P1–P7 VALID) both passed.
+  - N196 tricosm and hexacosm groups, every generating set, half (stronger) (2026-12-21 10:27 PT; `targets/fiid-o2/`,
+    recorded_commit 90897b68, item (8)): FIID perfect matching for every Cayley graph; Borel-matchable whenever ⟨S_odd⟩ has
+    infinite index (all of (5)(d), both listed examples); hence every Cayley graph of all 10 closed flat 3-manifold groups (BKS
+    Question 1.5 for these groups). One-step phase switches spliced (Lemmas S, Sp, G, Proposition C), helical columns (Theorems
+    H, K), odd columns (B‴ with Gallai's lemma; Theorem O). Borel open for e.g. {t^{±1}, (e₁t)^{±1}}. Hostile audit A (F1 scope,
+    F2–F4) and blinds A (level 1: (a), first sentence of (b)) and B (level 2: the rest of (b), (c)) all passed.
   - N095 long-range fields, half (stronger) (2026-12-21 09:57 PT; `targets/longrange-lower-tail/`, recorded_commit 2bfe4313,
     item (20)): F = q*W, |∂^αq| ≤ A(1+|x|)^{−β} (|α| ≤ 3), m/2 < β ≤ m: lower tail at speed R^{2β−m} (R^m/log²R for β = m) in every
     dimension and at every level, exact when q ≥ a(1+|x|)^{−β}; spectral version for p ≍ |λ|^{2β−2m} near 0; {N = 0} within log R.
@@ -443,9 +449,10 @@ Status at 2026-12-21 10:22 PT:
       (5)(d) is Borel; residue e.g. {t^{±1}, (e₁t)^{±1}}); F2 credit of the O2 sets; F3 Gallai = LP Theorem 3.1.13; F4 sheet text
       §9 as item (8)(a)–(c). Blind B (level 2, brief `blind_statements_B.md`, claims P0–P7: Theorems B‴, O, the case splits)
       bc-51e45295 launched 09:33 PT; constructor version 2 (F1–F4) requested 09:34 PT, DONE 09:38 PT (md5 c43bfcaa…, 1045
-      lines; Remark R1 added); CONFIRMED WITH REMARKS by the auditor 09:56 PT (§10; wording only, §9 unchanged). Item (8) is
-      recorded after blind B; if
-      blind B fails, (8)(a) and the doubly checked parts of (8)(b) (Theorem K, K1, K4) are recorded alone;
+      lines; Remark R1 added); CONFIRMED WITH REMARKS by the auditor 09:56 PT (§10; wording only, §9 unchanged). Blind B DONE
+      10:23 PT (md5 ad8f35b3…, 624 lines): P0–P6 VALID (own proofs; K, B, B″ as verified inputs); P7 (the coordinator's scope
+      wording) INVALID as worded (e.g. {t^{±1}, (e₁t)^{±1}, (e₁t⁶)^{±1}} is Borel by Theorem O / B‴(i)), VALID corrected (no Borel
+      route when every element is odd); no sheet change. VERIFIED 10:27 PT → N196 item (8) (commit 90897b68). TARGET CLOSED;
     - rank 3, N095(b) lower tail at speed d^{m/2} for real algebraic (Kodaira) ensembles (bc-fed0662f, `targets/kodaira-lower-tail/`,
       due 10:30 PT): constructor A DONE 07:32 PT (md5 c51623ec…, 1032 lines), PROVED — Theorem A′ (speed d^{m/2}, every (X, L, h),
       m ≥ 1, volumes in 𝐠 = πg_ω), Corollary A″ (E N_d ~ ν_BF vol d^{m/2}; the requested form), Proposition B (optimal along every

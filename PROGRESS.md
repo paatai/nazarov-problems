@@ -1970,4 +1970,22 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
     proved on its own; it found the Zoll law of large numbers in Canzani–Galkowski–Keeler, which the audit confirmed.
   - Sheets: N095 item (21) and Answer sentence; N092 header, merged quote, items (1)–(4), credit, and three Previous-results
     sentences (commit 8133dd70). N092 and N095 stay half.
-
+- 2026-12-21 10:27 PT — **N196: every Cayley graph of the tricosm and hexacosm groups, verified (N196 item (8)).**
+  - Result: in both groups every Cayley graph has an FIID perfect matching, and the Schreier graphs of free Borel actions have
+    Borel perfect matchings whenever the odd elements of the generating set generate a subgroup of infinite index. This covers the
+    whole class left open in item (5)(d), including {(e₁t³)^{±1}, (t⁴)^{±1}} (tricosm) and {(e₁t³)^{±1}, (e₁t²)^{±1}} (hexacosm).
+    With item (4)(a), every Cayley graph of each of the 10 closed flat 3-manifold groups has an FIID perfect matching, which answers
+    Bowen–Kun–Sabok's Question 1.5 for these one-ended groups.
+  - Method: rung matchings in several phases, switched one step at a time and spliced; helical columns (c³ is central); odd column
+    generators (in the tricosm group a pairing from Gallai's lemma, in the hexacosm group the 2q phases of t^q-rungs switched along
+    b^{±L}); gluing along the Borel partitions of Conley–Jackson–Marks–Seward–Tucker-Drob, as in item (5).
+  - Credit: new as far as we can tell, except the FIID statement for generating sets whose odd elements generate a subgroup of
+    finite index, which is item (5)(c), a consequence of Bowen–Kun–Sabok Theorem 1.4. Open: Borel matchings for such sets when no
+    Borel statement applies, for example {t^{±1}, (e₁t)^{±1}}.
+  - Hostile audit: valid with four fixes (the Borel claim restricted to infinite index, a credit, a citation, the sheet text),
+    confirmed on version 2. Blind reconstruction A (statements only) proved (a) and the first sentence of (b); blind reconstruction
+    B (level 2, given the intermediate statements) proved the rest of (b) and (c). Blind B also refuted an over-broad scope sentence
+    in its brief (some sets whose odd elements generate a subgroup of finite index are Borel through the new theorems); the sheet
+    never claimed it.
+  - Sheet: N196 item (8); header, Answer box, (4)(a), (5)(d), (7)(c) and its proof, credit and Still open updated (commit
+    90897b68). N196 stays half.
