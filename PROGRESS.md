@@ -1391,3 +1391,16 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
 - 2026-12-21 01:35 PT — Leja paper: audit 4 CONFIRMED revision 3.2 as amended (`AUDIT_paper_4.md`, "Round 3.2 confirmation",
   md5 daba61ab…; commit a35f3a4a). It reproduces the L = 2 failure without ε₂ ≪ 1, and nothing else changed. Its optional O3
   is deferred unless audit 3 requires changes. Awaiting audit 3 (bc-eab44888).
+- 2026-12-21 01:40 PT — **N095(b) constructor A** (bc-a53d650e) reports PROVED. Theorem A: for Kostlan's ensemble on 𝕊^m,
+  every m ≥ 1, P{N(f_n) < (ν_BF − ε) vol(𝕊^m) n^{m/2}} ≤ C e^{−cn^{m/2}}. Proposition B: the speed is optimal along even n
+  (association). Previous best for m ≥ 2: speed n^{m/(m+2)} (BMR20, Cor. 2.18); m = 1 is not new (Aguirre–Nguyen–Wang).
+  - The new ingredient is an exact finite-range decomposition from the white-noise representation f(x) = W(φ_x) on
+    L²(ℂ^{m+1}, γ) with an eigenvector cut-off. The assembly is transplanted from the verified planar proof.
+  - Committed f8fd70c5, with the blind brief `blind_statements_A.md` (K0–K4).
+  - Launched hostile audit A (bc-009f636f) and blind A (bc-6b665fa9).
+- 2026-12-21 01:40 PT — N116 constructor G (bc-6be64b4e), interim, no exact counterexample yet:
+  - (H_F) is equivalent to an analytic drift-inversion problem (P), with no end conditions.
+  - Smooth annihilators are excluded: the image of the linearized map is dense in the smooth category. Hyperfunction
+    annihilators are open.
+  - F3's strip-norm defect was corrected with a repair: ε₀ = 1e-81 on |Im θ| ≤ 0.02.
+  - It continues.

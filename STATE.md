@@ -51,7 +51,8 @@ Status at 2026-12-21 01:35 PT:
   - Sixth pass (`targets/SIXTH_PASS_CANDIDATES.md`, launched 2026-12-21 00:31 PT), four constructors:
     - N067(b), tails of M at a typical maximum (bc-c9c35db9, `targets/maxima-basin-tails/`): claim under review, hostile
       audit A bc-9942a56a and blind A bc-1392fc9b;
-    - N095(b), the Kostlan lower tail at speed n^{m/2} (bc-a53d650e, `targets/kostlan-lower-tail/`);
+    - N095(b), the Kostlan lower tail at speed n^{m/2} (bc-a53d650e, `targets/kostlan-lower-tail/`): claim under review,
+      hostile audit A bc-009f636f and blind A bc-6b665fa9;
     - N047, the maximum principle on round spheres for 1 < s < 2 (bc-5bbed882, `targets/riesz-sphere/`): claim under review,
       hostile audit A bc-b4be13c2 and blind A bc-fc189656;
     - N094 follow-up, the trigonometric ensemble on T^m (bc-644584fa, `targets/trig-variance/`).
