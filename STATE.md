@@ -111,6 +111,11 @@ Status at 2026-12-21 09:50 PT:
     expansion and finite propagation speed (local Weyl law type, known in substance for V = 0). New for the volume order on a general
     closed manifold and any power of T outside the round S². Hostile audit A (F1–F4 sheet text; Theorem C re-checked for manifolds)
     and blind A (V1–V5 VALID, own verification of the hypotheses) both passed.
+  - N092 and N095(b) single clusters of −Δ+V, half (stronger) (2026-12-21 10:01 PT; `targets/potential-clusters/`, recorded_commit
+    8133dd70, N095 item (21), N092 items (1)–(4)): round S², every smooth real V, n > ‖V‖_∞: 2n + 1 eigenvalues in the cluster,
+    ‖Π_n^V − Π_n‖ ≤ ‖V‖_∞/n, C^r kernel comparison (relative error O(1/n)); E|N/n² − a| → 0 and P{N < (a − ε)n²} ≤ e^{−cn}, also
+    for nodal domains. LLN known in substance (NS16 + Weinstein–Guillemin; Zoll: CGK25); lower tail new; no new method. Upper tail
+    open (NS09 Claims 2.3–2.4 fail on the clusters). Hostile audit A (F1–F9 textual) and blind A (P1–P7 VALID) both passed.
   - N095 long-range fields, half (stronger) (2026-12-21 09:57 PT; `targets/longrange-lower-tail/`, recorded_commit 2bfe4313,
     item (20)): F = q*W, |∂^αq| ≤ A(1+|x|)^{−β} (|α| ≤ 3), m/2 < β ≤ m: lower tail at speed R^{2β−m} (R^m/log²R for β = m) in every
     dimension and at every level, exact when q ≥ a(1+|x|)^{−β}; spectral version for p ≍ |λ|^{2β−2m} near 0; {N = 0} within log R.
@@ -346,7 +351,9 @@ Status at 2026-12-21 09:50 PT:
         smooth V; stretch: the upper tail (bc-34c8adcb, `targets/potential-clusters/`). Constructor A DONE 08:55 PT (md5
         17b46b24…, 1067 lines), PROVED for (a) the law of large numbers in mean, (b) the lower tail e^{−cn}, and nodal domains;
         (c) the upper tail failed (conditional on a missing lemma). Hostile audit A bc-8929971a and blind A (level 1, claims P1–P7)
-        bc-38f772df launched 08:59 PT;
+        bc-38f772df launched 08:59 PT. Blind DONE 09:35 PT (md5 7f8d670e…): P1–P6 VALID, P7 VALID with the CGK25 Zoll caveat.
+        Audit DONE 09:57 PT (md5 6a33caeb…): VALID WITH FIXES F1–F9 (textual; §6 rebased on items (19), (20)). VERIFIED 10:01 PT →
+        N095 item (21), N092 items (1)–(4) + R8 (commit 8133dd70). TARGET CLOSED;
       - rank 2, N094: Var N(f_T) ≥ cT^m for band-limited ensembles (α < 1) of −Δ_g+V on every closed manifold, m ≥ 2, and nodal
         domains, via Theorem C of `trig-variance-lower` (bc-cbfe66ff, `targets/bandlimited-variance/`). Constructor A DONE 08:45 PT
         (md5 54d47c94…, 747 lines), PROVED — Theorem 2(a) Var N ≥ cT^m (every (M, g, V), α ∈ [0, 1), m ≥ 2; spectral input only

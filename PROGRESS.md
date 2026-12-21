@@ -1955,4 +1955,19 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   - Hostile audit: valid with five credit and wording fixes. Blind reconstruction: all seven mathematical claims proved on its own,
     the upper bound by a different route (the block scheme of item (11)); the novelty claim restricted as above.
   - Sheet: N095 item (20), Answer box clause, Still-open clause replaced (commit 2bfe4313).
+- 2026-12-21 10:01 PT — **N092 and N095(b): single eigenvalue clusters of −Δ+V on the round sphere, verified (N092 items (1)–(4),
+  N095 item (21)).**
+  - Result: for every smooth real potential V on the round sphere (not necessarily small) and n > ‖V‖_∞, the n-th cluster of −Δ+V has
+    exactly 2n + 1 eigenvalues. The number N of nodal components of its Gaussian combination satisfies E|N/n² − a| → 0, where a is the
+    constant of random spherical harmonics, and P{N < (a − ε)n²} ≤ e^{−cn}; the same holds for nodal domains. The key step is a C^r
+    comparison of the cluster kernel with the spherical-harmonic kernel, uniform on the sphere, with relative error O(1/n).
+  - Credit: the law of large numbers is new as a written statement for non-constant V but known in substance (Nazarov–Sodin's
+    theorem for tame ensembles plus the Weinstein–Guillemin averaging; for Zoll metrics, Canzani–Galkowski–Keeler). The lower tail
+    is new as far as we can tell; no new method (the lower half of Nazarov–Sodin 2009 via a coupling to spherical harmonics, or
+    stable counts and Gaussian isoperimetry). It complements item (19) (windows of growing width), which does not reach single
+    clusters. The upper tail stays open: the nodal-length and Faber–Krahn bounds of Nazarov–Sodin fail on the cluster spaces.
+  - Hostile audit: valid with nine textual fixes, with sheet text rebased on items (19) and (20). Blind reconstruction: every claim
+    proved on its own; it found the Zoll law of large numbers in Canzani–Galkowski–Keeler, which the audit confirmed.
+  - Sheets: N095 item (21) and Answer sentence; N092 header, merged quote, items (1)–(4), credit, and three Previous-results
+    sentences (commit 8133dd70). N092 and N095 stay half.
 
