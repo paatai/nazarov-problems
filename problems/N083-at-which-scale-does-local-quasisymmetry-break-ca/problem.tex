@@ -33,13 +33,16 @@
 Amer.\ J.\ Math.\ \textbf{127} (2005), no.~4, 879--910; arXiv:math/0402412, DOI~10.1353/\allowbreak ajm.2005.0030.
 Section~7.2 ``At which scale does quasisymmetry break?'' (p.~31 of the arXiv v2 PDF). Theorem numbers follow arXiv v2.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- question (b) is answered yes: for every
-$0<c<j_{0,1}\approx2.4048$ and every large $n$ there is a nonzero spherical harmonic of degree $n$ vanishing at the north pole whose positivity set
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); solved --- question (a): the wavelength is the slowest possible
+scale, that is, a sequence of radii $r_i\in(0,\pi)$ on the round sphere is admissible if and only if $r_i\sqrt{\lambda_i}$ is bounded (third pass;
+the necessity holds on every smooth closed surface); question (b) is answered yes: for every $0<c<j_{0,1}\approx2.4048$ and every large $n$ there is a nonzero spherical harmonic of degree $n$ vanishing at the north pole whose positivity set
 occupies at most a fraction $17/\log n\le35/\log\lambda_n$ of the cap of radius $c/n$ about it; second pass (verified): the same holds on caps of
 radius $c/n$ for every $c>0$, with the fraction at most $8.1k/\log\lambda_n$ when $c<j_{k,1}$, the first positive zero of $J_k$; these thresholds are
 sharp for the star-shaped sign patterns used, and on caps of radius $c_n/n$ with $c_n\to\infty$ slowly the fraction is at most
-$4.04\max(1,\log\log n)/\log n\to0$; question (a) with a fixed constant beyond the wavelength scale, i.e.\ the slowest admissible rate of decay,
-remains open; paper version~2 final (both passes) --- see the section \emph{Our progress} below.
+$4.04\max(1,\log\log n)/\log n\to0$; third pass (verified): on every smooth closed surface, for large $\lambda$ and discs of radius
+$R\ge\lambda^{-1/2}$ whose concentric half-disc meets the positivity set, the fraction is at least
+$\frac b{\log\lambda}(1+\log\min(R\sqrt\lambda,\log\lambda))$; paper version~2 final (first and second pass) --- see the section \emph{Our progress}
+below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -85,19 +88,19 @@ z$ and then ``transplanted'' to a small chart at the north pole of $\mathbb S^2$
 radii $r_i$ obtained this way decay very rapidly.
 \item \emph{Lower bounds at every scale} \cite[Thm.~1.4]{NPS}: the ratio is $\ge a/(\log\lambda\sqrt{\log\log\lambda})$
 for every disc $D$ such that $\{f_\lambda>0\}$ meets $\frac12D$, and $\ge a/\log\lambda$ for radii
-$<(\lambda\log\log\lambda)^{-1/2}$ (footnote on p.~3). Hence $1/\log\lambda$ is the smallest possible order of the
-ratio, up to the factor $\sqrt{\log\log\lambda}$ (problem N081).
+$<(\lambda\log\log\lambda)^{-1/2}$ (footnote on p.~3). The factor $\sqrt{\log\log\lambda}$ is removed in problem N081, so
+$1/\log\lambda$ is the smallest possible order of the ratio at every scale.
 \item \emph{Fixed radius}: for discs of radius $\ge r$ the ratio is $\ge\mathrm{const}(r)>0$ (Donnelly--Fefferman
 \cite{DF88} with Nadirashvili \cite{Nad91}; real-analytic metrics), so necessarily $r_i\to0$.
 \item \emph{Constraint at wavelength scale} (recorded in the catalog as a consequence of \cite[Thm.~3.2]{NPS}): a ratio
 $\le C/\log\lambda$ on a disc of radius $\asymp\lambda^{-1/2}$ forces the doubling exponent of the rescaled eigenfunction
-to be $\ge\lambda^{c/\sqrt{\log\log\lambda}}$. This is compatible with the Donnelly--Fefferman bound
+to be $\ge\lambda^{c/\sqrt{\log\log\lambda}}$ (and $\ge\lambda^{c/C}$ by problem N081). This is compatible with the Donnelly--Fefferman bound
 $\beta(D,f_\lambda)\le a\sqrt\lambda$ \cite{DF88}, so no obstruction to (b) is known.
 \item \emph{Random eigenfunctions}: Muirhead--Wigman \cite{MW26} prove that random spherical harmonics are sign-balanced
 at small scales; this is typical, not extremal, behaviour and does not address (a) or (b).
 \item \emph{No construction or obstruction found}: none of the 55 works citing \cite{NPS} (OpenAlex, complete list) and
 no arXiv, zbMATH or web search (Dec~6, 2026) gives a construction at slower scales or an obstruction.
-\item \emph{Most recent confirmation of openness}: Muirhead--Wigman, arXiv:2604.22567 v2 (May 2026) \cite{MW26}:
+\item \emph{Most recent confirmation of openness in the literature}: Muirhead--Wigman, arXiv:2604.22567 v2 (May 2026) \cite{MW26}:
 ``Nazarov-Sodin-Polterovich posed the question at what scales the quasi-symmetry persists''.
 \item \emph{Difficulty} (catalog assessment, not a result): at $r\asymp\lambda^{-1/2}$ the Bessel modes
 $J_m(\sqrt\lambda\,r)e^{im\theta}$ differ from $r^me^{im\theta}$ by $O(1)$ for small $m$, so the $\exp\exp$ sign pattern
@@ -105,10 +108,11 @@ of the examples would have to survive this distortion.
 \end{itemize}
 
 \section{Our progress}
-verified (passed hostile audit and blind reconstruction) --- partial result.
+verified (passed hostile audit and blind reconstruction) --- solved.
 
 \begin{quote}
-\textbf{Answer: (b) yes, also in the refined form (b$_c$) for every $c>0$; (a) open.} Let $\mathcal H_n$ be the space of real spherical harmonics of
+\textbf{Answer: (a) the slowest possible rate is the wavelength, $r_i\sim\lambda_i^{-1/2}$: a sequence of radii is admissible if and only if
+$\sup_ir_i\sqrt{\lambda_i}<\infty$; (b) yes, also in the refined form (b$_c$) for every $c>0$.} Let $\mathcal H_n$ be the space of real spherical harmonics of
 degree $n$, $\lambda_n=n(n+1)$, $\mathbf n$ the north pole, $B(x,r)$ the closed geodesic cap of radius $r$ about $x$, and
 $\operatorname{ratio}(f,D)=\operatorname{Area}(\{f>0\}\cap D)/\operatorname{Area}(D)$. Let $j_{k,1}$ be the first positive zero of $J_k$
 ($j_{0,1}\approx2.4048$, $j_{1,1}\approx3.8317$), $\vartheta_{n,1}$ the smallest positive zero of $\vartheta\mapsto P_n(\cos\vartheta)$, and (b$_c$)
@@ -141,6 +145,21 @@ $C/\log\lambda_n$ with a fixed $C$.
 $B(x,c/n)$ lies within distance $w/n$ (in the exponential chart at $x$) of $k$ equally spaced diameters of the cap, then
 $c\le j_{k,1}(1-\frac{c^2}{6n^2})^{-1}+w/\sin\frac\pi{2k}$. In (D), $w\to0$ as $n\to\infty$.
 \end{itemize}
+\emph{Third pass (question (a)).}
+\begin{itemize}
+\item[(F)] Let $(S,g)$ be a compact connected surface without boundary with a $C^\infty$ metric. There are $\lambda_0\ge3$ and $b>0$, depending only
+on $g$, such that for every $\lambda\ge\lambda_0$, every real eigenfunction $f_\lambda\not\equiv0$ and every metric disc $D$ of radius
+$R\in[\lambda^{-1/2},\operatorname{inj}(S))$ such that $\{f_\lambda>0\}$ meets $\frac12D$,
+\[
+\operatorname{ratio}(f_\lambda,D)\ \ge\ \frac b{\log\lambda}\Bigl(1+\log\min\bigl(R\sqrt\lambda,\ \log\lambda\bigr)\Bigr).
+\]
+\item[(G)] Consequently, if $\operatorname{ratio}(f_i,D_i)\le C/\log\lambda_i$ with a fixed $C$, where $\lambda_i\to\infty$ and $D_i$ is a disc of
+radius $r_i<\operatorname{inj}(S)$ centred at a zero of $f_i$, then $\limsup_ir_i\sqrt{\lambda_i}\le\max(1,e^{C/b})$. With (D): let $n_i\ge1$ be
+degrees with $n_i\to\infty$ and let $r_i\in(0,\pi)$. There are $C$, nonzero $f_i\in\mathcal H_{n_i}$ and caps $D_i$ of radius $r_i$ centred at zeros
+of $f_i$ with $\operatorname{ratio}(f_i,D_i)\le C/\log\lambda_i$ for all $i$ if and only if $\sup_ir_i\sqrt{\lambda_i}<\infty$. Moreover, there is an
+absolute $b'>0$ such that for every $c>0$ and $n\ge n_0(c)$ every nonzero $f\in\mathcal H_n$ has
+$\operatorname{ratio}(f,B(x,c/n))\ge b'(1+\log^+c)/\log\lambda_n$ on the caps centred at its zeros $x$.
+\end{itemize}
 
 \emph{Proof in brief.} The harmonics are those of \cite[\S6.2]{NPS}, built from an entire function that is close to $\exp(e^w)$ in the half-strip
 $\{\operatorname{Re}w\ge0,\ |\operatorname{Im}w|\le\pi/2\}$ and bounded outside it, but transplanted to caps of radius comparable to $1/n$
@@ -155,24 +174,39 @@ of order one is then minus the absolute value of a spherical harmonic whose noda
 by $n$, it is asymptotically proportional to $-|J_k(|Y|)\sin k\varphi|$, hence negative off the diameters when $c<j_{k,1}$. (D$'$) follows by letting $k$ grow slowly with $n$, and (E) from
 Barta's inequality: if a nonzero $f\in\mathcal H_n$ is $\le0$ on a domain $\Omega$, then $\lambda_1^{\mathrm{Dir}}(\Omega)\ge\lambda_n$.
 
+For (F), use problem N081: in an isothermal disc of radius $\frac14\lambda^{-1/2}$ centred at a zero $p$ one has $f_\lambda=\operatorname{Re}(e^sG)$ with $G$
+holomorphic, $G(p)=0$ and $|s|\le\frac12$. If the positivity set has rescaled area $\mathsf a_p$ in the middle part of this disc, then the variation
+of $\arg G$ on circles, and with it the logarithm of the growth of $f_\lambda$, increases at least by a factor $c\,2^{c/\mathsf a_p}$ from an inner
+to an outer radius (the argument of \cite[\S2]{NPS} for sectors). If $\mathsf a_p$ is small, the three circles theorem for $G$ shows that a comparable
+growth is found around another zero at distance at most $\frac12\lambda^{-1/2}$, so the step can be repeated. Doubling exponents are at most
+$a\sqrt\lambda$ \cite{DF88}. Therefore $\sum1/\mathsf a_p\le C\log\lambda$ along a path of $m$ steps, and at least half of the steps have
+$\mathsf a_p\ge cm/\log\lambda$. The steps have length at most $\lambda^{-1/2}$, and zeros are dense at the wavelength scale; hence every disc of
+radius $\rho\lambda^{-1/2}$, $\rho\ge16$, contains at least $c\rho$ different wavelength cells with $\mathsf a_p\ge c\rho/\log\lambda$. Taking disjoint
+discs and summing over the scales $16\le\rho\le K/4$ gives total rescaled area at least $cK^2\log K/\log\lambda$ in a disc of radius
+$K\lambda^{-1/2}$, $K\le(\log\lambda)^{1/3}$. (If some $\mathsf a_p$ in this disc is not small, one cell is enough, since
+$K^{-2}\ge(\log\lambda)^{-2/3}$.) Larger discs contain many disjoint discs of this kind. (G) follows from (F), (D) and problem N081.
+
 \emph{Credit.} As far as we can tell, (A) and (A$'$) are new; the harmonics are those of \cite[\S6.2]{NPS}, and the new part is the estimate. The
 closest known result is a deterministic statement of Muirhead--Wigman \cite[Proposition~5.4(b)]{MW26}: a fixed sign imbalance, on caps that need
 not be centred at a zero, at radii from $C\lambda^{-1/2}$ to $\lambda^{-1/4}/C$; it neither implies (A) nor follows from it. The integral formula is
 classical in substance (Bauer--Peschl; Vekua's representation of solutions of elliptic equations with analytic coefficients), and the idea of
 moving the contour away from the half-strip also appears, in another setting, in an unrefereed 2026 preprint. (B) is folklore, and (C) is an
 elementary consequence of it. (D) and (D$'$) are new as far as we can tell; the jump function and its $\bar\partial$-gluing follow
-\cite[\S6.1]{NPS}. (E) is a routine consequence of Barta's classical inequality (1937).
+\cite[\S6.1]{NPS}. (E) is a routine consequence of Barta's classical inequality (1937). (F) and (G) are new as far as we can tell; the reduction to
+wavelength discs and the variation of the argument are those of \cite{NPS}, and the credits for the representation $\operatorname{Re}(e^sG)$ are given
+in problem N081.
 
-\noindent\emph{Still open:} question (a) with a fixed constant beyond the wavelength scale, i.e.\ whether a bound $C/\log\lambda$, with $C$
-independent of the radius, is possible on caps of radius $r_n$ centred at zeros with $nr_n\to\infty$, for instance $r_n=n^{-\gamma}$ with $\gamma<1$
-(the constant in (D) grows like $c$), and so the slowest admissible rate of decay; and whether there is a matching lower bound $a(c)/\log n$ on caps
-$B(x,c/n)$ centred at zeros, or a lower bound that grows with $c$.
+\noindent\emph{Still open:} nothing in questions (a) and (b) as stated. The exact order of the smallest ratio on discs of radius $K\lambda^{-1/2}$,
+as a function of $K$, is not known: for large fixed $K$ and $\lambda\to\infty$ it lies between $c\log K/\log\lambda$ (F) and $CK/\log\lambda$ (D).
 \end{quote}
 
+The proofs in this section were generated using Grok Bot using Grok Build.
+
 {\raggedright
-Audit record: \texttt{targets/quasisymmetry-scale/AUDIT.md}.\\
+Audit records: \texttt{targets/quasisymmetry-scale/AUDIT.md} (first and second pass) and \texttt{targets/local-asymmetry-sharp/AUDIT.md} (third
+pass; complete proofs in \texttt{targets/local-asymmetry-sharp/constructor\_A.md}, \S7).\\
 Paper: \emph{Logarithmic sign asymmetry of spherical harmonics at the wavelength scale}, \texttt{paper/quasisymmetry-scale/main.pdf}
-(Curated by Paata Ivanisvili; version~2, 28~pp., final, passed two independent paper audits; it covers both passes).\par}
+(Curated by Paata Ivanisvili; version~2, 28~pp., final, passed two independent paper audits; it covers the first and second pass).\par}
 
 \begin{thebibliography}{99}
 \bibitem{NPS} F.~Nazarov, L.~Polterovich, M.~Sodin, \emph{Sign and area in nodal geometry of Laplace eigenfunctions},

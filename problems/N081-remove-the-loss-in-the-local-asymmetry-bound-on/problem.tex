@@ -34,7 +34,10 @@ Amer.\ J.\ Math.\ \textbf{127} (2005), no.~4, 879--910; arXiv:math/0402412, DOI~
 Section~1 (Introduction): paragraph before Theorem~1.4, Theorem~1.4, and the footnote to the sentence introducing
 Theorem~1.5 (p.~3 of the arXiv v2 PDF); discussion in Section~7.1 (p.~30). Theorem numbers follow arXiv v2.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); solved --- yes, the factor can be removed: on every smooth closed
+surface there is $a=a(g)>0$ with $\operatorname{Area}(S_+(\lambda)\cap D)\ge\frac a{\log\lambda}\operatorname{Area}(D)$ for every $\lambda\ge3$ and
+every metric disc $D$ whose half $\frac12D$ meets $S_+(\lambda)$, and the companion form for Schr\"odinger equations holds as well --- see the section
+\emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -85,7 +88,7 @@ $\|q\|_\infty<\varepsilon_0$ ($\varepsilon_0$ a small absolute constant), $F\not
 \]
 Theorem~3.2 of \cite{NPS} gives $\operatorname{Area}\{F>0\}\ge c/(\log\beta^*(F)\sqrt{\log\log\beta^*(F)})$; the desired
 improvement is $\operatorname{Area}\{F>0\}\ge c/\log\beta^*(F)$, which is known for harmonic $F$ (Theorem~2.2 of
-\cite{NPS}).
+\cite{NPS}). Both statements are now proved, see Section~\ref{sec:our}.
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
@@ -99,7 +102,9 @@ rapidly (whether this can happen at wavelength scale is problem N083).
 \item \emph{Harmonic functions} \cite[Thms.~1.8, 2.2, 6.1]{NPS}: if $u\not\equiv0$ is harmonic in $\mathbb D$ and
 $u(0)=0$, then $\operatorname{Area}(\{u>0\})\ge c_0/\log\beta^*(\mathbb D,u)$; this is sharp (harmonic polynomials
 $\operatorname{Re}P_N$ with $\deg P_N=N$, $P_N(0)=0$, $\operatorname{Area}(\{\operatorname{Re}P_N>0\}\cap\mathbb D)\le
-c/\log N$), and the Nadirashvili constant satisfies $\mathcal N_d\asymp1/\log d$.
+c/\log N$), and the Nadirashvili constant satisfies $\mathcal N_d\asymp1/\log d$. For a nonzero analytic $f$ in $\mathbb D$ with $f(0)=0$ the
+same lower bound, multiplied by $\alpha$, holds for the area of the preimage of any sector of opening $\alpha$ (Nazarov--Sodin
+\cite[Thm.~1.5]{NS04}).
 \item \emph{Origin of the loss}: Lemma~3.4 of \cite{NPS} factors $F=\varphi\cdot(U\circ h)$ with $U$ harmonic, $\varphi>0$
 and $h$ a $K$-quasiconformal homeomorphism of $\mathbb D$, $K\le1+c_2\|q\|$. Mori's theorem ($h$ is $1/K$-H\"older)
 and Astala's area distortion $\operatorname{Area}(h(E))\le c_3\operatorname{Area}(E)^{1/K}$ \cite{Ast} give Lemma~3.9:
@@ -107,25 +112,77 @@ $\operatorname{Area}\{F>0\}\ge c_4(\log\beta^*(F))^{-1-c_2\|q\|}$, and rescaling
 \cite[p.~5]{NPS}: ``The double logarithm term is the price we pay for the fact that the transition from the
 eigenfunction $f_\lambda$ to the approximating harmonic function $u$ is given by a quasiconformal homeomorphism, which in
 general is only H\"older.'' Logunov--Malinnikova \cite{LM19} also attribute the loss to the method. A bi-Lipschitz
-factorization (problem N082) would remove it \cite[\S7.1]{NPS}.
+factorization (problem N082) would remove it as well \cite[\S7.1]{NPS}; the proof in Section~\ref{sec:our} does not need one.
 \item \emph{Fixed scale}: for a fixed radius $r$ the ratio is $\ge\mathrm{const}(r)$ for real-analytic metrics
 (Donnelly--Fefferman \cite{DF88}, Nadirashvili \cite{Nad91}). For smooth metrics on closed surfaces, quasi-symmetry at a
 fixed radius is announced by Logunov--Nazarov \cite{LN} (cited as ``to appear'' in \cite{MW26}); it is a different
 statement from the scale-uniform bound above.
-\item \emph{No improvement found}: none of the 55 works citing \cite{NPS} (OpenAlex, complete list, checked Dec~6, 2026)
-removes the double logarithm; arXiv and zbMATH searches gave nothing new. Muirhead--Wigman \cite{MW26} treat random
-eigenfunctions only. In the related planar Landis problem (N097), Kukavica--Xu \cite{KX26} (unrefereed) claim that the
-analogous $\sqrt{\log}$ loss caused by quasiconformal maps is genuine; this does not decide the present question.
-\item \emph{Most recent confirmation of openness}: Muirhead--Wigman, arXiv:2604.22567 v2 (21 May 2026) \cite{MW26}:
+\item \emph{No improvement in the literature}: none of the works citing \cite{NPS} (OpenAlex, complete list, checked on Dec~6
+and again on Dec~21, 2026) removes the double logarithm; arXiv and zbMATH searches gave nothing new. Muirhead--Wigman
+\cite{MW26} treat random eigenfunctions only. In the related planar Landis problem (N097), Kukavica--Xu \cite{KX26}
+(unrefereed) claim that the analogous $\sqrt{\log}$ loss is genuine. There is no conflict with Section~\ref{sec:our}: their
+potentials are large, whereas here the potential is small after rescaling to the wavelength, so that a positive solution with
+bounded logarithmic gradient exists in the whole disc.
+\item \emph{Most recent confirmation of openness in the literature}: Muirhead--Wigman, arXiv:2604.22567 v2 (21 May 2026) \cite{MW26}:
 ``For $d=2$, Nazarov-Sodin-Polterovich posed the question at what scales the quasi-symmetry persists, and proved
 [\ldots] $\ge a/(\log\lambda_j\cdot\sqrt{\log\log\lambda_j})$ [\ldots] The lower bound [\ldots] is sharp up to the factor
 $\sqrt{\log\log\lambda_j}$''.
-\item \emph{What is open}: the bound $a/\log\lambda$ for all discs of radius $\ge(\lambda\log\log\lambda)^{-1/2}$ on a
-general smooth surface (and the corresponding Schr\"odinger form).
+\item \emph{What was open before this project}: the bound $a/\log\lambda$ for all discs of radius
+$\ge(\lambda\log\log\lambda)^{-1/2}$ on a general smooth surface (and the corresponding Schr\"odinger form).
 \end{itemize}
 
-\section{Our progress}
-No progress yet.
+\section{Our progress}\label{sec:our}
+verified (passed hostile audit and blind reconstruction) --- solved.
+
+\begin{quote}
+\textbf{Answer: yes, the factor $\sqrt{\log\log\lambda}$ can be removed; the conjecture above is true.}
+
+\emph{Theorem.} Let $(S,g)$ be a compact connected surface without boundary with a $C^\infty$ Riemannian metric. There is $a=a(g)>0$ such that
+for every $\lambda\ge3$, every real $f_\lambda\not\equiv0$ with $\Delta_gf_\lambda+\lambda f_\lambda=0$ and every metric disc $D$ of radius less
+than the injectivity radius with $S_+(\lambda)\cap\frac12D\ne\varnothing$,
+\[
+\operatorname{Area}(S_+(\lambda)\cap D)\ \ge\ \frac a{\log\lambda}\,\operatorname{Area}(D).
+\]
+By \cite[Thm.~1.5]{NPS} the order $1/\log\lambda$ is best possible.
+
+\emph{Schr\"odinger form.} There is an absolute $c>0$ such that if $q\in L^\infty(\mathbb D)$ is real, $\|q\|_\infty\le\frac18$, and $F\not\equiv0$
+is a real solution of $\Delta F+qF=0$ in $\mathbb D$ with $F(0)=0$, then $\operatorname{Area}\{F>0\}\ge c/\log\beta^*(F)$. More precisely,
+\[
+\operatorname{Area}\{|z|<\tfrac14,\ F>0\}\ \ge\ \frac c{\log(3+\beta)},\qquad
+\beta=\log\frac{\max_{|z|\le3/4}|F|}{\max_{|z|\le1/8}|F|}.
+\]
+
+\emph{Proof in brief.} Since $q$ is small, there is a positive solution $\varphi$ of the same equation, $\varphi(0)=1$, that is close to~$1$
+\cite[Lemma~3.3]{NPS}; Green's potential also gives $|\nabla\log\varphi|\le\frac12$. Put $u=F/\varphi$, so that
+$\operatorname{div}(\varphi^2\nabla u)=0$, and let $v$, $v(0)=0$, be the conjugate function: $v_x=-\varphi^2u_y$, $v_y=\varphi^2u_x$. In
+\cite{NPS} the function $u+iv$ is used, which is only quasiregular. Take instead $w=\varphi u+iv/\varphi$, whose real part is $F$. A direct
+computation gives $\bar\partial w=(\bar\partial\log\varphi)\,\overline w$. By the similarity principle of Bers and Vekua, $w=e^sG$ with $G$
+holomorphic in $\mathbb D$, $G(0)=0$ and $|s|\le\sup|\nabla\log\varphi|\le\frac12$. Hence $F=\operatorname{Re}(e^sG)>0$ wherever
+$|\arg G|<\frac\pi3$, because $\frac\pi3+\frac12<\frac\pi2$. For a holomorphic $G\not\equiv0$ with $G(0)=0$ the set where $\arg G$ lies in a
+fixed sector has area at least $c/\log(\text{doubling exponent of }G)$: this is a theorem of Nazarov and Sodin \cite[Thm.~1.5]{NS04}, proved by the
+method of \cite[\S2]{NPS}. The doubling exponents of $G$ and of $F$ are comparable, because $v$ is controlled by $u$ (Caccioppoli's inequality and
+the mean value property of $G$). There is no change of variables, so no area is lost. The passage to surfaces is that of \cite[\S5]{NPS}: isothermal
+coordinates, discs of radius comparable to $\lambda^{-1/2}$ centred at zeros, the Donnelly--Fefferman bound $\beta(D,f_\lambda)\le a\sqrt\lambda$
+(\cite{DF88}, \cite[Thm.~4.1]{NPS}), and the density of the nodal set at the wavelength scale.
+
+\emph{A second proof} (from the blind reconstruction) keeps the quasiregular map $u+iv$ of \cite{NPS} but never moves an area through a quasiconformal map. It measures
+growth by the largest number of solutions of $u+iv=ic$, $c\in\mathbb R$, in a disc. If this number does not double between the radii $r$ and $r+5\rho$, then the zeros in the smaller disc
+give disjoint channels in $\{u>0\}$ (inverse branches continued along rays), and a length--area argument shows that together they have area at least $c\rho^2$ near the circle $|z|=r$.
+
+\emph{Credit.} The strategy is that of \cite{NPS}, and the sector theorem is due to Nazarov and Sodin \cite{NS04}. The similarity principle is
+classical \cite{Bers,Vek}; for $\operatorname{div}(\varphi^2\nabla u)=0$ with a positive solution $\varphi$ it was used, in the form
+$\varphi^2u+iv$, by Kenig, Silvestre and Wang \cite[\S2]{KSW15} in their work on Landis' conjecture in the plane. New, as far as we can tell, is the
+combination: the similarity principle in place of the quasiconformal change of variables, together with a sector of opening less than $\pi$.
+
+\noindent\emph{What remains:} nothing for the question as stated. On discs of radius $R\ge\lambda^{-1/2}$ the bound improves by a factor of order
+$1+\log\min(R\sqrt\lambda,\log\lambda)$, see problem N083. The existence of a bi-Lipschitz factorization (problem N082) and the analogue in higher
+dimensions (problem N084) are separate questions.
+\end{quote}
+
+The proofs in this section were generated using Grok Bot using Grok Build.
+
+{\raggedright
+Audit record: \texttt{targets/local-asymmetry-sharp/AUDIT.md}. Complete proofs: \texttt{targets/local-asymmetry-sharp/constructor\_A.md}, \S\S3--6.\par}
 
 \begin{thebibliography}{99}
 \bibitem{NPS} F.~Nazarov, L.~Polterovich, M.~Sodin, \emph{Sign and area in nodal geometry of Laplace eigenfunctions},
@@ -142,5 +199,11 @@ cited as ``to appear'' in \cite{MW26}.
 \bibitem{MW26} S.~Muirhead, I.~Wigman, \emph{Sign-balance of random Laplace eigenfunctions}, arXiv:2604.22567 (2026).
 \bibitem{KX26} I.~Kukavica, Q.~Xu, \emph{The sharp logarithmic loss in vanishing order for real planar Schr\"odinger
 equations}, arXiv:2611.33801 (2026).
+\bibitem{NS04} F.~Nazarov, M.~Sodin, \emph{Coarse equidistribution of the argument of entire functions of finite order}, Mat.\ Fiz.\ Anal.\
+Geom.\ \textbf{11} (2004), no.~4, 492--506; arXiv:math/0410341.
+\bibitem{Bers} L.~Bers, \emph{Theory of pseudo-analytic functions}, Institute for Mathematics and Mechanics, New York University, New York, 1953.
+\bibitem{Vek} I.~N.~Vekua, \emph{Generalized analytic functions}, Pergamon Press, London, 1962.
+\bibitem{KSW15} C.~Kenig, L.~Silvestre, J.-N.~Wang, \emph{On Landis' conjecture in the plane}, Comm.\ Partial Differential Equations \textbf{40}
+(2015), no.~4, 766--789; arXiv:1404.2496.
 \end{thebibliography}
 \end{document}
