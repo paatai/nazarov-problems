@@ -217,7 +217,7 @@ Status at 2026-12-21 02:58 PT:
       unconditional (two-sided at speed R for every q ∈ 𝒜_m). Both answered YES (addenda 06:44–06:45 PT). VERIFIED 06:50 PT →
       N095 sheet item (12) (upper tail at speed R and N^{≥δ} at speed R^{m/(m−1)} for every q ∈ 𝒜_m, m ≥ 2; with (11),
       two-sided at speed R). F1, F2, R1, R5 and the row-15 tag sent to the constructor (bc-5f99e869) for version 2 at 06:50 PT;
-      then the auditor confirms. Target closed apart from that;
+      version 2 DONE 06:52 PT (md5 06242ff7…, 508 lines), confirmation requested 06:53 PT. Target closed apart from that;
     - eighth-pass planner (bc-83e49025, `targets/EIGHTH_PASS_CANDIDATES.md`): DONE 05:21 PT (md5 64c85a57…, 323 lines), five
       candidates; all five launched 05:36 PT (neutral prompts, same-VM workers):
       - rank 1, N094: Var N(f_L) ≥ c L^m for the trigonometric ensembles (cube and ball) on T^m, m ≥ 2, by smooth band-limited

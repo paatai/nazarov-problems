@@ -49,7 +49,7 @@ Audit status of what is cited: [CB] items verified (`targets/nodal-concentration
 | 12 | **Theorem L** (diameter $\ge\delta$) for every $q\in\mathcal A_m$, speed $R^{m/(m-1)}$ ($R^{3/2}$ for $m=3$) | [proved] | §6 |
 | 13 | $\beta_0(m)=m$ suffices | [proved] | Remark 2.11; necessity not claimed |
 | 14 | **Corollary 2S(a)**: two-sided concentration at speed $R$ for Bargmann–Fock and for $q\in\mathcal A_m$ with $\lvert K(x)\rvert\le Ce^{-b\lvert x\rvert^\alpha}$, $\alpha\ge m/(m-1)$ | [proved] | 11 + [BMR20, Cor. 1.6], hypotheses checked (Lemma 7.1) |
-| 15 | **Corollary 2S(b)**: two-sided concentration at speed $R$ for every $q\in\mathcal A_m$ | [conditional on (LT$_m$): lower tail at a speed $\ge R$] | 11 |
+| 15 | **Corollary 2S(b)**: two-sided concentration at speed $R$ for every $q\in\mathcal A_m$ | [proved] | 11 + N095 sheet item (11) (lower tail at speed $R^m$, which gives (LT$_m$)); the Addendum of `targets/rm-upper-tail/audit_hostile_A.md` checks that every $q\in\mathcal A_m$ satisfies (W1$_m$)–(W3) with the same count and the same ν |
 | 16 | Theorem U at speed $R^m$ | [conditional on (OBT$_k$), $2\le k\le m$] | §7 |
 | 17 | Theorem L at speed $R^m$ | [conditional on (OBT$_k$), $2\le k\le m-1$] | §7 |
 | 18 | (MEP$_k(c_*)$) ⇒ (OBT$_k$) | [proved] | Prop. 7.3; [CB] Thm 10.2 |
@@ -80,6 +80,9 @@ the covariance decays only polynomially. (E3) $\prod_j\operatorname{sech}x_j$, $
 > **Theorem U.** For every ε>0 there are $c>0$, $C,R_0<\infty$ (depending on $m,q,S,\varepsilon$) with $\mathbb P\{N_S(R;F)>(\nu+\varepsilon)\operatorname{vol}S(R)\}\le Ce^{-cR}$ for $R\ge R_0$.
 
 > **Theorem L.** For every ε>0 and $\delta\in(0,1]$ there are $c>0$, $C,R_0<\infty$ with $\mathbb P\{N^{\ge\delta}_S(R;F)>(\nu+\varepsilon)\operatorname{vol}S(R)\}\le Ce^{-cR^{m/(m-1)}}$ for $R\ge R_0$.
+
+Measurability of $N^{\ge\delta}_S(R;F)$ is not checked; $\mathbb P$ of events defined by it is outer probability, and the proof bounds such an event by inclusion, on $\Omega_*$, in a
+finite union of measurable events ([CB] (B11), [AU] §8, [KU] §11).
 
 > **Corollary 2S.** (a) If $|K(x)|\le C_Ke^{-b|x|^\alpha}$ for $|x|\ge1$, with $b>0$ and $\alpha\ge m/(m-1)$ (e.g. Bargmann–Fock, α=2, and every kernel in (E1)), then for every
 > ε>0: $\mathbb P\{|N_S(R;F)-\nu\operatorname{vol}S(R)|>\varepsilon\operatorname{vol}S(R)\}\le Ce^{-cR}$ for $R\ge R_0$.
@@ -332,7 +335,7 @@ all one-face constants ($m_\alpha$, $m_\beta$, $m_E^2$, $\mathbb E\tilde X_j$, $
 **Remark 5.2.** Independence is used only for $F_r$ (events E2, E4); analyticity only for $F$ (Propositions 4.1, 4.3); the power-law remainder $G_r$ only through one-tile suprema
 (r1)–(r3) and (Few). No analytic cut-off is needed.
 
-**Remark 5.3 ($m=2$).** For $m=2$: $C_2=1$, the skeleton consists of edges, Proposition 4.3 with $k=2$ is [AU] Prop. J$^\tau$ for boxes of side ℓ, (H$_{1/2}$) is [CB] Lemma H, and
+**Remark 5.3 ($m=2$).** For $m=2$: $C_2=1$, the skeleton consists of edges, Proposition 4.3 with $k=2$ is the argument of [AU] Lemma J₀ (boxes of side $\ell\le\ell_\tau$), up to constants and open versus closed boxes, (H$_{1/2}$) is [CB] Lemma H, and
 the proofs of §§5–6 become [AU] Theorems AU, AL ([CB] Theorems B, B′ for Bargmann–Fock).
 
 ## 6. Proof of Theorem L, and where the speed is lost
@@ -367,7 +370,8 @@ super-additive topological count satisfying a law of large numbers $N(sB)/(s^d\o
 every γ>0 there is $c_4$ with $\mathbb P[N(sB)/(s^d\operatorname{Vol}B)\le c_N-\varepsilon]\le c_4\exp(-\gamma s^{d\alpha/(d+\alpha)})$, $s\ge1$. (The proof uses $\bar\kappa(r)=\sup_{|x|\ge r}|\kappa(x)|$,
 so the decay is needed for $|\kappa|$, which is our hypothesis.) Checks: $F$ is $C^\infty$ and stationary (Lemma 2.3), nondegenerate (Lemma 7.1), (1.4) holds by Lemma 2.4(i). Take
 $N(B)$ = the number of components of $Z(F)$ contained in $B$ (a topological count, listed as an example in [BMR20, §1.2]; super-additive for disjoint sets). Its proof uses the law of
-large numbers only for cubes (translates of $rB_0$), and for closed cubes it holds with $c_N=\nu$ by (NS) on open cubes and
+large numbers only for cubes (translates of $rB_0$) — the law of large numbers of [BMR20, Cor. 1.6] is stated for every affine stratified set, and only its use for closed
+cubes, in their proof, is verified here — and for closed cubes it holds with $c_N=\nu$ by (NS) on open cubes and
 $N(F;\Lambda^\circ(x,t))\le N(F;\Lambda(x,t))\le N(F;\Lambda^\circ(x,t+1))$. Choose finitely many disjoint closed cubes $B_1,\dots,B_n\subset S$ with
 $(\nu-\varepsilon/2)\sum_i\operatorname{vol}B_i\ge(\nu-\varepsilon)\operatorname{vol}S$. Super-additivity gives
 $\mathbb P\{N_S(R;F)<(\nu-\varepsilon)\operatorname{vol}S(R)\}\le\sum_i\mathbb P\{N(RB_i)<(\nu-\varepsilon/2)R^m\operatorname{vol}B_i\}\le nc_4e^{-\gamma R^{m\alpha/(m+\alpha)}}$, and
@@ -425,7 +429,7 @@ the decoupling obstacle of [CB] (O3) (truncation destroys information at scale $
 - *McAuley* [McA26] (v2): Theorem 2.3 (Basic + CovDecay-Int, any $d$; covers $\mathcal A_m$) gives $\operatorname{Var}\Phi(\Lambda_R)\sim\sigma^2R^d$ and CLTs — by Chebyshev only $O(R^{-m})$
   tails. Theorem 2.4 and Corollary 2.5 (super-polynomial $O(R^{-N})$) need, for component counts in $d\ge3$, Assumption ArmDecay-NonCrit, which McAuley notes holds for
   $|\ell|>\ell_c$ and "in higher dimensions it will not" cover all non-critical levels; at the nodal level ℓ=0 with $\ell_c>0$ (proved for Bargmann–Fock-type fields in $d\ge3$,
-  Duminil-Copin–Rivera–Rodriguez–Vanneuville arXiv:2108.08008) both alternatives fail, since $\{f\ge-\epsilon\}$ and $\{f\le\epsilon\}$ percolate. So no super-polynomial bound
+  Duminil-Copin–Rivera–Rodriguez–Vanneuville arXiv:2108.08008v3) both alternatives fail, since $\{f\ge-\epsilon\}$ and $\{f\le\epsilon\}$ percolate. So no super-polynomial bound
   is available at ℓ=0 for $m\ge3$, and none of these results is exponential.
 - *Beliaev–Muirhead–Rivera* [BMR20, Cor. 1.6]: lower tail only, any dimension (used in Corollary 2S(a)); *Rivera–Vanneuville* [RV19]: planar lower tail.
 - *Beliaev–McAuley–Muirhead* (arXiv:2205.09085, CLT for component counts, any $d$; arXiv:2303.07823, covariance formula and variance bounds): second-order results only;
@@ -485,6 +489,20 @@ was polynomial (variance asymptotics \cite[Theorem~2.3]{McA26} and Chebyshev's i
 (it would follow from exponential joint tails for the component counts of $F$ restricted to separated $k$-dimensional cubes, $2\le k\le m$; for $N^{\ge\delta}$, $2\le k\le m-1$;
 an $\R^m$ analogue of Lemma~U), the two-sided bound for kernels with slowly decaying covariance, other levels, and long-range
 fields". *Audit record:* add "item (11): \texttt{targets/rm-upper-tail/AUDIT.md}". *Bibliography:* add
-`\bibitem{DRRV} H.~Duminil-Copin, A.~Rivera, P.-F.~Rodriguez, H.~Vanneuville, \emph{Existence of an unbounded nodal hypersurface for smooth Gaussian fields in dimension $d\ge3$}, arXiv:2108.08008.`
+`\bibitem{DRRV} H.~Duminil-Copin, A.~Rivera, P.-F.~Rodriguez, H.~Vanneuville, \emph{Existence of an unbounded nodal hypersurface for smooth Gaussian fields in dimension $d\ge3$}, arXiv:2108.08008v3.`
 *Progress label for (11):* "claimed, audit pending". *Answer box (optional addition):* "in every dimension $m\ge3$ the upper tail holds at speed $R$ for the Bargmann--Fock field and
 the analytic class, so for the Bargmann--Fock field the count concentrates at speed $R$ in both directions."
+
+## Changelog
+
+**Version 2** (2026-12-21 06:52 PT), after the hostile audit `targets/rm-upper-tail/audit_hostile_A.md` (§3 and its Addendum); the result is VERIFIED and recorded
+as N095 sheet item (12). Only these changes, in the audit's wording:
+- F1: after Theorem L (§1.3), the outer-probability convention for events defined by $N^{\ge\delta}_S(R;F)$.
+- F2: Remark 5.3 cites the argument of [AU] Lemma J₀ instead of [AU] Prop. J$^\tau$.
+- R1: §7 (proof of Corollary 2S(a)), one clause on the scope of the law of large numbers in [BMR20, Cor. 1.6].
+- R5: DRRV cited as arXiv:2108.08008v3 (§8 findings; bibitem in §9).
+- Ledger row 15: Corollary 2S(b) tagged [proved], by Theorem U and sheet item (11), whose lower tail at speed $R^m$ gives (LT$_m$) for every $q\in\mathcal A_m$ (audit
+  Addendum). The conditional wording of Corollary 2S(b) in the Summary, §1.3 and §7 is left as in version 1; its proviso is now met.
+
+Item numbers in §9 are those proposed in version 1 (there "(11)" is this result, now sheet item (12)); "sheet item (11)" in row 15 is the lower-tail item.
+Version 1: md5 57cfd6d779835e72c9ea87f58acbdec6, 490 lines.

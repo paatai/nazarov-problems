@@ -161,3 +161,12 @@ check independently, as an addendum to their files. The coordinator verdict foll
 
 N095 stays half: the upper tail at speed R^m (R² in the plane) is open, and so is the trigonometric ensemble, whose two tails are
 under review. Target closed, apart from the version-2 confirmation.
+
+Constructor A version 2 (bc-5f99e869; stamped 06:52 PT): `constructor_A.md` md5 06242ff7…, 508 lines (23 insertions, 5 deletions
+against version 1 of commit b47c9984).
+- It applies F1 (outer probability after Theorem L), F2 (Remark 5.3 cites the argument of [AU] Lemma J₀), R1 (the scope of
+  BMR20's law of large numbers) and R5 (DRRV v3).
+- It tags ledger row 15 [proved], by Theorem U and sheet item (11), citing the audit's Addendum. Nothing else changes, per the
+  constructor and the coordinator's reading of the diff.
+- The changelog notes that §9 still calls this result "(11)", the number proposed in version 1; the sheet records it as (12).
+- Confirmation requested from the hostile auditor (bc-4a8a12b2) at 06:53 PT. The verified record above is unchanged.
