@@ -16,6 +16,7 @@ from fractions import Fraction as F
 
 import mpmath as mp
 
+sys.dont_write_bytecode = True   # code_A is read-only for this script
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "code_A"))
 from bb import corr_bb, dims  # noqa: E402
 
