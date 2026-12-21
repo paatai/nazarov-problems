@@ -3030,8 +3030,21 @@ problems:
   year: 1992
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: for all p, q > 2, each direction of the conjecture (Λ(p) implies uniform log-integrability with exponent (q−2)/2, and the converse implication to Λ(q)) is equivalent to a uniform statement for finite sets of frequencies. If the uniform log-integrability condition holds for some p > 2, the set is a Λ(2)-set; this links the second direction with the open Λ(2)-set problem. Necessary conditions for log-integrability: Rudin''s bound for arithmetic progressions with the same exponent as for Λ(p)-sets (known in substance) and an explicit bound for the dimension of Hilbert cubes. For general orthonormal systems the second direction is false. A random test family of subsets of {0,1}^r for the second direction. New as far as we can tell, with credits to Hare, Mikheev, Astashkin and Mandelbrojt. Open: the conjecture itself, for all pairs 2 < q < p'
   openness_file: catalog/openness/E1_uncertainty.md
+  target: lambda-p-log-integrability
+  progress: partial
+  result: partial
+  short_title: 'Λ(p)-sets and uniform log-integrability: finite form of the conjecture and the link with the Λ(2)-set problem'
+  keywords:
+  - Λ(p)-sets
+  - log-integrability
+  - lacunary series
+  - Turán lemma
+  - Λ(2)-set problem
+  - Hilbert cubes
+  - random sets
+  recorded: '2026-12-21 14:44 PT'
 - id: N128
   slug: havin-s-question-log-integrability-for-zygmund-l
   title: 'Havin''s question: log-integrability for Zygmund-lacunary spectra'

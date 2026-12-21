@@ -1,5 +1,9 @@
 Curated by Paata Ivanisvili
 
+> **Read with the corrections F1–F7 in `audit_hostile_A.md`, §2 (added after the audit; no theorem changes).** F1: for F_r as a set of integers the statement on progressions needs an extra argument, given there; without it, read "progressions of ℤ^r". F2: Hare (1988),
+> Proposition 4.1, is a precedent for Remark 6. F5: the open cases are the pairs 2 < q < p. The final sheet text is the one in `problems/N127-*/problem.tex`, not Section 9 below.
+
+
 # N127. Λ(p)-sets versus uniform log-integrability: reduction to finite sets, the link with the Λ(2)-set problem, and arithmetic necessary conditions
 
 Problem id: **N127** (Kislyakov-type conjecture, red sheet: no progress before). Constructor A, fourteenth pass, area E.

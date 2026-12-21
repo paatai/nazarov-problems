@@ -191,4 +191,7 @@ Jones–Wolff 1988 (100 of 115) and Alessandrini–Magnanini 1992 (OpenAlex, Dec
 undefined reference, no overfull or underfull box. I looked at all pages. The new section contains the disclosure sentence once and the line "Audit record". The status line assumes that the
 blind reconstruction also ends with VALID; the coordinator must check this before applying the patch.
 
-Finished: 14:45 PT.
+The coordinator applied this patch at 14:42 PT (commit be1a9e38). I checked that the pre-patch sheet plus the patch equals the committed sheet. F1–F5 concern `constructor_A.md`, which the sheet
+cites for the full proofs; they are still to be applied there.
+
+Finished: 14:44 PT.

@@ -32,3 +32,5 @@ the second bound in C5 comes from the sharp Hausdorff–Young inequality on ℝ�
 **VERIFIED** (hostile audit and blind reconstruction both passed). Recorded on N118 as a partial result (half): the conjecture holds for all star bodies when k divides n, with the equality cases; the asymptotic form holds for all k < n/2; the full conjecture holds for even n and
 bodies with a transitive symmetry in both halves. Open: k ∤ n, first case (n, k) = (5, 2). The sheet uses the auditor's patch; the remark that I_kK exists for k = 2, 3 and smooth convex K of positive curvature is quoted from Gardner–Koldobsky–Schlumprecht (Theorem 1).
 Paper in preparation: `paper/busemann-k-intersection/`.
+
+**Addendum (14:44 PT).** The auditor revised Section 5 (novelty) of `audit_hostile_A.md` after the report; the verdicts, the fixes and the patch are unchanged. New md5 73023e0f0969f6526e71e8060f1c4c15. The constructor's report now starts with a note on the corrections F1–F3.

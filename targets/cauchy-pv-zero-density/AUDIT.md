@@ -27,3 +27,5 @@ absolutely continuous with respect to area, Theorem 1 was known (Tolsa–Verdera
 ## Coordinator's verdict (14:42 PT)
 **VERIFIED** (hostile audit and blind reconstruction both passed). F1–F5 are applied to `constructor_A.md` (new md5 32fdf1b942c64ac393d86deef7dde046; the audited version is in the git history); F6 is the auditor's sheet patch, applied. Recorded on N054 as a partial result (half): positive solutions without atoms are carried by
 countably many rectifiable curves and are absolutely continuous with respect to arc length. Open: general complex measures; an intrinsic description of the rectifiable solutions. Paper in preparation: `paper/cauchy-pv-zero-density/`.
+
+**Addendum (14:44 PT).** Final version of `audit_hostile_A.md` (only its closing lines changed): md5 642deb08adfc64c5052d9ea81507506a.

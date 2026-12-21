@@ -1,5 +1,9 @@
 Curated by Paata Ivanisvili
 
+> **Read with the corrections F1–F4 in `audit_hostile_A.md` (added after the audit; no theorem changes).** F1: for k = 2 and bodies invariant under unit complex numbers, and for k = 4 and unit quaternions, Theorem 1 was known (Saroglou–Wannerer). F2: credit to Haddad–Ludwig for one
+> case of (8.1). F3: one approximation step in Section 8. The final sheet text is the one in `problems/N118-*/problem.tex`, not Section 12 below.
+
+
 # N118: Busemann's inequality for k-intersection bodies (question of Koldobsky, Paouris and Zymonopoulou)
 
 Problem id: N118. Role: constructor A, fourteenth pass, area D.

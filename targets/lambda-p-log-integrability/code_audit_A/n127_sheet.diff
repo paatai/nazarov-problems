@@ -1,0 +1,81 @@
+--- a/problems/N127-kislyakov-type-conjecture-p-sets-versus-uniform/problem.tex
++++ b/problems/N127-kislyakov-type-conjecture-p-sets-versus-uniform/problem.tex
+@@ -29,7 +29,9 @@
+ \noindent\textbf{Area:} Uncertainty principles, exponential sums and quasianalyticity (topic: lacunary Fourier series, $\Lambda(p)$-sets).\\
+ \textbf{Source:} F.~L.~Nazarov, \emph{On the theorems of Tur\'an, Amrein--Berthier, and Zygmund}, Zap.\ Nauchn.\ Sem.\ POMI \textbf{201} (1992), 117--123 (Russian); English transl.\ J.\ Math.\ Sci.\ (N.Y.) \textbf{78} (1996), no.~2, 195--198, DOI 10.1007/BF02366034; no arXiv version \cite{N92}. ``\foreignlanguage{russian}{ГИПОТЕЗА} (\foreignlanguage{russian}{осторожный вариант})'' (Conjecture, cautious version), p.~122 of the Russian original; attributed there to S.~V.~Kislyakov.\\
+ \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+-\textbf{Our progress:} No progress yet.
++\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- both directions are equivalent to uniform statements for
++finite sets, direction (ii) is linked with the open $\Lambda(2)$-set problem, and (c)$_p$ has arithmetic consequences; the conjecture remains open (see the
++section \emph{Our progress} below).
+ 
+ \section{Statement}
+ \subsection*{Verbatim statement}
+@@ -81,7 +83,56 @@
+ \end{itemize}
+ 
+ \section{Our progress}
+-No progress yet.
++verified (passed hostile audit and blind reconstruction); partial result --- finite form, link with the $\Lambda(2)$-set problem, necessary conditions; the
++conjecture remains open.
++
++\begin{quote}
++\textbf{Notation.} Let $\lambda_p(\Lambda)$ be the best constant in $\|f\|_p\le\lambda\|f\|_2$, $\mathrm{spec}\,f\subset\Lambda$. So (b)$_p$ means
++$\lambda_p(\Lambda)<\infty$, and (c)$_p$ means $K_p(\Lambda)<\infty$. A \emph{Hilbert cube} of dimension $k$ is a set
++$\{a+\sum_{i\le k}\varepsilon_id_i:\varepsilon\in\{0,1\}^k\}$ with nonzero $d_i$.
++\begin{itemize}
++\item[(1)] \emph{Finite form.} Let $p,q>2$. The implication (b)$_p\Rightarrow{}$(c)$_q$ holds for every $\Lambda\subset\Z$ if and only if
++$\sup\{K_q(F):F\subset\Z\text{ finite},\ \lambda_p(F)\le C\}<\infty$ for every $C<\infty$. The implication (c)$_p\Rightarrow{}$(b)$_q$ holds for every
++$\Lambda\subset\Z$ if and only if $\sup\{\lambda_q(F):F\subset\Z\text{ finite},\ K_p(F)\le C\}<\infty$ for every $C<\infty$.
++\item[(2)] \emph{Direction (ii) and the $\Lambda(2)$-set problem.} If $K_p(\Lambda)<\infty$ for some $p>2$, then $\Lambda$ is a $\Lambda(2)$-set:
++$\|f\|_2\le C\|f\|_1$ for $\mathrm{spec}\,f\subset\Lambda$, where $C$ depends only on $p$ and $K_p(\Lambda)$. It is an open problem \cite{Ast} whether every
++$\Lambda(2)$-set is a $\Lambda(q)$-set for some $q>2$ (we found no solution up to December 2026). If a set with (c)$_p$ is not a $\Lambda(q)$-set for any
++$q>2$, then the answer is no. If the answer is yes, then for all $p>2$ and $C$ there are $q>2$ and $C'$ such that $K_p(\Lambda)\le C$ implies
++$\lambda_q(\Lambda)\le C'$.
++\item[(3)] \emph{Necessary conditions for \textup{(c)}$_p$, $p>2$.} Every finite arithmetic progression $P$ satisfies
++$|\Lambda\cap P|\le1+2(\pi e^2K_p(\Lambda)|P|)^{2/p}$; Rudin's condition for $\Lambda(p)$-sets has the same exponent \cite[Theorem~3.5]{Rud}. Every Hilbert
++cube in $\Lambda$ has dimension at most $\frac2{\log2}(8K_p(\Lambda))^{2/(p-2)}$.
++\item[(4)] \emph{General orthonormal systems.} There is an orthonormal system whose closed span satisfies the analogue of (c)$_p$ for every $p>2$ and the
++inequality $\|f\|_q\le C\|f\|_2$ for no $q>2$. So a proof of direction (ii) must use properties of the characters.
++\item[(5)] \emph{A test family for direction (ii).} Let $\log_4(8/3)<\alpha<1$. Let $F_r\subset\{0,1\}^r$ contain each point independently with probability
++$2^{-(1-\alpha)r}$, and define $\lambda_p(F_r)$ and $K_p(F_r)$ by functions on $\mathbb T^r$. (The map $m\mapsto\sum_jm_jN_j$ with fast growing $N_j$ turns
++$F_r$ into a set of integers and changes any given one of these constants as little as we wish.) With probability tending to $1$, $\lambda_4(F_r)$ grows
++exponentially in $r$, every progression in $\Z^r$ meets $F_r$ in at most two points, and the Hilbert cubes in $F_r$ have bounded dimension. So the conditions
++in (3) do not show that $K_p(F_r)$ is unbounded. If $\P(K_p(F_r)\le C)$ does not tend to $0$ for some $p>4$ and some $C$, then direction (ii) is false, by (1).
++If direction (ii) is true, then $K_p(F_r)\to\infty$ in probability for every $p>4$. We do not know which case holds.
++\end{itemize}
++\end{quote}
++\emph{Proof in brief.} (1) We glue finite sets $F_j$ to $\Lambda=\bigcup_j(m_j+n_jF_j)$, where $n_1,m_1,n_2,m_2,\dots$ grow very fast. We replace the blocks of $f$ by
++independent copies, the last block first. Nazarov's form of Tur\'an's lemma \cite[Theorem~1.4]{N93} and compactness control the change of the distribution of
++$|f|$. Khintchine's inequality and a small-ball estimate for sums $\sum c_je^{i\varphi_j}$ with independent phases settle the independent model. This gives
++$K_p(\Lambda)\le C_p(1+\sup_jK_p(F_j))$ and $\lambda_p(\Lambda)\le C_p\sup_j\lambda_p(F_j)$ for all $p>2$ at once. (2) By Chebyshev's inequality,
++$|f|\ge t_0(p,K_p(\Lambda))\|f\|_2$ on a set of measure at least $\frac12$; the last statement follows by gluing. (3) We use a function with spectrum in
++$\Lambda\cap P$ and a zero of order $|\Lambda\cap P|-1$, and the product $\prod_i(1+e^{id_ix})$, whose logarithm has mean zero. (4) Take
++$z_k(1+2^k\mathbf 1_{A_k})$, normalized, with independent uniform unimodular $z_k$ and independent events $A_k$ of probability $4^{-k}$. (5) We compute the
++second moment of the number of solutions of $a+b=c+d$ in $F_r$ and count the Hilbert cubes in $\{0,1\}^r$.
++
++\emph{Credit.} The bound for progressions is known in substance: (c)$_p$ implies condition (c) of Mandelbrojt's theorem with $\alpha=2/p$, and dilations pass from
++intervals to progressions. Mikheev (\cite{Mik} for $p=2$, \cite{Mih} for $p>0$) and Hare \cite[Theorem~1.2]{Hare} proved that a $\Lambda(p)$-set contains no
++Hilbert cube with $2^k$ distinct elements when $k$ is large. For each $p>8/3$ Hare also found a random set that contains no large cube and is not a
++$\Lambda(p)$-set \cite[Proposition~4.1]{Hare}; her sets violate Rudin's condition, the sets in (5) do not. Item (4) is a variant of \cite[Example~2]{Ast}.
++Gluing is a standard device for $\Lambda(p)$-sets. The rest is new as far as we can tell.
++
++\emph{Still open:} (b)$_p\Rightarrow{}$(c)$_q$ and (c)$_p\Rightarrow{}$(b)$_q$ for every pair $2<q<p$; whether (c)$_p$ for some $p>2$ implies the $\Lambda(q)$
++property for some $q>2$.
++
++The proofs in this section were generated using Grok Bot using Grok Build.
++
++Audit record: \texttt{targets/lambda-p-log-integrability/AUDIT.md}
+ 
+ \begin{thebibliography}{99}
+ \bibitem{N92} F.~L.~Nazarov, \emph{On the theorems of Tur\'an, Amrein--Berthier, and Zygmund}, Zap.\ Nauchn.\ Sem.\ POMI \textbf{201} (1992), 117--123 (Russian); English transl.\ J.\ Math.\ Sci.\ (N.Y.) \textbf{78} (1996), no.~2, 195--198, DOI 10.1007/BF02366034.
+@@ -90,5 +141,9 @@
+ \bibitem{Sar} A.~Sartori, \emph{Asymptotic nodal length and log-integrability of toral eigenfunctions}, Comm.\ Math.\ Phys.\ \textbf{402} (2023), no.~2, 1513--1549, DOI 10.1007/s00220-023-04752-3; arXiv:2101.06985.
+ \bibitem{Mik} I.~M.~Mikheev, \emph{On series with gaps}, Mat.\ Sb.\ \textbf{98} (1975), no.~4, 538--563 (Russian).
+ \bibitem{Man} S.~Mandelbrojt, \emph{Quasianalytic classes of functions}, GIITL, Moscow--Leningrad, 1937 (Russian).
++\bibitem{Rud} W.~Rudin, \emph{Trigonometric series with gaps}, J.\ Math.\ Mech.\ \textbf{9} (1960), 203--227.
++\bibitem{Mih} I.~M.~Miheev (Mikheev), \emph{Trigonometric series with gaps}, Anal.\ Math.\ \textbf{9} (1983), no.~1, 43--55.
++\bibitem{Hare} K.~E.~Hare, \emph{Arithmetic properties of thin sets}, Pacific J.\ Math.\ \textbf{131} (1988), no.~1, 143--155.
++\bibitem{Ast} S.~V.~Astashkin, \emph{$\Lambda(p)$-spaces}, J.\ Funct.\ Anal.\ \textbf{266} (2014), no.~8, 5174--5198.
+ \end{thebibliography}
+ \end{document}
