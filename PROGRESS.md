@@ -1411,3 +1411,11 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   - N2 was applied verbatim as revision 3.3 (commit a40d4b95). main.tex md5 bfd8307b… is identical to audit 3's patched
     copy; main.pdf md5 bbb21ad8…, 20 pp. The build is clean, and the text differs only in that sentence.
   - Audit 4 was asked to check N2; then FINAL. Optional O3 (audit 4) and O5 (audit 3) are not applied.
+- 2026-12-21 01:43 PT — **Leja paper FINAL (revision 3.3).** Audit 4 (bc-1fd6cbe1) CONFIRMED N2 (`AUDIT_paper_4.md`,
+  "Round 3.3 check", md5 d19af67c…). The diff is the single hunk, and the sentence is correct and consistent with §10. Both
+  paper audits have now confirmed revision 3.3. STATUS.md is set to FINAL.
+  - N162 sheet: the τ-Leja tails of Remark 8.9(4) are recorded. For τ < 1 the stacks are tails of τ-Leja sequences of
+    finite unions of discs, so a Key Lemma restricted to τ-Leja configurations fails with K-independent constants.
+  - Verification: found by audit 4, blind T1 VALID, re-derived by audit 3. Coordinator verdict in
+    `targets/leja-complex/AUDIT.md`.
+  - The paper line is updated (20 pp., four paper audits). N162 stays half (commit 74b249f2).
