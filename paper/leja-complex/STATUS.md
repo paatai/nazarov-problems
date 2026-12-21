@@ -163,7 +163,8 @@ Both scripts are single-threaded (numpy, mpmath) and each output file reproduces
   - |Q(a)|, Λ′ and Λ_n for disc Leja sequences started at a ∈ {0.3, 0.7, 0.9}.
 
 ## Status
-**FINAL — REVISION 3.3** (2026-12-21 01:42 PT). Paper audits 3 and 4 both confirmed revision 3.3.
+**FINAL (revision 3.4: acknowledgments only)** (2026-12-21 02:55 PT). Paper audits 3 and 4 both confirmed revision 3.3;
+revision 3.4 changes only the acknowledgments sentence (no mathematical change, no re-audit needed).
 - **Revision 2** (2026-12-20 23:27 PT; `REVISIONS.md`, Round 2): main.tex md5 21b81314…, main.pdf md5 c0b04691…, 20 pp.
   - The verified negative answer to the former Problem 9.1 (CKL_sep fails on 𝔻̄ for every τ, A, C) is recorded in the new
     §8, with complete proofs.
@@ -229,7 +230,13 @@ Both scripts are single-threaded (numpy, mpmath) and each output file reproduces
   8.9(4), Problem 10.1, O2 and Problem 10.4. The rebuilt text is identical to the committed PDF.
 - **FINAL** (2026-12-21 01:42 PT): revision 3.3, main.tex md5 bfd8307b…, main.pdf md5 bbb21ad8…, 20 pp. The N162 sheet
   records the τ-Leja tails of Remark 8.9(4).
-- N1, the acknowledgments line, is house convention and stays.
+- **Revision 3.4** (2026-12-21 02:55 PT; `REVISIONS.md`, Revision 3.4): acknowledgments only. main.tex md5
+  0e2a464f28ca80e9e730026f4fdb413f, main.pdf md5 86b530b19c9e015c9232b10bb5278114, 20 pp. (unchanged). The build is clean
+  (three runs of `TZ=America/Los_Angeles pdflatex`, aux files removed, Author "Curated by Paata Ivanisvili"), and the PDF
+  text differs from 3.3 only in the acknowledgments line.
+- N1, the acknowledgments line: since revision 3.4 it follows `targets/ROLES.md` lines 7–9 (continuation-run rule for new
+  versions). The Acknowledgments subsection reads exactly the sentence prescribed there, which replaces the first-run
+  sentence of line 67; that exception does not apply to the versions made in this run.
 
 Previous status: **FINAL** (passed two independent paper audits; both round-1 re-reviews PASS on main.tex md5 c2799049…, main.pdf md5
 ae7d9cee…, 15 pp.). All required changes of both audits are applied (see `REVISIONS.md`); novelty restricted to Leja and τ-Leja sequences,

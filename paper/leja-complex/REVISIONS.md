@@ -186,3 +186,17 @@ as amended, conditional on one verbatim scope fix, N2. It was applied by the coo
 - The pdftotext output differs from revision 3.2 only in the two lines of this sentence.
 - Not applied (optional): audit 4's O3 (a clause on the discs B_{ℓ,t} in Remark 8.9(4)) and audit 3's O5 (a pointer from
   §1.4 to Remark 8.9(4)).
+
+## Revision 3.4 (2026-12-21 02:55 PT): acknowledgments only
+A compliance revision, with no mathematical change and no re-audit needed. The continuation-run rule in `targets/ROLES.md`,
+lines 7–9, prescribes the exact sentence of the unnumbered Acknowledgments subsection for new papers and new versions, and it
+replaces the earlier acknowledgment sentence. The older exception at line 67 applies only to first-run versions. Revisions
+2–3.3 were made in this run, so keeping the old line (N1, "house convention") was against that rule.
+- main.tex l.808 (Acknowledgments): the first-run sentence of ROLES.md line 67 is replaced, verbatim, by the sentence
+  prescribed in ROLES.md lines 7–9. The section-level sentence that opens §8 and everything else are unchanged; a script
+  confirmed that this is the only difference from revision 3.3.
+- Before (revision 3.3): main.tex md5 bfd8307b…, main.pdf md5 bbb21ad8…. After: main.tex md5
+  0e2a464f28ca80e9e730026f4fdb413f, main.pdf md5 86b530b19c9e015c9232b10bb5278114, 20 pp. (unchanged).
+- Build: three runs of `TZ=America/Los_Angeles pdflatex` in /tmp. 0 warnings, no undefined references, no over/underfull
+  boxes; aux files removed. Author "Curated by Paata Ivanisvili", Creator and Producer empty. The pdftotext output differs
+  from revision 3.3 only in the acknowledgments line.
