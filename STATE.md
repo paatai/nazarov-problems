@@ -14,7 +14,7 @@ Log: PROGRESS.md section "Continuation run"; literature log `catalog/recheck/LOG
 Build PDFs with `TZ=America/Los_Angeles` set: the machine clock is UTC, and LaTeX's \today (the "Status as of" line) would
 otherwise show the next day in the evening. Write all dates and times in Pacific time.
 
-Status at 2026-12-21 11:08 PT:
+Status at 2026-12-21 11:10 PT:
 - Disks: 46 yellow, 43 green, 74 half, 74 red. At the start of the run they were 43, 42, 65, 87.
 - Literature: N044, N079, N177 found solved (preprints, each checked independently in full).
 - Verified this run (hostile audit + blind reconstruction; recorded on the sheets, in problems.yaml and in each AUDIT.md):
@@ -391,7 +391,9 @@ Status at 2026-12-21 11:08 PT:
         o(n^{m/2})). New as far as we can tell (m = 1 known). Hostile audit A bc-a58f5bea and blind A (level 1, claims P1–P6)
         bc-a7fa2ee4 launched 10:13 PT (due about 12:00 PT). Audit DONE 10:48 PT (md5 292a4b9a…, 410 lines; code_audit_A torus
         Monte Carlo): VALID WITH FIXES (F1 false summary inequality, F2 reduction to connected X, F3 bibliography, F4 sheet text =
-        audit §6); new as far as we can tell (m ≥ 2). Waiting for blind A.
+        audit §6); new as far as we can tell (m ≥ 2). Blind A DONE 11:05 PT (md5 e0b2f275…, 608 lines): P1–P5 VALID (one theorem
+        for N_d, Ñ_d, N_conn with weights 1, 2, 0; deck-involution equivariance), P6 consistent. VERIFIED 11:10 PT → N094 item (8)
+        (placed after (7)). TARGET CLOSED.
       - rank 3, N225: Var N_⋆ ≥ cR^{2d−α_K} for long-range q∗W in d ≥ 3, α_K < 2, at every level with a sign-definite Dini
         derivative of ν_⋆; order R^{2d−α_K} with BMM25 (bc-c6f7df72, `targets/longrange-variance-order/`, due about 11:20 PT;
         novelty caveat: BMM22 end of §2 and McA26 §1.1).

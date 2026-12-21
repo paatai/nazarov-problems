@@ -41,7 +41,7 @@ nodal domains; for random trigonometric polynomials on $\mathbb T^m$, $m\ge2$,
 $c_mL^m\le\operatorname{Var}N(f_L)\le C_mL^m(1+\log L)^m$ (degree at most $L$ in each variable) and
 $c_mL^m\le\operatorname{Var}N(f_L)\le C_mL^{(3m-1)/2}$ (frequencies in the ball $|k|\le L$), and the same lower bounds hold for
 nodal domains; for random real algebraic hypersurfaces of a real projective manifold of dimension $m\ge2$ (Kostlan's
-hypersurfaces of $\R P^m$ included), $\operatorname{Var}N_d\asymp d^{m/2}\asymp\E N_d$, also for nodal domains; for the band-limited ensembles $f_T=\sum_{\alpha^2T^2\le\mu_j\le T^2}\xi_j\varphi_j$ of $-\Delta_g+V$ on a closed Riemannian manifold of dimension $m\ge2$ ($0\le\alpha<1$), $\operatorname{Var}N(f_T)\ge c\,T^m$, also for nodal domains --- see the
+hypersurfaces of $\R P^m$ included), $\operatorname{Var}N_d\sim\operatorname{vol}(\R X)\,\sigma^2_{BF}(m)\,d^{m/2}$ (volume for the metric defined by the curvature of $L$), with $\E N_d\asymp d^{m/2}$, also for nodal domains; for the band-limited ensembles $f_T=\sum_{\alpha^2T^2\le\mu_j\le T^2}\xi_j\varphi_j$ of $-\Delta_g+V$ on a closed Riemannian manifold of dimension $m\ge2$ ($0\le\alpha<1$), $\operatorname{Var}N(f_T)\ge c\,T^m$, also for nodal domains --- see the
 section \emph{Our progress} below.
 
 \section{Statement}
@@ -106,7 +106,7 @@ on compact manifolds.
 
 \section{Our progress}
 verified (passed hostile audit and blind reconstruction) --- partial results (an asymptotic formula for the variance for Kostlan's
-ensemble, and its order on every real projective manifold; two-sided bounds for trigonometric ensembles; a volume-order lower bound for band-limited ensembles on every closed manifold).
+ensemble and on every real projective manifold; two-sided bounds for trigonometric ensembles; a volume-order lower bound for band-limited ensembles on every closed manifold).
 
 \begin{quote}
 \textbf{Partial result; the problem remains open.}
@@ -158,7 +158,7 @@ Here $\E N_d\asymp d^{m/2}$ is due to Gayet and Welschinger \cite[Theorem~1.1]{G
 with $m=2$, $N(f_n)=2N_n-\mathbf 1\{n\text{ odd}\}$ almost surely, where $N_n$ counts the components in $\R P^2$, so
 $\operatorname{Var}N(f_n)=4\operatorname{Var}N_n$ and (5) is equivalent to (1) in that case. For $m\ge3$ the same identity holds for odd
 $n$ (see (6)); for even $n\ge4$ it fails, since two components with connected preimage in $\mathbb S^m$ then occur with positive
-probability. For $m\ge3$, (1) and (5) are proved independently.
+probability. The defect $2N_n-N(f_n)$, which is the number of components of $Z(f_n)$ invariant under $x\mapsto-x$, nevertheless has variance $o(n^{m/2})$, by (8). For $m\ge3$, (1) and (5) are proved independently.
 
 \smallskip
 \noindent For Kostlan's ensemble $f_n$ on $\mathbb S^m$, $m\ge2$, the normalized variance in (1) converges:
@@ -169,7 +169,7 @@ components contained in a cube for the Bargmann--Fock field on $\R^m$, the stati
 \cite[Theorems~1.2--1.3]{BMM24}, \cite[Theorem~2.3]{McA26} (arXiv v2 numbering). The same limit holds for the number of nodal domains.
 Let $N_n$ be the number of components of $Z(f_n)$ in $\R P^m$, as in (5) with $X=\mathbb CP^m$ and $d=n$. If $m=2$, or if $n$ is odd,
 then $N(f_n)=2N_n-\mathbf 1\{n\text{ odd}\}$ almost surely, so $\operatorname{Var}N_n=\frac14\operatorname{Var}N(f_n)$ and
-$n^{-m/2}\operatorname{Var}N_n\to\frac12|\mathbb S^m|\,\sigma^2_{BF}(m)$, for $m=2$ along all $n$ and for $m\ge3$ along odd $n$.
+$n^{-m/2}\operatorname{Var}N_n\to\frac12|\mathbb S^m|\,\sigma^2_{BF}(m)$, for $m=2$ along all $n$ and for $m\ge3$ along odd $n$; by (8), this limit holds along all $n$ for every $m\ge2$.
 \end{itemize}
 \smallskip
 \noindent Let $(M,g)$ be a closed connected Riemannian manifold of dimension $m\ge2$, $V\in C^\infty(M)$ real, and $P=-\Delta_g+V$ with a
@@ -186,6 +186,22 @@ smooth metric, as a consequence of \cite[Theorem~3]{NS16}, and \cite[Remark~1.3]
 (7) gives the volume order from below. For $M=\mathbb T^m$, $V=0$ and $\alpha=0$, $f_T$ is a multiple of the ball ensemble of (4) with
 $L=T$, so (7) contains the ball case of (4). No upper bound of order $T^m$ is known for these ensembles; the normalized kernel decays
 only like $(1+T\,d(x,y))^{-(m+1)/2}$ near the diagonal.
+
+\smallskip
+\noindent In the setting of (5) the normalized variance converges, with the Bargmann--Fock constant of (6). Let $\mathbf g$ be the
+Riemannian metric $\frac i2R^h(\cdot,J\cdot)$ on $\R X$, where $R^h$ is the curvature of $(L,h)$ and $J$ the complex structure (for
+$(\mathbb CP^m,\mathcal O(1),h_{FS})$ it is the quotient of the round metric of the unit sphere), and let $\tilde X\to\R X$ be the double
+cover formed by the unit vectors $e$ of the real line bundle $\R L$.
+\begin{itemize}
+\item[(8)] \emph{Variance asymptotics for real algebraic manifolds.}
+$\lim_{d\to\infty}d^{-m/2}\operatorname{Var}N_d=\operatorname{vol}_{\mathbf g}(\R X)\,\sigma^2_{BF}(m)$, and the same limit holds for the
+number of components of $\R X\setminus Z(s_d)$. Let $\tilde N_d$ be the number of components of the zero set of
+$e\mapsto h^d(s_d,e^{\otimes d})$ on $\tilde X$. Then $d^{-m/2}\operatorname{Var}\tilde N_d\to4\operatorname{vol}_{\mathbf g}(\R X)\,
+\sigma^2_{BF}(m)$, and the number of components of $Z(s_d)\cap\R X$ whose preimage in $\tilde X$ is connected has variance $o(d^{m/2})$.
+For $(\mathbb CP^m,\mathcal O(1),h_{FS})$ one has $\tilde X=\mathbb S^m$, and the statement for $\tilde N_d$ is (6). For Kostlan's
+hypersurfaces of $\R P^m$, (8) gives $n^{-m/2}\operatorname{Var}N_n\to\frac12|\mathbb S^m|\,\sigma^2_{BF}(m)$ along all $n$, for every
+$m\ge2$, and the number $2N_n-N(f_n)$ of components of $Z(f_n)\subset\mathbb S^m$ invariant under $x\mapsto-x$ has variance $o(n^{m/2})$.
+\end{itemize}
 \end{quote}
 
 \noindent\emph{Proof in brief.}
@@ -283,6 +299,23 @@ sequence for $M=W\cup(M\setminus Z)$, $W$ a collar of $Z$, the first Betti numbe
 components is the dimension of a quotient of $H_1(M;\mathbb Q)$. Our blind reconstruction verifies the hypotheses differently: it proves every lower bound for an auxiliary field with a smooth
 spectral cutoff inside the band, whose kernel decays at every distance, and transfers it to $f_T$ through the order
 $\operatorname{Cov}f_T\ge\operatorname{Cov}g_T$ of the covariance operators.
+\item \emph{The limit on real algebraic manifolds} (item (8)). The variance identity behind (5) is rewritten as a signed two-point
+Kac--Rice integral over pairs of base points of $\R X$; its weight at a pair of points is the product of the jumps of $N_d$, in the
+directions of the peak sections at the two points, for two zero sets conditioned to be singular there. The weight does not depend on the
+choice of local frames, so a non-trivial $\R L^d$ causes no difficulty. On an event of probability close to $1$, the jump equals the jump of
+the number of components of the zero set in a ball of fixed radius $R$, in the scale $d^{-1/2}$, around the singular point, now with
+factor $1$: there is one singular point, and the argument uses nothing about $\R X$ outside the ball. At a fixed base point, the
+conditioned fields in normal charts at the two points converge to the conditioned Bargmann--Fock pair, by the near-diagonal expansion of
+the Bergman kernel \cite{DLM06} and an explicit comparison of the two charts. The two-point bounds behind (5), uniform in the base point,
+and the exponential decay \cite{MM15} give dominated convergence, first in the second point and then in the base point, so the local limits
+need not be uniform in the base point. The limit is McAuley's integral from (6), with $\operatorname{vol}_{\mathbf g}(\R X)$ in place of
+$\frac12|\mathbb S^m|$. For Kostlan's ensemble the argument runs directly on $\R P^m$; applied to the number of self-antipodal components,
+whose jump vanishes on the good event, it gives the bound $o(n^{m/2})$. On $\tilde X$ the jump is twice the local one, which gives the
+factor $4$. Nodal domains follow from the bound on $\Omega_d-N_d$ in the proof of (5) above.
+Our blind reconstruction proved (8) independently, as one statement for $N_d$, $\tilde N_d$ and the number of components with
+connected preimage in $\tilde X$: on the good event their jumps are $1$, $2$ and $0$ times the local jump, the number of lifts to
+$\tilde X$ of the singular point, and for the last count the identifications that make the jump local commute with the deck
+involution of $\tilde X$; for $X=\mathbb CP^m$ the count $\tilde N_d$ is $N(f_n)$, and this recovers (6).
 \end{itemize}
 
 \noindent\emph{Novelty and credit.}
@@ -340,7 +373,7 @@ $\R^m$. McAuley \cite[\S2.5]{McA26} anticipated limit theorems on manifolds thro
 above); we use instead the finite-dimensional identity behind (1). New are the localization of the jumps on the sphere, with the
 antipodal factor $2$, and the transfer of Severo's uniqueness theorem to the conditioned Bargmann--Fock field. Through the identity
 $N(f_n)=2N_n-\mathbf 1\{n\text{ odd}\}$, (6) also gives the first limit of $d^{-m/2}\operatorname{Var}N_d$ on a real projective
-manifold that we know of (Kostlan's hypersurfaces of $\R P^m$; along odd $n$ if $m\ge3$).
+manifold that we know of (Kostlan's hypersurfaces of $\R P^m$; along odd $n$ if $m\ge3$). Item (8) removes the parity restriction and treats general $(X,L,h)$.
 \item Item (7): we found no lower bound of order $T^m$, or of any power of $T$, for the variance of the number of nodal components of
 band-limited ensembles on a general closed manifold or for $m\ge3$ (searches of Dec.~21, 2026). On the round $\mathbb S^2$ with $V=0$ and
 $\alpha<1$ the ensemble is isotropic and its correlations decay like a power of the distance (at antipodal points the normalized kernel
@@ -350,6 +383,18 @@ the local limit of the kernel and the decay of its values at large rescaled dist
 recalled in \cite[\S2.1]{SW}, which uses no hypothesis on the geodesic flow; here they are derived, with a potential and with
 derivatives uniformly on $M$, from the heat kernel expansion and finite propagation speed. New are the volume order, general $(M,g)$
 and $V$, all $m\ge2$, and the verification of the hypotheses of the one-bump theorem on a general closed manifold.
+\item Item (8): apart from the case of Kostlan's hypersurfaces covered by (6), we found no variance asymptotics for the number of
+components of random real algebraic hypersurfaces of a real projective manifold of dimension $m\ge2$ in the literature, in particular none
+for Kostlan's hypersurfaces of $\R P^m$ in even degree when $m\ge3$ (searches of Dec.~21, 2026). Known results concern the expectation,
+namely the limit of $d^{-m/2}\E N_d$ \cite{NS16} and the order of the expected Betti numbers \cite{GW14,GW16}, and the variance of the
+volume and of linear statistics of $Z(s_d)$ \cite{Let19,LP19}. For $m=1$ the components are points, and variance asymptotics and a
+central limit theorem for their number are known \cite{Dal15,LP19,AL21}. McAuley \cite[\S2.5]{McA26} anticipated limit theorems on
+manifolds (see the bullet on item (6)). The proof is that of (6), run on $\R X$ with an integral over the base point in place of rotation
+invariance: the signed two-point formula behind (5), weighted by the jumps of the count on $\R X$; the localization of the jumps with
+factor $1$ (one critical point per crossing, instead of an antipodal pair); the near-diagonal expansion of the Bergman kernel
+\cite{DLM06} for the local limits, and its exponential decay \cite{MM15} for the domination. New are the limit for general $(X,L,h)$, the
+even degrees for Kostlan's ensemble when $m\ge3$, the double-cover count, and the bound $o(n^{m/2})$ for the variance of the number of
+self-antipodal components.
 \end{itemize}
 
 \noindent\emph{What remains.}
@@ -360,9 +405,8 @@ constants in (1)(b).
 \cite{NS20}; the first step of the proof of (1)(b), the decomposition into many independent bumps, fails there).
 \item For trigonometric polynomials: sharpening the upper bounds of (3), i.e.\ removing $(\log L)^m$ (cube) and closing
 $L^{(3m-1)/2}$ versus $L^m$ (ball); effective constants in (4).
-\item For real algebraic manifolds: the existence of $\lim_d d^{-m/2}\operatorname{Var}N_d$ and a central limit theorem; effective
-constants. For Kostlan's hypersurfaces of $\R P^m$ the limit follows from (6) when $m=2$, and along odd $d$ when $m\ge3$; along even
-$d$ it would follow if the number of components of $Z(f_d)\subset\mathbb S^m$ invariant under $x\mapsto-x$ had variance $o(d^{m/2})$.
+\item For real algebraic manifolds: a central limit theorem for $N_d$, with the normalization $d^{m/4}$ that (8) shows to be the right
+one; effective constants.
 \item For band-limited ensembles on compact manifolds: an upper bound of order $T^m$ for $\operatorname{Var}N(f_T)$; monochromatic
 windows ($\alpha=1$), where the proof of (7) fails (no smooth multiplier fits in the band, and antipodal-type correlations need not
 decay); effective constants in (7).
@@ -376,6 +420,9 @@ $\mathbb S^2$ ($4\le n\le25$) the identity $N(f_n)=2N_n-\mathbf 1\{n\text{ odd}\
 on $\R^2$, Monte Carlo in boxes of side up to $128$ gives $\sigma^2_{BF}(2)\approx0.0145$--$0.016$, so
 $2|\mathbb S^2|\sigma^2_{BF}(2)=8\pi\sigma^2_{BF}(2)\approx0.36$--$0.40$, consistent with the values of $\operatorname{Var}N/n$ on
 $\mathbb S^2$ above.
+On $\mathbb CP^1\times\mathbb CP^1$ with $\mathcal O(1,1)$ and $\mathcal O(1,2)$ ($\R X$ a torus, $40\le d\le161$, $3000$ samples each),
+Monte Carlo gives $\operatorname{Var}N_d/d\approx0.14$--$0.15$ and $0.20$--$0.21$, against $\pi^2\sigma^2_{BF}(2)\approx0.143$--$0.158$
+and $\sqrt2\,\pi^2\sigma^2_{BF}(2)\approx0.202$--$0.223$ from (8), and $\operatorname{Var}\tilde N_d/\operatorname{Var}N_d\approx4$.
 
 The proofs in this section were generated using Grok Bot using Grok Build.
 
@@ -387,7 +434,8 @@ The proofs in this section were generated using Grok Bot using Grok Build.
 \item item (4): \texttt{targets/trig-variance-lower/AUDIT.md};
 \item item (5): \texttt{targets/algebraic-variance/AUDIT.md};
 \item item (6): \texttt{targets/kostlan-variance-limit/AUDIT.md};
-\item item (7): \texttt{targets/bandlimited-variance/AUDIT.md}.
+\item item (7): \texttt{targets/bandlimited-variance/AUDIT.md};
+\item item (8): \texttt{targets/algebraic-variance-limit/AUDIT.md}.
 \end{itemize}
 
 \begin{thebibliography}{99}
@@ -433,5 +481,11 @@ matrices}, J.\ Eur.\ Math.\ Soc.\ \textbf{18} (2016), no.~4, 733--772; arXiv:120
 Springer, Berlin, 1992.
 \bibitem{GS} L.~Gass, M.~Stecconi, \emph{The number of critical points of a Gaussian field: finiteness of moments}, Probab.\ Theory
 Related Fields \textbf{190} (2024), no.~3--4, 1167--1197, DOI 10.1007/s00440-024-01273-5; arXiv:2305.17586.
+\bibitem{LP19} T.~Letendre, M.~Puchol, \emph{Variance of the volume of random real algebraic submanifolds II}, Indiana Univ.\ Math.\ J.\
+\textbf{68} (2019), no.~6, 1649--1720, DOI 10.1512/iumj.2019.68.7830; arXiv:1707.09771.
+\bibitem{AL21} M.~Ancona, T.~Letendre, \emph{Roots of Kostlan polynomials: moments, strong law of large numbers and central limit
+theorem}, Ann.\ H.\ Lebesgue \textbf{4} (2021), 1659--1703, DOI 10.5802/ahl.113; arXiv:1911.12182.
+\bibitem{Dal15} F.~Dalmao, \emph{Asymptotic variance and CLT for the number of zeros of Kostlan Shub Smale random polynomials},
+C.\ R.\ Math.\ Acad.\ Sci.\ Paris \textbf{353} (2015), no.~12, 1141--1145, DOI 10.1016/j.crma.2015.09.016; arXiv:1504.05355.
 \end{thebibliography}
 \end{document}

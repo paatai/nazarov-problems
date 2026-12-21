@@ -74,4 +74,41 @@ Var Ñ/Var N = 3.93–4.00 against 4; Var N^conn = O(1) for even d and exactly 0
 rule on the four-fold cover is off by a factor of about 4; doubling the grid on the same seeds changes Var N by less than 1%. Not run:
 an 𝕊^3 Kostlan test of Cor. C.1.
 
-**Open:** blind A (bc-a7fa2ee4).
+## Blind reconstruction A (bc-a7fa2ee4; level 1; final 2026-12-21 11:05 PT)
+`blind_reconstruction_A.md` (md5 e0b2f275…, 608 lines); code in `code_blind_A/` (`torus_p3.py`, `kostlan_s3_self.py`, `p6_search.py`
+with two output files). Reading record checked: only the brief, `ROLES.md`, the N094 sheet and the verified targets
+`kostlan-variance-limit`, `algebraic-variance` and `kostlan-variance` were opened.
+
+**Verdicts:** P1–P5 VALID (own proofs); P6 VALID as far as its searches show.
+
+**Route:** one statement, Theorem G: for X connected (the general case by independence over the c_X-invariant parts, as in audit fix F2),
+lim d^(−m/2) Var F = a_F² vol_g(ℝX) σ²_BF(m) for F = N_d, Ñ_d, N_conn with weights a_F = 1, 2, 0, the number of lifts to X̃ of the
+one Morse surgery at a regular crossing of the discriminant. Ingredients: the pivotal identity of [AV] for every bounded F locally
+constant off the discriminant (its three steps re-checked); jump bounds 1, 2, 4 (the lifted Morse ball; Ñ = 2N − N_conn);
+localisation with one ball on ℝX and two ι-swapped balls on X̃, where the jump of N_conn vanishes because the canonical Ehresmann
+identifications commute with the deck involution (the one new deterministic step); the signed two-point formula with the [AV]
+majorant; Palm regularity (Bulinskaya); local Palm convergence by a chart-transition lemma (normal charts at p and q = E_p(u) with
+transported frames, in place of the rotation of [KVL]); Skorokhod, [KVL] Lemma 4.6 and Prop. 7.4; the constant through [KVL] §9.3.
+P1 is X = ℂP^m (vol_g(ℝP^m) = ½|𝕊^m|; every n); P2 is F = N_conn = N_self for ℂP^m, then N = 2N′ − N_self and Cauchy–Schwarz, and
+0 ≤ Ω′ − N′ ≤ 1; P4 from b_0(ℝX) − b_1(ℝX; 𝔽₂) ≤ Ω_d − N_d ≤ b_0(ℝX) (the corrected form of audit fix F1); P5 from F = Ñ_d, N_conn.
+For ℂP^m the case F = Ñ_d reproduces item (6) (4·½|𝕊^m| = 2|𝕊^m|).
+
+**Literature (P6):** 40 arXiv API and 4 OpenAlex queries; no limit of d^(−m/2) Var N_d, or of the variance of any Betti number, for
+m ≥ 2 on a real projective manifold, Kostlan included; m = 1 known (Letendre–Puchol Thms 1.6 and 1.8, Ancona, Dalmao,
+Ancona–Letendre); the closest m ≥ 2 result is the polynomial lower bound of Nazarov–Sodin 2020 on 𝕊². Agrees with the audit.
+
+**Numerics (evidence only):** ℝP¹ × ℝP¹ with O(1,1), O(1,2), d ≤ 324: Var N/d = 0.142–0.147 and 0.211–0.223 for d ≥ 100 (predicted
+0.148–0.159 and 0.209–0.225); Var Ω matches Var N to about 1%; Ω − N ∈ [−1, 1] in every sample; mean ratio 1.397 against √2; a grid
+check. Kostlan on 𝕊³ (n = 4, 8, 12): N_self concentrates at 1 and Var N/(4 Var N′) = 1.23, 1.015, 1.005.
+
+**Points for the record (blind §12):** the ι-equivariance step of its Lemma 4.1, the lifted Morse ball, the scope of the [AV] identity
+for general F, and the chart-transition lemmas. The hostile audit checked the constructor's versions of the same steps (C5–C12,
+C15) and found them valid; the blind's versions are its own. Nothing in either check contradicts the other.
+
+## Coordinator verdict (11:10 PT): VERIFIED
+Hostile audit A: VALID WITH FIXES (F1–F4, wording and sheet text only). Blind A (level 1): P1–P5 VALID with independent proofs, P6
+consistent. Theorem V_X (a), (b), (d) and Theorem C with Corollaries C.1–C.3 are verified. Recorded on the N094 sheet as item (8) from
+audit §6, with two placement changes: the item, its proof-in-brief bullet and its credit bullet follow item (7), so that the items stay
+in numerical order. Fixes F1–F3 concern the constructor's file and do not affect the sheet text; they are recorded here and the
+constructor file is left unchanged. N094 stays half.
+TARGET CLOSED.

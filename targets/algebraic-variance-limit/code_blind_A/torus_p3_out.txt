@@ -1,0 +1,28 @@
+# L = O(1,1), grid step h = 0.075 (g_d units), samples = 2000, seed = 20261222
+# prediction Var/d -> pi^2 sqrt(1) sigma^2_BF(2) ~ 0.148 (with sigma^2_BF(2) ~ 0.0150)
+# d | grid | mean N | mean N/d | Var N/d (+-se) | mean Omega | Var Omega/d | #(Omega-N not in [-1,1]) | time
+  36 | 251x251 |     7.25 | 0.2015 | 0.1490 +- 0.0047 |     7.89 | 0.1438 | 0 | 21s
+ 100 | 419x419 |    17.99 | 0.1799 | 0.1459 +- 0.0046 |    18.61 | 0.1453 | 0 | 65s
+ 196 | 586x586 |    34.47 | 0.1759 | 0.1417 +- 0.0045 |    35.09 | 0.1414 | 0 | 138s
+# L = O(1,2), grid step h = 0.075 (g_d units), samples = 2000, seed = 20261223
+# prediction Var/d -> pi^2 sqrt(2) sigma^2_BF(2) ~ 0.209 (with sigma^2_BF(2) ~ 0.0150)
+# d | grid | mean N | mean N/d | Var N/d (+-se) | mean Omega | Var Omega/d | #(Omega-N not in [-1,1]) | time
+  36 | 251x355 |     9.74 | 0.2707 | 0.1941 +- 0.0061 |    10.32 | 0.1946 | 0 | 35s
+ 100 | 419x592 |    25.17 | 0.2517 | 0.2226 +- 0.0070 |    25.76 | 0.2211 | 0 | 90s
+ 196 | 586x829 |    48.18 | 0.2458 | 0.2108 +- 0.0067 |    48.77 | 0.2103 | 0 | 219s
+# L = O(1,1), grid step h = 0.075 (g_d units), samples = 1000, seed = 20261222
+# prediction Var/d -> pi^2 sqrt(1) sigma^2_BF(2) ~ 0.148 (with sigma^2_BF(2) ~ 0.0150)
+# d | grid | mean N | mean N/d | Var N/d (+-se) | mean Omega | Var Omega/d | #(Omega-N not in [-1,1]) | time
+ 324 | 754x754 |    56.64 | 0.1748 | 0.1473 +- 0.0066 |    57.27 | 0.1462 | 0 | 128s
+# L = O(1,2), grid step h = 0.075 (g_d units), samples = 1000, seed = 20261223
+# prediction Var/d -> pi^2 sqrt(2) sigma^2_BF(2) ~ 0.209 (with sigma^2_BF(2) ~ 0.0150)
+# d | grid | mean N | mean N/d | Var N/d (+-se) | mean Omega | Var Omega/d | #(Omega-N not in [-1,1]) | time
+ 324 | 754x1066 |    79.12 | 0.2442 | 0.2121 +- 0.0095 |    79.67 | 0.2121 | 0 | 217s
+# L = O(1,1), grid step h = 0.05 (g_d units), samples = 2000, seed = 20261222
+# prediction Var/d -> pi^2 sqrt(1) sigma^2_BF(2) ~ 0.148 (with sigma^2_BF(2) ~ 0.0150)
+# d | grid | mean N | mean N/d | Var N/d (+-se) | mean Omega | Var Omega/d | #(Omega-N not in [-1,1]) | time
+ 100 | 628x628 |    18.00 | 0.1800 | 0.1482 +- 0.0047 |    18.62 | 0.1468 | 0 | 157s
+# L = O(1,1), grid step h = 0.1 (g_d units), samples = 2000, seed = 20261222
+# prediction Var/d -> pi^2 sqrt(1) sigma^2_BF(2) ~ 0.148 (with sigma^2_BF(2) ~ 0.0150)
+# d | grid | mean N | mean N/d | Var N/d (+-se) | mean Omega | Var Omega/d | #(Omega-N not in [-1,1]) | time
+ 100 | 314x314 |    18.00 | 0.1800 | 0.1480 +- 0.0047 |    18.62 | 0.1465 | 0 | 39s
