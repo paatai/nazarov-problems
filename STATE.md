@@ -272,7 +272,8 @@ Status at 2026-12-21 02:58 PT:
         Proposition C (N(𝕊^m) = 2N(ℝP^m) − N_self; for m ≥ 3 and even n ≥ 4, P(N_self ≥ 2) > 0, which agrees with K3 of
         `algebraic-variance`); Theorem B (CLT) NOT proved, the missing lemma is a stratified BV structure for block counts.
         Hostile audit A bc-4e816bf1 and blind A (level 1, claims H1–H5, brief `blind_statements_A.md`) bc-8d69c466 launched
-        06:52 PT. Also proposes N094 item (4) (third claimant; it becomes item (6) if verified).
+        06:52 PT. Also proposes N094 item (4) (third claimant; it becomes item (6) if verified). Blind A DONE 07:40 PT (md5 86a76716…,
+        506 lines): H1–H4 VALID (own proofs; its own Palm transfer lemma carries H1), H5 NEW. Verdict waits for the audit;
   - Tenth pass: planner (bc-f4d8a3a0) launched 07:25 PT, writes `targets/TENTH_PASS_CANDIDATES.md` (pool: N095 items (12)–(14), N094
     item (4), N225 items (5)–(7) and the angles they open; in-flight folders excluded); constructors to follow about 08:15 PT.
   - Ninth pass: planner (bc-81fbcffc) DONE 06:24 PT (`targets/NINTH_PASS_CANDIDATES.md`, md5 6c000c31…, 295 lines), five candidates.
