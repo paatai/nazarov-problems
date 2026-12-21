@@ -299,6 +299,9 @@ Status at 2026-12-21 02:58 PT:
         (6) (commit a41c495f). Constructor version 2 DONE 08:06 PT (md5 c2660cdb…, 809 lines; statements unchanged; F1–F5, R1–R8);
         CONFIRMED WITH REMARKS 08:18 PT (C1, C2 editorial); version 2.1 (08:26 PT, md5 bb7a445a…) checked by the coordinator
         against the diff; target closed;
+  - Eleventh pass: planner (bc-b9c7a872) launched 09:12 PT, writes `targets/ELEVENTH_PASS_CANDIDATES.md` (up to four candidates,
+    due about 09:50 PT; at least one serious evaluation outside the nodal block; no overlap with the five targets in flight).
+    Constructors to launch about 09:55 PT, recordable before 17:30 PT.
   - Tenth pass: planner (bc-f4d8a3a0) DONE 07:52 PT, `targets/TENTH_PASS_CANDIDATES.md` (md5 08189515…, 377 lines; committed): three
     candidates, not five; the long-range lower-tail speed is deferred until `ns09-lower-tail` reports. Constructors launched 07:59 PT,
     due about 11:15 PT:
