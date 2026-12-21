@@ -93,3 +93,27 @@ an uncertified numerical hypothesis]; high-band constant in [1.01, 1.17] up to o
 No audit commissioned (reductions and conditional statements only). **N116 stays PARTIAL (modest)** with the verified rigorous ε-counterexamples.
 Smallest missing estimate: a quantitative non-invariance (drift-inversion) bound across all frequency scales, uniform in δ.
 
+
+## Coordinator note on constructor F, continuation run (2026-12-21 00:52 PT)
+Constructor F (bc-ced3458f) was stopped at about 00:46 PT by an automated content filter, which was a false positive. Its
+partial report `constructor_F.md` (md5 a00e86da…, 161 lines) and `code_F/` are committed as they stood.
+
+**Results (not yet audited, not recorded on the sheet):**
+- F1 [proved; a routine variant of the classical rapidly convergent scheme]: the true Newton method, re-inverting at every
+  iterate, closes in an analytic scale despite a multiplicative loss of strip width. This corrects the heuristic of phase 2
+  §3(b) and of constructor E's E7, which hold only for a fixed approximate inverse.
+- F2 [proved, with the certified phase-2 inputs]: holomorphy of the defect map near the certified M256 body, and the
+  quadratic estimate (H1) with k = 2.
+- F3 [conditional on (H_F)]: an exact counterexample to (BL) near the M256 body follows from (H_F). This is a right inverse
+  of DF(ρ) with bounds C₁s^{−k} and a multiplicative width loss γ₁, at every body ρ of the class 𝒢 within 10⁻⁶⁰ of ρ̄
+  (C^{15}-close suffices).
+- F4 [proved; elementary, possibly known]: two ellipses containing B with the same tangent-chord function on an interval
+  coincide.
+- [failed]:
+  - one Newton step or a fixed inverse;
+  - descent and minimisation (interiority cannot be forced);
+  - "soft" four-periodic constructions (excluded by the ε³ twist).
+
+**Assessment:** no sheet change. The exact counterexample now hinges on the single linear hypothesis (H_F). Phase 2's L*₁
+needed tame estimates and Nash–Moser constants; constructor E needed a tame inverse uniform as δ → 0. A continuation
+(constructor G) is launched on (H_F).
