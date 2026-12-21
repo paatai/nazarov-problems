@@ -2108,3 +2108,10 @@ following one (problems.yaml, README).
   - Hostile audit: valid with six fixes, all to the proposed sheet text. Blind reconstruction: P1–P4 proved, with a different arrangement
     of the same method; on 𝕊^m with V = 0, α = 0 the kernel bound is sharp, so this route stops at (3m−1)/2 there.
   - Sheet: N094 header, item (9), proof in brief, credit, What remains, audit record, bibliography (commit 294bb15b). N094 stays half.
+- 2026-12-21 12:49 PT — **Fourteenth pass launched** (`targets/FOURTEENTH_PASS_BRIEF.md`): fresh constructors on open sheets that earlier planners had screened but
+  nobody had attacked. Two have a fixed target and a proof sketch from the coordinator: N155 (structure of the extremal entire function in
+  Bernstein's problem for |x|^p, `targets/bernstein-extremal-structure/`) and N194 (invariant random colourings of Cayley graphs: an
+  unbounded gap between the chromatic number and its invariant version, `targets/invariant-colouring-gap/`). Six choose their own target
+  within one area each (weighted inequalities; Riesz transforms; convex geometry; uncertainty and lacunary series; probability and the
+  cube; analytic functions and evolution equations). Reports due 13:45–14:45 PT; nothing is recorded before a fresh hostile audit and a
+  blind reconstruction.
