@@ -71,3 +71,11 @@ change required).
 Build (TZ=America/Los_Angeles): three pdflatex passes in /tmp, 0 warnings, no undefined references, no over/underfull boxes; 20 pp.; metadata
 unchanged (Author "Curated by Paata Ivanisvili", Creator and Producer empty). The author line, the attribution sentence of §8 and the
 acknowledgments are unchanged; `STATUS.md` was not edited.
+
+## Round 3.1 (2026-12-21 00:37 PT)
+- Paper audit 3, round-3 confirmation, N1 (required): l.785, the second sentence of the paragraph after Problem 10.1.
+  Problem 10.1 now fixes K, so the sentence must not claim that CKL_sep fails on every K; it holds on lines and circles
+  (Proposition 7.4). Applied verbatim: "Without this restriction the answer is negative:" became "Without this restriction
+  the answer is negative for $K=\Dbar$:". Nothing else changed.
+- main.tex md5 1eb6ff5d…, main.pdf md5 2ab63e73…, 20 pp. Built with TZ=America/Los_Angeles and three pdflatex passes:
+  0 warnings. The PDF text differs from revision 3 only in this sentence.

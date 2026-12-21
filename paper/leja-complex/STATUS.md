@@ -190,7 +190,10 @@ Both scripts are single-threaded (numpy, mpmath) and each output file reproduces
   - Paper audit 4 (2026-12-21 00:34 PT): **CONFIRMED**, no required changes (`AUDIT_paper_4.md`, md5 a19a58f8…). Every applied item is
     correct, and the combined (H) proof at l.718 is consistent; it was checked exactly for j ≤ 10⁶ and N = F_m ≤ 832040.
     No new error, overclaim or inconsistency; the text and metadata of the rebuilt PDF match the committed main.pdf.
-  - Paper audit 3: pending.
+  - Paper audit 3 (2026-12-21 00:35 PT): **CONFIRMED**, conditional on one verbatim wording fix (N1, l.785: the answer
+    without the restriction is negative "for K = 𝔻̄", since CKL_sep holds on lines and circles). Every other item is
+    correctly applied (`AUDIT_paper_3.md`, md5 820fb33c…). N1 was applied verbatim in revision 3.1 (2026-12-21 00:37 PT; main.tex md5
+    1eb6ff5d…, main.pdf md5 2ab63e73…, 20 pp.; the PDF text differs only in that sentence).
 - **Next:**
   - R1.6 gets a blind check (bc-a22b74a9, brief `blind_T1_statements.md`). If it is VALID, R1.6 and the two dependent
     sentences are added.

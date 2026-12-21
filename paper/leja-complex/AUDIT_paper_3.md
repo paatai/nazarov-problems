@@ -383,3 +383,109 @@ every one ends with `RESULT …: PASS`. `main.tex` was not modified (md5 still 2
 
 Final status: COMPLETE. Finished 2026-12-21 00:02 PST. (The md5 of this file is reported to the
 coordinator separately, since it cannot be stated inside the file.)
+
+## Round-3 confirmation (2026-12-21 00:35 PST)
+
+Scope. Revision 3: `main.tex` md5 ed96ee32826670df42bff9e107350062 (860 lines), `main.pdf` md5
+9cc7b1ecb00855822dc58c752284d214 (20 pp.), `REVISIONS.md` "Round 3". Line numbers below refer to revision 3.
+No git was used: I compared my saved copy of revision 2 (md5 21b8131491cc2c31c848bd32bcf31fcb) with revision 3
+by Python `difflib`, line by line and word by word. Exactly lines 44, 152, 584, 718, 735, 739, 782, 785, 788,
+790 and 793 changed, as `REVISIONS.md` says; nothing else changed. I did not read `AUDIT_paper_4.md`. This
+section is the only change I made in this round; `code_audit3/` is unchanged, and all scratch work was in /tmp.
+
+### A. My required items
+
+- **R1 (abstract, l.44): applied, merged with audit 4 R1.1; correct.** All three points are there: "of the
+  closed disc"; a "so" that now follows from a valid reason (the quantity only bounds the Lagrange polynomials
+  from above, and the configurations are not τ-Leja tails of the disc, so their failure says nothing about
+  Λ_n); and the clause on proofs along the lines of Andrievskii and Nazarov.
+- **R2 (§1.4, l.152): applied verbatim** (exact string match with my text).
+- **R3(a) (Remark 8.9(1), heading, l.735): applied verbatim.**
+- **R3(b) (Remark 8.9(1), body, l.739): superseded by audit 4 R1.3; my objection is resolved.** I objected that
+  "does not bear on a Key Lemma restricted to τ-Leja configurations" was asserted for every K, while the
+  non-tail property was proved only for D̄. The claim is now made only for a fixed compact K ⊃ T, and the new
+  sentence extending the non-tail property to such K is correct: τ-Leja at the index k+1 gives
+  r_1|P(x_{k+1})| ≥ τ max_K|zP(z)| ≥ τ max_T|zP(z)| = τ max_T|P| ≥ τ|P(x_{k+1})|, the last step by the maximum
+  principle because |x_{k+1}| = r_1 < 1, and no other step depends on K. Nothing is claimed for K ⊉ T.
+  "Does not bear on" is accurate in the sense of "does not refute": a stack with 3^{1−L} ≥ τ has
+  L ≤ 1 + log_3(1/τ) circles, and the switching sequence (0, N, …, LN) of the proof of Corollary 8.6 (m = L)
+  gives I_τ(Y) ≤ τ^{−L}(2/3)^{L−1}2^{pL}, so even if such stacks were τ-Leja tails they would only force A ≥ L.
+  No change needed.
+- **R4 (paragraph after Problem 10.1, l.785): subsumed by audit 4 R1.5; both of my points are met.** The
+  non-tail claim is qualified ("for K = D̄, or any compact K ⊃ T", correct by l.739), and "would answer
+  Question 1.1 affirmatively for every regular compact K" became "a positive answer for K would give the bound
+  of Question 1.1 for K, with constants depending on τ and K, and in particular polynomial growth of Λ_n if K
+  is uniformly perfect". That is exactly what the proof of Proposition 7.2 gives (it uses only the
+  configurations of Lemma 2.2, with D = diam K and Δ = τδe^{−nG(δ)}). Question 1.1 asks for constants that
+  depend only on τ, so the old overclaim is gone. The sentence before it has a new problem (N1 below).
+- **R5 (paragraph after Theorem 8.7, l.718): applied as audit 4's proof with my Diophantine argument; correct
+  and now complete.** Re-derived: (n − jα)(n + jφ) = n² + nj − j² because φ − α = 1 and αφ = 1; it is a
+  non-zero integer because α is irrational; |n + jφ| = |(n − jα) + √5 j| ≤ √5 j + ½ < 3j for j ≥ 1, since
+  (3 − √5)j > ½. Hence ‖jα‖ > 1/(3j), and with 2|sin πx| ≥ 4‖x‖, d(w) > 4/(3(N−1)) > 4/(3N); d(w) is the
+  quantity of Lemma 8.4. Since 4/(3N) ≤ 2/3 for N ≥ 2, Lemma 8.4(a) gives the scale pair (1, 3^{−L}·4/N), with
+  D/Δ = 3^L N/4. Lemma 8.4(b) (b = 3) and Proposition 7.8 give
+  I_τ(Y) ≥ I_1(Y) ≥ (2/3)^{L−1}ρ^{−L/2}N^{L log ρ/(2 log φ)}. So the quotient I_τ(Y)/(C(D/Δ)^A) is at least
+  c(L,A,C)·N^{L log ρ/(2 log φ) − A}, which tends to infinity as m → ∞ exactly when L > 2A log φ/log ρ, the
+  threshold stated. Numerical check (60 digits, in memory): for 1 ≤ j ≤ 2·10^5 the identity holds with a
+  non-zero integer, min 3j‖jα‖ = 1.1459 and min (√5 j + ½)‖jα‖ = 1.0000011; d(w)·3N/4 lies between 2.79 and
+  3.41 for N = F_m, 2 ≤ m ≤ 21. The step 2|sin πx| ≥ 4‖x‖ is left implicit, as in the proof of Corollary 8.6
+  (l.696); acceptable.
+- **R6 (Remark 7.10, l.584): applied verbatim.**
+- **O3 (Problems 10.2 and 10.3, l.788, 790, 793): applied.** Both are now questions, and "this would give"
+  became "a positive answer would give".
+
+### B. Other changed text
+
+- **Problem 10.1 (l.782, audit 4 R1.4).** Well formed; A and C depend on τ and K. Every reference stays
+  consistent: l.152 ("a proof through Lemma 2.2 must use … (Problem 10.1)"), l.504 ("a bound for these
+  configurations would suffice"), l.739, and l.798 ("a positive answer to Problem 10.1 for K = D̄", which fits
+  the per-K form better than in revision 2). No sentence still says that a positive answer to Problem 10.1
+  answers Question 1.1, whose constants depend only on τ.
+- **Audit 4 R1.6 (not applied).** I did not check this claim. Revision 3 is neutral on it: non-tail claims are
+  made only for K ⊃ T, Problem 10.1 is posed for each K, and no sentence says that the variant with
+  K-independent constants is open or true. Adding or omitting R1.6 later creates no conflict with the text
+  checked here.
+- **Remark 8.9(1).** The heading ("of D̄") is narrower than the body (every compact K ⊃ T); both are correct.
+  No change needed.
+
+### C. New problem (required)
+
+**N1 (paragraph after Problem 10.1, l.785, second sentence).** Problem 10.1 now fixes K (audit 4 R1.4). So
+"Without this restriction the answer is negative" now says that, for the given K, CKL_sep(τ;A,C) fails on K for
+all A and C. That is false for K in a line or a circle (Proposition 7.4, cited later in the same paragraph),
+and it contradicts Problems 10.2 and 10.3, which ask exactly this unrestricted question for two circles and for
+analytic curves and leave it open. Theorem 8.7 gives a negative answer only for sets that contain a closed
+disc. In revision 2 the sentence was correct, because the problem then asked for constants uniform over all K.
+The justification after the colon already concerns D̄ only, so one phrase fixes it.
+
+Old:
+```latex
+Without this restriction the answer is negative: $\mathrm{CKL}_{\rm sep}(\tau;A,C)$ fails on $\Dbar$
+```
+New:
+```latex
+Without this restriction the answer is negative for $K=\Dbar$: $\mathrm{CKL}_{\rm sep}(\tau;A,C)$ fails on $\Dbar$
+```
+The old string occurs exactly once. A copy of revision 3 with this change, built in /tmp
+(TZ=America/Los_Angeles, three passes), has 0 warnings, no over/underfull boxes and 20 pp. (patched `main.tex`
+md5 1eb6ff5db209c5413870086093c651c1). "for every $K$ that contains a closed disc" would also be correct
+(Theorem 8.7), but then the clause after the colon would have to say so too.
+
+### D. Build
+
+Revision 3 built in /tmp (TZ=America/Los_Angeles, `nice -n 10`, three pdflatex passes): 0 warnings, no
+undefined references, no over/underfull boxes, 20 pp.; metadata Author "Curated by Paata Ivanisvili",
+Creator and Producer empty; `pdftotext` output identical to that of the committed `main.pdf`; the attribution
+sentence of §8 appears once; author line unchanged; Theorem 8.7, Remark 8.9 and Problems 10.1–10.5 are
+numbered as cited.
+
+### E. Verdict
+
+**Verdict: NOT CONFIRMED**, for N1 only. All my required items (R1, R2, R3(a), R3(b), R4, R5, R6) and O3 are
+correctly applied. The merged texts at l.44, 152, 584, 718, 735 and 739 and the new Problem 10.1 (l.782)
+introduce no error, overclaim or inconsistency. The one new inconsistency is the second sentence of l.785
+(N1), with the one-phrase fix in §C. If N1 is applied verbatim and nothing else changes, I confirm revision 3
+without a further round.
+
+Round-3 status: COMPLETE. Finished 2026-12-21 00:36 PST. (The md5 of this file is reported to the coordinator
+separately.)
