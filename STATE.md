@@ -274,7 +274,10 @@ Status at 2026-12-21 02:58 PT:
         `algebraic-variance`); Theorem B (CLT) NOT proved, the missing lemma is a stratified BV structure for block counts.
         Hostile audit A bc-4e816bf1 and blind A (level 1, claims H1–H5, brief `blind_statements_A.md`) bc-8d69c466 launched
         06:52 PT. Also proposes N094 item (4) (third claimant; it becomes item (6) if verified). Blind A DONE 07:40 PT (md5 86a76716…,
-        506 lines): H1–H4 VALID (own proofs; its own Palm transfer lemma carries H1), H5 NEW. Verdict waits for the audit;
+        506 lines): H1–H4 VALID (own proofs; its own Palm transfer lemma carries H1), H5 NEW. Hostile audit A DONE 07:49 PT (md5
+        622287a2…, 555 lines): VALID WITH FIXES (F1 a quantifier in Lemma 6.1(iii), F2–F3 measurability, F4 §11 wording, F5 sheet
+        text incl. the remark after item (5): the identity holds for odd n in every dimension). VERIFIED 07:50 PT → N094 sheet item
+        (6) (commit a41c495f). Open: constructor version 2 (F1–F4, R1–R8; sent to bc-2dba8c15 07:53 PT) and the auditor's confirmation;
   - Tenth pass: planner (bc-f4d8a3a0) launched 07:25 PT, writes `targets/TENTH_PASS_CANDIDATES.md` (pool: N095 items (12)–(14), N094
     item (4), N225 items (5)–(7) and the angles they open; in-flight folders excluded); constructors to follow about 08:15 PT.
   - Ninth pass: planner (bc-81fbcffc) DONE 06:24 PT (`targets/NINTH_PASS_CANDIDATES.md`, md5 6c000c31…, 295 lines), five candidates.

@@ -1801,3 +1801,17 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   - New as far as the constructor can tell for d ≥ 3; in the plane a stronger published bound applies at levels where its conditions
     are verified, which the constructor did not find for any field of this class.
   - Hostile audit and level-1 blind launched.
+- 2026-12-21 07:50 PT — **N094 item (6) verified: the variance limit for Kostlan's ensemble.** For every m ≥ 2,
+  n^{−m/2} Var N(f_n) → 2|𝕊^m| σ²_BF(m), where σ²_BF(m) > 0 is the Beliaev–McAuley–Muirhead constant of the Bargmann–Fock field. The
+  same limit holds for nodal domains. For Kostlan's hypersurfaces of ℝP^m the limit is vol(ℝP^m) σ²_BF(m), for m = 2 along all degrees
+  and for m ≥ 3 along odd degrees.
+  - The proof localizes the jumps of N at the two singular points, with an antipodal factor 2, and passes to Bargmann–Fock fields
+    conditioned to be singular at two points. The good event has probability close to 1 because such a field has at most one unbounded
+    nodal component, which is Severo's uniqueness theorem carried over by Cameron–Martin.
+  - Hostile audit: no gap; three local repairs (a quantifier and two measurability statements), §11 wording on the CLT (not claimed),
+    and the sheet text. It also found that the remark after item (5) was too broad: for odd degree, N(𝕊^m) = 2N(ℝP^m) − 1 holds in every
+    dimension. The remark is corrected.
+  - Blind reconstruction: all claims proved by its own arguments, including the transfer of uniqueness and a tree argument for odd
+    degree.
+  - Two independent Monte Carlo runs of the planar Bargmann–Fock field match the sphere data through the factor 8π.
+  - New as far as we can tell; McAuley anticipated limit theorems on manifolds. The CLT remains open.
