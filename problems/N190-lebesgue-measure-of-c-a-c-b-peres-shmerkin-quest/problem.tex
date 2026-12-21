@@ -24,7 +24,7 @@
 
 \noindent\textbf{Area:} Probability, combinatorics and the Hamming cube (topic: fractal geometry; arithmetic sums of Cantor sets).\\
 \textbf{Source:} F.~Nazarov, Y.~Peres, P.~Shmerkin, \emph{Convolutions of Cantor measures without resonance}, Israel J.\ Math.\ \textbf{187} (2012), 93--116; arXiv:0905.3850, DOI 10.1007/s11856-011-0164-8 \cite{NPS}. Section~5 ``Remarks and open questions'', paragraph ``The measure of $C_a+\lambda C_b$'' (p.~19 of arXiv v1). Part (a) was first asked by Y.~Peres and P.~Shmerkin \cite{PS}.\\
-\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
 \textbf{Our progress:} No progress yet.
 
 \section{Statement}
@@ -51,9 +51,10 @@ Let $0<a,b<1/2$ with $d_a+d_b>1$ and $\log b/\log a\notin\mathbb Q$.
 \item \textbf{Singular natural measures (in the source).} \cite[Theorem~4.1]{NPS}: if $0<a<b<1/2$, $\log b/\log a\notin\mathbb Q$ and $1/a,1/b$ are Pisot, then $\nu^\lambda_{a,b}$ is singular for $\lambda$ in a dense $G_\delta$ set $B\subset(0,\infty)$. This motivates (b), but singularity of $\nu^\lambda_{a,b}$ does not imply $\mathrm{Leb}(C_a+\lambda C_b)=0$.
 \item \textbf{Thickness.} By Newhouse's gap lemma ($C_a$ has thickness $a/(1-2a)$), $C_a+C_b$ contains an interval when $ab/((1-2a)(1-2b))\ge1$.
 \item \textbf{Perturbations and almost every parameter.} Y.~Takahashi \cite{Tak}: arbitrarily small perturbations within the class of homogeneous Cantor sets create an interval in the sum; the ``mysterious region'' between $d_a+d_b>1$ and the thickness condition remains. For Lebesgue-almost every $\lambda$ the sum $C_a+\lambda C_b$ has positive measure (projection theorems), and Shmerkin--Solomyak \cite{ShSo} obtain absolute continuity of $\nu^\lambda_{a,b}$ outside an exceptional set of parameters.
+\item \textbf{Part (a) outside an exceptional set (2014).} P.~Shmerkin \cite[Theorem~1.3]{Shm14}: there is a set $E\subset(0,1)$ of Hausdorff dimension zero such that, for homogeneous self-similar systems with the strong separation condition, contraction ratios $\lambda_1\notin E$ and $\lambda_2$ with $\log\lambda_2/\log\lambda_1\notin\mathbb Q$, and similarity dimensions summing to more than $1$, the convolution of the uniform self-similar measures with any nonzero rescaling of the second is absolutely continuous; ``in particular, $A(F_1)+rA(F_2)$ has positive Lebesgue measure'' for every $r\neq0$. Applied to $C_a$ (the attractor of $\{ax,\,ax+1-a\}$, strongly separated for $a<\frac12$) and $C_b$: \emph{if $a\notin E$ or $b\notin E$, then $\mathrm{Leb}(C_a+\lambda C_b)>0$ for every $\lambda\neq0$}, which answers (a) for all pairs outside $E\times E$. The set $E$ is not explicit; it contains the reciprocals of all Pisot and Salem numbers \cite[after Proposition~2.3]{Shm14}, so (b) is untouched. (This theorem was missed by our openness check of December 2026.)
 \item \textbf{Nonlinear factors (2026 preprint).} Algom--Rodriguez Hertz--Wang \cite{ARW} prove $\mathrm{Leb}(\operatorname{supp}\mu+t\operatorname{supp}\nu)>0$ for every $t\neq0$ when the dimensions sum to more than $1$, but only when one factor comes from a $C^2$ IFS that is not $C^2$-conjugate to a linear one; affine pairs $C_a,C_b$ are not covered.
-\item \textbf{Most recent confirmation of openness.} Takahashi \cite{Tak} (2019): ``The problem is still open for affine Cantor sets. Even for the case of middle-$\alpha$ Cantor sets this question has not yet completely settled.'' No later work on affine pairs was found (December 2026); the 2026 results need nonlinearity.
-\item \textbf{What remains open.} Part (a) for every pair in the region between $d_a+d_b>1$ and the thickness condition (no method handles a fixed linear pair there), and part (b) entirely: no $\lambda\neq0$ with $\mathrm{Leb}(C_a+\lambda C_b)=0$ is known for any non-resonant supercritical pair.
+\item \textbf{Most recent confirmation of openness.} For (a), Jin--Sahlsten \cite{JS26} (Nov 2026) state Shmerkin's theorem, with its zero-dimensional exceptional set, as the current result for homogeneous systems. Takahashi \cite{Tak} (2019): ``The problem is still open for affine Cantor sets. Even for the case of middle-$\alpha$ Cantor sets this question has not yet completely settled.'' No later result for a fixed pair outside the thickness range was found (December 2026); the 2026 results need nonlinearity.
+\item \textbf{What remains open.} Part (a) for pairs with both $a,b\in E$ (in particular every Pisot pair) and for every explicitly given pair in the region between $d_a+d_b>1$ and the thickness condition (no explicit point of $(0,1)\setminus E$ is known), and part (b) entirely: no $\lambda\neq0$ with $\mathrm{Leb}(C_a+\lambda C_b)=0$ is known for any non-resonant supercritical pair.
 \end{itemize}
 
 \section{Our progress}
@@ -65,5 +66,7 @@ No progress yet.
 \bibitem{Tak} Y.~Takahashi, \emph{Sums of two homogeneous Cantor sets}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{372} (2019), no.~3, 1817--1832; arXiv:1710.10066.
 \bibitem{ShSo} P.~Shmerkin, B.~Solomyak, \emph{Absolute continuity of self-similar measures, their projections and convolutions}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{368} (2016), no.~7, 5125--5151.
 \bibitem{ARW} A.~Algom, F.~Rodriguez Hertz, Z.~Wang, \emph{Absolutely continuous convolutions and projections of fractal measures}, arXiv:2609.36035 (28 Sep 2026).
+\bibitem{Shm14} P.~Shmerkin, \emph{On the exceptional set for absolute continuity of Bernoulli convolutions}, Geom.\ Funct.\ Anal.\ \textbf{24} (2014), no.~3, 946--958; DOI 10.1007/s00039-014-0285-4, arXiv:1303.3992.
+\bibitem{JS26} X.~Jin, T.~Sahlsten, \emph{Diophantine conditions for absolute continuity of projections for self-similar measures}, arXiv:2611.12607 (9 Nov 2026).
 \end{thebibliography}
 \end{document}

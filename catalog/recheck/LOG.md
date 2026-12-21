@@ -13,15 +13,17 @@ problem as stated; the outcome of that check is recorded below. Times are Pacifi
 | C | Random zeros; attributed problems; Nazarov's own page | 20 | bc-6cafdab9-0941-5db8-a53d-1c2a643a097e | done 19:58 → `C.md`: 1 SOLVED (preprint) proposal (N079), 1 new partial result (N234), 2 CLAIMED (N063 removed claim; N227 unchanged), 16 NO CHANGE; sheet correction N230 |
 | D | Nodal sets, eigenfunctions, unique continuation | 18 | bc-244e38ba-8b4c-5acd-a605-76d99b4a3b7f | done 20:01 → `D.md`: 5 CLAIMED (N084, N097, N098 unchanged; N086 newly found), 15 NO CHANGE |
 | E | Convex and geometric analysis | 16 | bc-33c564f9-5fbb-5e51-877f-416f1e42e274 | done 20:01 → `E.md`: 4 CLAIMED (N101 correction, N106 unchanged, N122 new), 12 NO CHANGE |
-| F | Uncertainty principles, exponential sums | 18 | bc-a717dea2-7b53-59b5-81b0-9fe9dc2d752b | launched 19:20 |
+| F | Uncertainty principles, exponential sums | 18 | bc-a717dea2-7b53-59b5-81b0-9fe9dc2d752b | done by 20:15 → `F.md`: no status change, nothing CLAIMED; credit corrections N125 (Tijdeman 1971; Voorhoeve via van der Poorten), N141 (Lust-Piquard 1997), N131 (Gan–Yang quote is v1 only) |
 | G | Approximation theory; operators and PDE | 20 | bc-596916fd-a88a-5c37-90dd-f2ae85b0bf0e | done 20:08 → `G.md`: 3 CLAIMED (N153, N158 unchanged; N169 newly found), 17 NO CHANGE |
-| H1 | Probability and combinatorics (part 1) | 12 | bc-b118d386-9ded-5ef5-b487-b2a496a441ae | launched 19:20 |
+| H1 | Probability and combinatorics (part 1) | 12 | bc-b118d386-9ded-5ef5-b487-b2a496a441ae | done by 20:15 → `H1.md`: N189, N190 → PARTIALLY SOLVED (Shmerkin 2014); N197, N200 → UNCLEAR; new partial results N188 (Shmerkin–Usuki 2026); CLAIMED unchanged N186, N194, N199; NO CHANGE N187, N191, N193, N196 |
 | H2 | Probability, combinatorics, Hamming cube (part 2) | 12 | bc-22147e24-5af9-5962-b39e-46c80572d694 | launched 19:20 |
 
 ## Second checks of proposed SOLVED verdicts
 - N044 (batch B: SOLVED (preprint), Grigoriadis–Paparizos–Psaromiligkos, arXiv:2610.32922, direct proof A₂ ⇒ Helson–Szegő):
   second check commissioned 19:50 (bc-e02a7e3a, `second_check_N044.md`: full reading of the proof, provenance, reception).
-  Status unchanged (UNCLEAR) until it reports.
+  Reported 20:20: CONFIRMED SOLVED (preprint). Every lemma and Propositions 2.8, 3.1 checked line by line, no gap (typos only); direct (no
+  weighted norm inequality for H), quantitative, not constructive (Hahn–Banach); circle-to-line transfer routine; authors are harmonic
+  analysts with refereed work in the area; no disclosure of automated tools; only v1, no citing work or dispute. Applied 20:28.
 - N079 (batch C: SOLVED (preprint), Nishry–Paquette, arXiv:2403.19380, Thm 1.4: F(𝔻) = ℂ a.s. for every unbounded critical-regular GAF):
   second check commissioned 20:00 (bc-61a27149, `second_check_N079.md`). Status unchanged (UNCLEAR) until it reports.
 - N234 (batch C: new partial result): coordinator check 20:00. Zhang, arXiv:2607.10501v2, Theorem 1.1 read in the PDF (complex
@@ -62,6 +64,22 @@ problem as stated; the outcome of that check is recorded below. Times are Pacifi
   Hexagon record "Primarily AI-generated text". Sheet (claim bullet, bibliography), `problems.yaml` (status_refs),
   `F_operators_pde.md` (P046-Q2 / P071-Q1 block and result line). N164 (α > 0) is not affected.
 
+- N189, N190: STILL OPEN → PARTIALLY SOLVED (by 20:25; disks stay red: no progress of ours). Batch H1 found P. Shmerkin, "On the
+  exceptional set for absolute continuity of Bernoulli convolutions", Geom. Funct. Anal. 24 (2014) 946–958, Theorem 1.3: there is a set
+  E with dim_H E = 0 such that μ_a ∗ μ_b (resp. C_a + λC_b, λ ≠ 0) is absolutely continuous with L² density (resp. has positive measure)
+  whenever a ∉ E or b ∉ E. Coordinator check: the theorem matches the sheets' questions outside E×E; open on E×E (e.g. 1/4, 1/3, all
+  Pisot pairs) and for every explicit pair; N190 part (b) untouched. Jin–Sahlsten (2026) confirms openness. Sheets, `problems.yaml`,
+  `G_prob_comb.md` (P058-Q2, P058-Q3, summary).
+- N197: PARTIALLY SOLVED → UNCLEAR (by 20:25; disk stays red). D. Goel (15 Dec 2026) claims the Mézard–Parisi formula for α*_d for
+  every d ≥ 3; the preprint states the work was "done overwhelmingly by AI models"; unrefereed. Sheet, `problems.yaml`, `G_prob_comb.md`
+  (P061-Q5).
+- N200: PARTIALLY SOLVED → UNCLEAR (by 20:25; disk stays red). AI-assisted Zenodo deposits (Correia; Mislan, with a claimed Lean
+  formalization; Shimizu; Hu, 12–13 Dec 2026) claim the full statement or its bounded-trajectory version; unrefereed. Same treatment as
+  N199. Sheet, `problems.yaml`, `G_prob_comb.md` (P066-Q2).
+- N044: UNCLEAR → SOLVED (preprint) (20:28; disk turns yellow). Grigoriadis–Paparizos–Psaromiligkos, arXiv:2610.32922 (23 Oct 2026),
+  Theorem 1, Proposition 3.1, confirmed by the second check above. Sheet (status line, bullets), `problems.yaml` (solution_citation,
+  solution_refs), `B_riesz.md` (P069-Q3 block, summary table).
+
 ## Other sheet updates from the re-check (no status change)
 - N230: correction — Beeson's arXiv:2607.19572 (cited as [Bee3]) was withdrawn on 24 Sep 2026; the statement is now claimed in an
   unrefereed manuscript (Bonfioli, Zenodo 2026) with proof-assistant checks.
@@ -80,3 +98,17 @@ problem as stated; the outcome of that check is recorded below. Times are Pacifi
   an unverified claim, no rate); confirmations of openness for N174, N183 and others (details in `G.md`).
 - N196 (from the hostile audit of our own claim, not from a batch): literature correction citing Weilacher (Israel J. Math. 2024,
   Thm 2: all abelian groups settled) and Bencs–Hrušková–Tóth (2024); the triangular lattice was wrongly listed as open.
+- N188 (batch H1): Shmerkin–Usuki, arXiv:2611.00962 (Oct 2026), prove the identity for every L^q dimension and every r ≠ 0, with
+  arbitrary weights, under the open set condition (or strong exponential separation) plus a Diophantine condition on the ratios;
+  sheet bullet, new confirmation of openness and remaining open part added. Status stays PARTIALLY SOLVED.
+- N125 (batch F): credit correction. Tijdeman, Indag. Math. 33 (1971), Theorem 1, (2.2) (checked through Waldschmidt's restatement,
+  Numdam STNB_1971____A4_0), with s = t large gives (1+ε)(n−1) + C(ε)RΔ zeros, i.e. our Theorem D. Van der Poorten (Enseign. Math.
+  1977, p. 29) reports Voorhoeve's δ = 1/8 for l = 1, n > 4 (our 0.26 still improves it). Sheet, `problems.yaml`, `E1_uncertainty.md`,
+  and the paper `paper/exp-sum-zeros` (abstract, §1, Theorem D header, novelty, bibliography; see its `REVISIONS.md`; 20:24).
+- N141 (batch F): credit correction. Lust-Piquard, J. Funct. Anal. 149 (1997), last section: Example (c) restates condition (D) as
+  ℓ² ⊂ E₀(X); Proposition 15 and her question (ii) give the per-space form of our finite-dimensional question; not the reduction
+  theorem, the construction, the sections principle or the link to Ball's question. Sheet, `problems.yaml` (status_ref),
+  `E1_uncertainty.md`, and the paper `paper/large-spaces` (novelty paragraph, bibliography; 20:27).
+- N131 (batch F): the Gan–Yang quote is in v1 of arXiv:2611.11361 only; the sheet and `E1_uncertainty.md` now say so and give v2's wording.
+- Rebuilt sheets with our proofs now carry "The proofs in this section were generated using Grok Bot using Grok Build." (N125, N131,
+  N141); the two revised papers carry the same sentence in their acknowledgments.

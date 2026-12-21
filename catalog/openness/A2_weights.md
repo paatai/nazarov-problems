@@ -11,7 +11,7 @@ All searches and checks were run on 2026-12-06. Twins are grouped in one block, 
 | SOLVED | 3 | P099-Q1 and P109-Q1 (twins; Hilbert transform by Lerner–Nazarov–Ombrosi 2020, dyadic martingale transforms by Osękowski 2021), P114-Q1 (negative; Domelevo–Petermichl–Treil–Volberg (DPTV), Invent. Math. 2026) |
 | PARTIALLY SOLVED | 2 | P089-Q1, P099-Q2 |
 | STILL OPEN | 8 | P089-Q2 and P107-Q2 (twins; the \(n=1\) argument found in this check is not in the literature), P107-Q1, P099-Q3 and P109-Q2 (twins), P114-Q2, P135-Q1, P135-Q2 |
-| UNCLEAR | 2 | P103-Q1 (methodological question), P114-Q3 (form and pointwise versions claimed in an AI-assisted unrefereed preprint, v2 of Dec 2026; moved from PARTIALLY SOLVED in the re-check of 2026-12-21) |
+| UNCLEAR | 2 | P103-Q1 (methodological question), P114-Q3 (form and pointwise versions claimed in an AI-assisted unrefereed preprint, v2 of Dec 2026; moved from PARTIALLY SOLVED in the re-check of 2026-12-20) |
 
 Labelling note.
 - P089-Q2/P107-Q2 is labelled STILL OPEN, as in its block: the short proof of the case \(n=1\) found during this check (given in the block) is not in the literature and is recorded as project progress, not as a literature result.
@@ -329,7 +329,7 @@ Search results:
 
 ### P114-Q3: does scalar sparse domination imply convex body domination?
 - Statement: if a linear operator \(T\) admits (pointwise or form) sparse domination in the scalar case, does its coordinatewise vector extension admit convex body domination \(Tf(x)\in C\sum_{Q\in\mathcal S}\langle\langle f\rangle\rangle_Q1_Q(x)\), or the corresponding convex-body sparse form?
-- Status: UNCLEAR (re-check of 2026-12-21; was PARTIALLY SOLVED): form and pointwise versions, with sharp dependence on the vector dimension, claimed in v2 of an AI-assisted unrefereed preprint; refereed: Hytönen 2024 (localized hypotheses, dimensional loss).
+- Status: UNCLEAR (re-check of 2026-12-20; was PARTIALLY SOLVED): form and pointwise versions, with sharp dependence on the vector dimension, claimed in v2 of an AI-assisted unrefereed preprint; refereed: Hytönen 2024 (localized hypotheses, dimensional loss).
 - Claimed solution (why UNCLEAR): Laukkarinen–Lorist, arXiv:2608.24802 v2 (10 Dec 2026). Theorem A(i): form implication with constant ≲ n·η^{-1}C_Sp; Theorem A(ii) (new in v2): for s = 1 and the form ∫Tf·g, (r,1)-sparse form domination, in particular scalar pointwise sparse domination, implies pointwise convex body domination with constant ≲ n^{max(1/r,1/2)}η^{-1}C_Sp; Remark 4.6: both sharp (complexity-two cancellative shift, d = 1). AI-use disclosure (proof strategies prototyped with an AI tool; a rough version of the proof of Theorem 3.5 found with it; final proof by the authors).
 - Evidence:
   - Laukkarinen–Lorist, "Sparse domination implies convex body domination", arXiv:2608.24802 (Aug 2026; an unrefereed 2026 preprint).

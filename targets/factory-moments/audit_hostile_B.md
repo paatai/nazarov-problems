@@ -2,7 +2,7 @@
 
 Curated by Paata Ivanisvili
 
-Audited file: `targets/factory-moments/constructor_B.md`, 144 lines, committed in c899c06c (2026-12-21 03:33 UTC),
+Audited file: `targets/factory-moments/constructor_B.md`, 144 lines, committed in c899c06c (2026-12-20 19:33 PT),
 SHA-256 prefix 09c877c9c581bfac. Role: hostile auditor (ROLES.md). Code and outputs: `code_hostile_B/`.
 Notation as in constructor_B.md: θ0 = log(x0/(1−x0)), x_v = logistic(θ0+v), ψ(θ) = log(1+e^θ),
 R(v) = ψ(θ0+v) − ψ(θ0) − x0 v, G(v) = f(x_v) − f(x0), T(n) = P_{x0}(N > n), M_n = E_{x0}[N 1{N ≤ n}],

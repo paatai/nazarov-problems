@@ -965,14 +965,14 @@ problems:
   source: Nazarov–Treil–Volberg, Two weight estimate for the Hilbert transform and corona decomposition for non-doubling measures, Preprint, arXiv:1003.1596 [math.AP] (2010), arXiv:1003.1596
   source_short: Nazarov–Treil–Volberg
   year: 2010
-  literature_status: UNCLEAR
-  solution_citation: ''
-  our_status: No progress yet.
+  literature_status: SOLVED
+  solution_citation: 'C. Grigoriadis, M. Paparizos, G. Psaromiligkos, "A direct proof of the equivalence of the A2 and the Helson–Szegő conditions", arXiv:2610.32922 (23 Oct 2026; preprint, unrefereed), Theorem 1; the direction A2 ⇒ HS is Proposition 3.1 (on the circle; the line follows by the Cayley map, §1.1). Direct (no weighted norm inequality for H): an explicit superharmonic function gives |∫ f log w| ≤ M‖f‖₁ + (π/2+η)‖Hf‖₁ (Prop. 2.8), and Hahn–Banach gives u, v with ‖v‖∞ ≤ α(Q_w) < π/2. Not constructive. Confirmed by two independent checks of the project (2026-12-20/21).'
+  our_status: found already solved in the literature (Grigoriadis–Paparizos–Psaromiligkos 2026 preprint, checked independently twice)
   openness_file: catalog/openness/B_riesz.md
-  status_refs:
-  - label: C. Grigoriadis, M. Paparizos, G. Psaromiligkos, unrefereed 2026 preprint; claims a direct proof
+  solution_refs:
+  - label: C. Grigoriadis, M. Paparizos, G. Psaromiligkos, A direct proof of the equivalence of the A2 and the Helson–Szegő conditions, arXiv:2610.32922 (2026; preprint)
     url: https://arxiv.org/abs/2610.32922
-    locator: Thm 1
+    locator: Theorem 1, Proposition 3.1
 - id: N045
   slug: unboundedness-of-the-s-riesz-transform-of-s-dime
   title: Unboundedness of the \(s\)-Riesz transform of \(s\)-dimensional measures for non-integer \(s\in(1,d-1)\)
@@ -2837,7 +2837,7 @@ problems:
   year: 1992
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: every disc of radius 0.26 contains at most n−1 zeros (Hayman 1973: 0.025), i.e. the case l = 1 with δ = 0.26; N ≤ (1+ε)(n−1) + C(ε)r, so the question has a positive answer for l ≥ εn; a zero of order n−1 repels all other zeros to distance n/40 (n ≥ 117); near a tight cluster of n−1 zeros the conjectured bound holds with δ ≈ 0.15; sharp answer for two-term sums (δ = π/2); a random-matrix (HCIZ) criterion for common zeros; open; paper final'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: every disc of radius 0.26 contains at most n−1 zeros (Hayman 1973: 0.025; Voorhoeve: 1/8 for n > 4, as reported by van der Poorten 1977), i.e. the case l = 1 with δ = 0.26; N ≤ (1+ε)(n−1) + C(ε)r, so the question has a positive answer for l ≥ εn (this part already follows from Tijdeman 1971, Theorem 1); a zero of order n−1 repels all other zeros to distance n/40 (n ≥ 117); near a tight cluster of n−1 zeros the conjectured bound holds with δ ≈ 0.15; sharp answer for two-term sums (δ = π/2); a random-matrix (HCIZ) criterion for common zeros; open; paper final'
   progress: partial
   result: partial
   short_title: Zeros of exponential sums in discs of radius δl
@@ -2854,8 +2854,9 @@ problems:
   - label: 'W. K. Hayman, Pacific J. Math. 44 (1973) — settles l = 1: at most n − 1 zeros in discs of radius 0.025 (normalized spectrum)'
     url: https://doi.org/10.2140/pjm.1973.44.117
     locator: Thm 7
-  - label: R. Tijdeman, Indag. Math. (Proc.) 74 (1971) — at most 3(n−1) + 4r zeros in a disc of radius r (|λ_k| ≤ 1)
+  - label: R. Tijdeman, Indag. Math. (Proc.) 74 (1971) — for every ε > 0 at most (1+ε)(n−1) + C(ε)r zeros in a disc of radius r (|λ_k| ≤ 1); the case 3(n−1) + 4r is the one quoted by Hayman; settles l ≥ εn
     url: https://doi.org/10.1016/S1385-7258(71)80003-3
+    locator: Thm 1, (2.2)
   - label: A. Khovanskii, S. Yakovenko, J. Dynam. Control Systems 2 (1996) — at most (n−1) + (2r/π)ℓ zeros, ℓ = path length of the spectrum
     url: https://doi.org/10.1007/BF02259625
     locator: Thm 2
@@ -3245,7 +3246,7 @@ problems:
   year: 1997
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: for Banach spaces the duality characterisation is equivalent to a finite-dimensional core plus N142 (so a counterexample to N142 would disprove it); the core holds for unconditional bodies, ellipsoids and L^p-images; the normed-space reading is false; open; paper final'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: for Banach spaces the duality characterisation is equivalent to a finite-dimensional core plus N142 (so a counterexample to N142 would disprove it); the core holds for unconditional bodies, ellipsoids and L^p-images; the normed-space reading is false; framework partly anticipated by Lust-Piquard (J. Funct. Anal. 1997); open; paper final'
   progress: partial
   result: partial
   short_title: Duality characterisation of large subspaces (Banach-space version)
@@ -3257,6 +3258,10 @@ problems:
   - finite-dimensional convex bodies
   - Banach spaces
   openness_file: catalog/openness/E1_uncertainty.md
+  status_refs:
+  - label: F. Lust-Piquard, J. Funct. Anal. 149 (1997) — restates the dual condition as ℓ² ⊂ E₀(X) and asks the per-space finite question; does not settle the conjecture
+    url: https://doi.org/10.1006/jfan.1997.3111
+    locator: last section, Example (c), Prop. 15
   target: large-spaces
   recorded: 2026-12-06 16:04 PT
   recorded_commit: 6c9a1f9
@@ -4317,10 +4322,14 @@ problems:
   source: Nazarov–Peres–Shmerkin, Convolutions of Cantor measures without resonance, Israel J. Math. 187 (2012), 93--116, arXiv:0905.3850
   source_short: Nazarov–Peres–Shmerkin
   year: 2009
-  literature_status: STILL OPEN
+  literature_status: PARTIALLY SOLVED
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/G_prob_comb.md
+  status_refs:
+  - label: P. Shmerkin, Geom. Funct. Anal. 24 (2014); absolute continuity of the convolution for every pair with a or b outside a zero-dimensional, non-explicit exceptional set containing all Pisot reciprocals
+    url: https://doi.org/10.1007/s00039-014-0285-4
+    locator: Thm 1.3; remark after Prop. 2.3
 - id: N190
   slug: lebesgue-measure-of-c-a-c-b-peres-shmerkin-quest
   title: Lebesgue measure of C_a + λC_b (Peres–Shmerkin question) and the Pisot case
@@ -4330,10 +4339,14 @@ problems:
   source: Nazarov–Peres–Shmerkin, Convolutions of Cantor measures without resonance, Israel J. Math. 187 (2012), 93--116, arXiv:0905.3850
   source_short: Nazarov–Peres–Shmerkin
   year: 2009
-  literature_status: STILL OPEN
+  literature_status: PARTIALLY SOLVED
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/G_prob_comb.md
+  status_refs:
+  - label: P. Shmerkin, Geom. Funct. Anal. 24 (2014); positive measure of C_a + λC_b for every λ ≠ 0 when a or b lies outside a zero-dimensional, non-explicit exceptional set; part (b) untouched
+    url: https://doi.org/10.1007/s00039-014-0285-4
+    locator: Thm 1.3; remark after Prop. 2.3
   target: cantor-sums-measure
 - id: N191
   slug: packing-measure-of-c-a-c-b-in-the-subcritical-ca
@@ -4472,11 +4485,14 @@ problems:
   source: Lyons–Nazarov, Perfect Matchings as IID Factors on Non-Amenable Groups, Europ. J. Combin. 32 (2011), 1115--1125, arXiv:0911.0092
   source_short: Lyons–Nazarov
   year: 2009
-  literature_status: PARTIALLY SOLVED
+  literature_status: UNCLEAR
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/G_prob_comb.md
   status_refs:
+  - label: D. Goel, Hexagon preprint 2612.02323v1 (15 Dec 2026; overwhelmingly AI-generated by its own statement, unrefereed); claims the exact variational formula for every d ≥ 3
+    url: https://hexagonmath.org/abs/2612.02323v1
+    locator: Thm 1.2(iii), (1.16)
   - label: J. Ding, A. Sly, N. Sun, Acta Math. 217 (2016); exact limit for d ≥ d_0
     url: https://doi.org/10.1007/s11511-017-0145-9
     locator: Thm 1
@@ -4537,11 +4553,17 @@ problems:
   source: Craciun–Nazarov–Pantea, Persistence and permanence of mass-action and power-law dynamical systems, SIAM Journal on Applied Mathematics 73, no. 1, 305-329 (2013), arXiv:1010.3050
   source_short: Craciun–Nazarov–Pantea
   year: 2010
-  literature_status: PARTIALLY SOLVED
+  literature_status: UNCLEAR
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/G_prob_comb.md
   status_refs:
+  - label: T. Correia, Zenodo deposit (13 Dec 2026; AI-assisted, unrefereed); claims quantitative permanence for every ordinary endotactic network with measurable rates in a fixed positive interval
+    url: https://doi.org/10.5281/zenodo.25154257
+    locator: abstract (first result)
+  - label: M. Mislan, Zenodo deposit (17 Oct 2026; primarily AI-generated, unrefereed); claims an absorbing compact set in every positive class
+    url: https://doi.org/10.5281/zenodo.23442568
+    locator: Thm 2.2
   - label: M. Gopalkrishnan, E. Miller, A. Shiu, SIAM J. Appl. Dyn. Syst. 13 (2014); strongly endotactic networks are permanent in every dimension
     url: https://doi.org/10.1137/130928170
     locator: Thm 1.1

@@ -1,6 +1,6 @@
 # Hostile audit A — fiid-matchings / N196 (P061-Q4): audit of `constructor_A.md`
 
-Role: hostile auditor (continuation run, 2026-12-21). Version audited: `targets/fiid-matchings/constructor_A.md` as of 2026-12-20
+Role: hostile auditor (continuation run, 2026-12-20). Version audited: `targets/fiid-matchings/constructor_A.md` as of 2026-12-20
 ~19:40 PT (Proposition 1, Corollaries 2–3, "What this leaves open", "Literature"). Code: `code_hostile_A/` (exact arithmetic; runs in
 under a second). Third-party papers were read from `/tmp` copies only (nothing saved in the repository).
 
@@ -46,7 +46,7 @@ under a second). Third-party papers were read from `/tmp` copies only (nothing s
 - Later work: Kun–Tóth [arXiv:2512.17071](https://arxiv.org/abs/2512.17071), Murray [arXiv:2501.07352](https://arxiv.org/abs/2501.07352),
   Bernshteyn–Bowen–Weilacher [arXiv:2606.11558](https://arxiv.org/abs/2606.11558), Bowen–Girão–Jardón-Sánchez–Terlov
   [arXiv:2509.15000](https://arxiv.org/abs/2509.15000), Bowen–Poulin–Zomback [arXiv:2210.14300](https://arxiv.org/abs/2210.14300), and all
-  26 OpenAlex citers of BKS (OpenAlex W3171062915, checked 2026-12-21).
+  26 OpenAlex citers of BKS (OpenAlex W3171062915, checked 2026-12-20).
 
 ---
 

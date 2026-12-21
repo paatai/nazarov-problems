@@ -31,8 +31,9 @@
 (2) F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{5} (1994), no.~4, 663--717; no arXiv version \cite{N93}. Chapter~4, \S4.1, proof sketch of Proposition~4.1, paragraph just before Lemma~4.3 (quoted from the author's archived English draft, which has no page numbers).\\
 \textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result: every open disc of radius $0.26$
-contains at most $n-1$ zeros (the case $l=1$ with $\delta=0.26$, where Hayman had $0.025$); every disc of radius $r$ contains at most
-$(1+\varepsilon)(n-1)+C(\varepsilon)r$ zeros, so the answer is positive for $l\ge\varepsilon n$; a zero of order $n-1$ has no other zero
+contains at most $n-1$ zeros (the case $l=1$ with $\delta=0.26$; Hayman had $0.025$, and Voorhoeve $1/8$ for $n>4$); every disc of radius $r$
+contains at most $(1+\varepsilon)(n-1)+C(\varepsilon)r$ zeros, so the answer is positive for $l\ge\varepsilon n$ (this follows from an inequality of
+Tijdeman of 1971, which we had overlooked); a zero of order $n-1$ has no other zero
 within distance $n/40$ ($n\ge117$); near a tight cluster of $n-1$ zeros the bound holds with $\delta=0.1535$; Problem~1 itself remains
 open; paper final (passed two independent paper audits) --- see the section \emph{Our progress} below.
 
@@ -73,10 +74,10 @@ Is there an absolute constant $\delta>0$ such that $N_p(D)\le l+n-2$ for all $n,
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
 \item \textbf{In the sources.} Tur\'an's lemma with Jensen's inequality gives at most $A(l+n-1)$ zeros in every disc of radius $l$ \cite[p.~120]{N92}; \cite[Lemma~4.2]{N93} gives $4(n-1)+7\lambda r$ for discs of radius $r$. The motivating inequality $(*)$ was later proved in \cite{N93} (Theorem~I, Proposition~4.1) by another route (Lemma~4.3, a lower bound for a product over the zeros with indices $n,\dots,11(n-1)$), so the problem survives as an independent question about zeros.
-\item \textbf{The case $l=1$ was settled before the question was asked.} Hayman \cite[Theorem~7]{Hay}: an exponential polynomial of order $n$ whose frequencies satisfy $\max|\omega_\nu|=\Delta$ ``has at most $n-1$ zeros in $|z-z_0|<\Delta^{-1}\max\{0.025,\,0.15n^{-1/2}\}$''. Hence $\delta=0.025$ works for $l=1$.
-\item \textbf{Large $l$.} Tijdeman \cite{Tij} (as quoted in \cite{Hay}): every disc of radius $R$ contains at most $3(n-1)+4R\Delta$ zeros, $\Delta=\max|\lambda_k|$. With $R=\delta l$, $\Delta\le1$ and $0<\delta<\frac14$ this is $\le l+n-2$ as soon as $l\ge(2n-1)/(1-4\delta)$, so the problem has a positive answer for $l\ge Cn$ (elementary remark from the project's openness check).
+\item \textbf{The case $l=1$ was settled before the question was asked.} Hayman \cite[Theorem~7]{Hay}: an exponential polynomial of order $n$ whose frequencies satisfy $\max|\omega_\nu|=\Delta$ ``has at most $n-1$ zeros in $|z-z_0|<\Delta^{-1}\max\{0.025,\,0.15n^{-1/2}\}$''. Hence $\delta=0.025$ works for $l=1$. Van der Poorten's survey \cite[p.~29]{vdP} reports that Voorhoeve showed, using an idea of Hayman, that for $n>4$ there are at most $n-1$ zeros in discs of radius $1/(8\Delta)$, i.e.\ $\delta=1/8$ for $l=1$ and $n>4$ (we read this from a poor scan and could not see Voorhoeve's original).
+\item \textbf{Large $l$.} Tijdeman \cite[Theorem~1, (2.2)]{Tij}: for all real $s>1$ and $t>0$, every disc of radius $R$ contains at most $\frac1{\log s}\bigl\{(n-1)\log\frac{st+s+t}{t}+(st+s+2t)R\Delta+\frac1s\bigr\}$ zeros, $\Delta=\max|\lambda_k|$ (restated by Waldschmidt \cite{Wal}). The case quoted by Hayman \cite{Hay} is $3(n-1)+4R\Delta$. Taking $s=t$ large gives, for every $\varepsilon>0$, at most $(1+\varepsilon)(n-1)+C(\varepsilon)R\Delta$ zeros, so the problem has a positive answer for $l\ge\varepsilon n$, with $\delta(\varepsilon)>0$ in place of $\delta$ (observed in the literature re-check of December 2026; the openness check of 6 December had only derived $l\ge Cn$ from the quoted case).
 \item \textbf{Spectra of bounded path length.} Khovanskii--Yakovenko \cite[Theorem~2]{KY}: in a bounded convex domain $U$, a quasipolynomial of degree $d$ with spectrum $\Lambda$ has at most $d-1+\frac1\pi\ell(\Lambda)\operatorname{diam}U$ isolated zeros, where $\ell(\Lambda)$ is the length of the shortest polygonal line through $\Lambda$, and this is $<d-1+2(\sqrt{\#\Lambda}+1)\operatorname{diam}\Lambda\cdot\operatorname{diam}U$. For a disc of radius $r$ this gives $N_p\le(n-1)+\frac{2r}{\pi}\ell(\Lambda)$, and $\frac{2r}\pi\ell(\Lambda)<8(\sqrt n+1)r$ when $|\lambda_k|\le1$. Consequences (openness-check remarks): the problem has a positive answer with an absolute $\delta$ whenever $\ell(\Lambda)=O(1)$ (for instance real frequencies, or frequencies on a curve of bounded length); in general it holds with $\delta\asymp n^{-1/2}$ in place of an absolute constant. The method goes back to Voorhoeve's index \cite{Voo}.
-\item \textbf{Best known bounds now and what remains open.} A disc of radius $r$ contains at most $\min\{3(n-1)+4r,\;(n-1)+\frac{2r}\pi\ell(\Lambda)\}$ zeros of $p\in\mathcal E_n$, and at most $n-1$ if $r\le0.025$. Open: the range $2\le l<Cn$ when the frequencies are spread over the unit disc ($\ell(\Lambda)\gg1$). The coefficient $1$ in front of $n-1$ must survive; Tijdeman's bound loses a factor $3$ there, the Khovanskii--Yakovenko bound a factor $\asymp\sqrt n$ in front of $r$.
+\item \textbf{Best known bounds now and what remains open.} For every $\varepsilon>0$ a disc of radius $r$ contains at most $\min\{(1+\varepsilon)(n-1)+C(\varepsilon)r,\;(n-1)+\frac{2r}\pi\ell(\Lambda)\}$ zeros of $p\in\mathcal E_n$, and at most $n-1$ if $r\le0.025$ (or $r<1/8$ and $n>4$, as reported in \cite{vdP}). Open: the range $2\le l<\varepsilon n$ when the frequencies are spread over the unit disc ($\ell(\Lambda)\gg1$). The coefficient $1$ in front of $n-1$ must survive with a constant in front of $r$ independent of $n$; Tijdeman's bound gives $1+\varepsilon$ with $C(\varepsilon)\to\infty$, the Khovanskii--Yakovenko bound loses a factor $\asymp\sqrt n$ in front of $r$.
 \item \textbf{Most recent confirmation of openness.} No paper restating the problem was found (openness check of 6 December 2026). The Khovanskii--Yakovenko bound (1996) is the latest general zero count found, and none of its 36 citing works listed by OpenAlex addresses the question.
 \end{itemize}
 
@@ -90,12 +91,13 @@ $p$ of order at least $\#\{j:x_j=y\}$. Let $n\ge2$ and $p\in\mathcal E_n$.
 \begin{itemize}
 \item[(i)] \emph{The case $l=1$} (Theorem~A of the paper; Theorem~5.3 and Corollary~5.4). If $p$ vanishes on a multiset $x$ of $n$ points,
 then $s(x)>0.26$. In particular every open disc of radius $0.26$ contains at most $n-1$ zeros of $p$: the case $l=1$ of the problem holds with
-$\delta=0.26$, compared with $0.025$ from \cite[Theorem~7]{Hay}. A refinement of the argument (Theorem~5.8; not in the target's verified
+$\delta=0.26$, compared with $0.025$ from \cite[Theorem~7]{Hay} and $1/8$ for $n>4$, attributed to Voorhoeve in \cite[p.~29]{vdP}. A refinement of the argument (Theorem~5.8; not in the target's verified
 list, re-derived independently in a paper audit) gives $0.3358$ in place of $0.26$.
 \item[(ii)] \emph{Large $l$} (Theorem~D; Theorem~3.3 and Corollary~3.4). For every $\varepsilon>0$ there is $C(\varepsilon)$ such that
 $N_p(D(z_0,r))\le(1+\varepsilon)(n-1)+C(\varepsilon)r$ for all $n$, $p\in\mathcal E_n$, $z_0\in\C$ and $r>0$. Hence the problem has a positive
-answer for all $l\ge\varepsilon n$, with a constant $\delta(\varepsilon)>0$ in place of $\delta$. This is a routine consequence of the
-intermediate inequality in Nazarov's proof of \cite[Lemma~4.2]{N93}.
+answer for all $l\ge\varepsilon n$, with a constant $\delta(\varepsilon)>0$ in place of $\delta$. This is not new: it follows from Tijdeman's
+inequality \cite[Theorem~1, (2.2)]{Tij} with $s=t$ large, which we had overlooked. Our proof re-optimizes the intermediate inequality in
+Nazarov's proof of \cite[Lemma~4.2]{N93}.
 \item[(iii)] \emph{A zero of order $n-1$} (Theorem~B; Theorems~6.1, 6.3 and Remark~6.2). If $p$ has a zero of order at least $n-1$ at $a$,
 then the order is exactly $n-1$, $N_p(D(a,R))\le(n-1)+eR$ for every $R>0$, $p$ has no zero other than $a$ in $D(a,0.29\sqrt n)$, and, if
 $n\ge117$, none in $D(a,n/40)$. For even $n$ the radius in the last statement cannot exceed $n/2+O(n^{1/3})$, so its order $n$ is sharp.
@@ -124,6 +126,8 @@ and $t$ uniformly distributed on the standard simplex (Hermite--Genocchi formula
 the radius $n/40$, a saddle-point estimate control the zeros of $\varphi$. Item (ii) optimizes the ratio of the two radii in the argument of
 \cite[Lemma~4.2]{N93}, which combines Tur\'an's lemma on segments with a Blaschke-product estimate.
 
+The proofs in this section were generated using Grok Bot using Grok Build.
+
 Audit record: \texttt{targets/exp-sum-zeros/AUDIT.md}.\\
 Paper: Curated by Paata Ivanisvili, \emph{Zeros of exponential sums in discs: partial results on a problem of Nazarov}
 (\texttt{paper/exp-sum-zeros/main.pdf}, 15~pp.; paper final, passed two independent paper audits).
@@ -134,6 +138,8 @@ Paper: Curated by Paata Ivanisvili, \emph{Zeros of exponential sums in discs: pa
 \bibitem{Hay} W.~K.~Hayman, \emph{Differential inequalities and local valency}, Pacific J.\ Math.\ \textbf{44} (1973), no.~1, 117--137.
 \bibitem{Tij} R.~Tijdeman, \emph{On the number of zeros of general exponential polynomials}, Nederl.\ Akad.\ Wetensch.\ Proc.\ Ser.~A \textbf{74} = Indag.\ Math.\ \textbf{33} (1971), 1--7, DOI 10.1016/S1385-7258(71)80003-3.
 \bibitem{KY} A.~Khovanskii, S.~Yakovenko, \emph{Generalized Rolle theorem in $\mathbb R^n$ and $\mathbb C$}, J.\ Dynam.\ Control Systems \textbf{2} (1996), no.~1, 103--123, DOI 10.1007/BF02259625.
+\bibitem{Wal} M.~Waldschmidt, \emph{R\'epartition des valeurs d'une somme de fonctions exponentielles}, S\'eminaire de Th\'eorie des Nombres de Bordeaux 1970--1971, expos\'e no.~4 (Numdam STNB\_1971\_\_\_\_A4\_0).
+\bibitem{vdP} A.~J.~van der Poorten, \emph{On the number of zeros of functions}, Enseign.\ Math.\ (2) \textbf{23} (1977), article starting on p.~19, DOI 10.5169/seals-48918.
 \bibitem{Voo} M.~Voorhoeve, \emph{On the oscillation of exponential polynomials}, Math.\ Z.\ \textbf{151} (1976), no.~3, 277--294, DOI 10.1007/BF01214940.
 \end{thebibliography}
 \end{document}

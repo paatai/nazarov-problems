@@ -5,7 +5,7 @@ OpenAlex full-text search, arXiv search, web search, MathOverflow, surveys) up t
 SOLVED (with citation), PARTIALLY SOLVED (what remains), STILL OPEN (searches done + most recent confirmation), UNCLEAR.
 Compiled by `scripts/build_open_status.py` from `catalog/openness/*.md`.
 
-Counts: STILL OPEN: 115, PARTIALLY SOLVED: 46, UNCLEAR: 47, SOLVED: 48 (total 256).
+Counts: STILL OPEN: 113, PARTIALLY SOLVED: 46, UNCLEAR: 48, SOLVED: 49 (total 256).
 
 The column "Our progress" is not a literature verdict: it lists our verified attacks (hostile audit and blind reconstruction,
 recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 114 catalogued problems have one. Details are in the problem sheets.
@@ -62,8 +62,6 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 114 catalogu
 | P054-Q1 | Uniformly bounded orthonormal basis of span{e^{iξ_j x}} after a bounded change of density | STILL OPEN | N187: partial |
 | P057-Q1 | Structure of the Bernstein extremal entire function (Conjecture 7.1) | STILL OPEN | — |
 | P057-Q2 | Closed form of the Bernstein constant μ(p) | STILL OPEN | — |
-| P058-Q2 | Is μ_a ∗ μ_b absolutely continuous when d_a + d_b > 1 and log b/log a ∉ ℚ? | STILL OPEN | — |
-| P058-Q3 | Lebesgue measure of C_a + λC_b (Peres–Shmerkin question) and the Pisot case | STILL OPEN | — |
 | P058-Q4 | Packing measure of C_a + C_b in the subcritical case | STILL OPEN | N191: partial |
 | P064-Q1 | / P067-Q1: Asymptotic normality of $n(R,h)$ for every $h\in C^1_0$ | STILL OPEN | N070: answered |
 | P064-Q2 | / P067-Q2: Is $R^\alpha\sigma(R,h)\to\infty$ sufficient for normality when $h\in C^\alpha_0$? | STILL OPEN | N071: answered |
@@ -148,12 +146,12 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 114 catalogu
 | P047-Q1 | Bernoulli-factory rate (Δ_n)^α for integer α (Zygmund case) | PARTIALLY SOLVED | N185: answered |
 | P049-Q1 | Multidimensional curvature-type criterion for \(L^2\)-boundedness of Riesz transforms | PARTIALLY SOLVED | — |
 | P058-Q1 | Dimension of convolutions of arbitrary self-similar measures (correlation dimension) | PARTIALLY SOLVED | — |
+| P058-Q2 | Is μ_a ∗ μ_b absolutely continuous when d_a + d_b > 1 and log b/log a ∉ ℚ? | PARTIALLY SOLVED | — |
+| P058-Q3 | Lebesgue measure of C_a + λC_b (Peres–Shmerkin question) and the Pisot case | PARTIALLY SOLVED | — |
 | P061-Q1 | Factor-of-IID chromatic number of regular trees | PARTIALLY SOLVED | — |
 | P061-Q4 | Is the Cayley graph of ℤ the only Cayley graph without an FIID perfect matching? | PARTIALLY SOLVED | — |
-| P061-Q5 | Limiting independence ratio of random regular graphs | PARTIALLY SOLVED | — |
 | P062-Q1 | Radial L^p multiplier characterization for all d ≥ 2, 1 < p < 2d/(d+1) | PARTIALLY SOLVED | — |
 | P065-Q1 | Cone Bochner–Riesz conjecture (a) and its weak-type endpoint (b) | PARTIALLY SOLVED | — |
-| P066-Q2 | Extended Persistence Conjecture (endotactic κ-variable systems) | PARTIALLY SOLVED | — |
 | P066-Q3 | Extended Permanence Conjecture (endotactic κ-variable mass-action / power-law systems) | PARTIALLY SOLVED | — |
 | P067-Q6 | Exact constants in the Jancovici–Lebowitz–Manificat law | PARTIALLY SOLVED | N076: partial |
 | P068-Q1 | / P076-Q1: fixed and periodic points of the intersection body operator (Lutwak; FNRZ) | PARTIALLY SOLVED | N107: answered |
@@ -202,11 +200,12 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 114 catalogu
 | P052-Q3 | Beating the \(n^{-1/4}\) barrier for the upper bound | UNCLEAR | — |
 | P055-Q1 | symmetric Mahler conjecture | UNCLEAR | — |
 | P061-Q2 | Invariant random χ-colourings of Cayley graphs (Lyons–Schramm) | UNCLEAR | — |
+| P061-Q5 | Limiting independence ratio of random regular graphs | UNCLEAR | — |
 | P062-Q2 | Sogge's local smoothing conjecture | UNCLEAR | — |
 | P066-Q1 | Persistence Conjecture (weakly reversible mass-action systems are persistent) | UNCLEAR | — |
+| P066-Q2 | Extended Persistence Conjecture (endotactic κ-variable systems) | UNCLEAR | — |
 | P066-Q4 | Global Attractor Conjecture (Horn 1974) | UNCLEAR | — |
 | P067-Q19 | Nodal components of high-energy eigenfunctions on a perturbed sphere | UNCLEAR | — |
-| P069-Q3 | A direct proof that \(A_2\) implies Helson–Szegő | UNCLEAR | — |
 | P077-Q3 | how can one bump general (non-absolutely-continuous) measures? | UNCLEAR | — |
 | P082-Q1 | / P110-Q1: David–Semmes problem in codimension > 1 (AD-regular case) | UNCLEAR | — |
 | P087-Q1 | the one-sided (separated) bump conjecture | UNCLEAR | — |
@@ -257,6 +256,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 114 catalogu
 | P067-Q5 | Hole probability for general domains and the dependence of $\kappa(G)$ on $G$ | SOLVED | — |
 | P069-Q1 | Is the pivotal condition necessary for two-weight boundedness of the Hilbert transform? | SOLVED | — |
 | P069-Q2 | Two-weight T1 theorem for the Hilbert transform with no extra assumptions | SOLVED | — |
+| P069-Q3 | A direct proof that \(A_2\) implies Helson–Szegő | SOLVED | — |
 | P071-Q2 | Unbounded growth of a high Sobolev norm for SQG | SOLVED | — |
 | P083-Q2 | Power-type instead of logarithmic dependence on the number of large-density scales | SOLVED | — |
 | P099-Q1 | / P109-Q1: is \([w]_{A_1}\log[w]_{A_1}\) sharp for the weighted weak-type norm (Hilbert transform; dyadic martingale transforms)? | SOLVED | — |
@@ -469,7 +469,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 114 catalogu
     - Read literally, the Lyons–Nazarov question therefore has a negative answer.
     - Example: $\mathbb Z\times\mathbb Z/3$ with generators $(1,0)$ and $(1,1)$. The graph is bipartite (2-colour by the parity of the first coordinate) and has no factor-of-i.i.d. perfect matching.
   - Timár: standard Cayley graphs of $\mathbb Z^d$, $d\ge2$ (attribution of the source; complete proofs in Weilacher and in BKS Thm 1.4).
-  - F. Weilacher, Israel J. Math. 263 (2024), arXiv:2104.14646, Thm 2 and Prop. 1: every Cayley graph of a finitely generated abelian group of free rank $\ge2$ has a Borel (hence factor-of-i.i.d.) perfect matching, for every generating set; for $\mathbb Z\times\Delta$ the answer is yes iff $|\Delta|$ is even (recheck of 2026-12-21).
+  - F. Weilacher, Israel J. Math. 263 (2024), arXiv:2104.14646, Thm 2 and Prop. 1: every Cayley graph of a finitely generated abelian group of free rank $\ge2$ has a Borel (hence factor-of-i.i.d.) perfect matching, for every generating set; for $\mathbb Z\times\Delta$ the answer is yes iff $|\Delta|$ is even (recheck of 2026-12-20).
   - The verdict agrees with `G_prob_comb.md`.
 - Most recent confirmation of openness: BKS Question 1.5: "Does every one-ended Cayley graph admit a factor of iid perfect matching a.s.?" None of the 19 citers of BKS since 2025 answers it. The nearest are Kun–Tóth arXiv:2512.17071, Bernshteyn–Bowen–Weilacher arXiv:2606.11558, Murray arXiv:2501.07352, and Bowen–Girão–Jardón-Sánchez–Terlov arXiv:2509.15000.
 - Best known results now: yes for non-amenable groups and for abelian groups (every generating set; exceptions exactly $\mathbb Z\times\Delta$ with $|\Delta|$ odd); a complete characterization in the bipartite case; open for non-bipartite Cayley graphs of amenable non-abelian groups, e.g. the kagome lattice (a Cayley graph of the wallpaper group $\langle a,b\mid a^3=b^3=(ab)^3=1\rangle$) and other one-ended examples.
@@ -664,7 +664,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 114 catalogu
 - Statement: On a closed smooth surface, cover $M$ by $\sim\lambda$ discs $B_i$ of radius $C\lambda^{-1/2}$, centred on the nodal set of $\varphi_\lambda$ and with bounded overlap.
   - Strong form: $\frac1{\#B_i}\sum_iN(B_i)\le C$. This is equivalent to $\mathcal H^1(Z_{\varphi_\lambda})\le C\sqrt\lambda$.
   - Weak form: at least half of the $B_i$ have $N(B_i)\le C$. This implies quasi-symmetry, $c<|\{\varphi_\lambda>0\}|/|\{\varphi_\lambda<0\}|<C$.
-- Status: UNCLEAR (re-check of 2026-12-21; was STILL OPEN)
+- Status: UNCLEAR (re-check of 2026-12-20; was STILL OPEN)
 - Claimed solution (why UNCLEAR): the strong form is equivalent to $\mathcal H^1(Z)\le C\sqrt\lambda$ on surfaces, which an AI-generated unrefereed preprint of 2026-10-06 ("Sharp nodal length on smooth surfaces", DOI 10.83295/hjra-nn68, organizational author) claims to prove; the strong form implies the weak form. See the block P034-Q6 / P067-Q13 / P132-Q3 in `C2_nodal.md`. Not counted under the policy for AI-generated claims.
 - Evidence:
   - Logunov–Malinnikova, Current Developments in Mathematics 2018, arXiv:1908.01639, §3.5, state both forms.
@@ -804,6 +804,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 114 catalogu
     - In general it holds with δ ≍ n^{−1/2}.
     - The method goes back to Voorhoeve's index, M. Voorhoeve, Math. Z. 151 (1976) 277–294, DOI 10.1007/BF01214940.
   - What remains open: 2 ≤ l < Cn when the frequencies are spread over the unit disc (ℓ(Λ) ≫ 1).
+  - Re-check of 2026-12-20 (`catalog/recheck/F.md`): Tijdeman's Theorem 1, (2.2) (restated by M. Waldschmidt, Sém. Théorie des Nombres de Bordeaux 1970–71, exposé 4, Numdam STNB_1971____A4_0) gives, for all real s > 1 and t > 0, at most (1/log s){(n−1)log((st+s+t)/t) + (st+s+2t)RΔ + 1/s} zeros in a disc of radius R; with s = t large this is (1+ε)(n−1) + C(ε)RΔ, so the problem has a positive answer for l ≥ εn (the project's Theorem D is therefore Tijdeman's). Van der Poorten, Enseign. Math. 23 (1977), p. 29 (DOI 10.5169/seals-48918), reports Voorhoeve's δ = 1/8 for l = 1 and n > 4. The open range is 2 ≤ l < εn.
 - Most recent confirmation of openness: No paper restating Problem 1 was found. The Khovanskii–Yakovenko bound (1996, with the √n loss) is the latest general zero count found. None of its 36 OpenAlex citing works addresses this question. All titles were scanned, and "Rolle models in the real and complex world" (2024) and "Sharp zero estimates for trajectories of polynomial vector fields" (2026) were checked on arXiv.
 - Best known results now: any disc of radius r contains at most this many zeros:
   - min{3(n−1) + 4r (Tijdeman), (n−1) + (2r/π)ℓ(Λ) (Khovanskii–Yakovenko)}, where the Khovanskii–Yakovenko term is < (n−1) + 8(√n + 1)r for |λ_k| ≤ 1;
@@ -969,7 +970,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 114 catalogu
     - log C/(|E||Σ|) = 2.857, compared with π/2 = 1.571.
   - Upper bound: P005 Theorem 2.2 states the exponent 66. Its proof gives w = inf_{0<α<1}(2/α)log(16e/(π(1−α))) ≈ 10.59, attained at α ≈ 0.81 (my evaluation).
 - Most recent confirmation of openness (corrected version): Recent papers still quote Nazarov's inequality only in the form Ce^{C′|S||Σ|} with unspecified constants:
-  - W. Gan and Y. Yang, "Uncertainty principle on 𝕋^m × ℝ^n", arXiv:2611.11361 (2026): "how to control the size of the constant governing the inequality is more important";
+  - W. Gan and Y. Yang, "Uncertainty principle on 𝕋^m × ℝ^n", arXiv:2611.11361 (2026): "how to control the size of the constant governing the inequality is more important" (§1 of v1, 8 Nov 2026; v2 of 7 Dec 2026 drops the sentence and says "Nazarov in one dimension and Jaming in higher dimensions gave quantitative estimates in terms of the size or geometry of the sets"; re-check of 2026-12-20, `catalog/recheck/F.md`);
   - P. Jaming, "Nazarov's uncertainty principles in higher dimension", J. Approx. Theory 149 (2007) 30–41, arXiv:math/0612367.
   - No sharp exponent for general sets was found anywhere.
 - Best known results now:
@@ -1277,6 +1278,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 114 catalogu
 - Statement: Let X ⊂ L²(T) with ‖·‖_2 ≤ ‖·‖_X, and let {ψ_j} be an orthonormal (or Bessel) system. Is "X is large" equivalent to the following: there is c > 0 such that for every (b_j) ≥ 0 with Σ b_j² = 1 there is f ∈ X, ‖f‖_X = 1, with Σ_j b_j|(f, ψ_j)| ≥ c?
 - Status: STILL OPEN. The author believed it false, and no counterexample was found in the literature.
 - Evidence: none found.
+- Re-check of 2026-12-20 (`catalog/recheck/F.md`): still open. F. Lust-Piquard, J. Funct. Anal. 149 (1997) 352–376, DOI 10.1006/jfan.1997.3111 (Nazarov's reference [4]), last section: Example (c) restates the dual condition as ℓ² ⊂ E₀(X); Proposition 15 and her question (ii) (is N(g) = inf{‖f‖_X : |g| ≤ |f|} equivalent to a norm on finitely supported g) give the per-space form of the project's finite-dimensional question. She neither states nor settles the conjecture.
 - Most recent confirmation of openness: none (no later work found).
 - Best known results now: the forward implication is trivial. The converse holds in every case where largeness is known (P014).
 - Searches done (all 2026-12-06): as for P014-Q1.
@@ -1720,7 +1722,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 114 catalogu
 
 ### P034-Q6 / P067-Q13 / P132-Q3: Yau's conjecture, upper bound (surfaces: via mean doubling; all dimensions)
 - Statement: For closed smooth $(M^n,g)$ and $\Delta u+\lambda u=0$, is $\mathcal H^{n-1}(Z(u))\le C(M,g)\sqrt\lambda$ (P132-Q3)? On surfaces (P034-Q6, P067-Q13) this reads $\operatorname{Length}(Z)\le C\sqrt\lambda$, which is equivalent to the mean doubling exponent at wavelength scale satisfying $B_1(\lambda)=O_g(1)$ (NPS §7.3).
-- Status: UNCLEAR (re-check of 2026-12-21; was STILL OPEN)
+- Status: UNCLEAR (re-check of 2026-12-20; was STILL OPEN)
 - Claimed solution (why UNCLEAR): three AI-generated preprints released 2026-10-06 with an AI developer as the only (organizational) author: "Sharp nodal length on smooth surfaces" (DOI 10.83295/hjra-nn68, Theorem 1.1: $\mathcal H^1(Z_u)\le C(M,g)\sqrt\lambda$ on every closed smooth surface); "Smooth counterexamples to Yau's nodal upper bound in dimensions three and four" (DOI 10.83295/duty-da3s: metrics on $S^3$ near the round one and on $S^2\times T^2$ with unbounded ratio); "Power-law violations of Yau's nodal upper bound" (DOI 10.83295/pfjx-26d3: $S^4\times S^1$, $\lambda^{1/2+\varepsilon_0}$; products give all $n\ge5$). Unrefereed; formalizations reported; no specialist check reported as of 2026-12-20. A December 2026 AI-generated preprint claims the surface case with boundary. Not counted under the policy for AI-generated claims.
 - Evidence: The lower bound $c\sqrt\lambda$ holds for smooth metrics (Logunov, Ann. Math. 187 (2018) 241–262). Upper bounds:
   - general $n$: $C\lambda^{\alpha(n)}$ with an unspecified $\alpha(n)>1/2$ (Logunov, Ann. Math. 187 (2018) 221–239);
@@ -2133,7 +2135,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 114 catalogu
 
 ### P046-Q2 / P071-Q1: Finite-time blow-up for inviscid SQG from smooth data
 - Statement: Is there smooth initial data (periodic, or compactly supported with finite energy) for $\theta_t+u\cdot\nabla\theta=0$, $u=\nabla^\perp(-\Delta)^{-1/2}\theta$, whose solution develops a singularity in finite time?
-- Status: UNCLEAR (re-check of 2026-12-21; was STILL OPEN)
+- Status: UNCLEAR (re-check of 2026-12-20; was STILL OPEN)
 - Claimed solution: L. Silvestre, "Formation of singularities for the surface quasi-geostrophic equation", preliminary version, December 2026, https://math.uchicago.edu/~luis/sqg.pdf (also Hexagon 2612.02082v1, 14 Dec 2026). Theorem 1.1: a C^∞ zero-average datum on 𝕋² whose smooth solution has finite maximal time of existence. Front page: "This article was produced using AI"; §1.3: "I have no intention to submit this paper for publication to a peer-reviewed journal." The Hexagon record says "Primarily AI-generated text", human understanding "some parts". Unrefereed; no independent check found as of 21 Dec 2026. Found by literature re-check batch G (`catalog/recheck/G.md`); PDF and record checked by the coordinator.
 - Evidence: No proof of blow-up and no proof of global regularity exists. All 2016–2026 blow-up results concern modified models: patches, half-plane gSQG at other parameters, forced equations, or 1D reductions. They are listed below.
 - Most recent confirmation of openness:
@@ -2241,7 +2243,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 114 catalogu
 
 ### P047-Q2: Bernoulli factories with a finite α-th moment of the number of tosses
 - Statement: For α > 0, characterize the f : [0,1] → (0,1) that admit a factory with E_p(N^α) < ∞, pointwise or uniformly in p ∈ [0,1]. The conjectured answer is a Besov-type smoothness condition adapted to Δ_n.
-- Status: UNCLEAR (re-check of 2026-12-21; was PARTIALLY SOLVED: uniform version up to an endpoint, via Taylor 2026).
+- Status: UNCLEAR (re-check of 2026-12-20; was PARTIALLY SOLVED: uniform version up to an endpoint, via Taylor 2026).
 - Claimed solution: C. D. Long, "Stopping-time moments of Bernoulli factories", Hexagon preprint 2612.01357v1 (12 Dec 2026), https://hexagonmath.org/abs/2612.01357v1, written in response to this project's manuscript of 8 Dec 2026. Abstract: "We characterize the stopping-time moment budgets attainable by adaptive Bernoulli factories with free auxiliary randomness through inequalities on finitely many target values." It also claims the pointwise failure for the cusp at every non-integer α (Thm 2.1), the necessity half of the project's local conjecture for α < 1 (Prop. 2.4), its failure for α ≥ 1 (Thm 2.2), and the failure of the sufficiency half for every α > 0 (Thm 2.5, Prop. 2.7). The record declares primarily AI-generated text with independent review of the proofs pending; unrefereed. Found by the hostile audit of 2026-12-20 (targets/factory-moments/audit_hostile_B.md §11). Related: the automated Lean archive trureturing (Oct 2026) states the pointwise cusp obstruction for 2α ∉ ℕ; a nonadaptive variant is settled in an AI-generated manuscript of 25 Nov 2026 (targets/factory-moments/ISSUE1_VERDICT.md).
 - Evidence:
   - Taylor, arXiv:2610.38964 (Oct 2026, unrefereed), Theorem 1.1 together with Markov's inequality gives two bounds on the class with sup_p E_p N^α < ∞:
@@ -2355,7 +2357,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 114 catalogu
 
 ### P052-Q1: Exact rate of decay of \(\mathrm{Fav}(\mathcal K_n)\)
 - Statement: determine \(\phi(n)\) with \(\mathrm{Fav}(\mathcal K_n)\asymp\phi(n)\) for the four-corner Cantor approximants \(\mathcal K_n=\mathcal C_n\times\mathcal C_n\).
-- Status: UNCLEAR (re-check of 2026-12-21; was STILL OPEN).
+- Status: UNCLEAR (re-check of 2026-12-20; was STILL OPEN).
 - Evidence:
   - Lower bound: \(\mathrm{Fav}(\mathcal K_n)\gtrsim\log n/n\), Bateman–Volberg, Math. Res. Lett. 17 (2010) 959–967, doi 10.4310/MRL.2010.v17.n5.a12.
   - Refereed upper bound: \(C_\delta n^{-1/6+\delta}\), Nazarov–Peres–Volberg, St. Petersburg Math. J. 22 (2011), arXiv:0801.2942.
@@ -2391,7 +2393,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 114 catalogu
     - `#print axioms Favard.favard_le_rpow_beyond_quarter` lists only `[propext, Classical.choice, Quot.sound]`.
     - There is no `sorry`, `axiom` or `native_decide` outside the challenge file, and `comparator.json` permits only those three axioms.
 - Caveat: the gain over \(1/4\) is \(9.1\cdot10^{-5}\). Marshall's arXiv paper withdrew its \(1/4\) claim and now claims only \(1/5\).
-- Second claim (re-check of 2026-12-21): the AI-assisted unrefereed Hexagon preprint 2612.01998v2 (Peng–Tang–Zheng, Dec 2026; see P052-Q1) claims \(\mathrm{Fav}(\mathcal K_n)\le B\log n/n\), i.e. every exponent \(p<1\); not counted as solved.
+- Second claim (re-check of 2026-12-20): the AI-assisted unrefereed Hexagon preprint 2612.01998v2 (Peng–Tang–Zheng, Dec 2026; see P052-Q1) claims \(\mathrm{Fav}(\mathcal K_n)\le B\log n/n\), i.e. every exponent \(p<1\); not counted as solved.
 - Most recent confirmation of openness: n/a.
 - Best known results now: exponent \(0.2500912\) (Lean-verified).
 - Searches done: WebSearch and a public code repository for Favard length Lean formalizations past 1/4; local Lean build; 2026-12-06.
@@ -2531,7 +2533,8 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 114 catalogu
 
 ### P058-Q2: Is μ_a ∗ μ_b absolutely continuous when d_a + d_b > 1 and log b/log a ∉ ℚ?
 - Statement: For 0 < a, b < 1/2 with log 2/log(1/a) + log 2/log(1/b) > 1 and log b/log a ∉ ℚ, is the convolution μ_a ∗ μ_b (λ = 1) of the Cantor–Lebesgue measures absolutely continuous?
-- Status: STILL OPEN.
+- Status: PARTIALLY SOLVED (re-check of 2026-12-20; was STILL OPEN).
+- Re-check of 2026-12-20: P. Shmerkin, "On the exceptional set for absolute continuity of Bernoulli convolutions", Geom. Funct. Anal. 24 (2014), 946–958, DOI 10.1007/s00039-014-0285-4, arXiv:1303.3992, Theorem 1.3: there is E ⊂ (0,1) with dim_H E = 0 such that for homogeneous self-similar systems with SSC, ratios λ1 ∉ E and λ2 with log λ2/log λ1 ∉ Q and similarity dimensions summing to more than 1, μ1 ∗ (S_r μ2) is absolutely continuous (L² fractional derivatives) for every r ≠ 0; "in particular, A(F1) + rA(F2) has positive Lebesgue measure". E is not explicit and contains all Pisot and Salem reciprocals. For C_a, C_b this answers the question whenever a ∉ E or b ∉ E; open for pairs in E × E (all Pisot pairs, e.g. a = 1/4, b = 1/3) and for every explicit pair. Missed on 2026-12-06; found by re-check batch H1 (`catalog/recheck/H1.md`); theorem checked by the coordinator in the arXiv PDF.
 - Evidence:
   - NPS itself: for a = 1/4, b = 1/3 (which satisfy the hypotheses), μ_{1/4} ∗ (S_t)_#μ_{1/3} is singular for a dense G_δ set of t. So no version for all λ holds, and the question at λ = 1 remains.
   - A. Algom, F. Rodriguez Hertz, Z. Wang, "Absolutely continuous convolutions and projections of fractal measures", arXiv:2609.36035 (28 Sep 2026). Absolute continuity holds when the dimensions sum to more than 1, provided one measure is self-conformal and not C²-conjugate to linear. This excludes linear Cantor measures.
@@ -2548,7 +2551,8 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 114 catalogu
 
 ### P058-Q3: Lebesgue measure of C_a + λC_b (Peres–Shmerkin question) and the Pisot case
 - Statement: (a) For 0 < a, b < 1/2 with d_a + d_b > 1 and log b/log a ∉ ℚ, is Leb(C_a + C_b) > 0? (b) If moreover 1/a and 1/b are Pisot (e.g. a = 1/4, b = 1/3), is there λ ≠ 0 with Leb(C_a + λC_b) = 0?
-- Status: STILL OPEN (both parts).
+- Status: PARTIALLY SOLVED (re-check of 2026-12-20; was STILL OPEN): part (a) holds whenever a ∉ E or b ∉ E; part (b) untouched.
+- Re-check of 2026-12-20: P. Shmerkin, "On the exceptional set for absolute continuity of Bernoulli convolutions", Geom. Funct. Anal. 24 (2014), 946–958, DOI 10.1007/s00039-014-0285-4, arXiv:1303.3992, Theorem 1.3: there is E ⊂ (0,1) with dim_H E = 0 such that for homogeneous self-similar systems with SSC, ratios λ1 ∉ E and λ2 with log λ2/log λ1 ∉ Q and similarity dimensions summing to more than 1, μ1 ∗ (S_r μ2) is absolutely continuous (L² fractional derivatives) for every r ≠ 0; "in particular, A(F1) + rA(F2) has positive Lebesgue measure". E is not explicit and contains all Pisot and Salem reciprocals. Part (a) is answered outside E × E; open for pairs in E × E and every explicit pair beyond the thickness range; part (b) (Pisot pairs, which lie in E × E) unchanged. Missed on 2026-12-06; found by re-check batch H1 (`catalog/recheck/H1.md`); theorem checked by the coordinator in the arXiv PDF.
 - Evidence:
   - Y. Takahashi, "Sums of two homogeneous Cantor sets", Trans. Amer. Math. Soc. (2019), arXiv:1710.10066: arbitrarily small perturbations inside the class of homogeneous Cantor sets create an interval in the sum. The "mysterious region" between dimension > 1 and the thickness condition remains.
   - Newhouse thickness gives an interval when ab/((1−2a)(1−2b)) ≥ 1.
@@ -2679,10 +2683,10 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 114 catalogu
   - E. Csóka, G. Lippner, "Invariant random perfect matchings in Cayley graphs", Groups Geom. Dyn. 11 (2017), arXiv:1211.2374: every Cayley graph of a non-amenable group has an FIID perfect matching.
   - Bowen–Kun–Sabok, arXiv:2106.01988, Theorem 1.4: a bipartite Cayley graph has an FIID perfect matching iff Γ is not of the form ℤ ⋉ Δ with Δ finite normal of odd order. For example, bipartite Cayley graphs of ℤ × C_3 are further exceptions.
   - Timár: the standard Cayley graphs of ℤ^d, d ≥ 2, have FIID perfect matchings (attribution of the source; the arXiv preprint 0909.1090 states two-colour matching theorems, and complete proofs for the lattices are in Weilacher, BKS Thm 1.4 and Bencs–Hrušková–Tóth Cor. 5.1).
-  - F. Weilacher, "Borel edge colorings for finite-dimensional groups", Israel J. Math. 263 (2024), 737–780, arXiv:2104.14646, Theorem 2 and Proposition 1: abelian groups are settled for every generating set. Free rank ≥ 2: the Borel edge-chromatic number is |S|, so every Cayley graph has a Borel (hence FIID) perfect matching (e.g. the triangular lattice as a Cayley graph of ℤ²). ℤ × Δ: Borel perfect matchings for |Δ| even; for |Δ| odd no Cayley graph has a Baire-measurable perfect matching, and the same parity argument with the mixing of the Bernoulli shift excludes FIID ones (e.g. Cay(ℤ, {±1, ±2})). (Added in the recheck of 2026-12-21; the earlier version of this entry wrongly listed the triangular lattice as open.)
+  - F. Weilacher, "Borel edge colorings for finite-dimensional groups", Israel J. Math. 263 (2024), 737–780, arXiv:2104.14646, Theorem 2 and Proposition 1: abelian groups are settled for every generating set. Free rank ≥ 2: the Borel edge-chromatic number is |S|, so every Cayley graph has a Borel (hence FIID) perfect matching (e.g. the triangular lattice as a Cayley graph of ℤ²). ℤ × Δ: Borel perfect matchings for |Δ| even; for |Δ| odd no Cayley graph has a Baire-measurable perfect matching, and the same parity argument with the mixing of the Bernoulli shift excludes FIID ones (e.g. Cay(ℤ, {±1, ±2})). (Added in the recheck of 2026-12-20; the earlier version of this entry wrongly listed the triangular lattice as open.)
 - Most recent confirmation of openness:
   - BKS Question 1.5: "Does every one-ended Cayley graph admit a factor of iid perfect matching a.s.?"
-  - Recheck of the 19 works citing BKS since 2025 (see `catalog/attributed/lyons-nazarov-factor-iid-perfect-matchings.md`), and of all 26 OpenAlex citers on 2026-12-21: none answers it. The nearest are Kun–Tóth arXiv:2512.17071, Bernshteyn–Bowen–Weilacher arXiv:2606.11558, Murray arXiv:2501.07352 (fractional perfect matchings) and Bowen–Girão–Jardón-Sánchez–Terlov arXiv:2509.15000 (one-ended FIID spanning trees).
+  - Recheck of the 19 works citing BKS since 2025 (see `catalog/attributed/lyons-nazarov-factor-iid-perfect-matchings.md`), and of all 26 OpenAlex citers on 2026-12-20: none answers it. The nearest are Kun–Tóth arXiv:2512.17071, Bernshteyn–Bowen–Weilacher arXiv:2606.11558, Murray arXiv:2501.07352 (fractional perfect matchings) and Bowen–Girão–Jardón-Sánchez–Terlov arXiv:2509.15000 (one-ended FIID spanning trees).
 - Best known results now: yes for non-amenable groups, for abelian groups (every generating set; exceptions exactly ℤ × Δ with |Δ| odd) and in the bipartite case (complete characterization); open for non-bipartite Cayley graphs of amenable non-abelian groups, in particular one-ended ones such as the kagome lattice Cay(⟨a,b | a³ = b³ = (ab)³ = 1⟩, {a^±1, b^±1}) (Bencs–Hrušková–Tóth, Discrete Math. 347 (2024), construct FIID Schreier decorations of it but no perfect matching).
 - Searches done (2026-12-06):
   - OpenAlex citing works of Lyons–Nazarov: 78 listed.
@@ -2693,7 +2697,8 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 114 catalogu
 
 ### P061-Q5: Limiting independence ratio of random regular graphs
 - Statement: For fixed d ≥ 3, determine α_d* = lim α(G_{n,d})/n (in probability), where G_{n,d} is the uniform random d-regular graph on n vertices.
-- Status: PARTIALLY SOLVED (large d solved; small d open).
+- Status: UNCLEAR (re-check of 2026-12-20; was PARTIALLY SOLVED: large d solved, small d open).
+- Claimed solution: D. Goel, "Mézard–Parisi's (2001) Spin-Glass Formula Holds and Gives Exact Max-Cut on Random Regular Graphs", Hexagon preprint 2612.02323v1 (15 Dec 2026), https://hexagonmath.org/abs/2612.02323v1; Zenodo DOI 10.5281/zenodo.25230913 (v2, 17 Dec 2026). Thm 1.2(iii): for every fixed d ≥ 3, α*_d equals the variational infimum (1.16); "setting p = 2 determines the exact independence ratio α*(d) ... for every fixed d ≥ 3". Record: "A mix of human-written and AI-generated text"; provenance: "This work was done overwhelmingly by AI models, steered by the author". Unrefereed. Found by re-check batch H1; PDF and record checked by the coordinator.
 - Evidence:
   - J. Ding, A. Sly, N. Sun, "Maximum independent sets on random regular graphs", Acta Math. 217 (2016), arXiv:1310.4787: for d ≥ d_0 the limit equals the explicit 1RSB formula.
   - V. Harangi, "Improved replica bounds for the independence ratio of random regular graphs", arXiv:2204.01353 (v4, Dec 2022): rigorous r-RSB upper bounds for 3 ≤ d ≤ 19.
@@ -2896,7 +2901,8 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 114 catalogu
 
 ### P066-Q2: Extended Persistence Conjecture (endotactic κ-variable systems)
 - Statement: For every d, is every endotactic network on d species persistent when its rates are κ-variable, κ(t) ∈ (η, 1/η)^R piecewise differentiable?
-- Status: PARTIALLY SOLVED (proved for subclasses; open in general for d ≥ 3).
+- Status: UNCLEAR (re-check of 2026-12-20; was PARTIALLY SOLVED: proved for subclasses, open in general for d ≥ 3).
+- Claimed solutions (AI-generated or AI-assisted, unrefereed): T. Correia, Zenodo 10.5281/zenodo.25154257 (13 Dec 2026; "AI-assisted mathematical development, verification, and exposition"), claims constructive quantitative permanence for every finite ordinary endotactic mass-action network with measurable rates in a fixed positive interval, in every dimension; M. Mislan, Zenodo 10.5281/zenodo.23442568 (17 Oct 2026; Hexagon 2610.00321v1, "Primarily AI-generated text"), now with a claimed machine-checked formalization; K. Hu, Zenodo 10.5281/zenodo.25106401 (12 Dec 2026; human–AI collaboration), bounded trajectories only. Treated as N199 (P066-Q1). Found by re-check batch H1; records checked by the coordinator.
 - Evidence:
   - The paper itself (Craciun–Nazarov–Pantea, SIAM J. Appl. Math. 73 (2013)): d = 2.
   - M. Gopalkrishnan, E. Miller, A. Shiu, "A geometric approach to the global attractor conjecture", SIAM J. Appl. Dyn. Syst. 13 (2014), arXiv:1305.5303: strongly endotactic κ-variable ("tempered") networks are permanent, hence persistent, in every dimension.
@@ -3172,7 +3178,8 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 114 catalogu
 
 ### P069-Q3: A direct proof that \(A_2\) implies Helson–Szegő
 - Statement: give a direct, constructive proof that \(w\in A_2\) implies \(\log w=u+Hv\) with \(u,v\in L^\infty\) and \(\|v\|_\infty<\pi/2\), without passing through \(L^2(w)\)-boundedness of \(H\).
-- Status: UNCLEAR. A solution is claimed but unrefereed, and the question is methodological ("direct, constructive").
+- Status: SOLVED (preprint) (re-check of 2026-12-20; was UNCLEAR: a solution was claimed but unrefereed, and the question is methodological).
+- Re-check of 2026-12-20 (`catalog/recheck/B.md`, then the independent second check `catalog/recheck/second_check_N044.md`): the whole preprint was read with no gap found. The direction A₂ ⇒ HS is Proposition 3.1; its key estimate |∫ f log w| ≤ M‖f‖₁ + (π/2+η)‖Hf‖₁ (Prop. 2.8) comes from an explicit superharmonic function, and no step uses a weighted norm inequality for H. Hahn–Banach then gives u, v with ‖v‖∞ ≤ α(Q_w) < π/2, π/2 − α ≍ 1/Q_w: direct and quantitative, not constructive. The circle-to-line transfer (Cayley map) is routine. Authors: three harmonic analysts with refereed work on weighted inequalities; no disclosure of automated tools; only v1, no citing work, comment or dispute. The verbatim source asks only for a direct proof ("no direct proof that (HMW) implies (HS)"); "constructive" in the statement above is the catalogue's paraphrase.
 - Evidence: Grigoriadis–Paparizos–Psaromiligkos, "A direct proof of the equivalence of the \(A_2\) and the Helson–Szegő conditions", arXiv:2610.32922 (Oct 2026; zbMATH preprint record 903225469). They work on \(\mathbb T\), which is equivalent to \(\mathbb R\) by conformal invariance of the Poisson-\(A_2\) formulation. The argument uses a Bellman-type superharmonic function plus a Hahn–Banach step, so it is direct but not constructive.
 - Most recent confirmation of openness: Garnett's 2017 slides posed it (found earlier in this check); the 2026 preprint is the only claim found.
 - Best known results now: the claimed direct proof above.
@@ -3981,7 +3988,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 114 catalogu
 
 ### P114-Q3: does scalar sparse domination imply convex body domination?
 - Statement: if a linear operator \(T\) admits (pointwise or form) sparse domination in the scalar case, does its coordinatewise vector extension admit convex body domination \(Tf(x)\in C\sum_{Q\in\mathcal S}\langle\langle f\rangle\rangle_Q1_Q(x)\), or the corresponding convex-body sparse form?
-- Status: UNCLEAR (re-check of 2026-12-21; was PARTIALLY SOLVED): form and pointwise versions, with sharp dependence on the vector dimension, claimed in v2 of an AI-assisted unrefereed preprint; refereed: Hytönen 2024 (localized hypotheses, dimensional loss).
+- Status: UNCLEAR (re-check of 2026-12-20; was PARTIALLY SOLVED): form and pointwise versions, with sharp dependence on the vector dimension, claimed in v2 of an AI-assisted unrefereed preprint; refereed: Hytönen 2024 (localized hypotheses, dimensional loss).
 - Claimed solution (why UNCLEAR): Laukkarinen–Lorist, arXiv:2608.24802 v2 (10 Dec 2026). Theorem A(i): form implication with constant ≲ n·η^{-1}C_Sp; Theorem A(ii) (new in v2): for s = 1 and the form ∫Tf·g, (r,1)-sparse form domination, in particular scalar pointwise sparse domination, implies pointwise convex body domination with constant ≲ n^{max(1/r,1/2)}η^{-1}C_Sp; Remark 4.6: both sharp (complexity-two cancellative shift, d = 1). AI-use disclosure (proof strategies prototyped with an AI tool; a rough version of the proof of Theorem 3.5 found with it; final proof by the authors).
 - Evidence:
   - Laukkarinen–Lorist, "Sparse domination implies convex body domination", arXiv:2608.24802 (Aug 2026; an unrefereed 2026 preprint).
@@ -4702,7 +4709,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 114 catalogu
 
 ### P140-Q1: the Blaschke–Lebesgue problem in dimensions n ≥ 3
 - Statement: For n ≥ 3, determine the minimum volume of a convex body of constant width w in R^n and the minimizers. For n = 3 this is Meissner's conjecture, that the minimizers are the Meissner bodies with volume (2/3 − (√3/4)·arccos(1/3))·π·w³ ≈ 0.419860·w³.
-- Status: UNCLEAR (re-check of 2026-12-21; was STILL OPEN): n = 3 claimed, n ≥ 4 open
+- Status: UNCLEAR (re-check of 2026-12-20; was STILL OPEN): n = 3 claimed, n ≥ 4 open
 - Claimed solution for n = 3 (why UNCLEAR): M. Liu, "The minimum volume of a body of constant width in three dimensions", Zenodo preprint, DOI 10.5281/zenodo.25122121 (2026-12-12; also Hexagon 2612.01390v1), Theorem 1.1: Vol(K) ≥ (π/12)(8 − 3√3·arccos(1/3))·w³, equality exactly for the Meissner bodies. The record declares mixed human-written and AI-generated text; unrefereed; not independently checked. Further AI-generated items (Nov–Dec 2026): local minimality of Meissner bodies; the minimizer among tetrahedrally symmetric bodies; non-sharp n = 4 bounds. Not counted under the policy for AI-assisted claims.
 - Evidence:
   - Lower bounds in R³:
@@ -5052,14 +5059,14 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 114 catalogu
 
 ### W001-Q6: Turán's lemma with exponent B(|E|)n, B(0+)=0, when E has small measure
 - Statement: Is there $B(x)\to0$ ($x\to0+$) and $\epsilon_n=o(n)$ with $\sup_{[0,1]\setminus E}|P|\ge e^{-B(|E|)n-\epsilon_n}\sup_{[0,1]}|P|$ for all $P(t)=\sum_{k=1}^nc_ke^{i\rho_kt}$ ($\rho_k\in\mathbb R$) and all measurable $E\subset[0,1]$ of small measure?
-- Status: PARTIALLY SOLVED (re-check of 2026-12-21; was STILL OPEN)
+- Status: PARTIALLY SOLVED (re-check of 2026-12-20; was STILL OPEN)
 - Evidence:
   - It is the sup-norm form of remark (i) at the end of Nazarov's 1995 preprint of P017: "I have no idea how to get the good estimate for arbitrary exponential polynomials and sets E close to the whole interval I" (P017 note in `openness/E1_uncertainty.md`).
   - Nazarov's Turán lemma (1993) gives only $B(x)=\log A+O(x)$. The sharp $A$ is itself open (P004-Q5). Friedland, arXiv:2606.24823 (2026), gives a modular proof of the measurable Turán–Nazarov inequality, without $B(0+)=0$.
   - Lower bound (my remark): $B(x)\ge2\sqrt x\,(1+o(1))$. Limits of exponential sums include algebraic polynomials of degree $n-1$. For $T_{n-1}(2t/(1-x)-1)$ with $E=[1-x,1]$ the ratio is $T_{n-1}(\frac{1+x}{1-x})\approx\frac12e^{2(n-1)\sqrt x}$.
   - Periodic analogue (my remark): for integer frequencies on $\mathbb T$, P017 with $q=2$ and Cauchy–Schwarz give $\sup_{\mathbb T}|p|\le\sqrt n\,e^{A(n-1)|\mathbb T\setminus E|}\sup_E|p|$, i.e. $B(x)=Ax$.
   - Borwein–Erdélyi's Remez-type inequalities for exponential sums concern real exponents and do not cover purely imaginary ones.
-  - Interval case (re-check of 2026-12-21): R. Zhang, "Optimal Extrapolation Bounds for Sparse Fourier Sums", arXiv:2607.10501v2 (accepted at SODA 2027; AI assistance disclosed, author-verified), Theorem 1.1: |g(1+δ)| ≲ k e^{4k√δ} ‖g‖_{L²[−1,1]} for k-term sums with real frequencies, 0 ≤ δ ≤ 1. Mapping the longer component of I∖[a,a+η] onto [−1,1] gives, for E ⊂ [a,a+η], η ≤ 1/8, sup_I|P| ≤ Cn e^{9n√η} sup_{I∖E}|P|: yes for intervals E, with B(x) = 9√x and ε_n = log(Cn). General measurable E (e.g. many short intervals spread over I) is not covered.
+  - Interval case (re-check of 2026-12-20): R. Zhang, "Optimal Extrapolation Bounds for Sparse Fourier Sums", arXiv:2607.10501v2 (accepted at SODA 2027; AI assistance disclosed, author-verified), Theorem 1.1: |g(1+δ)| ≲ k e^{4k√δ} ‖g‖_{L²[−1,1]} for k-term sums with real frequencies, 0 ≤ δ ≤ 1. Mapping the longer component of I∖[a,a+η] onto [−1,1] gives, for E ⊂ [a,a+η], η ≤ 1/8, sup_I|P| ≤ Cn e^{9n√η} sup_{I∖E}|P|: yes for intervals E, with B(x) = 9√x and ε_n = log(Cn). General measurable E (e.g. many short intervals spread over I) is not covered.
 - Most recent confirmation of openness (general E):
   - the 1995 preprint remark;
   - the P017 note in `openness/E1_uncertainty.md` (December 2026), which found no proof of the expected $e^{A(n-1)\sqrt\varepsilon}$ bound for complex coefficients.

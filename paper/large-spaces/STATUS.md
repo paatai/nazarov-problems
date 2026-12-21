@@ -47,11 +47,15 @@ Seven items, bibliographic data checked against the sources (kept in `/tmp`, not
 checked); [Na] Nazarov, Algebra i Analiz 9 (1997) / St. Petersburg Math. J. 9 (1998), locations by part and line number of
 `coe.tex`, no page numbers (printed translation not compared); [Ve] Verreault, Bull. Lond. Math. Soc. 58 (2026), no. 1, e70230,
 DOI 10.1112/blms.70230 (volume, issue and article number checked on Crossref), arXiv:2203.05540 (§5.3 discusses Nazarov's
-theorem, not the two questions). Not inspected: Lust-Piquard, J. Funct. Anal. 149
-(1997) (Nazarov's reference [4]); it is not cited.
+theorem, not the two questions). [LP] Lust-Piquard, J. Funct. Anal. 149 (1997), 352–376, DOI 10.1006/jfan.1997.3111 (Nazarov's reference [4]): read by the
+literature re-check of 2026-12-20 (`catalog/recheck/F.md`) and cited since then: last section, Example (c), Proposition 15, question (ii)
+of "The general coefficient problem" and the Observation. It partly anticipates the framework (condition (D) as ℓ² ⊂ E₀(X); the per-space
+form of the finite-dimensional question; the unconditional case up to constants), not the reduction theorem, the construction or Prop. 1.8.
 
 ## Status
 **FINAL** (passed two independent paper audits; both re-reviews PASS on main.tex md5 67e6abac…, main.pdf md5 25ac8d82…).
+Credit correction of 2026-12-20 (no mathematical change, not re-audited): [LP] cited and positioned in the paragraph on novelty after
+Proposition 1.8's statement; acknowledgment replaced by the Grok Build sentence. Now main.tex md5 d51fde1a…, main.pdf md5 ca04f0f1… (13 pp.).
 
 ## Audits
 - 2026-12-06 16:49 PT: paper audit 1 (bc-bd907f0f…) and paper audit 2 (bc-a43cc06f…) launched; both asked to check the (1+ε)M sections proof (derived independently by the blind
@@ -70,3 +74,4 @@ theorem, not the two questions). Not inspected: Lust-Piquard, J. Funct. Anal. 14
 - 2026-12-06 17:14 PT: re-reviews requested from both paper auditors (audit 1 also re-derives the new flat-vector value blind before reading its proof).
 - 2026-12-06 17:16 PT: paper audit 2 re-review **PASS** (main.tex md5 67e6abac…, main.pdf md5 25ac8d82…): locator matches a fresh coe.tex; audit 1's R1 proof correct, R3 applied; the flat-vector value and the limit 2√2/π checked line by line and numerically; [Ve] matches Crossref; clean rebuild, PDF current. Its optional §7 wording nit ('adding to v' → 'combining v with') is not applied, so the audited version stays final. Paper audit 1 re-review pending.
 - 2026-12-06 17:18 PT: paper audit 1 re-review **PASS** (same version): R1–R3 applied correctly, locator matches a fresh coe.tex, no new errors, [Ve] DOI confirmed on Crossref; its blind derivation and numerics give λ_a = 1/(√2 sin(π/2m)) for the flat vector, matching the new proof; clean 3-pass rebuild identical to the committed PDF. Status: **FINAL** (passed two independent paper audits).
+- 2026-12-20 20:27 PT: credit correction after the literature re-check (batch F): Lust-Piquard (JFA 1997) cited and positioned; acknowledgment now "The proofs in this paper were generated using Grok Bot using Grok Build." No statement or proof changed; clean 3-pass build (no warnings, no boxes, no '??'), 13 pp.

@@ -7,10 +7,10 @@ All searches and checks were run on 2026-12-06. Twins are grouped in one block, 
 
 | Status | Count | IDs |
 |---|---|---|
-| SOLVED | 7 | P030-Q1 (negative), P052-Q2 (negative), P069-Q1 (negative), P069-Q2, P083-Q2 (immediate corollary of JNRT), P097-Q1 (as stated, for \(s\in(d-1,d)\)), P108-Q3 |
+| SOLVED | 8 | P030-Q1 (negative), P052-Q2 (negative), P069-Q1 (negative), P069-Q2, P069-Q3 (preprint; moved from UNCLEAR in the re-check of 2026-12-20), P083-Q2 (immediate corollary of JNRT), P097-Q1 (as stated, for \(s\in(d-1,d)\)), P108-Q3 |
 | PARTIALLY SOLVED | 7 | P049-Q1, P053-Q1, P083-Q1, P104-Q2, P085-Q1, P092-Q2, P104-Q1 |
 | STILL OPEN | 17 | P030-Q2, P108-Q1, P110-Q2, P111-Q1, P075-Q1, P092-Q1, P086-Q1, P091-Q1, P082-Q2, P083-Q3, P118-Q1, P111-Q2, P104-Q3, P097-Q2, P094-Q1, P108-Q2, P110-Q4 |
-| UNCLEAR | 6 | P052-Q3, P082-Q1 and P110-Q1 (claimed solved in unrefereed 2026 work, Lean-verified), P069-Q3 (claimed direct proof, unrefereed), P110-Q3 (methodological question), P052-Q1 (claimed in an AI-assisted unrefereed preprint of Dec 2026; moved from STILL OPEN in the re-check of 2026-12-21) |
+| UNCLEAR | 5 | P052-Q3, P082-Q1 and P110-Q1 (claimed solved in unrefereed 2026 work, Lean-verified), P110-Q3 (methodological question), P052-Q1 (claimed in an AI-assisted unrefereed preprint of Dec 2026; moved from STILL OPEN in the re-check of 2026-12-20) |
 
 Labelling note. Three entries (P052-Q3, P082-Q1, P110-Q1) rest on proofs that are unrefereed but formally verified in Lean 4/Mathlib.
 I checked that each formal statement matches the catalogue problem. I also rebuilt the P052-Q3 proof locally and printed its axioms.
@@ -115,7 +115,7 @@ Local sources in `/workspace/data/src` (P110, P111) were also grepped.
 
 ### P052-Q1: Exact rate of decay of \(\mathrm{Fav}(\mathcal K_n)\)
 - Statement: determine \(\phi(n)\) with \(\mathrm{Fav}(\mathcal K_n)\asymp\phi(n)\) for the four-corner Cantor approximants \(\mathcal K_n=\mathcal C_n\times\mathcal C_n\).
-- Status: UNCLEAR (re-check of 2026-12-21; was STILL OPEN).
+- Status: UNCLEAR (re-check of 2026-12-20; was STILL OPEN).
 - Evidence:
   - Lower bound: \(\mathrm{Fav}(\mathcal K_n)\gtrsim\log n/n\), Bateman–Volberg, Math. Res. Lett. 17 (2010) 959–967, doi 10.4310/MRL.2010.v17.n5.a12.
   - Refereed upper bound: \(C_\delta n^{-1/6+\delta}\), Nazarov–Peres–Volberg, St. Petersburg Math. J. 22 (2011), arXiv:0801.2942.
@@ -151,7 +151,7 @@ Local sources in `/workspace/data/src` (P110, P111) were also grepped.
     - `#print axioms Favard.favard_le_rpow_beyond_quarter` lists only `[propext, Classical.choice, Quot.sound]`.
     - There is no `sorry`, `axiom` or `native_decide` outside the challenge file, and `comparator.json` permits only those three axioms.
 - Caveat: the gain over \(1/4\) is \(9.1\cdot10^{-5}\). Marshall's arXiv paper withdrew its \(1/4\) claim and now claims only \(1/5\).
-- Second claim (re-check of 2026-12-21): the AI-assisted unrefereed Hexagon preprint 2612.01998v2 (Peng–Tang–Zheng, Dec 2026; see P052-Q1) claims \(\mathrm{Fav}(\mathcal K_n)\le B\log n/n\), i.e. every exponent \(p<1\); not counted as solved.
+- Second claim (re-check of 2026-12-20): the AI-assisted unrefereed Hexagon preprint 2612.01998v2 (Peng–Tang–Zheng, Dec 2026; see P052-Q1) claims \(\mathrm{Fav}(\mathcal K_n)\le B\log n/n\), i.e. every exponent \(p<1\); not counted as solved.
 - Most recent confirmation of openness: n/a.
 - Best known results now: exponent \(0.2500912\) (Lean-verified).
 - Searches done: WebSearch and a public code repository for Favard length Lean formalizations past 1/4; local Lean build; 2026-12-06.
@@ -317,7 +317,8 @@ Local sources in `/workspace/data/src` (P110, P111) were also grepped.
 
 ### P069-Q3: A direct proof that \(A_2\) implies Helson–Szegő
 - Statement: give a direct, constructive proof that \(w\in A_2\) implies \(\log w=u+Hv\) with \(u,v\in L^\infty\) and \(\|v\|_\infty<\pi/2\), without passing through \(L^2(w)\)-boundedness of \(H\).
-- Status: UNCLEAR. A solution is claimed but unrefereed, and the question is methodological ("direct, constructive").
+- Status: SOLVED (preprint) (re-check of 2026-12-20; was UNCLEAR: a solution was claimed but unrefereed, and the question is methodological).
+- Re-check of 2026-12-20 (`catalog/recheck/B.md`, then the independent second check `catalog/recheck/second_check_N044.md`): the whole preprint was read with no gap found. The direction A₂ ⇒ HS is Proposition 3.1; its key estimate |∫ f log w| ≤ M‖f‖₁ + (π/2+η)‖Hf‖₁ (Prop. 2.8) comes from an explicit superharmonic function, and no step uses a weighted norm inequality for H. Hahn–Banach then gives u, v with ‖v‖∞ ≤ α(Q_w) < π/2, π/2 − α ≍ 1/Q_w: direct and quantitative, not constructive. The circle-to-line transfer (Cayley map) is routine. Authors: three harmonic analysts with refereed work on weighted inequalities; no disclosure of automated tools; only v1, no citing work, comment or dispute. The verbatim source asks only for a direct proof ("no direct proof that (HMW) implies (HS)"); "constructive" in the statement above is the catalogue's paraphrase.
 - Evidence: Grigoriadis–Paparizos–Psaromiligkos, "A direct proof of the equivalence of the \(A_2\) and the Helson–Szegő conditions", arXiv:2610.32922 (Oct 2026; zbMATH preprint record 903225469). They work on \(\mathbb T\), which is equivalent to \(\mathbb R\) by conformal invariance of the Poisson-\(A_2\) formulation. The argument uses a Bellman-type superharmonic function plus a Hahn–Banach step, so it is direct but not constructive.
 - Most recent confirmation of openness: Garnett's 2017 slides posed it (found earlier in this check); the 2026 preprint is the only claim found.
 - Best known results now: the claimed direct proof above.

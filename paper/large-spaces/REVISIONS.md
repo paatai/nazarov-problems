@@ -121,3 +121,12 @@ returned PASS WITH MINOR REVISIONS. "Old l." refers to the audited `main.tex`; "
 - Changed: `main.tex`; `main.pdf` (recompiled); `STATUS.md` (the locator, the [Ve] entry, the Theorem 1.6 row, the Status section,
   and one line appended to the Audits log). New: `REVISIONS.md`.
 - Kept in /tmp only: the fetched `coe.tex` and the Crossref record.
+
+## Credit correction (2026-12-20 20:27 PT, continuation run; no mathematical change, not re-audited)
+Source: the literature re-check of 2026-12-20 (`catalog/recheck/F.md`, N141). Added to the novelty paragraph, after "Theorem 1.7(b) is folklore.":
+Lust-Piquard [LP, last section, Example (c)] restates condition (D) as ℓ² ⊂ E₀(X); for a given X with (D) her question (ii) (is
+N(g) = inf{‖f‖_X : |g| ≤ |f|} equivalent to a norm on finitely supported g) asks whether X is finitely large with a uniform bound, which a
+positive answer to Question 1.4 would give for all such X; her Observation contains the unconditional case of Theorem 1.6 up to constants;
+Theorem 1.5, its construction and Proposition 1.8 are not in [LP]. New reference [LP]. Acknowledgment "This work was done with ..." replaced by
+"The proofs in this paper were generated using Grok Bot using Grok Build." Three pdflatex passes: no warnings, no over/underfull boxes, no '??';
+13 pp.; metadata unchanged. main.tex md5 d51fde1a2981cac50511f04126dbdc5f (531 lines), main.pdf md5 ca04f0f18074ad8188f29d0ecc47c6a4.

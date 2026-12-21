@@ -211,14 +211,14 @@
 
 ### W001-Q6: Turán's lemma with exponent B(|E|)n, B(0+)=0, when E has small measure
 - Statement: Is there $B(x)\to0$ ($x\to0+$) and $\epsilon_n=o(n)$ with $\sup_{[0,1]\setminus E}|P|\ge e^{-B(|E|)n-\epsilon_n}\sup_{[0,1]}|P|$ for all $P(t)=\sum_{k=1}^nc_ke^{i\rho_kt}$ ($\rho_k\in\mathbb R$) and all measurable $E\subset[0,1]$ of small measure?
-- Status: PARTIALLY SOLVED (re-check of 2026-12-21; was STILL OPEN)
+- Status: PARTIALLY SOLVED (re-check of 2026-12-20; was STILL OPEN)
 - Evidence:
   - It is the sup-norm form of remark (i) at the end of Nazarov's 1995 preprint of P017: "I have no idea how to get the good estimate for arbitrary exponential polynomials and sets E close to the whole interval I" (P017 note in `openness/E1_uncertainty.md`).
   - Nazarov's Turán lemma (1993) gives only $B(x)=\log A+O(x)$. The sharp $A$ is itself open (P004-Q5). Friedland, arXiv:2606.24823 (2026), gives a modular proof of the measurable Turán–Nazarov inequality, without $B(0+)=0$.
   - Lower bound (my remark): $B(x)\ge2\sqrt x\,(1+o(1))$. Limits of exponential sums include algebraic polynomials of degree $n-1$. For $T_{n-1}(2t/(1-x)-1)$ with $E=[1-x,1]$ the ratio is $T_{n-1}(\frac{1+x}{1-x})\approx\frac12e^{2(n-1)\sqrt x}$.
   - Periodic analogue (my remark): for integer frequencies on $\mathbb T$, P017 with $q=2$ and Cauchy–Schwarz give $\sup_{\mathbb T}|p|\le\sqrt n\,e^{A(n-1)|\mathbb T\setminus E|}\sup_E|p|$, i.e. $B(x)=Ax$.
   - Borwein–Erdélyi's Remez-type inequalities for exponential sums concern real exponents and do not cover purely imaginary ones.
-  - Interval case (re-check of 2026-12-21): R. Zhang, "Optimal Extrapolation Bounds for Sparse Fourier Sums", arXiv:2607.10501v2 (accepted at SODA 2027; AI assistance disclosed, author-verified), Theorem 1.1: |g(1+δ)| ≲ k e^{4k√δ} ‖g‖_{L²[−1,1]} for k-term sums with real frequencies, 0 ≤ δ ≤ 1. Mapping the longer component of I∖[a,a+η] onto [−1,1] gives, for E ⊂ [a,a+η], η ≤ 1/8, sup_I|P| ≤ Cn e^{9n√η} sup_{I∖E}|P|: yes for intervals E, with B(x) = 9√x and ε_n = log(Cn). General measurable E (e.g. many short intervals spread over I) is not covered.
+  - Interval case (re-check of 2026-12-20): R. Zhang, "Optimal Extrapolation Bounds for Sparse Fourier Sums", arXiv:2607.10501v2 (accepted at SODA 2027; AI assistance disclosed, author-verified), Theorem 1.1: |g(1+δ)| ≲ k e^{4k√δ} ‖g‖_{L²[−1,1]} for k-term sums with real frequencies, 0 ≤ δ ≤ 1. Mapping the longer component of I∖[a,a+η] onto [−1,1] gives, for E ⊂ [a,a+η], η ≤ 1/8, sup_I|P| ≤ Cn e^{9n√η} sup_{I∖E}|P|: yes for intervals E, with B(x) = 9√x and ε_n = log(Cn). General measurable E (e.g. many short intervals spread over I) is not covered.
 - Most recent confirmation of openness (general E):
   - the 1995 preprint remark;
   - the P017 note in `openness/E1_uncertainty.md` (December 2026), which found no proof of the expected $e^{A(n-1)\sqrt\varepsilon}$ bound for complex coefficients.

@@ -1003,3 +1003,12 @@ new PDF states that the proof was generated using Grok Bot using Grok Build. Wor
 - 2026-12-20 20:14 PT — Literature batch G reported (`catalog/recheck/G.md`). N169 (inviscid SQG blow-up) STILL OPEN → UNCLEAR:
   L. Silvestre's manuscript of 14 Dec 2026 (produced using AI, machine-checked formalization, not to be submitted) claims a C^∞
   zero-mean datum on 𝕋² with finite-time blow-up; PDF and Hexagon record checked by the coordinator. No other change in batch G.
+- 2026-12-20 20:28 PT — Literature batches F and H1 processed (`catalog/recheck/F.md`, `H1.md`; details in `catalog/recheck/LOG.md`).
+  Status changes: N189, N190 STILL OPEN → PARTIALLY SOLVED (Shmerkin, GAFA 2014, Thm 1.3: absolute continuity / positive measure
+  whenever a ∉ E or b ∉ E, dim_H E = 0); N197, N200 PARTIALLY SOLVED → UNCLEAR (AI-assisted unrefereed claims). N188: Shmerkin–Usuki
+  (2026) added. Credit corrections to our own verified results: N125 Theorem D is Tijdeman's (1971) Theorem 1, and Voorhoeve's 1/8
+  for l = 1 (as reported by van der Poorten) is now cited (our 0.26 still improves it); N141's framework is partly in Lust-Piquard
+  (JFA 1997); N131's Gan–Yang quote is v1 only. Papers `exp-sum-zeros` and `large-spaces` revised accordingly (credit only, no
+  mathematical change, not re-audited; acknowledgments now carry the Grok Build sentence).
+- 2026-12-20 20:28 PT — N044 UNCLEAR → SOLVED (preprint), yellow disk: the second check (`catalog/recheck/second_check_N044.md`)
+  confirms Grigoriadis–Paparizos–Psaromiligkos, arXiv:2610.32922, a direct (not constructive) proof that A₂ implies Helson–Szegő.

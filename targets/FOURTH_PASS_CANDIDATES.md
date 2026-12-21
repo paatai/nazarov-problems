@@ -1,4 +1,4 @@
-# Fourth-pass candidates (planning note, 2026-12-21, continuation run)
+# Fourth-pass candidates (planning note, 2026-12-20, continuation run)
 
 **Scope.** Attack candidates for the next ~18 hours, chosen among the 65 half and 87 red entries of `problems.yaml`
 (half = `progress: partial`; red = no `progress` and `literature_status` not SOLVED). N186 and N196 are excluded (in flight).
