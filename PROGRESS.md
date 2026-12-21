@@ -1927,3 +1927,18 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
     Nazarov–Sodin 2020 appears to apply but is not stated there.
   - Hostile audit: valid with four fixes to the sheet text; at our request it also re-checked the proof of the one-bump theorem line
     by line on manifolds and found it holds. Blind reconstruction: all five claims proved, the hypotheses by its own route.
+- 2026-12-21 09:50 PT — **N095(b) and N092: exponential lower tail for band-limited ensembles on every closed manifold, verified
+  (N095 item (19)); N092 red → half.**
+  - Result: for the band-limited ensembles of −Δ_g + V on a closed Riemannian manifold of dimension m ≥ 2 (eigenvalues in
+    [α²T², T²], 0 ≤ α < 1), and for spectral windows of width η → ∞, η = o(T), the number of nodal components falls below
+    (ν_α vol − ε)T^m with probability at most e^{−cD_T}, D_T the number of terms, at every level; optimal for α = 0. For V = 0 this is
+    Beliaev–Muirhead–Wigman's nodal lower concentration property for the ensembles; item (16) already gave it for their limit
+    fields, so both halves of their belief now hold for α < 1.
+  - N092: on the sphere with any metric and any potential, windows of growing width have an exponential lower tail (the law of
+    large numbers was known for V = 0). Single clusters, the reading of the question, stay open.
+  - Method: Nazarov–Sodin's 2009 lower-deviation step; the only kernel input is Hörmander's pointwise Weyl law at order zero, so
+    every potential and window width are allowed. No new method is claimed.
+  - Hostile audit: valid with four scope and credit fixes (Beliaev–Muirhead–Wigman's open question is about the limit field; the law
+    of large numbers for V = 0 is in print; cite Muirhead–Wigman's sign-balance paper, which uses Gaussian isoperimetry for a
+    different functional). Blind reconstruction: all claims proved on its own.
+  - Also: N094 item (7) recorded (the variance companion, 09:45 PT, entry above).

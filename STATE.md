@@ -14,8 +14,8 @@ Log: PROGRESS.md section "Continuation run"; literature log `catalog/recheck/LOG
 Build PDFs with `TZ=America/Los_Angeles` set: the machine clock is UTC, and LaTeX's \today (the "Status as of" line) would
 otherwise show the next day in the evening. Write all dates and times in Pacific time.
 
-Status at 2026-12-21 02:58 PT:
-- Disks: 46 yellow, 43 green, 73 half, 75 red. At the start of the run they were 43, 42, 65, 87.
+Status at 2026-12-21 09:50 PT:
+- Disks: 46 yellow, 43 green, 74 half, 74 red. At the start of the run they were 43, 42, 65, 87.
 - Literature: N044, N079, N177 found solved (preprints, each checked independently in full).
 - Verified this run (hostile audit + blind reconstruction; recorded on the sheets, in problems.yaml and in each AUDIT.md):
   - N100, red → half: a localization of Tolsa's theorem (`targets/lin-boundary-uniqueness/`).
@@ -111,6 +111,12 @@ Status at 2026-12-21 02:58 PT:
     expansion and finite propagation speed (local Weyl law type, known in substance for V = 0). New for the volume order on a general
     closed manifold and any power of T outside the round S². Hostile audit A (F1–F4 sheet text; Theorem C re-checked for manifolds)
     and blind A (V1–V5 VALID, own verification of the hypotheses) both passed.
+  - N095(b) band-limited ensembles, half (stronger), and N092, red → half (2026-12-21 09:50 PT; `targets/bandlimited-lower-tail/`,
+    recorded_commit 57695e1f, N095 item (19)): on every closed (M, g), m ≥ 2, every V, bands α ∈ [0, 1) and windows η → ∞, η = o(T),
+    P{N(f_T) < (ν_α vol − ε)T^m} ≤ e^{−cD_T} at every level, optimal for α = 0 (ground state + GCI); for V = 0 BMW's nodal lower
+    concentration for the ensembles (with (16) for the limit fields: both halves of their belief for α < 1). N092: the window reading
+    of question (i) on (S², g), any V, exponential lower tail (LLN for V = 0 known: SW (1.4), BW18 (1.6)). No new method (NS09 step;
+    Hörmander's pointwise Weyl law at order zero). Hostile audit A (F1–F4 scope/credit) and blind A (W1–W7 VALID) both passed.
   - N095 credit check, half (stronger) (2026-12-21 09:41 PT; `targets/ns09-lower-tail/`, recorded_commit 57ed9acb, items (16)–(18)):
     (16) under a Cameron–Martin restriction estimate (Σ_cubes sup|h|² ≤ C‖h‖²_H) and 2+2α spectral moments, α > m/(m+1), the lower tail
     at speed vol(RS) at every level (BMW's nodal lower concentration property for the band-limited limit fields, exponentially);
@@ -355,7 +361,11 @@ Status at 2026-12-21 02:58 PT:
         optimality for α > 0. Hostile audit A bc-a90cb948 and blind A (level 1, claims W1–W8, brief `blind_statements_A.md`)
         bc-56dfc015 launched 08:53 PT. Blind A DONE 09:31 PT (md5 7d388e6f…, 637 lines): W1–W7 VALID (own proofs), W8 VALID as far
         as a search can tell; caveat: Hörmander's local Weyl law for V ≠ 0 quoted from memory (passed to the auditor 09:35 PT as a
-        citation point; BMW Def. 1.7 misprint N(F;R) → N(Φ_L)). Open: hostile audit A.
+        citation point; BMW Def. 1.7 misprint N(F;R) → N(Φ_L)). Hostile audit A DONE 09:38 PT (md5 4777d5c9…, 693 lines): VALID
+        WITH FIXES (F1 BMW scope: (1.11) not known for the limit field, belief for both; F2 LLN for V = 0 in print [SW (1.4), BW18
+        (1.6)], a = 4πν_1 [BW18 (1.2)]; F3 N092 sentence; F4 cite sign-balance MW (Gaussian isoperimetry, volume bias) and EGK26);
+        Hörmander Thm 5.1 read on the journal pages. VERIFIED 09:50 PT → N095 item (19) (renumbered; credit: (16) is the limit-field
+        half of BMW's belief; (13) credit reworded) and N092 red → half (growing windows) (commit 57695e1f). TARGET CLOSED.
       - rank 4 (deferred, launched 08:15 PT after the credit check reported), N095: lower-tail speed R^{2β−m} for long-range
         q*W, m/2 < β ≤ m, matching Proposition D up to a logarithm (bc-7fb583b9, `targets/longrange-lower-tail/`, due 10:45 PT).
         Constructor A DONE 08:52 PT (md5 2069a995…, 843 lines), PROVED: speed exactly R^{2β−m} (β < m) and R^m/log²R (β = m) at
