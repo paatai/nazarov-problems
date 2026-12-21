@@ -57,3 +57,41 @@ Theorem 5, the sphere maximum principle, with exponent s−1). B1 and the field 
 - (★) needs C¹ potentials, which is why s > 1 is needed.
 
 Awaiting hostile audit A (bc-b4be13c2) before the coordinator's verdict.
+
+## Hostile audit A (2026-12-21 02:20 PT)
+`audit_hostile_A.md` (md5 a325f907…, 317 lines) and `code_audit_A/`, by bc-b4be13c2, on `constructor_A.md` (md5 69012350…,
+unchanged). It did not open the blind files or this AUDIT.md.
+
+**Verdicts:**
+- Theorem 9: VALID. Lemmas 0–5, Propositions 6–7, Lemma 8 and the assembly were redone by hand. The imports (I0), (I1), the
+  lemmas "moments", "continuity" and "thickening", and Theorem E(a) are used within their hypotheses. Lemma 2 holds with
+  unbounded supp ν, and the harmonic endpoint s = m−1 is correct.
+- Corollary 10: VALID. s = 1 is Theorem D. For 0 < s < 1 it uses EN18 Thm 2.3, checked in the arXiv text, with a legitimate
+  transfer by thickening.
+- Proposition 11: VALID (both halves).
+- Remark 12 (sharpness): VALID WITH FIXES, status only. Its lower bound imports the sphere-carried variant of
+  riesz-max-principle constructor_A Thm 4.7, which had passed hostile audits only (that target's blind used a tangent-plane
+  variant). Without knowledge of this target's blind, the auditor asked to record the upper bound only. Its own re-check of
+  that variant found no error.
+- Remark 13: VALID.
+
+**Novelty:** NEW AS FAR AS WE CAN TELL.
+- Searches: the 38 works citing ENV14, those citing EN18 (none), the 34 citing Brauchart–Dragnev–Saff 2014, the arXiv API,
+  and the web. Eiderman's seminar abstract of 7 Dec 2026 still calls the general case open.
+- To credit: BDS 2014 Thm 5 (which contains the scalar half of Prop. 11), M. Riesz / BDS for the Kelvin and stereographic
+  transform, and ENV14 §§5 and 17.
+
+**Numerics:** independent of code_A. All checks pass. In 28 cases sup_S|R^sμ|/Λ = 1.000000, which is evidence only.
+
+**The terminal incident:** checked. The foreign command was echoed but never executed, and two meridian cases re-run
+directly reproduce the output digit for digit.
+
+## Coordinator verdict on N047 (round spheres) (2026-12-21 02:20 PT)
+**VERIFIED: Theorem 9, Corollary 10, Proposition 11 and Remark 13 — recorded on the N047 sheet as item (F); N047 stays half.**
+- Hostile audit A and blind reconstruction A (B1–B5, B7 VALID; B3 even with √2) both pass.
+- Recorded: on round m-spheres in ℝ^d (m ≥ 2, m−1 ≤ s < m, s > 1), the maximum principle holds for μ = fσ with constant
+  O((m−s)^{−1}), and sup_S|R^sμ| ≤ √3Λ. In ℝ³ this covers every 0 < s < 2, with (D) and EN18. The reduction for
+  1 < s < m−1 is recorded too.
+- Remark 12 (the matching lower bound (1+ρ_m(s)²)^{1/2} within the sphere class) is pending. This target's blind proved it
+  independently (B6, Theorem 7.1). The hostile auditor, who could not see the blind, has been asked to adjudicate B6;
+  the lower bound will be recorded only if it confirms.

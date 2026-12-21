@@ -1,0 +1,39 @@
+== Lemma 4 identities on S^m, random points (m = 2, 3, 5) ==
+m=2: max rel err |Psi x-Psi y| identity 2.28e-13; |Phi(Psi x)-x| 4.69e-15; lambda=|x-N|^2/2 6.66e-16; conformality 2.53e-09
+m=3: max rel err |Psi x-Psi y| identity 4.64e-14; |Phi(Psi x)-x| 2.23e-15; lambda=|x-N|^2/2 8.88e-16; conformality 1.27e-09
+m=5: max rel err |Psi x-Psi y| identity 1.78e-15; |Phi(Psi x)-x| 5.00e-16; lambda=|x-N|^2/2 8.88e-16; conformality 1.48e-09
+
+== area formula on S^2: int_S h dsigma = int_{R^2} h(Phi) lambda^2 (h = exp(y.a)) ==
+exact 14.721829594977  planar 14.721829594977  rel err 1.11e-16
+
+== U_sigma(S^m) = 2^{m+1-s}/c_{m,alpha}, alpha = m+1-s, c_{m,alpha} = Gamma((m+alpha)/2)/(pi^{m/2} Gamma(alpha/2)) ==
+m=2 s= 0.30: U_sigma=15.1215772519  2^(m+1-s)/c=15.1215772519  rel 7.2e-17
+m=2 s= 0.90: U_sigma=12.8269548046  2^(m+1-s)/c=12.8269548046  rel 1.3e-16
+m=2 s= 1.20: U_sigma=12.1551789077  2^(m+1-s)/c=12.1551789077  rel 4.0e-17
+m=2 s= 1.50: U_sigma=11.8476878351  2^(m+1-s)/c=11.8476878351  rel 2.0e-31
+m=2 s= 1.90: U_sigma=12.2439114044  2^(m+1-s)/c=12.2439114044  rel 2.0e-31
+m=2 s= 1.50: U_sigma=11.8476878351  2^(m+1-s)/c=11.8476878351  rel 2.0e-31
+m=2 s= 1.95: U_sigma=12.3900216353  2^(m+1-s)/c=12.3900216353  rel 6.6e-18
+m=3 s= 0.30: U_sigma=24.2044514527  2^(m+1-s)/c=24.2044514527  rel 7.3e-17
+m=3 s= 0.90: U_sigma=20.2522937562  2^(m+1-s)/c=20.2522937562  rel 2.4e-16
+m=3 s= 1.20: U_sigma=18.8294928632  2^(m+1-s)/c=18.8294928632  rel 4.9e-17
+m=3 s= 1.50: U_sigma=17.7516110794  2^(m+1-s)/c=17.7516110794  rel 2.0e-31
+m=3 s= 1.90: U_sigma=16.8677252778  2^(m+1-s)/c=16.8677252778  rel 1.6e-16
+m=3 s= 2.50: U_sigma=17.0342297806  2^(m+1-s)/c=17.0342297806  rel 0.0e+00
+m=3 s= 2.95: U_sigma=19.276876728  2^(m+1-s)/c=19.276876728  rel 2.0e-31
+m=4 s= 0.30: U_sigma=32.5857750941  2^(m+1-s)/c=32.5857750941  rel 6.7e-16
+m=4 s= 0.90: U_sigma=27.0688014914  2^(m+1-s)/c=27.0688014914  rel 9.5e-17
+m=4 s= 1.20: U_sigma=24.9495162857  2^(m+1-s)/c=24.9495162857  rel 5.7e-17
+m=4 s= 1.50: U_sigma=23.2024575988  2^(m+1-s)/c=23.2024575988  rel 0.0e+00
+m=4 s= 1.90: U_sigma=21.4102063662  2^(m+1-s)/c=21.4102063662  rel 2.5e-16
+m=4 s= 3.50: U_sigma=21.2689194656  2^(m+1-s)/c=21.2689194656  rel 2.0e-31
+m=4 s= 3.95: U_sigma=25.5241973424  2^(m+1-s)/c=25.5241973424  rel 0.0e+00
+m=6 s= 0.30: U_sigma=41.3487840791  2^(m+1-s)/c=41.3487840791  rel 8.6e-16
+m=6 s= 0.90: U_sigma=34.0946589824  2^(m+1-s)/c=34.0946589824  rel 1.0e-16
+m=6 s= 1.20: U_sigma=31.1720172559  2^(m+1-s)/c=31.1720172559  rel 8.1e-16
+m=6 s= 1.50: U_sigma=28.6455406239  2^(m+1-s)/c=28.6455406239  rel 9.9e-32
+m=6 s= 1.90: U_sigma=25.8180041231  2^(m+1-s)/c=25.8180041231  rel 1.1e-16
+m=6 s= 5.50: U_sigma=24.2975567792  2^(m+1-s)/c=24.2975567792  rel 0.0e+00
+m=6 s= 5.95: U_sigma=31.7570815286  2^(m+1-s)/c=31.7570815286  rel 2.0e-31
+worst rel err 8.6e-16
+For f = 1: g = 2^{m+1-s}(1+|eta|^2)^{(s-1)/2-m} = U_sigma P_1, so Lemma 5(b) and (5.1) are (I0), (I1) at t = 1.

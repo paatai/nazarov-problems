@@ -1,0 +1,13 @@
+two caps at 100 deg, s=1.2: Lambda = 0.714986; sup_S|R|/Lambda = 1.000000 (<= 1.7321 proved); sup_S U / sup_supp U = 1.000000 (= 1 proved)
+two antipodal caps, unequal, s=1.2: Lambda = 1.315233; sup_S|R|/Lambda = 1.000000 (refined maximizer over S has f = 1.05e+00; f > 0 means in supp mu) (<= 1.7321 proved); sup_S U / sup_supp U = 1.000000 (= 1 proved)
+three small caps, s=1.2: Lambda = 0.403784; sup_S|R|/Lambda = 1.000000 (<= 1.7321 proved); sup_S U / sup_supp U = 1.000000 (= 1 proved)
+thin ring (band at 60 deg latitude, half-width 0.1), s=1.2: Lambda = 0.614195; sup_S|R|/Lambda = 1.000000 (refined maximizer over S has f = 1.68e-01; f > 0 means in supp mu) (<= 1.7321 proved); sup_S U / sup_supp U = 1.000000 (= 1 proved)
+two caps at 100 deg, s=1.5: Lambda = 1.143675; sup_S|R|/Lambda = 1.000000 (refined maximizer over S has f = 4.09e-01; f > 0 means in supp mu) (<= 1.7321 proved); sup_S U / sup_supp U = 1.000000 (= 1 proved)
+two antipodal caps, unequal, s=1.5: Lambda = 2.541344; sup_S|R|/Lambda = 1.000000 (<= 1.7321 proved); sup_S U / sup_supp U = 1.000000 (= 1 proved)
+three small caps, s=1.5: Lambda = 0.795751; sup_S|R|/Lambda = 1.000000 (refined maximizer over S has f = 4.02e-01; f > 0 means in supp mu) (<= 1.7321 proved); sup_S U / sup_supp U = 1.000000 (= 1 proved)
+thin ring (band at 60 deg latitude, half-width 0.1), s=1.5: Lambda = 1.086240; sup_S|R|/Lambda = 1.000000 (<= 1.7321 proved); sup_S U / sup_supp U = 1.000000 (= 1 proved)
+two caps at 100 deg, s=1.85: Lambda = 2.195002; sup_S|R|/Lambda = 1.000000 (refined maximizer over S has f = 4.57e-01; f > 0 means in supp mu) (<= 1.7321 proved); sup_S U / sup_supp U = 1.000000 (= 1 proved)
+two antipodal caps, unequal, s=1.85: Lambda = 5.972643; sup_S|R|/Lambda = 1.000000 (<= 1.7321 proved); sup_S U / sup_supp U = 1.000000 (= 1 proved)
+three small caps, s=1.85: Lambda = 1.956515; sup_S|R|/Lambda = 1.000000 (refined maximizer over S has f = 4.50e-01; f > 0 means in supp mu) (<= 1.7321 proved); sup_S U / sup_supp U = 1.000000 (= 1 proved)
+thin ring (band at 60 deg latitude, half-width 0.1), s=1.85: Lambda = 2.701257; sup_S|R|/Lambda = 1.000000 (refined maximizer over S has f = 3.79e-01; f > 0 means in supp mu) (<= 1.7321 proved); sup_S U / sup_supp U = 1.000000 (= 1 proved)
+DONE

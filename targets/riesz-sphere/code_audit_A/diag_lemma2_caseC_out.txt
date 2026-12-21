@@ -1,0 +1,4 @@
+s = 1.2: 809 sample points in supp nu, 536 in the hole; max over 16 directions of [sup_hole e.F - max(0, sup_supp e.F)]: sampled -7.873e-02, after local refinement -7.873e-02 (<= 0 claimed)
+s = 1.5: 809 sample points in supp nu, 536 in the hole; max over 16 directions of [sup_hole e.F - max(0, sup_supp e.F)]: sampled -1.846e-01, after local refinement -1.846e-01 (<= 0 claimed)
+s = 1.85: 809 sample points in supp nu, 536 in the hole; max over 16 directions of [sup_hole e.F - max(0, sup_supp e.F)]: sampled -4.838e-01, after local refinement -4.838e-01 (<= 0 claimed)
+DONE

@@ -1,0 +1,44 @@
+rho_2(1.2) closed form 1.8395469902, quadrature 1.8395469902; c_g = 5.6842
+rho_2(1.5) closed form 2.6220575543, quadrature 2.6220575543; c_g = 8.9523
+rho_2(1.85) closed form 7.3356556323, quadrature 7.3356556323; c_g = 28.0103
+
+=== cap centred at N, chordal radius 0.6 (supp nu = {|eta| >= 3.18}), s = 1.5 ===
+Lambda(grid) = 1.19827; sup_S|R mu|/Lambda = 1.0000 (Prop 11: <= sqrt3 = 1.7321); sup_grid(R^3)/Lambda = 1.2278; theta_est/Lambda = 0.9430 (C_theta = 636.9)
+planar grid: 120 points in supp nu, 265 in the hole
+  sup|R2 nu|: supp 0.00819891, hole 0.00230139; sup/Lambda = 0.0068 (Prop 6: <= 4; via 5(c): <= 2sqrt2 = 2.8284)
+  Lemma 2: max_e [sup_hole e.F - max(0, sup_supp e.F)] = -5.868e-03 (<= 0 claimed)
+  Lemma 2': sup_hole V - sup_supp V = -3.431e-03 (<= 0 claimed)
+  Lemma 3: max nu(B(xi,r))/r^s = 0.0075803; c_g*L = 0.073399 (ratio 0.1033 <= 1 claimed); 4 c_g Lambda = 42.909
+  Lemma 3 inequalities: max[(2^(s-1)-1)t^(1-s)nu(B(xi,t/2)) - D] = -2.48e-07 (<= 0); max[(D - (s-1)L t rho)/((s-1)L t rho)] = -0.651 (<= 0)
+  [75s]
+
+=== cap centred at N, chordal radius 0.2 (supp nu = {|eta| >= 9.95}), s = 1.5 ===
+Lambda(grid) = 0.689812; sup_S|R mu|/Lambda = 1.0000 (Prop 11: <= sqrt3 = 1.7321); sup_grid(R^3)/Lambda = 1.2558; theta_est/Lambda = 0.9052 (C_theta = 636.9)
+planar grid: 120 points in supp nu, 265 in the hole
+  sup|R2 nu|: supp 0.000305274, hole 8.74079e-05; sup/Lambda = 0.0004 (Prop 6: <= 4; via 5(c): <= 2sqrt2 = 2.8284)
+  Lemma 2: max_e [sup_hole e.F - max(0, sup_supp e.F)] = -2.168e-04 (<= 0 claimed)
+  Lemma 2': sup_hole V - sup_supp V = -3.859e-04 (<= 0 claimed)
+  Lemma 3: max nu(B(xi,r))/r^s = 0.0002786; c_g*L = 0.0027329 (ratio 0.1019 <= 1 claimed); 4 c_g Lambda = 24.702
+  Lemma 3 inequalities: max[(2^(s-1)-1)t^(1-s)nu(B(xi,t/2)) - D] = -2.97e-09 (<= 0); max[(D - (s-1)L t rho)/((s-1)L t rho)] = -0.660 (<= 0)
+  [81s]
+
+=== off-centre cap containing N (centre 0.15 rad from N, chordal radius 0.4), s = 1.5 ===
+Lambda(grid) = 0.976659; sup_S|R mu|/Lambda = 1.0000 (Prop 11: <= sqrt3 = 1.7321); sup_grid(R^3)/Lambda = 1.2304; theta_est/Lambda = 0.9037 (C_theta = 636.9)
+planar grid: 168 points in supp nu, 265 in the hole
+  sup|R2 nu|: supp 0.0129209, hole 0.00965383; sup/Lambda = 0.0132 (Prop 6: <= 4; via 5(c): <= 2sqrt2 = 2.8284)
+  Lemma 2: max_e [sup_hole e.F - max(0, sup_supp e.F)] = -2.454e-03 (<= 0 claimed)
+  Lemma 2': sup_hole V - sup_supp V = -1.464e-02 (<= 0 claimed)
+  Lemma 3: max nu(B(xi,r))/r^s = 0.0056407; c_g*L = 0.11567 (ratio 0.0488 <= 1 claimed); 4 c_g Lambda = 34.973
+  Lemma 3 inequalities: max[(2^(s-1)-1)t^(1-s)nu(B(xi,t/2)) - D] = -7.27e-08 (<= 0); max[(D - (s-1)L t rho)/((s-1)L t rho)] = -0.787 (<= 0)
+  [79s]
+
+=== cap containing N + small bump on the equator, s = 1.5 ===
+Lambda(grid) = 1.10533; sup_S|R mu|/Lambda = 1.0000 (Prop 11: <= sqrt3 = 1.7321); sup_grid(R^3)/Lambda = 1.2168; theta_est/Lambda = 0.9276 (C_theta = 636.9)
+planar grid: 158 points in supp nu, 275 in the hole
+  sup|R2 nu|: supp 0.288066, hole 0.155702; sup/Lambda = 0.2606 (Prop 6: <= 4; via 5(c): <= 2sqrt2 = 2.8284)
+  Lemma 2: max_e [sup_hole e.F - max(0, sup_supp e.F)] = 8.919e-02 (<= 0 claimed)
+  Lemma 2': sup_hole V - sup_supp V = -3.219e-02 (<= 0 claimed)
+  Lemma 3: max nu(B(xi,r))/r^s = 0.25378; c_g*L = 2.5788 (ratio 0.0984 <= 1 claimed); 4 c_g Lambda = 39.581
+  Lemma 3 inequalities: max[(2^(s-1)-1)t^(1-s)nu(B(xi,t/2)) - D] = -5.76e-07 (<= 0); max[(D - (s-1)L t rho)/((s-1)L t rho)] = -0.593 (<= 0)
+  [131s]
+DONE150
