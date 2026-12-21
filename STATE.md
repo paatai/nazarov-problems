@@ -292,13 +292,26 @@ Status at 2026-12-21 02:58 PT:
       - rank 1, N092 (red → half) and N095(b): law of large numbers and lower tail e^{−cn} for the n-th cluster of −Δ+V on S², every
         smooth V; stretch: the upper tail (bc-34c8adcb, `targets/potential-clusters/`);
       - rank 2, N094: Var N(f_T) ≥ cT^m for band-limited ensembles (α < 1) of −Δ_g+V on every closed manifold, m ≥ 2, and nodal
-        domains, via Theorem C of `trig-variance-lower` (bc-cbfe66ff, `targets/bandlimited-variance/`);
+        domains, via Theorem C of `trig-variance-lower` (bc-cbfe66ff, `targets/bandlimited-variance/`). Constructor A DONE 08:45 PT
+        (md5 54d47c94…, 747 lines), PROVED — Theorem 2(a) Var N ≥ cT^m (every (M, g, V), α ∈ [0, 1), m ≥ 2; spectral input only
+        [BGV, Thm 2.30] and finite propagation speed; (H4) at all large distances by the smooth/edge split, Proposition 4.3), Lemma
+        6.1 and Theorem 2(b) (nodal domains), Remark 7.2 (antipodal values on S²). Hostile audit A bc-d68cbe29 and blind A (level 1,
+        claims V1–V5, brief `blind_statements_A.md`) bc-00302033 launched 08:53 PT;
       - rank 3, N095(b): lower tail at speed D_T for band-limited ensembles on every closed manifold (the Beliaev–Muirhead–Wigman
-        conjecture in exponential form), windows second (bc-7c70a74e, `targets/bandlimited-lower-tail/`).
+        conjecture in exponential form), windows second (bc-7c70a74e, `targets/bandlimited-lower-tail/`). Constructor A DONE
+        08:48 PT (md5 ca16b0ca…, 988 lines), PROVED — Theorem 3(a), (a′) (every (M, g, V), bands α ∈ [0, 1) and windows η → ∞,
+        η = o(T); NS09 lower-deviation route; kernel input only Hörmander's zeroth-order pointwise Weyl law), (b) optimal at α = 0
+        (Royen), (c) levels, Proposition I (mean; SW (1.4) constant = ν_α Vol), Corollary 12.2 (BMW Definition 1.7 holds, hence
+        BMW Theorem 1.8), Corollary 12.3 (N092(i) window reading with exponential lower tail). Not obtained: bounded windows,
+        optimality for α > 0. Hostile audit A bc-a90cb948 and blind A (level 1, claims W1–W8, brief `blind_statements_A.md`)
+        bc-56dfc015 launched 08:53 PT.
       - rank 4 (deferred, launched 08:15 PT after the credit check reported), N095: lower-tail speed R^{2β−m} for long-range
         q*W, m/2 < β ≤ m, matching Proposition D up to a logarithm (bc-7fb583b9, `targets/longrange-lower-tail/`, due 10:45 PT).
     N092 literature second check (bc-090bf2ba, writes `catalog/recheck/second_check_N092.md`, due 09:45 PT): the planner's note that
     Sarnak–Wigman (1.4) already gives the in-probability law for long windows on (S², g); the sheet changes only after this check.
+    DONE 08:45 PT (md5 5c11a484…, 299 lines): CONFIRMED, keep UNCLEAR (long windows known in probability and in mean; unit windows
+    for generic metrics said in words only; clusters, potentials and exponential concentration not found). Applied 08:54 PT (commit
+    8c1cbd14): sheet, `C2_nodal.md`, status_refs, recheck LOG.
   - Ninth pass: planner (bc-81fbcffc) DONE 06:24 PT (`targets/NINTH_PASS_CANDIDATES.md`, md5 6c000c31…, 295 lines), five candidates.
     Four constructors launched by 06:30 PT (same VM):
     - rank 1, N225 long-range white-noise positivity (d/2 < β ≤ d; derivative bumps) (bc-2cdbde13, `targets/whitenoise-longrange/`,
