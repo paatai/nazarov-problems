@@ -107,3 +107,46 @@ fact B(t) is norm-continuous, and freezing gives D3. Reword this if D3 and D4 ar
 - The novelty search is limited.
 
 Awaiting hostile audit B (bc-f579f63e).
+
+## Hostile audit B (2026-12-21 02:13 PT)
+`audit_hostile_B.md` (md5 921b3dd3…, 359 lines) and `code_audit_B/`, by bc-f579f63e, on `constructor_B.md` (md5
+cd35febf…, unchanged). It did not open the blind files. **No mathematical error found.**
+
+**Verdicts:**
+- Lemma H: VALID WITH FIXES, attribution only (fix H1). NZ's steps 1–2 (proof of Theorem 1.3) work verbatim for every
+  γ < 1, as the footnote to their Remark 1.2 says. So Lemma H and Remark H′ are known in substance, and the constructor's
+  proof is an alternative one; cite NZ Remark 1.2 as the source.
+- Lemma F, Lemma M′ (known in substance), B1, B2, B3: VALID, no fixes.
+- Also checked and correct: §4.3, Lemma M (Weis route), Lemma C, Lemma E, B4, B4′, B5; consistency with sheet items
+  (iv)–(vi).
+
+**Strengthenings noted:**
+- B1 holds locally for every weak L²_loc solution, bounded or not.
+- In B2 a locally α-Hölder D𝒢 suffices.
+
+**Optional edits:**
+- Mention the talk abstract of K. Zumbrun (Princeton, 9 Feb 2023, joint with F. Nazarov). It announced "C¹ for t > 0"
+  under |dG| ≤ γ < 1; read literally for G ∈ C¹ this is false by item (v).
+- The paper's sentence after Theorem 7 (l. 619) gives a wrong reason.
+
+**Novelty:** B1–B3 NEW AS FAR AS WE CAN TELL (standard methods: freezing as in Prüss–Schnaubelt 2001, operator-valued
+multipliers, Besov-to-Hölder). NZ has 0 citing works. Paronetto 2004, Remark 3.14, calls time regularity for indefinite
+operators out of reach.
+
+**Numerics:** all consistent (Lemma F, kernel bounds for indefinite A, Lemma H pencil bound, frozen multiplier L^p norms).
+
+**Incident:** the auditor typed one command into the N047 auditor's tmux session by mistake. It restored the pending
+command, and the coordinator told the N047 auditor (bc-b4be13c2) to recheck that run.
+
+## Coordinator verdict on N180 constructor B (2026-12-21 02:13 PT)
+**VERIFIED (B1, B2, B3, B4′, B5) — recorded on the N180 sheet as item (vii); N180 stays half.**
+- Hostile audit B (no mathematical error; attribution fix H1) and blind reconstruction B (D1–D5 VALID, with its own proofs)
+  both pass.
+- Recorded: for every bounded self-adjoint A, γ < 1 and 𝒢 ∈ C¹ with 𝒢(0) = 0 and sup‖D𝒢‖ ≤ γ, bounded weak solutions have
+  x′ ∈ L^p_loc for every p < ∞. If D𝒢 is α-Hölder on bounded sets, they are C¹ with x′ locally θ-Hölder for θ < α. γ = 1
+  fails.
+- So example (v) is sharp in the Hölder scale. The sheet's "Also open" now asks for the weakest modulus of D𝒢.
+- Credit: NZ Remark 1.2 (the H¹ step for γ < 1), NZ Remark 1.4, the 2023 talk abstract, Prüss–Schnaubelt, and
+  Benedek–Calderón–Panzone.
+- The paper (`paper/nonsmooth-decay/`) is unchanged for now. The sheet says that its remark after Theorem 7 is
+  superseded by (vii).

@@ -28,7 +28,7 @@
 \noindent\textbf{Area:} Operator theory and partial differential equations.\\
 \textbf{Source:} F.~Nazarov, K.~Zumbrun, \emph{Instantaneous smoothing and exponential decay of solutions for a degenerate evolution equation with application to Boltzmann's equation}, Kinet.\ Relat.\ Models \textbf{15} (2022), no.~4, 729--752; arXiv:2203.14862, DOI 10.3934/krm.2022012 \cite{NZ}. Location: \S5 ``Discussion and open problems'', second paragraph, p.~18 of arXiv v1.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial, for the Lipschitz version of the question: bounded exponentially decaying solutions that are not Lipschitz (not differentiable, not $C^1$) exist for every Lipschitz constant $\gamma>0$ whenever $A$ has non-closed range and some positive spectrum; for $A=\operatorname{diag}(2^{-n})$ also with a $C^1$ nonlinearity of small derivative; with closed range ($\gamma<1$) bounded solutions are Lipschitz; the question of the source for the motivating bilinear model $\cG(x)=B(x,x)$ remains open (for the class (1.2) as a whole it is trivial, since the class contains $\cG\equiv0$); paper final (passed two independent paper audits) --- see the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial, for the Lipschitz version of the question: bounded exponentially decaying solutions that are not Lipschitz (not differentiable, not $C^1$) exist for every Lipschitz constant $\gamma>0$ whenever $A$ has non-closed range and some positive spectrum; for $A=\operatorname{diag}(2^{-n})$ also with a $C^1$ nonlinearity of small derivative, but not with a $C^{1,\alpha}$ one: if $D\cG$ is H\"older continuous on bounded sets and $\sup\|D\cG\|<1$, every bounded weak solution is $C^1$, for every bounded self-adjoint $A$; with closed range ($\gamma<1$) bounded solutions are Lipschitz; the question of the source for the motivating bilinear model $\cG(x)=B(x,x)$ remains open (for the class (1.2) as a whole it is trivial, since the class contains $\cG\equiv0$); paper final (passed two independent paper audits) --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -63,7 +63,8 @@ verified (passed hostile audit and blind reconstruction) --- partial, for the Li
 \begin{quote}
 \textbf{Lipschitz version.} Replace (1.2) by: $\cG(0)=0$ and $\|\cG(u)-\cG(v)\|\le\gamma\|u-v\|$ for all $u,v$ (no differentiability).
 For $\gamma\le\frac14$, steps~1--2 of the proof of \cite[Theorem~1.3]{NZ} use only this and give $x\in H^1_{loc}$ and exponential decay for
-every bounded weak solution. Must bounded decaying solutions then be smooth? Answer: no.
+every bounded weak solution; the same steps give $x\in H^1_{loc}$ for every $\gamma<1$, as noted in \cite[Remark~1.2]{NZ}. Must
+bounded decaying solutions then be smooth? Answer: no in general, yes if $D\cG$ is H\"older continuous (item (vii)).
 \begin{itemize}
 \item[(i)] (Theorem~1) Let $A=\operatorname{diag}(2^{-n})_{n\ge0}$ on $\ell^2$. For all $\gamma,\varepsilon>0$ there are such a $\cG$ and a
 solution $x$ of (1.1) (the equation holds at every $t\ge0$) with $\|x(t)\|\le\varepsilon e^{-t}$, $x\in C^\infty$ on $[0,1)$ and on
@@ -88,16 +89,25 @@ that for $\gamma\le\gamma_p$ every bounded weak solution has $x'\in L^p((\delta,
 $A=\operatorname{diag}(2^{-n})$ and $\gamma\in(0,1]$ there are such a $\cG$ and a bounded decaying solution with
 $\|x'(t)\|\ge c|t-1|^{-\beta}$ near $t=1$, where $\beta\ge c_*\gamma^2$ and $c_*>0$ is absolute. So the largest threshold
 $\gamma_p^{\rm opt}$ that works for all $A$ satisfies $c/p\le\gamma_p^{\rm opt}\le C/\sqrt p$ for $p>2$.
+\item[(vii)] ($C^1$ and $C^{1,\alpha}$ nonlinearities, any $A$) Let $A$ be any bounded self-adjoint operator, $\gamma<1$, and
+$\cG\in C^1$ with $\cG(0)=0$ and $\sup\|D\cG\|\le\gamma$. Then every bounded weak solution has $x'\in L^p_{loc}((0,\infty);\bH)$ for
+every $p<\infty$. If moreover $D\cG$ is $\alpha$-H\"older on bounded sets for some $\alpha\in(0,1]$ (for instance $\cG\in C^2$ with
+$D^2\cG$ bounded on bounded sets), every bounded weak solution is $C^1$ on $(0,\infty)$, with $x'$ locally $\theta$-H\"older for every
+$\theta<\alpha$; in particular it is locally Lipschitz. At $\gamma=1$ none of this holds ($A=0$, $\cG=\mathrm{Id}$). So the $C^1$
+example (v) is sharp in the H\"older scale: there are no non-Lipschitz examples with $\cG\in C^{1,\alpha}$. For $C^1$ nonlinearities
+the threshold of (vi) is $1$ for every $p<\infty$, in contrast with $\gamma_p^{\rm opt}\le C/\sqrt p$ for Lipschitz ones.
 \end{itemize}
 These results concern the Lipschitz version only and do not answer the question of the source: under (1.2) every bounded solution is
 $C^\infty$ \cite[Theorem~1.3]{NZ}, and in the Lipschitz class ``small in $H^1$'' has no meaning, since the hypothesis is invariant under
 $x\mapsto\lambda x$, $\cG\mapsto\lambda\cG(\cdot/\lambda)$. What they show is that the smoothing in \cite[Theorem~1.3]{NZ} fails when
-(1.2) is weakened to a Lipschitz condition with small constant, or even to $\cG\in C^1$ with small derivative.
+(1.2) is weakened to a Lipschitz condition with small constant, or even to $\cG\in C^1$ with small derivative, and (vii) shows that a
+H\"older condition on $D\cG$ restores $C^1$ smoothing for every $\gamma<1$.
 
 \textbf{Open:} the question of the source for the motivating bilinear model $\cG(x)=B(x,x)$, that is, bounded decaying solutions that are
 not small in $H^1$. For the class (1.2) as a whole the question is trivial, since the class contains $\cG\equiv0$ (see the linear case in
 Section~\ref{sec:prev}).
-Also open: non-Lipschitz examples with $\cG\in C^{1,\alpha}$, and the gap between $c/p$ and $C/\sqrt p$.
+Also open: the weakest modulus of continuity of $D\cG$ that forces Lipschitz solutions (the proof of (vii) needs a power modulus,
+while in example (v) the modulus along the curve is logarithmic), and the gap between $c/p$ and $C/\sqrt p$ in (vi).
 \end{quote}
 Mechanism: a free slow mode $ae^{-t}e_0$ acts as a clock that makes $t\mapsto x(t)$ bi-Lipschitz on compact time intervals, so a forcing
 $g=(Ax)'+x$ with small enough Lipschitz constant in time satisfies $\|g(s)-g(t)\|\le\gamma\|x(s)-x(t)\|$, and the Kirszbraun--Valentine
@@ -105,15 +115,33 @@ theorem extends $x(t)\mapsto g(t)$, $0\mapsto0$, to a $\gamma$-Lipschitz map $\c
 $e_n$ ($Ae_n=2^{-n}e_n$), on disjoint time intervals of length $2^{-n}$ that accumulate at $t=1$, give every mode the same velocity at
 $t=1$; since $\sum_ne_n\notin\ell^2$, $x$ cannot be differentiable there.
 
+Mechanism of (vii): $y=x'$ solves the linear equation $(Ay)'=-y+P(t)y$ with $P(t)=D\cG(x(t))$, which is norm-continuous in $t$
+(H\"older if $D\cG$ is). Freeze $P$ at a time $t_1$. Accretivity alone, $\|P(t_1)\|\le\gamma<1$, gives Mikhlin bounds for the symbol
+$(i\omega A+I-P(t_1))^{-1}$, uniformly in $A$ and with no commutation between $A$ and $P(t_1)$. The operator-valued multiplier theorem
+of Benedek, Calder\'on and Panzone \cite{BCP} then gives $L^p$ bounds for every $p<\infty$, and a contraction on short time windows
+gives $x'\in L^p_{loc}$. With a H\"older modulus, difference quotients of $y$ in $L^p$ give H\"older continuity of $y$.
+
+\noindent\emph{Novelty and credit for (vii).} We found no earlier statement of (vii), and \cite{NZ} has no citing works.
+\cite[Remark~1.4]{NZ} states without proof that $\cG\in C^r$ gives $C^{r-1}$ solutions, so $C^1$ solutions for $\cG\in C^2$. A talk
+abstract of K.~Zumbrun (Princeton, February 2023; joint work with F.~Nazarov) announced $C^1$ regularity for $t>0$ under
+$\|D\cG\|\le\gamma<1$, presumably for the smooth nonlinearities of \cite{NZ}. So the result was expected. Item (v) shows that continuity
+of $D\cG$ alone is not enough, and (vii) gives a precise sufficient condition. The methods are standard: freezing of coefficients as
+in maximal regularity \cite{PS01}, operator-valued Fourier multipliers \cite{BCP}, and a Besov-to-H\"older embedding.
+
+The proofs in this section were generated using Grok Bot using Grok Build.
+
 \noindent Audit record: \texttt{targets/nonsmooth-decay/AUDIT.md}.\\
 Paper: Curated by Paata Ivanisvili, \emph{Failure of instantaneous smoothing for a degenerate evolution equation with Lipschitz
-nonlinearity} (\texttt{paper/nonsmooth-decay/main.pdf}, 19~pp.; paper final, passed two independent paper audits).
+nonlinearity} (\texttt{paper/nonsmooth-decay/main.pdf}, 19~pp.; paper final, passed two independent paper audits). The paper covers
+(i)--(vi); its remark after Theorem~7, that the same proof with $\cG\in C^1$ ``gives nothing more'', is superseded by (vii).
 
 \small
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
 \bibitem{NZ} F.~Nazarov, K.~Zumbrun, \emph{Instantaneous smoothing and exponential decay of solutions for a degenerate evolution equation with application to Boltzmann's equation}, Kinet.\ Relat.\ Models \textbf{15} (2022), 729--752; arXiv:2203.14862.
 \bibitem{PZ1} A.~Pogan, K.~Zumbrun, \emph{Stable manifolds for a class of singular evolution equations and exponential decay of kinetic shocks}, Kinet.\ Relat.\ Models \textbf{12} (2019), 1--36.
 \bibitem{PZ2} A.~Pogan, K.~Zumbrun, \emph{Center manifolds for a class of degenerate evolution equations and existence of small-amplitude kinetic shocks}, J.\ Differential Equations \textbf{264} (2018), 6752--6808; arXiv:1612.05676.
+\bibitem{BCP} A.~Benedek, A.~P.~Calder\'on, R.~Panzone, \emph{Convolution operators on Banach space valued functions}, Proc.\ Nat.\ Acad.\ Sci.\ U.S.A.\ \textbf{48} (1962), 356--365.
+\bibitem{PS01} J.~Pr\"uss, R.~Schnaubelt, \emph{Solvability and maximal regularity of parabolic evolution equations with coefficients continuous in time}, J.\ Math.\ Anal.\ Appl.\ \textbf{256} (2001), 405--430.
 \bibitem{JZ} M.~Johanis, L.~Zaj\'{\i}\v{c}ek, \emph{On $C^1$ Whitney extension theorem in Banach spaces}, J.\ Funct.\ Anal.\ \textbf{289} (2025), no.~9, 111061; arXiv:2403.14317.
 \end{thebibliography}
 \end{document}
