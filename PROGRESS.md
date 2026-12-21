@@ -1354,4 +1354,11 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
       still in progress);
     - the constructors for N196 tricosm and hexacosm, N180 C^{1,α}, and N116 G (just started).
   - Disks unchanged: 46 yellow, 43 green, 72 half, 76 red.
+- 2026-12-21 01:05 PT — **N047 constructor A (bc-5bbed882) reports PROVED:** the maximum principle for s-Riesz transforms of surface
+  measures fσ on round m-spheres in ℝ^d, for m−1 ≤ s < m with s > 1. This includes round spheres in ℝ³ for 1 < s < 2, an open
+  item on the sheet.
+  - With (D) and EN18, every 0 < s < 2 is covered for round spheres in ℝ³. The constant is of order (m−s)^{−1}.
+  - Route: normal component −U/2, then stereographic projection, then the in-plane maximum principle without compact
+    support and a growth lemma, then pull-back from two poles and (E).
+  - Hostile audit A (bc-b4be13c2) and blind A (bc-fc189656, brief `blind_statements_A.md`, B1–B7) launched.
 
