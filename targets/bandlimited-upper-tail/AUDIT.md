@@ -50,7 +50,7 @@ hypotheses for both manifolds; Gaussian isoperimetry from the law of large numbe
 inequality uniform in T and duality for complex suprema; a deterministic (Milnor) count on great subspheres for components meeting cell
 walls. The only imported result of this repository is item (19). Sharpening on 𝕋^m: N ≤ Ω ≤ N + 1.
 
-## Verdict (coordinator, 2026-12-21 13:36 PT): VERIFIED
+## Verdict (coordinator, 2026-12-21 13:34 PT): VERIFIED
 Both checks passed on the constructor's file (md5 d018b14e…). Recorded as item (24) of the N095 sheet with the audit's patch (all fixes) and
 one paragraph on the route of the blind reconstruction. The constructor's file needs no revision. The upper tail at the natural speed T^m is
 the subject of a separate attack (`targets/NATURAL_SPEED_BRIEF.md`).

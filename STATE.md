@@ -16,7 +16,7 @@ Log: PROGRESS.md section "Continuation run"; literature log `catalog/recheck/LOG
 Build PDFs with `TZ=America/Los_Angeles` set: the machine clock is UTC, and LaTeX's \today (the "Status as of" line) would
 otherwise show the next day in the evening. Write all dates and times in Pacific time.
 
-Status at 2026-12-21 13:38 PT:
+Status at 2026-12-21 13:34 PT:
 - Disks: 46 yellow, 43 green, 74 half, 74 red. At the start of the run they were 43, 42, 65, 87.
 - Literature: N044, N079, N177 found solved (preprints, each checked independently in full).
 - Verified this run (hostile audit + blind reconstruction; recorded on the sheets, in problems.yaml and in each AUDIT.md):
@@ -180,12 +180,12 @@ Status at 2026-12-21 13:38 PT:
     matching iff the group is not Z ⋉ Δ with |Δ| odd, for every S, and then every free Borel action has a Borel perfect matching.
     New for non-abelian Γ with non-bipartite S (bipartite: BKS; abelian: Weilacher Thm 2). Hostile audit E (F1–F5, version 4
     confirmed) and blind E (level 1, then level 2 from the lemma statements: everything VALID, case B′ included) both passed.
-  - N095(b) band-limited ensembles, half (stronger) (2026-12-21 13:38 PT; `targets/bandlimited-upper-tail/`, recorded_commit ade6a4eb, item (24)):
+  - N095(b) band-limited ensembles, half (stronger) (2026-12-21 13:34 PT; `targets/bandlimited-upper-tail/`, recorded_commit ade6a4eb, item (24)):
     for V = 0 on the unit spheres 𝕊^m (0 ≤ α < 1) and on ℝ^m/2πℤ^m (0 < α < 1), m ≥ 2, the upper tail at speed T, components of diameter
     ≥ δ/T at speed T² (m = 2) and T^{m/(m−1)} (m ≥ 3); with item (19) two-sided concentration at speed T, also for nodal domains. Hostile
     audit A (no gap; F1–F6 sheet text and credit) and blind A (P1–P4 VALID, one theorem with five hypotheses, isoperimetric bulk) both
     passed. Open: the natural speed T^m (attacked below).
-  - N225 long-range white-noise fields at high levels, half (stronger) (2026-12-21 13:38 PT; `targets/highlevel-variance-order/`,
+  - N225 long-range white-noise fields at high levels, half (stronger) (2026-12-21 13:34 PT; `targets/highlevel-variance-order/`,
     recorded_commit ade6a4eb, item (10)): Morse inequalities for ν_ES, ν_LS in every dimension; both strictly decreasing above an
     explicit crude level ℓ_*; Var N_⋆ ≥ cR^{2d−α}L(R) there for every 0 < α < d (exact order under the extra hypotheses of (9)), balls
     included. Hostile audit A (no gap; F1–F6: credit to McAuley–Muirhead's lattice result, sheet text, one sentence on balls) and
@@ -395,7 +395,7 @@ Status at 2026-12-21 13:38 PT:
         Constructor A DONE 12:21 PT (md5 082918c0…, 972 lines; code_A), PROVED: Theorem M(a)–(c), an explicit crude threshold ℓ_*,
         balls, and (c) for every 0 < α < d (finite-R comparison with an error proportional to the level shift replaces the only use
         of α < 2 in item (9)). Proposed as a new item after (9). Fresh hostile audit A bc-4220ce21 and blind A (level 1, claims
-        P1–P7) bc-2a0bde17 launched 12:33 PT, due about 13:45 PT. Both DONE (13:11 and 12:59 PT), VERIFIED 13:36 PT →
+        P1–P7) bc-2a0bde17 launched 12:33 PT, due about 13:45 PT. Both DONE (13:11 and 12:59 PT), VERIFIED 13:34 PT →
         recorded above (item (10)); target closed.
       - rank 2, N095(b): the upper tail for band-limited ensembles, Theorem B_T on flat tori with annular cutoffs first (grade A,
         close to item (14)), then B_S on the round S^2 (A−) and S^m, m ≥ 3 (B): speed T for N, T^{m/(m−1)} for N^{≥δ}
@@ -405,7 +405,7 @@ Status at 2026-12-21 13:38 PT:
         domains. New inputs on the sphere: smooth spectral split with an independent thin shell, and a tube integral on the
         complexified sphere that is diagonal in the coefficients. Proposed as a new item after (23). Fresh hostile audit A
         bc-2d89f62d and blind A (level 1, claims P1–P5) bc-ce7e77bb launched 12:33 PT, due about 13:50 PT. Both DONE (12:57 and
-        13:03 PT), VERIFIED 13:36 PT → recorded above (item (24)); target closed.
+        13:03 PT), VERIFIED 13:34 PT → recorded above (item (24)); target closed.
     Reserves: R1 split rank 2 between sphere and torus constructors; R2 N225 (9) for 2 ≤ α < d at very high levels (grade C).
   - Natural-speed attack on N095 (upper tail at speed (linear scale)², natural for m = 2): plan `targets/NATURAL_SPEED_BRIEF.md` (peaks,
     deterministic counts, averaging lemma, k chosen points, Kergin–window decoupling, big boxes; unverified). Four constructors launched
@@ -418,12 +418,20 @@ Status at 2026-12-21 13:38 PT:
     12:46–12:48 PT, same VM:
       - fixed target N155 (Conjecture 7.1 of Nazarov–Peherstorfer–Volberg–Yuditskii: extremal function for |x|^p; argument principle for the
         polynomial extremals, boundary injectivity from E sin v sinh u = |sin(πp/2)||x|^p, Hurwitz limit, converse): bc-8ca0d632,
-        `targets/bernstein-extremal-structure/`, due 14:00 PT, hard 14:25 PT;
+        `targets/bernstein-extremal-structure/`. DONE 13:28 PT (md5 bf0dca89…, 503 lines): CLAIMED PROVED for every p > 0 not an even
+        integer, with right-hand side sgn(x)|x|^p (the printed form for p = 1; false as printed for p ≠ 1); classification of all
+        symmetric solutions (one for each L ≥ L_0, none below). Hostile audit A bc-4a12bbf5 and blind A (claims B1–B9) bc-5a97e203
+        launched 13:38 PT, due 14:55 PT;
       - fixed target N194 (chromatic number 3, invariant chromatic number ≥ 2^n on F_N × Z^n; torus-knot example): bc-bb55455f,
-        `targets/invariant-colouring-gap/`, due 13:45 PT, hard 14:10 PT;
+        `targets/invariant-colouring-gap/`. DONE 13:36 PT (md5 a144020b…, 671 lines): CLAIMED PROVED, on F_2 every pair 3 ≤ k ≤ K occurs as
+        (χ, χ_inv); infinite set with χ = 3 and measurable recurrence; periodic colourings; other groups. Hostile audit A bc-517a3cb9
+        and blind A (claims C1–C8) bc-282ee91a launched 13:38 PT, due 14:50 PT;
       - own choice within one area, due 14:20 PT, hard 14:45 PT: weighted/Bellman bc-3f80af9b (hint: N002), Riesz transforms bc-5201a2e0
         (hint: N054), convex geometry bc-d67cdc25 (hint: N118), uncertainty/lacunary bc-3a4b76da (hint: N127), probability/cube
         bc-cd121e92, analytic functions/evolution bc-b9112bfb (hint: N227).
+        The last one chose N081 and N083(a), `targets/local-asymmetry-sharp/`. DONE 13:26 PT (md5 9eef120d…, 445 lines): CLAIMED PROVED,
+        ratio ≥ a(g)/log λ on every smooth closed surface (no loss), and radii of asymmetry ≤ C/log λ are O(λ^{−1/2}); similarity
+        principle for g = φu + iv/φ. Hostile audit A bc-8e7c34ae and blind A (claims A1–A5) bc-91f96be2 launched 13:38 PT, due 14:55 PT.
     Then a fresh hostile audit and a fresh level-1 blind for each complete result, recording before 17:30 PT.
   - Twelfth pass: planner (bc-d143410a) DONE 10:18 PT, `targets/TWELFTH_PASS_CANDIDATES.md` (md5 29d3d16a…, 414 lines): two
     candidates, both in the nodal block with a grade-A core; outside it nothing reached grade A (reserves: R1 the N180 Dini

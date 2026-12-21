@@ -59,7 +59,7 @@ deterministic h > 0 is subtracted from F, with boundary error CR^{d−1} sup h, 
 gives (c). Slightly stronger: the error in (a) at finite R is CR^{d−1}δ uniformly in ℓ, and the lower bound in (c) holds at every single
 level with p_d − p_{d−1} − 1{LS}p_0 > 0. The balls at ℓ_* are included in its proof (P6), which also covers F6.
 
-## Verdict (coordinator, 2026-12-21 13:36 PT): VERIFIED
+## Verdict (coordinator, 2026-12-21 13:34 PT): VERIFIED
 Both checks passed on the constructor's file (md5 082918c0…). Recorded as item (10) of the N225 sheet with the audit's patch, one bullet on the
 route of the blind reconstruction, and the hypotheses of the planar alternative through [BMM22, Theorem 2.7]. N225 stays half: the variance at
 the remaining levels, in particular at the nodal level, and Question 5 are open.

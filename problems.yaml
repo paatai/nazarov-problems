@@ -2219,7 +2219,7 @@ problems:
   - eigenvalue clusters
   - real algebraic curves
   - spectral measures
-  recorded: '2026-12-21 13:38 PT'
+  recorded: '2026-12-21 13:34 PT'
   recorded_commit: ade6a4eb
 - id: N096
   slug: order-of-growth-of-var-n-f-n-bogomolny-schmit-n
@@ -5311,7 +5311,7 @@ problems:
   - long-range dependence
   - regular variation
   - Cameron–Martin shifts
-  recorded: '2026-12-21 13:38 PT'
+  recorded: '2026-12-21 13:34 PT'
   recorded_commit: ade6a4eb
   openness_file: catalog/openness/ATT_attributed.md
   status_refs:
