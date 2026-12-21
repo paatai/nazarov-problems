@@ -947,3 +947,11 @@ new PDF states that the proof was generated using Grok Bot using Grok Build. Wor
   non-integer power singularity, for every non-integer β, pointwise. This anticipates our cusp results (item (3) of the sheet,
   and constructor B's Corollary 7) and, if correct, covers the open orders β ≥ 2. Constructor C asked to write a full proof;
   the hostile auditor asked to assess novelty against [TT].
+- 2026-12-20 19:40 PT — Planner done: `targets/FOURTH_PASS_CANDIDATES.md` (15 ranked candidates). Coordinator decisions: N194, N084
+  and N227 are not attacked (their only solution claims are AI-assisted unrefereed manuscripts; policy of 2026-12-05); N177 is not
+  attacked (a human preprint claims the full answer and an earlier check of its upper bound found no gap). Constructor D for N186
+  (bc-34046d64) attacks the sufficiency half of the local characterization for 0 < α < 1.
+- 2026-12-20 19:41 PT — Wave 2 launched (constructors): N100 Lin's boundary uniqueness for the domains of our N099 doubling theorem
+  (bc-9eb6fd29, `targets/lin-boundary-uniqueness/`); N191 packing measure for explicit (badly approximable) pairs (bc-4aa15d2b,
+  `targets/packing-cantor-sums/constructor_C.md`); N213 Bernstein inequality prob:L1 at p = 4 (bc-fedb23c3,
+  `targets/heat-smoothing-real/constructor_D.md`). Next batch candidates: N145/N143/N144 (Bang degree readings), N180, N069.
