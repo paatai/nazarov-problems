@@ -42,3 +42,37 @@ ensemble 𝐠 restricts to the round metric of 𝕊^m/{±1}, consistent with ite
 **Checks launched 07:37 PT:**
 - hostile audit A (bc-520cc4d7), writing `audit_hostile_A.md` and `code_audit_A/`;
 - blind reconstruction A (bc-7d4879ad), level 1, from `blind_statements_A.md` (claims L0–L6).
+
+## Blind reconstruction A (bc-7d4879ad; level 1, claims L0–L6; final 2026-12-21 08:26 PT)
+`blind_reconstruction_A.md` (md5 f06190fb…, 567 lines) and `code_blind_A/` (two scripts with their outputs; evidence only).
+
+**Verdicts:** L0–L5 VALID, with its own proofs; L6 VALID as far as a literature search can establish it.
+- L0 from Dai–Liu–Ma Theorem 3.18′ at leading order at real base points (the phase of the model kernel vanishes because ℝX is
+  Lagrangian, and the radial frame is real because the Chern connection is real); error O(d^{−1/2}) in C^q, uniformly in x₀.
+- L1 by the NS09 lower-deviation route, with no finite-range decomposition and no sign or decay condition on the covariance:
+  stable tubes (components of {|f| < μ} with |∇f| > κ and a zero inside, which survive every perturbation of sup norm < μ); about
+  d^{m/2} cells of size Kd^{−1/2}; the mean of the capped stable counts from NS16 Theorem 1 made uniform over the local limits; a
+  sub-mean-value inequality for holomorphic sections, Σ_cells sup|h|² ≤ Cd^m‖h‖², so the admissible radius is ≍ d^{m/4}; Gaussian
+  isoperimetry. The blind notes that a radius of order √D_d would claim speed d^m, which L3 shows is false.
+- L2: the upper bound applies NS16 Theorem 2 chart by chart (no global frame is needed, which matters for odd d when ℝL is
+  non-trivial). L3 for d ≥ d_*, with the zero set even isotopic to Σ (Bergman projection of a target section, Cameron–Martin for
+  symmetric sets, Royen's inequality over about d^{m/2} caps). L4 with ν_BF = 1/π and a parity argument on Möbius circles. L5 for
+  every even d, through h_t = h_FS e^{−tψ} with ψ = Re(z^d)χ(|z|²); numerics agree to 6–7 digits.
+- L6: exponential or stretched-exponential lower tails are published only for Kostlan's ensemble; for general real algebraic
+  ensembles only upper tails (Gayet–Welschinger, Ancona, Bayraktar–Karaca) and polynomial bounds (Letendre, Ancona, Ancona–Letendre,
+  Ancona–Gass–Letendre–Stecconi). A 2019 remark of Ancona calls an exponential bound for real-analytic metrics on curves "work in
+  progress"; no publication of it was found.
+
+**Answer to the credit question:** the NS09 lower-deviation argument gives L1 directly, from the leading near-diagonal term of the
+kernel alone (consistent with the credit check `ns09-lower-tail`).
+
+**Weakest points (blind):** the semicontinuity of the stable-tube count (its Lemma 4.1(d)); the transfer of the uniformity of DLM
+Theorem 3.18′ to arbitrary charts is sketched; small-ball positivity and Sobolev tightness are sketched; NS16 Theorem 2 as a black
+box; L5 only for small |t| (correlation about −5·10^{−4} at d = 2).
+
+**Process note (recorded in the blind's reading record):** to locate its own cached web pages in the shared tool-output folder outside
+the repository, the blind printed the first 160 characters of every file there; two snippets came from other workers (a commit-log
+line and a status line about the N094 Kostlan variance target). It opened none of those files and used nothing from them; nothing
+concerns this target.
+
+**Open:** hostile audit A (bc-520cc4d7).
