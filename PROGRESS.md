@@ -1404,3 +1404,10 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
     annihilators are open.
   - F3's strip-norm defect was corrected with a repair: ε₀ = 1e-81 on |Im θ| ≤ 0.02.
   - It continues.
+- 2026-12-21 01:42 PT — Leja paper: audit 3 (bc-eab44888) confirms revision 3.2 conditional on one verbatim scope fix, N2.
+  The K-dependence of the constants after Problem 10.1 is claimed for τ < 1 only, since the configurations of Remark 8.9(4)
+  are never 1-Leja.
+  - Audit 3 re-derived Remark 8.9(4): the threshold is exact and sharp, and the amendments and the O2 sentences are correct.
+  - N2 was applied verbatim as revision 3.3 (commit a40d4b95). main.tex md5 bfd8307b… is identical to audit 3's patched
+    copy; main.pdf md5 bbb21ad8…, 20 pp. The build is clean, and the text differs only in that sentence.
+  - Audit 4 was asked to check N2; then FINAL. Optional O3 (audit 4) and O5 (audit 3) are not applied.
