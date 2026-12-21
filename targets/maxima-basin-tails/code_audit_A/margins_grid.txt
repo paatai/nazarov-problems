@@ -1,0 +1,29 @@
+N =    100: 12 radii checked, R in [0.500, 3.333]
+N =    101: 12 radii checked, R in [0.500, 3.350]
+N =    102: 12 radii checked, R in [0.500, 3.367]
+N =    103: 12 radii checked, R in [0.500, 3.383]
+N =    110: 12 radii checked, R in [0.500, 3.496]
+N =    128: 12 radii checked, R in [0.500, 3.771]
+N =    150: 12 radii checked, R in [0.500, 4.082]
+N =    200: 12 radii checked, R in [0.500, 4.714]
+N =    300: 12 radii checked, R in [0.500, 5.774]
+N =    500: 12 radii checked, R in [0.500, 7.454]
+N =   1000: 12 radii checked, R in [0.500, 10.541]
+N =   3000: 12 radii checked, R in [0.500, 18.257]
+N =  10000: 12 radii checked, R in [0.500, 33.333]
+N = 100000: 12 radii checked, R in [0.500, 105.409]
+
+Worst case over all (N, R) checked  [value, N, R]:
+  5.4 |w_f| bound (<1)                                           1.24956e-25   (N=100, R=0.5000)
+  5.4 <gradU,z>: |f'/f|/(R/2) on |z|=R/2 (<1)                    1.26218e-27   (N=100, R=0.5000)
+  5.4 |m| bound / 2^-N (<=1): 2*C1*erel/den/2^-N                 0.00043   (N=100, R=0.5000)
+  5.5 x: max Eb/(-W_gx) (<1)                                     6.85239e-34   (N=100, R=0.5000)
+  5.5 x: min (-W_gx) (model; proof uses >= 0.06)                 0.0612624   (N=100, R=0.5000)
+  5.5 top: max Eb/W_gy (<1)                                      2.01149e-05   (N=100, R=3.3333)
+  5.5 top: min W_gy/(N t) (model; proof uses 0.214)              0.479426   (N=100, R=0.5000)
+  5.5 top: max |E|bound/t (proof: <= 0.005)                      0.000964359   (N=100, R=3.3333)
+  5.6 arc: min <grad W_g,v>/N (model; proof uses 0.30)           0.581979   (N=100000, R=0.5000)
+  5.6 arc: max Eb/<grad W_g,v> (<1)                              1.27227e-34   (N=100, R=1.0679)
+  5.6 arc: max |z|^2/N (proof: <= 0.1134)                        0.113356   (N=100, R=3.3333)
+  5.6 crit: max |z||f| / |f'| bound (<1)                         0.190916   (N=100000, R=105.4093)
+  5.6 crit: max |z||g|/(N R^{N-1}) (proof: <= 0.1929 incl. eps)  0.192839   (N=100, R=3.3333)

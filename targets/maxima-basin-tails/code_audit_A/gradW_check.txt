@@ -1,0 +1,7 @@
+72 random cases (N in {5,7,12,30}, R in {0.5,1.3,2.4}, random h, random v); worst absolute errors:
+  (a) |FD grad W_f - formula|                1.458e-28   OK
+  (a) |FD grad W_g - formula|                1.062e-28   OK
+  (d) |grad W_f - grad W_g - conj E|         3.618e-49   OK
+  (c) |W_g components - formula|             1.471e-47   OK
+  (d) |W_fy - (W_gy - Im E)|                 1.197e-47   OK
+  5.4 |<grad U,z> - (Re(zf'/f)-|z|^2)|       2.853e-30   OK

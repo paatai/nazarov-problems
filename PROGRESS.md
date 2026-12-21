@@ -1423,3 +1423,7 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   about a point of the sphere, transfer identities for the potential, field and tangential part). B3 holds with √2 in place
   of √3. The potential half of B3 is known (Brauchart–Dragnev–Saff 2014, Thm 5); B1 and the field half are new as far as
   it found. Recorded in `targets/riesz-sphere/AUDIT.md`. Awaiting hostile audit A (bc-b4be13c2).
+- 2026-12-21 01:55 PT — **N067(b) hostile audit A** (bc-9942a56a): nothing INVALID. Upper bound (Thm 4.3) and robust star
+  (Prop 5.8) are VALID WITH FIXES (editorial and 4th-decimal fixes U-a, U-b, S-1, S-2, L-1). The small-ball lemmas and the
+  lower bound (Thm 6.4) are VALID. Main theorem: exp(−CN²) ≤ P⁰{M ≥ N} ≤ C exp(−c√N(log N)^{3/2}). No prior tail bound
+  for M was found. Recorded in `targets/maxima-basin-tails/AUDIT.md`; awaiting blind A (bc-1392fc9b).

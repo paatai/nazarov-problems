@@ -1,0 +1,91 @@
+query  0:  24 hits  all:"Gaussian entire function"
+query  1:  24 hits  all:"Gaussian entire functions"
+query  2:  65 hits  all:"Gaussian analytic function"
+query  3:  65 hits  all:"Gaussian analytic functions"
+query  4:  59 hits  all:"random zeroes" OR all:"random zeros" AND all:allocation
+query  5:  27 hits  all:spectrogram AND all:zeros AND all:noise
+query  6:   1 hits  all:"gradient flow" AND all:"random zeros"
+query  7:   1 hits  all:basins AND all:"Gaussian" AND all:"local maximum"
+query  8:  33 hits  au:Sodin AND all:zeros
+query  9:  10 hits  au:Nazarov AND all:Gaussian AND all:zeros
+query 10:   5 hits  au:Abreu AND all:spectrogram
+query 11:  10 hits  au:Romero AND all:zeros AND all:Gaussian
+query 12:  22 hits  au:Haimi
+query 13:  14 hits  au:Feldheim AND all:Gaussian
+query 14:  17 hits  au:Ghosh_S AND all:zeros
+query 15:  29 hits  au:Krishnapur
+
+distinct records: 268, submitted since 2023-01-01: 83, of which with a math category: 59
+(records without a math category were screened by the same keyword filter; matches among them: 2; their titles are not listed)
+
+All records since 2023-01-01 whose title or abstract matches basin|allocation|maxima|gradient flow/curve|critical point|Morse|watershed|transport  (screened by hand below):
+  2026-11-10  2611.14756v2   Stability of equilibria in discrete-time modified-gradient systems and the multivariate breeder's equation
+        > For its continuous-time counterpart $x'=P(t)\nabla f(x)$, it has been proven that an isolated local maximum of $f$ is uniformly stable whenever $P(t)$ is positive semidefinite, as is the case for the "$G$-matrix," and that it attracts nearb
+        > A level-set estimate of the basin of attraction carries over from the original continuous-time proof.
+  2026-09-29  2609.38613v1   On Gaussian Curvature of Graphs of Cubic Polynomials
+  2025-10-21  2510.18392v2   Hyperuniform random measures, transport and rigidity
+  2025-10-08  2510.06821v2   Local repulsion between zeros and critical points of the Gaussian Entire Function
+        > The results have consequences for signal processing, as they show extremely strong repulsion between the local maxima and zeros of spectrograms of noise computed with respect to Gaussian windows.
+  2025-03-03  2503.01567v1   Hyperuniformity and hyperfluctuations of random measures in commutative spaces
+  2024-12-19  2412.15116v2   Log-concavity in one-dimensional Coulomb gases and related ensembles
+  2024-07-24  2407.17076v3   The Analytic Stockwell Transform and its Zeros
+  2024-06-28  2406.20003v3   Hyperuniformity and non-hyperuniformity of zeros of Gaussian Weyl-Heisenberg Functions
+  2024-02-29  2402.19172v2   Point Processes and spatial statistics in time-frequency analysis
+
+Titles of all other math records since 2023-01-01 (for completeness):
+  2026-12-17  2612.29069v1   Equidistribution of point processes on compact manifolds for $p$-Wasserstein metrics
+  2026-12-12  2612.20299v1   The Bargmann-Fock excess for the randomly perturbed lattice
+  2026-11-26  2611.36092v1   Zeros and exponential profiles of (random) polynomials III: Fluctuations
+  2026-11-23  2611.30883v1   Wigner Matrices and the $α$-Determinant
+  2026-11-02  2611.03118v1   Rigidity of the Peres-Virág class
+  2026-10-25  2610.34229v1   Gaussian zero-count fluctuations in annuli
+  2026-10-20  2610.27753v1   Bulk limits of the truncated circular beta ensembles
+  2026-10-16  2610.23697v2   Higher-order sum rules for zeros of the planar Gaussian entire function
+  2026-10-09  2610.13531v1   Zeros of the Spectrogram of White Noise with Hermite Windows
+  2026-10-04  2610.04944v1   Near-Optimal Complexity of Finite-Sum Nonconvex-Strongly-Concave Minimax Optimization
+  2026-09-16  2609.18689v2   Zeros of the Spectrogram of Colored Noise
+  2026-09-15  2609.17063v2   Development of a Physics-Informed Neural Framework, MEOWN, for Rapid Prediction of Muon Stopping Sites in Crystalline Materials, for understanding Qua
+  2026-09-06  2609.06583v1   A Functional Central Limit Theorem for Window Counts of Hardy--Szegő Zeros
+  2026-07-06  2607.05542v1   A measurable equivariant Weierstrass theorem
+  2026-05-20  2605.20587v1   Persistence and entropic repulsion of stationary Gaussian fields with spectral singularity at the origin
+  2026-05-17  2605.17296v1   Zero correlations and averaged fields of orthonormal Gaussian functions
+  2026-04-29  2604.26316v1   Smallest distances between zeros of Gaussian analytic functions
+  2026-04-02  2604.02453v1   Zeros of random $P$-polynomials in $\mathbb{C}^d$ with exponential profiles
+  2026-03-18  2603.18313v2   Quantitative equidistribution of eigenvalues of Random Normal Matrices in the Wasserstein distance
+  2026-03-13  2603.13158v2   PhaseJumps: fast computation of zeros from planar grid samples
+  2026-02-27  2602.24193v3   Hole Phenomenon of Gaussian Analytic Functions with Power-exponential Weights
+  2026-02-18  2602.16300v1   Randomized Zero Forcing
+  2026-01-12  2601.07759v1   The value of random zero-sum games
+  2025-11-26  2511.21455v2   A simple proof of local universality for roots of Kac polynomials
+  2025-09-03  2509.03252v1   Zeros Of Random Analytic Functions And Spectral Properties Of Perturbed Unitary Matrices
+  2025-08-28  2508.20746v1   Sampling properties of the zeroes of the Gaussian entire function
+  2025-07-18  2507.13829v2   On two fundamental properties of the zeros of spectrograms of noisy signals
+  2025-07-16  2507.12058v2   Equivariant Borel liftings in complex analysis and PDE
+  2025-04-17  2504.13104v1   Taylor coefficients and zeroes of entire functions of exponential type
+  2025-03-24  2503.18270v1   On the area of polynomial lemniscates
+  2025-03-10  2503.07225v3   Uniqueness sets with angular density for spaces of entire functions, I. Basics
+  2025-01-07  2501.03704v1   Spectral representation of correlation functions for zeros of Gaussian power series with stationary coefficients
+  2025-01-05  2501.02586v2   The density of zeros of random power series with stationary complex Gaussian coefficients
+  2024-12-08  2412.06086v1   Zeros of conditional Gaussian analytic functions, random sub-unitary matrices and q-series
+  2024-11-13  2411.08848v2   Stationary random measures : Covariance asymptotics, variance bounds and central limit theorems
+  2024-10-29  2410.21931v3   Random zero sets with local growth guarantees
+  2024-10-15  2410.11836v2   The Paquette-Zeitouni law of fractional logarithms for the GUE minor process and the Plancherel growth process
+  2024-07-21  2407.15106v1   Semipositive line bundles on punctured Riemann surfaces: Bergman kernels and random zeros
+  2024-06-27  2406.19114v2   Hole probabilities of random zeros on compact Riemann surfaces
+  2024-05-27  2405.17298v3   Equidistribution of points in the Harmonic ensemble for the Wasserstein distance
+  2024-05-20  2405.12215v1   Optimal tail estimates in $β$-ensembles and applications to last passage percolation
+  2024-04-24  2404.15983v1   Toeplitz operators and zeros of square-integrable random holomorphic sections
+  2024-02-19  2402.11833v5   Approximation of plurisubharmonic functions by logarithms of Gaussian analytic functions
+  2023-12-03  2312.01493v1   Random zero currents of sections of Hermitian line bundles over compact Riemannian manifolds
+  2023-06-29  2306.16720v3   Asymptotic analysis of the characteristic polynomial for the Elliptic Ginibre Ensemble
+  2023-04-13  2304.06665v2   The heat flow, GAF, and SL(2;R)
+  2023-03-26  2303.14808v3   A sharp transition in zero overcrowding and undercrowding probabilities for Stationary Gaussian Processes
+  2023-03-21  2303.11559v1   Stochastic Kähler geometry: from random zeros to random metrics
+  2023-02-16  2302.08426v1   Gaussian holomorphic sections on noncompact complex manifolds
+  2023-01-31  2301.13424v1   Inradius of random lemniscates
+
+Abstracts (OpenAlex) of December 2026 deposits citing NSV / Abreu 2022:
+  10.5281/zenodo.25040753  Higher Hermite spectrogram peaks avoid next-window zeros  (2026-12-10)
+     The exact relation between Gaussian-window peaks and first-Hermite zeros reverses at higher Hermite orders. For the same realisation of standard complex white noise, almost surely every local maximum at order \(r\ge1\) avoids all zeros of the next window. There are infinitely many strict peaks at every order, and their next-window energy has a sharp range. Use unit-normalised Hermite windows \(h_r\) and write \(S_r=|V_{h_r}\mathcal W|^2\) for the spectrogram of one common proper complex white noise \(\mathcal W\). On one probability-one event, for every integer \(r\ge1\) and every local maximum of \(S_r\), \[0<\frac{S_{r+1}}{S_r}<\frac{2r+1}{2r+2}. \] The ratios realised at these maxima are dense in that open interval. Both endpoints are sharp as limits, neither is attained at a peak. At \(r=0\), every local maximum remains a zero of \(S_1\), as in Abreu's Remark 7. The same-noise condition is essential to the calculation. In a common scaled complex coordinate, let \[F(z)=\sum_{k\ge0}\xi_kz^k/\sqrt{k!},\qquad X_j(z)=\frac{e^{-|z|^2/2}}{\sqrt{j!}} (\partial_z-\bar z)^jF(z), \] with independent standard complex Gaussian coefficients. The original STFTs are these fields up to unit phases and the same coordinate change; hence \(S_j=|X_j|^2\) may be used for peak locations and ratios. The ladder gives \[\partial_zS_r=\sqrt{r+1}X_{r+1}\overline{X_r} -\sqrt rX_r\overline{X_{r-1}}. \] At any positive critical point, \[(r+1)S_{r+1}=rS_{r-1},\qquad \tfrac14\Delta S_r=2(r+1)S_{r+1}-(2r+
+  10.5281/zenodo.25026503  Distinct neighbours of Gaussian entire function basins have mean strictly below eight thirds  (2026-12-09)
+     The proposed mean \(8/3\) for the number of distinct neighbouring Gaussian-entire-function basins is strictly too large. For every fixed point \(z\), \[\mathbb E N_z<\frac83. \] This refutes the literal neighbour-count assertion in Nazarov–Sodin–Volberg, Question 12.3, also repeated in the Nazarov–Sodin ICM survey, §2.2.3. Let \[F(w)=\sum_{n\ge0}\xi_nw^n/\sqrt{n!},\qquad U(w)=\log|F(w)|-\tfrac12|w|^2, \] where the \(\xi_n\) are independent standard circular complex Gaussians normalized by \(\mathbb E|\xi_n|^2=1\). Follow the negative gradient of \(U\) to a zero. Each allocation basin has area \(\pi\). Two basins are neighbours when they share a boundary gradient curve, and \(N_z\) counts distinct other basins adjacent to the basin containing \(z\). Let \(S\) be the saddle process and let \(\lambda\) denote point intensity per unit area. Its known intensity is \(\lambda_S=4/(3\pi)\). Counting both descending branches of every saddle therefore gives mean \(8/3\) per zero. That count can repeat the same neighbouring basin. Select exactly one witnessing saddle for each unordered adjacent pair, using a translation-invariant rule, and denote the selected process by \(S_*\). Two mass transports, including the equal-area return from a zero-selected basin to a fixed spatial location, give \[\mathbb E N_z=2\pi\lambda_{S_*},\qquad \frac83-\mathbb E N_z=2\pi\lambda_{S\setminus S_*}. \] The second intensity is strictly positive. The strict witness is local and persists under perturbation.
