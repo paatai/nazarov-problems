@@ -265,7 +265,7 @@ Status at 2026-12-21 02:58 PT:
         (own proofs; G2 non-effective; G3 via |Ω_d − N_d − b_0(ℝX)| ≤ b_1(ℝX; F_2)), G5 NEW. Hostile audit A DONE 07:29 PT (md5
         c6cf3ba4…, 437 lines): VALID WITH FIXES, no gap (F1–F3 constants only, constructor file; F4 citations, F5 item number).
         VERIFIED 07:33 PT → N094 sheet item (5). Constructor version 2 DONE 07:47 PT (md5 520bddfa…, 958 lines; F1–F5 and
-        R1–R8 applied, no statement changed). Open: the auditor's confirmation (sent to bc-991be565 07:49 PT);
+        R1–R8 applied, no statement changed). Version 2 CONFIRMED WITH REMARKS 07:57 PT; open: a label for the §12 quote and a K4 note (bc-a30cd328, 08:01 PT);
       - rank 5 (grade B), N094: the limit of n^{−m/2} Var N for Kostlan and a CLT, by the BMM24 martingale method; obstruction
         report if uniform stabilization does not close (bc-2dba8c15, `targets/kostlan-variance-limit/`, due 11:00 PT): constructor
         A DONE 06:47 PT (md5 1d47310c…, 676 lines, no code), PARTIAL — Theorem A (lim n^{−m/2} Var N = 2|𝕊^m|σ²_BF(m), every

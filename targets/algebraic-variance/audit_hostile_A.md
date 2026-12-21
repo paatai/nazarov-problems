@@ -435,3 +435,134 @@ $N(f_n)=2N_n-\mathbf 1\{n\text{ odd}\}$ held in every sample."
 - 07:20–07:29 — every number, citation and attribution in this file rechecked against the code outputs, the saved search results, the source texts and
   the constructor's wording; corrections made (search counts, line numbers, Gram bound $\frac54$, Lemma D′ error term, one search-summary source).
   File final.
+
+## Confirmation of version 2 (07:57 PT)
+
+**Verdict: CONFIRMED WITH REMARKS.** Version 2 of `constructor_A.md` (md5 `520bddfafb85680702f0340a81119d59`, 958 lines) fixes F1–F5
+correctly and carries out R1–R8, including the new remark R7. No theorem statement, hypothesis or constant dependence changed in a way that
+affects sheet item (5). None of the remarks below is a gap. Remark (i) corrects this audit: version 2's arXiv number for the holomorphic-case
+theorem of [MM15] is right and mine was wrong. Remark (ii) records that the sheet block quoted in §12 was edited after version 2 was written.
+
+**Method.** Version 2 reread in full. Version 1 (the audited file, md5 `f789808215eae37a95c488364170568b`) extracted from git (commit
+`96b07a7c`) and diffed against version 2: 42 hunks, each belonging to an item of "Version 2 changes"; there is no unlisted edit. Rechecked in
+`/tmp`: the arXiv sources of [MM15] and [GW16], and the arXiv metadata of math/0404494. Not checked (outside my scope): the statements in
+version 2 about the blind reconstruction and `AUDIT.md`. The statement that this audit "found no gap" is accurate: no item was rated GAP.
+
+**1. F1 — fixed.**
+- Prop. 5.1(a) takes $d_1\ge2mC_1$, so the eigenvalues of $A_x$ lie in $[1-\frac1{2m},1+\frac1{2m}]$.
+- $S^{-1}$ is the $\nabla\nabla$ block of $A_x^{-1}$, a compression, so the eigenvalues of $S$ lie in the same interval. Hence
+  $\det S\in[(1-\frac1{2m})^m,(1+\frac1{2m})^m]\subset[\frac12,e^{1/2}]$, by Bernoulli's inequality and $1+t\le e^t$.
+- The three later uses (the definition of $\Theta$ in §6, Cor. 6.2′(a), the proof of Theorem A) cite Prop. 5.1(a) and need only
+  $\Theta\in[\frac12,2]$.
+- The choices are not circular: $C_1$ comes from Lemma 3.1(a) and (I4), $R_0$ from $C_1$, and $d_1$ from both.
+- Nit, no action needed: (a) and (b) share the name $C_1$ (take the larger constant), and $d_1$ must also exceed the other thresholds of
+  version 1 (Lemma 3.1, Lemma 5.2, the middle range).
+
+**2. F2 — fixed.** Each entry of $B(x,y)$ is bounded by (I4) with $k=a+b$:
+$c_d^{-2}d^{-(a+b)/2}\,C_{a+b}d^{m+(a+b)/2}=\pi^mC_{a+b}$, times $e^{-C'\sqrt d\,d_X}\le e^{-c_*\hat\rho}$.
+
+**3. F3 — fixed.**
+- (I4) now has the form of [MM15, Thm 0.1], with the distance $d_X$ of $X$ (rechecked in the source, l. 206 ff.). The note on the
+  $\rho_g$ form of [Let19, Thm 3.9] is accurate.
+- (DX1) is correct. $c_X$ is an isometry of $g$ (§1), and the minimizing geodesic of $X$ between points at distance $<\iota_X$ is unique. So
+  $c_X$ fixes it pointwise and it lies in $\mathbb RX$, and $\rho_g\le\text{length}=d_X\le\rho_g$.
+- (DX2) holds as stated. If $d_X(x,y)\ge\iota_X$, then
+  $\rho_g(x,y)\le\operatorname{diam}_{\rho_g}\le(\operatorname{diam}_{\rho_g}/\iota_X)\,d_X(x,y)$. There are finitely many compact
+  components, so $K<\infty$.
+- (DX3) follows from (DX1). If $\mathbb RX$ is connected, $\delta_0=+\infty$ and the condition $d_1\ge(R_0/\delta_0)^2$ is void.
+- (2.1) follows: $C'\sqrt d\,d_X\ge c_*\rho_d$ within a component, and $C'\sqrt d\,d_X\ge C'\delta_0\sqrt d\ge c_*\delta_0\sqrt d$ across
+  components.
+- Every application is correct, and every cross-component term is at most $Cd^{m/2}e^{-c_*\delta_0\sqrt d}$:
+  - Lemma 3.3(c)–(d). The pointwise bound is (I4), (2.1) and (a). For the chart bound: $E_xu$ lies in the component of $x$ (the chart radius
+    is $<\iota_X$). So $\hat\rho_d(E_xu,q)\ge\hat\rho_d(x,q)-R_1(1+C/d)$ is the triangle inequality within a component, and an equality
+    across components.
+  - (3.4). There are at most $Cd^{m/2}$ $R$-separated sites with $R\ge1$, so the sites in other components contribute at most
+    $C_ad^{m/2}e^{-c_*\delta_0\sqrt d}$. This is bounded in $d$, which gives the first bound for $d\ge d_*$; it is at most $e^{-c_*R/2}$ for
+    $d\ge d_a(R)$, which gives the other two. Step 1 of §8 takes $d\ge d_0(R)$, consistently.
+  - The integral bound after (3.4). The other components contribute at most
+    $Ce^{-c_*\delta_0\sqrt d}\operatorname{Vol}_{g_d}(\mathbb RX)=Cd^{m/2}e^{-c_*\delta_0\sqrt d}\operatorname{Vol}_g(\mathbb RX)$.
+  - Prop. 5.1(b) and the far range.
+    - If $\hat\rho\ge R_0$, then $\|C\|\le\frac12$ and $\hat S\ge\frac34I$.
+    - Every cross-component pair has $\hat\rho=\sqrt d\,\delta_0\ge R_0$ once $d\ge(R_0/\delta_0)^2$.
+    - Every other pair lies in one component with $\rho=\hat\rho<R_0$. So the near and middle ranges take place in one chart, where
+      $d_X=\rho_g$ by (DX1).
+  - The far integral of Theorem A. For fixed $p$, the other components contribute at most
+    $C_1e^{-c_*\delta_0\sqrt d}\,d^{m/2}\operatorname{Vol}_g(\mathbb RX)\le C$. So the double integral is still at most
+    $C\operatorname{Vol}_{g_d}(\mathbb RX)$.
+  - (E2): $O(d^{m/2}e^{-c_*\delta_0\sqrt d})=O(1)$. The added justification of $\mathbb EW_i^2\le C$ (Minkowski's integral inequality and
+    moment bounds) is correct.
+  - The uses not named in the list ($L_i$, (E1), Lemma D′) enter only through Lemma 3.3 and (3.4) as now stated.
+
+**4. F4, F5 — fixed; the sheet has changed since.**
+- The block quoted in §12 is identical, line by line (by script), to lines 146–160 of the sheet as recorded in commit `fd7630c6` (07:33:37
+  PT). That block is the text accepted in §9 of this audit, with F4 (Theorem 1.1) and F5 (item (5); "(1) and (5)") applied.
+- **Remark (ii).** Commit `a41c495f` (07:52:07 PT, recording item (6)) edited the sheet after version 2 was written; the working tree equals
+  that commit.
+  - The last sentence of the item (5) block now reads: "For $m\ge3$ the same identity holds for odd $n$ (see (6)); for even $n\ge4$ it
+    fails, since two components with connected preimage in $\mathbb S^m$ then occur with positive probability. For $m\ge3$, (1) and (5) are
+    proved independently."
+  - The block now spans lines 146–161, and the "What remains" bullet for real algebraic manifolds was changed to match.
+  - The statement of item (5) (lines 153–155) is unchanged.
+  - So the quote in §12 is one sentence out of date. Either quote lines 146–161 of the current sheet, or label the quote "as recorded in
+    commit `fd7630c6`". This is bookkeeping, not mathematics.
+- The new sentence is correct. I checked the odd-$n$ claim independently:
+  - Let $n$ be odd. A component $A$ of $Z(f_n)\subset\mathbb RP^m$ with connected preimage in $\mathbb S^m$ contains a non-contractible loop
+    $\gamma$: the image of a path in the preimage from $u$ to $-u$.
+  - The zero set has class $n[\mathbb RP^{m-1}]\ne0$ in $H_{m-1}(\mathbb RP^m;\mathbb Z/2)$. So some component $O$ has nonzero class, and
+    then $O$ meets every non-contractible loop with mod-2 intersection number $1$.
+  - A component $C$ whose preimage splits as $C'\sqcup(-C')$ has class $0$. For a generic projective line $\ell$,
+    $\#(C\cap\ell)=\#(C'\cap\pi^{-1}\ell)$, and the great circle $\pi^{-1}\ell$ meets the null-homologous $C'$ an even number of times. So $O$
+    has connected preimage.
+  - If $A\ne O$, the loop $\gamma\subset A$ is disjoint from $O$, which is impossible.
+  - So exactly one component has connected preimage, and $N(f_n)=2N_n-1$ for odd $n$ and every $m\ge2$.
+  - This settles K4 of version 2 (§0 ledger and §10, listed as open) for odd $n$. The constructor may note this; it is not required.
+- The citations are correct.
+  - (I5): [GW16, Theorem 1.1] in the journal numbering is Theorem 1 of arXiv:1207.1579. The source (`Betti.tex`, l. 206) writes
+    $b_i(\mathbb RC_\sigma)$ for the least number of critical points of index $i$ of a Morse function, so "writes $b_i$ for the Morse
+    numbers" is right. [GW14] is Cor. 1.0.3 on arXiv and Cor. 1.3 in the journal.
+  - Cor. C cites GW16 as Theorem 1.1 (arXiv Theorem 1) and GW14 by its arXiv number. This is consistent with (I5), which gives both
+    numberings; the sheet uses the journal number. No action needed.
+  - §14: the data of GW16 (no. 4, 733–772), MM15 (no. 3–4, 1327–1347), DLM06 (no. 1) and Let19 (no. 6) agree with §9 of this audit and with
+    the sheet's bibliography (lines 378–387).
+
+**5. R1–R8 — all carried out.**
+- **R1, and remark (i), a correction to this audit.**
+  - (I4) now cites the holomorphic-case theorem of [MM15] directly.
+  - The arXiv source of [MM15] sets `\setcounter{section}{-1}` and numbers theorems within sections (`\newtheorem{thm}{Theorem}[section]`).
+    So the subsection "Theorem 0.1 in the holomorphic case" is §3.1 and its theorem is Theorem 3.1, as version 2 says.
+  - This audit's "[MM15, §4.1]" and "Theorem 4.1 in the arXiv numbering" (§2 under (I4), and R1 in §5) are wrong. The source's labels
+    `s4.1` and `t4.x` are left over from another numbering. No verdict depends on the number.
+- **R2.** The arXiv metadata gives v2 (2005-09-16) as the latest version of math/0404494, so "arXiv:math/0404494v2" is right. Lemma 3.1 is
+  used only through uniform $o(1)$ errors.
+- **R3.** The extension $\frac12(\sigma+c_{L^d}\circ\sigma\circ c_X)$ is real and equals $\zeta$ on $U$, so the parallel-frame fact covers
+  the frames $\zeta_\alpha$ of §6.
+- **R4** ("smooth paths"; $\mathcal C^2$ fields for [AW09]), **R5** (Tarski–Seidenberg dropped; BCR numbers) and **R6** (real cubic surface
+  with $\mathbb RX=\mathbb RP^2\sqcup\mathbb S^2$): correct.
+- **R7** (new remark): correct.
+  - Real sections of $\mathcal O(2,4)$ restricted to $\mathbb RP^1\times\{t\}$ are binary quadrics, which form a 3-dimensional space.
+  - The values and derivatives along the circle at $p\ne q$ are four linear forms on that space, hence dependent, so $\Sigma_1(p,q)$ is
+    singular.
+  - This matches §6 of this audit ($\det\hat S\equiv0$ along this direction for $d=2$).
+- **R8.** The §0 numerics row and the §13 note describe `code_audit_A/` accurately.
+
+**6. Statements and constants — no effect on sheet item (5).**
+- Unchanged (checked on the diff): the statements of Theorems A and B, Corollaries C and D, K1–K4 and Claim 8.1.
+- Changed:
+  - (I4), now the correct form of the input;
+  - Lemma 3.3(c)–(d): $c_*=C'/K$ and $\hat\rho_d$;
+  - (3.4): two of its three bounds now need $d\ge d_a(R)$;
+  - Prop. 5.1: $C_1/d\le\frac1{2m}$, $\hat\rho$ in (b), and $d_1\ge(R_0/\delta_0)^2$.
+- The new quantities $\iota_X,K,\delta_0,c_*$ and the new thresholds depend only on $(X,c_X,L,c_L,h)$, as Theorems A and B allow, and they
+  are not effective. This matches item (5), whose constants "depend on $(X,L,h)$ and are not effective".
+- The sheet's Proof in brief for item (5) (lines 231–243) already describes the decay with the distance of $X$, the separation $\delta_0$
+  and the threshold $d_1$.
+- So sheet item (5) needs no change on account of version 2.
+
+**Open points (none blocking).**
+- Remark (ii): refresh the §12 quote, or label it with its commit.
+- Optional: note in K4 that the odd-$n$ case is settled.
+- Remark (i) corrects this audit and needs no action from the constructor.
+
+**Log.** 07:48–07:57 — version 2 read in full and diffed against version 1 from git; F1–F5 and R1–R8 checked; the [MM15] and [GW16] sources
+and the arXiv metadata of math/0404494 rechecked; the §12 quote compared by script with commit `fd7630c6` and with the current sheet
+(`a41c495f`); this section written.

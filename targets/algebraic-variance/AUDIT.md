@@ -146,4 +146,18 @@ section. No theorem statement changed.
   Corollary C cite [GW16, Theorem 1.1]; §14 completes the data of GW16 and MM15.
 - **R1–R8** applied. R7 adds an example (O(2,4) on ℂP¹ × ℂP¹ at d = 2) showing the threshold d ≥ d_1 cannot be removed.
 
-**Open:** the auditor's confirmation of version 2 (sent to bc-991be565 at 07:49 PT).
+**Version 2 CONFIRMED WITH REMARKS** by the hostile auditor (bc-991be565) at 07:57 PT: `audit_hostile_A.md` §"Confirmation of
+version 2" (file now md5 b66cb04f…, 568 lines; 131 lines appended, nothing earlier edited).
+- F1–F3 are fixed, with every application of the new distance facts checked; F4–F5 are fixed (the §12 quote matches the sheet block
+  as recorded in commit fd7630c6, by script); R1–R8 are carried out, and the new remark R7 is correct.
+- The full diff of version 1 against version 2 (42 hunks) has no edit outside the "Version 2 changes" list. No statement of Theorems
+  A and B, Corollaries C and D, K1–K4 or Claim 8.1 changed, and sheet item (5) is unaffected.
+- Remarks, none blocking:
+  - the holomorphic-case theorem of [MM15] is Theorem 3.1 of arXiv:1310.3776, as version 2 says; the audit's "Theorem 4.1" was wrong;
+  - commit a41c495f (item (6)) later corrected the last sentence of the remark after item (5) and the "What remains" bullet, so the
+    constructor's §12 quote is the block as recorded in fd7630c6;
+  - the auditor checked the corrected odd-n sentence independently by a mod-2 homology argument; it settles the constructor's K4 for
+    odd n.
+
+**Bookkeeping request sent 08:01 PT** to the constructor (bc-a30cd328): label the §12 quote "as recorded in commit fd7630c6" with a
+pointer to a41c495f, and add a note to K4 for odd n. These are labels and notes only, checked by the coordinator against the diff.
