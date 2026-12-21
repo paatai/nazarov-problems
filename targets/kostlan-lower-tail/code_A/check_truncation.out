@@ -1,0 +1,42 @@
+(1) m=2 n=5: max sin/(2|zeta|/|w|) = 0.4960  (must be <= 1)
+(1) m=2 n=50: max sin/(2|zeta|/|w|) = 0.4982  (must be <= 1)
+(1) m=2 n=500: max sin/(2|zeta|/|w|) = 0.4999  (must be <= 1)
+(1) m=2 untilted: max ratio = 0.4895
+(1) m=3 n=5: max sin/(2|zeta|/|w|) = 0.4856  (must be <= 1)
+(1) m=3 n=50: max sin/(2|zeta|/|w|) = 0.4969  (must be <= 1)
+(1) m=3 n=500: max sin/(2|zeta|/|w|) = 0.4985  (must be <= 1)
+(1) m=3 untilted: max ratio = 0.4810
+(3) max over n, delta of sum a^j b^(n-j) / (3 exp(-n delta^2/(2 pi^2))) = 0.3777  (must be <= 1)
+(4) max n^(2j) E|w|^(-4j) / 16^j over j<=3, 4j<=n<400: 0.0833  (must be <= 1)
+(2) Var G_r(x) = E_tilted (1-chi(kappa))^2 versus the proved bound on P(kappa>=1)
+    m=2 n=   100 r=1.0: VarG_r~6.47e-02  P(kappa>=1)~3.66e-01  bound 1.00e+00
+    m=2 n=   100 r=2.0: VarG_r~3.51e-05  P(kappa>=1)~1.68e-02  bound 1.00e+00
+    m=2 n=   100 r=3.0: VarG_r~2.74e-15  P(kappa>=1)~7.00e-05  bound 1.00e+00
+    m=2 n=   100 r=4.0: VarG_r~0.00e+00  P(kappa>=1)~0.00e+00  bound 1.00e+00
+    m=2 n=   100 r=6.0: VarG_r~0.00e+00  P(kappa>=1)~0.00e+00  bound 5.27e-01
+    m=2 n=  1000 r=1.0: VarG_r~6.68e-02  P(kappa>=1)~3.69e-01  bound 1.00e+00
+    m=2 n=  1000 r=2.0: VarG_r~6.48e-05  P(kappa>=1)~1.84e-02  bound 1.00e+00
+    m=2 n=  1000 r=3.0: VarG_r~9.65e-09  P(kappa>=1)~1.45e-04  bound 1.00e+00
+    m=2 n=  1000 r=4.0: VarG_r~0.00e+00  P(kappa>=1)~0.00e+00  bound 1.00e+00
+    m=2 n=  1000 r=6.0: VarG_r~0.00e+00  P(kappa>=1)~0.00e+00  bound 5.27e-01
+    m=2 n= 10000 r=1.0: VarG_r~6.80e-02  P(kappa>=1)~3.67e-01  bound 1.00e+00
+    m=2 n= 10000 r=2.0: VarG_r~4.43e-05  P(kappa>=1)~1.83e-02  bound 1.00e+00
+    m=2 n= 10000 r=3.0: VarG_r~2.91e-22  P(kappa>=1)~1.00e-04  bound 1.00e+00
+    m=2 n= 10000 r=4.0: VarG_r~0.00e+00  P(kappa>=1)~0.00e+00  bound 1.00e+00
+    m=2 n= 10000 r=6.0: VarG_r~0.00e+00  P(kappa>=1)~0.00e+00  bound 5.27e-01
+(2) Var G_r(x) = E_tilted (1-chi(kappa))^2 versus the proved bound on P(kappa>=1)
+    m=3 n=   100 r=1.0: VarG_r~1.38e-01  P(kappa>=1)~5.71e-01  bound 1.00e+00
+    m=3 n=   100 r=2.0: VarG_r~1.19e-04  P(kappa>=1)~4.30e-02  bound 1.00e+00
+    m=3 n=   100 r=3.0: VarG_r~1.27e-12  P(kappa>=1)~2.70e-04  bound 1.00e+00
+    m=3 n=   100 r=4.0: VarG_r~0.00e+00  P(kappa>=1)~0.00e+00  bound 1.00e+00
+    m=3 n=   100 r=6.0: VarG_r~0.00e+00  P(kappa>=1)~0.00e+00  bound 9.49e-01
+    m=3 n=  1000 r=1.0: VarG_r~1.41e-01  P(kappa>=1)~5.73e-01  bound 1.00e+00
+    m=3 n=  1000 r=2.0: VarG_r~1.75e-04  P(kappa>=1)~4.44e-02  bound 1.00e+00
+    m=3 n=  1000 r=3.0: VarG_r~1.04e-09  P(kappa>=1)~4.40e-04  bound 1.00e+00
+    m=3 n=  1000 r=4.0: VarG_r~0.00e+00  P(kappa>=1)~0.00e+00  bound 1.00e+00
+    m=3 n=  1000 r=6.0: VarG_r~0.00e+00  P(kappa>=1)~0.00e+00  bound 9.49e-01
+    m=3 n= 10000 r=1.0: VarG_r~1.43e-01  P(kappa>=1)~5.72e-01  bound 1.00e+00
+    m=3 n= 10000 r=2.0: VarG_r~1.98e-04  P(kappa>=1)~4.62e-02  bound 1.00e+00
+    m=3 n= 10000 r=3.0: VarG_r~1.42e-10  P(kappa>=1)~4.80e-04  bound 1.00e+00
+    m=3 n= 10000 r=4.0: VarG_r~0.00e+00  P(kappa>=1)~0.00e+00  bound 1.00e+00
+    m=3 n= 10000 r=6.0: VarG_r~0.00e+00  P(kappa>=1)~0.00e+00  bound 9.49e-01
