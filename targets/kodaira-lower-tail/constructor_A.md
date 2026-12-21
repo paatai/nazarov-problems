@@ -1,15 +1,19 @@
 Curated by Paata Ivanisvili
 
-# kodaira-lower-tail (N095(b), part (b) beyond Kostlan) — Constructor A
+# kodaira-lower-tail (N095(b), part (b) beyond Kostlan) — Constructor A, version 2
 
 First save: Mon Dec 21 06:51 AM PST 2026. Each later save is dated at the head of the section it completed. Complete version saved
-Mon Dec 21 07:32 AM PST 2026.
+Mon Dec 21 07:32 AM PST 2026. Version 2 (fixes F1–F6, optional remarks O2–O5, the recorded sheet text in §16; changes listed in §0.5):
+started Mon Dec 21 08:33 AM PST 2026, saved Mon Dec 21 08:53 AM PST 2026.
 
-**STATUS: PROVED.** Theorem A′ (lower tail at speed $d^{m/2}$ for every real algebraic ensemble), Corollary A″ (the mean, and the target form
-$\mathbb P\{N_d<(1-\varepsilon)\mathbb EN_d\}\le Ce^{-cd^{m/2}}$), and Proposition B (optimality of the speed along every sequence of degrees), from
-published theorems stated with their hypotheses in §2. Literature: NEW AS FAR AS WE CAN TELL (§3).
+**STATUS: PROVED; VERIFIED, and recorded as item (15) of the N095 sheet (commit f53436eb; `AUDIT.md`; the recorded text is quoted in
+§16).** Theorem A′ (lower tail at speed $d^{m/2}$ for every real algebraic ensemble), Corollary A″ (the target form
+$\mathbb P\{N_d<(1-\varepsilon)\mathbb EN_d\}\le Ce^{-cd^{m/2}}$, with the mean, which is not new: NS16 Theorem 3), and Proposition B (optimality of
+the speed along every sequence of degrees), from published theorems stated with their hypotheses in §2. Literature: the lower tail and the
+optimality are NEW AS FAR AS WE CAN TELL outside Kostlan's ensemble (§3). No new probabilistic method is claimed: the shorter proof is the
+lower-deviation step of NS09 (§12.5′); the proof written in §§6′–12′ is a longer second proof that follows item (8).
 
-The claim ledger is §0.4.
+The claim ledger is §0.4; the version 2 changes are listed in §0.5.
 
 # Part I. Target, readings, inputs, literature
 
@@ -49,10 +53,13 @@ $\omega=\omega_{FS}$ with $\int_{\mathbb CP^1}\omega_{FS}=1$, and $\mathbf g$ is
 $\operatorname{vol}(\mathbb RP^m)=\frac12\operatorname{vol}(\mathbb S^m)$. The $L^2$ product of $h_{FS}^d$ and $dv_X$ is a constant multiple (depending
 on $d$) of the Bombieri–Weyl product, so $s_d$ is Kostlan's ensemble up to a constant factor. Its lift $f_d$ to $\mathbb S^m$ (the double cover
 $\tilde X$ of §12″) has $N(f_d)=2N_d-\delta_d$, where $\delta_d$ is the number of components of $Z(s_d)\cap\mathbb RP^m$ whose preimage in $\mathbb S^m$ is
-connected ($\delta_d=0$ for $m=1$; for $m\ge3$, $\delta_d$ can exceed $1$, e.g. for the boundaries of thin tubes around skew lines in $\mathbb RP^3$).
-Theorem A′ for this case follows from item (8), since $N(f_d)\le2N_d$ and $\operatorname{vol}(\mathbb S^m)=2\operatorname{vol}(\mathbb RP^m)$. Conversely, the proof of
-Theorem A′ bounds from below the number of components contained in cells of diameter $O(d^{-1/2})$, each of which lifts to two components of
-$Z(f_d)$, so it also gives item (8) (Remark 12.2′(d)).
+connected ($\delta_d=0$ for $m=1$; $\delta_d\le1$ for $m=2$, since such a component is a one-sided curve and two disjoint one-sided curves
+cannot exist in $\mathbb RP^2$; for $m\ge3$, $\delta_d$ can exceed $1$, e.g. for the boundaries of thin tubes around skew lines in $\mathbb RP^3$).
+Item (8) gives the bound of Theorem A′ for $N_d$ in this case, since $N(f_d)\le2N_d$ and $\operatorname{vol}(\mathbb S^m)=2\operatorname{vol}(\mathbb RP^m)$. The
+comparison in the other direction uses the double-cover form of Theorem A′ (the bound for $\tilde N_d=N(f_d)$ with $\operatorname{vol}(\tilde X)$):
+the proof bounds from below the number of components contained in cells of diameter $O(d^{-1/2})$, each of which lifts to two components of
+$Z(f_d)$, so the double-cover form is item (8) (Remark 12.2′(d)). The bound for $N_d$ alone does not give (8), which would need an upper
+bound on $\delta_d$.
 For $m=1$: $\nu_{BF}\operatorname{vol}(\mathbb RP^1)\sqrt d=\frac1\pi\cdot\pi\cdot\sqrt d=\sqrt d$, Kostlan's mean number of real roots.
 
 ### 0.3 Statements
@@ -67,6 +74,10 @@ with $\operatorname{vol}(\tilde X)=2\operatorname{vol}(\mathbb RX)$ in place of 
 **Corollary A″ (the form asked for).** $\mathbb EN_d=(\nu_{BF}+o(1))\operatorname{vol}(\mathbb RX)\,d^{m/2}$ as $d\to\infty$. Hence for every
 $\varepsilon\in(0,1)$ there are $c',C'>0$ with $\mathbb P\{N_d<(1-\varepsilon)\mathbb EN_d\}\le C'e^{-c'd^{m/2}}$ for all $d\ge d_1$. ($d_1$ is a constant of
 the data beyond which $\mathbb RH^0_d$ has no base point on $\mathbb RX$, so that $N_d$ is an a.s. finite random variable; Lemma 10.3′.)
+The mean is not new: it is NS16 Theorem 3 for these ensembles, stated in this generality as a theorem of Nazarov and Sodin in Ancona's
+habilitation memoir (Université Côte d'Azur, 2025), Theorem 1.5.3; for $m=1$ it is Gayet–Welschinger (J. Eur. Math. Soc. 18 (2016)),
+Theorem 1.1, and also Letendre (J. Funct. Anal. 270 (2016)), Theorem 1.3. §12″ checks the hypotheses of NS16 Theorem 3 in this setting;
+the new part of Corollary A″ is the tail bound, which follows from Theorem A′.
 
 **Proposition B (optimality of the speed along every sequence of degrees).** Fix a smooth section $\tau$ of $\mathbb RL$ transversal to the zero
 section, with zero set $\Sigma$ ($N_\Sigma$ components). There are $C''$ and $d_8$ such that for all $d\ge d_8$: $\mathbb P\{N_d=0\}\ge e^{-C''d^{m/2}}$ if
@@ -77,7 +88,8 @@ for all $d\ge d_8$. (§13.)
 ### 0.4 Claim ledger
 
 "Proved" means proved here from the published theorems (K1), (K2), (K3), (NS1), (NS3) and the tools of §2, each stated with its exact
-hypotheses, and from the audited Euclidean tools of `kostlan-lower-tail` §9 (used verbatim).
+hypotheses, and from the audited Euclidean tools of `kostlan-lower-tail` §9 (used verbatim). Version 2 changed no tag; it changed the
+credit in claims 7, 8, 11 and 17, the wording of claims 9, 15 and 16, and added claim 18.
 
 | # | Claim | Tag | Where |
 |---|---|---|---|
@@ -87,19 +99,62 @@ hypotheses, and from the audited Euclidean tools of `kostlan-lower-tail` §9 (us
 | 4 | Atlas cells at scale $d^{-1/2}$ with transition maps to normal charts; colouring with a number of classes independent of $d$ | [proved] | §8′ |
 | 5 | Uniform one-cell estimates, uniform Bulinskaya bound, regular zeros, $N_d$ a random variable for $d\ge d_1$ | [proved] | §10′ |
 | 6 | Uniform lower bound for the means of the truncated cell counts | [proved] | §11′ |
-| 7 | **Theorem A′**: $\mathbb P\{N_d<(\nu_{BF}-\varepsilon)\operatorname{vol}(\mathbb RX)d^{m/2}\}\le Ce^{-cd^{m/2}}$ for every $(X,L,h)$, every $m\ge1$ | [proved] | §12′ |
-| 8 | **Corollary A″**: $\mathbb EN_d=(\nu_{BF}+o(1))\operatorname{vol}(\mathbb RX)d^{m/2}$, hence $\mathbb P\{N_d<(1-\varepsilon)\mathbb EN_d\}\le Ce^{-cd^{m/2}}$ (the statement asked for) | [proved] (upper bound on the mean via NS16 Theorem 3 on the double cover) | §12″ |
-| 9 | Double-cover form of Theorem A′; for Kostlan's ensemble Theorem A′ is equivalent to the verified item (8) | [proved] | §0.2(c), Remark 12.2′(d) |
+| 7 | **Theorem A′**: $\mathbb P\{N_d<(\nu_{BF}-\varepsilon)\operatorname{vol}(\mathbb RX)d^{m/2}\}\le Ce^{-cd^{m/2}}$ for every $(X,L,h)$, every $m\ge1$ | [proved] (no new probabilistic method; the shorter proof is NS09's, claim 18) | §12′, §12.5′ |
+| 8 | **Corollary A″**: $\mathbb EN_d=(\nu_{BF}+o(1))\operatorname{vol}(\mathbb RX)d^{m/2}$, hence $\mathbb P\{N_d<(1-\varepsilon)\mathbb EN_d\}\le Ce^{-cd^{m/2}}$ (the statement asked for) | [proved] (the mean is not new: NS16 Theorem 3, Ancona's habilitation Theorem 1.5.3, and for $m=1$ GW16 Theorem 1.1; §12″ checks the hypotheses of NS16 Theorem 3 on the double cover; the tail bound is new with Theorem A′) | §12″ |
+| 9 | Double-cover form of Theorem A′ (the bound for $\tilde N_d$, with $\operatorname{vol}(\tilde X)=2\operatorname{vol}(\mathbb RX)$); for Kostlan's ensemble the double-cover form is the verified item (8), and (8) implies the bound for $N_d$; the bound for $N_d$ alone does not give (8) ($N(f_d)=2N_d-\delta_d$, with $\delta_d=0$ for $m=1$ and $\delta_d\le1$ for $m=2$) | [proved] | §0.2(c), Remark 12.2′(d) |
 | 10 | **Proposition B**: for all large $d$, $\mathbb P\{N_d=0\}\ge e^{-C''d^{m/2}}$ ($d$ even) and $\mathbb P\{Z(s_d)\cap\mathbb RX\cong Z(\tau)\}\ge e^{-C''d^{m/2}}$ ($d$ odd); so the speed $d^{m/2}$ is optimal along every sequence of degrees | [proved] (Cameron–Martin + Royen's inequality; no sign condition) | §13 |
-| 11 | $m=1$: lower tail at speed $\sqrt d$ for the number of real zeros on any real curve, $\mathbb EN_d\sim\pi^{-1}\operatorname{length}_{\mathbf g}(\mathbb RX)\sqrt d$, and the minimal number of real zeros has probability $\ge e^{-C''\sqrt d}$ | [proved] | §14.1 |
+| 11 | $m=1$: lower tail at speed $\sqrt d$ for the number of real zeros on any real curve, $\mathbb EN_d\sim\pi^{-1}\operatorname{length}_{\mathbf g}(\mathbb RX)\sqrt d$, and the minimal number of real zeros has probability $\ge e^{-C''\sqrt d}$ | [proved] (the mean is GW16 Theorem 1.1, also Letendre 2016 Theorem 1.3) | §14.1 |
 | 12 | Multi-projective ensembles ($\mathbb CP^{m_1}\times\mathbb CP^{m_2}$, $\mathcal O(d,d)$): special case of 7, 8, 10; the fallback is not needed | [proved] | §14.2 |
 | 13 | Optimality via positive association (Pitt), as for Kostlan | [failed] as a route: no sign control of the real Bergman kernel away from the diagonal; not needed (claim 10) | §14.3 |
 | 14 | Lemma 14.2: for each even $d$ there are real metrics on $\mathcal O(1)\to\mathbb CP^1$, $C^\infty$-close to Fubini–Study, whose degree-$d$ real covariance is negative somewhere | [proved] | §14.3 |
-| 15 | Toric metrics on $\mathcal O(1)\to\mathbb CP^1$: $\mathbb EN_d$ matches $\pi^{-1}\operatorname{length}_{\mathbf g}\sqrt d$ (ratios within $1\%$ for $d\ge256$, $0.06\%$ at $d=4096$, constant $6.7\%$ off Fubini–Study); $\mathbb P\{N_d<0.8\,\mathbb EN_d\}$ decays from $0.40$ to $0.012$ as $d$ goes from $64$ to $4096$ | [numerical] | §17.1 |
-| 16 | Toric family, $d\le64$: no negative even-degree real covariance beyond rounding | [numerical] | §17.2 |
-| 17 | Literature: no lower tail at speed $d^{m/2}$, or at any exponential or stretched-exponential speed, for the component count of general real algebraic ensembles was found; for $m=1$ outside Kostlan only polynomial bounds | NEW AS FAR AS WE CAN TELL | §3, §14.1 |
+| 15 | Toric metrics on $\mathcal O(1)\to\mathbb CP^1$: $\mathbb EN_d$ matches $\pi^{-1}\operatorname{length}_{\mathbf g}\sqrt d$ (ratios within $1\%$ for $d\ge256$, $0.06\%$ at $d=4096$, constant $6.7\%$ off Fubini–Study); $\mathbb P\{N_d<0.8\,\mathbb EN_d\}$ decays from about $0.08$ at $d=256$ to about $0.012$ at $d=4096$, roughly like $e^{-0.04\sqrt d}$ (the value $0.40$ at $d=64$ is a parity artefact) | [numerical] | §17.1 |
+| 16 | Toric family, $d\le64$: no negative even-degree real covariance beyond rounding (confirmed in 60-digit arithmetic by the hostile audit, its §5.2) | [numerical] | §17.2 |
+| 17 | Literature: no lower tail at speed $d^{m/2}$, or at any exponential or stretched-exponential speed, for the component count of general real algebraic ensembles was found; the published deviation bounds near the mean decay faster than every power of $d$ but not exponentially (Anc21 Theorem 1.1 for real zeros on real curves; AGLS25 Corollary 1.11 for volumes of zero sets). The mean is not new (claim 8), and no new probabilistic method is claimed (claim 18) | NEW AS FAR AS WE CAN TELL (the lower tail and the optimality, outside Kostlan's ensemble) | §3, §14.1 |
+| 18 | Shorter proof of Theorem A′: the lower-deviation step of NS09, with the sub-mean-value inequality for holomorphic sections at scale $d^{-1/2}$ (Lemma 12.6′) as the analytic input; it uses neither §6′, nor (K1), nor Lemmas 7.2, 7.4, 9.4, 9.5 | [proved] (the method is NS09's; written out in the hostile audit, §7, and in the blind reconstruction, §4) | §12.5′ |
 
-Parts: I (target, inputs, literature), II (proofs, §§4–14), III (§15 attack points, §16 sheet text, §17 numerics).
+Parts: I (target, inputs, literature), II (proofs, §§4–14), III (§15 attack points, §16 recorded sheet text, §17 numerics).
+
+### 0.5 Version 2 changes
+
+Version 2 applies the fixes F1–F6 of the hostile audit (`audit_hostile_A.md`, §3) and its optional remarks O2–O5 (§10; O1 concerns item (8)
+and is not for this file), and replaces the proposed sheet text by the recorded one. Section numbers refer to version 2.
+
+- **F1 (variances of derivatives).** Corollary 7.1′(b): $\operatorname{Var}\partial^\alpha f^{(x)}(u)\le16$ for $|\alpha|\le3$ (was $\le2$, which fails for
+  large $d$: the Bargmann–Fock values are $\prod_i(2\alpha_i-1)!!$, e.g. $3$ for $\partial_1^2$ and $15$ for $\partial_1^3$). A proof of (b) and the list of its
+  later uses (Corollary 8.2′, hence Lemmas 10.1′ and 10.2′; Lemma 11.1′; Lemma 13.2(c)) were added; each needs only a bound uniform in $x$ and
+  $d$. Corollary 7.3: $\le32+2C_A$ (was $\le4+2C_A$). Proof of Lemma 11.1′: the parenthesis reads "bounded by $16$" (was $2$).
+- **F2 ((K1)).** §2, (K1): Ma–Marinescu's hypothesis (0.6) is quoted as a strict inequality; it holds for every $\varepsilon<2\pi$ and fails for
+  $\varepsilon=2\pi$, and we take $\varepsilon=\pi$ ("Use here"). §15, item 1, accordingly.
+- **F3 (double-cover form).** §0.2(c): item (8) gives the bound for $N_d$ (since $N(f_d)\le2N_d$), and the double-cover form of Theorem A′ is
+  item (8); the bound for $N_d$ alone does not give (8). The same in claim 9, the verdict of §3, and §15, item 9 (retitled "The double-cover
+  form and item (8)"). Theorem A′ already stated the double-cover form in version 1.
+- **F4 (the mean is not new).** It is credited to NS16 Theorem 3, Ancona's habilitation Theorem 1.5.3, and for $m=1$ GW16 Theorem 1.1 (and
+  Letendre 2016, Theorem 1.3) in: the STATUS paragraph; §0.3 (paragraph after Corollary A″); claims 8 and 11; §3 (verdict and "Means"
+  bullet); §12″ (heading and first paragraph); Remarks 12.4″(a); the proof of Corollary 14.1 and the novelty paragraph of §14.1.
+- **F5 (method; deviation bounds).** New §12.5′: the shorter proof of Theorem A′ by the lower-deviation step of NS09, with Lemma 12.6′ (a
+  sub-mean-value inequality at scale $d^{-1/2}$), a five-step proof, and what it uses and avoids; new claim 18; §12′ now opens by pointing to
+  it. The STATUS paragraph, claims 7 and 17, the verdict of §3 and the new §15, item 10, say that no new probabilistic method is claimed. In
+  §14.1 the sentence presenting the mechanism as that of BDFZ20 is replaced by the shorter proof and the remark that the longer proof follows
+  item (8). "Polynomial" deviation bounds now read "faster than every power of $d$, but not exponential": §3 (variance bullet, $m=1$ bullet,
+  closing paragraph), §14.1, claim 17.
+- **F6 (numerics record).** §17.1: `toric_cp1_out.txt` was written by an earlier version of `toric_cp1.py`; run 1 was repeated with the current
+  script and the same seed (`code_A/toric_cp1_out_rerun.txt`, 08:36 PT), which reproduces it exactly and adds `tail0.9`. The tail decay is
+  quoted from $d=256$ to $d=4096$, with the audit's values, and the value at $d=64$ is explained as a parity artefact. Claim 15 accordingly.
+- **O2.** §3, variance bullet: AGLS25 also covers families with a stationary local scaling limit, Kostlan polynomials included.
+- **O3.** §0.2(c) and claim 9: $\delta_d\le1$ for $m=2$ (a component with connected preimage is a one-sided curve, and $\mathbb RP^2$ contains no two
+  disjoint one-sided curves).
+- **O4.** §17.2 and claim 16: the audit's 60-digit confirmation, and the $e^{-cd}$ decay of the margin.
+- **O5.** Proof of Lemma 14.2: $\int_0^{2\pi}e^{\pm id\beta}\cos(d\beta)\,d\beta=\pi$ is real, so the conclusion does not depend on the sign convention.
+- **§16.** The proposed sheet text is replaced by a note on what the coordinator recorded (the audit's §9 text with two additions) and verbatim
+  quotations of item (15) (sheet lines 278–297), its proof in brief (lines 388–408) and its credit (lines 477–486) at commit f53436eb, checked
+  byte for byte by a script. The old bibliography proposal is gone with it.
+- **Other.** The title, the STATUS paragraph and the log line; §1, a bullet on the version 2 readings and sources; the "Parts" line; the
+  ledger's introductory sentence.
+
+*Statements.* Changed, as F1 requires: Corollary 7.1′(b) (the bound $2$ becomes $16$) and Corollary 7.3 ($4+2C_A$ becomes $32+2C_A$). Added:
+Lemma 12.6′, in §12.5′. The quoted hypothesis (0.6) in (K1) is now a strict inequality, used with $\varepsilon=\pi$; this is a citation, not a
+statement of ours. Theorem A′, Corollary A″, Proposition B, Corollary 14.1, Lemma 14.2 and every other statement are unchanged, and no tag in
+the ledger changed.
 
 ## 1. Readings (done before 06:40 PT)
 
@@ -114,6 +169,13 @@ Parts: I (target, inputs, literature), II (proofs, §§4–14), III (§15 attack
   arXiv:2610.24134; Letendre arXiv:1408.2107, arXiv:1608.05658; Letendre–Puchol arXiv:1707.09771; Ancona–Gass–Letendre–Stecconi
   arXiv:2501.10226.
 - Not read, as instructed: the in-flight folders listed in the task, `STATE.md`, `PROGRESS.md`.
+- Version 2 (from 08:33 PT): `AUDIT.md` and `audit_hostile_A.md` in full; the headings and §§4, 10 of `blind_reconstruction_A.md`; the
+  N095 sheet at commit f53436eb (item (15), its proof in brief and credit, the "Answer" clause, "Still open", the audit record, the
+  bibliography), read with `git show` and identical to the working-tree file. Sources checked for version 2, in `/tmp/kodaira/src` only:
+  Ma–Marinescu arXiv:1310.3776, (0.6) (a strict inequality); Letendre arXiv:1408.2107, Theorem 1.3 and his normalisation
+  $\omega=\frac i2R^h$ (so his metric is $\mathbf g$); Gayet–Welschinger arXiv:1207.1579, Theorem 1.1 ("theorem-un"); Ancona's habilitation memoir
+  (text of the author's PDF), Theorem 1.5.3 and Corollary 1.5.7; Ancona–Gass–Letendre–Stecconi arXiv:2501.10226 (abstract and the
+  concentration corollary).
 
 ## 2. Cited theorems, with exact hypotheses
 
@@ -126,7 +188,7 @@ Theorem 0.1 to the Bergman projection onto $L^2$ holomorphic sections.
 *Hypotheses.* $(X,J,g^{TX})$ is a complete Hermitian manifold such that $R^L,J,g^{TX}$ (and $R^E$) have bounded geometry, i.e. all their
 covariant derivatives are bounded and the injectivity radius is positive (automatic for compact $X$); $(L,h^L)$ is a holomorphic Hermitian line
 bundle with Chern connection $\nabla^L$; and there is $\varepsilon>0$ with
-$\sqrt{-1}R^L(u,Ju)\ge\varepsilon\,g^{TX}(u,u)$ for all $u\in TX$ (their (0.6)). $P_p(x,x')$ is the Schwartz kernel, with respect to the
+$\sqrt{-1}R^L(\cdot,J\cdot)>\varepsilon\,g^{TX}(\cdot,\cdot)$ on $X$ (their (0.6), a strict inequality). $P_p(x,x')$ is the Schwartz kernel, with respect to the
 Riemannian volume form of $g^{TX}$, of the orthogonal projection of $L^2(X,L^p\otimes E)$ onto the $L^2$ holomorphic sections.
 
 *Conclusion (their (0.7)).* There are $c>0$ and $p_0$ such that for every $k\in\mathbb N$ there is $C_k$ with
@@ -134,8 +196,9 @@ $$|P_p(x,x')|_{\mathcal C^k}\le C_k\,p^{n+k/2}\exp\bigl(-c\sqrt p\,d(x,x')\bigr)
 where $d$ is the distance of $g^{TX}$ and $|\cdot|_{\mathcal C^k}$ is the pointwise norm of the derivatives of order $\le k$ in both variables, taken
 with the connections induced by $\nabla^L$, $\nabla^E$ and the Levi-Civita connection.
 
-*Use here.* $X$ compact, $E=\mathbb C$, $g^{TX}=g_\omega$. Since $R^h=-2\pi i\,\omega$, we get $\sqrt{-1}R^h(u,Ju)=2\pi\,g_\omega(u,u)$, so (0.6) holds
-with $\varepsilon=2\pi$. The volume form is $dv_X$, and $L^2$ holomorphic sections are just $H^0(X,L^p)$.
+*Use here.* $X$ compact, $E=\mathbb C$, $g^{TX}=g_\omega$. Since $R^h=-2\pi i\,\omega$, we get $\sqrt{-1}R^h(u,Ju)=2\pi\,g_\omega(u,u)$, so the strict
+inequality (0.6) holds for every $\varepsilon<2\pi$ (and fails for $\varepsilon=2\pi$); we take $\varepsilon=\pi$. The constants $c$ and $p_0$ of (0.7) are those
+attached to $\varepsilon=\pi$; nothing else depends on $\varepsilon$. The volume form is $dv_X$, and $L^2$ holomorphic sections are just $H^0(X,L^p)$.
 
 **(K2) Full off-diagonal expansion with Agmon factor.** X. Dai, K. Liu, X. Ma, *On the asymptotic expansion of Bergman kernel*, J. Differential
 Geom. 72 (2006), 1–41, Theorem 4.18′. In the arXiv source (math/0404494) it is the unnumbered "Theorem 3.18′", which follows from Theorem 3.17
@@ -205,8 +268,10 @@ $\int_K\ell_hd\gamma=0$). Borell–TIS, Hoeffding, Morrey's inequality (Gilbarg�
 
 ## 3. Literature check (searches done 06:42–06:50 PT)
 
-**Verdict: NEW AS FAR AS WE CAN TELL**, for every $m\ge1$ and every $(X,L,h)$ other than Kostlan's ensemble, where it is item (8). For $m=1$
-(real zeros on real algebraic curves) see the end of this section.
+**Verdict: NEW AS FAR AS WE CAN TELL**, for every $m\ge1$ and every $(X,L,h)$ other than Kostlan's ensemble, where the double-cover form of
+Theorem A′ is item (8). The verdict concerns the lower tail (Theorem A′ and the tail bound of Corollary A″) and the optimality (Proposition B).
+The mean is not new (NS16 Theorem 3; see "Means" below), and no new probabilistic method is claimed (§12.5′). For $m=1$ (real zeros on real
+algebraic curves) see the end of this section.
 
 *Searches* (arXiv API, abstracts, on the queries listed; full output kept in `/tmp/kodaira/lit_search{1,2,3}.txt`):
 `"real zeros" AND "real curve"`; `"real algebraic" AND concentration`; `"lower tail" AND nodal`; `"large deviation" AND "real algebraic"`;
@@ -223,26 +288,38 @@ AND exponential`; `"real zeros" AND exponential AND concentration`.
   concern counts of the order of the maximal count $\asymp d^m$, far above the mean $\asymp d^{m/2}$, not concentration near the mean.
   (Ancona–Cao, arXiv:2610.24134, found by the author search, concerns total Betti numbers of complex hypersurfaces for big line bundles and is
   not probabilistic.)
-- *Means and lower bounds for means*: Gayet–Welschinger (Betti numbers, arXiv:1303.3035 and their 2014–2016 papers), Letendre (expected
-  volume, arXiv:1408.2107), Nazarov–Sodin (§2.2 Kostlan; Theorem 3 for tame ensembles), Kişisel–Bayraktar (arXiv:2604.18350, barrier method
+- *Means and lower bounds for means*: the mean of $N_d$ is known. It is Nazarov–Sodin Theorem 3 for these ensembles (tame ensembles; their
+  §2.2 treats Kostlan), stated in this generality as a theorem of Nazarov and Sodin in Ancona's habilitation memoir (*Topology and
+  geometry of random projective submanifolds*, Université Côte d'Azur, 2025), Theorem 1.5.3: $\lim_d\mathbb E(b_0(\mathbb RZ_s))/(\sqrt d^{\,n}\operatorname{Vol}(\mathbb RX))=c(n)$.
+  For $m=1$: Gayet–Welschinger, J. Eur. Math. Soc. 18 (2016), 733–772 (arXiv:1207.1579), Theorem 1.1, "when $n=1$ … $E(b_0)\sim
+  \frac{Length_h(\mathbb RX)}{\sqrt\pi}\sqrt d$" in the metric of $\omega=\frac i{2\pi}R^h$, that is $\pi^{-1}\operatorname{length}_{\mathbf g}(\mathbb RX)\sqrt d$; and Letendre,
+  J. Funct. Anal. 270 (2016) (arXiv:1408.2107), Theorem 1.3 with $n=r=1$, in his normalisation $\omega=\frac i2R^h$, whose metric is $\mathbf g$.
+  Further: Gayet–Welschinger (Betti numbers, arXiv:1303.3035 and their 2014–2016 papers), Letendre (expected volume in every codimension,
+  arXiv:1408.2107), Kişisel–Bayraktar (arXiv:2604.18350, barrier method
   for Kostlan plane curves: many long components in expectation, and a lower bound for the probability that given points lie in different
   components of the complement).
 - *Variance and moments*: Letendre (arXiv:1608.05658) and Letendre–Puchol (arXiv:1707.09771): variance of linear statistics of the volume of
   $Z(s_d)\cap\mathbb RX$; Letendre also proves $\mathbb P\{Z(s_d)\cap U=\varnothing\}=O(d^{-m/2})$ for open $U\subset\mathbb RX$ (codimension
   $r<m$; a polynomial hole bound). Ancona–Letendre (arXiv:1911.12182): all central moments, strong law and CLT for real zeros of Kostlan
   polynomials and of real sections over real curves in the complex Fubini–Study model; Ancona–Letendre (arXiv:2307.10659) and Gass–Stecconi
-  (arXiv:2305.17586): finiteness of moments; Ancona–Gass–Letendre–Stecconi (arXiv:2501.10226): cumulants for stationary fields.
-- *$m=1$, general real curves*: Ancona (IMRN 2021, arXiv:1806.10481), Theorem 1.1: $\mu\{|\#Z-\mathbb E\#Z|>c(d)\sqrt d\}=O\bigl(c(d)^{-k}d^{-(1+\alpha)/2}\bigr)$,
-  polynomial for fixed relative deviation. Its remark after Theorem 1.1 says that for a real analytic metric an exponential bound "seems
+  (arXiv:2305.17586): finiteness of moments; Ancona–Gass–Letendre–Stecconi (arXiv:2501.10226): cumulants of nodal volumes for stationary
+  fields and, more generally, for families with a stationary local scaling limit, Kostlan polynomials included; their concentration corollary
+  (Corollary 1.11) gives $O(R^{-pd})$ for every $p$ for a fixed relative deviation of the nodal volume, faster than every power but not
+  exponential. Ancona's habilitation (Corollary 1.5.7) states this volume bound for general real algebraic manifolds.
+- *$m=1$, general real curves*: Ancona (IMRN 2021, arXiv:1806.10481), Theorem 1.1: $\mu\{|\#Z-\mathbb E\#Z|>c(d)\sqrt d\}=O\bigl(c(d)^{-k}d^{-(1+\alpha)/2}\bigr)$
+  for every $k$; for a fixed relative deviation this decays faster than every power of $d$ ("goes to zero faster than all polynomials", in
+  his words), but it is not exponential. His remark after Theorem 1.1 says that for a real analytic metric an exponential bound "seems
   possible … This is a work in progress". We found no later paper with an exponential bound (author search on Ancona; topic searches above).
 - *Component counts of general Gaussian fields*: polynomial or stretched-exponential lower tails only (Beliaev–Muirhead–Rivera arXiv:1811.08169,
   McAuley arXiv:2601.04002), as recorded on the N095 sheet; exponential concentration only for eigenfunction ensembles (Nazarov–Sodin
   2009, Rozenshein, Lakshmi Priya).
 
 Nothing we found proves a lower tail for the component count of $Z(s_d)\cap\mathbb RX$ for general real algebraic ensembles at speed
-$d^{m/2}$ or at any exponential or stretched-exponential speed. For $m=1$ the best published bound for general real curves is polynomial
-(Ancona; Ancona–Letendre in the Fubini–Study model). For $m=1$ and Kostlan, the lower tail at speed $\sqrt n$ up to a logarithm is
-Aguirre–Nguyen–Wang (sheet item (8)); no novelty is claimed there.
+$d^{m/2}$ or at any exponential or stretched-exponential speed. For $m=1$ the published deviation bounds near the mean for general real
+curves decay faster than every power of $d$ but not exponentially (Ancona; Ancona–Letendre in the Fubini–Study model), and the same holds
+for the volume of the real zero set in every dimension (Ancona–Gass–Letendre–Stecconi, Corollary 1.11; Ancona's habilitation, Corollary
+1.5.7). For $m=1$ and Kostlan, the lower tail at speed $\sqrt n$ up to a logarithm is Aguirre–Nguyen–Wang (sheet item (8)); no novelty is
+claimed there.
 
 # Part II. The proof
 
@@ -375,7 +452,11 @@ By Lemma 4.1(g), $\mathcal P(O_xu,O_xv)=e^{-|u-v|^2/2}$, and $\partial_v^\gamma[
 $|\kappa_x^{-1}(Z)-1|\le C|Z|$, all uniformly in $x$ (smooth dependence on $x$, compactness). $\square$
 
 **Corollary 7.1′.** (a) For $d\ge d_1$: $\mathbb E(f^{(x)}(0),\nabla f^{(x)}(0))^{\otimes2}$ is within $\frac12$ of $I_{m+1}$ in operator norm for all $x$; in
-particular $P_d(x,x)>0$ on $\mathbb RX$. (b) $\operatorname{Var}\partial^\alpha f^{(x)}(u)\le2$ for $|\alpha|\le3$, $|u|\le A$, $d\ge d_A'$.
+particular $P_d(x,x)>0$ on $\mathbb RX$. (b) $\operatorname{Var}\partial^\alpha f^{(x)}(u)\le16$ for $|\alpha|\le3$, $|u|\le A$, $d\ge d_A'$.
+*Proof of (b).* By Lemma 7.1 with $\beta=\alpha$ and $v=u$, $\operatorname{Var}\partial^\alpha f^{(x)}(u)$ is within $C_Ad^{-1/2}$ of
+$\mathbb E(\partial^\alpha F_{BF}(0))^2=(-1)^{|\alpha|}\partial^{2\alpha}e^{-|t|^2/2}\big|_{t=0}=\prod_i(2\alpha_i-1)!!$ (with $(-1)!!=1$), which is $1$ for $|\alpha|\le1$,
+at most $3$ for $|\alpha|=2$ and at most $15$ for $|\alpha|=3$ (attained by $\partial_1^3$). Take $d_A'\ge d_A$ with $C_A(d_A')^{-1/2}\le1$. $\square$
+Every later use of (b) (Corollary 8.2′, hence Lemmas 10.1′ and 10.2′; Lemma 11.1′; Lemma 13.2(c)) needs only a bound uniform in $x$ and $d$.
 
 **Lemma 7.2 (the remainder is small in $C^3$, uniformly in $d$).** There is $c>0$, and for every $A\ge1$ a constant $C_A$, such that for every
 $r\ge1$ there is $d_2(r,A)\ge d_0(r)$ with
@@ -410,7 +491,7 @@ $d^{-m}\int_{X\setminus\mathcal N}|\partial_u^\alpha Q_u|^2dv_X\le Cd^me^{-2c\sq
 Choose $N'=m+1$ and $d_2(r,A)\ge\max(d_0(r),(A/\iota_0)^2)$ so large that the $d$-dependent terms are below $e^{-cr}$. $\square$
 
 **Corollary 7.3.** For $|\alpha|\le3$, $|u|\le A$, $r\ge1$, $d\ge d_2(r,A)$: $\operatorname{Var}\partial^\alpha F^{(x)}(u)\le2\operatorname{Var}\partial^\alpha
-f^{(x)}(u)+2\operatorname{Var}\partial^\alpha G^{(x)}(u)\le4+2C_A$ (Corollary 7.1′(b) and Lemma 7.2; $d\ge d_A'$ is included in $d_2$).
+f^{(x)}(u)+2\operatorname{Var}\partial^\alpha G^{(x)}(u)\le32+2C_A$ (Corollary 7.1′(b) and Lemma 7.2; $d\ge d_A'$ is included in $d_2$).
 
 **Lemma 7.4 (covariance decay of the remainder).** There are $C_K,c_K>0$ and $d_3$ such that for $d\ge d_3$, $r\ge1$, $x,y\in\mathbb RX$ and unit
 $a\in\mathbb RL^d_x$, $b\in\mathbb RL^d_y$:
@@ -560,7 +641,7 @@ subset of $C(\bar U)$).
 isometries, and $f_l=f^{(x_l)}_{d_l}$ (built with $O_l$). For every $A\ge1$, $f_l\to F_{BF}$ in law in $C(\bar B(0,A))$ with the supremum norm.
 *Proof.* The finite-dimensional distributions are centred Gaussian with covariances converging to $e^{-|u-v|^2/2}$ (Lemma 7.1). Tightness: cover
 $\bar B(0,A)$ by the unit cubes of the grid $\mathbb Z^m$ meeting it (they lie in $\{|u|\le A+\sqrt m\}$) and apply 9.3 to $\partial_lf_l$, $l\le m$, with
-Corollary 7.1′(b) (variances of derivatives of order $\le2$ bounded by $2$): $\mathbb E\sup_{\bar B(0,A)}|\nabla f_l|^p\le C_A$ for large $l$; also $\mathbb Ef_l(0)^2\le2$.
+Corollary 7.1′(b) (variances of derivatives of order $\le2$ bounded by $16$): $\mathbb E\sup_{\bar B(0,A)}|\nabla f_l|^p\le C_A$ for large $l$; also $\mathbb Ef_l(0)^2\le2$.
 By Markov's inequality and Arzelà–Ascoli ($\{g:|g(0)|\le R,\ \operatorname{Lip}(g|_{\bar B(0,A)})\le R\}$ is compact in $C(\bar B(0,A))$), the laws are tight.
 By Prokhorov, every subsequence has a further subsequence converging in law; the limit has the finite-dimensional distributions of $F_{BF}$,
 which determine a law on $C(\bar B(0,A))$. $\square$
@@ -608,6 +689,8 @@ $\mathbb EX_j\ge(\nu-2\eta)\operatorname{vol}_d(C_j)-M\,\mathbb P(B_j^c)\ge(\nu-
 
 ## 12′. Proof of Theorem A′ [proved; assembly transplanted, bookkeeping new]
 
+This is the longer proof; it follows item (8). The shorter proof, the lower-deviation step of NS09, is §12.5′.
+
 The event shrinks as $\varepsilon$ grows; so assume $0<\varepsilon\le\nu/2$ and put $\eta=\varepsilon/5$. Choose, in this order:
 
 - (P1) $s\ge s_0(\eta)$ (Proposition 11.3′); $v_{\min}=\lambda_-^ms^m$; $t=\eta v_{\min}/2$.
@@ -652,7 +735,74 @@ $\mathbb RL$ is trivial (Lemma 4.1(e)), and each of these components lifts to tw
 also $\mathbb P\{\tilde N_d<(\nu-\varepsilon)\operatorname{vol}(\tilde X)d^{m/2}\}\le Ce^{-cd^{m/2}}$, with $\operatorname{vol}(\tilde X)=2\operatorname{vol}(\mathbb RX)$. For Kostlan's ensemble,
 $\tilde X=\mathbb S^m$ and this is item (8) (§0.2(c)).
 
-## 12″. The mean, and the target statement [proved, modulo the cited NS16 Theorem 3]
+### 12.5′ The shorter proof: the lower-deviation step of NS09 [proved; the method is NS09's; added in version 2]
+
+No new probabilistic method is claimed for Theorem A′. The proof above follows item (8) (white-noise cut-off, colouring, Hoeffding and
+Borell–TIS), whose scheme is that of Basu–Dembo–Feldheim–Zeitouni. The hostile audit (`audit_hostile_A.md`, §7) showed that the
+lower-deviation step of Nazarov–Sodin (NS09), in the truncated form used for item (13), gives Theorem A′ directly, with a sub-mean-value
+inequality for holomorphic sections at scale $d^{-1/2}$ as the analytic input. The blind reconstruction (`blind_reconstruction_A.md`, §4,
+with its Lemma 4.2 and Corollary 4.3) proved Theorem A′ in the same way. We write the shorter proof out in the notation of §§8′–11′ and have
+checked each step.
+
+**Lemma 12.6′ (sub-mean-value inequality at scale $d^{-1/2}$).** There is $C_0=C_0(X,L,h)$ such that for all $d\ge1$, $\sigma\in H^0(X,L^d)$ and
+$x\in X$: $|\sigma(x)|^2_{h^d}\le C_0\,d^m\int_{B_X(x,d^{-1/2})}|\sigma|^2_{h^d}\,dv_X$.
+*Proof.* Fix finitely many holomorphic charts $z_\alpha:W_\alpha\to\mathbb C^m$ with frames $e_\alpha$ of $L$, $|e_\alpha|_h^2=e^{-\phi_\alpha}$, compact sets
+$K_\alpha\subset W_\alpha$ covering $X$, and $r_1\in(0,1]$, $\Lambda\ge1$ such that for $x\in K_\alpha$ the coordinate ball $\{|z_\alpha-z_\alpha(x)|<r_1\}$ lies in $W_\alpha$,
+$|\phi_\alpha(x+w)-\phi_\alpha(x)-d\phi_\alpha(x)w|\le\Lambda|w|^2$ on it, and there $\mathbf g\le\Lambda|dz|^2$ and $dv_X\ge\Lambda^{-1}d\lambda$ ($\lambda$ the Lebesgue measure).
+Let $x\in K_\alpha$, $w=z_\alpha-z_\alpha(x)$, and $H(w)=\phi_\alpha(x)+2\sum_j\partial_j\phi_\alpha(x)w_j$, a holomorphic polynomial with
+$\operatorname{Re}H(w)=\phi_\alpha(x)+d\phi_\alpha(x)w$; so $\rho:=\phi_\alpha-\operatorname{Re}H$ has $\rho(0)=0$ and $|\rho(w)|\le\Lambda|w|^2$. For $\sigma=Fe_\alpha^{\otimes d}$ put
+$G=Fe^{-dH/2}$: it is holomorphic, $|\sigma|^2_{h^d}=|G|^2e^{-d\rho}$ and $|G(0)|^2=|\sigma(x)|^2_{h^d}$. Let $t=\Lambda^{-1/2}\min(d^{-1/2},r_1)$. The coordinate
+ball $B_t=\{|w|<t\}$ lies in $B_X(x,d^{-1/2})$, and $d\Lambda t^2\le1$. Since $|G|^2$ is plurisubharmonic,
+$$|\sigma(x)|^2_{h^d}\le\frac1{\lambda(B_t)}\int_{B_t}|G|^2d\lambda\le\frac{e}{\lambda(B_t)}\int_{B_t}|\sigma|^2_{h^d}\,d\lambda\le\frac{e\Lambda}{\lambda(B_t)}\int_{B_X(x,d^{-1/2})}|\sigma|^2_{h^d}\,dv_X ,$$
+and $\lambda(B_t)^{-1}=c_mt^{-2m}=c_m\Lambda^m\max(d,r_1^{-2})^m\le c_m\Lambda^mr_1^{-2m}d^m$. $\square$
+
+**Proof of Theorem A′ (shorter).** As in §12′ assume $0<\varepsilon\le\nu/2$, and put $\eta=\varepsilon/6$ (so $\eta\le\nu/8$). The bounds of Corollary 8.2′
+and of Lemmas 10.1′(c) and 10.2′ for $f^{[i]}$ alone use only Corollary 7.1′, not Lemma 7.2; so they hold for $d\ge d':=\max(s^2,d_1,d'_{A=1})$, where
+$d'_{A=1}$ is the constant of Corollary 7.1′(b) for $A=1$. Choose $s\ge s_0(\eta)$ and $M\ge M_0(s)$ (Proposition 11.3′), put $v_{\min}=\lambda_-^ms^m$,
+and take $\mu=\mu_*(\eta v_{\min}/M,s)$ (Lemma 10.2′). Write $s_d=\sum_k\xi_kS_k$ with $\xi$ standard Gaussian in $\mathbb R^{n_d}$, $n_d=\dim\mathbb RH^0_d$, and
+let $d\ge\max(d',d_4(s,M))$ be so large that $\varepsilon_{\rm cov}(s/\sqrt d)\le(\eta/\nu)\operatorname{vol}(\mathbb RX)$. Then
+$V_d:=\sum_J\operatorname{vol}_d(C_j)\ge(1-\eta/\nu)\operatorname{vol}(\mathbb RX)d^{m/2}$ (Lemma 8.3′(a)).
+
+1. *Means.* $X_j:=\min\bigl(M,\mathbf 1[\mathrm{Crit}_\mu(f^{[i]};Q_j)=\varnothing]\,N(f^{[i]};Q_j^{--})\bigr)$, $j=(i,k)\in J$, is a $[0,M]$-valued random variable, and by
+   Proposition 11.3′ and Lemma 10.2′, $\mathbb EX_j\ge(\nu-2\eta)\operatorname{vol}_d(C_j)-M\cdot\eta v_{\min}/M\ge(\nu-3\eta)\operatorname{vol}_d(C_j)$. This is Proposition 11.4′
+   with $G_r=0$: no cut-off, no $r$.
+2. *A set of probability bounded below.* $Y:=\sum_JX_j$ has $\mathbb EY\ge(\nu-3\eta)V_d$ and $Y\le M|J|\le MV_d/v_{\min}$. By the reverse Markov
+   inequality, $A_0=\{\xi:Y\ge(\nu-4\eta)V_d\}$ has $\gamma(A_0)\ge\eta v_{\min}/M=:p_0$, independent of $d$.
+3. *Stability.* Let $\xi\in A_0$, $\zeta\in\mathbb R^{n_d}$ and $\sigma=\sum_k\zeta_kS_k$, so $\|\sigma\|=|\zeta|$. Call $j$ *bad* if $\sup_{Q_j}|\sigma^{[i]}|\ge\mu$. On a
+   cell that is not bad and has $X_j(\xi)>0$ (so $\mathrm{Crit}_\mu(f^{[i]};Q_j)=\varnothing$), 9.1 with $u=f^{[i]}$, $g=\sigma^{[i]}$, thresholds $\mu,\mu$ and $\ell=1$
+   (only $\sup|g|$ enters; $W_\Gamma\subset Q_j^-$ for $\Gamma\subset Q_j^{--}$) maps the components counted by $X_j(\xi)$ injectively to components of
+   $Z(f^{[i]}+\sigma^{[i]})$ contained in $\operatorname{int}Q_j$, i.e. (Lemma 8.4′) to components of $Z(s_d)\cap\mathbb RX$ at $\xi+\zeta$ contained in $\operatorname{int}C_j$,
+   as in the deterministic step of §12′. The $\operatorname{int}C_j$ are disjoint, so by 9.2(b), $N_d(\xi+\zeta)\ge Y(\xi)-M\,\#\{\text{bad }j\}$.
+4. *Few bad cells.* For $x\in C_j$, Lemma 12.6′ gives $|\sigma(x)|^2_{h^d}\le C_0d^m\int_{C_j^+}|\sigma|^2_{h^d}dv_X$ with $C_j^+=\{y\in X:d_X(y,C_j)<d^{-1/2}\}$, so
+   $\sup_{Q_j}|\sigma^{[i]}|^2=d^{-m}\sup_{C_j}|\sigma|^2_{h^d}\le C_0\int_{C_j^+}|\sigma|^2_{h^d}dv_X$. A point $y\in X$ lies in $C_j^+$ for at most
+   $C_1(s):=A_1(2/s+2\lambda_+\sqrt m)^m$ indices $j$: if $y\in C_{j_0}^+\cap C_k^+$, then $d_X(C_{j_0},C_k)<2d^{-1/2}$, and Lemma 8.3′(c) applies with $t=2$.
+   Hence $\sum_J\sup_{Q_j}|\sigma^{[i]}|^2\le C_0C_1\|\sigma\|^2=C_0C_1|\zeta|^2$, and $\#\{\text{bad }j\}\le C_0C_1|\zeta|^2/\mu^2$.
+5. *Isoperimetry.* Let $\rho=\kappa d^{m/4}$ with $\kappa^2=\eta\mu^2\operatorname{vol}(\mathbb RX)/(2MC_0C_1)$. If $\operatorname{dist}(\xi',A_0)<\rho$, pick $\xi\in A_0$ with
+   $|\xi'-\xi|<\rho$; by steps 3–4, $M\,\#\{\text{bad }j\}\le\frac\eta2\operatorname{vol}(\mathbb RX)d^{m/2}\le\eta V_d$, so
+   $N_d(\xi')\ge(\nu-5\eta)V_d\ge(\nu-5\eta)(1-\eta/\nu)\operatorname{vol}(\mathbb RX)d^{m/2}\ge(\nu-\varepsilon)\operatorname{vol}(\mathbb RX)d^{m/2}$. By Gaussian isoperimetry
+   (Sudakov–Tsirelson 1974, Borell 1975; in every dimension $n_d$) the open set $\{\operatorname{dist}(\cdot,A_0)<\rho\}$ has measure $\ge\mathrm N(\mathrm N^{-1}(p_0)+\rho)$.
+   With $\rho_0=|\mathrm N^{-1}(p_0)|$ and $1-\mathrm N(t)\le e^{-t^2/2}$ for $t\ge0$, for $\rho\ge\rho_0$:
+   $$\mathbb P\{N_d<(\nu-\varepsilon)\operatorname{vol}(\mathbb RX)d^{m/2}\}\le e^{-(\rho-\rho_0)^2/2}\le e^{\rho_0^2/2}e^{-\kappa^2d^{m/2}/4}.$$
+   Enlarge the constant to cover the finitely many smaller $d$. $\blacksquare$
+
+*What this proof uses and avoids.* It uses Lemma 4.1; (K2) through Lemma 7.1 and Corollary 7.1′; the cells of §8′ (Lemmas 8.1′, 8.3′(a)–(c)
+and 8.4′; no colouring); 9.1–9.3; Lemmas 10.1′ and 10.2′ for $f^{[i]}$, and 10.3′; Lemmas 11.1′–11.2′ and Proposition 11.3′; Lemma 12.6′; Gaussian
+isoperimetry. It avoids §6′, (K1), Lemmas 7.2 and 7.4, Lemma 8.3′(d)–(e), 9.4 and 9.5. Proposition B still needs (K1)–(K2) (Lemmas 13.1 and
+13.3), and the mean still needs NS16 Theorem 3. The double-cover form follows as in Remark 12.2′(d), and the same proof gives item (8)
+(Kostlan's ensemble is the case $X=\mathbb CP^m$, $L=\mathcal O(1)$, $h=h_{FS}$).
+
+*Why the speed is the number of cells.* In the normalisation $f^{[i]}=d^{-m/2}s_d$ the field has unit variance, and Lemma 12.6′ loses nothing:
+the Bergman density $P_d(x,x)\sim d^m$ of (K3) is the inverse volume of a complex ball of radius $d^{-1/2}$. So a perturbation of norm $\rho$
+spoils $O(\rho^2)$ cells, and isoperimetry gives the speed $\rho^2\asymp|J|\asymp d^{m/2}$, not the dimension $n_d\asymp d^m$ (Proposition B rules
+out any faster speed). For random spherical harmonics of degree $n$ the corresponding local $L^2$-to-$L^\infty$ bound loses a factor $n$,
+which is why the speed in NS09 is $n$ and not $n^2$ (audit §7).
+
+## 12″. The mean, and the target statement [proved here as a check; the mean is not new: NS16 Theorem 3]
+
+The mean is not new: it is NS16 Theorem 3 for these ensembles, stated in this generality as a theorem of Nazarov and Sodin in Ancona's
+habilitation memoir, Theorem 1.5.3; for $m=1$ it is GW16 Theorem 1.1 (and Letendre 2016, Theorem 1.3). This section checks the hypotheses
+of NS16 Theorem 3 in the present setting, on the double cover, and handles the components with connected preimage; the target form then
+follows from Theorem A′.
 
 **Corollary A″.** $\lim_{d\to\infty}d^{-m/2}\,\mathbb EN_d=\nu_{BF}\operatorname{vol}(\mathbb RX)$. Consequently, for every $\varepsilon\in(0,1)$ there are $C,c>0$ with
 $\mathbb P\{N_d<(1-\varepsilon)\mathbb EN_d\}\le Ce^{-cd^{m/2}}$ for all $d\ge d_1$.
@@ -710,7 +860,8 @@ $(1-\varepsilon)\mathbb EN_d\le(1-\frac\varepsilon2)\nu_{BF}\operatorname{vol}(\
 $C$ to cover $d_1\le d<d_6$. $\blacksquare$
 
 *Remarks 12.4″.* (a) For $m=1$ the mean is also given exactly by the Kac–Rice formula, and its asymptotics $\mathbb EN_d\sim\pi^{-1}
-\operatorname{length}_{\mathbf g}(\mathbb RX)\sqrt d$ follow from Lemma 7.1 alone; NS16 are not needed there. (b) The upper bound on the mean is the only
+\operatorname{length}_{\mathbf g}(\mathbb RX)\sqrt d$ follow from Lemma 7.1 alone; NS16 are not needed there. This asymptotic is GW16 Theorem 1.1 (and Letendre 2016,
+Theorem 1.3 with $n=r=1$). (b) The upper bound on the mean is the only
 place where NS16 Theorem 3 (rather than Theorem 1 for $F_{BF}$) is used. (c) Lemma 12.3″ is a soft consequence of Theorem 3(i) holding for all
 component counting measures; it avoids any Kac–Rice estimate on cell boundaries.
 
@@ -840,7 +991,8 @@ $\mathbb P\{N_d=b_-\}\ge e^{-C''\sqrt d}$ for odd $d\ge d_8$. For odd $d$ every 
 minimal possible number of real zeros, and the speed $\sqrt d$ is optimal along every sequence of degrees.
 *Proof.* The first bound is Theorem A′ with $m=1$. The mean can be taken from Corollary A″, but for $m=1$ it is also elementary: by Kac–Rice, valid since
 $(f,f')$ is non-degenerate (Corollary 7.1′(a)), $\mathbb EN_d=\pi^{-1}\int_{\mathbb RX}\sqrt{\partial_s\partial_t\hat K_d(s,t)|_{s=t}}\,ds$ for the normalised
-covariance $\hat K_d$ in $\mathbf g$-arclength, and by Lemma 7.1 the integrand is $\sqrt d(1+o(1))$ uniformly. For the last statement apply Proposition B
+covariance $\hat K_d$ in $\mathbf g$-arclength, and by Lemma 7.1 the integrand is $\sqrt d(1+o(1))$ uniformly. (The mean is not new: GW16 Theorem 1.1;
+Letendre 2016, Theorem 1.3.) For the last statement apply Proposition B
 with a section $\tau$ of $\mathbb RL$ having one transversal zero on each circle over which $\mathbb RL$ is non-trivial and no zero on the others
 (so $N_\Sigma=b_-$). $\square$
 
@@ -849,11 +1001,13 @@ needed. *Check against Kostlan* ($X=\mathbb CP^1$, $L=\mathcal O(1)$, FS): $\ope
 *Numerical check* (§17): a non-Fubini–Study toric metric on $\mathcal O(1)\to\mathbb CP^1$, where the predicted constant differs from FS by 6.7%.
 
 *Novelty for $m=1$.* For Kostlan's ensemble the lower tail at speed $\sqrt n$, up to a logarithm, is due to Aguirre–Nguyen–Wang (sheet item (8));
-no novelty is claimed there. For general real curves the published deviation bounds are polynomial (Ancona, IMRN 2021, Theorem 1.1;
-Ancona–Letendre in the Fubini–Study model); Ancona's remark after his Theorem 1.1 anticipates an exponential bound for real-analytic metrics
-"in progress", and we found none in print (searches of §3). Corollary 14.1 is NEW AS FAR AS WE CAN TELL for general $(X,L,h)$ with $m=1$; its
-mechanism is the one-dimensional lower-tail argument of Basu–Dembo–Feldheim–Zeitouni, transplanted to a non-stationary, locally
-Bargmann–Fock setting by the white-noise cut-off of §6′.
+no novelty is claimed there. For general real curves the published deviation bounds near the mean decay faster than every power of $d$
+but not exponentially (Ancona, IMRN 2021, Theorem 1.1, valid for every $k$; Ancona–Letendre in the Fubini–Study model); Ancona's remark after
+his Theorem 1.1 anticipates an exponential bound for real-analytic metrics "in progress", and we found none in print (searches of §3). The
+lower tail in Corollary 14.1 is NEW AS FAR AS WE CAN TELL for general $(X,L,h)$ with $m=1$; the mean is GW16 Theorem 1.1, and the
+minimal-count bound is a case of Proposition B. No new probabilistic method is claimed: the shorter proof is the lower-deviation step of
+NS09 (§12.5′), which for $m=1$ needs only the sub-mean-value inequality on complex discs of radius $d^{-1/2}$ (Lemma 12.6′); the longer proof
+of §12′ follows item (8), whose scheme is the one-dimensional lower-tail argument of Basu–Dembo–Feldheim–Zeitouni.
 
 ### 14.2 The multi-projective fallback [proved; special case]
 
@@ -882,7 +1036,8 @@ $\int h_{FS}^d(s,s')\,w_\epsilon\,\omega_{FS}$ with $w_\epsilon=e^{-d\epsilon\ch
 $\Delta\le0$ is the Laplace–Beltrami operator of $\omega_{FS}$. Since $d-c\Delta$ is invertible on $C^\infty$ and commutes with $c_X$, every smooth real
 $c_X$-invariant $g$ arises from such a $\chi$. In a fixed real basis, orthonormal for $\epsilon=0$, the Gram matrix is $I+\epsilon A+O(\epsilon^2)$, so
 $\partial_\epsilon K_{d,\epsilon}(x,y)|_{\epsilon=0}=-\int_{\mathbb CP^1}K_d(x,z)g(z)K_d(z,y)\,\omega_{FS}(z)$. For $x=[1:0]$, $y=[0:1]$ and $z=[\cos\alpha:\sin\alpha\,e^{i\beta}]$,
-$K_d(x,z)K_d(z,y)=c_d^2(\cos\alpha\sin\alpha)^de^{\pm id\beta}$ (the sign of the exponent depends on conventions), and $K_d(x,y)=0$. Take
+$K_d(x,z)K_d(z,y)=c_d^2(\cos\alpha\sin\alpha)^de^{\pm id\beta}$ (the sign of the exponent depends on conventions, but the conclusion does not:
+$\int_0^{2\pi}e^{\pm id\beta}\cos(d\beta)\,d\beta=\pi$ is real for either sign), and $K_d(x,y)=0$. Take
 $g=\psi(\alpha)\cos(d\beta)$ with $0\le\psi\not\equiv0$ supported in $(0,\pi/2)$ (smooth, and $c_X$-invariant since $c_X$ maps $\beta\mapsto-\beta$). Then
 $\partial_\epsilon K_{d,\epsilon}(x,y)|_0=-c_d^2\int(\cos\alpha\sin\alpha)^d\cos^2(d\beta)\psi(\alpha)\,\omega_{FS}<0$, so $K_{d,\epsilon}(x,y)<0$ for small $\epsilon>0$, while the
 curvature stays positive. (The kernels are written in $h_{FS}$-unit frames; $h_\epsilon$-unit frames differ by positive factors, which do not change
@@ -900,8 +1055,8 @@ rounding for $d\le64$ [numerical]. Proposition B does not use association, so th
    $g^{TX}=g_\omega$, $E=\mathbb C$, prequantum $L$, and the kernel taken with respect to $\omega^m/m!$; that the derivative bound in the *unscaled* variables
    is $p^{-(k+1-m')/2}$, so that in the scaled variables $u=\sqrt pZ$ the error is $O(p^{-1/2})$ for every $m'\le6$ when $k=0$; that the trivialisation (radial
    parallel transport) is the one of Lemma 4.1(e); and that on $T_{x_0}\mathbb RX$ the model kernel is $e^{-|u-v|^2/2}$ in $\mathbf g$-units ($\mathbf g=\pi g_\omega$),
-   which uses $JT_{x_0}\mathbb RX\perp T_{x_0}\mathbb RX$ (Lemma 4.1(b)). Check the uniformity in $x_0$ (it is part of DLM's statement) and the value $\varepsilon=2\pi$
-   in (K1).
+   which uses $JT_{x_0}\mathbb RX\perp T_{x_0}\mathbb RX$ (Lemma 4.1(b)). Check the uniformity in $x_0$ (it is part of DLM's statement), and that (0.6) in (K1)
+   is a strict inequality, so it holds for every $\varepsilon<2\pi$ (we take $\varepsilon=\pi$) and not for $\varepsilon=2\pi$.
 2. **Real structure (Lemma 4.1).** In particular (f)–(g): the real Bergman kernel maps $\mathbb RL^d_y$ to $\mathbb RL^d_x$; real unit sections are parallel
    along $\mathbb RX$; $\mathbb RX$ is totally geodesic, so $\exp_x(T_x\mathbb RX)\subset\mathbb RX$ and $d_{\mathbb RX}=d_X$ below the injectivity radius.
    Everything in §§7′–13 that compares charts or frames rests on these.
@@ -923,75 +1078,93 @@ rounding for $d\le64$ [numerical]. Proposition B does not use association, so th
    including continuity of $\sigma\mapsto z(\sigma)$), and the count of convex sets fed to Royen's inequality.
 8. **Measurability (Lemma 10.3′(c)).** $N_d$ is locally constant on the open set of sections whose zero set is transversal on $\mathbb RX$ (Ehresmann),
    and this set has full measure for $d\ge d_1$.
-9. **Equivalence with item (8) (§0.2(c), Remark 12.2′(d)).** Components contained in small cells lift to two components each; the converse
-   direction uses $N(f_d)\le2N_d$.
+9. **The double-cover form and item (8) (§0.2(c), Remark 12.2′(d)).** Components contained in small cells lift to two components each, so the
+   double-cover form of Theorem A′ is item (8) for Kostlan's ensemble; (8) gives the bound for $N_d$ since $N(f_d)\le2N_d$. The bound for $N_d$
+   alone does not give (8).
+10. **The shorter proof (§12.5′).** Lemma 12.6′ with no loss at scale $d^{-1/2}$; the overlap count $C_1(s)$ of the enlarged cells $C_j^+$, which
+   must not depend on $d$; the use of 9.1 with only $\sup|g|$ small; the reverse Markov step and the isoperimetric radius $\rho\asymp d^{m/4}$.
 
-## 16. Proposed text for the N095 sheet
+## 16. The recorded sheet text (version 2; replaces the proposal of version 1)
 
-*New item, after (14) (number left as (N)).*
+Version 1 proposed a sheet text here. The coordinator recorded instead the corrected LaTeX of the hostile audit (`audit_hostile_A.md`, §9) as
+item (15) of the N095 sheet, at commit f53436eb, with two additions: a sentence in the proof in brief on the blind reconstruction's
+independent proof (sheet lines 407–408), and a clause in the "Answer" at the head of "Our progress" (lines 136–137: "the same lower tail
+holds, at the optimal speed $d^{m/2}$, for the random real sections of $L^d$ over every real projective manifold"). The rest of the audit's
+§9 was recorded as well: the "Still open" addition (line 500), the audit record (line 509) and seven bibliography entries (MM15, DLM06,
+MM07, Anc21, GW16, AGLS25, AncHDR; lines 566–579). Compared with the version 1 proposal, the recorded text states the double-cover form and
+compares it with (8); credits the mean to NS16, Theorem 3 (with Ancona's habilitation, Theorem 1.5.3, and GW16 for $m=1$); presents the
+lower-deviation step of NS09 as the shorter proof and claims no new probabilistic method; drops the sentence on BDFZ20; and describes the
+published deviation bounds as faster than every power of $d$ but not exponential.
+
+The three quotations below are verbatim from `problems/N095-exponential-concentration-of-the-number-of-nodal/problem.tex` at commit
+f53436eb (582 lines; identical to the working-tree file when this version was written), with the sheet's line numbers. A script
+(`/tmp/kodaira/check_quotes.py`, outside the repository) compared the text between each pair of fences byte for byte with the same lines
+of `git show f53436eb:problems/N095-exponential-concentration-of-the-number-of-nodal/problem.tex`; all three blocks match.
+
+*Item (15): sheet lines 278–297.*
 
 ```latex
-\item[(N)] \emph{Part (b): the lower tail for real algebraic ensembles.} Let $X$ be a smooth real projective manifold of complex
+\item[(15)] \emph{Part (b): the lower tail for real algebraic ensembles.} Let $X$ be a smooth real projective manifold of complex
 dimension $m\ge1$ with real locus $\mathbb RX\ne\emptyset$, and $(L,h)$ a real Hermitian holomorphic line bundle on $X$ with positive
 curvature. Put $\omega=\frac{i}{2\pi}R^h$ and $\mathbf g=\pi g_\omega$, where $g_\omega$ is the K\"ahler metric of $\omega$ (for
 $X=\mathbb CP^m$ and $L=\mathcal O(1)$ with the Fubini--Study metric, $\mathbf g$ restricts on $\mathbb RP^m$ to the round metric of
 $\mathbb S^m/\{\pm1\}$). Let $s_d$ be the standard Gaussian vector of $\mathbb RH^0(X,L^d)$ for the $L^2$ product of $h^d$ and
-$\omega^m/m!$, and let $N_d$ be the number of connected components of $Z(s_d)\cap\mathbb RX$. Then
-$\E N_d=(\nu_{BF}+o(1))\operatorname{vol}_{\mathbf g}(\mathbb RX)\,d^{m/2}$, and for every $\varepsilon>0$ there are $c,C>0$ with
+$\omega^m/m!$, let $N_d$ be the number of connected components of $Z(s_d)\cap\mathbb RX$, and let $\tilde N_d$ be the number of
+connected components of the zero set of the function $e\mapsto h^d(s_d,e^{\otimes d})$ on the double cover $\tilde X$ of $\mathbb RX$
+formed by the unit vectors $e$ of $\mathbb RL$. Then $\E N_d=(\nu_{BF}+o(1))\operatorname{vol}_{\mathbf g}(\mathbb RX)\,d^{m/2}$
+\cite[Theorem~3]{NS16}, and for every $\varepsilon>0$ there are $c,C>0$ with
 \[
 \P\{N_d<(\nu_{BF}-\varepsilon)\operatorname{vol}_{\mathbf g}(\mathbb RX)\,d^{m/2}\}\le Ce^{-cd^{m/2}}\qquad(d\ge1);
 \]
-in particular $\P\{N_d<(1-\varepsilon)\E N_d\}\le Ce^{-cd^{m/2}}$ for all large $d$. The speed $d^{m/2}$ is optimal along every sequence
-of degrees: if $\tau$ is a smooth section of $\mathbb RL\to\mathbb RX$ transversal to the zero section, there are $C'$ and $d_*$ such
-that $\P\{N_d=0\}\ge e^{-C'd^{m/2}}$ for every even $d\ge d_*$, and $Z(s_d)\cap\mathbb RX$ is homeomorphic to $Z(\tau)$ with
-probability at least $e^{-C'd^{m/2}}$ for every odd $d\ge d_*$. For $m=1$ (real zeros on a real curve, $\nu_{BF}=1/\pi$) the bound reads
+the same bound holds for $\tilde N_d$, with $2\operatorname{vol}_{\mathbf g}(\mathbb RX)$ in place of $\operatorname{vol}_{\mathbf g}(\mathbb RX)$,
+and $\P\{N_d<(1-\varepsilon)\E N_d\}\le Ce^{-cd^{m/2}}$ for all large $d$. The speed $d^{m/2}$ is optimal along every sequence of
+degrees: if $\tau$ is a smooth section of $\mathbb RL\to\mathbb RX$ transversal to the zero section, there are $C'$ and $d_*$ such that
+$\P\{N_d=0\}\ge e^{-C'd^{m/2}}$ for every even $d\ge d_*$, and $Z(s_d)\cap\mathbb RX$ is homeomorphic to $Z(\tau)$ with probability at
+least $e^{-C'd^{m/2}}$ for every odd $d\ge d_*$. For $m=1$ (real zeros on a real curve, $\nu_{BF}=1/\pi$) the bound reads
 $\P\{N_d<(\frac1\pi-\varepsilon)\operatorname{length}_{\mathbf g}(\mathbb RX)\sqrt d\}\le Ce^{-c\sqrt d}$. For $X=\mathbb CP^m$ and
-$L=\mathcal O(1)$ with the Fubini--Study metric, (N) is equivalent to (8).
+$L=\mathcal O(1)$ with the Fubini--Study metric, $s_d$ is Kostlan's ensemble up to a constant factor, $\tilde X=\mathbb S^m$, and the
+statement for $\tilde N_d$ is (8).
 ```
 
-*Proof in brief (to follow the paragraph for (14)).*
+*Proof in brief for (15): sheet lines 388–408 (lines 407–408 are the coordinator's addition).*
 
 ```latex
-(N): the real Bergman kernel $P_d$ represents $s_d$ as white noise on the real $L^2$ sections of $L^d$ over $X$,
-$s_d(x)=W(P_d(\cdot,x))$, and cutting $P_d(\cdot,x)$ off at distance $r/\sqrt d$ gives a field of finite range. The exponential
-off-diagonal decay of $P_d$ with derivatives \cite[Theorem~0.1]{MM15} and the near-diagonal expansion to the Bargmann--Fock kernel in
-normal coordinates \cite[Theorem~4.18$'$]{DLM06}, which is uniform in the base point and real on $\mathbb RX$ in real frames, make the
-remainder small in $C^3$ uniformly in $d$ and give the local limit uniformly over $\mathbb RX$. Cells of a finite atlas of $\mathbb RX$
-at scale $d^{-1/2}$, with transition maps to normal-coordinate charts, replace the cube-sphere cells of (8); no global frame of
-$\mathbb RL^d$ is needed, and the rest of the proof of (8) carries over. The mean comes from \cite[Theorem~3]{NS16}, applied on the
-double cover of $\mathbb RX$ by the unit vectors of $\mathbb RL$, on which the components with connected preimage are few. Positive
-association is not available: the sign of the real Bergman kernel is not controlled, and for each even degree it can be negative for
-metrics close to Fubini--Study. The optimality uses instead the mechanism of (8) for odd $n$, in all degrees: a Cameron--Martin shift by
-$\int_{\mathbb RX}P_d(\cdot,y)u_d(y)\,dy$ of squared norm $O(d^{m/2})$, where $u_d$ is the unit direction of $\tau\otimes e^{\otimes(d-1)/2}$
-($e$ the canonical frame of $\mathbb RL^{2}$; $u_d=e^{\otimes d/2}$ for even $d$), combined with a $C^1$ small-ball bound from the
-Gaussian correlation inequality \cite{Roy14,LM17} over $O(d^{m/2})$ cells.
+(15): the shorter proof is the lower-deviation step of \cite{NS09}, as for (13). In normal coordinates at points of $\mathbb RX$,
+rescaled by $\sqrt d$, the normalised covariance of $s_d$ converges with derivatives to $e^{-|u-v|^2/2}$ in $\mathbf g$-units, uniformly
+over $\mathbb RX$, by the near-diagonal expansion of the Bergman kernel \cite[Theorem~4.18$'$]{DLM06} (see also
+\cite[Theorem~4.1.24]{MM07}), which is real on $\mathbb RX$ in real frames. With cells of a finite atlas of $\mathbb RX$ at scale
+$d^{-1/2}$ and a uniform Bulinskaya bound, this bounds below the means of the truncated counts of stable components in the cells. Stable
+components survive perturbations that are small in sup norm on the cell; by the sub-mean-value inequality for holomorphic sections on
+complex balls of radius $d^{-1/2}$, $\sum_{\rm cells}d^{-m}\sup_{\rm cell}|\sigma|_{h^d}^2\le C\|\sigma\|_{L^2}^2$ for every
+$\sigma\in H^0(X,L^d)$, so a perturbation of the coefficient vector of norm $t\,d^{m/4}$ is not small on at most $Ct^2d^{m/2}$ cells, and
+Gaussian isoperimetry gives $e^{-cd^{m/2}}$. Components contained in cells lift to two components each on $\tilde X$. A longer proof
+follows (8): the real Bergman kernel $P_d$ represents $s_d$ as white noise on the real $L^2$ sections of $L^d$ over $X$, cutting
+$P_d(\cdot,x)$ off at distance $r/\sqrt d$ gives a field of finite range, and the exponential off-diagonal decay of $P_d$ with
+derivatives \cite[Theorem~0.1]{MM15} makes the remainder small in $C^3$ uniformly in $d$; no global frame of $\mathbb RL^d$ is needed.
+The hypotheses of \cite[Theorem~3]{NS16} hold on $\tilde X$ chart by chart, and the components of $Z(s_d)\cap\mathbb RX$ with connected
+preimage have diameter bounded below and are few, which gives the mean. Positive association is not available: the sign of the real
+Bergman kernel is not controlled, and for each even degree it can be negative for metrics close to Fubini--Study. The optimality uses
+instead the mechanism of (8) for odd $n$, in all degrees: a Cameron--Martin shift by $\int_{\mathbb RX}P_d(\cdot,y)u_d(y)\,dy$ of squared
+norm $O(d^{m/2})$, where $u_d$ is the unit direction of $\tau\otimes e^{\otimes(d-1)/2}$ ($e$ the canonical frame of $\mathbb RL^{2}$;
+$u_d=e^{\otimes d/2}$ for even $d$), combined with a $C^1$ small-ball bound from the Gaussian correlation inequality \cite{Roy14,LM17}
+over $O(d^{m/2})$ cells.
+Our blind reconstruction proved (15) independently: the lower tail by the same lower-deviation route, and the optimality by projecting a
+target section with the Bergman kernel.
 ```
 
-*Credit (to follow the paragraph for (14)).*
+*Credit for (15): sheet lines 477–486.*
 
 ```latex
-(N) is new as far as we can tell, for $m\ge2$ and, for $m=1$, outside Kostlan's ensemble: for general real algebraic ensembles the
-rarefaction results \cite{GW11,Anc20} concern counts of the order of the maximal count, and the published deviation bounds for the
-number of real zeros on real curves are polynomial \cite[Theorem~1.1]{Anc21}. For $m=1$ the probabilistic mechanism is that of
-\cite{BDFZ20}. The Bergman-kernel inputs are \cite{MM15,DLM06} (see also \cite[Theorems~4.1.24 and 4.2.1]{MM07}); the facts used about
-the real structure (reality of the kernel in real frames, parallel real unit frames, total geodesy of $\mathbb RX$) are standard.
-```
-
-*Still open (addition).* "…; in part (b), the upper tail at speed $d^{m/2}$ for the real algebraic ensembles of (N)".
-
-*Audit record (addition).* `item (N): \texttt{targets/kodaira-lower-tail/AUDIT.md}`.
-
-*Bibliography (additions).*
-
-```latex
-\bibitem{MM15} X.~Ma, G.~Marinescu, \emph{Exponential estimate for the asymptotics of Bergman kernels}, Math.\ Ann.\ \textbf{362}
-(2015), 1327--1347; arXiv:1310.3776.
-\bibitem{DLM06} X.~Dai, K.~Liu, X.~Ma, \emph{On the asymptotic expansion of Bergman kernel}, J.\ Differential Geom.\ \textbf{72}
-(2006), 1--41; arXiv:math/0404494.
-\bibitem{MM07} X.~Ma, G.~Marinescu, \emph{Holomorphic Morse inequalities and Bergman kernels}, Progr.\ Math.\ \textbf{254},
-Birkh\"auser, Basel, 2007.
-\bibitem{Anc21} M.~Ancona, \emph{Random sections of line bundles over real Riemann surfaces}, Int.\ Math.\ Res.\ Not.\ IMRN (2021);
-arXiv:1806.10481.
+(15) is new as far as we can tell for every $m\ge1$ outside Kostlan's ensemble, where the statement for $\tilde N_d$ is (8) (for
+$m=1$ see \cite{ANW25}): the rarefaction results \cite{GW11,Anc20} concern counts of the order of the maximal count, and the published
+deviation bounds near the mean decay faster than every power of $d$ but not exponentially (\cite[Theorem~1.1]{Anc21} for the number of
+real zeros on real curves; \cite[Corollary~1.11]{AGLS25} for volumes of zero sets). The mean is not new: it is \cite[Theorem~3]{NS16}
+for these ensembles, stated in this generality as a theorem of Nazarov and Sodin in \cite[Theorem~1.5.3]{AncHDR}, and for $m=1$ it is
+\cite[Theorem~1.1]{GW16}. No new probabilistic method is claimed: the shorter proof is the lower-deviation step of \cite{NS09}, with
+the sub-mean-value inequality for holomorphic sections at scale $d^{-1/2}$ as the analytic input; the longer proof follows (8), with
+the Bergman-kernel inputs \cite{MM15,DLM06} (see also \cite[Theorems~4.1.24 and 4.2.1]{MM07}). The facts used about the real structure
+(reality of the kernel in real frames, parallel real unit frames, total geodesy of $\mathbb RX$) are standard. The optimality statement
+is new as far as we can tell outside Kostlan's ensemble; its mechanism is that of the odd-degree statement of (8).
 ```
 
 ## 17. Numerics [numerical]
@@ -1005,7 +1178,11 @@ on a grid of $\mathbb RP^1$ of angular mesh about $\pi/(60\sqrt d)$. Prediction 
 
 Run 1 (`toric_cp1_out.txt`, 2000 samples): ratio $\mathbb EN_d/\text{prediction}$ at $d=64,256,1024$: $b=0$: $1.0040,\,0.9955,\,1.0025$;
 $b=0.5$ ($\operatorname{length}_{\mathbf g}=3.0893$): $0.9951,\,0.9972,\,1.0012$; $b=-0.6$ ($3.0638$): $1.0080,\,1.0033,\,1.0029$. (Grid: $60\sqrt d+400$
-points in the angle $\theta$ of $[\cos\theta:\sin\theta]\in\mathbb RP^1$.)
+points in the angle $\theta$ of $[\cos\theta:\sin\theta]\in\mathbb RP^1$.) `toric_cp1_out.txt` was written at 06:57 PT by an earlier version of
+`toric_cp1.py`, which had no column `tail0.9` (8 columns); the script was then extended, at 07:07 PT, before run 2. For version 2, run 1 was
+repeated with the current script and the same seed at 08:36 PT (`OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 MKL_NUM_THREADS=2 nice -n 10 python3
+toric_cp1.py 2000 0.0,0.5,-0.6 64,256,1024 toric_cp1_out_rerun.txt`, 9 s): `toric_cp1_out_rerun.txt` reproduces every column of
+`toric_cp1_out.txt` exactly and adds `tail0.9`.
 
 Run 2 (`toric_cp1_out2.txt`, 4000 samples, $b=\pm0.9$, $\operatorname{length}_{\mathbf g}=2.9305$ for both, 6.7% below the Fubini–Study value $\pi$):
 
@@ -1021,12 +1198,21 @@ Run 2 (`toric_cp1_out2.txt`, 4000 samples, $b=\pm0.9$, $\operatorname{length}_{\
 | −0.9 | 4096 | 59.716 | 59.700 | 1.0003 | 0.0115 |
 
 The means match the metric-dependent constant $\pi^{-1}\operatorname{length}_{\mathbf g}$ to within sampling error (standard error of the ratio about
-$0.004$ at $d=64$ and $0.0016$ at $d=4096$), and distinguish it from the Fubini–Study constant (off by 6.7%, about 40 standard errors at $d=4096$). The empirical lower tail at $\varepsilon=0.2$ decays roughly like
-$e^{-0.04\sqrt d}$ between $d=256$ and $d=4096$. This is consistent with Corollary 14.1 but, at these sizes, also with the Gaussian approximation;
-it is not evidence for the value of $c$.
+$0.004$ at $d=64$ and $0.0016$ at $d=4096$), and distinguish it from the Fubini–Study constant (off by 6.7%, about 40 standard errors at $d=4096$). The empirical lower tail at $\varepsilon=0.2$ decays from
+$0.0853$ and $0.0762$ at $d=256$ to $0.0125$ and $0.0115$ at $d=4096$ ($b=0.9$ and $b=-0.9$), roughly like $e^{-0.04\sqrt d}$; the audit's
+independent run gives $0.080$ and $0.0855$ at $d=256$ and $0.0150$ and $0.0152$ at $d=4096$, roughly $e^{-0.035\sqrt d}$ (`audit_hostile_A.md`,
+§5.1). The value at $d=64$ is a parity artefact and not part of the decay: for even $d$ the count $N_d$ is even, and at $d=64$ the threshold
+$0.8\,\mathbb EN_{64}$ ($0.8$ times the empirical mean: $6.03$ and $6.01$) lies just above $6$, so the event is $\{N_{64}\le6\}$, which contains the
+value $6$, within one standard deviation of the mean; with the threshold just below $6$ the audit found $0.10$ instead of $0.41$ (its F6(b)).
+For the same reason the columns `tail0.9` and `tail0.8` coincide at $d=64$ in every run: $0.9\,\mathbb EN_{64}$ also lies between $6$ and $8$.
+This is consistent with Corollary 14.1 but, at these sizes, also with the Gaussian approximation; it is not evidence for the value of $c$.
 
 **17.2 Sign of the even-degree covariance (§14.3).** `code_A/pitt_sign.py`, same toric family, $d\in\{8,16,32,64\}$, $b\in\{0,0.5,0.9,-0.9\}$, on a
 $181\times721$ grid of pairs of points of $\mathbb RP^1$ (`pitt_sign_out.txt`). The minimum of the normalised covariance is either positive or
 of size $<10^{-15}$ with $|K|/\sum|\text{terms}|<10^{-15}$ at the minimiser, i.e. zero up to rounding (for $b=0$ the exact minimum is $0$, attained at
 orthogonal points). So no negative covariance was found for this family. This does not contradict Lemma 14.2, whose metrics depend on $d$ and are not
-toric.
+toric. The audit confirmed the absence of a negative covariance in 60-digit arithmetic (`audit_hostile_A.md`, §5.2): in real frames the
+even-degree covariance is a positive factor times $P(xy)$ with $P(t)=\sum_kt^k/\|z^k\|^2$, and the minimum of $P(t)/\sum_k|t|^k/\|z^k\|^2$ over
+$t<0$ is positive for every tested $b\ne0$ and $d\le64$, down to $6.8\cdot10^{-28}$ for $b=\pm0.9$ at $d=64$. The margin decays like $e^{-cd}$, so
+double precision cannot decide the sign beyond $d\approx32$; for $d=64$ the conclusion rests on the audit's computation. It plays no role in the
+proofs.

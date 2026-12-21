@@ -251,7 +251,11 @@ Status at 2026-12-21 02:58 PT:
         ((CM) for ∫sup_{|y|≤1}|q(x+y)|dx < ∞ and for amalgam densities; (CM) ⇒ bounded density), Theorem 3 (Kostlan, every m ≥ 1,
         every level, every open U), Remark 7.4 (BMW limit fields, α < 1), Theorem 4 (converse; (b) conditional on Kac–Rice).
         Verdicts: items (1), (8), (11) reproved (lower tails only), none known, none wrong; credit lines to name the NS09 route.
-        Hostile audit A (bc-23ee4aad, due 10:20 PT) and blind A (level 1, Z1–Z7; bc-c433fae5, due 10:45 PT) launched 08:15 PT;
+        Hostile audit A (bc-23ee4aad, due 10:20 PT) and blind A (level 1, Z1–Z7; bc-c433fae5, due 10:45 PT) launched 08:15 PT.
+        Hostile audit A DONE 08:54 PT (md5 4bac531a…, 753 lines): VALID WITH FIXES (F1 Lemma K volume bound for s ≤ π/2, F2 domains
+        vs components for BMW, F3 ν(ℓ) ∈ [0, ∞] under weaker hypotheses, F4 Theorem 4(a) constants, F5 Kac–Rice step of 4(b) (then
+        [proved]), F6 drop "no decay of correlations", F7 Lemma K is standard, F8 sheet text, F9 Remark 7.5). Items (1), (8), (11)
+        keep "new as far as we can tell". Version 2 requested 08:59 PT; open: blind A, version 2, verdict;
       - rank 3, N095(b): upper tail at speed L and large components at speed L^2 (m = 2) or L^{m/(m−1)} (m ≥ 3) for the
         trigonometric ensembles (bc-d873605b, `targets/trig-upper-tail/`, due 10:00 PT): constructor A DONE 06:20 PT (md5
         9e7f096c…, 409 lines), PROVED — Theorem A (speed L, every m ≥ 2, cube and ball), Theorem B (N^{≥δ}, speed L^{m/(m−1)}); B⁺
@@ -290,7 +294,10 @@ Status at 2026-12-21 02:58 PT:
     candidates, not five; the long-range lower-tail speed is deferred until `ns09-lower-tail` reports. Constructors launched 07:59 PT,
     due about 11:15 PT:
       - rank 1, N092 (red → half) and N095(b): law of large numbers and lower tail e^{−cn} for the n-th cluster of −Δ+V on S², every
-        smooth V; stretch: the upper tail (bc-34c8adcb, `targets/potential-clusters/`);
+        smooth V; stretch: the upper tail (bc-34c8adcb, `targets/potential-clusters/`). Constructor A DONE 08:55 PT (md5
+        17b46b24…, 1067 lines), PROVED for (a) the law of large numbers in mean, (b) the lower tail e^{−cn}, and nodal domains;
+        (c) the upper tail failed (conditional on a missing lemma). Hostile audit A bc-8929971a and blind A (level 1, claims P1–P7)
+        bc-38f772df launched 08:59 PT;
       - rank 2, N094: Var N(f_T) ≥ cT^m for band-limited ensembles (α < 1) of −Δ_g+V on every closed manifold, m ≥ 2, and nodal
         domains, via Theorem C of `trig-variance-lower` (bc-cbfe66ff, `targets/bandlimited-variance/`). Constructor A DONE 08:45 PT
         (md5 54d47c94…, 747 lines), PROVED — Theorem 2(a) Var N ≥ cT^m (every (M, g, V), α ∈ [0, 1), m ≥ 2; spectral input only
@@ -307,6 +314,10 @@ Status at 2026-12-21 02:58 PT:
         bc-56dfc015 launched 08:53 PT.
       - rank 4 (deferred, launched 08:15 PT after the credit check reported), N095: lower-tail speed R^{2β−m} for long-range
         q*W, m/2 < β ≤ m, matching Proposition D up to a logarithm (bc-7fb583b9, `targets/longrange-lower-tail/`, due 10:45 PT).
+        Constructor A DONE 08:52 PT (md5 2069a995…, 843 lines), PROVED: speed exactly R^{2β−m} (β < m) and R^m/log²R (β = m) at
+        every level, upper bound for the whole class, converse with no logarithm when q ≥ a(1 + |x|)^{−β}; spectral densities; the
+        event {N = 0} open within one log. Hostile audit A bc-05f985ee and blind A (level 1, claims Q1–Q8) bc-42464854 launched
+        08:59 PT.
     N092 literature second check (bc-090bf2ba, writes `catalog/recheck/second_check_N092.md`, due 09:45 PT): the planner's note that
     Sarnak–Wigman (1.4) already gives the in-probability law for long windows on (S², g); the sheet changes only after this check.
     DONE 08:45 PT (md5 5c11a484…, 299 lines): CONFIRMED, keep UNCLEAR (long windows known in probability and in mean; unit windows
@@ -338,7 +349,8 @@ Status at 2026-12-21 02:58 PT:
       (own proofs; L1 by the NS09 route directly), L6 VALID as far as a search can tell. Hostile audit A DONE 08:27 PT (md5
       74211962…, 588 lines): VALID WITH FIXES (F1 a false variance constant, F2 a strict inequality in a cited hypothesis, F3 double-cover
       form in the item, F4 the mean is NS16 Thm 3, F5 NS09 credit, F6 numerics record). VERIFIED 08:31 PT → N095 sheet item (15) (commit
-      f53436eb). Open: constructor version 2 (F1, F2, F6; F3–F5 in its text) and the auditor's confirmation; O1 (credit of (8)) waits for
+      f53436eb). Constructor version 2 DONE 08:53 PT (md5 2b7b111c…, 1218 lines; statements unchanged except Corollaries 7.1′(b), 7.3;
+      new §12.5′ with the NS09 proof); confirmation requested from bc-520cc4d7 at 08:59 PT. O1 (credit of (8)) waits for
       ns09-lower-tail;
     - rank 4, N196 flat mapping tori Z^n ⋊_ρ Z with ρ of finite order and det(I−ρ) odd (bc-4fcf4f7a, `targets/fiid-mapping-tori/`,
       due 10:30 PT): constructor A DONE 07:25 PT (md5 75265e9d…, 768 lines), COMPLETE — Theorem 1 (a with h(a) = ±1 and an even

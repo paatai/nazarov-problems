@@ -120,3 +120,19 @@ of the credit check `ns09-lower-tail` (hostile audit bc-23ee4aad and blind bc-c4
 
 **Open:** constructor version 2 with F1, F2 and F6, and F3–F5 in its own text, with §16 replaced by a quotation of the recorded sheet
 text; to be confirmed by the auditor.
+
+## Constructor version 2 (bc-fed0662f; saved 2026-12-21 08:53 PT)
+`constructor_A.md` rewritten in place (md5 2b7b111c…, 1218 lines; v1 was c51623ec…, 1032 lines), plus
+`code_A/toric_cp1_out_rerun.txt`. Every change is listed with its location in its §0.5:
+- F1: Corollary 7.1′(b) now reads Var ∂^α f ≤ 16 (Bargmann–Fock value ∏(2α_i − 1)!! ≤ 15), with a proof and the list of later uses;
+  Corollary 7.3 becomes ≤ 32 + 2C_A. F2: (K1) quotes (0.6) as a strict inequality, with ε = π.
+- F3: the double-cover form and item (8) are stated as the audit asks. F4: the mean is credited to NS16 Theorem 3, Ancona's
+  habilitation Theorem 1.5.3, and GW16 Theorem 1.1 (Letendre 2016) for m = 1.
+- F5: a new §12.5′ gives the shorter NS09 lower-deviation proof (with Lemma 12.6′, a sub-mean-value inequality at scale d^{−1/2});
+  "no new probabilistic method" is stated; "polynomial" deviation bounds now read "faster than every power of d, but not exponential".
+- F6: the numerics record is corrected; a rerun (08:36 PT, same seed) reproduces every column.
+- O2–O5 applied; §16 now quotes the recorded sheet text, checked byte for byte against commit f53436eb.
+- Statement changes: only Corollaries 7.1′(b) and 7.3 (required by F1). Theorem A′, Corollary A″, Proposition B, Corollary 14.1 and
+  Lemma 14.2 are unchanged.
+
+**Confirmation requested 08:59 PT** from the hostile auditor (bc-520cc4d7). The recorded sheet text does not depend on it.

@@ -62,3 +62,51 @@ densities unbounded only at infinity; m = 1 when |λ_∞| ≥ πν.
 **Follow-up launched 08:15 PT:** the tenth-pass deferred rank 4, the lower-tail speed R^{2β−m} for long-range fields (upper bound
 matching Proposition D of `rm-lower-tail`), by the scale-dependent form of Theorem 1 (bc-7fb583b9, `targets/longrange-lower-tail/`,
 due about 10:45 PT). It must re-prove every step it takes from this file.
+
+## Hostile audit A (bc-23ee4aad; final 2026-12-21 08:54 PT)
+`audit_hostile_A.md` (md5 4bac531a…, 753 lines); code in `code_audit_A/` (`lemmaK_audit.py`, `cm_audit.py` and outputs). Audited
+`constructor_A.md` md5 98063993… (782 lines); the constructor's script was rerun and reproduced.
+
+**Verdict: VALID WITH FIXES.** No claim is invalid, and no gap remains once the fixes are made.
+
+**Verdicts:**
+- VALID: Lemmas 2.2–3.4; Theorem 1 (including the 3^m tile overlap, the reverse-Markov bound and that c does not depend on S);
+  Proposition 2(a)–(d) (the audit's numerics agree with (d)); Theorem 3; Lemmas 8.1–8.2; the verdicts V1, V8, V11 on items (1), (8),
+  (11) (their lower-tail inequalities are reproved completely), and the law of large numbers for cubes.
+- VALID WITH FIXES: Lemma K (F1), Remark 7.4 (F2), Theorem 4(a) (F4), Theorem 4(b) (F5; its tag can become [proved]).
+- Correctly tagged: Remark 7.3 and Theorem 4(c) (heuristic), Remark 7.5 (conditional; F9).
+
+**Required fixes:**
+- F1: in Lemma K step (iii) the volume bound (2/π)^{m−1}s^m/m holds only for s ≤ π/2 (false at s = π for m = 2); the statement of
+  Lemma K is unchanged.
+- F2: Remark 7.4 and the proposed sheet item: Beliaev–Muirhead–Wigman count nodal domains in B(R), with the domain constant. Two lines
+  are missing: N(F; B(R)) ≤ #domains (an injection into inner adjacent domains) and #domains ≤ N(F; B(R + 1)); both constants then
+  equal ν(0), and Theorem 1 gives their property (1.11) in exponential form. Written out in the audit (§2, §4.6).
+- F3: under the weaker hypotheses of §5.1 only "every κ < ν(ℓ) ∈ [0, ∞]" follows; 0 < ν(ℓ) < ∞ needs (W1)–(W3). The phrase "no kernel
+  decay at all" contradicts the decay quoted in the same sentence.
+- F4: Theorem 4(a): |λ·x| ≤ 1/4, not 1/8, and ε ∈ (0, ν) (the event is empty at ε = ν).
+- F5: the Kac–Rice step of Theorem 4(b): either C³ paths (Azaïs–Wschebor 2009, Theorem 6.2 with Proposition 6.5(a), checked against the
+  book) or C² paths with Sard for the Gauss map and a Fatou form of Kac–Rice (written out in the audit's §4.7). It must go into the
+  target file before the sheet records 4(b).
+- F6: remove "no decay of correlations" everywhere: (CM) forces a bounded spectral density, so the covariance is square integrable.
+  Say "no mixing, no finite-range approximation, no rate of decay".
+- F7: Lemma K is the standard mean-value inequality at scale n^{−1/2} (as in Gayet–Welschinger); drop it from the novelty list.
+- F8: sheet text: ν(ℓ) ∈ [0, ∞] and κ < ν(ℓ), with c = c(κ, ℓ, F) independent of S and R_0 = R_0(κ, ℓ, F, S); define N(f_n − ℓ; U)
+  and n_0; Theorem 4(b) as in F5.
+- F9: the last sentence of Remark 7.5 ("on S^d and T^d both inputs are classical") is unsupported; cite exact statements or delete it.
+
+Optional remarks R1–R11 (constant slips and citations). R9 confirms the scale-dependent form of Theorem 1, Remark (b) (used by
+`longrange-lower-tail`), provided the per-tile mean bound is uniform over tiles.
+
+**Literature and credit (audit):**
+- KNOWN: the lower-deviation step with an exceptional set for eigenfunction ensembles (NS09 §4, Sodin's notes Lemma 15, Rozenshein,
+  Lakshmi Priya); m = 1 under a bounded continuous spectral density (BDFZ20 Proposition 1.3); Lemma K in substance.
+- NEW AS FAR AS WE CAN TELL: Theorem 1 without an exceptional set for fields that are not eigenfunction fields, m ≥ 2, every level (a
+  routine adaptation with no new method, already in the record of item (13)); Theorem 3 at ℓ ≠ 0 or U ≠ 𝕊^m; Remark 7.4 (BMW state it
+  as not known and conjecture it); Theorem 4(b).
+- Items (1), (8) and (11) keep "new as far as we can tell"; replacement credit lines and sheet items are in the audit's §7.
+- Limitation: no forward-citation screen (rate-limited); 24 arXiv-API queries and source reading.
+
+**Version 2 requested 08:59 PT** from the constructor (bc-eef35e70): F1–F9 and the accepted remarks. **Open:** blind reconstruction A
+(bc-c433fae5); constructor version 2; then the coordinator verdict and the credit changes to items (1), (8), (11) and (15) (the
+latter is the open point O1 of `kodaira-lower-tail`).

@@ -1,0 +1,393 @@
+RESULTS: spectral clusters of P_V = -Delta + V on the round sphere S^2 (numerical evidence only)
+====================================================================================================
+Code: cluster_numerics.py (this directory). Python 3.12.3, numpy 2.5.5, scipy 1.18.1.
+Potentials: V0 = 0;  V1 = 4x + 3yz - 2z^2 (degree 2);  V2 = 6(x^2 y - z^3) + 3xz (degree 3).
+            ||V1||_inf = 4.2299, ||V2||_inf = 6.2456 (max over a 2000 x 4000 grid).
+Galerkin: real orthonormal Y_{l,m}, l <= K = n+14 (dim (K+1)^2); M_V by Gauss-Legendre in t = cos(theta)
+  (K+deg V+2 nodes) x uniform phi (2K+deg V+2 points), exact for these polynomial integrands; dense
+  symmetric eigensolver (LAPACK evr) for all eigenpairs in [(n-1)n - n, (n+1)(n+2) + n].
+Nodal counts: f = sum_j xi_j psi_j, xi_j iid N(0,1), (psi_j) orthonormal eigenbasis of the computed H_n^V;
+  grid theta_i = (i+1/2)pi/(12n), phi_j = 2 pi j/(24n) (Legendre table + FFT in phi); sign components
+  with 4-connectivity, periodic in phi, same-sign labels of the first/last row merged; N = #components - 1.
+  Random seeds: numpy default_rng([20261221, pot_id, n]); the spec samples (C3) are exactly the first S
+  samples of the extended runs (C4-C6), checked on the raw counts.
+
+COMMANDS (all run as: nice -n 10 python3 cluster_numerics.py <options>, after
+  export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 MKL_NUM_THREADS=2; run in a scratch directory
+  holding an identical copy of the script). Start/end times are US Pacific (PT), Dec 21 2026.
+ [C1] --task checks
+       start 08:35:21 AM PT, end 08:35:26 AM PT, wall 0m5.440s
+ [C2] --task galerkin --ns 10,20,30,40,50,60,80 --pots V1,V2
+       start 08:35:26 AM PT, end 08:37:40 AM PT, wall 2m13.851s
+ [C3] --task nodal --ns 20,30,40,60 --pots V0,V1,V2 --nconv 10 --rawout raw_counts_final.txt
+       start 08:37:40 AM PT, end 08:38:12 AM PT, wall 0m32.141s
+ [C4] --task nodal --ns 20,30,40 --pots V0,V1,V2 --S 1000 --nconv 20 --decider --rawout raw_counts_ext.txt
+       start 08:30:57 AM PT, end 08:31:56 AM PT, wall 0m59.041s
+ [C5] --task nodal --ns 60 --pots V0,V1,V2 --S 400 --nconv 20 --decider --rawout raw_counts_ext.txt
+       start 08:31:56 AM PT, end 08:32:45 AM PT, wall 0m49.759s
+ [C6] --task nodal --ns 80 --pots V0,V1,V2 --S 200 --nconv 20 --decider --rawout raw_counts_ext.txt
+       start 08:32:45 AM PT, end 08:34:26 AM PT, wall 1m40.792s
+ [C7] --task nodal --ns 100 --pots V0 --S 200 --nconv 20 --decider --rawout raw_counts_ext.txt
+       start 08:38:12 AM PT, end 08:38:34 AM PT, wall 0m21.829s
+ [C8] --task nodal --ns 40,60 --pots V0,V1,V2 --S 10 --nconv 10 --decider --convmult 48,96
+       start 08:38:34 AM PT, end 08:39:12 AM PT, wall 0m37.856s
+ [C9] --task fit --logs log_nodal_ext1.txt,log_nodal_ext2.txt,log_nodal_ext3.txt,log_nodal_ext4.txt --fitnmin 20,30,40
+       start 08:39:34 AM PT, wall 0m0.313s
+ (The fit task C9 was added to the script after C1-C8 had run; all other code paths are unchanged.
+  C1-C3 were re-runs of earlier identical runs and reproduced them exactly up to timing columns.)
+
+0. SANITY CHECKS [C1]
+----------------------------------------------------------------------------------------------------
+ orthonormality on quadrature grid K=24 (Nt=28, Nphi=52): max|Gram_theta - I| = 3.06e-14, max|Gram_phi - I| = 3.83e-15
+ orthonormality on quadrature grid K=64 (Nt=69, Nphi=133): max|Gram_theta - I| = 3.38e-13, max|Gram_phi - I| = 9.38e-15
+ orthonormality on quadrature grid K=74 (Nt=79, Nphi=153): max|Gram_theta - I| = 8.92e-14, max|Gram_phi - I| = 1.10e-14
+ full Gram check K=20 on quadrature grid: max|B^T W B - I| = 3.07e-14
+ comparison with scipy.special.sph_harm_y, l<=74, 40 random points: max abs diff = 1.42e-14
+ gradient FD check (K=40, random coefficients): rel err theta 2.41e-10, phi 1.34e-10
+ grid synthesis (FFT) vs pointwise evaluation, K=40: max diff f 5.49e-13, f_theta 8.53e-12, f_phi/sin 8.95e-12 (scale 43.9)
+ quadrature exactness V1, K=30: max|M(min nodes) - M(min nodes + 12)| = 1.30e-13;  symmetric: 1.7e-16
+ quadrature exactness V2, K=30: max|M(min nodes) - M(min nodes + 12)| = 2.68e-13;  symmetric: 4.4e-16
+ truncation test V1 n=10: K=n+14 vs K=n+22: max|d lambda| = 2.84e-13, max sine between cluster spaces = 1.50e-14
+ truncation test V1 n=20: K=n+14 vs K=n+22: max|d lambda| = 5.68e-13, max sine between cluster spaces = 1.71e-14
+ truncation test V1 n=30: K=n+14 vs K=n+22: max|d lambda| = 5.68e-13, max sine between cluster spaces = 2.26e-14
+ truncation test V2 n=10: K=n+14 vs K=n+22: max|d lambda| = 2.84e-13, max sine between cluster spaces = 7.22e-13
+ truncation test V2 n=20: K=n+14 vs K=n+22: max|d lambda| = 3.41e-13, max sine between cluster spaces = 5.46e-14
+ truncation test V2 n=30: K=n+14 vs K=n+22: max|d lambda| = 5.68e-13, max sine between cluster spaces = 2.24e-14
+ nodal counter test: P_20(x.e), e generic: N = 20 (direct), 20 (synthesized), expected 20; max|synth - direct| = 7.0e-14
+ nodal counter test: P_40(x.e), e generic: N = 40 (direct), 40 (synthesized), expected 40; max|synth - direct| = 2.2e-13
+
+1. CLUSTER WINDOW CHECK [C2]
+----------------------------------------------------------------------------------------------------
+ spread = max_j |lambda_j - n(n+1)| over the 2n+1 eigenvalues in [n(n+1)-n, n(n+1)+n]; mu_j = eigenvalues of
+ Pi_n V Pi_n (first-order prediction), both sorted; gap_below/above = distance to the clusters n-1 / n+1.
+ ||V||_inf (grid 2000x4000): V1: 4.2299, V2: 6.2456
+TABLE G1: cluster window check (Galerkin, K = n+14)
+ V    n    K   dim  #in-window  2n+1  spread=max|lam-n(n+1)|  ||V||inf  max|eig(Pi_n V Pi_n)|  n*max|lam_j-n(n+1)-mu_j|  gap_below  gap_above  #clus(n-1)/(2n-1)  #clus(n+1)/(2n+3)  t_eig[s]
+ V1   10   24   625       21      21        1.31497           4.2299        1.32989                 0.1865         18.417    20.399      19/19               23/23           0.0
+ V2   10   24   625       21      21        0.66723           6.2456        0.65839                 0.0950         18.693    20.677      19/19               23/23           0.0
+ V1   20   34  1225       41      41        1.35785           4.2299        1.36244                 0.1032         38.314    40.308      39/39               43/43           0.1
+ V2   20   34  1225       41      41        0.70336           6.2456        0.70082                 0.0507         38.601    40.596      39/39               43/43           0.1
+ V1   30   44  2025       61      61        1.37248           4.2299        1.37466                 0.0713         58.276    60.274      59/59               63/63           0.4
+ V2   30   44  2025       61      61        0.71758           6.2456        0.71640                 0.0354         58.568    60.566      59/59               63/63           0.4
+ V1   40   54  3025       81      81        1.37978           4.2299        1.38105                 0.0543         78.257    80.255      79/79               83/83           1.3
+ V2   40   54  3025       81      81        0.72516           6.2456        0.72448                 0.0272         78.552    80.550      79/79               83/83           1.3
+ V1   50   64  4225      101     101        1.38414           4.2299        1.38497                 0.0450         98.245   100.244      99/99              103/103          3.3
+ V2   50   64  4225      101     101        0.72987           6.2456        0.72943                 0.0221         98.542   100.541      99/99              103/103          3.2
+ V1   60   74  5625      121     121        1.38704           4.2299        1.38763                 0.0384        118.237   120.237     119/119             123/123          7.5
+ V2   60   74  5625      121     121        0.73308           6.2456        0.73277                 0.0186        118.535   120.534     119/119             123/123          7.0
+ V1   80   94  9025      161     161        1.39066           4.2299        1.39099                 0.0297        158.227   160.227     159/159             163/163         33.5
+ V2   80   94  9025      161     161        0.73717           6.2456        0.73700                 0.0141        158.526   160.526     159/159             163/163         29.5
+
+2a. PRINCIPAL ANGLES [C2]
+----------------------------------------------------------------------------------------------------
+ max sine = ||(I - Pi_n^0) U|| (U: cluster eigenvectors); cosine-based = sqrt(1 - s_min^2), s = singular
+ values of the degree-n block of U. Equal to ||Pi_n^V - Pi_n^0|| since dim H_n^V = dim H_n.
+TABLE G2: ||Pi^V - Pi^0|| = max sine of principal angles between H_n^V and H_n
+ V    n   max sine   n*max sine   (cosine-based)  ||V||inf
+ V1   10  0.136040   1.36040      0.136040      4.2299
+ V2   10  0.160191   1.60191      0.160191      6.2456
+ V1   20  0.069716   1.39433      0.069716      4.2299
+ V2   20  0.082476   1.64952      0.082476      6.2456
+ V1   30  0.046909   1.40726      0.046909      4.2299
+ V2   30  0.055689   1.67066      0.055689      6.2456
+ V1   40  0.035351   1.41404      0.035351      4.2299
+ V2   40  0.042084   1.68335      0.042084      6.2456
+ V1   50  0.028364   1.41821      0.028364      4.2299
+ V2   50  0.033835   1.69174      0.033835      6.2456
+ V1   60  0.023684   1.42104      0.023684      4.2299
+ V2   60  0.028293   1.69760      0.028293      6.2456
+ V1   80  0.017808   1.42463      0.017808      4.2299
+ V2   80  0.021314   1.70515      0.021314      6.2456
+
+2b. DEGREE PROFILE [C2]
+----------------------------------------------------------------------------------------------------
+TABLE G3: degree profile a_k = ||Pi_k Pi_n^V||, k = n+o (first line a_k, second line n*a_k, third line n^2*a_k for o != 0)
+ V    n           -6        -5        -4        -3        -2        -1        +0        +1        +2        +3        +4        +5        +6   tail(k>=n+11)
+ V1   10 a  3.16e-06  2.45e-05  3.15e-04  2.02e-03  2.37e-02  9.93e-02  9.99e-01  9.16e-02  1.88e-02  1.16e-03  1.63e-04  7.42e-06  8.81e-07   2.4e-13
+ V1   10 na    0.000     0.000     0.003     0.020     0.237     0.993     9.989     0.916     0.188     0.012     0.002     0.000     0.000
+ V1   10 n2a     0.00      0.00      0.03      0.20      2.37      9.93         -      9.16      1.88      0.12      0.02      0.00      0.00
+ V2   10 a  1.55e-04  3.38e-04  1.76e-03  1.60e-02  2.15e-02  1.17e-01  9.99e-01  1.06e-01  1.79e-02  1.20e-02  1.04e-03  1.71e-04  6.41e-05   2.2e-09
+ V2   10 na    0.002     0.003     0.018     0.160     0.215     1.169     9.991     1.064     0.179     0.120     0.010     0.002     0.001
+ V2   10 n2a     0.02      0.03      0.18      1.60      2.15     11.69         -     10.64      1.79      1.20      0.10      0.02      0.01
+ V1   20 a  2.87e-07  2.43e-06  6.82e-05  4.71e-04  1.14e-02  4.99e-02  1.00e+00  4.79e-02  1.03e-02  3.53e-04  5.04e-05  1.31e-06  1.58e-07   9.5e-15
+ V1   20 na    0.000     0.000     0.001     0.009     0.228     0.998    19.996     0.957     0.205     0.007     0.001     0.000     0.000
+ V1   20 n2a     0.00      0.00      0.03      0.19      4.55     19.96         -     19.14      4.10      0.14      0.02      0.00      0.00
+ V2   20 a  3.07e-05  7.32e-05  4.01e-04  7.53e-03  9.92e-03  5.89e-02  1.00e+00  5.62e-02  9.01e-03  6.51e-03  3.08e-04  5.15e-05  1.99e-05   2.6e-10
+ V2   20 na    0.001     0.001     0.008     0.151     0.198     1.179    19.996     1.124     0.180     0.130     0.006     0.001     0.000
+ V2   20 n2a     0.01      0.03      0.16      3.01      3.97     23.57         -     22.47      3.60      2.60      0.12      0.02      0.01
+ V1   30 a  7.94e-08  6.68e-07  2.95e-05  2.04e-04  7.55e-03  3.33e-02  1.00e+00  3.24e-02  7.05e-03  1.68e-04  2.41e-05  4.38e-07  5.34e-08   1.3e-15
+ V1   30 na    0.000     0.000     0.001     0.006     0.226     0.999    29.997     0.971     0.212     0.005     0.001     0.000     0.000
+ V1   30 n2a     0.00      0.00      0.03      0.18      6.79     29.98         -     29.14      6.35      0.15      0.02      0.00      0.00
+ V2   30 a  1.29e-05  3.12e-05  1.74e-04  4.95e-03  6.44e-03  3.95e-02  1.00e+00  3.83e-02  6.03e-03  4.49e-03  1.46e-04  2.46e-05  9.67e-06   6.6e-11
+ V2   30 na    0.000     0.001     0.005     0.149     0.193     1.185    29.998     1.148     0.181     0.135     0.004     0.001     0.000
+ V2   30 n2a     0.01      0.03      0.16      4.46      5.80     35.56         -     34.44      5.43      4.05      0.13      0.02      0.01
+ V1   40 a  3.25e-08  2.71e-07  1.64e-05  1.14e-04  5.65e-03  2.50e-02  1.00e+00  2.45e-02  5.37e-03  9.80e-05  1.41e-05  1.97e-07  2.41e-08   1.0e-15
+ V1   40 na    0.000     0.000     0.001     0.005     0.226     1.000    39.998     0.979     0.215     0.004     0.001     0.000     0.000
+ V1   40 n2a     0.00      0.00      0.03      0.18      9.04     39.99         -     39.14      8.60      0.16      0.02      0.00      0.00
+ V2   40 a  7.10e-06  1.72e-05  9.69e-05  3.70e-03  4.78e-03  2.97e-02  1.00e+00  2.90e-02  4.55e-03  3.44e-03  8.47e-05  1.44e-05  5.71e-06   2.4e-11
+ V2   40 na    0.000     0.001     0.004     0.148     0.191     1.190    39.999     1.161     0.182     0.137     0.003     0.001     0.000
+ V2   40 n2a     0.01      0.03      0.16      5.92      7.64     47.60         -     46.46      7.27      5.50      0.14      0.02      0.01
+ V1   50 a  1.63e-08  1.36e-07  1.04e-05  7.22e-05  4.52e-03  2.00e-02  1.00e+00  1.97e-02  4.34e-03  6.41e-05  9.24e-06  1.05e-07  1.29e-08   1.5e-15
+ V1   50 na    0.000     0.000     0.001     0.004     0.226     1.000    49.999     0.983     0.217     0.003     0.000     0.000     0.000
+ V1   50 n2a     0.00      0.00      0.03      0.18     11.29     50.00         -     49.14     10.85      0.16      0.02      0.00      0.00
+ V2   50 a  4.49e-06  1.09e-05  6.16e-05  2.95e-03  3.80e-03  2.39e-02  1.00e+00  2.34e-02  3.65e-03  2.78e-03  5.53e-05  9.43e-06  3.77e-06   1.1e-11
+ V2   50 na    0.000     0.001     0.003     0.148     0.190     1.193    49.999     1.170     0.183     0.139     0.003     0.000     0.000
+ V2   50 n2a     0.01      0.03      0.15      7.38      9.49     59.64         -     58.49      9.13      6.96      0.14      0.02      0.01
+ V1   60 a  9.34e-09  7.72e-08  7.20e-06  4.99e-05  3.76e-03  1.67e-02  1.00e+00  1.64e-02  3.64e-03  4.52e-05  6.51e-06  6.23e-08  7.66e-09   1.3e-15
+ V1   60 na    0.000     0.000     0.000     0.003     0.226     1.000    59.999     0.986     0.218     0.003     0.000     0.000     0.000
+ V1   60 n2a     0.00      0.00      0.03      0.18     13.55     60.00         -     59.15     13.10      0.16      0.02      0.00      0.00
+ V2   60 a  3.09e-06  7.52e-06  4.26e-05  2.46e-03  3.15e-03  1.99e-02  1.00e+00  1.96e-02  3.05e-03  2.34e-03  3.90e-05  6.66e-06  2.67e-06   5.4e-12
+ V2   60 na    0.000     0.000     0.003     0.147     0.189     1.195    59.999     1.175     0.183     0.140     0.002     0.000     0.000
+ V2   60 n2a     0.01      0.03      0.15      8.84     11.35     71.69         -     70.53     10.98      8.42      0.14      0.02      0.01
+ V1   80 a  3.88e-09  3.19e-08  4.03e-06  2.79e-05  2.82e-03  1.25e-02  1.00e+00  1.24e-02  2.75e-03  2.59e-05  3.74e-06  2.71e-08  3.34e-09   7.8e-16
+ V1   80 na    0.000     0.000     0.000     0.002     0.226     1.000    79.999     0.989     0.220     0.002     0.000     0.000     0.000
+ V1   80 n2a     0.00      0.00      0.03      0.18     18.05     80.01         -     79.15     17.60      0.17      0.02      0.00      0.00
+ V2   80 a  1.72e-06  4.19e-06  2.39e-05  1.84e-03  2.36e-03  1.50e-02  1.00e+00  1.48e-02  2.30e-03  1.77e-03  2.23e-05  3.83e-06  1.54e-06   1.8e-12
+ V2   80 na    0.000     0.000     0.002     0.147     0.188     1.197    79.999     1.183     0.184     0.142     0.002     0.000     0.000
+ V2   80 n2a     0.01      0.03      0.15     11.77     15.08     95.79         -     94.62     14.71     11.34      0.14      0.02      0.01
+
+2c. KERNEL SUP NORMS [C2]
+----------------------------------------------------------------------------------------------------
+TABLE G4: kernel sup norms. Grid: theta_i=(i+1/2)pi/(4n), phi_j=2pi j/(8n); pairs: x in 400 Fibonacci points + argmax of diag + its antipode, y in grid
+   (2n+1)/4pi is the size of Pi^0(x,x); derivative sizes for Pi^0: |grad_x Pi^0| ~ n^2/(4pi) etc.
+ (G4a: all pairs; dist = geodesic distance of the maximizing pair)
+ V    n  (2n+1)/4pi  sup|Pi^V(x,x)-(2n+1)/4pi|  sup|Pi^V-Pi^0|(x,y)  [dist at sup]  sup|grad_x(Pi^V-Pi^0)|/n  sup||grad_x grad_y(Pi^V-Pi^0)||/n^2   t[s]
+ V1   10    1.671            2.361e-04                0.38080          2.981              0.33371                    0.29485       0.1
+ V2   10    1.671            4.275e-04                0.37745          2.954              0.34273                    0.31098       0.1
+ V1   20    3.263            3.119e-05                0.37458          3.054              0.32602                    0.27876       0.6
+ V2   20    3.263            5.606e-05                0.37606          3.054              0.33343                    0.29699       0.5
+ V1   30    4.854            9.447e-06                0.37317          3.082              0.32274                    0.27272       1.0
+ V2   30    4.854            1.703e-05                0.37592          3.077              0.33082                    0.29221       1.0
+ V1   40    6.446            4.031e-06                0.37267          3.097              0.32183                    0.27030       1.8
+ V2   40    6.446            7.267e-06                0.37562          3.096              0.33246                    0.29031       1.9
+ V1   50    8.037            2.079e-06                0.37236          3.105              0.32133                    0.26835       3.1
+ V2   50    8.037            3.749e-06                0.37495          3.107              0.33030                    0.28677       3.2
+ V1   60    9.629            1.209e-06                0.37222          3.112              0.32055                    0.26773       4.8
+ V2   60    9.629            2.180e-06                0.37523          3.111              0.33052                    0.28840       5.1
+ V1   80   12.812            5.130e-07                0.37011          3.120              0.32004                    0.26619       9.9
+ V2   80   12.812            9.254e-07                0.37379          3.119              0.33049                    0.28431      10.2
+ (G4b: pairs with dist(x,y) <= pi/2 only, and diagonal derivative quantities)
+ V    n  sup_{d<=pi/2}|Pi^V-Pi^0|  sup_{d<=pi/2}|grad_x diff|/n  sup_{d<=pi/2}||grad_x grad_y diff||/n^2  sup_x|grad_x Pi^V(x,y)|_{y=x}|/n  sup_x||grad_x grad_y Pi^V(x,x) - c_n I||/n^2
+ V1   10          0.13126                    0.14006                        0.14161                      2.876e-05                          4.131e-02
+ V2   10          0.14246                    0.15778                        0.15549                      7.106e-05                          5.167e-02
+ V1   20          0.09602                    0.10022                        0.10029                      1.846e-06                          2.018e-02
+ V2   20          0.10552                    0.11027                        0.10989                      4.683e-06                          2.524e-02
+ V1   30          0.07939                    0.08203                        0.08187                      3.706e-07                          1.335e-02
+ V2   30          0.08652                    0.09023                        0.08952                      9.461e-07                          1.669e-02
+ V1   40          0.06928                    0.07110                        0.07088                      1.184e-07                          9.971e-03
+ V2   40          0.07563                    0.07808                        0.07754                      3.029e-07                          1.247e-02
+ V1   50          0.06224                    0.06345                        0.06343                      4.878e-08                          7.958e-03
+ V2   50          0.06827                    0.06970                        0.06956                      1.249e-07                          9.948e-03
+ V1   60          0.05698                    0.05782                        0.05790                      2.363e-08                          6.621e-03
+ V2   60          0.06268                    0.06371                        0.06365                      6.054e-08                          8.276e-03
+ V1   80          0.04948                    0.04995                        0.05009                      7.516e-09                          4.955e-03
+ V2   80          0.05442                    0.05508                        0.05508                      1.927e-08                          6.195e-03
+   c_n = (2n+1) n(n+1)/(8 pi) = grad_x grad_y Pi^0(x,x) coefficient (Pi^0 has these diagonal quantities = 0 exactly; V0 columns of the run log check this numerically).
+ Consistency checks per case (from the run log): V0 diagonal check max|sum_m Y_nm(x)^2 - (2n+1)/4pi|,
+ V0 mixed-Hessian check, and addition theorem max|sum_m Y_nm(x)Y_nm(y) - (2n+1)/(4pi) P_n(x.y)|:
+   V1 n=10   diag 7.1e-15, hessian 4.0e-14, addition theorem 3.5e-14
+   V2 n=10   diag 7.1e-15, hessian 4.0e-14, addition theorem 3.5e-14
+   V1 n=20   diag 3.8e-14, hessian 3.3e-13, addition theorem 2.7e-13
+   V2 n=20   diag 3.8e-14, hessian 3.3e-13, addition theorem 2.7e-13
+   V1 n=30   diag 6.7e-14, hessian 9.6e-13, addition theorem 6.7e-13
+   V2 n=30   diag 6.7e-14, hessian 9.6e-13, addition theorem 6.7e-13
+   V1 n=40   diag 2.5e-13, hessian 6.5e-13, addition theorem 1.4e-12
+   V2 n=40   diag 2.5e-13, hessian 6.5e-13, addition theorem 1.4e-12
+   V1 n=50   diag 4.1e-13, hessian 7.8e-12, addition theorem 2.0e-12
+   V2 n=50   diag 4.1e-13, hessian 7.8e-12, addition theorem 2.0e-12
+   V1 n=60   diag 1.2e-12, hessian 1.1e-11, addition theorem 3.6e-12
+   V2 n=60   diag 1.2e-12, hessian 1.1e-11, addition theorem 3.6e-12
+   V1 n=80   diag 1.3e-12, hessian 4.0e-12, addition theorem 6.7e-12
+   V2 n=80   diag 1.3e-12, hessian 4.0e-12, addition theorem 6.7e-12
+
+3. NODAL COUNTS
+----------------------------------------------------------------------------------------------------
+3.1 Requested runs [C3]: S = 200 (n <= 30), 100 (n = 40), 50 (n = 60); grid 12n x 24n; 4-connectivity.
+TABLE N1: nodal component counts N(f_n^V) (grid 12n x 24n, 4-connectivity, periodic in phi, polar rows merged)
+ V    n    S   mean N/n^2   sd N/n^2   stderr    frac(N/n^2 < 0.8*mean_V0)   min N/n^2   median   max N/n^2   mean N/(n(n+1))  t[s]  #eig in window
+ V0   20  200   0.06598    0.01747   0.00124        0.230                  0.02500   0.06500   0.12500      0.06283        0.4   41
+ V1   20  200   0.06907    0.01722   0.00122        0.165                  0.02000   0.07000   0.12000      0.06579        0.4   41
+ V2   20  200   0.07093    0.01783   0.00126        0.155                  0.03250   0.07000   0.12000      0.06755        0.4   41
+ V0   30  200   0.06518    0.01158   0.00082        0.145                  0.04000   0.06667   0.09556      0.06308        0.8   61
+ V1   30  200   0.06568    0.01127   0.00080        0.110                  0.04000   0.06500   0.09111      0.06356        0.9   61
+ V2   30  200   0.06626    0.01157   0.00082        0.090                  0.03222   0.06556   0.09556      0.06412        0.9   61
+ V0   40  100   0.06459    0.00862   0.00086        0.060                  0.04125   0.06438   0.08500      0.06302        0.7   81
+ V1   40  100   0.06406    0.00791   0.00079        0.050                  0.04250   0.06375   0.09062      0.06250        0.8   81
+ V2   40  100   0.06397    0.00836   0.00084        0.060                  0.04312   0.06406   0.09187      0.06241        0.8   81
+ V0   60   50   0.06076    0.00571   0.00081        0.000                  0.04944   0.06111   0.07389      0.05977        0.9   121
+ V1   60   50   0.06156    0.00479   0.00068        0.000                  0.05139   0.06153   0.07194      0.06055        0.9   121
+ V2   60   50   0.06074    0.00578   0.00082        0.020                  0.04250   0.06083   0.07278      0.05974        0.9   121
+
+TABLE N2: grid convergence (same samples recounted on grid 24n x 48n)
+ V    n  #samples  4-conn: #discrepant max|dN| mean(dN)   N(coarse) -> N(fine) for discrepant 4-conn samples
+ V0   20     10              1       2    -0.20   [(30, 28)]
+ V1   20     10              4       1    -0.20   [(22, 23), (31, 30), (19, 18), (27, 26)]
+ V2   20     10              0       0     0.00   []
+ V0   30     10              4       2    -0.30   [(48, 46), (60, 62), (56, 54), (61, 60)]
+ V1   30     10              6       6    -1.40   [(54, 52), (62, 60), (53, 52), (71, 69), (51, 50), (52, 46)]
+ V2   30     10              5       1    -0.50   [(58, 57), (68, 67), (73, 72), (60, 59), (59, 58)]
+ V0   40     10              6       6    -0.80   [(130, 124), (88, 86), (106, 108), (110, 108), (120, 118), (106, 108)]
+ V1   40     10              5       2    -0.10   [(90, 91), (101, 103), (97, 96), (108, 106), (105, 104)]
+ V2   40     10              7       2    -0.70   [(83, 82), (108, 109), (99, 98), (111, 109), (110, 109), (110, 108), (103, 102)]
+ V0   60     10              7       4    -2.20   [(246, 242), (192, 190), (232, 230), (230, 228), (202, 198), (242, 238), (232, 228)]
+ V1   60     10              8       6    -1.50   [(194, 193), (228, 224), (215, 216), (208, 205), (228, 222), (212, 213), (235, 233), (217, 216)]
+ V2   60     10              7       4    -0.60   [(203, 199), (224, 221), (230, 231), (225, 223), (212, 214), (221, 220), (195, 196)]
+
+3.2 Extended runs [C4]-[C7] (supplementary; first S samples identical to 3.1). Table N1 = requested
+    4-connectivity count; Table N3 = the same samples counted with a saddle decider (each checkerboard
+    2x2 cell is resolved by the sign of the bilinear saddle value); Table N2 = recount on grid 24n x 48n.
+ [C4]
+TABLE N1: nodal component counts N(f_n^V) (grid 12n x 24n, 4-connectivity, periodic in phi, polar rows merged)
+ V    n    S   mean N/n^2   sd N/n^2   stderr    frac(N/n^2 < 0.8*mean_V0)   min N/n^2   median   max N/n^2   mean N/(n(n+1))  t[s]  #eig in window
+ V0   20 1000   0.06888    0.01758   0.00056        0.262                  0.02500   0.07000   0.13500      0.06560        2.6   41
+ V1   20 1000   0.07006    0.01691   0.00053        0.220                  0.02000   0.07000   0.12500      0.06673        2.5   41
+ V2   20 1000   0.06912    0.01681   0.00053        0.217                  0.02500   0.06750   0.13250      0.06582        2.6   41
+ V0   30 1000   0.06494    0.01140   0.00036        0.135                  0.02222   0.06444   0.10222      0.06284        5.3   61
+ V1   30 1000   0.06480    0.01165   0.00037        0.133                  0.02778   0.06444   0.10000      0.06271        5.3   61
+ V2   30 1000   0.06515    0.01189   0.00038        0.122                  0.03111   0.06444   0.10556      0.06305        5.3   61
+ V0   40 1000   0.06333    0.00899   0.00028        0.082                  0.03125   0.06250   0.09125      0.06178        9.1   81
+ V1   40 1000   0.06331    0.00866   0.00027        0.073                  0.03875   0.06313   0.09625      0.06176        9.1   81
+ V2   40 1000   0.06388    0.00864   0.00027        0.067                  0.03875   0.06375   0.09187      0.06232        9.1   81
+ V    n    S   mean N/n^2   sd N/n^2   stderr    frac(N/n^2 < 0.8*mean_V0[decider])   min N/n^2   frac(N_4conn != N_dec)   mean(N_4conn - N_dec)
+ V0   20 1000   0.06832    0.01752   0.00055            0.174                    0.02500          0.106                0.222
+ V1   20 1000   0.06955    0.01690   0.00053            0.164                    0.02000          0.153                0.206
+ V2   20 1000   0.06854    0.01676   0.00053            0.184                    0.02500          0.208                0.229
+ V0   30 1000   0.06434    0.01137   0.00036            0.150                    0.02000          0.242                0.534
+ V1   30 1000   0.06424    0.01160   0.00037            0.150                    0.02778          0.330                0.504
+ V2   30 1000   0.06461    0.01189   0.00038            0.129                    0.03111          0.381                0.485
+ V0   40 1000   0.06282    0.00899   0.00028            0.090                    0.03125          0.346                0.809
+ V1   40 1000   0.06277    0.00865   0.00027            0.071                    0.03875          0.468                0.850
+ V2   40 1000   0.06338    0.00861   0.00027            0.067                    0.03687          0.529                0.800
+ V    n  #samples  4-conn: #discrepant max|dN| mean(dN)   decider: #discrepant max|dN| mean(dN)   N(coarse) -> N(fine) for discrepant 4-conn samples
+ V0   20     20              4       4    -0.30                   2       2     0.00   [(30, 28), (26, 24), (10, 12), (18, 14)]
+ V1   20     20              6       1    -0.20                   3       1    -0.15   [(22, 23), (31, 30), (19, 18), (27, 26), (21, 20), (34, 33)]
+ V2   20     20              4       2    -0.05                   3       1     0.15   [(14, 15), (26, 25), (20, 21), (43, 41)]
+ V0   30     20              5       2    -0.25                   2       4     0.30   [(48, 46), (60, 62), (56, 54), (61, 60), (60, 58)]
+ V1   30     20             10       6    -0.50                   7       1     0.15   [(54, 52), (62, 60), (53, 52), (71, 69), (51, 50), (52, 46), (47, 48), (57, 58), (72, 73), (53, 54)]
+ V2   30     20              8       2    -0.35                   6       1     0.10   [(58, 57), (68, 67), (73, 72), (60, 59), (59, 58), (43, 42), (57, 55), (64, 65)]
+ V0   40     20              9       6    -0.80                   6       4    -0.10   [(130, 124), (88, 86), (106, 108), (110, 108), (120, 118), (106, 108), (110, 108), (126, 122), (108, 106)]
+ V1   40     20              8       2    -0.10                  10       2     0.15   [(90, 91), (101, 103), (97, 96), (108, 106), (105, 104), (104, 103), (109, 108), (77, 78)]
+ V2   40     20             10       3    -0.60                  10       1    -0.10   [(83, 82), (108, 109), (99, 98), (111, 109), (110, 109), (110, 108), (103, 102), (122, 119), (88, 87), (128, 127)]
+
+ [C5]
+TABLE N1: nodal component counts N(f_n^V) (grid 12n x 24n, 4-connectivity, periodic in phi, polar rows merged)
+ V    n    S   mean N/n^2   sd N/n^2   stderr    frac(N/n^2 < 0.8*mean_V0)   min N/n^2   median   max N/n^2   mean N/(n(n+1))  t[s]  #eig in window
+ V0   60  400   0.06189    0.00559   0.00028        0.020                  0.04667   0.06167   0.07889      0.06088       11.3   121
+ V1   60  400   0.06145    0.00553   0.00028        0.010                  0.04722   0.06139   0.08417      0.06044        8.5   121
+ V2   60  400   0.06166    0.00578   0.00029        0.018                  0.04250   0.06139   0.07833      0.06065        8.8   121
+ V    n    S   mean N/n^2   sd N/n^2   stderr    frac(N/n^2 < 0.8*mean_V0[decider])   min N/n^2   frac(N_4conn != N_dec)   mean(N_4conn - N_dec)
+ V0   60  400   0.06133    0.00558   0.00028            0.010                    0.04611          0.610                2.022
+ V1   60  400   0.06094    0.00556   0.00028            0.013                    0.04722          0.725                1.827
+ V2   60  400   0.06113    0.00576   0.00029            0.018                    0.04194          0.797                1.905
+ V    n  #samples  4-conn: #discrepant max|dN| mean(dN)   decider: #discrepant max|dN| mean(dN)   N(coarse) -> N(fine) for discrepant 4-conn samples
+ V0   60     20             16       8    -2.30                  12       4    -0.20   [(246, 242), (192, 190), (232, 230), (230, 228), (202, 198), (242, 238), (232, 228), (220, 218), (188, 180), (210, 208), (224, 226), (212, 210), (190, 188), (206, 200), (238, 236), (202, 200)]
+ V1   60     20             17       6    -1.50                  16       3    -0.10   [(194, 193), (228, 224), (215, 216), (208, 205), (228, 222), (212, 213), (235, 233), (217, 216), (208, 207), (237, 235), (241, 237), (220, 218), (236, 234), (229, 230), (235, 234), (203, 204), (227, 222)]
+ V2   60     20             15       6    -0.85                  17       4     0.45   [(203, 199), (224, 221), (230, 231), (225, 223), (212, 214), (221, 220), (195, 196), (204, 203), (251, 249), (235, 233), (203, 202), (233, 227), (212, 213), (231, 232), (207, 206)]
+
+ [C6]
+TABLE N1: nodal component counts N(f_n^V) (grid 12n x 24n, 4-connectivity, periodic in phi, polar rows merged)
+ V    n    S   mean N/n^2   sd N/n^2   stderr    frac(N/n^2 < 0.8*mean_V0)   min N/n^2   median   max N/n^2   mean N/(n(n+1))  t[s]  #eig in window
+ V0   80  200   0.06141    0.00456   0.00032        0.005                  0.04906   0.06125   0.07469      0.06065        9.1   161
+ V1   80  200   0.06145    0.00454   0.00032        0.000                  0.05031   0.06164   0.07219      0.06069        8.0   161
+ V2   80  200   0.06080    0.00477   0.00034        0.005                  0.04453   0.06062   0.07422      0.06004        7.8   161
+ V    n    S   mean N/n^2   sd N/n^2   stderr    frac(N/n^2 < 0.8*mean_V0[decider])   min N/n^2   frac(N_4conn != N_dec)   mean(N_4conn - N_dec)
+ V0   80  200   0.06086    0.00455   0.00032            0.000                    0.04875          0.835                3.505
+ V1   80  200   0.06090    0.00451   0.00032            0.000                    0.05000          0.900                3.505
+ V2   80  200   0.06025    0.00479   0.00034            0.005                    0.04437          0.955                3.465
+ V    n  #samples  4-conn: #discrepant max|dN| mean(dN)   decider: #discrepant max|dN| mean(dN)   N(coarse) -> N(fine) for discrepant 4-conn samples
+ V0   80     20             17       8    -2.80                  14       8     0.40   [(380, 372), (362, 366), (372, 368), (374, 370), (396, 388), (392, 384), (380, 378), (408, 404), (332, 330), (378, 372), (380, 382), (374, 370), (388, 390), (418, 414), (422, 424), (364, 360), (426, 418)]
+ V1   80     20             20       6    -1.80                  17       7     0.65   [(356, 358), (441, 443), (417, 415), (334, 333), (392, 396), (426, 423), (391, 390), (363, 362), (403, 398), (405, 399), (390, 384), (384, 380), (350, 346), (363, 362), (443, 442), (414, 416), (403, 398), (397, 395), (399, 398), (385, 382)]
+ V2   80     20             17      10    -3.90                  16       4    -0.70   [(358, 351), (390, 384), (352, 347), (409, 406), (383, 380), (399, 394), (345, 344), (396, 388), (386, 379), (406, 402), (376, 370), (393, 389), (446, 436), (410, 408), (384, 383), (358, 355), (329, 326)]
+
+ [C7]
+TABLE N1: nodal component counts N(f_n^V) (grid 12n x 24n, 4-connectivity, periodic in phi, polar rows merged)
+ V    n    S   mean N/n^2   sd N/n^2   stderr    frac(N/n^2 < 0.8*mean_V0)   min N/n^2   median   max N/n^2   mean N/(n(n+1))  t[s]  #eig in window
+ V0  100  200   0.06082    0.00380   0.00027        0.000                  0.05040   0.06100   0.07200      0.06022       15.1   201
+ V    n    S   mean N/n^2   sd N/n^2   stderr    frac(N/n^2 < 0.8*mean_V0[decider])   min N/n^2   frac(N_4conn != N_dec)   mean(N_4conn - N_dec)
+ V0  100  200   0.06031    0.00385   0.00027            0.000                    0.04980          0.905                5.095
+ V    n  #samples  4-conn: #discrepant max|dN| mean(dN)   decider: #discrepant max|dN| mean(dN)   N(coarse) -> N(fine) for discrepant 4-conn samples
+ V0  100     20             17      18    -3.45                  15       8     0.20   [(590, 572), (664, 668), (594, 592), (598, 592), (506, 502), (628, 618), (630, 628), (608, 610), (608, 604), (590, 588), (594, 590), (668, 664), (530, 518), (614, 610), (543, 544), (582, 580), (534, 532)]
+
+3.3 Grid check with a 4x finer grid 48n x 96n on the first 10 samples [C8] (coarse = 12n x 24n):
+TABLE N2: grid convergence (same samples recounted on grid 48n x 96n)
+ V    n  #samples  4-conn: #discrepant max|dN| mean(dN)   decider: #discrepant max|dN| mean(dN)   N(coarse) -> N(fine) for discrepant 4-conn samples
+ V0   40     10              6       4    -0.80                   3       2     0.20   [(130, 126), (88, 84), (106, 108), (110, 108), (120, 118), (106, 108)]
+ V1   40     10              6       2    -0.10                   5       2     0.10   [(90, 91), (101, 102), (97, 96), (108, 106), (111, 112), (105, 104)]
+ V2   40     10              6       2    -0.90                   3       1    -0.10   [(83, 82), (99, 97), (111, 109), (110, 109), (108, 107), (110, 108)]
+ V0   60     10              7       4    -2.40                   3       4     0.00   [(246, 242), (192, 190), (232, 228), (230, 228), (202, 198), (242, 238), (232, 228)]
+ V1   60     10              7       6    -1.70                   8       4     0.40   [(194, 192), (228, 224), (215, 218), (208, 204), (228, 222), (235, 232), (217, 216)]
+ V2   60     10              8       4    -0.80                   7       4     0.30   [(203, 199), (224, 222), (191, 190), (230, 231), (225, 223), (212, 214), (209, 208), (195, 194)]
+    (Compare with the 24n x 48n recount of the same samples in C3/C4/C5: the 24n and 48n counts agree
+     in most samples, i.e. the 24n x 48n grid is essentially converged.)
+
+3.4 Weighted least-squares fits of mean N/n^2 vs n [C9] (extended runs; stderr = sd/sqrt(S)):
+ 4-conn   V0 n=20,30,40,60,80,100 a+b/n: a = 0.05883 +- 0.00028, b = 0.1889 +- 0.0123, chi2/dof = 2.77/4 | a+b/n+c/n^2: a = 0.05965 +- 0.00059, chi2/dof = 0.32/3
+ 4-conn   V1 n=20,30,40,60,80     a+b/n: a = 0.05802 +- 0.00036, b = 0.2201 +- 0.0142, chi2/dof = 11.84/3 | a+b/n+c/n^2: a = 0.06047 +- 0.00087, chi2/dof = 2.26/2
+ 4-conn   V2 n=20,30,40,60,80     a+b/n: a = 0.05810 +- 0.00037, b = 0.2203 +- 0.0144, chi2/dof = 1.78/3 | a+b/n+c/n^2: a = 0.05784 +- 0.00090, chi2/dof = 1.68/2
+ decider  V0 n=20,30,40,60,80,100 a+b/n: a = 0.05832 +- 0.00028, b = 0.1876 +- 0.0123, chi2/dof = 2.84/4 | a+b/n+c/n^2: a = 0.05915 +- 0.00059, chi2/dof = 0.29/3
+ decider  V1 n=20,30,40,60,80     a+b/n: a = 0.05750 +- 0.00036, b = 0.2198 +- 0.0141, chi2/dof = 12.00/3 | a+b/n+c/n^2: a = 0.05998 +- 0.00087, chi2/dof = 2.04/2
+ decider  V2 n=20,30,40,60,80     a+b/n: a = 0.05758 +- 0.00037, b = 0.2197 +- 0.0144, chi2/dof = 2.09/3 | a+b/n+c/n^2: a = 0.05722 +- 0.00090, chi2/dof = 1.89/2
+ 4-conn   V0 n=30,40,60,80,100    a+b/n: a = 0.05911 +- 0.00033, b = 0.1718 +- 0.0167, chi2/dof = 0.46/3 | a+b/n+c/n^2: a = 0.05951 +- 0.00099, chi2/dof = 0.29/2
+ 4-conn   V1 n=30,40,60,80        a+b/n: a = 0.05890 +- 0.00047, b = 0.1745 +- 0.0209, chi2/dof = 3.08/2 | a+b/n+c/n^2: a = 0.06033 +- 0.00163, chi2/dof = 2.25/1
+ 4-conn   V2 n=30,40,60,80        a+b/n: a = 0.05811 +- 0.00049, b = 0.2198 +- 0.0216, chi2/dof = 1.78/2 | a+b/n+c/n^2: a = 0.05643 +- 0.00167, chi2/dof = 0.68/1
+ decider  V0 n=30,40,60,80,100    a+b/n: a = 0.05861 +- 0.00034, b = 0.1699 +- 0.0167, chi2/dof = 0.37/3 | a+b/n+c/n^2: a = 0.05895 +- 0.00100, chi2/dof = 0.23/2
+ decider  V1 n=30,40,60,80        a+b/n: a = 0.05840 +- 0.00047, b = 0.1731 +- 0.0209, chi2/dof = 2.71/2 | a+b/n+c/n^2: a = 0.05971 +- 0.00162, chi2/dof = 2.00/1
+ decider  V2 n=30,40,60,80        a+b/n: a = 0.05756 +- 0.00049, b = 0.2208 +- 0.0216, chi2/dof = 2.08/2 | a+b/n+c/n^2: a = 0.05569 +- 0.00167, chi2/dof = 0.73/1
+ 4-conn   V0 n=40,60,80,100       a+b/n: a = 0.05923 +- 0.00042, b = 0.1635 +- 0.0248, chi2/dof = 0.26/2 | a+b/n+c/n^2: a = 0.05929 +- 0.00172, chi2/dof = 0.26/1
+ 4-conn   V1 n=40,60,80           a+b/n: a = 0.05906 +- 0.00062, b = 0.1654 +- 0.0323, chi2/dof = 2.94/1
+ 4-conn   V2 n=40,60,80           a+b/n: a = 0.05757 +- 0.00065, b = 0.2512 +- 0.0330, chi2/dof = 0.20/1
+ decider  V0 n=40,60,80,100       a+b/n: a = 0.05869 +- 0.00043, b = 0.1641 +- 0.0249, chi2/dof = 0.27/2 | a+b/n+c/n^2: a = 0.05901 +- 0.00173, chi2/dof = 0.23/1
+ decider  V1 n=40,60,80           a+b/n: a = 0.05854 +- 0.00062, b = 0.1649 +- 0.0322, chi2/dof = 2.60/1
+ decider  V2 n=40,60,80           a+b/n: a = 0.05697 +- 0.00065, b = 0.2552 +- 0.0330, chi2/dof = 0.19/1
+
+4. NOTES
+----------------------------------------------------------------------------------------------------
+* Window: for every n in {10,...,80} and V1, V2 the truncated matrix has exactly 2n+1 eigenvalues in
+  [n(n+1)-n, n(n+1)+n] (and 2n-1, 2n+3 in the windows of the clusters n-1, n+1). Spread -> 1.39 (V1),
+  0.74 (V2), far below ||V||_inf; it equals the first-order value max|eig(Pi_n V Pi_n)| up to
+  max_j|lambda_j - n(n+1) - mu_j| = (1.9..2.4)/n^2 (V1), (0.95..1.13)/n^2 (V2) for n = 10..80.
+* Truncation is harmless: a_k for k >= n+11 is <= 2.4e-9 (V2, n=10), and between 1e-15 (V1) and
+  2.4e-11 (V2) for n >= 40; K = n+22 instead of n+14 changes cluster eigenvalues by < 6e-13 and the
+  cluster space by < 8e-13 (n = 10, 20, 30).
+* n ||Pi^V - Pi^0|| increases slowly and saturates: V1 1.360 -> 1.425, V2 1.602 -> 1.705 (n = 10 -> 80),
+  i.e. about 0.34 ||V1||_inf and 0.27 ||V2||_inf.
+* Degree profile: a_k ~ C n^(-ceil(|k-n|/d)), d = deg V: n a_{n+-1} -> 1.00/0.99 (V1), 1.20/1.18 (V2);
+  n a_{n+-2} -> 0.23/0.22 (V1), 0.19/0.18 (V2); n a_{n+-3} -> 0.15/0.14 (V2); n^2 a_{n+-3} ~ 0.17 (V1),
+  n^2 a_{n+-4} ~ 0.14 (V2); V1 at |k-n| = 5, 6 is O(n^-3).
+* Kernel: sup_x|Pi^V(x,x) - (2n+1)/4pi| = (0.24..0.26) n^-3 (V1), (0.43..0.47) n^-3 (V2) for n = 10..80
+  (bounded, in fact -> 0); sup_{x,y}|Pi^V - Pi^0| stays 0.37-0.38 for all n and is attained at nearly
+  antipodal pairs (distance 2.98 -> 3.12); restricted to dist(x,y) <= pi/2 it decays like
+  (0.42..0.44) n^-1/2 (V1), (0.45..0.49) n^-1/2 (V2).
+  First derivatives: sup|grad_x(Pi^V-Pi^0)|/n ~ 0.32-0.34, sup||grad_x grad_y(Pi^V-Pi^0)||/n^2 ~ 0.27-0.31,
+  both flat in n; on the diagonal |grad_x Pi^V(x,y)|_{y=x}|/n = O(n^-4) and
+  ||grad_x grad_y Pi^V(x,x) - c_n I||/n^2 ~ 0.40/n (V1), 0.50/n (V2), with c_n ~ n^3/(4 pi).
+  The sups over pairs use 402 points x (Fibonacci + argmax of the diagonal + antipode) against the full
+  grid y (spacing pi/(4n)); they are lower bounds for the true sups.
+* Nodal counts: the V0 means of N/n^2 decrease with n (4-conn: 0.0689, 0.0649, 0.0633, 0.0619, 0.0614,
+  0.0608 at n = 20, 30, 40, 60, 80, 100; decider: 0.0683, 0.0643, 0.0628, 0.0613, 0.0609, 0.0603). Fits
+  a + b/n over n >= 30 give a = 0.0591 +- 0.0003 (4-conn) and 0.0586 +- 0.0003 (decider), b ~ 0.17;
+  with a c/n^2 term a = 0.0595/0.0590 +- 0.0010. This agrees with the literature value 0.058-0.059 and
+  is below the Bogomolny-Schmit value 0.0624 (already the n = 100 means are below 0.0624).
+* V1, V2 vs V0 (extended runs): at each n the means agree within 1.5 standard errors of the difference
+  (|diff| <= 0.0012 at n = 20, <= 0.0006 for n >= 30); fitted limits V1 0.0584-0.0589, V2 0.0576-0.0581
+  (+- 0.0005). In the requested S = 200 run the n = 20 V0 mean is ~2 sigma low (its first block of 200
+  samples; blocks of 200 in C4 give 0.0660, 0.0674, 0.0702, 0.0703, 0.0705), so V2 - V0 = 0.005 there.
+  Lower tail (extended runs): frac(N/n^2 < 0.8 mean_V0) = 0.22-0.26 (n=20), 0.12-0.14 (30), 0.07-0.08
+  (40), 0.01-0.02 (60), <= 0.005 (80) for all three potentials; min N/n^2 rises from 0.020-0.025
+  (n=20) to 0.045-0.050 (n=80). No sign of a V-induced lower tail.
+* Lattice caveat: for V0 and even n, f(-x) = f(x), so nodal components come in antipodal pairs except
+  possibly one component mapped onto itself by the antipodal map (at most one can exist); N is therefore
+  even unless such a component exists (all n used here are even); V1, V2 break this symmetry. In the raw
+  counts the saddle-decider N is even in all 3800 V0 samples, while the 4-conn N is odd in 1-3.5% of
+  them (grid artifacts at unresolved saddles, if the decider is right). At n = 20 the fraction below
+  0.8 mean_V0 is therefore sensitive to where the threshold falls between lattice values (V0: 0.262
+  with 4-conn vs 0.174 with the decider, whose mean is 0.0006 lower).
+  [This note was corrected by constructor A after the run; the original said "N is always even".]
+* Grid caveat: with 4-connectivity for both signs every unresolved near-saddle adds a spurious domain;
+  at 12n x 24n (24 points per wavelength) the 24n x 48n recount gives mean dN between 0 and -1.4
+  (n <= 40), -0.6 to -2.3 (n = 60), -1.8 to -3.9 (n = 80), -3.5 (n = 100): a ~1% upward bias of the
+  4-conn means (0.0004-0.0006 in N/n^2 for n >= 60). The decider count has mean dN within +-0.7 of 0 but
+  individual discrepancies of up to +-8 at n >= 80 (narrow necks). Both effects are far below the
+  sample sd of N/n^2 (0.0045 at n = 80) and do not affect the V-vs-V0 comparisons.
+* Raw nodal counts of every sample (this directory): raw_counts_final.txt (C3) and raw_counts_ext.txt
+  (C4-C7; lines N_4conn and N_decider per (V, n), samples in seed order).
