@@ -71,3 +71,64 @@ definiteness of the Bargmann–Fock two-point matrix on a compact annulus, and a
 - G5 is a search, not a proof.
 
 **Verdict:** waits for hostile audit A (bc-991be565).
+
+## Hostile audit A (bc-991be565; finished 07:29 PT)
+`audit_hostile_A.md` (md5 c6cf3ba4…, 437 lines); code in `code_audit_A/` (three scripts and their outputs). The audited file is
+unchanged (md5 f7898082…).
+
+**Overall:** both theorems hold and no proof has a gap. Five required fixes: F1–F3 are local and change constants only; F4–F5 concern
+the sheet text.
+
+**Verdicts:**
+- Theorem A: VALID WITH FIXES (F1, F2, F3). Theorem B: VALID WITH FIXES (F3). Corollary C: VALID WITH FIX F4 (numbering only).
+  Corollary D: VALID.
+- Proposition 5.1: VALID WITH FIXES (F1, F2, F3). Lemma 4.1, Lemma 5.2, Lemmas 6.1–6.5, Theorem P, Proposition 7.2, Lemmas 7.1, 7.3,
+  7.4, Claim 8.1, Lemma D′, (E1)–(E2), K1–K3: VALID.
+- Inputs (I1)–(I6) checked against the sources, including the Bochnak–Coste–Roy theorem numbers (9.3.2, 2.4.4, 3.4.4). Every
+  property of the Kostlan setting used by the transplanted proofs has a valid replacement (audit §3).
+
+**Required fixes:**
+- F1 (Prop. 5.1(a) and the uses of Θ): ‖A_x − I‖ ≤ ½ does not give det Cov(∇F | F) ∈ [½, 2] when m ≥ 2. Require C_1/d ≤ 1/(2m),
+  or carry Θ ∈ [2^{−m}, (3/2)^m].
+- F2 (Prop. 5.1(b)): apply the Bergman C^k bound with k = a + b for each entry, not with k = 2.
+- F3 ((I4) and its uses): the exponential decay must use the distance of X, not the intrinsic distance of ℝX, which is infinite
+  across components; ℝX can be disconnected even for connected X (a real cubic surface with ℝX = ℝP² ⊔ 𝕊²). Across components the
+  distance of X is at least δ_0 > 0, and the factor e^{−C′√d δ_0} beats every polynomial factor. No structural change.
+- F4 (sheet): cite [GW16, Theorem 1.1] (journal numbering; "Theorem 1" on arXiv), and complete the data of GW16 and MM15.
+- F5 (sheet): N094 already has item (4), so this is item (5).
+
+**Optional remarks:** R1–R8, none blocking. R7: the threshold d ≥ d_1 cannot be removed (O(2,4) on ℂP¹ × ℂP¹ is degenerate along
+a coordinate circle), so Lemma 4.1 is needed for small d.
+
+**Numerics (evidence only):** on ℝP² the normalized two-point determinant converges to the Bargmann–Fock value of Lemma 5.2
+(det Ŝ/ρ^{10} → 1/12); the identities of K1–K2 held in all 2400 Kostlan samples on 𝕊² (n ≤ 25).
+
+**Novelty:** AGREE, new as far as we can tell (about 47 arXiv queries, citation lists of GW14, GW16, NS20, BMM22 and BMM25, web
+searches). Nuance: for Kostlan curves in ℝP² the item is equivalent to item (1) via K2; for Kostlan in ℝP^m, m ≥ 3, it is new as a
+statement, but its proof is that of (1) without the antipodal pair; the general (X, L, h) is new.
+
+**Sheet text:** the constructor's §12 is accepted with F4 and F5; the accepted LaTeX is in audit §9.
+
+## Coordinator verdict (2026-12-21 07:32 PT)
+**VERIFIED: Theorem A (Var N_d ≤ C d^{m/2} for d ≥ 1), Theorem B (Var N_d ≥ c d^{m/2} for d ≥ d_0, non-effective constants),
+Corollary C (Var N_d ≍ d^{m/2} ≍ E N_d) and Corollary D (nodal domains), for every smooth real projective manifold of complex
+dimension m ≥ 2 with ℝX ≠ ∅ and every real Hermitian line bundle of positive curvature; and K1–K3 (the Kostlan comparison).**
+
+**Both checks pass:**
+- Hostile audit: VALID WITH FIXES, no gap. F1–F3 change constants only and concern the constructor file; F4–F5 are applied to the
+  sheet.
+- Blind (level 1): G1–G4 VALID with its own proofs, including its own two-point non-degeneracy and nodal-domain bound; G5 NEW AS FAR
+  AS WE CAN TELL.
+
+**Records:** N094 sheet item (5), from audit §9 with F4 and F5, plus:
+- one sentence on nodal domains in the proof in brief (the exact sequence of the pair (ℝX, Z), as in Corollary D and the blind's G3);
+- the audit's novelty nuance (Kostlan with m = 2 is equivalent to (1); Kostlan with m ≥ 3 follows the proof of (1));
+- in "What remains", K4 as a relation between the variances (the constructor's wording), not the counts;
+- the audit's K2 numerics line, the header summary and the audit-record line.
+
+**Credit, as recorded:** the expectation E N_d ≍ d^{m/2} is Gayet–Welschinger's; the Bergman inputs are Dai–Liu–Ma and Ma–Marinescu, as
+collected by Letendre; both proofs are those of item (1); new are the general (X, L, h), the two-point non-degeneracy of the rescaled
+Bergman kernel uniformly down to the diagonal, and the transplant.
+
+**Open:** constructor version 2 with F1–F3 (and the optional remarks), to be confirmed by the auditor. The kostlan-variance-limit
+claim, if verified, becomes item (6).

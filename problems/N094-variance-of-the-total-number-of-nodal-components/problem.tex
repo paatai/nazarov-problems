@@ -39,7 +39,9 @@ $\mathbb S^m$, $c_mn^{m/2}\le\operatorname{Var}N(f_n)\le C_m n^{m/2}$ for all $m
 guess up to constants; the same holds for nodal domains; for random trigonometric polynomials on $\mathbb T^m$, $m\ge2$,
 $c_mL^m\le\operatorname{Var}N(f_L)\le C_mL^m(1+\log L)^m$ (degree at most $L$ in each variable) and
 $c_mL^m\le\operatorname{Var}N(f_L)\le C_mL^{(3m-1)/2}$ (frequencies in the ball $|k|\le L$), and the same lower bounds hold for
-nodal domains --- see the section \emph{Our progress} below.
+nodal domains; for random real algebraic hypersurfaces of a real projective manifold of dimension $m\ge2$ (Kostlan's
+hypersurfaces of $\R P^m$ included), $\operatorname{Var}N_d\asymp d^{m/2}\asymp\E N_d$, also for nodal domains --- see the
+section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -102,8 +104,8 @@ on compact manifolds.
 \end{itemize}
 
 \section{Our progress}
-verified (passed hostile audit and blind reconstruction) --- partial results (the order of the variance for Kostlan's ensemble;
-two-sided bounds for trigonometric ensembles).
+verified (passed hostile audit and blind reconstruction) --- partial results (the order of the variance for Kostlan's ensemble
+and on every real projective manifold; two-sided bounds for trigonometric ensembles).
 
 \begin{quote}
 \textbf{Partial result; the problem remains open.}
@@ -140,6 +142,22 @@ on $\mathbb T^m$ is $N(f_L)$ or $N(f_L)+1$, so the same bounds hold for nodal do
 Since $\E N(f_L)\asymp L^m$, (3) and (4) determine the order of $\operatorname{Var}N(f_L)$ for the cube up to a factor
 $(\log L)^m$. (The natural guess of the problem statement is stated for short-range ensembles; the trigonometric kernels
 decay only like a power of the distance.)
+
+\smallskip
+\noindent Let $X$ be a smooth real projective manifold of complex dimension $m\ge2$ with real locus $\R X\neq\emptyset$, let $(L,h)$ be a
+real Hermitian holomorphic line bundle of positive curvature, let $s_d$ be the standard Gaussian vector of $\R H^0(X,L^d)$ for the $L^2$
+product defined by $h^d$ and the curvature volume form, and let $N_d$ be the number of connected components of $Z(s_d)\cap\R X$. For
+$(\mathbb CP^m,\mathcal O(1),h_{FS})$ these are Kostlan's hypersurfaces of $\R P^m$, with $d=n$.
+\begin{itemize}
+\item[(5)] \emph{Real algebraic manifolds.} $\operatorname{Var}N_d\le C\,d^{m/2}$ for every $d\ge1$, and $\operatorname{Var}N_d\ge c\,d^{m/2}$
+for every $d\ge d_0$, with constants $C,c>0$ and $d_0$ that depend on $(X,L,h)$ and are not effective. Hence
+$\operatorname{Var}N_d\asymp d^{m/2}\asymp\E N_d$. The same holds for the number of components of $\R X\setminus Z(s_d)$.
+\end{itemize}
+Here $\E N_d\asymp d^{m/2}$ is due to Gayet and Welschinger \cite[Theorem~1.1]{GW16}, \cite[Corollary~1.3]{GW14}. For Kostlan's ensemble
+with $m=2$, $N(f_n)=2N_n-\mathbf 1\{n\text{ odd}\}$ almost surely, where $N_n$ counts the components in $\R P^2$, so
+$\operatorname{Var}N(f_n)=4\operatorname{Var}N_n$ and (5) is equivalent to (1) in that case. For $m\ge3$ no such identity holds (two
+components with connected preimage in $\mathbb S^m$ occur with positive probability for every even $n\ge4$), and (1) and (5) are proved
+independently.
 \end{quote}
 
 \noindent\emph{Proof in brief.}
@@ -197,6 +215,19 @@ the discriminant are counted by one-point Kac--Rice bounds; no estimate involves
 classes dual to the nodal components span a subspace of $H^1(\mathbb T^m)$ on which the cup product vanishes, so it has
 dimension at most $1$. Hence the graph of nodal domains and nodal components has first Betti number at most $1$, which gives
 $N\le V\le N+1$.
+\item \emph{Real algebraic manifolds} (item (5)). Both proofs of (1) carry over, with the Bergman kernel of $(L^d,h^d)$ in place of
+$(x\cdot y)^n$. In normal charts of radius $R\,d^{-1/2}$ and real normal trivializations, the normalized Bergman kernel is
+$C^k$-close to the Bargmann--Fock kernel $e^{-|u-v|^2/2}$ (Dai--Liu--Ma) and decays like $e^{-c\sqrt d\,\mathrm{dist}_X}$, with the
+distance of $X$ (Ma--Marinescu); points on different components of $\R X$ are at distance at least a fixed $\delta_0>0$. The two-point
+non-degeneracy of $(s_d,\nabla s_d)$, uniform in $d\ge d_1$, follows: near the diagonal from a divided-difference computation at the
+Bargmann--Fock limit, in the middle range from Bargmann--Fock non-degeneracy and compactness, and far away from the decay. There is no
+antipodal symmetry, so the regular part of the discriminant has one singular zero and the jump is at most $1$. Finiteness of $N_d$
+for each $d$, in particular for $d<d_1$, comes from Hardt's triviality theorem. For the lower bound, the bumps are the Bergman peak
+sections at the sites, and one bump near a non-degenerate level-zero local minimum of the background creates or removes exactly one
+oval. Nodal domains: with $\mathbb Z/2$ coefficients, the exact sequence of the pair $(\R X,Z)$, $Z=Z(s_d)\cap\R X$, shows that the
+number $\Omega_d$ of components of $\R X\setminus Z$ equals $b_0(\R X)+N_d-\operatorname{rank}\big(H_{m-1}(Z)\to H_{m-1}(\R X)\big)$,
+so $\Omega_d-N_d$ is confined to an interval of length $b_1(\R X;\mathbb Z/2)$. Our blind reconstruction proves the two-point
+non-degeneracy and the nodal-domain bound on its own.
 \end{itemize}
 
 \noindent\emph{Novelty and credit.}
@@ -242,6 +273,12 @@ independent bumps) is combined with the decomposition of (1)(b). New are the one
 band-limited bumps on $\mathbb T^m$, and the two-jet non-degeneracy uniform in $L$. The relation $N\le V\le N+1$ on
 $\mathbb T^m$ is elementary; for $m=2$ it is remarked in \cite{BW16}, and \cite[Proposition~4.5]{Roz} (arXiv v2 numbering) gives
 $V-1\le N\le V+m-1$.
+\item Item (5): we found no bound of the order $d^{m/2}$, upper or lower, for $\operatorname{Var}N_d$ on a real projective manifold,
+including Kostlan's hypersurfaces of $\R P^m$, in the literature (searches of Dec.~21, 2026). Known results concern the expectation
+\cite{GW14,GW16} and the variance of the volume and of linear statistics of $Z(s_d)$ \cite{Let19}. The Bergman inputs are
+\cite{DLM06,MM15}, in the form collected in \cite[Section~3]{Let19}. For Kostlan's ensemble, the case $m=2$ is equivalent to (1), and
+for $m\ge3$ the proof is that of (1) without the antipodal pair. New are the general $(X,L,h)$, the two-point non-degeneracy of the
+rescaled Bergman kernel uniformly down to the diagonal, and the transplant of both proofs of (1).
 \end{itemize}
 
 \noindent\emph{What remains.}
@@ -252,17 +289,27 @@ limit theorem; effective constants in (1)(b).
 \cite{NS20}; the first step of the proof of (1)(b), the decomposition into many independent bumps, fails there).
 \item For trigonometric polynomials: sharpening the upper bounds of (3), i.e.\ removing $(\log L)^m$ (cube) and closing
 $L^{(3m-1)/2}$ versus $L^m$ (ball); effective constants in (4).
+\item For real algebraic manifolds: the existence of $\lim_d d^{-m/2}\operatorname{Var}N_d$ and a central limit theorem; effective
+constants; for $m\ge3$, an exact relation between $\operatorname{Var}N(f_n)$ on $\mathbb S^m$ and $\operatorname{Var}N_n$ on $\R P^m$
+for Kostlan's ensemble.
 \end{itemize}
 
 \noindent\emph{Numerics (evidence only).} Monte Carlo gives $\operatorname{Var}N/n\approx0.35$--$0.40$ on $\mathbb S^2$ for
 $16\le n\le1600$, and $\operatorname{Var}N/n^{3/2}\approx0.013$--$0.015$ on $\mathbb S^3$ for $16\le n\le400$. On $\mathbb T^2$ it gives
 $\operatorname{Var}N/L^2\approx0.13$--$0.16$ for the cube and $\approx0.09$--$0.10$ for the ball ($4\le L\le64$). In 10{,}100
-samples on $\mathbb T^2$ the number of nodal domains was always $N$ or $N+1$.
+samples on $\mathbb T^2$ the number of nodal domains was always $N$ or $N+1$. In 2400 samples of Kostlan's ensemble on
+$\mathbb S^2$ ($4\le n\le25$) the identity $N(f_n)=2N_n-\mathbf 1\{n\text{ odd}\}$ held in every sample.
 
 The proofs in this section were generated using Grok Bot using Grok Build.
 
-\noindent Audit record: \texttt{targets/kostlan-variance/AUDIT.md} (hostile audit and blind reconstruction, December 2026); item (1)(b):
-\texttt{targets/kostlan-variance-lower/AUDIT.md}; item (3): \texttt{targets/trig-variance/AUDIT.md}; item (4): \texttt{targets/trig-variance-lower/AUDIT.md}.
+\noindent Audit records (hostile audit and blind reconstruction, December 2026):
+\begin{itemize}
+\item \texttt{targets/kostlan-variance/AUDIT.md};
+\item item (1)(b): \texttt{targets/kostlan-variance-lower/AUDIT.md};
+\item item (3): \texttt{targets/trig-variance/AUDIT.md};
+\item item (4): \texttt{targets/trig-variance-lower/AUDIT.md};
+\item item (5): \texttt{targets/algebraic-variance/AUDIT.md}.
+\end{itemize}
 
 \begin{thebibliography}{99}
 \bibitem{NS16} F.~Nazarov, M.~Sodin, \emph{Asymptotic laws for the spatial distribution and the number of connected
@@ -289,5 +336,15 @@ fields}, Ann.\ Probab.\ \textbf{48} (2020), no.~6, 2845--2893; arXiv:1811.08169.
 Poincar\'e \textbf{17} (2016); arXiv:1511.04382.
 \bibitem{Ful} W.~Fulton, \emph{Intersection Theory}, 2nd ed., Springer, Berlin, 1998.
 \bibitem{Lif} E.~R.~Liflyand, \emph{Lebesgue constants of multiple Fourier series}, Online J.\ Anal.\ Comb.\ \textbf{1} (2006), Art.~5.
+\bibitem{GW14} D.~Gayet, J.-Y.~Welschinger, \emph{Lower estimates for the expected Betti numbers of random real hypersurfaces},
+J.\ London Math.\ Soc.\ (2) \textbf{90} (2014), 105--120; arXiv:1303.3035.
+\bibitem{GW16} D.~Gayet, J.-Y.~Welschinger, \emph{Betti numbers of random real hypersurfaces and determinants of random symmetric
+matrices}, J.\ Eur.\ Math.\ Soc.\ \textbf{18} (2016), no.~4, 733--772; arXiv:1207.1579.
+\bibitem{Let19} T.~Letendre, \emph{Variance of the volume of random real algebraic submanifolds}, Trans.\ Amer.\ Math.\ Soc.\
+\textbf{371} (2019), no.~6, 4129--4192; arXiv:1608.05658.
+\bibitem{DLM06} X.~Dai, K.~Liu, X.~Ma, \emph{On the asymptotic expansion of Bergman kernel}, J.\ Differential Geom.\ \textbf{72}
+(2006), no.~1, 1--41; arXiv:math/0404494.
+\bibitem{MM15} X.~Ma, G.~Marinescu, \emph{Exponential estimate for the asymptotics of Bergman kernels}, Math.\ Ann.\ \textbf{362}
+(2015), no.~3--4, 1327--1347; arXiv:1310.3776.
 \end{thebibliography}
 \end{document}

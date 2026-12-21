@@ -262,7 +262,9 @@ Status at 2026-12-21 02:58 PT:
         (≍ E N_d) and D (nodal domains), K1–K3 (Kostlan on ℝP^m; Var N(𝕊²) = 4 Var N(ℝP²)). Also proposes N094 item (4): clash with
         rank 1, renumber when recorded. Hostile audit A bc-991be565 and blind A (level 1, claims G1–G5, brief
         `blind_statements_A.md`) bc-6aa19ef9 launched 06:45 PT. Blind A DONE 07:25 PT (md5 f789e64c…, 627 lines): G1–G4 VALID
-        (own proofs; G2 non-effective; G3 via |Ω_d − N_d − b_0(ℝX)| ≤ b_1(ℝX; F_2)), G5 NEW. Verdict waits for the audit;
+        (own proofs; G2 non-effective; G3 via |Ω_d − N_d − b_0(ℝX)| ≤ b_1(ℝX; F_2)), G5 NEW. Hostile audit A DONE 07:29 PT (md5
+        c6cf3ba4…, 437 lines): VALID WITH FIXES, no gap (F1–F3 constants only, constructor file; F4 citations, F5 item number).
+        VERIFIED 07:33 PT → N094 sheet item (5). Open: constructor version 2 (F1–F3) and the auditor's confirmation;
       - rank 5 (grade B), N094: the limit of n^{−m/2} Var N for Kostlan and a CLT, by the BMM24 martingale method; obstruction
         report if uniform stabilization does not close (bc-2dba8c15, `targets/kostlan-variance-limit/`, due 11:00 PT): constructor
         A DONE 06:47 PT (md5 1d47310c…, 676 lines, no code), PARTIAL — Theorem A (lim n^{−m/2} Var N = 2|𝕊^m|σ²_BF(m), every
@@ -270,7 +272,7 @@ Status at 2026-12-21 02:58 PT:
         Proposition C (N(𝕊^m) = 2N(ℝP^m) − N_self; for m ≥ 3 and even n ≥ 4, P(N_self ≥ 2) > 0, which agrees with K3 of
         `algebraic-variance`); Theorem B (CLT) NOT proved, the missing lemma is a stratified BV structure for block counts.
         Hostile audit A bc-4e816bf1 and blind A (level 1, claims H1–H5, brief `blind_statements_A.md`) bc-8d69c466 launched
-        06:52 PT. Also proposes N094 item (4) (third claimant; renumber in verification order).
+        06:52 PT. Also proposes N094 item (4) (third claimant; it becomes item (6) if verified).
   - Tenth pass: planner (bc-f4d8a3a0) launched 07:25 PT, writes `targets/TENTH_PASS_CANDIDATES.md` (pool: N095 items (12)–(14), N094
     item (4), N225 items (5)–(7) and the angles they open; in-flight folders excluded); constructors to follow about 08:15 PT.
   - Ninth pass: planner (bc-81fbcffc) DONE 06:24 PT (`targets/NINTH_PASS_CANDIDATES.md`, md5 6c000c31…, 295 lines), five candidates.
