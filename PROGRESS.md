@@ -1132,3 +1132,9 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   - Records: sheet item (7), header, credit, "still open" (now: explicitly given pairs, e.g. the golden pair), Grok Build
     sentence; `problems.yaml` (recorded_commit de1c85cf); README; AUDIT.md.
   - The auditor confirmed the version 2 algorithm text (2026-12-20 22:19 PT): C1‴ VALID. No other mathematics changed.
+- 2026-12-20 22:28 PT — Fifth-pass planner (`targets/FIFTH_PASS_CANDIDATES.md`): of 33 red entries, two realistic short targets.
+  - Launched N052 constructor (bc-d00c9f49): reflectionless measure on a Lipschitz graph in codimension one is flat, by two-sided
+    reflection + Liouville. Novelty check against Chen–Liu–Liu first. Plus radial case of (a).
+  - Launched N094 constructor (bc-b203b854): Kostlan ensemble on S^m, Var N(f_n) ≤ C n^{m/2}, transplanting the verified N096 proof.
+  - Deferred N225 (too long for the remaining window). Skipped N063: its only solution claim is an unrefereed manuscript of
+    unknown origin, posted 15 Dec and withdrawn 18 Dec.
