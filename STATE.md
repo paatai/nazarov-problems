@@ -14,7 +14,7 @@ Log: PROGRESS.md section "Continuation run"; literature log `catalog/recheck/LOG
 Build PDFs with `TZ=America/Los_Angeles` set: the machine clock is UTC, and LaTeX's \today (the "Status as of" line) would
 otherwise show the next day in the evening. Write all dates and times in Pacific time.
 
-Status at 2026-12-21 01:35 PT:
+Status at 2026-12-21 01:59 PT:
 - Disks: 46 yellow, 43 green, 73 half, 75 red. At the start of the run they were 43, 42, 65, 87.
 - Literature: N044, N079, N177 found solved (preprints, each checked independently in full).
 - Verified this run (hostile audit + blind reconstruction; recorded on the sheets, in problems.yaml and in each AUDIT.md):
@@ -47,10 +47,12 @@ Status at 2026-12-21 01:35 PT:
   - N225 Q2, red → half (2026-12-21 00:57 PT; `targets/plane-wave-variance/`): for the random plane wave, for every γ > 0,
     P(|N(R) − m_R| > εR²) ≤ C_γ exp(−c_γ ε^{3+γ} R) and Var N(R) ≤ C_γ R^{10/3+γ}, improving ε^{16} (Priya, AIHP 2026)
     and R^{7/2} (BMM25) at the nodal level. Transplant of the verified N087 proof (recorded_commit e42cac5a).
+  - N067(b), half+ (2026-12-21 01:57 PT; `targets/maxima-basin-tails/`, recorded_commit a863d12a): for m ≥ 2,
+    exp(−Cm²) ≤ P⁰{M > m} ≤ C exp(−c√m (log m)^{3/2}); the order of decay is open. Upper bound: area-π basins and NSV's
+    long-gradient-curve theorem, with the Palm conversion via the Gass–Stecconi second moment. Lower bound: a robust
+    perturbed star z^N − R^N with R ≍ √N. Hostile audit A (fixes only) and blind A (G1–G6 VALID) both passed.
 - In flight:
   - Sixth pass (`targets/SIXTH_PASS_CANDIDATES.md`, launched 2026-12-21 00:31 PT), four constructors:
-    - N067(b), tails of M at a typical maximum (bc-c9c35db9, `targets/maxima-basin-tails/`): claim under review, hostile
-      audit A bc-9942a56a and blind A bc-1392fc9b;
     - N095(b), the Kostlan lower tail at speed n^{m/2} (bc-a53d650e, `targets/kostlan-lower-tail/`): claim under review,
       hostile audit A bc-009f636f and blind A bc-6b665fa9;
     - N047, the maximum principle on round spheres for 1 < s < 2 (bc-5bbed882, `targets/riesz-sphere/`): claim under review,

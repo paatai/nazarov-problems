@@ -1427,3 +1427,7 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   (Prop 5.8) are VALID WITH FIXES (editorial and 4th-decimal fixes U-a, U-b, S-1, S-2, L-1). The small-ball lemmas and the
   lower bound (Thm 6.4) are VALID. Main theorem: exp(−CN²) ≤ P⁰{M ≥ N} ≤ C exp(−c√N(log N)^{3/2}). No prior tail bound
   for M was found. Recorded in `targets/maxima-basin-tails/AUDIT.md`; awaiting blind A (bc-1392fc9b).
+- 2026-12-21 01:59 PT — **N067(b) VERIFIED** (blind A bc-1392fc9b: G1–G6 VALID, with its own proofs; hostile audit A had passed with
+  fixes only). Recorded on the N067 sheet: exp(−Cm²) ≤ P⁰{M > m} ≤ C exp(−c√m (log m)^{3/2}) for m ≥ 2, and the order of
+  decay is open. The N067 disk stays half (half+); disks unchanged at 46/43/73/75. Commit a863d12a. Coordinator verdict in
+  `targets/maxima-basin-tails/AUDIT.md`.
