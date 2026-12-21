@@ -58,3 +58,53 @@ m ≥ 1; a constant 2√m versus 4√m in Lemma 8.3(c), immaterial).
 - m = 1: no novelty (Aguirre–Nguyen–Wang, Thm 2.9, up to a polylog factor), as the constructor states.
 
 Awaiting blind reconstruction A (bc-6b665fa9) before the coordinator's verdict.
+
+## Blind reconstruction A (2026-12-21 02:38 PT)
+`blind_reconstruction_A.md` (md5 8b09da18…) and `code_blind_A/`, by bc-6b665fa9, from `blind_statements_A.md` (claims
+K0–K4). It read no forbidden files and ran no git writes.
+
+**Verdicts:** K0–K4 all VALID.
+- **K0:** via NS16 Theorem 3, with tameness checked in every C² chart. The local limit is F_BF∘g_a^{1/2}, so
+  n_∞ = ν_BF·vol(S^m); for m = 1 this is exactly 2√n.
+- **K1, independent route:** valid for every m ≥ 1, every n ≥ 1, both parities. The planar argument is transferred to the
+  sphere through:
+  - a discrete integral-geometric sandwich over a 1/√n-net with Voronoi weights;
+  - greedy colouring with a weighted Hoeffding bound;
+  - a weighted Borell–TIS bound for bad cells;
+  - a soft lower bound on the truncated local means from the C¹ local limit.
+  It needs only a weaker K3.
+- **K2:** valid for even n (Pitt, Esary–Proschan–Walkup, and positivity on one cap from the support theorem).
+- **K3:** valid, through a global O(m+1)-invariant construction: complex white noise with Gaussian intensity, cut off to a
+  Fubini–Study cone. Here n_0 = 12, and the paths are C^∞.
+- **K4:** no lower tail at speed n^{m/2} for m ≥ 2 was found. BMR20 Cor. 2.18 has speed n^{d/(d+2)}; RV19 and NS16 call the
+  problem open; ANW covers m = 1; Muirhead–Wigman have only a local approximation and concern giant components.
+
+**Weakest points, by its own account:**
+- NS16 Theorems 1 and 3 and Lemmas 6–7 are used as black boxes, with their hypotheses checked.
+- The m-dimensional stability lemma is taken from the planar paper; the dimension-dependent step is written out.
+- The uniform truncated means (Proposition 5.8) are soft, with no rate.
+- The chart-transition derivative bounds come from compactness.
+
+**Extra, beyond the brief [blind only; not recorded]:** Proposition 6.1, for odd n: P{N(f_n) ≤ 2} ≥ exp(−C″n^{m/2}), with
+N = 1 on the event when m ≥ 2. So the speed would be optimal along all n. The proof is a Cameron–Martin shift by an odd
+zonal polynomial plus Royen's Gaussian correlation inequality, with numerical margins valid for n ≥ 71. It has had only
+this one check.
+
+**Numerics (evidence only):**
+- K3: the remainder variance decays like e^{−(1.4–2.3)r²}, uniformly for n from 64 to 4096.
+- m = 1: E N/(2√n) = 1.000 ± 0.001, and the lower-tail exponent levels off.
+- m = 2: −log P{N = 0}/n ≈ 1.5.
+
+## Coordinator verdict (2026-12-21 02:38 PT)
+**VERIFIED (half+; N095 stays half): Theorem A and Proposition B, recorded on the N095 sheet as item (8).**
+- Hostile audit A (no mathematical error; every lemma VALID) and blind reconstruction A (K0–K4 VALID, by an independent
+  route for K1) both pass.
+- Recorded: for Kostlan's ensemble on S^m, every m ≥ 1,
+  P{N(f_n) < (ν_BF−ε)vol(S^m)n^{m/2}} ≤ Ce^{−cn^{m/2}}; the speed is optimal along even n. It is new for m ≥ 2, against the
+  previous speed n^{m/(m+2)}; for m = 1 no novelty is claimed.
+- Fixes applied on the sheet:
+  - F1: Muirhead–Wigman, PTRF 194 (2026), Prop. 3.5, is credited for a local finite-range approximation on S², and the
+    novelty is narrowed to the global representation, the cut-off on all of S^m and the uniform remainder bounds;
+  - F2: BMR20 is cited as Cor. 2.18 of arXiv v3;
+  - F3 concerns a numerics sentence of the constructor's file, not the sheet.
+- The blind's odd-n Proposition 6.1 is not recorded; it needs its own hostile audit and blind check.

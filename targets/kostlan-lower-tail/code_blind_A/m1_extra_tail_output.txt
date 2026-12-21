@@ -1,0 +1,2 @@
+n=576 samples=400000 grid=32768  E N/(2 sqrt n)=0.9997  P{N<=sqrt n}=9.925e-04 (397 events)  -log P/sqrt n=0.288
+n=1024 samples=400000 grid=65536  E N/(2 sqrt n)=1.0001  P{N<=sqrt n}=1.000e-04 (40 events)  -log P/sqrt n=0.288
