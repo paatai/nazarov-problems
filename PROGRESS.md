@@ -1311,4 +1311,29 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   - Leja paper: audit 4 confirmed revision 3; audit 3 confirmed with one verbatim fix, applied as revision 3.1. The R1.6 blind
     check is still running.
   - Disks: 46 yellow, 43 green, 71 half, 77 red.
+- 2026-12-21 00:55 PT — **N225 Q2 red → half** (random plane wave, `targets/plane-wave-variance/`).
+  - Blind A (bc-0443e231): W1–W6 all VALID, each with its own proof. Its findings:
+    - Gaussian isoperimetry on the infinite product space is valid;
+    - all the sets used are measurable (this covers hostile fix M1 independently);
+    - without the multiplicity lemma the method gives only ε⁹, i.e. R^{34/9}.
+  - Coordinator verdict VERIFIED, recorded:
+    - for every γ > 0, P(|N(R) − m_R| > εR²) ≤ C_γ exp(−c_γ ε^{3+γ}R) and Var N(R) ≤ C_γ R^{10/3+γ}, improving
+      ε^{16} (Priya, AIHP 62 (2026), Theorem 1.6) and R^{7/2} (BMM25, Corollary 2) at the nodal level;
+    - sheet (Priya's theorem added to the literature, with bibitems Pri26 and NS09), problems.yaml (recorded_commit
+      e42cac5a), README and OPEN_STATUS.
+  - Disks: 46 yellow, 43 green, 72 half, 76 red.
+- 2026-12-21 00:55 PT — N116 constructor F (bc-ced3458f) stopped at 00:46 PT by an automated content filter (a false positive).
+  - Its partial report is committed with a coordinator note in AUDIT.md (72887334):
+    - F1 [proved]: the true Newton method closes in an analytic scale despite a multiplicative loss of width. This corrects
+      phase 2 §3(b) and constructor E's E7, which hold only for a fixed inverse.
+    - F2 [proved]: the quadratic estimate near the M256 body.
+    - F3 [conditional on (H_F), a right inverse at every body near ρ̄]: an exact counterexample to (BL).
+    - F4 [proved; elementary]: ellipse rigidity.
+  - No sheet change.
+- 2026-12-21 00:55 PT — Launched three constructors (neutral prompts):
+  - rank 4, N196 tricosm and hexacosm (bc-4d58070e);
+  - rank 5, N180 C^{1,α} threshold (bc-778eef81);
+  - N116 constructor G on (H_F) (bc-6be64b4e).
+
+  Ranks 4 and 5 are told to report a precise obstruction if the new idea does not appear. Running: 9 workers.
 

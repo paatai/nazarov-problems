@@ -14,8 +14,8 @@ Log: PROGRESS.md section "Continuation run"; literature log `catalog/recheck/LOG
 Build PDFs with `TZ=America/Los_Angeles` set: the machine clock is UTC, and LaTeX's \today (the "Status as of" line) would
 otherwise show the next day in the evening. Write all dates and times in Pacific time.
 
-Status at 2026-12-20 22:59 PT:
-- Disks: 46 yellow, 43 green, 71 half, 77 red. At the start of the run they were 43, 42, 65, 87.
+Status at 2026-12-21 00:55 PT:
+- Disks: 46 yellow, 43 green, 72 half, 76 red. At the start of the run they were 43, 42, 65, 87.
 - Literature: N044, N079, N177 found solved (preprints, each checked independently in full).
 - Verified this run (hostile audit + blind reconstruction; recorded on the sheets, in problems.yaml and in each AUDIT.md):
   - N100, red → half: a localization of Tolsa's theorem (`targets/lin-boundary-uniqueness/`).
@@ -42,13 +42,20 @@ Status at 2026-12-20 22:59 PT:
       answers the question under its two natural normalizations; the result is elementary.
     - N144 is pending: the hostile auditor is adjudicating the blind's objection to NSV Theorem B (floor vs ceiling degree)
       for the product rule.
+  - N225 Q2, red → half (2026-12-21 00:57 PT; `targets/plane-wave-variance/`): for the random plane wave, for every γ > 0,
+    P(|N(R) − m_R| > εR²) ≤ C_γ exp(−c_γ ε^{3+γ} R) and Var N(R) ≤ C_γ R^{10/3+γ}, improving ε^{16} (Priya, AIHP 2026)
+    and R^{7/2} (BMM25) at the nodal level. Transplant of the verified N087 proof (recorded_commit e42cac5a).
 - In flight:
   - Sixth pass (`targets/SIXTH_PASS_CANDIDATES.md`, launched 2026-12-21 00:31 PT), four constructors:
     - N067(b), tails of M at a typical maximum (bc-c9c35db9, `targets/maxima-basin-tails/`);
     - N095(b), the Kostlan lower tail at speed n^{m/2} (bc-a53d650e, `targets/kostlan-lower-tail/`);
     - N047, the maximum principle on round spheres for 1 < s < 2 (bc-5bbed882, `targets/riesz-sphere/`);
     - N094 follow-up, the trigonometric ensemble on T^m (bc-644584fa, `targets/trig-variance/`).
-    Ranks 4 (N196, tricosm and hexacosm) and 5 (N180, the C^{1,α} threshold) are grade B and held for free capacity.
+  - Ranks 4 and 5 (grade B; told to report a precise obstruction if no new idea), launched 2026-12-21 00:55 PT:
+    - N196, the tricosm and hexacosm groups (bc-4d58070e, `targets/fiid-matchings/constructor_D.md`);
+    - N180, the C^{1,α} threshold (bc-778eef81, `targets/nonsmooth-decay/constructor_B.md`).
+  - N116 constructor G (bc-6be64b4e, `targets/barker-larman-planar/constructor_G.md`), launched 2026-12-21 00:55 PT, on the hypothesis
+    (H_F) of constructor F: a right inverse near the certified body, which would give an exact counterexample.
   - N162 paper revision 2 written (new §8; 20 pp.). Paper audit 3: PASS WITH MINOR REVISIONS (scope wording R1–R6, one
     unproved sentence). Paper audit 4 (bc-1fd6cbe1) running; one revision will apply both. The paper's STATUS is "revision 2, paper audit pending" until both pass.
   - Late confirmations of the constructor v2 files for N162 and N095: both CONFIRMED (N095 credit sentence corrected on the sheet).
@@ -56,13 +63,15 @@ Status at 2026-12-20 22:59 PT:
     groups, the (Z/2)²-quotient criterion, the nilpotent dichotomy and odd-coset contraction. Sheet item (4) recorded; stays half.
   - N094 constructor A VERIFIED (hostile audit A: VALID WITH FIXES, credit only; blind A: K1–K4 VALID) → recorded above.
   - N052 constructor A VERIFIED (hostile audit A: no error or gap, fixes F1–F7 editorial; blind A: all VALID) → recorded above.
-  - N225 Q2 constructor A claims Var N(R) ≤ C_γ R^{10/3+γ} for the random plane wave (beats R^{7/2}), via ε^{3+γ}
-    concentration: hostile audit A (bc-5bbd016f) VALID WITH FIXES (M1, measurability wording only); blind A (bc-0443e231)
-    running.
+  - N225 Q2 constructor A VERIFIED (hostile audit A: VALID WITH FIXES, M1 measurability wording; blind A: W1–W6 VALID)
+    → recorded above.
   - Bang degree: N145 and N143 VERIFIED → recorded above. N144: the derivative rule passes both checks. For the product rule,
     the blind reconstructs only the Cauchy-class and ceiling-degree versions; the adjudication by the hostile auditor
     (bc-c4c28f54) is running.
-  - Constructor running: N116 (bc-ced3458f). Any claim gets a hostile audit and a blind reconstruction.
+  - N116 constructor F (bc-ced3458f) was stopped at 00:46 PT by an automated content filter (a false positive). Its partial
+    report is committed (72887334): F1 (Newton's method in analytic scales with multiplicative width loss) and F2 are proved,
+    F3 (an exact counterexample) is conditional on (H_F), and F4 (ellipse rigidity) is elementary. There is no sheet change;
+    constructor G continues on (H_F).
   - Finished without a sheet change: N138 constructor D (route obstruction recorded in its AUDIT.md).
   - See PROGRESS.md for each worker.
 
