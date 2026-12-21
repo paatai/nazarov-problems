@@ -1431,3 +1431,7 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   fixes only). Recorded on the N067 sheet: exp(−Cm²) ≤ P⁰{M > m} ≤ C exp(−c√m (log m)^{3/2}) for m ≥ 2, and the order of
   decay is open. The N067 disk stays half (half+); disks unchanged at 46/43/73/75. Commit a863d12a. Coordinator verdict in
   `targets/maxima-basin-tails/AUDIT.md`.
+- 2026-12-21 02:00 PT — All five sixth-pass candidates are launched or verified, so a **seventh-pass planner** (bc-fe9b5e00) was
+  started. It writes only `targets/SEVENTH_PASS_CANDIDATES.md` (same format as the sixth pass), looking first for
+  transplants of this run's verified proofs and the next steps on half sheets. Still running: checks for N047, N095(b)
+  and N180, and constructors for N094 (trigonometric ensemble), N196 (tricosm and hexacosm groups) and N116 (G).

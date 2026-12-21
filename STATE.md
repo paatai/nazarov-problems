@@ -62,6 +62,8 @@ Status at 2026-12-21 01:59 PT:
     - N196, the tricosm and hexacosm groups (bc-4d58070e, `targets/fiid-matchings/constructor_D.md`);
     - N180, the C^{1,α} threshold (bc-778eef81, `targets/nonsmooth-decay/constructor_B.md`): claim under review, hostile
       audit B bc-f579f63e and blind B bc-47166326.
+  - Seventh-pass planning (bc-fe9b5e00, launched 2026-12-21 02:00 PT): writes `targets/SEVENTH_PASS_CANDIDATES.md` (transplants of
+    this run's verified proofs, next steps on half sheets, red entries with a new angle; also ranks the N095(b) upper tail).
   - N116 constructor G (bc-6be64b4e, `targets/barker-larman-planar/constructor_G.md`), launched 2026-12-21 00:55 PT, on the hypothesis
     (H_F) of constructor F: a right inverse near the certified body, which would give an exact counterexample.
   - N162 paper FINAL (2026-12-21 01:42 PT): revision 3.3, 20 pp. Both paper audits confirmed it; audit 3's scope fix N2
