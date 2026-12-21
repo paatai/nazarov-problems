@@ -28,7 +28,7 @@
 \noindent\textbf{Area:} Operator theory and partial differential equations.\\
 \textbf{Source:} F.~Nazarov, K.~Zumbrun, \emph{Instantaneous smoothing and exponential decay of solutions for a degenerate evolution equation with application to Boltzmann's equation}, Kinet.\ Relat.\ Models \textbf{15} (2022), no.~4, 729--752; arXiv:2203.14862, DOI 10.3934/krm.2022012 \cite{NZ}. Location: \S5 ``Discussion and open problems'', second paragraph, p.~18 of arXiv v1.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial, for the Lipschitz version of the question: bounded exponentially decaying solutions that are not Lipschitz (not differentiable, not $C^1$) exist for every Lipschitz constant $\gamma>0$ whenever $A$ has non-closed range and some positive spectrum; for $A=\operatorname{diag}(2^{-n})$ also with a $C^1$ nonlinearity of small derivative, but not with a $C^{1,\alpha}$ one: if $D\cG$ is H\"older continuous on bounded sets and $\sup\|D\cG\|<1$, every bounded weak solution is $C^1$, for every bounded self-adjoint $A$; with closed range ($\gamma<1$) bounded solutions are Lipschitz; the question of the source for the motivating bilinear model $\cG(x)=B(x,x)$ remains open (for the class (1.2) as a whole it is trivial, since the class contains $\cG\equiv0$); paper final (passed two independent paper audits) --- see the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial, for the Lipschitz version of the question: bounded exponentially decaying solutions that are not Lipschitz (not differentiable, not $C^1$) exist for every Lipschitz constant $\gamma>0$ whenever $A$ has non-closed range and some positive spectrum; for $A=\operatorname{diag}(2^{-n})$ also with a $C^1$ nonlinearity of small derivative, but not with one whose derivative is Dini continuous (in particular, not with a $C^{1,\alpha}$ one): if $D\cG$ is Dini continuous on bounded sets and $\sup\|D\cG\|<1$, every bounded weak solution is $C^1$, for every bounded self-adjoint $A$; with closed range ($\gamma<1$) bounded solutions are Lipschitz; the question of the source for the motivating bilinear model $\cG(x)=B(x,x)$ remains open (for the class (1.2) as a whole it is trivial, since the class contains $\cG\equiv0$); paper final (passed two independent paper audits) --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -64,7 +64,7 @@ verified (passed hostile audit and blind reconstruction) --- partial, for the Li
 \textbf{Lipschitz version.} Replace (1.2) by: $\cG(0)=0$ and $\|\cG(u)-\cG(v)\|\le\gamma\|u-v\|$ for all $u,v$ (no differentiability).
 For $\gamma\le\frac14$, steps~1--2 of the proof of \cite[Theorem~1.3]{NZ} use only this and give $x\in H^1_{loc}$ and exponential decay for
 every bounded weak solution; the same steps give $x\in H^1_{loc}$ for every $\gamma<1$, as noted in \cite[Remark~1.2]{NZ}. Must
-bounded decaying solutions then be smooth? Answer: no in general, yes if $D\cG$ is H\"older continuous (item (vii)).
+bounded decaying solutions then be smooth? Answer: no in general, yes if $D\cG$ is Dini continuous (item (viii)).
 \begin{itemize}
 \item[(i)] (Theorem~1) Let $A=\operatorname{diag}(2^{-n})_{n\ge0}$ on $\ell^2$. For all $\gamma,\varepsilon>0$ there are such a $\cG$ and a
 solution $x$ of (1.1) (the equation holds at every $t\ge0$) with $\|x(t)\|\le\varepsilon e^{-t}$, $x\in C^\infty$ on $[0,1)$ and on
@@ -96,18 +96,39 @@ $D^2\cG$ bounded on bounded sets), every bounded weak solution is $C^1$ on $(0,\
 $\theta<\alpha$; in particular it is locally Lipschitz. At $\gamma=1$ none of this holds ($A=0$, $\cG=\mathrm{Id}$). So the $C^1$
 example (v) is sharp in the H\"older scale: there are no non-Lipschitz examples with $\cG\in C^{1,\alpha}$. For $C^1$ nonlinearities
 the threshold of (vi) is $1$ for every $p<\infty$, in contrast with $\gamma_p^{\rm opt}\le C/\sqrt p$ for Lipschitz ones.
+\item[(viii)] (Dini nonlinearities, any $A$) Let $A$ be any bounded self-adjoint operator, $\gamma<1$, and
+$\cG\in C^1$ with $\cG(0)=0$ and $\sup\|D\cG\|\le\gamma$. Suppose that $D\cG$ is Dini continuous on bounded sets:
+$\|D\cG(u)-D\cG(v)\|\le\omega_R(\|u-v\|)$ for $\|u\|,\|v\|\le R$, with a nondecreasing function $\omega_R$ such that
+$\int_0^1\omega_R(r)\,dr/r<\infty$. Then every bounded weak solution is $C^1$ on $(0,\infty)$. On compact subintervals, for
+$|t-s|$ small and every $\theta<1$,
+\[
+\|x'(t)-x'(s)\|\le C\int_0^{L|t-s|^{1/2}}\omega_R(r)\,\frac{dr}r+C|t-s|^{\theta/2},
+\]
+where $R=\|x\|_{L^\infty}$, $L$ is a local bound for $\|x'\|$, and $C$ may depend on $\theta$. Only a Dini modulus of $D\cG$ along
+the trajectory is used. If $D\cG$ is $\alpha$-H\"older on bounded sets with $0<\alpha<1$, then $x'$ is locally $\alpha$-H\"older,
+which is the endpoint of (vii). If $x$ is a bounded weak solution for which $D\cG(x(t))$ commutes with $A$ for all $t$, then $x$ is
+locally Lipschitz; here no modulus is needed. For the $\cG$ of example (v) the modulus of $D\cG$ along the curve at the singular point
+is of exact order $(\log\frac1r)^{-1/2}$. It is neither Dini nor square-Dini, and (viii) shows that no choice of $\cG$ realizing that
+curve has a Dini modulus along it.
 \end{itemize}
 These results concern the Lipschitz version only and do not answer the question of the source: under (1.2) every bounded solution is
 $C^\infty$ \cite[Theorem~1.3]{NZ}, and in the Lipschitz class ``small in $H^1$'' has no meaning, since the hypothesis is invariant under
 $x\mapsto\lambda x$, $\cG\mapsto\lambda\cG(\cdot/\lambda)$. What they show is that the smoothing in \cite[Theorem~1.3]{NZ} fails when
-(1.2) is weakened to a Lipschitz condition with small constant, or even to $\cG\in C^1$ with small derivative, and (vii) shows that a
-H\"older condition on $D\cG$ restores $C^1$ smoothing for every $\gamma<1$.
+(1.2) is weakened to a Lipschitz condition with small constant, or even to $\cG\in C^1$ with small derivative, and (vii) and (viii)
+show that a H\"older, or even Dini, condition on $D\cG$ restores $C^1$ smoothing for every $\gamma<1$.
 
 \textbf{Open:} the question of the source for the motivating bilinear model $\cG(x)=B(x,x)$, that is, bounded decaying solutions that are
 not small in $H^1$. For the class (1.2) as a whole the question is trivial, since the class contains $\cG\equiv0$ (see the linear case in
 Section~\ref{sec:prev}).
-Also open: the weakest modulus of continuity of $D\cG$ that forces Lipschitz solutions (the proof of (vii) needs a power modulus,
-while in example (v) the modulus along the curve is logarithmic), and the gap between $c/p$ and $C/\sqrt p$ in (vi).
+Also open: the weakest modulus of continuity of $D\cG$ that forces Lipschitz solutions. By (viii) a Dini modulus
+($\int_0\omega(r)\,dr/r<\infty$) gives even $C^1$ solutions. In example (v) the modulus along the curve at its singular point is of
+order $(\log\frac1r)^{-1/2}$, which fails even the square-Dini condition $\int_0\omega(r)^2\,dr/r<\infty$. So in the scale
+$\omega(r)=(\log\frac1r)^{-\beta}$, (viii) covers $\beta>1$ and (v) sits at $\beta=\frac12$. The range $\frac12<\beta\le1$ is open; in
+particular it is not known whether a square-Dini modulus suffices. The frozen-coefficient square-function bound from which this would
+follow by an absorption argument fails, for every $\gamma\in(0,1)$, for suitable non-commuting couplings of norm at most $\gamma$, so
+this route does not settle the question. For divergence-form elliptic equations a square-Dini modulus does not suffice for Lipschitz
+solutions \cite{MM22}.
+Also open: the gap between $c/p$ and $C/\sqrt p$ in (vi).
 \end{quote}
 Mechanism: a free slow mode $ae^{-t}e_0$ acts as a clock that makes $t\mapsto x(t)$ bi-Lipschitz on compact time intervals, so a forcing
 $g=(Ax)'+x$ with small enough Lipschitz constant in time satisfies $\|g(s)-g(t)\|\le\gamma\|x(s)-x(t)\|$, and the Kirszbraun--Valentine
@@ -121,19 +142,41 @@ $(i\omega A+I-P(t_1))^{-1}$, uniformly in $A$ and with no commutation between $A
 of Benedek, Calder\'on and Panzone \cite{BCP} then gives $L^p$ bounds for every $p<\infty$, and a contraction on short time windows
 gives $x'\in L^p_{loc}$. With a H\"older modulus, difference quotients of $y$ in $L^p$ give H\"older continuity of $y$.
 
+Mechanism of (viii): freeze $P(t)=D\cG(x(t))$ at a time $t_0$ on a window of length $r$. The kernel $K$ of
+$(i\omega A+I-P(t_0))^{-1}$ satisfies $\|K(t)\|\le C/|t|$, $\|K'(t)\|\le C/t^2$ and the identity $K'(t)A=-K(t)(I-P(t_0))$ for $t\ne0$,
+uniformly in $A$ and with no commutation. The identity moves $A$ off the unknown. It gives an interior estimate for the frozen
+homogeneous equation that does not see $\|A\|$, which becomes $\|A\|/r$ after rescaling a window to unit length. An $L^2$ Campanato
+iteration over the windows $\kappa^jr$ then converges when $\sum_j\omega(\kappa^jr)<\infty$, that is, when the modulus is Dini. The full
+proof is in \texttt{targets/dini-threshold/constructor\_A.md}.
+
 \noindent\emph{Novelty and credit for (vii).} We found no earlier statement of (vii), and \cite{NZ} has no citing works.
 \cite[Remark~1.4]{NZ} states without proof that $\cG\in C^r$ gives $C^{r-1}$ solutions, so $C^1$ solutions for $\cG\in C^2$. A talk
 abstract of K.~Zumbrun (Princeton, February 2023; joint work with F.~Nazarov) announced $C^1$ regularity for $t>0$ under
 $\|D\cG\|\le\gamma<1$, presumably for the smooth nonlinearities of \cite{NZ}. So the result was expected. Item (v) shows that continuity
 of $D\cG$ alone is not enough, and (vii) gives a precise sufficient condition. The methods are standard: freezing of coefficients as
-in maximal regularity \cite{PS01}, operator-valued Fourier multipliers \cite{BCP}, and a Besov-to-H\"older embedding.
+in maximal regularity \cite{PS01}, operator-valued Fourier multipliers \cite{BCP}, and a Besov-to-H\"older embedding. The H\"older
+statement is not new in substance; see the credit for (viii).
+
+\noindent\emph{Novelty and credit for (viii).} We found no earlier statement of the Dini case of (viii) for indefinite $A$. For $A\ge0$ it is
+essentially known. If $A\ge0$ is injective, then $w=Ax'$ solves $w'+(I-P(t))A^{-1}w=0$, a parabolic equation with constant domain, and
+the $C^1$ statement follows from the evolution operator that Muramatu and Tojima \cite{MT01} construct under a Dini condition; the case of
+a kernel reduces to this one. The H\"older statements of (vii) and (viii) are not new in substance. For $A\ge0$ they follow in the same way
+from Tanabe \cite{Ta60} ($C^1$ solutions) and from Acquistapace and Terreni \cite[Theorem~5.4]{AT85} (the exponent $\alpha$), and for
+injective $A$ and $\alpha\ne\frac12$ they are contained in substance in Campanato \cite{Ca75}. For arbitrary $A$ they follow, by a
+contraction argument on short time windows, from the operator-valued Fourier multiplier theorem on $C^\alpha$ of
+\cite[Theorem~5.3]{ABB} (see \cite{Bu15} for degenerate equations); this does not give the Dini case. The method is standard: freezing of
+coefficients, an interior estimate for the frozen problem, and an iteration over dyadic scales that turns a Dini modulus into
+$\int_0^r\omega(s)\,ds/s$, as for elliptic equations with Dini-continuous coefficients \cite{DK17,Li17} and, in the $L^2$ form used here,
+as in \cite{Ca75}. What is new, as far as we can tell, is the Dini case for indefinite $A$, where a forward and a backward parabolic
+equation are coupled at principal order, with constants uniform in $A$. The added ingredient is the interior estimate for the frozen
+degenerate equation, obtained from the identity $K'A=-K(I-P(t_0))$, which needs no sign of $A$.
 
 The proofs in this section were generated using Grok Bot using Grok Build.
 
-\noindent Audit record: \texttt{targets/nonsmooth-decay/AUDIT.md}.\\
+\noindent Audit records: \texttt{targets/nonsmooth-decay/AUDIT.md}; \texttt{targets/dini-threshold/AUDIT.md} (item (viii)).\\
 Paper: Curated by Paata Ivanisvili, \emph{Failure of instantaneous smoothing for a degenerate evolution equation with Lipschitz
-nonlinearity} (\texttt{paper/nonsmooth-decay/main.pdf}, 25~pp.; paper final, revision 2.1; passed four independent paper audits). The paper
-covers (i)--(vii).
+nonlinearity} (\texttt{paper/nonsmooth-decay/main.pdf}, 25~pp.; paper final, revision 2.2; revision 2.1 passed four independent paper audits, and revision 2.2 changes only credits). The paper
+covers (i)--(vii); (viii) is not in the paper.
 
 \small
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
@@ -143,5 +186,14 @@ covers (i)--(vii).
 \bibitem{BCP} A.~Benedek, A.~P.~Calder\'on, R.~Panzone, \emph{Convolution operators on Banach space valued functions}, Proc.\ Nat.\ Acad.\ Sci.\ U.S.A.\ \textbf{48} (1962), 356--365.
 \bibitem{PS01} J.~Pr\"uss, R.~Schnaubelt, \emph{Solvability and maximal regularity of parabolic evolution equations with coefficients continuous in time}, J.\ Math.\ Anal.\ Appl.\ \textbf{256} (2001), 405--430.
 \bibitem{JZ} M.~Johanis, L.~Zaj\'{\i}\v{c}ek, \emph{On $C^1$ Whitney extension theorem in Banach spaces}, J.\ Funct.\ Anal.\ \textbf{289} (2025), no.~9, 111061; arXiv:2403.14317.
+\bibitem{MT01} T.~Muramatu, T.~Tojima, \emph{Construction of the evolution operator of parabolic type}, Osaka J.\ Math.\ \textbf{38} (2001), 419--434.
+\bibitem{Ta60} H.~Tanabe, \emph{On the equations of evolution in a Banach space}, Osaka Math.\ J.\ \textbf{12} (1960), 363--376.
+\bibitem{Ca75} S.~Campanato, \emph{Risultati di regolarit\`a locale e globale per soluzioni di equazioni differenziali del I ordine in spazi di Hilbert.~IV}, Ann.\ Mat.\ Pura Appl.\ (4) \textbf{107} (1975), 211--244.
+\bibitem{AT85} P.~Acquistapace, B.~Terreni, \emph{On the abstract nonautonomous parabolic Cauchy problem in the case of constant domains}, Ann.\ Mat.\ Pura Appl.\ (4) \textbf{140} (1985), 1--55.
+\bibitem{ABB} W.~Arendt, C.~Batty, S.~Bu, \emph{Fourier multipliers for H\"older continuous functions and maximal regularity}, Studia Math.\ \textbf{160} (2004), no.~1, 23--51.
+\bibitem{Bu15} S.~Bu, \emph{Well-posedness of degenerate differential equations in H\"older continuous function spaces}, Front.\ Math.\ China \textbf{10} (2015), no.~2, 239--248.
+\bibitem{DK17} H.~Dong, S.~Kim, \emph{On $C^1$, $C^2$, and weak type-$(1,1)$ estimates for linear elliptic operators}, Comm.\ Partial Differential Equations \textbf{42} (2017), no.~3, 417--435; arXiv:1607.04361.
+\bibitem{Li17} Y.~Y.~Li, \emph{On the $C^1$ regularity of solutions to divergence form elliptic systems with Dini-continuous coefficients}, Chin.\ Ann.\ Math.\ Ser.~B \textbf{38} (2017), no.~2, 489--496; arXiv:1605.00535.
+\bibitem{MM22} V.~Maz'ya, R.~McOwen, \emph{Gilbarg--Serrin equation and Lipschitz regularity}, J.\ Differential Equations \textbf{312} (2022), 45--64; arXiv:2108.05764.
 \end{thebibliography}
 \end{document}

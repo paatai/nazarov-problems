@@ -403,3 +403,12 @@ addition shares line 4 with `\usepackage[hidelinks]{hyperref}`.
   - the Acknowledgments (l. 949–950), exactly "The proofs in this paper were generated using Grok Bot using Grok Build.";
   - all numbering;
   - code/, AUDIT_paper_1.md to AUDIT_paper_4.md, code_audit3/ and code_audit4/.
+
+## Revision 2.2 (12:52 PT, 21 December 2026): credits only
+
+Requested by `targets/dini-threshold/audit_hostile_A.md` (F4) and supported by `targets/dini-threshold/blind_reconstruction_A.md` (§9).
+- Related work: after the description of the proof of Theorem 12.7, three sentences say that the theorem is not new in substance and name the
+  sources (Tanabe 1960; Campanato 1975; Acquistapace–Terreni 1985; Arendt–Batty–Bu 2004, Theorem 5.3).
+- Novelty paragraph: Theorem 12.7 is no longer listed among the results on which the novelty rests.
+- Bibliography: AT, ABB, Ca, Ta added.
+No statement, proof or number changed.

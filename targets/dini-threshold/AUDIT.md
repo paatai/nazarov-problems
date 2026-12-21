@@ -47,4 +47,29 @@ Li17, ABB, Bu15.
 level 1 (bc-2e832ca7, fresh), brief `blind_statements_A.md` (claims P1–P7, P7 optional: the conditional reduction B6-cond) →
 `blind_reconstruction_A.md`, `code_blind_A/`. Both due about 13:45 PT.
 
-**Open:** hostile audit A (bc-14742999); blind A (bc-2e832ca7).
+## Hostile audit A (bc-14742999; delivered 12:47 PT)
+`audit_hostile_A.md` md5 79dc62f0814791329a539e5c81a66ffc, 206 lines; `code_audit_A/` (4 scripts with outputs). **VALID WITH FIXES**, no
+mathematical error. Every step on the attack list was re-derived: (K2) and its dyadic limit (also by a second proof through the pole
+representation in finite dimensions), Lemma I with the order of the operators, the Campanato bookkeeping, both passes of Theorem D and its
+local form, Claim S, Proposition WF, B6-cond, Cm. Fixes, all to the proposed sheet text: F1 (ω_R nondecreasing; quantifier in the
+commuting case), F2 (the failure of the frozen bound does not show that a proof "would have to use" the trajectory), F3 and F4 (credits: the
+Hölder statements follow from Arendt–Batty–Bu 2004, Theorem 5.3, by a contraction argument on short windows, and for A ≥ 0 injective,
+α ≠ ½, they are contained in substance in Campanato 1975), F5 (bibliography, label, header).
+
+## Blind reconstruction A (bc-2e832ca7; delivered 12:49 PT)
+`blind_reconstruction_A.md` md5 39d376637a4cf0e5a074fa14ac3ff9b8, 443 lines; `code_blind_A/`. **P1–P7 VALID**, with its own complete proofs of
+P1–P5 and P7 (L² Campanato iteration with a different key lemma: decay of the mean oscillation for the frozen homogeneous equation, uniform
+in A). P6 (novelty) VALID AS STATED with two qualifications: Q1, for A ≥ 0 the qualitative Dini statement follows from the parabolic theory
+with constant domain (Muramatu–Tojima 2001, Main Theorem; for Hölder moduli Tanabe 1960 and Acquistapace–Terreni 1985, Theorem 5.4), after the
+substitution w = Ax′; Q2, for arbitrary A and 0 < α < 1 the endpoint D′ follows from item (vii) and Arendt–Batty–Bu 2004, Theorem 5.3.
+It also improves the constant of Proposition WF from 1/(4(1+γ)) to 1/4 (not used).
+
+## Coordinator verdict (12:52 PT): VERIFIED
+Both checks pass and agree. Recorded on the N180 sheet as item (viii), with a mechanism paragraph, a new "Also open" paragraph (open window
+½ < β ≤ 1 in the scale (log 1/r)^{−β}), a credit paragraph and nine bibliography entries. All fixes F1–F5 were applied. The credit
+paragraph combines F3 with Q1 and Q2: for A ≥ 0 the result is essentially known, the Hölder statements are not new in substance, and what is new
+as far as we can tell is the Dini case for indefinite A with constants uniform in A. The same credit sentence was added to the paragraph for
+(vii) and to the paper (`paper/nonsmooth-decay/`, revision 2.2, credit only).
+
+N180 stays half: the question of the source for the bilinear model is untouched. Not claimed: B6 (square-Dini suffices for Lipschitz
+solutions). **Target closed.**

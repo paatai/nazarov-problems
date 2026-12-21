@@ -230,3 +230,8 @@
 - 2026-12-21 03:45 PT: paper audit 3 (bc-fa278117…) confirms Revision 2.1: **CONFIRMED**, no required fixes. The same ten lines differ; a
   fresh build gives identical text (25 pp.); code_audit3/check_rev21.py. AUDIT_paper_3.md md5 e32abd2c….
   **FINAL**: both paper audits confirm Revision 2.1 (main.tex md5 605a47b3…, main.pdf md5 1164abab…, 25 pp.).
+- 2026-12-21 12:52 PT: **Revision 2.2 (credits only).** The hostile audit and the blind reconstruction of `targets/dini-threshold` found that
+  Theorem 12.7 (Hölder nonlinearities) is not new in substance: for A ≥ 0 it follows from parabolic theory with constant domain (Tanabe
+  1960, Campanato 1975, Acquistapace–Terreni 1985), and for arbitrary A from the C^α multiplier theorem of Arendt–Batty–Bu 2004, Theorem 5.3.
+  A few sentences in Section 1.5 and four references were changed or added; no statement or proof changed. main.tex md5 b824733b…, main.pdf
+  25 pages, md5 ee7b9f49…; clean log. The paper stays FINAL.
