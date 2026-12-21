@@ -1081,3 +1081,15 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   - Launched a hostile audit C (bc-0b6a4264, `audit_hostile_C.md`) and a blind reconstruction C (bc-6c499663, level 1,
     claims R1–R4 in `blind_statements_C.md`). The disk stays half either way; if both pass, the result is added to
     the sheet's partial result.
+- 2026-12-20 21:48 PT — N095 constructor B continuation (bc-629442a9) report. Target (U), the speed-R² upper tail, is still open.
+  - Claimed [proved, audit pending]:
+    - Theorem B: the unconditional upper tail at speed R for Bargmann–Fock. With the verified lower tail, this gives
+      two-sided exponential concentration at speed R (previous best: super-polynomial, McAuley 2026).
+    - Theorem B′: speed R² for components of diameter ≥ δ.
+    - Proposition 3.1: A's proposed lemma (LB2) is false.
+    - Lemma T; Propositions E and J; Lemmas H and H′.
+    - The reduction of target (U) to (MEP_joint), an exponential joint tail for extrema with tiny values.
+  - Committed at d2e3d5ae (md5 2df879f5).
+  - Launched a hostile audit B (bc-2e0ddd20, `audit_hostile_B.md`) and a blind reconstruction B (bc-f5a614c5, level 1,
+    R1–R5 in `blind_statements_B.md`; the verified paper is allowed reading). N095 stays half; if both pass, the
+    result is added to the partial result.
