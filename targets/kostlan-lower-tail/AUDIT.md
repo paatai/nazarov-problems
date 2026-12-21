@@ -114,3 +114,31 @@ this one check.
 - Blind reconstruction B by bc-7a5e5959 (fresh), from `blind_statements_B.md` (claim K5), writing
   `blind_reconstruction_B.md`.
 - If both pass, the sheet's item (8) will say that the speed is optimal along all n.
+
+## Hostile audit A2: the blind's odd-n Proposition 6.1 (2026-12-21 02:58 PT)
+`audit_hostile_A2.md` (md5 41af53e1…, 282 lines) and `code_audit_A2/`, by bc-009f636f, on `blind_reconstruction_A.md` §6.2
+(md5 8b09da18…). It did not open blind_reconstruction_B.md.
+
+**Verdict:** VALID WITH FIXES (cosmetic; no logical gap).
+- Checked line by line: the norm bound, the Gaussian coordinates, the slope bound with Wendel, the implicit-function
+  argument (Z(f_n) ≅ S^{m−1}), GCI over symmetric convex closed cap sets, liminf q_n ≥ q_BF > 0, and Cameron–Martin for a
+  symmetric set.
+- Fixes:
+  - F1: Φ̄(1/(4√2)) = 0.4298419, so write 0.4299;
+  - F2: the bound P{χ²_{n+1} < n/2} ≤ e^{−0.0966(n+1)} fails for n ≥ 239387, since the sharp Chernoff exponent is
+    0.0965736; write 0.0965. The conclusion h ≥ 0.13T for n ≥ 71 is unaffected;
+  - F3: a cross-reference, §6.3 → §6.2.
+- Optional O1: an exact closed form h/T = ∫_0^φ cos^n / ∫_0^{π/2} cos^n gives h ≥ 0.193T and slope ≥ 0.77T√n for every odd
+  n, which removes n ≥ 71, Wendel and Chernoff.
+
+**Literature:**
+- m = 1, even degree: known with the exact constant, Dembo–Mukherjee, Ann. Probab. 43 (2015), Remark 1.9 (binomial
+  polynomials). Added to the N095 sheet's credit for item (8) (2026-12-21 02:58 PT; the reference was checked).
+- m = 1, odd degree: no "exactly one real root" statement for elliptic polynomials was found (the Kac-polynomial analogue
+  is Dembo–Poonen–Shao–Zeitouni, JAMS 2002).
+- m ≥ 2: nothing found; new as far as we can tell, but elementary.
+
+**Numerics (m = 1):** 6,570 perturbations all gave exactly one zero in [0, π), and −log P{N = 2}/√n lies between 0.39 and
+0.87 for n = 5 to 51.
+
+Awaiting blind B (bc-7a5e5959) on K5 before recording odd-n optimality.

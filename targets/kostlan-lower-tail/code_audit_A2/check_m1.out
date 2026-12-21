@@ -1,0 +1,21 @@
+(A) deterministic check of step (3) on S^1: #zeros of h + g in [0, pi) for ||g||_n <= 0.99
+    n=  1: 1002 perturbations, 0 with != 1 zero in [0, pi); min_grid max(|v|,|v'|/sqrt n) = 10.615
+    n=  3: 1004 perturbations, 0 with != 1 zero in [0, pi); min_grid max(|v|,|v'|/sqrt n) = 9.220
+    n=  5: 1006 perturbations, 0 with != 1 zero in [0, pi); min_grid max(|v|,|v'|/sqrt n) = 8.896
+    n= 11: 1012 perturbations, 0 with != 1 zero in [0, pi); min_grid max(|v|,|v'|/sqrt n) = 8.653
+    n= 21: 1022 perturbations, 0 with != 1 zero in [0, pi); min_grid max(|v|,|v'|/sqrt n) = 8.539
+    n= 71: 1072 perturbations, 0 with != 1 zero in [0, pi); min_grid max(|v|,|v'|/sqrt n) = 8.549
+    n=151: 452 perturbations, 0 with != 1 zero in [0, pi); min_grid max(|v|,|v'|/sqrt n) = 8.580
+
+(B) Monte Carlo P{N(f_n) = 2} (exactly one real root), odd n, m = 1 (grid 32(n+1) points on [0, pi))
+    n=  5:   83376 / 200000 -> P = 4.169e-01 (+- 1.1e-03),  -log P / sqrt n = 0.391
+    n=  9:   40648 / 200000 -> P = 2.032e-01 (+- 9.0e-04),  -log P / sqrt n = 0.531
+    n= 15:   25232 / 300000 -> P = 8.411e-02 (+- 5.1e-04),  -log P / sqrt n = 0.639
+    n= 25:    9612 / 400000 -> P = 2.403e-02 (+- 2.4e-04),  -log P / sqrt n = 0.746
+    n= 37:    4254 / 600000 -> P = 7.090e-03 (+- 1.1e-04),  -log P / sqrt n = 0.814
+    n= 51:    1638 / 800000 -> P = 2.047e-03 (+- 5.1e-05),  -log P / sqrt n = 0.867
+
+real	0m24.125s
+user	0m19.562s
+sys	0m4.554s
+DONE
