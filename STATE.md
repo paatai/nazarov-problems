@@ -263,8 +263,9 @@ Status at 2026-12-21 02:58 PT:
         keep "new as far as we can tell". Version 2 requested 08:59 PT. Blind A DONE 09:05 PT (md5 033a82cf…, 657 lines): Z1–Z6
         VALID (own proofs; Z5(b) unconditional by a Gauss-map bound and a co-area first-moment bound). New credit: Hegde
         arXiv:2612.12353 (Dec 2026; Lemma 4.1 restriction estimate ~ (CM); Theorem 1.3 critical-point holes give special cases
-        of Theorem 4(b)) and Lakshmi Priya Theorem 1.8 / Lemma 5.1; sent to the constructor for version 2 at 09:07 PT. Open:
-        version 2, its confirmation, verdict;
+        of Theorem 4(b)) and Lakshmi Priya Theorem 1.8 / Lemma 5.1; sent to the constructor for version 2 at 09:07 PT. Version 2
+        DONE 09:19 PT (md5 20d99f50…, 1088 lines; F1–F9, R1–R11, C1–C2); confirmation requested 09:21 PT from bc-23ee4aad. Open:
+        confirmation, verdict;
       - rank 3, N095(b): upper tail at speed L and large components at speed L^2 (m = 2) or L^{m/(m−1)} (m ≥ 3) for the
         trigonometric ensembles (bc-d873605b, `targets/trig-upper-tail/`, due 10:00 PT): constructor A DONE 06:20 PT (md5
         9e7f096c…, 409 lines), PROVED — Theorem A (speed L, every m ≥ 2, cube and ball), Theorem B (N^{≥δ}, speed L^{m/(m−1)}); B⁺

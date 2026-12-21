@@ -146,5 +146,23 @@ KNOWN up to a logarithm, Aguirre–Nguyen–Wang Theorem 2.9) and Z4 (NEW; BMW19
 **Sent to the constructor 09:07 PT** for version 2: cite Hegde (Lemma 4.1 next to (CM) and Proposition 2; Theorem 1.3 with the
 enclosed-extremum remark as special cases of Theorem 4(b)) and Lakshmi Priya Theorem 1.8 and Lemma 5.1.
 
-**Open:** constructor version 2 and the auditor's confirmation of it; then the coordinator verdict and the credit changes to items
-(1), (8), (11) and (15) (the latter is the open point O1 of `kodaira-lower-tail`).
+## Constructor version 2 (bc-eef35e70; saved 2026-12-21 09:19 PT)
+`constructor_A.md` rewritten in place (md5 20d99f50…, 1088 lines; v1 98063993…, 782 lines), with a "Version 2 changes" table.
+- F1–F9 applied: Lemma K for radii ≤ π/2 (at most one ball above); new Lemma 7.4a (N(F; B(R)) ≤ #domains ≤ N(F; B(R + 1)), so BMW's
+  constant is ν(0) and Remark 7.4 concludes for nodal domains); ν(ℓ) ∈ [0, ∞] under the weaker hypotheses; Theorem 4(a) constants;
+  new Lemma 8.3 (the audit's route B: Sard for the Gauss map, averaging over directions, a Fatou form of Kac–Rice; C² paths), so
+  Theorem 4(b) is tagged [proved]; "no decay of correlations" dropped; Lemma K called standard (Gayet–Welschinger); the sheet text is
+  the audit's §7.4 text; Remark 7.5's last sentence deleted.
+- R1–R11 accepted.
+- C1 (Hegde, arXiv:2612.12353): Lemma 4.1 with Lemma 3.7 / Corollary 3.8 cited next to (CM); Proposition 2 no longer claimed as new;
+  the architecture of Hegde's proof of his Theorem 1.1 is noted as the same as Theorem 1's; Theorem 1.3 recorded as special cases of
+  4(b), whose novelty now reads "in this generality". C2 (Lakshmi Priya): Theorem 1.8 a special case of 4(b) (d = 2), Lemma 5.1 a
+  (CM)-kind restriction estimate.
+- Constructor's own statement: no blind file opened, no git writes.
+
+**Confirmation requested 09:21 PT** from the hostile auditor (bc-23ee4aad): Lemma 8.3 and the rewritten proof of (∗) line by line,
+Lemma 7.4a, C1 and C2 against the sources (and whether Theorem 1's own credit should name Hegde), the final LaTeX for items (16)–(18)
+and the credit sentences of items (1), (8), (11), and the rest of the diff.
+
+**Open:** the auditor's confirmation of version 2; then the coordinator verdict and the credit changes to items (1), (8), (11) and
+(15) (the latter is the open point O1 of `kodaira-lower-tail`).

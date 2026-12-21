@@ -2,13 +2,46 @@ Curated by Paata Ivanisvili
 
 # N095 credit check: the lower-deviation half of NS09 for general stationary fields (constructor A)
 
-STATUS (08:01 PT, Mon Dec 21 2026): COMPLETE (constructor A; not yet audited). Theorem 1 (criterion (CM) ⇒ lower tail at volume
-speed, every level, every $S$) [proved]; Proposition 2 [proved]; Theorem 3 (Kostlan, every $m\ge1$, every level, every open $U$)
-[proved]; Theorem 4: (a) [proved], (b) [conditional on the Kac–Rice inequality], (c) [heuristic]. Verdicts: the lower-tail
-inequalities of items (1), (8), (11) are reproved completely by the lower-deviation half of NS09 (§5.1, §7); the results stay
-NEW AS FAR AS WE CAN TELL, but their credit lines should name that route (§9). Literature (§6): the step is KNOWN for eigenfunction
-ensembles and the volume-speed lower tail is KNOWN for $m=1$ (BDFZ20 Prop. 1.3); its exceptional-set-free use for non-eigenfunction
-fields in $m\ge2$ is NEW AS FAR AS WE CAN TELL.
+STATUS (09:19 PT, Mon Dec 21 2026): VERSION 2, COMPLETE (constructor A; revision after hostile audit A, with credit points
+C1 (Hegde) and C2 (Lakshmi Priya) from the coordinator). Ready for the auditor's confirmation. No git write commands were run.
+
+## Version 2 changes
+
+Version 1 (08:01 PT; md5 98063993a2f9aba19e4efbe9e54b5611, 782 lines) was audited in `audit_hostile_A.md` (md5
+4bac531aadb7668f9b4788ca9d3a0197, 753 lines; verdict VALID WITH FIXES, no claim invalid). Version 2 applies the required fixes
+F1–F9 and the optional remarks R1–R11 of that audit. Section numbers below are those of this file.
+
+| fix | what changed | where |
+|-----|--------------|-------|
+| F1 | Lemma K, step (iii): the lower volume bound is used only for radii $\le\pi/2$; for $\rho'/\sqrt n>\pi/2$ at most one ball occurs. Statement unchanged | §7, proof of Lemma K |
+| F2 | BMW19 count nodal *domains*. New Lemma 7.4a: $N(F;B(R))\le\mathcal N(F;R)\le N(F;B(R+1))$, so BMW19's $c_{NS}(\rho)$ equals $\nu(0)$; Remark 7.4 now concludes for domains; BMW19's "$(\rho4)$" is $c_{NS}(\rho)>0$ | §7 Lemma 7.4a, Remark 7.4; ledger L7.4a, R7.4; §9.4 item (N) |
+| F3 | Under the weaker hypotheses the bound holds for every $\kappa<\nu(\ell)\in[0,\infty]$ (finiteness and positivity of $\nu(\ell)$ are not reproved); (W3) kept; the self-contradictory "no kernel decay" phrase replaced | §5.1 Verdict V1/V11; ledger V1, V11; §9.2 sentence for (11) |
+| F4 | Theorem 4(a): $\lvert\lambda\cdot x\rvert\le\frac14$; "$\varepsilon\in(0,\nu)$, $\nu>0$" | §8 Theorem 4(a) and its proof |
+| F5 | The Kac–Rice step of Theorem 4(b) is now Lemma 8.3 (route (B) of the audit: Sard's theorem for the Gauss map, averaging over directions, a Fatou form of Kac–Rice; $C^2$ paths), with route (A) ($C^3$ paths, Azaïs–Wschebor) recorded as an alternative. Theorem 4(b) and the monochromatic-wave consequence are now [proved] | §8 Lemma 8.3, proof of (b), "Consistency and gaps"; ledger T4b, MRW, L8.3; §9.4 item (N+2); §10 |
+| F6 | "No decay of correlations" removed from every credit text and qualified in the remark after Theorem 1 ((CM) forces $K\in L^2$) | §4 remark after Theorem 1; §6.3; §9.2 (1); §9.3 |
+| F7 | Lemma K is the standard mean-value inequality at scale $n^{-1/2}$ (Gayet–Welschinger; Welschinger's survey, Prop. 2.8); removed from every novelty list | ledger LK; §6.3; §7 Lemma K and V8; §9.1 (8); §9.2 (8); §9.4 credit |
+| F8 | Sheet text replaced by the audit's §7.4 text: $\nu(\ell)\in[0,\infty]$, $\kappa<\nu(\ell)$, $c=c(\kappa,\ell,F)$, $R_0=R_0(\kappa,\ell,F,S)$, nodal domains for BMW19, $N(f_n-\ell;U)$ defined, $n_0=n_0(\kappa,\ell,m,U)$, $C^2$ paths in (b) with Lemma 8.3. Items numbered (N), (N+1), (N+2) (item (15) of N095 is taken) | §9.4 |
+| F9 | Last sentence of Remark 7.5 ("On $\mathbb S^d$ and $\mathbb T^d$ both inputs are classical") deleted; Remark 7.5 stays [conditional] | §7 Remark 7.5 |
+| R1 | Lemma 3.4(iii): one-line proof from NS16 Theorem 1 with $S$ the cube | §3 Lemma 3.4 |
+| R2 | Constant slips: $c=s_0^2/(16T^m)$ in Theorem 3; $4\arcsin\tau\le2\pi\tau$ per period in the proof of $(\ast)$; range $2r\lvert x\rvert\le\pi$ in Lemma 8.2(ii) | §7 Step 5; §8 |
+| R3 | Šura-Bura parenthesis: $U\subset D$ suffices | §1 |
+| R4 | Proposition 2(a) stated for continuous $q$ | §5 |
+| R5 | Lemma 3.1: the $C^1$ version is constructed (mean-square derivative, Hölder version, identification) | §3 Lemma 3.1 |
+| R6 | Proposition 2(d): only "bounded density $\not\Rightarrow$ (CM)" is strict; whether (CM) is strictly weaker than the amalgam condition is not shown | §5 |
+| R7 | $\nu(\ell)$ uses the outer expectation when the count is not known to be measurable | §3 Lemma 3.4 |
+| R8 | Lemma 3.2 for $F+h$: its proof applies verbatim | §8, proof of (b) |
+| R9 | Remark (b) after Theorem 1 written with the explicit scale-dependent constants and the uniformity proviso | §4 |
+| R10 | Informational (the citation-index screen was not repeated by the audit; its arXiv and web searches found nothing contradicting §6); recorded, no other change | §6.2 |
+| R11 | Credit: within the project the route was first noticed in Remark (4) of the blind reconstruction of item (13) | §6.3; §9.4 credit |
+| C1 | Hegde, arXiv:2612.12353 (coordinator, 09:1x PT). Lemma 4.1 (restriction estimate; with Corollary 3.8 it bounds sums of squared suprema of $\nabla h$ over small balls) cited next to (CM) and Proposition 2, and the novelty wording for (CM)-type estimates toned down (Proposition 2 is no longer listed as new); the architecture of his proof of Theorem 1.1 recorded as close to Theorem 1. Theorem 1.3 gives special cases of Theorem 4(b) for $s<m$ at the rate $e^{-R^{s+o(1)}}$ (a critical-point hole in a ball containing $RS$ forces $N_S(R;F)=0$); the novelty of 4(b) is now stated "in this generality (every $\rho$ whose restriction to some bounded open set has no bounded density, $m\ge2$)" | §1 (CM); §5 Proposition 2; §6.2 new bullet; §6.3 KNOWN (v)–(vii) and NEW; §8 Lemma 8.1 note, "Relation to the literature", "Consistency and gaps"; §9.1–§9.4 (credit for (1), (8), (11), (N), (N+2)(b)); §10; ledger P2, T4b, MRW, LIT |
+| C2 | Lakshmi Priya, arXiv:2012.10302 (AIHP 62 (2026)). Theorem 1.8 ($m=2$, positive density $\psi$ on $\mathbb S^1$ with $\sqrt\psi\in C^5$, $\P\{N_R/\pi R^2\le\kappa\}\ge e^{-C_\kappa R}$ for small $\kappa$) recorded as another special case of Theorem 4(b); Lemma 5.1 cited as a restriction estimate of the (CM) kind | §1 (CM); §4 Remark (b); §5 Proposition 2; §6.2 her bullet; §6.3 KNOWN (v), (vii); §8 "Relation to the literature", "Consistency and gaps"; §9.1–§9.4; ledger P2, T4b, MRW, LIT |
+
+All of R1–R11 are accepted; none is declined. R4 and R7 offered two options each; the choices are those listed. C1 and C2 were
+supplied by the coordinator from the literature check of this target's blind reconstruction (the blind files were not opened);
+each citation was checked here against the arXiv source in /tmp (statements read, numbering confirmed by compiling). Also
+updated: this STATUS line, the claim ledger, §0 (the audit was read; the blind files of this target were not opened), §9.1 and
+§10. The version-1 sentence in (17)(b) on the monochromatic wave is dropped from the sheet text (§9.4 notes). Nothing else
+changed in substance.
 
 Conventions. Every claim carries one tag: [proved] (complete proof here, standard facts cited), [conditional] (proof complete
 modulo a named statement that is not proved here), [heuristic], [numerical], [failed]. "Item (k)" is item (k) of the N095 sheet
@@ -30,21 +63,24 @@ from copies in `/tmp/ns09lit/` only; nothing third-party is stored in the reposi
 | P2b | spectral density in the Wiener amalgam $W(L^\infty,\ell^1)$ implies (CM); in particular $p\le C(1+\lvert\lambda\rvert)^{-m-\eta}$, or $p$ bounded with compact support | [proved] |
 | P2c | (CM) implies $\rho\ll d\lambda$ with density $\le C_{CM}$ (up to a $2\pi$ factor) | [proved] |
 | P2d | a bounded spectral density with $(\rho1)$ does not imply (CM) | [proved] |
-| V1 | Theorem 1 + P2a reprove the lower-tail inequality of item (1) completely (every $S$, $c=c(\varepsilon,q)$, $R_0=R_0(\varepsilon,q,S)$, prefactor 1 instead of 2), under weaker hypotheses | [proved] |
+| P2 | P2a–P2d are restriction estimates of a known kind (Lakshmi Priya, Lemma 5.1; Hegde, arXiv:2612.12353, Lemma 4.1); not found in print in this form, no novelty claimed for them | (literature, §1, §6) |
+| V1 | Theorem 1 + P2a reprove the lower-tail inequality of item (1) completely (every $S$, $c=c(\varepsilon,q)$, $R_0=R_0(\varepsilon,q,S)$, prefactor 1 instead of 2); under weaker hypotheses only in the form "every $\kappa<\nu(\ell)\in[0,\infty]$" (F3) | [proved] |
 | V11 | Same for item (11) at every level $\ell$ (same $\nu(\ell)$); not the other parts of (11) ($0<\nu(\ell)<\infty$, sharpness, optimality for Bargmann–Fock, McAuley's identification) | [proved] |
-| LK | Lemma K: $\sum_j\sup_{C_j}\lvert P\rvert^2\le K\|P\|_B^2$ for Kostlan polynomials on separated cells of size $n^{-1/2}$, $K$ independent of $n$ (Fock-space mean value) | [proved] |
+| LK | Lemma K: $\sum_j\sup_{C_j}\lvert P\rvert^2\le K\|P\|_B^2$ for Kostlan polynomials on separated cells of size $n^{-1/2}$, $K$ independent of $n$ (Fock-space mean value). A standard mean-value inequality (Gayet–Welschinger; Welschinger's survey, Prop. 2.8); proof given for completeness, not claimed as new | [proved] |
 | N1 | Lemma K's scaling checked for $m=1$ on $(x_0^2+x_1^2)^{n/2}$ up to $n=1024$ (`code_A/lemmaK_check.py`) | [numerical] |
 | T3 | **Theorem 3**: Kostlan on $\mathbb S^m$, every $m\ge1$, every level $\ell$, every open $U$: $\P\{N(f_n-\ell;U)<\kappa\operatorname{vol}(U)n^{m/2}\}\le e^{-c\operatorname{vol}(U)n^{m/2}}$, $\kappa<\nu_{BF}(\ell)$ | [proved] |
 | V8 | Theorem 3 reproves the lower-tail inequality of item (8) completely, every $m\ge1$; not its optimality statements, not item (10) | [proved] |
 | R7.3 | Trigonometric ensembles (item (13)) by the same route | [heuristic] (sketch only; item (13) is recorded independently) |
-| R7.4 | BMW19's band-limited limit fields, $\alpha<1$: lower tail at volume speed, every level (BMW's (1.11) in exponential form) | [proved] |
+| L7.4a | Nodal domains versus nodal components: a.s. $N(F;B(R))\le\mathcal N(F;R)\le N(F;B(R+1))$ for regular $C^1$ fields (Lemma 7.4a) | [proved] |
+| R7.4 | BMW19's band-limited limit fields, $\alpha<1$, $d\ge2$: lower tail at volume speed, every level, for nodal components; for nodal domains, BMW19's (1.11) in exponential form | [proved] |
 | R7.5 | BMW19's band-limited ensembles $\Phi_T$ on compact manifolds, $\alpha<1$: lower tail at speed $T^d$ | [conditional] on a Plancherel–Pólya inequality for spectral subspaces and a uniform $C^1$ local Weyl law |
 | L8 | Cameron–Martin shift inequality; spectral-bump shifts (Lemmas 8.1, 8.2) | [proved] |
+| L8.3 | Kac–Rice upper bound for the number of components via $x_e$-extremal points, $C^2$ paths (Lemma 8.3: Sard for the Gauss map + Fatou form of Kac–Rice) | [proved] |
 | T4a | **Theorem 4(a)**: $\rho(B_r(0))/(r^m\log\frac1r)\to\infty$ $\Rightarrow$ $\P\{N_S(R;F)=0\}\ge e^{-o(R^m)}$; reproduces item (11)'s sharpness bounds | [proved] |
-| T4b | **Theorem 4(b)**: $m\ge2$, $C^2$ paths, no bounded density on some bounded open set $\Rightarrow$ $\P\{N_S(R;F)<\varepsilon\operatorname{vol}(RS)\}=e^{-o(R^m)}$ for every $\varepsilon>0$ | [conditional] on the Kac–Rice inequality (KR) |
+| T4b | **Theorem 4(b)**: $m\ge2$, $C^2$ paths, no bounded density on some bounded open set $\Rightarrow$ $\P\{N_S(R;F)<\varepsilon\operatorname{vol}(RS)\}=e^{-o(R^m)}$ for every $\varepsilon>0$. Special cases with rates: Hegde's Theorem 1.3 ($s$-Ahlfors-regular spectra, $s<m$, $e^{-R^{s+o(1)}}$, via critical-point holes) and Lakshmi Priya's Theorem 1.8 ($m=2$, random-wave class); new only in this generality | [proved] (v1: conditional on (KR); now via Lemma 8.3) |
 | T4c | **Theorem 4(c)**: the $m=1$ analogue, with the threshold $\lvert\lambda_\infty\rvert/\pi$ | [heuristic] |
-| MRW | Monochromatic random wave on $\R^d$, $d\ge2$: lower tail $\ge e^{-CR^{d-1}}$ (speed $R$ sharp for $d=2$, known from Lakshmi Priya) | [conditional] on (KR) |
-| LIT | Literature (§6.3): the lower-deviation step is KNOWN for eigenfunction ensembles (NS09, Rozenshein, Lakshmi Priya), the volume-speed lower tail is KNOWN for $m=1$ (BDFZ20 Prop. 1.3); its use without exceptional set for non-eigenfunction fields in $m\ge2$ is NEW AS FAR AS WE CAN TELL | (search record, §6) |
+| MRW | Monochromatic random wave on $\R^d$, $d\ge2$: lower tail $\ge\frac14e^{-C_\varepsilon R^{d-1}}$ (for $d=2$ weaker than Lakshmi Priya's Theorem 1.8; Hegde's Theorem 1.3 gives $\P\{N_S=0\}\ge e^{-CR^{d-1}\log R}$ in every $d$; no novelty claimed) | [proved] (v1: conditional on (KR)) |
+| LIT | Literature (§6.3): the lower-deviation step is KNOWN for eigenfunction ensembles (NS09, Rozenshein, Lakshmi Priya), the volume-speed lower tail is KNOWN for $m=1$ (BDFZ20 Prop. 1.3), Lemma K is a standard mean-value inequality, (CM)-type restriction estimates are KNOWN (Lakshmi Priya Lemma 5.1, Hegde Lemma 4.1), an argument of the same architecture is KNOWN for critical-point holes (Hegde Theorem 1.1); the use of the step without exceptional set for nodal counts of fields that are not eigenfunction fields, $m\ge2$, is NEW AS FAR AS WE CAN TELL, as a routine adaptation with no new method | (search record, §6) |
 
 ## 0. Reading record
 
@@ -53,6 +89,13 @@ Read in the repository: `targets/ROLES.md`; the N095 sheet (statement, items (1)
 its Lemmas were *not* relied on: every lemma used below is proved here); `targets/rm-lower-tail/constructor_A.md` (item (11));
 `targets/kostlan-lower-tail/constructor_A.md` §5–§12 (item (8)). Not opened: every in-flight folder and planning note listed
 in the task, and `targets/trig-lower-tail/AUDIT.md`.
+For version 2: read `targets/ns09-lower-tail/audit_hostile_A.md` in full, and §4 Remark (4) of
+`targets/trig-lower-tail/blind_reconstruction_A.md` again (for R11). Not opened: `blind_statements_A.md`,
+`blind_reconstruction_A.md` and `code_blind_A/` of this target (the blind reconstruction of this target was still running at
+08:59 PT; at 09:1x PT the coordinator relayed two credit points from its literature check, and the blind files were still not
+opened). For C1 and C2, read in `/tmp/ns09v2/` (arXiv sources, compiled to confirm numbering): Hegde arXiv:2612.12353 (Theorems
+1.1, 1.3, 1.4, Corollaries 3.4, 3.8, Proposition 3.5, Lemma 4.1, Theorem 5.1 and the proof of Theorem 1.1) and Lakshmi Priya
+arXiv:2012.10302 (Notation before Theorem 1.6, Theorems 1.6, 1.8, Lemma 5.1).
 
 Read in `/tmp/ns09lit/` (arXiv sources; numbering below is that of the arXiv versions, checked by compiling where stated):
 NS09 = Nazarov–Sodin arXiv:0706.2409v1 (Amer. J. Math. 131 (2009) 1337–1357; compiled: Claims 2.2–2.4, 2.11, Lemma 4.1,
@@ -81,11 +124,20 @@ Hypotheses used (not all at once):
 * $(\rho3)$ $\rho$ is not supported on a linear hyperplane; $(\rho2)$, $(\rho4)$ as in NS16 (only quoted);
 * **(CM)** there is $C_{CM}<\infty$ with
   $$\sum_{k\in\Z^m}\ \sup_{x\in k+[0,1]^m}\lvert h(x)\rvert^2\ \le\ C_{CM}\,\|h\|_H^2\qquad(h\in H).$$
+  Restriction estimates of this kind are not new. Lakshmi Priya (arXiv:2012.10302, Lemma 5.1) bounds $\|h\|^2_{L^2(B(T))}$ by
+  $CT^2\omega(1/T)\|h\|_H^2$ for large $T$ and spectral probability measures $\rho$ on the unit circle ($m=2$), $\omega$ the modulus of continuity
+  of the distribution function of $\rho$ in the angle (her $\omega_\nu$; the source omits the square on the left). Hegde
+  (arXiv:2612.12353, Lemma 4.1) bounds
+  $\sum_{1\le\lvert\alpha\rvert\le k+1}\int_{B_{2R}}\lvert D^\alpha h\rvert^2$, $k=\lfloor m/2\rfloor+1$, by $C_0R^m\,m_R\,\|h\|_H^2$, where $m_R$ is
+  the largest mass of a ball of radius $1/R$ for the weighted spectral measure $\lvert\lambda\rvert^2(1+\lvert\lambda\rvert^2)^k\rho(d\lambda)$; with
+  an interior Sobolev inequality (his Lemma 3.7 and Corollary 3.8) this controls $\sum_j\sup_{D_j}\lvert\nabla h\rvert^2$ over disjoint balls $D_j$ of
+  fixed radius in $B_R$ (proof of his Theorem 1.1), the gradient analogue of (CM). Both were checked against the sources in /tmp.
 
 For a bounded open set $U$ and $g\in C(\bar U')$, $U'\supset\bar U$ (or $g\in C(\R^m)$), $N(g;U)$ is the number of connected
-components of $Z(g)=\{g=0\}$ that are contained in $U$. (Whether $Z(g)$ is taken in $\R^m$ or in a compact $D\supset\bar U$ with
-$\bar U\subset\operatorname{int}D$ does not matter: a component $C$ of $Z(g)\cap D$ with $C\subset U$ has, by the Šura-Bura
-lemma, a clopen neighbourhood in $Z(g)\cap D$ inside $U$, which is then clopen in $Z(g)$, so $C$ is a component of $Z(g)$.)
+components of $Z(g)=\{g=0\}$ that are contained in $U$. (Whether $Z(g)$ is taken in $\R^m$ or in a compact $D\supset U$
+does not matter: a component $C$ of $Z(g)\cap D$ with $C\subset U$ has, by the Šura-Bura lemma, a clopen neighbourhood in
+$Z(g)\cap D$ inside $U$; since the open set $U$ lies in $\operatorname{int}D$, that neighbourhood is then clopen in $Z(g)$, so $C$
+is a component of $Z(g)$.)
 $\Lambda_t=(-\frac t2,\frac t2)^m$. $S$ is a bounded open convex set with $B(0,r_S)\subset S$; $N_S(R;g)=N(g;RS)$.
 Superadditivity: if $U_1,\dots,U_n\subset U$ are disjoint open sets then $N(g;U)\ge\sum_iN(g;U_i)$ (components contained in
 different $U_i$ are different).
@@ -147,10 +199,15 @@ disjoint with closures in $C_{i,d}\subset U$. With Lemma 2.2, $S^\mu_U(g)\le N(g
 gradient is locally $\beta$-Hölder for every $\beta<\alpha$, and for every fixed $\ell\in\R$, almost surely there is no
 $x\in\R^m$ with $F(x)=\ell$ and $\nabla F(x)=0$.
 
-*Proof.* $\E\lvert\partial_jF(x)-\partial_jF(y)\rvert^2=2\int\lambda_j^2(1-\cos\lambda\cdot(x-y))\,d\rho\le
-C\lvert x-y\rvert^{2\alpha}\int\lvert\lambda\rvert^{2+2\alpha}d\rho$ (use $1-\cos t\le2\lvert t\rvert^{2\alpha}$); Gaussian
-moments and Kolmogorov–Chentsov give a $C^{1}$ version with locally $\beta$-Hölder gradient, $\beta<\alpha$ (NS16 §1.1.1 and
-Appendix A state the case $(\rho1)$, "$F\in C^{2-}$"). Fix $\beta\in(\frac m{m+1},\alpha)$. $G=(F-\ell,\nabla F)$ is locally
+*Proof.* *The $C^1$ version.* Write $F(x)=\int e^{i\lambda\cdot x}dZ(\lambda)$ with $Z$ the Hermitian Gaussian random measure with
+control measure $\rho$, and let $D_jF(x)=\int i\lambda_je^{i\lambda\cdot x}dZ(\lambda)$ (in $L^2(\P)$, as $\int\lambda_j^2d\rho<\infty$); it is
+the mean-square derivative $\partial_jF$. Then $\E\lvert D_jF(x)-D_jF(y)\rvert^2=2\int\lambda_j^2(1-\cos\lambda\cdot(x-y))\,d\rho\le
+C\lvert x-y\rvert^{2\alpha}\int\lvert\lambda\rvert^{2+2\alpha}d\rho$ (use $1-\cos t\le2\lvert t\rvert^{2\alpha}$), so Gaussian moments
+and Kolmogorov–Chentsov give versions of $D_1F,\dots,D_mF$ that are locally $\beta$-Hölder for every $\beta<\alpha$. For fixed
+$x,y$, $F(y)-F(x)=\int_0^1DF(x+t(y-x))\cdot(y-x)\,dt$ a.s. (mean-square calculus; the pathwise Riemann sums of the continuous
+version converge pathwise and in $L^2(\P)$). As $F$ has continuous paths, a.s. this identity holds for all rational $x,y$, hence
+for all $x,y$ by continuity of both sides; so a.s. $F\in C^1$ with $\nabla F=DF$ locally $\beta$-Hölder. (NS16 §1.1.1 and
+Appendix A state the case $(\rho1)$, "$F\in C^{2-}$".) *Bulinskaya.* Fix $\beta\in(\frac m{m+1},\alpha)$. $G=(F-\ell,\nabla F)$ is locally
 $\beta$-Hölder. $G(x)$ is Gaussian with $F(x)$ independent of $\nabla F(x)$ ($\E F(x)\partial_jF(x)=-\partial_jK(0)=0$ since
 $K$ is even), $\operatorname{Var}F(x)=\rho(\R^m)>0$ and $\operatorname{Cov}\nabla F(x)=\int\lambda\lambda^{\mathsf T}d\rho$
 positive definite by $(\rho3)$; so $G(x)$ has a density bounded by some $p_*$, uniformly in $x$. Fix a unit cube $D$ and
@@ -179,18 +236,17 @@ $1-\gamma_*(A+rU_{H_D})\le\bar\Phi(r-a_0)\le\frac12e^{-(r-a_0)^2/2}$.
 
 **Lemma 3.4 (the constants).** [proved; the last sentence cites NS16] Put
 $\nu(\ell)=\sup_{t>0}t^{-m}\E N(F-\ell;\Lambda_t)$ and $\nu^\sharp(\ell)=\sup_{t>0,\mu>0}t^{-m}\E S^\mu_{\Lambda_t}(F-\ell)$, both in
-$[0,\infty]$. (i) $\nu(\ell)=\lim_{t\to\infty}t^{-m}\E N(F-\ell;\Lambda_t)$, and the same for $\E S^\mu_{\Lambda_t}$ at fixed $\mu$.
+$[0,\infty]$ ($\E$ is an outer expectation in the definition of $\nu(\ell)$ when $N(F-\ell;\Lambda_t)$ is not known to be measurable,
+i.e. without $(\rho1')$, $(\rho3)$; Theorem 1 itself is stated through $\nu^\sharp$, which needs no such convention). (i) $\nu(\ell)=\lim_{t\to\infty}t^{-m}\E N(F-\ell;\Lambda_t)$, and the same for $\E S^\mu_{\Lambda_t}$ at fixed $\mu$.
 (ii) $\nu^\sharp(\ell)\le\nu(\ell)$, with equality under $(\rho1')$, $(\rho3)$. (iii) Under $(\rho1)$–$(\rho3)$, $\nu(0)$ is the
 Nazarov–Sodin constant of $F$.
 
 *Proof.* (i) For $t'\ge t$, $\Lambda_{t'}$ contains $\lfloor t'/t\rfloor^m$ disjoint translates of $\Lambda_t$; superadditivity
 (also for $S^\mu$: witnesses in disjoint subcubes are witnesses in the big cube) and stationarity give
 $\E N(F-\ell;\Lambda_{t'})\ge\lfloor t'/t\rfloor^m\E N(F-\ell;\Lambda_t)$, so $\liminf_{t'}\ge$ every $t^{-m}\E N(\Lambda_t)$, i.e.
-$\liminf\ge\sup\ge\limsup$. (ii) $S^\mu\le N$; equality by Lemma 3.2 and monotone convergence in $\mu$. (iii) The
-integral-geometric sandwich of NS16 (Lemma 1 there) applied to cubes instead of balls gives, for $0<r<t/2$,
-$(t-2r)^m\E N(B_r)/\operatorname{vol}B_r\le\E N(\Lambda_t)\le(t+2r)^m\E N^*(B_r)/\operatorname{vol}B_r$ ($N^*$ counts components
-meeting the ball); NS16 (Theorem 1 and its proof) show that both ratios tend to $\nu_{NS}$ as $r\to\infty$. (Item (11) records the
-same identification.) $\square$
+$\liminf\ge\sup\ge\limsup$. (ii) $S^\mu\le N$; equality by Lemma 3.2 and monotone convergence in $\mu$. (iii) NS16's Theorem 1
+holds for every bounded open convex $S\ni0$, in particular for the cube $S=\Lambda_1$, and its $L^1$ convergence gives
+$t^{-m}\E N(F;\Lambda_t)\to\nu_{NS}$; with (i), $\nu(0)=\nu_{NS}$. (Item (11) records the same identification.) $\square$
 
 ## 4. Theorem 1 (the criterion)
 
@@ -203,8 +259,10 @@ If moreover $(\rho1')$ and $(\rho3)$ hold, the event is measurable and $\nu^\sha
 $R\ge R_0(\varepsilon,\ell,F,S)$, with $c=c(\varepsilon,\ell,F)$; if $\nu(\ell)=\infty$ the bound holds for every $\kappa$. Under
 $(\rho1)$–$(\rho3)$ and $\ell=0$, $\nu(0)=\nu_{NS}$.
 
-No decay of correlations, no law of large numbers, no ergodicity and no positivity of $\nu$ is used. A law of large numbers is
-needed only to say that $\nu(\ell)$ is the typical value; positivity only to make the statement non-void.
+The proof uses no mixing, no finite-range approximation, no rate of decay of correlations, no law of large numbers, no ergodicity
+and no positivity of $\nu$. But (CM) implies a bounded spectral density (Proposition 2(c)), hence $K\in L^2(\R^m)$ by Plancherel:
+the criterion does force an averaged form of decay of correlations, and the statement does not cover non-decaying correlations.
+A law of large numbers is needed only to say that $\nu(\ell)$ is the typical value; positivity only to make the statement non-void.
 
 *Proof.* If $\kappa\le0$ the event is empty. Let $0<\kappa<\nu^\sharp(\ell)$, $g=F-\ell$.
 
@@ -245,11 +303,15 @@ $\operatorname{vol}(S)$. Measurability and $\nu^\sharp=\nu$ under $(\rho1')$, $(
 persistent by definition (Lemma 2.2) and needs no non-degeneracy; the median is replaced by a set $A$ of probability bounded
 below obtained from the mean by reverse Markov; the mean-value inequality for spherical harmonics (NS09 Claim 2.2) is
 replaced by (CM). [proved]
-(b) The proof gives a scale-dependent version: if on a family of tiles of a domain $\Omega$ one has
-$\sum_j\sup_{\bar Q_j}\lvert h\rvert^2\le C(\Omega)\|h\|_H^2$, the bound becomes $e^{-c\,\#\{\text{tiles}\}/C(\Omega)}$. For
+(b) The proof gives a scale-dependent version: if on a family of $n$ tiles of a domain $\Omega$ one has
+$\sum_j\sup_{\bar Q_j}\lvert h\rvert^2\le C(\Omega)\|h\|_H^2$, run Step 3 with $r^2=s^2n/C(\Omega)$, $s^2=\eta T^m\mu^2/(4M)$: then
+$M\lvert B\rvert\le n\eta T^m/4$ and Step 4 gives the exponent $r^2/8=s^2n/(8C(\Omega))$, i.e. the bound
+$e^{-c\,\#\{\text{tiles}\}/C(\Omega)}$, **provided** the per-tile mean bound of Step 1, and hence $p_0$, is uniform over the tiles
+(automatic here by stationarity; it has to be checked separately in any non-stationary or scale-dependent application). For
 spherical harmonics of degree $n$ on $\mathbb S^2$ with tiles of size $1/n$, NS09 Claim 2.2 gives $C\asymp n$ (with the
 normalisation $\E\xi_k^2=1/(2n+1)$), so the speed is $n^2/n=n=\dim$, NS09's speed; for monochromatic waves on balls $B(R)$,
-Lakshmi Priya's relation $\|h\|^2_{L^2(B(R))}\le CR\|h\|_H^2$ gives the speed $R^2/R=R$, hers. So for eigenfunction ensembles the
+Lakshmi Priya's relation $\|h\|^2_{L^2(B(R))}\le CR\|h\|_H^2$ (her Lemma 5.1 for a bounded density on the circle, where
+$\omega(1/R)\lesssim1/R$, §1) gives the speed $R^2/R=R$, hers. So for eigenfunction ensembles the
 lower-tail speeds of NS09, Rozenshein and Lakshmi Priya are exactly what this scheme yields. [proved for the abstract
 statement; the two eigenfunction instances are consistency checks, not re-proofs, since the mean bounds per tile for those
 ensembles are not redone here]
@@ -261,15 +323,20 @@ For a function $q$ and $c>0$ put $q^\sharp_c(x)=\sup_{\lvert y\rvert\le c}\lvert
 $q^\sharp_c\in L^1$ for every $c$ (cover $B(0,c)$ by $N(c)$ unit balls $B(z_i,1)$; $q^\sharp_c(x)\le\sum_iq^\sharp_1(x+z_i)$), $q$ is
 locally bounded, and $q\in L^1\cap L^\infty\subset L^2$.
 
-**Proposition 2.**
-(a) [proved] If $F=q*W$ with $q^\sharp_1\in L^1(\R^m)$, then (CM) holds with $C_{CM}\le\|q\|_1\|q^\sharp_{2\sqrt m}\|_1$.
+**Proposition 2.** (Restriction estimates of a known kind, compare Lakshmi Priya's Lemma 5.1 and Hegde's Lemma 4.1 quoted in §1,
+and the Plancherel–Pólya inequality; the statements (a)–(d) were not found in print in this form, but no novelty is claimed for
+them as a method.)
+(a) [proved] If $F=q*W$ with $q$ continuous and $q^\sharp_1\in L^1(\R^m)$, then (CM) holds with
+$C_{CM}\le\|q\|_1\|q^\sharp_{2\sqrt m}\|_1$. (Continuity, true under (W1$_m$), makes $q^\sharp$ measurable and $h=q*\Phi$ defined
+everywhere; for discontinuous $q$ one would use essential suprema.)
 (b) [proved] If $\rho=p\,d\lambda$ with $\|p\|_W:=\sum_{j\in\Z^m}\operatorname{ess\,sup}_{j+[0,1)^m}p<\infty$ (Wiener amalgam
 $W(L^\infty,\ell^1)$), then (CM) holds with $C_{CM}\le C_m\|p\|_W$. In particular (CM) holds if $p(\lambda)\le C(1+\lvert\lambda\rvert)^{-m-\eta}$
 for some $\eta>0$, or if $p$ is bounded with compact support.
 (c) [proved] Conversely, (CM) implies $\rho=p\,d\lambda$ with $p\le(2\pi)^{-m}C_{CM}$ a.e.
 (d) [proved] There is $\rho=p\,d\lambda$ with $0\le p\le1$, $\int\lvert\lambda\rvert^Nd\rho<\infty$ for every $N$, and $(\rho3)$, for
-which (CM) fails. So (CM) sits strictly between "bounded spectral density" and the amalgam condition (whether the lower tail at
-volume speed holds for such $\rho$ is not decided here).
+which (CM) fails. So (CM) lies between the amalgam condition and "bounded spectral density", and is strictly stronger than the
+latter; whether it is strictly weaker than the amalgam condition is not shown here (nor whether the lower tail at volume speed
+holds for the $\rho$ of (d)).
 
 *Proof.* (a) For $h=q*\Phi$, Cauchy–Schwarz gives $\lvert h(x)\rvert^2\le\|q\|_1\int\lvert q(x-y)\rvert\lvert\Phi(y)\rvert^2dy$.
 For $x\in\bar Q_k=k+[0,1]^m$, $\lvert q(x-y)\rvert\le q^\sharp_{\sqrt m}(k-y)$, and for $z\in(k-y)+[0,1]^m$,
@@ -325,10 +392,16 @@ $c=c(\varepsilon,\ell,q)$ independent of $S$ and $R_0=R_0(\varepsilon,\ell,q,S)$
 (at $m=2$, $\ell=0$) of item (1), with prefactor $1$ instead of $2$. So the lower-tail inequalities of (1) and (11) are
 **reproved completely**, by a shorter argument (no finite-range truncation, no Hoeffding over residue classes, no Borell–TIS
 count of bad tiles, no Morrey inequality, no stability lemma along gradient lines; the decay hypothesis enters only through
-$q^\sharp\in L^1$), and under weaker hypotheses: (W2$_m$) can be replaced by $q^\sharp_1\in L^1$ (e.g.
-$\lvert q(x)\rvert\le(1+\lvert x\rvert)^{-m}\log^{-2}(2+\lvert x\rvert)$, which fails (W2$_m$) for every $\beta>m$), or by a spectral
-density in $W(L^\infty,\ell^1)$ with no kernel decay at all (e.g. the band-limited fields with $p=1_{\{\alpha\le\lvert\lambda\rvert\le1\}}$,
-$\alpha<1$, whose covariances decay like $\lvert x\rvert^{-(m+1)/2}$); and (W1$_m$) by $(\rho1')$.
+$q^\sharp\in L^1$).
+
+Under weaker hypotheses the same proof gives a weaker form. Replace (W2$_m$) by $q^\sharp_1\in L^1$ (e.g.
+$\lvert q(x)\rvert\le(1+\lvert x\rvert)^{-m}\log^{-2}(2+\lvert x\rvert)$, which fails (W2$_m$) for every $\beta>m$), or $q*W$ by a field
+whose spectral density lies in $W(L^\infty,\ell^1)$ (e.g. the band-limited fields with $p=1_{\{\alpha\le\lvert\lambda\rvert\le1\}}$,
+$\alpha<1$, whose covariance decays only like $\lvert x\rvert^{-(m+1)/2}$, which is not integrable); replace (W1$_m$) by $(\rho1')$; keep
+(W3), which gives $(\rho3)$. Then $\P\{N_S(R;F-\ell)<\kappa\operatorname{vol}(RS)\}\le e^{-c\operatorname{vol}(RS)}$ for every
+$\kappa<\nu(\ell)\in[0,\infty]$. This does **not** give $0<\nu(\ell)<\infty$: finiteness uses NS16's moment bound for critical
+points, which needs $(\rho1)$, and positivity at level $\ell$ uses NS16's argument. So under the weaker hypotheses item (11)'s
+inequality "with $\nu(\ell)-\varepsilon$" is reproved only in the form "for every $\kappa<\nu(\ell)$". [proved]
 
 Not reproved by Theorem 1: $0<\nu(\ell)<\infty$ (item (11), via NS16's Lemmas 10 and 11 at level $\ell$); the identification with
 McAuley's a.s. law of large numbers; the sharpness of $\beta>m$ (but see Theorem 4(a) below, which reproduces the two persistence
@@ -377,7 +450,10 @@ elementary; they are exactly what removes the "small components" obstacle for th
 * **Lakshmi Priya**, arXiv:2012.10302 (only v1 on arXiv; published AIHP 2026, not re-checked): a common theorem for Gaussian
   fields satisfying $\Delta_{g_n}F_n+F_n=0$ (her assumption A2), via an abstract concentration lemma ("essentially the argument
   following Lemma 4.1 in [NS]") that again requires uniform lower semicontinuity off an exceptional set, Bogachev's Theorem 4.3.3,
-  and a Cameron–Martin vs. $L^2(B(R))$ relation ($\|h\|^2_{L^2(B(R))}\le CR\|h\|^2_{\mathcal H}$ for the plane wave). Her §2
+  and a Cameron–Martin vs. $L^2(B(R))$ relation (her Lemma 5.1, $\|h\|^2_{L^2(B(T))}\le CT^2\omega_\nu(1/T)\|h\|^2_{\mathcal H}$ for large $T$, i.e.
+  $\le CT\|h\|^2_{\mathcal H}$ for a bounded density on the circle; a restriction estimate of the (CM) kind). Her Theorem 1.8
+  ($\P\{N_R/\pi R^2\le\kappa\}\ge e^{-C_\kappa R}$ for spectral densities $\psi>0$ on $\mathbb S^1$ with $\sqrt\psi\in C^5$) is a special
+  case of Theorem 4(b) (§8). Numbering of Theorems 1.6, 1.8 and Lemma 5.1 checked by compiling the arXiv source. Her §2
   explains that the obstacle is semi-locality (nodal length bounds), which she obtains probabilistically for eigenfunctions. No
   statement for non-eigenfunction fields; no remark on the lower tail alone. Her other arXiv papers (2012.10857 overcrowding,
   2303.14808 with N. and O. Feldheim, 2303.07165 harmonic functions) are not about lower concentration of component counts in
@@ -416,6 +492,18 @@ elementary; they are exactly what removes the "small components" obstacle for th
   Nguyen–Zeitouni arXiv:1912.12051 ($m=1$ trigonometric), Rivera arXiv:1602.08324 (hole probability, cut-off GFF), real-root
   papers for random polynomials ($m=1$), Sartori-type and chaos papers; none states a lower-tail bound at volume speed for a
   non-eigenfunction field in $m\ge2$, and none observes that the lower-deviation step of NS09 survives without the exceptional set.
+* **Hegde**, *Critical point holes in smooth Gaussian fields*, arXiv:2612.12353 (submitted 8 December 2026; supplied by the
+  coordinator in version 2 from the literature check of this target's blind reconstruction; read here in the arXiv source, numbering
+  checked by compiling). For a $C^\infty$ stationary Gaussian field on $\R^d$, $d\ge2$, with spectral measure $\mu$ whose support spans
+  $\R^d$, it estimates $p_R=\P\{\nabla f\ne0\text{ on }B_R\}$. Theorem 1.1: $p_R\le\exp(-c/m_R)$. Its proof is close in architecture
+  to Theorem 1 here: a bounded local score on disjoint balls of fixed radius with positive mean by stationarity, the restriction
+  estimate Lemma 4.1 with the interior Sobolev inequality (Corollary 3.8) to bound the Lipschitz constant of the averaged score on
+  the Cameron–Martin space, and Gaussian concentration for Lipschitz functionals (his Proposition 3.5, from Ledoux) in place of
+  isoperimetry with a reverse-Markov set. The event there (no critical point) needs no persistence argument; the nodal count is not
+  treated. Theorem 1.3 (Ahlfors-regular compactly supported spectra, conditions (A) or (B)): $cR^s\le I_R\le CR^s(\log R)^{d+1}$;
+  Theorem 1.4: densities $\asymp\lvert\xi\rvert^{-\beta}$ at the origin. Lower bounds come from Cameron–Martin shifts of symmetric events
+  (Corollary 3.4, Theorem 5.1). Consequences here: Lemma 4.1 is a relative of (CM) (§1, §5), and Theorem 1.3 gives special cases of
+  Theorem 4(b) for $s<m$ at a better rate (§8).
 
 Searches done (07:20–08:00 PT): arXiv API `all:"lower concentration" AND all:nodal` (only RV19), `abs:"Cameron-Martin" AND
 abs:nodal` (none), `all:"Cameron-Martin" AND all:"nodal domains"` (none), `all:isoperimetric AND all:nodal` (only spectral-geometry
@@ -426,22 +514,48 @@ relevant beyond those discussed); the 18 works citing BDFZ20 (same screen; only 
 Nguyen–Zeitouni); works citing BMW19 (only 2 returned). OpenAlex was rate-limited today and was not used; the trig-lower-tail blind
 reports an OpenAlex screen of the 164 works citing NS16 with the same outcome (not repeated here).
 
+Version 2 (R10): the hostile audit repeated the screen independently (24 arXiv-API abstract queries, general web searches, and the
+full texts or abstracts listed in its §6, among them Aguirre–Nguyen–Wang arXiv:2402.08773 §2, Beliaev–McAuley–Muirhead
+arXiv:2303.07823 and Welschinger's survey) and found nothing that contradicts this section. It could not repeat the citation-index
+screen (rate limits), so the forward-citation screen above rests on one session only.
+
 ### 6.3 Verdict (literature)
 
 * **KNOWN**: (i) the lower-deviation *step* itself (isoperimetry + persistence), in NS09 §4 (Lemma 4.1 and the two lines after
   it), Sodin's notes (Lemma 15 and the proof of Theorem 6), Rozenshein, Lakshmi Priya — always for eigenfunction ensembles and
   always through an exceptional set; (ii) for $m=1$, $\ell=0$: the volume-speed lower tail under a bounded continuous spectral
   density, BDFZ20 Proposition 1.3 (different proof); (iii) the stability of components under sup-small perturbations away from
-  near-critical points, NS09 Claim 4.2 / Corollary 4.3 (the paper of item (1) already credits its Lemma as a localized form of it).
-* **NEW AS FAR AS WE CAN TELL**: that the lower-deviation step works for **non-eigenfunction** fields in every dimension, with no
-  exceptional set and no decay of correlations, once the count is replaced by the truncated witness count and the median by a
-  reverse-Markov set (Theorem 1), together with the Cameron–Martin criterion (CM) and Proposition 2; its application to Kostlan's
-  ensemble (Theorem 3, a short proof of the result of item (8)) and to the band-limited limit fields of BMW19 (Remark 7.4); and the
-  converse direction (Theorem 4(b), conditional; Theorem 4(a) is the argument of item (11)'s sharpness). The ingredients are all
-  classical; the novelty is the observation. None of the sources above makes it, and several of them (NS16 §1.6.3, Sodin's
-  Question 7, RV19, BMW19, McAuley) list the lower tail for non-eigenfunction fields as open, or as known only at weaker speeds.
+  near-critical points, NS09 Claim 4.2 / Corollary 4.3 (the paper of item (1) already credits its Lemma as a localized form of it);
+  (iv) Lemma K (§7), which is the standard mean-value inequality at scale $n^{-1/2}$ for Bombieri (Fubini–Study) normalized
+  polynomials, summed over separated cells: Gayet–Welschinger control $\sup_{B(0,R/\sqrt d)}\lvert\sigma\rvert^2$ by the $L^2$ norm on
+  $B(0,2R/\sqrt d)$ in exactly this way (Welschinger, *Topology of random real hypersurfaces*, Rev. Colombiana Mat. 49 (2015)
+  139–160, Proposition 2.8 and its proof, as checked by the hostile audit; not re-read here). It is not claimed as new;
+  (v) restriction estimates of the (CM) kind for stationary fields: Lakshmi Priya, Lemma 5.1 ($L^2(B(T))$ norm against the
+  Cameron–Martin norm, planar random-wave class), and Hegde, arXiv:2612.12353, Lemma 4.1 (derivative energy on $B_{2R}$ against
+  $R^m m_R\|h\|_H^2$), which with his Corollary 3.8 bounds sums of squared suprema of $\nabla h$ over small disjoint balls (§1, §6.2);
+  (vi) a concentration argument of the same architecture as Theorem 1 (local score on disjoint balls, mean by stationarity,
+  restriction estimate, Gaussian concentration) for a different event, critical-point holes: Hegde's proof of his Theorem 1.1;
+  (vii) special cases of Theorem 4(b) at better rates: Hegde's Theorem 1.3 (Ahlfors-regular spectra with $s<m$, via critical-point
+  holes) and Lakshmi Priya's Theorem 1.8 (planar random-wave class), see §8.
+* **NEW AS FAR AS WE CAN TELL**: that the lower-deviation step works for fields that are **not eigenfunction fields**, for every
+  $m\ge2$ and every level, with no exceptional set, once the count is replaced by the truncated witness count and the median by a
+  reverse-Markov set (Theorem 1), with $c$ independent of $S$; Theorem 3 at levels $\ell\ne0$ or for $U\ne\mathbb S^m$ (for $\ell=0$,
+  $U=\mathbb S^m$ it is item (8)); Remark 7.4 (the band-limited limit fields of BMW19); and the converse direction, Theorem 4(b),
+  **in this generality** (every $\rho$ whose restriction to some bounded open set has no bounded density, $m\ge2$; Theorem 4(a) is
+  the argument of item (11)'s sharpness). Proposition 2 was not found in print in this form, but it is a restriction estimate of a
+  known kind (KNOWN (v)) and no novelty is claimed for (CM)-type estimates. The route uses no mixing, no finite-range
+  approximation and no rate of decay of correlations, although (CM) forces a bounded spectral density, hence square-integrable
+  correlations. Qualifications: Theorem 1 is a **routine adaptation** of NS09's lower-deviation step, with no new method, and its
+  architecture is close to Hegde's proof of his Theorem 1.1 (KNOWN (vi)); the ingredients are all classical and the novelty is the
+  observation for nodal counts. Within this project the route
+  was first noticed in Remark (4) of the blind reconstruction of item (13) (`targets/trig-lower-tail/blind_reconstruction_A.md`,
+  §4, a side remark outside its claims and not audited: the $\R^m$ version for a bounded, compactly supported spectral density),
+  and item (13) is recorded with that route. For $m=1$ the volume-speed lower tail is known in a closely related form (BDFZ20).
+  None of the sources above makes the observation, and several of them (NS16 §1.6.3, Sodin's Question 7, RV19, BMW19, McAuley)
+  list the lower tail for fields that are not eigenfunction fields as open, or as known only at weaker speeds.
 * Consequence for the sheet: the recorded results (1), (8), (11) keep "new as far as we can tell"; their credit lines should add that
-  the lower tail also follows from the lower-deviation half of NS09 (§9). Item (13) already says so.
+  the lower tail also follows from the lower-deviation half of NS09, with a restriction estimate of the kind of Lakshmi Priya's
+  Lemma 5.1 and Hegde's Lemma 4.1 (§9). Item (13) already says the first part.
 
 ## 7. Theorem 3: Kostlan's ensemble on $\mathbb S^m$, every $m\ge1$ (task 3)
 
@@ -454,7 +568,8 @@ orthogonality of monomials, hence $\|P\|_B^2=\frac1{n!}\int_{\C^{m+1}}\lvert P\r
 $\mu_P(E)=\frac1{n!}\int_E\lvert P\rvert^2d\gamma_\C$, a measure of total mass $\|P\|_B^2$. Distances on $\mathbb S^m$ are geodesic,
 $B(x,s)$ is a geodesic ball.
 
-**Lemma K (uniform (CM) on cells of size $n^{-1/2}$).** [proved] Let $0<\rho'\le\rho$, $n\ge1$, and let $C_j\subset\mathbb S^m$ be sets
+**Lemma K (uniform (CM) on cells of size $n^{-1/2}$).** [proved; a standard mean-value inequality (§6.3(iv)), proved here for
+completeness and not claimed as new] Let $0<\rho'\le\rho$, $n\ge1$, and let $C_j\subset\mathbb S^m$ be sets
 with $C_j\subset\bar B(x_j,\rho/\sqrt n)$ such that the balls $B(x_j,\rho'/\sqrt n)$ are pairwise disjoint. Then for every
 $P\in\mathcal H_n$
 $$\sum_j\sup_{C_j}\lvert P\rvert^2\ \le\ K\,\|P\|_B^2,\qquad K=e^2(m+1)!\,N_0,\quad N_0=2\bigl(\tfrac\pi2\bigr)^{m-1}\Bigl(\frac{\pi(1+\rho)+\rho'}{\rho'}\Bigr)^m,$$
@@ -474,9 +589,12 @@ that every $z$ lies in at most $N_0$ of the sets $\mathcal T(C_j)$. If $z\in\mat
 $y\in C_k$, $\theta$ with $\lvert x-e^{i\theta}y\rvert<2/\sqrt n$, i.e. $2-2\cos\theta\,(x\cdot y)<4/n$, so $\lvert x\cdot y\rvert>1-2/n$
 and $\min(\lvert x-y\rvert,\lvert x+y\rvert)<2/\sqrt n$; then $x_k$ is within chordal distance $(2+2\rho)/\sqrt n$, hence geodesic
 distance $\pi(1+\rho)/\sqrt n$, of $x_j$ or of $-x_j$. Fix $j_0$ with $z\in\mathcal T(C_{j_0})$; the disjoint balls
-$B(x_k,\rho'/\sqrt n)$ of all $k$ with $z\in\mathcal T(C_k)$ lie in $B(\pm x_{j_0},(\pi(1+\rho)+\rho')/\sqrt n)$, and
-$(\frac2\pi)^{m-1}\frac{s^m}m\le\frac{\operatorname{vol}B(x,s)}{\lvert\mathbb S^{m-1}\rvert}\le\frac{s^m}m$ ($s\le\pi$) bounds their number by
-$N_0$. $\square$
+$B(x_k,\rho'/\sqrt n)$ of all $k$ with $z\in\mathcal T(C_k)$ lie in $B(\pm x_{j_0},(\pi(1+\rho)+\rho')/\sqrt n)$. If
+$s:=\rho'/\sqrt n>\pi/2$, at most one such ball occurs: two open geodesic balls of radius $s>\pi/2$ always meet, since their centres
+are at distance $\le\pi$ and the midpoint of a shortest arc between them is at distance $\le\pi/2<s$ from both; and $1\le N_0$.
+If $s\le\pi/2$, the bounds $\frac{\operatorname{vol}B(x,s)}{\lvert\mathbb S^{m-1}\rvert}=\int_0^{\min(s,\pi)}\sin^{m-1}\le\frac{s^m}m$ (every
+$s>0$) and $\int_0^s\sin^{m-1}\ge(\frac2\pi)^{m-1}\frac{s^m}m$ (only for $s\le\pi/2$, where $\sin t\ge\frac{2t}\pi$) bound their
+number by $N_0$. $\square$
 
 (The antipodal pairing is forced: $\mathcal T(x)=\mathcal T(-x)$ since $-x=e^{i\pi}x$, matching $P(-x)=(-1)^nP(x)$.)
 
@@ -535,7 +653,8 @@ For $P\in A$ and $h\in\mathcal H_n$ with $\|h\|_B\le r$, at most $Kr^2/\mu^2$ ce
 2.2(ii) and superadditivity $N(P+h-\ell;U)\ge a-MKr^2/\mu^2$. With $r^2=s_0^2n_c$, $s_0^2=\eta T^m\mu^2/(2MK)$, this is
 $\ge n_c(\kappa+\frac\eta2)T^m\ge\kappa\operatorname{vol}(U)n^{m/2}$. Gaussian isoperimetry in $\R^{D_n}$ (Lemma 3.3, finite-dimensional
 case) gives $\P\{N(f_n-\ell;U)<\kappa\operatorname{vol}(U)n^{m/2}\}\le\frac12e^{-(r-a_0)^2/2}$, $a_0=-\Phi^{-1}(p_0)$, which is
-$\le e^{-c\operatorname{vol}(U)n^{m/2}}$ with $c=s_0^2/(8T^m)$ for $n\ge n_0$ (use $n_cT^m\ge\frac12\operatorname{vol}(U)n^{m/2}$). $\square$
+$\le e^{-c\operatorname{vol}(U)n^{m/2}}$ with $c=s_0^2/(16T^m)$ for $n\ge n_0$ (for $r\ge2a_0$, $\frac12e^{-(r-a_0)^2/2}\le e^{-r^2/8}$,
+and $r^2/8=s_0^2n_c/8\ge s_0^2\operatorname{vol}(U)n^{m/2}/(16T^m)$ as $n_cT^m\ge\frac12\operatorname{vol}(U)n^{m/2}$). $\square$
 
 **Verdict V8 (item (8)).** [proved] Theorem 3 with $U=\mathbb S^m$, $\ell=0$, $\kappa=\nu_{BF}-\varepsilon$ is the lower-tail inequality
 of item (8), for every $m\ge1$, with $c=c(\varepsilon,m)$ and (after enlarging $C$ to cover $n<n_0$) any prefactor; it also gives every
@@ -543,8 +662,9 @@ level $\ell$ and every open $U\subset\mathbb S^m$, which item (8) does not state
 Kostlan's ensemble, nor the cut-off, nor the uniform bounds for the complexified kernel, nor Borell–TIS, nor the law of large numbers
 of NS16 (the latter only identifies $\nu_{BF}\operatorname{vol}(\mathbb S^m)$ as the limit of the mean). It does **not** reprove the
 optimality statements of item (8) (even degrees via Pitt / Esary–Proschan–Walkup, odd degrees $Z(f_n)\cong\mathbb S^{m-1}$), nor item (10).
-The one Kostlan-specific input, Lemma K, is the Fock-space form of the classical fact that Bombieri-normalized polynomials have no
-more "mass" in an $n^{-1/2}$-cell than their norm allows; NS09's Claim 2.2 plays the same role for spherical harmonics.
+The one Kostlan-specific input, Lemma K, is the standard mean-value inequality at scale $n^{-1/2}$ for Bombieri-normalized
+polynomials (§6.3(iv)), written here in Fock-space form; NS09's Claim 2.2 plays the same role for spherical harmonics. It is not
+claimed as new.
 
 **Remark 7.3 (trigonometric ensembles; sketch).** [heuristic] For $f_L$ of item (13), the Cameron–Martin norm is
 $\|P\|^2=D(2\pi)^{-m}\|P\|_{L^2(\mathbb T^m)}^2$ on trigonometric polynomials with frequencies in $\Lambda_L$, and the torus
@@ -554,14 +674,56 @@ uniformly in $L$ (as $D\asymp L^m$). Translation invariance replaces rotation in
 distortion), and the local limit has covariance $\lvert B\rvert^{-1}\int_Be^{i\lambda\cdot x}d\lambda$. This is the blind's route for
 item (13), already recorded with credit to NS09; not written out here.
 
+**Lemma 7.4a (nodal domains versus nodal components).** [proved] Let $d\ge2$ and $G\in C^1(\R^d)$ with $\nabla G\ne0$ on $Z(G)$.
+Let $\mathcal N(G;R)$ be the number of nodal domains of $G$ (components of $\R^d\setminus Z(G)$) contained in $B(R)$. Then
+$$N(G;B(R))\ \le\ \mathcal N(G;R)\ \le\ N(G;B(R+1)).$$
+
+*Proof.* *Local picture.* For $p\in Z(G)$ the implicit function theorem gives an open box $Q_p\ni p$ in which $Z(G)$ is a connected
+$C^1$ graph over a hyperplane, so $Q_p\setminus Z(G)$ has exactly two components $Q_p^\pm=Q_p\cap\{\pm G>0\}$, each with the whole
+graph in its closure. Each $Q_p^\pm$ lies in one nodal domain $D^\pm(p)$; for $p'\in Z(G)\cap Q_p$ the sets $Q_{p'}^\pm\cap Q_p^\pm$ are
+non-empty, so $D^\pm(p)$ is locally constant, hence constant, along each component $\Sigma$ of $Z(G)$; write $D^\pm(\Sigma)$.
+*Inside domain.* Let $\Sigma$ be a bounded component. It is a compact connected $C^1$ hypersurface, so by the Jordan–Brouwer
+separation theorem $\R^d\setminus\Sigma$ has exactly two components, $\operatorname{int}\Sigma$ (bounded) and $\operatorname{ext}\Sigma$
+(unbounded), and $\Sigma$ is the boundary of each. Moreover $\operatorname{int}\Sigma\subset\operatorname{conv}\Sigma$: a point outside
+the convex hull is joined to infinity by a ray that misses $\operatorname{conv}\Sigma$ (separating hyperplane). For $p\in\Sigma$ and
+$Q_p$ small, $Q_p\cap Z(G)\subset\Sigma$, $Q_p$ meets both $\operatorname{int}\Sigma$ and $\operatorname{ext}\Sigma$, and each of the
+connected sets $Q_p^\pm$ lies in one of them; so exactly one sign $\sigma(\Sigma)$ has $Q_p^{\sigma(\Sigma)}\subset\operatorname{int}\Sigma$
+(constant along $\Sigma$ by local constancy). Put $D_\Sigma=D^{\sigma(\Sigma)}(\Sigma)$, the nodal domain adjacent to $\Sigma$ from
+inside. It is connected, misses $\Sigma$ and meets $\operatorname{int}\Sigma$, so $D_\Sigma\subset\operatorname{int}\Sigma\subset\operatorname{conv}\Sigma$;
+and $\Sigma\subset\partial D_\Sigma$, since every $p\in\Sigma$ is in the closure of $Q_p^{\sigma(\Sigma)}\subset D_\Sigma$.
+*(i)* If $\Sigma\subset B(R)$ then $D_\Sigma\subset\operatorname{conv}\Sigma\subset B(R)$. The map $\Sigma\mapsto D_\Sigma$ is injective:
+if $D_\Sigma=D_{\Sigma'}$ with $\Sigma\ne\Sigma'$, then $\Sigma'\subset\partial D_\Sigma\subset\operatorname{int}\Sigma\cup\Sigma$, so
+$\Sigma'\subset\operatorname{int}\Sigma$, and symmetrically $\Sigma\subset\operatorname{int}\Sigma'$. The set
+$\R^d\setminus\operatorname{int}\Sigma=\overline{\operatorname{ext}\Sigma}$ is connected, unbounded and misses $\Sigma'$, so it lies in
+$\operatorname{ext}\Sigma'$; hence $\operatorname{int}\Sigma'\cup\Sigma'\subset\operatorname{int}\Sigma$ and
+$\Sigma\subset\operatorname{int}\Sigma'\subset\operatorname{int}\Sigma$, which is absurd. So $N(G;B(R))\le\mathcal N(G;R)$.
+*(ii)* Let $D\subset B(R)$ be a nodal domain and $W$ the unbounded component of $\R^d\setminus\bar D$ (it contains
+$\R^d\setminus\bar B(R)$, connected as $d\ge2$). Then $\emptyset\ne\partial W\subset\partial\bar D\subset\partial D\subset Z(G)$. Take
+$p\in\partial W$ and let $\Sigma$ be the component of $Z(G)$ through $p$. As $p\in\partial D$, $D$ contains $Q_p^+$ or $Q_p^-$, and then
+$Z(G)\cap Q_p\subset\bar D$. As $p\in\partial W$, $W$ meets $Q_p\setminus\bar D$; so exactly one side, $Q_p^s$, lies in $D$, and $W$
+meets $Q_p^{-s}$. The nodal domain $D'=D^{-s}(p)$ is connected, misses $D$ and $Z(G)\supset\partial D$, hence $\bar D$, and meets
+$W$; so $D'\subset W$. By
+constancy along $\Sigma$, $D^s(\Sigma)=D$ and $D^{-s}(\Sigma)=D'\subset W$; in particular $\Sigma\subset\bar D\subset\bar B(R)\subset B(R+1)$.
+$W$ is connected, unbounded and misses $\Sigma\subset\bar D$, so $W\subset\operatorname{ext}\Sigma$; hence $Q_p^{-s}\subset\operatorname{ext}\Sigma$,
+$\sigma(\Sigma)=s$ and $D_\Sigma=D$. So $D\mapsto\Sigma$ is injective (its left inverse is $\Sigma\mapsto D_\Sigma$) with values among the
+components contained in $B(R+1)$: $\mathcal N(G;R)\le N(G;B(R+1))$. (Both inequalities hold with the closed ball $\bar B(R)$ in place
+of $B(R)$ as well.) $\square$
+
 **Remark 7.4 (band-limited fields, BMW19).** [proved] For $0\le\alpha<1$ let $F_\alpha$ be the stationary field on $\R^d$, $d\ge2$,
 whose spectral measure is normalized Lebesgue measure on the annulus $\{\alpha\le\lvert\lambda\rvert\le1\}$ (the scaling limit of the
 band-limited ensembles of BMW19; $\alpha=0$ is the flat-torus ball ensemble's limit). Its density is bounded with compact support, so
-(CM) holds (Proposition 2(b)); $(\rho1)$–$(\rho3)$ hold, and $(\rho4)$ holds by Majer's interior-point criterion (NS16, Appendix C),
-so $\nu(0)>0$. Theorem 1 gives, at every
-level and for every $S$, $\P\{N_S(R;F_\alpha-\ell)<(\nu(\ell)-\varepsilon)\operatorname{vol}(RS)\}\le e^{-c\operatorname{vol}(RS)}$, i.e. the
-nodal lower concentration property (1.11) of BMW19 for $F_\alpha$, $\alpha<1$, in the much stronger exponential form. (For $\alpha=1$,
-the monochromatic wave, the field is an eigenfunction field and its density is not bounded; Lakshmi Priya treats it on $\R^2$.)
+(CM) holds (Proposition 2(b)); $(\rho1)$–$(\rho3)$ hold, and NS16's condition $(\rho4)$ holds by Majer's interior-point criterion
+(NS16, Appendix C), so $\nu(0)>0$. *Components.* Theorem 1 gives, at every level and for every $S$,
+$\P\{N_S(R;F_\alpha-\ell)<(\nu(\ell)-\varepsilon)\operatorname{vol}(RS)\}\le e^{-c\operatorname{vol}(RS)}$ ($\nu(\ell)<\infty$ by $(\rho1)$).
+*Domains.* BMW19's $\mathcal N(F;R)$ is the number of **nodal domains** lying in $B(R)$, their $c_{NS}(\rho)$ is the constant for
+domains, and their "$(\rho4)$" means $c_{NS}(\rho)>0$. $F_\alpha$ is analytic and a.s. $\nabla F_\alpha\ne0$ on $Z(F_\alpha)$ (Lemma 3.1),
+so Lemma 7.4a gives a.s. $N(F_\alpha;B(R))\le\mathcal N(F_\alpha;R)\le N(F_\alpha;B(R+1))$. With NS16's Theorem 1 for $S=B(0,1)$,
+$\E\mathcal N(F_\alpha;R)/\operatorname{vol}B(R)\to\nu(0)$, i.e. $c_{NS}(\rho)=\nu(0)=\nu_{NS}>0$ (so BMW19's "$(\rho4)$" holds as well).
+Theorem 1 with $S=B(0,1)$, $\ell=0$, $\kappa=\nu(0)-\varepsilon$ then gives, for $R\ge R_0$,
+$$\P\{\mathcal N(F_\alpha;R)<(c_{NS}(\rho)-\varepsilon)\operatorname{vol}B(R)\}\le\P\{N(F_\alpha;B(R))<(\nu(0)-\varepsilon)\operatorname{vol}B(R)\}\le e^{-c\operatorname{vol}B(R)},$$
+the nodal lower concentration property (1.11) of BMW19 for $F_\alpha$, $0\le\alpha<1$, in every $d\ge2$, with an exponentially small
+bound in place of $o(R^{-d})$. (For $\alpha=1$, the monochromatic wave, the field is an eigenfunction field and its spectral measure is
+singular; Lakshmi Priya treats it on $\R^2$.)
 
 **Remark 7.5 (the ensembles $\Phi_T$ themselves).** [conditional] For BMW's band-limited ensembles on a compact manifold
 (eigenfunctions with frequencies in $[\alpha T,T]$, $\alpha<1$, normalized to unit variance), the proof of Theorem 3 runs with Lemma K
@@ -570,7 +732,8 @@ replaced by the Marcinkiewicz–Zygmund / Plancherel–Pólya inequality for spe
 Filbir–Mhaskar, Ortega-Cerdà–Pridhnani), rotation invariance replaced by local convergence in law uniform in the base point (the
 $C^1$ local Weyl law for the window $[\alpha T,T]$), and $\operatorname{vol}$ of the manifold in place of $\operatorname{vol}(\mathbb S^m)$.
 Conditional on these two inputs (whose exact published forms were not checked here), BMW's lower concentration for $\Phi_T$, $\alpha<1$,
-holds with speed $T^d$. On $\mathbb S^d$ and $\mathbb T^d$ both inputs are classical.
+holds with speed $T^d$, for nodal components (the passage to nodal domains on a compact manifold, where Lemma 7.4a does not apply
+as stated, is not addressed here). This remark must not enter sheet or credit text.
 
 ## 8. Theorem 4: the converse (task 4)
 
@@ -582,24 +745,71 @@ $F|_D$: $\P(F\in E)\ge\P(F+h\in E)^2e^{-\|h\|_H^2}$.
 *Proof.* The laws of $F$ and $F+h$ are equivalent with density $e^{\xi_h-\|h\|^2/2}$, $\xi_h\sim N(0,\|h\|^2)$ the Paley–Wiener
 functional (Cameron–Martin theorem); Cauchy–Schwarz gives $\P(F+h\in E)\le\P(F\in E)^{1/2}(\E e^{2\xi_h-\|h\|^2})^{1/2}
 =\P(F\in E)^{1/2}e^{\|h\|^2/2}$. $\square$ (This is the inequality used for the sharpness part of item (11), Proposition D of
-`targets/rm-lower-tail/constructor_A.md`, there in white-noise form.)
+`targets/rm-lower-tail/constructor_A.md`, there in white-noise form. Hegde, arXiv:2612.12353, bounds critical-point holes from below
+with the variant $\P\{F\in h+A\}\ge e^{-\|h\|_H^2/2}\P\{F\in A\}$ for symmetric $A$, his Corollary 3.4, used in his Theorem 5.1.)
 
 **Lemma 8.2 (spectral bumps).** [proved] Let $B=B_r(\lambda_0)$ with $\rho(B)>0$. (i) If $\lvert\lambda_0\rvert\ge r$, then for every
 $\varphi$ the function $h(x)=\operatorname{Re}\bigl(e^{i(\lambda_0\cdot x+\varphi)}\psi(x)\bigr)$,
 $\psi(x)=\rho(B)^{-1}\int_Be^{i(\lambda-\lambda_0)\cdot x}d\rho(\lambda)$, lies in $H$ with $\|h\|_H^2=1/(2\rho(B))$, and
 $\lvert\psi-1\rvert\le r\lvert x\rvert$, $\lvert\nabla\psi\rvert\le r$, $\lvert\nabla^2\psi\rvert\le r^2$. (ii) If $\lvert\lambda_0\rvert<r$, then
 $h_0(x)=\rho(B')^{-1}\int_{B'}\cos(\lambda\cdot x)\,d\rho(\lambda)$, $B'=B_{2r}(0)\supset B$, lies in $H$ with
-$\|h_0\|_H^2=1/\rho(B')\le1/\rho(B)$ and $h_0\ge\cos(2r\lvert x\rvert)$.
+$\|h_0\|_H^2=1/\rho(B')\le1/\rho(B)$ and $h_0(x)\ge\cos(2r\lvert x\rvert)$ for $2r\lvert x\rvert\le\pi$ (every use below has
+$2r\lvert x\rvert\le\frac14$).
 *Proof.* $h=h_g$ with $g=\frac1{2\rho(B)}(e^{i\varphi}\mathbf 1_B+e^{-i\varphi}\mathbf 1_{-B})$ (Hermitian; $B\cap(-B)=\emptyset$), using the
 symmetry of $\rho$; $\|g\|_{L^2(\rho)}^2=2\rho(B)/(4\rho(B)^2)$. (ii) $g=\mathbf 1_{B'}/\rho(B')$. $\square$
+
+**Lemma 8.3 (a Kac–Rice bound for the number of components).** [proved] Let $m\ge2$, let $F$ be a centred stationary Gaussian
+field on $\R^m$ with $C^2$ paths satisfying $(\rho1)$ and $(\rho3)$, let $h\in C^2(\R^m)$ be deterministic, $G=F+h$, and let $O$ be
+a bounded open set. Let $(e_1,\dots,e_m)$ be an orthonormal basis, $\mathcal C=\{e\in\mathbb S^{m-1}:\angle(e,e_1)<0.05\}$, and for
+$e\in\mathcal C$ let $(f_1(e),\dots,f_m(e))$ be the image of $(e_1,\dots,e_m)$ under the rotation in $\operatorname{span}(e_1,e)$ that
+takes $e_1$ to $e=f_1(e)$ (the identity if $e=e_1$). Put $Y_e=(G,\partial_{f_2(e)}G,\dots,\partial_{f_m(e)}G)$, a Gaussian field
+with $C^1$ paths. Then
+$$\E N(G;O)\ \le\ \sup_{e\in\mathcal C}\int_O\E\bigl[\lvert\det DY_e(x)\rvert\,\big|\,Y_e(x)=0\bigr]\,p_{Y_e(x)}(0)\,dx .$$
+
+*Proof.* This is route (B) of the hostile audit (its §4.7). $N(G;O)$ is measurable: the proofs of Lemmas 3.1 and 3.2 apply
+verbatim to $G$, since they use only that $(G,\nabla G)(x)$ has a density bounded uniformly in $x$, which a deterministic shift does
+not change. Also $Y_e(x)=Z_e(x)+v_e(x)$ with $v_e=(h,\partial_{f_2}h,\dots,\partial_{f_m}h)$ and
+$Z_e(x)=(F,\partial_{f_2}F,\dots,\partial_{f_m}F)(x)\sim N(0,\Sigma_e)$, $\Sigma_e$ non-degenerate ($F(x)\perp\nabla F(x)$ and $(\rho3)$)
+and continuous in $e$.
+*Step 1 (Sard).* Almost surely $\nabla G\ne0$ on $Z(G)$ (Lemma 3.1 for $G$), so $Z(G)$ is a $C^2$ hypersurface and its Gauss map
+$\nu=\nabla G/\lvert\nabla G\rvert:Z(G)\to\mathbb S^{m-1}$ is $C^1$. Fix $e\in\mathcal C$, write $f_j=f_j(e)$. On a component
+$\Sigma\subset O$ of $Z(G)$ (compact), a point $p$ maximizing $x\mapsto\langle x,e\rangle$ has $T_p\Sigma\subset e^\perp$, i.e.
+$\nabla G(p)\parallel e$, i.e. $Y_e(p)=0$; distinct components give distinct points. At a zero $p$ of $Y_e$, $\nabla G(p)=ge$ with
+$g\ne0$; with $H=\nabla^2G(p)$, the matrix of $DY_e(p)$ in the frame $(e,f_2,\dots,f_m)$ has first row $(g,0,\dots,0)$, so
+$\det DY_e(p)=g\det(f_i^{\mathsf T}Hf_j)_{i,j\ge2}$, while $d\nu_p(f_j)=\lvert g\rvert^{-1}\sum_{i\ge2}(f_i^{\mathsf T}Hf_j)f_i$. So $p$ is a
+non-degenerate zero of $Y_e$ iff it is a regular point of $\nu$. By Sard's theorem (for maps between manifolds of the same
+dimension, here $m-1$, $C^1$ suffices), for $\sigma$-a.e. $e$ both $\pm e$ are regular values of $\nu$; for such $e$ every zero of
+$Y_e$ in $O$ is non-degenerate and $N(G;O)\le N_{nd}(Y_e;O)$, the number of non-degenerate zeros of $Y_e$ in $O$.
+*Step 2 (averaging).* Hence a.s. $N(G;O)\le\sigma(\mathcal C)^{-1}\int_{\mathcal C}N_{nd}(Y_e;O)\,d\sigma(e)$. The functional
+$y\mapsto N_{nd}(y;O)$ is lower semicontinuous on $C^1$ (non-degenerate zeros in the open set $O$ persist under $C^1$-small
+perturbations, by the inverse function theorem), and $(\omega,e)\mapsto Y_e$ is measurable in $\omega$ and continuous in $e$ with
+values in a separable space of $C^1$ maps, hence jointly measurable. Tonelli gives $\E N(G;O)\le\sup_{e\in\mathcal C}\E N_{nd}(Y_e;O)$.
+*Step 3 (a Fatou form of Kac–Rice).* Fix $e$, $Y=Y_e$. Let $\psi_\delta\ge0$ be continuous, supported in $B_\delta(0)$, with
+$\int\psi_\delta=1$. The area formula for the $C^1$ map $Y$ (Federer, *Geometric Measure Theory*, 1969, 3.2.3 and 3.2.5; in the form
+of Azaïs–Wschebor 2009, Proposition 6.1, as quoted by the audit) gives
+$\int_O\psi_\delta(Y(x))\lvert\det DY(x)\rvert\,dx=\int\psi_\delta(u)N_u(Y;O)\,du$, $N_u=\#\{x\in O:Y(x)=u\}$, and by Sard
+$N_u=N_{nd}(Y;O,u)$ (non-degenerate solutions) for a.e. $u$. As $u\mapsto N_{nd}(Y;O,u)$ is lower semicontinuous at $0$ (inverse
+function theorem), $N_{nd}(Y;O)\le\liminf_{\delta\to0}\int_O\psi_\delta(Y(x))\lvert\det DY(x)\rvert\,dx$. Fatou and Tonelli give
+$\E N_{nd}(Y;O)\le\liminf_\delta\int_O\int\psi_\delta(u)\Phi_x(u)\,du\,dx$, $\Phi_x(u)=\E[\lvert\det DY(x)\rvert\mid Y(x)=u]\,p_{Y(x)}(u)$.
+By Gaussian regression ($(Y(x),DY(x))$ is jointly Gaussian; given $Y(x)=u$, $DY(x)$ is Gaussian with mean affine in $u$ and
+covariance independent of $u$, with coefficients continuous in $x$), $\Phi_x(u)$ is continuous in $u$ and bounded for $x\in\bar O$,
+$\lvert u\rvert\le1$; dominated convergence gives the limit $\int_O\Phi_x(0)\,dx$. No non-degeneracy of $(Y,DY)$ and no $C^2$ paths
+of $Y$ are needed. $\square$
+
+*Alternative (route (A) of the audit; recorded, not used).* If $F$ has $C^3$ paths (e.g. $\int\lvert\lambda\rvert^{6+\delta}d\rho<\infty$,
+or $F$ analytic), $Y=(G,\partial_2G,\dots,\partial_mG)$ has $C^2$ paths, and Azaïs–Wschebor (2009), Theorem 6.2, with its hypothesis
+(iv) supplied by Proposition 6.5(a) on an exhausting sequence of closed balls, gives the Kac–Rice formula with equality for the
+single direction $e_1$. The audit checked these hypotheses against the book (Ch. 6, pp. 163–164 and 169); the book is not in /tmp
+here, so this is quoted, not re-checked.
 
 **Theorem 4.** Let $F$ satisfy $(\rho1)$–$(\rho3)$, and let $S$ be a bounded open convex set containing $0$.
 
 (a) [proved] *(Concentration at the origin, logarithmic scale.)* If $\rho(B_r(0))/(r^m\log\frac1r)\to\infty$ as $r\to0$, then
 $$\P\{N_S(R;F)=0\}\ \ge\ \P\{\min_{R\bar S}F>0\}\ \ge\ \tfrac14\exp\Bigl(-\frac{C\log R}{\rho(B_{1/(8\rho_SR)}(0))}\Bigr)=e^{-o(R^m)},$$
-so no bound $\P\{N_S(R;F)<(\nu-\varepsilon)\operatorname{vol}(RS)\}\le Ce^{-c\operatorname{vol}(RS)}$ holds, for any $\varepsilon\in(0,\nu]$.
+so, if $\nu>0$, no bound $\P\{N_S(R;F)<(\nu-\varepsilon)\operatorname{vol}(RS)\}\le Ce^{-c\operatorname{vol}(RS)}$ holds, for any
+$\varepsilon\in(0,\nu)$. (For $\varepsilon=\nu$ the event is empty.)
 
-(b) [conditional on the Kac–Rice inequality (KR) below] *(Concentration in a bounded region.)* Let $m\ge2$, let $F$ have $C^2$
+(b) [proved; the Kac–Rice step is Lemma 8.3] *(Concentration in a bounded region.)* Let $m\ge2$, let $F$ have $C^2$
 paths (e.g. $\int\lvert\lambda\rvert^{4+\delta}d\rho<\infty$), and suppose that the restriction of $\rho$ to some bounded open set is not
 absolutely continuous with a bounded density. Then for **every** $\varepsilon>0$,
 $$\lim_{R\to\infty}R^{-m}\log\P\{N_S(R;F)<\varepsilon\operatorname{vol}(RS)\}=0 .$$
@@ -609,7 +819,7 @@ In particular a lower tail at the volume speed (at any $\varepsilon<\nu$) forces
 $\P\{N_S(R;F)<(\lvert\lambda_\infty\rvert/\pi+\varepsilon)\operatorname{vol}(RS)\}\ge e^{-o(R)}$: the shifted process has about
 $\lvert\lambda_0\rvert/\pi$ zeros per unit length. This contradicts a speed-$R$ lower tail only if $\lvert\lambda_\infty\rvert<\pi\nu$.
 
-*Proof of (a).* Let $r=1/(8\rho_SR)$, so $\lvert\lambda\cdot x\rvert\le\frac18$ for $\lambda\in B_{2r}(0)$, $x\in R\bar S$, and $h_0\ge\cos\frac14>0.96$
+*Proof of (a).* Let $r=1/(8\rho_SR)$, so $\lvert\lambda\cdot x\rvert\le\frac14$ for $\lambda\in B_{2r}(0)$, $x\in R\bar S$, and $h_0\ge\cos\frac14>0.96$
 on $R\bar S$ (Lemma 8.2(ii) with $\lambda_0=0$). As in Proposition D of item (11): $\E\sup_{[0,1]^m}\lvert F\rvert<\infty$, Borell–TIS on each of the
 $\le(2\rho_SR+2)^m$ unit cubes meeting $R\bar S$ and a union bound give $H\le C\sqrt{\log R}$ with $\P\{\sup_{R\bar S}\lvert F\rvert\le H\}\ge\frac12$.
 With $h=(2H/0.96)h_0$, $F+h\ge H>0$ on $R\bar S$ on that event, and Lemma 8.1 with $E=\{\min_{R\bar S}w>0\}$ gives the bound with
@@ -629,39 +839,59 @@ Given $R$, put $r=c_1/R$, $c_1=1/(80\rho_S)$, and pick $\lvert\lambda_0\rvert\le
 $\rho(B_r(\lambda_0))\ge\frac12M_{\Lambda+1}(r)\lvert B_r\rvert$. Let $A\ge1$ (fixed below) and $h=A\,h_*$, where $h_*=h_0/0.9$ if
 $\lvert\lambda_0\rvert<r$ and $h_*=$ the $h$ of Lemma 8.2(i) otherwise. Then
 $\|h\|_H^2\le3A^2/(M_{\Lambda+1}(c_1/R)\,\omega_mc_1^mR^{-m})=o(R^m)$ for fixed $A$. By Lemma 8.1 with
-$E_\varepsilon=\{N(\cdot\,;RS)<\varepsilon\operatorname{vol}(RS)\}$ (measurable for the completed laws, Lemma 3.2 applied to $F+h$) it suffices to show
+$E_\varepsilon=\{N(\cdot\,;RS)<\varepsilon\operatorname{vol}(RS)\}$ (measurable for the completed laws of $F$ and $F+h$: Lemma 3.2 is
+stated for $F-\ell$, but its proof applies verbatim to $F+h$, since the density bound for $(F+h,\nabla(F+h))(x)$ is unchanged by the
+shift) it suffices to show
 $\P(F+h\in E_\varepsilon)\ge\frac12$ for one $A=A(\varepsilon,F,S,\Lambda)$ and all large $R$; by Markov's inequality it suffices that
 $$\E N(F+h;RS)\le\delta(A)\operatorname{vol}(RS),\qquad\delta(A)\to0\ (A\to\infty),\ \text{uniformly in }R\ge R_0(A)\text{ and }\lvert\lambda_0\rvert\le\Lambda+1.\qquad(\ast)$$
 
-*Proof of $(\ast)$.* Take coordinates with $e_2=\lambda_0/\lvert\lambda_0\rvert$ (any $e_2$ if $\lambda_0=0$) and $e_1\perp e_2$ ($m\ge2$). Let
-$G=F+h$ and $Y=(G,\partial_2G,\dots,\partial_mG)$. $G$ is a.s. regular on $\{G=0\}$ (Lemma 3.1's proof, as $(G,\nabla G)(x)$ is a shifted
-non-degenerate Gaussian). Each component of $Z(G)$ contained in $RS$ is compact, and its point of maximal $x_1$ is a zero of $Y$ in $RS$;
-so $N(G;RS)\le\#\{x\in RS:Y(x)=0\}$.
-
-(KR) $\E\#\{x\in RS:Y(x)=0\}\le\int_{RS}\E\bigl[\lvert\det DY(x)\rvert\,\big|\,Y(x)=0\bigr]\,p_{Y(x)}(0)\,dx$.
-This is the Rice formula (as an upper bound) for the $C^1$ field $Y:\R^m\to\R^m$ with non-degenerate Gaussian values (Azaïs–Wschebor,
-*Level Sets and Extrema of Random Processes and Fields*, 2009, Ch. 6); its precise hypotheses in the inequality form were not checked here,
-which is why (b) is tagged [conditional].
-
-$Z(x)=(F,\partial_2F,\dots,\partial_mF)(x)\sim N(0,\Sigma)$ is non-degenerate ($(\rho3)$; $F(x)\perp\nabla F(x)$), so
-$p_{Y(x)}(0)=p_Z(-v(x))\le c\,e^{-\lvert v(x)\rvert^2/(2\|\Sigma\|)}$, $v=(h,\partial_2h,\dots,\partial_mh)$. On $\{Y=0\}$ the first row of $DY$
-is $(\partial_1G,0,\dots,0)$, so $\lvert\det DY\rvert=\lvert\partial_1G\rvert\lvert\det(\partial_{ij}G)_{i,j\ge2}\rvert$; given $Z(x)=-v(x)$,
-$\partial_1F$ has mean linear in $\nabla_{2..m}h$ and $\nabla^2F$ (independent of $\nabla F$, since $K$ is even) has mean linear in $h$, with
-bounded covariances. Hence $\E[\lvert\det DY\rvert\mid Y=0]\le C(1+\lvert\nabla h\rvert)(1+\lvert h\rvert+\lvert\nabla^2h\rvert)^{m-1}$.
+*Proof of $(\ast)$.* Take coordinates with $e_2=\lambda_0/\lvert\lambda_0\rvert$ (any $e_2$ if $\lambda_0=0$) and $e_1\perp e_2$ ($m\ge2$),
+let $G=F+h$, and let $\mathcal C$, $f_j(e)$, $Y_e$, $Z_e$, $v_e$, $\Sigma_e$ be as in Lemma 8.3 and its proof, in these coordinates. By Lemma 8.3
+with $O=RS$ it suffices to bound $\int_{RS}\E[\lvert\det DY_e\rvert\mid Y_e=0]\,p_{Y_e(x)}(0)\,dx$ by $\delta(A)\operatorname{vol}(RS)$,
+uniformly in $e\in\mathcal C$. Fix $e$ and write $f_j=f_j(e)$; the rotation has angle $<0.05$, so $\angle(f_j,e_j)<0.05$ for every $j$.
+By continuity of $e\mapsto\Sigma_e$ on $\bar{\mathcal C}$, $\|\Sigma\|:=\sup_e\|\Sigma_e\|<\infty$ and
+$p_{Y_e(x)}(0)=p_{Z_e}(-v_e(x))\le c\,e^{-\lvert v_e(x)\rvert^2/(2\|\Sigma\|)}$ with $c$ independent of $e$. On $\{Y_e=0\}$,
+$\lvert\det DY_e\rvert=\lvert\partial_{f_1}G\rvert\,\lvert\det(\partial_{f_i}\partial_{f_j}G)_{i,j\ge2}\rvert$ (Step 1 of Lemma 8.3); given
+$Z_e(x)=-v_e(x)$, $\partial_{f_1}F$ has mean linear in $(\partial_{f_j}h)_{j\ge2}$ and $\nabla^2F$ (independent of $\nabla F$, since $K$ is
+even) has mean linear in $h$, with covariances bounded uniformly in $e$. Hence
+$\E[\lvert\det DY_e\rvert\mid Y_e=0]\le C(1+\lvert\nabla h\rvert)(1+\lvert h\rvert+\lvert\nabla^2h\rvert)^{m-1}$, $C$ independent of $e$.
 
 Case $\lvert\lambda_0\rvert\le1/(8\rho_SR)$ (this includes $\lvert\lambda_0\rvert<r$): the phase $\lambda_0\cdot x+\varphi+\arg\psi$ (with
-$\varphi=0$) stays in $[-0.2,0.2]$ on $R\bar S$, so $h\ge0.9A$ there, $p_{Y(x)}(0)\le ce^{-0.4A^2/\|\Sigma\|}$, and the integrand is
+$\varphi=0$) stays in $[-0.2,0.2]$ on $R\bar S$, so $h\ge0.9A$ there, $p_{Y_e(x)}(0)\le ce^{-0.4A^2/\|\Sigma\|}$, and the integrand is
 $\le C(1+A(\Lambda+2)^2)^me^{-0.4A^2/\|\Sigma\|}$.
 Case $\lvert\lambda_0\rvert>1/(8\rho_SR)$ (then $r\le\lvert\lambda_0\rvert/10$): write $e^{i(\lambda_0\cdot x+\varphi)}\psi=a+ib$, $a^2+b^2\ge0.9$.
-Then $h=Aa$, $\partial_2h=-A\lvert\lambda_0\rvert b+O(Ar)$, $\lvert\nabla h\rvert\le A(\lvert\lambda_0\rvert+r)$,
+Then $h=Aa$, $\nabla h=A(-b\lambda_0+O(r))$, $\lvert\nabla h\rvert\le A(\lvert\lambda_0\rvert+r)$,
 $\lvert\nabla^2h\rvert\le A(\lvert\lambda_0\rvert^2\lvert a\rvert+2\lvert\lambda_0\rvert r+r^2)$. Let $t=\sqrt{4m\|\Sigma\|\log A}/A$. On
-$\{\lvert a\rvert\ge t\}$ the integrand is $\le C(1+A(\Lambda+2)^2)^mA^{-2m}$. On $X_2=\{\lvert a\rvert<t\}$ we have $\lvert b\rvert\ge0.9$,
-$\lvert\partial_2h\rvert\ge0.8A\lvert\lambda_0\rvert$, and for $R\ge R_0(A)$ (so that $Ar\le1$) the integrand is
-$\le C(1+A\lvert\lambda_0\rvert)e^{-0.3A^2\lvert\lambda_0\rvert^2/\|\Sigma\|}(1+C\sqrt{\log A})^{m-1}\le C'(\log A)^{(m-1)/2}$. Finally
-$\operatorname{vol}(X_2)\le C_St\operatorname{vol}(RS)$: on each line parallel to $e_2$ the phase $\Theta=\lambda_0\cdot x+\varphi+\arg\psi$ has
-derivative in $[0.89,1.11]\lvert\lambda_0\rvert$, the chord has length $\le Rd_S$, and per period of $\cos$ the set $\{\lvert\cos\Theta\rvert<t/0.95\}$
-has $\Theta$-length $\le\pi t/0.95$; with $1/\lvert\lambda_0\rvert<8\rho_SR\le8d_SR$ this gives $\le Ct\,Rd_S$ per chord, and $C_S=Cd_S^m/\operatorname{vol}S$.
-Altogether $(\ast)$ holds with $\delta(A)=C(F,m,S,\Lambda)\bigl((\log A)^{m/2}/A+A^{-m}\bigr)$. $\square$
+$\{\lvert a\rvert\ge t\}$ the integrand is $\le C(1+A(\Lambda+2)^2)^mA^{-2m}$. On $X_2=\{\lvert a\rvert<t\}$ we have $\lvert b\rvert\ge0.9$
+and, as $\langle e_2,f_2\rangle\ge\cos0.05$, $\lvert\partial_{f_2}h\rvert\ge A(0.9\cos(0.05)\lvert\lambda_0\rvert-r)\ge0.7A\lvert\lambda_0\rvert$; so for
+$R\ge R_0(A)$ (so that $Ar\le1$) the integrand is
+$\le C(1+A\lvert\lambda_0\rvert)e^{-0.24A^2\lvert\lambda_0\rvert^2/\|\Sigma\|}(1+C\sqrt{\log A})^{m-1}\le C'(\log A)^{(m-1)/2}$. Finally
+$\operatorname{vol}(X_2)\le C_St\operatorname{vol}(RS)$ (this does not involve $e$): on each line parallel to $e_2$ the phase
+$\Theta=\lambda_0\cdot x+\varphi+\arg\psi$ has derivative in $[0.89,1.11]\lvert\lambda_0\rvert$, the chord has length $\le Rd_S$, and per
+period $2\pi$ of $\Theta$ the set $\{\lvert\cos\Theta\rvert<\tau\}$, $\tau=t/0.95$, has $\Theta$-length $4\arcsin\tau\le2\pi\tau$; with
+$1/\lvert\lambda_0\rvert<8\rho_SR\le8d_SR$ this gives $\le Ct\,Rd_S$ per chord, and $C_S=Cd_S^m/\operatorname{vol}S$.
+Altogether $(\ast)$ holds with $\delta(A)=C(F,m,S,\Lambda)\bigl((\log A)^{m/2}/A+A^{-m}\bigr)$, uniformly in $e\in\mathcal C$. $\square$
+
+**Relation to the literature: special cases of (b).** [proved, as deductions from the cited statements, checked against the
+sources in /tmp]
+* *Critical-point holes (Hegde, arXiv:2612.12353, December 2026).* A compact component $\Sigma$ of $Z(F)$ contained in $RS$ bounds
+  $\operatorname{int}\Sigma\subset\operatorname{conv}\Sigma\subset RS$ (Jordan–Brouwer, as in Lemma 7.4a), $F=0$ on
+  $\Sigma=\partial\operatorname{int}\Sigma$, and a.s. $F\not\equiv0$ on $\operatorname{int}\Sigma$; so $F$ has an interior extremum, hence a
+  critical point, in $RS\subset B(0,\rho_SR)$. Thus $\{\nabla F\ne0\text{ on }B(0,\rho_SR)\}\subset\{N_S(R;F)=0\}$ a.s., and
+  $\P\{N_S(R;F)=0\}\ge p_{\rho_SR}$ in Hegde's notation ($p_R=\P\{\nabla f\ne0\text{ on }B_R\}$, $I_R=-\log p_R$). His Theorem 1.3:
+  if the spectral measure is symmetric and $s$-Ahlfors regular ($cr^s\le\mu(B(\xi,r))\le Cr^s$ for $\xi\in E$, $r\le r_0$), with
+  compact support $E$ spanning $\R^m$, and either (A) $0\in E$ or (B) a transversality condition (which holds when $s>1$ or $E$ lies on
+  a sphere centred at $0$), then $cR^s\le I_R\le CR^s(\log R)^{m+1}$ for large $R$. For $s<m$ such a measure is singular (its ratio
+  $\mu(B(\xi,r))/r^m\ge cr^{s-m}\to\infty$ on $E$), so these fields satisfy the hypotheses of (b), and Hegde's theorem gives
+  $\P\{N_S(R;F)=0\}\ge e^{-R^{s+o(1)}}$: a special case of (b), with a rate and for the smaller event $\{N_S=0\}$.
+* *The planar random-wave class (Lakshmi Priya, arXiv:2012.10302; AIHP 62 (2026)).* Her Theorem 1.8: for $m=2$ and a spectral
+  probability measure on $\mathbb S^1$ with density $\psi>0$ (with respect to the uniform measure) and $\sqrt\psi\in C^5(\mathbb S^1)$,
+  $\P\{N_R/\pi R^2\le\kappa\}\ge e^{-C_\kappa R}$ for every small $\kappa>0$ ($N_R$ the number of components in the disc of radius
+  $R$). The spectral measure is singular, so this is again a special case of (b); the shift cost of the monochromatic-wave bullet
+  below (cap mass $\asymp R^{-1}$, as $\psi$ is bounded below) gives the same rate $e^{-C_\varepsilon R}$.
+* So (b) is new, as far as we can tell, only **in this generality**: every $\rho$ whose restriction to some bounded open set has no
+  bounded density, $m\ge2$, with no structure assumed on the singular part; for Ahlfors-regular spectra with $s<m$ and for the planar
+  random-wave class the known results are stronger.
 
 **Consistency and gaps.** [proved, as statements about the results above]
 * Theorem 1 needs (CM), which implies a bounded density (Proposition 2(c)); Theorem 4(b) shows that for $m\ge2$ and $C^2$ fields a
@@ -675,108 +905,184 @@ Altogether $(\ast)$ holds with $\delta(A)=C(F,m,S,\Lambda)\bigl((\log A)^{m/2}/A
 * For the band-limited limit fields $F_\alpha$, $\alpha<1$, the density is bounded and Theorem 1 applies; for the monochromatic wave
   ($\alpha=1$) the spectral measure is singular, so Theorem 4(b) **does** apply to it in $d\ge2$, if $C^2$ — it does: the random wave
   is analytic. Hence for the monochromatic random wave on $\R^d$, $d\ge2$, $\P\{N_S(R;F)<\varepsilon\operatorname{vol}(RS)\}=e^{-o(R^d)}$
-  for every $\varepsilon>0$ [conditional on (KR)]; the cost of the shift is $\asymp A^2R^{d-1}$ (a cap of radius $1/R$ on the
-  sphere $\lvert\lambda\rvert=1$ has mass $\asymp R^{1-d}$), so the lower tail is at least $e^{-CR^{d-1}}$. This is consistent with Lakshmi
-  Priya's speed $R$ for the planar wave on a ball of radius $R$, which she proves is sharp (the sheet cites [Pri26, Theorems 1.6 and
-  1.8]); for $d=2$ the two speeds agree, and no novelty is claimed for this consequence.
+  for every $\varepsilon>0$ [proved: Theorem 4(b) with Lemma 8.3; route (A) also applies, the field being analytic]; the cost of
+  the shift is $\asymp A^2R^{d-1}$ (a cap of radius $1/R$ on the sphere $\lvert\lambda\rvert=1$ has mass $\asymp R^{1-d}$), so the lower
+  tail is at least $\frac14e^{-C_\varepsilon R^{d-1}}$. For $d=2$ this is Lakshmi Priya's Theorem 1.8, which with her Theorem 1.6
+  shows that the speed $R$ is sharp there, so for $d=2$ it is weaker than her result; in every $d\ge2$, Hegde's Theorem 1.3 ($E$ the
+  unit sphere, $s=d-1$, where his upper bound improves to $I_R\le CR^{d-1}\log R$) gives $\P\{N_S(R;F)=0\}\ge e^{-CR^{d-1}\log R}$
+  by the critical-point argument above. No novelty is claimed for this consequence.
 
 ## 9. Credit (task 6): proposed wording. Nothing here has been put into the sheet or the paper.
+
+Version 2: §9.2–§9.4 adopt the hostile audit's replacement texts (its §7.2–§7.4) with the numbering $(N)$, $(N+1)$, $(N+2)$
+(N095 item (15) is taken; the coordinator renumbers when recording), $C^2$ paths in $(N+2)$(b) (Lemma 8.3), and the credits to
+Hegde (arXiv:2612.12353, proposed key Heg26, a new bibliography entry) and Lakshmi Priya ([Pri26] in the sheet, [LP26] in the
+paper) supplied by the coordinator and checked against the sources (§6.2, §8).
 
 ### 9.1 Verdicts on the recorded items
 
 * **Item (1)** (planar $q*W$, (W1)–(W3), speed $R^2$). The lower-tail inequality is reproved completely by Theorem 1 + Proposition 2(a)
-  (V1), with prefactor 1, under weaker hypotheses. The *result* stays **new as far as we can tell** (no source states a volume-speed lower
-  tail for a non-eigenfunction field in $m\ge2$; RV19, BMR20, BMW19 and McAuley state weaker speeds or list it as open). The *method* of
-  the shorter proof is the lower-deviation half of NS09, so the credit line should say that the lower tail also follows from it.
-  The paper's own proof (BDFZ scheme) is correct as recorded and is still the one whose finite-range decomposition feeds items (3)–(6).
+  (V1), with prefactor 1; under weaker hypotheses Theorem 1 gives the bound for every $\kappa<\nu(\ell)\in[0,\infty]$ (§5.1). The
+  *result* stays **new as far as we can tell** (no source states a volume-speed lower tail for a non-eigenfunction field in $m\ge2$;
+  RV19, BMR20, BMW19 and McAuley state weaker speeds or list it as open; Hegde treats critical-point holes, not nodal counts). The
+  *method* of the shorter proof is the lower-deviation half of NS09, with a restriction estimate of a known kind (Lakshmi Priya's
+  Lemma 5.1, Hegde's Lemma 4.1), so the credit line should say that the lower tail also follows from it. The paper's own proof
+  (BDFZ scheme) is correct as recorded and is still the one whose finite-range decomposition feeds items (3)–(6).
 * **Item (8)** (Kostlan, every $m\ge1$, speed $n^{m/2}$). The lower-tail inequality is reproved completely by Theorem 3 (V8), with every
   level and every open $U\subset\mathbb S^m$ in addition; the optimality statements of (8) are not reproved. Result: **new as far as we
-  can tell for $m\ge2$** (unchanged); method of the shorter proof: NS09's lower-deviation step plus the Fock-space Lemma K.
+  can tell for $m\ge2$** (unchanged); method of the shorter proof: NS09's lower-deviation step plus the standard mean-value
+  inequality at scale $n^{-1/2}$ (Lemma K), which plays the role that the restriction estimates of Lakshmi Priya and Hegde play for
+  stationary fields.
 * **Item (11)** ($\R^m$, every level, $\beta>m$). The lower-tail inequality at every level is reproved completely (V11); the existence and
   positivity of $\nu(\ell)$, McAuley's almost-sure law, and the sharpness statement are not (Theorem 4(a) reproduces the sharpness bounds by
-  the same argument as Proposition D). Result: **new as far as we can tell** (unchanged), with the same qualification as (1).
+  the same argument as Proposition D; Hegde's lower bounds for critical-point holes use the same Cameron–Martin shift, his Theorem 5.1).
+  Result: **new as far as we can tell** (unchanged), with the same qualification as (1).
 * No recorded item is shown to be **known**; none of the recorded proofs is shown to be wrong.
 
 ### 9.2 Proposed credit sentences (sheet style)
 
 For (1), to follow "(1) is new as far as we can tell when the covariance is not compactly supported; ...":
 > The lower tail in (1) also follows from the lower-deviation half of the argument of \cite{NS09} (Gaussian isoperimetry in the
-> Cameron--Martin space), as we noticed after (1) and (11) were verified: if $\sum_{k\in\Z^m}\sup_{k+[0,1]^m}|h|^2\le C\|h\|^2_H$ for $h$ in
-> the Cameron--Martin space $H$ (true for $q*W$ whenever $\int\sup_{|y|\le1}|q(x+y)|\,dx<\infty$), then components witnessed by a sign
-> change inside a set on whose boundary $|F|>\mu$ survive every shift of Cameron--Martin norm $\le s\sqrt{\operatorname{vol}}$ except on a
-> small fraction of tiles; this gives speed $\operatorname{vol}(RS)$ at every level, with no decay of correlations. In \cite{NS09} this step
-> goes through an exceptional set that uses the eigenfunction property; for the lower tail alone the exceptional set is not needed. No new
-> method is claimed for this route.
+> Cameron--Martin space), as we noticed after (1) and (11) were verified. Suppose $\sum_{k\in\Z^m}\sup_{k+[0,1]^m}|h|^2\le C\|h\|^2_H$
+> for $h$ in the Cameron--Martin space $H$; this holds for $q*W$ whenever $\int\sup_{|y|\le1}|q(x+y)|\,dx<\infty$, in particular
+> under (W2). Then a shift of Cameron--Martin norm $s\sqrt{\operatorname{vol}(RS)}$ exceeds $\mu$ in sup norm on only a small fraction
+> of the tiles. On the remaining tiles every component witnessed by a connected open set $V$, with $|F|>\mu$ on $\partial V$ and
+> values above $\mu$ and below $-\mu$ in $V$, survives. With a reverse-Markov bound for the witnessed count truncated per tile,
+> this gives speed $\operatorname{vol}(RS)$ at every level. In \cite{NS09} this step goes through an exceptional set that uses
+> the eigenfunction property; for the lower tail alone the exceptional set is not needed. The route uses no finite-range
+> approximation and no rate of decay of correlations, although the condition forces a bounded spectral density. The condition is
+> a restriction estimate of a known kind (compare \cite[Lemma 5.1]{Pri26} and \cite[Lemma 4.1]{Heg26}), and \cite{Heg26} uses an
+> argument of the same architecture, with Gaussian concentration, for critical-point holes. No new method is claimed for the route.
 
-and replace "the new ingredients are the stability lemma and the Borell--TIS bound" by "the new ingredients of the paper's proof are ...".
+Keep the second instruction of version 1: replace "the new ingredients are the stability lemma and the Borell--TIS bound" by
+"the new ingredients of the paper's proof are ...".
 
 For (8), after "(8) is new for $m\ge2$ as far as we can tell: ...":
 > The lower tail in (8) also follows, for every level and every open subset of $\mathbb S^m$, from the lower-deviation half of the
-> argument of \cite{NS09}, as we noticed after (8) was verified: Gaussian isoperimetry for the Bombieri norm, a Fock-space mean-value
-> inequality that bounds the sum of $\sup|P|^2$ over cells of size $n^{-1/2}$ by a constant times the Bombieri norm, uniformly in $n$, and
-> the local convergence of $f_n$ to the Bargmann--Fock field. That route does not use the white-noise representation, the cut-off or the
-> complexified kernel bounds, which remain needed for (10). No new method is claimed for it.
+> argument of \cite{NS09}, as we noticed after (8) was verified. The ingredients are Gaussian isoperimetry for the Bombieri norm;
+> the standard mean-value inequality at scale $n^{-1/2}$, which bounds the sum of $\sup|P|^2$ over separated cells of size
+> $n^{-1/2}$ by a constant times $\|P\|_B^2$, uniformly in $n$ (it plays the role of the restriction estimates of
+> \cite[Lemma 5.1]{Pri26} and \cite[Lemma 4.1]{Heg26} for stationary fields); and the local convergence of $f_n$ to the
+> Bargmann--Fock field. That route does not use the white-noise representation, the cut-off or the complexified kernel bounds,
+> which remain needed for (10). No new method is claimed for it.
+
+(If a citation is wanted for the mean-value inequality, Gayet–Welschinger, J. London Math. Soc. 90 (2014) 105–120, as quoted in
+Welschinger's survey, Proposition 2.8, per the audit; it would need a bibliography entry.)
 
 For (11), after "... the consequence for the component count: $\beta>m$ is sharp in (11), and $\beta>2$ cannot be replaced by $\beta\ge2$ in (1).":
-> As for (1), the lower tail in (11) also follows from the lower-deviation half of the argument of \cite{NS09}, as we noticed after (1)
-> and (11) were verified; that route needs $\int\sup_{|y|\le1}|q(x+y)|\,dx<\infty$ and $\int|\lambda|^{2+2\alpha}|\hat q(\lambda)|^2d\lambda<\infty$
-> for some $\alpha>\frac m{m+1}$ instead of (W1$_m$), (W2$_m$). No new method is claimed for it.
+> As for (1), the lower tail in (11) also follows from the lower-deviation half of the argument of \cite{NS09}, as we noticed after
+> (1) and (11) were verified. That route needs only (W3), $\int\sup_{|y|\le1}|q(x+y)|\,dx<\infty$ and
+> $\int|\lambda|^{2+2\alpha}|\hat q(\lambda)|^2d\lambda<\infty$ for some $\alpha>\frac m{m+1}$. Under these weaker hypotheses it
+> gives the bound for every $\kappa<\nu(\ell)\in[0,\infty]$ in place of $\nu(\ell)-\varepsilon$; the facts $0<\nu(\ell)<\infty$ are
+> proved under (W1$_m$)--(W3). Its key estimate is a restriction estimate of a known kind (compare \cite[Lemma 5.1]{Pri26} and
+> \cite[Lemma 4.1]{Heg26}). No new method is claimed for it. The shift argument behind the sharpness statement is also used by
+> \cite{Heg26} (Theorem 5.1 there) for lower bounds on critical-point holes.
 
 For the "Previous results" bullet "$m\ge2$, general stationary fields: weaker bounds", no change is proposed (it describes the literature,
 which is accurate as written).
 
 ### 9.3 Proposed remark for the introduction of `paper/nodal-concentration-bf`
 
-> *An alternative route to the lower tail.* After this paper was written we noticed that Theorem 1.1 also follows from the
-> lower-deviation half of the argument of Nazarov and Sodin \cite{NS09} for random spherical harmonics, namely Gaussian isoperimetry in
-> the Cameron--Martin space. In \cite{NS09} that step is combined with the lower semicontinuity of the count outside an exceptional set,
-> which relies on the eigenfunction property (it excludes small components). For the lower tail alone no exceptional set is needed.
-> Count only the components of $Z(F)$ that are witnessed by a connected open set $V$ with $|F|>\mu$ on $\partial V$ and $F$ taking
-> values above $\mu$ and below $-\mu$ in $V$; such components survive every perturbation of sup norm at most $\mu$. The witnessed count,
-> truncated per tile, has mean close to $\nu\operatorname{vol}$, so by reverse Markov the set where it exceeds $(\nu-\varepsilon/2)
-> \operatorname{vol}$ has probability bounded below. If $\sum_k\sup_{k+[0,1]^2}|h|^2\le C\|h\|_H^2$ on the Cameron--Martin space, which for
-> $F=q*W$ holds whenever $\int\sup_{|y|\le1}|q(x+y)|\,dx<\infty$ and in particular under (W2), then a shift of Cameron--Martin norm
-> $s\sqrt{\operatorname{vol}}$ changes the sign pattern on few tiles, and isoperimetry gives the bound $e^{-c\operatorname{vol}(RS)}$. This
-> route uses no finite-range truncation and no decay of correlations, works at every level and in every dimension, and also gives the
-> lower tail for Kostlan's ensemble at speed $n^{m/2}$. We keep the proof below because its finite-range decomposition is the one we use
-> for the upper tail.
+The audit's replacement text (its §7.3), with one added sentence on restriction estimates; the paper's key for Lakshmi Priya is
+[LP26], and Hegde would be a new entry.
 
-(Checked: §7 of the paper, "The upper tail", works with the truncation $F_r$, the remainder $G_r$ and the stability lemma.)
+> *An alternative route to the lower tail.* After this paper was written we noticed that Theorem 1.1 also follows from the
+> lower-deviation half of the argument of Nazarov and Sodin \cite{NS09} for random spherical harmonics, namely Gaussian
+> isoperimetry in the Cameron--Martin space. In \cite{NS09} that step is combined with the lower semicontinuity of the count
+> outside an exceptional set, which relies on the eigenfunction property (it excludes small components). For the lower tail alone
+> no exceptional set is needed. Count only the components of $Z(F)$ that are witnessed by a connected open set $V$ with $|F|>\mu$
+> on $\partial V$ and with $F$ taking values above $\mu$ and below $-\mu$ in $V$; such components survive every perturbation of sup
+> norm at most $\mu$. For suitable $\mu$ and tile size, the witnessed count truncated per tile has mean at least
+> $(\nu-\varepsilon/4)\operatorname{vol}(RS)$. So by reverse Markov the set where it is at least $(\nu-\varepsilon/2)\operatorname{vol}(RS)$
+> has probability bounded below. If $\sum_k\sup_{k+[0,1]^2}|h|^2\le C\|h\|_H^2$ on the Cameron--Martin space, which for $F=q*W$
+> holds whenever $\int\sup_{|y|\le1}|q(x+y)|\,dx<\infty$ and in particular under (W2), then a shift of Cameron--Martin norm
+> $s\sqrt{\operatorname{vol}(RS)}$ exceeds $\mu$ in sup norm on few tiles, and isoperimetry gives the bound
+> $e^{-c\operatorname{vol}(RS)}$. Restriction estimates of this kind are known (compare \cite[Lemma 5.1]{LP26} and
+> \cite[Lemma 4.1]{Heg26}, where one is used in the same way for critical-point holes). This route uses no finite-range
+> truncation, works at every level and in every dimension, and, with the mean-value inequality for the Bombieri norm in place of
+> the Cameron--Martin condition, also gives the lower tail for Kostlan's ensemble at speed $n^{m/2}$. We keep the proof below
+> because its finite-range decomposition is the one we use for the upper tail.
+
+(Checked in version 1: §7 of the paper, "The upper tail", works with the truncation $F_r$, the remainder $G_r$ and the stability
+lemma.)
 
 ### 9.4 Proposed sheet text for Theorems 1, 3, 4 (to be recorded only after audit, per `targets/ROLES.md`)
 
-> (15) *Lower tail under a Cameron--Martin condition.* Let $F$ be a stationary Gaussian field on $\R^m$, $m\ge1$, with spectral measure
-> $\rho$, $\int|\lambda|^{2+2\alpha}d\rho<\infty$ for some $\alpha>\frac m{m+1}$, $\rho$ not supported on a hyperplane, and Cameron--Martin
-> space $H$ with $\sum_{k\in\Z^m}\sup_{k+[0,1]^m}|h|^2\le C_{CM}\|h\|_H^2$ ($h\in H$). This holds for $q*W$ when
-> $\int\sup_{|y|\le1}|q(x+y)|\,dx<\infty$, and when $\rho$ has a density in the amalgam space $W(L^\infty,\ell^1)$ (for instance
-> $\le C(1+|\lambda|)^{-m-\eta}$, or bounded with compact support); it implies that $\rho$ has a bounded density. Let
-> $\nu(\ell)=\sup_tt^{-m}\E N(F-\ell;(-\frac t2,\frac t2)^m)<\infty$. Then for every $\ell$, $\varepsilon>0$ and bounded open convex $S\ni0$,
-> $\P\{N_S(R;F-\ell)<(\nu(\ell)-\varepsilon)\operatorname{vol}(RS)\}\le e^{-c\operatorname{vol}(RS)}$ for $R\ge R_0$, with $c=c(\varepsilon,\ell,F)$.
-> In particular the band-limited limit fields of \cite{BMW19} with $\alpha<1$ satisfy the nodal lower concentration property in exponential
-> form.
+> (N) *Lower tail under a Cameron--Martin condition.* Let $F$ be a centred stationary Gaussian field on $\R^m$, $m\ge1$, whose
+> spectral measure $\rho$ satisfies $\int|\lambda|^{2+2\alpha}d\rho<\infty$ for some $\alpha>\frac m{m+1}$ and is not supported on a
+> linear hyperplane. Let $H$ be its Cameron--Martin space, and suppose $\sum_{k\in\Z^m}\sup_{k+[0,1]^m}|h|^2\le C_{CM}\|h\|_H^2$ for
+> $h\in H$. This condition holds:
 >
-> (16) *Kostlan's ensemble: every level and every open set.* For every $m\ge1$, $\ell\in\R$, open $U\subset\mathbb S^m$ and
-> $\kappa<\nu_{BF}(\ell)$: $\P\{N(f_n-\ell;U)<\kappa\operatorname{vol}(U)n^{m/2}\}\le e^{-c\operatorname{vol}(U)n^{m/2}}$ for $n\ge n_0$,
-> with $c=c(\kappa,\ell,m)$.
+> * for $q*W$ when $\int\sup_{|y|\le1}|q(x+y)|\,dx<\infty$;
+> * when $\rho$ has a density $p$ with $\sum_{j\in\Z^m}\operatorname{ess\,sup}_{j+[0,1)^m}p<\infty$, for instance
+>   $p\le C(1+|\lambda|)^{-m-\eta}$, or $p$ bounded with compact support.
 >
-> (17) *The density must be bounded.* Let $F$ satisfy $(\rho1)$--$(\rho3)$. (a) If $\rho(B_r(0))/(r^m\log\frac1r)\to\infty$, then
-> $\P\{N_S(R;F)=0\}\ge\frac14\exp(-C\log R/\rho(B_{c/R}(0)))=e^{-o(R^m)}$. (b) [conditional on the Kac--Rice inequality] If $m\ge2$, $F$
-> has $C^2$ paths and $\rho$ has no bounded density on some bounded open set, then
-> $R^{-m}\log\P\{N_S(R;F)<\varepsilon\operatorname{vol}(RS)\}\to0$ for every $\varepsilon>0$.
+> It implies that $\rho$ has a bounded density, and it does not follow from that.
 >
-> Credit: (15) and (16) are the lower-deviation half of \cite{NS09}; new as far as we can tell is the observation that it needs no
-> exceptional set (witnessed components, truncation per tile, reverse Markov), the Cameron--Martin criterion, and the uniform Fock-space
-> bound for Kostlan's ensemble. (17)(a) is the shift argument of the sharpness part of (11); (17)(b) is new as far as we can tell.
+> For $\ell\in\R$ let $\nu(\ell)=\sup_{t>0}t^{-m}\E N(F-\ell;(-\frac t2,\frac t2)^m)\in[0,\infty]$. Then for every $\ell$, every
+> $\kappa<\nu(\ell)$ and every bounded open convex $S\ni0$ there are $c=c(\kappa,\ell,F)>0$, not depending on $S$, and
+> $R_0=R_0(\kappa,\ell,F,S)$ with
+> $\P\{N_S(R;F-\ell)<\kappa\operatorname{vol}(RS)\}\le e^{-c\operatorname{vol}(RS)}$ for $R\ge R_0$.
+>
+> In particular, consider the limit fields of the band-limited ensembles of \cite{BMW19} (spectral measure uniform on
+> $\{\alpha\le|\lambda|\le1\}$, $0\le\alpha<1$, $d\ge2$). The number of their nodal domains lying in $B(R)$ satisfies the nodal
+> lower concentration property of \cite{BMW19}, with an exponentially small bound. (The number of nodal domains in $B(R)$ lies
+> between the numbers of nodal components in $B(R)$ and in $B(R+1)$.)
+>
+> (N+1) *Kostlan's ensemble: every level and every open set.* Let $f_n$ be as in (8). Let $\nu_{BF}(\ell)$ be the constant
+> $\nu(\ell)$ of (N) for the Bargmann--Fock field on $\R^m$, so $\nu_{BF}(0)=\nu_{BF}$, and let $N(f_n-\ell;U)$ be the number of
+> components of $\{f_n=\ell\}$ contained in $U$. For every $m\ge1$, $\ell\in\R$, non-empty open $U\subset\mathbb S^m$ and
+> $\kappa<\nu_{BF}(\ell)$ there are $c=c(\kappa,\ell,m)>0$ and $n_0=n_0(\kappa,\ell,m,U)$ with
+> $\P\{N(f_n-\ell;U)<\kappa\operatorname{vol}(U)n^{m/2}\}\le e^{-c\operatorname{vol}(U)n^{m/2}}$ for $n\ge n_0$.
+>
+> (N+2) *The spectral density must be bounded.* Let $F$ satisfy $(\rho1)$--$(\rho3)$ of \cite{NS16}, and let $S$ be a bounded open
+> convex set containing $0$.
+>
+> (a) If $\rho(B_r(0))/(r^m\log\frac1r)\to\infty$ as $r\to0$, then
+> $\P\{N_S(R;F)=0\}\ge\frac14\exp\bigl(-C\log R/\rho(B_{c/R}(0))\bigr)=e^{-o(R^m)}$, with $c=c(S)$.
+>
+> (b) Suppose $m\ge2$, $F$ has $C^2$ paths, and the restriction of $\rho$ to some bounded open set is not absolutely continuous
+> with a bounded density. Then $R^{-m}\log\P\{N_S(R;F)<\varepsilon\operatorname{vol}(RS)\}\to0$ for every $\varepsilon>0$.
+>
+> Credit: (N) and (N+1) are the lower-deviation half of the argument of \cite{NS09}. New as far as we can tell is the observation
+> that, for the lower tail alone, no exceptional set is needed (witnessed components, truncation per tile, a reverse-Markov bound
+> for the mean), so that the argument applies to fields that are not eigenfunction fields; the same route gives the shorter proof
+> of (13). The Cameron--Martin condition is a restriction estimate of a known kind (compare \cite[Lemma 5.1]{Pri26} and
+> \cite[Lemma 4.1]{Heg26}), and \cite{Heg26} uses an argument of the same architecture, with Gaussian concentration, for
+> critical-point holes; no novelty is claimed for the condition or the method. The resulting statements are new as far as we can
+> tell beyond (1), (8), (11) and (13). Examples are the band-limited limit fields, for which \cite{BMW19} state that even the nodal
+> lower concentration property is not known, and (N+1) for $\ell\ne0$ or $U\ne\mathbb S^m$. For $m=1$, level $0$ and a bounded
+> continuous spectral density, the volume-speed lower tail is due to \cite{BDFZ20}. The mean-value inequality for the Bombieri
+> norm used in (N+1) is standard. (N+2)(a) is the shift argument of the sharpness part of (11) (see also \cite{FFM26}); no novelty
+> is claimed. (N+2)(b) is new as far as we can tell in this generality (every $\rho$ whose restriction to some bounded open set
+> has no bounded density, $m\ge2$). Special cases are known with rates: a compact component of $Z(F)$ contained in $RS$ bounds a
+> domain in $RS$ on which $F$ has an interior extremum, so $N_S(R;F)=0$ whenever $\nabla F$ has no zero in a ball containing $RS$,
+> and \cite[Theorem 1.3]{Heg26} bounds the probability of the latter below by $e^{-R^{s+o(1)}}$ for symmetric, compactly
+> supported, $s$-Ahlfors-regular spectral measures spanning $\R^m$ under its conditions (A) or (B), which for $s<m$ have no
+> bounded density; for $m=2$ and spectral measures on the unit circle with a positive density whose square root is $C^5$,
+> \cite[Theorem 1.8]{Pri26} gives $\P\{N_R/\pi R^2\le\kappa\}\ge e^{-C_\kappa R}$ for every small $\kappa>0$.
+
+Notes on this text:
+
+* Bibliography: NS09, NS16, Pri26, BMW19, BDFZ20 and FFM26 exist in the sheet's bibliography (the audit checked all but Pri26;
+  Pri26 checked here). Heg26 (A. Hegde, *Critical point holes in smooth Gaussian fields*, arXiv:2612.12353, 2026) is a new entry.
+  The paper (`paper/nodal-concentration-bf`) has NS09 and LP26 but no Hegde entry.
+* The monochromatic-wave sentence that version 1 had in (17)(b) is dropped: for $d=2$ it is weaker than Lakshmi Priya's sharp
+  result, and in every $d\ge2$ Hegde's Theorem 1.3 (sphere clause) gives $\P\{N_S(R;F)=0\}\ge e^{-CR^{d-1}\log R}$ (§8).
+* "Not depending on $S$" in (N) is Theorem 1's $c$ (the audit confirmed the bookkeeping).
 
 ## 10. Open points and limits of this note
 
-* (KR): Theorem 4(b) uses the Kac–Rice formula as an upper bound for $Y=(G,\partial_2G,\dots,\partial_mG)$; a hostile check should fix
-  the exact reference and hypotheses (or replace it by a direct count of $x_1$-extremal points).
+* Theorem 4(b) has no rate; for general singular $\rho$ even the order of $-\log\P$ is open here (Hegde's Theorem 1.3 gives it,
+  up to logarithms and for the smaller event $\{N_S=0\}$, for Ahlfors-regular spectra). Route (A) for the Kac–Rice step (under
+  $C^3$) is recorded in §8 but not used; Lemma 8.3 (route B) needs $C^2$ only.
 * Gaps between Theorem 1 and Theorem 4: bounded densities outside the amalgam class (Proposition 2(d)); locally bounded densities with
   mass escaping to infinity; $m=1$ with $\lvert\lambda_\infty\rvert\ge\pi\nu$.
 * The upper tail is untouched: the upper-deviation half of NS09 needs the uniform semicontinuity off an exceptional set, and that is
   exactly where small components enter (NS16 §1.6.3, Sodin's Question 7).
-* Remark 7.3 (trigonometric) is a sketch; Remark 7.5 (band-limited ensembles on manifolds) is conditional on two inputs whose published
-  forms were not checked.
-* Literature: OpenAlex was unavailable today, a thesis of Lakshmi Priya was not located, and the published version of her paper was not
-  re-read; the Semantic Scholar screen is by title and abstract only.
+* Remark 7.3 (trigonometric) is a sketch; Remark 7.5 (band-limited ensembles on manifolds) is a sketch conditional on two inputs
+  whose published forms were not checked.
+* Literature: OpenAlex was unavailable on the first pass, a thesis of Lakshmi Priya was not located, and the published (AIHP)
+  version of her paper was not re-read (arXiv v1 only, numbering checked by compiling the source); Hegde's paper was read in its
+  arXiv source; the 2014 Gayet–Welschinger paper was not re-read (the hostile audit checked Welschinger's survey); the Semantic
+  Scholar screen is by title and abstract only.
