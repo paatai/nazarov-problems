@@ -1546,3 +1546,9 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
 - 2026-12-21 04:22 PT — N094 lower bound: the constructor's version 2 of `targets/kostlan-variance-lower/constructor_A.md` is in (md5
   e4199606…, 747 lines; fixes F1–F4 and recommendations R1–R3 of hostile audit A, nothing else). Confirmation requested from the
   hostile auditor (bc-bcece81a).
+- 2026-12-21 04:26 PT — N225 Q2, positivity of the volume-order variance (seventh pass, rank 3): constructor A done, claims PROVED. For
+  white-noise fields q*W on ℝ^d, d ≥ 2, with q ∈ C³, q ≢ 0 and decay |∂^α q| ≲ (1 + |x|)^{−β}, β > d, and no condition on ∫q
+  (∫q = 0 allowed): Var N(R) ≥ cR^d in cubes, at every level and for level-set and excursion-set components (Theorem A); with
+  [BMM25, Theorem 3], σ² > 0, a positive answer to Question 1 of Beliaev–McAuley–Muirhead for this class (Corollary B). New
+  ingredients: a plane-wave bump in place of the level shift, which needs ∫q ≠ 0, and a tangency count in place of the
+  critical-point count. Hostile audit A (bc-f66ed789) and blind reconstruction A, level 1 (bc-2d359117), launched.

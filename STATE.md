@@ -120,8 +120,11 @@ Status at 2026-12-21 02:58 PT:
       (including power-law kernels (1 + |x|²)^{−γ}); Theorems GU, GL for Gevrey kernels (finite-range fields included) at speeds
       R^{1/𝔰}, R^{2/𝔰}. Hostile audit A bc-f5e9a055 and blind A (level 1, claims Y1–Y5) bc-e35ea72a launched about 03:57 PT;
     - rank 3, N225 Q2 / BMM25 Question 1: Var N(R) ≥ cR^d for q*W without ∫q > 0 and with β₀ < 9d, by rank 1's
-      big-bump route on white-noise blocks (bc-a860b72b, `targets/whitenoise-variance-lower/`, launched about 03:33 PT, due
-      10:00 PT).
+      big-bump route on white-noise blocks (bc-a860b72b, `targets/whitenoise-variance-lower/`, launched about 03:33 PT): constructor A
+      DONE 04:22 PT, PROVED — Theorem A (Var N ≥ cR^d for q*W, q ∈ C³, decay β > d for |α| ≤ 3, no condition on ∫q, every level,
+      both counts, cubes; plane-wave bump + tangency count), Corollary B (σ² > 0 in BMM25 Theorem 3, decay for |α| ≤ 4; answers BMM25
+      Question 1 for this class); balls conditional. Hostile audit A bc-f66ed789 and blind A (level 1, claims P1–P3) bc-2d359117
+      launched about 04:24 PT.
   - N095(b), odd-n optimality (claim K5): VERIFIED 2026-12-21 03:08 PT (hostile A2 bc-009f636f + blind B bc-7a5e5959) →
     recorded above.
   - Paper revision 2 of `paper/nonsmooth-decay/` (bc-807e24b9): DONE 2026-12-21 02:57 PT (25 pp.; main.tex md5 2b1badbd…, main.pdf
