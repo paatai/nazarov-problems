@@ -92,3 +92,24 @@ example.
 - Propositions 4.1 and 4.2 are known in substance.
 
 **N196: red → half.** Records: sheet, `problems.yaml`, README, OPEN_STATUS.
+
+## Constructor C (b₁ ≥ 2 and beyond; 2026-12-20 23:04 PT)
+`constructor_C.md` (md5 1287da49…, 580 lines) and `code_C/`. It was written without reading `blind_reconstruction_B.md`.
+
+Claims:
+- C1/C2: if Γ surjects onto (Z/2)² (in particular if b₁ ≥ 2), every Cayley graph has an FIID perfect matching. The threshold
+  is sharp (Z × Z/3).
+- The nilpotent dichotomy.
+- Further classes: BS(1,n) with n odd; D_∞ or Z² quotients; lamplighters; 8 of the 10 flat 3-manifold groups.
+- The parity criterion C3.
+- C4, a new odd-coset contraction theorem: a graphing on a Borel transversal of the A-orbits, BKS Corollary 1.2, then a lift
+  through factor-critical cosets. Examples: p31m rotation + glide; lamplighters with odd lamps.
+- C5/C6: every Cayley graph of all 17 wallpaper groups. The inputs from constructor B (Theorem 3.1, Proposition 4.1,
+  Theorem 6.4, Corollary 6.5) are VERIFIED, so this needs no further condition.
+- Remark R, a fractional criterion.
+- Exact enumerations of generating sets: 0 uncovered.
+
+Novelty, by the constructor: C1/C2 are new as stated but short corollaries of BKS Theorem 1.4 + J1; C4 and C6 are new.
+
+Next: hostile audit C (`audit_hostile_C.md`, by the auditor of B) and a fresh blind reconstruction C from the statements-only
+brief `blind_statements_C.md` (claims V1–V10).

@@ -1192,3 +1192,11 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   - New numerical obstruction: the q:junction + MPS-combination route fails on the q:dyadic sets at jump ½. The missing
     lemma (non-local) is identified.
   - Coordinator's note added to `targets/mps-inequality/AUDIT.md`.
+- 2026-12-20 23:04 PT — N196 constructor C (bc-d5e30055) finished.
+  - Claims:
+    - a (Z/2)² quotient ⇒ every Cayley graph has an FIID perfect matching;
+    - the nilpotent dichotomy;
+    - the odd-coset contraction theorem C4;
+    - every Cayley graph of all 17 wallpaper groups;
+    - 8 of the 10 flat 3-manifold groups.
+  - Hostile audit C (the auditor of B) and a fresh blind reconstruction C (brief `blind_statements_C.md`) launched.
