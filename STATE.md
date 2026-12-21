@@ -16,7 +16,7 @@ Log: PROGRESS.md section "Continuation run"; literature log `catalog/recheck/LOG
 Build PDFs with `TZ=America/Los_Angeles` set: the machine clock is UTC, and LaTeX's \today (the "Status as of" line) would
 otherwise show the next day in the evening. Write all dates and times in Pacific time.
 
-Status at 2026-12-21 11:46 PT:
+Status at 2026-12-21 11:49 PT:
 - Disks: 46 yellow, 43 green, 74 half, 74 red. At the start of the run they were 43, 42, 65, 87.
 - Literature: N044, N079, N177 found solved (preprints, each checked independently in full).
 - Verified this run (hostile audit + blind reconstruction; recorded on the sheets, in problems.yaml and in each AUDIT.md):
@@ -404,6 +404,11 @@ Status at 2026-12-21 11:46 PT:
         bc-e521c3b0 at 11:31 PT, due about 12:15 PT; then a fresh hostile audit and blind.
         Blind A DONE 11:28 PT (md5 89968f90…, 516 lines): P1–P5 VALID (own Theorem R; pointwise normalised field; Szegő summation
         by orthogonality), P6 consistent. VERIFIED 11:33 PT → N094 item (9) (after (8); F1–F4 applied). TARGET CLOSED.
+        Follow-up `targets/bandlimited-variance-lebesgue/`: constructor A (bc-e521c3b0) DONE 11:45 PT (md5 1d2e9fb4…, 428 lines),
+        PROVED (L1) sup_x∫|K_T(x,·)| ≲ T^{(m−1)/2} on every closed manifold (Sogge 2002 §3 finite-propagation-speed route, local Weyl
+        law cited), (L2) ∬|K̃_T| ≲ T^{−(m+1)/2}, (L3) Var N, Var Ω ≲ T^{(3m−1)/2} with (V1); proposes an upgrade of item (9).
+        Fresh hostile audit A bc-12209c6d and blind A (level 1, claims P1–P5; bandlimited-variance-upper forbidden to it) bc-56786bad
+        launched 11:49 PT, due about 13:15 PT.
   - Eleventh pass: planner (bc-b9c7a872) DONE 09:31 PT, `targets/ELEVENTH_PASS_CANDIDATES.md` (md5 961061fe…, 375 lines): three
     candidates, all transplants or short arguments on half sheets; nothing outside the nodal block reached grade A (best reserve:
     the N180 Dini threshold, grade B). Constructors launched 09:36 PT (same VM):
