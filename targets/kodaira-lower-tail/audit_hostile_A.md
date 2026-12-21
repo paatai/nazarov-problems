@@ -572,6 +572,70 @@ Notes for the coordinator on §9:
 - O5. Lemma 14.2's proof says "the sign of the exponent depends on conventions". The integral is real and equal to $\pi$ either way, so the
   conclusion does not depend on it.
 
+## 11. Confirmation of version 2
+
+Checked Mon Dec 21 08:59–09:05 AM PST 2026: `targets/kodaira-lower-tail/constructor_A.md` version 2, **md5 2b7b111cc33e950c40f76df01409e232**,
+1218 lines (verified at 08:59 and 09:04 PT), against version 1 (commit c394511d, md5 c51623ecc8e7b71667daf282f16bb63a, the file audited
+above) with `git diff`, and `code_A/toric_cp1_out_rerun.txt`. The blind files were not opened.
+
+**Verdict: CONFIRMED WITH REMARKS** (R1–R3 below; R1 and R2 concern wording in §17.2, which plays no role in the proofs).
+
+*Fixes.*
+- F1 applied. Corollary 7.1′(b) reads $\le16$, now with a proof: by Lemma 7.1 the variance is within $C_Ad^{-1/2}$ of $\prod_i(2\alpha_i-1)!!\le15$,
+  and $d_A'$ is chosen with $C_A(d_A')^{-1/2}\le1$. Corollary 7.3 reads $2\cdot16+2C_A=32+2C_A$ ($\operatorname{Var}(a+b)\le2\operatorname{Var}a+2\operatorname{Var}b$), and
+  Lemma 11.1′ reads "bounded by $16$". The list of later uses (Corollary 8.2′, hence Lemmas 10.1′ and 10.2′; Lemma 11.1′; Lemma 13.2(c)) is
+  complete: a search for "7.1′" and "Corollary 7.3" finds no other. Each use needs only a constant uniform in $x$ and $d$ (Corollary 8.2′ states
+  "$\le C$"; Lemmas 11.1′ and 13.2(c) need only tightness), so no conclusion changes. (My F1 named "Lemma 8.4′" among the uses; Corollary 8.2′
+  was meant. The constructor's list is the right one.)
+- F2 applied: (0.6) is quoted as a strict inequality, $\varepsilon=\pi$ is used, and $c$, $p_0$ in (0.7) are those attached to $\varepsilon=\pi$; §15 item 1 likewise.
+- F3 applied in §0.2(c), claim 9, the verdict of §3 and §15 item 9. No "(N) is equivalent to (8)" remains, and §16 quotes the double-cover form.
+- F4 applied at every place listed in §0.5. The attributions match the sources quoted in my §3 (F4) and §6.
+- F5 applied: §12.5′ (below), claim 18, the opening line of §12′, the STATUS paragraph, claims 7 and 17, the verdict of §3, §15 item 10, and
+  §14.1, where the BDFZ20 sentence is replaced. BDFZ20 now appears only as the scheme of the longer proof. "Polynomial" deviation bounds are
+  corrected in §3 (three places), §14.1 and claim 17. The remaining uses of "polynomial" are correct (Letendre's hole bound $O(d^{-m/2})$, the
+  lower tails of other Gaussian fields, Kostlan polynomials).
+- F6 applied. The file times (06:57 PT for `toric_cp1_out.txt`, 07:07 PT for the script) agree with §17.1. `toric_cp1_out_rerun.txt` reproduces all
+  eight columns of `toric_cp1_out.txt` exactly and adds `tail0.9`. I re-ran the script with the same arguments (output in `/tmp`, 9 s) and got a
+  file byte-identical to `toric_cp1_out_rerun.txt`. The decay is quoted from $d=256$ ($0.0853$, $0.0762$) to $d=4096$ ($0.0125$, $0.0115$), and the
+  rate $e^{-0.04\sqrt d}$ is right ($\ln(0.0853/0.0125)/48=0.040$). The parity explanation is right: $0.8\times7.5375=6.03$ and $0.8\times7.5100=6.01$; and
+  $0.9\,\mathbb EN_{64}\in(6,8)$, so `tail0.9` equals `tail0.8` at $d=64$ in both output files that have the column.
+- O2, O3 and O5 applied correctly. O4 applied, with R1 and R2.
+
+*§12.5′ is correct.*
+- Lemma 12.6′, line by line: $\operatorname{Re}H=\phi_\alpha(x)+d\phi_\alpha(x)w$ because $\bar\partial_j\phi=\overline{\partial_j\phi}$ for real $\phi$; $|\sigma|^2_{h^d}=|G|^2e^{-d\rho}$ and
+  $|G(0)|^2=|\sigma(x)|^2_{h^d}$; $B_t\subset B_X(x,d^{-1/2})$ since $\mathbf g\le\Lambda|dz|^2$ and $\sqrt\Lambda\,t\le d^{-1/2}$; $e^{d\rho}\le e$ on $B_t$ since $d\Lambda t^2\le1$; the
+  sub-mean-value inequality for the plurisubharmonic $|G|^2$; and $\lambda(B_t)^{-1}\le c_m\Lambda^mr_1^{-2m}d^m$ for $d\ge1$. So $C_0=e\,c_m\Lambda^{m+1}r_1^{-2m}$.
+- Thresholds. For $f^{[i]}$ alone, Corollary 8.2′ uses only Corollary 7.1′(a), (b) at $u=0$ with $A=1$ (Lemma 7.2 and Corollary 7.3 enter only
+  for $F^{[i]}$, $G^{[i]}$), and Lemmas 10.1′(c) and 10.2′ use only that part of Corollary 8.2′. So $d\ge\max(s^2,d_1,d'_{A=1})$ suffices, as stated.
+  Lemmas 11.1′–11.2′ and Proposition 11.3′ use Lemma 7.1, Corollary 7.1′(b), Lemmas 8.1′, 8.4′, 10.3′(b) and NS16 Theorem 1, but not
+  Lemma 7.2. $\eta=\varepsilon/6\le\nu/12$ meets the hypothesis $\eta\le\nu/8$ of Proposition 11.3′.
+- Steps 1–5 are those of my §7, with the same constants: $\eta=\varepsilon/6$; $C_1(s)=A_1(2/s+2\lambda_+\sqrt m)^m$, from Lemma 8.3′(c) with $t=2$;
+  $\kappa^2=\eta\mu^2\operatorname{vol}(\mathbb RX)/(2MC_0C_1)$. The final inequality is $(\nu-5\eta)(1-\eta/\nu)\ge\nu-6\eta$. Step 5 takes the open $\rho$-neighbourhood
+  and picks $\xi\in A_0$ with $|\xi'-\xi|<\rho$, which settles the attainment point my §7 passed over.
+- The list of what the proof uses and avoids is accurate (no §6′, (K1), Lemmas 7.2, 7.4, 8.3′(d)–(e), 9.4, 9.5). Proposition B still needs
+  (K1) through Lemmas 13.1 and 13.3. Not checked: the references to the blind reconstruction (§1, the start of §12.5′, claim 18).
+
+*Statement changes.* Both are right: $16$ is the Bargmann–Fock maximum $15$ plus the $d^{-1/2}$ error, and $32+2C_A$ follows from it. Neither
+changes a conclusion, because every use needs only a uniform bound. The diff shows no other change of statement: Lemma 12.6′ is new, and
+(0.6) in (K1) is a quotation.
+
+*§16.* My script (`/tmp/kaudit/v2/check_quotes.py`, outside the repository) finds the following.
+- The sheet at f53436eb has 582 lines and is byte-identical to the sheet at HEAD and in the working tree.
+- The three latex blocks of §16 are byte-identical to sheet lines 278–297, 388–408 and 477–486 (2214, 2578 and 1318 bytes).
+- The line numbers §16 cites for the Answer clause (136–137), the blind-reconstruction sentence (407–408), "Still open" (500), the audit
+  record (509) and the seven bibliography entries (566–579) are right.
+- Compared with my §9, the recorded item and credit are identical, and the proof in brief adds only lines 407–408. So §16's account of
+  the two additions is accurate.
+
+*Remarks; nothing else new is wrong.*
+- R1. §17.2: "down to $6.8\cdot10^{-28}$ for $b=\pm0.9$ at $d=64$". The smallest margin among the tested $b\ne0$ at $d=64$ is $5.4\cdot10^{-39}$ ($b=0.5$).
+  $6.8\cdot10^{-28}$ is the largest of them (my §2 gave it as an example). Write "e.g." instead of "down to", or quote $5.4\cdot10^{-39}$ ($b=0.5$).
+- R2. §17.2: "double precision cannot decide the sign beyond $d\approx32$; for $d=64$ the conclusion rests on the audit's computation". For $b=0.5$
+  the margin is already $2.0\cdot10^{-20}$ at $d=32$, below double-precision resolution. So the 60-digit computation is needed for $d=64$ and for
+  $(b,d)=(0.5,32)$. Claim 16 is unaffected: it holds in 60 digits in all these cases (§5.2).
+- R3 (optional). §3 writes "$O(R^{-pd})$" in the notation of AGLS25, where $R$ is the scale parameter and $d$ the dimension; in this file $d$ is
+  the degree, and a parenthesis would prevent a misreading. My §6.2 has the same wording.
+
 ## Progress log (PT)
 
 - Mon Dec 21 07:38 AM PST 2026: file started; constructor file read once in full; md5 and line count verified.
@@ -586,3 +650,7 @@ Notes for the coordinator on §9:
 - Mon Dec 21 08:20 AM PST 2026: full audit written (verdict table, F1–F6, §7 proof, §9 LaTeX).
 - Mon Dec 21 08:27 AM PST 2026: final checks (constructor md5 unchanged; tail comparison corrected to $1.6$ standard errors; fallback note
   for §9 rewritten; reading record made explicit); complete version saved.
+- Mon Dec 21 08:59 AM PST 2026: version 2 of the constructor file received; md5 2b7b111cc33e950c40f76df01409e232 and 1218 lines verified;
+  diff against version 1 (commit c394511d) read.
+- Mon Dec 21 09:06 AM PST 2026: F1–F6, O2–O5, §12.5′ and the §16 quotations checked (comparison scripts in `/tmp`); toric run 1 re-run;
+  §11 "Confirmation of version 2" saved (verdict CONFIRMED WITH REMARKS).

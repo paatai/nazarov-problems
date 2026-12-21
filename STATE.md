@@ -361,8 +361,8 @@ Status at 2026-12-21 02:58 PT:
       74211962…, 588 lines): VALID WITH FIXES (F1 a false variance constant, F2 a strict inequality in a cited hypothesis, F3 double-cover
       form in the item, F4 the mean is NS16 Thm 3, F5 NS09 credit, F6 numerics record). VERIFIED 08:31 PT → N095 sheet item (15) (commit
       f53436eb). Constructor version 2 DONE 08:53 PT (md5 2b7b111c…, 1218 lines; statements unchanged except Corollaries 7.1′(b), 7.3;
-      new §12.5′ with the NS09 proof); confirmation requested from bc-520cc4d7 at 08:59 PT. O1 (credit of (8)) waits for
-      ns09-lower-tail;
+      new §12.5′ with the NS09 proof); CONFIRMED WITH REMARKS 09:05 PT (R1–R3, numerics wording); version 2.1 requested
+      09:09 PT. O1 (credit of (8)) waits for ns09-lower-tail;
     - rank 4, N196 flat mapping tori Z^n ⋊_ρ Z with ρ of finite order and det(I−ρ) odd (bc-4fcf4f7a, `targets/fiid-mapping-tori/`,
       due 10:30 PT): constructor A DONE 07:25 PT (md5 75265e9d…, 768 lines), COMPLETE — Theorem 1 (a with h(a) = ±1 and an even
       b ∉ ⟨a⟩ ⇒ Borel-matchable, via groups of four columns and Lemma TQ), Theorem 2 (odd element + translation), Corollary 3

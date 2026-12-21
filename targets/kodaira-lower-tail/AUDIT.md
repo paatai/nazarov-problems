@@ -136,3 +136,19 @@ text; to be confirmed by the auditor.
   Lemma 14.2 are unchanged.
 
 **Confirmation requested 08:59 PT** from the hostile auditor (bc-520cc4d7). The recorded sheet text does not depend on it.
+
+## Confirmation of version 2 (bc-520cc4d7; checked 08:59–09:05 PT): CONFIRMED WITH REMARKS
+`audit_hostile_A.md` §11 (file now md5 dd509a9d…, 656 lines). The auditor diffed version 2 (md5 2b7b111c…, 1218 lines) against
+version 1 (commit c394511d, md5 c51623ec…).
+- F1–F6 and O2–O5 are applied correctly and completely. The F1 statement changes (Corollary 7.1′(b): 16 = the Bargmann–Fock maximum
+  15 plus the d^{−1/2} error; Corollary 7.3: 32 + 2C_A) change no conclusion, since every later use needs only a uniform bound; the
+  constructor's list of later uses is complete (the audit's own F1 had named Lemma 8.4′ where Corollary 8.2′ was meant).
+- §12.5′ is correct: Lemma 12.6′ checked line by line (C_0 = e·c_m·Λ^{m+1}·r_1^{−2m}); the thresholds for f alone are right; Steps 1–5
+  match the audit's §7 with the same constants.
+- §16: the three quotations are byte-identical to the sheet at f53436eb, and the cited line numbers are right.
+- F6: the rerun output reproduces the original exactly; the auditor's own rerun is byte-identical.
+- Remarks, none affecting a proof: R1 (§17.2: the smallest tested margin at d = 64 is 5.4e−39 at b = 0.5, not 6.8e−28), R2 (§17.2:
+  double precision already fails at (b, d) = (0.5, 32), margin 2.0e−20), R3 (optional, §3: AGLS25's d is the dimension).
+
+**Version 2.1 requested 09:09 PT** from the constructor (bc-fed0662f): R1–R3 only, to be checked by the coordinator against the diff.
+**Open:** version 2.1; O1 (the credit of item (8)), which waits for the verdict of `ns09-lower-tail`.
