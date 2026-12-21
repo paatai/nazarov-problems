@@ -82,3 +82,77 @@ fails for finite-range covariances, though the rates in their Corollary 1.6 are 
 ℓ ∈ {0, ±0.5, …, ±2}.
 
 The coordinator verdict waits for hostile audit A (bc-5a94a7f4, running).
+
+## Hostile audit A (bc-5a94a7f4; final 2026-12-21 06:19 PT)
+`audit_hostile_A.md` (md5 2f1017d6…, 406 lines) and `code_audit_A/` (check_cov_decay.py and its output). It audited
+`constructor_A.md` (md5 50d3a4f9…, 739 lines), which was unchanged at 06:19 PT. The auditor did not open the blind's files.
+Sources (NS16, RV19, BMR20 v3, McA26 v2, BMW19, FFM26) were kept in /tmp.
+
+**Verdicts:** no item INVALID.
+- Every ledger claim is VALID:
+  - Theorems A, B, C(a)–(d) and Proposition D;
+  - Lemmas 3.1–3.3, 3.5, 3.8(c), 5.1 and 6.1, and Propositions 6.2, 8.1 and 8.2;
+  - Remark 8.5(a) (optional wording fix) and Remark 8.5(b) (correctly tagged conditional);
+  - the planner's note, and the numerics, which were re-run.
+- The transplanted parts outside the ledger are VALID too: Lemmas 3.4, 3.6, 3.7 and 3.9, Corollary 3.10, Theorem 7.1,
+  Proposition 8.3 and Remark 7.2.
+
+**Priority checks:**
+- Three L² derivatives suffice in every m: Kolmogorov–Chentsov with Gaussian moments of order 2m, and Morrey with p = 2m.
+- β > m is used only in Lemma 5.1, the row-sum variance proxy for Borell–TIS.
+- NS16 Lemmas 8, 10 and 11 and §5.8 transfer to level ℓ, uniformly in ℓ.
+- McAuley's Theorem 2.2: its hypotheses hold, and its normalisation matches ν(ℓ).
+
+**Must fix** (the auditor asked that the constructor's file stay as written; the fixes go into the sheet wording):
+- F1, novelty, in three parts:
+  - (i) For compactly supported covariances, speed R^m (and level ℓ, given a law of large numbers there) is routine from the
+    RV19/BMR20 block argument run at a fixed block size above the range. It is folklore, so no novelty is claimed for it. It
+    should be credited to the method, not to BMR20's (1.3), which read literally at a fixed scale fails for finite-range fields.
+  - (ii) BMR20 gives speed R^{mα/(m+α)} for every covariance O(e^{−c|x|^α}).
+  - (iii) The persistence lower bounds behind Proposition D follow from Feldheim–Feldheim–Muirhead (arXiv:2605.20587),
+    Theorem 5. For β < m, their Theorem 3 with Example 2(1) gives the exact order R^{2β−m} log R.
+- F2, precision:
+  - (a) Add "for R ≥ R_0" to the q_β bounds.
+  - (b) In "Still open", write "can fail", and add R^m/log R for β = m.
+- Optional R1–R8. R1, R5 and R7 are applied on the sheet:
+  - R1: optimality is claimed for the Bargmann–Fock field only;
+  - R5: "bounded open U", and ν(0) is the NS16 constant of F;
+  - R7: the credit of the planar item (1) gets the same finite-range caveat.
+  R2–R4 and R6 concern the constructor's file, and R8 is informational.
+
+**Novelty (auditor):**
+- Theorem A for m ≥ 3 is new as far as we can tell for covariances that are not compactly supported, and essentially known
+  (folklore) for compactly supported ones.
+- Theorem C (ℓ ≠ 0, every m ≥ 2) is new as far as we can tell, with the same qualification.
+- Proposition D: its consequence for component counts is new as far as we can tell; the persistence bounds behind it are known
+  (FFM26).
+
+**Process note:** the auditor accidentally moved about 1580 files out of the shared tool-output folder, which is outside the
+repository, and put them back within about a minute. A later move of the same kind by another worker was reversed by the
+coordinator at 06:21 PT, by copying the files back. Nothing in the repository was affected.
+
+## Coordinator verdict (06:24 PT)
+**VERIFIED: Theorems A, B, C(a)–(c) and Proposition D, and Theorem C(d) given McAuley's Theorem 2.2 (arXiv:2601.04002), whose
+hypotheses both checks verified.**
+- In every dimension m ≥ 2 and at every level ℓ, q*W with three L² derivatives and decay (1+|x|)^{−β}, β > m, has the lower tail
+  at speed R^m.
+- ν(ℓ) exists, and 0 < ν(ℓ) < ∞.
+- β > m is sharp.
+- For the Bargmann–Fock field the speed R^m is optimal at every level.
+
+Both checks pass: the hostile audit found everything VALID, with fixes F1 and F2 to the wording, and the blind proved T1–T6
+independently, with T7 new as far as we can tell and the same finite-range caveat.
+
+**Records:**
+- The N095 sheet gets item (11), from the constructor's §13 with F1, F2, R1, R5 and R7 applied. This touches the header, the
+  Answer sentence, item (11), the proof in brief, the credits (including the finite-range caveat for (1)), "Still open", the
+  audit line and the bibliography (FFM26).
+- `problems.yaml`: our_status, short_title, and keywords (level sets).
+- README.
+- `constructor_A.md` stays as written.
+- Not recorded: Remark 8.5 passed only the hostile audit. The blind's side remark on BMR20's inequality (1.8) is not checked.
+
+**For the final rebuild:** the final paper `paper/nodal-concentration-bf/main.tex` says "As far as we can tell, Theorem 1.1 is
+new" with no finite-range caveat. The sheet now carries the caveat; the paper sentence is flagged.
+
+N095 stays half (partial). Target closed.

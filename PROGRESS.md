@@ -1658,3 +1658,9 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
 - 2026-12-21 06:17 PT — rm-lower-tail (N095(a), lower tail in ℝ^m, every level): blind A FINAL (bc-2abe4b95, md5 5087fb98…). T1–T6 VALID with
   independent proofs (T4 conditional on McAuley's Theorem 2.2, as in the constructor), T7 new as far as we can tell (caveat: for
   compactly supported q a speed-R^m bound may be folklore); nothing INVALID. Verdict waits for hostile audit A.
+- 2026-12-21 06:24 PT — **rm-lower-tail VERIFIED (N095(a), sheet item (11)).** Hostile audit A (bc-5a94a7f4, md5 2f1017d6…) found everything
+  VALID. Its two must-fix items (novelty framing; "for R ≥ R_0" and "can fail" in the sheet text) are applied in the sheet
+  wording. Blind A had already proved T1–T6 independently. Recorded: in every dimension m ≥ 2 and at every level, white-noise
+  fields with three L² derivatives and decay β > m have the lower tail at speed R^m; β > m is sharp; the speed is optimal for
+  Bargmann–Fock. New as far as we can tell when the covariance is not compactly supported; folklore for finite range. The planar
+  item (1) credit now carries the same caveat (flagged for the paper in the final rebuild). N095 stays half.

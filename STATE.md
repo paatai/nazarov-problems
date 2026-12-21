@@ -178,7 +178,11 @@ Status at 2026-12-21 02:58 PT:
       under C⁵), Proposition D (β > m sharp: (1+|x|²)^{−β/2}, β ∈ (m/2, m]; so β > 2 in item (1) is sharp). Hostile audit A
       bc-5a94a7f4 and blind A (level 1, claims T1–T7, brief `blind_statements_A.md`) bc-2abe4b95 launched 05:51 PT. Blind A FINAL
       06:16 PT (md5 5087fb98…): T1–T6 VALID (T4 conditional on McAuley Thm 2.2, as in the constructor), T7 NEW AFAWCT (caveat:
-      compactly supported q may be folklore); nothing INVALID. Waiting for hostile audit A;
+      compactly supported q may be folklore); nothing INVALID. Hostile audit A FINAL 06:19 PT
+      (md5 2f1017d6…): all VALID; F1 (novelty: finite-range case folklore, BMR20 R^{mα/(m+α)}, FFM26 persistence bounds) and F2
+      (R ≥ R_0; "can fail") applied in the sheet wording. VERIFIED 06:24 PT → N095 sheet item (11) (with R1, R5, R7: the planar
+      item (1) credit gets the finite-range caveat); paper nodal-concentration-bf novelty sentence flagged for the final rebuild.
+      Target closed;
     - N095(a) upper tail in R^m, m ≥ 3: speed R for Bargmann–Fock and the analytic class, large components at speed R^{m/(m−1)}
       expected, via the face recursion of the Kostlan upper tail (bc-5f99e869, `targets/rm-upper-tail/`, due 08:30 PT): constructor A
       DONE 05:57 PT (md5 57cfd6d7…, 490 lines), PROVED — Theorem U (speed R, Bargmann–Fock and every q ∈ 𝒜_m, β > m), Theorem L

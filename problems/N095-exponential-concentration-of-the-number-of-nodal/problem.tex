@@ -39,8 +39,10 @@ fields at the optimal speed: for $F=q*W$ with $W$ white noise on $\R^2$ and $q\n
 $L^2$ and $|q(x)|\le A(1+|x|)^{-\beta}$, $\beta>2$ (the Bargmann--Fock field is an example), the number of nodal components contained in $RS$
 ($S$ a bounded open convex set containing the origin) is less than $(\nu-\varepsilon)\operatorname{vol}(RS)$ with probability at most
 $2e^{-cR^2}$ for large $R$, whereas for the Bargmann--Fock field the best previous bound was $e^{-\gamma R}$ for every $\gamma>0$; for the
-Bargmann--Fock field the speed $R^2$ is optimal; the proof transfers the one-dimensional lower-tail argument of Basu--Dembo--Feldheim--Zeitouni
-to the plane, with a stability lemma for components and a Borell--TIS bound for the remainder (new as far as we can tell); for the
+Bargmann--Fock field the speed $R^2$ is optimal; the same holds in every dimension $m\ge2$ and at every level, at speed $R^m$, when $\beta>m$, a
+sharp condition; the proof transfers the one-dimensional lower-tail argument of Basu--Dembo--Feldheim--Zeitouni
+to the plane, with a stability lemma for components and a Borell--TIS bound for the remainder (new as far as we can tell when the
+covariance is not compactly supported); for the
 Bargmann--Fock field the upper tail holds at speed $R$, so that $\P\{|N_S(R;F)-\nu\operatorname{vol}(RS)|>\varepsilon\operatorname{vol}(RS)\}\le
 Ce^{-cR}$, where previously only super-polynomial bounds were known, and more than $(\nu+\varepsilon)\operatorname{vol}(RS)$ components of diameter
 at least $\delta$ occur with probability at most $Ce^{-cR^2}$ (both new as far as we can tell); both bounds extend to every kernel $q$ that is
@@ -122,8 +124,9 @@ properties of Laplace eigenfunctions. For general Gaussian fields, somewhat weak
 verified (passed hostile audit and blind reconstruction) --- partial result.
 
 \begin{quote}
-\textbf{Answer (partial): in the plane, the lower tail in part (a) holds at the optimal speed $R^2$ for the white-noise fields $q*W$ with a
-$C^3$ kernel, $|q(x)|\le A(1+|x|)^{-\beta}$, $\beta>2$, among them the Bargmann--Fock field; for the Bargmann--Fock field, and more generally for
+\textbf{Answer (partial): in every dimension $m\ge2$ and at every level, the lower tail in part (a) holds at the speed $R^m$ for the
+white-noise fields $q*W$ with a $C^3$ kernel, $|q(x)|\le A(1+|x|)^{-\beta}$, $\beta>m$ (a sharp condition), among them the Bargmann--Fock field
+on $\R^m$, for which this speed is optimal; for the Bargmann--Fock field, and more generally for
 kernels that are holomorphic in a tube with power decay, the upper tail holds at speed $R$, so the count concentrates at speed $R$ in both
 directions (at speed $R^{1/\mathfrak s}$ for Gevrey kernels of order $\mathfrak s$); the upper tail at speed $R^2$ remains open. In part (b), Kostlan's
 ensemble on $\mathbb S^m$ satisfies the lower tail at the optimal speed $n^{m/2}$ for every $m\ge1$, and the upper tail at speed $\sqrt n$ for
@@ -217,6 +220,22 @@ that for all $n\ge1$
 \]
 with $s_2=1$ (the natural speed $n^{m/2}$ when $m=2$) and $s_m=m/(2(m-1))$ for $m\ge3$. With (8), $N(f_n)$ concentrates at speed $\sqrt n$ in both
 directions for every $m\ge2$.
+\item[(11)] \emph{All dimensions and all levels.} Let $m\ge2$, let $W$ be white noise on $\R^m$ and $F=q*W$, where (W1$_m$) $q\in C^3(\R^m)$ and
+$\partial^\alpha q\in L^2(\R^m)$ for $|\alpha|\le3$; (W2$_m$) $|q(x)|\le A(1+|x|)^{-\beta}$ for all $x$, for some $A<\infty$ and $\beta>m$; (W3)
+$q\not\equiv0$. Let $S\subset\R^m$ be a bounded open convex set containing the origin. For $\ell\in\R$ and a bounded open set $U\subset\R^m$ let
+$N(F-\ell;U)$ be the number of components of $\{F=\ell\}$ contained in $U$, and $N_S(R;F-\ell)=N(F-\ell;RS)$. Then the limit
+$\nu(\ell)=\lim_{t\to\infty}t^{-m}\E N(F-\ell;(-\frac t2,\frac t2)^m)$ exists, equals $\sup_{t>0}t^{-m}\E N(F-\ell;(-\frac t2,\frac t2)^m)$ and satisfies
+$0<\nu(\ell)<\infty$; $\nu(0)$ is the Nazarov--Sodin constant of $F$ \cite[Theorem~1]{NS16}, and $N(F-\ell;(-\frac R2,\frac R2)^m)/R^m\to\nu(\ell)$ in
+$L^1$ (if moreover $q\in C^5$ with $\partial^\alpha q\in L^2$ for $|\alpha|\le5$, also almost surely and in $L^2$, by McAuley's law of large numbers
+\cite[Theorem~2.2]{McA26}). For every $\varepsilon>0$ there are $c=c(\varepsilon,\ell,q)>0$ and $R_0=R_0(\varepsilon,\ell,q,S)<\infty$ with
+\[
+\P\{N_S(R;F-\ell)<(\nu(\ell)-\varepsilon)\operatorname{vol}(RS)\}\le2e^{-c\operatorname{vol}(RS)}\qquad(R\ge R_0).
+\]
+The decay condition is sharp: for every $\beta\in(\frac m2,m]$ the kernel $(1+|x|^2)^{-\beta/2}$ satisfies (W1$_m$), (W3) and the bound in (W2$_m$)
+with this $\beta$, and, for $R\ge R_0$ with $C,R_0<\infty$ depending on $m$, $\beta$ and $S$, $\P\{N_S(R;F)=0\}\ge\frac14e^{-CR^{2\beta-m}\log R}$
+($\beta<m$) and $\P\{N_S(R;F)=0\}\ge\frac14e^{-CR^m/\log R}$ ($\beta=m$); in particular $\beta>2$ in (1) cannot be replaced by $\beta\ge2$. For the
+Bargmann--Fock field on $\R^m$ (covariance $e^{-|x-y|^2/2}$) and every $\ell$, $\P\{N_S(R;F-\ell)=0\}\ge p_0^{(1+\sqrt m/(r_SR))^m\operatorname{vol}(RS)}$,
+where $p_0=\P\{\min_{[0,1]^m}F>0\}>0$ and $B(0,r_S)\subset S$; so for this field the speed $R^m$ is optimal at every level.
 \end{itemize}
 For the Bargmann--Fock field the previous lower-tail bounds were $e^{-c_0R}$ \cite[Theorem~1.4]{RV19} and $e^{-\gamma R}$ for every $\gamma>0$
 \cite[Corollary~1.6]{BMR20} (numbering of the arXiv versions).
@@ -265,8 +284,15 @@ and the mean comes from the global mean of \cite{NS16}. For $m\ge3$, the compone
 over the faces of the cells (pieces of great $k$-spheres, on which $f_n$ is the $k$-dimensional Kostlan ensemble), with a $k$-dimensional
 version of the box-count bound (refined B\'ezout theorem); the faces of dimension $m-1$ limit the speed for large components to
 $n^{m/(2(m-1))}$. Our blind reconstruction proved (10) independently along the same outline, with its own uniform estimates.
+(11): the proof of (1) is run in $\R^m$ on $F-\ell$, with Morrey's inequality for $p=2m$, $p^m$ residue classes of cubes, and the inradius of $S$ in
+place of its perimeter; $\beta>m$ is used only in the covariance row sum that bounds the variance in the Borell--TIS step. The constant $\nu(\ell)$
+exists by superadditivity, and it is positive and finite, uniformly in $\ell$, by the arguments of \cite{NS16} run at level $\ell$. The sharpness
+example is a Cameron--Martin shift in one direction, with the Borell--TIS inequality for the independent remainder, and optimality for the
+Bargmann--Fock field follows as in (2). Our blind reconstruction proved (11) independently, with its own proofs that $\nu(\ell)$ is finite (a bound
+for the number of critical points) and positive (a Cameron--Martin cosine bump).
 
-\emph{Credit.} (1) is new as far as we can tell. Its probabilistic scheme is the one-dimensional lower-tail argument of Basu, Dembo, Feldheim and
+\emph{Credit.} (1) is new as far as we can tell when the covariance is not compactly supported; for compactly supported covariances it follows
+from the block argument of \cite{RV19,BMR20} run at a fixed scale (see the credit for (11)). Its probabilistic scheme is the one-dimensional lower-tail argument of Basu, Dembo, Feldheim and
 Zeitouni \cite{BDFZ20} (approximation by a finite-range moving average, Hoeffding's inequality over residue classes, and an exponential bound for
 the number of sites where the remainder is not negligible), transferred to the plane. In the plane the component count is not local, and the new
 ingredients are the stability lemma and the Borell--TIS bound for the number of tiles where the remainder is not small. The white-noise
@@ -298,6 +324,20 @@ Jensen's formula in the Gevrey case), and low-degree approximation \cite{DL22,An
 direction, and the rarefaction bounds \cite{GW11,DL22,Anc20} concern counts of the order of the maximal count. The mechanism is that of (5)
 and (6), run on the finite-range decomposition of (8); new are the uniform bounds for the complexified Kostlan kernel and, for $m\ge3$, the
 recursion over faces.
+(11) is new as far as we can tell for $m\ge3$, and for $\ell\ne0$ in every dimension, when the covariance $q*\tilde q$ ($\tilde q(x)=q(-x)$) is not
+compactly supported (for instance for the Bargmann--Fock field and for the kernels $(1+|x|^2)^{-\beta/2}$, $\beta>m$). For such fields the previous
+lower-tail bounds in $\R^m$ were polynomial for power-law covariances and of speed $R^{m\alpha/(m+\alpha)}$ for covariances $O(e^{-c|x|^\alpha})$
+($R^{2m/(m+2)}$ for the Bargmann--Fock field) \cite[Corollary~1.6]{BMR20}, and McAuley's super-polynomial bounds \cite[Corollary~2.5]{McA26} need
+covariance decay faster than every power and, for level sets in $m\ge3$, an arm-decay hypothesis that fails at $\ell=0$ whenever the critical level
+$\ell_c$ is positive (expected for $m\ge3$, and proved under fast covariance decay, as recalled in \cite{McA26}). For compactly supported covariances
+the speed $R^m$ follows from the block argument of \cite{RV19,BMR20} run at a fixed block size larger than the range, where exact independence
+replaces the mixing bound, given a law of large numbers in cubes; no novelty is claimed in that case. The existence of $\nu(\ell)$ is known under
+$C^4$ smoothness \cite[Theorem~2.2]{McA26}; here it follows from superadditivity, NS16's positivity argument and NS16's moment bound run at level
+$\ell$. The proof is that of (1) with Morrey's inequality for $p=2m$, $p^m$ residue classes and the covariance row sum, which is where $\beta>m$ is
+used. The persistence lower bounds in the sharpness statement also follow from the general bounds of Feldheim--Feldheim--Muirhead
+\cite[Theorem~5]{FFM26}, which for $\frac m2<\beta<m$ give the exact order $R^{2\beta-m}\log R$ \cite[Theorem~3 and Example~2]{FFM26}; no novelty is
+claimed for them. New, as far as we can tell, is the consequence for the component count: $\beta>m$ is sharp in (11), and $\beta>2$ cannot be
+replaced by $\beta\ge2$ in (1).
 
 \noindent\emph{Still open:} the upper tail at speed $R^2$ for every planar field that is not an eigenfunction field, in particular Lemma~U for the
 Bargmann--Fock field, or the joint tail bound for local extrema with tiny values in (7); the upper tail at any exponential or stretched-exponential
@@ -306,14 +346,15 @@ the speeds $R$ and $R^{1/\mathfrak s}$ in (9), and the question for which fields
 for Kostlan's ensemble at the natural speed $n^{m/2}$ (proved in (10) for $N^{\ge\delta}$ when $m=2$; for $m\ge3$ it would follow for
 $N^{\ge\delta}$ from exponential joint tails for the component counts of the $k$-dimensional Kostlan ensemble in separated boxes of size
 $O(n^{-1/2})$, $2\le k\le m-1$, a Kostlan analogue of Lemma~U), and both tails for the trigonometric ensemble on the torus;
-dimensions $m\ge3$, other levels and long-range fields, which are not treated; an explicit $c(\varepsilon)$ in (1).
+the lower tail for long-range fields ($\beta\le m$ in (W2$_m$), where speed $R^m$ can fail, by (11)): the correct speed, which for the kernels
+$(1+|x|^2)^{-\beta/2}$, $\frac m2<\beta<m$, is at most $R^{2\beta-m}\log R$ by (11) (and $R^m/\log R$ for $\beta=m$); an explicit $c(\varepsilon)$ in (1).
 \end{quote}
 
 The proofs in this section were generated using Grok Bot using Grok Build.
 
 {\raggedright
 Audit record: \texttt{targets/nodal-concentration-bf/AUDIT.md} (items (5)--(7): constructor B, hostile audit B and blind reconstruction B);
-item (8): \texttt{targets/kostlan-lower-tail/AUDIT.md}; item (9): \texttt{targets/analytic-upper-tail/AUDIT.md}; item (10): \texttt{targets/kostlan-upper-tail/AUDIT.md}.\\
+item (8): \texttt{targets/kostlan-lower-tail/AUDIT.md}; item (9): \texttt{targets/analytic-upper-tail/AUDIT.md}; item (10): \texttt{targets/kostlan-upper-tail/AUDIT.md}; item (11): \texttt{targets/rm-lower-tail/AUDIT.md}.\\
 Paper: Curated by Paata Ivanisvili, \emph{The lower tail of the number of nodal components of planar Gaussian fields at the optimal speed}
 (\texttt{paper/nodal-concentration-bf/main.pdf}, 15~pp.; paper final, passed two independent paper audits).\par}
 
@@ -342,6 +383,8 @@ Probab.\ Stat.\ (2019); arXiv:1711.05009.
 fields}, Ann.\ Probab.\ \textbf{48} (2020); arXiv:1811.08169.
 \bibitem{McA26} M.~McAuley, \emph{Limit theorems for non-local functionals of smooth Gaussian fields via
 quasi-association}, arXiv:2601.04002v2 (2026).
+\bibitem{FFM26} N.~Feldheim, O.~Feldheim, S.~Muirhead, \emph{Persistence and entropic repulsion of stationary Gaussian fields with
+spectral singularity at the origin}, arXiv:2605.20587 (2026).
 \bibitem{GW11} D.~Gayet, J.-Y.~Welschinger, \emph{Exponential rarefaction of real curves with many components}, Publ.\ Math.\ IH\'ES \textbf{113}
 (2011), 69--96; arXiv:1005.3228.
 \bibitem{DL22} D.~N.~Diatta, A.~Lerario, \emph{Low degree approximation of random polynomials}, Found.\ Comput.\ Math.\ \textbf{22} (2022);
