@@ -278,8 +278,17 @@ Status at 2026-12-21 02:58 PT:
         622287a2…, 555 lines): VALID WITH FIXES (F1 a quantifier in Lemma 6.1(iii), F2–F3 measurability, F4 §11 wording, F5 sheet
         text incl. the remark after item (5): the identity holds for odd n in every dimension). VERIFIED 07:50 PT → N094 sheet item
         (6) (commit a41c495f). Open: constructor version 2 (F1–F4, R1–R8; sent to bc-2dba8c15 07:53 PT) and the auditor's confirmation;
-  - Tenth pass: planner (bc-f4d8a3a0) launched 07:25 PT, writes `targets/TENTH_PASS_CANDIDATES.md` (pool: N095 items (12)–(14), N094
-    item (4), N225 items (5)–(7) and the angles they open; in-flight folders excluded); constructors to follow about 08:15 PT.
+  - Tenth pass: planner (bc-f4d8a3a0) DONE 07:52 PT, `targets/TENTH_PASS_CANDIDATES.md` (md5 08189515…, 377 lines; committed): three
+    candidates, not five; the long-range lower-tail speed is deferred until `ns09-lower-tail` reports. Constructors launched 07:59 PT,
+    due about 11:15 PT:
+      - rank 1, N092 (red → half) and N095(b): law of large numbers and lower tail e^{−cn} for the n-th cluster of −Δ+V on S², every
+        smooth V; stretch: the upper tail (bc-34c8adcb, `targets/potential-clusters/`);
+      - rank 2, N094: Var N(f_T) ≥ cT^m for band-limited ensembles (α < 1) of −Δ_g+V on every closed manifold, m ≥ 2, and nodal
+        domains, via Theorem C of `trig-variance-lower` (bc-cbfe66ff, `targets/bandlimited-variance/`);
+      - rank 3, N095(b): lower tail at speed D_T for band-limited ensembles on every closed manifold (the Beliaev–Muirhead–Wigman
+        conjecture in exponential form), windows second (bc-7c70a74e, `targets/bandlimited-lower-tail/`).
+    N092 literature second check (bc-090bf2ba, writes `catalog/recheck/second_check_N092.md`, due 09:45 PT): the planner's note that
+    Sarnak–Wigman (1.4) already gives the in-probability law for long windows on (S², g); the sheet changes only after this check.
   - Ninth pass: planner (bc-81fbcffc) DONE 06:24 PT (`targets/NINTH_PASS_CANDIDATES.md`, md5 6c000c31…, 295 lines), five candidates.
     Four constructors launched by 06:30 PT (same VM):
     - rank 1, N225 long-range white-noise positivity (d/2 < β ≤ d; derivative bumps) (bc-2cdbde13, `targets/whitenoise-longrange/`,

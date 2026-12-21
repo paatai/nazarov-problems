@@ -1815,3 +1815,12 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
     degree.
   - Two independent Monte Carlo runs of the planar Bargmann–Fock field match the sphere data through the factor 8π.
   - New as far as we can tell; McAuley anticipated limit theorems on manifolds. The CLT remains open.
+- 2026-12-21 07:59 PT — **Tenth pass launched.** The planner found three candidates, all transplanting verified proofs to ensembles
+  on compact manifolds with no exact symmetry:
+  - N092 (red), the clusters of −Δ+V on the round sphere: the law of large numbers and an exponential lower tail for random
+    combinations in one eigenvalue cluster, for every smooth potential V (this is reading (i) of N092 for a potential);
+  - N094, band-limited ensembles of −Δ_g+V on every closed manifold: a variance lower bound of volume order, through the one-bump
+    theorem of the trigonometric lower bound (item (4));
+  - N095(b), the same ensembles: a lower tail at the optimal speed, the Beliaev–Muirhead–Wigman conjecture in exponential form.
+  - A literature second check of the planner's note on Sarnak–Wigman (1.4) for N092 runs in parallel; the N092 sheet changes only
+    after it.
