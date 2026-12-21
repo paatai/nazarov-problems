@@ -1,0 +1,21 @@
+radial disc       m 3.1416  LHS +2.025479  m log m - m - U(0) +2.025479  diff +2.1e-08
+radial ring       m 0.3142  LHS -0.807800  m log m - m - U(0) -0.807800  diff +2.1e-09
+radial thin ring  m 6.2863  LHS +5.267172  m log m - m - U(0) +5.267169  diff +3.3e-06
+radial two rings  m 12.4401  LHS +13.885022  m log m - m - U(0) +13.884999  diff +2.3e-05
+N-gon n=3 centre mass 0.0          LHS +3.771069  lower bound +1.454213  slack +2.31686
+N-gon n=3 centre mass 0.1          LHS +3.644240  lower bound +1.568168  slack +2.07607
+N-gon n=3 centre mass 1.0          LHS +4.836989  lower bound +3.503083  slack +1.33391
+N-gon n=4 centre mass 0.0          LHS +5.085358  lower bound +2.430166  slack +2.65519
+N-gon n=4 centre mass 0.1          LHS +4.965519  lower bound +2.573672  slack +2.39185
+N-gon n=4 centre mass 1.0          LHS +6.239507  lower bound +5.005095  slack +1.23441
+N-gon n=6 centre mass 0.0          LHS +7.902869  lower bound +5.275908  slack +2.62696
+N-gon n=6 centre mass 0.1          LHS +7.805933  lower bound +5.462109  slack +2.34382
+N-gon n=6 centre mass 1.0          LHS +9.325221  lower bound +8.579276  slack +0.74595
+ring + 5 bumps in the hole         LHS +8.346392  lower bound +8.085332  slack +0.26106
+ring + 5 bumps in the hole         LHS +9.814157  lower bound +9.179858  slack +0.63430
+ring + 5 bumps in the hole         LHS +9.943736  lower bound +9.443774  slack +0.49996
+degenerate pair: half-distance 0.572794, |alpha|-beta 1.3e-15, LHS +0.4359964, m log m - m - U(0) +0.4359964, diff +3.1e-09
+   perturbed t=1e-01: 1 critical points, LHS +0.4286730, identity +0.4286730 (limit t=0: +0.4359964)
+   perturbed t=1e-02: 1 critical points, LHS +0.4346519, identity +0.4346519 (limit t=0: +0.4359964)
+   perturbed t=1e-03: 1 critical points, LHS +0.4358539, identity +0.4358539 (limit t=0: +0.4359964)
+   perturbed t=1e-04: 1 critical points, LHS +0.4359820, identity +0.4359820 (limit t=0: +0.4359964)

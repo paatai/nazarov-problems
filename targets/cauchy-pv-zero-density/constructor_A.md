@@ -21,7 +21,7 @@ For *positive* finite measures mu on C we prove, with no curvature, growth-rate 
   set F: C(nu) = 0 |nu|-a.e. with C_* nu locally |nu|-integrable off F **if and only if** (C nu)^2 is a.e. equal to a rational function with at most
   simple poles, all in F, vanishing to order >= 2 at infinity. This describes all solutions in that class; if F has at most one point, nu = 0.
 
-The new tool for Theorem 1 is an exact identity (Lemma 1) for the integral of log|C(nu)| against nu, for smooth positive nu, in terms of the
+The main tool for Theorem 1 is an exact identity (Lemma 1), which extends the formula of Carleson and of Jones and Wolff for Green's functions, for the integral of log|C(nu)| against nu, for smooth positive nu, in terms of the
 critical values of the logarithmic potential; it gives a lower bound because a logarithmic potential of a positive measure has no local maxima.
 
 Not claimed: Theorems 1, 2, 2' for general complex measures (Corollary 2 covers those that are locally a positive measure times a zero-free
@@ -428,8 +428,9 @@ compact subsets of the line of positive length can carry positive solutions (Mel
 * Theorem 2' says exactly which rectifiable measures are solutions, in terms of the one-sided gradients of the potential. It reduces the positive case of N054 to a question on rectifiable sets.
 * Theorem 3 is a complete description, for complex measures, of the solutions whose maximal Cauchy transform is locally integrable off a finite set.
 * Compared with Tolsa-Verdera (2006): their Theorem 1 (complex f in L^1(dA)) is covered by our Corollary (a) only for f >= 0; their Theorem 2 needs c^2(mu) < infinity and M_1 mu in L^2(mu). Compared with
-  Melnikov-Poltoratski-Volberg (2008): their Theorem 2.1 needs C_* mu in L^1(|mu|) and allows complex measures.
-* Open: (a) Theorems 1, 2 and 2' for general complex measures (Corollary 2 covers a locally holomorphic phase). Positivity of rho is used only in Lemma 1, Claims B and C (sign of the trace, maximum principle); for a real density of variable sign Claim A still holds with M = all local
+  Melnikov-Poltoratski-Volberg (2008): their Theorem 2.1 needs C_* mu in L^1(|mu|) and allows complex measures. For every complex mu the set {C(mu) = 0} is null for the part of mu that is absolutely continuous with respect to area
+(Melnikov-Poltoratski-Volberg, Corollary 4.4; see also Ambrosio-Ponce-Rodiac, Rev. Mat. Iberoam. 36 (2020), 2033-2072, Theorem 1.1). So the new part of Theorem 1 is the singular part of mu.
+* Open: (a) Theorems 1, 2 and 2' for general complex measures (Corollary 2 covers a locally holomorphic phase). Positivity is used in Lemma 1, Claims B and C (sign of the trace, maximum principle), and in (5.2) (the set {Phi <= s/4} has nu_s-measure at least mu(W), and log|C nu_s| is bounded above on the rest); for a real density of variable sign Claim A still holds with M = all local
   extrema, but then the signed sum has no sign. (b) An intrinsic description of the rectifiable sets and weights that satisfy the condition of Theorem 2', beyond Theorem 3
   (on the line this is the theory of reflectionless Herglotz functions; there every compact E of positive length whose harmonic measure is absolutely continuous gives an example).
 
@@ -444,8 +445,9 @@ counterexample on the line to Conjecture 5.13 of Martinez-Finkelshtein-Rakhmanov
 theorems at points of zero linear density, for the Riesz measure of a subharmonic function on the zero set of its gradient, for the identity of Lemma 1, for reflectionless measures in the plane; OpenAlex lists of the works citing
 Melnikov-Poltoratski-Volberg (15 listed) and Tolsa-Verdera (13 listed), titles checked. No statement of the type of Theorem 1 or 2 was found.
 
-*Verdicts.* Lemma 1 (identity and inequality): NEW AS FAR AS WE CAN TELL; for equilibrium measures of finite-gap subsets E of the line its limiting form is the classical relation int log(pi w_E) d omega_E = sum_j g_E(c_j) - log Cap(E)
-(w_E the density of omega_E, c_j the critical points of Green's function g_E) from the theory of Parreau-Widom sets (compare Christiansen, arXiv:1104.1915, (4.2)). Theorem 1: NEW AS FAR AS WE CAN TELL. Theorem 2: NEW AS FAR AS WE CAN TELL; it combines
+*Verdicts.* Lemma 1: the identity is not new in kind. For Green's functions it is the formula (1/2pi) int dG/dn log(dG/dn) ds = gamma + sum_j G(z_j), z_j the critical points of G, of Carleson (Ann. Acad. Sci. Fenn. Ser. A I Math. 10 (1985), 113-123) and
+Jones-Wolff (Acta Math. 161 (1988), 131-144, (0.1)); for finite-gap subsets of the line it is a classical relation from the theory of Parreau-Widom sets (compare Christiansen, arXiv:1104.1915, (4.2)). For general U it is the identity (1.6) of
+Alessandrini-Magnanini for Laplacian(log|grad U|), integrated against U. Jones and Wolff (Lemma 3.1) also bound their integral from below by counting components of level sets. The lower bound for arbitrary smooth positive nu: NEW AS FAR AS WE CAN TELL. Theorem 1: NEW AS FAR AS WE CAN TELL. Theorem 2: NEW AS FAR AS WE CAN TELL; it combines
 Theorem 1 with Tolsa's theorem, which is the deep input and which leaves exactly the part of zero linear density. Theorem 3: NEW AS FAR AS WE CAN TELL in this form, but close to known results: the local version of the argument of
 Melnikov-Poltoratski-Volberg (their Theorem 2.2 and Section 3), and, for positive measures with (C mu)^2 rational, Lemma 5.5 and Proposition 5.23 of Martinez-Finkelshtein-Rakhmanov. The step "square of the field holomorphic implies rectifiable
 support" also appears, for finite-energy measures with divergence-free stress-energy tensor (limiting vorticities), in Rodiac, Ann. Inst. H. Poincare C 36 (2019), no. 3, 783 ff. (arXiv:1803.02239, Theorem 1.1); there the equation is assumed in the
@@ -454,8 +456,8 @@ relation with equilibrium and the S-property is in Martinez-Finkelshtein-Rakhman
 
 *Credit.* The decomposition into rectifiable and zero-density parts is Tolsa's (with Leger's theorem and the theorems of Nazarov, Treil and Volberg behind it). Regularizing at the scale of the distance to a good set is in the spirit of the
 suppressed kernels of Nazarov, Treil and Volberg. Differential identities for log|grad u| with point masses at the critical points of a plane function u, proved with index calculus and the Gauss-Bonnet theorem, are in
-Alessandrini-Magnanini, Ann. Sc. Norm. Super. Pisa Cl. Sci. (4) 19 (1992), 567-589 (Theorem 1.2); Claim A is such an identity integrated against U. The use of the absence of maxima to get a one-sided bound, and its application to the
-Cauchy transform, are what we did not find. Heuristic behind Lemma 1: for mu-random z the field C_eps mu(z), as eps decreases, behaves like a conformal martingale where the density is small, log|.| of it is a (sub)martingale, and such a process cannot converge to 0.
+Alessandrini-Magnanini, Ann. Sc. Norm. Super. Pisa Cl. Sci. (4) 19 (1992), 567-589 (Theorem 1.2); Claim A is such an identity integrated against U. The strategy of Theorem 1 is that of Jones and Wolff for harmonic measure: regularize, bound the log integral from below by counting components of level sets,
+and conclude that little mass lives where the gradient is small. What we did not find is the lower bound for arbitrary positive nu and its use for principal values. Heuristic behind Lemma 1: for mu-random z the field C_eps mu(z), as eps decreases, behaves like a conformal martingale where the density is small, log|.| of it is a (sub)martingale, and such a process cannot converge to 0.
 
 ## 9. Steps an auditor should attack hardest
 

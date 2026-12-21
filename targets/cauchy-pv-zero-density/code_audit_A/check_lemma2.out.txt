@@ -1,0 +1,6 @@
+atomic mu, 40 configurations x 4000 (z,s): max ratios far 0.5165  near 0.0868  total 0.5165
+ring, W = net of a disc in the hole:          max ratios far 0.1067  near 0.0200  total 0.0143
+
+real	0m14.175s
+user	0m9.928s
+sys	0m0.012s

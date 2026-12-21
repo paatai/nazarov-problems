@@ -1,0 +1,16 @@
+s = 1.089, 256 discs of radius 0.0025, sup|C mu_K| at centres 2.940, own field at the edge of a disc ~ 1.5888
+deg  0: field at centres sup 2.9401 median 1.3517 | circle mass      0.01 | int over K +0.652, over circle +0.00, total +0.65 >= -0.02
+deg  3: field at centres sup 2.7209 median 1.2827 | circle mass      2.97 | int over K +0.623, over circle +3.99, total +4.62 >= +3.56
+deg  7: field at centres sup 2.7487 median 1.2524 | circle mass      6.14 | int over K +0.622, over circle +10.87, total +11.50 >= +10.07
+deg 11: field at centres sup 2.4062 median 1.0746 | circle mass    151.96 | int over K +0.596, over circle +742.11, total +742.70 >= +676.54
+deg 19: field at centres sup 2.1958 median 0.9051 | circle mass   3653.34 | int over K +0.578, over circle +29087.07, total +29087.65 >= +27719.30
+deg 27: field at centres sup 1.7843 median 0.9277 | circle mass 234690.10 | int over K +0.567, over circle +2843200.73, total +2843201.29 >= +2755641.01
+deg 35: field at centres sup 1.7776 median 0.9597 | circle mass 8791905.16 | int over K +0.560, over circle +138259244.67, total +138259245.23 >= +135067637.60
+s = 1.598, 256 discs of radius 0.0124, sup|C mu_K| at centres 2.143, own field at the edge of a disc ~ 0.3138
+deg  0: field at centres sup 2.1431 median 1.3915 | circle mass      0.01 | int over K +0.181, over circle +0.00, total +0.18 >= +0.14
+deg  3: field at centres sup 2.1915 median 1.1941 | circle mass      2.93 | int over K +0.103, over circle +3.87, total +3.97 >= +3.63
+deg  7: field at centres sup 2.1767 median 1.1833 | circle mass      2.17 | int over K +0.103, over circle +2.67, total +2.77 >= +2.39
+deg 11: field at centres sup 2.2861 median 1.2127 | circle mass     60.85 | int over K +0.086, over circle +243.74, total +243.83 >= +217.48
+deg 19: field at centres sup 2.3500 median 1.1534 | circle mass   3417.08 | int over K +0.057, over circle +27102.47, total +27102.53 >= +25700.57
+deg 27: field at centres sup 2.2136 median 1.1404 | circle mass  91981.32 | int over K +0.047, over circle +1029707.85, total +1029707.90 >= +993885.92
+deg 35: field at centres sup 1.8112 median 1.0546 | circle mass 8788931.67 | int over K -0.020, over circle +138298918.89, total +138298918.86 >= +135015091.07

@@ -15,3 +15,15 @@ absolutely continuous with respect to arc length (uses Tolsa, GAFA 2007). 3: a c
 locally holomorphic phase, and all complex solutions with a finite exceptional set. Open: a full characterization for complex measures.
 
 **Launched about 14:10 PT:** hostile audit A (bc-b7fd207c), due 15:25 PT; blind A at level 1 (bc-3d8e4c73; claims C1–C7 in `blind_statements_A.md`), due 15:30 PT.
+
+## Hostile audit A (bc-b7fd207c; 14:41 PT; `audit_hostile_A.md`, md5 b994522e88b066dfa6e517729691eb3e)
+**VALID WITH FIXES; no mathematical error.** All statements are correct as written and all proofs close. The fixes F1–F6 change credits and wording: the log identity and the strategy of Theorem 1 go back to Carleson (1985) and to Jones and Wolff (1988) on harmonic measure; for the part of μ that is
+absolutely continuous with respect to area, Theorem 1 was known (Tolsa–Verdera; Melnikov–Poltoratski–Volberg, Corollary 4.4). New as far as the auditor can tell: the lower bound for arbitrary positive densities, Theorem 1 for the singular part, Theorem 2 without a density hypothesis.
+
+## Blind reconstruction A, level 1 (bc-3d8e4c73; 14:41 PT; `blind_reconstruction_A.md`, md5 107307c0c015efc8c5e070b59448898d)
+**C1–C6 VALID, with complete independent proofs; C7 VALID with one attribution** (the uniqueness of the positive measure for a given right-hand side is Proposition 5.23 of Martínez-Finkelshtein and Rakhmanov; the sheet already says so). The entropy inequality is proved in a different way
+(divergence identity, coarea formula and Hopf's Umlaufsatz, no Morse assumption), and the localization uses a gluing step instead of sweeping.
+
+## Coordinator's verdict (14:42 PT)
+**VERIFIED** (hostile audit and blind reconstruction both passed). F1–F5 are applied to `constructor_A.md` (new md5 32fdf1b942c64ac393d86deef7dde046; the audited version is in the git history); F6 is the auditor's sheet patch, applied. Recorded on N054 as a partial result (half): positive solutions without atoms are carried by
+countably many rectifiable curves and are absolutely continuous with respect to arc length. Open: general complex measures; an intrinsic description of the rectifiable solutions. Paper in preparation: `paper/cauchy-pv-zero-density/`.

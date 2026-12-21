@@ -1195,8 +1195,21 @@ problems:
   year: 2014
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: every finite positive measure μ without atoms whose principal-value Cauchy transform vanishes μ-almost everywhere is carried by countably many rectifiable curves and is absolutely continuous with respect to arc length; so a purely unrectifiable positive solution, or one of zero linear density, is zero. For every finite positive μ, the points of zero linear density at which the principal value equals a given holomorphic function form a μ-null set, with no curvature or maximal-function hypothesis. Positive solutions are exactly the rectifiable measures whose potential has opposite one-sided gradients. Also: complex measures with locally holomorphic phase, and all complex solutions with a finite exceptional set. Main tool: a lower bound for the integral of log|C(ν)| dν for smooth positive ν, in the spirit of Carleson and Jones–Wolff. New as far as we can tell, except for the part of μ that is absolutely continuous with respect to area. Open: general complex measures'
   openness_file: catalog/openness/B_riesz.md
+  target: cauchy-pv-zero-density
+  progress: partial
+  result: partial
+  short_title: 'Positive measures with vanishing principal-value Cauchy transform are rectifiable'
+  keywords:
+  - Cauchy transform
+  - principal value
+  - rectifiability
+  - zero linear density
+  - subharmonic functions
+  - critical measures
+  - S-property
+  recorded: '2026-12-21 14:42 PT'
 - id: N055
   slug: growth-at-infinity-of-nonzero-reflectionless-mea
   title: Growth at infinity of nonzero reflectionless measures for \(R^s\), \(1<s<d-1\)
