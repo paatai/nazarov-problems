@@ -1,0 +1,951 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={The sharp local asymmetry bound for Laplace eigenfunctions on smooth surfaces},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{innerthm}{Theorem}
+\newenvironment{lthm}[1]{\renewcommand\theinnerthm{#1}\innerthm}{\endinnerthm}
+\newtheorem{innercor}{Corollary}
+\newenvironment{lcor}[1]{\renewcommand\theinnercor{#1}\innercor}{\endinnercor}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Dc}{\overline{\mathbb{D}}}
+\newcommand{\Sph}{\mathbb{S}^2}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dbar}{\bar\partial}
+\newcommand{\sa}{\mathsf{a}}
+\newcommand{\npole}{\mathbf{n}}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\DeclareMathOperator{\Area}{Area}
+\DeclareMathOperator{\ratio}{ratio}
+\DeclareMathOperator{\inj}{inj}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dv}{div}
+\DeclareMathOperator*{\osc}{osc}
+
+\begin{document}
+
+\title[Sharp local asymmetry of Laplace eigenfunctions]{The sharp local asymmetry bound for Laplace eigenfunctions\\ on smooth surfaces}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 58J50; Secondary 30C62, 30G20, 35B05, 35J15}
+\keywords{Laplace eigenfunctions, positivity set, local asymmetry, quasi-symmetry, wavelength scale, similarity principle, generalized analytic functions, quasiregular maps}
+
+\begin{abstract}
+Let $f$ be a real Laplace eigenfunction with eigenvalue $\lambda\ge3$ on a closed connected surface with a smooth Riemannian metric, and let $D$ be a metric disc of radius less than the injectivity radius. In 2005 Nazarov, Polterovich and Sodin proved that if the positivity set of $f$ meets the concentric disc of half the radius, then it occupies at least a fraction $a/(\log\lambda\sqrt{\log\log\lambda})$ of $D$, where $a>0$ depends only on the metric, and that this is sharp up to the double logarithm, which they attributed to their method. We remove the double logarithm: the fraction is at least $a/\log\lambda$. The loss came from a quasiconformal change of variables. We use instead the similarity principle for generalized analytic functions. In an isothermal chart, at the scale of the wavelength, it gives a representation $f=\Re(e^sG)$ with $G$ holomorphic and $|s|\le\frac12$, and the bound follows from a theorem of Nazarov and Sodin on preimages of sectors under holomorphic functions, of which we include a proof in the form needed here. A second proof keeps the quasiregular map of the original argument but transports no areas; it measures growth by the number of preimages of points of the imaginary axis and uses a length--area argument. On discs of radius $R\ge\lambda^{-1/2}$, for large $\lambda$, the lower bound improves to $\frac b{\log\lambda}\bigl(1+\log\min(R\sqrt\lambda,\log\lambda)\bigr)$ with $b>0$ depending only on the metric. Consequently, a fraction of order $1/\log\lambda$ can occur only on discs of radius $O(\lambda^{-1/2})$. With examples on the round sphere from a companion paper, this answers a question of the same authors about the scale: a sequence of radii admits discs, centred at zeros of spherical harmonics, with a positivity fraction of order $1/\log\lambda$ if and only if the radii are at most a constant multiple of the wavelength.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{s:intro}
+
+\subsection{The problem}\label{ss:problem}
+Let $(S,g)$ be a compact connected surface without boundary, with a $C^\infty$ Riemannian metric $g$. We denote by $\Delta_g$ its Laplace--Beltrami operator, by $d$ its distance, by $\Area$ its area and by $\inj(S)$ its injectivity radius. An \emph{eigenfunction with eigenvalue $\lambda$} is a real function $f\not\equiv0$ on $S$ with $\Delta_gf+\lambda f=0$. We write $B(x,R)=\{y\in S:d(x,y)<R\}$. A \emph{metric disc} is a set $D=B(x,R)$ with $0<R<\inj(S)$, and $\frac12D=B(x,\frac12R)$. The object of this paper is the fraction
+\[
+\ratio(f,D):=\frac{\Area(\{f>0\}\cap D)}{\Area(D)} .
+\]
+
+Donnelly and Fefferman \cite[p.~182]{DF} proved, for real-analytic metrics and in every dimension, that on a fixed ball this fraction is bounded from below by a positive constant depending only on the metric, as soon as $\lambda$ is large enough. This property is called quasi-symmetry; see also Nadirashvili \cite{Na} and Jakobson and Nadirashvili \cite{JN}. Nazarov, Polterovich and Sodin \cite{NPS} asked what remains of it on all scales and for all $\lambda$. They proved \cite[Theorem~1.4]{NPS} that there is $a=a(g)>0$ such that
+\begin{equation}\label{eq:NPS}
+\ratio(f,D)\ge\frac{a}{\log\lambda\,\sqrt{\log\log\lambda}}\qquad\text{if }\lambda\ge3\text{ and }\{f>0\}\cap\tfrac12D\ne\varnothing ,
+\end{equation}
+and \cite[Theorem~1.5]{NPS} that on the round sphere $\Sph$ there are eigenfunctions $f_i$ with eigenvalues $\lambda_i\to\infty$ and discs $D_i$ centred at zeros of $f_i$ such that
+\begin{equation}\label{eq:NPSsharp}
+\ratio(f_i,D_i)\le\frac{C}{\log\lambda_i} .
+\end{equation}
+So only a mild local asymmetry is possible, and \eqref{eq:NPS} is sharp up to the double logarithm. About the gap they write: ``We believe that the double logarithm factor reflects a deficiency in our method'' \cite[\S1]{NPS}. For discs of radius less than $(\lambda\log\log\lambda)^{-1/2}$ their method gives the bound $a/\log\lambda$ \cite[p.~3, footnote]{NPS}.
+
+A second question concerns the scale at which \eqref{eq:NPSsharp} can happen. In \cite{NPS} the radii $r_i$ of the discs $D_i$ in \eqref{eq:NPSsharp} decay very rapidly as $\lambda_i\to\infty$, and the authors write \cite[\S7.2]{NPS}:
+\begin{quote}
+It would be interesting to explore what is the optimal (that is, the slowest) possible rate of decay of the $r_i$'s for which the inequality above is still valid. For instance, can this happen on the wave-length scale $r_i\sim1/\sqrt{\lambda_i}\,$?
+\end{quote}
+
+In this paper we remove the double logarithm from \eqref{eq:NPS}, and we show that \eqref{eq:NPSsharp} forces the radii to be at most a constant multiple of the wavelength $\lambda_i^{-1/2}$. By the examples of the companion paper \cite{Iv}, this scale is attained.
+
+\subsection{Results}\label{ss:results}
+
+\begin{lthm}{A}\label{thm:A}
+Let $(S,g)$ be a compact connected surface without boundary with a $C^\infty$ Riemannian metric. There is $a=a(g)>0$ such that
+\[
+\ratio(f,D)\ge\frac a{\log\lambda}
+\]
+for every $\lambda\ge3$, every eigenfunction $f$ with eigenvalue $\lambda$ and every metric disc $D$ with $\{f>0\}\cap\frac12D\ne\varnothing$.
+\end{lthm}
+
+By \eqref{eq:NPSsharp}, the order $1/\log\lambda$ is best possible. The condition on $\frac12D$ is satisfied if $D$ is centred at a zero of $f$ (Section~\ref{ss:facts}). The theorem applies to $-f$ as well, so the negativity set satisfies the same bound whenever it meets $\frac12D$. Theorem~\ref{thm:A} follows from a statement about Schr\"odinger equations in the unit disc $\D\subset\C$. We write $|E|$ for the Lebesgue measure of $E\subset\C$.
+
+\begin{lthm}{B}\label{thm:B}
+There is an absolute constant $c>0$ with the following property. Let $q\in L^\infty(\D)$ be real with $\|q\|_\infty\le\frac18$, and let $F\in C^1(\D)$ be a real solution of $\Delta F+qF=0$ in the sense of distributions, with $F\not\equiv0$ and $F(0)=0$. Then
+\begin{equation}\label{eq:thmB}
+\bigl|\{z:|z|<\tfrac14,\ F(z)>0\}\bigr|\ge\frac{c}{\log(3+\beta)},\qquad\text{where}\quad \beta=\log\frac{\max_{|z|\le3/4}|F|}{\max_{|z|\le1/8}|F|} .
+\end{equation}
+\end{lthm}
+
+For a disc $D'\subset\D$ let $\beta(D',F)=\log(\sup_{D'}|F|/\sup_{\frac12D'}|F|)$ be the doubling exponent of $F$ on $D'$, and put $\beta^*(F)=\max\{3,\sup_{D'\subset\D}\beta(D',F)\}$. Then \eqref{eq:thmB} implies
+\begin{equation}\label{eq:NPSform}
+|\{F>0\}|\ge\frac{c'}{\log\beta^*(F)}
+\end{equation}
+with an absolute constant $c'>0$ (Section~\ref{ss:proofB}). For smooth $q$ of small norm, \cite[Theorem~3.2]{NPS} is this inequality with the additional factor $(\log\log\beta^*(F))^{-1/2}$ on the right-hand side; for $q=0$, that is, for harmonic functions, \eqref{eq:NPSform} is contained in \cite[Theorem~2.2]{NPS}, and its order is sharp \cite[Theorem~6.1]{NPS}.
+
+On discs that are large compared with the wavelength, the bound of Theorem~\ref{thm:A} can be improved.
+
+\begin{lthm}{C}\label{thm:C}
+Let $(S,g)$ be as in Theorem~\ref{thm:A}. There are $\lambda_*\ge3$ and $b>0$, depending only on $g$, such that
+\[
+\ratio(f,D)\ge\frac b{\log\lambda}\Bigl(1+\log\min\bigl(R\sqrt\lambda,\ \log\lambda\bigr)\Bigr)
+\]
+for every $\lambda\ge\lambda_*$, every eigenfunction $f$ with eigenvalue $\lambda$ and every metric disc $D$ whose radius $R$ satisfies $\lambda^{-1/2}\le R<\inj(S)$ and for which $\{f>0\}\cap\frac12D\ne\varnothing$.
+\end{lthm}
+
+Together with the examples of \cite{Iv}, this determines the slowest rate of decay in \eqref{eq:NPSsharp}. The eigenvalues of the round sphere $\Sph$ are $\lambda_n=n(n+1)$, $n\ge0$, with eigenspaces the spaces $\cH_n$ of real spherical harmonics of degree $n$, and $\inj(\Sph)=\pi$.
+
+\begin{lcor}{D}\label{cor:D}
+\textup{(i)} Let $(S,g)$ be as in Theorem~\ref{thm:A}, and let $b$ be the constant of Theorem~\ref{thm:C}. Let $f_i$ be eigenfunctions on $S$ with eigenvalues $\lambda_i\to\infty$, and let $D_i$ be metric discs of radius $r_i$ centred at zeros of $f_i$. If $\ratio(f_i,D_i)\le C/\log\lambda_i$ for all $i$, with a constant $C$, then
+\[
+\limsup_{i\to\infty}r_i\sqrt{\lambda_i}\le e^{C/b} .
+\]
+
+\textup{(ii)} Let $n_i\ge1$ be integers with $n_i\to\infty$, let $\lambda_i=n_i(n_i+1)$, and let $r_i\in(0,\pi)$. There exist a constant $C$, nonzero spherical harmonics $f_i\in\cH_{n_i}$ and discs $D_i\subset\Sph$ of radius $r_i$, centred at zeros of $f_i$, such that $\ratio(f_i,D_i)\le C/\log\lambda_i$ for all $i$, if and only if $\sup_ir_i\sqrt{\lambda_i}<\infty$.
+\end{lcor}
+
+The ``if'' part of (ii) is a theorem of the companion paper \cite{Iv}, which constructs, for every $c>0$ and all large $n$, spherical harmonics of degree $n$ with this asymmetry on all caps of radius at most $c/n$ about a point. The new part is the necessity, which holds on every surface. So the answer to the question quoted above is that the slowest possible rate is $r_i\sim\lambda_i^{-1/2}$.
+
+\subsection{Where the double logarithm came from}\label{ss:loss}
+Consider $f$ on a disc centred at a zero of $f$, whose radius is a small multiple of the wavelength $\lambda^{-1/2}$. In an isothermal coordinate, and after rescaling, $f$ becomes a solution of $\Delta F+qF=0$ in $\D$ with a small potential $q$. The same equation has a positive solution $\varphi$ close to $1$, and $u=F/\varphi$ satisfies $\dv(\varphi^2\nabla u)=0$. Let $v$ be the conjugate function,
+\begin{equation}\label{eq:conj-intro}
+v_x=-\varphi^2u_y,\qquad v_y=\varphi^2u_x .
+\end{equation}
+
+In \cite{NPS}, following Nadirashvili \cite{Na}, it is used that $u+iv$ is $K$-quasiregular with $K\le1+C\|q\|_\infty$. Hence $u=U\circ h$, where $U$ is harmonic and $h$ is a $K$-quasiconformal homeomorphism of $\D$. The harmonic function $U$ satisfies the sharp bound \eqref{eq:NPSform}, but $\{F>0\}=h^{-1}(\{U>0\})$. By Astala's area distortion theorem \cite{As}, the preimage under $h$ of a set of measure $m$ has measure at least $cm^K$, and in this generality the exponent $K$ cannot be improved. Write $\beta$ for $\beta^*(F)$. For $m$ of order $1/\log\beta$ this loses the factor $(\log\beta)^{K-1}$. The factor is bounded only if $\|q\|_\infty$ is at most of order $1/\log\log\beta$. When a disc of radius $r$ is rescaled to the unit disc, the potential is multiplied by $r^2$. So one passes to discs of radius $r$, with $r^2$ of order $1/\log\log\beta$, centred on the nodal set. The nodal set through $0$ reaches the boundary of $\D$, so there are at least $c/r$ disjoint discs of this kind; their total area is of order $r$, and this is the factor $(\log\log\beta)^{-1/2}$. A factorization $u=U\circ h$ with a bi-Lipschitz map $h$ would avoid the loss \cite[\S7.1]{NPS}, but it is not known whether such a factorization exists.
+
+\subsection{How it is avoided}\label{ss:avoid}
+We do not change variables. Consider the function
+\begin{equation}\label{eq:w-intro}
+w=\varphi u+\frac{iv}\varphi ,
+\end{equation}
+whose real part is $F$. A direct computation shows that $\dbar w=(\dbar\log\varphi)\,\overline w$ (Lemma~\ref{lem:conj}). By the similarity principle of Bers and Vekua \cite[\S10]{Be}, \cite[Ch.~III]{Ve}, $w=e^sG$, where $G$ is holomorphic in $\D$ and $|s|\le\sup|\nabla\log\varphi|\le\frac12$, and $G(0)=0$ if $F(0)=0$ and $v(0)=0$. Hence
+\begin{equation}\label{eq:F-intro}
+F=\Re(e^sG)>0\qquad\text{at every point where }G\ne0\text{ and }|\arg G|<\tfrac\pi3 ,
+\end{equation}
+because $\frac\pi3+\frac12<\frac\pi2$. No set is moved, and no area is distorted. The price is a rotation of the phase by at most $\frac12$: the half-plane $\{\Re G>0\}$ has to be replaced by a sector of opening less than $\pi$. The area estimate for sectors is a theorem of Nazarov and Sodin \cite[Theorem~1.5]{NS}: if $G\not\equiv0$ is holomorphic in $\D$ and $G(0)=0$, then the preimage of a sector of opening $\alpha$ with vertex at $0$ has area at least $c\alpha/\log\max\{\beta(\D,G),2\}$. Since the growth of $G$ is controlled by that of $F$, Theorem~\ref{thm:B} follows. The passage from Theorem~\ref{thm:B} to Theorem~\ref{thm:A} is the one of \cite[\S5]{NPS}: discs of radius comparable to $\lambda^{-1/2}$ centred at zeros, the doubling estimate of Donnelly and Fefferman, and the density of the nodal set on the wavelength scale.
+
+The first proof is short, and it is self-contained up to isothermal coordinates, the doubling estimate of Donnelly and Fefferman and textbook facts. For the convenience of the reader we include a proof of the sector theorem in the form that we need (Section~\ref{s:arg}); it is the argument of \cite{NPS,NS}.
+
+The second proof of Theorem~\ref{thm:B} (Section~\ref{s:second}) keeps the quasiregular map $\Psi=u+iv$ of \cite{NPS}, but it does not transport areas by a quasiconformal map. Growth is measured by the \emph{valence}, the largest number of solutions of $\Psi=iy$, $y\in\R$, in a disc. This quantity is monotone and conformally natural. If it at most doubles between the radii $r$ and $r+5\rho$, then, for a suitable level $y$, the zeros of $\Psi-iy$ in the smaller disc give disjoint channels in $\{u>0\}$, namely the inverse branches of $\Psi-iy$ continued along rays. A length--area argument shows that these channels together have area at least $c\rho^2$ near the circle $|z|=r$. The dilatation enters only through the constants. The two proofs have in common only the factorization $F=\varphi u$ and the conjugate function~$v$.
+
+\subsection{Larger discs}\label{ss:larger-intro}
+Theorem~\ref{thm:C} is proved by following the growth of $f$ along chains of zeros. Suppose that near a zero $p$, in a disc of radius comparable to the wavelength, the positivity set occupies a small area $\sa$ (in rescaled units). By the argument behind Theorem~\ref{thm:B}, the growth exponent of $f$ around $p$ then increases by a factor of at least $c\,2^{c/\sa}$ from an inner to an outer pair of radii. By propagation of smallness, a comparable growth is found around another zero at distance at most a wavelength from $p$, and the step can be repeated. All doubling exponents are at most $C\sqrt\lambda$. So along a chain of $m$ steps the areas satisfy $\sum1/\sa\le C\log\lambda$, and at least half of the steps have $\sa\ge cm/\log\lambda$. This is better than Theorem~\ref{thm:A} by the factor $m$. Counting such steps in disjoint discs, on all scales between the wavelength and the smaller of $R$ and $(\log\lambda)^{1/3}\lambda^{-1/2}$, gives the logarithmic gain.
+
+\subsection{Related work and credits}\label{ss:credits}
+The strategy of the proof of Theorem~\ref{thm:A}, that is, the reduction to discs of the size of the wavelength, the use of the Donnelly--Fefferman estimate and the variation of the argument, is that of \cite{NPS}. The sector theorem is due to Nazarov and Sodin \cite{NS}. It appeared a few months after the preprint of \cite{NPS}, in a paper on entire functions that does not discuss eigenfunctions. The similarity principle is classical \cite{Be,Ve}. For the equation $\dv(\varphi^2\nabla u)=0$, where $\varphi$ is a positive solution of a Schr\"odinger equation with a bound for $\nabla\log\varphi$, it was used by Kenig, Silvestre and Wang \cite[\S2]{KSW}. They consider $\varphi^2u+iv$, which is $\varphi$ times the function \eqref{eq:w-intro}, and derive a quantitative form of Landis' conjecture for real solutions $F$ of $\Delta F=VF$ in the plane with $V\ge0$; see also \cite{DKW}. When $V$ changes sign, there need not be a positive solution in large discs. Logunov, Malinnikova, Nadirashvili and Nazarov \cite{LMNN} puncture the nodal domains and use a quasiconformal change of variables, and they prove that a real solution $F$ of $\Delta F+VF=0$ in the plane, with $V$ real and $|V|\le1$, vanishes identically if $|F(x)|\le\exp(-C|x|\sqrt{\log|x|})$ for $|x|>2$ with a sufficiently large constant $C$. An unrefereed preprint of Kukavica and Xu \cite{KX} claims that the factor $\sqrt{\log|x|}$ is necessary there. This does not conflict with our results: after rescaling to the wavelength our potential is at most $\frac18$, a positive solution with a bounded logarithmic gradient exists in the whole disc, and the doubling exponent enters our bounds only through its logarithm.
+
+The ingredients of the second proof are also known in substance. The factorization and the map $\Psi$ are those of \cite{NPS}. The growth estimate for holomorphic functions of bounded valence averages Jensen's formula, as in Cartan's identity, and belongs to the theory of $p$-valent functions \cite{Ha}. The continuation of inverse branches along rays goes back to Gross \cite{Gr}, and the length--area method is standard.
+
+As far as we can tell, Theorems~\ref{thm:A} and~\ref{thm:C}, Theorem~\ref{thm:B} for $q\not\equiv0$ and the necessity in Corollary~\ref{cor:D} are new. What is new in the first proof is the combination: the similarity principle in place of the quasiconformal change of variables, together with a sector of opening less than $\pi$. In the second proof the new points are the use of the valence as a measure of growth and the channel argument (Lemma~\ref{lem:key}). The later papers known to us that quote \eqref{eq:NPS} quote it with the double logarithm. Logunov and Malinnikova \cite[\S3.7]{LM} remark that it is the price paid for using quasiconformal mappings, and Muirhead and Wigman \cite{MW} call the bound sharp up to this factor. According to \cite[\S1.1]{MW}, forthcoming work of Logunov and Nazarov extends quasi-symmetry to all smooth closed surfaces. Lecture abstracts of Logunov (for instance, ``Sign of Laplace eigenfunctions'', MIT PDE/Analysis Seminar, 16 April 2024) announce joint work with Nazarov and mention the question of the scale at which quasi-symmetry breaks down. We have not seen the work, and we do not know how it is related to Theorem~\ref{thm:C}. For related results in higher dimensions see Section~\ref{ss:open}.
+
+\subsection{What remains open}\label{ss:open}
+\emph{The exact order on larger discs.} We do not know whether Theorem~\ref{thm:C} is sharp when $R\sqrt\lambda\to\infty$. For fixed $c\ge1$ and $n\to\infty$, the smallest ratio on caps of radius $c/n$ of the round sphere, centred at zeros of spherical harmonics of degree $n$, lies between $b'(1+\log c)/\log\lambda_n$ and $C(1+c)/\log\lambda_n$ with absolute constants (Remark~\ref{rem:fixed}). Its order as a function of $c$ is not known.
+
+\emph{Bi-Lipschitz factorization.} Let $q$ be a small potential in $\D$, and let $F$ be a solution of $\Delta F+qF=0$. Is it possible to write $F=\varphi\cdot(U\circ h)$ with $\varphi>0$, $U$ harmonic, and $h$ a homeomorphism of $\D$ that is bi-Lipschitz with constants controlled by $\|q\|_\infty$? This is asked in \cite[\S7.1]{NPS}. Our proofs avoid the question, and it remains open; its application to \eqref{eq:NPS} is no longer needed.
+
+\emph{Higher dimensions.} It is not known how small the ratio can be for eigenfunctions on manifolds of dimension $n\ge3$ \cite[\S7.4]{NPS}. For balls centred at zeros, Mangoubi \cite{Ma} proved a lower bound by a negative power of $\lambda$. For harmonic functions $u$ with $u(0)=0$ in a ball of $\R^n$, $n\ge3$, an unrefereed preprint of Wang \cite{Wa} claims a lower bound of the form $c_n(\log(1+N))^{1-n}$, where $N$ is a doubling exponent of $u$, and that its order is optimal. Both of our proofs use holomorphic functions and are restricted to dimension two.
+
+\subsection{Organization}\label{ss:org}
+Section~\ref{s:gaf} fixes the notation and contains the generalized analytic function \eqref{eq:w-intro} and the similarity principle. Section~\ref{s:arg} contains the variation of the argument and the sector lemma. Theorems~\ref{thm:B} and~\ref{thm:A} are proved in Sections~\ref{s:B} and~\ref{s:A}, and Theorem~\ref{thm:C} and Corollary~\ref{cor:D} in Section~\ref{s:C}. Section~\ref{s:second} gives the second proof of Theorem~\ref{thm:B}.
+
+\section{Generalized analytic functions}\label{s:gaf}
+
+\subsection{Notation}\label{ss:notation}
+For $x\in\C$ and $r>0$ let $\D(x,r)=\{z\in\C:|z-x|<r\}$ and let $\Dc(x,r)$ be the closure of this disc; $\D=\D(0,1)$. We write $dA$ for the Lebesgue measure on $\C$. For a continuous function $h$ we put
+\[
+M_h(x,r)=\max_{\Dc(x,r)}|h|,\qquad M_h(r)=M_h(0,r) .
+\]
+As usual, $\partial=\frac12(\partial_x-i\partial_y)$ and $\dbar=\frac12(\partial_x+i\partial_y)$. For $\zeta\in\C\setminus\{0\}$ and $0<\gamma\le\pi$ we write $|\arg\zeta|<\gamma$ if some value of the argument of $\zeta$ lies in $(-\gamma,\gamma)$. The oscillation of a real function $h$ on a set $E$ is $\osc_Eh=\sup_Eh-\inf_Eh$. We write $\rho_\eps$, $\eps>0$, for a standard mollifier supported in $\Dc(0,\eps)$. The letters $c$ and $C$ denote positive absolute constants that may change from line to line, and $c_g$, $C_g$ denote positive constants that depend only on $(S,g)$ and may also change from line to line.
+
+\subsection{The equation for \texorpdfstring{$w$}{w}}\label{ss:vekua}
+In Sections~\ref{s:gaf}--\ref{s:C} we use the following hypothesis.
+\begin{equation}\tag{H}\label{eq:H}
+\begin{minipage}{0.86\textwidth}
+$\varphi\in C^1(\D)$ is positive, $\varphi(0)=1$ and $|\nabla\log\varphi|\le\frac12$ on $\D$; $u\in C^1(\D)$ is real, $u\not\equiv0$, and $\dv(\varphi^2\nabla u)=0$ in the sense of distributions on $\D$.
+\end{minipage}
+\end{equation}
+It implies that $e^{-1/2}\le\varphi\le e^{1/2}$ on $\D$.
+
+\begin{lemma}\label{lem:conj}
+Assume \eqref{eq:H}. There is a unique real function $v\in C^1(\D)$ with $v(0)=0$ and
+\begin{equation}\label{eq:conj}
+v_x=-\varphi^2u_y,\qquad v_y=\varphi^2u_x .
+\end{equation}
+For every real constant $\mu$ the function $w=\varphi u+i(v+\mu)/\varphi$ belongs to $C^1(\D)$ and satisfies
+\begin{equation}\label{eq:vekua}
+\dbar w=b\,\overline w,\qquad b:=\dbar\log\varphi,\qquad|b|=\tfrac12|\nabla\log\varphi|\le\tfrac14 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The field $P=(P_1,P_2)=\varphi^2\nabla u$ is continuous and divergence free. For $0<\eps<1$ the mollified field $P^\eps=P*\rho_\eps$ is smooth and divergence free on $\D(0,1-\eps)$. So $(-P_2^\eps,P_1^\eps)$ is curl free there, and $v^\eps(z)=\int_0^1\bigl(-P_2^\eps(tz)\,x+P_1^\eps(tz)\,y\bigr)dt$, $z=x+iy$, satisfies $\nabla v^\eps=(-P_2^\eps,P_1^\eps)$ and $v^\eps(0)=0$. As $\eps\to0$, the functions $v^\eps$ and their gradients converge locally uniformly. The limit $v$ is in $C^1(\D)$ and satisfies \eqref{eq:conj}. Uniqueness is clear.
+
+Put $V=v+\mu$. By \eqref{eq:conj}, $v_x+iv_y=i\varphi^2(u_x+iu_y)$. Hence
+\[
+2\dbar(\varphi u)=2u\,\dbar\varphi+\varphi(u_x+iu_y),\qquad
+2\dbar\frac{iV}\varphi=\frac i\varphi(v_x+iv_y)-\frac{2iV\,\dbar\varphi}{\varphi^2}=-\varphi(u_x+iu_y)-\frac{2iV\,\dbar\varphi}{\varphi^2} .
+\]
+Adding these, we get $\dbar w=\dbar\varphi\,\bigl(u-iV/\varphi^2\bigr)=\frac{\dbar\varphi}\varphi\bigl(\varphi u-iV/\varphi\bigr)=b\,\overline w$. Since $\varphi$ is real, $|\dbar\log\varphi|=\frac12|\nabla\log\varphi|$.
+\end{proof}
+
+\begin{lemma}[similarity principle]\label{lem:similarity}
+Let $w\in C^1(\D)$, $w\not\equiv0$, satisfy $\dbar w=b\,\overline w$, where $b$ is continuous and $|b|\le\frac14$. There are a continuous function $s\colon\D\to\C$ with $|s|\le\frac12$ and a holomorphic function $G\not\equiv0$ on $\D$ such that $w=e^sG$.
+\end{lemma}
+
+\begin{proof}
+Let $b_1=b\,\overline w/w$ where $w\ne0$, and $b_1=0$ where $w=0$ and outside $\D$. This function is measurable, and $|b_1|\le\frac14$. Put
+\[
+s(z)=\frac1\pi\int_\D\frac{b_1(\xi)}{z-\xi}\,dA(\xi)\qquad(z\in\C) .
+\]
+Since $|z-\xi|^{-1}$ decreases with $|z-\xi|$, its integral over a set of measure $\pi$ is largest for the unit disc centred at $z$, so $\int_\D|z-\xi|^{-1}dA(\xi)\le\int_\D|\xi|^{-1}dA(\xi)=2\pi$. Hence $|s|\le\frac1\pi\cdot\frac14\cdot2\pi=\frac12$. The function $s$ is continuous, being the convolution of a bounded function of compact support with a locally integrable function, and $\dbar s=b_1$ in the sense of distributions, because $1/(\pi z)$ is a fundamental solution of $\dbar$. Let $s_\eps=s*\rho_\eps$. As $\eps\to0$, $s_\eps\to s$ locally uniformly and $\dbar s_\eps=b_1*\rho_\eps\to b_1$ in $L^1(\C)$. For $\eta\in C_c^\infty(\D)$ we have
+\[
+\int_\D e^{-s_\eps}w\,\dbar\eta\,dA=-\int_\D\eta\,e^{-s_\eps}\bigl(\dbar w-w\,\dbar s_\eps\bigr)dA ,
+\]
+and letting $\eps\to0$ gives
+\[
+\int_\D e^{-s}w\,\dbar\eta\,dA=-\int_\D\eta\,e^{-s}\bigl(b\,\overline w-w\,b_1\bigr)dA=0 ,
+\]
+since $w\,b_1=b\,\overline w$ at every point (both sides vanish where $w=0$). So the continuous function $G=e^{-s}w$ satisfies $\dbar G=0$ in the sense of distributions. By Weyl's lemma it is holomorphic, and $G\not\equiv0$.
+\end{proof}
+
+\subsection{Consequences}\label{ss:conseq}
+Assume \eqref{eq:H}, let $\mu\in\R$, and let $w=\varphi u+i(v+\mu)/\varphi$. Since $u\not\equiv0$, also $w\not\equiv0$, and Lemma~\ref{lem:similarity} gives $w=e^sG$. Then
+\begin{equation}\label{eq:compare}
+e^{-1/2}|w|\le|G|\le e^{1/2}|w|,\qquad|w|\ge|\varphi u|\ge e^{-1/2}|u| ,
+\end{equation}
+\begin{equation}\label{eq:sector}
+\{z\in\D:G(z)\ne0,\ |\arg G(z)|<\tfrac\pi3\}\subset\{u>0\} .
+\end{equation}
+Indeed, $\varphi u=\Re(e^sG)=e^{\Re s}|G|\cos(\arg G+\Im s)$ where $G\ne0$, and $\frac\pi3+\frac12<\frac\pi2$. Moreover,
+\begin{equation}\label{eq:G0}
+G(0)=0\qquad\text{if }u(0)=0\text{ and }\mu=0 ,
+\end{equation}
+because then $w(0)=0$.
+
+\smallskip
+\noindent\emph{Unique continuation.} Under \eqref{eq:H}, $u$ does not vanish identically on any disc $\D(x,\eps)\subset\D$. Otherwise $\nabla v=0$ on this disc by \eqref{eq:conj}, and with $\mu=-v(x)$ the function $w$, and hence also $G$, vanishes on it. This implies $G\equiv0$, a contradiction. In particular, $M_u(x,r)>0$ for every closed disc $\Dc(x,r)\subset\D$, and the quotients of maxima below are well defined.
+
+\begin{lemma}[the conjugate function is controlled by $u$]\label{lem:vbyu}
+There is an absolute constant $C_1$ with the following property. Assume \eqref{eq:H}, let $x\in\D$ and $0<R\le1-|x|$, and put $w^{(x)}=\varphi u+i(v-v(x))/\varphi$. Then $M_{w^{(x)}}(x,\frac R2)\le C_1M_u(x,\frac{3R}4)$.
+\end{lemma}
+
+\begin{proof}
+\emph{Reduction to $x=0$, $R=1$.} Put $\tilde u(z)=u(x+Rz)$ and $\tilde\varphi(z)=\varphi(x+Rz)/\varphi(x)$ for $z\in\D$. These functions satisfy \eqref{eq:H}: the gradient of $\log\varphi$ is multiplied by $R\le1$, and $\tilde u\not\equiv0$ by unique continuation. Their conjugate function is $\tilde v(z)=\bigl(v(x+Rz)-v(x)\bigr)/\varphi(x)^2$, and
+\[
+\tilde\varphi(z)\tilde u(z)+\frac{i\tilde v(z)}{\tilde\varphi(z)}=\frac{w^{(x)}(x+Rz)}{\varphi(x)} .
+\]
+Since $e^{-1/2}\le\varphi(x)\le e^{1/2}$, it suffices to consider $x=0$ and $R=1$. We write $w=w^{(0)}$ and $M=M_u(\frac34)$.
+
+\emph{Energy estimate.} Let $\eta$ be the radial function that is $1$ for $|z|\le\frac58$, $0$ for $|z|\ge\frac34$, and linear in $|z|$ in between, so that $|\nabla\eta|\le8$. The equation $\dv(\varphi^2\nabla u)=0$ can be tested with the function $\eta^2u$, which is Lipschitz and compactly supported in $\D$. This gives $\int\varphi^2\eta^2|\nabla u|^2=-2\int\varphi^2\eta u\,\nabla u\cdot\nabla\eta$, and by the Cauchy--Schwarz inequality
+\[
+\int_{\D(0,5/8)}\varphi^2|\nabla u|^2\,dA\le4\int\varphi^2u^2|\nabla\eta|^2\,dA\le CM^2 .
+\]
+By \eqref{eq:conj}, $|\nabla v|=\varphi^2|\nabla u|$, so $\int_{\D(0,5/8)}|\nabla v|^2dA\le CM^2$. Let $\bar v$ be the mean value of $v$ over $\D(0,\frac58)$. By the Poincar\'e inequality, $\int_{\D(0,5/8)}|v-\bar v|^2dA\le CM^2$.
+
+\emph{Pointwise estimate.} By Lemmas~\ref{lem:conj} and~\ref{lem:similarity}, $\hat w=\varphi u+i(v-\bar v)/\varphi$ has the form $e^{\hat s}\hat G$ with $\hat G$ holomorphic and $|\hat s|\le\frac12$. Let $|z|\le\frac12$. Since $\D(z,\frac18)\subset\D(0,\frac58)$, the mean value property gives
+\[
+|\hat G(z)|^2\le\frac{64}\pi\int_{\D(0,5/8)}|\hat G|^2dA\le C\int_{\D(0,5/8)}|\hat w|^2dA\le C\int_{\D(0,5/8)}\bigl(u^2+(v-\bar v)^2\bigr)dA\le CM^2 .
+\]
+Hence $|v-\bar v|\le\varphi|\hat w|\le CM$ on $\Dc(0,\frac12)$. At $z=0$ this reads $|\bar v|\le CM$, because $v(0)=0$. So $|v|\le CM$ and $|w|\le CM$ on $\Dc(0,\frac12)$.
+\end{proof}
+
+\section{Variation of the argument}\label{s:arg}
+
+This section contains the argument of \cite[\S2]{NPS}, adapted to sectors, with the monotone characteristic $\Omega$ of \cite[\S\S2--3]{NS}. We include the proofs for the convenience of the reader.
+
+Let $G\not\equiv0$ be holomorphic in a neighbourhood of $\Dc(0,r_*)$. Let $Z_G$ be the family of its zeros in $\Dc(0,r_*)$, counted with multiplicity, and let $|Z_G|=\{|\zeta|:\zeta\in Z_G\}$; this is a finite set. For $r\in(0,r_*]\setminus|Z_G|$ let $n(r)$ be the number of zeros in $\D(0,r)$, and write
+\[
+G(z)=e^{h_r(z)}\prod_{\zeta\in Z_G,\,|\zeta|<r}(z-\zeta),
+\]
+where $h_r$ is holomorphic in a neighbourhood of $\Dc(0,r)$. Put
+\[
+\Omega(r)=\Omega(r,G)=2\pi n(r)+\osc_{|z|=r}\Im h_r,\qquad\omega(r)=\max_L\Delta_L\arg G .
+\]
+Here $L$ runs over the arcs of the circle $\{|z|=r\}$, traversed counterclockwise, including the full circle with any starting point, and $\Delta_L\arg G$ is the increment along $L$ of a continuous branch of $\arg G$. The function $h_r$ is unique up to an additive constant, so $\Omega$ is well defined, and the maximum in the definition of $\omega$ is attained by compactness.
+
+\begin{lemma}\label{lem:Omega}
+Let $r,r'\in(0,r_*]\setminus|Z_G|$ with $r<r'$.
+\begin{enumerate}
+\item[(a)] $\Omega(r)\le\Omega(r')$.
+\item[(b)] $\frac12\Omega(r)\le\omega(r)\le\Omega(r)$.
+\item[(c)] If $G(0)=0$, then $\Omega(r)\ge2\pi$ and $\omega(r)\ge2\pi$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Since $|Z_G|$ is finite, it suffices to consider two cases. If $G$ has no zeros in $\{r\le|z|\le r'\}$, then $h_r=h_{r'}$ up to a constant. By the maximum principle, the oscillation of the harmonic function $\Im h_{r'}$ over a circle $\{|z|=\varrho\}$ equals its oscillation over $\Dc(0,\varrho)$, which is nondecreasing in $\varrho$. In the second case, the zeros of $G$ in $\{r\le|z|\le r'\}$ are $\zeta_1,\dots,\zeta_m$, $m\ge1$, all with the same modulus $r_1\in(r,r')$. Then $h_r=h_{r'}+\sum_j\log(z-\zeta_j)$ in $\D(0,r_1)$, up to a constant, and each function $\arg(z-\zeta_j)$ has oscillation at most $\pi$ on $\D(0,r_1)$. Therefore
+\[
+\Omega(r)\le2\pi(n(r')-m)+\osc_{|z|=r'}\Im h_{r'}+\pi m\le\Omega(r') .
+\]
+
+(b) If $|\zeta|<r$, then $\theta\mapsto\arg(re^{i\theta}-\zeta)$ is increasing, with total increment $2\pi$. So $\Delta_L\arg G\le\osc_{|z|=r}\Im h_r+2\pi n(r)$ for every arc $L$. For the lower bound, if $2\pi n(r)\ge\frac12\Omega(r)$, we take for $L$ the full circle. Otherwise $\osc_{|z|=r}\Im h_r>\frac12\Omega(r)$, and we take the arc $L$ from a minimum point of $\Im h_r$ on the circle to a maximum point; then $\Delta_L\arg G\ge\osc_{|z|=r}\Im h_r$.
+
+(c) In this case $n(r)\ge1$, and for the full circle $\Delta_L\arg G=2\pi n(r)$.
+\end{proof}
+
+\begin{lemma}[area of the preimage of a sector; Nazarov and Sodin]\label{lem:sector}
+Let $G\not\equiv0$ be holomorphic in a neighbourhood of $\Dc(0,r_1)$, $G(0)=0$, let $0<r_0<r_1$ with $r_0,r_1\notin|Z_G|$, let $0<\gamma\le\frac\pi2$, and put $S_\gamma=\{z:G(z)\ne0,\ |\arg G(z)|<\gamma\}$. Then
+\[
+\bigl|S_\gamma\cap\{r_0<|z|<r_1\}\bigr|\ge\frac{\gamma^2}{6400}\cdot\frac{(r_1-r_0)^2}{2+\log_2(\Omega(r_1)/\Omega(r_0))} .
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: one annulus.} Let $r_0\le\tau<R\le r_1$, $\tau,R\notin|Z_G|$, and suppose that $\Omega(\tau)\ge\frac12\Omega(R)$. We show that
+\begin{equation}\label{eq:annulus}
+\bigl|S_\gamma\cap\{\tau<|z|<R\}\bigr|\ge\frac{\gamma^2}{6400}(R-\tau)^2 .
+\end{equation}
+Let $M=\Omega(R)\ge2\pi$, $\delta=\frac12(R-\tau)$, $E_+=S_\gamma\cap\{\tau<|z|<R-\delta\}$ and $\sa=|E_+|$.
+
+Let $r\in(\tau,R-\delta)\setminus|Z_G|$. By Lemma~\ref{lem:Omega}, $\omega(r)\ge\frac12\Omega(\tau)\ge\frac M4$ and $\omega(r)\ge2\pi$. Hence $\omega(r)\ge2\pi m$ with the integer $m=\max\{1,\lfloor M/(8\pi)\rfloor\}\ge M/(16\pi)$. Let $L$ be an arc of $\{|z|=r\}$ with $\Delta_L\arg G\ge2\pi m$. The image of $L$ under a continuous branch of $\arg G$ contains an interval of length $2\pi m$, and this interval meets the set $\bigcup_{l\in\Z}(2\pi l-\gamma,2\pi l+\gamma)$ in a set of measure $2\gamma m$. The image of a measurable set $A\subset\R$ under a $C^1$ function $\alpha$ has measure at most $\int_A|\alpha'|$. Therefore
+\[
+\int_{\{|z|=r\}\cap S_\gamma}|\nabla\arg G|\,|dz|\ge2\gamma m\ge\frac{\gamma M}{8\pi} ,
+\qquad\text{and so}\qquad\int_{E_+}|\nabla\arg G|\,dA\ge\frac{\delta\gamma M}{8\pi} .
+\]
+
+For an upper bound we use that $|\nabla\arg G|\le|\nabla\Im h_R|+\sum_{|\zeta|<R}|z-\zeta|^{-1}$. The sum has $n(R)\le M/(2\pi)$ terms, and $\osc_{\Dc(0,R)}\Im h_R\le M$. If $H$ is harmonic in $\D(z,\delta)$, then $|\nabla H(z)|\le\frac2\delta\sup|H|$. We apply this to $\Im h_R$ minus the midpoint of its range on $\Dc(0,R)$, and obtain $|\nabla\Im h_R|\le\frac2\delta\cdot\frac M2=\frac M\delta$ on $\D(0,R-\delta)$. Moreover $\int_{E_+}|z-\zeta|^{-1}dA(z)\le2\sqrt{\pi\sa}$, because among sets of given measure the integral is largest for a disc centred at $\zeta$. Hence
+\[
+\frac{\delta\gamma M}{8\pi}\le M\Bigl(\frac\sa\delta+\sqrt{\frac\sa\pi}\Bigr),\qquad\text{that is,}\qquad\frac\gamma{8\pi}\le X+\sqrt{\frac X\pi}\quad\text{with }X=\frac\sa{\delta^2} .
+\]
+If $X<\gamma^2/1600$, then $X+\sqrt{X/\pi}<\gamma\bigl(\frac\gamma{1600}+\frac1{40\sqrt\pi}\bigr)<0.016\,\gamma<\frac\gamma{8\pi}$, a contradiction. So $\sa\ge\frac{\gamma^2}{1600}\delta^2=\frac{\gamma^2}{6400}(R-\tau)^2$, which proves \eqref{eq:annulus}.
+
+\emph{Step 2: summation.} Let $k=\lceil\log_2(\Omega(r_1)/\Omega(r_0))\rceil\ge0$, $\varrho_{-1}=r_0$ and
+\[
+\varrho_j=\sup\{r\in[r_0,r_1]\setminus|Z_G|:\Omega(r)\le2^j\Omega(r_0)\}\qquad(0\le j\le k) .
+\]
+Then $r_0\le\varrho_0\le\dots\le\varrho_k=r_1$. Let $r\in(\varrho_{j-1},\varrho_j)\setminus|Z_G|$. By monotonicity $\Omega(r)\le2^j\Omega(r_0)$, and $\Omega(r)>2^{j-1}\Omega(r_0)$ if $j\ge1$, while $\Omega(r)\ge\Omega(r_0)$ if $j=0$. So Step~1 applies to all $\tau<R$ in $(\varrho_{j-1},\varrho_j)\setminus|Z_G|$. Letting $\tau\downarrow\varrho_{j-1}$ and $R\uparrow\varrho_j$, we see that $S_\gamma$ has measure at least $\frac{\gamma^2}{6400}(\varrho_j-\varrho_{j-1})^2$ in the annulus $\{\varrho_{j-1}<|z|<\varrho_j\}$. We sum over the $k+1$ annuli. By the Cauchy--Schwarz inequality $\sum_{j=0}^k(\varrho_j-\varrho_{j-1})^2\ge(r_1-r_0)^2/(k+1)$, and $k+1\le2+\log_2(\Omega(r_1)/\Omega(r_0))$.
+\end{proof}
+
+In \cite[Theorem~1.5]{NS} the lower bound is linear in the opening of the sector. We use Lemma~\ref{lem:sector} only for $\gamma=\frac\pi3$, so the dependence on $\gamma$ plays no role here. The next two lemmas compare $\Omega$ with the growth of $G$.
+
+\begin{lemma}\label{lem:Omega-above}
+Let $G\not\equiv0$ be holomorphic in a neighbourhood of $\Dc(0,\frac12)$, and let $\beta_G=\log\bigl(M_G(\frac12)/M_G(\frac18)\bigr)$. Then $\Omega(r,G)\le160\,\beta_G$ for every $r\in(0,\frac14]\setminus|Z_G|$.
+\end{lemma}
+
+\begin{proof}
+Let $\zeta_1,\dots,\zeta_N$ be the zeros of $G$ in $\D(0,\frac38)$, counted with multiplicity. Let $B_j(z)=2(z-\zeta_j)/(1-4\bar\zeta_jz)$; this is a Blaschke factor of the disc $\D(0,\frac12)$, so $|B_j|=1$ on $|z|=\frac12$. Put $H=G/\prod_jB_j$ and $M=M_G(\frac12)$. Then $|H|\le M$ on $\Dc(0,\frac12)$, and $H$ has no zeros in $\D(0,\frac38)$. Choose $z_0$ with $|z_0|\le\frac18$ and $|G(z_0)|=M_G(\frac18)$. With $a=2z_0$ and $a_j=2\zeta_j$ we have
+\[
+|B_j(z_0)|=\Bigl|\frac{a-a_j}{1-\bar a_ja}\Bigr|\le\frac{|a|+|a_j|}{1+|a||a_j|}\le\frac{\frac14+\frac34}{1+\frac3{16}}=\frac{16}{19} .
+\]
+So $M_G(\frac18)\le M(\frac{16}{19})^N$, and $N\le\beta_G/\log\frac{19}{16}\le6\beta_G$.
+
+Write $H=e^h$ in $\D(0,\frac38)$ and $p=\log M-\Re h\ge0$. Since $|B_j(z_0)|\le1$, $p(z_0)\le\log(M/M_G(\frac18))=\beta_G$. By Harnack's inequality in $\D(0,\frac38)$ we get $p(0)\le\frac{3/8+1/8}{3/8-1/8}\,p(z_0)\le2\beta_G$ and $p(z)\le\frac{3/8+1/4}{3/8-1/4}\,p(0)\le10\beta_G$ for $|z|\le\frac14$. A positive harmonic function on a disc of radius $\varrho$ satisfies $|\nabla p|\le\frac2\varrho p$ at the centre; with $\varrho=\frac18$ this gives $|\nabla p|\le160\beta_G$ on $\Dc(0,\frac14)$. As $|\nabla\Im h|=|\nabla\Re h|$, the oscillation of $\Im h$ on $\Dc(0,\frac14)$ is at most $\frac12\cdot160\beta_G=80\beta_G$.
+
+Let $r\in(0,\frac14]\setminus|Z_G|$. Up to a constant,
+\[
+h_r=h+\sum_{|\zeta_j|<r}\log\frac2{1-4\bar\zeta_jz}+\sum_{r<|\zeta_j|<3/8}\log B_j .
+\]
+On $\Dc(0,r)$ we have $|4\bar\zeta_jz|<\frac38$, so $\arg(1-4\bar\zeta_jz)$ has oscillation at most $\pi$; and if $|\zeta_j|>r$, then $\arg(z-\zeta_j)$ has oscillation at most $\pi$. So $\osc_{|z|=r}\Im h_r\le80\beta_G+2\pi N$ and $\Omega(r,G)\le80\beta_G+4\pi N\le(80+24\pi)\beta_G\le160\beta_G$.
+\end{proof}
+
+The last lemma of this section is used only in Section~\ref{s:C}.
+
+\begin{lemma}\label{lem:Omega-below}
+Let $G\not\equiv0$ be holomorphic in a neighbourhood of $\Dc(0,r_0)$, $r_0\notin|Z_G|$, and let $0<r_b<r_a\le\frac12r_0$. Then
+\[
+\log\frac{M_G(r_a)}{M_G(r_b)}\le\Bigl(2+\log\frac{r_a}{r_b}\Bigr)\Omega(r_0,G) .
+\]
+\end{lemma}
+
+\begin{proof}
+Write $G=e^hP$ with $h=h_{r_0}$ and $P=\prod_{|\zeta|<r_0}(z-\zeta)$, a polynomial of degree $n\le\Omega/(2\pi)$, where $\Omega=\Omega(r_0,G)$. On $\Dc(0,\frac12r_0)$ we have $|\nabla\Re h|=|\nabla\Im h|\le\frac2{r_0/2}\cdot\frac\Omega2=\frac{2\Omega}{r_0}$, so $\Re h$ has oscillation at most $2r_a\cdot\frac{2\Omega}{r_0}\le2\Omega$ on $\Dc(0,r_a)$. Since $z^{-n}P(z)$ is holomorphic in $\{|z|\ge r_b\}\cup\{\infty\}$, the maximum principle gives $M_P(r_a)\le(r_a/r_b)^nM_P(r_b)$. The two estimates together give the claim.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:B}}\label{s:B}
+
+\subsection{The divergence form}\label{ss:planar}
+
+\begin{lemma}\label{lem:OmegaG}
+Assume \eqref{eq:H}, let $w=\varphi u+iv/\varphi$, and let $w=e^sG$ as in Lemma~\textup{\ref{lem:similarity}}. Then
+\[
+\Omega(r,G)\le C(1+\beta_u)\quad\text{for every }r\in(0,\tfrac14]\setminus|Z_G|,\qquad\beta_u:=\log\frac{M_u(3/4)}{M_u(1/8)} .
+\]
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:Omega-above}, $\Omega(r,G)\le160\log(M_G(\frac12)/M_G(\frac18))$. By \eqref{eq:compare} and Lemma~\ref{lem:vbyu} with $x=0$ and $R=1$, $M_G(\frac12)\le e^{1/2}M_w(\frac12)\le CM_u(\frac34)$, and $M_G(\frac18)\ge e^{-1/2}M_w(\frac18)\ge e^{-1}M_u(\frac18)$.
+\end{proof}
+
+\begin{proposition}\label{prop:planar}
+Assume \eqref{eq:H} and $u(0)=0$. Then
+\[
+\bigl|\{z:|z|<\tfrac14,\ u(z)>0\}\bigr|\ge\frac{c}{\log(3+\beta_u)} .
+\]
+\end{proposition}
+
+\begin{proof}
+Let $w=e^sG$ be as in Lemma~\ref{lem:OmegaG}. By \eqref{eq:G0}, $G(0)=0$. Choose $r_0\in(\frac19,\frac18)$ and $r_1\in(\frac15,\frac14)$ that are not moduli of zeros of $G$. By \eqref{eq:sector}, by Lemma~\ref{lem:sector} with $\gamma=\frac\pi3$, and since $\Omega(r_0,G)\ge2\pi$,
+\[
+\bigl|\{|z|<\tfrac14,\ u>0\}\bigr|\ge\bigl|S_{\pi/3}\cap\{r_0<|z|<r_1\}\bigr|\ge\frac c{2+\log_2(\Omega(r_1,G)/2\pi)} .
+\]
+By Lemma~\ref{lem:OmegaG} the denominator is at most $C\log(3+\beta_u)$.
+\end{proof}
+
+\subsection{The positive solution}\label{ss:positive}
+The next lemma is \cite[Lemma~3.3]{NPS} with a bound for the gradient.
+
+\begin{lemma}\label{lem:positive}
+Let $q\in L^\infty(\D)$ be real with $\|q\|_\infty\le\frac18$. There is $\varphi_0\in C^1(\D)$ with $\Delta\varphi_0+q\varphi_0=0$ in the sense of distributions, $\frac{30}{31}\le\varphi_0\le\frac{32}{31}$ and $|\nabla\log\varphi_0|\le\frac4{15}$ on $\D$.
+\end{lemma}
+
+\begin{proof}
+Let $\Gamma\ge0$ be Green's function of $\D$, and let $T$ be the corresponding operator on $L^\infty(\D)$:
+\[
+\Gamma(z,\xi)=\frac1{2\pi}\log\Bigl|\frac{1-z\bar\xi}{z-\xi}\Bigr|,\qquad Th(z)=\int_\D\Gamma(z,\xi)h(\xi)\,dA(\xi) .
+\]
+Then $Th\in C^1(\D)$ and $-\Delta Th=h$ in the sense of distributions. Since $T1(z)=\frac14(1-|z|^2)$, we have $\|Th\|_\infty\le\frac14\|h\|_\infty$. Moreover,
+\[
+\partial_z\Gamma(z,\xi)=-\frac1{4\pi}\cdot\frac{1-|\xi|^2}{(1-z\bar\xi)(z-\xi)},\qquad|\nabla_z\Gamma|=2|\partial_z\Gamma|=\frac{1-|\xi|^2}{2\pi|1-z\bar\xi||z-\xi|}\le\frac1{\pi|z-\xi|} ,
+\]
+because $|1-z\bar\xi|\ge1-|\xi|$. So $\|\nabla Th\|_\infty\le\frac1\pi\cdot2\pi\|h\|_\infty=2\|h\|_\infty$. The operator $T_q\colon h\mapsto T(qh)$ has norm at most $\frac1{32}$ on $L^\infty(\D)$. Hence the series $\varphi_0=\sum_{j\ge0}T_q^j1$ converges uniformly, $\varphi_0=1+T(q\varphi_0)$, and $|\varphi_0-1|\le\frac{1/32}{1-1/32}=\frac1{31}$. It follows that $\varphi_0\in C^1(\D)$, $\Delta\varphi_0=-q\varphi_0$ and $|\nabla\varphi_0|\le2\cdot\frac18\cdot\frac{32}{31}=\frac8{31}$, so $|\nabla\log\varphi_0|\le\frac8{31}\cdot\frac{31}{30}=\frac4{15}$.
+\end{proof}
+
+\subsection{End of the proof}\label{ss:proofB}
+Let $q$ and $F$ be as in Theorem~\ref{thm:B}, let $\varphi_0$ be given by Lemma~\ref{lem:positive}, and put
+\begin{equation}\label{eq:factor}
+\varphi=\varphi_0/\varphi_0(0),\qquad u=F/\varphi .
+\end{equation}
+Then $\varphi^2\nabla u=\varphi\nabla F-F\nabla\varphi$. Both $\varphi$ and $F$ are $C^1$ functions with locally bounded distributional Laplacians, and mollification gives the product rule
+\[
+\dv(\varphi^2\nabla u)=\varphi\Delta F-F\Delta\varphi=-q\varphi F+q\varphi F=0 .
+\]
+So $\varphi$ and $u$ satisfy \eqref{eq:H}, and $u(0)=0$, $\{u>0\}=\{F>0\}$. In particular $u$ and $F$ do not vanish identically on any disc, and $\beta<\infty$. Since $\max\varphi/\min\varphi\le\frac{16}{15}$, we have
+\begin{equation}\label{eq:betau}
+\beta_u\le\beta+\log\tfrac{16}{15}\le\beta+1 .
+\end{equation}
+Proposition~\ref{prop:planar} and $\log(4+\beta)\le2\log(3+\beta)$ give \eqref{eq:thmB}. This proves Theorem~\ref{thm:B}.
+
+To deduce \eqref{eq:NPSform}, we apply the definition of $\beta^*=\beta^*(F)$ to the discs of radii $\frac34,\frac38,\frac3{16}$ about $0$. This gives $\beta\le\log(M_F(\frac34)/M_F(\frac3{32}))\le3\beta^*$. As $\beta^*\ge3$, $\log(3+\beta)\le\log(4\beta^*)\le3\log\beta^*$.\qed
+
+\section{Proof of Theorem~\ref{thm:A}}\label{s:A}
+
+\subsection{Facts about surfaces}\label{ss:facts}
+Let $f$ be an eigenfunction on $(S,g)$ with eigenvalue $\lambda$, and put $m(p,r)=\max\{|f(y)|:d(p,y)\le r\}$ for $p\in S$, $r>0$. We use the following facts.
+
+\begin{enumerate}
+\item[(F1)] \emph{Isothermal charts.} There is $R_0=R_0(g)\in(0,1)$, and for every $p\in S$ there is a smooth diffeomorphism $\psi_p$ of $\D(0,R_0)$ onto an open subset of $S$ with $\psi_p(0)=p$ and $\psi_p^*g=\varrho_p|dz|^2$, $\frac12\le\varrho_p\le2$. We fix one such chart for every $p$, once and for all.
+\end{enumerate}
+To see this, cover $S$ by finitely many open sets $V_j$, each relatively compact in the domain of an isothermal chart $\chi_j$. In this chart $g=\mu_j|d\zeta|^2$, where $\mu_j$ is smooth, and on $\chi_j(V_j)$ it is bounded above and below by positive constants and has a bounded gradient. By Lebesgue's number lemma there is $\delta>0$ such that every $p\in S$ lies in some $V_j$ with $\D(\chi_j(p),\delta)\subset\chi_j(V_j)$. For this $j$ put $\psi_p(z)=\chi_j^{-1}\bigl(\chi_j(p)+\mu_j(\chi_j(p))^{-1/2}z\bigr)$. Then $\varrho_p(0)=1$, and the gradient of $\varrho_p$ is bounded by a constant independent of $p$, so that $\frac12\le\varrho_p\le2$ on a disc about $0$ whose radius does not depend on $p$.
+
+If $|z'|+\tau<R_0$, then
+\begin{equation}\label{eq:inclusions}
+\bigl\{y:d(y,\psi_p(z'))\le\tfrac\tau{\sqrt2}\bigr\}\subset\psi_p\bigl(\Dc(z',\tau)\bigr)\subset\bigl\{y:d(y,\psi_p(z'))\le\sqrt2\,\tau\bigr\} .
+\end{equation}
+The second inclusion follows from the lengths of segments, and it also holds with open discs. For the first one, note that a minimizing geodesic that starts at $\psi_p(z')$ and has length at most $\tau/\sqrt2$ has Euclidean length at most $\tau$ as long as it stays in the chart, so it cannot leave $\psi_p(\Dc(z',\tau))$. In the chart $\psi_p$ the eigenvalue equation and the area element are
+\begin{equation}\label{eq:chart}
+\Delta(f\circ\psi_p)+\lambda\varrho_p\cdot(f\circ\psi_p)=0,\qquad\varrho_p\,dA\ge\tfrac12dA .
+\end{equation}
+
+\begin{enumerate}
+\item[(F2)] \emph{Doubling.} There is $a_1=a_1(g)$ such that $m(p,r)\le e^{a_1\sqrt\lambda}\,m(p,\frac r2)$ for $p\in S$, $0<r<\inj(S)$ and $\lambda\ge3$. This is the theorem of Donnelly and Fefferman \cite{DF}; see \cite[(1.6) and Theorem~4.1]{NPS}.
+\item[(F3)] \emph{Area.} $c_gr^2\le\Area(B(p,r))\le C_gr^2$ for $p\in S$, $0<r\le\diam S$; the upper bound holds for all $r>0$.
+\item[(F4)] \emph{Density of zeros.} There is $\lambda_g\ge3$, depending only on $g$, such that for $\lambda\ge\lambda_g$ every disc $B(y,6\lambda^{-1/2})$ contains a zero of $f$.
+\end{enumerate}
+Fact (F4) is well known \cite{Br}. Here is a proof. Let $\tau=4\lambda^{-1/2}$, let $\lambda$ be so large that $\tau<R_0$, and suppose that $f$ has no zero in $B(y,6\lambda^{-1/2})$. Replacing $f$ by $-f$ if necessary, we may assume that $f>0$ there. By \eqref{eq:inclusions}, $F=f\circ\psi_y>0$ on $\Dc(0,\tau)$. Let $j=j_{0,1}<2.405$ be the first zero of the Bessel function $J_0$, and let $\eta(z)=J_0(j|z|/\tau)$. Then $\eta>0$ in $\D(0,\tau)$, $\eta=0$ and $\partial_n\eta<0$ on the boundary circle ($\partial_n$ is the outer normal derivative), and $\Delta\eta=-(j/\tau)^2\eta$. By Green's formula and \eqref{eq:chart},
+\[
+\int_{\D(0,\tau)}\Bigl(\frac{j^2}{\tau^2}-\lambda\varrho_y\Bigr)F\eta\,dA=\int_{\D(0,\tau)}(\eta\Delta F-F\Delta\eta)\,dA=-\int_{|z|=\tau}F\,\partial_n\eta\,|dz|>0 .
+\]
+But $\lambda\varrho_y\ge\frac\lambda2>\frac{j^2}{16}\lambda=\frac{j^2}{\tau^2}$, because $j^2<5.79$. This is a contradiction.
+
+We also note two consequences of (F2) and of the maximum principle. First, $f$ does not vanish identically on a nonempty open set. If $f=0$ on a small disc about $p$, then by (F2), applied repeatedly, $f=0$ on $B(p,r)$ for every $r<\inj(S)$; so the interior of $\{f=0\}$ is open and closed, and $f\equiv0$, a contradiction. Second, $f$ takes positive values in every neighbourhood of each of its zeros. Otherwise $f\le0$ near a zero, $\Delta_gf=-\lambda f\ge0$ there, and by the strong maximum principle $f$ vanishes identically near this zero, which contradicts the first statement.
+
+\subsection{Small discs centred at zeros}\label{ss:small}
+Let $R_1=\min\{\frac14,R_0,\frac12\inj(S)\}$.
+
+\begin{lemma}\label{lem:small}
+There is $a_2=a_2(g)>0$ such that for every $\lambda\ge3$, every zero $p$ of $f$ and every $0<r\le R_1\lambda^{-1/2}$,
+\begin{equation}\label{eq:small}
+\Area\bigl(\{f>0\}\cap B(p,r)\bigr)\ge a_2\frac{r^2}{\log\lambda} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $\tau=r/\sqrt2<R_0$ and $F(z)=f(\psi_p(\tau z))$ for $z\in\D$. Then $F(0)=0$, $F\not\equiv0$, and by \eqref{eq:chart} $\Delta F+qF=0$ with $q(z)=\tau^2\lambda\varrho_p(\tau z)$, so that $0\le q\le r^2\lambda\le R_1^2<\frac18$. By \eqref{eq:inclusions}, $M_F(\frac34)\le m(p,\frac34r)\le m(p,r)$ and $M_F(\frac18)\ge m(p,\frac r{16})$. Four applications of (F2) give $\log(M_F(\frac34)/M_F(\frac18))\le4a_1\sqrt\lambda$. By Theorem~\ref{thm:B},
+\[
+\bigl|\{z\in\D:F(z)>0\}\bigr|\ge\frac c{\log(3+4a_1\sqrt\lambda)}\ge\frac{c_g}{\log\lambda} .
+\]
+Since $\psi_p(\D(0,\tau))\subset B(p,r)$, the left-hand side of \eqref{eq:small} is at least $\frac12\tau^2|\{F>0\}|=\frac14r^2|\{F>0\}|$.
+\end{proof}
+
+\subsection{All discs}\label{ss:all}
+Let $\lambda\ge3$, let $D=B(x,R)$ with $R<\inj(S)$, let $y\in\frac12D$ with $f(y)>0$, and put $\Lambda=\max\{24,\inj(S)\lambda_g^{1/2}\}$.
+
+\emph{Case 1: $R\le\Lambda\lambda^{-1/2}$.} If $f>0$ on $B(y,\frac R4)\subset D$, then by (F3) $\Area(\{f>0\}\cap D)\ge c_gR^2\ge c_g\Area(D)$, which is enough because $\log\lambda>1$. Otherwise $f$ has a zero $p$ in the connected set $B(y,\frac R4)$, and $B(p,\frac R4)\subset D$. We apply Lemma~\ref{lem:small} with $r=\min\{\frac R4,R_1\lambda^{-1/2}\}\ge R\min\{\frac14,R_1/\Lambda\}$ and obtain
+\[
+\Area(\{f>0\}\cap D)\ge a_2\frac{r^2}{\log\lambda}\ge c_g\frac{R^2}{\log\lambda}\ge c_g\frac{\Area(D)}{\log\lambda} .
+\]
+
+\emph{Case 2: $R>\Lambda\lambda^{-1/2}$.} Then $\lambda>(\Lambda/R)^2\ge\lambda_g$, so (F4) applies. Put $\sigma_1=6\lambda^{-1/2}<\frac R4$. Let $\{y_1,\dots,y_n\}\subset B(x,\frac R2)$ be a maximal set of points with pairwise distances at least $4\sigma_1$. The discs $B(y_i,4\sigma_1)$ cover $B(x,\frac R2)$, so (F3) gives $n\ge c_gR^2/\sigma_1^2$. Each disc $B(y_i,\sigma_1)$ contains a zero $p_i$ of $f$. The discs $B(p_i,\sigma_1)\subset B(y_i,2\sigma_1)$ are pairwise disjoint and lie in $B(x,\frac R2+2\sigma_1)\subset D$. By Lemma~\ref{lem:small} with $r=R_1\lambda^{-1/2}<\sigma_1$,
+\[
+\Area(\{f>0\}\cap D)\ge n\,a_2\frac{R_1^2\lambda^{-1}}{\log\lambda}\ge c_g\frac{R^2}{\log\lambda}\ge c_g\frac{\Area(D)}{\log\lambda} .
+\]
+All constants depend only on $g$. This proves Theorem~\ref{thm:A}.\qed
+
+\section{Larger discs: proofs of Theorem~\ref{thm:C} and Corollary~\ref{cor:D}}\label{s:C}
+
+\subsection{Two growth exponents}\label{ss:growth}
+In this section $f$ is an eigenfunction with eigenvalue $\lambda\ge\lambda_*$, and $\sigma=\frac14\lambda^{-1/2}$. The number $\lambda_*\ge3$ depends only on $g$ and is chosen so large that for all $\lambda\ge\lambda_*$
+\begin{equation}\label{eq:lambda0}
+\sigma<\min\{R_0,\tfrac12\inj(S)\},\quad\lambda\ge\lambda_g,\quad(\log\lambda)^{1/3}\ge128,\quad(\log\lambda)^{1/3}\lambda^{-1/2}<\inj(S) .
+\end{equation}
+For a zero $p$ of $f$ put
+\[
+F_p(z)=f(\psi_p(\sigma z))\quad(z\in\D),\qquad\sa_p=\bigl|\{z:|z|<\tfrac14,\ F_p(z)>0\}\bigr| .
+\]
+By \eqref{eq:chart}, $\Delta F_p+q_pF_p=0$ with $0\le q_p\le2\sigma^2\lambda=\frac18$. Moreover $F_p(0)=0$ and $F_p\not\equiv0$, so Theorem~\ref{thm:B} applies, and $0<\sa_p\le\frac\pi{16}$. We write $F_p=\varphi u$ as in \eqref{eq:factor}; then $\varphi$ and $u$ satisfy \eqref{eq:H}. Put
+\begin{equation}\label{eq:radii}
+t=2^{-11},\qquad s_b=\frac t{\sqrt2},\qquad s_a=2^6s_b,\qquad\text{so that}\quad\sqrt2\,s_b=t,\quad\sqrt2\,s_a=\tfrac1{32} .
+\end{equation}
+We compare an \emph{outer} and an \emph{inner} growth exponent of $f$ at $p$,
+\[
+E_p=\log\frac{M_{F_p}(3/4)}{M_{F_p}(1/8)}\ge0,\qquad I_p=\log\frac{m(p,s_a\sigma)}{m(p,s_b\sigma)}\ge0,\qquad\text{and put}\quad\ell(p)=\log_2(1+I_p) .
+\]
+By six applications of (F2), $I_p\le6a_1\sqrt\lambda$. Hence
+\begin{equation}\label{eq:lmax}
+0\le\ell(p)\le\ell_{\max},\qquad\ell_{\max}:=A_g\log\lambda ,
+\end{equation}
+where the constant $A_g>0$ depends only on $g$ and is fixed from now on.
+
+\begin{lemma}[a small positivity area forces growth]\label{lem:force}
+There are absolute constants $c_0\in(0,1)$ and $C_2>0$ such that for every zero $p$ of $f$
+\begin{equation}\label{eq:force}
+\log_2(1+E_p)\ge\log_2(1+I_p)+\frac{c_0}{\sa_p}-C_2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $w=\varphi u+iv/\varphi=e^sG$ as in Lemma~\ref{lem:OmegaG}, and write $\Omega(r)=\Omega(r,G)$. Choose $r_0\in(\frac18,\frac9{64})$ and $r_1\in(\frac{15}{64},\frac14)$ that are not moduli of zeros of $G$. By \eqref{eq:sector} and Lemma~\ref{lem:sector} with $\gamma=\frac\pi3$,
+\[
+\sa_p\ge\frac{c_0}{2+\log_2(\Omega(r_1)/\Omega(r_0))},\qquad c_0=\frac{\pi^2}{57600}\Bigl(\frac3{32}\Bigr)^2 ,
+\]
+that is, $\log_2\Omega(r_1)\ge\log_2\Omega(r_0)+\frac{c_0}{\sa_p}-2$. By Lemma~\ref{lem:OmegaG} and \eqref{eq:betau}, $\Omega(r_1)\le C(1+E_p)$.
+
+It remains to bound $\Omega(r_0)$ from below. Lemma~\ref{lem:Omega-below} with $r_a=\frac1{32}$ and $r_b=\frac25s_b$ gives
+\[
+\log\frac{M_G(1/32)}{M_G(2s_b/5)}\le C\,\Omega(r_0) .
+\]
+By \eqref{eq:compare}, \eqref{eq:inclusions} and \eqref{eq:radii}, $M_G(\frac1{32})\ge e^{-1/2}M_{F_p}(\frac1{32})\ge e^{-1/2}m(p,s_a\sigma)$. By \eqref{eq:compare}, Lemma~\ref{lem:vbyu} with $x=0$ and $R=\frac45s_b$, and \eqref{eq:inclusions},
+\[
+M_G(\tfrac25s_b)\le CM_u(\tfrac35s_b)\le CM_{F_p}(\tfrac35s_b)\le C\,m\bigl(p,\tfrac{3\sqrt2}5s_b\sigma\bigr)\le C\,m(p,s_b\sigma) .
+\]
+Hence $I_p\le C+C\,\Omega(r_0)$, and since $\Omega(r_0)\ge2\pi$ by Lemma~\ref{lem:Omega}(c), $1+I_p\le C\,\Omega(r_0)$. Combining the three estimates we obtain \eqref{eq:force}.
+\end{proof}
+
+\begin{lemma}[the growth is inherited by a nearby zero]\label{lem:inherit}
+There are absolute constants $C_3,C_4\ge1$ with the following property. If $p$ is a zero of $f$ with $E_p\ge C_3$, then there is a zero $p'$ of $f$ with $d(p,p')\le2\sigma$ and
+\begin{equation}\label{eq:inherit}
+\log_2(1+I_{p'})\ge\log_2(1+E_p)-C_4 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $F=F_p=\varphi u$, and let $v$ be the conjugate function of Lemma~\ref{lem:conj}.
+
+\emph{Step 1: a place of fast growth.} Let $y$ be a point with $|y|\le\frac34$ and $|F(y)|=M_F(\frac34)$, let $n=1536=\frac34t^{-1}$ and $x_i=\frac iny$, $0\le i\le n$, so that $|x_{i+1}-x_i|\le t$. The numbers $M_F(x_i,t)$ are positive by unique continuation. Since $M_F(x_0,t)=M_F(t)\le M_F(\frac18)$ and $M_F(x_n,t)\ge M_F(\frac34)$, there is $i<n$ with $M_F(x_{i+1},t)\ge e^WM_F(x_i,t)$, where $W=E_p/1536$. Put $x=x_i$. As $\Dc(x_{i+1},t)\subset\Dc(x,2t)$,
+\begin{equation}\label{eq:fast}
+M_F(x,2t)\ge e^WM_F(x,t) .
+\end{equation}
+
+\emph{Step 2: a zero near $x$.} Let $w^{(x)}=\varphi u+i(v-v(x))/\varphi=e^{s'}G'$ be given by Lemmas~\ref{lem:conj} and~\ref{lem:similarity}. We claim that $F$ has a zero in $\D(x,8t)\subset\D$ if $W>\frac52$. Suppose that it has none. Changing the sign of $F$, and with it those of $u$, $v$, $w^{(x)}$ and $G'$, we may assume that $F>0$ on $\D(x,8t)$. Since $F=e^{\Re s'}|G'|\cos(\arg G'+\Im s')$, the function $G'$ has no zeros in $\D(x,8t)$, and the values of a continuous branch of $\arg G'$ on this disc lie in one translate, by a multiple of $2\pi$, of the interval $(-\frac\pi2-\frac12,\frac\pi2+\frac12)$, whose length $\pi+1$ is less than $2\pi$. So on $\D(x,2t)$
+\[
+|\nabla\log|G'||=|\nabla\arg G'|\le\frac2{6t}\cdot\frac{\pi+1}2=\frac{\pi+1}{6t} ,
+\]
+and $|G'|\le e^{(\pi+1)/3}|G'(x)|\le e^{3/2}|G'(x)|$ on $\Dc(x,2t)$. As $v-v(x)$ vanishes at $x$, $|G'(x)|\le e^{1/2}|w^{(x)}(x)|=e^{1/2}F(x)$. Hence
+\[
+M_F(x,2t)\le M_{w^{(x)}}(x,2t)\le e^{1/2}M_{G'}(x,2t)\le e^{5/2}F(x)\le e^{5/2}M_F(x,t) ,
+\]
+which contradicts \eqref{eq:fast} if $W>\frac52$. So, if $C_3$ is large enough, $F$ has a zero $z'\in\D(x,8t)$. Then $|z'|<\frac34+8t$, and $p'=\psi_p(\sigma z')$ is a zero of $f$ with $d(p,p')\le\sqrt2(\frac34+8t)\sigma<2\sigma$.
+
+\emph{Step 3: three circles.} By Hadamard's three circles theorem for $G'$ and the circles of radii $\frac23t<9t<12t$ about $x$, all of which lie in $\D$,
+\[
+M_{G'}(x,9t)\le M_{G'}(x,\tfrac23t)^\alpha M_{G'}(x,12t)^{1-\alpha},\qquad\alpha=\frac{\log(4/3)}{\log18}\in(0,1) .
+\]
+By \eqref{eq:compare} for $w^{(x)}$ and Lemma~\ref{lem:vbyu} with $R=\frac43t$ and with $R=24t$ (both are at most $\frac14\le1-|x|$), $M_{G'}(x,\frac23t)\le CM_u(x,t)$ and $M_{G'}(x,12t)\le CM_u(x,18t)$. Also $|F|=|\varphi u|\le|w^{(x)}|\le e^{1/2}|G'|$. With \eqref{eq:fast} we get
+\begin{align*}
+M_F(x,9t)&\le C\,M_F(x,t)^\alpha M_F(x,18t)^{1-\alpha}\le C\bigl(e^{-W}M_F(x,2t)\bigr)^\alpha M_F(x,18t)^{1-\alpha}\\
+&\le Ce^{-\alpha W}M_F(x,18t) .
+\end{align*}
+Since $\Dc(z',t)\subset\Dc(x,9t)$ and $\Dc(x,18t)\subset\Dc(z',26t)\subset\D$, it follows that $M_F(z',t)\le Ce^{-\alpha W}M_F(z',26t)$. By \eqref{eq:inclusions} and \eqref{eq:radii}, the closed metric disc of radius $s_b\sigma$ about $p'$ is contained in $\psi_p(\sigma\Dc(z',t))$, and $\psi_p(\sigma\Dc(z',26t))$ is contained in the closed metric disc of radius $26\sqrt2\,t\sigma\le s_a\sigma$ about $p'$, because $26t<\frac1{64}$. Therefore
+\[
+I_{p'}\ge\alpha W-C=\frac\alpha{1536}E_p-C .
+\]
+If $C_3$ is large enough, this gives $1+I_{p'}\ge c(1+E_p)$, which is \eqref{eq:inherit}.
+\end{proof}
+
+\subsection{Cells}\label{ss:cells}
+We choose an absolute constant $\sa_*\in(0,1)$ so small that
+\begin{equation}\label{eq:astar}
+\frac{c_0}{\sa_*}\ge\max\bigl\{8,\ 2(C_2+C_4),\ C_2+\log_2(1+C_3)\bigr\} .
+\end{equation}
+If $p$ is a zero of $f$ with $\sa_p\le\sa_*$, then there is a zero $p'$ of $f$ with
+\begin{equation}\label{eq:step}
+d(p,p')\le2\sigma\qquad\text{and}\qquad\ell(p')\ge\ell(p)+\frac{c_0}{2\sa_p} .
+\end{equation}
+Indeed, \eqref{eq:force} gives $\log_2(1+E_p)\ge\frac{c_0}{\sa_p}-C_2\ge\log_2(1+C_3)$, so Lemma~\ref{lem:inherit} applies, and its zero $p'$ satisfies $\ell(p')\ge\log_2(1+E_p)-C_4\ge\ell(p)+\frac{c_0}{\sa_p}-C_2-C_4\ge\ell(p)+\frac{c_0}{2\sa_p}$.
+
+Let $\{y_Q\}$ be a maximal set of points of $S$ with pairwise distances at least $\sigma$. We assign to each point of $S$ one of the nearest points $y_Q$. This gives a partition of $S$ into sets $Q$, which we call \emph{cells}; every point of $Q$ has distance less than $\sigma$ from $y_Q$, so $\diam Q\le2\sigma$. For a cell $Q$ that contains a zero of $f$ let
+\[
+\ell(Q)=\sup\{\ell(p):p\in Q,\ f(p)=0\}\in[0,\ell_{\max}] ,
+\]
+fix a zero $p(Q)\in Q$ with $\ell(p(Q))\ge\ell(Q)-1$, and put $\sa_Q=\sa_{p(Q)}$.
+
+\begin{lemma}\label{lem:cells}
+The cells have the following two properties.
+\begin{enumerate}
+\item[(a)] For every cell $Q$ that contains a zero and has $\sa_Q\le\sa_*$ there is a cell $Q^+$ that contains a zero and satisfies
+\[
+\ell(Q^+)\ge\ell(Q)+\frac{c_0}{4\sa_Q},\qquad d\bigl(p(Q),p(Q^+)\bigr)\le\lambda^{-1/2} .
+\]
+\item[(b)] For every set $\cQ$ of cells that contain zeros,
+\[
+\Area\Bigl(\{f>0\}\cap\bigcup_{Q\in\cQ}B(p(Q),\sigma)\Bigr)\ge c_g\sigma^2\sum_{Q\in\cQ}\sa_Q .
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $p'$ be given by \eqref{eq:step} for $p=p(Q)$, and let $Q^+$ be the cell that contains $p'$. By \eqref{eq:astar}, $\frac{c_0}{4\sa_Q}\ge2$, so
+\[
+\ell(Q^+)\ge\ell(p')\ge\ell(Q)-1+\frac{c_0}{2\sa_Q}\ge\ell(Q)+\frac{c_0}{4\sa_Q} .
+\]
+The distance is at most $d(p(Q),p')+\diam Q^+\le4\sigma=\lambda^{-1/2}$.
+
+(b) If a point $\xi\in S$ lies in $B(p(Q),\sigma)$, then $d(\xi,y_Q)<2\sigma$. The discs $B(y_Q,\frac\sigma2)$ are pairwise disjoint, and those with $\xi\in B(p(Q),\sigma)$ are contained in $B(\xi,\frac52\sigma)$. By (F3), $\xi$ lies in at most $C_g$ of the discs $B(p(Q),\sigma)$. For a zero $p$, \eqref{eq:inclusions} and \eqref{eq:chart} show that $\psi_p\bigl(\sigma\{|z|<\frac14,F_p>0\}\bigr)$ is a subset of $\{f>0\}\cap B(p,\sigma)$ of area at least $\frac12\sigma^2\sa_p$. The claim follows by summation.
+\end{proof}
+
+We now iterate Lemma~\ref{lem:cells}(a).
+
+\begin{lemma}[paths of cells]\label{lem:paths}
+Let $\kappa\ge32$, $R=\kappa\lambda^{-1/2}<\inj(S)$ and $x\in S$, and suppose that $\sa_p\le\sa_*$ for every zero $p\in B(x,\frac R2)$ of $f$. Let $y\in B(x,\frac R4)$ and $N=\lfloor\frac\kappa4\rfloor-7$. There are cells $Q_0,\dots,Q_N$, all containing zeros of $f$, such that
+\begin{enumerate}
+\item[(i)] $d(p(Q_i),y)\le(6.5+i)\lambda^{-1/2}$ for $0\le i\le N$, and in particular $p(Q_i)\in B(x,\frac R2)$;
+\item[(ii)] $Q_0,\dots,Q_N$ are pairwise distinct;
+\item[(iii)] $\displaystyle\sum_{i=j}^{k-1}\frac{c_0}{4\sa_{Q_i}}\le\ell(Q_k)-\ell(Q_j)\le\ell_{\max}$ for $0\le j<k\le N$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By (F4) there is a zero of $f$ in $B(y,6\lambda^{-1/2})$. Let $Q_0$ be its cell. Since $\diam Q_0\le2\sigma=\frac12\lambda^{-1/2}$, (i) holds for $i=0$. Suppose that $i<N$ and that $Q_i$ has been defined and satisfies (i). Since $6.5+N<\frac\kappa4$, the point $p(Q_i)$ lies in $B(y,\frac R4)\subset B(x,\frac R2)$. Hence $\sa_{Q_i}\le\sa_*$, and we may put $Q_{i+1}=Q_i^+$. By Lemma~\ref{lem:cells}(a), (i) holds for $i+1$, and $\ell(Q_{i+1})-\ell(Q_i)\ge c_0/(4\sa_{Q_i})>0$. So the numbers $\ell(Q_i)$ increase strictly, which implies (ii), and (iii) follows by summation and \eqref{eq:lmax}.
+\end{proof}
+
+\subsection{The counting step}\label{ss:counting}
+
+\begin{proposition}\label{prop:count}
+There is $b_1=b_1(g)>0$ such that for $128\le\kappa\le(\log\lambda)^{1/3}$, $R=\kappa\lambda^{-1/2}$ and every $x\in S$
+\[
+\Area\bigl(\{f>0\}\cap B(x,R)\bigr)\ge b_1\frac{\log\kappa}{\log\lambda}R^2 .
+\]
+\end{proposition}
+
+\begin{proof}
+Note that $R<\inj(S)$ by \eqref{eq:lambda0}. Suppose first that $\sa_p>\sa_*$ for some zero $p\in B(x,\frac R2)$. Then $B(p,\sigma)\subset B(x,R)$, and by the proof of Lemma~\ref{lem:cells}(b) the area in question is at least
+\[
+\tfrac12\sigma^2\sa_*=\frac{\sa_*}{32\kappa^2}R^2\ge\frac{\sa_*}{32}(\log\lambda)^{-2/3}R^2\ge\frac{\sa_*}{32}\cdot\frac{\log\kappa}{\log\lambda}R^2 ,
+\]
+since $\log\kappa\le\kappa\le(\log\lambda)^{1/3}$.
+
+Suppose now that $\sa_p\le\sa_*$ for every zero $p\in B(x,\frac R2)$. Let $16\le\rho\le\frac\kappa4$, let $y\in B(x,\frac R4)$, and let $Q_0,\dots,Q_N$ be the path of Lemma~\ref{lem:paths}. Put $n=\lfloor\rho\rfloor-7$. Then $n\le N$ and $n\ge\rho-8\ge\frac\rho2$, and by (i) the points $p(Q_0),\dots,p(Q_n)$ lie in $B(y,\rho\lambda^{-1/2})$. By (iii), $\sum_{i=0}^{n-1}\frac{c_0}{4\sa_{Q_i}}\le\ell_{\max}$. So fewer than $\frac n2$ of the indices $i<n$ satisfy $\sa_{Q_i}<\frac{c_0n}{8\ell_{\max}}$. We have shown:
+\begin{equation}\label{eq:many}
+\parbox{0.84\textwidth}{\emph{for every $y\in B(x,\frac R4)$, at least $\frac\rho4$ distinct cells $Q$ with $p(Q)\in B(y,\rho\lambda^{-1/2})$ satisfy the inequality $\sa_Q\ge c_0\rho/(16\,\ell_{\max})$.}}
+\end{equation}
+
+Let $y_1,\dots,y_J\in B(x,\frac R4)$ be a maximal set of points with pairwise distances at least $2\rho\lambda^{-1/2}$. The discs $B(y_j,\rho\lambda^{-1/2})$ are pairwise disjoint and contained in $B(x,\frac R2)$, and $J\ge c_g\kappa^2/\rho^2$ by (F3). Cells $Q$ whose points $p(Q)$ lie in different discs are different. Let $\cQ$ be the set of all cells $Q$ that contain a zero and have $p(Q)\in B(x,\frac R2)$. By \eqref{eq:many},
+\[
+\#\Bigl\{Q\in\cQ:\sa_Q\ge\frac{c_0\rho}{16\,\ell_{\max}}\Bigr\}\ge J\cdot\frac\rho4\ge c_g\frac{\kappa^2}\rho\qquad\Bigl(16\le\rho\le\frac\kappa4\Bigr) .
+\]
+Integrating the distribution function we obtain
+\[
+\sum_{Q\in\cQ}\sa_Q=\int_0^\infty\#\{Q\in\cQ:\sa_Q\ge\tau\}\,d\tau\ge\int_{16}^{\kappa/4}c_g\frac{\kappa^2}\rho\cdot\frac{c_0}{16\,\ell_{\max}}\,d\rho=c_g\frac{\kappa^2}{\ell_{\max}}\log\frac\kappa{64}\ge c_g\frac{\kappa^2\log\kappa}{\log\lambda} ,
+\]
+since $\log\frac\kappa{64}\ge\frac17\log\kappa$ for $\kappa\ge128$. The discs $B(p(Q),\sigma)$, $Q\in\cQ$, are contained in $B(x,\frac R2+\sigma)\subset B(x,R)$. As $\sigma^2\kappa^2=\frac1{16}R^2$, Lemma~\ref{lem:cells}(b) completes the proof.
+\end{proof}
+
+The condition $\kappa\le(\log\lambda)^{1/3}$ is used only to ensure that $R<\inj(S)$, and in the first case of this proof, where a single cell gives the bound.
+
+\subsection{Proof of Theorem~\ref{thm:C}}\label{ss:proofC}
+Let $\lambda\ge\lambda_*$, let $D=B(x,R)$ be as in Theorem~\ref{thm:C}, and let $\kappa=R\sqrt\lambda\ge1$. If $\kappa<128$, then the claim follows from Theorem~\ref{thm:A}, because $1+\log128<6$. Let $\kappa\ge128$, and put $\kappa_*=\min\{\kappa,(\log\lambda)^{1/3}\}\ge128$ and $R_*=\kappa_*\lambda^{-1/2}\le R$. If $R_*>\frac R2$, we apply Proposition~\ref{prop:count} to $B(x,R_*)\subset D$. If $R_*\le\frac R2$, we take a maximal set of points in $B(x,\frac R2)$ with pairwise distances at least $2R_*$. The discs of radius $R_*$ about these points are pairwise disjoint and contained in $D$; by (F3) their number is at least $c_gR^2/R_*^2$, and we apply Proposition~\ref{prop:count} to each of them. In both cases
+\[
+\Area(\{f>0\}\cap D)\ge c_g\frac{\log\kappa_*}{\log\lambda}R^2 .
+\]
+Finally, $\log\kappa_*\ge\frac13\log\min(\kappa,\log\lambda)$ and $\log\kappa_*\ge1$, so $\log\kappa_*\ge\frac16\bigl(1+\log\min(\kappa,\log\lambda)\bigr)$. With (F3) this proves Theorem~\ref{thm:C}.\qed
+
+\subsection{Proof of Corollary~\ref{cor:D}}\label{ss:proofD}
+(i) As noted in Section~\ref{ss:facts}, $f_i$ takes positive values near the centre of $D_i$. Hence $C>0$, and Theorem~\ref{thm:C} applies to $D_i$ if $r_i\sqrt{\lambda_i}\ge1$ and $\lambda_i\ge\lambda_*$. In this case it gives $1+\log\min(r_i\sqrt{\lambda_i},\log\lambda_i)\le C/b$. As $\log\lambda_i\to\infty$, for all large $i$ the minimum is $r_i\sqrt{\lambda_i}$, and $r_i\sqrt{\lambda_i}\le e^{C/b}$. If $r_i\sqrt{\lambda_i}<1$, this is trivial.
+
+(ii) The condition is necessary by (i). Conversely, let $r_i\sqrt{\lambda_i}\le c<\infty$ for all $i$. For $k\ge1$ let $j_{k,1}$ be the first positive zero of the Bessel function $J_k$, and let $\npole$ be the north pole of $\Sph$. By \cite[Theorem~B$_k$]{Iv}, if $k\ge1$ and $c<j_{k,1}$, then there is $n_0(k,c)$ such that for every $n\ge n_0(k,c)$ and every $r\in(0,c/n]$ there is a nonzero $f\in\cH_n$, depending on $n$ and $r$, with $f(\npole)=0$ and $\ratio(f,B(\npole,r))\le8.1k/\log\lambda_n$. Since $j_{k,1}\to\infty$ as $k\to\infty$, we can choose $k$ with $j_{k,1}>c$. As $r_i\le c/\sqrt{\lambda_i}<c/n_i$, this gives $f_i$ and $D_i=B(\npole,r_i)$ for all $i$ with $n_i\ge n_0(k,c)$. For the remaining finitely many $i$ we take any nonzero $f_i\in\cH_{n_i}$ with $f_i(\npole)=0$, which exists because $\dim\cH_{n_i}=2n_i+1\ge2$, and we enlarge $C$ so that $C\ge\log\lambda_i$ for these $i$.\qed
+
+\begin{remark}\label{rem:fixed}
+Theorem~\ref{thm:C} also gives information on caps of a fixed size, measured in wavelengths. There is an absolute constant $b'>0$ such that for every $c>0$ and all $n\ge n_0(c)$ every nonzero $f\in\cH_n$ satisfies
+\[
+\ratio(f,B(x,c/n))\ge\frac{b'(1+\log^+c)}{\log\lambda_n}
+\]
+on the caps centred at its zeros $x$. For $c\le2$ this is Theorem~\ref{thm:A}. For $c>2$ and large $n$ it is Theorem~\ref{thm:C}, since then $c\le(c/n)\sqrt{\lambda_n}\le\sqrt2\,c\le\log\lambda_n$. In the other direction, by \cite[Corollary~C]{Iv}, for large $n$ there is $f\in\cH_n$ with a zero at the centre of the cap and ratio at most $8.1k(c)/\log\lambda_n$, where $k(c)=\min\{k\ge1:j_{k,1}>c\}\le\lceil c\rceil$, because $j_{k,1}>k$.
+\end{remark}
+
+\section{A second proof of Theorem~\ref{thm:B}}\label{s:second}
+
+Let $q$ and $F$ be as in Theorem~\ref{thm:B}, let $\varphi$ and $u=F/\varphi$ be as in \eqref{eq:factor}, and let $v$ be the conjugate function of Lemma~\ref{lem:conj}. In this section we work with the map
+\[
+\Psi=u+iv
+\]
+of \cite{NPS}. By \eqref{eq:conj}, $\dbar\Psi=(1-\varphi^2)\,\dbar u$ and $\partial\Psi=(1+\varphi^2)\,\partial u$. Since $|\dbar u|=|\partial u|$ and $\frac{15}{16}\le\varphi\le\frac{16}{15}$,
+\begin{equation}\label{eq:PsiK}
+|\dbar\Psi|\le\frac{K_0-1}{K_0+1}\,|\partial\Psi|\qquad\text{with}\quad K_0=\bigl(\tfrac{16}{15}\bigr)^2<2 .
+\end{equation}
+
+Throughout the section, $K\ge1$ is fixed, and the letters $c$ and $C$ denote positive constants that depend only on $K$; $C_\tau$ depends only on $K$ and $\tau$. Their values may change from line to line. For Theorem~\ref{thm:B} only the case $K=2$ is needed. We keep $K$ arbitrary because its value plays no role in the argument.
+
+\subsection{Quasiregular maps}\label{ss:qr}
+Let $U\subset\C$ be open. A map $\Psi\in C(U)\cap W^{1,2}_{\mathrm{loc}}(U)$ is \emph{$K$-quasiregular} if $|\dbar\Psi|\le\frac{K-1}{K+1}|\partial\Psi|$ almost everywhere in $U$, and \emph{$K$-quasiconformal} if it is also injective. We use the following facts.
+
+\begin{enumerate}
+\item[(Q1)] \emph{Factorization} \cite[Ch.~V]{Ahl}, \cite[\S5.5]{AIM}. If $\Psi$ is $K$-quasiregular and nonconstant in a disc $\D(z_0,R)$, then $\Psi=W\circ h$, where $h$ is a $K$-quasiconformal homeomorphism of $\D(z_0,R)$ onto $\D$ with $h(z_0)=0$, and $W$ is holomorphic and nonconstant in $\D$.
+\item[(Q2)] \emph{Mori's theorem} \cite[Ch.~III.C]{Ahl}. A $K$-quasiconformal homeomorphism $h$ of $\D$ onto $\D$ with $h(0)=0$ extends to a homeomorphism of $\Dc$ onto itself, and $|h(z)-h(z')|\le16|z-z'|^{1/K}$ for $z,z'\in\Dc$. The same holds for $h^{-1}$.
+\item[(Q3)] Let $\Sigma\subset\C$ be open, and let $\Phi\colon\Sigma\to\C$ be $K$-quasiconformal. Then $\Phi$ is absolutely continuous on the compact subintervals in $\Sigma$ of almost every horizontal line, $|\partial_x\Phi|^2\le K\,J_\Phi$ almost everywhere, where $J_\Phi=|\partial\Phi|^2-|\dbar\Phi|^2$, and $\int_EJ_\Phi\,dA\le|\Phi(E)|$ for every Borel set $E\subset\Sigma$. Inverses of $K$-quasiconformal maps, and their compositions with conformal maps, are $K$-quasiconformal.
+\end{enumerate}
+Applying (Q2) to $h^{-1}$ we get
+\begin{equation}\label{eq:mori}
+|h(z)-h(z')|\ge\Bigl(\frac{|z-z'|}{16}\Bigr)^K\quad(z,z'\in\Dc),\qquad1-|h(z)|\ge\Bigl(\frac{1-|z|}{16}\Bigr)^K\quad(z\in\D) .
+\end{equation}
+For the second inequality, let $z'\in\partial\D$ be the preimage of the point of $\partial\D$ nearest to $h(z)$, and use $|z-z'|\ge1-|z|$.
+
+\subsection{The valence}\label{ss:valence}
+Let $\Psi=u+iv$ be a nonconstant $K$-quasiregular map in a disc. For an open subset $U$ of this disc and $y\in\R$ let $n(U,y)$ be the number of solutions $z\in U$ of $\Psi(z)=iy$, counted with multiplicity; the multiplicity of $z$ is the order of the zero of $W-iy$ at $h(z)$ in a factorization $\Psi=W\circ h$, that is, the local degree of $\Psi$ at $z$, which does not depend on the factorization. We call
+\[
+\cN(U)=\cN(U,\Psi)=\sup_{y\in\R}n(U,y)\in\{0,1,2,\dots,\infty\}
+\]
+the \emph{valence} of $\Psi$ in $U$. It is nondecreasing in $U$. It does not change if an imaginary constant is added to $\Psi$, or under a change of variables $z\mapsto z_0+Rz$. If $u$ has a zero in $U$, then $\cN(U)\ge1$.
+
+\begin{lemma}\label{lem:Jensen}
+Let $0<a<\theta<1$. There is $C(a,\theta)$ such that the following holds. Let $W$ be holomorphic and nonconstant in $\D$, and suppose that for some integer $p\ge1$ and every $y\in\R$ the equation $W=iy$ has at most $p$ solutions in $\D$, counted with multiplicity. Then for every $y_0\in\R$
+\[
+\max_{\Dc(0,\theta)}|W-iy_0|\le e^{C(a,\theta)p}\max_{\Dc(0,a)}|W-iy_0| .
+\]
+\end{lemma}
+
+\begin{proof}
+Subtracting $iy_0$ and dividing by a positive number preserve the hypothesis. So we may assume that $y_0=0$ and $\max_{\Dc(0,a)}|W|=1$. Put $\theta'=\frac12(1+\theta)$, and let $n(r,y)$ be the number of zeros of $W-iy$ in $\D(0,r)$. Jensen's formula on the circles of radii $\theta'$ and $a$ gives, for every $y\in\R$,
+\[
+\frac1{2\pi}\int_0^{2\pi}\log|W(\theta'e^{i\vartheta})-iy|\,d\vartheta-\frac1{2\pi}\int_0^{2\pi}\log|W(ae^{i\vartheta})-iy|\,d\vartheta=\int_a^{\theta'}n(r,y)\frac{dr}r\le p\log\frac1a .
+\]
+We average over $y\in[-1,1]$. Put $L(\xi)=\frac12\int_{-1}^1\log|\xi-iy|\,dy$ for $\xi\in\C$. Then $L(\xi)\le\log2$ for $|\xi|\le1$, and
+\begin{equation}\label{eq:L}
+L(\xi)\ge\log^+|\xi|-2\qquad\text{for all }\xi\in\C .
+\end{equation}
+Indeed, if $|\xi|\ge2$, then $|\xi-iy|\ge\frac12|\xi|$ for $|y|\le1$. If $|\xi|<2$, then $L(\xi)\ge\frac12\int_{-1}^1\log|\Im\xi-y|\,dy\ge\frac12\int_{-1}^1\log|y|\,dy=-1>\log2-2$. The interchange of the integrations is justified, because the integral of the negative part of $\log|\xi-iy|$ over $y\in[-1,1]$ is at most $2$. We obtain
+\[
+\frac1{2\pi}\int_0^{2\pi}\log^+|W(\theta'e^{i\vartheta})|\,d\vartheta\le2+\log2+p\log\frac1a\le\Bigl(3+\log\frac1a\Bigr)p .
+\]
+Since $\log^+|W|$ is subharmonic, Poisson's formula in $\D(0,\theta')$ gives $\log^+|W|\le\frac{\theta'+\theta}{\theta'-\theta}\bigl(3+\log\frac1a\bigr)p$ on $\Dc(0,\theta)$.
+\end{proof}
+
+\begin{lemma}[the valence is controlled by the growth]\label{lem:val-growth}
+Let $0<\tau\le\frac14$, and let $\Psi=u+iv$ be $K$-quasiregular and nonconstant in $\D(z_0,R)$. Then
+\[
+\cN\bigl(\D(z_0,(1-\tau)R)\bigr)\le C_\tau\Bigl(1+\log\frac{\sup_{\D(z_0,R)}|u|}{\sup_{\D(z_0,\tau R)}|u|}\Bigr) .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $M$ and $m$ be the two suprema. We may assume that $M<\infty$. Scale to $z_0=0$, $R=1$. By (Q1), $\Psi=W\circ h$ with $h(0)=0$. Since $\Re W$ is harmonic and nonconstant, $m>0$. By \eqref{eq:mori}, $h(\Dc(0,1-\tau))\subset\Dc(0,\theta)$ with $\theta=1-(\tau/16)^K$. Put
+\[
+\theta_1=\frac{2\theta}{1+\theta^2},\qquad\theta_2=\frac{1+\theta_1}2,\qquad\theta'=\frac{\theta+\theta_2}{1+\theta\theta_2} ;
+\]
+these numbers are less than $1$ and depend only on $\tau$ and $K$. The automorphisms of $\D$ are isometries of the pseudohyperbolic distance. In this distance any two points of $\Dc(0,\theta)$ are at most $\theta_1$ apart, and the closed disc of radius $\theta_2$ about a point of $\Dc(0,\theta)$ is contained in $\Dc(0,\theta')$.
+
+Let $y\in\R$ be such that $\Psi=iy$ has a solution in $\D(0,1-\tau)$, and put $W_y=W-iy$. Then $W_y$ has a zero $\zeta_0\in\Dc(0,\theta)$, and $|\Re W_y|\le M$ in $\D$. We apply the Borel--Carath\'eodory inequality
+\[
+|\Phi(\zeta)|\le\frac{2M|\zeta|}{1-|\zeta|}\qquad\text{if }\Phi\text{ is holomorphic in }\D,\ \Phi(0)=0,\ |\Re\Phi|\le M ,
+\]
+to the composition of $W_y$ with an automorphism of $\D$ that maps $0$ to $\zeta_0$, and get $|W_y|\le C_\tau M$ on $\Dc(0,\theta')$. Since $\tau\le1-\tau$, there is $\zeta_1\in h(\D(0,\tau))\subset\Dc(0,\theta)$ with $|W_y(\zeta_1)|\ge|\Re W(\zeta_1)|\ge\frac m2$. Let $T_1$ be an automorphism of $\D$ with $T_1(0)=\zeta_1$. The zeros of $W_y$ in $\Dc(0,\theta)$ correspond to zeros of $W_y\circ T_1$ in $\Dc(0,\theta_1)$, and $T_1(\Dc(0,\theta_2))\subset\Dc(0,\theta')$. By Jensen's formula for $W_y\circ T_1$ on the circle of radius $\theta_2$,
+\[
+n\bigl(\D(0,1-\tau),y\bigr)\log\frac{\theta_2}{\theta_1}\le\log\frac{\max_{\Dc(0,\theta')}|W_y|}{|W_y(\zeta_1)|}\le\log\frac{2C_\tau M}m .
+\]
+This proves the lemma, because $y$ was arbitrary.
+\end{proof}
+
+In particular, $\cN(\D(z_0,r))<\infty$ if $\Psi$ is $K$-quasiregular and nonconstant in a neighbourhood of $\Dc(z_0,r)$.
+
+\begin{lemma}[a lower bound on continua]\label{lem:continua}
+There is a constant $C_5\ge1$, depending only on $K$, with the following property. Let $\Psi$ be $K$-quasiregular and nonconstant in $\D(z_0,R)$ with $\cN(\D(z_0,R))\le p$ for an integer $p\ge1$, and let $Y\subset\Dc(z_0,\frac R4)$ be compact and connected with $\diam Y\ge\frac R8$. Then
+\[
+\max_Y|\Psi|\ge e^{-C_5p}\max_{\Dc(z_0,R/2)}|\Psi| .
+\]
+\end{lemma}
+
+\begin{proof}
+Scale to $z_0=0$, $R=1$, and let $\Psi=W\circ h$ with $h(0)=0$. By \eqref{eq:mori}, $h(\Dc(0,\frac12))\subset\Dc(0,\theta)$ with $\theta=1-32^{-K}$, and $Y'=h(Y)$ is a compact connected subset of $\Dc(0,\theta)$ that contains two points at distance at least $d_0:=128^{-K}$. Choose $\theta'\in[\frac{1+\theta}2,\frac{3+\theta}4]$ such that $W$ has no zeros on the circle $|\zeta|=\theta'$, and let $\zeta_1,\dots,\zeta_l$ be the zeros of $W$ in $\D(0,\theta')$; $l\le p$. Put $M'=M_W(\theta')$ and $M=M_W(\theta)$. By Lemma~\ref{lem:Jensen} with $a=\theta$ and with $\frac{3+\theta}4$ in place of $\theta$, $M'\le M_W(\frac{3+\theta}4)\le e^{Cp}M$.
+
+Let $B(\zeta)=\prod_{j=1}^l\theta'(\zeta-\zeta_j)/(\theta'^2-\bar\zeta_j\zeta)$ be the Blaschke product of $\D(0,\theta')$ with these zeros, and let $H=W/B$. Then $H$ has no zeros in $\D(0,\theta')$, and $|W|\le|H|\le M'$ there. The function $\log(M'/|H|)$ is harmonic and nonnegative in $\D(0,\theta')$, and it is at most $\log(M'/M)\le Cp$ at a point of $\Dc(0,\theta)$ where $|W|=M$. By Harnack's inequality it is at most $C'p$ on $\Dc(0,\theta)$, so $|H|\ge e^{-C'p}M$ there.
+
+Each factor of $B$ has modulus at least $\frac12|\zeta-\zeta_j|$ on $\D(0,\theta')$. Let $\operatorname{pr}$ be the orthogonal projection onto the line through the two points of $Y'$ at distance at least $d_0$. Then $\operatorname{pr}(Y')$ contains an interval $I$ of length $d_0$, and $|\zeta-\zeta_j|\ge|\operatorname{pr}(\zeta)-\operatorname{pr}(\zeta_j)|$. By Chebyshev's theorem a monic real polynomial of degree $l\ge1$ has maximum modulus at least $2(d_0/4)^l$ on $I$. So there is $\zeta\in Y'$ with $\prod_j|\zeta-\zeta_j|\ge(d_0/4)^l$; for $l=0$ this is trivial. Hence
+\[
+\max_Y|\Psi|\ge|W(\zeta)|=|H(\zeta)||B(\zeta)|\ge e^{-C'p}\Bigl(\frac{d_0}8\Bigr)^lM\ge e^{-C_5p}\max_{\Dc(0,1/2)}|\Psi| .\qedhere
+\]
+\end{proof}
+
+\subsection{Channels}\label{ss:channels}
+
+\begin{lemma}[key lemma]\label{lem:key}
+There is a constant $c_1\in(0,1]$, depending only on $K$, with the following property. Let $\Psi=u+iv$ be $K$-quasiregular and nonconstant in $\D(z_0,R)$, let $0<\rho\le r$ and $r+5\rho<R$, and let $\nu=\cN(\D(z_0,r))\ge1$. If $\cN(\D(z_0,r+5\rho))\le2\nu$, then
+\[
+\bigl|\{z:u(z)>0,\ r-\rho\le|z-z_0|\le r+\rho\}\bigr|\ge c_1\rho^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $A=\{r-\rho\le|z-z_0|\le r+\rho\}$ and $\Psi=W\circ h$, where $h$ maps $\D(z_0,R)$ onto $\D$. By Lemma~\ref{lem:val-growth}, $\nu<\infty$.
+
+\emph{Step 1: a generic level.} Let $y'\in\R$ with $n(\D(z_0,r),y')=\nu$. By Rouch\'e's theorem in small discs about the zeros of $W-iy'$ in $h(\D(z_0,r))$, for real $y$ close to $y'$ the function $W-iy$ has at least $\nu$, hence exactly $\nu$, zeros in $h(\D(z_0,r))$. The set of critical values of $W$ is countable, so we can choose such a $y$ for which $iy$ is not a critical value. Replacing $\Psi$ by $\Psi-iy$, which changes neither $u$ nor the valence, we may assume that $y=0$. Then all zeros of $W$ in $\D$ are simple, and $W$ has exactly $\nu$ zeros $\zeta_1,\dots,\zeta_\nu$ in $h(\D(z_0,r))$.
+
+\emph{Step 2: inverse branches.} For $1\le i\le\nu$ and $|\alpha|<\frac\pi2$ consider the curves $\gamma\colon[0,X]\to\D$ with $\gamma(0)=\zeta_i$, $W(\gamma(x))=xe^{i\alpha}$ and $W'(\gamma(x))\ne0$ for $x\in[0,X]$. For given $X$ there is at most one such curve, since $W$ is a local homeomorphism where $W'\ne0$, and there is one for small $X$. Let $X_i(\alpha)\in(0,\infty]$ be the supremum of these $X$, let $\gamma_i^\alpha\colon[0,X_i(\alpha))\to\D$ be the resulting curve, and put
+\[
+S_i=\{xe^{i\alpha}:|\alpha|<\tfrac\pi2,\ 0<x<X_i(\alpha)\},\qquad G_i(xe^{i\alpha})=\gamma_i^\alpha(x) .
+\]
+The set $S_i$ is open, $G_i$ is holomorphic, and $W\circ G_i=\mathrm{id}$. Indeed, let $x_1e^{i\alpha_1}\in S_i$. Then $W$ is injective on the compact arc $\gamma_i^{\alpha_1}([0,x_1])$ and locally injective at each of its points, hence injective on a neighbourhood of this arc. The inverse of $W$ on this neighbourhood is defined in a convex neighbourhood of the segment $[0,x_1e^{i\alpha_1}]$, and on the segments $[0,xe^{i\alpha}]$ contained in this convex set it gives the curves $\gamma_i^\alpha$. In particular, $G_i$ is injective.
+
+\emph{Step 3: disjointness.} If $G_i(\xi)=G_j(\xi')$, then $\xi=W(G_i(\xi))=\xi'=xe^{i\alpha}$ and $\gamma_i^\alpha(x)=\gamma_j^\alpha(x)$. By uniqueness of lifts, going back from $x$ to $0$, we get $\gamma_i^\alpha=\gamma_j^\alpha$ on $[0,x]$, so $\zeta_i=\zeta_j$ and $i=j$. Hence $G_1(S_1),\dots,G_\nu(S_\nu)$ are pairwise disjoint open sets. On them $\Re W>0$, so $h^{-1}(G_i(S_i))\subset\{u>0\}$.
+
+\emph{Step 4: almost all curves leave every compact set.} Let $\Theta$ be the set of $\alpha\in(-\frac\pi2,\frac\pi2)$ for which the ray $\{xe^{i\alpha}:x>0\}$ contains no critical value of $W$; its complement is countable. Let $\alpha\in\Theta$. Then $\gamma_i^\alpha(x)$ leaves every compact subset of $\D$ as $x\uparrow X_i(\alpha)$. Otherwise $\gamma_i^\alpha(x_k)\to\zeta_*\in\D$ for some sequence $x_k\uparrow X_i(\alpha)$. Then $X_i(\alpha)=\lim|W(\gamma_i^\alpha(x_k))|=|W(\zeta_*)|<\infty$ and $W(\zeta_*)=X_i(\alpha)e^{i\alpha}$, so $W'(\zeta_*)\ne0$. Hence $W$ is a homeomorphism of a neighbourhood of $\zeta_*$ onto a disc about $X_i(\alpha)e^{i\alpha}$, and $\gamma_i^\alpha$ can be continued beyond $X_i(\alpha)$ without meeting critical points, a contradiction.
+
+\emph{Step 5: logarithmic coordinates.} Put $\Sigma_i=\{x+i\alpha:|\alpha|<\frac\pi2,\ x<\log X_i(\alpha)\}$, an open set, and $\Phi_i=h^{-1}\circ G_i\circ\exp$ on $\Sigma_i$. By (Q3), $\Phi_i$ is $K$-quasiconformal; its image is contained in $\{u>0\}$, and
+\begin{equation}\label{eq:logcoord}
+|\Psi(\Phi_i(x+i\alpha))|=e^x .
+\end{equation}
+
+\emph{Step 6: a short piece of each curve.} Let $\alpha\in\Theta$ be such that $\Gamma(x)=\Phi_i(x+i\alpha)$ is locally absolutely continuous on $(-\infty,\log X_i(\alpha))$; by (Q3) this holds for almost every $\alpha$. As $x\to-\infty$, $\Gamma(x)$ tends to $h^{-1}(\zeta_i)\in\D(z_0,r)$, and as $x\uparrow\log X_i(\alpha)$ it leaves every compact subset of $\D(z_0,R)$. Let $x_1$ be the first $x$ with $|\Gamma(x)-z_0|=r$, and put $P=\Gamma(x_1)$. Since $\Dc(P,\rho)$ is a compact subset of $\D(z_0,R)$, there are a first $x_3>x_1$ with $|\Gamma(x_3)-P|=\rho$ and a first $x_2\in(x_1,x_3)$ with $|\Gamma(x_2)-P|=\frac\rho2$. The set $Y=\Gamma([x_1,x_2])$ is compact and connected, $Y\subset\Dc(P,\rho)$ and $\diam Y\ge\frac\rho2$. We apply Lemma~\ref{lem:continua} in $\D(P,4\rho)$ with $p=2\nu$. This is allowed, because $\D(P,4\rho)\subset\D(z_0,r+5\rho)$ and so $\cN(\D(P,4\rho))\le2\nu$. By \eqref{eq:logcoord}, $|\Psi|$ increases along $\Gamma$, so $\max_Y|\Psi|=e^{x_2}$, and we get
+\[
+e^{x_2}=\max_Y|\Psi|\ge e^{-2C_5\nu}\max_{\Dc(P,2\rho)}|\Psi|\ge e^{-2C_5\nu}|\Psi(\Gamma(x_3))|=e^{-2C_5\nu}e^{x_3} .
+\]
+So $0<x_3-x_2\le2C_5\nu$. On $[x_2,x_3]$ the curve $\Gamma$ stays in $\Dc(P,\rho)\subset A$, and its length is at least $\frac\rho2$. By the Cauchy--Schwarz inequality,
+\begin{equation}\label{eq:lengtharea}
+\frac{\rho^2}4\le\Bigl(\int_{x_2}^{x_3}|\Gamma'(x)|\,dx\Bigr)^2\le2C_5\nu\int_{\{x:\Phi_i(x+i\alpha)\in A\}}|\partial_x\Phi_i(x+i\alpha)|^2\,dx .
+\end{equation}
+
+\emph{Step 7: areas.} The right-hand side of \eqref{eq:lengtharea} does not contain $x_1$, $x_2$, $x_3$. We integrate it over $\alpha\in(-\frac\pi2,\frac\pi2)$ and use (Q3):
+\[
+\frac{\pi\rho^2}4\le2C_5\nu\,K\int_{\Phi_i^{-1}(A)}J_{\Phi_i}\,dA\le2C_5K\nu\,\bigl|A\cap\Phi_i(\Sigma_i)\bigr| .
+\]
+So each of the $\nu$ pairwise disjoint sets $\Phi_i(\Sigma_i)\subset\{u>0\}$ has measure at least $\pi\rho^2/(8C_5K\nu)$ in $A$. The sum of these numbers is $c_1\rho^2$ with $c_1=\pi/(8C_5K)$.
+\end{proof}
+
+The number $\nu$ of channels cancels: there are $\nu$ channels, and each has area at least $c\rho^2/\nu$ in the annulus.
+
+\subsection{Iteration and end of the proof}\label{ss:iteration}
+
+\begin{lemma}\label{lem:iteration}
+There is a constant $c_2\in(0,1)$, depending only on $K$, with the following property. Let $\Psi=u+iv$ be $K$-quasiregular and nonconstant in $\D(z_0,R)$, let $0<l\le r$, $r+l<R$ and $\cN(\D(z_0,r))\ge1$, and put $\sa=|\{u>0\}\cap\D(z_0,r+l)|$. Then $\sa>0$ and
+\[
+\cN(\D(z_0,r+l))\ge2^{c_2l^2/\sa-1}\,\cN(\D(z_0,r)) .
+\]
+\end{lemma}
+
+\begin{proof}
+The function $u=\Re W\circ h$ has a zero in $\D(z_0,r)$, and $\Re W$ is harmonic and nonconstant. So $u$ takes positive values in $\D(z_0,r)$, and $\sa>0$. Put $C_6=20/c_1$, $\rho=C_6\sa/l$ and $c_2=1/(20C_6)$, so that $c_2l^2/\sa=l/(20\rho)$. If $\rho>\frac l{20}$, then $c_2l^2/\sa<1$, and the claim follows from the monotonicity of $\cN$.
+
+Let $\rho\le\frac l{20}$, $m=\lfloor l/(5\rho)\rfloor\ge4$ and $r_k=r+5k\rho$ for $0\le k\le m$; then $r_m\le r+l$. The annuli $A_k=\{r_k-\rho\le|z-z_0|\le r_k+\rho\}$, $0\le k\le m-1$, are pairwise disjoint and contained in $\D(z_0,r+l)$. For these $k$ we have $\rho\le r_k$, $r_k+5\rho=r_{k+1}<R$ and $\cN(\D(z_0,r_k))\ge1$. So Lemma~\ref{lem:key} gives $|\{u>0\}\cap A_k|\ge c_1\rho^2$ for every $k\le m-1$ with $\cN(\D(z_0,r_{k+1}))\le2\cN(\D(z_0,r_k))$. So there are at most $\sa/(c_1\rho^2)=l/(20\rho)$ such $k$. Since $m\ge\frac l{5\rho}-1\ge\frac l{10\rho}$, for at least $\frac l{20\rho}$ of the indices $k\le m-1$ the valence more than doubles between $r_k$ and $r_{k+1}$. By monotonicity, $\cN(\D(z_0,r+l))\ge2^{l/(20\rho)}\cN(\D(z_0,r))$.
+\end{proof}
+
+\begin{proof}[Second proof of Theorem~\textup{\ref{thm:B}}]
+By \eqref{eq:PsiK}, $\Psi=u+iv$ is $2$-quasiregular in $\D$, and it is not constant because $u(0)=0$ and $u\not\equiv0$. We use the lemmas of this section with $K=2$. Let $\sa$ be the measure of $\{|z|<\frac14,\ F>0\}=\{|z|<\frac14,\ u>0\}$. Since $u(0)=0$, $\cN(\D(0,\frac18))\ge1$. Lemma~\ref{lem:iteration} with $z_0=0$ and $r=l=\frac18$ gives
+\[
+\cN(\D(0,\tfrac14))\ge2^{c_2/(64\sa)-1} .
+\]
+Lemma~\ref{lem:val-growth} with $z_0=0$, $R=\frac34$ and $\tau=\frac16$ gives $\cN(\D(0,\frac14))\le\cN(\D(0,\frac58))\le C(1+\beta_u)$, where $\beta_u=\log(M_u(\frac34)/M_u(\frac18))$. Hence $\frac{c_2}{64\sa}\le1+\log_2\bigl(C(1+\beta_u)\bigr)\le C\log(3+\beta_u)$. By \eqref{eq:betau} this is \eqref{eq:thmB}.
+\end{proof}
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+
+\bibitem[Ahl]{Ahl}
+L.~V.~Ahlfors, \emph{Lectures on quasiconformal mappings}, 2nd ed., University Lecture Series 38, American Mathematical Society, Providence, RI, 2006, \href{https://doi.org/10.1090/ulect/038}{doi:10.1090/ulect/038}.
+
+\bibitem[As]{As}
+K.~Astala, \emph{Area distortion of quasiconformal mappings}, Acta Math. \textbf{173} (1994), no.~1, 37--60, \href{https://doi.org/10.1007/BF02392568}{doi:10.1007/BF02392568}.
+
+\bibitem[AIM]{AIM}
+K.~Astala, T.~Iwaniec and G.~Martin, \emph{Elliptic partial differential equations and quasiconformal mappings in the plane}, Princeton Mathematical Series 48, Princeton University Press, Princeton, NJ, 2009, \href{https://doi.org/10.1515/9781400830114}{doi:10.1515/9781400830114}.
+
+\bibitem[Be]{Be}
+L.~Bers, \emph{An outline of the theory of pseudoanalytic functions}, Bull. Amer. Math. Soc. \textbf{62} (1956), no.~4, 291--331, \href{https://doi.org/10.1090/S0002-9904-1956-10037-2}{doi:10.1090/S0002-9904-1956-10037-2}.
+
+\bibitem[Br]{Br}
+J.~Br\"uning, \emph{\"Uber {K}noten von {E}igenfunktionen des {L}aplace--{B}eltrami-{O}perators}, Math. Z. \textbf{158} (1978), no.~1, 15--21, \href{https://doi.org/10.1007/BF01214561}{doi:10.1007/BF01214561}.
+
+\bibitem[DF]{DF}
+H.~Donnelly and C.~Fefferman, \emph{Nodal sets of eigenfunctions on {R}iemannian manifolds}, Invent. Math. \textbf{93} (1988), no.~1, 161--183, \href{https://doi.org/10.1007/BF01393691}{doi:10.1007/BF01393691}.
+
+\bibitem[DKW]{DKW}
+B.~Davey, C.~Kenig and J.-N.~Wang, \emph{The {L}andis conjecture for variable coefficient second-order elliptic {PDE}s}, Trans. Amer. Math. Soc. \textbf{369} (2017), no.~11, 8209--8237, \href{https://doi.org/10.1090/tran/7073}{doi:10.1090/tran/7073}.
+
+\bibitem[Gr]{Gr}
+W.~Gross, \emph{\"Uber die {S}ingularit\"aten analytischer {F}unktionen}, Monatsh. Math. Phys. \textbf{29} (1918), no.~1, 3--47, \href{https://doi.org/10.1007/BF01700480}{doi:10.1007/\allowbreak BF01700480}.
+
+\bibitem[Ha]{Ha}
+W.~K.~Hayman, \emph{Multivalent functions}, 2nd ed., Cambridge Tracts in Mathematics 110, Cambridge University Press, Cambridge, 1994, \href{https://doi.org/10.1017/CBO9780511526268}{doi:10.1017/CBO9780511526268}.
+
+\bibitem[Iv]{Iv}
+Curated by Paata Ivanisvili, \emph{Logarithmic sign asymmetry of spherical harmonics at the wavelength scale}, companion paper, 2026, in this repository (\texttt{paper/quasisymmetry-scale}).
+
+\bibitem[JN]{JN}
+D.~Jakobson and N.~Nadirashvili, \emph{Quasi-symmetry of ${L}^p$ norms of eigenfunctions}, Comm. Anal. Geom. \textbf{10} (2002), no.~2, 397--408, \href{https://doi.org/10.4310/CAG.2002.v10.n2.a7}{doi:10.4310/CAG.2002.v10.n2.a7}.
+
+\bibitem[KSW]{KSW}
+C.~Kenig, L.~Silvestre and J.-N.~Wang, \emph{On {L}andis' conjecture in the plane}, Comm. Partial Differential Equations \textbf{40} (2015), no.~4, 766--789, \href{https://doi.org/10.1080/03605302.2014.978015}{doi:10.1080/03605302.2014.978015}; arXiv:1404.2496.
+
+\bibitem[KX]{KX}
+I.~Kukavica and Q.~Xu, \emph{The sharp logarithmic loss in vanishing order for real planar {S}chr\"odinger equations}, preprint, 2026, arXiv:2611.33801.
+
+\bibitem[LM]{LM}
+A.~Logunov and E.~Malinnikova, \emph{Review of {Y}au's conjecture on zero sets of {L}aplace eigenfunctions}, Current Developments in Mathematics 2018, International Press, 179--212, \href{https://doi.org/10.4310/CDM.2018.v2018.n1.a4}{doi:10.4310/CDM.2018.v2018.n1.a4}; arXiv:1908.01639.
+
+\bibitem[LMNN]{LMNN}
+A.~Logunov, E.~Malinnikova, N.~Nadirashvili and F.~Nazarov, \emph{The {L}andis conjecture on exponential decay}, Invent. Math. \textbf{241} (2025), no.~2, 465--508, \href{https://doi.org/10.1007/s00222-025-01340-1}{doi:10.1007/s00222-025-01340-1}; arXiv:2007.07034.
+
+\bibitem[Ma]{Ma}
+D.~Mangoubi, \emph{Local asymmetry and the inner radius of nodal domains}, Comm. Partial Differential Equations \textbf{33} (2008), no.~9, 1611--1621, \href{https://doi.org/10.1080/03605300802038577}{doi:10.1080/03605300802038577}.
+
+\bibitem[MW]{MW}
+S.~Muirhead and I.~Wigman, \emph{Sign-balance of random {L}aplace eigenfunctions}, preprint, 2026, arXiv:2604.22567v2.
+
+\bibitem[Na]{Na}
+N.~Nadirashvili, \emph{Metric properties of eigenfunctions of the {L}aplace operator on manifolds}, Ann. Inst. Fourier (Grenoble) \textbf{41} (1991), no.~1, 259--265, \href{https://doi.org/10.5802/aif.1256}{doi:10.5802/aif.1256}.
+
+\bibitem[NPS]{NPS}
+F.~Nazarov, L.~Polterovich and M.~Sodin, \emph{Sign and area in nodal geometry of {L}aplace eigenfunctions}, Amer. J. Math. \textbf{127} (2005), no.~4, 879--910, \href{https://doi.org/10.1353/ajm.2005.0030}{doi:10.1353/ajm.2005.0030}; arXiv:math/0402412v2 (the numbers of theorems, sections, formulas and pages cited in this paper refer to this version).
+
+\bibitem[NS]{NS}
+F.~Nazarov and M.~Sodin, \emph{Coarse equidistribution of the argument of entire functions of finite order}, Mat. Fiz. Anal. Geom. \textbf{11} (2004), no.~4, 492--506; arXiv:math/0410341.
+
+\bibitem[Ve]{Ve}
+I.~N.~Vekua, \emph{Generalized analytic functions}, Pergamon Press, London, 1962.
+
+\bibitem[Wa]{Wa}
+Z.~Wang, \emph{Sharp lower bounds for the volumes of nodal and positivity sets of harmonic functions}, preprint, 2026, arXiv:2609.11444v2.
+
+\end{thebibliography}
+
+\end{document}

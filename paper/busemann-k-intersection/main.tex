@@ -1,0 +1,947 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Busemann's inequality for k-intersection bodies},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{innerthm}{Theorem}
+\newenvironment{lthm}[1]{\renewcommand\theinnerthm{#1}\innerthm}{\endinnerthm}
+\newtheorem{innerprop}{Proposition}
+\newenvironment{lprop}[1]{\renewcommand\theinnerprop{#1}\innerprop}{\endinnerprop}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ph}{\varphi}
+\newcommand{\sph}{S^{n-1}}
+\newcommand{\one}{\mathbf{1}}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\GL}{GL}
+
+\begin{document}
+
+\title[Busemann's inequality for $k$-intersection bodies]{Busemann's inequality for $k$-intersection bodies}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 52A40; Secondary 42B10, 52A30, 52A38, 26D15}
+\keywords{Busemann intersection inequality, $k$-intersection body, star body, Fourier transform of homogeneous functions, Riesz rearrangement inequality, Hardy--Littlewood--Sobolev inequality, dual quermassintegrals}
+
+\begin{abstract}
+The $k$-intersection body $I_kK$ of an origin-symmetric star body $K\subset\R^n$ is the origin-symmetric star body, if there is one, whose section by every $k$-dimensional subspace $H$ has the same volume as the section of $K$ by $H^\perp$. Koldobsky, Paouris and Zymonopoulou asked whether, for given volume of $K$, the volume of $I_kK$ is largest when $K$ is a ball; for $k=1$ this is Busemann's intersection inequality. We give an affirmative answer for all origin-symmetric star bodies when $k<n/2$ and $k$ divides $n$, and we show that only centred ellipsoids are extremal. When $k>n/2$ and $n-k$ divides $n$, the reversed inequality holds. A version for several bodies gives, for every $k<n/2$, sharp upper bounds for certain dual quermassintegrals of $I_kK$. For all $k<n/2$ the inequality holds for the volume radii up to a factor $1+O((\log n/n)^{2/3})$, uniformly in $k$ and $K$. If $n=2N$, the sharp inequality with its equality cases holds for all $k<N$ and all bodies that are invariant under a group of pairs of orthogonal maps of $\R^N$ whose two projections act transitively on the unit sphere. For the proof we write the volume of $I_kK$, when $k$ divides $n$, as a superposition of multilinear integrals of indicator functions of dilates of $K$, to which rearrangement inequalities apply. For even $n$ we reduce the remaining cases to a sharp affine invariant inequality for functions on $\R^{n/2}$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The problem}\label{ss:problem}
+A \emph{star body} in $\R^n$ is a compact set of the form
+\[
+K=\{0\}\cup\bigl\{x\in\R^n\setminus\{0\}:\ |x|\le\rho_K(x/|x|)\bigr\},
+\]
+where the \emph{radial function} $\rho_K$ is positive and continuous on the unit sphere $\sph$. The body $K$ is origin-symmetric if $\rho_K$ is even. We put $\|x\|_K=|x|/\rho_K(x/|x|)$ for $x\ne0$ and $\|0\|_K=0$, so that $K=\{x:\|x\|_K\le1\}$. We write $|A|$ for the volume of a set $A$ in its own dimension, $B_2^n$ for the Euclidean unit ball, $\kappa_n=|B_2^n|$, and $B_K$ for the ball with centre at the origin and $|B_K|=|K|$. A \emph{centred ellipsoid} is an image of $B_2^n$ under an invertible linear map.
+
+The intersection body $IK$ of $K$, introduced by Lutwak \cite{Lut88}, is the star body with $\rho_{IK}(\theta)=|K\cap\theta^\perp|$ for $\theta\in\sph$. Busemann's intersection inequality states that
+\begin{equation}\label{eq:Bus}
+|IK|\le\frac{\kappa_{n-1}^n}{\kappa_n^{n-2}}\,|K|^{n-1}\qquad(n\ge3),
+\end{equation}
+with equality if and only if $K$ is a centred ellipsoid; see Busemann \cite{Bus53} for convex bodies, Petty \cite{Pet61} for star bodies, and \cite[Corollary~9.4.5]{Gar06}. So, for given volume of $K$, the volume of $IK$ is largest when $K$ is a ball.
+
+Koldobsky \cite{Kol99,Kol00} introduced the following generalization. Let $1\le k\le n-1$ be an integer and let $K,L$ be origin-symmetric star bodies in $\R^n$. Then $L$ is the \emph{$k$-intersection body} of $K$, written $L=I_kK$, if
+\begin{equation}\label{eq:def}
+|L\cap H|=|K\cap H^\perp|\qquad\text{for every $k$-dimensional subspace }H\subset\R^n .
+\end{equation}
+For $k=1$ this means $L=\frac12IK$. For $k>1$ a given body $K$ need not have a $k$-intersection body, but if it has one, it is unique (Lemma~\ref{lem:kint}). Koldobsky, Paouris and Zymonopoulou \cite[Section~6, Question~3]{KPZ11} asked whether
+\begin{equation}\label{eq:conj}
+|I_kK|\le|I_kB_K|
+\end{equation}
+for every origin-symmetric star body $K$ for which $I_kK$ exists. For $k=1$ this is \eqref{eq:Bus}, and for $k=n/2$ there is always equality, by Parseval's formula. The question is printed in \cite{KPZ11} for all $1\le k\le n-1$. However, \eqref{eq:def} says that $K$ is the $(n-k)$-intersection body of $L$. So for $k>n/2$ one has to expect the reversed inequality, as Yaskin \cite{Yas24} pointed out, and by Theorem~\ref{thm:1}(b) below the answer to the question is negative when $k>n/2$ and $n-k$ divides $n$; for $k=n-1$ this is Busemann's inequality for the body $I_kK$. The restriction $k<n/2$ in the later formulations of the problem \cite{Yas24,ANRY23} is therefore needed. In the survey \cite[Section~4]{ANRY23} the inequality \eqref{eq:conj} is stated as a conjecture.
+
+Inequality \eqref{eq:conj} can also be written as $|I_kK|^k\le C_{n,k}|K|^{n-k}$ with $C_{n,k}=\kappa_n^{2k-n}\kappa_{n-k}^n\kappa_k^{-n}$. It is invariant under invertible linear maps (Lemma~\ref{lem:linear}); in particular, it is an equality for all centred ellipsoids.
+
+\subsection{Results}\label{ss:results}
+Our first theorem settles the question when $k$ divides $n$.
+
+\begin{lthm}{1}\label{thm:1}
+Let $1\le k\le n-1$ be an integer and let $K\subset\R^n$ be an origin-symmetric star body for which $I_kK$ exists.
+\begin{enumerate}
+\item[(a)] If $k$ divides $n$ and $k<n/2$, then $|I_kK|\le|I_kB_K|$.
+\item[(b)] If $n-k$ divides $n$ and $k>n/2$, then $|I_kK|\ge|I_kB_K|$.
+\end{enumerate}
+In both cases equality holds if and only if $K$ is a centred ellipsoid.
+\end{lthm}
+
+For $k=1$, part (a) is Busemann's inequality. For $k=2$ it covers all even $n\ge6$, and for $k=3$ the dimensions $n=9,12,15,\dots$. Neither $K$ nor $I_kK$ is assumed to be convex. Part (b) shows that the answer to the question of \cite{KPZ11} is negative when $k>n/2$ and $n-k$ divides $n$: take a body $L$ that is not an ellipsoid and for which $K=I_{n-k}L$ exists (see Remark~\ref{rem:covered}(ii)); then $I_kK=L$ and $|I_kK|>|I_kB_K|$.
+
+\begin{remark}[Which bodies are covered]\label{rem:covered}
+(i) Let $K$ be an origin-symmetric convex body with $C^\infty$ boundary, and put $A_\xi(t)=|K\cap\{x:x\cdot\xi=t\}|$ for $\xi\in\sph$. In the notation of Section~\ref{s:prelim}, the formula of Gardner, Koldobsky and Schlumprecht \cite[Theorem~1]{GKS99} says that
+\[
+\tfrac2{n-2}\,T_2\rho_K^{\,n-2}(\xi)=\frac1{\pi^2}\int_0^\infty\frac{A_\xi(0)-A_\xi(t)}{t^2}\,dt\quad(n\ge3),\qquad
+\tfrac3{n-3}\,T_3\rho_K^{\,n-3}(\xi)=-\frac3{8\pi^2}\,A_\xi''(0)\quad(n\ge4).
+\]
+If these expressions are positive for all $\xi$, then they are equal to $\rho_{I_2K}(\xi)^2$ and $\rho_{I_3K}(\xi)^3$ by Lemma~\ref{lem:kint}(b). By the Brunn--Minkowski inequality $A_\xi(t)\le A_\xi(0)$, so the first expression is positive. If the boundary of $K$ has positive curvature, then there is $c>0$ such that $\frac12(x+x')+c|x-x'|^2B_2^n\subset K$ for all $x,x'\in K$; applying this to points of the sections of $K$ by $\{x\cdot\xi=\pm t\}$ and using the Brunn--Minkowski inequality in $\xi^\perp$, we get $A_\xi(0)-A_\xi(t)\ge c't^2$ for small $t$, so $A_\xi''(0)<0$. Hence $I_2K$ exists for every origin-symmetric convex body $K$ with $C^\infty$ boundary, and so does $I_3K$ if the boundary has positive curvature.
+
+(ii) For every $k$, $I_kK$ exists for ellipsoids $K$ (Lemma~\ref{lem:linear}), and by \eqref{eq:def} and polar coordinates it exists for $K$ with $\rho_K^{n-k}=\rho_{K_1}^{n-k}+\rho_{K_2}^{n-k}$ if it exists for $K_1$ and $K_2$. It also exists if $\rho_K\in C^\infty(\sph)$ is sufficiently close to $1$ in $C^m(\sph)$ for some $m>k$ (Remark~\ref{rem:open}).
+\end{remark}
+
+Let $\sigma$ be the rotation invariant probability measure on $\sph$. Theorem~\ref{thm:1}(a) is a special case of the following inequality for several bodies.
+
+\begin{lthm}{2}\label{thm:2}
+Let $l\ge3$, let $k_1,\dots,k_l\ge1$ be integers with $k_1+\dots+k_l=n$, and let $K_1,\dots,K_l\subset\R^n$ be origin-symmetric star bodies for which $L_i=I_{k_i}K_i$ exists, $i=1,\dots,l$. Then
+\begin{equation}\label{eq:thm2}
+\int_{\sph}\prod_{i=1}^l\rho_{L_i}^{k_i}\,d\sigma\ \le\ \int_{\sph}\prod_{i=1}^l\rho_{I_{k_i}B_{K_i}}^{k_i}\,d\sigma ,
+\end{equation}
+with equality if and only if $K_1,\dots,K_l$ are dilates of one centred ellipsoid.
+\end{lthm}
+
+If we take one of the bodies to be an ellipsoid, we get a sharp inequality for every $k<n/2$.
+
+\begin{corollary}\label{cor:dual}
+Let $1\le k<n/2$ be an integer, let $K\subset\R^n$ be an origin-symmetric star body for which $L=I_kK$ exists, let $j\ge2$ be an integer with $jk<n$, and let $E$ be a centred ellipsoid. Then
+\[
+\int_{\sph}\rho_L^{\,jk}\,\rho_E^{\,n-jk}\,d\sigma\ \le\ \int_{\sph}\rho_{I_kB_K}^{\,jk}\,\rho_{B_E}^{\,n-jk}\,d\sigma ,
+\]
+with equality if and only if $K$ is a dilate of the polar ellipsoid of $E$.
+\end{corollary}
+
+For $E=B_2^n$ this is an upper bound for the dual quermassintegral $\int_{\sph}\rho_L^{\,jk}\,d\sigma$, which is proportional to the mean volume of the sections of $L=I_kK$ by $jk$-dimensional subspaces; equality holds only for balls. If $k$ divides $n$, then the corollary also follows from Theorem~\ref{thm:1} and H\"older's inequality (Remark~\ref{rem:hoelder}). Its content is the case where $k$ does not divide $n$.
+
+For all $k<n/2$ the inequality \eqref{eq:conj} holds asymptotically.
+
+\begin{lthm}{3}\label{thm:3}
+There are absolute constants $C,C'$ such that for all $n\ge3$, all integers $1\le k<n/2$ and all origin-symmetric star bodies $K\subset\R^n$ for which $I_kK$ exists,
+\begin{equation}\label{eq:thm3}
+\Bigl(\frac{|I_kK|}{|I_kB_K|}\Bigr)^{1/n}\le\exp\Bigl(\min\Bigl\{\frac{3k^2}{n^2},\,\frac{C\log n}{k}\Bigr\}\Bigr)\le1+C'\Bigl(\frac{\log n}{n}\Bigr)^{2/3}.
+\end{equation}
+\end{lthm}
+
+Two bounds for the left side of \eqref{eq:thm3} were known: $c\min\{\log n,k\log k\}$ if $k\ge2$ and $I_kK$ is convex \cite[Theorem~1.3]{KPZ11}, and $\sqrt{n/(2k)}$ in general \cite[Theorem~3 and the remark after it]{Yas24}. The authors of \cite{KPZ11} ask before their Question~3 whether the convexity of $I_kK$ is needed for a bound of this kind; it is not. Neither of the two known bounds is $1+o(1)$ uniformly in $1\le k<n/2$. However, if $n/2-k\le2C\log n$, then $\sqrt{n/(2k)}\le\exp\bigl(\frac{n/2-k}{2k}\bigr)$ is at least as good as the second bound in \eqref{eq:thm3}. Note also that $|I_kK|\le e^{3k^2/n}|I_kB_K|$ by \eqref{eq:thm3}, so for $k=o(\sqrt n)$ the inequality \eqref{eq:conj} holds for the volumes themselves up to a factor $1+o(1)$.
+
+In even dimensions we prove the sharp inequality for all $k<n/2$ under a symmetry assumption.
+
+\begin{lthm}{4}\label{thm:4}
+Let $n=2N$, $\R^n=\R^N\times\R^N$, and let $1\le k<N$ be an integer. Let $G$ be a subgroup of $O(N)\times O(N)$ whose images under the two projections to $O(N)$ both act transitively on $S^{N-1}$. Let $K\subset\R^n$ be an origin-symmetric star body such that $gK=K$ for all $g\in G$ and such that $I_kK$ exists. Then $|I_kK|\le|I_kB_K|$, with equality if and only if $K$ is a centred ellipsoid.
+\end{lthm}
+
+By linear invariance the same is true for linear images of such bodies. The theorem applies to the following classes.
+\begin{enumerate}
+\item[(i)] $\|(y,z)\|_K$ depends only on $|y|$ and $|z|$. Here $G=O(N)\times O(N)$.
+\item[(ii)] $\|(y,z)\|_K$ depends only on $|y|$, $|z|$ and $y\cdot z$. Here $G=\{(g,g):g\in O(N)\}$.
+\item[(iii)] $N=4$, $\R^8=\HH^2$, where $\HH$ is the space of quaternions, and $Kq=K$ for every unit quaternion $q$. Here $G=\{(R_q,R_q):|q|=1\}$, where $R_qy=yq$ is an orthogonal map of $\HH$. If $|y|=|y'|=1$ and $q=y^{-1}y'$, then $R_qy=y'$, so both projections of $G$ are transitive on $S^3$.
+\item[(iv)] $N=2m$, $\R^n=\C^m\times\C^m$, and $K$ is invariant under $(y,z)\mapsto(Uy,Uz)$ for all unitary $U$.
+\end{enumerate}
+The pair $(n,k)=(8,3)$, for which class (iii) is available, is the first pair with even $n$ and $k<n/2$ that is not covered by Theorem~\ref{thm:1}. By Remark~\ref{rem:covered}(ii) each class contains many bodies for which $I_kK$ exists; in class (i), $I_kK$ exists for every $K$ and every $k<N$, and in class (iii), $I_3K$ exists for every $K$ (Remark~\ref{rem:positive}).
+
+The remaining cases are discussed in Section~\ref{s:remaining}. For even $n=2N$ we show that \eqref{eq:conj} follows from a sharp affine invariant inequality for functions on $\R^N$, which is stronger than Lieb's sharp Hardy--Littlewood--Sobolev inequality (Proposition~\ref{prop:5}). A by-product is a sharp inequality for the Fourier transforms of indicator functions (Corollary~\ref{cor:Fmean}), which was known for convex bodies and exponents at most $1$ \cite{LMZ26}. The first open case of \eqref{eq:conj} is $n=5$, $k=2$; the first open case in even dimensions is $n=8$, $k=3$.
+
+\subsection{The method}\label{ss:method}
+Let $L=I_kK$ and $F=\|\cdot\|_K^{-n+k}$. By a theorem of Koldobsky \cite[Theorem~4.6]{Kol05}, $\rho_L^k$ is a constant multiple of the Fourier transform $\widehat F$ on $\sph$. Suppose that $n=lk$ with an integer $l\ge3$. Then $n|L|=\int_{\sph}\rho_L^{\,lk}\,d\theta$ is a multiple of $\int_{\sph}\widehat F^{\,l}\,d\theta$; this is where the divisibility is used. Parseval's formula transforms the last integral into
+\[
+\int_{\sph}F\cdot(\underbrace{F*\dots*F}_{l-1})\,d\theta .
+\]
+The convolution converges absolutely away from the origin, because $jk<n$ for $j<l$. The function $F$ is a superposition, with positive weights, of the indicator functions of the dilates $sK$, $s>0$. In this way we get the formula (see \eqref{eq:mainformula})
+\begin{equation}\label{eq:method}
+|I_kK|=\frac{k^l}n\int_{(0,\infty)^{l-1}}\int_{(\R^n)^{l-1}}\one_K(x_2+\dots+x_l)\prod_{i=2}^l\one_{s_iK}(x_i)\,dx_2\cdots dx_l\;\frac{ds_2}{s_2^{\,n-k+1}}\cdots\frac{ds_l}{s_l^{\,n-k+1}} .
+\end{equation}
+The inner integrals do not decrease when $K$ is replaced by $B_K$, by the inequality of Brascamp, Lieb and Luttinger \cite{BLL74}. The equality cases follow from Burchard's theorem \cite{Bur96} on Riesz's inequality; we also give an elementary proof that uses only Riesz's inequality (Section~\ref{ss:elementary}).
+
+When $n/k$ is not an integer, we have no multilinear formula with a positive kernel for $|L|$. The first bound in Theorem~\ref{thm:3} is obtained by complex interpolation between the exponents $n/m$ with even $m$, where the multilinear formula gives the sharp constants. The second one follows from the sharp Hausdorff--Young inequality of Beckner \cite{Bec75}. The proof of Theorem~\ref{thm:4} is based on a bilinear identity for homogeneous functions on $\R^N\times\R^N$, the Cauchy--Schwarz inequality and Lieb's sharp Hardy--Littlewood--Sobolev inequality \cite{Lie83}.
+
+\subsection{Earlier results}\label{ss:earlier}
+Yaskin \cite[Theorem~5]{Yas24} proved \eqref{eq:conj} for $k<n/2$ when $K$ is sufficiently close to the Euclidean ball in the Banach--Mazur distance, with equality only for centred ellipsoids; his result includes real parameters in place of $k$ (compare Remark~\ref{rem:real}). The survey \cite[Section~4]{ANRY23} presents this argument among other problems about bodies close to the ball.
+
+For $k\ge2$ and without the assumption that $K$ is close to a ball, \eqref{eq:conj} was known for two classes of bodies. Let $m\ge3$ and let $K\subset\C^m=\R^{2m}$ be a star body that is invariant under multiplication by complex numbers of modulus~$1$. Then $I_2K$ is invariant too, by uniqueness, so $\pi\rho_{I_2K}(\theta)^2$ is the volume of the section of $K$ by the complex hyperplane orthogonal to $\theta$. Hence Theorem~\ref{thm:1}(a) with $(n,k)=(2m,2)$ for such bodies is the complex Busemann intersection inequality of Saroglou and Wannerer \cite[Theorem~1.3 and Remark~1.2]{SW25}. In the same way their quaternionic inequality gives the case $(n,k)=(4m,4)$ for star bodies in $\HH^m$ that are invariant under multiplication by unit quaternions.
+
+For $0<q<1$ the bodies with radial functions $\rho(\theta)=(\int_K|x\cdot\theta|^{-q}\,dx)^{1/q}$ are the analogue of $I_kK$ with $q$ in place of $k$. Adamczak, Paouris, Pivovarov and Simanjuntak \cite[Theorem~2.3]{APPS24} proved that their volume, for given $|K|$, is largest for balls if $n/q$ is an integer. The integrality is used there, as here, to write the volume as a multilinear integral. For $q\ge1$ the kernel $|x\cdot\theta|^{-q}$ is not locally integrable, and integers $k\ge2$ are not treated in \cite{APPS24}. See also Remark~\ref{rem:small}.
+
+Haddad and Ludwig \cite{HL25} proved affine Hardy--Littlewood--Sobolev inequalities. They used Riesz's inequality for kernels whose superlevel sets are dilates of one body, together with Burchard's theorem. Our use of rearrangements is of the same kind, and in Section~\ref{s:remaining} we use their argument directly. For $k=1$, the idea of expressing the volume of the intersection body by multilinear integrals goes back to Busemann \cite{Bus53}.
+
+Busemann and Straus \cite{BS60} and Grinberg \cite{Gri91} extended \eqref{eq:Bus} in another direction. For a convex body $K$ and $1\le m\le n-1$ they bound the mean value of $|K\cap E|^n$ over all $m$-dimensional subspaces $E$ by $\kappa_m^n\kappa_n^{-m}|K|^m$; see also \cite[(4)]{SW25}. For $m=n-k$ this is an estimate for the mean value of $|I_kK\cap H|^n$ over all $k$-dimensional subspaces $H$. For $k\ge2$ it does not imply \eqref{eq:conj}.
+
+Apart from these results we do not know of earlier proofs of \eqref{eq:conj} for integers $k\ge2$ without the assumption that $K$ is close to a ball.
+
+\subsection{Organization}
+Section~\ref{s:prelim} contains the facts about homogeneous functions and $k$-intersection bodies that we need. In Section~\ref{s:multi} we prove a sharp multilinear inequality for functions on the sphere (Theorem~\ref{thm:multi}), and in Section~\ref{s:proofs12} we deduce Theorems~\ref{thm:1} and~\ref{thm:2} and Corollary~\ref{cor:dual}. Theorems~\ref{thm:3} and~\ref{thm:4} are proved in Sections~\ref{s:asymptotic} and~\ref{s:even}, which can be read independently of each other. Section~\ref{s:remaining} is about the remaining cases.
+
+\section{Homogeneous functions and \texorpdfstring{$k$}{k}-intersection bodies}\label{s:prelim}
+
+\subsection{Notation}\label{ss:notation}
+Let $n\ge1$, let $d\theta$ be the surface measure on $\sph$ (the counting measure if $n=1$), and let $|\sph|=n\kappa_n$ be its total mass, so that $d\sigma=|\sph|^{-1}d\theta$. For a function $f$ on $\sph$, $\|f\|_q$ is the norm in $L^q(\sigma)$; norms of functions on $\R^n$ are written $\|\cdot\|_{L^q(\R^n)}$. For a star body $K$, polar coordinates give
+\begin{equation}\label{eq:vol}
+|K|=\kappa_n\int_{\sph}\rho_K^{\,n}\,d\sigma .
+\end{equation}
+The Fourier transform is $\widehat F(\xi)=\int_{\R^n}F(x)e^{-2\pi ix\cdot\xi}\,dx$, extended to tempered distributions. The letters $c,C$ denote positive constants that may change from line to line.
+
+For a continuous function $f$ on $\sph$ and a complex number $z$ with $0<\re z<n$ let
+\[
+f_{[z]}(x)=|x|^{-n+z}f(x/|x|),\qquad x\in\R^n\setminus\{0\}.
+\]
+This function is homogeneous of degree $-n+z$ and locally integrable, and it defines a tempered distribution. For example, $\|\cdot\|_K^{-n+k}=(\rho_K^{\,n-k})_{[k]}$.
+
+\subsection{The Fourier transform of homogeneous functions}
+
+\begin{lemma}\label{lem:FT}
+Let $0<\re z<n$.
+\begin{enumerate}
+\item[(a)] Let $G$ be an even Schwartz function on $\R^n$ and let $f(\theta)=\int_0^\infty G(r\theta)r^{n-z-1}\,dr$, $\theta\in\sph$. Then the Fourier transform of $f_{[z]}$ is the function
+\[
+h(\xi)=\int_0^\infty\widehat G(r\xi)\,r^{z-1}\,dr ,\qquad\xi\ne0,
+\]
+which is even, infinitely differentiable on $\R^n\setminus\{0\}$ and homogeneous of degree $-z$.
+\item[(b)] For every even $f\in C^\infty(\sph)$ there is an even $G\in C_c^\infty(\R^n\setminus\{0\})$ that is related to $f$ as in \textup{(a)}.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The substitution $r=t|x|$ gives $f_{[z]}(x)=\int_0^\infty G(tx)t^{n-z-1}\,dt$ and $\int_0^\infty|G(tx)|t^{n-\re z-1}\,dt\le C|x|^{-n+\re z}$. In the same way $\int_0^\infty|\widehat G(r\xi)|r^{\re z-1}\,dr\le C|\xi|^{-\re z}$, and $h$ is homogeneous of degree $-z$. As $\widehat G$ is an even Schwartz function, $h$ is even, and we may differentiate under the integral sign for $\xi\ne0$. Let $\phi$ be a Schwartz function. The functions $|x|^{-n+\re z}\widehat\phi(x)$ and $|\xi|^{-\re z}\phi(\xi)$ are integrable. Hence, by Fubini's theorem and with $r=1/t$,
+\begin{align*}
+\int f_{[z]}\widehat\phi\,dx&=\int_0^\infty t^{n-z-1}\int G(tx)\widehat\phi(x)\,dx\,dt=\int_0^\infty t^{-z-1}\int\widehat G(\xi/t)\phi(\xi)\,d\xi\,dt\\
+&=\int_0^\infty r^{z-1}\int\widehat G(r\xi)\phi(\xi)\,d\xi\,dr=\int h\phi\,d\xi .
+\end{align*}
+
+(b) Take $G(x)=\gamma(|x|)\,|x|^{z-n+1}f(x/|x|)$ with $\gamma\in C_c^\infty((0,\infty))$ and $\int_0^\infty\gamma(r)\,dr=1$.
+\end{proof}
+
+For even $f\in C^\infty(\sph)$ we define $T_zf=T_z^{(n)}f$ as the restriction of $\widehat{f_{[z]}}$ to $\sph$. This is an even function in $C^\infty(\sph)$, and
+\begin{equation}\label{eq:Tz}
+T_zf(\theta)=\int_0^\infty\widehat G(r\theta)\,r^{z-1}\,dr
+\end{equation}
+for every even Schwartz function $G$ that is related to $f$ as in Lemma~\ref{lem:FT}(a). The operator $T_z$ is linear, and $T_z(f\circ U)=(T_zf)\circ U$ for $U\in O(n)$, because the Fourier transform commutes with orthogonal maps. For $G(x)=e^{-\pi|x|^2}=\widehat G(x)$ we obtain
+\begin{equation}\label{eq:lambda}
+T_z1=\lambda_n(z):=\pi^{\frac n2-z}\,\frac{\Gamma(z/2)}{\Gamma((n-z)/2)} .
+\end{equation}
+
+\begin{remark}\label{rem:open}
+Let $k$ be an integer, $1\le k\le n-1$, and let $m>k$. If we use the function $G$ from the proof of Lemma~\ref{lem:FT}(b) in \eqref{eq:Tz} and the estimate $|\widehat G(\xi)|\le C\|f\|_{C^m(\sph)}(1+|\xi|)^{-m}$, we see that $\|T_kf\|_\infty\le C\|f\|_{C^m(\sph)}$. As $T_k1=\lambda_n(k)>0$, the function $T_kf$ is positive if $f$ is close to $1$ in $C^m(\sph)$.
+\end{remark}
+
+\subsection{The product formula}
+The next lemma is the form of Parseval's formula that we use throughout.
+
+\begin{lemma}\label{lem:product}
+Let $l\ge2$ and let $z_1,\dots,z_l$ be complex numbers with $a_i=\re z_i>0$ and $z_1+\dots+z_l=n$. For even functions $f_1,\dots,f_l\in C(\sph)$ put $F_i=(f_i)_{[z_i]}$.
+\begin{enumerate}
+\item[(a)] The convolution $\Phi=F_2*\dots*F_l$ (with $\Phi=F_2$ if $l=2$) converges absolutely at every $x\ne0$, and
+\begin{equation}\label{eq:Phibound}
+|\Phi(x)|\le(|F_2|*\dots*|F_l|)(x)\le C\,\|f_2\|_\infty\cdots\|f_l\|_\infty\,|x|^{-a_1}
+\end{equation}
+with a constant $C$ that does not depend on the $f_i$. The function $\Phi$ is continuous on $\R^n\setminus\{0\}$, even and homogeneous of degree $-z_1$. If $f_i^{(j)}\to f_i$ uniformly on $\sph$ for $i=2,\dots,l$, then the corresponding functions $\Phi^{(j)}$ converge to $\Phi$ uniformly on $\sph$.
+\item[(b)] If $f_1,\dots,f_l\in C^\infty(\sph)$, then
+\begin{equation}\label{eq:product}
+\int_{\sph}\prod_{i=1}^lT_{z_i}f_i\,d\sigma=\int_{\sph}f_1\,(F_2*\dots*F_l)\,d\sigma .
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) We have $|F_i(x)|\le\|f_i\|_\infty|x|^{-n+a_i}$. If $a,b>0$ and $a+b<n$, then $|x|^{-n+a}*|x|^{-n+b}=c|x|^{-n+a+b}$ with a finite constant $c$, because the integral converges for $x\ne0$ and is a radial and homogeneous function of $x$. Since $a_2+\dots+a_j\le n-a_1<n$ for $2\le j\le l$, we can apply this $l-2$ times and get \eqref{eq:Phibound}. The degree of $\Phi$ is $\sum_{i\ge2}(-n+z_i)+(l-2)n=-z_1$, and $\Phi$ is even because all $F_i$ are even. The last statement of (a) follows from \eqref{eq:Phibound} because $\Phi$ depends linearly on each $f_i$. If $U\in O(n)$, then $x\mapsto\Phi(Ux)$ is the convolution of the functions $F_i(U\,\cdot)=(f_i\circ U)_{[z_i]}$, and $f_i\circ U\to f_i$ uniformly as $U\to I$. So $\Phi$ is continuous on $\sph$, and by homogeneity on $\R^n\setminus\{0\}$.
+
+(b) Let $G_i\in C_c^\infty(\R^n\setminus\{0\})$ be related to $f_i$ as in Lemma~\ref{lem:FT}(b), with $z=z_i$. By \eqref{eq:Tz}, $T_{z_i}f_i(\theta)=\int_0^\infty\widehat{G_i}(t\theta)t^{z_i-1}\,dt$, and these integrals converge absolutely and uniformly in $\theta$. We multiply these $l$ identities, integrate over $\sph$, and substitute $t_1=r$, $t_i=rs_i$ for $i\ge2$. As $z_1+\dots+z_l=n$, the total power of $r$ is $r^{n-1}$, and Fubini's theorem gives
+\begin{equation}\label{eq:prod1}
+\int_{\sph}\prod_{i=1}^lT_{z_i}f_i\,d\theta=\int_{(0,\infty)^{l-1}}\prod_{i=2}^ls_i^{z_i-1}\int_{\R^n}\widehat{G_1}(\xi)\prod_{i=2}^l\widehat{G_i}(s_i\xi)\,d\xi\;ds_2\cdots ds_l .
+\end{equation}
+The function $\widehat{G_i}(s\,\cdot)$ is the Fourier transform of $G_{i,s}(x)=s^{-n}G_i(x/s)$. By Fourier inversion, and because $G_1$ is even, the inner integral in \eqref{eq:prod1} is $\int_{\R^n}G_1\,(G_{2,s_2}*\dots*G_{l,s_l})\,dx$. The substitution $u=1/s$ gives
+\[
+\int_0^\infty s^{z_i-1}G_{i,s}(x)\,ds=\int_0^\infty u^{n-z_i-1}G_i(ux)\,du=F_i(x),\qquad\int_0^\infty s^{a_i-1}|G_{i,s}(x)|\,ds\le C|x|^{-n+a_i}.
+\]
+By \eqref{eq:Phibound} and since $\int|G_1(x)||x|^{-a_1}\,dx<\infty$, we may integrate first in $s_2,\dots,s_l$. So the right side of \eqref{eq:prod1} equals
+\[
+\int_{\R^n}G_1\Phi\,dx=\int_{\sph}\Phi(\theta)\int_0^\infty G_1(r\theta)\,r^{n-z_1-1}\,dr\,d\theta=\int_{\sph}f_1\Phi\,d\theta ,
+\]
+where we used polar coordinates and the homogeneity of $\Phi$.
+\end{proof}
+
+For $f_1=\dots=f_l=1$ and real $z_i=k_i$, \eqref{eq:product} reads
+\begin{equation}\label{eq:constants}
+\int_{\sph}\bigl(|\cdot|^{-n+k_2}*\dots*|\cdot|^{-n+k_l}\bigr)\,d\sigma=\prod_{i=1}^l\lambda_n(k_i),\qquad k_i>0,\quad k_1+\dots+k_l=n .
+\end{equation}
+
+\subsection{\texorpdfstring{$k$}{k}-intersection bodies}
+The next lemma is Koldobsky's formula \cite[Theorem~4.6]{Kol05}. We include a proof to fix the constants, and because we need a version for bodies whose radial functions are only continuous.
+
+\begin{lemma}\label{lem:kint}
+Let $1\le k\le n-1$ be an integer and let $K\subset\R^n$ be an origin-symmetric star body.
+\begin{enumerate}
+\item[(a)] There is at most one origin-symmetric star body $L$ with \eqref{eq:def}. If $L=I_kK$ exists, then there are positive even functions $f^\eps\in C^\infty(\sph)$, $0<\eps<1$, such that
+\begin{equation}\label{eq:reg}
+f^\eps\to\rho_K^{\,n-k},\qquad T_kf^\eps\to\tfrac{n-k}k\,\rho_L^{\,k}\qquad\text{uniformly on $\sph$ as }\eps\to0 .
+\end{equation}
+\item[(b)] Conversely, if there are even functions $f^\eps\in C^\infty(\sph)$ such that $f^\eps\to\rho_K^{\,n-k}$ and $T_kf^\eps\to h$ uniformly on $\sph$, and $h>0$, then $I_kK$ exists and $\rho_{I_kK}^{\,k}=\frac k{n-k}h$. In particular, this is the case with $h=T_k\rho_K^{\,n-k}$ if $\rho_K\in C^\infty(\sph)$ and $T_k\rho_K^{\,n-k}>0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1.} We claim that for every even $u\in C^\infty(\sph)$ and every $k$-dimensional subspace $H$
+\begin{equation}\label{eq:sections}
+\int_{\sph\cap H}T_ku=\int_{\sph\cap H^\perp}u ,
+\end{equation}
+with the surface measures of the unit spheres of $H$ and $H^\perp$. Let $G$ be related to $u$ as in Lemma~\ref{lem:FT}(b), $z=k$. In polar coordinates of $H$ and of $H^\perp$ the two sides of \eqref{eq:sections} are $\int_H\widehat G$ and $\int_{H^\perp}G$. These are equal, because $\widehat G|_H$ is the Fourier transform on $H$ of the function $y\mapsto\int_{H^\perp}G(y+y')\,dy'$, whose value at $0$ is the integral of its Fourier transform.
+
+In polar coordinates, \eqref{eq:def} says that
+\begin{equation}\label{eq:defpolar}
+\frac1k\int_{\sph\cap H}\rho_L^{\,k}=\frac1{n-k}\int_{\sph\cap H^\perp}\rho_K^{\,n-k}\qquad\text{for all }H .
+\end{equation}
+If $f^\eps$ and $h$ are as in (b), then \eqref{eq:sections} for $u=f^\eps$ gives in the limit $\int_{\sph\cap H}h=\int_{\sph\cap H^\perp}\rho_K^{\,n-k}$ for all $H$. So the star body $L$ with $\rho_L^{\,k}=\frac k{n-k}h$ satisfies \eqref{eq:defpolar}. This proves (b), since $L$ is unique by Step~2.
+
+\emph{Step 2.} Let $w$ be an even continuous function on $\sph$ with $\int_{\sph\cap H}w=0$ for all $k$-dimensional subspaces $H$. Then $w=0$. This is trivial for $k=1$. For $k\ge2$ we average over all $H$ contained in a hyperplane $\theta^\perp$ and see that $\int_{\sph\cap\theta^\perp}w=0$ for every $\theta\in\sph$; so $w=0$ by the injectivity of the spherical Radon transform on even functions (see \cite[Appendix~C]{Gar06}). In particular, \eqref{eq:defpolar} determines $\rho_L$.
+
+\emph{Step 3.} Let $\chi_\eps$, $0<\eps<1$, be nonnegative $C^\infty$ functions on $SO(n)$ with integral $1$ with respect to the Haar probability measure $dU$, whose supports shrink to $\{I\}$ as $\eps\to0$. For $u\in C(\sph)$ put $u^\eps(\theta)=\int_{SO(n)}u(U^{-1}\theta)\chi_\eps(U)\,dU$. Then $u^\eps\to u$ uniformly, and $u^\eps$ is even or positive if $u$ is. For a fixed $\theta_0$ we have $u^\eps(V\theta_0)=\int u(W^{-1}\theta_0)\chi_\eps(VW)\,dW$, which is a $C^\infty$ function of $V\in SO(n)$; so $u^\eps\in C^\infty(\sph)$. Let $L=I_kK$ and $f=\rho_K^{\,n-k}$. Write \eqref{eq:defpolar} for the subspace $U^{-1}H$, note that $(U^{-1}H)^\perp=U^{-1}H^\perp$, multiply by $\chi_\eps(U)$ and integrate. With \eqref{eq:sections} we get
+\[
+\frac1k\int_{\sph\cap H}(\rho_L^{\,k})^\eps=\frac1{n-k}\int_{\sph\cap H^\perp}f^\eps=\frac1{n-k}\int_{\sph\cap H}T_kf^\eps\qquad\text{for all }H .
+\]
+By Step~2, $T_kf^\eps=\frac{n-k}k(\rho_L^{\,k})^\eps$, and \eqref{eq:reg} follows.
+\end{proof}
+
+For balls \eqref{eq:def} can be solved directly: if $R$ is the radius of $B_K$, then $I_kB_K$ is the centred ball with $\kappa_k\rho_{I_kB_K}^{\,k}=\kappa_{n-k}R^{n-k}$. By \eqref{eq:sections} for $u=1$, $k\kappa_k\lambda_n(k)=(n-k)\kappa_{n-k}$, and by \eqref{eq:vol}, $R^{n-k}=\|\rho_K^{\,n-k}\|_{n/(n-k)}$. Therefore
+\begin{equation}\label{eq:ball}
+\tfrac{n-k}k\,\rho_{I_kB_K}^{\,k}=\lambda_n(k)\,\|\rho_K^{\,n-k}\|_{n/(n-k)} .
+\end{equation}
+
+\begin{lemma}[Linear maps]\label{lem:linear}
+Let $A\in\GL(n)$ and let $K$ be an origin-symmetric star body for which $I_kK$ exists. Then $I_k(AK)$ exists, and
+\[
+I_k(AK)=|\det A|^{1/k}A^{-t}I_kK ,\qquad\frac{|I_k(AK)|}{|I_kB_{AK}|}=\frac{|I_kK|}{|I_kB_K|} .
+\]
+In particular, for a centred ellipsoid $E$ the body $I_kE$ exists, it is a dilate of the polar ellipsoid $E^\circ$, and $|I_kE|=|I_kB_E|$.
+\end{lemma}
+
+\begin{proof}
+Let $L=I_kK$, let $H$ be a $k$-dimensional subspace and $V=A^tH$. Then $AV^\perp=H^\perp$ and $A^{-t}V=H$, so $AK\cap H^\perp=A(K\cap V^\perp)$ and $A^{-t}L\cap H=A^{-t}(L\cap V)$. With respect to the decompositions $\R^n=V\oplus V^\perp$ and $\R^n=H\oplus H^\perp$ the matrix of $A$ is block triangular. Its diagonal blocks are $A|_{V^\perp}\colon V^\perp\to H^\perp$ and the adjoint of $A^t|_H\colon H\to V$, and $A^t|_H$ is the inverse of $A^{-t}|_V$. Let $\alpha$, $\beta$ be the factors by which $A|_{V^\perp}$ and $A^{-t}|_V$ change volumes. Then $|\det A|=\alpha/\beta$, and
+\[
+|AK\cap H^\perp|=\alpha\,|K\cap V^\perp|=\alpha\,|L\cap V|=\alpha\beta^{-1}\,|A^{-t}L\cap H|=|\det A|\,|A^{-t}L\cap H| .
+\]
+This is \eqref{eq:def} for the bodies $AK$ and $|\det A|^{1/k}A^{-t}L$. The volume of the latter is $|\det A|^{n/k-1}|L|$, and $|I_kB_{AK}|=|\det A|^{(n-k)/k}|I_kB_K|$ because $\rho_{I_kB_K}$ is proportional to $|K|^{(n-k)/(nk)}$. For $K=B_2^n$ we get the last statement, since $I_kB_2^n$ is a ball and $(AB_2^n)^\circ=A^{-t}B_2^n$.
+\end{proof}
+
+The last lemma of this section translates norm inequalities for $T_k$ into volume inequalities.
+
+\begin{lemma}\label{lem:transfer}
+Let $K$ be an origin-symmetric star body for which $I_kK$ exists, let $f^\eps$ be as in \eqref{eq:reg}, and let $\Lambda>0$. If $\|T_kf^\eps\|_{n/k}\le\Lambda\,\lambda_n(k)\,\|f^\eps\|_{n/(n-k)}$ for all sufficiently small $\eps$, then $(|I_kK|/|I_kB_K|)^{k/n}\le\Lambda$.
+\end{lemma}
+
+\begin{proof}
+Let $\eps\to0$. By \eqref{eq:reg} and \eqref{eq:ball},
+\[
+\tfrac{n-k}k\,\|\rho_{I_kK}^{\,k}\|_{n/k}\le\Lambda\,\lambda_n(k)\,\|\rho_K^{\,n-k}\|_{n/(n-k)}=\Lambda\,\tfrac{n-k}k\,\rho_{I_kB_K}^{\,k} ,
+\]
+and by \eqref{eq:vol}, $\|\rho_{I_kK}^{\,k}\|_{n/k}=(|I_kK|/\kappa_n)^{k/n}$ and $\rho_{I_kB_K}^{\,k}=(|I_kB_K|/\kappa_n)^{k/n}$.
+\end{proof}
+
+\section{A sharp multilinear inequality}\label{s:multi}
+
+\begin{theorem}\label{thm:multi}
+Let $l\ge3$ and let $k_1,\dots,k_l$ be positive real numbers with $k_1+\dots+k_l=n$. Let $f_1,\dots,f_l$ be nonnegative even continuous functions on $\sph$ and $F_i=(f_i)_{[k_i]}$. Then
+\begin{equation}\label{eq:multi}
+\int_{\sph}f_1\,(F_2*\dots*F_l)\,d\sigma\ \le\ \prod_{i=1}^l\lambda_n(k_i)\,\|f_i\|_{n/(n-k_i)} .
+\end{equation}
+If all $f_i$ are positive, then equality holds if and only if there are a centred ellipsoid $E$ and numbers $r_i>0$ such that $f_i=\rho_{r_iE}^{\,n-k_i}$ for $i=1,\dots,l$.
+\end{theorem}
+
+For measurable sets $E_1,\dots,E_l\subset\R^n$ of finite measure put
+\[
+J(E_1,\dots,E_l)=\int_{(\R^n)^{l-1}}\one_{E_1}(x_2+\dots+x_l)\prod_{i=2}^l\one_{E_i}(x_i)\,dx_2\cdots dx_l .
+\]
+If $E_1=-E_1$, this is the integral of $\prod_{i=1}^l\one_{E_i}(x_i)$ over the subspace $\{x_1+\dots+x_l=0\}$, parametrized by any $l-1$ of the variables $x_i$. So $J$ is a symmetric function of its arguments if all $E_i$ are origin-symmetric. Let $E^*$ denote the centred ball with $|E^*|=|E|$. By the inequality of Brascamp, Lieb and Luttinger \cite{BLL74} (see also \cite[Theorem~3.8]{LL01}),
+\begin{equation}\label{eq:BLL}
+J(E_1,\dots,E_l)\le J(E_1^*,\dots,E_l^*) ;
+\end{equation}
+for $l=3$ this is Riesz's inequality \cite{Rie30}.
+
+\begin{proof}[Proof of \eqref{eq:multi}]
+By Lemma~\ref{lem:product}(a) both sides of \eqref{eq:multi} are continuous with respect to uniform convergence of the $f_i$. So we may assume that all $f_i$ are positive (replace $f_i$ by $f_i+\eps$). Then $f_i=\rho_{K_i}^{\,n-k_i}$ and $F_i(x)=\|x\|_{K_i}^{-(n-k_i)}$ with an origin-symmetric star body $K_i$. Since $x\in sK_i$ if and only if $s\ge\|x\|_{K_i}$,
+\begin{equation}\label{eq:layer}
+F_i(x)=(n-k_i)\int_0^\infty s^{k_i-n-1}\,\one_{sK_i}(x)\,ds .
+\end{equation}
+The function $\Phi=F_2*\dots*F_l$ is homogeneous of degree $-k_1$. By polar coordinates,
+\[
+\int_{K_1}\Phi\,dx=\int_{\sph}\Phi(\theta)\int_0^{\rho_{K_1}(\theta)}r^{n-k_1-1}\,dr\,d\theta=\frac1{n-k_1}\int_{\sph}f_1\Phi\,d\theta .
+\]
+We insert \eqref{eq:layer} for $i=2,\dots,l$ and use Tonelli's theorem:
+\begin{equation}\label{eq:super}
+\int_{\sph}f_1\,(F_2*\dots*F_l)\,d\theta=\prod_{i=1}^l(n-k_i)\int_{(0,\infty)^{l-1}}J(K_1,s_2K_2,\dots,s_lK_l)\prod_{i=2}^ls_i^{k_i-n-1}\,ds_i .
+\end{equation}
+As $(sK_i)^*=sB_{K_i}$, by \eqref{eq:BLL} the right side of \eqref{eq:super} does not decrease if we replace every $K_i$ by $B_{K_i}$. This means that $f_i$ is replaced by the constant $R_i^{n-k_i}$, where $R_i$ is the radius of $B_{K_i}$, and $R_i^{n-k_i}=\|f_i\|_{n/(n-k_i)}$ by \eqref{eq:vol}. By \eqref{eq:constants}, the left side of \eqref{eq:super} for these constants is $|\sph|$ times the right side of \eqref{eq:multi}.
+\end{proof}
+
+\subsection{The equality cases}\label{ss:equality}
+We now assume that all $f_i$ are positive, and we use the bodies $K_i$ from the proof above.
+
+\emph{Sufficiency.} Let $K_i=r_iAB_2^n$ with $A\in\GL(n)$ and $r_i>0$. By the change of variables $x_i=Ax_i'$, $J(K_1,s_2K_2,\dots,s_lK_l)=|\det A|^{l-1}J(r_1B_2^n,s_2r_2B_2^n,\dots,s_lr_lB_2^n)$. The balls $B_{K_i}=|\det A|^{1/n}r_iB_2^n$ give the same value. So replacing $K_i$ by $B_{K_i}$ does not change the right side of \eqref{eq:super}, and \eqref{eq:multi} is an equality.
+
+\emph{Necessity.} Suppose that \eqref{eq:multi} is an equality. Both sides of \eqref{eq:super} are finite. So $J(K_1,s_2K_2,\dots,s_lK_l)=J(B_{K_1},s_2B_{K_2},\dots,s_lB_{K_l})$ for almost all $(s_2,\dots,s_l)$. Both sides are continuous in $(s_2,\dots,s_l)$: for star bodies $\|\one_{sK}-\one_{s'K}\|_{L^1(\R^n)}=|s^n-s'^n||K|$, and $J$ is $l$-linear in the indicator functions and is bounded by the $L^\infty$ norm of one of them times the product of the $L^1$ norms of the others. So equality holds for all $(s_2,\dots,s_l)$, and since $J(tE_1,\dots,tE_l)=t^{n(l-1)}J(E_1,\dots,E_l)$,
+\begin{equation}\label{eq:allscales}
+J(s_1K_1,\dots,s_lK_l)=J(s_1B_{K_1},\dots,s_lB_{K_l})\qquad\text{for all }s_1,\dots,s_l>0 .
+\end{equation}
+Replacing the $K_i$ by dilates, we may assume that $|K_i|=\kappa_n$, so $B_{K_i}=B:=B_2^n$ for all $i$.
+
+\emph{Step 1: three bodies.} We claim that
+\begin{equation}\label{eq:three}
+J(s_1K_1,s_2K_2,s_3K_3)=J(s_1B,s_2B,s_3B)\qquad\text{for all }s_1,s_2,s_3>0 .
+\end{equation}
+For $l=3$ this is \eqref{eq:allscales}. Let $l\ge4$. The function
+\[
+w(y)=\int_{(\R^n)^2}\one_{s_1K_1}(x_2+x_3+y)\,\one_{s_2K_2}(x_2)\,\one_{s_3K_3}(x_3)\,dx_2\,dx_3
+\]
+is continuous, and $J(s_1K_1,\dots,s_lK_l)$ is the integral of $w(x_4+\dots+x_l)$ over $x_i\in s_iK_i$, $i\ge4$. We divide \eqref{eq:allscales} by $\prod_{i\ge4}|s_iK_i|=\prod_{i\ge4}|s_iB|$ and let $s_4,\dots,s_l\to0$. The left side tends to $w(0)=J(s_1K_1,s_2K_2,s_3K_3)$, and the right side to the same expression for the balls.
+
+By the symmetry of $J$, \eqref{eq:three} holds for any three of the bodies $K_1,\dots,K_l$.
+
+\emph{Step 2: conclusion.} We use a theorem of Burchard \cite[Theorem~1]{Bur96}: \emph{let $A_1,A_2,A_3\subset\R^n$ be measurable sets of finite positive measure, and let $\alpha_1,\alpha_2,\alpha_3$ be the radii of $A_1^*,A_2^*,A_3^*$. If $|\alpha_1-\alpha_2|<\alpha_3<\alpha_1+\alpha_2$ and
+\[
+\iint\one_{A_1}(y)\one_{A_2}(x-y)\one_{A_3}(x)\,dx\,dy=\iint\one_{A_1^*}(y)\one_{A_2^*}(x-y)\one_{A_3^*}(x)\,dx\,dy ,
+\]
+then there are a centred ellipsoid $D$ and vectors $a_1,a_2$ such that, up to null sets, $A_1=a_1+\alpha_1D$, $A_2=a_2+\alpha_2D$ and $A_3=a_1+a_2+\alpha_3D$.} We apply it to \eqref{eq:three} with $s_1=s_2=s_3=1$; all three radii are $1$. The centroids of the origin-symmetric sets $K_i$ are $0$, so $a_1=a_2=0$. Two star bodies that agree up to a null set are equal, because their radial functions are continuous. Hence $K_1=K_2=K_3=D$. Applying this to every triple of indices, we see that $K_1=\dots=K_l$ is a centred ellipsoid. For the original bodies this means that they are dilates of one centred ellipsoid. This completes the proof of Theorem~\ref{thm:multi}. \qed
+
+\subsection{The equality cases without Burchard's theorem}\label{ss:elementary}
+Step~2 above can also be done by elementary means. Let $K_1,K_2,K_3$ be origin-symmetric star bodies of volume $\kappa_n$ that satisfy \eqref{eq:three}. We show that they are equal to one centred ellipsoid, using only Riesz's inequality.
+
+\emph{The bodies coincide and are convex.} Let $0<\lambda<1$ and take $s_1=1-\lambda$, $s_2=\lambda$, $s_3=1$ in \eqref{eq:three}. As $(1-\lambda)B+\lambda B=B$, the right side is $|(1-\lambda)B|\,|\lambda B|=|(1-\lambda)K_1|\,|\lambda K_2|$. The left side is the measure of the set of all $(x_1,x_2)\in(1-\lambda)K_1\times\lambda K_2$ with $x_1+x_2\in K_3$. So $x_1+x_2\in K_3$ for almost all such pairs. Since $K_3$ is closed and a star body is the closure of its interior, $(1-\lambda)K_1+\lambda K_2\subset K_3$. Letting $\lambda\to0$ with $x_2=0$ and $\lambda\to1$ with $x_1=0$, we get $K_1\subset K_3$ and $K_2\subset K_3$. The volumes are equal and the radial functions are continuous, so $K_1=K_2=K_3=:K$. Now $(1-\lambda)K+\lambda K\subset K$ for all $\lambda\in(0,1)$, that is, $K$ is convex. For $n=1$ this finishes the proof. Let $n\ge2$.
+
+\emph{Midpoints of chords.} Fix $u\in\sph$ and let $P$ be the relative interior of the orthogonal projection of $K$ to $u^\perp$. For $y\in P$ the chord $K\cap(y+\R u)$ is $\{y+\tau u:|\tau-m(y)|\le\ell(y)\}$, where $m+\ell$ is concave and $m-\ell$ is convex. So $m$ and $\ell$ are continuous on $P$, and $\ell>0$ there. As $K=-K$, $m$ is odd and $\ell$ is even. We claim that $m$ is the restriction of a linear function on $u^\perp$.
+
+For three intervals with centres $c_i$ and half-lengths $\ell_i>0$, the measure $d\tau_1d\tau_2$ of the set $\{\tau_1+\tau_2+\tau_3=0,\ |\tau_i-c_i|\le\ell_i\}$ is $g(c_1+c_2+c_3)$ with the even function $g=\one_{[-\ell_1,\ell_1]}*\one_{[-\ell_2,\ell_2]}*\one_{[-\ell_3,\ell_3]}$. We have $g'(c)=q(c+\ell_3)-q(c-\ell_3)$, where $q=\one_{[-\ell_1,\ell_1]}*\one_{[-\ell_2,\ell_2]}$ is even, nonincreasing in $|\tau|$, and strictly decreasing in $|\tau|$ for $|\ell_1-\ell_2|\le|\tau|\le\ell_1+\ell_2$. Hence $g'\le0$ on $(0,\infty)$, and if $|\ell_1-\ell_2|<\ell_3<\ell_1+\ell_2$, then $g'(c)<0$ for small $c>0$. So $g(c)\le g(0)$ always, and
+\begin{equation}\label{eq:strict}
+g(c)<g(0)\ \text{ for all }c\ne0,\quad\text{if $\ell_1,\ell_2,\ell_3$ satisfy the strict triangle inequalities.}
+\end{equation}
+
+Let $S_uK=\{y+\tau u:y\in P,\ |\tau|\le\ell(y)\}$, a set of volume $|K|$. We compute $J(s_1K,s_2K,s_3K)$ by integrating first over the fibres parallel to $u$. The fibre of $s_iK$ over $y_i\in s_iP$ has centre $s_im(y_i/s_i)$ and half-length $s_i\ell(y_i/s_i)$. By what was just said and by Riesz's inequality,
+\[
+J(s_1K,s_2K,s_3K)\le J(s_1S_uK,s_2S_uK,s_3S_uK)\le J(s_1B,s_2B,s_3B) .
+\]
+By \eqref{eq:three} both inequalities are equalities. So \eqref{eq:strict} and continuity give
+\begin{equation}\label{eq:centres}
+s_1m(y_1/s_1)+s_2m(y_2/s_2)+s_3m(y_3/s_3)=0
+\end{equation}
+whenever $y_1+y_2+y_3=0$, $y_i\in s_iP$, and the three half-lengths $s_i\ell(y_i/s_i)$ satisfy the strict triangle inequalities. If $s_1=s_2=s_3=1$ and $y_1,y_2$ are close to $0$, the half-lengths are close to $\ell(0)>0$, and \eqref{eq:centres} gives $m(y_1+y_2)=m(y_1)+m(y_2)$. As $m$ is continuous, there are $\delta>0$ and $v\in u^\perp$ with $m(y)=v\cdot y$ for $|y|<\delta$. Now let $y\in P$ be arbitrary. Take $y_1=y$, $y_2=0$, $y_3=-y$, $s_1=1$, $s_3=t$ and $s_2=t\ell(y/t)/\ell(0)$ with large $t$. The second and the third half-length are both equal to $t\ell(y/t)\to\infty$ and the first one is $\ell(y)>0$, so the strict triangle inequalities hold for large $t$. By \eqref{eq:centres} and $m(0)=0$, $m(y)=t\,m(y/t)=v\cdot y$. This proves the claim.
+
+\emph{$K$ is an ellipsoid.} By the claim, for every $u\in\sph$ there is $v\in u^\perp$ such that the linear map
+\[
+\Sigma_u(y+\tau u)=y+(2v\cdot y-\tau)u ,\qquad y\in u^\perp,\ \tau\in\R,
+\]
+maps $K$ onto itself. It satisfies $\Sigma_u^2=I$ and $\Sigma_uu=-u$, and it fixes the hyperplane $\{y+(v\cdot y)u:y\in u^\perp\}$ pointwise. Among the centred ellipsoids $\{x:x\cdot Qx\le1\}$ that contain $K$, with $Q$ positive definite, there is exactly one of minimal volume $\kappa_n(\det Q)^{-1/2}$, because $\log\det$ is strictly concave and the set of positive semidefinite $Q$ with $x\cdot Qx\le1$ on $K$ is convex and compact. Call it $\mathcal E$. Since $|\det\Sigma_u|=1$, $\Sigma_u\mathcal E=\mathcal E$ for every $u$. Let $A\in\GL(n)$ with $A\mathcal E=B$. Then $A\Sigma_uA^{-1}$ maps $B$ onto itself, so it is orthogonal; it fixes a hyperplane pointwise and maps $Au$ to $-Au$, so it is the orthogonal reflection in the hyperplane $(Au)^\perp$. Every direction is of the form $Au/|Au|$. Hence $AK$ is invariant under all orthogonal reflections, so it is a centred ball, and $K$ is a centred ellipsoid. \qed
+
+\section{Proofs of Theorems \ref{thm:1} and \ref{thm:2}}\label{s:proofs12}
+
+\begin{proof}[Proof of Theorem~\ref{thm:2}]
+Let $f_i=\rho_{K_i}^{\,n-k_i}$ and $F_i=(f_i)_{[k_i]}$, and let $f_i^\eps$ be the functions from Lemma~\ref{lem:kint}(a) for the body $K_i$ and the integer $k_i$. By Lemma~\ref{lem:product}(b),
+\[
+\int_{\sph}\prod_{i=1}^lT_{k_i}f_i^\eps\,d\sigma=\int_{\sph}f_1^\eps\,\bigl((f_2^\eps)_{[k_2]}*\dots*(f_l^\eps)_{[k_l]}\bigr)\,d\sigma .
+\]
+Let $\eps\to0$. By \eqref{eq:reg} and Lemma~\ref{lem:product}(a),
+\begin{equation}\label{eq:volumeformula}
+\prod_{i=1}^l\frac{n-k_i}{k_i}\int_{\sph}\prod_{i=1}^l\rho_{L_i}^{\,k_i}\,d\sigma=\int_{\sph}f_1\,(F_2*\dots*F_l)\,d\sigma .
+\end{equation}
+By Theorem~\ref{thm:multi} and \eqref{eq:ball} the right side is at most
+\[
+\prod_{i=1}^l\lambda_n(k_i)\,\|\rho_{K_i}^{\,n-k_i}\|_{n/(n-k_i)}=\prod_{i=1}^l\frac{n-k_i}{k_i}\,\rho_{I_{k_i}B_{K_i}}^{\,k_i} .
+\]
+This is \eqref{eq:thm2}. Equality holds if and only if it holds in \eqref{eq:multi}, that is, if and only if $K_1,\dots,K_l$ are dilates of one centred ellipsoid.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:1}]
+(a) Let $l=n/k$. This is an integer, and $l\ge3$ because $k<n/2$. We apply Theorem~\ref{thm:2} with $k_i=k$ and $K_i=K$ for all $i$. By \eqref{eq:vol} the two sides of \eqref{eq:thm2} are $|I_kK|/\kappa_n$ and $|I_kB_K|/\kappa_n$.
+
+(b) Let $k'=n-k$ and $L=I_kK$. If we write \eqref{eq:def} for $H=H'^\perp$ with $\dim H'=k'$, we see that $K=I_{k'}L$. Since $k'$ divides $n$ and $k'<n/2$, (a) gives $|K|\le|I_{k'}B_L|$, that is, $B_K\subset I_{k'}B_L$. On centred balls $I_k$ and $I_{k'}$ are inverse to each other and increasing. So $I_kB_K\subset B_L$ and $|I_kB_K|\le|L|$. Equality holds if and only if $L$ is a centred ellipsoid. By Lemma~\ref{lem:linear} and since $L=I_kK$ and $K=I_{k'}L$, this is the case if and only if $K$ is a centred ellipsoid.
+\end{proof}
+
+If $n=lk$ with an integer $l\ge3$, then \eqref{eq:volumeformula} and \eqref{eq:super} with $k_i=k$ and $K_i=K$, together with $\int_{\sph}\rho_{I_kK}^{\,n}\,d\theta=n|I_kK|$, give the explicit formula
+\begin{equation}\label{eq:mainformula}
+|I_kK|=\frac{k^l}n\int_{(0,\infty)^{l-1}}J(K,s_2K,\dots,s_lK)\prod_{i=2}^ls_i^{k-n-1}\,ds_i ,
+\end{equation}
+which is \eqref{eq:method}. The inequality of Theorem~\ref{thm:1}(a) can be read off from this formula and \eqref{eq:BLL}.
+
+\begin{proof}[Proof of Corollary~\ref{cor:dual}]
+Let $r=n-jk\ge1$. By Lemma~\ref{lem:linear} there is a dilate $E'$ of the polar ellipsoid $E^\circ$ with $I_rE'=E$, and $|I_rB_{E'}|=|I_rE'|=|E|$, so $I_rB_{E'}=B_E$. We apply Theorem~\ref{thm:2} with $l=j+1\ge3$, $k_1=\dots=k_j=k$, $k_{j+1}=r$, $K_1=\dots=K_j=K$ and $K_{j+1}=E'$. Equality holds if and only if $K$ and $E'$ are dilates of one centred ellipsoid, that is, if and only if $K$ is a dilate of $E^\circ$.
+\end{proof}
+
+\begin{remark}\label{rem:hoelder}
+If $k$ divides $n$, then $\int\rho_L^{\,jk}\rho_E^{\,n-jk}\,d\sigma\le(|L|/\kappa_n)^{jk/n}(|E|/\kappa_n)^{(n-jk)/n}$ by H\"older's inequality, and Corollary~\ref{cor:dual} follows from Theorem~\ref{thm:1}(a). In the same way Theorem~\ref{thm:2} follows from Theorem~\ref{thm:1}(a) if every $k_i$ divides $n$ (for $k_i=n/2$ one has $|L_i|=|I_{k_i}B_{K_i}|$ by Parseval's formula). The new information in both statements is in the other cases.
+
+For $l=2$ the identity \eqref{eq:volumeformula} remains true and reads $\int\rho_{L_1}^{\,k_1}\rho_{L_2}^{\,k_2}\,d\sigma=c\int\rho_{K_1}^{\,n-k_1}\rho_{K_2}^{\,n-k_2}\,d\sigma$. So for $l=2$ the inequality \eqref{eq:thm2} is only H\"older's inequality, and it is an equality whenever $K_1=K_2$. This is why we assume $l\ge3$.
+\end{remark}
+
+\begin{remark}[Real parameters]\label{rem:real}
+Yaskin \cite[Question~1]{Yas24} considers a real parameter $p$ in place of $k$. For $0<p<n/2$ he asks whether $\int_{\sph}|\widehat F|^{n/p}\,d\theta$, with $F=\|\cdot\|_K^{-n+p}$, is for given $|K|$ largest for balls. Lemma~\ref{lem:product}(b) and Theorem~\ref{thm:multi} hold for real parameters. So the answer is affirmative for $p=n/l$ and all $K$ with $\rho_K\in C^\infty(\sph)$ if $l\ge4$ is an even integer, and also if $l\ge3$ is an odd integer and $\widehat F\ge0$.
+\end{remark}
+
+\section{All \texorpdfstring{$k<n/2$}{k<n/2}: proof of Theorem \ref{thm:3}}\label{s:asymptotic}
+
+For an integer $1\le k<n/2$ let $\Lambda_k$ be the smallest constant such that
+\begin{equation}\label{eq:Lambda}
+\|T_kf\|_{n/k}\le\Lambda_k\,\lambda_n(k)\,\|f\|_{n/(n-k)}
+\end{equation}
+for all positive even $f\in C^\infty(\sph)$ with $T_kf>0$. If $I_kK$ exists, then the functions $f^\eps$ in \eqref{eq:reg} are positive and $T_kf^\eps>0$ for small $\eps$. So by Lemma~\ref{lem:transfer}
+\begin{equation}\label{eq:LambdaK}
+\bigl(|I_kK|/|I_kB_K|\bigr)^{1/n}\le\Lambda_k^{1/k} .
+\end{equation}
+We prove two bounds for $\Lambda_k$.
+
+\begin{lemma}\label{lem:interp}
+$\Lambda_k\le\exp(3k^3/n^2)$ for all integers $1\le k<n/2$.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: the lines $\re z=n/m$.} Let $m\ge2$ be an even integer, $s=n/m$ and $\re z=s$. We claim that
+\begin{equation}\label{eq:lines}
+\|T_zu\|_m\le\lambda_n(s)\,\|u\|_{n/(n-s)}\qquad\text{for every even complex valued }u\in C^\infty(\sph) .
+\end{equation}
+Since $u$ and $u_{[z]}$ are even, $\overline{T_zu}=T_{\bar z}\bar u$. So $|T_zu|^m=(T_zu)^{m/2}(T_{\bar z}\bar u)^{m/2}$ is a product of $m$ factors whose parameters $z,\dots,z,\bar z,\dots,\bar z$ have the sum $ms=n$. For $m=2$, Lemma~\ref{lem:product}(b) gives $\|T_zu\|_2=\|u\|_2$, and $\lambda_n(n/2)=1$. For $m\ge4$, Lemma~\ref{lem:product}(b) and Theorem~\ref{thm:multi} with $l=m$ give
+\[
+\int_{\sph}|T_zu|^m\,d\sigma\le\int_{\sph}|u|\,(\underbrace{|u|_{[s]}*\dots*|u|_{[s]}}_{m-1})\,d\sigma\le\lambda_n(s)^m\,\|u\|_{n/(n-s)}^m .
+\]
+
+\emph{Step 2: interpolation.} Let $m\ge2$ be the even integer with $m\le n/k<m+2$. Put $s_0=n/m$, $s_1=n/(m+2)$ and $p=n/(n-k)$; so $s_1<k\le s_0\le n/2$ and $k=(1-t)s_0+ts_1$ with $0\le t<1$. We claim that
+\begin{equation}\label{eq:threelines}
+\Lambda_k\le\lambda_n(s_0)^{1-t}\,\lambda_n(s_1)^t/\lambda_n(k) .
+\end{equation}
+Let $f,g\in C^\infty(\sph)$ be positive and even with $\|f\|_p=\|g\|_p=1$. For $0\le\re w\le1$ put
+\[
+z(w)=(1-w)s_0+ws_1,\qquad\alpha(w)=\frac{n-z(w)}{n-k},\qquad A(w)=\int_{\sph}\bigl(T_{z(w)}f^{\alpha(w)}\bigr)\,g^{\alpha(w)}\,d\sigma .
+\]
+Then $A(t)=\int(T_kf)g\,d\sigma$. By \eqref{eq:Tz} and the proof of Lemma~\ref{lem:FT}(b), $T_{z(w)}f^{\alpha(w)}(\theta)=\int_0^\infty\widehat{G_w}(r\theta)\,r^{z(w)-1}\,dr$ with
+\[
+G_w(x)=\gamma(|x|)\,|x|^{z(w)-n+1}f(x/|x|)^{\alpha(w)},\qquad\gamma\in C_c^\infty((0,\infty)),\quad\int_0^\infty\gamma(r)\,dr=1 .
+\]
+The functions $G_w$ are supported in a fixed annulus and depend holomorphically on $w$, and their derivatives in $x$ of order at most $n+1$ are bounded by $C(1+|w|)^{n+1}$ in the strip. So $|\widehat{G_w}(\xi)|\le C(1+|w|)^{n+1}(1+|\xi|)^{-n-1}$. Since $0<s_1\le\re z(w)\le s_0<n$, $A$ is continuous in the closed strip, holomorphic inside, and bounded by $C(1+|w|)^C$.
+
+If $\re w=0$, then $\re z(w)=s_0$ and $|f^{\alpha(w)}|^{n/(n-s_0)}=f^p$, so $\|f^{\alpha(w)}\|_{n/(n-s_0)}=1$, and the same holds for $g$. By H\"older's inequality with the exponents $m=n/s_0$ and $n/(n-s_0)$ and by \eqref{eq:lines}, $|A(w)|\le\lambda_n(s_0)$. In the same way $|A(w)|\le\lambda_n(s_1)$ if $\re w=1$, by \eqref{eq:lines} for $m+2$. By the three lines theorem (see \cite{Ste56}), $|A(t)|\le\lambda_n(s_0)^{1-t}\lambda_n(s_1)^t$. If $T_kf>0$, we choose for $g$ the normalized function $(T_kf)^{n/k-1}$. Then $A(t)=\|T_kf\|_{n/k}$, and \eqref{eq:threelines} follows.
+
+\emph{Step 3: the loss.} Let $\psi'(x)=\sum_{i\ge0}(x+i)^{-2}$ be the second derivative of $\log\Gamma$. It is positive and decreasing, and $\psi'(x)\le x^{-1}+x^{-2}$. By \eqref{eq:lambda}, for $s_1\le s\le s_0$,
+\[
+(\log\lambda_n)''(s)=\tfrac14\bigl[\psi'(\tfrac s2)-\psi'(\tfrac{n-s}2)\bigr]\le\tfrac14\psi'(\tfrac{s_1}2)\le\frac1{2s_1}+\frac1{s_1^2}=\frac{s_1+2}{2s_1^2} .
+\]
+The error of linear interpolation on $[s_1,s_0]$ is at most $\frac18(s_0-s_1)^2$ times the maximum of the second derivative, and $s_0-s_1=2s_1/m$. So \eqref{eq:threelines} gives
+\[
+\log\Lambda_k\le\frac18\cdot\frac{4s_1^2}{m^2}\cdot\frac{s_1+2}{2s_1^2}=\frac{s_1+2}{4m^2} .
+\]
+Finally $s_1<k$, and $2m\ge m+2>n/k$. So $\log\Lambda_k\le(k+2)k^2/n^2\le3k^3/n^2$.
+\end{proof}
+
+The second bound is based on the following observation. A function that is homogeneous of degree $-n/p$ belongs to weak $L^p(\R^n)$, and its weak norm is, up to a constant, the $L^p(\sigma)$ norm of its restriction to the sphere. So \eqref{eq:Lambda} is an estimate for the Fourier transform from weak $L^p$ to weak $L^{p'}$. Up to a power of $n$, it follows from the sharp Hausdorff--Young inequality.
+
+\begin{lemma}\label{lem:HY}
+There is an absolute constant $C$ such that $\Lambda_k\le n^C$ for all $n\ge3$ and all integers $1\le k<n/2$.
+\end{lemma}
+
+\begin{proof}
+For $0<\eta\le\frac12$ put $a(\eta)=\frac n2\bigl(\eta\log\eta-(1-\eta)\log(1-\eta)\bigr)$. Beckner's inequality \cite{Bec75} (see also \cite[Theorem~5.7]{LL01}) says that
+\begin{equation}\label{eq:Beckner}
+\|\widehat F\|_{L^{1/\eta}(\R^n)}\le e^{a(\eta)}\,\|F\|_{L^{1/(1-\eta)}(\R^n)}\qquad(0<\eta\le\tfrac12) .
+\end{equation}
+Let $y=k/n$, $p=n/(n-k)=1/(1-y)$, $\delta=1/(2n)$, $y_\pm=y\pm\delta$ and $q_\pm=1/(1-y_\pm)$. As $1\le k\le(n-1)/2$, we have $\frac1{2n}\le y_-<y<y_+\le\frac12$ and $1<q_-<p<q_+\le2$.
+
+Let $f\in C^\infty(\sph)$ be positive and even with $\|f\|_p=1$, and let $F=f_{[k]}$ and $M=\|T_kf\|_{n/k}$. Since $F(x)=|x|^{-n/p}f(x/|x|)$ and $\widehat F(\xi)=|\xi|^{-k}T_kf(\xi/|\xi|)$, polar coordinates give
+\begin{equation}\label{eq:weak}
+|\{F>s\}|=\kappa_ns^{-p},\qquad|\{|\widehat F|>s\}|=\kappa_n(M/s)^{n/k}\qquad(s>0) .
+\end{equation}
+Let $\tau>0$ and $F=U+V$ with $U=F\one_{\{F>\tau\}}$ and $V=F\one_{\{F\le\tau\}}$. By the first formula in \eqref{eq:weak},
+\[
+\int U^{q_-}\,dx=\kappa_n\,\frac p{p-q_-}\,\tau^{q_--p},\qquad\int V^{q_+}\,dx=\kappa_n\,\frac p{q_+-p}\,\tau^{q_+-p},\qquad\frac p{|p-q_\pm|}=\frac{1-y_\pm}\delta\le2n .
+\]
+Moreover, $(q_\pm-p)/q_\pm=1-p(1-y_\pm)=\pm p\delta$. We put $b=\tau^{p\delta}$ and $\nu(\eta)=a(\eta)+(1-\eta)\log\kappa_n$. Then \eqref{eq:Beckner} gives
+\[
+\|\widehat U\|_{L^{1/y_-}(\R^n)}\le2n\,e^{\nu(y_-)}\,b^{-1},\qquad\|\widehat V\|_{L^{1/y_+}(\R^n)}\le2n\,e^{\nu(y_+)}\,b .
+\]
+We have $\widehat F=\widehat U+\widehat V$ almost everywhere, so $\{|\widehat F|>2s\}\subset\{|\widehat U|>s\}\cup\{|\widehat V|>s\}$. By \eqref{eq:weak} and Chebyshev's inequality,
+\[
+\kappa_n\Bigl(\frac M{2s}\Bigr)^{n/k}\le\Bigl(\frac{2n\,e^{\nu(y_-)}}{bs}\Bigr)^{1/y_-}+\Bigl(\frac{2n\,e^{\nu(y_+)}\,b}s\Bigr)^{1/y_+} .
+\]
+Here $b,s>0$ are arbitrary. We choose them such that both terms on the right are equal to $1$; then $s=2n\exp\bigl(\frac12\nu(y_-)+\frac12\nu(y_+)\bigr)$, and $M\le2s(2/\kappa_n)^{k/n}$. Now $\nu''(\eta)=\frac n2\bigl(\frac1\eta-\frac1{1-\eta}\bigr)\in[0,n^2]$ for $\frac1{2n}\le\eta\le\frac12$, so $\frac12\nu(y_-)+\frac12\nu(y_+)\le\nu(y)+\frac12\delta^2n^2=\nu(y)+\frac18$. We obtain
+\[
+M\le8n\,\kappa_n^{1-2k/n}\,e^{a(k/n)},\qquad\text{hence}\qquad\Lambda_k\le8n\,\kappa_n^{1-2k/n}\,e^{a(k/n)}/\lambda_n(k) .
+\]
+
+It remains to show that $\log(\kappa_n^{1-2k/n}/\lambda_n(k))=-a(k/n)+O(\log n)$. The powers of $\pi$ cancel. By Stirling's formula, $\log\Gamma(x)=\phi(x)+O(\log n)$ for $\frac12\le x\le n$, where $\phi(x)=x\log x-x$. Since $\phi(cx)=c\phi(x)+cx\log c$, we get
+\begin{align*}
+\log\frac{\kappa_n^{1-2k/n}}{\lambda_n(k)}&=-(1-2y)\log\Gamma\bigl(\tfrac n2+1\bigr)-\log\Gamma\bigl(\tfrac{ny}2\bigr)+\log\Gamma\bigl(\tfrac{n(1-y)}2\bigr)\\
+&=\bigl[-(1-2y)-y+(1-y)\bigr]\phi\bigl(\tfrac n2\bigr)-\tfrac n2\bigl(y\log y-(1-y)\log(1-y)\bigr)+O(\log n)\\
+&=-a(y)+O(\log n) .\qedhere
+\end{align*}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:3}]
+The first inequality in \eqref{eq:thm3} follows from \eqref{eq:LambdaK} and Lemmas~\ref{lem:interp} and~\ref{lem:HY}. If $k\le n^{2/3}(\log n)^{1/3}$, then $3k^2/n^2\le3(\log n/n)^{2/3}$. If $k>n^{2/3}(\log n)^{1/3}$, then $C\log n/k\le C(\log n/n)^{2/3}$. As $\log n/n$ is bounded, the second inequality follows.
+\end{proof}
+
+\section{Even dimensions: proof of Theorem \ref{thm:4}}\label{s:even}
+
+In this section $n=2N$, $N\ge1$, and $0<k<N$ is a real number, except in the proof of Theorem~\ref{thm:4}. We write points of $\R^{2N}$ as $(y,z)$ with $y,z\in\R^N$ and put
+\[
+p=\frac{2N}{2N-k}=\frac n{n-k},\qquad p'=\frac{2N}k=\frac nk .
+\]
+
+\subsection{A bilinear identity}
+For even $f,g\in C(S^{2N-1})$ let $F=f_{[k]}$ and $\Gamma=g_{[k]}$; these functions are homogeneous of degree $-(2N-k)$. For $e,\zeta\in S^{N-1}$ and $w\in\R^N$ put
+\[
+\ph_e(w)=F(e,w),\qquad\chi_\zeta(w)=\Gamma(w,\zeta) .
+\]
+Then
+\begin{equation}\label{eq:decay}
+|\ph_e(w)|\le\|f\|_\infty(1+|w|^2)^{-(2N-k)/2},\qquad|\chi_\zeta(w)|\le\|g\|_\infty(1+|w|^2)^{-(2N-k)/2} ,
+\end{equation}
+so these functions belong to $L^1(\R^N)\cap L^p(\R^N)$. We denote by $\widehat{\ph_e}$ and $\widehat{\chi_\zeta}$ their Fourier transforms on $\R^N$. These are bounded continuous functions, which also depend continuously on $e$ and $\zeta$.
+
+Let $P\ge0$ be a measurable function on $\R^{2N}$ that is homogeneous of degree $-2N$. Then
+\begin{equation}\label{eq:polar}
+\int_{S^{2N-1}}P\,d\theta=\int_{S^{N-1}}\int_{\R^N}P(e,w)\,dw\,de=\int_{S^{N-1}}\int_{\R^N}P(w,\zeta)\,dw\,d\zeta .
+\end{equation}
+The same holds for real $P$ if these integrals are finite for $|P|$. To prove the first formula we compute the integral $Z$ of $P$ over the set $\{(y,z):1<|y|<2\}$ in two ways. In polar coordinates of $\R^{2N}$, where $y(\theta)$ is the first component of $\theta\in S^{2N-1}$, and with $y=re$, $z=rw$ we get
+\begin{align*}
+Z&=\int_{S^{2N-1}}P(\theta)\int_{\{r:\,1<r|y(\theta)|<2\}}\frac{dr}r\,d\theta=\log2\int_{S^{2N-1}}P\,d\theta ,\\
+Z&=\int_1^2r^{N-1}\,r^N\,r^{-2N}\,dr\int_{S^{N-1}}\int_{\R^N}P(e,w)\,dw\,de=\log2\int_{S^{N-1}}\int_{\R^N}P(e,w)\,dw\,de .
+\end{align*}
+The second formula is proved in the same way. We apply \eqref{eq:polar} to $|F|^p$ and $|\Gamma|^p$, which have degree $-2N$:
+\begin{equation}\label{eq:norms}
+\int_{S^{N-1}}\|\ph_e\|_{L^p(\R^N)}^p\,de=\int_{S^{2N-1}}|f|^p\,d\theta,\qquad\int_{S^{N-1}}\|\chi_\zeta\|_{L^p(\R^N)}^p\,d\zeta=\int_{S^{2N-1}}|g|^p\,d\theta .
+\end{equation}
+
+\begin{lemma}\label{lem:bilinear}
+Let $f\in C^\infty(S^{2N-1})$ and $g\in C(S^{2N-1})$ be even. Then
+\begin{equation}\label{eq:bilinear}
+\int_{S^{2N-1}}(T_kf)\,g\,d\theta=\int_{S^{N-1}}\int_{S^{N-1}}\int_0^\infty r^{k-1}\,\widehat{\ph_e}(r\zeta)\,\widehat{\chi_\zeta}(re)\,dr\,de\,d\zeta ,
+\end{equation}
+where the integral on the right converges absolutely.
+\end{lemma}
+
+\begin{proof}
+Let $G\in C_c^\infty(\R^{2N}\setminus\{0\})$ be related to $f$ as in Lemma~\ref{lem:FT}(b), with $z=k$, and let $\widetilde G(y,\eta)=\int_{\R^N}G(y,z)e^{-2\pi iz\cdot\eta}\,dz$ be its partial Fourier transform, which is a Schwartz function. By \eqref{eq:Tz} and polar coordinates, $\int_{S^{2N-1}}(T_kf)g\,d\theta=\int_{\R^{2N}}\widehat G\,\Gamma\,dx$. For fixed $\eta\ne0$ the function $\Gamma(\cdot,\eta)$ is integrable on $\R^N$, and $\widehat G(\cdot,\eta)$ is the Fourier transform of $\widetilde G(\cdot,\eta)$. So
+\begin{equation}\label{eq:bil1}
+\int_{\R^N}\widehat G(v,\eta)\,\Gamma(v,\eta)\,dv=\int_{\R^N}\widetilde G(y,\eta)\Bigl(\int_{\R^N}\Gamma(v,\eta)e^{-2\pi iv\cdot y}\,dv\Bigr)dy .
+\end{equation}
+If $\eta=s\zeta$ with $s>0$ and $|\zeta|=1$, then by homogeneity the integral in brackets is $s^{-(N-k)}\,\widehat{\chi_\zeta}(sy)$. We integrate \eqref{eq:bil1} over $\eta$ and use polar coordinates $\eta=s\zeta$, $y=te$. The result is
+\[
+\int_{S^{2N-1}}(T_kf)\,g\,d\theta=\int_{S^{N-1}}\int_{S^{N-1}}\int_0^\infty\!\int_0^\infty\widetilde G(te,s\zeta)\,\widehat{\chi_\zeta}(ste)\,t^{N-1}s^{k-1}\,dt\,ds\,de\,d\zeta .
+\]
+This integral converges absolutely, since $\widehat{\chi_\zeta}$ is bounded uniformly in $\zeta$ and $\widetilde G$ is a Schwartz function. The substitution $s=r/t$ transforms the two inner integrals into
+\[
+\int_0^\infty r^{k-1}\,\widehat{\chi_\zeta}(re)\Bigl(\int_0^\infty\widetilde G\bigl(te,\tfrac rt\zeta\bigr)\,t^{N-k-1}\,dt\Bigr)dr .
+\]
+The integral in brackets is $\widehat{\ph_e}(r\zeta)$. Indeed, $\ph_e(w)=\int_0^\infty G(te,tw)\,t^{2N-k-1}\,dt$, the Fourier transform of $w\mapsto G(te,tw)$ at $\xi$ is $t^{-N}\widetilde G(te,\xi/t)$, and Fubini's theorem applies because $\int_{\R^N}|G(te,tw)|\,dw\le Ct^{-N}$, $N-k>0$ and $G$ has compact support.
+\end{proof}
+
+We denote the right side of \eqref{eq:bilinear} by $B(f,g)$, for all even $f,g\in C(S^{2N-1})$. We will see in a moment that it always converges absolutely.
+
+\subsection{Lieb's inequality}
+For real functions $\ph\in L^p(\R^N)$ put
+\[
+\cD(\ph)=\int_{\R^N}\int_{\R^N}\frac{\ph(w)\ph(w')}{|w-w'|^k}\,dw\,dw' .
+\]
+By Lieb's theorem \cite[Theorem~3.1]{Lie83} (see also \cite[Theorem~4.3]{LL01}) this integral converges absolutely, and
+\begin{equation}\label{eq:Lieb}
+\cD(\ph)\le H_{N,k}\,\|\ph\|_{L^p(\R^N)}^2
+\end{equation}
+with a sharp constant $H_{N,k}$; for nonnegative $\ph\ne0$ there is equality if and only if
+\begin{equation}\label{eq:bubble}
+\ph(w)=C\,(c^2+|w-a|^2)^{-(2N-k)/2}\qquad\text{with }C,c>0,\ a\in\R^N .
+\end{equation}
+Since $\lambda_N(k)|w|^{-k}$ is the Fourier transform of $|\xi|^{-(N-k)}$ on $\R^N$, we also have \cite[Corollary~5.10]{LL01}
+\begin{equation}\label{eq:energy}
+\int_{\R^N}|\xi|^{k-N}\,|\widehat\ph(\xi)|^2\,d\xi=\lambda_N(k)\,\cD(\ph)\qquad(\ph\in L^p(\R^N)\text{ real}) .
+\end{equation}
+
+Let $f,g\in C(S^{2N-1})$ be even and real. By the Cauchy--Schwarz inequality, polar coordinates in $\R^N$, \eqref{eq:energy} and \eqref{eq:Lieb},
+\begin{align}
+|B(f,g)|&\le\Bigl(\int_{S^{N-1}}\int_{\R^N}|\xi|^{k-N}|\widehat{\ph_e}(\xi)|^2\,d\xi\,de\Bigr)^{1/2}\Bigl(\int_{S^{N-1}}\int_{\R^N}|\xi|^{k-N}|\widehat{\chi_\zeta}(\xi)|^2\,d\xi\,d\zeta\Bigr)^{1/2}\notag\\
+&\le\lambda_N(k)H_{N,k}\Bigl(\int_{S^{N-1}}\|\ph_e\|_{L^p(\R^N)}^2\,de\Bigr)^{1/2}\Bigl(\int_{S^{N-1}}\|\chi_\zeta\|_{L^p(\R^N)}^2\,d\zeta\Bigr)^{1/2} .\label{eq:CS}
+\end{align}
+The same estimate holds for the integral of the absolute values, so $B(f,g)$ is well defined. By \eqref{eq:decay}, $|B(f,g)|\le C\|f\|_\infty\|g\|_\infty$. So $B$ is continuous with respect to uniform convergence.
+
+\subsection{Proof of the inequality}
+Let $k$, $G$ and $K$ be as in Theorem~\ref{thm:4}, let $L=I_kK$, and put
+\[
+f=\rho_K^{\,n-k},\qquad h=\tfrac{n-k}k\,\rho_L^{\,k},\qquad g=h^{p'-1} .
+\]
+These are positive, even, continuous functions. For $\gamma\in G$ the body $\gamma L$ is the $k$-intersection body of $\gamma K=K$, by \eqref{eq:def}; so $\gamma L=L$ by uniqueness, and $f$, $h$, $g$ are $G$-invariant. By Lemma~\ref{lem:kint}(a) there are even $f^\eps\in C^\infty(S^{2N-1})$ with $f^\eps\to f$ and $T_kf^\eps\to h$ uniformly. We apply Lemma~\ref{lem:bilinear} to $f^\eps$ and $g$ and let $\eps\to0$:
+\begin{equation}\label{eq:hg}
+\int_{S^{2N-1}}hg\,d\theta=B(f,g) .
+\end{equation}
+
+Let $(\gamma_1,\gamma_2)\in G$. Then $\ph_{\gamma_1e}(\gamma_2w)=F(\gamma_1e,\gamma_2w)=\ph_e(w)$, and so $\|\ph_{\gamma_1e}\|_{L^p(\R^N)}=\|\ph_e\|_{L^p(\R^N)}$. As the first projection of $G$ is transitive on $S^{N-1}$, $\|\ph_e\|_{L^p(\R^N)}$ does not depend on $e$. In the same way, $\chi_{\gamma_2\zeta}(\gamma_1w)=\chi_\zeta(w)$ and the transitivity of the second projection show that $\|\chi_\zeta\|_{L^p(\R^N)}$ does not depend on $\zeta$. By \eqref{eq:norms}, $\|\ph_e\|_{L^p(\R^N)}^p=|S^{N-1}|^{-1}\int f^p\,d\theta$ and $\|\chi_\zeta\|_{L^p(\R^N)}^p=|S^{N-1}|^{-1}\int g^p\,d\theta$. So \eqref{eq:hg} and \eqref{eq:CS} give
+\begin{equation}\label{eq:hgbound}
+\int_{S^{2N-1}}hg\,d\theta\le\lambda_N(k)H_{N,k}|S^{N-1}|^{1-2/p}\Bigl(\int_{S^{2N-1}}f^p\,d\theta\Bigr)^{1/p}\Bigl(\int_{S^{2N-1}}g^p\,d\theta\Bigr)^{1/p} .
+\end{equation}
+For $f=g=1$ all $\ph_e$ and $\chi_\zeta$ are equal to the function
+\begin{equation}\label{eq:ph0}
+\ph_0(w)=(1+|w|^2)^{-(2N-k)/2} ,
+\end{equation}
+which is of the form \eqref{eq:bubble}, and $\widehat{\ph_e}(r\zeta)=\widehat{\chi_\zeta}(re)$ depends only on $r$. So both inequalities in \eqref{eq:CS} are equalities, and by Lemma~\ref{lem:bilinear} there is equality in \eqref{eq:hgbound} with $h=T_k1=\lambda_n(k)$. This determines the constant in \eqref{eq:hgbound}. In terms of the norms in $L^p(\sigma)$, \eqref{eq:hgbound} says that
+\[
+\int_{S^{2N-1}}hg\,d\sigma\le\lambda_n(k)\,\|f\|_p\,\|g\|_p .
+\]
+As $g=h^{p'-1}$, the left side is $\|h\|_{p'}^{p'}$ and $\|g\|_p=\|h\|_{p'}^{p'-1}$. Hence $\|h\|_{p'}\le\lambda_n(k)\|f\|_p$. By \eqref{eq:vol} and \eqref{eq:ball}, this is $|I_kK|\le|I_kB_K|$.
+
+\subsection{The equality cases}
+If $K$ is a centred ellipsoid, then equality holds by Lemma~\ref{lem:linear}. Conversely, let $|I_kK|=|I_kB_K|$. Then \eqref{eq:hgbound} is an equality for $f$ and $g=h^{p'-1}$, and so both inequalities in \eqref{eq:CS} are equalities. By the equality cases in \eqref{eq:Lieb}, for almost every $e$ and almost every $\zeta$
+\begin{equation}\label{eq:extremals}
+\ph_e(w)=C_e(c_e^2+|w-a_e|^2)^{-(2N-k)/2},\qquad\chi_\zeta(w)=D_\zeta(d_\zeta^2+|w-b_\zeta|^2)^{-(2N-k)/2}
+\end{equation}
+with $C_e,c_e,D_\zeta,d_\zeta>0$ and $a_e,b_\zeta\in\R^N$. Let $\mathsf m(|\xi|)$ be the Fourier transform of $\ph_0$ on $\R^N$. Writing $\ph_0$ as an average of Gaussian functions, we get
+\[
+\mathsf m(r)=c\int_0^\infty t^{\frac{N-k}2-1}\,e^{-t-\pi^2r^2/t}\,dt ,\qquad c>0,
+\]
+which is finite, positive and strictly decreasing on $[0,\infty)$. By \eqref{eq:extremals},
+\[
+\widehat{\ph_e}(r\zeta)=C_ec_e^{-(N-k)}e^{-2\pi ir\,a_e\cdot\zeta}\,\mathsf m(c_er),\qquad\widehat{\chi_\zeta}(re)=D_\zeta d_\zeta^{-(N-k)}e^{-2\pi ir\,b_\zeta\cdot e}\,\mathsf m(d_\zeta r) .
+\]
+Since \eqref{eq:hg} is positive, equality in the Cauchy--Schwarz inequality means that there is a constant $q_0>0$ with $\widehat{\ph_e}(r\zeta)=q_0\overline{\widehat{\chi_\zeta}(re)}$ for almost every $(e,\zeta,r)$. By continuity in $r$, for almost every $(e,\zeta)$ this holds for all $r>0$. Letting $r\to0$ we get $C_ec_e^{-(N-k)}=q_0D_\zeta d_\zeta^{-(N-k)}$. Taking absolute values we get $\mathsf m(c_er)=\mathsf m(d_\zeta r)$, so $c_e=d_\zeta$. Then $e^{2\pi ir(a_e\cdot\zeta+b_\zeta\cdot e)}=1$ for all $r>0$, so $a_e\cdot\zeta=-b_\zeta\cdot e$.
+
+All this holds for almost every $(e,\zeta)$. So $c_e=c$ and $C_e=C$ for almost every $e$, with constants $c,C>0$. We choose linearly independent $\zeta_1,\dots,\zeta_N$ such that $a_e\cdot\zeta_i=-b_{\zeta_i}\cdot e$ for almost every $e$. This shows that $a_e=Ae$ for almost every $e$, with a fixed $N\times N$ matrix $A$. By the continuity of $F$, $F(e,w)=C(c^2+|w-Ae|^2)^{-(2N-k)/2}$ for all $e\in S^{N-1}$ and $w\in\R^N$. By homogeneity and continuity,
+\[
+\|(y,z)\|_K^{-(2N-k)}=F(y,z)=C\,\bigl(c^2|y|^2+|z-Ay|^2\bigr)^{-(2N-k)/2}\qquad\text{for all }(y,z)\ne0 .
+\]
+So $\|\cdot\|_K^2$ is a positive definite quadratic form, and $K$ is a centred ellipsoid. This completes the proof of Theorem~\ref{thm:4}. \qed
+
+\begin{remark}[Two classes in which $I_kK$ always exists]\label{rem:positive}
+In the classes (i) and (iii) of Section~\ref{ss:results} the bilinear form $B$ reduces to the form in Lieb's inequality. We use \eqref{eq:energy} in the polarized form (apply it to $\ph\pm\chi(-\,\cdot)$ and subtract; the left side below is real by symmetry)
+\begin{equation}\label{eq:polarized}
+\int_{\R^N}|\xi|^{k-N}\,\widehat\ph(\xi)\,\widehat\chi(\xi)\,d\xi=\lambda_N(k)\int_{\R^N}\int_{\R^N}\frac{\ph(w)\chi(w')}{|w+w'|^k}\,dw\,dw' .
+\end{equation}
+
+\emph{Class} (i). Let $f\in C^\infty(S^{2N-1})$ be even and let $F=f_{[k]}$ depend only on $|y|$ and $|z|$. Then all $\ph_e$ are equal to one radial function $\ph$, and $\widehat{\ph_e}(r\zeta)=\widehat\ph(re)$. By Lemma~\ref{lem:bilinear}, \eqref{eq:polarized} and \eqref{eq:polar}, for every even $g\in C(S^{2N-1})$
+\[
+\int_{S^{2N-1}}(T_kf)g\,d\theta=\int_{S^{N-1}}\int_{\R^N}\Bigl(\lambda_N(k)\int_{\R^N}\frac{\ph(w)}{|w-w'|^k}\,dw\Bigr)\Gamma(w',\zeta)\,dw'\,d\zeta .
+\]
+So $\widehat F(w',\zeta)=\lambda_N(k)\int_{\R^N}\ph(w)|w-w'|^{-k}\,dw$ for $|\zeta|=1$, and $T_kf\ge0$ if $f\ge0$.
+
+\emph{Class} (iii), $k=3$. Let $f\in C^\infty(S^7)$ be even and invariant under right multiplication by unit quaternions, and let $g\in C(S^7)$ have the same properties. Then $\ph_e(w)=F(e,w)=F(1,w\bar e)$ and $\chi_\zeta(w)=\Gamma(w\bar\zeta,1)$. Put $\ph(w)=F(1,w)$ and $\chi(w)=\Gamma(w,1)$. As right multiplication by a unit quaternion and conjugation are orthogonal maps of $\HH$, we have $\widehat{\ph_e}(r\zeta)=\widehat\ph(r\zeta\bar e)$ and $\widehat{\chi_\zeta}(re)=\widehat\chi(re\bar\zeta)$. For fixed $e$ we substitute $\omega=\zeta\bar e$ in \eqref{eq:bilinear}, note that $e\bar\zeta=\bar\omega$, and use \eqref{eq:polarized}:
+\[
+\int_{S^7}(T_3f)g\,d\theta=|S^3|\int_{\HH}|\xi|^{-1}\,\widehat\ph(\xi)\,\widehat\chi(\bar\xi)\,d\xi=|S^3|\,\lambda_4(3)\int_{\HH}\int_{\HH}\frac{\ph(w)\chi(w')}{|w+\bar w'|^3}\,dw\,dw' .
+\]
+Since $T_3f$ is in the same class, it follows that $T_3f\ge0$ if $f\ge0$. In this class the inequality of Theorem~\ref{thm:4} for $(n,k)=(8,3)$ is therefore Lieb's inequality for the two functions $\ph$ and $w\mapsto\chi(-\bar w)$ on $\R^4$, since $\int_{S^7}f^p\,d\theta=|S^3|\,\|\ph\|_{L^p(\R^4)}^p$ by \eqref{eq:norms}. (The functions in this class are functions on $S^4$, the base of the Hopf fibration of $S^7$, and by stereographic projection the inequality becomes Lieb's inequality on $S^4$.)
+
+\emph{Existence.} In both cases $|T_kf|\le\|f\|_\infty\lambda_n(k)$ for smooth $f$ in the class. Let $K$ be a body in the class. If we regularize $\rho_K^{\,n-k}$ as in the proof of Lemma~\ref{lem:kint} and then average over the compact group $G$, we get positive smooth functions $f_j$ in the class with $f_j\to\rho_K^{\,n-k}$ uniformly. Then $T_kf_j$ converges uniformly to a function $h$, and $h\ge\lambda_n(k)\min\rho_K^{\,n-k}>0$. So $I_kK$ exists by Lemma~\ref{lem:kint}(b).
+\end{remark}
+
+\section{The remaining cases}\label{s:remaining}
+
+\subsection{A reduction for even \texorpdfstring{$n$}{n}}\label{ss:reduction}
+We keep the notation of Section~\ref{s:even}: $0<k<N$ is real, $p=2N/(2N-k)$, $p'=2N/k$. For nonnegative $\chi\in L^1(\R^N)\cap L^p(\R^N)$ let
+\[
+R_\chi(e)=\int_0^\infty r^{k-1}\,|\widehat\chi(re)|^2\,dr\in[0,\infty],\qquad e\in S^{N-1} .
+\]
+By \eqref{eq:energy}, $\int_{S^{N-1}}R_\chi\,de=\lambda_N(k)\cD(\chi)$. If $\chi$ is radial, then $R_\chi$ is constant, and
+\begin{equation}\label{eq:radial}
+R_\chi=\frac{\lambda_N(k)}{|S^{N-1}|}\,\cD(\chi)\qquad(\chi\text{ radial}) .
+\end{equation}
+For the function $\ph_0$ in \eqref{eq:ph0} the right side of \eqref{eq:radial} is $D_{N,k}\|\ph_0\|_{L^p(\R^N)}^2$ with $D_{N,k}=\lambda_N(k)H_{N,k}/|S^{N-1}|$. We consider the following statement.
+
+\medskip\noindent
+(M)$_{N,k}$\quad $\|R_\chi\|_{L^{N/k}(\sigma)}\le D_{N,k}\,\|\chi\|_{L^p(\R^N)}^2$\quad for all nonnegative $\chi\in L^1(\R^N)\cap L^p(\R^N)$.
+
+\medskip\noindent
+Here $\sigma$ is the invariant probability measure on $S^{N-1}$. The constant $D_{N,k}$ is the one that gives equality for $\ph_0$. Lieb's inequality \eqref{eq:Lieb} for $\chi$ is the weaker inequality with the norm of $L^1(\sigma)$ on the left. Statement (M)$_{N,k}$ is invariant under invertible affine maps of $\R^N$: translations do not change $|\widehat\chi|$, and for $A\in\GL(N)$ both sides for $\chi\circ A$ are $|\det A|^{-2+k/N}$ times those for $\chi$. By Fatou's lemma it is sufficient to prove (M)$_{N,k}$ for nonnegative $\chi\in C_c^\infty(\R^N)$. Indeed, if $\chi_j\to\chi$ in $L^1$ and in $L^p$, then $\widehat{\chi_j}\to\widehat\chi$ uniformly, so $R_\chi\le\liminf R_{\chi_j}$ pointwise and $\|R_\chi\|_{L^{N/k}(\sigma)}\le\liminf\|R_{\chi_j}\|_{L^{N/k}(\sigma)}$.
+
+We also consider the functional form of \eqref{eq:conj}. For an integer $d\ge1$ and real $0<k<d$ let (S)$_{d,k}$ be the statement
+
+\medskip\noindent
+(S)$_{d,k}$\quad $\|(T_k^{(d)}f)_+\|_{d/k}\le\lambda_d(k)\,\|f\|_{d/(d-k)}$\quad for all positive even $f\in C^\infty(S^{d-1})$,
+
+\medskip\noindent
+where $u_+=\max\{u,0\}$. If $k$ is an integer, then, by Lemmas~\ref{lem:kint}(a) and~\ref{lem:transfer}, statement (S)$_{n,k}$ implies \eqref{eq:conj} for all origin-symmetric star bodies $K\subset\R^n$ for which $I_kK$ exists.
+
+\begin{lprop}{5}\label{prop:5}
+Let $N\ge1$ be an integer and let $0<k<N$ be real.
+\begin{enumerate}
+\item[(a)] \textup{(M)}$_{N,k}$ implies \textup{(S)}$_{2N,k}$. In particular, if $k$ is an integer and \textup{(M)}$_{N,k}$ holds, then $|I_kK|\le|I_kB_K|$ for every origin-symmetric star body $K\subset\R^{2N}$ for which $I_kK$ exists.
+\item[(b)] \textup{(S)}$_{N,k}$ implies \textup{(M)}$_{N,k}$. Hence \textup{(S)}$_{N,k}$ implies \textup{(S)}$_{2N,k}$.
+\item[(c)] \textup{(M)}$_{N,k}$ holds if $N/k$ is an integer.
+\end{enumerate}
+\end{lprop}
+
+\begin{proof}[Proof of \textup{(a)}]
+Let $f\in C^\infty(S^{2N-1})$ be positive and even, let $g\in C(S^{2N-1})$ be nonnegative and even, and let $\ph_e$, $\chi_\zeta$ be as in Section~\ref{s:even}. Put $X(e,\zeta)=R_{\ph_e}(\zeta)^{1/2}$ and $Y(e,\zeta)=R_{\chi_\zeta}(e)^{1/2}$. By Lemma~\ref{lem:bilinear} and the Cauchy--Schwarz inequality for the integral over $r$,
+\[
+\int_{S^{2N-1}}(T_kf)g\,d\theta\le\int_{S^{N-1}}\int_{S^{N-1}}X(e,\zeta)\,Y(e,\zeta)\,de\,d\zeta .
+\]
+As $p'/2=N/k$, (M)$_{N,k}$ says that $\|X(e,\cdot)\|_{L^{p'}(\sigma)}\le D_{N,k}^{1/2}\|\ph_e\|_{L^p(\R^N)}$ for every $e$ and $\|Y(\cdot,\zeta)\|_{L^{p'}(\sigma)}\le D_{N,k}^{1/2}\|\chi_\zeta\|_{L^p(\R^N)}$ for every $\zeta$. We use H\"older's inequality in $\zeta$ and in $e$, and then Minkowski's integral inequality, which applies because $p\le p'$:
+\begin{align*}
+\iint XY\,d\sigma(\zeta)\,d\sigma(e)&\le\int\|X(e,\cdot)\|_{L^{p'}(\sigma)}\|Y(e,\cdot)\|_{L^p(\sigma)}\,d\sigma(e)\\
+&\le\Bigl(\int\|X(e,\cdot)\|_{L^{p'}(\sigma)}^p\,d\sigma(e)\Bigr)^{1/p}\Bigl(\int\|Y(e,\cdot)\|_{L^p(\sigma)}^{p'}\,d\sigma(e)\Bigr)^{1/p'}\\
+&\le\Bigl(\int\|X(e,\cdot)\|_{L^{p'}(\sigma)}^p\,d\sigma(e)\Bigr)^{1/p}\Bigl(\int\|Y(\cdot,\zeta)\|_{L^{p'}(\sigma)}^p\,d\sigma(\zeta)\Bigr)^{1/p}\\
+&\le D_{N,k}\Bigl(\int\|\ph_e\|_{L^p(\R^N)}^p\,d\sigma(e)\Bigr)^{1/p}\Bigl(\int\|\chi_\zeta\|_{L^p(\R^N)}^p\,d\sigma(\zeta)\Bigr)^{1/p} .
+\end{align*}
+By \eqref{eq:norms} the last expression is a constant times $\|f\|_p\|g\|_p$. For $f=g=1$ we have $\ph_e=\chi_\zeta=\ph_0$, and all inequalities above are equalities. So the constant is determined by this case, and we get $\int(T_kf)g\,d\sigma\le\lambda_{2N}(k)\|f\|_p\|g\|_p$. With $g=(T_kf)_+^{p'-1}$ this is (S)$_{2N,k}$.
+\end{proof}
+
+For the proof of (b) and (c) let $\chi\in C_c^\infty(\R^N)$ be nonnegative, and let $\chi^*$ be its symmetric decreasing rearrangement. The function
+\[
+a_\chi(x)=\int_{\R^N}\chi(w+x)\chi(w)\,dw
+\]
+is even, nonnegative and belongs to $C_c^\infty(\R^N)$, and $\widehat{a_\chi}=|\widehat\chi|^2$. We apply Lemma~\ref{lem:FT}(a) and \eqref{eq:Tz} in $\R^N$ with $G=a_\chi$ and $z=k$. They show that
+\begin{equation}\label{eq:RT}
+R_\chi=T_k^{(N)}m_\chi,\qquad m_\chi(\theta)=\int_0^\infty a_\chi(r\theta)\,r^{N-k-1}\,dr ,
+\end{equation}
+and $m_\chi$ is a nonnegative even function in $C^\infty(S^{N-1})$. (For a convex body $A$ and $\chi=\one_A$, $m_\chi^{1/(N-k)}$ is proportional to the radial function of a radial mean body of $A$; see \cite{HL25}.)
+
+\begin{proof}[Proof of \textup{(b)}]
+Let $v\in C^\infty(S^{N-1})$ be positive and even, and let $Q$ be the Fourier transform of $v_{[k]}$ on $\R^N$. So $Q$ is homogeneous of degree $-k$ and $Q=T_k^{(N)}v$ on $S^{N-1}$. In polar coordinates and by the definition of the Fourier transform of $v_{[k]}$,
+\begin{equation}\label{eq:RvQ}
+\int_{S^{N-1}}R_\chi v\,d\theta=\int_{\R^N}v_{[k]}\,\widehat{a_\chi}\,d\xi=\int_{\R^N}Q\,a_\chi\,dx\le\int_{\R^N}\int_{\R^N}\chi(w)\chi(w')\,Q_+(w-w')\,dw\,dw' .
+\end{equation}
+For $t>0$ the set $\{Q_+>t\}$ is the dilate of $\{Q_+>1\}$ by the factor $t^{-1/k}$, and $|\{Q_+>t\}|=\kappa_Nt^{-N/k}\|Q_+\|_{N/k}^{N/k}$. So the symmetric decreasing rearrangement of $Q_+$ is $\|Q_+\|_{N/k}|x|^{-k}$. By Riesz's inequality, (S)$_{N,k}$ and Lieb's inequality, the last integral in \eqref{eq:RvQ} is at most
+\[
+\|Q_+\|_{N/k}\,\cD(\chi^*)\le\lambda_N(k)\,\|v\|_{N/(N-k)}\,H_{N,k}\,\|\chi\|_{L^p(\R^N)}^2 .
+\]
+Since $R_\chi$ is nonnegative, even and continuous, taking the supremum over all $v$ with $\|v\|_{N/(N-k)}=1$ we get (M)$_{N,k}$ for $\chi\in C_c^\infty(\R^N)$, and therefore for all $\chi$. The second statement follows from (a).
+\end{proof}
+
+The combination of Riesz's and Lieb's inequalities for a kernel whose superlevel sets are dilates of one set is due to Haddad and Ludwig \cite{HL25}. Part (c) is contained in the following lemma, which we state in a more general form for later use.
+
+\begin{lemma}\label{lem:integer}
+Let $l\ge2$ be an integer, $k=N/l$ and $p=2N/(2N-k)$. For every nonnegative $\chi\in L^1(\R^N)\cap L^p(\R^N)$
+\begin{equation}\label{eq:integer}
+\|R_\chi\|_{L^l(\sigma)}\le\frac{\lambda_N(k)}{|S^{N-1}|}\,\cD(\chi^*) ,
+\end{equation}
+with equality if $\chi=\chi^*$.
+\end{lemma}
+
+\begin{proof}
+The equality for $\chi=\chi^*$ is \eqref{eq:radial}. Let first $\chi\in C_c^\infty(\R^N)$. By \eqref{eq:RT}, $R_\chi=T_k^{(N)}m_\chi$, and both $R_\chi$ and $m_\chi$ are nonnegative. So Lemma~\ref{lem:product}(b) and Theorem~\ref{thm:multi} in $\R^N$, with all functions equal to $m_\chi$ and all parameters equal to $k$, give
+\[
+\|R_\chi\|_{L^l(\sigma)}\le\lambda_N(k)\,\|m_\chi\|_{N/(N-k)}
+\]
+if $l\ge3$. For $l=2$ there is equality by Lemma~\ref{lem:product}(b), since $\lambda_N(N/2)=1$. Let $v\ge0$ be a continuous function on $S^{N-1}$ with $\|v\|_{N/k}=1$. In polar coordinates
+\[
+\int_{S^{N-1}}m_\chi v\,d\theta=\int_{\R^N}a_\chi(x)\,|x|^{-k}v(x/|x|)\,dx=\int_{\R^N}\int_{\R^N}\chi(w)\chi(w')\,|w-w'|^{-k}\,v\Bigl(\frac{w-w'}{|w-w'|}\Bigr)dw\,dw' .
+\]
+The symmetric decreasing rearrangement of $|x|^{-k}v(x/|x|)$ is $\|v\|_{N/k}|x|^{-k}=|x|^{-k}$, as in the proof of (b). By Riesz's inequality the right side is at most $\cD(\chi^*)$. By duality $\|m_\chi\|_{N/(N-k)}\le|S^{N-1}|^{-1}\cD(\chi^*)$, and \eqref{eq:integer} follows.
+
+For general $\chi$ choose nonnegative $\chi_j\in C_c^\infty(\R^N)$ with $\chi_j\to\chi$ in $L^1$ and in $L^p$. As we have seen above, $\|R_\chi\|_{L^l(\sigma)}\le\liminf\|R_{\chi_j}\|_{L^l(\sigma)}$. Moreover, $\|\chi_j^*-\chi^*\|_{L^p(\R^N)}\le\|\chi_j-\chi\|_{L^p(\R^N)}$ by \cite[Theorem~3.5]{LL01}, so $\cD(\chi_j^*)\to\cD(\chi^*)$ by the Hardy--Littlewood--Sobolev inequality.
+\end{proof}
+
+\begin{proof}[Proof of \textup{(c)}]
+By \eqref{eq:Lieb}, $\cD(\chi^*)\le H_{N,k}\|\chi^*\|_{L^p(\R^N)}^2=H_{N,k}\|\chi\|_{L^p(\R^N)}^2$. So \eqref{eq:integer} implies (M)$_{N,k}$.
+\end{proof}
+
+\subsection{A consequence for indicator functions}
+For $\chi=\one_A$, Lemma~\ref{lem:integer} gives the following inequality.
+
+\begin{corollary}\label{cor:Fmean}
+Let $l\ge2$ be an integer and $k=N/l$. Let $A\subset\R^N$ be a measurable set of finite measure, and let $A^*$ be the centred ball with $|A^*|=|A|$. Then
+\begin{equation}\label{eq:Fmean}
+\int_{S^{N-1}}\Bigl(\int_0^\infty r^{k-1}|\widehat{\one_A}(r\theta)|^2\,dr\Bigr)^l\,d\theta\ \le\ \int_{S^{N-1}}\Bigl(\int_0^\infty r^{k-1}|\widehat{\one_{A^*}}(r\theta)|^2\,dr\Bigr)^l\,d\theta .
+\end{equation}
+\end{corollary}
+
+If $A$ is a convex body, then the left side of \eqref{eq:Fmean} is, up to a factor that depends only on $N$, $l$ and $|A|$, the volume of the Fourier mean body $F_kA$ introduced by Langharst, Manui and Zvavitch \cite{LMZ26}. For $k\le1$, \eqref{eq:Fmean} for convex bodies is \cite[Theorem~15]{LMZ26}. The authors write that they do not know if the inequality can hold for any exponent greater than $1$. By Corollary~\ref{cor:Fmean} it holds for all exponents $k=N/l$ with an integer $l\ge2$, for example for $k=2$ and all even $N\ge4$. For $l=2$, \eqref{eq:Fmean} follows directly from Parseval's formula on the sphere and the inequality of Haddad and Ludwig for radial mean bodies (see \cite{HL25} and the references there); for $l\ge3$ we need Theorem~\ref{thm:multi}.
+
+\subsection{What remains open}\label{ss:open}
+As far as we know, the question of Koldobsky, Paouris and Zymonopoulou is open for the integers $k<n/2$ that do not divide $n$. The first open case is $n=5$, $k=2$, where one would like to know whether
+\[
+\|T_2f\|_{5/2}\le\lambda_5(2)\,\|f\|_{5/3}\qquad\text{for all positive even }f\in C^\infty(S^4)\text{ with }T_2f>0 .
+\]
+In this case \eqref{eq:threelines} and Lemma~\ref{lem:transfer} give $|I_2K|\le1.12\,|I_2B_K|$.
+For even $n$ the first open case is $n=8$, $k=3$. By Proposition~\ref{prop:5}(a), it would follow from (M)$_{4,3}$, that is, from
+\[
+\Bigl\|\int_0^\infty r^2\,|\widehat\chi(r\,\cdot)|^2\,dr\Bigr\|_{L^{4/3}(\sigma)}\le D_{4,3}\,\|\chi\|_{L^{8/5}(\R^4)}^2\qquad\text{for all nonnegative }\chi\in L^1(\R^4)\cap L^{8/5}(\R^4) .
+\]
+We do not know whether (M)$_{N,k}$ is true for $N/2<k<N$. For $k<N/2$, Proposition~\ref{prop:5}(b) reduces the pair $(2N,k)$ to the pair $(N,k)$ in the form (S); for example, $(14,3)$ is reduced to $(7,3)$. In favour of \eqref{eq:conj} in the open cases there are Yaskin's local theorem and Theorems~\ref{thm:3} and~\ref{thm:4}; numerical experiments for several pairs with $k\nmid n$, among them $(5,2)$ and $(8,3)$, gave no counterexample.
+
+Two natural approaches do not give the sharp inequality.
+
+\emph{Interpolation.} By Step~3 of the proof of Lemma~\ref{lem:interp}, $(\log\lambda_n)''(s)=\frac14[\psi'(\frac s2)-\psi'(\frac{n-s}2)]>0$ for $0<s<n/2$. So $\log\lambda_n$ is strictly convex on $(0,n/2)$, and interpolation between two different exponents always gives a constant that is larger than $\lambda_n(k)$.
+
+\emph{The route through \textup{(S)}$_{N,k}$.} If $N\ge2$ and $N/2<k<N$, then (M)$_{N,k}$ cannot be deduced from (S)$_{N,k}$ as in Proposition~\ref{prop:5}(b), because (S)$_{N,k}$ is false. For $(N,k)=(4,3)$ this follows from Theorem~\ref{thm:1}(b), since there are bodies $K\subset\R^4$ other than ellipsoids for which $I_3K$ exists. In general, let $Y$ be a spherical harmonic of degree $2j$, considered also as a homogeneous harmonic polynomial. The Fourier transform of $Y(x)e^{-\pi|x|^2}$ is $(-1)^jY(\xi)e^{-\pi|\xi|^2}$ by the Bochner--Hecke formula \cite[Chapter~IV]{SW71}, so Lemma~\ref{lem:FT}(a) with $G=Ye^{-\pi|\cdot|^2}$ gives
+\[
+T_k^{(N)}Y=\mu_jY,\qquad\mu_j=(-1)^j\pi^{\frac N2-k}\,\frac{\Gamma(j+\frac k2)}{\Gamma(j+\frac{N-k}2)},\qquad|\mu_j|\ge c\,j^{k-N/2}\to\infty .
+\]
+Suppose that (S)$_{N,k}$ holds. For positive $f$ we have $\int T_k^{(N)}f\,d\sigma=\lambda_N(k)\int f\,d\sigma>0$, by Lemma~\ref{lem:product}(b) with $l=2$, $z_1=k$ and $f_2=1$. So, with $T_k=T_k^{(N)}$, $\|T_kf\|_1\le2\|(T_kf)_+\|_1\le2\lambda_N(k)\|f\|_{N/(N-k)}$. Every even $f\in C^\infty(S^{N-1})$ is a difference of two positive even functions in $C^\infty(S^{N-1})$ with norms at most $2\|f\|_{N/(N-k)}+\eps$. Hence $\|T_kf\|_1\le C\|f\|_{N/(N-k)}$ for all even $f\in C^\infty(S^{N-1})$. Now let $Y$ be a random spherical harmonic of degree $2j$ with a rotation invariant Gaussian distribution and variance $1$ at every point. Then the expectations of $\|Y\|_1$ and of $\|Y\|_{N/(N-k)}^{N/(N-k)}$ do not depend on $j$. It follows that $|\mu_j|$ is bounded, a contradiction.
+
+If $n/k$ is an integer, the volume of $I_kK$ is given by a multilinear form with a positive kernel; for other $n/k$ we do not know such a formula. The same difficulty separates the case of even integers $p'$ in the sharp Hausdorff--Young inequality from the general case, which was settled by Beckner \cite{Bec75} by a different method.
+
+\begin{remark}[Exponents below $1$]\label{rem:small}
+For $N=1$ the even functions on $S^0=\{-1,1\}$ are constant, so (S)$_{1,k}$ is trivial for all real $0<k<1$. By Proposition~\ref{prop:5}(b), (S)$_{n,k}$ holds for all $n=2^j$, $j\ge1$, and all real $0<k<1$. For $0<k<1$ and $\rho_K\in C^\infty(\sph)$, the function $T_k\rho_K^{\,n-k}(\theta)$ is a positive multiple of $\int_K|x\cdot\theta|^{-k}\,dx$ \cite[Corollary~3.15]{Kol05}. So in these dimensions the inequality of \cite{APPS24} described in Section~\ref{ss:earlier} holds for origin-symmetric star bodies $K$ and all real exponents $0<k<1$, without the condition that $n/k$ is an integer; if $\rho_K$ is only continuous, we approximate it uniformly by smooth functions.
+\end{remark}
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{ANRY23}
+
+\bibitem[APPS24]{APPS24}
+R.~Adamczak, G.~Paouris, P.~Pivovarov and P.~Simanjuntak, \emph{From intersection bodies to dual centroid bodies: a stochastic approach to isoperimetry}, J. Eur. Math. Soc. (2024), published online first, \href{https://doi.org/10.4171/jems/1570}{doi:10.4171/jems/1570}; \href{https://arxiv.org/abs/2211.16263}{arXiv:2211.16263}. Theorem numbers refer to the arXiv version.
+
+\bibitem[ANRY23]{ANRY23}
+M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin and V.~Yaskin, \emph{Analysis and geometry near the unit ball: proofs, counterexamples, and open questions}, in: Harmonic Analysis and Convexity, Adv. Anal. Geom. \textbf{9}, De Gruyter, Berlin, 2023, 445--468, \href{https://doi.org/10.1515/9783110775389-011}{doi:10.1515/9783110775389-011}.
+
+\bibitem[Bec75]{Bec75}
+W.~Beckner, \emph{Inequalities in Fourier analysis}, Ann. of Math. (2) \textbf{102} (1975), no.~1, 159--182, \href{https://doi.org/10.2307/1970980}{doi:10.2307/1970980}.
+
+\bibitem[BLL74]{BLL74}
+H.~J.~Brascamp, E.~H.~Lieb and J.~M.~Luttinger, \emph{A general rearrangement inequality for multiple integrals}, J. Funct. Anal. \textbf{17} (1974), no.~2, 227--237, \href{https://doi.org/10.1016/0022-1236(74)90013-5}{doi:10.1016/0022-1236(74)90013-5}.
+
+\bibitem[Bur96]{Bur96}
+A.~Burchard, \emph{Cases of equality in the Riesz rearrangement inequality}, Ann. of Math. (2) \textbf{143} (1996), no.~3, 499--527, \href{https://doi.org/10.2307/2118534}{doi:10.2307/2118534}.
+
+\bibitem[Bus53]{Bus53}
+H.~Busemann, \emph{Volume in terms of concurrent cross-sections}, Pacific J. Math. \textbf{3} (1953), no.~1, 1--12, \href{https://doi.org/10.2140/pjm.1953.3.1}{doi:10.2140/pjm.1953.3.1}.
+
+\bibitem[BS60]{BS60}
+H.~Busemann and E.~G.~Straus, \emph{Area and normality}, Pacific J. Math. \textbf{10} (1960), no.~1, 35--72, \href{https://doi.org/10.2140/pjm.1960.10.35}{doi:10.2140/pjm.1960.10.35}.
+
+\bibitem[Gar06]{Gar06}
+R.~J.~Gardner, \emph{Geometric Tomography}, 2nd ed., Encyclopedia Math. Appl. \textbf{58}, Cambridge Univ. Press, Cambridge, 2006, \href{https://doi.org/10.1017/CBO9781107341029}{doi:10.1017/CBO9781107341029}.
+
+\bibitem[GKS99]{GKS99}
+R.~J.~Gardner, A.~Koldobsky and T.~Schlumprecht, \emph{An analytic solution to the Busemann--Petty problem on sections of convex bodies}, Ann. of Math. (2) \textbf{149} (1999), no.~2, 691--703, \href{https://doi.org/10.2307/120978}{doi:10.2307/120978}.
+
+\bibitem[Gri91]{Gri91}
+E.~L.~Grinberg, \emph{Isoperimetric inequalities and identities for $k$-dimensional cross-sections of convex bodies}, Math. Ann. \textbf{291} (1991), no.~1, 75--86, \href{https://doi.org/10.1007/BF01445191}{doi:10.1007/BF01445191}.
+
+\bibitem[HL25]{HL25}
+J.~Haddad and M.~Ludwig, \emph{Affine Hardy--Littlewood--Sobolev inequalities}, J. Eur. Math. Soc. (2025), published online first, \href{https://doi.org/10.4171/jems/1648}{doi:10.4171/jems/1648}; \href{https://arxiv.org/abs/2212.12194}{arXiv:2212.12194}.
+
+\bibitem[Kol99]{Kol99}
+A.~Koldobsky, \emph{A generalization of the Busemann--Petty problem on sections of convex bodies}, Israel J. Math. \textbf{110} (1999), no.~1, 75--91, \href{https://doi.org/10.1007/BF02808176}{doi:10.1007/BF02808176}.
+
+\bibitem[Kol00]{Kol00}
+A.~Koldobsky, \emph{A functional analytic approach to intersection bodies}, Geom. Funct. Anal. \textbf{10} (2000), no.~6, 1507--1526, \href{https://doi.org/10.1007/PL00001659}{doi:10.1007/PL00001659}.
+
+\bibitem[Kol05]{Kol05}
+A.~Koldobsky, \emph{Fourier Analysis in Convex Geometry}, Math. Surveys Monogr. \textbf{116}, Amer. Math. Soc., Providence, RI, 2005, \href{https://doi.org/10.1090/surv/116}{doi:10.1090/surv/116}.
+
+\bibitem[KPZ11]{KPZ11}
+A.~Koldobsky, G.~Paouris and M.~Zymonopoulou, \emph{Isomorphic properties of intersection bodies}, J. Funct. Anal. \textbf{261} (2011), no.~9, 2697--2716, \href{https://doi.org/10.1016/j.jfa.2011.07.011}{doi:10.1016/j.jfa.2011.07.011}; \href{https://arxiv.org/abs/1105.2629}{arXiv:1105.2629}. Theorem and question numbers refer to the arXiv version.
+
+\bibitem[LMZ26]{LMZ26}
+D.~Langharst, A.~Manui and A.~Zvavitch, \emph{On the Fourier mean bodies of a convex body}, preprint, 2026, \href{https://arxiv.org/abs/2601.20117v3}{arXiv:2601.20117v3}.
+
+\bibitem[Lie83]{Lie83}
+E.~H.~Lieb, \emph{Sharp constants in the Hardy--Littlewood--Sobolev and related inequalities}, Ann. of Math. (2) \textbf{118} (1983), no.~2, 349--374, \href{https://doi.org/10.2307/2007032}{doi:10.2307/2007032}.
+
+\bibitem[LL01]{LL01}
+E.~H.~Lieb and M.~Loss, \emph{Analysis}, 2nd ed., Grad. Stud. Math. \textbf{14}, Amer. Math. Soc., Providence, RI, 2001, \href{https://doi.org/10.1090/gsm/014}{doi:10.1090/gsm/014}.
+
+\bibitem[Lut88]{Lut88}
+E.~Lutwak, \emph{Intersection bodies and dual mixed volumes}, Adv. Math. \textbf{71} (1988), no.~2, 232--261, \href{https://doi.org/10.1016/0001-8708(88)90077-1}{doi:10.1016/0001-8708(88)90077-1}.
+
+\bibitem[Pet61]{Pet61}
+C.~M.~Petty, \emph{Centroid surfaces}, Pacific J. Math. \textbf{11} (1961), no.~4, 1535--1547, \href{https://doi.org/10.2140/pjm.1961.11.1535}{doi:10.2140/pjm.1961.11.1535}.
+
+\bibitem[Rie30]{Rie30}
+F.~Riesz, \emph{Sur une in\'egalit\'e int\'egrale}, J. London Math. Soc. \textbf{5} (1930), no.~3, 162--168, \href{https://doi.org/10.1112/jlms/s1-5.3.162}{doi:10.1112/jlms/s1-5.3.162}.
+
+\bibitem[SW25]{SW25}
+C.~Saroglou and T.~Wannerer, \emph{Complex and quaternionic analogues of Busemann's random simplex and intersection inequalities}, Math. Ann. \textbf{393} (2025), no.~2, 1797--1825, \href{https://doi.org/10.1007/s00208-025-03279-3}{doi:10.1007/s00208-025-03279-3}; \href{https://arxiv.org/abs/2409.01057}{arXiv:2409.01057}. Theorem and formula numbers refer to the arXiv version.
+
+\bibitem[Ste56]{Ste56}
+E.~M.~Stein, \emph{Interpolation of linear operators}, Trans. Amer. Math. Soc. \textbf{83} (1956), no.~2, 482--492, \href{https://doi.org/10.1090/S0002-9947-1956-0082586-0}{doi:10.1090/S0002-9947-1956-0082586-0}.
+
+\bibitem[SW71]{SW71}
+E.~M.~Stein and G.~Weiss, \emph{Introduction to Fourier Analysis on Euclidean Spaces}, Princeton Math. Ser. \textbf{32}, Princeton Univ. Press, Princeton, NJ, 1971, \href{https://doi.org/10.1515/9781400883899}{doi:10.1515/9781400883899}.
+
+\bibitem[Yas24]{Yas24}
+V.~Yaskin, \emph{On a generalization of Busemann's intersection inequality}, J. Funct. Anal. \textbf{287} (2024), no.~8, Paper No.~110561, \href{https://doi.org/10.1016/j.jfa.2024.110561}{doi:10.1016/j.jfa.2024.110561}; \href{https://arxiv.org/abs/2208.03882}{arXiv:2208.03882}. Theorem and question numbers refer to the arXiv version.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,945 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The sharp Lp Poincare inequality on the Hamming cube for 4/3 <= p <= 2},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+
+\newtheorem{mainthm}{Theorem}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{problem}[theorem]{Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\Om}{\Omega}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\bl}[1]{\mathsf{#1}}
+\newcommand{\by}{\mathbf{y}}
+\newcommand{\bz}{\mathbf{z}}
+\newcommand{\wT}{\widehat{T}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\cY}{\mathcal{Y}}
+\newcommand{\dd}{\,d}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\re}{Re}
+
+\begin{document}
+
+\title[The sharp $L^p$ Poincar\'e inequality on the Hamming cube]{The sharp $L^p$ Poincar\'e inequality\\ on the Hamming cube for $4/3\le p\le2$}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 60E15; Secondary 26D15, 42C10, 46B70, 46E35, 68V05}
+\keywords{Hamming cube, Poincar\'e inequality, sharp constants, duality, discrete Laplacian, real interpolation, heat semigroup, sum of squares, Gaussian measure, computer-assisted proof}
+
+\begin{abstract}
+We prove that $\E|f|^p-|\E f|^p\le\E|\nabla f|^p$ for all $p\in[\frac43,2]$, all $n\ge1$ and all real-valued functions $f$ on the Hamming cube $\{-1,1\}^n$ with the uniform probability measure. For $p<2$ equality holds only for constants and for multiples of one coordinate. So for these $p$ the best constants in this inequality, and in the inequality with $\E|f-\E f|^p$ on the left side, are equal to $1$. This answers questions of Ivanisvili, Nazarov and Volberg for these $p$. In particular their lower bound for the best constant, a zero of a confluent hypergeometric function, is not sharp near $p=2$, not even to first order. By duality the inequality follows from the estimate $|\E g|^q+\E|\nabla\Delta^{-1}(g-\E g)|^q\le\E|g|^q$ for $2\le q\le4$, where $\Delta$ is the discrete Laplacian. We obtain this estimate from the cases $q=2$ and $q=4$ by exact real interpolation. For $q=4$ we use the heat semigroup and a sum-of-squares certificate, which consists of ten explicit positive definite rational matrices of size at most $4$ and does not depend on the dimension. The certificate reduces to a polynomial identity in seven variables. A finite computation in exact arithmetic verifies this identity; we include a short program. For functions with values in a Hilbert space and $1.9991\le p\le2$ we give a proof without a computer. We also derive the corresponding inequality in Gauss space for $\frac43\le p\le2$, and we discuss the range $1<p<\frac43$, where the best constants are smaller than $1$ for $p\le1.1122$.
+\end{abstract}
+
+\maketitle
+\enlargethispage{2pt}
+
+\section{Introduction}
+
+\subsection{The inequality}\label{ss:ineq}
+For $n\ge1$ let $\Om_n=\{-1,1\}^n$ carry the uniform probability measure, and let $\E$ denote the expectation. For $x\in\Om_n$ and $1\le j\le n$ let $x^{(j)}$ be the point $x$ with its $j$-th coordinate multiplied by $-1$. For $f\colon\Om_n\to\R$ put
+\[
+D_jf(x)=\tfrac12\bigl(f(x)-f(x^{(j)})\bigr),\qquad \nabla f=(D_1f,\dots,D_nf),\qquad |\nabla f|=\Bigl(\sum_{j=1}^n|D_jf|^2\Bigr)^{1/2}.
+\]
+For $1\le p\le2$ let $c_p$ and $T_p$ be the largest constants such that
+\begin{align}
+c_p\,\bigl(\E|f|^p-|\E f|^p\bigr)&\le\E|\nabla f|^p,\label{eq:cp}\\
+T_p\,\E|f-\E f|^p&\le\E|\nabla f|^p\label{eq:Tp}
+\end{align}
+for all $n\ge1$ and all $f\colon\Om_n\to\R$, and let $\kappa_p=c_p^{1/p}$. If we apply \eqref{eq:cp} to $f-\E f$, we see that $c_p\le T_p$. The coordinate function $f=x_1$ satisfies $|f|=|\nabla f|=1$ and $\E f=0$. Hence
+\begin{equation}\label{eq:trivial}
+c_p\le T_p\le1\qquad(1\le p\le2).
+\end{equation}
+For $p=2$ both constants are $1$; this is the classical Poincar\'e inequality. Ivanisvili, Nazarov and Volberg write: ``To the best of our knowledge, the constants $c_p,T_p$ are unknown for $p\in[1,2)$'' \cite[\S3.5.1]{INV18}. We show that both constants are equal to $1$ for $\frac43\le p\le2$, and we find all cases of equality.
+
+\subsection{History}\label{ss:history}
+An inequality of Talagrand \cite{Tal93} implies $T_p>0$ for every $p\ge1$; see \cite[\S3.5.1]{INV18}. Bobkov and G\"otze \cite{BG99} studied discrete isoperimetric and Poincar\'e-type inequalities for product measures. Ben Efraim and Lust-Piquard \cite{BELP08} proved $\frac2\pi\|f-\E f\|_p\le\|\nabla f\|_p$ for $1\le p\le2$, that is, $T_p\ge(2/\pi)^p$. Ivanisvili, Nazarov and Volberg \cite{INV17,INV18} proved
+\begin{equation}\label{eq:INV}
+\kappa_p\ge s_{p'}\qquad\Bigl(1<p\le2,\ p'=\tfrac p{p-1}\Bigr),
+\end{equation}
+where $s_\alpha$ is the smallest positive zero of the function $x\mapsto{}_1F_1(-\frac\alpha2;\frac12;\frac{x^2}2)$. Here $s_2=1$, and $s_{p'}<1$ for $p<2$ \cite[Lemma~2.5]{Comp}. The constant $s_{p'}$ comes from the sharp square function estimate of Davis \cite{Dav76}. The proof of \eqref{eq:INV} uses a function of two variables that satisfies a two-point inequality. Moreover $2c_p\ge T_p$ for $1<p<2$ \cite[\S3.5.1]{INV18}. In \cite[\S4, p.~1075]{INV17} the authors ask about the sharpness of $s_{p'}$:
+\begin{quote}
+We definitely know that when $p\to1$, it is not sharp. [\dots] But when $p\to2$ our constant seems to be pretty good.
+\end{quote}
+Since $s_{p'}\le\kappa_p\le1$ and $s_{p'}\to1$ as $p\to2$, this remark leads to two precise questions \cite[\S1.1]{Comp}.
+\begin{itemize}
+\item[(Q1)] Is $\kappa_p=s_{p'}$ for $p$ close to $2$?
+\item[(Q2)] Is $1-\kappa_p=(1-s_{p'})(1+o(1))$ as $p\to2$?
+\end{itemize}
+The companion paper \cite{Comp} shows that in every fixed dimension $n$ inequality \eqref{eq:cp} holds with the constant $1$ for $p\in[p_n,2)$ with some non-explicit $p_n<2$, and that $\kappa_p<1$ for $1\le p\le1.1122$. Whether $\sup_np_n<2$ is the main open problem of that paper \cite[Problem~1.10]{Comp}.
+
+For $p=1$ one has $c_1=T_1$, and this constant is at most $\sqrt{2/\pi}$, the sharp constant in Gauss space \cite[\S3.5]{INV18}. The bound $T_1\ge\frac2\pi$ of \cite{BELP08} was improved to $T_1>\frac2\pi$ in \cite{ILHV}. Two unrefereed preprints of 2026 claim $T_1=\sqrt{2/\pi}$ \cite{HW,Tom}. For functions with values in $\{0,1\}$ the inequality $\|\nabla f\|_p\ge\|f-\E f\|_p$ is known for $p\ge1.00114$ \cite[Theorem~1.10]{DIR} and for $p=1$ \cite[Theorem~1.3]{DIRX}. For $p=\frac32$ and non-negative $f$, Ivanisvili and Volberg \cite{IV20} proved \eqref{eq:cp} with a constant larger than $1$; see Section~\ref{ss:nonneg}. For general real functions and $1<p<2$ we found no value of $c_p$ or $T_p$ in the literature. Durcik, Ivanisvili and Roos \cite[\S1.5]{DIR} consider the best constant $C_p$ in $\|\nabla f\|_p\ge C_p\|f-\E f\|_p$ for complex-valued $f$ and $1\le p\le2$, and they write that its value ``remains unknown except for $p=2$ where $C_2=1$''.
+
+\subsection{Results}\label{ss:results}
+
+\begin{mainthm}\label{thm:main}
+Let $\frac43\le p\le2$, $n\ge1$ and $f\colon\Om_n\to\R$. Then
+\begin{equation}\label{eq:main}
+\E|f|^p-|\E f|^p\le\E|\nabla f|^p .
+\end{equation}
+If $p<2$, then equality holds if and only if $f$ is constant or $f=cx_j$ for some $c\in\R$ and $1\le j\le n$.
+\end{mainthm}
+
+By \eqref{eq:trivial}, Theorem~\ref{thm:main} has the following consequence.
+
+\begin{corollary}\label{cor:const}
+$c_p=T_p=\kappa_p=1$ for every $p\in[\frac43,2]$.
+\end{corollary}
+
+Since $s_{p'}<1$ for $p<2$, Corollary~\ref{cor:const} gives $\kappa_p\ne s_{p'}$ and $(1-\kappa_p)/(1-s_{p'})=0$ for $\frac43\le p<2$. So the answers to (Q1) and to (Q2) are negative: the constant $s_{p'}$ is not sharp near $p=2$, not even to first order. For comparison, $1-s_{p'}=\sigma(2-p)+O((2-p)^2)$ with $\sigma=0.2053\ldots$ \cite[Proposition~D]{Comp}. At $p=\frac43$ the bound \eqref{eq:INV} is $\kappa_p\ge s_4=(3-\sqrt6)^{1/2}=0.741\ldots$, while the true value is $1$. Theorem~\ref{thm:main} also gives a positive answer to \cite[Problem~1.10]{Comp}, since one can take $p_n=\frac43$ for every $n$. We do not claim that the endpoint $\frac43$ is optimal; numerical experiments suggest that it is not (Section~\ref{ss:open}).
+
+We prove Theorem~\ref{thm:main} by duality. Let $\Delta=D_1+\dots+D_n$. This operator is invertible on the space of functions of mean zero (Section~\ref{s:prelim}). For $g\colon\Om_n\to\R$ define the vector field
+\[
+Tg=\nabla\Delta^{-1}(g-\E g)\colon\Om_n\to\R^n .
+\]
+
+\begin{mainthm}\label{thm:dual}
+Let $2\le q\le4$, $n\ge1$ and $g\colon\Om_n\to\R$. Then
+\begin{equation}\label{eq:dual}
+|\E g|^q+\E|Tg|^q\le\E|g|^q .
+\end{equation}
+If $q>2$, then equality holds if and only if $g$ is constant or $g=cx_j$ for some $c\in\R$ and $1\le j\le n$.
+\end{mainthm}
+
+The main step is the case $q=4$, where \eqref{eq:dual} is an inequality between quartic forms.
+
+\begin{mainthm}\label{thm:quartic}
+Let $n\ge1$ and $g\colon\Om_n\to\R$. Then
+\begin{equation}\label{eq:quartic}
+(\E g)^4+\E|Tg|^4\le\E g^4,
+\end{equation}
+and equality holds if and only if $g$ is constant or $g=cx_j$ for some $c\in\R$ and $1\le j\le n$.
+\end{mainthm}
+
+The proof of Theorem~\ref{thm:quartic} contains a finite computation with rational numbers. For $p$ close to $2$ there is a different proof, which needs no computer, gives a stronger inequality and applies to vector-valued functions. For a real Hilbert space $H$ with norm $|\cdot|$ and $f,g\colon\Om_n\to H$ we define $D_jf$, $\nabla f$, $|\nabla f|$ and $Tg$ by the same formulas, and $|Tg|^2$ is the sum of the squared norms of the components of $Tg$.
+
+\pagebreak[3]
+\begin{mainthm}\label{thm:hilbert}
+Let $H$ be a real Hilbert space and $n\ge1$.
+\begin{enumerate}
+\item[(a)] If $2\le q\le2.001$ and $g\colon\Om_n\to H$, then $\ \E\bigl(|\E g|^2+|Tg|^2\bigr)^{q/2}\le\E|g|^q$.
+\item[(b)] If $1.9991\le p\le2$ and $f\colon\Om_n\to H$, then $\ \E|f|^p\le\E\bigl(|\E f|^2+|\nabla f|^2\bigr)^{p/2}\le|\E f|^p+\E|\nabla f|^p$.
+\end{enumerate}
+\end{mainthm}
+
+By (b), the best constants in \eqref{eq:cp} and \eqref{eq:Tp} for $H$-valued functions, $H\ne\{0\}$, are equal to $1$ for $1.9991\le p\le2$. This includes complex-valued functions ($H=\C=\R^2$), which Theorem~\ref{thm:main} does not cover. We did not try to optimize the numbers $2.001$ and $1.9991$.
+
+Let $\gamma_N$ be the standard Gaussian measure on $\R^N$, and let $W^{1,p}(\gamma_N)$ be the space of all real-valued $u\in W^{1,1}_{\mathrm{loc}}(\R^N)$ with $u,|\nabla u|\in L^p(\gamma_N)$. The central limit theorem gives the following corollary.
+
+\begin{corollary}\label{cor:gauss}
+Let $\frac43\le p\le2$, $N\ge1$ and $u\in W^{1,p}(\gamma_N)$. Then
+\begin{equation}\label{eq:gauss}
+\int|u|^p\dd\gamma_N-\Bigl|\int u\dd\gamma_N\Bigr|^p\le\int|\nabla u|^p\dd\gamma_N .
+\end{equation}
+\end{corollary}
+
+For $p<\frac43$ our information is incomplete.
+
+\begin{proposition}\label{prop:below}
+\textup{(a)} $T_p<1$ for $1\le p\le1.1122$.
+\textup{(b)} $T_p\ge(2/\pi)^{4-3p}$ for $1<p\le\frac43$.
+\end{proposition}
+
+Part~(a) is a consequence of a certified computation in \cite{Comp}. It shows that Theorem~\ref{thm:main} does not extend to all $p\in[1,2]$. Let $p_c$ be the infimum of all $p_1\in[1,2]$ such that $c_p=1$ for every $p\in[p_1,2]$. Then $1.1122\le p_c\le\frac43$. The bound in part~(b) is $1$ for $p=\frac43$ and tends to $\frac2\pi$ as $p\to1$; it is larger than the bounds $(2/\pi)^p$ and $s_{p'}^p$ (Remark~\ref{rem:compare}). It follows from Theorem~\ref{thm:quartic} and a uniform bound for $Tg$ by a truncation argument.
+
+\subsection{The method}\label{ss:method}
+\emph{Duality.} For real functions $f,\psi$ on $\Om_n$ we have $\E f\psi=(\E f)(\E\psi)+\E\nabla f\cdot T\psi$ (Lemma~\ref{lem:duality}). We take $\psi=|f|^{p-2}f$ and apply H\"older's inequality. Then \eqref{eq:dual} with $q=p/(p-1)$ gives \eqref{eq:main}, and $\frac43\le p\le2$ corresponds to $2\le q\le4$.
+
+\emph{Interpolation.} For $q=2$, \eqref{eq:dual} follows from Parseval's identity. For $2<q<4$ we deduce \eqref{eq:dual} from the cases $q=2$ and $q=4$ by real interpolation. We use a functional of Peetre, for which no constant is lost (Lemma~\ref{lem:interp}).
+
+\emph{The case $q=4$.} Let $F(g)=\E g^4-(\E g)^4-\E|Tg|^4$, and let $P_t=e^{-t\Delta}$ be the heat semigroup. We show that
+\begin{equation}\label{eq:flow}
+-\tfrac14\tfrac{d}{dt}F(P_tg)+4F(P_tg)\ge0 .
+\end{equation}
+Hence $e^{-16t}F(P_tg)$ is a non-increasing function of $t$. It tends to $0$ as $t\to\infty$, and so $F(g)\ge0$. The left side of \eqref{eq:flow} is a sum of squares of quadratic expressions in the Fourier coefficients of $g$. The coefficients of these expressions are given by the ten matrices of Section~\ref{ss:certificate}, which do not depend on $n$. To verify this we compare coefficients. By symmetry the comparison reduces to a polynomial identity in the seven numbers that describe the Venn diagram of four sets with empty symmetric difference (Lemma~\ref{lem:identity}).
+
+\subsection{Relation to earlier work}\label{ss:credits}
+The duality between gradient estimates on the cube and vector fields $h=(h_1,\dots,h_n)$ with $\sum_jD_jh_j=g-\E g$ is not new. For the martingale differences of $g$ it is the method of \cite{INV17,INV18}. For $p=1$ and the field $\int_0^\infty\nabla P_tg\dd t=Tg$ it is used in \cite[\S2]{ILHV}, and \cite[Theorem~2.4]{HW} extends this form to weighted graphs. The bound $|Tg|\le\frac\pi2\|g\|_\infty$ (Lemma~\ref{lem:sup}) is in \cite[\S3]{ILHV}; by duality it implies the inequality of \cite{BELP08} for $p=1$. The closest earlier form of Theorem~\ref{thm:dual} that we know is due to Zhang and Yang \cite[Theorem~2.5]{ZY}: if $q\ge2$ and $g$ is a real or complex function with $\E g=0$, then $\|\,|Tg|\,\|_q\le\frac\pi2\|g\|_q$. They write that ``no assertion is made that $\pi/2$ is optimal''. For real $g$ and $2\le q\le4$, Theorem~\ref{thm:dual} replaces $\frac\pi2$ by the sharp constant $1$. Estimates for the Riesz transforms $\nabla\Delta^{-1/2}$ on the cube, with constants that are not sharp, can be found in \cite{DIPV} and the references there.
+
+Lemma~\ref{lem:interp} is a special case of real interpolation with the functional of \cite{Pee70}. We include the short proof because we need the constant $1$ and a vector-valued target. The Riesz--Thorin theorem does not apply directly, because it uses complex scalars and Theorem~\ref{thm:quartic} is available for real-valued functions only. It is standard to look for sum-of-squares certificates by semidefinite programming. As far as we know, the certificate in Section~\ref{ss:certificate} and Theorems~\ref{thm:main}--\ref{thm:hilbert} are new, and so is Corollary~\ref{cor:gauss} for sign-changing functions, except for $p$ close to $2$ \cite[Corollary~H]{Comp}. Before, inequality \eqref{eq:Tp} with the constant $1$ was known for $p=2$, in each fixed dimension for $p$ near $2$ \cite[Theorem~B]{Comp}, and for $\{0,1\}$-valued functions \cite{DIR,DIRX}.
+
+\subsection{The computation}\label{ss:computer}
+A computer is used at one point of the proofs in this paper: in the finite verification at the end of the proof of Lemma~\ref{lem:identity}. Theorems~\ref{thm:main}, \ref{thm:dual} and~\ref{thm:quartic}, Corollaries~\ref{cor:const} and~\ref{cor:gauss} and Proposition~\ref{prop:below}(b) depend on it. (Proposition~\ref{prop:below}(a) depends on the computation of \cite{Comp}.) Section~\ref{ss:finite} describes the verification exactly, and Appendix~\ref{app:program} contains a complete program. It uses only integers and fractions and runs for a few seconds.
+
+\subsection{Organization}
+Section~\ref{s:prelim} contains the notation and the duality identity. Sections~\ref{s:quartic}, \ref{s:interp} and~\ref{s:main} prove Theorems~\ref{thm:quartic}, \ref{thm:dual} and~\ref{thm:main}, in this order. Section~\ref{s:gauss} treats Gauss space and explains the relation to the two-point method. Section~\ref{s:below} proves Proposition~\ref{prop:below}, and Section~\ref{s:hilbert} proves Theorem~\ref{thm:hilbert}. Section~\ref{s:remarks} contains remarks and open problems.
+
+\section{Notation and the duality identity}\label{s:prelim}
+
+Let $[n]=\{1,\dots,n\}$. For $S\subset[n]$ let $\chi_S(x)=\prod_{j\in S}x_j$, with $\chi_\emptyset=1$. Let $H$ be a real Hilbert space with inner product $\ip\cdot\cdot$. Every $f\colon\Om_n\to H$ has the expansion $f=\sum_{S\subset[n]}\hat f(S)\chi_S$ with $\hat f(S)=\E f\chi_S\in H$, and Parseval's identity reads $\E\ip fg=\sum_S\ip{\hat f(S)}{\hat g(S)}$. Since $D_j\chi_S=\chi_S$ if $j\in S$ and $D_j\chi_S=0$ otherwise,
+\[
+D_jf=\sum_{S\ni j}\hat f(S)\chi_S,\qquad \Delta\chi_S=|S|\chi_S,\qquad P_t\chi_S=e^{-t|S|}\chi_S ,
+\]
+where $P_t=e^{-t\Delta}$, $t\ge0$. In particular $\Delta$ is invertible on the functions of mean zero, and the components of $Tg=\nabla\Delta^{-1}(g-\E g)$ are
+\begin{equation}\label{eq:T}
+(Tg)_j=\sum_{S\ni j}\frac{\hat g(S)}{|S|}\,\chi_S\qquad(1\le j\le n).
+\end{equation}
+For $n$-tuples $u=(u_j)$ and $v=(v_j)$ of elements of $H$ we write $\ip uv=\sum_j\ip{u_j}{v_j}$ and $|u|^2=\ip uu$; for $H=\R$ we also write $u\cdot v$. We write $\|f\|_p=(\E|f|^p)^{1/p}$ and $\|f\|_\infty=\max|f|$. Except in Lemma~\ref{lem:duality}, Lemma~\ref{lem:sup} and Section~\ref{s:hilbert}, all functions are real-valued.
+
+\begin{lemma}\label{lem:duality}
+Let $f,g\colon\Om_n\to H$. Then $\ \E\ip fg=\ip{\E f}{\E g}+\E\ip{\nabla f}{Tg}$.
+\end{lemma}
+
+\begin{proof}
+By Parseval's identity and \eqref{eq:T},
+\[
+\E\ip{\nabla f}{Tg}=\sum_{j=1}^n\sum_{S\ni j}\frac1{|S|}\ip{\hat f(S)}{\hat g(S)}=\sum_{S\ne\emptyset}\ip{\hat f(S)}{\hat g(S)},
+\]
+because every non-empty $S$ occurs $|S|$ times. The right side is $\E\ip fg-\ip{\hat f(\emptyset)}{\hat g(\emptyset)}$.
+\end{proof}
+
+\section{The quartic inequality}\label{s:quartic}
+
+\subsection{The quartic form}\label{ss:form}
+Fix $n\ge1$ and $g\colon\Om_n\to\R$. Put $m=\E g$, $h=Tg$ and
+\[
+v_\emptyset=m,\qquad v_S=\frac{\hat g(S)}{|S|}\ (S\ne\emptyset),\qquad w(S)=\max(1,|S|)\qquad(S\subset[n]).
+\]
+Then $\hat g(S)=w(S)v_S$ for all $S$, and $h_j=\sum_{S\ni j}v_S\chi_S$ by \eqref{eq:T}. We write $A\oplus B$ for the symmetric difference of two sets. Since $\chi_A\chi_B=\chi_{A\oplus B}$,
+\[
+|h|^2=\sum_j\sum_{A\ni j}\sum_{B\ni j}v_Av_B\chi_A\chi_B=\sum_{A,B}|A\cap B|\,v_Av_B\,\chi_{A\oplus B} .
+\]
+Therefore
+\begin{equation}\label{eq:sums}
+\E g^4=\sum w(A)w(B)w(C)w(D)\,v_Av_Bv_Cv_D,\qquad \E|h|^4=\sum|A\cap B|\,|C\cap D|\,v_Av_Bv_Cv_D,
+\end{equation}
+where both sums run over all ordered quadruples $(A,B,C,D)$ of subsets of $[n]$ with $A\oplus B\oplus C\oplus D=\emptyset$. For finite sets $A,B,C,D$ put $s=|A|+|B|+|C|+|D|$ and
+\begin{equation}\label{eq:X}
+X(A,B,C,D)=3w(A)w(B)w(C)w(D)-|A\cap B||C\cap D|-|A\cap C||B\cap D|-|A\cap D||B\cap C| .
+\end{equation}
+The range of summation in \eqref{eq:sums} and the product $v_Av_Bv_Cv_D$ do not change if we permute the four sets. So the second sum in \eqref{eq:sums} has the same value if $|A\cap B||C\cap D|$ is replaced by $|A\cap C||B\cap D|$ or by $|A\cap D||B\cap C|$. The quadruple $(\emptyset,\emptyset,\emptyset,\emptyset)$ contributes $m^4$ to $\E g^4$ and $0$ to $\E|h|^4$. Hence
+\begin{equation}\label{eq:F}
+F(g):=\E g^4-m^4-\E|h|^4=\frac13\sideset{}{'}\sum X(A,B,C,D)\,v_Av_Bv_Cv_D,
+\end{equation}
+where $\sum'$ denotes the sum over the same quadruples without $(\emptyset,\emptyset,\emptyset,\emptyset)$. Inequality \eqref{eq:quartic} says that $F(g)\ge0$. If $g$ is replaced by $P_tg$, then $v_S$ is replaced by $e^{-t|S|}v_S$. So for $\varphi(t)=F(P_tg)$ we have
+\begin{equation}\label{eq:phiprime}
+-\tfrac14\varphi'(0)+4\varphi(0)=\frac13\sideset{}{'}\sum\Bigl(\frac s4+4\Bigr)X(A,B,C,D)\,v_Av_Bv_Cv_D .
+\end{equation}
+
+\subsection{The certificate}\label{ss:certificate}
+We use ten \emph{blocks}, denoted by
+\[
+\bl0,\ \bl{1e},\ \bl{1o},\ \bl{2oo},\ \bl{2oe},\ \bl{2ee},\ \bl{3ooo},\ \bl{3ooe},\ \bl{3oee},\ \bl{3eee}.
+\]
+For every block $\beta$ we give a symmetric matrix $G_\beta$. For every unordered pair $\{A,B\}$ of finite sets of integers, every block $\beta$ and every \emph{index} $I$ we give a vector $\by_{\beta,I}(A,B)$ of the size of $G_\beta$. An index is a tuple of distinct integers, and $|I|$ denotes its length. The digit in the name of $\beta$ is $|I|$, and the letters say where the entries of $I$ lie: $\bl e$ (even) stands for an element of $A\cap B$, and $\bl o$ (odd) for an element of $A\oplus B$.
+
+Let $a=|A|$, $b=|B|$, $r=|A\cap B|$ and $U=A\oplus B$. For $i\in U$ let $\ell(i)$ be the cardinality of that one of the sets $A$ and $B$ which does \emph{not} contain $i$. We say that two elements of $U$ are \emph{together} if they lie in the same of the two sets $A\setminus B$ and $B\setminus A$; otherwise they are \emph{apart}.
+\begin{itemize}
+\item[(V1)] If $A$ and $B$ are both non-empty, then the vectors $\by_{\beta,I}(A,B)$ are given in Table~\ref{tab:vectors}.
+\item[(V2)] If exactly one of $A$, $B$ is empty, let $S$ be the other set and $\sigma=|S|\ge1$. Then
+\[
+\by_{\bl0}=(0,\sigma),\qquad \by_{\bl{1o},i}=(\sigma,0,0,1)\ (i\in S),\qquad \by_{\bl{2oo},(i,j)}=(0,0,1)\ (i,j\in S,\ i\ne j).
+\]
+\item[(V3)] All vectors that are not listed in \textup{(V1)} or \textup{(V2)} are $0$. In particular all vectors are $0$ if $A=B=\emptyset$.
+\end{itemize}
+
+\begin{table}[ht]
+\caption{The vectors $\by_{\beta,I}(A,B)$ for non-empty $A$ and $B$. Here $a=|A|$, $b=|B|$, $r=|A\cap B|$, $U=A\oplus B$, and $e_1,e_2,e_3$ are the unit vectors of $\R^3$.}\label{tab:vectors}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{lll}
+\toprule
+$\beta$ & index $I$ & $\by_{\beta,I}(A,B)$\\
+\midrule
+$\bl0$ & empty & $(ab-r,\;0)$\\
+$\bl{1e}$ & $i\in A\cap B$ & $(ab-1,\;r-1,\;|U|)$\\
+$\bl{1o}$ & $i\in U$ & $(ab,\;r,\;\ell(i)-r,\;0)$\\
+$\bl{2oo}$ & $(i,j)$; $i\ne j$ in $U$ & $(\ell(i),0,0)$ if $i,j$ are together; $(0,1,0)$ if apart\\
+$\bl{2oe}$ & $(i,j)$; $i\in U$, $j\in A\cap B$ & $(1,\;\ell(i))$\\
+$\bl{2ee}$ & $(i,j)$; $i\ne j$ in $A\cap B$ & $(1,\;a+b)$\\
+$\bl{3ooo}$ & $(i,j,k)$; $i<j<k$ in $U$, not all together & $e_\nu$, if the $\nu$-th entry of $I$ is apart from the other two\\
+$\bl{3ooe}$ & $(i,j,k)$; $i<j$ in $U$, $k\in A\cap B$ & $(1,0)$ if $i,j$ are together; $(0,1)$ if apart\\
+$\bl{3oee}$ & $(i,j,k)$; $i\in U$, $j<k$ in $A\cap B$ & $1$\\
+$\bl{3eee}$ & $(i,j,k)$; $i<j<k$ in $A\cap B$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent The matrices are
+{\allowdisplaybreaks
+\begin{gather*}
+G_{\bl0}=\frac1{48}\begin{pmatrix}44&40\\40&79\end{pmatrix},\quad
+G_{\bl{1e}}=\frac1{48}\begin{pmatrix}48&-22&-43\\-22&852&123\\-43&123&56\end{pmatrix},\quad
+G_{\bl{1o}}=\frac1{288}\begin{pmatrix}216&573&93&339\\573&2040&411&864\\93&411&98&144\\339&864&144&576\end{pmatrix},\\
+G_{\bl{2oo}}=\frac1{288}\begin{pmatrix}480&201&480\\201&88&192\\480&192&576\end{pmatrix},\quad
+G_{\bl{2oe}}=\frac13\begin{pmatrix}12&-6\\-6&8\end{pmatrix},\quad
+G_{\bl{2ee}}=\frac16\begin{pmatrix}109&-18\\-18&6\end{pmatrix},\\
+G_{\bl{3ooo}}=\frac1{72}\begin{pmatrix}221&-108&-108\\-108&221&-108\\-108&-108&221\end{pmatrix},\quad
+G_{\bl{3ooe}}=\frac18\begin{pmatrix}5&0\\0&44\end{pmatrix},\quad
+G_{\bl{3oee}}=\frac{19}3,\quad
+G_{\bl{3eee}}=1 .
+\end{gather*}}
+
+\begin{lemma}\label{lem:posdef}
+The ten matrices $G_\beta$ are positive definite.
+\end{lemma}
+
+\begin{proof}
+Table~\ref{tab:pivots} lists for every block the common denominator $d_\beta$, the leading principal minors $\mu_1,\mu_2,\dots$ of the integer matrix $d_\beta G_\beta$, and the pivots of $G_\beta$ in Gaussian elimination without row exchanges, that is, the diagonal entries of $E$ in the factorization $G_\beta=LEL^{\mathsf T}$ with a unit lower triangular matrix $L$ and a diagonal matrix $E$. The $i$-th pivot is $\mu_i/(d_\beta\mu_{i-1})$ with $\mu_0=1$. All these numbers are positive, and Sylvester's criterion gives the claim.
+\end{proof}
+
+\begin{table}[ht]
+\caption{Leading principal minors of $d_\beta G_\beta$ and pivots of $G_\beta$.}\label{tab:pivots}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{lrll}
+\toprule
+$\beta$ & $d_\beta$ & leading principal minors of $d_\beta G_\beta$ & pivots of $G_\beta$\\
+\midrule
+$\bl0$ & $48$ & $44,\ 1876$ & $\frac{11}{12},\ \frac{469}{528}$\\
+$\bl{1e}$ & $48$ & $48,\ 40412,\ 194248$ & $1,\ \frac{10103}{576},\ \frac{24281}{242472}$\\
+$\bl{1o}$ & $288$ & $216,\ 112311,\ 679140,\ 18735921$ & $\frac34,\ \frac{12479}{6912},\ \frac{18865}{898488},\ \frac{693923}{7244160}$\\
+$\bl{2oo}$ & $288$ & $480,\ 1839,\ 137664$ & $\frac53,\ \frac{613}{46080},\ \frac{478}{1839}$\\
+$\bl{2oe}$ & $3$ & $12,\ 60$ & $4,\ \frac53$\\
+$\bl{2ee}$ & $6$ & $109,\ 330$ & $\frac{109}6,\ \frac{55}{109}$\\
+$\bl{3ooo}$ & $72$ & $221,\ 37177,\ 541205$ & $\frac{221}{72},\ \frac{37177}{15912},\ \frac{1645}{8136}$\\
+$\bl{3ooe}$ & $8$ & $5,\ 220$ & $\frac58,\ \frac{11}2$\\
+$\bl{3oee}$ & $3$ & $19$ & $\frac{19}3$\\
+$\bl{3eee}$ & $1$ & $1$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For finite sets of integers with $A\oplus B=C\oplus D$ we define
+\begin{equation}\label{eq:K}
+K(A,B;C,D)=\sum_\beta\sum_I\ip{\by_{\beta,I}(A,B)}{G_\beta\,\by_{\beta,I}(C,D)} .
+\end{equation}
+Only finitely many terms are different from $0$. Since the vectors depend only on the unordered pair and the $G_\beta$ are symmetric, $K(A,B;C,D)$ does not change if we exchange $A$ and $B$, or $C$ and $D$, or the two pairs. By (V3), $K(\emptyset,\emptyset;C,D)=0$.
+
+\subsection{The identity behind the certificate}\label{ss:identity}
+
+\begin{lemma}\label{lem:simplex}
+Let $P$ be a polynomial in $k$ real variables of total degree at most $d$. If $P$ vanishes at all points of $\Z_{\ge0}^k$ whose coordinates have sum at most $d$, then $P=0$.
+\end{lemma}
+
+\begin{proof}
+We use induction on $k+d$. If $k=0$ or $d=0$, then $P$ is a constant that vanishes at the origin. Let $k,d\ge1$. The polynomial $P(x_1,\dots,x_{k-1},0)$ satisfies the hypothesis with $k-1$ variables, so it is $0$. Hence $P=x_kQ$ with a polynomial $Q$ of degree at most $d-1$. If $y\in\Z_{\ge0}^k$ has coordinate sum at most $d-1$, then $x=y+(0,\dots,0,1)$ has coordinate sum at most $d$, and $0=P(x)=(y_k+1)Q(x)$. So the polynomial $y\mapsto Q(y+(0,\dots,0,1))$ satisfies the hypothesis with $d-1$ in place of $d$. It is $0$ by induction, and therefore $P=0$.
+\end{proof}
+
+\begin{lemma}[the certificate]\label{lem:identity}
+Let $A,B,C,D$ be finite sets of integers, not all empty, with $A\oplus B\oplus C\oplus D=\emptyset$. Then
+\begin{equation}\label{eq:identity}
+\Bigl(\frac s4+4\Bigr)X(A,B,C,D)=K(A,B;C,D)+K(A,C;B,D)+K(A,D;B,C).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: region counts.} Every integer lies in an even number of the four sets. So every element of $A\cup B\cup C\cup D$ lies in exactly two of the sets or in all four. Let $n_{AB}$ be the number of elements that lie in $A$ and in $B$ but not in $C\cup D$; define $n_{CD},n_{AC},n_{BD},n_{AD},n_{BC}$ in the same way, and let $n_4$ be the number of elements of $A\cap B\cap C\cap D$. We claim that both sides of \eqref{eq:identity} depend only on these seven numbers. For the left side this is clear, because $|A|=n_{AB}+n_{AC}+n_{AD}+n_4$, $|A\cap B|=n_{AB}+n_4$, and so on.
+
+On the right side it suffices to consider $K(A,B;C,D)$. Let $U=A\oplus B=C\oplus D$. An element of $A\cap B$ does not lie in $U$, so it lies in both of the sets $C$, $D$ or in neither of them. Hence an entry of type $\bl e$ of an index $I$ with $\by_{\beta,I}(A,B)\ne0$ and $\by_{\beta,I}(C,D)\ne0$ lies in all four sets. An element $i\in U$ lies in exactly one of $A,B$ and in exactly one of $C,D$. So it lies in one of the four regions counted by $n_{AC},n_{AD},n_{BC},n_{BD}$. This region determines the number $\ell(i)$ for both pairs $\{A,B\}$, $\{C,D\}$. For two elements of $U$, their two regions determine whether they are together or apart in each of the two pairs. It follows for all blocks except $\bl{3ooo}$ that the contribution of an index $I$ to \eqref{eq:K} depends only on the regions of its entries. For the block $\bl{3ooo}$ the vectors depend also on the order of the entries $i<j<k$. But all diagonal entries of $G_{\bl{3ooo}}$ are equal, and so are all its off-diagonal entries. So an index that contributes gives $\frac{221}{72}$ if the same element is apart from the other two in both pairs, and $-\frac{108}{72}$ otherwise. This depends only on the regions of the three elements. Finally, in the blocks with $|I|=3$ the entries of equal type are listed in increasing order. We have just seen that the contribution of $I$ does not depend on this order, so we may count the indices of these blocks as sets of elements. The number of such sets, and for the other blocks the number of indices, with prescribed regions depends only on the region counts. This proves the claim.
+
+\emph{Step 2: no empty set.} Let $A,B,C,D$ be non-empty. Then both sides of \eqref{eq:identity} are given by polynomials of total degree at most $5$ in the seven region counts. For the left side this holds because the numbers $s$, $|A|$, $|A\cap B|$ and so on are linear in the region counts. On the right side, group the indices $I$ of a block $\beta$ by the regions of their entries. The number of indices in a group is a polynomial of degree $|I|$ in the region counts. The entries of $\by_{\beta,I}(A,B)$ are polynomials of degree at most $2$ if $|I|\le1$, at most $1$ if $|I|=2$, and $0$ if $|I|=3$. So the total degree is at most
+\[
+\max(0+2\cdot2,\ 1+2\cdot2,\ 2+2\cdot1,\ 3+0)=5 .
+\]
+By Lemma~\ref{lem:simplex}, applied after the translation $n_4=1+n_4'$, the two polynomials are equal if they agree at all integer points with
+\begin{equation}\label{eq:pointsa}
+n_4\ge1,\qquad n_{AB},n_{CD},n_{AC},n_{BD},n_{AD},n_{BC}\ge0,\qquad \text{sum of the seven numbers}\ \le6 .
+\end{equation}
+At these $792$ points all four sets are non-empty. So it suffices to verify \eqref{eq:identity} for one quadruple of sets with each of these region counts. Then \eqref{eq:identity} holds for all quadruples of non-empty sets, also for those with $n_4=0$.
+
+\emph{Step 3: exactly one empty set.} Both sides of \eqref{eq:identity} are symmetric in $A,B,C,D$. Let $A=\emptyset$ and $B,C,D\ne\emptyset$. Then $n_{AB}=n_{AC}=n_{AD}=n_4=0$, and $X=3|B||C||D|$ because $w(\emptyset)=1$ and the intersections with $A$ are empty. So the left side is a polynomial of degree at most $4$ in $n_{BC},n_{BD},n_{CD}$. In $K(\emptyset,B;C,D)$ only the blocks $\bl0$, $\bl{1o}$ and $\bl{2oo}$ occur. The degrees are at most $0+1+2$, $1+1+2$ and $2+0+1$, respectively, where the first number counts the indices and the other two come from the two vectors. So the right side is also a polynomial of degree at most $4$. As in Step~2 it suffices to verify \eqref{eq:identity} for the integer points with
+\begin{equation}\label{eq:pointsb}
+n_{BC}\ge1,\qquad n_{BD}\ge1,\qquad n_{CD}\ge0,\qquad n_{BC}+n_{BD}+n_{CD}\le6 .
+\end{equation}
+There are $35$ such points, and $B,C,D$ are non-empty at each of them.
+
+\emph{Step 4: at least two empty sets.} By symmetry let $A=D=\emptyset$. Then $B=C=S$ with $\sigma=|S|\ge1$, so exactly two of the sets are empty. The left side of \eqref{eq:identity} is $(\frac\sigma2+4)\,3\sigma^2$. The right side is $2K(\emptyset,S;\emptyset,S)$, because $K(\emptyset,\emptyset;S,S)=0$. By (V2) it equals
+\begin{align*}
+2\Bigl[\tfrac{79}{48}\sigma^2+\sigma\Bigl(\tfrac{216}{288}\sigma^2+2\cdot\tfrac{339}{288}\sigma+\tfrac{576}{288}\Bigr)+\sigma(\sigma-1)\tfrac{576}{288}\Bigr]
+=\tfrac32\sigma^3+12\sigma^2 ,
+\end{align*}
+which is the left side.
+
+\emph{Step 5: the finite verification.} It remains to verify \eqref{eq:identity} at the points \eqref{eq:pointsa} and \eqref{eq:pointsb}. This is a finite computation with rational numbers. We carried it out with the program in Appendix~\ref{app:program}, and \eqref{eq:identity} holds at all these points. Section~\ref{ss:finite} describes the computation.
+\end{proof}
+
+\subsection{The finite computation}\label{ss:finite}
+For a vector of region counts one chooses sets $A,B,C,D$ with these counts; for example, one numbers the elements region by region. One computes all vectors $\by_{\beta,I}$ of the six pairs of these sets from Table~\ref{tab:vectors} and (V2), then the three values of $K$ from \eqref{eq:K}, and compares their sum with the left side of \eqref{eq:identity}. All numbers are rational, and no rounding occurs. The program in Appendix~\ref{app:program} does this for all $1715$ non-zero vectors of region counts with sum at most $6$. Among them, $1419$ have no empty set, $260$ have exactly one and $36$ have exactly two. All points \eqref{eq:pointsa} and \eqref{eq:pointsb} are included. The program also computes the pivots in Table~\ref{tab:pivots}.
+
+The repository that contains this paper has three other programs which check the identity in exact arithmetic. They are in the folder \path{targets/cube-poincare-duality/}, in the subfolders \path{code_A/} and \path{code_audit_A/}.
+\begin{itemize}
+\item \path{code_A/verify_quartic_certificate.py} performs the same computation as Appendix~\ref{app:program}. It also compares the resulting formula \eqref{eq:sos} below with the definitions, for random integer-valued $g$ on $\Om_n$, $n\le4$.
+\item \path{code_A/verify_symbolic.py} writes the two sides of \eqref{eq:identity} as explicit polynomials in the region counts and expands their difference; it is the zero polynomial in each of the cases of Steps~2--4.
+\item \path{code_audit_A/certificate_independent.py} was written independently of the first two programs, from the matrices and the table alone. It verifies \eqref{eq:identity} as an identity of polynomials and for all quadruples of subsets of $\{1,\dots,7\}$.
+\end{itemize}
+
+\subsection{Proof of Theorem~\ref{thm:quartic}}\label{ss:proofQ}
+We keep the notation of Section~\ref{ss:form}. For a block $\beta$, an index $I$ with entries in $[n]$ and $U\subset[n]$ put
+\begin{equation}\label{eq:z}
+\bz_{\beta,I,U}(g)=\sum_{A\oplus B=U}v_Av_B\,\by_{\beta,I}(A,B),
+\end{equation}
+where the sum is over all ordered pairs $(A,B)$ of subsets of $[n]$ with $A\oplus B=U$. Let
+\[
+\cS(g)=\sum_{U\subset[n]}\sum_\beta\sum_I\ip{\bz_{\beta,I,U}(g)}{G_\beta\,\bz_{\beta,I,U}(g)} .
+\]
+By Lemma~\ref{lem:posdef}, $\cS(g)\ge0$.
+
+We insert \eqref{eq:identity} into \eqref{eq:phiprime}. The three terms on the right side of \eqref{eq:identity} give equal sums, because the range of $\sum'$ and the product $v_Av_Bv_Cv_D$ are invariant under permutations of the four sets. Since $K(\emptyset,\emptyset;\emptyset,\emptyset)=0$, we may add the quadruple $(\emptyset,\emptyset,\emptyset,\emptyset)$. Therefore
+\begin{equation}\label{eq:sos}
+-\tfrac14\varphi'(0)+4\varphi(0)=\sum_{A\oplus B=C\oplus D}K(A,B;C,D)\,v_Av_Bv_Cv_D=\cS(g);
+\end{equation}
+the second equality follows from \eqref{eq:K} if we sum first over all pairs with $A\oplus B=C\oplus D=U$ and then over $U$.
+
+Identity \eqref{eq:sos} holds for every function on $\Om_n$, so also for $P_tg$ in place of $g$. Since $P_\tau P_t=P_{t+\tau}$, this gives $-\frac14\varphi'(t)+4\varphi(t)=\cS(P_tg)$ for all $t\ge0$, that is,
+\[
+\bigl(e^{-16t}\varphi(t)\bigr)'=-4e^{-16t}\,\cS(P_tg)\le0 .
+\]
+By \eqref{eq:F}, $\varphi(t)$ is a linear combination of the functions $e^{-ts}$ with $s\ge1$, so $\varphi(t)\to0$ as $t\to\infty$. Integration over $[0,\infty)$ gives
+\begin{equation}\label{eq:integral}
+F(g)=\varphi(0)=4\int_0^\infty e^{-16t}\,\cS(P_tg)\dd t\ge0 .
+\end{equation}
+This proves \eqref{eq:quartic}.
+
+\emph{Equality.} Let $F(g)=0$. The integrand in \eqref{eq:integral} is non-negative and continuous in $t$, so it vanishes for all $t\ge0$. For $t=0$ we get $\cS(g)=0$, and all vectors $\bz_{\beta,I,U}(g)$ are $0$ by Lemma~\ref{lem:posdef}. We use three of their coordinates.
+
+First let $\beta=\bl{1e}$ and $U=\emptyset$. The pairs in \eqref{eq:z} are $(A,A)$, and the first coordinate of $\by_{\bl{1e},i}(A,A)$ is $|A|^2-1$ for $i\in A$. So $\sum_{A\ni i}(|A|^2-1)v_A^2=0$ for every $i\in[n]$. Hence $v_A=0$ whenever $|A|\ge2$.
+
+Next let $\beta=\bl0$ and $U=\{i\}$. By Table~\ref{tab:vectors} and (V2), only pairs with exactly one empty set contribute to the second coordinate. These are $(\emptyset,\{i\})$ and $(\{i\},\emptyset)$, and we get $2mv_{\{i\}}=0$.
+
+Finally let $\beta=\bl{1o}$, $I=(i)$ and $U=\{i,j\}$ with $i\ne j$. If $v_Av_B\ne0$ and $A\oplus B=\{i,j\}$, then $|A|,|B|\le1$, and so $\{A,B\}=\{\{i\},\{j\}\}$. The first coordinate of $\by_{\bl{1o},i}(\{i\},\{j\})$ is $1$. Hence $2v_{\{i\}}v_{\{j\}}=0$.
+
+So $g=m+\sum_j\hat g(\{j\})x_j$, and at most one of the numbers $m,\hat g(\{1\}),\dots,\hat g(\{n\})$ is different from $0$. This means that $g$ is constant or $g=cx_j$. In both cases equality holds in \eqref{eq:quartic}: if $g=cx_j$, then $\E g=0$ and $|Tg|=|c|=|g|$. \qed
+
+\begin{remark}\label{rem:certificate}
+(a) The quadruple $(\emptyset,\emptyset,\emptyset,\emptyset)$ must be excluded in Lemma~\ref{lem:identity}: for it the left side of \eqref{eq:identity} is $12$ and the right side is $0$.
+
+(b) One can test the normalization in \eqref{eq:sos} for $n=1$. If $g=m+cx_1$, then $\varphi(t)=6m^2c^2e^{-2t}$, and the left side of \eqref{eq:sos} is $27m^2c^2$. In $\cS(g)$ only $U=\{1\}$ contributes, with $\bz_{\bl0}=2mc\,(0,1)$ and $\bz_{\bl{1o},1}=2mc\,(1,0,0,1)$. So $\cS(g)=4m^2c^2\bigl(\frac{79}{48}+\frac{216}{288}+2\cdot\frac{339}{288}+\frac{576}{288}\bigr)=27m^2c^2$.
+
+(c) The coordinates of the vectors \eqref{eq:z} are Fourier coefficients of quadratic expressions in $v=\sum_Sv_S\chi_S$ and its discrete derivatives. For example, the block $\bl{3eee}$ contributes $\sum_{i<j<k}\E(D_iD_jD_kv)^4$ to $\cS(g)$.
+
+(d) The matrices $G_\beta$ were found with the help of numerical semidefinite programming in small dimensions. This plays no role in the proof.
+\end{remark}
+
+\section{Exact interpolation: proof of Theorem~\ref{thm:dual}}\label{s:interp}
+
+\begin{lemma}\label{lem:interp}
+Let $(\cX,\mu)$ and $(\cY,\nu)$ be finite sets with positive weights, let $2<q_1<\infty$ and $d\ge1$, and let $R$ be a linear map from the real functions on $\cX$ to the $\R^d$-valued functions on $\cY$. Suppose that
+\begin{equation}\label{eq:endpoints}
+\int|Rg|^2\dd\nu\le\int g^2\dd\mu\qquad\text{and}\qquad\int|Rg|^{q_1}\dd\nu\le\int|g|^{q_1}\dd\mu
+\end{equation}
+for all $g\colon\cX\to\R$. Then $\int|Rg|^q\dd\nu\le\int|g|^q\dd\mu$ for all $g\colon\cX\to\R$ and all $q\in[2,q_1]$.
+\end{lemma}
+
+\begin{proof}
+For $\lambda>0$ and $t\ge0$ let
+\[
+\Lambda_\lambda(t)=\min_{0\le a\le t}\bigl((t-a)^2+\lambda a^{q_1}\bigr).
+\]
+If $e_0,e_1\in\R^d$, then
+\begin{equation}\label{eq:pointwise}
+|e_0|^2+\lambda|e_1|^{q_1}\ge\Lambda_\lambda(|e_0+e_1|).
+\end{equation}
+To see this, put $t=|e_0+e_1|$ and $a=|e_1|$. If $a\le t$, then $|e_0|\ge t-a\ge0$ and \eqref{eq:pointwise} follows. If $a>t$, then the left side is at least $\lambda t^{q_1}\ge\Lambda_\lambda(t)$.
+
+Let $g\colon\cX\to\R$. For $x\in\cX$ let $a(x)\in[0,|g(x)|]$ be a point where the minimum in the definition of $\Lambda_\lambda(|g(x)|)$ is attained. Put $g_1=\sgn(g)\,a$ and $g_0=g-g_1$. Then $|g_0|=|g|-a$ and $|g_1|=a$. By \eqref{eq:endpoints} and \eqref{eq:pointwise},
+\begin{equation}\label{eq:Lchain}
+\int\Lambda_\lambda(|g|)\dd\mu=\int g_0^2\dd\mu+\lambda\int|g_1|^{q_1}\dd\mu\ge\int\bigl(|Rg_0|^2+\lambda|Rg_1|^{q_1}\bigr)\dd\nu\ge\int\Lambda_\lambda(|Rg|)\dd\nu .
+\end{equation}
+The substitution $a=t\alpha$ shows that $\Lambda_\lambda(t)=t^2\Lambda_{\lambda t^{q_1-2}}(1)$. Hence for $0<\theta<1$
+\begin{equation}\label{eq:Lint}
+\int_0^\infty\Lambda_\lambda(t)\,\lambda^{-1-\theta}\dd\lambda=\gamma_\theta\,t^{2+\theta(q_1-2)},\qquad\gamma_\theta=\int_0^\infty\Lambda_\lambda(1)\,\lambda^{-1-\theta}\dd\lambda .
+\end{equation}
+Here $0<\gamma_\theta<\infty$, because $0<\Lambda_\lambda(1)\le\min(1,\lambda)$, and $\lambda\mapsto\Lambda_\lambda(1)$ is continuous, being concave as a minimum of affine functions of $\lambda$. We multiply \eqref{eq:Lchain} by $\lambda^{-1-\theta}$, integrate over $\lambda\in(0,\infty)$ and divide by $\gamma_\theta$. This is the claim for $q=2+\theta(q_1-2)$. For $q\in\{2,q_1\}$ the claim is \eqref{eq:endpoints}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dual}]
+Let $\cX=\Om_n$ with the uniform probability measure $\mu$. Let $\cY=\Om_n\sqcup\{*\}$, and let $\nu$ be the uniform probability measure on $\Om_n$ plus a unit mass at the additional point $*$. For $g\colon\Om_n\to\R$ let $Rg=Tg$ on $\Om_n$ and $Rg(*)=(\E g,0,\dots,0)\in\R^n$. Then
+\[
+\int|Rg|^q\dd\nu=\E|Tg|^q+|\E g|^q .
+\]
+For $q=2$ this is $\hat g(\emptyset)^2+\sum_{S\ne\emptyset}|S|^{-1}\hat g(S)^2\le\E g^2$ by \eqref{eq:T} and Parseval's identity. For $q=4$ it is at most $\E g^4$ by Theorem~\ref{thm:quartic}. So Lemma~\ref{lem:interp} with $q_1=4$ gives \eqref{eq:dual}.
+
+\emph{Equality.} For $q=4$ this is part of Theorem~\ref{thm:quartic}. Let $2<q<4$, $q=2+2\theta$, and suppose that equality holds in \eqref{eq:dual} for some $g$. The difference of the first and the last integral in \eqref{eq:Lchain} is a non-negative continuous function of $\lambda$, and by \eqref{eq:Lint} its integral against $\lambda^{-1-\theta}\dd\lambda$ is $0$. So this difference is $0$ for every $\lambda>0$. For fixed $t\ge0$ we have
+\begin{equation}\label{eq:Lsmall}
+\lambda t^4-4\lambda^2t^6\le\Lambda_\lambda(t)\le\lambda t^4 .
+\end{equation}
+The upper bound is the choice $a=t$. For the lower bound, $a^4\ge t^4-4t^3(t-a)$ by convexity, and $(t-a)^2-4\lambda t^3(t-a)\ge-4\lambda^2t^6$. We divide the equality $\int\Lambda_\lambda(|g|)\dd\mu=\int\Lambda_\lambda(|Rg|)\dd\nu$ by $\lambda$ and let $\lambda\to0$. By \eqref{eq:Lsmall} we obtain $\int g^4\dd\mu=\int|Rg|^4\dd\nu$, which is equality in \eqref{eq:quartic}. So $g$ is constant or $g=cx_j$. Conversely, for these functions both sides of \eqref{eq:dual} are equal.
+\end{proof}
+
+\section{The Poincar\'e inequality: proof of Theorem~\ref{thm:main}}\label{s:main}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For $p=2$, \eqref{eq:main} follows from $\E f^2-(\E f)^2=\sum_{S\ne\emptyset}\hat f(S)^2\le\sum_S|S|\hat f(S)^2=\E|\nabla f|^2$. Let $\frac43\le p<2$ and $q=p/(p-1)\in(2,4]$. We may assume that $f$ is not identically $0$. Put $\psi=|f|^{p-2}f$, with $\psi=0$ where $f=0$. Then $|\psi|^q=|f|^p=f\psi$. By Lemma~\ref{lem:duality}, the Cauchy--Schwarz inequality in $\R^n$, H\"older's inequality on $\Om_n\sqcup\{*\}$ (with the measure $\nu$ of Section~\ref{s:interp}) and Theorem~\ref{thm:dual},
+\begin{equation}\label{eq:holder}
+\begin{aligned}
+\E|f|^p&=(\E f)(\E\psi)+\E\nabla f\cdot T\psi\\
+&\le\bigl(|\E f|^p+\E|\nabla f|^p\bigr)^{1/p}\bigl(|\E\psi|^q+\E|T\psi|^q\bigr)^{1/q}\\
+&\le\bigl(|\E f|^p+\E|\nabla f|^p\bigr)^{1/p}\bigl(\E|f|^p\bigr)^{1/q} .
+\end{aligned}
+\end{equation}
+We divide by $(\E|f|^p)^{1/q}>0$ and raise the result to the power $p$. Since $1-\frac1q=\frac1p$, this is \eqref{eq:main}.
+
+If equality holds in \eqref{eq:main}, then the first and the last expression in \eqref{eq:holder} are equal. So all inequalities in \eqref{eq:holder} are equalities. Since $|\E f|^p+\E|\nabla f|^p=\E|f|^p>0$, equality holds in \eqref{eq:dual} for $\psi$. By Theorem~\ref{thm:dual}, $\psi$ is constant or a multiple of one coordinate, and so is $f=|\psi|^{q-2}\psi$. Conversely, constants and the functions $cx_j$ give equality in \eqref{eq:main}.
+\end{proof}
+
+For $p=2$ the first line of the proof shows that equality holds in \eqref{eq:main} if and only if $\hat f(S)=0$ for all $S$ with $|S|\ge2$. So the assumption $p<2$ is needed for the description of the equality cases.
+
+\section{Gauss space and the two-point method}\label{s:gauss}
+
+\subsection{Proof of Corollary~\ref{cor:gauss}}\label{ss:gaussproof}
+\emph{Step 1: test functions.} Let $u\in C_c^\infty(\R^N)$. For $M\ge1$ consider $\Om_{NM}$ with coordinates $x_{il}$, $1\le i\le N$, $1\le l\le M$. Let
+\[
+f_M(x)=u(\zeta),\qquad\zeta=(\zeta_1,\dots,\zeta_N),\qquad\zeta_i=M^{-1/2}\sum_{l=1}^Mx_{il} .
+\]
+If $x_{il}$ changes its sign, then $\zeta_i$ changes by $-2x_{il}M^{-1/2}$, and the other coordinates of $\zeta$ do not change. Since the second derivatives of $u$ are bounded, Taylor's formula gives
+\[
+D_{il}f_M(x)=M^{-1/2}x_{il}\,\partial_iu(\zeta)+O(M^{-1}),
+\]
+with a constant in $O$ that does not depend on $x$, $i$, $l$ and $M$. We square this and sum over $i$ and $l$. Since $\nabla u$ is bounded, $|\nabla f_M(x)|^2=|\nabla u(\zeta)|^2+O(M^{-1/2})$ uniformly in $x$. Since $|\alpha^{p/2}-\beta^{p/2}|\le|\alpha-\beta|^{p/2}$ for $\alpha,\beta\ge0$ and $p\le2$, we get
+\[
+\E|\nabla f_M|^p=\E|\nabla u(\zeta)|^p+O(M^{-p/4}).
+\]
+By the central limit theorem, $\zeta$ converges in distribution to $\gamma_N$ as $M\to\infty$. The functions $u$, $|u|^p$ and $|\nabla u|^p$ are bounded and continuous. So we may let $M\to\infty$ in \eqref{eq:main} for $f_M$, and we obtain \eqref{eq:gauss} for $u$.
+
+\emph{Step 2: density.} Let $u\in W^{1,p}(\gamma_N)$. Choose $\eta\in C_c^\infty(\R^N)$ with $0\le\eta\le1$ and $\eta=1$ near $0$, and put $u_\rho(x)=\eta(x/\rho)u(x)$ for $\rho\ge1$. Then $\nabla u_\rho(x)=\eta(x/\rho)\nabla u(x)+\rho^{-1}u(x)(\nabla\eta)(x/\rho)$. By dominated convergence $u_\rho\to u$ and $\nabla u_\rho\to\nabla u$ in $L^p(\gamma_N)$ as $\rho\to\infty$. The density of $\gamma_N$ is bounded from above and from below by positive constants on every compact set. So $u_\rho$ belongs to the usual space $W^{1,p}(\R^N)$. Its mollifications are in $C_c^\infty(\R^N)$, have supports in a fixed compact set and converge to $u_\rho$ in $W^{1,p}(\R^N)$, hence also in $W^{1,p}(\gamma_N)$. So $C_c^\infty(\R^N)$ is dense in $W^{1,p}(\gamma_N)$. The three terms of \eqref{eq:gauss} are continuous with respect to the norm $\|u\|_{L^p(\gamma_N)}+\|\nabla u\|_{L^p(\gamma_N)}$, because $|\int u\dd\gamma_N-\int\tilde u\dd\gamma_N|\le\|u-\tilde u\|_{L^p(\gamma_N)}$. Therefore \eqref{eq:gauss} holds for all $u\in W^{1,p}(\gamma_N)$.\qed
+
+\subsection{Comparison with known results in Gauss space and for non-negative functions}\label{ss:nonneg}
+In Gauss space, \eqref{eq:gauss} was known with the additional factor $s_{p'}^{-p}>1$ on the right side, for all $1<p<2$ and smooth bounded $u$ \cite[Corollary~3.5]{INV18}, and without this factor for $p$ close to $2$ \cite[Corollary~H]{Comp}. For $p<2$ close to $2$, the right side of \eqref{eq:gauss} can even be multiplied by $1-c(2-p)$ with some $c>0$ \cite[Corollary~H]{Comp}. So in Gauss space the constant $1$ is not sharp for these $p$. The best constant in the inequality $\int|u-\int u\dd\gamma_N|^p\dd\gamma_N\le C\int|\nabla u|^p\dd\gamma_N$ is known only for $p=1$ and $p=2$; see \cite[p.~3 of the arXiv version]{BV}.
+
+For non-negative functions better constants are known. Ivanisvili and Volberg proved
+\begin{equation}\label{eq:IV32}
+\E f^{3/2}-(\E f)^{3/2}\le\tfrac1{\sqrt2}\,\E|\nabla f|^{3/2}\qquad(f\colon\Om_n\to[0,\infty))
+\end{equation}
+\cite[(12) in the arXiv version]{IV20}, and for $1<p\le2$ and smooth bounded $u\ge0$ they proved
+\begin{equation}\label{eq:IVgauss}
+\int u^p\dd\gamma_N-\Bigl(\int u\dd\gamma_N\Bigr)^p\le\bigl(H_k'(R_k)\bigr)^{1-p}\int|\nabla u|^p\dd\gamma_N,\qquad k=\frac1{p-1},
+\end{equation}
+\cite[Corollary~3]{IV17}, where $H_k$ is the Hermite function of degree $k$, normalized by $H_k(x)=x^k+o(x^k)$ as $x\to+\infty$, and $R_k$ is its largest zero. For $p=\frac32$ we have $k=2$, $H_2(x)=x^2-1$, $R_2=1$, and the constant in \eqref{eq:IVgauss} is $2^{-1/2}$. For $p=\frac43$ we have $k=3$, $H_3(x)=x^3-3x$, $R_3=\sqrt3$, and the constant is $6^{-1/3}$. The constants $2^{-1/2}$ and $6^{-1/3}$ are smaller than $1$. The first of them, in \eqref{eq:IV32}, does not contradict Corollary~\ref{cor:const}, because the extremal functions $cx_j$ of \eqref{eq:main} change sign. Since \eqref{eq:IV32} and \eqref{eq:IVgauss} hold for non-negative functions only, they do not imply Theorem~\ref{thm:main} or Corollary~\ref{cor:gauss} for these $p$.
+
+\subsection{Why the ceiling of the two-point method does not apply}\label{ss:ceiling}
+In \cite{INV18} inequality \eqref{eq:INV} is deduced from a function $M\colon\R\times[0,\infty)\to\R$ that satisfies a two-point inequality. A special case of this two-point inequality is
+\[
+2M(x,y)\ge M\bigl(x+a,\sqrt{a^2+y^2}\bigr)+M\bigl(x-a,\sqrt{a^2+y^2}\bigr)\qquad(x,a\in\R,\ y\ge0).
+\]
+By \cite[Proposition~E]{Comp}, if such an $M$ satisfies $M(0,0)\le0$ and $M(x,y)\ge C(|x|^p-\kappa^{-p}y^p)$ for some $C>0$, then $\kappa\le1/s_p$, where $s_p>1$ is the constant of Davis for the exponent $p\in(1,2)$. So no proof of this kind can give $\kappa_p=1$ for $p<2$. Theorem~\ref{thm:main} does not contradict this statement, because its proof does not use a two-point inequality.
+
+On the dual side one can see the difference as follows. Fix an order of the coordinates, for example the natural one. The martingale differences
+\[
+d_j=\E[g\,|\,x_1,\dots,x_j]-\E[g\,|\,x_1,\dots,x_{j-1}]=\sum_{\max S=j}\hat g(S)\chi_S\qquad(1\le j\le n)
+\]
+satisfy $D_jd_j=d_j$ and $\sum_jD_jd_j=g-\E g$. Since the operators $D_j$ are self-adjoint, $\E fg=(\E f)(\E g)+\sum_j\E(D_jf)\,d_j$. So the field $d=(d_1,\dots,d_n)$ can replace $Tg$ in the duality argument. But for $\E g=0$ and $q>2$ the sharp constant in $\|\,|d|\,\|_q\le C\|g\|_q$, valid for all $n$, is the constant $1/s_q>1$ of Davis \cite[\S1]{INV18}. So \eqref{eq:dual} is false for $d$ in place of $Tg$. The field $Tg$ is the average of the fields $d$ over all $n!$ orders of the coordinates: in a random order, an element $j\in S$ is the last element of $S$ with probability $1/|S|$, and we obtain \eqref{eq:T}. The averaging gives the factor $1/|S|$, which is smaller than $1$ for all $|S|\ge2$.
+
+\section{The range below \texorpdfstring{$4/3$}{4/3}}\label{s:below}
+
+\subsection{The bound for \texorpdfstring{$Tg$}{Tg} in the uniform norm}
+The following lemma is due to \cite[\S3]{ILHV}; we also need it for complex Hilbert spaces.
+
+\begin{lemma}\label{lem:sup}
+Let $H$ be a real or complex Hilbert space and $g\colon\Om_n\to H$. Then $\ |Tg(x)|\le\frac\pi2\,\|g\|_\infty$ for all $x\in\Om_n$.
+\end{lemma}
+
+\begin{proof}
+Let $0<\rho<1$ and $N_\rho g=\sum_S\rho^{|S|}\hat g(S)\chi_S$, so that $N_\rho=P_t$ for $\rho=e^{-t}$. Let $\xi_1,\dots,\xi_n$ be independent random variables with $\Pb(\xi_j=\pm1)=\frac{1\pm\rho}2$, and let $\E_\xi$ be the corresponding expectation. We write $x\xi=(x_1\xi_1,\dots,x_n\xi_n)$. Since $\E_\xi\xi_j=\rho$ and $\E_\xi\xi_j^2=1$, the number $\E_\xi(\xi_j-\rho)\chi_S(\xi)$ is equal to $(1-\rho^2)\rho^{|S|-1}$ if $j\in S$, and it is $0$ if $j\notin S$. Hence
+\[
+\E_\xi\bigl[(\xi_j-\rho)\,g(x\xi)\bigr]=\sum_{S\ni j}(1-\rho^2)\rho^{|S|-1}\hat g(S)\chi_S(x)=\frac{1-\rho^2}\rho\,D_jN_\rho g(x).
+\]
+The random variables $\xi_j^*=(1-\rho^2)^{-1/2}(\xi_j-\rho)$ are orthonormal, and $D_jN_\rho g(x)=\rho(1-\rho^2)^{-1/2}\,\E_\xi[\xi_j^*\,g(x\xi)]$. We apply Bessel's inequality to every coordinate of $g(x\xi)$ with respect to an orthonormal basis of the span of the values of $g$, and we sum over the coordinates. This gives
+\[
+|\nabla N_\rho g(x)|\le\frac\rho{\sqrt{1-\rho^2}}\bigl(\E_\xi|g(x\xi)|^2\bigr)^{1/2}\le\frac\rho{\sqrt{1-\rho^2}}\,\|g\|_\infty .
+\]
+By \eqref{eq:T}, $Tg=\int_0^1\nabla N_\rho g\,\frac{d\rho}\rho$, because $\int_0^1\rho^{|S|-1}\dd\rho=1/|S|$. So
+\[
+|Tg(x)|\le\|g\|_\infty\int_0^1\frac{d\rho}{\sqrt{1-\rho^2}}=\frac\pi2\,\|g\|_\infty .\qedhere
+\]
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{prop:below}}
+(a) By \cite[Theorem~C(a)]{Comp} there is a function $f_*\colon\Om_{20001}\to\R$ with $f_*(-x)=-f_*(x)$ and $\E|\nabla f_*|^p<\E|f_*|^p$ for all $p\in[1,1.1122]$. (It is given by $114$ explicit rational numbers, and the inequality is certified with interval arithmetic.) Since $f_*$ is odd, $\E f_*=0$. So \eqref{eq:Tp} for $f_*$ shows that $T_p<1$ for these $p$.
+
+(b) We first prove that
+\begin{equation}\label{eq:qabove4}
+\E|Tg|^q\le\Bigl(\frac\pi2\Bigr)^{q-4}\E|g|^q\qquad(q\ge4,\ g\colon\Om_n\to\R).
+\end{equation}
+For $q=4$ this follows from Theorem~\ref{thm:quartic}. Let $q>4$ and $\lambda>0$. Put $g_1=\sgn(g)\min(|g|,\lambda)$ and $g_0=g-g_1$, so that $|g_0|=(|g|-\lambda)_+$. By Lemma~\ref{lem:sup}, $|Tg|\le|Tg_0|+|Tg_1|\le|Tg_0|+\frac\pi2\lambda$. By Theorem~\ref{thm:quartic} for $g_0$,
+\[
+\E\bigl(|Tg|-\tfrac\pi2\lambda\bigr)_+^4\le\E|Tg_0|^4\le\E g_0^4=\E(|g|-\lambda)_+^4 .
+\]
+We multiply by $\lambda^{q-5}$ and integrate over $\lambda\in(0,\infty)$. For $t\ge0$ and $c>0$ the substitution $\lambda=t\omega/c$ gives
+\[
+\int_0^\infty(t-c\lambda)_+^4\,\lambda^{q-5}\dd\lambda=c^{-(q-4)}\,t^q\int_0^1(1-\omega)^4\omega^{q-5}\dd\omega ,
+\]
+and the last integral is finite and positive because $q>4$. With $c=\frac\pi2$ on the left side and $c=1$ on the right side we obtain \eqref{eq:qabove4}.
+
+Now let $1<p\le\frac43$ and $q=p/(p-1)\ge4$. Let $f\colon\Om_n\to\R$ with $\E f=0$, not identically $0$, and put $\psi=|f|^{p-2}f$ as before. Then $f\psi=|\psi|^q=|f|^p$. By Lemma~\ref{lem:duality}, H\"older's inequality and \eqref{eq:qabove4},
+\[
+\E|f|^p=\E\nabla f\cdot T\psi\le\|\nabla f\|_p\,\|T\psi\|_q\le\Bigl(\frac\pi2\Bigr)^{1-4/q}\|\nabla f\|_p\,\bigl(\E|f|^p\bigr)^{1/q} .
+\]
+We divide by $(\E|f|^p)^{1/q}$ and raise the result to the power $p$. Since $p\bigl(1-\frac4q\bigr)=p-4(p-1)=4-3p$, we get $\E|f|^p\le(\pi/2)^{4-3p}\,\E|\nabla f|^p$. For general $f$ we apply this to $f-\E f$.\qed
+
+\begin{remark}\label{rem:compare}
+Let $1<p\le\frac43$. The bound in Proposition~\ref{prop:below}(b) is larger than $(2/\pi)^p$, because $4-3p<p$. It is also larger than $s_{p'}^p$. To see this we use that $s_\alpha$ is decreasing in $\alpha$ \cite[Lemma~A.1]{INV18}. For $\alpha=4$ the hypergeometric function is $1-2x^2+\frac13x^4$, and $s_4=(3-\sqrt6)^{1/2}<0.742$. For $\alpha=6$ it is $1-3x^2+x^4-\frac1{15}x^6$, which is negative at $x=\frac2\pi$; so $s_6<\frac2\pi$. If $p\le\frac65$, then $p'\ge6$ and $s_{p'}^p\le s_6<\frac2\pi<(2/\pi)^{4-3p}$. If $\frac65\le p\le\frac43$, then $p'\ge4$ and $s_{p'}^p\le s_4^{6/5}<0.70<0.83<(2/\pi)^{2/5}\le(2/\pi)^{4-3p}$.
+\end{remark}
+
+\section{Hilbert-space-valued functions near \texorpdfstring{$p=2$}{p=2}: proof of Theorem~\ref{thm:hilbert}}\label{s:hilbert}
+
+In this section $H$ is a real Hilbert space. Since functions on $\Om_n$ take only finitely many values, we may assume that $H$ has finite dimension. For $f,g\colon\Om_n\to H$ let
+\[
+\widehat\nabla f=(\E f,\nabla f),\qquad\wT g=(\E g,Tg) .
+\]
+These are functions on $\Om_n$ with values in $H^{1+n}$, and $|\widehat\nabla f|^2=|\E f|^2+|\nabla f|^2$, $|\wT g|^2=|\E g|^2+|Tg|^2$.
+By Lemma~\ref{lem:duality}, \eqref{eq:T} and Parseval's identity,
+\begin{equation}\label{eq:That}
+\E\ip fg=\E\ip{\widehat\nabla f}{\wT g},\qquad\E|\wT g|^2=|\hat g(\emptyset)|^2+\sum_{S\ne\emptyset}\frac{|\hat g(S)|^2}{|S|}\le\E|g|^2 .
+\end{equation}
+
+\subsection{Part (a) implies part (b)}
+Let $1.9991\le p\le2$ and $q=p/(p-1)$. Then $2\le q\le1.9991/0.9991<2.001$. Let $f\colon\Om_n\to H$ be not identically $0$, and put $\psi=|f|^{p-2}f$, with $\psi=0$ where $f=0$. Then $\ip f\psi=|\psi|^q=|f|^p$. By \eqref{eq:That}, H\"older's inequality and part~(a),
+\[
+\E|f|^p=\E\ip{\widehat\nabla f}{\wT\psi}\le\bigl(\E|\widehat\nabla f|^p\bigr)^{1/p}\bigl(\E|\wT\psi|^q\bigr)^{1/q}\le\bigl(\E|\widehat\nabla f|^p\bigr)^{1/p}\bigl(\E|f|^p\bigr)^{1/q} .
+\]
+Hence $\E|f|^p\le\E|\widehat\nabla f|^p=\E(|\E f|^2+|\nabla f|^2)^{p/2}$. The second inequality in (b) follows from $(\alpha^2+\beta^2)^{p/2}\le\alpha^p+\beta^p$ for $\alpha,\beta\ge0$ and $p\le2$.
+
+For $q=2$, part~(a) is contained in \eqref{eq:That}. In the rest of this section we prove part~(a) for $q=2+\delta$ with $0<\delta\le10^{-3}$. The idea is as follows. We write $g=L+k$, where $L$ is the affine part of $g$. On Walsh functions $\chi_S$ with $|S|\ge2$ the operator $\wT$ gains the factor $2^{-1/2}$ in $L^2$, and this gain survives for $q$ close to $2$ (Lemmas~\ref{lem:level2} and~\ref{lem:weighted}). The function $|\wT L|$ is constant, and the deviation of $|L|$ from a constant gives a gain of order $\delta$ (Lemma~\ref{lem:affine}). The mixed terms are controlled by a Taylor expansion with a uniform remainder (Lemma~\ref{lem:taylor}).
+
+\subsection{Four lemmas}
+
+\begin{lemma}\label{lem:taylor}
+Let $a,b$ be vectors in a real Hilbert space, $0<\delta\le\frac14$ and $q=2+\delta$. Put
+\[
+\Gamma(a,b)=|a+b|^q-|a|^q-q|a|^{q-2}\ip ab .
+\]
+Then $\ (1-4\delta)\max(|a|,|b|)^\delta|b|^2\le\Gamma(a,b)\le(1+4\delta)\max(|a|,|b|)^\delta|b|^2$.
+\end{lemma}
+
+\begin{proof}
+We may work in the span of $a$ and $b$, and we may assume $b\ne0$. All terms are homogeneous of degree $q$ in $(a,b)$, so let $\max(|a|,|b|)=1$. The function $\Psi(x)=|x|^q$ is of class $C^2$ with $D^2\Psi(0)=0$ and
+\[
+D^2\Psi(x)[b,b]=q|x|^\delta|b|^2+q\delta|x|^{\delta-2}\ip xb^2\qquad(x\ne0).
+\]
+So $q|x|^\delta|b|^2\le D^2\Psi(x)[b,b]\le q(1+\delta)|x|^\delta|b|^2$. By Taylor's formula $\Gamma(a,b)=\int_0^1(1-t)\,D^2\Psi(a+tb)[b,b]\dd t$.
+
+\emph{Upper bound.} We have $|a+tb|\le2$, and $2^\delta\le1+\delta$ by convexity. So $\Gamma(a,b)\le\frac q2(1+\delta)2^\delta|b|^2\le(1+\frac\delta2)(1+\delta)^2|b|^2\le(1+4\delta)|b|^2$.
+
+\emph{Lower bound.} Since $|x|^\delta\ge1+\delta\log|x|$ for $x\ne0$, we have $\Gamma(a,b)\ge q|b|^2(\frac12+\delta J)$ with $J=\int_0^1(1-t)\log|a+tb|\dd t$. If $|a|=1\ge|b|$, then $|a+tb|\ge1-t$ and $J\ge\int_0^1(1-t)\log(1-t)\dd t=-\frac14$. If $|b|=1\ge|a|=:c$, then $|a+tb|\ge|t-c|$. Since $\log|t-c|\le0$ and $0\le1-t\le1$ for $t\in[0,1]$, in this case
+\[
+J\ge\int_0^1\log|t-c|\dd t=c\log c+(1-c)\log(1-c)-1\ge-1-\log2>-1.7 .
+\]
+In both cases $\Gamma(a,b)\ge(1+\frac\delta2)(1-3.4\delta)|b|^2\ge(1-4\delta)|b|^2$.
+\end{proof}
+
+Let $P_{\ge2}g=\sum_{|S|\ge2}\hat g(S)\chi_S$ and $T_2=\wT P_{\ge2}$. We extend $T_2$ to a complex-linear operator on functions with values in the complexification $H_\C$ of $H$.
+
+\begin{lemma}\label{lem:level2}
+For $f\colon\Om_n\to H_\C$ we have $\ \E|T_2f|^2\le\frac12\E|f|^2$ and $\ \|T_2f\|_\infty\le(1+\frac\pi2)\|f\|_\infty$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:T}, $\E|T_2f|^2=\sum_{|S|\ge2}|S|^{-1}|\hat f(S)|^2\le\frac12\E|f|^2$. For the second estimate, note that $T_2f=(0,Tf-(\hat f(\{j\})x_j)_{j\le n})$. Moreover $\sum_j|\hat f(\{j\})|^2\le\E|f|^2\le\|f\|_\infty^2$. So the second estimate follows from Lemma~\ref{lem:sup}.
+\end{proof}
+
+\begin{lemma}\label{lem:weighted}
+Let $C_*=2+\frac\pi2$. For all $\delta>0$, $\alpha\ge0$ and $f\colon\Om_n\to H$,
+\[
+\E\max(\alpha,|T_2f|)^\delta|T_2f|^2\le\tfrac12C_*^\delta\,\E\max(\alpha,|f|)^\delta|f|^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+By continuity we may assume $\alpha>0$. Let $b=T_2f$; we may assume that $b$ is not identically $0$. Put $\tau=\delta/2$, $W=\max(\alpha,|f|)$, $V=\max(\alpha,|b|)$, and
+\[
+f_z=W^{\tau-z}f\quad(z\in\C),\qquad\mathcal N=\bigl(\E V^{2\tau}|b|^2\bigr)^{1/2}>0,\qquad b_0=\mathcal N^{-1}V^\tau b .
+\]
+Then $f_\tau=f$ and $\E|b_0|^2=1$. If we replace $(f,\alpha)$ by a positive multiple, both sides of the claim are multiplied by the same factor. So we may assume $\E|f_0|^2=\E W^\delta|f|^2=1$. The claim is now $\mathcal N^2\le\frac12C_*^\delta$.
+
+Consider the function $\Theta(z)=\E\bigl[T_2f_z\cdot V^zb_0\bigr]$, where the dot denotes the complex-bilinear extension of the inner product of $H^{1+n}$. It is an entire function of $z$, and it is bounded in the strip $0\le\re z\le1+\tau$, because $W$ and $V$ are bounded above and $W,V\ge\alpha>0$. Moreover $\Theta(\tau)=\mathcal N^{-1}\E\ip b{V^{2\tau}b}=\mathcal N$.
+
+\emph{The line $\re z=0$.} Here $|f_z|=|f_0|$ and $|V^zb_0|=|b_0|$. By Lemma~\ref{lem:level2} and the Cauchy--Schwarz inequality, $|\Theta(z)|\le2^{-1/2}\|f_0\|_2\|b_0\|_2=2^{-1/2}$.
+
+\emph{The line $\re z=1+\tau$.} Here $|f_z|=|f|/W\le1$ and $|f_z|=W^{-1-\tau}|f_0|\le\alpha^{-1-\tau}|f_0|$, so that $\|f_z\|_2\le\alpha^{-1-\tau}$. On the set $\{|b|>\alpha\}$ we have $V=|b|$ and $|V^zb_0|=\mathcal N^{-1}V^{2\tau}|b|^2$, so the integral of $|V^zb_0|$ over this set is at most $\mathcal N$. On the complement we have $V=\alpha$ and $|V^zb_0|=\alpha^{1+\tau}|b_0|$. By Lemma~\ref{lem:level2},
+\[
+|\Theta(z)|\le\|T_2f_z\|_\infty\,\mathcal N+\|T_2f_z\|_2\,\alpha^{1+\tau}\|b_0\|_2\le\bigl(1+\tfrac\pi2\bigr)\mathcal N+2^{-1/2} .
+\]
+
+We apply the three lines theorem at the point $\tau=\theta(1+\tau)$, $\theta=\tau/(1+\tau)$:
+\[
+\mathcal N\le2^{-(1-\theta)/2}\Bigl(\bigl(1+\tfrac\pi2\bigr)\mathcal N+2^{-1/2}\Bigr)^\theta .
+\]
+For $\nu=\sqrt2\,\mathcal N$ this reads $\nu\le\bigl((1+\frac\pi2)\nu+1\bigr)^\theta$. If $\nu>1$, then $\nu\le(C_*\nu)^\theta$, and so $\nu\le C_*^{\theta/(1-\theta)}=C_*^\tau$. If $\nu\le1$, then also $\nu\le C_*^\tau$. Hence $\mathcal N^2=\frac12\nu^2\le\frac12C_*^\delta$.
+\end{proof}
+
+\begin{lemma}\label{lem:affine}
+Let $L=m_0+\sum_{j=1}^nm_jx_j$ with $m_0,\dots,m_n\in H$ and $s=(\E|L|^2)^{1/2}>0$. Put $y=L/s$, $Q=|y|^2-1$ and $v=\E Q^2$. Then $v\le2$, and for $0<\delta\le1$
+\begin{enumerate}
+\item[(a)] $\E|y|^{2+\delta}-1\ge\frac1{55}\delta v$,
+\item[(b)] $\E\bigl(|y|^\delta-1\bigr)^2|y|^2\le3.69\,\delta^2v$,
+\item[(c)] $\Pb\bigl(|y|<\frac14\bigr)\le1.14\,v$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $m_j'=m_j/s$ and $t=\sum_{j\ge1}|m_j'|^2$, so that $|m_0'|^2=1-t$. Then
+\[
+Q=2\sum_{j\ge1}\ip{m_0'}{m_j'}x_j+\sum_{i\ne j}\ip{m_i'}{m_j'}x_ix_j
+\]
+has mean $0$ and degree at most $2$, and
+\[
+v=4\sum_{j\ge1}\ip{m_0'}{m_j'}^2+2\sum_{i\ne j}\ip{m_i'}{m_j'}^2\le4(1-t)t+2t^2=4t-2t^2\le2 .
+\]
+We use Bonami's inequality \cite{Bon70}: $\E h^4\le9^d(\E h^2)^2$ for every real function $h$ on $\Om_n$ of degree at most $d$. We recall the proof by induction on $n$. Write $h=h_0+x_nh_1$, where $h_0$ and $h_1$ do not depend on $x_n$ and have degree at most $d$ and $d-1$, and let $\sigma_i=\E h_i^2$. Then
+\[
+\E h^4=\E h_0^4+6\,\E h_0^2h_1^2+\E h_1^4\le9^d\sigma_0^2+6\cdot3^d\sigma_0\cdot3^{d-1}\sigma_1+9^{d-1}\sigma_1^2\le9^d(\sigma_0+\sigma_1)^2=9^d(\E h^2)^2 .
+\]
+So $\E Q^4\le81v^2$, and $\E|Q|^3\le(\E Q^2)^{1/2}(\E Q^4)^{1/2}\le9v^{3/2}\le9\sqrt2\,v$.
+
+(a) Let $\tau=\delta/2$. For $w\ge0$ we have
+\[
+w^{1+\tau}-1-(1+\tau)(w-1)=(1+\tau)\tau\int_1^w(w-u)u^{\tau-1}\dd u\ge\frac\tau2\,\frac{(w-1)^2}{1+(w-1)_+} .
+\]
+Indeed, for $w\ge1$ we use $u^{\tau-1}\ge1/w$ on $[1,w]$, and for $w<1$ we use $u^{\tau-1}\ge1$ on $(w,1)$. We insert $w=|y|^2=1+Q$ and take expectations. Since $\E Q=0$, and since $v^2\le\E\frac{Q^2}{1+Q_+}\cdot\E Q^2(1+Q_+)$ by the Cauchy--Schwarz inequality, we get for $v>0$
+\[
+\E|y|^{2+\delta}-1\ge\frac\delta4\,\E\frac{Q^2}{1+Q_+}\ge\frac\delta4\,\frac{v^2}{\E Q^2(1+Q_+)}\ge\frac\delta4\,\frac v{1+9\sqrt2}\ge\frac{\delta v}{55} .
+\]
+If $v=0$, then $|y|=1$ everywhere and (a) is trivial.
+
+(b) For $t>0$ we have $|t^\delta-1|\le\delta|\log t|\max(1,t^\delta)$ and $2t|\log t|\le|t^2-1|$. So for $t\ge0$ and $\delta\le1$
+\[
+(t^\delta-1)^2t^2\le\tfrac14\delta^2(t^2-1)^2\max(1,t^{2\delta})\le\tfrac14\delta^2(t^2-1)^2(1+t^2).
+\]
+With $t=|y|$ we get $\E(|y|^\delta-1)^2|y|^2\le\frac{\delta^2}4\E Q^2(2+Q)\le\frac{\delta^2}4(2+9\sqrt2)v\le3.69\,\delta^2v$.
+
+(c) If $|y|<\frac14$, then $Q<-\frac{15}{16}$. By Chebyshev's inequality the probability is at most $\frac{256}{225}v\le1.14v$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:hilbert}(a)}
+Let $0<\delta\le10^{-3}$, $q=2+\delta$ and $g\colon\Om_n\to H$. Put $m_0=\E g$, $m_j=\hat g(\{j\})$,
+\[
+L=m_0+\sum_{j=1}^nm_jx_j,\qquad k=g-L=P_{\ge2}g,\qquad s=(\E|L|^2)^{1/2} .
+\]
+If $s=0$, then $\wT g=T_2g$, and Lemma~\ref{lem:weighted} with $\alpha=0$ gives $\E|\wT g|^q\le\frac12C_*^\delta\,\E|g|^q\le\E|g|^q$. Let $s>0$. Put $a=\wT L=(m_0,m_1x_1,\dots,m_nx_n)$ and $b=\wT k=T_2k$. The function $|a|$ is constant and equal to $s$. The Walsh expansion of $a$ contains only $\chi_S$ with $|S|\le1$, and that of $b$ only $\chi_S$ with $|S|\ge2$. Hence $\E|a|^{q-2}\ip ab=s^{q-2}\E\ip ab=0$. With the notation of Lemma~\ref{lem:taylor},
+\begin{equation}\label{eq:twoexp}
+\E|\wT g|^q=s^q+\E\Gamma(a,b),\qquad\E|g|^q=\E|L|^q+q\,\E|L|^\delta\ip Lk+\E\Gamma(L,k).
+\end{equation}
+Let $Y=\E\max(s,|k|)^\delta|k|^2\ge s^\delta\,\E|k|^2$, and let $y=L/s$ and $v$ be as in Lemma~\ref{lem:affine}.
+
+\smallskip
+(i) By Lemma~\ref{lem:taylor} and by Lemma~\ref{lem:weighted} with $\alpha=s$ and $f=k$,
+\[
+\E\Gamma(a,b)\le(1+4\delta)\,\E\max(s,|b|)^\delta|b|^2\le\tfrac12(1+4\delta)C_*^\delta\,Y .
+\]
+
+(ii) By Lemma~\ref{lem:taylor}, $\E\Gamma(L,k)\ge(1-4\delta)\,\E\max(|L|,|k|)^\delta|k|^2$. Let $Z$ be the event that $|L|<\delta s$ and $|k|<\delta s$. Outside $Z$ we have $\max(|L|,|k|)\ge\delta\max(s,|k|)$: this is clear if $|k|\ge s$, and if $|k|<s$, then $\max(|L|,|k|)\ge\delta s$ by the definition of $Z$. On $Z$ we have $\max(s,|k|)^\delta|k|^2\le\delta^2s^q$, and $\Pb(Z)\le\Pb(|y|<\frac14)\le1.14v$. Hence
+\[
+\E\Gamma(L,k)\ge(1-4\delta)\,\delta^\delta\,Y-1.14\,\delta^2s^qv .
+\]
+
+(iii) By Lemma~\ref{lem:affine}(a), $\E|L|^q-s^q\ge\frac\delta{55}s^qv$.
+
+(iv) Since $\E\ip Lk=0$ and $|L|=s|y|$, Lemma~\ref{lem:affine}(b) and the Cauchy--Schwarz inequality give
+\begin{align*}
+q\,\bigl|\E|L|^\delta\ip Lk\bigr|&=q\,\bigl|\E(|L|^\delta-s^\delta)\ip Lk\bigr|\le q\,s^{1+\delta}(3.69\,\delta^2v)^{1/2}(\E|k|^2)^{1/2}\\
+&\le q\,s^{1+\delta/2}(3.69\,\delta^2v)^{1/2}\,Y^{1/2}\le\tfrac13Y+11.1\,\delta^2s^qv .
+\end{align*}
+In the last step we used $\alpha\beta\le\frac13\alpha^2+\frac34\beta^2$ and $\frac34\cdot(2.001)^2\cdot3.69<11.1$.
+
+\smallskip
+We insert (i)--(iv) into \eqref{eq:twoexp}. Since $11.1+1.14<12.3$,
+\[
+\E|g|^q-\E|\wT g|^q\ge\delta\Bigl(\frac1{55}-12.3\,\delta\Bigr)s^qv+\Bigl((1-4\delta)\,\delta^\delta-\frac13-\frac12(1+4\delta)C_*^\delta\Bigr)Y .
+\]
+For $0<\delta\le10^{-3}$ the first bracket is at least $0.0181-0.0123>0$. The second bracket is decreasing in $\delta$ on $(0,10^{-3}]$, because $\delta^\delta$ is decreasing for $\delta<1/e$. At $\delta=10^{-3}$ it is at least $0.996\cdot0.9931-0.3334-\frac12\cdot1.004\cdot1.0013>0.15$. So $\E|g|^q\ge\E|\wT g|^q$, and Theorem~\ref{thm:hilbert} is proved.\qed
+
+\begin{remark}\label{rem:complex}
+The equality cases in Theorem~\ref{thm:main} are special to real-valued functions. The complex-valued function $f=x_1+ix_2$ satisfies $\E f=0$ and $|f|^2=|\nabla f|^2=2$. So it gives equality in \eqref{eq:main} for every $p$.
+\end{remark}
+
+\section{Remarks and open problems}\label{s:remarks}
+
+\subsection{The stronger form fails for \texorpdfstring{$q=6$}{q=6}}\label{ss:strong}
+For $q$ close to $2$, Theorem~\ref{thm:hilbert}(a) is stronger than \eqref{eq:dual}, since $\alpha^q+\beta^q\le(\alpha^2+\beta^2)^{q/2}$. The stronger form is false for $q=6$ and $n=2$. Let
+\[
+g(1,1)=g(-1,-1)=\tfrac{19}{20},\qquad g(1,-1)=1,\qquad g(-1,1)=-1 .
+\]
+Then $g=\frac{19}{40}(1+x_1x_2)+\frac12(x_1-x_2)$, and $Tg=\bigl(\frac12x_1+\frac{19}{80}x_1x_2,\,-\frac12x_2+\frac{19}{80}x_1x_2\bigr)$. The function $|\E g|^2+|Tg|^2$ has the values $\frac{5366}{6400}$ at $(1,1)$ and at $(-1,-1)$, $\frac{2326}{6400}$ at $(1,-1)$ and $\frac{8406}{6400}$ at $(-1,1)$. So
+\[
+\E\bigl(|\E g|^2+|Tg|^2\bigr)^3=\frac{28611750787}{32768000000}=0.8731\ldots>0.8675\ldots=\frac{111045881}{128000000}=\E g^6 .
+\]
+For this function inequality \eqref{eq:dual} with $q=6$ holds: its left side is $0.4490\ldots$.
+
+\subsection{What the method needs for \texorpdfstring{$p<4/3$}{p<4/3}}\label{ss:needs}
+Suppose that \eqref{eq:dual} holds for one exponent $q_1>4$, all $n$ and all real $g$. Then Lemma~\ref{lem:interp} gives \eqref{eq:dual} for all $q\in[2,q_1]$, and the proof of Theorem~\ref{thm:main} gives $c_p=T_p=1$ for $\frac{q_1}{q_1-1}\le p\le2$. The exponents $q_1=6$ and $q_1=8$ would give the ranges $[\frac65,2]$ and $[\frac87,2]$. But \eqref{eq:dual} does not hold for all exponents: by Proposition~\ref{prop:below}(a) it fails for every $q\ge9.92$ (for some $n$ and $g$), because $q/(q-1)\le1.1122$ for these $q$. If $q_1$ is an even integer, then the two sides of \eqref{eq:dual} are polynomials in the Fourier coefficients of $g$, and one can look for a certificate as in Section~\ref{s:quartic}.
+
+There is some numerical evidence, which we do not use in any proof. In gradient searches over all functions on $\Om_n$ with $2\le n\le7$ for $q\in\{4,6,8,9\}$, and over functions of $x_1+\dots+x_n$ with $n\in\{10,40,100,200\}$ for $q\in\{4,6,8\}$, no violation of \eqref{eq:dual} was found. For $q=12$ and $n\in\{40,100,200\}$ there are violations among the functions of $x_1+\dots+x_n$, in agreement with Proposition~\ref{prop:below}(a).
+
+\subsection{Open problems}\label{ss:open}
+
+\begin{problem}\label{prob:pc}
+Determine $c_p$ and $T_p$ for $1<p<\frac43$. In particular, determine the number $p_c\in[1.1122,\frac43]$ defined after Proposition~\ref{prop:below}.
+\end{problem}
+
+The numerical experiments in \cite{Comp} are consistent with $\kappa_p=1$ for all $p\ge1.12$. They suggest that the best constant in the corresponding inequality in Gauss space crosses $1$ at $p_*\approx1.1156$. By the central limit theorem, $c_p$ is at most the best constant in Gauss space. For $p=1$ the value of $c_1=T_1$ is claimed in the unrefereed preprints \cite{HW,Tom}.
+
+\begin{problem}\label{prob:q6}
+Does \eqref{eq:dual} hold for $q=6$ or for $q=8$, for all $n$ and all $g\colon\Om_n\to\R$?
+\end{problem}
+
+\begin{problem}\label{prob:complex}
+Does the quartic inequality $|\E g|^4+\E|Tg|^4\le\E|g|^4$ hold for all functions $g$ on $\Om_n$ with values in a Hilbert space, for example for complex-valued $g$?
+\end{problem}
+
+The proof of Lemma~\ref{lem:interp} also works for functions $g$ with values in a Hilbert space. So a positive answer to Problem~\ref{prob:complex} would give $\E|f|^p-|\E f|^p\le\E|\nabla f|^p$ for such functions and all $p\in[\frac43,2]$. The proof of Theorem~\ref{thm:quartic} does not extend directly: in \eqref{eq:F} and \eqref{eq:sos} we used that $v_Av_Bv_Cv_D$ does not change if the four sets are permuted, and for vectors $\ip{v_A}{v_B}\ip{v_C}{v_D}$ depends on the pairing. A small numerical search with $n\le5$ found no violation of the quartic inequality for complex-valued $g$.
+
+\appendix
+
+\section{A program for the finite verification}\label{app:program}
+
+The following Python~3 program performs the computation of Section~\ref{ss:finite} in exact arithmetic. The dictionary \texttt{G} contains the matrices $G_\beta$. The function \texttt{phi} returns the non-zero vectors $\by_{\beta,I}(A,B)$ of Table~\ref{tab:vectors} and (V2), \texttt{K} is the function \eqref{eq:K}, and \texttt{left} is the left side of \eqref{eq:identity}. The program prints the pivots of Table~\ref{tab:pivots} and at the end the list \texttt{[1419, 260, 36]}. If one of the checks failed, it would stop with an error message. (The interpreter option \texttt{-O} switches off these checks and must not be used.)
+
+\smallskip
+{\footnotesize
+\begin{verbatim}
+from fractions import Fraction as Fr
+from itertools import product, permutations, combinations
+
+def M(d, *rows): return [[Fr(x, d) for x in r] for r in rows]
+G = {"0":    M(48, (44,40), (40,79)),
+     "1e":   M(48, (48,-22,-43), (-22,852,123), (-43,123,56)),
+     "1o":   M(288, (216,573,93,339), (573,2040,411,864), (93,411,98,144), (339,864,144,576)),
+     "2oo":  M(288, (480,201,480), (201,88,192), (480,192,576)),
+     "2oe":  M(3, (12,-6), (-6,8)),
+     "2ee":  M(6, (109,-18), (-18,6)),
+     "3ooo": M(72, (221,-108,-108), (-108,221,-108), (-108,-108,221)),
+     "3ooe": M(8, (5,0), (0,44)),
+     "3oee": M(3, (19,)),
+     "3eee": M(1, (1,))}
+
+def pivots(A):                                   # Gaussian elimination, no row exchanges
+    p = []
+    while A:
+        p.append(A[0][0])
+        A = [[x - r[0]*y/A[0][0] for x, y in zip(r[1:], A[0][1:])] for r in A[1:]]
+    return p
+
+def phi(A, B):                                   # the non-zero vectors y_{beta,I}(A,B)
+    a, b, U, V, v = len(A), len(B), sorted(A ^ B), sorted(A & B), {}
+    if a == b == 0: return v
+    if a == 0 or b == 0:
+        v["0",] = (0, a + b)
+        for i in U: v["1o", i] = (a + b, 0, 0, 1)
+        for i, j in permutations(U, 2): v["2oo", i, j] = (0, 0, 1)
+        return v
+    r = len(V)
+    l = {i: b if i in A else a for i in U}       # size of the set that does not contain i
+    tog = lambda i, j: (i in A) == (j in A)      # i and j are together
+    v["0",] = (a*b - r, 0)
+    for i in V: v["1e", i] = (a*b - 1, r - 1, len(U))
+    for i in U: v["1o", i] = (a*b, r, l[i] - r, 0)
+    for i, j in permutations(U, 2): v["2oo", i, j] = (l[i], 0, 0) if tog(i, j) else (0, 1, 0)
+    for i, j in product(U, V): v["2oe", i, j] = (1, l[i])
+    for i, j in permutations(V, 2): v["2ee", i, j] = (1, a + b)
+    for i, j, k in combinations(U, 3):
+        e = (tog(j, k), tog(i, k), tog(i, j))    # True counts as 1, False as 0
+        if sum(e) == 1: v["3ooo", i, j, k] = e
+    for (i, j), k in product(combinations(U, 2), V):
+        v["3ooe", i, j, k] = (1, 0) if tog(i, j) else (0, 1)
+    for i, (j, k) in product(U, combinations(V, 2)): v["3oee", i, j, k] = (1,)
+    for i, j, k in combinations(V, 3): v["3eee", i, j, k] = (1,)
+    return v
+
+def K(A, B, C, D):
+    x, y = phi(A, B), phi(C, D)
+    return sum(x[t][m]*g*y[t][n] for t in x if t in y
+               for m, row in enumerate(G[t[0]]) for n, g in enumerate(row))
+
+def left(A, B, C, D):                            # (s/4 + 4) X(A,B,C,D)
+    a, b, c, d = map(len, (A, B, C, D))
+    w = lambda k: max(1, k)
+    X = (3*w(a)*w(b)*w(c)*w(d) - len(A & B)*len(C & D)
+         - len(A & C)*len(B & D) - len(A & D)*len(B & C))
+    return (Fr(a + b + c + d, 4) + 4)*X
+
+for t in G:
+    print(t, *pivots(G[t]))
+    assert min(pivots(G[t])) > 0
+number = [0, 0, 0]                               # vectors with 0, 1, 2 empty sets
+regions = ("AB", "CD", "AC", "BD", "AD", "BC", "ABCD")
+for n in product(range(7), repeat=7):
+    if 1 <= sum(n) <= 6:
+        el = [z for z, m in zip(regions, n) for _ in range(m)]
+        A, B, C, D = [{e for e, z in enumerate(el) if t in z} for t in "ABCD"]
+        assert left(A, B, C, D) == K(A, B, C, D) + K(A, C, B, D) + K(A, D, B, C)
+        number[[A, B, C, D].count(set())] += 1
+print(number)
+\end{verbatim}
+}
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+
+\bibitem{BELP08}
+L.~Ben Efraim and F.~Lust-Piquard, \emph{Poincar\'e type inequalities on the discrete cube and in the CAR algebra}, Probab. Theory Related Fields \textbf{141} (2008), no.~3--4, 569--602.
+
+\bibitem{BG99}
+S.~G.~Bobkov and F.~G\"otze, \emph{Discrete isoperimetric and Poincar\'e-type inequalities}, Probab. Theory Related Fields \textbf{114} (1999), no.~2, 245--277.
+
+\bibitem{BV}
+S.~G.~Bobkov and B.~Volzone, \emph{On Gilles Pisier's approach to Gaussian concentration, isoperimetry, and Poincar\'e-type inequalities}, Electron. J. Probab. \textbf{29} (2024), 1--27; arXiv:2311.03506.
+
+\bibitem{Bon70}
+A.~Bonami, \emph{\'Etude des coefficients de Fourier des fonctions de $L^p(G)$}, Ann. Inst. Fourier (Grenoble) \textbf{20} (1970), no.~2, 335--402.
+
+\bibitem{Comp}
+Curated by Paata Ivanisvili, \emph{On the sharp constant in the $L^p$ Poincar\'e inequality on the Hamming cube and in Gauss space for $1<p<2$}, companion paper, 2026 (\path{paper/poincare-cube-lp/main.pdf} in the same repository).
+
+\bibitem{Dav76}
+B.~Davis, \emph{On the $L^p$ norms of stochastic integrals and other martingales}, Duke Math. J. \textbf{43} (1976), no.~4, 697--704.
+
+\bibitem{DIPV}
+K.~Domelevo, P.~Ivanisvili, S.~Petermichl and A.~Volberg, \emph{Dimension-free bounds for Riesz transforms on the Hamming cube via a Bellman function}, preprint, 2026, arXiv:2606.20289.
+
+\bibitem{DIR}
+P.~Durcik, P.~Ivanisvili and J.~Roos, \emph{Sharp isoperimetric inequalities on the Hamming cube near the critical exponent}, Adv. Math. \textbf{503} (2026), Paper No.~111264; arXiv:2407.12674.
+
+\bibitem{DIRX}
+P.~Durcik, P.~Ivanisvili, J.~Roos and X.~Xie, \emph{Sharp isoperimetric inequalities on the Hamming cube~II: The critical exponent}, preprint, 2026, arXiv:2602.20462.
+
+\bibitem{HW}
+B.-X.~Han and Y.-H.~Wang, \emph{Fourier positivity and sharp Poincar\'e inequalities on graphs}, preprint, 2026, arXiv:2611.09620.
+
+\bibitem{ILHV}
+P.~Ivanisvili, D.~Li, R.~van Handel and A.~Volberg, \emph{Improving constant in end-point Poincar\'e inequality on Hamming cube}, preprint, 2018, arXiv:1811.05584.
+
+\bibitem{INV17}
+P.~Ivanisvili, F.~Nazarov and A.~Volberg, \emph{Hamming cube and martingales}, C. R. Math. Acad. Sci. Paris \textbf{355} (2017), no.~10, 1072--1076.
+
+\bibitem{INV18}
+P.~Ivanisvili, F.~Nazarov and A.~Volberg, \emph{Square functions and the Hamming cube: duality}, Discrete Anal. 2018, Paper No.~1, 18~pp.; arXiv:1706.01930.
+
+\bibitem{IV17}
+P.~Ivanisvili and A.~Volberg, \emph{Improving Beckner's bound via Hermite functions}, Anal. PDE \textbf{10} (2017), no.~4, 929--942.
+
+\bibitem{IV20}
+P.~Ivanisvili and A.~Volberg, \emph{Poincar\'e inequality 3/2 on the Hamming cube}, Rev. Mat. Iberoam. \textbf{36} (2020), no.~1, 79--97; arXiv:1608.04021.
+
+\bibitem{Pee70}
+J.~Peetre, \emph{A new approach in interpolation spaces}, Studia Math. \textbf{34} (1970), no.~1, 23--42.
+
+\bibitem{Tal93}
+M.~Talagrand, \emph{Isoperimetry, logarithmic Sobolev inequalities on the discrete cube, and Margulis' graph connectivity theorem}, Geom. Funct. Anal. \textbf{3} (1993), no.~3, 295--314.
+
+\bibitem{Tom}
+T.~S.~Tomar, \emph{The $L^1$ Poincar\'e constant of the Hamming cube}, preprint, 2026, doi:10.5281/zenodo.23524863.
+
+\bibitem{ZY}
+Y.~Zhang and Y.~Yang, \emph{Sharp $p/\log p$ bounds for metric $X_p$ inequalities and arbitrary Rademacher chaos}, preprint, 2026, arXiv:2609.26287.
+
+\end{thebibliography}
+
+\end{document}

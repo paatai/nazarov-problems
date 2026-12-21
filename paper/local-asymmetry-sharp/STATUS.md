@@ -1,0 +1,87 @@
+Curated by Paata Ivanisvili
+
+# Status — paper/local-asymmetry-sharp: draft 1, before the paper audits
+
+- **Paper:** "The sharp local asymmetry bound for Laplace eigenfunctions on smooth surfaces", author line "Curated by Paata Ivanisvili", 19 pages.
+- **Target:** `targets/local-asymmetry-sharp` (problems N081 and N083(a)). All statements of the paper are verified there (`AUDIT.md`: hostile audit A,
+  blind reconstruction A, coordinator's verdict 2026-12-21 14:26 PT), up to the deviations listed below, which the paper auditors should check.
+- **Not in the draft:** the extensions E1 (measurable coefficients, every K) and E2 (log² in Theorem C). They are not stated. See the last section
+  for the places where they would go.
+- **Files:** `main.tex` (md5 49ae6c610f3512c3ea1f46b71236440a), `main.pdf` (md5 469c9eeb15f10ffd95e50a9263d70b71), this file. Compiled with
+  `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`, three runs; no undefined references, no overfull or underfull boxes, no warnings.
+  Auxiliary files removed. No code: the paper contains no numerics.
+
+## Map from the paper to the sources
+
+`C` = `constructor_A.md`, `HA` = `audit_hostile_A.md`, `BA` = `blind_reconstruction_A.md` (all in `targets/local-asymmetry-sharp/`), `N083` = the sheet of problem N083.
+
+| Paper | Source | Remarks |
+|---|---|---|
+| Theorem A | C Theorem 3 (§6); BA A2 | the conjecture of the N081 sheet |
+| Theorem B, (1.3), (1.4) | C Theorem 2 (§5); BA A1 (§4) | (1.4) is the form of NPS Theorem 3.2 without the double logarithm |
+| Theorem C | C Theorem 4 (§7); BA A3 | single logarithm |
+| Corollary D (i), (ii) | C Corollary 5, with HA fix F1 (n_i ≥ 1); BA A4 | the "if" part of (ii) uses Theorem B_k of `paper/quasisymmetry-scale` = item (D) of N083 |
+| Lemma 2.1 | C Lemma 1 | |
+| Lemma 2.2 | C Lemma 2 | |
+| (2.3), (2.4), (2.5), unique continuation | C (3.1), (3.2) and the paragraph after them | |
+| Lemma 2.3 | C Lemma 3 | |
+| Lemma 3.1 | C (O1), (O2) and the sentence after them | |
+| Lemma 3.2 | C Lemma 4 | sector lemma of Nazarov–Sodin (2004) |
+| Lemma 3.3 | C Lemma 5 | |
+| Lemma 3.4 | C Lemma 6 | |
+| Lemma 4.1 | C §5, second half of the proof of Theorem 1 | made a lemma because Section 6 uses it again |
+| Proposition 4.2 | C Theorem 1 | |
+| Lemma 4.3 | C Lemma 7 | |
+| (F1)–(F4), Section 5.1 | C §6 (F1)–(F4), HA fix F5 (charts fixed once); BA (5.2) for the method in (F4) | see deviation 3 |
+| Lemma 5.1 | C §6, Step 1 | |
+| Section 5.3 | C §6, Step 2 | |
+| Lemma 6.1 | C §7, Step 1, (7.1) | |
+| Lemma 6.2 | C §7, Step 2, (7.2) | |
+| (6.7), (6.8) | C §7, Step 3, (7.4) | |
+| Lemma 6.3 | C §7, Step 4, (7.5), (7.6) | |
+| Lemma 6.4 | C §7, Step 5(ii), first half | see deviation 4 |
+| Proposition 6.5 | C §7, Step 5 | the counting step |
+| Section 6.4 (end of the proof of Theorem C) | C §7, Step 6 | |
+| Remark 6.6 | N083 (G), last sentence, and (D); C §8; HA fix F3 | upper bound: Corollary C of `paper/quasisymmetry-scale` |
+| (7.1) | BA Lemma 1.1, last part | with φ normalized by φ(0) = 1 |
+| (Q1)–(Q3), (7.2) | BA (Q1)–(Q4), (0.1), (0.2) | exponent K instead of 2 |
+| Lemma 7.1 | BA Lemma 2.1 | |
+| Lemma 7.2 | BA Lemma 2.3 | concentric discs only |
+| Lemma 7.3 | BA Lemma 2.5 | level 0 only |
+| Lemma 7.4 (key lemma) | BA Lemma 3.1 | |
+| Lemma 7.5 | BA Lemma 4.1 | |
+| Second proof of Theorem B | BA Theorem 4.2 and "Proof of A1" | used with K = 2 only |
+| Section 1.3, 1.4, 1.6 (history, loss, credits) | sheets N081, N083; HA §9 and fixes F2, F4; NPS §§1, 3, 7 and Nazarov–Sodin §1 read again for the paper | |
+
+## Deviations from the sources
+
+1. **Section 7 is written for an arbitrary fixed K ≥ 1**, with constants depending on K, as requested by the coordinator; the source has K ≤ 2. Changes: Mori's
+   theorem gives the exponent K in (7.2); θ = 1 − (τ/16)^K in Lemma 7.2; θ = 1 − 32^(−K) and d_0 = 128^(−K) in Lemma 7.3; the factor K is kept in Step 7 of Lemma 7.4,
+   c_1 = π/(8C_5K). The paper draws no conclusion for K > 2; the only application is K = 2.
+2. Lemmas 2.2 and 2.4 of BA are not needed for Theorem B and are omitted. Lemma 7.2 is stated for concentric discs, which is all that is used, so (0.3) of BA is not needed either.
+   In Step 6 of the key lemma the point x_2 is the first exit time from the disc of radius ρ/2, because |Ψ| increases along the curve.
+3. (F4), density of zeros: Green's formula with J_0 on the coordinate disc of radius 4λ^(−1/2), as in BA (5.2), instead of the quadratic form argument of C; the statement is that of C.
+4. The path of cells is a separate lemma (Lemma 6.4), and the counting is a separate proposition (Proposition 6.5). The condition (log λ)^(1/3) ≥ log log λ of C is dropped: it is not needed,
+   since log κ ≤ κ ≤ (log λ)^(1/3).
+5. Notation: the threshold of Theorem C is λ_* (λ_0 in C) and that of (F4) is λ_g (λ_1 in C), because λ_n = n(n+1) and λ_i are also used; the generalized analytic function is w (g in C, where g is also the metric); the radius in wavelengths is κ (K in C and BA); the quasiregular map is Ψ (w in BA); the level on
+   the imaginary axis is y (c in BA); the step functions a_p, a_Q are kept.
+6. References: for the similarity principle Bers' survey in Bull. Amer. Math. Soc. 62 (1956), §10, is cited instead of his lecture notes of 1953 (the notes could not be found in Crossref or another catalogue).
+   New references: Ahlfors, Astala–Iwaniec–Martin, Brüning, Gross, Hayman, Davey–Kenig–Wang, Jakobson–Nadirashvili, Logunov–Malinnikova–Nadirashvili–Nazarov, Mangoubi, Wang.
+7. Corollary D(i) has the bound e^(C/b) instead of max(1, e^(C/b)): C > 0 is automatic, since f_i is positive somewhere in D_i. Remark 6.6 has k(c) ≤ ⌈c⌉ instead of max(1, ⌈c⌉), which is the same for c > 0.
+8. Section 1.6 mentions the announced joint work of Logunov and Nazarov (lecture abstracts of 2022 and 2024 found by web search on 21 December 2026: University of Chicago, University of Zurich, and
+   an analysis seminar on 16 April 2024 whose abstract names "the question of Nazarov, Polterovich and Sodin at which scale quasi-symmetry holds and at which scale quasi-symmetry breaks down").
+   The text was not seen. The sheets do not mention it yet.
+
+No error was found in the sources. Before this version the draft was read by two fresh readers (one for Sections 1–5, one for Sections 6–7); they found no mathematical error, and their corrections of wording and notation are included.
+
+## Bibliography check (21 December 2026)
+
+Crossref (title, authors, volume, issue, pages, year, DOI): Ahl, As, AIM, Be, Br, DF, DKW, Gr, Ha, JN, KSW, LM, LMNN, Ma, Na, NPS, Ve (through its Chapter III, pp. 130–220). arXiv API: KX, MW, NS, Wa and the arXiv numbers of
+KSW, LM, LMNN, NPS; NS also on the journal page (vol. 11, no. 4, pp. 492–506). Iv: this repository. Theorem and section numbers of NPS, NS, KSW and MW were compared with the arXiv sources; those of LM (§3.7) are quoted from HA and BA,
+and those of Ahl and AIM from BA. Bers' §10 was seen on the journal's site.
+
+## Where E1 and E2 would go
+
+- **E1.** Statement after Corollary D as Theorem E; proof: Lemmas 7.1–7.5 as they are, then the last proof of Section 7 with general K; the reduction of div(A∇u) = 0 to a quasiregular map as a new Section 7.5. One sentence each in the
+  abstract and in Section 1.4.
+- **E2.** Replace Proposition 6.5 (Lemma 6.4(iii) is already stated for arbitrary windows j < k), replace 128 by 2^9 in (6.1) and in Section 6.4, and change the bound in Theorem C, Corollary D(i), Remark 6.6, Sections 1.5 and 1.7 and the abstract.
