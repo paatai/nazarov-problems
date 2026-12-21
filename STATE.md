@@ -216,7 +216,7 @@ Status at 2026-12-21 02:58 PT:
       were asked (by 06:45 PT) to confirm that every q ∈ 𝒜_m satisfies (W1_m)–(W3) of item (11), which would make Corollary 2S(b)
       unconditional (two-sided at speed R for every q ∈ 𝒜_m). Both answered YES (addenda 06:44–06:45 PT). VERIFIED 06:50 PT →
       N095 sheet item (12) (upper tail at speed R and N^{≥δ} at speed R^{m/(m−1)} for every q ∈ 𝒜_m, m ≥ 2; with (11),
-      two-sided at speed R). F1, F2, R1, R5 and the row-15 tag sent to the constructor (bc-5f99e869) for version 2 at 06:51 PT;
+      two-sided at speed R). F1, F2, R1, R5 and the row-15 tag sent to the constructor (bc-5f99e869) for version 2 at 06:50 PT;
       then the auditor confirms. Target closed apart from that;
     - eighth-pass planner (bc-83e49025, `targets/EIGHTH_PASS_CANDIDATES.md`): DONE 05:21 PT (md5 64c85a57…, 323 lines), five
       candidates; all five launched 05:36 PT (neutral prompts, same-VM workers):
@@ -248,6 +248,8 @@ Status at 2026-12-21 02:58 PT:
         m ≥ 2; Palm uniqueness for Bargmann–Fock from Severo), Corollaries A.1–A.3 (positivity, nodal domains, ℝP^m counts),
         Proposition C (N(𝕊^m) = 2N(ℝP^m) − N_self; for m ≥ 3 and even n ≥ 4, P(N_self ≥ 2) > 0, which agrees with K3 of
         `algebraic-variance`); Theorem B (CLT) NOT proved, the missing lemma is a stratified BV structure for block counts.
+        Hostile audit A bc-4e816bf1 and blind A (level 1, claims H1–H5, brief `blind_statements_A.md`) bc-8d69c466 launched
+        06:52 PT. Also proposes N094 item (4) (third claimant; renumber in verification order).
   - Ninth pass: planner (bc-81fbcffc) DONE 06:24 PT (`targets/NINTH_PASS_CANDIDATES.md`, md5 6c000c31…, 295 lines), five candidates.
     Four constructors launched by 06:30 PT (same VM):
     - rank 1, N225 long-range white-noise positivity (d/2 < β ≤ d; derivative bumps) (bc-2cdbde13, `targets/whitenoise-longrange/`,

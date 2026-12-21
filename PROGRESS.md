@@ -1708,3 +1708,14 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   - N094 real algebraic ensembles (`targets/algebraic-variance/`): the constructor finished at 06:36 PT. It claims
     Var N_d ≍ d^{m/2} on every real projective manifold with a positive line bundle, the same for nodal domains, and, for m = 2,
     Var N(𝕊²) = 4 Var N(ℝP²) for Kostlan. Hostile audit (bc-991be565) and level-1 blind (bc-6aa19ef9) launched.
+- 2026-12-21 06:52 PT — **N095(a) upper tail in dimensions m ≥ 3 VERIFIED (sheet item (12)).**
+  - The result: for every kernel holomorphic in a tube with power decay faster than |x|^{−m} (the Bargmann–Fock field among
+    them), the count exceeds (ν + ε)vol(RS) with probability at most Ce^{−cR}. Components of diameter ≥ δ do so with
+    probability at most Ce^{−cR^{m/(m−1)}}.
+  - With the lower tail of item (11), the count concentrates at speed R in both directions for that whole class, in every
+    dimension. Both checkers confirmed independently that item (11) applies to the class.
+  - The hostile audit asked for two one-sentence fixes to the constructor's file; they went to the constructor for a version 2.
+  - The plane-wave constructor's version 2 was confirmed by its auditor; that verdict waits only for blind level 2.
+  - N094 Kostlan variance limit (`targets/kostlan-variance-limit/`): the constructor proved, pending checks, that
+    n^{−m/2} Var N(f_n) → 2|𝕊^m|σ²_BF(m), the Bargmann–Fock constant, for every m ≥ 2. The central limit theorem was not
+    proved, and the missing lemma is named. Hostile audit (bc-4e816bf1) and level-1 blind (bc-8d69c466) launched.
