@@ -306,3 +306,7 @@ Evidence only; they say nothing about infinite orbits, Borelness or the separati
 
 Fixes 1–9 sent to the constructor (bc-4d58070e) for version 2 (04:34 PT). Coordinator verdict after blind reconstruction D
 (bc-10b05b70, running).
+
+Constructor D version 2 (2026-12-21 04:38 PT): `constructor_D.md` md5 ce9c4ec8…, 895 lines (bc-4d58070e, 04:37 PT); it applies fixes 1–9 of
+hostile audit D one by one (not the auditor's Item 11 text), and also lists the two open 4-element sets under O2. Version 1 is commit
+dbfffe6d (md5 0cbd27ec…); diff: 34 insertions, 25 deletions. Confirmation requested from the hostile auditor (bc-58f728db).

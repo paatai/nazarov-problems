@@ -4,6 +4,8 @@ Curated by Paata Ivanisvili
 
 STATUS: PROVED — main target, both groups (Theorem A: Borel perfect matching for every free Borel action, hence an FIID perfect matching); extension to all generating sets PARTIAL (Theorems B, B″, D, D′, D″ and Corollaries C, C′, D‴, F; the generating sets left by B, B″, C′ are characterised in Lemma 6.1; Corollary D‴ settles every generating set that contains t^{±2}, through a new four-phase switching lemma T* with bridge columns, and Corollary F extends this by automorphisms to every generating set with an element of t-exponent ±2 in the tricosm, and with an element (w,2), w ∈ (I+ρ)Z², in the hexacosm; precise missing lemma O2 for the rest, in §6.5)
 
+Version 2 (2026-12-21, 4:37 AM PST): applies the nine required fixes of `audit_hostile_D.md` and nothing else. (1) §2, Weilacher's Problem 4. (2) §6.3, the C′ example is covered by C′ but not by B or B″ (D‴ also covers it). (3) §6.4, the model of Proposition 6.3 also allows a-edges inside a column. (4) §6.4, "within the model of Proposition 6.3". (5) "a smallest example (|S| = 4)" in the ledger and §8, with the open 4-element sets added in §8 and in O2. (6) §8, what the results leave. (7) §8, the scope of Proposition 6.3, and O2 called a sufficient missing lemma. (8) §8, the asi hypothesis in the method note. (9) Theorem D″ case 4, positions renamed x₂, x₂′. Version 1 was dated 3:27 AM PST.
+
 Started 2026-12-21, 12:54 AM PST. This version: 2026-12-21, 3:27 AM PST (Pacific time).
 
 ## Claims ledger
@@ -22,7 +24,7 @@ Started 2026-12-21, 12:54 AM PST. This version: 2026-12-21, 3:27 AM PST (Pacific
 | 6.3 | For the tricosm and S = {(e₁t³)^{±1}, (t²)^{±1}}: with the two rung phases of e₁t³, bridge gadgets through the columns of the other two height classes, with phases fixed by zones, cannot serve both orientations of a run under a fixed pairing | [proved] within the model stated in §6.4 | 6.2 |
 | 6.4 | The free set of a phase-changing buffer component has even size if the component separates its A-side from its B_far-side | [proved]; whether every buffer component separates is open and not claimed | — |
 | T* | Switching lemma with a finite left-invariant family of rung phases, transition systems and bridge columns ((H1\*)–(H2\*)) | [proved] (new; §4.5) | proof of Lemma T |
-| D | Tricosm, S = {(e₁t³)^{±1}, (t²)^{±1}} (the smallest example of Lemma 6.1): Borel perfect matching for every free Borel action; FIID perfect matching | [proved] (new; §6.5) | T*, I1 |
+| D | Tricosm, S = {(e₁t³)^{±1}, (t²)^{±1}} (a smallest example (|S| = 4) of Lemma 6.1): Borel perfect matching for every free Borel action; FIID perfect matching | [proved] (new; §6.5) | T*, I1 |
 | D′ | Tricosm or hexacosm, S ∋ t^{±2} and an element (w,h) with h odd, w ≠ 0: same conclusion | [proved] (new; §6.5) | T*, I1 |
 | D″ | Tricosm or hexacosm, S ∋ t^{±2}, t^h with h odd, and an even element (w_b,h_b) with w_b ≠ 0: same conclusion (two bridges per pair) | [proved] (new; §6.5) | T*, I1 |
 | D‴ | Tricosm or hexacosm, every finite symmetric generating set S ∋ t^{±2}: same conclusion | [proved] (new; §6.5) | D′, D″ |
@@ -57,9 +59,10 @@ Conley–Jackson–Marks–Seward–Tucker-Drob arXiv 2009.06721.
 
 * **Weilacher**, "Borel edge chromatic numbers of Schreier graphs", arXiv 2104.14646 (Israel J. Math. 2024). Theorem 1:
   χ′_B ≤ |S|+1 for polynomial-growth groups without generators of odd order. That is a Vizing-type bound and does not
-  give a perfect matching. Theorem 2: abelian groups only. Problem 4 asks for χ′_B = |S| beyond abelian groups. That would
-  give |S| disjoint Borel perfect matchings, so it is strictly stronger than our question, and it is open. **It does not settle
-  the target.** His §4.2 supplies the scheme adapted here (his Lemma 8 structure: X = U₁ ⊔ V, V₁ = X ∖ B(U₁,·), finite
+  give a perfect matching. Theorem 2: abelian groups only. Problem 4 asks whether the bound |S| + 1 can be attained for
+  a group that is not a finite extension of Z (by his Theorem 2 it is not attained for abelian groups). Showing
+  χ′_B = |S| for our (Γ, S) would give |S| disjoint Borel perfect matchings; that is stronger than our question and
+  open. **It does not settle the target.** His §4.2 supplies the scheme adapted here (his Lemma 8 structure: X = U₁ ⊔ V, V₁ = X ∖ B(U₁,·), finite
   "buffer" components). Lemma T below is proved from scratch and does not use his lemmas.
 * **Bowen–Kun–Sabok**, arXiv 2106.01988: bipartite graphings only; Theorem 1.4 classifies FIID perfect matchings of
   *bipartite* Cayley graphs; Question 1.5 (one-ended amenable, general) is open. Our G is not bipartite.
@@ -407,8 +410,8 @@ and the equivariance of Φ_H shows that the matching of gH does not change. Sinc
 everywhere. Its values are perfect matchings of Cay(Γ, S_odd), a spanning subgraph of Cay(Γ,S). □ No Borel version is
 claimed.
 
-Example covered only by C′: tricosm, S = {(e₁t³)^{±1}, (e₂t³)^{±1}, (t³)^{±1}, (t²)^{±1}}. It has no translation and no
-element of t-exponent ±1, and H ⊇ ⟨e₁, e₂, t³⟩ = Z² × 3Z has index 3.
+Example covered by C′ but not by B or B″ (Corollary D‴ below also covers it): tricosm, S = {(e₁t³)^{±1}, (e₂t³)^{±1},
+(t³)^{±1}, (t²)^{±1}}. It has no translation and no element of t-exponent ±1, and H ⊇ ⟨e₁, e₂, t³⟩ = Z² × 3Z has index 3.
 
 ### 6.4 The class left by B, B″, C′, and obstructions for two phases
 
@@ -451,8 +454,9 @@ c := t². For v ∈ Z² let κ_v be the class-0 a-column through (v,0), with pos
 *Model.* A buffer component changes the phase from p to q ≠ p, both in {R₀(a), R₁(a)}. Class-0 columns are paired by a
 fixed rule {κ_v, κ_{v+Δ}}. Columns of classes 1 and 2 switch elsewhere (in other δ-zones), so at a class-0 switch each of
 them carries a phase that depends only on its class: P₁, P₂ ∈ {p, q}. A pair switches by a *bridge gadget*: an
-alternating path from y_v(s) to y_{v+Δ}(s′) whose unmatched edges are c^{±1}-edges and whose matched edges are a-rungs, in
-their current phases, of class-1 and class-2 columns (one column may contribute a run of consecutive rungs). Flipping the
+alternating path from y_v(s) to y_{v+Δ}(s′) whose matched edges are a-rungs, in their current phases, of class-1 and
+class-2 columns (one column may contribute a run of consecutive rungs), and whose unmatched edges are c^{±1}-edges between
+columns and a-edges inside a column. Flipping the
 path puts the two holes on the two class-0 columns and leaves every bridge column in its phase. The M-run containing the
 switch has *orientation* "p below" or "q below", according to its lower phase p_lo in the sense of §4.3.
 
@@ -484,7 +488,7 @@ with (α, β) fixed by (P₁, P₂) and M₁, M₂ ranging over the positive int
 contains neither e₁ nor 4e₁. An equality αM₂f₂ + βM₁f₁ − 2e₁ = −(αM₂′f₂ + βM₁′f₁ + 2e₁) would give
 α(M₂+M₂′)f₂ + β(M₁+M₁′)f₁ = 0, impossible since f₁, f₂ are independent. □
 
-So two phases on a-columns do not suffice for the example. Two ways out were examined: more than two phases, and a
+So, within the model of Proposition 6.3, two phases on a-columns do not suffice for the example. Two ways out were examined: more than two phases, and a
 non-constructive filling of the buffer. The first works: Theorem D (§6.5) uses four phases on the t²-columns, with bridge
 gadgets. The second is recorded below (Lemma 6.4 and lemma O1) because it may apply to other generating sets.
 
@@ -654,9 +658,9 @@ Let (P,Q) = (R^{(r)}, R^{(r′)}) with r ≠ r′, and let (M,M′) be one of it
 4. {r,r′} = {m,m+1}, m odd. The active columns have type 1, and the bridges have type 0, with π := π₀(m). Put Δ := w_b,
    V₀ for this Δ, pairs {κ(u,1), κ(u+w_b,1)} for u ∈ V₀, bridges β¹ := κ(u,0), β² := κ(u+w_b,0), and positions
    y(j) = (u,2j+1), y′(j) = (u+w_b,2j+1), z¹(j) = (u,2j), z²(j) = (u+w_b,2j). Put p₁ := π₁(r_lo) and choose s ≡ p₁. Put
-   x := s+η₁ (edge y(s)z¹(x) by (O_v)). Choose t ∈ 3Z with t ≡ x+1 as in case 3, and put u := t+k_b (edge
-   z¹(t)z²(u) by (B0)), with u′ as in case 3. Put s′ := u′−η₁ if k_b is even (edge by (E_v⁻)), and s′ := u′+η₀ if k_b is
-   odd (edge by (E_v)). Then u′ ≡ p₁+η₁+k_b, and s′ ≡ p₁ in both cases.
+   x := s+η₁ (edge y(s)z¹(x) by (O_v)). Choose t ∈ 3Z with t ≡ x+1 as in case 3, and put x₂ := t+k_b (edge
+   z¹(t)z²(x₂) by (B0)), with x₂′ obtained from x₂ as u′ from u in case 3. Put s′ := x₂′−η₁ if k_b is even (edge by
+   (E_v⁻)), and s′ := x₂′+η₀ if k_b is odd (edge by (E_v)). Then x₂′ ≡ p₁+η₁+k_b, and s′ ≡ p₁ in both cases.
 Each gadget lies in a window of bounded length around s, and s ranges over a residue class mod 2, so (H2\*b) holds.
 (H2\*a) holds because each of y′(j), z¹(j), z²(j) equals y(j)·g for some g that depends only on j mod 3. Lemma T* (with
 k₀ = 2), I1 and §3.2 conclude. □
@@ -729,7 +733,8 @@ generating sets of both groups.
 * Uncovered examples. Tricosm: S = {(t³)^{±1}, (t⁴)^{±1}, (e₁t⁴)^{±1}}. Hexacosm: S = {(t³)^{±1}, (t⁴)^{±1}, (e₁t²)^{±1}}.
   Both generate Γ, since t = t⁴t⁻³ and then e₁ = (e₁t⁴)t⁻⁴, respectively e₁ = (e₁t²)t⁻². Both lie in the class of
   Lemma 6.1: there is no translation, the only odd elements are t^{±3}, and ⟨t³⟩ has infinite index. In the hexacosm
-  example, e₁ ∉ (I+ρ)Z².
+  example, e₁ ∉ (I+ρ)Z². Smaller uncovered examples (|S| = 4): tricosm, S = {(e₁t³)^{±1}, (t⁴)^{±1}}, and hexacosm,
+  S = {(e₁t³)^{±1}, (e₁t²)^{±1}} (generation checked in `audit_hostile_D.md`, Item 11).
 
 ## §7 Numerical checks (`code_D/`)
 
@@ -843,19 +848,23 @@ Its 8 instances of the example {t³, t², e₁t²} contain 410, 672, 484 and 122
   together with an even element outside its cyclic group (B″). FIID perfect matchings (no Borel claim) whenever the odd
   elements of S generate a subgroup of finite index (C′, via BKS Thm 1.4 and induction), in particular when S has only
   odd elements (C). By Lemma 6.1, the rest is exactly: no non-trivial translation in S, no element of t-exponent ±1, and
-  odd elements generating a subgroup of infinite index. Its smallest example, tricosm with S = {(e₁t³)^{±1}, (t²)^{±1}},
-  has Borel (hence FIID) perfect matchings by Theorem D. More generally, Corollary D‴ (from Theorems D′ and D″) covers
-  every S that contains t^{±2}. Corollary F extends this by automorphisms: in the tricosm to every S with an element of
-  t-exponent ±2, and in the hexacosm to every S with an element (w,2), w ∈ (I+ρ)Z². So the claim "all Cayley graphs of
-  all ten closed flat 3-manifold groups" is **not** complete. For these two groups it remains open exactly for the
-  generating sets of Lemma 6.1 not covered by Corollary F, together with whatever the sheet lists for the other eight
-  groups. Open examples: tricosm, S = {(t³)^{±1}, (t⁴)^{±1}, (e₁t⁴)^{±1}}; hexacosm, S = {(t³)^{±1}, (t⁴)^{±1},
-  (e₁t²)^{±1}}.
-* Suggested "Still open" entry: missing lemma O2 of §6.5 (transition systems for the remaining generating sets).
-  Proposition 6.3 records why two rung phases do not suffice, and Theorems D, D′, D″ show how four phases do.
+  odd elements generating a subgroup of infinite index. A smallest example (|S| = 4), tricosm with
+  S = {(e₁t³)^{±1}, (t²)^{±1}}, has Borel (hence FIID) perfect matchings by Theorem D. More generally, Corollary D‴ (from
+  Theorems D′ and D″) covers every S that contains t^{±2}. Corollary F extends this by automorphisms: in the tricosm to
+  every S with an element of t-exponent ±2, and in the hexacosm to every S with an element (w,2), w ∈ (I+ρ)Z². So the
+  claim "all Cayley graphs of all ten closed flat 3-manifold groups" is **not** complete. For these two groups the
+  results above leave exactly the generating sets of Lemma 6.1 not covered by Corollary F. Open examples with |S| = 4,
+  not covered by any result here: tricosm, S = {(e₁t³)^{±1}, (t⁴)^{±1}}, and hexacosm, S = {(e₁t³)^{±1}, (e₁t²)^{±1}}
+  (generation checked in `audit_hostile_D.md`, Item 11). Further open examples: tricosm,
+  S = {(t³)^{±1}, (t⁴)^{±1}, (e₁t⁴)^{±1}}; hexacosm, S = {(t³)^{±1}, (t⁴)^{±1}, (e₁t²)^{±1}}.
+* Suggested "Still open" entry: a sufficient missing lemma, O2 of §6.5 (transition systems for the remaining generating
+  sets). Proposition 6.3 shows that, for the example of Theorem D, two rung phases of e₁t³ with bridge gadgets of a fixed
+  pairing and zone-fixed bridge phases (the model of §6.4) do not suffice, and Theorems D, D′, D″ show how four phases do.
 * Method note for the sheet: asi_B = 1 (CJMST) plus column pairing (Lemma T, and Lemma T* with several phases and bridge
-  columns) is a general tool. It applies whenever some generator a of infinite order carries a finite left-invariant
-  family of a-rung matchings whose transitions can be realised by paired switches with bounded gadgets.
+  columns) is a general tool for groups all of whose free Borel actions have Borel asymptotic separation index ≤ 1 (for
+  example polycyclic groups: CJMST Theorem 1.3 with their Lemma 2.1, and Theorem 4.8(a)). It applies whenever some
+  generator a of infinite order carries a finite left-invariant family of a-rung matchings whose transitions can be
+  realised by paired switches with bounded gadgets.
 
 ## §9 Steps a referee should scrutinise hardest
 
