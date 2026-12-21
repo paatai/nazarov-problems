@@ -580,3 +580,76 @@ Recommended (non-blocking):
   - Hochman 2014;
   - abstracts of the 2026 citing works.
   Downloads went to `/tmp` only.
+
+## 10. Confirmation of version 2
+
+Date: 2026-12-20, 10:18 PM PST.
+
+Target: `constructor_C.md` version 2, commit 8fa609b0, md5 `4d82e166dc3e9c59a3940ea5210b010c`, 612 lines. The
+working tree equals the commit. I compared it with the audited version using
+`git diff 5aa1e80d -- targets/packing-cantor-sums/constructor_C.md` (84 insertions, 35 deletions).
+
+**Verdict: CONFIRMED.** R1–R4 and N1–N5 are applied correctly, Corollary C1‴ is now **VALID**, and no other mathematics
+changed. Two optional cosmetic remarks follow at the end.
+
+**R1–R4 (new §2.3, l. 332–378).**
+
+| requested check | result |
+|---|---|
+| every test halts | yes |
+| only rationals are compared | yes |
+| $r_0$ is defined | yes, $r_0=\frac12$ |
+| hard-wired constants are stated | yes: $Z_0$, $m$, rational $L\ge8eC_{10}$, $\hat\Lambda\ge\Lambda$, $\hat\Lambda'\ge\Lambda'$, $\hat C_8\ge C_8$; only their existence is used; $\rho_0=b_1/2$ is shown non-circular |
+| acceptance implies $F_{r_i/2}\le4eL$ on $\Psi(Z_i)$ | yes |
+| some cylinder is always accepted (for $L\ge8eC_{10}$) | yes |
+
+What I checked:
+- *Step 1.* $2^{-\lceil2x\rceil}\le4^{-x}\le e^{-x}$. With $x=\hat C_8/\check\rho_{i-1}\ge C_8/\rho_{Z_{i-1}}$ (note $C_8>0$) and
+  $q_i\le\frac12$, this gives $q_i\le r_{\rho_{Z_{i-1}}}$. Then $r_i=2^{-n_i}\le\min(r_{\rho_{Z_{i-1}}}/4,r_{i-1}/2)$. That $r_i$
+  may now be smaller than in version 1 is harmless, since no step uses a lower bound on $r_i$.
+- *Step 2.* $\check\delta_i\le\delta_i$, because $\hat\Lambda\ge\Lambda$, $\hat\Lambda'\ge\Lambda'$ and $n_i\ge n_i\log2=\log(1/r_i)$.
+  The level exists because the largest $\rho_Z$ and $2^{-\ell}$ both tend to 0. The listed $Z$ partition $Z_{i-1}$ and
+  satisfy $\rho_Z\le\hat\rho_Z\le\check\delta_i\le\delta_i$.
+- *Step 3.* $\alpha_Z\in Z$, and $\tilde b,b_Z\in[b_1/2,b_2]$, where $\Lambda$ applies. Each of the three error terms is
+  $\le r_i/12$ (the middle one because $\Lambda\le\hat\Lambda$). So
+  $\{|A+b_Z^mB_{b_Z}|\le r_i\}\subset\{|\hat S|\le\frac54r_i\}\subset\{|A+b_Z^mB_{b_Z}|\le\frac32r_i\}$, which gives the two-sided
+  bound on $U_Z$. $U_Z$ is a finite sum of dyadic rationals, with exact rational comparisons.
+- *Step 4.* Acceptance gives $U_Z\le\frac32\cdot\frac43y_Z=2y_Z$. Conversely $U_Z\le y_Z\le\hat y_Z$ forces acceptance. The
+  searches for $\check\rho_{i-1}$, the level, $\tilde b$ and $\hat y_Z$ each halt, because the target is positive or exists.
+  So the scan over the finite list cannot hang.
+- *Accepted cylinders are good.* For $b\in\Psi(Z_i)$:
+  $\mathcal C_{\nu_b}(r_i/2)\le\mathcal C_{\nu_{b_Z}}(\frac34r_i)\le U_Z\le2y_Z$. Also $r_i^{s(b_Z)}\le e\,r_i^{s(b)}$ and
+  $2^{s(b)}\le2$, so $F_{r_i/2}(b)\le4eL$.
+- *Some cylinder is accepted.*
+  - Lemma C1-loc applies at radius $4r_i\le r_{\rho_{Z_{i-1}}}$, since $\rho_{Z_{i-1}}\le\rho_{Z_0}\le\rho_0/2$.
+  - Markov's inequality gives $b^\star$ with $F_{4r_i}(b^\star)\le2C_{10}$.
+  - For the listed $Z$ containing $\Psi^{-1}(b^\star)$:
+    $U_Z\le\mathcal C_{\nu_{b^\star}}(\frac94r_i)\le2C_{10}4^{s}r_i^{s(b^\star)}\le8eC_{10}r_i^{s(b_Z)}\le y_Z$.
+  - So that $Z$ passes, unless an earlier one was accepted.
+- *Limit.* $\rho_{Z_i}\le\delta_i\le r_i/(4\Lambda)\to0$. So the levels tend to infinity and every partial quotient of $\alpha$
+  is printed. $F_{r_i/2}(\Psi(\alpha))\le4eL$ for all $i$, and Lemma 4.1(i) applies.
+
+**N1–N5, by the diff.** The diff has nine hunks: the version line, §0 (N4), §1.3 (N5), the statement of Theorem C1 (N1),
+Claim 3 (N1), the §2.1 Credit (N4), (F) (N3), the proof of C1‴ (R1–R4), and C1-box (ii) (N2). No other line changed.
+- N1: no other passage uses $\pi\le\bar\pi$. C1-loc assumes its own upper bound for $\bar\pi$.
+- N2: $|k-k'|\le N_*-1$ gives at most $\lfloor N_*\rfloor\le N_*$ indices per interval. Steps (iii)–(v) are unchanged and still
+  valid.
+- N3: I checked the new theorem numbers.
+  - Mauldin–Urbański 1996, Lemma 3.14: Das–Fishman–Simmons–Urbański (arXiv:1603.01467, Thm 1.3, ref. [31]) cite the same
+    number for the same fact.
+  - Corollary 4.18: its content matches the authors' preprint. Counting the preprint's numbered statements gives 4.18, by
+    the same convention that reproduces Lemma 3.14.
+  - Falconer, *Techniques*: Ch. 4 is "Cookie-cutters and bounded distortion", and Corollaries 4.3, 4.4 and 4.6 say what
+    is claimed, for two branches.
+  - I could not open the 1999 Trans. AMS paper; the agreement with it is the constructor's claim.
+- N4: the references are those recommended in §8.
+- N5: the uniformity sentence is correct; it follows from the support statement.
+
+**Cosmetic remarks (optional, not blocking).**
+1. The letter $\ell$ now has three meanings in §2: $\ell_k=b_1/(2(m+k))$, $\ell_1=\log(1/b_1)$ in $C_8$, and the cylinder
+   levels $\ell_0,\ell_{i-1},\ell$ of C1‴. A different letter for the levels would avoid this clash.
+2. Step 3, "the least integers $n,n'$": write $n,n'\ge0$. If $\tilde b^m\le r_i/12$ the least integer $n'$ would be negative;
+   with $n'=0$ the error bound still holds.
+
+Additional files used: `constructor_C.md` version 2 and the diff above; the Mauldin–Urbański preprint (authors' web
+page); arXiv:1603.01467; the table of contents and text of Falconer's *Techniques*.

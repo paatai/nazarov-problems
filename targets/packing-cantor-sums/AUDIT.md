@@ -117,7 +117,7 @@ All four claims reconstructed with independent proofs; the forbidden files were 
 - Corollary C1‴: a computable badly approximable ratio with P^s > 0, assuming E_K ∩ (0, δ_K/d_a − 1) ≠ ∅.
   - Version 2 algorithm: halting soft test, rational certificates.
   - The blind proved the statement independently with its own certified algorithm.
-  - The auditor's confirmation of the version 2 text was requested; it will be appended when it arrives.
+  - The auditor CONFIRMED the version 2 text (2026-12-20 22:19 PT, `audit_hostile_C.md` §10): C1‴ VALID.
 - Theorem C1-box: a Frostman bound plus a box count at one parameter scale.
 
 Credit: new as far as we can tell (both checks). The method is routine (the transversality argument for Ahlfors-regular

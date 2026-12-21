@@ -1131,4 +1131,4 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
     constructor's statement has it.
   - Records: sheet item (7), header, credit, "still open" (now: explicitly given pairs, e.g. the golden pair), Grok Build
     sentence; `problems.yaml` (recorded_commit de1c85cf); README; AUDIT.md.
-  - The auditor's confirmation of the version 2 algorithm text is pending.
+  - The auditor confirmed the version 2 algorithm text (2026-12-20 22:19 PT): C1‴ VALID. No other mathematics changed.
