@@ -92,7 +92,10 @@ Status at 2026-12-21 02:58 PT:
       constructor A DONE 03:26 PT, claims PROVED (Theorems 1–3, Proposition 4); hostile audit A bc-bcece81a and blind A
       (level 1) bc-e62fdc82 launched about 03:32 PT;
     - rank 4, N196: two-ended Γ with |Δ| even and non-bipartite Cay(Γ,S), gcd(P) = 1, range one first (bc-7815b580,
-      `targets/fiid-matchings/constructor_E.md`);
+      `targets/fiid-matchings/constructor_E.md`): constructor E DONE 03:49 PT, PROVED — Theorem 9 (P cofinite iff |Δ| even and
+      some π(s) even; P ⊆ 2ℤ otherwise), Corollary 10 (range one), Corollary 11 (two-ended groups: FIID perfect matching iff
+      not ℤ ⋉ (odd), for every S), Corollary 12 (Borel). Hostile audit E bc-0825d6dc and blind E (level 1, claims X1–X5)
+      bc-d4712279 launched about 03:51 PT;
     - rank 2, N095(b) upper tail for Kostlan (m = 2 at speed √n; large components at full speed for all m), launched
       2026-12-21 02:40 PT (bc-af724f07, `targets/kostlan-upper-tail/`): constructor A DONE 03:36 PT, PARTIAL — Theorems A₊ (m = 2,
       speed √n), B′_K (m = 2, large components, speed n), C (every m ≥ 2, speed √n), B″ (m ≥ 3, large components, speed

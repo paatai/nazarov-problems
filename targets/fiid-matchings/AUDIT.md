@@ -230,3 +230,38 @@ and D″ (36 and 54 instances, all four cases), local gadget checks, all perfect
 - hostile audit D (bc-58f728db), writing `audit_hostile_D.md` and `code_hostile_D/`;
 - blind reconstruction D (bc-10b05b70), level 1, from `blind_statements_D.md` (claims W1–W8), writing
   `blind_reconstruction_D.md` and `code_blind_D/`.
+
+## Constructor E (two-ended groups, B's slab conjecture; 2026-12-21 03:49 PT)
+`constructor_E.md` (md5 88ffea85…, 526 lines, v3 saved 03:49 PT) and `code_E/`, by bc-7815b580 (seventh pass, rank 4).
+STATUS: PROVED.
+
+**Claims** (Γ/Δ ≅ ℤ via π, Δ finite, S finite symmetric generating, P = {ℓ : the slab π^{-1}([1,ℓ]) of Cay(Γ,S) has a perfect
+matching}):
+- Theorem 9: (i) |⟨S∩Δ⟩| even ⇒ P = {1, 2, …}; (ii) |Δ| even and some π(s) even ⇒ P contains every ℓ ≥ ℓ* (explicit);
+  (iii) |Δ| odd or every π(s) odd ⇒ P ⊆ 2ℤ. Hence gcd(P) = 1 iff |Δ| is even and some π(s) is even; this proves B's
+  conjecture (Remark 4.4: non-bipartite with |Δ| even ⇒ gcd(P) = 1) in a sharper form.
+- Corollary 10 (range one, π(S) ⊆ {−1,0,1}, S∩Δ ≠ ∅): for odd ℓ the slab has a perfect matching iff its components have even
+  order.
+- Corollary 11 (question (a) for two-ended groups): a Cayley graph of a two-ended group has an FIID perfect matching iff the
+  group has no finite normal subgroup of odd order with quotient ℤ; the answer does not depend on S. (From Theorem 9, B's
+  Propositions 4.1–4.3, Bowen–Kun–Sabok Theorem 1.4 and Scott–Wall.)
+- Corollary 12: in the same cases, every free Borel action has a Borel perfect matching (marker sets; BKS Lemma 9.1(ii) in the
+  level-parity case).
+
+**Route:** the Gallai–Edmonds decomposition of a slab. Δ acts transitively on each level, so D, A, C are unions of levels, and
+the D-components lie over sets of levels connected in the level graph Λ, with an odd "loop group" order h_J. An exact double
+count on Λ bounds the exceptional levels of a slab without a perfect matching; a splitting lemma excludes long runs of
+C-levels; and a long good interval would 2-colour Λ by D- and A-levels, which is impossible unless every π(s) is odd.
+
+**Novelty:** no earlier proof found (BKS treat the bipartite case only; Weilacher covers abelian groups and some other cases;
+Kastner–Lyons and Csóka–Lippner are non-amenable; Grebík–Rozhoň give the general LCL framework on oriented lines).
+
+**Numerics (evidence only):** the counting identity checked exactly on 192 slabs without a perfect matching; the range-one
+formula certified in both directions on 1950 slabs; all 918 random examples without level parity have a certified odd ℓ ∈ P
+(least ≤ 17), none of the 258 level-parity examples has one; B's 360-example sample regenerated exactly, with gcd(P) = 1
+exactly for the 276 examples without level parity (this explains B's 75 bipartite examples with gcd(P) = 1).
+
+**Checks launched (2026-12-21 about 03:51 PT):**
+- hostile audit E (bc-0825d6dc), writing `audit_hostile_E.md` and `code_hostile_E/`;
+- blind reconstruction E (bc-d4712279), level 1, from `blind_statements_E.md` (claims X1–X5), writing
+  `blind_reconstruction_E.md` and `code_blind_E/`.

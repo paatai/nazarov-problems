@@ -1517,3 +1517,9 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
 - 2026-12-21 03:46 PT — `paper/nonsmooth-decay/` (N180): both paper audits confirm revision 2.1 (audit 4 at 03:41 PT, audit 3 at
   03:45 PT; no required fixes; exactly the ten agreed lines changed, and a fresh build gives identical text). The paper is FINAL
   as revision 2.1 (25 pp.), covering items (i)–(vii) of the N180 sheet; the sheet's paper line is updated and rebuilt.
+- 2026-12-21 03:51 PT — N196 two-ended groups (seventh pass, rank 4): constructor E done, claims PROVED. For Γ with a finite
+  normal subgroup Δ and quotient ℤ, the slabs of length ℓ have perfect matchings for all large ℓ iff |Δ| is even and some
+  generator has even level (Theorem 9), which proves B's conjecture; with B's verified slab criterion and Bowen–Kun–Sabok,
+  a Cayley graph of a two-ended group has an FIID perfect matching iff the group is not ℤ ⋉ Δ with |Δ| odd, for every
+  generating set (Corollary 11), and Borel perfect matchings exist in the same cases (Corollary 12). Hostile audit E
+  (bc-0825d6dc) and blind reconstruction E, level 1 (bc-d4712279), launched.

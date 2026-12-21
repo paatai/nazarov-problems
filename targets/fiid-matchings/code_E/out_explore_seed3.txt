@@ -1,0 +1,16 @@
+stats: {'nonbip': 306, 'nonbip_odd_found': 306, 'bip_nonlp': 110, 'bip_nonlp_odd_found': 110, 'lp': 109, 'lp_odd_found': 0}
+histogram of the smallest odd l in P (non-level-parity examples): {1: 1, 3: 113, 5: 183, 7: 85, 9: 30, 11: 2, 17: 2}
+hardest examples:
+   first odd = 17  Delta=A4 ord(phi)=2 nonbip S=[(-5, 9), (-4, 1), (4, 3), (5, 9)]
+   first odd = 17  Delta=A4 ord(phi)=3 nonbip S=[(-5, 5), (-4, 10), (4, 2), (5, 8)]
+   first odd = 11  Delta=A4 ord(phi)=2 nonbip S=[(-5, 3), (-2, 4), (2, 8), (5, 5)]
+   first odd = 11  Delta=A4 ord(phi)=4 nonbip S=[(-5, 11), (-2, 8), (2, 5), (5, 10)]
+   first odd = 9  Delta=C2 ord(phi)=1 nonbip S=[(-5, 0), (-5, 1), (-4, 0), (4, 0), (5, 0), (5, 1)]
+   first odd = 9  Delta=C2 ord(phi)=1 nonbip S=[(-5, 0), (-5, 1), (-4, 1), (4, 1), (5, 0), (5, 1)]
+   first odd = 9  Delta=C2 ord(phi)=1 bip_nonlp S=[(-5, 0), (-4, 1), (4, 1), (5, 0)]
+   first odd = 9  Delta=C4 ord(phi)=1 bip_nonlp S=[(-5, 3), (-4, 1), (4, 3), (5, 1)]
+   first odd = 9  Delta=V4 ord(phi)=3 nonbip S=[(-5, 3), (-4, 1), (4, 2), (5, 2)]
+   first odd = 9  Delta=C6 ord(phi)=2 bip_nonlp S=[(-5, 2), (-4, 3), (-4, 5), (4, 1), (4, 3), (5, 2)]
+   first odd = 9  Delta=C6 ord(phi)=1 bip_nonlp S=[(-5, 2), (-4, 3), (4, 3), (5, 4)]
+   first odd = 9  Delta=C6 ord(phi)=2 nonbip S=[(-5, 3), (-4, 3), (-4, 4), (-4, 5), (4, 1), (4, 2), (4, 3), (5, 3)]
+time 165.3s
