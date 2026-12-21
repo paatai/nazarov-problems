@@ -85,6 +85,10 @@ Status at 2026-12-21 02:58 PT:
     upper tail at speed R, large components at speed R², two-sided concentration at speed R; for Gevrey kernels of order 𝔰 (some
     finite-range fields included) the speeds R^{1/𝔰}, R^{2/𝔰}. Hostile audit A (VALID WITH FIXES F1–F4: unused-remark typo, finite-range
     wording, literature, credit) and blind A (Y1–Y4 VALID, own Gevrey route) both passed.
+  - N095(b) upper tail for Kostlan, half (stronger) (2026-12-21 04:44 PT; `targets/kostlan-upper-tail/`, recorded_commit aacf8582, item (10)):
+    for every m ≥ 2, P{N(f_n) > (ν_BF+ε)V_n} ≤ Ce^{−c√n}, so with item (8) two-sided concentration at speed √n; components of diameter
+    ≥ δ/√n at speed n (m = 2) and n^{m/(2(m−1))} (m ≥ 3). Hostile audit A (no gap; F1 dependency statement, F2 a constant in m, F3
+    citations) and blind A (U1–U4 VALID) both passed. Open: speed n^{m/2} (Kostlan analogue of Lemma U).
 - In flight:
   - Sixth pass (`targets/SIXTH_PASS_CANDIDATES.md`, launched 2026-12-21 00:31 PT), four constructors:
     - N094 follow-up, the trigonometric ensemble on T^m (bc-644584fa, `targets/trig-variance/`): VERIFIED 2026-12-21 03:25 PT
@@ -95,7 +99,8 @@ Status at 2026-12-21 02:58 PT:
       Corollaries C, C′, D‴ (every S ∋ t^{±2}), F (automorphisms); open: missing lemma O2. Hostile audit D bc-58f728db and blind D
       (level 1, claims W1–W8) bc-10b05b70 launched about 03:37 PT. Hostile audit D FINAL 04:33 PT: no item INVALID; A, B, B″, D, D′, D″,
       6.1, D‴, F VALID; C, C′ VALID WITH FIXES (known); nine minor fixes (wording, sheet text, two more open 4-element sets) sent to the
-      constructor for version 2 (04:34 PT); blind D running;
+      constructor for version 2 (04:34 PT). Version 2 DONE 04:37 PT (md5 ce9c4ec8…) and CONFIRMED by audit D (04:40 PT); blind D
+      running;
     - N116 constructor G (bc-6be64b4e) done (2026-12-21 02:24 PT): PARTIAL, (H_F) neither proved nor refuted. The obstruction is
       Lemma M (high-frequency Galerkin stabilisation over the iterate set, equivalent to (H_F) given (Fin)). G0 repairs
       the ε₀ of the unaudited F3 (strip norm, via three-lines). No audit, no sheet change; N116 attack paused (Stokes risk).
@@ -117,8 +122,8 @@ Status at 2026-12-21 02:58 PT:
       2026-12-21 02:40 PT (bc-af724f07, `targets/kostlan-upper-tail/`): constructor A DONE 03:36 PT, PARTIAL — Theorems A₊ (m = 2,
       speed √n), B′_K (m = 2, large components, speed n), C (every m ≥ 2, speed √n), B″ (m ≥ 3, large components, speed
       n^{m/(2(m−1))}); full speed for m ≥ 3 conditional on Lemma U_K^{(k)}. Hostile audit A bc-d9ad4f6d and blind A (level 1,
-      claims U1–U5) bc-7c0f4b39 launched about 03:41 PT. Blind A FINAL 04:37 PT: U1–U4 VALID, U5 NEW AS FAR AS WE CAN TELL; audit
-      running;
+      claims U1–U5) bc-7c0f4b39 launched about 03:41 PT. Blind A FINAL 04:37 PT: U1–U4 VALID, U5 NEW AS FAR AS WE CAN TELL. Hostile
+      audit A FINAL 04:41 PT: no gap, fixes F1–F3. VERIFIED 04:43 PT → recorded above (item (10)); F1–F3 sent to the constructor;
     - rank 6, N225: the random plane wave at levels ℓ ≠ 0 (concentration ε^{3+γ}R, Var ≤ R^{10/3+γ}); the Faber–Krahn
       count fails on the peak side (tiny loops), so the easy excursion side comes first (bc-38dbfcfa,
       `targets/plane-wave-level/`, launched 2026-12-21 03:13 PT);
@@ -128,8 +133,8 @@ Status at 2026-12-21 02:58 PT:
       (including power-law kernels (1 + |x|²)^{−γ}); Theorems GU, GL for Gevrey kernels (finite-range fields included) at speeds
       R^{1/𝔰}, R^{2/𝔰}. Hostile audit A bc-f5e9a055 and blind A (level 1, claims Y1–Y5) bc-e35ea72a launched about 03:57 PT.
       Blind A FINAL 04:26 PT: Y1–Y4 VALID (Gevrey route at 𝔰 = 1 also re-proves Y1, Y2), Y5 NEW AS FAR AS WE CAN TELL. Hostile audit
-      A FINAL 04:38 PT: VALID WITH FIXES (F1–F4). VERIFIED 04:40 PT → recorded above (item (9)); F1–F4 sent to the constructor for
-      version 2;
+      A FINAL 04:38 PT: VALID WITH FIXES (F1–F4). VERIFIED 04:40 PT → recorded above (item (9)). Constructor version 2 DONE 04:42 PT
+      (md5 4a92c13e…, 769 lines); confirmation requested from the auditor;
     - rank 3, N225 Q2 / BMM25 Question 1: Var N(R) ≥ cR^d for q*W without ∫q > 0 and with β₀ < 9d, by rank 1's
       big-bump route on white-noise blocks (bc-a860b72b, `targets/whitenoise-variance-lower/`, launched about 03:33 PT): constructor A
       DONE 04:22 PT, PROVED — Theorem A (Var N ≥ cR^d for q*W, q ∈ C³, decay β > d for |α| ≤ 3, no condition on ∫q, every level,

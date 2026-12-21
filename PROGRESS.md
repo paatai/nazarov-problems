@@ -1577,3 +1577,10 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   (including the finite-range fields with a compactly supported Gevrey kernel) the speeds R^{1/𝔰} and R^{2/𝔰}. Recorded as item (9)
   of the N095 sheet and in problems.yaml (commit 56da91c8); the disk stays half (speed R² is open). Fixes sent to the constructor
   (bc-0b578ce3) for version 2.
+- 2026-12-21 04:44 PT — N095(b) Kostlan upper tail VERIFIED (`targets/kostlan-upper-tail/`, rank 2 of the seventh pass): hostile audit A
+  (bc-d9ad4f6d; no gap; F1 a dependency statement, F2 a constant depending only on m, F3 citations) and blind reconstruction A,
+  level 1 (bc-7c0f4b39; U1–U4 VALID) both passed. For Kostlan's ensemble on S^m, every m ≥ 2: the upper tail at speed √n, so
+  with item (8) two-sided concentration at speed √n; components of diameter ≥ δ/√n at speed n for m = 2 and n^{m/(2(m−1))} for
+  m ≥ 3. Recorded as item (10) of the N095 sheet and in problems.yaml (commit aacf8582); the disk stays half (the natural speed
+  n^{m/2} is open). Fixes sent to the constructor (bc-af724f07) for version 2. Also: constructor D version 2 (N196) confirmed by
+  hostile audit D; analytic constructor A version 2 (N095(a)) received, confirmation requested from its auditor.
