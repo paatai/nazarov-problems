@@ -32,3 +32,45 @@ Lorentz's inequality, one elementary), I4 (Corollary C1; even at k = 0).
 ((U_α) is not characterised by any monotone or ≍-invariant condition on (E_k(f))). Fixes: the eight minor fixes of the hostile audit. **N186 PARTIAL**: Conjecture D
 (a local characterisation) and the cusp for α ≥ 1 open.
 
+
+## Continuation run (2026-12-20/21): constructor B (tilt inequality), `constructor_B.md`
+Claims (coordinator, 2026-12-20 ~19:30 PT): Lemma 1 (positive pieces), Lemma 2 (Jensen in the logistic tilt), **Theorem 3 (tilt
+inequality)** |∫f(x_v)dμ(v) − f(x0)| ≤ P_{x0}(N > n) + (σ²/8)E_{x0}[N; N ≤ n] for every factory, x0, n and mean-zero μ of variance σ²
+(x_v the logistic shift), Corollary 4 (local linear approximation error ≤ 6B), Corollaries 5–6 (pointwise and uniform necessary
+conditions for 0 < α < 1), Corollary 7 (the even and odd cusps fail (P_α), 0 < α < 1), Corollary 8, Corollary 9 (the "only if" half of
+Conjecture D on compact subintervals, 0 < α < 1), Corollary 10 (sup_p E_p N = K < ∞ ⇒ |Δ²_vΦ| ≤ Kv²/4 and Φ ∈ C^{1,1} in the
+logistic variable), Remark (the kink is critical at α = 1/2).
+
+### Blind reconstruction B, level 1 (bc-ed386823, `blind_reconstruction_B.md`), finished 2026-12-20 19:48 PT
+All six statements given (I1 = Theorem 3, I2 = Corollary 4, I3 = dyadic sum (Corollaries 5–6), I4 = Corollary 7 (both cusps),
+I5 = Corollary 9 (a), (b), I6 = Corollary 10) **VALID** with independent proofs (I1 in the sharper form E_{x0}[1 − e^{−Nσ²/8}]); no statement
+changed; numerics 0 violations. Blindness respected (did not open constructor_B, the hostile audit or its code).
+
+### Hostile audit B (bc-d2dec446, `audit_hostile_B.md`), finished 2026-12-20 20:01 PT
+**Overall VALID WITH FIXES; no mathematical error.** VALID: Lemmas 1–2, Theorem 3, Corollaries 4, 5, 6, 8. VALID WITH FIXES: Corollary 7
+(wording: it settles whether the cusp satisfies (P_α), not the characterization; say why f_0 is a factory function (Keane–O'Brien);
+credit [L], [TT]); Corollary 9 ((a), (b) true; full proof supplied in §8 of the audit; only Δ_{2^l}(p) ≤ σ_l is needed; bookkeeping slip
+in (iii); endpoints not covered); Corollary 10 (the C^{1,1} step needs the semiconvexity argument, as in blind B Lemma 6.1; comparison
+wording with HNP and Nacu–Peres); Remark (HNP Theorem 8 needs f Lipschitz on [0,1] with values in (0,1); the factory depends on α).
+Numerics: 20,900 exact cases on 19 factories, 0 failures.
+**Novelty: largely anticipated.** [L] = C. D. Long, "Stopping-time moments of Bernoulli factories", Hexagon preprint 2612.01357v1
+(12 Dec 2026; the record declares primarily AI-generated text, human understanding of some parts, independent review pending;
+unrefereed). It responds to this project's 8 Dec manuscript and claims: Thm 2.1 (pointwise necessary condition for every α > 0;
+cusp fails at every non-integer α, including the kink and α ≥ 1), Prop 2.4 (necessity half of Conjecture D for α < 1 on the closed
+interval), Thm 2.2 (necessity fails for α ≥ 1), Thm 2.5 / Prop 2.7 (sufficiency fails for every α > 0), Prop 2.8 (f_0/f_1 separation for
+every α > 0), and in its abstract a characterization of the attainable moment budgets "through inequalities on finitely many target
+values". [TT] (Lean archive, Oct 2026) contains Corollary 7 for 2α ∉ ℕ. Not anticipated: Theorem 3, Corollary 4, Lemma 2 in its general
+mean-zero form, and the explicit second-difference inequality of Corollary 10.
+
+## Coordinator's verdict (2026-12-20 20:09 PT)
+**VERIFIED (hostile audit + blind reconstruction), with the audit's fixes:** Theorem 3 (tilt inequality) and Corollary 4; Corollaries
+5–9 for 0 < α < 1 (pointwise necessary condition; uniform version; both cusps fail (P_α) at 1/2, which answers the sheet's item
+"(P) for the cusp with 0 < α < 1"; (P) not characterized by the numbers E_k; the "only if" half of Conjecture D on [δ, 1−δ]);
+Corollary 10 (|Φ(θ+v) + Φ(θ−v) − 2Φ(θ)| ≤ v²E_xN/4; sup_p E_pN = K ⇒ Lip(Φ′) ≤ K/4); the kink Remark.
+**Credit:** Corollaries 5–9, the kink Remark and the qualitative part of Corollary 10 are anticipated, in stronger forms, by the claims
+of [L] (12 Dec 2026), and Corollary 7 for 2α ≠ 1 by [TT]; our proofs are independent. New as far as we can tell: the tilt inequality
+(Theorem 3, Corollary 4) and the explicit second-difference bound.
+**Status consequences.** Literature status of N186: PARTIALLY SOLVED → UNCLEAR ([L] claims the remaining items and a
+characterization; AI-generated, unrefereed; policy of 2026-12-05). Disk stays half (our verified partial results). Under the policy
+the attack on N186 stops: constructors C (bc-1e268f7f, [TT] general-order proof) and D (bc-34046d64, sufficiency) were told at
+20:09 PT to write up what they have and stop; their files are recorded as unaudited. Issue #1: verdict unchanged (`ISSUE1_VERDICT.md`).

@@ -49,6 +49,12 @@ problem as stated; the outcome of that check is recorded below. Times are Pacifi
   pointwise versions with sharp dependence on the vector dimension; AI-use disclosure; unrefereed. Policy of 2026-12-05 ("AI-assisted
   unrefereed preprints": UNCLEAR), as for N020/N021. Consequence: the pointwise sub-question (planner rank 9) is not attacked.
   Sheet, `problems.yaml`, `A2_weights.md` (block and summary table).
+- N186: PARTIALLY SOLVED → UNCLEAR (20:13; disk stays half). Found by the hostile audit of our own claim (not by a batch):
+  C. D. Long, Hexagon 2612.01357v1 (12 Dec 2026), written in response to our 8 Dec manuscript, claims a characterization of the
+  attainable moment budgets, the cusp at every non-integer order, and that our local conjecture is false (necessity fails for α ≥ 1,
+  sufficiency for every α). Record checked by the coordinator ("Primarily AI-generated text", "Independent review of the proofs is
+  pending"). Sheet (status, claimed-solution, Lean-archive and nonadaptive-manuscript bullets; second-pass progress with credit),
+  `problems.yaml`, `G_prob_comb.md` (P047-Q2 block and summary table). The attack on N186 stops (constructors C and D told to write up).
 
 ## Other sheet updates from the re-check (no status change)
 - N230: correction — Beeson's arXiv:2607.19572 (cited as [Bee3]) was withdrawn on 24 Sep 2026; the statement is now claimed in an

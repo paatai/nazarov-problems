@@ -1,0 +1,15 @@
+Lemma 2, 20000 random trials used (m <= 79, x0 incl. near 0 and 1, sigma scale in [1e-3,10])
+  failures of int q dmu >= exp(-m s^2/8) q(x0):     0; min log-ratio -8.882e-16 at (0, 0.014765151887448967, 'gauss', 0.003985677584348504)
+  failures of int q dmu >= exp(-m int R dmu) q(x0): 0; min log-ratio -8.882e-16 at (0, 0.014765151887448967, 'gauss', 0.003985677584348504)
+  (sharp form, nontrivial trials m >= 1, m s^2 >= 0.1: min log-ratio 3.691e-08 at (3, 0.9998775696687472, 'two-point', 1.3115788995631283))
+  sharpness: m=40, q = p^20 (1-p)^20, x0 = 1/2, mu = +-v; int q dmu / (exp(-m v^2/8) q(1/2)):
+    v =  1.00: ratio = 1.21582119
+    v =  0.30: ratio = 1.00167885
+    v =  0.10: ratio = 1.00002082
+    v =  0.03: ratio = 1.00000017
+  negative control (a): q = 1 - K(p-1/2)^2, x0 = 1/2, mu = +-v, m = 2 (coefficient 1-K/4 < 0 for K > 4):
+    K = 3.0: int q dmu - exp(-m v^2/8) q(1/2) = +1.562e-04  (holds)
+    K = 4.0: int q dmu - exp(-m v^2/8) q(1/2) = +6.505e-08  (holds)
+    K = 5.0: int q dmu - exp(-m v^2/8) q(1/2) = -1.561e-04  (FAILS)
+    K = 8.0: int q dmu - exp(-m v^2/8) q(1/2) = -6.247e-04  (FAILS)
+  negative control (b): q = (1-p)^10, mu = delta_0.2 (mean 0.2): int q dmu / q(x0) = 0.3500 < 1 = exp(0)

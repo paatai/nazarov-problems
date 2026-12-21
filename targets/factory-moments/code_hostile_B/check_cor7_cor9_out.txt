@@ -1,0 +1,52 @@
+Corollary 7, odd cusp: kappa(alpha) = inf_b max_{|s|<=2} |g(s) - b s|/(1+s^2), g(s) = |s|^{2 alpha} sign s
+  alpha = 0.050: kappa = 0.64156 (argmin b = 2.0822)
+  alpha = 0.100: kappa = 0.46520 (argmin b = 1.7186)
+  alpha = 0.250: kappa = 0.20127 (argmin b = 1.2103)
+  alpha = 0.400: kappa = 0.06658 (argmin b = 1.0370)
+  alpha = 0.450: kappa = 0.03197 (argmin b = 1.0129)
+  alpha = 0.490: kappa = 0.00623 (argmin b = 1.0018)
+  alpha = 0.499: kappa = 0.00062 (argmin b = 1.0002)
+  alpha = 0.501: kappa = 0.00062 (argmin b = 0.9998)
+  alpha = 0.510: kappa = 0.00616 (argmin b = 0.9986)
+  alpha = 0.550: kappa = 0.03020 (argmin b = 0.9963)
+  alpha = 0.750: kappa = 0.14479 (argmin b = 1.0522)
+  alpha = 0.900: kappa = 0.23456 (argmin b = 1.1547)
+  alpha = 0.990: kappa = 0.29336 (argmin b = 1.2391)
+
+Corollary 7: e(f;x0;sigma)/sigma^{2 alpha} for sigma = 2^{-j/2} (bounded below => sum_j 2^{j alpha} e diverges)
+  even cusp f0 = 1/2 + 0.682|x-1/2|^0.6, x0 = 1/2 (alpha = 0.3): claimed asymptotic lower bound 0.0742
+    j=0:0.1580  j=4:0.1610  j=8:0.1612  j=12:0.1612  j=16:0.1612  j=20:0.1612  j=24:0.1612
+  odd cusp 1/2 + 0.3|x-0.3|^0.6 sign, x0 = 0.3 (alpha = 0.3): claimed asymptotic lower bound 0.0088
+    j=0:0.0219  j=4:0.0186  j=8:0.0178  j=12:0.0177  j=16:0.0176  j=20:0.0176  j=24:0.0176
+  even cusp f0 = 1/2 + 1.188|x-1/2|^1.4, x0 = 1/2 (alpha = 0.7): claimed asymptotic lower bound 0.0426
+    j=0:0.0774  j=4:0.0911  j=8:0.0925  j=12:0.0926  j=16:0.0926  j=20:0.0926  j=24:0.0926
+  odd cusp 1/2 + 0.3|x-0.3|^1.4 sign, x0 = 0.3 (alpha = 0.7): claimed asymptotic lower bound 0.0020
+    j=0:0.0060  j=4:0.0068  j=8:0.0058  j=12:0.0053  j=16:0.0051  j=20:0.0051  j=24:0.0051
+  kink 1/2 + 0.4|x-0.6|, x0 = 0.6 (2 alpha = 1) (alpha = 0.5): claimed asymptotic lower bound 0.0240
+    j=0:0.0452  j=4:0.0478  j=8:0.0480  j=12:0.0480  j=16:0.0480  j=20:0.0480  j=24:0.0480
+
+Corollary 9: e_{2^l}(f;p) [q=1, M=4] versus E_l = e(f;p;2^{-l/2}) and slope a_l
+  ratio = e_{2^l}(f;p) / (E_l + |a_l| 2^{-l} + (1+|a_l|) 2^{-l M/2}) should stay bounded in l (the C_delta of step (ii))
+  [smooth factory p/(1+p)] max ratio 0.040
+    l=0: e_n=1.47e-02 E=1.06e-02 r=0.01 | l=2: e_n=1.85e-03 E=3.39e-03 r=0.02 | l=4: e_n=3.63e-04 E=9.74e-04 r=0.03 | l=6: e_n=8.90e-05 E=2.62e-04 r=0.04
+    l=8: e_n=2.21e-05 E=6.80e-05 r=0.04 | l=10: e_n=5.53e-06 E=1.73e-05 r=0.04 | l=12: e_n=1.38e-06 E=4.38e-06 r=0.04 | l=14: e_n=3.45e-07 E=1.10e-06 r=0.04
+    l=16: e_n=8.63e-08 E=2.76e-07 r=0.04 | l=18: e_n=2.16e-08 E=6.90e-08 r=0.04 | l=20: e_n=5.39e-09 E=1.73e-08 r=0.04
+  [even cusp alpha=0.3 at its vertex] max ratio 0.353
+    l=0: e_n=6.33e-02 E=1.16e-01 r=0.06 | l=2: e_n=2.76e-02 E=7.75e-02 r=0.20 | l=4: e_n=1.82e-02 E=5.14e-02 r=0.33 | l=6: e_n=1.20e-02 E=3.39e-02 r=0.35
+    l=8: e_n=7.91e-03 E=2.24e-02 r=0.35 | l=10: e_n=5.22e-03 E=1.48e-02 r=0.35 | l=12: e_n=3.44e-03 E=9.74e-03 r=0.35 | l=14: e_n=2.27e-03 E=6.43e-03 r=0.35
+    l=16: e_n=1.50e-03 E=4.24e-03 r=0.35 | l=18: e_n=9.89e-04 E=2.80e-03 r=0.35 | l=20: e_n=6.52e-04 E=1.85e-03 r=0.35
+  [odd cusp alpha=0.7 at its vertex] max ratio 0.392
+    l=0: e_n=5.29e-03 E=5.97e-03 r=0.00 | l=2: e_n=8.57e-04 E=2.54e-03 r=0.01 | l=4: e_n=2.87e-04 E=9.81e-04 r=0.04 | l=6: e_n=1.09e-04 E=3.48e-04 r=0.12
+    l=8: e_n=4.12e-05 E=1.20e-04 r=0.22 | l=10: e_n=1.56e-05 E=4.26e-05 r=0.29 | l=12: e_n=5.92e-06 E=1.55e-05 r=0.34 | l=14: e_n=2.24e-06 E=5.78e-06 r=0.37
+    l=16: e_n=8.50e-07 E=2.17e-06 r=0.38 | l=18: e_n=3.22e-07 E=8.18e-07 r=0.39 | l=20: e_n=1.22e-07 E=3.09e-07 r=0.39
+  [kink at 0.6, evaluated at p=0.6] max ratio 0.339
+    l=0: e_n=3.31e-02 E=4.52e-02 r=0.03 | l=2: e_n=8.30e-03 E=2.36e-02 r=0.09 | l=4: e_n=4.07e-03 E=1.19e-02 r=0.25 | l=6: e_n=2.03e-03 E=5.99e-03 r=0.33
+    l=8: e_n=1.02e-03 E=3.00e-03 r=0.34 | l=10: e_n=5.08e-04 E=1.50e-03 r=0.34 | l=12: e_n=2.54e-04 E=7.50e-04 r=0.34 | l=14: e_n=1.27e-04 E=3.75e-04 r=0.34
+    l=16: e_n=6.35e-05 E=1.87e-04 r=0.34 | l=18: e_n=3.18e-05 E=9.37e-05 r=0.34 | l=20: e_n=1.59e-05 E=4.69e-05 r=0.34
+  [smooth 0.5+0.3 sin(5x), p=0.1 (near endpoint)] max ratio 0.082
+    l=0: e_n=6.69e-02 E=4.08e-02 r=0.06 | l=2: e_n=8.29e-03 E=1.31e-02 r=0.08 | l=4: e_n=6.45e-04 E=3.67e-03 r=0.05 | l=6: e_n=1.53e-04 E=9.71e-04 r=0.05
+    l=8: e_n=3.76e-05 E=2.50e-04 r=0.05 | l=10: e_n=9.36e-06 E=6.34e-05 r=0.05 | l=12: e_n=2.34e-06 E=1.60e-05 r=0.05 | l=14: e_n=5.84e-07 E=4.00e-06 r=0.05
+    l=16: e_n=1.46e-07 E=1.00e-06 r=0.05 | l=18: e_n=3.65e-08 E=2.51e-07 r=0.05 | l=20: e_n=9.13e-09 E=6.27e-08 r=0.05
+
+Reverse direction (not claimed by constructor B): E_l / e_{2^l}(f;p) at the cusp vertex p = 1/2
+  l=0: 1.830  l=4: 2.825  l=8: 2.829  l=12: 2.829  l=16: 2.829  l=20: 2.829

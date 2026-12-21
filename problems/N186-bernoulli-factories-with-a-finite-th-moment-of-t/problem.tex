@@ -23,13 +23,15 @@
 
 \noindent\textbf{Area:} Probability, combinatorics and the Hamming cube (Bernoulli factories; constrained polynomial approximation; Besov spaces).\\
 \textbf{Source:} O.~Holtz, F.~Nazarov, Y.~Peres, \emph{New coins from old, smoothly}, Constr.\ Approx.\ \textbf{33} (2011), no.~3, 331--363; arXiv:0808.1936, DOI 10.1007/s00365-010-9108-5 \cite{HNP}. Section~7 ``Further questions and remarks'', last paragraph (p.~28 of arXiv v3).\\
-\textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
+\textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- for the uniform version (U), in the model of
 \cite{HNP}, the Besov-type condition $\sum_kk^{2\alpha-1}E_k(f)<\infty$ on best polynomial approximation is sufficient (a routine consequence of a
 construction of Taylor) but not necessary: a sum of small separated bumps admits a factory with $\sup_p\E_pN^\alpha<\infty$ although $E_k(f)$ decays
 only like $k^{-2\alpha}$; for $0<\alpha<1$ the cusp $\frac12+c|x-\frac12|^{2\alpha}$ has approximation numbers of the same order but admits no such
 factory, so no condition on the approximation numbers alone characterizes (U), and the characterization must be local (new as far as we can tell);
-open: a local characterization (conjectured), the cusp for $\alpha\ge1$ with $2\alpha\notin2\N$, and the pointwise version (P); paper final ---
+paper final. Second pass (December 2026): an elementary tilt inequality for Bernoulli factories shows that for $0<\alpha<1$ the cusp fails even the
+pointwise version (P) and that the ``only if'' half of the conjectured local characterization holds on compact subintervals; these consequences are
+anticipated, in stronger forms, by the claims of an AI-generated unrefereed preprint \cite{Lon}, which also claims the remaining questions ---
 see the section \emph{Our progress} below.
 
 \section{Statement}
@@ -81,8 +83,11 @@ and
 \end{itemize}
 Taylor's $N$ counts tosses of the input coin only, whereas \cite{HNP} count rounds containing one input toss and one fair-coin toss.
 \item \textbf{Earlier related question.} S.~Nacu and Y.~Peres \cite{NP} (before \cite{HNP}): their Proposition~22 relates uniformly bounded $k$-th moments with uniform tails to $C^k$ smoothness, and their Question~3 asks whether this is an equivalence.
-\item \textbf{Most recent confirmation of openness.} No paper restates the moment question after \cite{HNP}; Taylor \cite{Tay} (Oct 2026) characterizes only power-law uniform tails. Searches of the literature citing \cite{HNP} (citation indices, arXiv and zbMATH, December 2026) found no work on moments of $N$.
-\item \textbf{What remains open.} (U): the exact criterion between the sufficient condition $E_k(f)=O(k^{-2q})$, $q>\alpha$, and the necessary condition $E_k(f)=O(k^{-2\alpha})$; the expected answer is a Besov-type (summability) condition. (P): only the sufficient condition from \cite[Theorem~8]{HNP} is known. The difficulty is that $\sup_p$ and $\sum_n$ do not commute, so moment bounds do not translate directly into approximation rates.
+\item \emph{Claimed solution (why UNCLEAR).} C.~D.~Long \cite{Lon} (Hexagon preprint, 12~December 2026), written in response to our manuscript of 8~December 2026 (Section~\emph{Our progress}), claims a characterization of the moment budgets attainable by adaptive factories ``through inequalities on finitely many target values''. Among its claims: a pointwise necessary condition for every $\alpha>0$, by which the cusp $\frac12+c|x-\frac12|^{2\alpha}$ fails (P) for every non-integer $\alpha$; the ``only if'' half of the local characterization conjectured in Section~\emph{Our progress} for $0<\alpha<1$, on all of $[0,1]$; and counterexamples showing that this half fails for $\alpha\ge1$ and that the ``if'' half fails for every $\alpha>0$. The record of \cite{Lon} declares the text primarily AI-generated, with independent review of the proofs pending; it is unrefereed. Under our literature policy the problem is therefore UNCLEAR.
+\item \emph{Lean archive (automated, unrefereed).} The archive \cite{TT} (October 2026) states, for adaptive factories with auxiliary randomness, that a one-sided power singularity of non-integer order $\beta$ at an interior point $p_0$ forces $\E_{p_0}N^{\beta/2}=\infty$. If correct, this gives the failure of (P) for the cusp whenever $2\alpha\notin\N$. We did not compile it.
+\item \emph{Nonadaptive variant (AI-generated, unrefereed).} The manuscript \cite{Edge} (25~November 2026) proves that if the number of tosses is drawn in advance, independently of the tosses, then an exact factory with $\E(1+N)^r<\infty$ exists if and only if $\sum_j2^{2rj}E_{2^j}(f)<\infty$; for $r=\alpha$ this is condition (B) of Section~\emph{Our progress}. By item~(2) there, this is not the answer for adaptive factories, which the source asks about.
+\item \textbf{Most recent confirmation of openness (before the claims above).} No paper restates the moment question after \cite{HNP}; Taylor \cite{Tay} (Oct 2026) characterizes only power-law uniform tails. Searches of the literature citing \cite{HNP} (citation indices, arXiv and zbMATH, early December 2026) found no work on moments of $N$.
+\item \textbf{What remained open before December 2026.} (U): the exact criterion between the sufficient condition $E_k(f)=O(k^{-2q})$, $q>\alpha$, and the necessary condition $E_k(f)=O(k^{-2\alpha})$; the expected answer is a Besov-type (summability) condition. (P): only the sufficient condition from \cite[Theorem~8]{HNP} is known. The difficulty is that $\sup_p$ and $\sum_n$ do not commute, so moment bounds do not translate directly into approximation rates.
 \end{itemize}
 
 \section{Our progress}
@@ -128,6 +133,7 @@ e_n(f;p)=\min_{\deg P\le q}\ \sup_{y\in[0,1]}|f(y)-P(y)|\Bigl(1+\frac{|y-p|}{\De
 \]
 Then (U) holds if and only if $\sup_{p\in[0,1]}\sum_{\ell\ge0}2^{\ell\alpha}e_{2^\ell}(f;p)<\infty$. This condition is implied by (B), holds for the
 functions of (2) and fails for $\frac12+c|x-\frac12|^{2\alpha}$ whenever $2\alpha\notin2\N$, so the conjecture is consistent with (1)--(4).
+\cite{Lon} claims that the conjecture is false: the ``only if'' half for $\alpha\ge1$, and the ``if'' half for every $\alpha>0$.
 
 \emph{Proof in brief.} (1): consistent sandwiches $g_n\le f\le h_n$ as in the Reformulation are built at the dyadic degrees with barriers of the size
 of the worst local polynomial approximation error at scale $\Delta_n(x)$, which is controlled by the errors $E_{2^i}(f)$ with $2^i\le\sqrt n$; the
@@ -145,16 +151,61 @@ $h_{2^J}\ge f_0$ and $f_0$ has a cusp of order $2\alpha<2$ at $\frac12$, this fo
 (3)(c) and (4) are new as far as we can tell; their approximation-theoretic parts, (2)(b) and (3)(a), are standard, and the tool behind (3)(b),
 Lorentz's theorem combined with positivity, is the one used for necessity in \cite{HNP} and \cite{Tay}.
 
-\noindent\emph{Still open:} the conjecture above; whether the cusp $\frac12+c|x-\frac12|^{2\alpha}$ fails (U) for $\alpha\ge1$, $2\alpha\notin2\N$ (the
-argument of (3) breaks down there); and the pointwise version (P), even for the cusp with $0<\alpha<1$, since the proof of (3) uses a tail bound
-that is uniform in $p$. For (P) the sufficient H\"older thresholds that follow from \cite[Theorem~8]{HNP} are $\beta>\alpha$ at the endpoints and
-$\beta>2\alpha$ in the interior.
+\noindent\emph{Left open by the first pass:} the conjecture above; whether the cusp $\frac12+c|x-\frac12|^{2\alpha}$ fails (U) for $\alpha\ge1$,
+$2\alpha\notin2\N$ (the argument of (3) breaks down there); and the pointwise version (P), even for the cusp with $0<\alpha<1$, since the proof of (3)
+uses a tail bound that is uniform in $p$. For (P) the sufficient H\"older thresholds that follow from \cite[Theorem~8]{HNP} are $\beta>\alpha$ at the
+endpoints and $\beta>2\alpha$ in the interior.
 \end{quote}
 
+\noindent\emph{Second pass (20--21 December 2026): a tilt inequality.} Verified (passed hostile audit and blind reconstruction). Here a factory may
+use auxiliary randomness independent of the coins, and $N$ is the number of tosses of the $p$-coin, a stopping time; the model of the Setting is a
+special case. For $x_0\in(0,1)$ and $v\in\R$ let $x_v=x_0e^v/(x_0e^v+1-x_0)$ be the logistic shift of $x_0$, and put
+$\Phi(\theta)=f\bigl(e^\theta/(1+e^\theta)\bigr)$.
+\begin{quote}
+\begin{itemize}
+\item[(5)] \emph{Tilt inequality.} For every factory for $f$, every $x_0\in(0,1)$, every $n\ge0$ and every probability measure $\mu$ on $\R$ with
+mean $0$ and variance $\sigma^2$,
+\[
+\Bigl|\int f(x_v)\,d\mu(v)-f(x_0)\Bigr|\le\P_{x_0}(N>n)+\frac{\sigma^2}{8}\,\E_{x_0}[N;\,N\le n].
+\]
+Consequently the local error $e(f;x_0;\sigma)=\inf_{a\in\R}\sup_{v\in\R}|f(x_v)-f(x_0)-av|\,(1+v^2/\sigma^2)^{-1}$ is at most $6$ times the
+right-hand side.
+\item[(6)] \emph{Consequences for $0<\alpha<1$.} (a) $\sum_{j\ge0}2^{j\alpha}e(f;x_0;2^{-j/2})\le C_\alpha(1+\E_{x_0}N^\alpha)$ for every factory
+and every $x_0\in(0,1)$. (b) If $c\ne0$ and, near $x_0$, $f(x)=A+c|x-x_0|^{2\alpha}$, or $f(x)=A+c|x-x_0|^{2\alpha}\operatorname{sgn}(x-x_0)$
+with $2\alpha\ne1$, then every factory for $f$ has $\E_{x_0}N^\alpha=\infty$. In particular the cusp of (3) fails (P); and the kink
+$\frac12+c|x-\frac12|$, $0<c<1$, which for each $\gamma<\frac12$ has a factory with $\sup_p\E_pN^\gamma<\infty$ by \cite[Theorem~8]{HNP}, has
+$\E_{1/2}N^{1/2}=\infty$ for every factory. (c) Item (4) holds with (P) in place of (U). (d) The ``only if'' half of the conjecture holds on compact
+subintervals: if some factory has $\sup_p\E_pN^\alpha<\infty$, then $\sup_{\delta\le p\le1-\delta}\sum_\ell2^{\ell\alpha}e_{2^\ell}(f;p)<\infty$
+for every $\delta\in(0,\frac12)$; and if $\E_{x_0}N^\alpha<\infty$, then $\sum_\ell2^{\ell\alpha}e_{2^\ell}(f;x_0)<\infty$.
+\item[(7)] \emph{$\alpha=1$.} For every factory and all $\theta,v\in\R$, $|\Phi(\theta+v)+\Phi(\theta-v)-2\Phi(\theta)|\le\frac{v^2}{4}\E_xN$,
+where $x=e^\theta/(1+e^\theta)$. Hence $\sup_p\E_pN=K<\infty$ implies $\Phi\in C^{1,1}(\R)$ with $\operatorname{Lip}(\Phi')\le K/4$.
+\end{itemize}
+
+\emph{Proof in brief.} Conditioning on the tosses shows that $\P_p(N=m,Y=b)$, where $Y$ is the output, is a combination of $p^k(1-p)^{m-k}$ with
+nonnegative coefficients. In the logistic coordinate $p^k(1-p)^{m-k}$ at $p=x_v$ equals $x_0^k(1-x_0)^{m-k}\exp\bigl(v(k-mx_0)-mR(v)\bigr)$ with
+$0\le R(v)\le v^2/8$, so Jensen's inequality gives $\int\P_{x_v}(N=m,Y=b)\,d\mu(v)\ge(1-m\sigma^2/8)\,\P_{x_0}(N=m,Y=b)$. Summing over $m\le n$
+for $b=0$ and for $b=1$, and using $\P_p(N\le n,Y=b)\le\P_p(Y=b)$, gives (5); two-point measures give the bound for $e(f;x_0;\sigma)$. (6)(a) is
+(5) with $n=2^j$, $\sigma^2=2^{-j}$, summed with weights $2^{j\alpha}$; (6)(b) holds because the cusps have $e(f;x_0;\sigma)\gtrsim\sigma^{2\alpha}$;
+(6)(c) follows from (6)(b) and item (2); (6)(d) compares the best logistic-linear approximations at consecutive dyadic scales and tests the
+polynomial $f(p)+a(y-p)/(p(1-p))$. (7): let $n\to\infty$ in (5) with $\mu=\frac12(\delta_v+\delta_{-v})$; the $C^{1,1}$ bound follows by mollifying
+$\Phi$.
+
+\emph{Credit.} The tilt inequality (5) and the explicit inequality in (7) are new as far as we can tell; their mechanism, the log-convexity of
+exponential families, is classical. The consequences (6) and the qualitative part of (7) are anticipated, in stronger forms (all orders, the
+endpoints for $\alpha<1$, and $C^2$ instead of $C^{1,1}$), by the claims of \cite{Lon} (12~December 2026), and (6)(b) for $2\alpha\ne1$ by the
+claims of \cite{TT}. Both are AI-generated and unrefereed; our proofs are independent of them.
+
+\noindent\emph{Still open in refereed or human-written work:} a characterization of (P) and of (U); the cusp for $\alpha\ge1$ with
+$2\alpha\notin2\N$; the endpoints in (6)(d); and the conjecture above. All of these are claimed in \cite{Lon} (the conjecture as false), and the
+cusp for $2\alpha\notin\N$ also in \cite{TT}.
+\end{quote}
+
+The proofs in this section were generated using Grok Bot using Grok Build.
+
 {\raggedright
-Audit record: \texttt{targets/factory-moments/AUDIT.md}.\\
+Audit record: \texttt{targets/factory-moments/AUDIT.md} (first pass, 8~December 2026; second pass, 20--21~December 2026).\\
 Paper: Curated by Paata Ivanisvili, \emph{Finite moments of the number of tosses in Bernoulli factories: the Besov condition is sufficient but not
-necessary} (\texttt{paper/factory-moments/main.pdf}, 18~pp.; paper final, passed two independent paper audits).\par}
+necessary} (\texttt{paper/factory-moments/main.pdf}, 18~pp.; paper final, passed two independent paper audits; it covers items (1)--(4)).\par}
 
 \begin{thebibliography}{99}
 \bibitem{HNP} O.~Holtz, F.~Nazarov, Y.~Peres, \emph{New coins from old, smoothly}, Constr.\ Approx.\ \textbf{33} (2011), no.~3, 331--363; arXiv:0808.1936.
@@ -162,5 +213,13 @@ necessary} (\texttt{paper/factory-moments/main.pdf}, 18~pp.; paper final, passed
 \bibitem{DL} R.~A.~DeVore, G.~G.~Lorentz, \emph{Constructive Approximation}, Grundlehren Math.\ Wiss.\ 303, Springer, Berlin, 1993.
 \bibitem{DT} Z.~Ditzian, V.~Totik, \emph{Moduli of Smoothness}, Springer Series in Computational Mathematics~9, Springer, New York, 1987.
 \bibitem{Tay} J.~Taylor, \emph{Dice enterprises and polynomial approximation: uniform query tails}, arXiv:2610.38964 (28 Oct 2026), unrefereed preprint.
+\bibitem{Lon} C.~D.~Long, \emph{Stopping-time moments of Bernoulli factories}, Hexagon preprint 2612.01357v1 (12 Dec 2026),
+\url{https://hexagonmath.org/abs/2612.01357v1}; primarily AI-generated text, independent review of the proofs pending, unrefereed.
+\bibitem{TT} Public Lean source archive \texttt{trureturing}, files \texttt{BernoulliCommonEndpointCharge.lean} and
+\texttt{NativeBernoulliFactoryCriticalMoment.lean} (first committed 12 Oct 2026), \url{https://github.com/the-omega-institute/trureturing};
+automated, unrefereed.
+\bibitem{Edge} \emph{Finite moments of nonadaptive Bernoulli factories: an exact approximation criterion}, research manuscript (25 Nov 2026),
+\url{https://github.com/LUOLINGc325/EDGE-Public/blob/main/papers/nonadaptive-bernoulli-moment-characterization/paper.en.md}; output of a
+multi-model research system, unrefereed.
 \end{thebibliography}
 \end{document}

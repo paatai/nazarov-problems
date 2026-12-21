@@ -5,7 +5,7 @@ OpenAlex full-text search, arXiv search, web search, MathOverflow, surveys) up t
 SOLVED (with citation), PARTIALLY SOLVED (what remains), STILL OPEN (searches done + most recent confirmation), UNCLEAR.
 Compiled by `scripts/build_open_status.py` from `catalog/openness/*.md`.
 
-Counts: STILL OPEN: 116, PARTIALLY SOLVED: 47, UNCLEAR: 45, SOLVED: 48 (total 256).
+Counts: STILL OPEN: 116, PARTIALLY SOLVED: 46, UNCLEAR: 46, SOLVED: 48 (total 256).
 
 The column "Our progress" is not a literature verdict: it lists our verified attacks (hostile audit and blind reconstruction,
 recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 114 catalogued problems have one. Details are in the problem sheets.
@@ -147,7 +147,6 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 114 catalogu
 | P043-Q1, | P077-Q1: real-variable two-weight characterization for Calderón–Zygmund operators (background) | PARTIALLY SOLVED | — |
 | P046-Q3 | Uniqueness of rough-data ($L^p$) solutions of the critical fractal Burgers equation | PARTIALLY SOLVED | N170: answered |
 | P047-Q1 | Bernoulli-factory rate (Δ_n)^α for integer α (Zygmund case) | PARTIALLY SOLVED | N185: answered |
-| P047-Q2 | Bernoulli factories with a finite α-th moment of the number of tosses | PARTIALLY SOLVED | N186: partial |
 | P049-Q1 | Multidimensional curvature-type criterion for \(L^2\)-boundedness of Riesz transforms | PARTIALLY SOLVED | — |
 | P058-Q1 | Dimension of convolutions of arbitrary self-similar measures (correlation dimension) | PARTIALLY SOLVED | — |
 | P061-Q1 | Factor-of-IID chromatic number of regular trees | PARTIALLY SOLVED | — |
@@ -196,6 +195,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 114 catalogu
 | P034-Q4 | Optimal lower bound for $\operatorname{Vol}\{u>0\}$ in terms of doubling for harmonic functions, $n\ge3$ (and asymmetry of eigenfunctions in dimension $\ge3$) | UNCLEAR | — |
 | P034-Q6 | / P067-Q13 / P132-Q3: Yau's conjecture, upper bound (surfaces: via mean doubling; all dimensions) | UNCLEAR | — |
 | P038-Q1 | Common approach to BM1 (positive majorants) and BM2 (majorants vanishing on Λ) | UNCLEAR | — |
+| P047-Q2 | Bernoulli factories with a finite α-th moment of the number of tosses | UNCLEAR | N186: partial |
 | P048-Q1 | Erdős–Herzog–Piranian lemniscate conjecture | UNCLEAR | — |
 | P051-Q1 | deriving the sharp dimensional dilation inequality from the dimension-free one | UNCLEAR | N104: partial |
 | P052-Q1 | Exact rate of decay of \(\mathrm{Fav}(\mathcal K_n)\) | UNCLEAR | — |
@@ -2240,7 +2240,8 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 114 catalogu
 
 ### P047-Q2: Bernoulli factories with a finite α-th moment of the number of tosses
 - Statement: For α > 0, characterize the f : [0,1] → (0,1) that admit a factory with E_p(N^α) < ∞, pointwise or uniformly in p ∈ [0,1]. The conjectured answer is a Besov-type smoothness condition adapted to Δ_n.
-- Status: PARTIALLY SOLVED (uniform version up to an endpoint, via Taylor 2026); the exact Besov-type characterization is open.
+- Status: UNCLEAR (re-check of 2026-12-21; was PARTIALLY SOLVED: uniform version up to an endpoint, via Taylor 2026).
+- Claimed solution: C. D. Long, "Stopping-time moments of Bernoulli factories", Hexagon preprint 2612.01357v1 (12 Dec 2026), https://hexagonmath.org/abs/2612.01357v1, written in response to this project's manuscript of 8 Dec 2026. Abstract: "We characterize the stopping-time moment budgets attainable by adaptive Bernoulli factories with free auxiliary randomness through inequalities on finitely many target values." It also claims the pointwise failure for the cusp at every non-integer α (Thm 2.1), the necessity half of the project's local conjecture for α < 1 (Prop. 2.4), its failure for α ≥ 1 (Thm 2.2), and the failure of the sufficiency half for every α > 0 (Thm 2.5, Prop. 2.7). The record declares primarily AI-generated text with independent review of the proofs pending; unrefereed. Found by the hostile audit of 2026-12-20 (targets/factory-moments/audit_hostile_B.md §11). Related: the automated Lean archive trureturing (Oct 2026) states the pointwise cusp obstruction for 2α ∉ ℕ; a nonadaptive variant is settled in an AI-generated manuscript of 25 Nov 2026 (targets/factory-moments/ISSUE1_VERDICT.md).
 - Evidence:
   - Taylor, arXiv:2610.38964 (Oct 2026, unrefereed), Theorem 1.1 together with Markov's inequality gives two bounds on the class with sup_p E_p N^α < ∞:
     - it contains every f with E_k(f) = O(k^{−2q}) for some q > α;

@@ -992,3 +992,11 @@ new PDF states that the proof was generated using Grok Bot using Grok Build. Wor
   dimension dependence; disk stays half; its pointwise sub-question is dropped from the attack list). Corrections: N101 (the
   "independent human proofs" also declare AI involvement), N028/N030/N031 (the matrix A_2 counterexample is now in Invent. Math.),
   N010 (quote). No new literature solutions in A, D, E.
+- 2026-12-20 20:13 PT — N186 second pass: the hostile audit of constructor B (`targets/factory-moments/audit_hostile_B.md`) found no
+  error (VALID WITH FIXES); with the blind reconstruction (all six statements VALID) the tilt inequality and its consequences are
+  VERIFIED (`AUDIT.md`, coordinator's verdict). Novelty: the audit found C. D. Long, Hexagon 2612.01357v1 (12 Dec 2026; primarily
+  AI-generated, unrefereed), written in response to our 8 Dec manuscript, which claims stronger forms of Corollaries 5–9, a
+  characterization of the moment budgets and the failure of our Conjecture D. New on our side: the tilt inequality itself and the
+  explicit second-difference bound. Applied: N186 literature status PARTIALLY SOLVED → UNCLEAR (disk stays half); sheet rebuilt with
+  the second-pass results, credit to [L] and [TT], the issue #1 manuscript as related work, and the Grok Build sentence. Constructors
+  C (bc-1e268f7f) and D (bc-34046d64) told at 20:09 to stop and write up (policy: no attacks on AI-claimed items).

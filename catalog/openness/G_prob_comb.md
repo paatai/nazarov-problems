@@ -7,9 +7,9 @@
   - claims made only in AI-generated or AI-assisted unrefereed preprints, or supported only by machine-checked formalizations, are UNCLEAR ("claimed solved by …") and are not attacked.
 - Status counts (35 IDs):
   - SOLVED: 5 (P016-Q1, P058-Q5, P061-Q3, P061-Q6, P120-Q3). P120-Q3 rests on an unrefereed, computer-assisted Feb 2026 preprint by established researchers.
-  - PARTIALLY SOLVED: 13 (P047-Q1, P047-Q2, P058-Q1, P061-Q1, P061-Q4, P061-Q5, P066-Q2, P066-Q3, P112-Q1, P120-Q2, P131-Q1, P131-Q3, P142-Q2).
+  - PARTIALLY SOLVED: 12 (P047-Q1, P058-Q1, P061-Q1, P061-Q4, P061-Q5, P066-Q2, P066-Q3, P112-Q1, P120-Q2, P131-Q1, P131-Q3, P142-Q2).
   - STILL OPEN: 12 (P054-Q1, P058-Q2, P058-Q3, P058-Q4, P117-Q1, P117-Q2, P120-Q4, P121-Q1, P121-Q2, P125-Q2, P131-Q2, P142-Q1).
-  - UNCLEAR: 5 (P061-Q2, P066-Q1, P066-Q4, P120-Q1, P125-Q1). All are claimed solved in unrefereed 2026 work.
+  - UNCLEAR: 6 (P047-Q2, P061-Q2, P066-Q1, P066-Q4, P120-Q1, P125-Q1). All are claimed solved in unrefereed 2026 work. P047-Q2 moved from PARTIALLY SOLVED in the re-check of 2026-12-21.
 - Borderline case P066-Q4 (global attractor conjecture): the claimed proof is a human preprint by an established researcher (G. Craciun, v3 of Sep 2026) and nobody disputes it. I kept it UNCLEAR because the most recent expert statement (Feliu, Oct 2026) says it still awaits validation. The persistence claim of P066-Q1, which would also imply it, is AI-generated. Reclassify as SOLVED (preprint) if the policy is meant literally; it is not a target either way.
 - Note on P142-Q1: it is open in the literature, but an elementary star-graph argument (sketched in its block, with simulations) appears to answer the literal question negatively.
 
@@ -58,7 +58,8 @@
 
 ### P047-Q2: Bernoulli factories with a finite α-th moment of the number of tosses
 - Statement: For α > 0, characterize the f : [0,1] → (0,1) that admit a factory with E_p(N^α) < ∞, pointwise or uniformly in p ∈ [0,1]. The conjectured answer is a Besov-type smoothness condition adapted to Δ_n.
-- Status: PARTIALLY SOLVED (uniform version up to an endpoint, via Taylor 2026); the exact Besov-type characterization is open.
+- Status: UNCLEAR (re-check of 2026-12-21; was PARTIALLY SOLVED: uniform version up to an endpoint, via Taylor 2026).
+- Claimed solution: C. D. Long, "Stopping-time moments of Bernoulli factories", Hexagon preprint 2612.01357v1 (12 Dec 2026), https://hexagonmath.org/abs/2612.01357v1, written in response to this project's manuscript of 8 Dec 2026. Abstract: "We characterize the stopping-time moment budgets attainable by adaptive Bernoulli factories with free auxiliary randomness through inequalities on finitely many target values." It also claims the pointwise failure for the cusp at every non-integer α (Thm 2.1), the necessity half of the project's local conjecture for α < 1 (Prop. 2.4), its failure for α ≥ 1 (Thm 2.2), and the failure of the sufficiency half for every α > 0 (Thm 2.5, Prop. 2.7). The record declares primarily AI-generated text with independent review of the proofs pending; unrefereed. Found by the hostile audit of 2026-12-20 (targets/factory-moments/audit_hostile_B.md §11). Related: the automated Lean archive trureturing (Oct 2026) states the pointwise cusp obstruction for 2α ∉ ℕ; a nonadaptive variant is settled in an AI-generated manuscript of 25 Nov 2026 (targets/factory-moments/ISSUE1_VERDICT.md).
 - Evidence:
   - Taylor, arXiv:2610.38964 (Oct 2026, unrefereed), Theorem 1.1 together with Markov's inequality gives two bounds on the class with sup_p E_p N^α < ∞:
     - it contains every f with E_k(f) = O(k^{−2q}) for some q > α;
