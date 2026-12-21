@@ -2782,8 +2782,20 @@ problems:
   year: 2023
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the conjecture |I_k K| ≤ |I_k B_K| holds for all origin-symmetric star bodies K when k divides n, with equality only for centred ellipsoids (examples: k = 2 and every even n ≥ 6; k = 3 and n = 9, 12, 15, …); if n − k divides n and k > n/2, the reversed inequality holds. A version for several bodies with k_1 + … + k_l = n, l ≥ 3. For every k < n/2 the inequality holds up to a factor 1 + O((log n/n)^(2/3)) in the volume radius, uniformly in K and k. For even n = 2N and bodies with a symmetry group that acts transitively on the spheres of both halves, the sharp inequality holds for every k < N, also when k does not divide n. Method: a multilinear Fourier identity and the Brascamp–Lieb–Luttinger rearrangement inequality. New as far as we can tell for k ≥ 2, except for the known classes with complex (k = 2) and quaternionic (k = 4) symmetry of Saroglou and Wannerer. Open: k not dividing n, first case n = 5, k = 2'
   openness_file: catalog/openness/D_convex.md
+  target: busemann-k-intersection
+  progress: partial
+  result: partial
+  short_title: 'Busemann''s inequality for k-intersection bodies when k divides n, and asymptotically for all k'
+  keywords:
+  - k-intersection bodies
+  - Busemann inequality
+  - rearrangement inequalities
+  - Fourier transform of homogeneous functions
+  - star bodies
+  - Hardy–Littlewood–Sobolev inequality
+  recorded: '2026-12-21 14:40 PT'
 - id: N119
   slug: the-sharp-constant-d-n-for-c-c-in-higher-dimensi
   title: the sharp constant D_n for c(Ω) − c(∂Ω) in higher dimensions

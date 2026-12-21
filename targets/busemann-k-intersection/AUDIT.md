@@ -22,3 +22,13 @@ Brascamp–Lieb–Luttinger inequality. Open: k not dividing n, first case (n, k
   **F4:** sheet text `code_audit_A/n118_sheet.diff`.
 - Novelty: new as far as the auditor can tell for general star bodies and k ≥ 2, and for Corollary 2, Theorems 3 and 4, Proposition 5.
 - Numerics: no violation, also for pairs with k not dividing n.
+
+## Blind reconstruction A, level 1 (bc-563e57ba; 14:40 PT; `blind_reconstruction_A.md`, md5 e0f3c42fd25a32a92d498d7b35d5bcff)
+**C1–C7 VALID, each with a complete independent proof; C8 VALID WITH A CORRECTION** (the known special cases k = 2, unit complex numbers, and k = 4, unit quaternions, of Saroglou–Wannerer; the same correction as F1 of the audit).
+The route is different in three places: the multilinear identity is proved with spherical-harmonic multipliers and dilation integrals; the equality cases are proved without Burchard's theorem (Steiner symmetrization along every direction and the ellipsoid of minimal volume);
+the second bound in C5 comes from the sharp Hausdorff–Young inequality on ℝⁿ and a splitting at two levels. Remark: C4 for k | n follows from C1 and Hölder's inequality; its new content is k ∤ n.
+
+## Coordinator's verdict (14:40 PT)
+**VERIFIED** (hostile audit and blind reconstruction both passed). Recorded on N118 as a partial result (half): the conjecture holds for all star bodies when k divides n, with the equality cases; the asymptotic form holds for all k < n/2; the full conjecture holds for even n and
+bodies with a transitive symmetry in both halves. Open: k ∤ n, first case (n, k) = (5, 2). The sheet uses the auditor's patch; the remark that I_kK exists for k = 2, 3 and smooth convex K of positive curvature is quoted from Gardner–Koldobsky–Schlumprecht (Theorem 1).
+Paper in preparation: `paper/busemann-k-intersection/`.

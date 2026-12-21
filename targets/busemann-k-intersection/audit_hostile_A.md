@@ -129,7 +129,7 @@ argument is included in the short proof.
 ## 5. Novelty
 
 **Verdict: NEW AS FAR AS I CAN TELL** for Theorem A; Theorem 1 (k >= 2, general star bodies); Corollary 2 (k not dividing n); Theorem 3; Theorem 4 (k not dividing n); Proposition 5; (8.1) for N/k >= 3 and k > 1. **KNOWN:** Theorem 1 for k = 1 (Busemann); k = 2 for circle-invariant bodies in C^m and k = 4 for bodies in H^m invariant
-under unit quaternions (F1). Exact statements read:
+under unit quaternions (F1). Exact statements (I read the quoted pages myself, except where marked):
 * Saroglou-Wannerer, arXiv:2409.01057v2, Theorem 1.3: "Let m in {1,...,n-1} and let K_1,...,K_m in F^n be convex bodies with non-empty interior. If p in {1,2,4} denotes the dimension of F over R, then |K_1|...|K_m| >= ((kappa_{np})^m/(kappa_{mp})^n) int_{Gr_m(n,F)} |K_1 n E|^{n/m}...|K_m n E|^{n/m} dE ... If m >= 2, then equality
   holds in (3) if and only if the K_i are homothetic (real, complex, or quaternionic) ellipsoids centered at the origin." Remark 1.2: "convexity can be replaced with compactness in Theorem 1.3 below as well." With m = n-1 this is F1.
 * Adamczak-Paouris-Pivovarov-Simanjuntak, arXiv:2211.16263, Theorem 2.3: "Let f in P_n and let p in [-1,0). Let C be an origin-symmetric convex body with dim(C) >= 1. If p > -1 and n/|p| in N, then |Z_{p,C}(f)| <= |Z_{p,C}(f*)|." Only |p| <= 1, that is k in (0,1].
@@ -137,11 +137,15 @@ under unit quaternions (F1). Exact statements read:
 * Haddad-Ludwig, arXiv:2212.12194, Theorem 1 and Lemma 8: Riesz's inequality for iint f(x)f(y)||x-y||_K^{-q}dxdy with the equality case from Burchard; bilinear, no Fourier transform, no k-intersection bodies.
 * arXiv:2601.20117v3, Theorem 15: "Let n >= 1 and let K in R^n be a convex body and p in (0,1] be such that n/p in N. Then, ... (19). ... We do not know if (19) can hold for any p > 1." So (8.1) answers this for p = n/l, l >= 2, p > 1.
 * Ellmeyer-Hofstaetter, arXiv:2304.00794v3, Corollary E: exponents 0 < p < 1 or -1 <= p < 0 with n/|p| in N only.
-* An unrefereed deposit of December 2026 (DOI 10.5281/zenodo.25199613, on conjectures of Rubin) bounds Radon transforms between Grassmannians, ||Tf||_{N/a} <= ||f||_{N/m}. It gives upper bounds for sections of L = I_kK, not for |L|, because I_k with k >= 2 involves the inverse of a Radon transform. It does not imply Theorem 1.
-* Dann-Paouris-Pivovarov (arXiv:1501.02048, 1902.09076), Milman-Yehudayoff (arXiv:2005.04769), Gardner's and Grinberg's dual affine quermassintegral inequalities concern sections or projections of K; they give int |I_kK n H|^n dH <= c|K|^{n-k}, which is weaker than, and does not imply, a bound for |I_kK|.
+* An unrefereed deposit of December 2026 (DOI 10.5281/zenodo.25199613, on conjectures of Rubin) bounds Radon transforms between Grassmannians, ||Tf||_{N/a} <= ||f||_{N/m}. It gives upper bounds for sections of L = I_kK, not for |L|, because I_k with k >= 2 involves the inverse of a Radon transform. It does not imply Theorem 1. (Judged from its abstract; its proof was not checked.)
+* Busemann-Straus and Grinberg, as quoted in Dann-Paouris-Pivovarov, arXiv:1501.02048, (1.11): "if K is a convex body in R^n and 1 <= k <= n-1, then int |K n E|^n dmu_{n,k}(E) <= (omega_k^n/omega_n^k)|K|^k". For L = I_kK it gives int |L n H|^n dH <= c|K|^{n-k}, which is weaker than, and does not imply, a bound
+  for |L|. The flag version (arXiv:1902.09076, Theorem 1.2) and Gardner's version for Borel sets (Adv. Math. 216 (2007), 358-386; known to me only from the search report) are of the same type. Milman-Yehudayoff, arXiv:2005.04769, Theorem 1.3, concerns projections.
+* Similar names, different operators: the bi-dual m-intersection bodies I_{m,q} of Cai-Leng-Wu-Xi, which are defined by the dual Radon transform R_m^* and always exist (sharp volume inequality: arXiv:2611.34157, Theorem 1.3; fixed points: Lin-Tang, arXiv:2611.23812v2), and the intersection bodies of lower order
+  (Lin-Xiong, arXiv:2510.26381, Theorem 1.4). None of these statements concerns bodies with |L n H|_k = |K n H^perp|_{n-k} for k >= 2.
 
-Searches (21 December 2026): arXiv listings and API ("intersection bodies" 54, "k-intersection", "Busemann", "star bodies", "Hausdorff-Young", "mean bodies", Radon transforms on Grassmannians, newest first, all titles since 2022); works citing the papers of Koldobsky-Paouris-Zymonopoulou (33), Yaskin (4), Adamczak et al. (14), Haddad-Ludwig
-(16) in OpenAlex and two other indexes; a repository search for 2026 deposits. The only citing work of Yaskin's paper that I could not open is T. Li, B. Zhu, Sci. China Math. 69 (2026), 2711-2728; its abstract is about stability of the injectivity of intersection body maps with densities, not about volume inequalities.
+Searches (21 December 2026). A helper ran the systematic part: 155 arXiv queries (all titles since 2022 read), a keyword scan of the 2898 arXiv papers of October-December 2026 in the three relevant classes, works citing Koldobsky-Paouris-Zymonopoulou (33), Yaskin (4), Adamczak et al. (14) and Haddad-Ludwig (16) in OpenAlex,
+two other citation indexes, and deposits in open repositories. I repeated seven arXiv queries and two web searches and found nothing further. **Not searched:** MathSciNet, zbMATH and the general scholarly search engines; talks and unpublished notes cannot be excluded. The only citing work of Yaskin's paper that was not opened is T. Li, B. Zhu, Sci. China
+Math. 69 (2026), 2711-2728 (paywalled); its abstract is about stability estimates for bodies in terms of their intersection bodies with densities, not about volume inequalities.
 
 ## 6. Sheet patch
 
