@@ -1187,3 +1187,8 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   - route: transplant the verified N087 ε-dependence to the plane, then integrate as for N096;
   - literature first: Priya 2026 and McAuley 2026;
   - about 5 hours, incremental saving.
+- 2026-12-20 23:01 PT — N138 constructor D (bc-f47a4d02) finished.
+  - No sheet change; the question is not decided and no counterexample was found.
+  - New numerical obstruction: the q:junction + MPS-combination route fails on the q:dyadic sets at jump ½. The missing
+    lemma (non-local) is identified.
+  - Coordinator's note added to `targets/mps-inequality/AUDIT.md`.
