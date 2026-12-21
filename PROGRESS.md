@@ -1482,3 +1482,8 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
 - 2026-12-21 02:59 PT — N095(b) odd-n optimality (K5): hostile audit A2 (bc-009f636f) VALID WITH FIXES (cosmetic constants 0.4299,
   0.0965, a cross-reference). Credit added to the sheet's item (8): for m = 1 the even-degree optimality is Dembo–Mukherjee,
   Ann. Probab. 43 (2015), Remark 1.9 (reference checked). Awaiting blind B (bc-7a5e5959).
+- 2026-12-21 03:05 PT — Heartbeat: 8 workers running (paper audits 3–4, blind K5, trig-variance audit A, constructors on Kostlan
+  variance lower bound, Kostlan upper tail, two-ended FIID, tricosm/hexacosm). Launched the seventh-pass fillers:
+  rank 6 (N225, random plane wave at ℓ ≠ 0; bc-38dbfcfa, `targets/plane-wave-level/`) and rank 5 (N095(a), upper tail
+  for analytic q*W; bc-0b578ce3, `targets/analytic-upper-tail/`), both due 08:30 PT. Rank 6 prompt flags that the
+  Faber–Krahn count survives only on the side opposite the peaks.

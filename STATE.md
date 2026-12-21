@@ -83,9 +83,15 @@ Status at 2026-12-21 02:58 PT:
       `targets/fiid-matchings/constructor_E.md`);
     - rank 2, N095(b) upper tail for Kostlan (m = 2 at speed √n; large components at full speed for all m), launched
       2026-12-21 02:40 PT (bc-af724f07, `targets/kostlan-upper-tail/`);
-    - queued: rank 3 (BMM25 Question 1, σ² > 0 without ∫q > 0) after rank 1's big-bump lemma; ranks 5–6 for idle slots.
-  - N095(b), odd-n optimality (the blind's Proposition 6.1; claim K5): hostile audit A2 bc-009f636f and fresh blind B
-    bc-7a5e5959 (`blind_statements_B.md`), launched 2026-12-21 02:40 PT.
+    - rank 6, N225: the random plane wave at levels ℓ ≠ 0 (concentration ε^{3+γ}R, Var ≤ R^{10/3+γ}); the Faber–Krahn
+      count fails on the peak side (tiny loops), so the easy excursion side comes first (bc-38dbfcfa,
+      `targets/plane-wave-level/`, launched 2026-12-21 03:13 PT);
+    - rank 5, N095(a): upper tail at speed R and large components at speed R² for analytic q*W (q holomorphic in a tube,
+      decay β > 2) (bc-0b578ce3, `targets/analytic-upper-tail/`, launched 2026-12-21 03:13 PT);
+    - queued: rank 3 (BMM25 Question 1, σ² > 0 without ∫q > 0) after rank 1's big-bump lemma.
+  - N095(b), odd-n optimality (the blind's Proposition 6.1; claim K5): hostile audit A2 (bc-009f636f) DONE 2026-12-21 02:58 PT,
+    VALID WITH FIXES (constants 0.4299, 0.0965, a cross-reference); fresh blind B bc-7a5e5959 (`blind_statements_B.md`)
+    running. Credit added to item (8): m = 1, even degree is Dembo–Mukherjee, Ann. Probab. 43 (2015), Remark 1.9.
   - Paper revision 2 of `paper/nonsmooth-decay/` (bc-807e24b9): DONE 2026-12-21 02:57 PT (25 pp.; main.tex md5 2b1badbd…, main.pdf
     md5 69004c04…; commit adc1efd3): Section 12 (N180 (vii)), fix H1, corrected remark after Theorem 7, answered open problem,
     acknowledgments exactly the disclosure sentence (ROLES.md lines 7–9). Paper audits 3 (bc-fa278117) and 4 (bc-35341f02)
