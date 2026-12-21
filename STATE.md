@@ -31,8 +31,10 @@ Status at 2026-12-20 22:59 PT:
   - Late confirmations of the constructor v2 files for N162 and N095: both CONFIRMED (N095 credit sentence corrected on the sheet).
   - N196 constructor C claims (Z/2)²-quotient criterion, nilpotent dichotomy, all 17 wallpaper groups, odd-coset
     contraction C4: hostile audit C (bc-17a415fc) and blind C (bc-bf9dbcd7, brief `blind_statements_C.md`) running.
+  - N094 constructor A claims Var N ≤ C_m n^{m/2} for Kostlan on S^m (volume order; red → half if verified): hostile
+    audit A (bc-bb6f7c14) and blind A (bc-319b9f16, brief `blind_statements_A.md`) running.
   - Constructors: Bang degree N143–N145 (bc-dbc0465b, relaunched after bc-560ea44f errored), N116 (bc-ced3458f),
-    N052 (bc-d00c9f49), N094 (bc-b203b854), N225 Q2 (bc-9f840f3a). Any claim gets a hostile audit and a blind reconstruction.
+    N052 (bc-d00c9f49), N225 Q2 (bc-9f840f3a). Any claim gets a hostile audit and a blind reconstruction.
   - Finished without a sheet change: N138 constructor D (route obstruction recorded in its AUDIT.md).
   - See PROGRESS.md for each worker.
 
