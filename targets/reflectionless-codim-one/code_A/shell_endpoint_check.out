@@ -1,0 +1,61 @@
+d=3 rho=1.0 r=0.2: J direct -1.0000000000  closed form -1.0000000000
+d=3 rho=1.0 r=0.7: J direct -1.0000000000  closed form -1.0000000000
+d=3 rho=1.0 r=0.95: J direct -1.0000000000  closed form -1.0000000000
+d=3 rho=1.0 r=1.05: J direct +0.0000000000  closed form +0.0000000000
+d=3 rho=1.0 r=1.5: J direct +0.0000000000  closed form +0.0000000000
+d=3 rho=1.0 r=1.9: J direct -0.0000000000  closed form +0.0000000000
+d=3 rho=1.0 r=2.1: J direct -0.0000000000  closed form +0.0000000000
+d=3 rho=1.0 r=3.0: J direct -0.0000000000  closed form +0.0000000000
+d=3 rho=1.0 r=6.0: J direct +0.0000000000  closed form +0.0000000000
+d=3 rho=1.0: D(rho) = E|x-y|^(2-d) on S_rho x S_rho = 1.0000000000
+d=3 rho=2.0 r=0.2: J direct -0.5000000000  closed form -0.5000000000
+d=3 rho=2.0 r=0.7: J direct -0.5000000000  closed form -0.5000000000
+d=3 rho=2.0 r=0.95: J direct -0.5000000000  closed form -0.5000000000
+d=3 rho=2.0 r=1.05: J direct -0.5000000000  closed form -0.5000000000
+d=3 rho=2.0 r=1.5: J direct -0.5000000000  closed form -0.5000000000
+d=3 rho=2.0 r=1.9: J direct -0.5000000000  closed form -0.5000000000
+d=3 rho=2.0 r=2.1: J direct +0.0000000000  closed form +0.0000000000
+d=3 rho=2.0 r=3.0: J direct +0.0000000000  closed form +0.0000000000
+d=3 rho=2.0 r=6.0: J direct -0.0000000000  closed form +0.0000000000
+d=3 rho=2.0: D(rho) = E|x-y|^(2-d) on S_rho x S_rho = 0.5000000000
+d=4 rho=1.0 r=0.2: J direct -1.0000000000  closed form -1.0000000000
+d=4 rho=1.0 r=0.7: J direct -1.0000000000  closed form -1.0000000000
+d=4 rho=1.0 r=0.95: J direct -1.0000000000  closed form -1.0000000000
+d=4 rho=1.0 r=1.05: J direct +0.0000000000  closed form +0.0000000000
+d=4 rho=1.0 r=1.5: J direct -0.0000000000  closed form +0.0000000000
+d=4 rho=1.0 r=1.9: J direct -0.0000000000  closed form +0.0000000000
+d=4 rho=1.0 r=2.1: J direct -0.0000000000  closed form +0.0000000000
+d=4 rho=1.0 r=3.0: J direct +0.0000000000  closed form +0.0000000000
+d=4 rho=1.0 r=6.0: J direct +0.0000000000  closed form +0.0000000000
+d=4 rho=1.0: D(rho) = E|x-y|^(2-d) on S_rho x S_rho = 1.0000000000
+d=4 rho=2.0 r=0.2: J direct -0.2500000000  closed form -0.2500000000
+d=4 rho=2.0 r=0.7: J direct -0.2500000000  closed form -0.2500000000
+d=4 rho=2.0 r=0.95: J direct -0.2500000000  closed form -0.2500000000
+d=4 rho=2.0 r=1.05: J direct -0.2500000000  closed form -0.2500000000
+d=4 rho=2.0 r=1.5: J direct -0.2500000000  closed form -0.2500000000
+d=4 rho=2.0 r=1.9: J direct -0.2500000000  closed form -0.2500000000
+d=4 rho=2.0 r=2.1: J direct +0.0000000000  closed form +0.0000000000
+d=4 rho=2.0 r=3.0: J direct -0.0000000000  closed form +0.0000000000
+d=4 rho=2.0 r=6.0: J direct +0.0000000000  closed form +0.0000000000
+d=4 rho=2.0: D(rho) = E|x-y|^(2-d) on S_rho x S_rho = 0.2500000000
+d=5 rho=1.0 r=0.2: J direct -1.0000000000  closed form -1.0000000000
+d=5 rho=1.0 r=0.7: J direct -1.0000000000  closed form -1.0000000000
+d=5 rho=1.0 r=0.95: J direct -1.0000000000  closed form -1.0000000000
+d=5 rho=1.0 r=1.05: J direct -0.0000000000  closed form +0.0000000000
+d=5 rho=1.0 r=1.5: J direct -0.0000000000  closed form +0.0000000000
+d=5 rho=1.0 r=1.9: J direct -0.0000000000  closed form +0.0000000000
+d=5 rho=1.0 r=2.1: J direct -0.0000000000  closed form +0.0000000000
+d=5 rho=1.0 r=3.0: J direct +0.0000000000  closed form +0.0000000000
+d=5 rho=1.0 r=6.0: J direct +0.0000000000  closed form +0.0000000000
+d=5 rho=1.0: D(rho) = E|x-y|^(2-d) on S_rho x S_rho = 1.0000000000
+d=5 rho=2.0 r=0.2: J direct -0.1250000000  closed form -0.1250000000
+d=5 rho=2.0 r=0.7: J direct -0.1250000000  closed form -0.1250000000
+d=5 rho=2.0 r=0.95: J direct -0.1250000000  closed form -0.1250000000
+d=5 rho=2.0 r=1.05: J direct -0.1250000000  closed form -0.1250000000
+d=5 rho=2.0 r=1.5: J direct -0.1250000000  closed form -0.1250000000
+d=5 rho=2.0 r=1.9: J direct -0.1250000000  closed form -0.1250000000
+d=5 rho=2.0 r=2.1: J direct +0.0000000000  closed form +0.0000000000
+d=5 rho=2.0 r=3.0: J direct -0.0000000000  closed form +0.0000000000
+d=5 rho=2.0 r=6.0: J direct +0.0000000000  closed form +0.0000000000
+d=5 rho=2.0: D(rho) = E|x-y|^(2-d) on S_rho x S_rho = 0.1250000000
+max |J direct - closed form| = 4.44e-16

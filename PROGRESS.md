@@ -1216,3 +1216,8 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   - This is the volume order, red → half if verified.
   - Method: a transplant of N096 with a new jump lemma, a new time-integral lemma and Kostlan non-degeneracy.
   - Fresh hostile audit A and blind reconstruction A (brief `blind_statements_A.md`) launched.
+- 2026-12-20 23:23 PT — N052 constructor A (bc-d00c9f49) claims:
+  - reflectionless h·H^{d−1} on a two-sided UR domain boundary is flat (Lipschitz graphs, chord-arc and NTA domains);
+  - rotation-invariant reflectionless measures vanish for 0 < s ≤ d−1.
+  - Red → half if verified.
+  - Fresh hostile audit A and blind A (brief `blind_statements_A.md`) launched.
