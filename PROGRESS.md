@@ -2167,3 +2167,18 @@ following one (problems.yaml, README).
   - Each has a fresh hostile auditor and a fresh level-1 blind reconstructor (due 15:25–15:40 PT).
 - 2026-12-21 14:16 PT — **Fifteenth and last pass launched** (`targets/FIFTEENTH_PASS_BRIEF.md`): N149 (a Jacobi counterpart of Simon's conjecture), the second direction of
   N127, and N139 (is the space of uniformly convergent Fourier series large?). Reports due 15:35 PT.
+- 2026-12-21 14:21 PT — **N194 (Lyons and Schramm): answered in the negative, in a strong form, verified.**
+  - Question: does every Cayley graph have an invariant random proper colouring with as few colours as its chromatic number? Result: on the free group of rank two the pairs (chromatic number, least
+    number of colours of an invariant random proper colouring) of the finite generating sets are exactly (2, 2) and all (k, K) with 3 ≤ k ≤ K. An infinite generating set with chromatic number 3 has no
+    invariant proper colouring even with countably many colours; this answers Question 4.3 C of Bergelson and McCutcheon. Also: a graph version that answers Problem 4.9 of Abrishami et al. on periodic colourings.
+  - Method: a pigeonhole argument along a line forces extra "virtual" edges in every invariant colouring; a single colouring avoids them, built coset by coset along the tree of the free group.
+  - Credit: the first negative answer, one group with torsion, is in Ferudun's unrefereed 2026 preprint; our result is independent of it and stronger.
+  - Hostile audit: valid, minor fixes (credits, wording). Blind reconstruction: all claims proved. Sheet: commit 3baaf633. Red → green.
+- 2026-12-21 14:21 PT — **N155 (Conjecture 7.1 of Nazarov, Peherstorfer, Volberg and Yuditskii): true with a corrected right-hand side, verified.**
+  - Result: for every p > 0 that is not an even integer the extremal entire function of Bernstein's |x|^p problem is z^p ± μ(p)cos φ(z) with a conformal map φ onto the region above a curve given by
+    L sin v sinh u = sgn(x)|x|^p. For p = 1 this is the printed equation; for p ≠ 1 the printed right-hand side x is impossible. The map is unique if v → π; every larger L has one more symmetric solution.
+  - By-product: the alternation conditions in Lubinsky's 2007 paper do not characterize the extremal function; they do with a condition of Akhiezer (1965).
+  - Hostile audit: valid, fixes to one misprint and to credits. Blind reconstruction: all claims proved by a different route. Sheet: commit 3baaf633. Red → green.
+- 2026-12-21 14:21 PT — **N095 at natural speed: two of the four constructors report proofs; checks launched, nothing recorded yet.** Kostlan's ensemble (speed n in every dimension, natural on 𝕊²;
+  `targets/natural-upper-tail-kostlan/`) and white-noise fields with kernels holomorphic in a tube and a lower bound on the spectral density (speed R², natural in the plane;
+  `targets/natural-upper-tail-tube/`). The Bargmann–Fock and band-limited reports are still being written.

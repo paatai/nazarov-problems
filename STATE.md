@@ -16,10 +16,12 @@ Log: PROGRESS.md section "Continuation run"; literature log `catalog/recheck/LOG
 Build PDFs with `TZ=America/Los_Angeles` set: the machine clock is UTC, and LaTeX's \today (the "Status as of" line) would
 otherwise show the next day in the evening. Write all dates and times in Pacific time.
 
-Status at 2026-12-21 14:16 PT:
-- Disks: 46 yellow, 43 green, 74 half, 74 red. At the start of the run they were 43, 42, 65, 87.
+Status at 2026-12-21 14:21 PT:
+- Disks: 46 yellow, 45 green, 74 half, 72 red. At the start of the run they were 43, 42, 65, 87.
 - Literature: N044, N079, N177 found solved (preprints, each checked independently in full).
 - Verified this run (hostile audit + blind reconstruction; recorded on the sheets, in problems.yaml and in each AUDIT.md):
+  - N194, red → green: negative answer to the question of Lyons and Schramm in a strong form (`targets/invariant-colouring-gap/`, 14:20 PT).
+  - N155, red → green: Conjecture 7.1 of Nazarov–Peherstorfer–Volberg–Yuditskii with the right-hand side sgn(x)|x|^p (`targets/bernstein-extremal-structure/`, 14:20 PT).
   - N100, red → half: a localization of Tolsa's theorem (`targets/lin-boundary-uniqueness/`).
   - N186: the tilt inequality. The attack was stopped by the policy on AI-claimed problems.
   - N191, half (stronger): positive packing measure for badly approximable ratios (a.e. bounded-type ratio,
@@ -412,8 +414,11 @@ Status at 2026-12-21 14:16 PT:
     13:32 PT, same VM, report due 14:50 PT, hard 15:00 PT; then fresh hostile audits and level-1 blinds, recording before 17:30 PT:
       - A, Bargmann–Fock on ℝ^m: bc-6fff0d9f, `targets/natural-upper-tail-bf/`;
       - B, band-limited on 𝕋^m and 𝕊^m: bc-99ca1e52, `targets/natural-upper-tail-bandlimited/`;
-      - C, Kostlan on 𝕊^m: bc-1741304f, `targets/natural-upper-tail-kostlan/`;
-      - D, tube class on ℝ^m (simplest case): bc-6b7143ec, `targets/natural-upper-tail-tube/`.
+      - C, Kostlan on 𝕊^m: bc-1741304f, `targets/natural-upper-tail-kostlan/`. DONE 14:05 PT (md5 eaecf64b…, 513 lines): CLAIMED PROVED, speed n for every
+        m ≥ 2 and every level (natural for m = 2), joint tails, optimality for m = 2. Audit bc-a427735f, blind bc-3cd01510, launched 14:19 PT, due 15:40–15:45 PT;
+      - D, tube class on ℝ^m (simplest case): bc-6b7143ec, `targets/natural-upper-tail-tube/`. DONE 14:15 PT (md5 c71ebba5…, 529 lines): CLAIMED PROVED, speed R²
+        for every m ≥ 2 and every level under (H) and (L) (natural for m = 2), components of diameter ≥ δ at speed R³ for m = 3. Audit bc-182dc78b, blind bc-97ee0b1c,
+        launched 14:19 PT, due 15:40–15:45 PT.
   - Fourteenth pass (fresh eyes on open sheets, after the change of settings): brief `targets/FOURTEENTH_PASS_BRIEF.md`; eight constructors launched
     12:46–12:48 PT, same VM:
       - fixed target N155 (Conjecture 7.1 of Nazarov–Peherstorfer–Volberg–Yuditskii: extremal function for |x|^p; argument principle for the
@@ -421,17 +426,18 @@ Status at 2026-12-21 14:16 PT:
         `targets/bernstein-extremal-structure/`. DONE 13:28 PT (md5 bf0dca89…, 503 lines): CLAIMED PROVED for every p > 0 not an even
         integer, with right-hand side sgn(x)|x|^p (the printed form for p = 1; false as printed for p ≠ 1); classification of all
         symmetric solutions (one for each L ≥ L_0, none below). Hostile audit A bc-4a12bbf5 and blind A (claims B1–B9) bc-5a97e203
-        launched 13:38 PT, due 14:55 PT;
+        launched 13:38 PT; both DONE (14:07 and 14:08 PT), VERIFIED 14:20 PT → N155 green (commit 3baaf633); target closed;
       - fixed target N194 (chromatic number 3, invariant chromatic number ≥ 2^n on F_N × Z^n; torus-knot example): bc-bb55455f,
         `targets/invariant-colouring-gap/`. DONE 13:36 PT (md5 a144020b…, 671 lines): CLAIMED PROVED, on F_2 every pair 3 ≤ k ≤ K occurs as
         (χ, χ_inv); infinite set with χ = 3 and measurable recurrence; periodic colourings; other groups. Hostile audit A bc-517a3cb9
-        and blind A (claims C1–C8) bc-282ee91a launched 13:38 PT, due 14:50 PT;
+        and blind A (claims C1–C8) bc-282ee91a launched 13:38 PT; both DONE (14:04 and 14:05 PT), VERIFIED 14:20 PT → N194 green (commit 3baaf633); target closed;
       - own choice within one area, due 14:20 PT, hard 14:45 PT: weighted/Bellman bc-3f80af9b (hint: N002), Riesz transforms bc-5201a2e0
         (hint: N054), convex geometry bc-d67cdc25 (hint: N118), uncertainty/lacunary bc-3a4b76da (hint: N127), probability/cube
         bc-cd121e92, analytic functions/evolution bc-b9112bfb (hint: N227).
         The last one chose N081 and N083(a), `targets/local-asymmetry-sharp/`. DONE 13:26 PT (md5 9eef120d…, 445 lines): CLAIMED PROVED,
         ratio ≥ a(g)/log λ on every smooth closed surface (no loss), and radii of asymmetry ≤ C/log λ are O(λ^{−1/2}); similarity
         principle for g = φu + iv/φ. Hostile audit A bc-8e7c34ae and blind A (claims A1–A5) bc-91f96be2 launched 13:38 PT, due 14:55 PT.
+        Audit DONE 14:03 PT (md5 3f85bc50…): VALID WITH FIXES (wording and credit only); its Remark R1 (a better rate in Theorem 4) is unverified. Blind pending.
         The other five DONE 13:35–13:49 PT, all with claims; hostile audits and level-1 blinds launched about 14:10 PT, due 15:25–15:40 PT:
           - N207 and N205, `targets/cube-poincare-duality/` (md5 11c33c87…, 273 lines): CLAIMED PROVED, E|f|^p − |Ef|^p ≤ E|∇f|^p for real f on the
             cube, every n, 4/3 ≤ p ≤ 2; so c_p = T_p = 1 there (exact sum-of-squares certificate at q = 4, interpolation, duality).

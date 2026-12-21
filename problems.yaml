@@ -3673,8 +3673,21 @@ problems:
   year: 2009
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — answer YES, with a corrected right-hand side: Conjecture 7.1 holds for every p > 0 that is not an even integer if the equation of the boundary curve is read as L sin v(x) sinh u(x) = sgn(x)|x|^p. For p = 1, the approximation of |x|, this is the printed equation; for p ≠ 1 the printed right-hand side x is impossible. The conformal map is unique under the condition v → π, and this condition is needed: for every larger constant L there is exactly one symmetric solution, with v → 0, and for smaller L there is none. By-product: the alternation conditions in Lubinsky''s paper of 2007 do not characterize the extremal function. New as far as we can tell (uniqueness of the extremal function and convergence of the scaled polynomials were known). Open: an explicit formula for the map or for the constant'
   openness_file: catalog/openness/E2_approx_fourier.md
+  progress: full
+  result: solved
+  short_title: 'Structure of the extremal entire function in Bernstein''s problem for |x|^p'
+  keywords:
+  - polynomial approximation
+  - Bernstein constant
+  - entire functions of exponential type
+  - conformal maps
+  - alternation
+  - extremal functions
+  target: bernstein-extremal-structure
+  recorded: '2026-12-21 14:20 PT'
+  recorded_commit: '3baaf633'
 - id: N156
   slug: closed-form-of-the-bernstein-constant-p
   title: Closed form of the Bernstein constant μ(p)
@@ -4556,12 +4569,26 @@ problems:
   year: 2009
   literature_status: UNCLEAR
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — answer NO, in a strong form: on the free group F₂ the pairs (chromatic number, least number of colours of an invariant random proper colouring) of the finite symmetric generating sets are exactly (2, 2) and all (k, K) with 3 ≤ k ≤ K. So the gap is unbounded, and the same holds for every finitely generated group that maps onto F₂. A finitely generated group that is amenable or contains a non-abelian free subgroup is amenable if and only if the two numbers agree for all finite generating sets. An infinite generating set of F₂ with chromatic number 3 has no invariant random proper colouring even with countably many colours; this answers Question 4.3 C of Bergelson and McCutcheon. The first negative answer (one group with torsion, 3 against 4) is claimed in the unrefereed 2026 preprint of Ferudun; our result is independent of it and stronger (new as far as we can tell). Open: non-amenable groups without free subgroups, and planar graphs with 4 colours'
   openness_file: catalog/openness/G_prob_comb.md
   status_refs:
   - label: A. Ferudun, unrefereed 2026 preprint; claims a negative answer (explicit counterexample)
     url: https://doi.org/10.5281/zenodo.23309993
     locator: Thm 1
+  progress: full
+  result: disproved
+  short_title: 'Invariant random colourings of Cayley graphs - on the free group every pair 3 ≤ χ ≤ χ_inv occurs'
+  keywords:
+  - Cayley graphs
+  - invariant random processes
+  - chromatic number
+  - free group
+  - amenability
+  - measurable recurrence
+  - periodic colourings
+  target: invariant-colouring-gap
+  recorded: '2026-12-21 14:20 PT'
+  recorded_commit: '3baaf633'
 - id: N195
   slug: borel-measurable-k-nig-theorem-for-3-regular-bip
   title: Borel/measurable König theorem for 3-regular bipartite graphs
