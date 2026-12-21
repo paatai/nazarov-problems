@@ -14,8 +14,9 @@
   - Leja sequences on 𝕋 ⊂ K ⊂ 𝔻̄ started at a ∈ 𝔻 have Λ_n = O(n^{(1+2κ_a)(1+|a|)/(1−|a|)}) (Theorem C).
   - **Negative result (revision 2, §8):** the separated complex Key Lemma CKL_sep(τ;A,C) fails on the closed unit disc, hence on ℂ, for
     every τ ∈ (0,1], A ≥ 0 and C > 0, without any hypothesis (Theorem 8.7). Binary Leja blocks with centre 0 on circles of radii 3^{k−L}
-    give I_1 = (2/3)^{L−1}2^{pL} with D/Δ = 2^p3^{L−1}; L = p gives I_1 ≥ exp(c(log(D/Δ))²) (Theorem 8.8). The stacks are not τ-Leja tails
-    once 3^{1−L} < τ (Remark 8.9), so the result does not decide Question 1.1.
+    give I_1 = (2/3)^{L−1}2^{pL} with D/Δ = 2^p3^{L−1}; L = p gives I_1 ≥ exp(c(log(D/Δ))²) (Theorem 8.8). The stacks are not tails of
+    τ-Leja sequences of 𝔻̄, or of any compact K ⊃ 𝕋, once 3^{1−L} < τ (Remark 8.9(1)), so the result does not decide Question 1.1. They
+    are tails of τ-Leja sequences of suitable finite unions of discs (Remark 8.9(4)), so Problem 10.1 needs constants depending on K.
   - **Open:** polynomial growth for general regular (or uniformly perfect) K ⊂ ℂ. The reduction to CKL_sep is no longer available in the
     plane; the remaining route through Lemma 2.2 is a Key Lemma restricted to τ-Leja configurations (Problem 10.1). Next cases of CKL_sep:
     two circles and analytic curves (Problems 10.2, 10.3); τ-Leja sequences of the disc (Problem 10.4).
@@ -98,10 +99,10 @@ audits.
 | Cor 8.6 | Binary stacks: Y ⊂ 𝔻̄, separation 3^{1−L}2^{−p}, I_1 = (2/3)^{L−1}2^{pL}; canonical pair for L ≥ 2 | verified (B Corollary 2.5; F2 applied) |
 | Thm 8.7 | CKL_sep(τ;A,C) fails on 𝔻̄ (every set containing a closed disc) for all τ, A, C | verified (B Theorem 3.1; F1 applied to the remark after it) |
 | Thm 8.8 | L = p: I_1 = (2/3)^{p−1}2^{p²} ≥ exp(c(log(D/Δ))²), c = log2/(2(log6)²); also with D*/Δ*; I_1 ≥ exp((log2/8)(log q)²) | verified (B Theorem 4.1; c′ = log2/8 from audit C) |
-| Remark 8.9 | Scope: not τ-Leja tails once 3^{1−L} < τ; Leja sequences of the disc; on {0} ∪ L circles every exponent is ≥ L | verified ((1), (2): B §5.4; (3): B §5.2(iii), also B2 and `AUDIT.md`) |
+| Remark 8.9 | Scope: (1) not tails of τ-Leja sequences of 𝔻̄, or of any compact K ⊃ 𝕋, once 3^{1−L} < τ; for other compact sets this fails, see (4) (audit 4 R1.3); (2) Leja sequences of the disc; (3) on {0} ∪ L circles every exponent is ≥ L; (4) for τ < ∏_{j=1}^{L−2}(1−3^{−jN}) the stack Y_{L,3}(V_N) is a tail of a τ-Leja sequence of a regular finite union of discs (smallness constants depending on N, L and τ), so Problem 10.1 needs constants depending on K (audit 4 R1.6) | verified ((1), (2): B §5.4; (3): B §5.2(iii), also B2 and `AUDIT.md`). R1.3 and R1.6: applied in full (revision 3.2); R1.6 blind-checked in `blind_T1.md` (T1 VALID; the threshold is exactly what the proof gives and is sharp for this family) |
 | §8, one sentence | Golden-ratio blocks on concentric circles also refute CKL_sep under (H) | verified (B Theorem 4.3; not reproduced) |
 | §9, Table 1 | Lebesgue constants of discrete Leja/τ-Leja sequences; \|Q(a)\| ∈ [0.70, 7.55]; random checks of (3.1) and of the antipodal transfer | numerical evidence (`code/`) |
-| §10 | Problems 10.1–10.5; Problem 10.1 is now a Key Lemma restricted to τ-Leja configurations | open |
+| §10 | Problems 10.1–10.5; Problem 10.1 is now a Key Lemma restricted to τ-Leja configurations, with A, C depending on τ and K. The paragraph after it says that the constants must depend on K, by Remark 8.9(4) and Theorem 8.7 (audit 4 R1.5). It also records the version with A, C independent of K for the scale pair (diam K, τδe^{−nG(δ)}) of Lemma 2.3, which is all that the proof of Proposition 7.2 uses; the tails Y_{L,3}(V_N) of Remark 8.9(4) satisfy it with A = 1, C = 1/τ (audit 4 O2) | open. R1.5 and O2: applied in full (revision 3.2); the last O2 sentence is the coordinator's precise form, limited to the tail. The statements about Remark 8.9(4) rest on R1.6, blind-checked in `blind_T1.md` (T2 VALID; T3) |
 
 ## Statements beyond the verified list (each needs a blind check by the paper audits)
 1. Lemma 2.6, as written: Steps 1–4 (Joukowski comparison g_A ≤ g_E∘T, the bound g_{[−1,1]}(w) ≤ √(2 dist(w,[−1,1])) via the ellipse
@@ -162,7 +163,7 @@ Both scripts are single-threaded (numpy, mpmath) and each output file reproduces
   - |Q(a)|, Λ′ and Λ_n for disc Leja sequences started at a ∈ {0.3, 0.7, 0.9}.
 
 ## Status
-**REVISION 3 — CONFIRMATION PENDING** (2026-12-21 00:27 PT).
+**REVISION 3.2 — CONFIRMATION PENDING** (2026-12-21 01:10 PT).
 - **Revision 2** (2026-12-20 23:27 PT; `REVISIONS.md`, Round 2): main.tex md5 21b81314…, main.pdf md5 c0b04691…, 20 pp.
   - The verified negative answer to the former Problem 9.1 (CKL_sep fails on 𝔻̄ for every τ, A, C) is recorded in the new
     §8, with complete proofs.
@@ -194,10 +195,22 @@ Both scripts are single-threaded (numpy, mpmath) and each output file reproduces
     without the restriction is negative "for K = 𝔻̄", since CKL_sep holds on lines and circles). Every other item is
     correctly applied (`AUDIT_paper_3.md`, md5 820fb33c…). N1 was applied verbatim in revision 3.1 (2026-12-21 00:37 PT; main.tex md5
     1eb6ff5d…, main.pdf md5 2ab63e73…, 20 pp.; the PDF text differs only in that sentence).
+- **Blind check of R1.6** (bc-a22b74a9; `blind_T1.md`, md5 2cd2f0c2…; brief `blind_T1_statements.md`):
+  - T1 **VALID**, with explicit parameters ϑ = min{3^{−4L²N}, (1−τ/T)/(12LN)}, ε_m = ϑ^{L−2+m}, η = 3^{1−L}ϑ^{2L}, where
+    T = ∏_{j=1}^{L−2}(1−3^{−jN}). The threshold T is exactly what the proof gives, and it is sharp for this family.
+  - T2 **VALID**: Problem 10.1 with constants independent of K has a negative answer for every τ < 1.
+  - T3: no bearing on Question 1.1, on τ = 1, or on Problem 10.1 with constants depending on K. The tails satisfy the
+    inequality used in the proof of Proposition 7.2, for the scale pair (diam K, τδe^{−nG(δ)}), with A = 1 and C = 1/τ.
+- **Revision 3.2** (2026-12-21 01:08 PT, bc-4e2592b0; `REVISIONS.md`, Round 3.2): main.tex md5 8a3701a7…, main.pdf md5
+  069f81b0…, 20 pp. The build is clean: three passes, no warnings, no undefined references, no over- or underfull boxes.
+  - Audit 4 R1.6 (new Remark 8.9(4)), the R1.3 clause and the R1.5 sentence are applied in full, with blind T1's τ wording
+    fix: the smallness constants depend on N, L and τ, and the sets on L, p and τ.
+  - Audit 4 O2 is applied after Problem 10.1. Its last sentence is the coordinator's precise form, limited to the tail
+    Y_{L,3}(V_N).
+  - Editor's flag, not applied: for L = 2 the conditions in Remark 8.9(4) do not force ε_2 ≪ 1, but both the τ-Leja
+    property and the disjointness of the discs need it. Proposed fix: "Choose 0 < η < ε_L < ⋯ < ε_2 ≪ 1".
 - **Next:**
-  - R1.6 gets a blind check (bc-a22b74a9, brief `blind_T1_statements.md`). If it is VALID, R1.6 and the two dependent
-    sentences are added.
-  - Then auditors 3 and 4 confirm, and the paper is marked FINAL.
+  - Auditors 3 and 4 confirm revision 3.2, and the coordinator decides the L = 2 flag. Then the paper is marked FINAL.
 - N1, the acknowledgments line, is house convention and stays.
 
 Previous status: **FINAL** (passed two independent paper audits; both round-1 re-reviews PASS on main.tex md5 c2799049…, main.pdf md5

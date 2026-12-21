@@ -79,3 +79,51 @@ acknowledgments are unchanged; `STATUS.md` was not edited.
   the answer is negative for $K=\Dbar$:". Nothing else changed.
 - main.tex md5 1eb6ff5d…, main.pdf md5 2ab63e73…, 20 pp. Built with TZ=America/Los_Angeles and three pdflatex passes:
   0 warnings. The PDF text differs from revision 3 only in this sentence.
+
+## Round 3.2 (2026-12-21 01:08 PT)
+Addendum to revision 3.1: audit 4 R1.6, deferred in round 3, after its blind check, together with the parts of R1.3 and
+R1.5 that depend on it and audit 4 O2. Only the four insertions below were made. Source before the round: revision 3.1
+(main.tex md5 1eb6ff5db209c5413870086093c651c1). After: main.tex md5 8a3701a792ae50ae4a178eed9c57a648 (862 lines), main.pdf
+md5 069f81b0f273dcb6c4a7c32954110931 (20 pp.). Changed lines of the new `main.tex`: 739, 744–745 (new) and 787. A script
+confirmed that the new `main.tex` is revision 3.1 plus exactly these four insertions, and that each one is the new text of
+audit 4 §7 with only the substitutions listed in the table. No numbering changed; the new item is Remark 8.9(4).
+
+- Blind check (`blind_T1.md`, md5 2cd2f0c2…; brief `blind_T1_statements.md`). T1 VALID: for
+  τ < T := ∏_{j=1}^{L−2}(1 − 3^{−jN}), the stack Y_{L,3}(V_{2^p}) is a tail (x_k, …, x_{n−1}, x) of a τ-Leja sequence of a
+  regular finite union of discs. The proof uses explicit parameters ϑ = min{3^{−4L²N}, (1 − τ/T)/(12LN)}, ε_m = ϑ^{L−2+m},
+  η = 3^{1−L}ϑ^{2L}. The threshold T is exactly what the argument gives, and it is sharp for this family. T2 VALID: with
+  Theorem 8.7 this gives a negative answer, for every τ < 1, to Problem 10.1 with constants independent of K. T3: the
+  examples have no bearing on Question 1.1, on τ = 1, or on Problem 10.1 with K-dependent constants. They satisfy the
+  inequality used in the proof of Proposition 7.2, for the scale pair (diam K, τδe^{−nG(δ)}), with A = 1 and C = 1/τ
+  (checked there for the tail Y_{L,3}(V_N) and blind T1's parameters).
+- τ wording fix. In blind T1 the smallness of η and of the ε_m depends on τ through ϑ ≤ (1 − τ/T)/(12LN). So R1.6 now says
+  "with constants depending only on $N$, $L$ and $\tau$" (audit 4: "$N$ and $L$"), and "a regular compact set that depends
+  on $L$, $p$ and $\tau$" (audit 4: "$L$ and $p$"). R1.5 likewise says "which depend on $L$, $p$ and $\tau$".
+
+| Request | Location | Change |
+|---|---|---|
+| Audit 4 R1.6 (required; blind-checked in `blind_T1.md`) | Remark 8.9, new item (4), lines 744–745 | Added verbatim except for the two τ wording fixes above: "(4) *Other compact sets.* The argument of (1) uses T ⊂ K, and without it the conclusion fails. …", ending "… cannot hold with constants independent of K (Problem 10.1)." |
+| Audit 4 R1.3 (required; now applied in full) | Remark 8.9(1), body, line 739 | Added the clause deferred in round 3: "… for τ-Leja sequences of every compact set K ⊃ T; for other compact sets the conclusion fails, see (4)." |
+| Audit 4 R1.5 (required; now applied in full) | paragraph after Problem 10.1, line 787 | Added the sentence deferred in round 3, after "(Remark 8.9(1)).": "The constants must be allowed to depend on K: for τ < 1 and all large p these configurations are of the above form for suitable finite unions of discs, which depend on L, p and τ (Remark 8.9(4)), so by Theorem 8.7 no A, C serve all K at once." |
+| Audit 4 O2 (optional; applied) | same paragraph, line 787, after "… contained in a line or a circle." | First sentence verbatim: "One may instead keep A, C independent of K and restrict to the scale pair (D, Δ) = (diam(K), τδe^{−nG(δ)}), δ > 0, of Lemma 2.3, which is all that the proof of Proposition 7.2 uses; a positive answer to this version would answer Question 1.1 as stated." The last sentence is the coordinator's precise version, limited to the tail: "In the examples of Remark 8.9(4) the nodes a_Lv_0 and r_Lv_0 are at distance ε_L, so τδe^{−nG(δ)} ≤ ε_L for every δ > 0 by Lemma 2.3, and the inequality of this version holds there for the tail Y_{L,3}(V_N) with A = 1 and C = τ^{−1} once ε_L is small enough." |
+
+O2, last sentence. Audit 4's "The sets of Remark 8.9(4) have very large G(δ), so they do not answer it" is replaced, as blind
+T1 §4 item 2 suggests. What blind T1 shows is that the separation scale τδe^{−nG(δ)} is at most ε_L, not that G is large in
+a stated sense. Check in the paper's notation: x_0 = a_Lv_0 and r_Lv_0 are both nodes of the sequence in (4), and since
+r_L = 1 they are at distance a_L − r_L = ε_L. So Lemma 2.3 gives Δ := τδe^{−nG(δ)} ≤ ε_L for every δ > 0. Also
+diam(K) ≥ |a_Lv_0 − a_Lv_1| = 2a_L > 2. With 𝐧 = (0, q), eq. (2.1), Lemma 8.1 and (B1) give
+I_τ(Y) ≤ τ^{−1}R_{(0,q)}(Y) ≤ τ^{−1}2^p 3^{NL(L−1)/2}. So I_τ(Y) ≤ τ^{−1}diam(K)/Δ for every δ > 0 once
+ε_L ≤ 2^{1−p}3^{−NL(L−1)/2}. Like blind T1 §4, this checks only the tail Y_{L,3}(V_N), not every tail of every sequence in
+these sets, so the sentence names that tail. The constant 2^{1−p}3^{−NL(L−1)/2} is not chased in the paper ("small enough").
+
+Editor's flag, not applied ("nothing else changes"). The smallness conditions in (4) do not force ε_2 to be small when
+L = 2. For L ≥ 3, the conditions ε_2² ≪ ε_3 < ε_2 force ε_2 ≪ 1. For L = 2 they reduce to η ≪ ε_2, while the τ-Leja
+property and the disjointness of the discs B_{2,t} both need ε_2 small. With η = 10^{−9}, the sequence of (4) has
+minimal ratio 0.24 in (1.1) for N = 2 and ε_2 = 0.5, and 0.06 for N = 4 and ε_2 = 0.2. For small ε_2 the ratio tends to 1
+(editor's scratch check outside the repository; evidence only). Blind T1's parameters satisfy ε_2 ≪ 1. Proposed one-word
+fix for the confirmation round: "Choose $0<\eta<\eps_L<\dots<\eps_2\ll1$".
+
+Build (TZ=America/Los_Angeles): main.tex copied to /tmp, three pdflatex passes, 0 warnings, no undefined references, no
+over/underfull boxes; 20 pp.; Author "Curated by Paata Ivanisvili", Creator and Producer empty. The rendered text of the
+four changes was read in the PDF (pp. 17–19). The author line, the attribution sentence of §8 and the acknowledgments are
+unchanged.
