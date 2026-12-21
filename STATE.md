@@ -24,14 +24,15 @@ Status at 2026-12-20 22:59 PT:
     a dimension-1 set of b, one computable ratio).
   - N095, half (stronger): upper tail at speed R (two-sided concentration at speed R), speed R² for large components,
     second conditional route; (LB2) false.
-  - N196, red → half: two finite subgroups generating an infinite group; every Cayley graph of p3; two-ended dichotomy.
+  - N196, red → half: two finite subgroups generating an infinite group; every Cayley graph of p3; two-ended dichotomy;
+    then (constructor C) all 17 wallpaper groups, the (Z/2)²-quotient criterion and the nilpotent dichotomy.
   - N162, half (stronger): the separated complex Key Lemma fails on the disc for every τ, A, C (binary Leja stacks).
 - In flight:
   - N162 paper revision 2 written (new §8; 20 pp.); paper audits 3 (bc-eab44888) and 4 (bc-1fd6cbe1, independent,
     paper-only) running. The paper's STATUS is "revision 2, paper audit pending" until both pass.
   - Late confirmations of the constructor v2 files for N162 and N095: both CONFIRMED (N095 credit sentence corrected on the sheet).
-  - N196 constructor C claims (Z/2)²-quotient criterion, nilpotent dichotomy, all 17 wallpaper groups, odd-coset
-    contraction C4: hostile audit C (bc-17a415fc) and blind C (bc-bf9dbcd7, brief `blind_statements_C.md`) running.
+  - N196 constructor C VERIFIED (hostile audit C + blind C; fixes F1–F7, F4 = lamplighters need B ≠ 1): all 17 wallpaper
+    groups, the (Z/2)²-quotient criterion, the nilpotent dichotomy and odd-coset contraction. Sheet item (4) recorded; stays half.
   - N094 constructor A claims Var N ≤ C_m n^{m/2} for Kostlan on S^m (volume order; red → half if verified): hostile
     audit A (bc-bb6f7c14) and blind A (bc-319b9f16, brief `blind_statements_A.md`) running.
   - N052 constructor A claims flatness of reflectionless h·H^{d−1} on two-sided UR boundaries and vanishing of

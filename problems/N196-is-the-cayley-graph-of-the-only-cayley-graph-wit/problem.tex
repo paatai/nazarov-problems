@@ -25,12 +25,15 @@
 \noindent\textbf{Area:} Probability, combinatorics and the Hamming cube (topic: factors of i.i.d.\ processes on Cayley graphs; measurable perfect matchings).\\
 \textbf{Source:} (1) R.~Lyons, F.~Nazarov, \emph{Perfect matchings as IID factors on non-amenable groups}, European J.\ Combin.\ \textbf{32} (2011), no.~7, 1115--1125; arXiv:0911.0092, DOI 10.1016/j.ejc.2011.03.008 \cite{LN}, Section~1, second paragraph (p.~2 of arXiv v3). (2) Grouped twin: the same question as attributed to Lyons--Nazarov by M.~Bowen, G.~Kun, M.~Sabok, \emph{Perfect matchings in hyperfinite graphings}, arXiv:2106.01988 \cite{BKS}, Section~1, Question~1.5; it is also Question~13.5 of the Kechris--Marks survey \cite{KM} (as cited in \cite{BKS}).\\
 \textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- every Cayley graph of the wallpaper
-group $p3$ (one-ended, amenable, not abelian) admits an FIID perfect matching, which answers Question~1.5 of \cite{BKS} for this group (new as
-far as we can tell); every Cayley graph whose generating set contains two finite subgroups that generate an infinite group admits one, which settles
-the kagome lattice and the triangular lattice over $\langle a,b,c\mid a^3=b^3=c^3=abc=1\rangle$, the two examples listed as open below, and gives
-one-ended amenable examples that are not virtually nilpotent (a short consequence of known one-ended spanning-forest results); for two-ended groups,
-a slab criterion settles further examples; Question~1.5 remains open in general --- see the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- every Cayley graph of each of the $17$
+wallpaper groups admits an FIID perfect matching; for the group $p3$ (one-ended, amenable, not abelian) this answers Question~1.5 of \cite{BKS}
+(new as far as we can tell). Every Cayley graph of an infinite group that surjects onto $(\Z/2)^2$ admits one, which answers the question
+completely for nilpotent groups. Every Cayley graph whose generating set contains two finite subgroups that generate an infinite group admits
+one; this settles the kagome lattice and the triangular lattice over $\langle a,b,c\mid a^3=b^3=c^3=abc=1\rangle$, the two examples listed as
+open below, and gives one-ended amenable examples that are not virtually nilpotent (a short consequence of known one-ended spanning-forest
+results). Contracting the cosets of a finite subgroup of odd order gives further examples, such as lamplighter groups with lamps of odd order.
+For two-ended groups, a slab criterion settles further examples. Question~1.5 remains open in general --- see the section \emph{Our progress}
+below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -66,16 +69,16 @@ For which $(\Gamma,S)$ does an FIID perfect matching exist? In particular: (a) i
 \item S.~Murray \cite{Mur}, who proves only the linear relaxation: Borel \emph{fractional} perfect matchings exist on quasi-transitive amenable Borel graphs admitting fractional perfect matchings;
 \item Bowen--Gir\~ao--Jard\'on-S\'anchez--Terlov \cite{BGJT}, who construct FIID one-ended spanning trees in one-ended hyperfinite graphs but do not apply them to matchings.
 \end{itemize}
-\item \textbf{What remains open.} Non-bipartite Cayley graphs of amenable non-abelian groups, in particular one-ended ones (Question~1.5); even virtually abelian groups are not covered. A simple example: the kagome lattice, which is the Cayley graph of the wallpaper group $\langle a,b\mid a^3=b^3=(ab)^3=1\rangle$ (virtually $\Z^2$) with generators $a^{\pm1},b^{\pm1}$. Every symmetric subset of these generators generates either the whole group or a group of order at most~$3$, so no proper sub-Cayley graph can carry a perfect matching. Another example is the triangular lattice viewed as a Cayley graph of $\langle a,b,c\mid a^3=b^3=c^3=abc=1\rangle$. Bencs, Hru\v{s}kov\'a and T\'oth \cite{BHT} construct FIID Schreier decorations of the kagome lattice but no perfect matching. A route from fractional perfect matchings or from one-ended spanning trees to integral FIID perfect matchings would settle such cases. (Both examples are settled in the section \emph{Our progress} below.)
+\item \textbf{What remains open.} Non-bipartite Cayley graphs of amenable non-abelian groups, in particular one-ended ones (Question~1.5); even virtually abelian groups are not covered. A simple example: the kagome lattice, which is the Cayley graph of the wallpaper group $\langle a,b\mid a^3=b^3=(ab)^3=1\rangle$ (virtually $\Z^2$) with generators $a^{\pm1},b^{\pm1}$. Every symmetric subset of these generators generates either the whole group or a group of order at most~$3$, so no proper sub-Cayley graph can carry a perfect matching. Another example is the triangular lattice viewed as a Cayley graph of $\langle a,b,c\mid a^3=b^3=c^3=abc=1\rangle$. Bencs, Hru\v{s}kov\'a and T\'oth \cite{BHT} construct FIID Schreier decorations of the kagome lattice but no perfect matching. A route from fractional perfect matchings or from one-ended spanning trees to integral FIID perfect matchings would settle such cases. (Both examples, and every Cayley graph of every wallpaper group, are settled in the section \emph{Our progress} below.)
 \end{itemize}
 
 \section{Our progress}
 verified (passed hostile audit and blind reconstruction) --- partial result.
 
 \begin{quote}
-\textbf{Answer (partial): every Cayley graph of the wallpaper group $p3$ admits an FIID perfect matching, which answers Question~1.5 of
-\cite{BKS} for this group; so does every Cayley graph whose generating set contains two finite subgroups that generate an infinite group, in
-particular the kagome lattice.} Let $p3=\langle a,b\mid a^3=b^3=(ab)^3=1\rangle$, the group of orientation-preserving symmetries of the regular
+\textbf{Answer (partial): every Cayley graph of each of the $17$ wallpaper groups admits an FIID perfect matching; for the group $p3$ this
+answers Question~1.5 of \cite{BKS}. So does every Cayley graph of an infinite group that surjects onto $(\Z/2)^2$, and every Cayley graph whose
+generating set contains two finite subgroups that generate an infinite group, in particular the kagome lattice.} Let $p3=\langle a,b\mid a^3=b^3=(ab)^3=1\rangle$, the group of orientation-preserving symmetries of the regular
 triangular tiling; it is virtually $\Z^2$, one-ended, amenable and not abelian, and it is isomorphic to $\langle a,b,c\mid
 a^3=b^3=c^3=abc=1\rangle$.
 \begin{itemize}
@@ -98,6 +101,21 @@ perfect matching; if $\Gamma/\Delta\cong D_\infty$, every Cayley graph of $\Gamm
 $\ell$ consecutive layers have perfect matchings for a set of values $\ell$ with greatest common divisor $1$, then the Cayley graph has an FIID
 perfect matching. This settles, for example, $\mathrm{Cay}(\Z\times A_4,\{(1,c),(-1,c^{-1}),(0,c'),(0,c'^{-1})\})$ with the $3$-cycles $c=(0\,1\,2)$
 and $c'=(1\,2\,3)$, where $\ell=2$ and $\ell=3$ work and no earlier result applies.
+\item[(4)] \emph{Groups with a $(\Z/2)^2$ quotient, odd finite subgroups, and all wallpaper groups.}
+(a) If an infinite finitely generated group $\Gamma$ surjects onto $(\Z/2)^2$ (that is,
+$\dim_{\mathbb{F}_2}H_1(\Gamma;\mathbb{F}_2)\ge2$), then every Cayley graph of $\Gamma$ has an FIID perfect matching. Hence,
+for an infinite finitely generated nilpotent group $\Gamma$, every Cayley graph has one unless $\Gamma\cong\Z\ltimes\Delta$
+with $|\Delta|$ odd, in which case none has. Every Cayley graph of each of the following has one: $BS(1,n)$ for odd
+$n\neq1$; $13$ of the $17$ wallpaper groups; and $8$ of the $10$ closed flat $3$-manifold groups (all but the tricosm and
+hexacosm groups).
+(b) Let $K=\langle T\rangle$ be infinite, amenable and not virtually cyclic, let $A\le K$ be a finite subgroup of odd order
+generated by $T\cap A$ (not necessarily normal), and let $f\colon K\to\Z/2$ be a homomorphism with $f\equiv1$ on
+$T\setminus A$. Then $\mathrm{Cay}(K,T)$, and hence every $\mathrm{Cay}(\Gamma,S)$ with $S\supseteq T$, has an FIID
+perfect matching. Examples: $\mathrm{Cay}(\langle r,g\rangle,\{r^{\pm1},g^{\pm1}\})$ for a rotation $r$ of order $3$ and a
+glide reflection $g$ in $p31m$ or $p3m1$; and the lamplighters $B\wr\Z$ with $B\neq1$ of odd order and generators
+$S_B\cup\{t^{\pm1}\}$, for instance $\Z/3\wr\Z$ with $\{a^{\pm1},t^{\pm1}\}$, which is non-bipartite and has
+$\dim H_1(\,\cdot\,;\mathbb{F}_2)=1$.
+(c) Every Cayley graph of every one of the $17$ wallpaper groups has an FIID perfect matching.
 \end{itemize}
 
 \emph{Proof in brief.} (1): the left cosets of $A$ and of $B$ are cliques of $\mathrm{Cay}(\Gamma,S)$, and they form the bipartite coset graph $H$
@@ -115,6 +133,19 @@ connected set of lattice points of even size carries such an edge set, and the n
 passed from each tile to its parent, split the lattice measurably into such sets. (3): when $|\Delta|$ is odd, the parity of the number of matching
 edges between consecutive layers alternates, which contradicts mixing of the Bernoulli shift; for $D_\infty$ there is an invariant involution to
 match along; the slab criterion is a standard flexibility argument.
+(4): for (a), choose $s,t\in S$ whose images in $\mathrm{Hom}(\Gamma,\Z/2)^*$ are independent. If one of them has finite
+order, that order is even and one matches along it. Otherwise $\mathrm{Cay}(\langle s,t\rangle,\{s^{\pm1},t^{\pm1}\})$ is
+bipartite. Moreover $\langle s,t\rangle$ has four homomorphisms to $\Z/2$, while $\Z\ltimes(\text{odd})$ has two, so
+\cite[Theorem~1.4]{BKS} and the coset lift apply. For nilpotent groups: if $\dim H_1(\Gamma;\mathbb{F}_2)\le1$, the group is
+virtually cyclic; a virtually cyclic nilpotent group whose torsion subgroup has even order surjects onto $(\Z/2)^2$; and the
+odd case is (3). For (b), contract the left cosets of $A$: the coset graph is vertex-transitive, bipartite via $f$ and
+one-ended. Realise it as a graphing on a Borel transversal of the $A$-orbits of the Bernoulli shift; \cite[Corollary~1.2]{BKS}
+gives a measurable perfect matching of it. Each coset minus one point has a perfect matching, because a connected
+vertex-transitive graph of odd order is factor-critical \cite[Theorem~5.5.24]{LP}. For (c), (a) covers $13$ groups, and in
+$p6$ every generating set contains a rotation of even order. $p3$ is (2). In $p3m1$ and $p31m$ a case analysis reduces every
+$S$ to one of: a reflection; (1), via two rotations with different centres; (2), via a rotation and a translation; (b), via a
+rotation and a glide; or two glides with different reflection parts, which span a subgraph that is bipartite via
+orientation, so \cite[Theorem~1.4]{BKS} and the coset lift apply.
 
 \emph{Credit.} (2) is new as far as we can tell: no measurable or FIID perfect matching of a non-bipartite Cayley graph of $p3$ with generators of
 odd order was found in the literature (\cite{BHT} construct FIID Schreier decorations of the kagome lattice and discuss these lattices as open,
@@ -122,17 +153,23 @@ and \cite[Theorem~1]{Wei} assumes that no generator has odd order). (1) was not 
 one-ended FIID spanning forests of Tim\'ar \cite{Tim19}, Bowen--Gir\~ao--Jard\'on-S\'anchez--Terlov \cite[Corollary~1.3]{BGJT} and
 Conley--Gaboriau--Marks--Tucker-Drob \cite[Corollary~2.13]{CGMT}; for non-amenable $\Gamma$ it is covered by Cs\'oka--Lippner \cite{CL}. In (3) the
 two-ended dichotomy is known in substance (\cite[Lemma~9.1(i) and the proof of Proposition~9.7]{BKS}, whose argument does not use bipartiteness;
-\cite[Proposition~1]{Wei}); the slab criterion is standard, and the example is new.
+\cite[Proposition~1]{Wei}); the slab criterion is standard, and the example is new. In (4), (a) was not found in print as stated, but it is
+a short consequence of \cite[Theorem~1.4]{BKS}; its abelian case is contained in \cite[Theorem~2]{Wei}, and the nilpotent dichotomy is new as
+stated, from standard ingredients. (b) and (c) are new as far as we can tell (\cite[Corollaries~1--2]{Wei} pass to quotients by finite
+\emph{normal} subgroups, for edge colourings). The flat-manifold homology in (a) is computed from the presentations of \cite[Table~6]{CR}.
 
 \noindent\emph{Still open:} Question~1.5 of \cite{BKS} in general, that is, for one-ended amenable groups and generating sets not covered by (1),
-(2), the abelian case \cite{Wei} or the bipartite case \cite{BKS}; and, for two-ended groups with $\Gamma/\Delta\cong\Z$ and $|\Delta|$ even, a
+(2), (4), the abelian case \cite{Wei} or the bipartite case \cite{BKS}; the smallest uncovered examples include $BS(1,2)$ with generators
+$\{a^{\pm1},t^{\pm1}\}$ and the tricosm and hexacosm groups $\Z^2\rtimes_\rho\Z$ ($\rho$ of order $3$ or $6$) with generators
+$\{t^{\pm1},e_1^{\pm1}\}$; and, for two-ended groups with $\Gamma/\Delta\cong\Z$ and $|\Delta|$ even, a
 complete characterisation (every random example tested satisfies the slab criterion).
 \end{quote}
 
 The proofs in this section were generated using Grok Bot using Grok Build.
 
 {\raggedright
-Audit record: \texttt{targets/fiid-matchings/AUDIT.md} (constructor B, hostile audit B and blind reconstruction B).\par}
+Audit record: \texttt{targets/fiid-matchings/AUDIT.md} (constructor B, hostile audit B and blind reconstruction B; constructor C, hostile
+audit C and blind reconstruction C).\par}
 
 \begin{thebibliography}{99}
 \bibitem{LN} R.~Lyons, F.~Nazarov, \emph{Perfect matchings as IID factors on non-amenable groups}, European J.\ Combin.\ \textbf{32} (2011), no.~7, 1115--1125; arXiv:0911.0092.
@@ -152,5 +189,7 @@ Audit record: \texttt{targets/fiid-matchings/AUDIT.md} (constructor B, hostile a
 \bibitem{BP} L.~Bartholdi, F.~Pochon, \emph{On growth and torsion of groups}, Groups Geom.\ Dyn.\ \textbf{3} (2009), 525--539.
 \bibitem{GS} N.~Gupta, S.~Sidki, \emph{On the Burnside problem for periodic groups}, Math.\ Z.\ \textbf{182} (1983), 385--388.
 \bibitem{BKN} L.~Bartholdi, V.~A.~Kaimanovich, V.~V.~Nekrashevych, \emph{On amenability of automata groups}, Duke Math.\ J.\ \textbf{154} (2010), 575--598.
+\bibitem{LP} L.~Lov\'asz, M.~D.~Plummer, \emph{Matching Theory}, Ann.\ Discrete Math.\ \textbf{29}, North-Holland, 1986.
+\bibitem{CR} J.~H.~Conway, J.~P.~Rossetti, \emph{Describing the platycosms}, arXiv:math/0311476 (2003).
 \end{thebibliography}
 \end{document}

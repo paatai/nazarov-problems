@@ -1234,3 +1234,8 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   - No sheet change until verified.
 - 2026-12-20 23:37 PT — N196 blind C done (bc-bf9dbcd7). V1–V10 are VALID, except that V8(b) (lamplighters B ≀ Z) needs B ≠ 1;
   the B = 1 case is Cay(Z,{±1}). Committed; the verdict waits for hostile audit C (bc-17a415fc).
+- 2026-12-20 23:45 PT — N196 constructor C VERIFIED (hostile audit C bc-17a415fc + blind C bc-bf9dbcd7), with fixes F1–F7
+  (F4: lamplighters need B ≠ 1).
+  - Verified: every Cayley graph of all 17 wallpaper groups; Γ ↠ (Z/2)² ⇒ every Cayley graph; the nilpotent dichotomy;
+    odd-coset contraction.
+  - Sheet item (4), problems.yaml and README updated. N196 stays half (Question 1.5 open: BS(1,2), tricosm, hexacosm).
