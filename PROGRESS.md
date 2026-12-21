@@ -985,3 +985,10 @@ new PDF states that the proof was generated using Grok Bot using Grok Build. Wor
   (B(x) = 9√x, ε_n = O(log n)); checked by the coordinator in the PDF. N079: proposed SOLVED (preprint) by Nishry–Paquette
   (arXiv:2403.19380, Theorem 1.4); second check commissioned (bc-61a27149). N230: the cited Beeson preprint [Bee3] was withdrawn
   (corrected). N063: a removed repository claim noted.
+- 2026-12-20 20:07 PT — Literature batches A, D, E reported (`catalog/recheck/A.md`, `D.md`, `E.md`). Applied, after coordinator
+  checks of the records: N086 STILL OPEN → UNCLEAR (AI-generated October 2026 preprints claim Yau's upper bound on surfaces and
+  counterexamples in dimensions ≥ 3; missed by the Dec 6 check); N122 STILL OPEN → UNCLEAR (AI-assisted claim of Meissner's
+  conjecture, n = 3; n ≥ 4 open); N032 PARTIALLY SOLVED → UNCLEAR (v2 of an AI-assisted preprint claims both versions with sharp
+  dimension dependence; disk stays half; its pointwise sub-question is dropped from the attack list). Corrections: N101 (the
+  "independent human proofs" also declare AI involvement), N028/N030/N031 (the matrix A_2 counterexample is now in Invent. Math.),
+  N010 (quote). No new literature solutions in A, D, E.

@@ -10,8 +10,8 @@ All searches and checks were run on 2026-12-06. Tools used: arXiv API (abstract 
 |---|---|---|
 | SOLVED | 5 | P025-Q1, P027-Q1, P116-Q1, P137-Q6, P139-Q1 (unrefereed arXiv preprint, Nov 2026) |
 | PARTIALLY SOLVED | 2 | P068-Q1 / P076-Q1, P139-Q3 |
-| STILL OPEN | 14 | P051-Q2, P068-Q2 / P076-Q2, P073-Q1 / P137-Q2 / P137-Q9, P073-Q2 / P137-Q1, P130-Q1 / P137-Q8, P130-Q2, P137-Q3, P137-Q4, P137-Q5, P137-Q7, P139-Q2, P140-Q1, P144-Q1, P144-Q2 |
-| UNCLEAR | 3 | P001-Q1 (claimed solved, machine-checked, unrefereed, Nov 2026), P051-Q1 (methodological question), P055-Q1 (claimed solved, machine-checked, unrefereed, Oct 2026) |
+| STILL OPEN | 13 | P051-Q2, P068-Q2 / P076-Q2, P073-Q1 / P137-Q2 / P137-Q9, P073-Q2 / P137-Q1, P130-Q1 / P137-Q8, P130-Q2, P137-Q3, P137-Q4, P137-Q5, P137-Q7, P139-Q2, P144-Q1, P144-Q2 |
+| UNCLEAR | 4 | P001-Q1 (claimed solved, machine-checked, unrefereed, Nov 2026), P051-Q1 (methodological question), P055-Q1 (claimed solved, machine-checked, unrefereed, Oct 2026), P140-Q1 (n = 3 claimed in an AI-assisted unrefereed preprint, Dec 2026; n ≥ 4 open; moved from STILL OPEN in the re-check of 2026-12-21) |
 
 By ID: 5 SOLVED, 3 PARTIALLY SOLVED, 19 STILL OPEN, 3 UNCLEAR.
 
@@ -420,7 +420,8 @@ New findings that change catalogue assessments:
 
 ### P140-Q1: the Blaschke–Lebesgue problem in dimensions n ≥ 3
 - Statement: For n ≥ 3, determine the minimum volume of a convex body of constant width w in R^n and the minimizers. For n = 3 this is Meissner's conjecture, that the minimizers are the Meissner bodies with volume (2/3 − (√3/4)·arccos(1/3))·π·w³ ≈ 0.419860·w³.
-- Status: STILL OPEN
+- Status: UNCLEAR (re-check of 2026-12-21; was STILL OPEN): n = 3 claimed, n ≥ 4 open
+- Claimed solution for n = 3 (why UNCLEAR): M. Liu, "The minimum volume of a body of constant width in three dimensions", Zenodo preprint, DOI 10.5281/zenodo.25122121 (2026-12-12; also Hexagon 2612.01390v1), Theorem 1.1: Vol(K) ≥ (π/12)(8 − 3√3·arccos(1/3))·w³, equality exactly for the Meissner bodies. The record declares mixed human-written and AI-generated text; unrefereed; not independently checked. Further AI-generated items (Nov–Dec 2026): local minimality of Meissner bodies; the minimizer among tetrahedrally symmetric bodies; non-sharp n = 4 bounds. Not counted under the policy for AI-assisted claims.
 - Evidence:
   - Lower bounds in R³:
     - Nishioka, arXiv:2606.01754 (Jun 2026): 4π/33 ≈ 0.380799·w³.

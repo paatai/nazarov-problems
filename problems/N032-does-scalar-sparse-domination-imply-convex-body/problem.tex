@@ -31,7 +31,7 @@
 
 \noindent\textbf{Area:} Weighted inequalities, Bellman functions and dyadic analysis.\\
 \textbf{Source:} F.~Nazarov, S.~Petermichl, S.~Treil and A.~Volberg, \emph{Convex body domination and weighted estimates with matrix weights}, Adv.\ Math.\ \textbf{318} (2017), 279--306; DOI 10.1016/j.aim.2017.08.001; arXiv:1701.01907. Location: \S1 ``Motivations, definitions and results'', p.~3 (arXiv PDF).\\
-\textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
+\textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- the growth in the vector dimension $n$
 is linear (up to a logarithm for Calder\'on--Zygmund operators) for sparse forms, and between $\sqrt n$ and $n$ pointwise; whether scalar pointwise
 sparse domination implies pointwise convex body domination remains open; paper final (passed two independent paper audits) --- see the section \emph{Our progress} below.
@@ -57,7 +57,17 @@ Is there an abstract principle by which every such $T$ (or every $T$ with a suit
 \item \emph{Pointwise version under localized hypotheses.} Hyt\"onen \cite{Hy}: an abstract framework in which a localized scalar sparse estimate implies convex body domination, with a $d^{3/2}$-type loss (Proposition~4.6, Corollary~5.4).
 \item \emph{Form version in general.} Laukkarinen and Lorist \cite{LL} (preprint, August 2026, unrefereed), Theorem~A: for $1\le r,s<\infty$ with $1/r+1/s>1$, an $(r,s)$-sparse form bound for $T$ with constant $C_{\mathrm{Sp}}$ (sparseness $\eta$) implies an $(r,s)$-convex-body sparse form bound for the $\C^d$-valued extension, with constant $\lesssim d^{1+1/r+1/s}\eta^{-1}C_{\mathrm{Sp}}$ and a $1/(2\cdot3^N)$-sparse family (in our notation); the dyadic versions are Theorems~2.6 and 2.8; the proof is by randomization. They write: ``It was conjectured in [35] that sparse domination implies convex body domination. A partial result was achieved in [18, Corollary 5.4] \dots\ In this paper we provide a proof of the full general statement.'' Here [35]${}=$\cite{NPTV} and [18]${}=$\cite{Hy}.
 \item \emph{What remains.} (i) The pointwise-to-pointwise statement, known only under Hyt\"onen's localized hypotheses; (ii) the optimal power of $d$: the best constant for forms is $d^{1+1/r+1/s}$, i.e.\ $d^3$ for $(1,1)$ forms; (iii) the general form result rests on an unrefereed preprint.
-\item \emph{Most recent confirmation of openness:} \cite{LL} (2026) treats the form version as the conjecture and does not claim a pointwise-to-pointwise statement (openness check, 2026-12-06).
+\item \emph{Claimed solution (why UNCLEAR).} Version~2 of \cite{LL} (10~December 2026) claims both versions with sharp dependence on $d$.
+Theorem~A(i): the form implication with constant $\lesssim d\,\eta^{-1}C_{\mathrm{Sp}}$. Theorem~A(ii): if $s=1$ and the form is
+$\int Tf\cdot g$, an $(r,1)$-sparse form bound, in particular scalar pointwise sparse domination, implies pointwise convex body domination
+with constant $\lesssim d^{\max\{1/r,1/2\}}\eta^{-1}C_{\mathrm{Sp}}$; Remark~4.6 shows that both dependences are sharp already for a
+cancellative dyadic shift of complexity two on $\R$. The paper discloses that proof strategies were prototyped with an AI tool and that a
+rough version of a key proof was found with it; the authors state that they developed, verified and wrote the final proof. It is
+unrefereed, so under the project's policy for AI-assisted claims it is not counted (literature re-check of 21~December 2026); the
+refereed state of the art is Hyt\"onen's localized result \cite{Hy}. If correct, it answers (i) and (ii) above, and it matches or improves
+the upper bounds of our partial result below (for sparse forms it removes the logarithm); our lower bounds concern other operators than
+Remark~4.6.
+\item \emph{Earlier confirmation of openness:} version~1 of \cite{LL} (August 2026) treats the form version as the conjecture and does not claim a pointwise-to-pointwise statement (openness check, 2026-12-06).
 \end{itemize}
 
 \section{Our progress}
@@ -89,6 +99,6 @@ Paper: Curated by Paata Ivanisvili, \emph{On the dimension dependence of convex 
 \begin{thebibliography}{99}
 \bibitem{NPTV} F.~Nazarov, S.~Petermichl, S.~Treil and A.~Volberg, \emph{Convex body domination and weighted estimates with matrix weights}, Adv.\ Math.\ \textbf{318} (2017), 279--306; DOI 10.1016/j.aim.2017.08.001; arXiv:1701.01907.
 \bibitem{Hy} T.~P. Hyt\"onen, \emph{Some remarks on convex body domination}, J. Math.\ Anal.\ Appl.\ \textbf{529} (2024), no.~2, 127565; DOI 10.1016/j.jmaa.2023.127565; arXiv:2301.00617.
-\bibitem{LL} A.~Laukkarinen and E.~Lorist, \emph{Sparse domination implies convex body domination}, preprint (2026), arXiv:2608.24802.
+\bibitem{LL} A.~Laukkarinen and E.~Lorist, \emph{Sparse domination implies convex body domination}, preprint (2026), arXiv:2608.24802 (v2, 10 December 2026; AI-assisted, unrefereed).
 \end{thebibliography}
 \end{document}

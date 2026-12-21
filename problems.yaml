@@ -652,12 +652,12 @@ problems:
   source_short: Nazarov–Petermichl–Treil–Volberg
   year: 2017
   literature_status: SOLVED
-  solution_citation: '- Domelevo–Petermichl–Treil–Volberg, "The matrix \(A_2\) conjecture fails, i.e. \(3/2>1\)", arXiv:2402.06961 (Feb 2024; preprint, no journal reference found). - Theorem 1.1: there is \(c>0\) such that for all large \(Q\) there exist a \(2\times2\) real weight \(W\) with \([W]_{\mathbf A_2}\le Q\) and \(g\ne0\) with \(\|Hg\|_{L^2(W)}\ge cQ^{3/2}\|g\|_{L^2(W)}\). - Lower bounds are also proved for a'
+  solution_citation: '- Domelevo–Petermichl–Treil–Volberg, "The matrix \(A_2\) conjecture fails, i.e. \(3/2>1\)", Invent. Math. (online 15 Dec 2026), DOI 10.1007/s00222-026-01466-w; arXiv:2402.06961 (Feb 2024). - Theorem 1.1: there is \(c>0\) such that for all large \(Q\) there exist a \(2\times2\) real weight \(W\) with \([W]_{\mathbf A_2}\le Q\) and \(g\ne0\) with \(\|Hg\|_{L^2(W)}\ge cQ^{3/2}\|g\|_{L^2(W)}\). - Lower bounds are also proved for a'
   our_status: No progress yet.
   openness_file: catalog/openness/A2_weights.md
   solution_refs:
-  - label: K. Domelevo, S. Petermichl, S. Treil and A. Volberg, The matrix A_2 conjecture fails, i.e. 3/2 > 1, arXiv:2402.06961 (2024)
-    url: https://arxiv.org/abs/2402.06961
+  - label: K. Domelevo, S. Petermichl, S. Treil and A. Volberg, The matrix A_2 conjecture fails, i.e. 3/2 > 1, Invent. Math. (2026); arXiv:2402.06961
+    url: https://doi.org/10.1007/s00222-026-01466-w
     locator: Theorem 1.1
 - id: N031
   slug: better-matrix-weighted-estimates-for-positive-sp
@@ -695,13 +695,13 @@ problems:
   source: Nazarov–Petermichl–Treil–Volberg, Convex body domination and weighted estimates with matrix weights, Advances in Mathematics 318, no. , 279-306 (2017), arXiv:1701.01907
   source_short: Nazarov–Petermichl–Treil–Volberg
   year: 2017
-  literature_status: PARTIALLY SOLVED
+  literature_status: UNCLEAR
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the dependence on the vector dimension n is determined up to logarithms for sparse forms: the constant must grow at least linearly in n already for a dyadic Haar shift and for the Hilbert transform (so the factor n is necessary), and at least like √n for pointwise domination; for Calderón–Zygmund operators (Dini kernels) pointwise convex body domination holds with constant of order n (previously n²) and the sparse form bound with order n log n; open: whether scalar pointwise sparse domination implies pointwise convex body domination in general'
   openness_file: catalog/openness/A2_weights.md
   target: convex-body-domination
   status_refs:
-  - label: A. Laukkarinen, E. Lorist, unrefereed 2026 preprint; proves the sparse-form version
+  - label: A. Laukkarinen, E. Lorist, unrefereed AI-assisted 2026 preprint (v2, 10 Dec 2026); claims the form and the pointwise versions with sharp dependence on the vector dimension
     url: https://arxiv.org/abs/2608.24802
     locator: 'Thm A (dyadic: Thms 2.6, 2.8)'
   - label: T. Hytönen, J. Math. Anal. Appl. 529 (2024); localized sparse bounds imply convex body domination
@@ -1927,10 +1927,17 @@ problems:
   source: Nazarov–Polterovich–Sodin, Sign and area in nodal geometry of Laplace eigenfunctions, American Journal Math. 127 (2005), 879-910, arXiv:math/0402412
   source_short: Nazarov–Polterovich–Sodin
   year: 2004
-  literature_status: STILL OPEN
+  literature_status: UNCLEAR
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/C2_nodal.md
+  status_refs:
+  - label: unrefereed AI-generated 2026 preprint (organizational author), Sharp nodal length on smooth surfaces; claims Yau's upper bound on every closed smooth surface
+    url: https://doi.org/10.83295/hjra-nn68
+    locator: Thm 1.1
+  - label: unrefereed AI-generated 2026 preprints (same source); claim counterexamples to Yau's upper bound in every dimension n ≥ 3
+    url: https://doi.org/10.83295/duty-da3s
+    locator: Thms 1.1-1.2 (dimensions 3, 4); DOI 10.83295/pfjx-26d3 (dimension 5 and higher)
 - id: N087
   slug: improve-c-15-in-the-exponential-concentration-of
   title: Improve $c(\varepsilon)\gtrsim\varepsilon^{15}$ in the exponential concentration of $N(f_n)/n^2$
@@ -2264,10 +2271,10 @@ problems:
   status_refs:
   - label: T.-A. Vu-Le, unrefereed 2026 preprint with a machine-checked Lean 4 proof — claims a solution
     url: https://aixiv.online/abs/2611.01240
-  - label: F. Xue, unrefereed 2026 preprint (about 430 pp.) — claims a solution
+  - label: F. Xue, unrefereed AI-assisted 2026 preprint (about 430 pp.) — claims a solution
     url: https://arxiv.org/abs/2611.21470
     locator: Thm 1.1
-  - label: L. Schmutz, unrefereed 2026 preprint (Zenodo) — claims a solution
+  - label: L. Schmutz, unrefereed AI-assisted 2026 preprint (Zenodo) — claims a solution
     url: https://doi.org/10.5281/zenodo.24268922
 - id: N102
   slug: milman-s-question-on-directions
@@ -2755,10 +2762,14 @@ problems:
   source: Arman et al., Small volume bodies of constant width, International Mathematics Research Notices, 2025 (2025), no. 4, 1-7, arXiv:2405.18501
   source_short: Arman et al.
   year: 2024
-  literature_status: STILL OPEN
+  literature_status: UNCLEAR
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/D_convex.md
+  status_refs:
+  - label: M. Liu, unrefereed AI-assisted 2026 preprint; claims Meissner's conjecture (n = 3, minimum volume and minimizers); n ≥ 4 open
+    url: https://doi.org/10.5281/zenodo.25122121
+    locator: Thm 1.1
 - id: N123
   slug: restricted-versions-of-the-homothety-conjecture
   title: restricted versions of the homothety conjecture for bodies of flotation (symmetric planar global case)

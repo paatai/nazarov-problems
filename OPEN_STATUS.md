@@ -5,7 +5,7 @@ OpenAlex full-text search, arXiv search, web search, MathOverflow, surveys) up t
 SOLVED (with citation), PARTIALLY SOLVED (what remains), STILL OPEN (searches done + most recent confirmation), UNCLEAR.
 Compiled by `scripts/build_open_status.py` from `catalog/openness/*.md`.
 
-Counts: STILL OPEN: 119, PARTIALLY SOLVED: 48, UNCLEAR: 41, SOLVED: 48 (total 256).
+Counts: STILL OPEN: 116, PARTIALLY SOLVED: 47, UNCLEAR: 45, SOLVED: 48 (total 256).
 
 The column "Our progress" is not a literature verdict: it lists our verified attacks (hostile audit and blind reconstruction,
 recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 114 catalogued problems have one. Details are in the problem sheets.
@@ -19,7 +19,6 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 114 catalogu
 | ATT-hns-endpoint-local-smoothing | Endpoint ($\varepsilon=0$) local smoothing for the wave equation | STILL OPEN | — |
 | ATT-nazarov-lebesgue-constants-ball-lower-bound | Lebesgue constants $\gtrsim\ln^nN$ for dilates of any bounded set containing a ball | STILL OPEN | N223: partial |
 | ATT-nazarov-shapiro-wat-conjecture | / P044-Q1: The WAT conjecture for composition operators on $H^2$ | STILL OPEN | N166: answered |
-| ATT-nps-doubling-index-conjecture | Average doubling index of Laplace eigenfunctions on surfaces (strong form ≡ P034-Q6 / P067-Q13 / P132-Q3) | STILL OPEN | — |
 | ATT-nsv-allocation-maxima-graph | / P037-Q7: Skeletons of the gravitational allocation for $N$ uniform points on the sphere (NSV Question 12.6) | STILL OPEN | N069: partial |
 | P004-Q3 | Kislyakov-type conjecture: Λ(p)-sets versus uniform log-integrability | STILL OPEN | — |
 | P004-Q5 | Sharp constant in Turán's lemma | STILL OPEN | N129: partial |
@@ -46,7 +45,6 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 114 catalogu
 | P034-Q1 | Remove the $\sqrt{\log\log\lambda}$ loss in the local asymmetry bound on smooth surfaces | STILL OPEN | — |
 | P034-Q2 | Can the quasiconformal map in $F=\varphi\,(U\circ h)$ be chosen bi-Lipschitz with controlled differential? | STILL OPEN | N082: partial |
 | P034-Q3 | At which scale does local quasisymmetry break? Can the $1/\log\lambda$ asymmetry occur at wavelength scale? | STILL OPEN | N083: partial |
-| P034-Q6 | / P067-Q13 / P132-Q3: Yau's conjecture, upper bound (surfaces: via mean doubling; all dimensions) | STILL OPEN | — |
 | P037-Q2 | Tail of the length of the gradient curve to the sink | STILL OPEN | N064: partial |
 | P037-Q4 | Tails of the number $N_z$ of neighbouring basins | STILL OPEN | N066: partial |
 | P037-Q6 | / P067-Q12: Almost-sure topological restrictions on finite parts of the skeleton | STILL OPEN | N068: partial |
@@ -122,7 +120,6 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 114 catalogu
 | P137-Q5 | the planar Barker–Larman problem | STILL OPEN | N116: partial |
 | P137-Q7 | the Koldobsky–Paouris–Zymonopoulou conjecture (Busemann's inequality for k-intersection bodies) | STILL OPEN | — |
 | P139-Q2 | the sharp constant in NRY's auxiliary inequality (**) (suspected 1/12) | STILL OPEN | N120: answered |
-| P140-Q1 | the Blaschke–Lebesgue problem in dimensions n ≥ 3 | STILL OPEN | — |
 | P142-Q1 | Monotonicity in p of the ε-consensus time (absolute constant) | STILL OPEN | N217: answered (disproved) |
 | P144-Q1 | restricted versions of the homothety conjecture for bodies of flotation (symmetric planar global case) | STILL OPEN | N123: partial |
 | P144-Q2 | a continuum of affinely inequivalent non-elliptic solutions | STILL OPEN | N124: answered |
@@ -170,7 +167,6 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 114 catalogu
 | P100-Q2 | Variance of the total number of nodal components for tame ensembles on manifolds | PARTIALLY SOLVED | — |
 | P100-Q3 | Exponential concentration of the number of nodal components | PARTIALLY SOLVED | N095: partial |
 | P112-Q1 | Sample complexity of worst-case trace reconstruction | PARTIALLY SOLVED | — |
-| P114-Q3 | does scalar sparse domination imply convex body domination? | PARTIALLY SOLVED | N032: partial |
 | P120-Q2 | Best constants c_p, T_p in the L^p Poincaré/Sobolev inequalities on the cube, 1 ≤ p < 2 | PARTIALLY SOLVED | — |
 | P129-Q1 | Lebesgue constants of Leja points in the complex plane | PARTIALLY SOLVED | N162: partial |
 | P131-Q1 | Uniqueness of global solutions (one force, one solution) in weak disorder | PARTIALLY SOLVED | — |
@@ -182,6 +178,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 114 catalogu
 | P142-Q2 | Convergence time to the p-harmonic extension with boundary | PARTIALLY SOLVED | N218: partial |
 | W001-Q6 | Turán's lemma with exponent B(/E/)n, B(0+)=0, when E has small measure | PARTIALLY SOLVED | N234: partial |
 | ATT-gmn-gelfand-jet-extremal-bound | / P124-Q1: Sharp $L^\infty$ bound for the extremal solution of the Gelfand turbulent-jet problem | UNCLEAR | — |
+| ATT-nps-doubling-index-conjecture | Average doubling index of Laplace eigenfunctions on surfaces (strong form ≡ P034-Q6 / P067-Q13 / P132-Q3) | UNCLEAR | — |
 | ATT-nps-higher-dim-positivity-volume | / P034-Q4: Optimal positivity volume of harmonic functions in terms of the doubling exponent, $n\ge3$ | UNCLEAR | — |
 | P001-Q1 | Reinhardt's problem (the smoothed octagon is the worst packer) | UNCLEAR | — |
 | P009-Q2 | is the strong (A_{p,0}) condition sufficient for anything when dim E = ∞? | UNCLEAR | — |
@@ -197,6 +194,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 114 catalogu
 | P032-Q1 | the Iwaniec conjecture ‖B‖_{L^p→L^p} = p* − 1 for the Beurling–Ahlfors transform | UNCLEAR | — |
 | P032-Q2 | how to use Burkholder's function without subordination | UNCLEAR | — |
 | P034-Q4 | Optimal lower bound for $\operatorname{Vol}\{u>0\}$ in terms of doubling for harmonic functions, $n\ge3$ (and asymmetry of eigenfunctions in dimension $\ge3$) | UNCLEAR | — |
+| P034-Q6 | / P067-Q13 / P132-Q3: Yau's conjecture, upper bound (surfaces: via mean doubling; all dimensions) | UNCLEAR | — |
 | P038-Q1 | Common approach to BM1 (positive majorants) and BM2 (majorants vanishing on Λ) | UNCLEAR | — |
 | P048-Q1 | Erdős–Herzog–Piranian lemniscate conjecture | UNCLEAR | — |
 | P051-Q1 | deriving the sharp dimensional dilation inequality from the dimension-free one | UNCLEAR | N104: partial |
@@ -216,11 +214,13 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 114 catalogu
 | P090-Q1 | Range of Gaussian Taylor series in the critical regime (Question 1.4) | UNCLEAR | — |
 | P103-Q1 | what information is lost when Calderón–Zygmund operators are replaced by sparse operators? | UNCLEAR | — |
 | P110-Q3 | Direct proof of the implications between square-function and SIO boundedness | UNCLEAR | — |
+| P114-Q3 | does scalar sparse domination imply convex body domination? | UNCLEAR | N032: partial |
 | P120-Q1 | Sharp L¹ Poincaré constant √(2/π) on the Hamming cube | UNCLEAR | — |
 | P124-Q1 | A uniform upper bound for the extremal solution of the Gelfand problem with strong advection, for general nonlinearities | UNCLEAR | — |
 | P125-Q1 | Weissler's conjecture on the Hamming cube (complex hypercontractivity, p < q) | UNCLEAR | — |
 | P128-Q1 | Landis' conjecture (sharp exponential form) for real potentials in the plane | UNCLEAR | — |
 | P128-Q2 | Landis' conjecture for real potentials in dimensions $n\ge3$ | UNCLEAR | — |
+| P140-Q1 | the Blaschke–Lebesgue problem in dimensions n ≥ 3 | UNCLEAR | — |
 | W001-Q1 | The positivity set of a harmonic polynomial in R^3 is not polynomially small | UNCLEAR | — |
 | ATT-lyons-nazarov-measurable-chromatic-free-group | Measurable chromatic number of the free-group shift graph | SOLVED | — |
 | ATT-nazarov-bitree-partial-energy | Partial energy without total energy on the bi-tree | SOLVED | — |
@@ -664,7 +664,8 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 114 catalogu
 - Statement: On a closed smooth surface, cover $M$ by $\sim\lambda$ discs $B_i$ of radius $C\lambda^{-1/2}$, centred on the nodal set of $\varphi_\lambda$ and with bounded overlap.
   - Strong form: $\frac1{\#B_i}\sum_iN(B_i)\le C$. This is equivalent to $\mathcal H^1(Z_{\varphi_\lambda})\le C\sqrt\lambda$.
   - Weak form: at least half of the $B_i$ have $N(B_i)\le C$. This implies quasi-symmetry, $c<|\{\varphi_\lambda>0\}|/|\{\varphi_\lambda<0\}|<C$.
-- Status: STILL OPEN
+- Status: UNCLEAR (re-check of 2026-12-21; was STILL OPEN)
+- Claimed solution (why UNCLEAR): the strong form is equivalent to $\mathcal H^1(Z)\le C\sqrt\lambda$ on surfaces, which an AI-generated unrefereed preprint of 2026-10-06 ("Sharp nodal length on smooth surfaces", DOI 10.83295/hjra-nn68, organizational author) claims to prove; the strong form implies the weak form. See the block P034-Q6 / P067-Q13 / P132-Q3 in `C2_nodal.md`. Not counted under the policy for AI-generated claims.
 - Evidence:
   - Logunov–Malinnikova, Current Developments in Mathematics 2018, arXiv:1908.01639, §3.5, state both forms.
   - Neither form is stated in NPS 2005 itself: its §7.3 (arXiv v2 TeX) contains only the reformulation of Yau's conjecture as "the expectation of the doubling exponent of $f_\lambda$ on a random metric disc of radius $\sim1/\sqrt\lambda$ is bounded". The attribution to Nazarov, Polterovich and Sodin is through Logunov–Malinnikova §3.5.
@@ -1719,14 +1720,15 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 114 catalogu
 
 ### P034-Q6 / P067-Q13 / P132-Q3: Yau's conjecture, upper bound (surfaces: via mean doubling; all dimensions)
 - Statement: For closed smooth $(M^n,g)$ and $\Delta u+\lambda u=0$, is $\mathcal H^{n-1}(Z(u))\le C(M,g)\sqrt\lambda$ (P132-Q3)? On surfaces (P034-Q6, P067-Q13) this reads $\operatorname{Length}(Z)\le C\sqrt\lambda$, which is equivalent to the mean doubling exponent at wavelength scale satisfying $B_1(\lambda)=O_g(1)$ (NPS §7.3).
-- Status: STILL OPEN
+- Status: UNCLEAR (re-check of 2026-12-21; was STILL OPEN)
+- Claimed solution (why UNCLEAR): three AI-generated preprints released 2026-10-06 with an AI developer as the only (organizational) author: "Sharp nodal length on smooth surfaces" (DOI 10.83295/hjra-nn68, Theorem 1.1: $\mathcal H^1(Z_u)\le C(M,g)\sqrt\lambda$ on every closed smooth surface); "Smooth counterexamples to Yau's nodal upper bound in dimensions three and four" (DOI 10.83295/duty-da3s: metrics on $S^3$ near the round one and on $S^2\times T^2$ with unbounded ratio); "Power-law violations of Yau's nodal upper bound" (DOI 10.83295/pfjx-26d3: $S^4\times S^1$, $\lambda^{1/2+\varepsilon_0}$; products give all $n\ge5$). Unrefereed; formalizations reported; no specialist check reported as of 2026-12-20. A December 2026 AI-generated preprint claims the surface case with boundary. Not counted under the policy for AI-generated claims.
 - Evidence: The lower bound $c\sqrt\lambda$ holds for smooth metrics (Logunov, Ann. Math. 187 (2018) 241–262). Upper bounds:
   - general $n$: $C\lambda^{\alpha(n)}$ with an unspecified $\alpha(n)>1/2$ (Logunov, Ann. Math. 187 (2018) 221–239);
   - surfaces: $C\lambda^{3/4-\beta}$ with small $\beta>0$ (Logunov–Malinnikova, arXiv:1605.02595, Oper. Theory Adv. Appl. 261 (2018)), improving the classical $C\lambda^{3/4}$ (Donnelly–Fefferman 1990, Dong 1992);
   - real-analytic metrics: sharp (Donnelly–Fefferman, Invent. Math. 93 (1988)).
   
   Sharp upper bounds are known only for Dirichlet eigenfunctions of flat domains: $C^1$ and small-constant Lipschitz domains (LMNN, GAFA 31 (2021) = P132), quasiconvex Lipschitz domains (Zhu–Zhuge, Adv. Math. 2026, DOI 10.1016/j.aim.2026.111150) and polytopes (Cai–Zhuge, arXiv:2403.00279). For Gevrey and Denjoy–Carleman metrics only $C\lambda^{p_s/2}$ with $p_s\in(1,s)$ is known (Hezari, CMP 2023, DOI 10.1007/s00220-023-04853-z; Linfeng Li, arXiv:2611.37097, Nov 2026). Roy-Fortin (Anal. PDE 8 (2015), arXiv:1408.7101) proved the two-sided comparison between nodal length and mean growth exponent on surfaces, which justifies the P034-Q6 reformulation. The Steklov analogue on surfaces was recently claimed (Xie–Zhang, arXiv:2610.28391, Oct 2026), but it is a different problem.
-- Most recent confirmation of openness: Zhehui Wang, arXiv:2609.11444 v2 (Sep 2026): "The upper bound direction of Yau's conjecture remains open". Kenig–Zhao, La Matematica (Apr 2026), DOI 10.1007/s44007-026-00218-9: "Lower bound: c₁√λ, upper bound: λ^c (Logunov)".
+- Most recent confirmation of openness (before the claims of Oct 2026): Zhehui Wang, arXiv:2609.11444 v2 (Sep 2026): "The upper bound direction of Yau's conjecture remains open". Kenig–Zhao, La Matematica (Apr 2026), DOI 10.1007/s44007-026-00218-9: "Lower bound: c₁√λ, upper bound: λ^c (Logunov)".
 - Best known results now: $C\lambda^{\alpha(n)}$ in general; $C\lambda^{3/4-\beta}$ on surfaces; sharp $C\sqrt\lambda$ for real-analytic metrics and for Dirichlet eigenfunctions in $C^1$, quasiconvex or polytope domains.
 - Searches done: zbMATH "Yau conjecture nodal set" 12; arXiv `all:"Yau" AND all:"nodal" AND all:"upper bound"` 5 (newest is Xie–Zhang, Steklov); citing works of P034 (55), P067 (38), P132 (36); OpenAlex search "nodal sets Laplace eigenfunctions Gevrey class metrics upper bound" (top 4 read). Dec 6, 2026.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=a famous problem that needs uniform control of the doubling index at wavelength scale for smooth metrics;
@@ -3932,7 +3934,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 114 catalogu
 - Statement: is \(\|T\|_{L^2(W)\to L^2(W)}\lesssim[W]_{\mathbf A_2}\) for the Hilbert transform (and other CZOs) and \(d\times d\) matrix weights \(W\), \(d\ge2\)?
 - Status: SOLVED (negative; the sharp exponent is \(3/2\)).
 - Evidence:
-  - Domelevo–Petermichl–Treil–Volberg, "The matrix \(A_2\) conjecture fails, i.e. \(3/2>1\)", arXiv:2402.06961 (Feb 2024; preprint, no journal reference found).
+  - Domelevo–Petermichl–Treil–Volberg, "The matrix \(A_2\) conjecture fails, i.e. \(3/2>1\)", arXiv:2402.06961; Invent. Math. (online 15 Dec 2026), DOI 10.1007/s00222-026-01466-w (Feb 2024; preprint, no journal reference found).
     - Theorem 1.1: there is \(c>0\) such that for all large \(Q\) there exist a \(2\times2\) real weight \(W\) with \([W]_{\mathbf A_2}\le Q\) and \(g\ne0\) with \(\|Hg\|_{L^2(W)}\ge cQ^{3/2}\|g\|_{L^2(W)}\).
     - Lower bounds are also proved for a sparse paraproduct, the Haar shift and the dyadic Hilbert transform.
     - This matches the upper bound \(Q^{3/2}\) of P114 for all CZOs.
@@ -3977,13 +3979,14 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 114 catalogu
 
 ### P114-Q3: does scalar sparse domination imply convex body domination?
 - Statement: if a linear operator \(T\) admits (pointwise or form) sparse domination in the scalar case, does its coordinatewise vector extension admit convex body domination \(Tf(x)\in C\sum_{Q\in\mathcal S}\langle\langle f\rangle\rangle_Q1_Q(x)\), or the corresponding convex-body sparse form?
-- Status: PARTIALLY SOLVED (form version proved in an unrefereed 2026 preprint; pointwise version and optimal constants open).
+- Status: UNCLEAR (re-check of 2026-12-21; was PARTIALLY SOLVED): form and pointwise versions, with sharp dependence on the vector dimension, claimed in v2 of an AI-assisted unrefereed preprint; refereed: Hytönen 2024 (localized hypotheses, dimensional loss).
+- Claimed solution (why UNCLEAR): Laukkarinen–Lorist, arXiv:2608.24802 v2 (10 Dec 2026). Theorem A(i): form implication with constant ≲ n·η^{-1}C_Sp; Theorem A(ii) (new in v2): for s = 1 and the form ∫Tf·g, (r,1)-sparse form domination, in particular scalar pointwise sparse domination, implies pointwise convex body domination with constant ≲ n^{max(1/r,1/2)}η^{-1}C_Sp; Remark 4.6: both sharp (complexity-two cancellative shift, d = 1). AI-use disclosure (proof strategies prototyped with an AI tool; a rough version of the proof of Theorem 3.5 found with it; final proof by the authors).
 - Evidence:
   - Laukkarinen–Lorist, "Sparse domination implies convex body domination", arXiv:2608.24802 (Aug 2026; an unrefereed 2026 preprint).
     - Theorem A: for \(1\le r,s<\infty\) with \(1/r+1/s>1\), an \((r,s)\)-sparse form bound for \(T\) with constant \(C_{\mathrm{Sp}}\) implies an \((r,s)\)-convex-body sparse form bound for the \(\mathbb C^n\)-valued extension, with constant \(\lesssim n^{1+1/r+1/s}\eta^{-1}C_{\mathrm{Sp}}\) and a \(1/(2\cdot3^d)\)-sparse family (\(d\) is the ambient dimension, \(\eta\) the sparseness of the scalar bound). Dyadic versions are Theorems 2.6 and 2.8.
     - Quote: "It was conjectured in [35] that sparse domination implies convex body domination. A partial result was achieved in [18, Corollary 5.4] … In this paper we provide a proof of the full general statement." Here [35] is P114.
   - Hytönen, "Some remarks on convex body domination", J. Math. Anal. Appl. 529 (2024) 127565, doi 10.1016/j.jmaa.2023.127565, arXiv:2301.00617: localized sparse estimates imply convex body domination (Corollary 5.4), with an \(n^{3/2}\)-type loss.
-- Most recent confirmation of openness: Laukkarinen–Lorist treat the form version as the conjecture; a pointwise-to-pointwise statement is not claimed.
+- Most recent confirmation of openness: superseded by the v2 claim; v1 (Aug 2026) treated the form version as the conjecture and did not claim a pointwise-to-pointwise statement.
 - Best known results now:
   - Form version: constant \(n^{1+1/r+1/s}\), which is \(n^3\) for \((1,1)\) forms.
   - Pointwise version: only under Hytönen's localized hypotheses.
@@ -4697,7 +4700,8 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 114 catalogu
 
 ### P140-Q1: the Blaschke–Lebesgue problem in dimensions n ≥ 3
 - Statement: For n ≥ 3, determine the minimum volume of a convex body of constant width w in R^n and the minimizers. For n = 3 this is Meissner's conjecture, that the minimizers are the Meissner bodies with volume (2/3 − (√3/4)·arccos(1/3))·π·w³ ≈ 0.419860·w³.
-- Status: STILL OPEN
+- Status: UNCLEAR (re-check of 2026-12-21; was STILL OPEN): n = 3 claimed, n ≥ 4 open
+- Claimed solution for n = 3 (why UNCLEAR): M. Liu, "The minimum volume of a body of constant width in three dimensions", Zenodo preprint, DOI 10.5281/zenodo.25122121 (2026-12-12; also Hexagon 2612.01390v1), Theorem 1.1: Vol(K) ≥ (π/12)(8 − 3√3·arccos(1/3))·w³, equality exactly for the Meissner bodies. The record declares mixed human-written and AI-generated text; unrefereed; not independently checked. Further AI-generated items (Nov–Dec 2026): local minimality of Meissner bodies; the minimizer among tetrahedrally symmetric bodies; non-sharp n = 4 bounds. Not counted under the policy for AI-assisted claims.
 - Evidence:
   - Lower bounds in R³:
     - Nishioka, arXiv:2606.01754 (Jun 2026): 4π/33 ≈ 0.380799·w³.
