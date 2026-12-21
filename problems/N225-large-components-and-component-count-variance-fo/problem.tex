@@ -35,7 +35,10 @@
 \textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial (Q2). For the random plane wave
 at the nodal level, $\operatorname{Var}N(R;F)\le C_\gamma R^{10/3+\gamma}$ for every $\gamma>0$, improving $R^{7/2}$. This
-comes from concentration at speed $\exp(-c_\gamma\varepsilon^{3+\gamma}R)$, improving $\varepsilon^{16}$. For short-range
+comes from concentration at speed $\exp(-c_\gamma\varepsilon^{3+\gamma}R)$, improving $\varepsilon^{16}$. At every level $\ell$,
+the level-set and excursion-set counts of the random plane wave have variance at most $C_\gamma R^{10/3+\gamma}$, improving
+$R^{7/2}$, so that with the $R^3$ lower bound of Beliaev--McAuley--Muirhead the exponent lies between $3$ and $10/3$ at most
+levels; the level-set count has a lower tail at speed $R$. For short-range
 white-noise fields $q*W$ in every dimension $d\ge2$ (kernel and three derivatives decaying like $|x|^{-\beta}$, $\beta>d$),
 with no condition on $\int q$, the number of level-set or excursion-set components in a cube of side $2R$ has variance at least
 $cR^d$ at every level, so the limiting variance of Beliaev--McAuley--Muirhead is positive (new for $\int q=0$ as far as we can
@@ -197,11 +200,94 @@ prototype for the Gaussian free field. The stratified Morse lemmas are from \cit
 plane-wave bump, the tangency count and the accounting inequality for boxes.
 \end{itemize}
 
+\begin{quote}
+\textbf{Partial result (Q2, random plane wave, every level).}
+
+Let $F$ be the random plane wave as in (1)--(2), and let $\ell\in\R$. Let $N_\ell(R)$ be the number of components of
+$\{F=\ell\}$ contained in $D(R)$, and let $N^>_\ell(R)$ (\emph{islands}) and $N^<_\ell(R)$ (\emph{pits}) be the numbers of
+bounded components $U$ of $\{F>\ell\}$ and of $\{F<\ell\}$, respectively, with $\bar U\subset D(R)$. Since $-F$ is again a
+random plane wave, the islands at level $\ell$ have the law of the pits at level $-\ell$. Medians are denoted by $m_R$,
+$m^>_R$, $m^<_R$.
+\begin{itemize}
+\item[(5)] \emph{Pits.} Let $\ell\ge0$. For every $\gamma>0$ there are $c,C>0$ such that for all $R\ge1$ and
+$\varepsilon\in(0,1)$
+\[
+\P\bigl(|N^<_\ell(R)-m^<_R|>\varepsilon R^2\bigr)\le C\exp\bigl(-c\,\varepsilon^{3+\gamma}R\bigr),\qquad
+\operatorname{Var}N^<_\ell(R)\le CR^{10/3+\gamma}.
+\]
+Equivalently, for $\ell\le0$ the same holds for the islands, i.e.\ for the components of the excursion set $\{F\ge\ell\}$.
+The same holds in the dilates $RD$ of a bounded convex open set $D\ni0$, for instance a rectangle.
+\item[(6)] \emph{Variance at every level.} For every $\ell\in\R$ and $\gamma>0$ there is $C$ such that
+$\operatorname{Var}N_\ell(R)+\operatorname{Var}N^>_\ell(R)+\operatorname{Var}N^<_\ell(R)\le CR^{10/3+\gamma}$ for all
+$R\ge1$. The same bound holds for the level-set and excursion-set counts $N_{\mathrm{LS}}(RD,\ell)$ and
+$N_{\mathrm{ES}}(RD,\ell)$ of \cite{BMM22,BMM25} in the dilates of an open rectangle $D$ centred at $0$. With \cite{BMM22},
+for $R\ge R_0$,
+\[
+cR^3\le\operatorname{Var}N_{\mathrm{ES}}(RD,\ell)\le C_\gamma R^{10/3+\gamma}\quad(\ell\in(-\infty,0)\cup(0,0.87)\cup[1,\infty)),
+\]
+and the same for $N_{\mathrm{LS}}(RD,\ell)$ when $|\ell|\ge1$.
+\item[(7)] \emph{Lower tail at speed $R$.} Let $\ell\ge0$. There are $c,C>0$ such that for all $R\ge1$ and
+$\varepsilon\in(0,1)$
+\[
+\P\bigl(N_\ell(R)<m_R-\varepsilon R^2\bigr)+\P\bigl(N^>_\ell(R)<m^>_R-\varepsilon R^2\bigr)\le
+C\exp\bigl(-c\,\varepsilon^8R/\log^4(e/\varepsilon)\bigr),
+\]
+and, by $F\mapsto-F$, the same holds for $N_\ell$ and $N^<_\ell$ when $\ell\le0$.
+\end{itemize}
+The upper tail of $N_\ell(R)$ at speed $R$ for $\ell\ne0$ remains open, and the cell-by-cell bounds behind (1) fail on the
+side of the islands. For $\ell>0$, $c=\ell/J_0(j_{1,2})$ and every $n\ge20$, the function
+$u_n(x)=cJ_0(|x|)+\frac c{10}J_n(|x|)\cos n\theta$ lies in the Cameron--Martin space of $F$ and satisfies $\sup|u_n|\le1.1c$,
+while at least $n/17-2$ components of $\{u_n=\ell\}$ (tiny loops around local maxima just above $\ell$) lie in a disc of
+radius $2$ on whose surrounding annulus $|u_n-\ell|$ reaches $0.6c$.
+\end{quote}
+
+\noindent\emph{Proof in brief of (5)--(7).}
+\begin{itemize}
+\item \emph{(5).} The proof of (1) goes through for pits. If $\ell\ge0$ and $\Delta u+u=0$, every bounded component $V$ of
+$\{u<\ell\}$ has area at least $\pi j_{0,1}^2$: the function $w=\ell-u$ is positive in $V$, vanishes on $\partial V$ and
+satisfies $-\Delta w=w-\ell\le w$, so the first Dirichlet eigenvalue of $V$ is at most $1$, and Faber--Krahn applies. This
+replaces the area bound for nodal domains, and the stability lemma of (1) holds on the side of the pits. No such area bound
+exists for islands.
+\item \emph{(6).} Let $E_R=\{F\ge\ell\}\cap\overline{D(R)}$, and let $P_R$ be the number of components of $E_R$ that meet
+$\partial D(R)$. The holes of the components of $E_R$ are exactly the pits, so $N^>_\ell-N^<_\ell=\chi(E_R)-P_R$. A Morse
+formula writes $\chi(E_R)=\chi_{\mathrm{int}}+\chi_\partial$, where $\chi_{\mathrm{int}}$ is the signed count of the critical
+points of $F$ in $D(R)$ with values above $\ell$ and $\chi_\partial$ is a boundary term. A two-point Kac--Rice bound gives
+$\operatorname{Var}\chi_{\mathrm{int}}\le CR^3$. The term linear in the covariance is $O(R)$, because the spectral measure
+lives on the unit circle, where $|\widehat{\mathbf 1}_{D(R)}|^2=4\pi^2R^2J_1(R)^2$; near the diagonal only the finiteness of
+the second moment of the number of critical points in a unit square is used. Jensen's formula along the boundary circle
+gives $\E\chi_\partial^2+\E P_R^2\le CR^2$. Since $N_\ell=N^<_\ell+N^>_\ell$ almost surely, (5) for the pits gives (6); the
+exponent $10/3$ comes from the pits alone.
+\item \emph{(7).} A height-weighted island count (weight $0$ for islands whose maximum lies less than $\varepsilon/16$ above
+$\ell$, weight $1$ above $\varepsilon/8$, linear in between) concentrates in both directions at speed $R$ by the method of (1).
+An island of height $t$ contains a disc of radius of order $t^{1/2}$, which bounds the multiplicity, and the Lipschitz weight
+absorbs small height shifts. Shallow islands only add to $N^>_\ell$, which gives the lower tails.
+\end{itemize}
+Our blind reconstruction proved (5) and (7) from the statements alone, (7) by its own route (deep islands through an
+inscribed disc, shallow islands through a Kac--Rice count of critical values just above $\ell$). For (6) it was given the
+statements of the lemmas above and proved them by its own arguments (Alexander duality, Hopf's Umlaufsatz with the argument
+principle, and the same spectral cancellation).
+
+\noindent\emph{Novelty and credit for (5)--(7).}
+\begin{itemize}
+\item We found no concentration at speed $R$, and no variance bound below $R^{7/2}$ \cite[Corollary~2]{BMM25}, for any
+component count of the random plane wave at a level $\ell\ne0$. \cite[Theorem~1.6]{Pri26} concerns the nodal count only,
+and \cite{BMM25} note that its proof does not extend to other levels. So (5)--(7) are new as far as we can tell.
+\item For squares, the bound $\operatorname{Var}\chi_{\mathrm{int}}\lesssim R^3$ is in print: Di Bernardino--Shevchenko--Todino
+\cite{DST} compute the limit of $(2N)^{-3}\operatorname{Var}$ of this signed count on $[-N,N]^2$ at every level; the limit is
+positive for $u\notin\{0,\pm1\}$, where they also prove a central limit theorem. Our bound for discs is an independent proof.
+New as far as we can tell are the transfer of the bound from the pits to all level curves through the identity
+(components) $-$ (holes) $=\chi$, the decomposition into pits and islands with one-sided stability and the area bound for
+pits, and the height-weighted island count.
+\item The architecture of (5) and (7) is that of (1): the stability and concentration of Nazarov--Sodin \cite{NS09} in the
+planar framework of Priya \cite{Pri26}.
+\end{itemize}
+
 \noindent\emph{What remains.}
 \begin{itemize}
-\item For the random plane wave, the order of $\operatorname{Var}N(R;F)$: super-volume order $R^3$ is expected at most
-levels, and the nodal level is unclear.
-\item For the random plane wave at the levels $\ell\ne0$, \cite{BMM25} remains the best upper bound.
+\item For the random plane wave, the order of $\operatorname{Var}N(R;F)$: at the levels covered by \cite{BMM22} it lies
+between $R^3$ and $R^{10/3+\gamma}$ by (6), where the exponent $10/3$ comes only from the pits; the nodal level is unclear.
+\item For the random plane wave at the levels $\ell\ne0$, the upper tail of $N_\ell(R)$ at speed $R$; by the example after
+(7), the cell-by-cell bounds behind (1) cannot give it.
 \item For white-noise fields $q*W$, volume-order variance when the kernel decays more slowly ($\beta\le d$), where the
 covariance need not be integrable.
 \item Q5.
@@ -210,7 +296,8 @@ covariance need not be integrable.
 The proofs in this section were generated using Grok Bot using Grok Build.
 
 \noindent Audit record: items (1)--(2): \texttt{targets/plane-wave-variance/AUDIT.md}; items (3)--(4):
-\texttt{targets/whitenoise-variance-lower/AUDIT.md} (hostile audits and blind reconstructions, December 2026).
+\texttt{targets/whitenoise-variance-lower/AUDIT.md}; items (5)--(7): \texttt{targets/plane-wave-level/AUDIT.md} (hostile
+audits and blind reconstructions, December 2026).
 
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
 \bibitem{Sod16} M.~Sodin, \emph{Lectures on random nodal portraits}, in: Probability and Statistical Physics in St.~Petersburg, Proc.\ Sympos.\ Pure Math.\ \textbf{91}, Amer.\ Math.\ Soc., Providence, RI, 2016, 395--422.
@@ -225,6 +312,9 @@ The proofs in this section were generated using Grok Bot using Grok Build.
 \bibitem{MM25} M.~McAuley, S.~Muirhead, \emph{Limit theorems for the number of sign and level-set clusters of the Gaussian free field}, arXiv:2501.14707.
 \bibitem{NS20} F.~Nazarov, M.~Sodin, \emph{Fluctuations in the number of nodal domains}, J.\ Math.\ Phys.\ \textbf{61} (2020), no.~12, 123302.
 \bibitem{Pri26} L.~Priya M.E., \emph{Concentration for the nodal component count of Gaussian Laplace eigenfunctions}, Ann.\ Inst.\ Henri Poincar\'e Probab.\ Stat.\ \textbf{62} (2026), no.~3, 1926--1968. DOI~10.1214/25-AIHP1574; arXiv:2012.10302.
+\bibitem{DST} E.~Di Bernardino, R.~Shevchenko, A.~P.~Todino, \emph{On the Euler--Poincar\'e characteristic of the planar
+Berry's random wave: fluctuations and a perturbation study}, ALEA Lat.\ Am.\ J.\ Probab.\ Math.\ Stat.\ \textbf{23} (2026);
+arXiv:2406.01725.
 \bibitem{NS09} F.~Nazarov, M.~Sodin, \emph{On the number of nodal domains of random spherical harmonics}, Amer.\ J.\ Math.\ \textbf{131} (2009), no.~5, 1337--1357.
 \end{thebibliography}
 \end{document}

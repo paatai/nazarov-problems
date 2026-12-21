@@ -169,7 +169,9 @@ Status at 2026-12-21 02:58 PT:
       (md5 6cb40f6d…): L1 (Theorem A), L3 (Theorem D, with a better power ε⁶) and L5 (Proposition O) VALID; L6 NEW; L2 (Theorem C)
       and the C′ part of L4 NOT RECONSTRUCTED (its multiplicity route for islands at ℓ > 0 fails by L5); nothing INVALID. Level 2
       (`blind_statements_A2.md`: Lemmas E, MF, K, ∂, the assembly and the rectangle version, statements only) sent to the same blind
-      06:39 PT. Version 2 CONFIRMED by the auditor at 06:42 PT (md5 bb21a95c…, §9); the verdict waits only for blind level 2;
+      06:39 PT. Version 2 CONFIRMED by the auditor at 06:42 PT (md5 bb21a95c…, §9). Blind level 2 FINAL 07:12 PT (md5 5fc59769…,
+      638 lines): E, MF, K, ∂, assembly, rectangles VALID with its own proofs; L2 and L4 VALID. VERIFIED 07:22 PT → N225 sheet items
+      (5) (Theorem A), (6) (Theorem C, Corollaries A′, C′), (7) (Theorem D), Proposition O as a remark; target closed;
     - rank 5, N095(a): upper tail at speed R and large components at speed R² for analytic q*W (q holomorphic in a tube,
       decay β > 2) (bc-0b578ce3, `targets/analytic-upper-tail/`, launched 2026-12-21 03:13 PT): constructor A DONE 03:55 PT, all
       [proved] — Theorems AU (speed R), AL (large components, speed R²), Corollary AC (two-sided, speed R) for the class 𝒜

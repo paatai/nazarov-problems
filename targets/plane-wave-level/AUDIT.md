@@ -161,3 +161,61 @@ the identity of §6.5 and the rectangle changes of Remark C.2. It was sent to th
 - The weakening in R4 is carried to its restatements in §1, §7.1 and §9, and the changelog is accurate.
 - Ledger items #1, #7, #13, #17, #18 and #20 move from VALID WITH FIXES to VALID, and no fix remains open.
 - The coordinator verdict waits only for blind level 2.
+
+## Blind reconstruction A, level 2 (bc-4ac6b6fb; final 2026-12-21 07:12 PT)
+`blind_reconstruction_A2.md` (md5 5fc59769…, 638 lines) and, in `code_blind_A/`, k_spectral_l2.py and mf_identity_l2.py with
+outputs (evidence only). The level-1 file is unchanged (md5 6cb40f6d…). From `blind_statements_A2.md` (statements without proofs
+of Lemmas E, MF, K, ∂, the assembly and the rectangle version).
+
+**Reading record:** the brief, its level-1 file, `targets/plane-wave-variance/constructor_A.md` (the verified nodal proof), and
+literature in /tmp (BMM22, Gass–Stecconi, Di Bernardino–Shevchenko–Todino). No other file of this folder was opened.
+
+**Verdicts:** E, MF, K, ∂, the assembly and the rectangle version: VALID, each with its own proof. **L2: VALID (level 2). L4: VALID
+(level 2).**
+- E: holes of components of E_R correspond to the pits, and χ(Q) = 1 − h(Q) by Alexander duality; no use of Helmholtz.
+- MF: Hopf's Umlaufsatz plus the argument principle on ∂E_R; genericity by Bulinskaya; no stratified Morse theorem cited.
+- K: two-point Kac–Rice with signed marks; near the diagonal, finite second moments of critical-point counts (BMM22 / Muirhead,
+  hypotheses checked). The linear term cancels spectrally: ∫∫ r_ab = ∫_{S¹} c_ab |1̂_{D(R)}|², with |1̂_{D(R)}|² = 4π²R²J_1(R)² on
+  S¹, so it is O(R); the quadratic term is O(R³). DST's CLT (V(u) > 0 for u ∉ {0, ±1}) used only as a cross-check: R³ is sharp on
+  squares.
+- ∂: Rolle (P_R ≤ 1 + N_∂/2, |χ_∂| ≤ N_∂) and local Jensen in the complexified angle; R ≥ 4.
+- Rectangles: the vertex term lies in {0,…,4}; ∫_{S¹}|1̂_{RD}|² ≤ CR; Jensen on the sides.
+
+**Numerics:** the spectral identity of K matches to all printed digits; E and MF hold exactly in 18/18 cases (exact Helmholtz sums
+on D(4) and D(8) at ℓ = 0.5, 1.2, −0.7).
+
+**Weak points it lists:**
+- the marked two-point Kac–Rice formula with a discontinuous mark, by its own dominated-convergence argument (the only step not
+  checked line by line in a source);
+- the near-diagonal input from BMM22 / Muirhead (hypotheses checked, proofs not);
+- C² regularity of the two-point function, routine but not written out;
+- L4's transfer of L1 to rectangles, and the BMM22 lower bound, cited;
+- MF is its own computation;
+- constants not tracked.
+
+## Coordinator verdict (2026-12-21 07:22 PT)
+**VERIFIED: Theorem A (pits at ℓ ≥ 0, equivalently excursion components at ℓ ≤ 0: concentration at speed R with ε^{3+γ}, and
+Var ≤ C_γR^{10/3+γ}), Corollary A′, Theorem C (Var N_ℓ + Var N^>_ℓ + Var N^<_ℓ ≤ C_γR^{10/3+γ} at every level), Corollary C′
+(rectangles, N_ES and N_LS; with BMM22, cR³ ≤ Var ≤ C_γR^{10/3+γ} at BMM22's levels), Theorem D (lower tail of N_ℓ and N^>_ℓ at speed
+R, exponent 8) and Proposition O (the obstruction).**
+
+**Both checks pass:**
+- Hostile audit: no fatal error and no mathematical must-fix; F1 (DST attribution) and R1–R5 applied in version 2, CONFIRMED by
+  the auditor at 06:42 PT.
+- Blind level 1: L1 (Theorem A), L3 (Theorem D, by its own route), L5 (Proposition O) VALID; L4 VALID for N_ES at ℓ < 0; L6 NEW AS
+  FAR AS WE CAN TELL.
+- Blind level 2: L2 (Theorem C) and L4 (Corollary C′) VALID, every lemma with its own proof.
+- Novelty: the constructor, the audit (forward citations of BMM22, BMM25, Priya, Muirhead 2020 and BMM24, and keyword searches)
+  and the blind agree on NEW AS FAR AS WE CAN TELL for Theorems A, C, D and Corollaries A′, C′. Lemma K for squares is in print
+  (DST); the file's Lemma K is an independent proof for discs.
+
+**Records:** N225 sheet items (5) (Theorem A), (6) (Theorem C with Corollaries A′ and C′) and (7) (Theorem D), with Proposition O
+as a remark after the items. Also the header, a proof in brief, novelty and credit (DST for squares; the NS09 / Priya
+architecture), "What remains", the audit line and the bibliography, and `problems.yaml`.
+
+**Not recorded:**
+- Proposition R: audited, but not in the blind brief.
+- Theorem B: conditional on Lemma M_ℓ.
+- The blind's better lower-tail exponent ε⁶/log^{7/2}(e/ε): it passed only the blind check.
+
+Target closed.

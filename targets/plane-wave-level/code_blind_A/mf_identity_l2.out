@@ -1,0 +1,19 @@
+seed R ell | chi chi_int chi_bd | MF ok | N> N< P_R | E ok | #crit
+1 4.0 +0.5 | 3 1 2 | True | 0 0 3 | True | 6
+1 4.0 +1.2 | 1 1 0 | True | 0 0 1 | True | 6
+1 4.0 -0.7 | 1 -1 2 | True | 0 0 1 | True | 6
+2 4.0 +0.5 | 3 -1 4 | True | 0 0 3 | True | 6
+2 4.0 +1.2 | 0 0 0 | True | 0 0 0 | True | 6
+2 4.0 -0.7 | 1 -3 4 | True | 0 0 1 | True | 6
+3 4.0 +0.5 | 3 1 2 | True | 0 0 3 | True | 6
+3 4.0 +1.2 | 3 1 2 | True | 0 0 3 | True | 6
+3 4.0 -0.7 | 0 -1 1 | True | 0 1 1 | True | 6
+4 8.0 +0.5 | 6 4 2 | True | 1 0 5 | True | 30
+4 8.0 +1.2 | 7 6 1 | True | 3 0 4 | True | 30
+4 8.0 -0.7 | -1 -4 3 | True | 0 2 1 | True | 30
+5 8.0 +0.5 | 6 5 1 | True | 3 0 3 | True | 24
+5 8.0 +1.2 | 4 3 1 | True | 2 0 2 | True | 24
+5 8.0 -0.7 | 0 -4 4 | True | 0 1 1 | True | 24
+6 8.0 +0.5 | 7 3 4 | True | 2 0 5 | True | 21
+6 8.0 +1.2 | 6 3 3 | True | 3 0 3 | True | 21
+6 8.0 -0.7 | -1 -5 4 | True | 0 2 1 | True | 21
