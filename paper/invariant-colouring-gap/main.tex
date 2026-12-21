@@ -1,0 +1,631 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Invariant random colourings of Cayley graphs can need arbitrarily many colours},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\chinv}{\chi_{\mathrm{inv}}}
+\newcommand{\tv}{\mathsf{t}}
+\newcommand{\fv}{\mathsf{f}}
+\newcommand{\bv}{\mathsf{b}}
+\newcommand{\Tc}{\mathsf{T}}
+\newcommand{\Fc}{\mathsf{F}}
+\newcommand{\Bc}{\mathsf{B}}
+\DeclareMathOperator{\Cay}{Cay}
+\DeclareMathOperator{\Aut}{Aut}
+
+\begin{document}
+
+\title[Invariant random colourings of Cayley graphs]{Invariant random colourings of Cayley graphs\\ can need arbitrarily many colours}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 05C15; Secondary 05C25, 05C63, 20F65, 37A15, 37B20, 43A07, 60C05}
+\keywords{Cayley graph, chromatic number, invariant random colouring, free group, amenable group, measurable recurrence, chromatic recurrence, periodic colouring}
+
+\begin{abstract}
+Lyons and Schramm asked whether every Cayley graph with chromatic number $\chi$ has a random proper $\chi$-colouring whose law is invariant under left multiplication. The answer is yes for amenable groups. A first negative answer, for one group with torsion, with $\chi=3$ and four colours needed, was given in a recent unrefereed preprint of Ferudun. We show that on the free group of rank two the chromatic number gives no upper bound: for all integers $3\le k\le K$ there is a finite generating set whose Cayley graph has chromatic number $k$, while $K$ is the least number of colours of an invariant random proper colouring. Together with the pair $(2,2)$ these are all pairs that occur. The same holds for every finitely generated group that maps onto the free group of rank two. For finitely generated groups that are amenable or contain a non-abelian free subgroup, the two numbers agree for all finite generating sets if and only if the group is amenable. The free group of rank two also has an infinite generating set whose Cayley graph has chromatic number $3$ and which is a set of measurable recurrence. So this graph has no invariant random proper colouring with countably many colours, and this answers a question of Bergelson and McCutcheon on measurable and chromatic recurrence. We also obtain negative answers to a question of Aldous and Lyons on invariant colourings with $c\ge3$ colours and to a problem of Abrishami, Esperet, Giocanti, Hamann, Knappe and M\"oller on periodic colourings, and we show that every finitely generated non-amenable group acts freely, with finitely many orbits, on a connected locally finite graph with chromatic number $3$ that has no invariant random proper $3$-colouring.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The question}
+Let $\Gamma$ be a group and let $S\subset\Gamma\setminus\{1\}$ be symmetric, $S=S^{-1}$. The Cayley graph $\Cay(\Gamma,S)$ has the vertex set $\Gamma$ and the edges $\{g,gs\}$, $g\in\Gamma$, $s\in S$. The group $\Gamma$ acts on it by left multiplication. A colouring of the vertices of a graph is \emph{proper} if the endpoints of every edge have different colours. An \emph{invariant random proper $K$-colouring} of $\Cay(\Gamma,S)$ is a random proper colouring $f\colon\Gamma\to\{1,\dots,K\}$ whose law is invariant under left multiplication, that is, $g\mapsto f(\gamma^{-1}g)$ has the same law as $f$ for every $\gamma\in\Gamma$. No ergodicity, mixing or factor property is required. In 1997 Lyons and Schramm asked the following question (unpublished; we quote \cite[Section~5]{LN}).
+\begin{quote}
+If $G$ is a Cayley graph of chromatic number $\chi$, then is there a random invariant $\chi$-coloring? It is easy to show a positive answer when $G$ is amenable.
+\end{quote}
+The question is also Question~31 of Ab\'ert's list \cite{Ab} and Problem~6.66 of the survey of Kechris and Marks \cite{KM}.
+
+We write $\chi(\Gamma,S)$ for the chromatic number of $\Cay(\Gamma,S)$. The \emph{invariant chromatic number} $\chinv(\Gamma,S)$ is the least $K$ such that $\Cay(\Gamma,S)$ has an invariant random proper $K$-colouring. Clearly $\chi\le\chinv$, and the question is whether $\chinv(\Gamma,S)=\chi(\Gamma,S)$ for every finitely generated group $\Gamma$ and every finite symmetric generating set $S$. Equality holds if $\Gamma$ is amenable, because the proper $\chi$-colourings form a non-empty compact space on which $\Gamma$ acts by homeomorphisms, and it holds if $\chi=2$, because a connected graph has at most two proper colourings with the colours $1$ and $2$. In general $\chinv(\Gamma,S)\le|S|+1$ by an argument of Schramm (see \cite[Section~5]{LN} and \cite[Section~10]{AL}), and $\chinv(\Gamma,S)\le|S|$ for infinite $\Gamma$ by a theorem of Conley, Kechris and Tucker-Drob \cite{CKT}; see \cite{CMT} and \cite[Section~6.7]{KM} for stronger statements.
+
+In October 2026 Ferudun \cite{Fer} gave, in an unrefereed preprint, the first negative answer. His group is $(C_5*(C_2\times C_2))\times C_2$, with a central involution $t$ and a set $S$ of seven generators, for which $\chi=3$ and $\chinv=4$. The proof compares the frequency of the event $f(g)=f(gt)$ on two kinds of finite pieces of the graph: in a proper $3$-colouring at least four of five pairs $\{g,gt\}$ are monochromatic on the pieces of the first kind, and at most one of four on the pieces of the second kind. A proper $3$-colouring of the whole graph is constructed along the tree of cosets of the two free factors.
+
+\subsection{Results}
+Let $F_2$ be the free group with basis $a,b$. Our main result says that on $F_2$ the numbers $\chi$ and $\chinv$ satisfy only the obvious relations.
+
+\begin{theorem}[all pairs on the free group]\label{thm:pairs}
+For all integers $3\le k\le K$ there is a finite symmetric generating set $S\not\ni1$ of $F_2$ with
+\[
+\chi(F_2,S)=k\qquad\text{and}\qquad\chinv(F_2,S)=K .
+\]
+The pairs $(\chi(F_2,S),\chinv(F_2,S))$, where $S\not\ni1$ runs over the finite symmetric generating sets of $F_2$, are exactly $(2,2)$ and all $(k,K)$ with $3\le k\le K$.
+\end{theorem}
+
+The generating sets are explicit, see \eqref{eq:SkK}. Aldous and Lyons \cite[Question~10.5]{AL} asked, for a quasi-transitive infinite graph $G$ and a number $c\ge\chi(G)$, whether there is an $\Aut(G)$-invariant probability measure on the proper $c$-colourings of $G$. Left multiplications are automorphisms of a Cayley graph. So Theorem~\ref{thm:pairs} for the pair $(3,c+1)$ has the following consequence.
+
+\begin{corollary}\label{cor:AL}
+For every integer $c\ge3$ there is a Cayley graph $G$ of $F_2$ with $\chi(G)=3$ such that no probability measure on the proper $c$-colourings of $G$ is invariant under $\Aut(G)$, or even under left multiplication by $F_2$.
+\end{corollary}
+
+For $c=3$ a negative answer to the question of Aldous and Lyons already follows from \cite{Fer}. The case of planar graphs and $c=4$, which is singled out in \cite{AL}, is not covered by our examples (Section~\ref{s:open}). For Cayley graphs the question with invariance under $\Gamma$ and the question with invariance under $\Aut(G)$ are equivalent, by \cite[7.6]{CKT}; see \cite[Section~6.7]{KM}.
+
+\begin{theorem}[other groups]\label{thm:groups}
+Let $\Gamma$ be a finitely generated group.
+\begin{enumerate}
+\item[(a)] If there is a surjective homomorphism $\Gamma\to F_2$, then the pairs $(\chi(\Gamma,S),\chinv(\Gamma,S))$, where $S\not\ni1$ runs over the finite symmetric generating sets of $\Gamma$, are exactly $(2,2)$ and all $(k,K)$ with $3\le k\le K$.
+\item[(b)] Suppose that $\Gamma$ contains a non-abelian free subgroup, and let $U\not\ni1$ be a finite symmetric generating set of $\Gamma$. For every $K\ge3$ there is a finite symmetric set $S\supset U$, $1\notin S$, with $\chi(\Gamma,S)\le3\,\chi(\Gamma,U)$ and $\chinv(\Gamma,S)\ge K$.
+\item[(c)] Suppose that $\Gamma$ is amenable or contains a non-abelian free subgroup. Then $\Gamma$ is amenable if and only if $\chinv(\Gamma,S)=\chi(\Gamma,S)$ for every finite symmetric generating set $S\not\ni1$ of $\Gamma$.
+\end{enumerate}
+\end{theorem}
+
+Part (a) applies to $F_2\times\Z$, which is torsion-free, residually finite and one-ended, to every non-abelian right-angled Artin group and to the fundamental group of every closed orientable surface of genus at least two. Part (c) applies to every finitely generated linear group (Section~\ref{s:groups}).
+
+For infinite generating sets even countably many colours may not be enough.
+
+\begin{theorem}[an infinite generating set]\label{thm:infinite}
+There is an infinite symmetric generating set $S_\infty\not\ni1$ of $F_2$ with the following properties.
+\begin{enumerate}
+\item[(a)] For every measure preserving action of $F_2$ on a probability space $(X,\mu)$ and every measurable $A\subset X$ with $\mu(A)>0$ there is $s\in S_\infty$ with $\mu(A\cap sA)>0$.
+\item[(b)] $\Cay(F_2,S_\infty)$ has no invariant random proper colouring with countably many colours.
+\item[(c)] $\chi(F_2,S_\infty)=3$.
+\end{enumerate}
+\end{theorem}
+
+In the terminology of Bergelson and McCutcheon \cite{BM}, which is recalled in Section~\ref{s:recurrence}, (a) and (c) say that $S_\infty$ is a set of measurable recurrence, but not a set of chromatic recurrence. They asked \cite[Question~4.3~C]{BM} whether some countable semigroup contains such a set, and guessed that the answer is yes. In left amenable semigroups there is no such set \cite[Theorem~2.6(d)]{BM}.
+
+\begin{corollary}\label{cor:recurrence}
+Let $\Gamma$ be a countable group that contains a non-abelian free subgroup. Then $\Gamma$ contains a symmetric set $S\not\ni1$ of measurable recurrence with $\chi(\Gamma,S)=3$. The set $S$ is not a set of chromatic recurrence, and it is not a set of topological recurrence.
+\end{corollary}
+
+A colouring of a locally finite graph $G$ is \emph{periodic} if the group of all automorphisms of $G$ that preserve the colouring has finitely many orbits on the vertex set $V(G)$. Abrishami, Esperet, Giocanti, Hamann, Knappe and M\"oller \cite[Problem~4.9]{AEG} asked whether there is a function $\varphi$ such that every locally finite graph $G$ with a periodic proper colouring has a periodic proper colouring with $\varphi(\chi(G))$ colours. The answer is negative; already $\varphi(3)$ does not exist.
+
+\begin{theorem}[periodic colourings]\label{thm:periodic}
+For every $K\ge3$ there is a connected locally finite graph $G$ with $\chi(G)=3$ that has a periodic proper colouring, but for which every periodic proper colouring uses at least $K$ colours.
+\end{theorem}
+
+We do not know whether every finitely generated non-amenable group has a Cayley graph with $\chinv>\chi$. If one allows finitely many orbits instead of one, the answer is yes.
+
+\begin{theorem}[non-amenable groups, finitely many orbits]\label{thm:orbits}
+Let $\Gamma$ be a finitely generated non-amenable group. There are a connected locally finite graph $G$ with $\chi(G)=3$ and an action of $\Gamma$ on $G$ by automorphisms, free on $V(G)$ and with finitely many orbits on $V(G)$, such that no probability measure on the set of proper $3$-colourings of $G$ is $\Gamma$-invariant.
+\end{theorem}
+
+Section~\ref{s:examples} contains three smaller examples of a different kind: a set of $16$ generators of $F_2$ with $\chi=3$ and $\chinv=4$ (Theorem~\ref{thm:sixteen}), generators of $F_N\times\Z^n$, $N=(3^n-1)/2$, with $\chi=3$ and $\chinv=2^n$ (Theorem~\ref{thm:product}), and generators of the one-relator groups $\langle a,b\mid a^5=b^m\rangle$ with $\chi=3$ and $\chinv=5$ (Theorem~\ref{thm:torus}).
+
+\subsection{The idea}
+Let $\beta,v\in\Gamma$ and suppose that $S$ contains $\beta^jv$ for $1\le j\le m$. Then in every invariant random proper colouring with $c$ colours the event $f(g)=f(gv)$ has probability at most $c/(m+1)$ (Lemma~\ref{lem:forcing}). So for large $m$ the pair $\{g,gv\}$ behaves almost like an edge, although $v$ need not belong to $S$. In the proof of Theorem~\ref{thm:pairs} we take $v=a^\delta$, $2\le\delta\le K-1$, and $\beta=\beta_\delta=a^{-\delta^2}b^Ka^{\delta^2}$. Together with the edges given by $a$ this forces the $K$ points $1,a,\dots,a^{K-1}$ to have $K$ different colours with positive probability. A single colouring is not subject to this restriction. It can be built along the tree formed by the cosets of $\langle a\rangle$ and $\langle b\rangle$. The conjugation by $a^{\delta^2}$, which an invariant colouring does not notice, puts the constraints for different $\delta$ at different places of the cosets of $\langle a\rangle$, where they can be met one at a time with three colours.
+
+\subsection{Credits}
+The first negative answer to the question of Lyons and Schramm is due to Ferudun \cite{Fer}. We checked the proof in \cite{Fer} and found it correct; no result of \cite{Fer} is used here. The mechanism of that proof is that two kinds of finite pieces of the graph force incompatible frequencies of one monochromatic pair, while a single colouring can be built along a tree of cosets. This mechanism is due to \cite{Fer}. Theorems~\ref{thm:sixteen} and~\ref{thm:torus} use it in nearly the same form (see Remark~\ref{rem:Fer}), and the other proofs use variants of it. As far as we know the following is new: examples on free, torsion-free and one-ended groups, the unbounded gap and the description of all pairs, Theorem~\ref{thm:infinite} and the statement of Corollary~\ref{cor:recurrence} on chromatic recurrence, and Theorem~\ref{thm:periodic}. That $F_2$ contains a set of measurable recurrence that is not a set of topological recurrence was shown by Bergelson and McCutcheon \cite[Theorem~2.6(c)]{BM}, and the extension to groups that contain $F_2$ is easy. The proof of Theorem~\ref{thm:orbits} combines two known constructions. The first is the \emph{paradoxical subshift} of Barbieri, Sablik and Salo \cite[Section~4]{BSS}, a subshift of finite type without invariant probability measure that is non-empty on every non-amenable group if its parameters are chosen suitably. The second is the textbook reduction of satisfiability to $3$-colouring.
+
+\subsection{Conventions}
+All groups are countable. If $C$ is a countable set of colours, $\Gamma$ acts on $C^\Gamma$ by $(\gamma\cdot f)(g)=f(\gamma^{-1}g)$. A random map $f\colon\Gamma\to C$ is \emph{invariant} if $\gamma\cdot f$ has the same law as $f$ for every $\gamma\in\Gamma$. Then
+\begin{equation}\label{eq:inv}
+\PP\bigl(f(\gamma g)=f(\gamma g')\bigr)=\PP\bigl(f(g)=f(g')\bigr)\qquad(\gamma,g,g'\in\Gamma).
+\end{equation}
+We write $[k]=\{1,\dots,k\}$. Since $\{g,gs^{-1}\}=\{g's,g'\}$ with $g'=gs^{-1}$, a map $f$ on $\Gamma$ is a proper colouring of $\Cay(\Gamma,S)$ as soon as $f(g)\ne f(gs)$ for all $g\in\Gamma$ and for one element $s$ of each pair $\{s,s^{-1}\}\subset S$.
+
+\section{General facts}\label{s:general}
+
+\begin{lemma}\label{lem:facts}
+Let $\Gamma$ be a group and let $S\subset\Gamma\setminus\{1\}$ be symmetric, finite or infinite.
+\begin{enumerate}
+\item[(a)] If $S$ generates $\Gamma$ and $\chi(\Gamma,S)=2$, then $\chinv(\Gamma,S)=2$.
+\item[(b)] Let $\Lambda\le\Gamma$ be a subgroup. If $S'\subset S\cap\Lambda$ is symmetric, then $\chi(\Gamma,S)\ge\chi(\Lambda,S')$ and $\chinv(\Gamma,S)\ge\chinv(\Lambda,S')$. If $S\subset\Lambda$, then $\chi(\Gamma,S)=\chi(\Lambda,S)$ and $\chinv(\Gamma,S)=\chinv(\Lambda,S)$.
+\item[(c)] Let $\pi\colon\Gamma\to Q$ be a homomorphism with $1\notin\pi(S)$. Then $\chi(\Gamma,S)\le\chi(Q,\pi(S))$ and $\chinv(\Gamma,S)\le\chinv(Q,\pi(S))$. If $Q$ is finite, then $\chinv(Q,\pi(S))=\chi(Q,\pi(S))\le|Q|$.
+\item[(d)] If $S=S_1\cup S_2$ with symmetric $S_1,S_2$, then $\chi(\Gamma,S)\le\chi(\Gamma,S_1)\,\chi(\Gamma,S_2)$ and $\chinv(\Gamma,S)\le\chinv(\Gamma,S_1)\,\chinv(\Gamma,S_2)$.
+\item[(e)] If $\Gamma$ is amenable and $\chi(\Gamma,S)<\infty$, then $\chinv(\Gamma,S)=\chi(\Gamma,S)$.
+\item[(f)] If $S=S_1\cup\dots\cup S_r$ with symmetric sets $S_i$ that generate amenable subgroups, then $\chinv(\Gamma,S)\le\prod_i\chi(\Gamma,S_i)\le\chi(\Gamma,S)^r$. In particular $\chinv(\Gamma,S)\le3^{|S|}<\infty$ if $S$ is finite.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The graph is connected, so it has exactly two proper colourings with the colours $1,2$. Left multiplications permute these two colourings, and the uniform measure on them is invariant.
+
+(b) The restriction to $\Lambda$ of a proper colouring of $\Cay(\Gamma,S)$ is a proper colouring of $\Cay(\Lambda,S')$, and the restriction of a $\Gamma$-invariant random map is $\Lambda$-invariant. This gives the first statement. Let $S\subset\Lambda$ and $\Gamma=\bigsqcup_{t\in T}t\Lambda$. No edge of $\Cay(\Gamma,S)$ joins different left cosets of $\Lambda$, and $\lambda\mapsto t\lambda$ is an isomorphism of $\Cay(\Lambda,S)$ onto the subgraph on $t\Lambda$. So $\chi(\Gamma,S)\le\chi(\Lambda,S)$. Let $(f_t)_{t\in T}$ be independent copies of an invariant random proper colouring of $\Cay(\Lambda,S)$ and put $f(t\lambda)=f_t(\lambda)$. For $\gamma\in\Gamma$ there are a permutation $\sigma$ of $T$ and elements $\lambda_t\in\Lambda$ with $\gamma^{-1}t=\sigma(t)\lambda_t$, so that $f(\gamma^{-1}t\lambda)=f_{\sigma(t)}(\lambda_t\lambda)$. The random maps $f_{\sigma(t)}(\lambda_t\,\cdot)$, $t\in T$, are independent, and each of them has the law of the original colouring. So $f$ is invariant, and it is proper. Hence $\chinv(\Gamma,S)\le\chinv(\Lambda,S)$.
+
+(c) If $c$ is a proper colouring of $\Cay(Q,\pi(S))$, then $c\circ\pi$ is a proper colouring of $\Cay(\Gamma,S)$. If $c$ is random and invariant, so is $c\circ\pi$, because $(c\circ\pi)(\gamma^{-1}g)=c(\pi(\gamma)^{-1}\pi(g))$. Let $Q$ be finite, let $c$ be a proper colouring of $\Cay(Q,\pi(S))$ and let $\xi$ be uniformly distributed on $Q$. Then $f(q)=c(\xi q)$ is a random proper colouring, and for $q_0\in Q$ the map $q\mapsto f(q_0^{-1}q)=c(\xi q_0^{-1}q)$ has the same law as $f$, because $\xi q_0^{-1}$ is uniformly distributed. So $\chinv(Q,\pi(S))\le\chi(Q,\pi(S))$, and an injective colouring uses $|Q|$ colours.
+
+(d) Take the pair $(f_1,f_2)$ of two colourings, with $f_1$ and $f_2$ independent in the random case.
+
+(e) Let $k=\chi(\Gamma,S)$. The proper colourings with values in $[k]$ form a non-empty closed subset of the compact metrizable space $[k]^\Gamma$, and $\Gamma$ acts on it by homeomorphisms. An action of an amenable group by homeomorphisms of a non-empty compact metrizable space has an invariant Borel probability measure.
+
+(f) We may assume that the product is finite. By (d), (b) and (e)
+\[
+\chinv(\Gamma,S)\le\prod_i\chinv(\Gamma,S_i)=\prod_i\chinv(\langle S_i\rangle,S_i)=\prod_i\chi(\langle S_i\rangle,S_i)=\prod_i\chi(\Gamma,S_i),
+\]
+and $\chi(\Gamma,S_i)\le\chi(\Gamma,S)$. For the last statement take the sets $\{s,s^{-1}\}$, $s\in S$. The graph $\Cay(\langle s\rangle,\{s,s^{-1}\})$ is an infinite path, a cycle or an edge, so its chromatic number is at most $3$.
+\end{proof}
+
+The lower bounds for $\chinv$ are based on the following pigeonhole argument.
+
+\begin{lemma}[forcing]\label{lem:forcing}
+Let $f\colon\Gamma\to C$ be an invariant random map with $|C|=c<\infty$. Let $\beta,v\in\Gamma$ and $m\ge1$ be such that almost surely $f(g)\ne f(g\beta^jv)$ for all $g\in\Gamma$ and $1\le j\le m$. Then
+\[
+\PP\bigl(f(g)=f(gv)\bigr)\le\frac c{m+1}\qquad\text{for every }g\in\Gamma .
+\]
+In particular this holds if $f$ is an invariant random proper colouring of $\Cay(\Gamma,S)$ with $c$ colours and $\beta^jv\in S$ for $1\le j\le m$.
+\end{lemma}
+
+\begin{proof}
+Put $g_i=g\beta^i$ for $0\le i\le m$, and let $I$ be the random set of all $i\in\{0,\dots,m\}$ with $f(g_i)=f(g_iv)$. Let $i<i'$ be two elements of $I$. Since $g_{i'}v=g_i\beta^{i'-i}v$, we have $f(g_i)\ne f(g_{i'}v)=f(g_{i'})$. So the colours $f(g_i)$, $i\in I$, are pairwise different, and $|I|\le c$. By \eqref{eq:inv} $\PP(i\in I)=\PP(f(g)=f(gv))$ for every $i$. Taking expectations we get $(m+1)\,\PP(f(g)=f(gv))=\EE|I|\le c$.
+\end{proof}
+
+\section{All pairs on the free group}\label{s:pairs}
+
+\subsection{The generating sets}
+For integers $3\le k\le K$ put $m=K^3$ and
+\begin{equation}\label{eq:SkK}
+\begin{gathered}
+s_{\delta,j}=a^{-\delta^2}b^{Kj}a^{\delta^2+\delta}\qquad(2\le\delta\le K-1,\ 1\le j\le m),\\
+S_{k,K}=\{a^{\pm1}\}\cup\{b^{\pm j}:1\le j\le k-1\}\cup\{s_{\delta,j}^{\pm1}:2\le\delta\le K-1,\ 1\le j\le m\}.
+\end{gathered}
+\end{equation}
+This is a finite symmetric set. It does not contain $1$, because the listed words are reduced and non-empty, and it generates $F_2$, because it contains $a$ and $b$.
+
+\begin{theorem}\label{thm:SkK}
+For all integers $3\le k\le K$ we have $\chi(F_2,S_{k,K})=k$ and $\chinv(F_2,S_{k,K})=K$.
+\end{theorem}
+
+\begin{proof}[Proof that Theorem~\ref{thm:SkK} implies Theorem~\ref{thm:pairs}]
+It remains to describe the set of all pairs. The Cayley graph of $F_2$ with the generators $a^{\pm1},b^{\pm1}$ is a tree, which gives the pair $(2,2)$ by Lemma~\ref{lem:facts}(a). Conversely, let $S\not\ni1$ be a finite symmetric generating set of $F_2$. Then $\chi(F_2,S)\ge2$, because $S\ne\emptyset$. If $\chi(F_2,S)=2$, then $\chinv(F_2,S)=2$ by Lemma~\ref{lem:facts}(a). In all cases $\chi(F_2,S)\le\chinv(F_2,S)<\infty$ by Lemma~\ref{lem:facts}(f).
+\end{proof}
+
+\subsection{The invariant chromatic number}\label{ss:lower}
+We prove that $\chinv(F_2,S_{k,K})=K$.
+
+\emph{Lower bound.} Suppose that $f$ is an invariant random proper colouring of $\Cay(F_2,S_{k,K})$ with $K-1$ colours. Let $2\le\delta\le K-1$ and $\beta_\delta=a^{-\delta^2}b^Ka^{\delta^2}$. Then
+\[
+\beta_\delta^{\,j}\,a^\delta=a^{-\delta^2}b^{Kj}a^{\delta^2}a^\delta=s_{\delta,j}\in S_{k,K}\qquad(1\le j\le m).
+\]
+By Lemma~\ref{lem:forcing} with $\beta=\beta_\delta$ and $v=a^\delta$,
+\[
+\PP\bigl(f(g)=f(ga^\delta)\bigr)\le\frac{K-1}{K^3+1}<\frac1{K^2}\qquad(g\in F_2).
+\]
+For $\delta=1$ this probability is $0$, because $a\in S_{k,K}$. The $K$ points $1,a,\dots,a^{K-1}$ form $K(K-1)/2$ pairs $\{a^q,a^{q+\delta}\}$ with $1\le\delta\le K-1$. So the probability that two of these points have the same colour is at most $\frac{K(K-1)}2\cdot\frac1{K^2}<\frac12$. But with $K-1$ colours two of the $K$ points always have the same colour. This contradiction shows that $\chinv(F_2,S_{k,K})\ge K$.
+
+\emph{Upper bound.} Let $\pi\colon F_2\to\Z/K$ be the homomorphism with $\pi(a)=\pi(b)=1$. Then $\pi(a)=1$, $\pi(b^j)=j$ for $1\le j\le k-1\le K-1$, and
+\[
+\pi(s_{\delta,j})=-\delta^2+Kj+\delta^2+\delta=\delta\ \text{ in }\Z/K\qquad(2\le\delta\le K-1).
+\]
+None of these elements is $0$. By Lemma~\ref{lem:facts}(c) $\chinv(F_2,S_{k,K})\le K$.
+
+\subsection{Extension along the tree of cosets}
+For the chromatic number we need two elementary facts about colours and one construction.
+
+\begin{lemma}\label{lem:colours}
+Let $k\ge3$.
+\begin{enumerate}
+\item[(a)] For all $x,y\in[k]$ there are $p,q\in[k]$ with $p\ne q$, $p\ne y$ and $q\ne x$. If $(l_0,r_0)=(x,y)$ and $(l_i,r_i)=(p,q)$ for $i\in\Z\setminus\{0\}$, then
+\begin{equation}\label{eq:lr}
+l_i\ne r_{i'}\qquad\text{for all integers } i\ne i'.
+\end{equation}
+\item[(b)] Let $Z\subset\Z$ be a set any two different elements of which differ by at least $2$. Every map $Z\to[k]$ extends to a map $c\colon\Z\to[k]$ with $c(n)\ne c(n+1)$ for all $n\in\Z$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) If $x\ne y$, take $p=x$ and $q=y$. If $x=y$, take two different colours $p,q$ that are different from $x$. Let $i\ne i'$. If $i=0$, then \eqref{eq:lr} says $x\ne q$; if $i'=0$, it says $p\ne y$; otherwise it says $p\ne q$.
+
+(b) Between two consecutive elements $z<z'$ of $Z$ colour $z+1,\dots,z'-1$ from left to right. Every point has to avoid the colour of its left neighbour, and $z'-1$ has to avoid also the colour of $z'$. So at most two colours are forbidden. If $Z$ has a largest element, continue to the right of it one point at a time; if $Z$ has a smallest element, continue to the left of it one point at a time. If $Z=\emptyset$, let $c$ alternate between two colours.
+\end{proof}
+
+A \emph{syllable} of a reduced word in $a,b$ is a maximal power of $a$ or of $b$ in it. Let $\mathcal N\subset F_2$ be the set of all elements whose reduced word is empty or ends with $a$ or $a^{-1}$. We use the following two facts.
+
+(i) \emph{Every $g\in F_2$ can be written in exactly one way as $g=ub^i$ with $u\in\mathcal N$ and $i\in\Z$.} Indeed, for $u\in\mathcal N$ the word $ub^i$ is reduced as written. So if the reduced word of $g$ ends with $b^{\pm1}$, then $b^i$ is its last syllable and $u$ is the rest; otherwise $u=g$ and $i=0$.
+
+(ii) \emph{Every left coset $L\ne\langle a\rangle$ of $\langle a\rangle$ can be written in exactly one way as $L=ub^i\langle a\rangle$ with $u\in\mathcal N$ and $i\in\Z\setminus\{0\}$.} Indeed, removing the last $a$-syllable from an element of $L$ we see that $L=\{wa^n:n\in\Z\}$, where the reduced word of $w$ is empty or ends with $b^{\pm1}$. All words $wa^n$ are reduced as written, so $w=w_L$ is the only element of $L$ with this property. If $L\ne\langle a\rangle$, then $w_L\ne1$, and by (i) $w_L=ub^i$ with unique $u\in\mathcal N$ and $i\ne0$. Conversely, for $u\in\mathcal N$ and $i\ne0$ the word $ub^i$ is reduced as written and ends with $b^{\pm1}$, so it is the element $w_L$ of the coset $L=ub^i\langle a\rangle$.
+
+Let $\ell(L)$ be the number of $b$-syllables of $w_L$. Then $\ell(\langle a\rangle)=0$, and
+\begin{equation}\label{eq:level}
+\ell(ub^i\langle a\rangle)=\ell(u\langle a\rangle)+1\qquad(u\in\mathcal N,\ i\ne0),
+\end{equation}
+because $w_{u\langle a\rangle}$ arises from $u$ by removing the last $a$-syllable, so it has as many $b$-syllables as $u$.
+
+\begin{lemma}[extension along the tree]\label{lem:tree}
+Let $\cP$ be a non-empty set of maps $\Z\to[k]$ that is invariant under all shifts $c\mapsto c(\cdot+e)$, $e\in\Z$. For every $c\in\cP$ let a family $(c_i)_{i\in\Z}$ of elements of $\cP$ with $c_0=c$ be given. Then there is a map $f\colon F_2\to[k]$ with the following properties.
+\begin{enumerate}
+\item[(a)] For every $g\in F_2$ the map $n\mapsto f(ga^n)$ belongs to $\cP$.
+\item[(b)] For every $u\in\mathcal N$ there is $c\in\cP$ with $f(ub^ia^n)=c_i(n)$ for all $i,n\in\Z$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We define $f$ on the left cosets $L$ of $\langle a\rangle$ by induction on $\ell(L)$ such that (a) holds for all $g\in L$. Since $\cP$ is shift invariant, it is enough to check (a) for one element $g$ of $L$. On $\langle a\rangle$, the only coset with $\ell(L)=0$, let $f(a^n)=c(n)$ with an arbitrary $c\in\cP$. Let $\ell(L)\ge1$ and write $L=ub^i\langle a\rangle$ as in (ii). By \eqref{eq:level} $f$ is already defined on $u\langle a\rangle$, and the map $c^u\colon n\mapsto f(ua^n)$ belongs to $\cP$. Put $f(ub^ia^n)=(c^u)_i(n)$ for $n\in\Z$. This is well defined, because $L$ determines $u$ and $i$, and (a) holds on $L$. In this way $f$ is defined on $F_2$. For $u\in\mathcal N$ property (b) holds with $c=c^u$: for $i\ne0$ by construction, and for $i=0$ because $(c^u)_0=c^u$.
+\end{proof}
+
+\subsection{The chromatic number}
+We prove that $\chi(F_2,S_{k,K})=k$. The $k$ vertices $1,b,\dots,b^{k-1}$ are pairwise adjacent, so $\chi(F_2,S_{k,K})\ge k$.
+
+For the upper bound we use the colours $\Z/k$. Let $\cP$ be the set of all $c\colon\Z\to\Z/k$ with $c(n)\ne c(n+1)$ for all $n$; it is non-empty and shift invariant. Let $c\in\cP$. For $2\le\delta\le K-1$ let $p_\delta,q_\delta$ be the colours given by Lemma~\ref{lem:colours}(a) for $x=c(\delta^2)$ and $y=c(\delta^2+\delta)$. Put $c_0=c$, and for $i\ne0$ let $c_i\in\cP$ be a map with
+\begin{equation}\label{eq:ci}
+c_i(0)=c(0)+i,\qquad c_i(\delta^2)=p_\delta,\qquad c_i(\delta^2+\delta)=q_\delta\qquad(2\le\delta\le K-1).
+\end{equation}
+It exists by Lemma~\ref{lem:colours}(b), because the prescribed places $0<4<6<9<12<16<20<\cdots$ differ pairwise by at least $2$: the gap between $0$ and $4$ is $4$, the gap between $\delta^2$ and $\delta^2+\delta$ is $\delta\ge2$, and the gap between $\delta^2+\delta$ and $(\delta+1)^2$ is $\delta+1\ge3$. The first equation in \eqref{eq:ci} also holds for $i=0$. So for all $i,i',j\in\Z$ and $2\le\delta\le K-1$
+\begin{equation}\label{eq:two}
+c_{i+j}(0)-c_i(0)=j\ \text{ in }\Z/k,\qquad\qquad c_i(\delta^2)\ne c_{i'}(\delta^2+\delta)\ \text{ if }i\ne i',
+\end{equation}
+where the second statement is \eqref{eq:lr}. Let $f\colon F_2\to\Z/k$ be the map of Lemma~\ref{lem:tree} for these families. We check the three kinds of edges.
+\begin{itemize}
+\item[--] $g\sim ga$: by Lemma~\ref{lem:tree}(a) $f(g)\ne f(ga)$.
+\item[--] $g\sim gb^j$, $1\le j\le k-1$: write $g=ub^i$ with $u\in\mathcal N$, $i\in\Z$, and let $c$ be as in Lemma~\ref{lem:tree}(b). Then $f(gb^j)-f(g)=c_{i+j}(0)-c_i(0)=j\ne0$ in $\Z/k$.
+\item[--] $g\sim gs_{\delta,j}$: write $ga^{-\delta^2}=ub^i$ with $u\in\mathcal N$, $i\in\Z$, and let $c$ be as in Lemma~\ref{lem:tree}(b). Then $g=ub^ia^{\delta^2}$ and $gs_{\delta,j}=ub^{i+Kj}a^{\delta^2+\delta}$. So $f(g)=c_i(\delta^2)$ and $f(gs_{\delta,j})=c_{i+Kj}(\delta^2+\delta)$. These colours are different by \eqref{eq:two}, because $Kj\ne0$.
+\end{itemize}
+So $f$ is a proper $k$-colouring. This proves Theorem~\ref{thm:SkK}, and with it Theorem~\ref{thm:pairs} and Corollary~\ref{cor:AL}.\qed
+
+\begin{remark}
+By Lemma~\ref{lem:facts}(f), a set $S$ that is a union of $r$ symmetric sets generating amenable subgroups satisfies $\chinv(\Gamma,S)\le\chi(\Gamma,S)^r$. So $S_{3,K}$ is not a union of fewer than $\log_3K$ such sets. If $\Gamma=A*_CB$ is an amalgam of two amenable groups and $S\subset A\cup B$, then $\chinv(\Gamma,S)\le\chi(\Gamma,S)^2$. The value $m=K^3$ is not optimized.
+\end{remark}
+
+\section{Other groups}\label{s:groups}
+
+\begin{proof}[Proof of Theorem~\ref{thm:groups}]
+(a) Let $\Gamma$ be generated by $g_1,\dots,g_r$ and let $\Theta\colon\Gamma\to F_2$ be a surjective homomorphism. As $F_2$ is free, there is a homomorphism $\sigma\colon F_2\to\Gamma$ with $\Theta\circ\sigma=\mathrm{id}$. Put $n_i=g_i\,\sigma(\Theta(g_i))^{-1}\in\ker\Theta$. Let $T\not\ni1$ be a finite symmetric generating set of $F_2$ with $a\in T$, and put
+\[
+S=\sigma(T)\cup\{(n_i\sigma(a))^{\pm1}:1\le i\le r\}.
+\]
+Then $\Theta(S)=T$, because $\Theta(n_i\sigma(a))=a$. In particular $1\notin S$. The group $\langle S\rangle$ contains $\sigma(F_2)$, hence all $n_i$ and all $g_i=n_i\,\sigma(\Theta(g_i))$, so $S$ generates $\Gamma$. By Lemma~\ref{lem:facts}(c) $\chi(\Gamma,S)\le\chi(F_2,T)$ and $\chinv(\Gamma,S)\le\chinv(F_2,T)$. By Lemma~\ref{lem:facts}(b), applied to the subgroup $\sigma(F_2)$ and to $\sigma(T)\subset S$, the reverse inequalities hold as well, because $\sigma$ is an isomorphism of $F_2$ onto $\sigma(F_2)$. With $T=\{a^{\pm1},b^{\pm1}\}$ and $T=S_{k,K}$ we obtain the pair $(2,2)$ and all pairs $(k,K)$ with $3\le k\le K$. No other pairs occur, by the argument in the proof of Theorem~\ref{thm:pairs}, which works for every infinite finitely generated group.
+
+(b) Let $F\le\Gamma$ be a free subgroup of rank $2$, let $S'\subset F$ be the image of $S_{3,K}$ under an isomorphism $F_2\to F$, and put $S=S'\cup U$. By Lemma~\ref{lem:facts}(b) and Theorem~\ref{thm:SkK} we have $\chinv(\Gamma,S)\ge\chinv(F,S')=K$ and $\chi(\Gamma,S')=\chi(F,S')=3$. By Lemma~\ref{lem:facts}(d) $\chi(\Gamma,S)\le3\,\chi(\Gamma,U)$.
+
+(c) For amenable $\Gamma$ this is Lemma~\ref{lem:facts}(e). If $\Gamma$ is not amenable, then it contains a non-abelian free subgroup. Take any finite symmetric generating set $U\not\ni1$ of $\Gamma$ and $K=3\,\chi(\Gamma,U)+1$ in (b).
+\end{proof}
+
+\begin{lemma}\label{lem:oneend}
+Let $\Gamma$ be a finitely generated group with a central element $z$ of infinite order such that $\Gamma/\langle z\rangle$ is infinite. Then $\Gamma$ is one-ended.
+\end{lemma}
+
+\begin{proof}
+The number of ends does not depend on the finite generating set, so we may use a finite symmetric generating set $S$ with $z\in S$. Let $B\subset\Gamma$ be finite. For $x\in\Gamma$ let $\bar x$ be its image in $\Gamma/\langle z\rangle$, and let $\bar B$ be the image of $B$. The coset $x\langle z\rangle$ spans a connected subgraph, and it is disjoint from $B$ if $\bar x\notin\bar B$. Fix $g_0\in\Gamma$ with $\bar g_0\notin\bar B$. Given $x\in\Gamma$, choose $s_1,\dots,s_n\in S$ with $xs_1\cdots s_n\in g_0\langle z\rangle$. Since $z$ is central, the path from $xz^k$ along $s_1,\dots,s_n$ has the vertices $xs_1\cdots s_i\,z^k$. As $z$ has infinite order, this path avoids $B$ if $|k|$ is large, and it ends in $g_0\langle z\rangle$.
+
+If $\bar x\notin\bar B$, then $x$ is connected in $\Gamma\setminus B$ to all $xz^k$, hence to $g_0\langle z\rangle$. If $\bar x\in\bar B$, write $x=yz^k$ with $y$ in a fixed finite set of representatives of $\bar B$. If we use the word $s_1,\dots,s_n$ chosen for $y$, we see that $x$ is connected in $\Gamma\setminus B$ to $g_0\langle z\rangle$ if $|k|\ge k_0$, where $k_0$ does not depend on $x$. So all but finitely many vertices of $\Gamma\setminus B$ lie in one component of $\Gamma\setminus B$.
+\end{proof}
+
+\noindent\textbf{Examples.} Theorem~\ref{thm:groups}(a) applies to the free groups of finite rank at least $2$, to $F_2\times H$ for every finitely generated group $H$, to every right-angled Artin group whose defining graph has two non-adjacent vertices $v,w$ (send $v$ to $a$, $w$ to $b$ and all other generators to $1$), and to the group $\langle x_1,y_1,\dots,x_g,y_g\mid\prod_i[x_i,y_i]\rangle$ of the closed orientable surface of genus $g\ge2$ (send $x_1$ to $a$, $x_2$ to $b$ and all other generators to $1$). The group $F_2\times\Z$ is torsion-free, it is residually finite as a product of two residually finite groups, and it is one-ended by Lemma~\ref{lem:oneend}. Theorem~\ref{thm:groups}(c) applies to every finitely generated linear group over a field, because such a group is virtually solvable or contains a non-abelian free subgroup, by the Tits alternative \cite{Ti}.
+
+\section{An infinite generating set, and recurrence}\label{s:recurrence}
+
+\subsection{Proof of Theorem~\ref{thm:infinite}}
+Let
+\[
+S_\infty=\{a^{\pm1}\}\cup\{t_{\delta,j}^{\pm1}:\delta\ge2,\ j\ge1\},\qquad t_{\delta,j}=a^{-\delta^2}b^ja^{\delta^2+\delta}.
+\]
+With $\alpha_\delta=a^{-\delta^2}ba^{\delta^2}$ we have $t_{\delta,j}=\alpha_\delta^{\,j}a^\delta$. The set $S_\infty$ generates $F_2$, because it contains $a$ and $a^{-4}ba^6$, and $1\notin S_\infty$.
+
+(a) We use Poincar\'e's recurrence theorem in the following form: if $g\in F_2$ and $\mu(B)>0$, then $\mu(B\cap g^jB)>0$ for some $j\ge1$. Otherwise the sets $B,gB,g^2B,\dots$ would be pairwise disjoint up to null sets, and they all have the measure $\mu(B)$. Applied to $g=a^2$ and $A$ this gives an even $\delta\ge2$ such that $B=A\cap a^\delta A$ has positive measure. Applied to $g=\alpha_\delta$ and $B$ it gives $j\ge1$ with $\mu(B\cap\alpha_\delta^{\,j}B)>0$. Since $B\subset A$ and $\alpha_\delta^{\,j}B\subset\alpha_\delta^{\,j}a^\delta A=t_{\delta,j}A$, we get $\mu(A\cap t_{\delta,j}A)>0$.
+
+(b) Suppose that $f\colon F_2\to C$ is an invariant random proper colouring with a countable set $C$ of colours, and let $\mu$ be its law on $C^{F_2}$. There is a colour $\kappa$ with $\PP(f(1)=\kappa)>0$. Let $A=\{f\in C^{F_2}:f(1)=\kappa\}$. For $s\in F_2$ we have $sA=\{f:f(s)=\kappa\}$, because $(s^{-1}\cdot f)(1)=f(s)$. By (a) there is $s\in S_\infty$ with $\PP(f(1)=\kappa=f(s))=\mu(A\cap sA)>0$. This is impossible, because $1$ and $s$ are adjacent.
+
+(c) Let $\cP$ be the set of all $c\colon\Z\to[3]$ with $c(n)\ne c(n+1)$ for all $n$. Let $c\in\cP$, and for every $\delta\ge2$ let $p_\delta,q_\delta$ be the colours given by Lemma~\ref{lem:colours}(a) for $x=c(\delta^2)$ and $y=c(\delta^2+\delta)$. Put $c_0=c$, and for all $i\ne0$ let $c_i=c_*$ with one map $c_*\in\cP$ such that $c_*(\delta^2)=p_\delta$ and $c_*(\delta^2+\delta)=q_\delta$ for all $\delta\ge2$. It exists by Lemma~\ref{lem:colours}(b), because the places $4<6<9<12<\cdots$ differ pairwise by at least $2$. By \eqref{eq:lr} $c_i(\delta^2)\ne c_{i'}(\delta^2+\delta)$ for $i\ne i'$ and $\delta\ge2$. Let $f$ be the map of Lemma~\ref{lem:tree}. Then $f(g)\ne f(ga)$ for all $g$. For an edge $g\sim gt_{\delta,j}$ write $g=ub^ia^{\delta^2}$ with $u\in\mathcal N$ and $i\in\Z$. Then $gt_{\delta,j}=ub^{i+j}a^{\delta^2+\delta}$, and $f(g)=c_i(\delta^2)\ne c_{i+j}(\delta^2+\delta)=f(gt_{\delta,j})$. So $\chi(F_2,S_\infty)\le3$. If $\chi(F_2,S_\infty)$ were $2$, then Lemma~\ref{lem:facts}(a) would give an invariant random proper $2$-colouring, in contradiction to (b).\qed
+
+\subsection{Sets of recurrence}
+Let $\Gamma$ be a countable group and $R\subset\Gamma$. We recall three notions from \cite[Definitions~1.1 and~1.2, Theorem~2.5]{BM}.
+\begin{itemize}
+\item[--] $R$ is a \emph{set of measurable recurrence} if for every measure preserving action $(T_g)_{g\in\Gamma}$ on a probability space $(X,\mu)$ and every measurable $A$ with $\mu(A)>0$ there is $g\in R$ with $\mu(A\cap T_g^{-1}A)>0$.
+\item[--] $R$ is a \emph{set of topological recurrence} if for every minimal action $(T_g)_{g\in\Gamma}$ on a compact metric space $X$ and every non-empty open $U\subset X$ there is $g\in R$ with $U\cap T_g^{-1}U\ne\emptyset$.
+\item[--] $R$ is a \emph{set of chromatic recurrence} if for every partition of $\Gamma$ into finitely many sets $A_1,\dots,A_r$ there are $i$, $g\in R$ and $h\in\Gamma$ with $h\in A_i$ and $gh\in A_i$.
+\end{itemize}
+Let $R\not\ni1$ be symmetric. Then $T_g^{-1}$ can be replaced by $T_g$ in these definitions, and $R$ is a set of chromatic recurrence if and only if $\chi(\Gamma,R)=\infty$. Indeed, if $A_1,\dots,A_r$ are the colour classes of a proper colouring of $\Cay(\Gamma,R)$, then no set $A_i^{-1}=\{x^{-1}:x\in A_i\}$ contains two elements $h$ and $gh$ with $g\in R$, because $h^{-1}$ and $(gh)^{-1}=h^{-1}g^{-1}$ are adjacent; the converse is similar.
+
+In \cite{BM} actions of $\Gamma$ as a semigroup are allowed, so that $T_1$ need not be the identity. This makes no difference here. The map $T_1$ is measure preserving and $T_1\circ T_1=T_1$. For measurable $A$ and $D=A\setminus T_1^{-1}A$ we have $T_1^{-1}D=\emptyset$, so $\mu(D)=0$. Since $\mu(T_1^{-1}A)=\mu(A)$, the sets $T_1^{-1}A$ and $A$ are equal up to a null set. So $gA:=T_{g^{-1}}^{-1}A$ defines an action of the group $\Gamma$ on the measurable sets modulo null sets, and the proof of Theorem~\ref{thm:infinite}(a) applies to it. In \cite{BM} the identity may belong to $R$, and then $R$ is trivially a set of recurrence; our sets do not contain it.
+
+\begin{proof}[Proof of Corollary~\ref{cor:recurrence}]
+Let $F\le\Gamma$ be a free subgroup of rank $2$ and let $S\subset F$ be the image of $S_\infty$ under an isomorphism $F_2\to F$. Restricting actions of $\Gamma$ to $F$ we see from Theorem~\ref{thm:infinite}(a) that $S$ is a set of measurable recurrence. By Lemma~\ref{lem:facts}(b) and Theorem~\ref{thm:infinite}(c) $\chi(\Gamma,S)=\chi(F,S)=3$, so $S$ is not a set of chromatic recurrence.
+
+By \cite[Theorem~2.6(a)]{BM} every set of topological recurrence is a set of chromatic recurrence, so $S$ is not a set of topological recurrence. This can also be seen directly. Let $X\subset[3]^\Gamma$ be the compact space of proper $3$-colourings of $\Cay(\Gamma,S)$, and let $Y\subset X$ be a minimal non-empty closed $\Gamma$-invariant subset. The open sets $\{f\in Y:f(1)=i\}$, $i=1,2,3$, cover $Y$; let $U$ be one of them that is not empty. If $s\in S$ and $f\in U\cap sU$, then $f=s\cdot f'$ with $f'\in U$, so $f(s)=f'(1)=i=f(1)$, which is impossible, because $1$ and $s$ are adjacent. So $U\cap sU=\emptyset$ for all $s\in S$, while the action of $\Gamma$ on $Y$ is minimal.
+\end{proof}
+
+Bergelson and McCutcheon asked \cite[Question~4.3~C]{BM}:
+\begin{quote}
+Does there exist an example of a countable semigroup $S$ and a set $R\subset S$ which is a set of measurable recurrence but is not a set of chromatic recurrence?
+\end{quote}
+By Corollary~\ref{cor:recurrence} the answer is yes, already for the free group $F_2$. For topological recurrence such examples were known: by \cite[Theorem~2.6(c)]{BM} the set $\{a^k:k\ge1\}\subset F_2$ is a set of measurable recurrence but not of topological recurrence. It is a set of chromatic recurrence, because two of the elements $1,a,a^2,\dots$ lie in the same cell of any finite partition. Bergelson conjectured \cite[p.~55]{Be1}, \cite[Conjecture~11.5]{Be2} that a countable group is amenable if and only if every set of measurable recurrence is a set of topological recurrence. The implication from left to right is known \cite[Theorem~2.6(d)]{BM}. By Corollary~\ref{cor:recurrence} the conjecture holds for all countable groups that are amenable or contain a non-abelian free subgroup. We do not claim this as new, because it can also be derived from the example in \cite[Theorem~2.6(c)]{BM}: if $F\le\Gamma$ is free with basis $a,b$, $B\subset F$ is the set of all words that begin with $b^{\pm1}$ and $\Gamma=\bigsqcup_{\lambda\in\Lambda}F\lambda$, then $L=B\Lambda$ satisfies $L\cup b^{-1}L=\Gamma$ and $L\cap a^{-k}L=\emptyset$ for $k\ge1$. So $\{a^k:k\ge1\}$ is not a set of topological recurrence in $\Gamma$ by \cite[Theorem~2.4]{BM}.
+
+A partition result in a similar direction for all countable monoids $M$ that are not left amenable is \cite[Theorem~2.7]{Fa} (unrefereed preprint): there are $B\subset M$ and $a\in M$ with $M=B\cup a^{-1}B$ such that $B$ and $M\setminus B$ have density $0$ in a sense defined by invariant measures. This density takes all finite patterns of the sets into account, not only the pairs $\{h,gh\}$, and the result does not give a set as in the question above.
+
+The following proposition relates sets of recurrence to the question of Lyons and Schramm.
+
+\begin{proposition}\label{prop:limit}
+Let $\Gamma$ be a countable group and let $S\subset\Gamma\setminus\{1\}$ be a symmetric set of measurable recurrence with $r=\chi(\Gamma,S)<\infty$. Let $S_1\subset S_2\subset\cdots$ be finite symmetric sets with union $S$. Then $\chi(\Gamma,S_n)\le r$ for all $n$, and $\chinv(\Gamma,S_n)\to\infty$ as $n\to\infty$.
+\end{proposition}
+
+\begin{proof}
+The first statement is clear, and $\chinv(\Gamma,S_n)$ does not decrease with $n$. Suppose that $\chinv(\Gamma,S_n)\le K$ for all $n$. Let $\nu_n$ be the law of an invariant random proper $K$-colouring of $\Cay(\Gamma,S_n)$, a probability measure on the compact metrizable space $[K]^\Gamma$, and let $\nu$ be a weak-$*$ limit point of the sequence $(\nu_n)$. Then $\nu$ is invariant. For $s\in S$ the set $\{f:f(1)=f(s)\}$ is open and closed, and $\nu_n$ vanishes on it if $s\in S_n$. So $\nu$ vanishes on it. There is a colour $\kappa$ such that $A=\{f:f(1)=\kappa\}$ has $\nu(A)>0$. Since $sA=\{f:f(s)=\kappa\}$, we get $\nu(A\cap sA)=0$ for all $s\in S$. This contradicts the assumption that $S$ is a set of measurable recurrence.
+\end{proof}
+
+\section{Periodic colourings}\label{s:periodic}
+
+\begin{proof}[Proof of Theorem~\ref{thm:periodic}]
+Let $\Gamma=F_2$ and $S=S_{3,K}$. Since $F_2$ has no element of order $2$, there are $s_1,\dots,s_d$ such that $S$ is the disjoint union of $\{s_1,\dots,s_d\}$ and $\{s_1^{-1},\dots,s_d^{-1}\}$. Here $d\ge3$, because $a,b,b^2\in S$.
+
+\emph{The graph.} We start with $\Cay(\Gamma,S)$. For every $g\in\Gamma$ and $1\le i\le d$ we add a path
+\[
+g=x_0,\ x_1,\ \dots,\ x_{i+1},\ x_{i+2}=gs_i
+\]
+with $i+1\ge2$ new inner vertices $x_1,\dots,x_{i+1}$, and one more new vertex $y$ that is joined only to $x_1$. Let $G$ be the resulting graph and $C(g,i)=\{x_1,\dots,x_{i+1},y\}$ the set of the new vertices added for $(g,i)$. The group $\Gamma$ acts on $G$ by automorphisms: it acts on $\Gamma$ by left multiplication, and $\gamma\in\Gamma$ maps $C(g,i)$ to $C(\gamma g,i)$ in the obvious way. This action is free on $V(G)$ and has finitely many orbits. An old vertex $g\in\Gamma$ has degree $2d+2d=4d\ge12$, because $g$ is the first vertex of $d$ of the new paths and the last vertex of $d$ of them. New vertices have degree at most $3$. So $G$ is locally finite, and it is connected.
+
+\emph{The automorphism group.} We show that $\Aut(G)=\Gamma$. Let $\theta\in\Aut(G)$. Since old and new vertices have different degrees, $\theta$ maps $\Gamma$ onto itself, so it permutes the connected components of $G\setminus\Gamma$, which are the sets $C(g,i)$. The set $C(g,i)$ has $i+2$ elements, so $\theta$ preserves the index $i$. The only vertex of degree $3$ in $C(g,i)$ is $x_1$; it is adjacent to $g$ and not to $gs_i$, because $i+1\ge2$. So if $\theta$ maps $C(g,i)$ to $C(g',i)$, then $\theta(g)=g'$ and $\theta(gs_i)=g's_i$. This shows that $\theta(gs_i)=\theta(g)s_i$ for all $g\in\Gamma$ and $1\le i\le d$. Since $s_1,\dots,s_d$ generate $\Gamma$, we get $\theta(g)=\theta(1)g$ for all $g\in\Gamma$. After composing $\theta$ with a left multiplication we may assume that $\theta$ fixes all old vertices. Then $\theta$ maps every set $C(g,i)$ to itself. It fixes $x_1$, then $y$, the only neighbour of $x_1$ of degree $1$, and then $x_2,\dots,x_{i+1}$ one after the other. So $\theta$ is the identity.
+
+\emph{The chromatic number.} Since $G$ contains $\Cay(\Gamma,S)$, we have $\chi(G)\ge3$ by Theorem~\ref{thm:SkK}. A proper $3$-colouring of $\Cay(\Gamma,S)$ extends to $G$: colour $x_1,\dots,x_{i+1}$ in this order, where each vertex has to avoid one colour and the last one has to avoid two colours; then colour $y$.
+
+\emph{Existence of a periodic proper colouring.} Let $\pi\colon\Gamma\to\Z/K$ be the homomorphism of Section~\ref{ss:lower}, for which $0\notin\pi(S)$, and let $\Lambda=\ker\pi$. This is a normal subgroup of finite index in $\Gamma$, so it has finitely many orbits on $V(G)$. Give each orbit its own colour. This colouring is proper: if $g$ and $gs$ with $s\in S$ were in one orbit, then $gs=\lambda g$ with $\lambda\in\Lambda$, so $s=g^{-1}\lambda g\in\Lambda$ and $\pi(s)=0$. An old and a new vertex are never in one orbit. Two adjacent new vertices lie in the same set $C(g,i)$, and $\lambda C(g,i)=C(\lambda g,i)$ is equal to $C(g,i)$ only for $\lambda=1$. The colouring is preserved by $\Lambda$, so it is periodic.
+
+\emph{Lower bound for periodic colourings.} Let $c$ be a periodic proper colouring of $G$ with $r$ colours and let $H\le\Aut(G)=\Gamma$ be the group of all automorphisms that preserve $c$. It has finitely many orbits on $V(G)$, in particular on $\Gamma\subset V(G)$, where the orbits are the cosets $Hg$. So $H$ has finite index in $\Gamma$. Let $\xi$ be uniformly distributed on the finite set $H\backslash\Gamma$ of cosets $Hu$, $u\in\Gamma$. Since $c(hg)=c(g)$ for $h\in H$ and $g\in\Gamma$, the random map $f(g)=c(\xi g)$ is well defined. It is a proper colouring of $\Cay(\Gamma,S)$ with at most $r$ colours, because $ug$ and $ugs$ are adjacent for all $u\in\Gamma$ and $s\in S$. For $\gamma\in\Gamma$ the map $g\mapsto f(\gamma^{-1}g)=c(\xi\gamma^{-1}g)$ has the same law as $f$, because $\xi\gamma^{-1}$ is uniformly distributed on $H\backslash\Gamma$. So $r\ge\chinv(\Gamma,S)=K$ by Theorem~\ref{thm:SkK}.
+\end{proof}
+
+\section{Non-amenable groups and graphs with finitely many orbits}\label{s:orbits}
+
+In this section we prove Theorem~\ref{thm:orbits}. We use a standard gadget.
+
+\begin{lemma}\label{lem:cycle}
+Let $w_1,\dots,w_L$ be a cycle of odd length $L\ge3$ in a graph, and suppose that every $w_l$ has exactly one neighbour $w_l'$ outside the cycle; the vertices $w_1',\dots,w_L'$ need not be different. Let $w_1',\dots,w_L'$ be coloured with the colours $1,2,3$. Then $w_1,\dots,w_L$ can be given colours in $\{1,2,3\}$ that differ from the colours of all their neighbours if and only if $w_1',\dots,w_L'$ do not all have the same colour.
+\end{lemma}
+
+\begin{proof}
+If $w_1',\dots,w_L'$ have the same colour, then only two colours are left for $w_1,\dots,w_L$, and an odd cycle has no proper $2$-colouring. Otherwise let $R_l$ be the set of the two colours different from the colour of $w_l'$, and number the cycle such that $R_1\ne R_2$. Give $w_1$ a colour in $R_1\setminus R_2$. Give $w_L,w_{L-1},\dots,w_3$, in this order, a colour in $R_L,R_{L-1},\dots,R_3$ that is different from the colour of the neighbour coloured just before (for $w_L$ this is $w_1$). Finally give $w_2$ a colour in $R_2$ that is different from the colour of $w_3$. It is different from the colour of $w_1$, which is not in $R_2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:orbits}]
+\emph{Step 1: a bounded injection.} Since $\Gamma$ is not amenable, by F\o lner's criterion \cite{Fo} there are a finite set $E\subset\Gamma$ with $1\in E$ and $\varepsilon>0$ such that $|\Omega E|\ge(1+\varepsilon)|\Omega|$ for all finite $\Omega\subset\Gamma$. Let $T=E^r$ be the set of all products of $r$ elements of $E$, where $(1+\varepsilon)^r\ge2$. Then $|\Omega T|\ge2|\Omega|$ for all finite $\Omega\subset\Gamma$. By the marriage theorem for infinite families of finite sets \cite{Ha} there is an injective map
+\[
+\iota\colon\Gamma\times\{1,2\}\to\Gamma\qquad\text{with}\qquad\iota(g,i)\in gT .
+\]
+Indeed, if $Y\subset\Gamma\times\{1,2\}$ is finite and $\Omega$ is its projection to $\Gamma$, then $|Y|\le2|\Omega|\le|\Omega T|$, and $\Omega T$ is the union of the sets $gT$, $(g,i)\in Y$. Put $J=\{1,2\}\times T$, and for $(i,\tau)\in J$ and $g\in\Gamma$ let $X_{i,\tau}(g)$ be the truth value of the statement $\iota(g,i)=g\tau$. Then the following holds.
+\begin{enumerate}
+\item[(A)] For all $g\in\Gamma$ and $i\in\{1,2\}$ at least one of the statements $X_{i,\tau}(g)$, $\tau\in T$, is true.
+\item[(B)] For every $z\in\Gamma$ at most one of the statements $X_{i,\tau}(z\tau^{-1})$, $(i,\tau)\in J$, is true.
+\end{enumerate}
+For (B) note that $X_{i,\tau}(z\tau^{-1})$ says that $\iota(z\tau^{-1},i)=z$, and that different $(i,\tau)$ give different points $(z\tau^{-1},i)$.
+
+\emph{Step 2: no invariant law.} The group $\Gamma$ acts on the families $X=(X_{i,\tau}(g))$ of truth values by $(\gamma\cdot X)_{i,\tau}(g)=X_{i,\tau}(\gamma^{-1}g)$. There is no $\Gamma$-invariant random family that satisfies (A) and (B) almost surely. Otherwise the probability $p_{i,\tau}$ that $X_{i,\tau}(g)$ is true does not depend on $g$. Taking expectations in (A) for $g=1$ and $i=1,2$ we get $\sum_{(i,\tau)\in J}p_{i,\tau}\ge2$, and taking expectations in (B) for $z=1$ we get $\sum_{(i,\tau)\in J}p_{i,\tau}\le1$.
+
+\emph{Step 3: the graph.} Let $T=\{\tau_1,\dots,\tau_d\}$, let $L\ge3$ be an odd number with $L>d$, and let $S\not\ni1$ be a finite symmetric generating set of $\Gamma$. The graph $G$ has the following vertices and edges, for all $g\in\Gamma$.
+\begin{enumerate}
+\item[(1)] Vertices $\tv(g),\fv(g),\bv(g)$, pairwise adjacent. For $s\in S$ and any two different letters $\mathsf u,\mathsf v\in\{\tv,\fv,\bv\}$ an edge between $\mathsf u(g)$ and $\mathsf v(gs)$.
+\item[(2)] For $(i,\tau)\in J$ vertices $x_{i,\tau}(g)$ and $\bar x_{i,\tau}(g)$, adjacent to each other and to $\bv(g)$.
+\item[(3)] For $i\in\{1,2\}$ vertices $w_{i,1}(g),\dots,w_{i,L}(g)$, which form a cycle in this order. The vertex $w_{i,l}(g)$ is adjacent to $x_{i,\tau_l}(g)$ if $l\le d$, and to $\fv(g)$ if $l>d$.
+\item[(4)] For every two-element subset $P=\{(i,\tau),(i',\tau')\}$ of $J$, with a fixed order of its elements, vertices $z_{P,1}(g),z_{P,2}(g),z_{P,3}(g)$, which form a triangle. They are adjacent to $\bar x_{i,\tau}(g\tau^{-1})$, to $\bar x_{i',\tau'}(g\tau'^{-1})$ and to $\fv(g)$, respectively.
+\end{enumerate}
+So $V(G)=\Gamma\times V_0$ with a finite set $V_0$, and every edge has the form $\{(g,v),(g\eta,v')\}$ with $(v,v',\eta)$ in a finite set that does not depend on $g$. Hence $G$ is locally finite, and $\gamma\cdot(g,v)=(\gamma g,v)$ defines an action of $\Gamma$ on $G$ by automorphisms, which is free on $V(G)$ and has $|V_0|$ orbits. The graph is connected: every vertex is connected to $\tv(g),\fv(g),\bv(g)$ for some $g$, and these triangles are connected with each other by (1), because $S$ generates $\Gamma$.
+
+\emph{Step 4: proper $3$-colourings of $G$.} Let $c$ be a proper $3$-colouring of $G$. Let $g\in\Gamma$, $s\in S$ and $\mathsf u\in\{\tv,\fv,\bv\}$. Both $\mathsf u(g)$ and $\mathsf u(gs)$ are adjacent to the two vertices $\mathsf v(g)$, $\mathsf v\ne\mathsf u$, which have different colours. So $c(\mathsf u(gs))=c(\mathsf u(g))$. Since $S$ generates $\Gamma$, there are three different colours $\Tc,\Fc,\Bc$ with $c(\tv(g))=\Tc$, $c(\fv(g))=\Fc$ and $c(\bv(g))=\Bc$ for all $g$. By (2) the vertices $x_{i,\tau}(g)$ and $\bar x_{i,\tau}(g)$ have the colours $\Tc$ and $\Fc$ in some order. Let $X_{i,\tau}(g)$ be the truth value of $c(x_{i,\tau}(g))=c(\tv(g))$. By (3) and Lemma~\ref{lem:cycle} the vertices $x_{i,\tau}(g)$, $\tau\in T$, and $\fv(g)$ do not all have the same colour. So at least one $x_{i,\tau}(g)$ has the colour $\Tc$, which is (A). By (4) and Lemma~\ref{lem:cycle} with $L=3$ the vertices $\bar x_{i,\tau}(g\tau^{-1})$ and $\bar x_{i',\tau'}(g\tau'^{-1})$ do not both have the colour $\Fc$. So $X_{i,\tau}(g\tau^{-1})$ and $X_{i',\tau'}(g\tau'^{-1})$ are not both true, which is (B) for $z=g$.
+
+The map $c\mapsto(X_{i,\tau}(g))$ is equivariant: the truth values for $\gamma\cdot c=c(\gamma^{-1}\,\cdot)$ at $g$ are those for $c$ at $\gamma^{-1}g$. So a $\Gamma$-invariant probability measure on the proper $3$-colourings of $G$ would give an invariant random family with (A) and (B), in contradiction to Step 2.
+
+\emph{Step 5: the chromatic number.} Since $G$ contains triangles, $\chi(G)\ge3$. Take the truth values $X_{i,\tau}(g)$ of Step 1 and three different colours $\Tc,\Fc,\Bc$. Give $\tv(g),\fv(g),\bv(g)$ the colours $\Tc,\Fc,\Bc$. Give $x_{i,\tau}(g)$ the colour $\Tc$ if $X_{i,\tau}(g)$ is true and the colour $\Fc$ otherwise, and give $\bar x_{i,\tau}(g)$ the other one of the colours $\Tc,\Fc$. The edges in (1) and (2) have endpoints of different colours. By (A) one of the outer neighbours of the cycle $w_{i,1}(g),\dots,w_{i,L}(g)$ has the colour $\Tc$, and another one, $\fv(g)$, has the colour $\Fc$. By (B) one of the two vertices $\bar x$ adjacent to the triangle $z_{P,1}(g),z_{P,2}(g),z_{P,3}(g)$ has the colour $\Tc$, while $\fv(g)$ has the colour $\Fc$. By Lemma~\ref{lem:cycle} the colouring extends to all these cycles and triangles, independently of each other, because the vertices $w_{i,l}(g)$ and $z_{P,l}(g)$ have no other neighbours. So $\chi(G)=3$.
+\end{proof}
+
+If $\Gamma$ is amenable and acts by automorphisms on a countable graph $G$ with $\chi(G)<\infty$, then there is a $\Gamma$-invariant probability measure on the proper $\chi(G)$-colourings of $G$, by the argument of Lemma~\ref{lem:facts}(e). A locally finite graph with an action with finitely many orbits has bounded degree, hence finite chromatic number. So for connected locally finite graphs with a free action with finitely many orbits the property in the question of Lyons and Schramm characterizes amenability among the finitely generated groups.
+
+Steps 1 and 2 are a variant of a known fact. A group $\Gamma$ is non-amenable if and only if there is a surjective $2$-to-$1$ map $\phi\colon\Gamma\to\Gamma$ with $g^{-1}\phi(g)$ in a fixed finite set \cite[Theorem~4.9.2]{CC}. For a suitable finite set these maps are encoded by the paradoxical subshift of \cite[Section~4]{BSS}, a non-empty subshift of finite type, which has no invariant probability measure by the argument of Step 2. We use an injective map $\Gamma\times\{1,2\}\to\Gamma$ instead of a surjective $2$-to-$1$ map. Steps 3--5 are the usual reduction of satisfiability to $3$-colouring, with one set of reference colours at every element of the group.
+
+\section{Three explicit examples}\label{s:examples}
+
+In two of the examples the constraints hold in both directions. Then the count in Lemma~\ref{lem:forcing} can be improved.
+
+\begin{lemma}\label{lem:count}
+Let $K\ge2$, let $W$ be a finite set with $|W|>K$, and let $l_v,r_v\in[K]$, $v\in W$, be such that $l_v\ne r_w$ for all $v\ne w$ in $W$. Then $l_v=r_v$ holds for at most $K-2$ elements $v\in W$.
+\end{lemma}
+
+\begin{proof}
+Let $I=\{v\in W:l_v=r_v\}$. If $v\ne w$ are in $I$, then $l_v\ne r_w=l_w$. So the colours $l_v$, $v\in I$, are pairwise different and $|I|\le K<|W|$. Hence there is $w\in W\setminus I$. The colours $l_w$ and $r_w$ are different, and neither of them is one of the colours $l_v=r_v$, $v\in I$. So $|I|+2\le K$.
+\end{proof}
+
+\subsection{Sixteen generators of the free group}
+
+\begin{theorem}\label{thm:sixteen}
+Let $S_0=\{a^{\pm1},a^{\pm3}\}\cup\{(b^ja^2)^{\pm1}:j=\pm1,\pm2,\pm3\}\subset F_2$. Then $S_0$ generates $F_2$, $\chi(F_2,S_0)=3$ and $\chinv(F_2,S_0)=4$.
+\end{theorem}
+
+\begin{proof}
+The set $S_0$ generates $F_2$, because $a\in S_0$ and $b=(ba^2)a^{-1}a^{-1}$.
+
+\emph{Lower bound for $\chinv$.} Let $f$ be an invariant random proper $3$-colouring and $q=\PP(f(1)=f(a^2))$. The points $1,a,a^2,a^3$ form a $4$-cycle, because $a,a^3\in S_0$. If $f(1)\ne f(a^2)$, then $f(a)$ and $f(a^3)$ are both equal to the third colour. So always $f(1)=f(a^2)$ or $f(a)=f(a^3)$. By \eqref{eq:inv} both events have probability $q$, so $2q\ge1$. On the other hand, for $v\ne w$ in $\{0,1,2,3\}$ the vertices $b^v$ and $b^wa^2=b^v\cdot b^{w-v}a^2$ are adjacent. So Lemma~\ref{lem:count} with $K=3$, $W=\{0,1,2,3\}$, $l_v=f(b^v)$ and $r_v=f(b^va^2)$ shows that $f(b^v)=f(b^va^2)$ for at most one $v\in W$. By \eqref{eq:inv} $4q\le1$, a contradiction. So $\chinv\ge4$.
+
+\emph{Upper bound for $\chinv$.} The homomorphism $\pi\colon F_2\to\Z/4$ with $\pi(a)=1$ and $\pi(b)=0$ maps $S_0$ onto $\{1,2,3\}$. By Lemma~\ref{lem:facts}(c) $\chinv\le4$.
+
+\emph{The chromatic number.} Let $\cP$ be the set of all $c\colon\Z\to[3]$ with $c(n)\ne c(n+1)$ and $c(n)\ne c(n+3)$ for all $n$. It is shift invariant, and it contains the maps that alternate between two colours. Let $c\in\cP$, let $p,q$ be the colours given by Lemma~\ref{lem:colours}(a) for $x=c(0)$ and $y=c(2)$, and let $r$ be the colour different from $p$ and $q$. Put $c_0=c$, and for $i\ne0$ let $c_i(n)=r$ for odd $n$, $c_i(n)=p$ for $n\equiv0$ and $c_i(n)=q$ for $n\equiv2$ modulo $4$. Then $c_i\in\cP$, because $n+1$ and $n+3$ have a different parity from $n$, and $c_i(0)\ne c_{i'}(2)$ for $i\ne i'$ by \eqref{eq:lr}. Let $f$ be the map of Lemma~\ref{lem:tree}. By part (a) of that lemma $f(g)\ne f(ga)$ and $f(g)\ne f(ga^3)$ for all $g$. For an edge $g\sim gb^ja^2$ write $g=ub^i$ with $u\in\mathcal N$ and $i\in\Z$. Then $f(g)=c_i(0)\ne c_{i+j}(2)=f(gb^ja^2)$. So $\chi\le3$, and $\chi\ne2$ by Lemma~\ref{lem:facts}(a).
+\end{proof}
+
+\subsection{Products of free groups and free abelian groups}
+
+\begin{theorem}\label{thm:product}
+Let $n\ge2$ and let $D\subset\Z^n$ contain exactly one vector of every pair $\{h,-h\}$ with $h\in\{-1,0,1\}^n\setminus\{0\}$. Let $F$ be the free group with basis $\{b_h:h\in D\}$, which has rank $(3^n-1)/2$, and let $\Gamma=F\times\Z^n$. Let $m\ge8^n$ and
+\[
+S=\{(b_h^j,h)^{\pm1}:h\in D,\ 1\le j\le m\}.
+\]
+Then $S$ generates $\Gamma$, $\chi(\Gamma,S)=3$ and $\chinv(\Gamma,S)=2^n$. The group $\Gamma$ is torsion-free, residually finite and one-ended.
+\end{theorem}
+
+\begin{proof}
+For $h\in D$ we have $(b_h^2,h)(b_h,h)^{-1}=(b_h,0)$. So $\langle S\rangle$ contains $(b_h,0)$ and $(1,h)$ for all $h\in D$. Since $D$ contains each unit vector or its negative, $S$ generates $\Gamma$. Free groups and $\Z^n$ are torsion-free and residually finite, and so are their products. The group $\Gamma$ is one-ended by Lemma~\ref{lem:oneend}, applied to a unit vector in $\Z^n$.
+
+\emph{Lower bound for $\chinv$.} Suppose that $f$ is an invariant random proper colouring with $c<2^n$ colours. Let $h\in D$. Lemma~\ref{lem:forcing} with $\beta=(b_h,0)$ and $v=(1,h)$ applies, because $\beta^jv=(b_h^j,h)\in S$ for $1\le j\le m$. So $\PP(f(g)=f(g\,(1,h)))\le c/(m+1)<2^n/8^n=4^{-n}$ for all $g\in\Gamma$. Two different points $x,y\in\{0,1\}^n$ satisfy $y-x=h$ or $x-y=h$ for some $h\in D$. So $\PP(f(1,x)=f(1,y))<4^{-n}$. There are fewer than $4^n/2$ pairs of such points. Hence with probability greater than $\frac12$ the $2^n$ points $(1,x)$, $x\in\{0,1\}^n$, have different colours, which is impossible with $c$ colours. So $\chinv\ge2^n$.
+
+\emph{Upper bound for $\chinv$.} Let $V=(\Z/2)^n$. The homomorphism $\Gamma\to V$, $(w,x)\mapsto x\bmod2$, maps $S$ into $V\setminus\{0\}$, because the entries of $h\in D$ are $0,\pm1$ and not all $0$. By Lemma~\ref{lem:facts}(c) $\chinv\le2^n$.
+
+\emph{The chromatic number.} By Lemma~\ref{lem:facts}(c), applied to the homomorphism $(w,x)\mapsto(w,x\bmod2)$, for $\chi\le3$ it is enough to find a map $f\colon F\times V\to[3]$ with
+\begin{equation}\label{eq:FV}
+f(w,x)\ne f(wb_h^j,x+h)\qquad(w\in F,\ x\in V,\ h\in D,\ j\ne0),
+\end{equation}
+where we write $h$ also for the image of $h$ in $V$. Note that $h\ne0$ and $x+h+h=x$ in $V$. For $\psi\colon V\to[3]$ and $h\in D$ we define a map $\Phi_h\psi\colon V\to[3]$ as follows. For every pair $\{x,x+h\}\subset V$, with one of its two elements called $x$, we apply Lemma~\ref{lem:colours}(a) to the colours $\psi(x),\psi(x+h)$ and put $(\Phi_h\psi(x),\Phi_h\psi(x+h))=(p,q)$. Then for all $x\in V$
+\begin{equation}\label{eq:Phi}
+\Phi_h\psi(x)\ne\Phi_h\psi(x+h)\qquad\text{and}\qquad\Phi_h\psi(x)\ne\psi(x+h).
+\end{equation}
+Define maps $\psi_w\colon V\to[3]$ for $w\in F$ by induction on the number of syllables of the reduced word $w$. The map $\psi_1$ is arbitrary. Every $w\ne1$ is in exactly one way $w=w'b_h^i$ with $h\in D$, $i\ne0$ and a reduced word $w'$ that does not end with $b_h^{\pm1}$; put $\psi_w=\Phi_h\psi_{w'}$. Let $f(w,x)=\psi_w(x)$. To check \eqref{eq:FV} let $w'$ be the element of $w\langle b_h\rangle$ whose reduced word does not end with $b_h^{\pm1}$, and let $w=w'b_h^i$. Then $wb_h^j=w'b_h^{i+j}$. If $i\ne0\ne i+j$, then \eqref{eq:FV} says that $\Phi_h\psi_{w'}(x)\ne\Phi_h\psi_{w'}(x+h)$. If $i=0$, it says that $\psi_{w'}(x)\ne\Phi_h\psi_{w'}(x+h)$, and if $i+j=0$, it says that $\Phi_h\psi_{w'}(x)\ne\psi_{w'}(x+h)$. All this holds by \eqref{eq:Phi}. So $\chi\le3$.
+
+Finally $\chi\ne2$ by Lemma~\ref{lem:facts}(a), because $\chinv=2^n>2$. So $\chi=3$.
+\end{proof}
+
+The same proof gives $\chi=3$ and $\chinv=2^n$ for the group $F\times(\Z/2)^n$ and the image of $S$ in it.
+
+\subsection{A family of one-relator groups}
+
+\begin{theorem}\label{thm:torus}
+Let $m\ge7$ be odd, $\Gamma_m=\langle a,b\mid a^5=b^m\rangle$ and
+\[
+S=\{a^{\pm1},a^{\pm4},a^{\pm6},a^{\pm9}\}\cup\{b^j:j\text{ odd},\ m\nmid j,\ |j|\le2m-1\}.
+\]
+Then $\Gamma_m$ is torsion-free and one-ended, $S\not\ni1$ is a symmetric generating set with $2m+6$ elements, $\chi(\Gamma_m,S)=3$ and $\chinv(\Gamma_m,S)=5$.
+\end{theorem}
+
+If $5\nmid m$, then $\Gamma_m$ is the group of the $(5,m)$ torus knot.
+
+\begin{proof}
+Let $A=\langle a\rangle$, $B=\langle b\rangle$, $t=a^5=b^m$ and $C=\langle t\rangle$. The group $\Gamma_m$ is the amalgam $A*_CB$ of two infinite cyclic groups, and $t$ is central. In an amalgam every element of finite order is conjugate to an element of one of the factors \cite[Section~I.1.3]{Se}. So $\Gamma_m$ is torsion-free and $1\notin S$. We have $a,b\in S$. Since $a^i\notin C$ for $5\nmid i$, the two parts of $S$ are disjoint; they have $8$ and $2m-2$ elements. The element $t$ has infinite order and $\Gamma_m/\langle t\rangle=C_5*C_m$ is infinite. So $\Gamma_m$ is one-ended by Lemma~\ref{lem:oneend}.
+
+\emph{Lower bound for $\chinv$.} Suppose that $f$ is an invariant random proper $4$-colouring and let $q=\PP(f(1)=f(t))$. By \eqref{eq:inv} $q=\PP(f(g)=f(gt))$ for all $g\in\Gamma_m$.
+
+Let $X_i=\{f(a^i),f(a^{i+5})\}$ for $0\le i\le4$. The differences between elements of $\{i,i+5\}$ and $\{i+1,i+6\}$ are $1,6,-4,1$, and those between elements of $\{4,9\}$ and $\{0,5\}$ are $-4,1,-9,-4$. All these numbers belong to $\{\pm1,\pm4,\pm6,\pm9\}$. So $X_i\cap X_{i+1}=\emptyset$ for all $i$, with indices modulo $5$, and every colour belongs to at most two of the five sets $X_i$. Hence $\sum_i|X_i|\le2\cdot4=8$, and at least two of the sets $X_i$ have only one element. So $f(a^i)=f(a^it)$ for at least two $i\in\{0,\dots,4\}$, and $5q\ge2$.
+
+For $0\le n<m$ let $e_n$ be the even and $o_n$ the odd element of $\{n,n+m\}$; recall that $m$ is odd. For $n\ne n'$ the number $o_{n'}-e_n$ is odd, congruent to $n'-n\not\equiv0$ modulo $m$, and at most $2m-1$ in absolute value. So $b^{e_n}$ and $b^{o_{n'}}$ are adjacent. Lemma~\ref{lem:count} with $K=4<m$, $W=\{0,\dots,m-1\}$, $l_n=f(b^{e_n})$ and $r_n=f(b^{o_n})$ shows that $f(b^n)=f(b^nt)$ for at most two $n\in\{0,\dots,m-1\}$. So $mq\le2$.
+
+Together $\frac25\le q\le\frac2m\le\frac27$, a contradiction. So $\chinv\ge5$.
+
+\emph{Upper bound for $\chinv$.} Since $m$ is odd, $5m=5$ in $\Z/10$, and there is a homomorphism $\pi\colon\Gamma_m\to\Z/10$ with $\pi(a)=1$ and $\pi(b)=5$. It maps $S$ onto $\{\pm1,\pm4,5\}\not\ni0$. Define $\kappa\colon\Z/10\to\Z/5$ by $\kappa(i)=2i$ and $\kappa(i+5)=2i+1$ for $0\le i\le4$. Then $\kappa$ maps the pair $\{i,i+5\}$ onto the two-element set $\{2i,2i+1\}$, which depends only on $i$ modulo $5$. Elements of $\Z/10$ that differ by $5$ have different colours. Elements that differ by $\pm1$ or $\pm4$ lie in two pairs whose indices differ by $\pm1$ modulo $5$, and $\{2i,2i+1\}\cap\{2i+2,2i+3\}=\emptyset$ in $\Z/5$. So $\kappa$ is a proper $5$-colouring of $\Cay(\Z/10,\pi(S))$, and $\chinv\le5$ by Lemma~\ref{lem:facts}(c).
+
+\emph{The chromatic number.} The points $1,a,a^2,a^3,a^4$ form a $5$-cycle, so $\chi\ge3$. Let $\cT$ be the graph whose vertices are the left cosets of $A$ and the left cosets of $B$ and whose edges are the left cosets of $C$, where $gC$ joins $gA$ and $gB$. This is a tree \cite[Section~I.4.1]{Se}. Two cosets $gA$ and $hB$ intersect in one left coset of $C$ if they are adjacent in $\cT$, and are disjoint otherwise. Every edge of $\Cay(\Gamma_m,S)$ lies in one left coset of $A$ or of $B$. We call a colouring of a coset $gC$ \emph{constant} if the colour of $gt^k$ does not depend on $k$, and \emph{alternating} if $gt^k$ has one colour for even $k$ and another one for odd $k$. We colour the left cosets of $A$ and $B$ one after the other in the order of their distance from $A$ in $\cT$, such that all left cosets of $C$ have constant or alternating colourings. A new coset meets the union of the earlier ones in exactly one left coset of $C$, which corresponds to the first edge on the way to $A$ in $\cT$. So it is enough to prove the following two statements, in which the cosets of $5\Z$ and of $m\Z$ take the role of the cosets of $C$.
+\begin{enumerate}
+\item[(A)] Every constant or alternating colouring of $5\Z$ with the colours $1,2,3$ extends to a proper $3$-colouring of $\Cay(\Z,\{\pm1,\pm4,\pm6,\pm9\})$ that is constant or alternating on every coset of $5\Z$.
+\item[(B)] Every constant or alternating colouring of $m\Z$ with the colours $1,2,3$ extends to a $3$-colouring of $\Z$ that is constant or alternating on every coset of $m\Z$ and gives different colours to any two integers whose difference is odd and not divisible by $m$.
+\end{enumerate}
+
+Proof of (A). The differences $\pm1,\pm4,\pm6,\pm9$ are congruent to $\pm1$ modulo $5$. So only consecutive classes modulo $5$ are adjacent. Let $\{x,y,z\}=\{1,2,3\}$. If $5\Z$ has the constant colour $x$, give the classes of $0,1,2,3,4$ the colours $x,y,x,y,z$. If $5\Z$ has alternately the colours $x$ and $y$, give the classes of $1,2,3,4$ the colours $z,x,y,z$.
+
+Proof of (B). Since $m$ is odd, $mk$ and $k$ have the same parity. If $mk$ has the colour $x$ for even $k$ and the colour $y\ne x$ for odd $k$, give the colour $x$ to all even and $y$ to all odd integers. If $m\Z$ has the constant colour $x$ and $\{x,y,z\}=\{1,2,3\}$, give the colour $y$ to the even and the colour $z$ to the odd integers outside $m\Z$. Two integers whose difference is odd and not divisible by $m$ have different parity and are not both in $m\Z$, so their colours are different. All cosets of $m\Z$ other than $m\Z$ itself have alternating colourings.
+
+To start, colour $A$ by (A) with a constant colouring of $C$.
+\end{proof}
+
+\begin{remark}\label{rem:Fer}
+With three colours the two counts in the lower bound for $\chinv$ become: at least four of the five sets $X_i$ have one element, and $f(b^n)=f(b^nt)$ for at most one $n$. So $5q\ge4$ and $mq\le1$, and $\chinv(\Gamma_m,S)\ge4$ for all odd $m\ge5$. These two counts are, for a central involution $t$ instead of an element of infinite order and for four instead of $m$ pairs, Lemmas~2 and~3 of \cite{Fer}, and the comparison of the two frequencies is the argument of \cite{Fer}. In Theorem~\ref{thm:sixteen} the $5$-cycle of pairs is replaced by a $4$-cycle in $\langle a\rangle$.
+\end{remark}
+
+\section{Finite quotients and measure preserving actions}\label{s:actions}
+
+We mention two standard facts that translate the results into statements on finite graphs and on graphs of actions; compare \cite{CK} and \cite[Section~6.7]{KM}.
+
+\begin{proposition}\label{prop:finite}
+Let $S\not\ni1$ be a symmetric subset of a group $\Gamma$, and let $\Gamma$ act on a finite set $Y$ such that no $s\in S$ has a fixed point. Then the graph on $Y$ with the edges $\{y,sy\}$, $y\in Y$, $s\in S$, has chromatic number at least $\chinv(\Gamma,S)$. In particular $\chi(Q,\pi(S))\ge\chinv(\Gamma,S)$ for every homomorphism $\pi$ from $\Gamma$ to a finite group $Q$ with $1\notin\pi(S)$.
+\end{proposition}
+
+\begin{proof}
+Let $c$ be a proper colouring of the graph on $Y$, let $y$ be uniformly distributed on $Y$ and put $f(g)=c(g^{-1}y)$. Then $f(gs)=c(s^{-1}g^{-1}y)\ne c(g^{-1}y)=f(g)$ for $s\in S$, and $g\mapsto f(\gamma^{-1}g)=c(g^{-1}\gamma y)$ has the same law as $f$, because $\gamma y$ is uniformly distributed. The second statement is part of Lemma~\ref{lem:facts}(c).
+\end{proof}
+
+So $\Cay(F_2,S_{3,K})$ is $3$-colourable and $F_2$ is residually finite, but for every homomorphism $\pi$ from $F_2$ onto a finite group $Q$ with $1\notin\pi(S_{3,K})$ the graph $\Cay(Q,\pi(S_{3,K}))$ has chromatic number at least $K$. Taking homomorphisms that are injective on large balls, one obtains finite Cayley graphs with chromatic number at least $K$ in which all balls of a given radius are $3$-colourable.
+
+Let $S\not\ni1$ be a finite symmetric subset of $\Gamma$ and consider a free measure preserving action of $\Gamma$ on a standard probability space $(X,\mu)$. Let $\mathcal G$ be the graph on $X$ with the edges $\{x,s\cdot x\}$, $s\in S$. Its \emph{measurable chromatic number} $\chi_\mu(\mathcal G)$ is the least $K$ such that $\mathcal G$ has a measurable proper $K$-colouring after removing an invariant null set. Its \emph{approximate measurable chromatic number} $\chi_\mu^{\mathrm{ap}}(\mathcal G)\le\chi_\mu(\mathcal G)$ is the least $K$ such that for every $\varepsilon>0$ there is a measurable set of measure greater than $1-\varepsilon$ on which $\mathcal G$ has a measurable proper $K$-colouring.
+
+\begin{proposition}\label{prop:measurable}
+For every free measure preserving action as above $\chi_\mu^{\mathrm{ap}}(\mathcal G)\ge\chinv(\Gamma,S)$. There is a free measure preserving action with $\chi_\mu(\mathcal G)=\chinv(\Gamma,S)$.
+\end{proposition}
+
+\begin{proof}
+Let $K=\chi_\mu^{\mathrm{ap}}(\mathcal G)$, which we may assume to be finite. For $\varepsilon>0$ there is a measurable map $c_\varepsilon\colon X\to\{0,1,\dots,K\}$ with $\mu(c_\varepsilon=0)<\varepsilon$ and $c_\varepsilon(x)\ne c_\varepsilon(s\cdot x)$ for $s\in S$ whenever both colours are not $0$. Put $f_\varepsilon(g)=c_\varepsilon(g^{-1}\cdot x)$, where $x$ has the law $\mu$. The random map $f_\varepsilon$ is invariant. Let $f$ be a random map whose law is a weak-$*$ limit point of the laws of $f_\varepsilon$ as $\varepsilon\to0$. It is invariant. The events $f(1)=0$ and $f(1)=f(s)\ne0$, $s\in S$, depend on finitely many coordinates only, so $\PP(f(1)=0)=0$ and $\PP(f(1)=f(s)\ne0)=0$. Hence $f$ is an invariant random proper $K$-colouring, and $K\ge\chinv(\Gamma,S)$.
+
+For the second statement \cite[p.~79]{KM} let $\nu$ be the law of an invariant random proper $K$-colouring with $K=\chinv(\Gamma,S)$, and take any free measure preserving action of $\Gamma$ on a standard probability space $(Y,\rho)$. The product action on $[K]^\Gamma\times Y$ is free and preserves $\nu\times\rho$. The map $(f,y)\mapsto f(1)$ is a proper $K$-colouring of its graph almost everywhere, because $(s\cdot f)(1)=f(s^{-1})\ne f(1)$ for $s\in S$ and $\nu$-almost all $f$. So $\chi_{\nu\times\rho}(\mathcal G)\le K$, and equality holds by the first statement.
+\end{proof}
+
+So $\chinv(\Gamma,S)$ is the minimum of $\chi_\mu(\mathcal G)$ over all free measure preserving actions of $\Gamma$ on standard probability spaces. That $\chi_\mu(\mathcal G)$ is not bounded by a function of $\chi(\Gamma,S)$ was known for special actions: for the Bernoulli shifts of the free groups $F_n$ with their standard generators, whose Cayley graphs are trees, $\chi_\mu(\mathcal G)$ tends to infinity with $n$ \cite{LN,CK}, \cite[Section~6.7]{KM}. In that case the minimum over all actions is $2$. Theorem~\ref{thm:SkK} shows that the minimum is not bounded by a function of $\chi(\Gamma,S)$ either: for $S_{k,K}$ every free measure preserving action of $F_2$ has $\chi_\mu^{\mathrm{ap}}(\mathcal G)\ge K$. For the set $S_\infty$ of Theorem~\ref{thm:infinite} no measure preserving action of $F_2$ has a measurable proper colouring with countably many colours, although the Cayley graph is $3$-colourable. By Lemma~\ref{lem:facts}(a) this cannot happen for bipartite Cayley graphs.
+
+\section{Open questions}\label{s:open}
+
+\begin{enumerate}
+\item[(1)] \emph{Non-amenable groups without non-abelian free subgroups.} Does every finitely generated non-amenable group have a finite symmetric generating set $S$ with $\chinv(\Gamma,S)>\chi(\Gamma,S)$? A positive answer would show that equality for all finite generating sets characterizes amenability. Our colourings with few colours use the tree of cosets. In general one would need a set $S$ for which a paradoxical decomposition gives a colouring with few colours of a graph with only one orbit. In the proof of Theorem~\ref{thm:orbits} the different roles are played by vertices in different orbits.
+\item[(2)] \emph{Recurrence.} Does every countable non-amenable group contain a set of measurable recurrence that is not a set of chromatic recurrence, or, as in Bergelson's conjecture, not a set of topological recurrence? For groups without non-abelian free subgroups this is not settled here. By Proposition~\ref{prop:limit} a symmetric set $S\not\ni1$ of measurable, but not of chromatic, recurrence contains finite sets with bounded $\chi$ and unbounded $\chinv$.
+\item[(3)] \emph{Growth.} How fast can $\chinv(\Gamma,S)$ grow in terms of $|S|$ if $\chi(\Gamma,S)=3$?
+\item[(4)] \emph{Periodic colourings of Cayley graphs.} Does Theorem~\ref{thm:periodic} hold with Cayley graphs $G$?
+\item[(5)] \emph{Planar graphs.} The case $c=4$ of the question of Aldous and Lyons for planar quasi-transitive graphs is not settled here. The graphs $\Cay(F_2,S_{k,K})$ are not planar. With $\beta_2=a^{-4}b^Ka^4$ as in Section~\ref{ss:lower}, the vertices $\beta_2^v$, $v=0,1,2$, are adjacent to the vertices $\beta_2^wa^2$, $w=3,4,5$, because $\beta_2^{-v}\beta_2^wa^2=s_{2,w-v}$. So the graphs contain $K_{3,3}$.
+\end{enumerate}
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+
+\bibitem{Ab}
+M.~Ab\'ert, \emph{Some questions}, problem list, 2~November 2010, \url{https://users.renyi.hu/~abert/questions.pdf}.
+
+\bibitem{AEG}
+T.~Abrishami, L.~Esperet, U.~Giocanti, M.~Hamann, P.~Knappe and R.~G.~M\"oller, \emph{Periodic colorings and orientations in infinite graphs}, Comb. Theory \textbf{5} (2025), no.~4, Paper No.~5; arXiv:2411.01951 (numbering of statements as in arXiv version~3).
+
+\bibitem{AL}
+D.~Aldous and R.~Lyons, \emph{Processes on unimodular random networks}, Electron. J. Probab. \textbf{12} (2007), no.~54, 1454--1508; arXiv:math/0603062.
+
+\bibitem{BSS}
+S.~Barbieri, M.~Sablik and V.~Salo, \emph{Self-simulable groups}, Trans. Amer. Math. Soc. \textbf{379} (2026), no.~4, 2255--2306; arXiv:2104.05141.
+
+\bibitem{Be1}
+V.~Bergelson, \emph{Ergodic Ramsey theory---an update}, in: Ergodic Theory of $\Z^d$ Actions, London Math. Soc. Lecture Note Ser. \textbf{228}, Cambridge Univ. Press, Cambridge, 1996, 1--61.
+
+\bibitem{Be2}
+V.~Bergelson, \emph{Questions on amenability}, Enseign. Math. (2) \textbf{54} (2008), 28--30.
+
+\bibitem{BM}
+V.~Bergelson and R.~McCutcheon, \emph{Recurrence for semigroup actions and a non-commutative Schur theorem}, in: Topological Dynamics and Applications, Contemp. Math. \textbf{215}, Amer. Math. Soc., Providence, RI, 1998, 205--222 (numbering of statements as in the authors' preprint of July 1997).
+
+\bibitem{CC}
+T.~Ceccherini-Silberstein and M.~Coornaert, \emph{Cellular Automata and Groups}, Springer Monographs in Mathematics, Springer-Verlag, Berlin, 2010.
+
+\bibitem{CK}
+C.~T.~Conley and A.~S.~Kechris, \emph{Measurable chromatic and independence numbers for ergodic graphs and group actions}, Groups Geom. Dyn. \textbf{7} (2013), no.~1, 127--180.
+
+\bibitem{CKT}
+C.~T.~Conley, A.~S.~Kechris and R.~D.~Tucker-Drob, \emph{Ultraproducts of measure preserving actions and graph combinatorics}, Ergodic Theory Dynam. Systems \textbf{33} (2013), no.~2, 334--374.
+
+\bibitem{CMT}
+C.~T.~Conley, A.~S.~Marks and R.~D.~Tucker-Drob, \emph{Brooks' theorem for measurable colorings}, Forum Math. Sigma \textbf{4} (2016), Paper No.~e16.
+
+\bibitem{Fa}
+S.~Farhangi, \emph{Furstenberg correspondence for countable monoids and $IP_r^*$-Szemer\'edi for countably infinite groups}, unrefereed preprint, version~2, 14~December 2026, \url{https://hexagonmath.org/2612.01756v2}.
+
+\bibitem{Fer}
+A.~Ferudun, \emph{A Cayley graph with chromatic number three and no invariant random three-coloring}, unrefereed preprint, 12~October 2026, \href{https://doi.org/10.5281/zenodo.23309993}{doi:10.5281/zenodo.23309993}.
+
+\bibitem{Fo}
+E.~F\o lner, \emph{On groups with full Banach mean value}, Math. Scand. \textbf{3} (1955), 243--254.
+
+\bibitem{Ha}
+M.~Hall, Jr., \emph{Distinct representatives of subsets}, Bull. Amer. Math. Soc. \textbf{54} (1948), 922--926.
+
+\bibitem{KM}
+A.~S.~Kechris and A.~S.~Marks, \emph{Descriptive graph combinatorics}, survey, version of 9~October 2020, \url{https://math.berkeley.edu/~marks/papers/combinatorics20book.pdf}.
+
+\bibitem{LN}
+R.~Lyons and F.~Nazarov, \emph{Perfect matchings as IID factors on non-amenable groups}, European J. Combin. \textbf{32} (2011), no.~7, 1115--1125; arXiv:0911.0092.
+
+\bibitem{Se}
+J.-P.~Serre, \emph{Trees}, translated from the French by J.~Stillwell, Springer-Verlag, Berlin--New York, 1980.
+
+\bibitem{Ti}
+J.~Tits, \emph{Free subgroups in linear groups}, J. Algebra \textbf{20} (1972), 250--270.
+
+\end{thebibliography}
+
+\end{document}
