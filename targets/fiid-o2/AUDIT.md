@@ -103,4 +103,7 @@ Corollaries B4, B5 and Z VALID WITH FIX F1.
   version 2 with F1–F3 requested. Recording of item (8) waits for blind B; if blind B fails, (8)(a) and the parts of (8)(b) that
   passed both checks are recorded alone.
 
-**Open:** blind reconstruction B; constructor version 2.
+**Constructor version 2 DONE 09:38 PT** (`constructor_A.md` md5 c43bfcaa…, 1045 lines): F1 (Borel scope of B4, B5, Z), F2, F3,
+F4 applied; Remark R1 added after Corollary Z. Confirmation requested from the auditor (bc-7020f510) at 09:51 PT.
+
+**Open:** blind reconstruction B (bc-51e45295); auditor's confirmation of version 2.

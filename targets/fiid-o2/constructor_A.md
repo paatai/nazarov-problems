@@ -2,13 +2,20 @@ Curated by Paata Ivanisvili
 
 # Constructor A — target `fiid-o2` (problem N196, missing lemma O2): helical columns
 
+Version 2 (December 21, 2026, 9:38 AM PST), fixes from `audit_hostile_A.md` §6: F1 Borel scope of Corollaries B4, B5,
+Z (FIID for every S; Borel when ⟨S_odd⟩ has infinite index); F2 credit in "The O2 examples" (§9); F3 Gallai's lemma
+cited as Lovász–Plummer, Theorem 3.1.13; F4 sheet text superseded by the audit's §9. Remark R1 added after Corollary Z.
+No other change to the mathematics.
+
 STATUS: (a) PROVED (Theorem H, Corollaries H1–H3: in the hexacosm group every S containing (w,2) with w ∉ (I+ρ)Z² is
 Borel-matchable; with Corollary F, in both groups every S containing an element of t-exponent ±2 is Borel-matchable; the
-hexacosm example {(e₁t³)^{±1}, (e₁t²)^{±1}} is settled). (b) PROVED, all of it (Corollary Z: in both groups every finite
-symmetric generating set is Borel-matchable, so the class of (5)(d) is empty). Tricosm: Corollary B5 (uses Gallai's
-lemma). Hexacosm: Corollary O1 (Theorem K, or the new Theorem O after conjugating an odd element to t^q). The first
-tricosm example {(e₁t³)^{±1}, (t⁴)^{±1}} is Corollary K1, and t-exponent ±4 in general is Corollary K4. No missing lemma
-remains.
+hexacosm example {(e₁t³)^{±1}, (e₁t²)^{±1}} is settled). (b) PROVED (Corollary Z: in both groups every Cayley graph has
+an FIID perfect matching, and every finite symmetric generating set S with ⟨S_odd⟩ of infinite index is Borel-matchable;
+in particular every set in the class of (5)(d) is Borel-matchable). Tricosm: Corollary B5 (uses Gallai's lemma).
+Hexacosm: Corollary O1 (Theorem K, or the new Theorem O after conjugating an odd element to t^q). The first tricosm
+example {(e₁t³)^{±1}, (t⁴)^{±1}} is Corollary K1, and t-exponent ±4 in general is Corollary K4. No missing lemma remains
+for target (b). Borel-matchability of the generating sets with ⟨S_odd⟩ of finite index that no Borel result covers
+(e.g. {t^{±1}, (e₁t)^{±1}}) is not claimed.
 
 Timestamps are PT, from `TZ=America/Los_Angeles date`. Readings and `code_A/` before 6:40 AM PST; this file begun
 6:53 AM PST; part (a) complete before 7:52 AM PST; Theorem O, Corollaries O1 and Z and §12 written from 8:10 AM PST.
@@ -46,13 +53,13 @@ extension (H2⁺) with orientation-dependent bridges (Lemma S⁺).
 | K1 | Tricosm {(e₁t³)^{±1}, (t⁴)^{±1}} (first example of (b)) is Borel-matchable | [proved] | §8; K |
 | K″, K4 | Theorem K″ (t⁴, an odd power of t and an even b = (w_b,h_b), w_b ≠ 0, in S); Corollary K4: in both groups every S with an element of t-exponent ±4 is Borel-matchable | [proved] | §9; C, K, ψ_u and Lemma F0 (verified) |
 | K⁺, K5 | Theorem K⁺: general routes g₁, …, g_n for c with c³ central, conditions (R1)–(R3); Corollary K5: one-element routes, criterion ν₂(h(g)) ≠ ν₂(2m) | [proved] | §9; C, 7.1, 7.2 |
-| 10.1, B‴ | Lemma 10.1 (two phases from a pairing of the columns of an odd a with a³ central); Theorem B‴ (i)–(iv), tricosm | [proved; (iv) uses Gallai's lemma, cited] | §10; Lemma T*, I1, §3.2 (verified) |
-| B4, B5 | Tricosm: every S with a non-central odd element (B4), and every S (B5), is Borel-matchable | [proved; B5 uses Gallai's lemma] | §10; B‴, K, Lemma 6.1 (verified) |
+| 10.1, B‴ | Lemma 10.1 (two phases from a pairing of the columns of an odd a with a³ central); Theorem B‴ (i)–(iv), tricosm | [proved; (iv) uses Gallai's lemma, cited: Lovász–Plummer, *Matching Theory*, Theorem 3.1.13] | §10; Lemma T*, I1, §3.2 (verified) |
+| B4, B5 | Tricosm: every S with a non-central odd element (B4), and every S (B5), has an FIID perfect matching, and is Borel-matchable if ⟨S_odd⟩ has infinite index | [proved; B5 uses Gallai's lemma (Lovász–Plummer, Theorem 3.1.13)] | §10; B‴, K, Lemma 6.1 (verified) |
 | O.1, S⁺ | Odd column generator a: 2h(a) phases, holes of the two orientations of an adjacent pair in different χ-classes; Lemma S and Proposition C hold with (H2⁺), and one adjacent pair suffices | [proved] | §11; S, C |
 | O.2 | Hexacosm: a = (u,q) odd has a⁶ = t^{6q}; for 3 ∤ q (or u ∈ 2Z²) a is conjugate to t^q by a translation, which fixes every (w, 6k) | [proved] | §11 |
 | O | Theorem O: hexacosm, t^q ∈ S (q odd) and b ∈ S non-central with h(b) ∈ 6Z ∖ {0} ⟹ S Borel-matchable | [proved] | §11; O.1, S⁺ |
 | O1 | Hexacosm: every S in the class of (5)(d) is Borel-matchable (Theorem K, or Theorem O after conjugation) | [proved] | §11; K, O, O.2, Lemma F0 (verified) |
-| Z | Both groups: every finite symmetric generating set is Borel-matchable, and Cay(Γ,S) has an FIID perfect matching | [proved; uses Gallai's lemma for the tricosm] | §11; B5, O1, Theorems B, B″, Corollary C′ and Lemma 6.1 (verified) |
+| Z | Both groups: for every finite symmetric generating set S, Cay(Γ,S) has an FIID perfect matching, and S is Borel-matchable if ⟨S_odd⟩ has infinite index | [proved; uses Gallai's lemma for the tricosm] | §11; B5, O1, Theorems B, B″, Corollary C′ and Lemma 6.1 (verified) |
 | NB | Exact checks of the routes, gadgets, assemblies and case splits of (b); negative controls fail | [numerical] | §12; `code_A/adjacent_gadgets.py`, `k_plus_checks.py`, `odd_columns.py`, `gallai_example.py`, `hex_general.py`, `hex_odd_columns.py` |
 
 ## §0 Readings
@@ -67,8 +74,11 @@ Not opened: in `targets/fiid-matchings/`, `constructor_E.md`, `audit_hostile_E.m
 `blind_reconstruction_E*.md`, any `code_*_E` directory, and the other sections of `AUDIT.md`; the folders
 `whitenoise-longrange`, `kodaira-lower-tail`, `fiid-mapping-tori`, `plane-wave-level`, `rm-upper-tail`, `trig-*`,
 `algebraic-variance`, `kostlan-variance-limit`; `STATE.md`, `PROGRESS.md`. No literature beyond the sources cited in
-constructor_D and blind_reconstruction_D was opened; part (b) also cites Gallai's lemma, a classical result stated in
-§10 with its standard reference.
+constructor_D and blind_reconstruction_D was opened; part (b) also cites Gallai's lemma (Lovász–Plummer, *Matching
+Theory*, Theorem 3.1.13), stated in §10.
+
+Version 2: read `targets/fiid-o2/audit_hostile_A.md` §§6–9 (and its section headings); no file of `targets/fiid-o2/`
+named `blind_reconstruction_*`, `blind_statements_*` or `code_blind_*` was opened.
 
 Notation (as in constructor_D §3.1). (v,n)(w,m) = (v+ρⁿw, n+m); ρ = [[0,−1],[1,−1]] (tricosm, order 3) or
 ρ = [[1,−1],[1,0]] (hexacosm, order 6), written by rows. t = (0,1), e₁ = ((1,0),0), h(v,n) = n, χ = h mod 2. Cayley graphs
@@ -652,11 +662,16 @@ Z², t ↦ (u₀,1)), and S′ := ψ⁻¹(S). Then t⁴ = ψ⁻¹(c) ∈ S′, t
 least one, t^h with h odd. S′ generates Γ ≠ ⟨t⟩, so it has an element b ∉ ⟨t⟩; b is even, and b = (w_b, h_b) with
 w_b ≠ 0. Theorem K″ applies to S′, and Lemma F0 (with φ = ψ, S₀ = S′) transfers the conclusion to S = ψ(S′). □
 
-*The O2 examples.* All four generating sets named in O2 (constructor_D ledger and §6.5) are now settled:
-tricosm {(e₁t³)^{±1}, (t⁴)^{±1}} (Corollary K1); hexacosm {(e₁t³)^{±1}, (e₁t²)^{±1}} (Corollary H3);
-tricosm {(t³)^{±1}, (t⁴)^{±1}, (e₁t⁴)^{±1}} (Corollary K4; t³ is central, so this goes through Theorem K″, Case B, with
-h = 3 and b = e₁t⁴); hexacosm {(t³)^{±1}, (t⁴)^{±1}, (e₁t²)^{±1}} (Corollary H1 with c = e₁t², e₁ ∉ (I+ρ)Z²; also
-Corollary K4).
+*The O2 examples.* The two examples of (5)(d) are settled here and by nothing earlier (their proper symmetric subsets
+generate cyclic groups): tricosm {(e₁t³)^{±1}, (t⁴)^{±1}} (Corollary K1) and hexacosm {(e₁t³)^{±1}, (e₁t²)^{±1}}
+(Corollary H3). The two three-element sets named in O2 were already covered through subsets by sheet items:
+
+- tricosm {(t³)^{±1}, (t⁴)^{±1}, (e₁t⁴)^{±1}} has an FIID perfect matching by (4)(b) with T = {(t⁴)^{±1}, (e₁t⁴)^{±1}}
+  and f = (h/4) mod 2; Corollary K4 adds that it is Borel-matchable (t³ is central, so this goes through Theorem K″,
+  Case B, with h = 3 and b = e₁t⁴);
+- hexacosm {(t³)^{±1}, (t⁴)^{±1}, (e₁t²)^{±1}} is Borel-matchable by (5)(b) applied to the tricosm group generated by
+  T = {(t⁴)^{±1}, (e₁t²)^{±1}} (σ = ρ²; e₁t² has relative t-exponent 1, t⁴ relative t-exponent 2 and t⁴ ∉ ⟨e₁t²⟩);
+  Corollaries H1 (c = e₁t², e₁ ∉ (I+ρ)Z²) and K4 give second proofs.
 
 **Theorem K⁺ (general routes)** [proved]. Let Γ be either group and S a finite symmetric generating set. Let c ∈ S
 with h(c) = 2m > 0 and c³ central (that is, 3 ∤ m, or c = t^{2m} with 3 | m). Let g₁, …, g_n ∈ S (n ≥ 1) and
@@ -761,11 +776,14 @@ N := H ∩ Z̄ is normal in H, of finite index in Z̄, and N ≅ Z². Then 2N :=
 normal in H, and F := H/2N is a finite group of order 4[H : N], an even number. Let G_F be the graph on F with edges
 {f, fē}, ē ∈ Ē, fē ≠ f. It is connected (Ē generates F), vertex-transitive (left multiplications are automorphisms),
 and has an even number of vertices. We use:
- Gallai's lemma [cited; T. Gallai 1963, see Lovász–Plummer, *Matching Theory*, Ch. 3]. If G is a finite connected
- graph such that every vertex of G is missed by some maximum matching of G, then G − v has a perfect matching for
- every vertex v; in particular |V(G)| is odd.
+ Gallai's lemma [cited; Lovász–Plummer, *Matching Theory*, Theorem 3.1.13 (Gallai's Lemma): if G is connected and
+ ν(G−u) = ν(G) for every vertex u, then G is factor-critical]. If G is a finite connected graph such that every vertex
+ of G is missed by some maximum matching of G, then G − v has a perfect matching for every vertex v; in particular
+ |V(G)| is odd.
 If G_F had no perfect matching, some maximum matching would miss a vertex u; for every v, the automorphism f ↦ vu⁻¹f
-maps it to a maximum matching missing v, and Gallai's lemma would make |F| odd. So G_F has a perfect matching 𝓜_F.
+maps it to a maximum matching missing v, and Gallai's lemma would make |F| odd. So G_F has a perfect matching 𝓜_F
+(equivalently, by Exercise 3.2.5 or Theorem 5.5.24 of Lovász–Plummer, a finite connected vertex-transitive graph of
+even order has a perfect matching).
 For each edge of 𝓜_F fix ē ∈ Ē with the edge = {f, fē}, and match every q ∈ H in the class f with qē. Right
 multiplication by ē maps the class f = q₀(2N) bijectively onto q₀ē(2N) (2N is normal), the class of fē, and the
 matching rule for that edge read from the other end is right multiplication by ē⁻¹ ∈ Ē; so this is a perfect matching
@@ -773,9 +791,12 @@ of H by pairs {q, qē}. Fixing a representative g of each left coset gH of H in 
 matching of Q by pairs {q, qē}, ē ∈ Ē, i.e. 𝒫 as in Lemma 10.1 with this E. □
 
 **Corollary B4 (tricosm)** [proved]. In the tricosm group, every finite symmetric generating set S that contains an odd
-element outside ⟨t³⟩ (i.e. a non-central odd element) is Borel-matchable, and Cay(Γ,S) has an FIID perfect matching.
+element outside ⟨t³⟩ (i.e. a non-central odd element): Cay(Γ,S) has an FIID perfect matching, and S is Borel-matchable
+if ⟨S_odd⟩ has infinite index in Γ.
 
-*Proof.* If S does not satisfy (ii)–(iv) of Lemma 6.1, it is covered by Theorem B, B″ or Corollary C′. So assume (ii)–(iv).
+*Proof.* If ⟨S_odd⟩ has finite index, Corollary C′ gives the FIID perfect matching (no Borel claim). If ⟨S_odd⟩ has
+infinite index and S fails (ii) or (iii) of Lemma 6.1, then S is covered by Theorem B or Theorem B″ (by the proof of
+Lemma 6.1, under (iv) Theorem B″ fails only if (iii) holds), and is Borel-matchable. So assume (ii)–(iv).
 (T1) Some odd a ∈ S has 3 ∤ h(a). H := ⟨S_odd⟩ has infinite index (iv). L := H ∩ Z² is normalised by a, which acts on Z²
 by ρ^{h(a)}, of order 3 and without real eigenvector; so L has rank 0 or 2. Rank 2 would make H of finite index (h(H) ≠ 0).
 So L = 0, h is injective on H, H is infinite cyclic, and every odd element of S commutes with a. The central elements of
@@ -786,8 +807,9 @@ S has an element c with 3 ∤ h(c); it is even, h(c) = 2m with 3 ∤ m. As ρ^{h
 ca = (w_c + ρ^{2m}w_a, ·), and ρ^{2m} has no eigenvalue 1, so ac ≠ ca. Theorem K applies.
 An odd element outside ⟨t³⟩ falls under (T1) or (T2). □
 
-**Corollary B5 (tricosm: every generating set)** [proved; uses Gallai's lemma]. In the tricosm group, every finite
-symmetric generating set S is Borel-matchable, and Cay(Γ,S) has an FIID perfect matching.
+**Corollary B5 (tricosm: every generating set)** [proved; uses Gallai's lemma]. In the tricosm group, for every finite
+symmetric generating set S, Cay(Γ,S) has an FIID perfect matching, and S is Borel-matchable if ⟨S_odd⟩ has infinite
+index (for instance if every odd element of S is central).
 
 *Proof.* If S contains a non-central odd element, Corollary B4 applies. Otherwise every odd element of S lies in
 ⟨t³⟩, the centre. S contains an odd element a (S generates Γ and χ : Γ → Z/2 is onto). Every element of S is even or
@@ -918,14 +940,21 @@ c ∈ E₂; then φ(c) = t^{2m} with 3 ∤ m, and each odd a′ ∈ S commutes w
 contradiction. Steps 1 and 2 give (B). □
 
 **Corollary Z (every generating set)** [proved; besides the cited results of §3.1 it uses Gallai's lemma (tricosm)].
-Let Γ be the tricosm or the hexacosm group. Every finite symmetric generating set S of Γ is Borel-matchable, and
-Cay(Γ,S) has an FIID perfect matching.
+Let Γ be the tricosm or the hexacosm group and S a finite symmetric generating set. Then Cay(Γ,S) has an FIID perfect
+matching. If ⟨S_odd⟩ has infinite index in Γ (in particular, if S is in the class of (5)(d)), then S is
+Borel-matchable.
 
-*Proof.* Tricosm: Corollary B5. Hexacosm: if S fails one of (ii)–(iv) of Lemma 6.1, it is covered by Theorem B, B″ or
-Corollary C′ (Lemma 6.1); otherwise Corollary O1. □
+*Proof.* If ⟨S_odd⟩ has finite index: Corollary C′. Otherwise, if S fails (ii) or (iii) of Lemma 6.1: Theorem B or
+B″. Otherwise: Corollary B5 (tricosm) or Corollary O1 (hexacosm). □
 
 So the hexacosm part of (b) does not use Theorems H, K″, K⁺ or Corollaries F, K4, K5: Theorems K and O suffice (Theorem
 H remains the primary result for (a), since its proof uses only the verified Lemma T\*).
+
+*Remark (the Borel residue; audit_hostile_A.md, R1).* For S = {t^{±1}, (e₁t)^{±1}} all elements are odd, so Cay(Γ,S)
+is bipartite, but the Schreier graph of the Bernoulli shift has no measurable 2-coloring (such a coloring f would
+satisfy f(t²x) = f(x), and the even subgroup acts ergodically), so bipartite Borel tools do not apply directly, and
+whether such S, and the other generating sets with ⟨S_odd⟩ of finite index that no Borel result covers, are
+Borel-matchable is not settled here.
 
 Example. S₀ := {(e₁t⁵)^{±1}, ((1,1)t⁶)^{±1}} generates Γ (((1,1)t⁶)(e₁t⁵)⁻¹ = ((1,1) − ρ⁶ρ⁻⁵e₁, 1) = t), satisfies
 (ii)–(iv) of Lemma 6.1, has no element of t-exponent ±2 or ±4, and no element of non-zero t-exponent with a central cube
@@ -1009,40 +1038,8 @@ Part (b), in order of the weight carried by Corollary Z:
    vertex-transitive, Gallai's lemma gives 𝓜_F, and the lift (right multiplication by ē maps the class f onto the class
    fē). B4 (T1): H ∩ Z² has rank 0 or 2 because ρ^{h(a)} has no real eigenvector.
 14. Corollary Z: that Lemma 6.1 (cited) puts every S failing one of (ii)–(iv) under Theorem B, B″ or Corollary C′, in both
-   groups.
+   groups; Corollary C′ is FIID only.
 
 ## Proposed text for the N196 sheet
 
-For part (a), an item placed after (5):
-
-```latex
-\item[(N)] \emph{Helical columns.} In the hexacosm group, every $S$ containing an element $(w,2)$ with
-$w\notin(I+\rho)\Z^2=\{(x,y):x+y\equiv0\pmod 3\}$ is Borel-matchable. Hence, in both groups, every $S$ containing an
-element of $t$-exponent $\pm2$ is Borel-matchable; for example $\{(e_1t^3)^{\pm1},(e_1t^2)^{\pm1}\}$ in the hexacosm group.
-(Method: for $c=(w,2)$ one has $c^3=t^6$, which is central, so the cosets of $\langle c\rangle$ are helices along which every
-element of $S$ acts with offsets of period $3$; an odd $a\in S$ pairs the columns of one type at displacement
-$\Delta=(I+\rho)A_0-w$, where $(A_0,1)=ac^{-(h(a)-1)/2}$, and $\Delta\notin(I+\rho)\Z^2$, so $\Delta\neq0$.)
-```
-
-With this item, the hexacosm example should be removed from the list of uncovered examples in (5)(d).
-
-For part (b), an item placed after (N); with it, (5)(d) and its list of uncovered examples can be removed:
-
-```latex
-\item[(N+1)] \emph{Every generating set.} In the tricosm and in the hexacosm group, every finite symmetric generating
-set $S$ is Borel-matchable; in particular $\mathrm{Cay}(\Gamma,S)$ has an FIID perfect matching. Beyond (5)(b), (5)(c)
-and (N) the proof uses three mechanisms, all built on columns (cosets of $\langle c\rangle$, $c\in S$) and on switching a
-family of rung matchings $P_r$ one adjacent phase at a time (a transition system for each pair $(P_r,P_{r+1})$
-suffices: the single switches are spliced along a Borel family of finite regions).
-(i) $c\in S$ with $h(c)=\pm2m$, $3\nmid m$, and an odd $a\in S$ with $ac\neq ca$: the $4m$ phases of $c$-rungs, and the
-closed route $a^L$, $L=2m/\gcd(2m,h(a))$, through the passive column types, with non-zero displacement. This settles
-$\{(e_1t^3)^{\pm1},(t^4)^{\pm1}\}$ in the tricosm group and, with an automorphism, every $S$ with an element of
-$t$-exponent $\pm4$.
-(ii) Tricosm, odd $a$ with $a^3$ central: two phases of $a$-rungs, switched by a pairing of the $a$-columns by even
-elements of $S$; when $a$ is central the pairing comes from a perfect matching of a finite vertex-transitive Cayley
-graph of even order (Gallai's lemma).
-(iii) Hexacosm: an odd $a=(u,q)\in S$ is conjugate to $t^q$ by a translation when $3\nmid q$ (or $u\in2\Z^2$), and if
-$b=(w,6k)\in S$ is not central, the $2q$ phases of $t^q$-rungs are switched by the routes $b^L$ (from height $0$) and
-$b^{-L}$ (from height $3q$), $L=q/\gcd(q,6k)$, with hops of three positions on the bridges; both routes join the column
-of $v$ to that of $v+w$. Every hexacosm $S$ not covered by (5)(b), (5)(c) falls under (i) or (iii).
-```
+Superseded by audit_hostile_A.md §9 (proposed item (8)(a)–(c) against commit 7a0d94ee).

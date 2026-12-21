@@ -402,7 +402,8 @@ Status at 2026-12-21 09:50 PT:
       checks; F1 Corollaries B4, B5, Z overclaim: Borel only when ⟨S_odd⟩ has infinite index (FIID for every S; the whole class of
       (5)(d) is Borel; residue e.g. {t^{±1}, (e₁t)^{±1}}); F2 credit of the O2 sets; F3 Gallai = LP Theorem 3.1.13; F4 sheet text
       §9 as item (8)(a)–(c). Blind B (level 2, brief `blind_statements_B.md`, claims P0–P7: Theorems B‴, O, the case splits)
-      bc-51e45295 launched 09:33 PT; constructor version 2 (F1–F4) requested 09:34 PT. Item (8) is recorded after blind B; if
+      bc-51e45295 launched 09:33 PT; constructor version 2 (F1–F4) requested 09:34 PT, DONE 09:38 PT (md5 c43bfcaa…, 1045
+      lines; Remark R1 added); auditor's confirmation requested 09:51 PT. Item (8) is recorded after blind B; if
       blind B fails, (8)(a) and the doubly checked parts of (8)(b) (Theorem K, K1, K4) are recorded alone;
     - rank 3, N095(b) lower tail at speed d^{m/2} for real algebraic (Kodaira) ensembles (bc-fed0662f, `targets/kodaira-lower-tail/`,
       due 10:30 PT): constructor A DONE 07:32 PT (md5 c51623ec…, 1032 lines), PROVED — Theorem A′ (speed d^{m/2}, every (X, L, h),
