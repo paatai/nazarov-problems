@@ -44,3 +44,23 @@ derivative (missing dimension-free C¹ Kirszbraun–Whitney extension).
 ## Verdict update (2026-12-06 11:25 PT)
 - **VERIFIED (hostile + blind):** additionally Theorem 7, Remark 8 (hostile), Theorem 9, Corollary 10 and the C¹ corollary of Theorem 1, with the
   fixes above (Hörmander condition; JZ numbering; reduction lemma for decaying curves). Nothing pending except the unverified C_p ≍ √p remark.
+
+## Continuation run: constructor B, the C^{1,α} threshold (2026-12-21 01:27 PT)
+`constructor_B.md` (md5 cd35febf…, 508 lines) and `code_B/`, by bc-778eef81 (sixth pass, rank 5). STATUS: PROVED,
+direction (ii).
+
+**Claims:** no commutation between A and D𝒢 is assumed.
+- Lemma H: H¹_loc for Lip(𝒢) ≤ γ < 1.
+- B1: x′ ∈ L^p_loc for all p < ∞ if 𝒢 ∈ C¹ with sup‖D𝒢‖ ≤ γ < 1.
+- B2: x ∈ C¹, hence locally Lipschitz, if moreover D𝒢 is α-Hölder on bounded sets.
+- B3: so non-Lipschitz examples with 𝒢 ∈ C^{1,α} do not exist, and the verified C¹ example (v) is sharp in the Hölder
+  scale.
+
+**Key lemmas:**
+- the frozen symbol (iωA + I − P₀)^{−1} has Mikhlin bounds by accretivity alone;
+- an operator-valued Calderón–Zygmund or Weis multiplier theorem on L^p(ℝ;H);
+- a fixed point on short windows.
+
+**Checks launched:**
+- hostile audit B (bc-f579f63e), writing `audit_hostile_B.md`;
+- blind reconstruction B (bc-47166326), from `blind_statements_B.md` (claims D1–D5), writing `blind_reconstruction_B.md`.

@@ -1,0 +1,22 @@
+(a) Mikhlin bounds of m(w) = (i w A + I - P0)^{-1}
+  N=12 g=0.25: max ratio to bound  ||m||: 0.988   ||w m'||: 0.169   ||w^2 m''||: 0.050
+  N=12 g=0.50: max ratio to bound  ||m||: 0.953   ||w m'||: 0.108   ||w^2 m''||: 0.022
+  N=12 g=0.90: max ratio to bound  ||m||: 0.528   ||w m'||: 0.013   ||w^2 m''||: 0.001
+  N=24 g=0.25: max ratio to bound  ||m||: 0.997   ||w m'||: 0.169   ||w^2 m''||: 0.050
+  N=24 g=0.50: max ratio to bound  ||m||: 0.986   ||w m'||: 0.108   ||w^2 m''||: 0.022
+  N=24 g=0.90: max ratio to bound  ||m||: 0.734   ||w m'||: 0.015   ||w^2 m''||: 0.001
+  N=40 g=0.25: max ratio to bound  ||m||: 0.999   ||w m'||: 0.169   ||w^2 m''||: 0.050
+  N=40 g=0.50: max ratio to bound  ||m||: 0.994   ||w m'||: 0.108   ||w^2 m''||: 0.022
+  N=40 g=0.90: max ratio to bound  ||m||: 0.855   ||w m'||: 0.015   ||w^2 m''||: 0.001
+  random search (N=10, A=diag(2^-n), 300 sparse random real P0, g=0.9):
+    max ||w m'|| / bound = 0.025
+(b) kernel K(t) = A^{-1/2} exp(-tC) A^{-1/2}, A = diag(2^{-n}) > 0: sup_t t||K(t)||, sup_t t^2||K'(t)||
+    (P0 = 0 gives sup t||K|| -> 1/e = 0.368 and sup t^2||K'|| -> 4/e^2 = 0.541)
+  g=0.25 N=10: max over couplings  t||K|| = 0.416 (down-shift),  t^2||K'|| = 0.609
+  g=0.25 N=20: max over couplings  t||K|| = 0.416 (up-shift),  t^2||K'|| = 0.604
+  g=0.25 N=30: max over couplings  t||K|| = 0.416 (up-shift),  t^2||K'|| = 0.598
+  g=0.25 N=40: max over couplings  t||K|| = 0.416 (down-shift),  t^2||K'|| = 0.597
+  g=0.90 N=10: max over couplings  t||K|| = 1.480 (down-shift),  t^2||K'|| = 2.291
+  g=0.90 N=20: max over couplings  t||K|| = 1.638 (down-shift),  t^2||K'|| = 2.532
+  g=0.90 N=30: max over couplings  t||K|| = 1.659 (up-shift),  t^2||K'|| = 2.570
+  g=0.90 N=40: max over couplings  t||K|| = 1.661 (up-shift),  t^2||K'|| = 2.576
