@@ -32,3 +32,26 @@ R^m); its Proposition D gives P{N = 0} ≥ ¼ exp(−C R^{2β−m} log R) for q_
 **Launched 08:59 PT:**
 - hostile audit A: bc-05f985ee;
 - blind reconstruction A (level 1, brief `blind_statements_A.md`, claims Q1–Q8): bc-42464854.
+
+## Hostile audit A (bc-05f985ee; final 2026-12-21 09:39 PT)
+`audit_hostile_A.md` (md5 bd96b5ee…, 495 lines) and `code_audit_A/`. `constructor_A.md` unchanged during the audit (md5 2069a995…).
+
+**Verdict: VALID WITH FIXES.** Theorems 1, 2, 3, 5, Corollary 4 and Proposition 10.2 are proved; no gap in the isoperimetric transfer,
+the tile-sum lemma, the witness lemmas, the Kac–Rice/Sard argument or the shift. Imports from `rm-lower-tail` use no decay or
+integrability (checked one by one, §4); nothing is taken from `ns09-lower-tail` without proof.
+- F1 (literature): "no lower-tail bound at any speed for non-integrable covariance" is false as stated. Pri26 Theorems 1.6 and 1.8
+  (planar monochromatic waves, covariance J_0, speed R, sharp) and BDFZ20 Proposition 1.3 (m = 1, bounded continuous spectral density,
+  which includes non-integrable oscillating covariances). Novelty holds for a spectral singularity at the origin (positive covariance
+  ≍ |x|^{−α}, 0 < α < m), the class of the theorems.
+- F2: positivity of ν⁺(ℓ) for m = 1 needs its own three-line argument (rm-A is stated for m ≥ 2).
+- F3: item (11) is stated for m ≥ 2 only; m = 1 comparisons go through Remark 6.2 or FFM26 Theorem 5.
+- F4: FFM26's persistence asymptotics are proved at level 0 on balls; ℓ ≥ 0 and convex S follow by monotonicity.
+- F5: credit wording (cubes of a fixed side; "no decorrelation, mixing or independence estimate is used"; the scheme is NS09's
+  lower-deviation step, as in (13) and (15)).
+- Optional R1–R9, including R6/R10.1: the BMW sentence stays off the sheet (rm-A Remark 8.5(a) was not recorded); R9: the speed is the
+  capacity order of RS.
+- Numerics (evidence only): constructor's code rerun identical; own checks of the tile-sum bound (both directions, log² at β = m), the
+  capacity of the shift, and the F1 example.
+- Sheet text: §7.
+
+**Open:** blind A (bc-42464854).

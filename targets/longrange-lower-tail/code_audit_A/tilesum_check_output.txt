@@ -1,0 +1,51 @@
+m=1, unit tiles, grid step 1/16. Ratios are divided by I(L)^2, I(L)=int_{|x|<L}|q|.
+Prediction (Lemma 5.2(ii) + Remark 5.3(b)): S_box <= S_asc <= U, all of order I(L)^2, uniformly in L.
+  kernel  beta      L  S_box/I^2  S_asc/I^2    U/I^2   I/Psi#
+  q_beta  0.60     10      0.773      0.980    1.486    3.501
+  q_beta  0.60     30      0.762      0.966    1.265    4.064
+  q_beta  0.60    100      0.764      0.963    1.147    4.436
+  q_beta  0.60    300      0.768      0.962    1.090    4.642
+  q_beta  0.60   1000      0.771      0.963    1.053    4.781
+  q_beta  0.75     10      0.791      0.986    1.585    4.243
+  q_beta  0.75     30      0.787      0.973    1.354    5.175
+  q_beta  0.75    100      0.796      0.970    1.224    5.925
+  q_beta  0.75    300      0.804      0.971    1.155    6.429
+  q_beta  0.75   1000      0.812      0.972    1.107    6.839
+  q_beta  0.90     10      0.809      0.991    1.696    5.204
+  q_beta  0.90     30      0.813      0.979    1.464    6.759
+  q_beta  0.90    100      0.829      0.977    1.328    8.271
+  q_beta  0.90    300      0.844      0.979    1.252    9.495
+  q_beta  0.90   1000      0.857      0.980    1.196   10.688
+  q_beta  1.00     10      0.821      0.995    1.777    2.416
+  q_beta  1.00     30      0.831      0.983    1.548    2.364
+  q_beta  1.00    100      0.851      0.982    1.413    2.291
+  q_beta  1.00    300      0.870      0.983    1.337    2.240
+  q_beta  1.00   1000      0.886      0.985    1.280    2.200
+
+Negative control NC1 (no near/far split): full q_beta (truncated at 40L'), Phi = 1_{B(0,L')};
+S/||Phi||^2 must grow without bound in L', while with q_near at fixed L=30 it stays below U(30).
+  beta=0.75 L'=   30: full q:    175.67   q_near(L=30):  117.36   U(30) =  201.94
+  beta=0.75 L'=  100: full q:    393.00   q_near(L=30):  139.59   U(30) =  201.94
+  beta=0.75 L'=  300: full q:    778.25   q_near(L=30):  145.93   U(30) =  201.94
+  beta=0.75 L'= 1000: full q:   1580.34   q_near(L=30):  148.15   U(30) =  201.94
+  beta=1.00 L'=   30: full q:     65.64   q_near(L=30):   55.73   U(30) =  103.86
+  beta=1.00 L'=  100: full q:    107.39   q_near(L=30):   63.69   U(30) =  103.86
+  beta=1.00 L'=  300: full q:    155.81   q_near(L=30):   65.96   U(30) =  103.86
+  beta=1.00 L'= 1000: full q:    220.11   q_near(L=30):   66.76   U(30) =  103.86
+
+Negative control NC2 (wrong power): S_box/Psi#(L) (not squared) must drift upward.
+  beta=0.75  L=10:   25.937  L=100:   88.543  L=1000:  213.681
+  beta=1.00  L=10:   11.912  L=100:   20.675  L=1000:   29.639
+
+Controls NC3 (short range, q_1.5, beta=1.5>m) and NC4 (sign-changing q = q_0.75', |q'|<=C(1+|x|)^-1.75):
+C*(L) must stay bounded as L grows (volume speed, item (11)).
+     q_1.5 L=   10: S_box=  13.943 S_asc=  15.867 U=  35.797
+     q_1.5 L=  100: S_box=  22.062 S_asc=  23.251 U=  46.843
+     q_1.5 L= 1000: S_box=  25.616 S_asc=  26.036 U=  50.661
+   q_0.75' L=   10: S_box=   0.251 S_asc=   0.954 U=   5.780
+   q_0.75' L=  100: S_box=   0.047 S_asc=   0.915 U=   7.260
+   q_0.75' L= 1000: S_box=   0.006 S_asc=   0.915 U=   7.543
+
+real	0m7.626s
+user	0m6.600s
+sys	0m1.249s
