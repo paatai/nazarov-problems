@@ -1451,3 +1451,8 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
 - 2026-12-21 02:14 PT — Paper revision 2 of `paper/nonsmooth-decay/` launched (bc-807e24b9): new section with N180 (vii), the
   corrected remark after Theorem 7, fix H1, the answered open problem and the disclosure sentence. Two paper audits will
   follow.
+- 2026-12-21 02:20 PT — **N047 (F) VERIFIED** (hostile audit A bc-b4be13c2: Theorem 9, Corollary 10, Proposition 11, Remark 13 VALID;
+  Remark 12 VALID WITH FIXES, status only; blind A bc-fc189656: B1–B7 VALID). Recorded on the N047 sheet as item (F): the
+  maximum principle for fσ on round m-spheres (m−1 ≤ s < m, s > 1; constant O((m−s)^{−1})), and in ℝ³ for every
+  0 < s < 2. N047 stays half; disks unchanged. Commit 7bf65e32. The sphere-class lower bound (blind B6) has been sent to
+  the hostile auditor for adjudication.
