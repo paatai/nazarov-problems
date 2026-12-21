@@ -1,0 +1,23 @@
+[OK] (FB2) e_j = E phi_j (k < 25, |x| < 29) max err = 1.72e-15
+[OK] (FB2) phi_j orthonormal 
+[OK] (FB2) h_a real for real a 
+[OK] (FB1) Graf addition, |x|,|y| < 57 max err = 2.83e-15
+[OK] exact complex e_j vs quadrature (k=0) 
+[OK] exact complex e_j vs quadrature (k=3) 
+[OK] exact complex e_j vs quadrature (k=7) 
+[OK] (FB3) entire-extension bound (300 random complex points, exact) worst ratio = 0.0644
+[OK] closed form int_0^rho J_k^2 r dr (k=0, rho=7.3) 
+[OK] closed form int_0^rho J_k^2 r dr (k=5, rho=11.0) 
+[OK] closed form int_0^rho J_k^2 r dr (k=30, rho=29.0) 
+[OK] Lemma P2: sup_{k, rho in [0.05,1600]} S(rho) <= C_AH sup S = 2.7064 at rho = 1.446, k = 0 (C_AH = 6.4917); S(200) = 2.0026, S(1600) = 2.0002
+[OK] Lemma P2 reduction identity (direct quadrature vs Fourier-Bessel sum) 427.06860098 vs 427.06860098; ratio to rho||phi||^2 = 0.4686
+[OK] net multiplicity r=1: max #{i:|x-z_i|<r} <= (2r+1)^2 4 <= 9
+[OK] net multiplicity r=2: max #{i:|x-z_i|<r} <= (2r+1)^2 13 <= 25
+[OK] net multiplicity r=4: max #{i:|x-z_i|<r} <= (2r+1)^2 41 <= 81
+[OK] net multiplicity r=9: max #{i:|x-z_i|<r} <= (2r+1)^2 176 <= 361
+[OK] |I| <= (2R+1)^2 for the R = 10 net |I| = 222
+[OK] Lemma P5: Var d_iF(0) = 1/2 0.49999997
+[OK] Lemma P5: Cov(F(0), d_iF(0)) = 0 
+[OK] Lemma P5: 1 - e^{-B^2} <= B^2 
+[OK] Lemma P5: P(|N(0,1)| <= A) <= A 
+ALL OK

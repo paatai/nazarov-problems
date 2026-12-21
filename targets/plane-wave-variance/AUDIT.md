@@ -39,3 +39,26 @@ contained in the open disc D(R), and m_R is a median of N(R).
 
 **Next:** a hostile audit (`audit_hostile_A.md`) and a blind reconstruction A from the statements-only brief
 `blind_statements_A.md` (claims W1–W6).
+
+## Hostile audit A (2026-12-21 00:25 PT)
+`audit_hostile_A.md` (md5 c5a13f94…, 316 lines) and `code_audit_A/` (check_framework, check_arith, mc_nodal; all ALL OK),
+by bc-5bbd016f. The auditor re-derived every step and did not read the blind.
+
+**Verdicts:**
+- **Theorem C′: VALID WITH FIXES (M1 only).** M1 is a measurability wording fix with two parts:
+  - (i) State that E_sing is Borel, as the preimage of a closed set under the Borel map ζ ↦ u_ζ|_{D̄(n)}.
+  - (ii) In the F_+ branch, replace "{N(R) > m_R}" by the Borel set U_+ := {ζ ∈ Ω_0∖E_sing : N(R; u_ζ) > m_R} ∪ E_sing,
+    of probability ≤ ½.
+
+  No mathematical step fails. The exponent ε^{3+6/m}/log⁵(e/ε) at rate R stands for every m ≥ 3, so c(ε) = c_γ ε^{3+γ} for
+  every γ > 0. As γ → 0, c_γ → 0 super-exponentially, so the constants are not effective.
+- **Corollary V: VALID** (given C′). Var N(R) ≤ C_γ R^{10/3+γ} for every γ > 0 and all R ≥ 1, for discs and for boxes (the
+  box transfer was checked).
+  - This improves BMM25's R^{7/2} at the nodal level for every γ < 1/6, i.e. m ≥ 7.
+  - BMM25 remains the best bound at levels ℓ ≠ 0.
+- **Literature:** the constructor's readings of Priya (ε^{16} at rate R; R^{4−1/8} after integration) and of BMM25
+  (R^{(3d+1)/2}) were confirmed in the arXiv sources. No bound below R^{7/2} and no exponent better than ε^{16} was found.
+- **Novelty:** new as far as we can tell. The method is a credited transplant of the verified N087 argument into Priya's
+  planar Gaussian framework. The planar ingredients (Lemma G, Lemma B, the Agmon–Hörmander bound) are elementary.
+
+**Status:** passes, with M1 to be applied in the recorded statement. The verdict waits for blind A.

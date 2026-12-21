@@ -1,0 +1,106 @@
+[OK] Lemma P4 on J_k(r)cos k theta (45 cases, |y| = rho/(96e)) worst ratio = 1.836e-01
+[OK] Lemma P4 slack for plane waves 
+[OK] Evans constant 2^{n+1} n = 48 for n = 3 
+[OK] k^k/k! <= e^k 
+[OK] sum_k (48 e |y|/rho)^k <= 2 when |y| <= rho/(96e) 
+[OK] Lemma G: 522/(96e) >= 2 2.00034
+[OK] Lemma G: |(k,s)| < sqrt(5) R < 3R 
+[OK] Lemma G(i) counts valid for R >= 26 (C0 = 1) 
+[OK] Lemma G(i) counts valid for R >= 26 (C0 = 10) 
+[OK] Lemma G(i) counts valid for R >= 26 (C0 = 10000) 
+[OK] Lemma G(ii): P(E_grid) <= e^{-R} for all R >= R_G R_G = 20
+[OK] Lemma G: number of integer k with |k| < R is <= 2R+1 
+[OK] #{k in Z: |k| < R} <= 2R+1 (R=1.0) 1
+[OK] #{k in Z: |k| < R} <= 2R+1 (R=2.0) 3
+[OK] #{k in Z: |k| < R} <= 2R+1 (R=3.5) 7
+[OK] #{k in Z: |k| < R} <= 2R+1 (R=10.2) 21
+[OK] #{k in Z: |k| < R} <= 2R+1 (R=77.0) 153
+[OK] #{k in Z: |k| < R} <= 2R+1 (R=100.0) 199
+[OK] Lemma 3': L/sqrt2 - 1 >= L/4 for L >= 4 
+[OK] Lemma 3': (L+2)^2 <= 2.25 L^2 for L >= 4 
+[OK] Lemma 3' choice m=1: L >= 4 and m L^2 = R^2/L = m^(1/3) R^(4/3) 
+[OK] Lemma 3' choice m=50: L >= 4 and m L^2 = R^2/L = m^(1/3) R^(4/3) 
+[OK] Lemma 3' choice m=156: L >= 4 and m L^2 = R^2/L = m^(1/3) R^(4/3) 
+[OK] Lemma 3' choice m=157 > R^2/64: pi R^2/A0 <= (4 pi/A0) m^(1/3) R^(4/3) 
+[OK] Lemma 3' choice m=5000 > R^2/64: pi R^2/A0 <= (4 pi/A0) m^(1/3) R^(4/3) 
+[OK] Lemma B: |A| = pi (L+1)(2R-L-1) <= 2 pi (L+1) R <= 4 pi R^{3/2} (R >= 16) 
+[OK] |I| <= (2R_+ + 3)^2 <= 9R^2 for R >= 83 
+[OK] (S_r): 7 (R + 80) <= 14 R for R >= 80 
+[OK] Prop 5' constants (Step 1 margins, Step 5 A, B, P(U) <= 1/2) for delta in [1e-12, 1/2], C0 in {1,3,30,1e4} max P(U) bound = 0.0938; fails = []
+[OK] Prop 5' Step 3: 14 * (c2 delta R eta0^2/56) / eta0^2 = c2 delta R/4 
+[OK] Prop 5' Lipschitz/Markov ranges 
+[OK] Prop 5': tau^2/R >= c delta^3/log^2(e/delta) (ratio bounded below, C0=1) ratio range [3.710e-21, 1.447e-19]
+[OK] Prop 5': tau^2/R >= c delta^3/log^2(e/delta) (ratio bounded below, C0=10) ratio range [3.710e-27, 1.447e-25]
+[OK] tail integral bound (L^2=14, s-m=0.0) 
+[OK] tail integral bound (L^2=14, s-m=1.0) 
+[OK] tail integral bound (L^2=14, s-m=5.0) 
+[OK] tail integral bound (L^2=14, s-m=20.0) 
+[OK] tail integral bound (L^2=154, s-m=0.0) 
+[OK] tail integral bound (L^2=154, s-m=1.0) 
+[OK] tail integral bound (L^2=154, s-m=5.0) 
+[OK] tail integral bound (L^2=154, s-m=20.0) 
+[OK] Lemma 7'(i): 9/j01^2 < 2 1.5562
+[OK] Lemma 7': |x - z| = r cosh(phi2) <= 3.001 and |y| = r|sinh phi2| < 0.0601 < 16/(96e) 
+[OK] Lemma 7': D(x,16) inside D(z,20) 
+[OK] Lemma 7' complexified circle formula (x = z + r cosh(phi2) e(phi1), y = r sinh(phi2) e(phi1 + pi/2)) 
+[OK] Lemma J: 2 - e^{-2s} < e^{2s} 
+[OK] Lemma J: arc spacing 2pi/k <= r_J/8 k = 2540
+[OK] Lemma 8': J_0 Gram matrices at m points of the circle of radius 5/2 are positive definite (m <= 20, 24, 30) 
+      m= 1  det=         1.0  min eig=         1.0  C_m^sb=0.7979
+      m= 3  det=      0.5305  min eig=      0.2886  C_m^sb=0.6974
+      m= 6  det=     0.02663  min eig=     0.01426  C_m^sb=1.581
+      m= 7  det=     0.01283  min eig=      0.0164  C_m^sb=1.817
+      m=10  det=    2.826e-6  min eig=    0.007606  C_m^sb=62.2
+      m=12  det=   1.705e-11  min eig=   0.0004283  C_m^sb=1.612e+4
+      m=16  det=   3.516e-30  min eig=    4.926e-7  C_m^sb=1.439e+13
+      m=20  det=   1.441e-61  min eig=    1.98e-10  C_m^sb=2.88e+28
+      m=24  det=  2.819e-107  min eig=    3.48e-14  C_m^sb=8.347e+50
+      m=30  det=  1.736e-205  min eig=    2.33e-20  C_m^sb=2.744e+99
+[OK] Lemma 8' m=3: P(max|F(x_j)| <= 0.05) = 8.6998e-05 <= C_m^sb eta^m = 8.7177e-05 
+[OK] Lemma 8' m=3: P(max|F(x_j)| <= 0.1) = 6.9172e-04 <= C_m^sb eta^m = 6.9742e-04 
+[OK] Lemma 8' m=3: P(max|F(x_j)| <= 0.3) = 1.7517e-02 <= C_m^sb eta^m = 1.8830e-02 
+[OK] Lemma 8' m=6: P(max|F(x_j)| <= 0.05) = 2.3964e-08 <= C_m^sb eta^m = 2.4705e-08 
+[OK] Lemma 8' m=6: P(max|F(x_j)| <= 0.1) = 1.4108e-06 <= C_m^sb eta^m = 1.5811e-06 
+[OK] Lemma 8' m=6: P(max|F(x_j)| <= 0.3) = 5.9914e-04 <= C_m^sb eta^m = 1.1527e-03 
+[OK] Lemma 9' P(U) <= 1/2 (m=3, theta'=1e-09) 0.5000
+[OK] Lemma 9' P(U) <= 1/2 (m=3, theta'=0.001) 0.5000
+[OK] Lemma 9' P(U) <= 1/2 (m=3, theta'=1) 0.5000
+[OK] Lemma 9' P(U) <= 1/2 (m=7, theta'=1e-09) 0.5000
+[OK] Lemma 9' P(U) <= 1/2 (m=7, theta'=0.001) 0.5000
+[OK] Lemma 9' P(U) <= 1/2 (m=7, theta'=1) 0.5000
+[OK] Lemma 9' P(U) <= 1/2 (m=12, theta'=1e-09) 0.5000
+[OK] Lemma 9' P(U) <= 1/2 (m=12, theta'=0.001) 0.5000
+[OK] Lemma 9' P(U) <= 1/2 (m=12, theta'=1) 0.5000
+[OK] Lemma 9': 14 M4 C0^2 R tau_s^2 / eta^2 = theta' R^2/2 with tau_s^2 = theta' eta^2 R/(28 M4 C0^2) 
+[OK] Lemma 10': 4 l22/sqrt30 <= 2 m22/12 9.0627 <= 9.1910
+[OK] Lemma 10': 484*7 (R+63) <= 6776 R for R >= 63 
+[OK] Lemma 10': (R+41)^2 <= 4R^2 for R >= 41 
+[OK] Lemma 10': multiplicity M_1 = 9; Psi >= (K3/6)(pi theta')^{1/2} R from Psi^2 >= theta' R^2 pi K3^2/(4*9) 
+[OK] Prop 11': (2 theta^3 R^2)^{1/3} R^{4/3} = 2^{1/3} theta R^2 <= 1.26 theta R^2 
+[OK] Theorem C': 3 + 6/m <= 5 (m=3) 
+[OK] Theorem C': 3 + 6/m <= 5 (m=4) 
+[OK] Theorem C': 3 + 6/m <= 5 (m=6) 
+[OK] Theorem C': 3 + 6/m <= 5 (m=7) 
+[OK] Theorem C': 3 + 6/m <= 5 (m=12) 
+[OK] Theorem C': 3 + 6/m <= 5 (m=50) 
+[OK] Theorem C': A(m) exists with C^ML theta log(e/theta) <= eps/4 (C^ML = 10) A = 389
+[OK] Theorem C': A(m) exists with C^ML theta log(e/theta) <= eps/4 (C^ML = 1000) A = 5.05e+04
+[OK] Theorem C': A(m) exists with C^ML theta log(e/theta) <= eps/4 (C^ML = 1e+06) A = 1.12e+08
+[OK] Corollary V exponent identity m=3: 4 - 2/p = 10/3 + 4/(3m+6) = 3.6000 
+[OK] Corollary V exponent identity m=6: 4 - 2/p = 10/3 + 4/(3m+6) = 3.5000 
+[OK] Corollary V exponent identity m=7: 4 - 2/p = 10/3 + 4/(3m+6) = 3.4815 
+[OK] Corollary V exponent identity m=12: 4 - 2/p = 10/3 + 4/(3m+6) = 3.4286 
+[OK] Corollary V exponent identity m=100: 4 - 2/p = 10/3 + 4/(3m+6) = 3.3464 
+[OK] Corollary V: m = 6 gives exactly 7/2, m = 7 is the first m below 7/2 
+[OK] Corollary V: 1 + log(R)/p <= log R (p=3.5, R=7.39) 
+[OK] Corollary V: 1 + log(R)/p <= log R (p=3.5, R=1e+03) 
+[OK] Corollary V: 1 + log(R)/p <= log R (p=3.5, R=1e+09) 
+[OK] Corollary V: 1 + log(R)/p <= log R (p=4.0, R=7.39) 
+[OK] Corollary V: 1 + log(R)/p <= log R (p=4.0, R=1e+03) 
+[OK] Corollary V: 1 + log(R)/p <= log R (p=4.0, R=1e+09) 
+[OK] Corollary V: 1 + log(R)/p <= log R (p=5.0, R=7.39) 
+[OK] Corollary V: 1 + log(R)/p <= log R (p=5.0, R=1e+03) 
+[OK] Corollary V: 1 + log(R)/p <= log R (p=5.0, R=1e+09) 
+[OK] Corollary V: 0.18^2 <= 0.04 
+[OK] Corollary V: N <= R^2/j01^2 <= 0.18 R^2 1/j01^2 = 0.1729
+ALL OK
