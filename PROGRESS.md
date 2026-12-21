@@ -1361,4 +1361,11 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   - Route: normal component −U/2, then stereographic projection, then the in-plane maximum principle without compact
     support and a growth lemma, then pull-back from two poles and (E).
   - Hostile audit A (bc-b4be13c2) and blind A (bc-fc189656, brief `blind_statements_A.md`, B1–B7) launched.
+- 2026-12-21 01:10 PT — **N067(b) constructor A (bc-c9c35db9) reports PROVED:**
+  exp(−CN²) ≤ P⁰{M ≥ N} ≤ C exp(−c√N(log N)^{3/2}) for the number M of basins at a typical maximum of the GEF potential.
+  - Upper bound: the area-π lemma, then N066 Lemma U2 (NSV Theorem 1.4), then the Palm conversion, with the second moment
+    from Gass–Stecconi.
+  - Lower bound: a deterministic robust star of radius up to √N/3, which beats the planned ½N² log N, then a small ball.
+  - Hostile audit A (bc-9942a56a) and blind A (bc-1392fc9b, brief `blind_statements_A.md`, G1–G6) launched. Running: 13
+    workers.
 
