@@ -2117,7 +2117,7 @@ problems:
   year: 2015
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the lower tail at the optimal speed. For the planar Bargmann–Fock field, and more generally for every white-noise field q∗W on the plane with q of class C^3 decaying faster than |x|^(−2), the number of nodal components in RS falls below (nu − epsilon) area(RS) with probability at most 2 exp(−c area(RS)); previously the best bounds for Bargmann–Fock were exp(−c R) for every c. The speed R^2 cannot be improved (the probability of having no nodal component in RS is at least exp(−C R^2)). The proof transfers the one-dimensional lower-tail argument of Basu–Dembo–Feldheim–Zeitouni to the plane (truncation to a finite-range field, Hoeffding over separated boxes, a Gaussian supremum bound for the remainder, and a stability lemma for components); new as far as we can tell. Open: the upper tail (reduced to joint exponential moments of unit-box counts) and non-eigenfunction ensembles on compact manifolds'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the lower tail at the optimal speed. For the planar Bargmann–Fock field, and more generally for every white-noise field q∗W on the plane with q of class C^3 decaying faster than |x|^(−2), the number of nodal components in RS falls below (nu − epsilon) area(RS) with probability at most 2 exp(−c area(RS)); previously the best bounds for Bargmann–Fock were exp(−c R) for every c. The speed R^2 cannot be improved (the probability of having no nodal component in RS is at least exp(−C R^2)). The proof transfers the one-dimensional lower-tail argument of Basu–Dembo–Feldheim–Zeitouni to the plane (truncation to a finite-range field, Hoeffding over separated boxes, a Gaussian supremum bound for the remainder, and a stability lemma for components); new as far as we can tell. For the Bargmann–Fock field the upper tail also holds at speed R, unconditionally, so the count concentrates at speed R in both directions (previously only super-polynomial bounds), and more than (nu + epsilon) area(RS) components of diameter at least delta occur with probability at most exp(−c area(RS)); both new as far as we can tell. Open: the upper tail at speed R^2 (reduced to joint exponential moments of unit-box counts, or to joint exponential tails for local extrema with tiny values) and non-eigenfunction ensembles on compact manifolds'
   openness_file: catalog/openness/C2_nodal.md
   status_refs:
   - label: 'R. Basu, A. Dembo, N. Feldheim, O. Zeitouni, Int. Math. Res. Not. IMRN 2020 — m = 1: exponential concentration for zeros of stationary Gaussian processes (under spectral conditions)'
@@ -2132,7 +2132,7 @@ problems:
   target: nodal-concentration-bf
   progress: partial
   result: partial
-  short_title: Lower tail of the nodal component count at the optimal speed
+  short_title: Nodal component count of planar fields — lower tail at the optimal speed, two-sided concentration at speed R for Bargmann–Fock
   keywords:
   - nodal components
   - Gaussian random fields
@@ -2141,8 +2141,8 @@ problems:
   - Nazarov-Sodin constant
   - white-noise representation
   - concentration
-  recorded: 2026-12-08 09:56 PT
-  recorded_commit: 4a0949b
+  recorded: '2026-12-20 22:45 PT'
+  recorded_commit: e1de65d3
 - id: N096
   slug: order-of-growth-of-var-n-f-n-bogomolny-schmit-n
   title: 'Order of growth of $\operatorname{Var}N(f_n)$ (Bogomolny–Schmit: $n^{2\pm\epsilon}$)'

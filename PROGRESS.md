@@ -1142,3 +1142,13 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   blocks stacked on concentric circles give I_1 = (2/3)^{p−1}2^{p²} against D/Δ = 2^p3^{p−1}, so CKL_sep fails on D̄ for
   every τ, A, C without (H). Launched hostile audit C (bc-7c5f1124) and a fresh blind B2 (bc-53d8f326) on the unconditional
   claims. Constructor B v2 (golden rings, (H)) in progress.
+- 2026-12-20 22:45 PT — N095 (nodal component count, Bargmann–Fock): constructor B VERIFIED (hostile audit B + blind B, both independent).
+  Half disk, stronger.
+  - Unconditional upper tail at speed R; hence two-sided concentration at speed R (previously only super-polynomial,
+    McAuley 2026).
+  - Components of diameter ≥ δ above (ν+ε)vol at speed R².
+  - (LB2) refuted.
+  - Conditional route (MEP_joint) ⇒ speed R².
+  - Records: sheet items (5)–(7), header, credit (BDFZ, Kostlan rarefaction literature), "still open", Grok Build sentence;
+    `problems.yaml` (recorded_commit e1de65d3, new short title); README; AUDIT.md.
+  - Constructor B version 2 (wording and credits) in progress.
