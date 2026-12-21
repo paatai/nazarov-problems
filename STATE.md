@@ -30,7 +30,8 @@ Status at 2026-12-20 22:59 PT:
   - N162 paper revision (bc-4e2592b0); then a paper audit.
   - Late confirmations of constructor v2 files (no effect on records): N162 audit B (bc-7c5f1124), N095 audit B (bc-2e0ddd20).
   - Constructors: N196 C (b₁ ≥ 2, bc-d5e30055), Bang degree N143–N145 (bc-dbc0465b, relaunched after bc-560ea44f errored), N116 (bc-ced3458f),
-    N138 (bc-f47a4d02), N052 (bc-d00c9f49), N094 (bc-b203b854), N225 Q2 (bc-9f840f3a). Any claim gets a hostile audit and a blind reconstruction.
+    N052 (bc-d00c9f49), N094 (bc-b203b854), N225 Q2 (bc-9f840f3a). Any claim gets a hostile audit and a blind reconstruction.
+  - Finished without a sheet change: N138 constructor D (route obstruction recorded in its AUDIT.md).
   - See PROGRESS.md for each worker.
 
 ## Previous run (Dec 5-11, 2026; final state below, unchanged)
