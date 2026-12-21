@@ -155,4 +155,5 @@ version 1 (commit c394511d, md5 c51623ec…).
 hunks (§0.5 change-log line; §3, AGLS25's d is the dimension and R = √n; §17.2, the smallest margin at d = 64 is 5.4e−39 at b = 0.5,
 and the 60-digit check is needed for d = 64 and for (b, d) = (0.5, 32)). R1–R3 applied; nothing else changed. The constructor also
 recomputed the 60-digit margins independently (in /tmp; they agree with the audit's values).
-**Open:** only O1 (the credit of item (8)), which waits for the verdict of `ns09-lower-tail`.
+**O1 closed (09:41 PT):** `ns09-lower-tail` was verified and recorded as N095 items (16)–(18); the credit of item (8) now names the
+lower-deviation route of NS09 (sentence from §9.7(c) of that audit), and item (15) needs no change (§9.7(e) there). TARGET CLOSED.

@@ -131,8 +131,11 @@ white-noise fields $q*W$ with a $C^3$ kernel, $|q(x)|\le A(1+|x|)^{-\beta}$, $\b
 on $\R^m$, for which this speed is optimal; for the Bargmann--Fock field, and more generally for
 kernels that are holomorphic in a tube with power decay, the upper tail holds at speed $R$ in every dimension, so the count concentrates at
 speed $R$ in both directions (in the plane also at speed $R^{1/\mathfrak s}$ for Gevrey kernels of order $\mathfrak s$); the upper tail at speed
-$R^m$ remains open. In part (b), Kostlan's
-ensemble on $\mathbb S^m$ satisfies the lower tail at the optimal speed $n^{m/2}$ for every $m\ge1$, and the upper tail at speed $\sqrt n$ for
+$R^m$ remains open. Under a Cameron--Martin restriction estimate, for instance for the band-limited limit fields, the lower
+tail holds at speed $R^m$ at every level, and for $m\ge2$ and $C^2$ paths a lower tail at speed $R^m$ forces a locally bounded spectral
+density. In part (b), Kostlan's
+ensemble on $\mathbb S^m$ satisfies the lower tail at the optimal speed $n^{m/2}$ for every $m\ge1$ (at that speed also at every level and on every open
+subset), and the upper tail at speed $\sqrt n$ for
 every $m\ge2$; the same lower tail holds, at the optimal speed $d^{m/2}$, for the random real sections of $L^d$ over every real projective
 manifold. For the trigonometric ensembles on $\mathbb T^m$, $m\ge2$ (cube and ball cutoffs), the lower tail holds at the optimal speed
 $L^m$ and the upper tail at speed $L$.} Let $W$ be white
@@ -295,6 +298,43 @@ least $e^{-C'd^{m/2}}$ for every odd $d\ge d_*$. For $m=1$ (real zeros on a real
 $\P\{N_d<(\frac1\pi-\varepsilon)\operatorname{length}_{\mathbf g}(\mathbb RX)\sqrt d\}\le Ce^{-c\sqrt d}$. For $X=\mathbb CP^m$ and
 $L=\mathcal O(1)$ with the Fubini--Study metric, $s_d$ is Kostlan's ensemble up to a constant factor, $\tilde X=\mathbb S^m$, and the
 statement for $\tilde N_d$ is (8).
+\item[(16)] \emph{Lower tail under a Cameron--Martin condition.} Let $F$ be a centred stationary Gaussian field on $\R^m$, $m\ge1$,
+whose spectral measure $\rho$ satisfies $\int|\lambda|^{2+2\alpha}d\rho<\infty$ for some $\alpha>\frac m{m+1}$ and is not supported
+on a linear hyperplane, and let $H$ be its Cameron--Martin space. Suppose that
+\[
+\sum_{k\in\Z^m}\sup_{k+[0,1]^m}|h|^2\le C_{CM}\|h\|_H^2\qquad(h\in H).
+\]
+This holds for $F=q*W$ with $q$ continuous and $\int\sup_{|y|\le1}|q(x+y)|\,dx<\infty$, and whenever $\rho$ has a density $p$ with
+$\sum_{j\in\Z^m}\operatorname{ess\,sup}_{j+[0,1)^m}p<\infty$ (for instance $p\le C(1+|\lambda|)^{-m-\eta}$ with $\eta>0$, or $p$
+bounded with compact support). It implies that $\rho$ has a bounded density, and it does not follow from that. With $N(F-\ell;U)$
+and $N_S(R;F-\ell)$ as in (11), let $\nu(\ell)=\sup_{t>0}t^{-m}\E N(F-\ell;(-\frac t2,\frac t2)^m)\in[0,\infty]$. Then for every
+$\ell\in\R$, every $\kappa<\nu(\ell)$ and every bounded open convex set $S\ni0$ there are $c=c(\kappa,\ell,F)>0$, not depending on
+$S$, and $R_0=R_0(\kappa,\ell,F,S)<\infty$ with
+\[
+\P\{N_S(R;F-\ell)<\kappa\operatorname{vol}(RS)\}\le e^{-c\operatorname{vol}(RS)}\qquad(R\ge R_0).
+\]
+In particular, let $F$ be the limit field of the band-limited ensembles of \cite{BMW19}, with spectral measure uniform on
+$\{a\le|\lambda|\le1\}$, $0\le a<1$, $m\ge2$. The number of nodal domains of $F$ lying in $B(R)$ lies between the numbers of
+components of $Z(F)$ contained in $B(R)$ and in $B(R+1)$, so it satisfies the nodal lower concentration property of \cite{BMW19}
+(whose constant is $\nu(0)$ here) with an exponentially small bound.
+\item[(17)] \emph{Kostlan's ensemble: every level and every open set.} Let $f_n$ be as in (8), let $\nu_{BF}(\ell)$ be the constant
+$\nu(\ell)$ of (16) for the Bargmann--Fock field on $\R^m$ (so $\nu_{BF}(0)=\nu_{BF}$), and for open $U\subset\mathbb S^m$ let
+$N(f_n-\ell;U)$ be the number of components of $\{f_n=\ell\}$ contained in $U$. For every $m\ge1$, $\ell\in\R$, non-empty open
+$U\subset\mathbb S^m$ and $\kappa<\nu_{BF}(\ell)$ there are $c=c(\kappa,\ell,m)>0$ and $n_0=n_0(\kappa,\ell,m,U)$ with
+\[
+\P\{N(f_n-\ell;U)<\kappa\operatorname{vol}(U)\,n^{m/2}\}\le e^{-c\operatorname{vol}(U)\,n^{m/2}}\qquad(n\ge n_0).
+\]
+\item[(18)] \emph{The spectral density must be bounded.} Let $F$ be a centred stationary Gaussian field on $\R^m$ whose spectral
+measure $\rho$ satisfies $(\rho1)$--$(\rho3)$ of \cite{NS16}, and let $S$ be a bounded open convex set containing $0$.
+(a) If $\rho(B_r(0))/(r^m\log\frac1r)\to\infty$ as $r\to0$, then there are $c=c(S)>0$ and $C,R_0<\infty$, depending on $F$ and $S$,
+with
+\[
+\P\{N_S(R;F)=0\}\ge\tfrac14\exp\bigl(-C\log R/\rho(B_{c/R}(0))\bigr)=e^{-o(R^m)}\qquad(R\ge R_0).
+\]
+(b) Suppose that $m\ge2$, that $F$ has $C^2$ paths, and that the restriction of $\rho$ to some bounded open set is not absolutely
+continuous with a bounded density. Then $R^{-m}\log\P\{N_S(R;F)<\varepsilon\operatorname{vol}(RS)\}\to0$ as $R\to\infty$, for every
+$\varepsilon>0$. So for $m\ge2$ and $C^2$ paths, a lower tail at speed $R^m$ (for some $\varepsilon\in(0,\nu)$) forces $\rho$ to
+have a locally bounded density.
 \end{itemize}
 For the Bargmann--Fock field the previous lower-tail bounds were $e^{-c_0R}$ \cite[Theorem~1.4]{RV19} and $e^{-\gamma R}$ for every $\gamma>0$
 \cite[Corollary~1.6]{BMR20} (numbering of the arXiv versions).
@@ -406,13 +446,50 @@ $u_d=e^{\otimes d/2}$ for even $d$), combined with a $C^1$ small-ball bound from
 over $O(d^{m/2})$ cells.
 Our blind reconstruction proved (15) independently: the lower tail by the same lower-deviation route, and the optimality by projecting a
 target section with the Bergman kernel.
+(16): count only the components of $Z(F-\ell)$ witnessed by a connected open set $V$ with $|F-\ell|>\mu$ on $\partial V$ and with
+values of $F-\ell$ above $\mu$ and below $-\mu$ in $V$. They survive every perturbation of sup norm less than $\mu$, and as
+$\mu\downarrow0$ their number in a cube increases to the full count (a Bulinskaya estimate). Tile $RS$ by cubes of a large fixed side
+and truncate the witnessed count per cube; for suitable $\mu$ and side its mean exceeds $\kappa\operatorname{vol}(RS)$ by a fixed
+multiple of $\operatorname{vol}(RS)$, so by reverse Markov the set where it exceeds $\kappa\operatorname{vol}(RS)$ by half that margin
+has probability bounded below, uniformly in $R$. By the Cameron--Martin condition a shift of norm $s\sqrt{\operatorname{vol}(RS)}$
+exceeds $\mu$ in sup norm on at most $C_{CM}s^2\operatorname{vol}(RS)/\mu^2$ unit cubes, so for small $s$ it costs less than half the
+margin, and Gaussian isoperimetry gives $e^{-c\operatorname{vol}(RS)}$. The amalgam case of the condition is an estimate of
+Plancherel--P\'olya type. Nodal domains are compared with components through the bounded complementary component of each compact
+component of $Z(F)$ (Jordan--Brouwer). (17): the same on $\mathbb S^m$ with cells of size $n^{-1/2}$, the mean-value inequality for
+the Bombieri norm in place of the Cameron--Martin condition, and lower bounds for the means of the truncated cell counts from the
+local convergence of $f_n$ to the Bargmann--Fock field. (18)(a): a Cameron--Martin shift by a positive low-frequency bump of height
+of order $\sqrt{\log R}$, with the Borell--TIS inequality for $\sup_{R\bar S}|F|$, as in the sharpness part of (11). (18)(b): the
+hypothesis gives balls $B_{c/R}(\lambda_0)$, with $\lambda_0$ in a fixed bounded set, of $\rho$-mass much larger than $R^{-m}$, and
+a shift by a large multiple $A$ of a normalized spectral bump on such a ball costs $o(R^m)$ in squared Cameron--Martin norm. The
+shifted field has at most $\delta(A)\operatorname{vol}(RS)$ components in $RS$ in mean, with $\delta(A)\to0$. Indeed every compact
+component has, for each direction $e$, a point where the gradient is parallel to $e$. A Kac--Rice upper bound for these points,
+averaged over $e$ in a small cap of directions (Sard's theorem for the Gauss map and Fatou's lemma, so $C^2$ paths suffice), is small
+because at every point either the shift or its derivative in a fixed transverse direction is large. A Cameron--Martin inequality
+then transfers the bound to $F$ at the cost $e^{-o(R^m)}$.
+Our blind reconstruction proved (16)--(18) independently: (16) with robust counts and a reverse-Markov good set, (17) with its own
+mean-value lemma for the Bombieri norm, and (18)(b) by bounding the number of compact components by the total curvature of $Z(F)$ (the
+Gauss map of each compact component is onto the sphere) together with a first-moment bound for the shifted field, without a Kac--Rice
+upper bound.
 
 \emph{Credit.} (1) is new as far as we can tell when the covariance is not compactly supported; for compactly supported covariances it follows
 from the block argument of \cite{RV19,BMR20} run at a fixed scale (see the credit for (11)). Its probabilistic scheme is the one-dimensional lower-tail argument of Basu, Dembo, Feldheim and
 Zeitouni \cite{BDFZ20} (approximation by a finite-range moving average, Hoeffding's inequality over residue classes, and an exponential bound for
 the number of sites where the remainder is not negligible), transferred to the plane. In the plane the component count is not local, and the new
-ingredients are the stability lemma and the Borell--TIS bound for the number of tiles where the remainder is not small. The white-noise
-representation and the finite-range truncation are standard in planar Gaussian percolation \cite{MV20}. (2) is elementary, and (3) makes rigorous,
+ingredients of the paper's proof are the stability lemma and the Borell--TIS bound for the number of tiles where the remainder is not small. The white-noise
+representation and the finite-range truncation are standard in planar Gaussian percolation \cite{MV20}.
+The lower tail in (1) also follows from the lower-deviation half of the argument of \cite{NS09} (Gaussian isoperimetry in the
+Cameron--Martin space), as we noticed after (1) and (11) were verified; see (16). Suppose $\sum_{k\in\Z^2}\sup_{k+[0,1]^2}|h|^2\le
+C\|h\|^2_H$ for $h$ in the Cameron--Martin space $H$; this holds for $q*W$ whenever $q$ is continuous and
+$\int\sup_{|y|\le1}|q(x+y)|\,dx<\infty$, in particular under (W1) and (W2). Then a shift of Cameron--Martin norm
+$s\sqrt{\operatorname{vol}(RS)}$ exceeds $\mu$ in sup norm on only a small fraction of the tiles. On the remaining tiles every
+component witnessed by a connected open set $V$, with $|F|>\mu$ on $\partial V$ and values above $\mu$ and below $-\mu$ in $V$,
+survives. With a reverse-Markov bound for the witnessed count truncated per tile, this gives speed $\operatorname{vol}(RS)$ at every
+level. In \cite{NS09} this step goes through an exceptional set that uses the eigenfunction property; for the lower tail alone the
+exceptional set is not needed. The route uses no finite-range approximation and no rate of decay of correlations, although the
+condition forces a bounded spectral density. The condition is a restriction estimate of a known kind (compare
+\cite[Lemma~5.1]{Pri26} and \cite[Lemma~4.1]{Heg26}), and the proof of \cite[Theorem~1.1]{Heg26} has the same architecture, with
+Gaussian concentration, for critical-point holes. No new method is claimed for the route.
+(2) is elementary, and (3) makes rigorous,
 for finite-range fields, the Cram\'er-type obstruction to upper concentration pointed out by Rivera and Vanneuville \cite{RV19}; no novelty is
 claimed for either. (4) is conditional on Lemma~U; the hostile audit checked it only briefly, and both paper audits checked its proof in full.
 (5) and (6) are new as far as we can tell: no exponential or stretched-exponential upper tail at any speed was known for the nodal component count
@@ -425,6 +502,13 @@ by other means); these results concern counts far above the mean (of the order o
 $\nu\operatorname{vol}$. (8) is new for $m\ge2$ as far as we can tell: the best previous speed was $n^{m/(m+2)}$; Rivera--Vanneuville \cite{RV19}
 state that concentration for Kostlan polynomials is not known, and McAuley \cite{McA26} records only weaker lower bounds for general fields;
 for $m=1$ no novelty is claimed \cite{ANW25}.
+The lower tail in (8) also follows, for every level and every open subset of $\mathbb S^m$, from the lower-deviation half of the
+argument of \cite{NS09}, as we noticed after (8) was verified; see (17). The ingredients are Gaussian isoperimetry for the Bombieri
+norm; the standard mean-value inequality at scale $n^{-1/2}$, which bounds the sum of $\sup|P|^2$ over separated cells of size
+$n^{-1/2}$ by a constant times $\|P\|_B^2$, uniformly in $n$ (it plays the role of the restriction estimates of
+\cite[Lemma~5.1]{Pri26} and \cite[Lemma~4.1]{Heg26} for stationary fields); and the local convergence of $f_n$ to the
+Bargmann--Fock field. That route does not use the white-noise representation, the cut-off or the complexified kernel bounds, which
+remain needed for (10). No new method is claimed for it.
 A finite-range approximation of Kostlan's ensemble on $\mathbb S^2$, on compact subsets of the open positive orthant, is due to
 Muirhead--Wigman \cite[Proposition~3.5]{MW26}; new here are the exact global white-noise representation, the cut-off on all of $\mathbb S^m$
 for every $m$, and remainder bounds to order three that are uniform in $n$. The optimality along even degrees is elementary (Pitt's theorem
@@ -454,6 +538,13 @@ used. The persistence lower bounds in the sharpness statement also follow from t
 \cite[Theorem~5]{FFM26}, which for $\frac m2<\beta<m$ give the exact order $R^{2\beta-m}\log R$ \cite[Theorem~3 and Example~2]{FFM26}; no novelty is
 claimed for them. New, as far as we can tell, is the consequence for the component count: $\beta>m$ is sharp in (11), and $\beta>2$ cannot be
 replaced by $\beta\ge2$ in (1).
+As for (1), the lower tail in (11) also follows from the lower-deviation half of the argument of \cite{NS09}, as we noticed after
+(1) and (11) were verified; see (16). That route needs only (W3), continuity of $q$, $\int\sup_{|y|\le1}|q(x+y)|\,dx<\infty$ and
+$\int|\lambda|^{2+2\alpha}|\hat q(\lambda)|^2d\lambda<\infty$ for some $\alpha>\frac m{m+1}$. Under these weaker hypotheses it gives
+the bound for every $\kappa<\nu(\ell)\in[0,\infty]$ in place of $\nu(\ell)-\varepsilon$; the facts $0<\nu(\ell)<\infty$ are proved
+under (W1$_m$)--(W3). Its key estimate is a restriction estimate of a known kind (compare \cite[Lemma~5.1]{Pri26} and
+\cite[Lemma~4.1]{Heg26}). No new method is claimed for it. Cameron--Martin shifts of the kind used for the sharpness statement also
+give lower bounds for critical-point holes \cite[Theorem~5.1]{Heg26}.
 (12) is new as far as we can tell: for $m\ge3$ no exponential or stretched-exponential upper tail was known for the nodal component count of a
 field that is not an eigenfunction field. The super-polynomial bounds of \cite[Corollary~2.5]{McA26} require an arm-decay hypothesis that fails
 at the nodal level when the critical level is positive, as it is for the Bargmann--Fock field in dimension $m\ge3$ \cite{DRRV}. For that field
@@ -484,6 +575,26 @@ the sub-mean-value inequality for holomorphic sections at scale $d^{-1/2}$ as th
 the Bergman-kernel inputs \cite{MM15,DLM06} (see also \cite[Theorems~4.1.24 and 4.2.1]{MM07}). The facts used about the real structure
 (reality of the kernel in real frames, parallel real unit frames, total geodesy of $\mathbb RX$) are standard. The optimality statement
 is new as far as we can tell outside Kostlan's ensemble; its mechanism is that of the odd-degree statement of (8).
+(16) and (17) are the lower-deviation step of the argument of \cite{NS09}, run without an exceptional set as in the shorter proofs
+of (13) and (15): only components witnessed by values above $\mu$ and below $-\mu$ inside a set on whose boundary $|F-\ell|>\mu$
+are counted, the count is truncated per tile, and a reverse-Markov bound for its mean replaces the median. No new method is
+claimed. The Cameron--Martin condition is a restriction estimate of a known kind (compare \cite[Lemma~5.1]{Pri26} and
+\cite[Lemma~4.1]{Heg26}). The proof of \cite[Theorem~1.1]{Heg26} is an argument of the same architecture (a local statistic averaged
+over separated balls, a restriction estimate for Cameron--Martin shifts, and Gaussian concentration) for critical-point holes of
+smooth stationary fields; it does not concern nodal counts. We have not found this use of the step in print for the nodal count of
+fields that are not eigenfunction fields. The resulting statements are new as far as we can tell beyond (1), (8), (11), (13) and
+(15); examples are the band-limited limit fields, for which \cite{BMW19} state that even the nodal lower concentration property is
+not known, and (17) for $\ell\ne0$ or $U\ne\mathbb S^m$. For $m=1$, level $0$ and a bounded continuous spectral density, the
+volume-speed lower tail is due to \cite{BDFZ20}. The mean-value inequality for the Bombieri norm used in (17) is standard.
+(18)(a) is the shift argument of the sharpness part of (11) (see also \cite{FFM26}); no novelty is claimed. (18)(b) is new as far
+as we can tell in this generality (every $\rho$ whose restriction to some bounded open set has no bounded density, $m\ge2$).
+Special cases are known with rates. A compact component of $Z(F)$ contained in $RS$ bounds a domain in $RS$ on which $F$ has an
+interior extremum (Hegde \cite[\S1]{Heg26} makes this observation for the random plane wave), so $N_S(R;F)=0$ whenever $\nabla F$
+has no zero in a ball containing $RS$. \cite[Theorem~1.3]{Heg26} bounds the probability of the latter below by $e^{-R^{s+o(1)}}$
+for symmetric, compactly supported, $s$-Ahlfors-regular spectral measures whose support spans $\R^m$, under its condition (A) or
+(B); for $s<m$ these measures have no bounded density. For $m=2$ and spectral measures on the unit circle with a positive density
+whose square root is $C^5$, \cite[Theorem~1.8]{Pri26} gives $\P\{N(R;F)\le\kappa\pi R^2\}\ge e^{-C_\kappa R}$ for every small
+$\kappa>0$.
 
 \noindent\emph{Still open:} the upper tail at speed $R^2$ for every planar field that is not an eigenfunction field, in particular Lemma~U for the
 Bargmann--Fock field, or the joint tail bound for local extrema with tiny values in (7); the upper tail at any exponential or stretched-exponential
@@ -499,14 +610,16 @@ $O(n^{-1/2})$, $2\le k\le m-1$, a Kostlan analogue of Lemma~U), and the upper ta
 counts of $f_L$ restricted to coordinate $k$-subtori in separated boxes of size $O(1/L)$, $2\le k\le m-1$, a torus analogue of Lemma~U);
 the upper tail at speed $d^{m/2}$ for the real algebraic ensembles of (15);
 the lower tail for long-range fields ($\beta\le m$ in (W2$_m$), where speed $R^m$ can fail, by (11)): the correct speed, which for the kernels
-$(1+|x|^2)^{-\beta/2}$, $\frac m2<\beta<m$, is at most $R^{2\beta-m}\log R$ by (11) (and $R^m/\log R$ for $\beta=m$); an explicit $c(\varepsilon)$ in (1).
+$(1+|x|^2)^{-\beta/2}$, $\frac m2<\beta<m$, is at most $R^{2\beta-m}\log R$ by (11) (and $R^m/\log R$ for $\beta=m$); the lower tail at speed $R^m$ for stationary fields with a bounded spectral density outside the
+Cameron--Martin condition of (16), and for locally bounded spectral densities that are unbounded at infinity (between (16) and (18));
+an explicit $c(\varepsilon)$ in (1).
 \end{quote}
 
 The proofs in this section were generated using Grok Bot using Grok Build.
 
 {\raggedright
 Audit record: \texttt{targets/nodal-concentration-bf/AUDIT.md} (items (5)--(7): constructor B, hostile audit B and blind reconstruction B);
-item (8): \texttt{targets/kostlan-lower-tail/AUDIT.md}; item (9): \texttt{targets/analytic-upper-tail/AUDIT.md}; item (10): \texttt{targets/kostlan-upper-tail/AUDIT.md}; item (11): \texttt{targets/rm-lower-tail/AUDIT.md}; item (12): \texttt{targets/rm-upper-tail/AUDIT.md}; item (13): \texttt{targets/trig-lower-tail/AUDIT.md}; item (14): \texttt{targets/trig-upper-tail/AUDIT.md}; item (15): \texttt{targets/kodaira-lower-tail/AUDIT.md}.\\
+item (8): \texttt{targets/kostlan-lower-tail/AUDIT.md}; item (9): \texttt{targets/analytic-upper-tail/AUDIT.md}; item (10): \texttt{targets/kostlan-upper-tail/AUDIT.md}; item (11): \texttt{targets/rm-lower-tail/AUDIT.md}; item (12): \texttt{targets/rm-upper-tail/AUDIT.md}; item (13): \texttt{targets/trig-lower-tail/AUDIT.md}; item (14): \texttt{targets/trig-upper-tail/AUDIT.md}; item (15): \texttt{targets/kodaira-lower-tail/AUDIT.md}; items (16)--(18): \texttt{targets/ns09-lower-tail/AUDIT.md}.\\
 Paper: Curated by Paata Ivanisvili, \emph{The lower tail of the number of nodal components of planar Gaussian fields at the optimal speed}
 (\texttt{paper/nodal-concentration-bf/main.pdf}, 15~pp.; paper final, passed two independent paper audits).\par}
 
@@ -528,7 +641,8 @@ arXiv:1912.12051.
 \bibitem{ANW25} A.~Aguirre, H.~H.~Nguyen, J.~Wang, \emph{Concentration of the number of real roots of random
 polynomials}, Electron.\ J.\ Probab.\ (2025), DOI 10.1214/25-ejp1383; arXiv:2402.08773.
 \bibitem{Pri26} M.~E. Lakshmi Priya, \emph{Concentration for the nodal component count of Gaussian Laplace eigenfunctions}, Ann.\ Inst.\
-Henri Poincar\'e Probab.\ Stat.\ \textbf{62} (2026), no.~3, 1926--1968, DOI 10.1214/25-aihp1574; arXiv:2012.10302.
+Henri Poincar\'e Probab.\ Stat.\ \textbf{62} (2026), no.~3, 1926--1968, DOI 10.1214/25-aihp1574; arXiv:2012.10302 (theorem and lemma numbers refer to the arXiv version).
+\bibitem{Heg26} A.~Hegde, \emph{Critical point holes in smooth Gaussian fields}, arXiv:2612.12353 (2026).
 \bibitem{RV19} A.~Rivera, H.~Vanneuville, \emph{Quasi-independence for nodal lines}, Ann.\ Inst.\ Henri Poincar\'e
 Probab.\ Stat.\ (2019); arXiv:1711.05009.
 \bibitem{BMR20} D.~Beliaev, S.~Muirhead, A.~Rivera, \emph{A covariance formula for topological events of smooth Gaussian

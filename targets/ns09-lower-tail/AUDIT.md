@@ -164,5 +164,32 @@ enclosed-extremum remark as special cases of Theorem 4(b)) and Lakshmi Priya The
 Lemma 7.4a, C1 and C2 against the sources (and whether Theorem 1's own credit should name Hegde), the final LaTeX for items (16)–(18)
 and the credit sentences of items (1), (8), (11), and the rest of the diff.
 
-**Open:** the auditor's confirmation of version 2; then the coordinator verdict and the credit changes to items (1), (8), (11) and
-(15) (the latter is the open point O1 of `kodaira-lower-tail`).
+## Confirmation of version 2 (bc-23ee4aad; 09:21–09:37 PT): CONFIRMED WITH REMARKS
+`audit_hostile_A.md` §9 and progress log appended (new md5 436de5b0…, 1215 lines); version 2 (md5 20d99f50…) unchanged during the check.
+- Lemma 8.3 and the rewritten proof of (∗) confirmed line by line (Sard for the Gauss map, joint measurability, area formula with
+  Fatou, uniform constants): Theorem 4(b) is proved with C² paths. Lemma 7.4a and the BMW conclusion confirmed (BMW19 (1.11) asks for
+  o(R^{−d}) for nodal domains in B(R); Theorem 1 gives an exponential bound).
+- C1/C2 checked against the sources (Hegde arXiv:2612.12353 v1 only; Lakshmi Priya arXiv:2012.10302 v1 only): every number and
+  quotation is right. Hegde's Theorem 1.3 is a genuine special case of 4(b) for s < m under (A)/(B); his proof of Theorem 1.1 has the
+  architecture of our Theorem 1, so the credit names it, with no new method; it proves nothing about nodal counts.
+- Required sheet-text corrections V2-1 (credit of (16)–(18): no method claimed as new; novelty only for the nodal count of fields
+  that are not eigenfunction fields; (15) named next to (13)), V2-2 (notation a, m; q continuous in the q∗W examples of (16), (1),
+  (11); planar credit for (1)), V2-3 ((18)(b) credit: Hegde's own enclosed-extremum remark, "support spans ℝ^m", N(R;F)), V2-4
+  ((18)(a) for R ≥ R_0). Final LaTeX in §9.7. Item (15)'s credit needs no change (§9.7(e)). Optional V2-5 (ledger row MRW in the
+  constructor's file) and V2-6 (Pri26 numbering is that of the arXiv version).
+
+## Coordinator verdict (09:41 PT)
+**VERIFIED** (hostile audit A: VALID WITH FIXES, version 2 CONFIRMED WITH REMARKS; blind reconstruction A: Z1–Z6 VALID by its own
+routes, Z5(b) unconditional by another route). Recorded on the N095 sheet from §9.7 of the audit:
+- items (16) (lower tail under a Cameron–Martin condition; the BMW nodal lower concentration property for the band-limited limit
+  fields), (17) (Kostlan: every level and every open set) and (18) (the spectral density must be bounded: (a) mass at the origin;
+  (b) m ≥ 2, C² paths and no locally bounded density ⇒ R^{−m} log P → 0), with their credit paragraph and proof notes, and a sentence
+  on the blind's routes;
+- the credit sentences after (1), (8) and (11) (the NS09 lower-deviation route, with the restriction estimates of Pri26 Lemma 5.1 and
+  Heg26 Lemma 4.1 compared, and "no new method"); "the new ingredients of the paper's proof" in the credit of (1);
+- bibitem Heg26; the Pri26 entry notes that its theorem and lemma numbers are those of the arXiv version (V2-6);
+- the Answer box (two clauses), the "Still open" clause from §9.7(f), and the audit record line.
+Not recorded: the constructor's own sheet proposal (superseded by §9.7). Item (15) unchanged. This closes O1 of `kodaira-lower-tail`
+(the credit of item (8) now carries the NS09 route).
+
+**Open:** optional version 2.1 of the constructor file (V2-5, and §9.4 replaced by a pointer to the recorded text).
