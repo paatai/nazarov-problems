@@ -1182,3 +1182,8 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   - N162 paper revision launched (bc-4e2592b0): a new section on the failure of the separated Key Lemma; prob:ckl, prob:disc
     and the localization remark updated. A paper audit follows.
   - PR #2 description updated.
+- 2026-12-20 23:00 PT — N225 Q2 constructor A launched (bc-9f840f3a), rank 3 of the fifth-pass plan:
+  - target: beat the R^{7/2} variance bound for the random plane wave;
+  - route: transplant the verified N087 ε-dependence to the plane, then integrate as for N096;
+  - literature first: Priya 2026 and McAuley 2026;
+  - about 5 hours, incremental saving.
