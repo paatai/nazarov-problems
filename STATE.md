@@ -28,7 +28,7 @@ Status at 2026-12-20 22:59 PT:
   - N162, half (stronger): the separated complex Key Lemma fails on the disc for every τ, A, C (binary Leja stacks).
 - In flight:
   - N162 paper revision (bc-4e2592b0); then a paper audit.
-  - Late confirmations of constructor v2 files (no effect on records): N162 audit B (bc-7c5f1124), N095 audit B (bc-2e0ddd20).
+  - Late confirmations of the constructor v2 files for N162 and N095: both CONFIRMED (N095 credit sentence corrected on the sheet).
   - N196 constructor C claims (Z/2)²-quotient criterion, nilpotent dichotomy, all 17 wallpaper groups, odd-coset
     contraction C4: hostile audit C (bc-17a415fc) and blind C (bc-bf9dbcd7, brief `blind_statements_C.md`) running.
   - Constructors: Bang degree N143–N145 (bc-dbc0465b, relaunched after bc-560ea44f errored), N116 (bc-ced3458f),
