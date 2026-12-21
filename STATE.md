@@ -114,7 +114,8 @@ Status at 2026-12-21 02:58 PT:
     launched 2026-12-21 02:57 PT; the sheet keeps "paper final (revision 1)" until both pass. Both PASS WITH FIXES (03:2x PT; three
     one-line required fixes). Revision 2.1 (bc-807e24b9) DONE 03:29 PT, committed 22ebdbca (main.tex md5 605a47b3…, main.pdf md5
     1164abab…, 25 pp.): all three required fixes and the optional wording/citation items; audit 4's O1, O2 (new claims) not
-    adopted. Confirmation of revision 2.1 requested from paper audits 3 and 4 (about 03:36 PT).
+    adopted. Confirmation of revision 2.1 requested from paper audits 3 and 4 (about 03:36 PT). Paper audit 4 CONFIRMED revision 2.1
+    (03:41 PT; ten changed lines, nothing else; fresh build identical text, 25 pp.); paper audit 3 still confirming.
   - Leja paper revision 3.4 DONE 2026-12-21 02:58 PT (bc-4e2592b0; commit cad35b78): acknowledgments only, per ROLES.md lines 7–9; no
     mathematical change; 20 pp.; main.pdf md5 86b530b1…; FINAL.
   - Seventh-pass planning (bc-fe9b5e00, launched 2026-12-21 02:00 PT): writes `targets/SEVENTH_PASS_CANDIDATES.md` (transplants of

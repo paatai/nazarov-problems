@@ -359,3 +359,71 @@ I compared Revision 1 with Revision 2 by word diff (23 hunks outside Section 12,
 
 - `main.tex` and `main.pdf` were not modified during the audit; their md5 sums are as in the header.
 - I wrote `AUDIT_paper_4.md` (this file), `code_audit4/check_section12.py` (md5 `a0ec5853…`) and `code_audit4/check_section12.out` (md5 `559319eb…`). There is no `__pycache__` and both files are under 11 KB.
+
+---
+
+## Revision 2.1 confirmation
+
+**Date.** Mon Dec 21 2026, 03:41 AM PST (`TZ=America/Los_Angeles date`).
+
+**Audited.** Commit `22ebdbca`.
+- `main.tex`: md5 `605a47b34767824cbd6ddf84d7e7a433`, 1010 lines. The working tree and the commit agree.
+- `main.pdf`: md5 `1164abab790d67ff63b9459b9191eeca`, 25 pages.
+
+**Compared with.** Revision 2: commit `adc1efd3`, `main.tex` md5 `2b1badbd40c0e76a00f60c94f20c39c0`, extracted read-only with `git show` into `/tmp/aud4/r21/`. I also read `REVISIONS.md`, section "Revision 2.1". I still did not read `AUDIT_paper_3.md`. No git write command was run.
+
+### Verdict: **CONFIRMED**
+
+Both required changes of this audit (R1, R2) are applied exactly as specified. The ten other edits (audit 3 R1 and O1–O5, audit 4 O3–O6) are correct. Nothing else changed in `main.tex` or in the rendered PDF.
+
+### C.1 What changed in `main.tex`
+
+- `diff` against Revision 2 shows exactly ten changed lines: 4, 44, 150, 174, 604, 792, 912, 938, 943 and 1006. No line was inserted or deleted, so all line numbers are unchanged.
+- These lines hold twelve edits in the body (two each on l. 150, 174 and 792) plus the preamble line 4. They are exactly the items of `REVISIONS.md` "Revision 2.1", and each old/new pair there matches the diff.
+- Commit `22ebdbca` touches only `main.tex`, `main.pdf`, `REVISIONS.md` and `STATUS.md`. `STATUS.md` records the md5 sums above. `code/`, `AUDIT_paper_1.md` to `AUDIT_paper_4.md`, `code_audit3/` and `code_audit4/` are unchanged; this file had md5 `d3ddd25f…` before this section was appended.
+
+### C.2 The required changes of this audit
+
+- **R1, abstract (l. 44).** The new text is exactly "We show that they need not be locally Lipschitz."
+  - It says what the paper proves. "They" are the bounded solutions of the preceding sentence. By Theorem A(iv), for A = diag(2^{−n}) and every γ > 0 there is a bounded solution that is not Lipschitz on any neighbourhood of t = 1; Theorems B and C give more examples.
+  - "Need not" is existential. It is consistent with the abstract's later sentences: W^{1,p}_loc with p < ∞ (Theorem 8.3, Proposition 12.5) does not give Lipschitz; bounded solutions are Lipschitz when A has closed range (Proposition D, Corollary E); and C¹ holds only for C^{1,α} nonlinearities (Theorem 12.7).
+  - In the PDF the sentence ends on p. 1 and is followed by the construction for diag(2^{−n}), which elaborates it.
+- **R2, §1.5 (l. 174).** The new text is exactly the proposed one: "Read for nonlinearities that are only $C^1$, with a smallness threshold that depends only on $\gamma$ and $A$, the second statement would contradict Corollary~\ref{cor:C1}, whose solutions are arbitrarily small; …". The rest of the sentence is unchanged.
+  - It says what the paper proves. Take A = diag(2^{−n}), which is bounded, self-adjoint, injective and not boundedly invertible, and γ ∈ (0,1). For every ε > 0, Corollary 10.3 gives 𝒢 ∈ C¹ with 𝒢(0) = 0 and sup‖D𝒢‖ ≤ γ, and a bounded solution with ‖x(t)‖ ≤ εe^{−t} (Theorem A(ii)) that is not differentiable at t = 1. So any threshold depending only on γ and A is contradicted, and the sentence claims no more than that.
+  - I re-checked the paraphrase of [Zu] against the event page now cited. The page gives "G(0)=0, |dG| ≤ γ<1, and A is bounded, self-adjoint, but singular" and "L²_loc solutions that merely remain sufficiently small in L^∞ (i) decay exponentially, and (ii) are C¹ for t > 0". The paper's paraphrase is accurate.
+
+### C.3 The other edits
+
+- **l. 938 (audit 3 R1), ">" → "≥".** This is correct.
+  - For α ∈ (½, 1) the inequality ½ − (1−α)η_k > (2α−1)/(2α) is strict, because η_k < 1/(2α).
+  - At α = 1, which Theorem 12.7 allows, both sides equal ½.
+  - "After finitely many steps" needs only (2α−1)/(2α) > 0.
+  - *Correction to my §5.2:* I recorded the strict inequality as correct, which is wrong at α = 1. My numerical check did not catch this because it runs zero iterations at α = 1.
+- **l. 792 (audit 3 O1).** "Through a dyadic decomposition of the kernel, Theorem 8.1 turns them into L^p bounds for 1<p<∞" is accurate. In the proof of Lemma 12.2, K = Σ_j K_j, built from the dyadic pieces of the symbol, and Theorem 8.1 gives 1 < p < ∞.
+- **l. 150 (audit 3 O2, audit 4 O3).** Accurate.
+  - "(apart from remarks)" covers Remark 10.4(b),(c), which refer to Section 12.
+  - The definition of γ_p^{opt} (l. 690) is used in γ_p^{opt,1} (l. 909) and in Corollary 12.8(b).
+  - The Section 12 clause says "uses", not "uses only", so remarks of Section 12 that cite Section 9 (the remark after Corollary 12.8, Remark 12.9(c)) do not make it false.
+- **l. 174 (audit 3 O3).** "for 𝒢 ∈ C² satisfying the size conditions of (1.2)" is accurate. [NZ, Remark 1.4] is made under (1.2); for C² the relevant conditions are 𝒢(0) = 0, sup‖D𝒢‖ ≤ ¼ and sup‖D²𝒢‖ < ∞.
+- **l. 943 (audit 3 O4).** "(or ‖D𝒢‖ ≥ 1, if [NZ, Remark 1.2] is used)" is accurate. With Remark 1.2 the hypothesis is sup‖D𝒢‖ ≤ γ for some γ < 1. So [NZ, Theorem 1.3] does not apply directly to solutions whose values reach {‖D𝒢‖ ≥ 1}, and the sentence claims nothing about other solutions.
+- **l. 604 (audit 4 O6).** "(so γ_p ≤ ½, since C_p ≥ 1)" is accurate; C_p ≥ 1 is stated at l. 585.
+- **l. 912 (audit 4 O4).** "of some order α∈(0,1]", as proposed.
+- **l. 1006 and l. 4 (audit 3 O5, audit 4 O5).**
+  - At 03:39 PST the URL returned HTTP 200 with no redirect. The page shows the exact title, "February 9, 2023 - 03:00", "Analysis of Fluids and Related Topics", Kevin Zumbrun, Indiana University, "Joint work with Fedor Nazarov", and the abstract quoted in C.2.
+  - It is the only `\url` or `\nolinkurl` argument containing a hyphen; the six `\nolinkurl` names contain none. So the `hyphens` option changes no other line break.
+  - The log shows url.sty loaded by hyperref, after the option is passed.
+  - In the PDF the URL breaks after "smoothing-", with no added hyphen. Both link annotations on p. 25 point to the full URL.
+
+### C.4 Rendered PDF, compilation, rules
+
+- **Fresh build.** Copied to `/tmp/aud4/r21/build/` and compiled with pdflatex three times. There are no warnings, overfull or underfull boxes, or undefined references. The PDF has 25 pages, and its `pdftotext` output is identical to that of the committed `main.pdf`.
+- **Word-level comparison** of the rendered text of Revision 2 (`main.pdf` md5 `69004c04…`) and Revision 2.1, with running heads removed. It finds 18 difference blocks:
+  - the twelve listed edits;
+  - six reflow effects: two superscripts (W^{1,p}, C¹) placed differently by pdftotext, one running head moved, and the hyphenation of "applications" in the title of [Zu].
+- **Metadata.** Unchanged: Author "Curated by Paata Ivanisvili", empty Creator and Producer, all fonts embedded.
+- **Unchanged text.** The author line (l. 38) and the Acknowledgments (l. 949–950, exactly the mandated sentence) are unchanged. No company or product name was added.
+
+### C.5 Not adopted, and the N180 sheet
+
+- O1 and O2 of this audit were not adopted. I agree: neither is needed for correctness, and the paper claims neither. Remark 12.9(a) still says "the C¹_loc part", which is accurate.
+- The note for the coordinator in §4 still applies. `problems/N180-…/problem.tex`, l. 135–136, still describes Revision 1 ("19 pp.", "covers (i)–(vi)").
