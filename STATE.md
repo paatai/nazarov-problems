@@ -306,7 +306,9 @@ Status at 2026-12-21 02:58 PT:
       PROVED — Theorem LR ((H′) β > d/2 + (D) on q̃ = (ω·∇)^{2k}q ⇒ Var N_⋆ ≥ cR^d, every ℓ, LS and ES), Corollary LR, Examples 1–3
       (Cauchy: cR^d ≤ Var ≤ CR^{2d−a}), Theorem Ball (open ball B(R), both classes), Theorem LR_P and Example 4; Example 5 conditional.
       d ≥ 3 NEW; d = 2 partly covered by BMM22 Thm 2.7 where its level condition is verified (none found for this class). Would be N225
-      item (8). Hostile audit A bc-c93f023c and blind A (level 1, claims W1–W6) bc-1f34826a launched 07:40 PT;
+      item (8). Hostile audit A bc-c93f023c and blind A (level 1, claims W1–W6) bc-1f34826a launched 07:40 PT. Hostile audit A
+      DONE 08:30 PT (md5 b0126d4a…, 506 lines): VALID WITH FIXES (mathematics valid; F1 the d = 2 novelty is partly known via BMM18
+      Cor. 1.19 + BMM22 Thm 2.7(2) at |ℓ| > √2/χ; F2 d ≥ 3 wording and McA26 §1.1; F3–F5 citations and sheet mechanics). Open: blind A;
     - rank 2, N196 lemma O2: hexacosm (w,2) with w ∉ (I+ρ)Z², then the tricosm set {(e₁t³)^{±1}, (t⁴)^{±1}} (bc-1b38f570,
       `targets/fiid-o2/`, due 10:30 PT): constructor A DONE 08:23 PT (md5 32648750…, 1048 lines, 9 scripts), PROVED — (a) Theorem H,
       Corollaries H1–H3 (hexacosm (w,±2), w ∉ (I+ρ)Z²; with Corollary F every S with t-exponent ±2, both groups); (b) Corollary Z:

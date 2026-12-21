@@ -35,3 +35,25 @@ and q̂(ω) := (−1)^k|ω|^{−4k} q̃^(ω) ≠ 0.
 **Checks launched 07:40 PT:**
 - hostile audit A (bc-c93f023c), writing `audit_hostile_A.md` and `code_audit_A/`;
 - blind reconstruction A (bc-1f34826a), level 1, from `blind_statements_A.md` (claims W1–W6).
+
+## Hostile audit A (bc-c93f023c; final 2026-12-21 08:30 PT)
+`audit_hostile_A.md` (md5 b0126d4a…, 506 lines) and `code_audit_A/checks.py` (numerical sanity checks with negative controls).
+**VALID WITH FIXES.** Mathematics valid: every [proved] claim checked line by line (Lemma 3.1, the list A1–A22 of the base proof's uses of
+integrability and decay, including the hidden use A14 and its repair, Proposition 5.1, Theorem LR, Corollary LR, Examples 1–4, Theorem
+LR_P, Theorem Ball); the auditor's own list of those uses matches A1–A22. Example 5 is correctly conditional and not in the sheet text.
+- F1 (d = 2 novelty): a second published route exists. The proof of Beliaev–McAuley–Muirhead's Corollary 1.19 (PTRF 2020,
+  arXiv:1807.10209) gives the Dini level condition of BMM22 for every isotropic planar field at ℓ > √2/χ (excursion sets) and |ℓ| > √2/χ
+  (level sets); with BMM22 Theorem 2.7(2) this gives Var ≥ cR²g(1/R) there, a better rate. So the planar Cauchy fields are not new at
+  every level: new only at the other levels, and for non-isotropic kernels or kernels with spectral density bounded near 0.
+- F2 (d ≥ 3 wording): "no lower bound of any polynomial order" must become "no proof of a lower bound" for stationary Gaussian fields on
+  ℝ^d, and must address a survey sentence of McAuley 2026 (§1.1) that states the two-sided bound R^{2d−α} in general dimension while
+  citing only the planar BMM22. d ≥ 3: NEW AS FAR AS WE CAN TELL, confirmed (37 arXiv API queries, citation lists).
+- F3 (citation precision, record only): BMM22 Corollary 2.14 is stated with 2/χ; √2/χ is in the paragraph before its Assumption 2.13.
+- F4 (sheet mechanics): the item is N225 (8), placed after the block of items (5)–(7); the audit-record line only if the blind passes;
+  bibliography entries BMM18 and McA26.
+- F5 ("What remains"): name the planar levels where R^{4−α} is known, consistently with F1.
+- Optional remarks R1–R8 (support wording in Lemma 3.1; boundedness of q used in Remark (1); the upper bound K ≍ |x|^{d−2β} in Example 1
+  is standard but not proved in the file; header and "Previous results" sentences; a cross-reference to N094 item (4)).
+- The LaTeX the auditor would accept for the N225 sheet is its §10.
+
+**Open:** blind reconstruction A (bc-1f34826a).
