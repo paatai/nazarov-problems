@@ -1212,3 +1212,7 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   - The N095 sheet's credit sentence for the low-degree mechanism is now precise: Diatta–Lerario Theorem 8 and Ancona Theorem
     1.5, with Gayet–Welschinger Theorem 1 as the first rarefaction result.
   - PDF rebuilt; no change to the results.
+- 2026-12-20 23:16 PT — N094 constructor A (bc-b203b854) claims Var N(f_n) ≤ C_m n^{m/2} for Kostlan on S^m, every m ≥ 2.
+  - This is the volume order, red → half if verified.
+  - Method: a transplant of N096 with a new jump lemma, a new time-integral lemma and Kostlan non-degeneracy.
+  - Fresh hostile audit A and blind reconstruction A (brief `blind_statements_A.md`) launched.
