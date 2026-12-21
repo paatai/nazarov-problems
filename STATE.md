@@ -100,6 +100,11 @@ Status at 2026-12-21 02:58 PT:
     ∫q, Var N_⋆ ≥ cR^d at every level for level-set and excursion-set components in cubes; σ² > 0 in BMM25 Theorem 3 for C⁴
     kernels (BMM25 Question 1 for this class). New for ∫q = 0; known for ∫q ≠ 0 when β > 9d, partly in d = 2. Hostile audit A
     (F1 citation scope; R1–R7 optional) and blind A (P1, P2 VALID by a different mechanism) both passed.
+  - N225 long-range white-noise fields, half (stronger) (2026-12-21 09:04 PT; `targets/whitenoise-longrange/`, recorded_commit
+    ffab0c7a, item (8)): q ∈ C³, |∂^α q| ≤ A(1+|x|)^{−β}, |α| ≤ 3, β > d/2, and (ω·∇)^{2k}q decaying like |x|^{−β′}, β′ > d, with
+    q̂(ω) ≠ 0 ⇒ Var N_⋆ ≥ cR^d at every level, cubes and balls (balls also under item (3)). New for d ≥ 3; planar novelty only for
+    non-integrable covariance away from BMM22 + BMM18 at |ℓ| > √2/χ. Hostile audit A (F1–F5 sheet/credit fixes) and blind A
+    (W1–W5 VALID by a different bump; W6 restricted) both passed.
   - N095(a) in every dimension and at every level, half (stronger) (2026-12-21 06:24 PT; `targets/rm-lower-tail/`, recorded_commit
     c58c49a4, item (11)): for q*W on R^m, m ≥ 2, with three L² derivatives and decay β > m, the lower tail at speed R^m at every level ℓ;
     ν(ℓ) exists with 0 < ν(ℓ) < ∞; β > m is sharp; the speed is optimal for Bargmann–Fock. New as far as we can tell when the

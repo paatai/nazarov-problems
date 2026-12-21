@@ -1883,3 +1883,16 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
     the band-limited ensembles of −Δ+V on every closed manifold, also for nodal domains. N095(b): the lower tail at speed
     #(band) for bands and long windows on every closed manifold, optimal at α = 0. With the mean, this gives the lower
     concentration property that Beliaev–Muirhead–Wigman left open, and the window reading of N092(i) with an exponential lower tail.
+- 2026-12-21 09:04 PT — **N225: long-range white-noise fields, verified (sheet item (8)).** For F = q∗W in every dimension
+  d ≥ 2, the kernel and three derivatives need only decay like |x|^(−β) with β > d/2, together with integrable decay of one
+  even-order directional derivative of q. Then the number of level-set or excursion-set components in a cube or a ball has
+  variance at least cR^d at every level, although the covariance need not be integrable. Examples: q = (1+|x|²)^(−β/2), and the
+  Cauchy fields, where cR^d ≤ Var ≤ CR^{2d−a}.
+  - Method: the short-range proof of item (3), with derivatives moved from the resampled bump onto q, so that each bump's
+    influence decays integrably although q does not.
+  - Novelty: new for d ≥ 3 as far as we can tell. In the plane, the hostile audit found an earlier bound of larger order at high
+    levels for isotropic kernels with a spectral singularity (Beliaev–McAuley–Muirhead); the blind found that the Bargmann–Fock
+    field lies in the class. The sheet claims planar novelty only for non-integrable covariance at the other levels or kernels.
+  - Blind reconstruction: all claims proved by its own route (a small differentiated bump and its own topological lemmas).
+  - Also: checks launched for two more tenth-pass constructors (the lower-tail speed R^{2β−m} for long-range fields, N095; random
+    combinations in the clusters of −Δ+V on the sphere, N092); the NS09 lower-tail credit audit asked for a version 2.
