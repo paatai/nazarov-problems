@@ -14,7 +14,7 @@ Log: PROGRESS.md section "Continuation run"; literature log `catalog/recheck/LOG
 Build PDFs with `TZ=America/Los_Angeles` set: the machine clock is UTC, and LaTeX's \today (the "Status as of" line) would
 otherwise show the next day in the evening. Write all dates and times in Pacific time.
 
-Status at 2026-12-21 02:57 PT:
+Status at 2026-12-21 02:58 PT:
 - Disks: 46 yellow, 43 green, 73 half, 75 red. At the start of the run they were 43, 42, 65, 87.
 - Literature: N044, N079, N177 found solved (preprints, each checked independently in full).
 - Verified this run (hostile audit + blind reconstruction; recorded on the sheets, in problems.yaml and in each AUDIT.md):
@@ -70,7 +70,7 @@ Status at 2026-12-21 02:57 PT:
   - Sixth pass (`targets/SIXTH_PASS_CANDIDATES.md`, launched 2026-12-21 00:31 PT), four constructors:
     - N094 follow-up, the trigonometric ensemble on T^m (bc-644584fa, `targets/trig-variance/`): claim under review
       (Var N ≤ C_m L^m (1 + log L)^m for the NS16 cube cutoff, C_m L^{(3m−1)/2} for the ball cutoff), hostile audit A
-      bc-102882b0 and blind A bc-88530cfb.
+      bc-102882b0 (running) and blind A bc-88530cfb (DONE 2026-12-21 02:58 PT: T1–T5 VALID).
   - Ranks 4 and 5 (grade B; told to report a precise obstruction if no new idea), launched 2026-12-21 00:55 PT:
     - N196, the tricosm and hexacosm groups (bc-4d58070e, `targets/fiid-matchings/constructor_D.md`);
     - N116 constructor G (bc-6be64b4e) done (2026-12-21 02:24 PT): PARTIAL, (H_F) neither proved nor refuted. The obstruction is
@@ -90,7 +90,8 @@ Status at 2026-12-21 02:57 PT:
     md5 69004c04…; commit adc1efd3): Section 12 (N180 (vii)), fix H1, corrected remark after Theorem 7, answered open problem,
     acknowledgments exactly the disclosure sentence (ROLES.md lines 7–9). Paper audits 3 (bc-fa278117) and 4 (bc-35341f02)
     launched 2026-12-21 02:57 PT; the sheet keeps "paper final (revision 1)" until both pass.
-  - Leja paper revision 3.4 (bc-4e2592b0; acknowledgments only, per ROLES.md lines 7–9; no mathematical change).
+  - Leja paper revision 3.4 DONE 2026-12-21 02:58 PT (bc-4e2592b0; commit cad35b78): acknowledgments only, per ROLES.md lines 7–9; no
+    mathematical change; 20 pp.; main.pdf md5 86b530b1…; FINAL.
   - Seventh-pass planning (bc-fe9b5e00, launched 2026-12-21 02:00 PT): writes `targets/SEVENTH_PASS_CANDIDATES.md` (transplants of
     this run's verified proofs, next steps on half sheets, red entries with a new angle; also ranks the N095(b) upper tail).
   - N116 constructor G (bc-6be64b4e, `targets/barker-larman-planar/constructor_G.md`), launched 2026-12-21 00:55 PT, on the hypothesis

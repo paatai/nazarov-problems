@@ -1477,3 +1477,5 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   corrected remark after Theorem 7, answered open problem; the Acknowledgments now read exactly the disclosure sentence, per
   ROLES.md lines 7–9, like exp-sum-zeros and large-spaces. Paper audits 3 (bc-fa278117) and 4 (bc-35341f02) launched.
   Leja paper: revision 3.4 requested (bc-4e2592b0), acknowledgments only, for the same rule.
+- 2026-12-21 02:58 PT — Leja paper revision 3.4 committed (cad35b78; acknowledgments only). N094 trigonometric ensembles: blind A
+  (bc-88530cfb) T1–T5 VALID (T3(a),(b) for L ≥ 2 as stated); awaiting hostile audit A (bc-102882b0).
