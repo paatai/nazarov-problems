@@ -84,4 +84,32 @@ with V = 0 follows from NS16 Theorem 3 and an a.s. bound N ≤ C_m T^m (not stat
 **Numerics (evidence only):** independent L¹ norms of band kernels on 𝕊², 𝕊³ give T^{(m+1)/2}∬|K̃_T| bounded for α = 0, 0.5, 0.9 and
 constant V, while the monochromatic negative control grows like T; Monte Carlo on 𝕊² gives Var N/T² ≈ 0.029–0.032 for 8 ≤ T ≤ 96.
 
-**Open:** blind A (bc-6f47321a).
+## Blind reconstruction A (bc-6f47321a; level 1; final 2026-12-21 11:28 PT)
+`blind_reconstruction_A.md` (md5 89968f90…, 516 lines); code `code_blind_A/check_l1_and_rank.py` (md5 45413d18…, 138 lines). Reading
+record checked: the brief, `ROLES.md`, the N094 sheet and the verified targets `bandlimited-variance` (including the Szegő and search
+parts of its blind file), `trig-variance`, `kostlan-variance` and `nodal-variance`, all allowed by the brief.
+
+**Verdicts:** P1–P5 VALID (own proofs); P6(a) no counter-source found; P6(b) the Euclidean counterpart of P1 is in print
+(Beliaev–McAuley–Muirhead, AIHP 61 (2025), Theorem 4 with Remark 3 and Corollary 1).
+
+**Routes:** P1 by its Theorem R, the pivotal-identity bound for one Gaussian field on a closed manifold: the truncation min(N, n)
+(jump still ≤ 1) in place of an almost-sure bound, n → ∞ with E N² < ∞ (verified [BV] Prop. 4.2); the pointwise normalised field
+f/K(x,x)^{1/2}, whose discriminant normals have inner product K̃; the area formula with the covariant Hessian; new Lemma N
+(near-diagonal non-degeneracy), Lemma B (σ̃₂ ≥ c min(1, Td)²) and Lemma S (det Â ≍ T^{2m}); then
+Var N ≤ CT^{2m}∬|K̃| max(1, (Td)^{1−m}) ≤ CT^m(1 + T^m∬|K̃|); Ω by Mayer–Vietoris. P2 by Cauchy–Schwarz and the reproducing identity.
+P3 on 𝕋^m by Yudin's union-of-cubes comparison for real radii, and on 𝕊^m by proving Σ_{l≤n} d_l G_l = c_n P_n^{(m/2,(m−2)/2)} by
+orthogonality and then Szegő's Theorem 7.32.2. P4 by divided differences converging to (F, ∇F, ∂_e∇F, ∂_e³F)(0) of the annulus field
+(independent polynomials on the open annulus) and (H4) far away. P5 since K̃_T ≥ ½ on {d ≤ r*/T}. The route is the constructor's
+in outline, with its own normalisation, lemmas and summation formula.
+
+**Numerics (evidence only):** the Jacobi identity to 1e−16; Λ_n/n^{(m−1)/2} and T^{(m+1)/2}∬|K̃| bounded on 𝕊², 𝕊³ and 𝕋²; on 𝕋²,
+σ̃₂/(T|w|)² ≥ 0.15 near the diagonal and σ̃₁ > 0 on the grid.
+
+## Coordinator verdict (11:32 PT): VERIFIED
+Hostile audit A: VALID WITH FIXES (F1–F4, sheet text only). Blind A (level 1): P1–P5 VALID with independent proofs, P6 consistent with
+the audit (the Euclidean form of (V1) is known; the manifold statements are new as far as either check can tell). Theorem V (V1),
+(V2), (V3) on 𝕊^m and 𝕋^m, and the bounds for nodal domains are verified. Recorded on the N094 sheet as item (9) from audit §7 (F1–F4
+applied), with a sentence on the blind route. The upgrade of audit remark R3 (T^{(3m−1)/2} on every closed manifold) is the separate
+follow-up target `targets/bandlimited-variance-lebesgue/`; until it is verified, the sheet keeps the neutral wording of F4. N094 stays
+half.
+TARGET CLOSED.

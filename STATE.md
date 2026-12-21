@@ -16,7 +16,7 @@ Log: PROGRESS.md section "Continuation run"; literature log `catalog/recheck/LOG
 Build PDFs with `TZ=America/Los_Angeles` set: the machine clock is UTC, and LaTeX's \today (the "Status as of" line) would
 otherwise show the next day in the evening. Write all dates and times in Pacific time.
 
-Status at 2026-12-21 11:30 PT:
+Status at 2026-12-21 11:33 PT:
 - Disks: 46 yellow, 43 green, 74 half, 74 red. At the start of the run they were 43, 42, 65, 87.
 - Literature: N044, N079, N177 found solved (preprints, each checked independently in full).
 - Verified this run (hostile audit + blind reconstruction; recorded on the sheets, in problems.yaml and in each AUDIT.md):
@@ -383,6 +383,8 @@ Status at 2026-12-21 11:30 PT:
         bound, recommended as a follow-up target. Waiting for blind A. Follow-up target `targets/bandlimited-variance-lebesgue/`
         (Theorem L: sup_x∫|K_T(x,·)| ≲ T^{(m−1)/2} on every closed manifold, hence T^{(3m−1)/2} with (V1)) sent to constructor
         bc-e521c3b0 at 11:31 PT, due about 12:15 PT; then a fresh hostile audit and blind.
+        Blind A DONE 11:28 PT (md5 89968f90…, 516 lines): P1–P5 VALID (own Theorem R; pointwise normalised field; Szegő summation
+        by orthogonality), P6 consistent. VERIFIED 11:33 PT → N094 item (9) (after (8); F1–F4 applied). TARGET CLOSED.
   - Eleventh pass: planner (bc-b9c7a872) DONE 09:31 PT, `targets/ELEVENTH_PASS_CANDIDATES.md` (md5 961061fe…, 375 lines): three
     candidates, all transplants or short arguments on half sheets; nothing outside the nodal block reached grade A (best reserve:
     the N180 Dini threshold, grade B). Constructors launched 09:36 PT (same VM):

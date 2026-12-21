@@ -20,6 +20,7 @@
 \newcommand{\N}{\mathbb{N}}
 \newcommand{\E}{\mathbb{E}}
 \renewcommand{\P}{\mathbb{P}}
+\emergencystretch=2em
 
 \title{N094. Variance of the total number of nodal components for tame ensembles on manifolds}
 \author{Curated by Paata Ivanisvili}
@@ -41,7 +42,8 @@ nodal domains; for random trigonometric polynomials on $\mathbb T^m$, $m\ge2$,
 $c_mL^m\le\operatorname{Var}N(f_L)\le C_mL^m(1+\log L)^m$ (degree at most $L$ in each variable) and
 $c_mL^m\le\operatorname{Var}N(f_L)\le C_mL^{(3m-1)/2}$ (frequencies in the ball $|k|\le L$), and the same lower bounds hold for
 nodal domains; for random real algebraic hypersurfaces of a real projective manifold of dimension $m\ge2$ (Kostlan's
-hypersurfaces of $\R P^m$ included), $\operatorname{Var}N_d\sim\operatorname{vol}(\R X)\,\sigma^2_{BF}(m)\,d^{m/2}$ (volume for the metric defined by the curvature of $L$), with $\E N_d\asymp d^{m/2}$, also for nodal domains; for the band-limited ensembles $f_T=\sum_{\alpha^2T^2\le\mu_j\le T^2}\xi_j\varphi_j$ of $-\Delta_g+V$ on a closed Riemannian manifold of dimension $m\ge2$ ($0\le\alpha<1$), $\operatorname{Var}N(f_T)\ge c\,T^m$, also for nodal domains --- see the
+hypersurfaces of $\R P^m$ included), $\operatorname{Var}N_d\sim\operatorname{vol}(\R X)\,\sigma^2_{BF}(m)\,d^{m/2}$ (volume for the metric defined by the curvature of $L$), with $\E N_d\asymp d^{m/2}$, also for nodal domains; for the band-limited ensembles $f_T=\sum_{\alpha^2T^2\le\mu_j\le T^2}\xi_j\varphi_j$ of $-\Delta_g+V$ on a closed Riemannian manifold of dimension $m\ge2$ ($0\le\alpha<1$), $c\,T^m\le\operatorname{Var}N(f_T)\le C\,T^{3m/2}$, with $C\,T^{(3m-1)/2}$ on round spheres and flat tori, also for nodal
+domains --- see the
 section \emph{Our progress} below.
 
 \section{Statement}
@@ -106,7 +108,7 @@ on compact manifolds.
 
 \section{Our progress}
 verified (passed hostile audit and blind reconstruction) --- partial results (an asymptotic formula for the variance for Kostlan's
-ensemble and on every real projective manifold; two-sided bounds for trigonometric ensembles; a volume-order lower bound for band-limited ensembles on every closed manifold).
+ensemble and on every real projective manifold; two-sided bounds for trigonometric ensembles; a volume-order lower bound and a power-saving upper bound for band-limited ensembles on every closed manifold).
 
 \begin{quote}
 \textbf{Partial result; the problem remains open.}
@@ -184,8 +186,7 @@ $\operatorname{Var}\Omega(f_T)\ge c'\,T^m$ for $T\ge T_0'$.
 For $V=0$, $N(f_T)/T^m$ converges in probability to a positive constant: \cite[(1.4)]{SW} states this for spheres with an arbitrary
 smooth metric, as a consequence of \cite[Theorem~3]{NS16}, and \cite[Remark~1.3]{SW} extends their results to all closed manifolds. So
 (7) gives the volume order from below. For $M=\mathbb T^m$, $V=0$ and $\alpha=0$, $f_T$ is a multiple of the ball ensemble of (4) with
-$L=T$, so (7) contains the ball case of (4). No upper bound of order $T^m$ is known for these ensembles; the normalized kernel decays
-only like $(1+T\,d(x,y))^{-(m+1)/2}$ near the diagonal.
+$L=T$, so (7) contains the ball case of (4).
 
 \smallskip
 \noindent In the setting of (5) the normalized variance converges, with the Bargmann--Fock constant of (6). Let $\mathbf g$ be the
@@ -202,6 +203,22 @@ For $(\mathbb CP^m,\mathcal O(1),h_{FS})$ one has $\tilde X=\mathbb S^m$, and th
 hypersurfaces of $\R P^m$, (8) gives $n^{-m/2}\operatorname{Var}N_n\to\frac12|\mathbb S^m|\,\sigma^2_{BF}(m)$ along all $n$, for every
 $m\ge2$, and the number $2N_n-N(f_n)$ of components of $Z(f_n)\subset\mathbb S^m$ invariant under $x\mapsto-x$ has variance $o(n^{m/2})$.
 \end{itemize}
+\smallskip
+\noindent In the setting of (7), let $K_T$ be the covariance kernel of $f_T$ and
+$\tilde K_T(x,y)=K_T(x,y)/(K_T(x,x)K_T(y,y))^{1/2}$.
+\begin{itemize}
+\item[(9)] \emph{Band-limited ensembles: upper bounds.} For every $T\ge T_0$,
+$\operatorname{Var}N(f_T)\le C\,T^m\big(1+T^m\iint_{M\times M}|\tilde K_T(x,y)|\,dV(x)\,dV(y)\big)$ and
+$\iint_{M\times M}|\tilde K_T|\,dV\,dV\le C\,T^{-m/2}$; hence $\operatorname{Var}N(f_T)\le C\,T^{3m/2}$. On the round $\mathbb S^m$ and on
+the flat $\mathbb T^m=\R^m/2\pi\Z^m$, with $V$ constant, $\iint|\tilde K_T|\le C\,T^{-(m+1)/2}$, hence
+$\operatorname{Var}N(f_T)\le C\,T^{(3m-1)/2}$. The same bounds hold for $\operatorname{Var}\Omega(f_T)$. The constants $C$, $T_0$
+depend on $(M,g,V,\alpha)$ and are not effective.
+\end{itemize}
+So $T^m\lesssim\operatorname{Var}N(f_T)\lesssim T^{3m/2}$ on every closed manifold, by (7) and (9), and
+$\operatorname{Var}N(f_T)\lesssim T^{(3m-1)/2}$ on round spheres and flat tori. No upper bound of order $T^m$ is known for these
+ensembles: the normalized kernel decays only like $(1+T\,d(x,y))^{-(m+1)/2}$ near the diagonal, and $T^m\iint|\tilde K_T|\to\infty$,
+because the covariance of the local limit of (7) (spectral measure uniform on an annulus) is not integrable; so the first bound of (9)
+never gives the order $T^m$.
 \end{quote}
 
 \noindent\emph{Proof in brief.}
@@ -316,6 +333,29 @@ Our blind reconstruction proved (8) independently, as one statement for $N_d$, $
 connected preimage in $\tilde X$: on the good event their jumps are $1$, $2$ and $0$ times the local jump, the number of lifts to
 $\tilde X$ of the singular point, and for the last count the identifications that make the jump local commute with the deck
 involution of $\tilde X$; for $X=\mathbb CP^m$ the count $\tilde N_d$ is $N(f_n)$, and this recovers (6).
+\item \emph{Upper bounds for band-limited ensembles} (item (9)). The variance identity of (3) is transplanted to a closed manifold.
+On the regular part of the discriminant there is one singular zero and the jump is at most $1$ (one Morse ball). The singular part is
+null because the two-point covariance of $(f_T,\nabla f_T)$ has full rank at every pair of distinct points, for $T\ge T_0$. The area
+formula on the discriminant has Jacobian $|\det\operatorname{Hess}f(p)|\,(K(p,p)/\det A(p))^{1/2}$, where
+$A(p)=\operatorname{Cov}(f,\nabla f)(p)$. For general $(g,V)$ there is no almost-sure bound on $N$, so the finite-dimensional identity
+is applied to $\min(N,k)$, which is bounded with jumps at most $1$, and $k\to\infty$ by monotone convergence, since $\E N^2<\infty$
+(as in (7)). The weight at a pair of singular points is $\tilde K_T(p,q)$, the cosine of the angle between the normals of the
+discriminant. Two-point bounds, uniform in $T$ and in the base point, are proved in the metric $(4T)^2g$. The time integral of the
+two-point critical-point density is at most $C\max(1,d_T^{1-m})$, by a time-integral lemma that uses only the second-smallest
+gap $1-\rho_2^2$ in the canonical correlations of $(f,\nabla f)(p)$ and $(f,\nabla f)(q)$; these are frame-free. This gap is at least
+$c\min(d_T,1)^2$: near the diagonal by Taylor's formula and the conditional non-degeneracy of the Hessian, at larger distances by the
+two-point non-degeneracy of (7). For full rank near the diagonal, third-order divided differences converge, uniformly on $M$, to a jet
+of the limit field (spectral measure uniform on an annulus). That jet has positive definite covariance, because a polynomial that
+vanishes on an open set is zero. Splitting at $d_T=1$ gives the first bound. The second follows by Cauchy--Schwarz and
+$\iint K_T^2=\int K_T(x,x)\,dV(x)$, with $K_T(x,x)\asymp T^m$ uniformly (the local limit used for (7)). On $\mathbb S^m$, Szeg\H{o}'s
+summation formula \cite[(4.5.3)]{Sze} gives $\sum_{l\le n}Z_l(x,y)=c_{m,n}P_n^{(m/2,m/2-1)}(\cos d(x,y))$ with $c_{m,n}\lesssim n^{m/2}$,
+where $Z_l$ is the reproducing kernel of the harmonics of degree $l$, and \cite[Theorem~7.32.2]{Sze} gives
+$\int|\sum_{l\le n}Z_l(x,y)|\,dV(y)\lesssim n^{(m-1)/2}$ (for $m=2$ this is Gronwall's classical bound \cite{Gro14}). On
+$\mathbb T^m$, the Lebesgue constants of lattice balls of real radius $R$ are $\lesssim R^{(m-1)/2}$, by Yudin's argument as in (3).
+Nodal domains: as in (7).
+Our blind reconstruction proved (9) along the same lines, with its own normalization: it works with the pointwise normalized field
+$f_T/K_T(x,x)^{1/2}$, whose discriminant normals have inner product $\tilde K_T$, and on $\mathbb S^m$ it derives the summation formula
+by orthogonality.
 \end{itemize}
 
 \noindent\emph{Novelty and credit.}
@@ -395,6 +435,22 @@ factor $1$ (one critical point per crossing, instead of an antipodal pair); the 
 \cite{DLM06} for the local limits, and its exponential decay \cite{MM15} for the domination. New are the limit for general $(X,L,h)$, the
 even degrees for Kostlan's ensemble when $m\ge3$, the double-cover count, and the bound $o(n^{m/2})$ for the variance of the number of
 self-antipodal components.
+\item Item (9): we found no upper bound $o(T^{2m})$ with a rate for $\operatorname{Var}N(f_T)$ of band-limited ensembles on a closed
+manifold in the literature (searches of Dec.~21, 2026). \cite[\S1.5.2]{NS16} (arXiv numbering) calls a ``decent estimate'' for this
+variance an open problem, and \cite[\S2.5]{McA26} lists manifold ensembles as a future direction. On $\mathbb S^m$ and $\mathbb T^m$ with
+$V=0$, the bound $o(T^{2m})$ without rate follows from \cite[Theorem~3]{NS16} (see \cite[(1.4) and Remark~1.3]{SW}) and an almost-sure
+bound $N(f_T)\le C_mT^m$ (refined B\'ezout \cite[Example~8.4.6]{Ful}, after stereographic projection on $\mathbb S^m$); this consequence is
+not stated there. The first bound of (9) is the compact-manifold counterpart of \cite[Theorem~4]{BMM25} and of the remark after it, where
+$R^d\int\widetilde K$ is replaced by $\iint|K(x-y)|$; it is proved along their route, with the pivotal intensity bounded by the
+two-point critical-point intensity and near-diagonal integrability. \cite{BMM25} concerns one fixed stationary field on $\R^d$. Applied to
+the local limit field (annulus spectral measure), \cite[Theorem~4]{BMM25} gives $R^{(3m-1)/2}$, the exponent of (9) on spheres; that case
+is not stated there. The covariance formula of \cite{BMR20} is proved on manifolds, but the consequences drawn there on manifolds are
+mixing bounds for topological events and, for Kostlan's ensemble, lower concentration; none bounds $\operatorname{Var}N$. New are the
+identity on a general closed manifold with a potential (truncation in place of an almost-sure bound), the frame-free two-point bounds
+uniform in $T$ and in the base point, full two-point rank near the diagonal, and the bound $T^{-m/2}$ for the $L^1$ norm of the
+normalized kernel from the local Weyl law. The Lebesgue-constant bounds behind the last bound of (9) are classical (\cite{Gro14} on
+$\mathbb S^2$, \cite[Theorem~1.1]{Lif} for lattice balls, and \cite{CT91} for eigenfunction expansions on compact manifolds); on
+$\mathbb S^m$ we derive them from Szeg\H{o}'s formulas \cite{Sze}. For $\alpha=0$, $V=0$ on $\mathbb T^m$, (9) is the ball case of (3).
 \end{itemize}
 
 \noindent\emph{What remains.}
@@ -407,9 +463,13 @@ constants in (1)(b).
 $L^{(3m-1)/2}$ versus $L^m$ (ball); effective constants in (4).
 \item For real algebraic manifolds: a central limit theorem for $N_d$, with the normalization $d^{m/4}$ that (8) shows to be the right
 one; effective constants.
-\item For band-limited ensembles on compact manifolds: an upper bound of order $T^m$ for $\operatorname{Var}N(f_T)$; monochromatic
-windows ($\alpha=1$), where the proof of (7) fails (no smooth multiplier fits in the band, and antipodal-type correlations need not
-decay); effective constants in (7).
+\item For band-limited ensembles on compact manifolds: the order of $\operatorname{Var}N(f_T)$, which lies between $T^m$ (7) and
+$T^{3m/2}$ (9), with $T^{(3m-1)/2}$ on round spheres and flat tori. On a general closed manifold the first bound of (9) gives
+$T^{(3m-1)/2}$ as soon as $\sup_x\int_M|K_T(x,y)|\,dV(y)\lesssim T^{(m-1)/2}$; bounds of this order for the Lebesgue constants of
+eigenfunction expansions on compact manifolds are in \cite{CT91}, and this step has not been checked. Reaching $T^m$ requires the
+signs of $\tilde K_T$ and of the jumps, which the proof of (9) discards. Monochromatic windows ($\alpha=1$), where the proofs of (7)
+and (9) fail (no smooth multiplier fits in the band, and antipodal-type correlations need not decay). Effective constants in (7)
+and (9).
 \end{itemize}
 
 \noindent\emph{Numerics (evidence only).} Monte Carlo gives $\operatorname{Var}N/n\approx0.35$--$0.40$ on $\mathbb S^2$ for
@@ -435,7 +495,8 @@ The proofs in this section were generated using Grok Bot using Grok Build.
 \item item (5): \texttt{targets/algebraic-variance/AUDIT.md};
 \item item (6): \texttt{targets/kostlan-variance-limit/AUDIT.md};
 \item item (7): \texttt{targets/bandlimited-variance/AUDIT.md};
-\item item (8): \texttt{targets/algebraic-variance-limit/AUDIT.md}.
+\item item (8): \texttt{targets/algebraic-variance-limit/AUDIT.md};
+\item item (9): \texttt{targets/bandlimited-variance-upper/AUDIT.md}.
 \end{itemize}
 
 \begin{thebibliography}{99}
@@ -487,5 +548,11 @@ Related Fields \textbf{190} (2024), no.~3--4, 1167--1197, DOI 10.1007/s00440-024
 theorem}, Ann.\ H.\ Lebesgue \textbf{4} (2021), 1659--1703, DOI 10.5802/ahl.113; arXiv:1911.12182.
 \bibitem{Dal15} F.~Dalmao, \emph{Asymptotic variance and CLT for the number of zeros of Kostlan Shub Smale random polynomials},
 C.\ R.\ Math.\ Acad.\ Sci.\ Paris \textbf{353} (2015), no.~12, 1141--1145, DOI 10.1016/j.crma.2015.09.016; arXiv:1504.05355.
+\bibitem{Sze} G.~Szeg\H{o}, \emph{Orthogonal Polynomials}, 4th ed., Amer.\ Math.\ Soc.\ Colloq.\ Publ.\ \textbf{23},
+Amer.\ Math.\ Soc., Providence, RI, 1975.
+\bibitem{Gro14} T.~H.~Gronwall, \emph{On the degree of convergence of Laplace's series}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{15}
+(1914), no.~1, 1--30, DOI 10.1090/S0002-9947-1914-1500962-6.
+\bibitem{CT91} L.~Colzani, G.~Travaglini, \emph{Estimates for Riesz kernels of eigenfunction expansions of elliptic differential
+operators on compact manifolds}, J.\ Funct.\ Anal.\ \textbf{96} (1991), no.~1, 1--30, DOI 10.1016/0022-1236(91)90070-L.
 \end{thebibliography}
 \end{document}
