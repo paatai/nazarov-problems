@@ -1,0 +1,15 @@
+(1a) max over l<=150, s in (0,3] of log G_l(cosh s) - l*s  (should be <= 0)
+  m=2: max = 0.000e+00
+  m=3: max = 0.000e+00
+  m=4: max = 0.000e+00
+  m=5: max = 0.000e+00
+(1b) tube entry ratio R_l (should be <= 1), tau = beta/T with T = l_max
+  m=2: max ratio = 0.9876
+  m=3: max ratio = 0.9876
+  m=4: max ratio = 0.9876
+(2) zonal kernels on S^2, alpha = 0.3; columns: T, |k(pi)| smooth, |k(pi)| sharp, max_{theta>=pi/2} |k| smooth, T*|k(pi)| sharp
+  T=  25  3.72e-02  3.12e-02  3.72e-02  0.781
+  T=  50  4.64e-03  2.86e-02  4.64e-03  1.429
+  T= 100  2.96e-05  7.69e-03  1.84e-04  0.769
+  T= 200  1.92e-07  3.85e-03  3.41e-06  0.769
+  T= 400  7.11e-10  1.92e-03  3.14e-08  0.769

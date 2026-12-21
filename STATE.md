@@ -374,9 +374,18 @@ Status at 2026-12-21 12:00 PT:
         conditional Hessian −(u/σ²)Λ + Z at high levels, hence D⁺ν_⋆ < 0 on [ℓ_0, ∞) in every dimension without isotropy and
         Var N_⋆ ≥ cR^{2d−α}L(R) at every |ℓ| ≥ ℓ_0 via item (9) (bc-40c39bef, `targets/highlevel-variance-order/`, grade A,
         due about 13:10 PT);
+        Constructor A DONE 12:21 PT (md5 082918c0…, 972 lines; code_A), PROVED: Theorem M(a)–(c), an explicit crude threshold ℓ_*,
+        balls, and (c) for every 0 < α < d (finite-R comparison with an error proportional to the level shift replaces the only use
+        of α < 2 in item (9)). Proposed as a new item after (9). Fresh hostile audit A bc-4220ce21 and blind A (level 1, claims
+        P1–P7) bc-2a0bde17 launched 12:33 PT, due about 13:45 PT.
       - rank 2, N095(b): the upper tail for band-limited ensembles, Theorem B_T on flat tori with annular cutoffs first (grade A,
         close to item (14)), then B_S on the round S^2 (A−) and S^m, m ≥ 3 (B): speed T for N, T^{m/(m−1)} for N^{≥δ}
         (bc-e10fb570, `targets/bandlimited-upper-tail/`, due about 13:35 PT).
+        Constructor A DONE 12:21 PT (md5 d018b14e…, 502 lines, 112 kB: read in parts; code_A), PROVED: B_T (flat tori, every m ≥ 2),
+        B_S on 𝕊² (speeds T and T²) and on 𝕊^m, m ≥ 3 (speeds T and T^{m/(m−1)}); two-sided at speed T with (19), also for nodal
+        domains. New inputs on the sphere: smooth spectral split with an independent thin shell, and a tube integral on the
+        complexified sphere that is diagonal in the coefficients. Proposed as a new item after (23). Fresh hostile audit A
+        bc-2d89f62d and blind A (level 1, claims P1–P5) bc-ce7e77bb launched 12:33 PT, due about 13:50 PT.
     Reserves: R1 split rank 2 between sphere and torus constructors; R2 N225 (9) for 2 ≤ α < d at very high levels (grade C).
   - Twelfth pass: planner (bc-d143410a) DONE 10:18 PT, `targets/TWELFTH_PASS_CANDIDATES.md` (md5 29d3d16a…, 414 lines): two
     candidates, both in the nodal block with a grade-A core; outside it nothing reached grade A (reserves: R1 the N180 Dini
@@ -415,7 +424,10 @@ Status at 2026-12-21 12:00 PT:
         Fresh hostile audit A bc-12209c6d and blind A (level 1, claims P1–P5; bandlimited-variance-upper forbidden to it) bc-56786bad
         launched 11:49 PT, due about 13:15 PT. Blind A DONE 12:08 PT (md5 cb958aa4…, 326 lines): P1–P4 VALID (own proofs; P1 by
         smoothing + finite propagation speed + Hörmander 1968 Thm 5.1 cluster bound; P4 by Darboux, also Kushpel Thm 1), P5: P3 part
-        confirmed, P1 part not certified (Colzani–Travaglini 1991 not obtainable; review only). Waiting for hostile audit A.
+        confirmed, P1 part not certified (Colzani–Travaglini 1991 not obtainable; review only).
+        Hostile audit A DONE 12:18 PT (md5 adac7a02…, 387 lines; code_audit_A): VALID WITH FIXES F1–F6, all sheet text (local Weyl
+        law = Hörmander 1968 Thm 1.1; L² bound = Hörmander 1969 Thm 6.1; (L1) in print in Seeger 1991 p. 472). VERIFIED 12:35 PT →
+        N094 item (9) upgraded to T^{(3m−1)/2} on every closed manifold. TARGET CLOSED.
   - Eleventh pass: planner (bc-b9c7a872) DONE 09:31 PT, `targets/ELEVENTH_PASS_CANDIDATES.md` (md5 961061fe…, 375 lines): three
     candidates, all transplants or short arguments on half sheets; nothing outside the nodal block reached grade A (best reserve:
     the N180 Dini threshold, grade B). Constructors launched 09:36 PT (same VM):

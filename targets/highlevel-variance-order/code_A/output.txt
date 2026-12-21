@@ -1,0 +1,15 @@
+d = 2: N = 400000, ell_* (Prop 6.1, isotropic formula) = 7.67
+  Euler check max_u |E det(Z-uI) - (-1)^d He_d(u)| / (1 + |He_d|) = 0.002
+  D_ES: last sign change at u = 1.01 (band [1.01, 1.02])
+  D_LS: last sign change at u = 1.02 (band [1.02, 1.03])
+  D_all: last sign change at u = 1.02 (band [1.02, 1.03])
+d = 3: N = 400000, ell_* (Prop 6.1, isotropic formula) = 12.21
+  Euler check max_u |E det(Z-uI) - (-1)^d He_d(u)| / (1 + |He_d|) = 0.021
+  D_ES: last sign change at u = 1.75 (band [1.74, 1.76])
+  D_LS: last sign change at u = 1.75 (band [1.74, 1.76])
+  D_all: last sign change at u = 1.76 (band [1.75, 1.77])
+d = 4: N = 400000, ell_* (Prop 6.1, isotropic formula) = 17.45
+  Euler check max_u |E det(Z-uI) - (-1)^d He_d(u)| / (1 + |He_d|) = 0.022
+  D_ES: last sign change at u = 2.36 (band [2.35, 2.36])
+  D_LS: last sign change at u = 2.36 (band [2.35, 2.36])
+  D_all: last sign change at u = 2.37 (band [2.36, 2.38])
