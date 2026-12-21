@@ -26,3 +26,35 @@ Curated by Paata Ivanisvili
 **Checks launched (2026-12-21 01:38 PT):**
 - hostile audit A (bc-009f636f), writing `audit_hostile_A.md`;
 - blind reconstruction A (bc-6b665fa9), from `blind_statements_A.md` (claims K0–K4), writing `blind_reconstruction_A.md`.
+
+## Hostile audit A (2026-12-21 02:23 PT)
+`audit_hostile_A.md` (md5 40f049dc…, 440 lines) and `code_audit_A/` (6 scripts, all pass), by bc-009f636f, on
+`constructor_A.md` (md5 317702ad…, re-checked unchanged at close). It did not open the blind files. No git writes.
+
+**Verdicts:** no mathematical error found.
+- VALID: Lemmas 6.1–6.4, 7.1, 7.2, Corollaries 7.3, 7.4, Lemma 8.1, Corollary 8.2, Lemmas 8.3, 8.4, tools 9.1–9.6,
+  Lemmas 10.1–10.2, 11.1, 11.2, Propositions 11.3, 11.4.
+- The §12 assembly (Theorem A): VALID.
+- Proposition B: VALID.
+- No proof step needs changing.
+
+**Required fixes (report level):**
+- F1 (credit): Muirhead–Wigman, arXiv:2406.09659 (PTRF 2025), Prop. 3.5, already gives a finite-range approximation of
+  Kostlan's ensemble on 𝕊², on compact subsets of the open positive orthant, by truncating the localised monomial basis.
+  Credit it; the genuinely new parts are the exact global white-noise representation on L²(ℂ^{m+1},γ), the eigenvector
+  cut-off with projective range 2arcsin(2r/√n) on all of 𝕊^m for every m, and derivative bounds to order 3, uniform in
+  n ≥ 12.
+- F2: cite "BMR20, arXiv v3, Cor. 2.18 (Cor. 2.19 in v1)".
+- F3: "never exceeded 0.5" holds for random samples only; an adversarial optimisation reaches ≈ 0.513, still below the
+  proved bound 1.
+
+**Optional clarifications:** O1–O4 (multiplicity in Cor. 7.3; a sharper constant in Lemma 8.1(c); NS16 Thm 1 is for every
+m ≥ 1; a constant 2√m versus 4√m in Lemma 8.3(c), immaterial).
+
+**Novelty:** Theorem A for m ≥ 2 is NEW AS FAR AS WE CAN TELL.
+- The previous best speed is n^{m/(m+2)} (BMR20 v3, Cor. 2.18). RV19 and McAuley 2026 still describe the problem as open,
+  and NS16 §1.6.3 says the authors were unable to prove it.
+- Proposition B is elementary (Pitt plus Esary–Proschan–Walkup); no prior statement was found for m ≥ 2.
+- m = 1: no novelty (Aguirre–Nguyen–Wang, Thm 2.9, up to a polylog factor), as the constructor states.
+
+Awaiting blind reconstruction A (bc-6b665fa9) before the coordinator's verdict.
