@@ -140,7 +140,13 @@ Status at 2026-12-21 02:58 PT:
       04:45 PT (md5 677e13fc…, 686 lines), CONFIRMED by the auditor 04:50 PT; target closed;
     - rank 6, N225: the random plane wave at levels ℓ ≠ 0 (concentration ε^{3+γ}R, Var ≤ R^{10/3+γ}); the Faber–Krahn
       count fails on the peak side (tiny loops), so the easy excursion side comes first (bc-38dbfcfa,
-      `targets/plane-wave-level/`, launched 2026-12-21 03:13 PT);
+      `targets/plane-wave-level/`, launched 2026-12-21 03:13 PT): constructor A DONE 05:44 PT (md5 2900714b…, 1030 lines), PARTIAL —
+      Theorem A (pits N^<_ℓ, ℓ ≥ 0: concentration ε^{3+6/m} at speed R, Var ≤ R^{10/3+γ}; = N_ES at ℓ ≤ 0), Corollary A′ (R³ ≲ Var
+      N_ES ≲ R^{10/3+γ}, ℓ < 0, rectangles), Theorem C ((b) at every level: Var N_ℓ + Var N^> + Var N^< ≤ R^{10/3+γ}, via
+      N^> − N^< = χ(E_R) − P_R, Morse formula, Kac–Rice Var χ_int ≤ R³), Corollary C′ (BMM's N_ES, N_LS on boxes/rectangles),
+      Theorem D (lower tail of N_ℓ and N^>_ℓ at speed R, exponent ε⁸), Proposition O (obstruction), Proposition R ((a) ⟺
+      concentration of χ_int); (a) for N_ℓ open (Lemmas χ, U, M_ℓ). Hostile audit A bc-9fd207ed and blind A (level 1, claims
+      L1–L6, brief `blind_statements_A.md`) bc-4ac6b6fb launched 05:48 PT;
     - rank 5, N095(a): upper tail at speed R and large components at speed R² for analytic q*W (q holomorphic in a tube,
       decay β > 2) (bc-0b578ce3, `targets/analytic-upper-tail/`, launched 2026-12-21 03:13 PT): constructor A DONE 03:55 PT, all
       [proved] — Theorems AU (speed R), AL (large components, speed R²), Corollary AC (two-sided, speed R) for the class 𝒜

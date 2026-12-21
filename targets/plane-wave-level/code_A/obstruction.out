@@ -1,0 +1,8 @@
+{'n': 12, 'height': '0.00045235', 'worst_boundary': '-0.00045231', 'sA': '1.028', 'c': '1.666', 'sectors_in_D2': 0, 'ok': True}
+{'n': 20, 'height': '3.0079e-9', 'worst_boundary': '-3.0079e-9', 'sA': '1.028', 'c': '1.666', 'sectors_in_D2': 1, 'ok': True}
+{'n': 40, 'height': '9.5629e-28', 'worst_boundary': '-9.5629e-28', 'sA': '1.028', 'c': '1.666', 'sectors_in_D2': 1, 'ok': True}
+{'n': 80, 'height': '8.0101e-77', 'worst_boundary': '-8.0101e-77', 'sA': '1.028', 'c': '1.666', 'sectors_in_D2': 3, 'ok': True}
+{'n': 160, 'height': '5.2537e-199', 'worst_boundary': '-5.2537e-199', 'sA': '1.028', 'c': '1.666', 'sectors_in_D2': 9, 'ok': True}
+{'n': 320, 'height': '1.9515e-491', 'worst_boundary': '-1.9515e-491', 'sA': '1.028', 'c': '1.666', 'sectors_in_D2': 19, 'ok': True}
+ALL OK
+EXIT 0

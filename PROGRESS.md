@@ -1632,3 +1632,9 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   - rank 5 (grade B), N094 variance limit and CLT for Kostlan (bc-2dba8c15, `targets/kostlan-variance-limit/`).
 - 2026-12-21 05:36 PT — N225 white-noise positivity: constructor version 2 (md5 0f985615…) CONFIRMED by the hostile auditor (bc-f66ed789; 05:32 PT):
   exactly F1 and R1–R7, nothing else. Target closed; the record on the sheet is unchanged.
+- 2026-12-21 05:48 PT — N225 plane wave at ℓ ≠ 0 (`targets/plane-wave-level/`): constructor A (bc-38dbfcfa) DONE 05:44 PT, PARTIAL. Proved
+  (audit pending): Theorem A (pits at ℓ ≥ 0, i.e. N_ES at ℓ ≤ 0: concentration ε^{3+γ} at speed R, Var ≤ R^{10/3+γ}); Theorem C
+  (Var N_ℓ ≤ R^{10/3+γ} at every level, through N^> − N^< = χ(E_R) − P_R and a Kac–Rice bound Var χ_int ≤ R³); Corollaries A′, C′
+  (BMM's counts on boxes and rectangles; R³ lower bounds from BMM22); Theorem D (lower tail of N_ℓ at speed R, exponent 8);
+  Proposition O (obstruction). Open: (a) for N_ℓ (equivalent to concentration of χ_int). AUDIT.md started; hostile audit A
+  (bc-9fd207ed) and blind A (bc-4ac6b6fb, level 1, claims L1–L6) launched.
