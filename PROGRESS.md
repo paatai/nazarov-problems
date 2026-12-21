@@ -1655,3 +1655,6 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   one), where the blind could not exclude one-vertex-per-level clusters; nothing INVALID. Both checks agree wherever the blind
   reconstructed. Level 2 (statements of the constructor's Lemmas 1–8 and Steps 1–4, no proofs; `blind_statements_E2.md`) sent to
   the same blind; the verdict waits for it.
+- 2026-12-21 06:17 PT — rm-lower-tail (N095(a), lower tail in ℝ^m, every level): blind A FINAL (bc-2abe4b95, md5 5087fb98…). T1–T6 VALID with
+  independent proofs (T4 conditional on McAuley's Theorem 2.2, as in the constructor), T7 new as far as we can tell (caveat: for
+  compactly supported q a speed-R^m bound may be folklore); nothing INVALID. Verdict waits for hostile audit A.

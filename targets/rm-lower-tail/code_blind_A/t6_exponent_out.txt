@@ -1,0 +1,90 @@
+m=2 beta=1.25: slope -> m/2 - beta = -0.250
+  rho=    10  c_R=1.861098e+00
+  rho=    20  c_R=1.643779e+00  local slope=-0.1791
+  rho=    40  c_R=1.422156e+00  local slope=-0.2089
+  rho=    80  c_R=1.215948e+00  local slope=-0.2260
+  rho=   160  c_R=1.032540e+00  local slope=-0.2359
+  rho=   320  c_R=8.732912e-01  local slope=-0.2417
+  rho=   640  c_R=7.368643e-01  local slope=-0.2451
+  rho=  1280  c_R=6.208852e-01  local slope=-0.2471
+m=2 beta=1.5: slope -> m/2 - beta = -0.500
+  rho=    10  c_R=1.150906e+00
+  rho=    20  c_R=8.864627e-01  local slope=-0.3766
+  rho=    40  c_R=6.633964e-01  local slope=-0.4182
+  rho=    80  c_R=4.874224e-01  local slope=-0.4447
+  rho=   160  c_R=3.538326e-01  local slope=-0.4621
+  rho=   320  c_R=2.547853e-01  local slope=-0.4738
+  rho=   640  c_R=1.824546e-01  local slope=-0.4817
+  rho=  1280  c_R=1.301620e-01  local slope=-0.4872
+m=2 beta=1.75: slope -> m/2 - beta = -0.750
+  rho=    10  c_R=7.451179e-01
+  rho=    20  c_R=5.097870e-01  local slope=-0.5476
+  rho=    40  c_R=3.366073e-01  local slope=-0.5988
+  rho=    80  c_R=2.169085e-01  local slope=-0.6340
+  rho=   160  c_R=1.373575e-01  local slope=-0.6592
+  rho=   320  c_R=8.586511e-02  local slope=-0.6778
+  rho=   640  c_R=5.315168e-02  local slope=-0.6920
+  rho=  1280  c_R=3.265218e-02  local slope=-0.7029
+m=2 beta=2.0: c * rho^(m/2) / log(rho) -> const
+  rho=    10  c_R=5.058771e-01  c*rho^(m/2)/log(rho)=2.1970
+  rho=    20  c_R=3.142200e-01  local slope=-0.6870  c*rho^(m/2)/log(rho)=2.0978
+  rho=    40  c_R=1.878059e-01  local slope=-0.7425  c*rho^(m/2)/log(rho)=2.0365
+  rho=    80  c_R=1.092578e-01  local slope=-0.7815  c*rho^(m/2)/log(rho)=1.9947
+  rho=   160  c_R=6.230717e-02  local slope=-0.8103  c*rho^(m/2)/log(rho)=1.9643
+  rho=   320  c_R=3.499283e-02  local slope=-0.8323  c*rho^(m/2)/log(rho)=1.9412
+  rho=   640  c_R=1.941605e-02  local slope=-0.8498  c*rho^(m/2)/log(rho)=1.9231
+  rho=  1280  c_R=1.066785e-02  local slope=-0.8640  c*rho^(m/2)/log(rho)=1.9085
+m=2 beta=3.0: slope -> -m/2 = -1.000
+  rho=    10  c_R=1.662373e-01
+  rho=    20  c_R=8.586488e-02  local slope=-0.9531
+  rho=    40  c_R=4.362153e-02  local slope=-0.9770
+  rho=    80  c_R=2.198320e-02  local slope=-0.9886
+  rho=   160  c_R=1.103472e-02  local slope=-0.9944
+  rho=   320  c_R=5.528138e-03  local slope=-0.9972
+  rho=   640  c_R=2.766764e-03  local slope=-0.9986
+  rho=  1280  c_R=1.384056e-03  local slope=-0.9993
+m=3 beta=1.75: slope -> m/2 - beta = -0.250
+  rho=    10  c_R=2.006596e+00
+  rho=    20  c_R=1.732821e+00  local slope=-0.2116
+  rho=    40  c_R=1.474078e+00  local slope=-0.2333
+  rho=    80  c_R=1.245726e+00  local slope=-0.2428
+  rho=   160  c_R=1.049750e+00  local slope=-0.2469
+  rho=   320  c_R=8.835252e-01  local slope=-0.2487
+  rho=   640  c_R=7.432357e-01  local slope=-0.2495
+  rho=  1280  c_R=6.250845e-01  local slope=-0.2498
+m=3 beta=2.25: slope -> m/2 - beta = -0.750
+  rho=    10  c_R=6.784760e-01
+  rho=    20  c_R=4.323657e-01  local slope=-0.6500
+  rho=    40  c_R=2.674909e-01  local slope=-0.6928
+  rho=    80  c_R=1.627554e-01  local slope=-0.7168
+  rho=   160  c_R=9.808846e-02  local slope=-0.7306
+  rho=   320  c_R=5.878871e-02  local slope=-0.7385
+  rho=   640  c_R=3.512045e-02  local slope=-0.7432
+  rho=  1280  c_R=2.094091e-02  local slope=-0.7460
+m=3 beta=2.75: slope -> m/2 - beta = -1.250
+  rho=    10  c_R=2.641289e-01
+  rho=    20  c_R=1.308727e-01  local slope=-1.0131
+  rho=    40  c_R=6.206610e-02  local slope=-1.0763
+  rho=    80  c_R=2.858843e-02  local slope=-1.1184
+  rho=   160  c_R=1.290168e-02  local slope=-1.1479
+  rho=   320  c_R=5.736266e-03  local slope=-1.1694
+  rho=   640  c_R=2.522036e-03  local slope=-1.1855
+  rho=  1280  c_R=1.099360e-03  local slope=-1.1979
+m=3 beta=3.0: c * rho^(m/2) / log(rho) -> const
+  rho=    10  c_R=1.749179e-01  c*rho^(m/2)/log(rho)=2.4023
+  rho=    20  c_R=7.861034e-02  local slope=-1.1539  c*rho^(m/2)/log(rho)=2.3470
+  rho=    40  c_R=3.373584e-02  local slope=-1.2204  c*rho^(m/2)/log(rho)=2.3136
+  rho=    80  c_R=1.402985e-02  local slope=-1.2658  c*rho^(m/2)/log(rho)=2.2909
+  rho=   160  c_R=5.703736e-03  local slope=-1.2985  c*rho^(m/2)/log(rho)=2.2745
+  rho=   320  c_R=2.279430e-03  local slope=-1.3232  c*rho^(m/2)/log(rho)=2.2620
+  rho=   640  c_R=8.988342e-04  local slope=-1.3425  c*rho^(m/2)/log(rho)=2.2523
+  rho=  1280  c_R=3.506431e-04  local slope=-1.3581  c*rho^(m/2)/log(rho)=2.2444
+m=3 beta=4.0: slope -> -m/2 = -1.500
+  rho=    10  c_R=4.975495e-02
+  rho=    20  c_R=1.832466e-02  local slope=-1.4411
+  rho=    40  c_R=6.608988e-03  local slope=-1.4713
+  rho=    80  c_R=2.359678e-03  local slope=-1.4858
+  rho=   160  c_R=8.383477e-04  local slope=-1.4930
+  rho=   320  c_R=2.971212e-04  local slope=-1.4965
+  rho=   640  c_R=1.051756e-04  local slope=-1.4983
+  rho=  1280  c_R=3.720769e-05  local slope=-1.4991

@@ -176,7 +176,9 @@ Status at 2026-12-21 02:58 PT:
       every m ≥ 2, three L² derivatives, β > m used only in the variance row sum), Theorem B (Bargmann–Fock, every level, speed
       R^m optimal), Theorem C (every level: ν(ℓ) by superadditivity, 0 < ν(ℓ) ≤ C(q), lower tail, L¹ law; (d) = McAuley's constant
       under C⁵), Proposition D (β > m sharp: (1+|x|²)^{−β/2}, β ∈ (m/2, m]; so β > 2 in item (1) is sharp). Hostile audit A
-      bc-5a94a7f4 and blind A (level 1, claims T1–T7, brief `blind_statements_A.md`) bc-2abe4b95 launched 05:51 PT;
+      bc-5a94a7f4 and blind A (level 1, claims T1–T7, brief `blind_statements_A.md`) bc-2abe4b95 launched 05:51 PT. Blind A FINAL
+      06:16 PT (md5 5087fb98…): T1–T6 VALID (T4 conditional on McAuley Thm 2.2, as in the constructor), T7 NEW AFAWCT (caveat:
+      compactly supported q may be folklore); nothing INVALID. Waiting for hostile audit A;
     - N095(a) upper tail in R^m, m ≥ 3: speed R for Bargmann–Fock and the analytic class, large components at speed R^{m/(m−1)}
       expected, via the face recursion of the Kostlan upper tail (bc-5f99e869, `targets/rm-upper-tail/`, due 08:30 PT): constructor A
       DONE 05:57 PT (md5 57cfd6d7…, 490 lines), PROVED — Theorem U (speed R, Bargmann–Fock and every q ∈ 𝒜_m, β > m), Theorem L

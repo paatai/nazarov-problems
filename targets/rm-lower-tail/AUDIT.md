@@ -43,3 +43,42 @@ power and, for level sets in m ≥ 3, an arm-decay hypothesis unavailable at ℓ
 
 **Next:** a hostile audit (`audit_hostile_A.md`) and a blind reconstruction A from the statements-only brief
 `blind_statements_A.md` (claims T1–T7).
+
+## Blind reconstruction A (bc-2abe4b95; final 2026-12-21 06:16 PT)
+`blind_reconstruction_A.md` (md5 5087fb98…, 550 lines) and `code_blind_A/` (t6_exponent.py, bf3_levels.py and their outputs).
+Level 1, from `blind_statements_A.md` (claims T1–T7).
+Reading record: the brief, `targets/ROLES.md`, the N095 sheet, the planar paper `paper/nodal-concentration-bf/main.tex`, and
+§9 and the section headings of `targets/kostlan-lower-tail/constructor_A.md`. No other file of this folder, and not the
+rm-upper-tail folder, STATE, PROGRESS or the planning notes. Sources (NS16, McA26, BMR20) in /tmp only.
+
+**Verdicts:** no claim INVALID.
+- T1 (Theorem A, and C(b) at every level): VALID. It runs the planar proof on F_r − ℓ:
+  - truncation to range-4r independence, with tile means bounded uniformly in r;
+  - Hoeffding over p^m residue classes;
+  - few bad tiles by Borell–TIS, with a Schur-test row-sum variance proxy;
+  - an ℝ^m flow-box stability lemma, and inradius geometry in place of perimeter bounds.
+- T2 (Theorem C(a)): VALID. Existence by superadditivity. Finiteness uniformly in ℓ from a critical-point bound: each component
+  has its own nodal domain, which contains a solution of ∇F = v; then the area formula. Positivity from a Cameron–Martin cosine
+  bump at level ℓ. ν(0) is identified with the NS16 constant.
+- T3 (Theorem C(c)): VALID (T1, Borel–Cantelli and monotonicity in R; L¹ from the a.s. bound and the convergence of means).
+- T4 (Theorem C(d)): VALID, conditional only on McAuley's Theorem 2.2 (arXiv:2601.04002) being correct as stated; every
+  hypothesis was checked.
+- T5 (Theorem B): VALID (Cameron–Martin shift for p₀ > 0, Pitt association, and the unit-cube count from the inradius).
+- T6 (Proposition D): VALID, with one Cameron–Martin direction and Borell–TIS for the independent remainder.
+- T7: NEW AS FAR AS WE CAN TELL. The previous best is BMR20 Corollary 1.6 at every level and dimension (speed R^{2m/(m+2)} for
+  Bargmann–Fock). Caveat: for compactly supported q, a speed-R^m lower tail follows from a short independence argument and may
+  be folklore, though none was found in print.
+
+**Answers to the brief's questions:**
+- Three L² derivatives suffice in every m; only T4 needs five.
+- β > m is used only in the uniform row-sum variance proxy (and to check McAuley's hypotheses in T4).
+- The non-formal inputs at ℓ ≠ 0 are existence, finiteness and positivity of ν(ℓ), and Bulinskaya at level ℓ, all proved.
+This matches the constructor's own account.
+
+**Side remark by the blind (not used, not checked by the coordinator, not for the sheet):** BMR20's general inequality (1.8)
+fails for finite-range covariances, though the rates in their Corollary 1.6 are unaffected.
+
+**Numerics (evidence only):** the T6 exponents in m = 2, 3; positive level-component densities for 3D Bargmann–Fock at
+ℓ ∈ {0, ±0.5, …, ±2}.
+
+The coordinator verdict waits for hostile audit A (bc-5a94a7f4, running).
