@@ -1830,3 +1830,15 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   - constructors: N196 tricosm/hexacosm (due 10:30 PT), Kostlan variance limit version 2 (N094 item (6)), the three tenth-pass
     constructors (due 11:15 PT), and a bookkeeping note for the real algebraic variance (N094 item (5)), whose version 2 the auditor
     confirmed at 07:57 PT.
+\n
+- 2026-12-21 08:15 PT — **Credit check delivered (N095), sent to checks.** The lower-deviation half of Nazarov–Sodin's 2009
+  argument works for general stationary fields without its exceptional set. One counts only components "witnessed" by a set on whose
+  boundary |F| > μ and inside which F changes sign; such components survive every perturbation of sup norm at most μ. Then one
+  condition on the Cameron–Martin space (Σ over unit cubes of sup|h|² ≤ C‖h‖²) gives the lower tail at the volume speed, at every level,
+  with no decay of correlations.
+  - It reproves the lower tails of items (1), (8) and (11) under weaker hypotheses. None of them turns out to be known, and none of
+    their proofs is wrong; their credit lines would name this route.
+  - New claims: the criterion; Kostlan's ensemble at every level and on every open set; the band-limited limit fields of
+    Beliaev–Muirhead–Wigman; and a converse (no bounded spectral density ⇒ no volume speed, conditional on a Kac–Rice bound).
+  - Hostile audit and blind reconstruction launched. The deferred tenth-pass candidate (the lower-tail speed R^{2β−m} for
+    long-range fields) was launched at the same time, by the scale-dependent form of the criterion.

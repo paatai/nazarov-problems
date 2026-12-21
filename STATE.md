@@ -246,7 +246,12 @@ Status at 2026-12-21 02:58 PT:
         space, once Σ_cubes sup|h|² ≤ C‖h‖²_H (true for q*W with sup-integrable q, β > m). The constructor writes the proof,
         checks which items it reproves, searches the literature (Pri26, RV19, BMR20, NS16, Roz, …), tries the converse
         (spectral density not bounded ⇒ volume speed fails), and proposes credit changes. No recorded text changes until this
-        is verified;
+        is verified. Constructor A DONE 08:01 PT (md5 98063993…, 782 lines),
+        COMPLETE: Theorem 1 (criterion (CM) ⇒ lower tail at the volume speed, every level, every convex S, no decay), Proposition 2
+        ((CM) for ∫sup_{|y|≤1}|q(x+y)|dx < ∞ and for amalgam densities; (CM) ⇒ bounded density), Theorem 3 (Kostlan, every m ≥ 1,
+        every level, every open U), Remark 7.4 (BMW limit fields, α < 1), Theorem 4 (converse; (b) conditional on Kac–Rice).
+        Verdicts: items (1), (8), (11) reproved (lower tails only), none known, none wrong; credit lines to name the NS09 route.
+        Hostile audit A (bc-23ee4aad, due 10:20 PT) and blind A (level 1, Z1–Z7; bc-c433fae5, due 10:45 PT) launched 08:15 PT;
       - rank 3, N095(b): upper tail at speed L and large components at speed L^2 (m = 2) or L^{m/(m−1)} (m ≥ 3) for the
         trigonometric ensembles (bc-d873605b, `targets/trig-upper-tail/`, due 10:00 PT): constructor A DONE 06:20 PT (md5
         9e7f096c…, 409 lines), PROVED — Theorem A (speed L, every m ≥ 2, cube and ball), Theorem B (N^{≥δ}, speed L^{m/(m−1)}); B⁺
@@ -287,6 +292,8 @@ Status at 2026-12-21 02:58 PT:
         domains, via Theorem C of `trig-variance-lower` (bc-cbfe66ff, `targets/bandlimited-variance/`);
       - rank 3, N095(b): lower tail at speed D_T for band-limited ensembles on every closed manifold (the Beliaev–Muirhead–Wigman
         conjecture in exponential form), windows second (bc-7c70a74e, `targets/bandlimited-lower-tail/`).
+      - rank 4 (deferred, launched 08:15 PT after the credit check reported), N095: lower-tail speed R^{2β−m} for long-range
+        q*W, m/2 < β ≤ m, matching Proposition D up to a logarithm (bc-7fb583b9, `targets/longrange-lower-tail/`, due 10:45 PT).
     N092 literature second check (bc-090bf2ba, writes `catalog/recheck/second_check_N092.md`, due 09:45 PT): the planner's note that
     Sarnak–Wigman (1.4) already gives the in-probability law for long windows on (S², g); the sheet changes only after this check.
   - Ninth pass: planner (bc-81fbcffc) DONE 06:24 PT (`targets/NINTH_PASS_CANDIDATES.md`, md5 6c000c31…, 295 lines), five candidates.
