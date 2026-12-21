@@ -87,7 +87,7 @@ Status at 2026-12-21 02:58 PT:
     - rank 1, N094: Kostlan on S^m, m ≥ 2, Var N(f_n) ≥ c_m n^{m/2} (matching the verified upper bound), by independent
       Gershgorin bumps, a Hoeffding projection and a big-bump lemma (bc-3bdd1a35, `targets/kostlan-variance-lower/`):
       constructor A DONE 03:26 PT, claims PROVED (Theorems 1–3, Proposition 4); hostile audit A bc-bcece81a and blind A
-      (level 1) bc-e62fdc82 launched 03:36 PT;
+      (level 1) bc-e62fdc82 launched about 03:32 PT;
     - rank 4, N196: two-ended Γ with |Δ| even and non-bipartite Cay(Γ,S), gcd(P) = 1, range one first (bc-7815b580,
       `targets/fiid-matchings/constructor_E.md`);
     - rank 2, N095(b) upper tail for Kostlan (m = 2 at speed √n; large components at full speed for all m), launched
@@ -98,7 +98,7 @@ Status at 2026-12-21 02:58 PT:
     - rank 5, N095(a): upper tail at speed R and large components at speed R² for analytic q*W (q holomorphic in a tube,
       decay β > 2) (bc-0b578ce3, `targets/analytic-upper-tail/`, launched 2026-12-21 03:13 PT);
     - rank 3, N225 Q2 / BMM25 Question 1: Var N(R) ≥ cR^d for q*W without ∫q > 0 and with β₀ < 9d, by rank 1's
-      big-bump route on white-noise blocks (bc-a860b72b, `targets/whitenoise-variance-lower/`, launched 03:38 PT, due
+      big-bump route on white-noise blocks (bc-a860b72b, `targets/whitenoise-variance-lower/`, launched about 03:33 PT, due
       10:00 PT).
   - N095(b), odd-n optimality (claim K5): VERIFIED 2026-12-21 03:08 PT (hostile A2 bc-009f636f + blind B bc-7a5e5959) →
     recorded above.
