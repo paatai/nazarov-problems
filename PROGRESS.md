@@ -1068,3 +1068,16 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   - Records: sheet (reason and caveats stated), `problems.yaml`, `F_operators_pde.md`, `ATT_attributed.md`, `catalog/recheck/LOG.md`,
     README, OPEN_STATUS.
   - Disks now 46 yellow, 42 green, 66 half, 83 red.
+- 2026-12-20 21:26 PT — N191 constructor C (bc-4aa15d2b) final report. No explicit pair: positivity for the golden pair
+  a = 1/8, b = 8^(−φ) is still open. The missing lemma is liminf_N (1/N) Σ_{n≤N} E(8^(−n)) < ∞.
+  - Claimed [proved]:
+    - Theorem C1: the paper's transversality bound holds for Ahlfors-regular parameter measures of dimension > σ₊.
+    - Corollaries C1' and C1'': H^{δ_K}-a.e. ratio with partial quotients ≤ K, in a range, has P^s > 0; the b with badly
+      approximable ratio and P^s > 0 have Hausdorff dimension 1. These would be the first badly approximable pairs.
+    - Corollary C1‴: a computable badly approximable ratio with P^s > 0.
+    - Theorem C1-box.
+    - The SNR analysis: SNR is equivalent to the scale-averaged target, so it is not a reduction.
+  - Committed at 5aa1e80d (md5 f778a567).
+  - Launched a hostile audit C (bc-0b6a4264, `audit_hostile_C.md`) and a blind reconstruction C (bc-6c499663, level 1,
+    claims R1–R4 in `blind_statements_C.md`). The disk stays half either way; if both pass, the result is added to
+    the sheet's partial result.
