@@ -16,7 +16,7 @@ Log: PROGRESS.md section "Continuation run"; literature log `catalog/recheck/LOG
 Build PDFs with `TZ=America/Los_Angeles` set: the machine clock is UTC, and LaTeX's \today (the "Status as of" line) would
 otherwise show the next day in the evening. Write all dates and times in Pacific time.
 
-Status at 2026-12-21 12:00 PT:
+Status at 2026-12-21 12:36 PT:
 - Disks: 46 yellow, 43 green, 74 half, 74 red. At the start of the run they were 43, 42, 65, 87.
 - Literature: N044, N079, N177 found solved (preprints, each checked independently in full).
 - Verified this run (hostile audit + blind reconstruction; recorded on the sheets, in problems.yaml and in each AUDIT.md):
@@ -141,8 +141,11 @@ Status at 2026-12-21 12:00 PT:
     MM15). New for m ≥ 2 (m = 1 known). Hostile audit A (F1–F4) and blind A (P1–P5 VALID, one theorem with weights 1, 2, 0) passed.
   - N095 high-frequency spectral spikes (nodal holes from spectral mass at high frequency), item (23), half (2026-12-21 11:46 PT;
     `targets/spike-lower-tail/`, recorded_commit 8522c49c).
-  - N094 band-limited upper bound T^{3m/2} (T^{(3m−1)/2} on spheres and flat tori), item (9), half (2026-12-21 11:33 PT;
-    `targets/bandlimited-variance-upper/`, recorded_commit 49c21f51).
+  - N094 band-limited upper bound, item (9), half (2026-12-21 11:33 PT; `targets/bandlimited-variance-upper/`, recorded_commit
+    49c21f51: T^{3m/2}, and T^{(3m−1)/2} on spheres and flat tori); upgraded 2026-12-21 12:36 PT to T^{(3m−1)/2} on every closed
+    manifold (`targets/bandlimited-variance-lebesgue/`, recorded_commit 294bb15b): Lebesgue constants of the band projector ≲
+    T^{(m−1)/2}, classical (Hörmander 1968–69, Seeger 1991 p. 472), proved by finite propagation speed (Sogge 2002 §3). Hostile audit A
+    (F1–F6 sheet text) and blind A (P1–P4 VALID) both passed.
   - N095 long-range fields, half (stronger) (2026-12-21 09:57 PT; `targets/longrange-lower-tail/`, recorded_commit 2bfe4313,
     item (20)): F = q*W, |∂^αq| ≤ A(1+|x|)^{−β} (|α| ≤ 3), m/2 < β ≤ m: lower tail at speed R^{2β−m} (R^m/log²R for β = m) in every
     dimension and at every level, exact when q ≥ a(1+|x|)^{−β}; spectral version for p ≍ |λ|^{2β−2m} near 0; {N = 0} within log R.

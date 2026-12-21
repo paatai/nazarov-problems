@@ -2083,3 +2083,28 @@ following one (problems.yaml, README).
   commutes with A; example (v) has modulus of exact order (log 1/r)^{−1/2} at its singular point, so the Lipschitz question is open
   only for (log 1/r)^{−β}, 1/2 < β ≤ 1. The square-Dini conjecture is not claimed: the natural frozen square-function bound that
   would give it is false (a Hilbert-type coupling of well-separated scales). Hostile audit and blind reconstruction launched.
+- 2026-12-21 12:21 PT — Both constructors of the thirteenth pass delivered (read and spot-checked by the coordinator; nothing recorded yet):
+  - **N225, `highlevel-variance-order`:** Morse theory gives the sign of the jump of each component count at a critical level, and
+    Kac–Rice with heights and Hessian indices turns this into inequalities between mean densities. At high levels the conditioned
+    Hessian is negative definite with overwhelming probability, so both mean densities strictly decrease there, in every dimension and
+    without isotropy. With the first-moment shift of item (9) this gives Var N ≥ cR^{2d−α}L(R) at every level beyond an explicit
+    threshold. A comparison of mean counts at finite R with an error proportional to the level shift removes the restriction α < 2
+    of item (9), so every 0 < α < d is covered; the lower bound also holds for balls.
+  - **N095(b), `bandlimited-upper-tail`:** the upper tail at the level of the mean for the band-limited ensembles on round spheres of every
+    dimension and on flat tori (annular bands), at speed T, with speeds T² (m = 2) and T^{m/(m−1)} (m ≥ 3) for components of
+    diameter ≥ δ/T; two-sided concentration with item (19). New on the sphere: a smooth spectral split with an independent thin shell,
+    and a tube integral on the complexified sphere that is diagonal in the coefficients.
+- 2026-12-21 12:33 PT — Settings of the run changed at the owner's request at 12:17 PT. The two running checks for `dini-threshold` were
+  continued under the new settings with their context kept, and four fresh checks were launched: a hostile audit and a level-1 blind
+  reconstruction for each of the two targets above (due about 13:45–13:50 PT).
+- 2026-12-21 12:36 PT — **N094: Var N(f_T) ≤ C T^{(3m−1)/2} for band-limited ensembles on every closed manifold, verified (item (9) upgraded).**
+  - Result: the band projector satisfies sup_x ∫|K_T(x,y)| dV(y) ≤ C T^{(m−1)/2} on every closed manifold, for every smooth potential
+    and every 0 ≤ α < 1; with the first bound of item (9), Var N and Var Ω are at most C T^{(3m−1)/2} (before: T^{3m/2} in
+    general, this exponent only on round spheres and flat tori). The lower bound of item (7) is T^m.
+  - Method: smoothing of the even indicator at every scale r, finite propagation speed for cos(tQ), the sharp local Weyl law, and
+    Cauchy–Schwarz on dyadic shells. No hypothesis on the geodesic flow.
+  - Credit: the kernel bound is classical (Hörmander 1968–69; stated by Seeger 1991, p. 472); the variance bound is new as far as we
+    can tell.
+  - Hostile audit: valid with six fixes, all to the proposed sheet text. Blind reconstruction: P1–P4 proved, with a different arrangement
+    of the same method; on 𝕊^m with V = 0, α = 0 the kernel bound is sharp, so this route stops at (3m−1)/2 there.
+  - Sheet: N094 header, item (9), proof in brief, credit, What remains, audit record, bibliography (commit 294bb15b). N094 stays half.
