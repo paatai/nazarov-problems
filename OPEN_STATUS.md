@@ -5,7 +5,7 @@ OpenAlex full-text search, arXiv search, web search, MathOverflow, surveys) up t
 SOLVED (with citation), PARTIALLY SOLVED (what remains), STILL OPEN (searches done + most recent confirmation), UNCLEAR.
 Compiled by `scripts/build_open_status.py` from `catalog/openness/*.md`.
 
-Counts: STILL OPEN: 112, PARTIALLY SOLVED: 45, UNCLEAR: 49, SOLVED: 50 (total 256).
+Counts: STILL OPEN: 112, PARTIALLY SOLVED: 45, UNCLEAR: 47, SOLVED: 52 (total 256).
 
 The column "Our progress" is not a literature verdict: it lists our verified attacks (hostile audit and blind reconstruction,
 recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 115 catalogued problems have one. Details are in the problem sheets.
@@ -171,7 +171,6 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 115 catalogu
 | P139-Q3 | other size functionals and other pairs of centers (A25 in general) | PARTIALLY SOLVED | N121: partial |
 | P142-Q2 | Convergence time to the p-harmonic extension with boundary | PARTIALLY SOLVED | N218: partial |
 | W001-Q6 | Turán's lemma with exponent B(/E/)n, B(0+)=0, when E has small measure | PARTIALLY SOLVED | N234: partial |
-| ATT-gmn-gelfand-jet-extremal-bound | / P124-Q1: Sharp $L^\infty$ bound for the extremal solution of the Gelfand turbulent-jet problem | UNCLEAR | — |
 | ATT-nps-doubling-index-conjecture | Average doubling index of Laplace eigenfunctions on surfaces (strong form ≡ P034-Q6 / P067-Q13 / P132-Q3) | UNCLEAR | — |
 | ATT-nps-higher-dim-positivity-volume | / P034-Q4: Optimal positivity volume of harmonic functions in terms of the doubling exponent, $n\ge3$ | UNCLEAR | — |
 | P001-Q1 | Reinhardt's problem (the smoothed octagon is the worst packer) | UNCLEAR | — |
@@ -213,13 +212,13 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 115 catalogu
 | P110-Q3 | Direct proof of the implications between square-function and SIO boundedness | UNCLEAR | — |
 | P114-Q3 | does scalar sparse domination imply convex body domination? | UNCLEAR | N032: partial |
 | P120-Q1 | Sharp L¹ Poincaré constant √(2/π) on the Hamming cube | UNCLEAR | — |
-| P124-Q1 | A uniform upper bound for the extremal solution of the Gelfand problem with strong advection, for general nonlinearities | UNCLEAR | — |
 | P125-Q1 | Weissler's conjecture on the Hamming cube (complex hypercontractivity, p < q) | UNCLEAR | — |
 | P125-Q2 | Heat smoothing conjecture (Mendel–Naor), real-valued case | UNCLEAR | N213: partial |
 | P128-Q1 | Landis' conjecture (sharp exponential form) for real potentials in the plane | UNCLEAR | — |
 | P128-Q2 | Landis' conjecture for real potentials in dimensions $n\ge3$ | UNCLEAR | — |
 | P140-Q1 | the Blaschke–Lebesgue problem in dimensions n ≥ 3 | UNCLEAR | — |
 | W001-Q1 | The positivity set of a harmonic polynomial in R^3 is not polynomially small | UNCLEAR | — |
+| ATT-gmn-gelfand-jet-extremal-bound | / P124-Q1: Sharp $L^\infty$ bound for the extremal solution of the Gelfand turbulent-jet problem | SOLVED | — |
 | ATT-lyons-nazarov-measurable-chromatic-free-group | Measurable chromatic number of the free-group shift graph | SOLVED | — |
 | ATT-nazarov-bitree-partial-energy | Partial energy without total energy on the bi-tree | SOLVED | — |
 | ATT-nazarov-density-square-function-wolff | Square function of density differences vs. Wolff energy for non-integer $s$ | SOLVED | — |
@@ -266,6 +265,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 115 catalogu
 | P114-Q1 | the matrix \(A_2\) conjecture (linear bound for CZOs on \(L^2(W)\)) | SOLVED | — |
 | P116-Q1 | Grünbaum's inequality for sections (Fradelizi–Meyer–Yaskin question) | SOLVED | — |
 | P120-Q3 | Discrete surface-measure constant σ(p) (is σ(1) = 1?) | SOLVED | — |
+| P124-Q1 | A uniform upper bound for the extremal solution of the Gelfand problem with strong advection, for general nonlinearities | SOLVED | — |
 | P137-Q6 | Lutwak's question IK = cK | SOLVED | — |
 | P139-Q1 | the sharp constant D_n for c(Ω) − c(∂Ω) in higher dimensions | SOLVED | — |
 | W001-Q4 | The Salem (Ingham) inequality in L^p, 0<p<2, for spectra with huge gaps | SOLVED | — |
@@ -378,7 +378,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 115 catalogu
 
 ### ATT-gmn-gelfand-jet-extremal-bound / P124-Q1: Sharp $L^\infty$ bound for the extremal solution of the Gelfand turbulent-jet problem
 - Statement: Consider the Gordon–Moroz–Nazarov problem on the unit disc: $-\Delta u-\alpha r\varphi(r)\partial_ru=\lambda\psi(r)f(u)$, with $f$ convex and increasing and $\int^\infty ds/f<\infty$. Does the extremal solution satisfy $u^*_\alpha(0)\le cA$, where $f'(A)=C\log\alpha$, for every admissible $f$, without GMN's extra growth hypotheses? Is there a matching lower bound?
-- Status: UNCLEAR (claimed solved in a single unrefereed preprint)
+- Status: SOLVED (preprint), since 2026-12-20; earlier UNCLEAR (claimed solved in a single unrefereed preprint). Both proofs were checked line by line on 2026-12-20 (`catalog/recheck/second_check_N177.md`), no gap; the work was supervised by Gordon and Nazarov.
 - Evidence:
   - Czemerinski–Mikheyenko–Tannas–Yao, arXiv:2607.22306 (v1, Jul 2026), an REU project that thanks Gordon and Nazarov:
     - Thm 1.1: $u^*_\alpha(0)\le cA$ with $f'(A)=C\log\alpha$, for all admissible $\varphi,\psi,f$ and $\alpha\ge\alpha_0$;
@@ -4153,7 +4153,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 115 catalogu
 
 ### P124-Q1: A uniform upper bound for the extremal solution of the Gelfand problem with strong advection, for general nonlinearities
 - Statement: In the GMN setting (unit disc, advection of strength $\alpha$, convex nondecreasing $C^1$ Osgood-type $f$, admissible $\varphi,\psi$), does $u^*_\alpha(0)\le cA$ hold with $f'(A)=C\log\alpha$, for all such $f$, without the growth-regularity hypothesis of GMN Theorem 1.3?
-- Status: UNCLEAR (claimed solved by an unrefereed preprint, arXiv:2607.22306, whose upper-bound proof the checker read).
+- Status: SOLVED (preprint), since 2026-12-20. Earlier UNCLEAR (claimed solved by an unrefereed preprint, arXiv:2607.22306, whose upper-bound proof the checker read). Re-check of 2026-12-20 (`catalog/recheck/second_check_N177.md`): both proofs (Thm 1.1 upper bound, Thm 1.2 lower bound) checked line by line, no gap; the preprint is an undergraduate research project carried out under the guidance of Gordon and Nazarov (two of the three authors of the source), human-written, undisputed, v1 only, unrefereed. Counted under the policy's first bullet (see `catalog/INSTRUCTIONS_openness.md`, clarification of 2026-12-20).
 - Evidence: A. Czemerinski, A. Mikheyenko, N. Tannas, P. Yao, "Gelfand-type problem for turbulent jets: sharp $L^\infty$ bound on extremal solutions", arXiv:2607.22306 (July 2026; an REU project that thanks Gordon and Nazarov).
   - Thm 1.1: for any fixed admissible $\varphi,\psi,f$ there are $\alpha_0,c,C$ with $u^*_\alpha(0)\le cA$, $f'(A)=C\log\alpha$, for all $\alpha\ge\alpha_0$. These are exactly GMN's hypotheses, without the extra hypothesis.
   - Thm 1.2: a matching lower bound $u^*_\alpha(0)\ge\tilde c\tilde A$, $f'(\tilde A)=\tilde C\log\alpha$.

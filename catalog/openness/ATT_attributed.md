@@ -6,7 +6,7 @@ Counts in this file: STILL OPEN 7, PARTIALLY SOLVED 7, UNCLEAR 2, SOLVED 10 (tot
 
 Changes relative to `ATTRIBUTED_INDEX.md` (12 solved, 4 partial, 9 open, 1 claimed):
 - `fnrz-intersection-body-fixed-periodic`: counted solved, now PARTIALLY SOLVED. Period $m\ge3$ and the twisted case are open (as in `D_convex.md`).
-- `gmn-gelfand-jet-extremal-bound`: solved, now UNCLEAR. The only source is one unrefereed preprint (as in `F_operators_pde.md`, P124-Q1).
+- `gmn-gelfand-jet-extremal-bound`: solved; SOLVED (preprint) again since 2026-12-20, after a complete independent proof check (as in `F_operators_pde.md`, P124-Q1).
 - `jaye-nazarov-reflectionless-rigidity`: open, now PARTIALLY SOLVED (as in `B_riesz.md`, P092-Q2 / P104-Q1).
 - `nazarov-sodin-nodal-component-questions`: open, now PARTIALLY SOLVED. Question 6 is solved for the random plane wave, and Question 2 for short-range fields.
 - `nsv-allocation-maxima-graph`: partial, now STILL OPEN. The attributed note misreads NSV Question 12.6 (as in `C1_random_zeros.md`, P037-Q7).
@@ -375,7 +375,7 @@ Changes relative to `ATTRIBUTED_INDEX.md` (12 solved, 4 partial, 9 open, 1 claim
 
 ### ATT-gmn-gelfand-jet-extremal-bound / P124-Q1: Sharp $L^\infty$ bound for the extremal solution of the Gelfand turbulent-jet problem
 - Statement: Consider the Gordon–Moroz–Nazarov problem on the unit disc: $-\Delta u-\alpha r\varphi(r)\partial_ru=\lambda\psi(r)f(u)$, with $f$ convex and increasing and $\int^\infty ds/f<\infty$. Does the extremal solution satisfy $u^*_\alpha(0)\le cA$, where $f'(A)=C\log\alpha$, for every admissible $f$, without GMN's extra growth hypotheses? Is there a matching lower bound?
-- Status: UNCLEAR (claimed solved in a single unrefereed preprint)
+- Status: SOLVED (preprint), since 2026-12-20; earlier UNCLEAR (claimed solved in a single unrefereed preprint). Both proofs were checked line by line on 2026-12-20 (`catalog/recheck/second_check_N177.md`), no gap; the work was supervised by Gordon and Nazarov.
 - Evidence:
   - Czemerinski–Mikheyenko–Tannas–Yao, arXiv:2607.22306 (v1, Jul 2026), an REU project that thanks Gordon and Nazarov:
     - Thm 1.1: $u^*_\alpha(0)\le cA$ with $f'(A)=C\log\alpha$, for all admissible $\varphi,\psi,f$ and $\alpha\ge\alpha_0$;

@@ -4040,12 +4040,12 @@ problems:
   source: Gordon–Moroz–Nazarov, Gelfand-type problem for turbulent jets, J. Differential Equations 269 (2020), 5959-5996, arXiv:1905.11504
   source_short: Gordon–Moroz–Nazarov
   year: 2019
-  literature_status: UNCLEAR
-  solution_citation: ''
-  our_status: No progress yet.
+  literature_status: SOLVED
+  solution_citation: 'A. Czemerinski, A. Mikheyenko, N. Tannas, P. Yao, "Gelfand-type problem for turbulent jets: sharp L^∞ bound on extremal solutions", arXiv:2607.22306v1 (24 Jul 2026; preprint, unrefereed; an undergraduate summer-programme project carried out under the guidance of P. Gordon and F. Nazarov), Theorem 1.1: u*_α(0) ≤ cA with f′(A) = C log α for every admissible f, φ, ψ and α ≥ α₀, without the growth-regularity hypothesis of GMN Theorem 1.3; Theorem 1.2: the matching lower bound u*_α(0) ≥ c̃Ã with f′(Ã) = C̃ log α. Both proofs confirmed by an independent line-by-line check of the project (2026-12-20).'
+  our_status: found already solved in the literature (Czemerinski–Mikheyenko–Tannas–Yao 2026 preprint, supervised by Gordon and Nazarov; both proofs checked independently)
   openness_file: catalog/openness/F_operators_pde.md
-  status_refs:
-  - label: A. Czemerinski, A. Mikheyenko, N. Tannas, P. Yao, arXiv:2607.22306 (unrefereed 2026 preprint); claims a solution, with a matching lower bound
+  solution_refs:
+  - label: 'A. Czemerinski, A. Mikheyenko, N. Tannas, P. Yao, Gelfand-type problem for turbulent jets: sharp L^∞ bound on extremal solutions, arXiv:2607.22306 (2026; preprint)'
     url: https://arxiv.org/abs/2607.22306
     locator: Thm 1.1 (upper bound), Thm 1.2 (lower bound)
 - id: N178

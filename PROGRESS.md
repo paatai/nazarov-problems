@@ -1057,3 +1057,14 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   - Launched a hostile audit B (bc-17a415fc, `audit_hostile_B.md`, with novelty checks against BKS, Weilacher, the Borel
     asymptotic-dimension papers, etc.).
   - Launched a blind reconstruction B (bc-8dad3de0, level 1, claims M1–M5 in `blind_statements_B.md`).
+- 2026-12-20 21:26 PT — N177: UNCLEAR → SOLVED (preprint), red → yellow.
+  - Basis: the deep proof check (bc-0c55e125, `catalog/recheck/second_check_N177.md`) CONFIRMED Czemerinski–Mikheyenko–Tannas–Yao,
+    arXiv:2607.22306. Both Theorem 1.1 (the upper bound for every admissible f) and Theorem 1.2 (the matching lower bound) were
+    checked line by line; there are no gaps.
+  - The authors are undergraduates. The work is a summer research project supervised by Gordon and Nazarov, two of the source's
+    three authors.
+  - Policy: clarified in `catalog/INSTRUCTIONS_openness.md`. A supervised, human-written, undisputed student preprint whose proofs we
+    checked completely counts as SOLVED (preprint).
+  - Records: sheet (reason and caveats stated), `problems.yaml`, `F_operators_pde.md`, `ATT_attributed.md`, `catalog/recheck/LOG.md`,
+    README, OPEN_STATUS.
+  - Disks now 46 yellow, 42 green, 66 half, 83 red.

@@ -31,6 +31,17 @@ problem as stated; the outcome of that check is recorded below. Times are Pacifi
   Remark 1.5 and implies unboundedness; established authors (Nishry co-authored the source), talks in May and Oct 2024, no dispute,
   no journal version, no citing work. Caveat: the source does not define "decaying regularly"; the sheet now states the
   critical-regular reading and lists a regular-looking sequence outside the class as open. Applied 20:40.
+- N177 (UNCLEAR since the openness check of Dec 6: a single unrefereed student preprint, Czemerinski–Mikheyenko–Tannas–Yao,
+  arXiv:2607.22306, lower bound unchecked): deep proof check commissioned 20:45 (bc-0c55e125, `second_check_N177.md`). Reported
+  21:22: CONFIRMED. Theorem 1.1 (u*_α(0) ≤ cA, f′(A) = C log α, every admissible f, no growth-regularity hypothesis) and
+  Theorem 1.2 (matching lower bound) checked line by line, no gap: typos, swapped cross-references, a factor 2 in Lemma 4.2 that
+  changes only a constant, and three one-line omissions. A numerical check covered four nonlinearities, α up to 10¹². Provenance:
+  - v1 only, unrefereed, undisputed, no citing work;
+  - human-written, with no AI statement;
+  - an undergraduate summer research project supervised by Gordon and Nazarov, two of the three source authors. The
+    acknowledgement, the conference programme of the talk and the programme page document this.
+  Coordinator decision 21:24: the supervision by the source's authors plus our complete independent check meets the purpose of
+  the policy's "established researchers" clause. Clarification added to `catalog/INSTRUCTIONS_openness.md`.
 - N234 (batch C: new partial result): coordinator check 20:00. Zhang, arXiv:2607.10501v2, Theorem 1.1 read in the PDF (complex
   coefficients, arbitrary real frequencies, |g(1+δ)| ≲ k e^{4k√δ}‖g‖_{L²[−1,1]}); acknowledgments thank the SODA reviewers; AI assistance
   disclosed, author-verified. The interval case of the question follows by an affine map of the longer component of I∖[a,a+η] onto
@@ -99,6 +110,11 @@ problem as stated; the outcome of that check is recorded below. Times are Pacifi
 - N079: UNCLEAR → SOLVED (preprint) (20:40; disk turns yellow). Nishry–Paquette, arXiv:2403.19380v2, Definition 1.3, Theorem 1.4,
   Remark 1.5, confirmed by the second check above, under the critical-regular reading of "decaying regularly". Sheet (status line,
   precise restatement, bullets, bibliography), `problems.yaml` (solution_citation, solution_refs), `C1_random_zeros.md` (P090-Q1).
+
+- N177: UNCLEAR → SOLVED (preprint) (21:24; disk turns yellow). Czemerinski–Mikheyenko–Tannas–Yao, arXiv:2607.22306v1,
+  Theorems 1.1 and 1.2, confirmed by the deep check above. Updated: the sheet (status line, solution bullet, the reason it counts,
+  caveats, best bounds including the L^p consequence not stated in the preprint), `problems.yaml` (solution_citation,
+  solution_refs), `F_operators_pde.md` (P124-Q1), `ATT_attributed.md` (ATT-gmn-gelfand-jet-extremal-bound).
 
 ## Other sheet updates from the re-check (no status change)
 - N230: correction — Beeson's arXiv:2607.19572 (cited as [Bee3]) was withdrawn on 24 Sep 2026; the statement is now claimed in an
