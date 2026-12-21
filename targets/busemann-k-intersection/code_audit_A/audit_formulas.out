@@ -1,0 +1,21 @@
+1. n=6 z=(1, 2, 3): left 50.896   right (MC) 50.9015 +- 0.0126
+1. n=6 z=((2+1j), (2-2j), (2+1j)): left (21.0605-5.0466j)   right (MC) (21.0656-5.0563j) +- 0.0274
+1. n=9 z=(3, 3, 3): left 16.2069   right (MC) 16.202 +- 0.0123
+1. n=5 z=(2, 2, 1): left 52.8394   right (MC) 52.8612 +- 0.0229
+2. Part I : max of (1/k)log rho / (3k^2/n^2) = 0.2054 (claim <= 1)
+   Part II: max of (1/k)log rho * k/log n   = 1.3926 (claim: bounded)
+   min of both times (n/log n)^{2/3}: max   = 0.3463 (claim: bounded)
+3. (8,3), Hopf class: max |lam_j - (-1)^j HLS_j| = 1.1e-16
+   ellipsoid 1.000000; 1500 random positive f: max Q 1.000000; power iteration: [0.999974 0.99997  0.999933 1.       1.       1.      ]
+4. N=3 k=1 l=3: (8.1) cube/ball = 0.9215 +- 0.0005
+4. N=4 k=2 l=2: (8.1) cube/ball = 0.8759 +- 0.0016
+4. N=6 k=2 l=3: (8.1) cube/ball = 0.7204 +- 0.0008
+4. N=6 k=3 l=2: (8.1) cube/ball = 0.7467 +- 0.0020
+4. N=8 k=2 l=4: (8.1) cube/ball = 0.5714 +- 0.0007
+5. n=6 m=4: 300 random complex f and tau: max ||T_z f||_m/(lam(s)||f||) = 0.99868466
+5. n=5 m=4: 300 random complex f and tau: max ||T_z f||_m/(lam(s)||f||) = 0.99991381
+5. n=9 m=6: 300 random complex f and tau: max ||T_z f||_m/(lam(s)||f||) = 0.99979336
+5. n=7 m=2: 300 random complex f and tau: max ||T_z f||_m/(lam(s)||f||) = 1.00000000
+Part B  n= 4 k=0.7  n/k=5.714: ellipsoid 1.000000000; random f>0: max Q = 0.999880 (non-quadratic part 3.92e-02), with T_kf>0: 0.999880; power iteration: Q in [1.0000000, 1.0000000]
+Part B  n= 4 k=0.45 n/k=8.889: ellipsoid 1.000000000; random f>0: max Q = 0.999905 (non-quadratic part 3.98e-02), with T_kf>0: 0.999905; power iteration: Q in [1.0000000, 1.0000000]
+Part B  n= 8 k=0.7  n/k=11.429: ellipsoid 1.000000000; random f>0: max Q = 0.999998 (non-quadratic part 7.09e-03), with T_kf>0: 0.999998; power iteration: Q in [1.0000000, 1.0000000]

@@ -1,0 +1,133 @@
+--- a/problems/N118-the-koldobsky-paouris-zymonopoulou-conjecture-bu/problem.tex
++++ b/problems/N118-the-koldobsky-paouris-zymonopoulou-conjecture-bu/problem.tex
+@@ -38,7 +38,9 @@
+ A.~Koldobsky, G.~Paouris, M.~Zymonopoulou, J. Funct. Anal. \textbf{261} (2011), arXiv:1105.2629, \S6, Question~3
+ \cite{KPZ11}.\\
+ \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+-\textbf{Our progress:} No progress yet.
++\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- the conjecture holds for all star
++bodies when $k$ divides $n$, with equality only for centred ellipsoids; for every $k<n/2$ it holds up to a factor $1+O((\log n/n)^{2/3})$ in the
++volume radius (see Section~\ref{sec:our}).
+ 
+ \section{Statement}
+ \subsection*{Verbatim statement}
+@@ -95,6 +97,14 @@
+ $0<p<n/2$ replacing $k$: the inequality holds for all origin-symmetric star bodies sufficiently close to the Euclidean
+ ball in the Banach--Mazur distance, with equality only for centred ellipsoids. The survey \cite[\S4]{ANRY23} presents
+ the proof, giving one key estimate only for even $n$ and referring to \cite{Yas24} for odd $n$.
++\item \textbf{Bodies with complex or quaternionic symmetry.} Let $m\ge3$ and let the star body $K\subset\C^m=\R^{2m}$ be invariant under
++multiplication by complex numbers of modulus~$1$. Then the case $k=2$, $n=2m$ is the complex Busemann intersection inequality of Saroglou and
++Wannerer \cite[Theorem~1.3 and Remark~1.2]{SW25}, because $\pi\rho_{I_2K}(\theta)^2$ is the volume of the section of $K$ by the complex hyperplane
++orthogonal to $\theta$. In the same way their quaternionic inequality gives the case $k=4$, $n=4m$ for star bodies in $\mathbb H^m=\R^{4m}$ that are
++invariant under multiplication by unit quaternions.
++\item \textbf{Exponents below $1$.} For $0<q<1$ the bodies $\rho(\theta)^q=\int_K|x\cdot\theta|^{-q}\,dx$ are the analogue of $I_kK$ with $q$ in place
++of $k$. Adamczak, Paouris, Pivovarov and Simanjuntak \cite[Theorem~2.3]{APPS24} proved for integer $n/q$: among all $K$ of given volume, balls give the
++largest volume.
+ \item \textbf{Most recent confirmation of openness:} the abstract of the published local result \cite{Yas24} (2024):
+ ``Koldobsky, Paouris, and Zymonopoulou asked if there is a similar result for $k$-intersection bodies. We solve this
+ problem for star bodies that are close to the Euclidean ball in the Banach-Mazur distance.'' The global case for
+@@ -102,20 +112,102 @@
+ citing \cite{KPZ11}.
+ \end{itemize}
+ 
+-\section{Our progress}
+-No progress yet.
++\section{Our progress}\label{sec:our}
++verified (passed hostile audit and blind reconstruction); partial result --- the conjecture holds for all star bodies when $k$ divides $n$. The sharp
++inequality for the other $k$ remains open.
++
++\smallskip\noindent
++Below, $K\subset\R^n$ is an origin-symmetric star body for which $I_kK$ exists, $1\le k<n/2$, and $B_K$ is the centred ball with
++$\mathrm{vol}_n(B_K)=\mathrm{vol}_n(K)$. The conjecture reads $\mathrm{vol}_n(I_kK)\le\mathrm{vol}_n(I_kB_K)$.
++\begin{enumerate}
++\item[(1)] \textbf{The conjecture holds for all $K$ when $k$ divides $n$}, with equality only for centred ellipsoids. Examples: $k=2$ and every even
++$n\ge6$; $k=3$ and $n=9,12,15,\dots$ If $n/2<k<n$ and $n-k$ divides $n$, the reversed inequality holds, with the same equality cases.
++(For $k=2,3$ the body $I_kK$ exists for every origin-symmetric convex body $K$ with $C^\infty$ boundary of positive curvature; for example,
++$\rho_{I_3K}(\xi)^3=-\frac3{8\pi^2}A_\xi''(0)$, where $A_\xi(t)=\mathrm{vol}_{n-1}(K\cap\{x\cdot\xi=t\})$.)
++\item[(2)] \textbf{Several bodies.} Let $k_1+\dots+k_l=n$ with $l\ge3$ integers $k_i\ge1$, and suppose that $L_i=I_{k_i}K_i$ exists for every $i$. Then
++$\int_{S^{n-1}}\prod_i\rho_{L_i}^{k_i}$ does not decrease when every $K_i$ is replaced by $B_{K_i}$; it stays the same only if the $K_i$ are dilates of
++one centred ellipsoid. In particular, for all $k<n/2$ and all integers $j\ge2$ with $jk<n$, the integral $\int_{S^{n-1}}\rho_{I_kK}^{jk}$ is at most its
++value for $B_K$.
++\item[(3)] \textbf{Asymptotic answer for all $k$.} With absolute constants $C,C'$, for all $n\ge3$ and all $1\le k<n/2$,
++\[
++\Bigl(\frac{\mathrm{vol}_n(I_kK)}{\mathrm{vol}_n(I_kB_K)}\Bigr)^{1/n}\le\exp\Bigl(\min\Bigl\{\frac{3k^2}{n^2},\frac{C\log n}{k}\Bigr\}\Bigr)
++\le1+C'\Bigl(\frac{\log n}{n}\Bigr)^{2/3}.
++\]
++The previous bounds were $c\min\{\log n,k\log k\}$ for convex $I_kK$ \cite{KPZ11} and $\sqrt{n/(2k)}$ \cite{Yas24}.
++\item[(4)] \textbf{Even $n=2N$, bodies with symmetry, all $1\le k<N$.} Let $G\subset O(N)\times O(N)$ be a group whose two projections to $O(N)$
++act transitively on $S^{N-1}$. If $K\subset\R^N\times\R^N$ is $G$-invariant, the conjecture holds for $K$, with equality only for centred
++ellipsoids. Examples: $\|(y,z)\|_K$ depends only on $|y|$, $|z|$, $y\cdot z$; or $K\subset\mathbb H^2=\R^8$ is invariant under right multiplication by
++unit quaternions, which includes $(n,k)=(8,3)$.
++\end{enumerate}
++
++\noindent\textbf{Proof of (1).} Let $F=\|\cdot\|_K^{-n+k}$, $l=n/k\ge3$, and $\widehat F(\xi)=\int F(x)e^{-2\pi ix\cdot\xi}\,dx$ in the sense of
++distributions. By Parseval's formula on subspaces and the injectivity of the spherical Radon transform, the definition of $I_kK$ means that
++$\rho_{I_kK}^k=\frac k{n-k}\widehat F$ on $S^{n-1}$. Hence
++$n\,\mathrm{vol}_n(I_kK)=(\frac k{n-k})^l\int_{S^{n-1}}\widehat F^{\,l}$. Put $g(s)=\min\{1,(2-s)_+\}$, $G=g(\|\cdot\|_K)$ and
++$c=\int_0^\infty g(s)s^{n-k-1}ds$. The convolution $F*\dots*F$ of $l-1$ factors converges absolutely outside the origin, because $jk<n$ for $j<l$. It is
++homogeneous of degree $-k$, and its Fourier transform is $\widehat F^{\,l-1}$. So Parseval's formula and polar coordinates give
++\[
++\int_{S^{n-1}}\widehat F^{\,l}\,d\theta=\frac1c\int_{\R^n}G\cdot(\underbrace{F*\dots*F}_{l-1})\,dx .
++\]
++This is a multilinear integral of nonnegative functions. All superlevel sets of $F$ and of $G$ are dilates of $K$. So the symmetric decreasing
++rearrangements of $F$ and $G$ are the same functions for the ball $B_K$, and the Brascamp--Lieb--Luttinger inequality \cite{BLL74} shows that the right side
++does not decrease when $K$ is replaced by $B_K$. This is the claim. If equality holds, then Riesz's inequality is an equality for the sets $aK$, $bK$, $cM$ for
++almost all $a\in(1,2)$ and $b,c>0$, where $M$ is a superlevel set of the convolution of $l-2$ factors $F$. Choose $a,b,c$ such that the radii of the
++three rearranged sets satisfy the strict triangle inequality. By Burchard's theorem \cite{Bur96} $K$ is a centred ellipsoid. (If $\rho_K$ is only
++continuous, first average over small rotations and then pass to the limit.) $\square$
++
++\smallskip\noindent\textbf{Methods for (2)--(4).} (2): the same proof with different bodies; for the last statement take $K_1=\dots=K_j=K$ and a ball with
++the exponent $n-jk$. (3): Stein's interpolation theorem between the exponents $n/m$, $m$ even, where the formula above gives the sharp constant; for large
++$k$ Beckner's sharp Hausdorff--Young inequality \cite{Bec75} on $\R^{n-1}$ and the Hardy--Littlewood--Paley inequality on $\R$. (4): for even
++$F,\Gamma$ homogeneous of degree $-(2N-k)$,
++\[
++\int_{S^{2N-1}}\widehat F\,\Gamma\,d\theta=\int_{S^{N-1}}\int_{S^{N-1}}\int_0^\infty r^{k-1}\,\widehat{F(e,\cdot)}(r\zeta)\,\widehat{\Gamma(\cdot,\zeta)}(re)\,dr\,de\,d\zeta ;
++\]
++then apply the Cauchy--Schwarz inequality and Lieb's sharp Hardy--Littlewood--Sobolev inequality \cite{Lie83} on $\R^N$ with the kernel $|w|^{-k}$.
++
++\smallskip\noindent\textbf{What remains.} The sharp inequality for $k\nmid n$; the first open case is $n=5$, $k=2$. For even $n=2N$ and $k<N$ it follows from the
++affine invariant inequality
++\[
++\Bigl\|\int_0^\infty r^{k-1}|\widehat\chi(r\,\cdot)|^2dr\Bigr\|_{L^{N/k}(S^{N-1})}\le D_{N,k}\,\|\chi\|^2_{L^{2N/(2N-k)}(\R^N)}
++\]
++for positive smooth $\chi$ with $|\partial^\alpha\chi(w)|\le C_\alpha(1+|w|)^{-(2N-k)-|\alpha|}$, where $D_{N,k}$ is the constant that gives equality for
++$\chi(w)=(1+|w|^2)^{-(2N-k)/2}$. The first case that would give a new pair is $N=4$, $k=3$.
++
++\smallskip\noindent\textbf{Credit.} For $k=1$, (1) is Busemann's inequality; for the other known cases see Section~\ref{sec:prev}. Haddad and Ludwig \cite{HL25}
++used the rearrangement step (superlevel sets are dilates, then Riesz and Burchard) for radial mean bodies. For $k\ge2$ we found no earlier proof of (1) and
++(2) for general star bodies, nor of (3) and (4) (searches in December 2026: arXiv, citation indices, works that cite \cite{KPZ11}, \cite{Yas24} or
++\cite{APPS24}).
++
++\smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
++
++\noindent Audit record: \texttt{targets/busemann-k-intersection/AUDIT.md}.
+ 
+ \begin{thebibliography}{ANRY23}
+ \bibitem[ANRY23]{ANRY23} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin, V.~Yaskin, \emph{Analysis and geometry near the unit
+ ball: proofs, counterexamples, and open questions}, in: Harmonic Analysis and Convexity, Adv. Anal. Geom. \textbf{9}, De
+ Gruyter, Berlin, 2023, 445--468, DOI 10.1515/9783110775389-011.
++\bibitem[APPS24]{APPS24} R.~Adamczak, G.~Paouris, P.~Pivovarov, P.~Simanjuntak, \emph{From intersection bodies to dual centroid bodies: a
++stochastic approach to isoperimetry}, J. Eur. Math. Soc. (2024), published online first, DOI 10.4171/jems/1570; arXiv:2211.16263 (theorem number of
++the arXiv version).
++\bibitem[Bec75]{Bec75} W.~Beckner, \emph{Inequalities in Fourier analysis}, Ann. of Math. (2) \textbf{102} (1975), no.~1, 159--182, DOI
++10.2307/1970980.
++\bibitem[BLL74]{BLL74} H.~J.~Brascamp, E.~H.~Lieb, J.~M.~Luttinger, \emph{A general rearrangement inequality for multiple integrals}, J. Funct.
++Anal. \textbf{17} (1974), no.~2, 227--237, DOI 10.1016/0022-1236(74)90013-5.
++\bibitem[Bur96]{Bur96} A.~Burchard, \emph{Cases of equality in the Riesz rearrangement inequality}, Ann. of Math. (2) \textbf{143} (1996), no.~3,
++499--527, DOI 10.2307/2118534.
+ \bibitem[Bus53]{Bus53} H.~Busemann, \emph{Volume in terms of concurrent cross-sections}, Pacific J. Math. \textbf{3}
+ (1953), 1--12, DOI 10.2140/pjm.1953.3.1.
+ \bibitem[Gar06]{Gar06} R.~J.~Gardner, \emph{Geometric Tomography}, 2nd ed., Encyclopedia Math. Appl. \textbf{58},
+ Cambridge Univ. Press, Cambridge, 2006.
++\bibitem[HL25]{HL25} J.~Haddad, M.~Ludwig, \emph{Affine Hardy--Littlewood--Sobolev inequalities}, J. Eur. Math. Soc. (2025), published online
++first, DOI 10.4171/jems/1648; arXiv:2212.12194.
+ \bibitem[KPZ11]{KPZ11} A.~Koldobsky, G.~Paouris, M.~Zymonopoulou, \emph{Isomorphic properties of intersection bodies},
+ J. Funct. Anal. \textbf{261} (2011), 2697--2716, DOI 10.1016/j.jfa.2011.07.011; arXiv:1105.2629 (theorem and question
+ numbers refer to the arXiv version).
++\bibitem[Lie83]{Lie83} E.~H.~Lieb, \emph{Sharp constants in the Hardy--Littlewood--Sobolev and related inequalities}, Ann. of Math. (2)
++\textbf{118} (1983), no.~2, 349--374, DOI 10.2307/2007032.
++\bibitem[SW25]{SW25} C.~Saroglou, T.~Wannerer, \emph{Complex and quaternionic analogues of Busemann's random simplex and intersection inequalities},
++Math. Ann. \textbf{393} (2025), no.~2, 1797--1825, DOI 10.1007/s00208-025-03279-3; arXiv:2409.01057 (theorem numbers of the arXiv version).
+ \bibitem[Yas24]{Yas24} V.~Yaskin, \emph{On a generalization of Busemann's intersection inequality}, J. Funct. Anal.
+ \textbf{287} (2024), no.~8, 110561, DOI 10.1016/j.jfa.2024.110561; arXiv:2208.03882 (theorem numbers refer to the
+ arXiv version).

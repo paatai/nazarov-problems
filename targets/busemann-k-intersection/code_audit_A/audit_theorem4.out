@@ -1,0 +1,11 @@
+1. (n,k)=(8,3), n/k=2.667: ellipsoid 1.0000000; random f>0: max Q 0.999993; power iteration 0.999936 .. 1.000000
+1. (n,k)=(10,3), n/k=3.333: ellipsoid 1.0000000; random f>0: max Q 0.999996; power iteration 0.999520 .. 1.000000
+1. (n,k)=(10,4), n/k=2.500: ellipsoid 1.0000000; random f>0: max Q 0.999970; power iteration 0.999934 .. 1.000000
+1. (n,k)=(12,5), n/k=2.400: ellipsoid 1.0000000; random f>0: max Q 0.999995; power iteration 0.999935 .. 0.999935
+1. (n,k)=(14,3), n/k=4.667: ellipsoid 1.0000000; random f>0: max Q 0.999994; power iteration 0.985981 .. 0.985994
+1. (n,k)=(16,3), n/k=5.333: ellipsoid 1.0000000; random f>0: max Q 0.999998; power iteration 0.957543 .. 0.957617
+1. (n,k)=(16,7), n/k=2.286: ellipsoid 1.0000000; random f>0: max Q 0.999997; power iteration 0.999935 .. 0.999935
+1. (n,k)=(8,2), n/k=4.000: ellipsoid 1.0000000; random f>0: max Q 0.999950; power iteration 0.999345 .. 1.000000
+2. (M), N=2, k=0.8: quotients on 32 angles / same functions on 512 angles: 1.0000/1.0000, 1.0109/0.8566, 1.0109/0.8560, 1.0000/1.0000, 1.0000/1.0000, 1.0000/0.9998, 1.0109/0.8560, 1.0109/0.8560
+2. (M), N=2, k=1.0: quotients on 32 angles / same functions on 512 angles: 1.0000/1.0000, 1.0000/0.9999, 1.0000/1.0000, 1.0000/1.0000, 1.0103/0.8930, 1.0000/0.9998, 1.0000/1.0000, 1.0103/0.8930
+2. (M), N=2, k=1.5: quotients on 32 angles / same functions on 512 angles: 1.0000/1.0000, 1.0061/0.9615, 1.0000/1.0000, 1.0000/1.0000, 1.0061/0.9615, 1.0000/1.0000, 1.0054/0.9758, 1.0000/1.0000
