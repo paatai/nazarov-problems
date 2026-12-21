@@ -162,30 +162,35 @@ Both scripts are single-threaded (numpy, mpmath) and each output file reproduces
   - |Q(a)|, Λ′ and Λ_n for disc Leja sequences started at a ∈ {0.3, 0.7, 0.9}.
 
 ## Status
-**REVISION 2 — PAPER AUDIT PENDING** (2026-12-20 23:27 PT). Paper audit 3 (bc-eab44888, 2026-12-21 00:03 PT): **PASS WITH MINOR
-REVISIONS** (`AUDIT_paper_3.md`, md5 c6d0f37a…; `code_audit3/`, all checks PASS). §8 is correct and fully proved except one
-unproved sentence (R5: the Sudler-route sentence at l.718; prove it in 5 lines or delete it). Required changes R1–R6 are scope wording:
-"not tails of τ-Leja sequences *of the closed disc*", Theorem 8.8 refutes only a sufficient condition, Remark 8.9(1), Problem 10.1
-paragraph, and Remark 7.10 made consistent with §8. Old→new LaTeX is in §6 of the audit file. Paper audit 4 (bc-1fd6cbe1) is
-still running; both sets of fixes will go into one revision.
-Paper audit 4 (bc-1fd6cbe1, 2026-12-21 00:18 PT): **PASS WITH MINOR REVISIONS** (`AUDIT_paper_4.md`, md5 69c679a3…; `code_audit4/`).
-Every §8 proof re-derives from the text alone. Required R1.1–R1.6 and R2:
-- R1.1–R1.5: scope wording (disc-only non-tail property, Lemma 2.2 is an upper bound), and Problem 10.1 with constants
-  depending on K.
-- R2: a proof of the (H) sentence; it is independent of audit 3's R5 argument.
-- R1.6: a NEW CLAIM (finding F1), with a proof sketch and 320-digit numerics. For other compact sets the non-tail property
-  fails: the stacks Y_{L,3}(V_{2^p}) are tails of τ-Leja sequences of suitable finite unions of discs, for every
-  τ < ∏(1−3^{−j2^p}). So Problem 10.1 with K-independent constants has a negative answer for every τ < 1.
-
-**Coordinator plan:**
-- Revision 3 applies audit 3 R1–R6 merged with audit 4 R1.1–R1.5 and R2, without R1.6 and the two sentences that depend
-  on it.
-- R1.6 gets its own blind check (brief `blind_T1_statements.md`). If it is VALID, R1.6 and the two sentences are added.
-- Then both auditors confirm.
-- N1, the acknowledgments line, is house convention and stays. The verified negative answer to the former Problem 9.1 (CKL_sep fails on 𝔻̄ for
-every τ, A, C) is recorded in the new §8, with complete proofs, and Problem 10.1 is rewritten as a Key Lemma restricted to τ-Leja
-configurations (see `REVISIONS.md`, Round 2). Current files: main.tex md5 21b81314…, main.pdf md5 c0b04691…, 20 pp. The revision needs a
-paper audit, in particular of the transcription of §8 (F1–F4 applied), the Remark 8.5 example and the edited paragraphs of §§1, 7 and 10.
+**REVISION 3 — CONFIRMATION PENDING** (2026-12-21 00:27 PT).
+- **Revision 2** (2026-12-20 23:27 PT; `REVISIONS.md`, Round 2): main.tex md5 21b81314…, main.pdf md5 c0b04691…, 20 pp.
+  - The verified negative answer to the former Problem 9.1 (CKL_sep fails on 𝔻̄ for every τ, A, C) is recorded in the new
+    §8, with complete proofs.
+  - Problem 10.1 is rewritten as a Key Lemma restricted to τ-Leja configurations.
+- **Paper audit 3** (bc-eab44888, 2026-12-21 00:03 PT): **PASS WITH MINOR REVISIONS** (`AUDIT_paper_3.md`, md5 c6d0f37a…;
+  `code_audit3/`, all checks PASS).
+  - §8 is correct and fully proved, except one unproved sentence: R5, the Sudler-route sentence at l.718.
+  - R1–R6 are scope wording: "not tails of τ-Leja sequences *of the closed disc*", Theorem 8.8 refutes only a sufficient
+    condition, Remark 8.9(1), the Problem 10.1 paragraph, and Remark 7.10 made consistent with §8.
+- **Paper audit 4** (bc-1fd6cbe1, 2026-12-21 00:18 PT): **PASS WITH MINOR REVISIONS** (`AUDIT_paper_4.md`, md5 69c679a3…;
+  `code_audit4/`). Every §8 proof re-derives from the text alone.
+  - R1.1–R1.5: scope wording (the non-tail property is disc-only, Lemma 2.2 is an upper bound), and Problem 10.1 with
+    constants depending on K.
+  - R2: a proof of the (H) sentence, independent of audit 3's R5 argument.
+  - R1.6: a NEW CLAIM (finding F1), with a proof sketch and 320-digit numerics. The stacks Y_{L,3}(V_{2^p}) are tails of
+    τ-Leja sequences of suitable finite unions of discs, for every τ < ∏(1−3^{−j2^p}). So Problem 10.1 with K-independent
+    constants has a negative answer for every τ < 1.
+- **Revision 3** (2026-12-21 00:27 PT, bc-4e2592b0; `REVISIONS.md`, Round 3): main.tex md5 ed96ee32…, main.pdf md5 9cc7b1ec…, 20 pp.
+  The build is clean: three passes, no warnings, no undefined references.
+  - Applies audit 3 R1–R6 merged with audit 4 R1.1–R1.5 and R2. The (H) sentence carries audit 3's two-line Diophantine
+    proof as a parenthesis.
+  - Also applies audit 3 O3 (wording only).
+  - R1.6 and the two sentences that depend on it are not applied.
+- **Next:**
+  - R1.6 gets a blind check (bc-a22b74a9, brief `blind_T1_statements.md`). If it is VALID, R1.6 and the two dependent
+    sentences are added.
+  - Then auditors 3 and 4 confirm, and the paper is marked FINAL.
+- N1, the acknowledgments line, is house convention and stays.
 
 Previous status: **FINAL** (passed two independent paper audits; both round-1 re-reviews PASS on main.tex md5 c2799049…, main.pdf md5
 ae7d9cee…, 15 pp.). All required changes of both audits are applied (see `REVISIONS.md`); novelty restricted to Leja and τ-Leja sequences,
