@@ -5,7 +5,7 @@ OpenAlex full-text search, arXiv search, web search, MathOverflow, surveys) up t
 SOLVED (with citation), PARTIALLY SOLVED (what remains), STILL OPEN (searches done + most recent confirmation), UNCLEAR.
 Compiled by `scripts/build_open_status.py` from `catalog/openness/*.md`.
 
-Counts: STILL OPEN: 120, PARTIALLY SOLVED: 47, UNCLEAR: 41, SOLVED: 48 (total 256).
+Counts: STILL OPEN: 119, PARTIALLY SOLVED: 48, UNCLEAR: 41, SOLVED: 48 (total 256).
 
 The column "Our progress" is not a literature verdict: it lists our verified attacks (hostile audit and blind reconstruction,
 recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 114 catalogued problems have one. Details are in the problem sheets.
@@ -131,7 +131,6 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 114 catalogu
 | W001-Q2 | Dividing an equilateral triangle into n congruent (possibly disconnected) polygons | STILL OPEN | N230: partial |
 | W001-Q3 | Almost periodicity at the centre from almost periodicity on the circle | STILL OPEN | N231: answered |
 | W001-Q5 | Uniform Zygmund-type inequality for random sparse spectra, /A/ = n^p, 1/2<p<1 | STILL OPEN | N233: partial |
-| W001-Q6 | Turán's lemma with exponent B(/E/)n, B(0+)=0, when E has small measure | STILL OPEN | N234: partial |
 | W001-Q7 | Uniform L^∞ bound for the forced constant-coefficient dyadic chain | STILL OPEN | N235: partial |
 | W001-Q9 | Weak (1,1) bound for the "fancy" maximal function sup_t Σ_k A(f_k, x, λ_k t) | STILL OPEN | N237: answered (disproved) |
 | ATT-cnp-extended-permanence-conjecture | / P066-Q3 (with P066-Q1, P066-Q2, P066-Q4): Extended Permanence Conjecture for endotactic mass-action systems | PARTIALLY SOLVED | — |
@@ -181,6 +180,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 114 catalogu
 | P138-Q1 | Schwartz-convergent interpolation formula for supercritical pairs | PARTIALLY SOLVED | N163: answered |
 | P139-Q3 | other size functionals and other pairs of centers (A25 in general) | PARTIALLY SOLVED | N121: partial |
 | P142-Q2 | Convergence time to the p-harmonic extension with boundary | PARTIALLY SOLVED | N218: partial |
+| W001-Q6 | Turán's lemma with exponent B(/E/)n, B(0+)=0, when E has small measure | PARTIALLY SOLVED | N234: partial |
 | ATT-gmn-gelfand-jet-extremal-bound | / P124-Q1: Sharp $L^\infty$ bound for the extremal solution of the Gelfand turbulent-jet problem | UNCLEAR | — |
 | ATT-nps-higher-dim-positivity-volume | / P034-Q4: Optimal positivity volume of harmonic functions in terms of the doubling exponent, $n\ge3$ | UNCLEAR | — |
 | P001-Q1 | Reinhardt's problem (the smoothed octagon is the worst packer) | UNCLEAR | — |
@@ -5046,17 +5046,18 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 114 catalogu
 
 ### W001-Q6: Turán's lemma with exponent B(|E|)n, B(0+)=0, when E has small measure
 - Statement: Is there $B(x)\to0$ ($x\to0+$) and $\epsilon_n=o(n)$ with $\sup_{[0,1]\setminus E}|P|\ge e^{-B(|E|)n-\epsilon_n}\sup_{[0,1]}|P|$ for all $P(t)=\sum_{k=1}^nc_ke^{i\rho_kt}$ ($\rho_k\in\mathbb R$) and all measurable $E\subset[0,1]$ of small measure?
-- Status: STILL OPEN
+- Status: PARTIALLY SOLVED (re-check of 2026-12-21; was STILL OPEN)
 - Evidence:
   - It is the sup-norm form of remark (i) at the end of Nazarov's 1995 preprint of P017: "I have no idea how to get the good estimate for arbitrary exponential polynomials and sets E close to the whole interval I" (P017 note in `openness/E1_uncertainty.md`).
   - Nazarov's Turán lemma (1993) gives only $B(x)=\log A+O(x)$. The sharp $A$ is itself open (P004-Q5). Friedland, arXiv:2606.24823 (2026), gives a modular proof of the measurable Turán–Nazarov inequality, without $B(0+)=0$.
   - Lower bound (my remark): $B(x)\ge2\sqrt x\,(1+o(1))$. Limits of exponential sums include algebraic polynomials of degree $n-1$. For $T_{n-1}(2t/(1-x)-1)$ with $E=[1-x,1]$ the ratio is $T_{n-1}(\frac{1+x}{1-x})\approx\frac12e^{2(n-1)\sqrt x}$.
   - Periodic analogue (my remark): for integer frequencies on $\mathbb T$, P017 with $q=2$ and Cauchy–Schwarz give $\sup_{\mathbb T}|p|\le\sqrt n\,e^{A(n-1)|\mathbb T\setminus E|}\sup_E|p|$, i.e. $B(x)=Ax$.
   - Borwein–Erdélyi's Remez-type inequalities for exponential sums concern real exponents and do not cover purely imaginary ones.
-- Most recent confirmation of openness:
+  - Interval case (re-check of 2026-12-21): R. Zhang, "Optimal Extrapolation Bounds for Sparse Fourier Sums", arXiv:2607.10501v2 (accepted at SODA 2027; AI assistance disclosed, author-verified), Theorem 1.1: |g(1+δ)| ≲ k e^{4k√δ} ‖g‖_{L²[−1,1]} for k-term sums with real frequencies, 0 ≤ δ ≤ 1. Mapping the longer component of I∖[a,a+η] onto [−1,1] gives, for E ⊂ [a,a+η], η ≤ 1/8, sup_I|P| ≤ Cn e^{9n√η} sup_{I∖E}|P|: yes for intervals E, with B(x) = 9√x and ε_n = log(Cn). General measurable E (e.g. many short intervals spread over I) is not covered.
+- Most recent confirmation of openness (general E):
   - the 1995 preprint remark;
   - the P017 note in `openness/E1_uncertainty.md` (December 2026), which found no proof of the expected $e^{A(n-1)\sqrt\varepsilon}$ bound for complex coefficients.
-- Best known results now: $2\sqrt x\,(1+o(1))\le B_{\rm opt}(x)\le\log A+O(x)$; $B(x)=Ax$ in the periodic setting.
+- Best known results now: $2\sqrt x\,(1+o(1))\le B_{\rm opt}(x)\le\log A+O(x)$ for general $E$; $B(x)=O(\sqrt x)$ for intervals $E$ (Zhang 2026); $B(x)=Ax$ in the periodic setting.
 - Searches done (2026-12-06):
   - arXiv web:
     - "Turan lemma" → 0;

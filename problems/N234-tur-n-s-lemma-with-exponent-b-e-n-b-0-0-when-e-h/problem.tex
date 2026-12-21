@@ -33,7 +33,7 @@
 \textbf{Source:} F.~Nazarov, ``Unsolved problems'', web page, University of Wisconsin (archived 2006--2010),
 \url{https://web.archive.org/web/20080828193020/http://www.math.wisc.edu/%7Enazarov/unsolvedbody.html}, problem~6
 (anchor \texttt{\#pr6}; the captures of 2006-09-02, 2008-08-28 and 2010-06-16 are identical); catalog id W001-Q6.\\
-\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result: if the frequencies have spread
 $\Lambda\le K(n-1)$, the inequality holds with $B(x)=7.2\max\{\sqrt x,(Kx)^{1/3}\}$ and $\epsilon_n=0$, and for spread $\Lambda\le\kappa(n-1)$
 with $\kappa\to0$ the optimal rate is $\log\frac{1+\sqrt x}{1-\sqrt x}$; the answer is also yes for any fixed number of polynomial-like
@@ -94,12 +94,23 @@ on $\mathbb T$ for exponential polynomials with real frequencies on an interval 
 controlled by the norm over a subset that is close to the whole of $I$: ``I have no idea how to get the good estimate for
 arbitrary exponential polynomials and sets E close to the whole interval I'' \cite{Naz95} (there $E$ denotes the large
 subset). Problem~6 is the sup-norm form of that remark.
-\item \emph{Literature.} No result with $B(0+)=0$ was found (searches of 6~Dec 2026 in arXiv and MathOverflow).
-\item \emph{Most recent confirmation of openness:} the 1995 remark above; the December 2026 check found no proof of the
+\item \emph{The case of an interval $E$ (2026).} R.~Zhang \cite[Theorem~1.1]{Zha26} (accepted at SODA~2027) proves that every
+$g(t)=\sum_{j=1}^kv_je^{i\lambda_jt}$ with $\lambda_j\in\R$, $v_j\in\C$ satisfies $|g(1+\delta)|\lesssim k\,e^{4k\sqrt\delta}\,\|g\|_{L^2[-1,1]}$
+for $0\le\delta\le1$ (and $|g(x)|\lesssim k\,e^{4k\operatorname{arcosh}x}\|g\|_{L^2[-1,1]}$ for $x\ge1$), with the exponent optimal up to a
+constant factor (\cite[Proposition~4.3]{Zha26}, via Chebyshev polynomials). This answers the question when $E$ is an interval. If
+$E\subset[a,a+\eta]\subset I$ with $\eta\le\frac18$, map the longer component of $I\setminus[a,a+\eta]$ (of length at least $\frac{1-\eta}2$)
+affinely onto $[-1,1]$; then $E$ lies in $[1,1+\delta]$ with $\delta\le\frac{4\eta}{1-\eta}$, and $\|g\|_{L^2[-1,1]}\le\sqrt2\sup_{[-1,1]}|g|$ gives
+$\sup_I|P|\le Cn\,e^{9n\sqrt\eta}\sup_{I\setminus E}|P|$. So for intervals $E$ one can take $B(x)=9\sqrt x$, the order of the lower bound below,
+and $\epsilon_n=\log(Cn)$; the same holds whenever $E$ lies in a short interval, with $B$ evaluated at its length. The paper states that AI
+tools were used in its preparation and that the author verified every argument; it is accepted at a refereed venue, so it counts as
+literature (re-check of 21~December 2026). Sets $E$ spread over $I$, such as unions of many short intervals with short gaps, are not covered.
+\item \emph{Literature.} For general measurable $E$ no result with $B(0+)=0$ was found (searches of 6~Dec 2026 in arXiv and
+MathOverflow; re-check of 21~Dec 2026).
+\item \emph{Most recent confirmation of openness} (general $E$): the 1995 remark above; the December 2026 check found no proof of the
 expected bound $e^{A(n-1)\sqrt\varepsilon}$ for complex coefficients ($\varepsilon=|E|/|I|$), and the 2026 paper
 \cite{Fri} does not address it.
-\item \emph{Best known results now:} $2\sqrt x\,(1+o(1))\le B_{\mathrm{opt}}(x)\le\log A+O(x)$ with $A=316$;
-$B(x)=Ax$ in the periodic setting.
+\item \emph{Best known results now:} $2\sqrt x\,(1+o(1))\le B_{\mathrm{opt}}(x)\le\log A+O(x)$ with $A=316$ for general $E$;
+$B(x)=O(\sqrt x)$ when $E$ is an interval \cite{Zha26}; $B(x)=Ax$ in the periodic setting.
 \end{itemize}
 
 \section{Our progress}
@@ -159,6 +170,8 @@ circumference}, in: Complex Analysis, Operators, and Related Topics (V.~P.~Havin
 Adv.\ Appl.\ \textbf{113}, Birkh\"auser, Basel, 2000, 239--246; DOI~10.1007/978-3-0348-8378-8\_20.
 \bibitem{Naz95} F.~L.~Nazarov, preprint version of \cite{Naz00}, dated 1995, from the author's archived preprint page;
 closing remark (i).
+\bibitem{Zha26} R.~Zhang, \emph{Optimal extrapolation bounds for sparse Fourier sums}, arXiv:2607.10501v2 (13 October 2026);
+accepted at the 38th ACM--SIAM Symposium on Discrete Algorithms (SODA 2027).
 \bibitem{Fri} O.~Friedland, \emph{A disk-growth Remez principle and a modular proof of the measurable Tur\'an--Nazarov
 inequality}, arXiv:2606.24823 (2026).
 \end{thebibliography}

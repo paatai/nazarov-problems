@@ -10,7 +10,7 @@ problem as stated; the outcome of that check is recorded below. Times are Pacifi
 |---|---|--:|---|---|
 | A | Weighted inequalities, Bellman functions | 18 | bc-1da8b6d1-7f16-5432-a4d8-1c25e9195439 | launched 19:20 |
 | B | Nonhomogeneous harmonic analysis, Riesz transforms | 18 | bc-d7ea033b-a730-52df-84de-54a7c4695ee9 | done 19:47 → `B.md`: 1 SOLVED (preprint) proposal (N044), 3 CLAIMED (N038 new; N040, N046 unchanged), 14 NO CHANGE |
-| C | Random zeros; attributed problems; Nazarov's own page | 20 | bc-6cafdab9-0941-5db8-a53d-1c2a643a097e | launched 19:20 |
+| C | Random zeros; attributed problems; Nazarov's own page | 20 | bc-6cafdab9-0941-5db8-a53d-1c2a643a097e | done 19:58 → `C.md`: 1 SOLVED (preprint) proposal (N079), 1 new partial result (N234), 2 CLAIMED (N063 removed claim; N227 unchanged), 16 NO CHANGE; sheet correction N230 |
 | D | Nodal sets, eigenfunctions, unique continuation | 18 | bc-244e38ba-8b4c-5acd-a605-76d99b4a3b7f | launched 19:20 |
 | E | Convex and geometric analysis | 16 | bc-33c564f9-5fbb-5e51-877f-416f1e42e274 | launched 19:20 |
 | F | Uncertainty principles, exponential sums | 18 | bc-a717dea2-7b53-59b5-81b0-9fe9dc2d752b | launched 19:20 |
@@ -22,6 +22,12 @@ problem as stated; the outcome of that check is recorded below. Times are Pacifi
 - N044 (batch B: SOLVED (preprint), Grigoriadis–Paparizos–Psaromiligkos, arXiv:2610.32922, direct proof A₂ ⇒ Helson–Szegő):
   second check commissioned 19:50 (bc-e02a7e3a, `second_check_N044.md`: full reading of the proof, provenance, reception).
   Status unchanged (UNCLEAR) until it reports.
+- N079 (batch C: SOLVED (preprint), Nishry–Paquette, arXiv:2403.19380, Thm 1.4: F(𝔻) = ℂ a.s. for every unbounded critical-regular GAF):
+  second check commissioned 20:05 (bc-61a27149, `second_check_N079.md`). Status unchanged (UNCLEAR) until it reports.
+- N234 (batch C: new partial result): coordinator check 20:05. Zhang, arXiv:2607.10501v2, Theorem 1.1 read in the PDF (complex
+  coefficients, arbitrary real frequencies, |g(1+δ)| ≲ k e^{4k√δ}‖g‖_{L²[−1,1]}); acknowledgments thank the SODA reviewers; AI assistance
+  disclosed, author-verified. The interval case of the question follows by an affine map of the longer component of I∖[a,a+η] onto
+  [−1,1] (δ ≤ 4η/(1−η) ≤ 4.6η, so 4k√δ ≤ 9k√η). Refereed venue, so it counts as literature.
 - N038 (batch B: CLAIMED): coordinator check 19:55. The Hexagon record 2612.01998v2 (Peng–Tang–Zheng, 14 Dec 2026) exists (HTTP
   200), states Theorem 1.1 (Fav(K_n) ~ C log n/n; c log n/n ≤ Fav(K_n) ≤ B log n/n), and declares "a mix of human-written and
   AI-generated" text with AI tools used for derivations, certificates and the Lean formalization. Under the policy: UNCLEAR.
@@ -30,7 +36,13 @@ problem as stated; the outcome of that check is recorded below. Times are Pacifi
 - N038: STILL OPEN → UNCLEAR (19:55; disk stays red). Sheet (claim paragraph, bibliography), `problems.yaml` (status_refs),
   `catalog/openness/B_riesz.md` (P052-Q1 block and summary table). N040 (already UNCLEAR): the same preprint recorded as a second claim.
 
+- N234: STILL OPEN → PARTIALLY SOLVED (20:05; disk stays half, our verified partial result is unchanged and not anticipated).
+  Sheet (new bullet, best known results, bibliography), `problems.yaml` (status_refs), `catalog/openness/W001_unsolved_page.md`.
+
 ## Other sheet updates from the re-check (no status change)
+- N230: correction — Beeson's arXiv:2607.19572 (cited as [Bee3]) was withdrawn on 24 Sep 2026; the statement is now claimed in an
+  unrefereed manuscript (Bonfioli, Zenodo 2026) with proof-assistant checks.
+- N063: a removed repository manuscript (posted 15 Dec 2026, removed 18 Dec 2026) claimed the GEF and Ginibre parts; noted, not counted.
 - N046: reception of the claimed solution (Hoffman, arXiv:2610.32534v2; Cao, arXiv:2612.21895); no independent check exists.
 - N047: new confirmation of openness (Eiderman, St. Petersburg seminar abstract, 7 Dec 2026).
 - N196 (from the hostile audit of our own claim, not from a batch): literature correction citing Weilacher (Israel J. Math. 2024,
