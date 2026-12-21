@@ -344,6 +344,11 @@ Status at 2026-12-21 10:03 PT:
       - rank 3, N225: Var N_⋆ ≥ cR^{2d−α_K} for long-range q∗W in d ≥ 3, α_K < 2, at every level with a sign-definite Dini
         derivative of ν_⋆; order R^{2d−α_K} with BMM25 (bc-c6f7df72, `targets/longrange-variance-order/`, due about 11:20 PT;
         novelty caveat: BMM22 end of §2 and McA26 §1.1).
+        Constructor A DONE 10:07 PT (md5 9e79732f…, 1051 lines; no code), PROVED: Theorem S(a) Var N_⋆ ≥ cR^{2d−α}L(R) at every
+        (DC) level under a corrected (LF) (the planner's literal (LF) is false for the example, Remark 1.3), every d ≥ 2, both
+        counts, first moments only (Hammersley–Chapman–Robbins + path sensitivity); (b) (DC) levels of positive measure; (RV) ⟹ (LF);
+        (c) matching upper bound via BMM25; example ≍ R^{3d−2β}. d = 2 essentially BMM22; d ≥ 3 new as far as we can tell but
+        expected. Hostile audit A bc-a78b3958 and blind A (level 1, claims P1–P7) bc-51036594 launched 10:10 PT (due about 11:55 PT).
   - Tenth pass: planner (bc-f4d8a3a0) DONE 07:52 PT, `targets/TENTH_PASS_CANDIDATES.md` (md5 08189515…, 377 lines; committed): three
     candidates, not five; the long-range lower-tail speed is deferred until `ns09-lower-tail` reports. Constructors launched 07:59 PT,
     due about 11:15 PT:
