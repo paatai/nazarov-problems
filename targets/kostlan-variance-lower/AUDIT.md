@@ -33,3 +33,22 @@ components) is credited to BMM24's positivity proof, which needs ∫q > 0, stabi
 - hostile audit A (bc-bcece81a), writing `audit_hostile_A.md` and `code_audit_A/`;
 - blind reconstruction A (bc-e62fdc82), level 1, from `blind_statements_A.md` (claims L1–L3), writing
   `blind_reconstruction_A.md` and `code_blind_A/`.
+
+## Hostile audit A (bc-bcece81a; final 2026-12-21 04:15 PT)
+`audit_hostile_A.md` (md5 6eb1160b…, 325 lines) and `code_audit_A/`, on `constructor_A.md` md5 9687cdbf….
+- **Theorem 1: VALID.** The chain Theorem 1 ⇐ Lemmas 3.1, 3.2, 4.1, 4.2 + Theorem 2 has no gap.
+- **Theorem 2: VALID** (Theorem 3 is used only on 𝕊^m with ι(x) = −x, where Lemma 5.2 applies verbatim).
+- **Theorem 3 and Proposition 4: VALID WITH FIX F2** (a citation repair in the general-(M, ι) clause).
+- Items: §§3–4, Lemma 5.1, Corollary 6.3 and §9 VALID; §7 VALID WITH FIX F4 (ledger row only); §8 VALID WITH FIX F1 (restated
+  hypothesis only).
+- Fixes (minor, none affecting Theorem 1): F1 (KLT 9.2(c) is stated for C², not C¹); F2 (cite the non-symmetric clause of
+  Lemma 5.2 in Theorem 3(a)); F3 (§1 Remarks: "would give … (sketch, not claimed)", the step (iii) failure is heuristic);
+  F4 (ledger row L7.4: the hypothesis is T ≥ 1 and T ≥ e^{R²/2−1}R^{−(m+2)}).
+- Recommendations: R1 (constants ineffective; quote none), R2 (an observation in §11 not reproduced), R3 (claim novelty for
+  Theorem 1 and the big-bump lemma, not for the elementary decomposition).
+- Novelty: NEW AS FAR AS WE CAN TELL; the mechanism (a large local perturbation removes a volume-proportional number of
+  components at boundary-order cost) is that of Beliaev–McAuley–Muirhead's positivity proof (BMM24, Theorem 1.3), which already
+  covers the Bargmann–Fock limit.
+- Numerics (independent exact sampler on 𝕊², n = 400 and 900): no violation of the accounting inequality in 9000 checks;
+  Ψ(t) ≤ E N − 1 at T = 10⁸ by 7.6–11.6 standard errors.
+- Fixes F1–F4 and R1–R3 sent to the constructor (bc-3bdd1a35) for version 2 (about 04:16 PT); blind reconstruction A still running.
