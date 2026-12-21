@@ -108,3 +108,22 @@ All four claims reconstructed with independent proofs; the forbidden files were 
 - Literature: no earlier positivity result for any specific pair. Peres–Simon–Solomyak, Israel J. Math. 117 (2000), Prop. 1.3,
   gives P^s(C_a + λC_b) > 0 off a set of λ of dimension ≤ s, but nothing at λ = 1.
 - Status: blind passed. The coordinator's verdict waits for constructor C version 2 (audit fixes R1–R4 for C1‴).
+
+## Coordinator's verdict on constructor C (2026-12-20 22:13 PT)
+**VERIFIED (hostile audit C + blind reconstruction C):**
+- Theorem C1: the paper's Theorem 5.1 for Ahlfors-regular parameter measures of dimension β > σ₊.
+- Corollary C1': H^{δ_K}-a.e. ratio in F_K ∩ (0, δ_K/d_a − 1) gives P^s(C_a + C_b) > 0; for a = 1/8, a.e. α ∈ E₃.
+- Corollary C1'': for every a, the set of b with badly approximable log a/log b and P^s > 0 has Hausdorff dimension 1.
+- Corollary C1‴: a computable badly approximable ratio with P^s > 0, assuming E_K ∩ (0, δ_K/d_a − 1) ≠ ∅.
+  - Version 2 algorithm: halting soft test, rational certificates.
+  - The blind proved the statement independently with its own certified algorithm.
+  - The auditor's confirmation of the version 2 text was requested; it will be appended when it arrives.
+- Theorem C1-box: a Frostman bound plus a box count at one parameter scale.
+
+Credit: new as far as we can tell (both checks). The method is routine (the transversality argument for Ahlfors-regular
+parameter measures). The closest result is Peres–Simon–Solomyak, Israel J. Math. 117 (2000), Prop. 1.3.
+
+Audited only (not blind-checked; not put on the sheet): the SNR analysis (Propositions C1.2–C1.4, Corollary C1.2'), Lemma C4.1,
+(Reg_β) for uniform Cantor sets. Corollary C1-exc is conditional on (Reg_β).
+
+**N191 stays half (stronger).** Sheet item (7) added. The explicit pairs remain open (golden pair a = 1/8, b = 8^(−φ)).
