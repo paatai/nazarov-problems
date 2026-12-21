@@ -1,0 +1,26 @@
+Lemma 5: S = graph of x -> x^2; B_2 in Z^r; greedy maximal subset F with distance >= kappa r; |F| against n^{r/2}(2 n^kappa)^{-r}
+  n= 3 r=2 |S|=   3  B_2 ok   |F| for kappa=0.2, 0.25, 0.4, 0.6: 3, 3, 3, 2
+  n= 3 r=4 |S|=   9  B_2 ok   |F| for kappa=0.2, 0.25, 0.4, 0.6: 9, 9, 7, 2
+  n= 3 r=6 |S|=  27  B_2 ok   |F| for kappa=0.2, 0.25, 0.4, 0.6: 24, 24, 12, 7
+  n= 3 r=8 |S|=  81  B_2 ok   |F| for kappa=0.2, 0.25, 0.4, 0.6: 77, 77, 25, 10
+  n= 5 r=4 |S|=  25  B_2 ok   |F| for kappa=0.2, 0.25, 0.4, 0.6: 25, 25, 21, 7
+  n= 5 r=6 |S|= 125  B_2 ok   |F| for kappa=0.2, 0.25, 0.4, 0.6: 119, 119, 75, 25
+  n= 7 r=4 |S|=  49  B_2 ok   |F| for kappa=0.2, 0.25, 0.4, 0.6: 49, 49, 43, 10
+  n= 7 r=6 |S|= 343  B_2 ok   |F| for kappa=0.2, 0.25, 0.4, 0.6: 334, 334, 236, 58
+  n=11 r=4 |S|= 121  B_2 ok   |F| for kappa=0.2, 0.25, 0.4, 0.6: 121, 121, 111, 26
+Coupling: 1941084 nontrivial characters with a+sum h_l Q_l = 0 checked, every expectation is exactly 0
+Glued set, all ratios q_l = 6 (>= 2n = 6): 12 elements, unique sums, R = 1
+Glued set, all ratios q_l = 7 (>= 2n = 6): 12 elements, unique sums, R = 1
+Glued set, all ratios q_l = 10 (>= 2n = 6): 12 elements, unique sums, R = 1
+  (for comparison, q_l = 4 < 2n-1: 1 coinciding sums)
+Glued f against the independent model, q_l =       6: max error 4.24e+00 <= 4.30e+01; P(|f|<=e^-u), u=0.5,1,2,3,4: 0.2882/0.2825  0.1123/0.1111  0.0164/0.0156  0.0022/0.0022  0.0002/0.0003
+Glued f against the independent model, q_l =      30: max error 1.21e+00 <= 8.33e+00; P(|f|<=e^-u), u=0.5,1,2,3,4: 0.2848/0.2844  0.1139/0.1137  0.0162/0.0162  0.0021/0.0022  0.0003/0.0003
+Glued f against the independent model, q_l =    1000: max error 3.28e-02 <= 2.47e-01; P(|f|<=e^-u), u=0.5,1,2,3,4: 0.2835/0.2835  0.1132/0.1130  0.0161/0.0161  0.0020/0.0020  0.0003/0.0003
+Glued f against the independent model, q_l = 1000000: max error 4.14e-05 <= 2.49e-04; P(|f|<=e^-u), u=0.5,1,2,3,4: 0.2658/0.2658  0.0961/0.0961  0.0119/0.0119  0.0017/0.0017  0.0002/0.0002
+Lemma 6: sup over omega (grid) of P(|omega+sum b_i w_i|<=eps)/(eps/G)^{1/2}
+  one term     0.939
+  two equal    0.519
+  1 and 0.03   0.501
+  ten equal    0.623
+  geometric    0.537
+  200 equal    0.631

@@ -1,0 +1,13 @@
+Curated by Paata Ivanisvili
+(1) blocks for 29 <= p < 300 and p = 401, 601, D = 6: all exact checks ok ; largest |l_n(0)|/(2M) = 0.0491
+(2) p=  29 M=  7: moments of f_0+g vanish up to order 13: True;  ||g^||_1 = 2.907e-05
+(2) p=  53 M= 13: moments of f_0+g vanish up to order 25: True;  ||g^||_1 = 5.658e-06
+(2) p= 101 M= 25: moments of f_0+g vanish up to order 49: True;  ||g^||_1 = 9.172e-07
+(2) p= 151 M= 38: moments of f_0+g vanish up to order 75: True;  ||g^||_1 = 2.890e-07
+(4) B_s property and size of r_k for s = 2, 3, 4: ok
+(5) explicit version: (A2) at i = 1 is 0.1002 <= 1/4; at i = 2, log LHS = -4.2768e+6 <= -2.5e+5: ok
+(3) p1=29, D1=1539, p2=6163: Lambda_2 is B_2: True; ||g1^||_1 = 2.9072e-5; ||g2^||_1 = 2.5114e-36
+    f_2 on J_1: |x| <= 1/(4 e p) = 0.003171, max |f_2| = 9.8654e-13, e^(-M) = 0.00091188; M * mu(J) = 0.0071
+    f_2 on J_2: |x| <= 1/(4 e p) = 1.492e-5, max |f_2| = 4.7776e-1407, e^(-M) = 5.652e-670; M * mu(J) = 0.0073
+ALL OK [True, True, True, True, True]
+exit 0

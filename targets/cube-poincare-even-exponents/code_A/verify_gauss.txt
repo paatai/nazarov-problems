@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+Output of verify_gauss_1.py and verify_gauss_2.py
+q=6: identity verified (105 monomials), G is 37 x 37, all pivots positive, smallest pivot 0.07881, largest denominator in G: 32768
+q=8: identity verified (184 monomials), G is 62 x 62, all pivots positive, smallest pivot 0.01699, largest denominator in G: 131072
+ALL CHECKS PASSED
+q=6: identity verified symbolically; 37 leading principal minors positive; s(x,0,m)=0, s_b(x,0,m)= -6*m**5
+q=8: identity verified symbolically; 62 leading principal minors positive; s(x,0,m)=0, s_b(x,0,m)= -8*m**7
+ALL CHECKS PASSED

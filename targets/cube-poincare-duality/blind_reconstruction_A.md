@@ -2,13 +2,13 @@ Curated by Paata Ivanisvili.
 
 # Blind reconstruction A (level 1) — target `cube-poincare-duality`
 
-Status: final. Proved: everything for p in [54/29, 2] in all dimensions, and the full range [4/3, 2] for n <= 5. One precise missing step for p in [4/3, 54/29), n > 5 (section 5).
+Status: final. Proved: everything for p in [54/29, 2] in all dimensions, and the full range [4/3, 2] for n <= 6. One precise missing step for p in [4/3, 54/29), n > 6 (section 5).
 
 | Claim | Verdict | Where |
 |---|---|---|
-| C1 main inequality | PARTIAL: VALID for p in [54/29, 2] (54/29 = 1.8620...) and all n, with equality cases; VALID for p in [4/3, 2] and n <= 5 (exact certificate), with equality cases; NOT RECONSTRUCTED for p in [4/3, 54/29) and n > 5 (missing step: (D_4), section 5) | sections 1-3, 5 |
+| C1 main inequality | PARTIAL: VALID for p in [54/29, 2] (54/29 = 1.8620...) and all n, with equality cases; VALID for p in [4/3, 2] and n <= 6 (exact certificate), with equality cases; NOT RECONSTRUCTED for p in [4/3, 54/29) and n > 6 (missing step: (D_4), section 5) | sections 1-3, 5 |
 | C2 constants | VALID for p in [54/29, 2]; NOT RECONSTRUCTED on [4/3, 54/29) (same missing step) | section 3 |
-| C3 dual form | PARTIAL: VALID for q in [2, 2.16] and all n, and for q in [2, 4] and n <= 5, with equality cases; NOT RECONSTRUCTED for q in (2.16, 4] and n > 5 | sections 1-2, 5 |
+| C3 dual form | PARTIAL: VALID for q in [2, 2.16] and all n, and for q in [2, 4] and n <= 6, with equality cases; NOT RECONSTRUCTED for q in (2.16, 4] and n > 6 | sections 1-2, 5 |
 | C4 question of N205 | near p = 2: VALID (for 54/29 <= p < 2); on the rest of [4/3, 2) same status as C1 | section 4 |
 | C5 Hilbert-space-valued | VALID (proved here for 54/29 <= p <= 2, a larger interval than claimed) | section 3 |
 | C6 Gauss space | VALID for p in [54/29, 2]; NOT RECONSTRUCTED on [4/3, 54/29) (same missing step) | section 4 |
@@ -161,17 +161,18 @@ QED
 
 *Equality at q = 4 comes for free.* If certificates exist for n and E|Ug|^4 = E|g|^4, then g^(S) = 0 for |S| >= 2 by (3), so |Ug|^2 = |A|^2 = E|g|^2 is constant and E|g|^4 = (E|g|^2)^2, so |g| is constant. For real g this gives g = c or g = c x_j, as in section 1.
 
-**Theorem 7 (small dimensions, exact certificate).** (D_4) holds for every n <= 5 and every Hilbert space H. Consequently, on the cubes of dimension n <= 5: (D_q) holds for complex g and 2 <= q <= 4; C3 holds for 2 <= q <= 4 and C1 for 4/3 <= p <= 2, with exactly the
+**Theorem 7 (small dimensions, exact certificate).** (D_4) holds for every n <= 6 and every Hilbert space H. Consequently, on the cubes of dimension n <= 6: (D_q) holds for complex g and 2 <= q <= 4; C3 holds for 2 <= q <= 4 and C1 for 4/3 <= p <= 2, with exactly the
 claimed equality cases (also at q = 4 and p = 4/3); and E|f|^p <= E(|Ef|^2+|grad f|^2)^{p/2} <= |Ef|^p + E|grad f|^p for complex f and 4/3 <= p <= 2.
 
 Proof. The script `code_blind_A/certificate_small_n.py` proves the following finite statement in rational arithmetic. There are positive definite rational matrices such that the kernels K_V and R_U, built from them and from an explicit finite list of feature vectors, satisfy (alpha) and (beta) for all configurations
-(S,S',T,T') with S+S' = T+T' that use at most 5 coordinates. The feature vectors are the coefficients of local expressions: with u = Delta^{-1}(g-Eg), u_k = partial_k u, u_jk = partial_j partial_k u, u_jkl, m = Eg, they are antisymmetrized tensors for K_V (for example u_j^u_kl + u_k^u_jl + u_l^u_jk, u_j^u_jk,
-(g-m)^u_jk, m^u_jk) and scalar products for R_U (for example <g,g>, sum_j<u_j,u_j>, <u_j,u_k>, <u_j,u_kl>), each multiplied by 1, 1/|S|+1/|T| and 1/(|S||T|). The matrices do not depend on n, U or V. *Why this finite statement suffices for n <= 5:* four subsets of [n] use at most n coordinates,
-and (alpha), (beta) are invariant under permutations of the coordinates, so up to permutation a configuration is given by the numbers of coordinates of the 7 possible types (in all four sets; in S,S'; T,T'; S,T; S',T'; S,T'; S',T), and the script runs through all of them. K_V, R_U are positive semidefinite (sums of Gram kernels weighted by
-positive semidefinite matrices) and have the symmetries required in Lemma 6 because the feature vectors are antisymmetric, respectively symmetric, in the two sets. So Lemma 6 applies for n <= 5. The rest follows from Proposition 5, whose proof works in each fixed dimension, and at q = 4 from (3) and from the proof of Theorem 4. QED
+(S,S',T,T') with S+S' = T+T' that use at most 6 coordinates. The feature vectors are the coefficients of local expressions: with u = Delta^{-1}(g-Eg), u_k = partial_k u, u_jk = partial_j partial_k u, u_jkl, m = Eg, they are antisymmetrized tensors for K_V (for example u_j^u_kl + u_k^u_jl + u_l^u_jk, u_j^u_jk,
+(g-m)^u_jk, m^u_jk) and scalar products for R_U (for example <g,g>, sum_j<u_j,u_j>, <u_j,u_k>, <u_j,u_kl>), each multiplied by 1, 1/|S|+1/|T| and 1/(|S||T|). The matrices do not depend on n, U or V. *Why this finite statement suffices for n <= 6:* four subsets of [n] use at most n coordinates,
+and the kernels are invariant under permutations of the coordinates: the script checks exactly, for all pairs of subsets and all adjacent transpositions, that the features of each type are transformed by one common signed permutation of their free indices. So up to permutation a configuration is given by the numbers of coordinates of the 7 possible types (in all four sets; in S,S'; T,T'; S,T; S',T'; S,T'; S',T), and the script runs through all of them. K_V, R_U are positive semidefinite (sums of Gram kernels weighted by
+positive semidefinite matrices) and have the symmetries required in Lemma 6 because the feature vectors are antisymmetric, respectively symmetric, in the two sets. So Lemma 6 applies for n <= 6. The rest follows from Proposition 5, whose proof works in each fixed dimension, and at q = 4 from (3) and from the proof of Theorem 4. QED
 
-How the script works: `certificate_n5.json` contains short decimal approximations of the matrices, on the complement of the directions that every certificate must annihilate (for example R_{1} must agree on the pairs (0,{1}), ({2},{1,2}), ({3},{1,3})); the script corrects them by an exact linear solve and then verifies all equations (alpha),
-all inequalities (beta) and positive definiteness (all leading principal minors) exactly. Output for n = 5: 136 equations, 28 inequalities, 14 matrices, all PASS (about 15 seconds). With the option `--all` it re-checks (alpha) on all 7-tuples without using symmetries.
+How the script works: `certificate_n5.json` and `certificate_n6.json` contain short decimal approximations of the matrices (for n = 6 with a few more features: u_jk^u_lm, <u_jk,u_lm>, contractions with u_jkl); the n = 6 file covers all n <= 6, the n = 5 file is a second, faster certificate for n <= 5. The approximations are given on the complement of the directions that every certificate must annihilate (for example R_{1} must agree on the pairs (0,{1}), ({2},{1,2}), ({3},{1,3})); the script corrects them by an exact linear solve and then verifies equivariance, all equations (alpha),
+all inequalities (beta) and positive definiteness (all leading principal minors) exactly. Output for n = 5: 136 equations, 28 inequalities, 14 matrices, all PASS (about 30 seconds); for n = 6: 287 equations, 43 inequalities, 17 matrices, all PASS (about 4 minutes). With the option `--all` it re-checks (alpha) on all 7-tuples without using symmetries (run for n = 5: all 736 pass).
+(An earlier n = 6 attempt with one further multiplier, 1/|S|-1/|T|, was discarded: its features were not permutation-equivariant. The equivariance check was added for this reason, and it rejects that family.)
 
 **Remarks on (D_4).**
 (a) For n <= 2 there is a certificate by hand: with u = b_1x_1 + b_2x_2 + c x_1x_2 and g = m + Delta u, E|g|^4 - E|Ug|^4 =
@@ -180,13 +181,13 @@ all inequalities (beta) and positive definiteness (all leading principal minors)
 <l, w+r> = 0 (the level-1 coefficients are <a_k,w> + sum_{j != k}<a_j, a_j+a_k> = 0, the level-3 coefficients vanish), and the eps^2-coefficient of E|Ug|^q - E|g|^q is (q/2)[E|Yr|^2 - E|r|^2 + (q-2)E<A,Yr>^2] with E|r|^2 = n-1, E|Yr|^2 = (n-1)/2,
 E<A,Yr>^2 = (n-1)^2/(4n); it is positive if and only if q - 2 > 2n/(n-1), that is, q > 4 + 2/(n-1). So 4/3 is the natural end of this method, and (D_4) has no room in this direction as n -> infinity. (This concerns (D_q) for vector-valued g, not C3 for real g.)
 
-**Status of (D_4) for all n: NOT RECONSTRUCTED.** This is the only missing step for C1-C4 and C6 on [4/3, 54/29). Precisely: kernels (R_U, K_V) as in Lemma 6 for every n (or any other proof of (D_4) for complex g and n > 5). By (3), the equality cases at q = 4 then follow automatically.
+**Status of (D_4) for all n: NOT RECONSTRUCTED.** This is the only missing step for C1-C4 and C6 on [4/3, 54/29). Precisely: kernels (R_U, K_V) as in Lemma 6 for every n (or any other proof of (D_4) for complex g and n > 6). By (3), the equality cases at q = 4 then follow automatically.
 
 Evidence for all n (floating point, not proof):
-- local maximization of E|Ug|^q/E|g|^q for q = 3, 4, 5, values in R^k, k <= 3, n <= 5: the maximum is 1 (`evidence_dual_opt.py`);
-- in the feature family of Theorem 7 the unknown matrices do not depend on n, and the linear system (alpha) saturates: its rank is 471 for 7 coordinates and 472 for 8, so finitely many equations express (alpha) for all n. With at most 6 coordinates there are strictly feasible points (this gives Theorem 7). From 7 coordinates on, with the same matrices for all U,
-the best points found have residuals of about 1e-5, decreasing when features are added; with matrices that depend on min(|U|,4), 7 coordinates are again strictly feasible and 9 coordinates give a residual of about 2e-6. I found no feasible point of the saturated system. The forced relations in the blocks |U| = 1 suggest that an exact solution for all n needs coefficients
-that are not rational functions of the sizes (for instance integrals over the heat semigroup), or an argument for high levels that is separate from a finite certificate for low levels.
+- local maximization over g with values in R^k, k <= 3, n <= 5, of (|Eg|^q + E|Tg|^q)/E|g|^q for q = 3, 4, 5 and of E|Ug|^q/E|g|^q for q = 3, 4: the maximum is 1 (`evidence_dual_opt.py` repeats the second one for n <= 4 and q = 2.16, 3, 4);
+- the feature family of Theorem 7, enlarged by a few more squares (the tensors u_jk^u_lm, the products <u_jk,u_lm>, and contractions with u_jkl), with unknown matrices that do not depend on n, U, V: the linear system (alpha) saturates (rank 386, 387, 387 for 7, 8, 9 coordinates), so finitely many equations express (alpha) for all n in this family.
+With at most 6 coordinates there are strictly feasible points (Theorem 7). With 7 and 8 coordinates I found no feasible point (the best residuals of the equations are about 1e-5 and stop decreasing); with matrices for R_U that may depend on min(|U|,4), 7 coordinates are again numerically strictly feasible (residual 5e-7). So a finite certificate for all n was not found:
+it would need more features, a dependence on |U| and |V|, or coefficients that are not rational functions of the sizes, or a separate argument for high levels.
 - *A second route for C1.* For real f the function t -> E|grad P_tf|^p - E|P_tf|^p seems to be decreasing, that is, E|f|^{p-2}f Delta f <= E|grad f|^{p-2}<grad f, grad Delta f>, for all p tested in [1.1, 1.9] and n <= 4 (`evidence_heatflow.py`, n <= 3); its value is >= -|Ef|^p at t = 0 if this is true, which is C1.
 After adding the null terms E[F(f,|grad f|)Delta f - (1/2) sum_j (F - F o S_j) partial_j f] and a weight mu(f,|grad f|) the inequality becomes pointwise and separates over the coordinates, so it does not depend on n; the resulting linear program was numerically feasible at p = 1.6 and p = 1.5 and infeasible at p = 1.45 and 4/3 in the basis used.
 
@@ -207,8 +208,8 @@ the Gaussian limit approximately. For perturbations of x_1 the paper (Theorem A)
 
 ## 8. Files
 
-Exact (used in proofs): `code_blind_A/check_constants.py` (all numerical inequalities of Theorem 1 and C4, rational arithmetic); `code_blind_A/certificate_small_n.py` with the data file `certificate_n5.json` (Theorem 7; needs python-flint);
-`code_blind_A/exact_n2_identity.py` (symbolic). Not part of any proof: `generate_certificate.py` (produces the data file), `evidence_dual_opt.py`, `evidence_heatflow.py`, `evidence_weight_functions.py`.
+Exact (used in proofs): `code_blind_A/check_constants.py` (all numerical inequalities of Theorem 1 and C4, rational arithmetic); `code_blind_A/certificate_small_n.py` with the data files `certificate_n5.json` and `certificate_n6.json` (Theorem 7; needs python-flint; usage `python3 certificate_small_n.py 6`);
+`code_blind_A/exact_n2_identity.py` (symbolic). Not part of any proof: `generate_certificate.py` (produces the data files), `evidence_dual_opt.py`, `evidence_heatflow.py`, `evidence_weight_functions.py`.
 Theorem 1 and its consequences (sections 1-4) do not use a computer-assisted certificate.
 
 No forbidden file was opened or searched. One accidental sighting: a `git status` run at the end, to check that I had written only my own files, printed the names of untracked folders, among them `paper/cube-poincare-duality/`. I saw only that name and did not open or list the folder.

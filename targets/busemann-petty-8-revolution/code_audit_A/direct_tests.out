@@ -1,0 +1,30 @@
+--- 1. Theorem 1 on the body h = 1+0.05 cos 4phi: f_K/A_K^{n+1} is not constant
+n=3: max/min of f_K/A_K^{n+1} = 48.817; g ranges over [0.238, 4.200]
+n=4: max/min of f_K/A_K^{n+1} = 275.678; g ranges over [0.238, 4.200]
+n=5: max/min of f_K/A_K^{n+1} = 1642.003; g ranges over [0.238, 4.200]
+n=8: max/min of f_K/A_K^{n+1} = 419094.083; g ranges over [0.238, 4.200]
+    Monte Carlo check of (2.1) at phi=1.0:
+    n=3: quadrature 0.953591, Monte Carlo 0.953634 +- 0.000044
+    n=5: quadrature 0.983495, Monte Carlo 0.983508 +- 0.000096
+--- 2. (3.1) and (4.2) for the same body with f := f_K
+n=3 phi=0.4: x^{n-1} 0.0419087019 vs 0.0419087019;  (h-R)/cos -0.0558703240 vs -0.0558703239
+n=3 phi=1.1: x^{n-1} 0.9289896588 vs 0.9289896588;  (h-R)/cos -0.1441075891 vs -0.1441075891
+n=5 phi=0.4: x^{n-1} 0.0017563393 vs 0.0017563393;  (h-R)/cos -0.0558703240 vs -0.0558703239
+n=5 phi=1.1: x^{n-1} 0.8630217862 vs 0.8630217862;  (h-R)/cos -0.1441075891 vs -0.1441075891
+--- 3. Volume products: |L||L*| <= |K||K*| when S_K = rho_L^{n+1} sigma (Lutwak's inequality behind Theorem 3); 200 random bodies of revolution
+n=3: min over bodies of |K||K*|/(|L||L*|) = 1.00000001 (claim >= 1)
+n=5: min over bodies of |K||K*|/(|L||L*|) = 1.00000001 (claim >= 1)
+--- 4. O(p)xO(q): (7.1), (7.2) and the operator N on the body h = 1+0.05 cos 4phi
+(p,q)=(2, 2): f numerically 1.504404, (7.2) 1.504403; N[H] 0.393753, f cos^{n+1} 0.393753; section MC 0.91207, (7.1) 0.91207 (+-0.00007)
+(p,q)=(2, 3): f numerically 1.518425, (7.2) 1.518425; N[H] 0.303965, f cos^{n+1} 0.303965; section MC 0.88757, (7.1) 0.88756 (+-0.00009)
+(p,q)=(3, 2): f numerically 1.313867, (7.2) 1.313865; N[H] 0.263016, f cos^{n+1} 0.263016; section MC 0.89554, (7.1) 0.89552 (+-0.00009)
+(p,q)=(3, 3): f numerically 1.326112, (7.2) 1.326111; N[H] 0.203041, f cos^{n+1} 0.203040; section MC 0.84181, (7.1) 0.84206 (+-0.00009)
+(p,q)=(1, 3): f numerically 1.738628, (7.2) 1.738628; N[H] 0.455057, f cos^{n+1} 0.455057; section MC 0.97312, (7.1) 0.97305 (+-0.00010)
+(p,q)=(4, 1): f numerically 1.136866, (7.2) 1.136864; N[H] 0.227583, f cos^{n+1} 0.227583; section MC 1.02634, (7.1) 1.02647 (+-0.00012)
+--- 5. (8.5) and (8.3) for the projection body of the body h = 1+0.05 cos 4phi
+n=3 phi=0.5: zeta of Pi Q by differentiation -0.8721417, by (8.5) -0.8721434
+n=3 phi=1.2: zeta of Pi Q by differentiation 0.2540499, by (8.5) 0.2540511
+n=4 phi=0.5: zeta of Pi Q by differentiation -0.4328742, by (8.5) -0.4328749
+n=4 phi=1.2: zeta of Pi Q by differentiation -0.0358083, by (8.5) -0.0358081
+n=6 phi=0.5: zeta of Pi Q by differentiation -0.2142514, by (8.5) -0.2142516
+n=6 phi=1.2: zeta of Pi Q by differentiation -0.0840942, by (8.5) -0.0840939
