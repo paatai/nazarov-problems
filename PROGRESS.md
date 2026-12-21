@@ -2195,3 +2195,6 @@ following one (problems.yaml, README).
   Hostile audits and blind reconstructions of both launched 14:25 PT. For m ≥ 3 the speed of the volume stays open in all four classes. Nothing recorded yet.
 - 2026-12-21 14:29 PT — **N149: the sheet is corrected; a planned claim of the fifteenth pass is already known.** For A = U_l² the Jacobi counterpart of Simon's conjecture (the quadratic condition together with dj ∈ ℓ⁴) is Theorem 6.4 of the
   source paper itself; the sheet had overlooked it. The constructor found this and goes on with the remaining polynomials. Status of N149 unchanged (no result of this project).
+- 2026-12-21 14:35 PT — **N207/N205: hostile audit passed**, no fatal error; the finite certificate was re-verified with independent code in exact arithmetic. The blind reconstruction is pending, so nothing is recorded yet.
+- 2026-12-21 14:35 PT — **Sixteenth pass launched** (`targets/SIXTEENTH_PASS_BRIEF.md`): the area constructors of the fourteenth pass take a second target each. One target is fixed: the sharp constant 1 on the discrete cube for p below 4/3
+  (N207/N205), through the dual inequality at q = 6 and q = 8. Reports due 15:50 PT, checks until about 17:20 PT.
