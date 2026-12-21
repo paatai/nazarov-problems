@@ -165,7 +165,20 @@ Status at 2026-12-21 02:58 PT:
       `targets/rm-lower-tail/`, due 08:00 PT);
     - N095(a) upper tail in R^m, m ≥ 3: speed R for Bargmann–Fock and the analytic class, large components at speed R^{m/(m−1)}
       expected, via the face recursion of the Kostlan upper tail (bc-5f99e869, `targets/rm-upper-tail/`, due 08:30 PT);
-    - eighth-pass planner (bc-83e49025, `targets/EIGHTH_PASS_CANDIDATES.md`, due 05:50 PT).
+    - eighth-pass planner (bc-83e49025, `targets/EIGHTH_PASS_CANDIDATES.md`): DONE 05:21 PT (md5 64c85a57…, 323 lines), five
+      candidates; all five launched 05:36 PT (neutral prompts, same-VM workers):
+      - rank 1, N094: Var N(f_L) ≥ c L^m for the trigonometric ensembles (cube and ball) on T^m, m ≥ 2, by smooth band-limited
+        bumps (Gram matrix Schwartz in L(c − c')) plus the verified Hoeffding/one-bump route (bc-89a2f881,
+        `targets/trig-variance-lower/`, due 09:30 PT);
+      - rank 2, N095(b): lower tail at speed L^m for the trigonometric ensembles (m = 2 first), by a smooth spectral split
+        f_L = f_χ + r with f_χ a q*W field on the flat torus of side 2πL, plus Plancherel–Pólya for r (bc-b8691219,
+        `targets/trig-lower-tail/`, due 09:30 PT);
+      - rank 3, N095(b): upper tail at speed L and large components at speed L^2 (m = 2) or L^{m/(m−1)} (m ≥ 3) for the
+        trigonometric ensembles (bc-d873605b, `targets/trig-upper-tail/`, due 10:00 PT);
+      - rank 4, N094: Var N_d ≍ d^{m/2} for every real algebraic (Kodaira) ensemble, transplanting both Kostlan bounds via
+        Bergman-kernel asymptotics (bc-a30cd328, `targets/algebraic-variance/`, due 10:30 PT);
+      - rank 5 (grade B), N094: the limit of n^{−m/2} Var N for Kostlan and a CLT, by the BMM24 martingale method; obstruction
+        report if uniform stabilization does not close (bc-2dba8c15, `targets/kostlan-variance-limit/`, due 11:00 PT).
   - N095(b), odd-n optimality (claim K5): VERIFIED 2026-12-21 03:08 PT (hostile A2 bc-009f636f + blind B bc-7a5e5959) →
     recorded above.
   - Paper revision 2 of `paper/nonsmooth-decay/` (bc-807e24b9): DONE 2026-12-21 02:57 PT (25 pp.; main.tex md5 2b1badbd…, main.pdf

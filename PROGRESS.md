@@ -1621,3 +1621,12 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   dimension d ≥ 2 with no condition on ∫q, the number of level-set or excursion-set components in a cube has variance at least
   cR^d at every level, so σ² > 0 in Beliaev–McAuley–Muirhead's Theorem 3 (their Question 1 for this class). New for ∫q = 0 as far
   as we can tell. The disk stays half.
+- 2026-12-21 05:36 PT — Eighth-pass plan received (bc-83e49025; `targets/EIGHTH_PASS_CANDIDATES.md`, five candidates, all transplants of
+  results verified today). The new angle for ranks 1–3 is to use smooth spectral cutoffs instead of Dirichlet-kernel sections: their
+  Gram matrix decays like a Schwartz function, and the smooth part of the trigonometric ensemble is exactly a white-noise field on a
+  large flat torus. All five launched as constructors:
+  - rank 1, N094 trigonometric variance lower bound L^m (bc-89a2f881, `targets/trig-variance-lower/`);
+  - rank 2, N095(b) trigonometric lower tail at speed L^m (bc-b8691219, `targets/trig-lower-tail/`);
+  - rank 3, N095(b) trigonometric upper tail at speed L and large components (bc-d873605b, `targets/trig-upper-tail/`);
+  - rank 4, N094 Var N_d ≍ d^{m/2} for every real algebraic ensemble (bc-a30cd328, `targets/algebraic-variance/`);
+  - rank 5 (grade B), N094 variance limit and CLT for Kostlan (bc-2dba8c15, `targets/kostlan-variance-limit/`).
