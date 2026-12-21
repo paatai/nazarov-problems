@@ -315,3 +315,38 @@ Constructor D version 2 CONFIRMED by the hostile auditor (bc-58f728db) at 04:40 
 now md5 c602d44c…, 447 lines): all nine fixes applied as specified (1, 2, 4, 6, 7, 8 verbatim), nothing else changed, no new mathematics,
 and the resulting §8 sheet text is accepted. Optional and not applied: line 9 still reads "This version: 2026-12-21, 3:27 AM PST"; the
 version-2 note at the top supersedes it. The coordinator verdict waits for blind reconstruction D (bc-10b05b70).
+
+## Hostile audit E (bc-0825d6dc; final 2026-12-21 04:43 PT)
+`audit_hostile_E.md` (md5 2eae3664…, 520 lines) and `code_hostile_E/` (written from scratch, with a different multiplication
+convention), on `constructor_E.md` version 3 (md5 88ffea85…, 526 lines). The auditor did not read `blind_statements_E.md`, the blind
+files, the seventh-pass candidate list or constructor D's files; the sources (BKS arXiv:2106.01988v2, Grebík–Rozhoň arXiv:2103.14112,
+Weilacher arXiv:2104.14646v2) were kept in /tmp.
+
+**Verdicts:** no item is INVALID.
+- Theorem 9 (i), (ii), (iii), and "gcd(P) = 1 iff |Δ| is even and some π(s) is even": **VALID**; ℓ* is finite and well defined in every
+  case. Lemmas 1–5, 7, 8, Gallai–Edmonds as used (Lovász–Plummer 3.2.1 (a), (e)) and (C1)–(C3) (re-derived by hand; (C3) is tight in
+  1698 of 8214 certified slabs, so the budget 2σ_Q cannot be lowered): VALID.
+- Corollary 10 (range one), both directions: **VALID** (the hypothesis S∩Δ ≠ ∅ is needed).
+- Corollary 11: **VALID**, given B's Propositions 4.1–4.3 (verified with constructor B) and BKS Theorem 1.4, checked against the source.
+  BKS Lemma 9.1(ii), the two-ended part of the BKS proof, was checked line by line: the statement is correct and the proof is correct
+  after five minor repairs R1–R5 (audit §7.3).
+- Corollary 12: **VALID WITH FIXES** (F2 wording, F3 citation). Given Corollary 11, it also follows from Grebík–Rozhoň Theorem 1.2
+  (whose proofs the auditor did not check).
+
+**Required fixes** (all minor; none changes a statement): F1 Lemma 2, "connected in Λ" means Λ[J] connected; F2 one sentence of the
+proof of Corollary 12; F3 cite Kechris–Solecki–Todorcevic 1999, Prop. 4.2 for Borel maximal independent sets; F4 §9 item 6 points to
+audit §7.3 instead of saying a cited proof was not checked; F5 the status line credits the abelian case to Weilacher (Israel J. Math.
+2024, Theorem 2), as E's §8 already does.
+
+**Novelty:** NEW AS FAR AS WE CAN TELL (seven web searches; BKS, GR and Weilacher read in the TeX source) for Theorem 9, Corollary 10,
+and Corollary 11 for non-abelian groups with non-bipartite S. Known before: the bipartite case (BKS Theorem 1.4), abelian Δ × ℤ for
+every S (Weilacher Theorem 2), the case where Cay(Δ, S∩Δ) is class 1 (Weilacher Corollary 2), |Δ| odd and D_∞ (BKS, B). Murray
+arXiv:2612.10338 is bipartite only; Grebík–Rozhoň give a decision procedure per instance, not a criterion.
+
+**Numerics (evidence only):** own blossom code with full certificates (perfect matchings, Tutte–Berge barriers, Gallai–Edmonds
+witnesses per vertex), 2412 examples (|Δ| ∈ {2,4,6,8,12,24}, 19 groups, plus C₃, C₅, PSL(2,7)). Every one of the 2225 examples with
+|Δ| even and without level parity has an odd ℓ ∈ P (least ≤ 17); none of the 107 level-parity and 80 |Δ|-odd examples has one;
+Corollary 10 is exact on 16585 slabs.
+
+The auditor's proposed sheet text is §11 of its file. Fixes F1–F5 sent to the constructor (bc-7815b580) for version 2 (04:46 PT).
+Coordinator verdict after blind reconstruction E (bc-d4712279, running).
