@@ -19,6 +19,14 @@ Planner checks:
 
 Literature verdict: NEW AS FAR AS WE CAN TELL (§12). The hostile audit agrees, provided McAuley's anticipation [McA26, §2.5] is credited; §12 credits it.
 
+## Version 2.1
+
+Version 2: md5 `c2660cdbc0559f4609b5d50d929d9036`, 809 lines, commit 0e3a5a2e. The auditor confirmed it with remarks at 08:18 PT (section "Confirmation of version 2" of `audit_hostile_A.md`, md5 `6c47e50e75ce75cdc2bfd78aa5807c35`, commit e61a56d6). Version 2.1 makes only the two editorial edits suggested there:
+- C1 (§10, second proof of $N_{self}=1$ for odd $n$): the reason why the involution flips exactly one edge is now given in the file (the centre of the tree; the involution preserves distances).
+- C2 (Lemma 6.1(iii), last clause): the radii in $\{r_1\}\cup\{R_k\}$ are now explicitly those in $(0,\pi\sqrt n/2)$, the range where (iii) is stated. §9.1 uses $r_1$ and $R=R_k$ with $r_1<R$ and $R+1<\pi\sqrt n/2$, so it reads as before.
+
+Nothing else is changed.
+
 ## Version 2 changes
 
 Version 1: md5 `1d47310c84c5f0ef27ff705b5cb6e9a4`, 676 lines, commit a74c0575. Version 2 applies the required fixes F1–F5 and the optional remarks R1–R8 of the hostile audit `audit_hostile_A.md` (md5 `622287a2d8818a89b18ec596a3ac95fb`, §§7–8).
@@ -338,7 +346,7 @@ On $\mathsf{Good}_R$ this gives $\Phi(\Lambda_L,g+\rho)-\Phi(\Lambda_L,g-\rho)=a
 **Lemma 6.1.**
 - (i) Almost surely, $X^c\in\Delta_{reg}$ with $C_0(X^c)=\{\pm p_0\}$;
 - (ii) almost surely, $X^{t,c}\in\Delta_{reg}$ with $C_0(X^{t,c})=\{\pm q\}$;
-- (iii) for each fixed $r\in(0,\pi\sqrt n/2)$, almost surely $Z(f_{X^c})\pitchfork\partial B(p_0,r)$ and $Z(f_{X^{t,c}})\pitchfork\partial B(q,r)$; in particular, almost surely this holds simultaneously for all $r\in\{r_1\}\cup\{R_k\}$.
+- (iii) for each fixed $r\in(0,\pi\sqrt n/2)$, almost surely $Z(f_{X^c})\pitchfork\partial B(p_0,r)$ and $Z(f_{X^{t,c}})\pitchfork\partial B(q,r)$; in particular, almost surely this holds simultaneously for all $r\in\{r_1\}\cup\{R_k\}$ that lie in $(0,\pi\sqrt n/2)$.
 
 *Remark (F1).* Version 1 stated (iii) almost surely for all $r$ at once. That uniform version is false with positive probability, for every $m\ge2$ and $n\ge4$ (audit §3.4). The law of $X^c$ is a non-degenerate Gaussian on $\{\xi:U_\xi(p_0)=0\}$. This space contains $f=|x'|^2(|x'|^2-ax_0^2)x_0^{n-4}$ (with $p_0=\sqrt n\,e_0$, $x=(x_0,x')$, $a>0$ small), whose zero set contains a regular oval at constant distance from $p_0$. For every $\xi$ near $f$ in that space, $Z(f_\xi)$ has a component $C$ near the oval, inside $B(p_0,\pi\sqrt n/2)\setminus\{p_0\}$. At a maximum point of $d(p_0,\cdot)|_C$, $C$ is tangent to a sphere $\partial B(p_0,r)$. Only the fixed radii $r_1,R_k$ are used (§9.1, through Lemma 5.2).
 
@@ -537,6 +545,8 @@ This is numerical evidence only.
 - *$m=2$, $n$ even.* A self-antipodal $C$ gives a circle $D$ containing a loop that is non-contractible in $\mathbb{RP}^2$, namely $D$ itself. Such a circle is one-sided, which is impossible for $n$ even. So $N_{self}=0$. $\square$
 
 *Second proof of $N_{self}=1$ for odd $n$ (audit §3.9).* The graph whose vertices are the nodal domains and whose edges are the nodal components is a tree: it is connected, with $N+1$ vertices (Cor A.2) and $N$ edges. For odd $n$, $f(-x)=-f(x)$, so the antipodal map is an involution of this tree that fixes no vertex. Such an involution flips exactly one edge, and the flipped edges are exactly the self-antipodal components.
+- *At least one.* The centre of a tree (its vertices of least eccentricity) is a single vertex or the two ends of an edge, and every automorphism preserves it. No vertex is fixed, so the centre is an edge $\{u,v\}$, and the involution swaps $u$ and $v$.
+- *At most one.* Suppose two distinct edges $e=\{u,v\}$ and $e'$ are flipped, and say $e'$ lies in the component of $v$ after removing $e$. Then $d(u,e')=d(v,e')+1$ for the graph distance $d$. But the involution preserves $d$, swaps $u$ and $v$, and maps $e'$ to itself, so $d(u,e')=d(v,e')$.
 
 *Proof of (c).* Let $m\ge3$, $x=(x_1,\dots,x_{m+1})$ and $x''=(x_3,\dots,x_{m+1})$, and put
 $$Q_c(x):=x_1^2+x_2^2-c|x''|^2,\qquad f_*:=Q_1Q_4\,|x|^{n-4}\quad(n\ \text{even}\ \ge4).$$
@@ -807,3 +817,4 @@ Version 1 listed the points below for the auditor. The hostile audit checked eac
 - 06:47 — write-up complete. Proofread done: Severo's Cameron–Martin lemma is Lemma 2.4 of the arXiv source (Remark 2.3 shares the counter); the measurability argument for $\{N_\infty\ge2\}$ was added; reference details were checked against the local bibliographies. Status: PARTIAL (Theorem A proved for all $m\ge2$, audit pending; Theorem B not proved).
 - 07:53 — version 2 started, after the coordinator's verdict (07:50: Theorem A VERIFIED; recorded as N094 item (6) in commit a41c495f). Read `audit_hostile_A.md` (VALID WITH FIXES) and the committed sheet blocks.
 - 08:06 — version 2 written: F1–F5 and R1–R8 applied (see "Version 2 changes"). Checked by script that the five quoted sheet blocks of §13 are byte-identical to lines 163–173, 157–161, 244–256, 308–314 and 317–328 of the sheet at a41c495f, and that every statement other than Lemma 6.1 is unchanged from version 1. Status: PARTIAL (Theorem A verified; Theorem B not proved).
+- 08:26 — version 2.1, after the auditor's confirmation of version 2 with remarks (08:18 PT): the editorial edits C1 (§10) and C2 (Lemma 6.1(iii)) applied, nothing else changed (see "Version 2.1"). Checked by script against version 2 that the only changed statement is Lemma 6.1, by the inserted words "that lie in $(0,\pi\sqrt n/2)$", and that the five quoted sheet blocks of §13 are still byte-identical to the sheet at a41c495f. Status: PARTIAL (Theorem A verified; Theorem B not proved).

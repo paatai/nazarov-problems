@@ -153,3 +153,8 @@ coordinator), so the constructor's "audit §k" references stay valid.
   preservation) instead of pointing to audit §3.9; C2, the last clause of Lemma 6.1(iii) should say explicitly that the radii lie
   below π√n/2 (§9.1's use is correct as written).
 - Version 2.1 with C1 and C2 requested from the constructor (bc-2dba8c15) at 08:23 PT; the coordinator checks it against the diff.
+
+**Version 2.1 (08:26 PT; md5 bb7a445a…, 820 lines), checked by the coordinator against the diff of version 2:** 12 inserted lines
+and 1 changed line, exactly C1 (the centre-of-the-tree argument for "at least one" flipped edge and the distance argument for "at
+most one", both correct), C2 (the radii of the last clause of Lemma 6.1(iii) restricted to (0, π√n/2), consistent with §9.1), a
+version note and a log line. No other statement changed. **Target closed**; Theorem B (the CLT) remains open, as recorded on the sheet.

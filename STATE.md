@@ -284,8 +284,8 @@ Status at 2026-12-21 02:58 PT:
         622287a2…, 555 lines): VALID WITH FIXES (F1 a quantifier in Lemma 6.1(iii), F2–F3 measurability, F4 §11 wording, F5 sheet
         text incl. the remark after item (5): the identity holds for odd n in every dimension). VERIFIED 07:50 PT → N094 sheet item
         (6) (commit a41c495f). Constructor version 2 DONE 08:06 PT (md5 c2660cdb…, 809 lines; statements unchanged; F1–F5, R1–R8);
-        CONFIRMED WITH REMARKS 08:18 PT (C1, C2 editorial); open: version 2.1 with C1–C2 (bc-2dba8c15, 08:23 PT), checked by
-        the coordinator against the diff;
+        CONFIRMED WITH REMARKS 08:18 PT (C1, C2 editorial); version 2.1 (08:26 PT, md5 bb7a445a…) checked by the coordinator
+        against the diff; target closed;
   - Tenth pass: planner (bc-f4d8a3a0) DONE 07:52 PT, `targets/TENTH_PASS_CANDIDATES.md` (md5 08189515…, 377 lines; committed): three
     candidates, not five; the long-range lower-tail speed is deferred until `ns09-lower-tail` reports. Constructors launched 07:59 PT,
     due about 11:15 PT:
