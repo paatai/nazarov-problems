@@ -1239,3 +1239,8 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   - Verified: every Cayley graph of all 17 wallpaper groups; Γ ↠ (Z/2)² ⇒ every Cayley graph; the nilpotent dichotomy;
     odd-coset contraction.
   - Sheet item (4), problems.yaml and README updated. N196 stays half (Question 1.5 open: BS(1,2), tricosm, hexacosm).
+- 2026-12-20 23:58 PT — Bang degree constructor A done (bc-dbc0465b), with claims on N143–N145.
+  - N145: under a real-analytic change of variables the threshold e changes to κe = e·max|φ′|, sharp in both directions.
+    So the linear bound holds for analytic-type classes and fails for every admissible class when A(j)/j → ∞.
+  - N143: an exact Chebyshev formula for polynomials. N144: product and derivative rules.
+  - Committed with AUDIT.md and the blind brief (B1–B10). Hostile audit A (bc-c4c28f54) and blind A (bc-8140629d) launched.

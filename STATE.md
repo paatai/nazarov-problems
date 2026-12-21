@@ -39,8 +39,10 @@ Status at 2026-12-20 22:59 PT:
     rotation-invariant ones (0 < s ≤ d−1): hostile audit A (bc-4e6a7583) and blind A (bc-afdb36ec) running.
   - N225 Q2 constructor A claims Var N(R) ≤ C_γ R^{10/3+γ} for the random plane wave (beats R^{7/2}), via ε^{3+γ}
     concentration: hostile audit A (bc-5bbd016f) and blind A (bc-0443e231) running.
-  - Constructors: Bang degree N143–N145 (bc-dbc0465b, relaunched after bc-560ea44f errored), N116 (bc-ced3458f).
-    Any claim gets a hostile audit and a blind reconstruction.
+  - Bang degree N143–N145 constructor A claims the threshold invariance e ↦ κe (sharp), the dichotomy for N145, an exact
+    Chebyshev formula for N143, and product/derivative rules for N144: hostile audit A (bc-c4c28f54) and blind A
+    (bc-8140629d) running.
+  - Constructor running: N116 (bc-ced3458f). Any claim gets a hostile audit and a blind reconstruction.
   - Finished without a sheet change: N138 constructor D (route obstruction recorded in its AUDIT.md).
   - See PROGRESS.md for each worker.
 
