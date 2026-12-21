@@ -2027,3 +2027,20 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
     the cells; a Gaussian quadratic form, with on-diagonal kernel asymptotics only, at complex points); P6 confirmed by its own search.
   - Sheet: N095 header, Answer box, item (22), proof in brief, credit, Previous results (m = 1 Kostlan: ANW25 settled), Still open,
     bibitems ANW25 and Anc20 completed (commit 80d5bc74). N095 stays half.
+- 2026-12-21 11:10 PT — **N094: the variance limit on every real projective manifold, verified (N094 item (8)).**
+  - Result: for the random real sections s_d of L^d over a real projective manifold X of dimension m ≥ 2 (positive real Hermitian
+    line bundle), d^(−m/2) Var N_d → vol_g(ℝX) σ²_BF(m), with g the metric defined by the curvature of L and σ²_BF(m) > 0 the
+    Bargmann–Fock constant; the same for nodal domains, and 4 vol_g(ℝX) σ²_BF(m) on the double cover of ℝX by the unit vectors of
+    ℝL. For Kostlan's hypersurfaces of ℝP^m the limit ½|S^m| σ²_BF(m) now holds along all n for every m ≥ 2 (before: m = 2, or odd n),
+    and the number of self-antipodal components on S^m has variance o(n^(m/2)).
+  - Method: the proof of item (6) run on ℝX with an integral over the base point in place of rotation invariance: the signed
+    two-point Kac–Rice formula behind item (5), weighted by the jumps of the count; localisation of the jumps with factor 1 (one
+    singular point per crossing); the near-diagonal expansion (Dai–Liu–Ma) and exponential decay (Ma–Marinescu) of the Bergman kernel.
+  - Credit: new as far as we can tell for m ≥ 2 (for m = 1 the variance asymptotics of the number of real zeros are known: Dalmao,
+    Letendre–Puchol, Ancona–Letendre); McAuley anticipated limit theorems on manifolds.
+  - Hostile audit: valid with four minor fixes (a false summary inequality for nodal domains, the reduction to connected X, the
+    bibliography, the sheet text). Blind reconstruction: P1–P5 proved as one theorem for N_d, the double-cover count and the count of
+    components with connected preimage, with weights 1, 2, 0 (the jump of the last count vanishes by equivariance under the deck
+    involution); P6 confirmed by its own search.
+  - Sheet: N094 item (8) (placed after (7)), top summary, remark after (5), item (6), proof in brief with the blind's route, credit,
+    What remains, numerics, audit record, bibitems LP19, AL21, Dal15 (commit 30493f94). N094 stays half.

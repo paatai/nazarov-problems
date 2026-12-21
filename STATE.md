@@ -14,7 +14,7 @@ Log: PROGRESS.md section "Continuation run"; literature log `catalog/recheck/LOG
 Build PDFs with `TZ=America/Los_Angeles` set: the machine clock is UTC, and LaTeX's \today (the "Status as of" line) would
 otherwise show the next day in the evening. Write all dates and times in Pacific time.
 
-Status at 2026-12-21 11:10 PT:
+Status at 2026-12-21 11:11 PT:
 - Disks: 46 yellow, 43 green, 74 half, 74 red. At the start of the run they were 43, 42, 65, 87.
 - Literature: N044, N079, N177 found solved (preprints, each checked independently in full).
 - Verified this run (hostile audit + blind reconstruction; recorded on the sheets, in problems.yaml and in each AUDIT.md):
@@ -132,6 +132,11 @@ Status at 2026-12-21 11:10 PT:
     (m = 2) and d^{m/(2(m−1))} (m ≥ 3); double cover; two-sided at speed √d with item (15) (optimal for m = 1). Item (10) with MM15
     exponential decay at complex points after second-order normalisation of real frames. New outside Kostlan; ANW25 Thm 2.9 (Kostlan,
     m = 1) up to log, removed here. Hostile audit A (F1–F4 local) and blind A (P1–P6 VALID, isoperimetric bulk) both passed.
+  - N094 variance limit on real projective manifolds, half (stronger) (2026-12-21 11:10 PT; `targets/algebraic-variance-limit/`,
+    recorded_commit 30493f94, item (8)): lim d^{−m/2} Var N_d = vol_g(ℝX)σ²_BF(m) on every real projective manifold, m ≥ 2, also
+    for nodal domains; 4 vol_g(ℝX)σ²_BF on the double cover; Kostlan on ℝP^m along all n (even n for m ≥ 3 new; self-antipodal
+    variance o(n^{m/2})). Proof of item (6) run on ℝX with an integral over the base point (one singular point per crossing; DLM06,
+    MM15). New for m ≥ 2 (m = 1 known). Hostile audit A (F1–F4) and blind A (P1–P5 VALID, one theorem with weights 1, 2, 0) passed.
   - N095 long-range fields, half (stronger) (2026-12-21 09:57 PT; `targets/longrange-lower-tail/`, recorded_commit 2bfe4313,
     item (20)): F = q*W, |∂^αq| ≤ A(1+|x|)^{−β} (|α| ≤ 3), m/2 < β ≤ m: lower tail at speed R^{2β−m} (R^m/log²R for β = m) in every
     dimension and at every level, exact when q ≥ a(1+|x|)^{−β}; spectral version for p ≍ |λ|^{2β−2m} near 0; {N = 0} within log R.
