@@ -1,5 +1,19 @@
 # STATE (resume point for a follow-up run)
 
+## CONTINUATION RUN (Sun 2026-12-20 ~19:05 PT -> Mon 2026-12-21 ~19:05 PT) - current section
+Branch `cursor/nazarov-hunt-continuation-6ceb` (pull request into main, not merged). Repository root on this machine:
+`/agent/repos/nazarov-problems`. Commit with `/home/ubuntu/bin/nzcommit "msg" [nopush]` (author and committer Paata Ivanishvili
+<ivanishvili.paata@gmail.com>; hooks dir `/home/ubuntu/nz-hooks` = secret scanners only, so no trailer; `/home/ubuntu/bin/nzsanitize.py`
+refuses staged text with a company e-mail). If the machine is new, recreate both from the description in PROGRESS.md (continuation run).
+Owner rules for this run: green disk only after a hostile audit AND a blind reconstruction by this hunt; yellow = solved in the
+literature (citation); half = partial; red = open. Author line exactly "Curated by Paata Ivanisvili". Every NEW PDF says that the proof was
+generated using Grok Bot using Grok Build. No constant chasing. No company e-mail anywhere. README intro unchanged.
+Tasks: (1) literature re-check of the 152 open/partial problems (`catalog/recheck/`); (2) attacks on open/partial problems
+(`targets/`); (3) issue #1 (nonadaptive Bernoulli-factory moments manuscript vs N186): verdict in `targets/factory-moments/`.
+Log: PROGRESS.md section "Continuation run"; literature log `catalog/recheck/LOG.md`.
+
+## Previous run (Dec 5-11, 2026; final state below, unchanged)
+
 Last updated: 2026-12-11 09:58 PT (= 17:58 UTC). **FINAL ASSEMBLY DONE (re-assembled at 09:58 PT after paper v17)** (deadline 11:00 PT): REPORT.md (237 problems: 43 solved in the literature; 42 solved in this repository, 32 answered and 10 disproved; 65 partially solved here; 87 open with no verified result); 98 final papers, each passed two independent paper audits; combined paper.pdf (4-page cover + 98 papers, 2155 pp., 36.4 MiB); README index (public intro, compact table) and problem PDFs current; OPEN_STATUS.md (literature verdicts + our-progress column) and CATALOG.md current. Final day, N060 reflectionless measures (paper v17, 154 pp.): (NS) false even under (H1); every periodic reflectionless measure is its own energy minimizer with bounded density; no reflectionless measure has a singular continuous part; every reflectionless measure satisfies (H1); variational characterization of all reflectionless measures on the line and rigidity off compact sets; the half-line growth conjecture (growth o(R^{1+β/2}) forces a single atom; otherwise growth ≍ R^{1+β/2}); open: half-line measures of critical growth beyond the examples, an explicit full description. Also N178 answered for radial data (chemotaxis v8); N029 question (a) for balls and cross-polytopes at every λ (v5). No agent running.
 **DEADLINE EXTENDED by the owner (2026-12-08 10:55 PT): new hard deadline Fri 2026-12-11 11:00 PT (PST) = 2026-12-11 19:00 UTC.** The old
 deadline (Tue 2026-12-08 20:00 PT) no longer applies; do not finalize on Dec 8. Continue from the current state (no restart).

@@ -909,3 +909,20 @@
 - 2026-12-11 09:55 PT — reflectionless-products (N060): paper version 17 FINAL (154 pp.; the half-line growth conjecture), drafted separately and copied into place after both paper audits confirmed; re-assembly follows.
 - 2026-12-11 09:58 PT — RE-ASSEMBLY after paper v17: REPORT.md regenerated, combined paper.pdf rebuilt (98 final papers, 2155 pp.), STATE.md final summary updated.
 - 2026-12-11 10:24 PT — FINAL REFRESH: all 195 problem PDFs rebuilt (0 failures); README index, OPEN_STATUS.md, CATALOG.md, REPORT.md regenerated (already current); paper.pdf content unchanged (98 final papers, 2155 pp.).
+
+## Continuation run (Sun Dec 20, 2026 ~19:05 PT - Mon Dec 21, 2026 ~19:05 PT)
+
+Owner request: continue from the current state (no restart of the catalogue); work on the problems that are still open or only
+partial; search the literature for problems already resolved; check issue #1 (a manuscript on moments of nonadaptive Bernoulli
+factories, proposed as relevant to N186) without commenting on or closing the issue. Rules unchanged (status disks; author line
+"Curated by Paata Ivanisvili"; no constant chasing; commit author Paata Ivanishvili, no trailers; no company e-mail), plus: every
+new PDF states that the proof was generated using Grok Bot using Grok Build. Work goes to the branch
+`cursor/nazarov-hunt-continuation-6ceb` and a pull request (not merged into main).
+
+- 2026-12-20 19:05 PT — Run started. Read STATE.md, REPORT.md, targets/ROLES.md, targets/THIRD_PASS_CANDIDATES.md. State at start:
+  237 problems; 43 solved in the literature (yellow), 42 solved here (green), 65 partial here (half), 87 open (red).
+- 2026-12-20 19:10 PT — Tooling on the new machine: TeX Live, latexmk, poppler, qpdf, pypdf, numpy/scipy/sympy/mpmath installed;
+  commit helper recreated (author and committer Paata Ivanishvili; hooks limited to the secret scanners, so no trailer is added;
+  refuses staged text containing a company e-mail). Test build of the N186 sheet OK.
+- 2026-12-20 19:20 PT — Literature re-check launched for all 152 open or partial problems in 9 batches
+  (`catalog/recheck/INSTRUCTIONS.md`, log `catalog/recheck/LOG.md`).
