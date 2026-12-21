@@ -1942,3 +1942,17 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
     of large numbers for V = 0 is in print; cite Muirhead–Wigman's sign-balance paper, which uses Gaussian isoperimetry for a
     different functional). Blind reconstruction: all claims proved on its own.
   - Also: N094 item (7) recorded (the variance companion, 09:45 PT, entry above).
+- 2026-12-21 09:57 PT — **N095: the lower-tail speed for long-range fields, verified (sheet item (20)).**
+  - Result: for F = q*W with the derivatives of q up to order 3 at most A(1+|x|)^{−β}, m/2 < β ≤ m (so neither q nor the covariance need
+    be integrable), the number of nodal components (and of excursion components) in RS falls below κ·vol(RS), κ < ν, with
+    probability at most e^{−cR^{2β−m}} (e^{−cR^m/log²R} for β = m), in every dimension m ≥ 1 and at every level. When moreover
+    q ≥ a(1+|x|)^{−β}, e.g. q = (1+|x|²)^{−β/2}, this speed is exact; the same two-sided statement holds for spectral densities
+    comparable to |λ|^{2β−2m} near 0. The event {N = 0} is pinned down within a factor log R.
+  - Credit: new as far as we can tell for fields with a spectral singularity at the origin, where only polynomial bounds were
+    available (Beliaev–McAuley–Muirhead's variance bound plus Chebyshev, an observation of the blind reconstruction). The exponential
+    lower tails known for non-integrable covariances (random plane wave; m = 1 with bounded spectral density) concern oscillating
+    covariances. No new method: the Nazarov–Sodin 2009 lower-deviation step on the white-noise coordinates, and a Cameron–Martin shift.
+  - Hostile audit: valid with five credit and wording fixes. Blind reconstruction: all seven mathematical claims proved on its own,
+    the upper bound by a different route (the block scheme of item (11)); the novelty claim restricted as above.
+  - Sheet: N095 item (20), Answer box clause, Still-open clause replaced (commit 2bfe4313).
+

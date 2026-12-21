@@ -111,6 +111,11 @@ Status at 2026-12-21 09:50 PT:
     expansion and finite propagation speed (local Weyl law type, known in substance for V = 0). New for the volume order on a general
     closed manifold and any power of T outside the round S². Hostile audit A (F1–F4 sheet text; Theorem C re-checked for manifolds)
     and blind A (V1–V5 VALID, own verification of the hypotheses) both passed.
+  - N095 long-range fields, half (stronger) (2026-12-21 09:57 PT; `targets/longrange-lower-tail/`, recorded_commit 2bfe4313,
+    item (20)): F = q*W, |∂^αq| ≤ A(1+|x|)^{−β} (|α| ≤ 3), m/2 < β ≤ m: lower tail at speed R^{2β−m} (R^m/log²R for β = m) in every
+    dimension and at every level, exact when q ≥ a(1+|x|)^{−β}; spectral version for p ≍ |λ|^{2β−2m} near 0; {N = 0} within log R.
+    New for a spectral singularity at 0 (only polynomial bounds before: BMM25 Cor. 2 + Chebyshev). No new method (NS09 step on the
+    white-noise coordinates; Cameron–Martin shift). Hostile audit A (F1–F5 credit) and blind A (Q1–Q7 VALID, own route) both passed.
   - N095(b) band-limited ensembles, half (stronger), and N092, red → half (2026-12-21 09:50 PT; `targets/bandlimited-lower-tail/`,
     recorded_commit 57695e1f, N095 item (19)): on every closed (M, g), m ≥ 2, every V, bands α ∈ [0, 1) and windows η → ∞, η = o(T),
     P{N(f_T) < (ν_α vol − ε)T^m} ≤ e^{−cD_T} at every level, optimal for α = 0 (ground state + GCI); for V = 0 BMW's nodal lower
@@ -373,7 +378,10 @@ Status at 2026-12-21 09:50 PT:
         Constructor A DONE 08:52 PT (md5 2069a995…, 843 lines), PROVED: speed exactly R^{2β−m} (β < m) and R^m/log²R (β = m) at
         every level, upper bound for the whole class, converse with no logarithm when q ≥ a(1 + |x|)^{−β}; spectral densities; the
         event {N = 0} open within one log. Hostile audit A bc-05f985ee and blind A (level 1, claims Q1–Q8) bc-42464854 launched
-        08:59 PT.
+        08:59 PT. Audit DONE 09:39 PT (md5 bd96b5ee…): VALID WITH FIXES F1–F5 (novelty only for a spectral singularity at 0: Pri26,
+        BDFZ20 cover oscillating non-integrable covariances). Blind DONE 09:44 PT (md5 f1390481…): Q1–Q7 VALID (upper bound by the
+        rm-lower-tail block scheme), Q8 INVALID as stated (BMM25 Cor. 2(1) + Chebyshev gives polynomial lower tails). VERIFIED 09:57 PT
+        → N095 item (20) (credit: no bound faster than polynomial was known) (commit 2bfe4313). TARGET CLOSED.
     N092 literature second check (bc-090bf2ba, writes `catalog/recheck/second_check_N092.md`, due 09:45 PT): the planner's note that
     Sarnak–Wigman (1.4) already gives the in-probability law for long windows on (S², g); the sheet changes only after this check.
     DONE 08:45 PT (md5 5c11a484…, 299 lines): CONFIRMED, keep UNCLEAR (long windows known in probability and in mean; unit windows
