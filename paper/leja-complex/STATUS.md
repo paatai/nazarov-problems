@@ -186,6 +186,11 @@ Both scripts are single-threaded (numpy, mpmath) and each output file reproduces
     proof as a parenthesis.
   - Also applies audit 3 O3 (wording only).
   - R1.6 and the two sentences that depend on it are not applied.
+- **Round-3 confirmations:**
+  - Paper audit 4 (2026-12-21 00:34 PT): **CONFIRMED**, no required changes (`AUDIT_paper_4.md`, md5 a19a58f8…). Every applied item is
+    correct, and the combined (H) proof at l.718 is consistent; it was checked exactly for j ≤ 10⁶ and N = F_m ≤ 832040.
+    No new error, overclaim or inconsistency; the text and metadata of the rebuilt PDF match the committed main.pdf.
+  - Paper audit 3: pending.
 - **Next:**
   - R1.6 gets a blind check (bc-a22b74a9, brief `blind_T1_statements.md`). If it is VALID, R1.6 and the two dependent
     sentences are added.

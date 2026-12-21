@@ -482,3 +482,93 @@ Proposition~\ref{prop:ckl-known} gives a positive answer for sets $K$ contained 
   - R2 adds the missing one-line justification of the (H) sentence after Theorem 8.7.
 - Question 1.1 (in both forms) and Problem 10.4 remain open (§3.3).
 - Optional: O1 and O2. Note N1 for the coordinator (the Acknowledgments line).
+
+## Round-3 confirmation (2026-12-21 00:32 PST)
+
+**Verdict: CONFIRMED.** No required changes.
+
+**Sources.**
+- `main.tex` (md5 ed96ee32826670df42bff9e107350062, 860 lines), `main.pdf` (md5 9cc7b1ecb00855822dc58c752284d214,
+  20 pp.) and `REVISIONS.md` "Round 3".
+- The revision was compared with my saved copy of revision 2 (`/tmp/audit4_build/main.tex`, md5
+  21b8131491cc2c31c848bd32bcf31fcb) using `diff`, without git.
+- Changed lines: 44, 152, 584, 718, 735, 739, 782, 785, 788, 790 and 793, exactly as listed in `REVISIONS.md`. Nothing else
+  changed.
+
+**My applied items.**
+- **R1.1 (l.44, merged with audit 3 R1).** Correct.
+  - "of the closed disc" replaces my "of the disc", and "a proof along the lines of Andrievskii and Nazarov" is more precise
+    than my "a proof".
+  - Each clause is supported: the non-tail property for 𝔻̄ by Remark 8.9(1), and the upper bound by Lemma 2.2. The
+    conclusion "remains open" already follows from the upper-bound clause.
+- **R1.2 (l.152, audit 3 R2 text).** Correct.
+  - Both of my points are present: Lemma 2.2 is only an upper bound for |L_{k,n}(x)|, and the stacks are not tails "of 𝔻̄",
+    now with the precise pointer to Remark 8.9(1).
+  - "Theorem 8.7 refutes only a sufficient condition" is accurate: CKL_sep on E gives the bound of Question 1.1 on every
+    regular compact K ⊂ E (Proposition 7.2).
+- **R1.3 (l.739, applied without the clause pointing to item (4)).** Correct; this is the fallback specified in §7 (F1).
+  - The remark now claims the non-tail property only for 𝔻̄ and for compact K ⊃ T, and says nothing about other K.
+  - Re-check for K ⊃ T: r_1|P(x_{k+1})| ≥ τ max_K|zP| ≥ τ max_T|zP| = τ max_T|P| ≥ τ|P(x_{k+1})| > 0. The last inequality
+    uses only |x_{k+1}| = r_1 < 1 and the maximum principle, not K.
+  - The new heading at l.735 (audit 3 R3(a)) is consistent with this.
+- **R1.4 (l.782).** Applied verbatim. Correct.
+- **R1.5 (l.785, applied without the sentence on K-dependence).** Correct; this is again the fallback of §7.
+  - The proof of Proposition 7.2 applies the inequality only with (D, Δ) = (diam K, τδe^{−nG(δ)}). So a positive answer for
+    K gives the bound of Question 1.1 for K, with constants depending on τ and K.
+  - It also gives Λ_n = O(n^{1+A/β}) if K is uniformly perfect (Lemma 2.7).
+  - The equivalence with the bound C(qD/Δ)^A (Proposition 7.3) holds for each fixed K.
+- **R2 (l.718, my text plus audit 3's parenthesis).** Consistent and correct.
+  - (n − jα)(n + jφ) = n² + (φ − α)nj − αφj² = n² + nj − j², because φ − α = αφ = 1. This integer is non-zero for j ≥ 1,
+    since the roots (−1 ± √5)/2 of t² + t − 1 are irrational.
+  - Since n ≤ jα + ½, we get 0 < n + jφ ≤ (α + φ)j + ½ = √5 j + ½ < 3j.
+  - Hence ‖jα‖ = |n² + nj − j²|/(n + jφ) ≥ 1/(√5 j + ½) > 1/(3j). Audit 3's bound is the sharper intermediate step, and
+    "exceeds 1/(3j)" is what is used afterwards. The two agree.
+  - The block w of Proposition 7.5 with q = N is (0, e^{2πi(t−1)α})_{1≤t≤N}, exactly the format of l.640. So
+    d(w) = min_{1≤j≤N−1} 2 sin(π‖jα‖) > 4/(3(N−1)) > 4/(3N), using sin x ≥ 2x/π as in l.696.
+  - Lemma 8.4(a) with b = 3 gives D = 1 and Δ_Y ≥ 3^{1−L}·4/(3N), since 4/(3N) ≤ 2/3.
+  - Lemma 8.4(b) with Proposition 7.8 gives I_1(Y) ≥ (2/3)^{L−1}ρ^{−L/2}N^{βL}, where β = log ρ/(2 log φ).
+  - So I_τ(Y)/(C(D/Δ)^A) ≥ c_{L,A,C}N^{βL−A} → ∞ as m → ∞ when L > 2A log φ/log ρ, as stated.
+  - Numerical check, in exact integer arithmetic for 1 ≤ j ≤ 10^6:
+    - n² + nj − j² ≠ 0 throughout;
+    - min j‖jα‖ = 0.381966, at j = 1;
+    - ‖jα‖(√5 j + ½) ≥ 1, tending to 1 from above along j = F_k;
+    - for N = F_m ≤ 832040, min N·d(w) = 3.728 ≥ 4/3.
+
+**The other changes of revision 3.**
+- **l.584 (audit 3 R6).** Correct. By Definition 7.1, "fails" without a set means "fails on ℂ", as in Theorem 8.7. This
+  supersedes my O1.
+- **l.788, 790 and 793 (audit 3 O3).** Wording only. The questions mean what the former imperatives meant. "A positive
+  answer would give …" after Problem 10.2 is right, by Proposition 7.2 and the maximum principle.
+
+**No new error, overclaim or inconsistency.**
+- **Non-tail property.** Every statement of it is now restricted. No sentence asserts it for other compact sets:
+  - abstract: "of the closed disc";
+  - l.152: 𝔻̄;
+  - Remark 8.9(1): 𝔻̄, and compact K ⊃ T;
+  - l.785: K = 𝔻̄ or compact K ⊃ T;
+  - Problem 10.4: 𝔻̄.
+- **Problem 10.1.** The K-dependent version is consistent with the rest of the paper:
+  - l.504: "a bound for these configurations would suffice";
+  - l.798: "Problem 10.1 for K = 𝔻̄";
+  - l.152;
+  - Question 1.1, with uniform constants, which remains the target of CKL_sep through Proposition 7.2.
+- **The construction of §3.2.** It uses a different compact set for each (L, p), so it does not refute the revised problem.
+  Until R1.6 is added, the paper does not say why the constants depend on K. That is a matter of exposition, not an
+  error.
+- **Open questions.** Question 1.1 and Problem 10.4 are still correctly stated as open (abstract, l.152, Remark 8.9(1)).
+- **Numbering and cross-references.** I compared `main.aux` with revision 2 label by label, and no number changed. The
+  pointers in the merged texts resolve to the intended statements: Lemmas 2.2 and 2.3, Propositions 7.5 and 7.8, Lemma 8.4,
+  Theorem 8.7, Remark 8.9(1), and Problems 10.1 and 10.4.
+- **Build.** Three pdflatex passes in /tmp with TZ=America/Los_Angeles:
+  - 0 warnings, no undefined references, no overfull or underfull boxes, 20 pp.;
+  - the `pdftotext` output is identical to that of the committed `main.pdf`;
+  - metadata: Author "Curated by Paata Ivanisvili", Creator and Producer empty;
+  - the attribution sentence (l.588) and the author line are unchanged;
+  - N1 (l.806) is unchanged by the coordinator's decision.
+
+**R1.6 (deferred, pending a blind check).**
+- Its absence is not a defect of revision 3: the paper now makes no claim about compact sets that do not contain T.
+- If R1.6 is added, two pieces should be added with it, as in `code_audit4/required_changes.md`:
+  - the clause "; for other compact sets the conclusion fails, see (4)" of R1.3;
+  - the sentence "The constants must be allowed to depend on $K$: … no $A,C$ serve all $K$ at once." of R1.5.
+- I will check that addendum when it is ready.
