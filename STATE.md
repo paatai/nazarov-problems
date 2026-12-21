@@ -112,7 +112,8 @@ Status at 2026-12-21 02:58 PT:
       2026-12-21 02:40 PT (bc-af724f07, `targets/kostlan-upper-tail/`): constructor A DONE 03:36 PT, PARTIAL — Theorems A₊ (m = 2,
       speed √n), B′_K (m = 2, large components, speed n), C (every m ≥ 2, speed √n), B″ (m ≥ 3, large components, speed
       n^{m/(2(m−1))}); full speed for m ≥ 3 conditional on Lemma U_K^{(k)}. Hostile audit A bc-d9ad4f6d and blind A (level 1,
-      claims U1–U5) bc-7c0f4b39 launched about 03:41 PT;
+      claims U1–U5) bc-7c0f4b39 launched about 03:41 PT. Blind A FINAL 04:37 PT: U1–U4 VALID, U5 NEW AS FAR AS WE CAN TELL; audit
+      running;
     - rank 6, N225: the random plane wave at levels ℓ ≠ 0 (concentration ε^{3+γ}R, Var ≤ R^{10/3+γ}); the Faber–Krahn
       count fails on the peak side (tiny loops), so the easy excursion side comes first (bc-38dbfcfa,
       `targets/plane-wave-level/`, launched 2026-12-21 03:13 PT);

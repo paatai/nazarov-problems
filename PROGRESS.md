@@ -1564,3 +1564,8 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   Corollaries D‴, F; Corollaries C, C′ (known, credited) need wording fixes. Nine minor fixes, none touching a proof: literature
   wording (Weilacher's Problem 4), the scope of Proposition 6.3, the sheet text, and two further open generating sets of size 4.
   Fixes sent to the constructor for version 2; the coordinator verdict waits for blind reconstruction D (bc-10b05b70).
+- 2026-12-21 04:38 PT — N095(b) Kostlan upper tail: blind reconstruction A, level 1 (bc-7c0f4b39), final. U1 (m = 2, speed √n), U2 (m = 2, large
+  components at speed n), U3 (every m ≥ 2, speed √n) and U4 (m ≥ 3, large components at speed n^{m/(2(m−1))}) all VALID; U5 NEW AS
+  FAR AS WE CAN TELL. Same outline as the constructor (the Bargmann–Fock mechanism on the lower-tail cells, complexified charts,
+  refined Bézout), with its own uniform estimates. Recorded in `targets/kostlan-upper-tail/AUDIT.md`; the coordinator verdict waits
+  for hostile audit A (bc-d9ad4f6d).
