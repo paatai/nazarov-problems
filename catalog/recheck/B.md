@@ -1,6 +1,6 @@
 # Literature re-check, batch B (worker bc-d7ea033b-a730-52df-84de-54a7c4695ee9)
 
-Saved verbatim from the worker's final report (continuation run, 2026-12-21 UTC). Instructions: `catalog/recheck/INSTRUCTIONS.md`.
+Saved verbatim from the worker's final report (continuation run, 2026-12-20 PT). Instructions: `catalog/recheck/INSTRUCTIONS.md`.
 Coordinator decisions are recorded in `catalog/recheck/LOG.md`, not here.
 
 ---
@@ -58,7 +58,7 @@ N060: NO CHANGE - there is no classification of reflectionless measures for s �
   - Mattila, arXiv:2112.00540v3: "The validity of '≳' in Theorem DT21 for 1<m<n−1 is an open question, as it should be, since the David-Semmes conjecture is then open."
   - Tolsa, ICM 2026 (written before the AI-generated claim): "The David-Semmes problem is still open when n is an integer such that 1<n<d−1".
   - No human-written work after the claim asserts necessity for general measures.
-- Searches done (Dec 20-21, 2026):
+- Searches done (Dec 20, 2026):
   - OpenAlex citing works (all titles scanned): DT26: 5; Girela-Sarrión 2019: 19; Nazarov–Volberg (source): 2.
   - OpenAlex title/abstract, publications from 2026-06-01: "beta numbers"+"Riesz": 0; "Jones"+"square function"+"Riesz": 0; "uniform rectifiability"+"codimension": 1 (the AI-generated preprint); "Menger curvature": 11 (none relevant).
   - arXiv search (web interface; the arXiv API returned HTTP 429/503 throughout): "David-Semmes": 50; "uniform rectifiability Riesz transform codimension": 3; "Riesz transform rectifiability lower density": 0.
@@ -96,7 +96,7 @@ N060: NO CHANGE - there is no classification of reflectionless measures for s �
 - Most recent confirmation of openness (human-written literature, before the claim):
   - Jia–Mangiapanello–Marshall–Risner, arXiv:2610.22908v2 (Nov 23, 2026): Marshall "established power laws … including the four-corner bound N^{−1/5+u} for every u > 0", and "Bateman–Volberg [1] prove the lower bound (log N)/N for the classical four-corner iterates".
   - Dąbrowski, arXiv:2610.35502 (Oct 2026): "What is the rate of decay of Fav(K_n)? …", with the upper bound "improved in a very recent preprint of Marshall to Fav(K_n) ≲_ε n^{−(1/5−ε)}", and of (log n)/n: "currently this is the best lower bound for Fav(K_n)".
-- Searches done (Dec 20-21, 2026):
+- Searches done (Dec 20, 2026):
   - OpenAlex citing works (all titles scanned): Nazarov–Peres–Volberg: 40; Bateman–Volberg: 32; Marshall 2025: 8; Dąbrowski 2026: 1 (unrelated stability result).
   - OpenAlex title/abstract, from 2026-06-01: "Favard length": 6; "four-corner": 335 (mostly unrelated; relevant ones scanned).
   - arXiv search: "Favard length": 30; "four-corner Cantor": 16; "Buffon needle Cantor": 10.
@@ -117,7 +117,7 @@ N060: NO CHANGE - there is no classification of reflectionless measures for s �
   - arXiv:0801.2942: 200 (Nazarov, Peres, Volberg).
   - arXiv:2509.02882: 200 (Marshall, 2 versions).
 - Most recent confirmation of openness: not applicable (claimed solved). For human-written work, Jia et al., arXiv:2610.22908v2 (Nov 23, 2026), cite "the four-corner bound N^{−1/5+u} for every u > 0" as the latest, and Dąbrowski (Oct 2026) cites "Fav(K_n) ≲_ε n^{−(1/5−ε)}".
-- Searches done (Dec 20-21, 2026): the same as N038.
+- Searches done (Dec 20, 2026): the same as N038.
 
 ### N041 (P053-Q1, P083-Q1, P097-Q1, P104-Q2, P108-Q1, P110-Q2, P111-Q1): Mateu–Prat–Verdera conjecture for non-integer s
 - Verdict: NO CHANGE (STILL OPEN).
@@ -137,7 +137,7 @@ N060: NO CHANGE - there is no classification of reflectionless measures for s �
   - Jaye–Nazarov–Reguera–Tolsa (arXiv:1602.02821): "Here we settle the case of s∈(d−1,d). The case of s∈(1,d−1)\Z remains open."
   - Jaye–Nazarov (arXiv:1604.02014): "It is an open problem whether the boundedness of the s-Riesz transform is equivalent to the Wolff energy condion (1.2) if s∈(1,d−1)\N."
   - No later statement or progress was found. Eiderman's Dec 7, 2026 abstract (see N047) on the closely related maximum principle says the latest results date from 2018.
-- Searches done (Dec 20-21, 2026):
+- Searches done (Dec 20, 2026):
   - OpenAlex citing works (titles scanned): Jaye–Nazarov–Reguera–Tolsa 2020: 14; Jaye–Nazarov 2016: 1; Eiderman–Nazarov–Volberg 2010: 23; Jaye–Nazarov–Volberg 2013: 11; Jaye–Nazarov–Tolsa 2018: 10.
   - OpenAlex title/abstract, from 2026-06-01: "Wolff energy": 0; "non-integer"+"Riesz": 1 (unrelated); "s-Riesz": 1 (unrelated); "Riesz transform": 129 (scanned).
   - arXiv search: "Wolff energy Riesz": 4; "Riesz transform non-integer": 8; "Mateu Prat Verdera": 5; "square function odd kernels Wolff energy": 0.
@@ -166,7 +166,7 @@ N060: NO CHANGE - there is no classification of reflectionless measures for s �
   - Crossref DOI 10.1007/BF02410947: 200, "A problem in prediction theory", Helson, Szegö, Ann. Mat. Pura Appl. 1960.
   - Crossref DOI 10.1090/S0002-9947-1973-0312139-8: 200, "Weighted norm inequalities for the conjugate function and Hilbert transform", Hunt, Muckenhoupt, Wheeden, Trans. AMS 1973.
 - Most recent confirmation of openness: not applicable (solved). Before this preprint, the paper itself says: "To the best of our knowledge, no direct proof of the implication from the A₂ condition to the Helson–Szegő representation, avoiding boundedness of H on L²(w), has previously appeared in the literature."
-- Searches done (Dec 20-21, 2026):
+- Searches done (Dec 20, 2026):
   - OpenAlex citing works: Nazarov–Treil–Volberg 2010: 89 (scanned); Grigoriadis–Paparizos–Psaromiligkos: 0.
   - OpenAlex title/abstract, from 2026-06-01: "Helson-Szego": 1; "Helson-Szegő": 1 (both this preprint).
   - arXiv search "Helson-Szego": 7 (only this preprint relevant).
@@ -197,7 +197,7 @@ N060: NO CHANGE - there is no classification of reflectionless measures for s �
   - Jaye–Nazarov 2019: "For s∈(1,d−1) with s∉Z even showing that this qualitative property holds remains an open problem."
   - Eiderman–Nazarov 2018: "The obstacle for extension of this result to all noninteger s between 1 and d−1 is the lack of the maximum principle."
   - That maximum principle was still described as open on Dec 7, 2026 (Eiderman's talk, see N047).
-- Searches done (Dec 20-21, 2026):
+- Searches done (Dec 20, 2026):
   - OpenAlex citing works (titles scanned): Eiderman–Nazarov–Volberg 2014: 38; Eiderman–Nazarov–Volberg 2010: 23; Jaye–Nazarov–Volberg 2013: 11; Jaye–Nazarov 2019: 16; Eiderman–Nazarov 2018: 0.
   - OpenAlex title/abstract, from 2026-06-01: "non-integer"+"Riesz": 1; "s-Riesz": 1; "Riesz transform": 129 (none relevant).
   - arXiv search: "Riesz transform non-integer": 8; "reflectionless Riesz": 4.
@@ -220,7 +220,7 @@ N060: NO CHANGE - there is no classification of reflectionless measures for s �
   - arXiv:1212.5229: 200, "On the uniform rectifiability of AD regular measures with bounded Riesz transform operator: the case of codimension 1", Nazarov, Tolsa, Volberg.
   - Crossref DOI 10.1007/s11511-014-0120-7: 200, Acta Math. 2014.
 - Most recent confirmation of openness (human-written literature, before the claim): Tolsa, ICM 2026 (arXiv:2607.16457; DOI 10.1137/25M1804054): "The David-Semmes problem is still open when n is an integer such that 1<n<d−1".
-- Searches done (Dec 20-21, 2026):
+- Searches done (Dec 20, 2026):
   - OpenAlex citing works: Nazarov–Tolsa–Volberg 2014: 147 (scanned); the AI-generated preprint: 2 (arXiv:2610.42142 and arXiv:2510.26934).
   - OpenAlex title/abstract, from 2026-06-01: "David-Semmes": 6; "uniform rectifiability"+"codimension": 1; "uniformly rectifiable"+"Riesz": 4.
   - arXiv search: "David-Semmes": 50; "uniform rectifiability Riesz transform codimension": 3.
@@ -244,7 +244,7 @@ N060: NO CHANGE - there is no classification of reflectionless measures for s �
   - Eiderman–Nazarov–Volberg 2014, Jaye–Nazarov–Volberg 2013, or the Dec 2026 abstract;
   - any work citing Eiderman–Nazarov 2018 (0 in OpenAlex) or Eiderman–Nazarov–Volberg 2014 (38, titles scanned).
 - Most recent confirmation of openness: Eiderman, Dec 7, 2026 abstract: "Этот принцип максимума доказан для 0 < s < 1 и d − 1 ≤ s < d, и является открытой задачей в общем случае. Насколько мне известно, последние результаты, относящиеся к этой задаче, получены в 2018 году." In English: "This maximum principle has been proved for 0<s<1 and d−1≤s<d, and is an open problem in the general case. As far as I know, the latest results related to this problem were obtained in 2018."
-- Searches done (Dec 20-21, 2026):
+- Searches done (Dec 20, 2026):
   - OpenAlex citing works: Eiderman–Nazarov 2018: 0; Eiderman–Nazarov–Volberg 2014: 38; Jaye–Nazarov–Volberg 2013: 11.
   - OpenAlex title/abstract, from 2026-06-01: "maximum principle"+"Riesz transform": 1 (unrelated).
   - arXiv search "maximum principle Riesz transform": 4 (none new).
@@ -266,7 +266,7 @@ N060: NO CHANGE - there is no classification of reflectionless measures for s �
   - arXiv:1512.02950: 200, "Improved Cotlar's inequality in the context of local Tb theorems", Martikainen, Mourgoglou, Tolsa.
   - Crossref DOI 10.1016/j.jfa.2017.12.013: 200, same title.
 - Most recent confirmation of openness: Merlo–Mourgoglou–Puliatti v2 (Nov 8, 2026): "We do not know whether the unbuffered fixed-truncation theorem holds in this generality for the full range 1 < p, q ≤ ∞."
-- Searches done (Dec 20-21, 2026):
+- Searches done (Dec 20, 2026):
   - OpenAlex citing works: Hytönen–Nazarov 2020: 21; Merlo–Mourgoglou–Puliatti: 2 (titles scanned).
   - OpenAlex title/abstract, from 2026-06-01: "local Tb": 22; "Tb theorem": 2 (none on unbuffered testing).
   - arXiv search "local Tb theorem": 29 (none new).
@@ -282,7 +282,7 @@ N060: NO CHANGE - there is no classification of reflectionless measures for s �
   - Crossref DOI 10.1137/25M1804054: 200, Tolsa, Proc. ICM 2026.
   - arXiv:2512.14534: 200, "New criteria for the rectifiability of Radon measures in terms of Riesz transforms", Tolsa, Xavier (2 versions).
 - Most recent confirmation of openness: Tolsa, ICM 2026, states the H^n(E) < ∞ theorem only for n = 1 and n = d−1: "In the case n=1, this result was proved … by Léger … The case n=d−1, d>2, is again due to Nazarov, the author, and Volberg." Nothing after the 2026 claim addresses the non-AD-regular version.
-- Searches done (Dec 20-21, 2026):
+- Searches done (Dec 20, 2026):
   - OpenAlex citing works (scanned): Nazarov–Tolsa–Volberg, Publ. Mat. 2014: 59; Nazarov–Tolsa–Volberg, Acta 2014: 147.
   - OpenAlex title/abstract, from 2026-06-01: "Riesz transform": 129; "uniformly rectifiable"+"Riesz": 4.
   - arXiv search "Riesz transform rectifiability lower density": 0.
@@ -303,7 +303,7 @@ N060: NO CHANGE - there is no classification of reflectionless measures for s �
   - Tolsa, ICM 2026, Question 4.10: "Only in the case n=1 is the answer to this question known, and it is true, as shown by Jaye and Nazarov".
   - Tolsa, arXiv:2512.14534: "It is not known if they are all n-flat even in the n-Ahlfors regular case with n=d−1".
   - Chen–Liu–Liu: "That survey records the classification for n=1 and lists the case 2≤n≤d−1 as open, including the AD-regular codimension-one case."
-- Searches done (Dec 20-21, 2026):
+- Searches done (Dec 20, 2026):
   - OpenAlex citing works: Jaye–Nazarov LNM 2014: 8; Chen–Liu–Liu: 0.
   - OpenAlex title/abstract "reflectionless", from 2026-06-01: 165 (mostly physics; harmonic-analysis hits: Chen–Liu–Liu and the AI-generated preprint only).
   - arXiv search "reflectionless Riesz": 4.
@@ -332,7 +332,7 @@ N060: NO CHANGE - there is no classification of reflectionless measures for s �
   - Tolsa, ICM 2026, Question 4.10: "Let n be an integer such that 2≤n≤d−1. If μ is a reflectionless measure with polynomial n-growth (or even n-Ahlfors regular) for the n-Riesz transform, then is μ n-flat?", with "Only in the case n=1 is the answer to this question known".
   - Tolsa, arXiv:2512.14534: "It is not known if they are all n-flat even in the n-Ahlfors regular case with n=d−1".
   - For (a), nothing after Jaye–Nazarov 2019.
-- Searches done (Dec 20-21, 2026):
+- Searches done (Dec 20, 2026):
   - OpenAlex citing works (scanned): Jaye–Nazarov 2019: 16; Jaye–Nazarov 2018 (J. Anal. Math.): 12; its arXiv record: 4; Jaye–Nazarov 2013 preprint: 2.
   - OpenAlex title/abstract "reflectionless", from 2026-06-01: 165.
   - arXiv search "reflectionless Riesz": 4.
@@ -369,7 +369,7 @@ N060: NO CHANGE - there is no classification of reflectionless measures for s �
   - the touching-cell case.
   The closest is Chousionis–Urbański, which covers rotation-free sets and gives a criterion and genericity, not "every set".
 - Most recent confirmation of openness: Jaye–Nazarov, IMRN 2018: "Unfortunately the measure in Theorem 1.1 does not satisfy the AD-regularity condition", and "We have not been able to construct such a measure (yet)". Mattila's survey (arXiv:2112.00540) says of their example: "This set is not AD-regular". Nothing later.
-- Searches done (Dec 20-21, 2026):
+- Searches done (Dec 20, 2026):
   - OpenAlex citing works: Jaye–Nazarov IMRN 2018: 16 (scanned).
   - OpenAlex title/abstract, all years: "self-similar"+"singular integral": 35; "self-similar sets"+"singular integrals": 2; "self similar"+"Huovinen": 0; "homogeneous kernels"+"self similar": 6.
   - arXiv search "Huovinen": 84 (2 relevant, both known).
@@ -386,7 +386,7 @@ N060: NO CHANGE - there is no classification of reflectionless measures for s �
   - arXiv:1409.8556: 200, Jaye, Nazarov.
   - Crossref DOI 10.1007/s11854-018-0047-6: 200.
 - Most recent confirmation of openness: Jaye–Nazarov, J. Anal. Math. 2018: "The full characterization of them is still unknown, though partial progress has been made by Tolsa and Verdera [TV06], and Melnikov, Poltoratski, and Volberg [MPoV08]." No later statement.
-- Searches done (Dec 20-21, 2026):
+- Searches done (Dec 20, 2026):
   - OpenAlex citing works (scanned): Tolsa–Verdera 2006: 13; Melnikov–Poltoratski–Volberg 2008: 15; Jaye–Nazarov 2018: 12.
   - OpenAlex title/abstract, from 2026-06-01: "Cauchy transform"+"measure"+"vanish": 4 (unrelated); "principal value"+"Cauchy transform": 1 (unrelated).
   - arXiv search "Cauchy transform principal value vanishes measure": 0.
@@ -405,7 +405,7 @@ N060: NO CHANGE - there is no classification of reflectionless measures for s �
   - Section 10 of Jaye–Nazarov 2019 contains only Lemma 10.1, Proposition 10.2 (finite energy ⇒ μ = 0) and Remark 10.3. It has no power-type lower bound for μ(B(0,R)).
   - No such bound, with any exponent, appears in Chen–Liu–Liu 2026, in the 16 works citing Jaye–Nazarov 2019, or in the 14 citing Jaye–Nazarov–Reguera–Tolsa 2020.
 - Most recent confirmation of openness: the source, Jaye–Nazarov 2019, §10: "The growth of a reflectionless measure at infinity is something we do not yet understand particularly well." No later statement.
-- Searches done (Dec 20-21, 2026):
+- Searches done (Dec 20, 2026):
   - OpenAlex citing works (scanned): Jaye–Nazarov 2019: 16; Jaye–Nazarov–Reguera–Tolsa 2020: 14.
   - OpenAlex title/abstract "reflectionless", from 2026-06-01: 165.
   - arXiv search "reflectionless Riesz": 4.
@@ -421,7 +421,7 @@ N060: NO CHANGE - there is no classification of reflectionless measures for s �
   - arXiv:1612.04754: 200, Jaye, Nazarov, Tolsa.
   - Crossref DOI 10.1016/j.aim.2018.09.025: 200.
 - Most recent confirmation of openness: the source, Jaye–Nazarov 2016. No later statement found.
-- Searches done (Dec 20-21, 2026):
+- Searches done (Dec 20, 2026):
   - OpenAlex citing works: Jaye–Nazarov 2016: 1; Jaye–Nazarov–Tolsa 2018: 10.
   - arXiv search: "square function odd kernels Wolff energy": 0; "Wolff energy Riesz": 4.
   - Web search "Jaye Nazarov Tolsa square function all smooth odd kernels direct proof": the source papers only.
@@ -434,7 +434,7 @@ N060: NO CHANGE - there is no classification of reflectionless measures for s �
   - arXiv:1612.04754: 200, Jaye, Nazarov, Tolsa.
   - Crossref DOI 10.1016/j.aim.2018.09.025: 200, Adv. Math. 2018.
 - Most recent confirmation of openness: the source, Jaye–Nazarov–Tolsa 2018: "Proving that (iii) implies (ii) or (ii) implies (i) without going through (iv) appears to be non-trivial. (At least we do not know how to do that.)"
-- Searches done (Dec 20-21, 2026):
+- Searches done (Dec 20, 2026):
   - OpenAlex citing works: Jaye–Nazarov–Tolsa 2018: 10 (scanned).
   - arXiv search "square function odd kernels Wolff energy": 0.
   - Web search on a direct proof via the square function: the source only.
@@ -457,7 +457,7 @@ N060: NO CHANGE - there is no classification of reflectionless measures for s �
   - the reduction of product measures m_{d−1} ⊗ ν to one-dimensional k-reflectionless measures;
   - the negative answer to "only the listed examples".
 - Most recent confirmation of openness: the source, Jaye–Nazarov–Reguera–Tolsa 2020, §5: "If one could provide a full description of the reflectionless measures associated to the s-Riesz transform, then it is likely that a much more straightforward p[roof …]". No later statement.
-- Searches done (Dec 20-21, 2026):
+- Searches done (Dec 20, 2026):
   - OpenAlex citing works: Jaye–Nazarov–Reguera–Tolsa 2020: 14 (scanned).
   - OpenAlex title/abstract "reflectionless", from 2026-06-01: 165.
   - arXiv search "reflectionless Riesz": 4.

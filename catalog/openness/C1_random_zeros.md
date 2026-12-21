@@ -435,7 +435,7 @@ Also used:
 
 ### P090-Q1: Range of Gaussian Taylor series in the critical regime (Question 1.4)
 - Statement: If $a_k$ "decays regularly" with $\sum|a_k|^2<\infty$ and $\sum|a_k|/\sqrt k=\infty$, is $F(\mathbb D)=\mathbb C$ a.s. for $F=\sum\xi_ka_kz^k$ with i.i.d. standard complex Gaussian $\xi_k$?
-- Status: UNCLEAR. The claimed solution is in an unrefereed preprint, and "decaying regularly" is vague.
+- Status: SOLVED (preprint), reading "decaying regularly" as critical-regular (Nishry–Paquette, arXiv:2403.19380, Definition 1.3, Theorem 1.4, Remark 1.5). Re-check of 2026-12-20: two independent checks (`catalog/recheck/C.md`, `catalog/recheck/second_check_N079.md`) confirmed the match, including the endpoint β = 1/2; the preprint is by established researchers (Nishry co-authored the source), was presented in 2024 talks and is undisputed. Earlier status: UNCLEAR (unrefereed preprint; "decaying regularly" undefined). Regular-looking sequences outside the critical-regular class remain uncovered.
 - Evidence:
   - Nishry–Paquette, "The image of random analytic functions: coverage of the complex plane via branching processes", arXiv:2403.19380 (v2). Still a preprint: no journal version found; OpenAlex lists it as arXiv only, with 0 citers.
   - Thm 1.4: every unbounded critical-regular GAF ($a_n=n^{-1/2}(\log(n+1))^{-\beta}\omega(\log(n+1))$, $\beta\in[\frac12,1]$, $\omega$ slowly varying) satisfies $F(\mathbb D)=\mathbb C$ a.s.

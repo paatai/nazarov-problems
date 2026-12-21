@@ -5,7 +5,7 @@ OpenAlex full-text search, arXiv search, web search, MathOverflow, surveys) up t
 SOLVED (with citation), PARTIALLY SOLVED (what remains), STILL OPEN (searches done + most recent confirmation), UNCLEAR.
 Compiled by `scripts/build_open_status.py` from `catalog/openness/*.md`.
 
-Counts: STILL OPEN: 113, PARTIALLY SOLVED: 46, UNCLEAR: 48, SOLVED: 49 (total 256).
+Counts: STILL OPEN: 112, PARTIALLY SOLVED: 45, UNCLEAR: 49, SOLVED: 50 (total 256).
 
 The column "Our progress" is not a literature verdict: it lists our verified attacks (hostile audit and blind reconstruction,
 recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 114 catalogued problems have one. Details are in the problem sheets.
@@ -99,7 +99,6 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 114 catalogu
 | P120-Q4 | Is the two-point Bellman condition necessary for gradient inequalities on the cube? | STILL OPEN | N209: answered |
 | P121-Q1 | Exponentially many maximal self-avoiding paths (non-directed case) | STILL OPEN | N210: partial |
 | P121-Q2 | Countable value sets and unbounded weights | STILL OPEN | N211: answered |
-| P125-Q2 | Heat smoothing conjecture (Mendel–Naor), real-valued case | STILL OPEN | N213: partial |
 | P126-Q1 | Sharpness of the chemotactic half-time bound $\tau_C\lesssim L^2/\gamma+\log\gamma$ | STILL OPEN | N178: answered (disproved) |
 | P126-Q2 | $\gamma$-free $L^1\to L^\infty$ bound for the Fokker–Planck flow with the flat-top logarithmic potential | STILL OPEN | N179: answered (disproved) |
 | P127-Q1 | Order of growth of $\operatorname{Var}N(f_n)$ (Bogomolny–Schmit: $n^{2\pm\epsilon}$) | STILL OPEN | N096: partial |
@@ -152,7 +151,6 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 114 catalogu
 | P061-Q4 | Is the Cayley graph of ℤ the only Cayley graph without an FIID perfect matching? | PARTIALLY SOLVED | — |
 | P062-Q1 | Radial L^p multiplier characterization for all d ≥ 2, 1 < p < 2d/(d+1) | PARTIALLY SOLVED | — |
 | P065-Q1 | Cone Bochner–Riesz conjecture (a) and its weak-type endpoint (b) | PARTIALLY SOLVED | — |
-| P066-Q3 | Extended Permanence Conjecture (endotactic κ-variable mass-action / power-law systems) | PARTIALLY SOLVED | — |
 | P067-Q6 | Exact constants in the Jancovici–Lebowitz–Manificat law | PARTIALLY SOLVED | N076: partial |
 | P068-Q1 | / P076-Q1: fixed and periodic points of the intersection body operator (Lutwak; FNRZ) | PARTIALLY SOLVED | N107: answered |
 | P085-Q1 | Hofmann's local Tb problem without buffering, super-duality range | PARTIALLY SOLVED | — |
@@ -204,19 +202,20 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 114 catalogu
 | P062-Q2 | Sogge's local smoothing conjecture | UNCLEAR | — |
 | P066-Q1 | Persistence Conjecture (weakly reversible mass-action systems are persistent) | UNCLEAR | — |
 | P066-Q2 | Extended Persistence Conjecture (endotactic κ-variable systems) | UNCLEAR | — |
+| P066-Q3 | Extended Permanence Conjecture (endotactic κ-variable mass-action / power-law systems) | UNCLEAR | — |
 | P066-Q4 | Global Attractor Conjecture (Horn 1974) | UNCLEAR | — |
 | P067-Q19 | Nodal components of high-energy eigenfunctions on a perturbed sphere | UNCLEAR | — |
 | P077-Q3 | how can one bump general (non-absolutely-continuous) measures? | UNCLEAR | — |
 | P082-Q1 | / P110-Q1: David–Semmes problem in codimension > 1 (AD-regular case) | UNCLEAR | — |
 | P087-Q1 | the one-sided (separated) bump conjecture | UNCLEAR | — |
 | P087-Q2 | can the ε-integrability restriction in Theorem 3.1 be removed? | UNCLEAR | — |
-| P090-Q1 | Range of Gaussian Taylor series in the critical regime (Question 1.4) | UNCLEAR | — |
 | P103-Q1 | what information is lost when Calderón–Zygmund operators are replaced by sparse operators? | UNCLEAR | — |
 | P110-Q3 | Direct proof of the implications between square-function and SIO boundedness | UNCLEAR | — |
 | P114-Q3 | does scalar sparse domination imply convex body domination? | UNCLEAR | N032: partial |
 | P120-Q1 | Sharp L¹ Poincaré constant √(2/π) on the Hamming cube | UNCLEAR | — |
 | P124-Q1 | A uniform upper bound for the extremal solution of the Gelfand problem with strong advection, for general nonlinearities | UNCLEAR | — |
 | P125-Q1 | Weissler's conjecture on the Hamming cube (complex hypercontractivity, p < q) | UNCLEAR | — |
+| P125-Q2 | Heat smoothing conjecture (Mendel–Naor), real-valued case | UNCLEAR | N213: partial |
 | P128-Q1 | Landis' conjecture (sharp exponential form) for real potentials in the plane | UNCLEAR | — |
 | P128-Q2 | Landis' conjecture for real potentials in dimensions $n\ge3$ | UNCLEAR | — |
 | P140-Q1 | the Blaschke–Lebesgue problem in dimensions n ≥ 3 | UNCLEAR | — |
@@ -259,6 +258,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 114 catalogu
 | P069-Q3 | A direct proof that \(A_2\) implies Helson–Szegő | SOLVED | — |
 | P071-Q2 | Unbounded growth of a high Sobolev norm for SQG | SOLVED | — |
 | P083-Q2 | Power-type instead of logarithmic dependence on the number of large-density scales | SOLVED | — |
+| P090-Q1 | Range of Gaussian Taylor series in the critical regime (Question 1.4) | SOLVED | — |
 | P099-Q1 | / P109-Q1: is \([w]_{A_1}\log[w]_{A_1}\) sharp for the weighted weak-type norm (Hilbert transform; dyadic martingale transforms)? | SOLVED | — |
 | P102-Q1 | Haagerup-tensor triple operator integrals, $\mathbf S_p\times\mathbf S_q\to\mathbf S_r$ when $\frac1p+\frac1q>\frac12$ | SOLVED | — |
 | P102-Q2 | Hilbert–Schmidt Lipschitz estimate for Lipschitz functions of noncommuting pairs | SOLVED | — |
@@ -2136,7 +2136,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 114 catalogu
 ### P046-Q2 / P071-Q1: Finite-time blow-up for inviscid SQG from smooth data
 - Statement: Is there smooth initial data (periodic, or compactly supported with finite energy) for $\theta_t+u\cdot\nabla\theta=0$, $u=\nabla^\perp(-\Delta)^{-1/2}\theta$, whose solution develops a singularity in finite time?
 - Status: UNCLEAR (re-check of 2026-12-20; was STILL OPEN)
-- Claimed solution: L. Silvestre, "Formation of singularities for the surface quasi-geostrophic equation", preliminary version, December 2026, https://math.uchicago.edu/~luis/sqg.pdf (also Hexagon 2612.02082v1, 14 Dec 2026). Theorem 1.1: a C^∞ zero-average datum on 𝕋² whose smooth solution has finite maximal time of existence. Front page: "This article was produced using AI"; §1.3: "I have no intention to submit this paper for publication to a peer-reviewed journal." The Hexagon record says "Primarily AI-generated text", human understanding "some parts". Unrefereed; no independent check found as of 21 Dec 2026. Found by literature re-check batch G (`catalog/recheck/G.md`); PDF and record checked by the coordinator.
+- Claimed solution: L. Silvestre, "Formation of singularities for the surface quasi-geostrophic equation", preliminary version, December 2026, https://math.uchicago.edu/~luis/sqg.pdf (also Hexagon 2612.02082v1, 14 Dec 2026). Theorem 1.1: a C^∞ zero-average datum on 𝕋² whose smooth solution has finite maximal time of existence. Front page: "This article was produced using AI"; §1.3: "I have no intention to submit this paper for publication to a peer-reviewed journal." The Hexagon record says "Primarily AI-generated text", human understanding "some parts". Unrefereed; no independent check found as of 20 Dec 2026. Found by literature re-check batch G (`catalog/recheck/G.md`); PDF and record checked by the coordinator.
 - Evidence: No proof of blow-up and no proof of global regularity exists. All 2016–2026 blow-up results concern modified models: patches, half-plane gSQG at other parameters, forced equations, or 1D reductions. They are listed below.
 - Most recent confirmation of openness:
   - Chen–Miao–Xie, arXiv:2610.12011 (Oct 2026): "It remains open whether solutions of the inviscid SQG equation with smooth initial data can become singular in finite time."
@@ -2918,7 +2918,8 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 114 catalogu
 
 ### P066-Q3: Extended Permanence Conjecture (endotactic κ-variable mass-action / power-law systems)
 - Statement: In the setting of P066-Q2, is there for every stoichiometric compatibility class Σ an ε > 0 such that every trajectory starting in Σ ∩ ℝ^d_{>0} eventually satisfies ε < c_i(t) < 1/ε for all i? The same is asked for power-law systems with real exponents.
-- Status: PARTIALLY SOLVED (subclasses, as in P066-Q2).
+- Status: UNCLEAR (re-check of 2026-12-20; was PARTIALLY SOLVED: subclasses, as in P066-Q2).
+- Re-check of 2026-12-20 (`catalog/recheck/H2.md`): the full statement (endotactic networks with arbitrary real complexes and measurable rates bounded above and away from 0, which covers the κ-variable and power-law versions) is claimed by M. Mislan (Zenodo DOI 10.5281/zenodo.23442568, Oct 2026; Hexagon 2610.00321v1, labelled primarily AI-generated; a Lean 4 formalization registered on 9 Oct 2026 in a public registry of machine-checked proofs) and, in a constructive quantitative form, by T. Correia (Zenodo DOI 10.5281/zenodo.25154258, 13 Dec 2026, AI-assisted, "Independent human specialist peer review remains pending"). Related: K. Hu (Zenodo DOI 10.5281/zenodo.25106402, 12 Dec 2026), persistence of bounded trajectories only. None is refereed; the refereed partial results below stand.
 - Evidence:
   - Craciun–Nazarov–Pantea (2013): d = 2, including power-law systems.
   - Gopalkrishnan–Miller–Shiu (2014): strongly endotactic, all d.
@@ -3488,7 +3489,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 114 catalogu
 
 ### P090-Q1: Range of Gaussian Taylor series in the critical regime (Question 1.4)
 - Statement: If $a_k$ "decays regularly" with $\sum|a_k|^2<\infty$ and $\sum|a_k|/\sqrt k=\infty$, is $F(\mathbb D)=\mathbb C$ a.s. for $F=\sum\xi_ka_kz^k$ with i.i.d. standard complex Gaussian $\xi_k$?
-- Status: UNCLEAR. The claimed solution is in an unrefereed preprint, and "decaying regularly" is vague.
+- Status: SOLVED (preprint), reading "decaying regularly" as critical-regular (Nishry–Paquette, arXiv:2403.19380, Definition 1.3, Theorem 1.4, Remark 1.5). Re-check of 2026-12-20: two independent checks (`catalog/recheck/C.md`, `catalog/recheck/second_check_N079.md`) confirmed the match, including the endpoint β = 1/2; the preprint is by established researchers (Nishry co-authored the source), was presented in 2024 talks and is undisputed. Earlier status: UNCLEAR (unrefereed preprint; "decaying regularly" undefined). Regular-looking sequences outside the critical-regular class remain uncovered.
 - Evidence:
   - Nishry–Paquette, "The image of random analytic functions: coverage of the complex plane via branching processes", arXiv:2403.19380 (v2). Still a preprint: no journal version found; OpenAlex lists it as arXiv only, with 0 citers.
   - Thm 1.4: every unbounded critical-regular GAF ($a_n=n^{-1/2}(\log(n+1))^{-\beta}\omega(\log(n+1))$, $\beta\in[\frac12,1]$, $\omega$ slowly varying) satisfies $F(\mathbb D)=\mathbb C$ a.s.
@@ -4182,7 +4183,8 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 114 catalogu
 
 ### P125-Q2: Heat smoothing conjecture (Mendel–Naor), real-valued case
 - Statement: For each p ∈ (1,∞), are there c, C > 0 such that ‖e^{−tΔ}f‖_p ≤ C e^{−cdt}‖f‖_p for all t ≥ 0, all n ≥ d and all real f on {−1,1}^n with Walsh spectrum in {|S| ≥ d}?
-- Status: STILL OPEN (only weaker versions are known).
+- Status: UNCLEAR (re-check of 2026-12-20; was STILL OPEN: only weaker versions are known).
+- Re-check of 2026-12-20 (`catalog/recheck/H2.md`): S. Heilman, P. Ivanisvili, "Markov–Bernstein inequalities and heat smoothing below L²" (note of 18 Nov 2026; its abstract states that the proofs were produced by AI; no arXiv version or DOI) claims failure for 1 < p < 2 in Gauss space and on the cube. A Hexagon preprint, 2612.03357v2 (17 Dec 2026; primarily AI-generated, no part checked by a human; machine-checked formalization), claims ‖e^{−tΔ}f‖_p ≤ e^{−λt}‖f‖_p with λ = (p−1)d/(256p²L(d)²), L(d) = 1 + ⌊log₂ d⌋, for 2 ≤ p < ∞. Both are unrefereed, so the problem is UNCLEAR and is not attacked further.
 - Evidence:
   - K. Domelevo, P. Durcik, V. Fragkiadaki, O. Klein, D. Oliveira e Silva, L. Slavíková, B. Wróbel, "Dimension-free estimates for low degree functions on the Hamming cube", Studia Math. (2025), arXiv:2401.07699v2, Proposition 1.8.
     - ‖e^{−tΔ}f‖_p ≤ exp(−c(p,ε)td)‖f‖_2^{1−θ}‖f‖_{p_ε}^θ; in particular ‖e^{−tΔ}f‖_p ≤ e^{−ctd}‖f‖_{p+ε} for p ≥ 2.

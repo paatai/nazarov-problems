@@ -1,6 +1,6 @@
 # Second check: N044 (P069-Q3), a direct proof that A_2 implies Helson–Szegő
 
-Independent second check of the proposed change UNCLEAR → SOLVED (preprint). Done Dec 21, 2026 (03:48–04:20 UTC), read-only; the preprint, its TeX source and all test scripts were kept in `/tmp` only.
+Independent second check of the proposed change UNCLEAR → SOLVED (preprint). Done Dec 20, 2026 (19:48–20:20 PT), read-only; the preprint, its TeX source and all test scripts were kept in `/tmp` only.
 
 ## Verdict: CONFIRMED SOLVED (preprint)
 
@@ -14,7 +14,7 @@ Five-line summary:
 2. The proof is direct. Its key estimate |∫ f log w| ≤ M‖f‖₁ + (π/2+η)‖Hf‖₁ comes from an explicit superharmonic function, built by gluing harmonic pieces in the style of Pichorides and Essén. Reverse Hölder then gives a coefficient α < π/2, and Hahn–Banach gives ‖v‖∞ ≤ α < π/2 (a strict inequality).
 3. The proof is not constructive, because of the Hahn–Banach step. All bounds are explicit in [w]_{A2}, and π/2 − α ≍ 1/[w]_{A2} is optimal.
 4. The paper works on the circle T. Its transfer to ℝ (Cayley map, Poisson form of A2, H on L^∞(ℝ) modulo constants) takes three sentences in §1.1, but it is routine, and the argument is written out in §2.9 below.
-5. The authors are humans with refereed records in this field. There is no AI-assistance disclosure and no citing, commenting or disputing work, and as of Dec 21, 2026 there is no v2 or journal version.
+5. The authors are humans with refereed records in this field. There is no AI-assistance disclosure and no citing, commenting or disputing work, and as of Dec 20, 2026 there is no v2 or journal version.
 
 ## 1. The claim checked
 
@@ -162,7 +162,7 @@ Sources: OpenAlex author records, Crossref and DataCite DOI records, and univers
 Assessment: three identifiable human mathematicians. They are early-career (PhDs 2020–21) and have refereed publications in weighted and two-weight harmonic analysis, which is exactly the area of the problem. They are not anonymous; they are not senior. I take this to satisfy "established human researchers" in the sense of the policy (identifiable researchers with a refereed track record in the field). The coordinator should decide whether a stricter reading, such as senior researchers only, was intended.
 
 ### 3.3 Citations, comments, disputes
-None were found as of Dec 21, 2026:
+None were found as of Dec 20, 2026:
 - OpenAlex work W7223708930 has cited-by count 0, and the `cites:` filter returns 0 works.
 - A second public citation-graph index also lists 0 citing papers.
 - OpenAlex full-text search for "2610.32922" returns 0 works.
@@ -183,7 +183,7 @@ Only v1 exists (23 Oct 2026; the abs page for v2 returns 404). There is no journ
 - Suggested note for the sheet: "Direct but not constructive. u and v are obtained by the Hahn–Banach theorem from the estimate |∫ f log w| ≤ M‖f‖₁ + (π/2+η)‖Hf‖₁ (Prop. 2.8), which is proved with an explicit superharmonic function. The bounds are explicit in Q_w: ‖v‖∞ ≤ α(Q_w) < π/2 with π/2 − α ≍ 1/Q_w. The paper works on the circle; the line case follows by the Cayley transform (routine, sketched in §1.1 of the paper). The 'ideally constructive' refinement (explicit u, v) is not addressed."
 - `catalog/papers/P069.md` and `catalog/openness/B_riesz.md` paraphrase the question as "direct, constructive". The verbatim source asks only for a direct proof, and the sheet says only "ideally constructive". Keeping a constructive version as a separate open item would be a reclassification decision, not a literature finding.
 
-## 5. Searches done (Dec 21, 2026)
+## 5. Searches done (Dec 20, 2026)
 | Query | Tool | Hits |
 |---|---|--:|
 | `id_list=2610.32922` | arXiv API | 1 (v1 only) |
@@ -206,7 +206,7 @@ Only v1 exists (23 Oct 2026; the abs page for v2 returns 404). There is no journ
 | direct proof A2 ⇒ HS ‖v‖ < π/2 (aimed at MathOverflow) | web search | 5 (preprint; NTV; Pérez–Treil–Volberg; no Q&A thread) |
 | one query per author (name + institution) | web search | identity and position pages found |
 
-## 6. Links (HTTP status on Dec 21, 2026; titles and authors checked against each page or record)
+## 6. Links (HTTP status on Dec 20, 2026; titles and authors checked against each page or record)
 - https://arxiv.org/abs/2610.32922: 200. Title "A direct proof of the equivalence of the A2 and the Helson--Szego conditions"; authors Christos Grigoriadis, Michail Paparizos, Georgios Psaromiligkos; v1 23 Oct 2026; comments "15 pages, no figures"; math.CA, math.AP; MSC 42A50.
 - https://arxiv.org/abs/2610.32922v1: 200. https://arxiv.org/abs/2610.32922v2: 404 (no v2).
 - https://arxiv.org/pdf/2610.32922: 200 (15 pages).

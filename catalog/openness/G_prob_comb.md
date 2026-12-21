@@ -7,9 +7,9 @@
   - claims made only in AI-generated or AI-assisted unrefereed preprints, or supported only by machine-checked formalizations, are UNCLEAR ("claimed solved by …") and are not attacked.
 - Status counts (35 IDs):
   - SOLVED: 5 (P016-Q1, P058-Q5, P061-Q3, P061-Q6, P120-Q3). P120-Q3 rests on an unrefereed, computer-assisted Feb 2026 preprint by established researchers.
-  - PARTIALLY SOLVED: 12 (P047-Q1, P058-Q1, P058-Q2, P058-Q3, P061-Q1, P061-Q4, P066-Q3, P112-Q1, P120-Q2, P131-Q1, P131-Q3, P142-Q2).
-  - STILL OPEN: 10 (P054-Q1, P058-Q4, P117-Q1, P117-Q2, P120-Q4, P121-Q1, P121-Q2, P125-Q2, P131-Q2, P142-Q1).
-  - UNCLEAR: 8 (P047-Q2, P061-Q2, P061-Q5, P066-Q1, P066-Q2, P066-Q4, P120-Q1, P125-Q1). All are claimed solved in unrefereed 2026 work. P047-Q2, P061-Q5 and P066-Q2 moved from PARTIALLY SOLVED in the re-check of 2026-12-20.
+  - PARTIALLY SOLVED: 11 (P047-Q1, P058-Q1, P058-Q2, P058-Q3, P061-Q1, P061-Q4, P112-Q1, P120-Q2, P131-Q1, P131-Q3, P142-Q2).
+  - STILL OPEN: 9 (P054-Q1, P058-Q4, P117-Q1, P117-Q2, P120-Q4, P121-Q1, P121-Q2, P131-Q2, P142-Q1).
+  - UNCLEAR: 10 (P047-Q2, P061-Q2, P061-Q5, P066-Q1, P066-Q2, P066-Q3, P066-Q4, P120-Q1, P125-Q1, P125-Q2). All are claimed solved, wholly or in part, in unrefereed 2026 work. P047-Q2, P061-Q5, P066-Q2 and P066-Q3 moved from PARTIALLY SOLVED, and P125-Q2 from STILL OPEN, in the re-check of 2026-12-20.
 - Borderline case P066-Q4 (global attractor conjecture): the claimed proof is a human preprint by an established researcher (G. Craciun, v3 of Sep 2026) and nobody disputes it. I kept it UNCLEAR because the most recent expert statement (Feliu, Oct 2026) says it still awaits validation. The persistence claim of P066-Q1, which would also imply it, is AI-generated. Reclassify as SOLVED (preprint) if the policy is meant literally; it is not a target either way.
 - Note on P142-Q1: it is open in the literature, but an elementary star-graph argument (sketched in its block, with simulations) appears to answer the literal question negatively.
 
@@ -326,7 +326,8 @@
 
 ### P066-Q3: Extended Permanence Conjecture (endotactic κ-variable mass-action / power-law systems)
 - Statement: In the setting of P066-Q2, is there for every stoichiometric compatibility class Σ an ε > 0 such that every trajectory starting in Σ ∩ ℝ^d_{>0} eventually satisfies ε < c_i(t) < 1/ε for all i? The same is asked for power-law systems with real exponents.
-- Status: PARTIALLY SOLVED (subclasses, as in P066-Q2).
+- Status: UNCLEAR (re-check of 2026-12-20; was PARTIALLY SOLVED: subclasses, as in P066-Q2).
+- Re-check of 2026-12-20 (`catalog/recheck/H2.md`): the full statement (endotactic networks with arbitrary real complexes and measurable rates bounded above and away from 0, which covers the κ-variable and power-law versions) is claimed by M. Mislan (Zenodo DOI 10.5281/zenodo.23442568, Oct 2026; Hexagon 2610.00321v1, labelled primarily AI-generated; a Lean 4 formalization registered on 9 Oct 2026 in a public registry of machine-checked proofs) and, in a constructive quantitative form, by T. Correia (Zenodo DOI 10.5281/zenodo.25154258, 13 Dec 2026, AI-assisted, "Independent human specialist peer review remains pending"). Related: K. Hu (Zenodo DOI 10.5281/zenodo.25106402, 12 Dec 2026), persistence of bounded trajectories only. None is refereed; the refereed partial results below stand.
 - Evidence:
   - Craciun–Nazarov–Pantea (2013): d = 2, including power-law systems.
   - Gopalkrishnan–Miller–Shiu (2014): strongly endotactic, all d.
@@ -511,7 +512,8 @@
 
 ### P125-Q2: Heat smoothing conjecture (Mendel–Naor), real-valued case
 - Statement: For each p ∈ (1,∞), are there c, C > 0 such that ‖e^{−tΔ}f‖_p ≤ C e^{−cdt}‖f‖_p for all t ≥ 0, all n ≥ d and all real f on {−1,1}^n with Walsh spectrum in {|S| ≥ d}?
-- Status: STILL OPEN (only weaker versions are known).
+- Status: UNCLEAR (re-check of 2026-12-20; was STILL OPEN: only weaker versions are known).
+- Re-check of 2026-12-20 (`catalog/recheck/H2.md`): S. Heilman, P. Ivanisvili, "Markov–Bernstein inequalities and heat smoothing below L²" (note of 18 Nov 2026; its abstract states that the proofs were produced by AI; no arXiv version or DOI) claims failure for 1 < p < 2 in Gauss space and on the cube. A Hexagon preprint, 2612.03357v2 (17 Dec 2026; primarily AI-generated, no part checked by a human; machine-checked formalization), claims ‖e^{−tΔ}f‖_p ≤ e^{−λt}‖f‖_p with λ = (p−1)d/(256p²L(d)²), L(d) = 1 + ⌊log₂ d⌋, for 2 ≤ p < ∞. Both are unrefereed, so the problem is UNCLEAR and is not attacked further.
 - Evidence:
   - K. Domelevo, P. Durcik, V. Fragkiadaki, O. Klein, D. Oliveira e Silva, L. Slavíková, B. Wróbel, "Dimension-free estimates for low degree functions on the Hamming cube", Studia Math. (2025), arXiv:2401.07699v2, Proposition 1.8.
     - ‖e^{−tΔ}f‖_p ≤ exp(−c(p,ε)td)‖f‖_2^{1−θ}‖f‖_{p_ε}^θ; in particular ‖e^{−tΔ}f‖_p ≤ e^{−ctd}‖f‖_{p+ε} for p ≥ 2.

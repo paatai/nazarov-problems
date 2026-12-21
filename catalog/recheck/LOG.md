@@ -1,4 +1,4 @@
-# Literature re-check log (continuation run, Dec 20-21, 2026)
+# Literature re-check log (continuation run from Dec 20, 2026)
 
 Resume point for the literature part of the continuation run. Instructions and batch lists: `catalog/recheck/INSTRUCTIONS.md`.
 Each batch report is saved verbatim as `catalog/recheck/<batch>.md` when it arrives. A proposed SOLVED verdict changes
@@ -16,7 +16,7 @@ problem as stated; the outcome of that check is recorded below. Times are Pacifi
 | F | Uncertainty principles, exponential sums | 18 | bc-a717dea2-7b53-59b5-81b0-9fe9dc2d752b | done by 20:15 → `F.md`: no status change, nothing CLAIMED; credit corrections N125 (Tijdeman 1971; Voorhoeve via van der Poorten), N141 (Lust-Piquard 1997), N131 (Gan–Yang quote is v1 only) |
 | G | Approximation theory; operators and PDE | 20 | bc-596916fd-a88a-5c37-90dd-f2ae85b0bf0e | done 20:08 → `G.md`: 3 CLAIMED (N153, N158 unchanged; N169 newly found), 17 NO CHANGE |
 | H1 | Probability and combinatorics (part 1) | 12 | bc-b118d386-9ded-5ef5-b487-b2a496a441ae | done by 20:15 → `H1.md`: N189, N190 → PARTIALLY SOLVED (Shmerkin 2014); N197, N200 → UNCLEAR; new partial results N188 (Shmerkin–Usuki 2026); CLAIMED unchanged N186, N194, N199; NO CHANGE N187, N191, N193, N196 |
-| H2 | Probability, combinatorics, Hamming cube (part 2) | 12 | bc-22147e24-5af9-5962-b39e-46c80572d694 | launched 19:20 |
+| H2 | Probability, combinatorics, Hamming cube (part 2) | 12 | bc-22147e24-5af9-5962-b39e-46c80572d694 | done by 20:30 → `H2.md`: N201 PARTIALLY SOLVED → UNCLEAR and N213 STILL OPEN → UNCLEAR (AI-generated or AI-assisted claims); CLAIMED unchanged N202 (new claims), N206, N212 (a second claimed proof); NO CHANGE N203, N205, N207, N210, N214, N215, N218; corrections N205 (sheet glitch), N215 (an AI-generated preprint) |
 
 ## Second checks of proposed SOLVED verdicts
 - N044 (batch B: SOLVED (preprint), Grigoriadis–Paparizos–Psaromiligkos, arXiv:2610.32922, direct proof A₂ ⇒ Helson–Szegő):
@@ -25,7 +25,12 @@ problem as stated; the outcome of that check is recorded below. Times are Pacifi
   weighted norm inequality for H), quantitative, not constructive (Hahn–Banach); circle-to-line transfer routine; authors are harmonic
   analysts with refereed work in the area; no disclosure of automated tools; only v1, no citing work or dispute. Applied 20:28.
 - N079 (batch C: SOLVED (preprint), Nishry–Paquette, arXiv:2403.19380, Thm 1.4: F(𝔻) = ℂ a.s. for every unbounded critical-regular GAF):
-  second check commissioned 20:00 (bc-61a27149, `second_check_N079.md`). Status unchanged (UNCLEAR) until it reports.
+  second check commissioned 20:00 (bc-61a27149, `second_check_N079.md`). Reported by 20:35: CONFIRMED SOLVED (preprint). Theorem 1.4
+  covers the whole critical-regular class, both endpoints β = 1/2 and β = 1 included (at β = 1/2 Lemma 4.6 and two displayed
+  asymptotics are stated only for β > 1/2, but the route the proof takes there does not use them); for this class (1.1) is exactly
+  Remark 1.5 and implies unboundedness; established authors (Nishry co-authored the source), talks in May and Oct 2024, no dispute,
+  no journal version, no citing work. Caveat: the source does not define "decaying regularly"; the sheet now states the
+  critical-regular reading and lists a regular-looking sequence outside the class as open. Applied 20:40.
 - N234 (batch C: new partial result): coordinator check 20:00. Zhang, arXiv:2607.10501v2, Theorem 1.1 read in the PDF (complex
   coefficients, arbitrary real frequencies, |g(1+δ)| ≲ k e^{4k√δ}‖g‖_{L²[−1,1]}); acknowledgments thank the SODA reviewers; AI assistance
   disclosed, author-verified. The interval case of the question follows by an affine map of the longer component of I∖[a,a+η] onto
@@ -80,6 +85,21 @@ problem as stated; the outcome of that check is recorded below. Times are Pacifi
   Theorem 1, Proposition 3.1, confirmed by the second check above. Sheet (status line, bullets), `problems.yaml` (solution_citation,
   solution_refs), `B_riesz.md` (P069-Q3 block, summary table).
 
+- N201: PARTIALLY SOLVED → UNCLEAR (by 20:35; disk stays red). Batch H2: a Lean formalization in a public registry of machine-checked
+  proofs (Mislan, registered 9 Oct 2026; AI-reviewed) with its primarily AI-generated Hexagon write-up 2610.00321v1, and an AI-assisted
+  Zenodo preprint (Correia, 13 Dec 2026, DOI 10.5281/zenodo.25154258), claim permanence of endotactic networks with measurable rates
+  bounded above and away from 0, in every dimension; Hu (Zenodo, 12 Dec 2026) claims the related persistence of bounded trajectories.
+  Same treatment as N200. Refereed partial results (d = 2; strongly endotactic; first order) kept. Sheet, `problems.yaml`,
+  `G_prob_comb.md` (P066-Q3).
+- N213: STILL OPEN → UNCLEAR (by 20:35; disk stays half: our verified partial results are unchanged and not anticipated). Batch H2:
+  the Heilman–Ivanisvili note of 18 Nov 2026, already listed on the sheet, states "The proofs in this paper were produced by AI." It
+  claims that the conjecture fails for 1 < p < 2. A primarily AI-generated Hexagon preprint (2612.03357v2, 17 Dec 2026, with a Lean
+  development) claims λ = (p−1)d/(256p²L(d)²) for p ≥ 2, i.e. linear up to log² d. Policy: UNCLEAR. The heat smoothing
+  constructor D (bc-fedb23c3; prob:L1 at p = 4) was told to stop and write up. Sheet, `problems.yaml`, `G_prob_comb.md` (P125-Q2).
+- N079: UNCLEAR → SOLVED (preprint) (20:40; disk turns yellow). Nishry–Paquette, arXiv:2403.19380v2, Definition 1.3, Theorem 1.4,
+  Remark 1.5, confirmed by the second check above, under the critical-regular reading of "decaying regularly". Sheet (status line,
+  precise restatement, bullets, bibliography), `problems.yaml` (solution_citation, solution_refs), `C1_random_zeros.md` (P090-Q1).
+
 ## Other sheet updates from the re-check (no status change)
 - N230: correction — Beeson's arXiv:2607.19572 (cited as [Bee3]) was withdrawn on 24 Sep 2026; the statement is now claimed in an
   unrefereed manuscript (Bonfioli, Zenodo 2026) with proof-assistant checks.
@@ -112,3 +132,15 @@ problem as stated; the outcome of that check is recorded below. Times are Pacifi
 - N131 (batch F): the Gan–Yang quote is in v1 of arXiv:2611.11361 only; the sheet and `E1_uncertainty.md` now say so and give v2's wording.
 - Rebuilt sheets with our proofs now carry "The proofs in this section were generated using Grok Bot using Grok Build." (N125, N131,
   N141); the two revised papers carry the same sentence in their acknowledgments.
+- N205 (batch H2): the sheet's openness quote had been cut by a misplaced insertion of our progress section (earlier run);
+  repaired: the full Durcik–Ivanisvili–Roos–Xie quote is restored, our progress sits in its own section, and the empty duplicate is gone.
+- N215 (batch H2): Shmalo's Zenodo preprint (4 Dec 2026, DOI 10.5281/zenodo.24847035) is labelled AI-generated (its declaration says AI
+  agents proposed the theorems and proofs and wrote the paper).
+- N212 (batch H2): a second claimed proof of the two-point inequality for every p ≤ q (D. Wu, arXiv:2612.29479, Theorem 1.2 with
+  Remark 1.3; AI tools acknowledged for parts of the proof). Status stays UNCLEAR.
+- N202 (batch H2): a formalization-only claim of the full Global Attractor Conjecture (Shah–Guo, Nov 2026, Lean 4; AI-written,
+  unrefereed, resting on an AI-generated persistence proof) and AI-assisted claims for special classes (Liu–Huang, Lv–Ni–Wang–He,
+  Wiuf, Fischetti) recorded. Status stays UNCLEAR.
+- Dates: report dates written in UTC (Dec 21) were changed to the Pacific date (Dec 20) in this log, the batch reports and the sheets.
+  All 33 sheets rebuilt in this run were rebuilt again in Pacific time so that their "Status as of" line shows December 20; the
+  Grok Build sentence was added to the rebuilt sheets with our proofs that lacked it (N031, N032, N047, N230, N234; also N205, N215).

@@ -1772,14 +1772,14 @@ problems:
   source: Nazarov–Nishry–Sodin, Log-integrability of Rademacher Fourier series, with applications to random analytic functions, Algebra i Analiz 25 (2013), no. 3, 147--184, arXiv:1301.0529
   source_short: Nazarov–Nishry–Sodin
   year: 2013
-  literature_status: UNCLEAR
-  solution_citation: ''
-  our_status: No progress yet.
+  literature_status: SOLVED
+  solution_citation: 'A. Nishry, E. Paquette, "The image of random analytic functions: coverage of the complex plane via branching processes", arXiv:2403.19380v2 (23 May 2024; v1 28 Mar 2024; preprint, unrefereed), Definition 1.3, Theorem 1.4, Remark 1.5: every unbounded critical-regular Gaussian analytic function satisfies F(D) = C almost surely. This answers Question 1.4 when "decaying regularly" is read as critical-regular (a_n = n^{-1/2}(log(n+1))^{-β}ω(log(n+1)), β ∈ [1/2,1], ω slowly varying); for this class the conditions (1.1) are those of Remark 1.5 and imply unboundedness. Confirmed by two independent checks of the project (2026-12-20).'
+  our_status: found already solved in the literature (Nishry–Paquette 2024 preprint, checked independently twice)
   openness_file: catalog/openness/C1_random_zeros.md
-  status_refs:
-  - label: A. Nishry, E. Paquette, unrefereed preprint (2024); claims a positive answer for critical-regular coefficients
+  solution_refs:
+  - label: 'A. Nishry, E. Paquette, The image of random analytic functions: coverage of the complex plane via branching processes, arXiv:2403.19380 (2024; preprint)'
     url: https://arxiv.org/abs/2403.19380
-    locator: Thm 1.4
+    locator: Definition 1.3, Theorem 1.4, Remark 1.5
 - id: N080
   slug: sharp-exponent-in-the-distributional-inequality
   title: Sharp exponent in the distributional inequality for Rademacher Fourier series
@@ -4579,7 +4579,7 @@ problems:
   source: Craciun–Nazarov–Pantea, Persistence and permanence of mass-action and power-law dynamical systems, SIAM Journal on Applied Mathematics 73, no. 1, 305-329 (2013), arXiv:1010.3050
   source_short: Craciun–Nazarov–Pantea
   year: 2010
-  literature_status: PARTIALLY SOLVED
+  literature_status: UNCLEAR
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/G_prob_comb.md
@@ -4590,6 +4590,10 @@ problems:
   - label: C. Xu, J. Math. Biol. 92 (2026); first-order endotactic networks
     url: https://doi.org/10.1007/s00285-026-02378-2
     locator: Thm 6.5 (arXiv:2409.01598v2 numbering)
+  - label: M. Mislan, Zenodo deposit and Hexagon preprint (Oct 2026), with a machine-checked formalization; primarily AI-generated, unrefereed; claims the full statement
+    url: https://doi.org/10.5281/zenodo.23442568
+  - label: T. Correia, Zenodo deposit (13 Dec 2026); AI-assisted, unrefereed; claims a constructive quantitative version
+    url: https://doi.org/10.5281/zenodo.25154258
 - id: N202
   slug: global-attractor-conjecture-horn-1974
   title: Global Attractor Conjecture (Horn 1974)
@@ -4856,10 +4860,15 @@ problems:
   source: Ivanisvili–Nazarov, On Weissler's conjecture on the Hamming cube I, IMRN. International Mathematics Research Notices 2022, no. 9, 6991-7020 (2022), arXiv:1907.11359
   source_short: Ivanisvili–Nazarov
   year: 2019
-  literature_status: STILL OPEN
+  literature_status: UNCLEAR
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (modest): the weak form ||Δf||_p ≥ c′d||f||_p and the semigroup form of the conjecture are equivalent (analytic semigroups; known in substance); for tail functions of level d ≥ θn the weak form, the constant-one form ||e^(−tΔ)f||_p ≤ e^(−cdt)||f||_p, the semigroup form and the dimension-dependent Bernstein inequality ||Δg||_p ≤ (1−c)n||g||_p on polynomials of degree at most (1−θ)n are equivalent (a Clarkson splitting inequality ||Δg||_p^r + ||(n−Δ)g||_p^r ≤ n^r||g||_p^r plus the reflection by the full parity character); near the top level the conjecture holds with the sharp rate (constant K_p^(n−d)) and with constant one for n − d ≤ (n/20)^(1/α_p), in every Banach space for n − d ≤ √(n/2); functions with narrow spectrum satisfy it in every Banach space with constant T_m(3); and for p = 6 exact rational arithmetic shows that the best constant in the weak form is at most 0.3673 (new as far as we can tell, elementary) Second pass: for p = 6, 10, 14, … (p/2 odd) and every real or complex polynomial g of degree at most k on the cube, Σ_i ||D_i g||_p^p ≤ (p/2) k ||g||_p^p; hence the dimension-dependent Bernstein inequality ||Δg||_p ≤ (1 − c) n ||g||_p holds for degrees at most εn, ε < 2/p (Problem prob:L1, and so the symmetric problem, at these p), and the conjecture holds on tail functions of level d ≥ θn for every θ > 1 − 2/p; the Bernstein inequality at an exponent q transfers to every odd multiple of q, so the range 1 < p ≤ 3 decides it for all p (new as far as we can tell). Literature: a November 2026 note (Heilman–Ivanisvili), not journal-refereed, claims that the conjecture fails for 1 < p < 2 (examples with d/n → 0)'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (modest): the weak form ||Δf||_p ≥ c′d||f||_p and the semigroup form of the conjecture are equivalent (analytic semigroups; known in substance); for tail functions of level d ≥ θn the weak form, the constant-one form ||e^(−tΔ)f||_p ≤ e^(−cdt)||f||_p, the semigroup form and the dimension-dependent Bernstein inequality ||Δg||_p ≤ (1−c)n||g||_p on polynomials of degree at most (1−θ)n are equivalent (a Clarkson splitting inequality ||Δg||_p^r + ||(n−Δ)g||_p^r ≤ n^r||g||_p^r plus the reflection by the full parity character); near the top level the conjecture holds with the sharp rate (constant K_p^(n−d)) and with constant one for n − d ≤ (n/20)^(1/α_p), in every Banach space for n − d ≤ √(n/2); functions with narrow spectrum satisfy it in every Banach space with constant T_m(3); and for p = 6 exact rational arithmetic shows that the best constant in the weak form is at most 0.3673 (new as far as we can tell, elementary) Second pass: for p = 6, 10, 14, … (p/2 odd) and every real or complex polynomial g of degree at most k on the cube, Σ_i ||D_i g||_p^p ≤ (p/2) k ||g||_p^p; hence the dimension-dependent Bernstein inequality ||Δg||_p ≤ (1 − c) n ||g||_p holds for degrees at most εn, ε < 2/p (Problem prob:L1, and so the symmetric problem, at these p), and the conjecture holds on tail functions of level d ≥ θn for every θ > 1 − 2/p; the Bernstein inequality at an exponent q transfers to every odd multiple of q, so the range 1 < p ≤ 3 decides it for all p (new as far as we can tell). Literature: a November 2026 note (Heilman–Ivanisvili) whose proofs were produced by AI claims that the conjecture fails for 1 < p < 2 (examples with d/n → 0), and a primarily AI-generated preprint (17 Dec 2026) claims smoothing at rate d/log² d for p ≥ 2; both unrefereed, so the problem is UNCLEAR and not attacked further'
   openness_file: catalog/openness/G_prob_comb.md
+  status_refs:
+  - label: S. Heilman, P. Ivanisvili, note of 18 Nov 2026 (proofs produced by AI; unrefereed); claims failure for 1 < p < 2
+    url: https://paatai.github.io/ai-proofs/markov-bernstein-heat-smoothing-below-L2/markov-bernstein-heat-smoothing-below-L2.pdf
+  - label: Hexagon preprint 2612.03357v2 (17 Dec 2026; primarily AI-generated, unrefereed); claims rate d/log² d for p ≥ 2
+    url: https://hexagonmath.org/2612.03357v2
   target: heat-smoothing-real
   progress: partial
   result: partial

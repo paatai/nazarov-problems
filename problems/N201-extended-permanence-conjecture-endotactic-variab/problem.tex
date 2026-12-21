@@ -24,7 +24,7 @@
 
 \noindent\textbf{Area:} Probability, combinatorics and the Hamming cube (topic: chemical reaction network theory; polynomial and power-law dynamical systems with time-dependent rates).\\
 \textbf{Source:} G.~Craciun, F.~Nazarov, C.~Pantea, \emph{Persistence and permanence of mass-action and power-law dynamical systems}, SIAM J.\ Appl.\ Math.\ \textbf{73} (2013), no.~1, 305--329; arXiv:1010.3050, DOI 10.1137/100812355 \cite{CNP}. Section~1 (Introduction), p.~2, and Section~4 ``Endotactic networks'', displayed conjecture with footnote (p.~10 of arXiv v2).\\
-\textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
+\textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
 \textbf{Our progress:} No progress yet.
 
 \section{Statement}
@@ -60,9 +60,16 @@ with a finite set of sources $\mathcal{SC}\subset\R^d$ (real exponents), reactio
 \item \textbf{Strongly endotactic networks.} Gopalkrishnan--Miller--Shiu \cite{GMS}: strongly endotactic networks with $\kappa$-variable (``tempered'') rates are permanent in every dimension.
 \item \textbf{First-order networks.} C.~Xu \cite{Xu} (v2, 30 Nov 2025): first-order endotactic systems are permanent.
 \item \textbf{Weakly reversible networks with constant rates.} Permanence is claimed in an unrefereed AI-generated preprint of 5 Oct 2026 (see N199). That class is neither contained in nor equal to the endotactic $\kappa$-variable class, and the claim awaits validation (Feliu \cite{Fel}).
-\item \textbf{Unverified deposits (not counted).} AI-assisted Zenodo deposits claim the conjecture itself: S.~Shimizu \cite{Shi} (11 Oct 2026) and M.~Mislan \cite{Mis} (17 Oct 2026; abstract: ``For a finite ordinary endotactic reaction network, measurable reaction rates in a fixed positive compact box admit a compact convex invariant absorbing set in every positive stoichiometric class.''). Both rely on the unvalidated machine-generated preprints. Shimizu's claim is explicitly conditional, and its record disclaims peer review, formal verification and resolution of the general problem. Neither is peer reviewed.
-\item \textbf{Most recent confirmation of openness.} Xu \cite{Xu} (Nov 2025): ``To close the permanence conjecture, it suffices to study nonlinear endotactic but not strongly endotactic mass-action systems of more than two-species.'' Xu \cite{Xu26} (Jan 2026) restates the conjecture; Feliu \cite{Fel} (Oct 2026) still lists the (extended) permanence conjecture as a conjecture.
-\item \textbf{What remains open.} Nonlinear endotactic but not strongly endotactic systems with $d\ge3$ species. For genuinely power-law (real-exponent) endotactic systems nothing beyond $d=2$ was found.
+\item \emph{Claimed solution (why UNCLEAR).} The full statement is claimed only in AI-generated or AI-assisted, unrefereed work and in a machine-checked formalization (found by the literature re-check of December 2026):
+\begin{itemize}
+\item M.~Mislan \cite{Mis} claims a compact convex invariant absorbing set in every positive stoichiometric class for finite endotactic networks with arbitrary real complexes and measurable rate coefficients bounded above and away from zero, which contains both the $\kappa$-variable mass-action and the power-law versions of the question. The same statement is formalized in Lean~4 and registered in a public registry of machine-checked proofs (9 Oct 2026); the Hexagon version (2610.00321v1, 20 Oct 2026) is labelled ``Primarily AI-generated'', with only some parts checked by a human.
+\item T.~Correia \cite{Cor26} (13 Dec 2026; AI-assisted, ``Independent human specialist peer review remains pending'') claims a constructive quantitative version for ordinary endotactic networks with measurable rates in a fixed positive interval, in every dimension, and credits the qualitative theorem to the formalization above.
+\item S.~Shimizu \cite{Shi} (11 Oct 2026): the claim is conditional on inputs from unvalidated machine-generated preprints, and the record disclaims peer review, formal verification and resolution of the general problem.
+\item Related: K.~Hu \cite{Hu26} (12 Dec 2026; written with substantial assistance from language models, with a machine-checked formalization) claims uniform persistence of bounded trajectories for lower-endotactic networks in every dimension, and exhibits a three-dimensional lower-endotactic network with finite-time blow-up; this concerns bounded trajectories only.
+\end{itemize}
+Under our literature policy the problem is therefore UNCLEAR, as N199 and N200; the refereed partial results above stand.
+\item \textbf{Most recent confirmation of openness (before the claims above).} Feliu \cite{Fel} (Oct 2026) writes that the AI-generated proofs of the persistence and permanence conjectures ``still await validation by the mathematical community''. Xu \cite{Xu} (Nov 2025): ``To close the permanence conjecture, it suffices to study nonlinear endotactic but not strongly endotactic mass-action systems of more than two-species.'' Xu \cite{Xu26} (Jan 2026) restates the conjecture; Feliu \cite{Fel} (Oct 2026) still lists the (extended) permanence conjecture as a conjecture.
+\item \textbf{What remains open in refereed or human-written work.} Nonlinear endotactic but not strongly endotactic systems with $d\ge3$ species. For genuinely power-law (real-exponent) endotactic systems nothing beyond $d=2$ was found.
 \end{itemize}
 
 \section{Our progress}
@@ -75,6 +82,8 @@ No progress yet.
 \bibitem{Xu26} C.~Xu, \emph{Exponential ergodicity of first order endotactic stochastic reaction systems}, arXiv:2601.00176 (Jan 2026).
 \bibitem{Fel} E.~Feliu, \emph{Persistence of bounded trajectories in positively transverse reaction networks}, arXiv:2610.11679 (Oct 2026).
 \bibitem{Shi} S.~Shimizu, \emph{Permanence of finite endotactic mass-action systems with uniformly bounded measurable rates}, Zenodo deposit (11 Oct 2026), DOI 10.5281/zenodo.23252813.
-\bibitem{Mis} M.~Mislan, \emph{Endotactic permanence and quantitative recovery with vanishing reverse rates}, Zenodo deposit (17 Oct 2026), DOI 10.5281/zenodo.23442568.
+\bibitem{Mis} M.~Mislan, \emph{Endotactic permanence and quantitative recovery with vanishing reverse rates}, Zenodo deposit (17 Oct 2026), DOI 10.5281/zenodo.23442568; also Hexagon preprint 2610.00321v1 (20 Oct 2026).
+\bibitem{Cor26} T.~Correia, \emph{Constructive quantitative permanence, unbounded-pause interrupted subnetworks, global smooth convex Lyapunov functions, and toric confinement for endotactic chemical reaction networks}, Zenodo deposit (13 Dec 2026), DOI 10.5281/zenodo.25154258.
+\bibitem{Hu26} K.~Hu, \emph{Uniform persistence of bounded trajectories in arbitrary-dimension lower-endotactic reaction networks}, Zenodo deposit (12 Dec 2026), DOI 10.5281/zenodo.25106402.
 \end{thebibliography}
 \end{document}

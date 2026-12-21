@@ -53,7 +53,7 @@ N183: NO CHANGE - large-amplitude Boltzmann shock profiles still open; all 2026 
 - Most recent confirmation of openness:
   - Yan, arXiv:2607.26419 (Jul 2026, OPUC): "A corrected theorem will need additional mixed-frequency conditions."
   - Piao, arXiv:2605.06722 (May 2026) treats the Jacobi works only as "an important parallel perspective" (quote in the sheet).
-- Searches done (Dec 20-21, 2026):
+- Searches done (Dec 20, 2026):
   - OpenAlex citing works: NPVY (W2126009529), 20, nothing relevant after 2021; Lukic, "On a Conjecture for Higher-Order Szegő Theorems" (W2591908457), 12; Breuer–Simon–Zeitouni, "Large deviations and the Lukic conjecture" (W2594107198), 16.
   - OpenAlex full text: "higher order Szego", 47; "Lukic conjecture", 19.
   - arXiv search: "higher order Szego", 4; "higher-order Szego", 4; Lukic conjecture, 9; "sum rules" Jacobi "higher order", 0; "sum rule" Jacobi Szego 2026, 0; Nazarov Peherstorfer Volberg Yuditskii sum rules, 1; Piao Szego, 3; "Jun Yan" sum rules, 1.
@@ -91,7 +91,7 @@ N183: NO CHANGE - large-amplitude Boltzmann shock profiles still open; all 2026 
   - "The non-triviality half of the theory passes through a generalization of the famous Beurling–Malliavin multiplier theorem".
   - "Beurling and Malliavin proved three intermediate results that are now known as the first BM theorem, the little multiplier theorem and the big multiplier theorem".
   - Also Belov–Havin, arXiv:1309.7130: "Part (ii) is quite hard. The multiplier theorem allows to replace PW_r in (ii) by a larger class…".
-- Searches done (Dec 20-21, 2026):
+- Searches done (Dec 20, 2026):
   - OpenAlex citing works of MNH (W1608799198): 41. The 2026 items, none relevant:
     - Bertolini–Florit-Simon–Liehr–Taylor arXiv:2609.20805;
     - Krishtal–Mashreghi–Miller arXiv:2609.22523;
@@ -132,7 +132,7 @@ N183: NO CHANGE - large-amplitude Boltzmann shock profiles still open; all 2026 
 - Most recent confirmation of openness:
   - Limani, arXiv:2604.24900 (Apr 2026), on this theorem: "The proof is, again, long, and we refer the reader to [Koosis] and [Havin–Jöricke] for details."
   - Poltoratski, Aug 2026 (quoted above).
-- Searches done (Dec 20-21, 2026):
+- Searches done (Dec 20, 2026):
   - Web search, 5 results: "elementary real-variable proof Beurling-Malliavin theorem finite energy Dirichlet integral logarithmic integral majorant 2026".
   - OpenAlex search for Vasilyev: 6.
   - OpenAlex citing works:
@@ -178,7 +178,7 @@ N183: NO CHANGE - large-amplitude Boltzmann shock profiles still open; all 2026 
   - Ranjan (6 Dec 2026) calls Zhang's proof "announced".
   - A public claim tracker: "Nobody has checked this claim yet… The paper is not refereed; erdosproblems.com still lists #114 as open".
   - An online mathematics encyclopedia (updated 16 Dec 2026): "Zhang (2026, Theorem 1.3) reports a proof for every positive polynomial degree".
-- Searches done (Dec 20-21, 2026):
+- Searches done (Dec 20, 2026):
   - OpenAlex citing works of Fryntov–Nazarov (W4210728227): 17.
   - arXiv search 'lemniscate Erdos Herzog Piranian': 6.
   - Web search ×2, 5 results each.
@@ -199,7 +199,7 @@ N183: NO CHANGE - large-amplitude Boltzmann shock profiles still open; all 2026 
   - Source: "at the moment we are unable to find a way to get its explicit solution".
   - Lubinsky's 2017 survey, Problem 2.2 (quoted in the sheet).
   - No 2023–2026 statement either way.
-- Searches done (Dec 20-21, 2026):
+- Searches done (Dec 20, 2026):
   - OpenAlex citing works of the source (W2057446625): 6, newest 2017.
   - OpenAlex full text "Bernstein constant": 182 ("Bernstein's constant": 182).
   - arXiv search '"Bernstein constant"': 8.
@@ -219,7 +219,7 @@ N183: NO CHANGE - large-amplitude Boltzmann shock profiles still open; all 2026 
   - Lubinsky 2017, Problem 2.1 (quoted in the sheet).
   - Varga–Carpenter (1985): "It remains an open question whether the constant β … can be expressed in terms of known mathematical functions and/or constants" (identifier not re-checked).
   - The 2026 works are numerical.
-- Searches done (Dec 20-21, 2026): as N155.
+- Searches done (Dec 20, 2026): as N155.
 
 ### N157 (P062-Q1): Radial L^p multiplier characterization for all d ≥ 2, 1 < p < 2d/(d+1)
 - Verdict: NO CHANGE (remains PARTIALLY SOLVED)
@@ -244,7 +244,7 @@ N183: NO CHANGE - large-amplitude Boltzmann shock profiles still open; all 2026 
 - Most recent confirmation of openness:
   - Gan–He–Li–Wu, arXiv:2502.05973 (2025): "It is open whether there are local smoothing estimates at the endpoint σ=1/p for dimensions n=2,3."
   - Seeger, Problem 10 in arXiv:1701.06637.
-- Searches done (Dec 20-21, 2026):
+- Searches done (Dec 20, 2026):
   - OpenAlex citing works of HNS Acta (W1987289690): 76. The 2026 items, none on the characterization: Chen's repository preprint on critical local smoothing; arXiv:2610.06886, 2609.04471, 2608.19516; J. Math. Anal. Appl. 2026; J. Geom. Anal. 2026; He–Li survey.
   - arXiv search 'radial multipliers': 307.
   - arXiv search 'radial Fourier multipliers L^p': 28.
@@ -290,7 +290,7 @@ N183: NO CHANGE - large-amplitude Boltzmann shock profiles still open; all 2026 
 - Most recent confirmation of openness:
   - Online mathematics encyclopedia (17 Dec 2026): "As of November 2026, the claim has not gone through academic review."
   - He–Sikora (9 Dec 2026) treat the claim as established but pose the sharp logarithmic version as open (Conjecture 6.1).
-- Searches done (Dec 20-21, 2026):
+- Searches done (Dec 20, 2026):
   - arXiv search '"local smoothing"': 748 (the Oct–Dec 2026 items were reviewed).
   - Web search ×3, 5 results each (the quaternionic query; "…resolved higher dimensions December 2026 review"; the Xi Chen query).
   - OpenAlex citing works of HNS Acta: 76.
@@ -312,7 +312,7 @@ N183: NO CHANGE - large-amplitude Boltzmann shock profiles still open; all 2026 
 - Most recent confirmation of openness:
   - Gan–He–Li–Wu, arXiv:2502.05973 (2025): "It is open whether there are local smoothing estimates at the endpoint σ=1/p for dimensions n=2,3."
   - Seeger, Problem 10 (arXiv:1701.06637).
-- Searches done (Dec 20-21, 2026):
+- Searches done (Dec 20, 2026):
   - OpenAlex citing works of HNS JGA (W2046144417): 22. New: only the 2026 He–Li survey; the 2025 Adv. Math. Stein-square-function paper and the JFA 2025 cone paper are not on (a)/(b).
   - arXiv search 'cone multiplier': 230.
   - arXiv search 'Bochner-Riesz cone': 4.
@@ -333,7 +333,7 @@ N183: NO CHANGE - large-amplitude Boltzmann shock profiles still open; all 2026 
   - https://arxiv.org/abs/2610.06181 — 200 — "Refinements on the Restriction and Kakeya problems range in ℝ⁴" — Moreira, Tiago.
   - https://arxiv.org/abs/2609.27045 — 200 — "On C^k convex variants of Stein's Weighted L² Conjecture for Bochner-Riesz means" — Zhang, Ruixiang.
 - Most recent confirmation of openness: Seeger, Problem 10 (arXiv:1701.06637): the conjecture is known only for d>(p+2)/(2−p). No later statement either way.
-- Searches done (Dec 20-21, 2026):
+- Searches done (Dec 20, 2026):
   - arXiv search 'Bochner-Riesz conjecture': 19.
   - OpenAlex citing works of HNS Acta: 76.
   - Full text of Roos–Seeger checked for HNS/Sph: 0 mentions.
@@ -354,7 +354,7 @@ N183: NO CHANGE - large-amplitude Boltzmann shock profiles still open; all 2026 
   - The closest classical tools are Meyer 1968 (Riesz sets, Bohr topology) and Riesz products on dissociate sets.
   - The exclusions in (3) are already credited in the sheet (Benedicks; Nazarov's lacunary theorem).
 - Most recent confirmation of openness: the source remark (2017) quoted above. None of the citing works addresses uniform density.
-- Searches done (Dec 20-21, 2026):
+- Searches done (Dec 20, 2026):
   - OpenAlex citing works of the source (W2583218964): 6 (2017–2024).
   - OpenAlex full text: "spectrum of uniform density zero", 0; "uniform density zero", 29 (irrelevant); "spectrum of an indicator function", 21; "indicator function with spectral gaps", 0; "spectrum of indicator functions", 14.
   - arXiv search: 'Olevskii spectrum density', 3; 'uniform density spectrum finite measure', 11 (irrelevant).
@@ -385,7 +385,7 @@ N183: NO CHANGE - large-amplitude Boltzmann shock profiles still open; all 2026 
     - the Sudler-product obstruction.
   - Closest for arcs: Andrievskii, arXiv:1612.00519 gives only subexponential bounds and says "This challenging conjecture remains open still".
 - Most recent confirmation of openness: Pouchol, arXiv:2607.01836 (Jul 2026): "an extension to more general regular compact sets K⊂ℂ requires significantly new ideas" (full quote in the sheet).
-- Searches done (Dec 20-21, 2026):
+- Searches done (Dec 20, 2026):
   - OpenAlex citing works of the source (W3212549763): 10 (2026: Pouchol; an IMA J. Numer. Anal. paper on multivariate Newton interpolation).
   - arXiv search: 'Leja points', 45; 'Leja sequences Lebesgue constant', 9; 'Calvi Phung Leja', 3; 'Irigoyen Leja', 2; 'Chkifa Leja unit disk', 0.
 
@@ -416,7 +416,7 @@ N183: NO CHANGE - large-amplitude Boltzmann shock profiles still open; all 2026 
   - https://arxiv.org/abs/2402.19439 — 200 — "Global well-posedness for supercritical SQG with perturbations of radially symmetric data" — Bulut, Aynur; Dong, Hongjie.
   - https://arxiv.org/abs/0804.3549, /0908.0925, /1106.4591 — 200 — the Kiselev–Nazarov(–Shterenberg) papers.
 - Most recent confirmation of openness: A. Kumar, arXiv:2608.23059 (24 Aug 2026): "In the supercritical regime, the global regularity of smooth solutions remains an outstanding open problem."
-- Searches done (Dec 20-21, 2026):
+- Searches done (Dec 20, 2026):
   - OpenAlex citing works, 2026 items scanned: KNV (W2018766993), 527; Kiselev–Nazarov–Shterenberg (W2963887237), 194; Kiselev–Nazarov 2010 (W2057032629), 38; Kiselev–Nazarov energy pump (W2110486387), 44.
   - arXiv search: 'supercritical SQG', 20; 'surface quasi-geostrophic supercritical global regularity', 9; 'SQG blow-up', 18.
   - Web search ×2, 5 results each.
@@ -438,7 +438,7 @@ N183: NO CHANGE - large-amplitude Boltzmann shock profiles still open; all 2026 
   - The conditional G_𝕋(M)→∞ (rescaling to viscosity 1/M plus inviscid gradient growth) was not found either.
   - Remark: if Silvestre's claimed inviscid blow-up on 𝕋² (N169, CLAIMED) is correct, the project's own rescaling argument gives G_𝕋(M)→∞ without the Drivas–Elgindi–Jeong correction. This is still conditional on an unverified claim; it gives no rate, since the claim does not specify the blow-up type.
 - Most recent confirmation of openness: Choi's remark (in the sheet), "Since there is no control for constants as β^{−1}→0, we do not know how to improve it to C exp(C‖θ₀‖_{L∞})". His two citing works (arXiv:2611.07834; a 2025 Math. Ann. paper on rough Kraichnan noise) do not touch the bound.
-- Searches done (Dec 20-21, 2026):
+- Searches done (Dec 20, 2026):
   - OpenAlex search for Choi's paper: 2 citing works.
   - OpenAlex citing works of Drivas–Elgindi–Jeong, "Twisting in Hamiltonian flows and perfect fluids" (W4401947552): 38, no critical-SQG lower bound.
   - arXiv search 'critical SQG gradient growth': 0.
@@ -478,8 +478,8 @@ N183: NO CHANGE - large-amplitude Boltzmann shock profiles still open; all 2026 
   - https://arxiv.org/abs/2509.01687 — 200 — "Well-Posedness and Finite Time Singularity for Touching g-SQG Patches on the Plane" — Jeon, Junekey; Zlatos, Andrej.
 - Most recent confirmation of openness:
   - Before the claim: Chen–Miao–Xie, arXiv:2610.12011 (Oct 2026): "It remains open whether solutions of the inviscid SQG equation with smooth initial data can become singular in finite time."
-  - After the claim: as of 15–21 Dec 2026 no expert reaction, independent verification, error report or revised version was found.
-- Searches done (Dec 20-21, 2026):
+  - After the claim: as of 15–20 Dec 2026 no expert reaction, independent verification, error report or revised version was found.
+- Searches done (Dec 20, 2026):
   - arXiv search: 'surface quasi-geostrophic singularity formation', 9; 'SQG blow-up', 18; 'Silvestre surface quasi-geostrophic singularities', 0; exact title, 0.
   - Web search ×3, 5 results each:
     - "inviscid surface quasi-geostrophic SQG finite-time blow-up smooth initial data proof 2026 computer-assisted claim";
@@ -504,7 +504,7 @@ N183: NO CHANGE - large-amplitude Boltzmann shock profiles still open; all 2026 
 - Most recent confirmation of openness:
   - The FNV remark quoted above is the only explicit statement.
   - Cai–Li–Shiraishi–Xia (Oct 2026) use the analytic bound in a probabilistic setting rather than a probabilistic proof.
-- Searches done (Dec 20-21, 2026):
+- Searches done (Dec 20, 2026):
   - OpenAlex citing works of FNV (W2128340447): 25. The 2026 items (arXiv:2611.22870, 2610.32821, 2605.07283; Math. Ann. 2026): only 2610.32821 uses the bound, analytically.
   - OpenAlex full text: "conditional gauge", 411 (top hits irrelevant); "reverse Jensen inequality", 474 (irrelevant); "exponential integrability of the balayage", 11 (analytic, Verbitsky school).
   - arXiv search 'conditional gauge': 8,841 (top hits irrelevant).
@@ -528,8 +528,8 @@ N183: NO CHANGE - large-amplitude Boltzmann shock profiles still open; all 2026 
   - https://arxiv.org/abs/1905.11504 — 200 — "Gelfand-type problem for turbulent jets" — Gordon, Peter V.; Moroz, Vitaly; Nazarov, Fedor.
   - Crossref 10.1016/j.jde.2020.04.026 — 200 — same title — Peter V. Gordon; Vitaly Moroz; Fedor Nazarov, J. Differential Equations 269:5959-5996.
   - https://arxiv.org/abs/2606.07307 — 200 — "On shifting the thermal explosion threshold by incompressible flow" — Guo, Tianyi; Gordon, Peter V.
-- Most recent confirmation of openness: no newer statement than the sheet's. The claim remains unrefereed and uncited as of 21 Dec 2026.
-- Searches done (Dec 20-21, 2026):
+- Most recent confirmation of openness: no newer statement than the sheet's. The claim remains unrefereed and uncited as of 20 Dec 2026.
+- Searches done (Dec 20, 2026):
   - OpenAlex citing works of GMN (W3018416366): 11. The 2026 items: DCDS traveling fronts; this preprint; a 2026 survey by X. Cabré on stable solutions (OpenAlex record; identifier not checked); Guo–Gordon. None addresses the bound.
   - OpenAlex citing works of arXiv:2607.22306 (W7171439140): 0.
   - Crossref bibliographic search for a journal version: none.
@@ -556,7 +556,7 @@ N183: NO CHANGE - large-amplitude Boltzmann shock profiles still open; all 2026 
   - the W^{1,p} thresholds.
   No paper on (1.1) with Lipschitz 𝒢 was found, and Nazarov–Zumbrun has no citing works.
 - Most recent confirmation of openness: the Nazarov–Zumbrun §5 quote above (2022); nothing later.
-- Searches done (Dec 20-21, 2026):
+- Searches done (Dec 20, 2026):
   - OpenAlex citing works of Nazarov–Zumbrun (W4293193617): 0.
   - A second citation index: HTTP 429 (unavailable).
   - arXiv search: 'degenerate evolution equations Zumbrun', 5 (all ≤2022); 'Pogan Zumbrun', 8 (all ≤2022); 'backward uniqueness degenerate evolution', 2 (irrelevant).
@@ -573,7 +573,7 @@ N183: NO CHANGE - large-amplitude Boltzmann shock profiles still open; all 2026 
   - the small-data bilinear corollary.
   The searches found no backward-uniqueness literature for degenerate evolution equations of this form.
 - Most recent confirmation of openness: the Nazarov–Zumbrun §5 quote above; nothing later.
-- Searches done (Dec 20-21, 2026): as N180, plus arXiv 'backward uniqueness degenerate evolution Boltzmann': 0.
+- Searches done (Dec 20, 2026): as N180, plus arXiv 'backward uniqueness degenerate evolution Boltzmann': 0.
 
 ### N183 (P134-Q4): Existence of large-amplitude Boltzmann shock profiles (the "structure problem")
 - Verdict: NO CHANGE
@@ -594,7 +594,7 @@ N183: NO CHANGE - large-amplitude Boltzmann shock profiles still open; all 2026 
   - https://arxiv.org/abs/1612.05676 — 200 (as in N180).
   - An online open-problem database entry OP-00577 — HTTP 200 through the web fetcher (name withheld).
 - Most recent confirmation of openness: the open-problem database entry OP-00577, imported from a curated list of open applied problems by S. Brunton, M. J. Colbrook, M. V. de Hoop, G. Stepaniants, A. Townsend, R. Ward (entry 378, 15 Oct 2026). It poses: "For every 𝓜 > 1, does there exist a nonnegative profile F(z,v) … such that F(z,·) → M_± … ? The jump between the end states need not be small."
-- Searches done (Dec 20-21, 2026):
+- Searches done (Dec 20, 2026):
   - arXiv search: 'Boltzmann shock profiles', 32; 'Boltzmann shock large amplitude', 4; 'kinetic shock profiles', 178 (the 2026 hits are numerical or astrophysical); 'Boltzmann shock existence large Mach', 2; 'strong shock profile Boltzmann', 5.
   - Web search, 5 results: "existence of Boltzmann shock profiles arbitrary Mach number large amplitude hard spheres proof 2026".
   - Web fetcher on the open-problem database entry.

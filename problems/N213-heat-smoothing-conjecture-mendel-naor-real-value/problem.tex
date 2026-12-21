@@ -24,7 +24,7 @@
 
 \noindent\textbf{Area:} Probability, combinatorics and the Hamming cube (topic: heat semigroup on tail spaces; Bernstein--Markov inequalities).\\
 \textbf{Source:} P.~Ivanisvili, F.~Nazarov, \emph{On Weissler's conjecture on the Hamming cube I}, Int.\ Math.\ Res.\ Not.\ IMRN 2022, no.~9, 6991--7020; arXiv:1907.11359, DOI 10.1093/imrn/rnaa363 \cite{IN}. Section~1.3 ``Applications'', after Corollary~1.1, p.~3 of arXiv v3. The question goes back to Mendel--Naor \cite{MN}.\\
-\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result (modest) --- the weak form is equivalent to the conjecture; for levels $d\ge\theta n$ the weak form, the constant-one form and a dimension-dependent Bernstein inequality are equivalent; top tails, narrow spectra, and a certified bound on the weak-form constant for $p=6$.
 
 \section{Statement}
@@ -62,9 +62,14 @@ For each $p\in(1,\infty)$ there are $c,C>0$, depending only on $p$, such that fo
 \item Volberg \cite{Vol} proves, for $K$-convex $X$, a result that ``falls a bit short of the conjecture''.
 \item H.~Zhang \cite{Zh} proves sharp noncommutative analogues and writes that the question ``was first asked by Mendel and Naor [MN14, Remark 5.5] in the vector-valued setting, but the scalar case still remains open''.
 \end{itemize}
-\item \textbf{A recent claim.} Heilman and Ivanisvili (note of 18 November 2026, \emph{Markov--Bernstein inequalities and heat smoothing below $L^2$}, not journal-refereed) claim that for $1<p<2$ the dimension-free Markov--Bernstein inequalities and the conjecture fail on the cube, already for real functions, with examples at $d/n\to0$. We have not checked the proofs; the case $p>2$ is not affected.
-\item \textbf{Most recent confirmation of openness.} \cite{DDF} (Studia Math.\ 2025), quoted above; no proof was found in searches of December 2026.
-\item \textbf{What remains open.} The conjecture for every $p\ne2$, already for real scalars, and even the weaker inequality $\|\Delta f\|_p\ge c'd\|f\|_p$. The best known exponents are $\min\{t,t^{1/(2-\alpha_p)}\}$ and $d^{2-\alpha_p}$ from \cite{IN}, and Meyer's $d^{1/2}$ for $p\ge2$.
+\item \textbf{Claimed partial solutions (why UNCLEAR).} Two unrefereed claims were found; both are AI-generated (literature re-check of December 2026).
+\begin{itemize}
+\item Heilman and Ivanisvili \cite{HI26} (note of 18 November 2026; its abstract states ``The proofs in this paper were produced by AI.'') claim that for $1<p<2$ the dimension-free Markov--Bernstein inequality and heat smoothing at time $u/d$ fail, in Gauss space and on the cube, already for real functions, with examples at $d/n\to0$. If correct, the conjecture as stated fails for $p\in(1,2)$; the case $p>2$ is not affected.
+\item A Hexagon preprint \cite{Cort26} (17 December 2026; labelled ``Primarily AI-generated'', with no part checked by a human; with a machine-checked formalization) claims, for $2\le p<\infty$ and $f$ in the tail space of level $d$, $\|e^{-t\Delta}f\|_p\le e^{-\lambda t}\|f\|_p$ with $\lambda=\frac{p-1}{256p^2}\,d/L(d)^2$, $L(d)=1+\lfloor\log_2d\rfloor$: smoothing that is linear in $d$ up to the factor $L(d)^2$. It cites the project's manuscript of 10 December 2026.
+\end{itemize}
+Under our literature policy the problem is therefore UNCLEAR and is not attacked further; our verified partial results below are not affected.
+\item \textbf{Most recent confirmation of openness (human-authored).} \cite{DDF} (Studia Math.\ 2025), quoted above; no human-authored proof or disproof was found in searches of December 2026.
+\item \textbf{What remains open in refereed or human-written work.} The conjecture for every $p\ne2$, already for real scalars, and even the weaker inequality $\|\Delta f\|_p\ge c'd\|f\|_p$. The best known exponents are $\min\{t,t^{1/(2-\alpha_p)}\}$ and $d^{2-\alpha_p}$ from \cite{IN}, and Meyer's $d^{1/2}$ for $p\ge2$.
 \end{itemize}
 
 \section{Our progress}
@@ -81,6 +86,8 @@ Notation: for real tail functions $f$ of level $d$ on $\{-1,1\}^n$ and constants
 
 \noindent\emph{Credits.} (i) is known in substance (sectorial operators with bounded inverse generate exponentially stable analytic semigroups). Multiplication by $w_{[n]}$ is a standard duality. The splitting inequality and the equivalences in (ii), the statements in (iii) (immediate from \cite{IN} and \cite{EI}), the statement in (iv) (with the Chebyshev--Hahn--Banach technique of \cite{EI}) and the certificates in (v) are new as far as we can tell; all are elementary. (vi) is new as far as we can tell on the cube (the device $g\mapsto g^{p/2}$ appears for continuous product measures in Kosov's 2026 preprint arXiv:2606.13575).
 
+The proofs in this section were generated using Grok Bot using Grok Build.
+
 Audit record: \texttt{targets/heat-smoothing-real/AUDIT.md}.\\
 Paper: Curated by Paata Ivanisvili, \emph{The heat smoothing conjecture on the Hamming cube: equivalent forms, top tails, odd powers and narrow spectra}
 (\texttt{paper/heat-smoothing-real/main.pdf}, version~2, 19~pp.; paper final, passed two independent paper audits for each of versions~1 and~2; version~2 contains the second pass, item (vi)).
@@ -93,6 +100,8 @@ Paper: Curated by Paata Ivanisvili, \emph{The heat smoothing conjecture on the H
 \bibitem{Mey} P.-A.~Meyer, \emph{Transformations de Riesz pour les lois gaussiennes}, in: S\'eminaire de Probabilit\'es XVIII, Lecture Notes in Math.\ \textbf{1059}, 1984, 179--193.
 \bibitem{DDF} K.~Domelevo, P.~Durcik, V.~Fragkiadaki, O.~Klein, D.~Oliveira e Silva, L.~Slav\'ikov\'a, B.~Wr\'obel, \emph{Dimension-free estimates for low degree functions on the Hamming cube}, Studia Math.\ \textbf{280} (2025), no.~2, 161--173; arXiv:2401.07699.
 \bibitem{Vol} A.~Volberg, \emph{Tail spaces estimates on Hamming cube and Bernstein--Markov inequality}, J.\ Math.\ Anal.\ Appl.\ \textbf{529} (2024), no.~2, Paper No.~127597; arXiv:2208.00472.
+\bibitem{HI26} S.~Heilman, P.~Ivanisvili, \emph{Markov--Bernstein inequalities and heat smoothing below $L^2$}, note of 18 November 2026, posted on a web page of AI-produced proofs; no arXiv version or DOI.
+\bibitem{Cort26} B.~Cortooms (contributor), \emph{Almost linear heat smoothing on the Hamming cube for exponents at least two}, Hexagon preprint 2612.03357v2 (17 December 2026).
 \bibitem{Zh} H.~Zhang, \emph{Heat-smoothing for holomorphic subalgebras of free group von Neumann algebras}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{151} (2023); arXiv:2205.12833.
 \end{thebibliography}
 \end{document}

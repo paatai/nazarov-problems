@@ -2,7 +2,7 @@
 
 Verbatim final report of the batch worker (received 2026-12-20 19:58 PT). Verdicts are proposals; status changes are applied only after the coordinator's checks recorded in `LOG.md`.
 
-# Batch C literature re-check (Dec 20-21, 2026)
+# Batch C literature re-check (Dec 20, 2026)
 
 N062: NO CHANGE - no proof or counterexample without univalence; the 13 works citing Marshall–Smith (1999) and the 10 citing Ortel–Smith (1988) add nothing; the project's constants are not anticipated.
 N063: CLAIMED (unrefereed AI-assisted claim) - a mass-posted repository manuscript (Dec 15, 2026) claimed invariant matchings to GEF zeros and Ginibre points with e^{-cR^4} tails; the repository removed it as spam on Dec 18, 2026 (HTTP 410). Literature status stays PARTIALLY SOLVED.
@@ -19,7 +19,7 @@ N080: NO CHANGE - the exponent 6 is not improved in the literature (2026 users s
 N219: NO CHANGE - endpoint σ=1/p still open in d=2,3 (Roos–Seeger v2, May 2026; Gan–He–Li–Wu v2, Jan 2026); new unrefereed repository manuscripts keep a loss.
 N223: NO CHANGE - no ln^n N lower bound for general bounded sets containing a ball; the 2026 papers on Lebesgue constants treat other settings; the project's results are not anticipated.
 N225: NO CHANGE - Q6 solved (Muirhead–Rivera–Vanneuville 2023), Q2 only for short-range fields; RPW nodal-line boundedness and RPW component-count variance asymptotics still open (McAuley, Feb 2026).
-N227: CLAIMED (unrefereed AI-assisted claim) - Wang, arXiv:2609.11444 (AI assistance disclosed), is still unrefereed, uncited and independently unverified as of Dec 21, 2026; status stays UNCLEAR.
+N227: CLAIMED (unrefereed AI-assisted claim) - Wang, arXiv:2609.11444 (AI assistance disclosed), is still unrefereed, uncited and independently unverified as of Dec 20, 2026; status stays UNCLEAR.
 N230: NO CHANGE - n=7 still open. Sheet correction: Beeson's arXiv:2607.19572 (cited as [Bee3]) was withdrawn on Sep 24, 2026. The project's SAT results are not anticipated.
 N233: NO CHANGE - nothing on random spectra of size n^p in this setting; the project's results are not anticipated.
 N234: PARTIALLY SOLVED - new results - Zhang, arXiv:2607.10501 (accepted at SODA 2027; AI assistance disclosed), Theorem 1.1, gives the case where E is an interval (more generally, E has small diameter): B(x)=O(√x), ε_n=O(log n). General measurable E is still open; the project's results are not anticipated.
@@ -36,7 +36,7 @@ N235: NO CHANGE - nothing on the forced constant-coefficient chain; 2026 dyadic 
   - https://doi.org/10.1090/S0002-9939-1988-0962819-2 → 302; Crossref 200: "The argument of an extremal dilatation", Marvin Ortel, Wayne Smith, PAMS 104 (1988) 498–502.
 - Anticipation: not found. The project's results (C₀₀ < 5.0543; δ(ε) > 0 for ε > 83.70°, with δ(π/2) ≥ 0.0989; the two-sector bound for ε > 78.59°) appear in none of the 13 citing works of Marshall–Smith or the 10 of Ortel–Smith (OpenAlex), and nowhere else that I found.
 - Most recent confirmation of openness: Marshall–Smith (1999): "it is an open problem to prove (1.1) without the restriction that f be univalent". No later statement or progress found; none of the citing works is from 2025–2026.
-- Searches done (Dec 20-21, 2026):
+- Searches done (Dec 20, 2026):
   - OpenAlex citing works: Marshall–Smith 13, Ortel–Smith 10 (all screened).
   - OpenAlex full text: "angular distribution of mass" 140; "inverse image of sectors" 3; "Ortel and Smith" 23.
   - arXiv API: all:"extremal dilatation" 3; abs:Bergman AND abs:sector AND abs:univalent 0; all:"angular distribution" AND all:Bergman 1.
@@ -64,7 +64,7 @@ N235: NO CHANGE - nothing on the forced constant-coefficient chain; 2026 dyadic 
   - https://arxiv.org/abs/2610.24650: 200, "Void probabilities for perturbed lattices under mixing", Flimmel.
   - https://arxiv.org/abs/2612.20299: 200, "The Bargmann-Fock excess for the randomly perturbed lattice", Borichev, Sodin.
 - Most recent confirmation of openness: Elboim–Spinka–Yakir, IMRN 2026, §4.2: "We do not know whether the logarithmic correction can be removed for the GEF zeros, and it would be interesting to find out." No later refereed or established-author statement.
-- Searches done (Dec 20-21, 2026):
+- Searches done (Dec 20, 2026):
   - OpenAlex citing works: Nazarov–Sodin–Volberg 2007 71; Nazarov–Sodin ICM 2010 39; Elboim–Spinka–Yakir 9.
   - OpenAlex full text: "invariant matching" + "Gaussian entire function" 2; "translation invariant matching" 35; "hole probability" + "matching" (from 2025-06-01) 56.
   - arXiv API: abs:matching AND abs:"perturbed lattice" 10; abs:matching AND abs:"Gaussian entire" 0; abs:Ginibre AND abs:matching 13; abs:"hole probability" AND abs:matching 2; abs:allocation AND abs:zeros AND abs:Gaussian 74.
@@ -81,7 +81,7 @@ N235: NO CHANGE - nothing on the forced constant-coefficient chain; 2026 dyadic 
   - https://arxiv.org/abs/math/0510654: 200, same title and authors (v3 Mar 5, 2007).
 - Anticipation: not found. The project's bounds e^{-CR^{3/2}(log R)^{1/4}} ≤ P{ℓ_z > R} ≤ C R^4 e^{-4R}, and the fact that the travel time is Exp(2) independently of the environment, appear in none of the 71 citing works of the source.
 - Most recent confirmation of openness: only the source (2007); no later mention found.
-- Searches done (Dec 20-21, 2026):
+- Searches done (Dec 20, 2026):
   - OpenAlex citing works of the source: 71 (all screened).
   - OpenAlex full text: "gravitational allocation" 83.
   - arXiv API: abs:"gradient flow" AND abs:"Gaussian entire" 1 (the source); abs:"gravitational allocation" 1.
@@ -99,7 +99,7 @@ N235: NO CHANGE - nothing on the forced constant-coefficient chain; 2026 dyadic 
   - Source links as under N064 (302/200).
 - Anticipation: not found. The project's bounds exp(−½N² log N − 4N²) ≤ P{N_z ≥ N} ≤ C exp(−c√N (log N)^{3/2}) appear in none of the source's 71 citing works, and nowhere else that I found.
 - Most recent confirmation of openness: only the source, Question 12.4 (2007), which asks to find the order of decay of P{N_z > N}; no later mention.
-- Searches done (Dec 20-21, 2026):
+- Searches done (Dec 20, 2026):
   - OpenAlex citing works of the source: 71.
   - OpenAlex full text: "basins of attraction" + "gravitational allocation" 8.
   - arXiv API: abs:basins AND abs:Gaussian AND abs:zeros 12 (none relevant).
@@ -115,7 +115,7 @@ N235: NO CHANGE - nothing on the forced constant-coefficient chain; 2026 dyadic 
   - https://arxiv.org/abs/2210.06721: 200, same.
 - Anticipation: not found. The project's results (mean degree 8 under the Palm measure, and E⁰M < 8 because of bridges) are not in Abreu's 15 citing works (OpenAlex, up from 11 on Dec 6; none on the skeleton) or in the source's 71.
 - Most recent confirmation of openness: Abreu (2022), Remark 6, as in the sheet; nothing later.
-- Searches done (Dec 20-21, 2026):
+- Searches done (Dec 20, 2026):
   - OpenAlex citing works: Abreu 2022 15; Nazarov–Sodin–Volberg 2007 71.
   - arXiv API: abs:saddle AND abs:"Gaussian entire" 1 (after an HTTP 429 retry).
   - Web search as under N064.
@@ -131,7 +131,7 @@ N235: NO CHANGE - nothing on the forced constant-coefficient chain; 2026 dyadic 
   - https://arxiv.org/abs/1003.4237: 200.
 - Anticipation: not found. The project's structure theorem, and the configuration Θ that occurs with positive probability, are not in the 39 citing works of the ICM survey or the 71 of the 2007 paper.
 - Most recent confirmation of openness: ICM survey (2010): "We do not know whether there are any non-trivial topological restrictions on finite parts of the skeleton that hold almost surely." No later statement found.
-- Searches done (Dec 20-21, 2026):
+- Searches done (Dec 20, 2026):
   - OpenAlex citing works: ICM survey 39; 2007 paper 71.
   - OpenAlex full text: "gravitational allocation" + "skeleton" 7.
   - arXiv API: abs:skeleton AND abs:"gradient flow" 3 (none relevant).
@@ -148,7 +148,7 @@ N235: NO CHANGE - nothing on the forced constant-coefficient chain; 2026 dyadic 
   - S = N + M − 2, M ≤ 2N − 4, S ≤ 3N − 6, and at most 5N − 10 critical points;
   - the N = 3 case, where both the figure-eight and the theta skeleton occur.
 - Most recent confirmation of openness: Holden–Peres–Zhai (2021) treat only the counting aspect; no later work.
-- Searches done (Dec 20-21, 2026):
+- Searches done (Dec 20, 2026):
   - OpenAlex citing works: Holden–Peres–Zhai 8; Nazarov–Sodin–Volberg 2007 71.
   - OpenAlex full text: "gravitational allocation" + "sphere" 40.
   - zbMATH web: ab:"gravitational allocation" 3.
@@ -165,7 +165,7 @@ N235: NO CHANGE - nothing on the forced constant-coefficient chain; 2026 dyadic 
   - https://arxiv.org/abs/math/0309449: 200.
   - https://arxiv.org/abs/2612.20299: 200, "The Bargmann-Fock excess for the randomly perturbed lattice", Borichev, Sodin.
 - Most recent confirmation of openness: implicit only. Elboim–Spinka–Yakir (IMRN 2026, §4.2) leave open even the matching question for GEF zeros (quoted under N063).
-- Searches done (Dec 20-21, 2026):
+- Searches done (Dec 20, 2026):
   - OpenAlex citing works of Sodin–Tsirelson II: 42.
   - OpenAlex full text: "perturbed lattice" + "Gaussian entire function" 27.
   - arXiv API: abs:"perturbed lattice" AND abs:zeros 16; abs:"Gaussian entire" AND abs:lattice AND abs:perturbation 1 (after an HTTP 429 retry).
@@ -190,7 +190,7 @@ N235: NO CHANGE - nothing on the forced constant-coefficient chain; 2026 dyadic 
 
   The variance asymptotic itself is classical and is already credited in the sheet.
 - Most recent confirmation of openness: Ghosh–Nishry, Constr. Approx. 48 (2018), Remark 5.1: "It seems that no such expression is known for a=1". No later GEF result found.
-- Searches done (Dec 20-21, 2026):
+- Searches done (Dec 20, 2026):
   - OpenAlex citing works: source 36; Ghosh–Nishry 2018 32; Ghosh–Nishry CPAM 25.
   - OpenAlex full text: "Jancovici-Lebowitz-Manificat" 30; "Jancovici, Lebowitz and Manificat" 9; "moderate deviations" + "Gaussian entire function" 12.
   - arXiv API: abs:Jancovici AND abs:Lebowitz 5.
@@ -209,7 +209,7 @@ N235: NO CHANGE - nothing on the forced constant-coefficient chain; 2026 dyadic 
   - Survey links as under N068.
 - Anticipation: not found. The project's orders of magnitude for t ≳ r, and its exact asymptotics for r ≪ t ≪ r³ and for t ≫ r³, are not in the literature. Tsirelson covers only the moderate range, as the sheet already notes.
 - Most recent confirmation of openness: the survey sentence quoted in the sheet. No 2025–2026 work on this range found.
-- Searches done (Dec 20-21, 2026):
+- Searches done (Dec 20, 2026):
   - OpenAlex citing works: ICM survey 39; Krishnapur 2006 (overcrowding) 40; Sodin–Tsirelson II 42.
   - OpenAlex full text: "linear statistics" + "Gaussian entire function" (from 2025) 14; "large deviations" + "Gaussian entire function" (from 2025) 10.
   - arXiv API: abs:"linear statistics" AND abs:"Gaussian entire" 3.
@@ -217,7 +217,7 @@ N235: NO CHANGE - nothing on the forced constant-coefficient chain; 2026 dyadic 
 
 ### N079 (P090-Q1): Range of Gaussian Taylor series in the critical regime (Question 1.4)
 - Verdict: SOLVED (preprint). In catalog terms: reclassify UNCLEAR → SOLVED (preprint) for the sheet's precise restatement, with the caveat below.
-- Citations: A. Nishry, E. Paquette, "The image of random analytic functions: coverage of the complex plane via branching processes", arXiv:2403.19380 (v1 Mar 28, 2024; v2 May 23, 2024). Unrefereed; no journal version or DOI found (arXiv jref empty; Crossref bibliographic query and OpenAlex, Dec 21, 2026).
+- Citations: A. Nishry, E. Paquette, "The image of random analytic functions: coverage of the complex plane via branching processes", arXiv:2403.19380 (v1 Mar 28, 2024; v2 May 23, 2024). Unrefereed; no journal version or DOI found (arXiv jref empty; Crossref bibliographic query and OpenAlex, Dec 20, 2026).
   - Definition 1.3: a GAF is critical-regular if a_n = n^{-1/2}(log(n+1))^{-β} ω(log(n+1)), with β ∈ [1/2, 1] and ω slowly varying.
   - Theorem 1.4: every unbounded critical-regular GAF F = Σ ξ_n a_n z^n satisfies F(𝔻) = ℂ almost surely.
   - Remark 1.5: the proof works under Σ_m m^{-2β} ω²(m) < ∞ and Σ_m m^{-β} ω(m) = ∞.
@@ -234,7 +234,7 @@ N235: NO CHANGE - nothing on the forced constant-coefficient chain; 2026 dyadic 
   - https://doi.org/10.1090/S1061-0022-2014-01300-3 → 302; Crossref 200: "Log-integrability of Rademacher Fourier series, with applications to random analytic functions", F. Nazarov, A. Nishry, M. Sodin, St. Petersburg Math. J. 25 (2014) 467–494 (source of Question 1.4).
   - https://arxiv.org/abs/1301.0529: 200, same (jref Algebra i Analiz 25 (2013), no. 3).
 - Most recent confirmation of openness (residual parts only): Nishry–Paquette, Question 1.9: "For an unbounded Rademacher analytic function F: 𝔻 → ℂ with Σ a_n² < ∞, is F(𝔻) = ℂ?"
-- Searches done (Dec 20-21, 2026):
+- Searches done (Dec 20, 2026):
   - OpenAlex citing works: Nishry–Paquette 0; source 20 (2026 items screened; none disputes or extends Nishry–Paquette).
   - OpenAlex full text: "random Taylor series" (from 2024-06-01) 17; "critical-regular" 494 (noise).
   - arXiv API: abs:"random Taylor series" 9.
@@ -255,7 +255,7 @@ N235: NO CHANGE - nothing on the forced constant-coefficient chain; 2026 dyadic 
   - the source's 20 citing works or the 5 citing works of Nazarov–Nishry–Sodin 2016 (Rademacher Taylor series);
   - Kawada 2026.
 - Most recent confirmation of openness: implicit only. Kawada's 2026 preprint still uses (Cp)^{6p}, as in the sheet; nothing later.
-- Searches done (Dec 20-21, 2026):
+- Searches done (Dec 20, 2026):
   - OpenAlex citing works: source 20; Nazarov–Nishry–Sodin 2016 5.
   - OpenAlex full text: "Rademacher Fourier series" 22; "log-integrability" + "Rademacher" 24.
   - arXiv API: abs:Rademacher AND abs:Fourier AND abs:series 18 (2025–26 hits unrelated).
@@ -282,7 +282,7 @@ N235: NO CHANGE - nothing on the forced constant-coefficient chain; 2026 dyadic 
 - Most recent confirmation of openness:
   - Roos–Seeger v2 (May 10, 2026): "no such endpoint bound is currently available in dimensions two and three".
   - Gan–He–Li–Wu v2 (Jan 4, 2026), Remark 1.4: "It is open whether there are local smoothing estimates at the endpoint σ=1/p for dimensions n=2,3."
-- Searches done (Dec 20-21, 2026):
+- Searches done (Dec 20, 2026):
   - OpenAlex citing works: Heo–Nazarov–Seeger 76; Roos–Seeger 10; Guth–Wang–Zhang 2020 139 (2026 items screened).
   - OpenAlex full text: "endpoint local smoothing" 5; "local smoothing" + "Heo, Nazarov" 9.
   - arXiv API: abs:"local smoothing" AND abs:endpoint 18.
@@ -308,7 +308,7 @@ N235: NO CHANGE - nothing on the forced constant-coefficient chain; 2026 dyadic 
 
   The sheet already credits the classical fixed-set results.
 - Most recent confirmation of openness: Liflyand (2006), §4.2: "This problem is still open." No later statement found.
-- Searches done (Dec 20-21, 2026):
+- Searches done (Dec 20, 2026):
   - OpenAlex citing works of Liflyand 2006: 46.
   - OpenAlex full text: "Lebesgue constants" + "Nazarov" (from 2024) 14; "Lebesgue constant" + "multiple Fourier series" (from 2024) 11.
   - arXiv API: abs:"Lebesgue constants" 107. The 2025–26 hits were screened: interpolation, Vilenkin systems, Leja points; none on multiple Fourier partial sums.
@@ -342,7 +342,7 @@ N235: NO CHANGE - nothing on the forced constant-coefficient chain; 2026 dyadic 
 - Most recent confirmation of openness:
   - Q2: McAuley, arXiv:2601.04002 v2 (Feb 2026): "For fields with slower covariance decay (i.e., long-range dependence), precise asymptotics have not been established, but lower and upper bounds are known."
   - Q5: Muirhead–Rivera–Vanneuville (2023): "our result does not settle the boundedness of zero level lines". Severo, arXiv:2208.04340: "remains open for the important example of the monochromatic random wave". No later result.
-- Searches done (Dec 20-21, 2026):
+- Searches done (Dec 20, 2026):
   - OpenAlex citing works:
     - Muirhead–Rivera–Vanneuville 34;
     - Beliaev–McAuley–Muirhead 2024 18 and 2025 5;
@@ -357,7 +357,7 @@ N235: NO CHANGE - nothing on the forced constant-coefficient chain; 2026 dyadic 
 - Citations: Zhehui Wang, "Sharp lower bounds for the volumes of nodal and positivity sets of harmonic functions", arXiv:2609.11444 (v1 Sep 10, v2 Sep 22, 2026).
   - Theorem 1.6 claims a lower bound for the volume of the positivity set in terms of the doubling index, of order (log N)^{1−n} (exact statement in the sheet). For harmonic polynomials of degree n in R³ this would answer the question.
   - The preprint discloses AI assistance; the author states he verified the proofs.
-  - As of Dec 21, 2026: no journal version, 0 citing works (OpenAlex), and no independent verification found. The later Foster–Greilhuber–Jiang–Wang paper, "Sharp upper bounds for critical sets of harmonic functions", arXiv:2612.11442 (Dec 7, 2026), shares an author and does not cite 2609.11444, so it is not independent confirmation.
+  - As of Dec 20, 2026: no journal version, 0 citing works (OpenAlex), and no independent verification found. The later Foster–Greilhuber–Jiang–Wang paper, "Sharp upper bounds for critical sets of harmonic functions", arXiv:2612.11442 (Dec 7, 2026), shares an author and does not cite 2609.11444, so it is not independent confirmation.
 - Match check: if correct, Theorem 1.6 answers the question as stated, with a logarithmic rather than polynomial bound. Under the policy (AI-assisted, unrefereed) it stays CLAIMED.
 - Link check:
   - https://arxiv.org/abs/2609.11444: 200, title as above, Wang, Zhehui; v2 Sep 22, 2026; no journal reference.
@@ -365,7 +365,7 @@ N235: NO CHANGE - nothing on the forced constant-coefficient chain; 2026 dyadic 
   - https://doi.org/10.1353/ajm.2005.0030 → 302; Crossref 200: "Sign and area in nodal geometry of Laplace eigenfunctions", Fëdor Nazarov, Leonid Polterovich, Mikhail Sodin, Amer. J. Math. 127 (2005) 879–910.
   - https://arxiv.org/abs/math/0402412: 200.
 - Most recent confirmation of openness: no refereed answer exists. The refereed best bound recorded in the sheet (polynomially small) is unchanged.
-- Searches done (Dec 20-21, 2026):
+- Searches done (Dec 20, 2026):
   - OpenAlex citing works: Nazarov–Polterovich–Sodin 52 (2026 items screened); Wang 0.
   - OpenAlex full text: "positivity set" + "harmonic" 1372 (too broad); "doubling index" (from 2025-06-01) 1008 (too broad).
   - arXiv API: abs:"positivity set" AND abs:harmonic 2 (the 2026 hit is unrelated).
@@ -391,7 +391,7 @@ N235: NO CHANGE - nothing on the forced constant-coefficient chain; 2026 dyadic 
   - https://mathoverflow.net/questions/424893: 200, "Triangles that can be cut into mutually congruent and non-convex polygons".
 - Anticipation: not found. The project's SAT impossibility results for grid-aligned pieces (side 7: 7 cell-made, and 7, 14 and 42 tile-made; side 11: 11 cell-made) do not appear in the literature.
 - Most recent confirmation of openness: MathOverflow question 424893 (answer edited Aug 3, 2025): "5 is possible, and 13, but 7 is elusive." The sheet's blog quote of May 15, 2025 says the same. No 2026 statement found.
-- Searches done (Dec 20-21, 2026):
+- Searches done (Dec 20, 2026):
   - OpenAlex citing works: Beeson 2018 (seven triangles) 4; Patrakeev 0.
   - OpenAlex full text: "congruent pieces" + "equilateral triangle" 30; "congruent triangles" + "equilateral triangle" (from 2025-06-01) 74.
   - arXiv API: abs:"equilateral triangle" AND abs:congruent 18 (2026 hits screened; only 2607.19572 relevant).
@@ -410,7 +410,7 @@ N235: NO CHANGE - nothing on the forced constant-coefficient chain; 2026 dyadic 
   - the necessary decay F(x) ≤ γ' x^{2ℓ₂−1}, via arithmetic progressions;
   - the result for dilates of unions of arcs.
 - Most recent confirmation of openness: indirect only, as in the sheet. Nothing specific to the random model was found.
-- Searches done (Dec 20-21, 2026):
+- Searches done (Dec 20, 2026):
   - OpenAlex citing works as listed above.
   - OpenAlex full text: "random sparse" + "trigonometric polynomials" 17; "Zygmund inequality" (from 2024) 992 (too broad).
   - arXiv API: abs:random AND abs:sparse AND abs:"trigonometric polynomials" 6 (none relevant).
@@ -450,7 +450,7 @@ N235: NO CHANGE - nothing on the forced constant-coefficient chain; 2026 dyadic 
   - Zhang's theorem concerns arbitrary frequencies with E inside a short interval. The two are complementary and neither contains the other.
   - The sheet's "Previous results" and "Best known results" should add the interval case.
 - Most recent confirmation of openness (general E): no explicit statement. Zhang (2026) treats only extrapolation across one interval; Friedland (2026) does not give B(0+) = 0 (sheet).
-- Searches done (Dec 20-21, 2026):
+- Searches done (Dec 20, 2026):
   - OpenAlex citing works: Nazarov's 1993 Turán-lemma paper 14 + 5; Nazarov 2000 20.
   - OpenAlex full text: "Turan lemma" 97; "Turán lemma" 97; "Nazarov-Turan" 19.
   - arXiv API: abs:Turan AND abs:lemma 9 (none on this question).
@@ -478,7 +478,7 @@ N235: NO CHANGE - nothing on the forced constant-coefficient chain; 2026 dyadic 
   - the 124 citing works of Katz–Pavlović or the 41 of Cheskidov–Friedlander–Pavlović;
   - the 2026 papers above.
 - Most recent confirmation of openness: the problem page itself (2006–2010); no later mention.
-- Searches done (Dec 20-21, 2026):
+- Searches done (Dec 20, 2026):
   - OpenAlex citing works: Katz–Pavlović 124; Cheskidov–Friedlander–Pavlović 41.
   - OpenAlex full text: "Katz-Pavlovic" 39; "dyadic model" + "Euler" (from 2025) 87.
   - arXiv API: abs:"dyadic model" 65 (2025–26 hits screened).
@@ -487,4 +487,4 @@ N235: NO CHANGE - nothing on the forced constant-coefficient chain; 2026 dyadic 
 
 ### Notes outside the 20 verdicts
 - N065 (E N_z = 8/3, outside this batch): the removed repository manuscript under N066 claims in its title that E N_z < 8/3, the same answer as the project's verified result. It was mass-posted and removed as spam on Dec 18, 2026, so it is not literature under the policy. Whoever checks N065 should know it existed.
-- Tool limits: from Dec 21 the zbMATH web interface returned a bot-protection page, and its API returned HTTP 502 earlier, so four zbMATH counts are missing. The arXiv API was throttled (HTTP 429) for two queries, which succeeded on retry. Some web-search strings from earlier in the run were not retained; those lines say so.
+- Tool limits: from Dec 20 the zbMATH web interface returned a bot-protection page, and its API returned HTTP 502 earlier, so four zbMATH counts are missing. The arXiv API was throttled (HTTP 429) for two queries, which succeeded on retry. Some web-search strings from earlier in the run were not retained; those lines say so.

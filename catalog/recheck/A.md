@@ -32,7 +32,7 @@ N034: NO CHANGE - 𝔹 on (1, √3) still unknown; the project's partial result 
 - Match check: The question concerns the strong (A_{p,0}) condition of Nazarov–Treil (1996) for operator weights with dim E = ∞. All new works use operator A_p-type, Bergman/Carleson-square or directional-integrability conditions; none mentions (A_{p,0}), so nothing settles even part of the open-ended question.
 - Link check: https://arxiv.org/abs/2612.24981 → HTTP 200, "The Bergman projection via averages of dyadic sparse operators", Adem Limani, Sandra Pott. https://arxiv.org/abs/2609.28521 → HTTP 200, "The Bergman projection with operator weights", Xu Chunxu, Dong Jianxiang. https://arxiv.org/abs/2604.18303 → HTTP 200, "Real-variable theory of function spaces with operator-valued A_p weights in Banach spaces".
 - Most recent confirmation of openness (general area; the exact question is not restated anywhere): HLYY, arXiv:2604.18303, abstract: "the majority of previous results in the infinite-dimensional operator-valued setting deal with "no go" theorems, showing the impossibility of some prospective generalizations."
-- Searches done (Dec 20-21, 2026): abs:"operator weights" OR abs:"operator weight", arXiv API, 78 hits (15 newest screened); title/abstract "operator weights" OR "operator-valued weights" from 2026-01-01, OpenAlex, 74 (mostly off-topic); works citing Nazarov–Treil 1996 ("The hunt for a Bellman function"), OpenAlex, 3; web search on operator-valued A_p weights in infinite dimensions, 5 results.
+- Searches done (Dec 20, 2026): abs:"operator weights" OR abs:"operator weight", arXiv API, 78 hits (15 newest screened); title/abstract "operator weights" OR "operator-valued weights" from 2026-01-01, OpenAlex, 74 (mostly off-topic); works citing Nazarov–Treil 1996 ("The hunt for a Bellman function"), OpenAlex, 3; web search on operator-valued A_p weights in infinite dimensions, 5 results.
 
 ### N010 (P013-Q4): Characterize the measures that embed analytic vector functions (dim H = ∞)
 - Verdict: NO CHANGE
@@ -40,7 +40,7 @@ N034: NO CHANGE - 𝔹 on (1, √3) still unknown; the project's partial result 
 - Match check: The sheet asks for a checkable characterization of operator measures μ with ∫(dμ f, f) ≤ C‖f‖²_{H²(H)} for analytic f, dim H = ∞. No 2017–2026 work gives one. The 2026 operator-weighted Bergman papers (N002) concern absolutely continuous operator weights on Bergman spaces, not Hardy-space embeddings of general operator measures.
 - Link check: https://doi.org/10.1007/s00039-017-0400-4 → HTTP 200; Crossref record HTTP 200: "Vectorial Hankel operators, Carleson embeddings, and notions of BMOA", Eskil Rydhe, GAFA 27(2) 427–451. https://arxiv.org/abs/1604.05505 → HTTP 200, same title, Rydhe, Eskil (v4, DOI field matches).
 - Most recent confirmation of openness: Rydhe (2017), arXiv abstract: "Nehari-Page BMOA is not characterized by the natural anti-analytic Carleson embedding condition ... boundedness of an analytic Carleson embedding does not imply that the anti-analytic ditto is bounded." Flag: the sheet's quote ("Obtaining concrete characterizations ... has proven to be notoriously hard") is not in the arXiv abstract. It could not be confirmed on the publisher page or in the Crossref record (no abstract there). Please re-verify it against the published version or replace it.
-- Searches done (Dec 20-21, 2026): works citing Nazarov–Treil–Volberg 1997 (C. R. Acad. Sci. counterexample), OpenAlex, 45; abs:"Carleson embedding" AND abs:operator, arXiv API, 51 (15 newest screened); web search on the infinite-dimensional Carleson embedding and operator measures, 5 results.
+- Searches done (Dec 20, 2026): works citing Nazarov–Treil–Volberg 1997 (C. R. Acad. Sci. counterexample), OpenAlex, 45; abs:"Carleson embedding" AND abs:operator, arXiv API, 51 (15 newest screened); web search on the infinite-dimensional Carleson embedding and operator measures, 5 results.
 
 ### N012 (P018-Q2): Is solvability of the interpreted Bellman equation necessary or sufficient?
 - Verdict: NO CHANGE
@@ -48,7 +48,7 @@ N034: NO CHANGE - 𝔹 on (1, √3) still unknown; the project's partial result 
 - Match check: The question (Nazarov–Treil–Volberg 2001, §5) is methodological, with no fixed class of problems; no paper poses or answers it in general.
 - Link check: https://doi.org/10.4171/mems/30 → HTTP 200; Crossref HTTP 200: "Bellman Functions on Simple Non-Convex Domains in the Plane", Ivanisvili, Stolyarov, Vasyunin, Zatitskii, Memoirs EMS, issued 2026-07-07. https://arxiv.org/abs/2305.03523 → HTTP 200, same title.
 - Most recent confirmation of openness: none found (not restated after the source).
-- Searches done (Dec 20-21, 2026): works citing Nazarov–Treil–Volberg 2001 ("Bellman function in stochastic control and harmonic analysis"), OpenAlex, 101; abs:"Bellman function" AND abs:viscosity, arXiv API, 1 (irrelevant); title/abstract "Bellman function" "non-convex" from 2026-01-01, OpenAlex, 1 (the Memoir).
+- Searches done (Dec 20, 2026): works citing Nazarov–Treil–Volberg 2001 ("Bellman function in stochastic control and harmonic analysis"), OpenAlex, 101; abs:"Bellman function" AND abs:viscosity, arXiv API, 1 (irrelevant); title/abstract "Bellman function" "non-convex" from 2026-01-01, OpenAlex, 1 (the Memoir).
 
 ### N013 (P024-Q1): Operators that almost intertwine two singular unitary operators
 - Verdict: NO CHANGE
@@ -56,7 +56,7 @@ N034: NO CHANGE - 𝔹 on (1, √3) still unknown; the project's partial result 
 - Match check: The open-ended question asks what can be said about an operator Z that almost intertwines two singular unitaries (e.g. up to rank one). Apart from the Liaw–Treil Clark-model papers already in the sheet, no work addresses it.
 - Link check: https://arxiv.org/abs/2612.00229 → HTTP 200, "Normal rank-one perturbations of compressed shifts", Jabłoński, Pietrzycki, Sarkar, Stochel.
 - Most recent confirmation of openness: none found.
-- Searches done (Dec 20-21, 2026): works citing Nazarov–Volberg 2002 (J. Anal. Math. 87), OpenAlex, 77; abs:intertwining AND abs:singular AND abs:unitary, arXiv API, 9; title/abstract "rank one perturbations" unitary from 2026-01-01, OpenAlex, 7; web search on rank-one perturbations, the Clark model and singular unitaries, 5 results.
+- Searches done (Dec 20, 2026): works citing Nazarov–Volberg 2002 (J. Anal. Math. 87), OpenAlex, 77; abs:intertwining AND abs:singular AND abs:unitary, arXiv API, 9; title/abstract "rank one perturbations" unitary from 2026-01-01, OpenAlex, 7; web search on rank-one perturbations, the Clark model and singular unitaries, 5 results.
 
 ### N015 (P032-Q1): The Iwaniec conjecture ‖B‖_{L^p→L^p} = p* − 1
 - Verdict: CLAIMED (unrefereed AI-assisted claim)
@@ -71,7 +71,7 @@ N034: NO CHANGE - 𝔹 on (1, √3) still unknown; the project's partial result 
 - Match check: Corollary 2 is exactly the sheet's statement (all 1 < p < ∞, constant p* − 1, S on L^p(C)). Only the status policy prevents SOLVED: the key ideas are AI-generated, the paper is unrefereed and self-described as preliminary, and the formalization does not count.
 - Link check: https://arxiv.org/abs/2609.28311 → HTTP 200, title as above, authors Agazzi, Astala, Bañuelos, …, Volberg, Yang; latest v2 8 Oct 2026. https://arxiv.org/abs/2608.23388 → HTTP 200, "Quasiconvexity of the Burkholder function on symmetric matrices". https://arxiv.org/abs/2609.12238 → HTTP 200. https://arxiv.org/abs/2609.13573 → HTTP 200 (titles in N016).
 - Most recent confirmation of openness (just before the claim): F. D'Emilio, arXiv:2609.12238 (10 Sep 2026): "The optimal constants for the Euclidean Riesz vector and the Beurling transform remain unknown." K. Domelevo, S. Petermichl, arXiv:2609.13573 (v2 15 Sep 2026): "the conjectured estimate for the Lp norms of the Beurling–Ahlfors transform remains a fascinating open question". After 23 Sep 2026, no statement was found that calls the problem open or disputes the claim.
-- Searches done (Dec 20-21, 2026):
+- Searches done (Dec 20, 2026):
   - Works citing arXiv:2609.28311, OpenAlex: 8.
   - Works citing Volberg–Nazarov 2004 ("Heating of the Ahlfors–Beurling operator"), OpenAlex: 70.
   - Title/abstract "Beurling-Ahlfors" from 2026-01-01, OpenAlex: 11.
@@ -98,7 +98,7 @@ N034: NO CHANGE - 𝔹 on (1, √3) still unknown; the project's partial result 
   - https://arxiv.org/abs/2611.00932 → HTTP 200, "A dual approach to L^p estimates for orthogonal martingales satisfying the differential subordination", Bañuelos, Osękowski.
   - https://arxiv.org/abs/2611.11788 → HTTP 200, "On the sharp weak-type inequality for Riesz transforms", Bañuelos, Hormozi, Volberg.
 - Most recent confirmation of openness: none (the question is not restated). Related: Domelevo–Petermichl (2026) note that 2(p* − 1) "is the best currently available for the full discrete Beurling–Ahlfors operator".
-- Searches done (Dec 20-21, 2026): works citing Volberg–Nazarov 2004, OpenAlex, 70; title/abstract "differential subordination" from 2026-01-01, OpenAlex, 82 (mostly geometric function theory, off-topic); web search on discrete Beurling–Ahlfors and Burkholder's function without subordination, 5 results; abs:"differential subordination", arXiv API, rate-limited (not completed).
+- Searches done (Dec 20, 2026): works citing Volberg–Nazarov 2004, OpenAlex, 70; title/abstract "differential subordination" from 2026-01-01, OpenAlex, 82 (mostly geometric function theory, off-topic); web search on discrete Beurling–Ahlfors and Burkholder's function without subordination, 5 results; abs:"differential subordination", arXiv API, rate-limited (not completed).
 
 ### N017 (P043-Q1, P077-Q1): Real-variable two-weight characterization for Calderón–Zygmund operators
 - Verdict: NO CHANGE
@@ -113,7 +113,7 @@ N034: NO CHANGE - 𝔹 on (1, √3) still unknown; the project's partial result 
   - https://doi.org/10.1016/j.jfa.2023.110139 → HTTP 200. Crossref HTTP 200: title as above, Alexis, Sawyer, Uriarte-Tuero, JFA 285(11) 110139.
   - https://arxiv.org/abs/2302.13920 → HTTP 200, "An optimal reprise of the NTV conjecture for the Hilbert transform".
 - Most recent confirmation of openness: Alexis–Luna-Garcia–Sawyer–Uriarte-Tuero, JLMS 113 (2026): "In the case that σ and ω are doubling measures, this result was extended to vector Riesz transforms in [LaWi], and partial progress towards a T1 theorem for Calderón-Zygmund operators was made in [SaShUr7, AlSaUr]."
-- Searches done (Dec 20-21, 2026): works citing Nazarov–Treil–Volberg 2008 (individual Haar multipliers), OpenAlex, 87; works citing Nazarov–Reznikov–Treil–Volberg 2013 (L² bump), OpenAlex, 36; abs:"two weight" AND abs:"Riesz transform", arXiv API, 19; title/abstract "two weight" "Calderon-Zygmund" doubling from 2026-01-01, OpenAlex, 0; web search on two-weight T1 theorems for doubling measures, 5 results.
+- Searches done (Dec 20, 2026): works citing Nazarov–Treil–Volberg 2008 (individual Haar multipliers), OpenAlex, 87; works citing Nazarov–Reznikov–Treil–Volberg 2013 (L² bump), OpenAlex, 36; abs:"two weight" AND abs:"Riesz transform", arXiv API, 19; title/abstract "two weight" "Calderon-Zygmund" doubling from 2026-01-01, OpenAlex, 0; web search on two-weight T1 theorems for doubling measures, 5 results.
 
 ### N019 (P077-Q3): How can one bump general (non-absolutely-continuous) measures?
 - Verdict: NO CHANGE
@@ -121,7 +121,7 @@ N034: NO CHANGE - 𝔹 on (1, √3) still unknown; the project's partial result 
 - Match check: The sheet asks for a bump-type sufficient condition for two-weight CZO bounds when μ, ν may be singular. Every bump result found, including the 2026 separated-bump claims (N020), assumes absolutely continuous weights.
 - Link check: https://arxiv.org/abs/2603.05382 → HTTP 200, "Weighted Sobolev Inequalities via the Meyers--Ziemer Framework: Measures, Isoperimetric Inequalities, and Endpoint Estimates", Bortz, Moen, Olivo, Pérez, Rela.
 - Most recent confirmation of openness: none found (not restated after the source, Nazarov–Reznikov–Treil–Volberg 2013).
-- Searches done (Dec 20-21, 2026): works citing Nazarov–Reznikov–Treil–Volberg 2013, OpenAlex, 36; abs:"two weight" AND abs:measures AND abs:bump, arXiv API, 2; title/abstract "two weight" bump measures singular from 2026-01-01, OpenAlex, 0.
+- Searches done (Dec 20, 2026): works citing Nazarov–Reznikov–Treil–Volberg 2013, OpenAlex, 36; abs:"two weight" AND abs:measures AND abs:bump, arXiv API, 2; title/abstract "two weight" bump measures singular from 2026-01-01, OpenAlex, 0.
 
 ### N020 (P087-Q1): The one-sided separated bump conjecture
 - Verdict: CLAIMED (unrefereed AI-assisted claim)
@@ -139,7 +139,7 @@ N034: NO CHANGE - 𝔹 on (1, √3) still unknown; the project's partial result 
   - https://doi.org/10.1090/proc/15712 → HTTP 403 (publisher blocks scripted access). Crossref HTTP 200: "On separated bump conditions for Calderón-Zygmund operators", Andrei Lerner, Proc. AMS 150(3) 1197–1208.
   - https://arxiv.org/abs/2008.05866 → HTTP 200, same title, Lerner.
 - Most recent confirmation of openness (refereed literature): Lerner, Proc. AMS 150 (2022): "This conjecture is still open. In the particular case when A(t) = t^p/log^{1+ε}(e+t) it was confirmed in [2, 5, 6]; in general, (5.1) and (5.2) represent the currently best known bounds towards this conjecture."
-- Searches done (Dec 20-21, 2026):
+- Searches done (Dec 20, 2026):
   - Works citing, OpenAlex: Nazarov–Reznikov–Volberg 2013 (one-sided bumping) 7; Lacey 2016 (Hokkaido) 23; Cruz-Uribe–Reznikov–Volberg 2014 (log bumps) 43; Zhou 2026 2.
   - Title/abstract searches from 2026-01-01, OpenAlex: "separated bump" 3 (the other two concern fractional commutators); "Orlicz bump" 2.
   - Two web searches (the separated bump conjecture; status of Zhou's preprint): 5 results each.
@@ -150,7 +150,7 @@ N034: NO CHANGE - 𝔹 on (1, √3) still unknown; the project's partial result 
 - Match check: Same setting as Theorem 3.1 (L^2, positive dyadic/sparse operators, then CZOs). Zhou claims the conclusion without the ε-conditions for regular Φ, which would answer "yes" in that case; the general case is only outlined. AI-assisted and unrefereed, so CLAIMED.
 - Link check: https://arxiv.org/abs/2610.35949 → HTTP 200 (as above). https://doi.org/10.14492/hokmj/1470139402 → HTTP 200; Crossref HTTP 200: "On the Separated Bumps Conjecture for Calderón-Zygmund Operators", Michael T. Lacey, Hokkaido Math. J. 45(2) 223–242. https://arxiv.org/abs/1310.3507 → HTTP 200, same title, Lacey.
 - Most recent confirmation of openness: as for N020 (Lerner, Proc. AMS 2022).
-- Searches done (Dec 20-21, 2026): shared with N020.
+- Searches done (Dec 20, 2026): shared with N020.
 
 ### N023 (P089-Q1): Lerner's inequality for the centered maximal function
 - Verdict: NO CHANGE
@@ -170,7 +170,7 @@ N034: NO CHANGE - 𝔹 on (1, √3) still unknown; the project's partial result 
   - https://arxiv.org/abs/1908.08487 → HTTP 200.
   - https://arxiv.org/abs/2610.10247 → HTTP 200.
 - Most recent confirmation of openness: Zbarsky (JGA 2021), as quoted in the sheet: "It is natural to ask what is the maximal p_0(K) for which if 1<p<p_0(K) then [Lerner's inequality] holds." No later work treats d ≥ 3.
-- Searches done (Dec 20-21, 2026):
+- Searches done (Dec 20, 2026):
   - Works citing, OpenAlex: Ivanisvili–Zbarsky 2019 3; Zbarsky 2021 2; Ivanisvili–Jaye–Nazarov 2017 5.
   - arXiv API: abs:"maximal function" AND abs:"lower bound" 21; abs:"uncentered maximal" 14.
   - Title/abstract "centered maximal" "lower bound" from 2026-01-01, OpenAlex: 1 (a numerical weak-type-constant record on a public data repository; unrelated).
@@ -182,7 +182,7 @@ N034: NO CHANGE - 𝔹 on (1, √3) still unknown; the project's partial result 
 - Match check: No work compares the two suprema (multipliers in [−1, 1] versus ±1) of the weighted weak (1,1) norm over dyadic A_1 weights with [w]_{A_1} ≤ Q.
 - Link check: https://arxiv.org/abs/2611.22671 → HTTP 200, "Sharp Weak-Type Inequalities for Scalar and Matrix Weights", Bu, Fan; Yang, Dachun; Yuan, Wen.
 - Most recent confirmation of openness: none found after the source (Nazarov–Reznikov–Vasyunin–Volberg, arXiv:1506.04710, §3.4, which poses the question).
-- Searches done (Dec 20-21, 2026): works citing Nazarov–Reznikov–Vasyunin–Volberg 2015, OpenAlex, 22; abs:"martingale transform" AND abs:"weak type", arXiv API, 8; abs:Bellman AND abs:"weak type" AND abs:weight, arXiv API, 3; web search on weighted weak-type bounds for martingale transforms via Bellman functions, 5 results.
+- Searches done (Dec 20, 2026): works citing Nazarov–Reznikov–Vasyunin–Volberg 2015, OpenAlex, 22; abs:"martingale transform" AND abs:"weak type", arXiv API, 8; abs:Bellman AND abs:"weak type" AND abs:weight, arXiv API, 3; web search on weighted weak-type bounds for martingale transforms via Bellman functions, 5 results.
 
 ### N027 (P099-Q3, P109-Q2): A Bellman function for the weighted weak-type estimate
 - Verdict: NO CHANGE
@@ -192,7 +192,7 @@ N034: NO CHANGE - 𝔹 on (1, √3) still unknown; the project's partial result 
 - Match check: The sheet asks for the Bellman function (the sharp supersolution / Monge–Ampère solution) for the weighted weak-type estimate of martingale transforms with [w]_{A_1} ≤ Q, or at least the sharp C(Q). The order Q log Q is known (sheet); nothing new on the function or the exact constant.
 - Link check: https://arxiv.org/abs/2609.14430 → HTTP 200, title as above, Osekowski, Adam. https://arxiv.org/abs/1612.03958 → HTTP 200, "On weak weighted estimates of martingale transform", Nazarov, Reznikov, Vasyunin, Volberg (journal-ref Anal. PDE 11 (2018) 2089–2109). https://doi.org/10.2140/apde.2018.11.2089 → HTTP 200; Crossref: "On weak weighted estimates of the martingale transform and a dyadic shift", Anal. PDE 11(8) 2089–2109.
 - Most recent confirmation of openness: Nazarov–Reznikov–Vasyunin–Volberg, Anal. PDE 11 (2018): "However for now this task is too difficult for us." No later statement or construction found.
-- Searches done (Dec 20-21, 2026): works citing Nazarov–Reznikov–Vasyunin–Volberg 2018, OpenAlex, 18; works citing Nazarov–Reznikov–Vasyunin–Volberg 2015, OpenAlex, 22; arXiv API queries as for N026 (8 and 3); title/abstract "weak type" "martingale transform" weight from 2026-01-01, OpenAlex, 1 (Walsh–Carleson operators; unrelated); web search, 5 results.
+- Searches done (Dec 20, 2026): works citing Nazarov–Reznikov–Vasyunin–Volberg 2018, OpenAlex, 18; works citing Nazarov–Reznikov–Vasyunin–Volberg 2015, OpenAlex, 22; arXiv API queries as for N026 (8 and 3); title/abstract "weak type" "martingale transform" weight from 2026-01-01, OpenAlex, 1 (Walsh–Carleson operators; unrelated); web search, 5 results.
 
 ### N028 (P103-Q1): What information is lost when Calderón–Zygmund operators are replaced by sparse operators?
 - Verdict: NO CHANGE
@@ -210,7 +210,7 @@ N034: NO CHANGE - 𝔹 on (1, √3) still unknown; the project's partial result 
   - https://arxiv.org/abs/2611.29784 → HTTP 200.
   - https://arxiv.org/abs/2603.08446 → HTTP 200, "Cancellative sparse domination", Conde Alonso, Lorist, Rey.
 - Most recent confirmation of openness: not applicable (programmatic).
-- Searches done (Dec 20-21, 2026): works citing Lerner–Nazarov 2019 ("Intuitive dyadic calculus"), OpenAlex, 286 retrieved (Oct 2025 – Dec 2026 entries screened); abs:"sparse domination", arXiv API, 125 (30 newest screened); title/abstract "sparse domination" from 2026-01-01, OpenAlex, 45.
+- Searches done (Dec 20, 2026): works citing Lerner–Nazarov 2019 ("Intuitive dyadic calculus"), OpenAlex, 286 retrieved (Oct 2025 – Dec 2026 entries screened); abs:"sparse domination", arXiv API, 125 (30 newest screened); title/abstract "sparse domination" from 2026-01-01, OpenAlex, 45.
 
 ### N029 (P107-Q1): The true dependence of A(n,p,λ) − 1 on the dimension
 - Verdict: NO CHANGE
@@ -234,7 +234,7 @@ N034: NO CHANGE - 𝔹 on (1, √3) still unknown; the project's partial result 
   - (vii) ε*_K(n,p,1) ≥ 1/(66A_0²p³) via Bourgain's dimension-free theorem and a Boman-type covering.
   - (viii) inf_n ε*(n,p,λ) > 0 for balls and cross-polytopes.
 - Most recent confirmation of openness: Ivanisvili–Jaye–Nazarov (IMRN 2017): "This dependence is a direct consequence of our use of the Besicovitch covering lemma, and we do not know what the true dependence should be." Lerner (BLMS 2026), as quoted in the sheet: "Observe that the constant B_n in Lemma … comes from the Besicovitch covering theorem."
-- Searches done (Dec 20-21, 2026): works citing Ivanisvili–Jaye–Nazarov 2017, OpenAlex, 5; abs:"uncentered maximal", arXiv API, 14; abs:"maximal function" AND abs:"lower bound", arXiv API, 21; title/abstract "uncentered maximal" "lower bound" from 2026-01-01, OpenAlex, 0; two web searches (uncentered maximal lower bounds in any dimension; L^p norms of maximal operators), 5 results each.
+- Searches done (Dec 20, 2026): works citing Ivanisvili–Jaye–Nazarov 2017, OpenAlex, 5; abs:"uncentered maximal", arXiv API, 14; abs:"maximal function" AND abs:"lower bound", arXiv API, 21; title/abstract "uncentered maximal" "lower bound" from 2026-01-01, OpenAlex, 0; two web searches (uncentered maximal lower bounds in any dimension; L^p norms of maximal operators), 5 results each.
 
 ### N032 (P114-Q3): Does scalar sparse domination imply convex body domination?
 - Verdict: CLAIMED (unrefereed AI-assisted claim)
@@ -261,7 +261,7 @@ N034: NO CHANGE - 𝔹 on (1, √3) still unknown; the project's partial result 
   - (ii) The project's upper bounds for CZOs (pointwise C_T n; forms C_T n log(n+1)) are matched or superseded by the claimed bounds. Forms: ≲ n for every operator with a scalar sparse form bound, removing the logarithm. Pointwise: ≲ n^{max(1/r,1/2)}, which equals n at r = 1.
   - (iii) The equivalence of pointwise convex body domination with scalar domination of all θ·f by one sparse family is in substance in Nazarov–Petermichl–Treil–Volberg (2017) and is used in Laukkarinen–Lorist (formulas (4.7)–(4.8)).
 - Most recent confirmation of openness: none independent; Hytönen (2024) and Laukkarinen–Lorist are the only works on the question, and no statement after 10 Dec 2026 was found.
-- Searches done (Dec 20-21, 2026):
+- Searches done (Dec 20, 2026):
   - Works citing, OpenAlex: Nazarov–Petermichl–Treil–Volberg 2017 98; Hytönen 2024 11; Laukkarinen–Lorist 2026 2.
   - Title/abstract "convex body domination" from 2026-01-01, OpenAlex: 8.
   - ti:"convex body domination" and abs:"convex body" AND abs:sparse, arXiv API: result lists reviewed (up to 25 shown); totals not reliably logged because of rate limiting.
@@ -284,7 +284,7 @@ N034: NO CHANGE - 𝔹 on (1, √3) still unknown; the project's partial result 
   - https://doi.org/10.1090/proc/17420 → HTTP 403 (publisher blocks scripted access); Crossref HTTP 200: title as above, Grigori Karagulyan, Proc. AMS.
 - Anticipation: not found. The project's 1.286112 ≤ c ≤ 1.286115 (upper bound conditional) appears nowhere. OpenAlex lists 0 works citing the source, and the 2026 Chang–Wilson–Wolff papers work in other settings with non-sharp constants.
 - Most recent confirmation of openness: Nazarov–Vasyunin–Volberg (2022), §1: "There exists a positive constant c (whose exact value remains unknown to us) such that 𝔹(x)=cΦ(x) for all x≥√3".
-- Searches done (Dec 20-21, 2026): works citing Nazarov–Vasyunin–Volberg 2022, OpenAlex, 0; abs:"Chang-Wilson-Wolff", arXiv API, 9; title/abstract "Chang-Wilson-Wolff" from 2026-01-01, OpenAlex, 4; web search on the Chang–Wilson–Wolff Bellman function, 5 results; "Chang-Wilson-Wolff Bellman", zbMATH Open API, HTTP 502 (unavailable).
+- Searches done (Dec 20, 2026): works citing Nazarov–Vasyunin–Volberg 2022, OpenAlex, 0; abs:"Chang-Wilson-Wolff", arXiv API, 9; title/abstract "Chang-Wilson-Wolff" from 2026-01-01, OpenAlex, 4; web search on the Chang–Wilson–Wolff Bellman function, 5 results; "Chang-Wilson-Wolff Bellman", zbMATH Open API, HTTP 502 (unavailable).
 
 ### N034 (P135-Q2): What is 𝔹 on (1, √3)?
 - Verdict: NO CHANGE
@@ -293,8 +293,8 @@ N034: NO CHANGE - 𝔹 on (1, √3) still unknown; the project's partial result 
 - Link check: as for N033.
 - Anticipation: not found. The project's result that 𝔹 has no piece of the form αΦ + β on (0, √3) does not appear anywhere (no work cites the source, and no other work studies this function).
 - Most recent confirmation of openness: Nazarov–Vasyunin–Volberg (2022), §1: "we know 𝔹 exactly for x≤1, know it up to an absolute constant factor for x≥√3 and do not have any clear idea about what 𝔹 may be between 1 and √3."
-- Searches done (Dec 20-21, 2026): shared with N033.
+- Searches done (Dec 20, 2026): shared with N033.
 
 Notes for the coordinator:
-- arXiv API was rate-limited (HTTP 429) for part of Dec 21; zbMATH Open API returned HTTP 502 throughout. OpenAlex, Crossref and arXiv abstract pages were used instead.
+- arXiv API was rate-limited (HTTP 429) for part of Dec 20; zbMATH Open API returned HTTP 502 throughout. OpenAlex, Crossref and arXiv abstract pages were used instead.
 - Nothing was written to the repository; no git commands that modify state; no pull requests or comments.

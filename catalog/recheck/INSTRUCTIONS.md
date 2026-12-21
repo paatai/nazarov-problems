@@ -1,4 +1,4 @@
-# Literature re-check of the open and partial problems (continuation run, Dec 20-21, 2026)
+# Literature re-check of the open and partial problems (continuation run from Dec 20, 2026)
 
 Coordinator instructions given to every literature worker (verbatim below), followed by the batch lists. Results are recorded per batch in `catalog/recheck/<batch>.md`; every proposed SOLVED verdict gets a second, independent check before any status changes (see `catalog/recheck/LOG.md`).
 
@@ -44,7 +44,7 @@ Start with one summary line per problem: `N0xx: <VERDICT> - <one-line reason>`. 
 - Link check: each URL checked, HTTP status, title/authors as shown on the page.
 - Anticipation (only for problems marked "partial result of this project"): is the project's recorded partial result (see the sheet's "Our progress") already in the literature? Cite, or "not found".
 - Most recent confirmation of openness (if still open): citation + short quote.
-- Searches done (Dec 20-21, 2026): query, tool, hit count.
+- Searches done (Dec 20, 2026): query, tool, hit count.
 
 TIME: aim to finish within about 3 hours. Budget roughly 8-12 minutes per problem; spend more on problems whose literature status is UNCLEAR or PARTIALLY SOLVED, and on half-disk problems; famous conjectures (e.g. Iwaniec, Mahler, Yau, Landis, SQG blow-up, global attractor) need a focused check for a recent breakthrough or a claimed proof, with its acceptance status.
 

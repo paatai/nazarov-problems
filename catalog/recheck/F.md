@@ -61,7 +61,7 @@ N148: NO CHANGE - stays UNCLEAR; no constructive or sharp quantitative proof of 
   - **(iii):** "the order is at most n−1" is classical (Tijdeman 1971 §3). The rest of (iii) was not found.
   - **(iv), (vi):** not found. **(v):** already credited as known.
 - **Most recent confirmation of openness:** Friedland, arXiv:2606.24823 (unrefereed, Jun 2026), Lemma B.1: the number of zeros in D(z₀,r) "is at most C(m + σr)", with an unspecified absolute C. No paper restating Problem 1 was found.
-- **Searches done (Dec 20–21, 2026):**
+- **Searches done (Dec 20, 2026):**
   - **arXiv web search (abstract field unless noted):**
     - "exponential polynomial" zeros disc: 2
     - "exponential polynomials" zeros disk: 2
@@ -105,7 +105,7 @@ N148: NO CHANGE - stays UNCLEAR; no constructive or sharp quantitative proof of 
   - arxiv.org/abs/2504.18533: 200, Jung, Langowski, Ortiz, Vu.
   - arxiv.org/abs/2604.24900: 200, Limani.
 - **Most recent confirmation of openness:** Sartori 2023, Theorem 2.6, still assumes "R(V)<∞ and D(V) is a Λ(p′) system". No paper restating the conjecture was found.
-- **Searches done (Dec 20–21, 2026):**
+- **Searches done (Dec 20, 2026):**
   - **arXiv web:**
     - "Lambda(p)" uniqueness: 1
     - "Lambda(p)" logarithm: 1
@@ -127,7 +127,7 @@ N148: NO CHANGE - stays UNCLEAR; no constructive or sharp quantitative proof of 
 - **Match check:** no proof that log|f| ∈ L¹ for every f with spectrum in an arbitrary Zygmund spectrum (R(Λ) < ∞).
 - **Link check:** as in N127.
 - **Most recent confirmation of openness:** Sartori 2023 (quote as in N127). No later paper.
-- **Searches done (Dec 20–21, 2026):**
+- **Searches done (Dec 20, 2026):**
   - **arXiv web:**
     - Zygmund lacunary: 17
     - Zygmund "positive measure" Fourier: 0
@@ -151,7 +151,7 @@ N148: NO CHANGE - stays UNCLEAR; no constructive or sharp quantitative proof of 
   - arxiv.org/abs/2607.17505: Jiaqi Yu, Shanlin Huang.
 - **Anticipation:** not found for any project result: M₂(r) = 2r−1 and A₂ = 2; A(κ) → 4 for small spread; the fixed-ratio rate ρ(r); Theorem B; Proposition H.
 - **Most recent confirmation of openness:** Friedland 2026: "No sharpness is claimed for the absolute constant in the algebraic base."
-- **Searches done (Dec 20–21, 2026):**
+- **Searches done (Dec 20, 2026):**
   - **arXiv web:**
     - Turan zeros exponential: 1
     - "Turan-Nazarov": 1
@@ -181,7 +181,7 @@ N148: NO CHANGE - stays UNCLEAR; no constructive or sharp quantitative proof of 
   - arxiv.org/abs/2604.24900: Limani.
 - **Anticipation:** nothing anticipates the sharp one-sided Morgan theorem with one condition in distribution. As `paper/one-sided-morgan-distribution/STATUS.md` already notes, Havin–Jöricke pp. 128–137 and Levin's Lectures 24–25 remain unchecked (closed access).
 - **Most recent confirmation of openness:** no paper restates the problem; the latest related work (Jensen–Pilod–Ramos, Nov 2026) is pointwise.
-- **Searches done (Dec 20–21, 2026):**
+- **Searches done (Dec 20, 2026):**
   - **arXiv web:**
     - "one-sided" "uncertainty principle": 3
     - "decreasing rearrangement" Fourier: 7
@@ -224,7 +224,7 @@ N148: NO CHANGE - stays UNCLEAR; no constructive or sharp quantitative proof of 
 - **Most recent confirmation of openness:**
   - Iosevich–Jaming–Mayeli 2026: "The constant C(S,Σ) was later shown by Nazarov [32] to be of the form Ce^{C|S||Σ|} when G=ℝ".
   - Gan–Yang v2 (Dec 2026), quote above.
-- **Searches done (Dec 20–21, 2026):**
+- **Searches done (Dec 20, 2026):**
   - **arXiv web:**
     - "annihilating pair": 22
     - "Amrein-Berthier": 10
@@ -253,7 +253,7 @@ N148: NO CHANGE - stays UNCLEAR; no constructive or sharp quantitative proof of 
 - **Link check:** arxiv.org/abs/2603.21950: 200, Miquel Saucedo, Sergey Tikhonov, 23 Mar 2026. Sartori as in N127.
 - **Anticipation:** not found for any of the project's results (equivalence of the weak and strong forms, J translates, anchored unions, unions of k arcs, Lemma D, Proposition F).
 - **Most recent confirmation of openness:** no paper on unions of Zygmund spectra was found; Sartori (2023) still assumes R(Λ) < ∞ plus extra hypotheses.
-- **Searches done (Dec 20–21, 2026):**
+- **Searches done (Dec 20, 2026):**
   - **arXiv web:**
     - Zygmund lacunary: 17
     - Zygmund "positive measure" Fourier: 0
@@ -272,7 +272,7 @@ N148: NO CHANGE - stays UNCLEAR; no constructive or sharp quantitative proof of 
 - **Link check:** as in N132.
 - **Anticipation:** not found for power 1 up to a log factor on unions of K arcs, on Λ inside an interval of length N, or on periodic Swiss-cheese sets.
 - **Most recent confirmation of openness:** no paper states the problem; the latest related result (Sartori 2023) covers only a subclass.
-- **Searches done (Dec 20–21, 2026):** as in N132, plus arXiv web "Mikheev": 22 and "Lambda(p) sets": 2.
+- **Searches done (Dec 20, 2026):** as in N132, plus arXiv web "Mikheev": 22 and "Lambda(p) sets": 2.
 
 ### N134 (P005-Q5): Semi-one-sided uniqueness without the logarithmic factor
 - **Verdict:** NO CHANGE.
@@ -281,7 +281,7 @@ N148: NO CHANGE - stays UNCLEAR; no constructive or sharp quantitative proof of 
 - **Link check:** arxiv.org/abs/2310.20188: 200, Bartosz Malman.
 - **Anticipation:** not found for the project's results (no logarithm when the large values are localized; constant C > 64; reduction to an H² Turán lemma).
 - **Most recent confirmation of openness:** no paper states the problem, and no work citing N93 addresses its Theorem 2.4.
-- **Searches done (Dec 20–21, 2026):**
+- **Searches done (Dec 20, 2026):**
   - **arXiv web:** "one-sided" "uncertainty principle": 3. Morgan "uncertainty principle": 8. Benedicks "half-line": 0.
   - **OpenAlex:** "one-sided uncertainty principle" 2024+: 200. Full text Morgan one-sided Nazarov: 7. N93 citing: 14 plus 5.
   - **zbMATH:** "uncertainty principle" one-sided 2020–26: 1.
@@ -315,7 +315,7 @@ N148: NO CHANGE - stays UNCLEAR; no constructive or sharp quantitative proof of 
 - **Most recent confirmation of openness:**
   - JKSW (arXiv:2409.07093v1): "Also its validity for T = 1/γ is an open question."
   - Ohrysko (Oct 2026) still works with L ≥ 72.
-- **Searches done (Dec 20–21, 2026):**
+- **Searches done (Dec 20, 2026):**
   - **arXiv web:**
     - Littlewood "non-harmonic": 2
     - McGehee Pigno: 4
@@ -344,7 +344,7 @@ N148: NO CHANGE - stays UNCLEAR; no constructive or sharp quantitative proof of 
   - arXiv abs pages for 2203.05540, 2605.06025, 2606.02567, 2609.30409 and 2609.36163: all 200 with matching authors.
   - Crossref 200 for 10.1112/blms.70230 (Verreault) and 10.1006/jfan.1997.3111 (Lust-Piquard, J. Funct. Anal. 149(2) 352–376); doi.org returns 302 to the publisher.
 - **Most recent confirmation of openness:** Verreault §5.3 (quote above) reports no progress, and nothing later was found.
-- **Searches done (Dec 20–21, 2026):**
+- **Searches done (Dec 20, 2026):**
   - **arXiv web:**
     - "coefficient problem" Bang: 0
     - plank Nazarov: 0
@@ -377,7 +377,7 @@ N148: NO CHANGE - stays UNCLEAR; no constructive or sharp quantitative proof of 
     - The link to Ball's cotype-2 question.
   - `paper/large-spaces/STATUS.md` lists this paper as "Not inspected … it is not cited". Recommendation: cite it and position the reduction against Example (c) and Proposition 15.
 - **Most recent confirmation of openness:** Verreault §5.3 (see N139) does not mention the conjecture; no later work was found.
-- **Searches done (Dec 20–21, 2026):** as in N139, plus the Lust-Piquard full text.
+- **Searches done (Dec 20, 2026):** as in N139, plus the Lust-Piquard full text.
 
 ### N142 (P014-Q4): Is largeness determined by finite subsystems?
 - **Verdict:** NO CHANGE.
@@ -386,7 +386,7 @@ N148: NO CHANGE - stays UNCLEAR; no constructive or sharp quantitative proof of 
 - **Link check:** as in N141.
 - **Anticipation:** not found for lattice norms, unit balls closed in L², ℓ²-sums of finite blocks, or uniformly large interval sections, beyond the standard compactness argument.
 - **Most recent confirmation of openness:** Verreault §5.3 does not mention the question; no later work was found.
-- **Searches done (Dec 20–21, 2026):** as in N139.
+- **Searches done (Dec 20, 2026):** as in N139.
 
 ### N143 (P022-Q1): Bounding the Bang degree by the degree or by the Bernstein degree
 - **Verdict:** NO CHANGE (stays UNCLEAR).
@@ -400,7 +400,7 @@ N148: NO CHANGE - stays UNCLEAR; no constructive or sharp quantitative proof of 
   - arXiv abs pages 2606.08183 and 2610.21725 (Armin Rainer), 2606.04530 and 2606.04524 (Mithun Bhowmik, Sanjib Pradhan), math/0208233 (Nazarov, Sodin, Volberg): all 200 with matching authors.
   - Crossref 200: 10.7146/math.scand.a-14449 (NSV, Math. Scand. 95 (2004), from p. 59); 10.1016/j.aim.2022.108565 (Pierzchała).
 - **Most recent confirmation of openness:** Rainer 2026 (quote above).
-- **Searches done (Dec 20–21, 2026):**
+- **Searches done (Dec 20, 2026):**
   - **arXiv web:**
     - "Bang degree": 2
     - "Bang degree" (all fields): 2
@@ -419,7 +419,7 @@ N148: NO CHANGE - stays UNCLEAR; no constructive or sharp quantitative proof of 
 - **Match check:** no estimate of n_{f+g}, n_{fg}, n_{f/g} or n_{f′} in terms of n_f and n_g.
 - **Link check:** as in N143.
 - **Most recent confirmation of openness:** Rainer (Oct 2026) gives only class-level closure.
-- **Searches done (Dec 20–21, 2026):** as in N143.
+- **Searches done (Dec 20, 2026):** as in N143.
 
 ### N145 (P022-Q3): Invariance of the Bang degree under real-analytic diffeomorphisms
 - **Verdict:** NO CHANGE (stays UNCLEAR).
@@ -429,7 +429,7 @@ N148: NO CHANGE - stays UNCLEAR; no constructive or sharp quantitative proof of 
 - **Match check:** no estimate n_{f∘φ} ≤ C n_f + C′ was found.
 - **Link check:** as in N143.
 - **Most recent confirmation of openness:** no paper on composition was found (Jun–Oct 2026 works checked).
-- **Searches done (Dec 20–21, 2026):** as in N143.
+- **Searches done (Dec 20, 2026):** as in N143.
 
 ### N147 (P026-Q2): Disc version with capacity
 - **Verdict:** NO CHANGE (stays UNCLEAR).
@@ -438,7 +438,7 @@ N148: NO CHANGE - stays UNCLEAR; no constructive or sharp quantitative proof of 
 - **Link check:** arxiv.org/abs/math/0301217: 200, Borichev, Nazarov, Sodin. Crossref 200 for 10.7146/math.scand.a-14448 (Math. Scand. 95 (2004), from p. 44).
 - **Anticipation:** the exact Green-capacity bound is "known in substance", as the sheet itself says. No anticipation of the logarithmic-capacity obstructions was found.
 - **Most recent confirmation of openness:** no literature on the question was found; BNS has 4 citing works, none relevant.
-- **Searches done (Dec 20–21, 2026):**
+- **Searches done (Dec 20, 2026):**
   - **arXiv web:**
     - "logarithmic potential" sublevel: 0
     - Remez subharmonic: 0
@@ -459,7 +459,7 @@ N148: NO CHANGE - stays UNCLEAR; no constructive or sharp quantitative proof of 
   - arXiv abs pages 1505.03322 (Alexander Brudnyi), 1903.01749 (Sasha Sodin, with the Constr. Approx. reference) and 2601.06812 (Aver Kiro): all 200 with matching authors.
   - Crossref 200 for 10.1016/j.jat.2015.08.004, 10.14708/cm.v53i2.783 and 10.1007/s00365-020-09505-2.
 - **Most recent confirmation of openness:** Brudnyi 2015 (quote above); nothing later was found.
-- **Searches done (Dec 20–21, 2026):**
+- **Searches done (Dec 20, 2026):**
   - **arXiv web:**
     - "Bernstein quasianalytic": 0
     - Beurling quasianalytic: 10

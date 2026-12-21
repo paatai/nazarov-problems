@@ -910,14 +910,14 @@
 - 2026-12-11 09:58 PT — RE-ASSEMBLY after paper v17: REPORT.md regenerated, combined paper.pdf rebuilt (98 final papers, 2155 pp.), STATE.md final summary updated.
 - 2026-12-11 10:24 PT — FINAL REFRESH: all 195 problem PDFs rebuilt (0 failures); README index, OPEN_STATUS.md, CATALOG.md, REPORT.md regenerated (already current); paper.pdf content unchanged (98 final papers, 2155 pp.).
 
-## Continuation run (Sun Dec 20, 2026 ~19:05 PT - Mon Dec 21, 2026 ~19:05 PT)
+## Continuation run (24 hours from Sun Dec 20, 2026 ~19:05 PT)
 
 Owner request: continue from the current state (no restart of the catalogue); work on the problems that are still open or only
 partial; search the literature for problems already resolved; check issue #1 (a manuscript on moments of nonadaptive Bernoulli
 factories, proposed as relevant to N186) without commenting on or closing the issue. Rules unchanged (status disks; author line
 "Curated by Paata Ivanisvili"; no constant chasing; commit author Paata Ivanishvili, no trailers; no company e-mail), plus: every
-new PDF states that the proof was generated using Grok Bot using Grok Build. Work goes to the branch
-`cursor/nazarov-hunt-continuation-6ceb` and a pull request (not merged into main).
+new PDF states that the proof was generated using Grok Bot using Grok Build. Work goes to the branch of
+pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged into main.
 
 - 2026-12-20 19:05 PT — Run started. Read STATE.md, REPORT.md, targets/ROLES.md, targets/THIRD_PASS_CANDIDATES.md. State at start:
   237 problems; 43 solved in the literature (yellow), 42 solved here (green), 65 partial here (half), 87 open (red).
@@ -1012,3 +1012,16 @@ new PDF states that the proof was generated using Grok Bot using Grok Build. Wor
   mathematical change, not re-audited; acknowledgments now carry the Grok Build sentence).
 - 2026-12-20 20:28 PT — N044 UNCLEAR → SOLVED (preprint), yellow disk: the second check (`catalog/recheck/second_check_N044.md`)
   confirms Grigoriadis–Paparizos–Psaromiligkos, arXiv:2610.32922, a direct (not constructive) proof that A₂ implies Helson–Szegő.
+- 2026-12-20 20:35 PT — N100 (Lin's boundary uniqueness): constructor A reported (`targets/lin-boundary-uniqueness/constructor_A.md`,
+  unaudited); hostile audit (bc-cf89123d, `audit_hostile_A.md`) and blind reconstruction (bc-209e8916, `blind_reconstruction_A.md`)
+  launched. Literature batch H2 reported (`catalog/recheck/H2.md`): N201 PARTIALLY SOLVED → UNCLEAR (a registry formalization and
+  AI-assisted Zenodo preprints claim permanence of endotactic networks in every dimension; disk stays red); N213 STILL OPEN → UNCLEAR
+  (an AI-produced note claims failure for 1 < p < 2, a primarily AI-generated Hexagon preprint claims an almost linear rate for
+  p ≥ 2; disk stays half). The heat smoothing constructor D (bc-fedb23c3) was told to stop and write up.
+- 2026-12-20 20:41 PT — N079 UNCLEAR → SOLVED (preprint), yellow disk: the second check (`catalog/recheck/second_check_N079.md`)
+  confirms Nishry–Paquette, arXiv:2403.19380, Theorem 1.4 (every unbounded critical-regular Gaussian analytic function covers the
+  plane a.s.), including the endpoint β = 1/2; the sheet now states the critical-regular reading of "decaying regularly". Sheet
+  fixes from H2: N205 (a quote cut by a misplaced section, repaired), N215 (Shmalo's preprint labelled AI-generated), N212 (Wu's
+  second claimed proof), N202 (formalization-only and special-class claims). Dates normalized to Pacific time; the 33 sheets rebuilt
+  in this run were rebuilt again in Pacific time (their "Status as of" line had shown the UTC date), and the Grok Build sentence was
+  added to N031, N032, N047, N230, N234.

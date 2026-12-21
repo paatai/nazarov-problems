@@ -1,9 +1,9 @@
 # Attack protocol (hard-math-attack) and role instructions
 
-Repository root: `/workspace` in the first run; `/agent/repos/nazarov-problems` in the continuation run (Dec 20-21, 2026). Each target lives in `targets/<slug>/`. **Subagents never run git write commands**; they write only
+Repository root: `/workspace` in the first run; `/agent/repos/nazarov-problems` in the continuation run (from Dec 20, 2026). Each target lives in `targets/<slug>/`. **Subagents never run git write commands**; they write only
 inside their own target folder, in the file(s) named in their task.
 
-## Continuation run (Dec 20-21, 2026): changes to the rules below
+## Continuation run (from Dec 20, 2026): changes to the rules below
 - Disclosure sentence: every NEW PDF (paper or problem sheet with new progress) states that the proof was generated using Grok Bot
   using Grok Build. In papers, the unnumbered Acknowledgments subsection reads exactly: "The proofs in this paper were generated using
   Grok Bot using Grok Build." (This replaces the earlier acknowledgment sentence for new papers and new versions.)

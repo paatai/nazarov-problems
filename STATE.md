@@ -1,7 +1,7 @@
 # STATE (resume point for a follow-up run)
 
-## CONTINUATION RUN (Sun 2026-12-20 ~19:05 PT -> Mon 2026-12-21 ~19:05 PT) - current section
-Branch `cursor/nazarov-hunt-continuation-6ceb` (pull request into main, not merged). Repository root on this machine:
+## CONTINUATION RUN (24 hours from Sun 2026-12-20 ~19:05 PT) - current section
+Branch of pull request #2 (https://github.com/paatai/nazarov-problems/pull/2; into main, not merged). Repository root on this machine:
 `/agent/repos/nazarov-problems`. Commit with `/home/ubuntu/bin/nzcommit "msg" [nopush]` (author and committer Paata Ivanishvili
 <ivanishvili.paata@gmail.com>; hooks dir `/home/ubuntu/nz-hooks` = secret scanners only, so no trailer; `/home/ubuntu/bin/nzsanitize.py`
 refuses staged text with a company e-mail). If the machine is new, recreate both from the description in PROGRESS.md (continuation run).
@@ -11,6 +11,8 @@ generated using Grok Bot using Grok Build. No constant chasing. No company e-mai
 Tasks: (1) literature re-check of the 152 open/partial problems (`catalog/recheck/`); (2) attacks on open/partial problems
 (`targets/`); (3) issue #1 (nonadaptive Bernoulli-factory moments manuscript vs N186): verdict in `targets/factory-moments/`.
 Log: PROGRESS.md section "Continuation run"; literature log `catalog/recheck/LOG.md`.
+Build PDFs with `TZ=America/Los_Angeles` set: the machine clock is UTC, and LaTeX's \today (the "Status as of" line) would
+otherwise show the next day in the evening. Write all dates and times in Pacific time.
 
 ## Previous run (Dec 5-11, 2026; final state below, unchanged)
 
