@@ -5246,6 +5246,7 @@ problems:
   - concentration
   - Gaussian isoperimetry
   recorded: '2026-12-21 00:50 PT'
+  recorded_commit: e42cac5a
   openness_file: catalog/openness/ATT_attributed.md
   status_refs:
   - label: S. Muirhead, A. Rivera, H. Vanneuville, ..., Ann. Probab. 51 (2023); answers Question 6
