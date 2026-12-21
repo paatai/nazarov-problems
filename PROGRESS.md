@@ -1754,3 +1754,16 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   - The audit's credit fixes are on the sheet: the Nazarov–Sodin section is §14, not §13 (an older slip on the sheet, also
     fixed), and the random plane wave bounds exclude the nodal level. Its two fixes to the constructor's file went to the
     constructor for a version 2.
+- 2026-12-21 07:22 PT — **N225 random plane wave at every level VERIFIED (sheet items (5)–(7)).**
+  - The results, for the random plane wave at any level ℓ:
+    - the pits (bounded components below ℓ ≥ 0, equivalently the excursion components at ℓ ≤ 0) concentrate at speed R;
+    - every component count, including the level-set count, has variance at most R^{10/3+γ}, improving R^{7/2};
+    - with the R³ lower bound of Beliaev–McAuley–Muirhead, the variance exponent lies between 3 and 10/3 at most levels;
+    - the level-set count has a lower tail at speed R.
+  - The key step is an exact identity: islands minus pits equals the Euler characteristic of the excursion set minus a boundary
+    count. The Euler characteristic is a signed count of critical points, whose variance is R³, because the spectral measure lives
+    on a circle. So the variance passes from the pits to every level curve.
+  - The blind's second round, given only the four lemma statements, proved each by its own argument. The variance of the signed
+    count is credited to Di Bernardino–Shevchenko–Todino for squares.
+  - The upper tail of the level-set count at speed R stays open. A recorded example shows why the cell-by-cell method cannot
+    reach it.
