@@ -34,7 +34,8 @@
 ``Comments and questions'', last two paragraphs (p.~30 of the arXiv v1 PDF).\\
 \textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result (reading (i) for windows of growing
-width, with an exponential lower tail; see the section \emph{Our progress}).
+width, and for the eigenvalue clusters of $-\Delta+V$ on the round sphere, with an exponential lower tail; see the section
+\emph{Our progress}).
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -72,7 +73,7 @@ of $j$.
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
 \item \emph{Why UNCLEAR}: the question is vague, and the two readings have different status: reading (i) is known for long
-spectral windows on every smooth metric (see below), but not for single clusters, potentials or with exponential
+spectral windows on every smooth metric (see below), but not for single clusters (except, in substance, for Zoll metrics; see below), potentials or with exponential
 concentration. No 2023--2026 source discusses the perturbed-sphere question specifically.
 \item \emph{Reading (i) for long windows: known (metric perturbations, convergence in probability)}: for every smooth
 metric $g$ on $\mathbb S^2$, let $f$ be the Gaussian combination of the eigenfunctions with
@@ -94,11 +95,14 @@ every point whose geodesic loop directions have measure zero. For a residual set
 \cite[Lemma~6.1]{SZ02}, so it holds for generic metrics $C^k$-close to the round one, though not for the round metric,
 Zoll metrics or metrics of revolution; uniformity in the point, needed for tameness, is asserted to be generic in
 \cite[Remark~3]{CH20}. Feeding this into \cite[Theorem~3]{NS16} would give $N(f)/\lambda\to a$ in mean for such
-windows; \cite[\S1.2]{CH20} say so in words but state no theorem. No law of large numbers was found for a single
+windows; \cite[\S1.2]{CH20} say so in words but state no theorem. For the clusters of a Zoll metric,
+\cite[Theorem~2 and Corollary~1.2]{CGK25} give the random plane wave as local limit, locally uniformly with all derivatives
+(every Zoll metric on $\mathbb S^2$ satisfies their condition with $N=1$), so \cite[Theorem~3]{NS16} gives the law of large
+numbers in mean; \cite{CGK25} say so in words after their (1.17). No law of large numbers was found for a single
 eigenvalue cluster of $-\Delta+V$ on the round sphere, or for any window ensemble of $-\Delta+V$; for low-pass
 ensembles of general elliptic operators, including $-\Delta+V$, \cite{GW16} give only lower bounds of the right order
 for the expected number of components. No exponential, or even $o(\lambda^{-1})$, lower-tail bound is known for any
-window ensemble on a surface: Nazarov--Sodin \cite[\S1.6.3]{NS16} could not prove exponential concentration beyond
+window ensemble on a surface beyond exact eigenspaces (spherical harmonics, arithmetic random waves on flat tori \cite{Roz}): Nazarov--Sodin \cite[\S1.6.3]{NS16} could not prove exponential concentration beyond
 eigenfunction ensembles, Beliaev--Muirhead--Wigman \cite[\S2.1.3]{BMW21} record the nodal lower concentration
 property of band-limited ensembles as not known, and Eswarathasan--Greenleaf--Keeler \cite[\S1.4.2]{EGK26} suggest
 exponential concentration for ensembles of joint eigenfunctions of quantum completely integrable systems, beyond the
@@ -115,18 +119,26 @@ nothing more specific than the works cited above.
 \end{itemize}
 
 \section{Our progress}
-verified (passed hostile audit and blind reconstruction) --- partial result, recorded from problem N095 (item (19)).
+verified (passed hostile audit and blind reconstruction) --- partial results: windows of growing width, recorded from problem N095
+(item (19)), and single eigenvalue clusters of $-\Delta+V$ on the round sphere (items (1)--(4) below; N095, item (21)).
 
 \begin{quote}
-\textbf{Partial result (reading (i) for windows of growing width); the problem remains open.}
+\textbf{Partial result (reading (i) for windows of growing width, and for the eigenvalue clusters of $-\Delta+V$ on the round
+sphere); the problem remains open.}
 
 Reading (i) holds for windows of growing width, with an exponential lower tail and for every potential: for every
 smooth metric $g$ on $\mathbb S^2$ of area $4\pi$ and every real $V\in C^\infty(\mathbb S^2)$, if $f=\sum\xi_j\varphi_j$
 over the eigenvalues $\lambda_j$ of $-\Delta_g+V$ in $[(\sqrt\lambda-\eta)^2,\lambda]$, with $\eta=\eta(\lambda)\to\infty$
 and $\eta=o(\sqrt\lambda)$, then $\E|N(f)/\lambda-a|\to0$ and, for every $\varepsilon>0$,
 $\P\{N(f)<(a-\varepsilon)\lambda\}\le e^{-c\eta\sqrt\lambda}$ for all large $\lambda$, with $c>0$ independent of $\eta$
-(N095, item (19)); for $V=0$ the law of large numbers was known \cite[(1.4)]{SW19}, \cite[(1.6)]{BW18}, while windows of
-bounded width, in particular single clusters, and the upper tail remain open.
+(N095, item (19)); for $V=0$ the law of large numbers was known \cite[(1.4)]{SW19}, \cite[(1.6)]{BW18}.
+
+On the round sphere reading (i) also holds for single clusters, for every smooth real potential $V$, not necessarily small: if
+$f$ is the Gaussian combination of the eigenfunctions of $-\Delta+V$ with eigenvalues in $[n(n+1)-n,n(n+1)+n]$, $n>\|V\|_\infty$,
+and $\lambda=n(n+1)$, then $N(f)/\lambda\to a$ in $L^1$, and $\P\{N(f)<(a-\varepsilon)\lambda\}$ is exponentially small in
+$\sqrt\lambda$ (items (1)--(4) below). For windows of bounded width on perturbed metrics no lower-tail bound with a rate is known, and
+the law of large numbers is known in substance for the clusters of Zoll metrics \cite{CGK25} and indicated for unit windows on
+generic metrics \cite{CH20}; the upper tail and reading (ii) remain open.
 \end{quote}
 
 \noindent\emph{Proof in brief.} This is item (19) of the progress section of problem N095, with $M=\mathbb S^2$, $m=2$,
@@ -136,9 +148,66 @@ step of \cite{NS09} on the coefficient vector of $f$, with H\"ormander's pointwi
 kernel, so every potential and every window width $\eta\to\infty$, $\eta=o(\sqrt\lambda)$, are allowed. The N095 sheet has the full
 statement and the credits.
 
+\medskip\noindent\emph{Single clusters on the round sphere.}
+Let $V\in C^\infty(\mathbb S^2)$ be real, $P_V=-\Delta+V$ on the round sphere, and $n>\|V\|_\infty$. The spectrum of $P_V$ in
+$[n(n+1)-n,n(n+1)+n]$ consists of exactly $2n+1$ eigenvalues, all within $\|V\|_\infty$ of $n(n+1)$. Let $H^V_n$ be their span,
+$\Pi^V_n$ the orthogonal projection onto it, $\Pi_n$ the projection onto the spherical harmonics $H_n$ of degree $n$, and
+$f^V_n=\sum_{j=1}^{2n+1}\xi_j\psi_j$ with $(\psi_j)$ an orthonormal basis of $H^V_n$ and $\xi_j$ i.i.d.\ $N(0,1)$; $\lambda=n(n+1)$.
+For constant $V$, $H^V_n=H_n$ and everything below is in \cite{NS09}; for non-constant $V$, $H^V_n\ne H_n$ for every such $n$.
+\begin{itemize}
+\item[(1)] \emph{Kernel comparison.} $\|\Pi^V_n-\Pi_n\|\le\|V\|_\infty/n$ on $L^2$. For every $r$ there is $C_r(V)$ such that
+$|W_xW'_y(\Pi^V_n-\Pi_n)(x,y)|\le C_r\,n^{|W|+|W'|}$ on $\mathbb S^2\times\mathbb S^2$ for all words $W,W'$ of length at most $r$
+in the three rotation vector fields of $\mathbb S^2$, acting on $x$ and on $y$; the same derivatives of $\Pi_n(x,y)$ have size
+$n^{1+|W|+|W'|}$, so this is a relative error $O(1/n)$. In the charts $u\mapsto\sqrt{1-|u|^2/n^2}\,x+(u_1e_1+u_2e_2)/n$ the
+normalised kernel $\Pi^V_n(x,y)/\sqrt{\Pi^V_n(x,x)\Pi^V_n(y,y)}$ converges to $J_0(|u-v|)$ in $C^r(\bar B_R\times\bar B_R)$ at
+rate $C(r,R,V)/n$, uniformly over $x\in\mathbb S^2$ and orthonormal frames $(e_1,e_2)$ of $T_x\mathbb S^2$.
+\item[(2)] \emph{Law of large numbers.} $\E|N(f^V_n)/n^2-a|\to0$; hence $N(f^V_n)/\lambda\to a$ in probability.
+\item[(3)] \emph{Exponential lower tail.} For every $\varepsilon>0$ there are $c=c(\varepsilon,V)>0$ and $n_1=n_1(\varepsilon,V)$
+with $\P\{N(f^V_n)<(a-\varepsilon)n^2\}\le e^{-cn}$ for $n\ge n_1$.
+\item[(4)] \emph{Nodal domains.} For large $n$, almost surely $0$ is a regular value of $f^V_n$ and the number of nodal domains is
+$N(f^V_n)+1$; so the two previous items hold for nodal domains.
+\end{itemize}
+The upper tail $\P\{N(f^V_n)>(a+\varepsilon)n^2\}\le e^{-cn}$ remains open. For spherical harmonics it rests on the nodal-length
+bound and the Faber--Krahn area bound of \cite{NS09}, which are not available for cluster functions (for two non-constant
+polynomial potentials, the cluster spaces computed numerically contain functions with nodal domains of arbitrarily small area;
+for constant $V$ the cluster space is $H_n$). It would follow from exponential bounds for the number of long components and
+for the number of small components in a few disks.
+
+\emph{Proof in brief.} Kernel comparison: project the eigenvalue equation onto degree $k$. Multiplication by $V$ is
+band-dominated between degrees (exactly banded when $V$ is a polynomial), and a bootstrap gives
+$\|\Pi_k\Pi^V_n\|\le C_Mn^{-1}(1+|k-n|)^{-M}$ for $k\ne n$ and every $M$. Summing the degree expansion of the kernel against
+the sup-norm bounds for the rotation derivatives of spherical harmonics gives the $C^r$ bound. The exact identity
+$P_n(p\cdot q)=F_n(n^2|p-q|^2)$, with explicit entire functions $F_n\to J_0(\sqrt\cdot)$, gives the local limit. Law of large
+numbers: the kernel comparison verifies the hypotheses of \cite[Theorem~3]{NS16} in every $C^2$ chart. The limiting density
+is that of the random plane wave, and the case $V=0$ with \cite[Theorem~1.1]{NS09} identifies the constant as $a$. Lower
+tail: the lower-deviation step of \cite{NS09} in its isoperimetric form, as for items (13) and (19) of problem N095. It uses bounded
+counts of stable components in $\asymp n^2$ disjoint cells of size $T/n$ laid out along latitude bands; the mean bound,
+uniformly over cells, from the local limit; a Plancherel--P\'olya inequality $\sum_j\sup_{C_j}|u|^2\le C(V)n^2\|u\|_2^2$ on
+$H^V_n$; and Gaussian isoperimetry in the $(2n+1)$-dimensional coefficient space. Second proof: with
+$\Sigma=\Pi_n\Pi^V_n\Pi_n|_{H_n}$, which is invertible since $\|\Sigma-I\|\le\|V\|_\infty^2/n^2$, the map $\Sigma^{-1/2}\Pi_n$
+sends $H^V_n$ unitarily onto $H_n$. So $f^V_n=\eta+h$ with $\eta$ a Gaussian spherical harmonic of degree $n$ and, outside an
+event of probability $e^{-cn}$, $\sup|h|=O(n^{-1/2})$ relative to the typical size of $f^V_n$. The proof of
+\cite[Lemma~4.1]{NS09} uses the perturbation only through its sup norm. Nodal domains: parametric transversality and
+Alexander duality.
+
+\emph{Credit.} The law of large numbers for single clusters is not stated in the literature for any non-constant potential, as
+far as we can tell, but it is known in substance: it follows from \cite[Theorem~3]{NS16} once the kernel comparison is known, and the kernel
+comparison can also be derived from the averaging conjugation of Weinstein and Guillemin \cite{Wei77,Gui81}. For the clusters
+of a Zoll metric on $\mathbb S^2$, without potential, the analogous kernel limit is \cite[Theorem~2 and Corollary~1.2]{CGK25},
+and with \cite[Theorem~3]{NS16} it gives the law of large numbers in the same way, as those authors indicate. Our proof of the
+kernel comparison is elementary and gives the rate $O(1/n)$. The exponential lower tail is not stated in the literature as far
+as we can tell. For single clusters no lower-tail bound with a rate was known beyond the eigenspaces of the round sphere
+\cite{NS09} and of flat tori (see problem N095). The result for windows of growing width above does not reach single
+clusters: its only input on the kernel, the pointwise Weyl law at order zero, gives no local limit for windows of bounded
+width, and the kernel comparison replaces it here. No new method is claimed: the lower tail follows from the proof of
+\cite[Lemma~4.1]{NS09}, read for perturbations that are small in sup norm, together with a coupling to spherical harmonics,
+which can be obtained from the conjugation of \cite{Wei77,Gui81} or from the degree localisation above. The proof via stable
+counts is an independent second route, through \cite[Theorem~1]{NS16} and Gaussian isoperimetry.
+
 The proofs in this section were generated using Grok Bot using Grok Build.
 
-\noindent Audit record: \texttt{targets/bandlimited-lower-tail/AUDIT.md}.
+\noindent Audit records: \texttt{targets/bandlimited-lower-tail/AUDIT.md} (windows of growing width);
+\texttt{targets/potential-clusters/AUDIT.md} (single clusters on the round sphere).
 
 \begin{thebibliography}{99}
 \bibitem{NS10} F.~Nazarov, M.~Sodin, \emph{Random complex zeroes and random nodal lines}, Proc.\ ICM 2010, Vol.~III,
@@ -171,5 +240,12 @@ integrable systems}, Forum Math.\ (2026), doi:10.1515/forum-2025-0485; arXiv:241
 \bibitem{Pri26} L.~Priya, \emph{Concentration for the nodal component count of Gaussian Laplace eigenfunctions},
 Ann.\ Inst.\ Henri Poincar\'e Probab.\ Stat.\ \textbf{62} (2026), no.~3, 1926--1968; arXiv:2012.10302.
 \bibitem{MW26} S.~Muirhead, I.~Wigman, \emph{Sign-balance of random Laplace eigenfunctions}, arXiv:2604.22567 (2026).
+\bibitem{Wei77} A.~Weinstein, \emph{Asymptotics of eigenvalue clusters for the Laplacian plus a potential}, Duke Math.\ J.\
+\textbf{44} (1977), no.~4, 883--892.
+\bibitem{Gui81} V.~Guillemin, \emph{Band asymptotics in two dimensions}, Adv.\ Math.\ \textbf{42} (1981), no.~3, 248--282.
+\bibitem{CGK25} Y.~Canzani, J.~Galkowski, B.~Keeler, \emph{Asymptotics for the spectral function on Zoll manifolds}, J.\
+Spectr.\ Theory \textbf{15} (2025), no.~3, 995--1044; arXiv:2211.09644.
+\bibitem{Roz} Y.~Rozenshein, \emph{The number of nodal components of arithmetic random waves}, Master's thesis, Tel Aviv
+University, 2015; published in Int.\ Math.\ Res.\ Not.\ IMRN (2017), DOI 10.1093/imrn/rnw226.
 \end{thebibliography}
 \end{document}

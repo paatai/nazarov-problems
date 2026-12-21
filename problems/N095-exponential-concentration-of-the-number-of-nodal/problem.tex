@@ -141,7 +141,7 @@ subset), and the upper tail at speed $\sqrt n$ for
 every $m\ge2$; the same lower tail holds, at the optimal speed $d^{m/2}$, for the random real sections of $L^d$ over every real projective
 manifold. For the trigonometric ensembles on $\mathbb T^m$, $m\ge2$ (cube and ball cutoffs), the lower tail holds at the optimal speed
 $L^m$ and the upper tail at speed $L$. On every closed Riemannian manifold the band-limited ensembles of $-\Delta_g+V$, and their spectral windows of growing
-width, satisfy the lower tail at the speed given by their dimension, which is optimal for the low-pass ensembles.} Let $W$ be white
+width, satisfy the lower tail at the speed given by their dimension, which is optimal for the low-pass ensembles. So do the single eigenvalue clusters of $-\Delta+V$ on the round $\mathbb S^2$, for every smooth real $V$ (speed $n$).} Let $W$ be white
 noise on $\R^2$ (an isonormal Gaussian process on $L^2(\R^2)$) and $F=q*W$, i.e.\ $F(x)=W(q(x-\cdot))$, where
 \begin{itemize}
 \item[(W1)] $q\in C^3(\R^2)$ and $\partial^\alpha q\in L^2(\R^2)$ for every multi-index $\alpha$ with $|\alpha|\le3$;
@@ -379,6 +379,19 @@ lower tail has speed exactly $R^{2\beta-m}$ ($\frac m2<\beta<m$; $2\beta-m$ is t
 Gaussian field on $\R^m$ with covariance $\int e^{i\lambda\cdot x}p(\lambda)\,d\lambda$, where $p\not\equiv0$ satisfies $p(\lambda)\le A|\lambda|^{2\beta-2m}$
 for $0<|\lambda|\le1$, $p(\lambda)\le A|\lambda|^{-2m-7}$ for $|\lambda|\ge1$, and $p(\lambda)\ge a|\lambda|^{2\beta-2m}$ near $0$ (the upper bound
 needs only the two upper bounds on $p$).
+\item[(21)] \emph{Part (b): the lower tail for single eigenvalue clusters of $-\Delta+V$ on $\mathbb S^2$.} Let
+$V\in C^\infty(\mathbb S^2)$ be real, $n>\|V\|_\infty$, and let $f^V_n$ be the Gaussian random combination, with
+i.i.d.\ $N(0,1)$ coefficients, of an orthonormal basis of eigenfunctions of $-\Delta+V$ on the round sphere with eigenvalues in
+$[n(n+1)-n,n(n+1)+n]$ (there are exactly $2n+1$ of them); $N(f^V_n)$ is the number of components of $Z(f^V_n)$ and $a$ the
+constant of \cite[Theorem~1.1]{NS09}. Then $\E|N(f^V_n)/n^2-a|\to0$, and for every $\varepsilon>0$ there are
+$c=c(\varepsilon,V)>0$ and $n_1$ with
+\[
+\P\{N(f^V_n)<(a-\varepsilon)n^2\}\le e^{-cn}\qquad(n\ge n_1).
+\]
+The same holds for the number of nodal domains. For constant $V$ the cluster is the space of spherical harmonics of degree $n$
+and this is the lower half of \cite[Theorem~1.1]{NS09}; for non-constant $V$ the ensemble does not consist of Laplace
+eigenfunctions. The cluster is a window of bounded width ($\eta=O(1)$ in the notation of (19)), so (19) does not cover it.
+See problem N092.
 \end{itemize}
 For the Bargmann--Fock field the previous lower-tail bounds were $e^{-c_0R}$ \cite[Theorem~1.4]{RV19} and $e^{-\gamma R}$ for every $\gamma>0$
 \cite[Corollary~1.6]{BMR20} (numbering of the arXiv versions).
@@ -552,6 +565,19 @@ at $|\lambda|=1/R$ instead, and shifts by the low-frequency bump $\int_{|\lambda
 Our blind reconstruction proved (20) independently, the upper bound by the block scheme of (11) (truncation $F=F_r+G_r$, Hoeffding
 over residue classes, the Borell--TIS inequality for the few bad cubes) with the variance of the long-range remainder of order
 $R^m/\Psi_\beta(R)$ as the only new input, and the converse by a flat shift and the same Kac--Rice bound.
+(21): the lower-deviation step of \cite{NS09} in its isoperimetric form, as for (13) and (19). The ensemble is not stationary; the
+inputs that replace stationarity are as follows. Projecting the eigenvalue equation onto degree $k$ gives the
+degree-localisation bound $\|\Pi_k\Pi^V_n\|\le C_Mn^{-1}(1+|k-n|)^{-M}$ for $k\ne n$, where $\Pi_k$ and $\Pi^V_n$ are the
+projections onto the spherical harmonics of degree $k$ and onto the cluster. It yields a $C^r$ comparison of the cluster
+kernel with the degree-$n$ kernel, uniform on $\mathbb S^2\times\mathbb S^2$, and hence the local limit $J_0(|u-v|)$ uniformly
+over base points. The cells have size $T/n$ and are laid out along latitude bands. Sobolev's inequality on squares of side
+$\asymp1/n$, together with $\|\Delta u\|_2\le(n(n+1)+2\|V\|_\infty)\|u\|_2$, gives a Plancherel--P\'olya inequality
+$\sum_j\sup_{C_j}|u|^2\le C(V)n^2\|u\|_2^2$ on the cluster. The law of large numbers is \cite[Theorem~3]{NS16}, whose
+hypotheses the kernel comparison verifies. Second proof: a unitary map of the cluster onto the degree-$n$ harmonics couples
+$f^V_n$ with a Gaussian spherical harmonic, with a sup-norm error of relative size $O(n^{-1/2})$, and the proof of
+\cite[Lemma~4.1]{NS09} needs only perturbations that are small in sup norm.
+Our blind reconstruction proved (21) on its own, by truncated stable counts in geodesic squares of side $T/n$ and Gaussian
+isoperimetry in $\R^{2n+1}$, with the kernel comparison from Riesz projections and the Mehler--Heine asymptotics.
 
 \emph{Credit.} (1) is new as far as we can tell when the covariance is not compactly supported; for compactly supported covariances it follows
 from the block argument of \cite{RV19,BMR20} run at a fixed scale (see the credit for (11)). Its probabilistic scheme is the one-dimensional lower-tail argument of Basu, Dembo, Feldheim and
@@ -712,6 +738,18 @@ bound is a Cameron--Martin shift of bounded height on $RS$, costing $\asymp\Psi_
 \cite{FFM26}, followed by a Kac--Rice bound for the shifted field. For $\frac m2<\beta<m$ and $\ell\ge0$ the persistence event
 $\{F>\ell\text{ on }RS\}$ costs one more factor $\log R$ \cite[Theorem~3 and Example~2]{FFM26}: the logarithm in the sharpness statement of
 (11) belongs to persistence, not to the lower tail.
+
+(21) is not stated in the literature as far as we can tell. For single eigenvalue clusters no lower-tail bound with a rate was
+found beyond the eigenspaces of the round sphere \cite{NS09,Pri26} and of flat tori \cite{Roz,Pri26}. Item (19) does not
+reach them: its only input on the kernel, the pointwise Weyl law at order zero, gives no local limit for windows of bounded
+width, and the kernel comparison of problem N092 replaces it here. \cite[\S1.6.3]{NS16} record that they could not prove
+exponential concentration for their other ensembles, because of small components, which do not exist for Laplace
+eigenfunctions. It is nevertheless a short consequence of published results, and no new method is claimed: the proof of \cite[Lemma~4.1]{NS09}, read for
+perturbations that are small in sup norm, applies once $f^V_n$ is coupled to a Gaussian spherical harmonic, and such a
+coupling follows from the averaging conjugation of Weinstein and Guillemin \cite{Wei77,Gui81} or from the degree-localisation
+bound. The proof via stable counts is an independent route through \cite[Theorem~1]{NS16} and Gaussian isoperimetry; what it
+adds is the uniform $C^r$ comparison of the cluster kernel with the spherical-harmonic kernel and the Plancherel--P\'olya
+inequality on the cluster.
 \noindent\emph{Still open:} the upper tail at speed $R^2$ for every planar field that is not an eigenfunction field, in particular Lemma~U for the
 Bargmann--Fock field, or the joint tail bound for local extrema with tiny values in (7); the upper tail at any exponential or stretched-exponential
 speed for kernels outside every Gevrey class (for example $C^\infty$ kernels that are not Gevrey, or kernels of finite smoothness), the optimality of
@@ -728,7 +766,10 @@ the upper tail at speed $d^{m/2}$ for the real algebraic ensembles of (15);
 for the band-limited ensembles of (19): the upper tail, the optimality of the speed $D_T$ for $0<\alpha<1$ and for
 windows (every function in these ensembles changes sign, so the shift along the ground state is not available), windows
 of bounded width $\eta=O(1)$, including single eigenvalue clusters, where even the local limit needs hypotheses on the
-geodesic flow \cite{CH15};
+geodesic flow \cite{CH15} (for the clusters of $-\Delta+V$ on the round sphere see (21));
+for the clusters of $-\Delta+V$ in (21) with $V$ non-constant, the upper tail at any exponential speed and the optimality of the
+speed $n$ (both arguments of \cite{NS09} use the nodal-length and Faber--Krahn area bounds, which fail or are unknown for
+cluster functions);
 for long-range fields, the speed of the lower tail for kernels as in (20) without the lower bound $q\ge a(1+|x|)^{-\beta}$ and whose spectral
 density is not comparable to $|\lambda|^{2\beta-2m}$ near $0$ (by (20) it is at least $\Psi_\beta(R)$; for $m\ge2$ it is $R^m$ for the
 Bargmann--Fock kernel, which satisfies the hypotheses of (20), by (11)), and the order of $-\log\P\{N_S(R;F)=0\}$, which for
@@ -743,7 +784,7 @@ The proofs in this section were generated using Grok Bot using Grok Build.
 
 {\raggedright
 Audit record: \texttt{targets/nodal-concentration-bf/AUDIT.md} (items (5)--(7): constructor B, hostile audit B and blind reconstruction B);
-item (8): \texttt{targets/kostlan-lower-tail/AUDIT.md}; item (9): \texttt{targets/analytic-upper-tail/AUDIT.md}; item (10): \texttt{targets/kostlan-upper-tail/AUDIT.md}; item (11): \texttt{targets/rm-lower-tail/AUDIT.md}; item (12): \texttt{targets/rm-upper-tail/AUDIT.md}; item (13): \texttt{targets/trig-lower-tail/AUDIT.md}; item (14): \texttt{targets/trig-upper-tail/AUDIT.md}; item (15): \texttt{targets/kodaira-lower-tail/AUDIT.md}; items (16)--(18): \texttt{targets/ns09-lower-tail/AUDIT.md}; item (19): \texttt{targets/bandlimited-lower-tail/AUDIT.md}; item (20): \texttt{targets/longrange-lower-tail/AUDIT.md}.\\
+item (8): \texttt{targets/kostlan-lower-tail/AUDIT.md}; item (9): \texttt{targets/analytic-upper-tail/AUDIT.md}; item (10): \texttt{targets/kostlan-upper-tail/AUDIT.md}; item (11): \texttt{targets/rm-lower-tail/AUDIT.md}; item (12): \texttt{targets/rm-upper-tail/AUDIT.md}; item (13): \texttt{targets/trig-lower-tail/AUDIT.md}; item (14): \texttt{targets/trig-upper-tail/AUDIT.md}; item (15): \texttt{targets/kodaira-lower-tail/AUDIT.md}; items (16)--(18): \texttt{targets/ns09-lower-tail/AUDIT.md}; item (19): \texttt{targets/bandlimited-lower-tail/AUDIT.md}; item (20): \texttt{targets/longrange-lower-tail/AUDIT.md}; item (21): \texttt{targets/potential-clusters/AUDIT.md}.\\
 Paper: Curated by Paata Ivanisvili, \emph{The lower tail of the number of nodal components of planar Gaussian fields at the optimal speed}
 (\texttt{paper/nodal-concentration-bf/main.pdf}, 15~pp.; paper final, passed two independent paper audits).\par}
 
@@ -828,6 +869,9 @@ arXiv:1411.0658.
 systems}, Forum Math.\ (2026), DOI 10.1515/forum-2025-0485; arXiv:2411.10401.
 \bibitem{MW26b} S.~Muirhead, I.~Wigman, \emph{Sign-balance of random Laplace eigenfunctions}, arXiv:2604.22567 (2026).
 \bibitem{BMM25} D.~Beliaev, M.~McAuley, S.~Muirhead, \emph{A covariance formula for the number of excursion set components of Gaussian fields and applications}, Ann.\ Inst.\ Henri Poincar\'e Probab.\ Stat.\ \textbf{61} (2025), no.~1, 713--745. DOI~10.1214/23-AIHP1430; arXiv:2303.07823.
+\bibitem{Wei77} A.~Weinstein, \emph{Asymptotics of eigenvalue clusters for the Laplacian plus a potential}, Duke Math.\ J.\
+\textbf{44} (1977), no.~4, 883--892.
+\bibitem{Gui81} V.~Guillemin, \emph{Band asymptotics in two dimensions}, Adv.\ Math.\ \textbf{42} (1981), no.~3, 248--282.
 \end{thebibliography}
 }
 \end{document}
