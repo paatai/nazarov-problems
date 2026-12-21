@@ -1875,3 +1875,11 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
     coordinator re-checked by hand, and the exact "still open" criterion.
   - Blind reconstruction: all claims proved by its own route.
   - Also: N225 long-range hostile audit done (valid; the planar novelty is partly known at high levels), blind running.
+- 2026-12-21 08:54 PT — **N092: literature second check applied (status stays UNCLEAR).** Reading (i) for long spectral windows
+  (width → ∞, o(T)) on every smooth metric of the sphere is in print: Sarnak–Wigman (2019), (1.4), from Nazarov–Sodin's 2016
+  theorem, in probability and in mean. Unit windows for generic metrics are said in words only (Canzani–Hanin). Single clusters,
+  potentials and any exponential lower tail were not found. The sheet now says so in two separate items.
+  - Also: two tenth-pass constructors finished (both claim complete proofs) and went to checks at 08:53 PT. N094: Var N ≥ cT^m for
+    the band-limited ensembles of −Δ+V on every closed manifold, also for nodal domains. N095(b): the lower tail at speed
+    #(band) for bands and long windows on every closed manifold, optimal at α = 0. With the mean, this gives the lower
+    concentration property that Beliaev–Muirhead–Wigman left open, and the window reading of N092(i) with an exponential lower tail.
