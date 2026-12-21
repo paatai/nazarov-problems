@@ -1509,3 +1509,8 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   reduced to one missing lemma (O2). Hostile audit D (bc-58f728db) and blind reconstruction D, level 1 (bc-10b05b70), launched.
 - 2026-12-21 03:38 PT — nonsmooth-decay paper revision 2.1 done and committed (22ebdbca; 25 pp.): the three required fixes of paper audits 3
   and 4 plus optional wording and citation items. Confirmation requested from both paper auditors.
+- 2026-12-21 03:42 PT — N095(b) upper tail (seventh pass, rank 2): constructor A done, STATUS PARTIAL. Claimed: for Kostlan's
+  ensemble the upper tail at speed √n on 𝕊² (Theorem A₊; with item (8), two-sided concentration at speed √n) and in every
+  dimension m ≥ 2 (Theorem C); large components at full speed n on 𝕊² (Theorem B′_K) and at speed n^{m/(2(m−1))} for m ≥ 3
+  (Theorem B″); full speed for m ≥ 3 reduced to a Kostlan analogue of Lemma U. Hostile audit A (bc-d9ad4f6d) and blind
+  reconstruction A, level 1 (bc-7c0f4b39), launched.

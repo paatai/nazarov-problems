@@ -1,0 +1,5 @@
+(1) Lemma K: max ratio lhs/rhs over 2e5 random trials = 0.3190 (must be <= 1); worst at (m, rho, n, sqrt(n)*delta) = (1, 0.5, 55, 0.990)
+(2) Lemma N3: min ratio lambda_min(M) / (1/(8(1+|y|)^2)) over 1e5 random (m, n, y) = 8.0001 (must be >= 1)
+    covariance of (P(y), grad P(y)) from the coefficient law vs a^(n-2) M: relative max error = 3.28e-14 (n = 60, m = 2)
+(3) mean number of zeros of f_n (n = 400, m = 2) on a great-circle arc of length 1/sqrt(n), 40000 samples: 0.3177 (exact Kac-Rice value 1/pi = 0.3183; Monte Carlo standard error about 0.0024)
+DONE-0
