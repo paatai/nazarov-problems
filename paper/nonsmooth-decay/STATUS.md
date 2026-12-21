@@ -16,15 +16,19 @@
   constructed are of order ε in H^1 (Theorem A(ii)); the paper notes that in the Lipschitz class smallness has no intrinsic meaning,
   because x ↦ λx, G ↦ λG(·/λ) preserves the hypothesis, and that the same scaling preserves (1.2).
 - Paper: "Failure of instantaneous smoothing for a degenerate evolution equation with Lipschitz nonlinearity", author line
-  "Curated by Paata Ivanisvili", **25 pages** (Revision 2; 19 pages in Revision 1). The companion papers are cited as companion preprints: [Iv1] "Backward uniqueness and
+  "Curated by Paata Ivanisvili", **25 pages** (Revisions 2 and 2.1; 19 pages in Revision 1). The companion papers are cited as companion preprints: [Iv1] "Backward uniqueness and
   non-uniqueness for a degenerate evolution equation" (paper/backward-uniqueness), [Iv2] "Analyticity in time and backward uniqueness
   for a degenerate evolution equation" (paper/smooth-backward-uniqueness).
 - Contents of this directory:
-  - main.tex (md5 2b1badbd40c0e76a00f60c94f20c39c0, 1010 lines), main.pdf (md5 69004c048b971ee65e32763f4111f16a, 25 pages);
+  - main.tex (md5 605a47b34767824cbd6ddf84d7e7a433, 1010 lines), main.pdf (md5 1164abab790d67ff63b9459b9191eeca, 25 pages),
+    Revision 2.1;
     `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`, three runs; no warnings, overfull or underfull boxes, or
     undefined references; auxiliary files removed;
   - AUDIT_paper_1.md, AUDIT_paper_2.md: the two paper audits of Revision 1 (both PASS WITH MINOR REVISIONS, then PASS);
-    REVISIONS.md: what each auditor asked and what was done (Revision 1), and what changed in Revision 2, why, and from which source;
+    AUDIT_paper_3.md, AUDIT_paper_4.md, with the auditors' scripts in code_audit3/ and code_audit4/: the two paper audits of
+    Revision 2 (both PASS WITH FIXES, no mathematical error);
+    REVISIONS.md: what each auditor asked and what was done (Revision 1), what changed in Revision 2, why, and from which source,
+    and each fix of Revision 2.1 with its old and new text;
   - code/bump.py: shared module (the profile ψ, the constants M_0, m_1, J, and the responses Z_ρ tabulated by the trapezoidal rule);
   - code/constants.py (mpmath) and code/constants_output.txt: every numerical constant and elementary numerical inequality used in the
     proofs (Section 2.4, Sections 3–5, Lemma 8.2, Section 9, Remark 11.1); the output ends with "All checks passed.";
@@ -33,7 +37,7 @@
     the size check is labelled with the bound (8/7)a = 0.5714 of Lemma 4.2, as in §7 (re-run after the audits; numbers unchanged);
   - code/check_thmC.py, code/check_thmC_output.txt: Theorem C on 48 modes attached to six points of (1, 2);
   - code/check_power.py, code/check_power_output.txt: the mechanism of Theorem 9.1 (normalisation of the paper) for κ ∈ [1.01, 2^{1/4}].
-  All files are below 1 MB (largest: main.pdf, 559529 bytes). The numerics are presented in the paper as evidence only (Section 7,
+  All files are below 1 MB (largest: main.pdf, 567036 bytes). The numerics are presented in the paper as evidence only (Section 7,
   Remark 9.3(b)); Section 12 has no numerics, and code/ is unchanged in Revision 2.
 - Results, Sections 2–7 (numbering of the audited notes in brackets):
   - Theorem A [Thm 1] (A = diag(2^{−n}), every γ > 0 and ε > 0): G with G(0) = 0, Lip(G) ≤ γ, and x ∈ C([0, ∞); H) with Ax ∈ C^1 and
@@ -158,8 +162,27 @@
      organization); bibliography entries [PS], [We], [Zu].
   6. The two optional wording points of the audit 1 re-review (old l. 570 and l. 78).
   7. Acknowledgments: exactly the disclosure sentence (targets/ROLES.md lines 7–9); the earlier acknowledgment line is deleted.
-- Status: **REVISION 2 — pending two independent paper audits**
-  (Revision 1, 19 pages, was FINAL on 2026-12-06 13:32 PT after both paper audits passed; see the Audits list.)
+- Revision 2.1 (2026-12-21, after paper audits 3 and 4 of Revision 2; the old and new text of each fix is in REVISIONS.md,
+  "Revision 2.1"; line numbers unchanged):
+  1. Required:
+     - abstract (l. 44): "We show that they need not be locally Lipschitz." (audit 4 R1);
+     - §1.5 (l. 174): a C^1 reading of [Zu] contradicts Corollary 10.3 only "with a smallness threshold that depends only on γ and A"
+       (audit 4 R2);
+     - Remark 12.10 (l. 938): ">" becomes "≥" (audit 3 R1).
+  2. Optional, wording and citations only:
+     - Section 12 idea paragraph: a dyadic decomposition of the kernel, and 1 < p < ∞ (audit 3 O1);
+     - §1.3 dependency sentence: "(apart from remarks)" and the definition of γ_p^opt in Section 9 (audit 3 O2, audit 4 O3);
+     - NZ Remark 1.4 for r = 2 under the size conditions of (1.2) (audit 3 O3);
+     - Section 13: "(or ‖DG‖ ≥ 1, if [NZ, Remark 1.2] is used)" (audit 3 O4);
+     - the event-page URL in [Zu], with hyphen breaks allowed in URLs; the URL was checked on 2026-12-21 (audit 3 O5, audit 4 O5);
+     - Corollary 12.8(a): α ∈ (0, 1] (audit 4 O4);
+     - Theorem 8.3: "(so γ_p ≤ 1/2, since C_p ≥ 1)" (audit 4 O6).
+  3. Not adopted, as the brief excludes them as new mathematical claims; neither is claimed in the paper:
+     - audit 4 O1, one C^1 G with arbitrarily small non-Lipschitz solutions;
+     - audit 4 O2, W^{2,p}_loc in Remark 12.9(a).
+- Status: **REVISION 2.1 — awaiting confirmation by paper audits 3 and 4**
+  (Revision 2 passed both paper audits with fixes, all applied in Revision 2.1; Revision 1, 19 pages, was FINAL on 2026-12-06 13:32 PT
+  after both paper audits passed; see the Audits list.)
 
 ## Audits
 - 2026-12-06 12:36 PT: paper audit 1 (bc-a7a9f7e9…) and paper audit 2 (bc-bf630e22…) launched on the revised version (19 pp.).
@@ -195,3 +218,10 @@
   - R1 (l. 938, Remark 12.10): "> (2α−1)/(2α)" → "≥ (2α−1)/(2α)" (the two sides are equal at α = 1, which Theorem 12.7 allows).
   - Optional: O1–O5 (BCP range, the Section 9 dependency, NZ Remark 1.4 size conditions, γ < 1 at l. 943, URL for [Zu]).
   Both lists go to the writer (bc-807e24b9…) as Revision 2.1; then confirmation by both auditors.
+- 2026-12-21 03:29 PT: Revision 2.1 applied (REVISIONS.md, "Revision 2.1").
+  - Required: audit 4 R1 and R2, audit 3 R1.
+  - Optional (wording and citations): audit 3 O1–O5, audit 4 O3–O6.
+  - Not adopted: audit 4 O1, O2 (new mathematical claims, excluded by the brief).
+  - main.tex 1010 lines (md5 605a47b34767824cbd6ddf84d7e7a433), main.pdf 25 pages (md5 1164abab790d67ff63b9459b9191eeca); clean log,
+    auxiliary files removed.
+  - **REVISION 2.1 — awaiting confirmation by paper audits 3 and 4.**

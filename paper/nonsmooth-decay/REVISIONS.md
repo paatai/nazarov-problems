@@ -7,7 +7,8 @@ were adopted in a reduced form. Each is listed below, with the reasons. Section,
 unless stated otherwise.
 
 This first part describes Revision 1 (19 pages). Revision 2, which adds the results for C^1 and C^{1,α} nonlinearities, is described
-at the end, under "Revision 2"; its section, lemma and line numbers refer to the Revision 2 paper.
+at the end, under "Revision 2"; its section, lemma and line numbers refer to the Revision 2 paper. Revision 2.1, the fixes requested by
+paper audits 3 and 4 of Revision 2, follows under "Revision 2.1".
 
 ## Audit 1 — required
 
@@ -292,3 +293,113 @@ Line numbers below are those of the Revision 2 main.tex (1010 lines). "Old" line
 - PDF metadata: Author "Curated by Paata Ivanisvili", empty Creator and Producer. The font set is the same as in Revision 1, all fonts
   embedded.
 - code/ is unchanged: Section 12 has no numerics. AUDIT_paper_1.md and AUDIT_paper_2.md are unchanged; they audit Revision 1.
+
+---
+
+## Revision 2.1 — fixes after paper audits 3 and 4 (applied 2026-12-21 03:27 PST)
+
+Paper audits 3 and 4 of Revision 2 (main.tex md5 2b1badbd…, main.pdf md5 69004c04…) both returned **PASS WITH FIXES** and found no
+mathematical error:
+- `AUDIT_paper_3.md` (md5 ebd81a23…): required R1, optional O1–O5;
+- `AUDIT_paper_4.md` (md5 d3ddd25f…): required R1 and R2, optional O1–O6.
+
+As the coordinator's brief asked, all three required changes were made, together with the optional items that are pure wording or
+citation: audit 3 O1–O5 and audit 4 O3–O6. Audit 4 O5 is the same URL as audit 3 O5. Audit 4 O1 and O2 were not adopted; they are new
+mathematical claims, and the brief excludes them. No theorem, lemma, proof, constant or numbering changed, and neither did the author
+line or the Acknowledgments.
+
+Line numbers below are those of the Revision 2.1 main.tex (1010 lines). They are the same as in Revision 2, because the one preamble
+addition shares line 4 with `\usepackage[hidelinks]{hyperref}`.
+
+### Required
+
+- **Audit 4 R1 — abstract (l. 44).** The old sentence contradicted Theorem 8.3 and two later sentences of the abstract: W^{1,p}_loc for
+  γ ≤ γ_p; W^{1,p}_loc for every p < ∞, and C^1, for C^1 and C^{1,α} nonlinearities.
+  - Old: "We show that no smoothing beyond this holds."
+  - New: "We show that they need not be locally Lipschitz."
+
+  "They" refers to the bounded solutions of the preceding sentence; the next sentence, the construction for A = diag(2^{−n}),
+  elaborates it.
+- **Audit 4 R2 — §1.5, background paragraph (l. 174): the reading of [Zu].** Corollary 10.3 uses a different G for each ε. So it
+  contradicts a literal C^1 reading of [Zu] only if the smallness threshold depends on γ and A alone. The wording fix was used, not
+  the alternative construction of audit 4 O1.
+  - Old: "Read for nonlinearities that are only $C^1$, the second statement would contradict Corollary~\ref{cor:C1}, whose solutions
+    are arbitrarily small; presumably the smoothness assumptions of \cite{NZ} are understood there."
+  - New: "Read for nonlinearities that are only $C^1$, with a smallness threshold that depends only on $\gamma$ and $A$, the second
+    statement would contradict Corollary~\ref{cor:C1}, whose solutions are arbitrarily small; presumably the smoothness assumptions
+    of \cite{NZ} are understood there."
+- **Audit 3 R1 — Remark 12.10 (l. 938).** At α = 1, which Theorem 12.7 allows, the two sides are equal. "After finitely many steps"
+  needs only "≥", since (2α−1)/(2α) > 0.
+  - Old: "$\eta_{k+1}-\eta_k=\frac12-(1-\alpha)\eta_k>\frac{2\alpha-1}{2\alpha}$"
+  - New: "$\eta_{k+1}-\eta_k=\frac12-(1-\alpha)\eta_k\ge\frac{2\alpha-1}{2\alpha}$"
+
+### Optional (wording and citations only)
+
+- **Audit 3 O1 — the idea paragraph of Section 12 (l. 792).** Theorem 8.1 needs bounds on the kernel. The proof of Lemma 12.2 obtains
+  them through a dyadic decomposition, and the range is 1 < p < ∞.
+  - Old: "Theorem~\ref{thm:BCP} turns them into $L^p$ bounds for every $p<\infty$, and the variation of $P(t)$ ..."
+  - New: "Through a dyadic decomposition of the kernel, Theorem~\ref{thm:BCP} turns them into $L^p$ bounds for $1<p<\infty$, and the
+    variation of $P(t)$ ..."
+- **Audit 3 O2 and audit 4 O3 — the dependency sentence in §1.3 (l. 150).** Audit 3: Corollary 12.8(b) uses the definition of
+  γ_p^opt in Section 9. Audit 4: some remarks refer across sections, namely Remark 10.4(b),(c), the remark after Corollary 12.8 and
+  Remark 12.9(c).
+  - Old: "Sections~\ref{s:sobolev}--\ref{s:spiral} depend only on Sections~\ref{s:prelim} and~\ref{s:A}, except that
+    Corollary~\ref{cor:threshold} also uses Theorem~\ref{thm:sobolev}; Section~\ref{s:holder} uses Sections~\ref{s:prelim}
+    and~\ref{s:sobolev}, and, for Corollary~\ref{cor:holder}(a), Corollary~\ref{cor:C1}."
+  - New: "Sections~\ref{s:sobolev}--\ref{s:spiral} depend only on Sections~\ref{s:prelim} and~\ref{s:A} (apart from remarks), except
+    that Corollary~\ref{cor:threshold} also uses Theorem~\ref{thm:sobolev}; Section~\ref{s:holder} uses Sections~\ref{s:prelim}
+    and~\ref{s:sobolev}, the definition of $\gamma_p^{\mathrm{opt}}$ in Section~\ref{s:power}, and, for
+    Corollary~\ref{cor:holder}(a), Corollary~\ref{cor:C1}."
+- **Audit 3 O3 — NZ Remark 1.4 for r = 2 (l. 174).** In NZ the remark is made under (1.2).
+  - Old: "gives $C^1$ solutions for $\cG\in C^2$."
+  - New: "gives $C^1$ solutions for $\cG\in C^2$ satisfying the size conditions of \eqref{eq:NZhyp}."
+- **Audit 3 O4 — Section 13, "The bilinear model" (l. 943).** The paper uses NZ Remark 1.2 (γ < 1) elsewhere, so the threshold 1/4
+  should not read as essential.
+  - Old: "... but not directly to solutions whose values reach the region where $\|D\cG\|>\frac14$."
+  - New: "... but not directly to solutions whose values reach the region where $\|D\cG\|>\frac14$ (or $\|D\cG\|\ge1$, if
+    \cite[Remark~1.2]{NZ} is used)."
+- **Audit 3 O5 and audit 4 O5 — URL of the event page in [Zu] (l. 1006).**
+  - Old: "..., Princeton University, 9~February 2023."
+  - New: "..., Princeton University, 9~February 2023,
+    \url{https://www.math.princeton.edu/events/instantaneous-smoothing-and-exponential-decay-solutions-degenerate-evolution-equation}."
+
+  The URL is the event page of the Princeton Mathematics department, under its canonical events path. On 2026-12-21 at 03:24 PST it
+  returned HTTP 200 without a redirect, and it showed the title, the date (9 February 2023), the seminar series and the name of
+  Nazarov. Audit 3 had checked the same page. To typeset the URL without underfull boxes, line 4 now reads
+  `\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}` (hyperref loads url.sty), so a URL may break after a hyphen.
+  No other `\url` or `\nolinkurl` argument in the paper contains a hyphen, so no other line break changes. The link target is the full
+  URL (checked with `pdfinfo -url`).
+- **Audit 4 O4 — Corollary 12.8(a) (l. 912).** For uniformity with Theorem 12.7.
+  - Old: "H\"older continuous of some order $\alpha>0$ on bounded sets"
+  - New: "H\"older continuous of some order $\alpha\in(0,1]$ on bounded sets"
+- **Audit 4 O6 — Theorem 8.3 (l. 604).** This makes visible what Steps 0 and 3 use; both facts follow from Lemma 8.2 (l. 585).
+  - Old: "Let $2<p<\infty$ and $\gamma_p:=\frac1{2C_p}$, with $C_p$ as in Lemma~\ref{lem:multiplier}."
+  - New: "Let $2<p<\infty$ and $\gamma_p:=\frac1{2C_p}$, with $C_p$ as in Lemma~\ref{lem:multiplier} (so $\gamma_p\le\frac12$, since
+    $C_p\ge1$)."
+
+### Not adopted
+
+- **Audit 4 O1.** A single C^1 nonlinearity with non-Lipschitz solutions of arbitrarily small supremum norm, built from orthogonal
+  copies of the construction of Corollary 10.3. It would be a new mathematical claim that needs its own check, and the brief excludes
+  it. The conditional wording of R2 does not need it.
+- **Audit 4 O2.** W^{2,p}_loc for every p < ∞ in Remark 12.9(a), when DG is locally Lipschitz. This is also a new claim, excluded by
+  the brief. Remark 12.9(a) still claims only "the C^1_loc part" of the case r = 2 of NZ Remark 1.4, which audit 4 calls accurate.
+- **Audit 4, note for the coordinator.** The N180 sheet still describes Revision 1. It is `problems/N180-…/problem.tex`, outside this
+  folder, and is left to the coordinator.
+
+### Compilation and files (Revision 2.1)
+
+- main.tex: 1010 lines, md5 605a47b34767824cbd6ddf84d7e7a433.
+- main.pdf: **25 pages**, md5 1164abab790d67ff63b9459b9191eeca, 567036 bytes.
+- Built with `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`, three runs. The log has no warnings, overfull or
+  underfull boxes, undefined references or rerun requests, and the auxiliary files are removed.
+- **Word diff against Revision 2.** There are twelve changes in the body, all listed above: lines 44, 150 (two), 174 (two), 604,
+  792 (two), 912, 938, 943 and 1006. The preamble line 4 also changed. The `pdftotext` output of a fresh Revision 2 build differs from
+  that of the new PDF only in these items, apart from reflow.
+- PDF metadata: Author "Curated by Paata Ivanisvili", empty Creator and Producer. All fonts are embedded. The only new font is CMTT8,
+  the typewriter font of the URL in the bibliography.
+- Unchanged:
+  - the author line (l. 38);
+  - the Acknowledgments (l. 949–950), exactly "The proofs in this paper were generated using Grok Bot using Grok Build.";
+  - all numbering;
+  - code/, AUDIT_paper_1.md to AUDIT_paper_4.md, code_audit3/ and code_audit4/.
