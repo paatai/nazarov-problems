@@ -1638,3 +1638,7 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   (BMM's counts on boxes and rectangles; R³ lower bounds from BMM22); Theorem D (lower tail of N_ℓ at speed R, exponent 8);
   Proposition O (obstruction). Open: (a) for N_ℓ (equivalent to concentration of χ_int). AUDIT.md started; hostile audit A
   (bc-9fd207ed) and blind A (bc-4ac6b6fb, level 1, claims L1–L6) launched.
+- 2026-12-21 05:51 PT — N095(a) in ℝ^m (`targets/rm-lower-tail/`): constructor A (bc-b8c20a3b) DONE 05:43 PT, PROVED: lower tail at speed R^m for
+  q*W in every m ≥ 2 and at every level (β > m, three L² derivatives), optimality for Bargmann–Fock, ν(ℓ) ∈ (0, C(q)], and
+  sharpness of β > m (Proposition D). AUDIT.md started; hostile audit A (bc-5a94a7f4) and blind A (bc-2abe4b95, level 1, claims
+  T1–T7) launched.

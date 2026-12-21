@@ -169,7 +169,11 @@ Status at 2026-12-21 02:58 PT:
   - Eighth pass (launched 2026-12-21 05:04 PT after the seventh-pass list was used up):
     - N095(a) lower tail at speed R^m for q*W on R^m, m ≥ 3 (Theorem A), optimality for Bargmann–Fock (Theorem B), levels ℓ ≠ 0
       (Theorem C, secondary); the seventh-pass note 5 transplant of the all-m Kostlan lower-tail machinery (bc-b8c20a3b,
-      `targets/rm-lower-tail/`, due 08:00 PT);
+      `targets/rm-lower-tail/`, due 08:00 PT): constructor A DONE 05:43 PT (md5 50d3a4f9…, 739 lines), PROVED — Theorem A (speed R^m,
+      every m ≥ 2, three L² derivatives, β > m used only in the variance row sum), Theorem B (Bargmann–Fock, every level, speed
+      R^m optimal), Theorem C (every level: ν(ℓ) by superadditivity, 0 < ν(ℓ) ≤ C(q), lower tail, L¹ law; (d) = McAuley's constant
+      under C⁵), Proposition D (β > m sharp: (1+|x|²)^{−β/2}, β ∈ (m/2, m]; so β > 2 in item (1) is sharp). Hostile audit A
+      bc-5a94a7f4 and blind A (level 1, claims T1–T7, brief `blind_statements_A.md`) bc-2abe4b95 launched 05:51 PT;
     - N095(a) upper tail in R^m, m ≥ 3: speed R for Bargmann–Fock and the analytic class, large components at speed R^{m/(m−1)}
       expected, via the face recursion of the Kostlan upper tail (bc-5f99e869, `targets/rm-upper-tail/`, due 08:30 PT);
     - eighth-pass planner (bc-83e49025, `targets/EIGHTH_PASS_CANDIDATES.md`): DONE 05:21 PT (md5 64c85a57…, 323 lines), five
