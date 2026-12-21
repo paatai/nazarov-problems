@@ -23,8 +23,8 @@ problem as stated; the outcome of that check is recorded below. Times are Pacifi
   second check commissioned 19:50 (bc-e02a7e3a, `second_check_N044.md`: full reading of the proof, provenance, reception).
   Status unchanged (UNCLEAR) until it reports.
 - N079 (batch C: SOLVED (preprint), Nishry–Paquette, arXiv:2403.19380, Thm 1.4: F(𝔻) = ℂ a.s. for every unbounded critical-regular GAF):
-  second check commissioned 20:05 (bc-61a27149, `second_check_N079.md`). Status unchanged (UNCLEAR) until it reports.
-- N234 (batch C: new partial result): coordinator check 20:05. Zhang, arXiv:2607.10501v2, Theorem 1.1 read in the PDF (complex
+  second check commissioned 20:00 (bc-61a27149, `second_check_N079.md`). Status unchanged (UNCLEAR) until it reports.
+- N234 (batch C: new partial result): coordinator check 20:00. Zhang, arXiv:2607.10501v2, Theorem 1.1 read in the PDF (complex
   coefficients, arbitrary real frequencies, |g(1+δ)| ≲ k e^{4k√δ}‖g‖_{L²[−1,1]}); acknowledgments thank the SODA reviewers; AI assistance
   disclosed, author-verified. The interval case of the question follows by an affine map of the longer component of I∖[a,a+η] onto
   [−1,1] (δ ≤ 4η/(1−η) ≤ 4.6η, so 4k√δ ≤ 9k√η). Refereed venue, so it counts as literature.
@@ -36,7 +36,7 @@ problem as stated; the outcome of that check is recorded below. Times are Pacifi
 - N038: STILL OPEN → UNCLEAR (19:55; disk stays red). Sheet (claim paragraph, bibliography), `problems.yaml` (status_refs),
   `catalog/openness/B_riesz.md` (P052-Q1 block and summary table). N040 (already UNCLEAR): the same preprint recorded as a second claim.
 
-- N234: STILL OPEN → PARTIALLY SOLVED (20:05; disk stays half, our verified partial result is unchanged and not anticipated).
+- N234: STILL OPEN → PARTIALLY SOLVED (20:01; disk stays half, our verified partial result is unchanged and not anticipated).
   Sheet (new bullet, best known results, bibliography), `problems.yaml` (status_refs), `catalog/openness/W001_unsolved_page.md`.
 
 ## Other sheet updates from the re-check (no status change)

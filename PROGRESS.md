@@ -979,3 +979,9 @@ new PDF states that the proof was generated using Grok Bot using Grok Build. Wor
   stay small are C^∞ (the planner's small-amplitude route cannot work), and for an arbitrary bilinear B the question is trivial
   (B = 0, as for 𝒢 = 0); only the specific Boltzmann B remains, which is out of reach. N069 (audit of constructor C) deferred:
   it cannot move the disk (N ≥ 4 stays open).
+- 2026-12-20 20:01 PT — Literature batch C reported (random zeros, attributed problems, Nazarov's web page; `catalog/recheck/C.md`).
+  N234 STILL OPEN → PARTIALLY SOLVED (disk stays half): R. Zhang, arXiv:2607.10501 (accepted at SODA 2027), Theorem 1.1, gives the
+  sharp extrapolation bound e^{4k√δ} for k-term sums with real frequencies, which answers the question when E is an interval
+  (B(x) = 9√x, ε_n = O(log n)); checked by the coordinator in the PDF. N079: proposed SOLVED (preprint) by Nishry–Paquette
+  (arXiv:2403.19380, Theorem 1.4); second check commissioned (bc-61a27149). N230: the cited Beeson preprint [Bee3] was withdrawn
+  (corrected). N063: a removed repository claim noted.
