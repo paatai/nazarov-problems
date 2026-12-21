@@ -14,7 +14,7 @@ Log: PROGRESS.md section "Continuation run"; literature log `catalog/recheck/LOG
 Build PDFs with `TZ=America/Los_Angeles` set: the machine clock is UTC, and LaTeX's \today (the "Status as of" line) would
 otherwise show the next day in the evening. Write all dates and times in Pacific time.
 
-Status at 2026-12-21 10:49 PT:
+Status at 2026-12-21 10:50 PT:
 - Disks: 46 yellow, 43 green, 74 half, 74 red. At the start of the run they were 43, 42, 65, 87.
 - Literature: N044, N079, N177 found solved (preprints, each checked independently in full).
 - Verified this run (hostile audit + blind reconstruction; recorded on the sheets, in problems.yaml and in each AUDIT.md):
@@ -363,7 +363,9 @@ Status at 2026-12-21 10:49 PT:
         ≤ Ce^{−c√d} for every m ≥ 2, (b) large components at speed d (m = 2) and d^{m/(2(m−1))} (m ≥ 3), (c) double cover,
         (d) two-sided with item (15), (e) m = 1. Route: [KU] plus Lemma K_X (Ma–Marinescu off-diagonal decay at complex points).
         New as far as we can tell. Hostile audit A bc-1124f72b and blind A (level 1, claims P1–P6) launched 10:15 PT, due about
-        12:10 PT.
+        12:10 PT. Audit DONE 10:48 PT (md5 449a64fe…, 384 lines; code_audit_A non-toric Lemma K check): VALID WITH FIXES (F1 m = 1
+        stability step, F2–F3 citations, F4 list of symmetry uses; sheet text = audit §6); new as far as we can tell; ANW25 Thm 2.9
+        (Kostlan, m = 1) up to log, removed by (e). Waiting for blind A.
       - rank 2, N094: lim d^{−m/2} Var N_d = vol_g(ℝX)σ²_BF(m) on every real projective manifold; fallback first: Kostlan on ℝP^m,
         all degrees, m ≥ 3 (bc-15d967da, `targets/algebraic-variance-limit/`, due about 12:15 PT);
         Constructor A DONE 10:07 PT (md5 d34579c4…, 566 lines; no code), PROVED: Theorem V_X(a) lim d^{−m/2} Var N_d =
