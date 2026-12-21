@@ -118,7 +118,8 @@ Status at 2026-12-21 02:58 PT:
       decay β > 2) (bc-0b578ce3, `targets/analytic-upper-tail/`, launched 2026-12-21 03:13 PT): constructor A DONE 03:55 PT, all
       [proved] — Theorems AU (speed R), AL (large components, speed R²), Corollary AC (two-sided, speed R) for the class 𝒜
       (including power-law kernels (1 + |x|²)^{−γ}); Theorems GU, GL for Gevrey kernels (finite-range fields included) at speeds
-      R^{1/𝔰}, R^{2/𝔰}. Hostile audit A bc-f5e9a055 and blind A (level 1, claims Y1–Y5) bc-e35ea72a launched about 03:57 PT;
+      R^{1/𝔰}, R^{2/𝔰}. Hostile audit A bc-f5e9a055 and blind A (level 1, claims Y1–Y5) bc-e35ea72a launched about 03:57 PT.
+      Blind A FINAL 04:26 PT: Y1–Y4 VALID (Gevrey route at 𝔰 = 1 also re-proves Y1, Y2), Y5 NEW AS FAR AS WE CAN TELL; audit running;
     - rank 3, N225 Q2 / BMM25 Question 1: Var N(R) ≥ cR^d for q*W without ∫q > 0 and with β₀ < 9d, by rank 1's
       big-bump route on white-noise blocks (bc-a860b72b, `targets/whitenoise-variance-lower/`, launched about 03:33 PT): constructor A
       DONE 04:22 PT, PROVED — Theorem A (Var N ≥ cR^d for q*W, q ∈ C³, decay β > d for |α| ≤ 3, no condition on ∫q, every level,

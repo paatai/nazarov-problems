@@ -1554,3 +1554,8 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   critical-point count. Hostile audit A (bc-f66ed789) and blind reconstruction A, level 1 (bc-2d359117), launched.
 - 2026-12-21 04:27 PT — N094 lower bound: the hostile auditor confirmed the constructor's version 2 (exactly fixes F1–F4 and R1–R3, no new
   mathematics); the verified record is unchanged and the target is closed.
+- 2026-12-21 04:28 PT — N095(a) analytic upper tail: blind reconstruction A, level 1 (bc-e35ea72a), final. Y1 (upper tail at speed R), Y2
+  (components of diameter ≥ δ at speed R²), Y3 (two-sided concentration at speed R) and Y4 (Gevrey kernels, including finite-range
+  fields, at speeds R^{1/𝔰} and R^{2/𝔰}) all VALID; Y5 NEW AS FAR AS WE CAN TELL. Its Gevrey route at 𝔰 = 1 gives a second proof of
+  Y1 and Y2 without complex analysis. Recorded in `targets/analytic-upper-tail/AUDIT.md`; the coordinator verdict waits for hostile
+  audit A (bc-f5e9a055).
