@@ -1824,3 +1824,9 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   - N095(b), the same ensembles: a lower tail at the optimal speed, the Beliaev–Muirhead–Wigman conjecture in exponential form.
   - A literature second check of the planner's note on Sarnak–Wigman (1.4) for N092 runs in parallel; the N092 sheet changes only
     after it.
+- 2026-12-21 08:01 PT — Heartbeat. 14 workers running, none overdue:
+  - checks (hostile audit + blind each) for N196 flat mapping tori, N095(b) real algebraic lower tail and N225 long-range white noise;
+  - the Euclidean credit check (`ns09-lower-tail`, due 09:45 PT) and the N092 literature second check (due 09:45 PT);
+  - constructors: N196 tricosm/hexacosm (due 10:30 PT), Kostlan variance limit version 2 (N094 item (6)), the three tenth-pass
+    constructors (due 11:15 PT), and a bookkeeping note for the real algebraic variance (N094 item (5)), whose version 2 the auditor
+    confirmed at 07:57 PT.
