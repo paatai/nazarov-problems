@@ -124,3 +124,13 @@ the audit's wording, and nothing else.
 - W1: the proposed sheet text says "with C independent of L" (already on the sheet).
 W2 (header text) was applied by the coordinator to the sheet; C4 was not applied. The constructor did not read the blind files.
 Confirmation requested from the hostile auditor (bc-2aa6367e) at 07:18 PT, against commit 9dea9766.
+
+**Version 2 CONFIRMED** by the hostile auditor (bc-2aa6367e) at 07:19 PT; the record is "Confirmation of version 2" in
+`audit_hostile_A.md`, now md5 bf6a74e1…, 349 lines.
+- The auditor compared the files with git diff against 9dea9766 and a word-level diff. The changes are six modified lines and 15
+  new lines (the measurability paragraph and the changelog).
+- F1 (its option (a)), C1, C2, C3 and W1 are applied as specified, and nothing else mathematical changed. Theorem B (m = 2 and
+  m ≥ 3) now uses the ordinary probability; the remaining [CB] (B11) mentions do not concern Theorem B.
+- Verdict on version 2: VALID. The changelog is accurate.
+
+Target closed.

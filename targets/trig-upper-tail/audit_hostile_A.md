@@ -323,3 +323,27 @@ The text is accurate, with two fixes.
 - **C2.** Line 163: $|U_e|=(4\pi)^m$, so "$=16^me^{4m}n$" should read "$\le16^me^{4m}n$".
 - **C3.** Line 172: [KL] 8.4 is stated for open $U$ with compact closure and target $\mathbb S^m$. The same topological proof covers a compact convex $E$ in a coordinate subtorus. Say "by the proof of [KL] 8.4", or cite [KL] 9.2(a).
 - **C4.** Line 394: `code_A` check 3 uses $\varepsilon=(2+\sqrt5)^{-n}$ and $L=60$, whereas Remark 6.2 uses $\varepsilon=5^{-n}$. Check (D) of `code_audit_A` covers the text's version.
+
+## Confirmation of version 2 (2026-12-21, 07:19 PT)
+
+**Verdict: CONFIRMED.** Version 2 applies F1, C1, C2, C3 and W1 as specified above, and nothing else mathematical changed. The verdict on version 2 is VALID; the fixes required of the constructor file are done.
+
+**What was compared.** `constructor_A.md` version 2 (md5 `c4e5490c9cda1ac1d7b7d01d7187016c`, 424 lines) against version 1 at commit `9dea9766` (md5 `9e7f096c1b7b7ed44d0a7a322c587e97`, 409 lines). The comparison used `git diff 9dea9766` and a word-level diff, read-only. The diff has 21 insertions and 6 deletions: the 6 modified lines below, plus 15 new lines (the measurability paragraph and the changelog).
+
+**The fixes, as applied.**
+- **C1 (line 63).** It now reads "§1.2.6" for tameness, "*Controllability* (NS16 §1.2.5)" and "With the seminorm of NS16 §1.2.3". The rest of the line is unchanged.
+- **C2 (line 163).** It now reads "$\le16^me^{4m}n$ by (Q1), since $|U_e|=(4\pi)^m$". Nothing else changed.
+- **C3 (line 172).** It now reads "by the proof of [KL] 8.4". Nothing else changed.
+- **F1.** This is fix (a) of §5, the preferred option.
+  - Theorem B ($m=2$, line 252) now says $\mathbb P$ is the ordinary probability, since $N^{\ge\delta}(f_L)$ is measurable.
+  - Theorem B ($m\ge3$, line 292) drops "(outer probability)" and refers to §10.
+  - The new paragraph "Measurability of $N^{\ge\delta}$ (every $m\ge2$)" (lines 254–258) is the argument of §5(a). It defines $\mathcal V$, γ and $\mathcal R$. $\mathcal R$ is open, since $\min_{\mathbb T^m}(|u|+|\nabla u|)$ is continuous on $\mathcal V$, and γ-null outside by Lemma B. Near $u\in\mathcal R$ the zero set is a normal graph, so components are in bijection, Hausdorff-close, with converging diameters. This gives upper semicontinuity, then Borel measurability on $\mathcal R$, then measurability for the completion of γ.
+  - The paragraph works on $\mathbb T^m$, so the threshold is diameter $\delta/L$, which is the scaled form of diameter $\delta$ on $\mathbb T_L$ by (1.4). Its last bullet adds the coupling step: $F(L\,\cdot)$ is a random element of $\mathcal V$ with law γ (Lemma S(c)), so the bound proved for $F$ is the bound for $f_L$. Both points are correct.
+  - The only remaining mentions of [CB] (B11) are in the source list (line 32) and the measurability remark for Theorem A (line 193). Neither concerns Theorem B.
+- **W1 (§14).** The per-cell sentence now reads "with $C$ independent of $L$". The rest of the sheet text is unchanged.
+
+**Not applied, as stated in the changelog.**
+- **W2** concerns the sheet, not this file. The sheet's summary paragraph (problem.tex line 57) now covers the trigonometric ensembles, and item (14) carries W1 (line 275).
+- **C4** concerns `code_A` only and is cosmetic.
+
+**Changelog.** The "Changelog" section added at the end of version 2 describes the changes accurately.
