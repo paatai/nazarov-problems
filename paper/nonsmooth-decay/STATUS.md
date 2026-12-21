@@ -26,7 +26,7 @@
     undefined references; auxiliary files removed;
   - AUDIT_paper_1.md, AUDIT_paper_2.md: the two paper audits of Revision 1 (both PASS WITH MINOR REVISIONS, then PASS);
     AUDIT_paper_3.md, AUDIT_paper_4.md, with the auditors' scripts in code_audit3/ and code_audit4/: the two paper audits of
-    Revision 2 (both PASS WITH FIXES, no mathematical error);
+    Revision 2 (both PASS WITH FIXES, no mathematical error), each with a section "Revision 2.1 confirmation" (both CONFIRMED);
     REVISIONS.md: what each auditor asked and what was done (Revision 1), what changed in Revision 2, why, and from which source,
     and each fix of Revision 2.1 with its old and new text;
   - code/bump.py: shared module (the profile ψ, the constants M_0, m_1, J, and the responses Z_ρ tabulated by the trapezoidal rule);
@@ -180,7 +180,7 @@
   3. Not adopted, as the brief excludes them as new mathematical claims; neither is claimed in the paper:
      - audit 4 O1, one C^1 G with arbitrarily small non-Lipschitz solutions;
      - audit 4 O2, W^{2,p}_loc in Remark 12.9(a).
-- Status: **REVISION 2.1 — awaiting confirmation by paper audits 3 and 4**
+- Status: **FINAL — Revision 2.1 (25 pages)**, confirmed by paper audits 3 and 4 on 2026-12-21
   (Revision 2 passed both paper audits with fixes, all applied in Revision 2.1; Revision 1, 19 pages, was FINAL on 2026-12-06 13:32 PT
   after both paper audits passed; see the Audits list.)
 
@@ -225,3 +225,8 @@
   - main.tex 1010 lines (md5 605a47b34767824cbd6ddf84d7e7a433), main.pdf 25 pages (md5 1164abab790d67ff63b9459b9191eeca); clean log,
     auxiliary files removed.
   - **REVISION 2.1 — awaiting confirmation by paper audits 3 and 4.**
+- 2026-12-21 03:41 PT: paper audit 4 (bc-35341f02…) confirms Revision 2.1: **CONFIRMED**, no required fixes. Exactly ten lines of main.tex
+  differ from Revision 2, all listed in REVISIONS.md; a fresh build gives identical text (25 pp.). AUDIT_paper_4.md md5 c2134155….
+- 2026-12-21 03:45 PT: paper audit 3 (bc-fa278117…) confirms Revision 2.1: **CONFIRMED**, no required fixes. The same ten lines differ; a
+  fresh build gives identical text (25 pp.); code_audit3/check_rev21.py. AUDIT_paper_3.md md5 e32abd2c….
+  **FINAL**: both paper audits confirm Revision 2.1 (main.tex md5 605a47b3…, main.pdf md5 1164abab…, 25 pp.).

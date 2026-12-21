@@ -326,3 +326,91 @@ These are finite-dimensional illustrations, not proofs.
   - The Acknowledgments subsection (l. 949–950) reads exactly "The proofs in this paper were generated using Grok Bot using Grok Build."
   - A case-insensitive grep for company and product names matches only l. 950.
   - There is no constant chasing: constants such as 8(1−γ)⁻³ and C_σ are explicit, but none is optimised.
+
+## Revision 2.1 confirmation
+
+- **Date:** 2026-12-21, 03:45 PST.
+- **Audited:** Revision 2.1, commit 22ebdbca.
+  - `main.tex` md5 605a47b34767824cbd6ddf84d7e7a433 (1010 lines).
+  - `main.pdf` md5 1164abab790d67ff63b9459b9191eeca (25 pages).
+  - These are also the working-tree files; no later commit touches them.
+- **Compared with:** Revision 2, commit adc1efd3: `main.tex` md5 2b1badbd40c0e76a00f60c94f20c39c0 and `main.pdf` md5 69004c048b971ee65e32763f4111f16a, both extracted with `git show`.
+- **Script:** `code_audit3/check_rev21.py` (rendered-text diff and cross-reference scan), with output in `code_audit3/check_rev21_out.txt`.
+- **Independence:** I know audit 4's items only from the coordinator's message and `REVISIONS.md`; I have not read `AUDIT_paper_4.md`.
+
+### Verdict: CONFIRMED
+
+All 13 changes are correct and render correctly. Nothing else changed, and the build is clean. The new wordings in the abstract and at l. 174 are accurate and not overclaimed. There are no required fixes.
+
+### C.1 Nothing else changed
+
+- `git diff --word-diff=plain -U0 adc1efd3 22ebdbca -- paper/nonsmooth-decay/main.tex` shows exactly 13 changes, on lines 4, 44, 150 (two), 174 (two), 604, 792 (two), 912, 938, 943 and 1006.
+  - The line count stays 1010, so line numbers are unchanged.
+- The only commit since adc1efd3 that touches `main.tex` or `main.pdf` is 22ebdbca. It changes only those two files, `REVISIONS.md` and `STATUS.md`.
+- **Rendered text.** A word-level diff of the `pdftotext` output of the two PDFs has 17 segments. The diff undoes line-end hyphenation and drops running heads and page numbers.
+  - Twelve segments are the 12 changes in the body: segments 1–3, 7–9 and 12–17 of the script output. The change at l. 4 has no text of its own.
+  - The other five are extraction-order artifacts of the reflow; `pdftotext -layout` shows identical text in both PDFs. They are:
+    - the superscript "1,p" of W^{1,p}_loc after the dependency sentence (segments 4–5);
+    - the superscript of C¹ in "but not necessarily C¹ or Lipschitz ones" (segment 6);
+    - the header "Step 1: 𝒢∘x ∈ H¹_loc" in the proof of Theorem 8.3 (segments 10–11).
+  - So no theorem, equation, section or citation number changes, and the page count stays 25.
+
+### C.2 The changes
+
+| Line | Change | Origin | Verdict |
+|---|---|---|---|
+| 4 | `\PassOptionsToPackage{hyphens}{url}` before hyperref | typesetting of the URL | correct |
+| 44 | abstract: "they need not be locally Lipschitz" | audit 4 R1 | correct |
+| 150 | "(apart from remarks)"; "the definition of γ_p^opt in Section 9" | audit 3 O2, audit 4 O3 | correct |
+| 174 | "satisfying the size conditions of (1.2)" | audit 3 O3 | correct |
+| 174 | "with a smallness threshold that depends only on γ and A" | audit 4 R2 | correct |
+| 604 | "(so γ_p ≤ ½, since C_p ≥ 1)" | audit 4 O6 | correct |
+| 792 | dyadic decomposition of the kernel; 1 < p < ∞ | audit 3 O1 | correct |
+| 912 | "of some order α ∈ (0,1]" | audit 4 O4 | correct |
+| 938 | ">" becomes "≥" | audit 3 R1 | correct |
+| 943 | "(or ‖D𝒢‖ ≥ 1, if [NZ, Remark 1.2] is used)" | audit 3 O4 | correct |
+| 1006 | URL of the event page in [Zu] | audit 3 O5, audit 4 O5 | correct |
+
+- **Abstract (l. 44).**
+  - "They" refers to the bounded solutions of the previous sentence, where 𝒢 is Lipschitz with constant γ < 1.
+  - Theorem A gives, for every γ > 0, a bounded solution that is not Lipschitz on any neighbourhood of t = 1, so not locally Lipschitz on (0, ∞). "Need not" claims exactly this much.
+  - The sentence is consistent with the rest of the abstract: x′ ∈ L^p_loc (Theorem 8.3), Lipschitz solutions for closed-range A, and the C¹ results.
+  - The old sentence, "no smoothing beyond this holds", was contradicted by Theorem 8.3, which gives x′ ∈ L^p_loc for p > 2 when γ ≤ γ_p. My Revision 2 audit missed this.
+- **l. 174, second change.**
+  - Corollary 10.3 fixes A = diag(2^{−n}), which is singular (injective and compact, so not boundedly invertible). For every γ > 0 and ε > 0 it gives:
+    - a map 𝒢 ∈ C¹, depending on ε, with 𝒢(0) = 0 and sup‖D𝒢‖ ≤ γ;
+    - a weak L²_loc solution with ‖x(t)‖ ≤ εe^{−t} that is not differentiable at t = 1.
+  - So a smallness threshold that depends only on γ and A is contradicted by taking ε below it, while a threshold that may also depend on 𝒢 is not. The new qualifier states exactly the reading under which the contradiction holds.
+  - I re-read the talk abstract on the event page today.
+    - It states the hypotheses 𝒢(0) = 0, |d𝒢| ≤ γ < 1, and A bounded, self-adjoint and singular, and the conclusion for L²_loc solutions that remain sufficiently small in L^∞.
+    - It specifies neither the smoothness class of 𝒢 nor what the threshold depends on.
+    - So the conditional "Read for …" and the hedge "presumably …" are accurate and do not overclaim. The paraphrase of the talk abstract is also accurate.
+- **l. 174, first change.** [NZ] Remark 1.4 is made under (1.2). For 𝒢 ∈ C² only the conditions on 𝒢(0), D𝒢 and D²𝒢 make sense, which "size conditions" conveys. Accurate.
+- **l. 150.** Part 2 of the script lists every cross-section reference made from Sections 8–12.
+  - Outside the stated dependencies, the only references are in remarks (l. 705, 759, 761, 930) and in commentary paragraphs outside any environment (l. 631, 635, 786, 923). "(apart from remarks)" covers both.
+  - The remaining cross-section uses are exactly the stated ones:
+    - the proof of Corollary 9.2 uses Theorem 8.3 (l. 701);
+    - Corollary 12.8(b) uses the definition of γ_p^opt given before Corollary 9.2 (l. 909);
+    - the proof of Corollary 12.8(a) uses Corollary 10.3 (l. 920).
+  - References to Section 1 are to Theorem A, which is proved in Section 3, and to the definitions (1.1), (1.2) and (H_γ).
+- **l. 604.** Lemma 8.2 states 1 ≤ C_p, which is proved from T_0 = I, so γ_p = 1/(2C_p) ≤ ½.
+- **l. 792.** This matches the proof of Lemma 12.2: the dyadic kernel estimates give the Hörmander condition, and Theorem 8.1 covers 1 < p < ∞.
+- **l. 912.** This matches the hypothesis of Theorem 12.7. Hölder continuity of order α > 1 would force D𝒢 to be constant, so (0, 1] is the meaningful range. The condition γ < 1 is stated in "Let 0 < γ < 1".
+- **l. 938.** At α = 1, which Theorem 12.7 allows, the two sides are equal, so "≥" is what the recursion needs (see R1).
+- **l. 943.** [10] is [NZ] in the bibliography numbering, and the paper uses [NZ, Remark 1.2] (γ < 1) elsewhere.
+- **l. 1006 and l. 4.**
+  - The URL returned HTTP 200, with no redirect, on 2026-12-21 at 03:43 PST.
+  - The page's title, speaker (Kevin Zumbrun), date (9 February 2023), series (Analysis of Fluids and Related Topics) and "Joint work with Fedor Nazarov" match the entry.
+  - `pdfinfo -url` shows two link annotations on page 25, one for each line of the broken URL, and both point to exactly this URL.
+  - `url.sty` is loaded only by hyperref (it follows `hyperref.sty` in the log), so the option at l. 4 is passed before it loads.
+  - The URL breaks once, after "instantaneous-smoothing-", at one of its own hyphens; the `hyphens` option inserts no hyphen. Plain `pdftotext` drops this hyphen when it joins lines, but the `-layout` output and the link target keep it.
+
+### C.3 Build and PDF
+
+- **Build.** A fresh build of the committed `main.tex` in `/tmp` (pdfTeX 1.40.25, TeX Live 2023, three runs) gives 25 pages.
+  - The final log has no warnings, undefined references, or overfull or underfull boxes.
+  - The `pdftotext -layout` output is identical to that of the committed `main.pdf`.
+- **Metadata.** The title is unchanged, the author is "Curated by Paata Ivanisvili", and creator and producer are empty.
+- **Fonts.** All 29 fonts are embedded. The only font not in Revision 2 is CMTT8, used for the URL.
+- **Rules.** The author line (l. 38) and the Acknowledgments (l. 949–950) are not in the diff, and the changes add no names.
+- **Records.** `REVISIONS.md` ("Revision 2.1") and `STATUS.md` report audit 3's verdict and items accurately.

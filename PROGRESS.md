@@ -1514,3 +1514,6 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   dimension m ≥ 2 (Theorem C); large components at full speed n on 𝕊² (Theorem B′_K) and at speed n^{m/(2(m−1))} for m ≥ 3
   (Theorem B″); full speed for m ≥ 3 reduced to a Kostlan analogue of Lemma U. Hostile audit A (bc-d9ad4f6d) and blind
   reconstruction A, level 1 (bc-7c0f4b39), launched.
+- 2026-12-21 03:47 PT — `paper/nonsmooth-decay/` (N180): both paper audits confirm revision 2.1 (audit 4 at 03:41 PT, audit 3 at
+  03:45 PT; no required fixes; exactly the ten agreed lines changed, and a fresh build gives identical text). The paper is FINAL
+  as revision 2.1 (25 pp.), covering items (i)–(vii) of the N180 sheet; the sheet's paper line is updated and rebuilt.
