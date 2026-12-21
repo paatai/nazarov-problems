@@ -76,4 +76,40 @@ that is neither toric nor real analytic: the normalised diagonal stays bounded a
 **Sheet text:** audit §6 (header and Answer-box clauses, item (N), proof in brief, credit, the Previous-results update, the Still-open
 change, the audit-record line, optional bibitem completions for ANW25 and Anc20; no new bibitem).
 
-**Open:** blind A (bc-8e112792).
+## Blind reconstruction A (bc-8e112792; level 1, brief `blind_statements_A.md`; final 2026-12-21 10:51 PT)
+`blind_reconstruction_A.md` (md5 7deb7c02…, 584 lines); code `code_blind_A/` (`lit_search.py`, `lit_search2.py`, `toric_m1.py`). No
+forbidden file was opened (reading record in the file).
+
+**Verdicts:** P1–P5 VALID (own proofs); P6 VALID as far as the searches reach. No contradiction to any claim.
+
+**Route** (different from the constructor's in the two main steps):
+- The item-(10) skeleton (cells of size s/√d, truncation at M, joint tails of cell and face counts via Taylor polynomials, refined
+  Bézout, minimal faces, Jensen on edges, the summation lemma).
+- The bulk of the cells by Gaussian isoperimetry at speed d^{m/2}, from the mean and the lower tail of item (15), a
+  Plancherel–Pólya inequality at scale d^{−1/2} and a deterministic stability lemma; bad cells the same way, with a uniform Bulinskaya
+  bound. This replaces the finite-range decomposition and Hoeffding's inequality.
+- Suprema at complex points by a Gaussian quadratic form, Σ(Ψ*)² ≤ C⟨ξ, Tξ⟩ with 0 ≤ T ≤ I and tr T ≤ C|S|, using only the on-diagonal
+  Dai–Liu–Ma asymptotics and the sub-mean-value inequality there: no off-diagonal Bergman estimate at complex points (the constructor's
+  Lemma K_X is not needed).
+- Holomorphic real charts with real frames normalised at real points, plus seams; values and gradients non-degenerate by the
+  near-diagonal limit and decorrelated at real points by Ma–Marinescu (arXiv:1310.3776, Thm 0.1; hypotheses checked in the source).
+- The speed √d comes only from the cell-count tails e^{−ck^{1/m}}; P2 from a δ-fine subdivision (tails e^{−ck^{1/(m−1)}}); P3 from
+  Ñ ≤ 2N and Ñ^{≥δ} ≤ 2N^{≥δ} for large d; P4 with item (15); P5 (m = 1) without seam or grid faces, edge counts by Jensen.
+- P6: 34 arXiv queries plus abstracts, and the literature check of item (15); closest are Ancona (IMRN 2021; not exponential),
+  rarefaction results (counts far above the mean), AGLS25 (volumes, polynomial), ANW25 Thm 2.9 (one-variable Kostlan only).
+Weakest points it flags: the uniform C² local limit at an arbitrary real base point (imported from the item-(15) blind and its
+chain-rule step); derivatives of cross-covariances through Ma–Marinescu with k ≤ 2; (T1) for k ≥ 3 and (T2) inherited from the item-(10)
+blind. Numerics (evidence only): a toric non-Fubini–Study metric on ℂP^1, m = 1, d = 64–4096: E N_d/(V_d/π) = 0.997 → 0.9994,
+sd ≈ 0.78 d^{1/4}, upper-tail frequencies consistent with moderate deviations at speed √d.
+
+## Coordinator verdict (2026-12-21 10:53 PT): VERIFIED
+Both checks passed. The hostile audit (VALID WITH FIXES; F1–F4 local, none changes a statement or a speed) and the blind
+reconstruction (P1–P5 VALID by its own proofs, P6 VALID as far as the searches reach) agree on every claim, and the blind reached
+the result by a different route in the two main steps (Gaussian isoperimetry for the bulk; a Gaussian quadratic form, with on-diagonal
+kernel asymptotics only, at complex points), which also covers the constructor's Lemma K_X by other means. The weak points the blind
+flags are imports from verified files (items (10) and (15)) that the hostile audit checked against the constructor's uses.
+Constructor-file corrections: F1–F4 (texts in audit §2), recorded here; the sheet text is audit §6.
+Recorded as N095 item (22) (header, Answer box, item, proof in brief with a sentence on the blind reconstruction, credit, Previous
+results for m = 1, Still open, audit record, bibitems ANW25 and Anc20 completed). Credit: new as far as we can tell for m ≥ 2 outside
+Kostlan's ensemble and for m = 1 outside Kostlan's ensemble; for one-variable Kostlan, ANW25 Theorem 2.9 up to a power of log, which
+(22) removes for Gaussian coefficients; no new probabilistic method. TARGET CLOSED.

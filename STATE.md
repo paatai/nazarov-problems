@@ -365,7 +365,8 @@ Status at 2026-12-21 10:50 PT:
         New as far as we can tell. Hostile audit A bc-1124f72b and blind A (level 1, claims P1–P6) launched 10:15 PT, due about
         12:10 PT. Audit DONE 10:48 PT (md5 449a64fe…, 384 lines; code_audit_A non-toric Lemma K check): VALID WITH FIXES (F1 m = 1
         stability step, F2–F3 citations, F4 list of symmetry uses; sheet text = audit §6); new as far as we can tell; ANW25 Thm 2.9
-        (Kostlan, m = 1) up to log, removed by (e). Waiting for blind A.
+        (Kostlan, m = 1) up to log, removed by (e). Blind A DONE 10:51 PT (md5 7deb7c02…, 584 lines): P1–P5 VALID (own route:
+        isoperimetric bulk, quadratic form at complex points), P6 VALID. VERIFIED 10:53 PT → N095 item (22). TARGET CLOSED.
       - rank 2, N094: lim d^{−m/2} Var N_d = vol_g(ℝX)σ²_BF(m) on every real projective manifold; fallback first: Kostlan on ℝP^m,
         all degrees, m ≥ 3 (bc-15d967da, `targets/algebraic-variance-limit/`, due about 12:15 PT);
         Constructor A DONE 10:07 PT (md5 d34579c4…, 566 lines; no code), PROVED: Theorem V_X(a) lim d^{−m/2} Var N_d =
