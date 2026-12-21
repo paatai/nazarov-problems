@@ -2148,7 +2148,8 @@ following one (problems.yaml, README).
     loss on every smooth closed surface, and radii of asymmetry of order 1/log λ are at most of the order of the wavelength. Method: a
     first-order system for the solution and its conjugate function, the similarity principle, and the sector theorem of Nazarov–Sodin.
   - **N155** (`targets/bernstein-extremal-structure/`): Conjecture 7.1 on the extremal entire function in Bernstein's |x|^p problem, for every
-    p > 0 that is not an even integer, after a sign correction in the printed equation for p ≠ 1; classification of all symmetric solutions.
+    p > 0 that is not an even integer, with the right-hand side x of the printed equation replaced by sgn(x)|x|^p (no change for p = 1);
+    classification of all symmetric solutions.
   - **N194** (`targets/invariant-colouring-gap/`): the free group of rank two has Cayley graphs with chromatic number k and invariant chromatic
     number K for all 3 ≤ k ≤ K; an infinite generating set with chromatic number 3 and no invariant colouring with countably many colours.
   - Each claim now has a fresh hostile auditor and a fresh level-1 blind reconstructor (due 14:50–14:55 PT).
