@@ -2063,3 +2063,11 @@ for planar monochromatic waves Lakshmi Priya's speed is sharp up to log R for ev
 tell; the mechanism is Feldheim–Feldheim–Lakshmi Priya's for m = 1. Hostile audit A (bc-2b012092): VALID WITH FIXES (sheet wording and
 credit). Blind A (bc-dc5c0378, level 1): P1–P6 VALID with its own proofs. Recorded in commits 8522c49c (sheet, files) and the
 following one (problems.yaml, README).
+
+- 2026-12-21 12:00 PT — Heartbeat. Five workers running, none overdue; nothing waiting to be processed:
+  - checks (fresh hostile audit + blind) for `bandlimited-variance-lebesgue` (N094: Lebesgue constants of band projectors, hence
+    T^{(3m−1)/2} on every closed manifold; would upgrade item (9)), due 13:15 PT;
+  - thirteenth-pass constructors: `highlevel-variance-order` (N225, explicit high levels in every dimension, due 13:10 PT) and
+    `bandlimited-upper-tail` (N095(b), tori first, then spheres, due 13:35 PT); the N180 `dini-threshold` constructor (due 13:15 PT).
+  - Since the 11:00 PT heartbeat: N094 items (8) and (9) and N095 item (23) verified and recorded; pull request #2 merged by the
+    owner at 11:20 PT, work continues in pull request #3.
