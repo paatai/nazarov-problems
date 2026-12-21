@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+Output of strong_form_q6.py
+Walsh coefficients: 19/40 1/2 -1/2 19/40
+E(|Eg|^2+|Tg|^2)^3 = 28611750787/32768000000 = 0.8731613399353028
+|Eg|^6 + E|Tg|^6   = 14713475329/32768000000 = 0.4490196328430176
+E g^6              = 111045881/128000000 = 0.8675459453125
+strong form violated: True  ratio 1.0064727345602198
+weak form holds here: True  ratio 0.5175744699968318

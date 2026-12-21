@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+Output of check_log_identity.py (run 21 December 2026, 13:15-13:18 PT). Columns: number of discs, critical points of U,
+LHS = int log|C nu| dnu (quadrature), RHS = sum_saddles U - sum_minima U + m log m - m, lower bound = m log m - m - min U.
+1 minima 1 saddles 0 LHS 0.64370 RHS 0.64370 lower bound 0.64370
+2 minima 2 saddles 1 LHS 1.85428 RHS 1.85428 lower bound 1.24800
+3 minima 1 saddles 0 LHS 3.30143 RHS 3.30143 lower bound 3.30143
+4 minima 2 saddles 1 LHS 1.60587 RHS 1.60587 lower bound 0.39915
+5 minima 1 saddles 0 LHS 7.12466 RHS 7.12466 lower bound 7.12466
+6 minima 4 saddles 3 LHS 6.38948 RHS 6.38948 lower bound 5.90799
+7 minima 2 saddles 1 LHS 4.74621 RHS 4.74620 lower bound 4.69975

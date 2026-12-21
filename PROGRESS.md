@@ -2153,3 +2153,17 @@ following one (problems.yaml, README).
   - **N194** (`targets/invariant-colouring-gap/`): the free group of rank two has Cayley graphs with chromatic number k and invariant chromatic
     number K for all 3 ≤ k ≤ K; an infinite generating set with chromatic number 3 and no invariant colouring with countably many colours.
   - Each claim now has a fresh hostile auditor and a fresh level-1 blind reconstructor (due 14:50–14:55 PT).
+- 2026-12-21 14:16 PT — **Five more constructors of the fourteenth pass report proofs; checks launched, nothing recorded yet.**
+  - **N207 and N205** (`targets/cube-poincare-duality/`): the sharp constant in the L^p Poincaré inequality on the discrete cube is 1 in every dimension for
+    4/3 ≤ p ≤ 2, for real functions. Method: duality, an exact sum-of-squares certificate at the dual exponent 4, and interpolation.
+  - **N118** (`targets/busemann-k-intersection/`): the Busemann-type inequality for k-intersection bodies for all origin-symmetric star bodies when k divides n
+    and k < n/2, with the equality case; for other k a version with a factor that tends to 1 as n → ∞. Open: k not dividing n.
+  - **N054** (`targets/cauchy-pv-zero-density/`): positive measures without atoms whose principal-value Cauchy transform vanishes almost everywhere are rectifiable
+    and absolutely continuous with respect to arc length. Open: the full characterization for complex measures.
+  - **N127** (`targets/lambda-p-log-integrability/`): both directions of the conjecture reduce to uniform statements for finite sets, and log-integrability implies
+    the Λ(2) property. The conjecture stays open.
+  - **N002** (`targets/strong-ap0-infinite/`): in infinite dimensions the strong (A_{p,0}) condition does not give the imbedding theorem; the loss is a power of the
+    number of scales with a sharp exponent.
+  - Each has a fresh hostile auditor and a fresh level-1 blind reconstructor (due 15:25–15:40 PT).
+- 2026-12-21 14:16 PT — **Fifteenth and last pass launched** (`targets/FIFTEENTH_PASS_BRIEF.md`): N149 (a Jacobi counterpart of Simon's conjecture), the second direction of
+  N127, and N139 (is the space of uniformly convergent Fourier series large?). Reports due 15:35 PT.

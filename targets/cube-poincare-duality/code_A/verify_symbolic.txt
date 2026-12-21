@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+Output of verify_symbolic.py
+no empty set:  difference = 0   total degree of the left side: 5
+one empty set: difference = 0
+two empty sets: difference = 0
+ALL IDENTITIES HOLD; all matrices positive definite (leading minors)

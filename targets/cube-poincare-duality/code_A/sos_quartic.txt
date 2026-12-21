@@ -1,0 +1,23 @@
+Curated by Paata Ivanisvili
+Output of sos_quartic.py
+n=1 weak   gamma* = 1.0000000 (optimal), 3 orbits, 0.0 s
+n=1 strong gamma* = 1.0000000 (optimal), 3 orbits, 0.0 s
+n=1 flow   gamma* = 1.0000000 (optimal), 3 orbits, 0.0 s
+n=2 weak   gamma* = 1.0000000 (optimal), 8 orbits, 0.0 s
+n=2 strong gamma* = 1.0000000 (optimal), 8 orbits, 0.0 s
+n=2 flow   gamma* = 1.0000000 (optimal), 8 orbits, 0.0 s
+n=3 weak   gamma* = 1.0000000 (optimal), 19 orbits, 0.0 s
+n=3 strong gamma* = 1.0000000 (optimal), 19 orbits, 0.0 s
+n=3 flow   gamma* = 1.0000000 (optimal), 19 orbits, 0.0 s
+n=4 weak   gamma* = 1.0000000 (optimal), 41 orbits, 0.1 s
+n=4 strong gamma* = 1.0000000 (optimal), 41 orbits, 0.1 s
+n=4 flow   gamma* = 0.9999999 (optimal), 41 orbits, 0.1 s
+n=5 weak   gamma* = 1.0000000 (optimal), 81 orbits, 0.3 s
+n=5 strong gamma* = 1.0000000 (optimal), 81 orbits, 0.3 s
+n=5 flow   gamma* = 1.0000000 (optimal), 81 orbits, 0.3 s
+n=6 weak   gamma* = 1.0000000 (optimal), 153 orbits, 3.8 s
+n=6 strong gamma* = 1.0000000 (optimal), 153 orbits, 3.7 s
+n=6 flow   gamma* = 1.0000000 (optimal), 153 orbits, 4.5 s
+n=7 weak   gamma* = 1.0000000 (optimal), 273 orbits, 104.2 s
+n=7 strong gamma* = 1.0000000 (optimal), 273 orbits, 139.6 s
+n=7 flow   gamma* = 1.0000000 (optimal), 273 orbits, 125.8 s

@@ -1,0 +1,26 @@
+Curated by Paata Ivanisvili
+Output of weak_form_search.py
+n=2 q=4 p=1.3333 max ratio 1.000000000   best local maximum away from constants and coordinates 0.653974
+n=2 q=6 p=1.2000 max ratio 1.000000000   best local maximum away from constants and coordinates 0.577426
+n=2 q=8 p=1.1429 max ratio 1.000000000   best local maximum away from constants and coordinates 0.565009
+n=2 q=9 p=1.1250 max ratio 1.000000000   best local maximum away from constants and coordinates 0.572150
+n=3 q=4 p=1.3333 max ratio 1.000000000   best local maximum away from constants and coordinates 0.814215
+n=3 q=6 p=1.2000 max ratio 1.000000000   best local maximum away from constants and coordinates 0.780373
+n=3 q=8 p=1.1429 max ratio 1.000000000   best local maximum away from constants and coordinates 0.770104
+n=3 q=9 p=1.1250 max ratio 1.000000000   best local maximum away from constants and coordinates 0.767902
+n=4 q=4 p=1.3333 max ratio 1.000000000   best local maximum away from constants and coordinates 0.814215
+n=4 q=6 p=1.2000 max ratio 1.000000000   best local maximum away from constants and coordinates 0.780373
+n=4 q=8 p=1.1429 max ratio 1.000000000   best local maximum away from constants and coordinates 0.770104
+n=4 q=9 p=1.1250 max ratio 1.000000000   best local maximum away from constants and coordinates 0.767902
+n=5 q=4 p=1.3333 max ratio 1.000000000   best local maximum away from constants and coordinates 0.814215
+n=5 q=6 p=1.2000 max ratio 1.000000000   best local maximum away from constants and coordinates 0.780373
+n=5 q=8 p=1.1429 max ratio 1.000000000   best local maximum away from constants and coordinates 0.770104
+n=5 q=9 p=1.1250 max ratio 1.000000000   best local maximum away from constants and coordinates 0.767902
+n=6 q=4 p=1.3333 max ratio 1.000000000   best local maximum away from constants and coordinates 0.814215
+n=6 q=6 p=1.2000 max ratio 1.000000000   best local maximum away from constants and coordinates 0.780372
+n=6 q=8 p=1.1429 max ratio 1.000000000   best local maximum away from constants and coordinates 0.744591
+n=6 q=9 p=1.1250 max ratio 1.000000000   best local maximum away from constants and coordinates 0.752158
+n=7 q=4 p=1.3333 max ratio 0.999999832   best local maximum away from constants and coordinates 0.814215
+n=7 q=6 p=1.2000 max ratio 1.000000000   best local maximum away from constants and coordinates 0.740045
+n=7 q=8 p=1.1429 max ratio 0.745046455   best local maximum away from constants and coordinates 0.745046
+n=7 q=9 p=1.1250 max ratio 0.999999673   best local maximum away from constants and coordinates 0.761369

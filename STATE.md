@@ -16,7 +16,7 @@ Log: PROGRESS.md section "Continuation run"; literature log `catalog/recheck/LOG
 Build PDFs with `TZ=America/Los_Angeles` set: the machine clock is UTC, and LaTeX's \today (the "Status as of" line) would
 otherwise show the next day in the evening. Write all dates and times in Pacific time.
 
-Status at 2026-12-21 13:34 PT:
+Status at 2026-12-21 14:16 PT:
 - Disks: 46 yellow, 43 green, 74 half, 74 red. At the start of the run they were 43, 42, 65, 87.
 - Literature: N044, N079, N177 found solved (preprints, each checked independently in full).
 - Verified this run (hostile audit + blind reconstruction; recorded on the sheets, in problems.yaml and in each AUDIT.md):
@@ -432,7 +432,23 @@ Status at 2026-12-21 13:34 PT:
         The last one chose N081 and N083(a), `targets/local-asymmetry-sharp/`. DONE 13:26 PT (md5 9eef120d…, 445 lines): CLAIMED PROVED,
         ratio ≥ a(g)/log λ on every smooth closed surface (no loss), and radii of asymmetry ≤ C/log λ are O(λ^{−1/2}); similarity
         principle for g = φu + iv/φ. Hostile audit A bc-8e7c34ae and blind A (claims A1–A5) bc-91f96be2 launched 13:38 PT, due 14:55 PT.
+        The other five DONE 13:35–13:49 PT, all with claims; hostile audits and level-1 blinds launched about 14:10 PT, due 15:25–15:40 PT:
+          - N207 and N205, `targets/cube-poincare-duality/` (md5 11c33c87…, 273 lines): CLAIMED PROVED, E|f|^p − |Ef|^p ≤ E|∇f|^p for real f on the
+            cube, every n, 4/3 ≤ p ≤ 2; so c_p = T_p = 1 there (exact sum-of-squares certificate at q = 4, interpolation, duality).
+            Audit bc-ed7167b0, blind bc-3317b1ec;
+          - N118, `targets/busemann-k-intersection/` (md5 59b3d808…, 470 lines): CLAIMED PROVED for all star bodies if k divides n, k < n/2, with
+            the equality case; asymptotic answer for all k < n/2. Open: k not dividing n. Audit bc-857720a7, blind bc-563e57ba;
+          - N054, `targets/cauchy-pv-zero-density/` (md5 aa9c4303…, 553 lines): CLAIMED PROVED, positive atomless solutions are rectifiable and
+            absolutely continuous with respect to arc length; no solutions of zero linear density. Audit bc-b7fd207c, blind bc-3d8e4c73;
+          - N127, `targets/lambda-p-log-integrability/` (md5 982c6ab3…, 434 lines): CLAIMED PROVED, finite forms of both directions, (c)_p ⇒
+            Λ(2), necessary conditions, a test family; the conjecture stays open. Audit bc-2a20c78f, blind bc-b2c23f29;
+          - N002, `targets/strong-ap0-infinite/` (md5 8836070a…, 477 lines): CLAIMED PROVED, strong (A_{p,0}) in infinite dimensions gives no
+            imbedding theorem, sharp power growth N^{β+o(1)}; sharp exponent for bases of Hilbert spaces. Audit bc-f544138d, blind bc-c2d94ef2.
     Then a fresh hostile audit and a fresh level-1 blind for each complete result, recording before 17:30 PT.
+  - Fifteenth pass (last; brief `targets/FIFTEENTH_PASS_BRIEF.md`): three fixed targets, constructors launched 14:15 PT, due 15:35 PT, hard 15:50 PT:
+      - N149, a Jacobi counterpart of Simon's higher-order Szegő conjecture: bc-2527ccd4, `targets/jacobi-simon-counterpart/`;
+      - N127, does log-integrability imply Λ(q)?: bc-2a4d48be, `targets/lambda-p-direction-two/`;
+      - N139, is U(𝕋) large?: bc-bf87b095, `targets/u-large-bang/`.
   - Twelfth pass: planner (bc-d143410a) DONE 10:18 PT, `targets/TWELFTH_PASS_CANDIDATES.md` (md5 29d3d16a…, 414 lines): two
     candidates, both in the nodal block with a grade-A core; outside it nothing reached grade A (reserves: R1 the N180 Dini
     threshold, grade B; R2 Theorem S(e) as its own target; R3 N145 gap case, grade C; R4 the N095 (19) upper tail, only after
