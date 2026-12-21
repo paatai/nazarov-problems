@@ -1523,3 +1523,8 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   a Cayley graph of a two-ended group has an FIID perfect matching iff the group is not ℤ ⋉ Δ with |Δ| odd, for every
   generating set (Corollary 11), and Borel perfect matchings exist in the same cases (Corollary 12). Hostile audit E
   (bc-0825d6dc) and blind reconstruction E, level 1 (bc-d4712279), launched.
+- 2026-12-21 03:57 PT — N095(a) upper tail beyond Bargmann–Fock (seventh pass, rank 5): constructor A done, claims proved. For
+  white-noise fields q*W with q holomorphic in a tube and decaying like |x|^{−β}, β > 2 (power-law kernels included): the upper
+  tail at speed R, large components at speed R², and two-sided concentration at speed R; for Gevrey kernels, including
+  finite-range fields, the upper tail at speed R^{1/𝔰} and large components at speed R^{2/𝔰}. Hostile audit A (bc-f5e9a055)
+  and blind reconstruction A, level 1 (bc-e35ea72a), launched.
