@@ -1493,3 +1493,5 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   probability ≥ e^{−C′n^{m/2}}. Credit: GCI (Royen; Latała–Matlak); DPSZ02 Theorem 1.2 (Kac analogue); no novelty for m = 1.
 - 2026-12-21 03:20 PT — paper/nonsmooth-decay Revision 2: paper audit 4 (bc-35341f02) PASS WITH FIXES (R1 abstract sentence, R2 [Zu] threshold
   qualifier; no mathematical error). Waiting for paper audit 3 (bc-fa278117) to apply both lists in one revision.
+- 2026-12-21 03:23 PT — paper/nonsmooth-decay Revision 2: paper audit 3 (bc-fa278117) PASS WITH FIXES (Remark 12.10: > → ≥). Both audits pass
+  with three required one-line fixes in total; the writer (bc-807e24b9) is making Revision 2.1, then both auditors confirm.
