@@ -1596,3 +1596,8 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
 - 2026-12-21 04:50 PT — N095(b) Kostlan upper tail: constructor version 2 confirmed by its hostile auditor (bc-d9ad4f6d); target closed.
 - 2026-12-21 04:52 PT — N196 two-ended groups: constructor E version 4 confirmed by its hostile auditor (bc-0825d6dc); all four results VALID.
   Recording waits for blind reconstruction E (bc-d4712279).
+- 2026-12-21 05:04 PT — Heartbeat. Running: blind D and blind E (N196), hostile audit and blind for N225 positivity, constructor for N225 at
+  levels ℓ ≠ 0. The seventh-pass list is used up, so the eighth pass starts: two constructors for N095(a) in every dimension
+  m ≥ 3 — the lower tail at the optimal speed R^m for q*W (bc-b8c20a3b, `targets/rm-lower-tail/`) and the upper tail at speed
+  R for Bargmann–Fock and analytic kernels (bc-5f99e869, `targets/rm-upper-tail/`) — and a planner for further targets
+  (bc-83e49025, `targets/EIGHTH_PASS_CANDIDATES.md`).
