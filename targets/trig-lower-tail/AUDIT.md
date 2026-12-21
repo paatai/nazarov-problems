@@ -30,3 +30,48 @@ Curated by Paata Ivanisvili
 **Checks launched 06:30 PT:**
 - hostile audit A (bc-9817fdc6), writing `audit_hostile_A.md` and `code_audit_A/`;
 - blind reconstruction A (bc-2a0ca797), level 1, from `blind_statements_A.md` (claims Y1–Y4).
+
+## Blind reconstruction A (bc-2a0ca797; level 1; finished 06:58 PT)
+`blind_reconstruction_A.md` (md5 12db2750…, 457 lines) and `code_blind_A/` (nodal_count_sim.py, results.txt; evidence only).
+
+**Reading record:** the brief, ROLES.md, the N095 sheet and literature only. It also ran one read-only `git status`, which showed
+the file names `audit_hostile_A.md` and `constructor_A.md`; it opened neither.
+
+**Verdicts:**
+- Y1: VALID.
+  - ν_Λ > 0 by NS16 Theorem 1 with (ρ4), via Appendix C.2, with an explicit measure on a cube.
+  - E N = (ν_Λ + o(1))V_L by NS16 Theorem 3, with tameness checked for both cutoffs.
+  - The lower half also follows from the Y2 argument.
+- Y2: VALID, with its own complete proof, for every m ≥ 1 and both cutoffs.
+- Y3: VALID, and stronger: P{N(f_L) = 0} ≥ e^{−C′L^m}. It uses the constant mode, Bernstein's inequality on a grid and Šidák's
+  inequality.
+- Y4: NEW AS FAR AS WE CAN TELL.
+  - Exponential concentration is in print only for eigenfunction ensembles (NS09, Rozenshein, Lakshmi Priya).
+  - BMR20 does not cover the torus ensembles. NS16 §1.6.3 and Sodin's notes (Question 7) state the problem as open.
+  - Caveat for the credit: the mechanism of its proof is the lower-deviation step of NS09, so no new method should be claimed.
+
+**Its route for Y2, different from the constructor's:**
+- The lower-deviation half of the Nazarov–Sodin 2009 concentration argument, on the coefficient vector in ℝ^D, D ≍ L^m.
+- Truncated counts of stable sublevel components in cubes of fixed side are persistent under sup-small perturbations.
+- A band-limitation bound gives Σ_cubes sup|h|² ≤ C‖h‖²_{L²}, by Parseval.
+- Reverse Markov from the mean (NS16 Theorem 1 and convergence in law) gives a good set of probability ≥ δT^m/M, uniformly in L.
+- The Borell / Sudakov–Tsirelson isoperimetric inequality then gives e^{−cD}.
+- No covariance decay is used (k_Λ ∉ L¹ for both cutoffs).
+
+**Weak points it lists:**
+- Lemma 3 (lower semicontinuity of the stable count);
+- the cited NS16 inputs;
+- identification of the limit law (Lemma 6);
+- Y4 is a literature judgement, and the result may read as a routine adaptation of NS09.
+
+**Side remark (§4 Remark 4, sketch, outside the claims):** the same proof, run in the Cameron–Martin space, gives the lower tail at
+speed R^m for every stationary field on ℝ^m with a bounded, compactly supported spectral density.
+
+**Coordinator note (07:05 PT):**
+- Remark 4 bears on credit lines already recorded on the N095 sheet: items (1), (8) and (11), and the paper
+  `paper/nodal-concentration-bf`. Those lower tails at the volume speed may follow, in about a page, from the same
+  lower-deviation argument of NS09.
+- The coordinator's estimate: for F = q*W, Σ_cubes sup_cube|h|² ≤ C‖h‖²_H holds as soon as x ↦ sup_{|y|≤1}|q(x + y)| is
+  integrable, which is the case β > m.
+- This is being checked separately as `targets/ns09-lower-tail/`. Nothing recorded so far changes until that check is verified.
+- The verdict for this target waits for the hostile audit (bc-9817fdc6).

@@ -1719,3 +1719,13 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   - N094 Kostlan variance limit (`targets/kostlan-variance-limit/`): the constructor proved, pending checks, that
     n^{−m/2} Var N(f_n) → 2|𝕊^m|σ²_BF(m), the Bargmann–Fock constant, for every m ≥ 2. The central limit theorem was not
     proved, and the missing lemma is named. Hostile audit (bc-4e816bf1) and level-1 blind (bc-8d69c466) launched.
+- 2026-12-21 07:06 PT — **Trig lower tail: the blind passed** (`targets/trig-lower-tail/`).
+  - It proved Y1–Y3 from the statements alone, Y3 in a stronger form, by a route different from the constructor's: the
+    lower-deviation half of Nazarov–Sodin 2009, Gaussian isoperimetry on the coefficient vector.
+  - Novelty: new as far as we can tell, with credit to that mechanism.
+  - The verdict waits for the hostile audit.
+- 2026-12-21 07:06 PT — **Credit check launched** (`targets/ns09-lower-tail/`, bc-eef35e70).
+  - The same short argument may also give the lower tails at the volume speed that we already recorded: N095 items (1), (8) and
+    (11), and the main theorem of the planar paper.
+  - The constructor checks this, searches the literature, and proposes credit changes. Nothing recorded changes until the
+    check is verified.

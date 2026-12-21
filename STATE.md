@@ -230,7 +230,17 @@ Status at 2026-12-21 02:58 PT:
         f_L = f_χ + r with f_χ a q*W field on the flat torus of side 2πL, plus Plancherel–Pólya for r (bc-b8691219,
         `targets/trig-lower-tail/`, due 09:30 PT): constructor A DONE 06:20 PT (md5 711c5bd4…, 749 lines), PROVED — Theorem A
         (speed L^m, every m ≥ 2, cube and ball), Theorem B (speed L^m optimal). Hostile audit A bc-9817fdc6 and blind A (level 1,
-        claims Y1–Y4, brief `blind_statements_A.md`) bc-2a0ca797 launched 06:30 PT;
+        claims Y1–Y4, brief `blind_statements_A.md`) bc-2a0ca797 launched 06:30 PT. Blind A DONE 06:58 PT (md5 12db2750…, 457
+        lines): Y1–Y3 VALID (own proofs; Y3 stronger: P{N = 0} ≥ e^{−C′L^m}), Y4 NEW AS FAR AS WE CAN TELL — by a different route,
+        the lower-deviation half of NS09 (Gaussian isoperimetry on the coefficient vector); credit NS09's mechanism. Verdict waits
+        for the hostile audit;
+      - CREDIT CHECK (launched 07:06 PT, bc-eef35e70, `targets/ns09-lower-tail/`, due ~09:45 PT). The trig blind's Remark 4
+        suggests that the recorded lower tails at the volume speed (N095 items (1), (8), (11), and the paper
+        `paper/nodal-concentration-bf`) also follow in about a page from NS09's lower-deviation argument in the Cameron–Martin
+        space, once Σ_cubes sup|h|² ≤ C‖h‖²_H (true for q*W with sup-integrable q, β > m). The constructor writes the proof,
+        checks which items it reproves, searches the literature (Pri26, RV19, BMR20, NS16, Roz, …), tries the converse
+        (spectral density not bounded ⇒ volume speed fails), and proposes credit changes. No recorded text changes until this
+        is verified;
       - rank 3, N095(b): upper tail at speed L and large components at speed L^2 (m = 2) or L^{m/(m−1)} (m ≥ 3) for the
         trigonometric ensembles (bc-d873605b, `targets/trig-upper-tail/`, due 10:00 PT): constructor A DONE 06:20 PT (md5
         9e7f096c…, 409 lines), PROVED — Theorem A (speed L, every m ≥ 2, cube and ball), Theorem B (N^{≥δ}, speed L^{m/(m−1)}); B⁺
