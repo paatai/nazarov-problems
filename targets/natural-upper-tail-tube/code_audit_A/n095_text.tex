@@ -1,0 +1,152 @@
+% Curated by Paata Ivanisvili
+% Pieces for the N095 sheet from targets/natural-upper-tail-tube/ (hostile audit A of constructor_A.md, md5 c71ebba5300e75de06215c4a565ad891).
+% They cover the class "kernel holomorphic in a tube" only, and are written so that they can be merged with the pieces of the sibling
+% targets into one new item (25). Macros of the sheet used: \R \C \Z \E \P. Every sentence that is not marked OPTIONAL is a statement of
+% constructor_A.md that passed this audit. Sentences marked OPTIONAL are proved in audit_hostile_A.md, Section 6 (S1--S3), and were checked
+% there by a second reader; they are not among the constructor's claims, so the coordinator decides whether to use them.
+
+% ======================================================================================================================
+% (i) TEXT OF THE NEW ITEM (tube class)
+% ======================================================================================================================
+% For a merged item, a joint opening could read: "\emph{The upper tail at the speed of the square of the linear scale.} In each of the
+% following cases the upper tail holds at the square of the speed known so far; for $m=2$ this is the speed of the volume." Then this piece
+% starts at "Let $m\ge2$" with the run-in heading "\emph{Fields analytic in a strip.}"
+\item[(25)] \emph{The upper tail at the natural speed in dimension two: fields analytic in a strip.} Let $m\ge2$ and let $F=q*W$ be as in
+(12): $q$ is real, $q\not\equiv0$, and extends holomorphically to $T_\tau=\{x+iy\in\C^m:|y|<\tau\}$ with $|q(x+iy)|\le
+A(1+|x|)^{-\beta}$ there, $\beta>m$. Put $\hat q(\xi)=\int_{\R^m}q(x)e^{-i\xi\cdot x}\,dx$ and assume in addition that
+\[
+\int_{\R^m}e^{-b|\xi|}\,|\hat q(\xi)|^{-2}\,d\xi<\infty\qquad\text{for some }b<\infty .
+\]
+This holds if $|\hat q(\xi)|^2\ge c_0e^{-a|\xi|}$ for all $\xi$, for some $a,c_0>0$. Examples are $q=(1+|x|^2)^{-\gamma}$ with $\gamma>m/2$ and
+$q=\prod_j\operatorname{sech}x_j$; the first contains, after scaling, the field with covariance $(1+|x-y|^2)^{-(m+1)/2}$. The
+Bargmann--Fock field does not satisfy it. Let $S\subset\R^m$ be a bounded open convex set containing the origin, $\ell\in\R$, and let
+$N_S(R;F-\ell)$ and $\nu(\ell)$ be as in (11). For every $\varepsilon>0$ there are $c>0$ and $C,R_0<\infty$ with
+\[
+\P\{N_S(R;F-\ell)>(\nu(\ell)+\varepsilon)\operatorname{vol}(RS)\}\le Ce^{-cR^2}\qquad(R\ge R_0).
+\]
+For $m=2$ this is the speed of the volume. With (11) it gives, for $m=2$,
+\[
+\P\{|N_S(R;F-\ell)-\nu(\ell)\operatorname{vol}(RS)|>\varepsilon\operatorname{vol}(RS)\}\le Ce^{-c\operatorname{vol}(RS)}\qquad(R\ge R_0),
+\]
+so part (a) holds for these planar fields, at every level. If $\hat q$ has no zeros, then in every dimension $m\ge2$ the probability of the
+upper tail is at least $e^{-CR^m}$ for large $R$, so for $m=2$ the order $R^2$ is exact.
+% OPTIONAL (S1), in place of the last sentence: In every dimension $m\ge2$ the probability of the upper tail is at least $e^{-CR^m}$ for
+% large $R$, so for $m=2$ the order $R^2$ is exact.
+For $\delta\in(0,1]$ let $N^{\ge\delta}_S(R;F-\ell)$ be the number of components of $\{F=\ell\}$ contained in $RS$ of diameter at least
+$\delta$. Then
+\[
+\P\{N^{\ge\delta}_S(R;F-\ell)>(\nu(\ell)+\varepsilon)\operatorname{vol}(RS)\}\le Ce^{-cR^{\min(m,\,2m/(m-1))}}\qquad(R\ge R_0),
+\]
+which is the speed $R^3$ of the volume for $m=3$.
+% OPTIONAL (S2), to be added here: This probability is at least $e^{-CR^m}$ as well, so for $m=3$ the order $R^3$ is exact.
+The main step is a joint bound for the counts in separated cubes: for every $L\ge1$ there are $D,C<\infty$ and $c>0$ such that
+\[
+\P\{N(F-\ell;Q_i)\ge k_i\ \text{for}\ i=1,\dots,n\}\le\prod_{i=1}^nCe^{-ck_i^{2/m}}
+\]
+for all $n$, all axis-parallel cubes $Q_1,\dots,Q_n$ of side $L$ whose centres are at mutual distance at least $D$, and all integers
+$k_i\ge1$; for $m=2$ these are joint exponential tails.
+% OPTIONAL (S3), to be added here: In particular, for $m=2$ the bound of Lemma~U in (4) holds for these fields, at every level.
+All these upper bounds remain true if $|\hat q(\xi)|^{-2}$ is replaced in the hypothesis by $|Q(\xi)|^2|\hat q(\xi)|^{-2}$ with a polynomial
+$Q\not\equiv0$. So they also hold for the fields $\mathsf R(\partial)F$, where $F$ is as above and $\mathsf R\not\equiv0$ is a real
+polynomial, for instance for the partial derivatives of $F$.
+
+% ======================================================================================================================
+% (ii) PROOF IN BRIEF
+% ======================================================================================================================
+(25), fields analytic in a strip: every component of $\{F=\ell\}$ contained in a cube has a \emph{peak} there, a critical point of $F$ in
+the nodal domain of $F-\ell$ that touches the component from inside, and different components have different nodal domains. Cut space into
+cubes of a small fixed side. If $n\ge2$ peaks lie in a ball of radius $\rho$, then comparison with the Taylor polynomial of degree
+$\asymp n^{1/m}$, Cauchy's estimates in the tube and Milnor's bound for the number of components of a semialgebraic set \cite{Mil64} show that
+at least half of them satisfy $|F-\ell|\le M(\rho/r_0)^{c_0n^{1/m}}$, where $r_0$ is a fixed radius and $M$ is the supremum of $|F-\ell|$ on
+a complex neighbourhood of the cube. The new ingredient is a bound for the joint density of the values and gradients of $F$ at \emph{every}
+finite set of points $x_1,\dots,x_n$:
+\[
+\le C^n\prod_{i<j}\tanh(\alpha|x_i-x_j|)^{-2(m+1)},\qquad\alpha=\pi/(2b).
+\]
+It follows from the Cauchy--Schwarz inequality for Gram determinants, tested with functions in the Cameron--Martin space: a Gaussian window
+at $x_j$ times $\prod_{i<j}\tanh^2(\alpha(x-x_i)\cdot e_{ij})$, $e_{ij}=(x_j-x_i)/|x_j-x_i|$. This product vanishes to second order at the
+earlier points, and it is bounded by $1$ for $|\operatorname{Im}x|\le b/2$, because $|\tanh\zeta|\le1$ for $|\operatorname{Im}\zeta|\le\pi/4$;
+the hypothesis on $\hat q$ bounds the Cameron--Martin norm of such functions by their $L^1$ norms on horizontal planes in this strip. If a
+cube contains $\kappa$ peaks, averaging over dyadic scales shows that some $k\asymp\kappa^{1/m}$ of them satisfy
+$\sum_i\log(M/|F(x_i)-\ell|)\ge4(m+1)\sum_{i<j}\log\coth(\alpha|x_i-x_j|)+ck\kappa^{1/m}$, also when the peaks cluster. In the Kac--Rice
+bound for the number of such $k$-tuples only values and gradients enter the density, and the Hessians are bounded by Cauchy's estimates; the
+pair terms cancel, and the tail $e^{-c\kappa^{2/m}}$ remains. It is joint for separated cubes, because points in different cubes interact only
+through $e^{-2\alpha|x-y|}$. On faces of dimension $d\ge2$ the same argument gives $e^{-c\kappa^{2/d}}$, and the zeros on edges have
+exponential tails; this controls the components that meet the walls of the tiles, each of which is charged to a face of smallest dimension
+that it meets. The truncated counts of the tiles concentrate at the speed of the volume, by Gaussian isoperimetry \cite{Bor75}, as in \cite{NS09}, and the
+stability lemma of (1). The slowest term is the sum of the tails $e^{-c\kappa^{2/m}}$ over the cubes, with speed $R^2$. Components of diameter
+at least $\delta$ are counted on a grid of mesh less than $\delta/\sqrt m$, so that only faces of dimension at most $m-1$ enter. The lower bound
+is a Cameron--Martin shift by a large multiple of a periodic function with many stable nodal components.
+
+% ======================================================================================================================
+% (iii) NOVELTY AND CREDIT
+% ======================================================================================================================
+(25) is new as far as we can tell. No upper tail at the speed of the volume was found for the component count of any planar stationary field
+that is not an eigenfunction field, at any level. Whether exponential concentration holds beyond Laplace eigenfunctions is
+\cite[Question~7]{Sod16} (see also \cite[\S1.6.3]{NS16}). Rivera and
+Vanneuville \cite[\S5]{RV19} explain why upper concentration seems to require control of the tail of the count in a box, and remark that the
+count was not even known to be square integrable; since then all moments of the number of critical points in a box have been shown to be
+finite \cite{GS24,AL25}, without a rate of growth. The upper deviation bound of \cite[Theorem~1.2]{MW26} at the speed of the volume concerns
+the area of the giant excursion component of Kostlan's ensemble on $\mathbb S^2$, and its proof uses that this area is monotone in the field
+and bounded. For $m=1$ the two-sided exponential concentration is due to Basu, Dembo, Feldheim and Zeitouni \cite[Theorem~1.1]{BDFZ20}, under
+an analyticity condition of the same kind; their example with covariance $1/(1+t^2)$ is the case $m=1$ of the covariance
+$(1+|x-y|^2)^{-(m+1)/2}$ above. They describe good bounds for the tail or the moments of the count, through lower bounds for the determinants
+of nearly singular covariance matrices, as a natural path to the upper tail, but at a level of accuracy that ``seems out of reach''
+\cite[\S1]{BDFZ20}, and use complex analysis (integrals of $\log|f|$) instead. The proof of (25) follows the determinant path. For $m=1$ and
+spectral measures that are compactly supported or Gaussian, the probability of at least $k$ zeros in a fixed interval is $e^{-k^2\log k}$, up
+to constants in the exponent \cite[Theorem~1.1 of the arXiv version]{LP23}; for $m\ge2$ no bound of the form $e^{-ck^a}$ for the number of
+components in a fixed cube was found, apart from those behind (5), (9) and (12); the nearest result found concerns systems of $m$ random
+polynomials in $m$ variables with independent coefficients, for which the number of zeros in $[-1,1]^m$ has a tail of at most $e^{-ck^{1/m}}$,
+with $c$ depending on $m$ and the degrees \cite[Theorem~1.1]{TCT24}.
+
+Credit for the ingredients: low-degree approximation combined with a bound for the number of components of real algebraic sets is the mechanism
+of \cite{GW11,DL22,Anc20}; Kac--Rice bounds for $k$-tuples are standard; Gaussian isoperimetry was used for nodal counts in \cite{NS09}. Lower
+bounds for conditional variances at arbitrary points by duality with a window times $\prod_i(x-x_i)$ are known in dimension one
+\cite[Theorems~1.1 and~4.1]{KS26}. The products $\prod_i\tanh(\alpha(x-x_i))$ are the Blaschke products of a strip, which give the smallest
+worst-case error of interpolation there \cite{Sug03}; in several variables, compare the products of Gleason distances in the interpolation
+theorem \cite[Theorem~1]{BCL87}. In dimension one the determinant is explicit for the covariance $1/\cosh(x-y)$:
+$\det(1/\cosh(x_i-x_j))=\prod_{i<j}\tanh^2(x_i-x_j)$, by Cauchy's determinant (compare \cite[(3.1)]{MS13}). New, as far as we can tell, are the
+density bound for values and gradients at all finite sets of points in $\R^m$, with a constant $C^n$, the choice of $k\asymp\kappa^{1/m}$ peaks
+by averaging over scales, and the joint tails that follow. No novelty is claimed for the lower bound. For $m\ge3$ the speed $R^2$ improves the
+speed $R$ of (12) for this class, and the speed for $N^{\ge\delta}_S$ improves $R^{m/(m-1)}$.
+
+% ======================================================================================================================
+% (iv) WHAT REMAINS (tube class; replaces the corresponding clauses of "Still open")
+% ======================================================================================================================
+for the fields of (25): in dimensions $m\ge3$, the upper tail at the speed $R^m$ of the volume (by the proof of (25) it would follow from joint
+tails $\prod_iCe^{-ck_i}$ for the numbers of peaks in separated cubes of dimension $d$, $3\le d\le m$, and for $N^{\ge\delta}_S$ from those with
+$3\le d\le m-1$; the first case that is open for $N^{\ge\delta}_S$ is $m=4$), and the order of $-\log\P\{N(F-\ell;Q)\ge k\}$ for one cube $Q$,
+which is at least $ck^{2/m}$ for large $k$ (a count of degrees of freedom suggests $k^{1+1/m}$); the upper tail at speed $R^2$ for planar fields $q*W$ outside the class of (25), in particular for
+analytic kernels whose spectral density decays faster than every exponential $e^{-a|\xi|}$, such as the Bargmann--Fock field and band-limited
+fields, and for kernels that are not analytic in a tube, among them all finite-range fields;
+% NOTE TO THE COORDINATOR: delete "the Bargmann--Fock field" and "band-limited fields" if the sibling targets settle them. The following clauses of the present
+% sheet become wrong once (25) is added and must be changed: line 51 ("the upper tail at speed $R^2$ remains open"), lines 144-145 ("the
+% upper tail at speed $R^m$ remains open"), line 933 ("Still open: the upper tail at speed $R^2$ for every planar field that is not an
+% eigenfunction field"), line 936 ("the question for which fields $q*W$ the upper tail holds at speed $R^2$": now answered for the class of
+% (25)), and line 748 ("no exponential or stretched-exponential upper tail at any speed was known": this refers to the time before (5); keep).
+
+% ======================================================================================================================
+% (v) BIBLIOGRAPHY ENTRIES THAT THE SHEET DOES NOT HAVE YET (data checked on 21 December 2026 with the publishers' DOI records, [TCT24] with the repository record)
+% ======================================================================================================================
+\bibitem{Mil64} J.~Milnor, \emph{On the Betti numbers of real varieties}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{15} (1964), no.~2, 275--280.
+DOI~10.1090/S0002-9939-1964-0161339-9.
+\bibitem{LP23} M.~E. Lakshmi Priya, \emph{Overcrowding estimates for the nodal volume of stationary Gaussian processes}, Int.\ Math.\ Res.\
+Not.\ IMRN (2023), no.~7, 6132--6163. DOI~10.1093/imrn/rnac035; arXiv:2012.10857.
+\bibitem{GS24} L.~Gass, M.~Stecconi, \emph{The number of critical points of a Gaussian field: finiteness of moments}, Probab.\ Theory Related
+Fields \textbf{190} (2024), no.~3--4, 1167--1197. DOI~10.1007/s00440-024-01273-5; arXiv:2305.17586.
+\bibitem{AL25} M.~Ancona, T.~Letendre, \emph{Multijet bundles and application to the finiteness of moments for zeros of Gaussian fields}, Anal.\
+PDE \textbf{18} (2025), no.~6, 1433--1476. DOI~10.2140/apde.2025.18.1433; arXiv:2307.10659.
+\bibitem{Sug03} M.~Sugihara, \emph{Near optimality of the sinc approximation}, Math.\ Comp.\ \textbf{72} (2003), no.~242, 767--786.
+DOI~10.1090/S0025-5718-02-01451-5.
+\bibitem{MS13} S.~Matsumoto, T.~Shirai, \emph{Correlation functions for zeros of a Gaussian power series and Pfaffians}, Electron.\ J.\ Probab.\
+\textbf{18} (2013), no.~49, 1--18. DOI~10.1214/EJP.v18-2545; arXiv:1212.6108.
+\bibitem{KS26} T.~Karvonen, Y.~Suzuki, \emph{Approximation in Hilbert spaces of the Gaussian and related analytic kernels}, IMA J.\ Numer.\
+Anal.\ \textbf{46} (2026), no.~4, 2344--2376. DOI~10.1093/imanum/draf050; arXiv:2209.12473.
+% [TCT24]: only the text version on the repository page could be read, and roots and exponents are damaged there. The tail quoted above follows
+% from its Theorem 1.5 with Corollary 5.5 and agrees with its Corollary 1.3; compare with the PDF before the sheet is final.
+\bibitem{TCT24} J.~Tonelli-Cueto, E.~Tsigaridas, \emph{Condition-based low-degree approximation of real polynomial systems I: the
+zero-dimensional case}, MEGA 2024 (Effective Methods in Algebraic Geometry), Leipzig, July 2024; HAL preprint hal-04902434.
+\bibitem{BCL87} B.~Berndtsson, S.-Y.~A.~Chang, K.-C.~Lin, \emph{Interpolating sequences in the polydisc}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{302}
+(1987), no.~1, 161--169. DOI~10.1090/S0002-9947-1987-0887503-9.
+\bibitem{Bor75} C.~Borell, \emph{The Brunn--Minkowski inequality in Gauss space}, Invent.\ Math.\ \textbf{30} (1975), no.~2, 207--216.
+DOI~10.1007/BF01425510.

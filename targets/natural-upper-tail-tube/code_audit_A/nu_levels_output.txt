@@ -1,0 +1,6 @@
+level 0.0: components per unit area in the box of side 32: 0.07432 +- 0.00038
+level 0.5: components per unit area in the box of side 32: 0.09571 +- 0.00044
+level 1.0: components per unit area in the box of side 32: 0.11076 +- 0.00042
+level 1.5: components per unit area in the box of side 32: 0.08836 +- 0.00041
+level 2.0: components per unit area in the box of side 32: 0.04920 +- 0.00035
+level 2.5: components per unit area in the box of side 32: 0.01987 +- 0.00023

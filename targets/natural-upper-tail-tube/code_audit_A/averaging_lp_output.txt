@@ -1,0 +1,55 @@
+ d kappa set                              min avg G      r1      r2 (5.3)
+ 2    40 uniform                             10.960   0.577   0.653 True
+ 2    40 one cluster 1e-8                    67.950   0.093   1.821 True
+ 2    40 sparse + cluster 1e-12 (1/4)        16.702   0.379   1.089 True
+ 2    40 pairs at distance 1e-10             18.135   0.349   0.600 True
+ 2    40 log-uniform radii                   24.257   0.261   2.360 True
+ 2    40 collinear geometric 2^-i            20.132   0.314   2.206 True
+ 2    40 Cantor dust ratio 0.05               9.267   0.682   0.956 True
+ 2    40 critical power profile              10.960   0.577   0.817 True
+ 2   160 uniform                             21.919   0.577   0.640 True
+ 2   160 one cluster 1e-8                   135.899   0.093   1.824 True
+ 2   160 sparse + cluster 1e-12 (1/4)        32.916   0.384   1.134 True
+ 2   160 pairs at distance 1e-10             21.919   0.577   0.772 True
+ 2   160 log-uniform radii                   47.591   0.266   2.538 True
+ 2   160 collinear geometric 2^-i            41.309   0.306   2.242 True
+ 2   160 Cantor dust ratio 0.05              17.723   0.714   0.924 True
+ 2   160 critical power profile              21.919   0.577   0.976 True
+ 2   480 uniform                             37.965   0.577   0.669 True
+ 2   480 one cluster 1e-8                   235.384   0.093   1.821 True
+ 2   480 sparse + cluster 1e-12 (1/4)        56.410   0.388   1.141 True
+ 2   480 pairs at distance 1e-10             37.965   0.577   0.693 True
+ 2   480 log-uniform radii                   81.277   0.270   2.597 True
+ 2   480 collinear geometric 2^-i            72.299   0.303   2.240 True
+ 2   480 Cantor dust ratio 0.05              30.413   0.720   0.918 True
+ 2   480 critical power profile              37.965   0.577   0.959 True
+ 3    40 uniform                              5.926   0.577   0.612 True
+ 3    40 one cluster 1e-8                    36.743   0.093   1.812 True
+ 3    40 sparse + cluster 1e-12 (1/4)        10.606   0.322   0.874 True
+ 3    40 pairs at distance 1e-10             16.593   0.206   0.333 True
+ 3    40 log-uniform radii                   16.337   0.209   2.214 True
+ 3    40 collinear geometric 2^-i            12.852   0.266   1.923 True
+ 3    40 Cantor dust ratio 0.05               5.102   0.670   0.529 True
+ 3    40 critical power profile               5.926   0.577   0.975 True
+ 3   160 uniform                              9.407   0.577   0.598 True
+ 3   160 one cluster 1e-8                    58.326   0.093   1.809 True
+ 3   160 sparse + cluster 1e-12 (1/4)        17.361   0.313   0.884 True
+ 3   160 pairs at distance 1e-10             16.593   0.327   0.386 True
+ 3   160 log-uniform radii                   23.717   0.229   2.354 True
+ 3   160 collinear geometric 2^-i            20.940   0.259   1.950 True
+ 3   160 Cantor dust ratio 0.05               7.659   0.709   0.580 True
+ 3   160 critical power profile               9.407   0.577   0.962 True
+ 3   480 uniform                             13.568   0.577   0.612 True
+ 3   480 one cluster 1e-8                    84.121   0.093   1.811 True
+ 3   480 sparse + cluster 1e-12 (1/4)        25.013   0.313   0.901 True
+ 3   480 pairs at distance 1e-10             16.593   0.472   0.523 True
+ 3   480 log-uniform radii                   32.068   0.244   2.333 True
+ 3   480 collinear geometric 2^-i            30.381   0.258   1.957 True
+ 3   480 Cantor dust ratio 0.05              10.897   0.718   0.577 True
+ 3   480 critical power profile              13.568   0.577   0.998 True
+d=2 kappa=40: max r1 = 0.682, max r2 = 2.360
+d=2 kappa=160: max r1 = 0.714, max r2 = 2.538
+d=2 kappa=480: max r1 = 0.720, max r2 = 2.597
+d=3 kappa=40: max r1 = 0.670, max r2 = 2.214
+d=3 kappa=160: max r1 = 0.709, max r2 = 2.354
+d=3 kappa=480: max r1 = 0.718, max r2 = 2.333
