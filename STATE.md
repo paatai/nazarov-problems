@@ -119,7 +119,7 @@ Status at 2026-12-21 02:58 PT:
       not ℤ ⋉ (odd), for every S), Corollary 12 (Borel). Hostile audit E bc-0825d6dc and blind E (level 1, claims X1–X5)
       bc-d4712279 launched about 03:51 PT. Hostile audit E FINAL 04:43 PT: Theorem 9, Corollaries 10–11 VALID, Corollary 12 VALID
       WITH FIXES, novelty NEW (abelian case known: Weilacher Thm 2); fixes F1–F5 (wording, citations) applied in constructor_E.md
-      "version 4" (04:49 PT, md5 49220995…, commit d35c4274), confirmation requested from the auditor; blind E running;
+      "version 4" (04:49 PT, md5 49220995…, commit d35c4274), CONFIRMED by the auditor 04:51 PT; blind E running;
     - rank 2, N095(b) upper tail for Kostlan (m = 2 at speed √n; large components at full speed for all m), launched
       2026-12-21 02:40 PT (bc-af724f07, `targets/kostlan-upper-tail/`): constructor A DONE 03:36 PT, PARTIAL — Theorems A₊ (m = 2,
       speed √n), B′_K (m = 2, large components, speed n), C (every m ≥ 2, speed √n), B″ (m ≥ 3, large components, speed

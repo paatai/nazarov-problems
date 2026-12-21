@@ -354,3 +354,8 @@ Coordinator verdict after blind reconstruction E (bc-d4712279, running).
 Constructor E version 2 of the audited text (04:49 PT): `constructor_E.md` "version 4", md5 49220995…, 530 lines (bc-7815b580, stamped
 04:49 PT), applying F1–F5 of hostile audit E and nothing else, per the constructor (16 insertions, 12 deletions against version 3,
 commit 0f659050). The optional Grebík–Rozhoň note of F4 was not added. Confirmation requested from the hostile auditor (bc-0825d6dc).
+
+Constructor E version 4 CONFIRMED by the hostile auditor (bc-0825d6dc) at 04:51 PT (§12 "Confirmation of version 4" in
+`audit_hostile_E.md`, now md5 e1b40ab2…): F1–F5 applied (F1, F5 and the F4 sentence verbatim; F2 keeps "⊆ Γ" for the same vertex set,
+accepted; F3 relabels the citation in all three places), nothing else changed. Theorem 9 and Corollaries 10–12 are all VALID; novelty
+NEW AS FAR AS WE CAN TELL. The coordinator verdict waits for blind reconstruction E (bc-d4712279).

@@ -9,6 +9,9 @@ Version audited: `targets/fiid-matchings/constructor_E.md`, md5 88ffea85338da98f
 
 FINAL (2026-12-21, 4:43 AM PST; audit started 3:51 AM PST).
 
+Version 4 of `constructor_E.md` (md5 49220995e988a029a258910f08aa427c) is CONFIRMED (2026-12-21, 4:51 AM PST). It applies F1–F5
+as specified and changes nothing else; see §12.
+
 Overall verdicts.
 
 * **Theorem 9** — (i), (ii), (iii) and "gcd(P) = 1 iff |Δ| is even and some s ∈ S has π(s) even": **VALID**. The threshold ℓ*
@@ -518,3 +521,46 @@ exhaustive.
 > groups with |Δ| even" from the open list. What remains open is BKS Question 1.5 (does every one-ended Cayley graph have an FIID
 > perfect matching?) for non-bipartite Cayley graphs of one-ended amenable groups, apart from the special cases already on the
 > sheet. The non-amenable case is Csóka–Lippner and the bipartite case is BKS Thm 1.4.
+
+## 12. Confirmation of version 4
+
+Checked 2026-12-21, 4:51 AM PST.
+
+**Version checked.** `constructor_E.md` "version 4", md5 49220995e988a029a258910f08aa427c, 530 lines. This is the working file
+and the file at commit d35c4274.
+
+**Method.** Read-only line and word diffs against the audited version 3 (md5 88ffea85338da98fa0db21554ad0606a, the file at
+commit 0f659050). The diff has 7 hunks, with 16 insertions and 12 deletions, and every change is accounted for below.
+
+* **F1** is applied word for word. Lemma 2 now says: "Let J ⊆ Z be finite with Λ[J] (the subgraph of Λ induced on J) connected,
+  and n ∈ J".
+* **F2** is applied word for word in the proof of Corollary 12, with one exception. Where §10 wrote "⊆ G", the sentence keeps the
+  original "π^{-1}([−k,−1]) ⊆ Γ". Both denote the same vertex set of G = Cay(Γ,S), and "the left Cayley graph" is defined in the
+  proof's first paragraph. I accept this; nothing in the mathematics changes.
+* **F3** replaces [KM] by [KST] in all three places:
+  * the §1 entry, which now cites Kechris–Solecki–Todorcevic, Adv. Math. 141 (1999), Prop. 4.2, and keeps [KM, Lemma 7.3] only in
+    parentheses, "as cited in BKS";
+  * the step in the proof of Corollary 12;
+  * dependency E12 in the ledger, which now reads "Borel maximal independent sets (Kechris–Solecki–Todorcevic Prop. 4.2)".
+
+  No other [KM] citation key remains.
+* **F4** is applied in two places:
+  * the replacement sentence appears word for word in §9 item 6;
+  * the same sentence, with "Lemma 9.1(ii) was" in front, is added to the §8 BKS entry. The rest of that entry is unchanged
+    (only re-wrapped).
+
+  Both describe §7.3 accurately. The optional Grebík–Rozhoň note was not added; it was optional, and its absence changes no
+  verdict.
+* **F5** is applied word for word in the status line.
+* **Bookkeeping.** One line was added: "Version 4 (2026-12-21, 4:49 AM PST): applies fixes F1–F5 of `audit_hostile_E.md` and
+  nothing else".
+* **Nothing else changed.** The word diff shows no other insertions or deletions.
+
+**Verdict: CONFIRMED.** With F1–F5 applied, the verdicts for version 4 are:
+* Theorem 9: VALID;
+* Corollary 10: VALID;
+* Corollary 11: VALID;
+* Corollary 12: VALID (its fixes F2 and F3 are applied);
+* novelty: NEW AS FAR AS WE CAN TELL.
+
+The remark in §7.3 still stands: BKS Lemma 9.1(ii) is correct as stated, and its proof is correct after the minor repairs R1–R5.
