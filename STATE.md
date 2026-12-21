@@ -14,7 +14,7 @@ Log: PROGRESS.md section "Continuation run"; literature log `catalog/recheck/LOG
 Build PDFs with `TZ=America/Los_Angeles` set: the machine clock is UTC, and LaTeX's \today (the "Status as of" line) would
 otherwise show the next day in the evening. Write all dates and times in Pacific time.
 
-Status at 2026-12-21 02:29 PT:
+Status at 2026-12-21 02:35 PT:
 - Disks: 46 yellow, 43 green, 73 half, 75 red. At the start of the run they were 43, 42, 65, 87.
 - Literature: N044, N079, N177 found solved (preprints, each checked independently in full).
 - Verified this run (hostile audit + blind reconstruction; recorded on the sheets, in problems.yaml and in each AUDIT.md):
@@ -74,6 +74,13 @@ Status at 2026-12-21 02:29 PT:
     - N116 constructor G (bc-6be64b4e) done (2026-12-21 02:24 PT): PARTIAL, (H_F) neither proved nor refuted. The obstruction is
       Lemma M (high-frequency Galerkin stabilisation over the iterate set, equivalent to (H_F) given (Fin)). G0 repairs
       the ε₀ of the unaudited F3 (strip norm, via three-lines). No audit, no sheet change; N116 attack paused (Stokes risk).
+  - Seventh pass (`targets/SEVENTH_PASS_CANDIDATES.md`, planner bc-fe9b5e00; launched 2026-12-21 02:35 PT):
+    - rank 1, N094: Kostlan on S^m, m ≥ 2, Var N(f_n) ≥ c_m n^{m/2} (matching the verified upper bound), by independent
+      Gershgorin bumps, a Hoeffding projection and a big-bump lemma (bc-3bdd1a35, `targets/kostlan-variance-lower/`);
+    - rank 4, N196: two-ended Γ with |Δ| even and non-bipartite Cay(Γ,S), gcd(P) = 1, range one first (bc-7815b580,
+      `targets/fiid-matchings/constructor_E.md`);
+    - queued: rank 2 (N095(b) upper tail on S², speed √n) once the lower tail is recorded; rank 3 (BMM25 Question 1,
+      σ² > 0 without ∫q > 0) after rank 1's big-bump lemma; ranks 5–6 for idle slots.
   - Paper revision 2 of `paper/nonsmooth-decay/` (bc-807e24b9, launched 2026-12-21 02:14 PT): adds N180 (vii) as a new section, corrects
     the remark after Theorem 7, applies fix H1 (NZ Remark 1.2), answers the "Intermediate regularity" open problem. Two
     independent paper audits to follow; the sheet keeps "paper final (revision 1)" until then.
