@@ -1779,3 +1779,10 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   (Var N_d ≍ d^{m/2} on every real projective manifold, nodal domains, and the Kostlan comparison) by its own proofs, and found the
   result new as far as it could tell. The verdict waits for the hostile audit. The trigonometric lower bound (N094 item (4)) has its
   version 2 with the audit's fixes; the auditor is checking it.
+- 2026-12-21 07:34 PT — **N094 item (5) verified: the variance on every real projective manifold.** For random real algebraic
+  hypersurfaces of a real projective manifold of dimension m ≥ 2, the number of components has variance of order d^{m/2}, the
+  order of its mean, and so does the number of nodal domains. Both Kostlan proofs carry over with Bergman-kernel asymptotics.
+  - Hostile audit: no gap; five fixes, three changing constants only (one corrects the distance used for the kernel decay when
+    the real locus is disconnected) and two to the sheet text.
+  - Blind reconstruction: all claims proved independently, including the two-point non-degeneracy and the nodal-domain bound.
+  - New as far as we can tell; only the expectation (Gayet–Welschinger) and the variance of the volume (Letendre) were known.
