@@ -1686,3 +1686,13 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
     whatever the generating set, and then every free Borel action has a Borel perfect matching.
   - New as far as we can tell for non-abelian groups with non-bipartite Cayley graphs (bipartite: BKS; abelian: Weilacher).
   - The "complete characterisation for two-ended groups" is removed from the open list. N196 stays half.
+- 2026-12-21 06:40 PT — Three more workers reported.
+  - N094 trigonometric variance lower bound (`targets/trig-variance-lower/`): the constructor finished at 06:25 PT, well before it
+    was due. It claims Var N(f_L) ≥ c_mL^m for every m ≥ 2, cube and ball. With item (3) this gives two-sided bounds, up to
+    (log L)^m for the cube. It also claims N ≤ V ≤ N + 1 for nodal domains, and a general one-bump theorem that needs no decay of
+    correlations. Hostile audit (bc-06e3eeac) and level-1 blind (bc-a902751e) launched.
+  - N225 plane wave at ℓ ≠ 0: the constructor's version 2 (audit fixes only) is done, and the auditor was asked to confirm it.
+  - Blind A, level 1: Theorem A, the lower tail (Theorem D) and the obstruction (Proposition O) are VALID, and novelty is confirmed.
+    The variance at every level (Theorem C) was not reconstructed: the blind's multiplicity route for islands at ℓ > 0 fails
+    because of the obstruction. Level 2 was sent to the same blind; it gives the statements of the constructor's
+    Euler-characteristic route (Lemmas E, MF, K, ∂).

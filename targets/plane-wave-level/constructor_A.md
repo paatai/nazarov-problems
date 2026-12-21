@@ -8,6 +8,17 @@ blind reconstruction have passed. Third-party sources were read in /tmp only. Th
 `targets/plane-wave-variance/constructor_A.md` (verified: AUDIT.md there, with fix M1); it is cited below as **[Nodal]**,
 with its lemma names (P1–P6, Lemma 2, G, 3′, B, 4′, Prop. 5′, Lemma J, 7′–10′, Prop. 11′, Theorem C′, Corollary V).
 
+**Changelog — version 2 (Mon Dec 21 2026, 06:31 PT).** Applies exactly the fixes of `audit_hostile_A.md` §7; no theorem,
+proof step or tag changes otherwise.
+- F1 (attribution): Di Bernardino–Shevchenko–Todino (arXiv:2406.01725; ALEA 23 (2026)) is cited in §2.5, at Lemma K and in
+  Remark C.2. Their φ(f, T, u) is our χ_int, and for squares Lemma K is in print; our Lemma K is an independent proof for discs.
+- R1: in Remark C.2 the Fourier bound reads C R²·min·min (was C R·min·min); the conclusion ∫_{S¹}|1̂_{Λ_R}|²dσ ≤ CR stands.
+- R2: in Remark A.2(3) the boundary layer is RD ∖ (R − (1 + L)/r_D)D (was RD ∖ (R − 1/r_D − L)D); the area bound is unchanged.
+- R3: in Lemmas ∂ and ∂′, +|ℓ| replaces +ℓ (needed for ℓ < 0).
+- R4: Proposition O, Consequence 1 now states what is proved: no Φ bounded on {sup_{D(z,20)}|u| ≤ 1.2c, s_A ≥ 0.5c}, rather
+  than no function Φ. The same wording is applied where this is restated (§1, §7.1, §9 item 1).
+- R5 (cosmetic): in the proof of Proposition R the threshold 180 log R is now 167 log R.
+
 ## 0. Status log (PT, Mon Dec 21 2026)
 - 03:04 start. Read ROLES.md, SEVENTH_PASS_CANDIDATES §6, the N225 sheet, [Nodal] in full, its AUDIT.md, hostile audit and
   blind brief.
@@ -63,9 +74,10 @@ of f + g. So the whole proof of [Nodal] Theorem C′ goes through for N_ℓ exce
 n ≥ 20 the function u_n := cJ_0(|x|) + (c/10)J_n(|x|)cos nθ (an element of the Cameron–Martin space of the RPW) satisfies,
 uniformly in n, sup_{ℝ²}|u_n| ≤ 1.1c and s_A(u_n − ℓ; z) := max_{2≤|x−z|≤3}|u_n − ℓ| ≥ 0.6c, while {u_n = ℓ} has at least
 n/17 − 2 components contained in D(z,2) (tiny loops around local maxima of height ≤ (c/10)(3.76)^n/n! above ℓ). The same
-holds on a sup-norm neighbourhood of u_n. Consequently no bound K_0^ℓ(u;z) ≤ Φ(sup_{D(z,20)}|u|, s_A(u − ℓ;z)) holds for
-level curves (Lemma 7′ and Prop. 11′ of [Nodal] fail at ℓ ≠ 0), P6's area count fails on the (+) side, and for every k,
-P(at least k components of {F = ℓ} lie in D(z,2)) > 0. This confirms the coordinator's obstacle analysis.
+holds on a sup-norm neighbourhood of u_n. Consequently no bound K_0^ℓ(u;z) ≤ Φ(sup_{D(z,20)}|u|, s_A(u − ℓ;z)) with Φ
+bounded on {sup_{D(z,20)}|u| ≤ 1.2c, s_A ≥ 0.5c} holds for level curves (Lemma 7′ and Prop. 11′ of [Nodal] fail at
+ℓ ≠ 0), P6's area count fails on the (+) side, and for every k, P(at least k components of {F = ℓ} lie in D(z,2)) > 0.
+This confirms the coordinator's obstacle analysis.
 
 **Theorem C (target (b) at every level) [proved — audit pending].** For every ℓ ∈ ℝ and γ > 0 there is C (depending on γ,
 uniform for ℓ in compact sets) such that for all R ≥ 1
@@ -109,7 +121,7 @@ same route — though (b) is already proved). A sufficient condition in the lang
 **Lemma M_ℓ (anti-clustering of islands, Lévy-robust form)** — off an event of probability ≤ C exp(−cθ^q R), every union of
 discs D(z_i, r_i) (1 ≤ r_i ≤ R) with Σ r_i² ≤ θR² contains at most Cθ log^C(e/θ) R² islands. Evidence (§7.3): Muirhead's
 second-moment theorem for critical points in height windows, a heuristic, and simulation. Not proved here; Proposition O
-shows that Lemma M_ℓ cannot be proved cell by cell from (sup|u|, s_A).
+shows that Lemma M_ℓ cannot be proved cell by cell from bounds on (sup|u|, s_A).
 
 **Literature verdict (§2).** Priya's Theorem 1.6 is the nodal count only (the word "level" does not occur in the paper).
 BMM25 Theorem 4 / Corollary 2 cover N_ES and N_LS at every level ℓ for boxes Λ_R, giving R^{7/2} for the RPW, and BMM25 says
@@ -169,8 +181,13 @@ moment of the number of critical points is available in print (as far as we foun
 excursion set", and cite for the latter Estrade–León (*A central limit theorem for the Euler characteristic of a Gaussian
 excursion set*, Ann. Probab. 44 (2016) 3849–3878; short-range fields) and Cammarota–Marinucci–Wigman (*Fluctuations of the
 Euler–Poincaré characteristic for random spherical harmonics*, Proc. Amer. Math. Soc. 144 (2016) 4759–4775), noting that for
-the Euler characteristic "the variance reduction also occurs at certain non-zero levels". Lemma K below is a self-contained
-proof of the upper bound Var ≲ R³ for the planar RPW (only an upper bound is needed). We found no use, in these sources, of
+the Euler characteristic "the variance reduction also occurs at certain non-zero levels". For the planar RPW itself,
+Di Bernardino–Shevchenko–Todino (arXiv:2406.01725; ALEA Lat. Am. J. Probab. Math. Stat. 23 (2026); "DST24") study
+φ(f, T, u) := #{local extrema of f above u in the interior of T} − #{saddles of f above u in the interior of T}, which is
+exactly our χ_int when T is a square. Their variance proposition gives, for every u ∈ ℝ,
+(2N)^{−3} Var φ(f, [−N,N]², u) → c₀ φ(u)² u² (u² − 1)², with φ(u) the standard Gaussian density and c₀ > 0 an explicit
+absolute constant (not the c_0 of Lemma K). So Lemma K (Var χ_int ≲ R³) is in print for squares; Lemma K below is an
+independent proof of the upper bound for discs (only an upper bound is needed). We found no use, in these sources, of
 the identity (components) − (holes) = χ to transfer bounds between component counts; Lemma E shows that the whole
 non-locality of N_ℓ is carried by the pits N^<_ℓ.
 
@@ -309,9 +326,10 @@ closed linear subspace as topological support (Bogachev, §3.6), so 0 is in the 
 **Consequences [proved].** Let K_0^ℓ(u;z) := #{components Γ of Z(u − ℓ) with d(Γ,z) < 2}. By (iv)–(v) and P5_ℓ there are
 u ∈ 𝒮 with ℓ a regular value (samples of F in the neighbourhood of (iv)), sup_{D(z,20)}|u| ≤ 1.2c, s_A(u − ℓ;z) ≥ 0.5c and
 K_0^ℓ(u;z) ≥ n/17 − 2, for every n ≥ 20. Hence:
-1. no function Φ satisfies K_0^ℓ(u;z) ≤ Φ(sup_{D(z,20)}|u|, s_A(u − ℓ;z)) for all such u — Lemma 7′ fails for level
-   curves at every ℓ ≠ 0 (for ℓ < 0 use −u_n), and so does the proof of Prop. 11′, whose good cells are exactly those where
-   sup|u| and 1/s_A are controlled;
+1. no Φ bounded on {sup_{D(z,20)}|u| ≤ 1.2c, s_A(u − ℓ;z) ≥ 0.5c} satisfies K_0^ℓ(u;z) ≤ Φ(sup_{D(z,20)}|u|, s_A(u − ℓ;z))
+   for all such u (in particular, no Φ nondecreasing in sup|u| and nonincreasing in s_A, which is the form Lemma 7′ and
+   Prop. 11′ would need) — Lemma 7′ fails for level curves at every ℓ ≠ 0 (for ℓ < 0 use −u_n), and so does the proof of
+   Prop. 11′, whose good cells are exactly those where sup|u| and 1/s_A are controlled;
 2. the area count of P6 fails on the (+) side: D(z,2) has area 4π < A_0 and contains ≥ n/17 − 2 level curves;
 3. there is no deterministic cap: sup_{u∈𝒮, ℓ regular} N_ℓ(R;u) = ∞ for R ≥ 10, and P(N_ℓ(R) ≥ k) > 0 for every k.
 The islands of (iii) have heights ≍ b(e r_0/(2n))^n: each x_U is α-critical for u − ℓ with α = height, so these cells belong to
@@ -479,7 +497,7 @@ number of negative nodal domains, which the nodal proof also gives.
 D(0, r_D) ⊂ D ⊂ D(0, 1/r_D), and count pits with closure in RD. Changes: (1) Lemma 2^−(ii) puts closure(V′_Γ) in conv(W_Γ), so
 it suffices that W_Γ ⊂ RD; since (R − t)D + D(0, t r_D) ⊂ RD (convexity), the stability claim compares N^<((R − 1/r_D)D; f) with
 N^<(RD; f + g); (2) Lemma G_ℓ: count grid points in RD ⊂ D(R/r_D), using the lines |k| < R/r_D and the Jensen disc of radius
-2R/r_D (constants depend on r_D); (3) Lemma B_−: the layer RD ∖ (R − 1/r_D − L)D has area ≤ C_D R L; (4) use a 1-net of
+2R/r_D (constants depend on r_D); (3) Lemma B_−: the layer RD ∖ (R − (1 + L)/r_D)D has area ≤ C_D R L; (4) use a 1-net of
 the 40-neighbourhood of RD; (5) N^< ≤ |RD|/A_0. For BMM's boxes Λ_R = [−R/2,R/2]² (components "contained in Λ_R", i.e. in its
 interior) and BMM22's rectangles RD this is the count of Theorem A. Lemma T and Lemma P3^− need only convexity.
 **A.3 (Corollary A′) [proved — audit pending, given A.2 and BMM22].** For ℓ < 0, N_ES(RD, ℓ) (components of {F ≥ ℓ} contained
@@ -574,6 +592,8 @@ For z ∈ ℝ², C(z) := Cov(X(0), X(z)) has entries C_{ab}(z) = ∫ P_{ab}(λ)e
 set of λ with z·λ ∉ πℤ this forces a·λ = b·λ = 0, so a = b = 0.
 
 **Lemma K [proved — audit pending, from the cited Kac–Rice formula and Muirhead's theorem].** Var χ_int ≤ C_ℓR³ for R ≥ 1.
+(For squares [−N,N]² in place of D(R) this is in print, with the exact asymptotics: DST24's variance proposition, §2.5. The
+proof below is an independent proof of the upper bound for discs.)
 *Proof.* Let w(h) := sgn(det h)·1{−tr h > ℓ} for h ∈ ℝ³ (bounded by 1), so χ_int = Σ_{x∈D(R), ∇F(x)=0} w(H(x)) a.s. (g2);
 N(B) := number of critical points of F in B. *Tools.* (T1) Muirhead's Theorem t:smb (§2.5; the RPW satisfies its
 hypotheses): E N(D(0,r))² < ∞ for every r. (T2) The Rice formula with marks (Azaïs–Wschebor, *Level Sets and Extrema of
@@ -621,9 +641,9 @@ component counted by P_R contains one, so P_R ≤ max(1, N_2). Cover ∂D(R) by 
 y_j := Re^{iθ_j}. g_j(w) := F(R cos(θ_j + w/R), R sin(θ_j + w/R)) is entire in w ∈ ℂ, and for |w| ≤ 3 the complex point is
 x + iy with |y| = R sinh(|Im w|/R) ≤ 3.3 and |x − y_j| ≤ 4 (R ≥ R_0), so by Lemma P4 (ρ = 870 ≥ 96e·3.3)
 |g_j| ≤ 2e^{870}M_j on {|w| ≤ 3}, M_j := sup_{D(y_j,874)}|F|. Jensen's formula on {|w| ≤ 2} counts the zeros in {|w| ≤ 1} ⊃ [−½,½]:
-#(Z(F − ℓ) ∩ A_j) ≤ log₂((2e^{870}M_j + ℓ)/|F(y_j) − ℓ|), and, as ∂_τF along A_j is g_j′ with max_{|w|=2}|g_j′| ≤ max_{|w|≤3}|g_j|
+#(Z(F − ℓ) ∩ A_j) ≤ log₂((2e^{870}M_j + |ℓ|)/|F(y_j) − ℓ|), and, as ∂_τF along A_j is g_j′ with max_{|w|=2}|g_j′| ≤ max_{|w|≤3}|g_j|
 (Cauchy), #{∂_τF = 0 on A_j} ≤ log₂(2e^{870}M_j/|∂_τF(y_j)|). By rotation invariance all k terms have the same law, with
-E log²(2e^{870}M_j + ℓ + 1) ≤ C (EM_j ≤ C_0(π·875²)^{1/2} by Lemma P1) and E log²|F(y_j) − ℓ| + E log²|∂_τF(y_j)| < ∞ (Gaussian
+E log²(2e^{870}M_j + |ℓ| + 1) ≤ C (EM_j ≤ C_0(π·875²)^{1/2} by Lemma P1) and E log²|F(y_j) − ℓ| + E log²|∂_τF(y_j)| < ∞ (Gaussian
 variables with bounded densities). By Minkowski, ‖N_1‖_2 + ‖N_2‖_2 ≤ k·C, so E N_1² + E N_2² ≤ C k² ≤ C′R². ∎
 
 ### 6.5 Proof of Theorem C
@@ -641,10 +661,10 @@ for it. The identity of §6.5 shows that this is exactly what is missing for (a)
 **Lemma ∂′ (tails of the boundary terms) [proved — audit pending].** For R ≥ R_0 and ε ∈ (0,1) with εR² ≥ 2:
 P(|χ_∂| + P_R > εR²) ≤ C_ℓR·2^{−εR/60}.
 *Proof.* With the notation of the proof of Lemma ∂, |χ_∂| + P_R ≤ N_1 + max(1, N_2) ≤ 1 + Σ_{j≤k}(X_j + Y_j), where
-X_j := log₂((2e^{870}M_j + ℓ)/|F(y_j) − ℓ|) and Y_j := log₂(2e^{870}M_j/|∂_τF(y_j)|) are ≥ 0 (by the maximum principle the
+X_j := log₂((2e^{870}M_j + |ℓ|)/|F(y_j) − ℓ|) and Y_j := log₂(2e^{870}M_j/|∂_τF(y_j)|) are ≥ 0 (by the maximum principle the
 maximum over |w| = 2 dominates the value at 0). If the left side exceeds εR² ≥ 2, one of the 2k ≤ 14R terms exceeds
-εR²/(28R) ≥ εR/30 =: s. Now X_j > s forces 2e^{870}M_j + ℓ > 2^{s/2} or |F(y_j) − ℓ| < 2^{−s/2}; by Markov and
-EM_j ≤ C_0(π·875²)^{1/2} the first has probability ≤ C2^{−s/2} (for 2^{s/2} ≥ 2ℓ; otherwise the bound is trivial after
+εR²/(28R) ≥ εR/30 =: s. Now X_j > s forces 2e^{870}M_j + |ℓ| > 2^{s/2} or |F(y_j) − ℓ| < 2^{−s/2}; by Markov and
+EM_j ≤ C_0(π·875²)^{1/2} the first has probability ≤ C2^{−s/2} (for 2^{s/2} ≥ 2|ℓ|; otherwise the bound is trivial after
 enlarging C), and the second ≤ 2^{−s/2} (F(y_j) ~ N(0,1)); likewise for Y_j (∂_τF(y_j) ~ N(0,½), density ≤ π^{−1/2}).
 A union bound over the 2k terms gives the claim. ∎
 
@@ -656,8 +676,8 @@ The same holds with N^>_ℓ(R) in place of N_ℓ(R) in (i). For ℓ < 0 apply th
 critical points of F with F(x) < ℓ, as det ∇²(−F) = det ∇²F).
 *Proof.* A.s. N_ℓ = 2N^<_ℓ + χ_int + B_R and N^>_ℓ = N^<_ℓ + χ_int + B_R, with B_R := χ_∂ − P_R (§6.5). Choose m ≥ 3 with
 3 + 6/m < p; as ε^{p−3−6/m}log⁵(e/ε) is bounded on (0,1), Theorem A(a) gives P(|N^<_ℓ − m^<_R| > εR²) ≤ C exp(−cε^pR). For
-B_R, Lemma ∂′ gives P(|B_R| > εR²) ≤ C exp(−cε^pR): if εR ≥ 180 log R then CR·2^{−εR/60} ≤ Ce^{−εR/180} ≤ Ce^{−ε^pR/180};
-if εR < 180 log R or εR² < 2 then ε^pR ≤ ε³R ≤ C′ and the bound is trivial for large C. Now if (ii) holds, put
+B_R, Lemma ∂′ gives P(|B_R| > εR²) ≤ C exp(−cε^pR): if εR ≥ 167 log R then CR·2^{−εR/60} ≤ Ce^{−εR/180} ≤ Ce^{−ε^pR/180};
+if εR < 167 log R or εR² < 2 then ε^pR ≤ ε³R ≤ C′ and the bound is trivial for large C. Now if (ii) holds, put
 a := 2m^<_R + m′_R; as N_ℓ − a = 2(N^<_ℓ − m^<_R) + (χ_int − m′_R) + B_R, P(|N_ℓ − a| > 4εR²) ≤ δ(ε) := C″exp(−c″ε^pR).
 If δ(ε) < ½ then |m_R − a| ≤ 4εR² (if, say, m_R > a + 4εR², then P(|N_ℓ − a| > 4εR²) ≥ P(N_ℓ ≥ m_R) ≥ ½), so
 P(|N_ℓ − m_R| > 8εR²) ≤ δ(ε); if δ(ε) ≥ ½ the claimed bound is trivial after doubling C″. Replacing ε by ε/8 gives (i). The converse is the same argument applied to χ_int = N_ℓ − 2N^<_ℓ − B_R; and N^>_ℓ is
@@ -671,8 +691,10 @@ above ℓ in D(R).
 **Remarks.** C.2 *Boxes* [proved — same proof; changes listed]. For BMM's boxes Λ_R (and rectangles RD): Lemma T, Lemma E (with
 transversality at the four sides and no level crossing at the corners), Lemma MF with the strata (interior, four open sides,
 four corners; AT Thm 9.3.2 covers corners, which contribute at most 4 in absolute value), Lemma K with 1̂_{Λ_R}(λ) =
-∏_j 2 sin(Rλ_j/2)/λ_j, for which ∫_{S¹}|1̂_{Λ_R}|²dσ ≤ CR (|1̂_{Λ_R}(λ)| ≤ C R·min(1, (R|λ_1|)^{−1})·min(1, (R|λ_2|)^{−1}) on
-the circle, and the measure of {λ ∈ S¹ : |λ_1| ≤ 1/R or |λ_2| ≤ 1/R} is O(1/R)), and Lemma ∂ on the four sides (straight
+∏_j 2 sin(Rλ_j/2)/λ_j, for which ∫_{S¹}|1̂_{Λ_R}|²dσ ≤ CR (|1̂_{Λ_R}(λ)| ≤ C R²·min(1, (R|λ_1|)^{−1})·min(1, (R|λ_2|)^{−1})
+on the circle, where one coordinate has modulus ≥ 1/√2, and the measure of {λ ∈ S¹ : |λ_1| ≤ 1/R or |λ_2| ≤ 1/R} is O(1/R);
+for the square boxes Λ_R the bound Var χ_int ≤ CR³ is also DST24's variance proposition, §2.5, and can be cited instead of
+re-proved), and Lemma ∂ on the four sides (straight
 segments; same Jensen argument). With Theorem A for boxes (Remark A.2) this gives Var N_⋆(Λ_R) ≤ C_γR^{10/3+γ} for BMM's
 N_ES and N_LS at every level. C.3 *Numerology.* The R³ in Lemma K is the second-chaos term; BMM22's lower bound Var ≥ cR³ at
 ℓ ≠ 0 is consistent with it. The exponent 10/3 in Theorem C comes only from the pits (Theorem A(b)), i.e. from the limit of
@@ -692,7 +714,7 @@ closure in D(R) (second line); Lemma T for f converts the counts of curves into 
 
 So, with Theorem A for the pits, the loss in N_ℓ is controlled by the pits near B (Prop. 11′_−) plus exactly two island
 counts: (L1) (+)-type curves near the ≤ θR² cells of B; (L2) small (+)-type curves in the boundary layer D(R) ∖ D(R−1)
-(the large ones are counted by Lemma G_ℓ). By Proposition O neither can be bounded cell by cell from (sup|u|, s^ℓ_A).
+(the large ones are counted by Lemma G_ℓ). By Proposition O neither can be bounded cell by cell from bounds on (sup|u|, s^ℓ_A).
 
 ### 7.2 The missing lemma and the conditional theorem
 **Lemma M_ℓ (anti-clustering of islands; missing) [open — conditional input].** Fix ℓ > 0. There are q ∈ [1,∞) and
@@ -960,8 +982,8 @@ are the only geometric inputs).
    (Theorem B): everything else in the nodal proof transfers to N_ℓ (Proposition S, Theorem A). Proposition O shows that the
    gap is genuine: the local Bezout bound must use more than (sup|u|, s^ℓ_A), because a level-ℓ curve can carry arbitrarily
    many islands of tiny height along a near-critical arc. The same example has ≥ n/17 − 2 local maxima in D(z,2) with
-   sup|u_n| ≤ 1.1c and s^ℓ_A ≥ 0.6c, so no cell-by-cell bound on critical points in terms of (sup|u|, s^ℓ_A) (a natural
-   route to Lemma χ) holds either.
+   sup|u_n| ≤ 1.1c and s^ℓ_A ≥ 0.6c, so no cell-by-cell bound on critical points by a function of (sup|u|, s^ℓ_A) that is
+   bounded on {sup|u| ≤ 1.1c, s^ℓ_A ≥ 0.6c} (a natural route to Lemma χ) holds either.
 2. **Most promising route to Lemma M_ℓ:** a deterministic "ridge-Jensen" lemma (§7.3 item 2): in a unit disc where u has
    bounded C³ norm and no η-near-critical arc of length ≥ 1/10 for u − ℓ, the number of islands is ≤ C log^C(1/η); plus the
    small-ball estimate P(η-near-critical arc in a cell) ≤ C_mη^m (m separated η-critical points, union bound over a net),

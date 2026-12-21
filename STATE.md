@@ -164,7 +164,12 @@ Status at 2026-12-21 02:58 PT:
       concentration of χ_int); (a) for N_ℓ open (Lemmas χ, U, M_ℓ). Hostile audit A bc-9fd207ed and blind A (level 1, claims
       L1–L6, brief `blind_statements_A.md`) bc-4ac6b6fb launched 05:48 PT. Hostile audit A FINAL 06:19 PT (md5 be96bc14…): no item
       INVALID; F1 (attribution: DST24, arXiv:2406.01725, has Lemma K's ingredient for squares) and R1–R5 (minor) sent to the
-      constructor before 06:27 PT for version 2; the verdict waits for blind A;
+      constructor before 06:27 PT for version 2; the verdict waits for blind A. Version 2 DONE 06:32 PT (md5 1f55fd59…, 1052
+      lines; F1, R1–R5 only, per the constructor); confirmation requested from the auditor 06:39 PT. Blind A level 1 FINAL 06:30 PT
+      (md5 6cb40f6d…): L1 (Theorem A), L3 (Theorem D, with a better power ε⁶) and L5 (Proposition O) VALID; L6 NEW; L2 (Theorem C)
+      and the C′ part of L4 NOT RECONSTRUCTED (its multiplicity route for islands at ℓ > 0 fails by L5); nothing INVALID. Level 2
+      (`blind_statements_A2.md`: Lemmas E, MF, K, ∂, the assembly and the rectangle version, statements only) sent to the same blind
+      06:39 PT;
     - rank 5, N095(a): upper tail at speed R and large components at speed R² for analytic q*W (q holomorphic in a tube,
       decay β > 2) (bc-0b578ce3, `targets/analytic-upper-tail/`, launched 2026-12-21 03:13 PT): constructor A DONE 03:55 PT, all
       [proved] — Theorems AU (speed R), AL (large components, speed R²), Corollary AC (two-sided, speed R) for the class 𝒜
@@ -209,7 +214,10 @@ Status at 2026-12-21 02:58 PT:
       candidates; all five launched 05:36 PT (neutral prompts, same-VM workers):
       - rank 1, N094: Var N(f_L) ≥ c L^m for the trigonometric ensembles (cube and ball) on T^m, m ≥ 2, by smooth band-limited
         bumps (Gram matrix Schwartz in L(c − c')) plus the verified Hoeffding/one-bump route (bc-89a2f881,
-        `targets/trig-variance-lower/`, due 09:30 PT);
+        `targets/trig-variance-lower/`, due 09:30 PT): constructor A DONE 06:25 PT (md5 5527513a…, 916 lines), PROVED — Theorem A
+        (Var N ≥ c_mL^m, every m ≥ 2, cube and ball, non-effective constants), Corollary B (N ≤ V ≤ N + 1 on 𝕋^m), Theorem C (a
+        one-bump theorem without decay of correlations). Hostile audit A bc-06e3eeac and blind A (level 1, claims V1–V3, brief
+        `blind_statements_A.md`) bc-a902751e launched 06:40 PT;
       - rank 2, N095(b): lower tail at speed L^m for the trigonometric ensembles (m = 2 first), by a smooth spectral split
         f_L = f_χ + r with f_χ a q*W field on the flat torus of side 2πL, plus Plancherel–Pólya for r (bc-b8691219,
         `targets/trig-lower-tail/`, due 09:30 PT): constructor A DONE 06:20 PT (md5 711c5bd4…, 749 lines), PROVED — Theorem A

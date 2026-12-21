@@ -102,3 +102,54 @@ A′, C′ are NEW AS FAR AS WE CAN TELL; Lemma K's ingredient is DST24 for squa
 
 **Next:** F1 and R1–R5 were sent to the constructor (bc-38dbfcfa) before 06:27 PT for version 2; the auditor will confirm it.
 The verdict waits for blind A (bc-4ac6b6fb, running).
+
+## Constructor A, version 2 (bc-38dbfcfa; 2026-12-21 06:32 PT)
+`constructor_A.md` md5 1f55fd59…, 1052 lines. Version 1 is commit 867f83aa (md5 2900714b…); the diff is 44 insertions and 22
+deletions, in this file only. A changelog sits at the top. By the constructor's account it applies F1 and R1–R5 and nothing else;
+no theorem, tag or proof step changed.
+- F1: DST24 is cited in §2.5, at Lemma K and in Remark C.2. It is stated that Lemma K for squares is in print and that the file's
+  Lemma K is an independent proof for discs.
+- R1: the bound in Remark C.2 is now C R²·min·min.
+- R2: the boundary layer in Remark A.2(3) is corrected.
+- R3: +|ℓ| replaces +ℓ at five places in Lemmas ∂ and ∂′.
+- R4: Consequence 1 of Proposition O, and its four restatements, are weakened to "no Φ bounded on {…}".
+- R5: the threshold in Proposition R is now "167 log R".
+
+The constructor did not read the blind files. Confirmation requested from the hostile auditor (bc-9fd207ed) at 06:39 PT.
+
+## Blind reconstruction A, level 1 (bc-4ac6b6fb; final 2026-12-21 06:30 PT)
+`blind_reconstruction_A.md` (md5 6cb40f6d…, 569 lines) and `code_blind_A/` (l5_check.py and its output). Level 1, from
+`blind_statements_A.md` (claims L1–L6).
+
+**Reading record:** the brief, `targets/ROLES.md`, the N225 sheet and the verified nodal-level folder `targets/plane-wave-variance/`.
+Nothing else in `targets/plane-wave-level/` was opened, listed or searched. Sources were kept in /tmp.
+
+**Verdicts:**
+- L1 (Theorem A: pits at ℓ ≥ 0, and so excursion components at ℓ ≤ 0): **VALID.** The proof transplants the nodal proof, with its
+  own Faber–Krahn bound for pits (λ₁ ≤ 1, area ≥ πj₀,₁²) and an oriented stability lemma. It gives concentration ε^{3+γ} at speed R
+  and Var ≤ C_γR^{10/3+γ}.
+- L2 (Theorem C: variance at every level): **NOT RECONSTRUCTED.**
+  - Proved: all three counts at ℓ = 0, the pits for ℓ ≥ 0, and the islands for ℓ ≤ 0.
+  - Missing: Var N^>_ℓ for ℓ > 0, hence Var N_ℓ for ℓ ≠ 0 (a.s. N_ℓ = N^< + N^>).
+  - The blind's route was a local Bezout/multiplicity lemma for islands, which is false by L5. It did not try the constructor's
+    Euler-characteristic route (Lemmas E, MF, K and ∂).
+- L3 (Theorem D: lower tail at speed R): **VALID.**
+  - Its own route handles deep islands by an inscribed disc and shallow islands by a Kac–Rice count of critical values in
+    (ℓ, ℓ+β).
+  - Its power is better than the constructor's: ε⁶/log^{7/2}(e/ε) instead of ε⁸/log⁴(e/ε). This passed only this check and is
+    not recorded.
+  - The upper tail is not obtained.
+- L4 (Corollaries A′ and C′: rectangles and BMM's counts): **NOT RECONSTRUCTED** as stated.
+  - VALID: N_ES(RD, ℓ) for ℓ ≤ 0 and N_LS(RD, 0), so cR³ ≤ Var N_ES(RD, ℓ) ≤ C_γR^{10/3+γ} for ℓ < 0 (Corollary A′).
+  - BMM22 Corollary 2.17 was checked verbatim: the level ranges and the rectangle hypothesis are as stated.
+  - Missing: the upper bounds for N_ES at ℓ > 0 and for N_LS at ℓ ≠ 0 (the same gap as L2).
+- L5 (Proposition O): **VALID**, with a complete proof using polar boxes and numerics for n = 20…200.
+- L6: **NEW AS FAR AS WE CAN TELL.** Checked: BMM25, Priya, Rivera–Vanneuville, Beliaev–Muirhead–Rivera, McAuley 2601.04002 and
+  Gass–Stecconi, plus two web searches.
+
+**Agreement:** nothing INVALID in either check. Theorem A, Corollary A′, Theorem D and Proposition O pass both checks. Theorem C and
+Corollary C′ pass only the hostile audit for now.
+
+**Level 2 launched 06:39 PT:** the brief `blind_statements_A2.md` gives the statements, without proofs, of Lemmas E, MF, K and ∂,
+the identity of §6.5 and the rectangle changes of Remark C.2. It was sent to the same blind, which writes
+`blind_reconstruction_A2.md`. The coordinator verdict waits for level 2 and for the auditor's confirmation of version 2.
