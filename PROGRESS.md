@@ -2198,3 +2198,6 @@ following one (problems.yaml, README).
 - 2026-12-21 14:35 PT — **N207/N205: hostile audit passed**, no fatal error; the finite certificate was re-verified with independent code in exact arithmetic. The blind reconstruction is pending, so nothing is recorded yet.
 - 2026-12-21 14:35 PT — **Sixteenth pass launched** (`targets/SIXTEENTH_PASS_BRIEF.md`): the area constructors of the fourteenth pass take a second target each. One target is fixed: the sharp constant 1 on the discrete cube for p below 4/3
   (N207/N205), through the dual inequality at q = 6 and q = 8. Reports due 15:50 PT, checks until about 17:20 PT.
+- 2026-12-21 14:41 PT — **N118 verified (red → half): Busemann's inequality for k-intersection bodies.** Hostile audit and blind reconstruction both passed. The conjecture of Koldobsky, Paouris and Zymonopoulou holds for all origin-symmetric star bodies when k divides n, with equality only for
+  centred ellipsoids; for all k < n/2 it holds up to a factor 1 + O((log n/n)^(2/3)) in the volume radius; for even n and bodies with a transitive symmetry in both halves it holds for every k. Two classes of invariant bodies were known (Saroglou–Wannerer 2025) and are credited. Open: k not dividing n, first
+  case n = 5, k = 2. A paper is being written.

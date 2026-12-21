@@ -2796,6 +2796,7 @@ problems:
   - star bodies
   - Hardy–Littlewood–Sobolev inequality
   recorded: '2026-12-21 14:40 PT'
+  recorded_commit: '5ee694c1'
 - id: N119
   slug: the-sharp-constant-d-n-for-c-c-in-higher-dimensi
   title: the sharp constant D_n for c(Ω) − c(∂Ω) in higher dimensions
