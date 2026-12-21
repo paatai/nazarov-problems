@@ -2183,8 +2183,8 @@ problems:
   - concentration
   - Kostlan ensemble
   - level sets
-  recorded: '2026-12-21 04:44 PT'
-  recorded_commit: aacf8582
+  recorded: '2026-12-21 06:24 PT'
+  recorded_commit: c58c49a4
 - id: N096
   slug: order-of-growth-of-var-n-f-n-bogomolny-schmit-n
   title: 'Order of growth of $\operatorname{Var}N(f_n)$ (Bogomolny–Schmit: $n^{2\pm\epsilon}$)'
