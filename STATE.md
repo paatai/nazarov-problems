@@ -39,6 +39,12 @@ Status at 2026-12-21 02:58 PT:
     Var N ≤ C_m L^m (1 + L^m‖K_L‖_1), hence C_m L^m (1 + log L)^m for the NS16 cube ensemble and C_m L^{(3m−1)/2} for the
     ball cutoff, every m ≥ 2 (non-effective C_m). Hostile audit A (no gap; sheet fixes F1–F5, including Rozenshein's ARW
     consequence for d ≥ 5 in Previous results) and blind A (T1–T5 VALID) both passed.
+    Lower bound, item (1)(b), recorded 2026-12-21 04:20 PT (recorded_commit d6f9c15a; `targets/kostlan-variance-lower/`): Var N ≥
+    c_m n^{m/2} for n ≥ n_0(m) (ineffective), so Var N ≍ n^{m/2} for every m ≥ 2, also for nodal domains. Hostile audit A
+    (Theorem 1 VALID; fixes F1–F4, credit and notation, sent to the constructor for version 2) and blind A (L1, L2 VALID by an
+    independent route: conditioning on the background, index-0 crossings, a two-point bound uniform in n) both passed. Credit:
+    the mechanism of BMM24 Theorem 1.3; NS20's blinking circles; for m = 2 a bound n^σ probably adapts from NS20 §13 (blind's
+    assessment). The sheet stays half.
   - N145, red → half, and N143, red → green (2026-12-21 00:48 PT; `targets/bang-degree/`).
     - N145: under a real-analytic φ the Bang degree is invariant exactly up to e ↦ κe (κ = max|φ′|); a linear bound holds
       iff sup A(j)/j < ∞ (for A(j)/j bounded or tending to ∞).
@@ -91,7 +97,9 @@ Status at 2026-12-21 02:58 PT:
       Gershgorin bumps, a Hoeffding projection and a big-bump lemma (bc-3bdd1a35, `targets/kostlan-variance-lower/`):
       constructor A DONE 03:26 PT, claims PROVED (Theorems 1–3, Proposition 4); hostile audit A bc-bcece81a and blind A
       (level 1) bc-e62fdc82 launched about 03:32 PT. Hostile audit A FINAL 04:15 PT: Theorems 1, 2 VALID; Theorem 3,
-      Proposition 4 VALID WITH FIX F2; minor fixes F1–F4 + R1–R3 sent to the constructor for version 2 (04:16 PT); blind A running;
+      Proposition 4 VALID WITH FIX F2; minor fixes F1–F4 + R1–R3 sent to the constructor for version 2 (04:16 PT). Blind A FINAL
+      04:17 PT: L1, L2 VALID by an independent route (L3, the Proposition 4 analogue, split). VERIFIED 04:19 PT → recorded above
+      (commit d6f9c15a). Pending: constructor version 2 and the auditor's confirmation of F1–F4;
     - rank 4, N196: two-ended Γ with |Δ| even and non-bipartite Cay(Γ,S), gcd(P) = 1, range one first (bc-7815b580,
       `targets/fiid-matchings/constructor_E.md`): constructor E DONE 03:49 PT, PROVED — Theorem 9 (P cofinite iff |Δ| even and
       some π(s) even; P ⊆ 2ℤ otherwise), Corollary 10 (range one), Corollary 11 (two-ended groups: FIID perfect matching iff

@@ -1533,3 +1533,13 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   (constructor E), N095(a) analytic upper tail. Constructors: N225 levels ℓ ≠ 0 (due 08:30 PT), N225 variance positivity for
   white-noise fields (due 10:00 PT). Since the 03:05 PT heartbeat: four constructors received and sent to checks, and the
   nonsmooth-decay paper (N180) became FINAL as revision 2.1.
+- 2026-12-21 04:21 PT — N094 lower bound VERIFIED (`targets/kostlan-variance-lower/`, rank 1 of the seventh pass): hostile audit A
+  (bc-bcece81a; Theorem 1 VALID, fixes F1–F4 on credit and notation, no mathematical gap) and blind reconstruction A, level 1
+  (bc-e62fdc82; L1, L2 VALID by an independent route: conditioning on the background field, index-0 crossings that create or
+  remove one oval with its antipodal copy, and a two-point bound uniform in n) both passed. For Kostlan's ensemble on S^m,
+  m ≥ 2, Var N(f_n) ≥ c_m n^{m/2} for n ≥ n_0(m) (ineffective constants); with the verified upper bound, Var N ≍ n^{m/2}, and
+  the same for nodal domains. Recorded on the N094 sheet as item (1)(b) and in problems.yaml (commit d6f9c15a); the sheet stays
+  half (open: an asymptotic formula, a CLT, spherical harmonics, the trigonometric gaps). Credit: the mechanism of
+  Beliaev–McAuley–Muirhead's positivity proof (2024, Theorem 1.3) and Nazarov–Sodin's blinking circles (2020); for m = 2 a
+  bound n^σ probably adapts from Nazarov–Sodin 2020 §13 (the blind's assessment). The constructor's version 2 (fixes F1–F4)
+  is pending.
