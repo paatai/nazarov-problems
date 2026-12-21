@@ -50,6 +50,16 @@ problem as stated; the outcome of that check is recorded below. Times are Pacifi
   200), states Theorem 1.1 (Fav(K_n) ~ C log n/n; c log n/n ≤ Fav(K_n) ≤ B log n/n), and declares "a mix of human-written and
   AI-generated" text with AI tools used for derivations, certificates and the Lean formalization. Under the policy: UNCLEAR.
 
+- N092 (UNCLEAR; the sheet called reading (i) "plausibly known but not written up"): literature second check 07:59–08:45
+  (bc-090bf2ba, `second_check_N092.md`). CONFIRMED UNCLEAR, with three precisions:
+  - reading (i) for long windows (η → ∞, η = o(T)) on every smooth metric is in refereed print: Sarnak–Wigman, CPAM 72 (2019),
+    (1.1)–(1.4), from Nazarov–Sodin 2016, Theorem 3 (in probability and in mean; no potential, no rate);
+  - unit windows for generic metrics (Canzani–Hanin 2020, Remark 3, with Canzani–Hanin 2018 and Sogge–Zelditch 2002, Lemma 6.1):
+    the conclusion is said in words, not stated; single clusters and potentials: not found;
+  - no exponential (or o(λ^{−1})) lower tail for any window ensemble on a surface (BMW 2021, §2.1.3, and Eswarathasan–Greenleaf–
+    Keeler 2026, §1.4.2, list it as open).
+  Sheet ("Why UNCLEAR", the reading (i) bullet split in two, eight bibitems, CH20 pages) and `C2_nodal.md` updated 08:54.
+
 ## Status changes applied
 - N038: STILL OPEN → UNCLEAR (19:55; disk stays red). Sheet (claim paragraph, bibliography), `problems.yaml` (status_refs),
   `catalog/openness/B_riesz.md` (P052-Q1 block and summary table). N040 (already UNCLEAR): the same preprint recorded as a second claim.

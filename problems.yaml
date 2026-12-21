@@ -2078,9 +2078,12 @@ problems:
   our_status: No progress yet.
   openness_file: catalog/openness/C2_nodal.md
   status_refs:
-  - label: Y. Canzani, B. Hanin, Comm. Math. Phys. 378 (2020) — random-plane-wave local limits on manifolds without self-focal points (reading (i), with Nazarov–Sodin)
+  - label: P. Sarnak, I. Wigman, Comm. Pure Appl. Math. 72 (2019) — reading (i) for long spectral windows on every smooth metric, in probability (from Nazarov–Sodin 2016, Thm 3); no potential, no rate
+    url: https://doi.org/10.1002/cpa.21794
+    locator: (1.1)–(1.4)
+  - label: Y. Canzani, B. Hanin, Comm. Math. Phys. 378 (2020) — random-plane-wave local limits for unit windows at generic metrics (reading (i) for such windows said in words, not stated)
     url: https://doi.org/10.1007/s00220-020-03826-w
-    locator: Thms 1–2
+    locator: Thms 1–2, Remark 3
   - label: M. Ingremeau, Tunis. J. Math. 3 (2021) — local weak limits of eigenfunctions (conditional results, reading (ii))
     url: https://doi.org/10.2140/tunis.2021.3.481
     locator: Thm 1
