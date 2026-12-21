@@ -163,7 +163,7 @@ Both scripts are single-threaded (numpy, mpmath) and each output file reproduces
   - |Q(a)|, Λ′ and Λ_n for disc Leja sequences started at a ∈ {0.3, 0.7, 0.9}.
 
 ## Status
-**REVISION 3.2 — CONFIRMATION PENDING** (2026-12-21 01:10 PT).
+**REVISION 3.3 — FINAL PENDING AUDIT 4'S CHECK OF N2** (2026-12-21 01:40 PT).
 - **Revision 2** (2026-12-20 23:27 PT; `REVISIONS.md`, Round 2): main.tex md5 21b81314…, main.pdf md5 c0b04691…, 20 pp.
   - The verified negative answer to the former Problem 9.1 (CKL_sep fails on 𝔻̄ for every τ, A, C) is recorded in the new
     §8, with complete proofs.
@@ -216,9 +216,16 @@ Both scripts are single-threaded (numpy, mpmath) and each output file reproduces
     md5 daba61ab…). The amendments are correct. In particular, the L = 2 failure without ε_2 ≪ 1 is reproduced, and
     nothing else changed between the revisions. Optional O3 (a clause on the discs B_{ℓ,t} in Remark 8.9(4)) is deferred
     unless audit 3 requires changes.
-  - Paper audit 3: pending.
+  - Paper audit 3 (2026-12-21 01:37 PT): **CONFIRMED**, conditional on one verbatim scope fix (N2, the paragraph after
+    Problem 10.1: the dependence of the constants on K is claimed for τ < 1 only, since the configurations of Remark
+    8.9(4) are never 1-Leja). Everything else is intact: the diff from 3.1 has exactly the three recorded hunks, and Remark
+    8.9(4) was re-derived, with an exact and sharp threshold. The O2 sentences are correct. The build is clean
+    (`AUDIT_paper_3.md`, md5 1d7981da…; `code_audit3/check_remark89_4.py`, PASS).
+- **Revision 3.3** (2026-12-21 01:39 PT; `REVISIONS.md`, Round 3.3): N2 applied verbatim by the coordinator, with nothing
+  else changed. main.tex md5 bfd8307b… (identical to audit 3's patched copy), main.pdf md5 bbb21ad8…, 20 pp. The build is
+  clean, and the PDF text differs from 3.2 only in that sentence.
 - **Next:**
-  - Auditor 3 confirms revision 3.2 as amended. Then the paper is marked FINAL.
+  - Auditor 4 checks N2 (a one-sentence narrowing). Then the paper is marked FINAL.
 - N1, the acknowledgments line, is house convention and stays.
 
 Previous status: **FINAL** (passed two independent paper audits; both round-1 re-reviews PASS on main.tex md5 c2799049…, main.pdf md5

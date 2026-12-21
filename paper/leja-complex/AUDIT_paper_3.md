@@ -489,3 +489,154 @@ without a further round.
 
 Round-3 status: COMPLETE. Finished 2026-12-21 00:36 PST. (The md5 of this file is reported to the coordinator
 separately.)
+
+## Round 3.2 confirmation (2026-12-21 01:33 PST)
+
+Scope. Revision 3.2 as committed (commit 9a047993): `main.tex` md5 3f8c97797d026e515de1e3a17fba6508 (862 lines),
+`main.pdf` md5 fb6edbec0ca595bb02ff20ea5f6fd877 (20 pp.). Revision 3.1 is commit d3516d14; its `main.tex` (md5
+1eb6ff5db209c5413870086093c651c1) is byte-identical to the copy with my N1 fix that I built in round 3. I used read-only
+git only. I read `REVISIONS.md` (Round 3.1, Round 3.2 and its amendments) and, after my own check, §4 and the verdicts
+of `blind_T1.md`; I did not read `AUDIT_paper_4.md`. Written in this round: this section,
+`code_audit3/check_remark89_4.py` (md5 786d06ba4909787c48af116bbf6a1ce2), its output `check_remark89_4.out` (md5
+53004ddeb2766da06b88ca5a55b802e7), and a note in `code_audit3/README.md`.
+
+### A. Nothing else changed
+
+Revision 3.2 was committed as a81a9fe1 and amended in 9a047993. `git diff -U0 d3516d14 9a047993 -- main.tex` has
+exactly three hunks, and they hold exactly the changes that `REVISIONS.md` lists: line 739 (Remark 8.9(1), the clause
+"; for other compact sets the conclusion can fail, see (4)"), lines 744–745 (the new item (4)), and line 787
+(paragraph after Problem 10.1: the R1.5 sentence "The constants must be allowed to depend on K: …" and the two O2
+sentences). No other line of `main.tex` changed. In `paper/leja-complex/` the only other changed files are `main.pdf`,
+`REVISIONS.md`, `STATUS.md`, `blind_T1.md` and `code_blind_T1/`.
+
+### B. Earlier required fixes intact
+
+Each of the following occurs exactly once in revision 3.2:
+- R1 (abstract, merged text) and R2 (§1.4, verbatim);
+- R3(a) (Remark 8.9(1) heading, verbatim) and the R1.3 body that resolved R3(b);
+- both parts of R4 as subsumed by R1.5: the qualifier "for K = D̄, or any compact K ⊃ T", and "a positive answer for
+  K would give the bound of Question 1.1 for K, with constants depending on τ and K, …";
+- R5 (the Diophantine parenthesis and the threshold L > 2A log φ/log ρ) and R6 (Remark 7.10, verbatim);
+- O3 (Problems 10.2 and 10.3 as questions; "a positive answer would give");
+- N1 ("Without this restriction the answer is negative for $K=\Dbar$:"). The old N1 text is gone.
+
+The new clause in Remark 8.9(1) is consistent with how R3(b) was resolved: the "does not bear on" sentence is still
+limited to a fixed K ⊃ T.
+
+### C. Remark 8.9(4): mathematics
+
+I re-derived every step; all are correct. Notation: r_m = 3^{m−L}, P is the polynomial of (1.1) at the current step,
+and the ratio is |P(x_i)|/max_K|P|. By the maximum principle, max_K|P| is a maximum over the boundary circles of the
+discs.
+
+- Set-up. The listed points and x lie in K (a_mv_t and r_mv_t are the ends of a diameter of B_{m,t}). The tail that
+  starts at x_k = 0, k = (L−1)N, is Y_{L,3}(V_N) = (0, r_1v_0, …, r_Lv_{N−1}). For small parameters the discs are
+  pairwise disjoint: a_m < r_{m+1}, and within a level the angular separation 2π/N beats the radii. A finite union of
+  disjoint closed discs is regular.
+- Outer blocks. By (B1), ∏_{s<N}(z − av_s) = z^N − a^N, so at a_mv_t the polynomial is
+  ∏_{ℓ>m}(z^N − a_ℓ^N)·a_m^tω_t(z/a_m), as stated. On the discs in {|z| ≤ a_m}, Lemma 8.1 gives
+  |a_m^tω_t(z/a_m)| ≤ a_m^t|ω_t(v_t)|. There z^N lies within O(Nε) of some c ∈ [0, a_m^N], so
+  |z^N − a_ℓ^N| ≤ a_ℓ^N + o(1). On B_{ℓ,s}, ℓ > m, the factor z^N − a_ℓ^N is O(ε_ℓ), while the value at a_mv_t is
+  bounded below by a constant depending on N and L. Hence the ratio is at least
+  ∏_{ℓ>m}(1 − (a_m/a_ℓ)^N) − o(1) = ∏_{ℓ>m}(1 − 3^{−N(ℓ−m)}) − o(1). The worst level, m = 2, gives exactly
+  T := ∏_{j=1}^{L−2}(1 − 3^{−jN}); for m = L the ratio is 1.
+- The point 0. The polynomial is ∏_{ℓ≥2}(z^N − a_ℓ^N). On the η-disc about 0 it is at most ∏(a_ℓ^N + η^N), on the
+  r_1-discs it is smaller (z^N ≈ r_1^N > 0), and the outer discs give O(ε_ℓ). The ratio is 1 − O(η^N).
+- The circle of radius r_1. The polynomial is ∏_{ℓ≥2}(z^N − a_ℓ^N)·z·r_1^tω_t(z/r_1). On an unused η-disc about r_1v_s
+  it is at most (1 + O(η)) times the value at r_1v_t, because Lemma 8.1 gives |ω_t(v_s)| ≤ |ω_t(v_t)|. The used η-discs
+  and the disc about 0 give O(η), and the outer discs give O(ε_ℓ). The ratio is 1 − o(1).
+- The points r_mv_j, m ≥ 2. The value is of order ε_m (the factor |r_m^N − a_m^N| ≈ N r_m^N ε_m). On an unused
+  B_{m,t} the node a_mv_t is an end of the diameter, so |z − a_mv_t| is largest at r_mv_t. The other factors are bounded
+  away from 0 there and vary by a factor 1 + O(ε_m). At the points r_mv_t they differ only through ω_j, which Lemma 8.1
+  controls. A used disc B_{ℓ,s}, ℓ ≤ m, carries two nodes and gives O(ε_ℓ²); this needs ε_ℓ² ≪ ε_m for ℓ < m, and
+  ε_m ≪ 1 for ℓ = m. The η-discs give O(η) ≪ ε_m, and B_{ℓ,s}, ℓ > m, give O(ε_ℓ) ≪ ε_m. These are exactly the stated
+  conditions.
+- The threshold is sharp for the family. For L ≥ 3: at a_2v_0 (t = 0) the polynomial is ∏_{ℓ>2}(z^N − a_ℓ^N), and the
+  point z = 0 ∈ K bounds the ratio by ∏_{ℓ>2}(1 − (a_2/a_ℓ)^N) < T, since a_2/a_ℓ = 3^{2−ℓ}(1 + ε_2)/(1 + ε_ℓ) > 3^{2−ℓ}.
+  For L = 2, T = 1 (empty product), and the ratio at the point 0 is already below 1: at z = ηe^{iπ/N}, in the η-disc
+  about 0, the polynomial ∏_{ℓ≥2}(z^N − a_ℓ^N) has modulus ∏(a_ℓ^N + η^N), larger than at 0 (this holds for every L).
+  So τ < T is necessary for this family, the threshold in the remark is exact, and the family is never 1-Leja.
+- The amendments are right. "ε_2 ≪ 1" is needed for L = 2, where no other condition makes ε_2 small (in my first,
+  coarse run, N = 8 with ε_2 = 10^{−2} gave minimal ratio 0.011). The dependence of the constants on τ is genuine,
+  because the margin T − τ enters. "Can fail" and the index ℓ are correct.
+- Conclusion. For fixed τ < 1 and L, T → 1 as p → ∞, so for large p the stack is a τ-Leja tail of a finite union of
+  discs that depends on (L, p, τ). Theorem 8.7's lower bound I_τ(Y) ≥ (2/3)^{L−1}2^{pL} and its scale pair
+  (1, 3^{1−L}2^{−p}) do not involve K. So with L > A, no A, C depending only on τ serve all K. Correct.
+
+Numerical check (evidence only), `code_audit3/check_remark89_4.py`, with RESULT: PASS. Parameters: L ∈ {2,3,4},
+N ∈ {2,4,8}, ε_m = s^{1+(m−2)/(L−1)} and η = sε_L, with s^{1/(L−1)} ∈ {10^{−5}, 10^{−10}, 10^{−20}, 10^{−30}}. Node data
+are computed at 320 digits. Every ratio in (1.1) is bounded from below by the maximum of 2^{15} samples per boundary
+circle, inflated by Bernstein's inequality (|P|² on a circle is a trigonometric polynomial of degree deg P).
+- The discs are disjoint in every run.
+- At the two smallest scales, for L ≥ 3, the minimal ratio over all steps occurs at a_2v_0 and is within 6·10^{−7} of
+  T; all of this gap is the sampling allowance. For L = 2 it is at least 1 − 1.3·10^{−6}.
+- In every run the ratio at a_2v_0 stays below the bound from z = 0, which is below T.
+- At the larger scales the last point of level 2 or 3 binds instead. For N = 8 and L = 4, the ratio at r_2v_7 is
+  1.4·10^{−16} at s^{1/3} = 10^{−5} and 1.4·10^{−6} at 10^{−10}. So the constants hidden in "≪" grow quickly with N
+  and L. The remark allows this ("constants depending only on N, L and τ"), and the blind check's explicit parameters
+  are far smaller (ϑ ≤ 3^{−4L²N}).
+
+### D. The O2 sentences
+
+Both are correct.
+- "Which is all that the proof of Proposition 7.2 uses": that proof applies Definition 7.1 to (x_k, …, x_{n−1}, x)
+  only with D = diam K and Δ = τδe^{−nG(δ)}. Lemma 2.3 separates all nodes at that scale, and the last point is exempt,
+  so this is a scale pair.
+- "A positive answer to this version would answer Question 1.1 as stated": with A, C depending only on τ, the proof of
+  Proposition 7.2 gives Λ_n ≤ max(C, τ^{−1}) n[diam(K)e^{nG(δ)}/(τδ)]^A. That is the bound of Question 1.1, with
+  A_τ = A and C_τ = max(C, τ^{−1}).
+- The examples. x_0 = a_Lv_0 and r_Lv_0 are nodes (r_Lv_0 ≠ x since N ≥ 2), at distance a_L − r_L = ε_L because
+  r_L = 1. So Lemma 2.3 gives τδe^{−nG(δ)} ≤ ε_L for every δ > 0, and diam K ≥ 2a_L > 2. Also I_τ(Y) does not depend on
+  the parameters: for example I_τ(Y) ≤ τ^{−L}(2/3)^{L−1}2^{pL}, from the switching sequence (0, N, …, LN) of the proof
+  of Corollary 8.6. Hence I_τ(Y) ≤ τ^{−1}diam(K)/(τδe^{−nG(δ)}) for every δ > 0 as soon as ε_L ≤ 2/(τI_τ(Y)). The
+  sentence rightly limits itself to the tail Y_{L,3}(V_N) and to "once ε_L is small enough".
+
+### E. New problem (required)
+
+**N2 (paragraph after Problem 10.1, l.787, the sentence added from R1.5).** Problem 10.1 is posed for every
+τ ∈ (0,1], but the new sentence opens with the unqualified "The constants must be allowed to depend on K", and its
+justification, Remark 8.9(4), covers only τ < 1: that family is never 1-Leja (§C, sharpness). For Leja sequences
+(τ = 1), whether constants independent of K exist is open; blind T1 §4 says so
+explicitly ("The case τ = 1 stays open as far as T1/T2 go"). So the main clause overclaims for τ = 1. The qualifier
+belongs in the main clause.
+
+Old:
+```latex
+The constants must be allowed to depend on $K$: for $\tau<1$ and all large $p$ these configurations are of the above form
+```
+New:
+```latex
+For $\tau<1$ the constants must be allowed to depend on $K$: for all large $p$ these configurations are of the above form
+```
+The old string occurs exactly once. A patched copy built in /tmp (TZ=America/Los_Angeles, three passes) has 0
+warnings, no over/underfull boxes and 20 pp.; its PDF text differs from the committed one only in these two lines
+(patched `main.tex` md5 bfd8307bad74b214a8550e586f0183d9). Nothing else in the new text claims anything for τ = 1:
+item (4), including its last sentence, is stated for τ < 1, and the clause in Remark 8.9(1) says "can fail".
+
+### F. Build and rendering
+
+Revision 3.2 built in /tmp (TZ=America/Los_Angeles, `nice -n 10`, three pdflatex passes): 0 warnings, no undefined
+references, no over/underfull boxes, 20 pp.; Author "Curated by Paata Ivanisvili", Creator and Producer empty;
+`pdftotext` output identical to that of the committed `main.pdf`; the attribution sentence of §8 appears once. I read
+pages 17–19 of the committed PDF both as text and as rendered images: Remark 8.9(1) with the new clause (p. 17), item
+(4) between (3) and §9 (p. 18), and the paragraph after Problem 10.1 (p. 19). All three typeset cleanly. The level
+index ℓ clashes with no other notation, and the cited Lemma 8.1 (`lem:binary`) is the right lemma.
+
+### G. Optional (no change required)
+
+- O5. §1.4 (l.152) still ends with "(Problem 10.1)". It does not say that for τ < 1 the version of Problem 10.1 with
+  constants independent of K fails (Remark 8.9(4)), nor mention the K-independent variant restricted to the scale pair
+  of Lemma 2.3. A clause pointing to both would tell readers of the introduction where the route through Lemma 2.2 now
+  stands. The present text is not wrong.
+
+### H. Verdict
+
+**Verdict: NOT CONFIRMED**, for N2 only. Revision 3.2 changes `main.tex` only at lines 739, 744–745 and 787, and all
+my earlier required fixes, including N1, are intact. The mathematics of Remark 8.9(4) is correct: the threshold
+∏_{j=1}^{L−2}(1 − 3^{−jN}) is exactly what the construction gives and is sharp for it, and the amendments are right.
+The O2 sentences are correct. The one new problem is the unqualified "The constants must be allowed to depend on K",
+with the one-phrase fix in §E. If N2 is applied verbatim and nothing else changes, I confirm revision 3.2 without a
+further round.
+
+Round-3.2 status: COMPLETE. Finished 2026-12-21 01:37 PST. (The md5 of this file is reported to the coordinator
+separately.)

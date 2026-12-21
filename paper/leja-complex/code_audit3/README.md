@@ -12,3 +12,11 @@ about 1.5 minutes). Each script ends with a line `RESULT <name>: PASS|FAIL`; out
 | `check_lemma84.py` | Lemma 8.4(a), (b), (8.2), Steps 2–3 per switching sequence, exact random configurations |
 | `check_golden.py` | ingredients of the proof sketch proposed in required change R5 of `AUDIT_paper_3.md` |
 | `required_changes.py` | required changes R1–R6: each old text occurs once in `main.tex`; builds a patched copy in /tmp (the repository's `main.tex` is not modified) |
+
+`run_all.sh` is the round-2 runner for revision 2; on later revisions `required_changes.py` fails by design, because
+the old texts have been replaced.
+
+Round 3.2 (revision 3.2, Remark 8.9(4)): `nice -n 10 python3 -B check_remark89_4.py > check_remark89_4.out`
+(`numpy`, `mpmath`; about 7 seconds). It builds the set K and the sequence of Remark 8.9(4) for L ≤ 4, N ≤ 8 and
+four scales, and bounds every ratio in (1.1) from below (sampled maximum on each boundary circle, inflated by
+Bernstein's inequality). Evidence only.

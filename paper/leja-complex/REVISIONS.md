@@ -167,3 +167,22 @@ and 0.217 for N = 32. Blind T1's parameters (ε_2 = ϑ^L ≤ 3^{−4L³N}) satis
 Build (TZ=America/Los_Angeles): main.tex copied to /tmp, three pdflatex passes, 0 warnings, no undefined references, no
 over/underfull boxes; 20 pp.; Author "Curated by Paata Ivanisvili", Creator and Producer empty. The rendered text of Remark
 8.9(1) (p. 17) and of (4) (p. 18) was read in the PDF.
+
+## Round 3.3 (2026-12-21 01:39 PT): paper audit 3, fix N2
+
+Paper audit 3's Round 3.2 confirmation (`AUDIT_paper_3.md`, "Round 3.2 confirmation", md5 1d7981da…) confirms revision 3.2
+as amended, conditional on one verbatim scope fix, N2. It was applied by the coordinator verbatim, with nothing else changed.
+- **N2** (the paragraph after Problem 10.1). Problem 10.1 is posed for all τ ∈ (0,1]. The configurations of Remark 8.9(4)
+  are never 1-Leja, and the case τ = 1 stays open (blind T1 §4). So the claim that the constants must depend on K is
+  limited to τ < 1.
+  - OLD: "The constants must be allowed to depend on $K$: for $\tau<1$ and all large $p$ these configurations are of the
+    above form"
+  - NEW: "For $\tau<1$ the constants must be allowed to depend on $K$: for all large $p$ these configurations are of the
+    above form"
+- main.tex md5 bfd8307bad74b214a8550e586f0183d9. This is identical to audit 3's patched copy.
+- main.pdf md5 bbb21ad829e37d8df48e588fb9d50d74, 20 pp.
+- Build (TZ=America/Los_Angeles): main.tex copied to /tmp, three pdflatex passes, 0 warnings, no undefined references, no
+  over/underfull boxes. Author "Curated by Paata Ivanisvili".
+- The pdftotext output differs from revision 3.2 only in the two lines of this sentence.
+- Not applied (optional): audit 4's O3 (a clause on the discs B_{ℓ,t} in Remark 8.9(4)) and audit 3's O5 (a pointer from
+  §1.4 to Remark 8.9(4)).
