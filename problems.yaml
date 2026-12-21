@@ -1874,7 +1874,7 @@ problems:
   - Schrodinger equation
   target: local-asymmetry-sharp
   recorded: '2026-12-21 15:36 PT'
-  recorded_commit: '89e7b929'
+  recorded_commit: '2a9abd79'
 - id: N082
   slug: can-the-quasiconformal-map-in-f-u-h-be-chosen-bi
   title: Can the quasiconformal map in $F=\varphi\,(U\circ h)$ be chosen bi-Lipschitz with controlled differential?
@@ -1929,7 +1929,7 @@ problems:
   - Bessel functions
   - doubling exponent
   recorded: '2026-12-21 15:36 PT'
-  recorded_commit: '89e7b929'
+  recorded_commit: '2a9abd79'
 - id: N084
   slug: optimal-lower-bound-for-vol-u-0-in-terms-of-doub
   title: Optimal lower bound for $\operatorname{Vol}\{u>0\}$ in terms of doubling for harmonic functions, $n\ge3$ (and asymmetry of eigenfunctions in dimension $\ge3$)
