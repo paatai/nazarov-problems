@@ -1244,3 +1244,11 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
     So the linear bound holds for analytic-type classes and fails for every admissible class when A(j)/j → ∞.
   - N143: an exact Chebyshev formula for polynomials. N144: product and derivative rules.
   - Committed with AUDIT.md and the blind brief (B1–B10). Hostile audit A (bc-c4c28f54) and blind A (bc-8140629d) launched.
+- 2026-12-21 00:01 PT — Heartbeat.
+  - Running: 10 checks and constructors (the Bang degree audit and blind; the N225, N094 and N052 hostile audits; the N225
+    and N094 blinds; Leja paper audits 3 and 4; the N116 constructor).
+  - N052 blind A: all VALID (recorded in AUDIT.md).
+  - N063 ruled out under the AI-claim rule (`targets/FIFTH_PASS_CANDIDATES.md`).
+  - Sixth-pass planning launched (bc-22e39506, `targets/SIXTH_PASS_CANDIDATES.md`), covering half-disk next steps and the
+    remaining red problems.
+  - PR #2 body updated.
