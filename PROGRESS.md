@@ -1444,3 +1444,7 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   C_m L^{(3m−1)/2} for the ball cutoff. It transplants the verified Kostlan proof and adds a two-point non-degeneracy bound
   that is uniform in L. Monte Carlo (m = 2) suggests the truth is of order L^m. Launched hostile audit A (bc-102882b0) and
   blind A (bc-88530cfb, brief `blind_statements_A.md`, claims T1–T5).
+- 2026-12-21 02:13 PT — **N180 (vii) VERIFIED** (hostile audit B bc-f579f63e: no mathematical error, attribution fix H1; blind B
+  bc-47166326: D1–D5 VALID). Recorded on the N180 sheet as item (vii): for every bounded self-adjoint A and γ < 1, C¹
+  nonlinearities with sup‖D𝒢‖ ≤ γ give x′ ∈ L^p_loc for every p < ∞, and C^{1,α} ones give C¹ solutions. γ = 1 fails, and
+  example (v) is sharp in the Hölder scale. N180 stays half; disks unchanged at 46/43/73/75. Commit 085695dd.

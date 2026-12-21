@@ -14,7 +14,7 @@ Log: PROGRESS.md section "Continuation run"; literature log `catalog/recheck/LOG
 Build PDFs with `TZ=America/Los_Angeles` set: the machine clock is UTC, and LaTeX's \today (the "Status as of" line) would
 otherwise show the next day in the evening. Write all dates and times in Pacific time.
 
-Status at 2026-12-21 01:59 PT:
+Status at 2026-12-21 02:13 PT:
 - Disks: 46 yellow, 43 green, 73 half, 75 red. At the start of the run they were 43, 42, 65, 87.
 - Literature: N044, N079, N177 found solved (preprints, each checked independently in full).
 - Verified this run (hostile audit + blind reconstruction; recorded on the sheets, in problems.yaml and in each AUDIT.md):
@@ -51,6 +51,11 @@ Status at 2026-12-21 01:59 PT:
     exp(−Cm²) ≤ P⁰{M > m} ≤ C exp(−c√m (log m)^{3/2}); the order of decay is open. Upper bound: area-π basins and NSV's
     long-gradient-curve theorem, with the Palm conversion via the Gass–Stecconi second moment. Lower bound: a robust
     perturbed star z^N − R^N with R ≍ √N. Hostile audit A (fixes only) and blind A (G1–G6 VALID) both passed.
+  - N180 (vii), half+ (2026-12-21 02:13 PT; `targets/nonsmooth-decay/constructor_B.md`, recorded_commit 085695dd): for
+    every bounded self-adjoint A, γ < 1 and 𝒢 ∈ C¹ with 𝒢(0) = 0, sup‖D𝒢‖ ≤ γ, bounded weak solutions have x′ ∈ L^p_loc for
+    all p < ∞, and are C¹ if D𝒢 is Hölder on bounded sets (γ = 1 fails). The C¹ example (v) is sharp in the Hölder scale.
+    Hostile audit B (no math error; attribution fix H1: NZ Remark 1.2) and blind B (D1–D5 VALID) both passed. The paper
+    `paper/nonsmooth-decay/` is unchanged; the sheet notes that its remark after Theorem 7 is superseded.
 - In flight:
   - Sixth pass (`targets/SIXTH_PASS_CANDIDATES.md`, launched 2026-12-21 00:31 PT), four constructors:
     - N095(b), the Kostlan lower tail at speed n^{m/2} (bc-a53d650e, `targets/kostlan-lower-tail/`): claim under review,
@@ -62,8 +67,6 @@ Status at 2026-12-21 01:59 PT:
       bc-102882b0 and blind A bc-88530cfb.
   - Ranks 4 and 5 (grade B; told to report a precise obstruction if no new idea), launched 2026-12-21 00:55 PT:
     - N196, the tricosm and hexacosm groups (bc-4d58070e, `targets/fiid-matchings/constructor_D.md`);
-    - N180, the C^{1,α} threshold (bc-778eef81, `targets/nonsmooth-decay/constructor_B.md`): claim under review, hostile
-      audit B bc-f579f63e and blind B bc-47166326.
   - Seventh-pass planning (bc-fe9b5e00, launched 2026-12-21 02:00 PT): writes `targets/SEVENTH_PASS_CANDIDATES.md` (transplants of
     this run's verified proofs, next steps on half sheets, red entries with a new angle; also ranks the N095(b) upper tail).
   - N116 constructor G (bc-6be64b4e, `targets/barker-larman-planar/constructor_G.md`), launched 2026-12-21 00:55 PT, on the hypothesis
