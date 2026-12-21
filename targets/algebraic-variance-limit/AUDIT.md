@@ -35,4 +35,43 @@ bullet, a "What remains" replacement, bibitems LP19 and AL21); the attack list i
 - hostile audit A: bc-a58f5bea;
 - blind reconstruction A (level 1, brief `blind_statements_A.md`, claims P1–P6): bc-a7fa2ee4.
 
-**Open:** hostile audit A (bc-a58f5bea); blind A (bc-a7fa2ee4).
+## Hostile audit A (bc-a58f5bea; final 2026-12-21 10:48 PT)
+`audit_hostile_A.md` (md5 292a4b9a…, 410 lines); code in `code_audit_A/` (`torus_mc.py`, `analyze.py`, `hires_check.py`, `run_all.sh`,
+`run_hires.sh`). `constructor_A.md` unchanged during the audit (md5 d34579c4… at start and end).
+
+**Verdict: VALID WITH FIXES** (F1–F4, all minor; no proof changes). All fifteen claims C1–C15 hold as stated: Theorem C and Cor.
+C.1–C.3 (Kostlan on ℝP^m, every m ≥ 2, every n, even n included for m ≥ 3) and Theorem V_X(a), (b), (d), along all d. Every import
+from [KVL], [AV] and [KV] was checked, and every external input in its source with version numbering (Let19 v5, DLM06 arXiv v2, MM15,
+McA26 v2, BMM24 v2, BMM25 v2, Sev23 v2, LP19 v2, AL21 v3; MM07 only through Letendre's proof of his Thm 3.5).
+
+**Required fixes:**
+- F1: the summary bullet (b) (line 16) states |Ω_d − N_d| ≤ b_1(ℝX; ℤ/2), which is false (the quadric with ℝX = 𝕊^m: Ω = N + 1,
+  b_1 = 0). Replace it by [AV] Cor. D, Ω_d − N_d ∈ [b_0(ℝX) − β, b_0(ℝX)] with β = b_1(ℝX; ℤ/2); §10.1 already uses this form.
+- F2: the reduction to connected X (Setting, line 50) is false as justified when c_X exchanges two components; replace it by the
+  decomposition into c_X-invariant parts (an exchanged pair has no real points and contributes 0). The conclusion is unaffected.
+- F3: checked bibliographic data for [LP19], [AL21], [Dal15]; delete the §11 sentence "Theorem numbers are as reported by our search,
+  not re-read here" (the theorem numbers are correct).
+- F4: the sheet text of constructor §13 is replaced by audit §6 (new item (N) after (6); edits to the top summary, the remark after
+  (5), item (6), the (6) novelty sentence and "What remains"; a proof-in-brief bullet; a novelty and credit bullet, which also cites
+  [NS16] for the known limit of d^{−m/2} E N_d; the audit-record line; checked bibitems). Sheet line numbers and quoted texts were
+  checked against `problem.tex`.
+Optional remarks R1–R5 (normalisation of ε in (I4), how [MM07] and [DLM06] were checked, the reason for ρ_g(p, exp_p z) = |z|, the
+torus analogue N^conn ≡ 0 for odd d, two sharper literature statements).
+
+**Literature (audit §4): NEW AS FAR AS WE CAN TELL**, for m ≥ 2. No variance limit for component counts, nodal domains or Betti
+numbers was found on a real projective manifold (none on any compact manifold), nor the even-degree Kostlan case for m ≥ 3, the
+double-cover count, or the bounds for N_self and N^conn. Checked: the 2026 monograph of Armentano–Azaïs–Dalmao–De Castro–Delmas–León–
+Mordecki (Ch. 8 preview and its 70-item reference list; the body of §8.7 is paywalled and was not read); Estrade–Fournier (LNM 2365,
+2025; preprint read in full; component counts set aside as non-local); Ancona's habilitation (Feb. 2025; even the limit of E b_i is
+posed as open, Q7); Gayet's notes (2024) and Lerario's survey (volumes and root counts only); about 1,000 arXiv entries, the
+citation graphs of BMM24, BMM25, McA26, LP19, NS20, AL21 and Let19, and web searches. Credit: the method is N094's (items (5) and
+(6), the N096 identity, the [KVL] localisation with the transfer of Severo's theorem); McAuley [McA26, §2.5] anticipated manifold
+limit theorems without proof; the m = 1 analogues are Dalmao 2015, Letendre–Puchol Thms 1.6 and 1.8, Ancona–Letendre Thm 1.9.
+
+**Numerics (evidence only):** ℂP^1 × ℂP^1 with O(1,1) and O(1,2), d = 40–161, 3000 samples each: Var N/d = 0.139–0.151 (prediction
+π²σ²_BF ∈ [0.143, 0.158]) and 0.204–0.214 (prediction √2π²σ²_BF ∈ [0.202, 0.223]); ratio 1.43 ± 0.05 against √2 (1 and 2 rejected);
+Var Ñ/Var N = 3.93–4.00 against 4; Var N^conn = O(1) for even d and exactly 0 for odd d. Negative controls: the naive "area × σ²"
+rule on the four-fold cover is off by a factor of about 4; doubling the grid on the same seeds changes Var N by less than 1%. Not run:
+an 𝕊^3 Kostlan test of Cor. C.1.
+
+**Open:** blind A (bc-a7fa2ee4).
