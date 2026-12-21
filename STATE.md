@@ -1,7 +1,9 @@
 # STATE (resume point for a follow-up run)
 
 ## CONTINUATION RUN (24 hours from Sun 2026-12-20 ~19:05 PT) - current section
-Branch of pull request #2 (https://github.com/paatai/nazarov-problems/pull/2; into main, not merged). Repository root on this machine:
+Pull request #2 (https://github.com/paatai/nazarov-problems/pull/2, branch `cursor/nazarov-hunt-continuation-6ceb`) was merged into
+main by the owner at 2026-12-21 11:20 PT (merge commit cd409d70). Later work is on the branch `cursor/nazarov-hunt-final-6ceb`
+(created 11:20 PT from that merge commit; follow-up pull request into main, not merged). Repository root on this machine:
 `/agent/repos/nazarov-problems`. Commit with `/home/ubuntu/bin/nzcommit "msg" [nopush]` (author and committer Paata Ivanishvili
 <ivanishvili.paata@gmail.com>; hooks dir `/home/ubuntu/nz-hooks` = secret scanners only, so no trailer; `/home/ubuntu/bin/nzsanitize.py`
 refuses staged text with a company e-mail). If the machine is new, recreate both from the description in PROGRESS.md (continuation run).
@@ -14,7 +16,7 @@ Log: PROGRESS.md section "Continuation run"; literature log `catalog/recheck/LOG
 Build PDFs with `TZ=America/Los_Angeles` set: the machine clock is UTC, and LaTeX's \today (the "Status as of" line) would
 otherwise show the next day in the evening. Write all dates and times in Pacific time.
 
-Status at 2026-12-21 11:11 PT:
+Status at 2026-12-21 11:20 PT:
 - Disks: 46 yellow, 43 green, 74 half, 74 red. At the start of the run they were 43, 42, 65, 87.
 - Literature: N044, N079, N177 found solved (preprints, each checked independently in full).
 - Verified this run (hostile audit + blind reconstruction; recorded on the sheets, in problems.yaml and in each AUDIT.md):
