@@ -529,3 +529,65 @@ D̄ is uniformly perfect and regular, and CKL_sep fails on it. K_∞ shows that 
 - Hauke (PDF and text; the passage on ρ_H ≈ 1.13 and Theorem 2(ii)).
 - Białas-Cież–Calvi, *Pseudo Leja sequences* (full text).
 - arXiv listing results for "Leja", "Leja points/sequences" and "Sudler".
+
+---
+
+## Confirmation of version 2
+
+STATUS: 2026-12-20 23:00 PT.
+- Checked: `constructor_B.md` at commit 9eee1bda (md5 92caeecc230176fd89818759dbd8aafb, 233 lines; the working copy is identical).
+- Diffed against e0131aab (md5 0f43b510441ad15bb08b0bd9142a4b83, the version audited above).
+- The commit changes only `constructor_B.md`, in 13 hunks. Every hunk maps to one of F1–F11 or to the new STATUS line.
+
+**Verdict: version 2 CONFIRMED.**
+- F1–F4 are applied correctly.
+- Every other change is one of F5–F11. No other mathematical statement changed.
+- Version 2 introduces two small wording slips, (s1) and (s2) below, each fixable in one line. Neither affects a claim.
+- The new unconditional O(L²) upper bound is VALID.
+
+**Mandatory fixes.**
+- **F1 applied.**
+  - "(P) holds on D̄", "strictly stronger" and "not conversely" are gone from lines 28, 41, 184–188 and 233 (checked by grep).
+  - "Constructor A's Theorem C" is now "the paper's Theorem C".
+  - C-B6(3) is items (i)–(iv) of §5.5 above, plus the similarity argument that refuting the converse of `prop:ckl-P` on D̄ amounts to a positive answer to `q:main`.
+  - §9 states Theorem C for τ = 1, with constants depending on the start.
+- **F2 applied.**
+  - Line 150 credits z(F'_m−1) = ⌊m/2⌋ to the proof of `prop:unbounded`.
+  - Line 151 uses ⌊m/2⌋ − m/4 − 1 ≥ m/4 − 3/2.
+  - Line 71 credits only subadditivity to `lem:zeck`.
+- **F3 applied** (line 167).
+  - ρ_H ≈ 1.13 is now described as extracted by `rem:H` from a computer-assisted argument, not re-verified.
+  - The table is now "an illustration, for L ≤ 9, of the bound of Lemma C-B4", no longer a certified proof.
+- **F4 applied** (lines 56–60). T_q is characterised correctly (t(j) > j, non-decreasing, and t(j) = t(j+1) unless t(j) = j+1), and (1) is a minimum over T_q.
+
+**Recommended and optional fixes.** All are applied except one item of F10.
+- F5: straddling blocks (line 131).
+- F6: both options. Line 25 now says "at least", and a matching upper bound is added (Remark, line 165).
+- F7: lines 28 and 182, including the remark that the localization principle is false in the plane under (H).
+- F8: C-B5′ with K_∞. I re-checked uniform perfectness with γ = 1/3.
+- F9: ledger and §6.
+- F10:
+  - Applied: 2.28301, m_i ≥ 2, the gap sequence 0.64 → 1.84, and the §9 wording.
+  - **Not applied:** the false printed claim "≥ 4/alpha = 6.47" in `code_B/separation.py` (line 48). The commit does not touch `code_B/`. This is cosmetic.
+- F11: §7 heuristic label.
+
+**Two slips new in version 2 (one-line fixes, recommended).**
+- (s1) Line 182, C-B6(1), misdescribes the reductions. It says "(R1) … via the equilibrium/Green estimates, (R2) the reduction of I_1 to a Key Lemma …".
+  - In `NOTE.md` and main.tex, (R1) is the algebraic bound |L_{k,n}(x)| ≤ I_τ(x_k,…,x_{n−1},x) of `lem:R1`, with no Green function.
+  - (R2) is the separation |x_i − x_j| ≥ τδe^{−nG(δ)} of `lem:R2`.
+  - Replace the two glosses by these statements. The conclusion of C-B6(1) is unaffected.
+- (s2) Line 60 says that minimising (1) over all non-decreasing t "gives a strictly smaller quantity (e.g. q=3, t=(2,3,3)∉T_q)".
+  - It should say "can give", and it should name a configuration.
+  - For y = (0, 10, 1, 10.5), t = (2,3,3) gives 4.75/105, against min over T_q = 47.5/105 = I_1.
+
+**The O(L²) upper bound (Remark, lines 165–166): VALID.**
+- The strategy is a legal switching sequence. In ring i, the switching points sit at offsets 0 = o_0 < … < o_z = N_i − 1, whose gaps are the Zeckendorf parts of N_i − 1. These parts are Fibonacci numbers, and there are z(F'_{m_i} − 1) = ⌊m_i/2⌋ of them.
+- After the radius 3^i is divided out, a block of length ℓ contributes the Sudler product P_ℓ(α), because the golden points are translation-invariant along the ring.
+- P_{F_n}(α) converges to 2.407… [Verschueren–Mestel, *Growth of the Sudler product of sines at the golden rotation number*, J. Math. Anal. Appl. 433 (2016) 200–226, arXiv:1411.2252, Theorem 3.1]. So C_0 := sup_k P_{F'_k}(α) < ∞. Numerically, C_0 = P_2(α) = 2.5183 and the limit is 2.40711.
+- The last point of ring i escapes to the first point of ring i+1 (or to y_q) at a factor ≤ (3^{i+1} + 3^i)/3^i = 4. The j = 0 factor is ≤ 1.
+- Hence log I_1 ≤ Σ_{i≤L} (⌊m_i/2⌋ log C_0 + log 4) = O(L²), unconditionally. Together with Lemma C-B4, log I_1 = Θ(L²) under (H).
+- Numerics: `code_hostile_B/v2_upper_bound_check.py`, output in `.txt`, runs in under 1 s.
+  - For L ≤ 8: exact log I_1 ≤ log R(strategy) ≤ bound. At L = 8 these are 29.71 ≤ 33.52 ≤ 45.26.
+  - z(N_i − 1) = ⌊m_i/2⌋ holds in every ring.
+  - The exact values agree with the table of version 2.
+- Cosmetic: the citation should get a reference entry with the authors in the published order (Verschueren, Mestel), as above.

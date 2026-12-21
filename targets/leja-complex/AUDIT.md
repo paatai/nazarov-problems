@@ -117,6 +117,17 @@ The coordinator checked Lemmas 2.1, 2.2 and 2.4(c) line by line and found no gap
 - New and unaudited: an unconditional O(L²) upper bound for the golden rings (via Mestel–Verschueren). It is a side remark
   about the conditional construction and will not be recorded on the sheet.
 - The auditor's confirmation of F1–F4 is requested after hostile audit C.
+- **CONFIRMED (23:02 PT)** by the auditor (`audit_hostile_B.md`, section "Confirmation of version 2";
+  check `code_hostile_B/v2_upper_bound_check.py`):
+  - F1–F4 are applied correctly, and F5–F11 are applied.
+  - The O(L²) upper bound is VALID: Zeckendorf blocks, the Sudler products of Fibonacci length bounded by Verschueren–Mestel
+    (J. Math. Anal. Appl. 433 (2016)), and a factor of at most 4 per ring escape. So log I₁ = Θ(L²) under (H).
+  - Residual one-line points, none blocking:
+    - line 182 misdescribes the reductions (R1)/(R2);
+    - line 60 should read "can give", with an example;
+    - a stale print in `code_B/separation.py`;
+    - a missing reference entry.
+  - None of these affects the sheet. The side remark is not recorded.
 
 ## Blind reconstruction B2 of the unconditional claims (2026-12-20 22:51 PT)
 Fresh blind reconstructor, statements-only brief `blind_statements_B2.md`: `blind_reconstruction_B2.md` (md5 34c11ca6…, 345 lines).
