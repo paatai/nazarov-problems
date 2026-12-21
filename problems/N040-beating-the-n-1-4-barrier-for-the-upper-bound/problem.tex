@@ -56,6 +56,7 @@ Prove that there are $p>1/4$ and $C<\infty$ such that $\operatorname{Fav}(\mathc
 \item \emph{Claimed solution (why UNCLEAR).} A public code repository by Yongxi Lin (September 2026) \cite{Lin26} contains a Lean~4/Mathlib proof of
 \[\exists\,C>0\ \ \forall n\ge1:\quad \operatorname{Fav}(\mathcal K_n)\le C\,n^{-156307/625000},\qquad \tfrac{156307}{625000}=0.2500912,\]
 (theorem \texttt{favard\_le\_rpow\_beyond\_quarter}). According to its README, the informal manuscripts were written with an AI tool and the Lean proof was produced by AI agents. In the openness check (2026-12-06) the Lean definitions of $\mathcal C_n$, $\mathcal K_n$, the projection and $\operatorname{Fav}$ were found to match the definitions above exactly; the project was rebuilt locally (Lean and Mathlib v4.35.0-rc2), and the main theorem depends only on the standard axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}, with no \texttt{sorry} outside the challenge file. The gain over $1/4$ is only $9.1\cdot10^{-5}$. Following the project's policy, a claim supported only by a machine-generated formalization without a refereed human-readable proof is not counted as a solution; hence the status UNCLEAR.
+\item \emph{A second claim} (literature re-check of 21~December 2026). Y.~Peng, H.~Tang, Z.~Zheng \cite{PTZ26} (Hexagon preprint, December 2026; AI-assisted, unrefereed; see N038) claim $\operatorname{Fav}(\mathcal K_n)\le B\,\frac{\log n}{n}$, which would give the decay $n^{-p}$ for every $p<1$. It is not counted as a solution either, for the same reason.
 \item \emph{Most recent confirmation of openness:} not applicable (claimed solved). For context, Dabrowski's survey \cite{Dab26} (October 2026) cites Marshall's $n^{-(1/5-\varepsilon)}$ as the latest upper bound.
 \end{itemize}
 
@@ -67,6 +68,7 @@ No progress yet.
 \bibitem{BV10} M.~Bateman, A.~Volberg, \emph{An estimate from below for the Buffon needle probability of the four-corner Cantor set}, Math.\ Res.\ Lett.\ \textbf{17} (2010), no.~5, 959--967. DOI~10.4310/MRL.2010.v17.n5.a12.
 \bibitem{Mar25} C.~Marshall, \emph{Improved power laws for the Favard length problem in all dimensions}, arXiv:2509.02882 (v1 September 2025, v2 August 2026), unrefereed.
 \bibitem{Lin26} Y.~Lin, Lean~4/Mathlib formalization of $\operatorname{Fav}(\mathcal K_n)\le Cn^{-156307/625000}$ (theorem \texttt{favard\_le\_rpow\_beyond\_quarter}), public code repository, September 2026, unrefereed.
+\bibitem{PTZ26} Y.~Peng, H.~Tang, Z.~Zheng, \emph{The exact asymptotic for the Favard length of the four-corner Cantor set}, Hexagon preprint 2612.01998v2 (14 December 2026), \url{https://hexagonmath.org/2612.01998v2}; AI-assisted, unrefereed.
 \bibitem{Dab26} D.~Dabrowski, \emph{Survey on Favard length and rectifiability}, arXiv:2610.35502 (October 2026).
 \end{thebibliography}
 \end{document}

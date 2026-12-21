@@ -5,7 +5,7 @@ OpenAlex full-text search, arXiv search, web search, MathOverflow, surveys) up t
 SOLVED (with citation), PARTIALLY SOLVED (what remains), STILL OPEN (searches done + most recent confirmation), UNCLEAR.
 Compiled by `scripts/build_open_status.py` from `catalog/openness/*.md`.
 
-Counts: STILL OPEN: 121, PARTIALLY SOLVED: 47, UNCLEAR: 40, SOLVED: 48 (total 256).
+Counts: STILL OPEN: 120, PARTIALLY SOLVED: 47, UNCLEAR: 41, SOLVED: 48 (total 256).
 
 The column "Our progress" is not a literature verdict: it lists our verified attacks (hostile audit and blind reconstruction,
 recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 114 catalogued problems have one. Details are in the problem sheets.
@@ -61,7 +61,6 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 114 catalogu
 | P046-Q2 | / P071-Q1: Finite-time blow-up for inviscid SQG from smooth data | STILL OPEN | — |
 | P046-Q4 | Continuity at $t=0$ in $H^r$, $0<r<\frac12$, for the critical fractal Burgers equation | STILL OPEN | N171: answered |
 | P051-Q2 | a transport proof of the sharp dilation inequalities | STILL OPEN | N105: partial |
-| P052-Q1 | Exact rate of decay of \(\mathrm{Fav}(\mathcal K_n)\) | STILL OPEN | — |
 | P053-Q1 | / P083-Q1 / P097-Q1 / P104-Q2 / P108-Q1 / P110-Q2 / P111-Q1: Mateu–Prat–Verdera conjecture for non-integer \(s\) | STILL OPEN | — |
 | P054-Q1 | Uniformly bounded orthonormal basis of span{e^{iξ_j x}} after a bounded change of density | STILL OPEN | N187: partial |
 | P057-Q1 | Structure of the Bernstein extremal entire function (Conjecture 7.1) | STILL OPEN | — |
@@ -201,6 +200,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 114 catalogu
 | P038-Q1 | Common approach to BM1 (positive majorants) and BM2 (majorants vanishing on Λ) | UNCLEAR | — |
 | P048-Q1 | Erdős–Herzog–Piranian lemniscate conjecture | UNCLEAR | — |
 | P051-Q1 | deriving the sharp dimensional dilation inequality from the dimension-free one | UNCLEAR | N104: partial |
+| P052-Q1 | Exact rate of decay of \(\mathrm{Fav}(\mathcal K_n)\) | UNCLEAR | — |
 | P052-Q3 | Beating the \(n^{-1/4}\) barrier for the upper bound | UNCLEAR | — |
 | P055-Q1 | symmetric Mahler conjecture | UNCLEAR | — |
 | P061-Q2 | Invariant random χ-colourings of Cayley graphs (Lyons–Schramm) | UNCLEAR | — |
@@ -2351,14 +2351,15 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 114 catalogu
 
 ### P052-Q1: Exact rate of decay of \(\mathrm{Fav}(\mathcal K_n)\)
 - Statement: determine \(\phi(n)\) with \(\mathrm{Fav}(\mathcal K_n)\asymp\phi(n)\) for the four-corner Cantor approximants \(\mathcal K_n=\mathcal C_n\times\mathcal C_n\).
-- Status: STILL OPEN.
+- Status: UNCLEAR (re-check of 2026-12-21; was STILL OPEN).
 - Evidence:
   - Lower bound: \(\mathrm{Fav}(\mathcal K_n)\gtrsim\log n/n\), Bateman–Volberg, Math. Res. Lett. 17 (2010) 959–967, doi 10.4310/MRL.2010.v17.n5.a12.
   - Refereed upper bound: \(C_\delta n^{-1/6+\delta}\), Nazarov–Peres–Volberg, St. Petersburg Math. J. 22 (2011), arXiv:0801.2942.
   - Unrefereed upper bounds:
     - Marshall, arXiv:2509.02882 (latest version, 2026): \(N^{-1/5+u}\) for every \(u>0\). An earlier version claimed \(1/4\), now withdrawn. The author writes: "Anything beyond this \(1/5\) barrier would require either a significant reworking of the combinatorial arguments … or else another perspective".
     - Lean-verified \(Cn^{-156307/625000}=Cn^{-0.2500912}\) (see P052-Q3).
-- Most recent confirmation of openness:
+  - Claimed solution (why UNCLEAR): Y. Peng, H. Tang, Z. Zheng, "The exact asymptotic for the Favard length of the four-corner Cantor set", Hexagon preprint 2612.01998v2 (Dec 14, 2026), https://hexagonmath.org/2612.01998v2, Theorem 1.1: \(\mathrm{Fav}(\mathcal K_n)\sim\mathcal C\log n/n\) and \(c\log n/n\le\mathrm{Fav}(\mathcal K_n)\le B\log n/n\). The record declares a mix of human-written and AI-generated text (AI tools used for derivations, certificates and a Lean 4 formalization whose clean build is not yet verified); unrefereed, not independently checked. Not counted as solved under the policy for AI-assisted claims.
+- Most recent confirmation of openness (before the Dec 2026 claim):
   - Dąbrowski, "Survey on Favard length and rectifiability", arXiv:2610.35502 (Oct 2026): "What is the rate of decay of \(\mathrm{Fav}(K_n)\)? … improved in a very recent preprint of Marshall to \(\mathrm{Fav}(K_n)\lesssim_\varepsilon n^{-(1/5-\varepsilon)}\)". On \(\log n/n\): "currently this is the best lower bound for \(\mathrm{Fav}(K_n)\)".
   - Łaba–McDonald–Taylor, arXiv:2607.28793 (July 2026), also treat the rate as open.
 - Best known results now: \(c\log n/n\le\mathrm{Fav}(\mathcal K_n)\le Cn^{-0.2500912}\). The upper bound is Lean-verified and unrefereed; the best refereed exponent is \(1/6-\delta\).
@@ -2386,6 +2387,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 114 catalogu
     - `#print axioms Favard.favard_le_rpow_beyond_quarter` lists only `[propext, Classical.choice, Quot.sound]`.
     - There is no `sorry`, `axiom` or `native_decide` outside the challenge file, and `comparator.json` permits only those three axioms.
 - Caveat: the gain over \(1/4\) is \(9.1\cdot10^{-5}\). Marshall's arXiv paper withdrew its \(1/4\) claim and now claims only \(1/5\).
+- Second claim (re-check of 2026-12-21): the AI-assisted unrefereed Hexagon preprint 2612.01998v2 (Peng–Tang–Zheng, Dec 2026; see P052-Q1) claims \(\mathrm{Fav}(\mathcal K_n)\le B\log n/n\), i.e. every exponent \(p<1\); not counted as solved.
 - Most recent confirmation of openness: n/a.
 - Best known results now: exponent \(0.2500912\) (Lean-verified).
 - Searches done: WebSearch and a public code repository for Favard length Lean formalizations past 1/4; local Lean build; 2026-12-06.

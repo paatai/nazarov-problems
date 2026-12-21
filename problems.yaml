@@ -853,10 +853,14 @@ problems:
   source: Nazarov–Peres–Volberg, The power law for the Buffon needle probability of the four-corner Cantor set, St. Petersburg Mathematical Journal 22, no. 1, 61-72 (2011), arXiv:0801.2942
   source_short: Nazarov–Peres–Volberg
   year: 2008
-  literature_status: STILL OPEN
+  literature_status: UNCLEAR
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/B_riesz.md
+  status_refs:
+  - label: Y. Peng, H. Tang, Z. Zheng, unrefereed AI-assisted 2026 preprint (Hexagon 2612.01998v2); claims Fav(K_n) ~ C log n/n
+    url: https://hexagonmath.org/2612.01998v2
+    locator: Thm 1.1
 - id: N039
   slug: does-fav-k-n-decay-like-n-1
   title: Does \(\mathrm{Fav}(\mathcal K_n)\) decay like \(n^{-1}\)?
@@ -892,6 +896,9 @@ problems:
   - label: C. Marshall, arXiv preprint (2025, rev. 2026); exponent 1/5 (v1's 1/4 claim withdrawn)
     url: https://arxiv.org/abs/2509.02882
     locator: Thm 1.2 (v2)
+  - label: Y. Peng, H. Tang, Z. Zheng, unrefereed AI-assisted 2026 preprint (Hexagon 2612.01998v2); claims Fav(K_n) <= B log n/n, i.e. every exponent p < 1
+    url: https://hexagonmath.org/2612.01998v2
+    locator: Thm 1.1
 - id: N041
   slug: mateu-prat-verdera-conjecture-for-non-integer-s
   title: Mateu–Prat–Verdera conjecture for non-integer \(s\)
