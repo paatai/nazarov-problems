@@ -1503,3 +1503,9 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   big-bump lemma (deterministic accounting inequality + first-moment Kac–Rice terms). Hostile audit A (bc-bcece81a) and blind
   reconstruction A, level 1 (bc-e62fdc82), launched. Rank 3 (BMM25 Question 1, positivity of the volume-order variance for
   q*W without ∫q > 0) launched: bc-a860b72b, `targets/whitenoise-variance-lower/`, due 10:00 PT.
+- 2026-12-21 03:38 PT — N196 constructor D (tricosm and hexacosm) done: Theorem A gives Borel (hence FIID) perfect matchings for
+  S = {t^{±1}, e₁^{±1}} in both groups, the smallest open examples on the sheet, via the asymptotic separation index (CJMST) and
+  a new column-pairing switching lemma; further families B, B″, C′, D‴ (every S ∋ t^{±2}) and F (automorphisms); the rest
+  reduced to one missing lemma (O2). Hostile audit D (bc-58f728db) and blind reconstruction D, level 1 (bc-10b05b70), launched.
+- 2026-12-21 03:38 PT — nonsmooth-decay paper revision 2.1 done and committed (22ebdbca; 25 pp.): the three required fixes of paper audits 3
+  and 4 plus optional wording and citation items. Confirmation requested from both paper auditors.

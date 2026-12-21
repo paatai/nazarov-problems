@@ -198,3 +198,35 @@ enum_independent.py, check_E4.py). Blind reconstruction C: recorded above. The t
 - `problems.yaml` (our_status, short_title, keywords);
 - README;
 - OPEN_STATUS.
+
+## Constructor D (tricosm and hexacosm; 2026-12-21 03:27 PT)
+`constructor_D.md` (md5 0cbd27ec…, 886 lines, version 03:27 PT) and `code_D/`, by bc-4d58070e (sixth pass, rank 4).
+STATUS: PROVED for the main target, PARTIAL for all generating sets. "Borel(S)" below means that every free Borel action of Γ
+has a Borel perfect matching of its Schreier graph, which implies an FIID perfect matching of Cay(Γ,S).
+
+**Claims** (Γ = Z² ⋊_ρ Z, ρ of order 3 (tricosm) or 6 (hexacosm)):
+- Theorem A: Borel({t^{±1}, e₁^{±1}}) for both groups, the smallest open examples on the sheet. Ingredients: import I1 (CJMST
+  Theorem 1.3 = 6.4 with Theorem 4.8(a): Borel asymptotic separation index ≤ 1) and a new switching Lemma T (columns are
+  paired before regions are chosen, and paired columns switch phase together, so holes come in matched pairs).
+- Theorem B (an odd element and a translation in S) and Theorem B″ (a ∈ S with t-exponent ±1 and an even b ∉ ⟨a⟩): Borel(S).
+- Corollaries C, C′ (FIID only): the odd elements of S generate a finite-index subgroup (BKS Theorem 1.4 and coset induction).
+- Lemma 6.1: the sets left by B, B″, C′ are exactly those with no translation, every odd element of |t-exponent| ≥ 3, and
+  ⟨S_odd⟩ of infinite index. Lemma 6.2, Proposition 6.3 (within a stated model), Lemma 6.4: obstructions for two phases.
+- Lemma T* (several rung phases, transition systems, bridge columns); Theorems D, D′, D″ and Corollary D‴: Borel(S) for every S
+  containing t^{±2}, both groups (D: tricosm S = {(e₁t³)^{±1}, (t²)^{±1}}, the smallest example of Lemma 6.1).
+- Lemma F0 and Corollary F: automorphisms ψ_u (Z² fixed, t ↦ (u,1)) transfer Borel(S). Tricosm: every S with an element of
+  t-exponent ±2 (det(I+ρ) = 1). Hexacosm: every S with an element (w,2), w ∈ (I+ρ)Z² (index 3); the coset condition cannot be
+  removed by automorphisms.
+- Open (missing lemma O2): transition systems for the remaining sets, e.g. tricosm {(t³)^{±1}, (t⁴)^{±1}, (e₁t⁴)^{±1}},
+  hexacosm {(t³)^{±1}, (t⁴)^{±1}, (e₁t²)^{±1}}.
+
+**Novelty:** not known as far as the search reaches (Weilacher arXiv:2104.14646: Vizing-type bound, abelian groups, Problem 4
+open and stronger; BKS: bipartite only; all 26 citers of BKS checked).
+
+**Numerics (evidence only):** torus implementations of Lemma T (42 instances) and of Lemma T* with the transition systems of D′
+and D″ (36 and 54 instances, all four cases), local gadget checks, all perfect; every negative control fails.
+
+**Checks launched (2026-12-21 03:38 PT):**
+- hostile audit D (bc-58f728db), writing `audit_hostile_D.md` and `code_hostile_D/`;
+- blind reconstruction D (bc-10b05b70), level 1, from `blind_statements_D.md` (claims W1–W8), writing
+  `blind_reconstruction_D.md` and `code_blind_D/`.
