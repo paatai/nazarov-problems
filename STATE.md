@@ -16,7 +16,7 @@ Log: PROGRESS.md section "Continuation run"; literature log `catalog/recheck/LOG
 Build PDFs with `TZ=America/Los_Angeles` set: the machine clock is UTC, and LaTeX's \today (the "Status as of" line) would
 otherwise show the next day in the evening. Write all dates and times in Pacific time.
 
-Status at 2026-12-21 11:20 PT:
+Status at 2026-12-21 11:30 PT:
 - Disks: 46 yellow, 43 green, 74 half, 74 red. At the start of the run they were 43, 42, 65, 87.
 - Literature: N044, N079, N177 found solved (preprints, each checked independently in full).
 - Verified this run (hostile audit + blind reconstruction; recorded on the sheets, in problems.yaml and in each AUDIT.md):
@@ -378,6 +378,9 @@ Status at 2026-12-21 11:20 PT:
         every closed manifold (truncation N_K = min(N, K); local Weyl law only), (V3) T^{(3m−1)/2} on round S^m and flat T^m (constant V;
         Szegő, Yudin). Euclidean (V1) known (BMM25 Thm 4); rest new as far as we can tell. Hostile audit A bc-52b8030f and blind A
         (level 1, claims P1–P6) bc-6f47321a launched 11:01 PT, due about 12:45 PT.
+        Hostile audit A DONE 11:24 PT (md5 8b13927c…, 426 lines): VALID WITH FIXES (F1 placement after item (8), F2 header, F3 Lebesgue
+        constants classical, F4 neutral What remains); R3: T^{(3m−1)/2} on every closed manifold by the classical Lebesgue-constant
+        bound, recommended as a follow-up target. Waiting for blind A.
   - Eleventh pass: planner (bc-b9c7a872) DONE 09:31 PT, `targets/ELEVENTH_PASS_CANDIDATES.md` (md5 961061fe…, 375 lines): three
     candidates, all transplants or short arguments on half sheets; nothing outside the nodal block reached grade A (best reserve:
     the N180 Dini threshold, grade B). Constructors launched 09:36 PT (same VM):

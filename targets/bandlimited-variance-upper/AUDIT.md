@@ -46,4 +46,42 @@ of order T^m is known ...", proof in brief, credit, a new "What remains" bullet,
 **Launched 11:01 PT:** hostile audit A (bc-52b8030f) → `audit_hostile_A.md`, `code_audit_A/`; blind reconstruction A, level 1
 (bc-6f47321a), brief `blind_statements_A.md` (claims P1–P6) → `blind_reconstruction_A.md`, `code_blind_A/`. Both due about 12:45 PT.
 
-**Open:** hostile audit A (bc-52b8030f); blind A (bc-6f47321a).
+## Hostile audit A (bc-52b8030f; final 2026-12-21 11:24 PT)
+`audit_hostile_A.md` (md5 8b13927c…, 426 lines); code in `code_audit_A/` (`l1_band_kernels.py`, `jacobi_bounds.py`, `mc_var_s2.py`,
+with outputs). `constructor_A.md` unchanged during the audit (md5 86deabbe… at start and end).
+
+**Verdict: VALID WITH FIXES** (F1–F4, all in the proposed sheet text; no proof changes). C1–C8 hold as stated, checked line by line:
+the discriminant structure and the area formula; the jump bound |J| ≤ 1 on a general closed manifold (every step local or
+topological, any Morse index); full two-point rank (third-order jets near the diagonal, uniformly in the base point and the frame;
+[BV] (H4) far away, with the quantifiers in the right order); the truncation N_K = min(N, K) (only N < ∞ a.s. and the K-uniform
+bound are needed, R1); (V1) and (V2) uniformly in T and the base point under both α = 0 conventions; (V3) on round 𝕊^m (both band
+ends, every α < 1, constant V) and on flat 𝕋^m (real radii; Yudin's argument never uses integrality). The constructor's numerics
+reproduce identically.
+
+**Required fixes:**
+- F1: placement. The sheet gained item (8) at 11:10 PT; the new item goes after item (8) with its own lead-in, the last sentence of
+  the paragraph after (7) ("No upper bound of order T^m is known ...") is deleted, and the bullets and the audit-record line follow
+  those of (8). Exact LaTeX in audit §7.
+- F2: the header edit of constructor §10(e) refers to a phrase no longer on the sheet; replacement in audit §7(e).
+- F3: credit. The spherical Lebesgue-constant bound is classical (Gronwall 1914 for 𝕊²; Kushpel for compact rank-one symmetric
+  spaces; Colzani–Travaglini 1991 for eigenfunction expansions on compact manifolds); delete it from the list of new ingredients.
+- F4: "What remains" must not present the Lebesgue-constant bound on a general closed manifold as the missing step: by the zbMATH
+  review of Colzani–Travaglini (J. Funct. Anal. 96 (1991)) and a 2008 survey quoting it, it is known (primary source not read; neutral
+  wording in audit §7(f)).
+Optional: R1 (integrability: the appeal to Gass–Stecconi is harmless), R2 (T^m∬|K̃_T| → ∞ for every (M, g, V, α), so (V1) never gives
+T^m), R3 (follow-up, below), R4 (numerics line), R5 (no constant chasing).
+
+**R3 (follow-up):** sup_x ∫|K_T(x, y)| dV(y) ≲ T^{(m−1)/2} on every closed manifold (smoothing with a Fourier transform supported in
+|t| < ε, finite propagation speed, the Hadamard parametrix, and the sharp local Weyl bound for unit spectral windows of Hörmander
+1968), so (V1) gives Var N, Var Ω ≲ T^{(3m−1)/2} on every closed manifold, for every smooth V and α < 1. Recommended as a short
+follow-up target rather than an edit now.
+
+**Literature (audit §5):** the Euclidean (V1) is KNOWN (BMM25 v2, Theorem 4 and the remark after it; the annulus field satisfies
+its Assumption 1). (V1) on closed manifolds, (V2) and T^{(3m−1)/2} on 𝕊^m are NEW AS FAR AS WE CAN TELL: 40 arXiv API queries (558
+results), all citing works of BMM25, NS16, SW, BMR20, NS20 and BMM24 in OpenAlex, web searches. Without a rate, o(T^{2m}) on 𝕊^m, 𝕋^m
+with V = 0 follows from NS16 Theorem 3 and an a.s. bound N ≤ C_m T^m (not stated in print).
+
+**Numerics (evidence only):** independent L¹ norms of band kernels on 𝕊², 𝕊³ give T^{(m+1)/2}∬|K̃_T| bounded for α = 0, 0.5, 0.9 and
+constant V, while the monochromatic negative control grows like T; Monte Carlo on 𝕊² gives Var N/T² ≈ 0.029–0.032 for 8 ≤ T ≤ 96.
+
+**Open:** blind A (bc-6f47321a).

@@ -1,0 +1,18 @@
+Counter check on real harmonics (expected counts in brackets)
+  Y_10^0 (real part): counted 11  [11]
+  Y_11^0 (real part): counted 12  [12]
+  Y_25^0 (real part): counted 26  [26]
+  Y_9^9 (real part): counted 18  [18]
+  Y_20^20 (real part): counted 40  [40]
+Resolution check: same samples counted on grids (8T,16T) and (16T,32T)
+  T=16: mean count base 12.24, doubled 12.22, mean |diff| 0.190, max |diff| 3
+  T=32: mean count base 41.04, doubled 40.88, mean |diff| 0.500, max |diff| 2
+  T=64: mean count base 156.43, doubled 155.95, mean |diff| 1.275, max |diff| 5
+Monte Carlo, alpha = 0, V = 0, l(l+1) <= T^2
+   T  nsamp   E N/T^2     Var N/T^2 (+-se)     Var N/T^2.5   Var N/T^3   secs
+    8   4000    0.0604     0.0315 (+-0.0007)      0.0111     0.00394       2
+   16   4000    0.0443     0.0308 (+-0.0007)      0.0077     0.00192       3
+   32   3000    0.0393     0.0319 (+-0.0009)      0.0056     0.00100       8
+   64   1500    0.0378     0.0287 (+-0.0010)      0.0036     0.00045      16
+   96    800    0.0376     0.0290 (+-0.0015)      0.0030     0.00030      19
+MCDONE
