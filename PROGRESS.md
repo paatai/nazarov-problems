@@ -1273,3 +1273,15 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
     - blind check T1–T3 of F1 (bc-a22b74a9, brief `paper/leja-complex/blind_T1_statements.md`);
     - revision 3 by bc-4e2592b0 applies audit 3 R1–R6 and audit 4 R1.1–R1.5 and R2, merged, without R1.6;
     - R1.6 is added if T1 is VALID; then both auditors confirm.
+- 2026-12-21 00:25 PT — **N094 red → half.**
+  - Blind A (bc-319b9f16) proved K1–K4 VALID independently. It found that the N096 Minkowski near-diagonal step works only
+    for m = 2, and replaced it, like the constructor, with a time-integral lemma.
+  - Together with hostile audit A (VALID WITH FIXES, credit only), the coordinator verdict is VERIFIED.
+  - Records:
+    - the N094 sheet: Var N ≤ C_m n^{m/2} for Kostlan's ensemble on S^m, all m ≥ 2, and the nodal-domain corollary;
+    - credit to Beliaev–McAuley–Muirhead's route and the prior bounds derivable from Diatta–Lerario and Nazarov–Sodin (≈ n^m
+      up to logarithms);
+    - problems.yaml (recorded_commit 4a06fabd), README, OPEN_STATUS and AUDIT.md.
+  - N225 Q2 hostile audit A (bc-5bbd016f): Theorem C′ VALID WITH FIXES (M1, measurability wording only), Corollary V VALID.
+    Blind A running.
+  - Disks: 46 yellow, 42 green, 70 half, 79 red.

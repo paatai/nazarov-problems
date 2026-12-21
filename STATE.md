@@ -15,7 +15,7 @@ Build PDFs with `TZ=America/Los_Angeles` set: the machine clock is UTC, and LaTe
 otherwise show the next day in the evening. Write all dates and times in Pacific time.
 
 Status at 2026-12-20 22:59 PT:
-- Disks: 46 yellow, 42 green, 69 half, 80 red. At the start of the run they were 43, 42, 65, 87.
+- Disks: 46 yellow, 42 green, 70 half, 79 red. At the start of the run they were 43, 42, 65, 87.
 - Literature: N044, N079, N177 found solved (preprints, each checked independently in full).
 - Verified this run (hostile audit + blind reconstruction; recorded on the sheets, in problems.yaml and in each AUDIT.md):
   - N100, red → half: a localization of Tolsa's theorem (`targets/lin-boundary-uniqueness/`).
@@ -32,18 +32,20 @@ Status at 2026-12-20 22:59 PT:
       Lipschitz graphs and two-sided chord-arc and NTA domains;
     - every rotation-invariant reflectionless measure with 0 < s ≤ d−1 is zero.
     Recorded on N051 too (red → half; the case n = d−1 for supports bounding UR domains).
+  - N094, red → half (2026-12-21 00:20 PT; `targets/kostlan-variance/`): Var N ≤ C_m n^{m/2} for Kostlan's ensemble on S^m,
+    all m ≥ 2 (volume order; the upper half of the natural guess), and the same for nodal domains. Credit: the spherical
+    counterpart of BMM25's Euclidean bound; before, only ≈ n^m up to logarithms was derivable (Diatta–Lerario + NS16).
 - In flight:
   - N162 paper revision 2 written (new §8; 20 pp.). Paper audit 3: PASS WITH MINOR REVISIONS (scope wording R1–R6, one
     unproved sentence). Paper audit 4 (bc-1fd6cbe1) running; one revision will apply both. The paper's STATUS is "revision 2, paper audit pending" until both pass.
   - Late confirmations of the constructor v2 files for N162 and N095: both CONFIRMED (N095 credit sentence corrected on the sheet).
   - N196 constructor C VERIFIED (hostile audit C + blind C; fixes F1–F7, F4 = lamplighters need B ≠ 1): all 17 wallpaper
     groups, the (Z/2)²-quotient criterion, the nilpotent dichotomy and odd-coset contraction. Sheet item (4) recorded; stays half.
-  - N094 constructor A claims Var N ≤ C_m n^{m/2} for Kostlan on S^m (volume order; red → half if verified). Hostile audit A:
-    VALID WITH FIXES (credit only: Diatta–Lerario + Nazarov–Sodin give ≈ n^m up to logarithms before this; BMM25
-    counterparts). Blind A (bc-319b9f16) running.
+  - N094 constructor A VERIFIED (hostile audit A: VALID WITH FIXES, credit only; blind A: K1–K4 VALID) → recorded above.
   - N052 constructor A VERIFIED (hostile audit A: no error or gap, fixes F1–F7 editorial; blind A: all VALID) → recorded above.
   - N225 Q2 constructor A claims Var N(R) ≤ C_γ R^{10/3+γ} for the random plane wave (beats R^{7/2}), via ε^{3+γ}
-    concentration: hostile audit A (bc-5bbd016f) and blind A (bc-0443e231) running.
+    concentration: hostile audit A (bc-5bbd016f) VALID WITH FIXES (M1, measurability wording only); blind A (bc-0443e231)
+    running.
   - Bang degree N143–N145 constructor A claims the threshold invariance e ↦ κe (sharp), the dichotomy for N145, an exact
     Chebyshev formula for N143, and product/derivative rules for N144: hostile audit A (bc-c4c28f54) and blind A
     (bc-8140629d) running.
