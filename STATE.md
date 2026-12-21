@@ -308,7 +308,12 @@ Status at 2026-12-21 02:58 PT:
       d ≥ 3 NEW; d = 2 partly covered by BMM22 Thm 2.7 where its level condition is verified (none found for this class). Would be N225
       item (8). Hostile audit A bc-c93f023c and blind A (level 1, claims W1–W6) bc-1f34826a launched 07:40 PT;
     - rank 2, N196 lemma O2: hexacosm (w,2) with w ∉ (I+ρ)Z², then the tricosm set {(e₁t³)^{±1}, (t⁴)^{±1}} (bc-1b38f570,
-      `targets/fiid-o2/`, due 10:30 PT);
+      `targets/fiid-o2/`, due 10:30 PT): constructor A DONE 08:23 PT (md5 32648750…, 1048 lines, 9 scripts), PROVED — (a) Theorem H,
+      Corollaries H1–H3 (hexacosm (w,±2), w ∉ (I+ρ)Z²; with Corollary F every S with t-exponent ±2, both groups); (b) Corollary Z:
+      in both groups EVERY generating set is Borel-matchable ((5)(d) empty), via Theorem K (h(c) = ±2m, 3 ∤ m, ac ≠ ca), K4
+      (t-exponent ±4), B‴/B5 (tricosm; Gallai's lemma), Lemma O.2 + Theorem O + O1 (hexacosm), and Lemma G of blind D (not
+      separately audited before). With (4)(a): every Cayley graph of all ten closed flat 3-manifold groups. Hostile audit A
+      bc-7020f510 and blind A (level 1, claims Q0–Q8, brief `blind_statements_A.md`) bc-31736bd0 launched 08:26 PT;
     - rank 3, N095(b) lower tail at speed d^{m/2} for real algebraic (Kodaira) ensembles (bc-fed0662f, `targets/kodaira-lower-tail/`,
       due 10:30 PT): constructor A DONE 07:32 PT (md5 c51623ec…, 1032 lines), PROVED — Theorem A′ (speed d^{m/2}, every (X, L, h),
       m ≥ 1, volumes in 𝐠 = πg_ω), Corollary A″ (E N_d ~ ν_BF vol d^{m/2}; the requested form), Proposition B (optimal along every

@@ -1841,3 +1841,14 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
     Beliaev–Muirhead–Wigman; and a converse (no bounded spectral density ⇒ no volume speed, conditional on a Kac–Rice bound).
   - Hostile audit and blind reconstruction launched. The deferred tenth-pass candidate (the lower-tail speed R^{2β−m} for
     long-range fields) was launched at the same time, by the scale-dependent form of the criterion.
+- 2026-12-21 08:26 PT — **N196: a claim that settles the tricosm and hexacosm groups, sent to checks.** The constructor for lemma
+  O2 claims that in both groups every finite symmetric generating set is Borel-matchable, so no generating set is left in (5)(d).
+  With item (4)(a), every Cayley graph of each of the ten closed flat 3-manifold groups would then have an FIID perfect matching.
+  - Part (a): for c = (w,2), c³ = t⁶ is central, so the cosets of ⟨c⟩ are helices, and the verified four-phase argument for t²
+    goes through when an odd element does not commute with c. This settles the hexacosm example of (5)(d).
+  - Part (b): switches between adjacent phases, glued along a Borel family of finite regions; routes through the passive columns
+    for elements of t-exponent ±2m with 3 ∤ m (this settles the tricosm example); for the tricosm, a pairing of columns that uses
+    Gallai's lemma on a finite Cayley graph; for the hexacosm, conjugating an odd element to a power of t by a translation.
+  - Hostile audit A and blind reconstruction A (level 1, claims Q0–Q8) launched. Also: the Kostlan variance limit version 2 was
+    confirmed by its auditor (two editorial remarks; version 2.1 requested), the N196 mapping-tori blind passed, and the real
+    algebraic variance file was closed.
