@@ -57,7 +57,9 @@ Status at 2026-12-21 01:59 PT:
       hostile audit A bc-009f636f and blind A bc-6b665fa9;
     - N047, the maximum principle on round spheres for 1 < s < 2 (bc-5bbed882, `targets/riesz-sphere/`): claim under review,
       hostile audit A bc-b4be13c2 and blind A bc-fc189656;
-    - N094 follow-up, the trigonometric ensemble on T^m (bc-644584fa, `targets/trig-variance/`).
+    - N094 follow-up, the trigonometric ensemble on T^m (bc-644584fa, `targets/trig-variance/`): claim under review
+      (Var N ≤ C_m L^m (1 + log L)^m for the NS16 cube cutoff, C_m L^{(3m−1)/2} for the ball cutoff), hostile audit A
+      bc-102882b0 and blind A bc-88530cfb.
   - Ranks 4 and 5 (grade B; told to report a precise obstruction if no new idea), launched 2026-12-21 00:55 PT:
     - N196, the tricosm and hexacosm groups (bc-4d58070e, `targets/fiid-matchings/constructor_D.md`);
     - N180, the C^{1,α} threshold (bc-778eef81, `targets/nonsmooth-decay/constructor_B.md`): claim under review, hostile

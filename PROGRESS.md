@@ -1439,3 +1439,8 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   no non-Lipschitz bounded solutions when 𝒢 ∈ C^{1,α} with sup‖D𝒢‖ < 1, for any bounded self-adjoint A. It flags a
   wording point in the paper's remark after Theorem 7. Recorded in `targets/nonsmooth-decay/AUDIT.md`; awaiting hostile
   audit B (bc-f579f63e).
+- 2026-12-21 02:07 PT — **N094 trigonometric ensemble, constructor A** (bc-644584fa): PROVED claimed, for every m ≥ 2 and L ≥ 1:
+  Var N(f_L) ≤ C_m L^m (1 + L^m ‖K_L‖₁) (Theorem A), hence C_m L^m (1 + log L)^m for the NS16 cube cutoff and
+  C_m L^{(3m−1)/2} for the ball cutoff. It transplants the verified Kostlan proof and adds a two-point non-degeneracy bound
+  that is uniform in L. Monte Carlo (m = 2) suggests the truth is of order L^m. Launched hostile audit A (bc-102882b0) and
+  blind A (bc-88530cfb, brief `blind_statements_A.md`, claims T1–T5).
