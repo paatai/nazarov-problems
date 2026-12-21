@@ -75,4 +75,48 @@ the repository, the blind printed the first 160 characters of every file there; 
 line and a status line about the N094 Kostlan variance target). It opened none of those files and used nothing from them; nothing
 concerns this target.
 
-**Open:** hostile audit A (bc-520cc4d7).
+
+## Hostile audit A (bc-520cc4d7; final 2026-12-21 08:27 PT)
+`audit_hostile_A.md` (md5 74211962…, 588 lines) and `code_audit_A/` (exact Kac–Rice means and a Monte Carlo with a different zero
+counter, with negative controls; a 60-digit sign scan). **VALID WITH FIXES:** no logical gap in Theorem A′ (with its double-cover form),
+Corollary A″, Proposition B, §14.1, §14.2 or Lemma 14.2.
+- F1: Corollary 7.1′(b) bounds Var ∂^α f by 2 for |α| ≤ 3, which is false for large d (the Bargmann–Fock limits are 3 for ∂₁² and 15
+  for ∂₁³); replace 2 by 16 (Corollary 7.3 then reads ≤ 32 + 2C_A). Every use needs only a bound uniform in the point and in d.
+- F2: Ma–Marinescu's curvature hypothesis (0.6) is a strict inequality; it holds for every ε < 2π (take ε = π), not for ε = 2π.
+- F3: the proposed sheet text drops the double-cover form, so "(N) is equivalent to (8)" fails as worded (a lower tail for N_d does not
+  bound the components with connected preimage); the Ñ_d statement goes into the item.
+- F4: the mean is known: NS16 Theorem 3, stated in this generality as a theorem of Nazarov and Sodin in Ancona's habilitation (Theorem
+  1.5.3); for m = 1, Gayet–Welschinger (JEMS 2016, Theorem 1.1).
+- F5: the lower tail also follows, by a shorter proof, from the lower-deviation step of NS09 (written out in audit §7: truncated counts
+  of stable components in cells of size d^(−1/2), reverse Markov, the sub-mean-value inequality for holomorphic sections on complex balls
+  of radius d^(−1/2), Gaussian isoperimetry). So no new probabilistic method is claimed, as for item (13); and "polynomial" deviation
+  bounds should read "faster than every power of d, but not exponential".
+- F6: numerics record: one output file was written by an earlier version of its script, and the d = 64 tail value is a parity artefact
+  (the decay is to be quoted from d = 256 to d = 4096).
+- Literature: the lower tail NEW AS FAR AS WE CAN TELL for every (X, L, h) other than Kostlan's ensemble; Proposition B new outside
+  Kostlan's ensemble. The audit did not read the separate credit check `ns09-lower-tail`.
+
+## Coordinator verdict (2026-12-21 08:31 PT): VERIFIED → N095 sheet item (15) (commit f53436eb)
+**Both checks pass:**
+- Hostile audit: VALID WITH FIXES, no gap in the argument. F1, F2 and F6 concern the constructor file; F3–F5 concern the sheet text and
+  the credit, and are applied in the recorded text.
+- Blind (level 1): L0–L5 VALID with its own proofs, L1 by the NS09 route; L6 VALID as far as a search can tell.
+- The audit (§7) and the blind (§4) each wrote out the NS09 route independently, without reading the credit check `ns09-lower-tail`;
+  their conclusions agree with it.
+
+**Records:** N095 sheet item (15) from audit §9 (the item, the proof in brief, the credit, the addition to "Still open", the audit
+record and seven bibliography entries), with two additions: a sentence in the proof in brief on the blind's independent proof, and a
+clause in the "Answer" at the head of "Our progress" (the same lower tail at the optimal speed d^(m/2) for the random real sections of
+L^d over every real projective manifold). Not applied: the audit's bibliographic note that Anc20 has appeared in JEMS 26 (2024), because
+the sheet cites Anc20 by its arXiv theorem numbers. Also problems.yaml, README (rebuilt), PROGRESS and STATE.
+
+**Credit, as recorded:** the mean is Nazarov–Sodin's (NS16 Theorem 3; Ancona's habilitation, Theorem 1.5.3; GW16 for m = 1). No new
+probabilistic method is claimed: the shorter proof is the lower-deviation step of NS09, with the sub-mean-value inequality for
+holomorphic sections at scale d^(−1/2) as the analytic input; the longer proof follows (8). New: the lower tail at the optimal speed for
+every real algebraic ensemble other than Kostlan's, and its optimality in all degrees.
+
+**Deferred:** the audit's remark O1 (the same NS09 argument proves item (8), whose credit could then read as that of (13)) is the subject
+of the credit check `ns09-lower-tail` (hostile audit bc-23ee4aad and blind bc-c433fae5 running) and will be decided with its verdict.
+
+**Open:** constructor version 2 with F1, F2 and F6, and F3–F5 in its own text, with §16 replaced by a quotation of the recorded sheet
+text; to be confirmed by the auditor.

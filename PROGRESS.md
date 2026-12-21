@@ -1852,3 +1852,15 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   - Hostile audit A and blind reconstruction A (level 1, claims Q0–Q8) launched. Also: the Kostlan variance limit version 2 was
     confirmed by its auditor (two editorial remarks; version 2.1 requested), the N196 mapping-tori blind passed, and the real
     algebraic variance file was closed.
+- 2026-12-21 08:31 PT — **N095(b): the lower tail for every real algebraic ensemble, verified (sheet item (15)).** Random real sections
+  of L^d over a real projective manifold of dimension m have fewer than (ν_BF − ε) vol(ℝX) d^{m/2} real nodal components with probability
+  at most Ce^{−cd^{m/2}}; the speed is optimal along every sequence of degrees. Kostlan's ensemble, item (8), is the case of projective
+  space.
+  - Hostile audit: no gap; VALID WITH FIXES. One stated variance constant was false (only a uniform bound is used) and one cited
+    hypothesis is a strict inequality. The proposed sheet text had dropped the double-cover form, which the equivalence with (8) needs.
+  - Credit corrected by the audit: the mean is Nazarov–Sodin's (NS16 Theorem 3; for curves, Gayet–Welschinger), and the shortest proof
+    is the lower-deviation step of Nazarov–Sodin 2009 with a sub-mean-value inequality for holomorphic sections. No new probabilistic
+    method is claimed; the statement is new as far as we can tell outside Kostlan's ensemble.
+  - Blind reconstruction: all claims proved by its own arguments, the lower tail by the same 2009 route.
+  - Also: the N196 mapping-tori blind passed, the Kostlan variance limit (N094 item (6)) and the real algebraic variance (item (5))
+    files were closed, and the tricosm/hexacosm claim went to checks.
