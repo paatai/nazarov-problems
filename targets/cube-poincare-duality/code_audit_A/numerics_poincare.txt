@@ -1,0 +1,65 @@
+Curated by Paata Ivanisvili
+Output of: python3 numerics_poincare.py 7
+(B) primal base x1    exponent 1.3333: smallest (deficit)/eps^2 over 15000 perturbations 1.767e-02   (rounding level about 1e-10)
+(B) primal base x1    exponent 1.6000: smallest (deficit)/eps^2 over 15000 perturbations 2.180e-02   (rounding level about 1e-10)
+(B) dual   base x1    exponent 4.0000: smallest (deficit)/eps^2 over 15000 perturbations 1.038e-03   (rounding level about 1e-10)
+(B) dual   base x1    exponent 2.7000: smallest (deficit)/eps^2 over 15000 perturbations 4.104e-03   (rounding level about 1e-10)
+(B) primal base 1     exponent 1.3333: smallest (deficit)/eps^2 over 15000 perturbations 5.817e-05   (rounding level about 1e-10)
+(B) primal base 1     exponent 1.6000: smallest (deficit)/eps^2 over 15000 perturbations 9.552e-06   (rounding level about 1e-10)
+(B) dual   base 1     exponent 4.0000: smallest (deficit)/eps^2 over 15000 perturbations 5.094e-07   (rounding level about 1e-10)
+(B) dual   base 1     exponent 2.7000: smallest (deficit)/eps^2 over 15000 perturbations 1.091e-06   (rounding level about 1e-10)
+(B) primal base c+x1  exponent 1.3333: smallest (deficit)/eps^2 over 15000 perturbations 1.020e-02   (rounding level about 1e-10)
+(B) primal base c+x1  exponent 1.6000: smallest (deficit)/eps^2 over 15000 perturbations 6.405e-03   (rounding level about 1e-10)
+(B) dual   base c+x1  exponent 4.0000: smallest (deficit)/eps^2 over 15000 perturbations 2.884e-03   (rounding level about 1e-10)
+(B) dual   base c+x1  exponent 2.7000: smallest (deficit)/eps^2 over 15000 perturbations 3.435e-03   (rounding level about 1e-10)
+(D) Gaussian ratio in one variable, p=1.3333: smallest value found 1.11179
+(D) Gaussian ratio in one variable, p=1.2000: smallest value found 1.06390
+(D) Gaussian ratio in one variable, p=1.1200: smallest value found 1.00502
+(D) Gaussian ratio in one variable, p=1.1100: smallest value found 0.99599
+(D) Gaussian ratio in one variable, p=1.0500: smallest value found 0.92129
+(C) n=   20 p=1.3333: min R_p, weight functions 1.132736;  functions of (x_1, weight) 1.000000   [theorem: >= 1]
+(C) n=   20 p=1.2000: min R_p, weight functions 1.113301;  functions of (x_1, weight) 1.000000   [control, no claim]
+(C) n=   20 p=1.1000: min R_p, weight functions 1.084046;  functions of (x_1, weight) 1.000001   [control, no claim]
+(C) n=   20 p=1.0500: min R_p, weight functions 1.064468;  functions of (x_1, weight) 1.000003   [control, no claim]
+(C) n=  100 p=1.3333: min R_p, weight functions 1.118147;  functions of (x_1, weight) 1.000001   [theorem: >= 1]
+(C) n=  100 p=1.2000: min R_p, weight functions 1.083500;  functions of (x_1, weight) 1.000007   [control, no claim]
+(C) n=  100 p=1.1000: min R_p, weight functions 1.034276;  functions of (x_1, weight) 1.000001   [control, no claim]
+(C) n=  100 p=1.0500: min R_p, weight functions 1.001751;  functions of (x_1, weight) 0.999801   [control, no claim]
+(C) n=  400 p=1.3333: min R_p, weight functions 1.113611;  functions of (x_1, weight) 1.000001   [theorem: >= 1]
+(C) n=  400 p=1.2000: min R_p, weight functions 1.070705;  functions of (x_1, weight) 1.000007   [control, no claim]
+(C) n=  400 p=1.1000: min R_p, weight functions 1.006181;  functions of (x_1, weight) 1.000006   [control, no claim]
+(C) n=  400 p=1.0500: min R_p, weight functions 0.961872;  functions of (x_1, weight) 0.973037   [control, no claim]
+(C) n= 1500 p=1.3333: min R_p, weight functions 1.112250;  functions of (x_1, weight) 1.000001   [theorem: >= 1]
+(C) n= 1500 p=1.2000: min R_p, weight functions 1.065956;  functions of (x_1, weight) 1.000003   [control, no claim]
+(C) n= 1500 p=1.1000: min R_p, weight functions 0.992578;  functions of (x_1, weight) 0.992324   [control, no claim]
+(C) n= 1500 p=1.0500: min R_p, weight functions 0.938954;  functions of (x_1, weight) 0.939066   [control, no claim]
+(A) n=2 p=1.3333: min R_p found 1.000000000010   away from single coordinates 1.187224
+(A) n=2 p=1.5000: min R_p found 1.000000000000   away from single coordinates inf
+(A) n=2 p=1.8000: min R_p found 1.000000000000   away from single coordinates inf
+(A) n=2 q=4.0: max S_q found 1.000000000000   away from constants and single coordinates 0.653974
+(A) n=2 q=3.0: max S_q found 1.000000000000   away from constants and single coordinates 0.752637
+(A) n=3 p=1.3333: min R_p found 1.000000000414   away from single coordinates 1.082527
+(A) n=3 p=1.5000: min R_p found 1.000000000036   away from single coordinates 1.081186
+(A) n=3 p=1.8000: min R_p found 1.000000000002   away from single coordinates 1.046582
+(A) n=3 q=4.0: max S_q found 1.000000000000   away from constants and single coordinates 0.814215
+(A) n=3 q=3.0: max S_q found 1.000000000000   away from constants and single coordinates 0.860991
+(A) n=4 p=1.3333: min R_p found 1.000000000134   away from single coordinates 1.082527
+(A) n=4 p=1.5000: min R_p found 1.000000000433   away from single coordinates 1.081186
+(A) n=4 p=1.8000: min R_p found 1.000000000049   away from single coordinates 1.046582
+(A) n=4 q=4.0: max S_q found 1.000000000000   away from constants and single coordinates 0.814215
+(A) n=4 q=3.0: max S_q found 0.999999999996   away from constants and single coordinates 0.860991
+(A) n=5 p=1.3333: min R_p found 1.000000003685   away from single coordinates 1.082527
+(A) n=5 p=1.5000: min R_p found 1.000000000361   away from single coordinates 1.081186
+(A) n=5 p=1.8000: min R_p found 1.000000000357   away from single coordinates 1.046582
+(A) n=5 q=4.0: max S_q found 1.000000000000   away from constants and single coordinates 0.814215
+(A) n=5 q=3.0: max S_q found 0.999999999976   away from constants and single coordinates 0.860991
+(A) n=6 p=1.3333: min R_p found 1.000000000526   away from single coordinates 1.082527
+(A) n=6 p=1.5000: min R_p found 1.000000001534   away from single coordinates 1.081186
+(A) n=6 p=1.8000: min R_p found 1.000000000641   away from single coordinates 1.046583
+(A) n=6 q=4.0: max S_q found 1.000000000000   away from constants and single coordinates 0.814215
+(A) n=6 q=3.0: max S_q found 0.999999999958   away from constants and single coordinates 0.860991
+(A) n=7 p=1.3333: min R_p found 1.000000061122   away from single coordinates 1.082527
+(A) n=7 p=1.5000: min R_p found 1.000000002460   away from single coordinates 1.081186
+(A) n=7 p=1.8000: min R_p found 1.000000007650   away from single coordinates 1.046583
+(A) n=7 q=4.0: max S_q found 0.999999999886   away from constants and single coordinates 0.814215
+(A) n=7 q=3.0: max S_q found 1.000000000000   away from constants and single coordinates 0.860991

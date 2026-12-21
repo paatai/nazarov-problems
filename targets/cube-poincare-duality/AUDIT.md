@@ -15,3 +15,13 @@ Method: a sum-of-squares certificate at q = 4 (rational matrices, exact arithmet
 Hilbert-valued f and p close to 2; the Gaussian version. Open: 1 < p < 4/3 (c_p < 1 for p ≤ 1.1122 by the N205 sheet).
 
 **Launched about 14:10 PT:** hostile audit A (bc-ed7167b0), due 15:25 PT; blind A at level 1 (bc-3317b1ec; claims C1–C8 in `blind_statements_A.md`), due 15:30 PT.
+
+## Hostile audit A (bc-ed7167b0; 14:30 PT; `audit_hostile_A.md`, md5 6e93869d2fa3a5a2004dc88405dc2180)
+**No fatal error; every main claim is correct.** Theorems A, B, H, Corollary C and the N205 consequences VALID; Theorem Q and the Gaussian corollary VALID WITH FIXES (F1: one missing sentence in the proof of Lemma 3.1; F3, F4: a side
+remark and a density step). The certificate was re-verified from the printed matrices and table with independent code: positive definiteness in exact arithmetic, the identity (3.3) as a polynomial identity in all 11 cases of empty sets and by brute
+force for all quadruples of subsets of {1,…,n}, n ≤ 7. Numerics found no violation, and the same search does find R_p < 1 at p = 1.1 and 1.05, where the verified N205 result predicts it.
+- **F2** (wording): "first exact values for 1 < p < 2"; at p = 1 the value is claimed in unrefereed 2026 preprints. **F5, F6** (credits): Zhang–Yang (constant π/2 in the dual inequality), Ivanisvili–Volberg (f ≥ 0), Ivanisvili–Li–van Handel–Volberg (the duality).
+- **F7**: sheet texts in `code_audit_A/n207_sheet.diff` and `n205_sheet.diff` (applied only after the blind reconstruction).
+- Novelty: new as far as the auditor can tell for all theorems; the Gaussian corollary only for sign-changing functions outside the range already on N205.
+- Extra (not covered by a second check): T_p ≥ (2/π)^{4−3p} for 1 < p ≤ 4/3 (§7, item 3).
+- The final paper `paper/poincare-cube-lp` states the uniform inequality near p = 2 as its main open problem (Problem 1.10); Theorem B answers it.

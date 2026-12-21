@@ -1,0 +1,16 @@
+Curated by Paata Ivanisvili
+Output of: python3 part2_and_examples.py
+(2) brackets at delta = 1e-3: 0.005942 (needs >= 1/200), 0.153171 (needs >= 1/7 = 0.142857);  q(p=1.9991) = 2.000901 < 2.001
+(3) exact: E(|Eg|^2+|Tg|^2)^3 = 28611750787/32768000000 = 0.873161 > E g^6 = 111045881/128000000 = 0.867546: True
+(5) f_* is odd, E f_* = -2.0e-18;  R_p(f_*): p=1.0000: 0.895465  p=1.0500: 0.938397  p=1.1100: 0.995156  p=1.1122: 0.997350  p=1.3333: 1.263478  p=1.7000: 1.965037
+(4) Lemma 4.1: largest ratio ||R||_q / max(||R||_2, ||R||_4) over 60 random maps 0.993912 (must be <= 1)
+(1) 8.1 upper                      largest quotient 0.997772
+(1) 8.1 lower                      largest quotient 0.996517
+(1) 8.2(b)                         largest quotient 0.397006
+(1) 8.3                            largest quotient 0.998728
+(1) 8.4 v<=2                       largest quotient 0.725563
+(1) 8.4(c)                         largest quotient 0.490414
+(1) 8.4(b)                         largest quotient 0.091975
+(1) Theorem H, final lower bound   largest quotient 0.285665
+(1) 8.4(a)                         largest quotient 0.087426
+ALL CHECKS PASSED
