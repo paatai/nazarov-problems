@@ -944,6 +944,7 @@ problems:
   - Riesz capacities
   - almost orthogonality
   recorded: '2026-12-21 15:58 PT'
+  recorded_commit: 'a9cb0f4e'
 - id: N042
   slug: is-the-pivotal-condition-necessary-for-two-weigh
   title: Is the pivotal condition necessary for two-weight boundedness of the Hilbert transform?
@@ -1025,6 +1026,7 @@ problems:
   - Wolff energy
   - density of measures
   recorded: '2026-12-21 15:58 PT'
+  recorded_commit: 'a9cb0f4e'
 - id: N046
   slug: david-semmes-problem-in-codimension-1-ad-regular
   title: David–Semmes problem in codimension > 1 (AD-regular case)
@@ -3402,6 +3404,7 @@ problems:
   - uniform minimality
   - large spaces
   recorded: '2026-12-21 15:58 PT'
+  recorded_commit: 'a9cb0f4e'
 - id: N140
   slug: is-h-large-in-h
   title: Is H^∞(𝔻) large in H²(𝔻)?
