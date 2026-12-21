@@ -1786,3 +1786,10 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
     the real locus is disconnected) and two to the sheet text.
   - Blind reconstruction: all claims proved independently, including the two-point non-degeneracy and the nodal-domain bound.
   - New as far as we can tell; only the expectation (Gayet–Welschinger) and the variance of the volume (Letendre) were known.
+- 2026-12-21 07:37 PT — **N095(b), real algebraic ensembles: constructor finished** (`targets/kodaira-lower-tail/`).
+  - The claim: on every real projective manifold, the number of components of a random real algebraic hypersurface of degree d
+    falls below (1 − ε) times its mean with probability at most e^{−c d^{m/2}}, and this speed is optimal along every sequence of
+    degrees. Kostlan's ensemble (item (8)) is the special case of projective space.
+  - The proof of item (8) carries over with Bergman-kernel asymptotics. The optimality argument needs no sign condition, which matters
+    because the covariance can be negative for metrics close to Fubini–Study.
+  - Hostile audit and level-1 blind launched.

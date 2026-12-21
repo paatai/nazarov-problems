@@ -282,7 +282,11 @@ Status at 2026-12-21 02:58 PT:
     - rank 2, N196 lemma O2: hexacosm (w,2) with w ∉ (I+ρ)Z², then the tricosm set {(e₁t³)^{±1}, (t⁴)^{±1}} (bc-1b38f570,
       `targets/fiid-o2/`, due 10:30 PT);
     - rank 3, N095(b) lower tail at speed d^{m/2} for real algebraic (Kodaira) ensembles (bc-fed0662f, `targets/kodaira-lower-tail/`,
-      due 10:30 PT);
+      due 10:30 PT): constructor A DONE 07:32 PT (md5 c51623ec…, 1032 lines), PROVED — Theorem A′ (speed d^{m/2}, every (X, L, h),
+      m ≥ 1, volumes in 𝐠 = πg_ω), Corollary A″ (E N_d ~ ν_BF vol d^{m/2}; the requested form), Proposition B (optimal along every
+      sequence of degrees: Cameron–Martin + Royen), m = 1, Lemma 14.2 (Pitt fails near Fubini–Study). Would be N095 item (15). Credit
+      question: NS09 lower deviation (see the ns09-lower-tail check). Hostile audit A bc-520cc4d7 and blind A (level 1, claims L0–L6,
+      brief `blind_statements_A.md`) bc-7d4879ad launched 07:37 PT;
     - rank 4, N196 flat mapping tori Z^n ⋊_ρ Z with ρ of finite order and det(I−ρ) odd (bc-4fcf4f7a, `targets/fiid-mapping-tori/`,
       due 10:30 PT): constructor A DONE 07:25 PT (md5 75265e9d…, 768 lines), COMPLETE — Theorem 1 (a with h(a) = ±1 and an even
       b ∉ ⟨a⟩ ⇒ Borel-matchable, via groups of four columns and Lemma TQ), Theorem 2 (odd element + translation), Corollary 3
