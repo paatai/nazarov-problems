@@ -1232,3 +1232,5 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   - Method: a transplant of verified N087 to discs (isoperimetry on ℓ², Agmon–Hörmander, grid-zero Lemma G, boundary-layer Lemma B).
   - Committed with AUDIT.md and the blind brief (W1–W6). Hostile audit A (bc-5bbd016f) and blind A (bc-0443e231) launched.
   - No sheet change until verified.
+- 2026-12-20 23:37 PT — N196 blind C done (bc-bf9dbcd7). V1–V10 are VALID, except that V8(b) (lamplighters B ≀ Z) needs B ≠ 1;
+  the B = 1 case is Cay(Z,{±1}). Committed; the verdict waits for hostile audit C (bc-17a415fc).

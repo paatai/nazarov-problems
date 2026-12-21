@@ -1,0 +1,31 @@
+== Wallpaper groups: |Gamma^ab (x) Z/m| for m = 2,3,4,8 ; dim H1(F2) vs claim V9(a) ==
+p1    |G|= 1 orient=True  m=2:  4 m=3:  9 m=4: 16 m=8:  64 dimH1(F2)=2 claim=2 OK
+p2    |G|= 2 orient=True  m=2:  8 m=3:  1 m=4:  8 m=8:   8 dimH1(F2)=3 claim=3 OK
+pm    |G|= 2 orient=False m=2:  8 m=3:  3 m=4: 16 m=8:  32 dimH1(F2)=3 claim=3 OK
+pg    |G|= 2 orient=False m=2:  4 m=3:  3 m=4:  8 m=8:  16 dimH1(F2)=2 claim=2 OK
+cm    |G|= 2 orient=False m=2:  4 m=3:  3 m=4:  8 m=8:  16 dimH1(F2)=2 claim=2 OK
+pmm   |G|= 4 orient=False m=2: 16 m=3:  1 m=4: 16 m=8:  16 dimH1(F2)=4 claim=4 OK
+pmg   |G|= 4 orient=False m=2:  8 m=3:  1 m=4:  8 m=8:   8 dimH1(F2)=3 claim=3 OK
+pgg   |G|= 4 orient=False m=2:  4 m=3:  1 m=4:  8 m=8:   8 dimH1(F2)=2 claim=2 OK
+cmm   |G|= 4 orient=False m=2:  8 m=3:  1 m=4:  8 m=8:   8 dimH1(F2)=3 claim=3 OK
+p4    |G|= 4 orient=True  m=2:  4 m=3:  1 m=4:  8 m=8:   8 dimH1(F2)=2 claim=2 OK
+p4m   |G|= 8 orient=False m=2:  8 m=3:  1 m=4:  8 m=8:   8 dimH1(F2)=3 claim=3 OK
+p4g   |G|= 8 orient=False m=2:  4 m=3:  1 m=4:  8 m=8:   8 dimH1(F2)=2 claim=2 OK
+p3    |G|= 3 orient=True  m=2:  1 m=3:  9 m=4:  1 m=8:   1 dimH1(F2)=0 claim=0 OK
+p3m1  |G|= 6 orient=False m=2:  2 m=3:  1 m=4:  2 m=8:   2 dimH1(F2)=1 claim=1 OK
+p31m  |G|= 6 orient=False m=2:  2 m=3:  3 m=4:  2 m=8:   2 dimH1(F2)=1 claim=1 OK
+p6    |G|= 6 orient=True  m=2:  2 m=3:  3 m=4:  2 m=8:   2 dimH1(F2)=1 claim=1 OK
+p6m   |G|=12 orient=False m=2:  4 m=3:  1 m=4:  4 m=8:   4 dimH1(F2)=2 claim=2 OK
+all wallpaper dims agree with V9(a): True
+
+== 3-dim Bieberbach groups ==
+P1          |hol|= 1 orient=True  torsion-free=True  m=2:  8 m=3: 27 m=4: 64 m=8: 512 dimH1(F2)=3
+P2_1        |hol|= 2 orient=True  torsion-free=True  m=2:  8 m=3:  3 m=4: 16 m=8:  32 dimH1(F2)=3
+P3_1        |hol|= 3 orient=True  torsion-free=True  m=2:  2 m=3:  9 m=4:  4 m=8:   8 dimH1(F2)=1
+P4_1        |hol|= 4 orient=True  torsion-free=True  m=2:  4 m=3:  3 m=4:  8 m=8:  16 dimH1(F2)=2
+P6_1        |hol|= 6 orient=True  torsion-free=True  m=2:  2 m=3:  3 m=4:  4 m=8:   8 dimH1(F2)=1
+P2_12_12_1  |hol|= 4 orient=True  torsion-free=True  m=2:  4 m=3:  1 m=4: 16 m=8:  16 dimH1(F2)=2
+Pc          |hol|= 2 orient=False torsion-free=True  m=2:  8 m=3:  9 m=4: 32 m=8: 128 dimH1(F2)=3
+Cc          |hol|= 2 orient=False torsion-free=True  m=2:  4 m=3:  9 m=4: 16 m=8:  64 dimH1(F2)=2
+Pca2_1      |hol|= 4 orient=False torsion-free=True  m=2:  8 m=3:  3 m=4: 16 m=8:  32 dimH1(F2)=3
+Pna2_1      |hol|= 4 orient=False torsion-free=True  m=2:  4 m=3:  3 m=4: 16 m=8:  32 dimH1(F2)=2

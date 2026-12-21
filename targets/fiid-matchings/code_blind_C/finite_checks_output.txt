@@ -1,0 +1,28 @@
+== (1) factor-criticality of Cay(A,T_A) for odd |A| ==
+Z/3              |A|=  3 generating symmetric sets tested=    1 failures=0
+Z/5              |A|=  5 generating symmetric sets tested=    3 failures=0
+Z/7              |A|=  7 generating symmetric sets tested=    7 failures=0
+Z/9              |A|=  9 generating symmetric sets tested=   14 failures=0
+Z/11             |A|= 11 generating symmetric sets tested=   31 failures=0
+Z/15             |A|= 15 generating symmetric sets tested=  123 failures=0
+Z/3xZ/3          |A|=  9 generating symmetric sets tested=   11 failures=0
+Z/7:Z/3          |A|= 21 generating symmetric sets tested= 1009 failures=0
+Z/5xZ/5          |A|= 25 generating symmetric sets tested= 2986 failures=0
+Z/9:Z/3          |A|= 27 generating symmetric sets tested= 2983 failures=0
+Heis(3)          |A|= 27 generating symmetric sets tested= 2980 failures=0
+Z/13:Z/3         |A|= 39 generating symmetric sets tested= 2999 failures=0
+
+== (2) V7 coset contraction on finite quotients ==
+p3m1  r='-y,x-y' g='-y+1,-x' m=4: |K|=96 |A|=3 cosets=32 -> perfect matching of Cay(K/mL,T): True
+p3m1  r='-y,x-y' g='x+1,x-y' m=6: |K|=72 |A|=3 cosets=24 -> perfect matching of Cay(K/mL,T): True
+p31m  r='-y,x-y' g='y+1,x+1' m=4: |K|=96 |A|=3 cosets=32 -> perfect matching of Cay(K/mL,T): True
+p31m  r='-y+1,x-y' g='x-y+1,-y' m=6: |K|=54 |A|=3 cosets=18 -> perfect matching of Cay(K/mL,T): True
+B=Z/3 S_B=+-[1] wr Z/4: |K|=324 |A|=3 cosets=108 -> perfect matching: True
+B=Z/3 S_B=+-[1] wr Z/6: |K|=4374 |A|=3 cosets=1458 -> perfect matching: True
+B=Z/5 S_B=+-[1] wr Z/4: |K|=2500 |A|=5 cosets=500 -> perfect matching: True
+B=Z/5 S_B=+-[1, 2] wr Z/4: |K|=2500 |A|=5 cosets=500 -> perfect matching: True
+
+== (3) element types (translation parts in a box) ==
+p3m1 : glide: 126, identity: 1, reflection: 21, rotation of order 3: 98, translation: 48
+p31m : glide: 134, identity: 1, reflection: 13, rotation of order 3: 98, translation: 48
+p6   : identity: 1, rotation of order 2: 49, rotation of order 3: 98, rotation of order 6: 98, translation: 48

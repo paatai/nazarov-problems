@@ -113,3 +113,37 @@ Novelty, by the constructor: C1/C2 are new as stated but short corollaries of BK
 
 Next: hostile audit C (`audit_hostile_C.md`, by the auditor of B) and a fresh blind reconstruction C from the statements-only
 brief `blind_statements_C.md` (claims V1–V10).
+
+## Blind reconstruction C (2026-12-20 23:37 PT)
+`blind_reconstruction_C.md` (md5 e00abd27…) and `code_blind_C/` (cryst.py, finite_checks.py and their outputs). It was
+written from the statements-only brief `blind_statements_C.md`, without reading constructor C or the hostile audits.
+
+**Verdicts:**
+- **VALID:** V1, V2(a) (via V6 and BKS Theorem 1.4), V2(b), V3, V4, V5, V6, V7, V8(a), V8(c), V9(a), V9(b) and V10.
+- **V3:** the two group facts it uses hold for nilpotent groups. They fail in general, e.g. for p3 and for
+  Z ⋉_α (Z/2)² with α of order 3.
+- **V5:** checked against Conway–Rossetti, Table 6, recomputed exactly.
+- **V7:** uses BKS Theorem 1.1 on the coset-quotient graphing, with τ = multiplicity/d. Corollary 1.2 alone is not enough,
+  because the quotient is regular only as a multigraph. The finite input is proved: a connected vertex-transitive graph of
+  odd order is factor-critical.
+- **V8(b) INVALID as literally stated.** The case B = 1 gives Cay(Z, {±1}), which has no FIID perfect matching. It is VALID
+  once B ≠ 1 is added. Constructor C's C4.1(b) has the same omission: its proof uses "K is not virtually cyclic", which
+  fails when B = 1.
+- **V9(a):** exact computation for all 17 groups, and by hand for p3 and p3m1.
+- **V9(b):** a case split.
+  - Thirteen groups follow from V2(a), p3 from sheet item (2), and p6 from V1.
+  - p3m1 and p31m:
+    - a reflection in S gives V1;
+    - glides with two linear parts give V6;
+    - otherwise S contains an order-3 rotation and parallel glides, and V8(a) with J1 applies.
+- **V10:** via BKS Theorem 3.3 applied to the support. Both conditions are needed:
+  - Cay(Z, {±1}) with τ ≡ 1/2 violates only "no two-ended component";
+  - Z × Z/3 with τ = 1/2 on the fibre triangles violates only "no odd cycle".
+
+**Literature, by the blind:**
+- in print: V1, V2(b), the homology tables, and the abelian cases of V3;
+- an immediate corollary of BKS Theorem 3.3: V10;
+- new as far as it can tell: the rest.
+
+**Next:** the verdict after hostile audit C (`audit_hostile_C.md`; its draft verdict summary also finds only the B ≠ 1
+omission in C4.1(b), plus two false side remarks that are not used).
