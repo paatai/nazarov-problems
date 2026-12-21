@@ -1584,3 +1584,7 @@ pull request #2 (https://github.com/paatai/nazarov-problems/pull/2), not merged 
   m ≥ 3. Recorded as item (10) of the N095 sheet and in problems.yaml (commit aacf8582); the disk stays half (the natural speed
   n^{m/2} is open). Fixes sent to the constructor (bc-af724f07) for version 2. Also: constructor D version 2 (N196) confirmed by
   hostile audit D; analytic constructor A version 2 (N095(a)) received, confirmation requested from its auditor.
+- 2026-12-21 04:46 PT — N196 two-ended groups (constructor E): hostile audit E (bc-0825d6dc) FINAL, no item INVALID. Theorem 9, Corollaries 10
+  and 11 VALID; Corollary 12 VALID WITH FIXES; novelty NEW AS FAR AS WE CAN TELL for non-abelian groups with non-bipartite
+  generating sets (the abelian case is Weilacher's Theorem 2). Five minor fixes (wording, citations) sent to the constructor
+  (bc-7815b580) for version 2. The coordinator verdict waits for blind reconstruction E (bc-d4712279).
