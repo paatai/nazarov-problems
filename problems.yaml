@@ -3049,7 +3049,7 @@ problems:
   year: 2026
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: yes. If K is an origin-symmetric convex body in the plane and K^D = lambda K for one D in (0, 1/2) and some lambda > 0, then K is an ellipse; no smoothness and no closeness to an ellipse is assumed. Proof: K^D = lambda K says that the chord with normal e at the level lambda h_K(e) has its midpoint at lambda X(e), where X(e) is the boundary point with normal e; hence for every quadratic form Q the derivative of Q along the boundary at X(e) is, up to a positive factor, the difference of the values of Q at the two ends of the chord. So the number of critical points of Q on the boundary cannot change when Q moves, and this forces an ellipse. Three independent proofs were found (constructor and two reconstructions). The same for the body of buoyancy: a planar convex body, symmetric or not, that is a multiple of its body of buoyancy for one density, with centre at the centroid, is an ellipse. In dimension n = p + q >= 3 every convex body invariant under O(p) x O(q) (for q = 1: origin-symmetric bodies of revolution) that is homothetic to its body of flotation or to its body of buoyancy for one density is an ellipsoid. New as far as we can tell, except for the body of buoyancy at density 1/2 (centroid body). The earlier partial results (rigidity in C^2 as D tends to 1/2, uniform C^3 rigidity near ellipses, with explicit constants) are special cases. Open: n >= 3 without such a symmetry; the body of buoyancy in the plane for other centres of homothety; restricted versions for non-symmetric bodies of flotation'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: yes. If K is an origin-symmetric convex body in the plane and K^D = lambda K for one D in (0, 1/2) and some lambda > 0, then K is an ellipse; no smoothness and no closeness to an ellipse is assumed. Proof: K^D = lambda K says that the chord with normal e at the level lambda h_K(e) has its midpoint at lambda X(e), where X(e) is the boundary point with normal e; hence for every quadratic form Q the derivative of Q along the boundary at X(e) is, up to a positive factor, the difference of the values of Q at the two ends of the chord. So the number of critical points of Q on the boundary cannot change when Q moves, and this forces an ellipse. Three independent proofs were found (constructor and two reconstructions). The same for the body of buoyancy: a planar convex body, symmetric or not, that is a multiple of its body of buoyancy for one density, with centre at the centroid, is an ellipse. In dimension n = p + q >= 3 every convex body invariant under O(p) x O(q) (for q = 1: origin-symmetric bodies of revolution) that is homothetic to its body of flotation for one density is an ellipsoid; for the body of buoyancy this holds for all convex bodies in R^n with an unconditional linear image. New as far as we can tell, except for the body of buoyancy at density 1/2 (centroid body). The earlier partial results (rigidity in C^2 as D tends to 1/2, uniform C^3 rigidity near ellipses, with explicit constants) are special cases. Open: n >= 3 for other bodies; the body of buoyancy in the plane for other centres of homothety; restricted versions for non-symmetric bodies of flotation'
   openness_file: catalog/openness/D_convex.md
   target: flotation-homothety-revolution
   progress: full
@@ -3066,8 +3066,8 @@ problems:
   - outer billiards
   - planar convex geometry
   - Radon curves
-  recorded: '2026-12-21 17:43 PT'
-  recorded_commit: 'b2a54e21'
+  recorded: '2026-12-21 17:47 PT'
+  recorded_commit: 'ee6be26d'
 - id: N124
   slug: a-continuum-of-affinely-inequivalent-non-ellipti
   title: a continuum of affinely inequivalent non-elliptic solutions
