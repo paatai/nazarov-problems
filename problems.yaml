@@ -444,6 +444,8 @@ problems:
   - label: T. Hytönen, Proc. Lond. Math. Soc. 117 (2018); testing characterization for H with general measures
     url: https://doi.org/10.1112/plms.12136
     locator: Thm 1.1
+  - label: A. Tkachman, MathOverflow 496561 (June 2025) — positive dyadic operators, arbitrary measures (sketch of a proof, not refereed)
+    url: https://mathoverflow.net/q/496561
 - id: N020
   slug: the-one-sided-separated-bump-conjecture
   title: the one-sided (separated) bump conjecture

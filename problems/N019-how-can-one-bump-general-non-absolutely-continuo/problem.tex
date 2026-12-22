@@ -57,6 +57,10 @@ Find a ``bump''-type condition on the pair $(\mu,\nu)$, defined for arbitrary me
 \begin{itemize}
 \item \emph{Absolutely continuous case.} If $d\mu=w\,dx$, $d\nu=v\,dx$ and $\sup_Q\|v\|_{L^{\Phi_1}(Q)}\|w\|_{L^{\Phi_2}(Q)}<\infty$ with $\int^\infty dt/\Phi_i(t)<\infty$, all CZOs are bounded for $p=2$ \cite{NRTV13} (all $1<p<\infty$: Lerner \cite{Le13}). Entropy bumps (Treil and Volberg \cite{TV}) give further sufficient conditions, but they are still stated through densities.
 \item \emph{General measures.} The available sufficient conditions are of other kinds: pivotal conditions (Nazarov, Treil and Volberg \cite{NTVpiv}), and energy and testing conditions, which characterize the Hilbert transform (Lacey, Sawyer, Shen and Uriarte-Tuero \cite{LSSUT}, Lacey \cite{L}, Hyt\"onen \cite{Hy} for general measures). No paper proposes an Orlicz- or entropy-type bump for singular measures.
+\item \emph{Positive dyadic operators.} A post of A.~Tkachman on MathOverflow (June 2025) \cite{Tk} states, with a sketch of a proof, a condition for arbitrary measures: for $\alpha_I\ge0$, the operator
+$f\mapsto\sum_{I}\alpha_I\bigl(\int_If\,d\mu\bigr)\mathbf 1_I$ is bounded from $L^p(\mu)$ to $L^p(\nu)$ if and only if there are sequences $(\mu_I)$ and $(\nu_I)$, Carleson with respect to $\mu$ and to $\nu$, such that
+$\alpha_I\,\mu(I)\nu(I)=\mu_I^{1/p}\nu_I^{1/p'}$ for all $I$. (The sufficiency is immediate from the Carleson embedding theorem.) For sparse operators this can be read as an $A_2$ condition that is bumped by Carleson
+sequences, without densities. The post is not refereed, and it does not treat Calder\'on--Zygmund operators for singular measures.
 \item \emph{Why UNCLEAR.} The question is vague: no notion of ``bump'' for singular measures is fixed, so ``solved'' has no precise meaning. Nobody claims an answer.
 \item \emph{Most recent confirmation of openness:} none found; the question is not restated after the source (openness check, 2026-12-06).
 \end{itemize}
@@ -72,5 +76,6 @@ No progress yet.
 \bibitem{LSSUT} M.~Lacey, E.~Sawyer, C.-Y. Shen and I.~Uriarte-Tuero, \emph{Two-weight inequality for the Hilbert transform: a real variable characterization, I}, Duke Math.\ J. \textbf{163} (2014), 2795--2820; DOI 10.1215/00127094-2826690; arXiv:1201.4319.
 \bibitem{L} M.~Lacey, \emph{Two-weight inequality for the Hilbert transform: a real variable characterization, II}, Duke Math.\ J. \textbf{163} (2014), 2821--2840; DOI 10.1215/00127094-2826799; arXiv:1301.4663.
 \bibitem{Hy} T.~Hyt\"onen, \emph{The two-weight inequality for the Hilbert transform with general measures}, Proc.\ Lond.\ Math.\ Soc.\ \textbf{117} (2018), 483--526; DOI 10.1112/plms.12136; arXiv:1312.0843.
+\bibitem{Tk} A.~Tkachman, \emph{Necessary and sufficient condition for boundness of positive dyadic operator}, question 496561 on \url{https://mathoverflow.net/q/496561}, June 2025.
 \end{thebibliography}
 \end{document}

@@ -174,3 +174,5 @@ problem as stated; the outcome of that check is recorded below. Times are Pacifi
   Grok Build sentence was added to the rebuilt sheets with our proofs that lacked it (N031, N032, N047, N230, N234; also N205, N215).
 - N190(b) (2026-12-21, found by a constructor of the sixteenth pass): two unrefereed preprints of December 2026 (Branch; Anonymous, AI assistance disclosed) give λ with Leb(C_a + λC_b) = 0 for
   multiplicatively independent integers 1/a, 1/b ≥ 3. Sheet, `problems.yaml` and `G_prob_comb.md` updated; status stays PARTIALLY SOLVED (part (a) for E × E and non-integer Pisot pairs remain).
+- N019 (2026-12-21, found by a constructor of the seventeenth pass): a MathOverflow post (496561, June 2025, not refereed) states with a sketch of a proof a necessary and sufficient condition for positive dyadic operators and arbitrary measures
+  (factorization into two Carleson sequences). Remark added to the sheet; status stays UNCLEAR, because the question on bumps for Calderón–Zygmund operators and singular measures has no precise form.
