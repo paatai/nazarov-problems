@@ -994,7 +994,7 @@ problems:
   - superharmonic functions
   - fixed points
   recorded: '2026-12-22 05:03 PT'
-  recorded_commit: 'feba2266'
+  recorded_commit: 'fa8f6140'
 - id: N030
   slug: the-matrix-a-2-conjecture-linear-bound-for-czos
   title: the matrix \(A_2\) conjecture (linear bound for CZOs on \(L^2(W)\))
@@ -1661,7 +1661,7 @@ problems:
   - Lipschitz graphs
   - flat chains modulo 2
   recorded: '2026-12-22 03:59 PT'
-  recorded_commit: 'e2046b93'
+  recorded_commit: 'fa8f6140'
 - id: N052
   slug: classification-of-reflectionless-measures-for-th
   title: Classification of reflectionless measures for the \(s\)-Riesz transform
@@ -1714,7 +1714,7 @@ problems:
   - rotation-invariant measures
   - Lipschitz graphs
   recorded: '2026-12-22 03:59 PT'
-  recorded_commit: 'e0c761d2'
+  recorded_commit: 'fa8f6140'
 - id: N053
   slug: an-ad-regular-purely-unrectifiable-measure-with
   title: An AD-regular purely unrectifiable measure with bounded \(\bar z/z^2\) singular integral?
@@ -1933,7 +1933,7 @@ problems:
   - Jones energy
   - T1 theorem
   recorded: '2026-12-22 03:44 PT'
-  recorded_commit: '70386e40'
+  recorded_commit: 'fa8f6140'
 - id: N059
   slug: structure-of-symmetric-measures
   title: Structure of \(\varphi\)-symmetric measures
@@ -5781,7 +5781,7 @@ problems:
   - zero divisors
   - triple correlation
   recorded: '2026-12-22 06:12 PT'
-  recorded_commit: 'd268581c'
+  recorded_commit: 'fa8f6140'
 - id: N162
   slug: lebesgue-constants-of-leja-points-in-the-complex
   title: Lebesgue constants of Leja points in the complex plane
@@ -6671,7 +6671,7 @@ problems:
   - computable numbers
   - Pisot numbers
   recorded: '2026-12-22 01:11 PT'
-  recorded_commit: 'f2e03bb9'
+  recorded_commit: 'fa8f6140'
 - id: N190
   slug: lebesgue-measure-of-c-a-c-b-peres-shmerkin-quest
   title: Lebesgue measure of C_a + λC_b (Peres–Shmerkin question) and the Pisot case
@@ -6730,7 +6730,7 @@ problems:
   - Palis conjecture
   - zero–one law
   recorded: '2026-12-22 01:11 PT'
-  recorded_commit: 'f2e03bb9'
+  recorded_commit: 'fa8f6140'
 - id: N191
   slug: packing-measure-of-c-a-c-b-in-the-subcritical-ca
   title: Packing measure of C_a + C_b in the subcritical case

@@ -1,5 +1,5 @@
 --- a/main.tex	2026-12-22 14:39:20.339194541 +0000
-+++ b/main.tex	2026-12-22 14:40:38.219274115 +0000
++++ b/main.tex	2026-12-22 14:41:24.127320750 +0000
 @@ -52,7 +52,7 @@
  \keywords{Boltzmann equation, shock profile, travelling wave, hard spheres, cut-off potentials, entropy production, Rankine--Hugoniot conditions, discrete velocity models}
  
@@ -54,7 +54,13 @@
  \begin{equation}\label{eq:sides}
  d(f(x,\cdot),M_-)\le\vartheta\quad\text{for all }x<0,\qquad d(f(x,\cdot),M_+)\le\vartheta\quad\text{for all }x>L_1 .
  \end{equation}
-@@ -662,7 +662,7 @@
+@@ -657,12 +657,12 @@
+ \subsection{The limits, first part}\label{ss:limits1}
+ \emph{$d(f(x,\cdot),M_-)\to0$ as $x\to-\infty$ and $d(f(x,\cdot),M_+)\to0$ as $x\to+\infty$.} If the first statement is false, there are $0<\vartheta_1<\vartheta$ and points $y_k\to-\infty$ with mutual distances at least $2$ and $d(f(y_k,\cdot),M_-)\ge\vartheta_1$. Let $q\in\mathbb N$. For $n$ large we have for $k=1,\dots,q$, by Proposition~\ref{p:compact}(i) and \eqref{eq:sides}, $d(f^n(b_n+y_k,\cdot),M_-)\ge\frac12\vartheta_1$ and $d(f^n(b_n+y_k,\cdot),M_+)\ge4\vartheta-2\vartheta\ge\frac12\vartheta_1$. By Lemma~\ref{l:bad} $\int_\R\cD(F^n)\,dx\ge q\,\epsilon(\vartheta_1/2)$. For large $q$ this contradicts \eqref{eq:totalD}. The proof of the second statement is the same.
+ 
+-Since $\int_{|\xi|\ge\eta_0}f(x,dv)\le P/\eta_0^2$, it follows that $\int\psi f(x,dv)\to\int\psi M_\pm\,dv$ for all symmetric $\psi\in C_c(\cO)$, and for all $\psi\in C_c(\cO)$ by averaging over the rotations about $\R\ax$. This is the first part of (d).
++Since $\int_{|\xi|\ge\eta_0}f(x,dv)\le P/\eta_0^2$, it follows that $\int\psi f(x,dv)\to\int\psi M_\pm\,dv$ for all symmetric $\psi\in C_c(\cO)$, and for all $\psi\in C_c(\cO)$ by averaging over the rotations about $\R\ax$. For every $x$ the measure $f(x,dv)$ has on $\cO$ the density given by the continuous representatives of the functions $f(\cdot,v)$: integrated against $\psi\in C_c(\cO)$ both are continuous in $x$, because $\partial_xf\in L^1_{\loc}(\R\times\cO)$, and they agree for almost every $x$. This is the first part of (d).
+ 
  \subsection{The limits, second part}\label{ss:limits2}
  Consider $x\to+\infty$; the other case is the same. If the assertion is false, there are $\eps,\eps_1>0$ and $y_k\to\infty$ such that $\|f(x,\cdot)-M_+\|_{L^1}>\eps$ for all $x$ in a set $X_k\subset[y_k,y_k+1]$ of measure at least $\eps_1$. We have $\int_{y_k}^{y_k+1}D(f(x,\cdot))\,dx\to0$, and $\int_{y_k}^{y_k+1}\rho\,dx$ is bounded, by \eqref{eq:rlogr} and Fatou's lemma. So there are points $x_k\in X_k$ such that $G_k=f(x_k,\cdot)$ satisfies $D(G_k)\to0$ and $\int G_k\,dv\le C$ and has the fluxes $J$ and the moment bounds of Theorem~\ref{thm:main}(b).
  
