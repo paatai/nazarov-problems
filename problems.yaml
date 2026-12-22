@@ -4345,7 +4345,7 @@ problems:
   - Fourier mean bodies
   - stability of sharp inequalities
   recorded: '2026-12-22 09:02 PT'
-  recorded_commit: '49c955e7'
+  recorded_commit: '0c97d299'
 - id: N119
   slug: the-sharp-constant-d-n-for-c-c-in-higher-dimensi
   title: the sharp constant D_n for c(Ω) − c(∂Ω) in higher dimensions

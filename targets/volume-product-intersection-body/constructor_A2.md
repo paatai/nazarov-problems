@@ -254,3 +254,12 @@ $(n-1)\mathcal Rf$, because $\mathcal R$ is compact on $H^1$ for $n\ge3$; a one-
 $e(IK_j)/\|\nabla\varphi_j\|^2\le\frac12\|\nabla(n-1)\mathcal Rf\|^2+o(1)$. Since $(n-1)\mathcal R$ has the eigenvalues $\pm\frac{3\cdots(k-1)}{(n+1)\cdots(n+k-3)}$, at most $\frac3{n+1}$ in
 absolute value for $k\ge4$, the claim follows by comparing the two sides degree by degree.
 ```
+
+## Errata after the audit (22 December 2026)
+
+The text above is the audited version (md5 58138fb0e6dc28a7a577471375d93e12); it was not changed. Hostile audit A2 (`audit_hostile_A2.md`) found no error in the proofs. Corrections of wording, credits and remarks (F1–F4 of the audit):
+
+1. *(F1)* "The sharp contraction factor (3/(n+1))²" in the title and in the STATUS paragraph means: 𝒟(IK) ≤ c𝒟(K) near ellipsoids for every c > (3/(n+1))², and for no c < (3/(n+1))². For c = (3/(n+1))² itself it is false, too: exact computation for all n ≥ 3 in `blind_reconstruction_A2.md`, Section 10, and independently for 3 ≤ n ≤ 40 in the audit, Section 4.
+2. *(F2)* Section 9.1, item 3: delete the sentence that begins with "In ℝ³ the branches with icosahedral symmetry"; the number −1.42 is not reproducible. Section 9.2: "for bodies of revolution … it was ≤ 0.55" holds in the listed sample only; there are smooth uniformly convex bodies of revolution in ℝ³ with quotients between 0.59 and 0.60.
+3. *(F3)* Section 12 (proposed sheet text) is replaced by the text on the sheet N112, item (xi): 𝓡 is normalized by 𝓡1 = 1, the bodies are κ_{n−1}^{−1}IK_j, and consequence (b) needs the equality case of the conjecture.
+4. *(F4, credits)* A stability estimate in L² for Problem 5 near the ball is implicit in Lemma 3 of Alfonseca, Nazarov, Ryabogin and Yaskin. An estimate for bodies near the ball in C² is in the deposit of F. D. S. de Melo (DOI 10.5281/zenodo.24842078, Theorem 10.3). The bound 3/(n+1) for the linearization, the position without harmonics of degree 2 and the convergence of I^mK near the ball are in Fish, Nazarov, Ryabogin and Zvavitch (Adv. Math. 226 (2011), Section 2). S. Spektor (arXiv:2607.09412, Corollary 1.5) proves the rate 3/(n+1)+o(1) in neighbourhoods in H^s, s > (n−1)/2, not in L². For C₁ = C₂ inequality (8.1) for Problem 8 is known in substance (Lutwak 1986, Ivaki 2020).

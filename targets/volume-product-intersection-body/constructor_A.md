@@ -265,3 +265,13 @@ we get $V-1\ge\mathbb E[(\varrho-1)^2d]$, and the right side of (4), with $\frac
 $\varrho\in[0.77,1.71]$, $r\ge\max(\sqrt{3/5},\sqrt{3/10}\,\varrho)$ one has $k\le4.96$ and $0.78\,d-k\ge0.29$ (a table with $13$ intervals, checked in interval arithmetic). So (4) gives
 $\log V\le4.96\,e<\log1.6$, then $\log V\ge0.78(V-1)$, and $\mathbb E[(\varrho-1)^2(0.78\,d-k)]\le0$. Hence $\varrho=1$. \hfill$\square$
 ```
+
+## Errata after the audit (22 December 2026)
+
+The text above is the audited version (md5 37ffcb93feaa3850c086c29df02af498); it was not changed. Hostile audit A (`audit_hostile_A.md`) found no error in the proofs. Corrections of wording, credits and rounding:
+
+1. *Proposition 1 is known.* With Ω(K) = ∫f_K^{3/4}du = C^{3/4}∫A_K³du it is the classical affine isoperimetric inequality Ω(K)⁴ ≤ 144π²|K|² (Blaschke, Santaló, Petty). The words "NEW AS FAR AS WE CAN TELL in this form" in Section 9 are withdrawn.
+2. *Credit for the position.* Isotropic position, and the fact that ρ_K^{n+2} then has no harmonic part of degree 2, are used by Alfonseca, Nazarov, Ryabogin and Yaskin (arXiv:2101.08384, Section 4 and the end of Section 8) for bodies near the ball.
+3. *Lemma 6.* The columns "0.78 d", "k" and "difference" were computed from the unrounded s, m, q̂. From the printed rounded entries alone one gets 0.2897 in the first row. Read 0.28 instead of 0.29 in Lemma 6 and in the end of the proof; every positive number is enough.
+4. *Numerical remarks.* "At least 10 for all polytopes that were tested" (Claims, Section 8): in all tests of the audit the quotient is at least 7.7; its limit at the ball is 8 for harmonics of degree 4. "≥ 15" in Section 7 (n = 4, 5, 6): read "≥ 14"; for the cross-polytope in ℝ⁴ the quotient is 14.33.
+5. *Section 11* (proposed sheet text) is replaced. The sheet N113 contains a complete and shorter proof of Theorem B, found in the blind reconstruction (`blind_reconstruction_A.md`, Section 3), with rounder constants; see `AUDIT.md`.

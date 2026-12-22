@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction (N121, third target): boundary centroid, Steiner point, incentre, circumcentre
 
-22 December 2026. Started 10:10 PT. SECOND VERSION, 11:05 PT. Level 1.
+22 December 2026. Started 10:10 PT. First version with Theorems 1, 2, 3: 10:50 PT; all proofs on file 11:05 PT. FINAL VERSION, 11:09 PT. Level 1.
 **Read:** the rules, `blind_statements_A.md` of this folder (md5 410f471e235b7939943288f428500994), `centroid-circumcentre-2/blind_statements_A_part4.md` (md5 51e1014684b67e451377445e32ba3838), and my own report on part 3, `centroid-circumcentre-2/blind_reconstruction_A_part3.md` ([P3]). My report on part 4 in the same folder is [P4]. Nothing else in the two folders was listed or opened; the hints were not opened.
 
 ## 0. Verdicts
@@ -86,3 +86,12 @@ It remains to show c_d < γ*_d.
 So F_d(γ*_d) < 0, c_d < γ*_d and Δ_d ≥ ½γ*_d > ½c_d. ∎
 
 *Remark.* For d = 4 this family gives only 0.3423, less than c_4/2 = 0.3448.
+
+## 4. Checks and literature
+
+*Numerical tests* (not used in any proof, except for the simple decimals in the table of §3; the code is not in the repository).
+- Theorem 2, x a vertex: for 4000 random polygons (exact formulas) all quotients of the two sides were below 1; for 400 random polytopes in dimension 3 the largest was 0.998, with a sampling error of about 0.003.
+- Theorem 3(a): the largest quotient of the two sides for 4000 random polygons was 0.98. Theorem 3(b), (c): see [P4], §7.
+- Proposition 4: numerical integration gives c_3 = 0.59708, c_5 = 0.74812, as in the statement, and G_{d,2}/√3 = 0.3895, 0.4193, 0.4401, 0.4555 for d = 5, 6, 7, 8, against c_d/2 = 0.3741, 0.3942, 0.4089, 0.4201.
+
+*Literature.* See [P3], §5 and [P4], §8 (searches after the proofs were on file). In the plane the maximum of |g(K)−o|/diam K is known (Eggleston 1969, about 0.214). For d ≥ 3 I found nothing on Δ_d. Inequalities between the Steiner point and the incentre, the circumcentre or an arbitrary point of K were not found. As far as I can tell Theorems 1, 2, 3 and Proposition 4 are new; the proofs are short and use standard tools.

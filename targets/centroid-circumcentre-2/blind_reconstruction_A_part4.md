@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction, part 4 (N121, second target): Theorems 7, 8, 9
 
-22 December 2026. Started 10:10 PT. SECOND VERSION, 11:02 PT. Level 1.
+22 December 2026. Started 10:10 PT. First version with Theorems 8(b), 8(c), 9: 10:50 PT; all proofs on file 11:02 PT. FINAL VERSION, 11:09 PT. Level 1.
 **Read:** the rules, `blind_statements_A_part4.md` (md5 51e1014684b67e451377445e32ba3838), `centroid-circumcentre-3/blind_statements_A.md` (md5 410f471e235b7939943288f428500994), and my own `blind_reconstruction_A_part3.md` (quoted as [P3]). Nothing else in the two folders was listed or opened; the hints were not opened.
 
 ## 0. Verdicts
@@ -31,7 +31,7 @@ Let o = 0 and A = {x ∈ K: |x| = R}. A is compact and 0 ∈ conv A (this charac
 **Lemma 3 (d = 2).** Let a > b. Write K = {−b ≤ t ≤ a, f_−(t) ≤ x_2 ≤ f_+(t)} (t = x_1), f_+ concave, f_− convex, ℓ = f_+−f_−. Then f_+ is strictly decreasing, f_− strictly increasing and ℓ strictly decreasing on [b,a].
 *Proof.* b < a ≤ R, so (−R,0) ∉ A and we have P_1, P_2 as in Lemma 2. For b < t < a: f_+(t) ≤ (R²−t²)^{1/2} < (R²−p²)^{1/2} = f_+(p), because |p| ≤ b < t. Since f_+ is concave and p < t, it is strictly decreasing on [t,a]. In the same way f_−(t) > f_−(−c), −c < t. ∎
 
-If a ≤ b, then z_1 < a ≤ (a+b)/2 for each of the four points (they are interior points of K; for s(K) see §4). So for d = 2 we may always assume a > b. Then m := (a+b)/2 is the midpoint of [b,a].
+If a ≤ b, then z_1 < a ≤ (a+b)/2 for each of the four points (they are interior points of K; for s(K) see §5). So for d = 2 we may always assume a > b. Then m := (a+b)/2 is the midpoint of [b,a].
 
 ## 2. Theorem 7
 
@@ -117,9 +117,26 @@ k is even and increasing on [0,π/2], k(0) = 1. The distance of P_1 and P_2 is 2
 
 *Claim:* J(ω,ε) ≥ 2 − D/2, with equality only for ω = ε = 0, D = 2. Let ω_0 ∈ [0,π/6] with 2cos ω_0 = D; so ω_0 ≤ ω ≤ π/2−|ε|. For fixed ε, J is concave in ω. So it is enough to look at the end points.
 (i) ω = π/2−|ε|: J = (π/2)cos²ε + |ε|sin²ε + sin|ε|cos ε, and J − π/2 = sin|ε|(cos ε − (π/2−|ε|)sin|ε|) ≥ 0, because π/2−|ε| ≤ cot|ε|. And π/2 > 2 − √3/2 ≥ 2 − D/2.
-(ii) ω = ω_0: we need N(ω_0) := (π/2)sin ω_0 cos ε + cos ω_0(1+k(ε)) ≥ 2. N is concave in ω_0 ∈ [0,π/6]. N(0) = 1+k(ε) ≥ 2 with equality only for ε = 0. N(π/6) = (π/4)cos ε + (√3/2)(1+k(ε)) > 2: if cos ε ≥ 0.35, then N(π/6) ≥ √3 + 0.27 > 2; if cos ε < 0.35, then |ε| > 1.21, k(ε) > k(1.21) > 1.48 and N(π/6) > 0.866·2.48 > 2. So N ≥ 2, with equality only for ω_0 = ε = 0.
+(ii) ω = ω_0: we need N(ω_0) := (π/2)sin ω_0 cos ε + cos ω_0(1+k(ε)) ≥ 2. N is concave in ω_0 ∈ [0,π/6]. N(0) = 1+k(ε) ≥ 2 with equality only for ε = 0. N(π/6) = (π/4)cos ε + (√3/2)(1+k(ε)) > 2: if cos ε ≥ 0.35, then N(π/6) ≥ √3 + 0.27 > 2; if cos ε < 0.35, then |ε| > 1.21, k(ε) > k(1.21) > 1.48 and N(π/6) > 0.866·2.48 > 2. So N ≥ 2, with equality only for ω_0 = ε = 0. In that case J(ω,0) = (π/2)sin ω + cos ω > 1 for 0 < ω ≤ π/2, so equality in the claim implies also ω = 0.
 If (−1,0) ∈ A, then J_K ≥ π/2 > 2 − D/2 as in (i).
 
 So π|s| ≤ 2 − J_K ≤ D/2, that is |s| ≤ D/(2π), and D ≤ 2R gives |s| ≤ R/π.
 
 *Equality.* If |s| = D/(2π), then ω = ω_0 = ε = 0, D = 2, P_1 = (0,1), P_2 = (0,−1), h_K = 1 on the directions |φ| < π/2, and h_K(φ+π) = |sin φ|. This is the support function of the half-disc {|x| ≤ 1, x_1 ≥ 0}. If |s| = R/π, then D/(2π) ≥ R/π, so D = 2R and we have the same case. Conversely for this half-disc (3) gives π|s| = 2 − 1 = 1 = R = D/2. ∎
+
+## 7. Checks
+
+*Numerical tests* (not used in any proof; the code is not in the repository, since the task names no code folder).
+- Theorems 7 and 8(a): random polytopes in dimension 2, 3, 4 (1500, 1500, 500 bodies, two directions each): the largest quotient of the two sides was 0.86, 0.68, 0.61 for Theorem 7 and 0.91, 0.75, 0.60 for Theorem 8(a). The bodies of §2.3 with ρ = 0.03, δ = 10⁻⁵ give at least 0.9998.
+- d = 2, 4000 random polygons, 60 directions each: the largest quotients were 0.995 (Theorem 8(b)), 0.78 (Theorem 8(c)) and 0.87 (Theorem 9). The trapezoid with δ = 0.001 gives 1.000 in Theorem 8(b) and 0.999 in Theorem 8(c); a polygon with 400 vertices on a half circle gives 0.99999 in Theorem 9.
+- Lemma 1: no violation in random examples in dimension 2, 3, 5.
+
+## 8. Literature
+
+Searched after the proofs were on file, 11:07–11:10 PT: four web searches, eight queries to the arXiv interface. No result came from a copy of this repository. The search was short.
+- *Centroid and circumcentre.* H. G. Eggleston, Compositio Math. 21 (1969), 125–136: in the plane max |g−o| ≈ 0.214·diam K. P. R. Scott, Quart. J. Math. Oxford (2) 40 (1989), 111–117: the bound relative to R (0.4279…, quoted from OEIS A379565; the paper was not opened). I found no result for d ≥ 3 and no bound by the width in the direction of g−o.
+- *Boundary centroid.* F. Nazarov, D. Ryabogin, V. Yaskin (arXiv:2305.15646) and S. Myroshnychenko, D. Ryabogin, K. Tatarko, V. Yaskin (arXiv:2611.11635) compare c(∂K) with g, not with o.
+- *Steiner point, incentre.* I found no inequality for |s(K)−o| or |i−o|. One search summary attributed the bound R/π to arXiv:2010.06315; this is wrong, the Steiner point does not occur in that paper.
+- *Tools.* Lemma 1 is a variant of the usual computation with the contact points in John's theorem (weights λ_j(1+⟨u_j,x⟩)); I did not find it for the smallest enclosing ball in this form. The rest is standard.
+
+**Novelty.** As far as I can tell Theorems 7, 8 and 9 are new.
