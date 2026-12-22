@@ -44,10 +44,10 @@ for d in list(range(3, 21))+[25, 30, 40, 60]:
         for ka in (1e-6, .01, .1, .4, .8, 1.2, 1.6, 1.9, 1.999):
             if s+ka >= d: continue
             for l in list(range(0, 12))+[20, 60]:
-                th = theta(xi, l, d, s, ka); cnt += 1; q1 = (th*(1+xi)).min(); q2 = ((pi-th)/np.minimum(xi, 1)).min()
+                th = theta(xi, l, d, s, ka); cnt += 1; q1 = (th*(1+xi)*(1+l)**2/np.minimum(xi, 1)/min(1, (d+1-s-ka)/2)).min(); q2 = ((pi-th)/np.minimum(xi, 1)).min()
                 if q1 < worst[0]: worst[0], worst[1] = q1, (d, round(s, 3), ka, l)
                 if q2 < worst[2]: worst[2], worst[3] = q2, (d, round(s, 3), ka, l)
-print('(2) %d parameter sets: min theta_l (1+xi) = %.4f at (d,s,kappa,l)=%s ; min (pi-theta_l)/min(xi,1) = %.5f at %s' % (cnt, worst[0], worst[1], worst[2], worst[3]))
+print('(2) %d parameter sets: min theta_l (1+xi)(1+l)^2/(min(xi,1) min(1,N)) = %.4f at (d,s,kappa,l)=%s ; min (pi-theta_l)/min(xi,1) = %.5f at %s' % (cnt, worst[0], worst[1], worst[2], worst[3]))
 print('(3) d=3, s=1.2, kappa_1=1.5: min over kappa in (0,1.5], xi of beta_l/min(xi^2,xi^-3), l=0..5:')
 xi = 10.0**np.linspace(-3, 2.3, 200); res = []
 for l in range(6):

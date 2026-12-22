@@ -934,6 +934,7 @@ problems:
   - mean oscillation
   - logarithmic loss
   recorded: '2026-12-22 02:54 PT'
+  recorded_commit: '4b005e44'
 - id: N029
   slug: the-true-dependence-of-a-n-p-1-on-the-dimension
   title: the true dependence of \(A(n,p,\lambda)-1\) on the dimension \(n\) and on \(\lambda\)
@@ -971,6 +972,7 @@ problems:
   - tilings by cubes
   - Bennett-Sharpley problem
   recorded: '2026-12-22 02:54 PT'
+  recorded_commit: '4b005e44'
 - id: N030
   slug: the-matrix-a-2-conjecture-linear-bound-for-czos
   title: the matrix \(A_2\) conjecture (linear bound for CZOs on \(L^2(W)\))
@@ -3035,6 +3037,7 @@ problems:
   - reverse hypercontractivity
   - box-crossing property
   recorded: '2026-12-22 02:54 PT'
+  recorded_commit: '4b005e44'
 - id: N094
   slug: variance-of-the-total-number-of-nodal-components
   title: Variance of the total number of nodal components for tame ensembles on manifolds
@@ -3618,6 +3621,7 @@ problems:
   - bodies of revolution
   - Petty projection inequality
   recorded: '2026-12-22 02:54 PT'
+  recorded_commit: '4b005e44'
 - id: N109
   slug: bonnesen-klee-uniqueness-from-maximal-sections-a
   title: Bonnesen–Klee uniqueness from maximal sections and projections in odd dimensions

@@ -4,7 +4,7 @@ Curated by Paata Ivanisvili
 
 Source: Z. He, *Pinned p-mean relaxation on finite graphs*, version 1.0, first published 21 December 2026, 9 pp., preprint WRS-P011775, https://worldresearchstate.com/research/papers/WRS-P011775/v/1/ (PDF md5 bbce647a3bb55d1545e821042bda2656; its sha256 agrees with the one in the publication record). "ANP" = Amir, Nazarov, Peres, arXiv:2508.19411v1; "GPZ" = Gan, Peres, Zuo, arXiv:2512.05424v2.
 
-22 December 2026. First version 02:50 PT; Sections 1 to 8 were final at 02:53 PT, before I opened the other report (Section 9). *Independence.* I wrote paper audit 2 of our own paper on N218, so I knew the problem and our proof. I read He's text from the end (Sections 3, 2.3, 2.2, 2.1, then 5, 4) and wrote down my verdict before I opened the sheet N218. For this reading I opened neither the other report, nor a sweep file, nor the files on N218 in `targets/`.
+22 December 2026. First version 02:50 PT; Sections 1 to 8 were final at 02:52 PT (md5 5ed3cc1820a11bbeb11060f0c03a9b1b), before I opened the other report; Section 9 and the sentence in brackets in Section 7 were added afterwards. This is the final version. *Independence.* I wrote paper audit 2 of our own paper on N218, so I knew the problem and our proof. I read He's text from the end (Sections 3, 2.3, 2.2, 2.1, then 5, 4) and wrote down my verdict before I opened the sheet N218. For this reading I opened neither the other report, nor a sweep file, nor the files on N218 in `targets/`.
 
 ## 1. Verdict
 
@@ -121,7 +121,7 @@ He has, and our sheet does not: the lower bound n³log(1/ε) for every order of 
 
 ## 7. Provenance and reception
 
-One named author with a university affiliation. One version, no referee report, no statement about automated assistance in the text or in the record. The file was made on 20 December 2026, 18:23 PT, and first published on 21 December 2026. Our own proof is about one day younger (first commit of this repository that contains it: 21 December 2026, 21:48 PT). So the priority for the conjecture and for the worst-case order is He's. Our proof was found independently.
+One named author with a university affiliation. One version, no referee report, no statement about automated assistance in the text or in the record. The file was made on 20 December 2026, 18:23 PT, and first published on 21 December 2026. [`sweep3_F.md` and `sweep3_G_he.md`: public in the author's code repository since 20 December, 20:15 PT, that is 21 December, 04:15 UTC.] Our own proof is about one day younger (first commit of this repository that contains it: 21 December 2026, 21:48 PT). So the priority for the conjecture and for the worst-case order is He's. Our proof was found independently.
 
 Search on 22 December 2026, 02:45 PT (publication page, arXiv, DataCite, Zenodo, web): no later version, no erratum, no objection, no comment, no other proof. GPZ is still at version 2 (3 November 2026), which leaves both points open for p > 2.
 
@@ -132,3 +132,17 @@ Search on 22 December 2026, 02:45 PT (publication page, arXiv, DataCite, Zenodo,
 *Previous results, new item:* \textbf{Solution.} Z.~He \cite{He26} (version~1.0, first published on 21~December 2026, unrefereed) proves the conjecture with $\beta_p^*=\beta_p$, and more: for every $1<p<\infty$, all large $n$ and all $\epsilon\in(0,\frac12]$ the supremum of $\E[\tau_p^*(\epsilon)]$ over all graphs with $n$ inner vertices, all boundary sets and all $f_0$ has the order $n^{2p/(p-1)}\epsilon^{-(2-p)/(p-1)}$ if $1<p<2$ and $n^{\beta_p}\log\frac1\epsilon$ if $p\ge2$; the upper bounds hold for all $n\ge1$. The same paper answers two questions of \cite{GPZ} in the negative: for $p>2$ the maximal expected time on a given graph is not bounded by $C_p|V||E|\operatorname{diam}(G)\log(N/\epsilon)$, and it is not bounded by a constant times the one for $p=2$.
 
 *Bibliography:* \bibitem{He26} Z.~He, \emph{Pinned $p$-mean relaxation on finite graphs}, unrefereed preprint WRS-P011775, version~1.0, 21~December 2026; \url{https://worldresearchstate.com/research/papers/WRS-P011775/v/1/}.
+
+## 9. Comparison with reading A
+
+Reading A (`deep_check_N218_A.md`, final version 02:46 PT) was opened at 02:53 PT. **Both readings have the same result for every statement:** Sections 2 to 5 of the text are correct, no gap, nothing to repair. They also agree on the match with Question 6.2, on Section 4.2 (correct, but not a bound in terms of simple parameters of the graph), on the two negative answers to GPZ, and on the list of what is not in the text. Both found independently that the factors with D follow from his method and that log(1/ε) for constant boundary values follows by rescaling. No contradiction.
+
+Points that only one reading has:
+
+- *A, Section 5:* a two-line proof of the fast side at p = 2 without GPZ, Proposition 1.6. An update replaces |x_i| by at most (|x_{i−1}|+|x_{i+1}|)/3, so E Σ|x_i(t)| ≤ (1−1/(3m))^t Σ|x_i(0)|. I checked it. So the negative answer to Question 6.1 does not depend on GPZ.
+- *A, Section 2:* the constants of the proof tend to infinity for p ↓ 1, p ↑ 2 and p → ∞. Correct; for p ↑ 2 this cannot be avoided in the form ε^{−(2−p)/(p−1)}, because at p = 2 the order is log(1/ε).
+- *B, 4.11:* the integer part of t* in the proof of GPZ, Lemma 4.5.
+
+*One more statement of ours that is not in his text* (it is named in the final version of our paper): the mean time in which the error is halved is ≤ C_pn³D^{θ_p} for p ≥ 2, **whatever the size δ of the error is**. I compared this with his estimates. Let the error be δ, so 0 ≤ g ≤ δ. The same proofs give H ≤ C_pn²δ² after the first sweep, and W ≤ C_p(Y+n^aδ^{2/q}Y^α) in place of (7). So the bands from n²δ² down to δ²n^{−q} cost Cn^β together. But the error is halved only when H ≤ c_pδ^pn^{−q}, and for p > 2 there are about (p−2)log₂(1/δ) further bands of full cost. So his argument gives C_pn^β(1+(p−2)log(1/δ)) for one halving. The uniform bound is an additional result for p > 2.
+
+*Other places that are touched.* Sheet N217, item "Boundary analogue": GPZ, Question 6.1, has the answer no. The same author has a two-page text on Question 6.1 of ANP itself, *A star obstruction to comparing consensus times from the same initial profile* (WRS-P011937, 21 December 2026). I read it: correct; one leaf of a star at 1, p₁ = 2 and p₂ = p > 2 fixed, ε a negative power of the size, or ε = 1/6 and p₂ growing. This is the example of Theorem A on the sheet N217, which was recorded on 5 December 2026 and is therefore earlier; Theorem B there (all three parameters fixed) is stronger.
