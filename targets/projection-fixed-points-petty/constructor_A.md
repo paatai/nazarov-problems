@@ -170,3 +170,11 @@ For the classification one would need a global version. Away from prisms and ell
 ## 9. Literature and credits
 
 The inequality Π²K ⊂ 8|K|K for zonoids and its equality case are due to Saroglou (arXiv:1409.4347, Theorem 1.2); that it is Hlawka's inequality for the four vectors z_i, and the exact remainder in (1.3), I have not seen in the literature. The instability of circular cylinders under small strictly convex summands was computed in `targets/projection-body-fixed-points`. Local results near ellipsoids: Saroglou–Zvavitch 2017, Ivaki 2018, and the ninth pass of this project. I know no earlier result near prisms; two web searches (22 December 2026) and the papers listed on the sheet N108 gave none. This is not a complete literature search.
+
+## Errata after the audit
+Added at the record, 22 December 2026, 09:01 PT. The text above is the audited version (md5 ded19f5e5720f7132f991b876c6dcf06). No statement and no step of a proof is changed.
+1. *Title (F1).* Prisms are not isolated solutions: prisms over neighbouring bases are solutions, too. Read: every solution close to a prism whose base is not a parallelogram is a prism.
+2. *Sections 1 and 9, credits (F3).* The four-fold formula for h_{Π²K} and the reduction of Π²K ⊂ 8|K|K to an inequality for four vectors are in Saroglou, arXiv:1409.4347, (12), (15) and Lemma 4.1. Not found there: that the inequality for four vectors is Hlawka's inequality for the vectors z_i, and the exact remainder.
+3. *Section 6 (F5).* The equality case of Saroglou's inequality P ≤ 8 is not needed. Since |ΠK| = ⅓∫h_{Π²K}dS_K, the remainder in Section 1 gives 8−P(K) = (16/(9|K|²))∫∫m(x·z₁,…,x·z₄)dN⁴dS_K(x) for every zonoid K. If N has full support, so has S_K, and P(K) < 8. This applies to (1−t)K+tB, t > 0, and to strictly convex solutions (part (b) of Theorem 1 in `targets/projection-body-fixed-points-3d`).
+4. *Section 6.* The fixed points of Π² in the space of zonoids modulo GL(3) are the K with Π²K = TK, T ∈ GL(3). Then P(Π²K) = P(K), so Π²K = cK.
+5. The blind reconstruction has a different proof of Theorem 1; the sheet describes that proof and mentions this one.

@@ -65,4 +65,4 @@ Nothing in the statement of N118.
 - `targets/busemann-k-intersection/AUDIT.md` and `targets/busemann-k-intersection-2/AUDIT.md` (state before this target).
 
 ## Recorded
-22 December 2026, 09:05 PT: sheet N118 (theorem, corollary and full proof first; the earlier results as a short summary; new references), `/tmp/coord/log/N118.md`, `/tmp/coord/progress/N118.md`, `/tmp/coord/yaml/N118.yaml`, `catalog/openness/D_convex.md` (one line in P137-Q7). The paper `paper/busemann-k-intersection-full` is in preparation; the sheet does not name it yet.
+22 December 2026, 09:05 PT: sheet N118 (theorem, corollary and full proof first; the earlier results as a short summary; new references; `problem.tex` md5 22fb8b1eaf015e73398ce4fd24d68008, 9 pages), `/tmp/coord/log/N118.md`, `/tmp/coord/progress/N118.md`, `/tmp/coord/yaml/N118.yaml`, `catalog/openness/D_convex.md` (one line in P137-Q7). The paper `paper/busemann-k-intersection-full` is in preparation; the sheet does not name it yet.

@@ -282,7 +282,7 @@ at most $\frac12R'|V|$ in total. Every other edge gives a representation of some
 $\frac12A|V|=|\mathcal E|\le(\frac12R'+K)|V|$. \qed
 
 \emph{Ideas of the proof of (xii).} There are two proofs, both by induction on $d$. In the first one we may assume that the part of $f$ with exactly $d$ active variables is not too
-small. We divide the variables into $d$ groups. By iterated use of the Cauchy--Schwarz inequality, $\P(|f|\le\varepsilon)^{2^d}$ is at most the probability that an
+small; otherwise the induction hypothesis for the rest of $f$ is enough. We divide the variables into $d$ groups. By iterated use of the Cauchy--Schwarz inequality, $\P(|f|\le\varepsilon)^{2^d}$ is at most the probability that an
 alternating sum of $2^d$ copies of $f$, in which every group of variables is taken from one of two independent samples, is at most $2^d\varepsilon$ in modulus. Only monomials with exactly
 one active variable in every group survive in this sum. We condition on one group after another. This leads to sums $\sum_jp_j(z_j)$ of independent terms with vector-valued polynomials $p_j$,
 and a Gaussian projection reduces them to real sums $\sum_ju_j(\theta_j)$, $z_j=e^{2\pi i\theta_j}$, where $u_j$ is a real trigonometric polynomial of degree at most $D$ with mean zero. For
@@ -291,14 +291,14 @@ multiplied by a common random phase. At every point $z$ the mean of $|f|^2$ over
 vector-valued polynomial of the same kind with at most $d-1$ active variables in every monomial and $\|h\|_2^2\ge c\sum_{k\ne0}|c_k|^2$. About $\log(1/\varepsilon)$ independent
 repetitions give a power of $\varepsilon$.
 
-\emph{From (xii) to (xi).} Let $s=0$, $f(x)=\sum_kc_ke^{2\pi i(k\cdot N)x}$ with $k\cdot N=\sum_jk_jN_j$, and $\|f\|=1$. For every $\theta\in[0,1)^n$ there is a real number $y=y(\theta)$ such that
+\emph{From (xii) to (xi).} It is enough to consider $s=0$ and finite sums $f(x)=\sum_kc_ke^{2\pi i(k\cdot N)x}$, $\|f\|=1$, where $k\in\Z^n$ is as in (xii) and $k\cdot N=\sum_jk_jN_j$. For every $\theta\in[0,1)^n$ there is a real number $y=y(\theta)$ such that
 each $N_jy$ differs from $\theta_j$ modulo $1$ by at most $\frac1{2(Q-1)}$; one corrects the digits one after another. By Parseval's formula the functions $x\mapsto f(x+y)$ and
 $x\mapsto\sum_kc_ke^{2\pi i((k\cdot N)x+k\cdot\theta)}$ have a distance of at most $\pi dD/(Q-1)$ in $L^2(\mathbb T)$. For fixed $x$ the second one is a function of $\theta$ as in (xii).
 Translations preserve $\mu$, so with $\theta$ uniformly distributed we get
 \[
 \mu\{|f|\le\varepsilon\}\le C(2\varepsilon)^c+\Bigl(\frac{\pi dD}{(Q-1)\varepsilon}\Bigr)^2\qquad(0<\varepsilon\le\tfrac12).
 \]
-If $\varepsilon$ is small and then $Q$ is large, the right side is at most $m/2$, and $\int_E|f|^2d\mu\ge\frac m2\varepsilon^2$ for $\mu(E)\ge m$. This is (a). For (b) the first $J$ digits are not
+If first $\varepsilon$ is chosen small and then $Q$ large, the right side is at most $m/2$, and $\int_E|f|^2d\mu\ge\frac m2\varepsilon^2$ for $\mu(E)\ge m$. This is (a). For (b) the first $J$ digits are not
 replaced by independent phases, where $J$ is of order $\log^{1/(d+\kappa)}(1/\varepsilon)$. They contribute at most $(3DJ)^d$ frequencies, and for these one uses Nazarov's form of Tur\'an's lemma
 \cite[Theorem~1.4]{N93}. In (c) $\mathcal G$ is the disjoint union of the incidence graphs of the projective planes over all prime fields, and the $r_v$ are the numbers $2^{4^j}$; so
 $\Lambda_1\cup\Lambda_2\subset\Sigma_{2,1}(N)$ with $N_j=2^{4^j}$.
@@ -322,8 +322,10 @@ $\Lambda\subset s+\Sigma_{d,D}(N)$, that depends only on $d$, $D$ and $\mu(E)$; 
 
 The proofs in this section were generated using Grok Bot using Grok Build.
 
-Audit records: \texttt{targets/zygmund-union-2/AUDIT.md} (sets of measure larger than $1/2$, cube model), \texttt{targets/zygmund-union/AUDIT.md}
-(items (i)--(ix)), \texttt{targets/union-two-spectra-2/AUDIT.md} (items (x)--(xii) and the second condition in the cube model).\\
+\noindent Audit records:\\
+\texttt{targets/zygmund-union-2/AUDIT.md} (sets of measure larger than $1/2$, cube model);\\
+\texttt{targets/zygmund-union/AUDIT.md} (items (i)--(ix));\\
+\texttt{targets/union-two-spectra-2/AUDIT.md} (items (x)--(xii), second condition in the cube model).\\
 Paper: Curated by Paata Ivanisvili, \emph{On Nazarov's question about unions of two Zygmund spectra} (\texttt{paper/zygmund-union/main.pdf}, 22~pp.,
 version~2; paper final, passed two independent paper audits). It contains items (i)--(ix), not the results on sets of measure larger than $1/2$ and on the cube
 model, and not items (x)--(xii).
