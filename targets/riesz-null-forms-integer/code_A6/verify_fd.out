@@ -5,3 +5,6 @@ Output of verify_fd.py (exact rational arithmetic)
 (s,d) = (21,60): K = 2, 79 coefficients, degree of P: 14 in X, 14 in e; l < 60 by Sturm, l >= 60 with k = 0, c = 100: OK (26 s)
 (s,d) = (23,60): K = 2, 89 coefficients, degree of P: 15 in X, 15 in e; l < 60 by Sturm, l >= 60 with k = 0, c = 100: OK (53 s)
 (s,d) = (25,60): K = 2, 99 coefficients, degree of P: 16 in X, 16 in e; l < 60 by Sturm, l >= 60 with k = 0, c = 100: OK (97 s)
+(s,d) = (27,60): K = 2, 108 coefficients, degree of P: 17 in X, 17 in e; l < 60 by Sturm, l >= 60 with k = 0, c = 100: OK (160 s)
+(s,d) = (31,60): K = 2, 131 coefficients, degree of P: 19 in X, 19 in e; l < 60 by Sturm, l >= 60 with k = 0, c = 100: OK (275 s)
+ALL CHECKS PASSED

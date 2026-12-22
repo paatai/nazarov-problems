@@ -1,0 +1,12 @@
+C3: h_{Pi^2K}(x) from facets of K and of Pi K, against 4 V_2(int K_x(t)dt); K = conv(+-random points), 10 to 60 vertices
+   largest relative difference (720 directions): 0.0007530117982668116
+C2 for random zonotopes: volume, h_{Pi^2K}, remainder against the values from the facets
+   largest relative errors: volume 2.7e-15, h 3.6e-07, remainder 3.6e-07, pointwise (1.3) 7.5e-16  range of h_{Pi^2K}/(|K|h_K): 7.3903 8.0000
+P = |Pi K|/|K|^2 for random zonotopes (Theorem A of Saroglou: = 8 for 5 segments and for prism+segment, < 8 otherwise)
+    4 random segments: P from 7.999999 to 8.000001
+    5 random segments: P from 8.000000 to 8.000001
+    6 random segments: P from 7.950757 to 7.999256
+    7 random segments: P from 7.885787 to 7.989407
+    8 random segments: P from 7.881679 to 7.977546
+   10 random segments: P from 7.798709 to 7.948097
+   prism over a random 2m-gon + random segment, m=3,5,8: [np.float64(7.999999), np.float64(8.0), np.float64(8.0)] ; + 2 random segments: [np.float64(7.973125), np.float64(7.985957), np.float64(7.9452)]

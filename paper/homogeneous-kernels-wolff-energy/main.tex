@@ -9,16 +9,13 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
-\newtheorem{quoted}{Theorem}
-\renewcommand{\thequoted}{\Alph{quoted}}
-\theoremstyle{remark}
-\newtheorem{remark}[theorem]{Remark}
 \numberwithin{equation}{section}
 \raggedbottom
 \emergencystretch=1.5em
 
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\Z}{\mathbb{Z}}
+\newcommand{\cH}{\mathcal{H}}
 \newcommand{\N}{\mathbb{N}}
 \newcommand{\cE}{\mathcal{E}}
 \newcommand{\cG}{\mathcal{G}}
@@ -44,7 +41,7 @@
 \keywords{Calder\'on--Zygmund operator, homogeneous kernel, Riesz transform, Wolff energy, square function, positive definite kernel, spherical harmonics}
 
 \begin{abstract}
-Let $1<s<d$, where $s$ is not an integer, and let $\mu$ be a locally finite measure without atoms on $\R^d$. Jaye and Nazarov proved that all $s$-dimensional Calder\'on--Zygmund operators with smooth odd kernels are bounded on $L^2(\mu)$ if and only if the Wolff energy of the restriction of $\mu$ to every cube $Q$ is at most a constant times $\mu(Q)$. They asked whether it is enough to assume that the operators with homogeneous kernels are bounded. We prove that it is. It even suffices to consider the kernels $|x|^{-s}Y(x/|x|)$, where $Y$ is a spherical harmonic of odd degree at most $D(d,s)$. The proof uses an explicit function of three points: a power of the area of the triangle times a kernel that is known from the study of the Riesz transform of order $\min(s,3)$. This function is positive semi-definite about each of the three points. Its sum over the three points can be expanded in homogeneous kernels, and the tail of the expansion is controlled by a small multiple of the Wolff energy. We also show that the dual certificates that rule out an argument of this kind for the Riesz transform alone, when $s$ and $d-s$ are large, do not exist for the class of all homogeneous odd kernels.
+Let $1<s<d$, where $s$ is not an integer, and let $\mu$ be a locally finite measure without atoms on $\R^d$. Jaye and Nazarov proved that all $s$-dimensional Calder\'on--Zygmund operators with smooth odd kernels are bounded on $L^2(\mu)$ if and only if the Wolff energy of the restriction of $\mu$ to every cube $Q$ is at most a constant times $\mu(Q)$. They asked whether it is enough to assume that the operators with homogeneous kernels are bounded. We prove that it is. It even suffices to consider the kernels $|x|^{-s}Y(x/|x|)$, where $Y$ is a spherical harmonic of odd degree at most $D(d,s)$. The proof uses an explicit function of the three vertices of a triangle, which contains a power of the area. This function is positive semi-definite about each vertex. Its sum over the three vertices can be expanded in homogeneous kernels, and the tail of the expansion is controlled by a small multiple of the Wolff energy. We also show that the dual certificates that rule out an argument of this kind for the Riesz transform alone, when $s$ and $d-s$ are large, do not exist for the class of all homogeneous odd kernels.
 \end{abstract}
 
 \maketitle
@@ -90,41 +87,43 @@ Let $1<s<d$ and $s\notin\Z$. There are an odd integer $D\ge1$ and a constant $C$
 
 Theorem~\ref{thm:main} follows from Theorem~\ref{thm:finite}: there is $\lambda=\lambda(d,s)$ such that the kernels $\lambda^{-1}K_{lm}$ with odd $l\le D$ satisfy \eqref{eq:CZ}, so the hypothesis of Theorem~\ref{thm:finite} holds with $\lambda A$ in place of $A$. Together with the theorem of Jaye and Nazarov we get the following equivalence for $s\in(1,d)\setminus\Z$ and measures $\mu$ without atoms. (i) All operators $T_K$ with kernels \eqref{eq:CZ} are bounded on $L^2(\mu)$, with one constant. (ii) $T_K$ is bounded on $L^2(\mu)$ for every homogeneous odd kernel $K$, with a norm that may depend on $K$. (iii) $T_{K_{lm}}$ is bounded on $L^2(\mu)$ for all odd $l\le D(d,s)$ and all $m$. (iv) The condition \eqref{eq:wolff} holds with some constant $C$.
 
-The kernels $K_{1m}$ are multiples of the components of $u|u|^{-s-1}$, up to the choice of the basis. So the conjecture that the $s$-Riesz transform alone suffices is the statement that one can take $D=1$ in Theorem~\ref{thm:finite}; see Section~\ref{ss:known}. For $s\le3$ our proof gives $D=1$. The main step is an inequality for the Wolff energy of every measure with bounded support and growth of order $s$; see Proposition~\ref{prop:ineq}.
+The components of $u|u|^{-s-1}$ are linear combinations of the kernels $K_{1m}$, and conversely. So the conjecture that the $s$-Riesz transform alone suffices is the statement that one can take $D=1$ in Theorem~\ref{thm:finite}; see Section~\ref{ss:known}. For $1<s<3$ this is \cite[Theorem~1.4(b) and Corollary~1.3(a)]{RSF}. So it remains to prove Theorem~\ref{thm:finite} for $s>3$. The main step will be an inequality for the Wolff energy of every measure with bounded support and growth of order $s$; see Proposition~\ref{prop:ineq}.
+
+The following qualitative consequence is known for the $s$-Riesz transform alone if $0<s<1$ or $d-1<s<d$, and for the pairs $(s,d)$ in \cite{RSF,SFR}; see \cite[Section~1.1]{RSF}. We write $\cH^s$ for the $s$-dimensional Hausdorff measure.
+
+\begin{corollary}\label{cor:hausdorff}
+Let $1<s<d$, $s\notin\Z$, let $D$ be the number in Theorem~\textup{\ref{thm:finite}}, and let $\mu$ be a measure without atoms with $\cH^s(\supp\mu)<\infty$. If $T_{K_{lm}}$ is bounded on $L^2(\mu)$ for all odd $l\le D$ and all $m$, then $\mu=0$.
+\end{corollary}
+
+\begin{proof}
+Let $Q$ be a cube and $\nu=\mu|_Q$. By Theorem~\ref{thm:finite} $\int_0^\infty(r^{-s}\nu(B(x,r)))^2\frac{dr}r<\infty$ for $\nu$-almost every $x$. As $t^{-s}\nu(B(x,t))\ge2^{-s}r^{-s}\nu(B(x,r))$ for $r\le t\le2r$, it follows that $r^{-s}\nu(B(x,r))\to0$ as $r\to0$ for these $x$. By a density theorem \cite[Theorem~6.9(1)]{Mat95} this implies $\nu(\R^d)\le\eps\,\cH^s(\supp\mu)$ for every $\eps>0$. So $\mu(Q)=0$.
+\end{proof}
 
 \subsection{The kernel}\label{ss:kernel}
-Let $1<s<d$; here $s$ may be an integer. We put
-\begin{equation}\label{eq:s0}
-s_0=\min\{s,3\},\qquad a=\tfrac12(s-s_0)\ge0 .
-\end{equation}
-For three distinct points $x,y,z\in\R^d$ let throughout
+Let $3<s<d$; here $s$ may be an integer. For three distinct points $x,y,z\in\R^d$ let throughout
 \[
-p=|x-y|,\qquad q=|x-z|,\qquad r=|y-z| ,
+p=|x-y|,\qquad q=|x-z|,\qquad r=|y-z| .
 \]
-and with $K_0(u)=u|u|^{-s_0-1}$ let
-\begin{equation}\label{eq:B0}
-B^0_x(y,z)=\frac{r^{1-s_0}-q^{1-s_0}}{p^{s_0+1}}+\frac{r^{1-s_0}-p^{1-s_0}}{q^{s_0+1}}+(s_0-1)\bigl[K_0(y-x)\cdot K_0(y-z)+K_0(z-x)\cdot K_0(z-y)\bigr].
-\end{equation}
-This is the kernel of \cite[(1.2)]{RSF} for the order $s_0$. We say that $x,y,z$ form a \emph{triangle} if they do not lie on a line. Then $\alpha,\beta,\gamma\in(0,\pi)$ denote its angles at $x,y,z$, and
+We say that $x,y,z$ form a \emph{triangle} if they do not lie on a line. Then $\alpha,\beta,\gamma\in(0,\pi)$ denote its angles at $x,y,z$, and
 \begin{equation}\label{eq:area}
 \Delta=\Delta(x,y,z)=pq\sin\alpha=pr\sin\beta=qr\sin\gamma
 \end{equation}
-is twice its area. We define for triangles
-\begin{equation}\label{eq:Bdef}
-B_x(y,z)=\Delta(x,y,z)^{-(s-s_0)}\,B^0_x(y,z),
+is twice its area. For triangles we define
+\begin{equation}\label{eq:B}
+B_x(y,z)=4\,\Delta^{3-s}\,\frac{\cos\alpha\,\cos(\beta-\gamma)}{(pqr)^2} .
 \end{equation}
-and for a function $F\colon(-1,1)\to\R$
+This function is symmetric in $y$ and $z$ and homogeneous of degree $-2s$. We call $B_x(y,z)+B_y(x,z)+B_z(x,y)$ its \emph{vertex sum}, and we use the same word for other functions of three points. For a function $F\colon(-1,1)\to\R$ let
 \begin{equation}\label{eq:SigmaF}
 \Sigma_F(x,y,z)=(pq)^{-s}F(\cos\alpha)+(pr)^{-s}F(\cos\beta)+(qr)^{-s}F(\cos\gamma).
 \end{equation}
-The function $\Sigma_F$ is symmetric in the three points. For a function $B_x(y,z)$ of three points we call $B_x(y,z)+B_y(x,z)+B_z(x,y)$ its \emph{vertex sum}. A measure $\nu$ has \emph{growth} $\Lambda$ if $\nu(B(x,r))\le\Lambda r^s$ for all $x\in\R^d$ and $r>0$.
+This is a symmetric function of the three points. A measure $\nu$ has \emph{growth} $\Lambda$ if $\nu(B(x,r))\le\Lambda r^s$ for all $x\in\R^d$ and $r>0$.
 
 \begin{proposition}\label{prop:kernel}
-Let $1<s<d$.
+Let $3<s<d$.
 \begin{enumerate}
-\item[(a)] The vertex sum of the function \eqref{eq:Bdef} is $\Sigma_G$ with
+\item[(a)] The vertex sum of the function \eqref{eq:B} is $\Sigma_G$ with
 \begin{equation}\label{eq:G}
-G(c)=2(s_0-1)\,c\,(1-c^2)^{-a}\qquad(|c|<1).
+G(c)=4c\,(1-c^2)^{-\frac{s-3}2}\qquad(|c|<1).
 \end{equation}
 \item[(b)] Let $\nu$ be a measure with bounded support and growth $\Lambda<\infty$, let $x\in\R^d$ and $\delta>0$. Then the integral
 \begin{equation}\label{eq:Q}
@@ -132,16 +131,19 @@ G(c)=2(s_0-1)\,c\,(1-c^2)^{-a}\qquad(|c|<1).
 \end{equation}
 converges absolutely, and
 \begin{equation}\label{eq:squares}
-\cQ_{x,\delta}(\nu)\ge\sum_{l\ge0}\sum_m\int_\R b_l(\tau)\,\Bigl|\int_{|y-x|>\delta}|y-x|^{-s-i\tau}\,Y_{lm}\Bigl(\frac{y-x}{|y-x|}\Bigr)d\nu(y)\Bigr|^2d\tau ,
+\cQ_{x,\delta}(\nu)\ge\sum_{l\ge0}\sum_m\int_\R b_l(\tau)\,\Bigl|\int_{|y-x|>\delta}|y-x|^{-s-i\tau}\,Y_{lm}\Bigl(\frac{y-x}{|y-x|}\Bigr)d\nu(y)\Bigr|^2d\tau .
 \end{equation}
-where the functions $b_l\colon\R\to\R$ are given by \eqref{eq:bl} below; they are continuous, even, and positive on $\R\setminus\{0\}$.
+Here $b_l$ is the continuous even function on $\R$ that is given for $\tau\ne0$ by
+\begin{equation}\label{eq:bl}
+b_l(\tau)=\frac{\pi^{\frac d2-1}\,\Gamma(\frac d2)}4\;\tau^2\bigl(\tau^2+l(l+d-2)+1\bigr)\,\biggl|\frac{\Gamma\bigl(\frac{l-1+i\tau}2\bigr)}{\Gamma\bigl(\frac{l+d+1+i\tau}2\bigr)}\biggr|^2 .
+\end{equation}
 \end{enumerate}
 \end{proposition}
 
-If $s\le3$, then $a=0$, $B_x=B_x^0$ and $G(c)=2(s-1)c$; this case is contained in \cite{RSF}. If $s>3$, then $s_0=3$, $2a=s-3$ and $G(c)=4c(1-c^2)^{-(s-3)/2}$.
+For $s=3$ the function \eqref{eq:B} is the kernel that was found in \cite[(1.2)]{RSF} for the $3$-Riesz transform, in another form. The new point is the factor $\Delta^{3-s}$.
 
 \subsection{The opposite question}\label{ss:dual}
-For $s>3$ our proof does not work with the kernel $u|u|^{-s-1}$ alone, and for this kernel the method has a limit. The vertex sum that belongs to the $s$-Riesz transform is $\Sigma_F$ with $F(c)=c$. Suppose that $s\ge62$ and $d-s\ge36$, or that $s\ge32$ and $d-s\ge60$. Then $(pq)^{-s}\cos\alpha$ is the only continuous function of $p,q,r$ with this vertex sum that is symmetric in $y$ and $z$, homogeneous of degree $-2s$, at most a constant times $(\max\{p,q,r\}\min\{p,q,r\})^{-s}$ in absolute value, and positive semi-definite in $(y,z)$ \cite[Theorem~1.4]{SFR}. The quadratic form of this function is $|T_{K,\delta}\nu(x)|^2$ with $K(u)=u|u|^{-s-1}$, and it gives no information on other square functions. The proof in \cite{SFR} is by duality. Let $\delta_0=d-s$. For $\sigma=(\sigma_1,\sigma_2,\sigma_3)$ with $0<\sigma_i<\frac12\delta_0$ and $\sigma_1+\sigma_2+\sigma_3=\delta_0$ let $S_\sigma(P,Q,R)$ be the sum of $P^{-\sigma_{\pi1}}Q^{-\sigma_{\pi2}}R^{-\sigma_{\pi3}}$ over the distinct permutations of $\sigma$; here $P,Q,R$ stand for $p^2,q^2,r^2$. For a finite real linear combination $\Phi$ of such functions let
+For $s>3$ our proof does not work with the kernel $u|u|^{-s-1}$ alone, and for this kernel the method has a limit. Let $1<s<d$. The function $(x-y)\cdot(x-z)\,|x-y|^{-s-1}|x-z|^{-s-1}=(pq)^{-s}\cos\alpha$ belongs to the $s$-Riesz transform; its vertex sum is $\Sigma_F$ with $F(c)=c$. Suppose that $s\ge62$ and $d-s\ge36$, or that $s\ge32$ and $d-s\ge60$. Then $(pq)^{-s}\cos\alpha$ is the only continuous function of $p,q,r$ with this vertex sum that is symmetric in $y$ and $z$, homogeneous of degree $-2s$, at most a constant times $(\max\{p,q,r\}\min\{p,q,r\})^{-s}$ in absolute value, and positive semi-definite in $(y,z)$ \cite[Theorem~1.4]{SFR}. The proof in \cite{SFR} is by duality. Let $\delta_0=d-s$. For $\sigma=(\sigma_1,\sigma_2,\sigma_3)$ with $0<\sigma_i<\frac12\delta_0$ and $\sigma_1+\sigma_2+\sigma_3=\delta_0$ let $S_\sigma(P,Q,R)$ be the sum of $P^{-\sigma_{\pi1}}Q^{-\sigma_{\pi2}}R^{-\sigma_{\pi3}}$ over the distinct permutations of $\sigma$; here $P,Q,R$ stand for $p^2,q^2,r^2$. For a finite real linear combination $\Phi$ of such functions let
 \begin{equation}\label{eq:psi}
 \psi(t,c)=\Phi(e^t,e^{-t},2\cosh t-2c),\qquad\wh\psi_l(\tau)=\int_\R\int_S\psi(t,\omega\cdot\ee)\,P_l(\omega\cdot\ee)\,e^{-i\tau t}\,d\omega\,dt ,
 \end{equation}
@@ -154,96 +156,150 @@ Let $1<s<d$, where $s$ may be an integer, and let $\Phi$ be a finite real linear
 \end{proposition}
 
 \subsection{What was known, and what stays open}\label{ss:known}
-For $0<s<1$ \cite{MPV05} and for $d-1<s<d$ \cite{JNRT20} the boundedness of the $s$-Riesz transform implies \eqref{eq:wolff}. So the question about homogeneous kernels was asked for $1<s<d-1$. The conjecture that the $s$-Riesz transform suffices for all $s\in(0,d)\setminus\Z$ is called the Mateu--Prat--Verdera conjecture \cite[Section~1.1]{JNT18}. Jaye, Nazarov and Tolsa \cite[Theorem~1.3]{JNT18} proved that for \eqref{eq:wolff} it suffices that the operators with the kernels $\ph(|u|)\,u|u|^{-s-1}$ are bounded, where $\ph\in C^\infty(0,\infty)$ and $|\ph^{(k)}(t)|\le C_kt^{-k}$. The only homogeneous kernels in this class are multiples of $u|u|^{-s-1}$. For $0<s<1$ and $d=2$ Chousionis and Prat \cite[Theorem~1.1]{CP16} studied the homogeneous kernels $u_i^{2j-1}|u|^{1-2j-s}$, $i=1,2$, for fixed $j\ge1$; the capacity that belongs to them is comparable with a Riesz capacity, and the proof goes through the Wolff energy. For the same kernels with $s=1$ see \cite{CMPT12}. The conjecture was proved in \cite{RSF} if $d\le11$ or $\min\{s,d-s\}\le3$ (and for some more pairs), and in \cite{SFR}, with the help of exact computations, if $d\le51$ or $\min\{s,d-s\}\le13$. In these cases one can take $D=1$ in Theorem~\ref{thm:finite}, and Theorem~\ref{thm:main} is not new. The proof below is uniform in $s$ and $d$ and uses no computation. As far as we know, Theorems~\ref{thm:main} and~\ref{thm:finite} are new for the other pairs, and so are Propositions~\ref{prop:kernel} for $s>3$ and~\ref{prop:dual}.
+For $0<s<1$ \cite{MPV05} and for $d-1<s<d$ \cite{JNRT20} the boundedness of the $s$-Riesz transform implies \eqref{eq:wolff}. So the question about homogeneous kernels was asked for $1<s<d-1$. The conjecture that the $s$-Riesz transform suffices for all $s\in(0,d)\setminus\Z$ is called the Mateu--Prat--Verdera conjecture \cite[Section~1.1]{JNT18}. Jaye, Nazarov and Tolsa \cite[Theorem~1.3]{JNT18} proved that for \eqref{eq:wolff} it suffices that the operators with the kernels $\ph(|u|)\,u|u|^{-s-1}$ are bounded, where $\ph\in C^\infty(0,\infty)$ and $|\ph^{(k)}(t)|\le C_kt^{-k}$. The only homogeneous kernels in this class are multiples of $u|u|^{-s-1}$. For $0<s<1$ and $d=2$ Chousionis and Prat \cite[Theorem~1.1]{CP16} studied the homogeneous kernels $u_i^{2j-1}|u|^{1-2j-s}$, $i=1,2$, for fixed $j\ge1$; the capacity that belongs to them is comparable with a Riesz capacity, and the proof goes through the Wolff energy. For the same kernels with $s=1$ see \cite{CMPT12}. The conjecture was proved in \cite{RSF} if $d\le11$ or $\min\{s,d-s\}\le3$ (and for some more pairs), and in \cite{SFR}, with the help of exact computations, if $d\le51$ or $\min\{s,d-s\}\le13$. In these cases one can take $D=1$ in Theorem~\ref{thm:finite}, and Theorem~\ref{thm:main} is not new. The proof below for $s>3$ works for all $d$, does not use the results of these papers, and needs no computation. As far as we know, Theorems~\ref{thm:main} and~\ref{thm:finite} are new for the other pairs, and so are Propositions~\ref{prop:kernel} and~\ref{prop:dual}.
 
-The following is open. (1) The Mateu--Prat--Verdera conjecture if $d\ge52$ and $13<s<d-13$, except for some of these pairs. For $s>3$ we do not know how the number $D$ in our proof depends on $d$ and $s$, because Section~\ref{s:sf} contains a compactness argument. (2) Let $s$ be an integer. The boundedness of all operators with smooth odd kernels is then characterized by the growth of $\mu$ and a condition with Jones' $\beta$-numbers in place of \eqref{eq:wolff} \cite{GS19,JNT18}. We do not know whether, for all integers $1<s<d$, the boundedness of all homogeneous odd operators implies this condition. Sections~\ref{s:kernel}, \ref{s:compare} and~\ref{s:energy} hold for integers $s$ as well, but the error in Section~\ref{s:energy} is a small multiple of the Wolff energy, which for integer $s$ is not controlled by square functions.
+The following is open. (1) The Mateu--Prat--Verdera conjecture if $d\ge52$ and $13<s<d-13$, except for some of these pairs. For $s>3$ we do not know how the number $D$ in our proof depends on $d$ and $s$, because Section~\ref{s:sf} contains a compactness argument. (2) Let $s$ be an integer. The boundedness of all operators with smooth odd kernels is then characterized by the growth of $\mu$ and a condition with Jones' $\beta$-numbers in place of \eqref{eq:wolff} \cite{GS19,JNT18}. We do not know whether, for all integers $1<s<d$, the boundedness of all homogeneous odd operators implies this condition. Sections~\ref{s:order3}, \ref{s:kernel}, \ref{s:compare} and~\ref{s:energy} hold for integers $s>3$ as well, but the error in Section~\ref{s:energy} is a small multiple of the Wolff energy, which for integer $s$ is not controlled by square functions.
 
 \subsection{Idea of the proof}\label{ss:idea}
-Let $\nu$ be a finite measure. For the $s$-Riesz transform $R^s\nu$, the integral $\int|R^s\nu|^2\,d\nu$ is a triple integral of a function whose sum over the three points is $\Sigma_F$ with $F(c)=c$. One may replace this function by another one with the same sum over the three points. In \cite{RSF} the kernel \eqref{eq:B0}, for the order $s$, was found in this way. For fixed $x$ its quadratic form in $\nu$ is diagonalized by the Mellin transform in $|y-x|$ and spherical harmonics. If the order is at most $3$, then all multipliers are non-negative, in every dimension. For every order larger than $3$ this is false in high dimensions.
+Let $\nu$ be a finite measure. For the $s$-Riesz transform $R^s\nu$ the integral $\int|R^s\nu|^2\,d\nu$ is a triple integral of a function with the vertex sum $\Sigma_F$, $F(c)=c$. One may replace this function by another one with the same vertex sum. For $s=3$ the function \eqref{eq:B} arises in this way \cite{RSF}. Seen from $x=0$ it is equal to
+\begin{equation}\label{eq:factor}
+\frac{2\cos\alpha}{(|y||z|)^3}\,E(y,z),\qquad E(y,z)=-(y\cdot\nabla_y)(z\cdot\nabla_z)\log|y-z|^2=\frac{2|y||z|}{|y-z|^2}\cos(\beta-\gamma),
+\end{equation}
+and $E$ is positive semi-definite in every dimension, because $-\log|y-z|^2$ is an integral of Gaussian functions, up to a constant. The analogous functions of higher order $s$ in \cite{RSF} are not positive semi-definite in high dimensions.
 
-If all homogeneous odd kernels are available, then the sum over the three points need not be the one of the Riesz transform. So we may start with the order $s_0\le3$ and multiply the kernel by a symmetric function of the three points with the right homogeneity. The power $\Delta^{-(s-s_0)}$ of the area does not destroy the positivity. Indeed, seen from $x$ it is $(pq)^{-(s-s_0)}(1-\cos^2\alpha)^{-a}$, and this is a power series in $\cos\alpha$ with non-negative coefficients. This gives Proposition~\ref{prop:kernel}. Formally, with the Funk--Hecke coefficients $g_l\ge0$ of the function $G$,
+If all homogeneous odd kernels are available, then the vertex sum need not be the one of the Riesz transform. So we may multiply the function of order $3$ by a symmetric function of the three points with the right homogeneity. The power $\Delta^{3-s}$ of the area does not destroy the positivity. Indeed, seen from $x$ it is $(pq)^{3-s}(1-\cos^2\alpha)^{-\frac{s-3}2}$, and this is a power series in $\cos\alpha$ with non-negative coefficients. This gives Proposition~\ref{prop:kernel}. Formally, with the Funk--Hecke coefficients $g_l\ge0$ of the function $G$,
 \begin{equation}\label{eq:formal}
 \int\cQ_x(\nu)\,d\nu(x)=\sum_{l\text{ odd}}g_l\sum_m\int|K_{lm}*\nu|^2\,d\nu ,
 \end{equation}
 where $\cQ_x(\nu)$ is the form with the kernel $B_x$. So the operators with homogeneous kernels control the square functions on the right side of \eqref{eq:squares}, and for non-integer $s$ these control the Wolff energy.
 
-The sum over $l$ in \eqref{eq:formal} is infinite if $s>3$, and our hypothesis does not bound it. This corresponds to the singularities of $G$ at $c=\pm1$. We replace $G$ by the partial sum $G_n$ of its power series. The difference $\Sigma_G-\Sigma_{G_n}$ is large only near degenerate triangles. If $p$ is the shortest side, it is at most $Cn^{-1/2}(pq)^{-s}\frac pq(\sin\alpha)^{-(s-2)}$ (Lemma~\ref{lem:compare}). A measure with growth of order $s$ gives to the set of all $z$ with $|x-z|\le q$ and $\sin\alpha\le\vartheta$ at most the mass $C\vartheta^{s-1}q^s$, and $s-2<s-1$. A Cauchy--Schwarz inequality over the directions improves this trivial bound, and we find that the triple integral of $|\Sigma_G-\Sigma_{G_n}|$ is at most $Cn^{-1/2}$ times the Wolff energy, up to a harmless term. For large $n$ it can be absorbed; this is Proposition~\ref{prop:ineq}.
+The sum over $l$ in \eqref{eq:formal} is infinite, and our hypothesis does not bound it. This corresponds to the singularities of $G$ at $c=\pm1$. We replace $G$ by the partial sum $G_n$ of its power series. The difference $\Sigma_G-\Sigma_{G_n}$ is large only near degenerate triangles. If $p$ is the shortest side, it is at most $Cn^{-1/2}(pq)^{-s}\frac pq(\sin\alpha)^{-(s-2)}$ in absolute value (Lemma~\ref{lem:compare}). A measure with growth of order $s$ gives to the set of all $z$ with $|x-z|\le q$ and $\sin\alpha\le\vartheta$ at most the mass $C\vartheta^{s-1}q^s$, and $s-2<s-1$. A Cauchy--Schwarz inequality over the directions improves this trivial bound, and we find that the triple integral of $|\Sigma_G-\Sigma_{G_n}|$ is at most $Cn^{-1/2}$ times the Wolff energy, up to a harmless term. For large $n$ it can be absorbed; this is Proposition~\ref{prop:ineq}.
 
-Section~\ref{s:order3} contains the facts on $B^0$ that we need. Section~\ref{s:kernel} contains the proof of Proposition~\ref{prop:kernel} and the passage from $\cQ_{x,\delta}$ to vertex sums. In Section~\ref{s:sf} we compare square functions with the Wolff energy for non-integer $s$; this section is taken from \cite[Section~6]{RSF} with small changes. Sections~\ref{s:compare} and~\ref{s:energy} contain the estimate of $\Sigma_G-\Sigma_{G_n}$. Theorem~\ref{thm:finite} is proved in Section~\ref{s:proof} and Proposition~\ref{prop:dual} in Section~\ref{s:dual}.
+In Section~\ref{s:order3} we compute the multipliers of $E$. Section~\ref{s:kernel} contains the proof of Proposition~\ref{prop:kernel} and the passage from $\cQ_{x,\delta}$ to vertex sums. In Section~\ref{s:sf} we compare square functions with the Wolff energy for non-integer $s$; this section is taken from \cite[Section~6]{RSF} with small changes. Sections~\ref{s:compare} and~\ref{s:energy} contain the estimate of $\Sigma_G-\Sigma_{G_n}$. Theorem~\ref{thm:finite} is proved in Section~\ref{s:proof} and Proposition~\ref{prop:dual} in Section~\ref{s:dual}.
 
 The letter $C$ denotes positive constants that depend only on $d$ and $s$ and may change from line to line; other dependences are indicated.
 
-\section{The kernel of order at most three}\label{s:order3}
+\section{A positive kernel}\label{s:order3}
 
-In this section $1<s_0\le3$ and $s_0<d$. For $l\ge0$ and $\tau\ne0$ let
-\begin{equation}\label{eq:bl}
-b_l(\tau)=c_*\,\tau\,\im k_l(\tau),\qquad c_*=\frac{\pi^{\frac d2-1}\,\Gamma(\frac{d+1-s_0}2)}{\Gamma(\frac{s_0-1}2)},\qquad
-k_l(\tau)=\frac{\Gamma\bigl(\frac{l+s_0+i\tau}2\bigr)\,\Gamma\bigl(\frac{l-1-i\tau}2\bigr)}{\Gamma\bigl(\frac{l+d-s_0-i\tau}2\bigr)\,\Gamma\bigl(\frac{l+d+1+i\tau}2\bigr)} .
+\subsection{Zonal functions on \texorpdfstring{$\R\times S$}{R x S}}
+Let $d\ge2$. We consider integrable real functions on $\R\times S$ of the form $(t,\omega)\mapsto h(t,\omega\cdot\ee)$ that are even in $t$. With $\ee$ and $P_l$ as in Section~\ref{ss:dual} we define
+\begin{equation}\label{eq:transform}
+\wh h_l(\tau)=\int_\R\int_Sh(t,\omega\cdot\ee)\,P_l(\omega\cdot\ee)\,e^{-i\tau t}\,d\omega\,dt .
 \end{equation}
-We use the following facts, which hold for all orders between $1$ and $d$.
+These functions are continuous, real, even, and bounded by $\|h\|_1$, because $|P_l|\le1$ on $[-1,1]$.
 
-\begin{quoted}[{\cite[Theorem~1.1 and Lemma~2.1]{RSF}}]\label{thm:RSF}
-\textup{(a)} For distinct points $x,y,z$ we have $|B^0_x(y,z)|\le C\,p^{-s_0-1}r^{1-s_0}$ if $e^{-1}\le p/q\le e$, and $|B^0_x(y,z)|\le C\,(pq)^{-s_0}\min\{p/q,\,q/p\}$ otherwise.
-
-\textup{(b)} The functions $b_l$ extend to continuous, bounded, even functions on $\R$. Let $\rho$ be a bounded real Borel function on $\R^d$ with compact support and $x\in\R^d$. Then $\iint|B^0_x(y,z)\rho(y)\rho(z)|\,dy\,dz<\infty$ and
+\begin{lemma}\label{lem:zonal}
+\textup{(a)} Let $\rho$ be a bounded real Borel function with compact support in $\R^d\setminus\{0\}$. Then
 \begin{equation}\label{eq:mellin}
-\iint B^0_x(y,z)\,\rho(y)\rho(z)\,dy\,dz=\sum_{l\ge0}\sum_m\int_\R b_l(\tau)\,\Bigl|\int|y-x|^{-s_0-i\tau}\,Y_{lm}\Bigl(\frac{y-x}{|y-x|}\Bigr)\rho(y)\,dy\Bigr|^2d\tau .
+\iint h\Bigl(\log\frac{|y|}{|z|},\frac y{|y|}\cdot\frac z{|z|}\Bigr)\rho(y)\rho(z)\,dy\,dz=\frac1{2\pi}\sum_{l,m}\int_\R\wh h_l(\tau)\,\Bigl|\int|y|^{-i\tau}\,Y_{lm}\Bigl(\frac y{|y|}\Bigr)\rho(y)\,dy\Bigr|^2d\tau ,
 \end{equation}
-\end{quoted}
+where both sides converge absolutely.
 
-We need in addition that $B^0_x$ is continuous at all $(y,z)$ with $x,y,z$ distinct, that $B^0_x(y,z)=B^0_x(z,y)$, and the sum over the three points. The first two terms of \eqref{eq:B0} change sign if $x$ and $y$, respectively $x$ and $z$, are exchanged, so they cancel in this sum. Each of the numbers $(pq)^{-s_0}\cos\alpha$, $(pr)^{-s_0}\cos\beta$ and $(qr)^{-s_0}\cos\gamma$ occurs twice, with the factor $s_0-1$. So for every triangle
-\begin{equation}\label{eq:sum0}
-B^0_x(y,z)+B^0_y(x,z)+B^0_z(x,y)=2(s_0-1)\bigl[(pq)^{-s_0}\cos\alpha+(pr)^{-s_0}\cos\beta+(qr)^{-s_0}\cos\gamma\bigr].
-\end{equation}
-
-\begin{lemma}\label{lem:positive}
-Let $1<s_0\le3$ and $s_0<d$. Then $b_l(\tau)>0$ for all $l\ge0$ and $\tau\ne0$. For every $l$ there is $\lambda_l>0$ such that $b_l(\tau)\ge\lambda_l|\tau|^{-(d+1-s_0)}$ for $|\tau|\ge1$, and for $|\tau|\le1$ we have $b_1(\tau)\ge\lambda_1$ and $b_l(\tau)\ge\lambda_l\tau^2$ if $l\ne1$.
+\textup{(b)} Let $d\ge3$. The transforms of $c\,h(t,c)$ are $\bigl((l+d-2)\,\wh h_{l+1}+l\,\wh h_{l-1}\bigr)/(2l+d-2)$. If $\wh h_l\ge0$ for all $l$, then for every $k\ge1$ all transforms of $c^kh(t,c)$ are non-negative.
 \end{lemma}
 
-This is contained in \cite[Section~4]{RSF}, where all orders are treated. For $s_0\le3$ the proof is short.
+\begin{proof}
+(a) Write $y=e^t\omega$ and $\rho(y)\,dy=f(t,\omega)\,dt\,d\omega$; the function $f$ is bounded and has compact support. The left side is the integral of $h(t-t',\omega\cdot\omega')f(t,\omega)f(t',\omega')$, which converges absolutely by Young's inequality. By the Funk--Hecke formula $\int_Sh(t,\omega\cdot\omega')Y(\omega')\,d\omega'=h_l(t)Y(\omega)$ for every spherical harmonic $Y$ of degree $l$, where $h_l(t)=\int_Sh(t,\omega\cdot\ee)P_l(\omega\cdot\ee)\,d\omega$. We have $h_l\in L^1(\R)$, and $\wh h_l$ is the Fourier transform of $h_l$. Now expand $f$ in the functions $Y_{lm}(\omega)$ and use Plancherel's theorem in $t$.
+
+(b) This follows from $(2l+d-2)\,c\,P_l(c)=(l+d-2)P_{l+1}(c)+l\,P_{l-1}(c)$.
+\end{proof}
+
+\subsection{The kernel \texorpdfstring{$E$}{E}}
+Let $d\ge4$. For $y,z\in\R^d\setminus\{0\}$ with $y\ne z$ let
+\begin{equation}\label{eq:E}
+E(y,z)=-(y\cdot\nabla_y)(z\cdot\nabla_z)\log|y-z|^2=\frac{2\,y\cdot z}{|y-z|^2}-\frac{4\,\bigl(y\cdot(y-z)\bigr)\bigl(z\cdot(y-z)\bigr)}{|y-z|^4} .
+\end{equation}
+Suppose that $0,y,z$ form a triangle. In the notation of Section~\ref{ss:kernel} with $x=0$ we have $y\cdot(y-z)=pr\cos\beta$ and $z\cdot(y-z)=-qr\cos\gamma$. Since $\cos\alpha=-\cos(\beta+\gamma)$,
+\begin{equation}\label{eq:Etri}
+E(y,z)=\frac{2pq}{r^2}\bigl(\cos\alpha+2\cos\beta\cos\gamma\bigr)=\frac{2pq}{r^2}\cos(\beta-\gamma).
+\end{equation}
+The function $E$ is symmetric, and it does not change if $y$ and $z$ are rotated or multiplied by the same positive number. So it is a function of $t=\log\frac{|y|}{|z|}$ and $c=\frac y{|y|}\cdot\frac z{|z|}$, which we denote by $E(t,c)$; it is even in $t$ and continuous for $(t,c)\ne(0,1)$. As $r^2=pq(2\cosh t-2c)$, \eqref{eq:Etri} and continuity give
+\begin{equation}\label{eq:Ebound}
+|E(t,c)|\le\frac2{2\cosh t-2c},\qquad\text{and}\quad2\cosh t-2\,\omega\cdot\ee\ge t^2+|\omega-\ee|^2 .
+\end{equation}
+Hence $E$ is integrable over $\R\times S$.
+
+\begin{lemma}\label{lem:E}
+For all $l\ge0$ and $\tau\ne0$
+\[
+\wh E_l(\tau)=\frac{2\pi^d}{|S|}\,\tau^2\,\biggl|\frac{\Gamma\bigl(\frac{l+i\tau}2\bigr)}{\Gamma\bigl(\frac{l+d+i\tau}2\bigr)}\biggr|^2 ,
+\]
+where $|S|$ is the area of $S$.
+\end{lemma}
 
 \begin{proof}
-Let $\tau>0$ and $\eta=\tau/2$. Let $\log\Gamma$ be the branch on $\mathbb C\setminus(-\infty,0]$ that is real on $(0,\infty)$, let $\arg$ take values in $(0,\pi)$ on the upper half-plane, and for $u\in\R$ let $A(u)=\im\log\Gamma(u+i\eta)$. With $\digamma=\Gamma'/\Gamma$ we have
-\begin{equation}\label{eq:A}
-A(u+1)=A(u)+\arg(u+i\eta),\qquad A'(u)=\im\digamma(u+i\eta)=\sum_{j\ge0}\frac\eta{(u+j)^2+\eta^2}>0 .
+\emph{Step 1.} We show that for every real $\rho\in C_c^\infty(\R^d\setminus\{0\})$
+\begin{equation}\label{eq:gauss}
+\iint E(y,z)\,\rho(y)\rho(z)\,dy\,dz=\frac2{|S|}\int_S\int_0^\infty\Bigl|\varrho\,\partial_\varrho\int e^{2i\varrho\,y\cdot\eta}\rho(y)\,dy\Bigr|^2\,\frac{d\varrho}\varrho\,d\eta .
 \end{equation}
-As $\Gamma(\bar w)=\overline{\Gamma(w)}$, the number
+From $-\log R=\int_0^\infty(e^{-uR}-e^{-u})\frac{du}u$ for $R>0$ we get $E(y,z)=\int_0^\infty(y\cdot\nabla_y)(z\cdot\nabla_z)e^{-u|y-z|^2}\,\frac{du}u$. The integrand is at most $|y||z|(2u+4u^2|y-z|^2)e^{-u|y-z|^2}$ in absolute value, and the integral of this bound with respect to $\frac{du}u$ is $6|y||z||y-z|^{-2}$. This function is integrable over $\supp\rho\times\supp\rho$. So we may use Fubini's theorem and insert
 \[
-\Theta_l=A\bigl(\tfrac{l+s_0}2\bigr)+A\bigl(\tfrac{l+d-s_0}2\bigr)-A\bigl(\tfrac{l-1}2\bigr)-A\bigl(\tfrac{l+d+1}2\bigr)
+e^{-u|y-z|^2}=\pi^{-d/2}\int_{\R^d}e^{2i\sqrt u\,(y-z)\cdot\xi}\,e^{-|\xi|^2}\,d\xi .
 \]
-is an argument of $k_l(\tau)$. We show that $0<\Theta_l<\pi$; then $b_l(\tau)>0$. Let $u_0=\frac{l-1}2\ge-\frac12$, $M=\frac{s_0+1}2>1$ and $M'=\frac{d-s_0+1}2>0$. Then
-\begin{equation}\label{eq:theta1}
-\Theta_l=\bigl[A(u_0+M')-A(u_0)\bigr]-\bigl[A(u_0+M+M')-A(u_0+M)\bigr]=\int_{u_0}^{u_0+M'}\bigl[A'(u)-A'(u+M)\bigr]du .
-\end{equation}
-If $u>-\frac12$, $j\ge0$ and $v=u+j$, then $|v|<v+M$. So each term of the series for $A'(u)$ is larger than the corresponding term for $A'(u+M)$, and $\Theta_l>0$. We use the first equation in \eqref{eq:A} for $u=\frac{l-1}2$ and $u=\frac{l+1}2$ and get
-\begin{equation}\label{eq:theta2}
-\begin{aligned}
-\pi-\Theta_l={}&\bigl[\pi-\arg\bigl(\tfrac{l-1}2+i\eta\bigr)-\arg\bigl(\tfrac{l+1}2+i\eta\bigr)\bigr]\\
-&+\bigl[A\bigl(\tfrac{l+3}2\bigr)-A\bigl(\tfrac{l+s_0}2\bigr)\bigr]+\bigl[A\bigl(\tfrac{l+d+1}2\bigr)-A\bigl(\tfrac{l+d-s_0}2\bigr)\bigr].
-\end{aligned}
-\end{equation}
-The first bracket is $0$ for $l=0$, since $-\frac12+i\eta$ and $\frac12+i\eta$ are symmetric with respect to the imaginary axis, and it is positive for $l\ge1$. As $A$ is increasing, the second bracket is non-negative because $s_0\le3$, and the third one is positive. So $\Theta_l<\pi$.
+The left side of \eqref{eq:gauss} is therefore equal to
+\[
+\int_0^\infty\pi^{-d/2}\int_{\R^d}e^{-|\xi|^2}\,\Bigl|\int(y\cdot\nabla_y)e^{2i\sqrt u\,y\cdot\xi}\,\rho(y)\,dy\Bigr|^2d\xi\,\frac{du}u .
+\]
+The inner integral depends only on $\varrho=\sqrt u\,|\xi|$ and $\eta=\xi/|\xi|$, and $(y\cdot\nabla_y)e^{2i\varrho y\cdot\eta}=\varrho\,\partial_\varrho e^{2i\varrho y\cdot\eta}$. For fixed $\xi$ we have $\frac{du}u=2\frac{d\varrho}\varrho$, and $\pi^{-d/2}e^{-|\xi|^2}d\xi$ is a rotation invariant probability measure. This gives \eqref{eq:gauss}.
 
-Since $b_l$ is even, continuous, and positive on $\R\setminus\{0\}$, it remains to consider $\tau\to\infty$ and $\tau\to0+$.
+\emph{Step 2.} Let $Y$ be one of the functions $Y_{lm}$, let $g\in C_c^\infty(\R)$ be real, and $\rho(y)=|y|^{-d}g(\log|y|)Y(y/|y|)$. Let $j_l(w)=\int_Se^{2iw\,\omega\cdot\ee}P_l(\omega\cdot\ee)\,d\omega$ and $\kappa_l(v)=\frac d{dv}\,j_l(e^v)$. By the Funk--Hecke formula $\int e^{2i\varrho y\cdot\eta}\rho(y)\,dy=Y(\eta)\int_\R j_l(\varrho e^t)g(t)\,dt$. So with $\varrho=e^v$ the right side of \eqref{eq:gauss} is
+\[
+\frac2{|S|}\int_\R\Bigl|\int_\R\kappa_l(v+t)\,g(t)\,dt\Bigr|^2dv .
+\]
+Clearly $\kappa_l(v)=O(e^v)$ as $v\to-\infty$. The function $j_l(w)$ is a multiple of $w^{1-\frac d2}J_{l+\frac d2-1}(2w)$; so $j_l(w)$ and $j_l'(w)$ are $O(w^{-\frac{d-1}2})$ as $w\to\infty$, and $\kappa_l(v)=O(e^{-\frac{d-3}2v})$ as $v\to\infty$. As $d\ge4$, the function
+\[
+k_l(\zeta)=\int_\R\kappa_l(v)\,e^{-\zeta v}\,dv
+\]
+is analytic for $-\frac{d-3}2<\operatorname{Re}\zeta<1$. By Plancherel's theorem the right side of \eqref{eq:gauss} is $\frac1{\pi|S|}\int|k_l(i\tau)|^2\,|\wh g(\tau)|^2\,d\tau$ with $\wh g(\tau)=\int g(t)e^{-i\tau t}\,dt$. The left side is $\frac1{2\pi}\int\wh E_l(\tau)\,|\wh g(\tau)|^2\,d\tau$ by \eqref{eq:mellin}. Here $g$ is arbitrary, and $\wh E_l$ and $|k_l(i\,\cdot)|^2$ are even and continuous; the second function is even because $i^{-l}j_l$ is real. (Take $g(t)=\eps^{1/2}g_0(\eps t)\cos\tau_0t$ and let $\eps\to0$.) So $\wh E_l(\tau)=\frac2{|S|}|k_l(i\tau)|^2$.
 
-\emph{Large $\tau$.} By Stirling's formula $|\Gamma(u+i\eta)|=\sqrt{2\pi}\,\eta^{u-\frac12}e^{-\pi\eta/2}(1+o(1))$ for fixed $u$, so $|k_l(\tau)|\,\eta^{d+1-s_0}\to1$. As $\digamma'(w)=w^{-1}+O(|w|^{-2})$ for $|w|\to\infty$ in the half-plane $\{\operatorname{Re}w\ge-1\}$, we have $A''(u)=\im\digamma'(u+i\eta)=-\eta^{-1}+O(\eta^{-2})$ uniformly for $u$ in compact subsets of $[-1,\infty)$. By \eqref{eq:theta1}, $\eta\,\Theta_l\to MM'>0$. So $b_l(\tau)\,\tau^{d+1-s_0}$ has a positive limit.
+\emph{Step 3.} Let $-\frac{d-3}2<\operatorname{Re}\zeta<0$. Integration by parts gives $k_l(\zeta)=\zeta\int_0^\infty j_l(w)\,w^{-\zeta-1}\,dw$. Hecke's identity
+\[
+\int_{\R^d}e^{2ix\cdot\xi}\,|x|^l\,Y(x/|x|)\,e^{-|x|^2}\,dx=\pi^{d/2}\,i^l\,|\xi|^l\,Y(\xi/|\xi|)\,e^{-|\xi|^2}
+\]
+\cite[Chapter~III, Section~3]{Ste70} says in polar coordinates that $\int_0^\infty\varrho^{l+d-1}e^{-\varrho^2}j_l(\varrho w)\,d\varrho=\pi^{d/2}\,i^l\,w^le^{-w^2}$ for $w>0$. We multiply by $w^{-\zeta-1}$ and integrate over $w\in(0,\infty)$; all integrals converge absolutely. The result is
+\[
+\tfrac12\,\Gamma\bigl(\tfrac{l+d+\zeta}2\bigr)\int_0^\infty j_l(w)\,w^{-\zeta-1}\,dw=\tfrac12\,\pi^{d/2}\,i^l\,\Gamma\bigl(\tfrac{l-\zeta}2\bigr).
+\]
+So $k_l(\zeta)=\pi^{d/2}\,i^l\,\zeta\,\Gamma(\frac{l-\zeta}2)/\Gamma(\frac{l+d+\zeta}2)$ for $-\frac{d-3}2<\operatorname{Re}\zeta<0$, and by analytic continuation for $\zeta=i\tau$, $\tau\ne0$.
+\end{proof}
 
-\emph{Small $\tau$.} Let $l=1$. As $\Gamma(-\frac{i\tau}2)=\frac{2i}\tau\Gamma(1-\frac{i\tau}2)$, the limit of $b_1(\tau)$ is $2c_*\,\Gamma(\frac{1+s_0}2)\Gamma(\frac{d+1-s_0}2)^{-1}\Gamma(\frac{d+2}2)^{-1}>0$. Let $l\ne1$. Then $k_l(\tau)$ has a finite real limit different from $0$. Moreover $A'(u)/\eta\to\digamma'(u)>0$ uniformly on compact subsets of $(0,\infty)$. If $l\ge2$, then $u_0>0$ and by \eqref{eq:theta1} $\Theta_l/\eta$ tends to $\int_{u_0}^{u_0+M'}[\digamma'(u)-\digamma'(u+M)]\,du>0$. If $l=0$, then by \eqref{eq:theta2} $(\pi-\Theta_0)/\eta$ tends to $\int_{s_0/2}^{3/2}\digamma'+\int_{(d-s_0)/2}^{(d+1)/2}\digamma'>0$. In both cases $\im k_l(\tau)=|k_l(\tau)|\sin\Theta_l$ divided by $\tau$ has a positive limit, and so has $b_l(\tau)/\tau^2$.
+\begin{lemma}\label{lem:positive}
+Let $b_l$ be the transform of $2c\,E(t,c)$, divided by $2\pi$. For $\tau\ne0$ it is given by \eqref{eq:bl}. In particular $b_l>0$ on $\R\setminus\{0\}$. For every $l$ there is $\lambda_l>0$ such that $b_l(\tau)\ge\lambda_l|\tau|^{-(d-2)}$ for $|\tau|\ge1$, and for $|\tau|\le1$ we have $b_1(\tau)\ge\lambda_1$ and $b_l(\tau)\ge\lambda_l\tau^2$ if $l\ne1$.
+\end{lemma}
+
+\begin{proof}
+Let $\tau\ne0$ and $X=|\Gamma(\frac{l-1+i\tau}2)/\Gamma(\frac{l+d+1+i\tau}2)|^2$. By $\Gamma(w+1)=w\Gamma(w)$ and Lemma~\ref{lem:E}
+\[
+\wh E_{l+1}(\tau)=\frac{\pi^d}{2|S|}\,\tau^2\bigl((l-1)^2+\tau^2\bigr)X,\qquad \wh E_{l-1}(\tau)=\frac{\pi^d}{2|S|}\,\tau^2\bigl((l+d-1)^2+\tau^2\bigr)X ,
+\]
+the second equation for $l\ge1$. By Lemma~\ref{lem:zonal}(b) $\pi(2l+d-2)\,b_l=(l+d-2)\,\wh E_{l+1}+l\,\wh E_{l-1}$. As
+\[
+(l+d-2)\bigl((l-1)^2+\tau^2\bigr)+l\bigl((l+d-1)^2+\tau^2\bigr)=(2l+d-2)\bigl(\tau^2+l(l+d-2)+1\bigr)
+\]
+and $|S|=2\pi^{d/2}/\Gamma(\frac d2)$, we get \eqref{eq:bl}. By Stirling's formula $X\,(\frac{|\tau|}2)^{d+2}\to1$ as $|\tau|\to\infty$, so $b_l(\tau)|\tau|^{d-2}$ has a positive limit. Let $\tau\to0$. If $l\ne1$, then $X$ has a positive limit, and so has $b_l(\tau)/\tau^2$. If $l=1$, then $\tau^2X$ has a positive limit, because $\tau^2|\Gamma(\frac{i\tau}2)|^2=4|\Gamma(1+\frac{i\tau}2)|^2$, and so has $b_1$. Since $b_l$ is continuous, and positive for $\tau\ne0$, the lower bounds follow.
 \end{proof}
 
 \section{The power of the area}\label{s:kernel}
 
-From now on $1<s<d$, and $s_0$ and $a$ are as in \eqref{eq:s0}. So $1<s_0\le3$, $s_0<d$, and
+In this section $3<s<d$, where $s$ may be an integer, and $a=\frac12(s-3)$. So $d\ge4$ and
 \begin{equation}\label{eq:2a}
-0\le2a=s-s_0<s-1<d-1 .
+0<2a=s-3<s-1<d-1 .
 \end{equation}
 
 \begin{proof}[Proof of Proposition~\textup{\ref{prop:kernel}(a)}]
-As $\Delta$ is symmetric in the three points, \eqref{eq:sum0} and \eqref{eq:area} show that the sum is
+Let $P=p^2$, $Q=q^2$ and $R=r^2$. By \eqref{eq:area} $\sin^2\beta=Q\Delta^2/(PQR)$ and $\sin^2\gamma=P\Delta^2/(PQR)$. As $\cos\alpha\cos(\beta-\gamma)=-\cos(\beta+\gamma)\cos(\beta-\gamma)=\sin^2\beta+\sin^2\gamma-1$, we have
+\begin{equation}\label{eq:PQR}
+\frac{\cos\alpha\,\cos(\beta-\gamma)}{(pqr)^2}=\frac{(P+Q)\Delta^2}{(PQR)^2}-\frac1{PQR} .
+\end{equation}
+By Heron's formula $4\Delta^2=2(PQ+QR+RP)-(P^2+Q^2+R^2)$. We multiply by $P+Q+R$ and get
 \[
-2(s_0-1)\,\Delta^{-2a}\bigl[(pq)^{-s_0}\cos\alpha+(pr)^{-s_0}\cos\beta+(qr)^{-s_0}\cos\gamma\bigr],
+4\Delta^2(P+Q+R)=P^2(Q+R-P)+Q^2(R+P-Q)+R^2(P+Q-R)+6PQR .
 \]
-and $\Delta^{-2a}(pq)^{-s_0}=(pq)^{-s_0-2a}(\sin\alpha)^{-2a}=(pq)^{-s}(1-\cos^2\alpha)^{-a}$; the same holds at $y$ and $z$.
+Here $R^2(P+Q-R)/(PQR)^2=2(pq)^{-3}\cos\alpha$ by the law of cosines, and similarly for the other two terms. So the vertex sum of \eqref{eq:PQR} is
+\[
+\frac{2\Delta^2(P+Q+R)}{(PQR)^2}-\frac3{PQR}=(pq)^{-3}\cos\alpha+(pr)^{-3}\cos\beta+(qr)^{-3}\cos\gamma .
+\]
+We multiply by $4\Delta^{3-s}$. As $\Delta^{3-s}(pq)^{-3}=(pq)^{-s}(\sin\alpha)^{3-s}=(pq)^{-s}(1-\cos^2\alpha)^{-a}$, and similarly at $y$ and $z$, the vertex sum of $B_x(y,z)$ is $\Sigma_G$.
 \end{proof}
 
 \subsection{Size}
@@ -261,7 +317,7 @@ Let $0<\eta\le1$. All points $w$ with $R\le|w-w_0|<2R$ and $\sin\angle(w-w_0,e)\
 \end{proof}
 
 \begin{lemma}\label{lem:sizeB}
-\textup{(a)} For every triangle $|B_x(y,z)|\le C\,p^{-s-1}r^{1-s}(\sin\beta)^{-2a}$ if $e^{-1}\le p/q\le e$, and $|B_x(y,z)|\le C\,(pq)^{-s}\min\{p/q,\,q/p\}(\sin\alpha)^{-2a}$ otherwise.
+\textup{(a)} For every triangle $|B_x(y,z)|\le C\,p^{-s-1}r^{1-s}(\sin\beta)^{3-s}$ if $e^{-1}\le p/q\le e$, and $|B_x(y,z)|\le C\,(pq)^{-s}\min\{p/q,\,q/p\}(\sin\alpha)^{3-s}$ otherwise.
 
 \noindent Let $\nu$ be a measure with growth $\Lambda$ and $x\ne y$.
 \begin{enumerate}
@@ -274,9 +330,9 @@ Let $0<\eta\le1$. All points $w$ with $R\le|w-w_0|<2R$ and $\sin\angle(w-w_0,e)\
 By Lemma~\ref{lem:lines}(a), for $x\ne y$ the set of all $z$ for which $x,y,z$ do not form a triangle is a null set of $\nu$, so $B_x(y,\cdot)$ is defined $\nu$-almost everywhere.
 
 \begin{proof}
-(a) follows from Theorem~\ref{thm:RSF}(a) and \eqref{eq:area}, with $\Delta=pr\sin\beta$ in the first case and $\Delta=pq\sin\alpha$ in the second one.
+(a) By \eqref{eq:B} $|B_x(y,z)|\le4\Delta^{3-s}(pqr)^{-2}$. If $e^{-1}\le p/q\le e$, we insert $\Delta=pr\sin\beta$ and $q\ge p/e$. If $q>ep$, then $r\ge q-p\ge\frac q2$, and we insert $\Delta=pq\sin\alpha$; this gives the bound $C(pq)^{1-s}q^{-2}(\sin\alpha)^{3-s}$, and $(pq)^{1-s}q^{-2}=(pq)^{-s}\frac pq$. The case $p>eq$ is symmetric.
 
-(b) By (a) and Lemma~\ref{lem:lines}(b) with $w_0=y$, $e=(x-y)/|x-y|$ and $\kappa=2a$, the set of these $z$ with $R\le r<2R$ contributes at most $Cp^{-s-1}R^{1-s}\Lambda R^s=C\Lambda p^{-s-1}R$. We sum over $R=2^{-j}\varrho$, $j\ge0$.
+(b) By (a) and Lemma~\ref{lem:lines}(b) with $w_0=y$, $e=(x-y)/|x-y|$ and $\kappa=s-3$, the set of these $z$ with $R\le r<2R$ contributes at most $Cp^{-s-1}R^{1-s}\Lambda R^s=C\Lambda p^{-s-1}R$. We sum over $R=2^{-j}\varrho$, $j\ge0$.
 
 (c) If $e^{-1}\le p/q\le e$, then $r\le p+q\le4p$, and these $z$ contribute at most $C\Lambda p^{-s}$ by (b) with $\varrho=4p$. By (a) and Lemma~\ref{lem:lines}(b) with $w_0=x$ and $e=(y-x)/|y-x|$, the set of all $z$ with $q<p/e$ and $R\le q<2R$ contributes at most $C(pR)^{-s}\frac Rp\Lambda R^s=C\Lambda p^{-s}\frac Rp$, and the set of all $z$ with $q>ep$ and $R\le q<2R$ at most $C\Lambda p^{-s}\frac pR$. We sum over $R=2^{-j}p$ and $R=2^jp$, $j\ge0$, respectively.
 
@@ -287,32 +343,31 @@ By Lemma~\ref{lem:lines}(a), for $x\ne y$ the set of all $z$ for which $x,y,z$ d
 \begin{proof}[Proof of Proposition~\textup{\ref{prop:kernel}(b)}]
 By Lemma~\ref{lem:sizeB}(c) the integral of $|B_x(y,z)|$ over $\{p>\delta,\,q>\delta\}$ with respect to $d\nu(y)d\nu(z)$ is at most $C\Lambda\delta^{-s}\nu(\R^d)<\infty$. We may assume that $x=0$. For $y,z\ne0$ let $\omega=y/|y|$ and $\omega'=z/|z|$. For integers $k\ge0$ and distinct $y,z\in\R^d\setminus\{0\}$ let
 \[
-H_k(y,z)=(\omega\cdot\omega')^{2k}\,(|y||z|)^{-2a}\,B^0_0(y,z).
+H_k(y,z)=2\,(|y||z|)^{-s}\,(\omega\cdot\omega')^{2k+1}\,E(y,z).
 \]
 
-\emph{Step 1: densities.} Let $\rho$ be a bounded real Borel function with compact support in $\R^d\setminus\{0\}$. With $\omega_{\mathbf i}=\omega_{i_1}\cdots\omega_{i_{2k}}$ for $\mathbf i=(i_1,\dots,i_{2k})\in\{1,\dots,d\}^{2k}$ we have $(\omega\cdot\omega')^{2k}=\sum_{\mathbf i}\omega_{\mathbf i}\,\omega'_{\mathbf i}$. So
-\[
-\iint H_k(y,z)\rho(y)\rho(z)\,dy\,dz=\sum_{\mathbf i}\iint B^0_0(y,z)\rho_{\mathbf i}(y)\rho_{\mathbf i}(z)\,dy\,dz,\qquad\rho_{\mathbf i}(y)=|y|^{-2a}\,\omega_{\mathbf i}\,\rho(y).
-\]
-The functions $\rho_{\mathbf i}$ are bounded and have compact support. By \eqref{eq:mellin} and Lemma~\ref{lem:positive} the right side is non-negative. For $k=0$ it is equal to
+\emph{Step 1: densities.} Let $\rho$ be a bounded real Borel function with compact support in $\R^d\setminus\{0\}$. We apply \eqref{eq:mellin} to the function $h(t,c)=2c^{2k+1}E(t,c)$ and to $|y|^{-s}\rho(y)$ in place of $\rho$. By Lemmas~\ref{lem:zonal}(b) and~\ref{lem:E} all transforms of $h$ are non-negative, so $\iint H_k(y,z)\rho(y)\rho(z)\,dy\,dz\ge0$. For $k=0$ the transforms are $2\pi b_l$, and
 \begin{equation}\label{eq:H0}
-\sum_{l,m}\int_\R b_l(\tau)\,\Bigl|\int|y|^{-s-i\tau}\,Y_{lm}(y/|y|)\rho(y)\,dy\Bigr|^2d\tau ,
+\iint H_0(y,z)\rho(y)\rho(z)\,dy\,dz=\sum_{l,m}\int_\R b_l(\tau)\,\Bigl|\int|y|^{-s-i\tau}\,Y_{lm}(y/|y|)\rho(y)\,dy\Bigr|^2d\tau .
 \end{equation}
-because $s_0+2a=s$.
 
 \emph{Step 2: measures.} Let $\nu'$ be the restriction of $\nu$ to $\{|y|>\delta\}$. Let $\phi_\eps(u)=\eps^{-d}\phi(u/\eps)$, where $0\le\phi\in C_c^\infty(B(0,1))$ and $\int\phi=1$. For $0<\eps<\delta/2$ the measure $\nu_\eps=\nu'*\phi_\eps$ has a bounded density with compact support in $\{|y|\ge\delta/2\}$. We claim that for every $k$
 \begin{equation}\label{eq:moll}
 \iint H_k\,d\nu_\eps\,d\nu_\eps\to\iint H_k\,d\nu'\,d\nu'\qquad(\eps\to0).
 \end{equation}
-The left side is the integral with respect to $d\nu'(y)d\nu'(z)$ of the average of $H_k(y+v,z+w)$ with the weight $\phi_\eps(v)\phi_\eps(w)$. For $y\ne z$ this average tends to $H_k(y,z)$ by continuity, and $\{y=z\}$ is a null set, because $\nu'$ has no atoms. By Theorem~\ref{thm:RSF}(a), $|H_k(y,z)|\le C(\delta)(1+|y-z|^{1-s_0})$ if $|y|,|z|\ge\delta/2$. The average of $|y-z+v-w|^{1-s_0}$ is at most $C|y-z|^{1-s_0}$: this is clear if $|y-z|\ge4\eps$, and otherwise the average is at most $C\eps^{1-s_0}$, since $s_0-1<d$. Finally $\iint|y-z|^{1-s_0}\,d\nu'd\nu'<\infty$, since $\nu'$ is finite and has growth of order $s>s_0-1$. So \eqref{eq:moll} follows by dominated convergence.
+The left side is the integral with respect to $d\nu'(y)d\nu'(z)$ of the average of $H_k(y+v,z+w)$ with the weight $\phi_\eps(v)\phi_\eps(w)$. For $y\ne z$ this average tends to $H_k(y,z)$ by continuity, and $\{y=z\}$ is a null set, because $\nu'$ has no atoms. By \eqref{eq:Ebound} $|H_k(y,z)|\le4(|y||z|)^{1-s}|y-z|^{-2}\le C(\delta)|y-z|^{-2}$ if $|y|,|z|\ge\delta/2$. The average of $|y-z+v-w|^{-2}$ is at most $C|y-z|^{-2}$: this is clear if $|y-z|\ge4\eps$, and otherwise the average is at most $C\eps^{-2}$, since $2<d$. Finally $\iint|y-z|^{-2}\,d\nu'd\nu'<\infty$, since $\nu'$ is finite and has growth of order $s>2$. So \eqref{eq:moll} follows by dominated convergence.
 
 By Step 1 and \eqref{eq:moll}, $\iint H_k\,d\nu'd\nu'\ge0$ for all $k$. For every $\tau$ the integrals of $|y|^{-s-i\tau}Y_{lm}(y/|y|)$ with respect to $\nu_\eps$ converge to the integral with respect to $\nu'$, because this function is bounded and continuous on $\{|y|\ge\delta/2\}$. So \eqref{eq:H0}, \eqref{eq:moll} for $k=0$ and Fatou's lemma show that $\iint H_0\,d\nu'd\nu'$ is at least the right side of \eqref{eq:squares}.
 
 \emph{Step 3: the sum over $k$.} We have $(1-c^2)^{-a}=\sum_{k\ge0}c_kc^{2k}$ for $|c|<1$, where
 \begin{equation}\label{eq:ck}
-c_0=1,\qquad c_k=\frac{a(a+1)\cdots(a+k-1)}{k!}\ge0 .
+c_0=1,\qquad c_k=\frac{a(a+1)\cdots(a+k-1)}{k!}>0 .
 \end{equation}
-If $0,y,z$ form a triangle, then $\Delta=|y||z|(1-(\omega\cdot\omega')^2)^{1/2}$, so $B_0(y,z)=\sum_kc_kH_k(y,z)$ and $\sum_kc_k|H_k(y,z)|=|B_0(y,z)|$. By Lemma~\ref{lem:lines}(a) this holds for $\nu'\otimes\nu'$-almost all $(y,z)$. As $\iint|B_0|\,d\nu'd\nu'<\infty$, we may integrate term by term, and $\cQ_{0,\delta}(\nu)=\sum_kc_k\iint H_k\,d\nu'd\nu'\ge\iint H_0\,d\nu'd\nu'$.
+Suppose that $0,y,z$ form a triangle. By \eqref{eq:Etri} and \eqref{eq:B}, with $\Delta=pq\sin\alpha$,
+\begin{equation}\label{eq:BE}
+B_0(y,z)=2\,(pq)^{-s}\,\cos\alpha\,(\sin\alpha)^{3-s}\,E(y,z).
+\end{equation}
+So $B_0(y,z)=\sum_kc_kH_k(y,z)$ and $\sum_kc_k|H_k(y,z)|=|B_0(y,z)|$. By Lemma~\ref{lem:lines}(a) this holds for $\nu'\otimes\nu'$-almost all $(y,z)$. As $\iint|B_0|\,d\nu'd\nu'<\infty$, we may integrate term by term, and $\cQ_{0,\delta}(\nu)=\sum_kc_k\iint H_k\,d\nu'd\nu'\ge\iint H_0\,d\nu'd\nu'$.
 \end{proof}
 
 \subsection{Truncated vertex sums}
@@ -331,7 +386,7 @@ By Lemma~\ref{lem:sizeB}(c) $B_x(y,z)$ is integrable over $\{p>\delta,\,q>\delta
 
 \section{Square functions and the Wolff energy for non-integer \texorpdfstring{$s$}{s}}\label{s:sf}
 
-For a measure $\nu$ let $\theta_\nu(x,r)=\nu(B(x,r))\,r^{-s}$, and for finite $\nu$ and $\delta>0$ let
+In this section $1<s<d$. For a measure $\nu$ let $\theta_\nu(x,r)=\nu(B(x,r))\,r^{-s}$, and for finite $\nu$ and $\delta>0$ let
 \begin{equation}\label{eq:W}
 W_\delta(\nu)=\int\!\!\int_\delta^\infty\theta_\nu(x,r)^2\,\frac{dr}r\,d\nu(x).
 \end{equation}
@@ -426,7 +481,7 @@ We integrate over the normal pairs with $r\ge N\delta$, where $t\ge\frac rN\ge\d
 \end{proof}
 
 \begin{corollary}\label{cor:lower}
-Let $s\in(1,d)\setminus\Z$. There are $C_0\ge1$ and $\varrho_0\in(0,1]$, which depend only on $d$ and $s$, such that for every measure $\nu$ with bounded support and growth $\Lambda<\infty$ and every $\delta>0$
+Let $s\in(3,d)\setminus\Z$. There are $C_0\ge1$ and $\varrho_0\in(0,1]$, which depend only on $d$ and $s$, such that for every measure $\nu$ with bounded support and growth $\Lambda<\infty$ and every $\delta>0$
 \[
 W_\delta(\nu)\le C_0\Bigl(\int\cQ_{x,\varrho_0\delta}(\nu)\,d\nu(x)+\Lambda^2\nu(\R^d)\Bigr).
 \]
@@ -446,11 +501,11 @@ The function $\wt\ph_j$ is smooth and decays faster than every power of $|\tau|$
 
 \section{Comparison of the vertex sums}\label{s:compare}
 
-For $n\ge1$ let $G_n$ be the partial sum of the power series of $G$, that is, with the numbers $c_k$ in \eqref{eq:ck},
+In this section and the next one $3<s<d$, where $s$ may be an integer, and $a=\frac12(s-3)$. For $n\ge1$ let $G_n$ be the partial sum of the power series of $G$, that is, with the numbers $c_k$ in \eqref{eq:ck},
 \begin{equation}\label{eq:Gn}
-G_n(c)=2(s_0-1)\sum_{k=0}^{n-1}c_k\,c^{2k+1}.
+G_n(c)=4\sum_{k=0}^{n-1}c_k\,c^{2k+1}.
 \end{equation}
-This is an odd polynomial of degree at most $2n-1$. If $s\le3$, then $a=0$ and $G_n=G$ for all $n\ge1$. In this section and the next one we assume that $s>3$. So $s_0=3$ and $2a=s-3>0$.
+This is an odd polynomial of degree $2n-1$.
 
 \begin{lemma}\label{lem:tail}
 Let $D_n=G-G_n$. For $n\ge1$ and $|c|<1$
@@ -468,7 +523,7 @@ and $|D_n'(c)|\le4\sum_{k\ge n}(2k+1)c_k(a)c^{2k}\le Cn^{-1/2}(1-c^2)^{-a-\frac3
 \end{proof}
 
 \begin{lemma}\label{lem:compare}
-Let $s>3$. For every triangle with $p\le\min\{q,r\}$ and every $n\ge1$
+For every triangle with $p\le\min\{q,r\}$ and every $n\ge1$
 \[
 \bigl|\Sigma_G-\Sigma_{G_n}\bigr|\le C\,n^{-1/2}\,(pq)^{-s}\,\frac pq\,(\sin\alpha)^{-(s-2)} .
 \]
@@ -550,7 +605,7 @@ We have $\cE(r,\vartheta)\le\frac12\int(\theta_\nu(w,16\vartheta r)^2+\theta_\nu
 \end{proof}
 
 \begin{proposition}\label{prop:energy}
-Let $s>3$. There is a constant $C$ that depends only on $d$ and $s$ such that for every finite measure $\nu$ with growth $\Lambda$, every $\delta>0$ and every $n\ge1$
+There is a constant $C$ that depends only on $d$ and $s$ such that for every finite measure $\nu$ with growth $\Lambda$, every $\delta>0$ and every $n\ge1$
 \[
 \iiint_{U_\delta}\bigl|\Sigma_G-\Sigma_{G_n}\bigr|\,d\nu^3\le C\,n^{-1/2}\bigl(W_\delta(\nu)+\Lambda^2\nu(\R^d)\bigr).
 \]
@@ -567,7 +622,7 @@ By Lemma~\ref{lem:sumE} the inner sum is at most $C\,W_\delta(\nu)+C(1+k)\Lambda
 \section{Proof of Theorem \texorpdfstring{\ref{thm:finite}}{1.2}}\label{s:proof}
 
 \begin{lemma}\label{lem:finite}
-Let $1<s<d$ and $n\ge1$. There is a constant $C(n)$ that depends only on $d$, $s$ and $n$ such that for every finite measure $\nu$ with growth $\Lambda$ and every $\delta>0$
+Let $3<s<d$ and $n\ge1$. There is a constant $C(n)$ that depends only on $d$, $s$ and $n$ such that for every finite measure $\nu$ with growth $\Lambda$ and every $\delta>0$
 \[
 \Bigl|\frac13\iiint_{U_\delta}\Sigma_{G_n}\,d\nu^3\Bigr|\le C(n)\Bigl(\sum_{\substack{l\le2n-1\\l\text{ odd}}}\sum_m\int|T_{K_{lm},\delta}\nu|^2\,d\nu+\Lambda^2\nu(\R^d)\Bigr).
 \]
@@ -586,11 +641,10 @@ and the integral of this function over $\{p>\delta,\,q>\delta\}$ is $\sum_lg_{n,
 \end{proof}
 
 \begin{proposition}\label{prop:ineq}
-Let $s\in(1,d)\setminus\Z$, and let $\varrho_0$ be the number in Corollary~\textup{\ref{cor:lower}}. There are an odd integer $D\ge1$ and a constant $C$, which depend only on $d$ and $s$, such that for every measure $\nu$ with bounded support and growth $\Lambda<\infty$ and every $\delta>0$
+Let $s\in(3,d)\setminus\Z$, and let $\varrho_0$ be the number in Corollary~\textup{\ref{cor:lower}}. There are an odd integer $D\ge1$ and a constant $C$, which depend only on $d$ and $s$, such that for every measure $\nu$ with bounded support and growth $\Lambda<\infty$ and every $\delta>0$
 \[
 W_\delta(\nu)\le C\Bigl(\sum_{\substack{l\le D\\l\text{ odd}}}\sum_m\int|T_{K_{lm},\varrho_0\delta}\nu|^2\,d\nu+\Lambda^2\nu(\R^d)\Bigr).
 \]
-If $s\le3$, one can take $D=1$.
 \end{proposition}
 
 \begin{proof}
@@ -598,11 +652,11 @@ Let $n\ge1$, $D=2n-1$ and $\delta_1=\varrho_0\delta$, and let $X_n$ be the doubl
 \[
 W_\delta(\nu)\le C_0\int\cQ_{x,\delta_1}(\nu)\,d\nu(x)+C_0\Lambda^2\nu(\R^d)\le\frac{C_0}3\iiint_{U_{\delta_1}}\Sigma_G\,d\nu^3+C\Lambda^2\nu(\R^d).
 \]
-We write $\Sigma_G=\Sigma_{G_n}+(\Sigma_G-\Sigma_{G_n})$. The integral of $\Sigma_{G_n}$ is estimated by Lemma~\ref{lem:finite}. The integral of the difference is estimated by Proposition~\ref{prop:energy} if $s>3$, and it is $0$ if $s\le3$. We get
+We write $\Sigma_G=\Sigma_{G_n}+(\Sigma_G-\Sigma_{G_n})$. The integral of $\Sigma_{G_n}$ is estimated by Lemma~\ref{lem:finite}. The integral of the difference is estimated by Proposition~\ref{prop:energy}. We get
 \[
 W_\delta(\nu)\le C(n)\bigl(X_n+\Lambda^2\nu(\R^d)\bigr)+C_1n^{-1/2}\bigl(W_{\delta_1}(\nu)+\Lambda^2\nu(\R^d)\bigr)+C\Lambda^2\nu(\R^d),
 \]
-where $C_1$ depends only on $d$ and $s$, and the second term is absent if $s\le3$. As $\theta_\nu\le\Lambda$, we have $W_{\delta_1}(\nu)\le W_\delta(\nu)+\Lambda^2\nu(\R^d)\log\frac1{\varrho_0}$. If $s>3$, we choose $n$, depending only on $d$ and $s$, such that $C_1n^{-1/2}\le\frac12$; if $s\le3$, we choose $n=1$. Since $W_\delta(\nu)<\infty$, the assertion follows.
+where $C_1$ depends only on $d$ and $s$. As $\theta_\nu\le\Lambda$, we have $W_{\delta_1}(\nu)\le W_\delta(\nu)+\Lambda^2\nu(\R^d)\log\frac1{\varrho_0}$. We choose $n$, depending only on $d$ and $s$, such that $C_1n^{-1/2}\le\frac12$. Since $W_\delta(\nu)<\infty$, the assertion follows.
 \end{proof}
 
 \begin{lemma}\label{lem:growth}
@@ -618,7 +672,7 @@ The left side is at most $\varrho\,\mu(B)^{1/2}\,CA\,\mu(B)^{1/2}$. As $\eps\to0
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\textup{\ref{thm:finite}}]
-Let $D$ be the number in Proposition~\ref{prop:ineq}, and let $\mu$ satisfy the hypothesis of the theorem with this $D$. By Lemma~\ref{lem:growth} $\mu$ has growth $\Lambda\le CA$. Let $Q$ be a cube with $\mu(Q)>0$, and $\nu=\mu|_Q$. This measure has bounded support and growth $\Lambda$, and $\nu(\R^d)=\mu(Q)$. For all $\eps>0$, all odd $l\le D$ and all $m$
+For $s<3$ see Section~\ref{ss:results}. Let $s>3$, let $D$ be the number in Proposition~\ref{prop:ineq}, and let $\mu$ satisfy the hypothesis of the theorem with this $D$. By Lemma~\ref{lem:growth} $\mu$ has growth $\Lambda\le CA$. Let $Q$ be a cube with $\mu(Q)>0$, and $\nu=\mu|_Q$. This measure has bounded support and growth $\Lambda$, and $\nu(\R^d)=\mu(Q)$. For all $\eps>0$, all odd $l\le D$ and all $m$
 \[
 \int|T_{K_{lm},\eps}\nu|^2\,d\nu\le\|T_{K_{lm},\eps}(\one_Q\mu)\|_{L^2(\mu)}^2\le A^2\mu(Q).
 \]
@@ -627,35 +681,34 @@ So $W_\delta(\nu)\le CA^2\mu(Q)$ for every $\delta>0$ by Proposition~\ref{prop:i
 
 \section{Dual certificates}\label{s:dual}
 
-In this section $1<s<d$, where $s$ may be an integer. We prove Proposition~\ref{prop:dual}. The functions $B^0_x(y,z)$ and $B_x(y,z)$ depend only on the distances $p,q,r$. So we write
-\[
-B_x(y,z)=B(P,Q,R),\qquad B^0_x(y,z)=B^0(P,Q,R),\qquad P=p^2,\ Q=q^2,\ R=r^2 .
-\]
-Here $(P,Q,R)$ belongs to the set $\cT$ of the triples that arise from triangles. Then $B_y(x,z)=B(P,R,Q)$, $B_z(x,y)=B(Q,R,P)$ and $B(P,Q,R)=B(Q,P,R)$. For a Borel function $f$ on $\cT$ with $f(\lambda P,\lambda Q,\lambda R)=\lambda^{-d}f(P,Q,R)$ for $\lambda>0$ let
+In this section we prove Proposition~\ref{prop:dual}. In Sections~\ref{ss:perm}--\ref{ss:pos} we assume that $3<s<d$, where $s$ may be an integer; the case $1<s\le3$ is treated in Section~\ref{ss:small}.
+
+\subsection{An integral that is invariant under permutations}\label{ss:perm}
+The function $B_x(y,z)$ depends only on the distances $p,q,r$. So we write $B_x(y,z)=B(P,Q,R)$ with $P=p^2$, $Q=q^2$ and $R=r^2$. Here $(P,Q,R)$ belongs to the set $\cT$ of the triples that arise from triangles. Then $B_y(x,z)=B(P,R,Q)$, $B_z(x,y)=B(Q,R,P)$ and $B(P,Q,R)=B(Q,P,R)$. For a Borel function $f$ on $\cT$ with $f(\lambda P,\lambda Q,\lambda R)=\lambda^{-d}f(P,Q,R)$ for $\lambda>0$ let
 \begin{equation}\label{eq:Jf}
 J(f)=\int_\R\int_Sf(e^t,e^{-t},2\cosh t-2\omega\cdot\ee)\,d\omega\,dt=\int_{\R^d}f(1,|v|^2,|\ee-v|^2)\,dv ,
 \end{equation}
 if the integrals converge absolutely; the second equality follows with $v=e^{-t}\omega$. \emph{The number $J(f)$ does not change if the variables of $f$ are permuted.} Indeed, the substitution $v\mapsto\ee-v$ exchanges the last two variables. The inversion $v=w/|w|^2$, for which $dv=|w|^{-2d}\,dw$ and $|\ee-v|=|\ee-w|/|w|$, gives $J(f)=\int f(|w|^2,1,|\ee-w|^2)\,dw$ and exchanges the first two.
 
-\subsection{Integrability}
+\subsection{Integrability}\label{ss:int}
 We write $\varpi=(2\cosh t-2\omega\cdot\ee)^{1/2}$ and $\zeta=\sin\angle(\omega,\ee)$. The point $(t,\omega)$ corresponds to the triangle $0,y,z$ with $|y|=e^{t/2}$, $|z|=e^{-t/2}$, where $pq=1$, $r=\varpi$, $\cos\alpha=\omega\cdot\ee$ and $\Delta=\zeta$. Let $\sigma_*<\frac12\delta_0$ be the largest exponent that occurs in $\Phi$, and $\eps_*=\delta_0-2\sigma_*>0$. A term of $\Phi$ is $e^{(\sigma_2-\sigma_1)t}\varpi^{-2\sigma_3}$. For $|t|\ge1$ the numbers $\varpi$ and $e^{|t|/2}$ are comparable, and $\sigma_3-|\sigma_1-\sigma_2|=\delta_0-2\max\{\sigma_1,\sigma_2\}\ge\eps_*$; for $|t|\le1$ the number $\varpi$ is bounded. So
 \begin{equation}\label{eq:psibound}
 |\psi(t,\omega\cdot\ee)|\le Ce^{-\eps_*|t|}\ \text{ for }|t|\ge1,\qquad|\psi(t,\omega\cdot\ee)|\le C\varpi^{-2\sigma_*}\ \text{ for }|t|\le1 ,
 \end{equation}
 where $C$ depends also on $\Phi$. In particular $\psi\in L^1(\R\times S)$, since $\varpi^2\ge t^2+|\omega-\ee|^2$ and $2\sigma_*<d$. We claim that moreover
 \begin{equation}\label{eq:integrable}
-\int_\R\int_S(1+\varpi^{1-s_0})\,\zeta^{-2a}\,|\psi(t,\omega\cdot\ee)|\,d\omega\,dt<\infty .
+\int_\R\int_S(1+\varpi^{-2})\,\zeta^{3-s}\,|\psi(t,\omega\cdot\ee)|\,d\omega\,dt<\infty .
 \end{equation}
-Since $2a<d-1$ by \eqref{eq:2a}, $\zeta^{-2a}$ is integrable over $S$. As $\varpi$ is bounded from below outside every neighbourhood of $(0,\ee)$, it remains to consider a neighbourhood of this point. There the integral is at most a constant times
+Since $s-3<d-1$, $\zeta^{3-s}$ is integrable over $S$. As $\varpi$ is bounded from below outside every neighbourhood of $(0,\ee)$, it remains to consider a neighbourhood of this point. There the integral is at most a constant times
 \[
-\int_{t^2+\xi^2\le1}(t^2+\xi^2)^{-\frac12(s_0-1)-\sigma_*}\,|\xi|^{-2a}\,|\xi|^{d-2}\,d\xi\,dt ,
+\int_{t^2+\xi^2\le1}(t^2+\xi^2)^{-1-\sigma_*}\,|\xi|^{3-s}\,|\xi|^{d-2}\,d\xi\,dt ,
 \]
-where $\xi$ is the angle between $\omega$ and $\ee$. In polar coordinates of the $(t,\xi)$-plane the angular integral converges, because $d-2-2a>-1$, and the radial integral is $\int_0^1\varrho^{-(s_0-1)-2\sigma_*-2a+d-1}\,d\varrho=\int_0^1\varrho^{\eps_*}\,d\varrho$.
+where $\xi$ is the angle between $\omega$ and $\ee$. In polar coordinates of the $(t,\xi)$-plane the angular integral converges, because $d+1-s>-1$, and the radial integral is $\int_0^1\varrho^{-2-2\sigma_*+(3-s)+(d-2)+1}\,d\varrho=\int_0^1\varrho^{\eps_*}\,d\varrho$.
 
 \subsection{Two computations of one integral}
-Let $G^\circ(P,Q,R)=(pq)^{-s}G(\cos\alpha)$. The functions $B$ and $G^\circ$ are homogeneous of degree $-s$ in $(P,Q,R)$, and $\Phi$ is homogeneous of degree $-\delta_0=s-d$. At the point $(t,\omega)$ we have $|G^\circ|\le C\zeta^{-2a}$ and, by Theorem~\ref{thm:RSF}(a),
+Let $G^\circ(P,Q,R)=(pq)^{-s}G(\cos\alpha)$. The functions $B$ and $G^\circ$ are homogeneous of degree $-s$ in $(P,Q,R)$, and $\Phi$ is homogeneous of degree $-\delta_0=s-d$. At the point $(t,\omega)$ we have $|G^\circ|\le4\zeta^{3-s}$ and, by \eqref{eq:BE} and \eqref{eq:Ebound},
 \begin{equation}\label{eq:Bcyl}
-|B^0|\le C\varpi^{1-s_0}\ \text{ for }|t|\le1,\qquad|B^0|\le Ce^{-|t|}\ \text{ for }|t|\ge1,\qquad|B|=\zeta^{-2a}|B^0| .
+B=2c\,\zeta^{3-s}\,E(t,c)\ \text{ with }c=\omega\cdot\ee,\qquad|E(t,c)|\le2\varpi^{-2} .
 \end{equation}
 By \eqref{eq:integrable} $J(B\Phi)$ and $J(G^\circ\Phi)$ converge absolutely. As $\Phi$ is symmetric, the invariance of $J$ and Proposition~\ref{prop:kernel}(a) give $3J(B\Phi)=J(\Sigma_G\Phi)=3J(G^\circ\Phi)$. Hence
 \begin{equation}\label{eq:zero}
@@ -663,23 +716,19 @@ J(B\Phi)=J(G^\circ\Phi)=\int_SG(\omega\cdot\ee)\,\Psi(\omega\cdot\ee)\,d\omega,\
 \end{equation}
 The function $\omega\mapsto\Psi(\omega\cdot\ee)$ is integrable, and $\int_S\Psi(\omega\cdot\ee)P_l(\omega\cdot\ee)\,d\omega=\wh\psi_l(0)=0$ for all odd $l$. So its odd part is orthogonal to all polynomials in $\omega\cdot\ee$ and vanishes almost everywhere. As $G$ is odd, $J(B\Phi)=0$.
 
-On the other hand, let $\beta_k(t,c)=c^{2k}B^0(e^t,e^{-t},2\cosh t-2c)$ for $k\ge0$. As $\Delta^{-2a}=(1-c^2)^{-a}=\sum_kc_kc^{2k}$ with the numbers $c_k\ge0$ in \eqref{eq:ck}, dominated convergence gives
+On the other hand, let $\beta_k(t,c)=2c^{2k+1}E(t,c)$ for $k\ge0$. As $\zeta^{3-s}=(1-c^2)^{-\frac{s-3}2}=\sum_kc_kc^{2k}$ with the numbers $c_k>0$ in \eqref{eq:ck}, dominated convergence gives
 \begin{equation}\label{eq:sumI}
 0=J(B\Phi)=\sum_{k\ge0}c_kI_k,\qquad I_k=\int_\R\int_S\beta_k(t,\omega\cdot\ee)\,\psi(t,\omega\cdot\ee)\,d\omega\,dt .
 \end{equation}
 
-\subsection{Positivity}
-We show that $I_k\ge0$ for all $k$ and that $I_0>0$ unless $\Phi=0$. As $c_0=1$, this and \eqref{eq:sumI} prove Proposition~\ref{prop:dual}.
-
-For an integrable function $h$ on $\R\times S$ that has the form $h(t,\omega\cdot\ee)$ and is even in $t$ we define $\wh h_l(\tau)$ as in \eqref{eq:psi}; these are continuous even real functions, bounded by $\|h\|_1$. By \eqref{eq:Bcyl} $\beta_k\in L^1(\R\times S)$, and $\beta_k$ and $\psi$ are even in $t$, because $B^0$ and $\Phi$ are symmetric in $P$ and $Q$.
-
-\emph{The transforms of $\beta_k$ are non-negative, and $\wh{(\beta_0)}_l=2\pi b_l$.} By homogeneity $\beta_0(t,\omega\cdot\omega')=(|y||z|)^{s_0}\,B^0_0(y,z)$ for $y=|y|\omega$, $z=|z|\omega'$ and $t=\log\frac{|y|}{|z|}$. Let $g\in C_c^\infty(\R)$ be real, let $Y$ be one of the functions $Y_{lm}$, and $\rho(y)=|y|^{s_0-d}g(\log|y|)Y(y/|y|)$. By the Funk--Hecke formula and Plancherel's theorem the left side of \eqref{eq:mellin} with $x=0$ is $\frac1{2\pi}\int\wh{(\beta_0)}_l\,|\wh g|^2\,d\tau$, and the right side is $\int b_l\,|\wh g|^2\,d\tau$, where $\wh g(\tau)=\int g(t)e^{-i\tau t}\,dt$. Both functions are even and continuous, and $g$ is arbitrary. (Take $g(t)=\eps^{1/2}g_0(\eps t)\cos\tau_0t$ and let $\eps\to0$.) So $\wh{(\beta_0)}_l=2\pi b_l\ge0$. For $k\ge1$ we use that $(2l+d-2)\,c\,P_l(c)=(l+d-2)P_{l+1}(c)+l\,P_{l-1}(c)$ for $l\ge1$ and $c\,P_0(c)=P_1(c)$. So $c^{2k}P_l(c)$ is a linear combination of the polynomials $P_{l'}$ with non-negative coefficients, and $\wh{(\beta_k)}_l$ is a linear combination of the functions $\wh{(\beta_0)}_{l'}$ with the same coefficients.
+\subsection{Positivity}\label{ss:pos}
+We show that $I_k\ge0$ for all $k$ and that $I_0>0$ unless $\Phi=0$. As $c_0=1$, this and \eqref{eq:sumI} prove Proposition~\ref{prop:dual} for $s>3$. The functions $\beta_k$ and $\psi$ are integrable over $\R\times S$ and even in $t$. By Lemmas~\ref{lem:zonal}(b), \ref{lem:E} and~\ref{lem:positive} the transforms $\wh{(\beta_k)}_l$ are non-negative, and $\wh{(\beta_0)}_l=2\pi b_l$.
 
 \emph{Regularization.} The number $\dist((t,\omega),(t',\omega'))=(|t-t'|^2+|\omega-\omega'|^2)^{1/2}$ is a metric on $\R\times S$. For $0<\eta\le\frac14$ let $\chi_\eta(t,\omega\cdot\ee)\ge0$ be continuous, even in $t$, at most $C\eta^{-d}$, equal to $0$ if $t^2+|\omega-\ee|^2\ge\eta^2$, and with integral $1$. The convolution of functions of this kind is
 \[
 (h*h')(t,\omega\cdot\ee)=\int_\R\int_Sh(t-t',\omega\cdot\omega')\,h'(t',\omega'\cdot\ee)\,d\omega'\,dt' .
 \]
-By the Funk--Hecke formula $\wh{(h*h')}_l=\wh h_l\,\wh h'_l$; so the convolution is commutative. Let $\psi_\eta=\psi*\chi_\eta*\chi_\eta$. This is a continuous function with the transforms $\wh\psi_l\,(\wh\chi_{\eta,l})^2\ge0$. Let $N(l)$ be the dimension of the space of spherical harmonics of degree $l$, and $|S|$ the area of $S$. By Plancherel's theorem
+By the Funk--Hecke formula $\wh{(h*h')}_l=\wh h_l\,\wh h'_l$; so the convolution is commutative. Let $\psi_\eta=\psi*\chi_\eta*\chi_\eta$. This is a continuous function with the transforms $\wh\psi_l\,(\wh\chi_{\eta,l})^2\ge0$. Let $N(l)$ be the dimension of the space of spherical harmonics of degree $l$. By Plancherel's theorem
 \[
 \sum_lN(l)\int_\R\wh\psi_l\,(\wh\chi_{\eta,l})^2\,d\tau\le\|\psi\|_1\sum_lN(l)\int_\R(\wh\chi_{\eta,l})^2\,d\tau=2\pi|S|\,\|\psi\|_1\,\|\chi_\eta\|_2^2<\infty .
 \]
@@ -688,11 +737,14 @@ So $\psi_\eta(t,c)=(2\pi|S|)^{-1}\sum_lN(l)P_l(c)\int_\R\wh\psi_l(\tau)\,\wh\chi
 \int_\R\int_S\beta_k\,\psi_\eta\,d\omega\,dt=\frac1{2\pi|S|}\sum_lN(l)\int_\R\wh{(\beta_k)}_l\,\wh\psi_l\,(\wh\chi_{\eta,l})^2\,d\tau\ge0 .
 \end{equation}
 
-\emph{The limit $\eta\to0$.} By Fubini's theorem the left side of \eqref{eq:parseval} is $\iint(\beta_k*\chi_\eta*\chi_\eta)\,\psi\,d\omega\,dt$. At every point other than $(0,\ee)$ the function $\beta_k$ is continuous, so $\beta_k*\chi_\eta*\chi_\eta\to\beta_k$ there. We claim that $|\beta_k*\chi_\eta*\chi_\eta|\le C(1+\varpi^{1-s_0})$ with $C$ independent of $\eta$. Let $\varrho$ be the distance of $(t,\omega)$ to $(0,\ee)$. We have $\varrho\le\varpi$, and $\varpi\le2\varrho$ if $\varrho\le1$. So $|\beta_k|\le C(1+\varrho^{1-s_0})$ by \eqref{eq:Bcyl}. In the convolution this function is averaged over points at distance at most $2\eta$. If $\varrho\ge4\eta$, the averages are at most $C(1+\varrho^{1-s_0})$. If $\varrho<4\eta$, they are at most $C\eta^{-d}\int_{\varrho'\le6\eta}(1+\varrho'^{1-s_0})\,d\omega\,dt\le C\eta^{1-s_0}\le C\varrho^{1-s_0}$, because $s_0-1<d$. This proves the claim. By \eqref{eq:integrable} and dominated convergence the left side of \eqref{eq:parseval} tends to $I_k$. Hence $I_k\ge0$ for all $k$. Moreover $\wh\chi_{\eta,l}(\tau)\to1$ for all $l$ and $\tau$, so by Fatou's lemma
+\emph{The limit $\eta\to0$.} By Fubini's theorem the left side of \eqref{eq:parseval} is $\iint(\beta_k*\chi_\eta*\chi_\eta)\,\psi\,d\omega\,dt$. At every point other than $(0,\ee)$ the function $\beta_k$ is continuous, so $\beta_k*\chi_\eta*\chi_\eta\to\beta_k$ there. We claim that $|\beta_k*\chi_\eta*\chi_\eta|\le C(1+\varpi^{-2})$ with $C$ independent of $\eta$. Let $\varrho$ be the distance of $(t,\omega)$ to $(0,\ee)$. We have $\varrho\le\varpi$, and $\varpi\le2\varrho$ if $\varrho\le1$. So $|\beta_k|\le4\varrho^{-2}$ by \eqref{eq:Bcyl}. In the convolution this function is averaged over points at distance at most $2\eta$. If $\varrho\ge4\eta$, the averages are at most $C\varrho^{-2}$. If $\varrho<4\eta$, they are at most $C\eta^{-d}\int_{\varrho'\le6\eta}\varrho'^{-2}\,d\omega\,dt\le C\eta^{-2}\le C\varrho^{-2}$, because $2<d$. This proves the claim. By \eqref{eq:integrable} and dominated convergence the left side of \eqref{eq:parseval} tends to $I_k$. Hence $I_k\ge0$ for all $k$. Moreover $\wh\chi_{\eta,l}(\tau)\to1$ for all $l$ and $\tau$, so by Fatou's lemma
 \[
 I_0\ge\frac1{|S|}\sum_lN(l)\int_\R b_l(\tau)\,\wh\psi_l(\tau)\,d\tau .
 \]
-If $I_0=0$, then $b_l\wh\psi_l=0$ for all $l$, because these functions are non-negative and continuous. By Lemma~\ref{lem:positive} $\wh\psi_l=0$ on $\R\setminus\{0\}$ and by continuity on $\R$. So $\psi=0$ almost everywhere, by the uniqueness of the transform, and everywhere by continuity. As $\Phi$ is homogeneous, $\Phi=0$ on $\cT$, and since $\Phi$ is real analytic on $(0,\infty)^3$, $\Phi=0$. This completes the proof of Proposition~\ref{prop:dual}.\qed
+If $I_0=0$, then $b_l\wh\psi_l=0$ for all $l$, because these functions are non-negative and continuous. By Lemma~\ref{lem:positive} $\wh\psi_l=0$ on $\R\setminus\{0\}$ and by continuity on $\R$. So $\psi=0$ almost everywhere, by the uniqueness of the transform, and everywhere by continuity. As $\Phi$ is homogeneous, $\Phi=0$ on $\cT$, and since $\Phi$ is real analytic on $(0,\infty)^3$, $\Phi=0$. This proves Proposition~\ref{prop:dual} for $s>3$.
+
+\subsection{The case \texorpdfstring{$1<s\le3$}{1<s<=3}}\label{ss:small}
+Let $B^\sharp_x(y,z)$ be the kernel in \cite[(1.2)]{RSF} for the order $s$. It is symmetric in $y$ and $z$, homogeneous of degree $-2s$, a continuous function of $p,q,r$ for distinct points, and its vertex sum is $2(s-1)\Sigma_F$ with $F(c)=c$. On $\R\times S$, in the coordinates of Section~\ref{ss:int}, it is at most $C\varpi^{1-s}$ for $|t|\le1$ and at most $Ce^{-|t|}$ for $|t|\ge1$ \cite[Lemma~2.1]{RSF}. By \cite[Theorem~1.1]{RSF} and \eqref{eq:mellin} its transforms are the multipliers in \cite[(1.3)]{RSF}, multiplied by $2\pi$, and by \cite[Theorem~1.2 and Corollary~1.3(a)]{RSF} these are positive for $\tau\ne0$, because $s\le3$. So we can repeat the proof with $B^\sharp$ in place of $B$ and with the single function $\beta_0=B^\sharp$. In place of \eqref{eq:integrable} we need that $(1+\varpi^{1-s})|\psi|$ is integrable, which holds because $s-1+2\sigma_*<s-1+\delta_0=d-1$. In place of \eqref{eq:zero} we get $J(B^\sharp\Phi)=2(s-1)\,\wh\psi_1(0)=0$, and as before $J(B^\sharp\Phi)=I_0>0$ unless $\Phi=0$. For $s\le3$ only the hypotheses $\wh\psi_l\ge0$ and $\wh\psi_1(0)=0$ are used.\qed
 
 \subsection*{Acknowledgments}
 The proofs in this paper were generated using Grok Bot using Grok Build.
@@ -729,6 +781,9 @@ B.~Jaye, F.~Nazarov, M.~C.~Reguera and X.~Tolsa, \emph{The Riesz transform of co
 \bibitem{JNT18}
 B.~Jaye, F.~Nazarov and X.~Tolsa, \emph{The measures with an associated square function operator bounded in $L^2$}, Adv. Math. \textbf{339} (2018), 60--112; arXiv:1612.04754.
 
+\bibitem{Mat95}
+P.~Mattila, \emph{Geometry of Sets and Measures in Euclidean Spaces}, Cambridge Studies in Advanced Mathematics \textbf{44}, Cambridge University Press, Cambridge, 1995.
+
 \bibitem{MPV05}
 J.~Mateu, L.~Prat and J.~Verdera, \emph{The capacity associated to signed Riesz kernels, and Wolff potentials}, J. Reine Angew. Math. \textbf{578} (2005), 201--223.
 
@@ -737,6 +792,9 @@ Curated by Paata Ivanisvili, \emph{Riesz transforms of measures as sums of squar
 
 \bibitem{SFR}
 Curated by Paata Ivanisvili, \emph{Square functions, Riesz transforms and all odd kernels of dimension greater than one}, companion paper, 2026 (\path{paper/square-function-riesz-all-odd-kernels/main.pdf} in the same repository).
+
+\bibitem{Ste70}
+E.~M.~Stein, \emph{Singular Integrals and Differentiability Properties of Functions}, Princeton Mathematical Series \textbf{30}, Princeton University Press, Princeton, NJ, 1970.
 
 \end{thebibliography}
 

@@ -40,6 +40,14 @@ $\Gamma$ is a finite union of pairwise disjoint $C^1$ arcs, or the graph of a Li
 
 **(1.2)** For $\psi\in L^2(\Gamma)$ and $z\notin\Gamma$: $(C(\psi dw)(z))^2=2\displaystyle\int_\Gamma\frac{\psi(w)\,C(\psi)(w)}{z-w}\,dw$. Indeed $\frac1{(z-w)(z-w')}=\frac1{w-w'}\big(\frac1{z-w}-\frac1{z-w'}\big)$; integrate over $|w-w'|>r$, use the symmetry, and let $r\to0$ with (F1).
 
+**Theorems from textbooks** (Sections 8, 9).
+- *Helson–Szegő; Hunt–Muckenhoupt–Wheeden:* for a weight $\varpi\ge0$ on $\mathbb R$: $H$ is bounded on $L^2(\varpi dx)$ $\iff$ $\varpi\in A_2$ $\iff$ $\log\varpi=u_1+Hu_2$ with $u_1,u_2\in L^\infty$, $\|u_2\|_\infty<\frac\pi2$.
+- *F. and M. Riesz:* in a Jordan domain with a rectifiable boundary harmonic measure and length have the same null sets, and the conformal map from the disc has a non-zero angular derivative almost everywhere (Garnett–Marshall, Harmonic Measure, Theorem VI.1.2, Corollary VI.1.3). So a positive harmonic function has finite non-tangential limits almost everywhere with respect to length (Fatou).
+- *Denjoy–Wolff, Berkson–Porta:* a one-parameter semigroup of analytic maps of $\mathbb C_+$ into itself without fixed points has one Denjoy–Wolff point in $\mathbb R\cup\{\infty\}$; it is $\infty$ if and only if the generator $\frac d{dt}\phi_t|_{t=0}$ has a non-negative imaginary part.
+- *Smirnov:* $F\in N^+(\mathbb C_+)$ with boundary values in $L^p$ belongs to $H^p$; an analytic $F$ is in $N^+$ if and only if $\log^+|F|$ is at most the Poisson integral of $\log^+|F_+|$ (Duren, Theory of $H^p$ Spaces, Section 2.5).
+
+The first three were compared with their statements in the literature after the proofs had been written (arXiv:2405.02725, Section 1; lecture notes of Bishop on Chapter VI of Garnett–Marshall; arXiv:2510.20953, Section 2 and Lemma 4.1), as well as (F1) (statement and commutator bound in arXiv:2311.01068, Section 3) and (F2) (original paper, first page and Theorems 2.1, 3.1).
+
 ---
 
 ## 2. A uniform inequality and its dual
@@ -246,7 +254,7 @@ $\nu=g\,\tau|dw|$ is positive if and only if $\tau g\ge0$, that is $\tau e^{b_{p
 
 *Special cases.* $m=0$ in (E1) gives $\nu=0$. $H\equiv-\infty$ in Theorem 3(b) is $\nu=m\delta_x$; it violates (T). $H=$ const is the arcsine law. $H=1_K$ with a compact set $K$ of positive measure without interior points is upper semicontinuous and satisfies (T) at every point; so there are solutions of this kind. The Cantor function $H$ is continuous with $H'=0$ almost everywhere; it satisfies (T) almost everywhere, but not at the points of the Cantor set where the derivative is $+\infty$; so "almost every $v$" cannot be replaced by "every $v$". For the semicircle law $\operatorname{Re}f_+\ne0$, $H$ is smooth with $H'\ne0$, and (T) fails, as it must. In Theorem 4 the condition (iii) for small $t$ is needed: for $\Gamma=\mathbb R$ and an interval $E$, $G=1$ satisfies (i), (ii) and (iii) for large $t$, but $sG\to1$ at infinity, so $sG$ is not a Cauchy transform.
 
-## 11. Literature (searched 08:40–08:50 PT, after the proofs had been written)
+## 11. Literature (searched 08:40–08:55 PT, after the proofs had been written)
 
 - **Existence of non-trivial solutions, the problem.** Tolsa–Verdera (Ann. Acad. Sci. Fenn. Math. 31 (2006), 479–494) prove $\nu=0$ for $\nu=f\,d\mathrm{area}$, and for positive $\nu$ with finite curvature and $M_1\nu\in L^2(\nu)$. Melnikov–Poltoratski–Volberg (Publ. Mat. 52 (2008), arXiv:0704.0621) prove $\nu=0$ if $C_*\nu\in L^1(|\nu|)$, give examples on the line, and write that a full description of the solutions is open.
 - **Theorem 1, Corollary 2.** I found no theorem of this kind for measures in the plane. For finitely many fixed arcs the form $P/\rho$ of the solutions is classical (Muskhelishvili; for Ahlfors regular arcs and $L^p$ data see arXiv:1307.5457, Theorem 2.2). On the line Poltoratski–Remling (Int. Math. Res. Not. 2011, arXiv:1005.2149, Theorem 1.1) approximate reflectionless Jacobi matrices by periodic ones with $|B\triangle P_n|\to0$, in the topology of weak convergence; this is close in spirit to Theorem 1(c) and Theorem 3(c), but the convergence in total variation and complex measures are not treated there.

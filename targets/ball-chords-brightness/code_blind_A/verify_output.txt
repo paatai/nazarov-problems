@@ -1,4 +1,5 @@
 range of c (section 4.7): OK
+claim 2: M < 0.0212 for c-1 <= 1.17e-5 (section 7.1): OK
 claim 1  c-1 in [1.03893e-05, 1.18415e-05]  M<0.00422  data 1 chain 1 M 1  ratio 0.9981  step1 1 (14217 boxes)  step2 1 (137156 boxes)  OK
 claim 1  c-1 in [1.18415e-05, 1.3491e-05]  M<0.00451  data 1 chain 1 M 1  ratio 0.9981  step1 1 (14525 boxes)  step2 1 (156436 boxes)  OK
 claim 1  c-1 in [1.3491e-05, 1.53645e-05]  M<0.00481  data 1 chain 1 M 1  ratio 0.9981  step1 1 (15185 boxes)  step2 1 (162848 boxes)  OK

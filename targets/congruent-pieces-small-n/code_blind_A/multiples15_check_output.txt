@@ -1,0 +1,12 @@
+(15, 90, 120, 135): max numerical error 1.6e-15; basis {1}: no solutions
+(15, 90, 135, 120): max numerical error 1.1e-14; basis {1}: no solutions
+(15, 120, 90, 135): max numerical error 5.4e-15; basis {1}: no solutions
+(30, 45, 120, 165): max numerical error 2.8e-15; eliminant factors (degrees) [1];  solution t=-sqrt(6 - 3*sqrt(3)), sides [0.0, -0.2679, 1.0, -0.8966], positive: False;
+(30, 45, 165, 120): max numerical error 4.0e-15; eliminant factors (degrees) [1, 1];  solution t=1, sides [1.7321, 0.0, 1.0, 1.0], positive: False; solution t=-2 + sqrt(3), sides [0.0, -0.8966, 1.0, -0.2679], positive: False;
+(30, 120, 45, 165): max numerical error 3.1e-15; basis {1}: no solutions
+(45, 60, 105, 150): max numerical error 1.1e-14; eliminant factors (degrees) [1];  solution t=0, sides [1.1154, 0.2989, 1.0, 0.0], positive: False;
+(45, 60, 150, 105): max numerical error 3.6e-15; eliminant factors (degrees) [1];  solution t=0, sides [0.5774, -0.5774, 1.0, 0.0], positive: False;
+(45, 105, 60, 150): max numerical error 5.3e-15; eliminant factors (degrees) [1, 1];  solution t=0, sides [0.8966, 0.2679, 1.0, 0.0], positive: False; solution t=-sqrt(3), sides [0.0, -1.0, 1.0, -1.7321], positive: False;
+(60, 75, 90, 135): max numerical error 1.1e-14; basis {1}: no solutions
+(60, 75, 135, 90): max numerical error 3.0e-15; basis {1}: no solutions
+(60, 90, 75, 135): max numerical error 7.5e-15; basis {1}: no solutions

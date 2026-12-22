@@ -1,0 +1,22 @@
+Curated by Paata Ivanisvili
+
+Pentagons, marked dual graphs, prescribed angles (orders 0-6: P1 with y=150, P2, P3, P4 abdec, abedc, abecd, abdce)
+n=9 graphs 1 nodes 94 labellings 2 2 0 0 0 0 0
+n=10 graphs 4 nodes 199 labellings 0 1 0 0 0 0 0
+n=11 graphs 36 nodes 2721 labellings 3 1 0 0 0 0 0
+n=12 graphs 215 nodes 10784 labellings 4 7 0 0 0 0 0
+n=13 graphs 1193 nodes 61168 labellings 10 6 0 0 0 0 0
+n=14 graphs 6516 nodes 324638 labellings 9 22 0 0 0 0 0
+
+n=14, side test (pent_fixed.py): number of labellings, order, largest possible minimum of the lengths (None: no solution)
+      9 order 0 largest possible minimum of the lengths: without closing equation None  with None
+     22 order 1 largest possible minimum of the lengths: without closing equation None  with None
+
+search.cpp of the first part, k=5, all angles:
+n=9 k=5: marked graphs 1, flat patterns 1, nodes 143, angle-feasible labellings 4, of these side-feasible 4, different systems 4, angle spaces 36
+n=10 k=5: marked graphs 4, flat patterns 7, nodes 1235, angle-feasible labellings 1, of these side-feasible 0, different systems 0, angle spaces 122
+n=11 k=5: marked graphs 36, flat patterns 212, nodes 44171, angle-feasible labellings 6, of these side-feasible 0, different systems 0, angle spaces 786
+n=12 k=5: marked graphs 215, flat patterns 4304, nodes 722736, angle-feasible labellings 13, of these side-feasible 0, different systems 0, angle spaces 1366
+n=13 k=5: marked graphs 1193, flat patterns 77295, nodes 13126640, angle-feasible labellings 28, of these side-feasible 0, different systems 0, angle spaces 2261
+n=14 k=5: marked graphs 6516, flat patterns 1436439, nodes 237105908, angle-feasible labellings 61, of these side-feasible 0, different systems 0, angle spaces 2869
+(the four systems for n=9 have sides that contradict s_2 > s_1 in case (P1) or s_1 > s_4 in case (P2))

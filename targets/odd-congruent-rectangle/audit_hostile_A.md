@@ -48,7 +48,7 @@ So Claim 2 is a statement of linear algebra: if g₁,…,g_n are isometries, n i
 - Step 4: the types {y,z,f}, {z,z,q}, {y,y,q} and (11). Correct.
 - Step 5: I recomputed the weights W for all (i,k,k′) with τ = ½, 1, 2: the values −2 and −1 occur only for {z,z,q} and {z,z,z,y}, W ≥ 3 at the corners of Ω. The sum is −n. Contradiction as stated.
 - Step 6: (12) is right; z does not occur at half vertices.
-- Step 7: the six possibilities for three pure corners are all that have an even number of corners q; (13) excludes five of them; in the sixth, f = ⅔, the comparison of the numbers of corners q and f′ is complete (half vertex; k = 2; k = 1 with and without f).
+- Step 7: the six possibilities for three pure corners are all that have an even number of corners q; five of them are excluded by (13), f < 1 or q < 1; in the sixth, f = ⅔, the comparison of the numbers of corners q and f′ is complete (half vertex; k = 2; k = 1 with and without f).
 - Step 8: the quadrilateral V_zV_qVV_y is convex, α+γ = q+r, and "V_y is at least as far from the line V_qV as V_z" gives the angle ≥ 1−α at V_z. Correct.
 - Step 9: five cases; f+2q = 2 leads to q = ⅗, f = ⅘ and is then covered by the last case. Correct.
 - Step 10: of the 15 pairs of equations 6 give (i), 4 are excluded by parity, and 1+1, 1+1, 1 give (ii), (iii), (iv). The bounds for q, y > ⅓, pure angles ≥ ⅓, and the final values are right. The sums equal to 1 in ninths, fifths and sevenths are right.
@@ -70,7 +70,7 @@ Corollary 3: the trapezoids are convex and not rectangles; correct. Corollary 4:
 | T5 | `check_section5.py`: Section 5 as a linear programme, even N ≤ 48 (30862 sets) | feasible only with b = d = ½, which the geometry excludes |
 | T6 | `check_geometry.py`: Steps 3 and 8, 400000 random pentagons | both inequalities hold |
 | T7 | `lattice_search.py`: exact cover of rectangles of area ≤ 40 by an odd number of copies of a convex lattice polygon with 3 to 5 corners in a 4×4 box (1288 polygons, 5255 pairs, lattice positions, all symmetries of the lattice) | 86 covers by rectangles, none by another polygon; 32 cases stopped at the node limit |
-| T8 | `claim2_polydrafters.py`, `claim2_polytans.py`: all simply connected pieces of at most 10 (30-60-90) and 9 (45-45-90, without polyominoes) cells, convex or not; rectangles, for the first grid also centrally symmetric hexagons; odd numbers of copies | no violation of Claim 2 or Claim 1; 54 cases stopped at the node limit |
+| T8 | `claim2_polydrafters.py`, `claim2_polytans.py`: all simply connected pieces of at most 10 (30-60-90) and 9 (45-45-90, without polyominoes) cells, convex or not; rectangles (at most 198 cells, respectively 40 unit squares), for the first grid also centrally symmetric hexagons; odd numbers of copies | no violation of Claim 2 or Claim 1; 54 cases stopped at the node limit |
 
 T8 found one more example with an odd number for Claim 2: a regular hexagon is divided into nine congruent pentagons of the shape in Remark 1.
 
@@ -79,7 +79,7 @@ T8 found one more example with an odd number for Claim 2: a regular hexagon is d
 *Opened:* Rao–Ren–Wang (arXiv v3: Conjecture 1, Theorems 1.1, 1.2, Section 7); Yuan–Zamfirescu–Zamfirescu (theorem, Problem 4); Maldonado–Roldán-Pensado (arXiv v4, theorems); D. Krachun, arXiv:2611.20240; the introduction of G. Kiss, Zs. Lángi, B. Pejó, arXiv:2612.28841; the summaries of the manuscripts of Z. He (December 2026) on right trapezoids in a square and on five pieces of an equilateral triangle; MathOverflow 11753 and 499152.
 *Searched (08:17–08:43 PT):* arXiv by title, abstract and author; DataCite (Zenodo, figshare) with descriptions; Crossref, zbMATH, OpenAlex; all papers that cite Rao–Ren–Wang, Yuan–Zamfirescu–Zamfirescu, Maltby or Maldonado–Roldán-Pensado (OpenAlex, Semantic Scholar); two collections of machine-generated manuscripts, one of them by its complete list of titles; Mathematics Stack Exchange and MathOverflow; web searches in English, French, Russian and Chinese. For the name Kwan I found nothing on this subject.
 *Result.* No proof of Claim 1 for quadrilaterals or for all odd n, and nothing like Claim 2, was found. The question is treated as open in December 2026 by Kiss–Lángi–Pejó (prime numbers: only pieces with at least six sides, right trapezoids, 7 and 9 pieces) and in the programme of a working group of the Institut de Mathématiques de Jussieu for 2026/27 ("Pavage du rectangle par des quadrilatères"), whose Conjecture 2 is the case of quadrilaterals in a rectangle, edge to edge.
-*Partial results before:* 3 pieces (Maltby), 5 and the square (YZZ), 7 and 9 in a square, 5 and 7 in a rectangle (MR, by computer), triangles (Monsky), right trapezoids in a square and at least six sides (RRW). Pentagons, for every n: announced by RRW, computer-assisted, "in preparation"; I found no text.
+*Partial results before:* 3 pieces (Maltby), 5 and the square (YZZ), 7 and 9 in a square, 5 and 7 in a rectangle (MR, by computer), triangles (Monsky), right trapezoids in a square (in a rectangle except for the angle 60°) and at least six sides (RRW). Pentagons, for every n: announced by RRW, computer-assisted, "in preparation"; I found no text.
 *Novelty verdict:* **Claims 1 and 2 are new as far as I can tell**, and so is Corollary 4 for p ≥ 11 (for 3, 5, 7 the pieces were known to be rectangles, and the rest is elementary). The counting for q ≥ 6 is that of RRW. The group of directions as an invariant is classical; the use of characters of 2-power order modulo the prime over 2 is, as far as I can see, new.
 
 ## 7. Required fixes (credit and wording)
@@ -102,4 +102,4 @@ Optional: in Remark 1 mention the nine pentagons in a hexagon; in Remark 4 menti
 
 *For the status:* the result does not concern the question of N230. It settles a published conjecture and is short; a separate short paper is justified after the blind reconstruction.
 
-Final version: 22 December 2026, @TIME@ PT.
+Final version: 22 December 2026, 08:48 PT.

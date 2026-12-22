@@ -9,9 +9,9 @@ Started 08:01 PT, 22 December 2026. Statements file: md5 4a62ebd17b0ae6d18b7f2b7
 | Statement | Verdict | Where |
 |---|---|---|
 | Theorem 5, "if" | **VALID**; true for all complex $\nu$ without atoms and all elementary solutions without atoms | §2 |
-| Theorem 5, "only if", positive $\nu$ | **VALID** | §§3–8 |
-| Theorem 5, "only if", real $\nu$ | **VALID** | §§3–8 |
-| Theorem 6 | **VALID**, if "carried by the arcs $s_j$" means that the $s_j$ are the arcs that define $\nu'$ | §§1, 3–7 |
+| Theorem 5, "only if", positive $\nu$ | **VALID** | §§3–8, 10 |
+| Theorem 5, "only if", real $\nu$ | **VALID** | §§3–8, 10 |
+| Theorem 6 | **VALID**, if "carried by the arcs $s_j$" means that the $s_j$ are the arcs that define $\nu'$ | §§1, 3–9 |
 
 *Remark on the wording of Theorem 6.* If "carried by $s_1,\dots,s_N$" only means $|\nu'|(\mathbb C\setminus\bigcup s_j)=0$, uniqueness is false: replace the arcs $s_j$ by subarcs $s_j^*$; the elementary solution for the arcs $s_j^*$ with the same masses is also carried by $\bigcup s_j$. With the reading above, existence and uniqueness hold for **all** families of disjoint $C^1$ arcs and all masses (Lemma 1); the content of the theorem is $\|\nu'-\nu\|<d$.
 
@@ -59,7 +59,7 @@ $$u_\lambda(\zeta)=\lim_{N\to\infty}\sum_{|n|\le N}C\mu_\lambda(\zeta-n),\tag{3.
 since the difference has no jumps, is $1$-periodic, and tends to $0$ as $\operatorname{Im}\zeta\to\pm\infty$. Moreover:
 - (3.3) $H_\lambda(\zeta)=u_\lambda(\zeta)(\zeta^2-\frac{\lambda^2}4)^{1/2}$ is analytic in $|\operatorname{Re}\zeta|<1-\frac\lambda2$, and its only zeros with $|\operatorname{Re}\zeta|\le\frac12$ are $\pm\frac12$.
 - (3.4) $|\partial_\lambda\zeta_\lambda(F)|=\frac12\cos\frac{\pi\lambda}2|\cos\pi F|(1-S^2\cos^2\pi F)^{-1/2}\le\frac12$; so $|C\mu_\lambda(\zeta)-C\mu_{\lambda'}(\zeta)|\le\frac{|\lambda-\lambda'|}{2\,\delta^2}$ if $\zeta$ has the distance $\ge\delta$ from both supports.
-- (3.5) As $\lambda\to1$, the density tends to $1$ on $(-\frac12,\frac12)$, so $\eta(\theta):=\int_{-1/2}^{1/2}|\frac{d\mu_{1-\theta}}{dx}-1|dx\to0$ as $\theta\to0$ (Scheffé).
+- (3.5) The density of $\mu_\lambda$ is $\ge1$ on the arc, since $S\le1$. So $\eta(\theta):=\int_{-1/2}^{1/2}|\frac{d\mu_{1-\theta}}{dx}-1|dx=(1-(1-\theta))+\theta=2\theta$.
 
 **One arc.** Let $s$ be a $C^1$ arc with end points $a,a'$, $|a-a'|=\lambda\ell$, and $f$ analytic in a neighbourhood of $s$. Put
 $$T(z)=-\frac1{\pi i\,q_s(z)}\int_s\frac{f(t)\,q_{s,+}(t)}{t-z}\,dt .\tag{3.6}$$
@@ -172,7 +172,7 @@ In the same way, if $p_Q\ne0$: $C\nu''=\frac{p_Q}{q_{J_Q}}(1+\xi_Q)$ in $\{|z-w_
 
 ## 9. Theorem 6
 
-Take the sets $I_a$ and the arcs $s_i,J_Q$, $a\in\mathcal I\cup\mathcal Q$. They have all required properties if $\ell$ is small: $|\nu|(\mathbb C\setminus\bigcup I_a)\le|\nu|\{|w|>R_\infty\}<d$, $\operatorname{diam}I_a\le2\ell$, and the distances of the arcs from the $I_a$ are $\le10\ell$. By Lemma 1 there is exactly one elementary solution without atoms for these arcs with the masses $\nu(I_a)$; it is $\nu''$. It remains to estimate $\|\nu''-\nu\|$. By (6.4), (8.3) all cells with $D_i<D_1$, all $Q$ and the outer part contribute at most $C\varepsilon+o(1)$ as $s\to0$. If $D_i\ge D_1$, then $\lambda_i=1-\theta$. By (8.3) $\|\nu''|_{s_i}-\nu_i^{mod}\|\le C_\theta\kappa|p_i|$. By (5.1) $\nu_i^{mod}$ differs from its image on the chord (the points with the same parameter are identified) by at most $o(1)|p_i|$, uniformly in $i$, as $\ell\to0$; by (3.5) and (6.5) $\|\nu_i^{mod}-\nu|_{I_i}\|\le(C\eta(\theta)+o(1))|p_i|$. So
+Take the sets $I_a$ and the arcs $s_i,J_Q$, $a\in\mathcal I\cup\mathcal Q$. They have all required properties if $\ell$ is small: $|\nu|(\mathbb C\setminus\bigcup I_a)\le|\nu|\{|w|>R_\infty\}<d$, $\operatorname{diam}I_a\le2\ell$, and the distances of the arcs from the $I_a$ are $\le10\ell$. By Lemma 1 there is exactly one elementary solution without atoms for these arcs with the masses $\nu(I_a)$; it is $\nu''$. It remains to estimate $\|\nu''-\nu\|$. By (6.4), (8.3) all cells with $D_i<D_1$, all $Q$ and the outer part contribute at most $C\varepsilon+o(1)$ as $s\to0$. If $D_i\ge D_1$, then $\lambda_i=1-\theta$. By (8.3) $\|\nu''|_{s_i}-\nu_i^{mod}\|\le C_\theta\kappa|p_i|$. By (5.1) $\nu_i^{mod}$ differs by at most $o(1)|p_i|$, uniformly in $i$, as $\ell\to0$, from the image of the model measure on the chord $\sigma_i$ under the map $\sigma_i\to s_i$ that is affine in arc length (on $s_i$ $|q_i(z)|\ge c|z-a_i|^{1/2}|z-a_i'|^{1/2}$, so dominated convergence applies); by (3.5) and (6.5) $\|\nu_i^{mod}-\nu|_{I_i}\|\le(C\eta(\theta)+o(1))|p_i|$. So
 $$\|\nu''-\nu\|\le C\varepsilon+(C\eta(\theta)+C_\theta\kappa)\|\nu\|+o(1).$$
 Choose first $\theta$, then $\kappa$ and $\varepsilon$. $\square$
 
@@ -201,3 +201,27 @@ So $\nu'|_{s_i'}$ is $p_i$ times a probability measure, and the same holds on $J
 **The motion.** Let $\varrho_i:\sigma_i\to s_i$ be the map that is affine in the arc length of $s_i$. By (5.1) $|\varrho_i-\mathrm{id}|\le o(1)\ell$ and $\operatorname{Lip}(\varrho_i-\mathrm{id})\le o(1)$, uniformly in $i$, as $\ell\to0$. Define $\epsilon=\varrho_i\circ(\mathrm{id}+\epsilon_i)-\mathrm{id}$ on $s_i'$ and $\epsilon=0$ on all $J_Q'$. On each $s_i'$ $\operatorname{Lip}(\epsilon)\le C_\theta\kappa+o(1)$ and $|\epsilon|\le(C_\theta\kappa+o(1))\ell$. Different arcs $s_i',s_j'$ have a distance $\ge c_\theta\ell$, and $\operatorname{dist}(s_i',J_Q')\ge\frac\ell{10}$. So $\epsilon$ has a Lipschitz constant $\le C_\theta\kappa+o_\theta(1)$ on the union of all arcs. Extend its real and imaginary parts to $\mathbb C$ with the same Lipschitz constants and the same bounds (McShane). For small $\kappa$ and then small $\ell$ $\Psi=\mathrm{id}+\epsilon$ satisfies $|\Psi(z)-z|\le d$ and $|\epsilon(z)-\epsilon(w)|\le d|z-w|$ with $d<\frac14$; so $\Psi$ is a homeomorphism of $\mathbb C$, a motion of size $d$.
 
 **The distance.** $\Psi_*\nu'$ is, on $s_i$, the image of the model measure on $\sigma_i$ under $\varrho_i$. So, exactly as in Section 9, $\|\Psi_*\nu'-\nu\|\le C\varepsilon+C\eta(\theta)\|\nu\|+o(1)$. $\square$
+
+---
+
+## 11. Tests (evidence only), special cases
+
+`code_blind_A/checks_supplement.py`, output `checks_supplement.out`:
+- **A.** Lemma 3 on a curved arc with $\theta=0.1$, random $\lambda_i\in(0.009,0.9]$ and 15% of the cells missing: the norm of $(\lambda_ie_i)\mapsto(\lambda_if_i)$ in the sup norm, for constant $e_i$, is $1.9,2.2,2.1,2.1$ for $32,68,137,271$ arcs; it does not grow.
+- **B.** Theorem 6 for a complex elementary solution on two curved arcs, cut into cells with exact masses: $\|\nu'-\nu\|$ decreases with the number of cells towards a value of the size $2\theta$: with $232$ arcs $0.51,0.27,0.15,0.07$ for $\theta=0.2,0.1,0.05,0.02$.
+- **C.** Theorem 5 for a positive solution on two curved trajectories: the largest phase of the density of $\nu''$ relative to the direction of the chord, over **all** arcs, is $0.082,0.031,0.012$ for $36,95,238$ arcs ($\theta=0.1$).
+- **D.** Gaps of different sizes, see the next remark.
+
+*Why the relative gaps must not be too small.* Take $N$ intervals of the length $\frac{1-\theta}N$ with the gaps $\frac\theta N$, and masses $+\frac1N$ on the left half, $-\frac1N$ on the right half. A heuristic computation gives a total variation of the order $\min(N,\log\frac1\theta)$ for the elementary solution, and test D agrees with it. So for arcs with arbitrarily small gaps small changes of the masses can be expensive, and Theorem 6 does not follow from Theorem 1 by a correction of the masses. The fixed relative gap $\theta$ of the construction removes this difficulty.
+
+*Why the $\lambda_i$ are graded.* If full arcs were adjacent to points, the field on these arcs would have an error of the order of the density itself, and nothing would force the density of $\nu''$ to be nearly positive there.
+
+*Special cases.* $\nu=0$: $\nu'=0$, $P=0$. For $\nu\ge0$ on $\mathbb R$ Theorem 3(c) gives more: $\Psi=\mathrm{id}$, arcs in $\mathbb R$. The Lipschitz condition in the definition of a motion is essential for "if": let $\nu\ge0$ be any measure without atoms on $\mathbb R$. There are positive elementary solutions $\nu'$ on very short intervals $s_j$ close to short intervals $I_j$ with $\nu'(s_j)=\nu(I_j)$, and increasing homeomorphisms $h$ of $\mathbb R$ with $\sup|h-\mathrm{id}|$ and $\|h_*\nu'-\nu\|$ as small as we like. So $\Psi(x+iy)=h(x)+iy$ satisfies everything except the Lipschitz condition.
+
+## 12. Literature (searched 08:40–08:55 PT, after the proofs had been written)
+
+Positive elementary solutions are the "critical measures" of Martínez-Finkelshtein and Rakhmanov (Comm. Math. Phys. 302 (2011), arXiv:0902.0193) with finitely many fixed points, in the case of pairwise disjoint supporting arcs. In that paper it is asked whether every positive solution of finite energy is critical with respect to a polar set; Theorem 5 is an approximation theorem in this direction, without the assumption of finite energy. For the line see Poltoratski–Remling (arXiv:1005.2149). The step from an $\ell^2$ bound with off-diagonal decay to an $\ell^\infty$ bound is in the spirit of Jaffard's theorem on matrices with polynomial decay. I found no statement like Theorem 5 or Theorem 6. **Verdict:** apparently new.
+
+## 13. Disclosures
+
+The same as in Part I, Section 12. No file of the target folder except the two statements files was opened.

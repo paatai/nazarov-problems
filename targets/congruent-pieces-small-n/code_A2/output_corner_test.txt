@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+
+controls: equilateral triangle ('alive', 25, 25)  kite ('alive', 3742, 25)  trapezoid 1,1,1,2 ('alive', 35, 25)
+P2 [60, 90, 120, 150, 120] pentagons tested 194 {'dead': 194} positions tried at most 24 pieces placed at most 5
+P3 [60, 90, 150, 120, 120] pentagons tested 116 {'dead': 116} positions tried at most 22 pieces placed at most 4
+P4 abdec [30, 90, 135, 165, 120] pentagons tested 23 {'dead': 23} positions tried at most 58 pieces placed at most 6
+P4 abedc [30, 90, 165, 135, 120] pentagons tested 11 {'dead': 11} positions tried at most 70 pieces placed at most 5
+P4 abecd [30, 90, 165, 120, 135] pentagons tested 33 {'dead': 33} positions tried at most 34 pieces placed at most 5
+P4 abdce [30, 90, 135, 120, 165] pentagons tested 137 {'dead': 137} positions tried at most 14 pieces placed at most 4
+P1 (120,60,60,y,300-y), pentagons tested 250 {'dead': 250} positions tried at most 20 pieces placed at most 3

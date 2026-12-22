@@ -1,6 +1,6 @@
 Curated by Paata Ivanisvili
 
-Target projection-fixed-points-petty (N108, d = 3). Ready: 22 December 2026, 08:27 PT.
+Target projection-fixed-points-petty (N108, d = 3). Ready: 22 December 2026, 08:46 PT.
 NOTE.md: the proof of Petty's inequality in R^3 (preprint, August 2026) contains no path on which |Pi K||K|^{-2} changes; no classification follows. Its proof of Theorem 1.1 was read line by line: no gap.
 constructor_A.md:
   Theorem 1: a prism C x [-1,1] whose base C is not a parallelogram has a Banach-Mazur neighbourhood in which every solution of Pi^2K = cK is a prism.
@@ -9,5 +9,5 @@ constructor_A.md:
   Formulas: Pi^2K = cK as a Hlawka identity (1.4); exact remainder for Pi^2K in 8|K|K; h_{Pi^2K}(x) = 4V_2(Minkowski integral of the sections orthogonal to x) (NOTE.md, Section 3).
 Not claimed: the classification; isolation of parallelepipeds.
 constructor_A.md md5: ded19f5e5720f7132f991b876c6dcf06
-NOTE.md md5: 59f970203d37520777ece460ec9ff8da
+NOTE.md md5: 980d640b7444099bc081df7532f7f735
 blind_statements_A.md md5: 943d508381b6bc6f173f81944313095c

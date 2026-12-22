@@ -235,7 +235,6 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/lambda-p-log-integrability-3/` — N127: Λ(p)-sets and uniform log-integrability: conjecture disproved as printed for p > 4 (log-integrability does not imply Λ(p−ε)); the implication from Λ(p)-sets to log-integrability is open for all p; N128: Havin's question: a function whose spectrum has distinct differences and whose logarithm is not integrable; N132: Quantitative Zygmund theorem for a union of two spectra: the constant depends only on the measure of E if this measure is larger than 1/2; open for smaller sets; N133: Quantitative Zygmund theorem: the power 2 of 1/\|E\| holds without loss of ε; the power 1, times log K or log N, for unions of K arcs and for spectra in an interval of length N
 - `targets/landis-split-potentials/`
 - `targets/large-spaces-4/`
-- `targets/lattice-lebesgue-general-2/`
 - `targets/leja-complex-4/`
 - `targets/leja-complex-5/`
 - `targets/local-asymmetry-smooth/` — N084: The positivity set of a Laplace eigenfunction on a real-analytic manifold of dimension n ≥ 3 fills at least a(log λ)^(1−n) of every ball that it meets near the centre; the order is sharp
@@ -263,6 +262,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/sparse-information-loss-3/`
 - `targets/sparse-information-loss-4/`
 - `targets/sqg-gradient-growth-3/`
+- `targets/sqg-gradient-growth-4/`
 - `targets/trace-reconstruction-order/`
 - `targets/trace-reconstruction-worst-case/`
 - `targets/turan-measurable-holes/` — N133: Quantitative Zygmund theorem: the power 2 of 1/\|E\| holds without loss of ε; the power 1, times log K or log N, for unions of K arcs and for spectra in an interval of length N; N233: Uniform Zygmund-type inequality for random sparse spectra; N234: Turán lemma with exponent B(\|E\|)n, B(0+) = 0, for small exceptional sets: yes for unions of o(1/\|E\|) intervals and for spread o(n/\|E\|²); open in general

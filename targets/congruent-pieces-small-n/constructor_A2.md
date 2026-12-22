@@ -242,7 +242,7 @@ This proves Claim 5. $\square$
 
 ## 5. Controls (not used in the proofs)
 
-* `code_A2/corner_test.py` fills the neighbourhood of a corner of a large equilateral triangle by a backtracking search with copies of a given pentagon (floating point). It was run for about 750 pentagons of the cases (P1)–(P4), random ones and ones with coincidences between the sides (for example $s_3=s_5$ in (P1) and $s_4=s_5$ in (P2)). In all cases the search ends after at most $6$ pieces. (For the equilateral triangle, the kite
+* `code_A2/corner_test.py` fills the neighbourhood of a corner of a large equilateral triangle by a backtracking search with copies of a given pentagon (floating point). It was run for 764 pentagons of the cases (P1)–(P4), random ones and ones with coincidences between the sides (for example $s_3=s_5$ in (P1) and $s_4=s_5$ in (P2)). In all cases the search ends after at most $6$ pieces. (For the equilateral triangle, the kite
   and the trapezoid $1,1,1,2$ it does not end.)
 * `search.cpp` of the first part and an independent program (`code_A2/pent_fixed.cpp`, `pent_fixed.py`, with the prescribed angles of (P1) with $y=150$, (P2), (P3), (P4)) were applied to all marked dual graphs for pentagons with $9\le n\le14$ ($1,4,36,215,1193,6516$ graphs, made with the generator plantri of Brinkmann and McKay). There is no dissection. For $n=14$ the first program finds $61$ labellings with possible angles, none with
   possible sides; the second one $31$, none with possible sides.

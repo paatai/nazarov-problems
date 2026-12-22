@@ -272,3 +272,15 @@ By Fact F of `lattice-lebesgue`, fractional functions $f$ with $1_{Q_N}\le f\le1
 ```latex
 \item[(x)] \emph{One boundary piece is enough, up to thin junk ($n=2$).} Let $W\subset\R^2$ be bounded. Suppose that near one point $p_0$ the set $W$ agrees with one side of a $C^2$ arc with non-zero curvature that has a rational tangent direction at $p_0$, or with a corner with rational sides, up to junk whose density in thin bands along the arc (respectively in rectangles at the corner) tends to $0$ at small scales, uniformly in $N$ and in the translation. Then $W$ satisfies (N) with an absolute constant. Away from $p_0$ the set $W$ may be arbitrary, and $p_0$ need not be an exposed point. In particular (N) holds for a disc with exponentially thin cusps, inwards and outwards, attached at a dense set of points of the circle and at all scales, if near one point with a rational tangent direction the lengths of the cusps are at most their distances from that point. So thin cusps are never an obstruction; a counterexample needs junk of positive density at most scales near every such arc and corner. \emph{Method:} the frequency boxes $\{\|t_1\|\asymp2^{-a},\|t_2\|\asymp2^{-b}\}$ of the multiscale localization also see a straight edge of slope $\asymp2^{b-a}$; a curved arc has all slopes near a point with rational tangent, and the position on the arc can be averaged so that thin junk costs little.
 ```
+
+## Errata after the audit (22 December 2026, PT)
+
+The text above is unchanged (its md5 was 8b3ed4a9abb4dc1fe786b1c478387e7a). Items 1–4 are the fixes F1–F4 of `audit_hostile_A.md`, Section 4; items 5–7 come from `blind_reconstruction_A.md` and from the third reading. No statement and no proof changes. Section 10 is superseded by the sheet N223, items (x) and (xi).
+
+1. (F1, scope; status, Section 10) Corollary Z needs (C1) and (C2). "So thin cusps are never an obstruction" is an overclaim. Read: exponentially thin cusps with (C1), (C2) are not an obstruction.
+2. (F2; 6.2) "but a point with a rational tangent direction is needed" is not true. For a disc with such cusps item 5 below works at every point of the circle at which the analogue of (C2) holds.
+3. (F3, credit; 1.2, Section 8) Theorem Y(b) is Theorem B of `lattice-lebesgue/constructor_B.md` (sheet, item (ix)(c)) with a geometric hypothesis.
+4. (F4; Section 10) "junk whose density in thin bands tends to 0 at small scales, uniformly in N and in the translation" must be replaced by (H_a) and (H_b); the ranges of x, h and ℓ_1, ℓ_2 matter.
+5. (Corollary Z, much more is true) Under (C1) and (C2) the norm for the disc is at least cK^{−1/2}N^{1/2}(ln N)^{−3/2} for large N, by the classical method for curved boundaries (`blind_reconstruction_A.md`, 8.2). So the disc is not a good illustration of Theorem Y(a).
+6. (Theorem Y(b), shorter and better) Hardy's test function in each variable gives a proof in a few lines with every constant below π^{−2} (`blind_reconstruction_A.md`, 8.1; sheet, proof of (x)(b)).
+7. (Constants) Lemma E holds with 0.048 and the quadrant bound with 0.0486 (`blind_reconstruction_A.md`, Section 2).

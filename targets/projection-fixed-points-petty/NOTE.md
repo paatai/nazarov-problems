@@ -40,10 +40,10 @@ By Brunn–Minkowski this is at least 4(∫A_x(t)^{1/2}dt)². Equality holds if 
 ## 5. Tested and not useful, or open
 
 - *Monotonicity for bodies symmetric in the coordinate planes.* The proof for bodies of revolution would extend if Π² preserved the property "h_K decreases when the normal is rotated from e₁ to e₂". The linearized kernel is not positive for elongated bodies of revolution (`code_A/kernel_test.py`), so this fails in general.
-- *Other solutions.* Newton's method for the smooth equation in even spherical harmonics (`code_A/newton_solutions.py`; classes with the symmetry of the cube, the icosahedron, D₂–D₆, degree up to 36; without symmetry only degree 8): all positive solutions found, about 800 runs with convergence, are ellipsoids; the others change sign and are not resolved. This does not see singular solutions, for example near prisms.
+- *Other solutions.* Newton's method for the smooth equation in even spherical harmonics (`code_A/newton_solutions.py`; classes with the symmetry of the cube, the icosahedron, D₂–D₆, degree up to 36; without symmetry only degree 8): all positive solutions found, about 750 runs with convergence, are ellipsoids; the others change sign and are not resolved. This does not see singular solutions, for example near prisms.
 - *Reformulation.* If ρ_C⁴ = f_K is the density of S_K, then Π²K = cK is equivalent to 𝓘(𝓘(C)) = c^{1/2}C for the operator ρ_{𝓘(C)}(w) = 2(det∫_{C∩w^⊥}zz^Tdz)^{1/4} on star bodies; the intersection body operator has the area of the section in place of the determinant of its inertia matrix. The method of Milman, Shabelman and Yehudayoff does not apply directly, because the exponent of the invariant norm of f_K is 3/4 < 1.
 - *The method of Y. Zhang (arXiv:2611.17926) for ΠK = cK°.* It integrates the inequality "area of the section K∩v^⊥ ≤ area of the projection of K onto v^⊥ along the boundary point with normal v" against S_K and shows that equality must hold; then K is an ellipsoid. For Π²K = cK this cannot work directly: prisms are solutions, and for a prism whose base is not a Radon curve the integrated inequality is strict.
-- *Open:* parallelepipeds in Theorem 1; the classification in R³. For d ≥ 4 I did not get anything: (3) uses that the projections are planar.
+- *Open:* parallelepipeds in Theorem 1; the classification in R³. For d ≥ 4 see Section 6; formula (3) also uses that the projections are planar.
 
 ## 6. Dimension d ≥ 4
 
