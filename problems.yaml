@@ -271,7 +271,7 @@ problems:
   - conformal martingales
   - Carleson measures on the bidisc
   recorded: '2026-12-22 00:22 PT'
-  recorded_commit: '03629ff6'
+  recorded_commit: '62f90187'
 - id: N011
   slug: solve-the-bellman-equation-for-the-two-weight-in
   title: solve the Bellman equation for the two-weight inequality (3.1)
@@ -980,7 +980,7 @@ problems:
   - T1 theorem
   - sharp exponents
   recorded: '2026-12-22 02:54 PT'
-  recorded_commit: '1b8e8faf'
+  recorded_commit: '62f90187'
 - id: N029
   slug: the-true-dependence-of-a-n-p-1-on-the-dimension
   title: the true dependence of \(A(n,p,\lambda)-1\) on the dimension \(n\) and on \(\lambda\)
@@ -1992,7 +1992,7 @@ problems:
   - Jones energy
   - T1 theorem
   recorded: '2026-12-22 09:03 PT'
-  recorded_commit: '0ae4d4a3'
+  recorded_commit: '62f90187'
 - id: N059
   slug: structure-of-symmetric-measures
   title: Structure of \(\varphi\)-symmetric measures
@@ -4171,7 +4171,7 @@ problems:
   - cosine transform
   - bodies of revolution
   recorded: '2026-12-09 07:29 PT'
-  recorded_commit: '426bde77'
+  recorded_commit: '62f90187'
 - id: N115
   slug: gardner-s-problem-7-6-uniqueness
   title: Gardner's Problem 7.6 (uniqueness)
@@ -6797,7 +6797,7 @@ problems:
   - unbiased estimation
   - likelihood ratios
   recorded: '2026-12-22 10:05 PT'
-  recorded_commit: 'b393842b'
+  recorded_commit: '62f90187'
 - id: N187
   slug: uniformly-bounded-orthonormal-basis-of-span-e-i
   title: Uniformly bounded orthonormal basis of span{e^{iξ_j x}} after a perturbation of the inner product

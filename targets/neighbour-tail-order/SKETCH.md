@@ -94,5 +94,5 @@ E4. *Why fixed points are easier* (comparison with N064, solved on 22 December: 
    R^{3/2} (log R)^{1/4}). For a fixed point the "sampling price" is exact, P{tau_z > t} = e^{-2t} (Liouville and
    stationarity), and the rest is a packing estimate (Khavinson-Neumann). For saddles no such law is known; this is the
    whole difficulty.
-E5. *Final decision (10:20 PT).* No theorem on the exponent of N_z, and the one-saddle lemma is out of reach for today.
+E5. *Final decision (10:08 PT).* No theorem on the exponent of N_z, and the one-saddle lemma is out of reach for today.
    Written: NOTE.md (one page). No constructor_A.md, no MAIN_READY.
