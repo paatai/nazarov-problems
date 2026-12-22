@@ -142,34 +142,6 @@ By (S.2) and Proposition S.5 $W_N^-(X_0)\to w_-I$ and $W_N^+(X_0)\to w_+I$ weakl
 4. Proposition S.3: that (S.6) is a fixed point equation for all $\psi_m$ at once ($\Phi_m$ contains also $\psi_i$ with $i>m$, with small coefficients), and the telescoping in (S.7).
 5. Proposition S.5: the cancellation of the terms with $s_j$ and the use of the stopping time $n_N$.
 
-## S10. Proposed text for the sheet (results of this pass, main file and supplement)
+## S10. Proposed text for the sheet
 
-```latex
-\medskip\noindent\textbf{C. For which spectral measures does the conjecture hold, and can the
-past and the future differ?}
-For a finite measure $\mu\ne0$ on $\mathbb T$ let $U$ be the multiplication by $z$ on $L^2(\mu)$ and
-\[
-W_N^-(X)=\frac1N\sum_{n=1}^NU^nXU^{-n},\qquad W_N^+(X)=\frac1N\sum_{n=1}^NU^{-n}XU^n .
-\]
-\textbf{Criterion.} The following are equivalent:
-(a)~$W_N^-(X)-W_N^+(X)\to0$ weakly for every bounded $X$ on $L^2(\mu)$;
-(b)~the same for all bounded $X$ with $\operatorname{rank}(XU-UX)\le5$;
-(c)~$\mu(B(x,2r))/\mu(B(x,r))\to1$ in $\mu$-measure as $r\to0$.
-For two unitary operators $U_1,U_2$ the same holds with the common part of their spectral
-types in place of $\mu$. There are singular measures without atoms with (c), for example the law of
-$2\pi\sum_j\xi_j2^{-j}$ with independent $\xi_j\in\{0,1\}$, $P(\xi_j=1)\to0$,
-$\sum_jP(\xi_j=1)=\infty$. A singular measure with $\liminf_{r\to0}\log\mu(B(x,r))/\log r>0$ on
-a set of positive measure violates (c). So the answer to question~(a) below is negative, and for
-finite rank the exceptional operators $U$ are exactly those with~(c).
-
-\textbf{Two different averaged wave operators.} There is a singular probability measure $\mu$ on
-$\mathbb T$ without atoms such that for every $r\ge3$ there is a bounded $X$ on $L^2(\mu)$ with
-$\operatorname{rank}(XU-UX)=r$ and
-\[
-W_N^-(X)\to I,\qquad W_N^+(X)\to0\qquad\text{weakly as }N\to\infty .
-\]
-For $r\le2$ this is impossible, by Bessonov's theorem.
-
-\emph{Open.} The smallest rank of an example (it is $3$, $4$ or $5$ for each singular measure
-that violates (c)); testing conditions for commutators of rank $r\ge2$.
-```
+See Section R9 of `supplement_A3.md`; it contains the results of the whole pass.

@@ -1,0 +1,4 @@
+eps  1/eps | w: v=1, random v, v=-sgn | dual weight: v=1, random v, v=-sgn
+0.4 2.5 [np.float64(1.45), np.float64(6.76), np.float64(14.76)] [np.float64(1.99), np.float64(5.7), np.float64(12.04)]
+0.2 5.0 [np.float64(1.44), np.float64(8.65), np.float64(28.14)] [np.float64(2.5), np.float64(7.83), np.float64(21.35)]
+0.1 10.0 [np.float64(1.46), np.float64(14.98), np.float64(54.8)] [np.float64(3.29), np.float64(13.04), np.float64(40.13)]

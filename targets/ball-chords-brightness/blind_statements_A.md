@@ -1,0 +1,29 @@
+Curated by Paata Ivanisvili
+
+# Blind statements A: constant projections together with constant chords, or constant sections, through a point ($\mathbb R^3$)
+
+Definitions, hypotheses and conclusions only. (If you want to work without any hint, do not open the other files of this folder.)
+
+**Definitions.** A *convex body* in $\mathbb R^3$ is a compact convex set with interior points. $S^2$ is the unit sphere, $\sigma$ its surface measure, $o$ the origin.
+For $u\in S^2$: $u^\perp$ is the plane through $o$ orthogonal to $u$; $K|u^\perp$ is the orthogonal projection of $K$ on $u^\perp$; $C_u=S^2\cap u^\perp$ is the great circle with pole $u$.
+A *chord of $K$ through $o$* is the intersection of $K$ with a line through $o$. $|\cdot|_2$ is the area.
+
+**Claim 1.** Let $K\subset\mathbb R^3$ be a convex body with $o\in\operatorname{int}K$. Assume that
+
+* all chords of $K$ through $o$ have the same length, and
+* $|K|u^\perp|_2$ is the same number for all $u\in S^2$.
+
+Then $K$ is a ball with centre $o$. (No smoothness, no symmetry and no closeness to a ball is assumed.)
+
+**Claim 2.** Let $K\subset\mathbb R^3$ be a convex body with $o\in\operatorname{int}K$. Assume that
+
+* $|K\cap u^\perp|_2$ is the same number for all $u\in S^2$, and
+* $|K|u^\perp|_2$ is the same number for all $u\in S^2$.
+
+Then $K$ is a ball with centre $o$.
+
+**Claim 3.** Let $\varphi\in C^3(S^2)$ be odd, $\varphi(-\theta)=-\varphi(\theta)$. For $\theta\in C_u$ let $\partial_u\varphi(\theta)=\langle\nabla\varphi(\theta),u\rangle$, where $\nabla$ is the gradient on $S^2$ ($u$ is tangent to $S^2$ at the points of $C_u$). If
+$$\int_{C_u}(\partial_u\varphi)^2\,ds$$
+does not depend on $u\in S^2$, then $\varphi=0$.
+
+**Questions for the reader.** (a) Prove or refute each claim. (b) Do you know a source that contains Claim 1 or Claim 2? (Claim 1 is asked as a question in a survey of 2013.) (c) Which hypotheses can be weakened?

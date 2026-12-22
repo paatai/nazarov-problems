@@ -1,9 +1,9 @@
 # Curated by Paata Ivanisvili
 """Independent numerical checks of single steps of the paper (evidence only; no proof uses them).
 (1) Lemma 2.1 (ii)-(v) by quadrature over sigma;  (2) Lemma 2.2: ratio left/right for many s, S, tau;
-(3) Lemma 9.2: ratio left/right;  (4) (10.8) for gamma in {0, 1/2, 1}: ratio with C = 1 stays bounded as alpha -> 0, tau -> 0 and oo;
-(5) Step 1 of Proposition 9.5: the inequality before (9.7) for random z, z_*, b, q;  (6) (10.13): 0.85, convexity;
-(7) jump conditions, H_oo > 0, T_+/T_-, threshold 1.938;  (8) exact conservation and symmetry of the rates (3.3) on a coarse lattice (Monte Carlo).
+(3) Lemma 9.2: ratio left/right;  (4) (10.7) for gamma in {0, 1/2, 1}: ratio with C = 1 stays bounded as alpha -> 0, tau -> 0 and oo;
+(5) Step 1 of Proposition 9.5: the second display for random z, z_*, b, q;  (6) (10.11): 0.85, convexity;
+(7) jump conditions, H_oo > 0, T_+/T_-, threshold 1.938;  (8) Lemma 3.1: for fixed Z the integrals of phi(w)psi(w') and psi(w)phi(w') with respect to W_Z agree (Monte Carlo, 5 values of Z).
 """
 import numpy as np
 from math import factorial
@@ -69,7 +69,7 @@ for gam in (0, .5, 1):
         mean = np.trapezoid(k, f) / np.pi
         rhs = 4.0 ** (-m * (1 - gam)) * exp1(tau) * (1 + abs(np.log(tau)) + np.log(4.0 ** m / al))
         worst = max(worst, mean / rhs)
-print('(4) (10.8) for uniform sigma, sup of mean/(right side with C = 1), 9000 samples: %.3f' % worst)
+print('(4) (10.7) for uniform sigma, sup of mean/(right side with C = 1), 9000 samples: %.3f' % worst)
 
 bad = 0
 for _ in range(20000):
@@ -80,10 +80,24 @@ for _ in range(20000):
     bad += left > (-(eh(z) + eh(zs)) / 3 + 2 / 3 * e(z) * e(zs)) * 1 + 1e-9 * (1 + e(z) * e(zs))
 print('(5) Proposition 9.5, Step 1: violations in 20000 samples:', bad)
 x = np.linspace(0, 1, 100001); fn = ((1 + x) / 2) ** 1.25 + ((1 - x) / 2) ** 1.25
-print('(6) (10.13): value at 0 = %.4f < 0.85; max of f - (1 - 0.15(1-x)) = %.1e' % (fn[0], (fn - 1 + .15 * (1 - x)).max()))
+print('(6) (10.11): value at 0 = %.4f < 0.85; max of f - (1 - 0.15(1-x)) = %.1e' % (fn[0], (fn - 1 + .15 * (1 - x)).max()))
 ok = True
 for M in np.linspace(1.001, 60, 4000):
     T = 1.0; u = M * np.sqrt(5 / 3); a = u + T / u; up = 1.25 * a - u; Tp = up * (a - up)
     G = lambda y: -np.log(y) - 1.5 * np.log(y * (a - y))
     ok &= up > 0 and Tp > 0 and G(u) - G(up) > 0 and abs(Tp / T - (5 * M * M - 1) * (M * M + 3) / (16 * M * M)) < 1e-9 * Tp and a * a <= 64 / 25 * u * u + 1e-12 and up ** 2 + 3 * Tp <= 3 * a * a and u * u + 3 <= 3 * a * a
 print('(7) jump conditions, H_oo > 0, T_+/T_-, bounds by a: %s; threshold %.5f' % (ok, np.sqrt((9 + 4 * np.sqrt(6)) / 5)))
+
+dev = []
+for _ in range(5):
+    Z = np.array([rng.normal() * 1.5, rng.uniform(3, 9)]); N = 3000000
+    w = np.stack([rng.uniform(-2, 2, N) * np.sqrt(Z[1]), rng.uniform(-1, 1, N) * Z[1]], -1)
+    a, b = (Z + w) / 2, (Z - w) / 2; pa, pb = a[:, 1] - a[:, 0] ** 2, b[:, 1] - b[:, 0] ** 2
+    k = (pa >= 0) & (pb >= 0); a, b, pa, pb, w = a[k], b[k], np.sqrt(pa[k]), np.sqrt(pb[k]), w[k]; m = len(w)
+    f = rng.uniform(0, 2 * np.pi, m); v = np.stack([a[:, 0], pa, 0 * pa], -1); vs = np.stack([b[:, 0], pb * np.cos(f), pb * np.sin(f)], -1)
+    s = rng.normal(size=(m, 3)); s /= np.linalg.norm(s, axis=1)[:, None]; g = np.linalg.norm(v - vs, axis=1); V = (v + vs) / 2
+    x, y = V + g[:, None] / 2 * s, V - g[:, None] / 2 * s
+    w1 = np.stack([x[:, 0] - y[:, 0], (x ** 2).sum(1) - (y ** 2).sum(1)], -1)
+    phi = lambda u: np.exp(-u[:, 0] ** 2 - .1 * (u[:, 1] - 1) ** 2); psi = lambda u: np.cos(u[:, 0] - .3 * u[:, 1]) + .5 * u[:, 1]
+    d = g * (phi(w) * psi(w1) - psi(w) * phi(w1)); dev.append(abs(d.mean()) / (d.std() / np.sqrt(m)))
+print('(8) Lemma 3.1, difference of the two integrals in standard deviations for 5 values of Z:', ' '.join('%.1f' % t for t in dev))

@@ -40,7 +40,7 @@
 \keywords{uncertainty principle, support of finite measure, spectrum, uniform density, correction theorem, indicator function}
 
 \begin{abstract}
-Nazarov and Olevskii constructed a nonzero function on the real line that vanishes off a set of finite measure and whose spectrum $Q$ has density zero, in the sense that $|Q\cap(-R,R)|=o(R)$. They asked whether the spectrum can have uniform density zero, that is, whether $|Q\cap(x-R,x+R)|/R$ can tend to $0$ uniformly in $x$. We show that it can. More generally, every measurable function that vanishes off a set of finite measure can be changed on a set of arbitrarily small measure in such a way that the spectrum of the new function $F$ has uniform density zero. If the given function belongs to the Schwartz class and $\omega$ is any function with $\omega(R)\to\infty$ as $R\to\infty$, then $F$ can be chosen such that $|\spec F\cap(x-R,x+R)|\le\omega(R)$ for all real $x$ and all $R\ge R_0$. By a theorem of Benedicks, $\omega$ cannot be bounded if $F\ne0$ vanishes off a set of finite measure. In the Schwartz class there are nonzero functions $F$ that vanish off a set of finite measure and satisfy this estimate with $\omega(R)=C(\log R)^C$, but none with $\omega(R)=o(\log R)$. The main step is the construction of a function that is equal to $1$ off a set of small measure and has a very sparse spectrum. The error of each step is written as a sum of infinitely many pieces whose spectra lie in intervals of a fixed length, and every piece is corrected at a frequency of its own. The sizes of all pieces are fixed before the frequencies are chosen. Whether the indicator function of a set of finite positive measure can have a spectrum of uniform density zero remains open. We show that a construction of this kind cannot produce indicator functions, and we prove a rigidity property of their spectra.
+Nazarov and Olevskii constructed a nonzero function on the real line that vanishes off a set of finite measure and whose spectrum $Q$ has density zero, in the sense that $|Q\cap(-R,R)|=o(R)$. They asked whether the spectrum can have uniform density zero, that is, whether $|Q\cap(x-R,x+R)|/R$ can tend to $0$ uniformly in $x$. We show that it can. More generally, every measurable function that vanishes off a set of finite measure can be changed on a set of arbitrarily small measure in such a way that the spectrum of the new function $F$ has uniform density zero. If the given function belongs to the Schwartz class and $\omega$ is any function with $\omega(R)\to\infty$ as $R\to\infty$, then $F$ can be chosen such that $|\spec F\cap(x-R,x+R)|\le\omega(R)$ for all real $x$ and all $R\ge R_0$. By a theorem of Benedicks, $\omega$ cannot be bounded if $F\ne0$ vanishes off a set of finite measure. In the Schwartz class there are nonzero functions $F$ that vanish off a set of finite measure and satisfy this estimate with $\omega(R)=C(\log R)^C$, but none with $\omega(R)=o(\log R)$. The main step is the construction of a function that is equal to $1$ off a set of small measure and has a very sparse spectrum. The error of each step is written as a sum of infinitely many pieces whose spectra lie in intervals of a fixed length, and every piece is corrected at a frequency of its own. The sizes of all pieces are fixed before the frequencies are chosen. Whether the indicator function of a set of finite positive measure can have a spectrum of uniform density zero remains open. We show that a construction of this kind cannot give indicator functions for all large frequencies, and we prove a rigidity property of the spectra of indicator functions.
 \end{abstract}
 
 \maketitle
@@ -127,7 +127,7 @@ The function of Nazarov and Olevskii is an indicator function. We come close to 
 Is there a set $S\subset\R$ with $0<|S|<\infty$ such that $\Dstar(\spec\one_S)=0$?
 \end{problem}
 
-We do not even know a set $S$ with $0<|S|<\infty$ and $\Dstar(\spec\one_S)<1$; see \cite[Problem~3]{Iv}. In Section~\ref{s:indicator} we prove two results in the negative direction. The first one, Proposition~\ref{prop:free}, says that a construction with the two main features of our proofs cannot produce an indicator function, even if we ask only for convergence in $L^2(\R)$. These features are that the function is a sum of pieces of bounded bandwidth, and that the frequencies of the pieces can be chosen freely after all other data. The second result is a rigidity property of the spectrum.
+We do not even know a set $S$ with $0<|S|<\infty$ and $\Dstar(\spec\one_S)<1$; see \cite[Problem~3]{Iv}. In Section~\ref{s:indicator} we prove two results in the negative direction. The first one, Proposition~\ref{prop:free}, concerns constructions with the two main features of our proofs: the function is a sum of pieces of bounded bandwidth, and the frequencies of the pieces can be chosen freely after all other data. Such a construction cannot give indicator functions for all large frequencies, even if the series converges only in $L^2(\R)$. The second result is a rigidity property of the spectrum.
 
 \begin{theorem}\label{thm:rigid}
 Let $S\subset\R$ be a set with $0<|S|<\infty$, and let $Q=\{x\in\R:\wh{\one_S}(x)\ne0\}$. Let $\alpha:Q\to\R$ be a measurable function such that $\alpha(0)=0$ and
@@ -138,10 +138,10 @@ If
 \begin{equation}\label{eq:halfnorm}
 \int_Q|x-\alpha(x)|\,|\wh{\one_S}(x)|^2\dd x<\infty ,
 \end{equation}
-then $\alpha(x)=x$ for almost every $x\in Q$.
+then $\alpha(x)=x$ for every $x\in Q$.
 \end{theorem}
 
-The set $Q$ is open and contains $0$, since $\wh{\one_S}$ is continuous and $\wh{\one_S}(0)=|S|$. In additive combinatorics a map with the property \eqref{eq:additive} is called a Freiman homomorphism of order $2$. For $\alpha=0$ the theorem says that $\int|x|\,|\wh{\one_S}(x)|^2\dd x=\infty$; this case is well known. An immediate consequence (Corollary~\ref{cor:skeleton}) is that $\one_S$ cannot have its spectrum in $\Lambda+[-W,W]$ if any two distinct elements of $\Lambda+\Lambda$ differ by more than $4W$. This was proved in \cite[Theorem~1]{Iv}, by another method, under the assumption that any two distinct elements of the larger set $\Lambda\cup(\Lambda+\Lambda)$ differ by more than $4W$.
+The set $Q$ is open and contains $0$, since $\wh{\one_S}$ is continuous and $\wh{\one_S}(0)=|S|$. In additive combinatorics a map with the property \eqref{eq:additive} is called a Freiman homomorphism of order $2$. For $\alpha=0$ the theorem says that $\int|x|\,|\wh{\one_S}(x)|^2\dd x=\infty$; this is the known fact that a function in the Sobolev space $H^{1/2}$ with values in $\{0,1\}$ is constant \cite[Theorem~B.1]{BBM}. The first step of the proof is a variant of a result of Jaming and Kolountzakis \cite[Proposition~2.7]{JK} on functions with the same triple correlation; see Remark~\ref{rem:rigid}(c). An immediate consequence (Corollary~\ref{cor:skeleton}) is that $\one_S$ cannot have its spectrum in $\Lambda+[-W,W]$ if any two distinct elements of $\Lambda+\Lambda$ differ by more than $4W$. This is Theorem~1 of \cite{Iv}, where the same is assumed for the set $\Lambda\cup(\Lambda+\Lambda)$; the two forms are equivalent, but the proof given here is shorter.
 
 \subsection{The idea of the construction}\label{ss:idea}
 The main step is to correct a function $g$ whose spectrum lies in an interval of length $2\pi$, for instance the constant function $1$. Let $V\ge0$ be a trigonometric polynomial with mean value $1$ that is concentrated near $0$ modulo $2\pi$. For large $\lambda$ the function $g(t)V(\lambda t)$ is tiny off a set that has small measure in every bounded interval. We write $V(x)=1+\sum_{k\ne0}v_ke^{ikx}$ and obtain
@@ -671,7 +671,7 @@ Hence $e^{C_N|S||\Sigma_R|}\ge c_FR^{2s}$ with a constant $c_F>0$ that depends o
 \section{Indicator functions}\label{s:indicator}
 
 \subsection{Free frequencies}\label{ss:free}
-The functions $F$ constructed above are not indicator functions for a trivial reason: they are locally uniform limits of continuous functions. One may hope for a similar construction in which the series converge only in $L^2(\R)$. We show that this is impossible as long as the frequencies can be chosen freely.
+The functions $F$ constructed above are not indicator functions for a trivial reason: they are locally uniform limits of continuous functions. One may hope for a similar construction in which the series converge only in $L^2(\R)$. We show that such a construction cannot give indicator functions for all large frequencies.
 
 Let $\Z^{(\infty)}$ be the set of all sequences $N=(N_1,N_2,\dots)$ of integers with finitely many nonzero terms. For $N\in\Z^{(\infty)}$ and a sequence $\lambda=(\lambda_1,\lambda_2,\dots)$ of real numbers we write $N\cdot\lambda=\sum_iN_i\lambda_i$. Let $H^1(\R)$ be the space of the functions $f\in L^2(\R)$ with $f'\in L^2(\R)$, with the norm $\|f\|_{H^1}^2=\|f\|_{L^2}^2+\|f'\|_{L^2}^2=\frac1{2\pi}\int(1+x^2)|\wh f(x)|^2\dd x$. Its elements are continuous and tend to $0$ at infinity.
 
@@ -681,7 +681,7 @@ Let $f_N\in H^1(\R)$, $N\in\Z^{(\infty)}$, be functions with $\sum_N\|f_N\|_{H^1
 \item[(a)] $|N\cdot\lambda^{(k)}|\to\infty$ as $k\to\infty$ for every fixed $N\ne0$;
 \item[(b)] for every $k$ the numbers $N\cdot\lambda^{(k)}$, where $N$ runs over the indices with $f_N\ne0$, have mutual distances at least $1$.
 \end{enumerate}
-Then the series $F_k(t)=\sum_Nf_N(t)\,e^{i(N\cdot\lambda^{(k)})t}$ converge in $L^2(\R)$. If every $F_k$ has its values in $\{0,1\}$ almost everywhere, then $f_N=0$ for all $N$.
+Then the series $F_k(t)=\sum_Nf_N(t)\,e^{i(N\cdot\lambda^{(k)})t}$ converge in $L^2(\R)$. If $f_N\ne0$ for some $N$, then only finitely many of the functions $F_k$ have their values in $\{0,1\}$ almost everywhere.
 \end{proposition}
 
 \begin{proof}
@@ -690,6 +690,8 @@ Let $I$ be a finite set of indices $N$ with $f_N\ne0$, and write $x_N=N\cdot\lam
 \Bigl\|\sum_{N\in I}f_Ne^{ix_Nt}\Bigr\|_{L^2}^2\le\frac1{2\pi}\int_\R\Bigl(\sum_{N\in I}(1+(x-x_N)^2)\,|\wh{f_N}(x-x_N)|^2\Bigr)\Bigl(\sum_{N\in I}\frac1{1+(x-x_N)^2}\Bigr)\dd x\le C\sum_{N\in I}\|f_N\|_{H^1}^2 ,
 \]
 since the numbers $x_N$ have mutual distances at least $1$. So the series $F_k$ converges in $L^2(\R)$. Let $F_{k,I}$ be its partial sum over $I$, and let $\eps(I)^2=C\sum_{N\notin I}\|f_N\|_{H^1}^2$. Then $\|F_k-F_{k,I}\|_{L^2}\le\eps(I)$ for all $k$.
+
+Suppose that infinitely many of the functions $F_k$ have their values in $\{0,1\}$ almost everywhere. We have to show that $f_N=0$ for all $N$. We may pass to a subsequence and assume that all $F_k$ have this property.
 
 Let $M\in\Z^{(\infty)}$, and let $g$ be a continuous function with compact support. As $F_k^2=F_k$, we have
 \[
@@ -707,7 +709,7 @@ f_M=\sum_{N+N'=M}f_Nf_{N'}\qquad\text{almost everywhere, for every }M\in\Z^{(\in
 Let $\T^\infty=(\R/2\pi\Z)^{\{1,2,\dots\}}$ with the normalized Haar measure, and let $\Phi(t,\tau)=\sum_Nf_N(t)e^{iN\cdot\tau}$ for $t\in\R$ and $\tau\in\T^\infty$. This series converges in $L^2(\R\times\T^\infty)$. For almost every $t$ the function $\Phi(t,\cdot)$ belongs to $L^2(\T^\infty)$, and by \eqref{eq:convol} the integrable function $\Phi(t,\cdot)^2$ has the same Fourier coefficients as $\Phi(t,\cdot)$. So $\Phi^2=\Phi$ almost everywhere. On the other hand $\sum_N\|f_N\|_{H^1}^2<\infty$ implies that $\Phi(\cdot,\tau)\in H^1(\R)$ for almost every $\tau$. A function in $H^1(\R)$ with values in $\{0,1\}$ almost everywhere is continuous and tends to $0$ at infinity, so it is zero. Hence $\Phi=0$, and $f_N=0$ for all $N$.
 \end{proof}
 
-In Proposition~\ref{prop:tree} the numbers $\lambda_i\ge1$ are arbitrary. If we take $\lambda_i\in2\pi\Z$, then the coefficients $c_p$ in \eqref{eq:children} do not depend on the frequencies, and $F=-\sum_ih_{p_i}=\sum_Nf_N(t)e^{i(N\cdot\lambda)t}$ with $\lambda=(\lambda_1,\lambda_2,\dots)$, where every $f_N$ is a sum of functions $c\,e^{imt}\psi(t-j)$ with $j,m\in\Z$ and does not depend on the frequencies. If $\lambda_1,\lambda_2,\dots$ are chosen one after the other and sufficiently large, then (b) holds, and there are sequences of such choices with (a). So Proposition~\ref{prop:free} applies to every construction of this type, also if we ask only that $\sum_N\|f_N\|_{H^1}^2<\infty$: it cannot give indicator functions for all large frequencies. A free frequency for every piece is the reason why our construction works, and it is exactly what is impossible for indicator functions. In the construction \eqref{eq:NO} the frequencies are also free, but the bandwidth of the amplitudes doubles at every step, and Proposition~\ref{prop:free} does not apply.
+In Proposition~\ref{prop:tree} the numbers $\lambda_i\ge1$ are arbitrary. If we take $\lambda_i\in2\pi\Z$, then the coefficients $c_p$ in \eqref{eq:children} do not depend on the frequencies, and $F=-\sum_ih_{p_i}=\sum_Nf_N(t)e^{i(N\cdot\lambda)t}$ with $\lambda=(\lambda_1,\lambda_2,\dots)$, where every $f_N$ is a sum of functions $c\,e^{imt}\psi(t-j)$ with $j,m\in\Z$ and does not depend on the frequencies. If $\lambda_1,\lambda_2,\dots$ are chosen one after the other and sufficiently large, then (b) holds, and there are sequences of such choices with (a). So Proposition~\ref{prop:free} applies to every construction of this type, also if we ask only that $\sum_N\|f_N\|_{H^1}^2<\infty$: it does not give indicator functions for all large frequencies. In the construction \eqref{eq:NO} the frequencies are also free, but the bandwidth of the amplitudes doubles at every step. The proposition says nothing about a single function. In fact every indicator function $\one_S$ with $|S|<\infty$ is a sum $\sum_{m\in\Z}f_m(t)e^{imt}$ with $\sum_m\|f_m\|_{H^1}^2<\infty$: take $\wh{f_m}(x)=\wh{\one_S}(x+m)$ for $-\frac12\le x<\frac12$ and $\wh{f_m}(x)=0$ for all other $x$.
 
 \subsection{Rigidity: proof of Theorem~\ref{thm:rigid}}\label{ss:rigid}
 Let $F=\one_S$. The set $Q=\{\wh F\ne0\}$ is symmetric, because $F$ is real. If we take $y'=0$ in \eqref{eq:additive}, we see that
@@ -730,20 +732,24 @@ The triangle inequality in $L^1(\R)$, applied to $G_0,G_{r/n},G_{2r/n},\dots,G_r
 v(r)\le n\,v(r/n)\qquad(r\in\R,\ n\ge1).
 \end{equation}
 
-\emph{Step 3.} We have $|e^{iu}-1|^2\le\min(4,u^2)\le2|u|$ for $u\in\R$. So $|r|^{-1}|e^{ir\beta}-1|^2\le\min(4/|r|,|r|\beta^2)\le2|\beta|$, and this tends to $0$ pointwise as $r\to0$. By \eqref{eq:halfnorm} and dominated convergence $v(r)/|r|\to0$ as $r\to0$. Now \eqref{eq:subadd} shows that $v(r)=0$ for every $r\in\R$: let $n\to\infty$. Hence $e^{ir\beta(x)}=1$ for almost every $x\in Q$ and every $r\in\R$. With $r=1$ and $r=\sqrt2$ we get $\beta=0$ almost everywhere on $Q$.\qed
+\emph{Step 3.} We have $|e^{iu}-1|^2\le\min(4,u^2)\le2|u|$ for $u\in\R$. So $|r|^{-1}|e^{ir\beta}-1|^2\le\min(4/|r|,|r|\beta^2)\le2|\beta|$, and this tends to $0$ pointwise as $r\to0$. By \eqref{eq:halfnorm} and dominated convergence $v(r)/|r|\to0$ as $r\to0$. Now \eqref{eq:subadd} shows that $v(r)=0$ for every $r\in\R$: let $n\to\infty$. Hence, for every $r\in\R$, we have $e^{ir\beta(x)}=1$ for almost every $x\in Q$. With $r=1$ and $r=\sqrt2$ we get $\beta=0$ almost everywhere on $Q$. Finally let $x\in Q$. Since $Q$ is open and $0\in Q$, for almost every small $h$ the points $h$ and $x-h$ belong to $Q$ and $\beta(h)=\beta(x-h)=0$. As $\beta$ also satisfies \eqref{eq:additive} and $\beta(0)=0$, we obtain $\beta(x)=\beta(x-h)+\beta(h)=0$.\qed
+
+Steps 2 and 3 use the same mechanism as the proof of \cite[Theorem~1]{Iv}: for differences of indicator functions the $L^1$ norm is the square of the $L^2$ norm, and a parameter interval is divided into many small parts.
 
 \begin{corollary}\label{cor:skeleton}
 Let $W>0$, and let $\Lambda\subset\R$ be a set such that any two distinct elements of $\Lambda+\Lambda$ differ by more than $4W$. If $S\subset\R$ is measurable, $|S|<\infty$ and $\spec\one_S\subset\Lambda+[-W,W]$, then $|S|=0$.
 \end{corollary}
 
 \begin{proof}
-Suppose that $|S|>0$, and let $Q$ be as in Theorem~\ref{thm:rigid}. As $0\in Q$, there is $\lambda_0\in\Lambda$ with $|\lambda_0|\le W$. Two distinct elements $\lambda,\lambda'$ of $\Lambda$ differ by more than $4W$, since $\lambda+\lambda_0$ and $\lambda'+\lambda_0$ do. So every $x\in Q$ has a unique representation $x=\lambda(x)+r(x)$ with $\lambda(x)\in\Lambda$ and $|r(x)|\le W$, and $\lambda(0)=\lambda_0$. Let $\alpha(x)=\lambda(x)-\lambda_0$. If $x+y=x'+y'$ with $x,y,x',y'\in Q$, then $\lambda(x)+\lambda(y)$ and $\lambda(x')+\lambda(y')$ differ by at most $4W$. So they are equal, and \eqref{eq:additive} holds. Moreover $|x-\alpha(x)|=|r(x)+\lambda_0|\le2W$, and \eqref{eq:halfnorm} holds. By Theorem~\ref{thm:rigid} we have $x=\lambda(x)-\lambda_0$ for almost every $x\in Q$. The right side has at most countably many values, but $|Q|>0$. This is a contradiction.
+Suppose that $|S|>0$, and let $Q$ be as in Theorem~\ref{thm:rigid}. As $0\in Q$, there is $\lambda_0\in\Lambda$ with $|\lambda_0|\le W$. Two distinct elements $\lambda,\lambda'$ of $\Lambda$ differ by more than $4W$, since $\lambda+\lambda_0$ and $\lambda'+\lambda_0$ do. So every $x\in Q$ has a unique representation $x=\lambda(x)+r(x)$ with $\lambda(x)\in\Lambda$ and $|r(x)|\le W$, and $\lambda(0)=\lambda_0$. Let $\alpha(x)=\lambda(x)-\lambda_0$. This function is constant on each of the disjoint intervals $\lambda+[-W,W]$, so it is measurable. If $x+y=x'+y'$ with $x,y,x',y'\in Q$, then $\lambda(x)+\lambda(y)$ and $\lambda(x')+\lambda(y')$ differ by at most $4W$. So they are equal, and \eqref{eq:additive} holds. Moreover $|x-\alpha(x)|=|r(x)+\lambda_0|\le2W$, and \eqref{eq:halfnorm} holds. By Theorem~\ref{thm:rigid} we have $x=\lambda(x)-\lambda_0$ for every $x\in Q$. The right side has at most countably many values, but $Q$ is a nonempty open set. This is a contradiction.
 \end{proof}
 
 \begin{remark}\label{rem:rigid}
-(a) Suppose that $\alpha$ satisfies \eqref{eq:additive} and $\alpha(0)=0$, but is not equal to the identity almost everywhere on $Q$. Then the continuous function $v$ is not identically zero, and \eqref{eq:subadd} shows that $v(r)\ge c|r|$ for all small $r$, with some $c>0$. For $\alpha=0$ this is the inequality $|S\mathbin{\triangle}(S+r)|\ge c|r|$.
+(a) Suppose that $\alpha$ satisfies \eqref{eq:additive} and $\alpha(0)=0$, but is not the identity on $Q$. Then the continuous function $v$ is not identically zero, and \eqref{eq:subadd} shows that $v(r)\ge c|r|$ for all small $r$, with some $c>0$. For $\alpha=0$ this is the inequality $|S\mathbin{\triangle}(S+r)|\ge c|r|$.
 
-(b) On an interval $J\subset Q$ a measurable function $\alpha$ with \eqref{eq:additive} is affine, and a comparison with the component of $0$ shows that the slope is the same for all components of $Q$. So $\alpha(x)=c\,x+\alpha_0(x)$, where $c$ is a constant and $\alpha_0$ is constant on every component of $Q$ and also satisfies \eqref{eq:additive}. If the components of $Q$ have bounded lengths, Theorem~\ref{thm:rigid} says the following: the centres of the components cannot be moved by bounded amounts in such a way that all coincidences $(J+J')\cap(J''+J''')\ne\emptyset$ between components turn into exact relations between the new centres. So the spectrum of an indicator function with components of bounded lengths must have many approximate additive relations that cannot be made exact.
+(b) On an interval $J\subset Q$ a measurable function $\alpha$ with \eqref{eq:additive} is affine, and a comparison with the component of $0$ shows that the slope is the same for all components of $Q$; see also \cite[Lemma~2.1]{JK}. So $\alpha(x)=c\,x+\alpha_0(x)$, where $c$ is a constant and $\alpha_0$ is constant on every component of $Q$ and also satisfies \eqref{eq:additive}. Suppose that the components of $Q$ have bounded lengths. Then Theorem~\ref{thm:rigid} says that it is impossible to move the centres of the components by bounded amounts, with the centre $0$ of the component of $0$ fixed, in such a way that every coincidence $(J_1+J_2)\cap(J_3+J_4)\ne\emptyset$ between components turns into an exact relation between the new centres.
+
+(c) The functions $F_r$ in Step~1 have the same triple correlation as $\one_S$, that is, the integrals $\int F(t)F(t+u)F(t+v)\dd t$ do not change if $F=\one_S$ is replaced by $F_r$. Jaming and Kolountzakis \cite[Problem~2(b)]{JK} asked whether a set of finite measure is determined up to translations by its triple correlation. A set $S$ for which there is a measurable function $\alpha$ with \eqref{eq:additive} and $\alpha(0)=0$ that is not of the form $\alpha(x)=cx$ would give a negative answer. We do not know such a set.
 \end{remark}
 
 \section{Remarks and open problems}\label{s:remarks}
@@ -764,7 +770,7 @@ P_k(t)=\frac{2\pi}{\lambda_k}\sum_{n\in\Z}u_k\Bigl(\frac{2\pi n}{\lambda_k}\Bigr
 where $\varphi_\tau(t)=\tau^{-1}\varphi(t/\tau)$ is a smooth pulse of small width $\tau$; the second formula is the Poisson summation formula. The term with $m=0$ reproduces $u_k$, up to a small error, and the other terms give intervals of length $2$. If the rates $\lambda_k$ form an arithmetic progression with suitable parameters, then these intervals have a small uniform density for all $k$ together. The result is weaker than Theorem~\ref{thm:omega} and the estimates are longer, so we do not give the details. The advantage of this construction is that all frequencies are given by simple formulas, and that the spectrum consists of consecutive blocks, one for each step.
 \end{remark}
 
-The main open question is Problem~\ref{prob:ind}. By Theorem~\ref{thm:rigid} and Remark~\ref{rem:rigid}(b), a set $S$ as in this problem must have a spectrum with many approximate additive relations that cannot be made exact. We do not know how to construct such a set, and we do not know how to exclude it. Two further questions are the following.
+The main open question is Problem~\ref{prob:ind}. Let $S$ be a set as in this problem. By Corollary~\ref{cor:skeleton}, whenever $\spec\one_S\subset\Lambda+[-W,W]$, there are two distinct elements of $\Lambda+\Lambda$ whose distance is at most $4W$. The components of $\{\wh{\one_S}\ne0\}$ have bounded lengths, since $\Dstar(\spec\one_S)<1$. By Remark~\ref{rem:rigid}(b) the approximate additive relations between them cannot be made exact by a bounded change of their centres. We do not know how to construct such a set, and we do not know how to exclude it. Two further questions are the following.
 
 \begin{problem}\label{prob:smooth}
 Let $F\ne0$ be a Schwartz function that vanishes off a set of finite measure. What is the smallest possible order of growth of $\sup_{x\in\R}|\spec F\cap(x-R,x+R)|$ as $R\to\infty$?
@@ -781,7 +787,7 @@ For the sets $\Lambda+[-W,W]$ studied in \cite{Iv} it is not known in general wh
 \subsection*{Acknowledgments}
 The proofs in this paper were generated using Grok Bot using Grok Build.
 
-\begin{thebibliography}{Ki1}
+\begin{thebibliography}{BBM}
 
 \bibitem[Al]{Al}
 A.~B. Aleksandrov, \emph{Spectral subspaces of $L^p$ for $p<1$}, Algebra i Analiz \textbf{19} (2007), no.~3, 1--75 (Russian); English transl., St. Petersburg Math. J. \textbf{19} (2008), no.~3, 327--374. \doi{10.1090/S1061-0022-08-01001-7}
@@ -798,6 +804,9 @@ F.~G. Arutyunyan, \emph{A strengthening of Men'shov's theorem ``on correction''}
 \bibitem[Be]{Be}
 M. Benedicks, \emph{On Fourier transforms of functions supported on sets of finite Lebesgue measure}, J. Math. Anal. Appl. \textbf{106} (1985), no.~1, 180--183. \doi{10.1016/0022-247X(85)90140-4}
 
+\bibitem[BBM]{BBM}
+J. Bourgain, H. Brezis and P. Mironescu, \emph{Lifting in Sobolev spaces}, J. Anal. Math. \textbf{80} (2000), no.~1, 37--86. \doi{10.1007/BF02791533}
+
 \bibitem[BD]{BD}
 J. Bourgain and S. Dyatlov, \emph{Spectral gaps without the pressure condition}, Ann. of Math. (2) \textbf{187} (2018), no.~3, 825--867. \doi{10.4007/annals.2018.187.3.5}
 
@@ -806,6 +815,9 @@ P. Ivanishvili and S.~V. Kislyakov, \emph{Correction up to a function with spars
 
 \bibitem[Iv]{Iv}
 Curated by Paata Ivanisvili, \emph{Spectra on separated skeletons and a question of Nazarov and Olevskii}, companion preprint, 2026.
+
+\bibitem[JK]{JK}
+Ph. Jaming and M.~N. Kolountzakis, \emph{Reconstruction of functions from their triple correlations}, New York J. Math. \textbf{9} (2003), 149--164; \href{https://arxiv.org/abs/math/0207051}{arXiv:math/0207051}.
 
 \bibitem[JM]{JM}
 B. Jaye and M. Mitkovski, \emph{Quantitative uniqueness properties for $L^2$ functions with fast decaying, or sparsely supported, Fourier transform}, Int. Math. Res. Not. IMRN \textbf{2022}, no.~16, 12148--12179. \doi{10.1093/imrn/rnab075}

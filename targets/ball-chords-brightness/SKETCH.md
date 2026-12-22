@@ -1,6 +1,6 @@
 Curated by Paata Ivanisvili
 
-# SKETCH: Lemma V (N110, constant maximal sections and constant projections)
+# SKETCH: Lemma V (N110), and the theorem that came out of it (constant chords or sections through a point, constant projections)
 
 Taken by bc-80a7546c on 22 December 2026, 04:17 PT; this version 05:05 PT. Main problem: is every smooth odd $\varphi$ on $S^2$ with
 $V_\varphi(u)=\int_{C_u}(\partial_u\varphi)^2-\frac1{2\pi}(\int_{C_u}\partial_u\varphi)^2\equiv$ const linear? The parallel folders
@@ -27,7 +27,7 @@ $V_\varphi(u)=\int_{C_u}(\partial_u\varphi)^2-\frac1{2\pi}(\int_{C_u}\partial_u\
 * Numerical minimum of $\|C^{-1}(V_\varphi-\bar V_\varphi)\|_{L^2}/\|\Delta\varphi\|_{L^2}^2$ over degrees $\le L\le25$: fits $a+b/L$ with $a>0$, minimizers are zonal. So Lemma V should be true, also for $\varphi\in H^2$.
 * New for the local problem (no mean term): $D[\varphi]=\Delta|\nabla\varphi|^2+2\det\nabla^2\varphi$. At the maximum of $|\nabla\varphi|$ the determinant vanishes, so the constant is $\le0$. Two-line proof of rigidity.
 * This is the second-order form of a companion question: sections (or chords) through a FIXED point constant, and projections constant. For chords in $\mathbb R^3$ this is Question 13
-  (Gardner) of the survey of Ryabogin, Yaskin and Zvavitch, stated there directly after Bonnesen's question. Exact form for sections: with $\rho^{d-1}=1+y$, $y$ odd, the area vector of $K$ in
+  (Gardner) of the survey of Ryabogin, Yaskin and Zvavitch, in the same section as Bonnesen's question (Question 10 there). Exact form for sections: with $\rho^{d-1}=1+y$, $y$ odd, the area vector of $K$ in
   direction $\theta$ is $(1+y)\theta-\nabla y/(d-1)$, linear in $y$. Now trying: ball characterization for both pairs, first near the ball, then globally.
 
 ## State 06:20 PT: a global theorem for the companion question
@@ -38,3 +38,10 @@ $V_\varphi(u)=\int_{C_u}(\partial_u\varphi)^2-\frac1{2\pi}(\int_{C_u}\partial_u\
 Plan: $S_K+S_{-K}=2r^2\sigma$; $Q=\operatorname{ess\,sup}s_K/h_K^2$ ($s_K$ = product of the principal radii as a function of the normal). (A) $\Delta\log\rho\le2(1-Q^{-1/2})-(3Q^{-1/2}-1)|\nabla\log\rho|^2$;
 isoperimetry on $S^2$ gives an upper bound $r^2-1\le D(Q)$ and $\rho\ge4^{-(1-Q^{-1/2})}$ for $Q\le9$. (B) At a normal where $Q$ is attained, the relation between the curvatures at the two ends of a chord gives a lower bound for
 $r^2-1$, larger than $D(Q)$ for every $Q>1$. So $Q\le1$ and $K$ is a ball. Numerically the two bounds differ by a factor $\ge1.3$ for all $Q$.
+
+## Final state 06:47 PT
+
+* The claim above is proved, for chords and for central sections: `constructor_A.md`, Theorems 1 and 2; short claims in `MAIN_READY.txt`. For $Q\ge9$ the plan needed one more step, a lower bound for $\min\rho$ from the
+  supersolution inequality for $\rho^{-\gamma}$, $\gamma=1-3Q^{-1/2}$ (Lemmas 7, 8). The final elementary inequality is checked by hand for chords (Table 1) and by interval arithmetic in both cases.
+* Lemma V without the mean term: Proposition 3.
+* Lemma V itself and N110 stay open; what was tried is in Section 9 of `constructor_A.md`.

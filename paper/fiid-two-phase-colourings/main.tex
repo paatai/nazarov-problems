@@ -166,7 +166,7 @@ For a process $\cP$ on $V(u,v)$ let $I[\cP]$ be the union of its sets $I_1,\dots
 \item $\ts_n$ if $\ell(u)=n<\ell(v)$;
 \item $\te$ if $n=J+1$.
 \end{itemize}
-So every directed edge of $F$ has exactly one type. Let $\cK_0$ be the set of these $4J+1$ types. The definition makes sense also for a process on $V(u,v)$ with a script for $u$ in which $v$ does not join $I$. For every type $\kappa$ we define a process $\cP^\kappa(u,v)$ on $V(u,v)$ and an event $V_\kappa(u,v)\in\cL(u,v)$ by Table~\ref{tab:types}. In all cases $v\in F[\cP^\kappa(u,v)]$ on the event $V_\kappa(u,v)$. For $\kappa=\tc_n$ this is true because $u$ is activated in round $n$ of $\cP_n^*(u,v)$.
+So every directed edge of $F$ has exactly one type. Let $\cK_0$ be the set of these $4J+1$ types. The definition makes sense also for a process on $V(u,v)$ with a script for $u$ in which $v$ does not join $I$; here $\ell(u)=n$ if the script says that $u$ is removed or blocked in round $n$, and $\ell(u)=J+1$ if $u$ stays. For every type $\kappa$ we define a process $\cP^\kappa(u,v)$ on $V(u,v)$ and an event $V_\kappa(u,v)\in\cL(u,v)$ by Table~\ref{tab:types}. In all cases $v\in F[\cP^\kappa(u,v)]$ on the event $V_\kappa(u,v)$. For $\kappa=\tc_n$ this is true because $u$ is activated in round $n$ of $\cP_n^*(u,v)$.
 
 \begin{table}[ht]
 \caption{The types of a directed edge $(u,v)$}\label{tab:types}
@@ -568,7 +568,7 @@ Let $t_k\le s\le t_{k+1}$. Then $x(s)\le x(t_k)\le\overline x_k$. Moreover $x(s)
 \end{proof}
 
 \subsection{Evaluation}\label{ss:evaluation}
-All claimed inequalities are checked with interval arithmetic. Each number is represented by a lower and an upper bound, both double precision numbers. Every operation on the bounds is done with rounding to the nearest double precision number, and then the result is moved to the next double precision number in the outward direction.
+All claimed inequalities are checked with interval arithmetic. Each number is represented by a lower and an upper bound, both double precision numbers. Every operation on the bounds is done with rounding to the nearest double precision number, and then the result is moved to the next double precision number in the outward direction. The number $0$ is treated exactly: a product with a factor $0$ is $0$, and a sum of two double precision numbers that is rounded to $0$ is equal to $0$.
 
 \emph{The numbers of the first phase.} All numbers in the recursion \eqref{eq:alpha}--\eqref{eq:p} are rational, but the exact fractions become too long. The recursion amplifies errors: in interval arithmetic the widths of the enclosures grow by a factor of about $5$ per round. So double precision is not sufficient. We use fixed point numbers with $700$ binary digits, that is, integers with a common denominator $2^{700}$, and round every operation outwards. At the end the relative widths of the enclosures of the numbers $\alpha_n,\beta_n,\gamma_n,\delta_n,\sigma_n,P_n,p_n(i)$ are less than $10^{-140}$. In particular $P_{100}$ is $0.0413\dots$ for $d=7$ and $0.0298\dots$ for $d=10$. So all $\sigma_n$ are positive. The enclosures are then rounded outwards to double precision.
 

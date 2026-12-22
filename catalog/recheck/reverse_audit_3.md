@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Reverse status audit, group 3: N037 N041 N045 N050 N056, N162 N165 N189 N190 N191 N193 N210 N213 N223 N225 N230 N233 N234
 
-FIRST VERSION, 22 December 2026, 06:35 PT (work from 06:11 PT).
+FINAL, 22 December 2026, 06:48 PT (work from 06:11 PT).
 
 Read for every problem: the sheet, the entry in `problems.yaml`, the open parts of the audit records, and the sketches and reports of today in `targets/`. No proof was checked again. No progress is claimed. Reports of today without an audit are marked "unaudited".
 
@@ -37,6 +37,8 @@ Grades: A = nothing missing in a fair reading of the source; B = one lemma away,
 
 ## Paragraphs
 
+In every paragraph "ours" means: proved in this project and recorded on the sheet.
+
 ### N037, N041, N045, N050, N056
 
 *What is proved.* All five follow for a pair (s,d) if ∫|R^sμ|²dμ is a sum of non-negative square functions. Recorded: s ≤ 13, or d−s ≤ 3, or d ≤ 50 (integers d ≤ 52). A report of today (`square-function-sio-direct/constructor_A4.md`, unaudited) uses the Fourier transform, which exchanges s and d−s, and gets all pairs with min(s,d−s) ≤ 13 and all pairs with d ≤ 51 (integers d ≤ 53). So the open pairs are s > 13, d−s > 13, d ≥ 52 (integers d ≥ 54). A second report of today (`riesz-forms-higher-degree/constructor_A.md`, unaudited) shows: for s ≥ 62, d−s ≥ 36 and for s ≥ 32, d−s ≥ 60 no argument with three points works for the Riesz kernel alone, also not with growth, weights or non-negative remainders.
@@ -45,22 +47,22 @@ Grades: A = nothing missing in a fair reading of the source; B = one lemma away,
 
 *N041, grade C.* One precise conjecture for all non-integer s ("We believe that this is the case"). Missing: the open pairs. No method for large s and d−s.
 
-*N045, grade C.* A precise conjecture, weaker than N041 (qualitative). Other known routes are the absence of reflectionless measures (N052) and a maximum principle (N047). Both are known only for s < 4/3 (and a little more) and for s near d. They do not reach the open pairs.
+*N045, grade C.* A precise conjecture, weaker than N041 (qualitative). Other known routes are the absence of reflectionless measures (N052) and a maximum principle (N047). Both are known only for s < 4/3 (and a little more) and for s > d−1. They do not reach the open pairs.
 
-*N050, grade C.* "We do not know if Theorem 1.1 can be extended to codimensions higher than 1." After the solution of N046 only sets with lower density zero almost everywhere are left, for the open pairs. The flatness step in the solution of N046 works for all pairs and uses only upper density bounds. To use it one needs two more statements: a flat tangent measure at almost every point, and a control of a slow decrease of the density along the scales. So it is more than one lemma.
+*N050, grade C.* "We do not know if Theorem 1.1 can be extended to codimensions higher than 1." After the solution of N046 only sets with lower density zero almost everywhere are left, for the open pairs. The flatness step in the solution of N046 works for all pairs. According to `riesz-forms-higher-degree/SKETCH.md`, item 8, it uses only upper bounds for the density (I did not check this). To use it one needs two more statements: a flat tangent measure at almost every point, and a control of a slow decrease of the density along the scales. So it is more than one lemma.
 
 *N056, grade B.* Question: "An interesting intermediate problem would be to show that the L²(μ) boundedness of all homogeneous CZOs is enough". Missing: the open pairs.
 Idea: all odd homogeneous kernels are bounded now. So the sum over the three vertices may be any real combination of the forms of the kernels cos^m(angle)·|x−y|^(−s)|x−z|^(−s), m odd, with coefficients of any sign. In the multipliers this changes only the frequency zero in odd degrees. The linear programme becomes larger than for the Riesz kernel alone.
-Numerical test of today (grid, no proof), all dimensions at once: for s = 15 and s = 21 the programme with the Riesz kernel alone has margin 0, as known. With m = 3 (and 5, 7) added it has a positive margin, and the margin grows with the class: 0.004, 0.028, 0.068 for s = 15 and 0.0001, 0.0016, 0.011 for s = 21 (powers K = 1, 2, 3 of D/PQR). For s = 15, K = 1 there are 18 unknowns; the vertex identity of the solution was tested at random triangles with 60 digits. The dual certificates of `riesz-null-forms-integer/constructor_A2.md` are positive in degree 3 at frequency zero, so they do not exclude this.
-First steps: exact certificates for s = 15, 17, 19, … with the existing programs. The descent lemma holds for this class too (integrating out extra variables turns the terms with exponent m into terms with exponents m, m−2, …). So one certificate for s_0 gives all s ≤ s_0−1 in every dimension, and by the Fourier transform all d−s of this size. For non-integer s only the oscillation of the density is needed (N222).
-Missing for all pairs: one family of forms for all odd s. It may fail if a dual object appears for large s. A counterexample to the statement itself is not plausible. Program of the test: `/tmp/work/reverse3/lp_homog.py`.
+Numerical test of today (floating point, grid, no proof). All dimensions at once: for s = 15 and s = 21 the programme with the Riesz kernel alone has margin 0, as known. With m = 3 (and 5, 7) added it has a positive margin, and the margin grows with the class: 0.004, 0.028, 0.068 for s = 15 and 0.0001, 0.0016, 0.011 for s = 21 (powers K = 1, 2, 3 of D/PQR). For s = 31 it is positive for K = 3, but small (0.00003). In dimension 91 with s = 31 the Riesz kernel alone is proved to be impossible (`riesz-null-forms-integer/constructor_A2.md`); with the other kernels the margin is positive (0.0006 for K = 2). The proved obstruction does not apply, because its dual object is positive in degree 3 at frequency zero. For s = 15, K = 1 there are only 18 unknowns. This solution was tested in two more ways: the vertex identity at random triangles with 60 digits, and the sign of the multipliers by direct integration of the kernel in dimensions 18, 20, 30 (degrees 0 to 5).
+First steps: exact certificates for s = 15, 17, 19, … with the existing programs. The descent lemma should hold for this class too: integrating out extra variables turns the terms with exponent m into terms with exponents m, m−2, … (my short computation, not checked by anybody else). Then one certificate for s_0 gives all s ≤ s_0−1 in every dimension, and with the Fourier transform (report A4, unaudited) all d−s of this size. For non-integer s only the oscillation of the density is needed (N222).
+Missing for all pairs: one family of forms for all odd s. It may fail if a dual object appears for large s. A simple subfamily, sums of area^(2j) times the known kernel of order s+2j, is not enough (tested for s = 5 to 15); null forms are needed as well. A counterexample to the statement itself is not plausible. Programs: `catalog/recheck/code_reverse_audit_3/`.
 
 ### N162, grade B
 
 *Source.* "It is unclear how to generalize it to the complex setting. The main obstacle is that the Key Lemma (Lemma 2) fails for complex points and we do not know a good substitute for it." This is open-ended. The two goals on the sheet are ours; they are the results of the source on the line: subexponential growth for regular K (solved, Totik), polynomial growth for uniformly perfect K.
 *Proved.* Polynomial growth for convex arcs of turning at most π/4 with corners, smooth outer boundaries, sets between a circle and its disc; exp(C√n log n) for all uniformly perfect sets.
 *Missing.* For every uniformly perfect K there is C with |w_n'(x_k)| ≥ n^(−C)‖w_n‖_K for all n ≥ 2, k < n. This is equivalent to polynomial growth. A fair reader will not accept less, because squares are not covered.
-*Idea.* (1) In work (`leja-complex-4`): two reference points near x_k gain at the near nodes and lose at the far nodes; the loss is paid by the number of near nodes. (2) For larger turning: choose the reference point at random, with the harmonic measure seen from x_k, on a set E. The mean cost of a node y is g(y,x_k)−g(∞,x_k), g the Green function of the complement of E. So nodes that are screened by E cost nothing. Every change of E costs a constant factor; so there may be only O(log n) changes. This may fail at cusps and narrow openings, where harmonic measure is tiny.
+*Idea.* (1) In work (`leja-complex-4`): two reference points near x_k gain at the near nodes and lose at the far nodes; the loss is paid by the number of near nodes. (2) For larger turning: choose the reference point at random, with the harmonic measure seen from x_k, on a set E. The mean cost of a node y is g(y,x_k)−g(∞,x_k), g the Green function of the complement of E. So nodes that are screened by E cost nothing. A change of E may cost a constant factor; so there may be only O(log n) changes. This may fail at cusps and narrow openings, where harmonic measure is tiny.
 *Intermediate goal.* Λ_n ≤ exp(C log² n), since ‖w_n‖ ≤ c^n exp(C log² n) is known for all these sets.
 *Counterexample?* Not plausible for polygons, possible for cusps. Test: boundary of a square and an L-shaped polygon, n up to some thousands, the minimum over k of |w_n'(x_k)|/‖w_n‖.
 
@@ -81,7 +83,7 @@ Missing for all pairs: one family of forms for all odd s. It may fail if a dual 
 ### N190, part (b) grade A, part (a) grade C
 
 *Source.* (a) "it was asked whether C_a+C_b has positive Lebesgue measure whenever d_a+d_b>1 and log b/log a∉ℚ". (b) Theorem 4.1 "suggests that C_a+λC_b may have zero Lebesgue measure for some nonzero values of λ if 1/a and 1/b are Pisot numbers, but we do not have a proof".
-*(b): NOTHING MISSING.* It is true for all independent integers 1/a, 1/b ≥ 3, also for the pair (1/4, 1/3) of the source, and for infinitely many other Pisot pairs. It is false for other Pisot pairs, for example 1+√2 and (3+√5)/2. So the general statement is decided. The full list of Pisot pairs, for example 1+√2 with 5, 6, 7, is our own goal.
+*(b): NOTHING MISSING.* It is true for all independent integers 1/a, 1/b ≥ 3 (unrefereed preprints; for the pair (1/4, 1/3) of the source it also follows from a refereed theorem), and for infinitely many other Pisot pairs (ours). It is false for other Pisot pairs, for example 1+√2 and (3+√5)/2 (Newhouse, Astels). So the general statement is decided. The full list of Pisot pairs, for example 1+√2 with 5, 6, 7, is our own goal.
 *(a): missing.* Positive measure for a, b in E below the thickness line, for example (1/4, 1/3). Weaker than N189, the same difficulty.
 
 ### N191, grade C
@@ -89,12 +91,12 @@ Missing for all pairs: one family of forms for all odd s. It may fail if a dual 
 *Source.* "We do not know whether C_a+C_b has positive d_a+d_b-dimensional packing measure when log b/log a is irrational", after a statement for all pairs with d_a+d_b ≤ 1.
 *Known.* Yes for almost every pair, for generic b, and for some badly approximable ratios. No for every pair with d_a+d_b = 1.
 *Missing.* Positivity for every pair with irrational ratio and d_a+d_b < 1, or one such pair with measure zero.
-*Why C.* As printed (≤ 1) the answer is no, because of the critical line. I would not call the problem solved for this reason. For d_a+d_b < 1 the question is exactly a statement on one orbit of a rotation. The functions in it are not semicontinuous, so density of the orbit does not help. For algebraic pairs Baker's theorem controls each single near-coincidence, but their number grows exponentially with their length.
+*Why C.* As printed (≤ 1) the answer is no, because of the critical line. I would not call the problem solved for this reason. For d_a+d_b < 1 positivity follows from a statement on one orbit of a rotation. The functions in it are not semicontinuous, so density of the orbit does not help. For algebraic pairs Baker's theorem controls each single near-coincidence, but their number grows exponentially with their length.
 
 ### N193, grade A in the asymptotic reading
 
 *Source.* "What is the minimum number of colors for a proper coloring that is an IID factor? For large degree d, it is at least d/(2 log d) … at most d+1."
-*Known.* The number for the d-regular tree is (1+o(1)) d/log d: upper bound Bernshteyn, lower bound Rahman–Virág. Bernshteyn's abstract says that his bound "answers a question of Lyons and Nazarov" (checked today).
+*Known.* The number for the d-regular tree is (1+o(1)) d/log d: upper bound Bernshteyn, lower bound Rahman–Virág. Bernshteyn's abstract says that his bound, then tight up to a factor 2, "answers a question of Lyons and Nazarov" (checked today).
 *Missing.* The source gives only bounds for large d. In this reading NOTHING IS MISSING, and the literature says so itself. Exact values for single degrees are our goal, grade K: known for d = 3, 4, 6, 7, 10; first open d = 5 (3 or 4).
 *Strictness.* A reader can insist on every single d. This is of the type of the chromatic number of random regular graphs. So the wording should be "solved asymptotically".
 
@@ -103,8 +105,8 @@ Missing for all pairs: one family of forms for all odd s. It may fail if a dual 
 *Source.* "It also seems very likely that the theorem can be generalized to the non-directed case." So: exponentially many maximal self-avoiding paths, with exponentially small failure probability, for every finite law and every d ≥ 2.
 *Proved.* A weak form for d = 2 and a top value of probability ≥ 0.99; a reduction to a statement (Sat) if the top value percolates.
 *Missing.* (V) For every fixed block size there is c > 0 such that, with probability close to one, the maximisers below have at least cn edges that run along a block which the path does not visit.
-*Idea* (extends idea I2 of `saw-maximal-paths-2/SKETCH.md`). Values in [0,1], largest value 1. Divide the lattice into boxes. X(s) is the number of boxes that the path s can fill in a second way with the same ends, length and weight. One maximal path with X ≥ ρn gives 2^(ρn) maximal paths. Let M_n be the maximal weight and M_n^h the maximum of (weight − hX). If all maximal paths have X < ρn, then M_n − M_n^h < hρn. Both maxima are concentrated with error exp(−ct²/n). So a lower bound in the mean is enough: EX(s) ≥ 3ρn for one maximiser s of weight − hX.
-Change one box. Let the maximiser of length n−k run along an empty block. Put a pocket into the block: k sites of value 1, two gates at an edge of the path, value 0 elsewhere. Then the maximum for length n is at least M^h_(n−k)+k−C. Paths that do not use the pocket have at most M^h_n+C. The mean of M^h_n−M^h_(n−k) is at most μk for most n, μ = lim M_n/n. If μ < 1 and k is large, then with positive probability every maximiser must use the pocket, and there it has a second filling. The increment does not depend on the box, so (V) gives EX ≥ cn.
+*Idea* (extends idea I2 of `saw-maximal-paths-2/SKETCH.md`; a sketch, nothing is proved). Values in [0,1], largest value 1. Divide the lattice into boxes. X(s) is the number of boxes that the path s can fill in a second way with the same ends, length and weight. One maximal path with X ≥ ρn gives 2^(ρn) maximal paths. Let M_n be the maximal weight and M_n^h the maximum of (weight − hX). If all maximal paths have X < ρn, then M_n − M_n^h < hρn. Both maxima are concentrated with error exp(−ct²/n). So a lower bound in the mean is enough: EX(s) ≥ 3ρn for one maximiser s of weight − hX.
+Change one box. Let the maximiser of length n−k run along an empty block. Put a pocket into the block: k sites of value 1, two gates at an edge of the path, value 0 elsewhere. Then the maximum for length n is at least M^h_(n−k)+k−C. Paths that do not use the pocket have at most M^h_n+C. On average over n the mean of M^h_n−M^h_(n−k) is at most μk, μ = lim M_n/n. If μ < 1 and k is large, then with positive probability every maximiser must use the pocket, and there it has a second filling. The increment does not depend on the box, so (V) gives EX ≥ cn.
 *Where it may fail.* (V) for laws whose maximal paths fill almost all of the region they visit. If the top value percolates, then μ = 1 and the pocket has no price; for (Sat) one has to charge closed sites instead of fixing the length. This is a second lemma.
 *First case.* Bernoulli weights with small parameter in d = 2: most blocks are empty, so (V) should be easy. This would be the first law with the full exponential count. *Counterexample?* Not plausible. Test for (V): simulated annealing for parameters 0.1, 0.3, 0.5 and n about 10^4, the share of path edges along an unvisited 6×6 block.
 
@@ -125,7 +127,7 @@ Change one box. Let the maximiser of length n−k run along an empty block. Put 
 ### N225, Questions 2 and 6 grade A, Question 5 grade C
 
 *Source.* Sodin's lecture notes. Question 2: "Find the asymptotics of the variance … It is likely that under some assumptions, similar to those of Theorem 1, the variance … also grows as vol B(R)." Question 5: "Show that with probability one the zero set Z(F) has no infinite component" (random plane wave). Question 6: large components of {F > ε}. Question 4 is not a precise question.
-*Question 6* is solved in the literature. *Question 2:* for all fields with a bounded spectral density the variance is σ² vol B(R) with σ² > 0, and there is a central limit theorem; the assumptions of Theorem 1 alone are not enough. This is the expected statement, so nothing is missing. The order at the nodal level of the random plane wave (between R and R^(5/2)) is our own specialization.
+*Question 6* is solved in the literature. *Question 2:* for all fields with a bounded spectral density (Theorem C of the sheet) the variance is σ² vol B(R) with σ² > 0, and there is a central limit theorem; the assumptions of Theorem 1 alone are not enough. This is the expected statement, so nothing is missing. The order at the nodal level of the random plane wave (between R and R^(5/2)) is our own specialization.
 *Question 5: missing.* The nodal lines of the random plane wave are bounded.
 *Why C.* It would be enough that four alternating arms between the radii R and KR have probability below c/K, for one K and infinitely many R (`nodal-whole-plane`). This needs an exponent larger than 1. An average over the levels gives only the exponent 1 (`nodal-variance-general/constructor_A4.md`, unaudited). Symmetry, ergodicity and duality alone cannot suffice (uniform spanning tree).
 
@@ -141,7 +143,7 @@ Change one box. Let the maximiser of length n−k run along an empty block. Put 
 *Source.* "Is it true that there exists a positive function F independent of n such that, with probability 0.99, for any trigonometric polynomial P with spectrum A and for any measurable subset E …": yes or no.
 *Proved.* Fixed sets, sets with few arcs, Bohr type sets of bounded rank. For all E at once only a bound that depends on n.
 *Missing.* The bound for sets E chosen after the random spectrum. The smallest form found so far, (ML-3) in `random-sparse-zygmund-3/NOTE.md`, is equivalent to the question.
-*Why C.* Four passes without a tool. A union bound over the sets fails exactly for p > 1/2. The expected answer is yes.
+*Why C.* Four passes without a tool. A union bound over the sets fails for p > 1/2. The expected answer is yes.
 
 ### N234, grade C
 

@@ -1,3 +1,4 @@
+Curated by Paata Ivanisvili
 largest error of the formula for p_s at random points: 1.3e-14
 R4:  d    s      J(p_s)        J(|p_s|)
      2  1.5     2.360e-07     10.2885

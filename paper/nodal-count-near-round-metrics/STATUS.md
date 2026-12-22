@@ -2,17 +2,20 @@ Curated by Paata Ivanisvili
 
 # STATUS — paper/nodal-count-near-round-metrics
 
-Status: DRAFT 1, waits for two paper audits
+Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
-- Title: *Eigenfunctions with few nodal domains for generic metrics close to the round sphere*. 25 pages, 36 references, `amsart`. Draft 1 written 22 December 2026, 05:16–06:04 PT.
-- Problem N092 (Nazarov and Sodin, ICM 2010, Section 6.5), recorded as disproved for individual eigenfunctions. Target `targets/nodal-count-perturbed-metrics`: hostile audit A and blind reconstruction A, both positive (`AUDIT.md`).
-- Companion paper: `paper/nodal-count-small-potentials` ("[Iv]" below; potentials in place of metrics). Its version 1.1 has dated notes that point to this paper.
-- The sheet N092 does not link this paper yet; that waits for the final version.
+22 December 2026, 07:00 PT.
+
+- Title: *Eigenfunctions with few nodal domains for generic metrics close to the round sphere*. 25 pages, 40 references, `amsart`.
+- Problem N092 (Nazarov and Sodin, ICM 2010, Section 6.5), recorded as disproved for individual eigenfunctions. Target `targets/nodal-count-perturbed-metrics`: hostile audit A and blind reconstruction A, both positive (`AUDIT.md`). Section 1.3 of the paper says what remains open.
+- Companion paper: `paper/nodal-count-small-potentials` ("[Iv]" below; potentials in place of metrics). Its version 1.1 has dated notes that point to this paper; they agree with the final version.
 
 | File | md5 |
 |---|---|
-| `main.tex` | a77b6c234999fbcabdb24e6df5b2b2c0 |
-| `main.pdf` (25 pages) | 1d52507bc8a99e9e3fa15b41c830f26f |
+| `main.tex` (1119 lines) | 5ccb609f54ce48cb7bd6eff52a43581c |
+| `main.pdf` (25 pages) | 09643840a6c7393d3dd59f55c4c90b77 |
+| `AUDIT_paper_1.md` (ACCEPT WITH FIXES; fatal 0, major 0, minor 6) | 27cc99093f013f4603595bf4b16d13a4 |
+| `AUDIT_paper_2.md` (ACCEPT WITH FIXES; fatal 0, major 0, minor 6) | 2520978baceb799f0cc08a455cdf0de0 |
 | `code/near_round_metric.py` | 9d8c3a520515b001147872ec9c302d25 |
 | `code/output.txt` | 36392378b5b51ca68eaa7eb9af3df9bd |
 | source C: `constructor_A.md` (with the errata) | 047dcf55f565c494e24f02ceaf5fcb28 |
@@ -20,7 +23,20 @@ Status: DRAFT 1, waits for two paper audits
 | source B: `blind_reconstruction_A.md` | 801964876d0ee796274cfabb928de1a3 |
 | [Iv]: `paper/nodal-count-small-potentials/main.tex` (version 1.1) | 1587a6b2e9f5d54b7e6596d2380a5f2d |
 
-Build: three runs of `TZ=America/Los_Angeles nice -n 5 pdflatex -interaction=nonstopmode main.tex`: no errors, no warnings, no undefined references, no overfull or underfull boxes; auxiliary files removed.
+Both audits read draft 1 (`main.tex` a77b6c234999fbcabdb24e6df5b2b2c0). All changes: `REVISIONS.md`. No theorem and no constant changed. In the proofs three explanations were added or made precise (Propositions 4.2 and 5.1) and the range of one parameter is stated (Section 6.1); the other changes are credits and wording.
+
+Build: three runs of `TZ=America/Los_Angeles nice -n 10 pdflatex -interaction=nonstopmode main.tex`: no errors, no warnings, no undefined references, no overfull or underfull boxes; auxiliary files removed. The new PDF was read once completely.
+
+## Paper audits
+
+- Both auditors derived every proof again, also the statements that the two checks of the result do not cover or cover in another form (Corollaries 3, 4; Theorem 7; Lemma 3.2; Propositions 5.1, 5.2; Section 6; Lemmas 7.1–7.3, 8.1; the remarks): all complete and correct.
+- Both ran `code/near_round_metric.py` again; the output is the same. Own programs: `code_audit1/` (density of the projected tori; direct comparison of computed eigenfunctions with two plane waves), `code_audit2/` (formulas of Sections 2, 3, 7, 9 and Remark 10.3).
+
+## Deviations from the audits
+
+1. Credit for generic metrics with a symmetry: both audits asked for it; the text of audit 1 is used (it also names Stern and Lewy).
+2. The entry for Cianci, Judge, Lin and Sutton is printed in the form "IMRN **2024**, no. 3".
+3. The optional remarks in Section 7 of audit 1 are not used.
 
 ## Statements: source, checks, printed proof
 
@@ -58,19 +74,8 @@ Build: three runs of `TZ=America/Los_Angeles nice -n 5 pdflatex -interaction=non
 ## Fixes of the hostile audit
 F1: [HS] is cited with Theorem 2.4 and Propositions 2.1, 2.2. F2: Asch–Knauf, Shnirelman, Lazutkin, Thomas–Wassell are credited in Section 1.5; the counting argument is not claimed as new. F3: the unrefereed manuscript on ellipsoids is mentioned; its proof was not checked. F4: the word "explicit" is not used for f.
 
-## Deviations from the reports
+## Deviations from the reports on the result
 1. Theorem 2(b) is stated with "residual subset" in place of "dense G_δ subset", because δ is a number in the paper.
 2. The separation of the quasi-eigenvalues is that of B (all of them, for almost every t), not that of C (most of them). C Section 6 is not used.
 3. C and an earlier version of the sheet said that "almost all" great circles have to meet the level set in four points. This can never hold for almost all circles ([Iv, Remark 9.3]). The paper says "except for a set of small area". The two sentences on the sheet N092 were corrected at 05:53 PT (`problem.tex` md5 c8dc7ddba080720a74dea01d245b4605).
 4. References added to those of the audit: Berry 1977, Percival 1973 (abstracts and Berry's Section 3 read), Arnold 1963 (named in C).
-
-## What a referee should check first
-1. Proposition 5.1, Steps 2 and 3 (gluing of the local operators; κ depends on h in an arbitrary way, which is harmless because each energy window uses one value of h).
-2. Proposition 4.2 (comparison of two tori), Step 2 (‖Y − Δ‖ ≤ C|Δ|^{3/2}) and Step 4 (means of f).
-3. Proposition 5.2: the transport equation (5.6), μ₁, and the remark that finitely many derivatives of the tori are enough, so that the number k in Section 4.1 is absolute.
-4. Lemma 6.1, Case 2, and the count in Lemma 6.2(b).
-5. Lemma 3.2 (means of f from the derivative of the normal form with respect to ε).
-6. Section 9.2 (choice of ρ, γ₀, p; condition (H2)) and Section 9.5 (use of [Iv]).
-7. Theorem A against Salamon's Theorem 2 (numbers of derivatives, form of (2.3)).
-
-Drafting rules used: `RULES_WRITER3.md`. No git command that writes was run.

@@ -11,6 +11,7 @@ I derived every step again. All theorems, corollaries, propositions, lemmas and 
 | audited `main.tex` | md5 `df96965d509e37187744af788a8f2657`, 1098 lines, 24 pages. The md5 in the task (`49ab7e4e…`) belongs to an earlier state; the file was replaced at 06:24 PT, before I read it, and `STATUS.md` has the new md5 |
 | fixes | `code_audit2/fixes.diff` (`patch -p1` inside the paper folder); the patched copy compiles in three runs without warnings, undefined references or overfull lines, 24 pages |
 | control | `code_audit2/check_constants.py/.txt` |
+| optional addition | `code_audit2/optional_critical_exponent.diff` (apply after `fixes.diff`; 25 pages, no warnings), control `check_critical_exponent.py/.txt`. Section 4 |
 
 I did not open `AUDIT_paper_1.md`. I read the hostile audit of the target after my own pass through the proofs.
 
@@ -23,11 +24,11 @@ I did not open `AUDIT_paper_1.md`. I read the hostile audit of the target after 
 | (2.1)–(2.3), (a)–(e) | correct |
 | Lemma 2.1 | (a) K(t) ≤ (1+e²)tD ≤ 9tD; (b) tilted mean z and factor (1+h²/v)^{n/2}: **complete and correct** |
 | Lemma 2.2 | both cases, also p = 0, 1; \|z\|/s stays within 3ϱ of p, s^N ≤ e^{64}: **complete and correct** |
-| (2.5)–(2.8), Lemma 2.3 | correct; credit for Lemma 2.3: I2 |
+| (2.4)–(2.6), Lemma 2.3 | correct; credit for Lemma 2.3: I2 |
 | Lemma 3.1, Lemma 3.2, Prop. 3.3 | **complete and correct**. Step 2 of Lemma 3.2: the iteration ends at n_k ≥ 1/v, and (nv)^{γθ} ≤ (16^k c_A)^{γ2^{−k}} is bounded, so the bound is uniform as p → 0. Step 3 needs the exponent γ+1 for ρ′, as written |
 | Lemma 3.4 | **complete and correct**. Case 1, also p = 0: L ≤ 24D and L ≤ 36D from the two integrals. Case 2: tW ≥ 1/(4e), \|p_t−p\| ≤ CΔ_k(p); ζ is chosen after the constant of (R2). Case 3: (R2) at time n |
 | Section 4, (1) ⇒ (2) | **complete and correct**, end points included |
-| Lemma 5.1 | **complete and correct**. On a level K_l all i in (5.6) satisfy i, 2i ∈ K_l, so the loss is at most log 2, whatever the number of scales |
+| Lemma 5.1 | **complete and correct**. On a level K_l all i in (5.5) satisfy i, 2i ∈ K_l, so the loss is at most log 2, whatever the number of scales |
 | (2) ⇒ (3), (3) ⇔ (4) | **complete and correct**; no circularity in the independence of c |
 | Lemmas 6.2, 6.3 | **complete and correct**; 6.2(a) is uniform in B ≥ 2 |
 | Theorem 6.1 | **complete and correct**. Order of the parameters B, ε, λ, K, κ without circularity; exponent of B in the first range ≤ −(q′+1)/(8γ) + 1/2 ≤ −3/2, factor B^{−10} in the second; no dyadic k between 2k_* and 4k_*; t ≥ 324 is exactly what the inclusion of the windows needs (36²/648 = 2) |
@@ -56,7 +57,9 @@ All replacements are in `fixes.diff`; every old text occurs exactly once.
 [Lon, Proposition 2.8] treats f_0(x) = 1/2 + c_0(x−1/2)_+^{2α} for every α > 0: every factory has an infinite α-th moment at 1/2, and E_k(f_0) is of the exact order k^{−2α}. Remark 9.2(b) credits only the two-sided cusp to Long, and Section 1.5 cites nothing.
 
 1. Section 1.5, second item. Old: `but not sufficient, not even for \Pcond; see Remark~\ref{rem:examples}(b).` New: `but not sufficient, not even for \Pcond{} \cite[Proposition~2.8]{Lon}; see also Remark~\ref{rem:examples}(b).`
-2. Remark 9.2(b). Old: `By Jackson's theorem $E_k(f)=O(k^{-2\alpha})$. If $\alpha\notin\N$, the same is true for $\frac12+c_0|x-\frac12|^{2\alpha}$; this case is due to Long \cite[Theorem~2.1]{Lon}.` New: `By Jackson's theorem $E_k(f)=O(k^{-2\alpha})$. This example is due to Long \cite[Proposition~2.8]{Lon}. If $\alpha\notin\N$, the same is true for $\frac12+c_0|x-\frac12|^{2\alpha}$ \cite[Theorem~2.1]{Lon}.`
+2. Remark 9.2(b). Old: `By Jackson's theorem $E_k(f)=O(k^{-2\alpha})$. If $\alpha\notin\N$, the same is true for $\frac12+c_0|x-\frac12|^{2\alpha}$; this case is due to Long \cite[Theorem~2.1]{Lon}.` New: `By Jackson's theorem $E_k(f)=O(k^{-2\alpha})$. This example is due to Long \cite[Proposition~2.8]{Lon}; for $2\alpha\notin\N$ see also the archive of machine-checked proofs that is quoted in \cite[Section~1]{FM}. If $\alpha\notin\N$, the same is true for $\frac12+c_0|x-\frac12|^{2\alpha}$ \cite[Theorem~2.1]{Lon}.`
+
+The archive (first commits of 12 October 2026) has a lower bound of logarithmic size for the critical moment of algorithms for functions with a one-sided power singularity of non-integer order. I looked at its statements, not at its proofs. It contains no criterion.
 
 ### I2 (MINOR, credit): Lemma 2.3 and the random path
 
@@ -83,7 +86,24 @@ Section 1.5 discusses B^{2α}_{∞,1}, B^{2α}_{∞,∞} and F^{2α}_{∞,1}. On
 ## 3. Sources, data, form
 
 - Opened and compared: Holtz–Nazarov–Peres, arXiv v3 (the quotation on p. 28 word for word, the model with one fair toss per round, Theorems 8 and 13, Result 11, p. 4); Nacu–Peres (Propositions 22, 23, Question 3); Taylor (Theorem 1.1, Propositions 3.3, 4.3); Long (Theorems 1.1, 2.1, 2.2, 2.5, Propositions 1.2, 2.4, 2.7, 2.8); Łatuszyński and others (Lemma 2.1); Koskela and others; `paper/factory-moments` (Theorems A, B, 7.6, Proposition 7.9, Remark 7.10: numbers from a fresh compilation). The statements agree with their use.
+- Not opened by me: Berk, Farrell, Le Cam, Lorentz (used through Result 11 of Holtz–Nazarov–Peres), Micchelli, McLeish, Rhee–Glynn, Mendo, Keane–O'Brien, DeVore–Lorentz, [An], [Oc]. What the paper says about Berk, Farrell, Le Cam and [An] agrees with `paper/factory-moments`. No proof depends on these works, except on standard facts (Whitney, Jackson, Markov).
 - All 13 references with a DOI agree with Crossref (authors, volume, number, pages, year; Crossref has no pages for McLeish).
 - arXiv, 22 December 2026: the 40 titles with "Bernoulli factory", and those with "new coins from old" and "dice enterprise", contain no earlier characterization.
 - Form: author line, `pdfauthor`, acknowledgment as required; no internal words; no warnings.
 - Control at 2,000,000 random points (many close to 0, 1 and 1/2): no violation of (2.1), (2.2), (a), (b), of the constants of Lemma 2.1(a), of s^N ≤ e^{64} and the factor 3 in Lemma 2.2, of L ≤ 36D (largest quotient 5.2), and of the inequality for |1−z| in Lemma 7.1(b).
+
+## 4. Optional: the critical exponent κ = 2α
+
+The paper leaves out Theorem C of `catalog/recheck/deep_check_N186_B.md`, because it had one check only: condition (1.9) with κ = 2α is sufficient. `paper/factory-moments` calls this case open. I derived it again, and it is correct. So it now has two checks.
+
+`optional_critical_exponent.diff` replaces Remark 9.1 by
+
+> **Proposition 9.1.** Let q+1 > 2α and let f:[0,1] → (0,1) be continuous. If (1.9) holds for some κ ∈ (0, 2α], then f has (U_α). If for κ = 2α the sum in (1.9) is finite for every p ∈ [0,1], then f has (P_α). If κ > 2α, then the functions of Theorem 1.2 satisfy (1.9), but they do not have (P_α).
+
+So 2α is the largest exponent for which (1.9) is sufficient. By Proposition 1.9(c) the condition is not necessary for any κ ≤ 2α.
+
+- *Difference from the source:* the proof constructs widths and uses (3) ⇒ (1) of Theorem 1.4 in place of a stopping rule. This removes Step 4 and the discussion of the end points for α ≥ 1. The charging argument (Step 3) is that of the source.
+- *New, one check only:* the statement for κ > 2α in this form. The proof has six lines and uses only (1.3) and the estimate for one atom.
+- The diff also changes three sentences in Sections 1.4 and 1.6. The numbering of all statements stays the same. There are two new equations (9.3) and (9.4), so the old (9.3) becomes (9.5).
+- *For the reader:* the constants λ_0 and J_0 are chosen in this order, λ_0 from (1.4), then J_0 from L_n ≤ j_n, 2^{j_n} ≥ H_n and the comparison of 2^{2αh} with exp(2^h/C).
+- *Control:* the quotient in Step 3 for random and adversarial families on 13, 25 and 49 scales shows no growth with the number of scales (α = 1/2, 1, 2); the sums in (1.4) stay below 0.03.

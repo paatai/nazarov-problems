@@ -1,0 +1,25 @@
+d 3 eps 0.61166993 rho 1.04317509 smax 0.58891291  K 0.878423 C* 1.805405  F0-F5 1  F6 1 (min quot 0.0472, min direct 0.02986, cells 112)  F7 checked ok
+d 4 eps 0.55179182 rho 0.84379723 smax 0.57167575  K 0.812868 C* 1.220585  F0-F5 1  F6 1 (min quot 0.0041, min direct 0.04707, cells 161)  F7 empty
+d 5 eps 0.51125690 rho 0.73411196 smax 0.55569785  K 0.787601 C* 1.016349  F0-F5 1  F6 1 (min quot 0.0024, min direct 0.05283, cells 188)  F7 empty
+d 6 eps 0.48121773 rho 0.66240741 smax 0.54145473  K 0.776412 C* 0.909921  F0-F5 1  F6 1 (min quot 0.0002, min direct 0.05430, cells 103)  F7 empty
+d 7 eps 0.45766201 rho 0.61078949 smax 0.52878356  K 0.771413 C* 0.843624  F0-F5 1  F6 1 (min quot 0.0055, min direct 0.05461, cells 110)  F7 empty
+d 8 eps 0.43846218 rho 0.57128171 smax 0.51744288  K 0.769508 C* 0.797875  F0-F5 1  F6 1 (min quot 0.0019, min direct 0.05735, cells 114)  F7 empty
+d 9 eps 0.42236670 rho 0.53973569 smax 0.50721559  K 0.769279 C* 0.764131  F0-F5 1  F6 1 (min quot 0.0003, min direct 0.05771, cells 119)  F7 empty
+d 10 eps 0.40858259 rho 0.51375624 smax 0.49792358  K 0.770001 C* 0.738052  F0-F5 1  F6 1 (min quot 0.0006, min direct 0.05925, cells 122)  F7 empty
+d 11 eps 0.39657849 rho 0.49185168 smax 0.48942380  K 0.771278 C* 0.717186  F0-F5 1  F6 1 (min quot 0.0025, min direct 0.05965, cells 124)  F7 empty
+d 12 eps 0.38598251 rho 0.47303807 smax 0.48160143  K 0.772879 C* 0.700041  F0-F5 1  F6 1 (min quot 0.0092, min direct 0.05922, cells 127)  F7 empty
+d 100 eps 0.20224467 rho 0.20517646 smax 0.29648702  K 0.852812 C* 0.516030  F0-F5 1  F6 1 (min quot 0.0547, min direct 0.05675, cells 162)  F7 empty
+d 200 eps 0.16343397 rho 0.15958186 smax 0.24571465  K 0.878161 C* 0.492542  F0-F5 1  F6 1 (min quot 0.0564, min direct 0.05389, cells 169)  F7 empty
+d 300 eps 0.14411973 rho 0.13807808 smax 0.21911097  K 0.891434 C* 0.481907  F0-F5 1  F6 1 (min quot 0.0568, min direct 0.05310, cells 172)  F7 empty
+d 400 eps 0.13174837 rho 0.12470325 smax 0.20163868  K 0.900132 C* 0.475406  F0-F5 1  F6 1 (min quot 0.0570, min direct 0.05138, cells 174)  F7 empty
+d 500 eps 0.12285259 rho 0.11527445 smax 0.18887778  K 0.906475 C* 0.470868  F0-F5 1  F6 1 (min quot 0.0570, min direct 0.05082, cells 176)  F7 empty
+d 600 eps 0.11601041 rho 0.10812806 smax 0.17895525  K 0.911401 C* 0.467450  F0-F5 1  F6 1 (min quot 0.0570, min direct 0.05159, cells 176)  F7 empty
+d 700 eps 0.11050952 rho 0.10244856 smax 0.17091246  K 0.915389 C* 0.464746  F0-F5 1  F6 1 (min quot 0.0570, min direct 0.05063, cells 177)  F7 empty
+d 800 eps 0.10594597 rho 0.09778104 smax 0.16419721  K 0.918717 C* 0.462531  F0-F5 1  F6 1 (min quot 0.0570, min direct 0.04958, cells 179)  F7 empty
+d 900 eps 0.10207022 rho 0.09384827 smax 0.15846429  K 0.921556 C* 0.460670  F0-F5 1  F6 1 (min quot 0.0570, min direct 0.04998, cells 179)  F7 empty
+d 1000 eps 0.09871820 rho 0.09046994 smax 0.15348453  K 0.924020 C* 0.459074  F0-F5 1  F6 1 (min quot 0.0569, min direct 0.05032, cells 179)  F7 empty
+d from 3 to 1000: ALL VERIFIED; 172173 cells; smallest quotient bound 0.0002, smallest direct bound 0.02986
+all d >= 100: eps < 0.2260, e1 <= 0.226768, be <= 4.535e-03, et <= 1.020e-02: (F6) VERIFIED; 14417 cells; smallest quotient bound 0.0001, smallest direct bound 0.03040; K in [0.8328,1.0045], C* in [0.4101,0.5372]
+other facts for d >= 100: F1 1 F2 1 F3 1 (smax < 0.4472) F4 1 F5 1 F7 empty 1 (smax/e1 > 1.128)
+all d >= 1000: eps < 0.1045, e1 <= 0.104516, be <= 2.090e-04, et <= 1.002e-03: (F6) VERIFIED; 15011 cells; smallest quotient bound 0.0488, smallest direct bound 0.04009; K in [0.9192,1.0006], C* in [0.4144,0.4641]
+other facts for d >= 1000: F1 1 F2 1 F3 1 (smax < 0.1831) F4 1 F5 1 F7 empty 1 (smax/e1 > 1.412)

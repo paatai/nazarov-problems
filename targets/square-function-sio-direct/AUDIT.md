@@ -1,15 +1,17 @@
 Curated by Paata Ivanisvili
 
-# AUDIT — target `square-function-sio-direct` (N058; 22 December 2026, PT)
+# AUDIT — target `square-function-sio-direct` (N058; Part 3 also N037, N041, N045, N050, N056; 22 December 2026, PT)
 
 Problem: N058, the question after Theorem 1.3 of B. Jaye, F. Nazarov, X. Tolsa, Adv. Math. 339 (2018), 60–112 (arXiv:1612.04754, Section 1.4): a proof of (iii) => (ii), or of (ii) => (i), that does not go through the energy conditions (iv). Here (i) = all singular integrals with smooth odd s-dimensional kernels are bounded in L^2(mu); (ii) = those with kernels x|x|^{-s-1} psi(|x|); (iii) = the square function S_mu is bounded; (iv) = Wolff energy (s not an integer), growth and Jones energy (s an integer).
 
-## Verdict (22 December 2026, updated 06:37 PT): VERIFIED — partial
+## Verdict (22 December 2026, updated 06:50 PT): VERIFIED — partial
 There are direct proofs of (iii) => (i), hence of (iii) => (ii), and of (ii) => (i),
 - for 0 < s <= 1 in every dimension d >= 2 (Part 1),
-- for 1 < s < d if the pair (s,d) is *positive* in the sense of `targets/riesz-null-forms-integer/AUDIT.md` (Part 2): every real 1 < s <= 13 and every d > s; every s in (1,d) if d <= 50; d-s <= 3; the 14 further families in Theorem 1(d) of that file.
+- for 1 < s < d if the pair (s,d) is *positive* in the sense of `targets/riesz-null-forms-integer/AUDIT.md` (Part 2): every real 1 < s <= 13 and every d > s; every s in (1,d) if d <= 50; d-s <= 3; the 14 further families in Theorem 1(d) of that file. By the duality s <-> d-s (Part 3) also: every real s > 1 with d-s <= 13; every s in (1,d) if d = 51; the families of the 14 dual pairs.
 
-Together: every s in (0,d) if d <= 50; in every dimension s <= 13 and s >= d-3. In (ii) => (i) the s-Riesz transform alone suffices. Open: the other pairs with d >= 51, s > 13, d-s > 3. The source fixes an arbitrary s in (0,d), so N058 stays partial.
+Together: every s in (0,d) if d <= 51 (every integer s if d <= 53); in every dimension s <= 13 and s >= d-13. In (ii) => (i) the s-Riesz transform alone suffices. Open: the other pairs with d >= 52, s > 13, d-s > 13. The source fixes an arbitrary s in (0,d), so N058 stays partial.
+
+Part 3 has the same consequences for N037, N041, N045, N050, N056: `targets/riesz-null-forms-integer/AUDIT.md` records what holds for every positive pair, and Part 3 adds the new pairs.
 
 ---
 
@@ -108,7 +110,7 @@ Recorded on 22 December 2026, 03:42 PT. Paper: `paper/square-function-direct` (0
 | `code_A2/`, `code_A3/`, `code_audit_A2/`, `code_audit_A3/`, `code_blind_A2/` | | exact checks of the algebraic identities; the rest is numerical evidence |
 
 *Input from other targets:* the explicit kernel and its multipliers for all 1 < s < d (`targets/riesz-square-function/`, Theorem 2) and the list of positive pairs (`targets/riesz-null-forms-integer/`, Theorem 1; for pairs that are not good it rests on finite exact computations). Both are verified there. Neither uses energies, planes or compactness.
-Not part of this record: `constructor_A4.md`, `constructor_A5.md` and the files that belong to them (duality s <-> d-s and later work).
+Not part of Part 2: `constructor_A4.md` (duality s <-> d-s, see Part 3) and `constructor_A5.md` (later work, not recorded).
 
 ## Independence
 The author of the blind reconstruction had read the paper for 0 < s <= 1. The general plan (averages with cancellation, two scales, absorption) comes from there. The new points for s > 1 (which forms at one scale are harmless; both factors moved to a common scale) were found without help. The auditor, the third reader and the recorder are the same person.
@@ -147,7 +149,59 @@ Object: `blind_reconstruction_A2.md`, all sections, every step once. **No gap an
 Titles of the works that Semantic Scholar lists as citing Jaye–Nazarov–Tolsa 2018 (8), Jaye–Nazarov–Reguera–Tolsa 2020 (11), Girela-Sarrión 2019 (13), Chousionis–Prat–Tolsa 2016 (2); 22 arXiv queries; four web searches; Crossref; abstracts of the recent papers that came up. No direct proof for s > 1 and nothing like Theorem B. The literature status stays UNCLEAR (question of method).
 
 ## What remains open
-The pairs with d >= 51, s > 13, d-s > 3 that are not known to be positive. There the control of the averages with cancellation by the Riesz transform, or by the square function, is missing; everything else in the proof holds for all 1 < s < d. For s >= 62, d-s >= 36 and for s >= 32, d-s >= 60 no pair is positive. This is a limit of the method, not evidence against direct proofs.
+(After Part 3.) The pairs with d >= 52, s > 13, d-s > 13 that are not known to be positive. There the control of the averages with cancellation by the Riesz transform, or by the square function, is missing; everything else in the proof holds for all 1 < s < d. For s >= 62, d-s >= 36 and for s >= 32, d-s >= 60 no pair is positive. This is a limit of the method, not evidence against direct proofs.
 
 ## Record
 Recorded on 22 December 2026, 06:37 PT: sheet N058 (partial, larger range), one line in `catalog/openness/B_riesz.md` (block P110-Q3). On the sheet the range is set by the macros `\provedrange`, `\openrange`; three comments mark the places for a further part (duality).
+
+---
+
+# Part 3: the duality s <-> d-s for positive pairs (verified 22 December 2026, 06:50 PT)
+
+New positive pairs for N037, N041, N045, N050, N056 and N058.
+
+| Statement | Hostile audit A4 (06:42 PT) | Blind reconstruction A4 (level 1; 06:27 PT) |
+|---|---|---|
+| Theorem 1: let 1 < kappa < d-1, s = d-kappa, and let (kappa,d) be positive with a kernel that is a finite sum of monomials P^a Q^b R^c. Then (s,d) is positive; a kernel is the Fourier transform of the given one in the two variables y-x, z-x; its multipliers are pi^d 2^(2s) \|Gamma((l+s+i tau)/2)/Gamma((l+kappa+i tau)/2)\|^2 times the given ones | VALID (F1–F3: wording) | VALID, own complete proof |
+| Corollary 2: (s,d) is positive for all real s > 1 and integers d with 0 < d-s <= 13 | VALID | VALID, own proof |
+| Corollary 3: the duals (d_1-s_1,d_1) of the 14 pairs of Table 2 of `riesz-null-forms-integer`; all real 1 < s < d if d <= 51, all integers if d <= 53 | VALID (F4), own program for the finite check | not part of the statements; follows from Theorem 1, Theorem 3 of `riesz-null-forms-integer` and a finite check, which the third reader repeated |
+| Consequences for the six problems | VALID WITH FIXES (F5–F9: wording) | not part of the statements |
+
+## Files of Part 3
+| File | md5 | Remarks |
+|---|---|---|
+| `constructor_A4.md` | caabc5e097375345534ccf6f65ebf4ef | audited version dc5ae677a14710a52c5f63b6ac2ae6ca; after that only "Errata after the audit" was added |
+| `audit_hostile_A4.md` | 4d1a5263a0d0cfb385afa0444b02623f | final |
+| `blind_statements_A4.md` | 70a56e4a031aa2e41f7602a94f088ff7 | level 1: definitions and statements only |
+| `blind_reconstruction_A4.md` | 806a0d1c8ef39f7dad91da3d8c87e9b7 | no other file of the target was opened |
+| `code_A4/`, `code_audit_A4/`, `code_blind_A4/` | | `coverage.py`, `aud1_coverage.py`: the finite check of Corollary 3 (integers and rational end points, two programs); everything else is numerical evidence |
+
+*Input:* the form of order 13 and the 14 forms of Table 2 (`targets/riesz-null-forms-integer/`, exact computations, verified there), and Theorems 2 and 3 there (consequences of positivity; change of dimension). Their proofs use a kernel only through the conditions (A1)–(A3), so they apply to the Fourier transforms, which in general are not finite sums of monomials.
+`constructor_A4.md`, Section 5, Remark 3 (a weaker condition for N058, linear programming) is a sketch and is not recorded.
+
+## The checks
+- **Hostile audit A4.** Every step again by hand: cancellation of the low exponents near degenerate triangles, convergence, absence of measures on the diagonals, both changes of variables, the multipliers, tau = 0, integers. Exact test for a family with real exponents: the explicit kernel of `targets/riesz-square-function/` for the order kappa goes to a multiple of the one for the order d-kappa, with the constant of Theorem 1. The sum over the vertices was computed from the multipliers alone, with the absolute constant, in nine cases, among them the new pairs (41,56) and (32,53): relative error at most 10^(-45).
+- **Blind reconstruction A4.** The same idea (Fourier transform in both variables), found from the statement alone; own proofs, other normalization. Additional results: an explicit positive kernel of order 3 for every d >= 5, B_3 = (P+Q)S/(4P^2Q^2R^2) - 1/(PQR) with S = 16 area^2, so that the range d-s <= 3 follows from the duality too; the duality is an involution.
+- **Third reading** of the blind reconstruction (22 December 2026, 06:41–06:46 PT; the reader is the auditor and the recorder): all sections once, no gap. The identity (A1) for B_3 was verified symbolically and its multipliers (7.2) by direct quadrature for six triples (d,l,tau).
+
+## Fixes required by the audit
+| No. | Fix | Where it is done |
+|---|---|---|
+| F1–F4 | tempered distribution; formula (2.1) for complex exponents and l = 0; hypotheses of Theorem 1; integer exponents in Table 2 | errata 1–4 of `constructor_A4.md` |
+| F5 | n >= 2, s > 1 in the consequences | errata 5; the sheets state the ranges |
+| F6 | not all pairs with s > 13, d-s > 13, d >= 52 are open | errata 6; all six sheets (macro `\openrange`) |
+| F7 | the kernels of the new pairs are Fourier transforms, not rational functions | errata 7; sheets N041 (step (delta)) and N037 |
+| F8, F9 | text for N058 | sheet N058 |
+
+Not claimed: that the set of settled pairs is invariant under s <-> d-s (for non-integer s the known rules give (39.5,54) but not (14.5,54)). **One check only, not on the sheets:** the class of kernels with the derivative bounds of Step 1 is closed under the duality; possible further non-integer pairs for d >= 52 (audit, Section 7).
+
+## Known and new
+- **Known:** the Fourier transform of |xi|^(-a) Y(xi/|xi|); Plancherel's theorem on the cylinder; that the Fourier transform of a translation invariant kernel of three points is again one (star integrals). For AD-regular measures and integers s the statements N037 and N050 follow, for all pairs, from the preprint of 2026 on N046.
+- **New as far as we can tell:** the duality for kernels with (A1)–(A3), Corollaries 2 and 3, and their consequences for N037, N041, N045, N050, N056 (new pairs with 1 < s < d-1); for N058 the direct proofs.
+- *Search:* 22 December 2026, 06:33–06:36 PT: nine arXiv queries, Crossref, zbMATH, two web searches; three web queries of the author of the blind reconstruction. Nothing on a duality of this kind.
+
+## What remains open
+s > 13, d-s > 13, d >= 52 (d >= 54 for integers; the first open integers are d = 54, 20 <= s <= 34), except for some further pairs with d <= 57. For s >= 62, d-s >= 36 and for s >= 32, d-s >= 60 no pair is positive, so the method ends there (`targets/riesz-null-forms-integer/AUDIT.md`; see also `targets/riesz-forms-higher-degree/AUDIT.md`). This is no evidence against the statements.
+
+## Record of Part 3
+Recorded on 22 December 2026, 06:50 PT: sheets N037, N041, N045, N050, N056, N058 (all partial, larger range); one line in each of the six blocks of `catalog/openness/B_riesz.md`. The five sheets N037, N041, N045, N050, N056 also got the text of `targets/riesz-forms-higher-degree/SHEET_TEXT.tex` (complete on N041, a short version with a reference to N041 on the other four). Paper `paper/riesz-square-function`: no theorem changes; the sentences on the larger range in the abstract, in Section 1.8 and in its STATUS can be updated.

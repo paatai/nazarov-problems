@@ -1,0 +1,17 @@
+block cos 0 0 size 1071 eigenvalues 27 weight near the ends of the band 1.3e-07
+block sin 1 0 size 1050 eigenvalues 26 weight near the ends of the band 1.2e-07
+eps 0.02 n 100 l from 80 to 120 points 216 radius of the discs in units 1/k: 10.0
+relative residual of the two-wave fit: median 0.128, quartiles 0.097, 0.156
+change of the directions from the prediction (radians): median 0.051, quartiles 0.046, 0.056
+squared amplitude / (2 d_j): median 0.970, quartiles 0.933, 1.025
+log of the ratio of the squared amplitudes: correlation with log(d_1/d_2) 0.99, slope of the regression line through 0: 0.90
+difference of the two logs: median 0.004, quartiles -0.032, 0.037
+
+block cos 0 0 size 2323 eigenvalues 53 weight near the ends of the band 4.0e-09
+block sin 1 0 size 2300 eigenvalues 51 weight near the ends of the band 4.0e-09
+eps 0.01 n 200 l from 178 to 222 points 440 radius of the discs in units 1/k: 10.0
+relative residual of the two-wave fit: median 0.063, quartiles 0.047, 0.084
+change of the directions from the prediction (radians): median 0.025, quartiles 0.023, 0.027
+squared amplitude / (2 d_j): median 0.994, quartiles 0.971, 1.020
+log of the ratio of the squared amplitudes: correlation with log(d_1/d_2) 1.00, slope of the regression line through 0: 0.98
+difference of the two logs: median 0.001, quartiles -0.014, 0.015

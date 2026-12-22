@@ -101,3 +101,14 @@ B. Jaye and M. Mitkovski, \emph{Quantitative uniqueness properties for $L^2$ fun
 No theorem, proof or number changed.
 
 md5: `main.tex` 9fc41f27f3705028423f866943501732, `main.pdf` 12bf664004504738c28e53d3ccb5a7a2. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+
+## Proposed dated note (22 December 2026) — NOT APPLIED
+
+The question of Nazarov and Olevskii has been answered since version 2.1 was finished: see `paper/uniform-density-zero-spectrum` (draft 1; the core result, Theorem 1′ of `targets/density-zero-spectrum-3`, is verified). The theorems of this paper and its Problems 1, 1′ and 3 are not affected. Its sentences that call the question open (abstract, l. 53; §1.1; §1.4, l. 144; §9, l. 799 and l. 811) describe the state before 22 December 2026. This paper is final; `main.tex` was not changed. When the new paper has passed its audits, the following three replacements are sufficient (every old text occurs exactly once).
+
+1. §1.1, after Question 1.
+   Old: `We do not answer Question~\ref{q:NO}. This paper proves two new restrictions`
+   New: `We do not answer Question~\ref{q:NO}. (Note added on 22 December 2026: the answer is positive. For every set $S$ of finite measure and every $\delta>0$ there is a function that is equal to $\one_S$ off a set of measure at most $\delta$ and has a spectrum of uniform density zero \cite{UD}. The sentences below that call the question open describe the state before this date. The theorems and problems of this paper are not affected, and for indicator functions the question remains open. A shorter proof of Theorem~\ref{thm:B} is given in \cite{UD}.) This paper proves two new restrictions`
+2. Bibliography, before `\bibitem[Zy]{Zy}`.
+   New item: `\bibitem[UD]{UD}` / `Curated by Paata Ivanisvili, \emph{A function with support of finite measure and spectrum of uniform density zero}, companion preprint, 2026.`
+3. Date line. Old: `\date{Version 2.1, 22 December 2026}` New: `\date{Version 2.2, 22 December 2026}`

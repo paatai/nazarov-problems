@@ -5,7 +5,7 @@ Curated by Paata Ivanisvili
 "Eigenfunctions with few nodal domains for generic metrics close to the round sphere", draft 1, 25 pages. Problem N092.
 
 - md5 of `main.tex` at the start (06:10 PT) and at the end: `a77b6c234999fbcabdb24e6df5b2b2c0`. `main.pdf`: `1d52507bc8a99e9e3fa15b41c830f26f`.
-- Version of this report: final, 06:39 PT (first version 06:38 PT), Tuesday 22 December 2026.
+- Version of this report: final, 06:39 PT (first version 06:38 PT), Tuesday 22 December 2026. The references to formulas in four places of this report were corrected at 06:59 PT; nothing else changed.
 - The report of the first paper audit was not opened.
 - Files in `code_audit2/`: `fixes.diff` (six repairs, tested), `checks.py`, `checks.txt` (own numerical and symbolic checks; evidence only).
 
@@ -28,11 +28,11 @@ I read every line and derived every step again. All proofs in the paper are comp
 | Theorem 6 | correct | Proposition 6.3 with $\delta_1=\delta/4$ |
 | Theorem 7 | correct | Sections 8.1, 8.3 |
 | Theorems A, B, Lemma 2.1, (2.5)–(2.9) | correct | see Section 4 for A, B; (2.7), (2.9) also symbolically |
-| Lemmas 3.1, 3.2 | correct | $\{\lvert\xi\rvert,w\}=R_0-B_j$; the sign of the bracket term in (3.3) |
+| Lemmas 3.1, 3.2 | correct | $\{\lvert\xi\rvert,w\}=R_0-B_j$; the sign of the bracket term in $\mathfrak q_g$, used for (3.3) |
 | Lemmas 3.3, 3.4 | correct | total Liouville mass $8\pi^2$, $\lvert\Omega\rvert=\sigma$, period $2\pi/\lvert B'\rvert$, density $\lvert B'\rvert/(4\pi^2\lvert\partial_\tau b\rvert)$; both formulas also numerically |
 | Proposition 4.1 | correct | $K-\ell-1=3\ell+1$; Hessian of $H+\frac12H^2$ with determinant $-B''$; period $2\pi/m$; dilation to $\{p_g=1\}$ |
 | Proposition 4.2, Lemma 4.3 | correct | see Section 3 |
-| Lemma 4.4 | correct | (4.11) and compactness |
+| Lemma 4.4 | correct | (4.9) and compactness |
 | Propositions 5.1, 5.2, Lemma 5.3 | correct | see Section 3 |
 | Lemmas 6.1, 6.2, Proposition 6.3 | correct | see Section 3 |
 | Lemma 7.1 | correct | also with random data |
@@ -48,7 +48,7 @@ I read every line and derived every step again. All proofs in the paper are comp
 1. **Proposition 5.1 (gluing, smooth case): proof complete and correct.** Step 1: the path from $\Theta|_W$ to the identity exists (rescaling to the linear part on a ball, then the connected group of linear symplectic maps); $\frac d{d\nu}(F^{-1}\mathrm{Op}(b)F)=F^{-1}\frac ih[\mathrm{Op}(a_\nu),\mathrm{Op}(b)]F$ agrees with (2.7), so symbols are transported without a term of order $h$. Step 2: for an operator $A$ on the sphere the two pull-backs differ by $O(h^2)$, so the transition operator has a principal symbol that is constant up to $O(h)$. Step 3: the balls are convex and have their centres in the convex set $\mathbb R^2\times\mathcal O'$, so the projection onto this set maps each ball into itself, the union is contractible, and the cocycle is trivial up to $O(h)$ (nerve of a cover by convex sets). $\kappa(h)$ may depend on $h$ in any way; each energy window uses one value $h_n$. The correction $(I+hB)^{-1/2}$ adds only $O(h^2)$ to conjugated symbols, so (c) survives. One word is missing about the support of $c_0$ (issue 4).
 2. **Proposition 5.2 (one operator for all tori, change of $t$ of size $h$ in the first order term): correct.** Order $h^0$: $P^2(\theta,sY)=s^2$. Order $h$: (5.6) with $\mu_1=2s\,\omega\cdot q-2s^2\nu\langle f\rangle_T$ and $\mathsf c_0=e^{is\nu\beta}$ (also checked symbolically). Seven corrections give the error $O(h^9)$ for $\widehat P-\mu e^{2h\nu f}$ and $O(h^7)$ in (5.1). The number of derivatives used is absolute, so $k$ can be fixed first; $k$ is needed in Section 7 as well (issue 3).
 3. **Lemma 6.1 (separation of all quasi-eigenvalues, one $h$ for each window): correct.** Case 1: derivative at least $h$, bad set at most $Ch^6$ in each $Q$. Case 2: $z-z'=O(1)$, $\lvert\omega\cdot(z-z')\rvert\ge c$, and the other terms are $O(h)$ because $\lvert\omega_{\mathbf z}\cdot\alpha_{\mathbf z'}-1\rvert\le C\lvert r-r'\rvert^2\le Ch^2$. The number of bad events: $h^{-4}\cdot h^{-1}\cdot h^6=h$, summable since $h_n=(1+\varsigma)^{-n}$.
-4. **Lemma 6.2 and (6.6), (6.7): correct.** $\lVert v-\Pi v\rVert\le3h^{-5}\cdot Ch^7$. The count of unit squares: $2h^{-2}\lvert\mathcal A_{i,Q}\rvert$ summed over $i$ is $W_n\sum\int\alpha_1^2d\rho$, which agrees with Weyl's law. The defect $\eta+\varsigma$ is used once for the number of $\mathbf z$ and twice for those that are not clean: $1-3\eta-3\varsigma$ and $\eta_{\mathcal G}-2\eta-3\varsigma$.
+4. **Lemma 6.2 and (6.5), (6.6): correct.** $\lVert v-\Pi v\rVert\le3h^{-5}\cdot Ch^7$. The count of unit squares: $2h^{-2}\lvert\mathcal A_{i,Q}\rvert$ summed over $i$ is $W_n\sum\int\alpha_1^2d\rho$, which agrees with Weyl's law. The defect $\eta+\varsigma$ is used once for the number of $\mathbf z$ and twice for those that are not clean: $1-3\eta-3\varsigma$ and $\eta_{\mathcal G}-2\eta-3\varsigma$.
 5. **Proposition 4.2 with the exponents of the paper: correct.** $\lVert F\rVert_{C^6}\le C\lVert F\rVert_{C^0}^{3/4}$ since $k-1\ge24$; $z\le C(\lvert\Delta\rvert+z)^{3/2}$ and $z\le C\varepsilon^3$ give $z\le\lvert\Delta\rvert$; slopes $\beta_\varepsilon(r')-\beta_\varepsilon(r)=-B''\Delta_2(1+o(1)+O(\lvert\Delta_2\rvert^{1/2}))$. In Step 4 the function $F_1$ has mean zero for the invariant measure of $\widetilde T$ and is $o(1)$ in $C^{k-1}$, which gives $\int F_1d\mu'=o(1)\lvert\Delta\rvert$.
 6. **Lemma 3.2: correct** (derivative of the normal form in $\varepsilon$; the remainder $\{Z_\varepsilon,p_g-p_{g_\varepsilon}\}$ costs one derivative, hence $C^{j+1}$ in the hypothesis). A computation with long geodesics of $e^{2\varepsilon f}g_0$ shows the predicted first order agreement.
 7. **Theorem 2(b), Corollaries 3, 4: correct.**
@@ -58,7 +58,7 @@ I read every line and derived every step again. All proofs in the paper are comp
 
 | Citation | Found in the source |
 |---|---|
-| Salamon, Theorem 2 | yes. Hypothesis $\ell>2\tau+2+m$; with $\tau=2$, $m=k+1$ this is $\ell>k+7$. (2.4) of the paper implies his (3.6). His (3.7) with $s=k+\frac12$ gives $e^{3/2}$ for $u-\mathrm{id}$ and $e^{7/2}$ for $v\circ u^{-1}$, so the bound $Ce$ in Theorem A is safe |
+| Salamon, Theorem 2 | yes. Hypothesis $\ell>2\tau+2+m$; with $\tau=2$, $m=k+1$ this is $\ell>k+7$. (2.3) of the paper implies his (3.6). His (3.7) with $s=k+\frac12$ gives $e^{3/2}$ for $u-\mathrm{id}$ and $e^{7/2}$ for $v\circ u^{-1}$, so the bound $Ce$ in Theorem A is safe |
 | Salamon, Theorem 4 | yes; $u\in C^{\ell+1}$, $v\in C^\ell$ with $\ell=7>6$ |
 | Hitrik–Sjöstrand, Theorem 2.4, Propositions 2.1, 2.2 | yes |
 | Asch–Knauf, Section 2 and Theorem 4.1 | yes; described fairly |

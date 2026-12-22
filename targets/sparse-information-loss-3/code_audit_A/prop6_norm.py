@@ -14,7 +14,7 @@ def polar(c,r0,r1,nr,na,sub=3):
     return P,A,S
 def build(N,om,na=16,nr=2,sub=3):
     # N peaks at the levels 2,...,N+1; the core lies L0 levels below them (in the audited file: m=N levels, N-L0-1 peaks; same up to constants)
-    rho=.1; n=2; q=2.; al=n+q/2; de=1./N**2; L0=5+int(np.ceil(np.log2(N))); m=N+1+L0; I=range(2,N+2)
+    rho=.3; n=2; q=2.; al=n+q/2; de=1./N**2; L0=5+int(np.ceil(np.log2(N))); m=N+1+L0; I=range(2,N+2)
     P=[];A=[];S=[];W=[]
     s0=lambda r: np.where(r<=2.**-m,4.**m,np.where(r<=1,1/(N*np.maximum(r,1e-300)**2),1./N))
     peaks={i:np.array([0,2.**-i]) for i in I}
@@ -38,13 +38,10 @@ def norm(N,om,**kw):
     M=K*np.sqrt(W[:,None]/W[None,:]*A[:,None]*A[None,:]); 
     v=np.random.default_rng(0).normal(size=len(A))+0j
     for _ in range(200): u=M@v; v=M.conj().T@u; s=np.sqrt(np.linalg.norm(v)); v/=np.linalg.norm(v)
-    # sparse operator: concentric squares of side 2^{3-i} around 0 as averages over |x|_inf<=4*2^{-i}
-    B=[]; 
-    for i in peaks:
-        ins=(np.abs(P).max(1)<=4*2.**-i); B.append(ins)
-    f=np.where(np.hypot(P[:,0],P[:,1])<1,1/W,0); g=sum((f*A*b).sum()/(64*4.**-i)*b for i,b in zip(peaks,B)); AS=np.sqrt((g**2*W*A).sum()/(f**2*W*A).sum())
-    b=[np.array([np.hypot(*(p-c))<.1*2.**-i for p in P]) for i,c in peaks.items()]
-    ch=max(((W*A)[np.abs(P).max(1)<=2*2.**-i].sum()/(16*4.**-i))*((A/W)[np.abs(P).max(1)<=2*2.**-i].sum()/(16*4.**-i)) for i in peaks)
+    # nested squares Q_i = 2^{-i}([-.8,.8]x[-.3,1.3]) that contain the core and the peak B_i (2-Carleson chain)
+    B=[(np.abs(P[:,0])<=.8*2.**-i)&(P[:,1]>=-.3*2.**-i)&(P[:,1]<=1.3*2.**-i) for i in peaks]; vol=[2.56*4.**-i for i in peaks]
+    f=np.where(np.hypot(P[:,0],P[:,1])<1,1/W,0); g=sum((f*A*b).sum()/v*b for v,b in zip(vol,B)); AS=np.sqrt((g**2*W*A).sum()/(f**2*W*A).sum())
+    ch=max((W*A)[b].sum()/v*((A/W)[b].sum()/v) for v,b in zip(vol,B))
     return s,AS,ch,len(A),nI
 R1=lambda x,y,r2: x/r2**1.5+0j                      # kernel of R_1: common zeros +-e_2
 CA=lambda x,y,r2: x**2*(x+1j*y)/r2**2.5             # cos^2(phi) e^{i phi}: common zeros +-e_2

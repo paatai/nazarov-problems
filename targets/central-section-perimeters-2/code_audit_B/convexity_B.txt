@@ -1,0 +1,9 @@
+type a, a = 0.103593776889: smallest eigenvalue of the tangential Hessian (value, polar angle, chi):
+    Gamma_a      0.12273  at 0.652 0.177
+    Gamma_a + g  0.08342  at 0.631 0.000
+    Gamma_a - g  0.08342  at 0.631 0.785
+    test with 300 random planes: perimeters from 5.701 to 16.860; max |difference| 4.20e-13 (spectral), 1.02e-10 (chords); min curvature of the sections 0.025; max |g|/Gamma 3.14e-03
+type b, a = 0.103956087717: smallest eigenvalue of the tangential Hessian (value, polar angle, chi):
+    Gamma_a      0.12321  at 0.652 0.216
+    Gamma_a + g  0.08165  at 0.631 0.000
+    test with 300 random planes: perimeters from 5.699 to 16.860; max |difference| 1.54e-12 (spectral), 4.97e-11 (chords); min curvature of the sections 0.025; max |g|/Gamma 3.29e-03

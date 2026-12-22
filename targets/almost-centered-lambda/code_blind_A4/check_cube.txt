@@ -1,0 +1,6 @@
+alpha=0.3: largest A_1F(b)/F(b) = 0.999990 (F in S_K iff <= 1)
+alpha=0.5: largest A_1F(b)/F(b) = 0.999988 (F in S_K iff <= 1)
+alpha=0.8: largest A_1F(b)/F(b) = 1.019721 (F in S_K iff <= 1)
+alpha=0.5 theta=0.6: lam=0.100 E=2.170e-02 E/lam^2=2.170 E/lam=0.217  lam=0.050 E=5.986e-03 E/lam^2=2.394 E/lam=0.120  lam=0.025 E=1.223e-03 E/lam^2=1.956 E/lam=0.049
+alpha=0.5 theta=0.9: lam=0.100 E=4.065e-02 E/lam^2=4.065 E/lam=0.406  lam=0.050 E=1.584e-02 E/lam^2=6.337 E/lam=0.317  lam=0.025 E=3.671e-03 E/lam^2=5.874 E/lam=0.147
+alpha=0.5 theta=1.0: lam=0.100 E=4.853e-02 E/lam^2=4.853 E/lam=0.485  lam=0.050 E=2.053e-02 E/lam^2=8.212 E/lam=0.411  lam=0.025 E=6.764e-03 E/lam^2=10.823 E/lam=0.271

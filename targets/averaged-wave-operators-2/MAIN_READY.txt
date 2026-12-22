@@ -1,14 +1,22 @@
 Curated by Paata Ivanisvili
-N013, averaged wave operators, second pass. Main proofs complete and re-read: 05:54 PT, 22 December 2026.
-Claims:
-1. Theorem A (item (a) of the sheet, answer NO, with an exact criterion). For a finite measure mu on the circle and U = multiplication by z on L^2(mu):
-   the averages of the past and of the future are asymptotically equal for every X with a commutator of finite rank (already rank <= 5 is enough to
-   test) if and only if mu(B(x,2r))/mu(B(x,r)) -> 1 in mu-measure as r -> 0; then this holds for every bounded X. Version for pairs of unitary operators.
-   Examples of singular continuous measures of both kinds.
-2. Theorem B (item (b) of the sheet, answer YES). There are a singular measure without atoms and X with rank(XU-UX) = r, for every r >= q with some
-   q in {3,4,5}, such that the averages of the past tend weakly to I and those of the future to 0.
+N013, averaged wave operators, second pass. Main proofs complete and re-read: 05:54 PT, 22 December 2026. Supplements: 07:00 PT.
+FINAL CLAIMS (main file with both supplements):
+1. Theorem A3 (item (a) of the sheet, in its original form with rank three; answer NO, with an exact criterion). For a finite measure mu on the
+   circle and U = multiplication by z on L^2(mu) the following are equivalent: (a) the averages of the past and of the future are asymptotically
+   equal for every bounded X; (b) the same for all X with rank(XU-UX) <= 3; (c) mu(B(x,2r))/mu(B(x,r)) -> 1 in mu-measure as r -> 0.
+   Three is optimal for singular mu (Bessonov). Version for pairs of unitary operators. Singular continuous measures of both kinds exist.
+2. Theorem B3 (item (b) of the sheet, answer YES). There is a singular measure without atoms such that for EVERY r >= 3 there is X with
+   rank(XU-UX) = r for which the averages of the past tend weakly to I and those of the future to 0. For r <= 2 impossible (Bessonov).
 3. Rank <= 2: known (Bessonov 2012); no counterexample of rank 2 exists.
-md5 constructor_A.md: cf789aa6bf67470e4f9640b16f43627b
-Supplement (06:10 PT, 22 December 2026, re-read): Theorem B for EVERY rank r >= 3 with the same explicit measure; optimal by Bessonov's theorem.
-Complete proof in supplement_B3.md (uses Sections 3, 7-10 of constructor_A.md, which is unchanged). Blind statements: blind_statements_B3.md.
-md5 supplement_B3.md: f7c6dbb23d817f5ea8924e38cbeea96d
+FILES
+constructor_A.md    main report, unchanged since 05:55 PT: Theorem A with rank <= 5, Theorem B with rank <= 5
+supplement_B3.md    Theorem B for every rank r >= 3 (uses Sections 3, 7-10 of the main file)
+supplement_A3.md    Theorem A with rank three (uses Sections 3, 4, 5.1 and Remark 6.2 of the main file; replaces Sections 5.2-6); sheet text in R9
+blind_statements_A.md, blind_hints_A.md, blind_statements_B3.md, blind_statements_A3.md, blind_hints_A3.md, code_A/
+Shortest way through the proofs of the final claims: main file 3, 4, 5.1, supplement_A3 (Theorem A3); main file 7-10, supplement_B3 (Theorem B3).
+MD5
+cf789aa6bf67470e4f9640b16f43627b  constructor_A.md
+89274656feb42beb2afad1ade1c57919  supplement_B3.md
+8f140fe843f9890cdc1c71d937b0cddd  supplement_A3.md
+7e1d07999ae1c7358dd6df7995d476b7  blind_statements_A3.md
+43b366afd8724821dbfd797421cc5109  blind_statements_B3.md

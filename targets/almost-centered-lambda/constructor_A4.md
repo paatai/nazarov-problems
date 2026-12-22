@@ -133,3 +133,12 @@ exceeds $F(x)$ by at most $C\lambda$ times the mean oscillation of $F$ on this b
 superharmonic; the concave power $F^\theta$ gains a multiple of the square of the oscillation; so $M_\lambda(F^\theta)\le(1+C\lambda^2)F^\theta$. Almost fixed points of $M_0$ in $L^{p_1}$,
 $p_0(K)<p_1<p$, are treated by a compactness argument.
 ```
+
+## Errata after the audit (22 December 2026, 06:53 PT; the text above is unchanged, md5 ea1641d0172aafbf69b53a937e2ee4a0)
+
+No mathematical correction. Wording and references:
+
+1. *Empty case.* The statements for $p>p_0(K)$ are empty if $p_0(K)=\infty$: this is so for $n\le2$, and for $n\ge3$ it is not known whether it can happen. The table and §9 are to be read with this condition.
+2. *Other exponents.* A gain for *every* $p<p_0(K)$ is not contained in the definition of $p_0(K)$; it follows from Jensen's inequality, applied to powers of $f$ (`blind_reconstruction_A4.md`, Section 5, Step 0; also in N023). That there is no gain at $p=p_0(K)$ is part of the theorem of N023.
+3. *§8, remark 4* uses $(1+|x|^2)^{-\beta/2}\in\mathcal S_K$. This function is $|x|^{-\beta}$ convolved with a positive multiple of $(1+|x|^2)^{-(2n-\beta)/2}$, and $\mathcal S_K$ is closed under such convolutions.
+4. *§12:* the item on the sheet is (xvi); (xii) was taken.

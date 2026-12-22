@@ -1,0 +1,12 @@
+torus_modes_check.py 384 1800 5
+L=384 samples=1800 nu(0)=0.00614
+  z=0.15: nu''/2 estimate 0.00181(0.00015)
+  z=0.20: nu''/2 estimate 0.00173(0.00009)
+  z=0.30: nu''/2 estimate 0.00154(0.00005)
+  z=0.45: nu''/2 estimate 0.00123(0.00003)
+  z=0.70: nu''/2 estimate 0.00064(0.00002)
+  z=1.00: nu''/2 estimate -0.00004(0.00001)
+  regression slope on int F_k^2, shell |n|=1, wave length 384: phi/2 = 0.00134(0.00012)
+  regression slope on int F_k^2, shell |n|=sqrt2, wave length 272: phi/2 = 0.00129(0.00023)
+  regression slope on int F_k^2, shell |n|=2, wave length 192: phi/2 = 0.00107(0.00038)
+  regression slope on int F_k^2, shell |n|=sqrt5, wave length 172: phi/2 = 0.00091(0.00032)

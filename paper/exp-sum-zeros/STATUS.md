@@ -1,3 +1,8 @@
+## Version 1.4 (06:48 PT, 22 December 2026): a quotation corrected; the paper stays FINAL
+
+Voorhoeve's result on small discs, quoted from the survey of van der Poorten, is on p. 28 (not p. 29) and is stated there for n >= 4 and radius at most 1/(8 Delta) (not n > 4). The page was read in the digital copy of the journal (image of the original page). Changed: abstract, Section 1.2 (item "The case l = 1"), last sentence of the dated note, version line. No theorem, proof or number of this paper changed. The constant 2/pi in the bound of Khovanskii and Yakovenko, (1.10c), was compared with the original (p. 108) and is correct in Section 1.2; no change. The corrections were found in the paper audits of `paper/exponential-polynomial-zeros` and in the record of N125. Exact text: `REVISIONS.md`, section "Version 1.4".
+15 pages. `main.tex` md5 `51ba7844b347ba16a990111970821ccf`, `main.pdf` md5 `2a2593ffb04cbf0512bb64029f192f34`.
+
 ## Version 1.3 (05:51 PT, 22 December 2026): dated note that Problem 1 is solved; the paper stays FINAL
 
 Problem 1 has a positive answer: at most (n-1) + C r zeros in every disc of radius r, for all n and r (`paper/exponential-polynomial-zeros`; target `exponential-sum-zeros-2`, hostile audit VALID; the new paper is draft 1). A dated paragraph after the abstract says so and lists what is superseded: Theorem D (up to the values of the constants), the statements that Problem 1 is open, and the open questions of Section 8 ((8.2) and Question 8.2, both answered positively). Theorems A, B, C and E are not superseded. One reference added, version line changed. No theorem, proof or number changed.
@@ -105,7 +110,7 @@ the outputs. Rerun again after the revision, unchanged: exit code 0, outputs byt
 ## Status
 **FINAL** (passed two independent paper audits; both round-3 confirmations PASS on main.tex md5 a7c76bdf…, main.pdf md5 b6c307ec…; `REVISIONS.md` rounds 1–3).
 Credit correction of 2026-12-20 (no mathematical change, not re-audited): Theorem D credited to Tijdeman's Theorem 1, (2.2); Voorhoeve's 1/8 for n > 4
-(as reported by van der Poorten) added; acknowledgment replaced by the Grok Build sentence. Now main.tex md5 dda2da7f…, main.pdf md5 74a3245b…; see `REVISIONS.md`.
+(as reported by van der Poorten) added; acknowledgment replaced by the standard sentence. Now main.tex md5 dda2da7f…, main.pdf md5 74a3245b…; see `REVISIONS.md`.
 
 ## Audits
 - 2026-12-06 20:03 PT: paper audit 1 (bc-f1c6cf9a…) and paper audit 2 (bc-6f60e92c…) launched. Blind checks of the statements beyond the verified list:

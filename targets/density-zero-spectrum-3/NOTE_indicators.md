@@ -9,7 +9,8 @@ Curated by Paata Ivanisvili
 
 `constructor_A2_v2.md`, Theorem 1: if the pieces have bounded bandwidth (Σ‖B_N‖²_{H¹} < ∞) and the
 frequencies can be chosen freely after all other data (and as sparse as we like), then the limit in L²
-is not an indicator function, unless it is 0. Both features are the essence of the tree.
+is not an indicator function for all large frequencies, unless it is 0. (A single function is not
+restricted: every 1_S is of this form for special frequencies; see the errata of the file.) Both features are the essence of the tree.
 (The function of the tree itself is not an indicator function for a trivial reason: it is a uniformly
 convergent sum of continuous functions.)
 
@@ -28,9 +29,10 @@ doubles in every step.
 (α(x)+α(y) = α(x′)+α(y′) for x+y = x′+y′, α(0) = 0) and ∫_Q|x−α(x)||1̂_S|²dx < ∞, then α(x) = x a.e.
 Corollary 3 there: no indicator function if Λ+Λ is 4W-separated and spec 1_S ⊂ Λ+[−W,W].
 
-So the frequencies of an indicator function with components of bounded length must have
-near-coincidences λ+λ′ ≈ λ″ with unbounded offsets b = λ+λ′−λ″, and no additive correction of finite
-energy removes them.
+By Corollary 3, for every V > 0 and every Λ_0 with spec 1_S ⊂ Λ_0+[−V,V] there are two distinct elements
+of Λ_0+Λ_0 at distance at most 4V. By Theorem 2, for every α ≠ id as above the deviation x−α(x) has infinite
+energy; in particular it is unbounded. (Corrected after `audit_hostile_A2.md`, F4: the offsets of the
+single relations are bounded.)
 
 ## 3. Attempts at a construction [heuristic]
 

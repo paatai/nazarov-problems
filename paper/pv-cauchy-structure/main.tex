@@ -45,7 +45,7 @@
 \keywords{Cauchy transform, principal value, maximal Cauchy transform, rectifiability, linear density, $T1$ theorem, Menger curvature, critical measure}
 
 \begin{abstract}
-Let $\nu$ be a finite complex Borel measure in the plane whose Cauchy transform, understood in the principal value sense, vanishes $|\nu|$-almost everywhere. We prove that $\nu$ is the sum of countably many point masses and of a measure that is absolutely continuous with respect to arc length on countably many rectifiable curves. This was known for positive measures and for complex measures of finite upper linear density. The new step is the following: at $|\nu|$-almost every point at which the maximal Cauchy transform of a complex measure $\nu$ is finite, $\nu$ has an atom or finite upper linear density. For positive measures this is a theorem of Tolsa, for which we obtain a different proof. As a consequence, Tolsa's structure theorem for measures with finite maximal Cauchy transform holds for complex measures. We also show that a measure $\nu$ without atoms has vanishing principal values if and only if it is absolutely continuous with respect to length on a countably rectifiable set and the square of its Cauchy transform has an approximate limit at almost every point of this set. Finally, a Borel set carries a non-zero measure of this kind without atoms if and only if it is not purely unrectifiable. The examples are explicit: if $E$ is a bounded set of positive length on a line or on a Lipschitz graph with small constant, then $2\sinh\bigl(\frac12\int_E\frac{dw}{z-w}\bigr)$ is the Cauchy transform of such a measure. For $E\subset\R$ these measures are positive, and some of them are not critical, in the sense of Mart\'inez-Finkelshtein and Rakhmanov, with respect to any compact polar set. The proof of the density statement combines the $T1$ theorem of Nazarov, Treil and Volberg with the non-negativity of a symmetrized truncated kernel.
+Let $\nu$ be a finite complex Borel measure in the plane whose Cauchy transform, understood in the principal value sense, vanishes $|\nu|$-almost everywhere. We prove that $\nu$ is the sum of countably many point masses and of a measure that is absolutely continuous with respect to arc length on countably many rectifiable curves. For positive measures and for complex measures of finite upper linear density this was proved in an earlier paper. The new step is the following: at $|\nu|$-almost every point at which the maximal Cauchy transform of a complex measure $\nu$ is finite, $\nu$ has an atom or finite upper linear density. For positive measures this is a theorem of Tolsa, for which we obtain a different proof. As a consequence, Tolsa's structure theorem for measures with finite maximal Cauchy transform holds for complex measures. We also show that a measure $\nu$ without atoms has vanishing principal values if and only if it is absolutely continuous with respect to length on a countably rectifiable set and the square of its Cauchy transform has an approximate limit at almost every point of this set. Finally, a Borel set carries a non-zero measure of this kind without atoms if and only if it is not purely unrectifiable. The examples are explicit: if $E$ is a bounded set of positive length on a line or on a Lipschitz graph with small constant, then $2\sinh\bigl(\frac12\int_E\frac{dw}{z-w}\bigr)$ is the Cauchy transform of such a measure. For $E\subset\R$ these measures are positive, and some of them are not critical, in the sense of Mart\'inez-Finkelshtein and Rakhmanov, with respect to any compact polar set. The proof of the density statement combines the $T1$ theorem of Nazarov, Treil and Volberg with the non-negativity of a symmetrized truncated kernel.
 \end{abstract}
 
 \maketitle
@@ -90,11 +90,11 @@ It contains all points at which $C_*\nu$ is finite, in particular all points at 
 Let $\nu$ be a finite complex Borel measure on $\C$.
 \begin{enumerate}
 \item[(a)] For $|\nu|$-almost every $z\in X(\nu)$ either $\nu(\{z\})\ne0$ or $\limsup_{r\to0}|\nu|(B(z,r))/r<\infty$.
-\item[(b)] The restriction of $|\nu|$ to $X(\nu)$ is a sum $\sum_ja_j\delta_{z_j}+\sum_ig_i\,\cH|_{\Gamma_i}+\mu_0$ with $a_j>0$, rectifiable curves $\Gamma_i$, functions $0\le g_i\in L^1(\cH|_{\Gamma_i})$, and a positive measure $\mu_0$ such that $|\nu|(B(z,r))/r\to0$ as $r\to0$ for $\mu_0$-almost every $z$.
+\item[(b)] The restriction of $|\nu|$ to $X(\nu)$ is a sum $\sum_ja_j\delta_{z_j}+\sum_ig_i\,\cH|_{\Gamma_i}+\mu^\circ$ with $a_j>0$, rectifiable curves $\Gamma_i$, functions $0\le g_i\in L^1(\cH|_{\Gamma_i})$, and a positive measure $\mu^\circ$ such that $|\nu|(B(z,r))/r\to0$ as $r\to0$ for $\mu^\circ$-almost every $z$.
 \end{enumerate}
 \end{theorem}
 
-For positive measures Theorem~\ref{thm:structure} is due to Tolsa \cite[Theorems~1.1 and~1.3]{To2}. The part $\mu_0$ can be different from zero, as the area measure on a disc shows; it is zero in Theorem~\ref{thm:main}, by \cite{CPV}.
+For positive measures Theorem~\ref{thm:structure} is due to Tolsa: he assumes $C_*\nu(z)<\infty$ in \cite[Theorem~1.1]{To2} and $C_r\nu(z)=o(|\nu|(B(z,r))/r)$ in \cite[Theorem~1.3]{To2}. The part $\mu^\circ$ can be different from zero, as the area measure on a disc shows; it is zero in Theorem~\ref{thm:main}, by \cite{CPV}.
 
 A measurable function $u$ has the \emph{approximate limit} $q\in\C$ at $x$ if $A(\{z\in B(x,r):|u(z)-q|>\eta\})=o(r^2)$ as $r\to0$, for every $\eta>0$. We write $\cC\nu(z)=\int(z-w)^{-1}d\nu(w)$ for the Cauchy transform as a function defined $A$-almost everywhere.
 
@@ -106,12 +106,12 @@ Given Corollary~\ref{cor:main}(a), this is a reformulation: it says that $\cC\nu
 
 \begin{theorem}\label{thm:sets}
 \begin{enumerate}
-\item[(a)] Let $E\subset\R$ be a bounded Borel set of positive length, and let $h(x)=\mathrm{p.v.}\!\int_E\frac{dt}{x-t}$. Then
+\item[(a)] Let $E\subset\R$ be a bounded Borel set of positive length, and let $h(x)=\mathrm{p.v.}\!\int_E\frac{dt}{x-t}$, which exists for almost every $x\in\R$. Then
 \[
 d\nu_E(x)=\frac2\pi\cosh\Bigl(\frac{h(x)}2\Bigr)\one_E(x)\,dx
 \]
 is a positive solution without atoms, $\nu_E(\R)=|E|$, and $\cC\nu_E(z)=2\sinh\bigl(\frac12\int_E\frac{dt}{z-t}\bigr)$ for $z\in\C\setminus\R$.
-\item[(b)] There is an absolute constant $\kappa_0>0$ such that the following holds. Let $\Gamma=\{t+i\gamma(t):t\in\R\}$ with a Lipschitz function $\gamma$, $|\gamma'|\le\kappa_0$. Let $E\subset\Gamma$ be a bounded Borel set with $\cH(E)>0$, let $b(z)=\int_E\frac{dw}{z-w}$, with $\Gamma$ oriented by increasing $t$, and let $b_{pv}$ be the principal value of this integral on $\Gamma$. Then
+\item[(b)] There is an absolute constant $\kappa_0>0$ such that the following holds. Let $\Gamma=\{t+i\gamma(t):t\in\R\}$ with a Lipschitz function $\gamma$, $|\gamma'|\le\kappa_0$. Let $E\subset\Gamma$ be a bounded Borel set with $\cH(E)>0$, let $b(z)=\int_E\frac{dw}{z-w}$, with $\Gamma$ oriented by increasing $t$, and let $b_{pv}$ be the principal value of this integral, which exists $\cH$-almost everywhere on $\Gamma$. Then
 \[
 d\nu_E(w)=\frac2\pi\cosh\Bigl(\frac{b_{pv}(w)}2\Bigr)\one_E(w)\,dw
 \]
@@ -120,33 +120,33 @@ is a finite complex measure, it is a non-zero solution without atoms, and $\cC\n
 \end{enumerate}
 \end{theorem}
 
-For $E=[-1,1]$ the measure in (a) is twice the arcsine measure. Part (c) says that the purely unrectifiable sets are exactly the sets of uniqueness for the equation $C(\nu)=0$ $|\nu|$-almost everywhere among measures without atoms. For positive solutions the situation is different: a circular arc carries non-zero complex solutions but no positive one (Remark~\ref{rem:convex}).
+For $E=[-1,1]$ the measure in (a) is twice the arcsine measure. Part (c) says that the purely unrectifiable sets are exactly the sets of uniqueness for the equation $C(\nu)=0$ $|\nu|$-almost everywhere among measures without atoms. For positive solutions the situation is different: a circular arc carries non-zero complex solutions without atoms, but no positive ones (Remark~\ref{rem:convex}).
 
-Let $\mu$ be a positive measure with compact support and finite logarithmic energy, and let $P$ be a compact polar set. For $h\in C^1(\C)$ with $h|_P=0$ let $\mu^t$ be the image of $\mu$ under $z\mapsto z+th(z)$. The measure $\mu$ is \emph{$P$-critical} if the derivative of the energy $\iint\log\frac1{|z-w|}\,d\mu^t(z)\,d\mu^t(w)$ at $t=0$ vanishes for all such $h$. Mart\'inez-Finkelshtein and Rakhmanov asked whether every positive solution of finite energy is critical with respect to a polar set (\cite[Conjecture~5.13]{MFR}, \cite[Problem~5.1]{VA}; in \cite{VA} the polar sets are compact).
+Let $\mu$ be a positive measure with compact support and finite logarithmic energy, and let $P$ be a compact polar set. For $h\in C^1(\C)$ with $h|_P=0$ let $\mu^t$ be the image of $\mu$ under $z\mapsto z+th(z)$. The measure $\mu$ is \emph{$P$-critical} if the derivative of the energy $\iint\log\frac1{|z-w|}\,d\mu^t(z)\,d\mu^t(w)$ at $t=0$ vanishes for all such $h$. Mart\'inez-Finkelshtein and Rakhmanov conjectured that every positive solution of finite energy is critical with respect to a polar set \cite[Conjecture~5.13]{MFR}. In \cite[Problem~5.1]{VA} they ask this for compact polar sets.
 
 \begin{corollary}\label{cor:critical}
-Let $E\subset\R$ be a compact set of positive length without interior points. The measure $\nu_E$ of Theorem~\ref{thm:sets}\textup{(a)} is a positive solution with compact support and finite logarithmic energy, and it is not $P$-critical for any compact polar set $P$.
+Let $E\subset\R$ be a compact set of positive length that contains no interval. The measure $\nu_E$ of Theorem~\ref{thm:sets}\textup{(a)} is a positive solution with compact support and finite logarithmic energy, and it is not $P$-critical for any compact polar set $P$.
 \end{corollary}
 
 An unrefereed preprint \cite{Ko} announced a positive solution with this property before; its support is an interval, and the construction is different.
 
 \subsection{Earlier work}
-\emph{Positive measures.} Mattila \cite{Ma1} proved that a positive measure $\mu$ is carried by countably many rectifiable curves if $C(\mu)$ exists and $\liminf_{r\to0}\mu(B(z,r))/r>0$ $\mu$-almost everywhere. Tolsa \cite{To1,To2} removed the density assumption. His theorem \cite[Theorem~1.1]{To2} is Theorem~\ref{thm:structure} for positive measures and for the set of points at which $C_*\mu<\infty$; it says moreover that $\mu_0$ is a countable sum of measures of finite Menger curvature (see Remark~\ref{rem:curvature}). In \cite[Theorem~1.3]{To2} the condition $C_*\mu<\infty$ is replaced by $C_r\mu(z)=o(\mu(B(z,r))/r)$.
+\emph{Positive measures.} Mattila \cite{Ma1} proved that a positive measure $\mu$ is carried by countably many rectifiable curves if $C(\mu)$ exists and $\liminf_{r\to0}\mu(B(z,r))/r>0$ $\mu$-almost everywhere. Tolsa \cite{To1,To2} removed the density assumption. His theorem \cite[Theorem~1.1]{To2} is Theorem~\ref{thm:structure} for positive measures and for the set of points at which $C_*\mu<\infty$; it says moreover that $\mu^\circ$ is a countable sum of measures of finite Menger curvature (see Remark~\ref{rem:curvature}). In \cite[Theorem~1.3]{To2} the condition $C_*\mu<\infty$ is replaced by $C_r\mu(z)=o(\mu(B(z,r))/r)$.
 
-\emph{Complex measures.} Two parts of Theorem~\ref{thm:structure} were known. First, let $\nu$ be a complex measure on $\R$ with singular part $\nu_s$. By a theorem of Jones and Poltoratski \cite[Theorem~1.1]{JP}, the restriction of $\nu_s$ to a Borel set $\Sigma$ is discrete if the conjugate Poisson integral of $\nu$ is $o(P_\nu)$ on the vertical line over $\nu_s$-almost every point of $\Sigma$, $P_\nu$ being the Poisson integral. Over a point with $C_*\nu<\infty$ the conjugate Poisson integral is bounded, since it is a mean of the numbers $C_r\nu$, while $|P_\nu|\to\infty$ over $\nu_s$-almost every point. So for measures on a line Theorem~\ref{thm:structure}(a) follows from \cite{JP} on the set $\{C_*\nu<\infty\}$. Second, if $C_*\nu<\infty$ and the upper linear density is finite $|\nu|$-almost everywhere, then a theorem of Nazarov, Treil and Volberg \cite[Theorems~2 and~3]{NTV2}, applied near a Lebesgue point of $d\nu/d|\nu|$, bounds the Cauchy operator on $L^2$ of a set of positive $|\nu|$-measure; with the formula of Melnikov and Verdera \cite{MV} and L\'eger's theorem \cite{Le} one obtains the rectifiability of the part of positive density. What is new in Theorem~\ref{thm:structure} concerns the points of infinite density of complex measures that are not carried by a line.
+\emph{Complex measures.} Two parts of Theorem~\ref{thm:structure} were known. First, let $\nu$ be a complex measure on $\R$ with singular part $\nu_s$. By a theorem of Jones and Poltoratski \cite[Theorem~1.1]{JP}, the restriction of $\nu_s$ to a Borel set $\Sigma$ is discrete if the conjugate Poisson integral of $\nu$ is $o(P_\nu)$ on the vertical line over $\nu_s$-almost every point of $\Sigma$, $P_\nu$ being the Poisson integral. Over a point with $C_*\nu<\infty$ the conjugate Poisson integral is bounded, since it is a mean of the numbers $C_r\nu$, while $|P_\nu|\to\infty$ over $\nu_s$-almost every point. So for measures on a line Theorem~\ref{thm:structure}(a) follows from \cite{JP} on the set $\{C_*\nu<\infty\}$; in particular, a solution without atoms on a line is absolutely continuous with respect to length, see also the remark at the end of \cite{MPV}. There is a similar theorem on the restriction of a positive measure in the plane to a $C^1$ curve \cite[Theorem~1.4]{JP}, and according to \cite[Section~4.1]{JP} the positivity is not crucial. Second, if $C_*\nu<\infty$ and the upper linear density is finite $|\nu|$-almost everywhere, then a theorem of Nazarov, Treil and Volberg \cite[Theorems~2 and~3]{NTV2}, applied near a Lebesgue point of $d\nu/d|\nu|$, bounds the Cauchy operator on $L^2$ of a set of positive $|\nu|$-measure; with the formula of Melnikov and Verdera \cite{MV} and L\'eger's theorem \cite{Le} one obtains the rectifiability of the part of positive density. What is new in Theorem~\ref{thm:structure} concerns the points of infinite density of complex measures that are not carried by countably many $C^1$ curves.
 
-\emph{The solutions on the line.} Functions of the form $\exp(\frac12\int_E\frac{dt}{t-z})$ are the standard reflectionless Herglotz functions of spectral theory; see for instance \cite{PR}. Theorem~\ref{thm:sets}(a) is an elementary consequence. In \cite[Theorem~5.4]{MPV} positive solutions on $E\subset\R$ are obtained from the harmonic measure of $\C\setminus E$ if this measure is absolutely continuous.
+\emph{The solutions on the line.} Functions of the form $\exp(\frac12\int_E\frac{dt}{t-z})$ are the standard reflectionless Herglotz functions of spectral theory; see for instance \cite{PR}. Theorem~\ref{thm:sets}(a) is an elementary consequence. In \cite[Theorem~5.4]{MPV} positive solutions on $E\subset\R$ are obtained from the harmonic measure of $\C\setminus E$ if this measure is absolutely continuous. Without this hypothesis the principal value of the harmonic measure vanishes almost everywhere on $E$ with respect to length \cite[Theorem~1.1]{NVY}. This weaker condition is common in spectral theory. Positive measures that satisfy it can have a singular continuous part \cite[Theorem~1.1]{Li}; by Theorem~\ref{thm:main}, solutions cannot.
 
 As far as we know, Theorem~\ref{thm:structure}(a) in the generality stated, Theorem~\ref{thm:main} and Theorem~\ref{thm:sets}(b), (c) are new.
 
 \subsection{The idea of the proof of Theorem~\ref{thm:structure}(a)}
-Suppose that the statement is false. We blow up at a point at which the density is infinite and $f=d\nu/d|\nu|$ is approximately continuous, and normalize. So we may assume that $\mu=|\nu|$ has mass and density of order $1$ in the unit disc, that $f$ is close to $1$ in the mean, and that $|C_r\nu|\le\eps$ for all $r$ on a set $F$ of almost full measure whose points are not atoms and have infinite density. For a large constant $\Lambda$ let $\ell(y)$ be the largest radius at which the density at $y\in F$ is $\Lambda$. We truncate the Cauchy kernel at $\Phi(x)$, where $\Phi$ is a function with small Lipschitz constant $\delta$ and is comparable with $\ell$ at most points. The truncated operator $T$ has three properties.
+Suppose that the statement is false. We blow up at a point at which the density is infinite and $f=d\nu/d|\nu|$ is approximately continuous, and normalize. So we may assume that $\mu=|\nu|$ has mass and density of order $1$ in the unit disc, that $f$ is close to $1$ in the mean, and that $|C_r\nu(x)|\le\eps(1+\mu(B(x,r))/r)$ for $r\le20$ and all $x$ in a set $F$ of almost full measure whose points are not atoms and have infinite density. For a large constant $\Lambda$ let $\ell(y)$ be the largest radius at which the density at $y\in F$ is $\Lambda$. We truncate the Cauchy kernel at $\Phi(x)$, where $\Phi$ is a function with small Lipschitz constant $\delta$ and is comparable with $\ell$ at most points. The truncated operator $T$ has three properties.
 
 (1) On $F$ we have $|T\nu|\le C(1+\delta\Lambda)$, because $T\nu$ is a mean of the truncations $C_r\nu$, up to a bounded term from the localization to the unit disc and an error caused by the variation of $\Phi$.
 
 (2) $T$ is bounded on $L^2(\mu)$ with a norm that does not depend on the number of scales between $\ell$ and $1$. This follows from the $T1$ theorem for non-doubling measures \cite{NTV1} by an absorption argument: $T1=T(f)+T(1-f)$, the first term is bounded, and $1-f$ is small in the mean on all discs centred at $F$. So $T\mu$ is close to $T\nu$ in $L^2(\mu)$, and $\int|T\mu|^2d\mu\le C(1+\delta^2\Lambda^2)$ plus terms that tend to $0$ with $\eps$.
 
-(3) The symmetrization of the truncated kernel is non-negative, like the square of the Menger curvature in Melnikov's identity. Each disc $B(y,\ell(y))$ contributes at least $cA^2$ per unit of mass to $\int|T\mu|^2d\mu$, because near $y$ the measure is close to a multiple of length on a line. This last fact is proved by compactness: the possible limits are symmetric measures of linear growth, and isolated clusters of mass are excluded because $F$ contains no atoms.
+(3) The symmetrization of the truncated kernel is non-negative, like the square of the Menger curvature in Melnikov's identity. Each disc $B(y,\ell(y))$ contributes at least $c\Lambda^2$ per unit of mass to $\int|T\mu|^2d\mu$, because near $y$ the measure is close to a multiple of length on a line. This last fact is proved by compactness: the possible limits are symmetric measures of linear growth, and isolated clusters of mass are excluded because $F$ contains no atoms.
 
 If $\delta$ is small, then $\Lambda$ large and then $\eps$ small, (1)--(3) contradict each other. For positive $\nu$ step (2) is not needed. Truncations at a variable scale occur in the work of Nazarov, Treil and Volberg (suppressed kernels); see \cite{NTV2} and \cite{Vo}.
 
@@ -183,7 +183,7 @@ Let $\sigma$ be a finite positive measure on $\C$ with $\sigma(B(x,r))\le r$ for
 Then the operator $h\mapsto\int K(\cdot,y)h(y)\,d\sigma(y)$ has norm at most $C(C_0,\lambda)B$ on $L^2(\sigma)$.
 \end{quoted}
 
-In \cite{NTV1} the bound is an unspecified function of $B$. The linear dependence follows if one applies the theorem to $K/B$.
+In \cite{NTV1} the bound is an unspecified function of $B$. The linear dependence follows if one applies the theorem to $K/B$. It is enough to consider discs centred at points of $\supp\sigma$: if $\sigma(B(z_0,r))>0$, there is a point $z\in B(z_0,r)\cap\supp\sigma$, and $B(z_0,r)\subset B(z,2r)$, $B(z,2\lambda r)\subset B(z_0,(2\lambda+1)r)$.
 
 \begin{quoted}[David, L\'eger {\cite{Le}}]\label{thm:leger}
 Let $G\subset\C$ be a Borel set with $0<\cH(G)<\infty$ such that the integral of $c_M(x,y,z)^2$ over $G^3$ with respect to $\cH\times\cH\times\cH$ is finite. Then $\cH$-almost all of $G$ is contained in a countable union of rectifiable curves.
@@ -337,7 +337,7 @@ Let $\sigma\ne0$ be a positive Radon measure on $\C$ with $\sigma(B(0,r))\le C_\
 Then $\supp\sigma$ is a point, or $\supp\sigma=\{p+jv:j\in\Z\}$ with some $v\ne0$, or $\sigma=c\,\cH|_L$ with a line $L$ and $c>0$. If $\sigma$ is finite, then $\supp\sigma$ is a point.
 \end{lemma}
 
-Measures with this symmetry were studied by Mattila \cite{Ma1} in connection with principal values. We give a short proof of the lemma; it follows the moment method of Preiss.
+Measures with this symmetry were studied by Mattila \cite{Ma1} in connection with principal values. We give a short proof of the lemma; it follows the moment method of Preiss \cite{Pr}.
 
 \begin{proof}
 We may assume that $0\in\supp\sigma$. By dominated convergence \eqref{eq:sym} holds for $\psi(t)=e^{-st^2}$, $s>0$. Let $\langle\cdot,\cdot\rangle$ be the real scalar product, $I(s)=\int e^{-s|w'|^2}d\sigma(w')$, and let $Q(s)$ be the symmetric non-negative $2\times2$ matrix with
@@ -419,7 +419,7 @@ On the other hand $\tau$ satisfies \eqref{eq:sym} at every $u\in\supp\tau$. Inde
 \[
 \Bigl|\int\frac{\psi_2(|u_j-u'|)}{u_j-u'}\,d\tau_j(u')\Bigr|\le\frac{r_j}{m_j}\Bigl[\|\psi_2'\|_1\max_{a\le t\le b}\Bigl|\int_{|x_j-w'|>tr_j}\frac{f_j^*\,d\sigma_j}{x_j-w'}\Bigr|+\frac{\|\psi_2\|_\infty}{ar_j}\int_D|f_j^*-1|\,d\sigma_j\Bigr].
 \]
-By \eqref{eq:N2s} the maximum is at most $\eps_j(1+m_j/(ar_j))$. So the right side tends to $0$, and \eqref{eq:sym} for $\tau$ follows. Let $u$ be a point of $\supp\tau$ with $|u|$ maximal. Then $\langle u-u',u\rangle\ge0$ for $u'\in\supp\tau$, with equality only for $u'=u$. By \eqref{eq:sym}, $\int\psi(|u-u'|)\langle u-u',u\rangle\,d\tau(u')=0$ for all $\psi\ge0$. So $\supp\tau=\{u\}$, a contradiction.
+By \eqref{eq:N2s} the maximum is at most $\eps_j(1+m_j/(ar_j))$. So the right side tends to $0$, and \eqref{eq:sym} for $\tau$ follows. As $\tau$ is finite, $\supp\tau$ is a point by Lemma~\ref{lem:symmetric}. This is a contradiction.
 
 \emph{Step 3.} By Lemma~\ref{lem:symmetric} and Step 2, $\sigma=c\,\cH|_L$ with a line $L$. By \eqref{eq:sym} at $w=0$, the foot of the perpendicular from $0$ to $L$ is $0$. So $0\in L$. As $1\le\sigma(B(0,1))\le1$, $c=\frac12$. The functions $\varphi$ in \eqref{eq:flat} form a compact subset of $C(B(0,K))$, so $\int\varphi\,d\sigma_j\to\frac12\int_L\varphi\,d\cH$ uniformly for them. This contradicts the choice of the configurations.
 \end{proof}
@@ -574,7 +574,7 @@ and by \eqref{eq:densities} the measures $\mu$ and $\cH$ have the same null sets
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main} and Corollary~\ref{cor:main}]
-If $C(\nu)(x)$ exists, then $C_*\nu(x)<\infty$. So Theorem~\ref{thm:structure}(b) describes $\mu$. By Theorem~\ref{thm:zero}, applied to each of the countably many values of $C(\nu)$, the set of the points $x$ with $\Theta(x,r)\to0$ has $\mu$-measure zero. So $\mu_0=0$. The representation of $\nu=f\mu$ follows. Part (a) of the corollary is a special case. If $\nu$ is carried by a purely unrectifiable set $E$, then $\cH(E\cap\Gamma_i)=0$ for all $i$, so the parts $g_i\cH|_{\Gamma_i}$ vanish. This is part (b).
+If $C(\nu)(x)$ exists, then $C_*\nu(x)<\infty$. So Theorem~\ref{thm:structure}(b) describes $\mu$. By Theorem~\ref{thm:zero}, applied to each of the countably many values of $C(\nu)$, the set of the points $x$ with $\Theta(x,r)\to0$ has $\mu$-measure zero. So $\mu^\circ=0$. The representation of $\nu=f\mu$ follows. Part (a) of the corollary is a special case. If $\nu$ is carried by a purely unrectifiable set $E$, then $\cH(E\cap\Gamma_i)=0$ for all $i$, so the parts $g_i\cH|_{\Gamma_i}$ vanish. This is part (b).
 \end{proof}
 
 \section{The square of the Cauchy transform: proof of Theorem~\ref{thm:criterion}}\label{s:criterion}
@@ -664,13 +664,13 @@ Let $\mu$ be a positive measure with compact support and finite logarithmic ener
 \end{equation}
 Indeed, $\dbar_\zeta\bigl[(\zeta-z)^{-1}(\zeta-w)^{-1}\bigr]=\pi(\delta_z-\delta_w)/(z-w)$ for $z\ne w$, and Fubini's theorem applies since $\int_{B(0,R)}|\zeta-z|^{-1}|\zeta-w|^{-1}dA(\zeta)\le C_R(1+\log^+|z-w|^{-1})$. In particular $(\cC\mu)^2$ is locally integrable.
 
-Now let $\mu=\nu_E$ with $E$ as in the corollary, and $\Psi=\cC\nu_E=2\sinh(b/2)$. The density of $\nu_E$ belongs to $L^p(\R)$ for $1<p<2$, so the energy is finite, and $\nu_E$ is a solution by Theorem~\ref{thm:sets}(a). Suppose that $\nu_E$ is $P$-critical for a compact polar set $P$. For $h\in C_c^\infty(\C\setminus P)$ we use $h$ and $ih$ in \eqref{eq:stress} and get $\dbar(\Psi^2)=0$ in $\C\setminus P$. So $\Psi^2$ agrees almost everywhere with a holomorphic function $Q$ on $\C\setminus P$, and $Q\not\equiv0$. As $P$ is polar, $P\cap\R$ has length zero. Hence there is a point $x_0\in E\setminus P$ with $Q(x_0)\ne0$ such that every interval around $x_0$ meets $E$ in a set of positive length. Let $D$ be an open disc around $x_0$ that does not meet $P$ and on which $Q$ has no zeros, and let $q$ be a holomorphic function on $D$ with $q^2=Q$. The set $E\cap D$ is a relatively closed subset without interior points of a diameter of $D$. So $D\setminus E$ is connected, and $\Psi=q$ on $D\setminus E$ or $\Psi=-q$ on $D\setminus E$. Then $\Psi(x+i0)=\Psi(x-i0)$ for $x\in E\cap D$. But for almost every $x\in E$ the difference is $-4i\cosh(h(x)/2)\ne0$. This is a contradiction.
+Now let $\mu=\nu_E$ with $E$ as in the corollary, and $\Psi=\cC\nu_E=2\sinh(b/2)$. The density of $\nu_E$ belongs to $L^p(\R)$ for $1<p<2$, so the energy is finite, and $\nu_E$ is a solution by Theorem~\ref{thm:sets}(a). Suppose that $\nu_E$ is $P$-critical for a compact polar set $P$. For $h\in C_c^\infty(\C\setminus P)$ we use $h$ and $ih$ in \eqref{eq:stress} and get $\dbar(\Psi^2)=0$ in $\C\setminus P$. So $\Psi^2$ agrees almost everywhere with a holomorphic function $Q$ on $\C\setminus P$, and $Q\not\equiv0$. As $P$ is polar, $P\cap\R$ has length zero. Hence there is a point $x_0\in E\setminus P$ with $Q(x_0)\ne0$ such that every interval around $x_0$ meets $E$ in a set of positive length. Let $D$ be an open disc around $x_0$ that does not meet $P$ and on which $Q$ has no zeros, and let $q$ be a holomorphic function on $D$ with $q^2=Q$. The set $E\cap D$ is a relatively closed subset of a diameter of $D$ and contains no interval. So $D\setminus E$ is connected, and $\Psi=q$ on $D\setminus E$ or $\Psi=-q$ on $D\setminus E$. Then $\Psi(x+i0)=\Psi(x-i0)$ for $x\in E\cap D$. But for almost every $x\in E$ the difference is $-2\pi i$ times the density of $\nu_E$ at $x$, which is not $0$. This is a contradiction.
 \end{proof}
 
 \section{Remarks and open questions}\label{s:remarks}
 
 \begin{remark}[Finite curvature]\label{rem:curvature}
-In Theorem~\ref{thm:structure}(b), $\mu_0$ is a countable sum of measures of finite curvature, as in \cite[Theorem~1.1]{To2}. Here $\sigma$ has finite curvature if $\iiint c_M(x,y,z)^2\,d\sigma\,d\sigma\,d\sigma<\infty$. By exhaustion it is enough to show that every compact set $K$ with $\mu(K)>0$ on which $C_*\nu\le M$ and $\sup_{r>0}\Theta(\cdot,r)\le M$ contains a compact set $F$ with $\mu(F)>0$ such that $\mu|_F$ has finite curvature. For $\mu$-almost every $x_0\in K$ there are arbitrarily small $r_0$ with $\mu(B(x_0,20r_0))\le20^3\mu(B(x_0,r_0))$, since $\mu(B(x_0,r))=O(r^3)$ only on a $\mu$-null set. Let $x_0$ be such a point at which the means considered in the proof of Proposition~\ref{prop:rect} tend to $0$. Define $\mu',\nu'$ and $\mu_0$ as there, and let $m=\mu'(B(0,1))$. Then $\int_{B(0,20)}(\one_{\C\setminus K'}+|f'-1|)d\mu'=o(m)$. By the maximal theorem there is a compact set $F\subset K'\cap B(0,3)$ that satisfies (iii) of Proposition~\ref{prop:L2} and $\mu_0(\C\setminus F)\le m/2$, if $r_0$ is small. The rest of that proof does not use the lower bound for the density, and it shows that $\mu_0|_{F\cap B(0,1)}$ has finite curvature.
+In Theorem~\ref{thm:structure}(b), $\mu^\circ$ is a countable sum of measures of finite curvature, as in \cite[Theorem~1.1]{To2}. Here $\sigma$ has finite curvature if $\iiint c_M(x,y,z)^2\,d\sigma\,d\sigma\,d\sigma<\infty$. By exhaustion it is enough to show that every compact set $K$ with $\mu(K)>0$ on which $C_*\nu\le M$ and $\sup_{r>0}\Theta(\cdot,r)\le M$ contains a compact set $F$ with $\mu(F)>0$ such that $\mu|_F$ has finite curvature. For $\mu$-almost every $x_0\in K$ there are arbitrarily small $r_0$ with $\mu(B(x_0,20r_0))\le20^3\mu(B(x_0,r_0))$, since $\mu(B(x_0,r))=O(r^3)$ only on a $\mu$-null set. Let $x_0$ be such a point at which the means considered in the proof of Proposition~\ref{prop:rect} tend to $0$. Define $\mu',\nu'$ and $\mu_0$ as there, and let $m=\mu'(B(0,1))$. Then $\int_{B(0,20)}(\one_{\C\setminus K'}+|f'-1|)d\mu'=o(m)$. By the maximal theorem there is a compact set $F\subset K'\cap B(0,3)$ that satisfies (iii) of Proposition~\ref{prop:L2} and $\mu_0(\C\setminus F)\le m/2$, if $r_0$ is small. The rest of that proof does not use the lower bound for the density, and it shows that $\mu_0|_{F\cap B(0,1)}$ has finite curvature.
 \end{remark}
 
 \begin{remark}[Solutions with atoms]\label{rem:atoms}
@@ -688,7 +688,7 @@ where the root is holomorphic off $[-b,-a]\cup[a,b]$ and asymptotic to $z^2$ at 
 \[
 \re\bigl(n\,C_r\mu(x)\bigr)=\int_{|x-y|>r}\frac{\langle x-y,n\rangle}{|x-y|^2}\,d\mu(y)
 \]
-is non-negative and does not decrease as $r$ decreases to $0$. Its limit is $0$. Hence $\langle x-y,n\rangle=0$ for $\mu$-almost every $y$. In particular a circular arc carries no non-zero positive solution without atoms, while every subset of positive length of a circle carries complex ones, by Theorem~\ref{thm:sets}(c).
+is non-negative and does not decrease as $r$ decreases to $0$. Its limit is $0$. Hence $\langle x-y,n\rangle=0$ for $\mu$-almost every $y$. In particular a circular arc carries no non-zero positive solution without atoms, while every Borel subset of positive length of a circle carries complex ones, by Theorem~\ref{thm:sets}(c).
 \end{remark}
 
 \begin{remark}[All solutions on a line]\label{rem:line}
@@ -733,6 +733,9 @@ A.~Koide, \emph{Reflectionless measures and criticality with compact polar sets}
 \bibitem{Le}
 J.-C.~L\'eger, \emph{Menger curvature and rectifiability}, Ann. of Math. (2) \textbf{149} (1999), no.~3, 831--869.
 
+\bibitem{Li}
+L.~Li, \emph{Reflectionless measures with singular continuous components on Widom sets}, preprint, arXiv:2609.27133.
+
 \bibitem{Ma1}
 P.~Mattila, \emph{Cauchy singular integrals and rectifiability of measures in the plane}, Adv. Math. \textbf{115} (1995), no.~1, 1--34.
 
@@ -757,8 +760,14 @@ F.~Nazarov, S.~Treil and A.~Volberg, \emph{The $Tb$-theorem on non-homogeneous s
 \bibitem{NTV2}
 F.~Nazarov, S.~Treil and A.~Volberg, \emph{The $Tb$-theorem on non-homogeneous spaces that proves a conjecture of Vitushkin}, CRM preprint no.~519, Barcelona, 2000; arXiv:1401.2479.
 
+\bibitem{NVY}
+F.~Nazarov, A.~Volberg and P.~Yuditskii, \emph{Reflectionless measures with a point mass and singular continuous component}, preprint, arXiv:0711.0948.
+
 \bibitem{PR}
 A.~Poltoratski and C.~Remling, \emph{Reflectionless Herglotz functions and generalized Lyapunov exponents}, preprint, arXiv:0805.4439.
+
+\bibitem{Pr}
+D.~Preiss, \emph{Geometry of measures in $\mathbf R^n$: distribution, rectifiability, and densities}, Ann. of Math. (2) \textbf{125} (1987), no.~3, 537--643.
 
 \bibitem{To1}
 X.~Tolsa, \emph{Principal values for the Cauchy integral and rectifiability}, Proc. Amer. Math. Soc. \textbf{128} (2000), no.~7, 2111--2119.

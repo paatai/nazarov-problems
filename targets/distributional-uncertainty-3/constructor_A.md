@@ -193,3 +193,26 @@ piece, for every measurable $E$. Moreover, for $\Sigma$ in at most $q$ intervals
 union of at most $Q_0(q,\eta,\kappa)$ intervals of total length at most $|E|/(1-\kappa)$ at the cost of a factor $Ce^{\eta b|E|}$. The proof
 combines Nazarov's Tur\'an lemma on cells of length $c|E|$ with Gaussian frequency cut-offs and the one-interval bound above. What
 remains is the case of gaps comparable to the lengths of the pieces and of unboundedly many pieces.
+
+## Errata after the audit (22 December 2026, 07:01 PT)
+
+Audit: `audit_hostile_A.md`, md5 9ee23e8c6b47f75b6c5d27001c034455, Section 4 (F1-F8). The audited text is everything above this section
+(md5 576f67edd8b385f55605b57dbf0d65a6). No theorem and no step of a proof changes.
+
+- E1 (Section 4). If there is only one interval, no distance d is given; put d = K b.
+- E2 (Section 4). E* can be empty. Then N is empty, |N| = 0, and the use of (T1) is trivial.
+- E3 (Section 6). Donoho-Stark, Theorem 10: "no rate" is not correct. The proof (p. 921) has an additive error of order 1/Delta, Delta the
+  smallest distance of the pieces, for fixed n and |T|. It says nothing about leakages that are exponentially small in |T||W|. The reference to
+  the book of Hogan and Lakey is withdrawn (it was not opened).
+- E4 (Section 6, missing credits). Spectra in unions of intervals: O. Kovrijkine, Proc. Amer. Math. Soc. 129 (2001), no. 10, 3037-3047,
+  Theorem 2 (n intervals of length b at arbitrary positions, constant independent of the positions; it gives C(E,Sigma) <= C_n^{1+b|E|});
+  O. Kovrizhkin, Contemp. Math. 320 (2003), 249-257, and J. Math. Anal. Appl. 288 (2003), 606-633; M. Saucedo, S. Tikhonov,
+  arXiv:2603.21950 (2026, unrefereed): lacunary sequences of intervals. None of them contains the exponent pi or Theorem B.
+- E5 (Section 5, an overstatement). "so such pairs never beat intervals" is not proved if Sigma is thin inside its windows (|Sigma| < b), because
+  the exponent in Theorem A is pi b|E|. Read: "so unions of boundedly many, widely separated intervals never beat one interval".
+- E6 (Section 8). The proposed sheet text is replaced by the wording in Section 7 of the audit: it says that K is enormous and that E* may have
+  the larger measure |E|/(1-kappa).
+- E7 (Section 4, optional). Since 0 <= phi_j <= 1, the operator phi_j(D) has norm at most 1 on L^2, so the factor 6T^{1/2} in front of
+  ||1_{R \ E*} f|| is not needed. Then Theorem A follows from Theorem B in a few lines (the proof on the sheet).
+- E8 (`NOTE.md`, Section 1). Problem N134 has four passes now, items (4)-(8) on its sheet.
+- The words "not yet audited" (head, Section 8, `NOTE.md`) are out of date: both checks are positive, see `AUDIT.md`.

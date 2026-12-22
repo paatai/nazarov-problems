@@ -98,3 +98,20 @@ to a common scale; the forms at one scale that remain vanish on fractional $s$-p
 because $\int|R^s\nu|^2d\nu$ is a sum of non-negative square functions (N041); this is known for $s\le13$ and for $d\le50$, and it is invariant under $s\leftrightarrow d-s$
 by the Fourier transform.
 ```
+
+---
+
+# Errata after the audit (22 December 2026)
+
+From `audit_hostile_A4.md`, Section 4, and `blind_reconstruction_A4.md`. The audited text has md5 dc5ae677a14710a52c5f63b6ac2ae6ca; only this section was added. No proof changes.
+
+1. **(F1) Step 2, first sentence.** Instead of "bounded at infinity in the mean; it is a tempered distribution" read "homogeneous; hence it is a tempered distribution".
+2. **(F2) Formula (2.1).** The cited theorem is for real exponents and $l\ge1$. For complex $a$ use analytic continuation, for $l=0$ the formula for Riesz potentials; or prove (2.1) directly for all $l\ge0$ and $0<\operatorname{Re}a<d$: integrate Hecke's identity for $P_l(\xi)e^{-t|\xi|^2}$ against $t^{(l+a)/2-1}dt$ (blind reconstruction, (T1)).
+3. **(F3) Theorem 1.** The exponents satisfy $a+b+c=-\kappa$ (terms of other degrees cancel). (A2) is assumed for all triples in $\mathcal T$, degenerate ones included; Step 1 uses this.
+4. **(F4) Corollary 3.** The forms of Table 2 of [N] have integer exponents.
+5. **(F5) Consequence (b).** [N], Theorem 2 is for $s>1$. Read "for integers $n\ge2$ with $d-n\le13$" ($n=1$ is classical), and "for non-integer $s>1$" in N041, N045, N056.
+6. **(F6) Open range.** For $52\le d\le57$ some pairs with $s>13$, $d-s>13$ are settled by Corollary 3, among them all integers $s$ if $d\le53$. So the open pairs satisfy $s>13$, $d-s>13$, $d\ge52$ ($d\ge54$ for integers; first open integers: $d=54$, $20\le s\le34$), but not all these pairs are open.
+7. **(F7) Kernels.** For pairs that come from Theorem 1 the kernel in the identity of N041 and in the criterion of N037 is $D$, explicit through its multipliers, and in general not a finite sum of monomials.
+8. **(F8, F9) Section 7** is replaced by the text on the sheet N058.
+9. **Symmetry.** It is not claimed that the set of pairs in Corollaries 2 and 3 is invariant under $s\leftrightarrow d-s$. For non-integer $s$ the rules of [N], Theorem 3, give for example $(39.5,54)$ but not $(14.5,54)$.
+10. **Where the monomials are used.** Only in Step 1. Theorem 1 holds for every kernel with (A1), (A2), (A3)$_d$ and the derivative bounds of Step 1 (auditor and blind reconstruction, Remark 4).

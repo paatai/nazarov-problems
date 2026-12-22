@@ -1,0 +1,5 @@
+R=   40 l= 0.5 samples=6000  mean/R^2=0.01007  slope=-0.00451 +- 0.00011   -(1/2) l nu'=-0.00489   Var N/R^2=0.0067  residual/R^2=0.0051  VarT/R^3=1.888
+R=   40 l= 1.8 samples=6000  mean/R^2=0.01018  slope=0.01143 +- 0.00009   -(1/2) l nu'=0.01084   Var N/R^2=0.0138  residual/R^2=0.0039  VarT/R^3=1.888
+R=  100 l= 0.5 samples=2500  mean/R^2=0.01244  slope=-0.00491 +- 0.00011   -(1/2) l nu'=-0.00506   Var N/R^2=0.0099  residual/R^2=0.0053  VarT/R^3=1.892
+R=  100 l= 1.8 samples=2500  mean/R^2=0.01084  slope=0.01236 +- 0.00009   -(1/2) l nu'=0.01196   Var N/R^2=0.0331  residual/R^2=0.0042  VarT/R^3=1.892
+Tue Dec 22 06:50:35 AM PST 2026

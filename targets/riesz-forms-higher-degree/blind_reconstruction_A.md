@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A — target `riesz-forms-higher-degree`
 
-22 December 2026. Level 1: of the target folder only `blind_statements_A.md` (md5 ebb587adb9a3f9fd8446eda752c344a9) was opened; no hints were used. The proofs in Sections 1–5 were written before any search in the literature (Section 3.7 was enlarged later; see the end of Section 7).
+Final version, 22 December 2026. Level 1: of the target folder only `blind_statements_A.md` (md5 ebb587adb9a3f9fd8446eda752c344a9) was opened; no hints were used. The proofs in Sections 1–5 were written before any search in the literature (Section 3.7 was enlarged later; see the end of Section 7).
 
 ## 0. Verdicts
 
@@ -342,7 +342,7 @@ So b_l := ∫β_l ≥ 0 for all l ≥ 0. Now (1−c²)^{−δ/2} = Σ_j((δ/2)_j
 
 **Step 6: (ii).** Now c·p_s = B_x+B_y+B_z, and max^{−s−1}min^{1−s} = (max·min)^{−s}(min/max) ≤ (max·min)^{−s}. So B is a function of the kind considered in the property, and B_x(y,z) = cK(x−y)·K(x−z). Take x = 0, z = e, y = re, r → 0: the right side is cr^{−s}, and the bound for B gives |B_0(re,e)| ≤ C′r^{1−s}. Hence c = 0, and then B = 0. ∎
 
-*Remarks.* Step 3 shows that p_s takes both signs for every 1 < s < d (p_s > 0 for equilateral triangles, and J(p_s) = 0). In (i) the sign of c and the symmetry of N are not used; the bound for N follows from the bounds for p_s and B. The proof also gives J(B_x) = 0, so b_l = 0 for all even l (each even l occurs with a positive coefficient). The bound with the factor min/max is essential: B_x = K(x−y)·K(x−z), N = 0 satisfies all other hypotheses.
+*Remarks.* Step 3 shows that p_s takes both signs for every 1 < s < d (p_s > 0 for equilateral triangles, and J(p_s) = 0). In (i) the sign of c and the symmetry of N are not used; the bound for N follows from the bounds for p_s and B. The proof also gives J(B_x) = 0, so b_l = 0 for all even l (each even l occurs with a positive coefficient). The bound with the factor min/max is essential: c = 1, B_x(y,z) = K(x−y)·K(x−z), N = 0 satisfy all other hypotheses.
 
 ## 6. Numerical checks (evidence only; `code_blind_A/`)
 
@@ -353,7 +353,7 @@ So b_l := ∫β_l ≥ 0 for all l ≥ 0. Now (1−c²)^{−δ/2} = Σ_j((δ/2)_j
 ## 7. Imported facts and literature
 
 **Imported facts**, all compared with the sources unless marked as textbook facts.
-1. Connection formula C_n^{(μ)} = Σ_ℓ((λ+n−2ℓ)/λ)((μ)_{n−ℓ}/(λ+1)_{n−ℓ})((μ−λ)_ℓ/ℓ!)C_{n−2ℓ}^{(λ)}: NIST Digital Library of Mathematical Functions, (18.18.16). Used with λ = 1/2, only for m = 2.
+1. Connection formula C_n^{(μ)} = Σ_ℓ((λ+n−2ℓ)/λ)((μ)_{n−ℓ}/(λ+1)_{n−ℓ})((μ−λ)_ℓ/ℓ!)C_{n−2ℓ}^{(λ)}: Digital Library of Mathematical Functions, (18.18.16). Used with λ = 1/2, only for m = 2.
 2. Siegel's integral ∫_{X>0}e^{−tr(TX)}(det X)^{a−(m+1)/2}dX = Γ_m(a)(det T)^{−a} for T > 0, a > (m−1)/2: loc. cit., (35.3.1), and (35.4.8) with κ = 0. Used for m ≥ 3 and for the Wishart laws in Lemma 3.3.
 3. First fundamental theorem for O(m) in the tensor form, over R: Goodman–Wallach, Representations and Invariants of the Classical Groups (1998), Theorem 4.3.3 and Proposition 10.1.3, in the form of Theorem 5 of Tokcan–Gryak–Najarian–Derksen, arXiv:2005.12988 (I read the latter). Used for m ≥ 3 only.
 4. Textbook facts: the Funk–Hecke formula; uniqueness of invariant Radon measures on homogeneous spaces (Lemma 4.1); the theorem of Bochner–Schwartz, the Fourier transform of |x|^{−δ} and the Chu–Vandermonde formula (Section 3.7 only).

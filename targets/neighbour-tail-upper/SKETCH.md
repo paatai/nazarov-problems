@@ -15,3 +15,10 @@ Goal: P{N_z >= N} <= exp(-c N^p) with p > 1. Known: p = 1. Conjecture p = 7/5 (l
 5. So P <= e^{small} * prod e^{-cT} over N/(C Y^2) saddles. Balance: N T / Y^2 = N Y, T = N^{2/3} Y^{-2/3}: Y = N^{2/11}, p = 13/11.
 
 Improvements to look for later: separation sqrt(Y) (p = 5/4), separation O(1) (p = 7/5).
+
+## Part A (07:02 PT): the tree of parents
+f in the full-measure set P_0 of `paper/gef-basins`. On B(a)\{a} use T(z) = travel time to a and the flux coordinate q in R/2piZ of the trajectory; dA = e^{-2T} dq dT (div(-grad U) = 2; all ascending trajectories live forever).
+For a boundary saddle s_k (one descending separatrix delta(s_k) ends at a) let J_k be a short arc of the level curve {U = u_k}, u_k slightly below U(s_k), crossing delta(s_k) at p_k; J_k inside a small disc around s_k, these discs disjoint.
+(A1) If T >= T_0 on J_k ∩ B(a), then the component (p-, p+) of J_k ∩ B(a) that contains p_k has flux <= 2pi e^{-2 T_0}. If this is less than the flux of each half of J_k, then p-, p+ are interior points of J_k; they lie on ascending separatrices of boundary saddles s'_-(k), s'_+(k) of B(a), both lower than u_k.
+(A2) Parent s'(k) := the HIGHER one of s'_-(k), s'_+(k). The map k -> (s'(k), which ascending separatrix, which side of it) is INJECTIVE. So K saddles have at least K/4 different parents.
+Proof of (A2). Let k_1, k_2 have the same image, J_{k_1} lower on sigma(s'). Follow the trajectories of the interval (p-(k_2), p+(k_2)) ⊂ B(a) down to J_{k_1}. They all arrive in (p_{k_1}, p+(k_1)) (they cannot meet p_{k_1}, whose trajectory starts at s_{k_1}; continuity can only fail at a point of an ascending separatrix, but the interval is in B(a)). So the trajectory of p-(k_2), which is not in B(a), cannot reach the level u_{k_1}: the saddle s'_-(k_2) is higher than u_{k_1} > U(s'). So s' is not the higher one. Contradiction.

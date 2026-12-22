@@ -32,7 +32,7 @@ $$J_{N,z}=\{k\in\mathbb Z^2:\ \tfrac{k-z}N\in Q_0\cap(W\triangle\Omega)\}.$$
 $$\int_{D_{a,d}}\Bigl\lvert\sum_{k\in S}w_{a,d}(k-v)e(k\cdot t)\Bigr\rvert\,dt\ \ge\ 0.035 .$$
 
 **Theorem X (robust localization).** Let $R\subset\mathbb Z^2$ be finite and $P$ a finite set of pairs $(a,d)$ with $a,d\ge14$. For every $(a,d)\in P$ let $v_{a,d}\in\mathbb Z^2$ and let $S_{a,d}$ be a quadrant or a matched edge at $v_{a,d}$ for $(a,d)$. Then
-$$\lVert R\rVert\ \ge\ \frac14\sum_{(a,d)\in P}\Bigl[0.019-\delta_{a,d}\bigl(R\triangle S_{a,d},v_{a,d}\bigr)^{1/2}\Bigr]_+ .$$
+$$\lVert R\rVert\ \ge\ \frac14\sum_{(a,d)\in P}\Bigl[0.017-\delta_{a,d}\bigl(R\triangle S_{a,d},v_{a,d}\bigr)^{1/2}\Bigr]_+ .$$
 For quadrants alone this is Theorem B of `lattice-lebesgue/constructor_B.md` (verified). The matched edges are new. So $\lVert R\rVert\ge c\,\varepsilon\ln^2N$ whenever for $\ge\varepsilon\ln^2N$ pairs, at some place that may depend on the pair, $R$ looks like a corner or like a straight edge with the slope $\asymp2^{d-a}$ of the box, up to a small weighted density.
 
 **Theorem Y (one boundary piece, with junk).** Let $W\subset\mathbb R^2$ be bounded, $p_0\in\mathbb R^2$ and $0<r_0\le1$. In each of the following two cases $W$ satisfies (N) with the absolute constant $c_*=10^{-3}$.
@@ -45,7 +45,7 @@ $$\#\bigl\{k\in J_{N,z}:\tfrac{k-z}N\in B(x,h)\bigr\}\le\varepsilon N^2xh\qquad\
 *(b) A corner.* Let $\Omega=\{p_0+(\xi,\eta)\in Q_0:\xi\ge0,\eta\ge0\}$. Assume
 
 (H$_b$) for every $\varepsilon>0$ there are $s\in(0,\frac{r_0}4]$ and $L\ge1$ such that
-$$\#\bigl\{k\in J_{N,z}:\lvert(\tfrac{k-z}N-p_0)_i\rvert\le\ell_i\ (i=1,2)\bigr\}\le\varepsilon N^2\ell_1\ell_2\qquad\text{for all }N\ge L,\ z\in\mathbb R^2,\ \tfrac LN\le\ell_1,\ell_2\le s .$$
+$$\#\bigl\{k\in J_{N,z}:\lvert(\tfrac{k-z}N-p_0)_i\rvert\le\ell_i\ (i=1,2)\bigr\}\le\varepsilon N^2\ell_1\ell_2\qquad\text{for all }N\ge L,\ z\in\mathbb R^2,\ \tfrac{L\ln^2N}N\le\ell_1,\ell_2\le s .$$
 
 *Remarks.* 1. Without junk near $p_0$ both hypotheses hold trivially. 2. In (a) the arc has a horizontal tangent at $p_0$. If the tangent at $p_0$ has a rational direction, apply a matrix $U\in GL_2(\mathbb Z)$; it changes neither the norms nor the hypotheses in kind. Every $C^2$ arc with non-zero curvature contains points with rational tangent directions. The same remark holds for (b) with corners whose sides have rational directions $e,f$; if $\det(e,f)\ne\pm1$, first restrict to a coset of the lattice spanned by $e,f$. 3. $W$ need not contain a ball.
 

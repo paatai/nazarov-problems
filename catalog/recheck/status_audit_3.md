@@ -2,9 +2,9 @@ Curated by Paata Ivanisvili
 
 # Status audit, group 3: N029, N067, N235, N049, N181, N188, N116, N099, N109, N092; later N161, N125, N115, N186, N095
 
-FIRST VERSION, 22 December 2026, 06:05 PT, last change 06:19 PT (work from 05:48 PT). Of the later problems N161 (recorded 06:09 PT) and N115 (recorded 06:34 PT) are included. N125, N186, N095 are still recorded as partial; they are looked at again at the end.
+FIRST VERSION, 22 December 2026, 06:05 PT, last change 06:19 PT (work from 05:48 PT). Of the later problems N161 (recorded 06:09 PT), N115 (06:34 PT) and N125 (06:40 PT) are included. N186 and N095 are still recorded as partial; they are looked at again at the end.
 
-Read for every problem: the complete sheet, the entry in `problems.yaml`, the `AUDIT.md` of the target (parts on the question, the verdicts and what is open), and the passage of the source. The proofs were not checked again (exceptions: the short proof on the sheet N161, and the proof for all cubes in N049).
+Read for every problem: the complete sheet, the entry in `problems.yaml`, the `AUDIT.md` of the target (parts on the question, the verdicts and what is open), and the passage of the source. The proofs were not checked again (exceptions: the short proof on the sheet N161, the proof of N125, and the proof for all cubes in N049).
 
 ## Table
 
@@ -22,6 +22,7 @@ Read for every problem: the complete sheet, the entry in `problems.yaml`, the `A
 | N092 | **B** | The question is vague. Disproved for individual eigenfunctions; for random combinations of eigenfunctions the expected law holds (windows of growing width; clusters on the round sphere) | `short_title` should say "individual eigenfunctions"; sheet and `our_status` are right |
 | N161 | **B** | The question asks for a function F ∈ L²(ℝ), F ≠ 0, on a set of finite measure with a spectrum of uniform density zero; the answer is yes, with arbitrarily slow growth. If one reads it for indicator functions (the source has them in its theorem as an additional property), it is open | none: sheet, `our_status` and `short_title` say so |
 | N115 | **B** | The question itself ("Does it follow that K₁ = K₂?") is answered completely: no, even for C^∞ bodies of positive curvature, and even up to congruence. The source adds that the answer is unknown also near the unit ball; the counterexamples are far from the ball. Near the ball uniqueness holds in the C² sense; for bodies that are only Hausdorff-close to the ball it is open | `short_title` should say "far from the ball"; sheet and `our_status` are right |
+| N125 | **A** | Problem 1 of the paper of 1992 is answered as printed: yes, for all n, l ≥ 1 with one absolute δ; also the inequality that the paper of 1993 asks for | none |
 
 No C. No earlier complete solution was found for any of these problems.
 
@@ -114,9 +115,11 @@ The `short_title` does not say that a case is open.
 - **N099.** Source (arXiv:2104.09012, p. 6): exact. The source does not say whether the Lipschitz constant is small; both cases are covered.
 - **N109.** Sources: exact (the emphasis of "every" is in the original). The version with equal central sections in addition is open for odd d and is named in all texts; the question of Bonnesen does not contain it. The first author of the 2013 paper describes Bonnesen's question in the same way on MathOverflow (question 70391, answer of 4 January 2012: "the possibility to recover a convex body from the volumes of its maximal sections and projections in odd dimensions").
 
+- **N125.** Sources: I compared the first quotation with the scan of the Russian paper (pp. 119–120) and the second one with the author's draft of the paper of 1993: both exact. "ни при каком l ∈ ℕ" means for no l ≥ 1; this is what is proved. The stronger hypothesis (H) (no more than n−1 zeros in discs of radius εn) is not part of the question and is named as open on the sheet and in `our_status`. *Extra check:* I read the proof in `constructor_A.md` line by line at 06:20 PT, before the record (VALID, no correction; own test `code_status_audit_3/n125_check.py`), and now also the shortened proof on the sheet, Steps 1–5 and the lower bound C ≥ 1: correct. Literature: queries on arXiv, Crossref, zbMATH and a web search (06:42 PT) gave only bounds with a coefficient larger than 1 in front of n−1, as on the sheet.
+
 ## Literature (05:51–06:13 PT)
 
-No earlier complete solution was found for any of the ten problems, nor for N161 and N115.
+No earlier complete solution was found for any of the ten problems, nor for N161, N115 and N125.
 
 - *Queries for each problem.* arXiv (phrase queries; the newest papers since June 2025 for 14 groups of words), Crossref, zbMATH, DataCite (two queries per problem, 2025–2026), Hexagon, one web search or more (three for N181, two for N109). OpenAlex: the works since 2025 that cite the sources; for N067 the newest twelve of 75. (Several Crossref and zbMATH queries returned errors; they were not all repeated.)
 - *World Research State.* The site has no search page, and its robots file excludes the index. I searched the copy of the index that the third sweep had saved (12,195 titles, 17,678 questions; the same size at 06:02 PT) with patterns for each problem. The only near ones are the known text on N065 and a text on maximal section perimeters (N109: other quantity), both already in `sweep3_G_he.md` and `sweep3_B.md`.
@@ -128,7 +131,7 @@ No earlier complete solution was found for any of the ten problems, nor for N161
 
 ## House style
 
-All fifteen sheets (N125, N186, N095 in their present form): author line and pdfauthor right, disclosure sentence exactly once, no e-mail address, no name of a company, product, model or assistant.
+All fifteen sheets (N186, N095 in their present form): author line and pdfauthor right, disclosure sentence exactly once, no e-mail address, no name of a company, product, model or assistant.
 
 ## Changes made on the sheets (rebuilt: 0 overfull, 0 undefined)
 

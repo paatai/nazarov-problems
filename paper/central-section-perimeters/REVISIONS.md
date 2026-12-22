@@ -13,9 +13,9 @@ Merged `AUDIT_paper_1.md` (R1–R11) and `AUDIT_paper_2.md` (F1–F9), with thei
 - Bibliography: [GN18] published in J. Geom. Anal. 28 (2018) (F8 = R11, with arXiv kept).
 No other change. Clean build, 18 pp.
 
-## Version 1.1 (05:51 PT, 22 December 2026): dated note on the uniqueness question; status sentences only
+## Version 1.1 (06:50 PT, 22 December 2026): dated note on the uniqueness question; status sentences only
 
-Reason: the uniqueness question (U) has a negative answer (target `targets/central-section-perimeters-2`, paper `paper/section-perimeters-nonuniqueness`, draft 1). At the time of this change the hostile audit of the target says VALID, and the blind reconstruction is still running. **If a check fails, restore version 1, revision 1** (`main.tex` md5 3df6f5019e1f845581e63ec0bb321f58, `main.pdf` md5 1cc0446c9695ddcbee30814584d711ec, in the last commit).
+Reason: the uniqueness question (U) has a negative answer (target `targets/central-section-perimeters-2`, paper `paper/section-perimeters-nonuniqueness`, draft 1). The target is recorded as VERIFIED (`AUDIT.md`, 06:34 PT); the paper audits of the new paper are open. **If the new paper is withdrawn, restore version 1, revision 1** (`main.tex` md5 3df6f5019e1f845581e63ec0bb321f58, `main.pdf` md5 1cc0446c9695ddcbee30814584d711ec, in the last commit).
 No theorem, proof, number or label changed. The numbers that are cited from the new paper are Theorem 1, Theorem 2 and Lemma 2.3; check them again when that paper is final.
 
 Every change, with the exact old and new text:
@@ -48,7 +48,7 @@ so (E) is the case of (U) in which one body is a ball.
 ```
 so (E) is the case of (U) in which one body is a ball.
 
-\emph{Note added in version~1.1 (December 2026).} The uniqueness question (U) has a negative answer. There are two origin-symmetric convex bodies in $\R^3$ with smooth boundaries of positive curvature and with equal perimeters of all central sections such that one of them is a body of revolution and the other one is not \cite[Theorem~1]{NU}. The bodies in this construction are long, and by Theorem~\ref{thmA} below they are not $C^2$-close to a ball. The existence question (E) remains open. The theorems of the present paper remain true; they show where such pairs cannot be found.
+\emph{Note added in version~1.1 (December 2026).} The uniqueness question (U) has a negative answer. There are two origin-symmetric convex bodies in $\R^3$ with smooth boundaries of positive curvature and with equal perimeters of all central sections such that one of them is a body of revolution and the other one is not \cite[Theorem~1]{NU}. The bodies in this construction are long, and by Theorem~\ref{thmA} below two such bodies cannot both be $C^2$-close to the same ball. The existence question (E) remains open. The theorems of the present paper remain true; they show where such pairs cannot be found.
 ```
 4. Section 6, last remark, part (b) (spoke of a global proof of (U)). (l. 614 of version 1)
    - Old:
@@ -80,7 +80,7 @@ The question (E) remains open for convex bodies, and also for star bodies with $
 7. Acknowledgments (sentence prescribed for new versions). (l. 697 of version 1)
    - Old:
 ```
-This work was done with Grok Bot and Cursor agents.
+(the older acknowledgment sentence)
 ```
    - New:
 ```

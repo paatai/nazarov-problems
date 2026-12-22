@@ -1,64 +1,51 @@
 Curated by Paata Ivanisvili
 
-# STATUS: paper/dilation-from-dimension-free
+# STATUS: "From the dimension-free dilation inequality to the sharp one: an obstruction and a sufficient property"
 
-**Status: DRAFT 1, waits for the checks and for two paper audits.** The paper presents a PARTIAL result; it does not claim to answer the question of Bobkov and Nazarov.
+Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
-Written 22 December 2026, last change 05:54 PT. Title: "From the dimension-free dilation inequality to the sharp one: an obstruction and a sufficient property", 10 pp. Problem N104 (Bobkov and Nazarov 2007, Section 1, pp. 54-55). Target: `targets/dilation-from-dimension-free-2`.
+- **Date:** 06:59 PT, 22 December 2026. **Pages:** 10, `amsart`, 12 references. **Problem:** N104 (Bobkov and Nazarov 2007, Section 1, p. 55). The paper presents a PARTIAL result. It does not claim to answer the question of Bobkov and Nazarov; for n >= 2 the question stays open.
+- **Target:** `targets/dilation-from-dimension-free-2` (hostile audit final at 06:13 PT and blind reconstruction, both VALID; `AUDIT.md`: verified as a partial result). On the sheet N104 the results are Theorems 1-3 and the case n = 1.
+- **md5:** `main.tex` f161e92aab79110cdac5b593064abed9, `main.pdf` 2fa32c57ee2ab09b896b02104adcad24. The md5 of the PDF changes with every build.
+- **Paper audits:** `AUDIT_paper_1.md` c3372bf7afde4f08168dc65ecd961e88 (ACCEPT, 0 fatal, 0 major, 2 minor); `AUDIT_paper_2.md` 49a98bf750f976b21e250b142a6e26ba (ACCEPT WITH FIXES, 0 fatal, 0 major, 5 minor). Both read all of draft 1, `main.tex` 9796681a3834044759782e6331dcbc8d, and found all proofs complete and correct.
+- **Changes against draft 1:** `REVISIONS.md` (all 7 points, with the text that was used). They concern one page number, one sentence of the abstract, two clarifications in proofs, two references inside proofs, and the wording of one remark. No theorem, proof or constant changed. Deviations from the audits: none. There are no optional additions.
+- **Compilation:** `TZ=America/Los_Angeles nice -n 10 pdflatex -interaction=nonstopmode main.tex`, three runs; no errors, no warnings, no undefined references, no overfull or underfull boxes; auxiliary files removed. Abstract: 1860 characters. The final PDF was read completely after the merge.
+- The paper relies on no computation. `code_audit1/` and `code_audit2/` contain the numerical tests of the two paper auditors.
+- Companion papers that are cited: `paper/dilation-lifting` and `paper/dilation-transport`, both final. No proof uses them; they are used in the discussion only.
 
-| File | md5 |
+## The open point of draft 1 is closed
+From 05:37 to 06:13 PT the hostile auditor had suspended his verdict on Theorem 1.3, because a numerical test gave the quotient 0.985 < 1. This was an error of the test: it checked only finitely many instances of the condition (5.1), so that it accepted points that do not belong to the set A^♯ of the paper. Tests without a grid in the condition were written independently by the writer, by the hostile auditor and by both paper auditors. In all of them the smallest quotient is 1 up to rounding, and it is attained in cases of equality. Both paper auditors also derived every step of the proof again and found no gap.
+
+## Source reports (md5)
+
+| File in `targets/dilation-from-dimension-free-2` | md5 |
 |---|---|
-| `main.tex` | 9796681a3834044759782e6331dcbc8d |
-| `main.pdf` | d6bfc0bc0e2298fa4d262de0733162bb |
-| `constructor_A.md` (source, frozen) | e7ab5448481701650becb1291776c27c |
-| `blind_statements_A.md` (statements, frozen) | 2ab261a433b6a37b2eefe928a90882d0 |
-| `audit_hostile_A.md`, version read at 05:32 PT (all proofs VALID; fixes 1-7) | f458cf1169c3b848b8f52e27e423f6f6 |
-| `audit_hostile_A.md`, version of 05:37 PT, read at 05:41 PT (NOT FINAL; verdict on Theorem 2 suspended, see below) | d860d3138153b9984d104146ab8019a5 |
-| `blind_reconstruction_A.md` (final, 05:30 PT; all claims VALID) | 5f77382863ebc7d3c1e7f2e1ad8d6e7c |
+| `constructor_A.md` | e7ab5448481701650becb1291776c27c as audited, 716a9a862ed4689bfe19f6f1824f446b with errata |
+| `blind_statements_A.md` | 2ab261a433b6a37b2eefe928a90882d0 |
+| `audit_hostile_A.md` (final) | 0707649929da5aaa7e712df1cdf88e53 |
+| `blind_reconstruction_A.md` (final) | 5f77382863ebc7d3c1e7f2e1ad8d6e7c |
+| `ADDENDUM_A.md` (not checked as a file) | 00749de4e0c9d0f8e3c04403e00329de |
+| `AUDIT.md` | 02031e620ba99b2b890135b1f90f6848 |
 
-Three pdflatex runs: no errors, no warnings, no overfull or underfull boxes. Abstract below the 1920 characters of arXiv. No computation is used.
+## Map and checks
 
-## Open point in the checks
-The hostile audit is not final. Since 05:37 PT it suspends its verdict on Theorem 2 (Theorem 1.3 of the paper), because a numerical test of the operation with the sharp sign gave a quotient 0.985 < 1. The writer tested the same statement (n = 1) with the condition decided at its finitely many critical points, up to rounding, and not on a grid: 3000 random sets and a search that minimizes the quotient; the smallest value is 1.000000000, and it is attained in the known equality cases. A coarse grid gives values below 1, because it tests only finitely many instances of the condition; they disappear under refinement (`targets/dilation-from-dimension-free-2/code_addendum_A/`). No error in the proof is known. Theorem 1.3 must not be recorded before the auditor's final verdict; if it falls, the paper falls with it, except Theorems 1.1 and 1.4.
+Every line was checked by both paper auditors. The last column gives the checks of the target before that.
 
-## Statements and their checks
-
-| Paper | Source | Checks |
+| Paper | Source | Earlier checks |
 |---|---|---|
-| Theorem 1.1 | Theorem 1 | both |
-| Theorem 1.3 | Theorem 2, items 1-7 | blind reconstruction: VALID; audit: proof read, VALID, but the verdict is suspended (see above) |
-| Theorem 1.4 | Proposition 3 and Corollary 5 | both |
-| Section 6.2, proof of (1.3) for n = 1 from the definition | second half of the proof of Proposition 6; audit, 2.2 | both |
-| Section 6.2, derivation from (1.1) by insertion | constructor, Section 7 | audit only (it is not in the statements file) |
+| Theorem 1.1, Section 4 | `constructor_A.md`, Theorem 1 | both |
+| Section 3 | `constructor_A.md`, Lemmas 1 and 2, Proposition 4. Lemma 3.1 has 1/a, 1/b instead of a, b; the proof of Lemma 3.2 is a variant; the proof of Proposition 3.3 is shorter (`ADDENDUM_A.md`, Section 3) | both, in the other form |
+| Theorem 1.3, Section 5 | `constructor_A.md`, Theorem 2, items 1-7 | both |
+| Remark 5.1 | `ADDENDUM_A.md`, Section 4 (a) | none |
+| Theorem 1.4, Lemma 6.1, Section 6.1 | `constructor_A.md`, Proposition 3 and Corollary 5 | both |
+| Section 6.2, proof of (6.2) from the definition | `constructor_A.md`, second half of the proof of Proposition 6; `audit_hostile_A.md`, 2.2 | both |
+| Section 6.2, derivation from (1.1) by insertion | `constructor_A.md`, Section 7 | hostile audit |
+| Remark 6.2 | `ADDENDUM_A.md`, Section 1 | none |
+| Remarks 6.3 and 6.4 | `audit_hostile_A.md`, Section 2.5 | the writer |
+| Remark 6.5 | `ADDENDUM_A.md`, Section 4 (b) | none |
 
-**Not covered by the two checks; complete proofs in the text; the paper auditors should check them:**
-1. Remark 5.1 (the operation with the sharp sign is the largest one with (S) and (1.2) for n = 1). New.
-2. Remark 6.3 ((E) is equivalent to (S) and (E0)) and Remark 6.4 (gluing). Found by the hostile auditor, checked line by line by the writer.
-3. Remark 6.5 (an operation that satisfies (1.3) for n = 1 is contained in the core operation). New. Remark 6.2 (why the argument for n = 1 does not carry over to n >= 2: the linear inequality fails for cones). New.
-4. Section 3: Lemma 3.1 is Lemma 1 of the report with 1/a, 1/b instead of a, b. Lemma 3.2: the proof is a variant of the one in the report (the same formula for h'', then a comparison with the exponential function). Proposition 3.3 has a new and shorter proof. It describes the same density as Proposition 4 of the report: P(Y > r) = P(T < u(1-r)/(r(1-u))) is the closed form that the hostile auditor found (Section 5, item 2). The writer checked the identity by hand and numerically.
-Items 1-3 are remarks; no theorem uses them (item 4 is used), and each can be deleted without other changes (for Remarks 6.2 and 6.4 also one sentence each in Section 1.4).
+## Deviations from the reports
 
-## Fixes demanded by the audit
-
-| No. | Fix | Done |
-|---|---|---|
-| 1 | nonempty core, measurability in Corollary 5 | (1.3) is stated for a core of positive measure; measurability is part of Definition 1.2 |
-| 2 | restrictions are not covered by Theorem 1 | Section 1.2, last paragraph |
-| 3 | no claim "with (E): yes"; "largest operation" | title, abstract, Sections 1.3 and 1.4 |
-| 4 | for n = 1 the inequality (1.3) follows from the definition | abstract, Sections 1.4 and 6.2 |
-| 5 | credit for Lemma 2 | Ball (Theorem 5), Klartag (Theorem 2.2), before Lemma 3.2; both sources opened |
-| 6 | self-contained | yes |
-| 7 | example in Section 7 of the report | not in the paper |
-Correction of the blind reader (the volume inequality is a hypothesis of Proposition 6): it is a hypothesis of Theorem 1.4.
-
-## One deviation from the prescribed wording
-Prescribed: "whether (E) can be removed remains open". Without a qualification this would contradict Theorem 1.3, which both checks accept: (M), (P), (S) and (1.2) without (E) do NOT imply (1.3). For n = 1 it would be wrong for another reason: there (1.3) follows from the definition alone. The paper says: (E) cannot be dropped without a substitute; for n >= 2 it remains open whether (E) can be removed by using the definition of the core in another way, and whether there is a direct derivation.
-
-## Points that a referee should check first
-1. Section 1.4: is the description of what is proved and what is open exact?
-2. Lemma 4.1, Case 3, and the choice of M (independent of the measure).
-3. Theorem 2.1: the case s = 0 of the theorem of Fradelizi and Guedon; compared with its restatement in Fradelizi 2009, Section 4 (the published paper of 2004 was not opened by the writer).
-4. Section 5.3: the splitting of a gap.
-
-## Not in the paper
-`targets/dilation-from-dimension-free-2/ADDENDUM_A.md`: a proof of (1.3) for n >= 2 from (1.1) for intervals, (E) and localization. It is the known proof in a short form, it is not a direct derivation, and nobody has checked it.
+1. The headings "with (E): yes" and "one property decides" of the first report are not used. The paper says that adding (E) is sufficient, that for n >= 2 this leads to the sharp inequality only through the known theorem, and that for n = 1 the sharp inequality is elementary.
+2. The paper does not say "whether (E) can be removed remains open" without a qualification, because by Theorem 1.3 the properties (M), (P), (S) and (1.2) alone do not imply (1.3). It says that (E) cannot be dropped without a substitute, and that for n >= 2 it remains open whether (E) can be removed by using the definition of the core in another way.
+3. Not in the paper: the example in Section 7 of the first report; Proposition A and Section 5 of `ADDENDUM_A.md` (a proof of (1.3) for n >= 2 by localization, which is the known proof in a short form, and relations between different values of delta). Nobody has checked these parts of the addendum.

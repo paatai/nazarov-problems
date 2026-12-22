@@ -2,8 +2,8 @@ Curated by Paata Ivanisvili
 
 # Convex bodies in $\mathbb R^3$ with constant projections and constant chords (or sections) through a point are balls
 
-Problem id: N110 (Bonnesen's question on constant maximal sections and constant projections); the results answer the companion question of Gardner printed next to it,
-Question 13 of the survey [RYZ12]. Constructor A, 22 December 2026, 04:17–07:20 PT.
+Problem id: N110 (Bonnesen's question on constant maximal sections and constant projections, Question 10 of the survey [RYZ12]); the results answer the companion question of Gardner
+in the same section of the survey, Question 13. Constructor A, 22 December 2026, 04:17–06:47 PT.
 
 **Status: PROVED** (Theorems 1 and 2, Proposition 3). N110 itself and Lemma V stay open; Section 9 says where the attempts stopped.
 
@@ -23,8 +23,8 @@ No smoothness and no closeness to a ball is assumed. Theorem 1 is the affirmativ
 
 | Statement | Tag |
 |---|---|
-| Theorem 1 | [proved]; one inequality between elementary functions of two real variables on a compact set, (7.2), is verified by interval arithmetic (`code_A/verify_boxes.py`, 4508 boxes); for $Q\le80$ it can also be checked by hand with Table 1 (23 lines) |
-| Theorem 2 | [proved]; the corresponding inequality (7.3) by interval arithmetic (3265 boxes) |
+| Theorem 1 | [proved]; for $\frac94\le Q\le80$ one inequality between elementary functions of two real variables, (7.2), is checked in two ways: with a pocket calculator (Table 1, 23 lines) and by interval arithmetic (`code_A/verify_boxes.py`) |
+| Theorem 2 | [proved]; for $\frac{100}{81}\le Q\le80$ the corresponding inequality (7.3) is checked by interval arithmetic (same program) |
 | Proposition 3 | [proved] |
 | Tests of all lemmas on explicit bodies of revolution (Section 8) | [numerical], not part of the proof |
 | The same statement for the condition $\rho(\theta)^p+\rho(-\theta)^p=$ const, $1<p<2$ | [numerical], not claimed |
@@ -146,6 +146,14 @@ For every Lipschitz function $y$ on $[0,1]$ with $y(1)=0$ we have $\int_0^1y'^2\
 
 By Lemmas 5 and 6
 $$2+2D_p(\eta)\ \ge\ 2r^2\ \ge\ \min\{f_p(a,w):d^p\le a\le1,\ w\ge1\}.\tag{7.1}$$
+By (4.4) and Lemma 7(b), $d\ge m(Q)$ with $m(Q):=4^{-\eta}$ for $Q\le9$ and $m(Q):=\max(4^{-\eta},m_2(Q))$ for $Q>9$.
+
+**Lemma 8.** *If $Q\ge80$, then $d\ge1.34\,q$.*
+
+*Proof.* Here $\lambda=2-8q+6q^2$, $2-\lambda=2q(4-3q)$ and $\frac{\lambda^2}{2-\lambda}=\frac4{2-\lambda}-2-\lambda$. So $m_2(Q)=(R(q)/q)^{-1/(1-3q)}$ with $R(q)=\frac2{4-3q}-(3-2\log2)q+(1-\log2)(8q^2-6q^3)$, and
+$$(1-3q)\log\frac{m_2(Q)}{1.34\,q}=g(q):=-\log R(q)-3q\log\tfrac1q-(1-3q)\log1.34 .$$
+Let $q_0=80^{-1/2}=0.1118\ldots$ On $[0,q_0]$ we have $R''\ge4$ and $R'\ge R'(0)=-1.2387\ldots$, so $R'+2.48R$ is increasing; it is positive at $0$. Hence $-R'/R\le2.48$, $R>0$, and for $0<q\le q_0$
+$g'(q)\le2.48+3+3\log1.34-3\log\frac1{q_0}\le2.48+3+0.88-6.57<0$. As $R(q_0)=0.39345\ldots$, $g(q_0)=0.0033\ldots>0$. So $g>0$ on $(0,q_0]$. $\square$
 
 ### 7.1 Theorem 1 ($p=1$)
 
@@ -154,15 +162,15 @@ $$\sqrt{(1-\omega^2)^2+1}\,\sqrt{\alpha^2+\beta^2}\ \ge(1-\omega^2)\alpha+\beta=
 So
 $$\tfrac12f_1-1\ \ge\ \frac{\big(1-\frac{4\eta^2}{25(1-\eta)^2}\big)^2}{1-\omega^2+\frac12\omega^4}-1\ \ge\ \eta^2\big(1.6335-1.4319\,\eta+1.0512\,\eta^2\big).$$
 For the last step let $y=\omega^2=1.96\eta^2\le0.2178$: $\frac1{1-y+y^2/2}=\frac{1+y+y^2/2}{1+y^4/4}\ge1+0.9967y+\frac12y^2$, $(1-\eta)^{-2}\le1+\frac{15}4\eta$ and $1+y+\frac12y^2\le1+0.7246\,\eta$ for $0\le\eta\le\frac13$; multiply out.
-On the other hand, $(1-e^{-s})^2\le s^2-s^3+\frac7{12}s^4$ for $0\le s\le6$ and $1-e^{-2s}\le2s-2s^2+\frac43s^3$; with $s=2\eta\log t$ and $L_k=\int_1^2(\log t)^kdt$ ($L_1=0.38629\ldots$, $L_2=0.18831\ldots$, $L_3=0.10109\ldots$, $L_4=0.05727\ldots$)
+On the other hand, $(1-e^{-s})^2\le s^2-s^3+\frac7{12}s^4$ for $0\le s\le1$ and $1-e^{-2s}\le2s-2s^2+\frac43s^3$ for $s\ge0$; with $s=2\eta\log t\le\frac12$ and $L_k=\int_1^2(\log t)^kdt$ ($L_1=0.386294\ldots$, $L_2=0.188317\ldots$, $L_3=0.101097\ldots$, $L_4=0.057280\ldots$)
 $$D_1(\eta)\le(4L_2+2L_1)\eta^2-(8L_3+4L_2)\eta^3+\big(\tfrac{28}3L_4+\tfrac{16}3L_3\big)\eta^4<\eta^2(1.526-1.562\,\eta+1.074\,\eta^2).$$
 The difference of the two bounds is $\eta^2(0.1075+0.1301\eta-0.0228\eta^2)>0$. This contradicts (7.1).
 
-**Case $9/4\le Q\le10^6$.** Let $m(Q)=4^{-\eta}$ for $Q\le9$ and $m(Q)=\max(4^{-\eta},m_2(Q))$ for $Q>9$. By (4.4) and Lemma 7, $a\ge d\ge m(Q)$ and $2r^2<4$. The inequality
-$$f_1(a,w)>\min\{2+2D_1(\eta),\,4\}\qquad(\tfrac94\le Q\le10^6,\ m(Q)\le a\le1,\ w\ge1)\tag{7.2}$$
-therefore contradicts Lemmas 5–7. It is verified in interval arithmetic by `code_A/verify_boxes.py`: the program covers the set of the $(Q,a)$ by boxes, chooses a number $\mu$ on each box, and checks the condition and the bound of (5.4) on the whole box. $D_1(\eta)=1-2I(2\eta)+I(4\eta)+\frac\eta2(1-I(4\eta))$ with $I(m)=\int_1^2t^{-m}dt=\frac{1-2^{1-m}}{m-1}$.
+**Case $9/4\le Q\le80$.** By Lemma 7(a), $2r^2<4$. So the inequality
+$$f_1(a,w)>\min\{2+2D_1(\eta),\,4\}\qquad(\tfrac94\le Q\le80,\ m(Q)\le a\le1,\ w\ge1)\tag{7.2}$$
+contradicts (7.1). It is verified in interval arithmetic by `code_A/verify_boxes.py`: the program covers the set of the $(Q,a)$ by boxes, chooses a number $\mu$ on each box, and checks the condition and the bound of (5.4) on the whole box. (It treats all $Q\le10^6$, with 4508 boxes.) $D_1(\eta)=1-2I(2\eta)+I(4\eta)+\frac\eta2(1-I(4\eta))$ with $I(m)=\int_1^2t^{-m}dt=\frac{1-2^{1-m}}{m-1}$.
 
-For $Q\le80$ Table 1 gives a second verification that needs only a calculator. *How to read it.* (4.1), Lemma 5 and Lemma 7(b) use only the inequality $s_K\le Qh_K^2$ on $U$, so they remain true if $Q$ is replaced there by a larger number. Let $Q_0\le Q\le Q_1$, $q_1=Q_1^{-1/2}$, $a_1=m(Q_1)$. Then $d\ge a_1$, the last column, $\min\{2+2D_1(\eta(Q_1)),U(a_1)\}$, is an upper bound of $2r^2$, and in Lemma 6 we may write $q_1$ for $q$ and $Q_0$ for the factor $Q$ in front of $a^2$.
+Table 1 gives a second verification that needs only a calculator. *How to read it.* (4.1), Lemma 5 and Lemma 7(b) use only the inequality $s_K\le Qh_K^2$ on $U$, so they remain true if $Q$ is replaced there by a larger number. Let $Q_0\le Q\le Q_1$, $q_1=Q_1^{-1/2}$, $a_1=m(Q_1)$. Then $d\ge a_1$, the last column, $\min\{2+2D_1(\eta(Q_1)),U(a_1)\}$, is an upper bound of $2r^2$, and in Lemma 6 we may write $q_1$ for $q$ and $Q_0$ for the factor $Q$ in front of $a^2$.
 *Lines with $\mu$:* for $a_1\le a\le1$ the condition in (5.4) holds, because $c(a)=2\mu^3Q_0a^2-(2-a)^3J_1(q_1,a)^+$ is increasing in $a$ ($J_1$ is decreasing in $a$ for $q<\frac23$) and positive at $a_1$. So $f_1\ge R(a):=Q_0a^2+\frac{(2-a)^4(3\mu-2+q_1a)}{4\mu^3}$. As $R''\ge2Q_0$ on $[a_1,1]$
 (this holds if $9\mu-6-4q_1+5q_1a_1\ge0$), $R\ge R(a_1)-\frac{(R'(a_1)^-)^2}{4Q_0}$; this is the entry "lower bound". *Lines without $\mu$:* the lower bound is $3\big(\frac{Q_0a_1^2(2-a_1)^2}{4-2q_1a_1}\big)^{2/3}$, from (5.5), because $a(2-a)$ and $1/(4-2q_1a)$ increase with $a$.
 
@@ -194,24 +202,27 @@ For $Q\le80$ Table 1 gives a second verification that needs only a calculator. *
 | 60 | 71.5 | 1.43 | 0.1578 | 0.0923 | 3.7685 | 3.7637 |
 | 71.5 | 80 | 1.41 | 0.1505 | 0.1494 | 3.9654 | 3.775 |
 
-**Case $Q\ge10^6$.** Then $q\le10^{-3}$, $2-\lambda=2q(4-3q)$, $1+\lambda\log2+\frac{\lambda^2}{2-\lambda}\le2.387+\frac{4}{2q(4-3q)}\le\frac{0.503}q$ and $\frac1\gamma\le1+3.01q$. So $m_2(Q)\ge\frac q{0.503}\exp(-3.01\,q\log\frac{0.503}q)\ge1.95\,q$ (the exponent is monotone in $q$). For $1.95q\le a\le1$ we get $Qa^2b^2\ge(1.95\cdot1.99)^2>15$, and (5.5) with $\varrho_1\le1$ gives $f_1\ge3(15/4)^{2/3}>7>2r^2$, a contradiction.
+**Case $Q\ge80$.** By Lemma 8, $1.34q\le a\le1$. The functions $a(2-a)$ and $\frac1{4-2qa}$ increase with $a$, so
+$$\frac{Qa^2b^2}{4\varrho_1}\ \ge\ \frac{1.34^2(2-1.34\,q)^2}{4-2.68\,q^2}\ \ge\ 1.549\ >\ \big(\tfrac43\big)^{3/2}=1.5396\ldots$$
+(the quotient in the middle decreases with $q$; put $q=q_0$). By (5.5) $f_1>4>2r^2$, a contradiction.
 
 So $\rho_K\equiv1$. $\square$ (Theorem 1)
 
 ### 7.2 Theorem 2 ($p=2$)
 
-Now $a\ge d^2\ge m(Q)^2$; in particular $a\ge16^{-\eta}$.
+Now $a\ge d^2\ge m(Q)^2$; in particular $a\ge16^{-\eta}$ for $Q\le9$.
 
 **Case $1<Q\le100/81$** ($\eta\le\frac1{10}$). We go back to (5.2), (5.3). There $a\ge16^{-1/10}>\frac34$, so $\kappa=\frac ab>\frac35$. We claim $\tilde t^{5/2}(1-\frac12qA)\ge W$. As $A=2-b/\tilde t$, the left side is $(1-q)\tilde t^{5/2}+\frac12qb\,\tilde t^{3/2}\ge(1-q)(1+\frac52\kappa^2x)+\frac12qb(1+\frac32\kappa^2x)$. Subtract $W=1+\frac32\kappa x-\frac12qa(1+\frac32x)$ and use $a+b=2$,
 $b\kappa^2+a=2\kappa$: the difference is at least $\eta\kappa x(\frac52\kappa-\frac32)\ge0$. Since $b=\ell^2\tilde t$ and $\ell^2=2-A$, (5.3) becomes $s_L(n_1)\ge\frac{(2-A)^3}{(2-qA)^2}$. Put $A'=2-A$, so $2-qA=A'+\eta A$. With $(1+z)^{-2}\ge1-2z+3z^2-4z^3$ $(z\ge0)$ and $Q\ge1+2\eta+3\eta^2$
 $$QA+\frac{A'^3}{(A'+\eta A)^2}\ \ge\ 2+6\eta^2\frac A{A'}-4\eta^3\frac{A^3}{A'^2}\ \ge\ 2+3.6\,\eta^2-0.4\,\eta^2,$$
 because $\frac34<A<1$. So $2r^2\ge2+3.2\eta^2$. But $\log(2-s)\le1-s$ and $1-t^{-4\eta}\le4\eta\log t$ give $D_2(\eta)\le2\eta^2(2\log2-1)<0.773\,\eta^2$. This contradicts Lemma 5.
 
-**Case $100/81\le Q\le10^6$.** The inequality
-$$f_2(a,w)>\min\{2+2D_2(\eta),\,2.62\}\qquad(\tfrac{100}{81}\le Q\le10^6,\ m(Q)^2\le a\le1,\ w\ge1)\tag{7.3}$$
-contradicts Lemmas 5–7. It is verified with (5.4) in interval arithmetic by `code_A/verify_boxes.py`; there $D_2$ is replaced by the larger function obtained from $\log(1+y)\le y-\frac{y^2}2+\frac{y^3}3$. (The quotient of $\min f_2-2$ and $2D_2$ is at least $1.38$ for $Q\le9$; it is smallest near $Q=3$.)
+**Case $100/81\le Q\le80$.** By Lemma 7(a), $2r^2<2.62$. So the inequality
+$$f_2(a,w)>\min\{2+2D_2(\eta),\,2.62\}\qquad(\tfrac{100}{81}\le Q\le80,\ m(Q)^2\le a\le1,\ w\ge1)\tag{7.3}$$
+contradicts (7.1). It is verified with (5.4) in interval arithmetic by `code_A/verify_boxes.py` (all $Q\le10^6$, 3265 boxes); there $D_2$ is replaced by the larger function obtained from $\log(1+y)\le y-\frac{y^2}2+\frac{y^3}3$. There is much room: the quotient of $\min f_2-2$ and $2D_2$ is at least $1.38$; it is smallest near $Q=3$.
 
-**Case $Q\ge10^6$.** As above $m_2(Q)\ge1.95q$, so $f_2\ge Qa\ge Qm_2(Q)^2\ge3.8>2.62>2r^2$, a contradiction.
+**Case $Q\ge80$.** By Lemma 8, $a\ge a_0:=1.34^2q^2$. As $\varrho_1\le1$ and $\varrho_3\le\varrho_2\le\frac32$, the number $z=1+\frac32(w-1)$ satisfies $w=\frac{2z+1}3$ and $f_2\ge\frac13Qa+\frac23Qaz+\frac{b^3}{4z^2}\ge\frac13Qa+3\big(\frac{Q^2a^2b^3}{36}\big)^{1/3}$.
+On $[a_0,1]$ the function $a^2(2-a)^3$ is at least $\min(a_0^2(2-a_0)^3,1)$, and $Qa_0=1.34^2$, $a_0<0.03$. So $f_2\ge\frac{1.34^2}3+3\big(\frac{1.34^4\cdot1.97^3}{36}\big)^{1/3}>3>2.62>2r^2$, a contradiction.
 
 So $\rho_K\equiv1$. $\square$ (Theorem 2)
 
@@ -226,7 +237,7 @@ $D$ is even and continuous, and the cosine transform is injective on even functi
 
 * (3.2), (3.4), $h_K(N)$ and (3.1) for bodies without symmetry, against the curvature of the level set $\|y\|_K=1$ computed by finite differences: agreement to $10^{-5}$ or better.
 * The inequalities (4.1) and (5.3) and the estimate of $W/\tilde t$, at 400 random points of such bodies: no violation, the smallest slack about $10^{-5}$.
-* For 18 bodies of revolution that satisfy (H1) (not (H2)): $d\ge4^{-\eta}$, $\frac1{4\pi}S_K(S^2)-1\le D_p(\eta)$ and $s_K(n_1)+s_L(n_1)\ge\min f_p$ hold; the last one with equality when the extremal normal is the axis. So Lemma 6 is sharp, and the two sides of (7.1) are far apart for every non-trivial body that satisfies (H1).
+* For 19 bodies of revolution that satisfy (H1) (not (H2)): $d\ge4^{-\eta}$, $\frac1{4\pi}S_K(S^2)-1\le D_p(\eta)$ and $s_K(n_1)+s_L(n_1)\ge\min f_p$ hold; the last one with equality when the extremal normal is the axis. So Lemma 6 is sharp, and the two sides of (7.1) are far apart for every non-trivial body that satisfies (H1).
 
 ## 9. Bearing on N110, and Lemma V
 
@@ -248,7 +259,7 @@ Smallest missing step: Lemma V, unchanged.
 
 ## 10. Literature and novelty
 
-* [RYZ12, Question 13]: "Let $K$ in $\mathbb R^3$ be a convex body containing the origin in its interior. If all one-dimensional central sections of $K$ have constant length and $K$ is of constant brightness, does it follow that $K$ is a ball?" ("suggested to us by Gardner"). We found no answer: the paper of Ryabogin and Yaskin (Proc. AMS 141 (2013), arXiv:1201.0544) contains counterexamples to other questions of the survey;
+* [RYZ12, Question 13] (text checked in the authors' file on the home page of V. Yaskin): "Let $K$ in $\mathbb R^3$ be a convex body containing the origin in its interior. If all one-dimensional central sections of $K$ have constant length and $K$ is of constant brightness, does it follow that $K$ is a ball?" (introduced by "We would like to add one more suggested to us by Gardner"). We found no answer: the paper of Ryabogin and Yaskin (Proc. AMS 141 (2013), arXiv:1201.0544) contains counterexamples to other questions of the survey;
 Gardner's update of *Geometric Tomography* (version 3.0, September 2026) does not mention the question; searches for "constant brightness" and "equichordal" on arXiv and in OpenAlex (22 December 2026) gave nothing. The related papers on equichordal points (arXiv:2501.02159, 2308.02956, 2108.12753, 2010.09864) treat other questions.
 * Constant width and constant brightness: Nakajima 1926 (smooth), Howard 2006. Constant width and an equichordal point (the difference body and the chordal symmetral are balls): [MM96]. $\mathrm IK$ and $\mathrm CK$ balls: [MM96, Theorem 3].
 * For two arbitrary bodies, equal central sections and equal projections do not imply congruence (Ryabogin–Yaskin 2013). Bodies with only one of the properties (H1), (H2) exist in abundance.
@@ -262,7 +273,7 @@ Standard tools: Talenti's method of level sets, the isoperimetric inequality on 
 2. Lemma 6: $h_K(n_1)^p\ge2-h_L(n_1)^p$, $a<1$, the use of (4.1) at $\theta\in\Omega$, and the algebra from $W/\tilde t$ to $J_p$.
 3. Lemma 3 for $Q\ge9$ and the definition of $Q$ as a supremum over $U$ only.
 4. Lemma 7(b): the rearranged inequality (6.1), the comparison argument, the weighted inequality; Lemma 4 for $C^{1,1}$ functions.
-5. The final inequality: the code, or Table 1.
+5. Lemma 8 and the final inequalities (7.2), (7.3): the code, and Table 1.
 
 ## 12. Proposed text for the sheet N110 (section "Our progress")
 
@@ -277,7 +288,7 @@ or if all sections of $K$ by planes through $o$ have the same area, then $K$ is 
 support function, $K\ne$ ball, and $Q$ the essential supremum of $s/h^2$ over the normals with $h<1$ (the chords have length $2$). On $\{\rho<1\}$ one gets
 $\Delta\log\rho\le2(1-Q^{-1/2})$ for $Q\le9$, and the isoperimetric inequality on the sphere bounds the surface area of $K$ from above. At a normal where $Q$ is attained, the
 relation between the curvatures at the two ends of a chord bounds the sum of the values of $s$ at two opposite normals, which is constant, from below. The
-two bounds contradict each other for every $Q>1$; for $Q$ in a compact interval this is an inequality between elementary functions checked by interval arithmetic.
+two bounds contradict each other for every $Q>1$; for $Q$ in a compact interval this is an inequality between elementary functions, checked with a table (chords) and by interval arithmetic (both cases).
 \item[(v)] \emph{Lemma V without the mean term.} If $\varphi\in C^3(S^2)$ is odd and $\int_{C_u}(\partial_u\varphi)^2$ is constant, then $\varphi=0$: this integral is the cosine
 transform of $\Delta|\nabla\varphi|^2+2\det\nabla^2\varphi$, and at a maximum of $|\nabla\varphi|$ the determinant vanishes.
 ```

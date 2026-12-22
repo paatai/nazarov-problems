@@ -1,10 +1,10 @@
 # STATUS — paper/central-section-perimeters
 
-## Version 1.1 (05:51 PT, 22 December 2026): dated note; depends on the checks of a new paper
+## Version 1.1 (06:50 PT, 22 December 2026): dated note; depends on a new paper
 
-The uniqueness question (U) of this paper has a negative answer (`targets/central-section-perimeters-2`; `paper/section-perimeters-nonuniqueness`, draft 1; hostile audit VALID, blind reconstruction and paper audits still open). The abstract, a dated note in Section 1.1, the last remark of Section 6 and Sections 8.1 and 8.2 say so now. One reference added ([NU]). The acknowledgment is the sentence prescribed for new versions, and the version line is printed on the first page.
-Theorems A, B, B' and C and their corollaries are not affected. No theorem, proof, number or label changed. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 1.1". If a check of the new paper fails, restore version 1, revision 1 (md5 below).
-18 pages. `main.tex` md5 `a8e83b1e4da607bfc1d3e12c5520101a`, `main.pdf` md5 `fcd15d3d077afbda3f0d06e9ce31bfc7`. Build: four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull boxes (two underfull lines in Section 9, as before). No git command that writes was run.
+The uniqueness question (U) of this paper has a negative answer (`targets/central-section-perimeters-2`, recorded as VERIFIED in its `AUDIT.md` at 06:34 PT; `paper/section-perimeters-nonuniqueness`, draft 1, before its paper audits). The abstract, a dated note in Section 1.1, the last remark of Section 6 and Sections 8.1 and 8.2 say so now. One reference added ([NU]). The acknowledgment is the sentence prescribed for new versions, and the version line is printed on the first page.
+Theorems A, B, B' and C and their corollaries are not affected. No theorem, proof, number or label changed. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 1.1". If the new paper is withdrawn, restore version 1, revision 1 (md5 below).
+18 pages. `main.tex` md5 `af30f4f61698a2f28c41a72aaec96215`, `main.pdf` md5 `f5e7a275495d7a14b09271736b9439d6`. Build: four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull boxes (two underfull lines in Section 9, as before). No git command that writes was run.
 
 The record of version 1 follows.
 

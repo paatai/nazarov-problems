@@ -1,0 +1,7 @@
+cube                     Q = 1.3255   Q(K_s)/Q(K), s = 1.0: min 0.8756  mean 0.9200  max 0.9563
+octahedron               Q = 1.1992   Q(K_s)/Q(K), s = 1.0: min 0.9563  mean 0.9917  max 1.0042
+cuboctahedron            Q = 1.1288   Q(K_s)/Q(K), s = 1.0: min 0.9671  mean 0.9755  max 0.9909
+cylinder (24-gon)        Q = 1.2019   Q(K_s)/Q(K), s = 1.0: min 0.9093  mean 0.9366  max 0.9907
+double cone (24-gon)     Q = 1.1646   Q(K_s)/Q(K), s = 1.0: min 0.9302  mean 0.9574  max 0.9970
+hexagonal prism          Q = 1.2713   Q(K_s)/Q(K), s = 1.0: min 0.8848  mean 0.9201  max 0.9657
+hexagonal double cone    Q = 1.1934   Q(K_s)/Q(K), s = 1.0: min 0.9555  mean 0.9771  max 1.0037

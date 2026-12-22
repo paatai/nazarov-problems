@@ -2,7 +2,7 @@
 # Numerical example of Section 11.2 (not used in the proofs).
 # K_1 = {sqrt(rho^2+a^2) + sqrt(z^2/9+a^2) <= a+sqrt(1+a^2)} (smoothed double cone, aspect ratio 3), K_2 = K_1 with a perturbation of fourfold symmetry,
 # equal perimeters of all central sections.  Part 1: the parameter a_0 at which the mode-4 block of the linearization is singular.  Part 2: Newton iteration.
-# Usage: python3 pair_aspect3.py [amplitude] [maximal degree] [number of multiples of 4]
+# Usage: python3 pair_aspect3.py [amplitude] [maximal degree] [largest mode divided by 4]; the stored output belongs to the default values 0.003 60 5.
 import sys,time
 import numpy as np
 from scipy.special import lpmv, gammaln, eval_legendre
@@ -50,8 +50,8 @@ def lowest(a):
 print("lowest eigenvalue of the mode-4 block (degree <= 90) at a=.12,.15,.2,.25:",[round(float(lowest(a)),6) for a in (.12,.15,.2,.25)])
 a0=brentq(lowest,0.12,0.29,xtol=1e-10); U,Sv,Vt=np.linalg.svd(O.mat(cone(a0),c)); ker=Vt[-1]
 print("a_0 = %.8f ; two smallest singular values %.1e, %.3f"%(a0,Sv[-1],Sv[-2]))
-eps=float(sys.argv[1]) if len(sys.argv)>1 else 0.05
-Lm=int(sys.argv[2]) if len(sys.argv)>2 else 36; KM=int(sys.argv[3]) if len(sys.argv)>3 else 3
+eps=float(sys.argv[1]) if len(sys.argv)>1 else 0.003
+Lm=int(sys.argv[2]) if len(sys.argv)>2 else 60; KM=int(sys.argv[3]) if len(sys.argv)>3 else 5
 nt=512; ns=Lm//2+8; nch=2*KM+2
 idx=[(4*k,l) for k in range(KM+1) for l in range(4*k,Lm+1,2)]
 x,w=np.polynomial.legendre.leggauss(2*ns); s=x[x>0]; ws=2*w[x>0]

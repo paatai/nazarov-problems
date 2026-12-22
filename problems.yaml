@@ -965,7 +965,7 @@ problems:
   year: 2016
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: question (a), the question that the source leaves open in words. M_λ is the almost centered maximal operator over dilates of a symmetric convex body K in ℝⁿ (λ = 0 centered, λ = 1 uncentered), and ε*(n,p,λ) is the best constant in ‖M_λf‖_p ≥ (1 + ε)‖f‖_p, f ≥ 0. The source proves ε* > 0 for λ > 0 with a bound that decays exponentially in n, and does not know the true dependence. Answer: for every fixed λ in (0,1] and every 1 < p < ∞ there is no decay. There is c_p > 0, depending only on p, with ‖M_λf‖_p^p ≥ (1 + c_p λ^(2max(p,3)))‖f‖_p^p for all n and all K, and ε* ≤ (p/(p−1))^(1/p) − 1 for all n and K. The proof compares averages over K with the heat semigroup: f oscillates at its own scales and a shift of the centre gains, or it oscillates little at every scale and the exact form of Doob’s inequality for a continuous martingale gives the gain. For λ = 1 and Euclidean balls or ellipsoids the best constant is A(n,p,1) = (p/(p−1))^(1/p) for every n (n = 1: Lerner, 2010). Dependence on λ (question (b), mentioned but not asked in the source): for every K ε* ≥ c(n,p)λ²; for balls λ² is the exact order as λ → 0 if n ≥ 3 and p > n/(n−2), there is no decay if n ≤ 2 or p < n/(n−2) (theorem of N023), and for n ≥ 3 and p = n/(n−2) the gain lies between cλ² and Cλ. At this critical exponent the order is exactly λ on radial non-increasing functions, and for every f in L^p the supremum over balls B(x,r) of (r^(n−2) times the mean of f)^p is at most C(n)(‖M₀f‖_p^p − ‖f‖_p^p), a quantitative form of Korry’s theorem that M₀ has no fixed point there. New as far as we can tell, except where credited. Open in question (b): for balls, n ≥ 3 and p = n/(n−2), the order as λ → 0 for general f (between λ² and λ); for bodies that are not ellipsoids, n ≥ 3 and p not smaller than the critical exponent of the centered operator M₀ (N023), the exact order (also between λ² and λ); the best power of λ in bounds that are uniform in n. Open refinements of question (a): the sharp constants for cubes (n ≥ 2, λ = 1) and for λ < 1'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: question (a), the question that the source leaves open in words. M_λ is the almost centered maximal operator over dilates of a symmetric convex body K in ℝⁿ (λ = 0 centered, λ = 1 uncentered), and ε*(n,p,λ) is the best constant in ‖M_λf‖_p ≥ (1 + ε)‖f‖_p, f ≥ 0. The source proves ε* > 0 for λ > 0 with a bound that decays exponentially in n, and does not know the true dependence. Answer: for every fixed λ in (0,1] and every 1 < p < ∞ there is no decay. There is c_p > 0, depending only on p, with ‖M_λf‖_p^p ≥ (1 + c_p λ^(2max(p,3)))‖f‖_p^p for all n and all K, and ε* ≤ (p/(p−1))^(1/p) − 1 for all n and K. The proof compares averages over K with the heat semigroup: f oscillates at its own scales and a shift of the centre gains, or it oscillates little at every scale and the exact form of Doob’s inequality for a continuous martingale gives the gain. For λ = 1 and Euclidean balls or ellipsoids the best constant is A(n,p,1) = (p/(p−1))^(1/p) for every n (n = 1: Lerner, 2010). Dependence on λ (question (b), mentioned but not asked in the source): for every K ε* ≥ c(n,p)λ²; for balls λ² is the exact order as λ → 0 if n ≥ 3 and p > n/(n−2), there is no decay if n ≤ 2 or p < n/(n−2) (theorem of N023), and for n ≥ 3 and p = n/(n−2) the gain lies between cλ² and Cλ. At this critical exponent the order is exactly λ on radial non-increasing functions, and for every f in L^p the supremum over balls B(x,r) of (r^(n−2) times the mean of f)^p is at most C(n)(‖M₀f‖_p^p − ‖f‖_p^p), a quantitative form of Korry’s theorem that M₀ has no fixed point there. For other bodies K the critical exponent p₀(K) of the centered operator M₀ (N023) takes the place of n/(n−2): there is no decay for p < p₀(K), and for p > p₀(K) the exact order is λ² if the boundary of K is of class C³, and between λ² and λ² log(1/λ) if K is a polytope. New as far as we can tell, except where credited. Open in question (b): for balls, n ≥ 3 and p = n/(n−2), the order as λ → 0 for general f (between λ² and λ); for other bodies, the order at p = p₀(K) and, if K is neither of class C³ nor a polytope, for p > p₀(K) (also between λ² and λ); for polytopes and p > p₀(K), whether the logarithm is necessary; for n ≥ 3, whether p₀(K) can be infinite (then the statement for p > p₀(K) is empty); the best power of λ in bounds that are uniform in n. Open refinements of question (a): the sharp constants for cubes (n ≥ 2, λ = 1) and for λ < 1'
   openness_file: catalog/openness/A2_weights.md
   status_refs:
   - label: A. K. Lerner, J. Anal. Math. 112 (2010) — the sharp lower bound on the line, by the rising sun lemma
@@ -1196,7 +1196,7 @@ problems:
   year: 2008
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: for the m-dimensional Riesz transform in ℝⁿ, 1 < m < n, two criteria are proved if n ≤ 52, and in every dimension if m ≤ 13 or n − m ≤ 3 (and for some further pairs). (1) The Riesz transform is bounded on L²(μ), μ non-atomic, if and only if μ has growth of degree m and the Jones energy condition (β-numbers) holds for all cubes; new is the necessity for 1 < m < n − 1 and measures that are not AD-regular. (2) The same with an explicit form in place of the Jones energy that plays the role of the total Menger curvature: for each fixed point it is a sum of squares, although no non-negative function of three points exists for m ≥ 2 (Farag). Open: the necessity in (1) for n ≥ 53, m ≥ 14 and n − m ≥ 4 (some of these pairs are also settled; the first open one is m = 20, n = 53), and there, by the solution of N046, only for measures that are not AD-regular. The method cannot cover all pairs: if m ≥ 62 and n − m ≥ 36, or m ≥ 32 and n − m ≥ 60, the only positive semi-definite form of this kind is the trivial one (proved with exact certificates)'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: for the m-dimensional Riesz transform in ℝⁿ, 1 < m < n, two criteria are proved if n ≤ 53, and in every dimension if m ≤ 13 or n − m ≤ 13 (and for some further pairs). (1) The Riesz transform is bounded on L²(μ), μ non-atomic, if and only if μ has growth of degree m and the Jones energy condition (β-numbers) holds for all cubes; new is the necessity for 1 < m < n − 1 and measures that are not AD-regular. (2) The same with an explicit form in place of the Jones energy that plays the role of the total Menger curvature: for each fixed point it is a sum of squares, although no non-negative function of three points exists for m ≥ 2 (Farag). Open: the necessity in (1) for n ≥ 54, m ≥ 14 and n − m ≥ 14 (some of these pairs are also settled; the first open ones are n = 54, 20 ≤ m ≤ 34), and there, by the solution of N046, only for measures that are not AD-regular. The method cannot cover all pairs: if m ≥ 62 and n − m ≥ 36, or m ≥ 32 and n − m ≥ 60, the only positive semi-definite form of this kind is the trivial one (proved with exact certificates); adding a non-negative function of three points to the identity never helps; and for these pairs the symmetry, the positivity and the growth of the pair and triple correlations of a measure alone do not bound the oscillation of the density'
   openness_file: catalog/openness/B_riesz.md
   status_refs:
   - label: D. Dąbrowski, X. Tolsa, Mem. Amer. Math. Soc. 321 (2026), no. 1634; codimension 1 solved
@@ -1216,7 +1216,7 @@ problems:
   target: riesz-null-forms-integer
   progress: partial
   result: partial
-  short_title: Criteria with β-numbers and of Menger curvature type for the L²-boundedness of the m-dimensional Riesz transform of a measure in ℝⁿ, if n ≤ 52, and in every dimension if m ≤ 13 or n−m ≤ 3
+  short_title: Criteria with β-numbers and of Menger curvature type for the L²-boundedness of the m-dimensional Riesz transform of a measure in ℝⁿ, if n ≤ 53, and in every dimension if m ≤ 13 or n−m ≤ 13
   keywords:
   - Riesz transforms
   - Menger curvature
@@ -1339,14 +1339,14 @@ problems:
   year: 2008
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the conjecture is proved in ℝ^d for all non-integer s ∈ (1, d) if d ≤ 50, and in every dimension if s ≤ 13 or d − s ≤ 3 (and for some further pairs). For these pairs the boundedness of the s-Riesz transform in L²(μ), μ non-atomic, implies the Wolff energy bound for every cube, and γ_(s,+)(E) ≤ C · C_(2(d−s)/3, 3/2)(E) for every compact set E; so all seven formulations on the sheet are answered. The proof is an exact identity that writes the L²(μ) norm of the s-Riesz transform of μ as a sum of non-negative square functions. The simplest form of the identity works for d ≤ 11 or min(s, d − s) ≤ 3; for the other pairs a kernel is added that does not change the triple integral (rational functions of the squared distances with positivity proved in exact arithmetic for some odd s, and integration over additional variables for the rest). New for 1 < s < d − 1 as far as we can tell; known before for s < 1 (Mateu–Prat–Verdera) and for d − 1 < s < d (Jaye–Nazarov–Reguera–Tolsa). Open: d ≥ 51, s > 13 and d − s > 3 (some of these pairs are also settled). The method cannot cover all pairs: if s ≥ 62 and d − s ≥ 36, or s ≥ 32 and d − s ≥ 60, the only positive semi-definite form of this kind is the trivial one (proved with exact certificates); this is no evidence against the conjecture. An earlier verified result stays on the sheet: for every 0 < s < d the bound holds for balanced measures on Cantor-type sets in which every cell has many well-separated children'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the conjecture is proved in ℝ^d for all non-integer s ∈ (1, d) if d ≤ 51, and in every dimension if s ≤ 13 or d − s ≤ 13 (and for some further pairs). For these pairs the boundedness of the s-Riesz transform in L²(μ), μ non-atomic, implies the Wolff energy bound for every cube, and γ_(s,+)(E) ≤ C · C_(2(d−s)/3, 3/2)(E) for every compact set E; so all seven formulations on the sheet are answered. The proof is an exact identity that writes the L²(μ) norm of the s-Riesz transform of μ as a sum of non-negative square functions. The simplest form of the identity works for d ≤ 11 or min(s, d − s) ≤ 3; for the other pairs a kernel is added that does not change the triple integral (rational functions of the squared distances with positivity proved in exact arithmetic for some odd s, integration over additional variables; and a Fourier transform that exchanges s and d − s). New for 1 < s < d − 1 as far as we can tell; known before for s < 1 (Mateu–Prat–Verdera) and for d − 1 < s < d (Jaye–Nazarov–Reguera–Tolsa). Open: d ≥ 52, s > 13 and d − s > 13 (some of these pairs are also settled). The method cannot cover all pairs: if s ≥ 62 and d − s ≥ 36, or s ≥ 32 and d − s ≥ 60, the only positive semi-definite form of this kind is the trivial one (proved with exact certificates); adding a non-negative function of three points to the identity never helps; and for these pairs the symmetry, the positivity and the growth of the pair and triple correlations of a measure alone do not bound the oscillation of the density; this is no evidence against the conjecture. An earlier verified result stays on the sheet: for every 0 < s < d the bound holds for balanced measures on Cantor-type sets in which every cell has many well-separated children'
   openness_file: catalog/openness/B_riesz.md
   papers:
   - riesz-square-function
   target: riesz-null-forms-integer
   progress: partial
   result: partial
-  short_title: The Mateu–Prat–Verdera conjecture (a bounded s-Riesz transform implies finite Wolff energy, s not an integer) is true in ℝ^d for d ≤ 50, and in every dimension for s ≤ 13 and for d−s ≤ 3
+  short_title: The Mateu–Prat–Verdera conjecture (a bounded s-Riesz transform implies finite Wolff energy, s not an integer) is true in ℝ^d for d ≤ 51, and in every dimension for s ≤ 13 and for d−s ≤ 13
   keywords:
   - Riesz transforms
   - Wolff energy
@@ -1358,6 +1358,7 @@ problems:
   - null forms
   - three-point kernels
   - Cantor sets
+  - duality by the Fourier transform
   recorded: '2026-12-22 00:15 PT'
   recorded_commit: '69d4f753'
 - id: N042
@@ -1427,14 +1428,14 @@ problems:
   year: 2011
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: proved in ℝ^d for all non-integer s ∈ (1, d − 1) if d ≤ 50, and in every dimension if s ≤ 13 or d − s ≤ 3 (and for some further pairs). For these pairs a finite measure μ with ℋ^s(supp μ) < ∞ is zero if it has growth μ(B(x, r)) ≤ Λr^s and a bounded s-Riesz transform on L²(μ), or if its s-Riesz transform is a bounded function; so both forms of the problem are answered. The proof is an exact identity that writes the L²(μ) norm of the s-Riesz transform of μ as a sum of non-negative square functions (sheet of N041); this gives finite Wolff energy, hence zero s-density almost everywhere. No maximum principle is used. New for 1 < s < d − 1 as far as we can tell. Open: d ≥ 51, s > 13 and d − s > 3 (some of these pairs are also settled). The method cannot cover all pairs: if s ≥ 62 and d − s ≥ 36, or s ≥ 32 and d − s ≥ 60, the only positive semi-definite form of this kind is the trivial one (proved with exact certificates). An earlier verified result stays on the sheet: for every 0 < s < d the statement holds for balanced measures on Cantor-type sets in which every cell has many well-separated children, also when the lower density vanishes everywhere'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: proved in ℝ^d for all non-integer s ∈ (1, d − 1) if d ≤ 51, and in every dimension if s ≤ 13 or d − s ≤ 13 (and for some further pairs). For these pairs a finite measure μ with ℋ^s(supp μ) < ∞ is zero if it has growth μ(B(x, r)) ≤ Λr^s and a bounded s-Riesz transform on L²(μ), or if its s-Riesz transform is a bounded function; so both forms of the problem are answered. The proof is an exact identity that writes the L²(μ) norm of the s-Riesz transform of μ as a sum of non-negative square functions (sheet of N041); this gives finite Wolff energy, hence zero s-density almost everywhere. No maximum principle is used. New for 1 < s < d − 1 as far as we can tell. Open: d ≥ 52, s > 13 and d − s > 13 (some of these pairs are also settled). The method cannot cover all pairs: if s ≥ 62 and d − s ≥ 36, or s ≥ 32 and d − s ≥ 60, the only positive semi-definite form of this kind is the trivial one (proved with exact certificates); adding a non-negative function of three points to the identity never helps; and for these pairs the symmetry, the positivity and the growth of the pair and triple correlations of a measure alone do not bound the oscillation of the density. An earlier verified result stays on the sheet: for every 0 < s < d the statement holds for balanced measures on Cantor-type sets in which every cell has many well-separated children, also when the lower density vanishes everywhere'
   openness_file: catalog/openness/B_riesz.md
   papers:
   - riesz-square-function
   target: riesz-null-forms-integer
   progress: partial
   result: partial
-  short_title: For non-integer s the s-Riesz transform of a nonzero s-dimensional measure in ℝ^d is unbounded, if d ≤ 50, and in every dimension if s ≤ 13 or d−s ≤ 3
+  short_title: For non-integer s the s-Riesz transform of a nonzero s-dimensional measure in ℝ^d is unbounded, if d ≤ 51, and in every dimension if s ≤ 13 or d−s ≤ 13
   keywords:
   - Riesz transforms
   - Hausdorff measure
@@ -1588,7 +1589,7 @@ problems:
   year: 2012
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the answer is yes for all integers 1 < n < d − 1 if d ≤ 52, and in every dimension if n ≤ 13 or d − n ≤ 3 (and for some further pairs). For these pairs every ℋⁿ-measurable set E ⊂ ℝ^d with 0 < ℋⁿ(E) < ∞ whose n-Riesz transform is bounded on L²(ℋⁿ|E) is n-rectifiable, without any assumption on the lower density. The proof bounds a square function by the Riesz transform through an exact identity (sheet of N041), and then uses theorems of Jaye–Nazarov–Tolsa, Edelen–Naber–Valtorta and Azzam–Tolsa. It does not use the solution of N046 (AD-regular measures, all pairs). New for 1 < n < d − 1 as far as we can tell. Open: d ≥ 53, n ≥ 14 and d − n ≥ 4 (some of these pairs are also settled; the first open one is n = 20, d = 53), and there, by the solution of N046, only sets whose lower density vanishes almost everywhere. The method cannot cover all pairs: if n ≥ 62 and d − n ≥ 36, or n ≥ 32 and d − n ≥ 60, the only positive semi-definite form of this kind is the trivial one (proved with exact certificates)'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the answer is yes for all integers 1 < n < d − 1 if d ≤ 53, and in every dimension if n ≤ 13 or d − n ≤ 13 (and for some further pairs). For these pairs every ℋⁿ-measurable set E ⊂ ℝ^d with 0 < ℋⁿ(E) < ∞ whose n-Riesz transform is bounded on L²(ℋⁿ|E) is n-rectifiable, without any assumption on the lower density. The proof bounds a square function by the Riesz transform through an exact identity (sheet of N041), and then uses theorems of Jaye–Nazarov–Tolsa, Edelen–Naber–Valtorta and Azzam–Tolsa. It does not use the solution of N046 (AD-regular measures, all pairs). New for 1 < n < d − 1 as far as we can tell. Open: d ≥ 54, n ≥ 14 and d − n ≥ 14 (some of these pairs are also settled; the first open ones are d = 54, 20 ≤ n ≤ 34), and there, by the solution of N046, only sets whose lower density vanishes almost everywhere. The method cannot cover all pairs: if n ≥ 62 and d − n ≥ 36, or n ≥ 32 and d − n ≥ 60, the only positive semi-definite form of this kind is the trivial one (proved with exact certificates); adding a non-negative function of three points to the identity never helps; and for these pairs the symmetry, the positivity and the growth of the pair and triple correlations of a measure alone do not bound the oscillation of the density'
   openness_file: catalog/openness/B_riesz.md
   status_refs:
   - label: Riesz transforms and uniform rectifiability in higher codimension, preprint (2026); the AD-regular case only (N046)
@@ -1605,7 +1606,7 @@ problems:
   target: riesz-null-forms-integer
   progress: partial
   result: partial
-  short_title: A set E ⊂ ℝ^d with 0 < ℋⁿ(E) < ∞ and bounded n-Riesz transform is n-rectifiable, for 1 < n < d − 1 if d ≤ 52, and in every dimension if n ≤ 13 or d−n ≤ 3
+  short_title: A set E ⊂ ℝ^d with 0 < ℋⁿ(E) < ∞ and bounded n-Riesz transform is n-rectifiable, for 1 < n < d − 1 if d ≤ 53, and in every dimension if n ≤ 13 or d−n ≤ 13
   keywords:
   - Riesz transforms
   - rectifiability
@@ -1790,6 +1791,7 @@ problems:
     url: https://doi.org/10.6084/m9.figshare.35233315
   papers:
   - cauchy-pv-zero-density
+  - pv-cauchy-structure
   target: pv-cauchy-measures-2
   progress: partial
   result: partial
@@ -1850,14 +1852,14 @@ problems:
   year: 2016
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the answer is yes in ℝ^d for all non-integer s ∈ (1, d − 1) if d ≤ 50, and in every dimension if s ≤ 13 or d − s ≤ 3 (and for some further pairs). For these pairs the boundedness of the d Riesz kernels x_j/|x|^(s+1) on L²(μ), μ non-atomic, already implies the Wolff energy bound for every cube, and they are homogeneous odd kernels. This is the Mateu–Prat–Verdera conjecture (N041) for these pairs; the proof is on the sheet of N041. New for 1 < s < d − 1 as far as we can tell. Open: d ≥ 51, s > 13 and d − s > 3 (some of these pairs are also settled); there the other homogeneous kernels may help. The method cannot cover all pairs: if s ≥ 62 and d − s ≥ 36, or s ≥ 32 and d − s ≥ 60, the only positive semi-definite form of this kind is the trivial one (proved with exact certificates)'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the answer is yes in ℝ^d for all non-integer s ∈ (1, d − 1) if d ≤ 51, and in every dimension if s ≤ 13 or d − s ≤ 13 (and for some further pairs). For these pairs the boundedness of the d Riesz kernels x_j/|x|^(s+1) on L²(μ), μ non-atomic, already implies the Wolff energy bound for every cube, and they are homogeneous odd kernels. This is the Mateu–Prat–Verdera conjecture (N041) for these pairs; the proof is on the sheet of N041. New for 1 < s < d − 1 as far as we can tell. Open: d ≥ 52, s > 13 and d − s > 13 (some of these pairs are also settled); there the other homogeneous kernels may help. The method cannot cover all pairs: if s ≥ 62 and d − s ≥ 36, or s ≥ 32 and d − s ≥ 60, the only positive semi-definite form of this kind is the trivial one (proved with exact certificates); adding a non-negative function of three points to the identity never helps; and for these pairs the symmetry, the positivity and the growth of the pair and triple correlations of a measure alone do not bound the oscillation of the density'
   openness_file: catalog/openness/B_riesz.md
   papers:
   - riesz-square-function
   target: riesz-null-forms-integer
   progress: partial
   result: partial
-  short_title: Boundedness of the homogeneous odd Calderón–Zygmund operators (the Riesz kernels suffice) implies the Wolff energy bound, if d ≤ 50, and in every dimension if s ≤ 13 or d−s ≤ 3
+  short_title: Boundedness of the homogeneous odd Calderón–Zygmund operators (the Riesz kernels suffice) implies the Wolff energy bound, if d ≤ 51, and in every dimension if s ≤ 13 or d−s ≤ 13
   keywords:
   - Calderón–Zygmund operators
   - homogeneous odd kernels
@@ -1896,7 +1898,7 @@ problems:
   year: 2016
   literature_status: UNCLEAR
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the question is answered for every s ∈ (0,d) if d ≤ 50, and in every dimension d ≥ 2 for 0 < s ≤ 13 and for s ≥ d−3 (and for some further pairs). For these pairs let μ be a non-atomic locally finite measure on ℝᵈ. If the square function of Jaye, Nazarov and Tolsa is bounded on L²(μ), then so are all singular integrals with smooth odd s-dimensional kernels: (iii) ⇒ (i), hence (iii) ⇒ (ii). If the s-Riesz transform alone is bounded on L²(μ), the same conclusion holds, so (ii) ⇒ (i). The norms are bounded by a constant times the norm of the given operator. The proofs are direct: Plancherel’s theorem in log|x−y|, spherical harmonics, symmetrization over triples of points, and the T1 theorem for non-doubling measures; no β-numbers, no approximation by planes, no compactness. For s < 1 the density of the Wolff energy appears as an intermediate quantity. For s > 1 the symmetrized Riesz kernel changes sign; the proof uses that ∫|Rˢν|²dν is still a sum of squares (problem N041) and an algebraic criterion for forms of triples at one scale. For s > 1 the simpler comparison of single triangles is impossible (proved). Known before: the equivalences themselves, through the energies; that the Riesz transform alone suffices for s < 1 (Mateu–Prat–Verdera 2005), for s = 1, d = 2 (Tolsa 2004) and for s ≥ d−1 (Jaye–Nazarov–Reguera–Tolsa 2020, Dąbrowski–Tolsa 2026). New as far as we can tell: the direct proofs. Open: d ≥ 51, s > 13 and d−s > 3 (some of these pairs are also settled).'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the question is answered for every s ∈ (0,d) if d ≤ 51, and in every dimension d ≥ 2 for 0 < s ≤ 13 and for s ≥ d−13 (and for some further pairs). For these pairs let μ be a non-atomic locally finite measure on ℝᵈ. If the square function of Jaye, Nazarov and Tolsa is bounded on L²(μ), then so are all singular integrals with smooth odd s-dimensional kernels: (iii) ⇒ (i), hence (iii) ⇒ (ii). If the s-Riesz transform alone is bounded on L²(μ), the same conclusion holds, so (ii) ⇒ (i). The norms are bounded by a constant times the norm of the given operator. The proofs are direct: Plancherel’s theorem in log|x−y|, spherical harmonics, symmetrization over triples of points, and the T1 theorem for non-doubling measures; no β-numbers, no approximation by planes, no compactness. For s < 1 the density of the Wolff energy appears as an intermediate quantity. For s > 1 the symmetrized Riesz kernel changes sign; the proof uses that ∫|Rˢν|²dν is still a sum of squares (problem N041) and an algebraic criterion for forms of triples at one scale. For s > 1 the simpler comparison of single triangles is impossible (proved). Known before: the equivalences themselves, through the energies; that the Riesz transform alone suffices for s < 1 (Mateu–Prat–Verdera 2005), for s = 1, d = 2 (Tolsa 2004) and for s ≥ d−1 (Jaye–Nazarov–Reguera–Tolsa 2020, Dąbrowski–Tolsa 2026). New as far as we can tell: the direct proofs. Open: d ≥ 52, s > 13 and d−s > 13 (some of these pairs are also settled).'
   openness_file: catalog/openness/B_riesz.md
   status_refs:
   - label: B. Jaye, T. Wang, arXiv preprint (June 2026); the usual square function without AD-regularity implies rectifiability for weakly flat supports, by a geometric construction
@@ -1919,7 +1921,7 @@ problems:
   target: square-function-sio-direct
   progress: partial
   result: partial
-  short_title: 'If the square function of a measure is bounded on L², so are all singular integrals with odd kernels: direct proofs, without geometric energies, for all 0 < s < d if d ≤ 50, and for s ≤ 13 or s ≥ d−3'
+  short_title: 'If the square function of a measure is bounded on L², so are all singular integrals with odd kernels: direct proofs, without geometric energies, for all 0 < s < d if d ≤ 51, and for s ≤ 13 or s ≥ d−13'
   keywords:
   - square functions
   - singular integrals with odd kernels
@@ -3139,10 +3141,11 @@ problems:
     locator: Lemma 6.1
   papers:
   - nodal-count-small-potentials
+  - nodal-count-near-round-metrics
   target: nodal-count-perturbed-metrics
   progress: full
   result: disproved
-  short_title: 'Nodal components on a perturbed sphere: the random-wave count fails for most eigenfunctions of generic metrics in open sets that reach the round metric, and for an open cone of small potentials'
+  short_title: 'Perturbed sphere: most individual eigenfunctions violate the random-wave count of nodal components, for generic metrics in open sets that reach the round one and for small potentials in an open cone'
   keywords:
   - nodal components
   - nodal domains
@@ -3647,6 +3650,9 @@ problems:
     url: https://doi.org/10.1007/s00454-003-2868-y
   - label: M. Fradelizi, Electron. J. Probab. 14 (2009), 2068–2090; independent proof of the sharp inequalities for s-concave measures
     url: https://doi.org/10.1214/EJP.v14-695
+  papers:
+  - dilation-lifting
+  - dilation-from-dimension-free
   target: dilation-from-dimension-free-2
   progress: partial
   result: partial
@@ -4620,7 +4626,7 @@ problems:
   year: 1993
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the sharp exponent is π when one of the two sets is an interval (corollary of Tikhonov–Yuditskii 2020); the conjectured exponent π/2 fails already for two intervals (essentially known: Reznikov 2010). For the same pairs an unrefereed 2026 preprint of Abreu and Speckbacher gives more: among sets of given measures, one of them an interval, two intervals are exactly the worst case. Open: the optimal exponent for two general sets, which lies between π and 10.6'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the printed inequality (exponent π/2) is false, by the classical asymptotics for two intervals (essentially known: Reznikov 2010); the open question is whether the exponent π is right for all sets E, Σ of finite measure. What is proved here is the exponent π for every set E if Σ lies in boundedly many intervals that are far apart compared with their length: for every q and every η ∈ (0,1] there are K and C, depending only on q and η, such that C(E,Σ) ≤ C·exp((π+η)·b·|E|) for every measurable E of finite measure whenever Σ is contained in at most q intervals of length at most b with mutual distances of at least K·b (the exponent π·b·|E| is best possible if Σ contains an interval of length b; the K of the proof is enormous). For boundedly many intervals at arbitrary positions there is a reduction: if Σ is contained in at most q intervals of length at most b, then every E with 0 < |E| < ∞ can be replaced by a union E* of at most Q₀(q,η,κ) intervals with |E*| ≤ |E|/(1−κ) at the cost of a factor C(q,η,κ)·exp(η·b·|E|). Both statements hold with E and Σ exchanged and are new as far as we can tell. Earlier result: the exponent is π if one of the two sets is an interval (short corollary of Tikhonov–Yuditskii 2020; for these pairs an unrefereed 2026 preprint of Abreu and Speckbacher gives more: two intervals are exactly the worst case). Open: two general sets, where only π ≤ optimal exponent < 10.6 is known; already the case that Σ consists of two intervals whose distance is comparable to their lengths'
   openness_file: catalog/openness/E1_uncertainty.md
   status_refs:
   - label: L. D. Abreu, M. Speckbacher, arXiv preprint (2026, unrefereed; automated assistance disclosed by the authors) — if one set is an interval, the norm of the localization operator is largest when the other one is an interval, too (Conjecture 1 of Donoho and Stark 1989)
@@ -4628,10 +4634,15 @@ problems:
     locator: Thm 1.1
   - label: A. Reznikov, C. R. Math. Acad. Sci. Paris 348 (2010) — asymptotics of the sharp constant for two intervals
     url: https://doi.org/10.1016/j.crma.2009.10.029
-  target: abn-constant
+  - label: O. Kovrijkine, Proc. Amer. Math. Soc. 129 (2001) — spectra in n intervals at arbitrary positions, constants that do not depend on the positions
+    url: https://arxiv.org/abs/math/0012186
+    locator: Thm 2
+  papers:
+  - abn-constant
+  target: distributional-uncertainty-3
   progress: partial
   result: partial
-  short_title: Sharp exponent in the Amrein–Berthier–Nazarov uncertainty principle
+  short_title: 'Exponent in the Amrein–Berthier–Nazarov uncertainty inequality: the printed value π/2 is false; π is right if one set is an interval or a union of few, far apart intervals; open for two general sets'
   keywords:
   - uncertainty principle
   - Amrein–Berthier–Nazarov inequality
@@ -4639,6 +4650,9 @@ problems:
   - annihilating pairs
   - sharp exponents
   - Remez inequality
+  - Turán lemma
+  - multiband signals
+  - time-frequency concentration
   recorded: '2026-12-05 23:51 PT'
   recorded_commit: 'aaeca029'
 - id: N132

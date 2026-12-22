@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # AUDIT — target `almost-centered-lambda` (N029; 22 December 2026, PT)
 
-Part 3 (question (a), fixed λ) stands first. Then Part 5 (question (b), the endpoint for balls), the place for Part 4 (question (b), other bodies), and Parts 1 and 2 (question (b), the dependence on λ) as recorded at 03:10 PT.
+Part 3 (question (a), fixed λ) stands first. Then Part 5 (question (b), the endpoint for balls), Part 4 (question (b), other bodies), and Parts 1 and 2 (question (b), the dependence on λ) as recorded at 03:10 PT.
 
 ## Part 3 (22 December 2026, 05:02 PT), question (a) for every fixed λ: VERIFIED — N029 is recorded as solved
 
@@ -49,7 +49,7 @@ Known: a gain for each n, by a compactness argument (source, Theorem 1 and Lemma
 
 ### Open refinements
 
-Sharp constants (cubes and n ≥ 2 for λ = 1; λ < 1); the order as λ → 0 for balls and p = n/(n−2) (see Part 5), and for bodies that are not ellipsoids if n ≥ 3 and p is large; the best power of λ in bounds that are uniform in n (between 2 and 2max(p,3)).
+Sharp constants (cubes and n ≥ 2 for λ = 1; λ < 1); the order as λ → 0 for balls and p = n/(n−2) (see Part 5), and for bodies that are not ellipsoids what Part 4 leaves open; the best power of λ in bounds that are uniform in n (between 2 and 2max(p,3)).
 
 ## Part 5 (22 December 2026, 06:36 PT), question (b), balls, n ≥ 3, the endpoint p₀ = n/(n−2): VERIFIED — partial
 
@@ -97,9 +97,48 @@ Known: no non-zero fixed point of M₀ in L^(p₀) (Korry; Zbarsky for all bodie
 
 Question (b), balls, n ≥ 3, p = n/(n−2), general f: the order between λ² and λ. Missing is the additivity of the fluxes of several poles (`constructor_A5.md`, Section 5).
 
-## Part 4 (`constructor_A4.md`), question (b), bodies other than balls: PLACE KEPT, NOT RECORDED
+## Part 4 (22 December 2026, 06:53 PT), question (b) for bodies other than balls: VERIFIED — addition to N029 (already recorded as solved)
 
-Hostile audit: VALID, with two fixes of wording (`audit_hostile_A4.md`). The blind reconstruction was not finished when Part 5 was recorded. Nothing of Part 4 is on the sheet; the next free item number there is (xvi).
+M_λ, ε*_K(p,λ) as below; p_0(K) ∈ (1,∞] is the supremum of the exponents p with ε*_K(p,0) > 0, the critical exponent of the centred operator (N023). 𝒮_K: all 0 ≤ F ∈ L¹_loc with A_rF ≤ F a.e. for every r > 0; F̂(x) = lim_{r→0}A_rF(x).
+
+| Statement | Hostile audit | Blind reconstruction (level 1) | Sheet |
+|---|---|---|---|
+| **Theorem 1.** ∂K ∈ C³, p > p_0(K): cλ² ≤ ε*_K(p,λ) ≤ Cλ², 0 < λ ≤ 1 | VALID | VALID, own proof | (xvi) |
+| **Theorem 2.** K a polytope, p > p_0(K): cλ² ≤ ε*_K(p,λ) ≤ Cλ² log(2/λ) | VALID | VALID, own proof | (xvi) |
+| **Proposition 3.** (a) F̂ exists everywhere, A_rF ≤ F̂; (b) ∂K ∈ C³: M_λ(F^θ) ≤ (1+Cλ²)F̂^θ; (c) polytopes: λ² log(1/λ) | VALID | VALID, own proof | (xvi), (b) with proof |
+| p < p_0(K): no decay | VALID | VALID, own proof (Jensen) | (xvi) |
+| p = p_0(K) < ∞, and other bodies for p ≥ p_0(K): between λ² and λ | VALID (uses N023 at p = p_0(K)) | not in the statements | (xvi) |
+
+*Limits.* The statements for p > p_0(K) are empty if p_0(K) = ∞: this is so for n ≤ 2, and for n ≥ 3 it is not known whether it can happen. The value of p_0(K) is not known for any K with p_0(K) > n/(n−2).
+
+### Files
+
+| File | md5 | Role |
+|---|---|---|
+| `constructor_A4.md` | audited ea1641d0172aafbf69b53a937e2ee4a0; now 4460088d6bce4118b809ee8c16002331 (errata appended) | constructor |
+| `blind_statements_A4.md` | ac9f9a4f70c10153f38b265407cf0956 | statements for the blind reader |
+| `audit_hostile_A4.md` | cd81ce2760cf92b8a0bcd52581743323 (verdict 05:30 PT) | hostile audit |
+| `blind_reconstruction_A4.md` | 36c071e417c33377c25db4029ee4360b (final 06:48 PT) | blind reconstruction, level 1 |
+
+`code_audit_A4/`: numerical evidence only.
+
+### Checks
+
+- **Hostile audit.** Every inequality derived again, also the lower bound of the first file. No gap. Two fixes of wording (below).
+- **Blind reconstruction.** Complete own proofs; the reader opened only the statements file and the rules. The same idea (increasing bodies, Green's formula with a function U ≥ 0 that vanishes on the boundary, strict concavity of t^θ), carried out differently: the family starts from (1−2λ)K, so the speed of the boundary is at least cλ; an explicit smooth function U for polytopes, with a separate estimate of thin strips near the edges; Theorems 1 and 2 through weak limits of measures and upper semicontinuity instead of compactness in L¹_loc. No correction of the statements.
+- **Recorder.** He is the hostile auditor. He opened the statements file and the blind reconstruction after his verdict was saved (05:30 PT), and read the final version of the reconstruction line by line; no error. The proof for bodies of class C³ on the sheet follows it.
+
+### Fixes
+
+W1: say that the statements for p > p_0(K) are empty if p_0(K) = ∞. W2: justify the gain at every p < p_0(K) (Jensen's inequality, blind reconstruction, Step 0; also in N023) and the failure at p = p_0(K) (N023). Both are on the sheet and in the errata of `constructor_A4.md`.
+
+### Not on the sheet (one check only)
+
+`audit_hostile_A4.md`, Section 4: A1 (the logarithm is sharp for the sweeping argument, not for the theorem), A2 (p_0(K) < ∞ for bodies close to an ellipsoid), A3 (for n ≥ 3, p_0(K) = ∞ if and only if 𝒮_K contains only constants; this uses a bound that the record of N023 marks as read only). Numerically p_0 ≤ 4.9 for the cube in ℝ³ (|x|^{−β} ∈ 𝒮_K for β ≤ 0.62).
+
+### Open
+
+Whether the logarithm is necessary for polytopes; p > p_0(K) for bodies that are neither of class C³ nor polytopes; the order at p = p_0(K); the value of p_0(K).
 
 ## Parts 1 and 2 (22 December 2026, 03:10 PT), question (b): VERIFIED
 

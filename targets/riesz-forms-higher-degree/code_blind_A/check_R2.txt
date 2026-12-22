@@ -1,3 +1,4 @@
+Curated by Paata Ivanisvili
 (1) constants: quadrature against formula
    d=3 s=1.5 j=1  8.37758041  8.37758041
    d=3 s=1.5 j=2  21.96649800  21.96649800

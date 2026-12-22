@@ -1,0 +1,10 @@
+mu = 0.402808
+limits: line -1.13931   theta=1/2 -1.18371   theta=2 -1.26107
+n =    5   line -1.52857   alpha=n/2 -1.56659   alpha=2n -1.61454     lambda_line - quotient(alpha=2n) = 0.1922
+n =   10   line -1.40281   alpha=n/2 -1.44230   alpha=2n -1.50299     lambda_line - quotient(alpha=2n) = 0.3168
+n =   20   line -1.32165   alpha=n/2 -1.36255   alpha=2n -1.42917     lambda_line - quotient(alpha=2n) = 0.4808
+n =   40   line -1.26699   alpha=n/2 -1.30898   alpha=2n -1.37955     lambda_line - quotient(alpha=2n) = 0.7119
+n =   80   line -1.22921   alpha=n/2 -1.27197   alpha=2n -1.34503     lambda_line - quotient(alpha=2n) = 1.0360
+n =  160   line -1.20276   alpha=n/2 -1.24604   alpha=2n -1.32065     lambda_line - quotient(alpha=2n) = 1.4911
+n =  320   line -1.18414   alpha=n/2 -1.22777   alpha=2n -1.30333     lambda_line - quotient(alpha=2n) = 2.1322
+n =  640   line -1.17100   alpha=n/2 -1.21487   alpha=2n -1.29103     lambda_line - quotient(alpha=2n) = 3.0366

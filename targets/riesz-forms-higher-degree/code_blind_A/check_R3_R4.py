@@ -5,6 +5,7 @@
 import numpy as np
 from math import gamma, pi, log
 from scipy.integrate import quad, dblquad
+print('Curated by Paata Ivanisvili')
 def ps(s, r, u, big=False):  # x=0, y=e, |z|=r (or 1/r if big), angle u at x; K(v)=v|v|^{-s-1}; formulas without cancellation
     c = np.cos(u); h = 2 * np.sin(u / 2) ** 2                       # h = 1-c
     L = np.log1p(np.where(r < 0.5, r * r - 2 * r * c, 0))          # used only for r < 1/2

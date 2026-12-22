@@ -2,14 +2,14 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A (level 1): constant perimeters of central sections near the ball
 
-Problem N114 (with N115). Statements: `blind_statements_A.md`, md5 `d791bd025abfea352dae9de446c05834`. Started 22 December 2026, 06:20 PT. First version 06:40 PT.
+Problem N114 (with N115). Statements: `blind_statements_A.md`, md5 `d791bd025abfea352dae9de446c05834`. Started 22 December 2026, 06:20 PT. First version (all proofs) 06:31 PT; final version 06:47 PT (new notation in Section 5; Sections 10 and 12–14 added or extended; the proofs of Sections 2–9 are otherwise unchanged).
 
 ## 0. Verdicts
 
 | Claim | Verdict | Where |
 |---|---|---|
 | Theorem 1 | **VALID** | Section 9 |
-| Theorem 2 | **VALID, and more is true:** the hypothesis on $\|E\|_{C^4}$ is not needed; $E\in H^{1/2}$ holds automatically, and the reverse inequality $\|E\|_{H^{1/2}}\le C\|\rho_2-\rho_1\|_{L^2}$ is true as well (Theorem 2′ below) | Sections 2–8 |
+| Theorem 2 | **VALID, and more is true:** the hypothesis on $\|E\|_{C^4}$ is not needed; $E\in H^{1/2}$ holds automatically, and the reverse inequality $\|E\|_{H^{1/2}}\le C\|\rho_2-\rho_1\|_{L^2}$ is true as well (Theorem 2′ below). The hypothesis on $K_1$ cannot be weakened to Hausdorff closeness in this form (Section 10) | Sections 2–8 |
 | Corollary 3 | **VALID** | Section 9 |
 
 Level 1 only, no hints. All proofs are complete and by hand. Nothing is imported except standard facts: the maximal theorem, the area formula, Liouville's theorem, the representation theory of $SO(3)$, values of Legendre functions at $0$.
@@ -71,12 +71,12 @@ For smooth even $f$ apply it to $T=\frac12\nabla f\otimes\nabla f$: $H=a$, which
 
 **Lemma 4.** Let $G:=f+H$. Then $R^{-1}E=G+e$ with $\|e\|_{L^2}\le C\sqrt{\varepsilon_0}\,\big(\|f\|_{L^2}+\||\nabla f|^2\|_{L^2}\big)$.
 
-*Proof.* Let $\Lambda(a,b)=\sqrt{a^2+b^2}$. For every $u$, $\mathrm{per}_{K_i}(u)=\int_0^{2\pi}\Lambda(\rho_i,\rho_i')\,ds$, the length of the closed Lipschitz curve $\rho_i(\gamma(s))\gamma(s)$; $'$ is the derivative along $C_u$. By Fubini's theorem $\rho_i'=\partial_\tau\rho_i$ a.e. on $C_u$ for almost every $u$. By Taylor's formula, with $\rho_t=\rho_1+tf$,
+*Proof.* Let $\Lambda(r,q)=\sqrt{r^2+q^2}$; $\Lambda_1,\Lambda_2,\Lambda_{11},\dots$ are its partial derivatives. For every $u$, $\mathrm{per}_{K_i}(u)=\int_0^{2\pi}\Lambda(\rho_i,\rho_i')\,ds$, the length of the closed Lipschitz curve $\rho_i(\gamma(s))\gamma(s)$; $'$ is the derivative along $C_u$. By Fubini's theorem $\rho_i'=\partial_\tau\rho_i$ a.e. on $C_u$ for almost every $u$. By Taylor's formula, with $\rho_t=\rho_1+tf$,
 $$\Lambda(\rho_2,\rho_2')-\Lambda(\rho_1,\rho_1')=\Lambda_1f+\Lambda_2f'+\int_0^1(1-t)\big[\Lambda_{11}f^2+2\Lambda_{12}ff'+\Lambda_{22}f'^2\big]_{(\rho_t,\rho_t')}dt,$$
 $\Lambda_1,\Lambda_2$ at $(\rho_1,\rho_1')$. As $\rho_1\in C^2$, $\int_{C_u}\Lambda_2f'=-\int_{C_u}f\,(\Lambda_{12}\rho_1'+\Lambda_{22}\rho_1'')$ and $\rho_1''=\nabla^2\rho_1(\tau,\tau)$. So
 $$E=Rf+X(af)+X\big(\tfrac12(\partial_\tau f)^2\big)+X(Q),\tag{5.1}$$
 $$a=\Lambda_1-1-\Lambda_{12}\,\partial_\tau\rho_1-\Lambda_{22}\nabla^2\rho_1(\tau,\tau),\qquad Q=\int_0^1(1-t)\big[\Lambda_{11}f^2+2\Lambda_{12}f\partial_\tau f+(\Lambda_{22}-1)(\partial_\tau f)^2\big]dt .$$
-Here $\Lambda_1=\frac a\Lambda$, $\Lambda_{11}=\frac{b^2}{\Lambda^3}$, $\Lambda_{12}=-\frac{ab}{\Lambda^3}$, $\Lambda_{22}=\frac{a^2}{\Lambda^3}$, at $a=\rho_1$ or $\rho_t$ (within $2\varepsilon_0$ of $1$) and $b=\partial_\tau\rho_1$ (at most $\varepsilon_0$) or $\partial_\tau\rho_t$ (at most $C\sqrt{\varepsilon_0}$, Lemma 1). $\partial_\theta$ replaces $\partial_\tau h$ by $\partial_{J\tau}h$, which has the same bound. So for $j\le2$: $|\partial_\theta^ja|\le C\varepsilon_0$ and $|\partial_\theta^jQ|\le C\sqrt{\varepsilon_0}(f^2+|\nabla f|^2)$. All functions in (5.1) are invariant under $\tau\mapsto-\tau$. Apply $R^{-1}$: $R^{-1}E=f+S(af)+H+S(Q)$, use Lemma 2 and $f^2\le2\varepsilon_0|f|$. $\square$
+The derivatives in $a$ are taken at $(\rho_1,\partial_\tau\rho_1)$, those in $Q$ at $(\rho_t,\partial_\tau\rho_t)$. We have $\Lambda_1=r/\Lambda$, $\Lambda_{11}=q^2/\Lambda^3$, $\Lambda_{12}=-rq/\Lambda^3$, $\Lambda_{22}=r^2/\Lambda^3$, where $r=\rho_1$ or $\rho_t$ is within $2\varepsilon_0$ of $1$, and $q=\partial_\tau\rho_1$ (at most $\varepsilon_0$) or $q=\partial_\tau\rho_t$ (at most $C\sqrt{\varepsilon_0}$, Lemma 1). $\partial_\theta$ replaces $\partial_\tau h$ by $\partial_{J\tau}h$, which has the same bound. So for $j\le2$: $|\partial_\theta^ja|\le C\varepsilon_0$ and $|\partial_\theta^jQ|\le C\sqrt{\varepsilon_0}(f^2+|\nabla f|^2)$. All functions in (5.1) are invariant under $\tau\mapsto-\tau$. Apply $R^{-1}$: $R^{-1}E=f+S(af)+H+S(Q)$, use Lemma 2 and $f^2\le2\varepsilon_0|f|$. $\square$
 
 ## 6. Lemma 5 (Jörgens' theorem for generalised solutions)
 
@@ -144,17 +144,38 @@ Theorem 2 is the special case in which also $\|E\|_{C^4}\le\varepsilon_0$. If $E
 
 **Corollary 3.** Let $L$ be a 3-dimensional subspace. $K\cap L$ is an origin-symmetric convex body in $L$, $(1-\varepsilon_0)r(B\cap L)\subset K\cap L\subset(1+\varepsilon_0)r(B\cap L)$, and all its sections by 2-dimensional subspaces of $L$ have the same perimeter $c$. By Theorem 1 it is a ball, centred at $0$ by symmetry, of radius $c/(2\pi)$. Every point of $\mathbb R^n$ lies in some $L$, so $K$ is the ball of radius $c/(2\pi)$. $\square$
 
-## 10. Remarks
+## 10. The hypothesis on $K_1$ is needed
+
+**Proposition.** For every $\varepsilon\in(0,1/100)$ there are origin-symmetric convex bodies $K_1$ and $K_2^h$ ($0<h<h_0(\varepsilon)$) between $(1-\varepsilon)B$ and $(1+\varepsilon)B$ with
+$$\|\rho_{K_2^h}-\rho_{K_1}\|_{L^2}\ge c(\varepsilon)h,\qquad\|\mathrm{per}_{K_2^h}-\mathrm{per}_{K_1}\|_{H^{1/2}}\le C(\varepsilon)h^2 .$$
+So Theorem 2′ is false if $K_1$ is only assumed to satisfy $(1-\varepsilon_0)B\subset K_1\subset(1+\varepsilon_0)B$.
+
+*Proof.* $K_1=B\cap\{|x_3|\le1-\varepsilon\}$, $K_2^h=\mathrm{conv}(K_1\cup\{\pm(1-\varepsilon+h)e_3\})$. For small $h$ this is $K_1$ with a flat cone of height $h$ on each of the two facets. The first inequality is clear. For the second use $p_i=1/\rho_i$; the length element is $\Lambda^*(p,p')=\sqrt{p^2+p'^2}/p^2$. Let $g=p_2-p_1$. It is supported in the cones over the facets, vanishes over their boundary, and $|g|+|\nabla g|\le C(\varepsilon)h$. On an arc of $C_u$ over a facet, $p_1=A\cos(s-s_1)$ is the gauge function of a straight line. Straight lines are extremals of the length, so $\Lambda^*_1-(\Lambda^*_2)'=0$ there, and $\int(\Lambda_1^*g+\Lambda_2^*g')=0$. So $E=X\Psi$ with $\Psi=\int_0^1(1-t)D^2\Lambda^*(p_1+tg,\partial_\tau(p_1+tg))[(g,\partial_\tau g)^2]\,dt$, $\|\Psi\|_*\le C(\varepsilon)h^2$, and Lemma 2 applies. $\square$
+
+(The reason: the linearisation of the perimeter at $K_1$ is a Funk transform with the weight $p_1''+p_1$, which vanishes on facets. I did not examine whether $E\in C^4$ in this example, and I do not expect it because of the planes through the apex; so the example says nothing about variants in which $\|E\|_{C^4}$ is assumed to be small. In Theorem 2′ itself only $|\nabla^2\rho_1|\le\varepsilon_0$ a.e. is used.)
+
+## 11. Remarks
 
 * **Where convexity is used.** In Lemma 1 (b), i.e. $D^2F\le I$ after the blow-up. It selects the branch $D^2\Phi\ge0$ of $\det D^2\Phi=1$, on which Jörgens' theorem holds. This is consistent with the known failure without convexity.
 * **Why $C^2$-smallness is easier.** If $|\nabla^2f|\le\varepsilon$, then $\||\nabla f|^2\|_{L^2}\le C\varepsilon\|f\|_{L^2}$, so $H$ is a small perturbation and Lemma 5 is not needed.
-* **Scaling.** Both sides of $\|f\|_{L^2}\le C\|G\|_{L^2}$ scale in the same way under $f\mapsto\lambda^2f(\cdot/\lambda)$, so the inequality cannot be reduced to small $\varepsilon_0$ by a perturbation argument.
-* **What the proof does not give:** two bodies $K_1,K_2$ that are both only Hausdorff close to the ball. Then $f$ has no one-sided bound of its second derivatives, and $a$ in (5.1) is not small.
+* **$H$ is really of the same size as $f$.** In the flat model $G=F+\frac12S(\nabla F\otimes\nabla F)$, $\Delta G=\Delta F-\det D^2F$: for an isolated facet, $F=-(b-\frac12|y|^2)_+$, one gets $G=\frac12F$; for an isolated vertex, $F=\frac12(\alpha-|y|)_+^2$, one gets $\|F\|_2/\|G\|_2=0.566$. Moreover $\|F\|_{L^2}\le C\|G\|_{L^2}$ is invariant under $F\mapsto\lambda^2F(\cdot/\lambda)$, so it cannot be obtained by taking $\varepsilon_0$ small.
+* **The constants** are absolute but not explicit, since Lemma 6 (b) is proved by compactness.
+* **Not covered:** two bodies that are both only Hausdorff close to the ball. By Section 10 their uniqueness cannot follow from an estimate of this form.
 
-## 11. Checks (evidence only)
+## 12. Checks (floating point, evidence only)
 
-`code_blind_A/check_formulas.py`: the formula for $\beta_{l,m}$ ($l\le40$), Lemma 3 for a random even polynomial, and the expansion (5.1) hold up to rounding errors ($<10^{-14}$).
+* `check_formulas.py`: the formula for $\beta_{l,m}$ ($l\le40$), Lemma 3 for a random even polynomial, and the expansion (5.1) hold up to rounding errors ($<10^{-14}$).
+* `polytope_sections.cpp`: exact perimeters of all central sections and spherical harmonics up to degree 200, $K_1=B$, for 15 bodies: polytopes with 80 to 2000 facets, the ball with 6 to 300 facets cut off, hulls of the ball and 12 to 300 points. The ratio $\|\rho_2-1\|_{L^2}/\|E\|_{H^{1/2}}$ is between $0.106$ and $0.385$, also when $\sup|\rho_2-1|$ decreases from $0.05$ to $0.0016$. (For infinitesimal smooth perturbations it is between $0.159$ and $0.200$; the values for facets and vertices agree with the factors $2$ and $0.566$ of Section 11.)
+* `check_polytopes.py`: the flat model for periodic piecewise linear $\Phi$ with 1 to 100 facets per cell: $\|F\|_2/\|G\|_2$ between $0.67$ and $1.16$.
+* `worst_radial.py`: numerical maximisation of $\|F\|_2/\|G\|_2$ in the flat model over radial convex $\Phi$: largest value found $2.6$, stable under refinement (80 to 640 parameters). So the inequality of step 3 of the route has no visible tendency to fail.
+* `check_sharpness.py`: the example of Section 10 with $\varepsilon=0.02$: $\|f\|_2/h\to0.207$, $\|E\|_{H^{1/2}}/h^2\to22.99$ for $h=4\cdot10^{-3},\dots,1.25\cdot10^{-4}$.
 
-## 12. Disclosure
+## 13. Literature (searched after the proofs were written, 06:43–06:45 PT)
 
-Files read: `/tmp/work/RULES_BLIND2.md` and `blind_statements_A.md`. Nothing else in the target folder, no hints, no literature search before 06:40 PT. The file name `MAIN_READY.txt` in this folder was visible to me in a list of modified files; I did not open it.
+* Alfonseca, Nazarov, Ryabogin, Yaskin, *Analysis and geometry near the unit ball* (2023), Problems 3 and 4: "We do not know the answer to any of these questions even in a small neighborhood of the unit ball"; closeness to the ball is measured there in the Hausdorff distance (Section 2). Theorem 1 answers Problem 3 in such a neighbourhood. Yaskin (2010): polytopes. Howard, Nazarov, Ryabogin, Zvavitch: $C^1$ bodies of revolution. Rusu (2008): analytic deformations of the ball. Ryabogin, Yaskin (2013): counterexamples without symmetry.
+* The theorem of Jörgens for generalised solutions is due to Caffarelli (see Caffarelli–Li, Comm. Pure Appl. Math. 56 (2003); quoted as "Caffarelli extended this result to viscosity solutions" in arXiv:2304.12060). The proof in Section 6 is the classical planar argument with the variable $\xi=y+\nabla\Phi$, written for generalised solutions; I did not need the source.
+* arXiv and web searches for perimeters of central sections near the ball gave no further result. *Verdict:* Theorems 1, 2 (and 2′) and Corollary 3 are new as far as I can tell. The case in which both bodies are close to the ball in $C^2$ was known before.
+
+## 14. Disclosure
+
+06:20 PT: `/tmp/work/RULES_BLIND2.md` and `blind_statements_A.md`. 06:41 PT, after the first version: the sheets N114 and N115 (they contain the theorem for bodies $C^2$-close to the ball and the remark that a curvature bound is missing in the general case). No other file of the target folder, no hints, no forbidden folder. The file name `MAIN_READY.txt` in this folder was visible to me in a list of modified files; I did not open it. At 06:47 PT, when the report was complete, a `git status` for this folder also showed me the file name `audit_hostile_A.md`; I did not open it. No search result showed text from an older copy of this repository.

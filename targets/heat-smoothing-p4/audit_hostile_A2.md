@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A2: `constructor_A2.md` (N213, p = 4, Gauss space: sums of squares for eight windows of degrees)
 
-Audited file: `constructor_A2.md`, md5 1347ed0afe1c5d90ca412a5f5a781bc3, and the eight files `code_A/cert_d_D.json` (md5 in Section 7). Audit: 22 December 2026, 06:30 PT to (see the end). `code_A/check_cert.py`, `sos_exact.py` and `verify_cert.py` were not opened or used; no `blind_reconstruction` file on A2 was opened.
+Audited file: `constructor_A2.md`, md5 1347ed0afe1c5d90ca412a5f5a781bc3, and the eight files `code_A/cert_d_D.json` (md5 in Section 7). Audit: 22 December 2026, 06:30–06:47 PT. My programs are independent: `code_A/check_cert.py` and `sos_exact.py` were not opened; of `verify_cert.py` and `sos_all_dim.py` I saw only the first 40 and 30 lines (header comments and set-up); none of them was used. No `blind_reconstruction` file on A2 was opened.
 
 ## 1. Verdict
 
@@ -65,10 +65,12 @@ Let c_m(d,D) be the best constant in E f³Lf ≥ cE f⁴ for functions on R^m wi
 | (3,9) | 0.7869 | 0.7873 | | (8,10) | 0.8141 | 0.8369 |
 | (4,10) | 0.7656 | 0.7691 | | (12,14) | 0.8034 | 0.8402 |
 | (6,12) | 0.7391 | 0.7560 (radial, m = 3: 0.7484) | | (20,22) | 0.7938 | 0.8515 |
+| (2,10) | 0.8063 | 0.8063 | | | | |
+| (3,11) | 0.7698 | 0.7698 | | | | |
 
-So in wide windows the program loses less than 1.3%, for (2,8) and (3,9) less than 0.1%. In narrow windows D = d+2 the loss grows, but λ_max/d seems to tend to about 0.78. Nothing indicates that λ_max/d tends to 0. The range is small (d ≤ 6 for D ≥ 2d), and c cannot exceed ½, because of the one-variable examples in [Cor26, Theorem 5]. **Plausible, open.**
+So in wide windows the program loses less than 1.3%, for (2,8) and (3,9) less than 0.1%, and for (2,10) and (3,11) the two numbers agree to the accuracy of the solver (about 10^{−4}; for (3,11) it reports reduced accuracy). In narrow windows D = d+2 the loss grows, but λ_max/d seems to tend to about 0.78. Nothing indicates that λ_max/d tends to 0. The range is small (d ≤ 6 for D ≥ 2d), and c cannot exceed ½, because of the one-variable examples in [Cor26, Theorem 5]. **Plausible, open.**
 
-*A hint for the constructor:* the case D = ∞ looks better than fixed D: there the program is almost exact, and one variable seems to be extremal.
+*A hint for the constructor:* the case D = ∞ looks better than bounded D/d. There one variable seems to be extremal in all dimensions, and the program seems to be exact or almost exact. So one may look for a certificate for D = ∞ that is built from the one-variable extremal function f* (its squares must vanish at f*(x_1); this is a condition on the channel j = 0 only).
 
 ## 5. What it gives for the question of the source
 
@@ -82,7 +84,7 @@ So in wide windows the program loses less than 1.3%, for (2,8) and (3,9) less th
 - **F2.** Do not write "the best constants are the same in all dimensions up to 4%" without the remark that they do depend on the dimension: for (4,6) the quotient of 240 − 264|x|² + 42|x|⁴ − |x|⁶ on R² is 16354/4803 < 41/12, and in one variable all quotients are > 41/12.
 - **F3.** Say explicitly that nothing follows for tails (D = ∞) and nothing for the cube.
 
-Remark (not required): Section 6, item 4 suspects that forms with traces of T_n could close the gap. In a dimension-free identity they cannot help: their squares contain patterns with pairs inside one factor, and such patterns do not occur in (3.2).
+Remark (not required): Section 6, item 4 suspects that forms with traces of T_n could close the gap. In a dimension-free identity I do not see how: their squares produce patterns with pairs inside one factor, and such patterns do not occur in (3.2).
 
 ## 7. Novelty, wording, files
 
@@ -93,7 +95,7 @@ Remark (not required): Section 6, item 4 suspects that forms with traces of T_n 
 ```latex
 \item[(viii)] \emph{Gauss space, $p>2$.} Let $L=-\Delta+x\cdot\nabla$ on $\R^m$ with the standard Gaussian measure, and for $1\le d\le D\le\infty$ let $A_m(d,D;t)$ be the supremum of $\|e^{-tL}f\|_p/\|f\|_p$ over the real $f\ne0$ in $L^p$ whose Hermite expansion has only terms of degree between $d$ and $D$. The analogue of the conjecture in Gauss space, for all $m$, follows from the conjecture on the cube; for $p>2$ and $m\ge2$ it is open, too.
 \begin{itemize}
-\item[(a)] \emph{Comparison with one variable.} For $m=1$ the analogue is true \cite[Corollary~2]{EI2}. Hence for all $m$ it is equivalent to the existence of $\varepsilon>0$ such that $A_m(d,D;t)\le A_1(d,D;\varepsilon t)$ for all $m,d,D,t$ (use tensor powers, and $A_1(d,D;s)\ge e^{-ds}$). For no $p>2$ is this true with $\varepsilon=1$. For $p=4$ let $f(x)=240-264|x|^2+42|x|^4-|x|^6$ on $\R^2$. It has only terms of degree $4$ and $6$, and $\E f^3Lf/\E f^4=\frac{16354}{4803}<\frac{41}{12}$; but the quotient is larger than $\frac{41}{12}$ for every $f\ne0$ of one variable with terms of degree $4$, $5$, $6$. For general $p>2$ radial functions with two levels $d$, $d+2$ in dimension $m\approx\theta d$, with a small $\theta>0$ and large $d$, give examples. For $D=\infty$ we do not know whether $A_m=A_1$.
+\item[(a)] \emph{Comparison with one variable.} For $m=1$ the analogue is true \cite[Corollary~2]{EI2}. Hence for all $m$ it is equivalent to the existence of $\varepsilon>0$ such that $A_m(d,D;t)\le A_1(d,D;\varepsilon t)$ for all $m,d,D,t$ (use tensor powers, and $A_1(d,D;s)\ge e^{-ds}$). For no $p>2$ is this true with $\varepsilon=1$. For $p=4$ let $f(x)=240-264|x|^2+42|x|^4-|x|^6$ on $\R^2$. It has only terms of degree $4$ and $6$, and $\E f^3Lf/\E f^4=\frac{16354}{4803}<\frac{41}{12}$; but the quotient is larger than $\frac{41}{12}$ for every $f\ne0$ of one variable with terms of degree $4$, $5$, $6$. For general $p>2$ and large $t$ there are radial examples with the two levels $d$ and $d+2$ in dimension $m\approx\theta d$, where $\theta>0$ is small and $d$ is large. For $D=\infty$ we do not know whether $A_m=A_1$.
 \item[(b)] \emph{$p=4$, finitely many levels.} For all $m$ and all real $f$ on $\R^m$ with terms of degree between $d$ and $D$ only, $\E f^3Lf\ge\lambda\,\E f^4$, and so $\|e^{-tL}f\|_4\le e^{-\lambda t}\|f\|_4$, for $(d,D)=(1,3),(1,5),(2,4),(2,6),(3,5),(3,7),(4,6),(5,7)$ with $\lambda=\frac{23}{25},\frac{89}{100},\frac{44}{25},\frac{42}{25},\frac{257}{100},\frac{243}{100},\frac{84}{25},\frac{41}{10}$. These constants are optimal up to $4\%$. The proof is computer-assisted: $\E f^3Lf-\lambda\,\E f^4$ is written as a sum of squares of contractions of the coefficient tensors of $f$, with rational positive definite matrices that do not depend on $m$; they were verified in exact arithmetic by three independent programs. If such matrices existed for all $d\le D$ with $\lambda\ge cd$, $c>0$, then the analogue of the conjecture for $p=4$ would be true in Gauss space. This is open, and nothing follows for the cube.
 \end{itemize}
 ```

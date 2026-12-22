@@ -272,3 +272,17 @@ What is superseded, in the numbering of this paper: Theorem D and Corollary 3.4 
 No theorem, proof or number of this paper changed. **The new paragraph was not read by the paper auditors.**
 
 md5: `main.tex` ac5b3c40519d224c9fa0212375db99a3, `main.pdf` c1d861f0fbb91483fac98cdc5f4adda7. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; 15 pages; metadata unchanged. Only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+
+## Version 1.4 (06:48 PT, 22 December 2026): quotation from van der Poorten's survey corrected; the paper stays FINAL
+
+Reason: order of the coordinator of 22 December 2026 (record of N125, 06:39 PT; paper audits of `paper/exponential-polynomial-zeros`). Source: A. J. van der Poorten, Enseign. Math. (2) 23 (1977), p. 28, image of the original page: "M. Voorhoeve has shown, using an idea of Hayman [8], that if sigma >= 4 then R <= 1/8 Omega implies n(F,R) <= sigma - 1".
+
+1. Abstract. Old: "the constant $1/8$ (for $n>4$)" New: "the constant $1/8$ (for $n\ge4$)".
+2. Section 1.2, item "The case $l=1$". Old: "Van der Poorten \cite[p.~29]{vdP} reports that Voorhoeve showed, using an idea of Hayman, that for $n>4$ there are at most $n-1$ zeros in discs of radius $1/(8\Delta)$, which gives $\delta=1/8$ for $l=1$ and $n>4$; we read this from a poor scan and did not see Voorhoeve's original." New: "Van der Poorten \cite[p.~28]{vdP} reports that Voorhoeve showed, using an idea of Hayman, that for $n\ge4$ there are at most $n-1$ zeros in discs of radius at most $1/(8\Delta)$, which gives $\delta=1/8$ for $l=1$ and $n\ge4$; we did not see Voorhoeve's original."
+3. Dated note after the abstract, last sentence. Old: "The rest of the text is unchanged." New: "The rest of the text is unchanged, except that the quotation from \cite{vdP} is corrected (p.~28, $n\ge4$; before: p.~29, $n>4$)."
+4. Version line: "Version 1.3" becomes "Version 1.4". Layout: "\enlargethispage{\baselineskip}" after "\maketitle", so that the paper keeps 15 pages.
+
+Checked, no change: the constant in the bound of Khovanskii and Yakovenko (Theorem 2, (1.10c), p. 108 of the original) is 2/pi, as printed in Section 1.2.
+No theorem, proof or number of this paper changed.
+
+md5: `main.tex` 51ba7844b347ba16a990111970821ccf, `main.pdf` 2a2593ffb04cbf0512bb64029f192f34. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; 15 pages; metadata unchanged. Only `main.tex` and `main.pdf` were copied here. No git command that writes was run.

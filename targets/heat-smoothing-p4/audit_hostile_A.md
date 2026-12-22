@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A: `constructor_A.md` (N213, heat smoothing conjecture, p > 2: Gauss space and a norming form)
 
-Audited file: `constructor_A.md`, md5 6152e95cdb9cd64dd094e443388b18d1. Audit: 22 December 2026, 05:46–@@ PT. Sections 1 to 6 were saved at 06:29 PT (md5 6363effd3e08c7cbf6d4073da6070120), before any `blind_reconstruction` file was opened. After that, on request, Sections 7 and 8 of `blind_reconstruction_A.md` were read; Sections 7 and 8 here are new, and in Sections 1, 3 and 6 only the sentences marked [later] were added or changed.
+Audited file: `constructor_A.md`, md5 6152e95cdb9cd64dd094e443388b18d1. Audit: 22 December 2026, 05:46–06:47 PT. Sections 1 to 6 were saved at 06:29 PT (md5 6363effd3e08c7cbf6d4073da6070120), before any `blind_reconstruction` file was opened. After that, on request, Sections 7 and 8 of `blind_reconstruction_A.md` were read; Sections 7 and 8 here are new, and in Sections 1, 3 and 6 only the sentences marked [later] were added or changed.
 
 ## 1. Verdict
 
@@ -43,7 +43,7 @@ Since the space of all g is invariant under S_t, this gives ‖S_tg‖_4 ≤ e^{
 | [12,24] | 8.14438 | 8.02144 (m = 4) |
 | [4,16], [8,28], [12,40] | 2.92999, 5.32384, 7.60489 | 3.03544, 5.39051, 7.64224: larger |
 
-(values of the minimum of R_4). So higher dimension wins if D/d is not large, and the failure is present in every direction of the table except wide windows. The windows tested in `constructor_A.md` were (1,3), (2,8), (2,14), (3,9), (4,12), (4,20), (8,28) for p = 4 and (3,13) for p = 6: all wide. The same second-variation test shows a failure for p = 3 at [9,11] and for p = 5, 8, 12.
+(values of the minimum of R_4). So a higher dimension wins in every row except the last one, that is, unless D/d is large. The windows tested in `constructor_A.md` were (1,3), (2,8), (2,14), (3,9), (4,12), (4,20), (8,28) for p = 4 and (3,13) for p = 6: all wide. The second-variation test (perturbations κ(x_1)h_β(x′) of the one-variable optimizer, all m at once; `second_variation.py`) shows a failure for p = 3 at [9,11], for p = 5 at [3,5], and for p = 6, 8, 12 at [2,4].
 
 ## 3. What can be saved
 
@@ -54,8 +54,8 @@ Proof. By Step 1 of the constructor and density, A_1(d,s) ≤ 2e^{−c_pds}. So 
 So a comparison with one variable up to constants is a reformulation of the conjecture, not a step towards it.
 
 **(b) Equality.** Theorem 1 stays true, with the same proof, if (1D_p) is replaced by A_m(d,t) = A_1(d,t) for all m, d, t. This is open for p > 2.
-- For d = 1 it is true, for all p ≥ 1 and t: if E f = 0 and f* is the increasing rearrangement of f on the line, then E S_tf·g ≤ E S_tf*·g* (Borell's inequality), so ‖S_tf‖_p ≤ ‖S_tf*‖_p, and E f* = 0, ‖f*‖_p = ‖f‖_p.
-- *Local searches prove nothing here.* I computed A_1(d,t) and the corresponding suprema over Y_l(x)g(|x|) on R^m (no bound on the degree, `power_method.py`, `scan_inf.py`): for p = 3, 4, 6, d ≤ 24, m ≤ 20 one variable always gives more. But the same programs give the same answer for p = 1.5 (d ≤ 8) and, for general functions in the plane, for p = 4/3 with wide windows, [2,10] and [2,14]; and for 1 < p < 2 the equality is false, because it would imply the conjecture. So such tests do not see the failure when it is there. [later] The only real evidence is for p = 4: the semidefinite program of `constructor_A2.md`, solved with own code, bounds E f³Lf/E f⁴ from below in all dimensions; for the wide windows [2,8] and [3,9] the bound is within 0.1% of the one-variable constant (`audit_hostile_A2.md`, Section 4).
+- For d = 1 it is true, for all p ≥ 1 and t: if E f = 0 and f* is the increasing rearrangement of f on the line, then E S_tf·g ≤ E S_tf*·g* (C. Borell, Z. Wahrsch. verw. Gebiete 70 (1985), 1–13), so ‖S_tf‖_p ≤ ‖S_tf*‖_p, and E f* = 0, ‖f*‖_p = ‖f‖_p.
+- *Local searches prove nothing here.* I computed A_1(d,t) and the corresponding suprema over Y_l(x)g(|x|) on R^m (no bound on the degree, `power_method.py`, `scan_inf.py`): for p = 3, 4, 6, d ≤ 32, m ≤ 20 one variable always gives more; the relative gap decreases with d (p = 4, dt = 1: 0.13 for d = 2, 0.0023 for d = 24). But the same programs give the same answer for p = 1.5 (d ≤ 8) and, for general functions in the plane, for p = 4/3 with wide windows, [2,10] and [2,14]; and for 1 < p < 2 the equality is false, because it would imply the conjecture. So such tests do not see the failure when it is there. [later] The only real evidence is for p = 4: the semidefinite program of `constructor_A2.md`, solved with own code, bounds E f³Lf/E f⁴ from below in all dimensions; for the wide windows [2,8] and [3,9] the bound is within 0.1% of the one-variable constant, for [2,10] and [3,11] within the accuracy of the solver (`audit_hostile_A2.md`, Section 4). So for p = 4 the equality without a bound for the degree is a serious possibility.
 - For the same reason the remark in Section 7, "(1D_{4/3}) fails, as it must", explains nothing: the difference 0.0645 against 0.0623 comes from the narrow window [2,6]; for [2,10] and [2,14] line and plane agree to five digits.
 
 ## 4. Line-by-line reading of the proofs
@@ -105,7 +105,7 @@ Tests: `audit_checks.py` (4000 random functions on cubes with n ≤ 6 for the in
 ```latex
 It is enough to have this for one $\eta<1$. Equivalently, there are $c>0$ and $C$ such that for all $n\ge1$, $k\ge0$, all $g$ of degree at most $k$ and all $D\ge\max\{1,Ck\}$ the function $\operatorname{sgn}(g)|g|^{2/p}$ has $L^p$ distance at least $c\,\|g\|_2^{2/p}$ from the space of tail functions of level $D$.
 ```
-   (One line of proof: if $\|h-Q\|_{p'}\le\eta$ and ‖g‖_2 = 1, then E Qu ≥ 1−η and ‖Q‖_{p′} ≤ 1+η; so the distance is at least (1−η)/(1+η). For the converse see Theorem 2.)
+   One line of proof for the sheet: let ‖g‖_2 = 1, u = sgn(g)|g|^{2/p}, h = sgn(g)|g|^{2−2/p}. If ‖h−Q‖_{p′} ≤ η, then E Qu ≥ 1−η and ‖Q‖_{p′} ≤ 1+η, so u has distance ≥ (1−η)/(1+η) from the tails of level D > deg Q. Conversely, for H as in (a) and g its part of degree at most k, ‖f − sgn(g)|g|^{2/p}‖_p^p ≤ 2^{p−2}‖H−g‖_2²; so the distance bound keeps H away from low degrees.
 2. **Yes, on the sheet, as a short part (a) of a new item (viii) on Gauss space:** the equivalence (Theorem 1′) in one sentence, the exact example for p = 4, and the statement for all p > 2 with a reference to the audit records. The wording is in `audit_hostile_A2.md`, Section 7.
 3. **In the audit record only:** Theorem 11 with its proof (it is in `blind_reconstruction_A.md`), Proposition 3, the remark on d = 1, the open equality without a bound for the degree.
 4. **Not to be recorded:** (1D_p) as a conjecture or as "supported by numerical tests"; Theorem 1 with this hypothesis; the proposed texts (viii) and (ix); Proposition 4.

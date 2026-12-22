@@ -1,0 +1,180 @@
+--- a/main.tex
++++ b/main.tex
+@@ -140,11 +140,11 @@
+ \subsection{What was known}\label{ss:known}
+ The structure of shock waves is one of the first problems of kinetic theory in which the gas is far from equilibrium. Mott-Smith \cite{MS} proposed to approximate the profile by a combination of the two Maxwellians. Grad \cite{Gr} studied it with his system for thirteen moments, which has continuous profiles only up to a Mach number of about $1.65$; for general hyperbolic systems of balance laws such a restriction is a theorem of Boillat and Ruggeri \cite{BR}. Strong shocks were computed for the Boltzmann equation, for instance by Ohwada \cite{Oh} for hard spheres, and the limit of infinite Mach number was studied in \cite{CFG}.
+ 
+-For the Boltzmann equation itself existence was known for weak shocks. Nicolaenko and Thurber \cite{NT} proved it for hard spheres, by bifurcation from the constant state, and Caflisch and Nicolaenko \cite{CN} for hard potentials with cut-off. Liu and Yu \cite{LY1} proved that weak profiles are positive, and constructed invariant manifolds for the stationary equation in \cite{LY2}. M\'etivier and Zumbrun \cite{MZ} gave another construction with sharp localization in velocity; Pogan and Zumbrun \cite{PZ2} obtained weak profiles from a centre manifold. More recent papers treat weak shocks for the Landau equation \cite{ABN}, for kernels without cut-off \cite{Wy}, and for cut-off kernels with $-3<\gamma\le1$, also for mixtures \cite{DLZ}. In \cite{PZ1,NZ} it is shown for hard spheres that solutions on a half-line that stay close to a Maxwellian $M$ in $L^2$ with the weight $M^{-1}$ decay exponentially and are smooth; no smallness of the shock is needed there, but the existence of the profile and its closeness to $M_\pm$ in this space are assumed (see Section~\ref{ss:upstream}).
++For the Boltzmann equation itself existence was known for weak shocks. Nicolaenko and Thurber \cite{NT} proved it for hard spheres, by bifurcation from the constant state, and Caflisch and Nicolaenko \cite{CN} for hard potentials with cut-off. Liu and Yu \cite{LY1} proved that weak profiles are positive, and constructed invariant manifolds for the stationary equation in \cite{LY2}. M\'etivier and Zumbrun \cite{MZ} gave another construction with sharp localization in velocity; Pogan and Zumbrun \cite{PZ2} obtained weak profiles from a centre manifold. More recent papers treat weak shocks for the Landau equation \cite{ABN}, for kernels without cut-off \cite{Wy}, and for mixtures of two gases with cut-off kernels, $-3<\gamma\le1$, by a method that also works for one gas \cite{DLZ}. In \cite{PZ1,NZ} it is shown for hard spheres that solutions on a half-line that stay close to a Maxwellian $M$ in $L^2$ with the weight $M^{-1}$ decay exponentially and are smooth; no smallness of the shock is needed there, but the existence of the profile and its closeness to $M_\pm$ in this space are assumed (see Section~\ref{ss:upstream}).
+ 
+-Profiles of every amplitude were known for simpler models: for the Broadwell model, where they are explicit \cite{Br,Ca}, and for kinetic models of scalar conservation laws \cite{Go,CS}. For general discrete velocity models the known results are for weak shocks, by Bose, Illner and Ukai \cite{BIU} and by Bernhoff and Bobylev \cite{BB}; shock waves in a model with coplanar velocities were studied by Gatignol \cite{Ga}.
++Profiles of every amplitude were known for simpler models: for the Broadwell model, where they are explicit \cite{Br,Ca}, for kinetic models of scalar conservation laws \cite{Go,CS}, and for one kinetic model of a system of conservation laws, a scheme for isentropic gas dynamics with the exponent $3$ that is discrete in time. For this scheme Vasseur \cite{Va} joined all admissible pairs of end states, by compactness on growing intervals and a Liouville theorem for solutions without entropy production. For general discrete velocity models the known results are for weak shocks, by Bose, Illner and Ukai \cite{BIU} and by Bernhoff and Bobylev \cite{BB}; shock waves in a model with coplanar velocities were studied by Gatignol \cite{Ga}. An index argument was used by Ka\'zmierczak and Piech\'or \cite{KP} for a model with four velocities of a van der Waals gas; it gives waves that join two phases. For the Boltzmann equation Golse \cite[Section~12]{Gol} wrote that the constructions of weak profiles ``suggested some topological structure that remains to be unraveled and could ultimately lead to a construction of shock profiles of arbitrary strength''.
+ 
+-For large data the stationary Boltzmann equation has been solved in a bounded slab. Arkeryd, Cercignani and Illner \cite{ACI} found measure solutions. Arkeryd and Nouri \cite{AN1,AN2} proved the existence of $L^1$ solutions for Maxwellian, hard and soft forces, with given ingoing data or diffuse reflection and a prescribed weighted mass. In \cite{AN2} they use the space variable $y$ with $dy=\rho\,dx$, which goes back to Krook \cite{Kr}, and they obtain compactness from the entropy production. We use both of these tools. On the whole line there are no boundary data; the bounds have to be derived from the fluxes, and one has to exclude that the transition between the two states is lost in the limit.
++For large data the stationary Boltzmann equation has been solved in a bounded slab. Arkeryd, Cercignani and Illner \cite{ACI} found measure solutions. Arkeryd and Nouri \cite{AN1,AN2} proved the existence of $L^1$ solutions for Maxwellian, hard and soft forces, with given ingoing data or diffuse reflection and a prescribed weighted mass. In \cite{AN2} they use the space variable $y$ with $dy=\rho\,dx$, which Krook \cite{Kr} introduced into gas kinetics for the BGK equation and Cercignani \cite{Ce} used for the Boltzmann equation with Maxwellian forces, and since \cite{AN0} they obtain compactness from the entropy production. We use both of these tools. For a truncated collision operator they also studied a half-space problem \cite{AN3}. On the whole line there are no boundary data; the bounds have to be derived from the fluxes, and one has to exclude that the transition between the two states is lost in the limit.
+ 
+ As far as we know, Theorems~\ref{thm:main}--\ref{thm:kernels} are new.
+ 
+@@ -451,6 +451,7 @@
+ \end{proof}
+ 
+ \subsection{Moments of higher order}
++Inequalities for the moments after a collision, such as Lemma~\ref{l:coll}(v) and \eqref{eq:pov} below, go back to Povzner \cite{Po}. Here the gain in such an inequality controls the flux of the moment.
+ 
+ \begin{proposition}\label{p:moments}
+ Let $s\ge2$ and $n\ge n_0(s)$. For every orbit $m_s\le C_sPa^{s-2}$ for all $x$. If $s>2$ and $\Psi_s=\sum_i\xi_i|v_i|^sF_i$, then
+@@ -564,6 +565,7 @@
+ \begin{equation}\label{eq:JD}
+ \tfrac14\,\cJ(\Pi_\mu,\Pi_\mu')=D(f).
+ \end{equation}
++This representation and the resulting lower semicontinuity are used by Erbar \cite[Lemma~2.6]{Er}; for weakly convergent sequences in $L^1$ the lower semicontinuity of the entropy production is due to DiPerna and Lions \cite{DL}. The next lemma says what a limit can be if no weak convergence in $L^1$ is known. That a Dirac measure may appear in such a limit is noted by Arkeryd \cite{Ar}, and that two successive collisions produce a density is behind the integrability of iterated gain terms in \cite[Lemma~2.1]{MW}.
+ 
+ \begin{lemma}\label{l:dirac}
+ If $\cJ(\Pi_\mu,\Pi_\mu')<\infty$, then $\mu$ is a multiple of a Dirac measure or absolutely continuous with respect to $dv$.
+@@ -629,7 +631,7 @@
+ \]
+ By (i) the first term converges to $\iint\xi f\,\partial_x\omega\,dv\,dx$, and the last one tends to $0$. By (ii) and Lemma~\ref{l:allowed} the second term converges for almost every $x$ to $\frac12\iint ff_*\,\Ex_\sigma[g(\omega'+\omega_*'-\omega-\omega_*)]\,dv\,dv_*$. By Step 1 it is bounded by $C_\omega\rho_n(x_n+x)$, which converges in $L^1_{\loc}$; so its integral converges, too. The estimates of Step 1 for $f$ instead of $g^n$ show that $Q^+(f,f)=\int\!\!\int gf'f_*'\,d\sigma dv_*$ and $f\int gf_*\,dv_*$ are in $L^1_{\loc}(\R\times\cO)$. Hence $\iint(\xi f\,\partial_x\omega+Q(f,f)\,\omega)\,dv\,dx=0$ for all symmetric $\omega$, and since $f$ and $Q(f,f)$ are symmetric, for all $\omega\in C_c^1(\R\times\cO)$. So $\partial_xf=\xi^{-1}Q(f,f)\in L^1_{\loc}(\R\times\cO)$ in the sense of distributions, and by Fubini's theorem $f$ is a mild solution.
+ 
+-\emph{Step 5: the bounds.} (a) and (b) follow from (ii), \eqref{eq:K} and Proposition~\ref{p:moments}. $\rho\ge j^2/P$ holds by the Cauchy--Schwarz inequality, $\rho\in L^1_{\loc}$ by Step 3, and $\int_\R D(f)\,dx\le H$ by (iii) and \eqref{eq:totalD}. $f>0$ almost everywhere by Lemma~\ref{l:maxw}(ii).
++\emph{Step 5: the bounds.} (a) and (b) follow from (ii), \eqref{eq:K} and Proposition~\ref{p:moments}. $\rho\ge j^2/P$ holds by the Cauchy--Schwarz inequality, $\rho\in L^1_{\loc}$ by Step 3, and $\int_\R D(f)\,dx\le H$ by (iii) and \eqref{eq:totalD}; by Proposition~\ref{p:rest} even $\int_\R D(f)\,dx\le H_\infty$. $f>0$ almost everywhere by Lemma~\ref{l:maxw}(ii).
+ \end{proof}
+ 
+ \section{Proof of Theorem~\ref{thm:main}}\label{s:proof}
+@@ -781,7 +783,7 @@
+ \[
+ g\,\Ex_\sigma\Bigl[\frac{\mathsf e_q(|v'|^2)}{|\xi'|}e^{-\tau|v'|/(2|\xi'|)}\Bigr]\le CK(\tau)\,\mathsf e_q(S),\qquad \mathsf e_q(z+z_*)\le(1+\mathsf e_q(z))(1+\mathsf e_q(z_*))-1 .
+ \]
+-So, as for \eqref{eq:gain}, $\sum_i\mathsf e_q(e_i)|\xi_i|^{-1}e^{-\tau|v_i|/|\xi_i|}\cG_i\le CK(\tau)(2\rho\mathsf E+\mathsf E^2+bP\rho)\le CK(\tau)\rho(\mathsf E+bP)$. The points with $|v_i|<4a$ contribute at most $CbP$ to $\mathsf E$. With Duhamel's formula
++If $i$ is the lattice point that belongs to $z(v')$, then $\mathsf e_q(e_i)\le2\,\mathsf e_q(|v'|^2)$ for $n\ge n_0$, uniformly in $q$ and $b$, because $\mathsf e_q(t)\ge bt$, $\mathsf e_q'(t)\le be^{bt}$ and $h=e^{-n^3}$. So, as for \eqref{eq:gain}, $\sum_i\mathsf e_q(e_i)|\xi_i|^{-1}e^{-\tau|v_i|/|\xi_i|}\cG_i\le CK(\tau)(2\rho\mathsf E+\mathsf E^2+bP\rho)\le CK(\tau)\rho(\mathsf E+bP)$. The points with $|v_i|<4a$ contribute at most $CbP$ to $\mathsf E$. With Duhamel's formula
+ \[
+ \mathsf E(y)\le CbP+C\int_\R K(c|y-y'|)\,\mathsf E(y')\,dy' ,
+ \]
+@@ -1021,13 +1023,13 @@
+ \subsection{Two proofs of the energy bound}
+ For hard spheres the energy bound can be proved without Lemma~\ref{l:xi}, by a supremum argument as in Section~\ref{ss:shells}. Let $m_2=\int|v|^2f\,dv$. Particles with $|\xi|\ge\alpha|v|$ have energy at most $P/\alpha^2$. Particles with $|\xi|<\alpha|v|$ are absorbed in the variable $y$ after a distance of order $|\xi|/|v|<\alpha$, so they were created near their position; by Lemma~\ref{l:coll}(iii) they receive at most the part $C\alpha$ of the energy of the colliding particles. Hence $\sup m_2\le P/\alpha^2+C\alpha\sup m_2$, which gives $\sup m_2\le CP$ for small $\alpha$, if the supremum is finite. For the approximating systems the proof in Section~\ref{s:apriori} is shorter. The supremum argument is the one that extends to $\gamma<1$.
+ 
+-One can also work without a lattice. Let the Boltzmann equation be restricted to the velocities with $|v|\le n$ and $|\xi|\ge\frac1n$, with the collisions that lead out of this set removed, and add a small relaxation term $\kappa_n(M[f]-f)$. For fixed $n$ this equation can be approximated by finite systems, in which the conservation laws hold only after a small correction of the relaxation term, and the argument of Section~\ref{s:orbit} applies. One has to show that the restriction $|v|\le n$ does not switch off the absorption of fast particles; this follows from the fluxes of momentum and energy. The limit $n\to\infty$ is then carried out as in Sections~\ref{s:compact} and~\ref{s:proof}. In this way one gets a second proof of Theorem~\ref{thm:main}. It needs two limits instead of one, but no collision rule on a lattice.
++One can also work without a lattice. Let the Boltzmann equation be restricted to the velocities with $|v|\le n$ and $|\xi|\ge\frac1n$, with the collisions that lead out of this set removed, and add a small relaxation term $\kappa_n(M[f]-f)$. For fixed $n$ this equation can be approximated by finite systems, in which the conservation laws hold only after a small correction of the relaxation term, and the argument of Section~\ref{s:orbit} applies. One has to show that the restriction $|v|\le n$ does not switch off the absorption of fast particles; this follows from the fluxes of momentum and energy. The limit $n\to\infty$ is then carried out as in Sections~\ref{s:compact} and~\ref{s:proof}. In this way one gets a second proof of Theorem~\ref{thm:main}, of which we do not give the details. It needs two limits instead of one, but no collision rule on a lattice.
+ 
+ \subsection{Dependence on the Mach number}
+ The constants $C_s$ in Theorem~\ref{thm:main}(b) and the constants $c_0$ and $C$ in Theorem~\ref{thm:structure}(b) do not depend on the Mach number. The bounds of the density and the compactness do: if $\rho_-$ and $u_-$ are fixed and $T_-\to0$, then the number $\Delta$ in \eqref{eq:c0} tends to $0$ and the total entropy production $H_\infty$ in \eqref{eq:Hinf} tends to $\infty$. In this limit $M_-$ becomes a Dirac measure. Grad's question about the profile at infinite Mach number, see \cite{CFG}, is not covered.
+ 
+ \subsection{Upstream tails and \texorpdfstring{$L^2$}{L2} with a Maxwellian weight}\label{ss:upstream}
+-The results of Pogan and Zumbrun \cite[Corollary~1.4]{PZ1} and of Nazarov and Zumbrun \cite[Theorem~1.3]{NZ} on exponential decay and smoothness are formulated in a Hilbert space in which the linearized collision operator at the end state is self-adjoint. For the end state $M_\pm$ this is $L^2(M_\pm^{-1}dv)$, up to a power of $1+|v|$. The next statement shows that for strong shocks the profile is not in this space near $x=-\infty$. The reason is that $M_-$ is much colder than $M_+$, and particles with $\xi<0$ come from the hot side. The same threshold appears in the discussion of the convergence of Grad's moment expansion for shock profiles \cite{Ho,We,CT}. By \eqref{eq:RH}
++The results of Pogan and Zumbrun \cite[Corollary~1.4]{PZ1} and of Nazarov and Zumbrun \cite[Theorem~1.3]{NZ} on exponential decay and smoothness are formulated in a Hilbert space in which the linearized collision operator at the end state is self-adjoint. For the end state $M_\pm$ this is $L^2(M_\pm^{-1}dv)$, up to a power of $1+|v|$. The next statement shows that for strong shocks the profile is not in this space near $x=-\infty$. The reason is that $M_-$ is much colder than $M_+$, and particles with $\xi<0$ come from the hot side. The same threshold $T_+=2T_-$ appears in the discussion of the convergence of Grad's moment expansion for shock profiles \cite{Ho,We,CT}; the critical Mach number given in \cite{Ho} was corrected in \cite{We}. By \eqref{eq:RH}
+ \[
+ \frac{T_+}{T_-}=\frac{(5\mathcal M^2-1)(\mathcal M^2+3)}{16\mathcal M^2},\qquad\text{so}\qquad T_+>2T_-\iff\mathcal M^2>\frac{9+4\sqrt6}5,\ \text{ i.e. }\mathcal M>1.938\dots
+ \]
+@@ -1044,7 +1046,7 @@
+ \]
+ The last integral tends to $0$ uniformly for $|w|\le\varrho$, because $e_x\to0$ in $L^1_{\loc}(\R^3)$ and for fixed $v$ and $\sigma$ the map $v_*\mapsto v_*'$ has the Jacobian $\frac18(1+\sigma\cdot\frac{v-v_*}g)$. Moreover $\nu(f)(x,v)/\nu(M_+)(v)\to1$ uniformly in $v$, and $Q^+(M_+,M_+)=\nu(M_+)M_+$. We insert this in Duhamel's formula on an interval of length $t_0$ before $x$ (for $\xi>0$) or after $x$ (for $\xi<0$). As $\nu(M_+)/|\xi|\ge c$, we get $f(x,v)\ge(1-o(1))(1-e^{-ct_0})M_+(v)$. Take $t_0$ large.
+ 
+-\emph{Step 2. For every $T'<T_+$ there are $x',c'>0$ with $f(x,v)\ge c'e^{-|v|^2/(2T')}$ for $x\ge x'$ and almost every $v$.} Suppose that $f(x,v)\ge\alpha M_+(v)$ for $x\ge x_0$ and $|w|\le\varrho_0$, and let $0<\delta\le\frac12$ and $0<t\le1$. If $|w|^2\le2(1-\delta)\varrho_0^2-1$ and $|w_*|\le1$, then $|w|^2+|w_*|^2\le2(1-\delta)\varrho_0^2$, and by Lemma~\ref{l:coll}(i), applied to $w$ and $w_*$, both $|w'|\le\varrho_0$ and $|w_*'|\le\varrho_0$ with $\sigma$-probability at least $\delta$. So $Q^+(f,f)(x,v)\ge\delta\alpha^2M_+(v)\int_{|w_*|\le1}gM_+(v_*)\,dv_*\ge c\,\delta\alpha^2\langle v\rangle M_+(v)$ for $x\ge x_0$, and Duhamel's formula on an interval of length $t$ gives $f(x,v)\ge c\,\delta t\alpha^2M_+(v)$ for $x\ge x_0+t$; note that $\langle v\rangle\ge|\xi|$. We iterate this, starting from Step 1 with $\alpha_0=\frac12$ and $\varrho_0=\varrho\ge4$, with $\delta_k=2^{-k-2}$ and $t_k=2^{-k-1}$. Then $\varrho_k^2\ge\frac14\,2^k\varrho^2$, $\log\frac1{\alpha_{k+1}}\le2\log\frac1{\alpha_k}+C(k+1)$, hence $\log\frac1{\alpha_k}\le C2^k$, and all positions are at most $x_\varrho+1$. So $f(x,v)\ge\frac12e^{-C|w|^2/\varrho^2}M_+(v)$ for $x\ge x_\varrho+1$ and almost every $v$. Take $\varrho$ large.
++\emph{Step 2. For every $T'<T_+$ there are $x',c'>0$ with $f(x,v)\ge c'e^{-|v|^2/(2T')}$ for $x\ge x'$ and almost every $v$.} Suppose that $f(x,v)\ge\alpha M_+(v)$ for $x\ge x_0$ and $|w|\le\varrho_0$, and let $0<\delta\le\frac12$ and $0<t\le1$. If $|w|^2\le2(1-\delta)\varrho_0^2-1$ and $|w_*|\le1$, then $|w|^2+|w_*|^2\le2(1-\delta)\varrho_0^2$, and by Lemma~\ref{l:coll}(i), applied to $w$ and $w_*$, both $|w'|\le\varrho_0$ and $|w_*'|\le\varrho_0$ with $\sigma$-probability at least $\delta$. So $Q^+(f,f)(x,v)\ge\delta\alpha^2M_+(v)\int_{|w_*|\le1}gM_+(v_*)\,dv_*\ge c\,\delta\alpha^2\langle v\rangle M_+(v)$ for $x\ge x_0$, and Duhamel's formula on an interval of length $t$ gives $f(x,v)\ge c\,\delta t\alpha^2M_+(v)$ for $x\ge x_0+t$; note that $\langle v\rangle\ge|\xi|$. We iterate this, as Pulvirenti and Wennberg \cite{PW} did for the spatially homogeneous equation, starting from Step 1 with $\alpha_0=\frac12$ and $\varrho_0=\varrho\ge4$, with $\delta_k=2^{-k-2}$ and $t_k=2^{-k-1}$. Then $\varrho_k^2\ge\frac14\,2^k\varrho^2$, $\log\frac1{\alpha_{k+1}}\le2\log\frac1{\alpha_k}+C(k+1)$, hence $\log\frac1{\alpha_k}\le C2^k$, and all positions are at most $x_\varrho+1$. So $f(x,v)\ge\frac12e^{-C|w|^2/\varrho^2}M_+(v)$ for $x\ge x_\varrho+1$ and almost every $v$. Take $\varrho$ large.
+ 
+ \emph{Step 3.} Let $T'\in(2T_-,T_+)$, and let $x'$ be as in Step 2. For $x<x'$, $|v|\ge1$ and $\xi\le-\frac12|v|$ the equation gives
+ \[
+@@ -1062,17 +1064,26 @@
+ S.~Brunton, M.~Colbrook, M.~de~Hoop, G.~Stepaniants, A.~Townsend and R.~Ward, \emph{AIM --- Open Applied Problems}, online problem collection, 2026, entry~378 (version of 15 October 2026).
+ 
+ \bibitem{ABN}
+-D.~Albritton, J.~Bedrossian and M.~Novack, \emph{Kinetic shock profiles for the Landau equation}, preprint, 2024, arXiv:\allowbreak2402.01581.
++D.~Albritton, J.~Bedrossian and M.~Novack, \emph{Kinetic shock profiles for the Landau equation}, Ars Inven. Anal. (2026), Paper No.~1, 87~pp.; arXiv:\allowbreak2402.01581.
++
++\bibitem{Ar}
++L.~Arkeryd, \emph{On stationary kinetic systems of Boltzmann type and their fluid limits}, in: Nonlocal Elliptic and Parabolic Problems, Banach Center Publ. \textbf{66}, Polish Acad. Sci., Warsaw, 2004, 13--27.
+ 
+ \bibitem{ACI}
+ L.~Arkeryd, C.~Cercignani and R.~Illner, \emph{Measure solutions of the steady Boltzmann equation in a slab}, Comm. Math. Phys. \textbf{142} (1991), no.~2, 285--296.
+ 
++\bibitem{AN0}
++L.~Arkeryd and A.~Nouri, \emph{A compactness result related to the stationary Boltzmann equation in a slab, with applications to the existence theory}, Indiana Univ. Math. J. \textbf{44} (1995), no.~3, 815--839.
++
+ \bibitem{AN1}
+ L.~Arkeryd and A.~Nouri, \emph{The stationary Boltzmann equation in the slab with given weighted mass for hard and soft forces}, Ann. Scuola Norm. Sup. Pisa Cl. Sci. (4) \textbf{27} (1998), no.~3--4, 533--556.
+ 
+ \bibitem{AN2}
+ L.~Arkeryd and A.~Nouri, \emph{$L^1$ solutions to the stationary Boltzmann equation in a slab}, Ann. Fac. Sci. Toulouse Math. (6) \textbf{9} (2000), no.~3, 375--413.
+ 
++\bibitem{AN3}
++L.~Arkeryd and A.~Nouri, \emph{On the Milne problem and the hydrodynamic limit for a steady Boltzmann equation model}, J. Statist. Phys. \textbf{99} (2000), no.~3--4, 993--1019.
++
+ \bibitem{BB}
+ N.~Bernhoff and A.~Bobylev, \emph{Weak shock waves for the general discrete velocity model of the Boltzmann equation}, Commun. Math. Sci. \textbf{5} (2007), no.~4, 815--832.
+ 
+@@ -1100,6 +1111,9 @@
+ \bibitem{CT}
+ Z.~Cai and M.~Torrilhon, \emph{On the Holway--Weiss debate: convergence of the Grad-moment-expansion in kinetic gas theory}, Phys. Fluids \textbf{31} (2019), no.~12, 126105; arXiv:1909.06157.
+ 
++\bibitem{Ce}
++C.~Cercignani, \emph{Steady solutions of the nonlinear Boltzmann equation}, Transport Theory Statist. Phys. \textbf{27} (1998), no.~3--4, 257--271.
++
+ \bibitem{CFG}
+ C.~Cercignani, A.~Frezzotti and P.~Grosfils, \emph{The structure of an infinitely strong shock wave}, Phys. Fluids \textbf{11} (1999), no.~9, 2757--2764.
+ 
+@@ -1109,23 +1123,35 @@
+ \bibitem{CS}
+ C.~M. Cuesta and C.~Schmeiser, \emph{Kinetic profiles for shock waves of scalar conservation laws}, Bull. Inst. Math. Acad. Sin. (N.S.) \textbf{2} (2007), no.~2, 391--408.
+ 
++\bibitem{DL}
++R.~J. DiPerna and P.-L. Lions, \emph{Global solutions of Boltzmann's equation and the entropy inequality}, Arch. Rational Mech. Anal. \textbf{114} (1991), no.~1, 47--55.
++
+ \bibitem{DLZ}
+ R.~Duan, Z.~Li and Z.~Zhang, \emph{Shock profiles for the cutoff Boltzmann equation of a binary gas mixture}, preprint, 2026, arXiv:2608.23056.
+ 
++\bibitem{Er}
++M.~Erbar, \emph{A gradient flow approach to the Boltzmann equation}, J. Eur. Math. Soc. \textbf{26} (2024), no.~11, 4441--4490.
++
+ \bibitem{Ga}
+ R.~Gatignol, \emph{Kinetic theory for a discrete velocity gas and application to the shock structure}, Phys. Fluids \textbf{18} (1975), no.~2, 153--161.
+ 
+ \bibitem{Go}
+ F.~Golse, \emph{Shock profiles for the Perthame--Tadmor kinetic model}, Comm. Partial Differential Equations \textbf{23} (1998), no.~11--12, 1857--1874.
+ 
++\bibitem{Gol}
++F.~Golse, \emph{The Boltzmann equation and its hydrodynamic limits}, in: Handbook of Differential Equations: Evolutionary Equations, vol.~2, Elsevier/North-Holland, Amsterdam, 2005, 159--301.
++
+ \bibitem{Gr}
+ H.~Grad, \emph{The profile of a steady plane shock wave}, Comm. Pure Appl. Math. \textbf{5} (1952), no.~3, 257--300.
+ 
+ \bibitem{Ho}
+ L.~H. Holway, \emph{Existence of kinetic theory solutions to the shock structure problem}, Phys. Fluids \textbf{7} (1964), no.~6, 911--913.
+ 
++\bibitem{KP}
++B.~Ka\'zmierczak and K.~Piech\'or, \emph{Phase boundary solutions to model kinetic equations via the Conley index theory}, Part~I, Math. Comput. Modelling \textbf{31} (2000), no.~13, 77--92; Part~II, \textbf{36} (2002), no.~11--13, 1393--1408.
++
+ \bibitem{Kr}
+-M.~Krook, \emph{Continuum equations in the dynamics of rarefied gases}, J. Fluid Mech. \textbf{6} (1959), no.~4, 523--541.
++M.~Krook, \emph{Dynamics of rarefied gases}, Phys. Rev. \textbf{99} (1955), no.~6, 1896--1897.
+ 
+ \bibitem{LY1}
+ T.-P. Liu and S.-H. Yu, \emph{Boltzmann equation: micro-macro decompositions and positivity of shock profiles}, Comm. Math. Phys. \textbf{246} (2004), no.~1, 133--179.
+@@ -1136,6 +1162,9 @@
+ \bibitem{MZ}
+ G.~M\'etivier and K.~Zumbrun, \emph{Existence and sharp localization in velocity of small-amplitude Boltzmann shocks}, Kinet. Relat. Models \textbf{2} (2009), no.~4, 667--705.
+ 
++\bibitem{MW}
++S.~Mischler and B.~Wennberg, \emph{On the spatially homogeneous Boltzmann equation}, Ann. Inst. H. Poincar\'e C Anal. Non Lin\'eaire \textbf{16} (1999), no.~4, 467--501.
++
+ \bibitem{MS}
+ H.~M. Mott-Smith, \emph{The solution of the Boltzmann equation for a shock wave}, Phys. Rev. \textbf{82} (1951), no.~6, 885--892.
+ 
+@@ -1154,9 +1183,18 @@
+ \bibitem{PZ2}
+ A.~Pogan and K.~Zumbrun, \emph{Center manifolds for a class of degenerate evolution equations and existence of small-amplitude kinetic shocks}, J. Differential Equations \textbf{264} (2018), no.~11, 6752--6808.
+ 
++\bibitem{Po}
++A.~Ya. Povzner, \emph{The Boltzmann equation in the kinetic theory of gases}, Mat. Sb. (N.S.) \textbf{58(100)} (1962), no.~1, 65--86 (Russian); English transl.: Amer. Math. Soc. Transl. (2) \textbf{47} (1965), 193--216.
++
++\bibitem{PW}
++A.~Pulvirenti and B.~Wennberg, \emph{A Maxwellian lower bound for solutions to the Boltzmann equation}, Comm. Math. Phys. \textbf{183} (1997), no.~1, 145--160.
++
+ \bibitem{Re}
+ Yu.~G. Reshetnyak, \emph{Weak convergence of completely additive vector functions on a set}, Siberian Math. J. \textbf{9} (1968), no.~6, 1039--1045.
+ 
++\bibitem{Va}
++A.~Vasseur, \emph{Existence and properties of semidiscrete shock profiles for the isentropic gas dynamic system with $\gamma=3$}, SIAM J. Numer. Anal. \textbf{38} (2001), no.~6, 1886--1901.
++
+ \bibitem{Wa}
+ T.~Wa\.zewski, \emph{Sur un principe topologique de l'examen de l'allure asymptotique des int\'egrales des \'equations diff\'erentielles ordinaires}, Ann. Soc. Polon. Math. \textbf{20} (1947), 279--313.
+ 

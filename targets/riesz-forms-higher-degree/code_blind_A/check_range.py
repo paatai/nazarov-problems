@@ -8,6 +8,7 @@ import numpy as np
 from math import factorial, prod, comb
 from fractions import Fraction
 from scipy.integrate import quad
+print('Curated by Paata Ivanisvili')
 rng = np.random.default_rng(3)
 gram = lambda M: abs(np.linalg.det(M.T @ M)) ** .5
 print('(1) largest relative error of the formula for V_{2j}')

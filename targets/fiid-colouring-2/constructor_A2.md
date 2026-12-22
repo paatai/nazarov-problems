@@ -4,7 +4,7 @@ Curated by Paata Ivanisvili
 
 Problem N193 (Lyons and Nazarov 2011, Section 5). Start 05:17 PT, this version TIME2 PT, 22 December 2026. This report continues `constructor_A.md` (exact values for $d=7$ and $d=10$), which is not changed.
 
-**Status: OBSTRUCTION.** No further value of $\chi_{\mathrm{IID}}(T_d)$ is decided. The report contains three small proved statements (Theorem 1, Propositions 2 and 3), an account of all rules that were tried, and a precise missing statement (Section 5). If that statement is true and its hypotheses hold where the numerical evidence says so, it gives $\chi_{\mathrm{IID}}(T_8)=4$, $\chi_{\mathrm{IID}}(T_d)=5$ for $10\le d\le13$ and $\chi_{\mathrm{IID}}(T_d)=6$ for $15\le d\le17$ (list in Section 6).
+**Status: OBSTRUCTION.** No further value of $\chi_{\mathrm{IID}}(T_d)$ is decided. The report contains three small proved statements (Theorem 1, Propositions 2 and 3), an account of all rules that were tried, and a precise missing statement (Section 5). If that statement is true and its hypotheses hold where the numerical evidence says so, then $\chi_{\mathrm{IID}}(T_8)=4$, $\chi_{\mathrm{IID}}(T_{11})=5$ and $\chi_{\mathrm{IID}}(T_{15})=6$ (Section 6).
 
 Question of this report: can a refined rule (two classes in the first phase, thresholds with more information, a better second phase) decide $d=8,9$ or $11$, or can one prove a statement for infinitely many $d$?
 
@@ -105,29 +105,51 @@ For $t=0$ all messages are uniform, each derivative multiplies $y$ by $-\frac1{q
 
 **Why this is plausible.** The analogous statement for the Ising model is claimed in an unrefereed preprint of October 2026 (DOI 10.83295/uj5s-f2rq): the free Ising measure on $T_d$ is FIID exactly when $(d-1)\tanh^2\beta\le1$. The proof observes the spins through independent Brownian motions, shows that the innovations of this observation determine the spins, and builds the spins as a measurable function of the innovations. In the Ising model the influence of a vertex on its neighbour is at most $\tanh\beta$ in every external field. So for $(d-1)\tanh^2\beta<1$ the bound (C) holds automatically, with side information of any kind (at equality the factor is $1$; this critical case needs an extra argument). For colourings, an external field can leave two possible colours at a vertex, and then the influence of one neighbour can be equal to $1$. So only averaged bounds are possible, and the two steps "no loss of energy to the boundary" and "two solutions with the same innovations are equal" would have to be proved with averaged bounds in the planted model. We did not find a way to do this. We also did not find an approach in discrete time: revealing one colour after the other, each with its conditional law, needs the conditional laws in the infinite tree, and a version with conditional laws computed in balls of radius $2,3,4$ is the look-ahead rule of Section 4, which fails.
 
-**Numerical evidence for the hypotheses** (`planted.cpp` in the scratch directory, population dynamics with $8\cdot10^4$ messages and $80$ iterations, erasures; not a proof). "Factor" is the growth factor in (C) per step, "TV" the corresponding factor for the total variation norm; a value above $1$ for TV means that a coupling argument with total variation cannot work.
+**Numerical evidence for the hypotheses** (`code_A2/planted.cpp`: population dynamics with $6\cdot10^4$ to $8\cdot10^4$ messages and $60$ to $80$ iterations, erasures; this is not a proof). An entry "$p$ / $p'$, $f$" means: $p$ is the probability that the most recent limit of (5.1) guesses the true colour of a vertex correctly (more precisely, the average mass that the message gives to the true colour) when the recursion is started from the uniform law, $p'$ is the same number when it is started from the true colours at the last generation, and $f$ is the growth factor in (C) per generation, measured along paths weighted by the size of the influence. If $p\ne p'$ beyond the statistical error of about $0.004$, then (N) fails at this $t$. A dash means "not computed".
 
-PLANTEDTABLE
+| $t$ | $(8,4)$ | $(9,4)$ | $(11,5)$ | $(12,5)$ | $(13,5)$ |
+|---|---|---|---|---|---|
+| 0.00 | 0.250 / 0.250, 0.778 | 0.250 / 0.862, 0.889 | 0.200 / 0.200, 0.625 | 0.200 / 0.200, 0.688 | 0.200 / 0.200, 0.750 |
+| 0.03 | 0.353 / 0.350, 0.794 | 0.766 / 0.884, 1.021 | 0.267 / 0.266, 0.652 | 0.283 / 0.283, 0.733 | 0.311 / 0.709, 0.828 |
+| 0.06 | 0.461 / 0.462, 0.827 | 0.896 / 0.895, 0.728 | 0.336 / 0.336, 0.683 | 0.377 / 0.376, 0.786 | 0.542 / 0.868, 0.989 |
+| 0.09 | 0.584 / 0.584, 0.870 | 0.904 / 0.905, 0.687 | 0.409 / 0.410, 0.714 | 0.495 / 0.494, 0.850 | 0.886 / 0.886, 0.779 |
+| 0.12 | 0.700 / 0.702, 0.895 | 0.912 / 0.913, 0.627 | 0.487 / 0.485, 0.747 | 0.648 / 0.657, 0.921 | 0.897 / 0.896, 0.728 |
+| 0.15 | 0.784 / 0.784, 0.862 | 0.918 / 0.919, 0.585 | 0.566 / 0.566, 0.780 | 0.782 / 0.781, 0.901 | 0.906 / 0.906, 0.688 |
+| 0.18 | 0.826 / 0.825, 0.804 | 0.922 / 0.924, 0.552 | 0.644 / 0.641, 0.795 | 0.839 / 0.838, 0.826 | 0.915 / 0.914, 0.609 |
+| 0.22 | 0.857 / 0.859, 0.737 | 0.931 / 0.931, 0.497 | 0.732 / 0.733, 0.785 | 0.869 / 0.868, 0.737 | 0.921 / 0.922, 0.546 |
+| 0.32 | 0.900 / 0.901, 0.575 | 0.943 / 0.945, 0.402 | 0.849 / 0.848, 0.673 | 0.905 / 0.908, 0.597 | 0.939 / 0.939, 0.449 |
+| 0.55 | 0.948 / 0.949, 0.311 | 0.969 / 0.969, 0.228 | 0.931 / 0.931, 0.377 | 0.951 / 0.952, 0.306 | 0.966 / 0.966, 0.249 |
 
-* $(8,4)$: at every $t$ the two starting points give the same limit, and the factor stays below $0.90$. The total variation factor is above $1$ for $t<0.25$.
-* $(9,4)$: for $t=0$ the recursion started from the true colours does not forget them (probability $0.86$ of the right colour after $80$ iterations, against $\frac14$). So (N) fails. This agrees with the physics literature, where the clustering transition for 4-colourings of random regular graphs is at degree $9$.
-* $(5,3)$: the factor at $t=0$ is exactly $1$. This is the critical case; the preprint on the Ising model includes its critical case, but the hypotheses (N) and (C) would have to be weakened here.
+| $t$ | $(5,3)$ | $(15,6)$ | $(17,6)$ |
+|---|---|---|---|
+| 0.00 | 0.333 / 0.437, 1.000 | 0.167 / 0.167, 0.560 | 0.167 / 0.167, 0.640 |
+| 0.03 | 0.805 / 0.822, 0.954 | – | – |
+| 0.06 | 0.861 / 0.861, 0.841 | – | – |
+| 0.10 | – | 0.382 / 0.383, 0.695 | 0.579 / 0.820, 0.969 |
+| 0.12 | 0.892 / 0.891, 0.731 | – | – |
+| 0.15 | 0.900 / 0.902, 0.662 | 0.514 / 0.513, 0.764 | 0.878 / 0.881, 0.783 |
+| 0.20 | – | 0.658 / 0.655, 0.818 | 0.900 / 0.901, 0.664 |
+| 0.25 | – | 0.772 / 0.770, 0.798 | 0.914 / 0.913, 0.594 |
+| 0.30 | – | 0.831 / 0.832, 0.728 | 0.925 / 0.926, 0.523 |
+| 0.40 | 0.946 / 0.947, 0.372 | 0.890 / 0.890, 0.575 | 0.941 / 0.942, 0.415 |
+
+* $(8,4)$, $(11,5)$, $(15,6)$: at every computed $t$ the two starts give the same limit, and the factor stays below $1$ (its maximum is about $0.90$, $0.80$ and $0.82$). So the hypotheses (N) and (C) seem to hold. The corresponding factor for the total variation norm is larger than $1$ for small $t$ (between $2.3$ and $2.8$ at $t=0$). So a proof by coupling in total variation cannot work, and the mean square version of the argument is essential.
+* $(9,4)$: already without side information the recursion started from the true colours does not forget them. This indicates that the free $4$-colouring of $T_9$ is reconstructible, so that (N) fails. This agrees with the physics literature: in the table of Zdeborová and Krząkała, 4-colourings of random regular graphs cluster at degree $9$.
+* $(13,5)$, $(17,6)$: without side information the two limits agree, but with a small density of revealed colours ($3$ to $6$ percent for $(13,5)$, $10$ percent for $(17,6)$) they differ strongly. This indicates that (N) fails: the free colouring does not seem to be reconstructible from far away, but it becomes so if a few colours are revealed. This is a known kind of phenomenon for discontinuous transitions.
+* $(12,5)$: near $t=0.12$ the difference is $0.009$ and the factor is $0.92$. PLANTED12
+* $(5,3)$: at $t=0$ the factor is exactly $1$. This is the critical case; the slow decay explains the difference of the two starts there. The preprint on the Ising model includes its critical case, but here the hypotheses (N) and (C) would have to be weakened.
+
+*Gaussian side information.* With the channel $X_v=t\,e_{\sigma_v}+B_v(t)$ with independent $q$-dimensional Brownian motions, which corresponds to the preprint on the Ising model, the same experiment for $(8,4)$ gave equal limits for both starts at $t=0,0.3,0.6,1,1.5,2,2.5,3,4,6$ and a factor of at most $0.87$ (at $t=0.3$).
 
 ## 6. What Statement (A) would give, and infinitely many degrees
 
-Zdeborová and Krząkała computed the clustering thresholds for $q$-colourings of random regular graphs with the cavity method (not rigorous). In their Table I, the smallest degree with a nontrivial solution at $m=1$ is $9,14,18,23,29,34,39$ for $q=4,\dots,10$, and $q=3$ is exactly critical at degree $5$. Below these degrees (N) should hold. Suppose that (A) is true and that (N) and (C) hold for all degrees below these thresholds. Together with the lower bound $k(1-\frac1k)^{d/2}\ge1$ (the companion paper, Theorem 1.5) this would give
+*Further values.* The lower bound $k(1-\frac1k)^{d/2}\ge1$ (companion paper, Theorem 1.5) gives $\chi_{\mathrm{IID}}(T_8)\ge4$, $\chi_{\mathrm{IID}}(T_{11})\ge5$ and $\chi_{\mathrm{IID}}(T_{15})\ge6$. So Statement (A) together with the hypotheses for $(8,4)$, $(11,5)$ and $(15,6)$ gives equality in these three cases. The pairs $(9,4)$, $(13,5)$ and $(17,6)$ are not covered: there (N) seems to fail. The free colouring is then not the right process, and it is not clear whether these trees have FIID colourings with $4$, $5$ and $6$ colours at all. In the physics literature the clustering thresholds for $q$-colourings of random regular graphs are $9,14,18,23,29$ for $q=4,\dots,8$ (Zdeborová and Krząkała, Table I); by the experiments above (N) can fail already slightly below these degrees. For large $q$ these thresholds are $(1+o(1))q\log q$, and the lower bound needs $d>(2+o(1))q\log q$. So this route can decide only finitely many degrees.
 
-| $\chi_{\mathrm{IID}}(T_d)$ | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
-|---|---|---|---|---|---|---|---|
-| for | $6\le d\le8$ | $10\le d\le13$ | $15\le d\le17$ | $20\le d\le22$ | $26\le d\le28$ | $d=32,33$ | $d=38$ |
-
-(the cases $d=6,7,10$ are proved). For large $q$ the clustering threshold is $(1+o(1))q\log q$, and the lower bound needs $d>(2+o(1))q\log q$. So this route decides only finitely many degrees.
-
-*Infinitely many degrees.* The known bounds are $\chi_{\mathrm{IID}}(T_d)\le k$ if $k\log k\ge d-1$ (companion paper, Theorem 1.2), and $\chi_{\mathrm{IID}}(T_d)\ge(1-o(1))\frac d{\log d}$ (Rahman and Virág). The quotient of the two bounds tends to $1$, but their difference is of order $\frac{d\log\log d}{(\log d)^2}$ plus the unknown $o(1)$ term, which tends to infinity. So a statement of the form "for all large $d$ the value is one of two consecutive numbers" is out of reach of these methods; it would need the density of the largest FIID independent sets up to a relative error $O(\frac{\log d}d)$. Taking out some classes before the forced greedy rule changes the number of colours only in lower order terms.
+*Infinitely many degrees.* The known bounds are $\chi_{\mathrm{IID}}(T_d)\le k$ if $k\log k\ge d-1$ (companion paper, Theorem 1.2), and $\chi_{\mathrm{IID}}(T_d)\ge(1-o(1))\frac d{\log d}$ (Rahman and Virág). The quotient of the two bounds tends to $1$, but the difference between them tends to infinity; it is at least of order $\frac{d\log\log d}{(\log d)^2}$. So a statement of the form "for all large $d$ the value is one of two consecutive numbers" is out of reach of these methods. For a lower bound through the density of one colour class one would need the largest density of an FIID independent set up to a relative error of order $\frac{\log d}d$, and only the leading term is known. Taking out some classes before the forced greedy rule changes the number of colours only in lower order terms.
 
 ## 7. Literature
 
-Searched on 22 December 2026 (arXiv listings and Crossref, as in `constructor_A.md`): no result on FIID colourings of $T_8$, $T_9$ or $T_{11}$ to $T_{13}$ beyond the project's own papers. Read for this report: Zdeborová and Krząkała (Table I), the unrefereed preprint on the free Ising model (statement and structure of the proof), Rahman and Virág (theorem on independent sets), Gamarnik and Sudan (method of coupled copies). Theorem 1 is elementary and probably known; we did not find it stated. The proof of Proposition 2 follows the standard first moment formula for coupled copies; the statement for these small degrees was not found.
+Searched on 22 December 2026 (arXiv listings and Crossref, as in `constructor_A.md`): no result on FIID colourings of $T_8$, $T_9$ or $T_{11}$ to $T_{13}$ beyond the project's own papers. Read for this report: Zdeborová and Krząkała, arXiv:0704.1269 (Table I and the definitions of the thresholds), and the unrefereed preprint on the free Ising model (statement and structure of the proof). The theorem of Rahman and Virág and the method of Gamarnik and Sudan are used as in the companion paper; today only their bibliographic data were checked. Theorem 1 is elementary and probably known; we did not find it stated. The proof of Proposition 2 follows the standard first moment formula for coupled copies; the statement for these small degrees was not found.
 
 ## 8. Hints for the checkers
 
@@ -139,5 +161,5 @@ Searched on 22 December 2026 (arXiv listings and Crossref, as in `constructor_A.
 ## 9. Proposed text for the sheet (only the paragraph "Still open")
 
 ```latex
-\smallskip\noindent\emph{Still open:} whether $\chi_{\mathrm{IID}}(T_5)$ is $3$ or $4$, which of the two values is right for $d=8,9$ and for $d=11,12,13$, and the exact values for $d\ge14$. For $d=8$ and $d=9$ one cannot take one colour class with a local rule and colour the rest with three colours by the greedy rule with forced colours: by the entropy inequality for factors of i.i.d.\ every FIID independent set of $T_8$ has density less than $0.3201$, so the rest has average degree more than $4.23$ (for $d=9$: more than $5.08$), and that greedy rule needs about $4.1$. The overlap method with two or three coupled copies cannot exclude four colours for $d=8,9$ or five colours for $d=11,12,13$. A possible route to $\chi_{\mathrm{IID}}(T_8)=4$ would be a proof that the uniform proper $4$-colouring of $T_8$ is a factor of i.i.d.; numerical experiments indicate that it is not reconstructible from far away, also if some of the colours are revealed.
+\smallskip\noindent\emph{Still open:} whether $\chi_{\mathrm{IID}}(T_5)$ is $3$ or $4$, which of the two values is right for $d=8,9$ and for $d=11,12,13$, and the exact values for $d\ge14$. For $d=8$ and $d=9$ one cannot take one colour class with a local rule and colour the rest with three colours by the greedy rule with forced colours: by the entropy inequality for factors of i.i.d.\ every FIID independent set of $T_8$ has density less than $0.3201$, so the rest has average degree more than $4.23$ (for $d=9$: more than $5.08$), and in experiments that greedy rule needs an average degree below about $4.1$. The overlap method with two or three coupled copies and the edge--vertex entropy inequality cannot exclude three colours for $d=5$, four colours for $d=8,9$, or five colours for $d=11,12,13$. A possible route to $\chi_{\mathrm{IID}}(T_8)=4$ and $\chi_{\mathrm{IID}}(T_{11})=5$ would be a proof that the uniform proper colourings of these trees with $4$ and $5$ colours are factors of i.i.d. In numerical experiments these colourings cannot be reconstructed from far away, also if a random set of colours is revealed; for $4$ colours on $T_9$ and $5$ colours on $T_{13}$ this is not true.
 ```

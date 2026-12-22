@@ -1,0 +1,8 @@
+s=2.5 J=0: margin all n 1.00e+00, n=0 only 1.00e+00 [1s]
+s=5.0 J=0: margin all n -0.00e+00, n=0 only -0.00e+00 [1s]
+s=5.0 J=2: margin all n -0.00e+00, n=0 only -0.00e+00 [1s]
+s=7.0 J=4: margin all n -0.00e+00, n=0 only -0.00e+00 [1s]
+s=9.0 J=4: margin all n -0.00e+00, n=0 only -0.00e+00 [0s]
+s=11.0 J=6: margin all n -0.00e+00, n=0 only -0.00e+00 [1s]
+s=15.0 J=4: margin all n -0.00e+00, n=0 only -0.00e+00 [0s]
+s=15.0 J=8: margin all n -0.00e+00, n=0 only -0.00e+00 [3s]

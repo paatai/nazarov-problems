@@ -5,13 +5,13 @@ Curated by Paata Ivanisvili
 Status: draft 1, before the paper audits. **It waits for the target checks** (hostile audit and blind reconstruction of `targets/fiid-colouring-2` are running). Nothing in this draft counts as verified before both checks are finished.
 
 - Title: *Factor of i.i.d. colourings of the regular trees of degree 7 and 10*. Problem N193.
-- 15 pages, 16 references. Version of 05:17 PT, 22 December 2026.
+- 15 pages, 16 references. Version of 06:52 PT, 22 December 2026 (first version 05:17 PT; since then two clarifications: the round in which a scripted vertex leaves, in Section 2.2, and the exact treatment of 0 in the interval arithmetic, in Section 5.2).
 - Target: `targets/fiid-colouring-2`. Source: `constructor_A.md`, md5 d5fbecb97a1cf4ae9f67ac4c3200f703.
 
 | file | md5 |
 |---|---|
-| `main.tex` | 4c8bdf9f8587d0ad56a6965a3d46f9f9 |
-| `main.pdf` | e402515a8833c917182e6dd7091e42c7 |
+| `main.tex` | d5da459501dd2bca76713a83376aa5f6 |
+| `main.pdf` | 1be36c22b10bf6c48f48ea1299c4bc32 |
 | `code/certificate.cpp` | ca482c484f0e23e4e13ba1eb3b820b90 |
 | `code/phase1.py` | 1131ebc30d1f82e858209c7a6635c059 |
 | `code/second_check.py` | fa1607228c882716a3b25da963c98d90 |

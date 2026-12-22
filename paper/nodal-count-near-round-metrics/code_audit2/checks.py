@@ -1,7 +1,7 @@
 # Curated by Paata Ivanisvili
 """Numerical checks for the paper audit 2 of nodal-count-near-round-metrics (evidence only).
 
-1. Lemma 3.3 (period formula (3.6), area form) and Lemma 3.4 (density of the projected torus), b = b_2.
+1. Lemma 3.3 (period formula (3.7), area form) and Lemma 3.4 (density of the projected torus), b = b_2.
 2. Lemma 9.1(c) and the mean formulas of Sections 9.5 and 10.4.
 3. Section 3: means of f along geodesics of exp(2 eps f) g_0 against the averaged function (Lemma 3.2, first order).
 4. Formula (2.9) for the Weyl quantization, and the solution of the transport equation (5.6), symbolically.

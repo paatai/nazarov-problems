@@ -47,3 +47,13 @@ C1. (L) for closed curves is vacuous for a line (Omega is disconnected). The rig
 C2. Idea (1) of the task (positive permutation sums): for aK + b conj K the permutation sum is <= 0 at the equilateral triangle, and exactly 0 there for Re K. Gram and triangle constraints alone cannot give a contradiction, since the disc (area measure, not AD-regular) satisfies all of them.
 C3. Lead: K is the kernel of bounded bianalytic functions (u = K*mu solves dbar^2 u = 0 off E). Mazalov, Math. Notes 103 (2018) 672-677; Anal. Math. Phys. 2018. No theorem found that settles AD-regular purely unrectifiable sets.
 C4. Numerical sanity checks of the n-point identity, of the symbol of a line, of the period formula and of K*sigma = C + 2iyC' on the real line: code_A/checks.py, errors 1e-13 or smaller.
+
+## New plan for the full answer (heuristic, to be proved step by step)
+
+N1. Pole and integrability: if t_0 is a pole of gamma and e^{t_0 C} is in L^1_loc, then (*) at t_0 gives dbar e^{t_0 C} = 0, C = (1/t_0) log(entire) + step function, and for the line type E is a line. (Rigorous. In particular: C bounded => line.)
+N2. Uniformly non-flat E (no flat limit at any point/scale) => E uniformly disconnected (compactness), |C'| ~ 1/d off the critical points. Then for a cycle Gamma in Omega the Borel transform B(w) = int_Gamma dz/(w - C(z)) continues analytically along every path of the w-plane; the only singularities are the critical values C(p), of type (w-C(p))^{-1/2}.
+N3. If gamma has no pole then gamma = 0 (Liouville), all visible critical points have g'(p) = 0, S = -g'/C' is holomorphic, S = conj(z)+O(d), so S is entire and affine: contradiction.
+N4. LINE TYPE gamma = pi cot(pi t) - 1/t (this is forced as soon as one limit is flat). Two critical points p_a, p_b (C(p_a)-C(p_b) = 2 pi i up to sign) on closed curves Gamma_0 in {Re C <= c}, Gamma_pi in {Re C >= c}. Zeros of P_Gamma at ALL positive and ALL negative integers fix the phases of the saddle contributions:
+   Gamma_0 passes p_a and p_b in opposite directions, Gamma_pi too. Then the intersection number of Gamma_0 and Gamma_pi is +2, impossible in the plane. So no critical points; then B is entire, B = 0, nu(inside Gamma) = 0. So there are NO cycles in Omega around mass.
+   Consequence: every component of E is unbounded; E is a union of continua with horizontal tangents a.e., so horizontal half-lines and lines; Theorem D => line.
+N5. Remaining for a full proof: rigorous N4 when parts of E are flat (|C'| << 1/d there); the two-type case in N2 for gamma not of line type.

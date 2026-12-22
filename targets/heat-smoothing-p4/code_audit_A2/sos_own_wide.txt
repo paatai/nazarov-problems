@@ -1,0 +1,5 @@
+window [1,10]: largest lambda = 0.8611, lambda/d = 0.8611   (orbits 2133, blocks 111, largest 25, 52 s, optimal)
+window [2,10]: largest lambda = 1.61252, lambda/d = 0.80626   (orbits 1948, blocks 111, largest 23, 35 s, optimal)
+/agent/repos/nazarov-problems/targets/heat-smoothing-p4/code_audit_A2/sos_own.py:48: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  pr=cp.Problem(cp.Maximize(lam),[expr==Kh-lam]); pr.solve(solver=getattr(cp,solver))
+window [3,11]: largest lambda = 2.30944, lambda/d = 0.76981   (orbits 2727, blocks 133, largest 24, 110 s, optimal_inaccurate)

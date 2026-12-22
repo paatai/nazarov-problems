@@ -1,31 +1,22 @@
 Curated by Paata Ivanisvili
 
-# Sketch (target large-spaces-4; N141, N142; constructor A). Task received 04:17 PT, 22 December 2026
+# Sketch (target large-spaces-4; N141, N142; constructor A)
 
-Status: work in progress. Nothing below is claimed as proved unless it is marked "exact"; complete proofs go to `constructor_A.md`.
+Task received 04:17 PT, first version 05:56 PT, final version of this sketch 06:46 PT, 22 December 2026.
 
-Main problem: FD-Q3 (N141, finite-dimensional core). Is L(K) <= phi(d(K)) for symmetric convex K in B_2^m? Known (targets/large-spaces-3): L <= C (ln em)^{gamma/2}.
+**Main problem:** FD-Q3, the finite-dimensional core of N141: is L(K) <= phi(d(K)) for all compact convex symmetric K in B_2^m? Known (large-spaces-3): L(K) <= C(c)(ln em)^{gamma/2}.
 
-Notation: N = support function of K, a norm on R^m with N(x) <= |x|_2. For b >= 0 and signs s, sb = (s_j b_j).
+**Outcome:** no solution. Two partial results with complete proofs and one structural statement are in `constructor_A.md`.
 
-- (D)  for every b >= 0 there is s with N(sb) >= c|b|_2.        (one sign pattern for each b)
-- (L)  for every a there is s with N(sb) >= <a,b>/L for all b >= 0. (one sign pattern for each a, for all b)
-- (U)  there is s with N(sb) >= eps|b|_2 for all b >= 0.        (one sign pattern for everything; (U) implies (L) with L = 1/eps for all a)
+## Ideas and what became of them
 
-## Reformulations (exact)
+1. *One sign pattern (or a bounded list) for all b*, by a fixed point or minimax argument. Refuted: Theorem 2, from hypergraphs with large chromatic number and large girth. This holds even for d(K) = L(K) = 1.
+2. *Potential argument for d(K) close to 1.* Survived: Theorem 1. For every b there is w in K with | |w| - b/|b| |_2 <= sqrt(2 eps); a potential with a bounded second derivative, combined with +-w, needs thresholds that drop by only about sqrt(eps) per scale, so the failing mass becomes doubly exponentially small in eps^{-1/2} before the thresholds reach 1. After that the thresholds are halved, as in the logarithmic theorem.
+3. *Random walk on sign patterns, driven by the vectors that witness a large L(K).* Survived as a structural statement (Proposition 3): a large L(K) gives a bounded martingale with steps +-2 a_j e_j and a large total square function. This re-proves the case of martingale cotype 2 (known class) and shows what a counterexample has to provide.
+4. *Product maximization* (method of the complex plank theorem) for general K. Failed: only a first-order condition at the maximum is available.
+5. *Bang's lemma for non-symmetric matrices* (one linear lift instead of all lifts in K). Side question, open: is there an absolute R such that for every real matrix M with unit diagonal some x in [-R,R]^m has |(Mx)_j| >= 1 for all j? Known for symmetric M with R = 1 (Bang). Cyclic shifts with one sign change need R = (1+q)/(1+q^m), close to 2 for large m (`code_A/check_lin_facts.py`). Local searches for m <= 6 found nothing larger (`code_A/lin_search.py`, `lin_m5.txt`, `lin_m6.txt`). A discrete version with x in {-2,0,2}^m fails for m = 4 (`code_A/lin_discrete.py`, `lin_discrete_m4.txt`; verified in `check_lin_facts.txt`). This does not decide FD-Q3.
+6. *Random selections* of a vector of K for every b. Failed as a source of counterexamples (heuristically the random errors average out).
 
-- R1. (L) fails for a at level L iff every orthant s contains sT_s, T_s >= 0, <a,T_s> = 1, N(sT_s) < 1/L.
-- R2. (geometric, a flat) A symmetric convex set D in R^m that contains m^{-1/2}B_2^m and meets every facet of L*B_1^m: must it contain a box prod[-s_j,s_j] with |s|_2 >= m^{-1/2}/c? "Yes for all D as soon as L >= phi(c)" is FD-Q3 for flat a.
-- R3. (random walk) In the situation of R1 the walk on {-1,1}^m that flips the j-th sign with probability proportional to T_s(j) has a small drift in the dual norm: a bounded near-martingale with many steps of size >= 2c. This gives a short proof of FD-Q3 for spaces of martingale cotype 2 and shows what a counterexample needs: long bounded martingales whose steps are +-x_j with predictable signs.
-- R4. (elimination) For every set S and every sign pattern on S, a product measure on the other signs removes all coordinates outside S (Poincare-Miranda). So the sets in R1 pass to coordinate sections.
+## Smallest open case
 
-## Ideas
-
-1. Prove (U) by a fixed point or minimax argument. Dead: (U) is false even for c = 1, see below.
-2. Product maximization (method of the complex plank theorem) for general K: at a maximum v of int log|v| dmu over K, int log|1+t f/v| dmu <= log(1+|t|) for all f in K. Gives mu{|v| < theta} <= C theta^2 only.
-3. Kadison-Singer partition into free sets and linear lifts: leads to the linear model LIN (M with unit diagonal and bounded norm on l_2^m; is there x in [-R,R]^m with |(Mx)_j| >= 1 for all j, R = R(|M|)?).
-4. Counterexample by sign locking (continuity in an additional variable): gives only L ~ c^{-2} so far.
-
-## (U) is false (c = 1), idea
-
-Let H be an n-uniform hypergraph without proper 2-colouring and with girth > n/eps^2 (Erdos-Hajnal, Lovasz). For every unit b >= 0 there are signs s_b with |sum_E s_b b| <= 2 eps sqrt n for ALL edges E: only the vertices with b_j > eps/sqrt n matter, they are at most n/eps^2 many, so the edges induce a forest on them and can be balanced one after the other. K = conv{+-s_b b}: (D) holds with c = 1, but every sign pattern s has a monochromatic edge E, and N(s 1_E) <= 2 eps |1_E|_2.
+Is L(K) bounded for all K with d(K) >= c_1, for some fixed c_1 < 1? By Theorem 1 a failure with d(K) >= 1 - eps needs ln(em) > exp(c_0 eps^{-1/2}).

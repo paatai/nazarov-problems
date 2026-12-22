@@ -4,6 +4,8 @@ Curated by Paata Ivanisvili
 
 Continuation of `riesz-square-function` ([I]). There ∫|R^sμ|²dμ is written as a sum of non-negative square functions for d ≤ 11 and for min(s,d−s) ≤ 3 (and slightly more). Here the same is done for many more pairs (s,d), by adding kernels that do not change the triple integral. It is also proved that this method cannot reach all pairs.
 
+**Later result (22 December 2026, 06:50 PT).** The range recorded below was extended by a duality s ↔ d−s (Fourier transform of the kernels): every real s > 1 with d−s ≤ 13, all real s for d = 51, all integers for d = 53. See `targets/square-function-sio-direct/AUDIT.md`, Part 3; the five sheets show the larger range. The tables below are the state of 04:38 PT.
+
 ## Files
 | File | md5 | Content |
 |---|---|---|

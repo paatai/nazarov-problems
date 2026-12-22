@@ -11,6 +11,7 @@ All times are Pacific time, 22 December 2026.
 - `blind_hints_A.md` (level 2) opened at 06:11, 75 minutes after the start; the last 7 of these 75 minutes were a pause, not work. The proof of Theorem 1 in Section 3 was found after that (06:11–06:20), written out at 06:36, and follows the hints. So Theorem 1 is a LEVEL 2 reconstruction. The hints give the plan (divided differences with the Hermite–Genocchi formula, Cauchy estimates on two circles, centring, Mρ a small multiple of n) and pose the choice of M and ρ as a question; the formulas, the estimates, the choice of M and ρ and the case N > 2n were worked out here.
 - Not opened: every other file of the folder (in particular `blind_reconstruction_B.md`), the other folders on the subject, the sheet, papers of this project, git history.
 - Literature: see Section 8.
+- Version with the proof of Theorem 1 saved 06:36; FINAL version 06:45.
 
 ## 1. Verdict table
 
@@ -190,7 +191,8 @@ What was missing at level 1: a bound (n−1) + O(1 + Δr) for roots that are spr
 - (3.4), left side computed exactly from complete homogeneous symmetric polynomials, |s_i| up to m/2: holds in all cases, largest log-difference −0.0005;
 - the bound for Λ_w in Lemma 3.3 (iii): holds, largest log-difference −1.16;
 - the sum in (3.6) divided by its last term, Case 1, n ≤ 4000: at most 1.05 (≤ 2 used);
-- the right side of (3.6) with the parameters of Section 3.4 (Case 1: n ≤ 20000; Case 2: n ≤ 1000, N ≤ 1000n; r up to 0.9999 times the bound that the case excludes): always < 1, and the hypotheses of Lemma 3.3 hold each time.
+- the right side of (3.6) with the parameters of Section 3.4 (Case 1: n ≤ 20000; Case 2: n ≤ 1000, N ≤ 1000n; r up to 0.9999 times the bound that the case excludes): always < 1, and the hypotheses of Lemma 3.3 hold each time;
+- the numerical constants of Section 3.4, recomputed (exact fractions where possible): all confirmed.
 
 `code_blind_A/explore_excess.py`, output `explore_excess.txt` (from level 1): n ∈ {6, 10, 16, 24}, four root configurations, n−1 prescribed zeros in four patterns in |z| ≤ r, r ∈ {1, 3, 6}; all zeros in |z| ≤ r counted by the argument principle with 120 digits. The excess over n−1 is 0 except for n = 6, r = 6 (at most 2) and n = 10, r = 6 (at most 1). This is consistent with Theorem 1 and says nothing about the size of the best C.
 

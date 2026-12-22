@@ -42,10 +42,10 @@
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
 
 \subjclass[2020]{Primary 42B25; Secondary 31B05, 52A20, 60G44, 60J65}
-\keywords{almost centered maximal operator, uncentered maximal function, lower bounds, dimension-free constants, convex bodies, heat semigroup, Doob's inequality, Besov norms, superharmonic functions}
+\keywords{almost centered maximal operator, uncentered maximal function, lower bounds, dimension-free constants, convex bodies, heat semigroup, Doob's inequality, Besov norms, superharmonic functions, fixed points}
 
 \begin{abstract}
-Let $K\subset\R^n$ be a symmetric convex body and $0\le\lambda\le1$. For $f\ge0$ let $M_\lambda f(x)$ be the supremum of the averages of $f$ over the bodies $a+rK$ with $\|x-a\|_K\le\lambda r$; so $M_0$ is the centered and $M_1$ the uncentered maximal operator of $K$. Ivanisvili, Jaye and Nazarov proved that $\|M_\lambda f\|_p\ge(1+\eps)\|f\|_p$ for $0<\lambda\le1$ and $1<p<\infty$. Their $\eps=\eps(n,p,\lambda)>0$ decays exponentially with $n$, and they did not know the true dependence. We show that there is no decay: $\|M_\lambda f\|_p^p\ge(1+c_p\lambda^{2\max(p,3)})\|f\|_p^p$ with $c_p>0$ depending only on $p$, for all $n$, all $K$ and all $0<\lambda\le1$. For $p\ge3$ we also show that $\|M_\lambda f-f\|_p\ge c_p\lambda^2\|f\|_p$; here the order in $\lambda$ is best possible. The proof uses neither a covering lemma nor a maximal theorem for the averages over the dilates of $K$. We compare these averages with the heat semigroup. If $f$ oscillates, a shift of the center along the gradient of the heat extension of $f$ gives a gain. If the oscillation of $f$ is small at every scale, the gain comes from an exact form of Doob's inequality for continuous martingales. We also treat the dependence on $\lambda$ for fixed $n$. For every $K$ the best $\eps$ is at least $c(n,p)\lambda^2$. For Euclidean balls we find its order as $\lambda\to0$ for every $p\ne\frac n{n-2}$. It is $\lambda^2$ if $n\ge3$ and $p>\frac n{n-2}$, and there is no decay in the other cases.
+Let $K\subset\R^n$ be a symmetric convex body and $0\le\lambda\le1$. For $f\ge0$ let $M_\lambda f(x)$ be the supremum of the averages of $f$ over the bodies $a+rK$ with $\|x-a\|_K\le\lambda r$; so $M_0$ is the centered and $M_1$ the uncentered maximal operator of $K$. Ivanisvili, Jaye and Nazarov proved that $\|M_\lambda f\|_p\ge(1+\eps)\|f\|_p$ for $0<\lambda\le1$ and $1<p<\infty$. Their $\eps=\eps(n,p,\lambda)>0$ decays exponentially with $n$, and they did not know the true dependence. We show that there is no decay: $\|M_\lambda f\|_p^p\ge(1+c_p\lambda^{2\max(p,3)})\|f\|_p^p$ with $c_p>0$ depending only on $p$, for all $n$, all $K$ and all $0<\lambda\le1$. For $p\ge3$ we also show that $\|M_\lambda f-f\|_p\ge c_p\lambda^2\|f\|_p$; here the order in $\lambda$ is best possible. The proof uses neither a covering lemma nor a maximal theorem for the averages over the dilates of $K$. We compare these averages with the heat semigroup. If $f$ oscillates, a shift of the center along the gradient of the heat extension of $f$ gives a gain. If the oscillation of $f$ is small at every scale, the gain comes from an exact form of Doob's inequality for continuous martingales. We also treat the dependence on $\lambda$ for fixed $n$. For every $K$ the best $\eps$ is at least $c(n,p)\lambda^2$. Let $p_0(K)$ be the supremum of the exponents $p$ for which such an inequality holds for $M_0$; for Euclidean balls and $n\ge3$ it is $\frac n{n-2}$. If $p<p_0(K)$, then there is no decay as $\lambda\to0$. If $p>p_0(K)$, then the best $\eps$ is of the order $\lambda^2$ if the boundary of $K$ is of class $C^3$, for example for Euclidean balls, and for polytopes it is at most $C\lambda^2\log\frac2\lambda$.
 \end{abstract}
 
 \maketitle
@@ -104,12 +104,23 @@ Let $n\ge1$ and $1<p<\infty$, and let $K\subset\R^n$ be a symmetric convex body.
 
 \textup{(c)} If $K$ is a Euclidean ball, $n\ge3$ and $p>\frac n{n-2}$, then $\eps^*_K(p,\lambda)\le C(n,p)\,\lambda^2$ for all $0<\lambda\le1$, with $C(n,p)<\infty$.
 \end{theorem}
-% ======================================================================
-% PLACE FOR THE RESULT ON OTHER BODIES (C^3 boundary; polytopes), PART 1 OF 3: part (d) of this theorem, or a separate theorem.
-% To be inserted only after both checks of the fourth report of the target are positive.
-% ======================================================================
 
 So for every $K$ and $p$ there are two cases. If $\eps^*_K(p,0)>0$, then there is no decay as $\lambda\to0$, because $M_\lambda\ge M_0$. If $\eps^*_K(p,0)=0$, then $c'(n,p)\lambda^2\le\eps^*_K(p,\lambda)\le(1+\lambda)^n-1$ with $c'(n,p)>0$. The first case occurs for all $K$ if $n\le2$, and also if $n\ge3$ and $p<\frac n{n-2}$ \cite{Zb,CLI}. For Euclidean balls, $n\ge3$ and $p\ge\frac n{n-2}$ the second case occurs \cite{Ko,IJN,CLI}, and for $p>\frac n{n-2}$ the order of $\eps^*_K(p,\lambda)$ is exactly $\lambda^2$ by (a) and (c). By linear invariance the same is true for ellipsoids.
+
+For other bodies we use the critical exponent of the centered operator, which was introduced by Zbarsky \cite{Zb}:
+\[
+p_0(K)=\sup\{p\in(1,\infty):\ \eps^*_K(p,0)>0\}.
+\]
+By definition $\eps^*_K(p,0)=0$ for $p>p_0(K)$, and $\eps^*_K(p,0)>0$ for $p<p_0(K)$ by \cite[Proposition~4]{CLI}. We have $p_0(K)=\infty$ if $n\le2$. If $n\ge3$, then $p_0(K)\ge\frac n{n-2}$, with equality for ellipsoids and with strict inequality for example for cubes \cite{Zb,CLI}.
+
+\begin{theorem}\label{thm:bodies}
+Let $K\subset\R^n$ be a symmetric convex body and $p_0(K)<p<\infty$. There is $C<\infty$, depending only on $K$ and $p$, such that for $0<\lambda\le1$
+\[
+\eps^*_K(p,\lambda)\le C\lambda^2\ \text{ if $\partial K$ is of class $C^3$,}\qquad\eps^*_K(p,\lambda)\le C\lambda^2\log\tfrac2\lambda\ \text{ if $K$ is a polytope.}
+\]
+\end{theorem}
+
+So if $\partial K$ is of class $C^3$, then the order of $\eps_K^*(p,\lambda)$ as $\lambda\to0$ is $1$ for $p<p_0(K)$ and $\lambda^2$ for $p>p_0(K)$, and for polytopes the same is true up to a logarithm. For Euclidean balls this is Theorem~\ref{thm:small}(c), which has a short direct proof with explicit functions. Theorem~\ref{thm:bodies} is empty if $p_0(K)=\infty$. We do not know whether this can happen for $n\ge3$; it does not happen for bodies close to a ball (Remark~\ref{rem:nonempty}). We also do not know the value of $p_0(K)$ for any body with $\frac n{n-2}<p_0(K)<\infty$.
 
 For Euclidean balls Theorem~\ref{thm:main} can be improved. In Section~\ref{sec:joint} we show that for $p\ge3$ and $p>\frac n{n-2}$ the best constant $c$ in $\nm{M_\lambda f-f}_p\ge c\,\nm f_p$ is of the order $\min(1,n\lambda^2)$, with constants that depend only on $p$.
 
@@ -127,11 +138,11 @@ For fixed $\lambda<1$, large $p$ and other bodies, for example cubes, the questi
 
 For Euclidean balls and $\lambda=1$ the best constant in \eqref{eq:lower} is $(\frac p{p-1})^{1/p}$ in every dimension \cite[item~(ix)]{N029}. So in this case there is equality in the last inequality of Theorem~\ref{thm:upper}. For cubes Theorem~\ref{thm:upper} is part of \cite[Theorem~A]{UMD}, and for cubes and $n\ge2$ it is not known whether there is equality for $\lambda=1$.
 
-\emph{The centered operator.} For Euclidean balls, $n\ge3$ and $p>\frac n{n-2}$ the superharmonic function $\min(1,|x|^{2-n})$ is a fixed point of $M_0$ in $L^p(\R^n)$ \cite{Ko,IJN}, and so $\eps_K^*(p,0)=0$. Zbarsky \cite[Theorem~1]{Zb} proved $\eps^*_K(p,0)>0$ for $n\le2$, all $K$ and all $1<p<\infty$; for $n=1$ see also \cite{IZ,PL}. For $n\ge3$ and $1<p<\frac n{n-2}$ this was proved for all $K$ in \cite[Theorem~1]{CLI}, and for Euclidean balls it is false for $p=\frac n{n-2}$ \cite[Theorem~2]{CLI}. The constants in \cite[Theorem~1]{CLI} do not depend on $K$. The best $p_0(K)$ with $\eps^*_K(p,0)>0$ for $p<p_0(K)$ was introduced by Zbarsky \cite{Zb}; for many bodies, for example for cubes and $n\ge3$, it is larger than $\frac n{n-2}$ \cite{Zb,CLI}. Theorem~\ref{thm:small}(b) is elementary. For Euclidean balls and $p>\frac n{n-2}$ the best previous upper bound for $\eps^*_K(p,\lambda)$ was of the order $\lambda$ \cite[Theorem~I]{UMD}. For $\eps^*_K(p,0)=0$ and fixed $n$ no quantitative lower bound for $\eps^*_K(p,\lambda)$ as $\lambda\to0$ was known \cite[Section~11]{UMD}.
+\emph{The centered operator.} For Euclidean balls, $n\ge3$ and $p>\frac n{n-2}$ the superharmonic function $\min(1,|x|^{2-n})$ is a fixed point of $M_0$ in $L^p(\R^n)$ \cite{Ko,IJN}, and so $\eps_K^*(p,0)=0$. Zbarsky \cite[Theorem~1]{Zb} proved $\eps^*_K(p,0)>0$ for $n\le2$, all $K$ and all $1<p<\infty$; for $n=1$ see also \cite{IZ,PL}. For $n\ge3$ and $1<p<\frac n{n-2}$ this was proved for all $K$ in \cite[Theorem~1]{CLI}, and for Euclidean balls it is false for $p=\frac n{n-2}$ \cite[Theorem~2]{CLI}. The constants in \cite[Theorem~1]{CLI} do not depend on $K$. Theorem~\ref{thm:small}(b) is elementary. For Euclidean balls and $p>\frac n{n-2}$ the best previous upper bound for $\eps^*_K(p,\lambda)$ was of the order $\lambda$ \cite[Theorem~I]{UMD}. For $\eps^*_K(p,0)=0$ and fixed $n$ no quantitative lower bound for $\eps^*_K(p,\lambda)$ as $\lambda\to0$ was known \cite[Section~11]{UMD}.
 
 \emph{Upper bounds for operator norms.} The norm of $M_0$ on $L^p(\R^n)$ is bounded independently of $n$ for Euclidean balls and $p>1$ (Stein \cite{St82,SS}), for all $K$ and $p=2$ (Bourgain \cite{Bo86a}), for all $K$ and $p>\frac32$ (Bourgain \cite{Bo86b}, Carbery \cite{Ca}), for the unit balls of $\ell^n_q$, $1\le q<\infty$, and $p>1$ (M\"uller \cite{Mu}), and for cubes and $p>1$ (Bourgain \cite{Bo14}). See the survey \cite{DGM}, and \cite{KMPW} and the unrefereed preprint \cite{KNW} for discrete analogues. These theorems do not give lower bounds for $\nm{M_\lambda f}_p/\nm f_p$. But one idea is common: in Bourgain's proof for $p=2$ the averages over $x+rK$ are compared with the Poisson semigroup, by means of the decay of the Fourier transform of $\one_K$. We compare them with the heat semigroup. We do not need a bound for a maximal function of the difference; a bound in $\ell^p$ over the dyadic scales suffices. This is elementary, and it works for all $K$ and all $p>2$.
 
-As far as we know, Theorem~\ref{thm:main}, Theorem~\ref{thm:upper} for bodies other than cubes, Theorem~\ref{thm:small}(a) and~(c), and the results of Section~\ref{sec:joint} are new. The problem sheet \cite{N029} contains the first three of them, with short versions or sketches of the proofs.
+As far as we know, Theorem~\ref{thm:main}, Theorem~\ref{thm:upper} for bodies other than cubes, Theorem~\ref{thm:small}(a) and~(c), Theorem~\ref{thm:bodies}, and the results of Section~\ref{sec:joint} are new. The problem sheet \cite{N029} contains the first three of them, with short versions or sketches of the proofs.
 
 \subsection{Ideas of the proofs}
 \emph{Theorem~\ref{thm:main}.} By a linear change of variables we may assume that the uniform distribution on $K$ has the identity as its covariance matrix. Then $K$ contains the Euclidean unit ball. Let $u_t=e^{t\Delta/2}f$, $h=M_\lambda f-f$ and
@@ -152,7 +163,9 @@ For fixed $n$ an alternative of this kind is used in \cite{IJN}. By \cite[Lemma~
 
 \emph{Theorem~\ref{thm:small}.} The lower bound rests on a quantitative form of \cite[Lemma~1]{IJN}. If $0\le g\le1$ and the mean of $M_\lambda g-g$ on a body is at most $\eta\lambda^2$, then the gradient of a mollification of $g$ is of the order $\sqrt\eta$, and so $g$ is nearly constant. A stopping-time argument and Vitali's covering lemma give (a). For (c) we show that $M_\lambda(u^\alpha)\le(1+C\lambda^2)u^\alpha$ if $u>0$ is superharmonic and $0<\alpha<1$. A shift of the center can raise the average of $u$ by a term of the first order in $\lambda$, but for $u^\alpha$ the strict concavity compensates this up to $C\lambda^2$.
 
-Sections~\ref{sec:prelim}--\ref{sec:proof} contain the proof of Theorem~\ref{thm:main}. Theorem~\ref{thm:upper} is proved in Section~\ref{sec:upper} and Theorem~\ref{thm:small} in Section~\ref{sec:lambda}. Section~\ref{sec:joint} treats Euclidean balls, and Section~\ref{sec:open} contains open problems.
+\emph{Theorem~\ref{thm:bodies}.} Let first $F$ be a fixed point of $M_0$. Then $F$ is superharmonic. We compare the average of $F$ over $v+K$, $\nm v_K\le\lambda$, with $F(0)$. The body $v+K$ consists of $(1-\lambda)K$ and a thin layer. The average over $(1-\lambda)K$ is at most $F(0)$. The mass of the layer can be swept into the interior of $v+K$, by means of a non-negative function that vanishes outside $v+K$. Since $F$ is superharmonic, it follows that the average over $v+K$ exceeds $F(0)$ by at most $C\lambda$ times the mean oscillation of $F$ on $v+K$. A power $F^\theta$, $0<\theta<1$, gains a multiple of the square of the oscillation. So $M_\lambda(F^\theta)\le(1+C\lambda^2)F^\theta$. For polytopes a logarithm comes from the faces of dimension $n-2$. If $p>p_0(K)$, then there are functions which are almost fixed by $M_0$ in $L^{p_1}(\R^n)$, $p_0(K)<p_1<p$. A compactness argument shows that their powers with the exponent $\frac{p_1}p$ do what we need.
+
+Sections~\ref{sec:prelim}--\ref{sec:proof} contain the proof of Theorem~\ref{thm:main}. Theorem~\ref{thm:upper} is proved in Section~\ref{sec:upper}, Theorem~\ref{thm:small} in Section~\ref{sec:lambda} and Theorem~\ref{thm:bodies} in Section~\ref{sec:bodies}. Section~\ref{sec:joint} treats Euclidean balls, and Section~\ref{sec:open} contains open problems.
 
 \subsection*{Notation}
 $|x|$ is the Euclidean norm of $x\in\R^n$, $B$ is the closed Euclidean unit ball, $B(a,r)=a+rB$, and $|E|$ is the Lebesgue measure of $E$. For functions with values in a Euclidean space, in particular for gradients and for matrices with the Hilbert--Schmidt norm $|\cdot|$, $\nm F_p$ is the norm of $|F|$ in $L^p(\R^n)$. $\nabla F$ is the matrix of all first derivatives of $F$, $D^2u=\nabla\nabla u$. $C_p$ and $c_p$ denote positive constants that depend only on $p$ and may change from line to line; $p'=\frac p{p-1}$. All functions $f$ to which a maximal operator is applied are non-negative.
@@ -226,7 +239,7 @@ For $t>0$ let $P_tF(x)=\E F(x+\sqrt t\,g)$, that is, $P_t=e^{t\Delta/2}$. These 
 (iii) The density $\gamma$ of $\sqrt{t/2}\,g$ satisfies $\gamma(y-z)=\gamma(y)e^{2\ip yz/t-|z|^2/t}$. By the Cauchy--Schwarz inequality $|P_{t/2}F(x+z)|\le(P_{t/2}|F|^2(x))^{1/2}(\E e^{4\ip{\sqrt{t/2}\,g}z/t-2|z|^2/t})^{1/2}$, and the last expectation is $e^{4|z|^2/t-2|z|^2/t}\le e^2$.
 \end{proof}
 
-The next lemma is due to Stein \cite[Chapters~II,~III]{St70}; that the constants do not depend on $n$ is important for us. We give the short proof with Brownian motion, since we need the same setting in Section~\ref{sec:small}. Let $T>0$, let $b=(b_s)_{0\le s\le T}$ be a Brownian motion in $\R^n$ with $b_0=0$, and let $\M$ be the product of the Lebesgue measure on $\R^n$ and the distribution of $b$. Let $X_s=x+b_s$ on this measure space, and let $\tn\cdot_q$ be the norm of $L^q(\M)$. For every $s$ the distribution of $X_s$ under $\M$ is the Lebesgue measure. Moreover
+The next lemma is well known. Part (i) is a case of Stein's maximal theorem \cite[Chapter~III]{St70}, and (iii) is an inequality of Littlewood--Paley type. It is important for us that the constants do not depend on $n$. We give short proofs with Brownian motion, since we need the same setting in Section~\ref{sec:small}. Let $T>0$, let $b=(b_s)_{0\le s\le T}$ be a Brownian motion in $\R^n$ with $b_0=0$, and let $\M$ be the product of the Lebesgue measure on $\R^n$ and the distribution of $b$. Let $X_s=x+b_s$ on this measure space, and let $\tn\cdot_q$ be the norm of $L^q(\M)$. For every $s$ the distribution of $X_s$ under $\M$ is the Lebesgue measure. Moreover
 \begin{equation}\label{eq:reversal}
 \text{under $\M$, $y=X_T$ and $\beta_t=X_{T-t}-X_T$, $0\le t\le T$, have the joint distribution of $x$ and $b$.}
 \end{equation}
@@ -597,10 +610,178 @@ The same function shows that
 \nm{M_\lambda f-f}_p\le C(n,p)\,\lambda^2\,\nm f_p\qquad\text{for some }0\le f\in L^p(\R^n),\ f\ne0,
 \end{equation}
 if $K=B$, $n\ge3$ and $p>\frac n{n-2}$. For every $p\ge3$ there are such $n$, for example $n=4$. So the order $\lambda^2$ in \eqref{eq:diff} is best possible.
-% ======================================================================
-% PLACE FOR THE RESULT ON OTHER BODIES (C^3 boundary; polytopes), PART 2 OF 3: a section with the proofs.
-% To be inserted only after both checks of the fourth report of the target are positive.
-% ======================================================================
+
+\section{Other convex bodies: proof of Theorem~\ref{thm:bodies}}\label{sec:bodies}
+
+In this section $K$ is in normal position. This is no restriction, because the hypotheses of Theorem~\ref{thm:bodies} and $p_0(K)$ do not change under linear maps. Let $\mathcal S_K$ be the set of all $0\le F\in L^1_\loc(\R^n)$ with $A_rF\le F$ almost everywhere for every $r>0$. The functions in $\mathcal S_K$ are almost everywhere finite, and $\mathcal S_K$ is invariant under translations, dilations and multiplication by positive constants. The constants $C$ depend on $K$, and later also on $\theta$ and $p$.
+
+\subsection{Superharmonic representatives}
+
+\begin{lemma}\label{lem:rep}
+Let $F\in\mathcal S_K$. The limit $\hat F(x)=\lim_{r\to0}A_rF(x)\in[0,\infty]$ exists for every $x\in\R^n$. We have $\hat F=F$ almost everywhere, $\hat F$ is superharmonic, and $A_rF\le\hat F$ everywhere for all $r>0$. If $\phi_\epsilon(y)=\epsilon^{-n}\phi(y/\epsilon)$ with a radial function $0\le\phi\in C_c^\infty(\R^n)$, $\int\phi=1$, then the functions $F_\epsilon=F*\phi_\epsilon$ are smooth, belong to $\mathcal S_K$, and increase to $\hat F$ everywhere as $\epsilon$ decreases to $0$.
+\end{lemma}
+
+\begin{proof}
+$A_rF_\epsilon=(A_rF)*\phi_\epsilon\le F_\epsilon$ everywhere. By \eqref{eq:normal} and Taylor's formula $A_rF_\epsilon=F_\epsilon+\frac{r^2}2\Delta F_\epsilon+o(r^2)$ as $r\to0$. So $\Delta F_\epsilon\le0$, and $\Delta F\le0$ in the sense of distributions. Hence there is a superharmonic, in particular lower semicontinuous function $\tilde F$ with $\tilde F=F$ almost everywhere, and $F_\epsilon=\tilde F*\phi_\epsilon$ increases to $\tilde F$ everywhere as $\epsilon$ decreases to $0$, because the spherical means of $\tilde F$ do not increase with the radius. From $A_rF_\epsilon(x)\le F_\epsilon(x)\le\tilde F(x)$ and $F_\epsilon\to F$ in $L^1_\loc$ we get $A_rF(x)\le\tilde F(x)$. By lower semicontinuity $\liminf_{r\to0}A_rF(x)\ge\tilde F(x)$. So $\hat F=\tilde F$.
+\end{proof}
+
+If $n\le2$, then every non-negative superharmonic function on $\R^n$ is constant. If $n\ge3$, then the Riesz decomposition of $\hat F$ is
+\begin{equation}\label{eq:riesz}
+\hat F=b+\int|\cdot-\xi|^{2-n}\dd\mu_F(\xi),
+\end{equation}
+where $b\ge0$ is a constant and $\mu_F$ is a non-negative measure.
+
+\subsection{The excess caused by a shift}
+Let $0<\lambda\le\frac12$ and $\nm v_K\le\lambda$. For $0\le t\le1$ let $K_t=tv+(1-\lambda+t\lambda)K$. Then $K_0=(1-\lambda)K$ and $K_1=v+K$. If $s<t$, then $K_t=K_s+(t-s)(v+\lambda K)$, and $0\in v+\lambda K$; so the bodies $K_t$ increase. If $h_K(\nu)=\max_{y\in K}\ip y\nu$ is the support function of $K$, then the support function of $K_t$ is $h_{K_0}+t\tau$ with
+\begin{equation}\label{eq:speed}
+\tau(\nu)=\ip v\nu+\lambda h_K(\nu),\qquad0\le\tau(\nu)\le C\lambda\qquad(|\nu|=1).
+\end{equation}
+So at a boundary point with the outer unit normal $\nu$ the surface $\partial K_t$ moves with the normal speed $\tau(\nu)$. If $F$ is smooth and $a\in\R$, then
+\begin{equation}\label{eq:sweep}
+\int_{v+K}(F-a)\dd y=\int_{(1-\lambda)K}(F-a)\dd y+\int_0^1\int_{\partial K_t}(F-a)\,\tau\dd S\dd t .
+\end{equation}
+
+\begin{lemma}\label{lem:psi}
+Let $\partial K$ be of class $C^3$, or let $K$ be a polytope and $n\ge3$. In the first case put $D_t=1$. In the second case let $D_t(y)$ be the distance of $y$ from the union $E_t$ of all faces of $K_t$ of dimension at most $n-2$. For every $t\in[0,1]$ there are a Lipschitz function $\Psi_t\ge0$ and a measurable function $h_t$ on $\R^n$ which vanish outside $K_t$, such that $|h_t|\le C/D_t$ on $K_t$ and
+\begin{equation}\label{eq:psi}
+\Delta\Psi_t=\tau\,dS|_{\partial K_t}-\lambda h_t
+\end{equation}
+in the sense of distributions, where $C$ depends only on $K$.
+\end{lemma}
+
+\begin{proof}
+Let $L=K_t=tv+\varrho K$, $\varrho=1-\lambda+t\lambda\in[\frac12,1]$.
+
+\emph{Smooth bodies.} For $y\in L$ let $d(y)=\dist(y,\partial L)$. There is $\delta>0$, which depends only on $K$, such that $d$ is of class $C^3$ on $\{y\in L:d(y)\le\delta\}$, with bounds that depend only on $K$ \cite[Lemma~14.16]{GT}. There the boundary point nearest to $y$ is $\xi=y-d\,\nabla d$, and the outer unit normal at $\xi$ is $\nu=-\nabla d(y)$. Since $h_L(\nu)=\ip\xi\nu$ and $h_L=t\ip v\cdot+\varrho h_K$, the function $T(y)=\tau(\nu)$ is
+\[
+T=\ip v\nu+\frac\lambda\varrho\bigl(\ip\xi\nu-t\ip v\nu\bigr),\qquad\nu=-\nabla d(y),\quad\xi=y-d(y)\nabla d(y).
+\]
+So $T\ge0$, and $T$ is of class $C^2$ with a norm at most $C\lambda$. Let $\chi\in C^\infty(\R)$, $0\le\chi\le1$, $\chi=1$ on $(-\infty,\frac\delta2]$, $\chi=0$ on $[\delta,\infty)$, and let $\Psi=d\,T\,\chi(d)$ on $L$ and $\Psi=0$ outside $L$. Then $\Psi\ge0$ is Lipschitz, it is of class $C^2$ on $L$ up to the boundary with $|\Delta\Psi|\le C\lambda$, it vanishes on $\partial L$, and its inner normal derivative on $\partial L$ is $\tau$. Green's formula gives \eqref{eq:psi} with $\lambda h_t=-\Delta\Psi$ in the interior of $L$.
+
+\emph{Polytopes.} For a facet $H$ of $L$ let $\nu_H$ be its outer unit normal and $\rho_H(y)=h_L(\nu_H)-\ip y{\nu_H}$; so $\rho_H\ge0$ on $L$. Let $E=E_t$, and let $D$ be a regularized distance from $E$ \cite[Chapter~VI, Theorem~2]{St70b}: $D$ is of class $C^\infty$ outside $E$, $D$ lies between two positive multiples of $\dist(\cdot,E)$, $|\nabla D|\le C$ and $|D^2D|\le C/D$, with constants that depend only on $n$. We claim that there is $\kappa>0$, depending only on $K$, such that
+\begin{equation}\label{eq:onefacet}
+\text{for }y\in L\setminus E\text{ at most one facet }H\text{ of }L\text{ satisfies }\rho_H(y)\le\kappa D(y).
+\end{equation}
+Let $H\ne H'$ be facets. If $H\cap H'=\emptyset$, then $\max(\rho_H,\rho_{H'})\ge c$ on $L$, while $D\le C$. If $H\cap H'\ne\emptyset$, then $H\cap H'\subset E$, and $\dist(y,E)\le\dist(y,H\cap H')\le C\max(\rho_H(y),\rho_{H'}(y))$ for $y\in L$ by Hoffman's theorem on systems of linear inequalities \cite{Ho}. In both cases $\rho_H(y),\rho_{H'}(y)\le\kappa D(y)$ is impossible if $\kappa$ is small. This proves \eqref{eq:onefacet}.
+
+Let $\eta\in C^\infty(\R)$, $0\le\eta\le1$, $\eta=1$ on $(-\infty,\frac12]$, $\eta=0$ on $[1,\infty)$, and let
+\[
+\Psi=\sum_H\tau(\nu_H)\,\rho_H\,\eta\Bigl(\frac{\rho_H}{\kappa D}\Bigr)\ \text{ on }L\setminus E,\qquad\Psi=0\ \text{ elsewhere}.
+\]
+By \eqref{eq:onefacet} at most one term is different from $0$ at each point. Since $\rho_H\le\kappa D$ where this term does not vanish, we have $0\le\Psi\le C\lambda D$, $|\nabla\Psi|\le C\lambda$ and $|\Delta\Psi|\le C\lambda/D$ in the interior of $L$. On $\partial L\setminus E$ we have $\Psi=0$, and near such a point of a facet $H$ we have $\Psi=\tau(\nu_H)\rho_H$ on $L$. So $\Psi$ is Lipschitz on $\R^n$, and its inner normal derivative on $\partial L\setminus E$ is $\tau$. Moreover $|\{y\in L:D(y)<s\}|\le Cs^2$ for $s>0$, because $\dim E\le n-2$; so $1/D$ is integrable on $L$. Let $\vp\in C_c^\infty(\R^n)$, and let $\omega_s$ be smooth cut-off functions with $\omega_s=0$ where $D<s$, $\omega_s=1$ where $D>2s$, and $|\nabla\omega_s|\le C/s$. We multiply $\vp$ by $\omega_s$ and use Green's formula in $L$:
+\[
+-\int_L\omega_s\ip{\nabla\Psi}{\nabla\vp}\dd y=\int_{\partial L}\omega_s\vp\,\tau\dd S+\int_L\omega_s\vp\,\Delta\Psi\dd y+\int_L\vp\,\ip{\nabla\Psi}{\nabla\omega_s}\dd y .
+\]
+The last integral is at most $C\lambda s^{-1}\cdot s^2$ in absolute value. With $s\to0$ we get \eqref{eq:psi}, where $\lambda h_t=-\Delta\Psi$ in the interior of $L$.
+\end{proof}
+
+\begin{lemma}\label{lem:excess}
+Let $K$ be as in Lemma~\ref{lem:psi}, $0<\lambda\le\frac12$, $\nm v_K\le\lambda$, $F\in\mathcal S_K$ and $a=\hat F(0)<\infty$. Then
+\begin{equation}\label{eq:excess}
+\int_{v+K}(F-a)\dd y\le C\lambda\int_0^1\int_{K_t}\frac{|F-a|}{D_t}\dd y\dd t .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let first $F$ be smooth. Then $\Delta F\le0$, and $\int_{(1-\lambda)K}(F-a)\le0$ because $A_{1-\lambda}F(0)\le F(0)=a$. By Lemma~\ref{lem:psi}
+\[
+\int_{\partial K_t}(F-a)\,\tau\dd S=\int\Psi_t\,\Delta F\dd y+\lambda\int_{K_t}h_t(F-a)\dd y\le C\lambda\int_{K_t}\frac{|F-a|}{D_t}\dd y .
+\]
+Insert this in \eqref{eq:sweep}. In the general case we apply the result to the functions $F_\epsilon$ of Lemma~\ref{lem:rep}. As $\epsilon\to0$, $F_\epsilon(0)$ increases to $a$, and $F_\epsilon$ increases to $\hat F$. We may pass to the limit by dominated convergence, if $\hat F/D_t$ is integrable on $K_t$, with a bound for the integral that does not depend on $t$. For smooth bodies this is clear, and for polytopes it follows from Lemma~\ref{lem:edges} below.
+\end{proof}
+
+\begin{lemma}\label{lem:edges}
+Let $K$ be a polytope, $n\ge3$, $0<\lambda\le\frac12$, $\nm v_K\le\lambda$ and $0<s\le1$. For every $F\in\mathcal S_K$ and $t\in[0,1]$
+\[
+\int_{K_t\cap\{D_t<s\}}\frac F{D_t}\dd y\le C\,s\log\frac2s\ \hat F(0).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\sigma$ be the measure with the density $D_t^{-1}$ on $K_t\cap\{D_t<s\}$, and let $U(\xi)=\int|y-\xi|^{2-n}\dd\sigma(y)$. We first show that
+\begin{equation}\label{eq:pot}
+\sigma(\R^n)\le Cs\qquad\text{and}\qquad U\le Cs\log\tfrac2s\ \text{ on }\R^n .
+\end{equation}
+$E_t$ is a finite union of polytopes of dimension $n-2$. If $y\in K_t$ and $D_t(y)<s$, then for one of them, with the affine hull $P$, the distance of $y$ from $P$ is at most $D_t(y)$. So it suffices to consider the measures with the density $|y''|^{-1}$ on $\{y=y'+y'':\ y'\in P,\ |y'|\le C,\ y''\in P^\perp,\ |y''|<s\}$, where $P$ is an $(n-2)$-dimensional linear subspace. The mass is at most $Cs$. For fixed $y''$ the integral of $|y-\xi|^{2-n}$ over $\{y'\in P:|y'|\le C\}$ is at most $C(1+\log^+\frac1{|y''-\xi''|})$. We multiply by $|y''|^{-1}$ and integrate over the disc $|y''|<s$. With the substitution $y''=sz$ we get at most $Cs\log\frac2s$, uniformly in $\xi$. This proves \eqref{eq:pot}.
+
+Let $R$ be such that $2K\subset B(0,R)$, and let $\varpi$ be the uniform probability measure on $B(0,R)$. The potential $U_0(\xi)=\int|y-\xi|^{2-n}\dd\varpi(y)$ is equal to $|\xi|^{2-n}$ for $|\xi|\ge R$ and at least $R^{2-n}$ for $|\xi|\le R$. If $|\xi|\ge2R$, then $U(\xi)\le(|\xi|/2)^{2-n}\sigma(\R^n)$. So \eqref{eq:pot} gives $U\le Cs\log\frac2s\ U_0$ on $\R^n$. We integrate this with respect to the measure $\mu_F$ in \eqref{eq:riesz} and get
+\[
+\int\hat F\dd\sigma=b\,\sigma(\R^n)+\int U\dd\mu_F\le Cs\log\tfrac2s\Bigl(b+\int U_0\dd\mu_F\Bigr)=Cs\log\tfrac2s\int\hat F\dd\varpi\le Cs\log\tfrac2s\ \hat F(0),
+\]
+because $\hat F$ is superharmonic.
+\end{proof}
+
+\subsection{Powers of functions in \texorpdfstring{$\mathcal S_K$}{S K}}
+
+Put $\omega(\lambda)=\lambda^2$ if $\partial K$ is of class $C^3$, and $\omega(\lambda)=\lambda^2\log\frac1\lambda$ if $K$ is a polytope.
+
+\begin{proposition}\label{prop:powers}
+Let $\partial K$ be of class $C^3$, or let $K$ be a polytope, and let $0<\theta<1$. There are $C<\infty$ and $\lambda_0\in(0,\frac12]$, depending only on $K$ and $\theta$, such that
+\[
+M_\lambda(F^\theta)\le\bigl(1+C\omega(\lambda)\bigr)\hat F^\theta\quad\text{on }\R^n\qquad\text{for all }F\in\mathcal S_K\text{ and }0<\lambda\le\lambda_0 .
+\]
+\end{proposition}
+
+\begin{proof}
+If $K$ is a polytope, let $n\ge3$; for $n\le2$ all $F\in\mathcal S_K$ are constant almost everywhere. By translation and dilation it suffices to show $A_1(F^\theta)(v)\le(1+C\omega(\lambda))\hat F(0)^\theta$ for $\nm v_K\le\lambda$. If $\hat F(0)=\infty$, there is nothing to prove. If $\hat F(0)=0$, then $A_rF(0)=0$ for all $r$ and $F=0$. So we may assume $\hat F(0)=1$. Let $m=A_1F(v)$. As $v+K\subset(1+\lambda)K$, $m\le(1+\lambda)^nA_{1+\lambda}F(0)\le(1+\lambda)^n\le2$ if $\lambda_0$ is small. If $m\le1$, then $A_1(F^\theta)(v)\le m^\theta\le1$ by Jensen's inequality. Let $m>1$, and let $z=\frac{F-m}m\ge-1$. A bar denotes the average over $v+K$; so $\bar z=0$. There is $c_\theta>0$ with
+\[
+(1+z)^\theta\le1+\theta z-c_\theta\,\frac{z^2}{1+|z|}\qquad(z\ge-1),
+\]
+since the function $1+\theta z-(1+z)^\theta$ is positive for $z\ne0$, of the order $z^2$ at $0$ and of the order $z$ at $\infty$. With $Q=\overline{z^2/(1+|z|)}$ we get $0\le A_1(F^\theta)(v)\le m^\theta(1-c_\theta Q)$, and so $c_\theta Q\le1$ and
+\begin{equation}\label{eq:mQ}
+A_1(F^\theta)(v)\le m(1-c_\theta Q)\le1+(m-1)-c_\theta Q .
+\end{equation}
+It remains to estimate $m-1$ by means of \eqref{eq:excess} with $a=1$. We use $|F-1|\le m|z|+(m-1)\le2|z|+(m-1)$.
+
+\emph{Smooth bodies.} \eqref{eq:excess} gives $m-1\le C\lambda(\overline{|z|}+m-1)$, and so $m-1\le C\lambda\,\overline{|z|}$ if $\lambda_0$ is small. By the Cauchy--Schwarz inequality $\overline{|z|}^2\le Q\,(1+\overline{|z|})\le3Q$, because $\overline{|z|}\le\overline{F/m}+1=2$. Hence the right side of \eqref{eq:mQ} is at most $1+C\lambda Q^{1/2}-c_\theta Q\le1+C'\lambda^2$.
+
+\emph{Polytopes.} Let $\ell=\log\frac1\lambda$, and let $\Lambda\ge1$ be a number that depends only on $K$ and $\theta$ and will be chosen below; let $\Lambda\lambda_0\le\frac12$. The constants $C$ do not depend on $\Lambda$ until it is chosen. The part of the integral in \eqref{eq:excess} with $D_t<\Lambda\lambda$ is at most $C\Lambda\lambda\ell$ by Lemma~\ref{lem:edges}, applied to $F$ and to the constant function $1$. In the other part the term $m-1$ contributes at most $C(m-1)$. By the Cauchy--Schwarz inequality and $\frac{z^2}{1+|z|}\ge\frac12\min(z^2,|z|)$
+\begin{align*}
+\int_{K_t\cap\{D_t\ge\Lambda\lambda\}}\frac{|z|}{D_t}\dd y&\le\Bigl(\int_{K_t\cap\{D_t\ge\Lambda\lambda\}}\frac{dy}{D_t^2}\Bigr)^{1/2}\Bigl(\int_{(v+K)\cap\{|z|\le1\}}z^2\dd y\Bigr)^{1/2}+\frac1{\Lambda\lambda}\int_{(v+K)\cap\{|z|>1\}}|z|\dd y\\
+&\le C\,(\ell Q)^{1/2}+\frac{CQ}{\Lambda\lambda},
+\end{align*}
+because $|\{y\in K_t:D_t(y)<s\}|\le Cs^2$. Altogether $m-1\le C\Lambda\lambda^2\ell+C\lambda(\ell Q)^{1/2}+\frac C\Lambda Q+C\lambda(m-1)$, and the last term can be absorbed if $\lambda_0$ is small. We choose $\Lambda$ such that the coefficient of $Q$ is then at most $\frac{c_\theta}2$. The right side of \eqref{eq:mQ} is at most $1+C\lambda^2\ell+C\lambda(\ell Q)^{1/2}-\frac{c_\theta}2Q\le1+C'\lambda^2\ell$.
+\end{proof}
+
+\subsection{From fixed points to almost fixed points}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bodies}]
+Let $p_0(K)<p<\infty$. Choose $p_1\in(1,p)$ with $p_1>p_0(K)$, and let $\theta=\frac{p_1}p$. Let $C,\lambda_0$ be the constants of Proposition~\ref{prop:powers} for this $\theta$, where $\lambda_0$ is so small that $(1+\lambda_0)^n\le2$. Fix $\lambda\in(0,\lambda_0]$. By the definition of $p_0(K)$ we have $\eps^*_K(p_1,0)=0$. So there are functions $f_j\ge0$ with $\nm{f_j}_{p_1}=1$ and $\nm{M_0f_j}_{p_1}\to1$. Let $g_j=M_0f_j-f_j\ge0$. As $(\alpha+\beta)^{p_1}\ge\alpha^{p_1}+\beta^{p_1}$, there are numbers $\delta_j>0$ with $\nm{g_j}_{p_1}\le\delta_j\to0$. Let
+\[
+X_j=\bigl\{x:\ M_\lambda(f_j^\theta)(x)>(1+2C\omega(\lambda))\,f_j(x)^\theta\bigr\}.
+\]
+
+\emph{Claim: $\int_{X_j}f_j^{p_1}\to0$.} Suppose that this is false. We pass to a subsequence with $\int_{X_j}f_j^{p_1}\ge c_1>0$. Let $Y_j=\{M_1g_j>\sqrt{\delta_j}f_j\}$. As $M_1$ is bounded on $L^{p_1}(\R^n)$,
+\[
+\int_{Y_j}f_j^{p_1}\le\delta_j^{-p_1/2}\int(M_1g_j)^{p_1}\le C\delta_j^{p_1/2}\to0 .
+\]
+So for large $j$ there is $x_j\in X_j\setminus Y_j$ with $0<f_j(x_j)<\infty$, $M_0f_j(x_j)=f_j(x_j)+g_j(x_j)$ and $g_j(x_j)\le M_1g_j(x_j)$. By the definition of $X_j$ there are $r_j>0$ and $v_j\in\lambda K$ with $A_{r_j}(f_j^\theta)(x_j+r_jv_j)>(1+2C\omega(\lambda))f_j(x_j)^\theta$. Let
+\[
+F_j(y)=\frac{f_j(x_j+r_jy)}{f_j(x_j)},\qquad G_j(y)=\frac{g_j(x_j+r_jy)}{f_j(x_j)} .
+\]
+For all $s>0$ we have
+\begin{equation}\label{eq:Fj}
+A_sF_j\le F_j+G_j\ \text{ a.e.},\qquad A_sF_j(0)\le1+\sqrt{\delta_j},\qquad A_sG_j(0)\le\sqrt{\delta_j},\qquad A_1(F_j^\theta)(v_j)>1+2C\omega(\lambda).
+\end{equation}
+
+We show that $(F_j)$ is relatively compact in $L^1(RK)$ for every $R\ge1$. Let $0\le\vp\in C_c^\infty(\R^n)$ with $\vp=1$ on $RK$. Since $|F_j-A_sF_j|\le(F_j+G_j-A_sF_j)+G_j$, and $A_s$ is self-adjoint,
+\[
+\int_{RK}|F_j-A_sF_j|\dd y\le\int(\vp-A_s\vp)F_j\dd y+2\int\vp\,G_j\dd y\le C_\vp\bigl(s^2+\sqrt{\delta_j}\bigr)\qquad(0<s\le1),
+\]
+by \eqref{eq:Fj} and Taylor's formula. For fixed $s$ the functions $A_sF_j$ are bounded and equicontinuous in $L^1(RK)$, because $\int_{(R+2)K}F_j\le C$; so they are relatively compact in $L^1(RK)$. Hence $(F_j)$ is totally bounded in $L^1(RK)$.
+
+We pass to a subsequence with $F_j\to F$ in $L^1_\loc(\R^n)$ and $v_j\to v\in\lambda K$. By \eqref{eq:Fj} $G_j\to0$ in $L^1_\loc(\R^n)$, $A_sF\le F$ almost everywhere, and $A_sF(0)\le1$ for all $s>0$. So $F\in\mathcal S_K$ and $\hat F(0)\le1$. As $|\alpha^\theta-\beta^\theta|\le|\alpha-\beta|^\theta$, also $F_j^\theta\to F^\theta$ in $L^1_\loc(\R^n)$, and \eqref{eq:Fj} gives $A_1(F^\theta)(v)\ge1+2C\omega(\lambda)$. But $A_1(F^\theta)(v)\le M_\lambda(F^\theta)(0)\le1+C\omega(\lambda)$ by Proposition~\ref{prop:powers}. This contradiction proves the claim.
+
+\emph{Conclusion.} The functions $f_j^\theta$ have the norm $1$ in $L^p(\R^n)$. By \eqref{eq:trivial} and \eqref{eq:power} $M_\lambda(f_j^\theta)\le2M_0(f_j^\theta)\le2(M_0f_j)^\theta$. So
+\[
+\bigl(1+\eps^*_K(p,\lambda)\bigr)^p\le\int\bigl(M_\lambda(f_j^\theta)\bigr)^p\le\bigl(1+2C\omega(\lambda)\bigr)^p+2^p\int_{X_j}(f_j+g_j)^{p_1},
+\]
+and the last integral tends to $0$. Hence $\eps^*_K(p,\lambda)\le2C\omega(\lambda)$ for $0<\lambda\le\lambda_0$. For $\lambda_0<\lambda\le1$ the claim follows from Theorem~\ref{thm:upper}.
+\end{proof}
+
+\begin{remark}\label{rem:nonempty}
+For $n\ge3$ there are many bodies with $p_0(K)<\infty$. \emph{Let $n\ge3$ and $0<\beta<n-2$. There is $\eta>0$ such that $p_0(K)\le\frac n\beta$ for every $K$ that has a linear image $K'$ with $(1-\eta)B\subset K'\subset(1+\eta)B$.} To prove this, we may assume that $K$ is a multiple of a body in normal position and that $(1-\eta)B\subset K\subset(1+\eta)B$, with a larger $\eta$. Let $F(x)=|x|^{-\beta}$; we show $A_rF\le F$. Let $|x|=1$. We have $\Delta F=-\beta(n-2-\beta)|x|^{-\beta-2}<0$. By Taylor's formula and the symmetry of $K$ there are $c,s_0>0$, depending only on $n$ and $\beta$, with $A_rF(x)\le1-cr^2$ for $r\le s_0$. For the averages $A_r^BF$ over Euclidean balls we have $A_r^BF(x)\le A^B_{s_0}F(x)\le1-cs_0^2$ if $r\ge s_0$, because $F$ is superharmonic. Finally $|A_rF(x)-A^B_rF(x)|\to0$ as $\eta\to0$, uniformly in $r\ge s_0$: by scaling this follows from the fact that $\int_{\mathcal E}|y|^{-\beta}\dd y\to0$ as $|\mathcal E|\to0$. So $F\in\mathcal S_K$ if $\eta$ is small. Then $\min(1,F)$ is a fixed point of $M_0$, and it belongs to $L^p(\R^n)$ for $p>\frac n\beta$.
+\end{remark}
 
 \section{Euclidean balls: the joint dependence on \texorpdfstring{$n$}{n} and \texorpdfstring{$\lambda$}{lambda}}\label{sec:joint}
 
@@ -656,10 +837,7 @@ For the cube $\varrho_K^2=3$ for all $n$, and Theorem~\ref{thm:rho} gives no mor
 
 (2) \emph{The critical exponent for balls.} Let $K$ be a Euclidean ball, $n\ge3$ and $p=\frac n{n-2}$. What is the order of $\eps^*_K(p,\lambda)$ as $\lambda\to0$? It lies between $\lambda^2$ and $\lambda$.
 
-% ======================================================================
-% PLACE FOR THE RESULT ON OTHER BODIES (C^3 boundary; polytopes), PART 3 OF 3: problem (3) has to be changed.
-% ======================================================================
-(3) \emph{Other bodies.} Suppose that $\eps^*_K(p,0)=0$. By Theorem~\ref{thm:small} the order of $\eps^*_K(p,\lambda)$ lies between $\lambda^2$ and $\lambda$. Is it $\lambda^2$, for example for cubes and large $p$?
+(3) \emph{Other bodies.} Let $n\ge3$ and $p>p_0(K)$. By Theorem~\ref{thm:small} the order of $\eps^*_K(p,\lambda)$ lies between $\lambda^2$ and $\lambda$ for every $K$. Is it always $\lambda^2$? In particular, is the logarithm in Theorem~\ref{thm:bodies} necessary for polytopes?
 
 (4) \emph{Sharp constants.} For $\lambda=1$ the best constant is known for ellipsoids only. Is $\eps^*_K(p,1)=(\frac p{p-1})^{1/p}-1$ for cubes and $n\ge2$? For fixed $\lambda<1$ no sharp constant is known.
 
@@ -691,6 +869,12 @@ A.~Carbery, \emph{An almost-orthogonality principle with applications to maximal
 
 \bibitem{DGM}
 L.~Deleaval, O.~Gu\'edon and B.~Maurey, \emph{Dimension free bounds for the Hardy--Littlewood maximal operator associated to convex sets}, Ann. Fac. Sci. Toulouse Math. (6) \textbf{27} (2018), no.~1, 1--198; arXiv:1602.02015.
+
+\bibitem{GT}
+D.~Gilbarg and N.~S.~Trudinger, \emph{Elliptic partial differential equations of second order}, reprint of the 1998 edition, Classics in Mathematics, Springer-Verlag, Berlin, 2001.
+
+\bibitem{Ho}
+A.~J.~Hoffman, \emph{On approximate solutions of systems of linear inequalities}, J. Research Nat. Bur. Standards \textbf{49} (1952), no.~4, 263--265.
 
 \bibitem{IJN}
 P.~Ivanisvili, B.~Jaye and F.~Nazarov, \emph{Lower bounds for uncentered maximal functions in any dimension}, Int. Math. Res. Not. IMRN \textbf{2017}, no.~8, 2464--2479; arXiv:1602.05895. (The numbers of theorems and sections are those of the arXiv version.)
@@ -736,6 +920,9 @@ F.~J.~P\'erez L\'azaro, \emph{Lower bounds for the centered Hardy--Littlewood ma
 
 \bibitem{St70}
 E.~M.~Stein, \emph{Topics in harmonic analysis related to the Littlewood--Paley theory}, Annals of Mathematics Studies, No.~63, Princeton Univ. Press, Princeton, 1970.
+
+\bibitem{St70b}
+E.~M.~Stein, \emph{Singular integrals and differentiability properties of functions}, Princeton Mathematical Series, No.~30, Princeton Univ. Press, Princeton, 1970.
 
 \bibitem{St82}
 E.~M.~Stein, \emph{The development of square functions in the work of A.~Zygmund}, Bull. Amer. Math. Soc. (N.S.) \textbf{7} (1982), no.~2, 359--376.

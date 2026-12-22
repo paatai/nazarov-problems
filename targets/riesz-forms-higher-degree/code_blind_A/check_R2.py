@@ -9,6 +9,7 @@ import numpy as np
 from math import gamma, pi
 from scipy.integrate import quad
 from scipy.special import poch, gammaln, eval_gegenbauer, eval_legendre
+print('Curated by Paata Ivanisvili')
 rng = np.random.default_rng(0)
 print('(1) constants: quadrature against formula')
 for d, s, j in [(3, 1.5, 1), (3, 1.5, 2), (5, 3.3, 3), (6, 3.7, 4), (7, 4.2, 5)]:

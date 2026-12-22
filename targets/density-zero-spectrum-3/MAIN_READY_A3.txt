@@ -1,0 +1,20 @@
+Curated by Paata Ivanisvili
+
+N161, stronger forms (22 December 2026). Proofs: paper/uniform-density-zero-spectrum/main.tex, md5 f62bc7b28ce7e754944c16a339c26422.
+Statements for a blind reconstruction and for an audit. "Vanishes off S" = is 0 almost everywhere outside S.
+D*(Q) = lim_{R->infinity} sup_x |Q ∩ (x-R,x+R)|/(2R). spec F = closed support of the Fourier transform of F.
+
+A (Theorem 1). Let f: R -> C be measurable with |{f not 0}| < infinity, delta > 0, a > 0. There is F in C_0(R) ∩ L^1(R) with
+  (i) |{F not equal to f}| <= delta, (ii) D*(spec F) = 0, (iii) spec F ∩ (-a,a) is empty.
+B (Theorem 2). Let f be a Schwartz function, delta > 0, a > 0, omega(R) -> infinity. There are F in C_0(R) ∩ L^1(R) with (i), (iii) and R_0
+  with |spec F ∩ (x-R,x+R)| <= omega(R) for all x and all R >= R_0.
+C (Proposition 5.1). Without (iii) one can have |F-f| <= delta on R in B, and in A if f is continuous with compact support. For every S of
+  finite measure and every delta in (0,1] there is F in C_0(R) ∩ L^1(R) with values in [-delta,1+delta], F = 1_S off a set of measure
+  delta, D*(spec F) = 0.
+D (Theorem 3(a)). There is a Schwartz function F, not 0, that vanishes off a set of finite measure, and C with
+  |spec F ∩ (x-R,x+R)| <= C (log R)^C for all x and all R >= 2. (More: every f with |f(t)|+|FT f(t)| <= C exp(-c|t|^{1/2}) can be
+  changed on a set of measure delta into such an F.)
+E (Theorem 3(b)). If F in L^2(R), F not 0, vanishes off a set of finite measure and lies in a Sobolev space H^s, s > 0, then
+  |spec F ∩ (-R,R)| >= c log R for large R; for Schwartz F the quotient by log R tends to infinity.
+
+Theorem 4, Corollary 7.2 and Proposition 7.1 of the paper: see MAIN_READY_A2.txt.

@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # N230 — An equilateral triangle cannot be cut into $p$ congruent convex polygons when $p\ge5$ is prime
 
-Problem N230 (catalog id W001-Q2), constructor A. Started 04:34 PT, this version 06:28 PT, 22 December 2026.
+Problem N230 (catalog id W001-Q2), constructor A. Started 04:34 PT, this version 06:45 PT, 22 December 2026.
 
 **Status: PROVED.** For every prime $p\ge5$ there is no dissection of an equilateral triangle into $p$ pairwise congruent convex polygons (reflected copies allowed, pieces need not meet
 edge to edge). In particular $7,11,13,17,19$ are not possible with convex pieces, and infinitely many numbers are not possible with convex pieces. The proof is by hand except for three finite
@@ -279,13 +279,11 @@ Lemma 1.1 and Propositions 3.1–3.3 prove Claim 2. (As a test, the sets of angl
 
 From now on angles are in degrees again. Let $S$ be a side of $\Delta$ and consider the sides of pieces on $S$ in their order. The first one starts at a corner of $\Delta$, the last one ends at a corner of $\Delta$, and between two consecutive ones there is a half vertex. So only corners of $Q$ that occur at half vertices or at corners of $\Delta$ are end points of sides on $S$.
 
-*(4.1) Corner rule. Suppose that the only corner types are single angles $60$. Then at a corner of $\Delta$ there is one piece with one corner of $60$, and both sides of the piece at this corner lie on $\partial\Delta$. So both neighbours of this corner of $Q$ occur at half vertices.*
-
-(A side that covers $S$ completely would end at another corner of $\Delta$, again at an angle $60$, which also occurs at half vertices in the types $\{60,60,60\}$; this case does not disturb the use below.)
+*(4.1) Corner rule. Suppose that the only corner types are single angles $60$. Then at a corner of $\Delta$ there is one piece with one corner of $60$, and both sides of the piece at this corner lie on $\partial\Delta$. So each of the two neighbours of this corner of $Q$ occurs at half vertices, or it is also an angle $60$ (if a side of the piece covers a whole side of $\Delta$, it ends at another corner of $\Delta$).*
 
 **Lemma 4.1.** The angle sets $\{45,60,105,150\}$, $\{60,75,90,135\}$, $\{60,72,96,132\}$, $\{60,90,105,135,150\}$ do not occur for any $n$. For $\{40,60,100,160\}$ the cyclic order is $(60,40,160,100)$.
 
-*Proof.* In all five cases $60$ occurs once and is the only corner type. The half types are $\{45^4\},\{60^3\}$; $\{60^3\},\{90^2\}$; $\{60^3\}$; $\{60^3\},\{90^2\}$; $\{40^3,60\},\{60^3\},\{40^2,100\}$. By (4.1) both neighbours of $60$ are among $\{45\}$, $\{90\}$, $\emptyset$, $\{90\}$, $\{40,100\}$. $\square$
+*Proof.* In all five cases $60$ occurs once in $Q$, and the only corner type is $\{60\}$. The half types are $\{45^4\},\{60^3\}$; $\{60^3\},\{90^2\}$; $\{60^3\}$; $\{60^3\},\{90^2\}$; $\{40^3,60\},\{60^3\},\{40^2,100\}$. By (4.1) both neighbours of $60$ are among $\{45\}$, $\{90\}$, $\emptyset$, $\{90\}$, $\{40,100\}$. $\square$
 
 **Lemma 4.2.** Let $k=4$ with the angles $60,120,\theta,\theta'=180-\theta$, $0<\theta\le90$.
 (a) If $\theta\notin\{30,60,80,90\}$, then at every vertex the angles $\theta$ and $\theta'$ occur equally often. If $\theta=80$, this holds at the half vertices.
@@ -366,7 +364,7 @@ Here $k=4$, $n=p\ge5$ prime, $\theta'=180-\theta$ and $0<\theta\le90$. If $60$ a
 
 *Trapezoid* $(60,60,120,120)$: $c=(-1,-1,1,1)$, $\eta=(1,1,-1,1)$. The sides are the long base $s_1$, a leg $\lambda=s_2=s_4$ and the short base $s_3=s_1-\lambda$. So $\ell(s)=3\lambda$ and $L=N\lambda$, $1\le N\le p$. The area is $A(s)=\lambda(s_1+s_3)=\lambda(2s_3+\lambda)$, so $N^2\lambda=p(2s_3+\lambda)$.
 
-(a) $p\nmid N$. Scale so that $\lambda=2p$; then $s_3=N^2-p$. On a side $S$ of $\Delta$ let $x$ be the number of bases and $x'$ the number of long bases and legs: $L=2pN=2px'+(N^2-p)x$. So $p\mid x$. Since a piece has at most one side on $S$, $x\in\{0,p\}$. At a corner of $\Delta$ there is one piece with an angle $60$, and one of its two sides on $\partial\Delta$ there is a long base. So $x=p$ for some
+(a) $p\nmid N$. Scale so that $\lambda=2p$; then $s_3=N^2-p$. On a side $S$ of $\Delta$ let $x$ be the number of (long and short) bases and $x'$ the number of long bases and legs: $L=2pN=2px'+(N^2-p)x$. So $p\mid x$. Since a piece has at most one side on $S$, $x\in\{0,p\}$. At a corner of $\Delta$ there is one piece with an angle $60$, and one of its two sides on $\partial\Delta$ there is a long base. So $x=p$ for some
 side $S$: every piece has a base on $S$. At the corner of $\Delta$ opposite to $S$ a piece has its long base on another side $S'$ of $\Delta$, so also every piece has a base on $S'$. But the bases of a piece are parallel, and $S,S'$ are not. Contradiction.
 
 (b) $p\mid N$, so $N=p$, and Lemma 2.2 applies with $\kappa=1$. Only the side $3$ is negative; $\mu=0$ at the angles $60$ and $\mu=1$ at the angles $120$. So the full vertices are of the type $\{120,120,120\}$, and all half vertices are of the type $\{60,120\}$ (exactly one corner with $\mu=0$). The excess is $E=0$ and $F=1$ by Lemma 1.1. Every wall contains exactly one short base, alone on its side of the wall. The full vertex
@@ -375,7 +373,7 @@ corners.) The other side of $W$ consists of long bases $(60,60)$ and legs $(60,1
 
 **6.2 Cyclic type, $\theta\notin\{30,60,80,90\}$.** Let the sides $a,b,c,d$ have the ends $(60,\theta)$, $(\theta,120)$, $(120,\theta')$, $(\theta',60)$. We need the following facts, valid for all $\theta\in(0,180)$. The directions are $1$, $-z^{-1}$, $-\zeta z^{-1}$, $-\zeta$ with $z=e^{i\theta}$. Multiply the equation $a-bz^{-1}-c\zeta z^{-1}-d\zeta=0$ by $e^{i(\theta/2-30^\circ)}$ and take the imaginary part:
 $$(a+c)\,\sin(30^\circ-\tfrac\theta2)=(b-d)\,\sin(30^\circ+\tfrac\theta2). \tag{6.1}$$
-Exchanging the roles of $\theta$ and $\theta'$ (reflection of $Q$: $a\leftrightarrow d$, $b\leftrightarrow c$) we get $(b+d)\sin(30^\circ-\frac{\theta'}2)=(c-a)\sin(30^\circ+\frac{\theta'}2)$. The area is $A(s)=ad+bc$, and both triangles over the diagonal between $\theta$ and $\theta'$ give $a^2+d^2-ad=b^2+c^2+bc$, that is
+The area is $A(s)=ad+bc$, and both triangles over the diagonal between $\theta$ and $\theta'$ give $a^2+d^2-ad=b^2+c^2+bc$, that is
 $$3A(s)=\mathsf T^2-\mathsf q^2,\qquad\mathsf T=a+d,\quad\mathsf q=b-c. \tag{6.2}$$
 By Lemma 4.2(a) $\theta,\theta'$ occur equally often, say $x$ times, at every vertex; with $h$ angles $60$ and $h'$ angles $120$ we have $h+2h'+3x\in\{1,3,6\}$. So $c=(-1,Z,1,-Z)$ is a multiplier for $Z=\pm1$: the product is $(-1)^{h+x}$. Here $\eta=(1,-Z,Z,1)$, so (2.3) says $N_Z(\mathsf T-Z\mathsf q)=3L$. Multiply for $Z=1$ and $Z=-1$ and use $\mathsf T^2-\mathsf q^2=3A(s)=3L^2/p$:
 $$N_1N_{-1}=3p.$$

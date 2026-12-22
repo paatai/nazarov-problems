@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Second hostile audit of `constructor_A.md` (N115, Gardner's Problem 7.6, uniqueness)
 
-Tuesday 22 December 2026, times in Pacific time. Audited file: `constructor_A.md`, md5 5dd7358867eaae64d3d3e33e6ea75544 (named in `MAIN_READY.txt`). First version 06:35.
+Tuesday 22 December 2026, times in Pacific time. Audited file: `constructor_A.md`, md5 5dd7358867eaae64d3d3e33e6ea75544 (named in `MAIN_READY.txt`); errata appended at 06:33: Section 8. First version 06:30, final version 06:47.
 
 ## 1. Verdicts
 
@@ -10,14 +10,14 @@ Tuesday 22 December 2026, times in Pacific time. Audited file: `constructor_A.md
 |---|---|
 | Theorem 1(a): an origin-symmetric convex body $K_1\subset\mathbb R^3$, $C^\infty$, positive curvature, and a rotation $U$ with $K_2=UK_1\ne K_1$ and equal perimeters of all central sections | **VALID** |
 | Theorem 1(b): the same with $K_1$ a body of revolution and $K_2$ not a body of revolution (so $K_1$, $K_2$ are not congruent) | **VALID** |
-| Uncountably many pairs; $K_1,K_2$ arbitrarily close in $C^m$ | **VALID** |
+| Uncountably many pairs; $K_1,K_2$ arbitrarily close in $C^m$ | **VALID** (a stronger statement holds, F7) |
 | The claims of Section 12 (numerics, not used in the proof) | confirmed, one digit to correct (F4) |
 | Sheet text (Section 15) | **VALID WITH FIXES** (F1, F2: wording) |
 | Novelty | new as far as I can tell |
 
-I found no gap. No step of the proof uses numerics. All fixes in Section 5 concern wording or credits.
+I found no gap. No step of the proof uses numerics. All fixes in Section 5 concern wording, credits or one printed digit.
 
-**What I read.** `constructor_A.md`, `MAIN_READY.txt`, the sheet N115, the cited sources as far as they are accessible. I did not open `code_A/`, `audit_hostile_A.md` or any `blind_*` file. All programs in `code_audit_B/` are mine.
+**What I read.** `constructor_A.md`, `MAIN_READY.txt`, the sheet N115, the cited sources as far as they are accessible. I did not open `code_A/`, `audit_hostile_A.md`, `AUDIT.md` or any `blind_*` file. All programs in `code_audit_B/` are mine.
 
 ## 2. The proof, from the end backwards
 
@@ -31,7 +31,7 @@ I found no gap. No step of the proof uses numerics. All fixes in Section 5 conce
 - $\sum_i\pi_{i,4}$ is odd, since the same function $\mu_0$ serves as determinant at all $\tau_i$.
 - For the largest $n=4(2m+1)$ with odd sum, the sums for $3n,5n,\dots$ are even; so $\sum_i\sum_m\pi_{i,(2m+1)n}$ is odd and some $\tau_i$ has an odd total order. The bordered operator on $X_n^-$ is bijective at $\tau_i$ (each block is, and all but finitely many blocks need no bordering), and $\det S$ is the product. In (b) the block $\mathcal M_0$ is never singular by Lemma 4.2, and the same argument works with all multiples $mn$.
 
-The pair that results need not contain the mode 4, but this is not claimed.
+The pair that results need not contain the mode 4, but this is not claimed. The kernel in a mode $j\in4\mathbb N$ is not produced by a symmetry: rotations of the body act in the mode 1, and dilations in the mode 0.
 
 **Section 3 (degree, Nash–Moser).** $D_\varepsilon\mathbf m(\tau,0)=S(\tau)$ with the right sign: differentiation of $F_{\Gamma_\tau}(\mathbf g)=\sum\mathbf m_kf_k$ gives $\mathsf T\dot g+\sum\dot{\mathbf m}_kf_k=0$. If there were no zero on $|\varepsilon|=r$ for $\tau$ between $\tau_-$ and $\tau_+$, the degree would be constant, but it is $\operatorname{sign}\det S(\tau_\pm)$. No simplicity of the kernel is needed; $d$ is arbitrary. Every small $r$ gives a solution with $|(\ell_k(g_r))|=r$, so $g_r\ne0$, and $g_r\to0$ in $C^\infty$ uniformly in $\tau\in[\tau_-,\tau_+]$.
 Hamilton's theorems are quoted correctly: II.1.3 (tame spaces; direct summands), II.2 (tame maps), II.3.1.1 (a continuous tame family of inverses of a smooth tame family is smooth tame), III.1.1.1. The hypothesis "the derivative is invertible for all $f$ in a neighbourhood" is satisfied, because $B_\omega$ is invertible for all $\omega$ in a $C^{m_0}$-neighbourhood of $\omega_1$ with the symmetries of $X$, and $\omega$ in (3.2) has them: for $X_n^-$ it is the mean of $\omega_{\Gamma+g}$ and $\omega_{\Gamma-g}$, which $R_{\pi/n}$ exchanges. I recomputed (3.4): commutation with $X^J$ (Lemma 2.3), Lemma 2.2(ii) for the even function $X^Jg$, interpolation of $\|\omega\|_{C^{m_0+k-i}}\|g\|_i$; the loss $\|\omega\|_{C^{m_0+k}}\le C(1+\|g\|_{m_0+k+4})$ is a fixed number of derivatives, and the constants are uniform on $\mathcal U$. Continuity of the inverses follows as stated.
@@ -72,16 +72,16 @@ Lemma 6.4: (6.7) and Abel's formula $W=C_W\hat\kappa^6$ are right; $\hat\kappa(0
 
 1. `identities_B.py`. Lemma 4.1 against difference quotients of the arc length: agreement $10^{-12}$ (relative to $10^{-3}$–$1$). Lemma 8.1 for three spheres and random functions $a$ of linear growth: the moments $i=0,1$ are below $2\cdot10^{-13}$, the moment $i=2$ is of size $10^{-1}$. The cancellations of Section 5 symbolically.
 2. `cylinder_B.py`. The infinite cylinder by direct collocation and, without any Volterra equation, by the ODE (6.7): $\mathsf m(A_{(1,0)})=0.8767$, $\mathsf m(A_{(0,1)})=0.3524$ in both ways; $W/\hat\kappa^6=-0.0126651480=-1/(8\pi^2)$; $\int v^2A_*=-0.8102$ (up to $v=80$; exact value $-8/\pi^2=-0.8106$); one change of sign of $A_*$, at $v=0.815$; $v^3a(v)$ is bounded.
-3. `longbody_B.py`. $c^2D_iA_k$ for exact spherical ends, $c=6,12,24,48$: convergence to the limit of Lemma 9.2. With the profile of Section 12 the determinant vanishes at $w=0.6087,\,0.8587,\,0.9041,\,0.9149$; the limit is $0.9185$. The weighted norms $\sup(1+v)^2|a^0(v)|$ of (9.3) stay between $1.17$ and $2.29$ for $6\le c\le96$.
+3. `longbody_B.py`. $c^2D_iA_k$ for exact spherical ends, $c=6,12,24,48$: convergence to the limit of Lemma 9.2. With the profile of Section 12 the determinant vanishes at $w=0.6087,\,0.8587,\,0.9041,\,0.9149$; the limit is $0.9185$. `decay_B.py`: the weighted norms $\sup_{v\le v_c}(1+v)^2|a^0(v)|$ of (9.3) stay between $1.17$ and $2.29$ for $6\le c\le96$, so the constant in Lemma 6.3 does not depend on the length.
 4. `capsule_block_B.py`. End-to-end test of Sections 8 and 9: the determinant of the full mode-4 block on the sphere (Galerkin method, no condition at the pole) changes sign at $w=0.6087$ for $c=6$ and at $w=0.8587$ for $c=12$, the same four digits as in item 3.
 5. `pairs_B.py`. A different family, $\Gamma_a=(\rho^2+e^2z^2)^{1/2}+(z^2/L^2+a^2\rho^2)^{1/2}$. For $L=6$, $e=0.08$ the mode-4 block is singular at $a_0=0.103605549428$ (stable to 12 digits for degrees $100$ and $120$); the blocks $8$ and $12$ are not singular. Newton's method for the full nonlinear equation gives
 
-| pair | $a$ | $\max\lvert g\rvert/\Gamma_a$ | perimeters | max. difference in 40 random planes | the same for the first-order perturbation | min. curvature of the sections |
+| pair | $a$ | $\max\lvert g\rvert/\Gamma_a$ | perimeters | max. difference in 340 random planes | the same for the first-order perturbation (40 planes) | smallest eigenvalue of $D^2\Gamma$ on the tangent planes |
 |---|---|---|---|---|---|---|
-| type (a) | 0.103593776889 | $3.1\cdot10^{-3}$ | 5.85–16.86 | $3\cdot10^{-13}$ | $2.7\cdot10^{-6}$ | 0.026 |
-| type (b) | 0.103956087717 | $3.3\cdot10^{-3}$ | 5.85–16.86 | $1.4\cdot10^{-12}$ | $3.5\cdot10^{-4}$ | 0.027 |
+| type (a) | 0.103593776889 | $3.1\cdot10^{-3}$ | 5.70–16.86 | $4.2\cdot10^{-13}$ | $2.7\cdot10^{-6}$ | 0.083 |
+| type (b) | 0.103956087717 | $3.3\cdot10^{-3}$ | 5.70–16.86 | $1.5\cdot10^{-12}$ | $3.5\cdot10^{-4}$ | 0.082 |
 
-   The test evaluates the bodies with other formulas and other grids, and the lengths in two ways (spectral derivative; chords with extrapolation).
+   The test evaluates the bodies with other formulas and other grids, and the lengths in two ways (spectral derivative; chords with extrapolation). `convexity_B.py` computes the last column on a grid of the sphere: all bodies of the two pairs have positive curvature.
 6. `text_family_B.py`. The example of Section 12: $a_0=0.1554205917$ (text: $0.15542059$); a pair at $a=0.15557621$ with $\max|h|=3.1\cdot10^{-3}$, mode sizes $3.0\cdot10^{-3},\,9.3\cdot10^{-5},\,5.8\cdot10^{-6},\,5.8\cdot10^{-7},\,7.2\cdot10^{-8}$ as in the text; perimeters equal up to $4\cdot10^{-11}$.
 
 ## 5. Findings
@@ -94,17 +94,33 @@ No FATAL and no MAJOR finding. All of the following are MINOR; none concerns the
 - **F4 (Section 12).** $\mathsf m(A_{(1,0)})=0.8767$, not $0.8762$.
 - **F5 (Section 13).** Add the recent related preprint "What maximal section perimeters fail to determine" (Zenodo, 7 December 2026, doi 10.5281/zenodo.24913750): perimeters of maximal, not central, sections near the ball, by a weighted circle transform and the Nash–Moser theorem. It does not treat central sections, but it uses the same tools for perimeters.
 - **F6 (Section 10, Step 2).** Say that $s\mapsto\Gamma_{s,\tau}$ is in $\mathcal G_{\rm rev}$ for $s$ in an open interval that contains $[0,1]$; this is needed for "finitely many $s\in[0,1]$" and is clear, since $\mathcal G$ is open.
+- **F7 (Theorem 1, last sentence).** "Uncountably many such pairs" is trivial by dilation ($\lambda K_1,\lambda K_2$). The proof gives more: **no two of the pairs $(K_1,K_2)$ obtained for different $r$ are homothetic.** Indeed $\Gamma_\tau(e_3)$ does not depend on $\tau$, because the ends do not. If the gauge functions of the pairs for $r$ and $r'$ differ by a factor $\lambda$, then $\lambda\Gamma_\tau=\Gamma_{\tau'}$ (in (a) take the mean of the two gauge functions, in (b) the gauge function of the body of revolution); so $\lambda=1$, $g_{r'}=\pm g_r$ and $r=r'$. Say this in the theorem.
+
+*Optional remarks (not needed for correctness).*
+- O1. Lemma 2.2: one sentence that the symbol seminorms of $e^{-i\pi\Lambda/2}Y_\alpha e^{i\pi\Lambda/2}$ grow at most polynomially in $l_\alpha$, so that the series converges in the operators of order $0$.
+- O2. Lemmas 2.1 and 2.2: an explicit even extension is $\tilde\omega(u,\theta)=\omega(\theta',u\times\theta')\,\chi(u\cdot\theta)$, $\theta'$ the normalized projection of $\theta$ to $u^\perp$, $\chi$ an even cut-off.
+- O3. All bounds in Section 9 hold for complex $\tau$ in a neighbourhood of $[-\tau_*,\tau_*]$, because $\psi_\tau$ enters linearly and only for $v<Z$. So $\hat\mu\to\tau$ also in $C^1$, and for large $c$ and small $\delta$ the block $\mathcal M_4$ is singular for exactly one $\tau$, with a one-dimensional kernel and a simple zero of $\mu$. The parity argument is then needed only because of the other blocks.
 
 ## 6. Literature
 
-Searches on 22 December 2026: arXiv listing queries, Crossref, OpenAlex (works citing [Yas10], [RY13], [RYZ13], [ANRY23]), Zenodo, web. Gardner's update, Version 3.0 (14 September 2026), says of Problem 7.6: "The problem as stated, in all its versions, is still open." A public problem list with machine-generated remarks (AIM Problem 20) has only a local statement for finitely many harmonics near the ball. The Zenodo preprint of F5 concerns maximal sections. I found no earlier counterexample with central symmetry. The bibliographic data in Section 13 are correct (checked with Crossref). [RYZ13, Question 1] is quoted correctly ($n=3$, $k=2$, $i=1$).
+Searches on 22 December 2026: arXiv listing queries, Crossref, OpenAlex (works citing [Yas10], [RY13], [RYZ13], [ANRY23]), Zenodo, one further preprint listing (metric geometry), web. Gardner's update, Version 3.0 (14 September 2026), says of Problem 7.6: "The problem as stated, in all its versions, is still open." A public problem list with machine-generated remarks (AIM Problem 20) has only a local statement for finitely many harmonics near the ball. The Zenodo preprint of F5 concerns maximal sections. I found no earlier counterexample with central symmetry. The bibliographic data in Section 13 are correct (checked with Crossref). [RYZ13, Question 1] is quoted correctly ($n=3$, $k=2$, $i=1$).
 
 **Verdict:** Theorem 1 is new as far as I can tell. It answers the question of the sheet (two convex bodies). The case in which one body is a ball is not touched.
 
 ## 7. Wording that I accept for the sheet
 
-> **Answer: no.** (a) There are an origin-symmetric convex body $K_1\subset\mathbb R^3$ with $C^\infty$ boundary of positive curvature and a rotation $U$ with $K_2:=UK_1\ne K_1$ such that $K_1\cap u^\perp$ and $K_2\cap u^\perp$ have equal perimeters for every $u\in S^2$. (b) There are such bodies $K_1$, $K_2$ that are not congruent: $K_1$ is a body of revolution and $K_2$ is not. In both cases there are uncountably many pairs, and $K_1,K_2$ can be chosen arbitrarily close to each other in $C^m$ for every $m$.
+> **Answer: no.** (a) There are an origin-symmetric convex body $K_1\subset\mathbb R^3$ with $C^\infty$ boundary of positive curvature and a rotation $U$ with $K_2:=UK_1\ne K_1$ such that $K_1\cap u^\perp$ and $K_2\cap u^\perp$ have equal perimeters for every $u\in S^2$. (b) There are such bodies $K_1$, $K_2$ that are not congruent: $K_1$ is a body of revolution and $K_2$ is not. In both cases there are uncountably many pairs, no two of them homothetic, and $K_1,K_2$ can be chosen arbitrarily close to each other in $C^m$ for every $m$.
 >
 > *Remaining.* The case in which one of the bodies is a ball (N114) is open. The bodies constructed here are far from the ball; uniqueness holds $C^2$-near the ball (statement (i)) and is open for convex bodies that are only Hausdorff-close to it.
 
 The "Idea" of Section 15 is correct with F1.
+
+## 8. The errata appended to the file at 06:33
+
+When this report was complete (06:46), I noticed that `constructor_A.md` had a new section "Errata after the audit" (now md5 fc09eb04138bbc0236feb6e4db0fd3e3; its first 460 lines are the audited text, byte for byte, md5 5dd73588…). Through it I learned points of the first audit, but only after the verdicts and findings above were written. I checked its twelve points; all are correct.
+
+- Points 1, 3, 10, 11, 12 settle O1, F6, F4, F5 with the second half of F3, and F2.
+- Point 2 (continuity of the inverses), 4 (axis through the centroid), 5, 6 (what "$c$ large" includes), 9: correct clarifications. Point 7: correct; the jump of $G''$ at $v_c$ has a size that depends on $c$, so the change in $L^1$ is $O_c(\delta)$.
+- Point 8 is correct and useful: **(a) follows from (b).** For $K_1$, $K_2$ as in (b), $\mathrm{per}(K_2\cap(R_\beta u)^\perp)=\mathrm{per}(K_1\cap(R_\beta u)^\perp)=\mathrm{per}(K_1\cap u^\perp)=\mathrm{per}(K_2\cap u^\perp)$, so $K_2$ and $R_\beta^{-1}K_2$ have equal perimeters for every $\beta$, and they are different for some $\beta$. So Step 5 of Section 10 and the spaces $X_n^-$ can be omitted. F7 remains true for these pairs: if $K_2(r')=\lambda K_2(r)$, then $K_1(r')$ and $\lambda K_1(r)$ have equal perimeters, so they are equal by Lemma 4.2, and $\lambda=1$, $r=r'$ as before.
+
+**Still to do (all MINOR):** F1 (sheet, "Idea": "after a small change of the path"), the first half of F3 (polytopes: "within the class of origin-symmetric convex polytopes"), F7 ("no two of them homothetic", since uncountably many pairs are trivial by dilation).

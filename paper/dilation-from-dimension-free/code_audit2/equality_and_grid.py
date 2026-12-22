@@ -18,7 +18,7 @@ for B,delta in (([(0.,.1),(.2,.24)],.4),([(0.,.3),(.4,.42)],.6),([(0.,.05),(.1,.
 B,delta=[(0.,.1),(.2,.24)],.4; A=X.gaps(B)
 def quo(x): q,s=X.supmax(lambda s:delta*X.lmass([(x,1.)],s)-X.lmass(A,s),S=SM); return math.exp(-q),s
 for Sg in ((0.,),(-6.,0.,6.),(-6.,-3.,0.,3.,6.),tuple(np.linspace(-6,6,25)),tuple(np.linspace(-6,6,401))):
-    x=max(float(X.xi(np.array(Sg),i,B,2,delta).max()) for i in range(2)); q,sq=quo(x); print(f'F. the first set of E, (5.1) only for {len(Sg)} slopes s in [-6,6]: accepted set ({x:.6f},1), quotient {q:.6f} at s={sq:.2f}',flush=True)
+    x=max(float(X.xi(np.array(Sg),i,B,2,delta).max()) for i in range(2)); q,sq=quo(x); print(f'F. the first set of E, (5.1) only for {len(Sg)} value(s) of s in [-6,6]: accepted set ({x:.6f},1), quotient {q:.6f} at s={sq:.2f}',flush=True)
 for h in (.05,.02,.01,.001,.0001):
     x=X.left_threshold([(h,.1),(.2,.24)],2,.24,delta)[0]; q,sq=quo(x); print(f'F. the first set of E, (5.1) for all slopes, but only for y>={h}: accepted set ({x:.6f},1), quotient {q:.6f} at s={sq:.2f}',flush=True)
 # G: sets of Section 4.1 (truncated at r_J, where the rest of (u,r_J) is added to B, which makes A smaller)
