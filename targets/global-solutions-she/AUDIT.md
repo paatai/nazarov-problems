@@ -16,3 +16,9 @@ Existence, uniqueness and attraction of global solutions of the stochastic heat 
 **Theorems 1, 2, 3 VALID; no fatal error.** Fixes F1–F11: the scope of the uniqueness statement (solutions that do not anticipate the noise, null set depending on the solution), credits, wording. The auditor adds four statements S1–S4 with proofs. The most important one is S3: almost sure attraction as t → ∞ fails for some sublinear data. They need a second check.
 
 **Launched 15:57 PT:** check of S1–S4 by the reconstructor (`blind_statements_A2.md`, due 16:55 PT). The theorems are recorded together with what this check supports.
+
+## Check of the supplements S1–S4 (bc-f9368290; 16:10 PT; section "Addition S1–S4" of `blind_reconstruction_A.md`, md5 7ff9f4ffdc9ebf8fac7c133d2f590d34)
+**S1–S4 VALID.** Each has a complete own proof written before the auditor's proofs were opened; the auditor's proofs are correct. Two changes of wording: in S1 the constant c may depend on the whole noise; in S2 the comparison with the conditions of Li (arXiv:2611.08355) needs other equation numbers (the sheet now only says that Li uses conditions of this kind).
+
+## Coordinator's verdict (16:20 PT)
+**VERIFIED.** N214 is recorded as partial, with the supplements S1–S4 and with a note in the restatement of the conjecture that almost sure attraction as t → ∞ fails for some data of sublinear growth.

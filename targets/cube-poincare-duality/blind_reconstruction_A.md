@@ -1,19 +1,24 @@
 Curated by Paata Ivanisvili.
 
-# Blind reconstruction A (level 1) — target `cube-poincare-duality`
+# Blind reconstruction A (levels 1 and 2) — target `cube-poincare-duality`
 
-Status: final. Proved: everything for p in [54/29, 2] in all dimensions, and the full range [4/3, 2] for n <= 6. One precise missing step for p in [4/3, 54/29), n > 6 (section 5).
+Status: final. All claims C1-C7 are proved on the ranges stated in the brief (C5 on a larger range). Level 1 (statements only) gave p in [54/29, 2] in all dimensions and p in [4/3, 2] for n <= 6; level 2 (with the statements of the lemmas K1-K4,
+without proofs) gave the rest: p in [4/3, 54/29) in all dimensions. Sections 0-8 are level 1, section 9 is level 2.
 
-| Claim | Verdict | Where |
-|---|---|---|
-| C1 main inequality | PARTIAL: VALID for p in [54/29, 2] (54/29 = 1.8620...) and all n, with equality cases; VALID for p in [4/3, 2] and n <= 6 (exact certificate), with equality cases; NOT RECONSTRUCTED for p in [4/3, 54/29) and n > 6 (missing step: (D_4), section 5) | sections 1-3, 5 |
-| C2 constants | VALID for p in [54/29, 2]; NOT RECONSTRUCTED on [4/3, 54/29) (same missing step) | section 3 |
-| C3 dual form | PARTIAL: VALID for q in [2, 2.16] and all n, and for q in [2, 4] and n <= 6, with equality cases; NOT RECONSTRUCTED for q in (2.16, 4] and n > 6 | sections 1-2, 5 |
-| C4 question of N205 | near p = 2: VALID (for 54/29 <= p < 2); on the rest of [4/3, 2) same status as C1 | section 4 |
-| C5 Hilbert-space-valued | VALID (proved here for 54/29 <= p <= 2, a larger interval than claimed) | section 3 |
-| C6 Gauss space | VALID for p in [54/29, 2]; NOT RECONSTRUCTED on [4/3, 54/29) (same missing step) | section 4 |
-| C7 small p | VALID | section 4 |
-| C8 literature | consistent with a short search | section 6 |
+| Claim | Verdict | Level 1 | Level 2 (needed for) | Where |
+|---|---|---|---|---|
+| C1 main inequality, p in [4/3, 2], all n, with equality cases | VALID | p in [54/29, 2] (54/29 = 1.8620...) for all n; p in [4/3, 2] for n <= 6 | p in [4/3, 54/29), n > 6 | sections 1, 3, 5; 9.4 |
+| C2 constants c_p = T_p = kappa_p = 1 on [4/3, 2] | VALID | p in [54/29, 2] | p in [4/3, 54/29) | sections 3; 9.4 |
+| C3 dual form, q in [2, 4], all n, with equality cases | VALID | q in [2, 2.16] for all n; q in [2, 4] for n <= 6 | q in (2.16, 4], n > 6 | sections 1, 2, 5; 9.4 |
+| C4 question of N205 | VALID | p in [54/29, 2) (this already answers both forms of the question) | p in [4/3, 54/29) | sections 4; 9.4 |
+| C5 Hilbert-space-valued | VALID | on [54/29, 2], a larger interval than claimed | not used | section 3 |
+| C6 Gauss space, p in [4/3, 2] | VALID | p in [54/29, 2] | p in [4/3, 54/29) | sections 4; 9.4 |
+| C7 small p | VALID | T_p < 1 on [1, 1.1122], lower bound 1.1122 | upper bound 4/3 for the infimum | sections 4; 9.4 |
+| C8 literature | consistent with a short search | yes | - | section 6 |
+| K1 heat flow inequality | VALID (own exact certificate, all n) | - | yes | 9.1 |
+| K2 quartic inequality with equality cases | VALID | - | yes | 9.2 |
+| K3 interpolation for real functions | VALID | - | yes | 9.3 |
+| K4 deduction of C3, C1, C2, C4, C6 | VALID | - | yes | 9.4 |
 
 ## 0. Notation
 
@@ -118,7 +123,7 @@ In particular the open problem stated in the paper (is sup_n p_n < 2?) has the a
 
 **C4.** For 2 < q <= 4 put N(x) = 1F1(-q/2; 1/2; x^2/2) = sum_k c_k x^{2k}, c_0 = 1, c_{k+1} = c_k (2k-q)/((2k+1)(2k+2)). Then c_1 = -q/2, c_2 = q(q-2)/24 >= 0, and for k >= 2, 0 <= c_{k+1} <= c_k/(2k+1) <= c_k/5. So
 N(1) <= 1 - q/2 + (5/4) q(q-2)/24 = (q-2)(5q/96 - 1/2) < 0 < N(0), hence s_q < 1. If kappa_p = 1 for some p in [4/3, 2), then kappa_p != s_{p'} and (1-kappa_p)/(1-s_{p'}) = 0. So C4 holds for every p for which C1 holds; by section 3 it holds
-on [54/29, 2), and this already answers both forms of the question on the N205 sheet (they concern p near 2) in the negative.
+on [54/29, 2) (and by section 9.4 on [4/3, 2)), and this already answers both forms of the question on the N205 sheet (they concern p near 2) in the negative.
 
 **C6** (for every p for which C1 is known). Let phi be as in C6, let M >= 1, let x = (x_{k,i}), k <= N, i <= M, be a point of the cube of dimension NM, X = (M^{-1/2} sum_i x_{k,i})_k and f(x) = phi(X). By Taylor's formula with bounded second derivatives,
 partial_{k,i} f(x) = (phi(X) - phi(X - 2M^{-1/2}x_{k,i}e_k))/2 = M^{-1/2} x_{k,i} (partial_k phi)(X) + O(1/M) uniformly in x, so |grad f|^2 = |grad phi(X)|^2 + O(M^{-1/2}) uniformly. phi is Lipschitz, so |phi(X)|^p <= C(1+|X|^2), and E|X|^4 is bounded in M.
@@ -126,9 +131,11 @@ So |phi(X)|^p and phi(X) are uniformly integrable, |grad phi(X)|^p is bounded, X
 
 **C7.** Theorem C(a) of `paper/poincare-cube-lp/main.tex` (verified; it is the result behind item (iv) of the N205 sheet) gives an *odd* function f_* on the cube of dimension 20001 with E|f_*|^p - E|grad f_*|^p >= 0.00225 for every p in [1, 1.1122].
 Odd means f_*(-x) = -f_*(x), so E f_* = 0 and E|f_* - E f_*|^p = E|f_*|^p > E|grad f_*|^p. Hence T_p < 1, and also c_p < 1, on [1, 1.1122]. So every p_1 with c_p = 1 on [p_1, 2] satisfies p_1 > 1.1122, and the infimum of such p_1 is at least 1.1122. Its upper bound is
-54/29 by section 3 and 4/3 if C1 holds on [4/3, 2]. (The certificate of that theorem was not recomputed here; the paper records two independent certifications.)
+54/29 by section 3 and 4/3 by section 9.4. (The certificate of that theorem was not recomputed here; the paper records two independent certifications.)
 
-## 5. The full range 4/3 <= p <= 2: reduction to one inequality at q = 4
+## 5. The full range 4/3 <= p <= 2 at level 1: reduction to one inequality at q = 4 for complex g
+
+(Level 1. Section 9 proves the full range by a different route, which needs only real g. This section is kept for the vector-valued results and for n <= 6.)
 
     (D_4)   E(|Eg|^2 + |Tg|^2)^2 <= E|g|^4     for all n and all complex-valued g on the cube.
 
@@ -140,7 +147,7 @@ Proof. U is a linear operator with ||U||_{2->2} <= 1 and ||U||_{4->4} <= 1 on co
 g_{iy} = sgn(g)|g|^{q/2 - iqy/4} has only the levels 0 and 1, for every real y. For |S| >= 2 the function zeta -> E[sgn(g)|g|^zeta chi_S 1_{g != 0}] is entire (a finite sum of exponentials) and vanishes on the line Re zeta = q/2, so it vanishes identically; hence
 g_1 = sgn(g)|g|^{q/4} is affine. At z = 1, ||U g_1||_4 = ||g_1||_4. For an affine real function |U g_1|^2 is the constant E g_1^2, so E g_1^4 = (E g_1^2)^2 and g_1^2 is constant; as in section 1, g_1 = c or c x_j, and so is g. QED
 
-It is essential that (D_4) is needed for *complex* g: the functions g_z are complex, and for l^2-valued targets the complexification of a real operator can have a larger L^q norm when q > 2.
+This argument needs (D_4) for *complex* g: the functions g_z are complex, and for l^2-valued targets the complexification of a real operator can have a larger L^q norm when q > 2. (Level 2: Proposition 11 in section 9.3 avoids complex functions, so the real case at q = 4 is enough for C1-C4 and C6.)
 
 **Lemma 6 (certificates).** Let kappa(S,S') = |S cap S'|/(|S||S'|) for S, S' != 0, kappa(0,0) = 1, kappa(0,S) = 0 for S != 0 (0 is the empty set, S+S' the symmetric difference), and G(S,S') = Re<g^(S), g^(S')>. Then for every H
 
@@ -181,7 +188,7 @@ all inequalities (beta) and positive definiteness (all leading principal minors)
 <l, w+r> = 0 (the level-1 coefficients are <a_k,w> + sum_{j != k}<a_j, a_j+a_k> = 0, the level-3 coefficients vanish), and the eps^2-coefficient of E|Ug|^q - E|g|^q is (q/2)[E|Yr|^2 - E|r|^2 + (q-2)E<A,Yr>^2] with E|r|^2 = n-1, E|Yr|^2 = (n-1)/2,
 E<A,Yr>^2 = (n-1)^2/(4n); it is positive if and only if q - 2 > 2n/(n-1), that is, q > 4 + 2/(n-1). So 4/3 is the natural end of this method, and (D_4) has no room in this direction as n -> infinity. (This concerns (D_q) for vector-valued g, not C3 for real g.)
 
-**Status of (D_4) for all n: NOT RECONSTRUCTED.** This is the only missing step for C1-C4 and C6 on [4/3, 54/29). Precisely: kernels (R_U, K_V) as in Lemma 6 for every n (or any other proof of (D_4) for complex g and n > 6). By (3), the equality cases at q = 4 then follow automatically.
+**Status of (D_4) for complex g and all n: not proved here.** At level 1 this was the only missing step for C1-C4 and C6 on [4/3, 54/29); after section 9 it is not needed for them. Precisely: kernels (R_U, K_V) as in Lemma 6 for every n (or any other proof of (D_4) for complex g and n > 6). By (3), the equality cases at q = 4 then follow automatically.
 
 Evidence for all n (floating point, not proof):
 - local maximization over g with values in R^k, k <= 3, n <= 5, of (|Eg|^q + E|Tg|^q)/E|g|^q for q = 3, 4, 5 and of E|Ug|^q/E|g|^q for q = 3, 4: the maximum is 1 (`evidence_dual_opt.py` repeats the second one for n <= 4 and q = 2.16, 3, 4);
@@ -200,8 +207,8 @@ One qualification: for Gauss space near p = 2 the statement is recorded on the N
 
 ## 7. Corrections and remarks on the claims
 
-1. C5 is stated for 1.9991 <= p <= 2. The interval [54/29, 2] is proved here, and the statement for complex f on all of [4/3, 2] would follow from (D_4).
-2. C7: "lies in [1.1122, 4/3]" uses C1 on [4/3, 2]; what is proved here is "at least 1.1122 and at most 54/29".
+1. C5 is stated for 1.9991 <= p <= 2. The interval [54/29, 2] is proved here. The statement for complex f on all of [4/3, 2] would follow from (D_4) for complex g; it is proved here only for n <= 6.
+2. C7: "lies in [1.1122, 4/3]" uses C1 on [4/3, 2]. Level 1 gives only "at least 1.1122 and at most 54/29"; with level 2 the claim holds as stated.
 3. No claim was refuted. No counterexample was found to C1 or C3 in any search: local optimization over all functions for n <= 5 (q = 3, 4, 5, values in R^k, k <= 3), functions of the Hamming weight for n = 10, 30, 100 (`evidence_weight_functions.py`: smallest primal ratio 1.12 at p = 4/3 for n = 100, and 1.065 at p = 1.8; the dual deficit stays positive), which also covers
 the Gaussian limit approximately. For perturbations of x_1 the paper (Theorem A) already proves the inequality.
 4. C3 is stronger than C1: C1 is the dual inequality tested on gradient fields only (C3 is equivalent to E|a + sum_j partial_j Delta^{-1}v_j|^p <= |a|^p + E|v|^p for all vector fields v).
@@ -214,3 +221,103 @@ Theorem 1 and its consequences (sections 1-4) do not use a computer-assisted cer
 
 No forbidden file was opened or searched. One accidental sighting: a `git status` run at the end, to check that I had written only my own files, printed the names of untracked folders, among them `paper/cube-poincare-duality/`. I saw only that name and did not open or list the folder.
 (The section "Our progress" of the N205 sheet and the paper `paper/poincare-cube-lp/main.tex` were read; both are on the allowed list.)
+
+## 9. Level 2
+
+Input: the file `blind_statements_A2.md` (statements of the lemmas K1-K4 without proofs, and the hint K1' on the format of a certificate). The certificate and all proofs below are my own.
+
+### 9.1 K1 (heat flow inequality)
+
+Notation: g is real, m = Eg, g0 = g - m, u = Delta^{-1} g0, d_k = partial_k, E_k f = f - d_k f (the average of f over x_k), b_k = d_k u (so b = Tg), b_ij = d_i d_j u, b_ijl = d_i d_j d_l u for distinct indices, g_k = d_k g, g_ij = d_i d_j g,
+and F(g) = E g^4 - m^4 - E|b|^4.
+
+**Theorem 8 (K1).** For every n and every real g on the n-cube,
+
+    E g^3 Delta g - E |b|^2 <b, Delta b> + 4 F(g)                                                                              (4)
+        =   E Q0(g0^2 - |b|^2, 2 m g0)
+          + sum_k E Q1( b_k E_k g,  sum_{j != k} b_jk E_k b_j,  g_k E_k g,  m b_k )
+          + sum_k E Q2( g_k^2 - b_k^2,  2 b_k (g_k - b_k),  sum_{j != k} b_jk^2 )
+          + sum_{i<j} E Q3( b_ij E_i E_j g,  (E_j b_i)(E_i b_j) )  +  (19/2) sum_{i != j} E (b_ij E_i g_j)^2
+          + sum_{i<j} E Q4( b_ij^2,  2 b_ij g_ij )
+          + 48 sum_{p, {q,r}} E (b_pqr E_p b_qr)^2  +  18 sum_{ {i,j,l} } E sum_{p in {i,j,l}} (z_p - zbar)^2 ,
+
+where p, q, r (and i, j, l) are distinct, z_l = (E_l b_ij)(E_i E_j b_l), zbar = (z_i+z_j+z_l)/3, and Q0-Q4 are the quadratic forms of the matrices
+
+    Q0 = [ 1    9/8 ]     Q1 = [ 3/2   9/2   5/4   1    ]     Q2 = [  1     -7/8    7/4  ]     Q3 = [ 13  5 ]     Q4 = [  24   -5/2 ]
+         [ 9/8  5/2 ]          [ 9/2   18    13/2  11/2 ]          [ -7/8    3/2  -19/4  ]          [  5  2 ]          [ -5/2   3/2 ]
+                               [ 5/4   13/2  3     5/2  ]          [  7/4  -19/4   24    ]
+                               [ 1     11/2  5/2   3    ]
+
+All five matrices are positive definite (leading principal minors: Q0: 1, 79/64; Q1: 3/2, 27/4, 15/8, 105/64; Q2: 1, 47/64, 321/64; Q3: 13, 1; Q4: 24, 119/4). Hence the left side of (4) is >= 0, which is K1.
+
+Proof of (4). Put w_S = max(|S|,1), v_S = g^(S)/|S| for S nonempty and v_0 = m, so g = sum_S w_S v_S chi_S, b_k = sum_{S containing k} v_S chi_S, b_ij = sum_{S containing i,j} v_S chi_S, and so on. Both sides of (4) have the form
+sum c(S1,S2,S3,S4) v_{S1}v_{S2}v_{S3}v_{S4} over the quadruples with S1+S2+S3+S4 = 0 (symmetric difference), so (4) holds for all g and n if for every such quadruple the sums of c over the 24 orders of the quadruple agree on both sides. On the left,
+c = w_1w_2w_3w_4 |S4| - |S1 cap S2||S3 cap S4||S4| + 4(w_1w_2w_3w_4 - [all four empty] - |S1 cap S2||S3 cap S4|). On the right, every term E(f_1f_2)(f_3f_4) contributes a sum over its index tuple of conditions "which indices lie in which S_i" times a polynomial in the sizes;
+for example the entry (1,3) of Q1 contributes sum_k [k in S1\S2][k in S3\S4] w_{S2} |S3| w_{S4}.
+
+*Why finitely many configurations suffice, for all n.* Each coordinate that occurs lies in exactly two or in all four of the sets. So, up to a permutation of the coordinates (under which both sides are invariant), a quadruple is given by the seven numbers N = (n1234, n12, n34, n13, n24, n14, n23) of coordinates of
+each type, and n plays no role. Sizes and intersections are linear in N, and the number of tuples of distinct indices with prescribed memberships is a product of falling factorials of the entries of N. So, as long as the four sets are nonempty, both symmetrized coefficients are polynomials in N. Their total degree is at most 5: on the
+left it is at most 4 + 1; on the right, for an index tuple of length k and two features of degrees d, d', it is k + d + d' with (k; d, d') <= (0; 2,2) for Q0, (1; 2,2) for Q1 and Q2, (2; 1,1) for Q3, Q4 and the term 19/2, and (3; 0,0) for the last two terms. A polynomial of degree at most 5 that vanishes at all points
+N0 + x with x integer, x >= 0, sum x <= 5, is zero. With N0 = (1,0,0,0,0,0,0) all four sets are nonempty, so it is enough to check all N with sum N <= 6. If exactly one set is empty, say S4, only n12, n13, n23 can be nonzero; with N0 = (1,1,0) it is enough to check sum <= 7. If exactly two sets are empty,
+the other two are equal and one number a >= 1 remains; a <= 6 is enough. Three empty sets force the fourth to be empty, and that coefficient is 0 on both sides.
+
+The script `code_blind_A/certificate_K1.py` (only integers and fractions, about 10 seconds) does this: CHECK 1 verifies the 1162 configurations with sum N <= 6 (up to the exchange (S1,S2) <-> (S3,S4)) and 128 configurations with empty sets, with explicit sets. CHECK 2 is a second, independent proof: it expands the
+symmetrized coefficients as polynomials in symbolic N and finds that the difference is identically 0 in each of the four cases (no, one, two, four empty sets). CHECK 3 evaluates both sides of (4) directly from the definitions for random integer g on cubes with n <= 5. All checks PASS. QED
+
+*Remarks.* (a) The coefficients 3 = Q1[3,3] and 1 = Q2[1,1] are those of the exact formula E g^3 Delta g = sum_k E[3 g_k^2 (E_k g)^2 + g_k^4]. (b) With these functions the identity (4) has a 6-parameter family of solutions (Q0,...,Q4 and the three scalars); the one above was chosen for its small denominators.
+It was found by starting from all products with at most three indices and low-degree polynomials in |A|, |B|, |A cap B|, removing the directions that the top-degree part forces to vanish, and then deleting functions that are not needed. The matrices have size at most 4, as in K1'.
+(c) The term 4F(g) is used only to give the certificate room. Numerically (local search, n <= 4, evidence only) the left side of (4) without this term also seems to be >= 0. What fails, already for n = 2 with Eg != 0, is the analogous inequality without this term
+for the strong form, in which (Eg)^2 + |Tg|^2 replaces |Tg|^2.
+
+### 9.2 K2 (quartic inequality)
+
+**Theorem 9 (K2).** F(g) >= 0 for every n and every real g, with equality if and only if g is constant or g = c x_j.
+
+Proof. Let g_t = P_t g. Delta commutes with d_k, so T g_t = P_t b componentwise, and d/dt F(g_t) = -4 E g_t^3 Delta g_t + 4 E|b_t|^2<b_t, Delta b_t> with b_t = P_t b. By K1 for g_t, d/dt [e^{-16t} F(g_t)] = -4 e^{-16t} [E g_t^3 Delta g_t - E|b_t|^2<b_t,Delta b_t> + 4F(g_t)] <= 0.
+As t -> infinity, g_t -> Eg and b_t -> 0, so F(g_t) -> 0. Hence F(g) >= lim e^{-16t}F(g_t) = 0.
+
+*Equality.* If g = c or g = c x_j, then F(g) = 0 (for c x_j, |b| = |c|). Conversely let F(g) = 0. The function e^{-16t}F(g_t) is >= 0, nonincreasing and 0 at t = 0, so it vanishes identically, its derivative at t = 0 is 0, and the left side of (4) is 0. All terms on the right of (4) are >= 0 and the forms are positive definite, so all functions
+occurring there vanish. From g0^2 - |b|^2 = 0: 0 = E(g0^2 - |b|^2) = sum_{S != 0} (1 - 1/|S|) g^(S)^2, so g = m + sum_j a_j x_j. From 2 m g0 = 0: m = 0 or g = m. From (E_j b_i)(E_i b_j) = a_i a_j x_i x_j = 0: at most one a_j is nonzero. QED
+
+### 9.3 K3 (interpolation for real functions, constant 1)
+
+Let X, Y be finite sets with positive masses mu, nu, let V be a Euclidean space, and let R be a linear map from the real functions on X to the V-valued functions on Y. For 1 < r < infinity let N_r be the norm of R from L^r(mu) to L^r(nu; V) on *real* functions, and let C = {r in (1, infinity): N_r <= 1}.
+(If a general finite measure space has points of mass 0, they can be deleted: a function carried by such points has L^2 norm 0, so its image is 0 almost everywhere.)
+
+**Lemma 10.** If r, s are in C, r' = r/(r-1) and q := 1 + s/r', then q is in C. If moreover ||Rg||_q = ||g||_q for some real g != 0, then ||Rg||_s = ||g||_s for the same g.
+
+Proof. Let M = N_q; we may assume M > 0. By compactness there is a real g with ||g||_q = 1 and ||Rg||_q = M; put y = Rg. For real h the function tau -> int |R(g+tau h)|^q dnu - M^q int |g+tau h|^q dmu is <= 0, vanishes at tau = 0, and is differentiable since q > 1. So its derivative at 0 vanishes:
+    int |y|^{q-2} <y, Rh> dnu = M^q int |g|^{q-2} g h dmu     for all real h.
+Take h = sgn(g)|g|^{(q-1)(r'-1)}. Since (q-1)r' = s and (r'-1)r = r', the right side is M^q int|g|^s dmu, and ||h||_r^r = int|g|^s dmu. By Hoelder, r in C and s in C, the left side is at most
+    (int |y|^{(q-1)r'} dnu)^{1/r'} ||Rh||_r <= (int |Rg|^s dnu)^{1/r'} (int|g|^s dmu)^{1/r} <= (int|g|^s dmu)^{1/r' + 1/r} = int|g|^s dmu .
+As int|g|^s dmu > 0, M^q <= 1. If M = 1 and g is any real function with ||Rg||_q = ||g||_q (normalized to 1), then g is such a maximizer and all inequalities in this chain are equalities, so int|Rg|^s dnu = int|g|^s dmu. QED
+
+**Proposition 11 (K3).** If 2 and 4 are in C, then [2, 4] is contained in C.
+
+Proof. N_r is a continuous function of r, because it is the maximum over the compact unit sphere of a ratio that is continuous in (r, g). So C is closed in (1, infinity). If some point of [2,4] is not in C, let (alpha, beta) be the component of [2,4] \ C that contains it; then alpha, beta are in C. Apply Lemma 10 with r = alpha, s = beta:
+q = 1 + beta(1 - 1/alpha) is in C. But q - alpha = (beta - alpha)(1 - 1/alpha) > 0 and beta - q = (beta - alpha)/alpha > 0, so q lies in (alpha, beta), a contradiction. QED
+
+(For example (r,s) = (2,4) gives q = 3 and (r,s) = (4,2) gives q = 5/2. The argument is in the spirit of M. Riesz's original proof of his convexity theorem; no complex functions occur.)
+
+### 9.4 K4 (deduction of C3, C1, C2, C4, C6 on the whole range)
+
+**C3 for 2 <= q <= 4.** Let Y be the disjoint union of a point (mass 1) and the cube, X the cube, and Rg = ((Eg, 0, ..., 0) at the point; Tg on the cube), with values in R^n. R is linear and ||Rg||_q^q = |Eg|^q + E|Tg|^q. For q = 2, ||Rg||_2^2 = (Eg)^2 + sum_{S != 0} g^(S)^2/|S| <= E g^2; for q = 4, ||Rg||_4 <= ||g||_4 is K2. By Proposition 11,
+|Eg|^q + E|Tg|^q <= E|g|^q for all real g and 2 <= q <= 4.
+
+*Equality for 2 < q <= 4.* For q = 4 this is K2. Let 2 < q < 4 and ||Rg||_q = ||g||_q, g != 0. By Proposition 11, [2,4] is contained in C, so Lemma 10 applies to all r, s in [2,4]. If q >= 3, choose r with r' = 4/(q-1), which lies in (4/3, 2], so r is in [2, 4), and s = (q-1)r' = 4: we get ||Rg||_4 = ||g||_4, that is F(g) = 0, and g = c or
+g = c x_j by K2. If q < 3, take r = 2: s = 2(q-1) is in (2, 4), and ||Rg||_s = ||g||_s; here s - 2 = 2(q - 2). After finitely many such steps the exponent lies in [3, 4), and the first case applies. Conversely, constants and c x_j give equality. So C3 holds as stated.
+
+**C1 for 4/3 <= p <= 2.** Let f be real, q = p' in [2, 4], g = |f|^{p-2}f. As in the proof of Theorem 4, E|f|^p = E fg = Ef Eg + E<grad f, Tg>. Hoelder's inequality on the space Y gives
+E|f|^p <= (|Ef|^p + E|grad f|^p)^{1/p} (|Eg|^q + E|Tg|^q)^{1/q} <= (|Ef|^p + E|grad f|^p)^{1/p} (E|g|^q)^{1/q} = (|Ef|^p + E|grad f|^p)^{1/p} (E|f|^p)^{1/q}, that is, E|f|^p - |Ef|^p <= E|grad f|^p. If p < 2 and equality holds with f != 0, then |Eg|^q + E|Tg|^q = E|g|^q with 2 < q <= 4, so g = c or g = c x_j, and
+f = |g|^{q-2}g has the same form. Conversely these functions give equality. So C1 holds as stated.
+
+**C2, C4, C6, C7.** Given C1 on [4/3, 2], C2 follows as in section 3 (c_p, T_p >= 1 by C1 for f and for f - Ef, and x_1 gives <= 1), C4 as in section 4 (s_{p'} < 1 was proved there for 2 < p' <= 4), and C6 as in section 4 (central limit theorem) for every p in [4/3, 2]. In C7 the upper bound 4/3 for the infimum of the p_1 is now proved.
+
+### 9.5 Comparison with level 1, and disclosure
+
+- The gap of level 1 was the case of all n at q = 4. Two ideas close it: the heat flow with the additional term 4F(g), which gives the certificate strict room and polynomial features, and Lemma 10, which removes the need for complex functions. The inequality (D_4) for complex g and n > 6 stays unproved here; it is not used.
+- Not proved here: C5 below p = 54/29 (not claimed in the brief).
+- The certificate of Theorem 8 does not use the constructor's one, which I have not seen; from the brief I used the statement of K1 and the hint K1'.
+- Reading restrictions: the constructor's report, code and audit were not opened. One accidental sighting: at the start of level 2 a listing of the scratch folder `/tmp/work` showed names of files that I had not created (written by other processes on the same machine). I opened none of them and worked in a new folder.
+
+Files for level 2: `code_blind_A/certificate_K1.py` (exact, self-contained; needs only the standard library and sympy for CHECK 2).

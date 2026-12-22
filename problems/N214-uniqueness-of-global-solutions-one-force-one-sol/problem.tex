@@ -25,7 +25,10 @@
 \noindent\textbf{Area:} Probability (topic: directed polymers; stochastic heat equation; random Hamilton--Jacobi equation).\\
 \textbf{Source:} T.~Hurth, K.~Khanin, B.~Navarro Lameda, F.~Nazarov, \emph{On a factorization formula for the partition function of directed polymers}, J.\ Stat.\ Phys.\ \textbf{190} (2023), no.~10, Paper No.~165, 32~pp.; arXiv:2107.12738, DOI 10.1007/s10955-023-03172-w \cite{HKNN}. Section~1 (Introduction), pp.~2--3 of arXiv v1.\\
 \textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- for the equation in continuous space with Gaussian forcing that is white in time and mollified in space, $d\ge3$, every $\beta$ in the $L^2$ region (which contains all small $\beta$) and every
+fixed $b\in\R^d$: all initial data $b\cdot x+\Psi(x)$ with $\Psi$ of sublinear growth are attracted by one global solution, with convergence in probability; and this global solution is unique, up to an additive constant, among all global
+solutions that do not anticipate the noise and have sublinear corrections at one time. Open: almost sure versions, uniqueness for almost every fixed realization of the noise, all $b$ at once, forcing that is correlated in time or
+non-Gaussian, the rest of the weak-disorder region, and lattice models with $b\ne0$ or merely sublinear data --- see Section~\ref{sec:our}.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -47,6 +50,9 @@ related by $\Phi=-\ln Z$. A \emph{global solution} is a solution defined for all
 \begin{conjecture*}
 In weak disorder, for every $b\in\R^d$, almost surely: there is a global solution $\Phi$ with average velocity $b$, unique up to an additive constant. Any two solutions with initial data $\Phi_i(x,0)=b\cdot x+\Psi_i(x)$, where $\Psi_1,\Psi_2$ have sublinear growth in $\|x\|$, approach each other up to an additive constant as $t\to\infty$. Equivalently, for $Z$: the solutions with $Z_i(x,0)=\exp[-b\cdot x-\Psi_i(x)]$ agree asymptotically up to a multiplicative constant.
 \end{conjecture*}
+\noindent The source does not say in which sense the solutions approach each other. As $t\to\infty$ this cannot be almost sure convergence for all $\Psi_i$ of sublinear growth (item (D) below). The natural readings are convergence in probability, or
+almost sure convergence when the data are given at time $-T$ and $T\to\infty$.
+
 \noindent The factorization formula (1.1) is $Z^{y,t}_{x,s}=q^{y-x}_{t-s}(Z^\infty_{x,s}Z^{y,t}_{-\infty}+\delta^{y,t}_{x,s})$, where $Z^{y,t}_{x,s}$ is the normalized point-to-point partition function, $q$ the random-walk kernel and $Z^\infty_{x,s}$, $Z^{y,t}_{-\infty}$ are limiting point-to-line partition functions. The error $\delta$ must be small far beyond the diffusive scale.
 
 \section{Previous results}\label{sec:prev}
@@ -55,11 +61,106 @@ In weak disorder, for every $b\in\R^d$, almost surely: there is a global solutio
 \item \textbf{Earlier weak-disorder result.} Kifer \cite{Kif} (continuous space-time) proved uniqueness in a weak sense: solutions converge to the unique $L^2$-stationary global solution when the initial condition is itself $L^2$-stationary (as summarized in \cite{HKN26}).
 \item \textbf{Partial solution (2026).} Hurth, Khanin and Navarro Lameda \cite{HKN26} (22 May 2026, unrefereed) treat the semi-discrete equation $\partial_tu(y,t)=\Delta_yu(y,t)+\beta u(y,t)\dot W^y_t$ on $\Z^d$. Here $d\ge3$, $\beta$ is small and the $W^y$ are independent two-sided Wiener processes. Their Theorem~2: for initial data $f$ with $|\ln f(x)|\le c\|x\|^{1-\epsilon}$, the ratios $u_f(y,t)/u_f(0,t)$ approach those of the global solution $Z^{y,t}_{-\infty}$ in probability. Their Theorem~3: time-stationary global solutions $Z$ with $\ln Z(y,0)=o(\|y\|^{1-\epsilon})$ are unique up to a rescaling at the origin. The proof uses the semi-discrete factorization formula of \cite{HKN26b}, valid up to any sub-ballistic scale.
 \item \textbf{Most recent confirmation of openness.} \cite{HKN26} (May 2026) on the general conjecture (stated by Bakhtin--Khanin \cite{BK18}, Conjecture~1): ``At present there are only few mathematical results supporting this conjecture.'' On the continuous case: ``We certainly believe that our results and methods can be extended to the continuous-space setting, and plan to address this problem in the future.'' On $b\ne0$: ``Extension to all $b\in\R^d$ is relatively straightforward and also will be done in the future.''
-\item \textbf{What remains open.} The random Hamilton--Jacobi equation and the stochastic heat equation in continuous space. The case $b\ne0$, which the authors call relatively straightforward. Initial data with merely sublinear (rather than $\|x\|^{1-\epsilon}$) growth of $\Psi$. The whole weak-disorder phase beyond small $\beta$. Non-Gaussian or correlated forcing: \cite{HKN26} uses Gaussianity for a lower-tail bound obtained via Talagrand's method.
+\item \textbf{Continuous space, $d\ge3$: existence.} For $b=0$ and small coupling the stationary global solution $Z^{y,t}_{-\infty}$ is in \cite[Theorem~2.7]{Kif}; see also \cite{CCM20,CNN22}. For forcing that is correlated in time and small $\beta$,
+Dunlap, Gu, Ryzhik and Zeitouni \cite{DGRZ21} construct a stationary solution and show that it describes solutions with macroscopic data $u(x,0)=u_0(\varepsilon x)$. Dunlap \cite{Dun20}:
+space-time stationary solutions of the Burgers equation in dimensions $2$ and $3$. Li \cite[Theorem~3.1]{Li26} (unrefereed): for forcing that is white in time and smooth in space there is, in every dimension and for every average velocity, at least one global
+solution with sublinear corrections; uniqueness and almost sure attraction are proved there for $d=1$ only (Theorems~3.2 and~3.3).
+\item \textbf{Continuous space, $d\ge3$: attraction for special data.} The result of \cite{Kif} is Theorem~2.7 there: if $u(\cdot,s)$ is random, stationary in space, square integrable and independent of the noise, then $u(y,t)-\langle u(0,s)\rangle Z^{y,t}_{-\infty}\to0$
+in probability. For small noise, two solutions whose data are bounded in mean square, uniformly in $x$, approach each other if the heat flows of the data do \cite[Lemma~6.2]{JKKM26} (see also \cite[Theorem~1.7]{Ch26}; both unrefereed, also for non-linear equations). For each mean
+there is only one invariant law, respectively one stationary solution, with uniformly bounded second moments \cite[Theorem~4.3]{JKKM26}, \cite[Theorem~1.2]{Ch26}. Comets, Cosco and Mukherjee \cite[Theorem~1.1]{CCM20} treat macroscopic data in the $L^2$ region.
+\item \textbf{Announcements.} Bakhtin and Khanin \cite[Section~2]{BK18} write that the one force --- one solution principle ``also can be proved'' for $d\ge3$, quadratic Hamiltonian, positive viscosity and weak forcing; no proof is given there.
+\item \textbf{What remained open before the work below.} In continuous space: attraction and uniqueness for data of unbounded sublinear growth and for $b\ne0$. On $\Z^d$: the case $b\ne0$, which the authors of \cite{HKN26} call relatively straightforward, and merely
+sublinear (rather than $\|x\|^{1-\epsilon}$) growth of $\Psi$. In both settings: all $\beta$ outside the range of small $\beta$, and non-Gaussian or correlated forcing.
 \end{itemize}
 
-\section{Our progress}
-No progress yet.
+\section{Our progress}\label{sec:our}
+Partial result: the conjecture for one class of forcings in continuous space, for each fixed $b$, with convergence in probability and with uniqueness among non-anticipating solutions.
+
+\smallskip\noindent\textbf{Setting.} Let $d\ge3$ and let $W$ be a Gaussian white noise on $\R\times\R^d$ (time $\times$ space) with expectation $\langle\cdot\rangle$. Let $\phi\ge0$ be bounded, measurable, compactly supported and not a.e.\ zero. The forcing is
+$\xi(r,x)=\int\phi(x-w)\,W(r,dw)$; it is white in time and has the spatial covariance $R(x)=\int\phi(x+w)\phi(w)\,dw$. (For smooth $\phi$ this is a special case of Kifer's setting \cite{Kif}.) Let $p_t$ be the heat kernel and let
+$Z^{y,t}_{x,s}=p_{t-s}(y-x)\,\mathcal Z^{y,t}_{x,s}$ be the normalized point-to-point partition function of Brownian motion in the potential $\beta\xi$, so $\langle\mathcal Z^{y,t}_{x,s}\rangle=1$. The solution of $\partial_tu=\frac12\Delta u+\beta u\,\xi$ (It\^o) with
+data $f\ge0$ at time $s$ is $u(y,t)=\int f(x)Z^{y,t}_{x,s}\,dx$. By definition, $\Phi=-\ln u$ is the (Cole--Hopf) solution of $\partial_t\Phi+\frac12|\nabla\Phi|^2=\frac12\Delta\Phi-\beta\xi+\frac12\beta^2R(0)$; the constant is the It\^o correction. The $L^2$ region is
+$\beta^2<\beta_{L^2}^2:=\sup\{\gamma\ge0:E_0e^{\gamma\int_0^\infty R(X_r)\,dr}<\infty\}$, where $X$ is a Brownian motion with covariance $2I$; it contains all small $\beta$.
+
+For $b\in\R^d$ let $Z^{y,t,(b)}_{S}$ be the partition function of Brownian motion with drift $b$ that ends at $(y,t)$ and runs backward to time $S$, and let $Z^{y,t,(b)}_{-\infty}$ be its limit as $S\to-\infty$. The limit is positive, has mean $1$, and its law does not
+depend on $y,t,b$. Put
+\[
+\mathcal G_b(y,t)=e^{-b\cdot y+|b|^2t/2}\,Z^{y,t,(b)}_{-\infty},\qquad \Phi_b=-\ln\mathcal G_b .
+\]
+A \emph{positive global solution} is a family of random variables $u(y,t)\in(0,\infty)$, $(y,t)\in\R^d\times\R$, jointly measurable in $y$ and the randomness for each $t$, such that $u(y,t)=\int u(x,s)Z^{y,t}_{x,s}\,dx$ a.s.\ for all $s<t$ and $y$. It \emph{does not anticipate the noise} if, for
+every $s$, the random function $u(\cdot,s)$ is independent of the noise after time $s$. It is \emph{adapted} if $u(\cdot,s)$ is a function of the noise before time $s$.
+
+\smallskip\noindent\textbf{Results.} Let $\beta\ge0$, $\beta^2<\beta_{L^2}^2$ and $b\in\R^d$.
+\begin{enumerate}
+\item[(A)] \textbf{Attraction.} Let $\Psi$ be measurable, locally bounded and $\Psi(x)=o(|x|)$, and let $u$ and $\Phi=-\ln u$ be the solutions with $\Phi(x,0)=b\cdot x+\Psi(x)$. Then, for every $y$, as $t\to\infty$,
+\[
+\frac{u(y,t)}{u(0,t)}-\frac{\mathcal G_b(y,t)}{\mathcal G_b(0,t)}\to0
+\quad\text{and}\quad
+[\Phi(y,t)-\Phi(0,t)]-[\Phi_b(y,t)-\Phi_b(0,t)]\to0\quad\text{in probability.}
+\]
+Hence $[\Phi_1(y,t)-\Phi_1(0,t)]-[\Phi_2(y,t)-\Phi_2(0,t)]\to0$ in probability for the solutions with data $b\cdot x+\Psi_1(x)$ and $b\cdot x+\Psi_2(x)$, whenever $\Psi_1,\Psi_2$ are of this kind. If $|\Psi(x)|\le c(1+|x|)^\sigma$ with $0<\sigma<1$ (respectively for
+$\Psi_1,\Psi_2$), then these differences are $O_{\P}(t^{-\gamma})$ with $\gamma=\frac{(1-\sigma)(d-2)}{2d}$. All non-negative integrable data $f\ne0$ of bounded support are attracted as well, with $b=0$. The convergence is locally uniform in $y$: for continuous versions the supremum over $|y|\le r$ of each of these differences tends to $0$ in probability, for every $r$. For $b=0$ no upper bound on $\Psi$ is needed: $\Psi(x)\ge-o(|x|)$ is enough. For $b\ne0$ it is enough that $\Psi(x)\ge-o(|x|)$ everywhere and $\Psi(x)\le o(|x|)$ in a cone around the direction $-b$. Conditions of this kind are used by Li \cite{Li26}.
+\item[(B)] \textbf{Global solutions.} $\mathcal G_b$ is a positive global solution, it is adapted, and it has average velocity $b$ in the sense that $(\Phi_b(x,t)-b\cdot x)/|x|\to0$ in probability as $|x|\to\infty$, for every $t$. Conversely, let $u$ be a positive global solution
+that does not anticipate the noise, and suppose that at \emph{one} time $t_1$
+\[
+-\ln u(x,t_1)=b\cdot x+o(|x|)\quad\text{a.s.\ as }|x|\to\infty .
+\]
+Then there is a random variable $c>0$ such that, for every $(y,t)$, $u(y,t)=c\,\mathcal G_b(y,t)$ a.s.; if $u$ is adapted, $c$ is a constant. The growth condition can be weakened to $\ln u(\pm R_ke_i,t_1)\le\mp R_kb_i+o(R_k)$ in probability along one sequence $R_k\to\infty$,
+for the coordinate directions $e_1,\dots,e_d$, and $\mathcal G_b$ satisfies it at every time. So in this class $\Phi_b$ is the only global solution of the Hamilton--Jacobi equation with average velocity $b$, up to an additive (random) constant. Stationarity in time is not assumed. It is enough that the profiles $u(\cdot,s)/u(0,s)$ do not anticipate the noise, so (B) is a statement about solutions of the Hamilton--Jacobi equation modulo additive constants. (Then $c$ may depend on the whole noise.)
+\item[(C)] \textbf{Reduction in the rest of the weak-disorder region.} Let $Z^T_{0,0}$ and $Z^{0,T}_{S}$ be the forward and backward point-to-line partition functions (drift $0$), and let $\beta$ be such that $(Z^T_{0,0})_{T>0}$ is uniformly integrable. If there are
+$\tau_T\in(0,T/2]$, $\tau_T\to\infty$, with
+\[
+\bigl\langle\bigl|\mathcal Z^{0,T}_{0,0}-Z^{\tau_T}_{0,0}\,Z^{0,T}_{T-\tau_T}\bigr|\bigr\rangle\to0\qquad(T\to\infty),
+\]
+then (A), without the rate, and (B) hold for this $\beta$. In the $L^2$ region this local limit theorem at zero displacement is known (\cite[Proposition~4.1]{CF}; for smooth symmetric $\phi$ also \cite[Theorem~B.1]{CNN22}). Outside it we know no proof for this model.
+\item[(D)] \textbf{Almost sure convergence as $t\to\infty$ fails for some data.} Let $0<\beta^2<\beta_{L^2}^2$ and $y\ne0$. There is $\Psi\in C^\infty(\R^d)$ with $\nabla\Psi(x)\to0$ as $|x|\to\infty$, so $\Psi(x)=o(|x|)$, such that for the solutions $\Phi_\Psi$, $\Phi_0$ with initial
+data $\Psi$ and $0$, almost surely
+\[
+\limsup_{t\to\infty}\bigl|[\Phi_\Psi(y,t)-\Phi_\Psi(0,t)]-[\Phi_0(y,t)-\Phi_0(0,t)]\bigr|=\infty .
+\]
+So for data of merely sublinear growth ``approach each other'' is true in probability, by (A), but not almost surely. (At time $t$ the data look like a linear function $v(t)\cdot x$ with $v(t)\to0$. For fixed $v\ne0$ the difference between the profiles of
+$\mathcal G_v$ and $\mathcal G_0$ is a stationary process in $t$ with unbounded fluctuations, by a Cameron--Martin argument. If $v(t)$ tends to $0$ slowly enough, large fluctuations occur at arbitrarily late times.)
+\end{enumerate}
+
+\noindent For $\beta=0$ we have $\mathcal G_b=e^{-b\cdot y+|b|^2t/2}$, and (B) agrees with Widder's representation $u=\int e^{-v\cdot y+|v|^2t/2}\,\mu(dv)$ of the positive solutions of the heat equation on $\R^d\times\R$. A growth condition is needed in (B), because
+$\mathcal G_{b_1}+\mathcal G_{b_2}$ is a global solution as well.
+
+
+\smallskip\noindent\textbf{Proof in brief.} \emph{Input.} By the tilted factorization formula of \cite[Theorem~1.1]{CF} (see N215), with $T=t-s$ and $v=(z-x)/T$, we have $\langle|\mathcal Z^{z,t}_{x,s}-Z^{\infty,(v)}_{x,s}Z^{z,t,(v)}_{-\infty}|\rangle\le C\,T^{-(d-2)/(d+2)}$ for \emph{all}
+endpoints, where $Z^{\infty,(v)}_{x,s}$ is the limit of the forward partition functions with drift $v$. The error does not depend on $v$, because the law of the noise is invariant under the shears $(r,w)\mapsto(r,w+rv)$. Moreover
+$\|Z^{\infty,(v)}_{x,s}-Z^{\infty,(b)}_{x,s}\|_{L^2}\le C|v-b|^{(d-2)/d}$ for $|v-b|\le1$, the same holds for the backward functions, and $\|Z^{z,t,(b)}_{s}-Z^{z,t,(b)}_{-\infty}\|_{L^2}\le C\,T^{-(d-2)/4}$. So
+\begin{equation}\label{eq:key}
+\bigl\langle\bigl|\mathcal Z^{z,t}_{x,s}-Z^{\infty,(b)}_{x,s}Z^{z,t,(b)}_{s}\bigr|\bigr\rangle\le C\Bigl[T^{-\frac{d-2}{d+2}}+\min\Bigl(1,\frac{|x-z+bT|}T\Bigr)^{\frac{d-2}d}\Bigr].
+\end{equation}
+
+\emph{Main estimate.} Let $f\ge0$ be the data at time $s$, $M^z=\int p_T(z-x)f(x)\,dx$, and let $q^z$ be the probability measure with density $p_T(z-x)f(x)/M^z$. If $f=e^{-b\cdot x-\Psi}$ with $\Psi$ sublinear, completing the square shows that $q^z$ gives the set $|x+bT|>\delta T$ an
+exponentially small mass, for every $\delta>0$. Integrating \eqref{eq:key} gives $u(z,t)/M^z=A^z\,Z^{z,t,(b)}_s+o(1)$ in $L^1$, with $A^z=\int Z^{\infty,(b)}_{x,s}\,q^z(dx)$. On $|x+bT|\le\delta T$ the ratio $p_T(y-x)/p_T(x)=e^{x\cdot y/T-|y|^2/(2T)}$ is
+$e^{-b\cdot y+O(\delta|y|+|y|^2/T)}$; so $M^y/M^0\to e^{-b\cdot y}$, the total variation of $q^y-q^0$ tends to $0$, and $\langle|A^y-A^0|\rangle\to0$. The denominators are not small: the law of $Z^{\infty,(b)}_{x,s}$ does not depend on $x$, so if
+$\P(Z^{\infty,(b)}_{0,0}<2\kappa)\le\eta$, then the expected $q^0$-mass of $\{x:Z^{\infty,(b)}_{x,s}<2\kappa\}$ is at most $\eta$, and $\P(A^0<\kappa)\le2\eta$. No lower tail estimate is used. The factor $A^0$ cancels in the quotient, and
+$u(y,t)/u(0,t)=e^{-b\cdot y}Z^{y,t,(b)}_s/Z^{0,t,(b)}_s+o(1)$ in probability. For $s=0$, $t\to\infty$ this gives (A).
+
+\emph{Uniqueness.} All quantities in the main estimate depend only on the noise after time $s$, so it applies conditionally on $f=u(\cdot,s)$. We first show that $u(\cdot,s)$ has velocity $b$. Let $T=t_1-s$ and let $\nu_s$ be the image of $p_T(x)u(x,s)\,dx$ under
+$x\mapsto v=-x/T$; so $M^y=e^{-|y|^2/(2T)}\int e^{-v\cdot y}\,\nu_s(dv)$. For arbitrary data the factorization formula gives $u(y,t_1)\ge\kappa_1M^y$ with probability at least $1-5\eta$, with $\kappa_1=\kappa_1(\eta)>0$, and $M^0\ge\eta\,u(0,t_1)$ with probability at least
+$1-\eta$. With $y=-Re_i$ and Chebyshev's inequality, $\nu_s(v_i\ge b_i+\delta)\le e^{-R(b_i+\delta)+R^2/(2T)}M^{-Re_i}\le C_\eta e^{-\delta R/2+R^2/(2T)}$, by the growth condition at time $t_1$. Let $s\to-\infty$ and then $R\to\infty$, and argue in the same way for the other
+directions: $\nu_s/M^0$ concentrates at $b$. So the data $u(\cdot,s)$ have velocity $b$ as seen from time $t_1$, and then also from every earlier time $t$. Now the main estimate with $t<t_1$ fixed and $s\to-\infty$ gives $u(y,t)/u(0,t)=\mathcal G_b(y,t)/\mathcal G_b(0,t)$ a.s.
+Since $u$ and $\mathcal G_b$ solve the same linear equation, the factor $u(0,t)/\mathcal G_b(0,t)$ does not depend on $t<t_1$, and the equation carries the identity to all later times. That $\mathcal G_b$ is a global solution follows from the Chapman--Kolmogorov equation and from
+$\int Z^{y,t}_{x,S}e^{b\cdot(y-x)-|b|^2(t-S)/2}\,dx=Z^{y,t,(b)}_S$, letting $S\to-\infty$. For (C) one repeats these arguments in $L^1$, with factors on the disjoint windows $(s,s+\tau_T)$ and $(t-\tau_T,t)$; shear invariance reduces all endpoints to zero displacement.
+
+\smallskip\noindent\textbf{How this compares with the conjecture.} For this forcing, (A) and (B) are the statements of the conjecture for each fixed $b$, with two restrictions. In (A) the convergence is in probability; the source does not say which mode of convergence is meant; Khanin and
+Li \cite[Section~1]{KL22} ask for almost sure convergence. In (B) uniqueness holds among solutions that do not anticipate the noise, so the exceptional null set may depend on the solution; a statement for almost every fixed realization of the noise is not proved. The same mode of convergence and a similar
+restriction (time-stationary solutions that depend on the past of the noise) appear in the theorems of \cite{HKN26} on $\Z^d$. Compared with \cite{HKN26}, new are continuous space, $b\ne0$, all sublinear $\Psi$, the whole $L^2$ region, uniqueness without stationarity in time, and a rate.
+
+\smallskip\noindent\textbf{Credit.} The strategy (factorization formula, then attraction, then uniqueness) is that of \cite{HKNN,HKN26}. The authors of \cite{HKN26} announced extensions to continuous space and to $b\ne0$, which they expected to follow from shear invariance, expected the whole $L^2$ region, and
+pointed to local limit theorems as a hope for all of weak disorder. Shear invariance is known (see N215). For $b=0$ and $\sigma<\frac12$ the factorization in the range that (A) needs is already in \cite[Theorem~B.1]{CNN22}. The existence part of (B) is known (see Section~\ref{sec:prev}). New as far as we can tell
+(searches in December 2026: arXiv, works citing \cite{HKNN}, \cite{BK18} and \cite{HKN26}): the proof of (A) for all sublinear data and all $b$, uniqueness in (B), which needs a growth condition only at one time and no lower tail estimate, the reduction (C), and the example in (D). Given the factorization formula the proofs are short.
+
+\smallskip\noindent\textbf{What remains open.} (1) Almost sure versions of (A): in the pullback form (data given at time $-T$, $T\to\infty$), and as $t\to\infty$ for $|\Psi(x)|\le c(1+|x|)^\sigma$. For merely sublinear $\Psi$ almost sure convergence as $t\to\infty$ is false, by (D).
+(2) Uniqueness for almost every fixed realization of the noise, including solutions that anticipate it, and one null set for all $b$. (3) Forcing that is correlated in time (shear invariance fails) or non-Gaussian. (4) Weak disorder outside the $L^2$ region; by (C) the local limit theorem at
+one point is enough. For polymers on $\Z^d$ in discrete time and an i.i.d.\ environment this theorem is known in the whole weak-disorder phase \cite[Theorem~1]{JL26}, but (C) uses shear invariance and does not apply on the lattice. (5) On $\Z^d$: $b\ne0$, and data of merely sublinear growth.
+
+{\raggedright
+The proofs in this section were generated using Grok Bot using Grok Build.\\
+Complete proofs: \texttt{targets/global-solutions-she/constructor\_A.md}; for (D) and the last sentences of (A) and (B): \texttt{targets/global-solutions-she/audit\_hostile\_A.md}, Section~5. Audit record: \texttt{targets/global-solutions-she/AUDIT.md}.\par}
 
 \begin{thebibliography}{99}
 \bibitem{HKNN} T.~Hurth, K.~Khanin, B.~Navarro Lameda, F.~Nazarov, \emph{On a factorization formula for the partition function of directed polymers}, J.\ Stat.\ Phys.\ \textbf{190} (2023), no.~10, Paper No.~165; arXiv:2107.12738.
@@ -72,5 +173,15 @@ No progress yet.
 \bibitem{HKN26} T.~Hurth, K.~Khanin, B.~Navarro Lameda, \emph{On global solutions to the semidiscrete stochastic heat equation}, arXiv:2605.23222 (2026).
 \bibitem{HKN26b} T.~Hurth, K.~Khanin, B.~Navarro Lameda, \emph{A factorization formula for the partition function in the semi-discrete parabolic Anderson model}, arXiv:2605.09377 (2026).
 \bibitem{BK18} Yu.~Bakhtin, K.~Khanin, \emph{On global solutions of the random Hamilton--Jacobi equations and the KPZ problem}, Nonlinearity \textbf{31} (2018), no.~4, R93--R121.
+\bibitem{CF} Curated by Paata Ivanisvili, \emph{The factorization formula for continuum Brownian polymers in the sub-ballistic range}, \texttt{paper/continuous-factorization/main.pdf} (problem N215).
+\bibitem{CNN22} C.~Cosco, S.~Nakajima, M.~Nakashima, \emph{Law of large numbers and fluctuations in the sub-critical and $L^2$ regions for SHE and KPZ equation in dimension $d\ge3$}, Stochastic Process.\ Appl.\ \textbf{151} (2022), 127--173; arXiv:2005.12689.
+\bibitem{CCM20} F.~Comets, C.~Cosco, C.~Mukherjee, \emph{Renormalizing the Kardar--Parisi--Zhang equation in $d\ge3$ in weak disorder}, J.\ Stat.\ Phys.\ \textbf{179} (2020), no.~3, 713--728; arXiv:1902.04104.
+\bibitem{DGRZ21} A.~Dunlap, Y.~Gu, L.~Ryzhik, O.~Zeitouni, \emph{The random heat equation in dimensions three and higher: the homogenization viewpoint}, Arch.\ Ration.\ Mech.\ Anal.\ \textbf{242} (2021), 827--873; arXiv:1808.07557.
+\bibitem{Dun20} A.~Dunlap, \emph{Existence of stationary stochastic Burgers evolutions on $\mathbf R^2$ and $\mathbf R^3$}, Nonlinearity \textbf{33} (2020), 6480--6501; arXiv:1910.12305.
+\bibitem{KL22} K.~Khanin, L.~Li, \emph{On end-point distribution for directed polymers and related problems for randomly forced Burgers equation}, Philos.\ Trans.\ Roy.\ Soc.\ A \textbf{380} (2022), no.~2219, 20210081.
+\bibitem{Li26} L.~Li, \emph{Global solutions for continuous-time Burgers equations and infinite-volume polymer measures}, arXiv:2611.08355 (2026).
+\bibitem{JKKM26} M.~Joseph, D.~Khoshnevisan, K.~Kim, C.~Mueller, \emph{The ergodic theory of SPDEs in a weak-noise regime}, arXiv:2603.18384 (2026).
+\bibitem{Ch26} H.~Chen, \emph{Martin boundary and invariant fields for multiplicative SHE}, arXiv:2602.16126 (v5, 2026).
+\bibitem{JL26} S.~Junk, H.~Lacoin, \emph{Local limit theorem for directed polymers in a random environment in the full weak disorder regime}, arXiv:2611.02998 (2026).
 \end{thebibliography}
 \end{document}

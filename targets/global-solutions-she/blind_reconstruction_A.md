@@ -276,10 +276,10 @@ Started 21 December 2026, 15:56 PT, from the statements in `blind_statements_A2.
 
 | statement | own verdict (statements only) | audit of the auditor's proof |
 |---|---|---|
-| **S3** (a.s. attraction fails for some sublinear data) | **VALID**, complete proof (A.1); in fact limsup of the difference itself is +∞ | AUDIT_S3 |
-| **S4** (locally uniform convergence) | **VALID**, complete proof (A.2) | AUDIT_S4 |
-| **S1** (uniqueness modulo constants) | **VALID**, complete proof (A.3); c may then depend on the noise | AUDIT_S1 |
-| **S2** (one-sided conditions on the data) | **VALID** as an attraction statement (P1 of the first brief, all b), complete proof (A.4); no rate can be expected | AUDIT_S2 |
+| **S3** (a.s. attraction fails for some sublinear data) | **VALID**, complete proof (A.1); in fact limsup of the difference itself is +∞ | **VALID** |
+| **S4** (locally uniform convergence) | **VALID**, complete proof (A.2) | **VALID** (two explanatory lines suggested) |
+| **S1** (uniqueness modulo constants) | **VALID**, complete proof (A.3); c may then depend on the noise | **VALID WITH FIXES** (one sentence: c may depend on the noise) |
+| **S2** (one-sided conditions on the data) | **VALID** as an attraction statement (P1 of the first brief, all b), complete proof (A.4); no rate can be expected | **VALID WITH FIXES** (statement and proof correct; the reference to [Li26, (3.3)] must be changed) |
 
 ## A.1 S3: almost sure attraction as t → ∞ fails for some sublinear data
 
@@ -374,5 +374,51 @@ so this part is at most Ce^{3ε|b|t+2C_ε−η²t/8} → 0 if ε is small. *Part
 
 The hypotheses of S2 imply those of Lemma A.7 (for b ≠ 0 the second condition is needed only for r = r_0). The signs agree with the convention f = e^{−w}: for f = e^{−b·x} the starting points are near −bt, and the cone is around −b/|b|. **S2 is VALID.**
 
-## A.5 Hostile audit of the auditor's proofs (Section 5 of `audit_hostile_A.md`)
-(To be written after A.1–A.4 have been saved.)
+## A.5 Hostile audit of the auditor's proofs (Section 5 of `audit_hostile_A.md`, md5 of that file 481b1fb68176c3d069fccf27dd9cca54)
+
+Opened at 16:05 PT, after A.1–A.4 had been saved. I read only Section 5. It refers to statements of the constructor's text (Theorems 1, 2, Lemmas 4, 8, Proposition 6, Steps A–D), which I am not allowed to open; I checked each reference against the corresponding statement of this report (Theorem 4.2, Theorem 6.1, Lemma 4.1, Lemma 2.4, (3.2), Steps 2–5) and re-derived what is used.
+
+### S3: VALID (no change to the proof)
+*Step 1* (the cross ratio of 𝒢_v and 𝒢_0 is unbounded, for *every* v ≠ 0). Checked line by line.
+- (a), (a') with M' = M+|v||y| follow from ln ρ_v(0)−ln ρ_0(0) = −v·y+ln[G^{y,(v)}G^{0,(0)}/(G^{0,(v)}G^{y,(0)})].
+- Shift by h supported in (−1−ε,−1): for S < −2 the variables G_S[W^h] are a martingale in −S with second moment ≤ ‖w‖²_∞m, and their a.s. limit is G[W^h], because the law of W^h is absolutely continuous. The two-path formula and its bounds are right: lower bound by R ≥ 0; upper bound e^{2β²R(0)} for the time (−1−ε,0) of length ≤ 2, and, given the positions at time −1−ε, Cauchy–Schwarz gives ≤ m. The constant C does not depend on ε, k: this is what makes the limits possible.
+- w(B) → exp((φ∗k)(B_{−1})) by continuity of the paths, with the bound e^{‖φ∗k‖_∞}. Density of {φ∗k} in C_0(ℝ^d): an annihilating finite measure μ satisfies φ̂(−ξ)μ̂(ξ) = 0; φ̂ is real-analytic and φ̂(0) = ∫φ > 0, so μ̂ = 0 a.e., hence everywhere. Passing to e^g, then to F = lim(1+λF)/λ, then to two point masses is correct (the inequality is stable under these limits).
+- The formulas ⟨F⟩_c = (2π)^{−d/2}e^{−|c|²/2}(1+e^{α+z·c}) and (c), with C' = Ce^{−y·v}, were re-derived and also checked numerically (`code_blind_A/s_checks.py`, 2000 random parameters, relative error < 10^{−14}). Existence of z with z·y > 0 > z·v if v is not a positive multiple of y: correct. The choice α = −(A+B)/2 gives e^{min(A,B)} ≤ 4C': correct. The case v = cy, c > 0, with (a') and α' = α−A' reduces to (c) for (α',A',B): correct.
+
+*Step 2.* P(|X_i| ≤ M for all i) ≤ (1−p+q_L)^n+nq_L: correct (truncation at horizon L, independence for gaps > L, stationarity of q_L). *Step 3.*
+- Ψ(x) = a(|x|)e·x is exactly v_k·x on the annuli 2R_{k−1} ≤ |x| ≤ R_k, |∇Ψ| ≤ a+|a'(r)|r → 0. (A cut-off in |x| only is enough, because the linear function lives on whole annuli; this is simpler than my angular cut-off.)
+- Order of choices R_{k−1} → f_k → t_k → R_k: no circularity, since f_k uses Ψ only on B(0,2R_{k−1}), and t_k is chosen before R_k. The replacement of f_k by e^{−Ψ} is only needed at finitely many times, and both functions are ≤ e^{|x|} off B(0,R_k): correct.
+- Count of the exceptional probabilities: 2^{−k}+2·2^{−k}+2·2^{−k} = 5·2^{−k}; loss k−½−½−½ = k−3/2: correct. The times tend to infinity because t_k ≥ k.
+
+The two proofs of S3 are independent (mine: hard walls and two channels seen from the random past at time −2, ergodic theorem for the times, angular cut-off; the auditor's: nearly point-like potentials at time −1 and an explicit Gaussian computation, independent windows, radial cut-off), and they agree. *Wording (not part of the statement):* Consequence (1), "Theorem 1 is optimal in its mode of convergence", should read "convergence in probability cannot be replaced by almost sure convergence along integer times for the whole class of sublinear Ψ".
+Consequence (3) (slopes b+v_k and b) is correct: at time 0 the shear by b leaves the endpoints (0,0), (y,0) fixed.
+
+### S4: VALID (two one-line additions suggested)
+- (i) |ζ|² ≤ (1+θ)|x−ζ|²+(1+1/θ)|x|² with θ = 2/(t−1) gives the stated inequality and p_{t−1}(x−ζ) ≤ ((t+1)/(t−1))^{d/2}e^{|x|²/4}p_{t+1}(ζ), with factor ≤ 3^{d/2} for t ≥ 2: correct (also tested numerically). M^0_{t+1}(f) ≤ CM^0_t(f): correct; it follows from M^0_t/M^0_{t+1} = ∫(p_t/p_{t+1})dμ_{0,t+1} ≥ e^{−C'}μ_{0,t+1}(|x| ≤ (|b|+1)t).
+- (ii) Hypercontractivity in the form ‖Σβ^nI_n(f_n)‖_{L^q} ≤ ‖Σ(β√(q−1))^nI_n(f_n)‖_{L²}: correct. The formula for ‖𝒵^y−𝒵^{y'}‖²_{L²}, the loss Cε, the total variation bound C|h|ε^{−1/2} (energy (1−ε)|h|²+(1−ε)²|h|²/ε of the continued shift) and ε ~ |h|^{2/3}: correct. The factor e^{−|x|²/3}: p_1(y−x) and |∇p_1| are ≤ C_re^{−|x|²/3} for |y| ≤ r: correct.
+- (iii) F_t is independent of the noise after t−1, so Minkowski and Kolmogorov (1/3−d/q > 1/6 > 1/12 for q > 6d) apply conditionally on F_t; the mean of ∫F_t(x)e^{−|x|²/3}dx is ≤ C∫e^{−|x|²/12}dx: correct. The conclusion from a finite net is correct, since the Hölder norms of both ratios are bounded in probability.
+- Logarithms: correct. *Additions:* say that Γ has a version continuous in y by (ii), because the first chaos component of 𝒵^y−𝒵^{y'} has a smaller L² norm than the whole; and that for a.e. x the Jensen bound then holds for all y simultaneously, so that 𝒢_b(y,0) ≥ ∫𝒢_b(x,−1)p_1(y−x)e^{βΓ(x,y)−β²R(0)/2}dx > 0 for all y at once.
+
+My proof (A.2) uses another estimate for (ii) (total variation of the bridge at the last time of the chaos kernel, exponent ½ instead of ⅓) and L¹ control of the supremum instead of a net; the two proofs agree.
+
+### S1: VALID WITH FIXES (one sentence in the statement)
+The argument is the one of A.3: the solution enters only through quotients at the same s, in which u(0,s) cancels. One point must be read correctly: the tightness in Step A has to be applied to ũ(·,t_1)/M̂_s at the points 0 and ±Re_i, and the growth condition is used only for ũ(±Re_i,t_1)/ũ(0,t_1) = u(±Re_i,t_1)/u(0,t_1); this works, uniformly in s.
+*Fix (to be added to the statement):* "Here c is a positive random variable that may depend on the whole noise; it is constant if u itself, and not only its profile, is adapted." Without this sentence the claim "Theorem 2(ii) holds" can be misread: for c = e^{W(h)}, h ≠ 0 arbitrary, u = c𝒢_b satisfies all hypotheses of S1, its profile is adapted, and c is not constant and not independent of W.
+
+### S2: VALID WITH FIXES (statement and proof are correct; the comparison with [Li26] must be corrected)
+- b = 0: the numerator bound 2^d exp(C_ε+2ε²T−δ²T/4) is correct (ε|x| ≤ |x|²/(8T)+2ε²T, and ∫_{|x|>δT}e^{|x|²/(8T)}p_T ≤ 2^de^{−δ²T/4}); the lower bound for M^0_T is polynomial in T: correct.
+- b ≠ 0: the bound in K uses |x| ≤ |b|T+|x+bT|: correct. Off K the condition is needed for r = r_0 only; E e^{λ|N|} ≤ C_d(1+λ)^{d−1}e^{λ²/2} and the lower bound for M^0_T on B(−bT,ϱ_1T) ⊂ K are correct; for small ε both parts are exponentially small relative to M^0_T.
+- The bounds are for the endpoint 0. This is enough: if μ_{0,T}(|x+bT| > δT) → 0 for all δ > 0, then M^0_{T+a}/M^0_T is bounded and ∫_{|x+bT|>δT}e^{a|x|²/(2T(T+a))}dμ_{0,T} ≤ Cμ_{0,T+a}(|x+bT| > δT) → 0, which controls the factors e^{x·y/T}, |y| ≤ r. (My Lemma A.7 bounds these factors directly.)
+
+*Fix:* the sentence "So Theorem 1 covers the class 𝓑(b) of [Li26, (3.3)]" is not correct for (3.3) as printed. In arXiv:2611.08355v1, (3.3b) is a condition on balls B_a(−R**e**) of *fixed* radius a, and (3.3b) and (3.4c) have sign misprints (they fail for W(x) = b·x). With a tube of fixed radius instead of a cone the attraction can fail: let W = b·x if dist(x,−ℝ_+b) ≤ a or |x/|x|+b/|b|| ≥ |x|^{−1/2}, and W = −2|b||x| in between (smoothed);
+then W satisfies the condition on {|θ+b/|b|| > r} for every r > 0, but the mass of f(x)p_T(x)dx sits near −2bT, so the velocity is 2b. Replace the sentence by: "This is the class of [Li26] defined by (3.4a), respectively by (3.4b) and (3.3c) (the ball in (3.3b) has to be a cone)".
+
+### Summary of the audit
+| | statement | proof | required change |
+|---|---|---|---|
+| S1 | correct | correct | one sentence: c may depend on the noise; constant only if u itself is adapted |
+| S2 | correct | correct | replace the reference to [Li26, (3.3)] by (3.4a), (3.4b)+(3.3c) |
+| S3 | correct | correct | none (wording of Consequence (1)) |
+| S4 | correct | correct | none (two explanatory lines) |
+
+Addition finished: 21 December 2026, 16:10 PT.

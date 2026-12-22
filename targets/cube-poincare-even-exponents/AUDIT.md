@@ -21,3 +21,6 @@ Only the header, one ledger line, §7 and one phrase of §10 changed after the a
 
 ## Coordinator's verdict (15:59 PT)
 **Theorem 1 VERIFIED** (N205). **The unconditional bound (2/π)^{2−p} on the cube VERIFIED** (proved independently by the auditor and by the reconstructor). **Theorem 2 VERIFIED as an implication**; the bound (2/π)^{4−3p} is recorded only together with (Q), whose second blind round is running (`targets/cube-poincare-duality`, due 17:00 PT).
+
+## Coordinator's note (16:20 PT)
+The inequality (Q), on which the cube part of this target rests, is now verified in `cube-poincare-duality` (level 2). The lower bound c_p, T_p ≥ (2/π)^(4−3p) for 1 < p ≤ 4/3 is recorded on N207 and N205, the Gauss-space theorem for 8/7 ≤ p ≤ 2 on N205 (item (viii)).

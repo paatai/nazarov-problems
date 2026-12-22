@@ -25,3 +25,10 @@ force for all quadruples of subsets of {1,…,n}, n ≤ 7. Numerics found no vio
 - Novelty: new as far as the auditor can tell for all theorems; the Gaussian corollary only for sign-changing functions outside the range already on N205.
 - Extra (not covered by a second check): T_p ≥ (2/π)^{4−3p} for 1 < p ≤ 4/3 (§7, item 3).
 - The final paper `paper/poincare-cube-lp` states the uniform inequality near p = 2 as its main open problem (Problem 1.10); Theorem B answers it.
+
+## Blind reconstruction A, levels 1 and 2, final (bc-3317b1ec; 16:03 PT; `blind_reconstruction_A.md`, md5 cf30b0aa52a67b178fdb78f53a97fbfd)
+**C1–C7 VALID.** Level 1 (statements only): the main inequality in all dimensions for 54/29 ≤ p ≤ 2, and for 4/3 ≤ p ≤ 2 if n ≤ 6. Level 2 (statements of the lemmas K1–K4 without proofs): the rest, 4/3 ≤ p < 54/29 in all dimensions, with an own exact certificate for the quartic inequality and own proofs of the interpolation and duality steps, equality cases included.
+
+## Coordinator's verdict (16:20 PT)
+**VERIFIED** (level 2). N205 is recorded as solved: the question of the source, whether s_{p'} is the sharp constant, has the answer no for every p in (1,2). For 4/3 ≤ p < 2 this is Theorem A. For 1 < p < 4/3 it follows from the bound κ_p^p ≥ (2/π)^(4−3p), which has both checks in the target `cube-poincare-even-exponents`, and from s_4 < 0.743, s_6 < 0.617 and the monotonicity of s_q; the coordinator checked this short deduction by hand and numerically.
+The value of the constant for 1 < p < 4/3 stays open. N207 is recorded as partial (c_p = T_p = 1 on [4/3, 2]). The report was corrected with `code_audit_A/constructor_A_fixes.diff`. Credits added on the sheet of N207: Ben Efraim–Lust-Piquard 2008, Theorem 5.1, and Hytönen–Naor 2013 (found by the two paper audits).
