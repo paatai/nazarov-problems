@@ -88,7 +88,7 @@ For $J=(-1,2)$ we have $d\ge1$ on $I=[0,1]$. This gives the answer to the questi
 There is an absolute constant $C$ such that for every multiset $\Xi$ of $N\ge1$ real numbers $H(\Xi)$ has a basis $u_1,\dots,u_N$ that is orthonormal in $L^2(3I)$ and satisfies $\sup_{x\in I}|u_j(x)|\le C$ for $1\le j\le N$.
 \end{maincor}
 
-So the Hilbert space need not be perturbed. For an interval $I$ of arbitrary length a change of variables gives the bound $C|I|^{-1/2}$. In the setting of the arXiv version, the inner product of $L^2(3I)$ is a perturbation of the inner product of $L^2(I)$ as it was asked for. It is given by the weight $\one_{3I}$; other weights $w$ with $C^{-1}\one_I\le w\le C\one_{3I}$ are used for special sets of frequencies in \cite{P}. The choice of the perturbation matters: for some $\Xi$ there are inner products between those of $L^2(I)$ and $L^2(3I)$ such that every orthonormal basis of $H(\Xi)$ contains a function whose supremum on $I$ is at least $\frac14N^{1/4}$ (Proposition~\ref{prop:bad}). If exponential tails are allowed in place of the sharp cut-off at the end points of $3I$, then there is a very short proof (Proposition~\ref{prop:expweight}).
+So the Hilbert space need not be perturbed. For an interval $I$ of arbitrary length a change of variables gives the bound $C|I|^{-1/2}$. In the setting of the arXiv version, the inner product of $L^2(3I)$ is a perturbation of the inner product of $L^2(I)$ as it was asked for. It is given by the weight $\one_{3I}$; other weights $w$ with $C^{-1}\one_I\le w\le C\one_{3I}$ are used for special sets of frequencies in \cite{P}. The choice of the perturbation matters: for some $\Xi$ there are inner products between those of $L^2(I)$ and $L^2(3I)$ such that every orthonormal basis of $H(\Xi)$ contains a function whose supremum on $I$ is at least $\frac15N^{1/4}$ (Proposition~\ref{prop:bad}). If exponential tails are allowed in place of the sharp cut-off at the end points of $3I$, then there is a very short proof (Proposition~\ref{prop:expweight}).
 
 The basis can be computed from the frequencies. Let $D=-i\,d/dx$, let $D^*$ be the adjoint of $D$ in the space $H(Z)$ with the inner product of $L^2(J)$, and let $Q$ be the non-negative operator on $H(Z)$ with $\ip{Qf}f=|f(a)|^2+|f(b)|^2$. For $0\le s\le1$ we consider an orthonormal basis $v_1,\dots,v_N$ of $H(Z)$ that consists of eigenvectors of the self-adjoint operator $\frac12(D+D^*)+sQ$. We show that for some $s$, and in fact for at least half of all $s\in[0,1]$, the average of $\sup_Jd\,|v_j|^2$ over $j$ is bounded by an absolute constant. Then an explicit orthogonal matrix, a direct sum of Haar matrices, transforms this basis into the basis of Theorem~\ref{thm:main}.
 
@@ -149,7 +149,7 @@ It shows that $k_a$ and $k_b$ are not large inside $J$, although they can be ver
 \emph{Theorem~\ref{thm:flat}.} We choose the basis vectors one after the other. In a $k$-dimensional subspace $G$ of $\cH$ we multiply the Gaussian measure by smooth cut-off functions that force the inner products with all vectors $a_y$ to be small. The logarithmic derivative of the density is still bounded in the mean square, and by the Cram\'er--Rao inequality the variance of the new measure is bounded from below in every direction. So the vectors can be chosen in such a way that $\max_y|P_Ga_y|$, where $P_G$ is the orthogonal projection to $G$, decreases by a fixed factor whenever the dimension of the remaining space $G$ is halved. This makes the sum of $\max_y|\ip{v_j}{a_y}|^2$ over the basis bounded by $C(1+\log B)$, and Haar matrices finish the proof.
 
 \subsection{Earlier work}\label{ss:earlier}
-We found no paper that answers the question of \cite{NOT} or takes it up again, except \cite{P}. There explicit weights $w$ with $C^{-1}\one_I\le w\le C\one_{3I}$ and explicit bases, orthonormal in $L^2(w)$ and bounded on $I$, are given for arithmetic progressions, for well separated frequencies, for polynomial clusters that are far from each other, and for two polynomial clusters, one of which has bounded size. For the well separated case see also Demeter \cite{De}. For one frequency with multiplicity $N$ one can take the normalized Legendre polynomials on $J$; they are bounded by $C|J|^{-1/4}d(x)^{-1/4}$ \cite[Theorem~7.3.3]{Sz}. Theorem~\ref{thm:main} implies the inequality $|f(x)|^2\le CN\,d(x)^{-1}\int_J|f|^2$ for $f\in H(Z)$ and $x\in J$. This inequality is known, with $C=1$ \cite{BE}, and its order is best possible \cite[Theorem~7.1]{Er}. If $J$ is replaced by a half-line and all frequencies have positive imaginary parts, then $H(Z)$ corresponds to a model space under the Fourier transform, and the eigenvectors of the operators that we use correspond to the orthonormal bases of Clark \cite{Cl}.
+We found no paper that answers the question of \cite{NOT} or takes it up again, except \cite{P}. There explicit weights $w$ with $C^{-1}\one_I\le w\le C\one_{3I}$ and explicit bases, orthonormal in $L^2(w)$ and bounded on $I$, are given for arithmetic progressions, for well separated frequencies, for polynomial clusters that are far from each other, and for two polynomial clusters, one of which has bounded size. For the well separated case see also Demeter \cite{De}. For one real frequency $\xi$ with multiplicity $N$ one can take the products of $e^{i\xi x}$ and the normalized Legendre polynomials on $J$; they are bounded by $C|J|^{-1/4}d(x)^{-1/4}$ \cite[Theorem~7.3.3]{Sz}. Theorem~\ref{thm:main} implies the inequality $|f(x)|^2\le CN\,d(x)^{-1}\int_J|f|^2$ for $f\in H(Z)$ and $x\in J$. This inequality is known, with $C=1$ \cite[formula~(3)]{BE}, and its order is best possible \cite[Theorem~7.1 of the arXiv version]{Er}. If $J$ is replaced by a half-line and all frequencies have positive imaginary parts, then $H(Z)$ corresponds to a model space under the Fourier transform, and the eigenvectors of the operators that we use correspond to the orthonormal bases of Clark \cite{Cl}.
 
 The identity for the reproducing kernel in Lemma~\ref{lem:identity} follows from a formula for the derivative of the kernel on the diagonal; formulas of this kind are known for resolvent kernels of truncated convolution operators, see the Krein--Sobolev identity in \cite[Section~2]{AGKLS}. The average over the parameter in Section~\ref{ss:family} is a finite-dimensional case of a formula of Birman and Solomyak \cite{BS}, which is known as spectral averaging and is a standard tool in the theory of Schr\"odinger operators; see Simon \cite{Si}. Maximal functions of Fourier integrals were used by Christ and Kiselev \cite{CK} for estimates of the eigenfunctions of Schr\"odinger operators for almost all energies.
 
@@ -157,12 +157,12 @@ Two-sided $L^2$ inequalities on intervals for exponential sums with groups of cl
 
 Theorem~\ref{thm:flat} is related to a problem of Olevskii \cite[p.~58]{Ol}, which in the form of \cite[Remark~3.7]{Pi} asks whether every positive semidefinite matrix $G\le\mathrm{Id}$ is the Gram matrix of functions on $(0,1)$ that are bounded by an absolute constant. The problem was repeated as open by Kashin and Szarek \cite{KS1,KS2} and by Kashin \cite{Ka}. An unrefereed preprint by Liehr, Taylor and Yu \cite{LTY} solves it, with the constant $1$, by means of a theorem of Ball and Prodromou \cite{BP}. Theorem~\ref{thm:flat} contains a finite form of this statement with some absolute constant (Remark~\ref{rem:olevskii}): if $G$ has rank $N$, then the functions can be taken constant on $N$ intervals of equal length. We do not see how to derive Theorem~\ref{thm:flat} from \cite{BP} or \cite{LTY}. For one vector in place of a basis, (a) follows from \cite{BP} with the constant $1$: every $N$-dimensional subspace of $\R^n$ contains a unit vector with coordinates of modulus at most $N^{-1/2}$. For $N$ vectors of norm at most $1$ in $\R^N$ without the hypothesis \eqref{eq:bessel}, the best general bound in (b) is of the order $(\log(N+1)/N)^{1/2}$; see \cite{KS2}. Orthonormal bases of subspaces of $\R^n$ with small coordinates were also asked for in \cite{MOv}.
 
-Uniformly bounded orthonormal bases have been studied in particular for spaces of polynomials on spheres. Rudin asked whether the homogeneous holomorphic polynomials of degree $k$ in $d$ variables have orthonormal bases, in $L^2$ of the unit sphere of $\C^d$, that are bounded uniformly in $k$. Bourgain constructed such bases for $d=2$ \cite{Bo1} and for $d=3$ \cite{Bo2}; two recent unrefereed preprints construct them for all $d$ \cite{GFR,WZZ}. For the holomorphic sections of the $k$-th power of a positive line bundle over a compact K\"ahler manifold, Shiffman \cite{Sh} found orthonormal systems that are bounded uniformly in $k$ and whose number of elements is at least $\beta$ times the dimension, with a fixed $\beta>0$, and he conjectured that there are such bases. Marzo and Ortega-Cerd\`a \cite{MOC} obtained every $\beta<1$, for these spaces and for the polynomials of degree at most $k$ on a real sphere; for the latter an unrefereed preprint of Dai and Ran \cite{DR} contains full bases. All these constructions use the structure of the spaces. Theorem~\ref{thm:flat} uses only a Bessel inequality for the functionals that have to be bounded on the basis, but it gives only the existence of the basis. In Section~\ref{ss:spaces} we apply it to holomorphic sections and confirm the conjecture of Shiffman. Sah, Sawhney and Zhao \cite{SSZ} showed that for eigenspaces of Cayley graphs with $n$ vertices a loss of almost $(\log n)^{1/2}$ can be necessary. For infinite-dimensional subspaces of $L^2(\mu)$, $\mu$ a probability measure, Ovsepian and Pe\l czy\'nski \cite{OP} characterized the existence of a uniformly bounded orthonormal basis. The use of Haar matrices in Section~\ref{ss:absorption} is due to Olevskii; see also \cite{OP}.
+Uniformly bounded orthonormal bases have been studied in particular for spaces of polynomials on spheres. Rudin asked whether the homogeneous holomorphic polynomials of degree $k$ in $d$ variables have orthonormal bases, in $L^2$ of the unit sphere of $\C^d$, that are bounded uniformly in $k$. Bourgain constructed such bases for $d=2$ \cite{Bo1} and for $d=3$ \cite{Bo2}; two recent unrefereed preprints construct them for all $d$ \cite{GFR,WZZ}. For the holomorphic sections of the $k$-th power of a positive line bundle over a compact K\"ahler manifold, Shiffman \cite{Sh} found orthonormal systems that are bounded uniformly in $k$ and whose number of elements is at least $\beta$ times the dimension, with a fixed $\beta>0$, and he conjectured that there are such bases. Marzo and Ortega-Cerd\`a \cite{MOC} obtained every $\beta<1$, for these spaces and for the polynomials of degree at most $k$ on a real sphere; for the latter an unrefereed preprint of Dai and Ran \cite{DR} contains full bases. For the spherical harmonics of a fixed degree on spheres of dimension at least three, full bases are contained in an unrefereed preprint of He, Wang, Zhang and Zhu \cite{HWZZ}; see also \cite{DR} for odd dimensions. All these constructions use the structure of the spaces. Theorem~\ref{thm:flat} uses only a Bessel inequality for the functionals that have to be bounded on the basis, but it gives only the existence of the basis. In Section~\ref{ss:spaces} we apply it to holomorphic sections, where it confirms the conjecture of Shiffman, and to sums of eigenfunctions of the Laplace operator on compact Riemannian manifolds. Sah, Sawhney and Zhao \cite{SSZ} showed that for eigenspaces of Cayley graphs with $n$ vertices a loss of almost $(\log n)^{1/2}$ can be necessary. For infinite-dimensional subspaces of $L^2(\mu)$, $\mu$ a probability measure, Ovsepian and Pe\l czy\'nski \cite{OP} characterized the existence of a uniformly bounded orthonormal basis. The use of Haar matrices in Section~\ref{ss:absorption} is due to Olevskii; see also \cite{OP}.
 
-As far as we know, Theorems~\ref{thm:main}, \ref{thm:cut} and~\ref{thm:flat}, Corollaries~\ref{cor:answer} and~\ref{cor:local}, Propositions~\ref{prop:expweight}, \ref{prop:bad} and~\ref{prop:sections}, and the use of the contact set of an obstacle problem for cutting a frequency set are new.
+As far as we know, Theorems~\ref{thm:main}, \ref{thm:cut} and~\ref{thm:flat}, Corollaries~\ref{cor:answer} and~\ref{cor:local}, Propositions~\ref{prop:expweight}, \ref{prop:bad}, \ref{prop:sections} and~\ref{prop:laplace}, and the use of the contact set of an obstacle problem for cutting a frequency set are new.
 
 \subsection{Questions}\label{ss:open}
-The power $-\frac12$ in Theorem~\ref{thm:main} is best possible for complex frequencies (Remark~\ref{rem:ends}). For real frequencies we do not know the best power. The Legendre polynomials suggest $-\frac14$, but also for the pointwise inequality mentioned in Section~\ref{ss:earlier} there is a gap between the known bounds \cite[Theorem~7.2]{Er}. We do not know a proof of Theorem~\ref{thm:main} or of Corollary~\ref{cor:answer} without the Carleson--Hunt theorem, and we do not know whether the average over the parameter and the Haar matrices are necessary. \emph{Is there an absolute constant $C$ such that $|v(x)|\le Cd(x)^{-1/2}$ on $J$ for all $Z$ and $J$ and for all normalized eigenvectors $v$ of the operator $\frac12(D+D^*)$ on $H(Z)\subset L^2(J)$?}
+The power $-\frac12$ in Theorem~\ref{thm:main} is best possible for complex frequencies (Remark~\ref{rem:ends}). For real frequencies we do not know the best power. The Legendre polynomials suggest $-\frac14$, but also for the pointwise inequality mentioned in Section~\ref{ss:earlier} there is a gap between the known bounds \cite[Theorem~7.2 of the arXiv version]{Er}. We do not know a proof of Theorem~\ref{thm:main} or of Corollary~\ref{cor:answer} without the Carleson--Hunt theorem. An orthonormal basis that consists of eigenvectors of $\frac12(D+D^*)$ does not always have the property in Theorem~\ref{thm:main}, even if the frequencies are real and separated (Proposition~\ref{prop:single}). We do not know whether the average over the parameter is necessary. \emph{Is there an absolute constant $C$ such that $\sum_{j=1}^N\sup_Jd\,|v_j|^2\le CN$ for all $Z$ and $J$ and for every orthonormal basis $v_1,\dots,v_N$ of $H(Z)\subset L^2(J)$ that consists of eigenvectors of the operator $\frac12(D+D^*)$?}
 
 \section{Proof of Theorem~\ref{thm:main}}\label{s:main}
 
@@ -249,7 +249,7 @@ N=\int_JK(x,x)\,dx=\frac\ell2\bigl(\|k_a\|^2+\|k_b\|^2\bigr)-\int_J(x-c)\bigl(|k
 Since $\frac\ell2+(x-c)=x-a$ and $\frac\ell2-(x-c)=b-x$, this is the assertion.
 \end{proof}
 
-The norms $\|k_a\|$ and $\|k_b\|$ can be large: if $Z$ is a point with multiplicity $N$, then $\|k_a\|^2=N^2/\ell$. The lemma shows that the part of $\|k_a\|^2$ that comes from the points at distance at least $\delta$ from $a$ is at most $N/\delta$.
+The norms $\|k_a\|$ and $\|k_b\|$ can be large: if $Z$ is a real point with multiplicity $N$, then $\|k_a\|^2=N^2/\ell$. The lemma shows that the part of $\|k_a\|^2$ that comes from the points at distance at least $\delta$ from $a$ is at most $N/\delta$.
 
 \subsection{A family of self-adjoint operators}\label{ss:family}
 The operator $D=-i\frac d{dx}$ maps $H$ to $H$. For $p\in\{a,b\}$ let $Q_pf=f(p)k_p$, $f\in H$. By \eqref{eq:kernel}, $\ip{Q_pf}g=f(p)\overline{g(p)}$. So $Q_p$ is self-adjoint and non-negative, and its rank is at most $1$. For $f,g\in H$
@@ -358,26 +358,68 @@ So $D^*=D+2i\kappa T$, and $A=\frac12(D+D^*)=D+i\kappa T$ is self-adjoint. Let $
 Since $w(x)\le e^2w(t)$ for $t\in L$, it follows that $w(x)|v(x)|^2\le2e^2\kappa(\|v\|^2+\|Tv\|^2)\le4e^2\kappa$.
 \end{proof}
 
-For $\kappa=1$ these functions are bounded by $2e^2$ on $I$. But this inner product is not bounded by a multiple of the inner product of $L^2(3I)$, because of the tails of the weight.
+For $\kappa=1$ these functions are bounded by $2e^2$ on $I$. But this inner product is not bounded by an absolute multiple of the inner product of $L^2(3I)$, because of the tails of the weight.
 
 On the other hand, the property in Corollary~\ref{cor:answer} does not hold for all inner products that lie between those of $L^2(I)$ and $L^2(3I)$.
 
 \begin{proposition}\label{prop:bad}
-Let $N=2^\mu$ with an integer $\mu\ge1$. There are a set $\Xi$ of $N$ real numbers and an inner product $\ip\cdot\cdot_*$ on $H(\Xi)$ with $\frac12\int_I|v|^2dx\le\ip vv_*\le\int_{3I}|v|^2dx$ for $v\in H(\Xi)$, such that every orthonormal basis of $H(\Xi)$ for $\ip\cdot\cdot_*$ contains a function $u$ with $\sup_I|u|\ge\frac14N^{1/4}$.
+Let $N=2^\mu$ with an integer $\mu\ge1$. There are a set $\Xi$ of $N$ real numbers and an inner product $\ip\cdot\cdot_*$ on $H(\Xi)$ with $\int_I|v|^2dx\le\ip vv_*\le\int_{3I}|v|^2dx$ for $v\in H(\Xi)$, such that every orthonormal basis of $H(\Xi)$ for $\ip\cdot\cdot_*$ contains a function $u$ with $\sup_I|u|\ge\frac15N^{1/4}$.
 \end{proposition}
 
 \begin{proof}
 Let $\xi_k=M^k$ for $1\le k\le N$ and $v=\sum_kc_ke^{i\xi_kx}$. If $M$ is large, depending on $N$, then for all coefficients
 \[
-\frac12\int_I|v|^2\,dx\le\sum_k|c_k|^2\le\frac12\int_{3I}|v|^2\,dx,\qquad\sup_I|v|\ge\frac1{\sqrt2}\sum_k|c_k| .
+\int_I|v|^2\,dx\le\frac54\sum_k|c_k|^2\le\frac12\int_{3I}|v|^2\,dx,\qquad\sup_I|v|\ge\frac1{\sqrt2}\sum_k|c_k| .
 \]
 The first two inequalities hold, because the Gram matrices of the exponentials in $L^2(I)$ and $L^2(3I)$ tend to $\mathrm{Id}$ and $3\,\mathrm{Id}$ as $M\to\infty$. For the third one we choose intervals $I\supset L_1\supset\dots\supset L_N$ with $|L_k|=\pi/(2\xi_k)$ and $\re(c_ke^{i\xi_kx})\ge|c_k|/\sqrt2$ on $L_k$; this is possible if $|I|\ge4\pi/\xi_1$ and $|L_{k-1}|\ge4\pi/\xi_k$.
 
-Let $S=N^{-1/2}(h_{kl})$, where $(h_{kl})$ is a symmetric matrix of order $N$ with entries $\pm1$ and $(h_{kl})^2=N\,\mathrm{Id}$ (a Sylvester matrix). Then $S^2=\mathrm{Id}$, and $P=\frac12(\mathrm{Id}+S)$ is an orthogonal projection. For functions $v$, $v'$ with the coefficient vectors $c$, $c'$ let $\ip v{v'}_*=\ip{(\mathrm{Id}+P)c}{c'}$. Then $\sum_k|c_k|^2\le\ip vv_*\le2\sum_k|c_k|^2$, so $\ip\cdot\cdot_*$ lies between the two norms. Let $(u_j)$ be an orthonormal basis for $\ip\cdot\cdot_*$, and let $U$ be the matrix whose $j$-th column is the coefficient vector of $u_j$. From $U^*(\mathrm{Id}+P)U=\mathrm{Id}$ we get $UU^*=(\mathrm{Id}+P)^{-1}=\mathrm{Id}-\frac12P=\frac34\mathrm{Id}-\frac14S$. The entries of this matrix outside the diagonal have modulus $\frac14N^{-1/2}$. Hence
+Let $S=N^{-1/2}(h_{kl})$, where $(h_{kl})$ is a symmetric matrix of order $N$ with entries $\pm1$ and $(h_{kl})^2=N\,\mathrm{Id}$ (a Sylvester matrix). Then $S^2=\mathrm{Id}$, and $P=\frac12(\mathrm{Id}+S)$ is an orthogonal projection. For functions $v$, $v'$ with the coefficient vectors $c$, $c'$ let $\ip v{v'}_*=\frac54\ip{(\mathrm{Id}+P)c}{c'}$. Then $\frac54\sum_k|c_k|^2\le\ip vv_*\le\frac52\sum_k|c_k|^2$, so $\ip\cdot\cdot_*$ lies between the two inner products. Let $(u_j)$ be an orthonormal basis for $\ip\cdot\cdot_*$, and let $U$ be the matrix whose $j$-th column is the coefficient vector of $u_j$. From $\frac54U^*(\mathrm{Id}+P)U=\mathrm{Id}$ we get $UU^*=\frac45(\mathrm{Id}+P)^{-1}=\frac45(\mathrm{Id}-\frac12P)=\frac35\mathrm{Id}-\frac15S$. The entries of this matrix outside the diagonal have modulus $\frac15N^{-1/2}$. Hence
 \[
-\frac{N(N-1)}{4N^{1/2}}\le\sum_{k,l}|(UU^*)_{kl}|\le\sum_j\Bigl(\sum_k|U_{kj}|\Bigr)^2\le2\sum_j\sup_I|u_j|^2 .
+\frac{N(N-1)}{5N^{1/2}}\le\sum_{k,l}|(UU^*)_{kl}|\le\sum_j\Bigl(\sum_k|U_{kj}|\Bigr)^2\le2\sum_j\sup_I|u_j|^2 .
 \]
-So $\sup_I|u_j|^2\ge(N-1)/(8N^{1/2})\ge N^{1/2}/16$ for some $j$.
+So $\sup_I|u_j|^2\ge(N-1)/(10N^{1/2})\ge N^{1/2}/20$ for some $j$.
+\end{proof}
+
+\subsection{Single eigenfunctions}\label{ss:single}
+In \eqref{eq:goods} the eigenfunctions are estimated in the mean. A single eigenfunction can be large, even if the frequencies are real and separated.
+
+\begin{proposition}\label{prop:single}
+Let $J=(-\frac12,\frac12)$. For every $K$ there are a finite set $Z\subset\R$ whose points have mutual distances of at least $\pi$, and a normalized eigenvector $v$ of the operator $\frac12(D+D^*)$ on $H(Z)\subset L^2(J)$ with $\sup_Jd\,|v|^2\ge K$.
+\end{proposition}
+
+\begin{proof}
+Let $n\ge1$, $\delta=\frac1{10}$, $r_j=(-1)^j\delta/|j|$ for $1\le|j|\le n$, and let $r_0$ be the number with $\sum_{|j|\le n}r_j=1$. Then $1\le r_0\le1+2\delta$.
+
+\emph{The frequencies.} The function $R(\zeta)=\sum_{|j|\le n}r_j(\zeta-2\pi j)^{-1}$ is odd, because $r_{-j}=r_j$. Let $y=k\pm\frac14$ with $1\le k\le n$. Since $y/(y-j)=1+j/(y-j)$,
+\[
+2\pi y\,R(2\pi y)=\sum_{|j|\le n}\frac{r_jy}{y-j}=1+\delta\sum_{j=1}^n(-1)^j\Bigl(\frac1{y-j}-\frac1{y+j}\Bigr).
+\]
+The sum of $(-1)^j/(y-j)$ over $j<y$, the same sum over $j>y$, and the sum of $(-1)^j/(y+j)$ are alternating sums of monotone sequences. So their moduli are at most $4$, $4$ and $1$, and $R(2\pi y)>0$. For $1\le k\le n$ the function $R$ has exactly one pole in the interval $(2\pi k-\frac\pi2,2\pi k+\frac\pi2)$, the simple pole $2\pi k$. It tends to $-\infty$ on one side of this pole, and it is positive at the end points of the interval. So it has a zero $\xi_k\ne2\pi k$ in this interval. The product of $R$ and $\zeta\prod_{k=1}^n(\zeta^2-4\pi^2k^2)$ is a polynomial of degree $2n$. So its zeros are $\pm\xi_1,\dots,\pm\xi_n$, and they are simple. Note that $\sin(\xi_k/2)\ne0$.
+
+\emph{The eigenvector.} For $M>n$ let $Z_M$ consist of $0$, of $\pm\xi_1,\dots,\pm\xi_n$, and of the numbers $2\pi j$ with $n<|j|\le M$. These points have mutual distances of at least $\pi$. Let $A=\frac12(D+D^*)$ on $H(Z_M)\subset L^2(J)$. Since $Z_M=-Z_M$, the reflection $x\mapsto-x$ acts on $H(Z_M)$. It anticommutes with $D$, and hence with $D^*$ and $A$. So $A$ maps the space of the even functions in $H(Z_M)$, which has dimension $M+1$, to the space of the odd ones, which has dimension $M$. Therefore there is an even function $v_M\in H(Z_M)$ with $Av_M=0$ and $\|v_M\|=1$. We write $\hat f(\zeta)=\int_Jf(x)e^{-i\zeta x}dx$. For $\xi\in Z_M$ and $f(x)=e^{i\xi x}$ an integration by parts gives
+\[
+0=2\ip{Av_M}f=\ip{Dv_M}f+\ip{v_M}{Df}=2\ip{v_M}{Df}-iv_M(\tfrac12)\bigl(e^{-i\xi/2}-e^{i\xi/2}\bigr),
+\]
+that is,
+\begin{equation}\label{eq:kernelv}
+\xi\,\hat v_M(\xi)=v_M(\tfrac12)\,\sin\tfrac\xi2\qquad(\xi\in Z_M).
+\end{equation}
+
+\emph{The limit $M\to\infty$.} Let $U$ be the space of the even functions in the span of $1,e^{\pm i\xi_1x},\dots,e^{\pm i\xi_nx}$. By \eqref{eq:kernelv}, $\hat v_M(2\pi j)=0$ for $n<|j|\le M$. So $v_M=T_Mu_M$ with $u_M\in U$, where $T_Mu(x)=u(x)-\sum_{n<|j|\le M}\hat u(2\pi j)e^{2\pi ijx}$. The Fourier series of an even smooth function on $[-\frac12,\frac12]$ converges uniformly to this function. So $T_Mu$ converges uniformly to $Tu(x)=\sum_{|j|\le n}\hat u(2\pi j)e^{2\pi ijx}$ for $u\in U$. The map $T$ is injective on $U$. Indeed, let $u(x)=\sum_\xi a_\xi e^{i\xi x}$ and $Tu=0$. Then for $0<|j|\le n$
+\[
+0=(-1)^j\hat u(2\pi j)=\sum_{\xi\ne0}\frac{2a_\xi\sin(\xi/2)}{\xi-2\pi j} .
+\]
+A sum $\sum_{\xi\ne0}b_\xi(\xi-\zeta)^{-1}$ over the $2n$ numbers $\pm\xi_k$ with $2n$ different zeros vanishes identically. So $a_\xi=0$ for $\xi\ne0$, and $a_0=\hat u(0)=0$. Since $U$ has finite dimension, it follows that the sequence $(u_M)$ is bounded, and a subsequence of $(v_M)$ converges uniformly on $J$ to a function $v(x)=\sum_{|j|\le n}c_je^{2\pi ijx}$. It is even, $\|v\|=1$, and $\xi_k\hat v(\xi_k)=v(\frac12)\sin(\xi_k/2)$ for $1\le k\le n$ by \eqref{eq:kernelv}.
+
+\emph{The function $v$.} Let $\omega=v(\frac12)=\sum_{|j|\le n}(-1)^jc_j$. Since $\hat v(\zeta)=2\sin\frac\zeta2\sum_{|j|\le n}(-1)^jc_j(\zeta-2\pi j)^{-1}$, the odd function
+\[
+\sum_{|j|\le n}\frac{(-1)^jc_j}{\zeta-2\pi j}-\frac\omega{2\zeta}
+\]
+vanishes at $\pm\xi_1,\dots,\pm\xi_n$. So it is equal to $\kappa R(\zeta)$ with a constant $\kappa$. A comparison of the residues gives $(-1)^jc_j=\kappa r_j$ for $j\ne0$ and $c_0-\frac\omega2=\kappa r_0$. The sum of these equations is $\frac\omega2=\kappa$. Hence $c_0=\kappa(1+r_0)$, and
+\[
+v(x)=\kappa\Bigl(1+r_0+2\delta\sum_{j=1}^n\frac{\cos2\pi jx}j\Bigr) .
+\]
+From $1=\|v\|^2=|\kappa|^2\bigl((1+r_0)^2+2\delta^2\sum_{j\le n}j^{-2}\bigr)\le5|\kappa|^2$ we get $|v(0)|\ge2\delta5^{-1/2}\sum_{j\le n}\frac1j\ge\frac1{12}\log n$. Since $d(0)=\frac12$ and $v_M(0)\to v(0)$ along the subsequence, the proposition follows.
 \end{proof}
 
 \section{Where a frequency set can be cut}\label{s:obstacle}
@@ -767,7 +809,7 @@ Suppose that $\dim H^0(M,L^k)\ge c_Lk^m$ for all large $k$, with a number $c_L>0
 If $M$ is a K\"ahler manifold and $(L,h)$ is positive, then the hypothesis is satisfied, by the theorems of Riemann--Roch and Kodaira. In this case Proposition~\ref{prop:sections} was conjectured by Shiffman \cite[Section~1]{Sh}. If $M$ is the projective space of dimension $d-1$ and $L$ is the hyperplane bundle with the Fubini--Study metric, then the sections of $L^k$ are the homogeneous polynomials of degree $k$ on the unit sphere of $\C^d$, and we get a new proof, without formulas for the bases, of the positive answer to the question of Rudin.
 
 \begin{proof}
-In this proof $c$ and $C$ denote positive numbers that depend only on $M$, $dV$, $L$ and $h$. We fix a Riemannian metric on $M$ and denote its distance by $d$. By compactness there is an $r\in(0,1)$ with the following property. For every $p\in M$ there are holomorphic coordinates $z=z_p$ near $p$ with $z(p)=0$ that are defined on a set that $z$ maps onto a neighbourhood of $\{|z|\le r\}$, with $c\,d(p,\cdot)\le|z|\le C\,d(p,\cdot)$, and there is a holomorphic frame $e$ of $L$ on this set such that $|e|_h^2=e^{-\varphi}$ with $|\varphi(z)|\le C|z|^2$. Indeed, one can multiply a given frame by the exponential of a polynomial of degree $1$ in $z$ and so remove the Taylor polynomial of degree $1$ of the function $\varphi$, because this polynomial is the real part of a holomorphic one.
+In this proof $c$ and $C$ denote positive numbers that depend only on $M$, $dV$, $L$ and $h$. We fix a Riemannian metric on $M$ and denote its distance by $d$. By compactness there is an $r\in(0,1)$ with the following property. For every $p\in M$ there are holomorphic coordinates $z=z_p$ near $p$ with $z(p)=0$ that are defined on a set that $z$ maps onto a neighbourhood of $\{|z|\le r\}$, with $c\,d(p,\cdot)\le|z|\le C\,d(p,\cdot)$ and with a density of $dV$ with respect to the Lebesgue measure in the coordinates $z$ that lies between $c$ and $C$, and there is a holomorphic frame $e$ of $L$ on this set such that $|e|_h^2=e^{-\varphi}$ with $|\varphi(z)|\le C|z|^2$. Indeed, one can multiply a given frame by the exponential of a polynomial of degree $1$ in $z$ and so remove the Taylor polynomial of degree $1$ of the function $\varphi$, because this polynomial is the real part of a holomorphic one.
 
 Let $s\in H^0(M,L^k)$, $S=\max_M|s|_{h^k}$, $p\in M$, and $s=f\,e^{\otimes k}$ near $p$. Then $|s|_{h^k}=|f|e^{-k\varphi/2}$, so $|f|\le CS$ for $|z|\le rk^{-1/2}$, and $|s(p)|_{h^k}=|f(0)|$. Let $0<\delta\le r/2$. The mean value property of $f^2$ and Cauchy's estimates for the derivatives of $f$ give
 \begin{equation}\label{eq:sections}
@@ -775,6 +817,16 @@ Let $s\in H^0(M,L^k)$, $S=\max_M|s|_{h^k}$, $p\in M$, and $s=f\,e^{\otimes k}$ n
 \end{equation}
 for the second inequality we use $|f(z)-f(0)|\le C\delta S$ and $|e^{-k\varphi(z)/2}-1|\le C\delta^2$ for $|z|\le\delta k^{-1/2}$. We fix $\delta$ such that the last bound in \eqref{eq:sections} is at most $S/2$. Then we choose $\eta>0$, depending on $\delta$ and on the comparison of $|z_p|$ with $d(p,\cdot)$ only, such that $d(p,q)<\eta k^{-1/2}$ implies $|z_p(q)|<\delta k^{-1/2}$. Let $Y$ be a maximal subset of $M$ whose points have mutual distances of at least $\eta k^{-1/2}$. For every $q\in M$ there is a $y\in Y$ with $d(y,q)<\eta k^{-1/2}$. So $S\le\max_{y\in Y}|s(y)|_{h^k}+S/2$, that is, $S\le2\max_Y|s|_{h^k}$. The balls of radius $\frac12\eta k^{-1/2}$ about the points $y\in Y$ are pairwise disjoint and contain the sets $\{|z_y|<\delta'k^{-1/2}\}$ with some $\delta'\in(0,\delta]$ that does not depend on $k$ and $y$. By the first inequality in \eqref{eq:sections} for $\delta'$, $\sum_{y\in Y}|s(y)|_{h^k}^2\le Ck^m\int_M|s|_{h^k}^2dV$. For $k\ge k_0$ we have $k^m\le c_L^{-1}\dim H^0(M,L^k)$. We choose a unit vector in every fibre of $L^k$; then the sections become functions on $M$, and Proposition~\ref{prop:spaces} gives the assertion for $k\ge k_0$. For the finitely many remaining $k$ we take any orthonormal basis and increase $C_L$.
 \end{proof}
+
+\begin{proposition}\label{prop:laplace}
+Let $M$ be a connected compact Riemannian manifold without boundary, of dimension at least $2$. For $\Lambda\ge1$ let $E_\Lambda\subset L^2(M)$ be the real span of the real eigenfunctions of the Laplace operator $-\Delta$ with eigenvalues at most $\Lambda^2$. There is a number $C_M$ such that for every $\Lambda\ge1$ every linear subspace $V\ne\{0\}$ of $E_\Lambda$ has an orthonormal basis $(f_j)$ with $\max_M|f_j|\le C_M(\dim E_\Lambda/\dim V)^{1/2}$ for all $j$.
+\end{proposition}
+
+\begin{proof}
+By Bernstein's inequality there is a number $C'\ge1$ that depends only on $M$, such that $\max_M|\nabla f|\le C'\Lambda\max_M|f|$ for $f\in E_\Lambda$; see \cite[Theorem~2.2]{FM} and \cite[formula~(4) of the arXiv version]{OCP}. Let $\eta=1/(2C')$, and let $Y$ be a maximal subset of $M$ whose points have mutual distances of at least $\eta/\Lambda$. Every point of $M$ has a distance less than $\eta/\Lambda$ from a point of $Y$. So $\max_M|f|\le2\max_Y|f|$ for $f\in E_\Lambda$. By the inequality of Plancherel and P\'olya for separated sets \cite[Theorem~3 of the arXiv version]{OCP} there is a number $C''\ge1$ that depends only on $M$, such that $\sum_{y\in Y}|f(y)|^2\le C''\dim E_\Lambda\int_Mf^2$ for $f\in E_\Lambda$. So Proposition~\ref{prop:spaces} can be applied to $V$, with $A_1=C''\dim E_\Lambda/\dim V$ and $A_2=2$.
+\end{proof}
+
+For $V=E_\Lambda$ the bound does not depend on $\Lambda$. For compact two-point homogeneous manifolds, in particular for spheres, Marzo and Ortega-Cerd\`a \cite{MOC} found for every $\eps>0$ orthonormal systems in $E_\Lambda$ that have a bound independent of $\Lambda$ and at least $(1-\eps)\dim E_\Lambda$ elements, and for spheres full bases are contained in \cite{DR}. For one function in place of a basis there are earlier results. On the torus $(\R/2\pi\Z)^m$ every subspace of $E_\Lambda$ of dimension at least $\eps\dim E_\Lambda$ contains a normalized function with a bound that depends only on $\eps$ and $m$; this follows from \cite[Theorem~2.3 of the arXiv version]{DTU}. For homogeneous manifolds this is shown in an unrefereed preprint of Kushpel \cite{Kus} with an additional logarithmic factor. By Weyl's law $\dim E_{2\Lambda}\le C\dim(E_{2\Lambda}\ominus E_\Lambda)$ for large $\Lambda$. So $L^2(M)$ has an orthonormal basis of real functions with a uniform bound, each of which belongs to one of the spaces $E_1$ and $E_{2^{i+1}}\ominus E_{2^i}$, $i\ge0$.
 
 \subsection*{Acknowledgments}
 The proofs in this paper were generated using Grok Bot using Grok Build.
@@ -823,14 +875,20 @@ M.~Christ and A.~Kiselev, \emph{Absolutely continuous spectrum for one-dimension
 \bibitem{Cl}
 D.~N.~Clark, \emph{One dimensional perturbations of restricted shifts}, J. Anal. Math. \textbf{25} (1972), 169--191.
 
-\bibitem{De}
-C.~Demeter, \emph{On some maximal multipliers in $L^p$}, Rev. Mat. Iberoam. \textbf{26} (2010), no.~3, 947--964.
-
 \bibitem{DR}
 F.~Dai and J.~Ran, \emph{Uniformly bounded real orthonormal bases of spherical harmonics and spherical polynomials}, unrefereed preprint, arXiv:2612.12442 (2026).
 
+\bibitem{De}
+C.~Demeter, \emph{On some maximal multipliers in $L^p$}, Rev. Mat. Iberoam. \textbf{26} (2010), no.~3, 947--964.
+
+\bibitem{DTU}
+D.~D\~ung, V.~Temlyakov and T.~Ullrich, \emph{Hyperbolic Cross Approximation}, Advanced Courses in Mathematics, CRM Barcelona, Birkh\"auser/Springer, Cham, 2018; arXiv:1601.03978.
+
 \bibitem{Er}
 T.~Erd\'elyi, \emph{Inequalities for exponential sums}, Sb. Math. \textbf{208} (2017), no.~3, 433--464; arXiv:1602.02315.
+
+\bibitem{FM}
+F.~Filbir and H.~N.~Mhaskar, \emph{A quadrature formula for diffusion polynomials corresponding to a generalized heat kernel}, J. Fourier Anal. Appl. \textbf{16} (2010), no.~5, 629--657.
 
 \bibitem{Ga}
 R.~J.~Gardner, \emph{The Brunn--Minkowski inequality}, Bull. Amer. Math. Soc. (N.S.) \textbf{39} (2002), no.~3, 355--405.
@@ -843,6 +901,9 @@ F.~Gon\c calves, J.~P.~Ferreira and M.~Radziwi\l\l, \emph{Uniformly bounded orth
 
 \bibitem{Gr}
 L.~Grafakos, \emph{Classical Fourier Analysis}, third edition, Graduate Texts in Mathematics \textbf{249}, Springer, New York, 2014.
+
+\bibitem{HWZZ}
+M.~He, P.~Wang, F.~Zhang and Z.~Zhu, \emph{Uniformly bounded real spherical harmonic bases in dimensions three and higher}, unrefereed preprint, arXiv:2611.41316 (2026).
 
 \bibitem{Hu}
 R.~A.~Hunt, \emph{On the convergence of Fourier series}, in: Orthogonal Expansions and their Continuous Analogues (Proc. Conf., Edwardsville, Ill., 1967), Southern Illinois Univ. Press, Carbondale, Ill., 1968, pp.~235--255.
@@ -862,6 +923,9 @@ T.~Kato, \emph{Perturbation Theory for Linear Operators}, reprint of the 1980 ed
 \bibitem{Ko}
 P.~Koosis, \emph{La plus petite majorante surharmonique et son rapport avec l'existence des fonctions enti\`eres de type exponentiel jouant le r\^ole de multiplicateurs}, Ann. Inst. Fourier (Grenoble) \textbf{33} (1983), no.~1, 67--107.
 
+\bibitem{Kus}
+A.~Kushpel, \emph{Polynomials with small norm on compact Riemannian homogeneous manifolds}, preprint, arXiv:1505.02182.
+
 \bibitem{LTY}
 L.~Liehr, M.~A.~Taylor and P.~Yu, \emph{Grothendieck's theorem for Bessel sequences}, unrefereed preprint, arXiv:2608.12280 (2026).
 
@@ -879,6 +943,9 @@ F.~Nazarov, R.~Oberlin and C.~Thiele, \emph{A Calder\'on Zygmund decomposition f
 
 \bibitem{Ol}
 A.~M.~Olevski\u\i, \emph{Fourier Series with Respect to General Orthogonal Systems}, Ergebnisse der Mathematik und ihrer Grenzgebiete \textbf{86}, Springer, New York--Heidelberg, 1975.
+
+\bibitem{OCP}
+J.~Ortega-Cerd\`a and B.~Pridhnani, \emph{Beurling--Landau's density on compact manifolds}, J. Funct. Anal. \textbf{263} (2012), no.~7, 2102--2140; arXiv:1105.2501.
 
 \bibitem{OP}
 R.~I.~Ovsepian and A.~Pe\l czy\'nski, \emph{On the existence of a fundamental total and bounded biorthogonal sequence in every separable Banach space, and related constructions of uniformly bounded orthonormal systems in $L^2$}, Studia Math. \textbf{54} (1975), no.~2, 149--159.

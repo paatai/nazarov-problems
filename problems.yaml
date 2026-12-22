@@ -2565,6 +2565,7 @@ problems:
   - overcrowding
   - Fock space
   recorded: '2026-12-22 03:52 PT'
+  recorded_commit: '55609529'
 - id: N079
   slug: range-of-gaussian-taylor-series-in-the-critical
   title: Range of Gaussian Taylor series in the critical regime (Question 1.4)

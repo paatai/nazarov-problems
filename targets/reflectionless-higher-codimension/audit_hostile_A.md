@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A: `reflectionless-higher-codimension` (N051, N052(b), 2 <= n <= d-1)
 
-Audited file: `constructor_A.md`, md5 155356b7b1629b2feb2654d17df8f5ab. Work: 22 December 2026, 03:23–03:52 PT. FINAL VERSION (two complete readings).
+Audited file: `constructor_A.md`, md5 155356b7b1629b2feb2654d17df8f5ab. Work: 22 December 2026, 03:23–03:53 PT. FINAL VERSION (two complete readings).
 Of the `blind_*` files of the target I opened only `blind_statements_A.md` (allowed). Notation as in the audited file: Σ = supp μ, S = singular set, u = potential, 𝓡 = 𝓡(d,n,c_0,C_0).
 [A], [A2] = `targets/constant-potential-flat/constructor_A.md`, `constructor_A2.md`; [P] = `paper/flat-reflectionless-measures/main.tex`; [RSF] = `targets/riesz-square-function/constructor_A.md`.
 
@@ -14,7 +14,7 @@ Of the `blind_*` files of the target I opened only `blind_statements_A.md` (allo
 | Theorem 2 and Corollary 5.3 (quasi-minimality modulo 2) | all | **VALID** |
 | Theorem 3 (criterion with two subharmonic functions) | all | **VALID** |
 | Theorem 4 (codimension two) | d = n+2 | **VALID**; the half-space part of (ii) follows from verified results of the project (F4) |
-| Theorem 5 (affine minorant; constant potential; cones; pinching) | good pairs | **VALID**; contained in the verified Theorems B and D(a),(b) of [A2] (F1) |
+| Theorem 5 (affine minorant; constant potential; cones; pinching) | good pairs | **VALID**; contained in Theorems B and D(a),(b) of [A2], which were audited before (F1) |
 | Theorem 6 (boundary modulo 2 of locally finite mass) | good pairs | **VALID WITH FIXES** (F2: a definition is missing; the proof does not change). It does cover Lipschitz graphs, bi-Lipschitz images of R^n, properly embedded Lipschitz submanifolds, and H^{n-1}(S∩B) < infty |
 | Theorem 7 (connectedness, descent) | good pairs | **VALID** |
 | Lemmas 3.3-3.5, 4.3, 7.2-7.6, 8.1, 8.2, 9.2-9.5, 9.9, Propositions 8.3, 9.1 | | **VALID** |
@@ -32,7 +32,7 @@ No proof has a gap. The case 2 <= n <= d-2 of N051 and N052(b) stays **open**; s
 | Positivity Q_x >= 0 and the square function bound for good pairs | [RSF], Theorem 2', (5.4), (5.5) | verified (audit, blind reconstruction, third reading) | yes: ν = fμ is finite, has growth n, and its support has positive distance from x |
 | Rigidity (7.3) | [RSF], Lemma 6.1 | verified | yes; for one centre x step 1 of the proof there needs only ν >= 0 |
 
-*No circular use.* [A] and [P] use neither [RSF] nor this target. [RSF] does not mention reflectionless measures. This target is cited by none of them.
+*No circular use.* [A] and [P] use neither [RSF] nor this target. [RSF] does not use any classification of reflectionless measures. This target is cited by none of them.
 
 ## 2. Potential, regular points, Theorem 1
 

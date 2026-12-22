@@ -133,7 +133,7 @@ def ends(B, x, tau, sgn, dd, it=9):
         r = B.point(y, sgn, k, dd); p, X, q = r; xx = x if not dd else DD(x); 
         return xx * (1.0 - y * y) * p * p - (1.0 - xx) * (tau - X) * (tau - X), hi(p), hi(X), hi(q)
     for _ in range(it):
-        N, p, X, q = N_(y, False); dN = -2 * x * sgn * y * p * q + 2 * (1 - x) * (tau - X) * q; y = np.minimum(y - N / (dN * sgn), 1.0)
+        N, p, X, q = N_(y, False); dN = -2 * x * sgn * y * p * q + 2 * (1 - x) * (tau - X) * q; y = np.clip(y - N / (dN * sgn), 0.1, 1.0)
     if not dd: return y
     y = DD(y)
     for _ in range(2):
@@ -161,20 +161,25 @@ def grid(B, x, tau, sgn, dd):
     m, h = ex((a + b) * 0.5), ex((b - a) * 0.5); t = m + h * gx; y = (DD(ye.h[:, None, None], ye.l[:, None, None]) if dd else ye[:, None, None]) - t * t
     p, X, q = B.pXq(y, sgn, inner, dd); xx = DD(x[:, None, None]) if dd else x[:, None, None]; ta = tau[:, None, None]
     NN = xx * (1.0 - y * y) * p * p - (1.0 - xx) * (ta - X) * (ta - X); return ye, y, t * h * gw * 2.0, t, NN, p, X, q
-def section(B, x, dd=True, need=False):
-    """tau_H(x) (double precision) and S_H(x,tau_H(x))"""
-    x = np.asarray(x, float); tau = np.zeros_like(x)
-    for it in range(7):
-        D = 0.0; Dt = 0
-        for sgn in (1, -1): ye, y, w, t, NN, p, X, q = grid(B, x, tau, sgn, False); D = D + (w * (tau[:, None, None] - X) * q / np.sqrt(np.maximum(NN, 1e-300))).sum(axis=(1, 2))
-        if it == 0: slope = math.pi * x
-        elif np.max(np.abs(dt)) > 1e-9: slope = np.where(np.abs(dt) > 1e-9, (D - Do) / np.where(dt == 0, 1, dt), slope)
-        dt = -D / slope; Do = D; tau = tau + dt
-        if np.max(np.abs(dt)) < 1e-15: break
-    s = None
+def Dval(B, x, tau, dd=False):
+    D = 0.0
     for sgn in (1, -1):
-        ye, y, w, t, NN, p, X, q = grid(B, x, tau, sgn, dd); v = w * sq(NN) * q; v = v.sum(2).sum(1) if dd else v.sum(axis=(1, 2)); s = v if s is None else s + v
-    s = s * 2.0 / (DD(x) if dd else x); return tau, s
+        ye, y, w, t, NN, p, X, q = grid(B, x, tau, sgn, dd); ok = hi(w) > 0
+        if dd: N1 = DD(np.where(ok, NN.h, 1.0), np.where(ok, NN.l, 0.0)); v = (w * (tau[:, None, None] - X) * q / sq(N1)).sum(2).sum(1)
+        else: v = (w * (tau[:, None, None] - X) * q / np.sqrt(np.where(ok, np.maximum(NN, 1e-300), 1.0))).sum(axis=(1, 2))
+        D = v if isinstance(D, float) else D + v
+    return D
+def section(B, x, dd=True):
+    """tau_H(x) (double precision) and max_tau S_H(x,tau) = S(x,tau) + (1-x) D^2/(x dD/dtau) + O((error of tau)^3)"""
+    x = np.asarray(x, float); tau = np.zeros_like(x); D0 = Dval(B, x, tau); h = 1e-3; slope = (Dval(B, x, tau + h) - D0) / h; tau = -D0 / slope
+    for it in range(4):
+        D = Dval(B, x, tau); dt = -D / slope; Dn = Dval(B, x, tau + dt) if it == 0 else None
+        if it == 0: big = np.abs(dt) > 1e-7; slope = np.where(big, (Dn - D) / np.where(big, dt, 1.0), slope)
+        tau = tau + dt
+    if not dd: s = sum((lambda g: (g[2] * sq(g[4]) * g[7]).sum(axis=(1, 2)))(grid(B, x, tau, sgn, False)) for sgn in (1, -1)); return tau, 2 * s / x
+    s = None
+    for sgn in (1, -1): ye, y, w, t, NN, p, X, q = grid(B, x, tau, sgn, True); v = (w * sq(NN) * q).sum(2).sum(1); s = v if s is None else s + v
+    D = Dval(B, x, tau, True).h; return tau, s * 2.0 / DD(x) + (1 - x) * D * D / (x * slope)
 def jac(B, x, tau, Bz):
     """rows: derivative of S(x_i, tau_i) with respect to the values of zeta at the nodes (Lemma 3.3; double precision)"""
     S = B.S; n, K = S.n, S.K; y = S.nodes.h; Jm = np.zeros((len(x), K * n)); F = S.Fd.h
@@ -203,12 +208,11 @@ def h_coef(eps, y0, b, mu, lam):
     De = [-b, 1 + 2 * b, -(2 + b), 1.0]; A = [-(De[j] / (1 - GAM[j])) / (y0 * y0 * (1 + mu)) ** (j + 1) for j in range(4)]; A[0] -= lam
     return np.array([eps * A[j] / (2 * j + 3) for j in range(4)])
 def ypm(B, x): tau, _ = section(B, x, False); return tau, ends(B, x, tau, 1, False), ends(B, x, tau, -1, False)
-def x_of_z(B, z, it=12):
-    x = np.asarray(z, float) ** 2
+def x_of_z(B, z, it=9):
+    z = np.asarray(z, float); x = z ** 2; sl = 1 / (2 * z); f = ypm(B, x)[2] - z
     for _ in range(it):
-        tau, yp, ym = ypm(B, x); f = ym - z; x1 = np.minimum(x + 1e-6, 1); 
-        x = np.clip(x - f * 2 * np.sqrt(x), 0.02, 1)
-        if np.max(np.abs(f)) < 2e-16: break
+        x1 = np.clip(x - f / sl, 0.02, 1.0); f1 = ypm(B, x1)[2] - z; d = x1 - x; big = np.abs(d) > 1e-7; sl = np.where(big, (f1 - f) / np.where(big, d, 1.0), sl); x, f = x1, f1
+        if np.max(np.abs(f)) < 5e-16: break
     return x
 def first_body(S, eps, b, verbose=True):
     y0 = S.y0; mu = lam = 0.0
