@@ -1,4 +1,4 @@
-A. chords from the geometry; max errors of (2.4) and (2.5)
+A. chords from the geometry; max errors of (2.3) and (2.4)
    N= 4 p=1: 4.59e-41  6.89e-41
    N= 6 p=1: 2.3e-41  4.59e-41
    N= 8 p=1: 2.3e-41  2.87e-41
@@ -37,7 +37,3 @@ D. invariant curves of F_{sigma,phi0}: errors of (3.9), (3.10), Lemma 9.2(a), an
    N=10 p=3: 5.3e-42 4.8e-42 4.4e-42 2.0e-41 5.5e-42 2.0e-41 | 0.0 1.4e-45 | 2.3e-41
    N=12 p=5: 8.1e-42 1.6e-41 8.1e-42 2.3e-41 1.7e-41 4.5e-41 | 0.0 7.0e-46 | 1.8e-40
    N=12 p=3: 1.0e-41 1.3e-41 3.8e-42 2.7e-41 8.9e-42 2.7e-41 | 0.0 1.4e-45 | 2.3e-41
-
-real	1m33.133s
-user	0m15.825s
-sys	0m0.027s

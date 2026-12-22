@@ -25,7 +25,8 @@ def C_of(K,K0):
     ev=eigh(K,K0,eigvals_only=True); return ev[-1]/ev[0]
 bad=0; tight=np.inf; neg=0
 for trial in range(400):
-    n=rng.integers(2,7); B=np.abs(rng.normal(size=(n,n))); K0=B@B.T+.3*np.eye(n)
+    n=rng.integers(2,7); B=rng.uniform(0,.5,size=(n,n))*(rng.random((n,n))<.4); K0=np.eye(n)+(B+B.T)/2
+    m0=np.linalg.eigvalsh(K0)[0]; K0=K0+max(0,.1-m0)*np.eye(n)      # nonnegative entries, positive definite
     # K = K0^{1/2} S K0^{1/2} with S having spectrum in [c1,c2]
     ew,U=np.linalg.eigh(K0); R=U@np.diag(np.sqrt(ew))@U.T; O=np.linalg.qr(rng.normal(size=(n,n)))[0]
     S=O@np.diag(rng.uniform(.15,1,n))@O.T; K=R@S@R; K=(K+K.T)/2; neg+=(K.min()<0)

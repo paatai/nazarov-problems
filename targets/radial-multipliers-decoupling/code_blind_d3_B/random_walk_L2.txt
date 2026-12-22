@@ -1,0 +1,8 @@
+predicted slope in log N: 0.1664
+     N    light ray   random walk (mean)
+    64     6.1401       6.8297 
+   128     6.1398       6.9349   slope = 0.1518
+   256     6.1396       7.0409   slope = 0.1530
+   512     6.1395       7.1410   slope = 0.1444
+  1024     6.1395       7.2217   slope = 0.1164
+  2048     6.1395       7.3317   slope = 0.1587

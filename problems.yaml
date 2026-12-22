@@ -329,7 +329,7 @@ problems:
   year: 2002
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the question is open-ended. The precise conjecture that was later made about it is false for every rank ≥ 3. Kapustin''s conjecture: if U_1, U_2 are singular unitary operators and XU_1 − U_2X has finite rank, then the averages of U_2^n X U_1^(−n) and of U_2^(−n) X U_1^n are asymptotically equal in the weak operator topology. For rank ≤ 2 this is a theorem of Bessonov. We construct a singular continuous measure μ on the circle and a bounded X on L²(μ) with XU − UX of rank 3 for which the difference of the two averages has the limit −64/(15π) along a subsequence, for one pair of vectors; direct sums give every rank ≥ 3. There are also a singular measure μ whose Fourier coefficients tend to zero and, for every r ≥ 3, an X with rank(XU − UX) = r for which the averages for the future converge weakly to zero while those for the past do not converge. So one averaged wave operator can exist without the other, and a stronger version of the conjecture for Rajchman measures (Bessonov–Kapustin) is false as well. New as far as we can tell. Open: a description of the operators X with rank(XU_1 − U_2X) ≥ 2 that goes beyond the boundedness criterion of Kapustin (2015); whether every singular continuous measure admits such an X of rank 3'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the question is open-ended; we describe the operators X for which K = XU_1 − U_2X is compact, and we disprove a conjecture of Kapustin on averaged wave operators for every rank ≥ 3. (A) If K is compact, then X is, up to a factor, the overlap J_2*J_1 of reducing subspaces of two unitary operators V_1, V_2 that extend U_1, U_2 (J_iU_i = V_iJ_i with isometries J_i); V_1 − V_2 is compact, has the same rank as K and lies in the same Schatten classes; if U_1, U_2 are singular and K is of trace class, V_1, V_2 are singular. Conversely every overlap of this kind with compact V_1 − V_2 has a compact commutator. Given K = BA* of finite rank r, with the matrix spectral measures M_A, M_B, the equation XU_1 − U_2X = K has a solution with ‖X‖ ≤ 1 if and only if there is an analytic r×r matrix function F in the unit disc with Re F ≥ P[M_A] and 4 Re F⁻¹ ≥ P[M_B], P the Poisson integral. For r = 1 and singular U_1 this criterion follows from theorems of Clark, Aleksandrov and Baranov–Bessonov–Kapustin on embeddings of model spaces; the rest of (A) is new as far as we can tell. (B) Kapustin''s conjecture: if U_1, U_2 are singular and K has finite rank, then the averages of U_2^n X U_1^(−n) and of U_2^(−n) X U_1^n are asymptotically equal in the weak operator topology. For rank ≤ 2 this is a theorem of Bessonov. For every rank r ≥ 3 it is false, by (A) even with X = I. There are also a singular measure μ whose Fourier coefficients tend to zero and, for every r ≥ 3, an X on L²(μ) with rank(XU − UX) = r for which the averages for the future converge weakly to zero while those for the past do not converge; so one averaged wave operator can exist without the other, and a stronger version of the conjecture for Rajchman measures (Bessonov–Kapustin) is false as well. New as far as we can tell. Open: testing conditions for the existence of X with a given commutator of rank ≥ 2; whether every singular continuous measure admits an X of rank 3 as in (B); whether both averaged wave operators can exist and be different'
   openness_file: catalog/openness/A1_bellman.md
   status_refs:
   - label: 'A. Poltoratski, Pacific J. Math. 194 (2000); rank one: a unitary Z exists for cyclic singular unitary operators whose spectrum is the whole circle'
@@ -347,22 +347,36 @@ problems:
   - label: V. Kapustin, Publ. Inst. Math. (Beograd) 97 (2015); criterion for the existence of X with a given commutator, for every finite rank
     url: https://doi.org/10.2298/PIM140205001K
     locator: Thm 1.1
+  - label: M. Rosenblum, Proc. Amer. Math. Soc. 20 (1969); criterion for bounded solutions of BX − XA = Q with self-adjoint A, B
+    url: https://doi.org/10.1090/S0002-9939-1969-0233214-7
+    locator: Thm 1
+  - label: A. B. Aleksandrov, J. Math. Sci. 92 (1998); isometric embeddings of model spaces into L²(μ)
+    url: https://doi.org/10.1007/BF02440138
+  - label: A. Baranov, R. Bessonov, V. Kapustin, J. Funct. Anal. 261 (2011); nonnegative truncated Toeplitz operators; with Aleksandrov's theorem this gives the criterion for rank one
+    url: https://arxiv.org/abs/1009.5123
+    locator: Thm 2.1
+  - label: 'C. Liaw, S. Treil, J. Spectr. Theory 10 (2020); perturbations of finite rank (the case X = I): matrix A₂ condition and vector mutual singularity'
+    url: https://arxiv.org/abs/1806.08856
+    locator: Thms 6.2, 6.7
   papers:
   - almost-intertwiners-singular
-  target: singular-almost-intertwiners
+  target: almost-intertwiners-rank-r
   progress: partial
   result: partial
-  short_title: Operators that almost intertwine singular unitary operators - Kapustin's conjecture on averaged wave operators fails for every rank ≥ 3
+  short_title: Operators that intertwine two unitary operators up to a compact operator are overlaps of two close unitary operators; Kapustin's conjecture on averaged wave operators fails for every rank ≥ 3
   keywords:
   - singular unitary operators
-  - finite rank commutators
-  - wave operators
-  - Cesàro means
-  - Rajchman measures
-  - Cauchy transform
   - almost intertwining
-  recorded: '2026-12-21 17:48 PT'
-  recorded_commit: '731647a8'
+  - finite rank commutators
+  - unitary couplings
+  - Clark measures
+  - matrix-valued Herglotz functions
+  - model spaces
+  - two-weight Cauchy transform
+  - averaged wave operators
+  - Rajchman measures
+  - Kapustin conjecture
+  recorded: '2026-12-22 01:17 PT'
 - id: N014
   slug: the-ntv-conjecture-for-the-two-weight-hilbert-tr
   title: the NTV conjecture for the two-weight Hilbert transform (background)
@@ -2059,7 +2073,7 @@ problems:
   year: 2005
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: the answer to Question 12.5 is yes, when a finite part of the skeleton is a finite set of basins together with the graph formed by their boundaries. Almost surely every vertex of the skeleton, that is, every local maximum of U = log|f| − |z|²/2, has degree at least two. So every configuration of basins with a vertex of degree one is excluded, for example a loop with a pendant edge inside whose inner face is a basin, although it satisfies all the trivial restrictions. The reason is a theorem on the Neumann problem: on a simply connected plane domain D of finite area the solution of ΔV = −2 with zero normal derivative and one point sink on the boundary has no critical point; it decreases strictly along every hyperbolic geodesic that ends at the sink, and |∇V(z)| ≥ ½ dist(z, ∂D). The proof is short: an explicit sum of squares in the coefficients of the conformal map. The restriction does not follow from plane topology or from a count of areas and fluxes, because the theorem fails for two sinks, for other source densities and for large domains on the sphere. What is not excluded: with positive probability, hence almost surely infinitely often, the skeleton has isthmuses (this refutes one half of a conjecture in the project''s earlier paper) and vertices of degree exactly two; so exactly the degrees ≥ 2 occur. This is a restriction on finite parts whose faces are known: for finite subgraphs without the information which faces are basins it excludes nothing. New as far as we can tell; the configuration for degree two was known from the double edges in the project''s paper on neighbouring basins. The earlier results of the project (structure of the skeleton, realisation of stable configurations, wheels, tilings, the configuration Θ) remain valid; the paper on them was written before this result. Open: a complete description of the configurations that occur, in particular whether every admissible configuration without a vertex of degree one occurs. The weaker version of the question, for finite subgraphs without marked faces, is not settled by this result'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: the answer to Question 12.5 is yes, when a finite part of the skeleton is a finite set of basins together with the graph formed by their boundaries. Almost surely every vertex of the skeleton, that is, every local maximum of U = log|f| − |z|²/2, has degree at least two. So every configuration of basins with a vertex of degree one is excluded, for example a loop with a pendant edge inside whose inner face is a basin, although it satisfies all the trivial restrictions. The reason is a theorem on the Neumann problem: on a simply connected plane domain D of finite area the solution of ΔV = −2 with zero normal derivative and one point sink on the boundary has no critical point; it decreases strictly along every hyperbolic geodesic that ends at the sink, and |∇V(z)| ≥ ½ dist(z, ∂D). The proof is short: an explicit sum of squares in the coefficients of the conformal map. The restriction does not follow from plane topology or from a count of areas and fluxes, because the theorem fails for two sinks, for other source densities and for large domains on the sphere. What is not excluded: with positive probability, hence almost surely infinitely often, the skeleton has isthmuses (this refutes one half of a conjecture in the project''s earlier paper) and vertices of degree exactly two; so exactly the degrees ≥ 2 occur. The answer is different if one asks only for finite subgraphs of the skeleton, without the information which faces are basins: then there is no restriction. Every finite plane multigraph (loops, multiple edges, isolated vertices and several components allowed) is, up to an orientation-preserving homeomorphism of the plane, a finite subgraph of the skeleton with positive probability, and almost surely all of them occur infinitely often; one can also require at least M zeros of f in every bounded face. This is no contradiction: a vertex of degree one of such a subgraph has further edges in the skeleton. New as far as we can tell; the configuration for degree two was known from the double edges in the project''s paper on neighbouring basins, and for rational functions, without the term |z|²/2, the graphs that occur were determined by Jongen, Jonker and Twilt (1991). The earlier results of the project (structure of the skeleton, realisation of stable configurations, wheels, tilings, the configuration Θ) remain valid; the paper on them was written before these results. Open: a complete description of the configurations of basins that occur, in particular whether every admissible configuration without a vertex of degree one occurs; for finite subgraphs, the case where all edges of the skeleton between the chosen vertices have to be shown'
   openness_file: catalog/openness/C1_random_zeros.md
   status_refs:
   - label: F. Nazarov, M. Sodin, Proc. ICM 2010, Vol. III; repeats the question as open
@@ -2070,12 +2084,15 @@ problems:
   - label: Y. Li, preprint (2026), automated assistance disclosed by the author; no interior critical points for the first Neumann eigenfunctions on simply connected planar domains (a related theorem, much heavier proof)
     url: https://arxiv.org/abs/2611.29324
     locator: Thm 1.1
+  - label: H. Th. Jongen, P. Jonker, F. Twilt, J. Combin. Theory Ser. B 51 (1991); the graphs that occur for rational functions, without the quadratic term (a related theorem on another flow)
+    url: https://doi.org/10.1016/0095-8956%2891%2990041-H
+    locator: Thms A, B
   papers:
   - skeleton-topology
   target: skeleton-topology-2
   progress: full
   result: solved
-  short_title: 'Skeleton of the gradient flow of the Gaussian entire function: is there an almost sure topological restriction? (yes: no vertex has degree one)'
+  short_title: 'Skeleton of the gradient flow of the Gaussian entire function: is there an almost sure topological restriction? (finite sets of basins: yes, no vertex of degree one; finite subgraphs alone: no)'
   keywords:
   - Gaussian entire function
   - gradient flow
@@ -2088,8 +2105,7 @@ problems:
   - point sink
   - conformal mapping
   - realisation with positive probability
-  recorded: '2026-12-22 00:19 PT'
-  recorded_commit: '64f1ae57'
+  recorded: '2026-12-22 01:17 PT'
 - id: N069
   slug: skeletons-realized-for-n-uniform-points-on-the-s
   title: Skeletons realized for $N$ uniform points on the sphere
@@ -4738,19 +4754,37 @@ problems:
   source: 'Fryntov–Nazarov, New estimates for the length of the Erdos-Herzog-Piranian lemniscate, Alexandrov, Alexei (ed.) et al., Linear and complex analysis. Dedicated to V. P. Havin on the occasion of his 75th birthday. Providence, RI: American , arXiv:0808.0717'
   source_short: Fryntov–Nazarov
   year: 2008
-  literature_status: UNCLEAR
-  solution_citation: ''
-  our_status: No progress yet.
+  literature_status: SOLVED
+  solution_citation: 'Positive answer in every degree. T. Zhang, "A proof of the Erdős–Herzog–Piranian lemniscate conjecture", arXiv:2611.12830v1 (9 November 2026, 63 pp., the only version; preprint, unrefereed; automated assistance disclosed by the author), Theorem 1.3: for every n ≥ 1 and every monic polynomial p of degree n, the curve L_p = {|p| = 1} is at most as long as {|zⁿ − 1| = 1}, with equality if and only if p(z) = (z − z₀)ⁿ − e^{iθ} for some z₀ ∈ ℂ and θ ∈ ℝ. Degree 3 rests on a second unrefereed preprint: B. E. Dahlke, "The cubic Erdős–Herzog–Piranian lemniscate inequality", Zenodo, 21 May 2026, DOI 10.5281/zenodo.20318611, Theorem 1.1. The complete proof, including degree 3, was read line by line, independently, by two readers of this project (2026-12-21 and 2026-12-22; catalog/recheck/second_check_N153.md and catalog/recheck/deep_check_N153_B.md; the second reader opened the first report only after writing the verdict); no gap found. For 4 ≤ n ≤ 255 the proof is computer-assisted; both readers redid these finite computations, in all these degrees, with their own programs. A machine-checked formal proof exists; it was not used, and the status does not rest on it. No objection or erratum was found (22 December 2026), but no specialist has publicly reported a check. Partial results before: n = 2 (C. Wang, Acta Math. Sci. Ser. A (Chin. Ed.) 18 (1998); A. Eremenko, W. Hayman, Michigan Math. J. 46 (1999), with |L_p| ≤ 9.173n for all n); zⁿ − 1 is a local maximum, and |L_p| ≤ 2n + O(n^{7/8}) (A. Fryntov, F. Nazarov 2009, the source); all sufficiently large n (T. Tao, arXiv:2512.12455, J. Anal. Math., to appear). The curator is not an author.'
+  our_status: found already solved in the literature (preprint; proof checked independently twice by this project)
   openness_file: catalog/openness/E2_approx_fourier.md
-  status_refs:
-  - label: T. Zhang, unrefereed 2026 preprint — claims the conjecture in every degree (computer-assisted for 4 ≤ n ≤ 255; n = 3 via Dahlke)
+  solution_refs:
+  - label: T. Zhang, A proof of the Erdős–Herzog–Piranian lemniscate conjecture, arXiv:2611.12830v1 (9 November 2026; preprint, unrefereed; proof checked twice by this project)
     url: https://arxiv.org/abs/2611.12830
-    locator: Thm 1.3
-  - label: T. Tao, arXiv preprint (2025; J. Anal. Math., to appear) — proves the conjecture for all sufficiently large n
-    url: https://arxiv.org/abs/2512.12455
-    locator: Thm 1.1(iv)
-  - label: B. E. Dahlke, unrefereed 2026 preprint (Zenodo) — the case n = 3
+    locator: Theorem 1.3 (all degrees, with the cases of equality)
+  - label: B. E. Dahlke, The cubic Erdős–Herzog–Piranian lemniscate inequality, Zenodo (21 May 2026; preprint, unrefereed; proof checked twice by this project); the case n = 3, used by Zhang
     url: https://doi.org/10.5281/zenodo.20318611
+    locator: Theorem 1.1
+  status_refs:
+  - label: T. Tao, arXiv preprint (2025; J. Anal. Math., to appear); all sufficiently large n, and |L_p| ≤ 2n + 4 log 2 + o(1)
+    url: https://arxiv.org/abs/2512.12455
+    locator: Thm 1.1
+  - label: A. Fryntov, F. Nazarov, Amer. Math. Soc. Transl. (2) 226 (2009); zⁿ − 1 is a local maximum, and |L_p| ≤ 2n + O(n^{7/8})
+    url: https://doi.org/10.1090/trans2/226/05
+  - label: A. Eremenko, W. Hayman, Michigan Math. J. 46 (1999); the case n = 2, |L_p| ≤ 9.173n, and an extremal polynomial with all critical points on the curve
+    url: https://doi.org/10.1307/mmj/1030132418
+    locator: Theorem 1, Lemma 5
+  short_title: 'The Erdős–Herzog–Piranian conjecture is true in every degree: among monic polynomials p of degree n, the curve |p(z)| = 1 is longest exactly for p(z) = zⁿ − 1, up to translation and rotation'
+  keywords:
+  - polynomial lemniscates
+  - length of level curves
+  - Erdős–Herzog–Piranian problem
+  - monic polynomials
+  - critical values
+  - Möbius transformations
+  - Crofton formula
+  - real zeros of polynomials
+  - interval arithmetic
 - id: N154
   slug: error-term-below-n-1-2-in-l-2n-o-n-7-8
   title: Error term below n^{1/2} in |L| ≤ 2n + O(n^{7/8})
@@ -6132,26 +6166,46 @@ problems:
   source: Lyons–Nazarov, Perfect Matchings as IID Factors on Non-Amenable Groups, Europ. J. Combin. 32 (2011), 1115--1125, arXiv:0911.0092
   source_short: Lyons–Nazarov
   year: 2009
-  literature_status: PARTIALLY SOLVED
-  solution_citation: ''
-  our_status: 'No progress by this project yet. Literature: for every d ≥ 3 the limit α*_d is given by an exact variational formula, α*_d = lim_{λ→∞} λ(Φ_{d,λ+1} − Φ_{d,λ}), where Φ_{d,λ} is the free energy density of the hard-core model with fugacity λ, written as a minimum over laws of random functions on [0,1]² with an invariance property (Coja-Oghlan–Perkins, Comm. Math. Phys. 2019, refereed, Theorem 1.4 and Corollary 1.5; match with the question and deduction checked independently twice by this project). We do not know of a number for any d that was derived from it, and the question asks for the value. An explicit formula (one-step replica symmetry breaking) is proved for d ≥ d_0, where d_0 is not explicit (Ding–Sly–Sun, Acta Math. 2016). Open: the value of α*_d for 3 ≤ d < d_0, in particular α*_3, for which only 0.4361 ≤ α*_3 ≤ 0.45078521 is known; whether α*_d is the infimum of the r-step bounds over all r (claimed in an unrefereed preprint of December 2026, not checked by this project); whether the one-step formula is exact for 20 ≤ d < d_0'
+  literature_status: SOLVED
+  solution_citation: 'Answer in the form of the Mézard–Parisi (full replica-symmetry-breaking) formula, for every d ≥ 3. D. Goel, "Mézard–Parisi''s (2001) spin-glass formula holds and gives exact Max-Cut on random regular graphs", preprint of 15 December 2026 (Hexagon 2612.02323v1), version 2 of 17 December 2026, DOI 10.5281/zenodo.25361155, 28 pp. (unrefereed; automated assistance disclosed by the author), Theorem 1.2(iii): the limiting independence ratio α*_d of random d-regular graphs is the infimum over all r of the explicit r-step upper bounds of Lelarge–Oulamara (J. Stat. Phys. 173 (2018), Theorem 3). This is a variational formula, an infimum of explicit upper bounds; it gives no closed form and no certified numerical value for small d. The proof consists of two unrefereed texts: the preprint of Goel and "The Mézard–Parisi formula for diluted spin glasses", manuscript without named human authors, dated 23 September 2026, 36 pp., DOI 10.83295/2rm5-8whp, whose method for models with Poisson degrees it uses for the lower bound. All parts of both texts on which the theorem rests were read line by line, independently, by two readers of this project (2026-12-22; catalog/recheck/deep_check_N197_A.md and catalog/recheck/deep_check_N197_B.md; the second reader opened the first report only after writing the verdict); no gap found. Part II of the first report is a complete proof for graphs in one piece. The status does not rest on a computation or on a machine-checked formalization. The main step also follows from a structure theorem of D. Panchenko (arXiv:2612.20232, preprint; automated assistance disclosed by the author); both readers read it and noticed no gap, without re-deriving every step. No objection was found (22 December 2026), but no specialist has publicly reported a complete check. "Solved" refers to the formula predicted in statistical physics; if one asks for a number, the question is open for 3 ≤ d < d_0'
+  our_status: 'found already solved in the literature (preprint; proof checked independently twice by this project) — in the form of the Mézard–Parisi (full replica-symmetry-breaking) formula, for every d ≥ 3 (Goel, December 2026, Theorem 1.2(iii)). The limiting independence ratio α*_d of random d-regular graphs is the infimum, over r ≥ 1, λ > 1, m ∈ (0,1)^r and r-fold iterated probability measures η on [0,1], of [log T_r(1 + λ∏_{i≤d}(1−x_i)) − (d/2) log T_r(1−x_1x_2)] / (m_1⋯m_r log λ). The answer is a variational formula, an infimum of explicit upper bounds (Lelarge–Oulamara 2018); the new part is that these bounds are sharp as r → ∞. There is no closed form and no certified numerical value for small d (for d = 3 the established bounds are 0.4361 ≤ α*_3 ≤ 0.45078521). No result of our own on the question; the sheet compares the published forms of the formula. Known before: a less explicit exact variational formula (Coja-Oghlan–Perkins 2019) and the one-step formula for d ≥ d_0, d_0 not explicit (Ding–Sly–Sun 2016). Further questions, not covered: precise values for small d; whether finitely many steps suffice for 3 ≤ d ≤ 19; whether the one-step formula is exact for 20 ≤ d < d_0, and an explicit d_0'
   openness_file: catalog/openness/G_prob_comb.md
+  solution_refs:
+  - label: 'D. Goel, preprint, version 2 of 17 December 2026 (unrefereed; automated assistance disclosed by the author): for every d ≥ 3 the ratio is the infimum over r of the r-step upper bounds (Mézard–Parisi formula; variational, no closed form)'
+    url: https://doi.org/10.5281/zenodo.25361155
+    locator: Thm 1.2(iii), (1.16)
+  - label: The Mézard–Parisi formula for diluted spin glasses (2026; manuscript without named human authors, unrefereed); the method of the lower bound
+    url: https://doi.org/10.83295/2rm5-8whp
+    locator: Sections 3 and 6–8
+  - label: M. Lelarge, M. Oulamara, J. Stat. Phys. 173 (2018); the explicit r-step upper bounds
+    url: https://doi.org/10.1007/s10955-018-1964-6
+    locator: Thm 3
   status_refs:
-  - label: A. Coja-Oghlan, W. Perkins, Comm. Math. Phys. 372 (2019); exact variational formula for every d ≥ 3, without a numerical value
+  - label: A. Coja-Oghlan, W. Perkins, Comm. Math. Phys. 372 (2019); an earlier exact variational formula for every d ≥ 3, less explicit
     url: https://doi.org/10.1007/s00220-019-03544-y
     locator: Thm 1.4, Cor. 1.5
-  - label: J. Ding, A. Sly, N. Sun, Acta Math. 217 (2016); explicit formula for d ≥ d_0
+  - label: J. Ding, A. Sly, N. Sun, Acta Math. 217 (2016); explicit one-step formula for d ≥ d_0
     url: https://doi.org/10.1007/s11511-017-0145-9
     locator: Thm 1
-  - label: V. Harangi, J. Stat. Phys. 190 (2023); replica-symmetry-breaking upper bounds for 3 ≤ d ≤ 19
+  - label: V. Harangi, J. Stat. Phys. 190 (2023); numerical upper bounds for 3 ≤ d ≤ 19 from the r-step formula
     url: https://doi.org/10.1007/s10955-022-03062-7
     locator: Thm 2.2, Table 1
   - label: E. Csóka, B. Gerencsér, V. Harangi, B. Virág, Random Structures Algorithms 47 (2015); lower bound 0.4361 for d = 3
     url: https://doi.org/10.1002/rsa.20547
     locator: Thm 1
-  - label: 'D. Goel, Hexagon preprint 2612.02323v1 (15 Dec 2026; claimed, unrefereed; automated assistance disclosed by the author; not checked by this project): claims that α*_d is the infimum of the r-step bounds for every d ≥ 3'
-    url: https://hexagonmath.org/abs/2612.02323v1
-    locator: Thm 1.2(iii), (1.16)
+  - label: D. Panchenko, arXiv preprint (2026); structure theorem that gives a second route to the main step
+    url: https://arxiv.org/abs/2612.20232
+    locator: Thm 1.1, Thm A.1
+  short_title: The independence ratio of random d-regular graphs is given, for every d ≥ 3, by the Mézard–Parisi (full replica-symmetry-breaking) formula, an infimum of explicit upper bounds
+  keywords:
+  - independence ratio
+  - random regular graphs
+  - hard-core model
+  - replica symmetry breaking
+  - Mézard–Parisi formula
+  - interpolation method
+  - cavity method
+  - multioverlaps
 - id: N198
   slug: szegedy-s-conjecture-independent-set-densities-i
   title: 'Szegedy''s conjecture: independent-set densities in G_{n,d} = FIID densities on T_d'

@@ -52,10 +52,10 @@
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
 
 \subjclass[2020]{Primary 60G55, 30B20; Secondary 30C20, 31A25, 35J25, 37C10, 05C10, 65G40}
-\keywords{Gaussian entire function, gradient flow, basins, plane graphs, Neumann problem, critical points, conformal maps, hot spots, computer-assisted proof}
+\keywords{Gaussian entire function, gradient flow, basins, plane graphs, Neumann problem, hot spots, computer-assisted proof}
 
 \begin{abstract}
-Let $f$ be the Gaussian entire function and $U=\log|f|-\frac12|z|^2$. The skeleton of the gradient flow of $U$ is the plane graph whose vertices are the local maxima of $U$ and whose edges are the boundary curves of the basins of the zeros of $f$. Nazarov, Sodin and Volberg asked whether finite parts of the skeleton obey a non-trivial topological restriction almost surely. We show that they do: almost surely every vertex has degree at least two. The reason is a theorem on the Neumann problem. Let $V$ be the solution of $\Delta V=-2$ in a simply connected plane domain $D$ of finite area, with zero normal derivative and one point sink on the boundary. Then $V$ has no critical point in $D$. More precisely, $V$ decreases strictly along every hyperbolic geodesic of $D$ that ends at the sink, and $|\nabla V(z)|$ is at least one half of the conformal radius of $D$ at $z$. This follows from an identity for the Taylor coefficients of the conformal map. The statement fails for two sinks, for multiply connected domains, for general positive densities in place of the constant $2$, and for large domains on the sphere. On the other hand, with positive probability the skeleton has isthmuses and vertices of every degree $d\ge2$. We also prove that almost surely the skeleton is a connected, locally finite plane multigraph whose faces are exactly the basins, and that every finite configuration of basins that is realised in a structurally stable way by some entire function occurs with positive probability. This applies to wheels, to all finite patches of the tilings by squares, regular hexagons and equilateral triangles, and to a configuration that settles a question on the number of basins meeting at a local maximum; for the triangular tiling and for this configuration the proofs are computer-assisted.
+Let $f$ be the Gaussian entire function and $U=\log|f|-\frac12|z|^2$. The skeleton of the gradient flow of $U$ is the plane graph whose vertices are the local maxima of $U$ and whose edges are the boundary curves of the basins of the zeros of $f$. Nazarov, Sodin and Volberg asked whether finite parts of the skeleton obey a non-trivial topological restriction almost surely. We show that they do: almost surely every vertex has degree at least two. The reason is a theorem on the Neumann problem. Let $V$ be the solution of $\Delta V=-2$ in a simply connected plane domain $D$ of finite area, with zero normal derivative and one point sink on the boundary. Then $V$ has no critical point in $D$. More precisely, $V$ decreases strictly along every hyperbolic geodesic that ends at the sink, and $|\nabla V(z)|$ is at least one half of the conformal radius of $D$ at $z$. This follows from an identity for the Taylor coefficients of the conformal map. The statement fails for two sinks, for multiply connected domains, for general positive densities in place of the constant $2$, and for large domains on the sphere. On the other hand, with positive probability the skeleton has isthmuses and vertices of every degree $d\ge2$, and every finite plane multigraph occurs as a finite subgraph if one does not record which faces are basins. We also show that almost surely the skeleton is a connected, locally finite plane multigraph whose faces are exactly the basins, and that every finite configuration of basins that is realised in a structurally stable way by some entire function occurs with positive probability. We apply this, partly with computer-assisted proofs, to wheels, to finite patches of the three regular tilings, and to a configuration that settles a question on the number of basins meeting at a local maximum.
 \end{abstract}
 
 \maketitle
@@ -79,7 +79,7 @@ The distribution of $U$ is invariant under the translations of the plane, and $\
 \end{quote}
 The question is repeated in the survey \cite[\S2.2.3]{NS10}, where it is introduced as a question on ``the topology of our random partition of the plane''. We have not found later work that answers it.
 
-In this paper we make the question precise and answer it in the affirmative: almost surely every vertex of the skeleton has degree at least two (Theorem~\ref{thm:degree}). The reason is a theorem on the Neumann problem with one point sink on the boundary of a simply connected domain (Theorem~\ref{thm:sink}), which seems to be of independent interest. On the other hand, isthmuses and vertices of every degree $d\ge2$ occur with positive probability (Theorems~\ref{thm:isthmus} and~\ref{thm:families}). We also justify the description of the skeleton quoted above, and we show that a large class of finite configurations occurs with positive probability; one of them answers a question of \cite{Iva1} negatively.
+In this paper we make the question precise and answer it in the affirmative: almost surely every vertex of the skeleton has degree at least two (Theorem~\ref{thm:degree}). The reason is a theorem on the Neumann problem with one point sink on the boundary of a simply connected domain (Theorem~\ref{thm:sink}), which seems to be of independent interest. On the other hand, isthmuses and vertices of every degree $d\ge2$ occur with positive probability (Theorems~\ref{thm:isthmus} and~\ref{thm:families}), and every finite plane multigraph occurs as a finite subgraph of the skeleton (Theorem~\ref{thm:sub}). We also justify the description of the skeleton quoted above, and we show that a large class of finite configurations occurs with positive probability; one of them answers a question of \cite{Iva1} negatively.
 
 \subsection{The skeleton and its finite parts}
 Let $\cZ_f$, $\cS_f$ and $\cM_f$ be the sets of zeros, saddles and local maxima of $U$. Gradient curves are the integral curves of $-\nabla U$, so $U$ decreases along them. Almost surely all zeros of $f$ are simple, all critical points of $U$ are nondegenerate, $U$ has no saddle--saddle connections, every descending separatrix of a saddle terminates at a zero, and every ascending separatrix starts at a local maximum \cite[Proposition~4.1]{Iva1}. For a saddle $s$ we write $\delta_1(s),\delta_2(s)$ for its descending separatrices, $a_1(s),a_2(s)$ for the zeros at which they terminate, $\sigma_1(s),\sigma_2(s)$ for its ascending separatrices, and $m_1(s),m_2(s)$ for the local maxima at which they start. For $a\in\cZ_f$ let $n(s,a)\in\{0,1,2\}$ be the number of indices $j$ with $a_j(s)=a$.
@@ -107,7 +107,7 @@ By Theorem~\ref{thm:structure}, almost surely every patch is an admissible confi
 Is there an admissible configuration that is excluded almost surely?
 \end{question}
 
-One may also forget which faces are basins and ask for restrictions on the finite subgraphs of $K$; Theorem~\ref{thm:degree} does not answer this weaker question, because a vertex of degree one of a finite subgraph may have further edges in $K$.
+One may also forget which faces are basins and ask for restrictions on the finite subgraphs of $K$; there are none, because every finite plane multigraph is, up to equivalence, a finite subgraph of $K$ with positive probability (Theorem~\ref{thm:sub}).
 
 \subsection{The structure of the skeleton}
 Our first theorem justifies the description of the skeleton in the quotation and determines its isthmuses.
@@ -148,9 +148,9 @@ Condition \eqref{eq:weak} is the weak form of the following problem: $\Delta V=-
 
 The function $V$ is a multiple of the Neumann Green's function of $D$ with pole on the boundary. Up to an increasing affine change it is the leading non-constant term of the mean first passage time to a small absorbing window at the sink, for Brownian motion in $D$ that is reflected at the rest of $\partial D$; this is the narrow escape problem \cite{SSH06,PWPK10,HS14}, and there is an exact formula for the mean first passage time in terms of the conformal map \cite{Gre16}. In these terms the theorem says that, to leading order, the starting points with the longest expected escape time lie on $\partial D$.
 
-The theorem is close to the hot spots conjecture of J.~Rauch \cite{BB99,BW99,JM20}, in particular to its version for mixed boundary conditions with a small Dirichlet part \cite{Hat25}. A strong form of this conjecture, the absence of interior critical points for the first nonconstant Neumann eigenfunctions, has been proved recently for bounded simply connected planar H\"older domains (\cite{Li26} and the references given there; unrefereed preprints). Formally, the absence of critical points in Theorem~\ref{thm:sink} is a limit case: if $D$ is joined at the sink to a very large domain by a very thin channel, then on $D$ the first eigenfunction is close to a constant multiple of $1+\frac\mu2V$, where $\mu$ is its small eigenvalue. The idea to work with the conformal coordinate is taken from the proofs of these results. For a point sink it leads to an elementary identity: the derivative of $v$ at $0$ in the direction of the sink is $-\sum_{m\ge1}(m-\frac12)|b_m-b_{m-1}|^2$, where $b_m=s_0^m\Phi^{(m)}(0)/m!$ for $m\ge1$ and $b_0=0$ (Proposition~\ref{prop:identity}).
+The theorem is close to the hot spots conjecture of J.~Rauch \cite{BB99,BW99,JM20}, in particular to its version for mixed boundary conditions with a small Dirichlet part \cite{Hat25}. A strong form of this conjecture, the absence of interior critical points for the first nonconstant Neumann eigenfunctions, has been proved recently for bounded simply connected planar H\"older domains (\cite{Li26} and the references given there) and, in the case of Lipschitz domains, also in the hyperbolic plane and, under two additional conditions, on the sphere \cite{DJYZ26}; all these are unrefereed preprints. Formally, the absence of critical points in Theorem~\ref{thm:sink} is a limit case: if $D$ is joined at the sink to a very large domain by a very thin channel, then on $D$ the first eigenfunction is close to a constant multiple of $1+\frac\mu2V$, where $\mu$ is its small eigenvalue. The idea to work with the conformal coordinate is taken from the proofs of these results. For a point sink it leads to an elementary identity: the derivative of $v$ at $0$ in the direction of the sink is $-\sum_{m\ge1}(m-\frac12)|b_m-b_{m-1}|^2$, where $b_m=s_0^m\Phi^{(m)}(0)/m!$ for $m\ge1$ and $b_0=0$ (Proposition~\ref{prop:identity}).
 
-Theorem~\ref{thm:sink} needs all its hypotheses. It fails for two sinks, for positive densities in place of the constant $2$, for large domains on the unit sphere (Proposition~\ref{prop:limits}), and for multiply connected domains (Remark~\ref{rem:holes}). It extends to simply connected domains of finite area in the hyperbolic plane and to minimal disks (Remark~\ref{rem:metrics}).
+Theorem~\ref{thm:sink} needs all its hypotheses. It fails for two sinks, for general positive densities in place of the constant $2$, for large domains on the unit sphere (Proposition~\ref{prop:limits}), and for multiply connected domains (Remark~\ref{rem:holes}). It extends to simply connected domains of finite area in the hyperbolic plane and to minimal disks (Remark~\ref{rem:metrics}). For simply connected domains on the sphere there is still no critical point if the area of the domain is at most one half of the area of the sphere \cite{Iva3}.
 
 \subsection{The restriction, and what is not excluded}
 If the bulb of a loop saddle contains no zero of $f$, then the restriction of $U$ to the bulb solves the problem of Theorem~\ref{thm:sink}. This leads to our main result on the skeleton.
@@ -273,15 +273,25 @@ With positive probability, $K$ has a vertex of degree $3$ that lies on the bound
 
 In an occurrence of $\Theta$ the three marked faces are basins bounded by exactly two, two and five edges, so faces bounded by $2$ and by $5$ edges also occur with positive probability. The polynomial $g$ is a truncated sample of the GEF with real coefficients; the symmetry of such samples favours thetas (Remark~\ref{rem:real}). The proof, in Section~\ref{sec:loops}, certifies the hypotheses of Theorem~\ref{thm:soft} together with five separatrices of $U_g$ in ball arithmetic, and then identifies the basins by plane topology, using the symmetry of $g$.
 
+\subsection{Finite subgraphs}\label{sec:introsub}
+A \emph{finite subgraph} of $K$ consists of a finite set of vertices of $K$ and of finitely many edges of $K$ with end points in this set. We say that it is equivalent to a finite plane multigraph $\Gamma$ if some orientation-preserving homeomorphism of $\C$ maps $\Gamma$ onto it and vertices onto vertices. For finite subgraphs, which do not show whether an edge is missing or whether a face is a basin, there is no restriction at all.
+
+\begin{theorem}\label{thm:sub}
+Let $\Gamma$ be a finite plane multigraph and let $k\in\N$. With positive probability $K$ has a finite subgraph that is equivalent to $\Gamma$ and each of whose bounded faces contains at least $k$ zeros of $f$. Almost surely, for all $\Gamma$ and $k$, $K$ has infinitely many pairwise disjoint subgraphs with this property.
+\end{theorem}
+
+For example, a loop with a pendant edge inside never occurs as a patch with its inner face marked, but it occurs as a subgraph; then the end point of the pendant edge has further edges in $K$. The subgraphs that we find are in general not induced: $K$ may have further edges between their vertices. The idea of the proof is to start with zeros that are distributed with a smooth density for which the averaged potential has its maxima at the vertices of $\Gamma$ and exactly one minimum along every edge, and then to sweep the zeros out of a thin neighbourhood of $\Gamma$. This produces a ridge of the potential along every edge, which traps the ascending gradient flow.
+
+
 \subsection{Methods and related work}
 Theorem~\ref{thm:sink} is proved by expanding the gradient of the solution at one point in the Taylor coefficients of the conformal map and summing by parts; automorphisms of the disk move an arbitrary point to the centre. For Theorem~\ref{thm:degree} we apply it to the bulb of a loop saddle. A vertex of degree one would lie in a bulb without zeros, and the ascending separatrix that enters a bulb starts at a critical point. Loop saddles are found with polynomials $g$ for which a circle around $0$ is invariant under the gradient flow of $U_g$: the zeros inside the circle are paired with their mirror images outside, and they are distributed evenly except for a gap next to the saddle.
 
-Theorem~\ref{thm:structure} is proved with plane topology from the description of separatrices and sectors in \cite{Iva1}, together with a quantitative absence of long gradient curves, which follows from \cite[Theorem~1.4]{NSV07}. Theorem~\ref{thm:soft} combines the fact that the GEF approximates every entire function on every compact set with positive probability \cite[Lemma~10.1]{Iva1} with a structural stability argument for finitely many basins; the identification of the perturbed configuration uses rotation systems of plane graphs \cite{MT01,GrTu87}. Local realisation arguments of this kind are standard for nodal sets of random functions \cite{SW19,CS19,GW16}. Theorem~\ref{thm:families} uses the polynomials $z^N-1$, the function $ze^z$, and Jacobi theta and Weierstrass sigma functions; the triangular tiling is certified in ball arithmetic \cite{Joh17}. Theorem~\ref{thm:theta} is a second computer-assisted application of Theorem~\ref{thm:soft}, to an explicit real polynomial of degree $199$. Its proof relies on the ball arithmetic of Arb, used through python-flint, and combines standard tools of validated numerics \cite{Tuc11}: Krawczyk tests for the critical points and zeros \cite{Kra69,Moo77,Neu90}, cone conditions at the saddles, chains of flow boxes along the separatrices, and an exclusion of further zeros and critical points on a region found by flood fill; the certified facts were also re-verified independently (Remark~\ref{rem:indep}). For smooth gradient-like flows on surfaces, the separatrix configurations are classified by combinatorial data \cite{Pei73,Fle75,OS98}; the restriction in Theorem~\ref{thm:degree} comes from the analytic structure of $U$.
+Theorem~\ref{thm:structure} is proved with plane topology from the description of separatrices and sectors in \cite{Iva1}, together with a quantitative absence of long gradient curves, which follows from \cite[Theorem~1.4]{NSV07}. Theorem~\ref{thm:soft} combines the fact that the GEF approximates every entire function on every compact set with positive probability \cite[Lemma~10.1]{Iva1} with a structural stability argument for finitely many basins; the identification of the perturbed configuration uses rotation systems of plane graphs \cite{MT01,GrTu87}. Local realisation arguments of this kind are standard for nodal sets of random functions \cite{SW19,CS19,GW16}. Theorem~\ref{thm:families} uses the polynomials $z^N-1$, the function $ze^z$, and Jacobi theta and Weierstrass sigma functions; the triangular tiling is certified in ball arithmetic \cite{Joh17}. Theorem~\ref{thm:theta} is a second computer-assisted application of Theorem~\ref{thm:soft}, to an explicit real polynomial of degree $199$. Its proof relies on the ball arithmetic of Arb, used through python-flint, and combines standard tools of validated numerics \cite{Tuc11}: Krawczyk tests for the critical points and zeros \cite{Kra69,Moo77,Neu90}, cone conditions at the saddles, chains of flow boxes along the separatrices, and an exclusion of further zeros and critical points on a region found by flood fill; the certified facts were also re-verified independently (Remark~\ref{rem:indep}). For smooth gradient-like flows on surfaces, the separatrix configurations are classified by combinatorial data \cite{Pei73,Fle75,OS98}; the restriction in Theorem~\ref{thm:degree} comes from the analytic structure of $U$. For the gradient flow of $\log|h|$, where $h$ is a rational function that vanishes at infinity, that is, for a potential without the term $-\frac12|z|^2$, the graphs formed by the boundaries of the basins were characterised in the structurally stable case in \cite[Theorems~A and~B]{JJT91}; there loops do not occur. Theorem~\ref{thm:sub} is proved by constructing a potential with a ridge along every edge of the given graph. In \cite[Proposition~2]{AGM01} holomorphic sections of high powers of a positive line bundle are constructed whose skeletons come close to every point of a given isotropic submanifold; on surfaces this covers disjoint closed curves, and the mechanism is similar.
 
 The partition into basins is \cite[Theorem~1.2]{NSV07}. That vertices of large degree should occur was suggested in \cite[\S12.3]{NSV07}, where the authors expect that a lower bound for the tail of the number of basins meeting at a local maximum ``can be extracted from the analysis of perturbations of the polynomial $z^n-1$''; our wheel is such a perturbation. Loops of $K$ and double edges of its dual graph occur with positive probability by \cite[Theorem~B]{Iva1}. That a vertex of degree one forces a loop saddle was observed in \cite[Remark~12.3]{Iva1}. The skeleton is the analogue in the plane of what is called the Weinstein skeleton of the complement of the zeros of a holomorphic section in symplectic geometry \cite{Tyu23}. As far as we can tell, Theorem~\ref{thm:sink} and the remaining results of this paper are new.
 
 \subsection{Organisation}
-Section~\ref{sec:sink} contains the proof of Theorem~\ref{thm:sink}, its classical form and the examples that show its limits; it does not depend on the rest of the paper. Section~\ref{sec:prelim} collects facts on the gradient flow and defines the almost sure set $\cP_1$. Theorems~\ref{thm:structure} and~\ref{thm:degree} are proved in Section~\ref{sec:structure}, and Theorem~\ref{thm:isthmus} in Section~\ref{sec:isthmus}. Section~\ref{sec:config} discusses configurations and completes the proof of Theorem~\ref{thm:degree}. Theorem~\ref{thm:soft} is proved in Section~\ref{sec:soft} and Theorem~\ref{thm:families} in Section~\ref{sec:families}. Section~\ref{sec:loops} concerns loop counts and contains the computer-assisted proof of Theorem~\ref{thm:theta}. Section~\ref{sec:numerics} contains numerical evidence and Section~\ref{sec:open} open problems.
+Section~\ref{sec:sink} contains the proof of Theorem~\ref{thm:sink}, its classical form and the examples that show its limits; it does not depend on the rest of the paper. Section~\ref{sec:prelim} collects facts on the gradient flow and defines the almost sure set $\cP_1$. Theorems~\ref{thm:structure} and~\ref{thm:degree} are proved in Section~\ref{sec:structure}, and Theorem~\ref{thm:isthmus} in Section~\ref{sec:isthmus}. Section~\ref{sec:config} discusses configurations and completes the proof of Theorem~\ref{thm:degree}. Theorem~\ref{thm:soft} is proved in Section~\ref{sec:soft} and Theorem~\ref{thm:families} in Section~\ref{sec:families}. Section~\ref{sec:loops} concerns loop counts and contains the computer-assisted proof of Theorem~\ref{thm:theta}. In Section~\ref{sec:subgraphs} we prove Theorem~\ref{thm:sub}. Section~\ref{sec:numerics} contains numerical evidence and Section~\ref{sec:open} open problems.
 
 \section{The Neumann problem with one sink}\label{sec:sink}
 
@@ -744,7 +754,7 @@ Q(\theta):=\frac d{d\theta}U_g(\Phi(e^{i\theta}))=\frac12\cot\frac\theta2+\Im\fr
 \]
 Suppose that $Q$ has exactly one zero $\theta_0$ in $(0,2\pi)$, that it changes its sign there, and that $Q'(\theta_0)<-2|\Phi'(e^{i\theta_0})|^2$. Then $s=\Phi(e^{i\theta_0})$ is a critical point of $U_g$, the second derivative of $U_g$ at $s$ along the curve is smaller than $-2$, and so the one in the normal direction is positive. As in Proposition~\ref{prop:looppoly}, $s$ is a nondegenerate loop saddle at the simple zero $\Phi(1)$, and its bulb $\Phi(\DD)$ contains exactly one zero. By Runge's theorem $g$ is a uniform limit of polynomials on a neighbourhood of the closed bulb. The proof of Lemma~\ref{lem:bulbpersist} uses the functions only in such a neighbourhood, so the claim follows with \cite[Lemma~10.1]{Iva1}.
 
-It remains to find $\Phi$ and $\beta$. The file \texttt{code/bulb\_one\_zero.txt} contains such data with $d=42$ and $\beta=0.865521\,i$; up to a common positive factor the coefficients of $\Phi'$ are Gaussian rationals. In the variable $t=\cot\frac\theta2$, $Q$ is the quotient of a polynomial of degree $85$ with rational coefficients by a positive polynomial. The program \texttt{code/cert\_bulb.py} verifies that this polynomial has exactly one real zero (by rigorous root isolation, and again by a Sturm sequence in exact arithmetic), and, in ball arithmetic, that $Q'(\theta_0)+2|\Phi'(e^{i\theta_0})|^2=-0.00207\ldots<0$. It also shows that $(\Phi(z)-\Phi(w))/(z-w)$ has no zero for $|z|=|w|=1$, by a covering of the torus and a Lipschitz bound. So $\Phi$ is injective on $\TT$ and has no critical point there. By the argument principle it takes every value at most once in $\DD$ and no value of $\Phi|_\TT$ in $\DD$, so it is injective on $\overline\DD$ and has no critical point in $\overline\DD$.
+It remains to find $\Phi$ and $\beta$. The file \texttt{code/bulb\_one\_zero.txt} contains such data with $d=42$ and $\beta=0.865521\,i$; up to a common positive factor the coefficients of $\Phi'$ are Gaussian rationals. In the variable $t=\cot\frac\theta2$, $Q$ is the quotient of a polynomial of degree $85$ with rational coefficients by a positive polynomial. The program \texttt{code/cert\_bulb.py} verifies that this polynomial has exactly one real zero (by rigorous root isolation, and again by a Sturm sequence in exact arithmetic), and, in ball arithmetic, that $Q'(\theta_0)+2|\Phi'(e^{i\theta_0})|^2=-0.00207\ldots<0$. It also verifies, in ball arithmetic, that $\Phi'$ has no zero in $\overline\DD$ and that $\psi(\theta)=\theta+\arg\Phi'(e^{i\theta})$ satisfies $\psi(\theta_1)-\psi(\theta_2)<\frac45\pi$ for all $\theta_1<\theta_2$. By continuity, and by the minimum principle for the harmonic functions $z\mapsto t+\arg\Phi'(e^{it}z)-\arg\Phi'(z)$, $t>0$, there is $\eps>0$ such that the same bound with $\pi$ in place of $\frac45\pi$ holds on all circles $|z|=r<1+\eps$. So by Kaplan's criterion $\Phi$ is close-to-convex, and hence injective, on a neighbourhood of $\overline\DD$ \cite[Theorems~1 and~2]{Kap52}.
 \end{remark}
 
 \section{Configurations}\label{sec:config}
@@ -772,7 +782,7 @@ Since $e_s\subset\partial B(a)$ for some $a\in F$, we have $a\in\{a_1(s),a_2(s)\
 \end{proof}
 
 \begin{remark}\label{rem:readings}
-Question~12.5 speaks of finite parts of the skeleton. We read them as patches, which carry the information which faces are basins; in particular, a patch shows all edges of $K$ at its interior vertices. Without this information one may ask whether there is a finite plane multigraph that almost surely is not equivalent to any finite subgraph of $K$, that is, to a finite union of closed edges and vertices of $K$. Theorem~\ref{thm:degree} says nothing about this question, because a vertex of degree one of a finite subgraph may have further edges in $K$.
+Question~12.5 speaks of finite parts of the skeleton. We read them as patches, which carry the information which faces are basins; in particular, a patch shows all edges of $K$ at its interior vertices. Without this information the answer is different: by Theorem~\ref{thm:sub} every finite plane multigraph is equivalent to a finite subgraph of $K$ with positive probability. This does not contradict Theorem~\ref{thm:degree}, because a vertex of degree one of a finite subgraph may have further edges in $K$.
 \end{remark}
 
 \section{Soft realisation}\label{sec:soft}
@@ -1337,19 +1347,138 @@ The observations in this section are numerical evidence, not proofs.
 \end{itemize}
 Thus thetas are much rarer than the independence heuristic predicts. Nevertheless, they occur with positive probability by Theorem~\ref{thm:theta}, and by Corollary~\ref{cor:theta} the equality $\deg(m)-M(m)=\ell(m)$ fails with positive probability; these samples suggest that this probability is small.
 
+\section{Finite subgraphs of the skeleton}\label{sec:subgraphs}
+
+In this section we prove Theorem~\ref{thm:sub}. Vertices of degree zero are allowed. The letter $C$ denotes positive constants that may depend on $\Gamma$ and on the functions chosen in Section~\ref{sec:averaged}, but not on the parameter $\eta$ introduced in Section~\ref{sec:sweep}; $c>0$ denotes small constants of the same kind.
+
+\subsection{Normal form}\label{sec:normal}
+It suffices to consider connected multigraphs $\Gamma$ with at least one edge. Indeed, by adding edges we can enlarge every finite plane multigraph $\Gamma_0$ to such a $\Gamma$ with the same vertices. If a homeomorphism $H$ maps $\Gamma$ onto a finite subgraph of $K$, then it maps $\Gamma_0$ onto a finite subgraph of $K$, and every bounded face of $H(\Gamma_0)$ contains a bounded face of $H(\Gamma)$, because it is a nonempty open set and every face of $H(\Gamma)$ that meets it lies in it.
+
+Every finite plane multigraph is mapped by an orientation-preserving homeomorphism of the plane onto one whose edges are polygonal arcs \cite[Chapter~10]{Moi77}. After smoothing the corners we may therefore assume that the edges of $\Gamma$ are smooth and that there is $\rho\in(0,1)$ such that the closed disks $\overline{D(v,4\rho)}$, $v$ a vertex, are pairwise disjoint and each of them meets $\Gamma$ in $v$ and $\deg(v)$ radii. We parametrise every edge by arc length, $e:(0,\ell_e)\to\C$; then $\ell_e\ge8\rho$. There is $y_0\in(0,\frac\rho4)$ such that the maps $(t,y)\mapsto e(t)+iy\,e'(t)$ are diffeomorphisms of $[\frac\rho2,\ell_e-\frac\rho2]\times[-y_0,y_0]$ onto pairwise disjoint sets, the \emph{tubes}, that meet the disks $D(v,4\rho)$ only near the corresponding radii. In the tubes we use the coordinates $(t,y)$; the metric is $(1-\varkappa_e(t)y)^2dt^2+dy^2$ with the curvature $\varkappa_e$ of $e$, which vanishes for $t\le4\rho$ and for $t\ge\ell_e-4\rho$.
+
+\subsection{The averaged potential}\label{sec:averaged}
+\begin{lemma}\label{lem:averaged}
+There is a function $G\in C^{1,1}(\C)$ with the following properties. Put $\kappa=1+\frac12\Delta G$.
+\begin{itemize}
+\item[(a)] $G(z)=-\frac12|z-v|^2$ on $D(v,\rho)$ for every vertex $v$, and on $D(v,\frac52\rho)$ the function $G$ depends only on $|z-v|$ and is strictly decreasing in $|z-v|$, with nonvanishing derivative for $|z-v|>0$.
+\item[(b)] $\kappa=0$ on $\bigcup_vD(v,\rho)$, and $\frac12\le\kappa\le C$ on the rest of the plane, where $\kappa$ is smooth up to the circles $\partial D(v,\rho)$.
+\item[(c)] $y\,\partial_yG\le0$ in the tubes; in particular $\partial_yG=0$ on the edges.
+\item[(d)] On every edge $e$ the function $t\mapsto G(e(t))$ has exactly one critical point $t_e$; it is a nondegenerate minimum, and near $e(t_e)$ the function $G$ does not depend on $y$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+Let $0<\alpha<\frac\rho4$, and let $\chi$ be a smooth nonincreasing function on $[\rho,\frac52\rho]$ with $\chi(\rho)=1$ and $\chi=0$ on $[2\rho,\frac52\rho]$. We put $G=\beta(|z-v|)$ on $D(v,\frac52\rho)$, where $\beta(0)=0$, $\beta'(r)=-r$ on $[0,\rho]$ and $\beta'(r)=-\alpha-\frac1r(\rho^2-\alpha\rho)\chi(r)$ on $[\rho,\frac52\rho]$. Then $\Delta G=(r\beta')'/r$ is $-2$ for $r<\rho$, and for $r>\rho$ it is at least $-\alpha/r\ge-1$. For $r\ge2\rho$ we have $\beta'(r)=-\alpha$.
+
+Off the disks $D(v,2\rho)$ let $G=\beta(2\rho)-\alpha F$, where the function $F\in C^\infty(\C\setminus\bigcup_vD(v,2\rho))$ does not depend on $\alpha$ and is constant outside a large disk. We require that $F(z)=|z-v|-2\rho$ on $D(v,\frac52\rho)$, which agrees with the definition above, and that in the tube of $e$, for $2\rho\le t\le\ell_e-2\rho$,
+\[
+F=\chi_e(t)\bigl((t^2+y^2)^{1/2}-2\rho\bigr)+(1-\chi_e(t))\varphi_e(t)
+\]
+in the half of $e$ that begins at $v$, where $\chi_e$ is a smooth cut-off function with $\chi_e=1$ for $t\le\frac{11}4\rho$ and $\chi_e=0$ for $t\ge3\rho$, and similarly in the other half. Here $\varphi_e$ is a smooth function on $[2\rho,\ell_e-2\rho]$ with $\varphi_e(t)=t-2\rho$ for $t\le3\rho$ and $\varphi_e(t)=\ell_e-2\rho-t$ for $t\ge\ell_e-3\rho$, and with exactly one critical point $t_e$, a nondegenerate maximum. Since $\Delta F$ is bounded, $\kappa=1-\frac12\alpha\Delta F\ge\frac12$ if $\alpha$ is small, and we fix such an $\alpha$. This proves (a) and (b). In the tubes $y\,\partial_yF=\chi_e(t)y^2(t^2+y^2)^{-1/2}\ge0$ off the disks $D(v,2\rho)$, and $y\,\partial_yG=\beta'(r)y^2/r\le0$ in these disks, which is (c). On the edge, $F=\varphi_e(t)$ for $2\rho\le t\le\ell_e-2\rho$, and $G$ is strictly decreasing in the distance from $v$ near $v$; this gives (d).
+\end{proof}
+
+We fix $G$. If the zeros of an entire function $g$ are distributed with the density $\kappa/\pi$ on a large scale, then $U_g$ is close to $G$ in the mean, after a change of scale, but it tends to $-\infty$ at the zeros. We now remove the zeros near $\Gamma$.
+
+\subsection{Sweeping}\label{sec:sweep}
+For small $\eta>0$ let $O$ be the union of the disks $D(v,\rho)$ and of the strips $\{\frac\rho2<t<\ell_e-\frac\rho2,\ |y|<\eta\}$ in the tubes. Let $q$ be the continuous function on $\C$ with $q=0$ off $O$ and $\Delta q=-2\kappa$ in $O$, and put
+\[
+W=G+q .
+\]
+
+\begin{lemma}\label{lem:sweep}
+We have $q\ge0$, $\Delta q\ge-2\kappa\mathbf 1_O$ in $\C$, $\Delta W=-2$ in $O$ and $\Delta W\ge-2$ in $\C$, all in the sense of distributions. So $\nu=\frac1{2\pi}(\Delta W+2)$ is a positive measure with $\nu(O)=0$, and $\nu\ge\frac1{2\pi}\,dA$ on $\C\setminus\overline O$.
+\end{lemma}
+
+\begin{proof}
+The function $q$ is superharmonic in $O$ with boundary values $0$, so $q\ge0$. For $\tau>0$ the set $\{q>\tau\}$ has compact closure in $O$. By Kato's inequality $\Delta(q-\tau)^+\ge\mathbf 1_{\{q>\tau\}}\Delta q\ge-2\kappa\mathbf 1_O$, and $\tau\to0$ gives the second claim. In $O$ we have $\Delta W=2\kappa-2-2\kappa=-2$. In $\C$ we have $\Delta W\ge2\kappa-2-2\kappa\mathbf 1_O\ge-2$, and $\Delta W=2\kappa-2\ge-1$ in $\C\setminus\overline O$.
+\end{proof}
+
+\begin{lemma}\label{lem:q}
+Let $E=\{z\in O:\dist(z,\partial O)\ge\frac\eta8\}$. For small $\eta$ the following estimates hold.
+\begin{itemize}
+\item[(a)] $0\le q\le C\eta^2$, and $|\nabla q|\le C\eta$ on $E$; on $D(v,\frac\rho2)$ we have $|\nabla q|+|D^2q|\le C\eta^2$.
+\item[(b)] Let $\varsigma\in(0,1)$. For $(1+\varsigma)\rho\le t\le\ell_e-(1+\varsigma)\rho$ and $|y|\le\frac34\eta$ we have $q=\kappa(e(t))(\eta^2-y^2)+q_1$ with $|\nabla q_1|\le C_\varsigma\eta^2$ and $|D^2q_1|\le C_\varsigma\eta$, where $C_\varsigma$ may depend on $\varsigma$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(a) Let $Q=\max q$. Since $q$ is harmonic in the disks $D(v,\rho)$ and vanishes on their boundaries off the strips, $Q=q(z_0)$ for a point $z_0$ in the closure of one of the strips and outside the disks $D(v,\rho)$. Let $z_0$ have the coordinates $(t_0,y_1)$, where we measure $t$ from the nearer end of the edge. The disk $D(z_0,4\eta)$ contains the points with $t_0<t<t_0+2\eta$ and $\eta<|y|<2\eta$ on the side of $y_1$, up to a relative error $O(\eta)$, and they do not belong to $O$. So a fixed proportion $c$ of the area of $D(z_0,4\eta)$ lies outside $O$. By Lemma~\ref{lem:sweep}, $q+\frac12C|z-z_0|^2$ is subharmonic, hence
+\[
+Q=q(z_0)\le\frac1{|D(z_0,4\eta)|}\int_{D(z_0,4\eta)}q\,dA+C\eta^2\le(1-c)Q+C\eta^2 .
+\]
+So $Q\le C\eta^2$. The gradient bounds are interior estimates for $\Delta q=-2\kappa$ on disks of radius $\frac\eta8$, and for the harmonic function $q$ on $D(v,\rho)$.
+
+(b) Let $q_0=\kappa(e(t))(\eta^2-y^2)$ and consider $q_1=q-q_0$ on the part $(1+\frac\varsigma2)\rho\le t\le\ell_e-(1+\frac\varsigma2)\rho$, $|y|\le\eta$, of the strip. There $\kappa$ is smooth, and in the coordinates $(t,y)$ one finds $\Delta q_0=-2\kappa(e(t))+O(\eta)$. So $|\Delta q_1|\le C\eta$, and $\Delta q_1$ has bounded first derivatives. Moreover $q_1=0$ for $|y|=\eta$ and $|q_1|\le C\eta^2$ by (a). Let $t_1<t_2$ be the end points of the interval for $t$. For small $\eta$ the function
+\[
+b=C\eta\,(\eta^2-y^2)+C\eta^2\cos\frac{\pi y}{4\eta}\Bigl(e^{-(t-t_1)/2\eta}+e^{-(t_2-t)/2\eta}\Bigr)
+\]
+satisfies $\Delta b\le-C\eta$, because $\frac{\pi^2}{16}>\frac14$, and $b\ge|q_1|$ on the boundary, if the constants are suitable. By the maximum principle $|q_1|\le b\le C_\varsigma\eta^3$ for $(1+\frac34\varsigma)\rho\le t\le\ell_e-(1+\frac34\varsigma)\rho$. Interior estimates on disks of radius $\frac\eta8$ give (b).
+\end{proof}
+
+\subsection{The ascending flow}
+\begin{proposition}\label{prop:ridge}
+If $\eta$ is sufficiently small, then the following holds for every function $\widetilde W$ of class $C^2$ on a neighbourhood of $E$ with $|\widetilde W-W|+|\nabla(\widetilde W-W)|+|D^2(\widetilde W-W)|\le\eta^3$ on $E$. For every vertex $v$ there is a nondegenerate local maximum $m_v\in D(v,\frac\rho2)$ of $\widetilde W$, and for every edge $e$ there is a nondegenerate saddle $s_e$ of $\widetilde W$ in the tube of $e$, such that the two trajectories of $\dot z=\nabla\widetilde W$ that start at $s_e$ stay in $E$ and converge to the points $m_v$ that belong to the two ends of $e$. The points $m_v$ and the edges formed by the points $s_e$ and these trajectories form a finite plane multigraph $\widetilde\Gamma\subset E$ that is equivalent to $\Gamma$, by a homeomorphism that maps $v$ to $m_v$ and preserves the unbounded face.
+\end{proposition}
+
+\begin{proof}
+We write $\widetilde W=G+q+h$, so that $h$ and its derivatives of order at most $2$ are bounded by $\eta^3$ on $E$. ``Trajectory'' means trajectory of $\dot z=\nabla\widetilde W$. In the tubes, $\dot t=(1-\varkappa_ey)^{-2}\partial_t\widetilde W$ and $\dot y=\partial_y\widetilde W$.
+
+\emph{Near the vertices.} On $D(v,\frac\rho2)$ we have $\widetilde W=-\frac12|z-v|^2+q+h$, so by Lemma~\ref{lem:q}(a) the Hessian is $-I+O(\eta^2)$ and $|\nabla\widetilde W(v)|\le C\eta^2$. So $\widetilde W$ has exactly one critical point $m_v$ in this disk, a nondegenerate local maximum, and $|m_v-v|\le C\eta^2$. Let $D_v=D(v,\rho-\frac\eta2)$. On $D_v\cup\{z\in E:\frac\rho2\le|z-v|\le2\rho\}$ we have, by Lemmas~\ref{lem:averaged}(a) and~\ref{lem:q}(a),
+\begin{equation}\label{eq:inward}
+\nabla\widetilde W=\nabla G+O(\eta),\qquad\ip{\nabla G(z)}{z-v}\le-c\,|z-v|\ \text{ if }|z-v|\ge\tfrac\rho2 .
+\end{equation}
+Since $\nabla\widetilde W(m_v)=0$, it follows that $\ip{\nabla\widetilde W(z)}{z-m_v}<0$ on $D_v\setminus\{m_v\}$: on $D(v,\frac\rho2)$ by concavity, and on the rest because $\nabla G=-(z-v)$. Hence every trajectory that enters $\overline{D_v}$ stays there, and $|z-m_v|$ decreases strictly along it to $0$.
+
+\emph{In the strips.} Fix $\varsigma\in(0,1)$, to be chosen below. For $(1+\varsigma)\rho\le t\le\ell_e-(1+\varsigma)\rho$ and $\frac\eta8\le|y|\le\frac\eta2$ we have by Lemmas~\ref{lem:averaged}(b),~(c) and~\ref{lem:q}(b)
+\[
+y\,\partial_y\widetilde W\le-2\kappa(e(t))y^2+C_\varsigma\eta^2|y|<0
+\]
+if $\eta$ is small. So $|y|$ decreases along trajectories there. By Lemma~\ref{lem:averaged}(c), $\partial_t\partial_yG=0$ for $y=0$; hence $\partial_t\widetilde W(t,y)=\frac d{dt}G(e(t))+O(\eta^2)$ for $|y|\le\frac\eta2$, with a constant that depends on $\varsigma$. By Lemma~\ref{lem:averaged}(d) this has the sign of $t-t_e$ if $|t-t_e|\ge C_\varsigma\eta^2$.
+
+\emph{The saddles.} Let $c_1>0$ be small and consider the box $|t-t_e|\le c_1$, $|y|\le\frac\eta2$, in which $G$ does not depend on $y$. There
+\[
+\partial_t^2\widetilde W\ge c,\qquad\partial_y^2\widetilde W=-2\kappa(e(t))+O(\eta)\le-\tfrac12,\qquad\partial_t\partial_y\widetilde W=O(\eta).
+\]
+By the previous paragraph, $\partial_t\widetilde W$ has the sign of $t-t_e$ on the sides $|t-t_e|=c_1$ and $\partial_y\widetilde W$ has the sign of $-y$ on the sides $|y|=\frac\eta2$. So $\widetilde W$ has a critical point $s_e$ in the box, and it is the only one, since the field $(\partial_t\widetilde W,-\partial_y\widetilde W)$ is strictly monotone. It is a nondegenerate saddle, and its coordinates $(t',y')$ satisfy $|t'-t_e|+|y'|\le C_\varsigma\eta^2$. The bounds for the second derivatives show that the sets $\{\pm(t-t')\ge|y-y'|\}$ are invariant under the flow in the box, and that $\pm(t-t')$ increases along trajectories in them. Each of these two sets contains one of the two trajectories that start at $s_e$. These trajectories leave the box through the sides $|t-t_e|=c_1$, and $|y|\le\frac\eta8$ on them, by the previous paragraph.
+
+\emph{From the saddles to the maxima.} Follow the trajectory that starts at $s_e$ in the direction of the end $v$ of $e$, and measure $t$ from $v$. By the paragraph on the strips, $t$ decreases and $|y|\le\frac\eta8$ until $t=(1+\varsigma)\rho$. For $\rho-\eta\le t\le(1+\varsigma)\rho$ and $|y|\le\frac\eta2$ the point lies in $E$ and \eqref{eq:inward} applies. So $\dot t\le-c$, and since $y\,\partial_yG\le0$, $|y|$ grows at most at the rate $C\eta$. Here $c$ and $C$ do not depend on $\varsigma$. So up to $t=\rho-\eta$ the growth of $|y|$ is at most $C(\varsigma+\eta)\eta$. We choose $\varsigma$ so small that this is less than $\frac\eta8$ for small $\eta$. Then the trajectory reaches a point with $t=\rho-\eta$ and $|y|\le\frac\eta4$. This point lies in $D_v$, and from there the trajectory converges to $m_v$.
+
+\emph{The graph.} Trajectories with different starting points or directions are disjoint, and they contain no critical point. So $\widetilde\Gamma$ is a finite plane multigraph, and $v\mapsto m_v$, $e\mapsto s_e$ defines an isomorphism of abstract multigraphs from $\Gamma$ onto $\widetilde\Gamma$, which respects the ends of the edges. In $D_v$ every point of the edges of $\widetilde\Gamma$ moves inward with speed at least $c$ and in the angular direction with speed $O(\eta)$ until it reaches $D(v,\frac\rho2)$. So the edges of $\widetilde\Gamma$ that end at $m_v$ cross the circle $\partial D(v,\frac\rho2)$ at distance $O(\eta)$ from the corresponding radii of $\Gamma$, and their cyclic order on this circle is that of the radii. Since $|z-m_v|$ decreases strictly along them, this is also their cyclic order at $m_v$. So the isomorphism preserves the rotation systems, and by the rotation principle for connected graphs \cite[Section~3.2]{MT01} there is an orientation-preserving homeomorphism $H$ of the Riemann sphere with $H(\Gamma)=\widetilde\Gamma$ that induces it. (As in the proof of Theorem~\ref{thm:soft}, the principle applies because the graphs are tame.) Let $e$ be an edge on the boundary of the unbounded face of $\Gamma$. A point of $\{t=t_e,\ 0<|y|<y_0\}$ on the corresponding side of $e$ can be joined to infinity in the complement of $\Gamma$, at a positive distance from $\Gamma$. The graph $\widetilde\Gamma$ lies in the $C\eta$-neighbourhood of $\Gamma$; in the disks $D(v,\frac\rho2)$ this follows from $\nabla\widetilde W=-(z-v)+O(\eta^2)$. So for small $\eta$ the same path avoids $\widetilde\Gamma$, and it begins on the same side of the edge of $s_e$. Since $H$ preserves the orientation and maps $e$ to the edge of $s_e$ with the same direction, $H$ maps the unbounded face of $\Gamma$ onto that of $\widetilde\Gamma$. After composing $H$ with a homeomorphism supported in the latter we may assume that $H(\infty)=\infty$.
+\end{proof}
+
+\subsection{Zeros instead of a measure}
+Let $\mathcal F$ be a bounded face of $\Gamma$. For every vertex $v$ the set $\mathcal F\cap D(v,4\rho)$ is a union of open sectors with vertex $v$, because $\Gamma$ has no isolated vertices. So $\mathcal F'=\mathcal F\setminus\bigcup_v\overline{D(v,\rho)}$ is connected. We fix an edge $e$ on the boundary of $\mathcal F$, a closed disk $\Delta\subset\mathcal F'$, and a path in $\mathcal F'$ from a point of $\Delta$ to a point of $\{t=t_e,\ 0<|y|<y_0\}$ on the side of $e$ on which $\mathcal F$ lies. After this has been done for all bounded faces, we fix $\eta$ as in Proposition~\ref{prop:ridge}, and so small that these disks and paths are disjoint from $\overline O$. Changing the disks slightly we may assume that $\nu(\partial\Delta)=0$. Let $D_0$ be a disk with centre $0$ that contains $\overline O$ and the disks $\Delta$, let $\nu_0$ be the restriction of $\nu$ to $D_0$, and let $\mu=\nu_0(D_0)$. By Lemma~\ref{lem:sweep} the function
+\[
+W(z)+\frac12|z|^2-\int\log|z-w|\,d\nu_0(w)
+\]
+is harmonic in $D_0$. It is the real part of a holomorphic function, so there are polynomials $h_j$ such that $\Re h_j$ converges to it locally uniformly in $D_0$ with all derivatives. For $N\in\N$ choose points $w_1,\dots,w_N$ in the support of $\nu_0$, depending on $N$, such that $\frac\mu N\sum_{i\le N}\delta_{w_i}\to\nu_0$ weakly as $N\to\infty$. This support is disjoint from the open set $O$ and hence at a positive distance from $E$. So $\frac\mu N\sum_i\log|z-w_i|$ converges to $\int\log|z-w|\,d\nu_0(w)$ in $C^2$ on a neighbourhood of $E$. Let $R=(N/\mu)^{1/2}$ and
+\[
+g_N(z)=e^{R^2h_j(z/R)}\prod_{i=1}^N\Bigl(\frac zR-w_i\Bigr).
+\]
+Then $R^{-2}U_{g_N}(Rz)=\Re h_j(z)+\frac\mu N\sum_i\log|z-w_i|-\frac12|z|^2$. Hence, for a suitable choice of $j=j(N)$, the functions $R^{-2}U_{g_N}(R\,\cdot)$ converge to $W$ in $C^2$ on a neighbourhood of $E$. The number of points $w_i$ in $\Delta$ is $\frac N\mu(\nu_0(\Delta)+o(1))$, which tends to infinity because $\nu_0(\Delta)\ge\frac{|\Delta|}{2\pi}>0$. We fix $N$ so large that $R^{-2}U_{g_N}(R\,\cdot)$ satisfies the hypothesis of Proposition~\ref{prop:ridge} with $\frac12\eta^3$ in place of $\eta^3$ and that each disk $\Delta$ contains at least $k$ of the points $w_i$; moving the circles $\partial\Delta$ slightly we may assume that none of them contains a point $w_i$. For all $f$ close to $g_N$ the function $\widetilde W=R^{-2}U_f(R\,\cdot)$ then satisfies the hypothesis of Proposition~\ref{prop:ridge}, because $g_N$ has no zeros on $R\cdot E$, and by Hurwitz's theorem $f$ has at least $k$ zeros in each disk $R\cdot\Delta$.
+
+\begin{proof}[Proof of Theorem~\textup{\ref{thm:sub}}]
+Let $f\in\cP_1$ be close to $g_N$, and let $\widetilde\Gamma$ be the graph of Proposition~\ref{prop:ridge} for $\widetilde W=R^{-2}U_f(R\,\cdot)$. The dilation $z\mapsto Rz$ maps the critical points of $\widetilde W$ to those of $U_f$ with their types, and the trajectories of $\dot z=\nabla\widetilde W$ to gradient curves of $U_f$, traced upward. So $R\cdot\widetilde\Gamma$ is formed by local maxima of $U_f$ and by the edges $e_s$ of $K$ for the saddles $s=Rs_e$. It is a finite subgraph of $K$ and equivalent to $\Gamma$. Let $H$ be the homeomorphism in Proposition~\ref{prop:ridge}. Every bounded face of $\widetilde\Gamma$ is $H(\mathcal F)$ for a bounded face $\mathcal F$ of $\Gamma$. It is the face of $\widetilde\Gamma$ on that side of the edge of $s_e$ that corresponds to the side of $e$ on which $\mathcal F$ lies. The disk $\Delta$ and the path chosen for $\mathcal F$ are disjoint from $\overline O\supset\widetilde\Gamma$, and the path ends on this side of the edge of $s_e$; so $\Delta\subset H(\mathcal F)$. Hence every bounded face of $R\cdot\widetilde\Gamma$ contains at least $k$ zeros of $f$. By \cite[Lemma~10.1]{Iva1} the set of $f$ in question has positive probability.
+
+Every finite plane multigraph is equivalent to one with rational vertices and polygonal edges with rational corners. So there are countably many equivalence classes, and for the second statement it suffices to consider one $\Gamma$ and one $k$. It follows from Lemma~\ref{lem:infinitely} in the same way as part~(c) of Theorem~\ref{thm:isthmus}.
+\end{proof}
+
 \section{Open problems}\label{sec:open}
 
 \begin{itemize}
-\item[(1)] \emph{Which configurations occur?} By Theorem~\ref{thm:degree} an admissible configuration that occurs with positive probability has no vertex of degree one. Does every admissible configuration without a vertex of degree one occur with positive probability? We know no counterexample. For configurations without cut edges one could try to verify the hypotheses of Theorem~\ref{thm:soft}, but we do not know a general construction. With cut edges, the simplest open case may be the configuration in Figure~\ref{fig:configs}(d). Remark~\ref{rem:onezero} gives a bulb with exactly one zero, and by Theorem~\ref{thm:degree} the part of $K$ in such a bulb is a cycle around the zero and a path from it to the saddle; but we do not control the boundary of the basin that surrounds it.
+\item[(1)] \emph{Which configurations occur?} By Theorem~\ref{thm:degree} an admissible configuration that occurs with positive probability has no vertex of degree one. Does every admissible configuration without a vertex of degree one occur with positive probability? We know no counterexample. By Theorem~\ref{thm:soft} it would suffice to realise the configuration in a structurally stable way by some entire function, but we do not know a general construction. A simple open case is the configuration in Figure~\ref{fig:configs}(d), which has a cut edge. Remark~\ref{rem:onezero} gives a bulb with exactly one zero, and by Theorem~\ref{thm:degree} the part of $K$ in such a bulb is a cycle around the zero and a path from it to the saddle; but we do not control the boundary of the basin that surrounds it. Theorem~\ref{thm:sub} does not help here, because in its proof the vertices have a large degree in $K$ and the bounded faces contain many zeros. Nor does it apply to finite induced subgraphs of $K$, that is, to finite sets of vertices with all edges of $K$ between them; we do not know whether there is a restriction for these.
 \item[(2)] \emph{Frequencies.} What are the expected numbers per unit area of loop saddles, of vertices of degree two and of thetas? The proofs in this paper give positive lower bounds, which are extremely small.
 \item[(3)] \emph{Other surfaces.} Theorem~\ref{thm:sink} holds for the flat and for the hyperbolic metric, and it fails for large domains on the sphere. For which metrics on the disk does it hold? Is nonpositive curvature sufficient?
-\item[(4)] \emph{The sphere.} \cite[Question~12.6]{NSV07} asks for a description of all skeletons that occur with positive probability for the gradient flow on the Riemann sphere of $V(z)=\sum_i\log|z-a_i|-\frac N2\log(1+|z|^2)$, where $a_1,\dots,a_N$ are independent and uniformly distributed on the sphere. Theorem~\ref{thm:sink} is not available for this finite model in general, since it fails for large domains on the sphere.
+\item[(4)] \emph{The sphere.} \cite[Question~12.6]{NSV07} asks for a description of all skeletons that occur with positive probability for the gradient flow on the Riemann sphere of $V(z)=\sum_i\log|z-a_i|-\frac N2\log(1+|z|^2)$, where $a_1,\dots,a_N$ are independent and uniformly distributed on the sphere. There is an analogue of Theorem~\ref{thm:degree} for this finite model \cite{Iva3}. Although Theorem~\ref{thm:sink} fails for large domains on the sphere, its last statement remains true for the problem $\Delta V=-2$ on simply connected domains of area at most $2\pi$ on the unit sphere, and this suffices: for $N\ge2$ the basins have area $4\pi/N\le2\pi$, and a bulb without points $a_i$ is contained in the closure of one basin. So for every configuration of $N\ge2$ points without degenerate critical points and without saddle connections every vertex of the skeleton has degree at least two; for $N=3$ there are no isthmuses either. For general $N$ no description of all skeletons is known.
 \end{itemize}
 
 \subsection*{Acknowledgments}
 The proofs in this paper were generated using Grok Bot using Grok Build.
 
 \begin{thebibliography}{PWPK10}
+
+\bibitem[AGM01]{AGM01}
+D. Auroux, D. Gayet and J.-P. Mohsen, \emph{Symplectic hypersurfaces in the complement of an isotropic submanifold}, Math. Ann. \textbf{321} (2001), no.~4, 739--754.
 
 \bibitem[BB99]{BB99}
 R. Ba\~nuelos and K. Burdzy, \emph{On the ``hot spots'' conjecture of J. Rauch}, J. Funct. Anal. \textbf{164} (1999), no.~1, 1--33.
@@ -1362,6 +1491,9 @@ Y. Canzani and P. Sarnak, \emph{Topology and nesting of the zero set components 
 
 \bibitem[Die17]{Die17}
 R. Diestel, \emph{Graph theory}, 5th ed., Grad. Texts in Math., vol.~173, Springer, Berlin, 2017.
+
+\bibitem[DJYZ26]{DJYZ26}
+H. Deng, X. Jiang, X. Yang and J. Zou, \emph{Strict hot spots of second Neumann eigenfunctions on simply connected Lipschitz domains in two-dimensional space forms}, unrefereed preprint, 2026, arXiv:2611.38451.
 
 \bibitem[DLMF]{DLMF}
 F.~W.~J. Olver et al. (eds.), \emph{NIST Digital Library of Mathematical Functions}, \texttt{https://dlmf.nist.gov/}, Chapters~20 and~23.
@@ -1402,11 +1534,20 @@ Curated by Paata Ivanisvili, \emph{Neighbouring basins of the gradient flow of t
 \bibitem[Iva2]{Iva2}
 Curated by Paata Ivanisvili, \emph{Tails of the number of neighbouring basins for the gradient flow of the Gaussian entire function potential}, preprint, 2026.
 
+\bibitem[Iva3]{Iva3}
+Curated by Paata Ivanisvili, \emph{Skeletons of gravitational allocation for random points on the sphere}, preprint, 2026.
+
+\bibitem[JJT91]{JJT91}
+H.~Th. Jongen, P. Jonker and F. Twilt, \emph{On the classification of plane graphs representing structurally stable rational Newton flows}, J. Combin. Theory Ser. B \textbf{51} (1991), no.~2, 256--270.
+
 \bibitem[JM20]{JM20}
 C. Judge and S. Mondal, \emph{Euclidean triangles have no hot spots}, Ann. of Math. (2) \textbf{191} (2020), no.~1, 167--211; Erratum, ibid. \textbf{195} (2022), no.~1, 337--362.
 
 \bibitem[Joh17]{Joh17}
 F. Johansson, \emph{Arb: efficient arbitrary-precision midpoint-radius interval arithmetic}, IEEE Trans. Comput. \textbf{66} (2017), no.~8, 1281--1292.
+
+\bibitem[Kap52]{Kap52}
+W. Kaplan, \emph{Close-to-convex schlicht functions}, Michigan Math. J. \textbf{1} (1952), no.~2, 169--185.
 
 \bibitem[Kra69]{Kra69}
 R. Krawczyk, \emph{Newton-Algorithmen zur Bestimmung von Nullstellen mit Fehlerschranken}, Computing \textbf{4} (1969), no.~3, 187--201.
@@ -1416,6 +1557,9 @@ Y. Li, \emph{Strict hot spots and absence of interior critical points on simply 
 
 \bibitem[MT01]{MT01}
 B. Mohar and C. Thomassen, \emph{Graphs on surfaces}, Johns Hopkins University Press, Baltimore, MD, 2001.
+
+\bibitem[Moi77]{Moi77}
+E.~E. Moise, \emph{Geometric topology in dimensions $2$ and $3$}, Grad. Texts in Math., vol.~47, Springer, New York, 1977.
 
 \bibitem[Moo77]{Moo77}
 R.~E. Moore, \emph{A test for existence of solutions to nonlinear systems}, SIAM J. Numer. Anal. \textbf{14} (1977), no.~4, 611--615.

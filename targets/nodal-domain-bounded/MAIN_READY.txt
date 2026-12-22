@@ -5,4 +5,4 @@ Target nodal-domain-bounded (problem N093, parts (a) and (b), m = 2). Constructo
 3. Tool: k increasing events of probability >= q occur together with probability >= eta(k,q,c1/c2) > 0, uniformly in the scale (conditional FKG and Borell's reverse hypercontractivity).
 Not covered: the random plane wave.
 Time: 00:55 PT, 22 December 2026
-md5 of constructor_A.md: e0b84da979de7dca0c84b129af556533
+md5 of constructor_A.md: eadc31cd768b7719215aecf0d6888f70

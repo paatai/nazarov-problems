@@ -6,4 +6,4 @@ Target nodal-half-plane (problem N093, part (a), m = 2, random plane wave includ
 4. Rates for isotropic fields with spectrum in an annulus (uses Theorem 2 of nodal-large-components): nodal lines starting on a unit segment of the boundary reach distance R in H with probability <= C R^(-c); the nodal domain of a boundary point in H has diameter > R with probability <= C (log R)^(-c).
 Not claimed: boundedness in the whole plane for the random plane wave.
 Time: 01:06 PT, 22 December 2026
-md5 of constructor_A.md: 5737b80030f532235d07fb8d5f86884e
+md5 of constructor_A.md: d16f7fecd646d07b0d8e0a2212ae801c

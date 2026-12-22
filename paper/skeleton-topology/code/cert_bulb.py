@@ -10,12 +10,12 @@ Verified:
      rational coefficients, odd degree and positive leading coefficient, which has exactly one real zero t0; the real zeros are
      counted twice, by the rigorous root isolation of FLINT and by a Sturm sequence in exact arithmetic;
  (2) q'(sigma) + 2 |Phi'(exp(i sigma))|^2 < 0 at the zero sigma, in ball arithmetic;
- (3) Phi is injective on the closed unit disk: |(Phi(z)-Phi(w))/(z-w)| > 0 for |z| = |w| = 1, by an adaptive covering of the
-     torus with a Lipschitz bound (binary64; rounding errors are far below the margin 1e-6), and the argument principle.
-Usage: python3 cert_bulb.py [data file]          (python-flint, numpy; about ten seconds)"""
+ (3) Phi' has no zero on the closed unit disk, and the continuous function psi(theta) = theta + arg Phi'(exp(i theta)) satisfies
+     psi(theta1) - psi(theta2) < 0.8 pi for theta1 < theta2, in ball arithmetic.  By Kaplan's criterion Phi is close-to-convex and
+     hence injective on a neighbourhood of the closed unit disk.
+Usage: python3 cert_bulb.py [data file]          (python-flint; a few seconds)"""
 import sys
-from math import gcd, pi
-import numpy as np
+from math import gcd
 from flint import acb, arb, ctx, fmpq, fmpq_poly, fmpz_poly
 
 ctx.prec = 256
@@ -105,41 +105,36 @@ total = dq+2*dphi2
 print("(2) q'(sigma) = %s, 2|Phi'|^2 = %s, sum = %s" % (dq.str(10), (2*dphi2).str(10), total.str(10)))
 assert total < 0
 
-phi = np.array([complex(a, b)/D for a, b in coef])/np.arange(1, d+1)  # Phi/lambda
-j = np.arange(1, d+1)
-lip = float(np.sum(np.abs(phi)*j*(j-1)/2))*(1+1e-9)                  # Lipschitz constant in each angle
-
-
-def quotient(z1, z2):
-    """sum_j phi_j sum_{k<j} z1^k z2^(j-1-k), elementwise"""
-    val, inner = np.zeros_like(z1), np.zeros_like(z1)
-    a = phi[d-1]*np.ones_like(z1)
-    cols = [a]
-    for k in range(d-2, -1, -1):
-        a = phi[k]+z2*a
-        cols.append(a)
-    for a in cols:                                                    # Horner in z1
-        val = val*z1+a
-    return val
-
-
-h = pi/64
-g = (np.arange(64)+.5)*2*h
-T1, T2 = [x.ravel() for x in np.meshgrid(g, g)]
-boxes, low, level = 0, 1e9, 0
-while T1.size:
-    v = np.empty(T1.size)
-    for i in range(0, T1.size, 200000):
-        v[i:i+200000] = np.abs(quotient(np.exp(1j*T1[i:i+200000]), np.exp(1j*T2[i:i+200000])))
-    bad = v <= 2*h*lip+1e-6
-    boxes += int((~bad).sum())
-    if (~bad).any():
-        low = min(low, float((v[~bad]-2*h*lip).min()))
-    T1, T2 = T1[bad], T2[bad]
-    h /= 2
-    T1 = np.concatenate([T1-h, T1-h, T1+h, T1+h])
-    T2 = np.concatenate([T2-h, T2+h, T2-h, T2+h])
-    level += 1
-    assert level < 14
-print("(3) |(Phi(z)-Phi(w))/(z-w)| > 0 on the torus: %d boxes, %d levels; smallest certified lower bound %.2e (for Phi/lambda)" % (boxes, level, low))
+# p(theta) = Phi'(exp(i theta))/lambda at theta_j = 2 pi j/num; |p(theta) - p_j| <= step*lip for theta in [theta_j, theta_(j+1)]
+ctx.prec = 100
+num = 2**16
+cc = [acb(f(a), f(b)) for a, b in c]
+step = 2*arb.pi()/num
+lip = sum((k*abs(x) for k, x in enumerate(cc)), arb(0))
+psi, err, low, turn, last = [], [], arb(10), arb(0), None
+for j in range(num+1):
+    x = acb(arb(2*j)/num).exp_pi_i()
+    p = acb(0)
+    for y in reversed(cc):
+        p = p*x+y
+    low = low.min(abs(p))
+    e = step*lip/abs(p)                                              # < 1, so |arg p(theta) - arg p_j| <= asin(e) on the interval
+    assert e < 1
+    if last is not None:
+        quot = p/last
+        assert quot.real > 0
+        turn += quot.arg()
+    last = p
+    psi.append(j*step+turn)
+    err.append(e.asin())
+assert abs(turn) < 1                                                 # winding number 0: Phi' has no zero in the disk
+drop, top = arb(0), None
+for r in range(2):                                                   # two periods: psi(theta + 2 pi) = psi(theta) + 2 pi
+    for j in range(num):
+        up = psi[j]+err[j]+step+2*arb.pi()*r
+        top = up if top is None else top.max(up)
+        drop = drop.max(top-(psi[j]-err[j]+2*arb.pi()*r))
+print("(3) |Phi'| > %s*lambda on the circle, winding number of Phi' = 0; psi drops by less than %s*pi" % (
+    (low-step*lip).lower().str(3, radius=False), (drop/arb.pi()).upper().str(4, radius=False)))
+assert drop < 4*arb.pi()/5
 print("RESULT: CERTIFIED")

@@ -1,0 +1,36 @@
+# a=0.1 b=0.13 (irrational ratio, s=0.6408): three ranges of radii, several dilations
+a=0.1 b=0.13 lambda=1         r in [1e-10,0.0001] pts=3000 | lambda^db*min: min 0.1750  1% 0.1750  10% 0.1872  50% 0.2062  90% 0.2425  max 0.4697 | mean of lambda^db*nu(B)/(2r)^s 0.458 | max list 288
+a=0.1 b=0.13 lambda=1.2345    r in [1e-10,0.0001] pts=3000 | lambda^db*min: min 0.1749  1% 0.1749  10% 0.1878  50% 0.2090  90% 0.2459  max 0.2667 | mean of lambda^db*nu(B)/(2r)^s 0.473 | max list 378
+a=0.1 b=0.13 lambda=1.61803   r in [1e-10,0.0001] pts=3000 | lambda^db*min: min 0.1745  1% 0.1745  10% 0.1869  50% 0.2072  90% 0.2628  max 0.3075 | mean of lambda^db*nu(B)/(2r)^s 0.493 | max list 296
+a=0.1 b=0.13 lambda=2.71828   r in [1e-10,0.0001] pts=3000 | lambda^db*min: min 0.1748  1% 0.1748  10% 0.1874  50% 0.2216  90% 0.2619  max 0.4150 | mean of lambda^db*nu(B)/(2r)^s 0.481 | max list 288
+a=0.1 b=0.13 lambda=4.4       r in [1e-10,0.0001] pts=3000 | lambda^db*min: min 0.1883  1% 0.1883  10% 0.1920  50% 0.2227  90% 0.2446  max 0.2643 | mean of lambda^db*nu(B)/(2r)^s 0.393 | max list 304
+a=0.1 b=0.13 lambda=7.77      r in [1e-10,0.0001] pts=3000 | lambda^db*min: min 0.1756  1% 0.1756  10% 0.1873  50% 0.2054  90% 0.2417  max 0.4892 | mean of lambda^db*nu(B)/(2r)^s 0.456 | max list 282
+a=0.1 b=0.13 lambda=0.31831   r in [1e-10,0.0001] pts=3000 | lambda^db*min: min 0.1804  1% 0.1804  10% 0.1824  50% 0.2015  90% 0.2652  max 0.3985 | mean of lambda^db*nu(B)/(2r)^s 0.488 | max list 280
+a=0.1 b=0.13 lambda=0.05      r in [1e-10,0.0001] pts=3000 | lambda^db*min: min 0.1771  1% 0.1771  10% 0.1895  50% 0.2257  90% 0.2539  max 0.4290 | mean of lambda^db*nu(B)/(2r)^s 0.451 | max list 292
+a=0.1 b=0.13 lambda=1         r in [1e-18,0.0001] pts=3000 | lambda^db*min: min 0.1750  1% 0.1750  10% 0.1785  50% 0.1972  90% 0.2192  max 0.2583 | mean of lambda^db*nu(B)/(2r)^s 0.452 | max list 288
+a=0.1 b=0.13 lambda=1.2345    r in [1e-18,0.0001] pts=3000 | lambda^db*min: min 0.1749  1% 0.1749  10% 0.1769  50% 0.1949  90% 0.2245  max 0.2667 | mean of lambda^db*nu(B)/(2r)^s 0.484 | max list 378
+a=0.1 b=0.13 lambda=1.61803   r in [1e-18,0.0001] pts=3000 | lambda^db*min: min 0.1745  1% 0.1745  10% 0.1770  50% 0.1935  90% 0.2200  max 0.2914 | mean of lambda^db*nu(B)/(2r)^s 0.468 | max list 296
+a=0.1 b=0.13 lambda=2.71828   r in [1e-18,0.0001] pts=3000 | lambda^db*min: min 0.1748  1% 0.1748  10% 0.1767  50% 0.1951  90% 0.2285  max 0.3756 | mean of lambda^db*nu(B)/(2r)^s 0.471 | max list 288
+a=0.1 b=0.13 lambda=4.4       r in [1e-18,0.0001] pts=3000 | lambda^db*min: min 0.1740  1% 0.1740  10% 0.1850  50% 0.2027  90% 0.2240  max 0.2638 | mean of lambda^db*nu(B)/(2r)^s 0.447 | max list 304
+a=0.1 b=0.13 lambda=7.77      r in [1e-18,0.0001] pts=3000 | lambda^db*min: min 0.1756  1% 0.1756  10% 0.1791  50% 0.1977  90% 0.2166  max 0.2571 | mean of lambda^db*nu(B)/(2r)^s 0.452 | max list 282
+a=0.1 b=0.13 lambda=0.31831   r in [1e-18,0.0001] pts=3000 | lambda^db*min: min 0.1772  1% 0.1772  10% 0.1804  50% 0.1962  90% 0.2162  max 0.2680 | mean of lambda^db*nu(B)/(2r)^s 0.453 | max list 280
+a=0.1 b=0.13 lambda=0.05      r in [1e-18,0.0001] pts=3000 | lambda^db*min: min 0.1771  1% 0.1771  10% 0.1807  50% 0.1978  90% 0.2201  max 0.2587 | mean of lambda^db*nu(B)/(2r)^s 0.452 | max list 292
+a=0.1 b=0.13 lambda=1         r in [1e-27,0.0001] pts=3000 | lambda^db*min: min 0.1750  1% 0.1750  10% 0.1785  50% 0.1913  90% 0.2057  max 0.2425 | mean of lambda^db*nu(B)/(2r)^s 0.460 | max list 288
+a=0.1 b=0.13 lambda=1.2345    r in [1e-27,0.0001] pts=3000 | lambda^db*min: min 0.1749  1% 0.1749  10% 0.1769  50% 0.1914  90% 0.2079  max 0.2516 | mean of lambda^db*nu(B)/(2r)^s 0.463 | max list 378
+a=0.1 b=0.13 lambda=1.61803   r in [1e-27,0.0001] pts=3000 | lambda^db*min: min 0.1745  1% 0.1745  10% 0.1770  50% 0.1908  90% 0.2066  max 0.2349 | mean of lambda^db*nu(B)/(2r)^s 0.453 | max list 296
+a=0.1 b=0.13 lambda=2.71828   r in [1e-27,0.0001] pts=3000 | lambda^db*min: min 0.1748  1% 0.1748  10% 0.1767  50% 0.1914  90% 0.2063  max 0.2478 | mean of lambda^db*nu(B)/(2r)^s 0.458 | max list 288
+a=0.1 b=0.13 lambda=4.4       r in [1e-27,0.0001] pts=3000 | lambda^db*min: min 0.1740  1% 0.1740  10% 0.1771  50% 0.1905  90% 0.2063  max 0.2494 | mean of lambda^db*nu(B)/(2r)^s 0.452 | max list 304
+a=0.1 b=0.13 lambda=7.77      r in [1e-27,0.0001] pts=3000 | lambda^db*min: min 0.1756  1% 0.1756  10% 0.1791  50% 0.1920  90% 0.2044  max 0.2429 | mean of lambda^db*nu(B)/(2r)^s 0.461 | max list 282
+a=0.1 b=0.13 lambda=0.31831   r in [1e-27,0.0001] pts=3000 | lambda^db*min: min 0.1741  1% 0.1741  10% 0.1772  50% 0.1918  90% 0.2071  max 0.2434 | mean of lambda^db*nu(B)/(2r)^s 0.455 | max list 280
+a=0.1 b=0.13 lambda=0.05      r in [1e-27,0.0001] pts=3000 | lambda^db*min: min 0.1771  1% 0.1771  10% 0.1793  50% 0.1933  90% 0.2095  max 0.2476 | mean of lambda^db*nu(B)/(2r)^s 0.446 | max list 292
+# a=0.15 b=0.2 (s=0.7960)
+a=0.15 b=0.2 lambda=1         r in [1e-10,0.0001] pts=1500 | lambda^db*min: min 0.1723  1% 0.1728  10% 0.1802  50% 0.2203  90% 0.4155  max 0.8111 | mean of lambda^db*nu(B)/(2r)^s 0.570 | max list 1480
+a=0.15 b=0.2 lambda=1.2345    r in [1e-10,0.0001] pts=1500 | lambda^db*min: min 0.1695  1% 0.1700  10% 0.1790  50% 0.2207  90% 0.4474  max 0.9659 | mean of lambda^db*nu(B)/(2r)^s 0.622 | max list 1946
+a=0.15 b=0.2 lambda=1.61803   r in [1e-10,0.0001] pts=1500 | lambda^db*min: min 0.1740  1% 0.1745  10% 0.1876  50% 0.2295  90% 0.4609  max 0.9632 | mean of lambda^db*nu(B)/(2r)^s 0.650 | max list 1825
+a=0.15 b=0.2 lambda=3.3       r in [1e-10,0.0001] pts=1500 | lambda^db*min: min 0.1727  1% 0.1743  10% 0.1977  50% 0.2417  90% 0.3905  max 1.0267 | mean of lambda^db*nu(B)/(2r)^s 0.600 | max list 2096
+a=0.15 b=0.2 lambda=0.31831   r in [1e-10,0.0001] pts=1500 | lambda^db*min: min 0.1728  1% 0.1732  10% 0.1869  50% 0.2274  90% 0.4457  max 0.9303 | mean of lambda^db*nu(B)/(2r)^s 0.626 | max list 1992
+a=0.15 b=0.2 lambda=1         r in [1e-26,0.0001] pts=1500 | lambda^db*min: min 0.1683  1% 0.1688  10% 0.1754  50% 0.1990  90% 0.2300  max 0.4159 | mean of lambda^db*nu(B)/(2r)^s 0.626 | max list 1480
+a=0.15 b=0.2 lambda=1.2345    r in [1e-26,0.0001] pts=1500 | lambda^db*min: min 0.1695  1% 0.1700  10% 0.1755  50% 0.2014  90% 0.2321  max 0.4536 | mean of lambda^db*nu(B)/(2r)^s 0.615 | max list 1946
+a=0.15 b=0.2 lambda=1.61803   r in [1e-26,0.0001] pts=1500 | lambda^db*min: min 0.1700  1% 0.1711  10% 0.1777  50% 0.1997  90% 0.2299  max 0.4422 | mean of lambda^db*nu(B)/(2r)^s 0.619 | max list 1825
+a=0.15 b=0.2 lambda=3.3       r in [1e-26,0.0001] pts=1500 | lambda^db*min: min 0.1688  1% 0.1692  10% 0.1758  50% 0.1995  90% 0.2271  max 0.4790 | mean of lambda^db*nu(B)/(2r)^s 0.612 | max list 2096
+a=0.15 b=0.2 lambda=0.31831   r in [1e-26,0.0001] pts=1500 | lambda^db*min: min 0.1688  1% 0.1692  10% 0.1760  50% 0.1968  90% 0.2304  max 0.5458 | mean of lambda^db*nu(B)/(2r)^s 0.609 | max list 1992

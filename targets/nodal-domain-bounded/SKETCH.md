@@ -13,6 +13,6 @@ Target `nodal-domain-bounded`. Started 00:15 PT, 22 December 2026; rewritten 00:
 5. **Part (b).** Tassion's box-crossing argument uses boundedly many gluings per scale. Independence of distant annuli: mixing of topological events (Beliaev–Muirhead–Rivera), no positivity needed.
 6. **Examples.** Everything comparable to a Matérn density; $(b-|x|^2)e^{-|x|^2/2}$, $b>2$; any field with bounded compactly supported spectral density plus a small independent Matérn field.
 
-**What fails for the random plane wave.** A nonnegative covariance has spectral mass near $0$, so (C) fails; Severo's theorem also needs mass near $0$. (For half-planes see `nodal-half-plane`.)
+**What fails for the random plane wave.** A nonnegative covariance has spectral mass near $0$, so (C) fails; Severo's theorem also needs mass near $0$. (For half-planes and slit planes see `nodal-half-plane` and `nodal-slit-plane`.)
 
 **Rejected.** (i) Second moments only: $\operatorname{Var}\mathbb P(A|F_2)\le(1-c_1/c_2)\mathbb P(A)\mathbb P(A^c)$ gives the theorem only for $c_1/c_2$ near $1$ (first version, $c_1/c_2>\frac89$). (ii) Splitting off a positively correlated part with finite range: it does not help, the problem is the conditioning, not the range.

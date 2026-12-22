@@ -7,11 +7,11 @@ This report summarizes a research hunt (December 6–11 and 20–21, 2026) for s
 ## Summary
 
 - **Problems checked:** 237 problems were extracted from Nazarov's papers ([CATALOG.md](CATALOG.md)), and the current status of each was checked against the literature ([OPEN_STATUS.md](OPEN_STATUS.md)).
-- **Solved before this project:** 63 (citations in the README).
+- **Solved before this project:** 65 (citations in the README).
 - **Solved in this repository:** 78 (64 answered positively or constructively, 14 disproved).
 - **Partially solved in this repository:** 83 (the question itself remains open).
-- **Open, with no verified result of this project:** 13 (4 still open in the literature, 4 partially solved by others, 5 of unclear status).
-- **Papers:** 118 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
+- **Open, with no verified result of this project:** 11 (4 still open in the literature, 3 partially solved by others, 4 of unclear status).
+- **Papers:** 119 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
 
 A result counts as verified only if it passed both a hostile audit (with a literature check) and an independent blind reconstruction from the statements alone (at a second level, with key lemmas, when the first was inconclusive). Every paper then passed two independent paper audits, with all required fixes confirmed by both auditors.
 
@@ -19,12 +19,12 @@ A result counts as verified only if it passed both a hostile audit (with a liter
 
 | Category | Problems | Definition | Status |
 |---|--:|---|:-:|
-| SOLVED IN THE LITERATURE | 63 | solved before this project; citation only (section *Solved problems*) | <img src="assets/status/known.svg" width="20" height="20" alt="known"> |
+| SOLVED IN THE LITERATURE | 65 | solved before this project; citation only (section *Solved problems*) | <img src="assets/status/known.svg" width="20" height="20" alt="known"> |
 | SOLVED IN THIS REPO | 78 | answered by this project (64 solved, 14 disproved); verified: the hostile audit and the blind reconstruction both passed | <img src="assets/status/solved.svg" width="20" height="20" alt="solved"> |
 | PARTIALLY SOLVED IN THIS REPO | 83 | verified partial result of this project (hostile audit and blind reconstruction both passed); the question itself is still open | <img src="assets/status/partial.svg" width="20" height="20" alt="partial"> |
 | OPEN — literature status STILL OPEN | 4 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
-| OPEN — literature status PARTIALLY SOLVED | 4 | partly answered by others; no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
-| OPEN — literature status UNCLEAR | 5 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
+| OPEN — literature status PARTIALLY SOLVED | 3 | partly answered by others; no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
+| OPEN — literature status UNCLEAR | 4 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
 | **Total** | **237** | | |
 
 ## 2. What was proved
@@ -39,7 +39,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N006 | solved | The Green-potential conditions of NTV are not necessary for the two-weight Hilbert transform | answer NO: boundedness of H: L²(w^{-1}) → L²(v) forces only the joint A₂ condition for Poisson averages (8.1); the Green-potential conditions (8.2), (8.3) and both conditions of Theorem 8.3 of the source fail for explicit pairs with H bounded (also with … | [On the necessity of the Green-potential conditions of Nazarov, Treil and Volberg for the two-weight Hilbert transform](paper/green-potential/main.pdf) |
 | N010 | partial | Operator measures that embed the vector Hardy space H²(H): an abstract characterization by bounded analytic operator functions and by a curvature inequality, in every dimension | partial: an abstract characterization, of the type of the Nehari–Page theorem for vectorial Hankel operators, with constants independent of dim H; a condition on μ itself that can be tested is still not known. For a positive operator measure μ on the unit … | — |
 | N012 | solved | Is solvability of the Bellman equation necessary or sufficient? — answered for the reading of the source (viscosity sense): both for convex state spaces with additive gains, where the Bellman function is the least solution; in general necessary (if all internal moves are admissible), but a solution need not give the estimate, and the Bellman function need not be a solution | answered for the interpretation proposed in the source: the supremum in the Bellman equation is 0 and is attained at a non-zero control, in the viscosity sense for functions that are not smooth. If the admissible moves are exactly those that run inside the … | [The Bellman equation of a dyadic estimate: necessity and sufficiency in the viscosity sense](paper/bellman-equation-viscosity/main.pdf) |
-| N013 | partial | Operators that almost intertwine singular unitary operators - Kapustin's conjecture on averaged wave operators fails for every rank ≥ 3 | partial: the question is open-ended. The precise conjecture that was later made about it is false for every rank ≥ 3. Kapustin's conjecture: if U_1, U_2 are singular unitary operators and XU_1 − U_2X has finite rank, then the averages of U_2^n X U_1^(−n) and … | [Almost intertwiners of singular unitary operators and a conjecture of Kapustin](paper/almost-intertwiners-singular/main.pdf) |
+| N013 | partial | Operators that intertwine two unitary operators up to a compact operator are overlaps of two close unitary operators; Kapustin's conjecture on averaged wave operators fails for every rank ≥ 3 | partial: the question is open-ended; we describe the operators X for which K = XU_1 − U_2X is compact, and we disprove a conjecture of Kapustin on averaged wave operators for every rank ≥ 3. (A) If K is compact, then X is, up to a factor, the overlap J_2*J_1 … | [Almost intertwiners of singular unitary operators and a conjecture of Kapustin](paper/almost-intertwiners-singular/main.pdf) |
 | N017 | partial | Two-weight L² bounds for singular integrals: characterization by A₂ and tests for all elliptic kernels on the line and for doubling measures (conditional on a preprint of 2026) | partial, only for p = 2. Conditional on Theorem 3.1 of the unrefereed preprint of Li, Shen, Volberg and Wick (arXiv:2612.32079, December 2026), whose proof was checked twice here: (a) for every smooth kernel on ℝⁿ with \|k(x,y)\| ≥ c\|x−y\|^(−n), for example the … | — |
 | N018 | disproved | Bumping only one weight in two-weight inequalities | the literal question has a negative answer (elementary tail example; folklore-level); the separated-bump conjecture is separate | [Four remarks on questions of F. Nazarov and coauthors](paper/mini-observations/main.pdf) |
 | N019 | solved | Bumping general measures: the A_2 condition with a power 1+ε of a logarithm of the averages gives L²(μ) → L²(ν) bounds for all Calderón–Zygmund operators; a variant contains the Orlicz bumps | solved in the form of the precise restatement, by a short combination of published results; the source fixes no notion of bump. Write ⟨σ⟩_Q = σ(Q)/\|Q\|. For arbitrary locally finite measures μ, ν on R^n every operator T_μ: L²(μ) → L²(ν) that comes from a … | — |
@@ -76,7 +76,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N065 | disproved | Mean number of neighbouring basins (is it 8/3?) | answer: NO, the mean number of basins that are neighbours of a given basin is less than 8/3; the value 8/3 is the exact mean number of gradient curves from saddle points to the zero in the basin, counted with multiplicity. Open: the exact mean number of … | [Neighbouring basins of the gradient flow of the Gaussian entire function potential](paper/gef-basins/main.pdf) |
 | N066 | partial | Number of neighbouring basins in the gradient-flow partition of the plane by zeros of the Gaussian entire function: the tail is at most C exp(−cN) | partial: exp(−½N² log N − 4N²) ≤ P(N_z ≥ N) ≤ C exp(−cN) for N ≥ 100, with absolute constants C, c > 0. The upper bound is new (December 2026; two independent proofs; before: C exp(−c √N (log N)^(3/2))): the gradient curves from the N boundary saddles to the … | [Tails of the number of neighbouring basins for the gradient flow of the Gaussian entire function potential](paper/basin-tails/main.pdf) |
 | N067 | partial | Number of basins meeting at a local maximum of the potential of the Gaussian entire function: the mean is less than 8, the tail is exp(−m^(1+o(1))) | partial: (a) the expected mean 8 fails: the mean number of boundary curves that end at a typical local maximum of the potential is exactly 8, but the mean number of different basins that meet there is smaller, E⁰M < 8 (paper final). (b) The exponent of the … | [Neighbouring basins of the gradient flow of the Gaussian entire function potential](paper/gef-basins/main.pdf) |
-| N068 | solved | Skeleton of the gradient flow of the Gaussian entire function: is there an almost sure topological restriction? (yes: no vertex has degree one) | solved: the answer to Question 12.5 is yes, when a finite part of the skeleton is a finite set of basins together with the graph formed by their boundaries. Almost surely every vertex of the skeleton, that is, every local maximum of U = log\|f\| − \|z\|²/2, has … | [On the topology of the skeleton of the gradient flow of the Gaussian entire function potential](paper/skeleton-topology/main.pdf) (in preparation) |
+| N068 | solved | Skeleton of the gradient flow of the Gaussian entire function: is there an almost sure topological restriction? (finite sets of basins: yes, no vertex of degree one; finite subgraphs alone: no) | solved: the answer to Question 12.5 is yes, when a finite part of the skeleton is a finite set of basins together with the graph formed by their boundaries. Almost surely every vertex of the skeleton, that is, every local maximum of U = log\|f\| − \|z\|²/2, has … | [On the topology of the skeleton of the gradient flow of the Gaussian entire function potential](paper/skeleton-topology/main.pdf) (in preparation) |
 | N069 | partial | Skeletons of gravitational allocation for N random points on the sphere | partial: every skeleton is connected with N disc faces of equal area, S = N + M − 2 saddles, and an isthmus exactly at loop saddles; critical points are the fixed points of an anti-holomorphic rational map, so there are at most 2N − 4 maxima and 5N − 10 … | [Skeletons of gravitational allocation for random points on the sphere](paper/sphere-skeletons/main.pdf) |
 | N070 | solved | Asymptotic normality of linear statistics of GEF zeros for C¹ test functions | answer YES: for every real Lipschitz function h with compact support that is not identically zero, in particular for h in C¹, the sum of h(a/R) over the zeros a of the Gaussian entire function is asymptotically normal as R → ∞ (proof by bounds for the … | [Asymptotic normality of linear statistics of random complex zeroes for rough test functions](paper/gef-normality/main.pdf) |
 | N071 | solved | Normality for Hölder test functions when R^α σ → ∞ | answer YES: let h be real, of class C^α with compact support, 0 < α ≤ 1, and let σ(R)² be the variance of the sum of h(a/R) over the zeros a of the Gaussian entire function; if R^α σ(R) → ∞ as R → ∞, then this sum is asymptotically normal (proof by bounds for … | [Asymptotic normality of linear statistics of random complex zeroes for rough test functions](paper/gef-normality/main.pdf) |
@@ -197,11 +197,11 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 
 ## 3. Confirmed open
 
-4 problems are still open in the literature as of December 2026 and have no verified result here; 4 are partially solved by others; 5 have an unclear status. Each has a problem sheet (`problems/<id>/problem.pdf`) and an openness record in OPEN_STATUS.md.
+4 problems are still open in the literature as of December 2026 and have no verified result here; 3 are partially solved by others; 4 have an unclear status. Each has a problem sheet (`problems/<id>/problem.pdf`) and an openness record in OPEN_STATUS.md.
 
 - **Still open:** N088, N091, N164, N183
-- **Partially solved:** N093, N122, N197, N203
-- **Unclear:** N028, N038, N058, N101, N153
+- **Partially solved:** N093, N122, N203
+- **Unclear:** N028, N038, N058, N101
 
 ## 4. What failed, or remains open after an attack
 
@@ -209,7 +209,6 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 
 - `targets/ad-regular-zbar-kernel-2/`
 - `targets/almost-centered-lambda/`
-- `targets/almost-intertwiners-rank-r/`
 - `targets/barker-larman-planar-2/`
 - `targets/boundary-doubling-modulus/`
 - `targets/burkholder-heat-flow/`
@@ -232,12 +231,14 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/landis-split-potentials/`
 - `targets/leja-complex-3/` — N162: Polynomial Lebesgue constants for τ-Leja sequences of the disc and of uniformly perfect subsets of circles; exp(C√n log n) for uniformly perfect plane sets; a separated Key Lemma fails in the plane
 - `targets/leja-smooth-curves/`
+- `targets/level-count-clt/`
 - `targets/lipschitz-cone-nodal-count/`
 - `targets/mps-critical-length/`
 - `targets/nodal-domain-bounded/`
 - `targets/nodal-domain-tail/`
 - `targets/nodal-half-plane/`
 - `targets/nodal-large-components/`
+- `targets/nodal-slit-plane/`
 - `targets/nodal-small-components-clt/`
 - `targets/nodal-variance-cubic/`
 - `targets/one-sided-distribution/` — N127: Λ(p)-sets and uniform log-integrability: the second direction of the conjecture is false for every exponent p > 4; in the first direction the loss of ε is necessary; N130: One-sided uncertainty in distribution - a sharp one-sided Morgan theorem with one condition in distribution
@@ -249,7 +250,6 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/riesz-square-function-all-pairs/`
 - `targets/salem-lp/` — N232: The Salem (Ingham) inequality in L^p, 0<p<2, for spectra with huge gaps
 - `targets/scalar-to-convex-body/`
-- `targets/skeleton-configurations/`
 - `targets/skeleton-sphere-general/`
 - `targets/skeleton-sphere-pendant/`
 - `targets/skeleton-sphere-three/`
@@ -261,7 +261,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 
 ## 5. Papers
 
-118 final papers (each passed two independent paper audits), 2481 pages in total.
+119 final papers (each passed two independent paper audits), 2502 pages in total.
 
 | Paper | Problems | Pages | Status |
 |---|---|--:|---|
@@ -312,7 +312,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [On Nazarov's L^∞ problem for a forced energy-preserving chain](paper/energy-chain/main.pdf) | N235 | 23 | final |
 | [Zeros of exponential sums in discs: partial results on a problem of Nazarov](paper/exp-sum-zeros/main.pdf) | N125 | 15 | final |
 | [Finite moments of the number of tosses in Bernoulli factories: the Besov condition is sufficient but not necessary](paper/factory-moments/main.pdf) | N186 | 21 | in preparation |
-| [Factor of i.i.d.\ perfect matchings in Cayley graphs](paper/fiid-perfect-matchings/main.pdf) | — | 21 | in preparation |
+| [Factor of i.i.d.\ perfect matchings in Cayley graphs](paper/fiid-perfect-matchings/main.pdf) | — | 21 | final |
 | [Factor of i.i.d.\ colourings of regular trees and the measurable chromatic number of F_2](paper/fiid-three-colouring/main.pdf) | N193 | 13 | final |
 | [The five conditions of Nazarov, Treil and Volberg for two-weight Haar multipliers are not independent](paper/five-conditions/main.pdf) | N005 | 15 | final |
 | [Ahlfors–David regular reflectionless measures of codimension one are flat](paper/flat-reflectionless-measures/main.pdf) | — | 15 | in preparation |
@@ -377,7 +377,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Schwartz-convergent Fourier interpolation for all supercritical pairs](paper/schwartz-interpolation/main.pdf) | N163 | 20 | final |
 | [On the logarithmic factor in Nazarov's semi-one-sided uniqueness theorem](paper/semi-one-sided/main.pdf) | N134 | 24 | final |
 | [The separated bump theorem: a short proof and extensions](paper/separated-bumps/main.pdf) | N020, N021 | 14 | in preparation |
-| [On the topology of the skeleton of the gradient flow of the Gaussian entire function potential](paper/skeleton-topology/main.pdf) | N068 | 39 | in preparation |
+| [On the topology of the skeleton of the gradient flow of the Gaussian entire function potential](paper/skeleton-topology/main.pdf) | N068 | 43 | in preparation |
 | [On the coarse equidistribution of the argument of entire functions of small order](paper/small-order-argument/main.pdf) | N061 | 13 | final |
 | [Smooth counterexamples to backward uniqueness for a degenerate evolution equation and for parabolic equations](paper/smooth-backward-nonuniqueness/main.pdf) | N181 | 20 | in preparation |
 | [Analyticity in time and backward uniqueness for a degenerate evolution equation](paper/smooth-backward-uniqueness/main.pdf) | N181 | 26 | final |

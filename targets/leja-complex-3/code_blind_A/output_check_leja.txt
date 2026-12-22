@@ -1,0 +1,30 @@
+circle 1   greedy    tau=1.00 | rat= 1.00 s31= 1.00 win= -0.50 E1= 0.76 E2= 0.83 | an= 0.12 s41= 1.69 sF1= 2.57 sD= 1.69
+circle 1   random    tau=0.30 | rat= 0.90 s31= 3.41 win= -1.13 E1= 2.13 E2= 3.49 | an= 0.60 s41= 4.08 sF1= 2.59 sD= 1.99
+circle 1   random    tau=0.05 | rat= 1.30 s31= 6.99 win= -1.81 E1= 1.40 E2= 4.10 | an= 1.76 s41= 6.37 sF1= 3.54 sD= 2.38
+circle 1   adversary tau=0.30 | rat= 1.06 s31= 3.41 win= -0.65 E1= 1.59 E2= 3.49 | an= 1.32 s41= 3.79 sF1= 2.59 sD= 2.17
+circle 1   adversary tau=0.05 | rat= 1.43 s31= 6.99 win= -0.70 E1= 1.89 E2= 4.09 | an= 4.17 s41= 4.65 sF1= 3.48 sD= 2.38
+circle 3   greedy    tau=1.00 | rat= 1.00 s31= 2.10 win= -1.05 E1= 0.63 E2= 2.49 | an= 0.12 s41= 2.79 sF1= 3.67 sD= 2.79
+circle 3   random    tau=0.30 | rat= 0.96 s31= 4.51 win= -1.64 E1= 0.78 E2= 4.94 | an= 0.41 s41= 5.39 sF1= 3.49 sD= 3.13
+circle 3   random    tau=0.05 | rat= 1.30 s31= 8.09 win= -2.35 E1= 1.44 E2= 8.83 | an= 1.32 s41= 8.48 sF1= 3.54 sD= 3.33
+circle 3   adversary tau=0.30 | rat= 1.05 s31= 4.51 win= -1.21 E1= 0.94 E2= 7.31 | an= 1.20 s41= 4.96 sF1= 3.49 sD= 3.11
+circle 3   adversary tau=0.05 | rat= 1.43 s31= 8.09 win= -1.25 E1= 1.36 E2= 9.27 | an= 3.76 s41= 5.85 sF1= 3.57 sD= 3.35
+circle 0.4 greedy    tau=1.00 | rat= 1.00 s31= 3.42 win= -1.71 E1= 0.31 E2= 0.33 | an= 0.12 s41= 2.28 sF1= 3.16 sD= 2.28
+circle 0.4 random    tau=0.30 | rat= 0.98 s31= 5.82 win= -2.32 E1= 1.33 E2= 1.47 | an= 0.76 s41= 4.56 sF1= 3.28 sD= 2.54
+circle 0.4 random    tau=0.05 | rat= 1.18 s31= 9.41 win= -3.01 E1= 1.27 E2= 1.13 | an= 1.22 s41= 7.63 sF1= 3.01 sD= 2.79
+circle 0.4 adversary tau=0.30 | rat= 1.06 s31= 5.82 win= -1.87 E1= 1.85 E2= 1.59 | an= 1.56 s41= 4.15 sF1= 3.63 sD= 2.64
+circle 0.4 adversary tau=0.05 | rat= 1.39 s31= 9.41 win= -1.91 E1= 1.58 E2= 1.39 | an= 3.74 s41= 5.28 sF1= 3.17 sD= 2.88
+[-2,2]     greedy    tau=1.00 | rat= 0.92 s31= 1.00 win= -0.50 E1= 0.66 E2= 0.60 | an= 0.06 s41= 2.39 sF1= 3.08 sD= 2.24
+[-2,2]     random    tau=0.30 | rat= 1.12 s31= 3.46 win= -1.64 E1= 0.61 E2= 0.45 | an= 0.95 s41= 4.67 sF1= 3.27 sD= 2.26
+[-2,2]     random    tau=0.05 | rat= 1.40 s31= 7.45 win= -3.33 E1= 0.94 E2= 1.21 | an= 1.79 s41= 7.57 sF1= 4.45 sD= 3.10
+[-2,2]     adversary tau=0.30 | rat= 1.13 s31= 3.43 win= -1.55 E1= 2.06 E2= 5.57 | an= 1.03 s41= 4.78 sF1= 3.29 sD= 2.59
+[-2,2]     adversary tau=0.05 | rat= 1.52 s31= 7.48 win= -2.48 E1= 1.92 E2= 5.09 | an= 2.75 s41= 8.10 sF1= 3.13 sD= 2.88
+two arcs   greedy    tau=1.00 | rat= 0.95 s31= 1.22 win= -0.61 E1= 0.90 E2= 0.98 | an= 0.07 s41= 2.24 sF1= 3.36 sD= 2.22
+two arcs   random    tau=0.30 | rat= 1.22 s31= 3.83 win= -1.79 E1= 0.55 E2= 1.03 | an= 0.72 s41= 4.67 sF1= 3.55 sD= 2.40
+two arcs   random    tau=0.05 | rat= 1.55 s31= 7.24 win= -3.19 E1= 0.38 E2= 1.88 | an= 1.52 s41= 8.23 sF1= 3.45 sD= 2.42
+two arcs   adversary tau=0.30 | rat= 1.20 s31= 3.62 win= -1.58 E1= 0.96 E2= 1.56 | an= 0.76 s41= 4.66 sF1= 3.33 sD= 2.24
+two arcs   adversary tau=0.05 | rat= 1.78 s31= 7.25 win= -2.28 E1= 0.74 E2= 2.07 | an= 4.06 s41= 7.13 sF1= 3.46 sD= 2.16
+disc       greedy    tau=1.00 | rat= 1.00 s31= 1.00 win= -0.50 E1= 0.61 E2= 0.83 | an= 0.12 s41= 1.69 sF1= 2.57 sD= 1.69
+disc       random    tau=0.30 | rat= 0.89 s31= 3.42 win= -1.44 E1= 0.74 E2= 1.40 | an= 1.15 s41= 3.87 sF1= 2.85 sD= 1.68
+disc       random    tau=0.05 | rat= 1.12 s31= 7.28 win= -2.42 E1= 0.68 E2= 0.91 | an= 2.55 s41= 6.86 sF1= 3.27 sD= 1.54
+disc       adversary tau=0.30 | rat= 1.06 s31= 3.61 win= -0.71 E1= 1.62 E2= 3.08 | an= 1.57 s41= 3.73 sF1= 2.97 sD= 2.13
+disc       adversary tau=0.05 | rat= 1.38 s31= 7.09 win= -0.74 E1= 1.97 E2= 3.78 | an= 4.42 s41= 4.63 sF1= 4.04 sD= 2.29

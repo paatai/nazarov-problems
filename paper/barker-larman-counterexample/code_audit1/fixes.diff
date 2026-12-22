@@ -1,0 +1,226 @@
+--- a/main.tex	2026-12-22 09:16:41.942968720 +0000
++++ b/main.tex	2026-12-22 09:16:41.950968736 +0000
+@@ -7,6 +7,7 @@
+ \ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+ 
+ \newtheorem{theorem}{Theorem}
++\newtheorem{corollary}{Corollary}
+ \newtheorem{proposition}{Proposition}[section]
+ \newtheorem{lemma}[proposition]{Lemma}
+ \theoremstyle{remark}
+@@ -58,7 +59,7 @@
+ \keywords{Barker--Larman problem, geometric tomography, non-central sections, tangent chords, twist map, separatrix, Gevrey class}
+ 
+ \begin{abstract}
+-Barker and Larman conjectured that a convex body $K\subset\R^n$ is determined by the volumes of its sections by the hyperplanes that support a given convex body in the interior of $K$. We show that in the plane this is false, already if the inner body is a disc. For every $k$ and every $\eps>0$ there is a centrally symmetric convex body $K\subset\R^2$ with a $C^\infty$ boundary of positive curvature, $\eps$-close in $C^k$ to the disc of radius $\sqrt2$, such that $K$ and its rotation by the angle $\pi/2$ are different and have chords of equal length on every tangent line of the unit circle. In suitable coordinates the equality of the chords means that the boundary of $K$ is an invariant curve of an area-preserving twist map which has more symmetry than the curve. We take a map close to the time-$\delta$ map of a pendulum, and the curve that follows alternately the upper and the lower separatrix of a hyperbolic fixed point. A sequence of explicit corrections of the map, which accumulates at the fixed point, closes both separatrices exactly. Near this point the linearized problem has an explicit approximate solution for every right-hand side, with a relative error that tends to zero, and this compensates the loss of derivatives in the iteration.
++Barker and Larman conjectured that a convex body $K\subset\R^n$ is determined by the volumes of its sections by the hyperplanes that support a given convex body in the interior of $K$. We show that in the plane this is false, already if the inner body is a disc. For every $r\ge1$, every $k$ and every $\eps>0$ there is a centrally symmetric convex body $K\subset\R^2$ with a $C^\infty$ boundary of positive curvature, $\eps$-close in $C^k$ to the disc of radius $r$, such that $K$ and a rotation of $K$ about the origin are different and have chords of equal length on every tangent line of the unit circle. In particular, uniqueness fails in every neighbourhood of the unit disc. In suitable coordinates the equality of the chords means that the boundary of $K$ is an invariant curve of an area-preserving twist map which has more symmetry than the curve. We take a map close to the time-$\delta$ map of a pendulum, and the curve that follows alternately the upper and the lower separatrix of a hyperbolic fixed point. A sequence of explicit corrections of the map, which accumulates at the fixed point, closes both separatrices exactly. Near this point the linearized problem has an explicit approximate solution for every right-hand side, with a relative error that tends to zero, and this compensates the loss of derivatives in the iteration.
+ \end{abstract}
+ 
+ \maketitle
+@@ -81,52 +82,62 @@
+ Here [BL] is the paper \cite{BL01}. The authors add that they do not know the answer ``even in a small neighborhood of the unit ball''. In October 2026 Fish, Ryabogin, Sun and Yaskin wrote that the problem of Barker and Larman ``remains open even in the plane'' \cite[\S1]{FRSY26}.
+ 
+ \subsection{Results}
+-Let $\rho_K(\phi)=\max\{t\ge0:te^{i\phi}\in K\}$ be the radial function of $K$, let $\nr h{C^k}$ be the maximum of the sup norms of $h,h',\dots,h^{(k)}$, and let $\Rot$ be the rotation of the plane by the angle $\pi/2$ about the origin.
++Let $\rho_K(\phi)=\max\{t\ge0:te^{i\phi}\in K\}$ be the radial function of $K$, and let $\nr h{C^k}$ be the maximum of the sup norms of $h,h',\dots,h^{(k)}$.
+ 
+ \begin{theorem}\label{thm:main}
+-For every integer $k\ge2$ and every $\eps>0$ there is a convex body $K\subset\R^2$ with the following properties.
++Let $N\ge4$ be an even integer, let $1\le p<N/2$ be coprime to $N$, and put $\beta=\pi p/N$. Let $\Rot$ be the rotation of the plane by the angle $2\pi/N$ about the origin. For every integer $k\ge2$ and every $\eps>0$ there is a convex body $K\subset\R^2$ with the following properties.
+ \begin{enumerate}
+-\item[(1)] $K=-K$, and $\partial K$ is a $C^\infty$ curve with positive curvature.
+-\item[(2)] $\nr{\rho_K-\sqrt2}{C^k}<\eps$; in particular $B\subset\inte K$ if $\eps<\sqrt2-1$.
+-\item[(3)] $\ell_K(\theta+\frac\pi2)=\ell_K(\theta)$ for all $\theta\in\R$, that is, $\ell_K=\ell_{\Rot K}$.
++\item[(1)] $\partial K$ is a $C^\infty$ curve with positive curvature, and $\Rot^2K=K$. If $N$ is divisible by $4$, then $K=-K$.
++\item[(2)] $\nr{\rho_K-\sec\beta}{C^k}<\eps$ and $B\subset\inte K$.
++\item[(3)] $\ell_K(\theta+\frac{2\pi}N)=\ell_K(\theta)$ for all $\theta\in\R$, that is, $\ell_K=\ell_{\Rot K}$.
+ \item[(4)] $\Rot K\ne K$.
+ \end{enumerate}
+ \end{theorem}
+ 
+-So the answer to Problem~5 is yes, with $K_1=K$ and $K_2=\Rot K$, and Conjecture~2 of \cite{BL01} is false for $n=2$. Uniqueness fails even for centrally symmetric bodies with smooth boundaries of positive curvature that are as close as we like to a disc. 
++The simplest case is $N=4$, $p=1$: the bodies are close to the disc of radius $\sqrt2$, and $\Rot$ is the rotation by $\frac\pi2$. The fractions $p/N$ with $N=2^m\ge4$ and $p<N/2$ odd are dense in $(0,\frac12)$, so the radii $\sec(\pi p/N)$ with these $N$ are dense in $(1,\infty)$. This gives the following.
+ 
+-The number $\sqrt2$ is $\sec\frac\pi4$. The construction works in the same way for the discs of radius $\sec(\pi p/N)$ with $N\ge4$ even and $p$ coprime to $N$; see Remark~\ref{rem:other}. These radii are dense in $(1,\infty)$. So two different bodies with equal chords on all lines $L_\theta$ exist in every $C^k$-neighbourhood of every disc $r_0B$ with $r_0\ge1$, in particular in every neighbourhood of the unit disc.
++\begin{corollary}\label{cor:all}
++Let $r\ge1$. For every integer $k\ge2$ and every $\eps>0$ there are two different convex bodies $K_1,K_2\subset\R^2$ with $\ell_{K_1}=\ell_{K_2}$ such that, for $i=1,2$, $K_i=-K_i$, $\partial K_i$ is a $C^\infty$ curve with positive curvature, $B\subset\inte K_i$ and $\nr{\rho_{K_i}-r}{C^k}<\eps$. One can take for $K_2$ a rotation of $K_1$ about the origin.
++\end{corollary}
+ 
+-The body is described by the lengths of its tangent segments. For a positive $\pi$-periodic function $R$ consider the curve
++\begin{proof}
++Choose $N=2^m\ge4$ and an odd $p<N/2$ with $|\sec(\pi p/N)-r|<\eps/2$, take the body $K$ of Theorem~\ref{thm:main} for $N,p,k$ and $\eps/2$, and put $K_1=K$, $K_2=\Rot K$.
++\end{proof}
++
++So the answer to Problem~5 is yes, also in every neighbourhood of the unit disc, and Conjecture~2 of \cite{BL01} is false for $n=2$. Uniqueness fails even for centrally symmetric bodies with smooth boundaries of positive curvature that are as close as we like to a given disc $rB$, $r\ge1$.
++
++The body is described by the lengths of its tangent segments. For a positive $2\pi$-periodic function $R$ consider the curve
+ \begin{equation}\label{curve}
+ u\mapsto(1+iR(u))e^{iu},\qquad u\in\R .
+ \end{equation}
+-The point with parameter $u$ lies on the line $L_u$, at the distance $R(u)$ from the point of tangency $e^{iu}$. The function $R\equiv1$ gives the circle of radius $\sqrt2$.
++The point with parameter $u$ lies on the line $L_u$, at the distance $R(u)$ from the point of tangency $e^{iu}$. The function $R\equiv\tan\beta$ gives the circle of radius $\sec\beta$.
+ 
+ \begin{theorem}\label{thm:reduction}
+-Let $R$ be a $\pi$-periodic $C^2$ function with $|R-1|,|R'|,|R''|\le\frac1{10}$. The curve \eqref{curve} bounds a centrally symmetric strictly convex body $K_R$ with $B\subset\inte K_R$. Put $g(S)=2\arctan S-\frac\pi2$ and
++Let $N$, $p$, $\beta$ and $\Rot$ be as in Theorem~\ref{thm:main}, and let $\per=2\pi/N$. There is $\eta>0$, depending only on $\beta$, such that the following holds for every $C^2$ function $R$ of period $2\per$ with $|R-\tan\beta|,|R'|,|R''|\le\eta$. The curve \eqref{curve} bounds a strictly convex body $K_R$ with $B\subset\inte K_R$. Put $g(S)=2\arctan S-2\beta$ and
+ \[
+ D[R](u)=R(\theta)-R(u),\qquad\text{where }\theta\text{ is the unique solution of }\ \theta+g(R(\theta))=u .
+ \]
+-Then $\Rot K_R=K_{R(\cdot-\pi/2)}$, and
++Then $\Rot K_R=K_{R(\cdot-\per)}$, $\Rot^2K_R=K_R$, and
+ \begin{equation}\label{main-id}
+-\ell_{K_R}\big(u+\tfrac\pi2\big)-\ell_{K_R}(u)=D[R](u)-D[R(\cdot-\tfrac\pi2)](u)\qquad(u\in\R).
++\ell_{K_R}(u+2\beta)-\ell_{K_R}(u)=D[R](u)-D[R](u-2\beta)\qquad(u\in\R).
+ \end{equation}
+-Hence $\ell_{K_R}=\ell_{\Rot K_R}$ if and only if the function $D[R]$ has period $\frac\pi2$. Moreover, if $f$ has period $\frac\pi2$ and the graph of $R$ is mapped into itself by
++Hence $\ell_{K_R}=\ell_{\Rot K_R}$ if and only if the function $D[R]$ has period $\per$. Moreover, if $f$ has period $\per$ and the graph of $R$ is mapped into itself by
+ \begin{equation}\label{Ff}
+ F_f(u,S)=\big(u-g(S+f(u)),\,S+f(u)\big),
+ \end{equation}
+ then $D[R]=f$, and therefore $\ell_{K_R}=\ell_{\Rot K_R}$.
+ \end{theorem}
+ 
+-The map $F_f$ is an area-preserving twist map of the annulus $(\R/\pi\Z)\times\R$. By Theorem~\ref{thm:reduction} it suffices to find a function $f$ of period $\frac\pi2$ such that $F_f$ has an invariant graph, close to $S=1$, which does not have period $\frac\pi2$.
++The map $F_f$ is an area-preserving twist map of the annulus $(\R/2\per\Z)\times\R$. By Theorem~\ref{thm:reduction} it suffices to find a function $f$ of period $\per$ such that $F_f$ has an invariant graph of period $2\per$, close to $S=\tan\beta$, which does not have period $\per$.
+ 
+ \subsection{What was known}
+-If all chords of $K$ on the lines $L_\theta$ have the same length, then $K$ is a disc with centre $0$ \cite{San51,BL01}. Barker and Larman \cite{BL01} proved several variants of their conjecture. In the plane two bodies coincide if their chords have equal lengths on all lines at distance between $1-\eps$ and $1$ from the origin, for some $\eps>0$; for sections by subspaces of codimension larger than one the problem has a positive answer (see \cite[\S1]{HR26}). They also showed the following for two different planar bodies with $\ell_{K_1}=\ell_{K_2}$: the closed polygons that are inscribed in $K_1$ or in $K_2$ and have all edges tangent to the unit circle have the same number of vertices, and this number is even. So a body that has no such polygon, or has one with an odd number of vertices, is determined by its chords on the lines $L_\theta$. For the bodies of Theorem~\ref{thm:main} the number is four, and $\partial K$ and $\partial\Rot K$ meet in exactly four points. The proof in \cite{BL01} uses the lengths of the tangent segments as coordinates and an area-preserving map, the chord map, for which $\partial K_1$ and $\partial K_2$ are two invariant curves; the method is attributed there to C.~A.~Rogers. Theorem~\ref{thm:reduction} is a version of this description for a body and its rotation. Uniqueness holds for polygons \cite{XMC08} and for polytopes in every dimension \cite{Yas11}. In the plane it also holds if the chords agree on the tangent lines of two discs, neither of which contains the other \cite{YZ17}. Further conditions under which bodies are determined by non-central sections are in \cite{YY15,MM16,Mat26,FRSY26}. In \cite{Iv1} the linearized problem near a disc was studied, uniqueness was proved in finite-dimensional classes near the discs of radius $\sec(\pi p/q)$ with $q$ odd, and explicit bodies $K\ne\Rot K$ near the disc of radius $\sqrt2$ were given for which $|\ell_K-\ell_{\Rot K}|\le10^{-89}$.
++If all chords of $K$ on the lines $L_\theta$ have the same length, then $K$ is a disc with centre $0$ \cite{San51}, \cite[Theorem~1]{BL01}. Barker and Larman \cite{BL01} proved several variants of their conjecture. In the plane two bodies coincide if their chords have equal lengths on all lines at distance between $1-\eps$ and $1$ from the origin, for some $\eps>0$ (Theorem~2 there); for sections by the planes of a fixed codimension larger than one that support a ball the answer is positive (Theorem~4 there). They also showed the following for two different planar bodies with $\ell_{K_1}=\ell_{K_2}$ (Lemma~2 there): the closed polygons that are inscribed in $K_1$ or in $K_2$ and have all edges tangent to the unit circle have the same number of vertices, and this number is even. So a body that has no such polygon, or has one with an odd number of vertices, is determined by its chords on the lines $L_\theta$. For the bodies of Theorem~\ref{thm:main} the number is $N$, and $\partial K$ and $\partial\Rot K$ meet in exactly $N$ points. The proof in \cite{BL01} uses the lengths of the tangent segments as coordinates and an area-preserving map, the chord map, for which $\partial K_1$ and $\partial K_2$ are two invariant curves; the method is attributed there to C.~A.~Rogers. They also remark that in the plane their conjecture is a question about the existence of more than one invariant curve of a given map. Theorem~\ref{thm:reduction} is a version of this description for a body and its rotation. Uniqueness holds for polygons \cite{XMC08} and for polytopes in every dimension \cite{Yas11}. In the plane it also holds if the chords agree on the tangent lines of two discs, neither of which contains the other \cite{YZ17}. Further conditions under which bodies are determined by non-central sections are in \cite{YY15,MM16,Mat26,FRSY26}. In \cite{Iv1} the linearized problem near a disc was studied, uniqueness was proved in finite-dimensional classes near the discs of radius $\sec(\pi p/q)$ with $q$ odd, and explicit bodies $K\ne K'$ near the disc of radius $\sqrt2$ were given, $K'$ being the rotation of $K$ by $\frac\pi2$, for which $|\ell_K-\ell_{K'}|\le10^{-89}$.
+ 
+-In higher dimensions one compares a body of revolution with a ball. Haddad and Ryabogin \cite{HR26} proved uniqueness in $\R^4$ for certain values of the volume of the sections. Haddad found approximate counterexamples in $\R^4$ \cite{Had26} and, in a recent preprint \cite{Had26b}, a convex body of revolution in $\R^4$, different from a ball, all of whose sections by hyperplanes tangent to the unit ball have the same volume; the proof is computer-assisted. For $\R^3$ there is an unrefereed preprint with a construction of the same kind \cite{Che26}. In the plane the comparison body cannot be a disc, so a different mechanism is needed. As far as we know, Theorem~\ref{thm:main} is new.
++In higher dimensions one compares a body of revolution with a ball. Haddad and Ryabogin \cite{HR26} proved uniqueness in $\R^4$ for certain values of the volume of the sections. Haddad found approximate counterexamples in $\R^4$ \cite{Had26} and, in a recent preprint \cite{Had26b}, a convex body of revolution in $\R^4$, different from a ball, all of whose sections by hyperplanes tangent to the unit ball have the same volume; the proof is computer-assisted. An unrefereed manuscript of October 2026, quoted in \cite{Che26}, contains exact counterexamples in every dimension $n\ge4$, and for $\R^3$ there is an unrefereed preprint with a construction of the same kind \cite{Che26}. In the plane the comparison body cannot be a disc, so a different mechanism is needed. As far as we know, Theorem~\ref{thm:main} is new.
+ 
+ \subsection{The idea of the proof}\label{ss:idea}
++We explain the case $N=4$, $p=1$. Then $\beta=\frac\pi4$, $\tan\beta=1$, $\per=\frac\pi2$, and the bodies are close to the disc of radius $\sqrt2$. In the general case only the constants are different.
++
+ \emph{The twist map.} From a point of $\partial K$ there are two tangent segments to the unit circle. They have the same length $R(u)$ and touch the circle at $e^{iu}$ and at $e^{i(u+2\arctan R(u))}$. So the chord of $K$ on the line $L_v$ consists of two tangent segments, of lengths $R(v)$ and $R(\theta)$, where $\theta+2\arctan R(\theta)=v$. This gives $\ell_K(v)=R(v)+R(\theta)$ and, after a short computation, Theorem~\ref{thm:reduction}. If $\frac\pi2$ is split off from $2\arctan R$, as in $g$, the dynamics is close to the identity.
+ 
+ \begin{figure}[t]
+@@ -196,21 +207,21 @@
+ We do not know whether there are two different bodies with real-analytic boundaries and equal tangent chords. Our function $f$ is not analytic: it is changed by cut-off functions at places that accumulate at $P$. The pairs in this paper consist of a body and a rotation of it. A description of all pairs of bodies with equal tangent chords seems to be out of reach.
+ 
+ \subsection*{Organization}
+-Section~\ref{s:reduction} contains the reduction to twist maps. Section~\ref{s:dyn} states the dynamical result, Proposition~\ref{prop:dyn}, and introduces a standard form in which both sides of $P$ look alike. Section~\ref{s:local} describes the unperturbed curves near $P$ and the drift. Sections~\ref{s:gevrey}--\ref{s:stage} contain the norms, one iteration, and one correction. In Section~\ref{s:closing} the corrections are iterated. Section~\ref{s:start} shows that the unperturbed separatrices are almost closed. Section~\ref{s:end} completes the proof, and Section~\ref{s:other} treats other discs.
++Section~\ref{s:reduction} contains the reduction to twist maps. Section~\ref{s:dyn} states the dynamical result, Proposition~\ref{prop:dyn}, and introduces a standard form in which both sides of $P$ look alike. Section~\ref{s:local} describes the unperturbed curves near $P$ and the drift. Sections~\ref{s:gevrey}--\ref{s:stage} contain the norms, one iteration, and one correction. In Section~\ref{s:closing} the corrections are iterated. Section~\ref{s:start} shows that the unperturbed separatrices are almost closed. Section~\ref{s:end} completes the proof, and Section~\ref{s:other} contains some remarks.
+ 
+ \subsection*{Acknowledgments}
+ The proofs in this paper were generated using Grok Bot using Grok Build.
+ 
+ \subsection*{Conventions}
+-$C,c>0$ denote constants that may change from line to line. Constants are \emph{absolute} if they do not depend on anything except, in the general setting of Section~\ref{s:other}, on the disc. ``$\delta$ is small'' means $0<\delta\le\delta_0$ with an absolute $\delta_0$, which is decreased finitely many times; if another parameter is named, $\delta_0$ may depend on it. The letter $a$ denotes absolute positive integers that may grow from line to line, finitely many times.
++$C,c>0$ denote constants that may change from line to line. Constants are \emph{absolute} if they depend on nothing except the integers $N$ and $p$, that is, the disc. ``$\delta$ is small'' means $0<\delta\le\delta_0$ with an absolute $\delta_0$, which is decreased finitely many times; if another parameter is named, $\delta_0$ may depend on it. The letter $a$ denotes absolute positive integers that may grow from line to line, finitely many times.
+ 
+ \section{From bodies to twist maps}\label{s:reduction}
+ 
+-It costs nothing to treat several discs at once. Let $N\ge4$ be an even integer, let $1\le p<N/2$ be coprime to $N$, and put
++From now on $N\ge4$ is an even integer, $1\le p<N/2$ is coprime to $N$, and
+ \begin{equation}\label{par}
+ \beta=\frac{\pi p}N\in\big(0,\tfrac\pi2\big),\qquad \per=\frac{2\pi}N,\qquad g(S)=2\arctan S-2\beta .
+ \end{equation}
+-\emph{For Theorems~\ref{thm:main} and~\ref{thm:reduction} one has $N=4$, $p=1$, $\beta=\frac\pi4$, $\tan\beta=1$, $\per=\frac\pi2$, and the reader may think of this case throughout.} Other values of $N$ are only used in Section~\ref{s:other}. As $N$ is even, $p$ is odd. The circle of radius $\sec\beta$ is the curve \eqref{curve} with $R\equiv\tan\beta$.
++The reader may think of the case $N=4$, $p=1$, $\beta=\frac\pi4$, $\tan\beta=1$, $\per=\frac\pi2$ throughout. As $N$ is even, $p$ is odd.
+ 
+ \begin{lemma}\label{l:body}
+ There is $\eta>0$, depending only on $\beta$, such that the following holds for every $2\pi$-periodic $C^2$ function $R$ with $|R-\tan\beta|,|R'|,|R''|\le\eta$. The curve \eqref{curve} bounds a strictly convex body $K_R$ with $B\subset\inte K_R$, whose boundary has positive curvature and is $C^\infty$ if $R$ is. With $\phi=u+\arctan R(u)$ we have
+@@ -238,26 +249,14 @@
+ so $x(\theta)$ is the second point, with $s=-R_1$. This proves \eqref{chord}.
+ \end{proof}
+ 
+-\begin{lemma}\label{l:reduction}
+-Let $R$ be as in Lemma~\ref{l:body}, and let $R$ have period $2\per=4\pi/N$. Put $D[R](u)=R(\theta)-R(u)$, where $\theta$ is the unique solution of $\theta+g(R(\theta))=u$. Then $K_R$ is invariant under the rotation by $2\per$, the rotation of $K_R$ by the angle $\per$ is $K_{R(\cdot-\per)}$, and
+-\begin{equation}\label{general-id}
+-\ell_{K_R}(u+2\beta)-\ell_{K_R}(u)=D[R](u)-D[R](u-2\beta)\qquad(u\in\R).
+-\end{equation}
+-The function $\ell_{K_R}$ has period $\per$ if and only if $D[R]$ has period $\per$. If $f$ is a function of period $\per$ and the graph of $R$ is mapped into itself by the map $F_f$ from \eqref{Ff}, with $g$ from \eqref{par}, then $D[R]=f$, and $\ell_{K_R}$ has period $\per$.
+-\end{lemma}
+-
+-\begin{proof}
+-If $R^*(u)=R(u-t)$, then $(1+iR^*(u))e^{iu}=e^{it}x(u-t)$, so $K_{R^*}$ is the rotation of $K_R$ by the angle $t$. This gives the first two statements. In \eqref{chord} take $v=u+2\beta$. The equation for $\theta$ becomes $\theta+g(R(\theta))=u$; it has a unique solution since the left-hand side has the same derivative as before. Hence $R(\theta)=R(u)+D[R](u)$ and
++\begin{proof}[Proof of Theorem~\ref{thm:reduction}]
++The statements on the curve \eqref{curve} are in Lemma~\ref{l:body}; note that $R$ has period $2\pi$, because $N/2$ is an integer. If $R^*(u)=R(u-t)$, then $(1+iR^*(u))e^{iu}=e^{it}x(u-t)$, so $K_{R^*}$ is the rotation of $K_R$ by the angle $t$. This gives $\Rot K_R=K_{R(\cdot-\per)}$ and $\Rot^2K_R=K_R$. In \eqref{chord} take $v=u+2\beta$. The equation for $\theta$ becomes $\theta+g(R(\theta))=u$; it has a unique solution since the left-hand side has the same derivative as before. Hence $R(\theta)=R(u)+D[R](u)$ and
+ \begin{equation}\label{ell-shift}
+ \ell_{K_R}(u+2\beta)=R(u)+R(u+2\beta)+D[R](u).
+ \end{equation}
+-Replace $u$ by $u-2\beta$ and subtract. Since $4\beta=2p\per$ is a period of $R$, we have $R(u+2\beta)=R(u-2\beta)$, and \eqref{general-id} follows.
++Replace $u$ by $u-2\beta$ and subtract. Since $4\beta=2p\per$ is a period of $R$, we have $R(u+2\beta)=R(u-2\beta)$, and \eqref{main-id} follows.
+ 
+-The functions $\ell_{K_R}$ and $D[R]$ have period $2\per$. As $2\beta=p\per$ with $p$ odd, such a function has period $2\beta$ if and only if it has period $\per$. By \eqref{general-id}, $\ell_{K_R}$ has period $2\beta$ if and only if $D[R]$ has. This proves the equivalence. Finally, let the graph of $R$ be mapped into itself by $F_f$. For given $u$ put $S'=R(u)+f(u)$ and $\theta=u-g(S')$. Then $F_f(u,R(u))=(\theta,S')$ lies on the graph, so $R(\theta)=S'$, $\theta+g(R(\theta))=u$, and $D[R](u)=R(\theta)-R(u)=f(u)$.
+-\end{proof}
+-
+-\begin{proof}[Proof of Theorem~\ref{thm:reduction}]
+-This is Lemmas~\ref{l:body} and~\ref{l:reduction} with $N=4$, $p=1$. Here $2\beta=\per=\frac\pi2$, $R$ has period $2\per=\pi$, the body $K_R$ is invariant under the rotation by $\pi$, and $D[R](u-\frac\pi2)=D[R(\cdot-\frac\pi2)](u)$ by the definition of $D$. The function $\ell_{\Rot K_R}$ is $\ell_{K_R}(\cdot-\frac\pi2)$.
++The functions $\ell_{K_R}$ and $D[R]$ have period $2\per$. As $2\beta=p\per$ with $p$ odd, such a function has period $2\beta$ if and only if it has period $\per$. By \eqref{main-id}, $\ell_{K_R}$ has period $2\beta$ if and only if $D[R]$ has. So $\ell_{K_R}$ has period $\per$ if and only if $D[R]$ has period $\per$. As $\ell_{\Rot K_R}=\ell_{K_R}(\cdot-\per)$, this is the equivalence in the theorem. Finally, let $f$ have period $\per$ and let the graph of $R$ be mapped into itself by $F_f$. For given $u$ put $S'=R(u)+f(u)$ and $\theta=u-g(S')$. Then $F_f(u,R(u))=(\theta,S')$ lies on the graph, so $R(\theta)=S'$, $\theta+g(R(\theta))=u$, and $D[R](u)=R(\theta)-R(u)=f(u)$.
+ \end{proof}
+ 
+ \section{The dynamical statement and the standard form}\label{s:dyn}
+@@ -312,7 +311,7 @@
+ \vp(z_n)=\Gamma_\si(z_{n-1}-z_n)-\Gamma_\si(z_n-z_{n+1})=\Gamma_{-\si}(z_{n+1}-z_n)-\Gamma_{-\si}(z_n-z_{n-1}).
+ \end{equation}
+ 
+-Let $w$ be a $C^1$ function on an interval of small positive numbers $y$, and let $M$ be an increasing $C^1$ map with $M(y)<y$ such that, wherever the expressions are defined,
++Let $w$ be a small $C^1$ function on an interval in $(0,\infty)$, and let $M$ be an increasing $C^1$ map with $M(y)<y$ such that, wherever the expressions are defined,
+ \begin{equation}\label{dec}
+ w(y)=\Gamma_\si\big(y-M^{-1}(y)\big),\qquad \vp(y)=w(M(y))-w(y)=\Gamma_\si(M(y)-y)-\Gamma_\si\big(y-M^{-1}(y)\big).
+ \end{equation}
+@@ -345,7 +344,7 @@
+ \begin{proof}
+ Write $\cY=\sum_{k\ge1}\cc_k\zeta^k$ with $\cc_1=1$, and $|\sum a_k\zeta^k|_\rho=\sum|a_k|\rho^k$ for power series; this norm is submultiplicative. Put $\mu_k=1-\lambda^k$, $D_1(\zeta)=\cY(\lambda^2\zeta)-\cY(\lambda\zeta)$ and $D_0(\zeta)=\cY(\lambda\zeta)-\cY(\zeta)$. Their coefficients are $-\lambda^k\mu_k\cc_k$ and $-\mu_k\cc_k$. Let $\Gamma^\circ(t)=\Gamma_\si(t)-t$, a power series that starts with $\si\frac{\tan\beta}2t^2$, and $\vp^\circ(y)=\vp_0(y)-4\delta^2y=O(\delta^2y^3)$. As $4\delta^2=\lambda^{-1}(1-\lambda)^2$, comparison of the coefficients of $\zeta^k$ in \eqref{koe} gives
+ \begin{equation}\label{coeff}
+-d_k\cc_k=-\big[\Gamma^\circ(D_1)-\Gamma^\circ(D_0)\big]_k+\big[\vp^\circ(\cY(\lambda\,\cdot))\big]_k,\qquad d_k=\mu_k^2-\lambda^{k-1}(1-\lambda)^2=(1-\lambda^{k-1})(1-\lambda^{k+1}).
++d_k\cc_k=-\big[\Gamma^\circ(D_1)-\Gamma^\circ(D_0)\big]_k+\big[\vp^\circ(\cY(\lambda\,\cdot))\big]_k,\qquad d_k=\mu_k^2-\lambda^{k-1}(1-\lambda)^2=(1-\lambda^{k-1})(1-\lambda^{k+1}),
+ \end{equation}
+ where $[\,\cdot\,]_k$ is the coefficient of $\zeta^k$. For $k=1$ both sides vanish. Let $n(\cY)=\sum_k\mu_k|\cc_k|\rho^k$ and $\nu(\cY)=n(\cY)/\kappa$. Then $|D_0|_\rho,|D_1|_\rho\le n(\cY)$, and $|\cY|_\rho\le n(\cY)/\mu_1\le2\nu(\cY)$, because $\mu_k\ge\mu_1\ge\kappa/2$. So, if $\nu(\cY)$ is smaller than an absolute constant, the right-hand side of \eqref{coeff} has norm at most $C\kappa^2(\nu(\cY)^2+\nu(\cY)^3)$. For $k\ge2$ we have $\mu_k/d_k\le1/(1-\lambda^{k-1})\le2/\kappa$. Hence the map that sends $h=\sum_{k\ge2}\cc_k\zeta^k$ to the series whose coefficients are determined by \eqref{coeff} satisfies $\nu(\text{new }h)\le C(\nu(\cY)^2+\nu(\cY)^3)$, where $\nu(\cY)\le\rho+\nu(h)$ since $\mu_1\le\kappa$. The same estimates for differences give the Lipschitz constant $C(\rho+\nu(h))$. So there are absolute $\eps_0$ and $C'$ such that for every $\rho\le\eps_0$ this map is a contraction of the ball $\{\nu(h)\le C'\rho^2\}$ into itself. The coefficients are also determined recursively by \eqref{coeff}, so the fixed point is unique and does not depend on $\rho$, and with $\rho=|\zeta|$ we get $|h(\zeta)|\le|h|_\rho\le2\nu(h)\le C|\zeta|^2$. The coefficients are real. Since $\vp_0$ is odd and $\Gamma_-(t)=-\Gamma_+(-t)$, the function $-\cY_+(-\zeta)$ solves \eqref{koe} for $\si=-$, so it equals $\cY_-(\zeta)$.
+ 
+@@ -511,7 +510,7 @@
+ \begin{enumerate}
+ \item[(a)] Let $b(\tY(s))=\hb(s)$. Then $\tw=\tw^0+b'$ is a decreasing curve of type $-\si$; let $\tM$ be its map and $\vp$ the function that it defines by \eqref{dec}. The function $\vp_1=\vp-\vp_0$ vanishes outside $\tY([X+4.8,X+7.2])\subset Y([X+4.7,X+7.3])$, and $\nr{\vp_1\circ Y}{[X,X+20],\vr-\Delta/4}\le\Lambda^ae$.
+ \item[(b)] For $x\in I':=[X+0.3,X+2.7]$ let $x_0(x)=x$, $r_0=r$, and let $x_n,r_n$, $n\le13$, be the positions and deviations of the images under $\cF_{\si,\vp}$. Then $\nr{x_n-x-n}{I',\vr-\Delta/2}+\nr{r_n}{I',\vr-\Delta/2}\le\Lambda^ae$.
+-\item[(c)] The points in \emph{(b)} with positions in $[X+10,X+13]$ form a graph $\{(Y(\xb),W(\xb)+\bar r(\xb))\}$, $\xb\in[X+10,X+13]$, and $\bar r$ satisfies $\WW(X+10,\vr-\Delta,e')$ with
++\item[(c)] The points in \emph{(b)} that start at $x\in[X+0.4,X+2.6]$ and have positions in $[X+10,X+13]$ form a graph $\{(Y(\xb),W(\xb)+\bar r(\xb))\}$, $\xb\in[X+10,X+13]$, and $\bar r$ satisfies $\WW(X+10,\vr-\Delta,e')$ with
+ \begin{equation}\label{eprime}
+ e'=C_*\big(\zeta\Delta^{-4}+\Lambda^ae\big)e .
+ \end{equation}
+@@ -843,30 +842,29 @@
+ Let $k$ be given. Where $w_\si=w_{\rm in}$ and $y$ is not close to a fixed point, Lemma~\ref{l:transit}(b) and Cauchy's estimate give $|w_\si^{(k)}|\le C_k\delta$. The functions $w^0_\si(y)$ and $v\mapsto\Gamma_\si(m_\si(v)-v)$ are analytic and bounded by $C\delta$ in a disc of absolute radius about $0$, see \eqref{w0}; so their derivatives are at most $C_k\delta$ for $|y|,|v|\le\eps_1$. The remaining terms are the functions in Proposition~\ref{prop:close}(c) and the deviations in \eqref{prop}. The functions $f$ and $R$ do not depend on a choice of $A$, since Proposition~\ref{prop:window} contains estimates of a given curve; so we can use it with every $A$. We find that the derivatives of the remaining terms up to the order $k$ are at most $C_{k,A}\,\delta^{A-8(k+a)-20}$, if $\delta$ is small depending on $k$ and $A$; in the range of \eqref{prop} one derivative with respect to $y$ costs at most a factor $C\delta^{-7}$. We take $A=8(k+a)+21$. So $\nr{R-\tan\beta}{C^k}\le C_k\delta$ if $\delta$ is small depending on $k$. This completes the proof of Proposition~\ref{prop:dyn}. \qed
+ 
+ \begin{proof}[Proof of Theorem~\ref{thm:main}]
+-Let $N=4$, $p=1$, so $\beta=\frac\pi4$, $\per=\frac\pi2$ and $\tan\beta=1$. Let $k\ge2$ and $\eps>0$. For small $\delta$ let $f$ and $R$ be the functions of Proposition~\ref{prop:dyn}. The function $R$ has period $\pi$, and $|R-1|,|R'|,|R''|\le\frac1{10}$ if $\delta$ is small. Let $K=K_R$ be the body of Theorem~\ref{thm:reduction}.
++Let $k\ge2$ and $\eps>0$. For small $\delta$ let $f$ and $R$ be the functions of Proposition~\ref{prop:dyn}. The function $R$ has period $2\per$, and $|R-\tan\beta|,|R'|,|R''|\le\eta$ if $\delta$ is small, where $\eta$ is the constant in Theorem~\ref{thm:reduction}. Let $K=K_R$ be the body of that theorem.
+ 
+-(1) This is contained in Lemma~\ref{l:body}, since $R$ is $C^\infty$ and has period $\pi$.
++(1) By Lemma~\ref{l:body} the boundary of $K$ is a $C^\infty$ curve with positive curvature, and $\Rot^2K=K$ by Theorem~\ref{thm:reduction}. If $N$ is divisible by $4$, then $-K$ is the image of $K$ under a power of $\Rot^2$, the rotation by $\frac{4\pi}N$, and so $-K=K$.
+ 
+-(2) By \eqref{radial}, $\rho_K(\phi)=(1+R(u)^2)^{1/2}$ with $\phi=u+\arctan R(u)$. As $\delta\to0$, $R\to1$ in $C^k$. So $\phi-u\to\frac\pi4$ in $C^k$, the inverse of $u\mapsto\phi$ converges in $C^k$, and $\rho_K\to\sqrt2$ in $C^k$.
++(2) By \eqref{radial}, $\rho_K(\phi)=(1+R(u)^2)^{1/2}$ with $\phi=u+\arctan R(u)$. As $\delta\to0$, $R\to\tan\beta$ in $C^k$. So $\phi-u\to\beta$ in $C^k$, the inverse of $u\mapsto\phi$ converges in $C^k$, and $\rho_K\to\sec\beta$ in $C^k$.
+ 
+-(3) The graph of $R$ consists of the graph of $U$ over $[0,\frac\pi2]$, the translate by $\frac\pi2$ of the graph of $L$, and the translates of both by multiples of $\pi$. As $F_f$ commutes with the translation by $\frac\pi2$, it maps the graph of $R$ onto itself, and Theorem~\ref{thm:reduction} applies.
++(3) The graph of $R$ consists of the graph of $U$ over $[0,\per]$, the translate by $\per$ of the graph of $L$, and the translates of both by multiples of $2\per$. As $F_f$ commutes with the translation by $\per$, it maps the graph of $R$ onto itself, and Theorem~\ref{thm:reduction} applies.
+ 
+-(4) We have $R(\frac\pi4)=U(\frac\pi4)>1>L(\frac\pi4)=R(\frac{3\pi}4)$. The point of $\partial K_R$ on the half-line $\{(1+is)e^{iu}:s>0\}$ is $(1+iR(u))e^{iu}$. For $u=\frac{3\pi}4$ it differs from the corresponding point of $\partial\Rot K=\partial K_{R(\cdot-\pi/2)}$, which has $R(\frac\pi4)$ in place of $R(\frac{3\pi}4)$. Hence $\Rot K\ne K$.
++(4) We have $R(\frac\per2)=U(\frac\per2)>\tan\beta>L(\frac\per2)=R(\frac{3\per}2)$. The point of $\partial K_R$ on the half-line $\{(1+is)e^{iu}:s>0\}$ is $(1+iR(u))e^{iu}$. For $u=\frac{3\per}2$ it differs from the corresponding point of $\partial\Rot K=\partial K_{R(\cdot-\per)}$, which has $R(\frac\per2)$ in place of $R(\frac{3\per}2)$. Hence $\Rot K\ne K$.
+ \end{proof}
+ 
+-\section{Other discs}\label{s:other}
++\section{Remarks}\label{s:other}
+ 
+ \begin{remark}\label{rem:other}
+-All arguments above were written for an arbitrary even $N\ge4$ and an arbitrary $p$, $1\le p<N/2$, coprime to $N$. So they prove the following statement. \emph{Let $\beta=\pi p/N$. For every $k\ge2$ and $\eps>0$ there is a convex body $K\subset\R^2$ with a $C^\infty$ boundary of positive curvature, with $B\subset\inte K$ and $\nr{\rho_K-\sec\beta}{C^k}<\eps$, such that $K$ is invariant under the rotation by the angle $4\pi/N$, not invariant under the rotation by $2\pi/N$, and $\ell_K$ has period $2\pi/N$. In particular $K$ and its rotation by $2\pi/N$ are two different bodies with equal chords on all tangent lines of the unit circle.}
++The proof hardly depends on the disc. In the coordinates $\frac N4y$, $\frac N4q$ the period $\per$ becomes $\frac\pi2$ and $\vp_0$ becomes $\delta^2\sin4y$, as for $N=4$, and $\Gamma_+$ is replaced by the function $t\mapsto\frac N4\Gamma_+(\frac4Nt)$. The proofs use only that this function is analytic near $0$, vanishes there, has the derivative $1$ at $0$ and a second derivative that is not zero; the latter is $\frac4N\tan\beta$, and it is used only in Lemma~\ref{l:drift}, where it makes the drift different from zero.
++\end{remark}
+ 
+-The proof is the same as for Theorem~\ref{thm:main}, with Lemmas~\ref{l:body} and~\ref{l:reduction} instead of Theorem~\ref{thm:reduction}. For small $\delta$ Proposition~\ref{prop:dyn} gives a function $R$ of period $2\per=4\pi/N$, close to $\tan\beta$ in $C^k$, whose graph is mapped onto itself by $F_f$. By Lemma~\ref{l:reduction} the function $\ell_{K_R}$ has period $\per$. The rotation of $K_R$ by $\per$ is $K_{R(\cdot-\per)}$, and it is different from $K_R$ since $R(\frac\per2)>\tan\beta>R(\frac{3\per}2)$. One can also see directly that the disc does not matter. In the coordinates $\frac N4y$, $\frac N4q$ the period $\per$ becomes $\frac\pi2$ and $\vp_0$ becomes $\delta^2\sin4y$, as for $N=4$, and $\Gamma_+$ is replaced by the function $t\mapsto\frac N4\Gamma_+(\frac4Nt)$. The proofs use only that this function is analytic near $0$, vanishes there, has the derivative $1$ at $0$ and a second derivative that is not zero; the latter is $\frac4N\tan\beta$, and it is used only in Lemma~\ref{l:drift}, where it makes the drift different from zero.
++\begin{remark}\label{rem:sym}
++If $N\equiv2$ modulo $4$, then $\Rot K=-K$, because $\pi-\frac{2\pi}N$ is a multiple of $\frac{4\pi}N$. So in this case the bodies in Theorem~\ref{thm:main} satisfy $K\ne-K$ and $\ell_K=\ell_{-K}$. For instance, near the disc of radius $\sec\frac\pi6=\frac2{\sqrt3}$ there are such bodies with a threefold symmetry.
++\end{remark}
+ 
+-We mention two consequences.
+-\begin{enumerate}
+-\item[(i)] The radii $\sec(\pi p/N)$ with $N\ge4$ even and $p$ coprime to $N$ are dense in $(1,\infty)$. So for every $r_0\ge1$, every $k$ and every $\eps>0$ there are two different convex bodies $K_1,K_2$ with $B$ in their interiors such that $\ell_{K_1}=\ell_{K_2}$ and $\nr{\rho_{K_i}-r_0}{C^k}<\eps$ for $i=1,2$. The bodies can be chosen centrally symmetric, since it is enough to use the powers $N$ of $2$; see (ii). For $r_0=1$ this concerns the sentence that follows Problem~5 in \cite{ANRY23}.
+-\item[(ii)] If $N$ is divisible by $4$, then $K=-K$. If $N\equiv2$ modulo $4$, then the rotation of $K$ by $2\pi/N$ is $-K$, because $\pi-\frac{2\pi}N$ is a multiple of $\frac{4\pi}N$; so $K\ne-K$ and $\ell_K=\ell_{-K}$. For instance, near the disc of radius $\sec\frac\pi6=\frac2{\sqrt3}$ there are such bodies with a threefold symmetry.
+-\end{enumerate}
+-The boundaries of $K$ and of its rotation by $2\pi/N$ meet in exactly $N$ points. If $r_0=\sec(\pi p_0/q_0)$ with $q_0$ odd and $\eps$ is small, then the bodies in (i) belong to large values of $N$. This agrees with \cite{Iv1}: when two different bodies with equal tangent chords approach such a disc, the number of components of the intersection of their boundaries tends to infinity.
++\begin{remark}\label{rem:odd}
++A point outside $B$ lies on exactly one of the half-lines $\{(1+is)e^{iu}:s>0\}$, $u\in\R/2\pi\Z$. So the boundaries of $K$ and $\Rot K$ meet at the points with $R(u)=R(u-\per)$, that is, at the $N$ points with $u\in\per\Z$. If $r=\sec(\pi p_0/q_0)$ with $q_0$ odd and $\eps$ is small, then the bodies in the proof of Corollary~\ref{cor:all} belong to large values of $N$. This agrees with \cite{Iv1}: when two different bodies with equal tangent chords approach such a disc, the number of components of the intersection of their boundaries tends to infinity.
+ \end{remark}
+ 
+ \begin{thebibliography}{ANRY23}\raggedright

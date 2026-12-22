@@ -1,0 +1,121 @@
+Curated by Paata Ivanisvili
+
+# Level sets and excursion sets of the random plane wave: exact asymptotics of the variance of the number of components, and a central limit theorem at the levels $\ell\neq0$ (N225 Q2)
+
+Constructor A. Started Tuesday 22 December 2026, 01:14 PT.
+
+**Status: PROVED (audit and blind reconstruction pending).** For the random plane wave $g$ and every level $\ell\ne0$, the number $N(R,\ell)$ of components of $\{g=\ell\}$ (or of $\{g\ge\ell\}$) in the disc of radius $R$ has variance $\frac83\ell^2\nu'(\ell)^2R^3+o(R^3)$, where $\nu(\ell)$ is the mean number of components per unit area; $\nu$ is continuously differentiable off $0$. If $\nu'(\ell)\neq0$, the fluctuations are Gaussian. At $\ell=0$ the variance is $o(R^3)$. This proves Conjecture 2.22 of Beliaev, McAuley and Muirhead (2022) for the random plane wave, except for the finiteness of the exceptional set of levels, which is identified as $\{0\}\cup\{\nu'=0\}$; it answers their Question 2.24 (yes) and, off the exceptional set, Question 2.25 (yes).
+**Not claimed:** the order of the variance at the exceptional levels, in particular at the nodal level; that the exceptional set is finite; rates of convergence. The proof uses the theorem of Muirhead, Rivera and Vanneuville that the level lines at levels $\ell\ne0$ are bounded.
+
+---
+
+## 1. Claims
+
+*Notation.* $g$ is the random plane wave: the centred Gaussian random function on $\mathbb R^2$ with covariance $\mathbb Eg(x)g(y)=J_0(|x-y|)$. $\Omega\subset\mathbb R^2$ is a fixed non-empty bounded convex open set, $R\Omega=\{Rx:x\in\Omega\}$. For $\ell\in\mathbb R$ let $N_{LS}(R,\ell)$ and $N_{ES}(R,\ell)$ be the numbers of connected components of $\{g=\ell\}$ and of $\{g\ge\ell\}$ that are contained in $R\Omega$. For $\star\in\{LS,ES\}$ let $\nu_\star(\ell)=\lim_{R\to\infty}\mathbb EN_\star(R,\ell)/(R^2|\Omega|)$; the limit exists and does not depend on $\Omega$. Put
+$$\mathcal I(\Omega)=\frac1{2\pi}\iint_{\Omega\times\Omega}\frac{dx\,dy}{|x-y|},\qquad\mathcal I(\text{unit disc})=\frac83 .$$
+
+> **Theorem 1.** Let $\star\in\{LS,ES\}$.
+> (a) $\nu_\star$ is continuously differentiable on $\mathbb R\setminus\{0\}$.
+> (b) For $\ell\neq0$ put $c_\star(\ell)=-\frac\ell2\nu_\star'(\ell)$, and $c_\star(0)=0$. For every $\ell\in\mathbb R$
+> $$\lim_{R\to\infty}R^{-3}\,\mathbb E\Big|N_\star(R,\ell)-\mathbb EN_\star(R,\ell)-c_\star(\ell)\int_{R\Omega}(g(x)^2-1)\,dx\Big|^2=0 .$$
+> (c) For $\ell\ne0$: $\displaystyle\lim_{R\to\infty}R^{-3}\operatorname{Var}N_\star(R,\ell)=\mathcal I(\Omega)\,\ell^2\,\nu_\star'(\ell)^2$. For $\ell=0$ the limit is $0$.
+> (d) Let $\ell_1,\dots,\ell_m\in\mathbb R$. The vector $R^{-3/2}\big(N_\star(R,\ell_i)-\mathbb EN_\star(R,\ell_i)\big)_{i\le m}$ converges in law to $2\sqrt{\mathcal I(\Omega)}\,(c_\star(\ell_i))_{i\le m}\,Z$ with one standard normal variable $Z$. In particular, if $\ell\ne0$ and $\nu_\star'(\ell)\neq0$, then $N_\star(R,\ell)$ is asymptotically normal.
+
+*Comments.* (i) For which $\ell$ is $\nu_\star'(\ell)\ne0$? By D. Beliaev, M. McAuley, S. Muirhead (quoted as Proposition 2.20 of their earlier paper in arXiv:1908.10708, before Corollary 2.17) one-sided Dini derivatives of $\nu_{ES}$ are non-zero for $\ell\in(-\infty,0)\cup(0,0.87)\cup[1,\infty)$, and those of $\nu_{LS}$ for $|\ell|\ge1$. So for these levels the variance is of exact order $R^3$ and the central limit theorem holds. (ii) By (d) the counts at different levels are asymptotically fully correlated: all fluctuations of order $R^{3/2}$ come from the single random variable $\int_{R\Omega}(g^2-1)$, the local energy of the wave.
+
+## 2. Claim ledger and idea
+
+| Claim | Tag |
+|---|---|
+| Section 3: modes | [proved] |
+| Section 4: moments of the length and of the number of small level curves | [proved] |
+| Section 5: functionals $\psi^L$, stability | [proved] |
+| Section 6: chaos estimates | [proved] |
+| Section 7: the derivative of the density | [proved], uses Theorem 1.3 of Muirhead–Rivera–Vanneuville |
+| Theorem 1 | [proved] |
+
+*Idea.* A component of $\{g=\ell\}$ or $\{g\geq\ell\}$ is represented by a closed level curve. Split the curves by their length, $L=1,2,4,\dots\le\sqrt R$. The number of curves of length about $L$ is the integral of a local functional $\psi_x^L$ of range $L$, which depends on about $L$ modes of $g$ at $x$. Hence its parts at distance $D$ in the chaos of order $q$ have correlation at most $(CL/\sqrt D)^q$. The length per unit area that is carried by curves of length about $L$ is square summable over dyadic $L$; so there are only $o(L)$ such curves in a disc of radius $L$. It follows that the chaoses of order $\ge3$ and the curves longer than $\sqrt R$ contribute $o(R^{3/2})$ to the standard deviation. The second chaos of the part of size $L$ is, up to $o(R^{3/2})$, $\frac{s_L}2\int(g^2-1)$ with a number $s_L$. By the scaling $g\mapsto\sqrt{1+s}\,g$, $\sum_{L'\le L}s_{L'}=-\ell M_L'(\ell)$, where $M_L$ is the density of the curves of length $\lesssim L$. By the Kac–Rice formula $|M_{L'}'-M_L'|$ is at most $C/L$ plus twice the density of the saddle points at height $\ell$ whose level component is longer than $L$. This tends to $0$, because the level components at $\ell\ne0$ are bounded.
+
+---
+
+## 3. Modes
+
+$C,c$ are positive constants that may depend on $\Omega$ and on the level $\ell$ (locally boundedly on $\mathbb R$), but not on $R$, $L$, $K$. Sums over $L$ are over the powers $1,2,4,\dots$ of $2$. $J_q$ is the projection onto the Wiener chaos of order $q$, $:\cdot:$ the Wick product; the Bessel functions are $J_k(\cdot)$, and there will be no confusion. A *solution* is a real function $u$ on $\mathbb R^2$ with $\Delta u=-u$.
+
+Let $\xi(\vartheta)=(\cos\vartheta,\sin\vartheta)$ and $g(y)=\int e^{iy\cdot\xi(\vartheta)}dW(\vartheta)$ with $\mathbb E\,dW(\vartheta)\overline{dW(\vartheta')}=\delta(\vartheta-\vartheta')\frac{d\vartheta}{2\pi}$. For $x\in\mathbb R^2$, with polar coordinates $y=x+r\xi(\varphi)$, let $E_k^x(y)=J_k(r)e^{ik\varphi}$, $k\in\mathbb Z$. By the Jacobi–Anger formula
+$$g=\sum_ka_k(x)E_k^x,\quad a_k(x)=\int e^{ix\cdot\xi(\vartheta)}i^ke^{-ik\vartheta}dW(\vartheta),\quad\mathbb Ea_k(x)\overline{a_l(x)}=\delta_{kl},\quad a_{-k}=(-1)^k\overline{a_k},\quad a_0(x)=g(x). \tag{3.1}$$
+Let $\mathcal G_K^x$ be the $\sigma$-field generated by $a_k(x)$, $|k|\le K$, and $g_{\le K}^x=\sum_{|k|\le K}a_k(x)E_k^x$, a random solution. $\mathcal H$ is the (complexified) Hilbert space with the reproducing kernel $J_0(|x-y|)$; $(E_k^x)_k$ is an orthonormal basis of $\mathcal H$ for every $x$.
+
+**Lemma 3.1.** (a) $|J_k(r)|\le\min(1,\frac{(r/2)^{|k|}}{|k|!})$. The functions $E_k^x$ extend to entire functions on $\mathbb C^2$, and $\sum_k|E_k^x(y)|^2=I_0(2|\operatorname{Im}y|)$ for $y\in\mathbb C^2$.
+(b) $|\mathbb Ea_k(x)\overline{a_l(y)}|=|J_{k-l}(|x-y|)|$ and $|\mathbb Ea_k(x)a_l(y)|=|J_{k+l}(|x-y|)|$.
+(c) There are absolute $c_0\in(0,1)$, $C$ such that for $D\ge1$ and $m\in\mathbb Z$ with $m^2\le c_0D$: $|J_m(D)|\le CD^{-1/2}$ and
+$$J_m(D)^2=\frac{1+(-1)^m\sin2D}{\pi D}+O\Big(\frac{1+m^2}{D^2}\Big).\tag{3.2}$$
+(d) There is an absolute $C_1$ such that for $K,q\ge1$, $x\ne y$ and $\Phi\in L^2(\mathcal G_K^x)$, $\Phi'\in L^2(\mathcal G_K^y)$ in the chaos of order $q$: $|\mathbb E\Phi\overline{\Phi'}|\le\min(1,C_1K|x-y|^{-1/2})^q\|\Phi\|_2\|\Phi'\|_2$.
+(e) For $A\ge1$ and $h\in\mathcal H$: $\int_{|x|<A}|h(x)|^2dx\le CA\|h\|_{\mathcal H}^2$. In particular $\int_{|y|<A}J_m(|y|)^2dy\le CA$ for all $m\in\mathbb Z$.
+
+*Proof.* (a) The first bound is standard. $\mathbb Eg(y)\overline{g(y')}=J_0(((y-\overline{y'})\cdot(y-\overline{y'}))^{1/2})$ for $y,y'\in\mathbb C^2$ by analytic continuation; put $y=y'$. (b) By (3.1), $\mathbb Ea_k(x)\overline{a_l(y)}=i^{k-l}\int e^{i(x-y)\cdot\xi(\vartheta)}e^{-i(k-l)\vartheta}\frac{d\vartheta}{2\pi}$, which has the modulus $|J_{k-l}(|x-y|)|$; and $a_l=(-1)^l\overline{a_{-l}}$. (c) For $m=0,1$ this is the asymptotic formula $J_m(D)=\sqrt{\frac2{\pi D}}\cos(D-\frac{m\pi}2-\frac\pi4)+O(D^{-3/2})$. Let $M=\max_{|m|\le m_0}|J_m(D)|$, $m_0^2\le c_0D$. From $J_{m+1}+J_{m-1}=\frac{2m}DJ_m$ we get $|J_{m+1}+J_{m-1}|\le\frac{2m_0}DM$ for $|m|<m_0$, hence $M\le\max(|J_0|,|J_1|)+\frac{2m_0^2}DM$, so $M\le CD^{-1/2}$ if $c_0\le\frac14$, and $J_m(D)=\sqrt{\frac2{\pi D}}\cos(D-\frac{m\pi}2-\frac\pi4)+O((1+m^2)D^{-3/2})$. Square this. (d) The matrix $(\mathbb Ea_k(x)\overline{a_l(y)})_{|k|,|l|\le K}$ is a contraction, and its Hilbert–Schmidt norm is at most $(2K+1)CD^{-1/2}$ if $4K^2\le c_0D$, $D=|x-y|$; so its operator norm $\tau$ is at most $\min(1,C_1KD^{-1/2})$ if $C_1$ is large. By the singular value decomposition there are orthonormal bases $(\xi_i),(\eta_i)$ of the two real Gaussian spaces spanned by the modes with $\mathbb E\xi_i\eta_{i'}=\tau_i\delta_{ii'}$, $0\le\tau_i\le\tau$; in the bases of products of normalized Hermite polynomials of degree $q$ the form $\mathbb E\Phi\Phi'$ is diagonal with entries $\prod\tau_i^{\beta_i}$, $\sum\beta_i=q$. (e) $h(x)=\int e^{ix\cdot\xi(\vartheta)}\mathsf a(\vartheta)\frac{d\vartheta}{2\pi}$ with $\|\mathsf a\|_{L^2(d\vartheta/2\pi)}=\|h\|$, and $\int_{|x|<A}|h|^2=\iint\widehat{\mathbf 1_A}(\xi(\vartheta)-\xi(\vartheta'))\,\mathsf a\,\overline{\mathsf a}$, $|\widehat{\mathbf 1_A}(\eta)|\le CA^2(1+A|\eta|)^{-3/2}$, $|\xi(\vartheta)-\xi(\vartheta')|\ge\frac2\pi|\vartheta-\vartheta'|$ (mod $2\pi$). By Schur's test the norm of this form is at most $\sup_\vartheta\int CA^2(1+A|\vartheta-\vartheta'|)^{-3/2}d\vartheta'\le CA$. Apply this to the unit vectors $h=E_m^0$. $\square$
+
+---
+
+## 4. Length and small level curves
+
+Fix $\ell$. A *level curve* of a smooth function $u$ is a connected component $\gamma$ of $\{u=\ell\}$ that is a smooth Jordan curve with $\nabla u\neq0$ on $\gamma$; $\operatorname{int}\gamma$ is the bounded component of $\mathbb R^2\setminus\gamma$ and $|\gamma|$ the length. Then $\operatorname{diam}\gamma\le\frac12|\gamma|$. $\Lambda(u;E)$ is the length of $\{u=\ell\}\cap E$. In this section $u$ is one of the fields $g$, $g_{\le K}^x$, and the constants do not depend on $K$, $x$ within the stated ranges.
+
+**Lemma 4.1 (length).** For every $p<\infty$ there is $C_p$ with $\|\Lambda(u;B(z,1))\|_p\le C_p$ for $u=g$ and all $z$, and for $u=g_{\le K}^x$ if $\operatorname{Var}g_{\le K}^x\ge\frac12$ on $B(z,2)$.
+
+*Proof.* Let $\mathbf c(t)=z'+te$, $|e|=1$, $z'\in B(z,1)$, $h(t)=u(\mathbf c(t))-\ell$, an entire function of $t$. By Lemma 3.1(a), $\mathbb E|u(\mathbf c(t))|^2\le I_0(2|\operatorname{Im}t|)$, so by subharmonicity $M=\sup_{|t|\le4}|h(t)|$ has $\mathbb EM^2\le C$. By Jensen's formula $h$ has at most $\frac1{\log2}\log\frac M{|h(0)|}$ zeros in $|t|\le2$, and $h(0)$ is Gaussian with variance in $[\frac12,1]$ and mean $-\ell$. So the number of zeros of $u-\ell$ on $\mathbf c([-2,2])$ has an $L^p$ norm at most $C_p$. By Crofton's formula and Minkowski's inequality the claim follows. $\square$
+
+**Lemma 4.2 (small level curves).** There is $K_1$ such that for $u=g$, and for $u=g_{\le K}^x$ with $K\ge K_1$ and $z=x$, the number $\mathcal C$ of level curves $\gamma$ of $u$ with $|\gamma|\le4$ and $\gamma\cap B(z,3)\ne\emptyset$ satisfies $\|\mathcal C\|_{5/2}\le C$.
+
+*Proof.* Such curves have diameter $\le2$ and lie in $B:=B(z,5)$. If $K_1$ is large, then on $B(z,6)$ the covariances of $(u,\nabla u,\nabla^2u)$ are as close to those of $g$ as we like, by Lemma 3.1(a). For $s=2^{1-i}$, $i\ge0$, let $\mathcal C_s$ be the number of the curves with $\frac s2<\operatorname{diam}\gamma\le s$. *First,* $|\gamma|\ge2\operatorname{diam}\gamma>s$, so $\mathcal C_s\le s^{-1}\Lambda(u;B)$ and $\|\mathcal C_s\|_p\le C_ps^{-1}$ for all $p<\infty$. *Second,* $\mathbb E\mathcal C_s\le Cs^{1.9}$: Let $\Omega_\gamma$ be the component of $\{u\ne\ell\}\cap\operatorname{int}\gamma$ with $\gamma\subset\partial\Omega_\gamma$. The $\Omega_\gamma$ are pairwise disjoint (as in Lemma 4.2 of `targets/nodal-variance-cubic/constructor_A.md`: if $\Omega_\gamma=\Omega_{\gamma'}$, $\gamma\ne\gamma'$, then each curve lies in the interior of the other, which is impossible). $u-\ell$ vanishes on $\partial\Omega_\gamma$, so $\Omega_\gamma$ contains a critical point $z_\gamma$ of $u$, at distance at most $s$ from $\partial\Omega_\gamma$; hence $|u(z_\gamma)-\ell|\le Qs^2$ if $\|\nabla^2u\|\le Q$ on $B$. By the Kac–Rice formula the mean number of critical points $z'\in B$ with $|u(z')-\ell|\le Qs^2$ is at most $CQs^2$ (the density of $(u,\nabla u)(z')$ at $(t,0)$ times $\mathbb E[|\det\nabla^2u(z')|\,|\,u(z')=t,\nabla u(z')=0]$ is bounded in $t$ and $z'$). With $Q=s^{-1/10}$, $\mathbb E\mathcal C_s\le CQs^2+\|\mathcal C_s\|_2\,\mathbb P(\sup_B\|\nabla^2u\|>Q)^{1/2}\le Cs^{1.9}$, since the probability is at most $Ce^{-cQ^2}$. *Third,* by the log-convexity of the moments, with $p=20$ and $\frac52=\theta+(1-\theta)p$, $\theta=\frac{17.5}{19}$,
+$$\mathbb E\mathcal C_s^{5/2}\le(\mathbb E\mathcal C_s)^\theta(\mathbb E\mathcal C_s^{20})^{1-\theta}\le Cs^{(1.9\cdot17.5-20\cdot1.5)/19}\le Cs^{0.17}.$$
+Sum the norms $\|\mathcal C_s\|_{5/2}\le Cs^{0.06}$ over $s=2,1,\frac12,\dots$ $\square$
+
+---
+
+## 5. The functionals $\psi^L$
+
+For a smooth $u$ and a level curve $\gamma$ of $u$ let $\varsigma(\gamma)=1$ if $\star=LS$; if $\star=ES$ let $\varsigma(\gamma)=1$ if $u>\ell$ in $\operatorname{int}\gamma$ near $\gamma$, and $\varsigma(\gamma)=0$ otherwise. Almost surely $\ell$ is a regular value of $g$. Then the components of $\{g=\ell\}$ contained in $R\Omega$ are level curves. A bounded component $A$ of $\{g\geq\ell\}$ has exactly one boundary curve $\gamma_A$ with $A\subset\overline{\operatorname{int}\gamma_A}$, and $A\mapsto\gamma_A$ is a bijection onto the level curves with $g>\ell$ just inside; $A\subset R\Omega$ if and only if $\gamma_A\subset R\Omega$, since $R\Omega$ is convex. So in both cases, almost surely,
+$$N_\star(R,\ell)=\sum_{\gamma\subset R\Omega}\varsigma(\gamma). \tag{5.1}$$
+
+Let $\chi:[0,\infty)\to[0,1]$ be $1$ on $[0,1]$, $0$ on $[2,\infty)$, linear on $[1,2]$; $\chi_1=\chi$, $\chi_L(s)=\chi(s/L)-\chi(2s/L)$ for $L\ge2$. So $0\le\chi_L\le1$, for $L\ge2$ $\chi_L$ vanishes outside $(\frac L2,2L)$, $\chi_L$ has the Lipschitz constant $\le3/L$, and $\sum_{L'\le L}\chi_{L'}(s)=\chi(s/L)$. Let
+$$\psi^L_x(u)=\sum_\gamma\varsigma(\gamma)\chi_L(|\gamma|)w_\gamma^L(x),\qquad w_\gamma^L(x)=\frac{(1-d(x,\gamma)/L)_+}{\int_{\mathbb R^2}(1-d(z,\gamma)/L)_+dz},$$
+the sum over the level curves of $u$. Curves that contribute satisfy $|\gamma|<2L$, $\operatorname{diam}\gamma<L$, so $\gamma\subset B(x,2L)$; and $w_\gamma^L\le CL^{-2}$. Let $\Lambda_L(E)$ be the length of the part of $\{g=\ell\}\cap E$ that belongs to level curves with $|\gamma|\in(\frac L2,2L)$, and $p_L=\|\Lambda_L(B(0,1))\|_2$.
+
+**Lemma 5.1.** (a) $\psi^L_{\iota x}(u)=\psi_x^L(u\circ\iota)$ for isometries $\iota$ of $\mathbb R^2$. (b) $\sum_Lp_L^2\le C$; so $p_L\le C$ and $p_L\to0$ as $L\to\infty$. (c) $\|\psi_x^L(g)\|_2\le CL^{-1}p_L$ for $L\ge2$, and $\|\psi_x^1(g)\|_{5/2}\le C$. (d) There is $C_2$ such that for $K\ge C_2L$: $\|\psi^L_x(g_{\le K}^x)\|_{5/2}\le C$, $\|\psi_x^L(g)\|_{5/2}\le C$.
+
+*Proof.* (a) is clear. (b) A level curve belongs to at most two classes, so $\sum_L\Lambda_L\le2\Lambda(g;\cdot)$ and $\sum_Lp_L^2\le4\|\Lambda(g;B(0,1))\|_2^2\le C$. (c) For $L\ge2$ the number of the curves that contribute is at most $\frac2L\Lambda_L(B(x,2L))$, and $\|\Lambda_L(B(x,2L))\|_2\le CL^2p_L$ by covering with unit discs. For $L=1$ use Lemma 4.2. (d) If $C_2$ is large, then $\sum_{|k|>K}|E_k^x|^2\le\frac12$ on $B(x,2L+3)$ for $K\ge C_2L$, by Lemma 3.1(a); so Lemma 4.1 applies to $g_{\le K}^x$ on the unit discs that cover $B(x,2L)$, and $\|\psi_x^L\|_{5/2}\le CL^{-2}\cdot L^{-1}\cdot CL^2$ for $L\ge2$. For $L=1$ use Lemma 4.2 ($C_2\ge K_1$). $\square$
+
+**Lemma 5.2 (stability).** Let $L\ge1$, $x\in\mathbb R^2$, $B=B(x,3L+5)$. Let $u$ have the law of $g$ and let $u'$ be a random $C^2$ function on the same probability space with $\|\psi_x^L(u')\|_{5/2}\le Q_0$. Then for $\varepsilon\in(0,1)$
+$$\|\psi_x^L(u)-\psi_x^L(u')\|_2\le C(1+Q_0)\Big(\mathbb P(\|u-u'\|_{C^2(B)}>\varepsilon)+L^2\varepsilon^{1/5}\Big)^{1/10}.$$
+
+*Proof.* Let $\varepsilon\le\varepsilon_0$, $Q=\varepsilon^{-1/40}$, $\beta=\varepsilon^{1/4}$. Consider the events (1) $\|u\|_{C^2(B)}\le Q$; (2) $|u-\ell|+|\nabla u|\ge\beta$ on $B(x,3L+3)$; (3) $\|u-u'\|_{C^2(B)}\le\varepsilon$. (1) fails with probability at most $CL^2e^{-cQ^2}\le CL^2\varepsilon$. If (1) holds and (2) fails, then $|u-\ell|,|\nabla u|\le3\beta$ at a point of a net of spacing $\beta/Q$; the probability is at most $CL^2(Q/\beta)^2\beta^3=CL^2\varepsilon^{1/5}$. On (1)–(3) let $u_s=u+s(u'-u)$. On $\{u_s=\ell\}\cap B(x,3L+3)$ we have $|\nabla u_s|\ge\beta/2$, and these sets move by the flow of $V_s=-(u'-u)\nabla u_s/|\nabla u_s|^2$, $|V_s|\le2\varepsilon/\beta=2\varepsilon^{3/4}$. The level curves of $u$ and of $u'$ in $B(x,3L+2)$ that contribute correspond to each other, with the same $\varsigma$, and with Hausdorff distance at most $2\varepsilon^{3/4}$. The curvature of the curves is at most $\|\nabla^2u_s\|/|\nabla u_s|\le4Q/\beta$, so $|\frac d{ds}|\gamma_s||\le|\gamma_s|\cdot\frac{4Q}\beta\cdot\frac{2\varepsilon}\beta\le8\varepsilon^{0.47}|\gamma_s|$. Hence $\chi_L(|\gamma|)w^L_\gamma(x)$ changes by at most $C\varepsilon^{0.4}L^{-2}$, and $|\psi_x^L(u)-\psi_x^L(u')|\le C\varepsilon^{0.4}L^{-2}\mathcal N$, where $\mathcal N$ is the number of level curves of $u$ in $B(x,2L+1)$ with length in $[\frac L4,4L]$ (for $L=1$: with length $\le4$). By Lemmas 4.1 and 4.2, $\|\mathcal N\|_2\le CL$. On the complement of (1)–(3) use Hölder's inequality: $\|\psi\mathbf 1_E\|_2\le\|\psi\|_{5/2}\mathbb P(E)^{1/10}$, and Lemma 5.1(d) for $u$. $\square$
+
+*Remark.* The same proof works if $u$ has the law of $\sqrt{1+s}\,g$, $0\le s\le1$, or of $g-h$ with a constant $|h|\le1$ (this amounts to a change of $\ell$ and, for $\sqrt{1+s}\,g$, nothing else).
+
+**Corollary 5.3.** If $C_2$ is large, then for $K\ge C_2L$: $\|\psi_x^L(g)-\mathbb E[\psi_x^L(g)|\mathcal G_K^x]\|_2\le C2^{-K/70}$.
+
+*Proof.* The left side is at most $\|\psi^L_x(g)-\psi_x^L(g_{\le K}^x)\|_2$. By Lemma 3.1(a) and elliptic estimates $\|E_k^x\|_{C^2(B)}\le C\big(\frac{e(3L+6)}{2|k|}\big)^{|k|}\le C8^{-|k|}$ for $|k|\ge C_2L$, so $\mathbb P(\|g-g^x_{\le K}\|_{C^2(B)}>2^{-K})\le C4^{-K}$. Use Lemma 5.2 with $\varepsilon=2^{-K}$ and Lemma 5.1(d): $(4^{-K}+L^22^{-K/5})^{1/10}\le CK^{1/5}2^{-K/50}$. $\square$
+
+---
+
+## 6. Chaos estimates
+
+Let $\sigma_k^L=\mathbb E[\psi_0^L(g)(|a_k(0)|^2-1)]$, $k\in\mathbb Z$, and $s_L=\sum_k\sigma_k^L$. As in Lemma 7.2 of `targets/nodal-variance-cubic/constructor_A.md`:
+
+**Lemma 6.1.** (a) $J_1\psi_x^L=\mathbb E[\psi_0^La_0(0)]\,g(x)$. (b) $J_2\psi_x^L=\frac12\sum_k\sigma_k^L(|a_k(x)|^2-1)$, $\frac12\sum_k(\sigma_k^L)^2=\|J_2\psi_x^L\|_2^2$. More generally, for real sequences $\sigma,\sigma'$, even in $k$ and summable, $\mathbb E\big[\frac12\sum_k\sigma_k(|a_k(x)|^2-1)\cdot\frac12\sum_l\sigma'_l(|a_l(y)|^2-1)\big]=\frac12\sum_{k,l}\sigma_k\sigma_l'J_{k-l}(|x-y|)^2$. (c) $|\sigma_k^L|\le C2^{-|k|/70}$ for $|k|>C_2L+1$.
+
+*Proof.* By rotation about $x$, $\mathbb E[\psi_x^L\overline{a_k}]=0$ for $k\ne0$, and $\mathbb E[\psi_x^L:\!\overline{a_k}\,\overline{a_{k'}}\!:]=0$ unless $k'=-k$; $\overline{a_k}\,\overline{a_{-k}}=(-1)^k|a_k|^2$. This gives (a) and the first formula of (b). By Lemma 3.1(b), $\operatorname{Cov}(|a_k(x)|^2,|a_l(y)|^2)=J_{k-l}^2+J_{k+l}^2$ at $|x-y|$, which gives the general formula; for $x=y$ it gives the second one. (c) $|a_k|^2-1$ is orthogonal to $L^2(\mathcal G^x_{|k|-1})$; use Corollary 5.3. $\square$
+
+**Proposition 6.2.** Let $R\ge2$, $L\le\sqrt R$ and $\tilde N_L=\int_{R\Omega}\psi_x^L(g)\,dx$. Then
+$$\Big\|\tilde N_L-\mathbb E\tilde N_L-\frac{s_L}2\int_{R\Omega}(g^2-1)\,dx\Big\|_2\le CR\Big(\big(L^2+L^{3/2}R^{1/4}\big)\|\psi_0^L(g)\|_2+2^{-cL}R^{1/4}\Big).$$
+
+*Proof.* Write $\|\psi^L\|=\|\psi_0^L(g)\|_2$.
+*Order 1.* $\operatorname{Var}\int_{R\Omega}g=\int|\widehat{\mathbf 1_{R\Omega}}(\xi(\vartheta))|^2\frac{d\vartheta}{2\pi}\le CR^2$, because $|\widehat{\mathbf 1_E}(\eta)|\le\operatorname{per}(E)/|\eta|$. So $\|J_1\tilde N_L\|_2\le CR\|\psi^L\|$.
+*Orders $\ge3$.* Let $K_0=\lceil C_2L\rceil+1$, $K_i=2^iK_0$, $\Delta_0(x)=\mathbb E[\psi_x^L|\mathcal G_{K_0}^x]$, $\Delta_i(x)=\mathbb E[\psi_x^L|\mathcal G_{K_i}^x]-\mathbb E[\psi_x^L|\mathcal G_{K_{i-1}}^x]$. Then $\psi_x^L=\sum_i\Delta_i(x)$ in $L^2$, $\|\Delta_0\|\le\|\psi^L\|$, $\|\Delta_i\|\le C2^{-K_{i-1}/70}$ for $i\ge1$. By Lemma 3.1(d), $|\mathbb EJ_{\ge3}\Delta_i(x)J_{\ge3}\Delta_i(y)|\le\min(1,C_1K_i|x-y|^{-1/2})^3\|\Delta_i\|^2$, and $\int_{|y|\le CR}\min(1,C_1K|y|^{-1/2})^3dy\le C(K^4+K^3R^{1/2})$. So $\|J_{\ge3}\int_{R\Omega}\Delta_i\|_2\le CR(K_i^2+K_i^{3/2}R^{1/4})\|\Delta_i\|$, and the sum over $i$ is at most $CR\big((L^2+L^{3/2}R^{1/4})\|\psi^L\|+2^{-cL}R^{1/4}\big)$.
+*Order 2.* Let $\sigma_k=\sigma_k^L$ and $\mathsf T=\sqrt L\,\|\psi^L\|+2^{-cL}$ with a small $c$. By Lemma 6.1 and Cauchy–Schwarz for $|k|\le K_0$: $\sum_k|\sigma_k|\le C\mathsf T$, $\sum_kk^2|\sigma_k|\le CL^2\mathsf T$, $|s_L|\le C\mathsf T$. Let $\sigma_k^h=\frac{s_L}{2K_0+1}$ for $|k|\le K_0$, $\sigma_k^h=0$ for $|k|>K_0$, $h_x=\frac12\sum_k\sigma_k^h(|a_k(x)|^2-1)$ and $\sigma^\circ=\sigma-\sigma^h$. Then $\sum_k\sigma_k^\circ=0$, $\sigma^\circ$ satisfies the same bounds (with other constants), and $\sum_k(\sigma_k^\circ)^2\le C(\|\psi^L\|^2+2^{-cL})$, since $s_L^2\le2(2K_0+1)\sum_{|k|\le K_0}\sigma_k^2+C2^{-cL}$.
+(i) *The term $\int(J_2\psi_x^L-h_x)dx$.* Its variance is $\iint_{(R\Omega)^2}\Gamma(|x-y|)dxdy$, $\Gamma(D)=\frac12\sum_{k,l}\sigma_k^\circ\sigma_l^\circ J_{k-l}(D)^2$. For $D\le D_0:=4K_0^2/c_0$ we use $|\Gamma(D)|\le\Gamma(0)=\frac12\sum(\sigma_k^\circ)^2$. For $D\ge D_0$ let $K$ be the integer part of $\frac12\sqrt{c_0D}$ ($\ge K_0$). The terms with $|k|>K$ or $|l|>K$ are at most $C\mathsf T2^{-K/70}\leq C\mathsf T^2D^{-2}$ in total (if $c$ is small). In the others use (3.2); since $|\sum_{|k|\le K}\sigma_k^\circ|=|\sum_{|k|>K}\sigma^\circ_k|\le C2^{-K/70}$,
+$$\Gamma(D)=\frac{\mathsf s^2}{2\pi D}\sin2D+O(L^2\mathsf T^2D^{-2}),\qquad\mathsf s=\sum_k(-1)^k\sigma_k^\circ,\ |\mathsf s|\le C\mathsf T\qquad(D\ge D_0).$$
+The part $|x-y|\le D_0$ of the double integral is at most $CR^2L^4(\|\psi^L\|^2+2^{-cL})$. In the part $|x-y|>D_0$ the oscillating term gives at most $CR^2\mathsf T^2$ (polar coordinates around $x$; $R\Omega$ is convex, and $|\int_a^b\sin2r\,dr|\le1$), the error term at most $CR^2L^2\mathsf T^2(1+\log R)$. So $\|\int(J_2\psi_x^L-h_x)dx\|_2\le CR\big(L^2\|\psi^L\|+L^{3/2}(1+\log R)^{1/2}\|\psi^L\|+2^{-cL}(1+\log R)^{1/2}\big)$ with a new $c$.
+(ii) *The term $\int(h_x-\frac{s_L}2(g(x)^2-1))dx=\frac{s_L}{2(2K_0+1)}\sum_{|k|\le K_0}\int_{R\Omega}(|a_k(x)|^2-|a_0(x)|^2)dx$.* By Lemma 6.1(b) (polarization), $\operatorname{Var}\int_{R\Omega}(|a_k|^2-|a_0|^2)dx=\iint\gamma_k(|x-y|)$ with $\gamma_k=3J_0^2+J_{2k}^2-4J_k^2$. For $D\ge D_k:=4(1+k^2)/c_0$, (3.2) gives $\gamma_k(D)=\frac{4-4(-1)^k}{\pi D}\sin2D+O((1+k^2)D^{-2})$, because $3+1-4=0$. For $D<D_k$ use $\int_{|y|<D_k}J_m^2\le CD_k$ (Lemma 3.1(e)). So the variance is at most $CR^2(1+k^2)(1+\log R)$, and the norm of the whole term is at most $C|s_L|RL(1+\log R)^{1/2}\le CR(1+\log R)^{1/2}(L^{3/2}\|\psi^L\|+2^{-cL})$.
+Finally $(1+\log R)^{1/2}\le CR^{1/4}$. $\square$

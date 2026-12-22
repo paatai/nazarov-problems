@@ -18,11 +18,14 @@ $\log b/\log a\notin\mathbb Q$) is **not** settled, and no explicit pair is deci
   of the density theorem); its point for N191 is the necessity, which the sheet does not record and which an Orponen-type
   construction (controlling typical points only) needs. A sharper inequality, $P^s\llcorner K_\lambda\le\lambda^{d_b}F_\infty\nu^\lambda$ with the
   limit $F_\infty$ of normalised packing measures of deep pieces (Proposition 3.1), is what the next theorem uses.
-- **Theorem 3** (irrational ratio, $s<1$): for Lebesgue-a.e. $\lambda>0$, $P^s(C_a+\lambda C_b)=F^*\lambda^{d_b}$ with one constant
+- **Theorem 3** (every pair, every dilation): a zero–one law. The normalised lower density of the natural measure of the pieces of
+  $C_a+C_b$ converges, for almost every point, to one constant $c^*\in(0,\infty]$ as the generation of the piece tends to
+  infinity; $P^s(C_a+C_b)>0$ if and only if $c^*<\infty$.
+- **Theorem 4** (irrational ratio, $s<1$): for Lebesgue-a.e. $\lambda>0$, $P^s(C_a+\lambda C_b)=F^*\lambda^{d_b}$ with one constant
   $F^*=F^*(a,b)>0$, and the lower density of $\nu^\lambda$ is almost everywhere **constant**, equal to $\lambda^{-d_b}/F^*$.
-- **Theorem 4** (Baire category): for every $a$, the set of $b$ with $P^{d_a+d_b}(C_a+C_b)>0$ is comeager in
+- **Theorem 5** (Baire category): for every $a$, the set of $b$ with $P^{d_a+d_b}(C_a+C_b)>0$ is comeager in
   $\{b:d_a+d_b<1\}$. So together with the known almost-everywhere statement, exceptional $b$ form a set that is both Lebesgue null
-  and meager. **Corollary 5:** for every $a$ there are comeager many $b$ with irrational, very Liouville ratio for which the
+  and meager. **Corollary 6:** for every $a$ there are comeager many $b$ with irrational, very Liouville ratio for which the
   correlation ratio $r^{-s}C_\nu(r)$ is unbounded and nevertheless $P^s(C_a+C_b)>0$.
 
 Not claimed: positivity for any explicitly given pair; positivity for every irrational ratio or for a Diophantine class;
@@ -49,18 +52,29 @@ $|u|=n$, $|v|=k(n):=\min\{k:b^k\le a^n\}$, and for $p\in C_a\times C_b$ let $M_n
 $\operatorname{dist}(\Pi Q,\Pi p)\le a^n$, $\Pi(x,y)=x+y$. For every pair with $s\le1$:
 $P^s(C_a+C_b)=0$ if and only if $M_n(p)\to\infty$ as $n\to\infty$ for $\mu_a\times\mu_b$-almost every $p$.
 
-**Theorem 3 (dilations).** Let $\log a/\log b\notin\mathbb Q$ and $s<1$. There is a constant $F^*=F^*(a,b)\in(0,4^{1+s}]$ such that for
+**Theorem 3 (zero–one law for deep pieces).** Let $0<a,b<\frac12$, $s=d_a+d_b\le1$ and $\lambda>0$. For $n,m\ge0$ put
+$\lambda_{n,m}=\lambda b^m/a^n$. For $p=(x,y)\in C_a\times C_b$ with digit expansions $x=(1-a)\sum_{i\ge0}\omega_ia^i$,
+$y=(1-b)\sum_{k\ge0}\omega'_kb^k$, let $x^{(n)}=(1-a)\sum_{i\ge0}\omega_{n+i}a^i$, $y^{(m)}=(1-b)\sum_{k\ge0}\omega'_{m+k}b^k$ and
+$$h_{n,m}(p)=\lambda_{n,m}^{d_b}\,\Theta^s_*\bigl(\nu^{\lambda_{n,m}},\,x^{(n)}+\lambda_{n,m}y^{(m)}\bigr)$$
+(the normalised lower density of the natural measure of the piece of generation $(n,m)$ containing $p$, at the position of $p$ in
+it). There is a constant $c^*\in[4^{-1-s},\infty]$ such that:
+(i) $h_{n,m}(p)$ is nonincreasing in $n$ and in $m$, and $h_{n,m}(p)\to c^*$ as $n,m\to\infty$ for $\mu_a\times\mu_b$-a.e. $p$;
+(ii) $\lambda_{n,m}^{-d_b}P^s(K_{\lambda_{n,m}})\to1/c^*$ as $n,m\to\infty$;
+(iii) $P^s(C_a+\lambda C_b)>0$ if and only if $c^*<\infty$.
+The constant $c^*$ depends on $\lambda$ only through its orbit $\{\lambda a^ib^j:i,j\in\mathbb Z\}$.
+
+**Theorem 4 (dilations).** Let $\log a/\log b\notin\mathbb Q$ and $s<1$. There is a constant $F^*=F^*(a,b)\in(0,4^{1+s}]$ such that for
 Lebesgue-almost every $\lambda>0$: $P^s(C_a+\lambda C_b)=F^*\lambda^{d_b}$, $P^s\llcorner K_\lambda=F^*\lambda^{d_b}\nu^\lambda$, and
 $\Theta^s_*(\nu^\lambda,z)=\lambda^{-d_b}/F^*$ for $\nu^\lambda$-a.e. $z$. Moreover the set
 $\mathcal B=\{\lambda>0:P^s(C_a+\lambda C_b)=0\}$ is Lebesgue null, invariant under $\lambda\mapsto\lambda a^ib^j$ $(i,j\in\mathbb Z)$, and
 either empty or dense in $(0,\infty)$.
 
-**Theorem 4 (Baire category).** Let $0<a<\frac12$ and let $b^*(a)$ be defined by $d_a+d_{b^*(a)}=1$. The set
+**Theorem 5 (Baire category).** Let $0<a<\frac12$ and let $b^*(a)$ be defined by $d_a+d_{b^*(a)}=1$. The set
 $$\mathcal G_a=\{b\in(0,b^*(a)):\ P^{d_a+d_b}(C_a+C_b)>0\}$$
 is comeager in $(0,b^*(a))$ (it contains a dense $G_\delta$); it also has full Lebesgue measure (known, Theorem A of
 `paper/packing-cantor-sums`).
 
-**Corollary 5 (Liouville ratios).** For every $a\in(0,\frac12)$ there is a comeager (in particular dense and nonempty) set of
+**Corollary 6 (Liouville ratios).** For every $a\in(0,\frac12)$ there is a comeager (in particular dense and nonempty) set of
 $b\in(0,b^*(a))$ such that, with $\alpha=\log a/\log b$: $\alpha\notin\mathbb Q$,
 $\limsup_{q\to\infty}q^{-1}\log(1/\|q\alpha\|)=\infty$, the correlation ratio is unbounded along $r=a^n$, that is,
 $\sup_{n}a^{-ns}C_\nu(a^n)=\infty$ with $\nu=\mu_a*\mu_b$ and $C_\nu(r)=(\nu\times\nu)\{|z-z'|\le r\}$, and nevertheless
@@ -74,9 +88,10 @@ $P^{d_a+d_b}(C_a+C_b)>0$.
 |---|---|
 | Theorem 1: $P^s\llcorner K_\lambda=\Theta^s_*(\nu^\lambda,\cdot)^{-1}\nu^\lambda$, density $\le4^{1+s}\lambda^{d_b}$ | [proved] |
 | Corollary 2: $P^s(C_a+C_b)=0\iff M_n\to\infty$ at $\eta$-a.e. point | [proved] |
-| Theorem 3: scaling law and constant lower density for a.e. $\lambda$; bad set null, group-invariant, empty or dense | [proved] |
-| Theorem 4: positivity for comeager many $b$ | [proved] (uses the verified transversality lemmas of the paper) |
-| Corollary 5: very Liouville ratios with $\sup_nE(a^n)=\infty$ and $P^s>0$ | [proved] (uses Prop. 6.4 of the first target, verified) |
+| Theorem 3: zero–one law for the lower densities of deep pieces; $P^s>0\iff c^*<\infty$ | [proved] |
+| Theorem 4: scaling law and constant lower density for a.e. $\lambda$; bad set null, group-invariant, empty or dense | [proved] |
+| Theorem 5: positivity for comeager many $b$ | [proved] (uses the verified transversality lemmas of the paper) |
+| Corollary 6: very Liouville ratios with $\sup_nE(a^n)=\infty$ and $P^s>0$ | [proved] (uses Prop. 6.4 of the first target, verified) |
 | Positivity for an explicit irrational pair, or for every irrational pair | not proved (§6) |
 | A pair with irrational ratio and $P^s=0$ | not found; §6 gives a heuristic reason why the known mechanisms cannot give one [heuristic] |
 
@@ -193,7 +208,7 @@ where we used $\nu^\lambda=\mathcal T_N\nu$ and $a^n\lambda_N=\lambda b^m$. So $
 total variation. Hence $\sigma=F_\infty\nu^\lambda$, and $\rho_\lambda\le\mathcal T_N\rho\le\sigma$. ∎
 
 The point of (3.1), compared with the bound $4^{1+s}\lambda^{d_b}$ of Theorem 1, is the sharp constant: if $F(\lambda)=F_\infty$, then both
-sides of (3.1) have the same mass and (3.1) is an equality. This is used in Theorem 3. (The monotone comparison with the family of
+sides of (3.1) have the same mass and (3.1) is an equality. This is used in Theorem 4. (The monotone comparison with the family of
 all dilations plays the role of the uniqueness of the self-similar measure in the argument of Peres–Simon–Solomyak for
 self-similar sets, where the family is a single set.)
 
@@ -205,7 +220,38 @@ $\nu(B(\Pi p,a^{n_i}))/(2a^{n_i})^s\le2^{-s}L$, so $\Theta^s_*(\nu,\Pi p)\le2^{-
 $r_i\to0$, choose $n_i$ with $3a^{n_i}\le r_i<3a^{n_i-1}$; then
 $\frac12a^{n_is}M_{n_i}(p)\le\nu(B(\Pi p,r_i))\le L3^sa^{-s}a^{n_is}$, so $M_{n_i}(p)\le2\cdot3^sa^{-s}L$. ∎
 
-## 4. Proof of Theorem 3 (almost every dilation)
+## 3b. Proof of Theorem 3 (zero–one law)
+
+Put $\theta_{\lambda'}(z)=\lambda'^{d_b}\Theta^s_*(\nu^{\lambda'},z)$ for $z\in K_{\lambda'}$; by the proof of Theorem 1, $\theta_{\lambda'}\ge4^{-1-s}$ on
+$K_{\lambda'}$. Let $z_{n,m}(p)=x^{(n)}+\lambda_{n,m}y^{(m)}\in K_{\lambda_{n,m}}$, so $h_{n,m}(p)=\theta_{\lambda_{n,m}}(z_{n,m}(p))$, a Borel function of $p$ by
+(D5). Since $x^{(n)}=ax^{(n+1)}+\omega_n(1-a)$ and $y^{(m)}=by^{(m+1)}+\omega'_m(1-b)$,
+$$z_{n,m}(p)=f_{\omega_n}(z_{n+1,m}(p)),\qquad z_{n,m}(p)=z_{n,m+1}(p)+\omega'_m\lambda_{n,m}(1-b).\tag{3.2}$$
+
+*Monotonicity.* By Lemma 2.1, $\nu^{\lambda'}\ge\frac12(f_i)_*\nu^{\lambda'/a}$ for $i=0,1$; so $\nu^{\lambda'}(B(f_i(z'),r))\ge\frac12\nu^{\lambda'/a}(B(z',r/a))$
+for $z'\in K_{\lambda'/a}$, hence $\Theta^s_*(\nu^{\lambda'},f_i(z'))\ge\frac12a^{-s}\Theta^s_*(\nu^{\lambda'/a},z')$. Multiplying by
+$\lambda'^{d_b}=a^{d_b}(\lambda'/a)^{d_b}$ and using $\frac12a^{-s}a^{d_b}=\frac12a^{-d_a}=1$: $\theta_{\lambda'}(f_i(z'))\ge\theta_{\lambda'/a}(z')$. In the
+same way $\nu^{\lambda'}\ge\frac12(\tau_{j\lambda'(1-b)})_*\nu^{\lambda'b}$ ($j=0,1$) and $\lambda'^{d_b}=2(\lambda'b)^{d_b}$ give
+$\theta_{\lambda'}(z'+j\lambda'(1-b))\ge\theta_{\lambda'b}(z')$. With $\lambda'=\lambda_{n,m}$ and (3.2): $h_{n+1,m}(p)\le h_{n,m}(p)$ and
+$h_{n,m+1}(p)\le h_{n,m}(p)$ for every $p$.
+
+*Constant limit.* So $h_\infty(p):=\lim_{n,m\to\infty}h_{n,m}(p)$ exists in $[4^{-1-s},\infty]$, and $h_\infty=\inf_{n\ge n_0,m\ge m_0}h_{n,m}$ for every
+$(n_0,m_0)$. Since $h_{n,m}$ for $n\ge n_0$, $m\ge m_0$ is a function of the digits $\omega_i$ ($i\ge n_0$) and $\omega'_k$ ($k\ge m_0$)
+only (the numbers $\lambda_{n,m}$ are deterministic), $h_\infty$ is measurable with respect to these digits for every $(n_0,m_0)$. Under
+$\mu_a\times\mu_b$ the digits are independent, so by Kolmogorov's zero–one law $h_\infty$ is almost everywhere equal to a constant $c^*$.
+This is (i). The digits beyond $(n,m)$ are again independent fair bits, so $h_{n,m}$ has under $\mu_a\times\mu_b$ the law of
+$\theta_{\lambda_{n,m}}$ under $\nu^{\lambda_{n,m}}$, and Theorem 1 gives $\int h_{n,m}^{-1}\,d\eta=\lambda_{n,m}^{-d_b}P^s(K_{\lambda_{n,m}})=F(\lambda_{n,m})$. Since
+$0\le h_{n,m}^{-1}\le4^{1+s}$, bounded convergence gives (ii).
+
+*(iii).* If $c^*=\infty$, then $h_{0,0}=\infty$ a.e., i.e. $\Theta^s_*(\nu^\lambda,\cdot)=\infty$ $\nu^\lambda$-a.e., so $P^s(K_\lambda)=0$ by Theorem 1. If
+$c^*<\infty$, then $F(\lambda_{n,m})>0$ for some $n,m$ by (ii), and $F(\lambda)\ge2^{-n-m}F(\lambda_{n,m})$ by Lemma 2.1; so
+$P^s(K_\lambda)=\lambda^{d_b}F(\lambda)>0$. Finally, for $\lambda'=\lambda_{i,j}$ the numbers $\lambda'_{n,m}=\lambda_{n+i,m+j}$ run through a cofinal part of
+the family for $\lambda$, so $c^*(\lambda')=c^*(\lambda)$; this covers $\lambda'=\lambda a^{-i}b^j$, $i,j\ge0$, and by symmetry (interchanging the roles
+of $\lambda$ and $\lambda'$) all $\lambda a^ib^j$, $i,j\in\mathbb Z$. ∎
+
+*Remarks.* (1) By Theorem 4, $c^*(\lambda)=1/F^*$ for almost every $\lambda$, and then already $h_{0,0}=c^*$ a.e. (2) For rational
+$\log b/\log a$, $P^s(C_a+C_b)=0$ and so $c^*(1)=\infty$.
+
+## 4. Proof of Theorem 4 (almost every dilation)
 
 Let $\ell_a=\log(1/a)$, $\ell_b=\log(1/b)$, $\ell_a/\ell_b\notin\mathbb Q$, $s<1$.
 
@@ -248,9 +294,9 @@ $(0,\infty)$; so a nonempty $\mathcal B$ is dense. ∎
 *Remark.* $F$ is never constant everywhere: at $\lambda_*=\frac{1-a}{1-b}$ two of the four first-level pieces coincide,
 $aC_a+(1-a)+\lambda_*bC_b=aC_a+\lambda_*(1-b)+\lambda_*bC_b$, so $K_{\lambda_*}$ is a union of three translates of $a\,K_{\lambda_*b/a}$ and
 $F(\lambda_*)\le\frac34F(\lambda_*b/a)$. This does not produce a zero of $F$ (Lemma 2.1 gives $F(\lambda_*)\ge\frac14F(\lambda_*b/a)$). The
-question N191 asks whether $1\in\mathcal B$ is impossible; Theorem 3 does not decide it, since $1$ lies in one countable orbit.
+question N191 asks whether $1\in\mathcal B$ is impossible; Theorem 4 does not decide it, since $1$ lies in one countable orbit.
 
-## 5. Proof of Theorem 4 and Corollary 5 (Baire category)
+## 5. Proof of Theorem 5 and Corollary 6 (Baire category)
 
 Setting of the paper's §5: fix $a$ and a compact interval $I=[b_1,b_2]\subset(0,b^*(a))$; so
 $\sigma_+=d_a+d_{b_2}<1$. Put $c_1=1-2b_2$, fix an integer $m\ge4/c_1$, and for $b\in I$ let $\nu_b=\mu_a*(\mu_b\circ S_{b^m}^{-1})$, the natural
@@ -282,7 +328,7 @@ Average over $\varepsilon$. In (α) the bound tends to $0$ as $r\to0$ with $J$ f
 In (β) use the paper's estimate $\mathbb E[(r/|A|)^{1-d_+};|A|\ge2r]\le\frac{r^{d_a}}{2(1-2a)(1-a^{1-\sigma_+})}$ (paper, §5.3, before (5.6)).
 Altogether $\int_JG_r\,db\le C_7|J|$ for $r\le r_J$. ∎
 
-*Proof of Theorem 4.* For fixed $r$, $b\mapsto C_{\nu_b}(r)=\mathbb P(|A+b^mB_b|\le r)$ is upper semicontinuous on $I$: for every pair of
+*Proof of Theorem 5.* For fixed $r$, $b\mapsto C_{\nu_b}(r)=\mathbb P(|A+b^mB_b|\le r)$ is upper semicontinuous on $I$: for every pair of
 digit sequences, $b\mapsto A+b^mB_b$ is continuous and the condition is closed; apply the reverse Fatou lemma. Since $r^{-s(b)}$ is
 continuous and positive, $G_r$ is upper semicontinuous, so $\{b\in\operatorname{int}I:G_r(b)<C_7+1\}$ is open. For $k\ge1$ let
 $$U_k=\bigcup_{0<r<1/k}\{b\in\operatorname{int}I:\ G_r(b)<C_7+1\}.$$
@@ -292,17 +338,17 @@ $G_\delta$ in $\operatorname{int}I$. For $b\in\bigcap_kU_k$, $\liminf_{r\to0}r^{
 gives $P^{s(b)}(C_a+b^mC_b)>0$, hence $P^{s(b)}(C_a+C_b)>0$. Covering $(0,b^*(a))$ by countably many such $\operatorname{int}I$ (with
 $m=m(I)$), the complement of $\mathcal G_a$ is meager in each of them, hence meager in $(0,b^*(a))$. ∎
 
-*Proof of Corollary 5.* For $M,Q\in\mathbb N$ the set $\{\alpha\in\mathbb R:\|q\alpha\|<e^{-Mq}\text{ for some }q\ge Q\}$ is open and contains all
+*Proof of Corollary 6.* For $M,Q\in\mathbb N$ the set $\{\alpha\in\mathbb R:\|q\alpha\|<e^{-Mq}\text{ for some }q\ge Q\}$ is open and contains all
 rationals with denominator $\ge Q$, so it is dense; hence $V=\{\alpha\notin\mathbb Q:\limsup_qq^{-1}\log(1/\|q\alpha\|)=\infty\}$ contains a
 dense $G_\delta$ of $\mathbb R$. The map $b\mapsto\alpha=\log a/\log b$ is a homeomorphism of $(0,b^*(a))$ onto an open interval, so
-$\{b:\log a/\log b\in V\}$ is comeager; so is $\mathcal G_a$ (Theorem 4), hence their intersection. For $b$ in it,
+$\{b:\log a/\log b\in V\}$ is comeager; so is $\mathcal G_a$ (Theorem 5), hence their intersection. For $b$ in it,
 Proposition 6.4 of the paper (verified; it needs $\alpha\notin\mathbb Q$) gives $\sup_na^{-ns}C_\nu(a^n)=\infty$. ∎
 
 ## 6. How this bears on the question; what stays open
 
 1. **Goal (2), a negative answer.** Corollary 2 is the exact analogue of the step used by Orponen for self-similar sets (his Theorem
    4.2 together with Peres–Simon–Solomyak, Cor. 2.2): to show $P^s(C_a+C_b)=0$ it is enough to make the multiplicity tend to
-   infinity at $\eta$-a.e. point — at every scale. Theorem 4 and Corollary 5 show that such pairs, if they exist, are exceptional
+   infinity at $\eta$-a.e. point — at every scale. Theorem 5 and Corollary 6 show that such pairs, if they exist, are exceptional
    in both senses (null and meager), and that a very Liouville ratio does not suffice, although it makes the correlation ratio
    unbounded: for comeager many very Liouville ratios the packing measure is positive.
 2. *Why the known mechanisms do not give a zero* [heuristic, not claimed]. Let $\alpha\approx p/q$ and let $q'$ be the next
@@ -319,7 +365,7 @@ Proposition 6.4 of the paper (verified; it needs $\alpha\notin\mathbb Q$) gives 
    $\eta$-probability, $M_n(p)$ is bounded along a sequence of $n$ (depending on $p$). A sufficient condition (paper, Lemma 4.4) is
    $\limsup_n\eta\{M_n\le L\}>0$ for some $L$. For the sum $C_a+\lambda C_b$ the law of $M_n$ depends on $\lambda$ only through the
    phase $\log\lambda/\ell_b+n\alpha$ mod $1$ (and on $n$), so positivity for $\lambda=1$ is a statement about one orbit of the rotation by
-   $\alpha$, while for almost every starting phase the sufficient condition holds (Step 3 of the proof of Theorem 3 and Markov's
+   $\alpha$, while for almost every starting phase the sufficient condition holds (Step 3 of the proof of Theorem 4 and Markov's
    inequality). The passage from almost every phase to the phase $0$ is blocked at the same place as in constructors B and C of
    the first target: near-relations with arbitrarily long lifetimes occur at phases arbitrarily close to any given phase, so no
    semicontinuity in the phase is available, and minimality of the rotation cannot be used.
@@ -341,8 +387,8 @@ Proposition 6.4 of the paper (verified; it needs $\alpha\notin\mathbb Q$) gives 
   (Taylor–Tricot; Mattila Thm 6.11) and the uniform lower bound on $\nu(B(z,r))$ on the support (behind the "easy" finiteness noted
   in the source); the identification of the density is standard. We found no statement of it for sums of Cantor sets, and the
   sheet records only the sufficiency of finite lower densities: KNOWN IN SPIRIT, NEW AS STATED, routine. Proposition 3.1 and
-  Theorem 3: NEW AS FAR AS WE CAN TELL; the monotone comparison is a variant of the Peres–Simon–Solomyak argument for
-  self-similar sets, and the almost-everywhere positivity in Theorem 3 is PSS. Theorem 4 and Corollary 5: NEW AS FAR AS WE CAN TELL;
+  Theorem 4: NEW AS FAR AS WE CAN TELL; the monotone comparison is a variant of the Peres–Simon–Solomyak argument for
+  self-similar sets, and the almost-everywhere positivity in Theorem 4 is PSS. Theorem 5 and Corollary 6: NEW AS FAR AS WE CAN TELL;
   short consequences of the transversality method (Peres–Solomyak 1998, PSS 2000) localised as in constructor C of the first
   target, plus upper semicontinuity and Baire's theorem.
 
@@ -354,11 +400,11 @@ Proposition 6.4 of the paper (verified; it needs $\alpha\notin\mathbb Q$) gives 
    $\mathsf B$ are the compositions $\phi_{ui,v}$, $\phi_{u,vi}$), and their weak limit is $F_\infty\nu^\lambda$ (the test-function estimate uses
    only total masses and diameters, not closeness of $\rho_{\lambda_N}$ and $\nu^{\lambda_N}$); Lemma 1.1 for all $\lambda>0$ keeps $F(\lambda_N)$
    bounded although $\lambda_N$ may tend to $0$ or $\infty$.
-3. Theorem 3, Step 4: equality in (3.1) when the forward orbit of $\lambda$ stays in the set $\{F=F^*\}$.
-4. Theorem 3, Step 2: the density-point argument uses only one-sided invariance ($A+t\subset A$ for $t$ in the dense semigroup $S$).
+3. Theorem 4, Step 4: equality in (3.1) when the forward orbit of $\lambda$ stays in the set $\{F=F^*\}$.
+4. Theorem 4, Step 2: the density-point argument uses only one-sided invariance ($A+t\subset A$ for $t$ in the dense semigroup $S$).
 5. Lemma 5.1: the count of admissible $k$ in $J$, and the smallness of case (α) as $r\to0$ for fixed $J$; and the upper
    semicontinuity of $G_r$ in $b$.
-6. Corollary 5 uses Proposition 6.4 of the first target exactly as verified there.
+6. Corollary 6 uses Proposition 6.4 of the first target exactly as verified there.
 
 ## 9. Proposed sheet text (LaTeX, for "Our progress")
 

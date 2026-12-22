@@ -1,0 +1,1 @@
+(A) smallest value of t|{M mu > t}| / mu(R^2) over 24 measures and all resolved levels: 2.044 (Theorem 2: >= 1)

@@ -8,7 +8,7 @@
   - PARTIALLY SOLVED: 4 (P062-Q1, P065-Q1, P129-Q1, P138-Q1).
   - STILL OPEN: 6 (P038-Q2, P045-Q1, P057-Q1, P057-Q2, P065-Q2, P113-Q1).
   - UNCLEAR: 4 (P028-Q1 and P038-Q1 because they are vague; P048-Q1 and P062-Q2 because full solutions are claimed in unrefereed 2026 work).
-- 2026-12-22: P062-Q2 is now SOLVED (preprint), after two complete independent readings of the proof; see the last line of its block. The counts above are those of the check of 2026-12-06.
+- 2026-12-22: P048-Q1 and P062-Q2 are now SOLVED (preprint), each after two complete independent readings of the proof; see the last line of each block. The counts above are those of the check of 2026-12-06.
 
 ---
 
@@ -110,22 +110,22 @@
 
 ### P048-Q1: Erdős–Herzog–Piranian lemniscate conjecture
 - Statement: For every n ≥ 1 and every monic polynomial p of degree n, is length{|p| = 1} ≤ length{|zⁿ − 1| = 1} = 2^{1/n}B(1/2, 1/(2n)) = 2n + 4 log 2 + O(1/n)?
-- Status: UNCLEAR. A solution in every degree is claimed in unrefereed 2026 work. Rigorously, the conjecture is settled for all sufficiently large n (Tao) and for n ≤ 2; n = 3 is covered by a preprint.
+- Status: SOLVED (preprint), positive answer in every degree, since 2026-12-22; see the last line of this block. Earlier: UNCLEAR (a solution in every degree was claimed in unrefereed 2026 work; rigorously, the conjecture was settled for all sufficiently large n (Tao) and for n ≤ 2; n = 3 was covered by a preprint).
 - Evidence:
   - T. Tao, "The maximal length of the Erdős–Herzog–Piranian lemniscate in high degree", arXiv:2512.12455 (v1 13 Dec 2025, v2 22 Dec 2025; cited as "J. Anal. Math. (to appear)" in arXiv:2611.12830, ref. [Tao25]; no journal version found on Crossref/zbMATH, 2026-12-07). Theorem 1.1(iv): for all sufficiently large n, ℓ(∂E₁(p)) ≤ ℓ(∂E₁(p₀)), with equality iff p = (z−z₀)ⁿ − e^{iθ}.
   - Tao's remark: "All implied constants in our arguments are effectively computable… reduces to checking the conjecture for an explicitly bounded number of n, although we have made no attempt to optimize this bound."
-  - n = 2: Eremenko–Hayman, Michigan Math. J. 46 (1999).
+  - n = 2: C. Wang, Acta Math. Sci. Ser. A (Chin. Ed.) 18 (1998), 297–301; Eremenko–Hayman, Michigan Math. J. 46 (1999).
   - n = 3: B. E. Dahlke, "The cubic Erdős–Herzog–Piranian lemniscate inequality", Zenodo 2026, doi:10.5281/zenodo.20318611 (preprint).
   - All n: Teng Zhang, "A proof of the Erdős–Herzog–Piranian lemniscate conjecture", arXiv:2611.12830 (9 Nov 2026, 63 pp., unrefereed). Theorem 1.3: the conjecture holds in every degree, with equality iff p = (z−z₀)ⁿ − e^{iθ}.
     - Method: Möbius variations of critical values plus inverse-branch estimates.
     - Uniform estimates for n ≥ 256; rigorous rational/interval computer arithmetic for 4 ≤ n ≤ 255 (code: a public code repository zhangteng2000/ehp-lemniscate-verification-20261108); n = 3 via Dahlke.
-- Most recent confirmation of openness: the claim is not yet accepted.
+- Most recent confirmation of openness (check of 2026-12-06, superseded by the last line of this block): the claim is not yet accepted.
   - erdosproblems.com/114 (fetched 2026-12-06) still credits only Tao's large-n theorem and lists "Proof claims (1)".
   - isitsolved.com audit iis:2612.00763 (an unreviewed audit by an AI agent with S. Keerthan) reports a Lean 4 formalization at commit f40d41fa with 0 `sorry`. The curator PR teorth/erdosproblems#562 is still open.
   - postcutoff.com (15 Nov 2026) records no expert reaction.
 - Best known results now:
   - Rigorous: n ≥ n₀ (Tao; n₀ is effective but not computed), and n ≤ 2. In all degrees, ℓ ≤ 2n + 4 log 2 + o(1) (Tao).
-  - Claimed: every n (Zhang + Dahlke).
+  - Every n (Zhang + Dahlke): claimed at the check of 2026-12-06; the proof was checked twice since, see the last line of this block.
 - Searches done:
   - arXiv `all:lemniscate AND all:Piranian`: 8.
   - OpenAlex title search "Erdős–Herzog–Piranian lemniscate": 34.
@@ -133,6 +133,7 @@
   - WebSearch ×1 (paraphrased: "Erdős Herzog Piranian lemniscate conjecture proof all degrees 2026").
   - WebFetch of erdosproblems.com/114, isitsolved.com and postcutoff.com.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=medium (as a verification task); key difficulty=the middle range of degrees rests on computer-assisted verification and on an unrefereed n = 3 preprint; suggested angle=re-run Zhang's interval-arithmetic code independently and check the hand casework for n = 4–8, or make Tao's n₀ explicit.
+- 2026-12-22: **SOLVED (preprint).** T. Zhang, "A proof of the Erdős–Herzog–Piranian lemniscate conjecture", arXiv:2611.12830v1 (9 November 2026, 63 pp., the only version; unrefereed; automated assistance disclosed by the author), Theorem 1.3: for every n ≥ 1 and every monic polynomial p of degree n, length{|p| = 1} ≤ length{|zⁿ − 1| = 1}, with equality iff p(z) = (z − z₀)ⁿ − e^{iθ}. Degree 3 rests on a second unrefereed preprint (B. E. Dahlke, Zenodo, 21 May 2026, doi:10.5281/zenodo.20318611, Theorem 1.1). Complete proof, including degree 3, read line by line, independently, by two readers of this project, no gap (`catalog/recheck/second_check_N153.md`, `catalog/recheck/deep_check_N153_B.md`). For 4 ≤ n ≤ 255 it is computer-assisted; both readers redid the finite computations in all these degrees with their own programs. A machine-checked formal proof exists; it was not used. No objection or erratum found (22 December 2026). Before: n = 2 (C. Wang, Acta Math. Sci. Ser. A (Chin. Ed.) 18 (1998), 297–301, credit added, abstract read; Eremenko–Hayman 1999), local maximality of zⁿ − 1 (Fryntov–Nazarov 2009), all sufficiently large n (Tao 2025). Nothing of the question stays open.
 
 ### P048-Q2: Error term below n^{1/2} in |L| ≤ 2n + O(n^{7/8})
 - Statement: Prove sup over monic p of degree n of length{|p| = 1} ≤ 2n + O(n^α) with α < 1/2, improving Fryntov–Nazarov's α = 7/8.
@@ -144,7 +145,7 @@
 
   Bound (iii) is sharp, because ℓ(∂E₁(zⁿ−1)) = 2n + 4 log 2 + O(1/n). Tao quotes the Fryntov–Nazarov sentence about 7/8 and 1/2.
 - Most recent confirmation of openness: not applicable. erdosproblems.com/114 notes that the [Va99] question "≤ 2n + O(1)" is answered by Tao.
-- Best known results now: 2n + 4 log 2 + o(1) (sharp constant), and exact extremality of zⁿ − 1 for n ≥ n₀.
+- Best known results now: 2n + 4 log 2 + o(1) (sharp constant), and exact extremality of zⁿ − 1 for n ≥ n₀ (since 2026-12-22: for every n, see P048-Q1).
 - Searches done: the same as for P048-Q1.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=not applicable (solved); key difficulty=none; suggested angle=none.
 

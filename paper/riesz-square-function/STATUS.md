@@ -10,12 +10,12 @@ Curated by Paata Ivanisvili
 
 | file | md5 |
 |---|---|
-| `main.tex` | 64a53883acee05d9a3129dbe1ca8c1df |
-| `main.pdf` | 0ce5071fea1aa917b91e6a991806cf8f |
+| `main.tex` | 915cce38f10b568d82267c5c3ea8d36e |
+| `main.pdf` | 5ef306340b3e391224c3d0a110c89852 |
 
 Compilation: `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`, three runs, no errors, no warnings, no undefined references, no overfull or underfull boxes. Auxiliary files removed. The md5 of the PDF changes with every build. No git command that writes was run.
 
-INSERTION POINT for a larger range of (s,d): after Theorem 1.2 (definition of "good", end of Section 1.3) with a new Section 4.4, where B_x is replaced by B_x + N_x, N_x with vertex sum 0; Sections 5-9 use only this vertex-sum property, the bounds (2.1), (2.2), formula (1.5), and b_l >= 0 with the size in Lemma 4.5 (unverified notes: `targets/riesz-square-function-all-pairs/`); then adapt the abstract, Corollary 1.3, the list of pairs in Theorem 1.6, and Sections 1.4 and 1.8.
+INSERTION POINT for a larger range of (s,d): after Theorem 1.2 (definition of "good", end of Section 1.3) with a new Section 4.4, where B_x is replaced by B_x + N_x, N_x with vertex sum 0; Sections 5-9 use only this vertex-sum property, the bounds (2.1), (2.2), formula (1.5), b_l >= 0 and a lower bound for b_l as in Lemma 4.5 (candidate: `targets/riesz-null-forms-integer/constructor_A.md`, complete at 01:09 PT on 22 December, NOT audited, nothing of it is used here; its conditions (A1)-(A3) have this form); then adapt the abstract, Corollary 1.3, the list of pairs in Theorem 1.6, and Sections 1.4 and 1.8, which call these pairs open.
 
 ## Sources
 
@@ -62,7 +62,13 @@ H = hostile audit, B = blind reconstruction, T = third reading (see `AUDIT.md` o
 4. Not in the paper: Section 7 of the hostile audit (other kernels; numerical evidence), the route through Chousionis-Garnett-Le-Tolsa, numerical checks.
 5. All fixes of the hostile audit are in the text: Balodis-Cordoba and Mayboroda-Volberg (Section 1.7), Farag (Section 1.1), "there is a constant C" (Theorems 1.6, 1.7), the range with every claim, the failure of positivity is "no evidence against the conjectures" (Section 1.8). Fix 6 (status of N046) is superseded, see the next point.
 6. N046: the David-Semmes question for 2 <= n <= d-2 is cited as answered by [39, Theorem 1.3], "unrefereed preprint" (Sections 1.1, 1.5, 1.7, 1.8). Section 1.7 compares: the preprint covers all pairs but only AD-regular measures; the identity covers only good pairs but needs no lower regularity.
-7. Added credits: Chousionis-Prat-Tolsa (they state Remark 1.5 as an open problem), Jaye-Nazarov-Reguera-Tolsa (Lemma 7.1; the capacity inequality for d-1 < s < d), Jaye-Nazarov, Lemma A.2 (upper bound), David 1991.
+7. Balodis-Cordoba: their inequality holds for functions of constant sign, and their multiplier of degree 1 is negative near zero (read at the source). Section 1.7 says so. The hostile audit and the sheet N041 speak of "positivity" without this restriction.
+8. Theorem 1.6(b): the L^2 bound for the function 1 is derived for unbounded E (truncation and Fatou); this step was missing in the report.
+9. Added credits: Chousionis-Prat-Tolsa (they state Remark 1.5 as an open problem), Jaye-Nazarov-Reguera-Tolsa (Lemma 7.1; the capacity inequality for d-1 < s < d), Jaye-Nazarov, Lemma A.2 (upper bound), David 1991.
+
+## Readings before the hand-over
+
+Four separate readings of earlier states of this draft: Sections 1-5 and 10; Sections 6-7; Sections 8-9 with all citations; the whole paper. No fatal error. Found and repaired: a remark that was false as quoted from a source (now Remark 8.3(2), with the hypotheses of the original theorem), the missing condition 1 < s < d in the definition of "good", the step in point 8 above, a wrong description of Balodis-Cordoba (point 7), missing credits (point 9), and many small points. Two suggestions were declined because of the house rules: an author for entry [39] (see the last paragraph) and another wording of the sentence in the Acknowledgments. One optional suggestion was not used: Proposition 6.4 without the growth condition. Changed after the last complete reading, and so read only by the writer: the comparison with [39] in Sections 1.1, 1.5, 1.7, 1.8, the sentences that call pairs open, and the corrections of that reading. These readings do not replace the two paper audits.
 
 ## What a referee should check first
 

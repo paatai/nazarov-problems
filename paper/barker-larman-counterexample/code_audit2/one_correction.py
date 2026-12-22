@@ -2,11 +2,11 @@
 Audit 2, part 2: one correction (Proposition 7.1) for general (N,p), with the exact nonlinear maps.
 
 An exact deviation r of the arriving curve on [X,X+3] is produced by a compactly supported change of the potential
-at the positions [X-6.5,X-5.5] (upstream).  Then hat b' is computed from (7.1), the leaving curve, tilde M and
-varphi from (3.8), and the arriving curve is pushed through the correction to the positions [X+10,X+13].
+at the positions [X-6.5,X-5.5] (upstream).  Then hat b' is computed from (7.2), the leaving curve, tilde M and
+varphi from (3.9), and the arriving curve is pushed through the correction to the positions [X+10,X+13].
 
 Printed:  old = sup|E'| and new = sup|bar E'| over one period, ratio = new/old, ratio/zeta;
-          |new-(-L')|/new: relative error of the prediction bar E' = -L' (formulas (7.7)-(7.10); only O(e^2) neglected);
+          |new-(-L')|/new: relative error of the prediction bar E' = -L' (formulas (7.9), (7.11), (7.12); only O(e^2) neglected);
           (ii)/old: error in part (ii) of the window condition at the start;
           leaving: error in (3.10) for the corrected leaving curve;
           wrong sign: |new/old| at four points if hat b is replaced by -hat b (it must be about 2).
@@ -102,7 +102,7 @@ class Corr:
             num += w * s.up(t)[1]; den += w
         return -num / den
 
-    # the correction (7.1) and the leaving curve -------------------------------------
+    # the correction (7.2) and the leaving curve -------------------------------------
     def dbh(s, sv):
         t = sv - 5 - s.X - 1
         if t <= mp.mpf('-0.2') or t >= mp.mpf('1.2'): return mp.mpf(0)

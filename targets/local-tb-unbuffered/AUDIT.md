@@ -4,7 +4,7 @@ Curated by Paata Ivanisvili
 
 Problem N049: Hofmann's local Tb problem without buffering (Hytönen–Nazarov, Adv. Math. 372 (2020), 107306; "HN" below, numbers of arXiv version 2).
 
-## Verdict (22 December 2026, 00:22 PT): VERIFIED — partial
+## Verdict (21 December 2026, 23:47 PT; file updated 22 December 2026, 01:15 PT): VERIFIED — partial
 Solved for `d = 1` and `d = 2` (all `p, q ∈ (1,∞)`); for `d >= 3` in the range `1/p + 1/q <= d/(d-1)`. In these cases unbuffered accretive systems for `T` and `T*` imply that `T` is bounded on `L^2(R^d)`.
 
 | Statement | Hostile audit A | Blind reconstruction A |
@@ -16,7 +16,7 @@ Solved for `d = 1` and `d = 2` (all `p, q ∈ (1,∞)`); for `d >= 3` in the ran
 | Proposition B'' (first version of `constructor_A.md`: `T` bounded a priori, unbounded kernel) | INVALID as proved | – (withdrawn by the constructor, not recorded) |
 
 The sheet marks the sentence on truncations as checked by the hostile audit only.
-Proposition 4 is therefore **not** on the sheet. The second reader was asked for his verdict on 21 December 2026, 23:30 PT, through the coordinator.
+Proposition 4 is **not** on the sheet; it is superseded by the counterexample below.
 
 ## Files
 | File | md5 | Remarks |
@@ -25,7 +25,8 @@ Proposition 4 is therefore **not** on the sheet. The second reader was asked for
 | `constructor_A2.md` | 007022e6a748b0c914a58fe91845d3ba | audited version 44f37eac111d98bb48ba23791712e2b5; then only the section "Errata after the audit" was added |
 | `audit_hostile_A.md` | 03d97d99536834e0e3c827c2f67aed86 | finished 21 December 2026, 23:17 PT; code in `code_audit_A/` |
 | `blind_statements_A.md` | 50b44ad6daad877acf38352183a87c35 | level 1: statement for `1/p + 1/q <= 1 + 1/d`, and the question whether this condition can be weakened |
-| `blind_reconstruction_A.md` | f74f787e9f2e98b89969ccaadc7c07de | version 4 (file of 22 December 2026, 00:21 PT); version 1 (21 December, 21:58 PT) had md5 c756378ddd94ab85de0d2bee1c990e35, version 3 (00:13 PT) 47275fdc32dd689c157985be99924e25. The author still works on this file |
+| `blind_reconstruction_A.md` | 4b6edbdc6081495ea58dc784b9ca9d44 | final version (file of 22 December 2026, 00:30 PT). Version 1 (21 December, 21:58 PT), on which the record rests, had md5 c756378ddd94ab85de0d2bee1c990e35; Sections 1–3 are the same up to one remark |
+| `audit_hostile_B.md` | 46bde2dcb3656f3f00f129a3f5e641d9 | 22 December 2026, 01:11 PT; formal audit of Sections 4–6 of `blind_reconstruction_A.md` (counterexample); code in `code_audit_B/` |
 
 `code_A/` and `code_audit_A/` are evidence only; no statement depends on them.
 
@@ -56,12 +57,17 @@ Proposition 4 is therefore **not** on the sheet. The second reader was asked for
 ## Open
 `d >= 3` and `1/p + 1/q > d/(d-1)`. The verified results say nothing about this range; see the next section.
 
-## New claim, NOT recorded: claimed, audit pending
-Since version 2 (21 December 2026, 23:57 PT) `blind_reconstruction_A.md` contains a counterexample beyond the range of the theorem; version 3 (22 December, 00:13 PT) extends it to all exponents. *Theorems 3 and 4: for `d >= 3` and all `p, q ∈ (1,∞)` with `1/p + 1/q > d/(d-1)` the theorem without buffer is false.* There are kernels in `C_c^∞` with uniform Calderón–Zygmund constants and uniform unbuffered systems for `T` and `T*`, but with arbitrarily large norms. Theorem 3 is the case `p, q < 2`, Theorem 4 the rest.
+## Counterexample beyond `d/(d-1)`: hostile audit passed, second check pending, NOT recorded
+`blind_reconstruction_A.md`, Sections 4–6. *Theorems 3 and 4: for `d >= 3` and all `p, q ∈ (1,∞)` with `1/p + 1/q > d/(d-1)` the theorem without buffer is false.* There are kernels in `C_c^∞` with uniform Calderón–Zygmund constants and uniform unbuffered systems for `T` and `T*`, but with arbitrarily large norms. Theorem 5: for `p, q < 2` this also holds with test functions on all cubes.
 
-If this is right, N049 is answered completely, in the formulation of the source (test functions for the dyadic cubes, one operator with a kernel that is bounded qualitatively): *yes if `d <= 2`; for `d >= 3` yes if and only if `1/p + 1/q <= d/(d-1)`.* Version 4 (00:21 PT) adds Theorem 5: for `p, q < 2` the counterexample also works with test functions on all cubes. Nothing is claimed for test functions that work for all truncations at once. Proposition 4 would then be superseded.
+| Statement | Hostile audit B (`audit_hostile_B.md`, 22 December 2026, 01:11 PT) | Blind reconstruction B |
+|---|---|---|
+| Theorem 3 (`p, q < 2`) | VALID | pending (`blind_statements_B.md`, Claim A) |
+| Theorem 4 (all `p, q`) | VALID | pending (Claim B) |
+| Theorem 5 (all cubes) | VALID WITH FIXES (one sentence on uniformity) | pending (Claim C, optional) |
+| One operator with `|K| <= 1` that is not bounded (`audit_hostile_B.md`, Section 7) | proved there by the auditor | not among the claims |
 
-State of the checks: one reading of Sections 4 and 5 by the author of the hostile audit, 22 December 2026, 00:18 PT: no gap found (Theorems 3 and 4; Theorem 5 has not been read). This is **one** check. A formal hostile audit report and a second independent check are missing. Until then nothing of it goes on the sheet. Sections 1–3 of the file, on which the record rests, are the same in all versions (one remark was added in Section 3).
+If the second check is positive, N049 is answered completely in the formulation of the source: *yes if `d <= 2`; for `d >= 3` yes if and only if `1/p + 1/q <= d/(d-1)`.* Not covered: test functions that serve for all truncations of `T` at once (Martikainen–Mourgoglou–Tolsa, Theorem 4.6; Merlo–Mourgoglou–Puliatti, Corollary 1.5). Proposition 4 is superseded by the counterexample. The truncation sentence on the sheet (`T_δ`) was given to the second reader as side question D.
 
 ## Recorded
 Sheet N049 (`problem.tex`, `problem.pdf`), status partial; one line in `catalog/openness/B_riesz.md` (P085-Q1).

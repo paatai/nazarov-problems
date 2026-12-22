@@ -13,6 +13,7 @@ Scope: 23 candidate IDs from P009, P011, P013, P018, P024, P032, P043, P077, P08
 
 - 2026-12-21: P032-Q1 and P032-Q2 are now SOLVED (preprint); see the last lines of their blocks. The table gives the counts of 2026-12-06.
 - 2026-12-21: P077-Q3 is now PARTIALLY SOLVED, and answered by this project in the form of the restatement; see the last line of its block.
+- 2026-12-22: P024-Q1 is now PARTIALLY SOLVED (since 2026-12-21); see the last line of its block.
 - 2026-12-22: P087-Q1 and P087-Q2 are now PARTIALLY SOLVED (preprint); a complete solution (M. Pavlov, preprint of 20 December 2026) has passed one check and becomes SOLVED (preprint) after a second one; see the last lines of their blocks.
 
 The UNCLEAR entries (2026-12-06) are of two kinds:
@@ -265,6 +266,7 @@ WebSearch (5 results per query):
 - Best known results now: the rank-one Clark-model theory above.
 - Searches done: OpenAlex "almost intertwine singular unitary operators rank one" (2786), "operators intertwining unitary operators modulo compact singular spectrum scattering" (476); OpenAlex full text "almost intertwines two singular unitary operators" (0); zbMATH "intertwin* singular unitary rank one perturbation" (2). 2026-12-06.
 - Attack assessment: precision=vague; tractability in a 2-day intense effort=low; key difficulty=no precise target; suggested angle=none.
+- 2026-12-22: status now PARTIALLY SOLVED (since 2026-12-21; the source fixes no target). Literature: rank one is understood (Kapustin 2005, 2010; Poltoratski 2000; Gamal' 2020; two-weight testing theorems); for every finite rank there is the regularization criterion of V. Kapustin, Publ. Inst. Math. (Beograd) 97 (2015), Theorem 1.1. Ours (sheet N013; `targets/almost-intertwiners-rank-r/AUDIT.md`, `targets/singular-almost-intertwiners/AUDIT.md`): if ZU1 − U2Z is compact, Z is a multiple of the overlap of reducing subspaces of two unitary operators whose difference is compact and has the same rank; an exact criterion for the existence of Z with a given commutator of finite rank by means of one analytic matrix function; Kapustin's conjecture on averaged wave operators is false for every rank ≥ 3, also for Z = I. Open: testing conditions for rank ≥ 2.
 
 ### P024-Q2: the NTV conjecture for the two-weight Hilbert transform (background)
 - Statement: H(·σ): L²(σ) → L²(w) is bounded if and only if the Poisson-A_2 condition and the two Sawyer-type testing conditions hold.

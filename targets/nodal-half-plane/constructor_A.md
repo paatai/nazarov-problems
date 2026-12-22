@@ -8,6 +8,7 @@ Problem: N093 (Nazarov–Sodin 2016, Section 1.1.3), part (a), $m=2$. Target `no
 Nothing is assumed about the sign or the decay of the covariance. So an unbounded nodal domain of the random plane wave, if there is one, crosses every given line infinitely often. For the random plane wave there are also rates: $R^{-c}$ for nodal lines that start on $\partial H$, and $(\log R)^{-c}$ for nodal domains.
 
 **Not claimed:** that the nodal domains of the random plane wave in the whole plane are bounded. The argument cannot give this (Section 10).
+**Relation to `nodal-slit-plane`:** for fields that are invariant under *all* rotations a stronger qualitative statement (the plane cut along any ray, all rays simultaneously) is proved there by a different method. The present report is needed for fields with less symmetry (Theorem 1 for the rotation by $\pi/2$ or $2\pi/3$; Theorem 2) and for the rates (Theorem 4).
 
 ---
 

@@ -2166,7 +2166,7 @@ Main results: for monic p of degree n, L_p = {|p| = 1}: (i) |L_p| ≤ |L_{p_0}| 
   and (§1): "In 1958 \Erdos, Herzog, and Piranian (\cite{ErHePi}, Problem 12) asked whether the polynomial $p_0(z)=z^n-1$ has the maximal length of the lemniscate $L=L_p=\{z\in\C:\,|p(z)|=1\}$ among all monic polynomials $p(z)=z^n+\dots$ of degree $n$. After 50 years, this conjecture still remains unresolved. … The goal of this note is to present a new approach to the problem based on an explicit formula for the length. Unfortunately, we haven't been able to get a full solution either but, at least, we managed to show that $|L_p|$ attains a local maximum when $p=p_0$ and to obtain an upper bound of the form $2n+o(n)$."
 - Restatement: For every n ≥ 1 and every monic polynomial p of degree n, is the length of {z: |p(z)| = 1} at most that for p_0(z) = z^n − 1?
 - Known in the paper: local maximality at p_0; |L| ≤ 2n + O(n^{7/8}); earlier: Dolzhenko 4πn, Pommerenke 74n², Borwein 8eπn, Eremenko–Hayman (n = 2 case, critical points on L for the extremal polynomial, 9.173n), Danchenko 2πn.
-- Assessment: precision=precise, difficulty=famous-hard, note=see hints — reportedly settled for all sufficiently large n in 2025.
+- Assessment: precision=precise, difficulty=famous-hard, note=SOLVED in every degree (preprint; proof checked twice by this project, 2026-12-22; see sheet N153): T. Zhang, arXiv:2611.12830v1 (9 November 2026), Theorem 1.3; degree 3 by B. E. Dahlke (preprint, May 2026). Before that, solved for n = 2 (Wang 1998; Eremenko–Hayman 1999) and for all sufficiently large n (Tao 2025).
 
 ##### P048-Q2: Improve the error term in |L| ≤ 2n + O(n^{7/8}); go below n^{1/2}
 - Type: explicit expectation + challenge ("We have no doubt … seems quite a challenging problem").
@@ -2184,7 +2184,7 @@ Main results: for monic p of degree n, L_p = {|p| = 1}: (i) |L_p| ≤ |L_{p_0}| 
 - Partial results on the Erdős–Herzog–Piranian problem: p_0 is a local maximizer; asymptotically sharp leading term 2n + o(n).
 
 #### Hints for openness check
-- T. Tao, "The maximal length of the Erdős–Herzog–Piranian lemniscate in high degree" (arXiv, Dec 2025) reportedly proves the conjecture for all sufficiently large n (which also gives O(1) in Q2 for large n); small n other than n = 2 may remain open. Verify. Earlier: Eremenko–Hayman (1999), Danchenko (2007), Kuznetsova–Tkachev.
+- T. Tao, "The maximal length of the Erdős–Herzog–Piranian lemniscate in high degree" (arXiv, Dec 2025) proves the conjecture for all sufficiently large n (which also gives O(1) in Q2 for large n). The other degrees are solved since (preprints of 2026, see the note to Q1). Earlier: Eremenko–Hayman (1999), Danchenko (2007), Kuznetsova–Tkachev.
 
 ## P049 — On analytic capacity of portions of continuum and a question of T. Murai
 - Authors: F. Nazarov, A. Volberg
@@ -2714,7 +2714,7 @@ Main result (Theorem 1.1 / 2.4): if G is a bipartite simple Cayley graph of a no
   > An open question is to determine the limiting independence ratio for random regular graphs as the number of vertices tends to infinity. The existence of this limit, but not its value, has recently been established by \ref b.BGT/.
 - Restatement: For fixed d ≥ 3, determine lim_{n→∞} α(G_{n,d})/n (in probability), G_{n,d} the uniform random d-regular graph on n vertices (the limit exists by Bayati–Gamarnik–Tetali).
 - Known in the paper: nothing new; background for FIID independent sets on T_d.
-- Assessment: precision=precise, difficulty=famous-hard, note=Solved for d ≥ d_0 by Ding–Sly–Sun (Acta Math. 2016, one-step RSB formula); small d (e.g. d = 3) still believed open.
+- Assessment: precision=precise, difficulty=famous-hard, note=Solved for d ≥ d_0 by Ding–Sly–Sun (Acta Math. 2016, one-step RSB formula); small d (e.g. d = 3) was open when this entry was written. SOLVED since, in the form of the Mézard–Parisi (full replica-symmetry-breaking) formula, for every d ≥ 3 (D. Goel, preprint of December 2026, unrefereed; proof checked twice by this project): the limit is the infimum of the explicit r-step upper bounds of Lelarge–Oulamara; no closed form and no certified numerical value for small d; see sheet N197.
 
 ##### P061-Q6: Szegedy's conjecture: independent-set densities in random regular graphs = FIID densities on trees (attributed)
 - Type: Conjecture attributed to B. Szegedy (personal communication, 2009)
@@ -6647,7 +6647,7 @@ I found no later paper attributing any of these to Nazarov, except the Sudler-su
 ## Related but not attributed (no files)
 - **Tolsa**, ICM 2026 survey, arXiv:2607.16457, Question 4.10. This is the polynomial-growth form of Jaye–Nazarov's Question 1.2(b). Chen–Liu–Liu (2026) make the attribution explicit, so it is now catalogued as `jaye-nazarov-reflectionless-rigidity`.
 - **Kurlberg–Wigman**, "maximal Nazarov–Sodin constant" conjectures (arXiv:1406.7449): the uniform measure on \(S^1\) maximises \(c_{NS}\). They are named after the constant and posed by Kurlberg–Wigman, not by Nazarov.
-- **Erdős–Herzog–Piranian lemniscate problem.** This is Erdős's problem. Fryntov–Nazarov proved length \(\le(2+o(1))n\). Tao (December 2025) improved their method and verified the conjecture for sufficiently large degree. Teng Zhang (2026) claims a full solution. Not Nazarov's question.
+- **Erdős–Herzog–Piranian lemniscate problem.** This is Erdős's problem. Fryntov–Nazarov proved length \(\le(2+o(1))n\). Tao (December 2025) improved their method and verified the conjecture for sufficiently large degree. Teng Zhang (arXiv:2611.12830v1, November 2026; preprint, proof checked twice by this project, see sheet N153) proves it in every degree; degree 3 is due to Dahlke (preprint, May 2026). Not Nazarov's question.
 - **Weissler's conjecture on the Hamming cube.** This is Weissler's. Ivanisvili–Nazarov proved the diagonal case \(p=q\); Huang–Ivanisvili (arXiv:2607.19769v2, 2026; preprint, proof checked twice by this project, see sheet N212) prove the remaining off-diagonal two-point cases.
 - **Jaming** (Ann. Inst. Fourier 2011). A \(d\)-dimensional conjecture extending Nazarov's uncertainty principle to general sets \(S,\Sigma\): known for \(d=1\) (Nazarov) and for convex \(S\) or \(\Sigma\). It is Jaming's conjecture.
 - **Matrix \(A_2\) conjecture** (Bickel–Petermichl–Wick; Pott–Stoica). Disproved by Domelevo–Petermichl–Treil–Volberg (arXiv:2402.06961); the sharp exponent is \(3/2\). Cruz-Uribe (2025) asks why extrapolation fails to give sharp dependence. Neither is Nazarov's question.
@@ -7005,7 +7005,7 @@ Snippets within ±200 characters of "Nazarov" were filtered for question, conjec
 - Semantic Scholar (always rate limited) and the main scholarly search engine (blocked) were unavailable. The arXiv export API throttled heavily late in the session. Full-text search of arXiv itself (beyond abstracts) was therefore possible only through OpenAlex.
 - Questions that Nazarov's own papers list as open (for example the 2005 NPS §7 questions, or the KNS and ANP questions) were found only when a later paper cites them. A systematic pass over the "open questions" sections of all of Nazarov's papers was not part of this task.
 - Nazarov's archived unsolved-problems page (11 problems) was found late. Except for problems 1 and 10, its problems were not checked for later solutions or attributions.
-- Status of the 2026 claims (Z. Wang's positivity bound, the Craciun–Nazarov–Pantea Zenodo deposits, and Teng Zhang's lemniscate claim) is as stated by their authors; none was verified.
+- Status of the 2026 claims (Z. Wang's positivity bound, the Craciun–Nazarov–Pantea Zenodo deposits, and Teng Zhang's lemniscate claim) is as stated by their authors; none was verified at that time. Since then the proof of the lemniscate theorem was checked completely, twice (sheet N153, 2026-12-22); for the conjectures of Craciun, Nazarov and Pantea see the sheets N199–N202.
 - Surveys and theses are under-covered. Liflyand's 2006 survey, an open-access journal outside arXiv, was found only through a late proximity variant. Other surveys of this kind, for example in Russian journals, closed-access books, or theses, may contain further attributions.
 
 ### Is the asynchronous ℓ^p-relaxation consensus time monotone in p? (Amir–Nazarov–Peres)

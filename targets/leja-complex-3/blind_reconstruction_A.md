@@ -12,7 +12,7 @@ Work started 22 December 2026, 01:00 PT. Written from `blind_statements_A.md` al
 | Theorem E.1–E.3 | **VALID**, proved | Section 5 |
 | Proposition F.1, F.2 | **VALID**, proved | Section 6 |
 
-Key estimate, not stated in the file: **M_n ≤ C log² n for n ≥ 2** (Lemma 3). It is needed for the second half of D.1, for E.1 and for the bound CB log² n in E.3. I suggest stating it explicitly in Theorem D. No other correction.
+Key estimate, not stated in the file: **M_n ≤ C log² n for n ≥ 2** (Lemma 3, C depending only on A, b, τ, cap K). It is needed for the second half of D.1, for E.1 and for the bound CB log² n in E.3. I suggest stating it explicitly in Theorem D: as printed, the constant in the parenthesis of E.3 is "as in Theorem D", but Theorem D bounds only a_n. No other correction.
 
 ## 1. Notation and standard facts
 
@@ -40,7 +40,7 @@ Let p_n(z) = log|w_n(z)| − n log c = U^{ν_n}(z) − n log c. On K, p_n ≤ M_
 
 **Lemma 2 (windows).** For all s ≥ 0 and j ≥ 1,
 
-  (1/j)Σ_{i<j}M_{s+i} ≤ M_s + a_j, a_j := ½|log c| + A/2 + log(1/τ) + (1/(2b)) log j.
+  (1/j)Σ_{i<j}M_{s+i} ≤ M_s + κ_j, κ_j := κ_1 + (1/(2b)) log j, κ_1 := ½|log c| + A/2 + log(1/τ).
 
 *Proof.* Let y_i = x_{s+i}. By the Leja condition (trivially for s+i = 0), log|w_{s+i}(y_i)| ≥ log τ + (s+i) log c + M_{s+i}. On the other hand w_{s+i}(y_i) = w_s(y_i)Π_{i′<i}(y_i − y_{i′}), and log|w_s(y_i)| ≤ s log c + M_s. Sum over i < j and use Lemma 1 for the pairs:
 
@@ -48,35 +48,28 @@ Let p_n(z) = log|w_n(z)| − n log c = U^{ν_n}(z) − n log c. On K, p_n ≤ M_
 
 As Σ_{i<j}(s+i) = sj + j(j−1)/2, the terms with log c leave at most (j/2)|log c| on the right. Divide by j. ∎
 
-With s = 0 and M_0 = 0: **Σ_{m<j}M_m ≤ j a_j for all j ≥ 1.** (2.1)
+With s = 0 and M_0 = 0: **Σ_{m<j}M_m ≤ jκ_j for all j ≥ 1.** (2.1)
 
 ## 3. The nodal polynomials: M_n ≤ C log² n
 
-**Lemma 3.** There is C, depending only on A, b, τ, c and D, with M_n ≤ C log² n for all n ≥ 2 (and M_1 ≤ C).
+**Lemma 3.** For all n ≥ 1,
 
-*Proof.* (i) *One step.* ‖w_{m+1}‖_K ≤ D‖w_m‖_K, so M_{m+1} ≤ M_m + C₁, C₁ := log⁺(D/c). Hence M_n ≤ nC₁.
+  M_n ≤ κ_{n+1} + Σ_{t=1}^n κ_{t+1}/t. (3.1)
 
-(ii) *Layers.* Let n ≥ 1, H = M_n, and assume H > 1 (otherwise there is nothing to prove). For ℓ ∈ [0,H) let s_ℓ = max{s ≤ n : M_s ≤ ℓ}; this exists because M_0 = 0. Then s_ℓ < n, and T_ℓ := n − s_ℓ satisfies 1 ≤ T_ℓ ≤ n; T_ℓ is non-increasing in ℓ and piecewise constant. For s_ℓ < k ≤ n we have M_k > ℓ.
+In particular M_n ≤ C log² n for n ≥ 2 and M_1 ≤ C, with C depending only on A, b, τ and c.
 
-Apply Lemma 2 to the window {s_ℓ,…,n}, which has T_ℓ + 1 ≤ n + 1 elements. Since M_{s_ℓ} ≤ ℓ and a_j is non-decreasing in j,
+*Proof.* Fix n and let B_t = (1/(t+1))Σ_{k=n−t}^n M_k for 0 ≤ t ≤ n, the average over the last t+1 indices. Lemma 2 for the window {n−t,…,n} (s = n−t, j = t+1) gives
 
-  Σ_{k=s_ℓ}^n (M_k − ℓ) ≤ (T_ℓ + 1)a_{n+1}.
+  B_t ≤ M_{n−t} + κ_{t+1}, 0 ≤ t ≤ n. (3.2)
 
-By (i), M_{s_ℓ} ≥ M_{s_ℓ+1} − C₁ > ℓ − C₁. So, with a := a_{n+1} + C₁,
+Since (t+1)B_t = tB_{t−1} + M_{n−t}, we have t(B_t − B_{t−1}) = M_{n−t} − B_t ≥ −κ_{t+1} for 1 ≤ t ≤ n, that is
 
-  Σ_{s_ℓ<k≤n}(M_k − ℓ) ≤ (T_ℓ + 1)a_{n+1} + C₁ ≤ (T_ℓ+1)a ≤ 2aT_ℓ. (3.1)
+  B_{t−1} ≤ B_t + κ_{t+1}/t.
 
-The terms on the left are positive. If ℓ ≤ ℓ′ < H, then s_{ℓ′} ≥ s_ℓ, and M_k > ℓ′ for all T_{ℓ′} indices k ∈ (s_{ℓ′},n]. By the layer-cake formula the left side of (3.1) is at least G(ℓ) := ∫_ℓ^HT_{ℓ′}dℓ′. Hence
+Summation over t = 1,…,n gives M_n = B_0 ≤ B_n + Σ_{t=1}^nκ_{t+1}/t, and (3.2) with t = n and M_0 = 0 gives B_n ≤ κ_{n+1}. Finally κ_{t+1} ≤ κ_1 + (1/(2b))log(t+1), so the right-hand side of (3.1) is at most κ_1(2 + log n) + (1/(2b))(log(n+1) + Σ_{t≤n}t^{−1}log(t+1)) ≤ C log² n for n ≥ 2. ∎
 
-  G(ℓ) ≤ 2aT_ℓ = −2aG′(ℓ) for all ℓ ∈ [0,H) that are no jumps of T. (3.2)
-
-(iii) *Conclusion.* G is continuous, positive and piecewise linear on [0,H), so (3.2) gives log G(0) − log G(H−1) ≥ (H−1)/(2a). As T ≥ 1, G(H−1) ≥ 1, and as T ≤ n, G(0) ≤ Hn ≤ C₁n². So
-
-  M_n = H ≤ 1 + 2a log(C₁n² + 1).
-
-Since a ≤ C log(n+1), this is ≤ C log² n for n ≥ 2, and M_1 ≤ C₁. ∎
-
-*Remark.* Lemma 2 alone gives only the average bound (2.1); together with (i) it gives M_n = O(√(n log n)), because M_k ≥ M_n/2 for M_n/(2C₁) indices k ≤ n. The layers turn the family of windows starting at the low levels ℓ into an exponential growth of G as ℓ decreases, and this gives log² n.
+*Remarks.* (a) The point is to use Lemma 2 for all windows that end at n, not only for the window starting at 0. The latter gives only the average bound (2.1), and with M_{m+1} ≤ M_m + log(D/c) the pointwise bound O(√(n log n)).
+(b) (3.1) gives M_n ≤ (1/(4b) + o(1)) log² n. I do not know whether log² n can be replaced by log n for every K with (H); the window inequalities alone do not give this (Section 7).
 
 ## 4. Theorem D
 
@@ -90,7 +83,7 @@ Now L_{k,n} = w_{n,k}/w_n′(x_k), and Π_{k<n}|w_n′(x_k)| = Π_{i<k<n}|x_k �
 
 **D.1.** As S_n ≥ 0, (4.1) gives a_n ≤ M_n + C log n for n ≥ 2, and Lemma 3 gives a_n ≤ C log² n. All terms log‖L_{k,n}‖_K are ≥ 0, so by Markov's inequality at most n a_n/t of them exceed t; take t = (C/ε)log² n. ∎
 
-**D.2.** a_1 = 0. By (4.1) and (2.1), Σ_{n≤N}a_n ≤ Σ_{n≤N}M_n + CN log N ≤ (N+1)a_{N+1} + CN log N ≤ C′N log N. ∎
+**D.2.** a_1 = 0. By (4.1) and (2.1), Σ_{n≤N}a_n ≤ Σ_{n≤N}M_n + CN log N ≤ (N+1)κ_{N+1} + CN log N ≤ C′N log N. ∎
 
 **D.3.** The number of pairs (k,n), k < n ≤ N, with log‖L_{k,n}‖_K > t is at most t^{−1}Σ_{n≤N}n a_n ≤ t^{−1}N·C′N log N. Take t = (C′/ε)log N. ∎
 
@@ -112,7 +105,7 @@ By (P1), log|w_n| − n(g_K + log c) = U^{ν_n − nμ}, and ∂_ζlog|ζ−t| =
 
   Σ_{m≤j<n}U^λ(x_j) = ∫_K log|w_n(t)/w_m(t)|dλ(t) = ∫_K(p_n − p_m)dλ + (n−m)λ(K) log c.
 
-Since ∫_K p_kdμ = 0 and p_k ≤ M_k on K, ∫_K|p_k|dμ = 2∫_Kp_k⁺dμ ≤ 2M_k; also p_0 = 0. So the left side of the claim is at most B∫(|p_n| + |p_m|)dμ ≤ 2B(M_n + M_m). By Lemma 3 this is ≤ C′B log² n for n ≥ 2 (M_0 = 0, M_1 ≤ C₁). ∎
+Since ∫_K p_kdμ = 0 and p_k ≤ M_k on K, ∫_K|p_k|dμ = 2∫_Kp_k⁺dμ ≤ 2M_k; also p_0 = 0. So the left side of the claim is at most B∫(|p_n| + |p_m|)dμ ≤ 2B(M_n + M_m). By Lemma 3 this is ≤ C′B log² n for n ≥ 2 (M_0 = 0 and M_1 ≤ C). ∎
 
 *Comment.* The constant in "≤ CB log² n" is the one of Lemma 3, i.e. the constant for M_n; Theorem D as stated bounds only a_n. With a larger constant the sentence is correct.
 

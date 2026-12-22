@@ -179,17 +179,16 @@ many pairwise disjoint subgraphs of this kind.
 \end{thmD}
 
 For example, a loop with a pendant edge inside almost surely never occurs as a patch whose inner face is marked, but it occurs as a finite subgraph. The end point of the
-pendant edge then has further edges in $\mathcal S$. The answer depends on what a finite part records:
-\begin{center}
-\begin{tabular}{@{}p{0.44\textwidth}p{0.52\textwidth}@{}}
-\hline
-\emph{What is recorded} & \emph{What is known}\\ \hline
-a finite set of basins, marked, with the graph of their boundaries (the reading of Section~1) & There is a restriction: no vertex has degree one (Theorem~B). Which configurations occur is open.\\[2pt]
-some vertices and some of the edges between them (finite subgraph) & There is no restriction (Theorem~D).\\[2pt]
-some vertices and all edges between them (induced subgraph) & Open. Theorem~D does not apply, since $\mathcal S$ may have further edges between the vertices of the subgraph.\\[2pt]
-some vertices and edges, and for certain vertices that all their edges are shown & There is a restriction: these vertices have degree at least two (Theorem~B). The rest is open.\\ \hline
-\end{tabular}
-\end{center}
+pendant edge then has further edges in $\mathcal S$. So the answer depends on what a finite part records:
+\begin{itemize}
+\item \emph{A finite set of basins, marked, with the graph of their boundaries} (the reading of Section~1). There is a restriction: no vertex has degree one (Theorem~B).
+  Which configurations occur is open.
+\item \emph{Some vertices and some of the edges between them} (finite subgraph). There is no restriction (Theorem~D).
+\item \emph{Some vertices and all edges between them} (induced subgraph). Open. Theorem~D does not apply, because $\mathcal S$ may have further edges between the vertices of
+  the subgraph.
+\item \emph{Some vertices and edges, and for certain vertices the information that all their edges are shown.} There is a restriction: these vertices have degree at least two
+  (Theorem~B). The rest is open.
+\end{itemize}
 
 \subsection*{Proofs}
 \emph{Theorem~A.} Up to a constant, $v(\zeta)=2\int_{\mathbb D}G(\zeta,w)|\Phi'(w)|^2dA(w)$ with
@@ -250,19 +249,20 @@ trajectories end at $\sqrt2$. By symmetry the four descending separatrices of $\
 point. An ascending separatrix that comes from $0$ stays in this domain; so there are exactly two, from $0$ to $\pm iy_\delta$.
 
 \emph{Theorem~D.} \emph{1. Reductions.} Add a loop at every vertex of degree at most one. Then $\Gamma$ is a subgraph of the new multigraph, and each bounded face of $\Gamma$
-contains a bounded face of it. So we may assume that all degrees are at least two. Finite plane graphs are tame; so, after a homeomorphism, the edges are smooth, they are
-straight near their ends and near one inner point $s_e$ of each edge $e$, and they leave each vertex in different directions. We look for an entire function $g$ and a large
+contains a bounded face of it. So we may assume that all degrees are at least two. Finite plane graphs are tame; so, after an orientation-preserving homeomorphism, the edges are smooth, they are
+straight near their ends and near one inner point $s_e$ of each edge $e$, and different edge ends leave a vertex in different directions. We look for an entire function $g$ and a large
 integer $N$ such that $U_g(w)=\log|g(w)|-\frac N2|w|^2$ has the required structure in a stable way; $w=z/\sqrt N$ is the new variable. Where $g\ne0$, the eigenvalues of the
 Hessian of $U_g$ are $-N\pm|(\log g)''|$. Below, $C$ and $c$ are positive constants that do not depend on $N$.
 
 \emph{2. The profile.} Let $t$ be the arc length on an edge $e$, $t=0$ at $s_e$, and $n$ the normal coordinate. Choose smooth functions $p_e(t)$ with values in $[1,2]$ that
-increase strictly from $s_e$ to both ends of $e$ and are equal to $1+kt^2$ near $s_e$, with the same $k>0$ for all edges. For small $r$ and large $K$ let $u_0$ be a smoothed
+increase strictly from $s_e$ to both ends of $e$ and are equal to $1+kt^2$ near $s_e$, with the same $k>0$ for all edges. For small $r$ and then large $K$ let $u_0$ be a smoothed
 maximum of $0$, of the functions $p_e(t)-Kn^2$ near the edges, and of $3-5|w-v|^2/r^2$ near the vertices $v$. Near a vertex all of these functions, except the constant, decrease in the
 radial direction. So in $\{u_0\ge\frac12\}$ the only critical points of $u_0$ are the vertices, which are maxima, and the points $s_e$, which are saddles of height~$1$.
-The set $Q=\{u_0\ge\frac34\}$ is a neighbourhood of $\Gamma$, and thin strips across the edges at the points $s_e$ cut it into disjoint closed discs $P_v$, one for each
-vertex. For small $\varepsilon>0$ let $\hat u=\varepsilon u_0$, changed near the vertices and near the points $s_e$ as follows. In discs of a small radius $\rho$,
+Let $Q=\{u_0\ge\frac34\}$; this is a neighbourhood of $\Gamma$. Around $s_e$ we use coordinates $x$ along the edge and $y$ across it. If we remove from $Q$ the thin strips
+$|x|<\rho/2$ at the points $s_e$, disjoint closed discs $P_v$ remain, one for each vertex~$v$. For small $\varepsilon>0$ let $\hat u=\varepsilon u_0$, changed near the vertices and near
+the points $s_e$ as follows. In discs of a small radius $\rho$,
 \[
-\hat u=\hat u(v)-\tfrac12|w-v|^2\ \text{ around }v,\qquad \hat u=h+\tfrac14x^2-\tfrac54y^2\ \text{ around }s_e\quad(x\text{ along the edge, }y\text{ across}),
+\hat u=\hat u(v)-\tfrac12|w-v|^2\ \text{ around }v,\qquad \hat u=h+\tfrac14x^2-\tfrac54y^2\ \text{ around }s_e,
 \]
 with the same $h$ for all edges; there are no new critical points in $Q$, and $\Delta\hat u\ge-\frac32$ outside these discs. This is possible, because the coefficients of the quadratic forms
 may change slowly as functions of $\log|w-v|$ and $\log|w-s_e|$.
@@ -275,23 +275,23 @@ E\le C\sqrt N,\qquad |\nabla E(w)|\le C\sqrt N\log N+\frac C{\min_j|w-\zeta_j|},
 \]
 and $|E|,|\nabla E|,|D^2E|\le C\sqrt N$ at distance at least $\rho/8$ from the zeros.
 
-\emph{4. One maximum in each $P_v$.} In $\{|w-v|<\rho/2\}$ the function $U_g$ is strictly concave and has exactly one critical point $m_v$, a maximum. In the rest of $P_v$ we have
+\emph{4. One maximum in each $P_v$.} Now let $N$ be large. In $\{|w-v|<\rho/2\}$ the function $U_g$ is strictly concave and has exactly one critical point $m_v$, a maximum. In the rest of $P_v$ we have
 $|\nabla\hat u|\ge c$. So if $w$ is a critical point of $U_g$ there, then the nearest zero is at distance at most $C/N$, all other zeros are at distance at least $cN^{-1/2}$, and
 $|(\log g)''(w)|\ge cN^2-CN\log N>N$; hence $w$ is a nondegenerate saddle. Thus $m_v$ is the only local maximum of $U_g$ in $P_v$, although $P_v$ contains many zeros and saddles.
 
 \emph{5. The separatrices.} In the square $\{|x|,|y|\le\rho/2\}$ around $s_e$ there is exactly one critical point $s_e'$, a nondegenerate saddle. Its two ascending separatrices,
-followed upwards from $s_e'$, leave the square through the sides $x=\pm\rho/2$ and enter discs $P_v$. They never leave these discs again: at the sides of the squares $\nabla U_g$ points into $P_v$,
+followed upwards from $s_e'$, leave the square, one through each of the sides $x=\pm\rho/2$, and enter discs $P_v$. They never leave these discs again: at the sides of the squares $\nabla U_g$ points into $P_v$,
 at all other points of $\partial P_v$ we have $U_g<\min_eU_g(s_e')$, and $U_g$ increases along the way. So if such a separatrix comes from a local maximum, then it comes from $m_v$.
 
-\emph{6. Conclusion.} The properties in 4 and 5 persist for all entire functions that are sufficiently close to $g$ on $\{|w|\le T\}$; near a zero of $g$ this holds because
-$|(\log g)''|>N$ there. With positive probability $w\mapsto f(\sqrt N\,w)$ is such a function, and almost surely every ascending separatrix comes from a local maximum. So the points $m_v$
+\emph{6. Conclusion.} The properties in 4 and 5 persist for all entire functions $\tilde g$ that are sufficiently close to $g$ on $\{|w|\le T\}$; near a zero of $g$ all critical
+points of $U_{\tilde g}$ are saddles, because $|(\log\tilde g)''|>N$ there. With positive probability $w\mapsto f(\sqrt N\,w)$ is such a function, and almost surely every ascending separatrix comes from a local maximum. So the points $m_v$
 and the edges through the saddles $s_e'$ form a finite subgraph of the skeleton. It is the image of $\Gamma$ under a homeomorphism that is the identity outside $Q$: in $P_v$ both graphs
 consist of arcs from an inner point to the boundary, in the same cyclic order, and one applies the Schoenflies theorem to the sectors between them. Every bounded face of $\Gamma$ contains a disc
 outside $Q$, in which $g$ has at least $cN$ zeros. This proves the first statement. The second one follows as in Theorem~C, since up to homeomorphism there are only countably many finite
 plane multigraphs.
 
 \emph{Remark} (another proof of Theorem~D). One can also keep all zeros away from a thin neighbourhood of $\Gamma$, by gluing two explicit potentials with a maximum. In that construction
-the separatrices follow the edges of the given drawing of $\Gamma$ closely.
+the separatrices follow the edges of a smooth drawing of $\Gamma$ closely.
 
 \emph{Remark} (bulbs with few zeros). The bulbs in (a) contain many zeros. A variant of the construction, with a conformal image of the disc in place of the disc, gives
 explicit bulbs with exactly two and with exactly four zeros; the inequalities were verified in exact arithmetic and, independently, in interval arithmetic.

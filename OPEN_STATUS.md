@@ -5,7 +5,7 @@ OpenAlex full-text search, arXiv search, web search, MathOverflow, surveys) up t
 SOLVED (with citation), PARTIALLY SOLVED (what remains), STILL OPEN (searches done + most recent confirmation), UNCLEAR.
 Compiled by `scripts/build_open_status.py` from `catalog/openness/*.md`.
 
-Counts: STILL OPEN: 110, PARTIALLY SOLVED: 51, UNCLEAR: 26, SOLVED: 69 (total 256).
+Counts: STILL OPEN: 110, PARTIALLY SOLVED: 50, UNCLEAR: 25, SOLVED: 71 (total 256).
 
 The column "Our progress" is not a literature verdict: it lists our verified attacks (hostile audit and blind reconstruction,
 recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 171 catalogued problems have one. Details are in the problem sheets.
@@ -147,7 +147,6 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 171 catalogu
 | P058-Q3 | Lebesgue measure of C_a + λC_b (Peres–Shmerkin question) and the Pisot case | PARTIALLY SOLVED | N190: partial |
 | P061-Q1 | Factor-of-IID chromatic number of regular trees | PARTIALLY SOLVED | N193: partial |
 | P061-Q4 | Is the Cayley graph of ℤ the only Cayley graph without an FIID perfect matching? | PARTIALLY SOLVED | N196: answered |
-| P061-Q5 | Limiting independence ratio of random regular graphs | PARTIALLY SOLVED | — |
 | P062-Q1 | Radial L^p multiplier characterization for all d ≥ 2, 1 < p < 2d/(d+1) | PARTIALLY SOLVED | N157: answered |
 | P065-Q1 | Cone Bochner–Riesz conjecture (a) and its weak-type endpoint (b) | PARTIALLY SOLVED | N159: partial |
 | P065-Q2 | Range of validity of Hypothesis Sph(p, d) | PARTIALLY SOLVED | N160: partial |
@@ -191,7 +190,6 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 171 catalogu
 | P038-Q1 | Common approach to BM1 (positive majorants) and BM2 (majorants vanishing on Λ) | UNCLEAR | N150: answered |
 | P046-Q2 | / P071-Q1: Finite-time blow-up for inviscid SQG from smooth data | UNCLEAR | — |
 | P047-Q2 | Bernoulli factories with a finite α-th moment of the number of tosses | UNCLEAR | N186: partial |
-| P048-Q1 | Erdős–Herzog–Piranian lemniscate conjecture | UNCLEAR | — |
 | P051-Q1 | deriving the sharp dimensional dilation inequality from the dimension-free one | UNCLEAR | N104: partial |
 | P052-Q1 | Exact rate of decay of \(\mathrm{Fav}(\mathcal K_n)\) | UNCLEAR | — |
 | P052-Q3 | Beating the \(n^{-1/4}\) barrier for the upper bound | UNCLEAR | — |
@@ -231,12 +229,14 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 171 catalogu
 | P034-Q5 | Sharp exponent $k$ in the local Courant (Donnelly–Fefferman) volume bound | SOLVED | — |
 | P034-Q6 | / P067-Q13 / P132-Q3: Yau's conjecture, upper bound (surfaces: via mean doubling; all dimensions) | SOLVED | — |
 | P044-Q3 | Is the adjoint $C_\varphi^*$ strongly asymptotically Toeplitz for every non-rotation $\varphi$? | SOLVED | — |
+| P048-Q1 | Erdős–Herzog–Piranian lemniscate conjecture | SOLVED | — |
 | P048-Q2 | Error term below n^{1/2} in /L/ ≤ 2n + O(n^{7/8}) | SOLVED | — |
 | P052-Q2 | Does \(\mathrm{Fav}(\mathcal K_n)\) decay like \(n^{-1}\)? | SOLVED | — |
 | P055-Q1 | symmetric Mahler conjecture | SOLVED | — |
 | P058-Q5 | Furstenberg's projection question for the one-dimensional Sierpiński gasket | SOLVED | — |
 | P060-Q1 | / P088-Q1: Is the Lipschitz double operator integral bounded from $\mathbf S_1$ to $\mathbf S_{1,\infty}$? (the Nazarov–Peller conjecture) | SOLVED | — |
 | P061-Q3 | Borel/measurable König theorem for 3-regular bipartite graphs | SOLVED | — |
+| P061-Q5 | Limiting independence ratio of random regular graphs | SOLVED | — |
 | P061-Q6 | Szegedy's conjecture: independent-set densities in G_{n,d} = FIID densities on T_d | SOLVED | — |
 | P062-Q2 | Sogge's local smoothing conjecture | SOLVED | — |
 | P066-Q1 | Persistence Conjecture (weakly reversible mass-action systems are persistent) | SOLVED | — |
@@ -1447,7 +1447,8 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 171 catalogu
 - Best known results now: the rank-one Clark-model theory above.
 - Searches done: OpenAlex "almost intertwine singular unitary operators rank one" (2786), "operators intertwining unitary operators modulo compact singular spectrum scattering" (476); OpenAlex full text "almost intertwines two singular unitary operators" (0); zbMATH "intertwin* singular unitary rank one perturbation" (2). 2026-12-06.
 - Attack assessment: precision=vague; tractability in a 2-day intense effort=low; key difficulty=no precise target; suggested angle=none.
-- Our progress (verified, from `problems.yaml`): N013 — partial; see [sheet](problems/N013-operators-that-almost-intertwine-two-singular-un/problem.pdf), `targets/singular-almost-intertwiners/AUDIT.md`.
+- 2026-12-22: status now PARTIALLY SOLVED (since 2026-12-21; the source fixes no target). Literature: rank one is understood (Kapustin 2005, 2010; Poltoratski 2000; Gamal' 2020; two-weight testing theorems); for every finite rank there is the regularization criterion of V. Kapustin, Publ. Inst. Math. (Beograd) 97 (2015), Theorem 1.1. Ours (sheet N013; `targets/almost-intertwiners-rank-r/AUDIT.md`, `targets/singular-almost-intertwiners/AUDIT.md`): if ZU1 − U2Z is compact, Z is a multiple of the overlap of reducing subspaces of two unitary operators whose difference is compact and has the same rank; an exact criterion for the existence of Z with a given commutator of finite rank by means of one analytic matrix function; Kapustin's conjecture on averaged wave operators is false for every rank ≥ 3, also for Z = I. Open: testing conditions for rank ≥ 2.
+- Our progress (verified, from `problems.yaml`): N013 — partial; see [sheet](problems/N013-operators-that-almost-intertwine-two-singular-un/problem.pdf), `targets/almost-intertwiners-rank-r/AUDIT.md`.
 
 ### P024-Q2: the NTV conjecture for the two-weight Hilbert transform (background)
 - Statement: H(·σ): L²(σ) → L²(w) is bounded if and only if the Poisson-A_2 condition and the two Sawyer-type testing conditions hold.
@@ -1921,6 +1922,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 171 catalogu
 - Attack assessment: precision=semi ("non-trivial restriction" needs formalising); tractability in a 2-day intense effort=medium; key difficulty=realizability for all patterns needs a constructive local "gluing" of gradient-flow pieces under the constraint $\Delta U=-2$ (flux identity: mountain area $=\frac12\sum$ zero-corner angles);
   suggested angle=reduce to deterministic realizability for $\log|p|-\frac12|z|^2$ with $p$ polynomial, via local approximation and structural stability. Then test the candidate obstructions numerically: degree-1 or degree-2 maxima, bridges, cut vertices.
 - 2026-12-22: literature status unchanged (searches repeated on 2026-12-21: nothing on this question). **Solved by this project** (sheet N068; hostile audit and blind reconstruction VALID, `targets/skeleton-topology-2/AUDIT.md`): yes, when a finite part is a finite set of basins with the graph of their boundaries. Almost surely every vertex of the skeleton has degree at least two, because on a simply connected plane domain of finite area the solution of ΔV = −2 with zero normal derivative and one point sink on the boundary has no critical point. Isthmuses and vertices of degree exactly two occur with positive probability. For finite subgraphs without the information which faces are basins the theorem excludes nothing; that version of the question is not settled by it. Open: a complete description of the configurations of basins that occur.
+- 2026-12-22, second entry: literature status unchanged. The version of the question for **finite subgraphs** (some local maxima and some of the edges between them, without the information which faces are basins) is now settled by this project as well (Theorem D on the sheet N068; hostile audit and blind reconstruction VALID, `targets/skeleton-configurations/AUDIT.md`): there is no restriction. Every finite plane multigraph is, up to an orientation-preserving homeomorphism, a finite subgraph of the skeleton with positive probability, and almost surely infinitely often, with at least M zeros in every bounded face for any given M. So the two readings of "finite part" have opposite answers; there is no contradiction, because a vertex of degree one of a subgraph has further edges in the skeleton. References added to the sheet: Jongen–Jonker–Twilt, J. Combin. Theory Ser. B 51 (1991), 256–270 (the graphs that occur for the flow of log|h|, h rational, without the quadratic term); Auroux–Gayet–Mohsen, Math. Ann. 321 (2001), 739–754, Prop. 2. Searches of 2026-12-22 (arXiv, Zenodo, web): nothing on this question. Open: which finite sets of basins occur; subgraphs that have to show all edges between their vertices.
 - Our progress (verified, from `problems.yaml`): N068 — answered; see [sheet](problems/N068-almost-sure-topological-restrictions-on-finite-p/problem.pdf), `targets/skeleton-topology-2/AUDIT.md`.
 
 ### P037-Q7: Skeletons realized for $N$ uniform points on the sphere
@@ -2315,22 +2317,22 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 171 catalogu
 
 ### P048-Q1: Erdős–Herzog–Piranian lemniscate conjecture
 - Statement: For every n ≥ 1 and every monic polynomial p of degree n, is length{|p| = 1} ≤ length{|zⁿ − 1| = 1} = 2^{1/n}B(1/2, 1/(2n)) = 2n + 4 log 2 + O(1/n)?
-- Status: UNCLEAR. A solution in every degree is claimed in unrefereed 2026 work. Rigorously, the conjecture is settled for all sufficiently large n (Tao) and for n ≤ 2; n = 3 is covered by a preprint.
+- Status: SOLVED (preprint), positive answer in every degree, since 2026-12-22; see the last line of this block. Earlier: UNCLEAR (a solution in every degree was claimed in unrefereed 2026 work; rigorously, the conjecture was settled for all sufficiently large n (Tao) and for n ≤ 2; n = 3 was covered by a preprint).
 - Evidence:
   - T. Tao, "The maximal length of the Erdős–Herzog–Piranian lemniscate in high degree", arXiv:2512.12455 (v1 13 Dec 2025, v2 22 Dec 2025; cited as "J. Anal. Math. (to appear)" in arXiv:2611.12830, ref. [Tao25]; no journal version found on Crossref/zbMATH, 2026-12-07). Theorem 1.1(iv): for all sufficiently large n, ℓ(∂E₁(p)) ≤ ℓ(∂E₁(p₀)), with equality iff p = (z−z₀)ⁿ − e^{iθ}.
   - Tao's remark: "All implied constants in our arguments are effectively computable… reduces to checking the conjecture for an explicitly bounded number of n, although we have made no attempt to optimize this bound."
-  - n = 2: Eremenko–Hayman, Michigan Math. J. 46 (1999).
+  - n = 2: C. Wang, Acta Math. Sci. Ser. A (Chin. Ed.) 18 (1998), 297–301; Eremenko–Hayman, Michigan Math. J. 46 (1999).
   - n = 3: B. E. Dahlke, "The cubic Erdős–Herzog–Piranian lemniscate inequality", Zenodo 2026, doi:10.5281/zenodo.20318611 (preprint).
   - All n: Teng Zhang, "A proof of the Erdős–Herzog–Piranian lemniscate conjecture", arXiv:2611.12830 (9 Nov 2026, 63 pp., unrefereed). Theorem 1.3: the conjecture holds in every degree, with equality iff p = (z−z₀)ⁿ − e^{iθ}.
     - Method: Möbius variations of critical values plus inverse-branch estimates.
     - Uniform estimates for n ≥ 256; rigorous rational/interval computer arithmetic for 4 ≤ n ≤ 255 (code: a public code repository zhangteng2000/ehp-lemniscate-verification-20261108); n = 3 via Dahlke.
-- Most recent confirmation of openness: the claim is not yet accepted.
+- Most recent confirmation of openness (check of 2026-12-06, superseded by the last line of this block): the claim is not yet accepted.
   - erdosproblems.com/114 (fetched 2026-12-06) still credits only Tao's large-n theorem and lists "Proof claims (1)".
   - isitsolved.com audit iis:2612.00763 (an unreviewed audit by an AI agent with S. Keerthan) reports a Lean 4 formalization at commit f40d41fa with 0 `sorry`. The curator PR teorth/erdosproblems#562 is still open.
   - postcutoff.com (15 Nov 2026) records no expert reaction.
 - Best known results now:
   - Rigorous: n ≥ n₀ (Tao; n₀ is effective but not computed), and n ≤ 2. In all degrees, ℓ ≤ 2n + 4 log 2 + o(1) (Tao).
-  - Claimed: every n (Zhang + Dahlke).
+  - Every n (Zhang + Dahlke): claimed at the check of 2026-12-06; the proof was checked twice since, see the last line of this block.
 - Searches done:
   - arXiv `all:lemniscate AND all:Piranian`: 8.
   - OpenAlex title search "Erdős–Herzog–Piranian lemniscate": 34.
@@ -2338,6 +2340,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 171 catalogu
   - WebSearch ×1 (paraphrased: "Erdős Herzog Piranian lemniscate conjecture proof all degrees 2026").
   - WebFetch of erdosproblems.com/114, isitsolved.com and postcutoff.com.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=medium (as a verification task); key difficulty=the middle range of degrees rests on computer-assisted verification and on an unrefereed n = 3 preprint; suggested angle=re-run Zhang's interval-arithmetic code independently and check the hand casework for n = 4–8, or make Tao's n₀ explicit.
+- 2026-12-22: **SOLVED (preprint).** T. Zhang, "A proof of the Erdős–Herzog–Piranian lemniscate conjecture", arXiv:2611.12830v1 (9 November 2026, 63 pp., the only version; unrefereed; automated assistance disclosed by the author), Theorem 1.3: for every n ≥ 1 and every monic polynomial p of degree n, length{|p| = 1} ≤ length{|zⁿ − 1| = 1}, with equality iff p(z) = (z − z₀)ⁿ − e^{iθ}. Degree 3 rests on a second unrefereed preprint (B. E. Dahlke, Zenodo, 21 May 2026, doi:10.5281/zenodo.20318611, Theorem 1.1). Complete proof, including degree 3, read line by line, independently, by two readers of this project, no gap (`catalog/recheck/second_check_N153.md`, `catalog/recheck/deep_check_N153_B.md`). For 4 ≤ n ≤ 255 it is computer-assisted; both readers redid the finite computations in all these degrees with their own programs. A machine-checked formal proof exists; it was not used. No objection or erratum found (22 December 2026). Before: n = 2 (C. Wang, Acta Math. Sci. Ser. A (Chin. Ed.) 18 (1998), 297–301, credit added, abstract read; Eremenko–Hayman 1999), local maximality of zⁿ − 1 (Fryntov–Nazarov 2009), all sufficiently large n (Tao 2025). Nothing of the question stays open.
 
 ### P048-Q2: Error term below n^{1/2} in |L| ≤ 2n + O(n^{7/8})
 - Statement: Prove sup over monic p of degree n of length{|p| = 1} ≤ 2n + O(n^α) with α < 1/2, improving Fryntov–Nazarov's α = 7/8.
@@ -2349,7 +2352,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 171 catalogu
 
   Bound (iii) is sharp, because ℓ(∂E₁(zⁿ−1)) = 2n + 4 log 2 + O(1/n). Tao quotes the Fryntov–Nazarov sentence about 7/8 and 1/2.
 - Most recent confirmation of openness: not applicable. erdosproblems.com/114 notes that the [Va99] question "≤ 2n + O(1)" is answered by Tao.
-- Best known results now: 2n + 4 log 2 + o(1) (sharp constant), and exact extremality of zⁿ − 1 for n ≥ n₀.
+- Best known results now: 2n + 4 log 2 + o(1) (sharp constant), and exact extremality of zⁿ − 1 for n ≥ n₀ (since 2026-12-22: for every n, see P048-Q1).
 - Searches done: the same as for P048-Q1.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=not applicable (solved); key difficulty=none; suggested angle=none.
 
@@ -2776,7 +2779,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 171 catalogu
 
 ### P061-Q5: Limiting independence ratio of random regular graphs
 - Statement: For fixed d ≥ 3, determine α_d* = lim α(G_{n,d})/n (in probability), where G_{n,d} is the uniform random d-regular graph on n vertices.
-- Status: PARTIALLY SOLVED (exact variational formula for every d ≥ 3; explicit formula for d ≥ d_0), since 2026-12-21; see the last line of this block. Earlier: UNCLEAR (re-check of 2026-12-20, because of the claim below); before that PARTIALLY SOLVED (large d solved, small d open).
+- Status: SOLVED (preprint), in the form of the Mézard–Parisi (full replica-symmetry-breaking) formula for every d ≥ 3, since 2026-12-22; see the last line of this block. Earlier: PARTIALLY SOLVED (2026-12-21: a refereed, less explicit variational formula for every d ≥ 3; explicit formula for d ≥ d_0); UNCLEAR (re-check of 2026-12-20, because of the claim below); before that PARTIALLY SOLVED (large d solved, small d open).
 - Claimed solution: D. Goel, "Mézard–Parisi's (2001) Spin-Glass Formula Holds and Gives Exact Max-Cut on Random Regular Graphs", Hexagon preprint 2612.02323v1 (15 Dec 2026), https://hexagonmath.org/abs/2612.02323v1; Zenodo DOI 10.5281/zenodo.25230913 (v2, 17 Dec 2026). Thm 1.2(iii): for every fixed d ≥ 3, α*_d equals the variational infimum (1.16); "setting p = 2 determines the exact independence ratio α*(d) ... for every fixed d ≥ 3". Record: "A mix of human-written and AI-generated text"; provenance: "This work was done overwhelmingly by AI models, steered by the author". Unrefereed. Found by re-check batch H1; PDF and record checked by the coordinator.
 - Evidence:
   - J. Ding, A. Sly, N. Sun, "Maximum independent sets on random regular graphs", Acta Math. 217 (2016), arXiv:1310.4787: for d ≥ d_0 the limit equals the explicit 1RSB formula.
@@ -2791,6 +2794,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 171 catalogu
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=small d needs full replica symmetry breaking, beyond current rigorous methods;
   suggested angle=none for a short effort (at most, computer-assisted improvement of FIID lower bounds for d = 3).
 - 2026-12-21: UNCLEAR → **PARTIALLY SOLVED (refereed).** A. Coja-Oghlan, W. Perkins, "Spin systems on Bethe lattices", Comm. Math. Phys. 372 (2019), no. 2, 441–523, DOI 10.1007/s00220-019-03544-y, Theorem 1.4 and Corollary 1.5: for every d ≥ 3, α_d* = lim_{λ→∞} λ(Φ_{d,λ+1} − Φ_{d,λ}), where Φ_{d,λ} (the free energy density of the hard-core model) is an exact minimum over laws of random functions on [0,1]² (cite the journal version; arXiv:1808.03440 has a wrong sign in the functional). Match and deduction checked independently twice by this project (`catalog/recheck/sweep2_G.md`, block N197; `catalog/recheck/second_check_N197.md`). No number for any d follows from the formula, and the question asks for the value. The unrefereed claim above concerns a finer statement (hierarchical form of the formula); it was not checked and does not change the status. Open: the value of α_d* for 3 ≤ d < d_0, in particular α_3* ∈ [0.4361, 0.45078521]; whether α_d* is the infimum of the r-step bounds; whether the one-step formula is exact for 20 ≤ d < d_0.
+- 2026-12-22: PARTIALLY SOLVED → **SOLVED (preprint), in the form of the Mézard–Parisi (full replica-symmetry-breaking) formula, for every d ≥ 3**; the lines above are older. D. Goel, "Mézard–Parisi's (2001) spin-glass formula holds and gives exact Max-Cut on random regular graphs", preprint of 15 December 2026, version 2 of 17 December 2026, DOI 10.5281/zenodo.25361155 (unrefereed; automated assistance disclosed by the author), Theorem 1.2(iii): α_d* is the infimum over all r of the explicit r-step upper bounds of Lelarge–Oulamara (J. Stat. Phys. 173 (2018), Theorem 3). The answer is a variational formula, an infimum of explicit upper bounds: no closed form and no certified numerical value for small d. The proof consists of two unrefereed texts, the preprint and "The Mézard–Parisi formula for diluted spin glasses" (manuscript without named human authors, 23 September 2026, DOI 10.83295/2rm5-8whp; Poisson degrees). All parts of both texts on which the theorem rests were read line by line by two independent readers of this project, no gap (`catalog/recheck/deep_check_N197_A.md`, whose Part II is a complete proof for graphs in one piece; `catalog/recheck/deep_check_N197_B.md`). The status does not rest on a computation or on a formalization. Read strictly ("its value"), the question is open as a number for 3 ≤ d < d_0. Further questions: precise values (0.4361 ≤ α_3* ≤ 0.45078521; a lower bound 0.445464 is claimed by T. Correia, DOI 10.5281/zenodo.25269244, 16 December 2026, unrefereed, computer-assisted, not checked); whether finitely many steps suffice for 3 ≤ d ≤ 19; whether the one-step formula is exact for 20 ≤ d < d_0.
 
 ### P061-Q6: Szegedy's conjecture: independent-set densities in G_{n,d} = FIID densities on T_d
 - Statement: For each d, does the set of densities of independent sets achievable a.a.s. in G_{n,d} equal the set of densities P(o ∈ I) of factor-of-i.i.d. independent sets I on T_d?

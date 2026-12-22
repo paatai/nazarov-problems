@@ -1,6 +1,6 @@
 """
 Audit 2, part 1: conventions of Sections 2-4, 9.2(a) and 10 for general (N,p), independent code.
- A. chords computed from the geometry of the curve (1+iR(u))e^{iu}, compared with (2.4) and (2.5);
+ A. chords computed from the geometry of the curve (1+iR(u))e^{iu}, compared with (2.3) and (2.4);
  B. the conjugacy (3.6) and formulas (3.2)-(3.4);
  C. the series Y_sigma from (4.3): functional equation (4.1), coefficient (4.2), drift (Lemma 4.2);
  D. invariance and direction of motion: (3.9), (3.10), Lemma 9.2(a), (10.3) with b=0; gluing at u=0 and u=varpi.
@@ -95,7 +95,7 @@ class Par:
 
 
 def test_A():
-    print("A. chords from the geometry; max errors of (2.4) and (2.5)")
+    print("A. chords from the geometry; max errors of (2.3) and (2.4)")
     for N, p in PAIRS:
         P = Par(N, p, 0.1)
         fr = [N // 2, N, 3 * N // 2]                      # frequencies: period 2 varpi = 4 pi/N

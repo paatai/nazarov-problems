@@ -52,7 +52,7 @@ All applied in `constructor_A.md`, §14, and on the sheet: F1 (reading), F2 (cre
 ## Additions made during the checks
 | Statement | Proof | Second reader |
 |---|---|---|
-| Theorem U: every finite plane multigraph is, up to homeomorphism, a finite subgraph of K with positive probability | proposed in `audit_hostile_A.md`, §7 | `check_additions_B.md`: no error found in the six steps. **Not recorded as proved and not on the sheet:** the same statement is the claim of the target `skeleton-configurations`, which is under hostile audit and blind reconstruction |
+| Theorem U: every finite plane multigraph is, up to homeomorphism, a finite subgraph of K with positive probability | proposed in `audit_hostile_A.md`, §7 | `check_additions_B.md`: no error found in the six steps. *Update, 22 December, 01:14 PT:* the same statement, with at least M zeros in every bounded face, passed hostile audit and blind reconstruction in the target `skeleton-configurations` and is Theorem D on the sheet; the proof in §7 is a further, different proof |
 | A zero in a bulb must lie at hyperbolic distance > log(1+√2) from the geodesic between the saddle and the zero on the boundary (for at least one zero of the bulb) | audit §5.3 | VALID |
 | Explicit bulbs with exactly two and with exactly four zeros | audit §6.3 | VALID, recomputed in interval arithmetic |
 | An explicit bulb with exactly **one** zero, so Theorem 2(a) is sharp | audit §6.3, `code_audit_A/one_zero_check.py`, `bulb1.txt` | **not yet checked; not on the sheet** |
@@ -71,7 +71,7 @@ Solved (answer: yes), with the reading in the same line. Literature status uncha
 
 ## What stays open
 - A complete description of the patches that occur; in particular, whether every admissible configuration without a vertex of degree one occurs. This contains the first half of Conjecture 1.10 of `paper/skeleton-topology`.
-- The weaker version of the question (finite subgraphs without marked faces): not settled by this target; see `skeleton-configurations`.
+- The weaker version of the question (finite subgraphs without marked faces) is not settled by this target. *Update, 22 December, 01:14 PT:* settled by the target `skeleton-configurations` (there is no restriction).
 - A second reading of the example with exactly one zero.
 - The sphere (N069): Theorem 1 fails there for large domains; see the target `skeleton-sphere-pendant`.
 
