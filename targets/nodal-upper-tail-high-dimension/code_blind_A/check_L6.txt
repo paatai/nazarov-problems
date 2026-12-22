@@ -1,0 +1,1 @@
+Lemma 6 (threshold sqrt(2) eta^2): 53398 (set, eta) pairs tested; max of left side / right side = 0.114 (claim: <= 1)

@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Status audit, group 1: N180, N023, N019, N080, N147, N196, N068, N062, N151, N187, N144, N145
 
-FIRST VERSION, 22 December 2026, 06:20 PT (work from 05:47 PT).
+FINAL, 22 December 2026, 06:22 PT (work from 05:47 PT; first version 06:19 PT).
 
 Read for every problem: the complete sheet, the entry in `problems.yaml`, the `AUDIT.md` of the target, the passage of the source, and the `STATUS.md` of the paper if a statement comes from the paper. The proofs were not checked again; the only exceptions are four short arguments, named below (N023, N147, N019, N187).
 
@@ -34,7 +34,7 @@ All proposals are written out below. They are also in `/tmp/coord/status_audit_1
 ### N180
 *Source* (arXiv:2203.14862, §5, p. 18): "An interesting remaining open problem is to construct L^∞ decaying solutions of (1.1) that are not small in H¹, i.e., backward extensions of the manifold of H¹ solutions constructed in [PZ1]. (Here, we showed that solutions that are eventually small in L^∞ in fact decay to this manifold, but did not produce any such.)" The quotation on the sheet is exact.
 
-*Reading used:* produce such solutions, and say when they exist. In the framework (1.1), (1.2) of the source this is answered for all bounded solutions: they are all in H¹(0,∞) if and only if the positive part of A has closed range. For the bilinear model, for which the source is written, it is answered for solutions that are small in L^∞. If "not small in H¹" is read as "of finite, large H¹ norm", examples are easy; the sheet says so.
+*Reading used:* produce such solutions, and say when they exist. In the framework (1.1), (1.2) of the source this is answered for all bounded solutions: they are all in H¹(0,∞) if and only if the positive part of A has closed range. For the bilinear model 𝒢(x) = B(x,x), which covers the steady Boltzmann equation, it is answered for solutions that are small in L^∞. If "not small in H¹" is read as "of finite, large H¹ norm", examples are easy; the sheet says so.
 
 *Other reading:* solutions of the bilinear model that are large in L^∞, as for a global stable manifold or a heteroclinic orbit. Open; for them the criterion fails, by examples. The sheet and `our_status` say it, the `short_title` does not.
 
@@ -92,7 +92,7 @@ All proposals are written out below. They are also in `/tmp/coord/status_audit_1
 
 *Replacements in `our_status`:*
 > old: whose constant depends on the class. Quotients,
-> new: whose constant depends on the class. (For regular classes both rules passed hostile audit and blind reconstruction; for all classes they were proved by the paper auditors and checked line by line by a second reader.) Quotients,
+> new: whose constant depends on the class. (In this form, for all classes and with absolute constants, both statements were proved by the paper auditors and checked line by line by a second reader; for regular classes weaker forms passed hostile audit and blind reconstruction.) Quotients,
 
 > old: Open: constants, classes not closed under division
 > new: Open: constants; quotients in classes not closed under division. The source speaks of “(analytic) quotients”, in which zeros of the denominator may cancel. A bound by 𝔫_f and 𝔫_g alone is impossible for them, too, by the example; if A(j)/j is nondecreasing, a rule of the same form holds with a lower bound for |g/P| in place of |g|, where P is the monic polynomial with the zeros of g (paper, Remark 5.2); for the other classes closed under division this case is not treated
@@ -121,9 +121,9 @@ All proposals are written out below. They are also in `/tmp/coord/status_audit_1
 > old: (this and the absolute constants in the exact order: version 2 of the paper)
 > new: (this and the absolute constants in the exact order: version 2 of the paper; proofs by a paper auditor, checked by a second reader, no blind reconstruction)
 
-**N196.** The case of bipartite graphs is a theorem of Bowen, Kun and Sabok, arXiv:2106.01988, not refereed as far as I can see. The sheet says that it is a preprint and that the case used was checked; the paper of this project contains a complete version of the proof (Appendix A). `our_status` says nothing about it.
+**N196.** The case of bipartite graphs is a theorem of Bowen, Kun and Sabok, arXiv:2106.01988. I found no published version (Crossref; the last version on arXiv, of June 2022, has the comment "Final version"). The sheet says that it is a preprint and that the case used was checked; the paper of this project contains a complete version of the proof (Appendix A). `our_status` says nothing about it.
 > old: bipartite graphs (Bowen–Kun–Sabok), abelian groups (Weilacher)
-> new: bipartite graphs (Bowen–Kun–Sabok, preprint, not refereed; the case used here was checked, and the paper of this project contains a complete version of the proof), abelian groups (Weilacher)
+> new: bipartite graphs (Bowen–Kun–Sabok, as far as we know an unrefereed preprint; the case used here was checked, and the paper of this project contains a complete version of the proof), abelian groups (Weilacher)
 
 The question of Borel perfect matchings, defined at every point, is a different one and is open in general; the sheet and `our_status` say it. The numbers of the question in the survey of Kechris and Marks (13.5 in the version cited by Bowen, Kun and Sabok, 14.5 in the version of October 2020) are right.
 
@@ -145,8 +145,10 @@ For the main statement of each of the 12 problems it is true. The following sent
 | N180 | no full stable manifold for every A with spectrum on both sides of 0; examples of large solutions | once in the target, two paper auditors |
 | N019 | exact condition on θ, all p, one-sided conditions | writer or paper auditor, and at least one more reader |
 | N147 | absolute constants in the exact order; area | paper auditor, second reader with an own proof |
-| N144 | product rule and inequality of Remez type in every class | paper auditors, second reader; regular classes: both checks |
+| N144 | product rule and inequality of Remez type in every class, with absolute constants | paper auditors, second reader; weaker forms for regular classes: both checks |
 | N023 | openness of the set of exponents | blind reader, recorder, and this audit |
+| N151 | that the majorant is given by an explicit formula | hostile audit; in a simplified form two paper auditors (no change needed) |
+| N187 | the example with N^{1/4} | blind reader, hostile audit, and this audit (no change needed) |
 
 ## Quotations and restatements
 Compared with the sources; exact, omissions marked: arXiv:2203.14862v1 (N180, p. 18), the poster of 2013 in an archived copy of 2015 (N023), 1202.2406 (N019, p. 22), 1301.0529 (N080, p. 3), math/0301217 (N147, p. 15), 0911.0092v3 (N196, p. 2) and 2106.01988 (N196, Question 1.5), math/0510654v3 and 1003.4237 (N068), math/0410341 (N062, p. 3), St. Petersburg Math. J. 17 (2006), pp. 729–730 (N151), 0912.3010v1, p. 2, and the published version, p. 530 (N187), math/0208233 (N144, N145, p. 5). On N180 the label "[8]" of the print is replaced by "[PZ1]"; the sheet explains it. For N062 I also read Marshall and Smith (1999), pp. 94–96: the same question, posed there as equivalent to the conjecture of Ortel and Smith. The restatements are right, except for the clause on N019 and the second sentence on N068.
@@ -157,8 +159,8 @@ Searches of 22 December 2026, 05:50–06:20 PT: arXiv, Crossref, DataCite with Z
 - Seen and without influence: arXiv:2610.35949 (separated Orlicz bumps; cited on N018 and N020–N022), 2611.35593 (cited on N150), 2612.10338 (S. Murray, 7 December 2026: bipartite Schreier graphs with two ends; cited in the paper on N196, not on the sheet, and not needed there), 2603.05382 (screened before), 2109.10752 (conformal maps only).
 
 ## House style
-All 12 sheets: author line right; the disclosure sentence exactly once; no other company, product, model or assistant name; no e-mail address. The PDFs correspond to the sources. The papers cited are final, with the numbers of pages and versions given on the sheets.
+All 12 sheets: author line right (in the PDF directly under the title); the disclosure sentence exactly once; no other company, product, model or assistant name; no e-mail address. The PDFs correspond to the sources. The papers cited are final, with the numbers of pages and versions given on the sheets.
 
 ## Changes made on sheets (wording only, PDFs rebuilt, 0 overfull, 0 undefined)
-- **N147** (1 place): in the head "the exact order of the best bound is determined up to a factor that depends only on c" is now "the exact order of the best bound is determined: on this sheet for δ ≤ log(1/cap E), up to a factor that depends only on c; in the paper named at the end for all δ > 0, up to absolute constants". The sheet itself proves nothing on the order for larger δ.
+- **N147** (1 place): in the head "the exact order of the best bound is determined up to a factor that depends only on c" is now "the exact order of the best bound is determined: on this sheet for δ ≤ log(1/cap E), up to a factor that depends only on c; in the paper named at the end for all δ > 0, up to absolute constants". The sheet itself does not determine the order for larger δ.
 - **N144** (1 place): under "What remains open" the words "(beyond the question of the source)" are deleted, and quotients with cancelling zeros are an item of their own, which says that they belong to the question of the source, that (2) does not cover them, what is impossible, and what the paper proves.

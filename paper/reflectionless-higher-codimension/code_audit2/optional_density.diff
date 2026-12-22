@@ -1,0 +1,80 @@
+--- a/main.tex	2026-12-22 14:19:13.065750078 +0000
++++ b/main.tex	2026-12-22 14:19:13.069750084 +0000
+@@ -93,7 +93,7 @@
+ Let $2\le n<d$. There is a number $\kappa_0>0$, which depends only on $d$ and $n$, with the following property. If $\mu$ is a reflectionless measure on $\R^d$ with $c_0r^n\le\mu(B(x,r))\le(1+\kappa_0)c_0r^n$ for all $x\in\supp\mu$, all $r>0$ and some $c_0>0$, then $\mu$ is flat. In particular, a reflectionless measure is flat if there is $c>0$ with $\mu(B(x,r))=c\,r^n$ for all $x\in\supp\mu$ and $r>0$.
+ \end{theorem}
+ 
+-Measures with the property in the last sentence are called \emph{$n$-uniform}. For $n\ge3$ and $d>n$ there are $n$-uniform measures that are not flat, for example a multiple of the Hausdorff measure on the cone $\{x_4^2=x_1^2+x_2^2+x_3^2\}$ in $\R^4$ \cite{KoP87}. So these measures are not reflectionless.
++Measures with the property in the last sentence are called \emph{$n$-uniform}. For $n\ge3$ and $d>n$ there are $n$-uniform measures that are not flat, for example a multiple of the Hausdorff measure on the cone $\{x_4^2=x_1^2+x_2^2+x_3^2\}$ in $\R^4$ \cite{KoP87}. So these measures are not reflectionless. Proposition~\ref{pr:density} is a one-sided and local form of the last sentence of Theorem~\ref{th:pinch}: if $\mu\in\cR$ and if for almost every $x$ in some nonempty relatively open subset of $\supp\mu$ the quotient $\mu(B(x,r))/r^n$ is for every $r>0$ at most its limit as $r\to0$, then $\mu$ is flat.
+ 
+ \begin{theorem}\label{th:mass}
+ Let $2\le n<d$, and let $\mu\in\cR$ with potential $u$.
+@@ -501,6 +501,12 @@
+ \]
+ By Fatou's lemma, \eqref{eq:claimF} and \eqref{eq:upper}, $b\,\theta_R\,\mu(A')\le(1+\eta)\int_{Y\setminus\Sigma}|\nabla u|\,d\cH^n$. Let $\eta\to0$, $R\to\infty$ and $A'\uparrow A\setminus Y$. This proves \eqref{eq:sharp}. Finally $\cH^n(A)\le\cH^n(A\setminus Y)+\cH^n(Y)\le C\mu(A\setminus Y)+\cH^n(Y)\le C\,\cH^n(Y)$. \qed
+ 
++\emph{A sharper form.} The proof gives more. For $y\in Y\setminus\Sigma$ let $(\nabla u)^\perp(y)$ be the component of $\nabla u(y)$ orthogonal to the approximate tangent space of $Y$ at $y$. Then
++\begin{equation}\label{eq:sharper}
++b\,\mu(A\setminus Y)+\int_{T\setminus\Sigma}\tr_TD^2u\,d\cH^{n+1}\le\int_{Y\setminus\Sigma}|(\nabla u)^\perp|\,d\cH^n .
++\end{equation}
++Indeed, by the area formula $\mass(\Psi_\#([0,s]\times Z))\le s\int_{A\triangle Y}|X^\perp|\,d\cH^n+o(s)$, where $X^\perp$ is the component of $X$ orthogonal to the approximate tangent space of $A\triangle Y$. So \eqref{eq:firstvar} holds with $|X^\perp|$ in place of $|X|$, and \eqref{eq:upper} with $|(\nabla u)^\perp|$ in place of $|\nabla u|$. In Step~3 let $N_\eps$ be the set of all points at distance less than $R\eps$ from $A'$. The integral of $F_\eps$ over $A'$ is bounded by the part of the integral over $T\cap N_\eps$. A point of $T\setminus\Sigma$ does not belong to $N_\eps$ if $\eps$ is small, and there $\tr_TD^2u_\eps\to\tr_TD^2u$. So by Fatou's lemma the integral of $\tr_TD^2u$ over $T\setminus\Sigma$ is at most the lower limit of the integrals of $\tr_TD^2u_\eps$ over $T\setminus N_\eps$, and we can add it on the left side.
++
+ \subsection{Level sets of the potential}\label{ss:levels}
+ Let $A\subset\Sigma\setminus S$ be a Borel set, $y\in\R^d$ and $0<r\le\infty$. We say that $\partial[A]=0$ in $B(y,r)$ if for almost every $s\in(0,r)$ the chain $\partial[A\cap B(y,s)]$ has finite mass and support in $\partial B(y,s)$. By (C3) then
+ \begin{equation}\label{eq:slicemass}
+@@ -585,6 +591,55 @@
+ 
+ \emph{Step 2: pinching.} Suppose that there is no $\kappa_0$. Multiples of reflectionless measures are reflectionless. So there are measures $\mu_j\in\cR(d,n,1,2)$ that are not flat and satisfy $r^n\le\mu_j(B(x,r))\le(1+\frac1j)r^n$ for $x\in\Sigma_j$ and $r>0$. By (F6) and (F1) we may assume that $0\in\Sigma_j$ and $E_{\mu_j}(0,1)\ge\eps_0/2$, where $\eps_0$ is the constant for this class. Let $\mu$ be a limit of a subsequence. By (F2) and weak convergence $\mu(B(x,r))=r^n$ for all $x\in\Sigma$ and $r>0$. So $\mu$ is flat by Step~1, and $\limsup_jE_{\mu_j}(0,1)=0$ by \eqref{eq:Elim}, a contradiction. \qed
+ 
++\medskip
++The next proposition contains the case of uniform measures, and its proof does not use \cite{KP02}. Let $\Theta(x)=\lim_{r\to0}r^{-n}\mu(B(x,r))$. Since $\mu(S)=0$ and $\Sigma\setminus S$ is a $C^1$ manifold, this limit exists for almost every $x\in\Sigma$.
++
++\begin{proposition}\label{pr:density}
++Let $2\le n<d$, let $\mu\in\cR$, and let $U$ be a nonempty relatively open subset of $\Sigma$. If for almost every $x\in U$ we have $\mu(B(x,r))\le\Theta(x)\,r^n$ for all $r>0$, then $\mu$ is flat.
++\end{proposition}
++
++\begin{proof}
++Suppose that $\mu$ is not flat. Let $T_x$ be the tangent space of $\Sigma$ at $x\in\Sigma\setminus S$.
++
++\emph{Step 1: tangent planes.} Let $x\in\Sigma\setminus S$. We show that
++\begin{equation}\label{eq:tilt}
++\int_{B(x,s)}\dist(y,x+T_x)\,d\mu(y)=o(s^{n+3/2})\qquad(s\to0),
++\end{equation}
++and that on every compact subset of $\Sigma\setminus S$ the left side is at most $C's^{n+3/2}$ for $0<s\le1$ with a constant $C'$ that does not depend on $x$. By Lemma~\ref{le:reg}(i) and (F7) we have $E(x,s)\le\cE(x,s)\le C's^{1/2}$ on compact subsets. In \cite[Lemma~3.4]{Flat} it is proved that $E(x,s)\le\frac12\cE(x,s)$ if $\cE(x,s)$ is smaller than a constant that depends only on $d,n,c_0,C_0$. The same proof, in which the factor $\frac12$ is used only in the last line, gives $E(x,s)\le\vartheta\,\cE(x,s)$ for every $\vartheta>0$, if the constant may also depend on $\vartheta$. Hence $E(x,s)=o(s^{1/2})$. Let $P_s$ be an optimal plane for $E(x,s)$. By \cite[Lemma~3.1]{Flat}, $|\dist(y,P_t)-\dist(y,P_{t/2})|\le C(E(x,t)+E(x,t/2))s$ for $y\in B(x,s)$ and $0<t\le s$, and $P_t\to x+T_x$ as $t\to0$ by Lemma~\ref{le:reg}(ii). The sum over $t=s,\frac s2,\frac s4,\dots$ shows that $|\dist(y,P_s)-\dist(y,x+T_x)|=o(s^{3/2})$ on $B(x,s)$, and \eqref{eq:tilt} follows with the Cauchy--Schwarz inequality.
++
++\emph{Step 2: the gradient near $\Sigma\setminus S$.} We use $\widetilde u$ and $u_s=\widetilde u(\cdot,s)$ from Section~\ref{ss:reg}. Let $x\in\Sigma\setminus S$. By \eqref{eq:grad} in $\R^{d+1}$ and by \eqref{eq:gradzero}
++\[
++\nabla u_s(x)=\lim_{\sigma\to0}\int(x-y)\Bigl[\bigl(|x-y|^2+s^2\bigr)^{-\frac{n+1}2}-\bigl(|x-y|^2+\sigma^2\bigr)^{-\frac{n+1}2}\Bigr]d\mu(y).
++\]
++For $0<\sigma<s$ the bracket is at most $C\min(|x-y|^{-n-1},s^2|x-y|^{-n-3})$ in absolute value. We decompose the integral into the parts with $2^is\le|x-y|<2^{i+1}s$, $i\in\mathbb Z$, and use \eqref{eq:tilt} for the parts with $|x-y|<1$. For the component $v_s(x)$ of $\nabla u_s(x)$ orthogonal to $T_x$ this gives
++\begin{equation}\label{eq:normalpart}
++|v_s(x)|=o(s^{1/2})\quad(s\to0),\qquad|v_s|\le C's^{1/2}\ \text{ on compact subsets of }\Sigma\setminus S,\ 0<s\le1 .
++\end{equation}
++
++\emph{Step 3: a chain in $\R^{d+1}$.} Let $x_0\in U\setminus S$ and $A=\Sigma\cap B(x_0,\varrho)$, where $\varrho\in(0,\frac14)$ is small, $\overline A\subset U\setminus S$ and $\cH^{n-1}(\Sigma\cap\partial B(x_0,\varrho))<\infty$. By (C5) $\partial[A]$ has finite mass and is carried by $\Sigma\cap\partial B(x_0,\varrho)$. For $0<s<\varrho$ let
++\[
++Y_s=[A]\times\{s\}+\partial[A]\times[0,s].
++\]
++Then $\partial Y_s=\partial[A]$ and $[A]+Y_s=\partial([A]\times[0,s])$. Let $T^{(s)}$ be a chain of least mass in $\R^{d+1}$ with $\partial T^{(s)}=[A]+Y_s$. The nearest point projection to a convex set does not increase the mass; so we may assume that $T^{(s)}$ is contained in the convex hull of $\overline A\times[0,s]$. We apply \eqref{eq:sharper} in $\R^{d+1}$. Let $W(x,s)=\partial_s\widetilde u(x,s)$. The gradient of $\widetilde u$ at $(x,s)$ is $(\nabla u_s(x),W(x,s))$, and $\partial[A]\times[0,s]$ is tangent to the last coordinate direction. So
++\[
++b\,\mu(A)+\int_{T^{(s)}\setminus\Sigma}\tr_{T^{(s)}}D^2\widetilde u\,d\cH^{n+1}\le\int_A\bigl(W(x,s)^2+|v_s(x)|^2\bigr)^{1/2}d\cH^n(x)+\int_0^s\int_{\partial[A]}|\nabla u_t|\,d\cH^{n-1}\,dt .
++\]
++By \eqref{eq:gradzero} the last integral is $o(s)$. As in Step~1 of the proof of Theorem~\ref{th:pinch}, for $x\in\Sigma$
++\[
++W(x,s)=\int\frac{s\,d\mu(y)}{(|x-y|^2+s^2)^{(n+1)/2}}=\int_0^\infty\frac{(n+1)\,s\,r}{(r^2+s^2)^{(n+3)/2}}\,\mu(B(x,r))\,dr .
++\]
++So $W(x,s)\ge c$, and by \eqref{eq:normalpart} the first integral on the right is at most $\int_AW(x,s)\,d\cH^n(x)+o(s)$. Let $\kappa(x)=\Theta(x)/\omega_n$; so $\mu=\kappa\,\cH^n$ on $\Sigma\setminus S$. If $\mu(B(x,r))$ is replaced by $\kappa(x)\omega_nr^n$, then the last integral is $b\,\kappa(x)$ by \eqref{eq:b}. So by assumption $W(x,s)\le b\,\kappa(x)$ for almost every $x\in A$, and
++\begin{equation}\label{eq:gain}
++b\,\mu(A)+\int_{T^{(s)}\setminus\Sigma}\tr_{T^{(s)}}D^2\widetilde u\,d\cH^{n+1}\le b\,\mu(A)+o(s)\qquad(s\to0).
++\end{equation}
++
++\emph{Step 4: the second term.} Let $\pi$ be the orthogonal projection of $\R^{d+1}$ to the $(n+1)$-plane $T_{x_0}\oplus\R e_{d+1}$. If $\varrho$ is small, then $\pi$ is injective on $A\times[0,s]$. By (C4) $\pi_\#T^{(s)}=\pi_\#([A]\times[0,s])$, because the difference has no boundary. So $\mass(T^{(s)})\ge c_2s$ with $c_2=\cH^n(\pi(A))>0$. For every $(n+1)$-dimensional subspace $H$ of $\R^{d+1}$
++\[
++\int_{|y-x_0|\ge1}\frac{|(x_0-y)_{H^\perp}|^2}{|x_0-y|^{n+3}}\,d\mu(y)>0 .
++\]
++Otherwise $\Sigma\setminus B(x_0,1)\subset x_0+H$, all blow-downs of $\mu$ are flat by (F5), and $\mu$ is flat. By compactness and continuity there is $c_1>0$ such that $\tr_HD^2\widetilde u(z)\ge c_1$ for all $H$ and all $z\notin\Sigma$ with $|z-x_0|\le2\varrho$, if $\varrho$ is small. So the second term on the left side of \eqref{eq:gain} is at least $c_1c_2s$. For small $s$ this is a contradiction.
++\end{proof}
++
+ \section{A nonnegative quadratic form}\label{s:form}
+ 
+ In this section we prove Theorem~\ref{th:flat} except for case (iii). The assumption that $(n,d)$ is good is used only in Proposition~\ref{pr:RSF}(i) and its consequences.

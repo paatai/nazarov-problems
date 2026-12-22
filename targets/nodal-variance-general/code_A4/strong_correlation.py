@@ -1,5 +1,5 @@
 # Curated by Paata Ivanisvili
-# Numerical test (evidence only) of constructor_A4.md, Theorem 22(a), m=2, level 0: for K(x) ~ |x|^{-alpha}
+# Numerical test (evidence only) of constructor_A4.md, Theorem 22(b), m=2, level 0: for K(x) ~ |x|^{-alpha}
 #   N_R - E N_R = (1/2) nu''(0) * int (F^2-K(0)) + smaller terms (nu'(0)=0 for the nodal set).
 # Field: periodic, spectral density |xi|^{alpha-2} exp(-|xi|^2) on a torus 2 times larger than the window; mesh h=0.4, side R=n*h.
 # nu''(0) is measured by shifting the level: ( N_R(F+z)+N_R(F-z)-2N_R(F) )/z^2 / area.

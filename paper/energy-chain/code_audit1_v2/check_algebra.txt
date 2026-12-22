@@ -1,0 +1,20 @@
+entropy law: 0
+quartic identity: 0
+renormalization: 0
+q_theta: 0
+boundary terms of (2.3): 0
+Theta decomposition: 0
+Theta quadratic in b: 0
+minimum in b: 0
+D, both <= 2: 0
+D, both > 2: 0
+D, b <= 2 < a: 0
+D, a <= 2 < b: 0
+(6.8) expansion of P: 0
+II in regime A: 0
+W'/v^2 = U: 0
+W(2), U(2): -1/2 -1/2
+v^4 U': 0
+g(2), q(2), S(2) from the left and the right: True True
+W* = k^2/(2(k-1)): 0
+sites with 1+1.2 sqrt(k+5) <= 100: 27205/4

@@ -25,7 +25,7 @@ for p in (.05, .2, .5, .8, .97):
         for S in (1, 2, 5, 12):
             for i in range(0, min(m, 12)+1):
                 D = dS(v, S, i) if i else v
-                r['c'] = max(r['c'], np.abs(D).sum()/(2*math.sqrt(2)*Cp*S*math.sqrt(i/m))**i if i else 1)
+                r['c'] = max(r['c'], np.abs(D).sum()/(2*math.sqrt(2)*Cp*S*math.sqrt(i/m))**i if i else 0)
                 if m >= 2 and i <= m/2: r['d'] = max(r['d'], np.abs(D).max()/((4*Cp*S*math.sqrt(i/m))**i*math.sqrt(3)*Cp*m**-.5))
         if m >= 2:                                  # Phi(a) = P(Bin(n-1-a,p) <= m-1); Delta Phi = nu_m(n-1-a)
             n = N; Phi = np.ones(2*N); a = np.arange(2*N)-N//2; c = np.cumsum(v)   # P(r_m > t) = P(Bin(t) <= m-1)
@@ -64,15 +64,16 @@ def book(ln, q):
         ls = lpKk/3-math.log(A)-2/3*lln; ok1 = ls > math.log(2)          # s large
         lL = math.log(17)+2*(math.log(p)+lK-math.log(k))/3-2*math.log(A)-4/3*lln+math.log(2*ln)
         ok2 = lL <= lK-math.log(2); ok3 = lpKk >= math.log(64) and lpKk-math.log(32) >= math.log(2)+ls
-        s = math.exp(ls)-1; lhs = s-(math.log(6*(k+1))+k*math.log(3)+k*b*math.log(12)+2*ln); tgt = math.exp(ln/(7*k))
-        ok4 = lhs >= tgt; mn = min(mn, lhs/tgt)
+        loss = math.log(6*(k+1))+k*math.log(3)+k*b*math.log(12)+2*ln+1      # everything that is added to -s in the exponent
+        llhs = ls+math.log1p(-loss/math.exp(ls)) if ls < 600 and loss < math.exp(ls) else (ls-1e-9 if ls >= 600 else -9e99)
+        ok4 = llhs >= ln/(7*k); mn = min(mn, llhs-ln/(7*k))                   # log(s - loss) >= n^{1/(7k)} in logarithms
         if not (ok1 and ok2 and ok3 and ok4): bad.append((k, ok1, ok2, ok3, ok4))
     return kmax, bad, mn
 for q in (.1, .5, .9):
-    prev = None
-    for e in range(5, 60):
-        ln = 2.0**(e/2+4); 
-        if ln < 280: continue
-        km, bad, mn = book(ln, q)
-        if bad: prev = ln
-    print(f'q={q}: all conditions of Section 4.7 hold for log n in a geometric grid up to 2^33 as soon as log n > {prev}')
+    last = None; e = 300.0
+    while e < 1e12:
+        km, bad, mn = book(e, q)
+        if bad: last = (round(e), bad[0])
+        e *= 1.15
+    print(f'q={q}: on a geometric grid of log n in [300, 1e12] all conditions of Section 4.7 and the final inequality hold for log n > {last[0] if last else 300}'
+          + (f' (last failure: k={last[1][0]}, conditions s large / L <= K / (P1) / final: {last[1][1:]})' if last else ''))

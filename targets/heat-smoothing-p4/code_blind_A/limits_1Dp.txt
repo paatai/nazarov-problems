@@ -1,0 +1,55 @@
+p=2.2  limit for the line: 2.31625;  for theta=1/2: 2.20812
+   n=  1  sqrt(n)delta: line 1.65076   R^2,3,4,6: 1.78850 1.92970 2.06491 2.31518   alpha=n/2: 1.92970  
+   n=  2  sqrt(n)delta: line 1.61064   R^2,3,4,6: 1.66185 1.71668 1.77165 1.87886   alpha=n/2: 1.77165  
+   n=  3  sqrt(n)delta: line 1.71145   R^2,3,4,6: 1.73566 1.76221 1.78954 1.84459   alpha=n/2: 1.81708  
+   n=  5  sqrt(n)delta: line 1.97254   R^2,3,4,6: 1.98145 1.99092 2.00034 2.01911   alpha=n/2: 2.02878  
+   n=  8  sqrt(n)delta: line 2.19522   R^2,3,4,6: 2.20161 2.20928 2.21778 2.23624   alpha=n/2: 2.27499  
+   n= 12  sqrt(n)delta: line 2.27464   R^2,3,4,6: 2.27491 2.27619 2.27832 2.28478   alpha=n/2: 2.32978  
+   n= 20  sqrt(n)delta: line 2.28841   R^2,3,4,6: 2.28409 2.28004 2.27626 2.26945   alpha=n/2: 2.24640  fails
+   n= 40  sqrt(n)delta: line 2.30093   R^2,3,4,6: 2.29777 2.29466 2.29160 2.28563   alpha=n/2: 2.20369  fails
+   n= 80  sqrt(n)delta: line 2.31297   R^2,3,4,6: 2.31126 2.30957 2.30790 2.30459   alpha=n/2: 2.20888  fails
+   n=160  sqrt(n)delta: line 2.31979   R^2,3,4,6: 2.31891 2.31803 2.31716 2.31543   alpha=n/2: 2.21319  fails
+p=2.5  limit for the line: 1.53794;  for theta=1/2: 1.46790
+   n=  1  sqrt(n)delta: line 1.03100   R^2,3,4,6: 1.06467 1.10347 1.14265 1.21866   alpha=n/2: 1.10347  
+   n=  2  sqrt(n)delta: line 1.25073   R^2,3,4,6: 1.26093 1.27245 1.28418 1.30886   alpha=n/2: 1.28418  
+   n=  3  sqrt(n)delta: line 1.38609   R^2,3,4,6: 1.39420 1.40575 1.41864 1.44474   alpha=n/2: 1.43182  
+   n=  5  sqrt(n)delta: line 1.47554   R^2,3,4,6: 1.47377 1.47506 1.47878 1.49161   alpha=n/2: 1.49999  fails
+   n=  8  sqrt(n)delta: line 1.50483   R^2,3,4,6: 1.49784 1.49183 1.48673 1.47909   alpha=n/2: 1.47292  fails
+   n= 12  sqrt(n)delta: line 1.52115   R^2,3,4,6: 1.51493 1.50906 1.50350 1.49326   alpha=n/2: 1.46197  fails
+   n= 20  sqrt(n)delta: line 1.53561   R^2,3,4,6: 1.53147 1.52745 1.52356 1.51613   alpha=n/2: 1.46920  fails
+   n= 40  sqrt(n)delta: line 1.54456   R^2,3,4,6: 1.54237 1.54021 1.53808 1.53393   alpha=n/2: 1.47601  fails
+   n= 80  sqrt(n)delta: line 1.54589   R^2,3,4,6: 1.54476 1.54365 1.54254 1.54036   alpha=n/2: 1.47666  fails
+   n=160  sqrt(n)delta: line 1.54401   R^2,3,4,6: 1.54344 1.54287 1.54231 1.54119   alpha=n/2: 1.47450  fails
+p=3  limit for the line: 1.16858;  for theta=1/2: 1.11843
+   n=  1  sqrt(n)delta: line 0.89712   R^2,3,4,6: 0.90652 0.91939 0.93352 0.96254   alpha=n/2: 0.91939  
+   n=  2  sqrt(n)delta: line 1.05868   R^2,3,4,6: 1.06085 1.07041 1.08370 1.11367   alpha=n/2: 1.08370  
+   n=  3  sqrt(n)delta: line 1.10680   R^2,3,4,6: 1.09996 1.09788 1.09973 1.11230   alpha=n/2: 1.10476  fails
+   n=  5  sqrt(n)delta: line 1.14094   R^2,3,4,6: 1.13181 1.12389 1.11708 1.10650   alpha=n/2: 1.10263  fails
+   n=  8  sqrt(n)delta: line 1.15949   R^2,3,4,6: 1.15279 1.14654 1.14071 1.13013   alpha=n/2: 1.11245  fails
+   n= 12  sqrt(n)delta: line 1.16801   R^2,3,4,6: 1.16324 1.15870 1.15437 1.14626   alpha=n/2: 1.11969  fails
+   n= 20  sqrt(n)delta: line 1.17231   R^2,3,4,6: 1.16931 1.16640 1.16357 1.15814   alpha=n/2: 1.12335  fails
+   n= 40  sqrt(n)delta: line 1.17268   R^2,3,4,6: 1.17112 1.16959 1.16808 1.16512   alpha=n/2: 1.12325  fails
+   n= 80  sqrt(n)delta: line 1.17135   R^2,3,4,6: 1.17055 1.16977 1.16899 1.16744   alpha=n/2: 1.12162  fails
+   n=160  sqrt(n)delta: line 1.17017   R^2,3,4,6: 1.16977 1.16937 1.16897 1.16818   alpha=n/2: 1.12025  fails
+p=4  limit for the line: 0.93060;  for theta=1/2: 0.89570
+   n=  1  sqrt(n)delta: line 0.79076   R^2,3,4,6: 0.79280 0.80581 0.82188 0.85124   alpha=n/2: 0.80581  
+   n=  2  sqrt(n)delta: line 0.86962   R^2,3,4,6: 0.85887 0.85251 0.85030 0.85692   alpha=n/2: 0.85030  fails
+   n=  3  sqrt(n)delta: line 0.89566   R^2,3,4,6: 0.88585 0.87754 0.87051 0.85994   alpha=n/2: 0.86466  fails
+   n=  5  sqrt(n)delta: line 0.91462   R^2,3,4,6: 0.90775 0.90149 0.89577 0.88564   alpha=n/2: 0.88113  fails
+   n=  8  sqrt(n)delta: line 0.92322   R^2,3,4,6: 0.91855 0.91415 0.91000 0.90235   alpha=n/2: 0.88921  fails
+   n= 12  sqrt(n)delta: line 0.92690   R^2,3,4,6: 0.92363 0.92048 0.91747 0.91177   alpha=n/2: 0.89261  fails
+   n= 20  sqrt(n)delta: line 0.92906   R^2,3,4,6: 0.92702 0.92502 0.92307 0.91932   alpha=n/2: 0.89454  fails
+   n= 40  sqrt(n)delta: line 0.93012   R^2,3,4,6: 0.92907 0.92802 0.92699 0.92497   alpha=n/2: 0.89542  fails
+   n= 80  sqrt(n)delta: line 0.93044   R^2,3,4,6: 0.92991 0.92937 0.92884 0.92779   alpha=n/2: 0.89564  fails
+   n=160  sqrt(n)delta: line 0.93054   R^2,3,4,6: 0.93027 0.93000 0.92973 0.92920   alpha=n/2: 0.89569  fails
+p=6  limit for the line: 0.78521;  for theta=1/2: 0.76223
+   n=  1  sqrt(n)delta: line 0.68456   R^2,3,4,6: 0.67480 0.67210 0.67657 0.70166   alpha=n/2: 0.67210  fails
+   n=  2  sqrt(n)delta: line 0.73559   R^2,3,4,6: 0.72702 0.71977 0.71355 0.70366   alpha=n/2: 0.71355  fails
+   n=  3  sqrt(n)delta: line 0.75298   R^2,3,4,6: 0.74636 0.74047 0.73517 0.72598   alpha=n/2: 0.73036  fails
+   n=  5  sqrt(n)delta: line 0.76652   R^2,3,4,6: 0.76203 0.75786 0.75396 0.74686   alpha=n/2: 0.74362  fails
+   n=  8  sqrt(n)delta: line 0.77383   R^2,3,4,6: 0.77082 0.76794 0.76519 0.76002   alpha=n/2: 0.75084  fails
+   n= 12  sqrt(n)delta: line 0.77775   R^2,3,4,6: 0.77566 0.77364 0.77167 0.76790   alpha=n/2: 0.75474  fails
+   n= 20  sqrt(n)delta: line 0.78080   R^2,3,4,6: 0.77951 0.77823 0.77699 0.77455   alpha=n/2: 0.75779  fails
+   n= 40  sqrt(n)delta: line 0.78303   R^2,3,4,6: 0.78237 0.78171 0.78106 0.77977   alpha=n/2: 0.76003  fails
+   n= 80  sqrt(n)delta: line 0.78413   R^2,3,4,6: 0.78379 0.78346 0.78312 0.78246   alpha=n/2: 0.76114  fails
+   n=160  sqrt(n)delta: line 0.78467   R^2,3,4,6: 0.78450 0.78433 0.78416 0.78383   alpha=n/2: 0.76168  fails

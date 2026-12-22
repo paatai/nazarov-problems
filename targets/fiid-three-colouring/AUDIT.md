@@ -49,3 +49,9 @@ Added to the sheet N193 as item (3) at 23:27 PT. The asymptotic form (1+o(1))d/l
 - Paper audit 1: ACCEPT WITH FIXES (0 fatal, 2 major, 8 minor); md5 bcc99b05cfe4ab3f26223e0177194637. Paper audit 2: ACCEPT WITH FIXES (0 fatal, 0 major, 7 minor); md5 1f434b44d502b0d11dfa5a18ff48e075. No error in a statement or proof. All fixes are applied (`REVISIONS.md`). `main.tex` md5 04aaae7dd6634bfa250ea3216bee0326, 13 pages.
 - Both audits found two missing credits, in the paper and on the sheet: Bernshteyn's theorem of 2023 for Aut(T_d), and Achlioptas–Molloy 1997 for the greedy algorithm and its range. The sheet N193 was corrected at 00:41 PT.
 - The paper contains Theorem A of the blind reconstruction, the bound for all degrees with the shorter proof, the values for d ≤ 12 and the lower bound. It does not contain χ_IID(T_13) ≤ 6 (sheet only).
+
+## Second reading of Theorems B and C and of two certificates (added 06:23 PT, 22 December 2026)
+- `catalog/recheck/second_readings_small_A.md`, Section 5: Theorem B VALID (own complete check); Theorem C (limits of the greedy method) VALID with one fix: the weights w_t must be 0 for types that cannot occur, a > d−(k−c); the program uses this already. The certificates (16,7) and (20,8) are confirmed by a second program. So χ_IID(T_d) ≤ 7 for d ≤ 16 and χ_IID(T_d) ≤ 8 for d ≤ 20.
+- These statements are now on the sheet N193, in item (3) and in the paragraph on the limits of the methods.
+- The values for d = 7 and d = 10 (4 and 5 colours) are recorded in `targets/fiid-colouring-2/AUDIT.md`. They do not contradict Theorem C, which concerns rules that use all colours alike.
+- Outdated in the final paper `paper/fiid-three-colouring/main.tex` (not changed): Theorem `t:small` (columns d = 7, 8, 9 and d = 10, 11, 12), the sentence after it on the ranges of Shi and Wormald, Corollary `c:free` (n = 5), and open question (2) for d = 7 and d = 10. All these statements are still true, but no longer the best known ones.

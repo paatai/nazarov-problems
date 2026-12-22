@@ -1,0 +1,5 @@
+# Curated by Paata Ivanisvili
+Lemma 2.4, largest quotient left/right: 0.186396
+Lemma 2.1, relative error: 7.81e-48
+Lemma 2.3, largest quotient left/right: 0.999005
+0.182 e^0.02 e^(721/450) = 0.9217084043748728  4e/60 = 0.18121878856393633  log60-1/4 = 3.8443445622221004  64e^4 = 3494.2816021212307  slope Step 2: -0.6871666666666667

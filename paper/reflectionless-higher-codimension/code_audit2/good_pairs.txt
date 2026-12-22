@@ -1,0 +1,9 @@
+pairs (n,d), 2 <= n < d < 400, where (1.6) and the list differ: []
+pairs that are not good, d <= 13: [(6, 12), (5, 13), (6, 13), (7, 13), (8, 13)]
+smallest distance between the two sides of (1.6): 0.0100756 at (3, 399)
+b for n = 2 : 6.28318530717959 closed form 6.28318530717959
+b for n = 3 : 9.86960440108936 closed form 9.86960440108936
+b for n = 6 : 16.5366808961599 closed form 16.5366808961599
+trace formula (3.1), n = 2 d = 4 : largest error 1.9e-15
+trace formula (3.1), n = 3 d = 6 : largest error 2.7e-15
+trace formula (3.1), n = 6 d = 12 : largest error 4.4e-15

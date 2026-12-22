@@ -10,30 +10,29 @@ import numpy as np
 from scipy.special import gamma
 g, w = np.polynomial.legendre.leggauss(64)
 def direct(L, dl, N):                          # d = 2
-    s = 2-dl; s1, s2 = 1.0, .5; M = 2**17; half = 12*s2/L; ph = np.linspace(-half, half, M, endpoint=False); h = ph[1]-ph[0]
+    s = 2-dl; s1, s2 = 1.0, .5; M = 2**15; half = 7*s2/L; ph = np.linspace(-half, half, M, endpoint=False); h = ph[1]-ph[0]
     k = np.fft.fftfreq(M, h)*2*np.pi; ck = np.where(k != 0, np.abs(np.where(k == 0, 1, k))**(dl-1), 0)*2*np.sin(np.pi*dl/2)*gamma(1-dl)        # transform of |phi|^-dl
-    tot = 0; rad, wr = (g[::4]+1)/2, None; gr, wrr = np.polynomial.legendre.leggauss(12); r = (gr+1)/2; wr = wrr/2; na = 16
+    tot = 0; rad, wr = (g[::4]+1)/2, None; gr, wrr = np.polynomial.legendre.leggauss(8); r = (gr+1)/2; wr = wrr/2; na = 12
     gt, wt = np.polynomial.legendre.leggauss(48)
     for ri, wi in zip(r, wr):
         for a in 2*np.pi*(np.arange(na)+.5)/na:
             x1, x2 = ri*np.cos(a), ri*np.sin(a); R = 0; c0 = np.arctan2(-x2, L-x1)
             for tg, tw in zip(gt, wt):
-                t = L-x1+6*s1*tg; y1 = x1+t*np.cos(ph+c0); y2 = x2+t*np.sin(ph+c0)
+                t = max(L-x1+6*s1*tg, 1e-12); y1 = x1+t*np.cos(ph+c0); y2 = x2+t*np.sin(ph+c0)
                 R = R+tw*6*s1*t**(s-1)*np.exp(-((y1-L)**2/s1**2+y2**2/s2**2)/2)*np.cos(N*y2)
             f = np.abs(np.fft.fft(R)*h)**2; tot += wi*ri*2*np.pi/na*np.sum(ck*f)/(M*h)
     x, wx = np.polynomial.legendre.leggauss(400); k1 = 8*x/s1; k2 = N+8*x/s2; q2 = (np.pi*s1*s2)**2*np.exp(-(k1[:, None]**2*s1**2+(k2-N)[None]**2*s2**2))
     c2 = np.pi*2**(2-dl)*gamma((2-dl)/2)/gamma(dl/2); return tot/(2*np.einsum('i,j,ij->', wx, wx, q2*(k1[:, None]**2+k2[None]**2)**(-s/2))*64/(s1*s2)*c2/(2*np.pi)**2)
 print('(1) d=2, s=1.5 (dl=0.5): L, ratio of the forms, ratio/L^0.5')
-for L in (4, 8, 16, 32, 64, 128): q = direct(L, .5, 6*L); print('     %4d  %.4f  %.4f' % (L, q, q/L**.5), flush=True)
+lamb = 2*np.pi/1.5; c3 = 4*gamma(.25)*gamma(1.5)/gamma(1.75)/2      # masses of B(0,1): int |y|^-.5 dy ; int dist(y,line)^-.5 dy
+for L in (8, 16, 32, 64): q = direct(L, .5, 6*L); print('     %4d  %.4f  %.4f   expectation of the inequality with Lambda = r = 1, relative to the square alone: %.3f' % (L, q, q/L**.5, 1-q/c3), flush=True)
 def H(t, d, dl):                               # int_{B(0,1)} |x_perp - t e|^-dl dx, x_perp in R^(d-1); Fourier-free: radial average over shells around t e
     n = d-1
-    if n == 1:
-        tot = 0
-        for a, b in ((-1, min(max(t, -1), 1)), (min(max(t, -1), 1), 1)):
-            if b > a:
-                for p, wp in zip(g, w): 
-                    y = (p+1)/2; v = b-(b-a)*y**4 if b == min(t, 1) and b == t else (a+(b-a)*y**4 if a == t else a+(b-a)*y); jac = (b-a)*(4*y**3 if (b == t or a == t) else 1)
-                    tot += wp/2*jac*2*np.sqrt(max(1-v*v, 0))*abs(v-t)**-dl
+    if n == 1:                                 # substitution v = t +- (interval)*y^5 at the singular point
+        y = (g+1)/2; tot = 0
+        for a, b in ((-1, t), (t, 1)) if t < 1 else ((-1, 1),):
+            v, jac, dist = (t-(t-a)*y**5, (t-a)*5*y**4, (t-a)*y**5) if b == t else ((t+(b-t)*y**5, (b-t)*5*y**4, (b-t)*y**5) if a == t else (1-2*y**5, 10*y**4, t-1+2*y**5))
+            tot += np.sum(w/2*jac*2*np.sqrt(np.maximum(1-v*v, 0))*np.maximum(dist, 1e-300)**-dl)
         return tot
     lo, hi = max(0, t-1), t+1; r = lo+(hi-lo)*((g+1)/2)**2; wr = w/2*(hi-lo)*2*((g+1)/2); th = (g+1)*np.pi/2; wt = w*np.pi/2
     v2 = r[:, None]**2+t*t-2*r[:, None]*t*np.cos(th)[None]; den = 2*np.sqrt(np.maximum(1-v2, 0)); sn = np.sin(th)**(n-2) if n > 2 else np.ones_like(th)

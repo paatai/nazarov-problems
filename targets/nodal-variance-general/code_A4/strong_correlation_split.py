@@ -1,5 +1,5 @@
 # Curated by Paata Ivanisvili
-# Numerical test (evidence only) of constructor_A4.md, Theorem 22 / (9.6): phi(xi) -> phi(0) = nu''(0) as xi -> 0, m=2, nodal level.
+# Numerical test (evidence only) of constructor_A4.md, Theorem 22(b) and (9.11): phi(xi) -> phi(0) = nu''(0) as xi -> 0, m=2, nodal level.
 # F = sqrt(1-p) S + sqrt(p) W, S: spectral measure uniform on the ring 0.7<=|xi|<=1 (small components), W: slow part with spectral density
 # |xi|^{alpha-2} on |xi|<=q (alpha=0.5, K(x) ~ |x|^{-1/2}). Regression of the number N_R of nodal components on int W, int (W^2-1), int (S^2-1).
 # Prediction for the slope on p*int(W^2-1): (1/2) nu''(0), where nu''(0) is measured by shifting the level of the same field (z small).

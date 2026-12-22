@@ -24,7 +24,7 @@ I found no gap. No correction is needed for the validity of a proof. Three corre
 
 Five additions are mine (Section 6: A1–A5, with proofs). They need a second check before they go to the sheet. They close most of the open points of the file:
 - A3: for one Riesz transform ‖A_𝒮‖_{L^p(w)} ≤ CN², without logarithm, for all p (sharp).
-- A5 with A4: for real-analytic families with (J) and a common zero pair ±u of all Ω_j the exact exponents are N² and [w]^{μ_p}, μ_p = 1/(p+1) for p ≥ 2, 1/(2p−1) for p ≤ 2. So for p = 2 there are three values of the lost power of [w]: 1/4, 1/3, 1/2.
+- A4, A5: for real-analytic families with (J) and without (E) the exact exponents are N² and [w]^{μ_p}, μ_p = 1/(p+1) for p ≥ 2, 1/(2p−1) for p ≤ 2. So for p = 2 there are three values of the lost power of [w]: 1/4, 1/3, 1/2.
 - A2: Theorem 4(b), (c) hold without logarithms. A1: the bounds pass to Banach function spaces; for one Riesz transform the quantitative statement of [Nie, Theorem A] is true.
 
 ## 1. Line by line
@@ -82,7 +82,7 @@ subspace of L^p(ℝ^{n−1}), 1 < p < ∞. Right.
 
 **3.4, proof of Theorem 2(b).** ‖A_{𝒮_n}(f_0⊗1)‖ = ‖A_𝒮f_0‖ (the cubes I×Q′ for fixed I tile I×[0,1)^{n−1}). [w]_{A_q} ≤ C[u]_{A_q}. 3q/2−1 = 1/(2λ_q). For p > 2: (3q/2−1)(p−1) = (p+2)/2 with q = p′. The remark that the characteristics tend to infinity is right. Right.
 
-**Section 4.** (a): right. (b): [v]_{A_2} ≤ C/δ; the Fujii–Wilson constants; ⟨w⟩⟨σ⟩ ≥ cδ^{−2} on the large cube; the cross terms use |K_j(z)| ≤ C|z′||z|^{−n−1}, which needs Ω_j(e_n) = Ω_j(−e_n) = 0 and smoothness only: ∫|x′|²(δ+|x′|)^{−n} ≤ C and ∫(δ+|y′|)^{−n} ≤ C/δ in ℝ^{n−1}. Right (also for n = 2). (c): right.
+**Section 4.** (a): right. (b): [v]_{A_2} ≤ C/δ; the Fujii–Wilson constants; ⟨w⟩⟨σ⟩ ≥ cδ^{−2} on the large cube; the cross terms use |K_j(z)| ≤ C|z′||z|^{−n−1}, which needs only Ω_j(e_n) = 0 and smoothness (from Π_+ to Π_− the size of the kernel is enough, so the zero at −e_n is not used): ∫|x′|²(δ+|x′|)^{−n} ≤ C and ∫(δ+|y′|)^{−n} ≤ C/δ in ℝ^{n−1}. Right (also for n = 2). (c): right.
 The example: I checked the multipliers of cos kφ, sin kφ for k = 1, 3 with sign: the ratio is −1/3, so m_1 = c cos φ(1−⅓cos²φ) and (J) holds; (ND) holds; both Ω_j vanish at ±e_2.
 
 **Section 5.** 5.1: 𝔸 < ∞ since w ∈ A_p and the constant (1.1) is fixed; (5.1) is linear in 𝔸; K_0 is chosen last but depends only on n, p; nothing in C(K_0) depends on w. 5.2: Lerner's inequality is applied with X = L^p(w), and Σ_k2^{−k/2}(k+6) < ∞. The bad cubes are removed before the second thinning, so C_1
@@ -126,7 +126,7 @@ A small point: the parenthesis after Theorem 5 ("If (ND) holds and N_p(w) < ∞,
 
 *What follows from the audited file.* The inequality [w]_2 ≤ C‖T‖_{L²_w}, that is [w²]_{A_2} ≤ C‖T‖²_{L²(w²)}, with C independent of w,
 - is true if T is a homogeneous operator whose Ω has no zeros, for instance H (see F2);
-- is false for one Riesz transform if n ≥ 2 (Theorem 4(b); [w²]_{A_2} can be of the order N⁴ up to logarithms, with A2 exactly of this order).
+- is false for one Riesz transform if n ≥ 2 (Theorem 4(b)): [w²]_{A_2} can be as large as ‖T‖⁴_{L²(w²)} up to logarithms, and with A2 exactly as large.
 With Proposition 3.4 as it is stated, the printed argument gives sup_𝒮‖A_𝒮‖ ≤ C‖T‖⁴ in general, and ‖T‖² if Ω has no zeros.
 
 *What is not affected.* All equivalences in Theorem A, and the second quantitative statement there (with condition (vii)).
@@ -142,7 +142,7 @@ For real *kernels* m_j(ξ)−m_j(−ξ) is purely imaginary and the proof is the
 **F2 (credit for (1b), one operator).** (E) implies [w]_{A_p} ≤ CN_p(w)^p for all w ∈ A_p. *Proof.* Take a cube R with ⟨w⟩_R⟨σ⟩_R^{p−1} ≥ ½[w]_{A_p}. If R did not split (Step 1 of Lemma 7), there would be a cube with a product ≥ (3^p/2)[w]_{A_p} > [w]_{A_p}. So R splits, and testing on σ1_{q′} gives c⟨σ⟩_R^pw(R) ≤ N^pσ(R). ∎ With p = 2 this is the
 inequality used in [Nie], so for one operator without zeros of Ω his proof is complete, and with X = L^p(w) it gives (1b). The same holds for a family. The verdict "Theorem 1 new" in Section 7 of the file has to be restricted to (a), (c); for (b): "for one operator contained in [Nie, Theorem A]; new direct proof".
 
-**F3 (wording on Nieraeth).** Replace the passage in Section 7 and the sentence "The proof given there uses …, which fails for one Riesz transform" on the sheet by the formulation in Section 9 below: name the version, say that the qualitative theorem is not affected, and that it is not known whether the quantitative statement holds.
+**F3 (wording on Nieraeth).** Replace the passage in Section 7 and the sentence "The proof given there uses …, which fails for one Riesz transform" on the sheet by the formulation in Section 9 below: name the version, say that the qualitative theorem is not affected, and do not say that the quantitative statement is false: for one Riesz transform it is true (Theorem 5 up to a logarithm; A3 and A1 completely).
 
 Minor: in Section 10 the sentence "It improves it in case (a)" is right (N^{3/2} instead of N²). In the introduction "up to one logarithm" is right as it stands; with A3 the logarithm disappears.
 
@@ -281,24 +281,36 @@ So N² ≈ 24/δ without a logarithm (as A2 says), and [w]/N² doubles when δ i
 
 *Test 3, `one_variable.py`: (2a), n = 2, p = 2, w = |x_2|^{−1+ε}, ε = 0.4, 0.2, …, 0.0125.* ‖R_1‖ε^{1/2} = 0.669, 0.559, 0.505, 0.480, 0.476, 0.462; ‖A_𝒮‖ε ≥ 2.34, …, 2.05; ‖A_𝒮‖/‖R_1‖² ≥ 5.2, …, 9.6; ‖A_𝒮‖/([w]^{1/2}‖R_1‖) ≥ 4.4, …, 6.3. So both quotients stay bounded below, as (2a) says.
 
+*Test 4, `example_chain.py`: the weight of A4 for n = 2, p = 2 and R_1 (without the factor 1/(2π)); ratio 8 instead of 16, δ = 1/(16N²).*
+
+| N | 2 | 4 | 6 | 8 | 12 | 16 | 20 |
+|---|---|---|---|---|---|---|---|
+| ‖R_1‖/N | 28.2 | 21.6 | 19.2 | 17.9 | 17.2 | 17.3 | 17.3 |
+| [w]/N³ ≥ | 1.59 | 0.91 | 0.77 | 0.72 | 0.67 | 0.65 | 0.64 |
+| ‖A_𝒮‖/N² | 0.89 | 0.65 | 0.59 | 0.56 | 0.54 | 0.52 | 0.52 |
+| 10³‖A_𝒮‖/([w]^{1/3}‖R_1‖) | 27 | 31 | 33 | 35 | 36 | 35 | 35 |
+| 10³‖A_𝒮‖/([w]^{1/4}‖R_1‖) | 34 | 43 | 51 | 57 | 64 | 67 | 71 |
+
+So ‖R_1‖ ≈ N, [w] ≈ N³, ‖A_𝒮‖ ≈ N², as A4 says; the quotient with [w]^{1/4} grows.
+
 ## 8. Literature and novelty
 
 *Read:* the sources in Section 3; the sheet N028; the openness file of the A_2 weights (block P103-Q1); the earlier paper and records of N028. *Searched (22 December 2026, about 05:30 PT):* web searches for lower bounds of the norm of one operator by the A_2 characteristic, one Riesz transform on one weight, sparse operators against the Hilbert transform on one weight, converse of
 sparse domination, necessity of A_p; abstracts of the results. *Found, related, not containing the claims:* arXiv:2611.22097 (Cen; weights v(x_1), H and R_1, logarithmic lower bounds), arXiv:2608.22988 (weighted bounds for one operator imply bounds for the sparse form in a weak sense), arXiv:2603.08446 (Conde Alonso, Lorist, Rey),
 Lacey–Sawyer–Uriarte-Tuero and Reguera–Scurry (idea of the example, credited), Fujii 1977/78 (A_∞ constant by all Riesz transforms, credited). Petermichl's, Buckley's and Hytönen's theorems bound N from above by [w]; the claims here go in the other direction.
 
-*Novelty verdict.* New as far as I can tell: Theorem 1 (a), (c); Theorem 2; Corollary 3 (a)–(c); Theorem 4 (b), (c); Theorem 5; Lemma 7; Lemmas 8–10 for general families with (J). Known: Theorem 1 (b) for one operator (F2), Lemma 3, Theorem 4(a), Corollary 3(d) (F1), for all Riesz transforms essentially the linear bound of the A_∞ constant (Fujii).
-*Does it answer what the sheet lists as open?* Yes for "one operator other than H on one weight, for instance one Riesz transform for n ≥ 2" (homogeneous smooth kernels; exponent of [w] settled for all p; power of the norm for R_1 settled up to one logarithm in the file, completely with A3) and for "Theorem t:H for p ≠ 2". The theorem on martingale transforms for p ≠ 2 stays open, as the file says.
+*Novelty verdict* (claims of the file). New as far as I can tell: Theorem 1 (a), (c); Theorem 2; Corollary 3 (a)–(c); Theorem 4 (b), (c); Theorem 5; Lemma 7; Lemmas 8–10 for general families with (J). Known: Theorem 1 (b) for one operator (F2), Lemma 3, Theorem 4(a), Corollary 3(d) (F1), for all Riesz transforms essentially the linear bound of the A_∞ constant (Fujii).
+*Does it answer what the sheet lists as open?* Yes for "one operator other than H on one weight, for instance one Riesz transform for n ≥ 2" (homogeneous smooth kernels; exponent of [w] settled for all p; power of the norm for R_1 settled up to one logarithm in the file, completely with A3) and for "Theorem t:H for p ≠ 2". With A4, A5 the case "(J) without (E)" is settled too for real-analytic kernels. The theorem on martingale transforms for p ≠ 2 stays open, as the file says.
 The result is not trivial: the exponent for one Riesz transform is different from the one for H.
 
 ## 9. Accepted wording for the sheet
 
-The text in Section 10 of the audited file is accepted with the following changes. *Version I* contains only the claims of the file. *Version II* also uses A1–A3; I recommend it, after a second check of A1–A3.
+The text in Section 10 of the audited file is accepted with the following changes. *Version I* contains only the claims of the file. *Version II* also uses A1–A5; I recommend it, after a second check of A1–A5.
 
 **Both versions.**
 1. In the paragraph after the theorem: "… belongs to (b), by the Borsuk–Ulam theorem \cite[Corollary~4]{Jan77}."
-2. "What remains open": delete the first bullet as far as it concerns one operator other than H, and "t:H for p ≠ 2"; keep the theorem on martingale transforms for p ≠ 2. New bullets: the power of [w] for families with (J) and a common zero of the Ω_j (between 1/4 and 3/8 for p = 2); the power of the norm for other operators with zeros of Ω (between 2 and 3 for p = 2);
-in Version I also the logarithm for one Riesz transform.
+2. "What remains open": delete the first bullet as far as it concerns one operator other than H, and "t:H for p ≠ 2"; keep the theorem on martingale transforms for p ≠ 2. New bullets in Version I: the power of [w] for families with (J) and a common zero of the Ω_j (between 1/4 and 3/8 for p = 2); the logarithm for one Riesz transform; the power of the norm for other operators with
+zeros of Ω (between 2 and 3 for p = 2). In Version II only: common zeros and kernels that are not real-analytic, or without the H¹ condition, such as x_1x_2|x|^{−4} in the plane (the power of the norm is between 2 and 3 for p = 2).
 3. Not to be written: that Theorem A of [Nie] is false; that the problem is solved (the status stays partial); that the results hold for all Calderón–Zygmund kernels (the kernels are homogeneous and smooth).
 
 **Version I**, credit paragraph:
@@ -310,25 +322,31 @@ Theorem~\ref{t:dich}(a) improves the power for $X=L^p(w)$. The proof in the arXi
 part is incomplete. The equivalences proved there are not affected. For one Riesz transform and $X=L^p(w)$ Proposition~\ref{p:four}(b) gives the bound up to a logarithm. The other parts of Theorem~\ref{t:dich} and Proposition~\ref{p:four}, except the first sentence of (a), are new as far as we can tell.
 ```
 
-**Version II**, proposition, idea and credit paragraph (Theorem t:dich as in the file):
+**Version II**, proposition, ideas and credit paragraph (Theorem t:dich as in the file, (a) without common zeros):
 
 ```latex
-\begin{proposition}[operators with zeros of $\Omega$]\label{p:four}
-Let $n\ge2$. $($a$)$ Let $T$ have the kernel $\Omega(x/|x|)|x|^{-n}$, $\Omega\in C^\infty(\mathbb S^{n-1})$ with mean zero, and let $\Omega(u_0)\Omega(-u_0)\ne0$ for some $u_0$. Then $[w]_{A_2}\le C\|T\|_{L^2(w)}^4$. If $\Omega(u)=\Omega(-u)=0$ for some $u$, for instance for one Riesz transform, there are $w_i$ with
-$\|T\|_{L^2(w_i)}\to\infty$ and $[w_i]_{A_2}\ge c\|T\|_{L^2(w_i)}^4$. $($b$)$ For one Riesz transform $R$, all $1<p<\infty$, all $w\in A_p$ and all $\Lambda$-Carleson families $\mathcal S$
-\[
-\|\mathcal A_{\mathcal S}\|_{L^p(w)}\le C(n,p,\Lambda)\,\|R\|_{L^p(w)}^2,
-\]
-and the exponent $2$ cannot be lowered.
+\begin{proposition}[common zeros of the kernels]\label{p:four}
+Let $n\ge2$, and let $T_1,\dots,T_M$ and $N_p(w)$ be as in Theorem~\ref{t:dich}, but suppose that all $\Omega_j$ vanish at one unit vector $u$, and that $\Omega_j(u_0)\Omega_k(-u_0)\ne0$ for some $u_0,j,k$. Put $\mu_p=\frac1{p+1}$ for $p\ge2$ and $\mu_p=\frac1{2p-1}$ for $p\le2$.
+
+$($a$)$ $[w]_{A_2}\le C\,N_2(w)^4$, and there are $w_i$ with $N_2(w_i)\to\infty$ and $[w_i]_{A_2}\ge c\,N_2(w_i)^4$.
+
+$($b$)$ For every $p$ there are $w_i\in A_p$ with $[w_i]_{A_p}\to\infty$ and $C_n$-Carleson families $\mathcal S_i$ with $\|\mathcal A_{\mathcal S_i}\|_{L^p(w_i)}\ge c\,N_p(w_i)^2$ and $\|\mathcal A_{\mathcal S_i}\|_{L^p(w_i)}\ge c\,[w_i]_{A_p}^{\mu_p}N_p(w_i)$.
+
+$($c$)$ If the $\Omega_j$ are real-analytic and $1,T_1,\dots,T_M$ characterize $H^1(\R^n)$, then $\|\mathcal A_{\mathcal S}\|_{L^p(w)}\le C\,N_p(w)^2$ and $\|\mathcal A_{\mathcal S}\|_{L^p(w)}\le C\,[w]_{A_p}^{\mu_p}N_p(w)$ for all $w\in A_p$ and all $\Lambda$-Carleson families $\mathcal S$.
+
+$($d$)$ For one Riesz transform $R$, $\|\mathcal A_{\mathcal S}\|_{L^p(w)}\le C(n,p,\Lambda)\,\|R\|_{L^p(w)}^2$ for all $1<p<\infty$, $w\in A_p$ and all $\Lambda$-Carleson families $\mathcal S$, and the exponent $2$ cannot be lowered.
 \end{proposition}
 
-\noindent\emph{Idea for \textup{(b)}.} By duality one has to bound $\sum_P\langle\sigma\mathbf 1_Q\rangle_P\langle g\rangle_P|P|$. If in $P$ the masses of $\sigma\mathbf 1_Q$ and $g$ are separated in the direction $x_1$, Step~1 applies. Otherwise both sit in one thin slab orthogonal to $e_1$. A compactness argument
-shows that then $|R(\sigma\mathbf 1_Q)|\ge c\langle\sigma\mathbf 1_Q\rangle_P$ and $|Rg|\ge c\langle g\rangle_P$ on a common part $F(P)$ of $P$, and the sets $F(P)$ can be chosen disjoint. So the sum over these cubes is at most $C\int|R(\sigma\mathbf 1_Q)|\,|Rg|\,dx\le C\|R\|_{L^p(w)}^2\sigma(Q)^{1/p}\|g\|_{L^{p'}(\sigma)}$.
-Cubes with much larger averages around them are absorbed by a lemma of Lerner \cite{Ler13b}.
+\noindent So for $p=2$ and real-analytic kernels there are three cases: the loss is $[w]_{A_2}^{1/4}$ if $1,T_1,\dots,T_M$ characterize $H^1$ and the $\Omega_j$ have no common zero, $[w]_{A_2}^{1/3}$ if they characterize $H^1$ and have a common zero (for example $n=2$, $\Omega_1=x_1^3$, $\Omega_2=x_1^2x_2$), and $[w]_{A_2}^{1/2}$ if they do not
+characterize $H^1$.
+
+\noindent\emph{Ideas.} For (c) and (d) one has to bound $\sum_P\langle\sigma\mathbf 1_Q\rangle_P\langle g\rangle_P|P|$, by duality. If two parts of $P$ that carry a part of the masses of $\sigma\mathbf 1_Q$ and of $g$ see each other through one of the kernels, Step~1 applies. Otherwise a compactness argument and the identity theorem show that
+$\max_j|T_j(\sigma\mathbf 1_Q)|\ge c\langle\sigma\mathbf 1_Q\rangle_P$ and $\max_j|T_j^tg|\ge c\langle g\rangle_P$ on a common part $F(P)$ of $P$, and the sets $F(P)$ can be chosen disjoint. So the sum over these cubes is at most $C\sum_{j,k}\int|T_j(\sigma\mathbf 1_Q)|\,|T_k^tg|\,dx\le C\,N_p(w)^2\sigma(Q)^{1/p}\|g\|_{L^{p'}(\sigma)}$.
+Cubes with much larger averages around them are absorbed by a lemma of Lerner \cite{Ler13b}. For (b) one adds to a power weight, for which $\sigma$ has a large mass near $0$, large masses of $w$ at the points $16^{-k}u$; the operators do not see them from $0$, because $\Omega_j(u)=0$.
 
 \noindent\emph{Credit.} The $H^1$ condition is due to Janson \cite{Jan77} and Uchiyama \cite{Uch82}; Janson also proved that at least $n$ real multipliers are needed. The bound of the $A_\infty$ constant by all Riesz transforms is essentially due to Fujii \cite{Fu78}.
 Nieraeth \cite[Theorem~A]{Nie} states $\|\mathcal A_{\mathcal S}\|_{X\to X}\le C\|T\|_{X\to X}^2$ for every order-continuous Banach function space $X$ with the Fatou property and every non-degenerate linear $T$. The proof in the arXiv version of 15 September 2025 uses $[w]_{A_2}\le C\|T\|^2_{L^2(w)}$. This is true if $\Omega$ has no zeros,
-so in this case the first bound in (b) of Theorem~\ref{t:dich} for one operator is contained in his theorem. By Proposition~\ref{p:four}(a) it fails for one Riesz transform, $n\ge2$; for that operator his bound follows from Proposition~\ref{p:four}(b) and \cite[Theorem~3.26]{Nie}. In the same way
+so in this case the first bound in (b) of Theorem~\ref{t:dich} for one operator is contained in his theorem. By Proposition~\ref{p:four}(a) it fails for one Riesz transform, $n\ge2$; for that operator his bound follows from Proposition~\ref{p:four}(d) and \cite[Theorem~3.26]{Nie}. In the same way
 Theorem~\ref{t:dich}(a) gives the power $3/2$ for all these spaces $X$, for instance $\|\mathcal A_{\mathcal S}\|_{X\to X}\le C\|H\|_{X\to X}^{3/2}$ for $n=1$. The other parts of Theorem~\ref{t:dich} and Proposition~\ref{p:four}, except the first inequality of (a), are new as far as we can tell.
 ```
 

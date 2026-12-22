@@ -161,6 +161,27 @@ Now writing blind_statements_A.md and constructor_A.md.
 - Next: Section 5 (Proposition 3 and what it says about QLB-type constructions; where the cube sits in UB1), Sections 6–9
   (bearing on the question, literature, weakest steps, sheet text); then a hostile re-reading and MAIN_READY.txt.
 
+### 4.4 Freeze (06:12 PT) and new task: unrestricted estimators, by 10:00 PT
+constructor_A.md and blind_statements_A.md FROZEN (md5 53b75140..., ba3a149f...; list of changes since 06:06 in
+MAIN_READY.txt). Later additions only in constructor_A2.md / blind_statements_A2.md.
+
+Ideas for unrestricted estimators (06:15–06:40 PT):
+1. All-motif words (no pure background, every child signed): then odd vertices need an odd number of signed children,
+   so ternary forced trees (3^b leaves; would give exponent log_2 3). Fails at the boundaries: a finite motif has ends;
+   near an end the two-child terms sigma(xi)(1-chi(xi+D)) come back, with coefficient about 1/W (density of the shift at
+   the end), i.e. polynomially small only. Spacers of zeros between children do not help (the cluster must be blurred over
+   a whole child period, which needs separation ~ period^2). Signed backgrounds (types sigma'_c independent of tau): the
+   boundary terms become sigma(xi) sigma'(xi+D)(1-chi(xi+D)); for D = 1 a single point mass, never zero.
+2. Channel randomness instead of gadgets (as in Theorem 1): fine for statistics of few coordinates, but an unrestricted
+   estimator sees all letters; a surrogate that reveals cuts kills the channel shifts. So gadgets are needed (QLB).
+3. Opposite direction: the method of compositions has a cap. Quantitative one-level fact: for a rigid motif pair and a
+   binomial shift Bin(N,1/2), one- or two-point differences are >= c/N (Prop. 3 + discrete Taylor). In a tree of depth b
+   with identical subtrees at the two forced children, the coefficient of a binary leaf set is >= prod_j (c/N_j)^{2^{b-j}}
+   (independent shifts), so the chi^2 of the surrogate is >= N^{-d-O(b)}: the certified exponent grows by O(b) per step,
+   d_final = O(log log n). Lemma: hiding one copy of a word of length m by a pair of runs needs runs of length >= c m^2 p/q.
+Decision (06:40 PT): deliver an OBSTRUCTION (rigorous one-level theorem, hiding lemma, cap in the independent-shift model),
+in constructor_A2.md.
+
 ### 4.3 First result filed (06:08 PT)
 constructor_A.md complete (Sections 1–9), re-read as a referee (fixes: statement of Theorem 1 needs n >= 64 for
 log_2(4s) <= 2 log n; Remark 2' renamed the query size r to avoid a clash with s). blind_hints_A.md written. MAIN_READY.txt

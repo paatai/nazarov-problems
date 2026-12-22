@@ -1,3 +1,6 @@
-Lemma 4.2/4.3: largest ratio of the two sides: {'b': 0.6258, 'c': 1.0, 'd': 0.3613, 'phi': 0.1564}
+Lemma 4.2/4.3: largest ratio of the two sides: {'b': 0.6258, 'c': 0.4425, 'd': 0.3613, 'phi': 0.1564}
 Lemma 4.4: counting inequality holds for s <= 3000
 Lemma 4.5: largest ratio 0.5
+q=0.1: on a geometric grid of log n in [300, 1e12] all conditions of Section 4.7 and the final inequality hold for log n > 28467161 (last failure: k=33170, conditions s large / L <= K / (P1) / final: (True, True, True, False))
+q=0.5: on a geometric grid of log n in [300, 1e12] all conditions of Section 4.7 and the final inequality hold for log n > 325097 (last failure: k=512, conditions s large / L <= K / (P1) / final: (True, True, True, False))
+q=0.9: on a geometric grid of log n in [300, 1e12] all conditions of Section 4.7 and the final inequality hold for log n > 28467161 (last failure: k=33170, conditions s large / L <= K / (P1) / final: (True, True, True, False))

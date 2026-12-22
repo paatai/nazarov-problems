@@ -69,14 +69,19 @@ for c, Rc, fac in ((3.0, 0.9, 1.05), (6.0, 0.8, 1.02), (12.0, 0.95, 1.3)):
     af = lambda w: w * np.polynomial.polynomial.polyval(vs / w, co) + rng_cos * np.cos(4 * vs / w)      # continuous on [vs, infinity), linear growth, oscillating
     rng_cos = 2.0
 
-    def Tsharp(P):                                # v = P cos(chi), 0 < chi < arccos(vs/P)
-        cm = np.arccos(vs / P)
+    def Tsharp(P):                                # v = P cos(chi); for large P the part vs < v < P/2 is integrated in log v
+        cm = min(np.arccos(vs / P), np.pi / 3)
         chi, w = (xq + 1) * cm / 2, wq * cm / 2
         q = P * np.cos(chi)
+        if vs < P / 2:
+            y, wy = np.log(vs) + (xq + 1) / 2 * np.log(P / 2 / vs), wq / 2 * np.log(P / 2 / vs)
+            q = np.concatenate([q, np.exp(y)])
+            w = np.concatenate([w, wy * np.exp(y) / np.sqrt(P * P - np.exp(2 * y))])
         r = P * P - q * q
         g0, g1, g2 = S0(q, c, Rc), S1(q, c, Rc), S2(q, c, Rc)
         N = g0 - q * g1
-        return (1 + P * P) * np.sum(w * (N + r * g2) / (g0 ** 2 + r * (N ** 2 + g1 ** 2)) ** 1.5 * af(q) * np.cos(4 * chi))
+        x = q / P
+        return (1 + P * P) * np.sum(w * (N + r * g2) / (g0 ** 2 + r * (N ** 2 + g1 ** 2)) ** 1.5 * af(q) * (8 * x ** 4 - 8 * x ** 2 + 1))
 
     # x in (0, B/vs): near B/vs the integrand behaves like a square root, near 0 like x log x (a need not decay): substitute x = (B/vs)(1 - s^2)^4
     s, w = (xq + 1) / 2, wq / 2

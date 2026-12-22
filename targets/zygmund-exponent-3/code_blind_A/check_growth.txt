@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+Claim 1, theta = 0.0625: 3000 thick sets, all conditions hold; min |G'|/|G| = 0.250 (needed 0.25)
+Claim 1, theta = 0.0156: 3000 thick sets, all conditions hold; min |G'|/|G| = 0.250 (needed 0.25)
+Claim 1, theta = 0.0010: 3000 thick sets, all conditions hold; min |G'|/|G| = 0.254 (needed 0.25)
+Claim 2, theta = 0.0625: 300 iterations up to the circle, at most 75 steps; max of theta*(sum of |F|/|H_k|+|F|/|G_k|) = 1.9
+Claim 2, theta = 0.0250: 300 iterations up to the circle, at most 185 steps; max of theta*(sum of |F|/|H_k|+|F|/|G_k|) = 1.9
+Claim 3, eps = 1.00, theta = 0.0625: Cantor-type sets with 4096 components, up to 2 steps; max of (eps/3)*sum |F|/|H_j| = 0.555 <= 1
+Claim 3, eps = 0.50, theta = 0.0625: Cantor-type sets with 4096 components, up to 3 steps; max of (eps/3)*sum |F|/|H_j| = 0.407 <= 1
+Claim 3, eps = 0.25, theta = 0.0312: Cantor-type sets with 4096 components, up to 3 steps; max of (eps/3)*sum |F|/|H_j| = 0.223 <= 1
+Claim 1 for Lambda = {3^k: k < 13} (R = 1), 60 sets G: max of |G|*log(best constant from G to G1) = 0.165; max of |G|*log C(G,Lambda) = 0.607

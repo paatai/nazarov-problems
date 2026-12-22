@@ -1,25 +1,26 @@
 Curated by Paata Ivanisvili
 
-# N010 — blind reconstruction A (level 1: statements only, so far)
+# N010 — blind reconstruction A
 
-22 December 2026, PT. Work began 05:38. Only `blind_statements_A.md` (md5 78b63279ae86365cc5e15ed94c16bc1f) was read. This is the first version (06:20 PT). It contains complete proofs of the easier statements and the exact list of what is missing.
+22 December 2026, PT. Work began 05:38. Until 06:10 only `blind_statements_A.md` (md5 78b63279ae86365cc5e15ed94c16bc1f) was read; the state of this file at that time has the md5 210654573d74e7d92dddf958c1a75df8 (level 1). At 06:10 the file `blind_hints_A.md` (md5 eeb09d35edbdd42de92198ca89cc5bf3; routes without proofs) was opened. The proofs marked "level 2" use its routes; all details are written here.
 
-## 0. Verdicts (first version)
+## 0. Verdicts
 
-| Statement | Verdict | Remark |
-|---|---|---|
-| S1 | **VALID**, complete proof (Section 1) | inner–outer factorization and the scalar Carleson theorem |
-| S2 | not reconstructed yet | reduction to finite families in Section 4 |
-| S3 | not reconstructed yet | |
-| S4 (a) | **VALID**, complete proof (Section 2), with C = 5 | |
-| S4 (b) | follows from S3 with N = 1 and ε/2 (Section 2) | |
-| S5 | follows from S2 with ε/2 (Section 3) | |
-| S6 (a) | **VALID**, complete proof (Section 5) | |
-| S6 (b) | not reconstructed yet | |
-| S6 (c), (d) | follow from (a) and (b) (Section 5) | |
-| S7, c·Int ≤ A ≤ C | **VALID**, complete proof (Section 6) | |
-| S7, C ≤ C log(d+1)·A | not reconstructed yet | |
-| S8, S9, S10 | not reconstructed yet | S8 implies the sharpness in S7 if log log \|Z\| ≤ d^{1−ε} − 2, Section 6 |
+| Statement | Verdict | Level | Remark |
+|---|---|---|---|
+| S1 | **VALID** | 1 | Section 1 |
+| S2 | **VALID** | 2 | Section 4 |
+| S3 | **VALID** | 2 | Section 4.6 |
+| S4 (a) | **VALID** (with C = 5) | 1 | Section 2 |
+| S4 (b) | **VALID** | 2 | from S3; the counting is level 1 (Section 2) |
+| S5 | **VALID** | 2 | from S2; the reduction is level 1 (Section 3) |
+| S6 (a) | **VALID** | 1 | Section 5 |
+| S6 (b) | **VALID** | 2 | Section 5 |
+| S6 (c), (d) | **VALID** | 2 | from (a) and (b); the reduction is level 1 (Section 5) |
+| S7, c·Int ≤ A ≤ C | **VALID** | 1 | Section 6 |
+| S7, C ≤ C log(d+1)·A | **VALID** | 2 | Section 6.2 |
+| S8 | see Section 7 | | |
+| S9, S10 | see Section 8 | | |
 
 ## Conventions
 
@@ -52,17 +53,70 @@ Let M = ⌈e^d(d/2+log 4d)⌉; then the tail is at most 1/(4d), and M+1 ≤ 2de^
 **(b), from S3.** Let k ≤ exp(d^{1−ε}) and r = 1−e^{−d}. Products of contractions satisfy ‖ΠA_i−ΠA_i'‖ ≤ Σ‖A_i−A_i'‖, so it is enough to approximate each factor on |z| ≤ r with error at most 1/(2dk).
 - *Rational inner functions of McMillan degree j ≤ k* are, by the theorem of Potapov, Θ = UΠ_{i≤j}(I−P_i+b_{a_i}P_i) with U unitary, P_i = v_iv_i^* of rank one and b_a(z) = (z−a)/(1−āz), a ∈ 𝔻. We have ‖vv^*−v'v'^*‖ ≤ 2|v−v'|. If 1−|a| ≤ δ, then |b_a(z)+a| = |z|(1−|a|²)/|1−āz| ≤ 2δe^d for |z| ≤ r; so for δ = e^{−d}/(16dk) the factor is within 1/(8dk) of the constant I−P−aP. For |a| ≤ 1−δ the function a ↦ b_a(z) has Lipschitz constant ≤ 3δ^{−2} for |z| ≤ r (the derivatives in a and ā are at most δ^{−1} and 2δ^{−2}). So each factor has a net of at most exp(C(d log(dk)+d)) elements with error ≤ 1/(2dk), U has a net of (Cd)^{2d²} elements, x one of (Cd)^{2d}. The logarithm of the number of products (all j ≤ k) is at most Ck(d log(dk)+d)+Cd²log d ≤ exp(d^{1−ε/2}) for d ≥ d₀(ε).
 - *Products z^{N_1}⋯z^{N_k}x.* z^N = Σ_n z^nE_n with the spectral projections E_n. On |z| ≤ r we have |z^n| ≤ exp(−ne^{−d}) ≤ 1/(16dk) for n > M' = ⌈e^d log(16dk)⌉. So z^N is within 1/(16dk) of VD(z)V^*, V unitary, D(z) = diag(z^{l(1)},…,z^{l(d)}), l(i) ∈ {0,…,M'}∪{∞}, z^∞ = 0. Since ‖VDV^*−V'DV'^*‖ ≤ 2‖V−V'‖ for contractions D, one factor has a net of (Cdk)^{2d²}(M'+2)^d elements with error ≤ 1/(8dk). The logarithm for all k factors and x is at most Ck d²(log(dk)+d) ≤ exp(d^{1−ε/2}) for d ≥ d₀(ε).
-In both cases the family 𝓕, as a set of contraction-valued functions ℂ → ℂ^d, satisfies the hypothesis of S3 with N = 1 and ε/2 in place of ε. The conclusion of S3 for N = 1 is exactly ∫|h|²(dμ F,F) ≤ ‖h‖² for F ∈ 𝓕, h ∈ H², and C(μ) ≥ c_{ε/2}(log d/log 2)². **S4 (b) follows from S3.**
+In both cases the family 𝓕, as a set of contraction-valued functions ℂ → ℂ^d, satisfies the hypothesis of S3 with N = 1 and ε/2 in place of ε. The conclusion of S3 for N = 1 is exactly ∫|h|²(dμ F,F) ≤ ‖h‖² for F ∈ 𝓕, h ∈ H², and C(μ) ≥ c_{ε/2}(log d/log 2)². With S3 (Section 4.6), **S4 (b) is VALID.**
 
 ## 3. S5, from S2
 
-Let ε be as in S5. For i with d_i large, add to P_{H_i}T the constant functions x, x ∈ H_i, |x| ≤ 1. They are covered by (1+2d_i)^{2d_i} balls of radius 1/d_i, so the enlarged set T_i satisfies the hypothesis of S2 with ε/2 if d_i ≥ d₀(ε). S2 gives μ_i on H_i with ∫(dμ_i g,g) ≤ 1 for g ∈ T_i and C(μ_i) ≥ c log²d_i. The constants give ‖μ_i(𝔻)‖ ≤ 1. Choose i_1 < i_2 < ⋯ with c log²d_{i_k} ≥ 4^k and let μ = Σ_k2^{−k}μ_{i_k}, where μ_{i_k} acts on H_{i_k} and is zero on its complement. Since the H_i are orthogonal, ‖μ(E)‖ = sup_k2^{−k}‖μ_{i_k}(E)‖ ≤ 1/2, and (μ(·)x,x) = Σ_k2^{−k}(μ_{i_k}(·)P_{i_k}x,P_{i_k}x) is countably additive. For f ∈ T, ∫(dμ f,f) = Σ_k2^{−k}∫(dμ_{i_k}P_{i_k}f,P_{i_k}f) ≤ 1, and C(μ) ≥ 2^{−k}C(μ_{i_k}) ≥ 2^k for all k. So C(μ) = ∞. **S5 follows from S2.**
+Let ε be as in S5. For i with d_i large, add to P_{H_i}T the constant functions x, x ∈ H_i, |x| ≤ 1. They are covered by (1+2d_i)^{2d_i} balls of radius 1/d_i, so the enlarged set T_i satisfies the hypothesis of S2 with ε/2 if d_i ≥ d₀(ε). S2 gives μ_i on H_i with ∫(dμ_i g,g) ≤ 1 for g ∈ T_i and C(μ_i) ≥ c log²d_i. The constants give ‖μ_i(𝔻)‖ ≤ 1. Choose i_1 < i_2 < ⋯ with c log²d_{i_k} ≥ 4^k and let μ = Σ_k2^{−k}μ_{i_k}, where μ_{i_k} acts on H_{i_k} and is zero on its complement. Since the H_i are orthogonal, ‖μ(E)‖ = sup_k2^{−k}‖μ_{i_k}(E)‖ ≤ 1/2, and (μ(·)x,x) = Σ_k2^{−k}(μ_{i_k}(·)P_{i_k}x,P_{i_k}x) is countably additive. For f ∈ T, ∫(dμ f,f) = Σ_k2^{−k}∫(dμ_{i_k}P_{i_k}f,P_{i_k}f) ≤ 1, and C(μ) ≥ 2^{−k}C(μ_{i_k}) ≥ 2^k for all k. So C(μ) = ∞. With S2 (Section 4), **S5 is VALID.**
 
-## 4. S2: reduction to finite families
+## 4. S2 (level 2) and S3
 
-Let r = 1−e^{−d}, let μ be supported in {|z| ≤ r}, and let T be covered by N balls of radius 1/d in the metric sup_{|z|≤r}|f−g|. In every ball that meets T choose a point of T. For f ∈ T there is a chosen g with |f−g| ≤ 2/d on {|z| ≤ r}. Since (Ah,h) ≤ tr(A)|h|² for A ≥ 0,
-(∫(dμ f,f))^{1/2} ≤ (∫(dμ g,g))^{1/2} + (2/d)(tr μ(𝔻))^{1/2} ≤ (∫(dμ g,g))^{1/2} + 2(Int(μ)/d)^{1/2},
-because tr μ(𝔻) ≤ d‖μ(𝔻)‖ ≤ d·Int(μ) (Q_𝕋 = 𝔻). So it is enough to find, for every set T₀ of at most exp(exp(d^{1−ε})) functions in the unit ball of L²(𝕋;ℂ^d), a measure μ as in S2 with Int(μ) ≤ 1, ∫(dμ g,g) ≤ 1/4 for g ∈ T₀ and C(μ) ≥ c_ε log²d (for d large; for small d a constant works). *Missing: the construction of μ.*
+### 4.1 Reduction to finitely many functions
+Let μ be supported in {|z| ≤ 1−e^{−d}} and let T be covered by N balls of radius 1/d in the metric of S2. In every ball that meets T choose a point of T; let T₀ be the set of these points, |T₀| ≤ N. For f ∈ T there is g ∈ T₀ with |f−g| ≤ 2/d on supp μ. Since (Ah,h) ≤ tr(A)|h|² for A ≥ 0,
+(∫(dμ f,f))^{1/2} ≤ (∫(dμ g,g))^{1/2} + (2/d)(tr μ(𝔻))^{1/2}.  (4.1)
+For small d (d < d₀(ε)) take μ = vv^*δ₀, |v| = 1: then ∫(dμ f,f) = |⟨f(0),v⟩|² ≤ ‖f‖² ≤ 1 for all f in the unit ball of L², and C(μ) = 1 ≥ c_ε log²d if c_ε ≤ log^{−2}d₀. So let d ≥ d₀(ε), with d₀(ε) large enough for all statements "for d large" below.
+
+### 4.2 The construction
+Let n = ⌊d^{ε/8}⌋ and L = ⌈exp(d^{1−ε/2})⌉. For j = 0,1,…,n divide 𝕋 into L^j arcs of length L^{−j} ("level j"), so that every partition refines the previous one; let K_j(J) be the arc of level j that contains an arc J of a finer level. For every arc K of a level j ∈ {1,…,n} let u_K be a random vector in ℂ^d with independent coordinates of law N_ℂ(0,1/d) (density ∝ exp(−d|t|²)), all u_K independent. Let n_j = ⌈L^{j+1/2}⌉ and θ = (8n log L/d)^{1/2} ≤ 4d^{−3ε/16}.
+
+*The good event 𝒢:* (i) ½ ≤ |u_K|² ≤ 2 for all K; (ii) |⟨u_K,u_{K'}⟩| ≤ θ for K ≠ K'. Since d|u_K|² is a sum of d independent exponential variables, (i) fails with probability at most 3L^n·2e^{−0.09d}, and n log L = O(d^{1−3ε/8}) = o(d). Given u_{K'} with |u_{K'}|² ≤ 2, ⟨u_K,u_{K'}⟩ has law N_ℂ(0,|u_{K'}|²/d), so (ii) fails with probability at most 9L^{2n}exp(−dθ²/2) = 9L^{−2n}. So P(𝒢) → 1 as d → ∞. On 𝒢 the Gram matrix of any n of the vectors has norm at most 2+nθ ≤ 3 for d large.
+
+*Atoms.* For an arc J of level l ∈ {2,…,n} with centre ζ_J let z_J = (1−L^{−l})ζ_J (so z_J ∈ Q_J) and R_J : ℂ^d → ℂ,
+R_Jy = Σ_{j<l}(l−j)^{−1} ζ̄_J^{n_j}⟨y,u_{K_j(J)}⟩.
+J is *good* if dist(ζ_J,∂K_j(J)) ≥ L^{−j−1/4} for all j < l. For each j the bad arcs of level l make up a fraction at most 4L^{−1/4}; so the good arcs of level l have total length at least 1−4nL^{−1/4}. Let
+μ = Σ_{l=2}^nΣ_{J good, level l}|J|R_J^*R_Jδ_{z_J}.
+It is a finite sum of rank-one point masses, and 1−|z_J| ≥ L^{−n} ≥ exp(−n(d^{1−ε/2}+1)) ≥ e^{−d} for d large. On 𝒢, |R_J|² ≤ (Σ_j(l−j)^{−1}√2)² ≤ 2H_n² (H_n the harmonic number), so tr μ(𝔻) ≤ 2nH_n² and, by (4.1), it is enough to bound ∫(dμ g,g) for g ∈ T₀.
+
+### 4.3 Lower bound for C(μ) on 𝒢
+Let 𝒥_j be a Jackson kernel of degree at most n_j/2: a trigonometric polynomial, 𝒥_j ≥ 0, ∫𝒥_j = 1, ∫_{|θ|>t}𝒥_j ≤ C(n_jt)^{−3}. Let v_j = 𝒥_j * Σ_{K of level j}1_Ku_K, so |v_j| ≤ √2, and f_j = z^{n_j}v_j, an analytic polynomial with frequencies in [n_j/2, 3n_j/2]; these intervals are disjoint for different j. Let F* = n^{−1/2}Σ_{j=1}^nf_j. Then ‖F*‖² = n^{−1}Σ_j‖v_j‖² ≤ n^{−1}Σ_jL^{−j}Σ_K|u_K|² ≤ 2.
+Let J be good, of level l. For i < l, by Bernstein's inequality for polynomials of degree ≤ 2L^{i+1/2}, |f_i(z_J)−f_i(ζ_J)| ≤ L^{−l}·2L^{i+1/2}·√2 ≤ 3L^{i+1/2−l}; and |v_i(ζ_J)−u_{K_i(J)}| ≤ 2√2·C(n_iL^{−i−1/4})^{−3} ≤ CL^{−3/4}. For i ≥ l, |f_i(z_J)| ≤ (n_i+1)√2·(1−L^{−l})^{n_i/2} ≤ 4L^{n+1}exp(−½L^{1/2}). So
+F*(z_J) = n^{−1/2}(Σ_{i<l}ζ_J^{n_i}u_{K_i(J)} + e_J), |e_J| ≤ C(L^{−1/2}+nL^{−3/4}) → 0.
+Hence R_JF*(z_J) = n^{−1/2}Σ_{j<l}(l−j)^{−1}[|u_{K_j}|² + Σ_{i<l,i≠j}ζ_J^{n_i−n_j}⟨u_{K_i},u_{K_j}⟩ + ζ̄_J^{n_j}⟨e_J,u_{K_j}⟩], and |R_JF*(z_J)| ≥ n^{−1/2}(½H_{l−1} − nH_nθ − 2H_n|e_J|) ≥ ¼n^{−1/2}H_{l−1} for d large, because nH_nθ ≤ Cd^{−ε/16}log d. So
+∫(dμ F*,F*) ≥ (1−4nL^{−1/4})(16n)^{−1}Σ_{l=2}^nH_{l−1}² ≥ c log²n, and C(μ) ≥ (c/2)log²n.
+The point is that F* supplies the phases ζ^{n_j} that R_J removes, so that the full triangular part Σ_{j<l}1/(l−j) of the Hilbert matrix appears.
+
+### 4.4 One bounded function and one box
+Let F be the Poisson integral of a function on 𝕋 with |F| ≤ 1, *fixed, that is, independent of the vectors u_K*, and let I be an arc of level k ∈ {0,…,n}.
+
+**Claim.** On 𝒢, with probability at least 1−exp(−cdL²/n) (over the u_K), S := Σ_{J⊂I, J good, level l≥max(k,2)}|J||R_JF(z_J)|² ≤ C₂|I|, with C₂ absolute.
+
+*Decomposition.* For J ⊂ I of level l write R_JF(z_J) = p_J+q_J+r_J, where p_J contains the terms with j < k (past), q_J those with j ∈ {k,k+1} (present), and r_J those with j ≥ k+2 (future). Then |R_JF(z_J)|² ≤ 3(|p_J|²+|q_J|²+|r_J|²).
+
+*A matrix that dominates all levels.* Since F is a Poisson integral, |⟨F(z),y⟩|² ≤ ∫P_z|⟨F,y⟩|²dm, that is, F(z)F(z)^* ≤ ∫P_zFF^*dm. So for l ≥ k
+G_l := Σ_{J⊂I, level l}|J|F(z_J)F(z_J)^* ≤ ∫W_lFF^*dm, W_l = Σ_{J⊂I, level l}|J|P_{z_J}.
+With h = L^{−l}, P_{z_J}(ζ) ≤ Ch/(h²+|ζ−ζ_J|²). Comparing the sum over J with an integral, W_l(ζ) ≤ C, and W_l(ζ) ≤ C|I|h/dist(ζ,I)² ≤ C|I|²/dist(ζ,I)² if dist(ζ,I) ≥ |I|. So W_l ≤ W := C(1+dist(ζ,I)/|I|)^{−2}, with the same C for all l ≥ k. Hence G_l ≤ G := ∫WFF^*dm for all l ≥ k, and tr G ≤ ∫W|F|²dm ≤ C|I|. The matrix G depends only on F and I.
+
+*Past.* For j < k and J ⊂ I, K_j(J) = K_j(I); let u_j = u_{K_j(I)}. The phase ζ_J^{n_j} differs from ζ_I^{n_j} by at most 4L^{j+1/2−k}. So p_J = ⟨F(z_J),w_l⟩+e'_J with w_l = Σ_{j<k}(l−j)^{−1}ζ_I^{n_j}u_j and |e'_J| ≤ 16L^{−1/2}, and
+Σ_{J level l}|J||⟨F(z_J),w_l⟩|² = w_l^*G_lw_l ≤ |G^{1/2}w_l|² = |Σ_{j<k}(l−j)^{−1}ζ_I^{n_j}G^{1/2}u_j|².
+The matrix [1/(l−j)]_{l≥k, j<k} is a corner of the Hilbert matrix, so its norm on ℓ² (and on ℓ²(ℂ^d)) is at most π. Summing over l,
+Σ_{l≥k}w_l^*G_lw_l ≤ π²Σ_{j<k}|G^{1/2}u_j|² = π²tr(GΣ_{j<k}u_ju_j^*) ≤ π²‖Σ_{j<k}u_ju_j^*‖tr G ≤ C|I| on 𝒢.
+The errors e'_J contribute at most Cn|I|/L. So Σ|J||p_J|² ≤ C|I|: *no probability is used.*
+
+*Present.* For l ≥ k+1 the term with j = k is at most (l−k)^{−2}|⟨F(z_J),u_I⟩|² in square, and Σ_{J level l}|J||⟨F(z_J),u_I⟩|² = u_I^*G_lu_I ≤ |u_I|²tr G ≤ C|I|. For l ≥ k+2 and an arc K' ⊂ I of level k+1, Σ_{J⊂K', level l}|J||⟨F(z_J),u_{K'}⟩|² ≤ |u_{K'}|²Σ_{J⊂K'}|J||F(z_J)|² ≤ 2|K'|. The factors (l−k)^{−2} and (l−k−1)^{−2} are summable over l, so Σ|J||q_J|² ≤ C|I| on 𝒢.
+
+*Future.* X := Σ|J||r_J|² is a nonnegative quadratic form in the independent Gaussian vectors u_K, K ⊂ I of levels ≥ k+2; write u_K = d^{−1/2}g_K. For arbitrary vectors w_K,
+Σ_J|J||Σ_{j≥k+2}(l−j)^{−1}ζ̄_J^{n_j}⟨F(z_J),w_{K_j(J)}⟩|² ≤ (π²/6)Σ_{K level ≥k+2}|w_K|²Σ_{J⊂K}|J||F(z_J)|² ≤ (π²/6)nL^{−2}|I|Σ|w_K|²,
+because Σ_{J⊂K}|J| ≤ n|K| and |K| ≤ L^{−2}|I|. So X = d^{−1}⟨Bg,g⟩ with B ≥ 0, ‖B‖ ≤ 2nL^{−2}|I|, and EX = d^{−1}tr B = d^{−1}Σ_J|J|Σ_{j≥k+2}(l−j)^{−2}|F(z_J)|² ≤ 2n|I|/d ≤ |I| for d large. If λ_i are the eigenvalues of B and γ_i are independent with law N_ℂ(0,1), then E exp(t|γ|²) = (1−t)^{−1} ≤ exp(1.4t) for 0 ≤ t ≤ ½. So for λ = 2‖B‖, P(⟨Bg,g⟩ ≥ 2tr B+s) ≤ exp(1.4tr B/λ−(2tr B+s)/λ) ≤ e^{−s/λ}, and
+P(X ≥ 2EX+|I|) ≤ exp(−d|I|/(2‖B‖)) ≤ exp(−dL²/(4n)).  (4.2)
+*This is the only place where the independence of F and the vectors is used, and the factor L² comes from the fact that I contains L² arcs of level k+2.* The claim follows. ∎
+
+### 4.5 End of the proof of S2
+Let f ∈ T₀ (chosen before the vectors u_K). Write f = f_++f_−, f_+ ∈ H²(ℂ^d), f_− = conj(g), g ∈ H²(ℂ^d), ‖f_+‖²+‖g‖² = ‖f‖² ≤ 1. As in Section 1, f_+ = hF with h outer, |h| = |f_+| on 𝕋, and |F| ≤ 1 on 𝔻; g = h'G in the same way. The functions F and Ḡ are Poisson integrals of bounded functions, and (dμ f_−,f_−) = |h'|²(dμ Ḡ,Ḡ). So
+∫(dμ f,f) ≤ 2∫|h|²(dμ F,F)+2∫|h'|²(dμ Ḡ,Ḡ).
+By the scalar Carleson theorem it is enough to bound the Carleson constants of (dμ F,F) and (dμ Ḡ,Ḡ). Let I be any arc, |I| ≥ L^{−n} (otherwise Q_I contains no atom), and choose k with L^{−k} ≤ |I| < L^{−k+1} (k = 0 if |I| = 1). If z_J ∈ Q_I, J of level l, then L^{−l} ≤ |I| gives l ≥ k, and z_J ∈ Q_K for the arc K ⊃ J of level k. The arcs of level k that meet I have total length ≤ 3|I|. So it suffices to have the estimate of 4.4 for all arcs I of the levels 0,…,n and for the at most 2N functions F, Ḡ. By (4.2) this fails, on 𝒢, with probability at most 2N·3L^n·exp(−dL²/(4n)). Since log N ≤ exp(d^{1−ε}), n log L ≤ d, and dL²/(4n) ≥ L² ≥ exp(2d^{1−ε/2}), this tends to 0. Hence for d ≥ d₀(ε) there is a realization on 𝒢 with ∫(dμ f,f) ≤ C₁ for all f ∈ T₀, C₁ absolute, and with C(μ) ≥ c log²n. By (4.1), ∫(dμ f,f)^{1/2} ≤ C₁^{1/2}+(2/d)(2nH_n²)^{1/2} ≤ (2C₁)^{1/2} for f ∈ T, d large. So μ/(2C₁) has the properties of S2, with C(μ/(2C₁)) ≥ c log²n ≥ c_ε log²d because log n ≥ (ε/16)log d. **S2 is VALID.** (c_ε is of order ε² here.)
+
+### 4.6 S3
+Let 𝒯₀ ⊂ 𝒯 be the set of chosen points as in 4.1 (|𝒯₀| ≤ N₀ := exp(exp(d^{1−ε}))), and let 𝒩 be a ¼-net of the unit sphere of ℂ^N, |𝒩| ≤ 9^{2N} ≤ 9^{2d}. For Θ ∈ 𝒯₀ and y ∈ 𝒩, F = Θy is analytic with |F| ≤ 1. So the estimate of 4.4 holds for all these functions and all arcs of the levels 0,…,n with probability → 1 on 𝒢 (the union bound has at most N₀9^{2d}3L^n terms). For B ≥ 0 on ℂ^N we have ‖B‖ ≤ 2max_{y∈𝒩}(By,y): if (By₀,y₀) = ‖B‖ and |y−y₀| ≤ ¼, then (By,y)^{1/2} ≥ ‖B‖^{1/2}−‖B‖^{1/2}/4. Hence, as in 4.5, Int(Θ^*μΘ) ≤ C₃ for Θ ∈ 𝒯₀, and by the theorem that may be used, C(Θ^*μΘ) ≤ C·C₃log²(N+1). For Θ ∈ 𝒯 let Θ₀ ∈ 𝒯₀ with ‖Δ(z)‖ ≤ 2/d on supp μ, Δ = Θ−Θ₀. Then ∫(dμ Δg,Δg) ≤ (4/d²)∫|g|²d(tr μ) ≤ (4/d²)C·sup_I tr μ(Q_I)/|I|·‖g‖², and tr μ(Q_I) ≤ 2H_n²·3(n+1)|I|. So C(Θ^*μΘ)^{1/2} ≤ (CC₃)^{1/2}log(N+1)+o(1) for all Θ ∈ 𝒯. Therefore μ' = μ/(C₄log²(N+1)) satisfies ∫(dμ' Θg,Θg) ≤ ‖g‖² for all Θ ∈ 𝒯, g ∈ H²(ℂ^N), and C(μ') ≥ c log²n/(C₄log²(N+1)) ≥ c_ε(log d/log(N+1))². For small d use a point mass at 0 as in 4.1 (|Θ(0)g(0)| ≤ ‖g‖). **S3 is VALID.**
 
 ## 5. S6
 
@@ -70,10 +124,21 @@ because tr μ(𝔻) ≤ d‖μ(𝔻)‖ ≤ d·Int(μ) (Q_𝕋 = 𝔻). So it is
 ∫(dμ^∨ f,f) = ∫(dμ(w) f(w̄), f(w̄)) = ∫(dμ̄ f^♮, f^♮),
 and the suprema over the unit ball agree. **S6 (a) is VALID.**
 
-**(c), from (a) and (b).** Let μ₀ be the measure of (b): C(μ̄₀) ≤ C₀ and C(μ₀) ≥ c₀log²d. If S(μ̄) = S(μ), then c₀log²d ≤ C(μ₀) ≤ L·S(μ₀) = L·S(μ̄₀) ≤ L·C(μ̄₀) ≤ LC₀. If S(μ^∨) = S(μ), then S(μ₀) = S(μ₀^∨) ≤ C(μ₀^∨) = C(μ̄₀) ≤ C₀ by (a), with the same conclusion.
+**(b) (level 2).** Let d ≥ 2, q = 16, n_j = q^j (1 ≤ j ≤ d), and for 2 ≤ l ≤ d let ρ_l = 1−q^{−(l−1/2)}. Let
+μ = Σ_{l=2}^dσ_l, σ_l on the circle |z| = ρ_l, dσ_l(ρ_lζ) = R_l(ζ)^*R_l(ζ)dm(ζ), R_l(ζ)y = Σ_{j<l}(l−j)^{−1}ζ̄^{n_j}y_j (y ∈ ℂ^d).
+Then μ(𝔻) is diagonal with the entries Σ_{l>j}(l−j)^{−2} ≤ π²/6, because ∫ζ^{n_i−n_j}dm = 0 for i ≠ j.
+*Lower bound for C(μ).* Let f = d^{−1/2}Σ_jz^{n_j}e_j, ‖f‖ = 1. Then R_l(ζ)f(ρ_lζ) = d^{−1/2}Σ_{j<l}(l−j)^{−1}ρ_l^{n_j}, and ρ_l^{n_j} ≥ 1−n_j(1−ρ_l) ≥ 1−q^{−1/2} ≥ ¾ for j < l. So ∫(dμ f,f) ≥ (9/16)d^{−1}Σ_{l=2}^dH_{l−1}² ≥ c log²d.
+*Upper bound for C(μ̄).* μ̄ = Σσ̄_l with R̄_l(ζ)y = Σ_{j<l}(l−j)^{−1}ζ^{n_j}y_j. Let f = (f_j) ∈ H²(ℂ^d), f_j = Σ_ma_{j,m}z^m. The coefficient of ζ^s in R̄_l(ζ)f(ρ_lζ) is Σ_{j<l, n_j≤s}(l−j)^{−1}ρ_l^{s−n_j}b_j, where b_j = b_j^{(s)} = a_{j,s−n_j}. So
+∫(dμ̄ f,f) = Σ_sΣ_l|Σ_{j<l, n_j≤s}(l−j)^{−1}ρ_l^{s−n_j}b_j^{(s)}|².
+Fix s, and let k be the largest index with n_k ≤ s (if s < q, all terms are zero).
+- If l ≤ k, then j ≤ k−1, so s−n_j ≥ n_k−n_{k−1} ≥ n_k/2 and ρ_l^{s−n_j} ≤ exp(−½q^{k−l+1/2}). These l contribute at most Σ_{l≤k}2exp(−q^{k−l+1/2})|b|² ≤ C|b|², |b|² = Σ_j|b_j|².
+- If l > k, then all j ≤ k are allowed, and ρ_l^{s−n_j} = ρ_l^s·ρ_l^{−n_j}, where ρ_l^s ≤ 1 does not depend on j. Since n_j(1−ρ_l) ≤ q^{j−l+1/2} ≤ q^{−1/2}, |ρ_l^{−n_j}−1| ≤ 4q^{j−l+1/2}. The matrix [1/(l−j)]_{l>k≥j} is a corner of the Hilbert matrix, with norm ≤ π; the matrix [(l−j)^{−1}4q^{−(l−j)+1/2}]_{l>j} has row and column sums ≤ 8q^{−1/2}, so its norm is ≤ 2. So these l contribute at most C|b|².
+Summing over s, ∫(dμ̄ f,f) ≤ CΣ_sΣ_j|a_{j,s−n_j}|² ≤ C‖f‖². So C(μ̄) ≤ C. For conjugate phases only corners of the Hilbert matrix occur, for the phases of μ its full triangular part. **S6 (b) is VALID.**
 
-**(d), from (a) and (b).** Let d_k = 2^{2^k}, let μ_k be the measure of (b) for d_k, and let μ = ⊕_kμ_k on ⊕_kℂ^{d_k}; μ̄ is formed with the union of the bases. Then ‖μ(E)‖ ≤ sup_k‖μ_k(𝔻)‖ ≤ sup_kInt(μ̄_k) ≤ C·sup_kC(μ̄_k) ≤ CC₀ (Int(μ̄) = Int(μ)), and μ is weakly countably additive. For f = ⊕f_k, ∫(dμ̄ f,f) = Σ_k∫(dμ̄_kf_k,f_k) ≤ C₀‖f‖², so C(μ̄) ≤ C₀. And C(μ) ≥ C(μ_k) ≥ c₀log²d_k → ∞. C(μ^∨) = C(μ̄) by (a).
-*Missing: (b).*
+**(c).** Let μ₀ be the measure of (b): C(μ̄₀) ≤ C₀ and C(μ₀) ≥ c₀log²d. If S(μ̄) = S(μ), then c₀log²d ≤ C(μ₀) ≤ L·S(μ₀) = L·S(μ̄₀) ≤ L·C(μ̄₀) ≤ LC₀. If S(μ^∨) = S(μ), then S(μ₀) = S(μ₀^∨) ≤ C(μ₀^∨) = C(μ̄₀) ≤ C₀ by (a), with the same conclusion.
+
+**(d).** Let d_k = 2^{2^k}, let μ_k be the measure of (b) for d_k, and let μ = ⊕_kμ_k on ⊕_kℂ^{d_k}; μ̄ is formed with the union of the bases. Then ‖μ(E)‖ ≤ sup_k‖μ_k(𝔻)‖ ≤ sup_kInt(μ̄_k) ≤ C·sup_kC(μ̄_k) ≤ CC₀ (Int(μ̄) = Int(μ)), and μ is weakly countably additive. For f = ⊕f_k, ∫(dμ̄ f,f) = Σ_k∫(dμ̄_kf_k,f_k) ≤ C₀‖f‖², so C(μ̄) ≤ C₀. And C(μ) ≥ C(μ_k) ≥ c₀log²d_k → ∞. C(μ^∨) = C(μ̄) by (a).
+**S6 (c) and (d) are VALID.**
 
 ## 6. S7
 

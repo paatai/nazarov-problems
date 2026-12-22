@@ -1,17 +1,11 @@
-/agent/repos/nazarov-problems/targets/riesz-forms-higher-degree/code_audit_A/aud3_missing_condition.py:22: RuntimeWarning: invalid value encountered in scalar power
-  R = R+tw*6*s1*t**(s-1)*np.exp(-((y1-L)**2/s1**2+y2**2/s2**2)/2)*np.cos(N*y2)
 (1) d=2, s=1.5 (dl=0.5): L, ratio of the forms, ratio/L^0.5
-        4  nan  nan
-        8  27.2170  9.6227
-       16  38.5420  9.6355
-       32  54.5248  9.6387
-       64  77.1161  9.6395
-      128  109.0609  9.6397
-/agent/repos/nazarov-problems/targets/riesz-forms-higher-degree/code_audit_A/aud3_missing_condition.py:36: RuntimeWarning: divide by zero encountered in scalar power
-  tot += wp/2*jac*2*np.sqrt(max(1-v*v, 0))*abs(v-t)**-dl
+        8  27.2146  9.6218   expectation of the inequality with Lambda = r = 1, relative to the square alone: -2.892
+       16  38.5387  9.6347   expectation of the inequality with Lambda = r = 1, relative to the square alone: -4.512
+       32  54.5200  9.6379   expectation of the inequality with Lambda = r = 1, relative to the square alone: -6.797
+       64  77.1093  9.6387   expectation of the inequality with Lambda = r = 1, relative to the square alone: -10.028
 (2) m(L)/m(0) for L = 1, 4, 16, 64, 256, 1024
-     d=2 d-s=0.5:  1.414  2.993  6.001  -inf  24.005  48.011   local exponent 0.50 (1-dl = 0.5)
-     d=2 d-s=0.2:  1.741  5.449  16.543  -inf  152.027  460.870   local exponent 0.80 (1-dl = 0.8)
+     d=2 d-s=0.5:  1.414  2.993  6.001  12.003  24.005  48.011   local exponent 0.50 (1-dl = 0.5)
+     d=2 d-s=0.2:  1.741  5.449  16.543  50.151  152.026  460.866   local exponent 0.80 (1-dl = 0.8)
      d=3 d-s=0.5:  1.294  2.506  5.002  10.002  20.010  40.015   local exponent 0.50 (1-dl = 0.5)
      d=3 d-s=0.9:  1.052  1.206  1.386  1.592  1.828  2.100   local exponent 0.10 (1-dl = 0.1)
      d=3 d-s=1.3:  0.864  0.561  0.370  0.244  0.161  0.106   local exponent -0.30 (1-dl = -0.3)

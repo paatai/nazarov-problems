@@ -1,0 +1,21 @@
+(1.5) quartic                                                  ok
+(2.1) second identity                                          ok
+q_theta expanded                                               ok
+(2.3) for u_k=c, k>=4 (all theta)                              ok
+bracket of the cone estimate                                   ok
+Theta quadratic in b                                           ok
+minimum over b                                                 ok
+D, a,b<=2                                                      ok
+D, a,b>2                                                       ok
+D, b<=2<a                                                      ok
+D, a<=2<b                                                      ok
+(6.8) expansion                                                ok
+II in regime A                                                 ok
+W on the diagonal                                              ok
+W'/v^2=U                                                       ok
+v^4U'                                                          ok
+W(2)= -1/2  U(2)= -1/2
+scaling of the lambda-model                                    ok
+exponents: T/w 23/25  l^2/T 49/50  T/Lambda 49/50  Lambda*l*T/B^3 737/1000  Lambda*h1 47/50  Lambda*l^2/B^3 717/1000  Lambda*kappa 51/50
+sites: (99/1.2)^2-5 = 6801.25 ; 2048^25=2^ 275 ; bounds k=0,1,2: [2.1213, 2.7071, 3.5355] [3.683, 3.939, 4.175]
+ALL IDENTITIES OK

@@ -371,3 +371,12 @@ whether $\chi_{\mathrm{IID}}(T_5)$ is $3$ or $4$, which of the two values is rig
 \bibitem{HW} C.~Hoppen and N.~Wormald, \emph{Local algorithms, regular graphs of large girth, and random regular graphs}, Combinatorica \textbf{38} (2018), no.~3, 619--664; arXiv:1308.0266.
 \bibitem{KPW} G.~Kemkes, X.~P\'erez-Gim\'enez and N.~Wormald, \emph{On the chromatic number of random $d$-regular graphs}, Adv. Math. \textbf{223} (2010), no.~1, 300--328; arXiv:0812.2937.
 ```
+
+---
+
+## Errata after the audit (22 December 2026)
+
+The text above is frozen (md5 d5fbecb97a1cf4ae9f67ac4c3200f703). No statement and no proof changes.
+
+* **F1** (Section 7, after the table). The largest spectral radius of $M(x(t),t)$ for $(d,q)=(10,4)$ is about $0.976$ (at $t\approx0.0139$), not $0.973$. This is a floating point value that the proof does not use. Both checks found it independently. For $(7,3)$ the value is about $0.944$ (at $t\approx0.0140$), in agreement with the text.
+* **F2** (Section 11, "Random regular graphs", last sentence, and Section 10, "Finite graphs"). The sentence "So for random $7$-regular graphs the value is open in the literature that we know" is replaced by: "So for random $7$-regular graphs we know no explicit statement that decides between $4$ and $5$. By a preprint of Z. Chen, C. Wang and X. Zhang (arXiv:2610.40510v2, 3 November 2026, Theorem 4.3) the value is $4$ if $7<d_{\mathrm{RSB}}(4)$, for a threshold $d_{\mathrm{RSB}}(q)$ that is defined there by a variational problem; its value for four colours is not computed there. A. Galanis, D. Štefankovič and X. Zhang (arXiv:2612.35408v1, 21 December 2026, Theorem 1.6) sample uniform proper colourings of random $d$-regular graphs if the colouring broadcast on $T_d$ is strictly non-reconstructible; their explicit condition (Corollary 1.7) does not cover four colours and $d=7$. Both preprints concern finite graphs and do not give FIID colourings of $T_d$." (Both preprints disclose automated assistance.)

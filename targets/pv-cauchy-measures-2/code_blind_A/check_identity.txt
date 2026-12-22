@@ -1,0 +1,5 @@
+largest relative error of (1.1), of its special cases and of (2.1): 8.11e-16
+largest quotient S_0/(56||Kf||^2+3D): 0.089 (Lemma 1: at most 1)
+smallest F/max|F| for smallest side <= M/(8d): 0.00e+00 (Lemma 2(a): nonnegative up to rounding)
+triples with S<0: 259; largest quotient S^-/bound in Case II: 0.295, in Case I: 0.0e+00 (should be 0)
+largest quotient abc|F|/(sum of the bounds in the proof of Lemma 2): 1.51

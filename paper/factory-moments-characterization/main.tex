@@ -240,7 +240,7 @@ Theorem~\ref{thm:main} is a necessary and sufficient condition on $f$, for every
 The choice of the rankings matters only within an iterated logarithm in the size of the windows, by Corollary~\ref{cor:explicit}. In the uniform case it can be removed in a formal way, by a compactness argument (Proposition~\ref{prop:compact}). We do not have a formula for the best rankings.
 
 \subsection{What was known, and credit}\label{sec:known}
-\emph{Moments.} Nacu and Peres \cite[Propositions~22 and~23]{NP} proved necessary conditions for finite moments with uniformly decreasing tails and for $\sup_p\E_pN<\infty$. A theorem of Abraham, published by Berk \cite[Proposition~1]{Be}, says that $f$ is differentiable at $p$ if $\E_pN<\infty$. The paper \cite{FM} proves that the condition $\sum_kk^{2\alpha-1}E_k(f)<\infty$ is sufficient for \Ucond{} and not necessary, that a condition of the form \eqref{eq:weighted} is sufficient for \Ucond{} if $\kappa<2\alpha$, and Corollary~\ref{cor:atoms} for sums of bumps of small total height \cite[Theorems~A, B, 7.6 and Proposition~7.9]{FM}. For algorithms whose number of tosses is drawn in advance the condition $\sum_kk^{2\alpha-1}E_k(f)<\infty$ is necessary and sufficient \cite{An} (manuscript, not refereed). Taylor \cite{Ta} (unrefereed preprint) characterized uniform power tails: $\sup_p\Pb_p(N>n)=O(n^{-s})$ is possible if and only if $E_k(f)=O(k^{-2s})$. Mendo \cite{Me} studied $\E_pN$ for functions that are given by power series with nonnegative coefficients, and found factories that are asymptotically optimal as $p\to0$. There are many constructions of efficient factories for special classes of functions, for instance \cite{MLNW} for rational functions; they contain no criterion for general $f$. The online notes \cite{Oc} list the question as open.
+\emph{Moments.} Nacu and Peres \cite[Propositions~22 and~23]{NP} proved necessary conditions for finite moments with uniformly decreasing tails and for $\sup_p\E_pN<\infty$. A theorem of Abraham, published by Berk \cite[Proposition~1]{Be}, says that $f$ is differentiable at $p\in(0,1)$ if $\E_pN<\infty$. The paper \cite{FM} proves that the condition $\sum_kk^{2\alpha-1}E_k(f)<\infty$ is sufficient for \Ucond{} and not necessary, that a condition of the form \eqref{eq:weighted} is sufficient for \Ucond{} if $\kappa<2\alpha$, and Corollary~\ref{cor:atoms} for sums of bumps of small total height \cite[Theorems~A, B, 7.6 and Proposition~7.9]{FM}. For algorithms whose number of tosses is drawn in advance the condition $\sum_kk^{2\alpha-1}E_k(f)<\infty$ is necessary and sufficient \cite{An} (manuscript, not refereed). Taylor \cite{Ta} (unrefereed preprint) characterized uniform power tails: $\sup_p\Pb_p(N>n)=O(n^{-s})$ is possible if and only if $E_k(f)=O(k^{-2s})$. Mendo \cite{Me} studied $\E_pN$ for functions that are given by power series with nonnegative coefficients, and found factories that are asymptotically optimal as $p\to0$. There are many constructions of efficient factories for special classes of functions, for instance \cite{MLNW} for rational functions; they contain no criterion for general $f$. The online notes \cite{Oc} list the question as open.
 
 \emph{The preprint of Long.} C.~D.~Long \cite{Lon} (unrefereed preprint) proved the following. The attainable budgets for the moments are described by linear inequalities between the values of $f$ at finitely many points and the values of optimal stopping problems \cite[Theorem~1.1]{Lon}; this is a dual form of the definition, in the spirit of Le Cam \cite{LC}. The local sums $\sum_nn^\alpha b_n(f;p)$ are finite if $\E_pN^\alpha<\infty$ \cite[Theorem~2.1]{Lon}, uniformly in the interior under \Ucond{} \cite[Proposition~2.4]{Lon}. For $\alpha\ge1$ they need not be bounded at the end points \cite[Theorem~2.2]{Lon}. The boundedness of the local sums does not imply \Ucond{} \cite[Theorem~2.5]{Lon}, and not even \Pcond{} \cite[Proposition~2.7]{Lon}. So the case $\phi=1$ of Theorem~\ref{thm:tree} is due to Long in substance. We give a short proof by means of Theorem~\ref{thm:forms}, with disjoint bumps and with the optimal order of the factor. For \Ucond{} this order is contained in \cite[Remark~7.10]{FM}. The tree of Section~\ref{sec:tree} is a variant of his tree, and a step in the proof of Lemma~\ref{lem:compare} is a variant of his absorption argument.
 
@@ -271,7 +271,7 @@ Indeed, let $a=\vt(p)$ and $b=\vt(y)$. Then $|p-y|=|\sin^2a-\sin^2b|=\sin\sigma\
 \item[(b)] If $|y-p|\le A\Delta_n(p)$ with $A\ge1$, then $\sigma\le3An^{-1/2}$.
 \item[(c)] $|v(y)-v(p)|\le|y-p|$. If $\sigma\le\frac18\sqrt{v(p)}$, then $|y-p|\le0.27\,v(p)$ and $0.73\,v(p)\le v(y)\le1.27\,v(p)$. Moreover $|\sqrt{v(y)}-\sqrt{v(p)}|\le\sigma$, because $\sqrt{v(p)}=\frac12\sin2\vt(p)$.
 \item[(d)] $\Delta_{n'}(p)\le(n/n')^{1/2}\Delta_n(p)$ for $n\le n'$.
-\item[(e)] If $e\in\{0,1\}$ and $e\in I_n(p)$, then $nv(p)\le1$. For let $e=0$ and $nv(p)>1$. Then $\Delta_n(p)=\sqrt{v(p)/n}\ge p$, so $np\le1-p$ and $nv(p)\le np\le1$, a contradiction.
+\item[(e)] If $e\in\{0,1\}$ and $e\in I_n(p)$, then $nv(p)\le1$. Indeed, let $e=0$ and suppose that $nv(p)>1$. Then $p\le\Delta_n(p)=\sqrt{v(p)/n}$, so $np\le1-p$ and $nv(p)\le np\le1$, a contradiction.
 \end{itemize}
 For $0<y<1$,
 \begin{equation}\label{eq:entropy}
@@ -284,7 +284,7 @@ The first inequality follows from Jensen's inequality, $D(p\|y)\ge-2\log(\sqrt{p
 
 \subsection{Likelihood ratios}
 \begin{lemma}\label{lem:lr}
-\textup{(a)} Let $y,p\in(0,1)$, $\Lambda_n=\dd\Pb_p/\dd\Pb_y$ on $\cF_n$, $\ell=\logit p-\logit y$ and $t\ge0$. For $\cE\in\cF_n$ we have $\E_p[\one_\cE\Lambda_n^t]=e^{nK(t)}\,\Pb_{p_t}(\cE)$, where $K(t)=\log\E_p\Lambda_1^t$ and $\logit p_t=\logit p+t\ell$. For $t=\min\{1,1/|\ell|\}$ \textup{(}$t=1$ if $\ell=0$\textup{)} we have $K(t)\le9t\,D(p\|y)$ and $D(p\|y)\ge\frac{t\ell^2v(p)}{2e}$.
+\textup{(a)} Let $y,p\in(0,1)$, $\Lambda_n=\mathrm d\Pb_p/\mathrm d\Pb_y$ on $\cF_n$, $\ell=\logit p-\logit y$ and $t\ge0$. For $\cE\in\cF_n$ we have $\E_p[\one_\cE\Lambda_n^t]=e^{nK(t)}\,\Pb_{p_t}(\cE)$, where $K(t)=\log\E_p\Lambda_1^t$ and $\logit p_t=\logit p+t\ell$. For $t=\min\{1,1/|\ell|\}$ \textup{(}$t=1$ if $\ell=0$\textup{)} we have $K(t)\le9t\,D(p\|y)$ and $D(p\|y)\ge\frac{t\ell^2v(p)}{2e}$.
 
 \textup{(b)} Let $p\in(0,1)$, $x=p+h\in[0,1]$, $|h|\le v(p)$ and $\cE\in\cF_n$. Then $\Pb_x(\cE)\le e^{nh^2/(2v(p))}\bigl(\Pb_p(\cE)\,\Pb_z(\cE)\bigr)^{1/2}$ for some $z\in[0,1]$ with $|z-p|\le3|h|$.
 \end{lemma}
@@ -292,7 +292,7 @@ The first inequality follows from Jensen's inequality, $D(p\|y)\ge-2\log(\sqrt{p
 \begin{proof}
 (a) The first statement is the exponential change of measure for Bernoulli laws. Let $x_r$ be the point with $\logit x_r=\logit y+r\ell$, so $x_0=y$, $x_1=p$ and $p_t=x_{1+t}$. Let $B(\theta)=\log(1+e^\theta)$; then $B''(\logit x)=v(x)$. Since $D(p\|y)$ is the Bregman distance of $B$, we have $D(p\|y)=\ell^2\int_0^1r\,v(x_r)\dd r$. Further $K(0)=0$, $K'(0)=\E_p\log\Lambda_1=D(p\|y)$ and $K''(r)=\ell^2v(x_{1+r})$. In the variable $\theta=\logit x$ we have $|\frac{\mathrm d}{\mathrm d\theta}\log v|\le1$. As $t|\ell|\le1$, it follows that $v(x_r)\ge e^{-1}v(p)$ for $1-t\le r\le1$ and $v(x_{1+r})\le e\,v(p)$ for $0\le r\le t$. So $D(p\|y)\ge\ell^2e^{-1}v(p)(t-\frac{t^2}2)\ge\frac{t\ell^2v(p)}{2e}$, and $K(t)\le tD(p\|y)+\frac{t^2\ell^2}2e\,v(p)\le(1+e^2)\,tD(p\|y)$.
 
-(b) Let $\Lambda=\dd\Pb_x/\dd\Pb_p$ on $\cF_n$. By the Cauchy--Schwarz inequality
+(b) Let $\Lambda=\mathrm d\Pb_x/\mathrm d\Pb_p$ on $\cF_n$. By the Cauchy--Schwarz inequality
 \[
 \Pb_x(\cE)=\E_p[\one_\cE\Lambda]\le\Pb_p(\cE)^{1/2}\,\E_p[\one_\cE\Lambda^2]^{1/2}.
 \]
@@ -300,6 +300,8 @@ Moreover $\E_p[\one_\cE\Lambda^2]=(1+\frac{h^2}{v(p)})^n\,\Pb_z(\cE)$, where $z-
 \end{proof}
 
 \subsection{Polynomials with nonnegative Bernstein coefficients}
+Such polynomials satisfy inequalities of Bernstein type on the scale $\Delta_N$. This is due to Lorentz \cite[Theorem~3]{Lo}; see also \cite[Result~11]{HNP}. We need the following form.
+
 \begin{lemma}\label{lem:poly}
 Let $P(x)=\sum_{k=0}^N\pi_kx^k(1-x)^{N-k}$ and $h(x)=\sum_{k=0}^Nh_kx^k(1-x)^{N-k}$ with $|h_k|\le\pi_k$. Let $p\in[0,1]$ and $P^*=\sup\{P(x):x\in[0,1],\ |x-p|\le12\Delta_N(p)\}$. For every $q$ and every $N'\ge N$ there is a polynomial $Q$ of degree at most $q$ with $|h-Q|\le C_q(N/N')^{(q+1)/2}P^*$ on $I_{N'}(p)$.
 \end{lemma}
@@ -413,7 +415,7 @@ M_k(y)\le C\,M_n(p)+e^{C(1+nD(p\|y))}\bigl(M_k(y)-M_n(y)\bigr).
 \end{lemma}
 
 \begin{proof}
-By symmetry (exchange of the two symbols) let $p\le\frac12$. Let $D=D(p\|y)$, $W=1+nD$, $\ell=\logit p-\logit y\in[-\infty,\infty)$, $\Lambda_n=\dd\Pb_p/\dd\Pb_y$ on $\cF_n$, and $\cE=\{\Lambda_n\le e^{\zeta W}\}$ with a constant $\zeta\ge36$ that will be chosen. Since $\{k<T\le n\}\in\cF_n$,
+By symmetry (exchange of the two symbols) let $p\le\frac12$. Let $D=D(p\|y)$, $W=1+nD$, $\ell=\logit p-\logit y\in[-\infty,\infty)$, $\Lambda_n=\mathrm d\Pb_p/\mathrm d\Pb_y$ on $\cF_n$, and $\cE=\{\Lambda_n\le e^{\zeta W}\}$ with a constant $\zeta\ge36$ that will be chosen. Since $\{k<T\le n\}\in\cF_n$,
 \[
 \Pb_p(k<T\le n,\ \cE)=\E_y\bigl[\one_{\{k<T\le n\}\cap\cE}\Lambda_n\bigr]\le e^{\zeta W}\bigl(M_k(y)-M_n(y)\bigr).
 \]
@@ -793,12 +795,12 @@ Every term of \eqref{eq:widths} is at most $\frac14$, so $s_{m,y}(k)\ge s_0:=(\l
 
 \emph{Proof of \textup{(T2)}.} We write $m$ for $n$. Let $(m,y)\in\cQ$, $b=b_m(f;y)$ and $v=v(y)$. Let $\cG$ be the event that
 \begin{itemize}
-\item[($\alpha$)] $kv(X_{\lambda'k})<12$ for all $k\in\DD$ with $kv<1$, and
-\item[($\beta$)] $|\vt(X_{\lambda'k})-\vt(y)|\le h_{m,y}(k)$ for all $k\in\DD$ with $\frac1v\le k\le m$.
+\item[(G1)] $kv(X_{\lambda'k})<12$ for all $k\in\DD$ with $kv<1$, and
+\item[(G2)] $|\vt(X_{\lambda'k})-\vt(y)|\le h_{m,y}(k)$ for all $k\in\DD$ with $\frac1v\le k\le m$.
 \end{itemize}
-\emph{On $\cG$ we have $w_k(X_{\lambda'k})\ge\frac1C\min\{v^\beta,\frac b{a(y)}\}$ for all $k\le m$.} If $kv<1$, then $w_k(X_{\lambda'k})=k^{-\beta}\ge v^\beta$. Let $kv\ge1$. By ($\beta$) and (c) of Section~\ref{sec:geom}, $X=X_{\lambda'k}$ satisfies $|X-y|\le\frac12v$ and $\frac12v\le v(X)\le2v$. If $kv(X)<12$, then $k\le24/v$ and $w_k(X)=k^{-\beta}\ge\frac1Cv^\beta$. If $kv(X)\ge12$, then $\hW_k(X)\ge b$ by definition, and $a(X)\le C\,a(y)$ by Lemma~\ref{lem:g}(a). So $\Pb_y(\hT>\lambda'm)\ge\frac1C\min\{v^\beta,\frac b{a(y)}\}\,\Pb_y(\cG)$, because $\Theta$ is independent of the tosses.
+\emph{On $\cG$ we have $w_k(X_{\lambda'k})\ge\frac1C\min\{v^\beta,\frac b{a(y)}\}$ for all $k\le m$.} If $kv<1$, then $w_k(X_{\lambda'k})=k^{-\beta}\ge v^\beta$. Let $kv\ge1$. By (G2) and (c) of Section~\ref{sec:geom}, $X=X_{\lambda'k}$ satisfies $|X-y|\le\frac12v$ and $\frac12v\le v(X)\le2v$. If $kv(X)<12$, then $k\le24/v$ and $w_k(X)=k^{-\beta}\ge\frac1Cv^\beta$. If $kv(X)\ge12$, then $\hW_k(X)\ge b$ by definition, and $a(X)\le C\,a(y)$ by Lemma~\ref{lem:g}(a). So $\Pb_y(\hT>\lambda'm)\ge\frac1C\min\{v^\beta,\frac b{a(y)}\}\,\Pb_y(\cG)$, because $\Theta$ is independent of the tosses.
 
-\emph{$\Pb_y(\cG)\ge\frac12$ for large $\lambda'$.} Let $y\le\frac12$; the other case is symmetric. If $kv<1$ and $kv(X_{\lambda'k})\ge12$, then the number of heads in $\lambda'k$ tosses is at least $12\lambda'$, while its mean is $\lambda'ky\le2\lambda'kv$. This has probability at most $\bigl(\frac{2e\lambda'kv}{12\lambda'}\bigr)^{12\lambda'}\le(\frac{kv}2)^{12\lambda'}$, and the sum over these $k$ is at most $2\cdot2^{-12\lambda'}$. By \eqref{eq:chernoff} the complement of ($\beta$) has probability at most
+\emph{$\Pb_y(\cG)\ge\frac12$ for large $\lambda'$.} Let $y\le\frac12$; the other case is symmetric. If $kv<1$ and $kv(X_{\lambda'k})\ge12$, then the number of heads in $\lambda'k$ tosses is at least $12\lambda'$, while its mean is $\lambda'ky\le2\lambda'kv$. This has probability at most $\bigl(\frac{2e\lambda'kv}{12\lambda'}\bigr)^{12\lambda'}\le(\frac{kv}2)^{12\lambda'}$, and the sum over these $k$ is at most $2\cdot2^{-12\lambda'}$. By \eqref{eq:chernoff}, (G2) fails with a probability of at most
 \[
 \sum_{1/v\le k\le m}2e^{-\lambda'c^2s_{m,y}(k)^2/4}+\sum_{k\ge1/v}2e^{-\lambda'kv/256}.
 \]
@@ -886,7 +888,7 @@ Let $p\in H_{\nd,j}$ and $s=|p-z_\nd|/w_\nd$. By \eqref{eq:geom}, $|p-z_\nd|\ge\
 \Omega\Bigl(\frac{|p-z_\nd|}{w_\nd}\Bigr)\le C(\theta_L\mathfrak s)^{-2\alpha}(w_\nd^2n_j)^\alpha\,\phi(4\mathfrak s^2)=C\varrho_L\,x_{\nd,j}.
 \end{equation}
 
-\emph{The tree.} For $r=1,2,\dots$ let $L_r\ge\max\{L_0,r\}$ be so large that $\varrho_{L_r}\le r^{-2}$. The tree is infinite and is built in stages. Stage~$1$ starts with one root host. In stage $r$ all nodes have the parameter $L_r$. The \emph{charge} of a host in stage $r$ is $\sum\varrho_{L_r}x_{\nd,j}$, the sum over those edges $(\nd,j)$ of the path from the root to the host that belong to stage $r$. If the charge is less than $r^{-2}$, the host is made a node of stage $r$; it gets a bump and $L_r$ children in stage $r$. If the charge is at least $r^{-2}$, stage $r$ ends at this host, and stage $r+1$ starts there with charge $0$. For fixed $r$ the numbers $x_{\nd,j}$ are bounded below, so every path leaves stage $r$ after a bounded number of steps. Its charge in stage $r$ is then at least $r^{-2}$ and at most $r^{-2}+\varrho_{L_r}\le2r^{-2}$.
+\emph{The tree.} For $r=1,2,\dots$ let $L_r\ge\max\{L_0,r\}$ be so large that $\varrho_{L_r}\le r^{-2}$. The tree is infinite and is built in stages. Stage~$1$ starts with one root host, for instance $[\frac14,\frac34]$. In stage $r$ all nodes have the parameter $L_r$. The \emph{charge} of a host in stage $r$ is $\sum\varrho_{L_r}x_{\nd,j}$, the sum over those edges $(\nd,j)$ of the path from the root to the host that belong to stage $r$. If the charge is less than $r^{-2}$, the host is made a node of stage $r$; it gets a bump and $L_r$ children in stage $r$. If the charge is at least $r^{-2}$, stage $r$ ends at this host, and stage $r+1$ starts there with charge $0$. For fixed $r$ the numbers $x_{\nd,j}$ are bounded below, so every path leaves stage $r$ after a bounded number of steps. Its charge in stage $r$ is then at least $r^{-2}$ and at most $r^{-2}+\varrho_{L_r}\le2r^{-2}$.
 
 Choose the numbers $m_\nd$ one after the other, parents first, so large that the conditions above hold and that
 \begin{itemize}
@@ -930,7 +932,7 @@ If $f_2$ has \Ucond, then (3) holds for $f_2$ with some widths. The functions $W
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{cor:atoms}]
-Near the end points $f=c_0$, so \Econd{} holds. If $f=\sum_if_i$ uniformly, then $b_m(f;y)\le\sum_ib_m(f_i;y)$, because $b_m$ is subadditive and continuous with respect to uniform convergence. So by Corollary~\ref{cor:explicit}(a) it is enough to show for one atom $a=a_Q$, with $N=n(Q)$, $x_0=x_Q$, $d=|p-x_0|$, that
+Near the end points $f=c_0$, so \Econd{} holds. If $f=\sum_if_i$ uniformly, then $b_m(f;y)\le\sum_ib_m(f_i;y)$, because $b_m$ is subadditive and continuous with respect to uniform convergence. So by Corollary~\ref{cor:explicit}(a) it is enough to show for one atom $a=a_Q$, with $N=n(Q)$, $x_0=x_Q$, $d=|p-x_0|$ and with $C$ independent of the atom, that
 \begin{multline}\label{eq:oneatom}
 \sum_{n\in\DD}n^\alpha\sup\Bigl\{b_m(a;y):(m,y)\in\cQ,\ m\ge n,\ |\vt(y)-\vt(p)|\le\bigl(\tfrac1n\log(5+\log_2\tfrac mn)\bigr)^{1/2}\Bigr\}\\
 \le C\bigl(\min\{N,d^{-2}\}\,\log(5+\log_2(1+\sqrt Nd))\bigr)^\alpha .
@@ -951,7 +953,7 @@ Let $a$ be an atom as in Corollary~\ref{cor:atoms}, and use the notation of its 
 \end{proof}
 
 \begin{remark}[weighted local sums]\label{rem:weighted}
-If $0<\kappa<2\alpha$, then \eqref{eq:weighted} implies \Ucond. With slightly different local errors this is \cite[Theorem~7.6(a)]{FM}. Here it follows from Corollary~\ref{cor:explicit}(a). For let $\beta_m(p)=m^\alpha\sup_yb_m(f;y)(1+\sqrt m\,|\vt(p)-\vt(y)|)^{-\kappa}$, so $\sum_m\beta_m(p)\le C$. If $m=2^in$ and $|\vt(y)-\vt(p)|\le(\frac1n\log(5+i))^{1/2}$, then $n^\alpha b_m(f;y)\le C2^{-i(\alpha-\kappa/2)}(\log(5+i))^{\kappa/2}\beta_{2^in}(p)$. Summing over $i\ge0$ and $n$ we get \eqref{eq:suffB} with $c=1$. The condition \Econd{} follows from the terms of \eqref{eq:weighted} with $y=0$, as $p\to0$, and similarly at $1$: we have $\sum_nn^\alpha b_n(f;0)<\infty$, and by comparison of the best approximations on $[0,\frac1m]$, $m\le n$, $\omega_0(1/n)\le\frac Cn\bigl(1+\sum_{m\le n}m\,b_m(f;0)\bigr)$.
+If $0<\kappa<2\alpha$, then \eqref{eq:weighted} implies \Ucond. With slightly different local errors this is \cite[Theorem~7.6(a)]{FM}. Here it follows from Corollary~\ref{cor:explicit}(a). Indeed, let $\beta_m(p)=m^\alpha\sup_yb_m(f;y)(1+\sqrt m\,|\vt(p)-\vt(y)|)^{-\kappa}$, so $\sum_m\beta_m(p)\le C$. If $m=2^in$ and $|\vt(y)-\vt(p)|\le(\frac1n\log(5+i))^{1/2}$, then $n^\alpha b_m(f;y)\le C2^{-i(\alpha-\kappa/2)}(\log(5+i))^{\kappa/2}\beta_{2^in}(p)$. Summing over $i\ge0$ and $n$ we get \eqref{eq:suffB} with $c=1$. The condition \Econd{} follows from the terms of \eqref{eq:weighted} with $y=0$, as $p\to0$, and similarly at $1$: we have $\sum_nn^\alpha b_n(f;0)<\infty$, and by comparison of the best approximations on $[0,\frac1m]$, $m\le n$, $\omega_0(1/n)\le\frac Cn\bigl(1+\sum_{m\le n}m\,b_m(f;0)\bigr)$.
 \end{remark}
 
 \begin{proof}[Proof of Proposition~\ref{prop:sequence}\textup{(a)}]
@@ -959,7 +961,7 @@ If $0<\kappa<2\alpha$, then \eqref{eq:weighted} implies \Ucond. With slightly di
 \[
 \pi_{m,y}(n)=2\log_2\frac n{\hat n}\quad\text{for }n>\hat n,\qquad\pi_{m,y}(n)=1+2\log_2\frac{\hat n}n\quad\text{for }n\le\hat n .
 \]
-This is one-to-one. So the scales near $d(y)^{-2}$ come first. We verify the condition in Theorem~\ref{thm:main}(i). By subadditivity it is enough to estimate for each $k$ the sum over $n$ for the bump $a=\eps w_k^{2\alpha}\psi((x-x_k)/w_k)$ alone at a point $p\in(0,1)$, and to add over $k$. Let $D=|p-x_k|$. Let $(m,y)$ occur in $U_n(p)$ with $b_m(a;y)\ne0$, and let $i\ge0$ be minimal with $m\le2^iN_k$. Then $b_m(a;y)\le C\eps w_k^{2\alpha}2^{-i(q+1)/2}$ and $|y-x_k|\le w_k+m^{-1/2}$.
+This is one-to-one. So the scales near $d(y)^{-2}$ come first. We verify the condition in Theorem~\ref{thm:main}(i). By subadditivity it is enough to estimate for each $k$ the sum over $n$ for the bump $a=\eps w_k^{2\alpha}\psi((x-x_k)/w_k)$ alone at a point $p\in(0,1)$, with constants that do not depend on $k$, and to add over $k$. Let $D=|p-x_k|$. Let $(m,y)$ occur in $U_n(p)$ with $b_m(a;y)\ne0$, and let $i\ge0$ be minimal with $m\le2^iN_k$. Then $b_m(a;y)\le C\eps w_k^{2\alpha}2^{-i(q+1)/2}$ and $|y-x_k|\le w_k+m^{-1/2}$.
 
 \emph{Claim: if $D\ge2w_k$, then $n\le n_*:=C\,D^{-2}\log\bigl(5+|\log_2\frac{d_k}D|\bigr)$.} Put $g=|\log_2(nd_k^2)|$. If $m\ge16d_k^{-2}$, then $|y-x_k|\le\frac{d_k}8+\frac{d_k}4$, so $\frac12d_k\le d(y)\le\frac32d_k$ and $d(y)^{-2}\le4d_k^{-2}\le m$. Hence $|\log_2(\hat nd_k^2)|\le3$ and $|\log_2\frac n{\hat n}|\le g+3$. If $m<16d_k^{-2}$, then $w_k\le\frac12m^{-1/2}$ and $d(y)\le d_k+w_k+m^{-1/2}\le6m^{-1/2}$. So $\frac m{36}\le\hat n\le m$ and $|\log_2\frac n{\hat n}|\le6+\log_2\frac mn\le10+g$. In both cases $\log(4+\pi_{m,y}(n))\le\log(25+2g)\le2\log(5+g)$. So
 \[
@@ -987,7 +989,7 @@ Let $c_\psi$ be as in \eqref{eq:cpsi}, and in (b) let $\ell_k=\log(5+\log K_k)$.
 \[
 f_\eps(x)=\frac12+\eps\sum_{j\ge j_0}2^{-2\alpha j}\,\psi\bigl(2^j(x-\xi_j)\bigr)
 \]
-with an integer $j_0\ge10$. The supports of the bumps are disjoint. By \cite[Theorem~B]{FM}, for some $j_0$ that depends only on $\alpha$ the numbers $E_k(f_\eps)$ are of the exact order $k^{-2\alpha}$, so $\sum_kk^{2\alpha-1}E_k(f_\eps)=\infty$. But $f_\eps$ has \Ucond. This is also contained in \cite[Theorem~B]{FM}, for small $\eps$, and it follows from Corollary~\ref{cor:atoms}, for every $j_0\ge10$. For let $\xi_i$ be a centre nearest to $p$. Its term in \eqref{eq:atoms} is bounded. For $j\ne i$ we have $|p-\xi_j|\ge\frac12|\xi_i-\xi_j|\ge c'2^{-\min\{i,j\}/2}$, so the $j$-th term is at most $C\eps(2^{-j}2^{\min\{i,j\}/2})^{2\alpha}(\log(5+j))^\alpha\le C\eps2^{-\alpha j}(\log(5+j))^\alpha$, which is summable. Further $f_\eps(x)-\frac12=o(|x-\frac12|^{2\alpha})$ as $x\to\frac12$, because the $j$-th bump has the height $\eps2^{-2\alpha j}$ and the distance $\frac142^{-j/2}$ from $\frac12$.
+with an integer $j_0\ge10$. The supports of the bumps are disjoint. By \cite[Theorem~B]{FM}, for some $j_0$ that depends only on $\alpha$ the numbers $E_k(f_\eps)$ are of the exact order $k^{-2\alpha}$, so $\sum_kk^{2\alpha-1}E_k(f_\eps)=\infty$. But $f_\eps$ has \Ucond. This is also contained in \cite[Theorem~B]{FM}, for small $\eps$, and it follows from Corollary~\ref{cor:atoms}, for every $j_0\ge10$. In \eqref{eq:atoms} we have $n(Q)=4^j$, and $n(Q)^\alpha|c_Q|$ is a constant times $\eps$. Let $p>\frac12$, and let $\xi_i$ be a centre nearest to $p$. Its term in \eqref{eq:atoms} is bounded. For $j\ne i$ we have $|p-\xi_j|\ge\frac12|\xi_i-\xi_j|\ge c'2^{-\min\{i,j\}/2}$, so the $j$-th term is at most $C\eps(2^{-j}2^{\min\{i,j\}/2})^{2\alpha}(\log(5+j))^\alpha\le C\eps2^{-\alpha j}(\log(5+j))^\alpha$, which is summable. If $p\le\frac12$, then $|p-\xi_j|\ge\frac142^{-j/2}$, and this bound holds for all $j$. Further $f_\eps(x)-\frac12=o(|x-\frac12|^{2\alpha})$ as $x\to\frac12$, because the $j$-th bump has the height $\eps2^{-2\alpha j}$ and the distance $\frac142^{-j/2}$ from $\frac12$.
 
 (b) \emph{Cusps.} Let $f(x)=\frac12+c_0(x-\frac12)_+^{2\alpha}$ with $0<c_0<2^{2\alpha-1}$. By scaling, $n^\alpha b_n(f;\frac12)$ is a positive constant for $n\ge4$. By Corollary~\ref{cor:explicit}(b) $f$ does not have \Pcond. By Jackson's theorem $E_k(f)=O(k^{-2\alpha})$. If $\alpha\notin\N$, the same is true for $\frac12+c_0|x-\frac12|^{2\alpha}$; this case is due to Long \cite[Theorem~2.1]{Lon}.
 
@@ -1060,6 +1062,9 @@ L.~Le Cam, \emph{An extension of Wald's theory of statistical decision functions
 
 \bibitem[LKPR]{LKPR}
 K.~{\L}atuszy\'nski, I.~Kosmidis, O.~Papaspiliopoulos and G.~O.~Roberts, \emph{Simulating events of unknown probabilities via reverse time martingales}, Random Structures Algorithms \textbf{38} (2011), no.~4, 441--452, \href{https://doi.org/10.1002/rsa.20333}{doi:10.1002/rsa.20333}.
+
+\bibitem[Lo]{Lo}
+G.~G.~Lorentz, \emph{The degree of approximation by polynomials with positive coefficients}, Math. Ann. \textbf{151} (1963), no.~3, 239--251, \href{https://doi.org/10.1007/BF01398235}{doi:10.1007/BF01398235}.
 
 \bibitem[Lon]{Lon}
 C.~D.~Long, \emph{Stopping-time moments of Bernoulli factories}, unrefereed preprint, Hexagon 2612.01357v1, 12~December 2026, \url{https://hexagonmath.org/abs/2612.01357v1}.

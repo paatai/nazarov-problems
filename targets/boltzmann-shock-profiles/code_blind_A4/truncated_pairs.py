@@ -58,7 +58,8 @@ for n in (5.0, 20.0, 100.0):
             x0min = min(x0min, x0)
             if w >= 40 / n:
                 low = min(low, e)
-    print(f"  n={n:6.1f}  min diff {worst:+.4f}   min x0 {x0min:.4f}   min E[chi] for |w|>=40/n {low:.4f}")
+    text = f"{low:.4f}" if low < 9 else "no such pair (40/n is too large)"
+    print(f"  n={n:6.1f}  min diff {worst:+.4f}   min x0 {x0min:.4f}   min E[chi] for |w|>=40/n: {text}")
 
 print("(B) max over sampled pairs of E[chi*increment]/|v|^q for |v|>=1, |v_*|<=lam|v|")
 for q in (2.5, 3.0):
@@ -76,9 +77,9 @@ for q in (2.5, 3.0):
                 worst = max(worst, e / np.linalg.norm(v) ** q)
             print(f"  q={q}  lam={lam}  n={n:5.0f}  max {worst:+.4f}   (untruncated, lam=0: {-(q-2)/(q+2):+.4f})")
 
-print("(C) min of alpha_n(v)/|v| over |xi|<=|v|/100 for a truncated Maxwellian, u=2, T=1")
-for n in (10.0, 40.0):
-    vs = np.array([2.0, 0, 0]) + rng.normal(size=(4000, 3))
+print("(C) min of alpha_n(v)/|v| over |xi|<=|v|/100 for a truncated Maxwellian with u=2, T")
+for n, T in ((15.0, 1.0), (15.0, 10.0), (40.0, 1.0), (40.0, 40.0)):
+    vs = np.array([2.0, 0, 0]) + np.sqrt(T) * rng.normal(size=(4000, 3))
     vs = vs[in_V(vs, n)]
     s2 = sphere(4000)
     worst = 9.0
@@ -96,7 +97,7 @@ for n in (10.0, 40.0):
         vp, vsp = c + ww[:, None] / 2 * s2[: len(vs)], c - ww[:, None] / 2 * s2[: len(vs)]
         alpha = (ww * (in_V(vp, n) & in_V(vsp, n))).mean()
         worst = min(worst, alpha / length)
-    print(f"  n={n:5.0f}  min {worst:.3f}")
+    print(f"  n={n:5.0f}  T={T:4.0f}  min {worst:.3f}")
 
 print("(D) smallest inner product of e, e' with the inner normal and with e_1 (must be > 0)")
 worst, orth = 9.0, 0.0

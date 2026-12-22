@@ -1,0 +1,4 @@
+gauss min v_t = 0.5000, max v_t = 0.9950; min det ratio = 0.25000, max = 20036299893.8539
+  argmin v_t: u=1, 1-t=1  argmin det: u=1, 1-t=1
+wave min v_t = 0.3289, max v_t = 0.9975; min det ratio = 0.00690, max = 660628.4626
+  argmin v_t: u=1, 1-t=1e-12  argmin det: u=1, 1-t=0.01
