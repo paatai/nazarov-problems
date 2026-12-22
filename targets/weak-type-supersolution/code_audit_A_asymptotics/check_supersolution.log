@@ -24,3 +24,8 @@ mutations (violations expected):
   b = 0                            (C4): 28593 of 1986653 violated; worst 5.00e-01 at Q|x| = 3.36e-10, y = -0.911, sigma = 0.4994, X/x = 0.002, D = 0.4960
   b = 0                            (C5): 0 of 1770730 violated; largest excess/|x| -9.68e-05
   theta replaced by 0.72 in Psi    (C4): 13017 of 1985728 violated; worst 3.64e-02 at Q|x| = 3.67e+03, y = -0.367, sigma = 0.4211, X/x = 0.998, D = 0.4189
+  theta replaced by 0.72 in Psi    (C5): 0 of 1770487 violated; largest excess/|x| -9.69e-05
+  kappa_1 = 10, too small          (C4): 0 of 1986976 violated
+  kappa_1 = 10, too small          (C5): 0 of 1769812 violated; largest excess/|x| -9.70e-05
+  eps_1 = 0.05, (P1) violated      (C4): 4310 of 1986822 violated; worst 5.61e-03 at Q|x| = 160, y = -0.0345, sigma = 0.5217, X/x = 0.609, D = 0.3225
+  eps_1 = 0.05, (P1) violated      (C5): 0 of 1770468 violated; largest excess/|x| -4.05e-06

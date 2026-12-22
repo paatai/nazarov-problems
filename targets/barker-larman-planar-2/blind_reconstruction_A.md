@@ -35,7 +35,7 @@ By-product: K can be chosen so that ∂K coincides with the circle of radius √
 
  ‖f‖_j∏‖ψ‖_{l_s} ≤ C‖ψ‖_1^{q−1}(‖f‖_m‖ψ‖_1)^α(‖f‖_1‖ψ‖_m)^{1−α}, α = (j−1)/(m−1),
 
-which is ≤ C(‖f‖_m‖ψ‖_1+‖f‖_1‖ψ‖_m). The first term is ≤ (1+‖ψ‖_1)^m‖f‖_m. For the second inequality in (d) replace the first term by f^{(m)}(Y)−f^{(m)} + f^{(m)}(Y)(Y'^m−1), which is ≤ ‖f‖_{m+1}‖ψ‖_0 + C‖f‖_m‖ψ‖_1, and note ‖f‖_m‖ψ‖_1 ≤ C(‖f‖_{m+1}‖ψ‖_0)^{(m−1)/m}(‖f‖_1‖ψ‖_m)^{1/m} by (a); the same for lower orders. (e): ψ̃ = −ψ∘Y^{−1} gives the first two bounds; differentiating Y∘Y^{−1} = id m times (m ≥ 2) one gets |ψ̃^{(m)}| ≤ C‖ψ‖_m + C Σ‖ψ‖_j∏‖ψ̃‖_{l_s} with 2 ≤ j ≤ m−1, and as in (d) the products are ≤ C(‖ψ‖_m‖ψ̃‖_1)^α(‖ψ‖_1‖ψ̃‖_m)^{1−α} with 0 < α < 1, hence ≤ ½(C)^{−1}‖ψ̃‖_m/M + C'‖ψ‖_m with M the number of terms; absorb. (f): derivatives of periodic functions have zeros. ∎
+which is ≤ C(‖f‖_m‖ψ‖_1+‖f‖_1‖ψ‖_m). The first term is ≤ (1+‖ψ‖_1)^m‖f‖_m. For the second inequality in (d) replace the first term by f^{(m)}(Y)−f^{(m)} + f^{(m)}(Y)(Y'^m−1), which is ≤ ‖f‖_{m+1}‖ψ‖_0 + C‖f‖_m‖ψ‖_1, and note ‖f‖_m‖ψ‖_1 ≤ C(‖f‖_{m+1}‖ψ‖_0)^{(m−1)/m}(‖f‖_1‖ψ‖_m)^{1/m} by (a); the same for lower orders. (e): ψ̃ = −ψ∘Y^{−1} gives the first two bounds; differentiating Y∘Y^{−1} = id m times (m ≥ 2) one gets |ψ̃^{(m)}| ≤ C‖ψ‖_m + C Σ‖ψ‖_j∏‖ψ̃‖_{l_s} with 2 ≤ j ≤ m−1, and as in (d) these products are ≤ C(‖ψ‖_m‖ψ̃‖_1)^α(‖ψ‖_1‖ψ̃‖_m)^{1−α} with 0 < α < 1, hence ≤ η‖ψ̃‖_m + C_{m,η}‖ψ‖_m for every η > 0; choose η small and absorb. (f): derivatives of periodic functions have zeros. ∎
 
 **The functions e and e\*.** For |x| < π/2 let
 
@@ -97,7 +97,7 @@ This is the point where one function closes both loops: the kick function w = �
 
 **Proof of Theorem 1 from Proposition 4.** Let c = a₀+b₀ (we may assume δ < 1/10), X₁ = X+c < π/4. On J = [−X₁,X₁] let g^J(s) = c+g(s−c) for s ≥ −c and g^J = ρ(g^J)^{−1}ρ for s ≤ c, that is, g^J(s) = −c−g^{−1}(−s−c). For |s| ≤ c both formulas give s+a₀. So g^J is a smooth diffeomorphism of J, flat at ±X₁, and g^J = ρ(g^J)^{−1}ρ on J. Define h^J in the same way from h (both formulas give s+b₀ for |s| ≤ c). For s ≥ 0 the points s and (g^J)^{−1}(s) ≥ s−a₀, (h^J)^{−1}(s) ≥ s−b₀ are ≥ −c, so 𝓔_e[g^J](s) = 𝓔_e[g](s−c) = 𝓔_{e\*}[h](s−c) = 𝓔_{e\*}[h^J](s) by (ii). For s ≤ 0 the same follows from (1.1). So (3.1) holds. The C^k norms of g^J−id, h^J−id and of (h^J)^{−1}−id tend to 0 with δ (Lemma 1(e)). Lemma 3 gives σ, and Lemma 2 gives K with properties 1, 2, 4 and, by (2.1), ℓ_K(θ+π/2) = ℓ_K(θ). Finally ℓ_{Rot K}(θ) = ℓ_K(θ−π/2), so this says ℓ_{Rot K} = ℓ_K. ∎
 
-The rest of the paper proves Proposition 4.
+Sections 4–8 prove Proposition 4.
 
 ## 4. Upper displacement, lower orbits, states, flux identity
 
@@ -113,21 +113,23 @@ If D is constant on [s−1/10, s], then w(s) = 0. An interval where w = 0 is cal
 
 So d_{n−1} = u_n−u_{n−1}. If h is an increasing diffeomorphism such that all sequences u_{n+1} = h(u_n) are lower orbits, then 𝓔_{e\*}[h] = w, and conversely. On a free interval lower orbits have constant displacement.
 
-**States.** Let z be a point, a > 0 small, b = B(a). A *state* is a smooth 1-periodic function 𝔢 with ‖𝔢‖_1 ≤ c_*a², c_* a small absolute constant. Put
+**States.** Let I be a free interval on which D ≡ a, a > 0 small, b = B(a), and let z ∈ ℝ be a reference point, in I or not. A *state* is a smooth 1-periodic function 𝔢 with |𝔢| ≤ a²/4. Put
 
 (4.3) d_𝔢(y) = (Q\*)^{−1}(Q(a)+𝔢(y)).
 
-We say that *the lower family has the state 𝔢 at z (with respect to a)* if D ≡ a near z, a neighbourhood of z is free, and there the orbits of the family are given by the labels y ∈ ℝ through
+We say that *the lower family has on I the state 𝔢 with the reference point z (with respect to a)* if in I the orbits of the family are given by the labels y ∈ ℝ through
 
-(4.4) u = z + y d_𝔢(y), y ↦ y+1 is one step of the orbit.
+(4.4) u = z + y d_𝔢(y), y ↦ y+1 is one step of the orbit,
 
-(The orbit with label y has displacement d_𝔢(y), a 1-periodic function, so its positions are z+(y+n)d_𝔢(y).) 𝔢 = 0 means that h is the translation by b. Since |d_𝔢'| ≤ 2|𝔢'|/a, (4.4) is increasing in y for |y| ≤ 20. If in a free interval a family is given as u_n(y) = v(y)+n d̃(y), y ∈ ℝ, with v(y+1) = v(y)+d̃(y), d̃ 1-periodic, then
+and the right side is increasing in y on the range of labels that belong to I. If z ∈ I we speak of the state *at z*.
 
-(4.5) Y(y) = (v(y)−z)/d̃(y) satisfies Y(y+1) = Y(y)+1, and if Y' > 0, the state at z is given by 𝔢∘Y = Q\*(d̃) − Q(a).
+(The orbit with label y has displacement d_𝔢(y), a 1-periodic function, so its positions are z+(y+n)d_𝔢(y).) 𝔢 = 0 means that h is the translation by b. Since |d_𝔢'| ≤ 2|𝔢'|/a and d_𝔢 ≥ a/2, (4.4) is increasing for |y| ≤ 20 if ‖𝔢'‖_0 ≤ a²/100. If in a free interval a family is given as u_n(y) = v(y)+n d̃(y), y ∈ ℝ, with v(y+1) = v(y)+d̃(y), d̃ 1-periodic, then
 
-**Lemma 5 (flux identity).** Suppose the lower family has the state 𝔢₋ at z₋ with respect to a₋ and later the state 𝔢₊ at z₊ with respect to a₊, D = a₋ and D = a₊ near z₋ and z₊. Then ∫_0^1 𝔢₊(y)dy = ∫_0^1 𝔢₋(y)dy.
+(4.5) Y(y) = (v(y)−z)/d̃(y) satisfies Y(y+1) = Y(y)+1, and if Y' > 0, the state with the reference point z is given by 𝔢∘Y = Q\*(d̃) − Q(a).
 
-*Proof.* Let H(y), y ≥ −1, be the position of the family as a function of the label at z₋, H(y+1) being the next point after H(y); H is smooth and increasing. Let d(y) = H(y+1)−H(y) and let M be so large that H(y) is near z₊ (or beyond it in the same free interval) for M−1 ≤ y ≤ M+1. By (4.2), with a primitive E\* of e\*, E\*(0) = 0,
+**Lemma 5 (flux identity).** Suppose the lower family has the state 𝔢₋ at z₋ with respect to a₋ (on a free interval I₋ ∋ z₋) and later, on a free interval I₊, the state 𝔢₊ with some reference point z₊ with respect to a₊; I₋, I₊ are assumed to contain at least three steps of each orbit. Then ∫_0^1 𝔢₊(y)dy = ∫_0^1 𝔢₋(y)dy.
+
+*Proof.* Let H(y), y ≥ −1, be the position of the family as a function of the label at z₋, H(y+1) being the next point after H(y); H is smooth and increasing. Let d(y) = H(y+1)−H(y) and let M be an integer such that H(y) ∈ I₊ for M−1 ≤ y ≤ M+1. By (4.2), with a primitive E\* of e\*, E\*(0) = 0,
 
  ∫ w(s)ds = ∫_0^M w(H)H'dy = ∫_0^M [e\*(d(y)) − e\*(d(y−1))]H'(y)dy = ∫_{M−1}^M e\*(d)H'dy − ∫_{−1}^0 e\*(d(y))H'(y+1)dy − ∫_0^{M−1} e\*(d)d' dy,
 
@@ -247,7 +249,7 @@ Fix k ≥ 2 and W₀ = 1/10. Put
 
  a_r = 2^{−r}a₀, b_r = B(a_r), W_r = W₀(r+1)^{−2}, ϵ_r = a_r/W_r, z_0 = 0, z_{r+1} = z_r+W_r, X = Σ_rW_r = π²/60 < ¼, q = 2k+10.
 
-a₀ is small and will be chosen depending on k. We always assume that ϵ_r ≤ min(ϵ_*, 1/100, a_r^{1/2}) for all r; this holds for small a₀, because a_r^{1/2}(r+1)² = a₀^{1/2}2^{−r/2}(r+1)² . Note a_r ≤ ϵ_r. Put D = a₀ on (−∞,0]. Let 𝔢_0 = 0. Suppose the state 𝔢_r of the lower family at z_r with respect to a_r is known, with D = a_r near z_r. *Stage r:*
+a₀ is small and will be chosen depending on k. We always assume that ϵ_r ≤ min(ϵ_*, 1/100, a_r^{1/2}) for all r; this holds for small a₀, because ϵ_ra_r^{−1/2} = a₀^{1/2}2^{−r/2}(r+1)²/W₀. Note that a_r ≤ ϵ_r and a_r^{−1} ≤ ϵ_r^{−2}. Put D = a₀ on (−∞,0]. Let 𝔢_0 = 0. Suppose the state 𝔢_r of the lower family at z_r with respect to a_r is known, with D = a_r near z_r. *Stage r:*
 
 1. On [z_r, z_r+W_r/8] let D be given by (6.2), (6.3) with a = a_r, z = z_r, 𝔢 = 𝔢_r. (There W_r/8 > 6b_r.) By Lemma 7 the state becomes 𝔢_r⁺, with the reference point z_r.
 2. On [z_r+W_r/8, z_{r+1}] let D(s) = a_rΔ((s−z_r)/W_r). Near z_r+W_r/8 both definitions give a_r. By Lemma 6 the state at z_{r+1} with respect to a_{r+1} = a_r/2 is 𝔢_{r+1} = (𝔢_r⁺)₊.
@@ -274,7 +276,7 @@ By (5.1) 𝔢_{r+1} = [𝔢⁺+a²T(·,𝔢⁺/a²)]∘Y^{−1}, where Y = id+Φ
 
  ‖a²T(·,𝔢⁺/a²)‖_m ≤ C_{m,l}ϵ^l(1+‖𝔢⁺‖_m), ‖ψ‖_m ≤ C_ma^{−3}‖𝔢⁺‖_m + C_{m,l}ϵ^l, ‖ψ‖_1 ≤ C_lϵ^l + Ca^{q−3} ≤ Cϵ.
 
-The rotation by Φ(0) does not change norms. So Lemma 1(d),(e) gives for all m ≥ 1, l ≥ 1
+The shift by Φ(0) does not change norms, and ϵ^la^{−3} ≤ ϵ^{l−6}. So Lemma 1(d),(e) gives for all m ≥ 1, l ≥ 1
 
 (7.5) ‖𝔢_{r+1}‖_m ≤ (1+C_mϵ)‖𝔢⁺‖_m + C_ma^{−3}‖𝔢⁺‖_1‖𝔢⁺‖_m + C_{m,l}ϵ^l(1+‖𝔢⁺‖_m) ≤ (Λ+C_mϵ_r)‖𝔢_r‖_m + C_{m,l}ϵ_r^l.
 
@@ -305,3 +307,29 @@ By (7.3) and a_rW_r^{−i} = a₀W₀^{−i}2^{−r}(r+1)^{2i} → 0, every deri
 *The lower map.* On [z_r,z_r+6b_r], Lemma 7 gives |(h−id)^{(i)}| ≤ C_ia_r^{−i−3}‖𝔢_r‖_i for i ≥ 1 and 0 < h−id ≤ 3a_r, as soon as ‖𝔢_r‖_i ≤ a_r⁴. On [z_r+6b_r,z_{r+1}] Lemma 6 gives |(h−id)^{(i)}| ≤ C_ia_rW_r^{−i} as soon as ‖𝔢_r⁺‖_i ≤ a_r²ϵ_r^i; since ϵ_r ≥ a_r and ‖𝔢_r⁺‖_i ≤ C_i‖𝔢_r‖_i, both conditions hold for all r if i ≤ k (by (7.2), for small a₀), and for given i > k they hold for r ≥ r(i), by (7.3). So again all derivatives of h−id tend to 0 as s → X, h is smooth on ℝ, and ‖h−id‖_{C^k} ≤ C(k)a₀.
 
 For small a₀ we get |D'|, |h'−1| < ½ and (iii). Since g, h are increasing and fix X, g(s), h(s) ∈ (s,X) for s < X. (ii) holds on (−∞,X) by construction, and both sides vanish on [X,∞). This proves Proposition 4 and Theorem 1. ∎
+
+## 9. The delicate points in one place
+
+* *Exactness.* No constant is lost: 𝓔_e[g] = 𝓔_{e\*}[h] holds by definition of the lower orbits (4.2), and (2.1) is an identity. The only thing that has to be proved is that the lower orbits land smoothly at X. The mean value of the defect cannot be corrected by the operation of Lemma 7 (it corresponds to j = 0), but it is exactly 0 at every stage by the flux identity (7.1). This also fixes the relation b₀ = B(a₀).
+* *Uniformity in the small parameters.* In Lemma 6 everything is expressed in scaled variables; the constants depend only on Δ, m, l. The small parameter is ϵ_r = a_r/W_r, and all losses are fixed powers of 1/a_r ≤ ϵ_r^{−2}. In Lemma 7 the exponents 8, 4 do not depend on m.
+* *Loss of derivatives.* The correction of Lemma 7 is composed with the unknown diffeomorphism Y, which would cost a derivative in a fixed point argument. Here each correction is used once, the untouched high modes are only transported, and (7.5) has a main factor Λ which does not depend on m, while the gain (7.6) is an arbitrary power of a_r = 2^{−r}a₀. This is why ‖𝔢_r‖_m grows at most like (2Λ)^r and ‖𝔢_r‖_0 decays faster than every power of a_r.
+* *Smoothness at the fixed points.* The fixed points of g and h are the end points of J (and all points outside J). There g−id and h−id are flat, because every derivative of order i on stage r is O(a_rW_r^{−i}) + O(a_r^L), a_r = 2^{−r}a₀, W_r = W₀(r+1)^{−2}. At these directions ∂K is an arc of the circle of radius √2.
+* *One function closes both loops.* w = 𝓔_e[g] is computed from g alone. The upper loop is closed by the choice of g; the lower loop (the orbits of h with the same w) is closed by the corrections, which are chosen so that g returns exactly to the translation by a_r after each of them.
+
+## 10. Special cases, sanity of the statement
+
+* *The linearized problem is empty.* Write the angle of the tangent from the boundary point at φ as arccos(1/ρ(φ)) = π/4+u(φ), u(φ+π) = u(φ). To first order ℓ_K(θ) = 2+2u(θ+π/4)+2u(θ−π/4), which is automatically π/2-periodic for K = −K. To second order
+
+ ℓ_K(θ+π/2) − ℓ_K(θ) = 2 d/dθ [u(θ+3π/4)² − u(θ+π/4)²] + O(u³).
+
+ With u = p+q, p(φ+π/2) = p(φ), q(φ+π/2) = −q(φ), the bracket is −4pq at θ+π/4. So near the disc either q = 0 (the trivial solutions Rot K = K) or p is much smaller than q. The solutions constructed here are of the second kind: on the central plateau σ−id = a₀ on J and −b₀ on J+π/2, i.e. q = (a₀+b₀)/4, p = (a₀−b₀)/4 = −a₀²/6+O(a₀³) = −⅔q²+O(q³).
+* *Role of the radius √2.* For the disc of radius √2 the orbits of tangents are squares, so the map θ → next tangent is the rotation by π/2, which is also the symmetry in the claim. This gives the near-identity maps g, h. Nothing is said about other radii.
+* *Rot K ≠ K* is visible at the centre of J: σ(0) = a₀ while σ(π/2)−π/2 = −b₀. So ρ_K differs from ρ_{Rot K} by about a₀ > 0 there, and this tends to 0 with ε, as it must.
+* K is not real-analytic, because ∂K contains arcs of the circle of radius √2.
+* *Not trivially true:* for u antiperiodic (p = 0) one checks that ℓ_K is π/2-periodic only if u = 0, and in the run `run_recursion.py` with the corrections switched off the lower orbits fail to land after six stages.
+
+## 11. Numerical sanity checks (folder `code_blind_A/`; nothing in the proof depends on them)
+
+* `check_reduction.py`: chord lengths computed directly from ρ_K by root finding agree with (2.2) up to 10^{−15} for two test maps σ.
+* `check_landing.py`: for the transition a → a/2 (Lemma 6) the defect divided by a² is 1.1·10^{−3}, 9.6·10^{−5}, 2.9·10^{−6}, 3.4·10^{−8} for a/W = 0.2, 0.1, 0.05, 0.025, and its mean value with respect to the new label is 0 up to rounding (Lemma 5). For the correction (Lemma 7) defects of size 1.2·10^{−3}a², 1.2·10^{−4}a², 1.2·10^{−5}a² are reduced to 3.8·10^{−5}a², 3.6·10^{−7}a², 3.5·10^{−9}a²: the remainder is quadratic.
+* `run_recursion.py`: eight stages of Section 7 with a₀ = 0.02. With the corrections max|𝔢_r|/a_r² stays below 2.5·10^{−5} and then falls to the level of the rounding errors (3·10^{−8}); without the corrections it grows by the factor 4 per stage and at stage 6 the lower orbits are no longer ordered.

@@ -1,0 +1,13 @@
+(a) random window sequences: max M_n / rhs(3.1) = 1.0000
+(b) n= 10  LP max M_n = 7.056381   rhs(3.1) = 7.056381   q/2 log^2 n = 1.325
+(b) n= 20  LP max M_n = 8.969214   rhs(3.1) = 8.969214   q/2 log^2 n = 2.244
+(b) n= 40  LP max M_n = 11.140468   rhs(3.1) = 11.140468   q/2 log^2 n = 3.402
+(b) n= 80  LP max M_n = 13.563189   rhs(3.1) = 13.563189   q/2 log^2 n = 4.801
+(c) n=  2  circle:      1.39 <=      3.39   [-2,2]: Chebyshev      2.77, random     -1.18 <=      4.77
+(c) n=  5  circle:      8.05 <=     13.05   [-2,2]: Chebyshev     11.78, random     -0.20 <=     21.09
+(c) n= 30  circle:    102.04 <=    132.04   [-2,2]: Chebyshev    123.20, random    -94.61 <=    234.07
+(c) n=200  circle:   1059.66 <=   1259.66   [-2,2]: Chebyshev   1198.68, random  -4454.22 <=   2319.33
+(d) circle greedy    tau=1.00: max ratio lhs/rhs in E.3 = 0.353
+(d) circle adversary tau=0.30: max ratio lhs/rhs in E.3 = 0.325
+(d) circle adversary tau=0.05: max ratio lhs/rhs in E.3 = 0.283
+(d) circle random    tau=0.05: max ratio lhs/rhs in E.3 = 0.310

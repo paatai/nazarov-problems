@@ -37,10 +37,11 @@ Section~12.4 ``The skeleton topology'', Question~12.6 (p.~53 of the arXiv v3 PDF
 (2) Attributed in N.~Holden, Y.~Peres and A.~Zhai, \emph{Gravitational allocation for uniform points on the sphere}, Ann.\
 Probab.\ \textbf{49} (2021); DOI 10.1214/20-AOP1452; arXiv:1704.08238~\cite{HPZ21}, Section~1.1, paragraph before Theorem~4.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: structure theorem and the bound $M\le2N-4$ for
-all $N$; the realized skeletons for $N\le2$; two realized skeletons for $N=3$; second pass (verified): for $N=3$ almost every configuration
-is Morse--Smale, the positions of all critical points are determined, and the dumbbell never occurs, so every skeleton is one of five explicit
-maps --- see the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: for every $N\ge2$ and every Morse--Smale
+configuration (all critical points nondegenerate, no trajectory joining two saddles) every vertex of the skeleton has degree at least two; for $N=3$
+the skeleton is almost surely one of three explicit maps: the figure-eight, the theta graph or the digon with a loop, and the first two occur with
+positive probability; for $N\le2$ the skeletons are determined; for all $N$ there are a structure theorem and the bound $M\le2N-4$ for the number of
+vertices. Open: whether the digon with a loop occurs for $N=3$, and the classification for $N\ge4$ --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -106,18 +107,72 @@ configurations of positive measure.
   \cite[\S4, Example]{Tyu23}. This is true only for a part of the configurations: if the three zeros are close to one point, then $V$ has one maximum and two
   saddles, and the skeleton is the figure-eight, also after small perturbations (see the section \emph{Our progress}, where both graphs are
   shown to occur with positive probability). These papers do not discuss which other graphs occur.
+\item \emph{A related Neumann problem.} Let $D$ be a domain on the sphere that is bounded by trajectories, with exactly one of the points $a_i$ on its boundary
+  and none inside. Up to a factor and a constant, $V$ is in $D$ the Neumann Green's function with pole on the boundary, which appears in the narrow escape
+  problem; for a sphere with a small cap removed its asymptotic behaviour is known \cite{SSH06}. We found no statement on its critical points. For
+  eigenfunctions of the first positive Neumann eigenvalue, a different problem, the absence of interior critical points was proved in 2026 on simply connected Lipschitz domains of
+  the sphere whose closure lies in an open hemisphere and whose eigenvalue is larger than $2$ \cite{DJYZ26} (preprint; automated assistance disclosed by the authors).
 \item \emph{Most recent confirmation of openness:} Holden--Peres--Zhai (2021) address only the counting aspect; no
-  characterization was found in the works citing~\cite{NSV07} (71 in OpenAlex) or in arXiv and web searches (2026-12-06).
+  characterization was found in the works citing~\cite{NSV07} (71 in OpenAlex) or in arXiv and web searches (2026-12-06; repeated on 2026-12-22).
 \end{itemize}
 
 \section{Our progress}
 verified (passed hostile audit and blind reconstruction) --- partial
 
 \begin{quote}
-\textbf{Structure (every $N$).} For every Morse--Smale configuration (all critical points nondegenerate, no trajectory joining two saddles)
-the skeleton is connected; its faces are the $N$ basins, which are topological
-discs of spherical area $4\pi/N$ (known \cite[Proposition~1]{HPZ21}); the numbers $M$ of maxima and $S$ of saddles satisfy $S=N+M-2$; and a saddle is
-an isthmus of the skeleton exactly when it lies on a loop. Almost surely all critical points are nondegenerate (known in an equivalent form).
+\textbf{Terms.} Trajectories are the integral curves of $-\nabla V$; so $V$ decreases along them, and most of them end at one of the points $a_i$. A configuration is
+\emph{Morse--Smale} if all critical points of $V$ are nondegenerate, hence local maxima or saddles, and no trajectory joins two saddles. From a saddle two
+\emph{descending separatrices} lead to points $a_i$, and two \emph{ascending separatrices} come to it from local maxima; these two, together with the saddle, form an edge of the
+skeleton. The \emph{degree} of a vertex is the number of ascending separatrices that come from it; so a loop counts twice.
+
+\textbf{No vertex of degree one (every $N\ge2$; third pass).} \emph{For every Morse--Smale configuration of $N\ge2$ points every vertex of the skeleton has degree at least two.
+If both descending separatrices of a saddle end at the same $a_i$, then each of the two domains bounded by them contains another point of the configuration.} For $N=3$
+this excludes the two maps with a pendant edge (see below). Since almost every configuration of three points is Morse--Smale, the skeleton of three points is
+almost surely the figure-eight, the theta graph or the digon with a loop; in particular it has no isthmus.
+
+\emph{Proof.} (1) \emph{One sink.} We use the following theorem. \emph{Let $D$ be a simply connected domain on the unit sphere of area at most $2\pi$ and $k>0$. The solution of $\Delta_SV=-k$
+in $D$ with zero normal derivative and one point sink on the boundary has no critical point in $D$.} (The boundary conditions are understood in the weak sense and the sink sits
+at a prime end; nothing is assumed about $\partial D$. The area must be restricted: for spherical caps of area larger than $3\pi$ the statement is false.)
+
+(2) \emph{Reduction.} Let both descending separatrices of a saddle $s$ end at $a$, let $J$ be the closed curve that they form, and suppose that a component $D$ of its
+complement contains no $a_i$. In $D$ we have $\Delta_SV=-N/2$. The curve $J\setminus\{a\}$ is smooth, also at $s$, and the normal derivative of $V$ vanishes on it; near $a$, $V$ is
+$\log|z-a|$ plus a smooth function; and by Green's formula $D$ has area at most $4\pi/N\le2\pi$. So the theorem applies, and $V$ has no critical point in $D$. But one of the two ascending
+separatrices of $s$ lies in $D$ and comes from a local maximum in $D$: a contradiction. Now let $m$ be a vertex of degree at most one. All nonconstant trajectories
+from $m$, with at most one exception, end at points $a_i$, and the end point is locally constant; so they end at one point $a$. If there is no exception, they fill
+$\widehat{\C}\setminus\{a\}$, and $N=1$. Otherwise the exceptional trajectory ends at a saddle $s$, and the trajectories close to it on its two sides follow the two descending
+separatrices of $s$; so both of these end at $a$, and the trajectories from $m$ fill a component of the complement of $J$, which therefore contains no $a_i$. This was just excluded.
+
+(3) \emph{Proof of the theorem in (1).} Let $\Phi:\mathbb D\to D$ be conformal, $\Phi(0)=x_0$, with the sink at $\Phi(s_0)$, $|s_0|=1$, and let $\rho=|\Phi'|^2/(1+|\Phi|^2)^2$ in a
+stereographic coordinate; the area of $D$ is $4\int_{\mathbb D}\rho\,dA$. With the explicit Neumann function of the disc one finds that $\nabla V(x_0)=0$ if and only if
+$\int_{\mathbb D}(\eta^{-1}+\bar\eta)\rho\,dA=2\bar s_0\int_{\mathbb D}\rho\,dA$. This is impossible by the following inequality, applied to $\psi=\Phi$: \emph{for every nonconstant
+meromorphic function $\psi$ in $\mathbb D$ such that $\rho=|\psi'|^2/(1+|\psi|^2)^2$ satisfies $\int_{\mathbb D}\rho\,dA\le\frac\pi2$,}
+\begin{equation}\label{eq:ineq}
+\Bigl|\int_{\mathbb D}\Bigl(\frac1\eta+\bar\eta\Bigr)\rho\,dA\Bigr|<2\int_{\mathbb D}\rho\,dA .
+\end{equation}
+
+(4) \emph{Proof of \eqref{eq:ineq}.} Write $\psi=g_1/g_0$ with holomorphic $g_0,g_1$ without common zeros, and replace $\eta$ by $r\eta$, $r<1$. Let $q$ be the holomorphic
+function without zeros for which $f=q\cdot(g_0,g_1)=\sum_{n\ge0}f_n\eta^n$, $f_n\in\C^2$, has norm $1$ on the unit circle. Then $\frac14\Delta\log\|f\|^2=\rho$, $\sum\|f_n\|^2=1$ and
+$\sum\langle f_{n+1},f_n\rangle=0$. With $\lambda=\frac1\pi\int\rho\,dA\le\frac12$ and $\beta=\langle f_1,f_0\rangle/\|f_0\|^2$, Green's formula gives
+\[
+\lambda=\sum_{n\ge1}n\|f_n\|^2,\qquad
+\frac1\pi\int_{\mathbb D}\Bigl(\frac1\eta+\bar\eta\Bigr)\rho\,dA=2\sum_{n\ge1}n\langle f_{n+1},f_n\rangle-\beta .
+\]
+Let $P=1-\|f_0\|^2=\sum_{n\ge1}\|f_n\|^2\le\lambda$. By the Cauchy--Schwarz inequality the last sum has modulus at most $\sqrt{\lambda(\lambda-P)}$. Moreover
+$\langle f_1,f_0\rangle=-\sum_{n\ge1}\langle f_{n+1},f_n\rangle$ has modulus at most $P-\frac12\|f_1\|^2$, and $\|f_1\|\ge|\beta|\,\|f_0\|$; hence $(1+|\beta|)^2\le\frac{1+P}{1-P}$. As
+$\lambda-\sqrt{\lambda(\lambda-P)}$ decreases in $\lambda$ and $\lambda\le\frac12$, the right-hand side has modulus at most $2\lambda-\delta(P)$ with
+\[
+\delta(P)=2-\sqrt{1-2P}-\sqrt{\tfrac{1+P}{1-P}} .
+\]
+The function $\delta$ is positive and increasing on $(0,\frac12]$; for the first statement one uses $(2-4P+P^2)^2-4(1-P)^2(1-2P)=P^4$. Since $P>0$ increases with $r$, the
+strict inequality remains true for $r\to1$. \hfill$\square$
+
+\emph{Credit.} For the Gaussian entire function the corresponding theorem is Theorem~B of problem N068. There $D$ is a plane domain, the density of the source is constant for the flat metric,
+the area is finite but otherwise arbitrary, and the inequality that replaces \eqref{eq:ineq} is a sum of squares; the reduction (2) is the same. New on the sphere is the inequality \eqref{eq:ineq} and the
+condition on the area. As far as we can tell, the results of this paragraph are not in the literature.
+
+\textbf{Structure (every $N$).} For every Morse--Smale configuration the skeleton is connected; its faces are the $N$ basins, which are topological
+discs of spherical area $4\pi/N$ (known \cite[Proposition~1]{HPZ21}); the numbers $M$ of maxima and $S$ of saddles satisfy $S=N+M-2$; and an edge is an isthmus of the skeleton
+exactly when both descending separatrices of its saddle end at the same point $a_i$. Almost surely all critical points are nondegenerate (known in an equivalent form).
 
 \textbf{Critical points.} In a chart where no $a_i$ is at $\infty$, with $p(z)=\prod(z-a_i)$, the critical points of $V$ are the fixed points of the
 anti-holomorphic map $z\mapsto\overline{R(z)}$, $R=p'/(Np-zp')$, and a nondegenerate critical point is a maximum exactly when it is attracting
@@ -126,35 +181,44 @@ attained for $N=3$ and for the vertices of the regular tetrahedron, octahedron a
 bound of Kidambi--Newton, 2000.)
 
 \textbf{Small $N$.} For $N=1$ the skeleton is a single vertex and for $N=2$ it is determined exactly. For $N=3$ both the figure-eight (one vertex with
-two loops) and the theta (two vertices joined by three edges; for the symmetric configuration due to Tyurin, see Section~\ref{sec:prev}) occur with positive probability, and every skeleton for $N=3$ belongs to an explicit
-list of six embedded maps: these two, the digon with a loop, the dumbbell (two vertices with a loop each, joined by an edge), and two maps formed by a
-figure-eight with a pendant edge.
+two loops) and the theta (two vertices joined by three edges; for the symmetric configuration due to Tyurin, see Section~\ref{sec:prev}) occur with positive probability, and the
+skeleton of every Morse--Smale configuration belongs to an explicit list of six embedded maps: these two, the digon with a loop (two vertices joined by two edges, and a loop at one of them),
+the dumbbell (two vertices with a loop each, joined by an edge), and two maps formed by a figure-eight with a pendant edge. The last two do not occur by the first result above, and the
+dumbbell does not occur by the next one.
 
 \textbf{Three points (second pass).} Up to rotations, configurations of three points are parametrized by the open unit ball of $\R^3$, on which
-relabelling and reflection act by a group of order $12$. On a chamber of this group all critical points of $V$ are located explicitly (Theorem~A):
+relabelling and reflection act by a group of order $12$. On a chamber of this group all critical points of $V$ are located explicitly (Theorem~A of the paper):
 there are always one maximum and two saddles in fixed regions and, in addition, either no critical point, or one maximum and one saddle, or, on a null
 surface, one degenerate critical point that is not a maximum; the parameters in the chamber with two maxima form a connected open set $\Omega$, on
-which all five critical points are nondegenerate. Building on this, Lemma~P (no saddle connection persists on an open set of configurations) holds for
-$N=3$, so almost every configuration of three points is Morse--Smale; the dumbbell never occurs, so every skeleton for $N=3$ is one of the other five
-maps; and a Morse--Smale configuration with one maximum has the figure-eight as its skeleton. These results are new as far as we can tell; that there
+which all five critical points are nondegenerate. Building on this, one shows for $N=3$ that saddle connections do not persist on an open set of configurations, so
+almost every configuration of three points is Morse--Smale; that the dumbbell never occurs; and that a Morse--Smale configuration with one maximum has the figure-eight as its
+skeleton. These results are new as far as we can tell; that there
 are three or five critical points in the nondegenerate case also follows from Kidambi's count of the stagnation points of three vortices (1999).
 
-\noindent\emph{Still open:} whether only the figure-eight and the theta occur for $N=3$ (Conjecture~C, supported by random sampling; it would follow
-from Statement~B, which is equivalent to the absence of saddle connections at the parameters in $\Omega$ and is proved near parts of the boundary of
-$\Omega$); the classification for $N\ge4$, where Lemma~P, which would give almost sure Morse--Smale, is also open.
+\noindent\emph{Still open.} \emph{$N=3$:} whether the digon with a loop occurs. We conjecture that it does not; random samples show only the figure-eight and the theta graph. It
+would be enough to show that no configuration in $\Omega$ has a saddle connection, which is proved near parts of the boundary of $\Omega$.
+
+\noindent\emph{$N\ge4$:} whether almost every configuration is Morse--Smale (it would suffice that saddle connections do not persist on open sets), and the
+classification of the skeletons that occur.
 \end{quote}
 
 The proofs in this section were generated using Grok Bot using Grok Build.
 
-Audit record: \texttt{targets/sphere-skeletons/AUDIT.md}.\\
+\noindent Audit records: \texttt{targets/skeleton-sphere-pendant/AUDIT.md} (third pass),\\
+\texttt{targets/sphere-skeletons/AUDIT.md} (first and second pass).\\
 Paper: Curated by Paata Ivanisvili, \emph{Skeletons of gravitational allocation for random points on the sphere}
-(\texttt{paper/sphere-skeletons/main.pdf}; version~2.1, 34~pp., final; version~2 passed two independent paper audits, version~2.1 adds credits only).
+(\texttt{paper/sphere-skeletons/main.pdf}; version~2.1, 34~pp., final; version~2 passed two independent paper audits, version~2.1 adds credits only). The paper
+was written before the third pass and still lists the two maps with a pendant edge as open.
 
 \begin{thebibliography}{99}
+\bibitem{DJYZ26} H.~Deng, X.~Jiang, X.~Yang and J.~Zou, \emph{Strict hot spots of second Neumann eigenfunctions on simply connected Lipschitz domains in
+two-dimensional space forms}, preprint, 2026, arXiv:2611.38451.
 \bibitem{HPZ21} N.~Holden, Y.~Peres and A.~Zhai, \emph{Gravitational allocation for uniform points on the sphere}, Ann.\
 Probab.\ \textbf{49} (2021); DOI 10.1214/20-AOP1452; arXiv:1704.08238.
 \bibitem{NSV07} F.~Nazarov, M.~Sodin and A.~Volberg, \emph{Transportation to random zeroes by the gradient flow}, Geom.\
 Funct.\ Anal.\ \textbf{17} (2007), no.~3, 887--935; arXiv:math/0510654.
+\bibitem{SSH06} A.~Singer, Z.~Schuss and D.~Holcman, \emph{Narrow escape, Part III: Non-smooth domains and Riemann surfaces}, J.\ Stat.\ Phys.\ \textbf{122} (2006),
+no.~3, 491--509; DOI 10.1007/s10955-005-8028-4; arXiv:math-ph/0412051.
 \bibitem{Tyu15} N.~A.~Tyurin, \emph{Special Bohr--Sommerfeld geometry}, preprint, 2015, arXiv:1508.06804.
 \bibitem{Tyu23} N.~A.~Tyurin, \emph{Special Bohr--Sommerfeld geometry: variations}, Izv.\ Math.\ \textbf{87} (2023), no.~3, 595--615;
 DOI 10.4213/im9374e; arXiv:2104.12461.

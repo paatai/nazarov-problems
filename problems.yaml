@@ -6142,6 +6142,8 @@ problems:
   - label: G. Kun, arXiv:2106.02013 (preprint); asks for which groups every free p.m.p. ergodic action has measurable perfect matchings
     url: https://arxiv.org/abs/2106.02013
     locator: Question 5.1
+  papers:
+  - fiid-perfect-matchings
   target: fiid-matching-exponential
   progress: full
   result: solved

@@ -44,7 +44,7 @@
 \keywords{Backward uniqueness, degenerate evolution equation, parabolic equation, coercive non-symmetric form, Gevrey class, quasi-analytic class, Denjoy--Carleman theorem, kinetic equations}
 
 \begin{abstract}
-Nazarov and Zumbrun proved that the bounded solutions of the degenerate evolution equation $\frac{d}{dt}(Ax)=-x+\cG(x)$ in a Hilbert space are smooth and decay exponentially, if $A$ is bounded and self-adjoint and $\cG$ is smooth with bounded derivatives, $\cG(0)=0$ and $\sup\|D\cG\|\le\frac14$. They asked whether two bounded solutions that agree for all large times must agree for all positive times. We show that the answer is no, even if $\sup\|D\cG\|$ is as small as one likes and $\cG$ is of Gevrey order $s$, for any given $s>1$. More precisely, let $M$ be a sequence with $(M_l/l!)$ log-convex. Then backward uniqueness holds for all $A$ and all such $\cG$ of the Denjoy--Carleman class $C\{M\}$ if and only if this class is quasi-analytic; the positive part is known. The counterexample comes from an explicit scalar parabolic equation on the circle, $u_t=(b(x)\partial_x)^2u+q(t,x)u$, where $b$ is real-analytic, complex-valued and close to $1$, and $q$ is smooth and small. It has a smooth solution that vanishes identically for $t\ge t_*$ and has no zeros for $t<t_*$. This also gives a negative answer to a question of Lions and Malgrange on parabolic equations whose coercive forms are smooth in time but not symmetric; here, too, quasi-analyticity in time is the exact condition. Finally we study how the answer depends on $A$. Backward uniqueness holds for all smooth $\cG$ as above if $A$ has few eigenvalues near $0$, for instance if $A=\diag(2^{-n})$. It fails for some $\cG$ if there are many, for instance if $A=\diag(n^{-a})$ with $a>0$, and also if $A$ is the multiplication operator of the kinetic application. We prove nothing about analytic nonlinearities, such as the quadratic one of the Boltzmann equation.
+Nazarov and Zumbrun proved that the bounded solutions of the degenerate evolution equation $\frac{d}{dt}(Ax)=-x+\cG(x)$ in a Hilbert space are smooth and decay exponentially, if $A$ is bounded and self-adjoint and $\cG$ is smooth with bounded derivatives, $\cG(0)=0$ and $\sup\|D\cG\|\le\frac14$. They asked whether two bounded solutions that agree for all large times must agree for all positive times. We show that the answer is no, even if $\sup\|D\cG\|$ is as small as one likes and $\cG$ is of Gevrey order $s$, for any given $s>1$. More precisely, let $M$ be a sequence with $(M_l/l!)$ log-convex. Then backward uniqueness holds for all $A$ and all such $\cG$ of the Denjoy--Carleman class $C\{M\}$ if and only if this class is quasi-analytic; the positive part is proved in a companion paper. The counterexample comes from an explicit scalar parabolic equation on the circle, $u_t=(b(x)\partial_x)^2u+q(t,x)u$, where $b$ is real-analytic, complex-valued and close to $1$, and $q$ is smooth and small. It has a smooth solution that vanishes identically for $t\ge t_*$ and has no zeros for $t<t_*$. This also gives a negative answer to a question of Lions and Malgrange on parabolic equations whose coercive forms are smooth in time but not symmetric; here, too, quasi-analyticity in time is the exact condition. Finally we study how the answer depends on $A$. Backward uniqueness holds for all smooth $\cG$ as above if $A$ has few eigenvalues near $0$, for instance if $A=\diag(2^{-n})$. It fails for some $\cG$ if there are many, for instance if $A=\diag(n^{-a})$ with $a>0$, and also if $A$ is the multiplication operator of the kinetic application. We prove nothing about analytic nonlinearities, such as the quadratic one of the Boltzmann equation.
 \end{abstract}
 
 \maketitle
@@ -114,7 +114,7 @@ and let $\zeta$ be an even $C^\infty$ function with values in $[0,1]$, $\zeta=1$
 \[
 u(t,x)=U(t,x)+U(t,\pi-x),\qquad q=\frac{u_t-(b\,\partial_x)^2u}u\qquad(0\le t<t_*).
 \]
-In Section~\ref{s:short} we show that $u$ has no zeros and that $q$ is smooth up to $t=t_*$, where all its derivatives vanish.
+In Section~\ref{s:short} we show that $u$ has no zeros and that $q$ is smooth up to $t=t_*$, where all its derivatives vanish; for small $t_*$ it is of Gevrey order $2$ in $t$ (Remark~\ref{rem:gevrey2}).
 
 The next result concerns the setting of Lions and Malgrange \cite{LM}. Let $V\subset H$ be complex Hilbert spaces, $V$ dense in $H$ with continuous embedding; $\|\cdot\|$ is the norm of $V$, and $(\cdot,\cdot)$, $|\cdot|$ are the inner product and the norm of $H$. For $0\le t\le T$ let $a(t;\cdot,\cdot)$ be a continuous sesquilinear form on $V$. We say that the family is of class $C\{M\}$ if $t\mapsto a(t;\cdot,\cdot)$ is of class $C\{M\}$ on $[0,T]$, with values in the Banach space of continuous sesquilinear forms on $V$.
 
@@ -146,7 +146,7 @@ then there are $\cG$ satisfying \eqref{eq:G} with $\sup\|D\cG\|\le\gamma$, a tim
 \end{enumerate}
 \end{theorem}
 
-Part (a) applies if $N_k\le C_1^{-1}\log k$ for all large $k$, and if $\liminf_kN_k<\infty$; examples are $A=\diag(\varrho^{-n})$ with $\varrho>1$ and $A=\diag(e^{-n^p})$ with $p\ge1$. Part (c) applies, for every $\gamma$, to $A=\diag(n^{-a})$ with $a>0$, to $A=\diag(e^{-n^p})$ with $0<p<1$, and to every $A$ whose spectrum contains an interval $(0,\eta)$. The last case includes the multiplication by $\xi_1(1+|\xi|^2)^{-1/2}$ on $L^2(\R^3)$; up to unitary equivalence this is the operator $A$ of \cite[Section~4]{NZ}. The map $\cG$ is constructed for this purpose; it is not the collision operator.
+Part (a) applies if $N_k\le C_1^{-1}\log k$ for all large $k$, and if $\liminf_kN_k<\infty$; examples are $A=\diag(\varrho^{-n})$ with $\varrho>1$ and $A=\diag(e^{-n^p})$ with $p\ge1$. Part (c) applies, for every $\gamma$, to $A=\diag(n^{-a})$ with $a>0$, to $A=\diag(e^{-n^p})$ with $0<p<1$, and to every $A$ whose spectrum contains an interval $(0,\eta)$. The last case includes the multiplication by $\xi_1(1+|\xi|^2)^{-1/2}$ on $L^2(\R^3)$; up to unitary equivalence this is the operator $A$ in the form $Aw_z=Q(w,w)$ of the steady Boltzmann equation \cite[Section~4]{NZ}. The further reductions that lead from there to \eqref{eq:main} change this operator; for hard spheres part (c) applies to the reduced operator, too (Remark~\ref{rem:reduced}). The map $\cG$ is constructed for this purpose; it is not the collision operator.
 
 So for operators with regularly distributed eigenvalues the border is at about $\log k$ eigenvalues of size comparable to $2^{-k}$: a small multiple of $\log k$ is not enough for a counterexample, and a number that is large compared with $\log k$ is enough. Part (b) shows that the windows in (c) must be narrow. For instance, $A=\bigoplus_n2^{-n}I_{\R^n}$ has the gaps $(2^{-n-1},2^{-n})$ of relative size $\frac13>\frac14$, so backward uniqueness holds under \eqref{eq:G}, although $N_k\ge k$.
 
@@ -155,15 +155,15 @@ So for operators with regularly distributed eigenvalues the border is at about $
 \begin{quote}
 En particulier le th\'eor\`eme 1.1 est il encore vrai si l'on suppose que $a(t;u,v)$ est suffisamment r\'eguli\`ere en $t$, mais v\'erifie seulement la condition suivante: il existe $\lambda$ tel que $\re a(t;v,v)+\lambda|v|^2\ge\alpha\|v\|^2$, $\alpha>0$, pour tout $v\in V$?
 \end{quote}
-(In particular, is Theorem~1.1 still true if one assumes that $a(t;u,v)$ is sufficiently regular in $t$, but satisfies only the following condition: there is $\lambda$ such that \dots?) For forms that do not depend on $t$ the answer is yes \cite[Remark~11]{Jo}. Backward uniqueness for $u'=A(t)u$ with sectorial operators $A(t)$ is also posed in the problem list \cite[Problem~27]{OP}. Theorem~\ref{thm:LM} shows that for forms that are $C^\infty$, or of Gevrey order $s>1$, in $t$ the answer is no.
+(In particular, is Theorem~1.1 still true if one assumes that $a(t;u,v)$ is sufficiently regular in $t$, but satisfies only the following condition: there is $\lambda$ such that \dots?) For forms that do not depend on $t$ the answer is yes \cite[Remark~11]{Jo}. It is also yes for forms that are analytic in $t$, because then the solutions are analytic in $t$ \cite{KT}, and, more generally, for forms of class $C\{M\}$ if $M$ is strongly log-convex and quasi-analytic and $M_{j+l}\le C^{j+l}M_jM_l$ for all $j,l\ge0$. Indeed, the operators of such forms satisfy the bounds for resolvents under which Tanabe \cite[Theorem~3.3]{Ta} proved that the solutions are of class $C\{M\}$ on $[\delta,T]$ for every $\delta>0$, and the Denjoy--Carleman theorem applies. So for such $M$ the implication (i)$\Rightarrow$(ii) of Theorem~\ref{thm:LM} is known. The question of backward uniqueness for $u'=A(t)u$ with sectorial operators $A(t)$ is also on the problem list \cite[Problem~27]{OP}. Theorem~\ref{thm:LM} shows that for forms that are $C^\infty$, or of Gevrey order $s>1$, in $t$ the answer is no.
 
-\emph{Smooth coefficients.} For the Cauchy problem for elliptic equations with multiple complex characteristics, non-uniqueness with smooth coefficients is classical. For every finite $m$, Pli\'s \cite{Pl1} constructed an elliptic first order system in two variables without uniqueness, whose leading coefficients are constant Jordan blocks and whose other coefficients are of class $C^m$. The mechanism of our Section~\ref{s:many} is his: in each block the solution decays first slowly and then fast, and it is passed to faster and faster blocks by very small terms, infinitely often in finite time. As only positive frequencies occur in his example, it contains, after a change of notation, an example for the linear equation \eqref{eq:lin} below, with $A>0$ and a coupling of class $C^m$; this is not stated there. Pli\'s \cite{Pl2} also constructed elliptic operators with $C^\infty$ coefficients without uniqueness. We could not consult this paper; it is described in \cite{Al,Mat}. So a $C^\infty$ version, without Gevrey bounds, of our results on linear equations may be implicit there.
+\emph{Smooth coefficients.} For the Cauchy problem for elliptic equations with multiple complex characteristics, non-uniqueness with smooth coefficients is classical. For every finite $m$, Pli\'s \cite{Pl1} constructed an elliptic first order system in two variables without uniqueness, whose leading coefficients are constant Jordan blocks and whose other coefficients are of class $C^m$. The mechanism of our Section~\ref{s:many} is his: in each block the solution decays first slowly and then fast, and it is passed to faster and faster blocks by very small terms, infinitely often in finite time. As only positive frequencies occur in his example, it contains, after a change of notation, an example for the linear equation \eqref{eq:lin} below, with $A>0$ and a coupling of class $C^m$; this is not stated there. Pli\'s \cite{Pl2} also constructed elliptic operators with $C^\infty$ coefficients without uniqueness. We could not consult this paper; it is described in \cite{Al,Mat}. So a $C^\infty$ version, without Gevrey bounds, of our results on linear equations may be implicit there. For the operator $\partial_t^2-2\partial_x\partial_y$, which is not elliptic, H\"ormander \cite{Ho2} refined an example of Alinhac and Baouendi: uniqueness in the Cauchy problem can fail if a term $a(t,x,y)u$ is added, where $a$ belongs to every Gevrey class of order larger than~$1$. He also starts from the fundamental solution of the heat equation, with complex time, and he leaves open whether his condition on the class, which is stronger than non-quasi-analyticity, is essential.
 
-\emph{Other results.} For parabolic equations with a symmetric principal part, backward uniqueness can fail if the coefficients are only H\"older continuous in time \cite{Mi}; the exact condition on the modulus of continuity is in \cite{DP}. Positive results are in \cite{AN1,AN2,BT,Gh,Ku}. For \eqref{eq:main}, backward uniqueness is known if $A$ has closed range or $A\le0$ and the Lipschitz constant of $\cG$ is less than $1$ (these cases are contained in Theorem~\ref{thm:A}(b)), and if $A\ge0$ is injective, \eqref{eq:G} holds and $D\cG(z)$ is self-adjoint for every $z$ \cite[Theorem~1.3]{Iv1}.
+\emph{Other results.} For parabolic equations with a symmetric principal part, backward uniqueness can fail if the coefficients are only H\"older continuous in time \cite{Mi}, even with every exponent less than $1$ \cite{Ma}; the exact condition on the modulus of continuity is in \cite{DP}. Positive results are in \cite{AN1,AN2,BT,Gh,Ku}. Watanabe \cite{Wa} proved backward uniqueness for equations $u_t+(-\ii\partial_x)^{2m}u+\dots=0$ on an interval, where the dots stand for terms of lower order and the boundary conditions satisfy a regularity condition but need not be symmetric; for some other boundary conditions he shows, with a function of Tychonoff's type, that it fails. If $\mathcal A$ is positive with compact inverse and the gaps between its eigenvalues are bounded, there is a smooth bounded coupling $\Phi$, periodic in time, such that all solutions of $v'+\mathcal Av=\Phi(t)v$ decay faster than exponentially as $t\to\infty$ \cite{EKZ}. Here we need solutions that vanish in finite time. For \eqref{eq:main}, backward uniqueness is known if $A$ has closed range or $A\le0$ and the Lipschitz constant of $\cG$ is less than $1$ (these cases are contained in Theorem~\ref{thm:A}(b)), and if $A\ge0$ is injective, \eqref{eq:G} holds and $D\cG(z)$ is self-adjoint for every $z$ \cite[Theorem~1.3]{Iv1}.
 
-\emph{Tools.} The function $W$ in \eqref{eq:elem} is the heat kernel at a complex point, and the functions that replace it in Section~\ref{s:classes} are of the kind that Tychonoff \cite{Ty} used for the heat equation on the line. It is well known that operators such as $(b\partial_x)^2$, which are not normal, have approximate eigenfunctions with exponentially small errors far from the spectrum \cite{Da,DSZ}. The passage from a linear equation with a time dependent coupling to an autonomous nonlinear one by an additional unknown is standard; compare \cite{Me,EKZ}. The proof of Theorem~\ref{thm:A}(a) uses the resolvent method of Lyubi\v{c} \cite{Ly}, Agmon and Nirenberg \cite{AN1} and Friedman \cite{Fr}. Solutions of parabolic differential equations that are quasi-analytic in time are studied in \cite{KR}.
+\emph{Tools.} The function $W$ in \eqref{eq:elem} is the heat kernel at a complex point, and the functions that replace it in Section~\ref{s:classes} are of the kind that Tychonoff \cite{Ty} used for the heat equation on the line. It is well known that operators such as $(b\partial_x)^2$, which are not normal, have approximate eigenfunctions with exponentially small errors far from the spectrum \cite{Da,DSZ}. The passage from a linear equation with a time dependent coupling to an autonomous nonlinear one by an additional unknown is standard; compare \cite{Me,EKZ}. The proof of Theorem~\ref{thm:A}(a) uses the resolvent method of Lyubi\v{c} \cite{Ly}, Agmon and Nirenberg \cite{AN1} and Friedman \cite{Fr}. Kannai and Raimondo \cite{KR} proved for parabolic differential equations with coefficients in quasi-analytic classes that the solutions are quasi-analytic in all variables, and hence unique, if the data do not grow too fast.
 
-As far as we know, Theorems~\ref{thm:main} and~\ref{thm:pde}, the equivalence in Theorem~\ref{thm:LM}, and Theorem~\ref{thm:A}(a) and~(c) are new.
+As far as we know, Theorems~\ref{thm:main} and~\ref{thm:pde}, the implication (ii)$\Rightarrow$(i) in Theorem~\ref{thm:LM}, and Theorem~\ref{thm:A}(a) and~(c) are new. Theorem~\ref{thm:A}(b) is a simple consequence of a gap condition; such conditions are well known in the theory of inertial manifolds, see \cite{EKZ}.
 
 \subsection{Idea of the proofs}
 The difference $e=x_1-x_2$ of two solutions of \eqref{eq:main} satisfies
@@ -598,6 +598,8 @@ We use the following identity. Let $A$ be bounded and self-adjoint, let $I\subse
 \end{equation}
 This is \cite[Lemma~2.3]{NZ}; it follows by mollification in $t$.
 
+The next proposition contains the implication (i)$\Rightarrow$(ii) of Theorem~\ref{thm:LM}. For injective $A\ge0$, and under the additional condition on $M$ in Subsection~\ref{ss:known}, it also follows from \cite[Theorem~3.3]{Ta}. The proof below is an energy method as in \cite{NZ}. It uses neither the sign of $A$ nor that condition.
+
 \begin{proposition}\label{prop:forms}
 Let $M$ be strongly log-convex and quasi-analytic. Let $A$ be a bounded self-adjoint operator on a complex Hilbert space $\HH$, and let $B\in C^\infty([0,T];\cL(\HH))$ be of class $C\{M\}$ with $\re\ip{B(t)v}v\ge\alpha|v|^2$ for all $t$ and $v$, where $\alpha>0$. If $e\in L^2(0,T;\HH)$, $Ae\in H^1(0,T;\HH)$, $(Ae)'=-B(t)e$ almost everywhere, and $(Ae)(T)=0$, then $e=0$.
 \end{proposition}
@@ -895,6 +897,12 @@ By \eqref{eq:f0}, $|f_0|/a_0+\Lambda\sup\|P\|\le\frac c8+\frac\gamma4<\gamma$. S
 \subsection{The examples}
 Here $\varrho>1$ is arbitrary. Let $A=\diag(e^{-n^p})$ with $p\ge1$, or $A=\diag(\varrho^{-n})$. The numbers $n^p$, or $n\log\varrho$, have gaps that are bounded from below, and $N_k$ counts those that lie in an interval of length $2\log11$. So $N_k$ is bounded, and (a) applies. Let $A=\diag(e^{-n^p})$ with $0<p<1$. The eigenvalue $e^{-n^p}$ lies in $(\varrho^{-k-1},\varrho^{-k}]$ if $k\log\varrho\le n^p<(k+1)\log\varrho$. This holds for at least $c'k^{1/p-1}-1$ integers $n$, with $c'>0$ depending on $p$ and $\varrho$. So \eqref{eq:many} holds for every $\varrho>1$. For $A=\diag(n^{-a})$ the condition is $\varrho^{k/a}\le n<\varrho^{(k+1)/a}$, and the number of these $n$ grows exponentially. If $(0,\eta)\subset\sigma(A)$, then for large $k$ the spectral projection for $(\varrho^{-k-1},\varrho^{-k}]$ has infinite rank.
 
+\begin{remark}\label{rem:reduced}
+Theorem~\ref{thm:A}(c) also applies, for every $\gamma$, to the operator in \eqref{eq:main} to which the steady Boltzmann equation for hard spheres is reduced near a noncharacteristic equilibrium. We use the following facts \cite{PZ,Zu}. In suitable variables the equation is $Aw_z=Q(w,w)$, where $A$ is the multiplication by $a(\xi)=\xi_1(1+|\xi|^2)^{-1/2}$ on a weighted $L^2$ space on $\R^3$. The linearization of $Q$ at the equilibrium is self-adjoint and equal to $-\nu_0+K$, where $K$ is compact and $\nu_0$ is the multiplication by the function $\nu_0(\xi)=c_0(1+|\xi|^2)^{-1/2}\int_{\R^3}|\xi-\xi_*|\,m(\xi_*)\,d\xi_*$ that comes from the loss term of $Q$, with $c_0>0$ and a Maxwellian density $m$; this function is continuous, and its values lie in a compact subset of $(0,\infty)$. The kernel of the linearization has finite dimension, and the linearization is negative definite on the orthogonal complement $\mathbb V$ of this kernel; let $E$ be its restriction to $\mathbb V$. The equilibrium is noncharacteristic if the compression of $A$ to the kernel is invertible. The reduced operator is then $(-E)^{-1/2}\,\Gamma\,(-E)^{-1/2}$ on $\mathbb V$, where $\Gamma$ differs from the compression of $A$ to $\mathbb V$ by an operator of finite rank.
+
+As $\mathbb V$ has finite codimension, compression to $\mathbb V$ is multiplicative up to operators of finite rank. So, modulo compact operators, $-E$ is the compression of $\nu_0$, $(-E)^{-1/2}$ is the compression of $\nu_0^{-1/2}$ (continuous functional calculus in the Calkin algebra), and the reduced operator is the compression of the multiplication by $a/\nu_0$. By Weyl's theorem the reduced operator and this multiplication have the same essential spectrum. The function $a/\nu_0$ is continuous, vanishes for $\xi_1=0$ and is positive for $\xi_1>0$, so its range contains an interval $[0,\eta]$ with $\eta>0$. Hence, for large $k$, the interval $(\varrho^{-k-1},\varrho^{-k}]$ contains points of the essential spectrum in its interior, its spectral projection has infinite rank, and \eqref{eq:many} holds for every $\varrho>1$.
+\end{remark}
+
 \subsection*{Acknowledgments}
 The proofs in this paper were generated using Grok Bot using Grok Build.
 
@@ -933,6 +941,9 @@ J.-M.~Ghidaglia, \emph{Some backward uniqueness results}, Nonlinear Anal. \textb
 \bibitem{Ho}
 L.~H\"ormander, \emph{The Analysis of Linear Partial Differential Operators~I}, 2nd ed., Springer-Verlag, Berlin, 1990.
 
+\bibitem{Ho2}
+L.~H\"ormander, \emph{A counterexample of Gevrey class to the uniqueness of the Cauchy problem}, Math. Res. Lett. \textbf{7} (2000), 615--624.
+
 \bibitem{Iv1}
 Curated by Paata Ivanisvili, \emph{Backward uniqueness and non-uniqueness for a degenerate evolution equation}, companion preprint, 2026.
 
@@ -945,6 +956,9 @@ J.~Johnsen, \emph{Isomorphic well-posedness of the final value problem for the h
 \bibitem{KR}
 Y.~Kannai and R.~C.~Raimondo, \emph{Quasi-analytic solutions of linear parabolic equations}, J. Anal. Math. \textbf{119} (2013), 115--145.
 
+\bibitem{KT}
+T.~Kato and H.~Tanabe, \emph{On the analyticity of solution of evolution equations}, Osaka J. Math. \textbf{4} (1967), 1--4.
+
 \bibitem{Ku}
 I.~Kukavica, \emph{Log-log convexity and backward uniqueness}, Proc. Amer. Math. Soc. \textbf{135} (2007), 2415--2421.
 
@@ -956,6 +970,9 @@ Yu.~I.~Lyubi\v{c}, \emph{Conditions for the uniqueness of the solution to Cauchy
 
 \bibitem{OP}
 K.~R.~Madou, I.~D.~Remizov and R.~Vafadar (eds.), \emph{Open problems in one-parameter operator semigroups theory}, unrefereed preprint, arXiv:2410.00416.
+
+\bibitem{Ma}
+N.~Mandache, \emph{On a counterexample concerning unique continuation for elliptic equations in divergence form}, Math. Phys. Anal. Geom. \textbf{1} (1998), 273--292.
 
 \bibitem{Mat}
 W.~Matsumoto, \emph{Uniqueness in the Cauchy problem for partial differential equations with multiple characteristic roots}, Proc. Japan Acad. \textbf{50} (1974), 100--103.
@@ -975,11 +992,23 @@ A.~Pli\'s, \emph{Non-uniqueness in Cauchy's problem for differential equations o
 \bibitem{Pl2}
 A.~Pli\'s, \emph{A smooth linear elliptic differential equation without any solution in a sphere}, Comm. Pure Appl. Math. \textbf{14} (1961), 599--617.
 
+\bibitem{PZ}
+A.~Pogan and K.~Zumbrun, \emph{Stable manifolds for a class of singular evolution equations and exponential decay of kinetic shocks}, Kinet. Relat. Models \textbf{12} (2019), 1--36.
+
 \bibitem{Ru}
 W.~Rudin, \emph{Real and Complex Analysis}, 3rd ed., McGraw-Hill, New York, 1987.
 
+\bibitem{Ta}
+H.~Tanabe, \emph{On regularity of solutions of abstract differential equations of parabolic type in Banach space}, J. Math. Soc. Japan \textbf{19} (1967), 521--542.
+
 \bibitem{Ty}
 A.~Tychonoff, \emph{Th\'eor\`emes d'unicit\'e pour l'\'equation de la chaleur}, Mat. Sb. \textbf{42} (1935), 199--216.
+
+\bibitem{Wa}
+K.~Watanabe, \emph{Sur l'unicit\'e r\'etrograde dans les probl\`emes mixtes paraboliques; Cas de dimension~1}, J. Math. Soc. Japan \textbf{42} (1990), 377--386.
+
+\bibitem{Zu}
+K.~Zumbrun, \emph{Invariant manifolds for a class of degenerate evolution equations and structure of kinetic shock layers}, Theory, numerics and applications of hyperbolic problems.~II, Springer Proc. Math. Stat. \textbf{237}, Springer, Cham, 2018, pp.~691--714.
 
 \end{thebibliography}
 
