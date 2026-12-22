@@ -25,7 +25,7 @@ rhs = ((1 + (D - 1) * y ** 2) * w - y * (1 - y ** 2) * w.diff(y)) / 2
 print("(1) identity:", sp.simplify(lhs - rhs) == 0)
 C = sp.symbols("C")
 sol = C * y * (1 - y ** 2) ** (-D / 2)
-print("    solution C y (1-y^2)^(-d/2):", sp.simplify(y * (1 - y ** 2) * sol.diff(y) - (1 + (D - 1) * y ** 2) * sol) == 0)
+print("    solution C y (1-y^2)^(-d/2):", sp.simplify(y * (1 - y ** 2) * sp.simplify(sol.diff(y) / sol) - (1 + (D - 1) * y ** 2)) == 0)
 
 X, WX = np.polynomial.legendre.leggauss(40)
 sphere = lambda n: 2 * np.pi ** (n / 2) / gamma(n / 2)       # area of S^{n-1}

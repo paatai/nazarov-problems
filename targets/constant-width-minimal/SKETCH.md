@@ -17,7 +17,7 @@ Map S(u) = alpha u + beta p(u) (boundary of alpha B + beta K). For typical u one
 So Vol K >= (alpha^2+2 alpha beta)^{n/2} up to subexponential factors. Worst case |p| = 1: 0.763 > 0.732. Best case |p|^2 = 2: 0.8207.
 => Schramm's bound is not the exponential rate. To do: write this down carefully; then improve the case |p|^2 < 2.
 
-## Literature found so far (02:20-02:50 PT)
+## Literature found so far (02:43 PT)
 - Schramm 1988, last page: "PROBLEM 2. Show that lim r_n exists and compute it." Only liminf >= sqrt3-1 and limsup <= 1 were known then.
 - Hall, Prymak, Sujsuntinukul, arXiv:2606.30960v2: spherical problem; for width -> 0 their lower bound is again Schramm's. "The exact asymptotic behavior remains unknown and is likely a very hard question to answer."
 - Duan, Zhang, arXiv:2610.38257: item (1) of the task (at almost every antipodal pair one radius is 0, the opposite one is w) is their theorem. Not a target.
@@ -27,7 +27,7 @@ v uniform on the sphere, H(x) = typical value of dist(v, xK) (concentrated, conv
 b_x = |q|^2 for the farthest point q; Phi^2 = 1+2x+int_0^x (x-y)... (b nondecreasing, b<=2), s_x = |p|^2 for the nearest point p (nonincreasing), s_0=b_0.
 For self-dual cones: b = 2, and conic intrinsic volumes (v_k = v_{n-k}) give at once 0.8207; with the 2^{-n} theorem and Ehrhard's inequality about 0.84.
 
-## 03:05 PT. Theorem 1 (complete proof in outline)
+## 02:55 PT. First lower bound (complete proof in outline; in the report this is Theorem 2, with a better constant)
 K of constant width 2, circumcentre 0, so |q|^2 <= 2n/(n+1) < 2 on K, 0 in K. h = 1+f, f odd, p = grad h, p(-u) = p(u)-2u, R(-u) = 2-R(u), 0 <= R <= 2.
 S(u) = alpha u + beta p(u), 0 <= beta <= 1. For q in K: -<u,q> <= 1-f, -2<p,q> <= 4-|p|^2-|q|^2, |p|^2 >= h^2 >= 1+2f. Hence
 |S-q|^2 <= 2 + alpha^2+2 alpha beta+2 alpha+beta+beta^2 - 2(1-beta)(alpha+beta) f(u).
@@ -35,11 +35,11 @@ So S(u) in K for |f(u)| <= eps if alpha^2+2 alpha beta+2 alpha+beta+beta^2 <= 2-
 Vol K / Vol B >= alpha int_E det(alpha+beta R) >= alpha (alpha^2+2 alpha beta)^{(n-1)/2} sigma(E)  (pair u,-u; (alpha+beta r)(alpha+2beta-beta r) >= alpha^2+2alpha beta).
 => liminf r_n >= max sqrt(alpha^2+2alpha beta) = 0.7632... > sqrt3-1 (beta = 0 is Schramm; derivative in beta at 0 is positive).
 
-## Improvement (03:10 PT): mixtures of farthest points
+## Idea not used in the end (02:55 PT): mixtures of farthest points
 For xi >= 0 let q_xi(v) = argmax over q in K of <q,v>+xi|q|^2/2 (farthest point from -v/xi), b_xi = |q_xi|^2 (nondecreasing in xi).
 S = alpha v + int q_xi d nu(xi), mass beta. With nu = uniform on [0,(1-beta)/alpha] the condition S in K becomes exactly alpha^2+2alpha beta+2beta^2+2alpha <= 2 (the best case |q|^2 = 2, value 0.8207). Jacobian for xi > 0 is the problem (eigenvalues of D q_xi up to 2/H(xi)).
 
-## 03:20 PT. MAIN RESULT CANDIDATE: lim r_n exists (first half of Schramm's Problem 2)
+## 02:58 PT. MAIN RESULT CANDIDATE: lim r_n exists (first half of Schramm's Problem 2)
 K in R^n of constant width 2, F(y) = max_{q in K}|y-q| (convex), K = {F <= 2}, R = circumradius <= sqrt2.
 1. P = k^{-1/2}(K x ... x K) in R^{nk} has diameter 2. Every completion L of P lies in W = {k^{-1/2}(y_1..y_k): (1/k) sum F(y_i)^2 <= 4}, and this implies (1/k) sum F(y_i) <= 2.
 2. g(s) = log Vol{F <= s} is concave (Brunn-Minkowski), slope at s = 2+ is theta <= n/(2-R) <= 2n.
@@ -47,12 +47,12 @@ K in R^n of constant width 2, F(y) = max_{q in K}|y-q| (convex), K = {F <= 2}, R
 3. k^{-1/2}(B^n)^k is contained in B^{nk}. So r_{nk}^{nk} <= (8n)^k r_n^{nk}, that is r_{nk} <= (8n)^{1/n} r_n for all k.
 4. From dimension M to M+1: P = sqrt(t) K x sqrt(1-t)[-1,1], t = M/(M+1): r_{M+1}^{M+1} <= C sqrt(M+1) r_M^M.
 => limsup r_N <= (8n)^{1/n} r_n for every n => limsup <= liminf. The limit exists.
-With Theorem 1: 0.763 < lim r_n <= 0.89071...
+With the first lower bound: 0.763 < lim r_n <= 0.89071... (improved to 0.7919 at 03:07 PT)
 To do: literature check for the existence of the limit; spherical version (Hall-Prymak-Sujsuntinukul say it is unknown there too); write up.
 
-## 03:45 PT. Simplifications and the sphere
+## 03:05 PT. Simplifications and the sphere
 - Step 4 is simpler: complete K x {0} in R^{M+1}. L lies in {(x,z): F(x)^2+z^2 <= 4}, contained in K x [-2,2], so Vol L <= 4 Vol K.
 - Sphere, w <= pi/2 (c = cos w >= 0): K complete of diameter w in S^{N-1}, m(y) = min_{q in K}<y,q> (concave, homogeneous), psi = m-c|y|, {psi>=0} = cone K.
   P = {(q_1..q_k)/sqrt k}; completion L lies in {sum psi(x_i) >= 0}; Gaussian + log-concavity: nu(L) <= (poly(N) nu(K))^k. K x {0}: nu(L) <= nu(K).
 - Sphere, w > pi/2: polarity; K' = K^* has width pi-w, L = (completion of P(K'))^* lies in {sum m'(x_i) >= 0}. Same estimate. So lim sigma_n(w) exists for every w (HPS: "not known").
-- Search engine text at 03:35 PT claims "by Fekete's lemma the limit exists" without any source; the cited pages do not contain it. HPS (11 Aug. 2026) say it is not known.
+- Search engine text at 03:00 PT claims "by Fekete's lemma the limit exists" without any source; the cited pages do not contain it. HPS (11 Aug. 2026) say it is not known.

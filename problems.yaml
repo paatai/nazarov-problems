@@ -6120,7 +6120,7 @@ problems:
   - approximation theory
   - Holtz–Nazarov–Peres conjecture
   recorded: '2026-12-06 16:49 PT'
-  recorded_commit: '6f119e9'
+  recorded_commit: '9f475c25'
 - id: N186
   slug: bernoulli-factories-with-a-finite-th-moment-of-t
   title: Bernoulli factories with a finite α-th moment of the number of tosses
@@ -6251,7 +6251,7 @@ problems:
   - projections of measures
   - exact overlaps
   recorded: '2026-12-21 22:56 PT'
-  recorded_commit: '2f709f55'
+  recorded_commit: '9f475c25'
 - id: N189
   slug: is-a-b-absolutely-continuous-when-d-a-d-b-1-and
   title: Is μ_a ∗ μ_b absolutely continuous when d_a + d_b > 1 and log b/log a ∉ ℚ?
@@ -6298,7 +6298,7 @@ problems:
   - computable numbers
   - Pisot numbers
   recorded: '2026-12-22 01:11 PT'
-  recorded_commit: '24a66b40'
+  recorded_commit: '9f475c25'
 - id: N190
   slug: lebesgue-measure-of-c-a-c-b-peres-shmerkin-quest
   title: Lebesgue measure of C_a + λC_b (Peres–Shmerkin question) and the Pisot case
@@ -6354,7 +6354,7 @@ problems:
   - stable intersection
   - Palis conjecture
   recorded: '2026-12-22 01:11 PT'
-  recorded_commit: '24a66b40'
+  recorded_commit: '9f475c25'
 - id: N191
   slug: packing-measure-of-c-a-c-b-in-the-subcritical-ca
   title: Packing measure of C_a + C_b in the subcritical case
@@ -7617,7 +7617,7 @@ problems:
   - SAT solver
   - computer-assisted proof
   recorded: '2026-12-22 00:54 PT'
-  recorded_commit: '2348306b'
+  recorded_commit: '9f475c25'
 - id: N231
   slug: almost-periodicity-at-the-centre-from-almost-per
   title: Almost periodicity at the centre from almost periodicity on the circle

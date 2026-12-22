@@ -1,200 +1,162 @@
-"""Numerical sanity checks of explicit formulas and constants in the paper (not proofs).
+"""Numerical checks of the explicit formulas and constants in main.tex (version 2).
 
-Each check prints PASS or FAIL together with the worst margin found.  Run single-threaded:
-    OMP_NUM_THREADS=1 python3 check_numbers.py
+Evidence only: no proof in the paper depends on this script.  Single process, a few seconds.
 """
-import os
-
-for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS"):
-    os.environ.setdefault(_v, "1")
-
 import numpy as np
 
-rng = np.random.default_rng(0)
-results = []
+rng = np.random.default_rng(147)
+ok = True
 
 
-def report(name, ok, detail=""):
-    results.append(ok)
-    print(f"[{'PASS' if ok else 'FAIL'}] {name} {detail}")
+def report(name, passed, info=""):
+    global ok
+    ok = ok and bool(passed)
+    print(("PASS " if passed else "FAIL ") + name + (": " + info if info else ""))
 
 
-# Constants in Proposition C(c).
-v = np.log(1 - np.exp(-2))
-report("log(1-e^-2) > -0.1455", v > -0.1455, f"(value {v:.6f})")
-report("1-e^-2 >= 0.85", 1 - np.exp(-2) >= 0.85, f"(value {1 - np.exp(-2):.6f})")
+def log1pexp(x):
+    return np.logaddexp(0.0, x)
 
 
-# Proposition C, computed in logarithms from (6.1).
-def log_cap_level(t_over_m, a2, beta):
-    # log cap A_t = -t/m + log beta - log(1 - e^{-2t/m} a^2)
-    return -t_over_m + np.log(beta) - np.log1p(-np.exp(-2 * t_over_m) * a2)
+def log_rho(ld, L):
+    """log rho(delta, eps), ld = log delta, L = log(1/eps)."""
+    return ld - np.log(log1pexp(ld + L))
 
 
-worst = {"a_up": np.inf, "a_low": np.inf, "b": np.inf, "c_lam": np.inf, "c_q": np.inf, "beta": np.inf}
-for m in np.geomspace(1e-7, 0.99, 60):
-    a = (1 - m) / (1 + m)
-    a2 = a * a
-    beta = 1 - a2
-    worst["beta"] = min(worst["beta"], abs(beta - 4 * m / (1 + m) ** 2) / m, beta - m, 4 * m - beta)
-    ell = np.log(1 / beta)
-    for delta in np.geomspace(1e-3, 1e2, 50):
-        L = delta / m
-        if L > 1e6:
-            continue
-        lcapE = log_cap_level(L, a2, beta)
-        Lam = -lcapE
-        for c in np.linspace(0.05, 0.95, 10):
-            lcapAc = log_cap_level(c * L, a2, beta)
-            for gam in [c, (c + 1) / 2, 1.0]:
-                lhs = lcapAc - gam * lcapE
-                rhs = (gam - c) * L + (1 - gam) * np.log(4 * m) - np.log1p(-np.exp(-2 * c * L))
-                worst["a_up"] = min(worst["a_up"], rhs - lhs)
-            lr = lcapAc - c * lcapE
-            worst["a_low"] = min(worst["a_low"], lr - ((1 - c) * np.log(beta) + c * np.log1p(-np.exp(-2 * L))))
-            rb = (1 - c) * (np.log(4 * delta / Lam) + np.log1p((m / delta) * np.log((1 + m) ** 2 / (4 * m)))) - np.log1p(-np.exp(-2 * c * delta / m))
-            worst["b"] = min(worst["b"], rb - lr)
-            if L >= 1:
-                worst["c_lam"] = min(worst["c_lam"], Lam - 0.85 * (L + ell), (L + ell) - Lam)
-                q = lr - (1 - c) * (np.log(delta / Lam) + np.log1p(ell / L))
-                worst["c_q"] = min(worst["c_q"], q - np.log(0.85), np.log(4 ** (1 - c) / (1 - np.exp(-2 * c))) - q)
-report("Prop C: beta = 4m/(1+m)^2 in [m,4m]", worst["beta"] >= -1e-12, f"(min margin {worst['beta']:.2e})")
-for k, name in [("a_up", "Prop C(a) upper bound"), ("a_low", "Prop C(a) lower bound"), ("b", "Prop C(b)"),
-                ("c_lam", "Prop C(c) bounds for Lambda"), ("c_q", "Prop C(c) two-sided quotient")]:
-    report(name, worst[k] >= -1e-9, f"(min log-margin {worst[k]:.3e})")
+# ---------------------------------------------------------------- Lemma 2.3
+L = 10 ** rng.uniform(-3, 5, 200000)
+ld = np.log(L) - rng.exponential(5, L.size) * rng.integers(0, 2, L.size)      # delta <= log(1/eps)
+lr = log_rho(ld, L)
+tol = 1e-9
+report("Lemma 2.3(i), eps <= rho <= eps + delta", np.all(lr >= -L - tol) and np.all(lr <= np.logaddexp(-L, ld) + tol))
+report("Lemma 2.3(ii), delta/(2 log(1/eps)) <= rho <= 1", np.all(lr <= tol) and np.all(lr >= ld - np.log(2 * L) - tol))
 
-# The explicit example m = 0.01, delta = 0.1, c = 1/2 for Prop C(b) versus the exact ratio.
-m, delta, c = 0.01, 0.1, 0.5
-a = (1 - m) / (1 + m); a2 = a * a; beta = 1 - a2; L = delta / m
-lcapE = log_cap_level(L, a2, beta); Lam = -lcapE
-ratio = np.exp(log_cap_level(c * L, a2, beta) - c * lcapE)
-bound = (4 * delta / Lam * (1 + (m / delta) * np.log((1 + m) ** 2 / (4 * m)))) ** (1 - c) / (1 - np.exp(-2 * c * L))
-report("Prop C(b) at m=0.01, delta=0.1, c=1/2", ratio <= bound, f"(ratio {ratio:.4f} <= bound {bound:.4f})")
+# ---------------------------------------------------------------- Lemma 3.2 (moving mass into the disc)
+worst_i, worst_ii, inside = 0.0, -np.inf, True
+for _ in range(4000):
+    kmax = 1 - 10 ** rng.uniform(-6, 0)
+    y = kmax * np.sqrt(rng.uniform(0, 1, 40)) * np.exp(2j * np.pi * rng.uniform(0, 1, 40))
+    y[0] = kmax * np.exp(2j * np.pi * rng.uniform())
+    d = min(0.5, 1 - np.abs(y).max())
+    az = 1 + 0.5 * rng.uniform() ** rng.integers(1, 12)
+    az = min(az, 1.4999999)
+    z = az * np.exp(1j * (np.angle(y[0]) + (0 if rng.uniform() < 0.5 else rng.uniform(-np.pi, np.pi))))
+    h = az - 1 + d
+    b = (1 - h) * z / az
+    zp = b + 0.5 * h * np.exp(2j * np.pi * np.arange(64) / 64)
+    inside = inside and np.abs(zp).max() < 1
+    worst_i = max(worst_i, (np.abs(zp[:, None] - y[None, :]) / np.abs(z - y)[None, :]).max())
+    yy = np.concatenate([y, z + h * 10 ** rng.uniform(-3, 2, 40) * np.exp(2j * np.pi * rng.uniform(0, 1, 40)), [z + (z - b)]])
+    worst_ii = max(worst_ii, (np.log(np.abs(z - yy)) - np.log(np.maximum(h / 2, np.abs(b - yy)))).max())
+report("Lemma 3.2, circles in the disc", inside)
+report("Lemma 3.2(i), ratio <= 7/2", worst_i <= 3.5, "largest %.3f" % worst_i)
+report("Lemma 3.2(ii), <= log 5", worst_ii <= np.log(5) + 1e-12, "largest exp = %.3f" % np.exp(worst_ii))
 
-# Lemma 2.3: pseudo-hyperbolic discs.
-ok_i, ok_ii = True, True
-for _ in range(2000):
-    a = rng.uniform(0, 0.999) * np.exp(1j * rng.uniform(0, 2 * np.pi))
-    rho = rng.uniform(0.001, 0.999)
-    C = (1 - rho ** 2) * a / (1 - rho ** 2 * abs(a) ** 2)
-    R = rho * (1 - abs(a) ** 2) / (1 - rho ** 2 * abs(a) ** 2)
-    th = np.linspace(0, 2 * np.pi, 64)
-    zeta = rho * np.exp(1j * th) * rng.uniform(0, 1, 64) ** 0.5
-    zb = (rho * np.exp(1j * th) + a) / (1 + np.conj(a) * rho * np.exp(1j * th))
-    z = (zeta + a) / (1 + np.conj(a) * zeta)
-    ok_i &= np.max(np.abs(np.abs(zb - C) - R)) < 1e-9 and abs(C) + R < 1
-    ok_ii &= np.all(np.abs(z - a) <= rho * (1 - abs(a) ** 2) / (1 - rho * abs(a)) + 1e-12)
-report("Lemma 2.3(i) centre and radius", bool(ok_i))
-report("Lemma 2.3(ii) |z-a| bound", bool(ok_ii))
-
-# Lemma C0: U_nu(z) = -m log|1 - conj(a) z| on the disc, nu = m(q - P(a,.)) sigma.
-N = 200000
-th = (np.arange(N) + 0.5) * 2 * np.pi / N
+# ---------------------------------------------------------------- Lemma 4.1 and (4.1)
+err_u, err_disc = 0.0, 0.0
+th = 2 * np.pi * (np.arange(4096) + 0.5) / 4096
 zeta = np.exp(1j * th)
-err = 0.0
-for _ in range(20):
-    m = rng.uniform(0.01, 1)
-    a = rng.uniform(0, 0.9) * np.exp(1j * rng.uniform(0, 2 * np.pi))
-    q = (1 + abs(a)) / (1 - abs(a))
-    f = m * (q - (1 - abs(a) ** 2) / np.abs(zeta - a) ** 2)
-    err = max(err, -f.min() if f.min() < 0 else 0.0, abs(f.mean() - m * (q - 1)))
-    for _ in range(5):
-        z = rng.uniform(0, 0.9) * np.exp(1j * rng.uniform(0, 2 * np.pi))
-        U = np.mean(np.log(np.abs(z - zeta)) * f)
-        err = max(err, abs(U + m * np.log(abs(1 - np.conj(a) * z))))
-report("Lemma C0 (f >= 0, mass, potential)", err < 1e-6, f"(max error {err:.2e})")
+for a in (0.0, 0.3, 0.7, 0.9):
+    m = (1 - a) / (1 + a)
+    dens = 1 - m * (1 - a * a) / np.abs(zeta - a) ** 2
+    err_u = max(err_u, abs(m + dens.mean() - 1), max(0, -dens.min()))
+    for z in 0.95 * np.sqrt(rng.uniform(0, 1, 30)) * np.exp(2j * np.pi * rng.uniform(0, 1, 30)):
+        U = m * np.log(abs(z - a)) + np.mean(dens * np.log(np.abs(z - zeta)))
+        err_u = max(err_u, abs(U - m * np.log(abs((z - a) / (1 - a * z)))))
+    for r in (0.01, 0.3, 0.9):
+        rad = r * (1 - a * a) / (1 - r * r * a * a)
+        cen = a * (1 - r * r) / (1 - r * r * a * a)
+        w = cen + rad * zeta
+        err_disc = max(err_disc, np.abs(np.abs((w - a) / (1 - a * w)) - r).max())
+report("Lemma 4.1(i), potential of mu_a", err_u < 1e-9, "error %.1e" % err_u)
+report("Lemma 4.1(ii), radius of the disc", err_disc < 1e-12, "error %.1e" % err_disc)
 
-# Lemma 6.1: Phi_b(zeta) >= (1-|b|)/(1+|b|) for |zeta| >= 1.
-mn = np.inf
-for _ in range(20000):
-    b = rng.uniform(0, 0.999) * np.exp(1j * rng.uniform(0, 2 * np.pi))
-    zeta = rng.uniform(1, 5) * np.exp(1j * rng.uniform(0, 2 * np.pi))
-    mn = min(mn, ((zeta + b) / (zeta - b)).real - (1 - abs(b)) / (1 + abs(b)))
-report("Lemma 6.1 lower bound for Phi_b", mn >= -1e-12, f"(min margin {mn:.2e})")
 
-# Lemma 7.1: sup_zeta (log|zeta-a| - U_tau_t(zeta)) = log((1+a)/(1+t)).
-mx = -np.inf
+# ---------------------------------------------------------------- Theorem 1.3 on the family of Section 4 (in logarithms)
+def family(lm, ld, c):
+    """returns L = log(1/cap E), log N, log cap A_{c delta} for m = exp(lm), delta = exp(ld)"""
+    m = np.exp(lm)
+    a2 = ((1 - m) / (1 + m)) ** 2
+    oma2 = 4 * m / (1 + m) ** 2
+    q = np.exp(ld - lm)                                   # delta / m
+    den = -np.expm1(-2 * q) + np.exp(-2 * q) * oma2       # 1 - r^2 a^2
+    denc = -np.expm1(-2 * c * q) + np.exp(-2 * c * q) * oma2
+    logN = np.log(oma2) - np.log(den)
+    return q - logN, logN, -c * q + np.log(oma2) - np.log(denc)
+
+
+n = 400000
+lm = np.log(10.0) * rng.uniform(-9, 0, n)
+ldm = lm + np.log(10.0) * rng.uniform(-8, 4, n)
+c = np.where(rng.uniform(size=n) < 0.5, rng.uniform(0, 1, n), 10 ** rng.uniform(-6, 0, n))
+c = np.clip(c, 1e-6, 1 - 1e-6)
+Lf, lN, lA = family(lm, ldm, c)
+keep = np.exp(ldm) <= Lf
+lr = log_rho(ldm, Lf)
+report("delta <= log(1/eps) for all m, delta in the family", keep.all(), "%d parameters" % n)
+report("Step 1, N <= 6 rho", np.all(lN - lr <= np.log(6)), "largest N/rho = %.3f" % np.exp((lN - lr).max()))
+quot = lA + c * Lf - (1 - c) * lr
+report("Theorem 1.3(b), quotient <= 6/c", np.all(quot + np.log(c) <= np.log(6)), "largest c*quotient = %.3f" % np.exp((quot + np.log(c)).max()))
+big = np.log(c) + ldm >= lr
+report("Theorem 1.3(b), quotient <= 24 if c delta >= rho", np.all(quot[big] <= np.log(24)), "largest quotient = %.3f" % np.exp(quot[big].max()))
+report("Theorem 1.3(a), quotient >= k0 exp(-3/2)", np.all(quot >= np.log(2 / 175) - 1.5), "smallest quotient = %.3f" % np.exp(quot.min()))
+mainq = lA + c * Lf - (1 - c) * np.minimum(0, ldm - np.log(Lf))
+report("Theorem 1.1, quotient >= k0 exp(-3/2)/2", np.all(mainq >= np.log(1 / 175) - 1.5), "smallest quotient = %.3f" % np.exp(mainq.min()))
+
+# every pair (delta, eps) with delta <= log(1/eps) occurs
+bad = 0
 for _ in range(300):
-    a = rng.uniform(0, 0.999); t = rng.uniform(0, a)
-    target = np.log((1 + a) / (1 + t))
-    r = np.concatenate([rng.uniform(0, 1, 400), 1 / rng.uniform(1e-3, 1, 400)])
-    zeta = r * np.exp(1j * rng.uniform(0, 2 * np.pi, 800))
-    U = np.where(np.abs(zeta) >= 1, np.log(np.abs(zeta - t)), np.log(np.abs(1 - t * zeta)))
-    mx = max(mx, np.max(np.log(np.abs(zeta - a)) - U) - target)
-    mx = max(mx, abs(np.log(np.abs(-1 - a)) - np.log(np.abs(-1 - t)) - target))
-report("Lemma 7.1 supremum", mx <= 1e-12, f"(max excess {mx:.2e})")
+    Lam = 10 ** rng.uniform(-2, 4)
+    dl = Lam * 10 ** (-rng.exponential(2))
+    lo, hi = np.log(1e-300), 0.0
+    for _ in range(200):
+        mid = 0.5 * (lo + hi)
+        with np.errstate(over="ignore"):
+            lo, hi = (lo, mid) if family(mid, np.log(dl), 0.5)[0] < Lam else (mid, hi)
+    bad += abs(family(0.5 * (lo + hi), np.log(dl), 0.5)[0] - Lam) > 1e-6 * max(1, Lam)
+report("every pair with delta <= log(1/eps) occurs (bisection)", bad == 0)
 
-# Lemma S and Remark 7.2(a) on the Mobius configuration.
-ok = True
-for m in np.geomspace(1e-6, 1, 200):
-    a = (1 - m) / (1 + m)
-    lhs = m * np.log(1 / (1 - a * a))
-    ok &= lhs <= m * np.log(np.e / m) + 1e-15
-    ok &= lhs >= m * np.log(np.e / m) - (1 + np.log(4)) * m - 1e-15
-report("Lemma S(ii) and Remark 7.2(a) on the Mobius family", bool(ok))
+# the limit 4^(1-c), and the factor 1/c for delta = m <= c
+for cc, dd in ((0.3, 1.0), (0.7, 0.2)):
+    Lx, _, lAx = family(np.log(1e-9), np.log(dd), cc)
+    val = np.exp(lAx + cc * Lx - (1 - cc) * (np.log(dd) - np.log(Lx)))
+    report("limit 4^(1-c), c = %.1f, delta = %.1f" % (cc, dd), abs(val - 4 ** (1 - cc)) < 1e-3, "%.6f, %.6f" % (val, 4 ** (1 - cc)))
+cs = 10 ** rng.uniform(-6, -0.2, 20000)
+ms = cs * 10 ** (-rng.exponential(1, 20000))
+Lx, _, lAx = family(np.log(ms), np.log(ms), cs)
+qx = lAx + cs * Lx - (1 - cs) * log_rho(np.log(ms), Lx) + np.log(cs)
+report("factor 1/c is present for delta = m <= c", np.exp(qx.min()) > 0.05, "c*quotient between %.3f and %.3f" % (np.exp(qx.min()), np.exp(qx.max())))
 
-# Corollary B1: |1 - conj(w) z| <= 3 eta and 1 - r^{2c} >= c eta / 2.
-mn = np.inf
-for _ in range(20000):
-    eta = rng.uniform(1e-4, 1)
-    a = (1 - eta) * np.exp(1j * rng.uniform(0, 2 * np.pi))
-    z = a + rng.uniform(0, eta / 2) * np.exp(1j * rng.uniform(0, 2 * np.pi))
-    w = a + rng.uniform(0, eta / 2) * np.exp(1j * rng.uniform(0, 2 * np.pi))
-    c = rng.uniform(0.01, 0.99)
-    r = abs(a) + eta / 2
-    mn = min(mn, 3 * eta - abs(1 - np.conj(w) * z), (1 - r ** (2 * c)) - c * eta / 2)
-report("Corollary B1 inequalities", mn >= -1e-12, f"(min margin {mn:.2e})")
+# ---------------------------------------------------------------- Corollary 5.4(b) on the family
+eta = 10 ** rng.uniform(-6, 0, 50000)
+lm5 = np.log(eta / (2 - eta))
+c5 = rng.uniform(0.01, 0.99, eta.size)
+ld5 = lm5 + np.log(np.log(5) + 10 ** rng.uniform(-3, 2, eta.size))            # r <= 1/5, so E lies in the disc of radius eta/2
+L5, _, lA5 = family(lm5, ld5, c5)
+low = np.log(c5 / 2) - c5 * np.log(3) + (1 - c5) * np.log(eta) - c5 * L5
+report("Corollary 5.4(b) on the family", np.all(lA5 >= low), "smallest quotient %.3f" % np.exp((lA5 - low).min()))
 
-# Remark 6.3: E is contained in D(a, eta/2) and the ratio bound, for small eta.
-ok = True
-for c in [0.1, 0.5, 0.9]:
-    for delta in [0.05, 1.0, 5.0]:
-        for eta in np.geomspace(1e-4, 0.5, 40):
-            a = 1 - eta; m = eta / (2 - eta); rho = np.exp(-delta / m)
-            if rho > 0.2:
-                continue
-            ok &= abs(m * (1 + a) / (1 - a) - 1) < 1e-12
-            ok &= 2 * eta * rho / (1 - rho) <= eta / 2
-            ok &= rho * (1 - a * a) / (1 - rho * a) <= 2 * eta * rho / (1 - rho) + 1e-15
-            ratio = (1 - a * a) ** (1 - c) * (1 - rho ** 2 * a * a) ** c / (1 - rho ** (2 * c) * a * a)
-            ok &= ratio <= (2 * eta) ** (1 - c) / (1 - rho ** (2 * c)) + 1e-15
-report("Remark 6.3 inclusion and ratio bound", bool(ok))
+# ---------------------------------------------------------------- Proposition 6.1
+for R, dl, cc in ((0.5, 1.0, 0.5), (0.2, 0.3, 0.3)):
+    x = np.linspace(-1, 1, 801)
+    X, Y = np.meshgrid(x, x)
+    Z = X + 1j * Y
+    Z = Z[np.abs(Z) <= 1]
+    g = 2 * dl * R * np.real(1 / (1 + R / 2 - Z))
+    deg = 1
+    while 2 * dl * R * (1 + R / 2) ** (-deg - 1) / (R / 2) > cc * dl / 4:
+        deg += 1
+    h = np.zeros(Z.shape)
+    zk = np.ones_like(Z)
+    for k in range(deg + 1):
+        h -= 2 * dl * R * np.real(zk) / (1 + R / 2) ** (k + 1)
+        zk = zk * Z
+    h -= cc * dl / 4
+    good = np.all(h <= -g + 1e-12) and np.all(h >= -g - cc * dl / 2 - 1e-12)
+    e1 = np.abs(Z - (1 - R / 2)) <= R / 2
+    good = good and np.all(h[e1] <= -dl + 1e-12)
+    s1 = np.abs(Z[h <= -dl] - (1 + R / 2 - 2 * R)).max() <= 2 * R + 1e-9
+    s2 = np.abs(Z[h <= -cc * dl] - (1 + R / 2 - 2 * R / cc)).max() <= 2 * R / cc + 1e-9
+    report("Proposition 6.1, R = %.1f, delta = %.1f, c = %.1f" % (R, dl, cc), good and s1 and s2, "degree %d" % deg)
 
-# Example 8.1.
-ok = True
-for eta in np.geomspace(1e-6, 0.49, 50):
-    delta = np.log(4 / (3 * eta))
-    for c in [0.1, 0.5, 0.9]:
-        r = 2 * np.exp(-c * delta)
-        ok &= delta > 0 and r < 2 and abs(r / 2 - (3 * eta / 4) ** c) < 1e-12
-        ok &= abs((r / 2) / (eta / 2) ** c - 1.5 ** c) < 1e-9
-report("Example 8.1 numbers", bool(ok))
-
-# Proposition 3.4: the harmonic-polynomial construction, checked on a grid of the closed disc.
-ok = True
-for (R, delta, c) in [(0.5, 1.0, 0.5), (0.2, 0.3, 0.3)]:
-    eps = R / 2; H = 2 * delta * R; etap = c * delta / 4
-    Nterms = int(np.ceil(np.log(H / (eps * etap)) / np.log(1 + eps))) + 1
-    k = np.arange(Nterms)
-    coef = (1 + eps) ** (-k - 1.0)
-    xs = np.linspace(-1, 1, 801)
-    X, Y = np.meshgrid(xs, xs)
-    Z = (X + 1j * Y)[np.abs(X + 1j * Y) <= 1]
-    Z = np.concatenate([Z, np.exp(1j * np.linspace(0, 2 * np.pi, 4000))])
-    g = H * (1 / (1 + eps - Z)).real
-    qz = np.polyval(coef[::-1], Z)
-    ok &= np.max(np.abs(H * qz.real - g)) <= etap
-    h = -H * qz.real - etap
-    inside = np.abs(Z) < 1
-    E = inside & (h <= -delta)
-    Ac = inside & (h <= -c * delta)
-    small = np.abs(Z - (1 - R / 2)) <= R / 2
-    ok &= np.all(E[small & inside])
-    rad_E = delta * R / (delta - 2 * etap)
-    ok &= np.all(np.abs(Z[E] - (1 + eps - rad_E)) <= rad_E + 1e-12) and rad_E <= 2 * R
-    rad_A = delta * R / (c * delta - 2 * etap)
-    ok &= np.all(np.abs(Z[Ac] - (1 + eps - rad_A)) <= rad_A + 1e-12) and rad_A <= 2 * R / c + 1e-12
-    ok &= np.all(h[inside] < 0)
-report("Proposition 3.4 construction (grid check)", bool(ok))
-
-print("ALL PASS" if all(results) else "SOME CHECKS FAILED")
+print("ALL PASS" if ok else "SOME CHECK FAILED")

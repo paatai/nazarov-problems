@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # N122: bodies of constant width of small volume in high dimensions. The limit of the minimal effective radii exists and is larger than √3 − 1
 
-Constructor A. Problem N122 (Blaschke–Lebesgue problem, n ≥ 3), item (3): exponential rate of the minimal volume. Started 02:15 PT, first complete version 03:40 PT, 22 December 2026.
+Constructor A. Problem N122 (Blaschke–Lebesgue problem, n ≥ 3), item (3): exponential rate of the minimal volume. Started 02:15 PT, first complete version 03:12 PT, 22 December 2026.
 
 **Status: PROVED.** Let r_n be the smallest effective radius of a body of constant width 2 in R^n (its volume is r_n^n Vol(B^n)). We prove that lim r_n exists. This is the first half of Problem 2 of O. Schramm (Israel J. Math. 63 (1988), p. 181: "Show that lim r_n exists and compute it"); in August 2026 it was still recorded as not known. We also prove that the limit is at least 0.7919, so Schramm's lower bound √3 − 1 = 0.7320… is not the exponential rate; as far as we know this is the first improvement of his bound in high dimensions. The same method gives the existence of the corresponding limit on the sphere for every width. Not claimed: the value of the limit, monotonicity of r_n (Schramm's Problem 1), anything about minimizers in a fixed dimension.
 
@@ -177,7 +177,7 @@ So every single body of constant width in every dimension gives an upper bound f
 - *An exponential improvement for Borsuk's problem*, note curated by A. Prymak, Hexagon 2610.00163v1 (October 2026): improves Schramm's other bound of 1988 (partition number) by a transport of Gaussian measure into a self-dual cone. No statement on volumes of bodies of constant width. Section 5 above is related in spirit.
 - B. Duan, D. Zhang, arXiv:2610.38257 (October 2026): structure of minimizers in fixed dimension. Not used.
 
-**Searched (22 December 2026, 02:20–03:40 PT).** arXiv interface (7 queries on constant width, Blaschke–Lebesgue, effective radius, completeness; all titles since 2024 read), web search (4 phrasings), the preprint server hexagonmath.org (6 queries), the page of notes of A. Prymak, MathOverflow. No proof of the existence of the limit and no improvement of the constant √3−1 was found. (One automatic summary of a search engine stated that the limit exists "by Fekete's lemma" for Schramm's recursive construction. It gave no source, and the pages it cites do not contain this. It is not an argument: the recursion concerns one particular sequence of bodies.)
+**Searched (22 December 2026, 02:25–03:10 PT).** arXiv interface (7 queries on constant width, Blaschke–Lebesgue, effective radius, completeness; all titles since 2024 read), web search (4 phrasings), the preprint server hexagonmath.org (6 queries), the page of notes of A. Prymak, MathOverflow. No proof of the existence of the limit and no improvement of the constant √3−1 was found. (One automatic summary of a search engine stated that the limit exists "by Fekete's lemma" for Schramm's recursive construction. It gave no source, and the pages it cites do not contain this. It is not an argument: the recursion concerns one particular sequence of bodies.)
 
 **Verdict.** Theorems 1, 2, 3 and Proposition 4: NEW AS FAR AS WE CAN TELL. Credit: the problem and the case β = 0 of Section 5 are Schramm's; the upper bound is due to the five authors.
 

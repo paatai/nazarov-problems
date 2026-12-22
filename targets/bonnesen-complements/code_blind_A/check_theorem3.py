@@ -118,3 +118,40 @@ for d in (3, 4, 5, 6, 7):
             ok = all(x == 0 for x in diff[:o]) and diff[o] == claim; bad += not ok
             print("d=%d q=%d p=%d  order %2d  %s  leading coefficient %.6g" % (d, q, p, o, ok, float(diff[o])))
 print("all exact" if not bad else "FAILURES: %d" % bad)
+
+# Second test, without the series for v: the sections are computed from the profile by quadrature.
+import numpy as np
+
+X, W = np.polynomial.legendre.leggauss(60)
+
+
+def direct_maximum(S, d, s):
+    p = np.poly1d([float(x) for x in S][::-1]); p1 = p.deriv(); p2 = p1.deriv()
+
+    def f(z):
+        k = z / p2(0.0)
+        for _ in range(12):
+            k = k - (p1(k) - z) / p2(k)
+        return p(k) - k * z
+    chi = np.pi / 2 * (X + 1); w = W * np.sin(chi) ** (d - 3); w /= w.sum()
+
+    def v(t):
+        r = np.full_like(chi, p(0.0))
+        for _ in range(60):
+            r = f(s * np.cos(chi) * r + t)
+        return np.dot(w, r ** (d - 1)) / (d - 1)
+    t, h = 0.0, 1e-4
+    for _ in range(6):
+        a, b, c = v(t - h), v(t), v(t + h); t -= h * (c - a) / 2 / (c - 2 * b + a)
+    return v(t)
+
+
+print("direct sections: (m2-m1)/(claimed leading term)")
+base = [Fr(1), 0, Fr(1, 2), 0, Fr(-1, 20), 0, Fr(1, 50)]
+for d in (3, 4, 5):
+    for q, p in ((3, 5), (3, 7)):
+        A, R, b, c = 2 * base[2], base[0], Fr(1, 10), Fr(1, 10)
+        S1 = [Fr(x) for x in base] + [Fr(0)] * 3; S1[q] = b; S2 = list(S1); S2[p] += c
+        o = p + q - 2
+        claim = float(A * p * q * (b / A ** q) * (c / A ** p) * R ** (d - 4 + p + q) * (mu(p - 1, d) * mu(q - 1, d) - mu(o, d)))
+        print("d=%d q=%d p=%d " % (d, q, p), "  ".join("s=%.3f: %.5f" % (s, (direct_maximum(S2, d, s) - direct_maximum(S1, d, s)) / (claim * s ** o)) for s in (0.2, 0.1, 0.05)))

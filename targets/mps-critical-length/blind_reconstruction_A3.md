@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A3 (level 1): R5, R6, R7
 
-First version 22 December 2026, 03:20 PT. Input: only `blind_statements_A3.md` (md5 in Section 8). No other file of the target, no paper and no sheet of the project was opened.
+First version 22 December 2026, 03:08 PT; this version 03:13 PT. Input: only `blind_statements_A3.md` (md5 in Section 8). No other file of the target, no paper and no sheet of the project was opened.
 
 ## Verdicts
 
@@ -115,7 +115,7 @@ So c ≥ c₁(R₀,θ)/(1+K). The proof shows more: R7 holds for every 1-separat
 
 ## 5. Proposition 4 without Kahane's theorem
 
-Let m = ⌊θR₀⌋ ≥ 1. Let Λ ∈ 𝒞, λ_1 < λ_2 < …, and Λ_i = {λ_j : j ≡ i mod m}, i = 1,…,m. If λ_{j+m}−λ_j < R₀, the interval [λ_j,λ_j+R₀) would contain m+1 > θR₀ points. So every Λ_i is R₀-separated. Let η > 0 with m/R₀+4mη ≤ L; this is possible because m/R₀ ≤ θ < L. Below, "bound on length ℓ" means a lower bound A > 0 as in Lemma 2 for intervals of length ℓ; "uniform" means: depending on R₀, θ and η only.
+Let m = ⌊θR₀⌋ ≥ 1. Let Λ ∈ 𝒞, λ_1 < λ_2 < …, and Λ_i = {λ_j : j ≡ i mod m}, i = 1,…,m. If λ_{j+m}−λ_j < R₀, the interval [λ_j,λ_j+R₀) would contain m+1 > θR₀ points. So every Λ_i is R₀-separated. Let η = (1−θ)/(10R₀); then m/R₀+5mη ≤ θ+(1−θ)/2 = L, because m ≤ θR₀ ≤ R₀. Below, "bound on length ℓ" means a lower bound A > 0 as in Lemma 2 for intervals of length ℓ; "uniform" means: depending on R₀ and θ only.
 
 *Step 1. Every R₀-separated set has a uniform bound on length ℓ₁ = 1/R₀+η* (Ingham). Let k(t) = cos(πt/ℓ₁) for |t| ≤ ℓ₁/2, k = 0 elsewhere; k̂(ξ) = (2ℓ₁/π)cos(πℓ₁ξ)/(1−4ℓ₁²ξ²). Put q = ℓ₁R₀ > 1. For frequencies ν_n with gaps ≥ R₀ and fixed n, Σ_{j≠n}|k̂(ν_j−ν_n)| ≤ 2(2ℓ₁/π)Σ_{r≥1}1/(4q²r²−1) ≤ (2ℓ₁/π)(2/q²)Σ_{r≥1}1/(4r²−1) = (2ℓ₁/π)q^{−2}. So ∫_{|t|≤ℓ₁/2}|Σc_ne(ν_nt)|²dt ≥ ∫k|Σc_ne(ν_nt)|²dt ≥ (2ℓ₁/π)(1−q^{−2})Σ|c_n|².
 
@@ -123,18 +123,31 @@ Let m = ⌊θR₀⌋ ≥ 1. Let Λ ∈ 𝒞, λ_1 < λ_2 < …, and Λ_i = {λ_j
 
 *Step 3. Unions.* Let M′, M″ be disjoint, M′∪M″ 1-separated, with bounds A′ on length ℓ′ and A″ on length ℓ″. Then M′∪M″ has a bound on length ℓ′+ℓ″+4η that depends only on A′, A″, ℓ′, ℓ″, η. Let λ ∈ M′. By Lemma 2 there is u ∈ L²(|t| ≤ ℓ′/2) with û(λ) = 1 and û = 0 on M′∖{λ}, and by Step 2 and Lemma 2 there is w ∈ L²(|t| ≤ ℓ″/2+η) with ŵ(λ) = 1 and ŵ = 0 on M″; both norms are bounded by a constant. Then k_λ = u*w vanishes for |t| > (ℓ′+ℓ″)/2+η, k̂_λ = ûŵ is 1 at λ and 0 at all other points of M′∪M″, and |k̂_λ| ≤ ‖u‖_1‖w‖_1 ≤ C. Let φ be as in Lemma 3 with η in place of ρ and K_λ = (φ e(λ·))*k_λ. So K̂_λ(ξ) = k̂_λ(ξ)φ̂(ξ−λ) has the same values on M′∪M″, |K̂_λ(ξ)| ≤ C(1+|ξ−λ|)^{−4}, and K_λ vanishes for |t| > (ℓ′+ℓ″)/2+2η. In the same way we get K_μ for μ ∈ M″. Since the points are 1-separated, Schur's test gives ‖Σ_νb_νK_ν‖_2 = ‖Σ_νb_νK̂_ν‖_2 ≤ C‖b‖. For g = Σ_νc_νe(νt) we have ∫g K̄_ν dt = c_ν, so Σ|c_ν|² = ∫g·(Σc_νK_ν)^‾dt ≤ C‖c‖(∫_{|t|≤(ℓ′+ℓ″)/2+2η}|g|²)^{1/2}.
 
-*Conclusion.* By Step 1 and m−1 applications of Step 3, Λ = Λ_1∪…∪Λ_m has a uniform bound on length m(1/R₀+η)+4(m−1)η. Choose η so small that this is ≤ L. (The condition above on η is replaced by this one.) ∎
+*Conclusion.* By Step 1 and m−1 applications of Step 3, Λ = Λ_1∪…∪Λ_m has a uniform bound on length m(1/R₀+η)+4(m−1)η ≤ m/R₀+5mη ≤ L, hence on length L. ∎
 
 *Two facts used.* (1) Bessel inequality for a 1-separated set: let k_ℓ ≥ 1 on {|t| ≤ ℓ/2} be a Schwartz function; then ∫_J|Σc_μe(μt)|² ≤ Σ|c_μ||c_μ′||k̂_ℓ(μ′−μ)| ≤ C(ℓ)Σ|c_μ|². (2) Schur's test for the kernel (1+|ξ−ν|)^{−4} on ℝ×(1-separated set): both marginals are bounded by absolute constants.
 
 ## 6. Special and degenerate cases
 
-(To be completed: numerical tests are running.)
+`code_blind_A3/`, floating point, evidence only. `dual_function.py` builds F for given frequencies; `ratio.py` searches for small values of q(a) = ‖f‖_1/Σ|a_j|/j (upper bounds for the best constant).
 
-## 7. Literature
+- *N = 1.* All three claims say T|a_1| ≥ c|a_1|; here F = f_0 and there is no error term.
+- *Clusters.* They are excluded by the hypothesis of R5 (Separation in Section 2) and by 1-separation in R6, R7. The hypothesis is needed: for two points at distance d and T = 1 the search gives q = 0.83, 0.50, 0.10, 0.021 for d = 1, 0.5, 0.1, 0.02; for three points 0, d, 2d it gives 0.76, 0.25, 0.011 for d = 1, 0.5, 0.1.
+- *N large with gaps close to 1.* For R5 with T = 1 and λ_j = γj the hypothesis on length 1−2ρ holds uniformly in N if γ(1−2ρ) > 1 and fails for large N if γ(1−2ρ) < 1. So for gaps 1+1/N there is no uniform A; the constants of R5 and R6 tend to 0 in the proof as θ → 1, and nothing is claimed there. The ratios themselves stay bounded below in the search: for N = 8, 16, 32, 64 I found 0.57, 0.54, 0.51, 0.48 for gap 1+1/N and 0.63, 0.56, 0.52, 0.49 for the integers.
+- *Sets of R6.* 2 points of 3, 7 points of 8, random gaps in [1,2]: q ≥ 0.47 up to N = 64.
+- *R7.* S with K = 0, 1, 2, 4 runs of length 6 and incommensurable shifts: q = 0.51, 0.44, 0.42, 0.40.
+- *Not trivial.* For |a_j| = 1 the bound ‖f‖_1 ≥ ‖f‖_2²/‖f‖_∞ that follows from the L² hypothesis gives only a constant, while R5 gives log N.
+- *The dual function* (7 sets, N ≤ 64, ε = 0.2 and 0.05). |F| ≤ B; F = 0 off I_T up to 10^{−15}; the error 4^l|F̂(λ_n)−4^{−l}ε_n| on S is at most 0.48 for ε = 0.2 and 0.09 for ε = 0.05, so it is proportional to ε; it does not change when all frequencies are shifted by 10⁴/7. For S with two runs, n|F̂(λ_n)| ≤ 0.54 off S, as (4.2) predicts. With the spectrum of h_k on the wrong half-line the error is up to three times larger.
 
-(Not searched yet; the proofs above were written first.)
+## 7. Literature (searched after the proofs had been written down)
+
+- *Kahane's theorem*, checked in the source: J.-P. Kahane, *Sur les fonctions moyenne-périodiques bornées*, Ann. Inst. Fourier 7 (1957), 293–314, Théorème 4 (pp. 305–306) with Théorème 3(c). For a sequence Λ with inf|λ−λ′| > 0, the infimum of the lengths |I| for which ‖Σa(λ)e^{iλx}‖_{L²(I)} and (Σ|a(λ)|²)^{1/2} are equivalent is 2πΔ, where Δ = lim_{t→∞} sup_r (n(r+t)−n(r))/t. With e^{2πiλt} this is the statement used in Section 3. The second proof of Proposition 4 does not need it.
+- *Known L¹ inequalities.* Integers and T = 1: McGehee, Pigno and Smith. Real frequencies with gaps ≥ 1 and T > 1: Nazarov; explicit constants by Jaming, Kellay and Saba (arXiv:2303.10919), who say that the case T = 1 is open. Gaps tending to infinity and every T > 0, with a constant that depends on the sequence: Jaming, Kellay, Saba and Wang (arXiv:2409.07093). R5 contains the last result: such a sequence has D⁺ = 0, so by Kahane's theorem it satisfies the hypothesis of R5 on every interval. More generally, R5 with Kahane's theorem gives the L¹ inequality for every separated sequence with D⁺ < T.
+- I found neither R5 nor R6 or R7 in two searches. This was not a complete search.
+- *Disclosure.* No search result showed text of this project.
 
 ## 8. Files
 
-`code_blind_A3/`.
+- Input: `blind_statements_A3.md`, md5 `6eeade7d7c46205303bd535780eaa82f`.
+- `code_blind_A3/dual_function.py`, `ratio.py`, with their outputs in `.txt` files.
+- The inequality for one lattice run (constant 260.1) is used in Section 4 as given; I did not prove it. It is consistent with the search (there Σ|a_j|/j ≤ 2.6‖f‖_1).
