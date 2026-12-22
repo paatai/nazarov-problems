@@ -1,0 +1,22 @@
+seed 1
+Statement 1: 400 random cases, Statement 2: 400, formula cost^2 = D(K)/D(K-1) and direct minimization: 400, Statement 3: 1500, Statement 4: 459: all hold
+largest quotient (cost^4)/(bound of Statement 3)^2 among the random cases: 1.0000
+delta=1+3z^1, K_1={1}, K_2={2}: distance x_2-x_1-1 = 0 (needed: 1); cost^2 = 91.0, D(x_2) = 10.0, violated: True
+delta=1+3z^2, K_1={2}, K_2={4}: distance x_2-x_1-1 = 1 (needed: 2); cost^2 = 91.0, D(x_2) = 10.0, violated: True
+delta=1+3z^5, K_1={5}, K_2={10}: distance x_2-x_1-1 = 4 (needed: 5); cost^2 = 91.0, D(x_2) = 10.0, violated: True
+delta=1-3z, s=1, w=0: cost^2 = 10, (||delta||^2-1)^(s(w+1)) = 9, upper bound 10
+delta=1-3z, s=1, w=2: cost^2 = 820, (||delta||^2-1)^(s(w+1)) = 729, upper bound 1000
+delta=1-3z, s=2, w=1: cost^2 = 7381, (||delta||^2-1)^(s(w+1)) = 6561, upper bound 10000
+delta=1-3z, s=3, w=1: cost^2 = 597871, (||delta||^2-1)^(s(w+1)) = 531441, upper bound 1000000
+Remark A (pattern W): 1500 random cases hold, largest quotient 1.0000
+seed 2
+Statement 1: 400 random cases, Statement 2: 400, formula cost^2 = D(K)/D(K-1) and direct minimization: 400, Statement 3: 1500, Statement 4: 463: all hold
+largest quotient (cost^4)/(bound of Statement 3)^2 among the random cases: 1.0000
+delta=1+3z^1, K_1={1}, K_2={2}: distance x_2-x_1-1 = 0 (needed: 1); cost^2 = 91.0, D(x_2) = 10.0, violated: True
+delta=1+3z^2, K_1={2}, K_2={4}: distance x_2-x_1-1 = 1 (needed: 2); cost^2 = 91.0, D(x_2) = 10.0, violated: True
+delta=1+3z^5, K_1={5}, K_2={10}: distance x_2-x_1-1 = 4 (needed: 5); cost^2 = 91.0, D(x_2) = 10.0, violated: True
+delta=1-3z, s=1, w=0: cost^2 = 10, (||delta||^2-1)^(s(w+1)) = 9, upper bound 10
+delta=1-3z, s=1, w=2: cost^2 = 820, (||delta||^2-1)^(s(w+1)) = 729, upper bound 1000
+delta=1-3z, s=2, w=1: cost^2 = 7381, (||delta||^2-1)^(s(w+1)) = 6561, upper bound 10000
+delta=1-3z, s=3, w=1: cost^2 = 597871, (||delta||^2-1)^(s(w+1)) = 531441, upper bound 1000000
+Remark A (pattern W): 1500 random cases hold, largest quotient 1.0000

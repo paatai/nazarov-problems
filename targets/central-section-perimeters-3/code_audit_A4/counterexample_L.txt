@@ -1,0 +1,6 @@
+t=0.6630: rho0 1.14000  perimeter/(2 pi) 1.0000000  a(S) -1.86412  table L -1.7979  a(S)-L -0.0662 | convex (max cross 1.1e-16), min edge distance 0.5779, rho in [0.5779,1.1572], min of rho(r+90)-beta(rho(r)) -5.0e-02
+t=0.6051: rho0 1.15000  perimeter/(2 pi) 1.0000000  a(S) -1.89224  table L -1.8230  a(S)-L -0.0693 | convex (max cross 1.1e-16), min edge distance 0.5959, rho in [0.5959,1.1500], min of rho(r+90)-beta(rho(r)) 1.0e-09
+t=0.4730: rho0 1.17000  perimeter/(2 pi) 1.0000000  a(S) -1.95671  table L -1.8610  a(S)-L -0.0957 | convex (max cross -5.6e-17), min edge distance 0.6356, rho in [0.6356,1.1700], min of rho(r+90)-beta(rho(r)) 1.0e-09
+t=0.3082: rho0 1.19000  perimeter/(2 pi) 1.0000000  a(S) -2.03526  table L -1.8523  a(S)-L -0.1829 | convex (max cross 8.3e-17), min edge distance 0.6835, rho in [0.6835,1.1900], min of rho(r+90)-beta(rho(r)) 1.0e-09
+t=0.1378: rho0 1.20500  perimeter/(2 pi) 1.0000000  a(S) -2.10738  table L -1.8316  a(S)-L -0.2758 | convex (max cross 5.6e-17), min edge distance 0.7320, rho in [0.7320,1.2050], min of rho(r+90)-beta(rho(r)) 1.0e-09
+rhombus: rho0 1.21136  perimeter/(2 pi) 1.0000000  a(S) -2.14386  table L -1.8230  a(S)-L -0.3209 | convex (max cross -2.4e+00), min edge distance 0.7712, rho in [0.7712,1.2114], min of rho(r+90)-beta(rho(r)) 2.5e-06

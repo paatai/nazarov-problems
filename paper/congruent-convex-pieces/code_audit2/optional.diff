@@ -1,0 +1,13 @@
+--- a/main.tex
++++ b/main.tex
+@@ -735,6 +735,10 @@
+ \]
+ So $x_d=1$ and $x_a=x_c=:m$, that is, $b-d=m(a+c)$. If $m=0$, then \eqref{e:close4} gives $\theta=60$, a contradiction. If $m\ge1$, then $b-d\ge a+c>0$, so $\sin(30\dg-\frac\theta2)>0$ by \eqref{e:close4}. But then $\sin(30\dg-\frac\theta2)<\sin(30\dg+\frac\theta2)$, and \eqref{e:close4} gives $a+c>b-d$. Contradiction.
+ 
++\begin{remark}\label{r:mod4}
++The equation $N_1N_{-1}=3n$ holds for every number $n$ of pieces, and $N_1\equiv N_{-1}\equiv n\pmod2$. If $n\equiv2\pmod4$, it has no solutions with this parity, because $4$ does not divide $3n$. So for these $n$ no dissection has pieces with the angles $(60,\theta,120,180-\theta)$, $\theta\notin\{30,60,80,90,100,120,150\}$. By \eqref{e:n1} and the equation $N_1N_{-1}=-3n$ in Section~\ref{s:tri} the same holds for triangular pieces whose angles are not all rational multiples of $180\dg$.
++\end{remark}
++
+ \subsection{The trapezoid \texorpdfstring{$(60,60,120,120)$}{(60, 60, 120, 120)}}\label{ss:trap}
+ This is the case $\theta=60$. The sides are $s=(r+\lambda,\lambda,r,\lambda)$ with a leg $\lambda$ and bases $r+\lambda$ and $r$, and $A(s)=\lambda(2r+\lambda)$. By \eqref{e:thirty} $c=(-1,-1,1,1)$ and $\eta=(1,1,-1,1)$, so $\ell(s)=3\lambda$, and \eqref{e:signs} gives $L=N\lambda$ with $1\le N\le n$ and $N\equiv n\pmod2$. From $L^2=nA(s)$ we get $N^2\lambda=n(2r+\lambda)$.
+ 

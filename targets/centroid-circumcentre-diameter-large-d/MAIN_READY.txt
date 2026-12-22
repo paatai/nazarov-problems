@@ -1,0 +1,17 @@
+Curated by Paata Ivanisvili
+N121, item (2), diameter, large d. Constructor A. Time of this version: 11:04 PT, 22 December 2026.
+Main result: constructor_A.md (complete proofs by hand, not yet audited).
+
+NOTE. A first version of this file (11:01 PT) said "re-read as a referee". That was not true yet: the complete re-reading was done only afterwards, 11:01-11:04 PT. It found no error in a statement or a proof; it found one remark that is too strong and some terms that are not listed. constructor_A.md was NOT changed; see corrections_A.md.
+
+0. The conjecture of the task (best constant for the diameter = c_d/2 for all d >= d_0) is FALSE for every d >= 5. Known before: Proposition 4 (iii) of targets/centroid-circumcentre-3/constructor_A.md; new short proof by hand.
+1. Theorem 1. G_d = sup |g-o|/diam K satisfies G_d = (1/sqrt 2)(1 - 4/d) + O(d^{-3/2}). Lower bound explicit: G_d > (1/sqrt 2)(d-1)/(d+3) for d >= 3. Upper bound for all convex bodies, absolute constant not explicit.
+2. Theorem 2. Bodies with |g-o|/diam K = (1/sqrt 2)(1 - (4+o(1))/d) have diam K = sqrt 2 (1+(1+o(1))/d) R and at least (1/2-o(1)) d contact points.
+Not claimed: G_d for any fixed d >= 3; for d = 3, 4 the value c_d/2 is still possible.
+Numerics (code_A/check_formulas.py, seconds): evidence only.
+
+md5 constructor_A.md: e85b252ea6b14bf968e639c4a0e2d6ce
+md5 corrections_A.md: e50bbdc10f796aa8801b41cc861f97d2
+md5 blind_statements_A.md: b0eb9cf61876993c471bcfdc33324f88
+md5 blind_hints_A.md: 634ae89ae92c45b7ba91e379f2238ee6
+md5 SKETCH.md: cbdac2f2d01350a1ad390a4d792f19dd

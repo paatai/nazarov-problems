@@ -1,5 +1,5 @@
 Curated by Paata Ivanisvili
-(1) largest relative deviation of (4.3) from numerical derivatives: 5.6e-11
+(1) largest relative deviation of (4.6) from numerical derivatives: 5.6e-11
 (2) with A=1: max b H = 0.6180, max A H = 2.0000, max (2/A) b^2 H = 1.000000, max |H'|(b^2+A^2) = 2.2361
 (3) bodies of Theorem 1(a), k = d/2: value (with standard error) of E sum lam_j(<grad phi_j,p_j-x> - d phi_j)/A, must be <= 0;
     then d(E u), d(E b), d*tau.  The radial variable is integrated by quadrature, xi is sampled.
@@ -7,7 +7,7 @@ Curated by Paata Ivanisvili
    d= 160: -0.00060 (0.00033)   1.9044   1.9671   3.8942
    d= 640: +0.00005 (0.00017)   1.9753   1.9908   3.9722
 (4) max of ||N||/delta over random configurations: 0.8751 (must be <= 1)
-(5)  d   c_d/2     (d-2)/(2(d-1))   max_k of (1.2)    (d-1)/((d+3) sqrt 2)
+(5)  d   c_d/2     (d-2)/(2(d-1))   max_k in Thm 1(a)    (d-1)/((d+3) sqrt 2)
      4  0.34482   0.33333          0.33333 (k=3)   0.30305
      5  0.37406   0.37500          0.37500 (k=3)   0.35355
      6  0.39420   0.40000          0.41079 (k=4)   0.39284

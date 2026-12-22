@@ -178,4 +178,13 @@ The perimeter is 2+4sin(π/8)+π/2 = 5.10153…. In the plane w̄ = perimeter/π
 
 ## 8. Literature
 
-To be completed after the proofs were saved.
+Searched after the proofs were written down (11:00 to 11:05 PT; Crossref, arXiv, web). No text of this repository was seen.
+
+- *Linhart's inequality* M(K) ≥ R(K), with equality only for segments: J. Linhart, *Kantenlängensumme, mittlere Breite und Umkugelradius konvexer Polytope*, Arch. Math. (Basel) 29 (1977), 558–560 (bibliographic data checked, paper not read).
+- *Stability of Linhart's inequality is known with constants that depend on the dimension*, and this must be cited next to Proposition 6: K. J. Böröczky, D. Hug, *A reverse Minkowski-type inequality*, Proc. Amer. Math. Soc. 148 (2020), 4907–4922, Theorem 1.4 (ii) (read in arXiv:1909.00782v2). In our notation: if M(K) ≤ (1+ε/2)R(K) and ε ≤ ε_0(d), then K contains a segment S of length (2−γ_1(d)ε²)R(K) and lies in the γ_2(d)ε^{1/2}R(K)-neighbourhood of S. Proposition 6 with c_0 = c_0(d) follows from this theorem: apply it to conv{p_1,…,p_k,x}, which has the circumradius 1. If its M is 1+ε′ with small ε′, then x and all p_j make angles O(√ε′) with ±e for one unit vector e, and some p_j lies on the side opposite to x; so the angle between p_j and −v is at most O(√ε′)+(ε/500)^{1/2}, and ⟨p_j,v⟩ ≥ −(1−ε) gives ε ≤ C(d)ε′. *The new point of Proposition 6 is that c_0 does not depend on d*, and Theorem 5 (b) needs exactly this.
+- *The plane.* The sharp bound |g−o| ≤ 0.42787…·R is due to Yu. G. Dutkevich, Mat. Zametki 19 (1976), 161–164, and P. R. Scott, Quart. J. Math. Oxford (2) 40 (1989), 111–117 (abstracts and secondary sources read only); an earlier sharp bound in terms of the diameter is due to H. G. Eggleston, Compositio Math. 21 (1969), 125–136. The example in (d) has |g−o| = 0.42751…·R, close to their extremal value.
+- I found no result on |g−o| in terms of the mean width, and no sharp bound for |g−o|/R in dimensions d ≥ 3.
+
+## 9. More than the statements
+
+`targets/centroid-circumcentre-2/IDEA_mean_width.md` (own work after this reconstruction, not audited) extends Theorem 5 (b) to all d ≥ 4, with a computer check of explicit inequalities for d = 4, 5, 6, and improves the bound |g−o| < √((d−1)/(d+1))R for all convex bodies. d = 3 stays open there.

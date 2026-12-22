@@ -1,0 +1,13 @@
+--- a/main.tex	2026-12-22 19:07:19.105173733 +0000
++++ b/main.tex	2026-12-22 19:07:19.109173736 +0000
+@@ -737,6 +737,10 @@
+ \]
+ So $x_d=1$ and $x_a=x_c=:m$, that is, $b-d=m(a+c)$. If $m=0$, then \eqref{e:close4} gives $\theta=60$, a contradiction. If $m\ge1$, then $b-d\ge a+c>0$, so $\sin(30\dg-\frac\theta2)>0$ by \eqref{e:close4}. But then $\sin(30\dg-\frac\theta2)<\sin(30\dg+\frac\theta2)$, and \eqref{e:close4} gives $a+c>b-d$. Contradiction.
+ 
++\begin{remark}\label{r:mod4}
++For $n=2p$ the arguments of this section, and those of Section~\ref{s:tri} for irrational angles, use only that $N_1$ and $N_{-1}$ are even and that $4$ does not divide $3n$. So let $n\equiv2\pmod4$ be arbitrary. Then there is no dissection of $\Delta$ into $n$ congruent quadrilaterals with the angles $(60,\theta,120,180-\theta)$, $\theta\notin\{30,60,80,90,100,120,150\}$, and none into $n$ congruent triangles whose angles are not all rational multiples of $180\dg$.
++\end{remark}
++
+ \subsection{The trapezoid \texorpdfstring{$(60,60,120,120)$}{(60, 60, 120, 120)}}\label{ss:trap}
+ This is the case $\theta=60$. The sides are $s=(r+\lambda,\lambda,r,\lambda)$ with a leg $\lambda$ and bases $r+\lambda$ and $r$, and $A(s)=\lambda(2r+\lambda)$. By \eqref{e:thirty} $c=(-1,-1,1,1)$ and $\eta=(1,1,-1,1)$, so $\ell(s)=3\lambda$, and \eqref{e:signs} gives $L=N\lambda$ with $1\le N\le n$ and $N\equiv n\pmod2$. From $L^2=nA(s)$ we get $N^2\lambda=n(2r+\lambda)$.
+ 

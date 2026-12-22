@@ -1,0 +1,129 @@
+p=5 theta=30 g=2 h=-8  M=5 M'=-3  sides allowed on the boundary abd  sums: 0, least number of sides None 
+p=5 theta=30 g=6 h=4  M=1 M'=5  sides allowed on the boundary acd  sums: 0, least number of sides None 
+p=5 theta=90 g=2 h=-8  M=-3 M'=5  sides allowed on the boundary acd  sums: 0, least number of sides None 
+p=5 theta=90 g=2 h=8  M=5 M'=-3  sides allowed on the boundary abd  sums: 0, least number of sides None 
+p=5 theta=90 g=6 h=-4  M=1 M'=5  sides allowed on the boundary acd  sums: 1, least number of sides 5 
+p=5 theta=90 g=6 h=4  M=5 M'=1  sides allowed on the boundary abd  sums: 1, least number of sides 5 
+p=5 theta=150 g=2 h=8  M=-3 M'=5  sides allowed on the boundary acd  sums: 0, least number of sides None 
+p=5 theta=150 g=6 h=-4  M=5 M'=1  sides allowed on the boundary abd  sums: 0, least number of sides None 
+p=7 theta=30 g=4 h=-10  M=7 M'=-3  sides allowed on the boundary abd  sums: 0, least number of sides None 
+p=7 theta=30 g=8 h=6  M=1 M'=7  sides allowed on the boundary acd  sums: 0, least number of sides None 
+p=7 theta=90 g=4 h=-10  M=-3 M'=7  sides allowed on the boundary acd  sums: 0, least number of sides None 
+p=7 theta=90 g=4 h=10  M=7 M'=-3  sides allowed on the boundary abd  sums: 0, least number of sides None 
+p=7 theta=90 g=8 h=-6  M=1 M'=7  sides allowed on the boundary acd  sums: 1, least number of sides 7 
+p=7 theta=90 g=8 h=6  M=7 M'=1  sides allowed on the boundary abd  sums: 1, least number of sides 7 
+p=7 theta=150 g=4 h=10  M=-3 M'=7  sides allowed on the boundary acd  sums: 0, least number of sides None 
+p=7 theta=150 g=8 h=-6  M=7 M'=1  sides allowed on the boundary abd  sums: 0, least number of sides None 
+p=11 theta=30 g=0 h=-22  M=11 M'=-11  sides allowed on the boundary b  sums: 0, least number of sides None only sides b
+p=11 theta=30 g=8 h=-14  M=11 M'=-3  sides allowed on the boundary abd  sums: 0, least number of sides None 
+p=11 theta=30 g=12 h=10  M=1 M'=11  sides allowed on the boundary acd  sums: 0, least number of sides None 
+p=11 theta=90 g=0 h=-22  M=-11 M'=11  sides allowed on the boundary c  sums: 0, least number of sides None only sides c
+p=11 theta=90 g=0 h=22  M=11 M'=-11  sides allowed on the boundary b  sums: 0, least number of sides None only sides b
+p=11 theta=90 g=8 h=-14  M=-3 M'=11  sides allowed on the boundary acd  sums: 0, least number of sides None 
+p=11 theta=90 g=8 h=14  M=11 M'=-3  sides allowed on the boundary abd  sums: 0, least number of sides None 
+p=11 theta=90 g=12 h=-10  M=1 M'=11  sides allowed on the boundary acd  sums: 1, least number of sides 11 
+p=11 theta=90 g=12 h=10  M=11 M'=1  sides allowed on the boundary abd  sums: 1, least number of sides 11 
+p=11 theta=150 g=0 h=22  M=-11 M'=11  sides allowed on the boundary c  sums: 0, least number of sides None only sides c
+p=11 theta=150 g=8 h=14  M=-3 M'=11  sides allowed on the boundary acd  sums: 0, least number of sides None 
+p=11 theta=150 g=12 h=-10  M=11 M'=1  sides allowed on the boundary abd  sums: 0, least number of sides None 
+p=13 theta=30 g=-2 h=-24  M=11 M'=-13  sides allowed on the boundary b  sums: 0, least number of sides None only sides b
+p=13 theta=30 g=2 h=-24  M=13 M'=-11  sides allowed on the boundary abd  sums: 0, least number of sides None 
+p=13 theta=30 g=10 h=16  M=-3 M'=13  sides allowed on the boundary acd  sums: 0, least number of sides None 
+p=13 theta=30 g=14 h=12  M=1 M'=13  sides allowed on the boundary acd  sums: 0, least number of sides None 
+p=13 theta=90 g=-2 h=-24  M=-13 M'=11  sides allowed on the boundary c  sums: 0, least number of sides None only sides c
+p=13 theta=90 g=-2 h=24  M=11 M'=-13  sides allowed on the boundary b  sums: 0, least number of sides None only sides b
+p=13 theta=90 g=2 h=-24  M=-11 M'=13  sides allowed on the boundary acd  sums: 0, least number of sides None 
+p=13 theta=90 g=2 h=24  M=13 M'=-11  sides allowed on the boundary abd  sums: 0, least number of sides None 
+p=13 theta=90 g=10 h=-16  M=-3 M'=13  sides allowed on the boundary acd  sums: 0, least number of sides None 
+p=13 theta=90 g=10 h=16  M=13 M'=-3  sides allowed on the boundary abd  sums: 0, least number of sides None 
+p=13 theta=90 g=14 h=-12  M=1 M'=13  sides allowed on the boundary acd  sums: 1, least number of sides 13 
+p=13 theta=90 g=14 h=12  M=13 M'=1  sides allowed on the boundary abd  sums: 1, least number of sides 13 
+p=13 theta=150 g=-2 h=24  M=-13 M'=11  sides allowed on the boundary c  sums: 0, least number of sides None only sides c
+p=13 theta=150 g=2 h=24  M=-11 M'=13  sides allowed on the boundary acd  sums: 0, least number of sides None 
+p=13 theta=150 g=10 h=-16  M=13 M'=-3  sides allowed on the boundary abd  sums: 0, least number of sides None 
+p=13 theta=150 g=14 h=-12  M=13 M'=1  sides allowed on the boundary abd  sums: 0, least number of sides None 
+p=17 theta=30 g=-6 h=-28  M=11 M'=-17  sides allowed on the boundary b  sums: 0, least number of sides None only sides b
+p=17 theta=30 g=6 h=-28  M=17 M'=-11  sides allowed on the boundary abd  sums: 0, least number of sides None 
+p=17 theta=30 g=14 h=20  M=-3 M'=17  sides allowed on the boundary acd  sums: 0, least number of sides None 
+p=17 theta=90 g=-6 h=-28  M=-17 M'=11  sides allowed on the boundary c  sums: 0, least number of sides None only sides c
+p=17 theta=90 g=-6 h=28  M=11 M'=-17  sides allowed on the boundary b  sums: 0, least number of sides None only sides b
+p=17 theta=90 g=6 h=-28  M=-11 M'=17  sides allowed on the boundary acd  sums: 0, least number of sides None 
+p=17 theta=90 g=6 h=28  M=17 M'=-11  sides allowed on the boundary abd  sums: 0, least number of sides None 
+p=17 theta=90 g=14 h=-20  M=-3 M'=17  sides allowed on the boundary acd  sums: 0, least number of sides None 
+p=17 theta=90 g=14 h=20  M=17 M'=-3  sides allowed on the boundary abd  sums: 0, least number of sides None 
+p=17 theta=150 g=-6 h=28  M=-17 M'=11  sides allowed on the boundary c  sums: 0, least number of sides None only sides c
+p=17 theta=150 g=6 h=28  M=-11 M'=17  sides allowed on the boundary acd  sums: 0, least number of sides None 
+p=17 theta=150 g=14 h=-20  M=17 M'=-3  sides allowed on the boundary abd  sums: 0, least number of sides None 
+p=19 theta=30 g=-8 h=-30  M=11 M'=-19  sides allowed on the boundary b  sums: 0, least number of sides None only sides b
+p=19 theta=30 g=8 h=-30  M=19 M'=-11  sides allowed on the boundary abd  sums: 0, least number of sides None 
+p=19 theta=30 g=16 h=22  M=-3 M'=19  sides allowed on the boundary acd  sums: 0, least number of sides None 
+p=19 theta=90 g=-8 h=-30  M=-19 M'=11  sides allowed on the boundary c  sums: 0, least number of sides None only sides c
+p=19 theta=90 g=-8 h=30  M=11 M'=-19  sides allowed on the boundary b  sums: 0, least number of sides None only sides b
+p=19 theta=90 g=8 h=-30  M=-11 M'=19  sides allowed on the boundary acd  sums: 0, least number of sides None 
+p=19 theta=90 g=8 h=30  M=19 M'=-11  sides allowed on the boundary abd  sums: 0, least number of sides None 
+p=19 theta=90 g=16 h=-22  M=-3 M'=19  sides allowed on the boundary acd  sums: 0, least number of sides None 
+p=19 theta=90 g=16 h=22  M=19 M'=-3  sides allowed on the boundary abd  sums: 0, least number of sides None 
+p=19 theta=150 g=-8 h=30  M=-19 M'=11  sides allowed on the boundary c  sums: 0, least number of sides None only sides c
+p=19 theta=150 g=8 h=30  M=-11 M'=19  sides allowed on the boundary acd  sums: 0, least number of sides None 
+p=19 theta=150 g=16 h=-22  M=19 M'=-3  sides allowed on the boundary abd  sums: 0, least number of sides None 
+p=23 theta=30 g=0 h=-46  M=23 M'=-23  sides allowed on the boundary b  sums: 0, least number of sides None only sides b
+p=23 theta=30 g=12 h=34  M=-11 M'=23  sides allowed on the boundary acd  sums: 0, least number of sides None 
+p=23 theta=30 g=20 h=26  M=-3 M'=23  sides allowed on the boundary acd  sums: 0, least number of sides None 
+p=23 theta=90 g=0 h=-46  M=-23 M'=23  sides allowed on the boundary c  sums: 0, least number of sides None only sides c
+p=23 theta=90 g=0 h=46  M=23 M'=-23  sides allowed on the boundary b  sums: 0, least number of sides None only sides b
+p=23 theta=90 g=12 h=-34  M=-11 M'=23  sides allowed on the boundary acd  sums: 0, least number of sides None 
+p=23 theta=90 g=12 h=34  M=23 M'=-11  sides allowed on the boundary abd  sums: 0, least number of sides None 
+p=23 theta=90 g=20 h=-26  M=-3 M'=23  sides allowed on the boundary acd  sums: 0, least number of sides None 
+p=23 theta=90 g=20 h=26  M=23 M'=-3  sides allowed on the boundary abd  sums: 0, least number of sides None 
+p=23 theta=150 g=0 h=46  M=-23 M'=23  sides allowed on the boundary c  sums: 0, least number of sides None only sides c
+p=23 theta=150 g=12 h=-34  M=23 M'=-11  sides allowed on the boundary abd  sums: 0, least number of sides None 
+p=23 theta=150 g=20 h=-26  M=23 M'=-3  sides allowed on the boundary abd  sums: 0, least number of sides None 
+p=29 theta=30 g=-6 h=-52  M=23 M'=-29  sides allowed on the boundary b  sums: 0, least number of sides None only sides b
+p=29 theta=30 g=6 h=-52  M=29 M'=-23  sides allowed on the boundary abd  sums: 0, least number of sides None 
+p=29 theta=30 g=18 h=40  M=-11 M'=29  sides allowed on the boundary acd  sums: 0, least number of sides None 
+p=29 theta=30 g=26 h=32  M=-3 M'=29  sides allowed on the boundary acd  sums: 0, least number of sides None 
+p=29 theta=90 g=-6 h=-52  M=-29 M'=23  sides allowed on the boundary c  sums: 0, least number of sides None only sides c
+p=29 theta=90 g=-6 h=52  M=23 M'=-29  sides allowed on the boundary b  sums: 0, least number of sides None only sides b
+p=29 theta=90 g=6 h=-52  M=-23 M'=29  sides allowed on the boundary acd  sums: 0, least number of sides None 
+p=29 theta=90 g=6 h=52  M=29 M'=-23  sides allowed on the boundary abd  sums: 0, least number of sides None 
+p=29 theta=90 g=18 h=-40  M=-11 M'=29  sides allowed on the boundary acd  sums: 0, least number of sides None 
+p=29 theta=90 g=18 h=40  M=29 M'=-11  sides allowed on the boundary abd  sums: 0, least number of sides None 
+p=29 theta=90 g=26 h=-32  M=-3 M'=29  sides allowed on the boundary acd  sums: 0, least number of sides None 
+p=29 theta=90 g=26 h=32  M=29 M'=-3  sides allowed on the boundary abd  sums: 0, least number of sides None 
+p=29 theta=150 g=-6 h=52  M=-29 M'=23  sides allowed on the boundary c  sums: 0, least number of sides None only sides c
+p=29 theta=150 g=6 h=52  M=-23 M'=29  sides allowed on the boundary acd  sums: 0, least number of sides None 
+p=29 theta=150 g=18 h=-40  M=29 M'=-11  sides allowed on the boundary abd  sums: 0, least number of sides None 
+p=29 theta=150 g=26 h=-32  M=29 M'=-3  sides allowed on the boundary abd  sums: 0, least number of sides None 
+p=31 theta=30 g=-8 h=-54  M=23 M'=-31  sides allowed on the boundary b  sums: 0, least number of sides None only sides b
+p=31 theta=30 g=8 h=-54  M=31 M'=-23  sides allowed on the boundary abd  sums: 0, least number of sides None 
+p=31 theta=30 g=20 h=42  M=-11 M'=31  sides allowed on the boundary acd  sums: 0, least number of sides None 
+p=31 theta=30 g=28 h=34  M=-3 M'=31  sides allowed on the boundary acd  sums: 0, least number of sides None 
+p=31 theta=90 g=-8 h=-54  M=-31 M'=23  sides allowed on the boundary c  sums: 0, least number of sides None only sides c
+p=31 theta=90 g=-8 h=54  M=23 M'=-31  sides allowed on the boundary b  sums: 0, least number of sides None only sides b
+p=31 theta=90 g=8 h=-54  M=-23 M'=31  sides allowed on the boundary acd  sums: 0, least number of sides None 
+p=31 theta=90 g=8 h=54  M=31 M'=-23  sides allowed on the boundary abd  sums: 0, least number of sides None 
+p=31 theta=90 g=20 h=-42  M=-11 M'=31  sides allowed on the boundary acd  sums: 0, least number of sides None 
+p=31 theta=90 g=20 h=42  M=31 M'=-11  sides allowed on the boundary abd  sums: 0, least number of sides None 
+p=31 theta=90 g=28 h=-34  M=-3 M'=31  sides allowed on the boundary acd  sums: 0, least number of sides None 
+p=31 theta=90 g=28 h=34  M=31 M'=-3  sides allowed on the boundary abd  sums: 0, least number of sides None 
+p=31 theta=150 g=-8 h=54  M=-31 M'=23  sides allowed on the boundary c  sums: 0, least number of sides None only sides c
+p=31 theta=150 g=8 h=54  M=-23 M'=31  sides allowed on the boundary acd  sums: 0, least number of sides None 
+p=31 theta=150 g=20 h=-42  M=31 M'=-11  sides allowed on the boundary abd  sums: 0, least number of sides None 
+p=31 theta=150 g=28 h=-34  M=31 M'=-3  sides allowed on the boundary abd  sums: 0, least number of sides None 
+p=37 theta=30 g=-14 h=-60  M=23 M'=-37  sides allowed on the boundary b  sums: 0, least number of sides None only sides b
+p=37 theta=30 g=14 h=-60  M=37 M'=-23  sides allowed on the boundary abd  sums: 0, least number of sides None 
+p=37 theta=30 g=26 h=48  M=-11 M'=37  sides allowed on the boundary acd  sums: 0, least number of sides None 
+p=37 theta=30 g=34 h=40  M=-3 M'=37  sides allowed on the boundary acd  sums: 0, least number of sides None 
+p=37 theta=90 g=-14 h=-60  M=-37 M'=23  sides allowed on the boundary c  sums: 0, least number of sides None only sides c
+p=37 theta=90 g=-14 h=60  M=23 M'=-37  sides allowed on the boundary b  sums: 0, least number of sides None only sides b
+p=37 theta=90 g=14 h=-60  M=-23 M'=37  sides allowed on the boundary acd  sums: 0, least number of sides None 
+p=37 theta=90 g=14 h=60  M=37 M'=-23  sides allowed on the boundary abd  sums: 0, least number of sides None 
+p=37 theta=90 g=26 h=-48  M=-11 M'=37  sides allowed on the boundary acd  sums: 0, least number of sides None 
+p=37 theta=90 g=26 h=48  M=37 M'=-11  sides allowed on the boundary abd  sums: 0, least number of sides None 
+p=37 theta=90 g=34 h=-40  M=-3 M'=37  sides allowed on the boundary acd  sums: 0, least number of sides None 
+p=37 theta=90 g=34 h=40  M=37 M'=-3  sides allowed on the boundary abd  sums: 0, least number of sides None 
+p=37 theta=150 g=-14 h=60  M=-37 M'=23  sides allowed on the boundary c  sums: 0, least number of sides None only sides c
+p=37 theta=150 g=14 h=60  M=-23 M'=37  sides allowed on the boundary acd  sums: 0, least number of sides None 
+p=37 theta=150 g=26 h=-48  M=37 M'=-11  sides allowed on the boundary abd  sums: 0, least number of sides None 
+p=37 theta=150 g=34 h=-40  M=37 M'=-3  sides allowed on the boundary abd  sums: 0, least number of sides None 
+with sides a, d allowed: always at least p sides on every side of the triangle

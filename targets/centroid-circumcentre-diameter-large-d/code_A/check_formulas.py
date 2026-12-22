@@ -1,7 +1,7 @@
 # Curated by Paata Ivanisvili
 # Sanity checks for constructor_A.md (evidence only; no proof uses this file).
-# (1) the pointwise formula (4.3): sum_J lam_j <grad phi_j, p_j - x>, phi_j = u h (l_j+A)^2, h = H(b), at random data,
-#     against numerical derivatives;  (2) the elementary properties (4.1) of H;
+# (1) the pointwise formula (4.6): sum_J lam_j <grad phi_j, p_j - x>, phi_j = u h (l_j+A)^2, h = H(b), at random data,
+#     against numerical derivatives;  (2) the elementary properties (4.5) of H;
 # (3) the summed inequality and E u + E b >= 2A - (small) on the bodies of Theorem 1(a), by exact sampling;
 # (4) N <= delta I for random contact configurations;  (5) table: lower bounds against c_d/2.
 import numpy as np
@@ -38,7 +38,7 @@ for _ in range(300):
         + u * dH(b, A) * (lam * (L + A)**2 * (beta - b))[J].sum()
     if abs(b - 2 * A) > 1e-3:
         worst = max(worst, abs(num - form) / (1 + abs(form)))
-print("(1) largest relative deviation of (4.3) from numerical derivatives: %.1e" % worst)
+print("(1) largest relative deviation of (4.6) from numerical derivatives: %.1e" % worst)
 t = np.linspace(0, 2.5, 200001)
 print("(2) with A=1: max b H = %.4f, max A H = %.4f, max (2/A) b^2 H = %.6f, max |H'|(b^2+A^2) = %.4f" % (
     (t * H(t, 1)).max(), H(t, 1).max(), (2 * t * t * H(t, 1)).max(), (np.abs(dH(t, 1)) * (t * t + 1)).max()))
@@ -98,7 +98,7 @@ def c_d(d):
     return float(lo)
 
 
-print("(5)  d   c_d/2     (d-2)/(2(d-1))   max_k of (1.2)    (d-1)/((d+3) sqrt 2)")
+print("(5)  d   c_d/2     (d-2)/(2(d-1))   max_k in Thm 1(a)    (d-1)/((d+3) sqrt 2)")
 for d in (4, 5, 6, 7, 8, 9, 10, 11, 12, 20):
     v = max((np.sqrt((k - 1) / (2 * (k + 1))) * (d - k + 1) / (d - k + 2), k) for k in range(2, d))
     print("    %2d  %.5f   %.5f          %.5f (k=%d)   %.5f" % (d, c_d(d) / 2, (d - 2) / (2 * (d - 1)), v[0], v[1], (d - 1) / (d + 3) / np.sqrt(2)))

@@ -15,6 +15,8 @@
 \newtheorem*{problem*}{Problem}
 \newtheorem*{conjecture*}{Conjecture}
 \newtheorem*{question*}{Question}
+\newtheorem*{thmone}{Theorem 1}
+\newtheorem*{thmtwo}{Theorem 2}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Z}{\mathbb{Z}}
@@ -35,9 +37,11 @@
 Busemann--Petty problems in a small neighborhood of the Euclidean ball}, Adv. Math. \textbf{390} (2021), 107920, DOI
 10.1016/j.aim.2021.107920; arXiv:2101.08384; \S1, Problem~8, p.~1, and the discussion of smoothness on p.~3 of the
 arXiv version \cite{ANRY21}.\\
-\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- in every dimension $n\ge3$ every body of revolution
-satisfying (2) is an ellipsoid, and so is every body invariant under $O(p)\times O(q)$, $p+q=n$ (see the section \emph{Our progress} below).
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}); for $n=3$ the problem is solved in the section \emph{Our progress}.\\
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: Problem~8 has a positive answer in $\R^3$. Every origin-symmetric convex
+body $K\subset\R^3$ that satisfies (2) is an ellipsoid; no smoothness and no closeness to an ellipsoid is assumed. In every dimension $n\ge3$ every body of revolution
+satisfying (2) is an ellipsoid, and so is every body invariant under $O(p)\times O(q)$, $p+q=n$. Open: $n\ge4$, for bodies without such symmetries (see the section
+\emph{Our progress} below).
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -86,10 +90,10 @@ weak sense above) that is sufficiently close to the Euclidean ball in the Banach
 $1/2$, the question whether $K$ must be an ellipse when its body of buoyancy is homothetic to $K$ is equivalent to the
 planar case of Problem~8. He also reports (personal communication from V.~Shaw) that the buoyancy question for every fixed density
 has a positive answer for bodies close to the disc; for all planar convex bodies and every density it is answered in problem N123. All of this concerns $n=2$ only.
-\item \textbf{No global result for $n\ge3$.} According to the openness check, none of the six works of 2023--2026 found
+\item \textbf{No global result for $n\ge3$ in the literature.} According to the openness check, none of the six works of 2023--2026 found
 by a full-text search (among them Yaskin \cite{Yas24}, Reuter \cite{Reu24} and Milman--Shabelman--Yehudayoff
-\cite{MSY25}) claims global progress.
-\item \textbf{Best known now:} ellipsoids are the only solutions near the ball \cite{ANRY21}; the planar case is solved.
+\cite{MSY25}) claims global progress. New searches on 22~December 2026 found none either.
+\item \textbf{Best known in the literature:} ellipsoids are the only solutions near the ball \cite{ANRY21}; the planar case is solved.
 \item \textbf{Most recent confirmation of openness:} C.~Reuter \cite[\S1]{Reu24}: ``In the class of convex bodies, proving
 properties for operators globally is challenging. The local study of such operators on convex bodies appears to be a more
 approachable initial step. [\ldots] In [1], a local affirmative answer was obtained for the Busemann-Petty problems 5 and
@@ -99,18 +103,145 @@ Zarbaliev \cite[\S1]{MMZ25} (2025) write that of the ten problems of \cite{BP56}
 
 \section{Our progress}
 verified (passed hostile audit and blind reconstruction); partial result. Equation (2) is understood in the weak sense of the precise restatement. We write
-$A_K(\theta)=\mathrm{vol}_{n-1}(K\cap\theta^\perp)$, and $IK$ is the intersection body of $K$, i.e.\ $\rho_{IK}=A_K$.
+$A_K(\theta)=\mathrm{vol}_{n-1}(K\cap\theta^\perp)$ and $|\cdot|$ for the volume in $\R^n$. $K^\circ$ is the polar body of $K$, and $IK$ is the intersection body, i.e.\ $\rho_{IK}=A_K$.
+
+\subsection*{Dimension three: a complete answer}
+\begin{thmone}
+Let $K\subset\R^3$ be an origin-symmetric convex body that satisfies (2): for some constant $C>0$ the surface area measure of $K$ has the density
+$C\,\mathrm{vol}_2(K\cap\theta^\perp)^4$ with respect to $\sigma$. Then $K$ is an ellipsoid.
+\end{thmone}
+\noindent So Problem~8 has a positive answer for $n=3$. No smoothness and no closeness to an ellipsoid is assumed. The original formulation \cite{BP56}, in which the Gauss
+curvature at the points of the boundary with normal $\theta$ is proportional to $\mathrm{vol}_2(K\cap\theta^\perp)^{-4}$, is included. The theorem follows from an inequality for all bodies.
+\begin{thmtwo}
+Let $K\subset\R^3$ be an origin-symmetric convex body in isotropic position, that is, $\int_K\langle y,u\rangle^2dy$ does not depend on $u\in S^2$. Let $S(K)$ be its
+surface area. Then
+\begin{equation}\tag{3}
+S(K)^3\Big(\int_{S^2}A_K^3\,d\sigma\Big)^4\ \ge\ 144\pi^2\,|K|^2\Big(\int_{S^2}A_K^4\,d\sigma\Big)^3,
+\end{equation}
+with equality only for balls.
+\end{thmtwo}
+\noindent In other positions (3) can fail, for example for the box $[-1,1]^2\times[-\frac1{10},\frac1{10}]$.
+
+\begin{proof}[Proof of Theorem 1 from Theorem 2]
+Let $h=h_K$, $A=A_K$ and $S=S(K)$. By (2), $S=C\int A^4d\sigma$ and $3|K|=\int h\,dS_K=C\int hA^4d\sigma$. Moreover $3|K^\circ|=\int h^{-3}d\sigma$. By H\"older's inequality with the
+exponents $\frac43$ and $4$ and the Blaschke--Santal\'o inequality $|K||K^\circ|\le(\frac{4\pi}3)^2$,
+\begin{equation}\tag{4}
+\Big(\int A^3d\sigma\Big)^4\le\Big(\int hA^4d\sigma\Big)^3\int h^{-3}d\sigma=\frac{81|K|^3|K^\circ|}{C^3}\le\frac{144\pi^2|K|^2}{C^3}
+=\frac{144\pi^2|K|^2}{S^3}\Big(\int A^4d\sigma\Big)^3 .
+\end{equation}
+(This is the classical affine isoperimetric inequality for $K$, because $\int f_K^{3/4}d\sigma=C^{3/4}\int A^3d\sigma$.) Equation (2) is invariant under linear maps: if $f_K$ and
+$A_K$ are extended to $\R^3\setminus\{0\}$ as homogeneous functions of degree $-4$ and $-1$, then $f_{TK}(u)=(\det T)^2f_K(T^{\mathsf T}u)$ (almost everywhere) and
+$A_{TK}(u)=|\det T|\,A_K(T^{\mathsf T}u)$. So (4) holds for all linear images of $K$. One of them, $TK$ with $T=(\int_Kyy^{\mathsf T}dy)^{-1/2}$, is in isotropic position. By (4) there is equality in (3) for $TK$. So $TK$ is a ball, and $K$ is an ellipsoid.
+\end{proof}
+
+\begin{proof}[Proof of Theorem 2]
+Let $\E$ be the mean over $S^2$, $\|f\|^2=\E f^2$, and let $\rho=\rho_K$ be the radial function. Both sides of (3) are homogeneous of degree $30$ in $K$; so we may assume $\E\rho=1$. Put
+\begin{gather*}
+\xi=\rho-1,\qquad\eta=\E\xi^2,\qquad s=\frac{S(K)}{4\pi},\qquad v=\E\rho^3=\frac{3|K|}{4\pi},\qquad a=\frac{A_K}\pi,\\
+q(t)=1+t+t^2+t^3+t^4,\qquad Q=\sqrt{10/3} .
+\end{gather*}
+Then $\E\xi=0$, $\E\rho^2=1+\eta$, $t^5-1=(t-1)q(t)$, and $a(u)$ is the mean of $\rho^2$ over the great circle $S^2\cap u^\perp$. As $144\pi^2(\frac{4\pi}3)^2=(4\pi)^4$, (3) is equivalent to
+\begin{equation}\tag{5}
+s^3(\E a^3)^4\ge v^2(\E a^4)^3 .
+\end{equation}
+
+\emph{Step 1: what isotropy gives.} Let $M$ be the common value of the integrals $\int_K\langle y,u\rangle^2dy$. Fix $u\in S^2$ and put $f(t)=\mathrm{vol}_2(K\cap\{\langle y,u\rangle=t\})$,
+$h=h_K(u)$, $A=f(0)=A_K(u)$. Then $f$ is even, $\int f=|K|$, $\int t^2f(t)\,dt=M$, and $f^{1/2}$ is concave on $[-h,h]$ by the Brunn--Minkowski theorem. We compare $f$ with
+\[
+g_1=\tfrac{|K|}{2h}\mathbf 1_{[-h,h]},\qquad g_2=\tfrac{3|K|}{2h}\big(1-\tfrac{|t|}h\big)_+^2,\qquad g_3=A\,\mathbf 1_{[-l,l]},\ \ l=\tfrac{|K|}{2A},\qquad g_4=A\big(1-\tfrac{|t|}m\big)_+^2,\ \ m=\tfrac{3|K|}{2A} .
+\]
+Each $g_i$ has the integral $|K|$. By concavity $f-g_i$ changes its sign at most once on $(0,\infty)$, from $+$ to $-$ for $i=1,4$ and from $-$ to $+$ for $i=2,3$. If this happens at $t_0$, then
+$\int(t^2-t_0^2)(f-g_i)\,dt$ is $\le0$ for $i=1,4$ and $\ge0$ for $i=2,3$. So $M$ can be compared with the second moments of the $g_i$:
+\begin{equation}\tag{6}
+\frac{h_K(u)^2}{10}\le\frac M{|K|}\le\frac{h_K(u)^2}3,\qquad\qquad\frac{|K|^3}{12\,A_K(u)^2}\le M\le\frac{9\,|K|^3}{40\,A_K(u)^2}\qquad(u\in S^2).
+\end{equation}
+(a) Let $r$ and $R$ be the minimum and the maximum of $h_K$; they are also those of $\rho$. By (6), $R\le Qr$. As $r\le1\le R$, we get $\frac1Q\le\rho\le Q$.
+
+(b) Let $\mu=\E a=\E\rho^2$ and $\beta=\sqrt2-1$. Then $|\frac a\mu-1|\le\beta$. Indeed $3M=\int_K|y|^2dy=\frac{4\pi}5\E\rho^5$; so the last inequality in (6) and H\"older's inequality give
+$a^2\le2(\E\rho^3)^3/\E\rho^5\le2(\E\rho^2)^2=2\mu^2$. By (6) also $\max a^2\le\frac{27}{10}\min a^2$, and $\max a\ge\mu$; so $a\ge\mu/\sqrt{2.7}>(1-\beta)\mu$.
+
+(c) Let $P_2$ be the orthogonal projection of $L^2(S^2)$ onto the spherical harmonics of degree $2$. As $\int_K\langle y,u\rangle^2dy=\frac15\int\rho(\theta)^5\langle\theta,u\rangle^2d\sigma(\theta)$ does
+not depend on $u$, $P_2(\rho^5)=0$. Constants have no component of degree $2$ either. So we may subtract multiples of $\rho^5-1=\xi q(\rho)$:
+\begin{equation}\tag{7}
+\|P_2\rho\|^2\le\E\big[\xi^2\big(1-\tfrac{q(\rho)}{18}\big)^2\big]=:G_1,\qquad\|P_2(\rho^2)\|^2\le\E\big[\xi^2\big(1+\rho-\tfrac{q(\rho)}6\big)^2\big]=:G_2 .
+\end{equation}
+
+\emph{Step 2: the surface area.} For almost every $\theta\in S^2$ let $\nu$ be the outer normal of $K$ at $\rho(\theta)\theta$ and $\alpha$ the angle between $\theta$ and $\nu$. Then $|\nabla\rho|=\rho\tan\alpha$,
+$\cos\alpha=h_K(\nu)/\rho(\theta)\ge\frac rR\ge\frac1Q$, and $s=\E[\rho^2(1+\tan^2\alpha)^{1/2}]$. Since $\tan^2\alpha\le Q^2-1$ and $y\mapsto(1+y)^{1/2}$ is concave,
+$(1+\tan^2\alpha)^{1/2}\ge1+\frac{\tan^2\alpha}{1+Q}\ge1+\frac7{20}\tan^2\alpha$. The function $\rho$ is even, and the eigenvalues of $-\Delta$ on even harmonics are $0,6,20,\dots$. So by (7)
+\begin{equation}\tag{8}
+s\ \ge\ \E\rho^2+\tfrac7{20}\E|\nabla\rho|^2\ \ge\ 1+\eta+\tfrac7{20}\big(20\,\eta-14\,\|P_2\rho\|^2\big)\ \ge\ 1+X,\qquad X:=8\eta-\tfrac{49}{10}G_1 .
+\end{equation}
+
+\emph{Step 3: the sections.} Taking means over great circles multiplies the harmonics of degree $2,4,6,\dots$ by $-\frac12,\frac38,-\frac5{16},\dots$ (Funk--Hecke formula). So by (7)
+\begin{equation}\tag{9}
+\operatorname{Var}a\ \le\ \tfrac14\|P_2(\rho^2)\|^2+\tfrac9{64}\big(\E(\rho^2-1)^2-\|P_2(\rho^2)\|^2\big)\ \le\ \tfrac9{64}\E(\rho^2-1)^2+\tfrac7{64}G_2 .
+\end{equation}
+Let $b=\frac a\mu-1$ and $\tau=\E b^2$; then $\tau\le\operatorname{Var}a$, because $\mu\ge1$. We have $\E(\frac a\mu)^3=1+p$ and $\E(\frac a\mu)^4=1+2p+e$ with $p=3\tau+\E b^3$, $e=\E(2b^3+b^4)$. As
+$|b|\le\beta$ and $2\beta+\beta^2=1$, we get $2\tau\le p\le(3+\beta)\tau$ and $e\le\tau\le\frac p2$. Let $z=1+2p$ and $e_+=\max(e,0)$. Then $(1+p)^4=(z+p^2)^2\ge z^2+2zp^2$ and
+\[
+(z+3e_+)(z^2+2zp^2)\ \ge\ z^3+3z^2e_++2z^2p^2\ \ge\ z^3+3z^2e_++4ze_+^2\ \ge\ (z+e_+)^3 .
+\]
+Hence $(\E a^4)^3/(\E a^3)^4\le z+3e_+\le1+2(3+\beta)\tau+3\tau=1+(7+2\sqrt2)\tau\le1+10\,\tau$, and by (9)
+\begin{equation}\tag{10}
+(\E a^4)^3\le(1+Z)(\E a^3)^4,\qquad Z:=\tfrac{45}{32}\E(\rho^2-1)^2+\tfrac{35}{32}G_2 .
+\end{equation}
+
+\emph{Step 4: conclusion.} We have $v=\E(1+\xi)^3=1+Y$ with $Y=3\eta+\E\xi^3$, and $v^2(1+Z)\le\big(1+\frac{2Y+Z}3\big)^3$ by the inequality between the arithmetic and the geometric mean. As
+$\rho^2-1=\xi(1+\rho)$,
+\begin{equation}\tag{11}
+3X-2Y-Z=\E\big[\xi^2\psi(\rho)\big],\quad\psi(t)=20-2t-\tfrac{147}{10}\big(1-\tfrac{q(t)}{18}\big)^2-\tfrac{45}{32}(1+t)^2-\tfrac{35}{32}\big(1+t-\tfrac{q(t)}6\big)^2 .
+\end{equation}
+In Step 5 we show $\psi>0$ on $[\frac12,\frac{37}{20}]$. This interval contains $[\frac1Q,Q]$, hence all values of $\rho$. So $X\ge\frac{2Y+Z}3$, with equality only if $\xi=0$, and by (8) and (10)
+\[
+s^3(\E a^3)^4\ \ge\ (1+X)^3(\E a^3)^4\ \ge\ \big(1+\tfrac{2Y+Z}3\big)^3(\E a^3)^4\ \ge\ v^2(1+Z)(\E a^3)^4\ \ge\ v^2(\E a^4)^3 .
+\]
+This is (5). Equality implies $\xi=0$, so $\rho=1$ and $K$ is a ball. For balls there is equality.
+
+\emph{Step 5: $\psi>0$ on $[\frac12,\frac{37}{20}]$.} For $t>0$ the polynomial $q$ is increasing and convex; so $g(t)=1+t-\frac{q(t)}6$ is concave. On an interval $[t_0,t_1]$ we therefore have
+$\psi\ge T_1-T_2-T_3-T_4$ with
+\begin{gather*}
+T_1=20-2t_1,\qquad T_2=\tfrac{147}{10}\max\big\{(1-\tfrac{q(t_0)}{18})^2,(1-\tfrac{q(t_1)}{18})^2\big\},\qquad T_3=\tfrac{45}{32}(1+t_1)^2,\\
+T_4=\tfrac{35}{32}\max\big\{|\min(g(t_0),g(t_1))|,\,|1+t_1-\tfrac{q(t_0)}6|\big\}^2 .
+\end{gather*}
+The following table ($T_2,T_3,T_4$ rounded up) proves the claim.
+\begin{center}\small
+\begin{tabular}{@{}lccccccc@{}}
+\hline
+$[t_0,t_1]$ & $q(t_0)$ & $q(t_1)$ & $T_1$ & $T_2$ & $T_3$ & $T_4$ & $T_1-T_2-T_3-T_4$\\
+\hline
+$[0.5,\,0.7]$ & $1.9375$ & $2.7731$ & $18.600$ & $11.706$ & $4.065$ & $2.075$ & $0.754$\\
+$[0.7,\,0.9]$ & $2.7731$ & $4.0951$ & $18.200$ & $10.520$ & $5.077$ & $2.262$ & $0.341$\\
+$[0.9,\,1.1]$ & $4.0951$ & $6.1051$ & $17.800$ & $8.773$ & $6.202$ & $2.198$ & $0.627$\\
+$[1.1,\,1.35]$ & $6.1051$ & $9.9544$ & $17.300$ & $6.420$ & $7.767$ & $1.942$ & $1.171$\\
+$[1.35,\,1.85]$ & $9.9544$ & $24.3176$ & $16.300$ & $2.937$ & $11.423$ & $1.583$ & $0.357$\\
+\hline
+\end{tabular}
+\end{center}
+(Sturm's theorem in exact rational arithmetic gives more: $\psi>\frac75$ on $[\frac12,\frac{37}{20}]$, and $\psi>2$ on $[\frac1Q,Q]$.)
+\end{proof}
+
+\noindent\emph{Remark: approximate solutions} (checked by two readers, but not part of the audited results). Let $\eta_K=\E(\rho_K/\E\rho_K-1)^2$. For $K$ in isotropic position the quotient of the two sides
+of (3) is at least $1+\eta_K$: since $\psi>2$, one has $X\ge W+\frac23\eta$ with $W=\frac{2Y+Z}3\le7\eta<0.66$ (as $\eta\le(R-1)(1-r)<0.094$), and $\big(\frac{1+X}{1+W}\big)^3\ge1+\frac{2\eta}{1+W}\ge1+\eta$. Now let the surface area measure of an
+origin-symmetric convex body $K\subset\R^3$ have a density between $C_1A_K^4$ and $C_2A_K^4$, $0<C_1\le C_2$. The proof of (4) gives (4) with the additional factor $(C_2/C_1)^3$ on the right. So the linear
+image $TK$ of $K$ in isotropic position satisfies $\eta_{TK}\le(C_2/C_1)^3-1$: in $\R^3$ approximate solutions of (2) are close to ellipsoids, and no closeness is assumed in advance.
+
+\subsection*{All dimensions $n\ge3$}
 \begin{itemize}
 \item[(i)] \emph{Bodies of revolution and two blocks of variables.} Let $p,q\ge1$ and $p+q=n\ge3$. Every convex body $K\subset\R^p\times\R^q$ that is invariant
 under $O(p)\times O(q)$ and satisfies (2) is an ellipsoid. In particular ($q=1$), for every $n\ge3$ every origin-symmetric convex body of revolution in $\R^n$
-that satisfies (2) is an ellipsoid. No smoothness and no closeness to the ball is assumed. By linear invariance the same holds for linear images of such bodies.
+that satisfies (2) is an ellipsoid. No smoothness and no closeness to the ball is assumed. By linear invariance the same holds for linear images of such bodies. (For $n=3$ this is
+contained in Theorem~1; the proof below is different.)
 \item[(ii)] \emph{A necessary condition for all bodies.} If an origin-symmetric convex body $K\subset\R^n$, $n\ge2$, satisfies (2), then
 \[
 \mathrm{vol}_n(IK)\,\mathrm{vol}_n((IK)^\circ)\le\mathrm{vol}_n(K)\,\mathrm{vol}_n(K^\circ),
 \]
 with equality only for ellipsoids. For $n=2$ the body $IK$ is $2K$ rotated by a right angle, so equality always holds, and one recovers the planar
 theorem. For $n\ge3$ the opposite inequality, for all origin-symmetric convex bodies and with equality only for ellipsoids, is a conjecture supported by numerical tests
-(problem N112, item~(iii)); it would give a positive answer to Problem~8 and, by its equality case, to Problem~5.
+(problem N112, item~(iii)); it would give a positive answer to Problem~8 and, by its equality case, to Problem~5. It is true for all $K$ in a Banach--Mazur neighbourhood of the
+ellipsoids (problem N112, item~(xi)). This gives the local theorem of \cite{ANRY21} in a stable form: there are $\delta_n,c_n>0$ such that, if the Banach--Mazur distance of $K$ and the
+ball is at most $1+\delta_n$ and the surface area measure of $K$ has a density between $C_1A_K^{n+1}$ and $C_2A_K^{n+1}$, then
+$\log\big(\kappa_n^2/(|K||K^\circ|)\big)\le c_n\log(C_2/C_1)$, where $\kappa_n$ is the volume of the unit ball; the left side is $0$ only for ellipsoids.
 \end{itemize}
 
 \noindent\emph{Proof of} (i). For $\phi\in[0,\frac\pi2]$ let $h(\phi)$ and $A(\phi)$ be the values of $h_K$ and $A_K$ at the unit vectors
@@ -123,7 +254,7 @@ h'=(\lambda-\mu)\sin\phi\cos\phi .
 \emph{Step 1: regularity.} In the variables $(s,t)=(|x_{\R^p}|,|x_{\R^q}|)$ equation (2) says that $s^{p-1}t^{q-1}$ times the arc length of the meridian, transported to
 the normal angle, is the measure $f\sin^{p-1}\phi\cos^{q-1}\phi\,d\phi$ on $[0,\frac\pi2]$. This measure has no atoms and is positive on intervals. So the meridian has no
 edges, $x,z>0$ on $(0,\frac\pi2)$, and
-\begin{equation}\tag{3}
+\begin{equation}\tag{12}
 (x^p)'=p\,f\,\mu^{1-q}\sin^{p-1}\phi\cos\phi,\qquad(z^q)'=-q\,f\,\lambda^{1-p}\cos^{q-1}\phi\sin\phi .
 \end{equation}
 Letting $\phi\to0$ and $\phi\to\frac\pi2$ we get $\lambda(0)^p=f(0)h(0)^{1-q}$ and $\mu(\frac\pi2)^q=f(\frac\pi2)h(\frac\pi2)^{1-p}$. Hence $\lambda,\mu,\kappa$ are positive and
@@ -136,7 +267,7 @@ nonincreasing function of the angle from $\R^q$. The number $(n-1)A(\phi)$ is th
 $|b|^2+c^2\sin^2\phi$, where $(a',b,c)$ runs over the unit sphere of $\R^{p-1}\times\R^{q-1}\times\R$. Hence $A$ and $f$ are nondecreasing in $\phi$.
 
 \emph{Step 3: comparison with the ball of radius $a$.} We have $f(\phi_0)=a^{n-1}$: for $\phi_0\in\{0,\frac\pi2\}$ this is the formula at the end of Step~1, and for
-$0<\phi_0<\frac\pi2$ it follows from $\kappa'(\phi_0)=0$ and (3). For $\phi>\phi_0$ we have $f\ge a^{n-1}$ and $\lambda\le h\le a$, so (3) gives
+$0<\phi_0<\frac\pi2$ it follows from $\kappa'(\phi_0)=0$ and (12). For $\phi>\phi_0$ we have $f\ge a^{n-1}$ and $\lambda\le h\le a$, so (12) gives
 $(z^q)'\le(a^q\cos^q\phi)'$. As $z^q=a^q\cos^q\phi$ at $\phi=\phi_0$ and at $\phi=\frac\pi2$, we get $z=a\cos\phi$, and then $x=a\sin\phi$, on $[\phi_0,\frac\pi2]$. For $\phi<\phi_0$
 we have $f\le a^{n-1}$ and $\mu\ge h\ge a$, so $(x^p)'\le(a^p\sin^p\phi)'$, and in the same way $x=a\sin\phi$, $z=a\cos\phi$ on $[0,\phi_0]$. So the normalized body is a ball,
 and $K$ is an ellipsoid. \hfill$\square$
@@ -148,21 +279,32 @@ $C^n\mathrm{vol}(IK)^{n+1}\le\mathrm{vol}(K)^n\mathrm{vol}(K^\circ)$. Multiply. 
 $dS_K=c\,h_K^{-n-1}d\sigma$, and $K$ is an ellipsoid by Petty's theorem in the form of Marini and De~Philippis \cite{MdP14}.
 
 \smallskip
-\noindent\emph{Novelty and credits.} (i) is new as far as we can tell (searches of arXiv, Crossref, DataCite, OpenAlex and the web, December
-2026); for $n\ge3$ only the local theorem of \cite{ANRY21} was known. (ii) is known in substance: (2) says that $K$ is, up to a dilation, the
+\noindent\emph{Novelty and credits.} Theorems~1 and~2 are new as far as we can tell: searches on 22~December 2026 (arXiv, zbMATH, Crossref, DataCite, HAL, the works that cite
+\cite{ANRY21}, the web) found no other result on Problem~8 for general bodies than the local theorem of \cite{ANRY21}. (4) is the affine isoperimetric inequality (Blaschke,
+Santal\'o, Petty; see \cite{Pet85}). The isotropic position, and the fact that $\rho_K^{n+2}$ then has no harmonic component of degree~$2$, are used in \cite{ANRY21} for bodies near the
+ball. (6) is classical in substance (compare Hensley \cite{Hen80}). (i) is new as far as we can tell (searches of arXiv, Crossref, DataCite, OpenAlex and the web, December 2026).
+(ii) is known in substance: (2) says that $K$ is, up to a dilation, the
 curvature image of $(IK)^\circ$, and the volume product increases under Petty's curvature image operator; this follows from inequalities of Lutwak
 \cite{Lut86} and is stated, with the equality case, by Ivaki \cite[\S1]{Iva20}. Only the application to Problem~8 is ours. For the different equation
 $dS_K=c\,h_K^{-n-1}d\sigma$ the case of bodies of revolution is due to Petty \cite{Pet85}. For the analogous results on Problem~5 and on the projection body operator
 see problems N112 and N108.
 
 \smallskip
-\noindent\emph{Still open:} the problem itself, for bodies without such symmetries. The proof of (i) uses that the body is described by one
-function of $\phi$ on which the noncompact group $\{\mathrm{diag}(I_p,\tau I_q)\}$ acts; we know no substitute for the monotonicity of $h$ for general bodies.
+\noindent\emph{Still open:} the problem for $n\ge4$, for bodies without the symmetries in (i). The proof of (4) works in every dimension: a solution of (2) satisfies, in every position,
+\[
+S(K)^n\Big(\int A_K^n\,d\sigma\Big)^{n+1}\le n^{n+1}\kappa_n^2\,|K|^{n-1}\Big(\int A_K^{n+1}\,d\sigma\Big)^n .
+\]
+So for a given $n$ it is enough to prove the opposite inequality, with equality only for balls, for all origin-symmetric convex bodies in isotropic position. For $n\ge4$ we do not know
+whether it is true; numerical tests for $n=4,5,6$ (cubes, cross-polytopes, random polytopes) agree with it. The proof of Theorem~2 uses that in isotropic position $\max\rho_K/\min\rho_K\le\sqrt{(n+1)(n+2)/6}$, which is $\sqrt{10/3}$ for $n=3$ and grows with $n$.
 
 \smallskip
 \noindent The proofs in this section were generated using Grok Bot using Grok Build.
 
-\noindent Audit record: \texttt{targets/busemann-petty-8-revolution/AUDIT.md}.
+\noindent Audit records: \texttt{targets/volume-product-intersection-body/AUDIT.md} (Theorems~1 and~2; the inequality near ellipsoids);\\
+\texttt{targets/busemann-petty-8-revolution/AUDIT.md} (items (i) and (ii)).
+
+\noindent Paper: Curated by Paata Ivanisvili, \emph{The fifth and eighth Busemann--Petty problems and fixed points of the projection body operator for bodies of
+revolution} (\texttt{paper/busemann-petty-revolution/main.pdf}, 14~pp.; contains (i) and (ii); written before Theorems~1 and~2).
 
 \begin{thebibliography}{ANRY21}
 \bibitem[ANRY21]{ANRY21} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin, V.~Yaskin, \emph{A solution to the fifth and the eighth
@@ -187,6 +329,8 @@ operator}, Invent. Math. \textbf{241} (2025), no.~2, 509--558, DOI 10.1007/s0022
 on a plane}, arXiv:2507.11850 (2025).
 \bibitem[Bus49]{Bus49} H.~Busemann, \emph{A theorem on convex bodies of the Brunn--Minkowski type}, Proc. Nat. Acad. Sci. U.S.A. \textbf{35} (1949),
 27--31, DOI 10.1073/pnas.35.1.27.
+\bibitem[Hen80]{Hen80} D.~Hensley, \emph{Slicing convex bodies---bounds for slice area in terms of the body's covariance}, Proc. Amer. Math. Soc.
+\textbf{79} (1980), 619--625, DOI 10.1090/S0002-9939-1980-0572315-5.
 \bibitem[Iva20]{Iva20} M.~N.~Ivaki, \emph{Iterations of curvature images}, Mathematika \textbf{66} (2020), no.~3, 640--648, DOI 10.1112/mtk.12037;
 arXiv:1911.04534.
 \bibitem[Lut86]{Lut86} E.~Lutwak, \emph{On some affine isoperimetric inequalities}, J. Differential Geom. \textbf{23} (1986), no.~1, 1--13, DOI

@@ -42,7 +42,8 @@ Geom. \textbf{9}, De Gruyter, Berlin, 2023, 445--468, DOI 10.1515/9783110775389-
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- in every dimension $n\ge3$ every body of revolution
 solving (1), and every solution that is invariant under $O(p)\times O(q)$, $p+q=n$, is an ellipsoid; faces of arbitrary solutions are points or strictly convex facets.
 An explicit polytope $K\subset\R^3$ with $h_K(u)\,\mathrm{vol}_2(K\cap u^\perp)>\frac34\mathrm{vol}_3(K)$ for all unit vectors $u$ answers, for dimension $3$, a question of
-Mustafaev (2006) and of Martini and Mustafaev (2010), who guessed that no such body exists; it closes a natural way to settle the problem in $\R^3$.
+Mustafaev (2006) and of Martini and Mustafaev (2010), who guessed that no such body exists; it closes a natural way to settle the problem in $\R^3$. The inequality
+$\mathrm{vol}(IK)\mathrm{vol}((IK)^\circ)\ge\mathrm{vol}(K)\mathrm{vol}(K^\circ)$, which would settle the problem if it held for all $K$, is proved near ellipsoids.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -109,6 +110,11 @@ Busemann--Petty problem in $\R^3$. For a solution of (1) one has $(IK)^\circ=C^{
 only for ellipsoids. So the fifth problem in $\R^3$ is equivalent to the inequality $C\le\frac34\mathrm{vol}_3(K)$ for all solutions of (1).
 (We checked the proof of the inequality that is needed here, and there is a second proof; see item (x)\,(d) of \emph{Our progress}.)
 \end{itemize}
+\item \textbf{Further partial results of December 2026.} Public notes of 16--18~December 2026 \cite{OMN26} (unrefereed; automated assistance disclosed by the author; proofs read by us)
+contain, for $n\ge3$: a solution of (1) with $C^{1,1}$ boundary is smooth with positive curvatures; the same holds if every hyperplane through the origin contains a boundary point near
+which the boundary is $C^2$ with positive curvatures; if a solution is an $\ell_p$-sum, $1\le p\le\infty$, of origin-symmetric convex bodies in two complementary orthogonal
+subspaces, then $p=2$ and both are ellipsoids; if $u\mapsto\mathrm{vol}_{n-1}(K\cap u^\perp)$ is a finite sum of spherical harmonics for a solution $K$, then $K$ is a ball. Their
+case of strictly convex $C^2$ bodies of revolution in $\R^4$ is contained in item (viii) of \emph{Our progress}.
 \item \textbf{Best known now:} ellipsoids are the only solutions in a Banach--Mazur neighbourhood of the ball
 \cite{ANRY21}; for solutions with symmetries see the section \emph{Our progress}.
 \item \textbf{Most recent confirmation of openness:} Milman--Shabelman--Yehudayoff \cite[\S9.2]{MSY25}: ``Problem 5 of
@@ -123,7 +129,7 @@ in dimension $n=2$ but remains open for $n\ge3$. We do not see how to extend our
 \begin{itemize}
 \item[(i)] \emph{Faces of solutions.} If $K$ satisfies (1), then every face of $K$ is either a point or an $(n-1)$-dimensional strictly convex body (a translate of an explicit zonoid with absolutely continuous generating measure, obtained from the one-sided derivatives of the section function $\theta\mapsto\mathrm{vol}_{n-1}(K\cap\theta^\perp)$). In particular no solution has faces of dimension $1,\dots,n-2$ or a facet that is not strictly convex, and a solution with $C^1$ boundary is strictly convex. (That no polytope, double cone or cylinder solves (1) was known: Campi 1999 and Zhang 1999; Martini--Mustafaev 2012; Brunn's theorem.)
 \item[(ii)] \emph{Bodies of revolution.} Solutions that are bodies of revolution are strictly convex for every $n\ge4$ (by (i) and Alfonseca--Kim 2015). In $\R^4$, a solution of revolution with equatorial radius $R$ and polar height $Z$ has curvature radii $Z^2/R$ at the equator and $R^2/Z$ at the pole (when these exist), the values of the ellipse with the same axes; if the meridian is smooth near the pole and the equator, it has contact of infinite order with that ellipse there; hence \emph{real-analytic bodies of revolution solving (1) in $\R^4$ are ellipsoids}. A solution of revolution in $\R^4$ whose meridian is a Radon curve is an ellipsoid.
-\item[(iii)] \emph{A monotone functional?} Near the ball, the Santal\'o functional $\mathrm{vol}(K)\mathrm{vol}(K^\circ)$ increases under $K\mapsto IK$ to second order unless $K$ is an ellipsoid to first order (formal computation). The global inequality $\mathrm{vol}(IK)\mathrm{vol}((IK)^\circ)\ge\mathrm{vol}(K)\mathrm{vol}(K^\circ)$, with equality only for ellipsoids, is stated as a conjecture; it holds in all numerical tests (271 cases). It would imply a positive answer, because every solution of (1) gives equality ($IK=C\,K^\circ$).
+\item[(iii)] \emph{A monotone functional?} Near the ball, the Santal\'o functional $\mathrm{vol}(K)\mathrm{vol}(K^\circ)$ increases under $K\mapsto IK$ to second order unless $K$ is an ellipsoid to first order (formal computation). The global inequality $\mathrm{vol}(IK)\mathrm{vol}((IK)^\circ)\ge\mathrm{vol}(K)\mathrm{vol}(K^\circ)$, with equality only for ellipsoids, is stated as a conjecture; it holds in all numerical tests (271 cases). It would imply a positive answer, because every solution of (1) gives equality ($IK=C\,K^\circ$). Near ellipsoids it is true: see item (xi).
 \item[(iv)] \emph{Higher dimensions (second pass).} For bodies of revolution in $\R^n$, $n\ge3$, whose meridian is a Radon curve (a planar solution) and is twice differentiable at the equator, (1) forces an ellipsoid; in even dimensions $n\le122$ no regularity is needed (stable manifold theorem for $n\le24$, Perron's theorem and convexity beyond; for $124\le n\le130$ this was checked by one verification pass). The curvature radii at the equator and the pole always satisfy $r_er_p=RZ$. In even dimensions $n=2k+2\ge6$ the Taylor data at the pole and the equator leave exactly $k-1$ free parameters (global moments), so the $\R^4$ jet argument cannot close; a real-analytic solution is an ellipsoid if and only if $k-1$ moment identities hold (for $n=6$: $\int_0^1g=\frac23ZR^4+\frac13Z^3R^2$).
 \item[(v)] \emph{Finitely many crossings (third pass).} For planar convex bodies $M,N$ with $0$ in their interiors, $h_M-h_N$ and $\rho_M-\rho_N$ change sign equally often on the circle (a crossing lemma, proved by the monotonicity of normals and polarity). In every even dimension $n=2k+2\ge4$ the integrated form of (1) for a body of revolution is a $k$-fold iterated integral, and Rolle's theorem together with the crossing lemma shows: a solution of revolution whose radial function crosses that of the ellipsoid with the same axes only finitely often is that ellipsoid (no smoothness assumed). In particular every solution of revolution in even dimensions with a real-analytic meridian is an ellipsoid; for $n\ge6$ the moment identities in (iv) therefore hold automatically.
 \item[(vi)] \emph{Even dimensions $n\ge6$ (fourth pass).} Every origin-symmetric convex body of revolution in $\R^n$, $n\ge6$ even, that satisfies (1) is an ellipsoid; no smoothness is assumed. The sign changes of the radial function relative to the ellipsoid with the same axes cannot accumulate: a same-arc version of the crossing lemma in (v) bounds the difference of the sign-change counts of the support and radial functions on every arc by $2$; at an accumulation point inside the meridian all jets vanish, and an absorption estimate for the $k$-fold iterated-integral form of (1) then forces local agreement with the ellipsoid (this is where $n\ge6$ is used); at the pole and the equator the same estimate gains a power of the window size. Then (v) applies.
@@ -143,8 +149,8 @@ From (1) one gets first a positive lower bound for $\mu$, then a lower bound for
 invariant under the maps $\mathrm{diag}(I_p,\tau I_q)$, and these multiply $\lambda/\mu$ by $\tau^{-2}$. So we may assume that $\sup\lambda/\mu=1$. Then $h$ is nonincreasing
 in $\phi$, hence $g'\ge0$, and the integral tends to $0$ along a sequence $\phi_j$ for which $\lambda/\mu\to1$. If $p,q\ge2$, or if $\phi_j\to\frac\pi2$, the integral controls the
 increment of $g$ on every compact subinterval of $(0,1)$; so $g$ is constant and $K$ is a ball. If $q=1$ and $\phi_j\to\phi_0<\frac\pi2$, one finds first, by using the
-equation once, another such sequence that tends to $\frac\pi2$. In the plane there is no average, and indeed Radon curves are solutions. (For the same results on
-Problem~8 see problem N113.)
+equation once, another such sequence that tends to $\frac\pi2$. In the plane there is no average, and indeed Radon curves are solutions. (For
+Problem~8, which has a complete positive answer in $\R^3$, see problem N113.)
 \item[(ix)] \emph{A body in $\R^3$ that answers a printed question.} Write $|\cdot|$ for the volume in the respective dimension. By item (b) of \emph{Two
 reductions} the inequality $\min_uh_K(u)\,|K\cap u^\perp|\le\frac34|K|$ for all origin-symmetric convex bodies $K\subset\R^3$ would give a positive answer in
 $\R^3$. This inequality is false. Mustafaev asked \cite[Problem~5.2\,a), p.~9]{Mus06}:
@@ -205,9 +211,35 @@ factor $1.69$.
 (d) \emph{Bounds for $C$ in $\R^3$.} If $n=3$, then $C(C-\frac34|K|)\ge\int_K\psi\ge0$; in particular $C\ge\frac34|K|$, with equality only for ellipsoids. This uses $\int_Kh_{\Pi(IK)^\circ}\le1$ \cite[Proposition~3]{Fei26}. We
 checked Fei's proof, and we also have a second proof, by an explicit vector field on $S^2$ and Wirtinger's inequality in every central plane. In the other
 direction $C<0.886\,|K|$, by Busemann's intersection inequality and the theorem of Iriyeh and Shibata on the volume product \cite{IS20}.
+\item[(xi)] \emph{The volume product inequality near ellipsoids.} For an origin-symmetric convex body $K\subset\R^n$ let
+$\mathcal D(K)=\log\big(\kappa_n^2/(|K||K^\circ|)\big)\ge0$ be its Santal\'o deficit, where $\kappa_n$ is the volume of the unit ball. \emph{Let $n\ge3$ and
+$c>\big(\frac3{n+1}\big)^2$. There is $\delta>0$, depending only on $n$ and $c$, such that $\mathcal D(IK)\le c\,\mathcal D(K)$ whenever the Banach--Mazur distance of $K$
+and the ball is at most $1+\delta$. For $c\le\big(\frac3{n+1}\big)^2$ there is no such $\delta$.} (For $c=\big(\frac3{n+1}\big)^2$ this is an exact computation of fourth order with
+bodies of revolution; it was done for all $n$, and independently for $n\le40$.) So the inequality of item (iii), $|IK||(IK)^\circ|\ge|K||K^\circ|$
+with equality only for ellipsoids, is true near ellipsoids; no smoothness is assumed, and $\delta$ is not computed. Consequences:
+(a) One inequality gives the local theorem of \cite{ANRY21} for Problems~5 and~8, with stability. Let $K$ be in this neighbourhood for some $c<1$, let
+$A_K(u)=\mathrm{vol}_{n-1}(K\cap u^\perp)$, and let $C_1\le h_KA_K\le C_2$, or let the surface area measure of $K$ have a density $f_K$ with
+$C_1A_K^{n+1}\le f_K\le C_2A_K^{n+1}$. Then $\mathcal D(K)\le\frac n{1-c}\log\frac{C_2}{C_1}$.
+(b) The conjecture in item (iii), with its equality case, is equivalent to the existence of a number $c_n<1$ with $\mathcal D(IK)\le c_n\mathcal D(K)$ for all
+origin-symmetric convex bodies $K\subset\R^n$.
+(c) If the Banach--Mazur distance of $K$ and the ball is small enough (depending on $n$ and $c$), then $\mathcal D(I^mK)\le c^m\mathcal D(K)$ for all $m\ge1$.
+
+\emph{Idea of the proof.} Put $\varphi=\log\varrho_K$, $\psi=\log h_K$, $e(K)=\int(\psi-\varphi)\,d\sigma$, where $\sigma$ is the normalized measure on the sphere; near the ball
+$\mathcal D(K)=n\,e(K)-\frac{n^2}2(\mathrm{Var}\,\varphi+\mathrm{Var}\,\psi)(1+o(1))$. If the claim fails, there are $K_j$ converging to the ball, in the position in which
+$\varphi_j$ has mean $0$ and no harmonic part of degree $2$. Let $f$ be the weak limit in $H^1$ of $\varphi_j/\|\nabla\varphi_j\|$. Convexity gives
+$e(K_j)\ge7^{-n}\|\nabla\varphi_j\|^2$, and $e(K_j)/\|\nabla\varphi_j\|^2\ge\frac12\|\nabla f\|^2-o(1)$. Let $\mathcal R$ be normalized by $\mathcal R1=1$. The logarithm of the
+radial function of $\kappa_{n-1}^{-1}IK_j$, divided by $\|\nabla\varphi_j\|$, converges \emph{strongly} in $H^1$ to $(n-1)\mathcal Rf$, because $\mathcal R$ is compact on $H^1$ for
+$n\ge3$; a one-sided estimate for the transport from normals to boundary points then gives
+$e(IK_j)/\|\nabla\varphi_j\|^2\le\frac12\|\nabla(n-1)\mathcal Rf\|^2+o(1)$. On the spherical harmonics of even degree $k\ge4$ the operator $(n-1)\mathcal R$ is the
+multiplication by $\pm\frac{3\cdots(k-1)}{(n+1)\cdots(n+k-3)}$, at most $\frac3{n+1}$ in absolute value, and the claim follows by comparing the two sides degree by degree.
+
+\emph{Credits.} The linearization of $K\mapsto IK$ at the ball with the bound $\frac3{n+1}$, the choice of a position without harmonics of degree $2$, and the convergence of $I^mK$ to the ball
+in the Banach--Mazur distance for $K$ near the ball are due to Fish, Nazarov, Ryabogin and Zvavitch \cite[\S2]{FNRZ11}; for smooth bodies the rate $\frac3{n+1}$ is also in the unrefereed preprint \cite{Spe26}. The local
+theorem for solutions is in \cite{ANRY21}, and so is, implicitly (Lemma~3 there), an $L^2$ stability estimate for Problem~5; such an estimate for bodies near the ball in $C^2$ is stated in
+the unrefereed deposit \cite{dM26}. The inequality for $\mathcal D$ and its consequences (a) for $C_1<C_2$, (b) and (c) are new as far as we can tell.
 \end{itemize}
 \noindent\emph{Still open:} the problem itself, for bodies that are not linear images of bodies invariant under some $O(p)\times O(q)$, $p+q=n$. In $\R^3$ it is equivalent to
-$C\le\frac34|K|$ for all solutions of (1). Also open, as far as we know: Mustafaev's question in (ix) for $d\ge4$, and the largest value of $\min_uh_K(u)|K\cap u^\perp|/|K|$ in $\R^3$.
+$C\le\frac34|K|$ for all solutions of (1). Also open: the inequality of item (iii) for all bodies. Also open, as far as we know: Mustafaev's question in (ix) for $d\ge4$, and the largest value of $\min_uh_K(u)|K\cap u^\perp|/|K|$ in $\R^3$.
 
 \noindent\emph{Credits.} (i) (the face theorem) and the $\R^4$ results in (ii) are new as far as we can tell; strict convexity of bodies of revolution for $n\ge4$ combines (i) with Alfonseca--Kim (for $n\ge5$ also their Theorem~5.4); in (iv) the Radon results, $r_er_p=RZ$ and the jet count are new as far as we can tell, while the equatorial curvature formula for $n\ge5$ is in Alfonseca--Kim (Lemma~5.2) and the even-dimensional inversion formula is classical; (v)--(viii) are new as far as we can tell (the crossing lemmas are elementary and may be folklore; the planar facts about normals used in (vii) are classical); the exclusions of polytopes, double cones and cylinders are known (cited above).
 In (ix) the example is new as far as we can tell; the rhombic dodecahedron, of which $K_0$ is a slightly flattened version, satisfies the inequality with $\ge$ in
@@ -218,7 +250,8 @@ The proofs in this section were generated using Grok Bot using Grok Build.
 
 Audit records: \texttt{targets/busemann-petty-5-8/AUDIT.md} (first to fifth passes);\\
 \texttt{targets/busemann-petty-8-revolution/AUDIT.md} (sixth pass, item (viii));\\
-\texttt{targets/busemann-petty-5-reductions/AUDIT.md} (items (ix) and (x); not contained in the papers).\\
+\texttt{targets/busemann-petty-5-reductions/AUDIT.md} (items (ix) and (x); not contained in the papers);\\
+\texttt{targets/volume-product-intersection-body/AUDIT.md} (item (xi); not contained in the papers).\\
 Papers: Curated by Paata Ivanisvili, \emph{The fifth Busemann--Petty problem: faces of solutions, and a positive answer for bodies of revolution in even dimensions} (\texttt{paper/busemann-petty-5/main.pdf}, version~5.1, 45~pp.; paper final, passed two independent paper audits for each of versions~1--5; version~2 contains the second pass, version~3 the third pass, version~4 the fourth pass, item (vi), and version~5 the fifth pass, item (vii); version~5.1 adds a note on item (viii)); Curated by Paata Ivanisvili, \emph{The fifth and eighth Busemann--Petty problems and fixed points of the projection body operator for bodies of
 revolution} (\texttt{paper/busemann-petty-revolution/main.pdf}, 14~pp.; contains item (viii)).
 
@@ -234,8 +267,12 @@ DOI 10.6084/m9.figshare.35184340.
 \bibitem[BP56]{BP56} H.~Busemann, C.~M.~Petty, \emph{Problems on convex bodies}, Math. Scand. \textbf{4} (1956), 88--94.
 \bibitem[Day47]{Day47} M.~M.~Day, \emph{Some characterizations of inner-product spaces}, Trans. Amer. Math. Soc.
 \textbf{62} (1947), 320--337.
+\bibitem[dM26]{dM26} F.~D.~S.~de~Melo, \emph{Signatures of centroid sections of convex bodies: polar duality, local rigidity and spectral stability}, Zenodo preprint
+(4~December 2026), DOI 10.5281/zenodo.24842078.
 \bibitem[Fei26]{Fei26} F.~D.~Fei, \emph{The sixth Busemann--Petty problem in dimension three}, Zenodo preprint (15~December 2026), DOI
 10.5281/zenodo.25217521.
+\bibitem[FNRZ11]{FNRZ11} A.~Fish, F.~Nazarov, D.~Ryabogin, A.~Zvavitch, \emph{The unit ball is an attractor of the intersection body operator}, Adv. Math.
+\textbf{226} (2011), no.~3, 2629--2642, DOI 10.1016/j.aim.2010.07.018; arXiv:1003.4056.
 \bibitem[Hen80]{Hen80} D.~Hensley, \emph{Slicing convex bodies---bounds for slice area in terms of the body's covariance}, Proc. Amer. Math. Soc.
 \textbf{79} (1980), 619--625, DOI 10.1090/S0002-9939-1980-0572315-5.
 \bibitem[IS20]{IS20} H.~Iriyeh, M.~Shibata, \emph{Symmetric Mahler's conjecture for the volume product in the $3$-dimensional case}, Duke Math. J.
@@ -256,6 +293,10 @@ Aequationes Math. \textbf{99} (2025), 1143--1152, DOI 10.1007/s00010-024-01109-6
 operator}, Invent. Math. \textbf{241} (2025), no.~2, 509--558, DOI 10.1007/s00222-025-01342-z; arXiv:2408.08171.
 \bibitem[Mus06]{Mus06} Z.~Mustafaev, \emph{On Busemann surface area of the unit ball in Minkowski spaces}, J. Inequal. Pure Appl. Math.
 \textbf{7} (2006), no.~1, Art.~19.
+\bibitem[OMN26]{OMN26} \emph{Open math notes}, public repository, \url{https://github.com/Destopirow/open-math-notes}, folders \texttt{busemann-petty-fifth-*} and
+\texttt{bp5-complex-polarity-rigidity} (16--18~December 2026).
+\bibitem[Spe26]{Spe26} S.~Spektor, \emph{Quantitative stability of the intersection body operator near the ball, and the dynamical origin of the two-dimensional degeneracy},
+arXiv:2607.09412 (2026).
 \bibitem[Zaw25]{Zaw25} B.~Zawalski, \emph{On the homothety conjecture for the body of flotation and the body of buoyancy
 on a plane}, arXiv:2507.11850 (2025).
 \bibitem[Zha26]{Zha26} Y.~Zhang, \emph{A solution to Petty's polar projection problem}, arXiv:2611.17926 (2026).

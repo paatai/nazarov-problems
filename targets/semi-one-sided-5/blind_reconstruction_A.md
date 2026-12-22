@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A — target `semi-one-sided-5` (N134)
 
-**Level 1.** Of the target folder only `blind_statements_A.md` (md5 ef7e3e96bc3b4ab90dd934cbff05c9d7) was opened. Start 22 December 2026, 09:35 PT. All proofs below were found and written down before any other file on N134 was opened (first version 09:37 PT; the inequality of Section 7 was found at 09:43 PT).
+**Level 1.** Of the target folder only `blind_statements_A.md` (md5 ef7e3e96bc3b4ab90dd934cbff05c9d7) was opened. Start 22 December 2026, 09:35 PT. The proofs of Sections 2–6 were found and written down before any other file on N134 was opened (first version 09:37 PT). Section 7 (found at 09:43 PT) and Section 8 were written later.
 
 ## 0. Verdicts
 
@@ -95,6 +95,8 @@ So Proposition 4 is correct as an implication, but its hypothesis is false, and 
 * `counterexample_S.py`: Section 7 in exact rational arithmetic.
 * `smin_highprec.py` (60 digits): even the weaker inequality "|v(ζ)|² ≤ Ψ_n(‖v‖²) for at least one atom ζ of μ" is false. For K = {2,3}, M = 403.4 and equal masses at 1 and e^{1.031πi}, |v|²/Ψ_2(‖v‖²) = 1.00548 at both atoms (cost² ≈ 2.81·10⁸, D² ≈ 1.06·10¹¹).
 * `search_X.py`: maximization of (cost_μ(K)²−1)/(D(M,|K|)²−1) over measures with at most 4 atoms for 15 sets K (|K| ≤ 3, max K ≤ 6), masses between 0.0025 and 3000: no value above 1; the value 1 occurs for K = {2}, {3}, {2,4}, {3,6} (the equality case 8.3(b)(iv)).
+* `search_one_frequency.py` (K = {k}, k ∈ {2,3,4,5,6,8}, M ∈ {1,3,10,30,100}, measures with k atoms, which is enough by 8.3(c); exact gradients, 150 random starts): the largest value of |δ̂(k)|²/(4M²S_k) (S_k = Σ_{j<k}|δ̂(j)|²; Conjecture X says ≤ 1) is 1, at equal masses at the k-th roots of unity, found for M ≤ 3 for all these k. For larger M the search finds only other local maxima (all < 0.64), although the equality case exists for every M.
+* `search_X_gradient.py` (13 sets K with 2 ≤ |K| ≤ 4 and max K ≤ 7, none of the form j·{1,…,n}; M from 0.5 to 100; measures with max K atoms; exact gradients, 40 random starts): cost_μ(K)² ≤ 0.64·D(M,|K|)² in all cases, so no violation of Conjecture X.
 * `maximizers.py`: numerical maximizers of cost_μ(K) for 16 sets K and M ∈ {0.3, 1, 3, 10, 30}: Conjecture X holds for all of them. For M ≥ 10 the optimizer often finds only a local maximum (for K = {2} it misses the equality case), so this says little about large M. At these points max|v|² ≤ Ψ_n(‖v‖²) up to rounding (largest quotient 1.0004, in an equality case), so the hypothesis of Proposition 8 below is at least not contradicted.
 * `point_masses.py` (50 digits): for point masses, all K with |K| ≤ 3 and max K ≤ 9, and 13 values of M ≤ 300, Conjecture X and the inequality |v(1)|² ≤ Ψ_{|K|}(‖v‖²) hold; equality in the latter only for K = {1,…,n}, apart from K = {2}, M = 1, where δ̂(2) = 0 and v = 1. If this inequality holds for all point masses and all K, then Conjecture X holds for all point masses (the comparison in Section 6 stays on the ray t ↦ tμ̄).
 

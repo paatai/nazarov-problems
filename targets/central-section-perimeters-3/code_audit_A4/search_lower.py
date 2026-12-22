@@ -3,7 +3,7 @@
 # (rho <= M_*, all edges at distance >= mu_* from 0, (6.1) for all vertices).  Every value found is an upper bound for inf a(S); it must not be below the table L.
 import numpy as np, sys, os
 from scipy.optimize import minimize
-MU, MS = .56, np.sqrt(np.pi ** 2 / 4 - 1); here = os.path.dirname(os.path.abspath(__file__)); T = np.loadtxt(os.path.join(here, '../code_A4/lower_table.txt'))
+MU, MS = float(os.environ.get('MUSTAR', '.56')), np.sqrt(np.pi ** 2 / 4 - 1); here = os.path.dirname(os.path.abspath(__file__)); T = np.loadtxt(os.path.join(here, '../code_A4/lower_table.txt'))
 def beta(v):
     b = np.sqrt(np.maximum(np.pi ** 2 / 4 - v * v, 1.)); K = np.pi / 2 * (1 - 1 / b)
     if K >= np.pi / 2 - 1: return 0.

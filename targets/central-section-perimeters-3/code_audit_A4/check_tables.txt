@@ -1,0 +1,31 @@
+(1) closed form against the minimum of the two-parameter bound of 6.2 (own code); Sigma-2A>0 means that the extremal exists
+   largest difference 3.4e-15; smallest Sigma-2A at the optimal lambda, over the whole region |x|<=sqrt(rho0^2/0.56^2-1): -0.145
+   U_table - exact minimum of the bound at the nodes: min -0.0000 max 0.2504 (safety in PLANAR_INTERFACE: +0.01)
+(2) explicit curves (search_lower.py) against L = L_table - 0.02
+   rho0 0.900  a(S) found -0.3481  L -0.4805  room 0.1324
+   rho0 0.950  a(S) found -0.6672  L -0.7625  room 0.0953
+   rho0 1.000  a(S) found -1.0037  L -1.0320  room 0.0283
+   rho0 1.050  a(S) found -1.2740  L -1.3149  room 0.0409
+   rho0 1.100  a(S) found -1.5780  L -1.5995  room 0.0215
+   rho0 1.150  a(S) found -1.8922  L -1.9156  room 0.0234
+   rho0 0.650  a(S) found 0.7845  L 0.6253  room 0.1592
+   rho0 1.190  a(S) found -2.0353  L -2.1197  room 0.0844
+   rho0 1.205  a(S) found -2.1074  L -2.1584  room 0.0510
+   rho0 0.700  a(S) found 0.6178  L 0.4286  room 0.1892
+   rho0 0.750  a(S) found 0.4273  L 0.2389  room 0.1884
+   rho0 0.800  a(S) found 0.2004  L 0.0276  room 0.1728
+   rho0 0.850  a(S) found -0.0582  L -0.2157  room 0.1575
+   rho0 1.020  a(S) found -1.1060  L -1.1430  room 0.0370
+   rho0 1.130  a(S) found -1.8196  L -1.7854  room -0.0342   VIOLATION
+   rho0 1.140  a(S) found -1.8419  L -1.8511  room 0.0092
+   rho0 1.040  a(S) found -1.2167  L -1.2583  room 0.0416
+   rho0 1.060  a(S) found -1.3326  L -1.3715  room 0.0389
+   rho0 1.160  a(S) found -1.9230  L -1.9801  room 0.0571
+   rho0 1.080  a(S) found -1.4530  L -1.4913  room 0.0383
+   rho0 1.180  a(S) found -1.9940  L -2.0873  room 0.0933
+   rho0 1.100  a(S) found -1.5780  L -1.5995  room 0.0215
+   rho0 1.200  a(S) found -2.0817  L -2.1521  room 0.0704
+   rho0 1.120  a(S) found -1.7076  L -1.7198  room 0.0122
+(3) (1.4) of constructor_A2: largest half perimeter of {|s|<=.56, |a-cs|<=1, a^2+s^2<=M^2} over c>=0
+   3.12940 at c = 0.13, pi = 3.14159 ; for mu = 0.57: 3.14693
+(4) beta(1.1), beta(1.15), beta(1.2), beta(M_*): [np.float64(0.5827), np.float64(0.6967), np.float64(0.8875), np.float64(1.0)]

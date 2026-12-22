@@ -144,3 +144,8 @@ p = p_c: not covered (closed *-clusters are critical).
 - Linking lemma: in a disc with (NV) all ports can be linked by disjoint open paths near J so that the outside pieces form one path. Outermost paths; a common site would give a chord with fewer open sites than ports.
 - z = longest trace in the box, joined to one cycle by the linking lemma for the outside of a slightly smaller curve J'. Two disjoint open paths join it to the links of s.
 - Then: a path with |s cap Q| < m(Q) - eps K^2 can be improved in Q (the end pays). Remaining steps as in part 2 (lambda^h < lambda, counting).
+
+### 11:xx PT: all steps of part 3 checked by hand (every p in (p_c,1), plane); now writing constructor_A_part3.md
+Key points: J = minimiser of T(J) + (kappa_1/K)|Int J (sym. diff.) S| (S a square at depth 2 theta K resp. 5 theta K); macroscopic bulbs and fjords excluded by the shape theorem + Crofton formula for planar norms; then every
+chord with at most 5 open sites has a side with T(arc) <= T(chord). Links = outermost open paths. Access: two disjoint open paths from a top pair {a,b} to an open circuit Omega (degree argument).
+Consequence: with part 1 the conjecture holds in the plane for every finite law with P(max) != p_c^site(Z^2).

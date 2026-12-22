@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A2 (level 1): the volume product and the intersection body near ellipsoids (Part 2)
 
-**State of this file: complete version, 22 December 2026, 11:01 PT** (first version with all proofs of 2.1–2.4: 10:40 PT; they have been read once more line by line since then, and no argument changed). Statements: `blind_statements_A.md`, Part 2, md5 1e40d4e678b7478e816cb6740b97b0bd. Part 1 is not treated.
+**State of this file: final version, 22 December 2026, 11:00 PT** (first version with all proofs of 2.1–2.4: 10:40 PT; they have been read once more line by line since then, and no argument changed). Statements: `blind_statements_A.md`, Part 2, md5 1e40d4e678b7478e816cb6740b97b0bd. Part 1 is not treated.
 
 | Statement | Verdict | Where |
 |---|---|---|
@@ -212,9 +212,10 @@ Programs: `exact_borderline_all_n.py` (symbolic `n`), `exact_borderline.py` (eac
 
 ## 11. Tests (evidence only; programs in `code_blind_A2/`)
 1. *Smooth bodies of revolution* (`check_revolution.py`), `log ρ = εG_l`, `n = 3, 4, 5, 8`: `𝒟(IK)/𝒟(K)` tends to `μ_l^2`; for `l = 4` and `ε = ±0.01` it is `0.562497, 0.359999, 0.249999, 0.11111` (`μ^2 = 0.5625, 0.36, 0.25, 0.1111`). For `l = 2` one finds `𝒟(K) = O(ε^4)`, as it must be.
-2. *The gap and the energy for bodies that are not smooth* (`check_gap.py`, `check_nonsmooth.py`). `⟨G⟩/E(a)` is not close to `½` even if the body is close to the ball: for the convex hull of `B` and two points it tends to `(n-1)/2`, for `B` without two small caps to `1/n` (both by hand and numerically, `n = 3, 4, 5`). So the constants in Lemma 2 and in the remark after Lemma 4 cannot be replaced by `½`, and the separation of low and high frequencies is necessary. For random polytopes with up to `3000` vertices the quotient was between `0.41` and `0.57`.
+2. *The gap and the energy for bodies that are not smooth* (`check_gap.py`, `check_nonsmooth.py`). `⟨G⟩/E(a)` is not close to `½` even if the body is close to the ball: for the convex hull of `B` and two points it tends to `(n-1)/2`, for `B` without two small caps to `1/n` (both by hand and numerically, `n = 3, 4, 5`). So the constants in Lemma 2 and in the remark after Lemma 4 cannot be replaced by `½`, and the separation of low and high frequencies is necessary. For random polytopes with up to `3000` vertices and their polar bodies the quotient was between `0.40` and `0.60`.
 3. *`𝒟(IK)/𝒟(K)` for `54` bodies of revolution that are not smooth*, `n = 3, 4, 5` (meridian polygons with 2 to 20 pieces in a quarter; balls with cones, without caps, with a cylindrical belt; isotropic position): always below `(3/(n+1))^2`; the largest values were `0.464` (`n = 3`), `0.247` (`n = 4`), `0.136` (`n = 5`), for balls without two caps. For finer polygons the quotient tends to `0`, in agreement with the smoothing by `R`.
-4. *`n = 2`* (excluded): `|μ_l| = 1` for all `l >= 2` and `IK` is `2K` turned by a right angle, so `𝒟(IK) = 𝒟(K)`; the formula `3/(n+1) = 1` fits.
+4. *Bodies in `R^3` without rotational symmetry* (`check_general3.py`): `log ρ = εa`, `a = x^4+y^4+z^4-3/5` or a random sum of harmonics of the degrees `4`, `6`, `8`. `𝒟(IK)/𝒟(K)` agrees with the prediction of second order `Σw_lμ_l^2‖a_l‖^2/Σw_l‖a_l‖^2` in all five cases, for example `0.56250` for the first function and `0.45340, 0.45424` (`ε` and `-ε`) against `0.45382` for a sum of the degrees `4, 6, 8`. For harmonics of degree `4` alone the values for `ε` and `-ε` coincide, as Section 10 says.
+5. *`n = 2`* (excluded): `|μ_l| = 1` for all `l >= 2` and `IK` is `2K` turned by a right angle, so `𝒟(IK) = 𝒟(K)`; the formula `3/(n+1) = 1` fits.
 
 ## 12. Literature (searched 10:53–10:55 PT, after the proofs of Sections 1–9 (10:40 PT) and Section 10 (10:52 PT) were on file; eight web searches; no result came from a copy of this repository)
 - *The linear theory.* (1.5) is Lemma 3.4.7 in Groemer's book (quoted from the next paper). A. Fish, F. Nazarov, D. Ryabogin, A. Zvavitch, Adv. Math. 226 (2011), 2629–2642 (arXiv:1003.4056), Section 2, write down the linearization of `K → IK` at the ball, `(n-1)|λ_2| = 1` and `(n-1)|λ_l| <= 3/(n+1)` for even `l >= 4`. The spectrum is also stated in S. Spektor, arXiv:2607.09412v1 (10 July 2026), Theorem 1.2.

@@ -1,0 +1,9 @@
+Table 1 (three real embeddings of Q(cos 20))
+   (20, 80, 120, 140) eta (1, -1, 1, 1) closing equations, l(v) = 0, A(v) = -2, minors = v: ok
+   (20, 80, 140, 120) eta (1, -1, -1, 1) closing equations, l(v) = 0, A(v) = -2, minors = v: ok
+   norm of c = 1.0   norm of 4cos^2(20)-1 = -3.0
+Table 2 (16 embeddings of Q(sqrt2,sqrt3) (x) Q(zeta_8))
+   (15, 90, 120, 135) G2 - G6 = sqrt2 (P^2+R^2) and the form G1: ok (error < 1e-40)
+   (15, 90, 135, 120) G2 - G6 = sqrt2 (P^2+R^2) and the form G3: ok (error < 1e-40)
+   (30, 45, 120, 165) G2 - G6 = sqrt2 (P^2+R^2) and the form G3: ok (error < 1e-40)
+   (30, 45, 165, 120) G2 - G6 = sqrt2 (P^2+R^2) and the form G3: ok (error < 1e-40)

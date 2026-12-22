@@ -17,19 +17,19 @@ def solve(arcs, mass, ns):
     u = np.linalg.solve(A, b); return u, off
 def field(arcs, u, off, ns, r, tx): return sum(kern(r, tx, R, C + L * nodes(ns[j])) @ u[off[j]:off[j + 1]] for j, (R, C, L) in enumerate(arcs))
 def dens(u, off, ns, i, l, s):                      # g = q/w, w = (l^2-(t-c)^2)^(1/2), q interpolated at the points s in (-1,1)
-    f = np.polynomial.chebyshev.chebfit(nodes(ns[i]), u[off[i]:off[i + 1]] * ns[i] / np.pi, min(ns[i] - 1, 120)); return np.polynomial.chebyshev.chebval(s, f) / (l * np.sqrt(1 - s * s))
-K = [(1., -.04, .06), (1., .09, .03), (1.03, -.01, .04), (.965, .03, .03)]; MK = [1., .5, .22, .16]
+    f = np.polynomial.chebyshev.chebfit(nodes(ns[i]), u[off[i]:off[i + 1]] * ns[i] / np.pi, min(ns[i] - 1, 200)); return np.polynomial.chebyshev.chebval(s, f) / (l * np.sqrt(1 - s * s))
+K = [(1., -.04, .06), (1., .09, .03), (1.15, -.01, .02), (.87, .03, .02)]; MK = [1., .5, .52, .52]   # the hypothesis |n| <= (pi/2) g holds (printed ratio < 1)
 nk = [260, 160, 200, 160]
 u, off = solve(K, MK, nk); G, Nn = [], []
 for i, (r, c, l) in enumerate(K):
     s = coll(nk[i]); G.append(dens(u, off, nk, i, l, s)); Nn.append(field(K, u, off, nk, r, c + l * s).real)
 print('start: min g on the arcs', [round(g.min(), 2) for g in G], ' range of n', [(round(n.min(), 2), round(n.max(), 2)) for n in Nn], ' max |n|/((pi/2)g) =', round(max((abs(n) / g).max() for n, g in zip(Nn, G)) * 2 / np.pi, 3))
 smooth = lambda x: np.where(x <= 0, 0, np.where(x >= 1, 1, np.exp(-1 / np.clip(x, 1e-9, None)) / (np.exp(-1 / np.clip(x, 1e-9, None)) + np.exp(-1 / np.clip(1 - x, 1e-9, None)))))
-def chi(i, t): r, c, l = K[i]; d = l - abs(t - c); return smooth((d - .004) / .006)
+def chi(i, t): r, c, l = K[i]; d = l - abs(t - c); return smooth((d - .002) / (.8 * l))
 eps1 = .02
-for delta, h, q in ((.004, .002, 200), (.002, .001, 200), (.0015, .00075, 200)):
+for delta, h, q in ((.004, .002, 1e7), (.002, .001, 1e7), (.001, .0005, 1e7)):   # half length of the new arcs: h/q, tiny compared with all masses
     arcs, mass, ns = list(K), [], list(nk); par = []
-    if delta < .0018: ns = [2 * n for n in nk]
+    if delta < .0018: ns = [int(1.6 * n) for n in nk]
     uK, oK = solve(K, MK, ns[:4])
     for i, (r, c, l) in enumerate(K):
         J = int(round(2 * l / h)); mid = c - l + (np.arange(J) + .5) * 2 * l / J; cell = 2 * l / J
@@ -37,7 +37,7 @@ for delta, h, q in ((.004, .002, 200), (.002, .001, 200), (.0015, .00075, 200)):
         a, b = x / 2 * (root + n / np.pi), x / 2 * (root - n / np.pi); tot = 0
         for sgn, v in ((1, a), (-1, b)):
             for t, m in zip(mid, v * cell):
-                if m > 1e-13: arcs.append((r * (1 + sgn * delta), t, h / q)); par.append(m); tot += m
+                if m > 1e-4 * cell: arcs.append((r * (1 + sgn * delta), t, h / q)); par.append(m); tot += m
         mass.append(MK[i] - tot)
     mass += par; ns = ns + [3] * len(par); v, o = solve(arcs, mass, ns); out = []
     e2 = e3 = 0; pos = True; I = 0

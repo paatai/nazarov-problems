@@ -13,3 +13,6 @@ Notation: rho = radial, h = support, phi = log rho, psi = log h, a = log R(rho^2
    {q_N : tr N = 0} has dimension >= 7, for ellipsoids it has dimension 5. (Eigenvalue -1/2 of the averaging operator with multiplicity >= 7.)
 3. **Energy alone cannot work.** Near the ball E(psi-phi) = (E_w tan^2 + E_u tan^2)/4; Bessel gives E_u tan^2 <= (9/16) E_w tan^2 for degrees >= 4; but for a ball with small caps cut off E_u/E_w = 1/3.
    So the energies of a solution are not contradictory; the near-solution (ball cut by 12 planes) lives exactly there.
+4. **How close can a body come to a solution?** Minimizing |psi+a-mean|^2/|phi-mean|^2 over convex bodies with icosahedral symmetry (8 coefficients, degree <= 24): minimum 0.0276, i.e. relative residual 0.166,
+   attained at a body with |phi| = 0.027, R/r = 1.10, 98.7 % of phi in degree 6, on the boundary of convexity. (12-fold cut ball at 28 degrees: 0.0395.) So a proof may lose at most 17 % there.
+5. **Flat model** (small deviations of small size t = tan alpha, phi ~ t^2): E_w[phi^2+phi t^2/2-t^4/32] = E_u[psi^2-psi t^2/2-t^4/32]; E(psi-phi) = (E_w t^2+E_u t^2)/4.

@@ -1,0 +1,22 @@
+1. Certificates (Theorem 2)
+window (1,3)  lambda = 0.92  matrices 12, largest 4, longest entry  6 characters;  graphs  143, classes  18:  positive True, equations True
+window (1,5)  lambda = 0.89  matrices 31, largest 8, longest entry 15 characters;  graphs 1377, classes 108:  positive True, equations True
+window (2,4)  lambda = 1.76  matrices 21, largest 4, longest entry  7 characters;  graphs  271, classes  30:  positive True, equations True
+window (2,6)  lambda = 1.68  matrices 43, largest 9, longest entry 15 characters;  graphs 2426, classes 176:  positive True, equations True
+window (3,5)  lambda = 2.57  matrices 31, largest 4, longest entry 13 characters;  graphs  440, classes  44:  positive True, equations True
+window (3,7)  lambda = 2.43  matrices 57, largest 9, longest entry 16 characters;  graphs 3788, classes 256:  positive True, equations True
+window (4,6)  lambda = 3.36  matrices 43, largest 4, longest entry 15 characters;  graphs  650, classes  62:  positive True, equations True
+window (5,7)  lambda = 4.1   matrices 57, largest 4, longest entry 18 characters;  graphs  901, classes  81:  positive True, equations True
+2. Upper bounds (Theorem 2)
+window (1,3)  g = (1)He_1 + (-0.041)He_3  quotient 181358491957/196645919319 = 0.92225912 < r = 0.9223 : True
+window (1,5)  g = (1)He_1 + (-0.049)He_3 + (0.0029)He_5  quotient 1036480320295/1159333906811 = 0.89403089 < r = 0.8941 : True
+window (2,4)  g = (1)He_2 + (-0.048)He_4  quotient 1063497898/602122037 = 1.76624975 < r = 1.7663 : True
+window (2,6)  g = (1)He_2 + (-0.0611)He_4 + (0.0024)He_6  quotient 2184844329751348/1293390223057037 = 1.68923832 < r = 1.6893 : True
+window (3,5)  g = (1)He_3 + (-0.0464)He_5  quotient 798409945/308145739 = 2.59101407 < r = 2.5911 : True
+window (3,7)  g = (1)He_3 + (-0.0632)He_5 + (0.0019)He_7  quotient 4987664559891/2030856487397 = 2.45594142 < r = 2.4560 : True
+window (4,6)  g = (1)He_4 + (-0.042)He_6  quotient 31336485734/9161656289 = 3.42039526 < r = 3.4204 : True
+window (5,7)  g = (1)He_5 + (-0.0376)He_7  quotient 281269092621/66024743803 = 4.26005580 < r = 4.2601 : True
+3. The example for the window (4,6) (Theorem 3(c))
+plane: h = ['62', '-136', '43', '-2'], L h = ['272', '-616', '208', '-12'], E h^3 L h = 1256948928, E h^4 = 369327888, quotient 8728812/2564777 = 3.40334150 : True
+line: identity (5.3) True, discriminants [-13723000, -326010004800, -952140585600]
+ALL CHECKS PASSED

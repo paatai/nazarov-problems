@@ -208,6 +208,7 @@ static int test(const VCell &D, double y1, double y2, int need, double target, d
   for (int k = 0; k < NF; k++) {
     double x = sqrt(mx(Xmid * .5 * (hi(c2f[k]) + hi(c2f[k + 1])), 0)), lam = lamguess(rmid, x); I Tm = I(Xt) * c2f[k]; if (lo(Tm) < 0) Tm = I(0.0, hi(Tm)); I xm = sqrtI(Tm);
     for (int it = 0;; it++) { I d = sigma0(lam) + sigma1(lam, Tm) - I(2.0) * xm * expI(I(lam) * (xm / sqrtI(I(1.0) + Tm))); if (lo(d) > 0) break; lam += 1. / 256; if (it > 400) { val[0] = val[1] = val[2] = -9; return need; } }   // condition (C) on the admissible part of the box
+    if (!(lam >= 0.3 && lam <= 4)) { fprintf(stderr, "lambda out of range\n"); exit(2); }
     I S0 = sigma0(lam), ell[2][2]; for (int j = 0; j < 2; j++) for (int s = 0; s < 2; s++) { I T = X[j] * c2f[k + s]; if (lo(T) < 0) T = I(0.0, hi(T)); ell[j][s] = logI(S0 + sigma1(lam, T)); }
     // interpolation error of u on the box: h^2/8 sup(-u''), -u'' = 2 rho ell'' in v and phi, = 2 rho ell in y  (Q_CHECK.md, Section 4)
     I Tx = X[1] * c2f[k], th = sq(I(lam)) * Tx / (I(1.0) + Tx), sh(0.0), shp(0.0), t(1.0); for (int n = 0; n <= 14; n++) { sh += t; if (n < 14) { shp += I(n + 1.0) * t / I((2. * n + 2) * (2. * n + 3)); t = t * th / I((2. * n + 2) * (2. * n + 3)); } }

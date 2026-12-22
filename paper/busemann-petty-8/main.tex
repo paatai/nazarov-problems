@@ -1,0 +1,736 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={The eighth Busemann-Petty problem in dimension three},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=2em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ph}{\varphi}
+\newcommand{\sph}{S^{n-1}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\tr}{tr}
+
+\begin{document}
+
+\title[The eighth Busemann--Petty problem]{The eighth Busemann--Petty problem in dimension three}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 52A20, 52A40; Secondary 52A15, 52A38, 44A12}
+\keywords{Busemann--Petty problems, characterization of ellipsoids, central sections, surface area measure, isotropic position, affine isoperimetric inequality, intersection body, volume product}
+
+\begin{abstract}
+In 1956 Busemann and Petty asked whether the ellipsoids are characterized among the origin-symmetric convex bodies $K\subset\R^n$, $n\ge3$, by the property that the Gauss curvature of the boundary at the points with outer unit normal $u$ is proportional to $|K\cap u^\perp|^{-(n+1)}$. We prove that the answer is positive for $n=3$. No smoothness of $K$ is assumed: the property is understood as a condition on the surface area measure. Until now the answer was known only for bodies close to an ellipsoid and for bodies with a large group of symmetries. The proof compares two inequalities between the volume, the surface area and the areas of the central sections. The first one holds for every body with the above property, in every position; it is the affine isoperimetric inequality for $K$. The second one is the opposite inequality. We prove it for all origin-symmetric convex bodies in isotropic position in $\R^3$, with equality only for balls. In the second part we consider all dimensions $n\ge3$ and the inequality $|IK|\,|(IK)^\circ|\ge|K|\,|K^\circ|$, where $IK$ is the intersection body of $K$. This inequality is a conjecture; if it holds with equality only for ellipsoids, then the fifth and the eighth problem of Busemann and Petty have a positive answer in every dimension. We prove it for all bodies in a Banach--Mazur neighbourhood of the ball, without smoothness assumptions, in the following stronger form: the operator $I$ multiplies the logarithmic deficit in the Blaschke--Santal\'o inequality by at most $c$, for every $c>(\frac3{n+1})^2$, and this is false for every smaller $c$. This gives a new proof of the local theorem of Alfonseca, Nazarov, Ryabogin and Yaskin on both problems, together with stability estimates.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The problems}\label{ss:problems}
+In 1956 Busemann and Petty \cite{BP56} posed ten problems on the central sections of symmetric convex bodies. The first one, on the comparison of volumes, has been solved (see \cite{Kol05}). We consider the fifth and the eighth.
+
+A \emph{convex body} is a compact convex set with nonempty interior, and $|A|$ is the volume of a set $A$ in the dimension that is clear from the context. Let $K\subset\R^n$, $n\ge3$, be an origin-symmetric convex body, that is, $K=-K$. For a unit vector $u$ let $H(u)=u^\perp$ be the hyperplane through the origin that is orthogonal to $u$, and let $A(u)=|K\cap u^\perp|$. Let $C(u)$ be the largest volume of a cone with base $K\cap u^\perp$ and apex in $K$. In this notation the two problems are \cite[pp.~91, 92]{BP56}:
+\begin{quote}
+\textsc{Problem 5.} Are the ellipsoids characterized by the property that $C(u)$ is constant (i.e.\ independent of $u$ for fixed $K$)?
+
+\smallskip\noindent
+\textsc{Problem 8.} Are the ellipsoids characterized by the fact that the Gauss curvature at a point of contact with a tangent plane parallel to $H(u)$ is proportional to $A(u)^{-(n+1)}$?
+\end{quote}
+Both problems come from the geometry of normed spaces. For the eighth problem Busemann and Petty give the interpretation: ``is the geometry euclidean if the Minkowski spheres have constant curvature?''
+
+Let $h_K(u)=\max_{x\in K}\la x,u\ra$ be the support function of $K$, let $\sph$ be the unit sphere with the Lebesgue measure $du$, and write $A_K(u)=|K\cap u^\perp|$. The apex of a largest cone lies in a supporting hyperplane of $K$ parallel to $u^\perp$, so $C(u)=\frac1nh_K(u)A_K(u)$. Hence the condition in Problem~5 is
+\begin{equation}\label{P5}\tag{P5}
+h_K(u)\,A_K(u)=C\qquad\text{for all }u\in\sph,
+\end{equation}
+with a constant $C>0$. If the boundary of $K$ is of class $C^2$ with positive Gauss curvature, then the reciprocal of the curvature, as a function of the outer unit normal, is the density of the surface area measure $S_K$ of $K$ with respect to $du$. So the condition in Problem~8 is
+\begin{equation}\label{P8}\tag{P8}
+dS_K(u)=C\,A_K(u)^{n+1}\,du
+\end{equation}
+with a constant $C>0$. Busemann and Petty do not say which smoothness they assume. As in \cite{ANRY21} we understand \eqref{P8} in the most general sense: the surface area measure of $K$ is absolutely continuous with respect to $du$, and its density is equal to $CA_K^{n+1}$ almost everywhere. No other smoothness is assumed in this paper, neither for \eqref{P8} nor for \eqref{P5}. Both conditions are invariant under invertible linear maps, and they hold for all ellipsoids with centre at the origin.
+
+\subsection{Dimension three}\label{ss:three}
+Our first result is the positive answer to Problem~8 for $n=3$.
+
+\begin{theorem}\label{thm:p8}
+Let $K\subset\R^3$ be an origin-symmetric convex body that satisfies \eqref{P8}. Then $K$ is an ellipsoid.
+\end{theorem}
+
+The theorem follows from an inequality for all bodies. An origin-symmetric convex body $K\subset\R^n$ is said to be in \emph{isotropic position}, or \emph{isotropic}, if $\int_K\la x,u\ra^2dx$ does not depend on $u\in\sph$. Every body has a linear image in isotropic position. Let $S(K)=S_K(\sph)$ be the surface area of $K$.
+
+\begin{theorem}\label{thm:ineq}
+Let $K\subset\R^3$ be an origin-symmetric convex body in isotropic position. Then
+\begin{equation}\label{eq:ineq3}
+S(K)^3\Bigl(\int_{S^2}A_K^3\,du\Bigr)^4\ \ge\ 144\pi^2\,|K|^2\Bigl(\int_{S^2}A_K^4\,du\Bigr)^3,
+\end{equation}
+with equality if and only if $K$ is a ball.
+\end{theorem}
+
+For the solutions of \eqref{P8} the opposite inequality holds in every position. This is the affine isoperimetric inequality for $K$, written with the help of \eqref{P8} (Proposition~\ref{prop:sol}). Therefore an isotropic solution gives equality in \eqref{eq:ineq3}, and it is a ball. The isotropic position is essential in Theorem~\ref{thm:ineq}: for ellipsoids there is equality in every position, and for long circular cylinders the inequality is false (Remark~\ref{rem:position}). The proof also gives a stability estimate for \eqref{P8} without any closeness assumption, see Remark~\ref{rem:stab3}.
+
+\subsection{Every dimension: the volume product near the ellipsoids}\label{ss:local}
+Let $K\subset\R^n$, $n\ge3$, be an origin-symmetric convex body. The \emph{intersection body} $IK$ of $K$ is the star body with the radial function $\rho_{IK}(u)=A_K(u)$, $u\in\sph$. By Busemann's theorem \cite{Bus49} it is convex. Let $K^\circ$ be the polar body of $K$. The inequality
+\begin{equation}\label{eq:S}
+|IK|\,|(IK)^\circ|\ge|K|\,|K^\circ|\qquad\text{for all origin-symmetric convex bodies }K\subset\R^n,\ n\ge3,
+\end{equation}
+with equality only for ellipsoids, was conjectured in \cite[Conjecture~S]{Iv1}. It would give a positive answer to both problems in every dimension. Indeed, \eqref{P5} says that $IK=CK^\circ$, and then there is equality in \eqref{eq:S}. If $K$ satisfies \eqref{P8}, then the opposite inequality holds; this is known, see \cite[Proposition~4]{Iv2} and Section~\ref{ss:known}. We prove that \eqref{eq:S} is true near the ellipsoids.
+
+Let $B$ be the closed Euclidean unit ball of $\R^n$ and $\kappa_n=|B|$. The number
+\[
+\cD(K)=\log\frac{\kappa_n^2}{|K|\,|K^\circ|}
+\]
+is invariant under linear maps. By the Blaschke--Santal\'o inequality $\cD(K)\ge0$, with equality only for ellipsoids \cite[Section~10.7]{Sch14}, \cite[Theorem~1]{FMZ23}. We call $\cD(K)$ the \emph{Santal\'o deficit} of $K$. The Banach--Mazur distance $d_{BM}(K,B)$ is the infimum of all $t\ge1$ for which there is an ellipsoid $\mathcal E$ with centre at the origin and $\mathcal E\subset K\subset t\mathcal E$.
+
+\begin{theorem}\label{thm:local}
+Let $n\ge3$ and $c>\bigl(\frac3{n+1}\bigr)^2$. There is $\delta>0$, depending only on $n$ and $c$, such that
+\[
+\cD(IK)\le c\,\cD(K)
+\]
+for every origin-symmetric convex body $K\subset\R^n$ with $d_{BM}(K,B)\le1+\delta$. For $c<\bigl(\frac3{n+1}\bigr)^2$ there is no such $\delta$.
+\end{theorem}
+
+If we take $c<1$, we see that \eqref{eq:S} holds for all $K$ with $d_{BM}(K,B)\le1+\delta$, with equality only for ellipsoids. We do not compute $\delta$. For $n=2$ the body $IK$ is $2K$ rotated by a right angle, so $\cD(IK)=\cD(K)$ for every $K$; this agrees with $\frac3{n+1}=1$.
+
+\begin{corollary}\label{cor:both}
+Let $n\ge3$ and $\bigl(\frac3{n+1}\bigr)^2<c<1$, let $\delta$ be as in Theorem~\textup{\ref{thm:local}}, let $K\subset\R^n$ be an origin-symmetric convex body with $d_{BM}(K,B)\le1+\delta$, and let $0<C_1\le C_2$. Suppose that
+\begin{enumerate}
+\item[(a)] $C_1\le h_K(u)A_K(u)\le C_2$ for all $u\in\sph$, or
+\item[(b)] $S_K$ is absolutely continuous with a density $f_K$ and $C_1A_K^{n+1}\le f_K\le C_2A_K^{n+1}$ almost everywhere on $\sph$.
+\end{enumerate}
+Then $\cD(K)\le\frac n{1-c}\log\frac{C_2}{C_1}$.
+\end{corollary}
+
+For $C_1=C_2$ the corollary says that the solutions of \eqref{P5} and of \eqref{P8} with $d_{BM}(K,B)\le1+\delta$ are ellipsoids. This is the theorem of Alfonseca, Nazarov, Ryabogin and Yaskin \cite{ANRY21}. A small Santal\'o deficit means that $K$ is close to an ellipsoid, see \cite{Bor10} for a quantitative statement.
+
+\begin{corollary}\label{cor:iter}
+Let $n\ge3$.
+\begin{enumerate}
+\item[(a)] For every $c>\bigl(\frac3{n+1}\bigr)^2$ there is $\delta'>0$ such that $\cD(I^mK)\le c^m\cD(K)$ for all $m\ge1$ and all origin-symmetric convex bodies $K\subset\R^n$ with $d_{BM}(K,B)\le1+\delta'$.
+\item[(b)] The inequality \eqref{eq:S} holds for all origin-symmetric convex bodies in $\R^n$, with equality only for ellipsoids, if and only if there is a number $c_n<1$ such that $\cD(IK)\le c_n\cD(K)$ for all origin-symmetric convex bodies $K\subset\R^n$.
+\end{enumerate}
+\end{corollary}
+
+Theorem~\ref{thm:local} and its corollaries are proved in Sections~\ref{s:local} and~\ref{s:cor}. They are independent of Theorems~\ref{thm:p8} and~\ref{thm:ineq}.
+
+\subsection{What was known}\label{ss:known}
+\emph{Problem 8.} In the plane only the ellipses satisfy \eqref{P8}. Busemann and Petty state this without proof \cite[p.~92]{BP56}, and so does Petty \cite{Pet55}; a proof was given by Balestro, Martini and Shonoda \cite[Theorem~6.2]{BMS19}. For $n\ge3$, Alfonseca, Nazarov, Ryabogin and Yaskin \cite{ANRY21} proved that a solution of \eqref{P8} is an ellipsoid if it is sufficiently close to the Euclidean ball in the Banach--Mazur distance; see also the survey \cite{ANRY23}. Solutions that are bodies of revolution, or more generally invariant under $O(p)\times O(q)$ with $p+q=n$, are ellipsoids \cite[Theorem~1]{Iv2}. We do not know of any other result for $n\ge3$.
+
+\emph{Problem 5.} In the plane the answer is negative: the bodies bounded by Radon curves satisfy \eqref{P5}, and they need not be ellipses \cite{Day47}. For $n\ge3$ the local theorem of \cite{ANRY21} and the theorem on bodies with symmetries \cite[Theorem~2]{Iv2} hold for \eqref{P5} as well; for bodies of revolution in even dimensions see also \cite[Theorem~H]{Iv1}. Every face of a solution of \eqref{P5} is a point or a strictly convex set of dimension $n-1$ \cite[Theorem~A]{Iv1}. Milman, Shabelman and Yehudayoff \cite{MSY25} proved that for $n\ge3$ only centred ellipsoids satisfy $I^2K=cK$; about Problem~5 they write ``We do not see how to extend our results in this direction'' \cite[Section~9.2]{MSY25}.
+
+\emph{The volume product.} For a solution $K$ of \eqref{P8} the inequality $|IK|\,|(IK)^\circ|\le|K|\,|K^\circ|$, with equality only for ellipsoids, is known in substance: $K$ is a dilate of the curvature image of $(IK)^\circ$, and the volume product does not decrease under the curvature image operator, by inequalities of Lutwak \cite{Lut86}; see Ivaki \cite[Section~1]{Iva20} and \cite[Section~6]{Iv2}. The second-order expansion of both sides of \eqref{eq:S} at the ball was computed in \cite[Proposition~D]{Iv1}; as is explained there, it does not imply \eqref{eq:S} for any neighbourhood of the ball. The eigenvalues of the linearization of $I$ at the ball are in \cite{ANRY21}. Fish, Nazarov, Ryabogin and Zvavitch \cite{FNRZ11} proved that the bodies $I^mK$ converge to the ball in the Banach--Mazur distance if $K$ is a star body close to the ball. In the unrefereed preprint \cite{Spe26} the rate $\frac3{n+1}+o(1)$ per step is obtained for the distance to the ellipsoids in Sobolev neighbourhoods of the ball. A stability estimate for \eqref{P5} in $L^2(\sph)$ near the ball is implicit in \cite[Lemma~3 and Section~9]{ANRY21}; one for bodies near the ball in $C^2$ is in the unrefereed preprint \cite{Mel26}.
+
+As far as we know, the following is new: Theorems~\ref{thm:p8}, \ref{thm:ineq} and~\ref{thm:local}, Corollary~\ref{cor:both} for $C_1<C_2$ in this form, the rate in Corollary~\ref{cor:iter}(a) for bodies that are not smooth, and Corollary~\ref{cor:iter}(b).
+
+\subsection{The idea of the proofs}\label{ss:idea}
+\emph{Dimension three.} If $K$ satisfies \eqref{P8}, then the integral $\int h_L\,dS_K$ is known for every convex body $L$. For $L=(IK)^\circ$ one obtains the inequality for the volume product mentioned above. We use the ball $L=B$ instead. This gives $S(K)=C\int A_K^4\,du$, and together with H\"older's inequality and the Blaschke--Santal\'o inequality we get the inequality opposite to \eqref{eq:ineq3}. It says that the isoperimetric deficit of $K$ is bounded by a multiple of the variance of $A_K$. Now $A_K$ is, up to a factor, the average of $\rho_K^2$ over great circles, where $\rho_K$ is the radial function. This averaging multiplies the spherical harmonics of degree $k=4,6,\dots$ by at most $\frac38$ in absolute value. The isoperimetric deficit, on the other hand, controls the energy of $\rho_K$, in which the same harmonics have the weight $k(k+1)\ge20$. So for functions without harmonics of degree $2$ the deficit is much larger than the variance. The harmonics of degree $2$ have to be treated differently, because they are the tangent directions of the family of the ellipsoids, for which there is equality. In isotropic position the function $\rho_K^5$ has no harmonic part of degree $2$; this was used in \cite{ANRY21} for bodies near the ball. In our case $\rho_K$ is not close to a constant. But isotropy also gives $\max\rho_K\le(\frac{10}3)^{1/2}\min\rho_K$ and two-sided bounds for $A_K$, by comparison of the parallel sections of $K$ with those of a cylinder and of a double cone. With these bounds all terms can be compared pointwise, and it remains to check that one polynomial in one variable is positive on an interval. We do this by a table with five rows.
+
+\emph{The local theorem.} Let $\ph=\log\rho_K$ and $\psi=\log h_K$, and let $e(K)$ be the mean of $\psi-\ph\ge0$ over the sphere. For bodies close to the ball $\cD(K)$ is close to $n\,e(K)-n^2\Var\ph$. If $K$ were close to the ball in $C^2$, then $e(K)$ would be close to $\frac12\int|\nabla\ph|^2$, and the theorem would follow from the eigenvalues of the spherical Radon transform. For bodies that are not smooth this is not true: $e(K)$ is only comparable to $\int|\nabla\ph|^2$. We use two one-sided estimates that hold for all convex bodies near the ball. The first one, $e(K)\ge c_0\int|\nabla\ph|^2$ with some $c_0>0$, excludes that $\cD(K)$ is too small if most of the energy of $\ph$ is in high frequencies. The second one says that $e(K)\le(\frac12+\eta)\int|\nabla g|^2+C_\eta\int|\nabla(\ph-g)|^2$ for smooth functions $g$ and every $\eta>0$. We apply it to $IK$. Since $n\ge3$, the Radon transform is compact on the Sobolev space $H^1(\sph)$, so $\log\rho_{IK}$ is close to a smooth function in this space. Both estimates follow from the monotonicity of the normal map and a change of variables on the sphere.
+
+\subsection{What remains open}\label{ss:open}
+Problem~8 is open for $n\ge4$, except for bodies near the ellipsoids and for bodies with symmetries. The reduction to an inequality for isotropic bodies works in every dimension (Proposition~\ref{prop:crit}), and near the ball this inequality has room (Remark~\ref{rem:second}); the bounds used in Section~\ref{s:three} are not sufficient for $n\ge4$. Problem~5 is open for all $n\ge3$, with the same exceptions. Our method for Problem~8 does not apply to it, because \eqref{P5} does not determine the surface area measure of $K$. The inequality \eqref{eq:S} is open for bodies that are not close to an ellipsoid.
+
+\section{A criterion for Problem 8 in every dimension}\label{s:crit}
+
+\subsection{Notation and standard facts}\label{ss:notation}
+From now on, a \emph{body} is an origin-symmetric convex body $K=-K\subset\R^n$, $n\ge2$. We write $h_K$ for its support function, $\rho_K(u)=\max\{t\ge0:tu\in K\}$ for its radial function on $\sph$, $\|\cdot\|_K$ for the norm with unit ball $K$, and $K^\circ$ for the polar body. So $\rho_K(u)=\|u\|_K^{-1}$ and $\rho_{K^\circ}=1/h_K$. Always $\max\rho_K=\max h_K$ and $\min\rho_K=\min h_K$. Let $\sigma=du/(n\kappa_n)$ be the normalized Lebesgue measure on $\sph$. For functions $f$ on $\sph$ we put
+\[
+\E f=\int_{\sph}f\,d\sigma,\qquad\|f\|=(\E f^2)^{1/2},\qquad\Var f=\|f-\E f\|^2 .
+\]
+Let $\cR f(u)$ be the mean of $f$ over the great sphere $\sph\cap u^\perp$. In polar coordinates
+\begin{equation}\label{eq:vol}
+|K|=\kappa_n\,\E\rho_K^n=\frac1n\int_{\sph}h_K\,dS_K,\qquad|K^\circ|=\kappa_n\,\E h_K^{-n},\qquad A_K=\kappa_{n-1}\cR(\rho_K^{n-1}) .
+\end{equation}
+
+Let $\cH_k$ be the space of the spherical harmonics of degree $k$, and let $f_k$ be the orthogonal projection of $f\in L^2(\sph)$ to $\cH_k$. If $f$ is even, then $f_k=0$ for all odd $k$. Let $\nabla$ be the gradient on $\sph$. For a Lipschitz function $f$ (and for $f$ in the Sobolev space $H^1(\sph)$)
+\begin{equation}\label{eq:energy}
+\|\nabla f\|^2=\sum_{k\ge0}\nu_k\|f_k\|^2,\qquad\nu_k=k(k+n-2).
+\end{equation}
+The space $\cH_2$ consists of the functions $u\mapsto\la Mu,u\ra$ with a symmetric matrix $M$ of trace $0$. By the Funk--Hecke formula, $\cR$ acts on $\cH_k$, $k$ even, as the multiplication by
+\begin{equation}\label{eq:lambda}
+\lambda_k=(-1)^{k/2}\,\frac{1\cdot3\cdots(k-1)}{(n-1)(n+1)\cdots(n+k-3)} .
+\end{equation}
+So $|\lambda_2|=\frac1{n-1}$, $|\lambda_4|=\frac3{(n-1)(n+1)}$, and $|\lambda_{k+2}|=\frac{k+1}{n+k-1}|\lambda_k|\le|\lambda_k|$.
+
+\subsection{An inequality for the solutions}\label{ss:sol}
+For a body $K\subset\R^n$ let
+\begin{equation}\label{eq:Phi}
+\Phi(K)=\frac{S(K)^n\bigl(\int_{\sph}A_K^n\,du\bigr)^{n+1}}{n^{n+1}\kappa_n^2\,|K|^{n-1}\bigl(\int_{\sph}A_K^{n+1}\,du\bigr)^n} .
+\end{equation}
+With $s=S(K)/(n\kappa_n)$, $v=|K|/\kappa_n$ and $a=A_K/\kappa_{n-1}$ this is
+\begin{equation}\label{eq:Phinorm}
+\Phi(K)=\frac{s^n(\E a^n)^{n+1}}{v^{n-1}(\E a^{n+1})^n} .
+\end{equation}
+So $\Phi(K)=1$ if $K$ is a ball, and $\Phi(tK)=\Phi(K)$ for $t>0$. For $n=3$ the inequality \eqref{eq:ineq3} says that $\Phi(K)\ge1$.
+
+\begin{proposition}\label{prop:sol}
+Let $n\ge2$. If a body $K\subset\R^n$ satisfies \eqref{P8}, then $\Phi(K)\le1$.
+\end{proposition}
+
+\begin{proof}
+By \eqref{P8} and \eqref{eq:vol}, $S(K)=C\int A_K^{n+1}du$ and $n|K|=C\int h_KA_K^{n+1}du$. H\"older's inequality with the exponents $\frac{n+1}n$ and $n+1$ gives
+\[
+\int_{\sph}A_K^n\,du=\int_{\sph}\bigl(h_KA_K^{n+1}\bigr)^{\frac n{n+1}}h_K^{-\frac n{n+1}}\,du\le\Bigl(\frac{n|K|}C\Bigr)^{\frac n{n+1}}\bigl(n|K^\circ|\bigr)^{\frac1{n+1}} .
+\]
+By the Blaschke--Santal\'o inequality $|K|\,|K^\circ|\le\kappa_n^2$, so
+\[
+\Bigl(\int_{\sph}A_K^n\,du\Bigr)^{n+1}\le n^{n+1}C^{-n}|K|^n|K^\circ|\le n^{n+1}\kappa_n^2\,C^{-n}|K|^{n-1} .
+\]
+We multiply this by $S(K)^n=C^n\bigl(\int A_K^{n+1}du\bigr)^n$.
+\end{proof}
+
+\begin{remark}\label{rem:affine}
+Let $f_K=CA_K^{n+1}$ be the density of $S_K$. The affine surface area of $K$ is $\Omega(K)=\int f_K^{n/(n+1)}du=C^{n/(n+1)}\int A_K^n\,du$. Hence Proposition~\ref{prop:sol} is the affine isoperimetric inequality $\Omega(K)^{n+1}\le n^{n+1}\kappa_n^2|K|^{n-1}$ of Blaschke, Santal\'o and Petty for this body, and the proof is the usual derivation of this inequality from the Blaschke--Santal\'o inequality; see \cite{Pet85} and \cite[Section~10.5]{Sch14}.
+\end{remark}
+
+\subsection{Linear invariance}\label{ss:inv}
+\begin{lemma}\label{lem:inv}
+If a body $K\subset\R^n$ satisfies \eqref{P8} with the constant $C$, and if $T\in\GL(n)$, then $TK$ satisfies \eqref{P8} with the constant $C|\det T|^{1-n}$.
+\end{lemma}
+
+This is shown in \cite[Section~2]{ANRY21} and \cite[Lemma~2.1]{Iv2}. We repeat the short proof.
+
+\begin{proof}
+Let $T^*$ be the transposed matrix and $T^{-*}=(T^*)^{-1}$. We extend $h_K$ and $A_K$ to $\R^n\setminus\{0\}$ as homogeneous functions of the degrees $1$ and $-1$. Then $h_{TK}(x)=h_K(T^*x)$. Since $A_K(x)=\lim_{\eps\to0}\frac1{2\eps}|\{y\in K:|\la x,y\ra|\le\eps\}|$, we have $A_{TK}(x)=|\det T|\,A_K(T^*x)$. Let $g$ be the support function of a body $L$. The mixed volume $V_1(K,L)=\frac1n\int h_L\,dS_K$ satisfies $V_1(TK,L)=|\det T|\,V_1(K,T^{-1}L)$, that is,
+\[
+\int_{\sph}g\,dS_{TK}=|\det T|\int_{\sph}g(T^{-*}u)\,dS_K(u)=C\,|\det T|\int_{\sph}g(T^{-*}u)A_K(u)^{n+1}\,du .
+\]
+If $F$ is continuous on $\R^n\setminus\{0\}$ and homogeneous of degree $-n$, then $\int_{\sph}F(Nu)\,du=|\det N|^{-1}\int_{\sph}F\,du$ for $N\in\GL(n)$. For $F(x)=g(x)A_K(T^*x)^{n+1}$ and $N=T^{-*}$ we obtain
+\[
+\int_{\sph}g\,dS_{TK}=C\,|\det T|^2\int_{\sph}g(u)A_K(T^*u)^{n+1}\,du=C\,|\det T|^{1-n}\int_{\sph}g\,A_{TK}^{n+1}\,du .
+\]
+The differences of support functions of bodies are dense in the space of even continuous functions on $\sph$, and both measures are even. This proves the lemma.
+\end{proof}
+
+\begin{proposition}\label{prop:crit}
+Let $n\ge3$, and suppose that $\Phi(K)\ge1$ for all isotropic bodies $K\subset\R^n$, with equality only for balls. Then every origin-symmetric convex body in $\R^n$ that satisfies \eqref{P8} is an ellipsoid.
+\end{proposition}
+
+\begin{proof}
+Let $K$ satisfy \eqref{P8}, let $M_K=\int_Kx\otimes x\,dx$ and $T=M_K^{-1/2}$. For $u\in\sph$ we have $\int_{TK}\la x,u\ra^2dx=|\det T|\int_K\la x,Tu\ra^2dx=|\det T|\la M_KTu,Tu\ra=|\det T|$. So $TK$ is isotropic. By Lemma~\ref{lem:inv} and Proposition~\ref{prop:sol}, $\Phi(TK)\le1$. By the assumption $TK$ is a ball, and $K$ is an ellipsoid.
+\end{proof}
+
+By Proposition~\ref{prop:crit}, Theorem~\ref{thm:p8} follows from Theorem~\ref{thm:ineq}.
+
+\begin{remark}\label{rem:second}
+The following formal computation shows what one can expect near the ball. Let $\ph$ be an even smooth function on $\sph$ and let $K_t$ be the body with the radial function $1+t\ph$, for small $|t|$. A second-order expansion of \eqref{eq:Phinorm} gives
+\[
+\log\Phi(K_t)=\frac n2\,t^2\sum_{k\ge2}\Bigl(\nu_k-(n-1)-(n+1)(n-1)^2\lambda_k^2\Bigr)\|\ph_k\|^2+O(t^3) .
+\]
+The coefficient of $\|\ph_2\|^2$ is $0$, because $\nu_2=2n$ and $(n-1)^2\lambda_2^2=1$; it has to be $0$, because $\Phi(\mathcal E)=1$ for every centred ellipsoid $\mathcal E$ (then all steps in the proof of Proposition~\ref{prop:sol} are equalities). For even $k\ge4$ the coefficient is at least $3n+9-\frac9{n+1}>0$. If $K$ is isotropic and close to the ball, then the harmonic part of degree $2$ of $\rho_K-1$ is of second order, by Lemma~\ref{lem:iso}(c) below. So one can expect that the hypothesis of Proposition~\ref{prop:crit} holds near the ball, with much room.
+\end{remark}
+
+\subsection{What isotropy gives}\label{ss:iso}
+\begin{lemma}\label{lem:iso}
+Let $n\ge2$, let $K\subset\R^n$ be an isotropic body, and let $m$ be the common value of $\int_K\la x,u\ra^2dx$, $u\in\sph$.
+\begin{enumerate}
+\item[(a)] For all $u\in\sph$,
+\[
+\frac{3m}{|K|}\le h_K(u)^2\le\frac{(n+1)(n+2)}2\,\frac m{|K|} .
+\]
+In particular $\max\rho_K\le\bigl(\frac{(n+1)(n+2)}6\bigr)^{1/2}\min\rho_K$.
+\item[(b)] For all $u\in\sph$,
+\[
+\frac{|K|^3}{12\,m}\le A_K(u)^2\le\frac{n^2}{2(n+1)(n+2)}\,\frac{|K|^3}m .
+\]
+\item[(c)] $(\rho_K^{n+2})_2=0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Fix $u\in\sph$ and put $h=h_K(u)$, $A=A_K(u)$ and $f(t)=|K\cap(tu+u^\perp)|$ for $t\in\R$. Then $f$ is even, $f(0)=A$, $f=0$ outside $[-h,h]$, $\int f\,dt=|K|$ and $\int t^2f\,dt=m$. By the Brunn--Minkowski theorem $f^{1/(n-1)}$ is concave on $[-h,h]$. So $f$ is nonincreasing on $[0,h]$ and $f\le A$. In the proofs of (a) and (b) we compare $f$ with a function $D$ that has the same integral.
+
+(a) Since $f$ is nonincreasing and $t^2$ is increasing on $[0,h]$, Chebyshev's inequality gives $m\le\frac{h^2}3|K|$. Let $D(t)=\frac{n|K|}{2h}\bigl(1-\frac{|t|}h\bigr)^{n-1}$ on $[-h,h]$. Then $\int D\,dt=|K|$ and $\int t^2D\,dt=\frac{2h^2}{(n+1)(n+2)}|K|$. The function $f^{1/(n-1)}-D^{1/(n-1)}$ is concave on $[0,h]$ and nonnegative at $h$. Hence there is $t_0\in[0,h]$ with $f\le D$ on $[0,t_0)$ and $f\ge D$ on $(t_0,h]$, and $m-\int t^2D\,dt=\int(t^2-t_0^2)(f-D)\,dt\ge0$. The last statement follows from $\max\rho_K=\max h_K$ and $\min\rho_K=\min h_K$.
+
+(b) Let $l=\frac{|K|}{2A}$ and $D=A\,\one_{[-l,l]}$. As $f\le A$, we have $(t^2-l^2)(f-D)\ge0$, and so $m\ge\int t^2D\,dt=\frac23Al^3=\frac{|K|^3}{12A^2}$. This is the lower bound for $A^2$ in the form $A^2\ge\frac{|K|^3}{12m}$. For the upper bound let $l=\frac{n|K|}{2A}$ and $D(t)=A\bigl(1-\frac{|t|}l\bigr)_+^{n-1}$. Then $\int D\,dt=|K|$ and $\int t^2D\,dt=\frac{4Al^3}{n(n+1)(n+2)}=\frac{n^2|K|^3}{2(n+1)(n+2)A^2}$. The function $w=f^{1/(n-1)}-D^{1/(n-1)}$ is $0$ at $0$ and concave on $[0,\min\{l,h\}]$. If $h\ge l$, then $w(l)\ge0$, so $f\ge D$ everywhere, and $f=D$ because the integrals are equal. If $h<l$, then $\{w\ge0\}\cap[0,h]$ is an interval that contains $0$, and $f=0\le D$ on $(h,\infty)$. In both cases there is $t_0\ge0$ with $f\ge D$ on $[0,t_0)$ and $f\le D$ on $(t_0,\infty)$. So $m\le\int t^2D\,dt$, which is the upper bound.
+
+(c) In polar coordinates $\int_{\sph}\rho_K(w)^{n+2}\la w,u\ra^2dw=(n+2)m$ for all $u\in\sph$. Let $M$ be a symmetric matrix with $\tr M=0$. We write $M$ in terms of an orthonormal basis of eigenvectors and get $\int_{\sph}\rho_K(w)^{n+2}\la Mw,w\ra\,dw=(n+2)\,m\tr M=0$.
+\end{proof}
+
+The bounds in (a) and (b) are classical, see Hensley \cite{Hen80} and Fradelizi \cite{Fra99}; the extremal functions $D$ belong to cylinders and to double cones. That (c) is useful for \eqref{P5} and \eqref{P8} was observed in \cite{ANRY21}.
+
+\section{Dimension three: proof of Theorem~\ref{thm:ineq}}\label{s:three}
+
+\subsection{Normalization}\label{ss:norm3}
+In this section $n=3$, and $\E$ is the mean over $S^2$. Let $K\subset\R^3$ be an isotropic body, $\rho=\rho_K$ and $h=h_K$. As in \eqref{eq:Phinorm} let
+\[
+s=\frac{S(K)}{4\pi},\qquad v=\frac{3|K|}{4\pi}=\E\rho^3,\qquad a=\frac{A_K}\pi=\cR(\rho^2).
+\]
+The inequality \eqref{eq:ineq3} is equivalent to
+\begin{equation}\label{eq:goal}
+s^3(\E a^3)^4\ge v^2(\E a^4)^3 .
+\end{equation}
+Both sides are multiplied by $t^{30}$ if $K$ is replaced by $tK$, $t>0$. So we may assume that $\E\rho=1$. Put
+\[
+x=\rho-1,\qquad V=\E x^2,\qquad\text{so}\quad\E x=0,\quad\E\rho^2=1+V .
+\]
+We use the numbers and the polynomial
+\[
+Q=\bigl(\tfrac{10}3\bigr)^{1/2}=1.8257\ldots,\qquad\gamma=0.3538,\qquad\beta=9.83,\qquad q(t)=1+t+t^2+t^3+t^4 .
+\]
+We have $\gamma\le\frac1{1+Q}$, $\beta\ge7+2\sqrt2$, and $\rho^5-1=x\,q(\rho)$. Let
+\[
+E_1=\E\Bigl[x^2\Bigl(1-\frac{q(\rho)}{18}\Bigr)^2\Bigr],\qquad E_2=\E\Bigl[x^2\Bigl(1+\rho-\frac{q(\rho)}6\Bigr)^2\Bigr].
+\]
+
+\begin{lemma}\label{lem:iso3}
+\begin{enumerate}
+\item[(a)] $\max\rho\le Q\min\rho$, and $\frac1Q\le\rho\le Q$ on $S^2$.
+\item[(b)] Let $\mu=\E a=\E\rho^2$. Then $|a-\mu|\le(\sqrt2-1)\mu$ on $S^2$.
+\item[(c)] $\|\rho_2\|^2\le E_1$ and $\|(\rho^2)_2\|^2\le E_2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The first inequality is Lemma~\ref{lem:iso}(a). As $\min\rho\le\E\rho=1\le\max\rho$, we get $\rho\le Q\min\rho\le Q$ and $\rho\ge\frac1Q\max\rho\ge\frac1Q$.
+
+(b) Let $m$ be as in Lemma~\ref{lem:iso}. In polar coordinates $3m=\int_K|y|^2dy=\frac{4\pi}5\E\rho^5$, and $|K|=\frac{4\pi}3\E\rho^3$. So Lemma~\ref{lem:iso}(b) gives
+\[
+a^2=\frac{A_K^2}{\pi^2}\le\frac9{40\pi^2}\,\frac{|K|^3}m=2\,\frac{(\E\rho^3)^3}{\E\rho^5}\le2\,(\E\rho^2)^2 .
+\]
+The last step is H\"older's inequality, $\E\rho^3=\E(\rho^{4/3}\rho^{5/3})\le(\E\rho^2)^{2/3}(\E\rho^5)^{1/3}$. Hence $a\le\sqrt2\,\mu$. By the two bounds in Lemma~\ref{lem:iso}(b), $(\max a)^2\le\frac{27}{10}(\min a)^2$. As $\max a\ge\mu$, we get $a\ge(\frac{10}{27})^{1/2}\mu>(2-\sqrt2)\mu$.
+
+(c) By Lemma~\ref{lem:iso}(c), $(\rho^5)_2=0$. So for $f\in L^2(S^2)$ and $b,b'\in\R$ we have $\|f_2\|=\|(f-b-b'\rho^5)_2\|\le\|f-b-b'\rho^5\|$. We use this for $f=\rho$ and $f=\rho^2$ with
+\[
+\rho-1-\tfrac1{18}(\rho^5-1)=x\Bigl(1-\frac{q(\rho)}{18}\Bigr),\qquad\rho^2-1-\tfrac16(\rho^5-1)=x\Bigl(1+\rho-\frac{q(\rho)}6\Bigr).\qedhere
+\]
+\end{proof}
+
+\subsection{The surface area}
+\begin{lemma}\label{lem:area}
+$s\ge1+X$ with $X=V+\gamma\,(20V-14E_1)$.
+\end{lemma}
+
+\begin{proof}
+The function $\rho$ is Lipschitz, and $\theta\mapsto\rho(\theta)\theta$ is a bi-Lipschitz map of $S^2$ onto $\partial K$ with the Jacobian $\rho\,(\rho^2+|\nabla\rho|^2)^{1/2}$. So
+\[
+s=\E\Bigl[\rho^2\Bigl(1+\frac{|\nabla\rho|^2}{\rho^2}\Bigr)^{1/2}\Bigr].
+\]
+Let $\rho$ be differentiable at $\theta$, and let $u$ be an outer unit normal of $K$ at the point $\rho(\theta)\theta$. For $\theta'\in S^2$ near $\theta$ we have $\rho(\theta')\la\theta',u\ra\le h(u)$, with equality for $\theta'=\theta$. Hence the gradient of $\log\rho(\theta')+\log\la\theta',u\ra$ at $\theta'=\theta$ is $0$, that is, $\nabla\rho(\theta)/\rho(\theta)=-(u-\la u,\theta\ra\theta)/\la u,\theta\ra$, and
+\[
+1+\frac{|\nabla\rho(\theta)|^2}{\rho(\theta)^2}=\frac1{\la u,\theta\ra^2}=\frac{\rho(\theta)^2}{h(u)^2}\le\Bigl(\frac{\max\rho}{\min\rho}\Bigr)^2\le Q^2=\frac{10}3 .
+\]
+Here we used $h(u)\ge\min h=\min\rho$ and Lemma~\ref{lem:iso3}(a). The function $y\mapsto(1+y)^{1/2}$ is concave, so on $[0,\frac73]$ it is at least $1+\frac{Q-1}{Q^2-1}y=1+\frac y{1+Q}\ge1+\gamma y$. Therefore $s\ge\E\rho^2+\gamma\,\E|\nabla\rho|^2$. Now $\E\rho^2=1+V$ and $\sum_{k\ge2}\|\rho_k\|^2=\|\rho-1\|^2=V$. By \eqref{eq:energy} with $\nu_2=6$ and $\nu_k\ge20$ for even $k\ge4$, and by Lemma~\ref{lem:iso3}(c),
+\[
+\E|\nabla\rho|^2\ge6\|\rho_2\|^2+20\bigl(V-\|\rho_2\|^2\bigr)\ge20V-14E_1 .\qedhere
+\]
+\end{proof}
+
+\subsection{The areas of the sections}
+\begin{lemma}\label{lem:moments}
+Let $b$ be a measurable function on a probability space with mean $\mu>0$ and $|b-\mu|\le(\sqrt2-1)\mu$, and let $\omega=\Var(b)/\mu^2$. Then $(\E b^4)^3\le\bigl(1+(7+2\sqrt2)\,\omega\bigr)(\E b^3)^4$.
+\end{lemma}
+
+\begin{proof}
+Both sides have the same degree in $b$, so we may assume $\mu=1$. Let $\tau=\sqrt2-1$, so $2\tau+\tau^2=1$. Put $m_3=\E(b-1)^3$ and $m_4=\E(b-1)^4$. Then $|m_3|\le\tau\omega$ and $0\le m_4\le\tau^2\omega$. With $p=3\omega+m_3$ and $e=2m_3+m_4$ we have
+\[
+\E b^3=1+p,\qquad\E b^4=1+6\omega+4m_3+m_4=1+2p+e .
+\]
+Moreover $e\le(2\tau+\tau^2)\omega=\omega$ and $p\ge(3-\tau)\omega\ge2\omega$, so $e\le\frac p2$. Let $e_+=\max\{e,0\}$ and $z=1+2p\ge1$. We claim that $(z+e)^3\le(z+3e_+)(1+p)^4$. Since $(1+p)^2=z+p^2$, we have $(1+p)^4\ge z^2+2zp^2$. If $e\le0$, then $(z+e)^3\le z^3\le z(1+p)^4$. If $e>0$, then
+\[
+(z+3e)(z^2+2zp^2)\ge z^3+3z^2e+2z^2p^2,\qquad(z+e)^3=z^3+3z^2e+3ze^2+e^3 ,
+\]
+and $3ze^2+e^3\le4ze^2\le zp^2\le2z^2p^2$, because $e\le\frac p2\le z$. This proves the claim. Finally $z+3e_+\le1+2(3+\tau)\omega+3\omega=1+(7+2\sqrt2)\,\omega$.
+\end{proof}
+
+\begin{lemma}\label{lem:sections}
+$(\E a^4)^3\le(1+Z)(\E a^3)^4$ with $Z=\beta\bigl(\frac9{64}\E(\rho^2-1)^2+\frac7{64}E_2\bigr)$.
+\end{lemma}
+
+\begin{proof}
+We have $a-\mu=\cR(\rho^2-\mu)$. For $n=3$ the numbers in \eqref{eq:lambda} are $\lambda_2=-\frac12$, $\lambda_4=\frac38$, and $|\lambda_k|\le\frac38$ for even $k\ge4$. So
+\[
+\Var a\le\tfrac14\|(\rho^2)_2\|^2+\tfrac9{64}\bigl(\Var(\rho^2)-\|(\rho^2)_2\|^2\bigr)=\tfrac9{64}\Var(\rho^2)+\tfrac7{64}\|(\rho^2)_2\|^2\le\tfrac9{64}\E(\rho^2-1)^2+\tfrac7{64}E_2 ,
+\]
+by Lemma~\ref{lem:iso3}(c). By Lemma~\ref{lem:iso3}(b) we can use Lemma~\ref{lem:moments} for $b=a$. As $\mu=1+V\ge1$, we have $\omega\le\Var a$, and the claim follows from $\beta\ge7+2\sqrt2$.
+\end{proof}
+
+\subsection{A polynomial in one variable}
+Let
+\[
+\psi(t)=60\gamma-3-2(t-1)-42\gamma\Bigl(1-\frac{q(t)}{18}\Bigr)^2-\beta\Bigl[\frac9{64}(1+t)^2+\frac7{64}\Bigl(1+t-\frac{q(t)}6\Bigr)^2\Bigr].
+\]
+
+\begin{lemma}\label{lem:psi}
+$\psi(t)\ge\frac12$ for $\frac1Q\le t\le Q$.
+\end{lemma}
+
+\begin{proof}
+We have $0.547<\frac1Q$ and $Q<1.826$. For $t>0$ the polynomial $q$ is increasing and convex, so $g(t)=1+t-\frac16q(t)$ is concave. Let $0<t_0\le t\le t_1$. Then $\min\{g(t_0),g(t_1)\}\le g(t)\le1+t_1-\frac16q(t_0)$, and therefore $\psi(t)\ge T_1-T_2-T_3-T_4$ with
+\begin{align*}
+T_1&=60\gamma-3-2(t_1-1),&T_2&=42\gamma\,\max\Bigl\{\Bigl(1-\frac{q(t_0)}{18}\Bigr)^2,\Bigl(1-\frac{q(t_1)}{18}\Bigr)^2\Bigr\},\\
+T_3&=\tfrac9{64}\beta\,(1+t_1)^2,&T_4&=\tfrac7{64}\beta\,\max\Bigl\{\min\{g(t_0),g(t_1)\}^2,\Bigl(1+t_1-\frac{q(t_0)}6\Bigr)^2\Bigr\}.
+\end{align*}
+The following table shows that the difference is larger than $\frac12$ on each of five intervals that cover $[0.547,1.826]$. The entries are rounded to three digits; the errors are at most $0.001$.
+\begin{center}
+\begin{tabular}{cc|rrrr|c}
+$t_0$&$t_1$&$T_1$&$T_2$&$T_3$&$T_4$&$T_1-T_2-T_3-T_4$\\\hline
+$0.547$&$0.75$&$18.728$&$11.595$&$4.233$&$2.108$&$0.791$\\
+$0.75$&$0.95$&$18.328$&$10.249$&$5.256$&$2.234$&$0.588$\\
+$0.95$&$1.2$&$17.828$&$8.328$&$6.691$&$2.248$&$0.561$\\
+$1.2$&$1.6$&$17.028$&$5.113$&$9.345$&$1.988$&$0.583$\\
+$1.6$&$1.826$&$16.576$&$1.321$&$11.040$&$1.227$&$2.988$
+\end{tabular}
+\end{center}
+The table can be checked by hand. The program \texttt{code/check\_table.py}, which accompanies this paper, checks it in exact rational arithmetic.
+\end{proof}
+
+\subsection{End of the proof}\label{ss:end3}
+We have $v=\E(1+x)^3=1+Y$ with $Y=3V+\E x^3$. By the inequality between the geometric and the arithmetic mean of the positive numbers $1+Y$, $1+Y$, $1+Z$,
+\begin{equation}\label{eq:amgm}
+v^2(1+Z)\le(1+W)^3,\qquad W=\tfrac13(2Y+Z).
+\end{equation}
+Since $\rho^2-1=x(1+\rho)$, the definitions of $X$, $Y$, $Z$, $E_1$ and $E_2$ give
+\begin{equation}\label{eq:psi}
+3X-3W=3X-2Y-Z=\E\bigl[x^2\psi(\rho)\bigr].
+\end{equation}
+By Lemma~\ref{lem:iso3}(a) the values of $\rho$ lie in $[\frac1Q,Q]$. So Lemma~\ref{lem:psi} gives $3X-3W\ge\frac12V\ge0$. With Lemma~\ref{lem:area}, \eqref{eq:amgm} and Lemma~\ref{lem:sections} we obtain
+\begin{equation}\label{eq:chain}
+s^3(\E a^3)^4\ge(1+X)^3(\E a^3)^4\ge(1+W)^3(\E a^3)^4\ge v^2(1+Z)(\E a^3)^4\ge v^2(\E a^4)^3 .
+\end{equation}
+This is \eqref{eq:goal}. If there is equality, then $X=W$, so $V=0$ and $\rho=1$ on $S^2$, and $K$ is a ball. For balls there is equality. This completes the proof of Theorem~\ref{thm:ineq} and, by Proposition~\ref{prop:crit}, of Theorem~\ref{thm:p8}.\qed
+
+\subsection{Two remarks}
+\begin{remark}[Approximate solutions]\label{rem:stab3}
+Let $K\subset\R^3$ be a body whose surface area measure has a density $f_K$ with $C_1A_K^4\le f_K\le C_2A_K^4$ almost everywhere, where $0<C_1\le C_2$. Let $TK$, $T\in\GL(3)$, be an isotropic image of $K$ and $\rho=\rho_{TK}$. Then
+\[
+\E\Bigl(\frac\rho{\E\rho}-1\Bigr)^2\le4\Bigl(\Bigl(\frac{C_2}{C_1}\Bigr)^3-1\Bigr).
+\]
+To prove this, note first that the condition is invariant under linear maps, with the same quotient $C_2/C_1$, by the proof of Lemma~\ref{lem:inv}. So we may assume that $K$ is isotropic and $\E\rho=1$. We have $S(K)\le C_2\int A_K^4du$ and $\int h_KA_K^4du\le3|K|/C_1$. With these two inequalities the proof of Proposition~\ref{prop:sol} gives $\Phi(K)\le(C_2/C_1)^3$. On the other hand, $X\ge W+\frac16V$ by \eqref{eq:psi} and Lemma~\ref{lem:psi}, so \eqref{eq:chain} gives
+\[
+\Phi(K)\ge\Bigl(\frac{1+X}{1+W}\Bigr)^3\ge\Bigl(1+\frac{V}{6(1+W)}\Bigr)^3\ge1+\frac V{2(1+W)} .
+\]
+It remains to show that $W\le1$. By the definitions, $3W=\E[x^2w(\rho)]$ with $w(t)=6+2(t-1)+\beta\bigl[\frac9{64}(1+t)^2+\frac7{64}g(t)^2\bigr]$, and the columns $T_3$ and $T_4$ of the table show that $w<21$ on $[\frac1Q,Q]$. Let $r=\min\rho$ and $R=\max\rho$. From $\E(R-\rho)(\rho-r)\ge0$ and $r\ge R/Q$ we get $V\le(R-1)(1-r)\le(R-1)(1-\frac RQ)\le\frac{(Q-1)^2}{4Q}<0.1$. So $W\le0.7$.
+\end{remark}
+
+\begin{remark}[The position]\label{rem:position}
+For ellipsoids $\Phi(K)=1$ in every position, so the condition that $K$ is isotropic cannot be dropped in the statement about equality in Theorem~\ref{thm:ineq}. It cannot be dropped for the inequality either. Let $D\subset\R^2$ be the unit disc and $K_L=D\times[-L,L]$. Put $G(\tau)=|\{(y_1,y_2)\in D:|y_1|\le\tau\}|$. For a unit vector $u$ whose third coordinate is $\pm\tau/L$, $\tau\le\eps L$, the area of $K_L\cap u^\perp$ is $L\,G(\tau)/\tau$ up to a factor that tends to $1$ for $\eps\to0$. Hence $\int A_{K_L}^pdu\sim4\pi L^{p-1}J_p$ for $L\to\infty$ and $p>1$, where $J_p=\int_0^\infty(G(\tau)/\tau)^pd\tau$, and $S(K_L)\sim4\pi L$, $|K_L|=2\pi L$. So $\Phi(K_L)\to\frac49J_3^4J_4^{-3}=0.771\ldots<1$.
+\end{remark}
+
+\section{The volume product near the ellipsoids: proof of Theorem~\ref{thm:local}}\label{s:local}
+
+\subsection{Round bodies}\label{ss:round}
+In this section $n\ge3$. For a body $K\subset\R^n$ let
+\[
+\ph_K=\log\rho_K,\qquad\psi_K=\log h_K,\qquad G_K=\psi_K-\ph_K\ge0\qquad\text{on }\sph .
+\]
+By \eqref{eq:vol},
+\begin{equation}\label{eq:D}
+\cD(K)=-\log\E e^{n\ph_K}-\log\E e^{-n\psi_K}.
+\end{equation}
+Let $0<\eps\le\frac1{10}$. The body $K$ is called \emph{$\eps$-round} if $e^{-\eps}B\subset K\subset e^\eps B$. Then $|\ph_K|\le\eps$, $|\psi_K|\le\eps$ and $0\le G_K\le2\eps$. The letters $C$ and $c_0$ denote positive constants that depend only on $n$; $C$ may change from line to line.
+
+\begin{lemma}\label{lem:deficit}
+If $K$ is $\eps$-round, then $\bigl|\cD(K)-n\,\E G_K+n^2\Var\ph_K\bigr|\le C\eps^{1/2}(\E G_K+\Var\ph_K)$.
+\end{lemma}
+
+\begin{proof}
+Let $f$ be a continuous function on $\sph$ with $|f|\le\eps$. From $|e^x-1-x-\frac12x^2|\le|x|^3e^{|x|}$ for $x=n(f-\E f)$ we get $\E e^{n(f-\E f)}=1+\frac{n^2}2\Var f+r$ with $|r|\le C\eps\Var f$. As $\Var f\le\eps^2$, it follows that $\log\E e^{nf}=n\,\E f+\frac{n^2}2\Var f+r'$ with $|r'|\le C\eps\Var f$. We use this for $f=\ph_K$ and $f=-\psi_K$ in \eqref{eq:D} and get
+\[
+\Bigl|\cD(K)-n\,\E G_K+\tfrac{n^2}2(\Var\ph_K+\Var\psi_K)\Bigr|\le C\eps(\Var\ph_K+\Var\psi_K).
+\]
+Since $\psi_K=\ph_K+G_K$ and $\Var G_K\le\E G_K^2\le2\eps\,\E G_K$,
+\[
+|\Var\psi_K-\Var\ph_K|\le2(\Var\ph_K)^{1/2}(2\eps\,\E G_K)^{1/2}+2\eps\,\E G_K\le C\eps^{1/2}(\Var\ph_K+\E G_K).\qedhere
+\]
+\end{proof}
+
+\begin{lemma}\label{lem:round}
+Let $K$ be $\eps$-round.
+\begin{enumerate}
+\item[(a)] Let $X\in\partial K$, let $u$ be an outer unit normal of $K$ at $X$, and let $\alpha$ be the angle between $X$ and $u$. Then $\alpha<\frac\pi2$ and $\tan^2\alpha\le5\eps$. The function $\ph_K$ is Lipschitz, and if it is differentiable at $w=X/|X|$, then $|\nabla\ph_K(w)|=\tan\alpha$.
+\item[(b)] If $Y_1,Y_2\in\partial K$ and $w_i=Y_i/|Y_i|$, then $\frac12|w_1-w_2|\le|Y_1-Y_2|\le3|w_1-w_2|$.
+\item[(c)] Let $F\colon S'\to\sph$ be a Borel map on a set $S'\subset\sph$ of full measure, and let $|F(u_1)-F(u_2)|\ge q|u_1-u_2|$ for all $u_1,u_2\in S'$, with $q>0$. Then $\int_{S'}g(F(u))\,d\sigma(u)\le q^{-(n-1)}\int_{\sph}g\,d\sigma$ for all Borel functions $g\ge0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) We have $\cos\alpha=\la X,u\ra/|X|=h_K(u)/|X|\ge e^{-2\eps}$, so $\tan^2\alpha\le e^{4\eps}-1\le5\eps$ for $\eps\le\frac1{10}$. The function $\ph_K=-\log\|\cdot\|_K$ is Lipschitz because $\|\cdot\|_K$ is a norm. For $w'\in\sph$ near $w$ we have $\rho_K(w')\la w',u\ra\le h_K(u)$, with equality for $w'=w$. So the gradient of $\ph_K(w')+\log\la w',u\ra$ at $w'=w$ is $0$, that is, $\nabla\ph_K(w)=-(u-\la u,w\ra w)/\la u,w\ra$. This vector has the length $\tan\alpha$.
+
+(b) The radial projection of the complement of $e^{-\eps}B$ to $e^{-\eps}\sph$ does not increase distances, so $|Y_1-Y_2|\ge e^{-\eps}|w_1-w_2|$. By (a), $|\nabla\ph_K|\le(5\eps)^{1/2}\le0.71$ almost everywhere. Since the angle between $w_1$ and $w_2$ is at most $\frac\pi2|w_1-w_2|$, we get
+\[
+|Y_1-Y_2|\le|\rho_K(w_1)-\rho_K(w_2)|+e^\eps|w_1-w_2|\le e^\eps\bigl(0.71\cdot\tfrac\pi2+1\bigr)|w_1-w_2|\le3|w_1-w_2| .
+\]
+
+(c) The map $F$ is injective, and $F^{-1}$ is Lipschitz with the constant $1/q$ on $F(S')$. So $\sigma(F^{-1}(E))\le q^{-(n-1)}\sigma(E)$ for every Borel set $E\subset\sph$, because $\sigma$ is a multiple of the $(n-1)$-dimensional Hausdorff measure.
+\end{proof}
+
+\subsection{Two estimates for the mean of \texorpdfstring{$G_K$}{G}}\label{ss:two}
+We extend functions on $\sph$ to $\R^n\setminus\{0\}$ as homogeneous functions of degree $0$, without changing the notation. For $g\in C^2(\sph)$ let $[g]$ be the maximum over $\sph$ of the operator norm of the second derivative $D^2g$ of the extended function.
+
+\begin{lemma}\label{lem:lower}
+There is $c_0>0$ such that $\E G_K\ge c_0\|\nabla\ph_K\|^2$ for every $\eps$-round body $K$, $\eps\le\frac1{10}$.
+\end{lemma}
+
+\begin{proof}
+Let $S'$ be the set of all $w\in\sph$ at which $\ph_K$ is differentiable; it has full measure. For $w\in S'$ let $X=\rho_K(w)w$. The outer unit normal $u=u(w)$ of $K$ at $X$ is unique, and it is a Borel function of $w$. Let $\alpha$ be the angle between $X$ and $u$, and put
+\[
+Y=\tfrac12(X+u),\qquad\Theta(w)=\frac Y{|Y|},\qquad p=\la X,u\ra=h_K(u).
+\]
+
+\emph{The value of $G_K$ at $y=\Theta(w)$.} We have $h_K(y)\ge\la X,y\ra$ and $\rho_K(y)\la y,u\ra\le h_K(u)=p$. Hence
+\[
+\frac{h_K(y)}{\rho_K(y)}\ge\frac{\la X,Y\ra\la Y,u\ra}{p\,|Y|^2}=\frac{(|X|^2+p)(p+1)}{p\,(|X|^2+2p+1)}=1+\frac{|X|^2-p^2}{p\,(|X|^2+2p+1)}=1+\frac{p\tan^2\alpha}{4|Y|^2} ,
+\]
+since $|X|^2=p^2/\cos^2\alpha$. As $p$ and $|Y|$ lie between $e^{-1/10}$ and $e^{1/10}$, and $\tan^2\alpha\le\frac12$ by Lemma~\ref{lem:round}(a), we get $G_K(\Theta(w))\ge c\tan^2\alpha=c\,|\nabla\ph_K(w)|^2$ with an absolute constant $c>0$.
+
+\emph{The map $\Theta$.} Let $w_1,w_2\in S'$, with $X_i$, $u_i$, $Y_i$ as above. Since $u_i$ is a normal at $X_i$, we have $\la X_1-X_2,u_1-u_2\ra\ge0$, and so $|Y_1-Y_2|\ge\frac12|X_1-X_2|$. The point $Y_i$ is a boundary point of the body $\frac12(K+B)$ with the normal $u_i$, and this body is $\eps$-round. By Lemma~\ref{lem:round}(b), used for $\frac12(K+B)$ and for $K$, $|\Theta(w_1)-\Theta(w_2)|\ge\frac13|Y_1-Y_2|\ge\frac16|X_1-X_2|\ge\frac1{12}|w_1-w_2|$.
+
+By Lemma~\ref{lem:round}(c), $\E G_K\ge12^{-(n-1)}\int_{S'}G_K(\Theta(w))\,d\sigma(w)\ge12^{-(n-1)}c\,\|\nabla\ph_K\|^2$.
+\end{proof}
+
+\begin{lemma}\label{lem:upper}
+For every $\eta\in(0,\frac1{20}]$ there is a constant $C_\eta$, depending only on $n$ and $\eta$, with the following property. Let $K$ be $\eps$-round with $\eps\le\eta$, and let $\ph_K=g+e$ with $g\in C^2(\sph)$, $[g]\le\eta$, and a Lipschitz function $e$. Then
+\[
+\E G_K\le\bigl(\tfrac12+11\eta\bigr)\|\nabla g\|^2+C_\eta\|\nabla e\|^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $S'$ be the set of all $u\in\sph$ at which $h_K$ is differentiable; it has full measure. For $u\in S'$ the point $X=X(u)=\nabla h_K(u)$ is the only point of $K$ with $\la X,u\ra=h_K(u)$, and $X(u)$ is continuous on $S'$. Fix $u\in S'$, let $h=h_K(u)$, let $\alpha$ be the angle between $X$ and $u$, and $T=\tan\alpha$. If $T=0$, then $X=hu$ and $G_K(u)=0$. Let $T>0$. Then
+\[
+X=h\,(u+T\nu)\qquad\text{with a unit vector }\nu\perp u .
+\]
+With the extended functions, $\ph_K(u+T\nu)=\log|X|=\log h+\frac12\log(1+T^2)$, and therefore
+\begin{equation}\label{eq:Gu}
+G_K(u)=\ph_K(u+T\nu)-\ph_K(u)-\tfrac12\log(1+T^2).
+\end{equation}
+By Lemma~\ref{lem:round}(a), $T^2\le5\eps\le5\eta$, so $\frac12\log(1+T^2)\ge\frac12T^2(1-\frac12T^2)\ge\frac12(1-3\eta)T^2$.
+
+\emph{The smooth part.} The second derivative of $t\mapsto g(u+t\nu)$ is at most $[g]\le\eta$ in absolute value, because $D^2g$ is homogeneous of degree $-2$ and $|u+t\nu|\ge1$. So $g(u+T\nu)-g(u)\le T|\nabla g(u)|+\frac12\eta T^2$.
+
+\emph{The rough part: semiconcavity.} Let $p(t)=e(u+t\nu)$ for $0\le t\le T$. We show that $p(t)-\frac32t^2$ is concave on $[0,T]$. We have $\ph_K(u+t\nu)=\frac12\log(1+t^2)-\log N(t)$ with $N(t)=\|u+t\nu\|_K$. The second derivative of $\frac12\log(1+t^2)$ is at most $1$. The function $N$ is convex, it has the Lipschitz constant $e^\eps$, and $N\ge e^{-\eps}$. So $(-\log N)''=-N''/N+(N'/N)^2\le e^{4\eps}\le\frac32$ in the sense of distributions. The second derivative of $-g(u+t\nu)$ is at most $\eta\le\frac12$. The sum of the three bounds is $3$.
+
+Hence $p'(t)\le p'(t')+3T$ for almost all $0<t'<t<T$. Let $T_0=(1-\eta)T$. We take the mean over $t'\in(0,T_0)$, integrate over $t\in(T_0,T)$, and get
+\begin{equation}\label{eq:last}
+e(u+T\nu)-e(u)=\int_0^Tp'\,dt\le\Bigl(1+\frac\eta{1-\eta}\Bigr)\int_0^{T_0}p'\,dt+3\eta T^2\le2\int_0^{T_0}|p'|\,dt+3\eta T^2 .
+\end{equation}
+
+\emph{The rough part: change of variables.} For $0\le s<1$ let
+\[
+y_s(u)=(1-s)u+sX(u),\qquad x_s(u)=\frac{y_s(u)}{|y_s(u)|} .
+\]
+The vector $y_s(u)$ is a positive multiple of $u+t(s)\nu$ with $t(s)=\frac{shT}{1-s+sh}$. This function increases from $0$ to $T$, and
+\[
+t'(s)=\frac{hT}{(1-s+sh)^2}\le e^{3\eps}T\le2T,\qquad T-t(s)=\frac{(1-s)T}{1-s+sh}\le e^\eps(1-s)T\le2(1-s)T .
+\]
+So $t(s)\le T_0$ implies $s\le1-\frac\eta2$. If $e$ is differentiable at $x_s(u)$, then $|p'(t(s))|\le|\nabla e(x_s(u))|$, because $|u+t\nu|\ge1$. Hence
+\begin{equation}\label{eq:Au}
+\int_0^{T_0}|p'|\,dt\le2T\,a(u),\qquad a(u)=\int_0^{1-\eta/2}|\nabla e(x_s(u))|\,ds ,
+\end{equation}
+provided that $e$ is differentiable at $x_s(u)$ for almost all $s\in(0,1)$. We shall see that this is true for almost every $u$. Let $u_1,u_2\in S'$. As $\la X(u_1)-X(u_2),u_1-u_2\ra\ge0$, we have $\la y_s(u_1)-y_s(u_2),u_1-u_2\ra\ge(1-s)|u_1-u_2|^2$. The point $y_s(u_i)$ is a boundary point of the $\eps$-round body $(1-s)B+sK$, with the normal $u_i$. So Lemma~\ref{lem:round}(b) gives
+\[
+|x_s(u_1)-x_s(u_2)|\ge\tfrac13|y_s(u_1)-y_s(u_2)|\ge\tfrac{1-s}3|u_1-u_2| ,
+\]
+and by Lemma~\ref{lem:round}(c)
+\begin{equation}\label{eq:change}
+\int_{S'}F(x_s(u))\,d\sigma(u)\le\Bigl(\frac3{1-s}\Bigr)^{n-1}\int_{\sph}F\,d\sigma\qquad\text{for all Borel functions }F\ge0 .
+\end{equation}
+If $F$ is the indicator function of a null set, then the left side is $0$. So by Fubini's theorem, for almost every $u$, $e$ is differentiable at $x_s(u)$ for almost every $s$. Moreover, by the Cauchy--Schwarz inequality and \eqref{eq:change} for $F=|\nabla e|^2$,
+\begin{equation}\label{eq:A2}
+\E a^2\le\int_0^{1-\eta/2}\int_{S'}|\nabla e(x_s(u))|^2d\sigma(u)\,ds\le\Bigl(\frac6\eta\Bigr)^{n-1}\|\nabla e\|^2 .
+\end{equation}
+
+\emph{Conclusion.} We insert the estimates in \eqref{eq:Gu}. For almost every $u$
+\[
+G_K(u)\le T\bigl(|\nabla g(u)|+4a(u)\bigr)+\tfrac12\eta T^2+3\eta T^2-\tfrac12(1-3\eta)T^2=T\bigl(|\nabla g(u)|+4a(u)\bigr)-\tfrac12(1-10\eta)T^2 .
+\]
+The right side is at most $(|\nabla g(u)|+4a(u))^2/(2(1-10\eta))\le(\frac12+10\eta)\bigl((1+\eta)|\nabla g(u)|^2+(1+\frac1\eta)16a(u)^2\bigr)$. Here $\frac1{1-10\eta}\le1+20\eta$, since $\eta\le\frac1{20}$. As $(\frac12+10\eta)(1+\eta)\le\frac12+11\eta$, the lemma follows from \eqref{eq:A2} by integration.
+\end{proof}
+
+\begin{lemma}\label{lem:gap}
+Let $\eps_j\to0$ and $r_j\to0$ be positive numbers, and let $K_j$ be $\eps_j$-round bodies with $\ph_{K_j}=b_j+r_jf_j$, where $b_j\in\R$ and $f_j\in H^1(\sph)$.
+\begin{enumerate}
+\item[(a)] If $f_j\to f$ weakly in $H^1(\sph)$, then $\liminf_jr_j^{-2}\,\E G_{K_j}\ge\frac12\|\nabla f\|^2$.
+\item[(b)] If $f_j\to f$ strongly in $H^1(\sph)$, then $\lim_jr_j^{-2}\,\E G_{K_j}=\frac12\|\nabla f\|^2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $g\in C^\infty(\sph)$ and $\Theta_r(u)=(u+r\nabla g(u))/|u+r\nabla g(u)|$. For small $|r|$ this is a diffeomorphism of $\sph$ that depends smoothly on $r$, with $\Theta_0=\mathrm{id}$. Let $J_r$ be the density of the image of $\sigma$ under $\Theta_r$. For smooth functions $\chi$ we have $\frac d{dr}\int\chi\circ\Theta_r\,d\sigma\big|_{r=0}=\int\la\nabla\chi,\nabla g\ra\,d\sigma=-\int\chi\Delta g\,d\sigma$, where $\Delta$ is the Laplace--Beltrami operator. So $J_r=1-r\Delta g+O(r^2)$ uniformly on $\sph$. We use $h_{K_j}(u)\ge\rho_{K_j}(w)\la w,u\ra$ for $w=\Theta_{r_j}(u)$. Since $\la\Theta_r(u),u\ra=(1+r^2|\nabla g(u)|^2)^{-1/2}$,
+\[
+G_{K_j}(u)\ge\ph_{K_j}(\Theta_{r_j}(u))-\ph_{K_j}(u)-\tfrac12r_j^2|\nabla g(u)|^2 .
+\]
+We integrate and use $\ph_{K_j}=b_j+r_jf_j$:
+\[
+\E G_{K_j}\ge r_j\int f_j\,(J_{r_j}-1)\,d\sigma-\tfrac12r_j^2\|\nabla g\|^2=-r_j^2\int f_j\Delta g\,d\sigma-\tfrac12r_j^2\|\nabla g\|^2+O(r_j^3)\|f_j\| .
+\]
+The sequence $(f_j)$ is bounded in $L^2(\sph)$. Hence $\liminf_jr_j^{-2}\E G_{K_j}\ge\int\la\nabla f,\nabla g\ra\,d\sigma-\frac12\|\nabla g\|^2$ for all $g\in C^\infty(\sph)$. These functions are dense in $H^1(\sph)$, and the supremum of the right side over $H^1(\sph)$ is $\frac12\|\nabla f\|^2$.
+
+(b) Let $\eta\in(0,\frac1{20}]$ and $\chi\in C^\infty(\sph)$. We use Lemma~\ref{lem:upper} with $g=b_j+r_j\chi$ and $e=r_j(f_j-\chi)$. This function is Lipschitz, since $\ph_{K_j}$ is, and for large $j$ we have $\eps_j\le\eta$ and $[g]=r_j[\chi]\le\eta$. So
+\[
+\limsup_{j\to\infty}r_j^{-2}\,\E G_{K_j}\le\bigl(\tfrac12+11\eta\bigr)\|\nabla\chi\|^2+C_\eta\|\nabla(f-\chi)\|^2 .
+\]
+First let $\chi\to f$ in $H^1(\sph)$ for fixed $\eta$, and then $\eta\to0$. The lower bound is (a).
+\end{proof}
+
+\subsection{The position, and the intersection body}\label{ss:pos}
+\begin{lemma}\label{lem:position}
+Let $K_j$ be bodies with $d_{BM}(K_j,B)\to1$. There are $T_j\in\GL(n)$ and $\eps_j\to0$ such that $T_jK_j$ is $\eps_j$-round and the functions $\ph_j=\ph_{T_jK_j}$ satisfy $\E\ph_j=0$ and $\|(\ph_j)_2\|\le C\eps_j\|\ph_j\|$.
+\end{lemma}
+
+\begin{proof}
+After linear maps we may assume $B\subset K_j\subset t_jB$ with $t_j\to1$. The matrices $M_j=\int_{K_j}x\otimes x\,dx$ satisfy $\frac{\kappa_n}{n+2}I\le M_j\le t_j^{n+2}\frac{\kappa_n}{n+2}I$. Let $T_j'=\bigl(\frac{\kappa_n}{n+2}\bigr)^{1/2}M_j^{-1/2}$. Then $t_j^{-(n+2)/2}I\le T_j'\le I$, so $t_j^{-(n+2)/2}B\subset T_j'K_j\subset t_jB$, and $T_j'K_j$ is isotropic, as in the proof of Proposition~\ref{prop:crit}. A dilation of $T_j'K_j$ gives $\E\ph_j=0$, and the new body is still isotropic. It is $\eps_j$-round with some $\eps_j\to0$. By Lemma~\ref{lem:iso}(c), $\bigl(e^{(n+2)\ph_j}\bigr)_2=0$. Since $|e^{(n+2)\ph_j}-1-(n+2)\ph_j|\le C\ph_j^2\le C\eps_j|\ph_j|$, we get $(n+2)\|(\ph_j)_2\|\le C\eps_j\|\ph_j\|$.
+\end{proof}
+
+For a body $K\subset\R^n$ let $K'=\kappa_{n-1}^{-1}IK$. By Busemann's theorem $K'$ is a body, and by \eqref{eq:vol}
+\begin{equation}\label{eq:phprime}
+\ph_{K'}=\log\cR\bigl(e^{(n-1)\ph_K}\bigr).
+\end{equation}
+If $K$ is $\eps$-round, then $K'$ is $(n-1)\eps$-round. Since $\cD$ is invariant under linear maps, $\cD(K')=\cD(IK)$. For $T\in\GL(n)$ we have $\rho_{I(TK)}(x)=|\det T|\,\rho_{IK}(T^*x)$ for the homogeneous extensions of degree $-1$ (see the proof of Lemma~\ref{lem:inv}), that is, $I(TK)=|\det T|\,T^{-*}IK$. So $\cD(I(TK))=\cD(IK)$.
+
+Let $\cM=(n-1)\cR$. By \eqref{eq:lambda} it acts on $\cH_k$, $k$ even, as the multiplication by $\mu_k=(n-1)\lambda_k$, and
+\begin{equation}\label{eq:mu}
+|\mu_2|=1,\qquad|\mu_k|\le|\mu_4|=\frac3{n+1}\quad(k\ge4),\qquad\mu_k\to0\quad(k\to\infty).
+\end{equation}
+The last statement is true because $|\mu_{k+2}/\mu_k|=1-\frac{n-2}{n+k-1}$ and $\sum_k\frac{n-2}{n+k-1}=\infty$; here we use $n\ge3$. By \eqref{eq:energy}, $\cR$ is a contraction on the space of the even functions in $H^1(\sph)$, and $\cM$ is a compact operator on this space.
+
+\begin{lemma}\label{lem:strong}
+Let $\eps_j\to0$ and $r_j\to0$ be positive numbers, and let $K_j$ be $\eps_j$-round bodies with $\ph_{K_j}=r_jf_j$, where $f_j\to f$ weakly in $H^1(\sph)$. Then $r_j^{-1}\ph_{K_j'}\to\cM f$ strongly in $H^1(\sph)$.
+\end{lemma}
+
+\begin{proof}
+Let $F_j=r_j^{-1}\bigl(e^{(n-1)r_jf_j}-1-(n-1)r_jf_j\bigr)$. As $|r_jf_j|\le\eps_j$, we have $|F_j|\le C\eps_j|f_j|$ and $|\nabla F_j|=(n-1)|e^{(n-1)r_jf_j}-1||\nabla f_j|\le C\eps_j|\nabla f_j|$. So $F_j\to0$ and $\cR F_j\to0$ in $H^1(\sph)$. Since $\cM$ is compact, $\cM f_j\to\cM f$ in $H^1(\sph)$. Hence
+\[
+p_j:=r_j^{-1}\bigl(\cR(e^{(n-1)r_jf_j})-1\bigr)=\cM f_j+\cR F_j\to\cM f\qquad\text{in }H^1(\sph).
+\]
+By \eqref{eq:phprime}, $r_j^{-1}\ph_{K_j'}=r_j^{-1}\log(1+r_jp_j)$, and $|r_jp_j|\le C\eps_j$. So $|r_j^{-1}\ph_{K_j'}-p_j|\le C\eps_j|p_j|$ and $|\nabla(r_j^{-1}\ph_{K_j'}-p_j)|\le C\eps_j|\nabla p_j|$ for large $j$, and the lemma follows.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:local}}\label{ss:prooflocal}
+For $f\in H^1(\sph)$ let
+\[
+q(f)=\frac n2\|\nabla f\|^2-n^2\|f\|^2=\frac n2\sum_{k\ge0}(\nu_k-2n)\|f_k\|^2 .
+\]
+We have $\nu_2=2n$ and $\nu_k-2n\ge\nu_4-2n=2n+8$ for $k\ge4$. So if $f$ is even and $f_0=f_2=0$, then by \eqref{eq:mu}
+\begin{equation}\label{eq:q}
+q(f)\ge n(n+4)\|f\|^2,\qquad0\le q(\cM f)\le\Bigl(\frac3{n+1}\Bigr)^2q(f).
+\end{equation}
+
+\emph{The inequality.} We may assume $c<1$. Suppose that there is no $\delta$ with the required property. Then there are bodies $K_j$ with $d_{BM}(K_j,B)\to1$ and
+\begin{equation}\label{eq:contra}
+\cD(IK_j)>c\,\cD(K_j).
+\end{equation}
+Both sides are invariant under linear maps of $K_j$. So we may assume that $K_j$ has the properties stated for $T_jK_j$ in Lemma~\ref{lem:position}. The body $K_j$ is not an ellipsoid, because for ellipsoids both sides of \eqref{eq:contra} are $0$. So $\ph_j=\ph_{K_j}$ is not constant, and $r_j=\|\nabla\ph_j\|>0$. By Lemma~\ref{lem:round}(a), $r_j^2\le5\eps_j\to0$. Let $f_j=\ph_j/r_j$. Then $\|\nabla f_j\|=1$ and $\E f_j=0$, so $(f_j)$ is bounded in $H^1(\sph)$. After passing to a subsequence, $f_j\to f$ weakly in $H^1(\sph)$ and strongly in $L^2(\sph)$. The function $f$ is even, $f_0=0$, and $f_2=0$ because $\|(f_j)_2\|\le C\eps_j\|f_j\|$.
+
+By Lemma~\ref{lem:lower} and Lemma~\ref{lem:gap}(a), $\liminf_jr_j^{-2}\E G_{K_j}\ge\max\{c_0,\frac12\|\nabla f\|^2\}$. Moreover $r_j^{-2}\Var\ph_j=\|f_j\|^2\to\|f\|^2$. So Lemma~\ref{lem:deficit} gives
+\[
+\liminf_{j\to\infty}r_j^{-2}\,\cD(K_j)\ge d_0:=n\max\bigl\{c_0,\tfrac12\|\nabla f\|^2\bigr\}-n^2\|f\|^2 .
+\]
+We have $d_0\ge q(f)$, and $d_0>0$: if $f\ne0$, then $q(f)>0$ by \eqref{eq:q}, and if $f=0$, then $d_0\ge nc_0$.
+
+Let $K_j'=\kappa_{n-1}^{-1}IK_j$. By Lemma~\ref{lem:strong}, $r_j^{-1}\ph_{K_j'}\to\cM f$ strongly in $H^1(\sph)$. By Lemma~\ref{lem:gap}(b), $r_j^{-2}\E G_{K_j'}\to\frac12\|\nabla\cM f\|^2$, and $r_j^{-2}\Var\ph_{K_j'}\to\|\cM f\|^2$, since $\E\cM f=(n-1)\E f=0$. The bodies $K_j'$ are $(n-1)\eps_j$-round. So Lemma~\ref{lem:deficit} and \eqref{eq:q} give
+\[
+\lim_{j\to\infty}r_j^{-2}\,\cD(IK_j)=\lim_{j\to\infty}r_j^{-2}\,\cD(K_j')=q(\cM f)\le\Bigl(\frac3{n+1}\Bigr)^2q(f)\le\Bigl(\frac3{n+1}\Bigr)^2d_0 .
+\]
+Together, $\limsup_j\cD(IK_j)/\cD(K_j)\le(\frac3{n+1})^2<c$. This contradicts \eqref{eq:contra}.
+
+\emph{Sharpness.} Let $Y\ne0$ be a spherical harmonic of degree $4$, and for $t>0$ let $K_t$ be the set with the radial function $e^{tY}$. If $t$ is small, then the function $|x|e^{-tY(x/|x|)}$ is close to $|x|$ in $C^2(\sph)$. So it is a norm, $K_t$ is a body, and $d_{BM}(K_t,B)\to1$ for $t\to0$. By Lemma~\ref{lem:gap}(b) with $r_j=t_j\to0$ and $f_j=Y$, and by Lemma~\ref{lem:deficit}, $t^{-2}\cD(K_t)\to q(Y)>0$. By Lemmas~\ref{lem:strong}, \ref{lem:gap}(b) and~\ref{lem:deficit}, $t^{-2}\cD(IK_t)\to q(\cM Y)=(\frac3{n+1})^2q(Y)$. So $\cD(IK_t)/\cD(K_t)\to(\frac3{n+1})^2$ for $t\to0$. If $c<(\frac3{n+1})^2$, then $\cD(IK_t)>c\,\cD(K_t)$ for all small $t>0$. This completes the proof of Theorem~\ref{thm:local}.\qed
+
+\begin{remark}\label{rem:rough}
+In the lower bound for $\cD(K_j)$, Lemma~\ref{lem:gap}(a) alone is not sufficient, because the weak limit $f$ can be $0$. This happens, for example, for polytopes that are circumscribed about the ball and have smaller and smaller facets. Then $\E G_K$ is in general not close to $\frac12\|\nabla\ph_K\|^2$: if almost all facets of $K\subset\R^3$ are close to small congruent regular hexagons that touch the ball at their centres, then an elementary computation in the plane shows that the quotient $\E G_K/\|\nabla\ph_K\|^2$ is close to $\frac25$. Lemma~\ref{lem:lower} gives a lower bound of the right order in all cases.
+\end{remark}
+
+\section{Proofs of the corollaries}\label{s:cor}
+
+\begin{proof}[Proof of Corollary~\textup{\ref{cor:both}}]
+It is sufficient to show that (a) and (b) both imply
+\begin{equation}\label{eq:chainS}
+|IK|\,|(IK)^\circ|\le\Bigl(\frac{C_2}{C_1}\Bigr)^n|K|\,|K^\circ| ,\qquad\text{that is,}\quad\cD(K)-\cD(IK)\le n\log\frac{C_2}{C_1} .
+\end{equation}
+Then $(1-c)\cD(K)\le\cD(K)-\cD(IK)\le n\log\frac{C_2}{C_1}$ by Theorem~\ref{thm:local}.
+
+(a) Since $\rho_{IK}=A_K$ and $\rho_{K^\circ}=1/h_K$ on $\sph$, the assumption says that $C_1K^\circ\subset IK\subset C_2K^\circ$. So $|IK|\le C_2^n|K^\circ|$ and $|(IK)^\circ|\le C_1^{-n}|K|$.
+
+(b) Let $L=(IK)^\circ$. This is a body with $h_L=1/A_K$ on $\sph$. By Minkowski's inequality for the mixed volume \cite[Theorem~7.2.1]{Sch14},
+\[
+|K|^{\frac{n-1}n}|L|^{\frac1n}\le\frac1n\int_{\sph}h_L\,dS_K=\frac1n\int_{\sph}\frac{f_K}{A_K}\,du\le\frac{C_2}n\int_{\sph}A_K^n\,du=C_2|IK| .
+\]
+On the other hand $A_K^n\le C_1^{-n/(n+1)}f_K^{n/(n+1)}$, and as in the proof of Proposition~\ref{prop:sol} H\"older's inequality gives
+\[
+n|IK|\le C_1^{-\frac n{n+1}}\int_{\sph}(h_Kf_K)^{\frac n{n+1}}h_K^{-\frac n{n+1}}\,du\le C_1^{-\frac n{n+1}}\bigl(n|K|\bigr)^{\frac n{n+1}}\bigl(n|K^\circ|\bigr)^{\frac1{n+1}} .
+\]
+So $|K|^{n-1}|(IK)^\circ|\le C_2^n|IK|^n$ and $|IK|^{n+1}\le C_1^{-n}|K|^n|K^\circ|$. The product of these two inequalities is \eqref{eq:chainS}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\textup{\ref{cor:iter}}]
+By John's theorem \cite[Section~10.12]{Sch14} every body has a linear image in the set $\mathcal C$ of all bodies $K$ with $B\subset K\subset n^{1/2}B$. For $\delta>0$ let $\mathcal C_\delta=\{K\in\mathcal C:d_{BM}(K,B)\ge1+\delta\}$. The sets $\mathcal C$ and $\mathcal C_\delta$ are compact in the Hausdorff metric, by Blaschke's selection theorem. The functions $\cD(K)$ and $\cD(IK)$ are continuous on $\mathcal C$, because $\rho_K$, $h_K$, $A_K$ and $h_{IK}$ depend continuously on $K$ in the maximum norm. On $\mathcal C_\delta$ we have $\cD(K)>0$.
+
+(a) We may assume $c<1$. Let $\delta$ be as in Theorem~\ref{thm:local} for this $c$. Let $\eta_0>0$ be smaller than the minimum of $\cD$ on $\mathcal C_\delta$ (if this set is empty, let $\eta_0=1$). Then $\cD(K)\le\eta_0$ implies $d_{BM}(K,B)\le1+\delta$. If $\mathcal E\subset K\subset t\mathcal E$ with an ellipsoid $\mathcal E$, then $|K|\,|K^\circ|\ge|\mathcal E|\,|(t\mathcal E)^\circ|=t^{-n}\kappa_n^2$. So $\cD(K)\le n\log d_{BM}(K,B)$. Choose $\delta'\in(0,\delta]$ with $n\log(1+\delta')\le\eta_0$, and let $d_{BM}(K,B)\le1+\delta'$. By induction, $\cD(I^mK)\le c^m\cD(K)\le\eta_0$ for all $m\ge0$: if this is true for $m$, then $d_{BM}(I^mK,B)\le1+\delta$, and Theorem~\ref{thm:local} for the body $I^mK$ gives $\cD(I^{m+1}K)\le c\,\cD(I^mK)\le c^{m+1}\cD(K)$.
+
+(b) If $\cD(IK)\le c_n\cD(K)$ with $c_n<1$ for all bodies, then \eqref{eq:S} holds, and equality implies $\cD(K)=0$, so $K$ is an ellipsoid. Conversely, suppose that \eqref{eq:S} holds with equality only for ellipsoids. Fix $c$ with $(\frac3{n+1})^2<c<1$, and let $\delta$ be as in Theorem~\ref{thm:local}. On the compact set $\mathcal C_\delta$ the quotient $\cD(IK)/\cD(K)$ is continuous and less than $1$, so its maximum $c'$ is less than $1$. By linear invariance $c_n=\max\{c,c'\}$ has the required property.
+\end{proof}
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begingroup
+\raggedright
+\begin{thebibliography}{FNRZ11}
+
+\bibitem[ANRY21]{ANRY21} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin and V.~Yaskin, \emph{A solution to the fifth and the eighth Busemann--Petty problems in a small neighborhood of the Euclidean ball}, Adv. Math. \textbf{390} (2021), Paper No.~107920, \href{https://doi.org/10.1016/j.aim.2021.107920}{doi:10.1016/j.aim.2021.107920}; arXiv:2101.08384 (section and lemma numbers of the arXiv version).
+
+\bibitem[ANRY23]{ANRY23} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin and V.~Yaskin, \emph{Analysis and geometry near the unit ball: proofs, counterexamples, and open questions}, in: Harmonic Analysis and Convexity, Adv. Anal. Geom. \textbf{9}, De Gruyter, Berlin, 2023, 445--468, \href{https://doi.org/10.1515/9783110775389-011}{doi:10.1515/9783110775389-011}.
+
+\bibitem[BMS19]{BMS19} V.~Balestro, H.~Martini and E.~Shonoda, \emph{Concepts of curvatures in normed planes}, Expo. Math. \textbf{37} (2019), no.~4, 347--381, \href{https://doi.org/10.1016/j.exmath.2018.04.002}{doi:10.1016/j.exmath.2018.04.002}; arXiv:1702.01449.
+
+\bibitem[B\"or10]{Bor10} K.~J.~B\"or\"oczky, \emph{Stability of the Blaschke--Santal\'o and the affine isoperimetric inequality}, Adv. Math. \textbf{225} (2010), no.~4, 1914--1928, \href{https://doi.org/10.1016/j.aim.2010.04.014}{doi:10.1016/j.aim.2010.04.014}.
+
+\bibitem[BP56]{BP56} H.~Busemann and C.~M.~Petty, \emph{Problems on convex bodies}, Math. Scand. \textbf{4} (1956), 88--94, \href{https://doi.org/10.7146/math.scand.a-10457}{doi:10.7146/math.scand.a-10457}.
+
+\bibitem[Bus49]{Bus49} H.~Busemann, \emph{A theorem on convex bodies of the Brunn--Minkowski type}, Proc. Nat. Acad. Sci. U.S.A. \textbf{35} (1949), no.~1, 27--31, \href{https://doi.org/10.1073/pnas.35.1.27}{doi:10.1073/pnas.35.1.27}.
+
+\bibitem[Day47]{Day47} M.~M.~Day, \emph{Some characterizations of inner-product spaces}, Trans. Amer. Math. Soc. \textbf{62} (1947), 320--337.
+
+\bibitem[FMZ23]{FMZ23} M.~Fradelizi, M.~Meyer and A.~Zvavitch, \emph{Volume product}, in: Harmonic Analysis and Convexity, Adv. Anal. Geom. \textbf{9}, De Gruyter, Berlin, 2023, 163--222, \href{https://doi.org/10.1515/9783110775389-005}{doi:10.1515/9783110775389-005}; arXiv:2301.06131 (theorem number of the arXiv version).
+
+\bibitem[FNRZ11]{FNRZ11} A.~Fish, F.~Nazarov, D.~Ryabogin and A.~Zvavitch, \emph{The unit ball is an attractor of the intersection body operator}, Adv. Math. \textbf{226} (2011), no.~3, 2629--2642, \href{https://doi.org/10.1016/j.aim.2010.07.018}{doi:10.1016/j.aim.2010.07.018}; arXiv:1003.4056.
+
+\bibitem[Fra99]{Fra99} M.~Fradelizi, \emph{Hyperplane sections of convex bodies in isotropic position}, Beitr\"age Algebra Geom. \textbf{40} (1999), 163--183.
+
+\bibitem[Hen80]{Hen80} D.~Hensley, \emph{Slicing convex bodies---bounds for slice area in terms of the body's covariance}, Proc. Amer. Math. Soc. \textbf{79} (1980), no.~4, 619--625, \href{https://doi.org/10.1090/S0002-9939-1980-0572315-5}{doi:10.1090/S0002-9939-1980-0572315-5}.
+
+\bibitem[Iv1]{Iv1} Curated by Paata Ivanisvili, \emph{The fifth Busemann--Petty problem: faces of solutions, and a positive answer for bodies of revolution in even dimensions}, companion preprint, 2026.
+
+\bibitem[Iv2]{Iv2} Curated by Paata Ivanisvili, \emph{The fifth and eighth Busemann--Petty problems and fixed points of the projection body operator for bodies of revolution}, companion preprint, 2026.
+
+\bibitem[Iva20]{Iva20} M.~N.~Ivaki, \emph{Iterations of curvature images}, Mathematika \textbf{66} (2020), no.~3, 640--648, \href{https://doi.org/10.1112/mtk.12037}{doi:10.1112/mtk.12037}; arXiv:1911.04534.
+
+\bibitem[Kol05]{Kol05} A.~Koldobsky, \emph{Fourier Analysis in Convex Geometry}, Math. Surveys Monogr. \textbf{116}, Amer. Math. Soc., Providence, RI, 2005, \href{https://doi.org/10.1090/surv/116}{doi:10.1090/surv/116}.
+
+\bibitem[Lut86]{Lut86} E.~Lutwak, \emph{On some affine isoperimetric inequalities}, J. Differential Geom. \textbf{23} (1986), no.~1, 1--13, \href{https://doi.org/10.4310/jdg/1214439900}{doi:10.4310/jdg/1214439900}.
+
+\bibitem[Mel26]{Mel26} F.~D.~S.~de Melo, \emph{Signatures of centroid sections of convex bodies: polar duality, local rigidity and spectral stability}, unrefereed preprint, 2026, \href{https://doi.org/10.5281/zenodo.24842078}{doi:10.5281/zenodo.24842078}.
+
+\bibitem[MSY25]{MSY25} E.~Milman, S.~Shabelman and A.~Yehudayoff, \emph{Fixed and periodic points of the intersection body operator}, Invent. Math. \textbf{241} (2025), no.~2, 509--558, \href{https://doi.org/10.1007/s00222-025-01342-z}{doi:10.1007/s00222-025-01342-z}; arXiv:2408.08171 (section number of the arXiv version).
+
+\bibitem[Pet55]{Pet55} C.~M.~Petty, \emph{On the geometry of the Minkowski plane}, Riv. Mat. Univ. Parma \textbf{6} (1955), 269--292.
+
+\bibitem[Pet85]{Pet85} C.~M.~Petty, \emph{Affine isoperimetric problems}, in: Discrete Geometry and Convexity (New York, 1982), Ann. New York Acad. Sci. \textbf{440} (1985), 113--127, \href{https://doi.org/10.1111/j.1749-6632.1985.tb14545.x}{doi:10.1111/j.1749-6632.1985.tb14545.x}.
+
+\bibitem[Sch14]{Sch14} R.~Schneider, \emph{Convex Bodies: The Brunn--Minkowski Theory}, 2nd expanded ed., Encyclopedia Math. Appl. \textbf{151}, Cambridge Univ. Press, Cambridge, 2014, \href{https://doi.org/10.1017/CBO9781139003858}{doi:10.1017/CBO9781139003858}.
+
+\bibitem[Spe26]{Spe26} S.~Spektor, \emph{Quantitative stability of the intersection body operator near the ball, and the dynamical origin of the two-dimensional degeneracy}, unrefereed preprint, arXiv:2607.09412 (2026).
+
+\end{thebibliography}
+\endgroup
+
+\end{document}

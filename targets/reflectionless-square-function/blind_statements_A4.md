@@ -17,7 +17,7 @@ No proofs and no indication of the method. This file is self-contained. The proo
 * (P1): 𝒬_0(ρ) >= 0 for all real ρ in C_c^∞(R^d).
 * {Y_{lm}}_m: an orthonormal basis of the real spherical harmonics of degree l in L^2(S^{d-1}).
 
-(Background, not needed: ∫𝒬_x(ρ)ρ(x)dx = ∫R^sρ·(K_W*ρ)ρdx for every null kernel, where 𝒬_x is the translate of 𝒬_0. For W'(r) = r^{-s-κ}, 0 < κ < 2, s+κ < d, there is a null kernel for which (P1) holds.)
+(Background, not needed: ∫𝒬_x(ρ)ρ(x)dx = ∫R^sρ·(K_W*ρ)ρdx for every null kernel, where 𝒬_x is the translate of 𝒬_0. For W'(r) = r^{-s-κ}, 0 < κ < 2, s+κ < d, s < 3, there is a null kernel for which (P1) holds.)
 
 ## 2. Statements to be proved
 

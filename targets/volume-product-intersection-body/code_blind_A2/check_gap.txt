@@ -5,4 +5,5 @@ n=3: conv of  3000 random points: sup|a| <= 0.0050  <G>/E(a) = 0.4976;  polar bo
 n=4: conv of    60 random points: sup|a| <= 0.2934  <G>/E(a) = 0.5482;  polar body: 0.4298
 n=4: conv of   200 random points: sup|a| <= 0.1894  <G>/E(a) = 0.5479;  polar body: 0.4498
 n=4: conv of   800 random points: sup|a| <= 0.1085  <G>/E(a) = 0.5346;  polar body: 0.4595
-n=5: conv of   200 random points: sup|a| <= 0.3373  <G>/E(a) = 0.5676;  polar body: 0.4127
+n=5: conv of    80 random points: sup|a| <= 0.4510  <G>/E(a) = 0.5810;  polar body: 0.4046
+n=5: conv of   200 random points: sup|a| <= 0.2823  <G>/E(a) = 0.5953;  polar body: 0.4035
