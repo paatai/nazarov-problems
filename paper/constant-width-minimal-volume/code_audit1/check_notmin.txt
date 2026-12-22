@@ -1,0 +1,7 @@
+|M_2|=2.98190  Reuleaux triangle 2.81908
+|M_3|=3.68428  Meissner bodies  3.35888
+|M_4|=3.96863
+width of M_2: max |h(u)+h(-u)-2| = 6.2e-08
+eps=0.020  (area(K_eps)-area(M_2))/eps = -0.22775   predicted -(sqrt2-(2-sqrt2)) int phi = -0.21532
+eps=0.010  (area(K_eps)-area(M_2))/eps = -0.22154   predicted -(sqrt2-(2-sqrt2)) int phi = -0.21532
+eps=0.005  (area(K_eps)-area(M_2))/eps = -0.21843   predicted -(sqrt2-(2-sqrt2)) int phi = -0.21532

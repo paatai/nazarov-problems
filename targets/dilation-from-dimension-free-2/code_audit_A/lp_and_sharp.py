@@ -6,13 +6,13 @@ Independent numerical tests for the hostile audit of constructor_A.md (nothing h
     int alpha dnu >= nu(0,u)^delta for truncated exponentials nu on (y,z), y < u < z.  Expected optimum: u^delta.
  2. The density of Proposition 4 against random log-concave functions (log f = minimum of random affine functions, cut off
     to a random interval), and int alpha = u^delta.
- 3. The sets A of 5.1: smallest value of nu(A)/nu(D)^delta over truncated exponentials, by local optimization in
-    (slope, right end point) from many starting points, exact integrals in extended precision.
+ 3. The sets A of 5.1: smallest margin in nu(A) >= nu(D)^delta over truncated exponentials on (0,z) (by 5.2 it is enough to take
+    y = 0), grid search plus local optimization in (slope, right end point); coordinates measured from u.
  4. The operation sharp on an interval: for random sets B (unions of intervals) the set D_* is computed on a grid by
     maximizing (6.1) over truncated exponentials; then mu(A) >= mu(A^sharp)^delta is tested for random log-concave mu, and
     A_delta is compared with A^sharp.
- 5. Prolongation: for the sets A of 5.1, the largest R such that the points of D near u stay in the sharp-core of
-    A + [1, 1+R) (this property fails for sharp and holds for A_delta).
+ 5. Prolongation: for A of 5.1 and x in D = (0,u) the supremum of the left side of (6.1), when (0,1) is prolonged to (-R,1) and
+    (-R,0] is added to A.  A value > 1 means that x is not in the sharp-core any more (property (E0) fails for sharp).
 """
 import math
 import sys

@@ -235,3 +235,15 @@ $\Lambda_n\le C_0n\tau^{-3}\bigl[\operatorname{diam}(K)e^{nG(\delta)}/(\tau\delt
 \emph{Proof in brief.} For the base point $x_0$ choose a supporting line of $\Gamma$ at $x_0$ as real axis. Two reference points of $\Gamma$ on the two sides of $x_0$, at abscissas $-a$ and $b$ along this line, get the weights $b/(a+b)$ and $a/(a+b)$ of \cite{AN}. Convexity makes the first-order term of the logarithmic comparison $\le0$ for every point of $\Gamma$; since the turning is small, the second-order term is $\le0$ too, and the comparison inequality of \cite{AN} holds outside the interval $(-e^{-1/5}a,e^{-1/5}b)$. The switching strategy of \cite{AN}, written as a random choice of the reference point with these weights, then gives the lemma, and the argument of \cite{AN} gives the bound for $\Lambda_n$.
 \emph{Credit.} The scheme is that of \cite{AN}; new as far as we can tell: the inequality for convex position and the sets with corners.
 \emph{Still open:} larger turning, in particular closed curves with corners (the boundary of a square), cusps, general uniformly perfect $K$. For bent segments $[e^{i\beta},0]\cup[0,1]$ with $\pi/2<\beta<3\pi/4$ the two-reference inequality fails for far points.
+
+---
+
+## Errata after the audit (added by the recorder, 05:30 PT, 22 December 2026; the text above is unchanged)
+
+Audit `audit_hostile_A2.md`: Theorems A, B and the Corollary VALID; no mathematical correction.
+- **F1 (Section 8, credit).** The formulation of the switching argument with a random reference that has a two-point law is also in C. Pouchol, arXiv:2607.01836, Section 3.1. The averaging itself is from [AN].
+- **F2 (Section 7).** "No polynomial bound was known before for a set whose outer boundary has a corner": add "for Leja sequences". Weaker bounds were known: subexponential growth (Taylor–Totik, Totik), and Λ_n ≤ exp(C√n log n) by this project.
+- **F3 (remark at the end of Section 4).** Read "where the proof uses the convexity" for "why the convexity is needed". It is not known whether the Key Lemma fails on flat non-convex arcs.
+- **F4 (Section 10).** "Cantor subsets of it" → "uniformly perfect Cantor subsets of it, for example 𝒞 ∪ e^{iβ}𝒞". What fails for π/2 < β < 3π/4 is the inequality for two references; nothing is known there about the Key Lemma or about polynomial growth of Λ_n.
+- **F5 (Section 6).** `check_strategy.py` uses up to 6 corners, not 7.
+- **Stronger form.** The blind reconstruction (`blind_reconstruction_A2.md`) proves Theorems A and B and the Corollary for turning at most **π/4** in place of arctan(1/6), with I_τ ≤ 4τ^{−2}(D/Δ)^{7.52+15 log(1/τ)}. Its weights are |Q|/(|P|+|Q|) and |P|/(|P|+|Q|) (distances to x_0, not abscissas). The sheet has this form and this proof; Section 10 above was not used. Evidence for the two forms: `AUDIT.md`.

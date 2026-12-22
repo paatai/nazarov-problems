@@ -20,6 +20,8 @@ I found no gap in the proofs. Two fixes of wording are required for the sheet (S
 
 ## 2. The proof, checked line by line
 
+*Definition.* The source (arXiv:1602.05895, Section 1.1) takes the supremum over bodies S with λS ∋ x. For S = a+rK this is ‖x−a‖_K ≤ λr, as in the file.
+
 **Proposition 3(a).** F_ε = F∗φ_ε satisfies A_rF_ε = (A_rF)∗φ_ε ≤ F_ε everywhere. With the covariance of K normalized, Taylor's formula gives ΔF_ε ≤ 0. For radial φ_ε the functions F_ε increase to the superharmonic representative F̃ as ε ↓ 0. A_rF ≤ F̃ at every point follows from L¹_loc convergence, and liminf_{r→0}A_rF ≥ F̃ from lower semicontinuity. Correct for every K; no Harnack inequality is used or needed.
 
 **Lemma 4.** (1) K_t = K_s+(t−s)(v+λK) and 0 ∈ v+λK, so the bodies increase. (2) ∂K_t moves with normal speed ⟨v,ν⟩+λh_K(ν) = τ ≥ 0, so (4.2) holds. (3) ∫_{K_0}(F−a) ≤ 0 is A_{1−λ}F(0) ≤ F̂(0). (4) For L = tv+ϱK, d ∈ C³ near ∂L inside L (standard: the distance function is as smooth as the boundary for C^k, k ≥ 2), ξ = y−d∇d, ν = −∇d and h_L(ν) = ⟨ξ,ν⟩; I recomputed the formula for T. T ∈ C² with norm ≤ Cλ, T ≥ 0. (5) Ψ = dTχ(d) vanishes on ∂L with inward derivative T, so Green's formula gives ΔΨ = τ dS|_{∂L}+1_LΔΨ: the density is exactly τ. (6) Sign: ∫(F−a)d(ΔΨ_t) = ∫Ψ_tΔF = −∫Ψ_tdμ ≤ 0. (7) The passage from F_ε to F uses only F_ε(0) ↑ F̂(0) < ∞ and L¹_loc convergence. Correct.
@@ -37,7 +39,7 @@ I found no gap in the proofs. Two fixes of wording are required for the sheet (S
 (i) *From fixed points to all p > p_0(K).* Survives, see Section 2. If p_0(K) = ∞, the statements for p > p_0(K) are empty; see W1.
 (ii) *Proposition 3(a) without a Harnack inequality.* Survives: only superharmonicity is used.
 (iii) *C³, contact points of (1−λ)K and v+K.* At a contact point τ = 0. The proof never divides by τ; it needs only T ≥ 0 and T ∈ C². So thin lens-shaped gaps do no harm. (C^{2,1} is enough: then T ∈ C^{1,1}.) Test 2 below puts charges there.
-(iv) *The logarithm for polytopes.* It is real for the local argument, see Section 4, A1. So it cannot be removed by a better choice of Ψ. Whether Theorem 2 needs it is open; the file says so.
+(iv) *The logarithm for polytopes.* It is real for the local argument, see Section 4, A1, and Test 1. So it cannot be removed by a better choice of Ψ alone. Whether Theorem 2 needs it is open; the file says so.
 (v) *Lower bound.* Checked again.
 (vi) *Constants.* c = c(n,p); C depends on K, p through p_1 and θ = p_1/p. With p_1 = (p+p_0)/2 the proof gives, for ∂K ∈ C³, ε*_K(p,λ) ≤ C_K min(λ²/(p−p_0(K)), λ) for p_0(K) < p ≤ p_0(K)+1 and λ ≤ λ_0(K); this agrees with the order between λ² and λ at p = p_0(K).
 (vii) *Numerics* (`code_audit_A4/`; floating point, evidence only).
@@ -50,7 +52,7 @@ I found no gap in the proofs. Two fixes of wording are required for the sheet (S
 
 ## 4. Additions of the auditor (not checked by a second reader)
 
-**A1. The logarithm is sharp for the information used in Section 6 of the file.** That section uses only: F is superharmonic near v+K, F > 0, and A_{1−λ}F(0) ≤ F(0). *Let K be a polytope, n ≥ 2, 0 < θ < 1. For small λ and every v with ‖v‖_K = λ there is a function F > 0, harmonic near v+K, with A_{1−λ}F(0) = F(0) = 1 and A_1(F^θ)(v) ≥ 1+cλ² log(1/λ).*
+**A1. The logarithm is sharp for the sweeping argument of Section 6 of the file.** The argument with Ψ uses only that F is superharmonic near v+K and that A_{1−λ}F(0) ≤ F(0). (Global superharmonicity enters only in (6.2), for the part at distance ≤ Λλ from the edges; in the following example ½ ≤ F ≤ 3/2 near v+K, so that part is harmless.) *Let K be a polytope, n ≥ 2, 0 < θ < 1. For small λ and every v with ‖v‖_K = λ there is a function F, harmonic near v+K, with ½ ≤ F ≤ 3/2 on v+K, A_{1−λ}F(0) = F(0) = 1 and A_1(F^θ)(v) ≥ 1+cλ² log(1/λ).*
 Proof. Let H_1 be a facet of K that contains v/λ, G a face of dimension n−2 of v+K contained in v+H_1, and H_2 the other facet at G. The layer (v+K)∖(1−λ)K has thickness τ_1 = 2λh_K(ν_1) at the first facet and τ_2 ∈ [0,Cλ] at the second. Let ζ be a complex coordinate in the plane orthogonal to G, equal to 0 on G; the image of v+K lies in a wedge with sides in the directions φ_1, φ_2, |φ_1−φ_2| ∈ (0,π). Let ζ_λ be the point with |ζ_λ| = λ on the bisector of the complementary wedge, and D = Re[e^{iγ}/(ζ−ζ_λ)], which is harmonic near v+K. Then
 ∫_{layer}D = (τ_1cos(γ−φ_1)+τ_2cos(γ−φ_2))|G|log(1/λ)+O(λ), ∫_{v+K}D² ≤ C log(1/λ), D(0) = O(1), A_{1−λ}D(0) = O(1).
 The maximum over γ of the bracket is |τ_1e^{iφ_1}+τ_2e^{iφ_2}| ≥ τ_1|sin(φ_1−φ_2)| ≥ cλ; take this γ. K is not a ball, so there is a harmonic polynomial q with q(0) = 0 and mean 1 over K, which we may take homogeneous (the converse of the mean value theorem, Kuran). So with a suitable b = O(1) the function D̃ = D−D(0)+bq satisfies D̃(0) = 0 and A_{1−λ}D̃(0) = 0, and D̃ = D+O(1) on v+K. Let F = 1+ηD̃, η = c'λ, c' small; then |ηD̃| ≤ ½ and

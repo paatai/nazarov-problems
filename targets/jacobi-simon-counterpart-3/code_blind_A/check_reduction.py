@@ -39,31 +39,35 @@ def inv(p):
     return r
 
 
+def local_seq(alpha, What):
+    """ell_n by the exact recursion B_{n+1} = (z B_n - alpha_n)/(1 - alpha_n z B_n), B_0 = 1 (Taylor series mod z^{L+1})"""
+    L = len(What) - 1; B = np.zeros(L + 1); B[0] = 1; out = []
+    for x in alpha:
+        zB = np.roll(B, 1); zB[0] = 0
+        den = -x * zB; den[0] = 1
+        out.append(-What[0] * np.log(1 - x * x) + 2 * (series_log(den)[1:] * What[1:]).sum())
+        num = zB.copy(); num[0] = -x
+        B = mul(num, inv(den))
+    return np.array(out)
+
+
 def local(alpha, What, periodic=False):
-    """ell_n for all n (vectorized): B_{n+1} = (z B_n - alpha_n)/(1 - alpha_n z B_n), B_0 = 1"""
-    L = len(What) - 1; N = len(alpha)
-    a = np.asarray(alpha, float)
-    def back(k):                              # alpha_{n-k}
-        if periodic:
-            return np.roll(a, k)
-        r = np.zeros(N); r[k:] = a[:N - k] if k else a; return r
+    """g(alpha_n, .., alpha_{n-L}) for all n (vectorized): the recursion started from B = 0 at the index n - L"""
+    L = len(What) - 1; a = np.asarray(alpha, float); N = len(a)
+    def back(k):                              # alpha_{n-k} (zero for n < k if not periodic)
+        r = np.roll(a, k)
+        if not periodic:
+            r[:k] = 0
+        return r
     B = np.zeros((N, L + 1))
-    if not periodic:
-        B[0, 0] = 1
-    for k in range(L + 1, 0, -1):             # B_{n-k+1} from B_{n-k}
-        x = back(k)
-        zB = np.zeros_like(B); zB[:, 1:] = B[:, :-1]
-        num = zB.copy(); num[:, 0] -= x
-        den = -x[:, None] * zB; den[:, 0] += 1
-        Bn = mul(num, inv(den))
-        if not periodic:                      # n - k + 1 <= 0: initial condition B_0 = 1
-            Bn[:k - 1] = 0; Bn[k - 1, :] = 0; Bn[k - 1, 0] = 1
-            Bn[:k - 1, 0] = 1
-        B = Bn
+    for k in range(L, 0, -1):
+        x = back(k); zB = np.zeros_like(B); zB[:, 1:] = B[:, :-1]
+        num = zB.copy(); num[:, 0] = -x
+        den = -x[:, None] * zB; den[:, 0] = 1
+        B = mul(num, inv(den))
     zB = np.zeros_like(B); zB[:, 1:] = B[:, :-1]
-    p = -a[:, None] * zB; p[:, 0] += 1
-    lg = series_log(p)
-    return -What[0] * np.log(1 - a * a) + 2 * (lg[:, 1:] * What[1:]).sum(axis=1)
+    p = -a[:, None] * zB; p[:, 0] = 1
+    return -What[0] * np.log(1 - a * a) + 2 * (series_log(p)[:, 1:] * What[1:]).sum(axis=1)
 
 
 def mono(v, th):
@@ -109,13 +113,14 @@ if __name__ == '__main__':
     r2 = np.sqrt(2)
     f, What = Wcoef([(r2, 6)])
     a = rng.uniform(-.6, .6, 40)
-    ell = local(a, What)
+    ell = local_seq(a, What); L = len(What) - 1
     t = 2 * np.pi * np.arange(4096) / 4096; z = np.exp(1j * t)
     ph, ps = np.ones_like(z), np.ones_like(z); I = [0.0]
     for x in a:
         ph, ps = (z * ph - x * ps) / np.sqrt(1 - x * x), (ps - x * z * ph) / np.sqrt(1 - x * x)
         I.append(np.mean(f(t) * np.log(np.abs(ph) ** 2)))
     print('(1) max |partial sums of ell_n - int W log|phi_N|^2| =', np.abs(np.cumsum(ell) - np.array(I[1:])).max())
+    print('    max |ell_n - g(alpha_n..alpha_{n-L})| for n >= L:', np.abs(ell - local(a, What))[L:].max(), '; for n < L:', np.abs(ell - local(a, What))[:L].max())
     for P in (6, 8):
         v = rng.uniform(-.15, .15, P)
         print('(2) P', P, 'sum of g over a period', local(v, What, True).sum(), ' (P/pi) int W gamma', P / np.pi * H(v, f)[0])
@@ -138,3 +143,10 @@ if __name__ == '__main__':
         b, c = tt ** .75, tt
         v = b + 2 * c * np.cos(np.pi * n6 / 3); vp = v - 4 * b * c * c * np.cos(2 * np.pi * n6 / 3)
         print('    t=%.4f  H(v)/(b^2c^4) = %.5f   H(v\'\')/(b^2c^4) = %.5f   H(v\'\')/(b^8+c^6) = %.5f' % (tt, H(v, f2)[0] / (b * b * c ** 4), H(vp, f2)[0] / (b * b * c ** 4), H(vp, f2)[0] / (b ** 8 + c ** 6)))
+    print('(5) Theorem 1 with s = 1/7, c0 = 1/4: partial sums I_N = int W log(1/w_N) (up to the first L terms)')
+    N = 8 * 2 ** 17; n = np.arange(N); r = (n + 1.0) ** (-1 / 7); al = r / 2 * np.cos(np.pi * n / 4)
+    S = np.cumsum(local(al, What)); Sp = np.cumsum(local(al - r ** 3 / 64 * np.cos(3 * np.pi * n / 4), What))
+    pred = np.cumsum(r ** 6) / 4 ** 6 * 402.12 / np.pi
+    for k in (3, 6, 9, 12, 15, 17):
+        q = 8 * 2 ** k - 1
+        print('    N=%8d  I_N(alpha) = %.4f   I_N(alpha\') = %.4f   difference %.4f   (P/pi) sum of 402.12 (c0 r)^6 per block: %.4f' % (q + 1, S[q], Sp[q], S[q] - Sp[q], pred[q]))

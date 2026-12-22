@@ -1,0 +1,23 @@
+(1) expansion (2.1): maximal error at 200 random points of [-25,25]
+    u = t exp(-(t-.3)^2)  sup|u|=6.3e-01  error=1.9e-13
+    u = psi               sup|u|=6.4e-01  error=2.0e-13
+    u = u_T, T=4          sup|u|=3.3e-03  error=4.2e-07
+    u = u_T, T=9          sup|u|=2.3e-04  error=2.0e-10
+(2) tails: sum |c_{jm}(u_T)| (1+|j|)^2 (1+|m|)^2 for growing T (|j|<=130)
+    T=3: 1.4e+02  T=6: 4.0e+01  T=12: 6.2e+00  T=24: 4.6e-01  T=48: 1.1e-02
+(3) kernel: bounds (2.3), (2.4)
+    eps=0.20 L=32 M=3: sup V=58.2 <= 348.2; quotients to the bounds for d=0..3: 1.7e-01/1.1e-03 1.2e-02/7.9e-05 2.3e-03/1.2e-05 3.7e-04/1.8e-06
+    eps=0.05 L=126 M=6: sup V=319.8 <= 1939.2; quotients to the bounds for d=0..3: 1.6e-01/7.5e-06 8.4e-03/3.5e-07 1.1e-03/3.8e-08 1.3e-04/4.2e-09
+    eps=0.01 L=629 M=10: sup V=2050.9 <= 12497.7; quotients to the bounds for d=0..3: 1.6e-01/9.4e-09 6.5e-03/4.9e-10 6.8e-04/3.1e-11 6.1e-05/2.3e-10
+(4) measure of {|t|<=2T, dist(lam t, 2 pi Z)<=2 eps} against 8 T eps
+    T=3 eps=0.04 lam=1.0: 0.1600 <= 0.9600
+    T=3 eps=0.04 lam=7.3: 0.2849 <= 0.9600
+    T=10 eps=0.01 lam=1.0: 0.2800 <= 0.8000
+    T=10 eps=0.01 lam=1234.5: 0.2546 <= 0.8000
+(5) two generations of the construction on |t|<T=10 (the tail pieces vanish there); frequencies chosen at random in a long range
+    root: eps=0.05 M=6 degree=750; share of S=0.0330; sup|F_1|=182.3, sup off S=3.69e-09
+    children with |H_n|>1e-15: 2867, largest |H_n|=4.7e-09, sum=1.8e-06
+    after    1 children: share of S=0.0330; sup|F|=182.3, sup off S=3.01e-09, L1 mean=0.0733
+    after  100 children: share of S=0.0343; sup|F|=182.3, sup off S=1.61e-07, L1 mean=0.0733
+    after  500 children: share of S=0.0391; sup|F|=182.3, sup off S=7.23e-08, L1 mean=0.0733
+    after 2867 children: share of S=0.0668; sup|F|=182.3, sup off S=2.56e-14, L1 mean=0.0733

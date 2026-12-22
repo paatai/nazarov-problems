@@ -140,3 +140,136 @@ By Theorem~\ref{thm:sharpop} the properties \pM, \pP, \pS\ and the inequality \e
 
 \subsection{Idea of the proof of Theorem~\ref{thm:pairs}}\label{ss:idea}
 Let $n=1$ and $D=(0,u)$. We first look for a function $\alpha$ with values in $[0,1]$ in place of the set $A$, with $\alpha=1$ on $D$. A mean value of intervals $(0,Y)$, where $Y$ is a random variable with values in $(u,1)$, gives such a function, $\alpha(r)=\Pb(Y>r)$. For this function the desired inequality for a density $f$ with $F(x)=\int_0^xf$ is $\E F(Y)\ge F(u)^\delta F(1)^{1-\delta}$. Two facts lead to the right law of $Y$. First, the weighted geometric mean of two numbers is related to their harmonic means: if $T$ has the beta distribution with parameters $\delta$ and $1-\delta$, then $\E[(Ta+(1-T)b)^{-1}]=a^{-\delta}b^{-(1-\delta)}$. Second, for a log-concave function $f$ the function $x/F(x)$ is convex. We then replace $\alpha$ by the indicator function of a set, by dividing $(u,1)$ into short intervals that accumulate at $u$. The general case follows by projection to a line and by localization.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Log-concave measures}\label{ss:logconcave}
+A Borel probability measure $\nu$ on $\R^n$ is \emph{log-concave} if $\nu(\lambda X+(1-\lambda)Y)\ge\nu(X)^\lambda\nu(Y)^{1-\lambda}$ for all nonempty compact sets $X,Y\subset\R^n$ and all $\lambda\in(0,1)$. By a theorem of Borell \cite{Bor75}, $\nu$ is log-concave if and only if it is a point mass or it is carried by an affine subspace $E$ of positive dimension and has there a density $e^{-V}$ with a convex function $V:E\to(-\infty,\infty]$. Images of log-concave measures under affine maps are log-concave, and so are their normalized restrictions to convex sets of positive measure. A probability measure $\nu$ on $\R^n$, $n\ge2$, is \emph{$\frac1n$-concave} if $\nu(\lambda X+(1-\lambda)Y)^{1/n}\ge\lambda\nu(X)^{1/n}+(1-\lambda)\nu(Y)^{1/n}$ for all compact sets $X,Y$ with $\nu(X)\nu(Y)>0$ and all $\lambda\in(0,1)$. By the Brunn--Minkowski inequality this holds for the normalized volume on a compact convex set with interior points.
+
+In \eqref{eq:lc} the measure $\nu$ may be carried by a convex set $K'\subset K$ that is smaller than $K$ or has smaller dimension. This case follows from the inequality for $K'$, since $A_\delta\cap K'$ is contained in the core of $A\cap K'$ in $K'$.
+
+\subsection{Localization}\label{ss:loc}
+We use the following theorem for $s=0$ and for $s=\frac1n$, $n\ge2$. It holds for all $s\in[-\infty,\frac12]$; see also \cite[Section~4]{Fra}.
+
+\begin{theorem}[Fradelizi and Gu\'edon {\cite[Theorem~2]{FG}}]\label{thm:FG}
+Let $K_0\subset\R^n$ be compact and convex, and let $s=0$, or $n\ge2$ and $s=\frac1n$. Let $f:K_0\to\R$ be upper semicontinuous, and suppose that the set $\cP_f$ of all $s$-concave \textup{(}log-concave if $s=0$\textup{)} probability measures $\lambda$ on $K_0$ with $\int f\dd\lambda\ge0$ is not empty. Let $\Phi$ be a convex upper semicontinuous function on the set of all Borel probability measures on $K_0$, with the weak topology. Then the supremum of $\Phi$ over $\cP_f$ is attained at a point mass at a point $x$ with $f(x)\ge0$, or at a measure $\lambda$ with $\int f\dd\lambda=0$ that is carried by a segment $[a,b]\subset K_0$, $a\ne b$, and has there a density $\psi$ such that $\log\psi$ is affine if $s=0$, and $\psi^{1/(n-1)}$ is affine if $s=\frac1n$.
+\end{theorem}
+
+We call a probability measure with such a density $\psi$ \emph{$s$-affine} on $[a,b]$, and \emph{log-affine} if $s=0$.
+
+\begin{corollary}\label{cor:loc}
+Let $K_0$ and $s$ be as in Theorem~\ref{thm:FG}, and let $\mu$ be an $s$-concave probability measure on $K_0$. Let $D\subset G\subset K_0$, where $D$ is compact with $w=\mu(D)>0$ and $G$ is relatively open in $K_0$ with $\mu(G)<1$. Then there is an $s$-affine probability measure $\lambda$ on a segment in $K_0$ such that $\lambda(D)=w$ and $\lambda(G)\le\mu(G)$.
+\end{corollary}
+
+\begin{proof}
+The function $f=\one_D-w$ is upper semicontinuous, and $\mu\in\cP_f$. The function $\Phi(\lambda)=-\lambda(G)$ is affine and upper semicontinuous, because $G$ is relatively open. Let $\lambda$ be a maximum point as in Theorem~\ref{thm:FG}. Then $\lambda(G)\le\mu(G)<1$. If $\lambda$ were a point mass at $x$ with $f(x)\ge0$, then $x\in D\subset G$ and $\lambda(G)=1$. So $\lambda$ is $s$-affine and $\lambda(D)=w$.
+\end{proof}
+
+\section{An extremal distribution}\label{sec:extremal}
+
+In this section $\delta$ and $u$ are fixed numbers in $(0,1)$.
+
+\begin{lemma}\label{lem:beta}
+Let $T$ have the beta distribution with parameters $\delta$ and $1-\delta$, that is, the density $\frac{\sin\pi\delta}\pi\,t^{\delta-1}(1-t)^{-\delta}$ on $(0,1)$. Then $\E\bigl[(Ta+(1-T)b)^{-1}\bigr]=a^{-\delta}b^{-(1-\delta)}$ for all $a,b>0$.
+\end{lemma}
+
+\begin{proof}
+With $t=\frac v{1+v}$ and then $v=\frac baw$ we get
+\[
+\int_0^1\frac{t^{\delta-1}(1-t)^{-\delta}}{ta+(1-t)b}\dd t=\int_0^\infty\frac{v^{\delta-1}}{va+b}\dd v=a^{-\delta}b^{\delta-1}\int_0^\infty\frac{w^{\delta-1}}{1+w}\dd w=\frac\pi{\sin\pi\delta}\,a^{-\delta}b^{\delta-1}.\qedhere
+\]
+\end{proof}
+
+\begin{lemma}\label{lem:convex}
+Let $f:(0,1)\to[0,\infty)$ be log-concave with $0<\int_0^1f<\infty$, and let $F(x)=\int_0^xf(r)\dd r$ for $0<x\le1$. Then the function $h(x)=x/F(x)$ is convex on the interval $\{x\in(0,1]:F(x)>0\}$.
+\end{lemma}
+
+\begin{proof}
+Let $c<e$ be the end points of the interval $\{f>0\}$; then $F>0$ exactly on $(c,1]$. On $(c,e)$ the function $f$ is locally Lipschitz, and so is $h'=\frac1F-\frac{xf}{F^2}$. Let $x\in(c,e)$ be a point where $f$ is differentiable, and let $k=f'(x)/f(x)$. Then
+\begin{equation}\label{eq:hpp}
+h''(x)=\frac{f(x)}{F(x)^3}\bigl(2xf(x)-(2+kx)F(x)\bigr).
+\end{equation}
+Since $f$ is log-concave, $f(r)\le f_0(r)=f(x)e^{k(r-x)}$ for $0<r<1$. Hence $0<F(x)\le F_0$ with $F_0=\int_0^xf_0$. For fixed $x$, $f(x)$ and $k$ the bracket in \eqref{eq:hpp} is an affine function of the number $F(x)$, and it is positive for $F(x)=0$. For $F(x)=F_0$ it has the same sign as the second derivative at the point $x$ of the function $\rho\mapsto\rho\big/\int_0^\rho f_0$. This function is constant if $k=0$, and otherwise it is a positive multiple of $k\rho/(e^{k\rho}-1)$. It is convex, because $\frac y{e^y-1}=\frac y2\coth\frac y2-\frac y2$ and $(y\coth y)''=2(y\coth y-1)/\sinh^2y\ge0$. So the bracket is nonnegative for $F(x)=F_0$, and hence for all values in $(0,F_0]$. Thus $h''\ge0$ almost everywhere on $(c,e)$, and $h$ is convex there. If $e<1$, then $F$ is constant on $[e,1]$, and $h$ is affine there with the slope $1/F(e)$, while $\lim_{x\uparrow e}h'(x)\le1/F(e)$. Since $h$ is continuous on $(c,1]$, it is convex.
+\end{proof}
+
+\begin{proposition}\label{prop:Y}
+Let $Y$ be a random variable with the density
+\[
+q(y)=\frac{\sin\pi\delta}\pi\cdot\frac{u^\delta}{y\,(y-u)^\delta\,(1-y)^{1-\delta}},\qquad u<y<1.
+\]
+Then $q$ is a probability density, $\E Y=u^\delta$, and $\E F(Y)\ge F(u)^\delta F(1)^{1-\delta}$ for every function $F$ as in Lemma~\textup{\ref{lem:convex}}.
+\end{proposition}
+
+\begin{proof}
+Let $T$ be as in Lemma~\ref{lem:beta} and $X=Tu+1-T$. Then $X$ has the density $\frac{\sin\pi\delta}\pi(y-u)^{-\delta}(1-y)^{\delta-1}$ on $(u,1)$. Therefore $\int gq=u^\delta\,\E[g(X)/X]$ for every bounded Borel function $g$. For $g=1$ this is $1$, by Lemma~\ref{lem:beta} with $a=u$ and $b=1$, and for $g(y)=y$ it is $u^\delta$. Let $F$ and $h$ be as in Lemma~\ref{lem:convex}. We may assume that $F(u)>0$. Then $h$ is convex on $[u,1]$, so $h(X)\le Th(u)+(1-T)h(1)$, and Lemma~\ref{lem:beta} gives
+\[
+\E F(Y)=u^\delta\,\E\Bigl[\frac1{h(X)}\Bigr]\ge u^\delta\,\E\Bigl[\frac1{Th(u)+(1-T)h(1)}\Bigr]=u^\delta h(u)^{-\delta}h(1)^{-(1-\delta)}=F(u)^\delta F(1)^{1-\delta}.\qedhere
+\]
+\end{proof}
+
+Let $\beta(r)=\Pb(Y\le r)$ and $\alpha=1-\beta$ on $(0,1)$. By Fubini's theorem Proposition~\ref{prop:Y} says that
+\begin{equation}\label{eq:alpha}
+\int_0^1\alpha\dd r=u^\delta,\qquad\int_0^1\alpha f\dd r\ \ge\ \Bigl(\int_0^uf\dd r\Bigr)^\delta\Bigl(\int_0^1f\dd r\Bigr)^{1-\delta}
+\end{equation}
+for every integrable log-concave function $f:(0,1)\to[0,\infty)$. So $\alpha$, which is equal to $1$ on $(0,u]$, satisfies the inequalities of Theorem~\ref{thm:pairs}(a) with $D=(0,u)$, in the place of the indicator function of $A$, and with $\eps=0$.
+
+\section{Proof of Theorem~\ref{thm:pairs}}\label{sec:pairs}
+
+\subsection{The sets in dimension one}\label{ss:sets}
+Let $u,\delta\in(0,1)$ and $0<\delta'<\delta$. From now on $\alpha$ and $\beta=1-\alpha$ are the functions of Section~\ref{sec:extremal} for $\delta'$ instead of $\delta$. So $\beta=0$ on $(0,u]$, $\beta$ is continuous and nondecreasing, and $0<\beta<1$ on $(u,1)$. Let $M\ge4$ be an integer, and for $j\ge0$ let
+\[
+r_j=u+(1-u)\bigl(1-\tfrac1M\bigr)^j,\qquad I_j=(r_{j+1},r_j],\qquad\ell_j=r_j-r_{j+1}=\frac{r_j-u}M,\qquad\beta_j=\beta(r_{j+1}).
+\]
+The intervals $I_j$ fill $(u,1]$, and $\beta_j\in(0,1)$ is a lower bound for $\beta$ on $I_j$. Let
+\[
+D=(0,u),\qquad B=\{u\}\cup\bigcup_{j\ge0}\,[r_j-\beta_j\ell_j,\,r_j],\qquad A=(0,1)\setminus B .
+\]
+So in each interval $I_j$ the set $B$ takes the proportion $\beta_j$, and it lies at the right end. The intervals in the definition of $B$ accumulate only at $u$. Hence $B$ is closed and $A$ is open, and $D\subset A$. Let $\beta_*$ be the function that is equal to $\beta_j$ on $I_j$ and to $0$ on $(0,u]$. Then $\beta_*\le\beta$, and $\beta_*\to\beta$ pointwise on $(0,1)$ as $M\to\infty$. Therefore $|A|=1-\int_0^1\beta_*\to1-\int_0^1\beta=u^{\delta'}$. Since $u^{\delta'}\to u^\delta$ as $\delta'\to\delta$, we obtain $|A|\le u^\delta+\eps$ if we choose first $\delta'$ close to $\delta$ and then $M$ large. Moreover,
+\begin{equation}\label{eq:rightend}
+|B\cap(r_{j+1},x)|\le\beta_j\,(x-r_{j+1})\qquad(x\in I_j,\ j\ge0).
+\end{equation}
+
+\begin{lemma}\label{lem:logaffine}
+Let $u$, $\delta$ and $\delta'$ be fixed. If $M$ is large enough, then $\nu(A)\ge\nu(D)^\delta$ for every log-affine probability measure $\nu$ on a segment in $[0,1]$.
+\end{lemma}
+
+\begin{proof}
+Let $\nu$ have a density proportional to $e^{sx}$ on $(y,z)\subset(0,1)$. If $z\le u$, then $\nu(A)=1$, and if $y\ge u$, then $\nu(D)=0$. Let $y<u<z$.
+
+\emph{Reduction to $y=0$.} Let $g=\int_u^ze^{sx}\dd x$ and $p=\int_y^ue^{sx}\dd x$. The claim is
+\[
+\int_{B\cap(u,z)}e^{sx}\dd x\ \le\ \Theta(g,p),\qquad\Theta(g,p)=g+p-p^\delta(g+p)^{1-\delta}.
+\]
+With $R=\frac p{g+p}$ we have $\partial_p\Theta=1-\delta R^{\delta-1}-(1-\delta)R^\delta\le1-R^{\delta(\delta-1)+(1-\delta)\delta}=0$, by the inequality between the arithmetic and the geometric mean. If we replace $y$ by $0$, then $p$ increases, and the left side and $g$ do not change. So the claim for $y=0$ implies the claim for $y$.
+
+Now let $y=0$, $v=\nu(D)\in(0,1)$ and $L=s(z-u)$. By \eqref{eq:alpha}, for $\delta'$ instead of $\delta$ and for $f(x)=e^{sx}\one_{(0,z)}(x)$,
+\begin{equation}\label{eq:dens}
+\int\alpha\dd\nu\ge v^{\delta'},\qquad\int\beta\dd\nu\le1-v^{\delta'}.
+\end{equation}
+
+\emph{Case 1: $s\le0$.} The function $e^{sx}$ is nonincreasing. So \eqref{eq:rightend} implies $\nu(B\cap I_j)\le\beta_j\,\nu(I_j)$ for all $j$. (Write $e^{sx}\one_{(0,z)}(x)$ on $I_j$ as an integral of indicator functions of intervals with the left end point $r_{j+1}$.) Hence $\nu(B)\le\int\beta_*\dd\nu\le\int\beta\dd\nu\le1-v^{\delta'}\le1-v^\delta$.
+
+\emph{Case 2: $0<L\le\sqrt M$.} Let $I_j$ meet $(0,z)$. Then $r_{j+1}<z$, hence $r_j-u=(r_{j+1}-u)/(1-\frac1M)\le2(z-u)$ and $s\ell_j\le2L/M\le\epsilon$ with $\epsilon=2/\sqrt M$. So the density of $\nu$ varies on $I_j\cap(0,z)$ at most by the factor $e^\epsilon$. By \eqref{eq:rightend} with $x=\min(z,r_j)$ we get $\nu(B\cap I_j)\le e^\epsilon\beta_j\,\nu(I_j)$ and $\nu(A\cap I_j)\ge e^{-\epsilon}(1-\beta_j)\,\nu(I_j)$. Since $\beta_*\le\beta$, \eqref{eq:dens} gives
+\[
+\nu(B)\le e^\epsilon(1-v^{\delta'}),\qquad\nu(A)\ge e^{-\epsilon}v^{\delta'} .
+\]
+If $v\le v_M$ with $v_M=e^{-\epsilon/(\delta-\delta')}$, then the second bound gives $\nu(A)\ge v^\delta$. As $v\uparrow1$, the quotient $(1-v^\delta)/(1-v^{\delta'})$ tends to $\delta/\delta'>1$. Since $v_M\to1$ and $\epsilon\to0$ as $M\to\infty$, this quotient is at least $e^\epsilon$ for all $v\in[v_M,1)$ if $M$ is large. Then the first bound gives $\nu(B)\le1-v^\delta$.
+
+\emph{Case 3: $L>\sqrt M$.} Since $(e^a-1)/(e^b-1)\le e^{a-b}$ for $0<a<b$, we have $v\le e^{-L}$. Let $z\in I_k$. The interval $I_{k+1}$ lies in $(0,z)$, and its part in $A$ has the length $(1-\beta_{k+1})\ell_{k+1}$, up to a point. Here $1-\beta_{k+1}=\alpha(r_{k+2})\ge\alpha(r_1)$. Moreover $z-u\le r_k-u\le2(z-u)$, so
+\[
+\ell_{k+1}=\bigl(1-\tfrac1M\bigr)\frac{r_k-u}M\ge\frac{z-u}{2M},\qquad z-r_{k+2}\le\ell_k+\ell_{k+1}\le\frac{2(r_k-u)}M\le\frac{4(z-u)}M .
+\]
+As $\int_0^ze^{sx}\dd x\le e^{sz}/s$, we obtain
+\[
+\nu(A)\ \ge\ s\,e^{-sz}\cdot\alpha(r_1)\,\frac{z-u}{2M}\cdot e^{sr_{k+2}}\ \ge\ \alpha(r_1)\,\frac L{2M}\,e^{-4L/M}\ \ge\ \frac{\alpha(r_1)}{2\sqrt M}\,e^{-4L/M}.
+\]
+With $X=Tu+1-T$ as in the proof of Proposition~\ref{prop:Y}, for $\delta'$, we have $X>r_1$ if and only if $T<\frac1M$. Hence $\alpha(r_1)=u^{\delta'}\E[X^{-1}\one_{\{X>r_1\}}]\ge u^{\delta'}\Pb(T<\frac1M)\ge c\,M^{-\delta'}$, where $c>0$ depends only on $u$ and $\delta'$. So for large $M$ we have $\alpha(r_1)/(2\sqrt M)\ge e^{-\delta\sqrt M/2}\ge e^{-\delta L/2}$ and $e^{-4L/M}\ge e^{-\delta L/2}$, and therefore $\nu(A)\ge e^{-\delta L}\ge v^\delta$.
+\end{proof}
+
+\subsection{All log-concave measures in dimension one}\label{ss:alllc}
+Let $M$ be so large that Lemma~\ref{lem:logaffine} holds, and let $\nu$ be a log-concave probability measure on $(0,1)$. If $\nu$ is a point mass, then $\nu(A)\ge\nu(D)^\delta$ because $D\subset A$. Otherwise $\nu$ has a density. Let $0<u'<u$ and $w=\nu([0,u'])$. We show that $\nu(A)\ge w^\delta$; then $u'\uparrow u$ gives $\nu(A)\ge\nu(D)^\delta$. Let $w>0$ and $\nu(A)<1$. We apply Corollary~\ref{cor:loc} with $K_0=[0,1]$, $s=0$, $\mu=\nu$, the compact set $[0,u']$ and the set $G=A\cup\{0\}$, which is relatively open in $[0,1]$. There is a log-affine probability measure $\lambda$ on a segment in $[0,1]$ with $\lambda([0,u'])=w$ and $\lambda(G)\le\nu(G)$. By Lemma~\ref{lem:logaffine}, $\nu(A)=\nu(G)\ge\lambda(G)=\lambda(A)\ge\lambda(D)^\delta\ge w^\delta$. This proves part (a) for $n=1$.
+
+\subsection{Higher dimensions and part (b)}\label{ss:higher}
+Let $D_1\subset A_1\subset(0,1)$ be sets for $n=1$. For part (a) with $n\ge2$ we take $D=D_1\times(0,1)^{n-1}$ and $A=A_1\times(0,1)^{n-1}$. The image of a log-concave probability measure on $(0,1)^n$ under $x\mapsto x_1$ is a log-concave probability measure on $(0,1)$. So \eqref{eq:pair} follows from the case $n=1$.
+
+For part (b) let $P:\R^n\to\R$ be an affine function with $P(K)=(0,1)$, and let $D=K\cap P^{-1}(D_1)$ and $A=K\cap P^{-1}(A_1)$. Then $\nu(A)\ge\nu(D)^\delta$ for all log-concave probability measures $\nu$ on $K$, again by projection. Since $K$ is bounded, the image under $P$ of the normalized volume on $K$ has a density that is bounded by a number $c_K$. So $|A|\le c_K|A_1|\,|K|\le c_K(u^\delta+\eps)|K|$, and this is at most $\eta|K|$ if $u$ and $\eps$ are small. Clearly $|D|>0$. \qed

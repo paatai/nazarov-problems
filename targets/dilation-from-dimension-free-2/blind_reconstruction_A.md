@@ -3,7 +3,7 @@ Curated by Paata Ivanisvili
 # Blind reconstruction A (level 1): what the dimension-free dilation inequality gives in a fixed dimension
 
 Statements file: `targets/dilation-from-dimension-free-2/blind_statements_A.md`. A first version (md5 8e763472e08d0b1132e1edf64224da5b) was read at 04:56 PT, Tuesday 22 December 2026, the extended version (md5 2ab261a433b6a37b2eefe928a90882d0) at 05:10 PT. This report covers the extended version. No other file of the folder was opened and no hints were used: **level 1**.
-@@TIMES@@
+Started 04:56 PT; first version 05:24 PT; final version 05:30 PT.
 
 ## Verdict table
 
@@ -66,7 +66,7 @@ The main work is in dimension one, for K = (0,1) and D = (0,u).
 Let ν be a measure on (0,1) with a log-concave density f, and N(ℓ) = ν((0,ℓ)) for 0 ≤ ℓ ≤ 1.
 
 **Lemma 4.1.** N((1−δ)a+δb) ≥ N(a)^{1−δ}N(b)^δ for a, b ∈ (0,1].
-*Proof.* Let 0 < ℓ < ℓ' < 1, 0 < s < ℓ. The numbers ℓ and s+ℓ'−ℓ lie between s and ℓ' and have the same sum, so f(ℓ)f(s+ℓ'−ℓ) ≥ f(s)f(ℓ'). Integration over s ∈ (0,ℓ) gives f(ℓ)N(ℓ') ≥ f(ℓ')N(ℓ). So f/N is nonincreasing where N > 0, that is, log N is concave there. If N(a) = 0 or N(b) = 0, the claim is trivial. ∎
+*Proof.* Let 0 < ℓ < ℓ' < 1, 0 < s < ℓ. The numbers ℓ and s+ℓ'−ℓ lie between s and ℓ' and have the same sum, so f(ℓ)f(s+ℓ'−ℓ) ≥ f(s)f(ℓ'). Integration over s ∈ (0,ℓ) gives f(ℓ)N(ℓ') ≥ f(ℓ')N(ℓ). So f/N is nonincreasing where N > 0, that is, log N is concave there, and by continuity of N up to ℓ = 1. If N(a) = 0 or N(b) = 0, the claim is trivial. ∎
 
 **Lemma 4.2.** Let 0 < y < v < x ≤ 1 and τ = y(x−v)/(v(x−y)) ∈ (0,1). If N(v) > 0, then
  τN(x)+(1−τ)N(y) ≥ N(x)N(y)/N(v).
@@ -151,7 +151,7 @@ If ν(A) ≥ ν(D)^δ holds for the normalized volume of K, then |A| ≥ |D|^δ|
 ## 9. Tests (evidence only)
 
 `code_blind_A/check_item6.py` (items 1 and 6, dimension one): 40 random unions A of grid cells, δ ∈ {0.3, 0.5, 0.7}. A^♯ is computed on a grid of 49 points with log-affine measures on grid segments. A_δ ⊂ A^♯ held in all trials, and λ(A) ≥ λ(A^♯)^δ held for all log-affine λ on all grid segments (smallest difference −5·10^{−15}, rounding). In 24 trials the computed A^♯ was larger than A_δ. A first version of this script reported violations; they were caused by cancellation in cumulative sums for negative slopes and disappeared with stable formulas.
-`code_blind_A/check_item7.py` (Section 4): @@ITEM7@@
+`code_blind_A/check_item7.py` (Section 4): the inequality of Lemma 4.2 for random log-concave densities (smallest ratio of the two sides 1.00000003); Lemma 4.3 for nine pairs (δ,u) with m = 12, u' = u+0.05; and ν(A) ≥ ν((0,u))^δ for the set A of Section 4.3 with cells of length 0.002, for log-affine ν on segments with slopes up to 3000 in absolute value and for random log-concave ν. The smallest ratio ν(A)/ν((0,u))^δ over all ν with 10^{−9} < ν((0,u)) < 1−10^{−9} was 1.000000000 (rounded) in all nine cases; it is approached when ν((0,u)) → 1. The measured |A| agrees with (1−δ+δu'^{1/m})^m. (These sets have small m and are not close to optimal.)
 A linear program for the smallest ∫α under the conditions for all log-affine measures on the segments (−S,u) gave u^δ up to six digits for δ ∈ {0.2, 0.5, 0.8} and five values of u; this was the starting point of Section 4.
 
 ## 10. Literature and disclosures (searched after the proofs were written, 05:26 PT)
