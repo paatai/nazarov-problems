@@ -1,0 +1,17 @@
+identity of Lemma K for g_* at S=0.2, d=6..14: -3e-16 2e-12 -1e-15 3e-16 -1e-15 -7e-16 -1e-15 -1e-16 1e-16
+d= 7 n= 90: A=0.9387  min G=0.9389  min W=1.4051  min W^2/B_d q=1.0507  residual of Var g(St)=1/(1-S^2): 1.1e-03
+d= 7 n=180: A=0.9387  min G=0.9387  min W=1.4033  min W^2/B_d q=1.0452  residual of Var g(St)=1/(1-S^2): 2.8e-04
+d= 8 n= 90: A=0.9321  min G=0.9323  min W=1.4887  min W^2/B_d q=1.0409  residual of Var g(St)=1/(1-S^2): 1.5e-03
+d= 8 n=180: A=0.9321  min G=0.9321  min W=1.4865  min W^2/B_d q=1.0349  residual of Var g(St)=1/(1-S^2): 3.8e-04
+d= 9 n= 90: A=0.9274  min G=0.9276  min W=1.5615  min W^2/B_d q=1.0325  residual of Var g(St)=1/(1-S^2): 2.0e-03
+d= 9 n=180: A=0.9274  min G=0.9274  min W=1.5589  min W^2/B_d q=1.0260  residual of Var g(St)=1/(1-S^2): 5.0e-04
+d=11 n= 90: A=0.9212  min G=0.9215  min W=1.6849  min W^2/B_d q=1.0221  residual of Var g(St)=1/(1-S^2): 3.1e-03
+d=11 n=180: A=0.9212  min G=0.9213  min W=1.6814  min W^2/B_d q=1.0142  residual of Var g(St)=1/(1-S^2): 7.7e-04
+d=14 n= 90: A=0.9159  min G=0.9163  min W=1.8345  min W^2/B_d q=1.0170  residual of Var g(St)=1/(1-S^2): 5.0e-03
+d=14 n=180: A=0.9159  min G=0.9160  min W=1.8297  min W^2/B_d q=1.0073  residual of Var g(St)=1/(1-S^2): 1.3e-03
+d=20 n= 90: A=0.9106  min G=0.9112  min W=2.0649  min W^2/B_d q=1.0132  residual of Var g(St)=1/(1-S^2): 9.7e-03
+d=20 n=180: A=0.9106  min G=0.9108  min W=2.0571  min W^2/B_d q=1.0050  residual of Var g(St)=1/(1-S^2): 2.4e-03
+
+real	0m12.287s
+user	0m8.731s
+sys	0m0.733s

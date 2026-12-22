@@ -10,4 +10,6 @@ Curated by Paata Ivanisvili
 (3) ok
 (4) log cost^2 = 3.5041301963, 2 int f dr/r = 3.5041301963
 (5) n = 5, M = 4: R_k = [1.0, 1.0, 1.0, 1.0, 65.0], 1 + 4M^2 = 65
+(7) dual vector form of R_k, K = [1, 3, 4, 8]: largest relative error 8.2e-16
+(6) one atom, a = 2M = 3.4, K = [2, 3, 7, 10]: cost^2 = 3.7506611931, Laguerre form 3.7506611931
 all checks passed

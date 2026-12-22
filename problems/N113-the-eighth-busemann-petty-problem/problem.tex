@@ -17,6 +17,7 @@
 \newtheorem*{question*}{Question}
 \newtheorem*{thmone}{Theorem 1}
 \newtheorem*{thmtwo}{Theorem 2}
+\newtheorem*{thmthree}{Theorem 3}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Z}{\mathbb{Z}}
@@ -37,11 +38,11 @@
 Busemann--Petty problems in a small neighborhood of the Euclidean ball}, Adv. Math. \textbf{390} (2021), 107920, DOI
 10.1016/j.aim.2021.107920; arXiv:2101.08384; \S1, Problem~8, p.~1, and the discussion of smoothness on p.~3 of the
 arXiv version \cite{ANRY21}.\\
-\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}); for $n=3$ and $n=4$ the problem is solved in the section \emph{Our progress}.\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: Problem~8 has a positive answer in $\R^3$ and in $\R^4$. Every
-origin-symmetric convex body $K\subset\R^n$, $n\in\{3,4\}$, that satisfies (2) is an ellipsoid; no smoothness and no closeness to an ellipsoid is assumed. (The proof for $n=4$ is
-computer-assisted.) In every dimension $n\ge3$ every body of revolution satisfying (2) is an ellipsoid, and so is every body invariant under $O(p)\times O(q)$, $p+q=n$. Open: $n\ge5$, for
-bodies without such symmetries (see the section \emph{Our progress} below).
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}); for $n=3$, for $n=4$ and for all sufficiently large $n$ the problem is solved in the section \emph{Our progress}.\\
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: Problem~8 has a positive answer for $n=3$, for $n=4$ and in all sufficiently high
+dimensions. There is an absolute constant $n_0$, which is not computed, such that for $n\in\{3,4\}$ and for every $n\ge n_0$ every origin-symmetric convex body $K\subset\R^n$ that satisfies (2)
+is an ellipsoid; no smoothness and no closeness to an ellipsoid is assumed. (The proof for $n=4$ is computer-assisted.) In every dimension $n\ge3$ every body of revolution satisfying (2) is an
+ellipsoid, and so is every body invariant under $O(p)\times O(q)$, $p+q=n$. Open: $5\le n<n_0$, for bodies without such symmetries (see the section \emph{Our progress} below).
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -372,12 +373,65 @@ $R_1$ & $R_2$ & $A$ & $C$ & $k$ & $k_0$ & $d$ & $d_0$ & $m_0$ & $\beta$ & $\gamm
 \end{proof}
 \noindent A second proof for $n=4$ uses, instead of Step~4(ii), bounds for the moments $\E\rho^{4+q}$ with $q\le40$, which follow from the concavity of $f^{1/3}$; it has other tables and was verified by three other programs.
 
+\subsection*{All sufficiently high dimensions}
+\begin{thmthree}
+There is an absolute constant $n_0$ such that for every $n\ge n_0$ every origin-symmetric convex body $K\subset\R^n$ that satisfies (2) is an ellipsoid.
+\end{thmthree}
+\noindent No smoothness and no closeness to an ellipsoid is assumed. The number $n_0$ is not computed; it depends on the constants in the theorems of Klartag and of Carbery and Wright quoted
+below, and it is large. For Problem~5 the analogous theorem is on the sheet of problem N112.
+
+\smallskip\noindent\emph{Outline of the proof.} Let $\E$ be the mean over $S^{n-1}$, $\|f\|^2=\E f^2$, $r=\rho_K^{n-1}/\E\rho_K^{n-1}$ and $G=A_K/\E A_K$; so $G(u)$ is the mean of $r$ over
+$S^{n-1}\cap u^\perp$. Taking these means multiplies the spherical harmonics of even degree $k$ by a number $\lambda_k$ with
+$|\lambda_k|=\frac{1\cdot3\cdots(k-1)}{(n-1)(n+1)\cdots(n+k-3)}$. The letters $C,c>0$ denote absolute constants, and $\Delta$ is the Laplace operator on $S^{n-1}$.
+
+\emph{Step 1: the position.} Equation (2) is invariant under linear maps. Among the images of $K$ under volume preserving linear maps we take the one for which the mean of $|x|^{-1}$ over the
+body is largest. Then $r$ has no component of degree~$2$. After a dilation the covariance matrix of the uniform distribution on $K$ lies between $c\,\mathrm{Id}$ and $C\,\mathrm{Id}$, and
+$c\le G\le C$.
+
+\emph{Step 2: the intersection body of a body $K$ in this position} (equation (2) is not used here). After a dilation $L=IK$ has the radial function $G$, and $L$ is convex by Busemann's theorem
+\cite{Bus49}. Let $D=\log(h_L/\rho_L)\ge0$. For almost every $u\in S^{n-1}$ the gradient of $h_L$ at $u$ is a point of $L$, and the gradient of the norm with unit ball $L$ at $u$ is a point of
+$L^\circ$. So their scalar product is at most $1$, and this says $1-e^{-D}\le\langle\nabla\log G,\nabla\log h_L\rangle$. Integration by parts gives
+$\E D\le C\|\nabla G\|^2+C\,\E(D\,|\Delta G|)$, hence $\E D\le C\|\Delta G\|^2$. By Jensen's inequality $|L||L^\circ|\ge\kappa_n^2e^{-n\E D}$. Put
+\begin{equation}\tag{18}
+m=n\,\E D+n^2\,\E(\log G)^2;\qquad\text{then}\qquad m\le C\,n\,\|\Delta G\|^2 .
+\end{equation}
+Moreover $m\le C(\log n)^4/n$, so $m$ is small. For this one needs $\|\Delta G\|^2\le C(\log n)^2/n$ and a fourth moment. The component of degree $4$ of $r$ is estimated by repeated use of the
+Poincar\'e inequality on $K$ with Klartag's constant $C\log n$ \cite[Theorem~1.2 and (1.4)]{Kla23}. In the high degrees one uses that $\|\Delta G\|^2$ is a double integral of
+$r(w)r(w')F(\langle w,w'\rangle)$ in which all Taylor coefficients of $F$ except the constant one are nonnegative.
+
+\emph{Step 3: a solution is close to a ball in volume.} Let $K$ satisfy (2), and let $\E_q$ be the mean with respect to the probability measure with density $G^n/\E G^n$. As $S_K$ is a multiple
+of $G^{n+1}\sigma$, Minkowski's first inequality for mixed volumes says that
+\begin{equation}\tag{19}
+\frac{\E_q(h_QG)}{\E_q(h_KG)}\ge\Big(\frac{|Q|}{|K|}\Big)^{1/n}\qquad\text{for every convex body }Q .
+\end{equation}
+Let $M$ be the multiple of $L^\circ$ with $\E_q(h_M/h_K)^n=1$. The inequality (19) for $Q=M$, the Blaschke--Santal\'o inequality for $K$ and Step~2 give $e^{-m}|K|\le|M|\le|K|$. Now (19) is
+applied to the bodies $Q=\mathrm{conv}(K\cup tM)$ with $|\log t|\le\frac1n$. If $K$ is dilated to $|K|=\kappa_n$, the result is
+\[
+\rho_K^n=b\,(1+f_1+f_2)\quad\text{with a number }1\le b\le e^m,\qquad\E f_1^2\le Cm,\qquad f_2\ge0,\quad\E f_2\le Cm .
+\]
+
+\emph{Step 4: the end.} We have $k(k+n-2)|\lambda_k|\le\frac Cn$ for all even $k\ge4$, and $r$ has no component of degree~$2$. So $f_1$ contributes at most $\frac Cn\sqrt m$ to $\|\Delta G\|$.
+For $f_2$ the same bound holds: in the degrees $4$ and $6$ by the inequality of Carbery and Wright for polynomials on convex bodies \cite[Theorem~8]{CW01}, in the higher degrees by the
+positivity of the Taylor coefficients in Step~2. With (18) we obtain
+\[
+\|\Delta G\|^2\le\frac C{n^2}\,m\le\frac Cn\,\|\Delta G\|^2 .
+\]
+For $n\ge n_0$ this gives $\Delta G=0$. Then $A_K$ is constant, $S_K$ is a multiple of $\sigma$ by (2), and $K$ is a ball by Minkowski's uniqueness theorem. So the original body is an
+ellipsoid. $\square$
+
+\smallskip\noindent\emph{How it was checked.} There are two complete proofs. The first one was audited line by line; no gap was found. In place of Step~3 it uses (19) only for $Q=M$, together
+with a sharp form of H\"older's inequality; this shows first that $K^\circ$ is close to a ball in volume, and then, by the Blaschke--Santal\'o inequality for the intersection of $K^\circ$
+with this ball, that $K$ is. A self-improving inequality, as for Problem~5, makes the distance smaller than any fixed power of $1/n$, an upper bound for $h_K$ follows from the mean value property of
+subharmonic functions, and a linear argument ends the proof. The second proof is the one outlined here. It was written independently, from the statement and from short hints on Problem~5, and a
+second reader checked every step. (In Step~1 it starts from the isotropic position and takes the maximum only over its images under the maps $e^H$ with symmetric $H$, $\operatorname{tr}H=0$ and
+Hilbert--Schmidt norm at most~$1$; this is enough.) In both proofs a bound $o(n^{1/4})$ for the Poincar\'e constant would be enough.
+
 \subsection*{All dimensions $n\ge3$}
 \begin{itemize}
 \item[(i)] \emph{Bodies of revolution and two blocks of variables.} Let $p,q\ge1$ and $p+q=n\ge3$. Every convex body $K\subset\R^p\times\R^q$ that is invariant
 under $O(p)\times O(q)$ and satisfies (2) is an ellipsoid. In particular ($q=1$), for every $n\ge3$ every origin-symmetric convex body of revolution in $\R^n$
-that satisfies (2) is an ellipsoid. No smoothness and no closeness to the ball is assumed. By linear invariance the same holds for linear images of such bodies. (For $n=3$ and $n=4$ this
-is contained in Theorem~1; the proof below is different.)
+that satisfies (2) is an ellipsoid. No smoothness and no closeness to the ball is assumed. By linear invariance the same holds for linear images of such bodies. (For $n=3$, $n=4$
+and $n\ge n_0$ this is contained in Theorems~1 and~3; the proof below is different.)
 \item[(ii)] \emph{A necessary condition for all bodies.} If an origin-symmetric convex body $K\subset\R^n$, $n\ge2$, satisfies (2), then
 \[
 \mathrm{vol}_n(IK)\,\mathrm{vol}_n((IK)^\circ)\le\mathrm{vol}_n(K)\,\mathrm{vol}_n(K^\circ),
@@ -400,7 +454,7 @@ h'=(\lambda-\mu)\sin\phi\cos\phi .
 \emph{Step 1: regularity.} In the variables $(s,t)=(|x_{\R^p}|,|x_{\R^q}|)$ equation (2) says that $s^{p-1}t^{q-1}$ times the arc length of the meridian, transported to
 the normal angle, is the measure $f\sin^{p-1}\phi\cos^{q-1}\phi\,d\phi$ on $[0,\frac\pi2]$. This measure has no atoms and is positive on intervals. So the meridian has no
 edges, $x,z>0$ on $(0,\frac\pi2)$, and
-\begin{equation}\tag{18}
+\begin{equation}\tag{20}
 (x^p)'=p\,f\,\mu^{1-q}\sin^{p-1}\phi\cos\phi,\qquad(z^q)'=-q\,f\,\lambda^{1-p}\cos^{q-1}\phi\sin\phi .
 \end{equation}
 Letting $\phi\to0$ and $\phi\to\frac\pi2$ we get $\lambda(0)^p=f(0)h(0)^{1-q}$ and $\mu(\frac\pi2)^q=f(\frac\pi2)h(\frac\pi2)^{1-p}$. Hence $\lambda,\mu,\kappa$ are positive and
@@ -413,7 +467,7 @@ nonincreasing function of the angle from $\R^q$. The number $(n-1)A(\phi)$ is th
 $|b|^2+c^2\sin^2\phi$, where $(a',b,c)$ runs over the unit sphere of $\R^{p-1}\times\R^{q-1}\times\R$. Hence $A$ and $f$ are nondecreasing in $\phi$.
 
 \emph{Step 3: comparison with the ball of radius $a$.} We have $f(\phi_0)=a^{n-1}$: for $\phi_0\in\{0,\frac\pi2\}$ this is the formula at the end of Step~1, and for
-$0<\phi_0<\frac\pi2$ it follows from $\kappa'(\phi_0)=0$ and (18). For $\phi>\phi_0$ we have $f\ge a^{n-1}$ and $\lambda\le h\le a$, so (18) gives
+$0<\phi_0<\frac\pi2$ it follows from $\kappa'(\phi_0)=0$ and (20). For $\phi>\phi_0$ we have $f\ge a^{n-1}$ and $\lambda\le h\le a$, so (20) gives
 $(z^q)'\le(a^q\cos^q\phi)'$. As $z^q=a^q\cos^q\phi$ at $\phi=\phi_0$ and at $\phi=\frac\pi2$, we get $z=a\cos\phi$, and then $x=a\sin\phi$, on $[\phi_0,\frac\pi2]$. For $\phi<\phi_0$
 we have $f\le a^{n-1}$ and $\mu\ge h\ge a$, so $(x^p)'\le(a^p\sin^p\phi)'$, and in the same way $x=a\sin\phi$, $z=a\cos\phi$ on $[0,\phi_0]$. So the normalized body is a ball,
 and $K$ is an ellipsoid. \hfill$\square$
@@ -425,7 +479,7 @@ $C^n\mathrm{vol}(IK)^{n+1}\le\mathrm{vol}(K)^n\mathrm{vol}(K^\circ)$. Multiply. 
 $dS_K=c\,h_K^{-n-1}d\sigma$, and $K$ is an ellipsoid by Petty's theorem in the form of Marini and De~Philippis \cite{MdP14}.
 
 \smallskip
-\noindent\emph{Novelty and credits.} Theorems~1 and~2 are new as far as we can tell: searches on 22~December 2026 (arXiv, zbMATH, Crossref, DataCite, HAL, the works that cite
+\noindent\emph{Novelty and credits.} Theorems~1, 2 and~3 are new as far as we can tell: searches on 22~December 2026 (arXiv, zbMATH, Crossref, DataCite, HAL, the works that cite
 \cite{ANRY21}, the web) found no other result on Problem~8 for general bodies than the local theorem of \cite{ANRY21}. (4) is the affine isoperimetric inequality (Blaschke,
 Santal\'o, Petty; see \cite{Pet85}). The isotropic position, and the fact that $\rho_K^{n+2}$ then has no harmonic component of degree~$2$, are used in \cite{ANRY21} for bodies near the
 ball. (6) and (13) are classical in substance (compare Hensley \cite{Hen80}). (i) is new as far as we can tell (searches of arXiv, Crossref, DataCite, OpenAlex and the web, December 2026).
@@ -436,20 +490,22 @@ $dS_K=c\,h_K^{-n-1}d\sigma$ the case of bodies of revolution is due to Petty \ci
 see problems N112 and N108.
 
 \smallskip
-\noindent\emph{Still open:} the problem for $n\ge5$, for bodies without the symmetries in (i). As (4) holds in every dimension, it is enough to prove, for a given $n$, the inequality (3) with
-equality only for balls for all origin-symmetric convex bodies in isotropic position. For $n\ge5$ we do not know whether it is true; numerical tests for $n=5,6$ (cubes, cross-polytopes, random
-polytopes, bodies of revolution) agree with it. The proofs above use that in isotropic position $\max\rho_K/\min\rho_K\le\sqrt{(n+1)(n+2)/6}$. This number is $\sqrt{10/3}$ for $n=3$ and
-$\sqrt5$ for $n=4$, and it grows with $n$; numerically, the argument for $n=4$ is not sufficient for $n=5$ as it stands.
+\noindent\emph{Still open:} the problem for $5\le n<n_0$, for bodies without the symmetries in (i); no value of $n_0$ is known. As (4) holds in every dimension, it is enough to prove, for a
+given $n$, the inequality (3) with equality only for balls for all origin-symmetric convex bodies in isotropic position. For $5\le n<n_0$ we do not know whether it is true; numerical tests for
+$n=5,6$ (cubes, cross-polytopes, random polytopes, bodies of revolution) agree with it. The proofs of Theorem~2 use that in isotropic position
+$\max\rho_K/\min\rho_K\le\sqrt{(n+1)(n+2)/6}$. This number is $\sqrt{10/3}$ for $n=3$ and $\sqrt5$ for $n=4$, and it grows with $n$; numerically, the argument for $n=4$ is not sufficient for
+$n=5$ as it stands.
 
 \smallskip
 \noindent The proofs in this section were generated using Grok Bot using Grok Build.
 
 \noindent Audit records: \texttt{targets/volume-product-intersection-body/AUDIT.md} (Theorems~1 and~2 for $n=3$; the inequality near ellipsoids);\\
 \texttt{targets/busemann-petty-8-small-n/AUDIT.md} (Theorems~1 and~2 for $n=4$);\\
+\texttt{targets/volume-product-global/AUDIT.md} (Theorem~3);\\
 \texttt{targets/busemann-petty-8-revolution/AUDIT.md} (items (i) and (ii)).
 
 \noindent Paper: Curated by Paata Ivanisvili, \emph{The fifth and eighth Busemann--Petty problems and fixed points of the projection body operator for bodies of
-revolution} (\texttt{paper/busemann-petty-revolution/main.pdf}, 14~pp.; contains (i) and (ii); written before Theorems~1 and~2).
+revolution} (\texttt{paper/busemann-petty-revolution/main.pdf}, 14~pp.; contains (i) and (ii); written before Theorems~1--3).
 
 \begin{thebibliography}{ANRY21}
 \bibitem[ANRY21]{ANRY21} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin, V.~Yaskin, \emph{A solution to the fifth and the eighth
@@ -474,10 +530,13 @@ operator}, Invent. Math. \textbf{241} (2025), no.~2, 509--558, DOI 10.1007/s0022
 on a plane}, arXiv:2507.11850 (2025).
 \bibitem[Bus49]{Bus49} H.~Busemann, \emph{A theorem on convex bodies of the Brunn--Minkowski type}, Proc. Nat. Acad. Sci. U.S.A. \textbf{35} (1949),
 27--31, DOI 10.1073/pnas.35.1.27.
+\bibitem[CW01]{CW01} A.~Carbery, J.~Wright, \emph{Distributional and $L^q$ norm inequalities for polynomials over convex bodies in $\R^n$}, Math. Res. Lett. \textbf{8} (2001), no.~3,
+233--248, DOI 10.4310/MRL.2001.v8.n3.a1.
 \bibitem[Hen80]{Hen80} D.~Hensley, \emph{Slicing convex bodies---bounds for slice area in terms of the body's covariance}, Proc. Amer. Math. Soc.
 \textbf{79} (1980), 619--625, DOI 10.1090/S0002-9939-1980-0572315-5.
 \bibitem[Iva20]{Iva20} M.~N.~Ivaki, \emph{Iterations of curvature images}, Mathematika \textbf{66} (2020), no.~3, 640--648, DOI 10.1112/mtk.12037;
 arXiv:1911.04534.
+\bibitem[Kla23]{Kla23} B.~Klartag, \emph{Logarithmic bounds for isoperimetry and slices of convex sets}, Ars Inveniendi Analytica (2023), Paper No.~4; arXiv:2303.14938.
 \bibitem[Lut86]{Lut86} E.~Lutwak, \emph{On some affine isoperimetric inequalities}, J. Differential Geom. \textbf{23} (1986), no.~1, 1--13, DOI
 10.4310/jdg/1214439900.
 \bibitem[MdP14]{MdP14} M.~Marini, G.~De~Philippis, \emph{A note on Petty's theorem}, Kodai Math. J. \textbf{37} (2014), no.~3, 586--594, DOI

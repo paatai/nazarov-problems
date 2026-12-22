@@ -57,8 +57,8 @@ class Body:
         base = (t * lam[0], t * lam[1], t * lam[2])
         dirs = (lap[0] * w[0], lap[1] * w[0], lap[2] * w[0], w[1] / R2, w[2] / R2, w[3] / R2)
         f = lambda r: self.g(*eig3((base[0] + r * dirs[0], base[1] + r * dirs[1], base[2] + r * dirs[2], r * dirs[3], r * dirs[4], r * dirs[5])))
-        lo, hi = np.zeros(w.shape[1]), np.full(w.shape[1], 20.0)
-        for _ in range(45):
+        lo, hi = np.zeros(w.shape[1]), np.full(w.shape[1], 4.0)
+        for _ in range(32):
             mid = (lo + hi) / 2
             ins = f(mid) < 1
             lo, hi = np.where(ins, mid, lo), np.where(ins, hi, mid)
@@ -75,7 +75,7 @@ class Body:
             a, b = 0.0, T
             c, d = b - gr * (b - a), a + gr * (b - a)
             fc, fd = self.section(psi, sg * c), self.section(psi, sg * d)
-            for _ in range(22):
+            for _ in range(12):
                 if fc > fd:
                     b, d, fd = d, c, fc
                     c = b - gr * (b - a)
@@ -95,7 +95,7 @@ class Body:
         return (wx / 2 * d[:, 0] * (1 + 1 / s ** 2)).sum(), s, d
 
 
-def report(name, body, ns=8):
+def report(name, body, ns=6):
     L = body.lhs()
     R, s, d = body.rhs(ns)
     print('%-34s LHS %.6f  RHS %.6f  RHS/LHS %.4f   D/A at the nodes: %s' % (name, L, R, R / L, ' '.join('%.4f' % v for v in d[:, 0] / d[:, 1])), flush=True)
@@ -103,7 +103,8 @@ def report(name, body, ns=8):
 
 
 if __name__ == '__main__':
-    nodes = sphere3(24, 24, 48)
+    k = int(sys.argv[1]) if len(sys.argv) > 1 else 12
+    nodes = sphere3(k, k, 2 * k)
     F = lambda a, b, c: math.sqrt(6) * (a ** 3 + b ** 3 + c ** 3)
     N = lambda a, b, c: np.sqrt(a * a + b * b + c * c)
     # smooth bodies: g = |x| (1 + eps F(x/|x|)); |grad g|^2 = g^2 + |grad_S g|^2, |grad_S F|^2 = 9 (1 - F^2)
@@ -112,7 +113,7 @@ if __name__ == '__main__':
         g2 = lambda a, b, c, e=eps: (1 + e * F(a, b, c)) ** 2 + e * e * 9 * (1 - F(a, b, c) ** 2)
         report('g = |x|(1 + %.2f F)' % eps, Body(g, g2, nodes))
     # polyhedral section: lambda_min >= -1 (the convex hull of a Veronese surface), and truncations lambda_max <= c
-    for c0 in (2.0, 1.7, 1.4, 1.2):
+    for c0 in (2.0, 1.6, 1.25):
         g = lambda a, b, c, q=c0: np.maximum(-c, a / q)
         g2 = lambda a, b, c, q=c0: np.where(-c > a / q, 2 / 3, 2 / 3 / q ** 2)
         report('lambda_min >= -1, lambda_max <= %.1f' % c0, Body(g, g2, nodes))

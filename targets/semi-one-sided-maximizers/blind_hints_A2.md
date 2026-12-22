@@ -7,5 +7,6 @@ Curated by Paata Ivanisvili
    where c_K = 1. Part (b): (F2) and (F4).
 2. Proposition 7: write C_k = conj(δ̂(k)) + z^k conj(p_k) on 𝕋 and compute the minimizer explicitly.
 3. Remark 8(a), k = 2: integrate |p_2|² − G over μ. Remark 8(b): direct computation.
-4. Remark 9: consider G(t) = Σ_{i<k}|δ̂_{tμ}(i)|² for 0 ≤ t ≤ 1. Its derivative is an integral over μ of G(t) minus the squared modulus of the partial sum, and G(0) = 1 is
-   its smallest possible value.
+4. Proposition 9: let A_n and T_n be the first and second partial sums of the L_i^{(−1)}(x); then A_n = L_n(x), T_n = L_n^{(1)}(x) and nL_n^{(−1)}(x) = −xT_{n−1}. The difference on
+   the left is a telescoping sum of −2L_n^{(−1)}A_{n−1}; use 2T_nA_n = A_n² + T_n² − T_{n−1}² and summation by parts. For the coefficient bound move along tMδ_ζ, 0 ≤ t ≤ 1.
+5. Remark 10: the derivative of Σ_{i<k}|δ̂_{μ+εν}(i)|² in a direction ν is 2(ν(𝕋)G − ∫|p_k|²dν). Take ν = μ, and ν = the derivative of the Poisson smoothing P_r∗μ at r = 1.

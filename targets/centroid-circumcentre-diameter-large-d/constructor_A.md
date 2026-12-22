@@ -211,3 +211,10 @@ $O(d^{-3/2})$ the result is $\mathbb E(u+b)\ge2A$.
 
 % What remains open, item (2), new: the best constant relative to the diameter for each fixed d >= 3 (for d = 3, 4 the value c_d/2 is possible).
 ```
+
+## Errata after the audit (22 December 2026, 12:32 PT; added when the result was recorded)
+
+The text above is unchanged. The status is now: verified (`AUDIT.md`). No statement was changed.
+
+* **F1 (required by the audit; Section 9 only).** The proof sketch for the sheet uses all contact points; in this form the argument does not work. Read: J is the set of the contact points with ⟨g,p_j⟩ ≤ d^{−1/2}; the others have total weight O(d^{−1/2}). Put b(x)² = Σ_{j∈J}λ_j⟨x−g,p_j⟩², and use the fields u·H(b)(⟨x−g,p_j⟩+A)²(x−p_j) for j ∈ J only. This gives E(u+b) ≥ 2A up to O(d^{−3/2}) and one term that is absorbed by the part of ½E|x−g|² that belongs to the contact points outside J. The proof in Section 4 does this and is not affected.
+* **Corrections of the author.** `corrections_A.md` belongs to this file: six items on remarks and small terms in Sections 5 and 6; no statement of Section 1 and no step of a proof changes.

@@ -38,7 +38,7 @@ def N(d, S, x, y):
     return 2 * S * c / mp.gamma(k) * val
 
 
-for d in (7, 8, 9, 10):
+for d in (4, 6, 7, 8, 9, 10):
     k, c = setup(d)
     kap = lambda S, x: c / S * (1 - mp.mpf(x) ** 2 / mp.mpf(S) ** 2) ** (k - 1)
     x, y, S = mp.mpf('0.3'), mp.mpf('0.42'), mp.mpf('0.8')

@@ -22,4 +22,4 @@ def run(M, x, K, show=True):
     return float((val[0]/up).mid())
 if __name__ == '__main__':
     run('403.4', '0.5155', [2, 3])
-    best = max((run(str(M), str(x), [2, 3], False), M, x) for M in (200, 300, 400, 500, 700, 1000, 2000, 5000) for x in [round(.5+.0005*i, 4) for i in range(1, 100)]); print('largest quotient on a small grid:', best)
+    run('150', '0.52505', [2, 3])

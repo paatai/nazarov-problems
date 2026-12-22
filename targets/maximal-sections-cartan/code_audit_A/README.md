@@ -1,0 +1,20 @@
+Curated by Paata Ivanisvili
+
+# Programs of hostile audit A (N110; `../audit_hostile_A.md`, `../audit_hostile_A2.md`)
+
+Python 3 with numpy, scipy, sympy, mpmath; one core. Evidence only; the one exception is the exact rational arithmetic in `lemma6.py`, which recomputes the numbers of Lemma 6. Notation of `constructor_A.md`; m = 1, 2, 4, 8, d = 3m+2, n = 3m+1.
+
+| Program | What it does | Output |
+|---|---|---|
+| `lemma6.py` | exact: multipliers (2.1) and (E1) against recursions, Lemma 5, the bounds N_i, Θ_4, Θ_8 with a proof that the tails decrease; quadrature: Lemma 2 from the definitions; numerical: best constants for j ≤ 41 | `lemma6.out` |
+| `best_const.py` | best constant of Lemma 6 for m = 1, up to j = 801 | `best_const.out` |
+| `nonsmooth.py` | identity (6.2) for {λ_max ≤ 1} and {λ_max−λ_min ≤ 1} (30 digits), with a wrong pairing as a control | `nonsmooth.out` |
+| `lemma7_8.py` | formulas (2.2) of `constructor_A2.md` for bodies with oscillating curvature; (6.2) for the hull of one orbit, left side = derivative of Vol(K+εL) | `lemma7_8.out` |
+| `bodies.py seed list_of_m` | random invariant bodies: (6.2), and ℓ_m(P_K−A_K) with P_K and A_K by quadrature on the sphere, no multipliers | `bodies.out` |
+| `second_order.py` | Proposition 3, the multipliers of m_φ and (2.3) for random φ, by quadrature on C_u | `second_order.out` |
+| `ratio_far.py m seconds` | exact bodies: U/E with E = ∫(P_K−M_K)dσ, U = −ℓ_m(M_K−A_K); a counterexample in the class needs U/E = 1. Fixed bodies, then a random search for the maximum | `ratio_far.out` |
+| `rough_m1.py` | Lemma 9 of `constructor_A2.md` for m = 1 and radii of curvature between 0.05 and 1.95 | `rough_m1.out` |
+| `groups.py` | Corollary 4: orbits are symmetric under x → −x for even g | `groups.out` |
+| `lemma6_f.py` | auxiliary: P_k′(0) in floating point | |
+
+`bodies.out` was put together from several runs (different grids; the grid of the current program is the coarse one). The searches in `ratio_far.out` give lower bounds for the supremum of U/E, not upper bounds.

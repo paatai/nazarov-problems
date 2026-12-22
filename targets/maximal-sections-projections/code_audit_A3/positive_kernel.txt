@@ -1,0 +1,17 @@
+(1) d= 6: max difference 6.7e-16, min of the kernel at 40 points 0.756
+(1) d= 8: max difference 3.1e-15, min of the kernel at 40 points 0.104
+(1) d=10: max difference 1.0e-14, min of the kernel at 40 points 0.480
+(1) d=12: max difference 1.1e-13, min of the kernel at 40 points 0.207
+(1) d=14: max difference 9.3e-13, min of the kernel at 40 points 0.056
+(1) d=16: max difference 1.1e-11, min of the kernel at 40 points 0.219
+(1) d=18: max difference 6.0e-11, min of the kernel at 40 points 0.037
+(1) d=20: max difference 7.4e-10, min of the kernel at 40 points 0.052
+(2) d= 5: relative error of the moments 4.2e-08;  (3) 2.8e-08;  (4) min Kh 2.0e-05, r between 0.136 and 1.91 (c_d=1.27)
+(2) d= 6: relative error of the moments 1.3e-14;  (3) 3.0e-09;  (4) min Kh 6.0e-06, r between 0.0179 and 2.99 (c_d=1.5)
+(2) d= 7: relative error of the moments 1.0e-11;  (3) 1.7e-09;  (4) min Kh 4.3e-06, r between 0.00232 and 4.23 (c_d=1.7)
+(2) d= 8: relative error of the moments 1.4e-14;  (3) 1.7e-09;  (4) min Kh 3.8e-06, r between 0.000297 and 5.59 (c_d=1.88)
+(2) d= 9: relative error of the moments 4.2e-14;  (3) 2.3e-09;  (4) min Kh 3.5e-06, r between 3.8e-05 and 7.08 (c_d=2.04)
+(2) d=10: relative error of the moments 1.3e-14;  (3) 2.6e-09;  (4) min Kh 3.3e-06, r between 4.83e-06 and 8.67 (c_d=2.19)
+(2) d=11: relative error of the moments 1.3e-14;  (3) 1.7e-09;  (4) min Kh 3.2e-06, r between 6.14e-07 and 10.4 (c_d=2.33)
+(2) d=12: relative error of the moments 1.2e-14;  (3) 2.0e-09;  (4) min Kh 3.1e-06, r between 7.79e-08 and 12.2 (c_d=2.46)
+(2) d=13: relative error of the moments 1.4e-14;  (3) 2.9e-09;  (4) min Kh 1.1e-06, r between 9.88e-09 and 14 (c_d=2.59)

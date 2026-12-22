@@ -5,7 +5,8 @@ Sites (t,x,y), t in Z/T, x,y in Z/L, 3 | L; unvisited: x = y = 1 mod 3.  Forced 
 next to an unvisited line (type A) has no cycle edge in the t direction and cannot be crossed straight; so in every
 plane and around every unvisited line the 8 surrounding sites A,D,A,D,... are matched clockwise or counterclockwise,
 every A is joined to the A of the neighbouring line, and every D has exactly one further cycle edge, to another D.
-The search merges the cycles of such a 2-factor by plaquette flips of the D-D matching and by changes of orientation.
+The search merges the cycles of such a 2-factor by plaquette flips of the D-D matching; if this is blocked, it
+perturbs the 2-factor near the smallest cycle (flip or change of orientation), merges again and keeps the better one.
 Output: cycles.txt, one line per size: T L start steps (letters t T x X y Y for +-1 in the three coordinates).
 """
 import random
@@ -66,29 +67,60 @@ def search(T, L, seed):
             k += 1
         return lab, k
 
-    lab, k = labels()
-    for step in range(20000):
+    around = {}
+    for pl in plaq:
+        for s in pl:
+            around.setdefault(s, []).append(pl)
+
+    def pairs(pl):
+        a, b, c, d = pl
+        for p, q, r, s in ((a, b, c, d), (b, c, d, a)):
+            if q in adj[p] and s in adj[r]:
+                yield p, q, r, s
+
+    def flip(p, q, r, s):
+        rem(p, q); rem(r, s); add(q, r); add(s, p)
+
+    def merge_all(lab, k):
+        while k > 1:
+            for pl in rnd.sample(plaq, len(plaq)):
+                hit = [e for e in pairs(pl) if lab[e[0]] != lab[e[2]]]
+                if hit:
+                    flip(*hit[0])
+                    break
+            else:
+                return lab, k
+            lab, k = labels()
+        return lab, k
+
+    lab, k = merge_all(*labels())
+    for step in range(3000):
         if k == 1:
             break
-        rnd.shuffle(plaq)
-        merged = False
-        for a, b, c, d in plaq:
-            for p, q, r, s in ((a, b, c, d), (b, c, d, a)):
-                if q in adj[p] and s in adj[r] and lab[p] != lab[r]:
-                    rem(p, q); rem(r, s); add(q, r); add(s, p)
-                    merged = True
-                    break
-            if merged:
-                break
-        if not merged:
-            t, c = rnd.randrange(T), rnd.choice(centres)
+        saved, so, sl, sk = {v: set(n) for v, n in adj.items()}, dict(orient), lab, k
+        size = {}
+        for v in lab.values():
+            size[v] = size.get(v, 0) + 1
+        small = min(size, key=size.get)                   # perturb near the smallest cycle, then merge again
+        site = rnd.choice([v for v in lab if lab[v] == small])
+        t = (site[0] + rnd.choice((-1, 0, 0, 1))) % T
+        near = [c for c in centres if all(min((site[i + 1] - c[i]) % L, (c[i] - site[i + 1]) % L) <= 2 for i in (0, 1))]
+        if near and rnd.random() < .6:
+            c = rnd.choice(near)
             r, o = ring(t, c), orient[t, c]
             for i in (0, 2, 4, 6):
                 rem(r[i], r[(i + o) % 8])
             for i in (0, 2, 4, 6):
                 add(r[i], r[(i - o) % 8])
             orient[t, c] = -o
-        lab, k = labels()
+        else:
+            for pl in rnd.sample(around.get(site, plaq[:1]), 1):
+                hit = list(pairs(pl))
+                if hit:
+                    flip(*rnd.choice(hit))
+        lab, k = merge_all(*labels())
+        if k > sk:
+            adj.clear(); adj.update(saved); orient.update(so); lab, k = sl, sk
     if k != 1:
         return None
     start = (0, 0, 0)
@@ -124,4 +156,4 @@ if __name__ == '__main__':
             sys.exit(f'no cycle found for {T},{L}')
         print(T, L, 'seed', seed, 'length', len(p), flush=True)
         lines.append(f'{T} {L} 0,0,0 {word(p, T, L)}')
-    open('cycles.txt', 'w').write('\n'.join(lines) + '\n')
+        open('cycles.txt', 'w').write('\n'.join(lines) + '\n')

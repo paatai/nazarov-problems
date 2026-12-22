@@ -33,5 +33,12 @@ measure μ ≠ 0 there is ζ ∈ supp μ with |p_k(ζ)|² ≤ Σ_{i<k}|δ̂_μ(i
 ∫|p_2|²dμ ≤ μ(𝕋)Σ_{i<2}|δ̂_μ(i)|². (b) For k = 3 and the measure with masses 6 + √2 at 1 and 6 − √2 at −1, Σ_{i<3}|δ̂_μ(i)|² = 97, the average of |p_3|² over μ is
 299/3 > 97, and the minimum of |p_3|² over supp μ is 81 − 56√2 < 2.
 
-**Remark 9.** For every k ≥ 1 and every finite positive measure μ ≠ 0 there is t ∈ (0,1] such that some ζ ∈ supp μ satisfies
-|Σ_{i<k}δ̂_{tμ}(i)ζ^i|² ≤ Σ_{i<k}|δ̂_{tμ}(i)|².
+**Proposition 9.** Let L_n^{(α)} be the Laguerre polynomials (generating function Σ_nL_n^{(α)}(x)z^n = (1−z)^{−α−1}exp(−xz/(1−z))), L_n = L_n^{(0)}, and x ≥ 0. For k ≥ 2
+
+    Σ_{i<k}L_i^{(−1)}(x)² − L_{k−1}(x)² = x[ Σ_{n=0}^{k−2} L_n(x)²/(n+1) + L_{k−2}^{(1)}(x)²/(k−1) + Σ_{n=0}^{k−3} L_n^{(1)}(x)²/((n+1)(n+2)) ],
+
+and for k = 1 the left side is 0. Consequently, for every point mass μ = Mδ_ζ (ζ ∈ 𝕋, M ≥ 0) and every k ≥ 1, with p_k = Σ_{i<k}δ̂_μ(i)z^i: |p_k(ζ)|² ≤ Σ_{i<k}|δ̂_μ(i)|² and
+|δ̂_μ(k)|² ≤ 4M²Σ_{i<k}|δ̂_μ(i)|². Equivalently L_k^{(−1)}(x)² ≤ x²Σ_{i<k}L_i^{(−1)}(x)² for all x ≥ 0, k ≥ 1.
+
+**Remark 10.** Let μ ≠ 0 be a finite positive measure on 𝕋, k ≥ 1, p_k = Σ_{i<k}δ̂_μ(i)z^i, and G(t) = Σ_{i<k}|δ̂_{tμ}(i)|² for t ≥ 0. (a) G′(1) = 2∫(G(1) − |p_k|²)dμ, and there is
+t ∈ (0,1] such that some ζ ∈ supp μ satisfies |Σ_{i<k}δ̂_{tμ}(i)ζ^i|² ≤ G(t). (b) ∫_𝕋|D|(|p_k|²)dμ = −Σ_{i<k}i|δ̂_μ(i)|², where (|D|g)^(q) = |q|ĝ(q) for trigonometric polynomials g.

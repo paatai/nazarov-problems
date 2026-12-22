@@ -1,0 +1,2 @@
+96 maximizers: quotient between 0.4076 and 1.0000; equality (up to rounding of the stored digits) for the heads [1, 2, 3, 4], [1], [23], [24], [3, 6, 9, 12], [6]
+largest quotient for other heads: 0.8473, K=[1, 12], M=4

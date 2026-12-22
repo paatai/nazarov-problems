@@ -188,3 +188,13 @@ cluster occupy at most $CAn(\rho_r+1/Q_r)+2$ positions, and the positions around
 
 \noindent\emph{Credit and novelty.} The relation step and the filling scheme are Nazarov's \cite{N93} and those of the theorems above. As far as we can tell, the gap-filling estimate and the theorem are new. For periodic positions and any number $L$ of scales see the preceding subsection.
 ```
+
+## Errata after the audit (22 December 2026)
+
+Added by the recorder; the text above is unchanged. No proof is affected. Details: `audit_hostile_A.md`, Section 6.
+
+- **E1 (F1).** "This settles Problem 8.4 … in the positive" (status paragraph) and the same claim in Section 8, item 1, are too strong. The problem puts no lower bound on the ratio $Q$ of the scales and asks for uniformity in $Q$. Corollary 3 (b) answers it for ratios at least $\max(n,8A)$ only. For all ratios $\ge2$ see `theorem_X.md` (checked in `check_theorem_X.md`).
+- **E2 (F2).** The sheet text in Section 11 omits hypotheses. The bound for a fixed placement needs $Q_j\ge\max(n,8A)$, $d_1\le\frac\mu4$, $n\ge63$, $n\mu\ge8$; the statement on random positions needs $n\ge63$, $d_1\le|I|/24$, $n|I|\ge48$.
+- **E3 (F3).** The new wording of "Still open" in Section 11 is superseded by the later results of this target.
+- **E4.** The probability $1-9d_1/|I|$ in Corollary 3 (b) is correct, but it does not tend to $1$ for a fixed ratio $|I|/d_1$. A better bound, $1-\frac{13\,d_1}{(n+1)^2|I|}\ge1-\frac{13}{(n+1)^2}$, is in `theorem_X.md`, Corollary X2.
+- The sheet does not use the text of Section 11, but a new one.

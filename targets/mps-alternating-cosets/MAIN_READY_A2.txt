@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+N138, slug mps-alternating-cosets, second result. Tue Dec 22 12:28:10 PM PST 2026
+Claim 1 (Theorem 2): at length 1, int_I |sum a_j e(lambda_j t)| dt >= c(eta,Q) sum |a_j|/j for all complex a_j and all 1-separated Lambda with
+lambda_j - lambda_1 <= Q j whose residues modulo 1 lie in one arc of length eta < 1/2. No condition on runs or junctions.
+Claim 2 (Corollary 3): the same with c(theta,Q) for all such Lambda in Z u (theta+Z), theta != 1/2, any number and lengths of runs
+(Question 9.4(a) of paper/mps-inequality for theta != 1/2, under the density condition).
+Independent of Theorem 1; uses Lemma 4 and Lemma 8 of constructor_A.md.
+md5 of constructor_A2.md: 6ac338d2b422dcf9c6450d59d3e015a9

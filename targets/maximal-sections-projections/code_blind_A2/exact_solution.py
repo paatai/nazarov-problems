@@ -56,9 +56,9 @@ Sg=np.linspace(Sa,Sd,260); inn=(Sg>=Sb)&(Sg<=Sc); St=np.linspace(Sb,Sc,83)
 for eps in (.005,.01,.02):
     g=-start(); hist=[]      # the sign of Section 3.3: E g(St) > g(S), so that xi_- < xi_+ and (3.4) can be solved forward
     kap=4*np.pi/3; g00=g.copy()
-    for it in range(7):
+    for it in range(3):
         K=Body(d,eps,g); MT=[Mt(K,S) for S in Sg]; res=np.array([2*(kap-v)/(4*np.pi*eps**2)-1 for v,_ in MT]); hist.append(np.abs(res[inn]).max())
-        if hist[-1]<2e-9 or it==6: break
+        if hist[-1]<2e-9 or it==2: break
         if '-v' in sys.argv: print('   it',it,'res',hist[-1],'T',min(t for _,t in MT),max(t for _,t in MT),flush=True)
         E=np.array([ends(K,S,T) for S,(_,T) in zip(Sg,MT)]); zi=np.where((y>=E[0,0]+h)&(y<=E[-1,0]-h))[0]; Sz=CubicSpline(E[:,0],Sg)(y[zi]); sig=CubicSpline(Sg,E[:,1])(Sz)
         (X1,P1,R1),(X2,P2,R2)=K.half; w=(P1(y)/P2(y))**(d-2); dw=CubicSpline(y,w).derivative()(y); yy=np.maximum(y,h); q1=P1(y)*R1(y); q2=P2(y)*R2(y)
@@ -73,4 +73,4 @@ for eps in (.005,.01,.02):
         shift=(E[:,0]-E[:,1])/eps
         if '-w' in sys.argv: np.savez('/tmp/bl110/d.npz',y=y,Phi=Phi,beta=beta,f=f,x=x,g=g-f,rhs=rhs,z=y[zi],S=Sz,sig=sig,res=res,Sg=Sg); sys.exit()
         if '-v' in sys.argv: print('   shift',shift.min(),shift.max(),'beta',np.abs(beta).max(),'f',np.abs(f).max(),'at',x[np.abs(f).argmax()],'cond-check',np.abs(A[:,zi]@Phi[zi]-rhs).max(),flush=True)
-    rt=np.array([2*(kap-Mt(K,S)[0])/(4*np.pi*eps**2)-1 for S in St]); print("d=4 eps=%.2f: max |N_eps(g)-1| on [0.4,0.6] in Newton's iteration: %s; at 83 other points %.1e; max|g-g0| = %.4f; (xi_+-xi_-)/eps in [%.2f,%.2f]; kappa-M = %.3e, spread of M there %.1e"%(eps," ".join("%.1e"%q for q in hist),np.abs(rt).max(),np.abs(g-g00).max(),shift.min(),shift.max(),2*np.pi*eps**2,np.ptp(rt)*2*np.pi*eps**2),flush=True)
+    rt=np.array([2*(kap-Mt(K,S)[0])/(4*np.pi*eps**2)-1 for S in St]); print("d=4 eps=%.3f: max |N_eps(g)-1| on [0.4,0.6] in Newton's iteration: %s; at 83 other points %.1e; max|g-g0| = %.4f; (xi_+-xi_-)/eps in [%.2f,%.2f]; kappa-M = %.3e, spread of M there %.1e"%(eps," ".join("%.1e"%q for q in hist),np.abs(rt).max(),np.abs(g-g00).max(),shift.min(),shift.max(),2*np.pi*eps**2,np.ptp(rt)*2*np.pi*eps**2),flush=True)

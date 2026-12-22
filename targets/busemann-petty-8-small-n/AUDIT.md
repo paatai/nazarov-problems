@@ -15,7 +15,7 @@ The proof of the inequality is computer-assisted (inequalities between explicit 
 | `constructor_A.md` | audited f05faaf7c57d12653b9513a79c62e834; with errata 8f197c9706f7af576f3c37f874a44ecb |
 | `blind_statements_A.md` | 662b46981b4144406f7fd9837f4cdf35 |
 | `audit_hostile_A.md` | e9e576651633293adc0df1bc5b78ecfa |
-| `blind_reconstruction_A.md` (version of 12:00 PT, Sections 0–9 and 12; Sections 10 and 11 are to be completed) | adcda253ae2069e5faaf23d2cfdfd73c |
+| `blind_reconstruction_A.md` | final version, 12:17 PT: 02850a7242cf0ec2025a4d74536b8689; read by the recorder in the version of 12:00 PT, adcda253ae2069e5faaf23d2cfdfd73c, and compared with the final one: only layout, tests, literature and Section 9 were changed or added |
 | `code_A/p8_n4.py`, `verify_n4.py`, `p8_n4_certificates.json` | b1e26310df06b54ad71a7f3aa8b02382, 762ca61baf2c87ecccb73434782a3934, 41d92b433351bce90df4748396765a5a |
 | `code_audit_A/verify.cpp`, `verify.txt` | a95c7bc092dd1e0768e97cd50341136d, e730ab479907e4660a2f9b84f573f1cc |
 | `code_blind_A/verify_certificate.py`, `certificate_short.json` | a1832c59717b5d94a120824665751de1, b91ef29560b5a1c391b64256e1d2054f |
@@ -29,7 +29,7 @@ The proof of the inequality is computer-assisted (inequalities between explicit 
 | Check | Time (PT) | Verdict |
 |---|---|---|
 | hostile audit A | 11:35–12:05 | Proposition 1, Lemmas 1–5 and the reduction (all n ≥ 3), Proposition 6, Theorem B and Theorem A (n = 4) VALID; no gap. Five fixes: two credits, three of wording |
-| blind reconstruction A, level 1 | 11:35–12:00 | Proposition 1, Theorem B and Theorem A VALID, with an own proof of Theorem B and own certificates |
+| blind reconstruction A, level 1 | 11:35–12:17 | Proposition 1, Theorem B and Theorem A VALID, with an own proof of Theorem B and own certificates |
 
 **The two proofs of Theorem B.** Both use isotropic position (ρ⁶ has no part of degree 2), the lower bound of the surface area by the Dirichlet integral of a function of ρ with the spectral gap 24, and the factors ±1/(k+1) of the mean over great spheres; both reduce the inequality to the law of ρ.
 - *Constructor:* J ≤ C·E(a−1)² with one constant, and the moments of ρ up to order 44, which are bounded because the marginals have concave cube roots; 25 cells in λ.
@@ -67,3 +67,7 @@ Theorems 1 and 2 are now stated for n = 3 and n = 4 together. The proof of Theor
 ## 6. Record
 
 - 22 December 2026, 12:11 PT: n = 4 on the sheet N113 (11 pages); `our_status`, `short_title` and `target` in the index; progress and result unchanged (partial); literature status unchanged (STILL OPEN).
+
+## 7. Later results
+
+- 22 December 2026, 12:29 PT: Problem 8 is answered also for all n ≥ n₀, with an absolute constant n₀ that is not computed (`targets/volume-product-global/AUDIT.md`, Section 9; Theorem 3 on the sheet N113). In this file "open for n ≥ 5" is to be read as "open for 5 ≤ n < n₀".

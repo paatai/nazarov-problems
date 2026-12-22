@@ -1,14 +1,19 @@
 Curated by Paata Ivanisvili
 
-# AUDIT: target `volume-product-global` (N112 = the fifth Busemann–Petty problem in high dimensions; 22 December 2026, PT)
+# AUDIT: target `volume-product-global` (the fifth and the eighth Busemann–Petty problem in high dimensions, N112 and N113; 22 December 2026, PT)
 
-**Result on record.** There are absolute constants n₀ and C₀ such that for every n ≥ n₀:
+**Results on record.** Part A (Sections 1–8, N112): there are absolute constants n₀ and C₀ such that for every n ≥ n₀:
 - **Theorem 1.** Every origin-symmetric convex body K ⊂ ℝⁿ for which h_K(u)·|K∩u^⊥| does not depend on u is an ellipsoid. No smoothness and no closeness to an ellipsoid is assumed.
 - **Theorem 2.** |IK||(IK)°| ≥ (1−C₀(log n)²/n)·κ_n² for every origin-symmetric convex body K ⊂ ℝⁿ.
 
 n₀ is not computed. **N112 stays partial:** open for 3 ≤ n < n₀.
 
-*Not recorded here:* `constructor_A2.md` (the eighth problem in high dimensions, N113) with its statements, hints and audits. It is in checks.
+Part A2 (Section 9, N113): there is an absolute constant n₀ such that for every n ≥ n₀:
+- **Theorem 3.** Every origin-symmetric convex body K ⊂ ℝⁿ whose surface area measure has the density C·|K∩u^⊥|^{n+1} is an ellipsoid. No smoothness and no closeness to an ellipsoid is assumed.
+
+**N113 stays partial:** open for 5 ≤ n < n₀ (n = 3 and n = 4: `../volume-product-intersection-body/AUDIT.md`, `../busemann-petty-8-small-n/AUDIT.md`).
+
+*Not recorded here:* `constructor_A3.md` with its statements, hints and checks (a stronger inequality). It is in checks.
 
 ## 1. Files
 
@@ -77,3 +82,48 @@ So A is independent of the constructor's method from the third row of the proof 
 22 December 2026, 12:05 PT. Sheet N112: new subsection "All sufficiently high dimensions" at the beginning of "Our progress" (theorem, outline of the proof in five steps, checks, credits); head, "Previous results", items (iii) and "Still open" brought up to date; items (i)–(xi) keep their numbers; three new references; `problem.tex` md5 3ea72bf262a149bb61f8c2e0da649ced, 11 pages. `catalog/openness/D_convex.md` (one line), `/tmp/coord/log/N112.md`, `/tmp/coord/progress/N112.md`, `/tmp/coord/yaml/N112.yaml`.
 
 *Outdated, not changed:* `paper/busemann-petty-5/main.tex`, l. 52, 1350, 1352, and `paper/busemann-petty-revolution/main.tex`, Section "What stays open" (l. 123 ff.): both say that the fifth problem is open without symmetry; this is now true only for 3 ≤ n < n₀.
+
+## 9. Part A2: the eighth problem in high dimensions (N113)
+
+### 9.1. Files
+
+| file | md5 |
+|---|---|
+| `constructor_A2.md` | audited 7ceb5cd33c77326a36a8f3374988b6b3; with errata 0d6522a2cadeb543b926f97616f755de |
+| `audit_hostile_A2.md` | 39bfddce7357e253d39a8d985d4a91de |
+| `blind_statements_A2.md` | f921135e07a16b8e1c092bca7be81b5b |
+| `blind_hints_A2.md` (not opened by the blind reconstruction) | 844c439f4f8eab011669ad27d404d695 |
+| `blind_reconstruction_A2.md` | final version, 12:27 PT: d36a431d7204eda3870587472bd04fe4; first version, 12:20 PT: c2caa2299e6a08b5b89763d9b9c75a06 |
+
+### 9.2. Verdicts
+
+- **Hostile audit A2** (11:40–11:59 PT; the auditor had no earlier part in N112 or N113): Theorem 3 VALID; also all statements of `constructor_A.md` on which it rests, read independently of the audit of part A. No gap, no mathematical fix; remarks on wording (errata 1–5 of `constructor_A2.md`).
+- **Blind reconstruction A2** (level 1, first version 12:20 PT, final 12:27 PT): Theorem 3 VALID, with an own complete proof. The reader was allowed to use the statements and the six hints of part A (the fifth problem), and says what he took from them: the position, the kernel of a gradient energy, and the pair of boundary points in the energy inequality; all this is proved in the report. The hints of part A2 were not opened, and no statement of part A is used as a black box.
+- **A gap in the first version of the blind proof, repaired by its author.** The lemma on the position compared the covariance of K with a multiple of the identity by means of disjoint triples of large eigenvalues, and there need not be any if only one or two eigenvalues are large. The final version has a new proof: it starts from the isotropic position and shows, with Klartag's bound, that the maximum of E\|e^H X\|^(−1) over the symmetric H with trace 0 and Hilbert–Schmidt norm at most 1 is not on the boundary. The constructor's proof of his Lemma 1 (`constructor_A.md`) does not have this gap: (2.3) there covers bodies with few large eigenvalues.
+- **Third reading** (recorder of N113, until 12:30 PT; he had no part in this folder before). `constructor_A2.md` was read completely. Every step of the blind proof was derived again, in particular the coefficients of the kernel in Lemma 4 (also checked in exact arithmetic for n = 10, 11, 17, 60), the bodies conv(K∪tM) and the integration over t in Lemma 7, the splitting f_s + f_L, and the powers of n in Lemma 8. *I read the first version and did not notice the gap.* I then compared the final version with it and checked the new position lemma line by line (the inequality e^(2h)−1−2h ≥ h² on [−1,1], the second order Taylor bound, the two error terms, both o(1/n), and the variation at an interior maximum): correct. Apart from this lemma only numbers, remarks, tests and literature were changed. I also checked Lemma 1 of `constructor_A.md` for the case of few large eigenvalues: correct.
+
+### 9.3. The two proofs
+
+| | constructor | blind reconstruction |
+|---|---|---|
+| position | E\|TX\|^(−1) maximal on SL(n), so r₂ = 0 | the same functional, maximal in a small neighbourhood of the isotropic position |
+| size of the deviation | S = E\|∇G\|², b = E log(h_M/ρ_M) | ‖ΔG‖², m = nE D + n²E(log G)² |
+| use of the equation | Minkowski's inequality for K and M = const·(IK)°, a precise form of Hölder's inequality | Minkowski's inequality for K and all bodies conv(K∪tM), t near 1 |
+| K close to a ball | in volume, by the Blaschke–Santaló inequality for K°∩B; then δ ≤ n^(−19) | ρ_K^n = b₀(1+f_s+f_L) with ‖f_s‖₂² + ‖f_L‖₁ ≤ Cm |
+| far points of K | upper bound for h_K by subharmonicity | f_L ≥ 0 is estimated by the positive kernel and by Carbery–Wright |
+| end | S ≤ (C/n)S | ‖ΔG‖² ≤ (C/n)‖ΔG‖², in one step |
+
+**Deep inputs of both proofs** (as in part A): Klartag's bound C log n for the Poincaré constant of isotropic log-concave measures (2023), and the inequality of Carbery and Wright for polynomials on convex bodies (2001). Any bound o(n^(1/4)) for the Poincaré constant is enough. Also used: the inequalities of Blaschke–Santaló and Minkowski, Busemann's theorem, Minkowski's uniqueness theorem, Borell's lemma, Gaussian hypercontractivity, Funk–Hecke; the constructor also uses Alexandrov's theorem on second derivatives. The number n₀ depends on the constants in these theorems and is not computed.
+
+### 9.4. Known and new
+
+- *Known:* near the ball (Alfonseca, Nazarov, Ryabogin and Yaskin 2021); for solutions |IK||(IK)°| ≤ |K||K°| in substance (Lutwak 1986, Ivaki 2020); bodies with the symmetry O(p)×O(q), n = 3 and n = 4 (this project).
+- *New as far as we can tell:* Theorem 3 (searches: `audit_hostile_A2.md`, Section 7; `../volume-product-intersection-body/AUDIT.md`, Section 5).
+
+### 9.5. What stays open
+
+Problem 8 for 5 ≤ n < n₀, for bodies that are not linear images of bodies invariant under some O(p)×O(q). No value of n₀ is known.
+
+### 9.6. Recorded
+
+22 December 2026, 12:29 PT. Sheet N113: new subsection "All sufficiently high dimensions" (Theorem 3, outline of the second proof in four steps, how it was checked), head, credits and "Still open" brought up to date, two new references; 12 pages. Sheet N112: one sentence in item (viii) (Problem 8), so its `problem.tex` no longer has the md5 of Section 8. `catalog/openness/D_convex.md` (one line), `/tmp/coord/log/N113.md`, `/tmp/coord/progress/N113.md`, `/tmp/coord/yaml/N113.yaml`.

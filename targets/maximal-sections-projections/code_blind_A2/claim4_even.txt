@@ -4,6 +4,7 @@ d=10: from S=0.041 to S=0.9900 (end); min of phi^2/W = 1.00002; g increasing: Tr
 d=12: from S=0.037 to S=0.9900 (end); min of phi^2/W = 1.00000; g increasing: True; m' > 0: True
 d=14: from S=0.035 to S=0.9900 (end); min of phi^2/W = 1.00000; g increasing: True; m' > 0: True
 d=16: from S=0.032 to S=0.9900 (end); min of phi^2/W = 1.00000; g increasing: True; m' > 0: True
+d=18: from S=0.030 to S=0.9900 (end); min of phi^2/W = 1.00000; g increasing: True; m' > 0: True
 /home/ubuntu/.local/lib/python3.12/site-packages/scipy/integrate/_ivp/common.py:357: RuntimeWarning: overflow encountered in multiply
   h_new = (y[ind] + new_factor * y_scale[ind]) - y[ind]
 /home/ubuntu/.local/lib/python3.12/site-packages/scipy/integrate/_ivp/common.py:326: RuntimeWarning: overflow encountered in multiply
@@ -13,4 +14,5 @@ d=16: from S=0.032 to S=0.9900 (end); min of phi^2/W = 1.00000; g increasing: Tr
 /home/ubuntu/.local/lib/python3.12/site-packages/scipy/integrate/_ivp/common.py:378: RuntimeWarning: overflow encountered in multiply
   factor[max_diff < NUM_JAC_DIFF_SMALL * scale] *= NUM_JAC_FACTOR_INCREASE
 d=20: from S=0.029 to S=0.9900 (end); min of phi^2/W = 1.00000; g increasing: True; m' > 0: True
+d=22: from S=0.028 to S=0.9900 (end); min of phi^2/W = 1.00000; g increasing: True; m' > 0: True
 d=24: from S=0.026 to S=0.9900 (end); min of phi^2/W = 1.00000; g increasing: True; m' > 0: True

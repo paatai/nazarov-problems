@@ -12,6 +12,7 @@
 \newtheorem*{theoremB}{Theorem B}
 \newtheorem*{theoremC}{Theorem C}
 \newtheorem*{theoremD}{Theorem D}
+\newtheorem*{theoremE}{Theorem E}
 \newcommand{\R}{\mathbb{R}}
 % the T2A font encoding (Cyrillic quotes) predefines \C
 \renewcommand{\C}{\mathbb{C}}
@@ -32,7 +33,8 @@
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: at $\Delta=1$ the inequality holds
 (A)~for all coefficients whose arguments lie in a fixed arc of length $2\alpha<\pi$, with the constant $c\cos\alpha$ (also without separation of the frequencies and, with the constant $cL\cos\alpha$, on every interval $[-\frac L2,\frac L2]$); in particular $\int_{-1/2}^{1/2}|\sum_{j\le N}e^{2\pi i\lambda_jt}|\,dt\ge c\log N$ with an absolute constant $c>0$ (Littlewood's case $a_j=1$); real coefficients of both signs are not covered;
-(D)~for all complex coefficients, if the frequencies are 1-separated and for some coset $\theta+\Z$ any $K+1$ consecutive frequencies outside $\theta+\Z$ span at least $K+\eta$, with fixed $K\ge1$ and $0<\eta\le1$; up to $K'$ further runs of consecutive frequencies in other cosets of $\Z$ may be added. The constant depends only on $K$, $K'$ and $\eta$; the number and the lengths of the runs in $\theta+\Z$ are arbitrary. This contains the 1-separated sets that are locally sparser than the integers (at most $\vartheta R_0$ points in every interval of length $R_0$, with fixed $\vartheta<1$ and $R_0$), and the sets in which among any $K+1$ consecutive frequencies at least one lies in $\theta+\Z$.
+(D)~for all complex coefficients, if the frequencies are 1-separated and for some coset $\theta+\Z$ any $K+1$ consecutive frequencies outside $\theta+\Z$ span at least $K+\eta$, with fixed $K\ge1$ and $0<\eta\le1$; up to $K'$ further runs of consecutive frequencies in other cosets of $\Z$ may be added. The constant depends only on $K$, $K'$ and $\eta$; the number and the lengths of the runs in $\theta+\Z$ are arbitrary. This contains the 1-separated sets that are locally sparser than the integers (at most $\vartheta R_0$ points in every interval of length $R_0$, with fixed $\vartheta<1$ and $R_0$), and the sets in which among any $K+1$ consecutive frequencies at least one lies in $\theta+\Z$;
+(E)~for all complex coefficients, if the frequencies are 1-separated, $\lambda_j-\lambda_1\le Qj$, and they form a chain of runs of consecutive frequencies in arbitrary cosets of $\Z$, where from the second run on the rank of the first element grows at least by the factor $1+\kappa$ from run to run. The constant depends only on $Q$ and $\kappa$, not on the number of the runs. An example is a chain of dyadic blocks that lie alternately in $\Z$ and in $\frac12+\Z$.
 The result is partial because the question is asked for all 1-separated sets and all complex coefficients; in this generality it remains open. The letters refer to the theorems in the section \emph{Our progress}.
 
 \section{Statement}
@@ -256,6 +258,35 @@ Let $2^q\le r(y)<2^{q+1}$. The terms $V_l$, $l\le q-2$, of $F_R$ contribute at m
 \end{proof}
 \noindent\emph{Credit.} The proof combines the criterion with the bound (v) for single runs. There is a second proof without the map $m$: the functions biorthogonal to $S$ get one additional complex zero for every group of elements of $S$ with consecutive integer parts. As far as we can tell Theorem~D is new.
 
+\subsection*{Arbitrary coefficients, chains of lattice runs in arbitrary cosets}
+\begin{theoremE}
+For all $Q\ge1$ and $0<\kappa\le1$ there is a constant $c=c(Q,\kappa)>0$ with the following property. Let $\lambda_1<\dots<\lambda_N$ be 1-separated with $\lambda_j-\lambda_1\le Qj$ for all $j$. Suppose that $\Lambda=\{\lambda_1,\dots,\lambda_N\}$ is the disjoint union of lattice runs $\Gamma_1,\dots,\Gamma_s$, in increasing order and in arbitrary cosets of $\Z$, such that the ranks $r_i$ of $\min\Gamma_i$ satisfy $r_{i+1}\ge(1+\kappa)r_i$ for $2\le i<s$. Then
+\[
+\int_{-1/2}^{1/2}\Bigl|\sum_{j=1}^Na_je(\lambda_jt)\Bigr|\,dt\ \ge\ c\sum_{j=1}^N\frac{|a_j|}j\qquad\text{for all }a_1,\dots,a_N\in\C.
+\]
+\end{theoremE}
+\noindent The constant does not depend on $N$, on the number $s$ of the runs, on their lengths or on their cosets. In particular there is an absolute constant for the sets $\bigcup_{i=1}^m(\theta_i+\{2^i,2^i+1,\dots,2^{i+1}-2\})$ with arbitrary $m$ and $\theta_1,\dots,\theta_m\in[0,1)$, for instance for $\theta_i$ alternating between $0$ and $\frac12$. Here $r_i=2^i-i$, so $r_{i+1}\ge2r_i$, and $\lambda_j-\lambda_1\le2j$. For alternating $\theta_i$ these sets are not covered by Theorems~B, C and~D, and (v) gives only the constant $\frac c m$.
+
+\smallskip
+\noindent\emph{Idea of the proof.} We may assume $\lambda_1=1$; then $j\le\lambda_j\le(Q+1)j$. Let $r(\lambda)$ be the rank of $\lambda\in\Lambda$, $J_k=\{\lambda\in\Lambda:2^k\le r(\lambda)<2^{k+1}\}$ and $p_i=\min\Gamma_i$. The constants $C$ depend only on $Q$ and $\kappa$. \emph{Main step: for all $b_\lambda\in\C$, $\lambda\in J_k$, with $|b_\lambda|\le2^{-k}$ there is a continuous function $T_k$ on $I$, $T_k(\pm\frac12)=0$, with
+\[
+\hat T_k(\lambda)=b_\lambda\ (\lambda\in J_k),\quad\hat T_k(\lambda)=0\ (\lambda\in\Lambda\setminus J_k),\quad|T_k|\le C,\quad\|T_k\|_2\le C2^{-k/2},
+\]
+and $\bigl(\sum_{l=0}^\infty|\hat T_k(y+l)|^2\bigr)^{1/2}\le C2^{2k}y^{-5/2}$ for $y\ge(Q+1)2^{k+2}$.} For $b_\lambda=u_\lambda/r(\lambda)$ we form $F=\sum_kT_kG_k$ with the damping factors $G_k$ of the proof of Theorem~A, now for $|T_k|/C$. Then $|F|\le\frac C\varepsilon$, and as in the part \emph{Pairings} of the proof of Theorem~B, with the last bound for $\hat T_k$ in place of \eqref{eq:psi}, we get $|\hat F(\lambda)-b_\lambda|\le C\varepsilon/r(\lambda)$ for all $\lambda\in\Lambda$. Different runs do not interact, because $\hat T_k$ vanishes on $\Lambda\setminus J_k$. The theorem follows as there.
+
+The functions $T_k$ come from an entire function $S$ of exponential type $\pi$ with simple real zeros, which contain $\Lambda$:
+\[
+\hat T_k(y)=S(y)\sum_{\lambda\in J_k}\frac{b_\lambda}{S'(\lambda)(y-\lambda)} .
+\]
+The zeros in $[p_i,p_{i+1})$ are the points $p_i,p_i+1,\dots,p_{i+1}-g_{i+1}$ with $g_{i+1}\in(\frac14,\frac54]$. So near the change $p_i$ of the coset $S$ behaves like $|y-p_i|^{\alpha_i}$ with $\alpha_i=1-g_i\in[-\frac14,\frac34)$. These powers would accumulate from run to run. They are compensated on the half-axis below $\lambda_1$, where there are no frequencies: the zeros $-n$ are replaced by $-n-\beta(n)$, where $\beta$ changes by $\alpha_i$ between $\frac{p_i}2$ and $2p_i$, and grows by $2$ between $2^{k-1}$ and $2^{k+1}$ (with small changes if $p_i$ or $2^k$ is small). If $S$ is suitably normalized, then by Stirling's formula and a comparison of sums with integrals
+\[
+|S(y)|\approx\delta(y)\,w(y)\,(1+2^{-k}|y|)^{-2},\qquad w(y)=\prod_{y/2\le p_i\le2y}\Bigl(\frac{1+|y-p_i|}{1+y}\Bigr)^{\alpha_i}\quad(y>0),
+\]
+and $w(y)=1$ for $y\le0$. Here $\delta(y)$ is the distance from $y$ to the zeros, and the constants do not depend on $s$. As the $p_i$ grow geometrically, at most one factor of $w(y)$ is not of the order $1$. For data that are bounded by $2^{-k}$ the bounds for $T_k$ need only that $w^2$ and $1/w$ are summable near the $p_i$, that is, $-\frac12<\alpha_i<1$. This interval is longer than $1$, and $\alpha_i$ is determined only modulo $1$; so every change of the coset is allowed. (For arbitrary data in $\ell^2$ one needs $|\alpha_i|<\frac12$, and the change by $\frac12$ is critical.)
+
+\smallskip
+\noindent\emph{Credit.} The dual function is that of McGehee, Pigno and Smith in Nazarov's form. Interpolation by means of entire functions that behave like powers $|y-p|^\alpha$ is standard in the theory of Paley--Wiener spaces, see \cite{LS}. As far as we can tell Theorem~E is new. There is a second proof, with a function $S$ that is a polynomial divided by two Gamma functions and depends only on the runs near $J_k$.
+
 \subsection*{General coefficients}
 \begin{itemize}
 \item[(G1)] \emph{It is enough to treat real coefficients.} Let $C_\R$ be the best constant for $\Delta=1$ and real $a_j$ of any sign. Then $\frac2\pi C_\R\le C(1)\le C_\R$. Indeed, the numbers $\re(\bar\omega a_j)$ are the coefficients of the function $\tilde f$ in the proof above, so $C_\R\sum_j|\re(\bar\omega a_j)|/j\le\int_I|f|$ for every $|\omega|=1$, and the mean of $|\re(\bar\omega a_j)|$ over $\omega$ is $\frac2\pi|a_j|$. (Checked by the hostile audit and by both paper audits.)
@@ -278,12 +309,13 @@ For a finite set $\Lambda=\{\lambda_1<\dots<\lambda_N\}$ let $f=\sum_ja_je(\lamb
 \emph{Numerics} (evidence only). Minimization of $\int_I|f|/W(a)$ over 1-separated sets and coefficients gives values that decrease slowly, from about $0.43$ for $N=8$ to about $0.23$ for $N=512$. They are attained by tapered dilations of the integers with gaps below $2$ and with coefficients of almost constant argument. By Theorem~A the ratio is at least $c_0\cos\alpha$ whenever the arguments of the coefficients lie in an arc of length $2\alpha<\pi$. So such configurations cannot give $C(1)=0$, and very small ratios need arguments that do not fit into an arc of length much less than $\pi$.
 
 \subsection*{What remains open}
-The question as it is asked, for arbitrary complex coefficients: is $C(1)>0$? By (G1) this is the same question for real coefficients of both signs. By (v) and (vi) a negative answer needs frequency sets with unboundedly many gaps at which the fractional part changes fast. By Theorem~D it needs more: for all $K$, $K'$ and $\eta$ and for every $\theta\in\R$ these sets must contain, also after the removal of any $K'$ lattice runs outside $\theta+\Z$, $K+1$ consecutive elements outside $\theta+\Z$ that span less than $K+\eta$. So for every coset of $\Z$ there must be arbitrarily long stretches outside of it in which all gaps are smaller than $1+\eta$. The simplest case that we cannot decide is a union of many dyadic blocks $\theta_i+\{2^i,\dots,2^{i+1}-2\}$ with $\theta_i$ alternating between $0$ and $\frac12$, with arbitrary coefficients.
+The question as it is asked, for arbitrary complex coefficients: is $C(1)>0$? By (G1) this is the same question for real coefficients of both signs. By (v) and (vi) a negative answer needs frequency sets with unboundedly many gaps at which the fractional part changes fast. By Theorem~D it needs more: for all $K$, $K'$ and $\eta$ and for every $\theta\in\R$ these sets must contain, also after the removal of any $K'$ lattice runs outside $\theta+\Z$, $K+1$ consecutive elements outside $\theta+\Z$ that span less than $K+\eta$. So for every coset of $\Z$ there must be arbitrarily long stretches outside of it in which all gaps are smaller than $1+\eta$. By Theorem~E they must also contain, for all $Q\ge1$ and $0<\kappa\le1$, an element with $\lambda_j-\lambda_1>Qj$ or two changes of the coset at ranks $r<r'<(1+\kappa)r$. The simplest case that we cannot decide is a 1-separated union of $n$ runs of $L$ consecutive elements each, alternately in $\Z$ and in $\frac12+\Z$, where both $n$ and $L$ tend to infinity, with arbitrary coefficients.
 
 \medskip
-\noindent Audit records: \texttt{targets/mps-critical-length/AUDIT.md} (Theorems~A--D, (B1)--(B4), the criterion, the elementary bound, (G1)--(G5)), \texttt{targets/mps-inequality/AUDIT.md} ((i)--(vi)).\\
+\noindent Audit records: \texttt{targets/mps-critical-length/AUDIT.md} (Theorems~A--D, (B1)--(B4), the criterion, the elementary bound, (G1)--(G5)), \texttt{targets/mps-alternating-cosets/AUDIT.md} (Theorem~E), \texttt{targets/mps-inequality/AUDIT.md} ((i)--(vi)).\\
 Paper with Theorems~A--D, (B1)--(B4) and~(G1): Curated by Paata Ivanisvili, \emph{Biorthogonal functions and the McGehee--Pigno--Smith inequality for real frequencies} (\texttt{paper/mps-critical-length/main.pdf}, 15~pp.; paper final, passed two independent paper audits). It has the constant $c_0(\rho A)^{3/2}/L^2$ in Theorem~B, and it proves Theorem~D by the second method mentioned above, without the map~$m$.\\
-Paper with (i)--(vi): Curated by Paata Ivanisvili, \emph{On a question of Nazarov about the McGehee--Pigno--Smith inequality at the critical length} (\texttt{paper/mps-inequality/main.pdf}, version~4, 25~pp.; paper final, passed two independent paper audits; version~4 refers to the other paper where its discussion was outdated).
+Paper with (i)--(vi): Curated by Paata Ivanisvili, \emph{On a question of Nazarov about the McGehee--Pigno--Smith inequality at the critical length} (\texttt{paper/mps-inequality/main.pdf}, version~4, 25~pp.; paper final, passed two independent paper audits; version~4 refers to the other paper where its discussion was outdated).\\
+Theorem~E is not contained in these papers. It answers the question at the end of \texttt{paper/mps-critical-length} and Question~9.2 of \texttt{paper/mps-inequality}.
 
 \medskip
 \noindent The proofs in this section were generated using Grok Bot using Grok Build.
@@ -296,6 +328,7 @@ Paper with (i)--(vi): Curated by Paata Ivanisvili, \emph{On a question of Nazaro
 \bibitem{Ing50} A.~E.~Ingham, \emph{A further note on trigonometrical inequalities}, Proc.\ Cambridge Philos.\ Soc.\ \textbf{46} (1950), no.~4, 535--537.
 \bibitem{Kah} J.-P.~Kahane, \emph{Sur les fonctions moyenne-p\'eriodiques born\'ees}, Ann.\ Inst.\ Fourier (Grenoble) \textbf{7} (1957), 293--314, DOI 10.5802/aif.72.
 \bibitem{Avd} S.~A.~Avdonin, \emph{On the question of Riesz bases of exponential functions in $L^2$}, Vestnik Leningrad.\ Univ.\ \textbf{13} (1974), 5--12 (Russian); English transl.\ Vestnik Leningrad Univ.\ Math.\ \textbf{7} (1979), 203--211.
+\bibitem{LS} Yu.~I.~Lyubarskii, K.~Seip, \emph{Complete interpolating sequences for Paley--Wiener spaces and Muckenhoupt's $(A_p)$ condition}, Rev.\ Mat.\ Iberoamericana \textbf{13} (1997), no.~2, 361--376, DOI 10.4171/RMI/224.
 \bibitem{JKS} P.~Jaming, K.~Kellay, C.~Saba, \emph{The Littlewood problem and non-harmonic Fourier series}, Math.\ Ann.\ \textbf{389} (2024), no.~2, 1939--1961, DOI 10.1007/s00208-023-02692-w, arXiv:2303.10919.
 \bibitem{JKSW} P.~Jaming, K.~Kellay, C.~Saba, Y.~Wang, \emph{On $L^1$-norms for non-harmonic trigonometric polynomials with sparse frequencies}, J.\ Fourier Anal.\ Appl.\ \textbf{31} (2025), Paper No.~23, DOI 10.1007/s00041-025-10156-9, arXiv:2409.07093.
 \bibitem{JS} P.~Jaming, C.~Saba, \emph{From Ingham to Nazarov's inequality: a survey on some trigonometric inequalities}, Adv.\ Pure Appl.\ Math.\ \textbf{15} (2024), no.~3, 12--76, arXiv:2311.17714.

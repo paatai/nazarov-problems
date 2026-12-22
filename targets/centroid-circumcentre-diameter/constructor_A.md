@@ -92,7 +92,7 @@ Integrate over u ∈ (0,1). ∎
 
 (4.3)  A_0 := z_0/√3 ∈ G and A_1 := (x'−m)^⊥/(ρ√3) ∈ G.
 
-**Lemma 2 (criterion).** Let E^+ and R be piecewise constant functions of ω with E ≤ E^+ and m(⟨z_0,ω⟩) ≤ R(ω)², let W = {E^+ ≥ 0}, and let E^+ < 0 outside W. For A ∈ G and ω* ∈ W let ϱ(ω) be the radial function of the triangle conv{0,A,R(ω*)ω*}, and
+**Lemma 2 (criterion).** Let E^+ and R > 0 be bounded measurable functions of ω with E ≤ E^+ and m(⟨z_0,ω⟩) ≤ R(ω)², let W = {E^+ ≥ 0}, and let E^+ < 0 outside W. For A ∈ G and ω* ∈ W let ϱ(ω) be the radial function of the triangle conv{0,A,R(ω*)ω*}, and
  P = ∫_WR²E^+dω, N(ω*) = −∫_{W^c}ϱ(ω)²E^+(ω)dω.
 If W = ∅, or if P < inf_{ω*∈W}N(ω*) for some A ∈ G, then (4.2) is false.
 

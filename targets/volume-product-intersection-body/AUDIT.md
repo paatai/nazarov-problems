@@ -82,3 +82,4 @@ Google Scholar has no interface for such queries and was not used. OpenAlex (dai
 ## 8. Later results
 
 - 22 December 2026, 12:11 PT: Problem 8 is answered also for n = 4 (`targets/busemann-petty-8-small-n/AUDIT.md`). In this file "open: n ≥ 4" (head, Section 6) is to be read as "open: n ≥ 5". On the sheet N113 Theorems 1 and 2 are now stated for n = 3 and n = 4; the proof for n = 3 is unchanged.
+- 22 December 2026, 12:29 PT: Problem 8 is answered also for all n ≥ n₀ (`targets/volume-product-global/AUDIT.md`, Section 9). Open: 5 ≤ n < n₀, for bodies without symmetries.

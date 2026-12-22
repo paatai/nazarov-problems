@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+Output of verify_cycles.py, 22 December 2026
+(T,L)=(6,6): cycle of 192 sites, closed True, simple True, unvisited set as required True, detours 0, corner flips 0, turns 172, visited neighbours of an unvisited site [4]: OK
+(T,L)=(6,9): cycle of 432 sites, closed True, simple True, unvisited set as required True, detours 0, corner flips 0, turns 372, visited neighbours of an unvisited site [4]: OK
+(T,L)=(9,12): cycle of 1152 sites, closed True, simple True, unvisited set as required True, detours 0, corner flips 0, turns 979, visited neighbours of an unvisited site [4]: OK
+(T,L)=(12,12): cycle of 1536 sites, closed True, simple True, unvisited set as required True, detours 0, corner flips 0, turns 1334, visited neighbours of an unvisited site [4]: OK
+ALL OK

@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A2 (level 1) — `blind_statements_A2.md` (md5 7f08dbf75aeb9a038a15ce20b80f3e7b)
 
-22 December 2026, from 11:17 PT; first complete version 12:05 PT.
+22 December 2026, from 11:17 PT; first complete version 12:05 PT, final version 12:31 PT.
 
 Read: the statement file and the common rules, nothing else of the target folder. Level 1; the hints were not opened.
 
@@ -12,9 +12,10 @@ Read: the statement file and the common rules, nothing else of the target folder
 |---|---|---|
 | **3** (all d ≥ 3; "Theorem" on the exact solution) | **VALID**, complete own proof | Sections 1–4 |
 | **4** (3 ≤ d ≤ 6) | **VALID**, complete own proof; d = 3 by a maximum principle, d = 4, 5, 6 by an identity | Section 5 |
-| **1** (3 ≤ d ≤ 6) | **VALID** (3 and 4) | Section 6 |
-| **2** (d = 3) | **VALID** (1) | Section 6 |
-| **5** (2 ≤ k ≤ 5) | **VALID** (3 and 4 with d = k+1) | Section 6 |
+| **1** (3 ≤ d ≤ 6) | **VALID** (from 3 and 4) | Section 6 |
+| **2** (d = 3) | **VALID** (from 1) | Section 6 |
+| **5** (2 ≤ k ≤ 5) | **VALID** (from 3 and 4 with d = k+1) | Section 6 |
+| Question (c): Claim 4 for all d? | NOT DECIDED; numerically yes for even d ≤ 24, up to S = 0.99 | Sections 7, 8 |
 
 No correction of a statement is needed. One theorem is imported: the implicit function theorem of X. Saint Raymond (Section 4).
 
@@ -52,7 +53,7 @@ and (2.1) becomes ε²G(ε,S,T), G = ∫_Σ Ψ²∫_0^1 λ·[sin(εΨλ)/(εΨλ
 
 G(0,S,T) = ½|S^{d−2}|·𝔼(T−Cg(St))², ∂_T²G(0,S,T) = |S^{d−2}|.
 
-Hence for small ε there is exactly one critical point T(ε,S) in a fixed interval, it is smooth in (ε,S), and T(0,S) = C𝔼g(St). By the Brunn–Minkowski inequality A(u,·)^{1/(d−1)} is concave where A > 0, so a critical point is a global maximum: M_K(u) = κ_{d−1}−ε²G(ε,S,T(ε,S)). Put
+Here and below S stays in a compact subinterval of (0,1), and g in a bounded set. Hence for small ε there is exactly one critical point T(ε,S) in a fixed interval, it is smooth in (ε,S), and T(0,S) = C𝔼g(St). By the Brunn–Minkowski inequality A(u,·)^{1/(d−1)} is concave where A > 0, so a critical point is a global maximum: M_K(u) = κ_{d−1}−ε²G(ε,S,T(ε,S)). Put
 
 **𝒩_ε(g)(S) = 2|S^{d−2}|^{−1}G(ε,S,T(ε,S)), 𝒩_0(g)(S) = (1−S²)Var g(St).**  (2.3)
 
@@ -185,11 +186,11 @@ W := A^{−1}V_* = Σ_{j≥0}S^{2j}/λ(2j) ≥ 1, Ẇ = Σ2jS^{2j}/λ(2j) > 0 on
 
 Cov(ln t,t^{2j})/λ(2j) = (ln λ)′(2j)−(ln λ)′(0) increases in j and is positive, since ln λ is strictly convex; Cov(t^{2i},t^{2k}) ≤ λ(2j); and 1/λ(2j) ≤ C(1+j)^α. So |c_j| ≤ C(j^α+Σ|c_i||c_k|), and the majorant series y = C(Σj^αx^j+y²) converges for small x. Hence g_* is a solution on some interval (0,S_*), S_* < S_0, and there ġ_* > 0 if S_* is small.
 
-**5.4. A start that is constant near 0.** For small η > 0 let g_η ∈ C^∞ be nondecreasing, g_η = g_* on [η,S_*), g_η constant on (0,η/2]. Put S_a = S_*/4, S_b = S_*/2. Changing g_* on (0,η) changes A(g) and A(g²) at S ≥ S_a/2 only by ∫_0^η(…)(1−x²/S²)^{α−1}dx/S = O(η ln²η), together with all derivatives in S. Let V_η = Var g_η(St), let κ be a smooth cut-off function with κ = 1 for S ≤ S_b and κ = 0 for S ≥ ¾S_*, and
+**5.4. A start that is constant near 0.** For small η > 0 let g_η = g_* on [η,S_*) and ġ_η(S) = ζ(S/η)ġ_*(S), where ζ is a smooth nondecreasing function, ζ = 0 on [0,½], ζ > 0 on (½,1], ζ = 1 on [1,∞). So g_η is smooth and nondecreasing, constant on (0,η/2], and 0 ≤ ġ_η ≤ C. Put S_a = S_*/4, S_b = S_*/2. Changing g_* on (0,η) changes A(g) and A(g²) at S ≥ S_a/2 only by ∫_0^η(…)(1−x²/S²)^{α−1}dx/S = O(η ln²η), together with all derivatives in S. Let V_η = Var g_η(St), let κ be a smooth cut-off function with κ = 1 for S ≤ S_b and κ = 0 for S ≥ ¾S_*, and
 
 V^η = V_*+κ(V_η−V_*), W^η = A^{−1}V^η.
 
-Then V^η = V_* for S ≥ ¾S_*, V^η = V_η for S ≤ S_b. Let S_1 < S_2 < 1. As η → 0, W^η → W in C^1[S_a,S_2]: near S the function κ(V_η−V_*) is small in C^3, and for x < S_a/2 it is at most C(1+ln²x) in modulus and tends to 0 pointwise, while its weight in A^{−1} at S ≥ S_a is at most Cx dx. So for small η
+Then V^η = V_* for S ≥ ¾S_*, V^η = V_η for S ≤ S_b. Let S_1 < S_2 < 1. As η → 0, W^η → W in C^1[S_a,S_2]: on [S_a/2,S_2] the function κ(V_η−V_*) is small in C^4; for x < S_a/2 it is bounded, since V_η(x) ≤ 𝔼(g_η(x)−g_η(xt))² ≤ C𝔼(ln t)², it tends to 0 pointwise, and its weight in A^{−1} at S ≥ S_a (and in the derivative) is at most Cx dx. So for small η
 
 W^η ≥ ½ and Ẇ^η > 0 on [S_a,S_2].
 
@@ -201,7 +202,7 @@ A^{−1} uses only the past; so for S ≤ S_b the function g_η satisfies (5.1) 
 
 (m = A(m+φ) means m = ΣAⁿφ up to the constant m_0 = m(−∞).) κ_0 is continuous on (0,∞), bounded on [1,∞), with κ_0(r) = O(r^{α−1}), κ_0′(r) = O(r^{α−2}) at 0.
 
-*Local solutions.* As long as W^η+Γ(m) stays above a positive constant, (5.2) is a Volterra equation with a contraction on short intervals [s_c,s_c+ℓ] in C^0: if δφ is supported there, then |Δδm(r)| ≤ C‖δφ‖min(r^{1/2},ℓ^{1/2}) for α = ½ and ≤ C‖δφ‖rℓ^{1/2} for α = 3/2; so |δΓ| ≤ C‖δφ‖ℓ^{1/2}(1+ln(1/ℓ)). For α = 1 the equation is explicit, for α = 2 it is the ordinary differential equation m̈ = −4ṁ+3(W^η+(2/3)ṁ²)^{1/2}. *Smoothness.* If φ ∈ C^{k,θ}, then m gains α derivatives and Γ(m) is in C^{k,θ+0.49} (split the integral over r at the size of the increment); as φ is bounded below, φ gains 0.49 derivatives in each step. So φ ∈ C^∞ on the whole interval of existence; at s_b nothing happens, since (5.1) holds on both sides.
+*Local solutions.* As long as W^η+Γ(m) stays above a positive constant, (5.2) is a Volterra equation with a contraction on short intervals [s_c,s_c+ℓ] in C^0: if δφ is supported there, then |Δδm(r)| ≤ C‖δφ‖min(r^{1/2},ℓ^{1/2}) for α = ½ and ≤ C‖δφ‖rℓ^{1/2} for α = 3/2; so |δΓ| ≤ C‖δφ‖ℓ^{1/2}(1+ln(1/ℓ)). For α = 1 the equation is explicit, for α = 2 it is the ordinary differential equation m̈ = −4ṁ+3(W^η+(2/3)ṁ²)^{1/2}. *Smoothness.* If φ ∈ C^{k,θ}, then m gains α derivatives and Γ(m) is in C^{k,θ+0.49}: for an increment h the differences of Δ are at most C·min(h,r)^{θ′} if the function is in C^{θ′}, and one splits the integral over r at r = h. As φ is bounded below, φ gains 0.49 derivatives in each step. So φ ∈ C^∞ on the whole interval of existence; at s_b nothing happens, since (5.1) holds on both sides.
 
 *No breakdown for α = 1, 3/2, 2.* Γ ≥ 0, so φ² ≥ W^η ≥ ½. If Φ(s) = sup_{s′≤s}φ, then for α > 1 we have |ṁ| ≤ ∫|κ_0′(r)|Φ(s−r)dr and Γ(m) ≤ C sup_{s′≤s}|ṁ|², because ∫r²Π dr < ∞. So Φ(s) ≤ C+C∫|κ_0′(r)|Φ(s−r)dr, and by Gronwall's inequality φ is bounded on bounded intervals.
 
@@ -219,7 +220,7 @@ So in all four cases there is g = m+φ ∈ C^∞((0,S_2]), constant near 0, with
 
 ## 6. Claims 1, 2 and 5
 
-**Claim 1.** Let S_0 = √(1−a_1²), S_1 = √(1−a_0²), and let g_0 be the function of Claim 4. Claim 3 gives ε_1 > 0. Let δ = ½|S^{d−2}|ε_1². For c_1 ∈ (κ_{d−1}−δ,κ_{d−1}) take ε with ½|S^{d−2}|ε² = κ_{d−1}−c_1. K is not a ball, since M_K < P_K for some directions. ∎
+**Claim 1.** Let S_0 = √(1−a_1²), S_1 = √(1−a_0²), and let g_0 be the function of Claim 4. Claim 3 gives ε_1 > 0, depending on 𝒲. Let δ = ½|S^{d−2}|ε_1². For c_1 ∈ (κ_{d−1}−δ,κ_{d−1}) take ε with ½|S^{d−2}|ε² = κ_{d−1}−c_1. K is not a ball, since M_K < P_K for some directions. ∎
 
 **Claim 2.** Let d = 3, choose a_0 and 1−a_1 so small that 4π(a_0+1−a_1) < δ, and take K from Claim 1, c_2 = κ_2 = π. The set {a_0 ≤ |⟨u,e⟩| ≤ a_1} is compact, and its complement has the measure 4π(a_0+1−a_1). ∎
 
@@ -229,4 +230,24 @@ So in all four cases there is g = m+φ ∈ C^∞((0,S_2]), constant near 0, with
 
 ## 7. Answers to the questions
 
-(a) All five claims are true. (b) See Section 9. (c) **Not decided by a proof.** The restriction d ≤ 6 comes from the positivity of Γ: for α > 2 the operator A^{−1}−1 has an order above 2, and Γ is no longer a positive form. Numerically the solution g ~ a ln S of 5.3 for even d ≤ 12 exists up to S = 0.995 without a breakdown, and φ² ≥ W along it. So I expect that the answer is yes for all d. By Section 4 this would give Claims 1 and 5 without the restriction on d and k.
+(a) All five claims are true. (b) See Section 9. (c) **Not decided by a proof.** The restriction d ≤ 6 comes from the positivity of Γ: for α > 2 the operator A^{−1}−1 has an order above 2, and Γ is no longer a positive form. Numerically the solution g ~ a ln S of 5.3 for even d ≤ 24 exists up to S = 0.99 without a breakdown, g and m increase, and φ² ≥ W along it (Section 8). So I expect that the answer is yes for all d. By Section 4 this would give Claims 1 and 5 without the restriction on d and k.
+
+## 8. Numerical tests (`code_blind_A2/`; evidence only, no part of a proof)
+
+- `geometry.py`: for d = 3, 4, 5, 6 and ε = 0.04, 0.02 the quotient of κ_{d−1}−M_K and its leading term in (2.3) is 1.000–1.002, and the quotient of ξ₊−ξ₋ and its leading term in (3.1) is 0.99–1.02. `variation_refined.py`: formula (3.2) against difference quotients, 4–5 digits.
+- `linear_theory.py` (d = 4): for the function f of Section 3.2 we get ḣ/ε = β on (0,1) up to 3·10^{−12}, and ḣ(−ξ)/ε = −β up to the expected relative error O(ε); the derivative of 𝒩_ε agrees with (3.4), where (3.3) is used, up to one unit of the last printed digit (10^{−6}; the values are of the size 10^{−3}).
+- `exact_solution.py` (d = 4, ε = 0.005, 0.01, 0.02, S ∈ [0.4,0.6]): Newton's method with the right inverse of Section 3 and with smoothing. One step makes |𝒩_ε(g)−1| about ten times smaller (from 5·10^{−5}, 2·10^{−4}, 8·10^{−4} to 6·10^{−6}, 1·10^{−5}, 6·10^{−5}); then the error stays at the level of the noise and of the fixed smoothing. g changes by at most 0.004. Without smoothing the corrections are useless, because f contains two derivatives of the solution of (3.6); with the other sign in Section 3.3 the forward solution breaks down.
+- `claim4_check.py`: the kernels π, Π and the identity (5.1) for α = ½, 3/2 (errors below 10^{−22}); for d = 3 the forward solution up to S = 0.99: m increases, φ ≥ 0.80. `claim4_even.py`: every even d from 6 to 24 up to S = 0.99, φ²/W ≥ 1 (for d ≥ 20 the solver gave overflow warnings in its difference approximation of the Jacobian). `series.py`: the coefficients c_j of 5.3; for every tested d ≥ 5 (5 to 10, 12, 15, 20, 30, 60, 200) some of them are negative, so positivity of the coefficients is not a way to Claim 4.
+
+## 9. Literature (question (b))
+
+Searched on 22 December 2026, 12:10–12:12 and 12:29–12:30 PT, after the proofs were written down (four web searches). **I know no source that contains Claim 1 or Claim 2 for d = 3, and I found none. One point could not be cleared up; see the fourth item.**
+
+- F. Nazarov, D. Ryabogin, A. Zvavitch, *Non-uniqueness of convex bodies with prescribed volumes of sections and projections*, arXiv:1112.3976: Bonnesen asked in 1929 whether P_K and M_K determine K ⊂ ℝ³; "in any dimension d ≥ 3, it is not even known whether the conditions M_K ≡ c_1, P_K ≡ c_2 are incompatible for c_1 < c_2". Theorem 2 there: for even d ≥ 4 there are two essentially different bodies of revolution with equal M_K, equal P_K and equal central sections; it does not say that these functions are constant.
+- M. A. Alfonseca, F. Nazarov, D. Ryabogin, V. Yaskin, *Analysis and geometry near the unit ball: proofs, counterexamples, and open questions* (2023; read in the authors' copy). Problem 1: is there a body K ⊂ ℝ³, not a ball, with constant M_K and constant P_K? Problem 2: are there two bodies in ℝ³ with equal M_K and equal P_K that do not differ by a rigid motion? Both are credited to Bonnesen, and "We do not know the answer to any of these questions even in a small neighborhood of the unit ball." Claims 1 and 2 are an approximate version of a positive answer to Problem 1 near the ball. They do not answer it, because the directions near the axis and near the equator are excluded.
+- If M_K and P_K are equal to the same constant, then K is a ball; the survey of D. Ryabogin, V. Yaskin and A. Zvavitch, *Harmonic analysis and uniqueness questions in convex geometry* (after Question 10), mentions a proof of Nazarov. This explains the condition c_1 < c_2.
+- **Not cleared up.** The report of the BIRS workshop 26w5574, *Applications of Harmonic Analysis to Convex Geometry* (26 April – 1 May 2026), says in its overview that the interaction of harmonic analysis and convex geometry "has led to the resolution of numerous long-standing problems, including the Busemann–Petty problem, the Klee and Bonnesen problems", and gives no statement and no reference. This may mean only the even dimensions (Theorem 2 quoted above). It may also mean a newer result for d = 3, which I did not find. A body K ⊂ ℝ³, not a ball, with constant M_K and constant P_K would contain Claim 2. **So the present status of Problem 1 has to be clarified before Claim 2 is called new.**
+- F. Nazarov, D. Ryabogin, A. Zvavitch, *An asymmetric convex body with maximal sections of constant volume*, arXiv:1201.0393 (J. Amer. Math. Soc. 27 (2014)): for every d ≥ 3 there is a body of revolution, not a ball, with constant M_K. The theorem says nothing about P_K.
+- Lemma 1 is known in substance: bodies of constant brightness come from odd perturbations of the surface area measure, and for bodies of revolution the equation is linear in p^{d−1} and can be solved explicitly. This is done, for one cubic b, in A. Zvavitch, arXiv:2608.29505, Lemma 4.1.
+
+*Disclosures.* (1) The source of the imported theorem was looked up at 11:48–11:50 PT, before the proofs were written; the queries named only that theorem. The site of the journal refused a download. I read the statement in the text of the article that the search tool returned, where the first of the three estimates is garbled; I took it from a later article that repeats the hypotheses (Bull. Korean Math. Soc. 40 (2003), no. 2, 289 ff.). I did not read the proof. (2) No search showed text from a copy of this repository. (3) Of the sources in this section I read only the passages quoted here and, in arXiv:2608.29505, Lemma 4.1 with its proof. (4) At 12:31 PT, after the last change of the mathematical text, a `git status` of this folder showed me the names of other files in it. I opened none of them.

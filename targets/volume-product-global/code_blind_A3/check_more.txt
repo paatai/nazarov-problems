@@ -1,0 +1,1 @@
+n= 12: 69 bodies, largest n^2 D(M)/delta = 6.241 for q=6 l_1.0-sum, size ratio 0.2;  near the ball, degree 4: 3.600

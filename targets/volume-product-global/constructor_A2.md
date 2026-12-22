@@ -164,3 +164,13 @@ For every body $D_M\le C(\log n)^4/n$. So $K^\circ$ is close to a ball $B$ in vo
 inequality shows that $K$ is closer to $B$ than any power of $1/n$, and that all central sections of $K$ are almost equal; so the density of $S_K$ is almost constant. By the arithmetic--geometric
 mean inequality $h_K-(1-\varepsilon)|x|$ is subharmonic, which bounds $h_K$ from above. Then all errors are controlled by $S=\int|\nabla G|^2d\sigma$, and one gets $S\le\frac CnS$, so $S=0$.
 ```
+
+# Errata after the audit (22 December 2026)
+
+The text above is the audited version (md5 7ceb5cd33c77326a36a8f3374988b6b3); it was not changed. Hostile audit A2 (`audit_hostile_A2.md`) found no error and requires no mathematical change. Corrections of wording:
+
+1. *Section 8, first item.* The cases n = 3 (`targets/volume-product-intersection-body`) and n = 4 (`targets/busemann-petty-8-small-n`) are recorded. Open for Problem 8: 5 ≤ n < n₀, for bodies without symmetries.
+2. *Section 6.* In (iii) the condition R ≥ 1 is not needed. The relation f = det H almost everywhere, of which (i) proves the part that is used, is known.
+3. *Section 11.* Read "closer to B than any fixed power of 1/n, if n is large" instead of "than any power of 1/n".
+4. *References to* [A]. The file with its errata has the md5 7858a6983bf5d9406e7dffcaf743bb38. By erratum E1 there, (Q3) holds with (log n)² instead of (log n)⁴; here only nb → 0 is used.
+5. *Sheet text.* The sheet N113 has another text: the outline of the second proof (`blind_reconstruction_A2.md`), and a short description of this one.

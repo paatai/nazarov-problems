@@ -194,3 +194,11 @@ Problem 8.4 asks whether $\log C(E,\Lambda)=o(n^2)$ for $L\asymp n$ levels of ho
 3. Lemma R (ii): only $n|D(h')|$ is used; for this the *attached* holes must be counted by (D2), not by their hull.
 4. Lemma F (1): the covering argument. It uses $\rho_j\le\frac{c_0}A$ and $|B|\le10$, $d_a\le\Theta d_b$ for fat batches.
 5. The claim in Lemma F for thin batches: Lemma T is applied to the set $S$, not to single arcs.
+
+## Note after the check (22 December 2026, 12:35 PT)
+
+Added by the recorder; the text above is unchanged (md5 of the checked version `9c8cdadfd6406e4dab5c358c9add009a`). The status line at the top is outdated: a second reader found another proof of Theorem X before he read this one, then checked this proof line by line, and found it VALID without a fix, with both corollaries (`check_theorem_X.md`).
+
+1. *The hypothesis $d_1\le\frac\mu4$ is not needed in Theorem X* (his remark, verified by the recorder). It is used in two places only. In Lemma R (i) one has $d_a\le d_1\le|I|=A\mu$ in its place; then the measure is at most $\frac{2.02\cdot10^{-3}}Ad_1\le0.0021\,\mu$ for $a=1$ and at most $\frac{2.02\cdot10^{-3}}A(\frac12|I|+|I|)\le0.0031\,\mu$ for $a\ge2$. In Section 7, $|J|\ge|I|-2.4\,\varepsilon d_1\ge(1-\frac{2.4}{200})|I|\ge0.988\,|I|\ge\frac\mu2$. So in Corollary X2 the conditions $d_1\le\frac\mu4$ and $d_1\le|I|/24$ can be dropped as well, and the exceptional probability is at most $\frac{13}{(n+1)^2}$.
+2. *More than $n$ scales.* For $L\le Kn$, $K>1$, the proof of (P) gives $(1-\frac1n)^L\ge0.3649^K$, so $|E|\ge\frac12\cdot0.3649^K|I|$ with probability at least $1-\frac{2\cdot0.3649^{-2K}}{(n+1)^2}$. With the first part of Corollary X2 this gives $\log C(E,\Lambda)\le C_Kn\log n$ if $n|I|$ is large enough in terms of $K$.
+3. The first part of Corollary X2 holds for all $\Lambda$ with $R(\Lambda)\le n\mu$, if $n\mu\ge1$ (take $R=n\mu$; only $C$ changes). This contains the case $n=\lfloor8R/\mu\rfloor$ of Problem 8.4.

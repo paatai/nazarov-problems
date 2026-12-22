@@ -76,12 +76,12 @@ int main(int argc, char **argv) {
   for (int l = 0; l < nl; l++) { f[l].assign((N+1)*(N+1), -INFINITY); B[l] = f[l]; for (int i = 0; i <= N; i++) { B[l][ix(i, i)] = 0; for (int j = i+1; j <= N; j++) f[l][ix(i, j)] = LAM[l]*CU[ix(i, j)]+(-JL[ix(i, j)]); }
     for (int i = 0; i <= N; i++) for (int j = i+1; j <= N; j++) { double b = f[l][ix(i, j)]; for (int k = i+1; k < j; k++) b = max(b, B[l][ix(i, k)]+f[l][ix(k, j)]); B[l][ix(i, j)] = b; } }
   fesetround(FE_TONEAREST);
+  vector<double> RH; /* breakpoints of rho0; they contain the nodes of the table */ { for (size_t i = 0; i+1 < T0.size(); i++) { int k = ceil((T0[i+1]-T0[i])/drho-1e-9); for (int j = 0; j < k; j++) RH.push_back(T0[i]+(T0[i+1]-T0[i])*j/k); } RH.push_back(T0.back()); }
   // cells of R: beta' constant = MU for small R, then steps of about dbeta in beta
-  vector<double> RC{1.0}; double Rm = up(MSTAR); { double R = 1.0, st = 0.02; while (R < Rm) { double b0 = max(MU, betaLo(R)), R1 = min(R+st, Rm); while (R1-R > 2e-5 && max(MU, betaLo(min(R1, lo(MSTAR))))-b0 > dbeta) R1 = R+0.7*(R1-R); R = R1; RC.push_back(R); } }
-  vector<double> RH; { for (size_t i = 0; i+1 < T0.size(); i++) { int k = ceil((T0[i+1]-T0[i])/drho-1e-9); for (int j = 0; j < k; j++) RH.push_back(T0[i]+(T0[i+1]-T0[i])*j/k); } RH.push_back(T0.back()); }
+  vector<double> RC{1.0}; double Rm = up(MSTAR); { double R = 1.0, st = 0.02; while (R < Rm) { double b0 = max(MU, betaLo(R)), R1 = min(R+st, Rm); for (double x : RH) if (x >= rlo-0.02 && x <= rhi+0.02 && x > R && x < R1) { R1 = x; break; } while (R1-R > 2e-5 && max(MU, betaLo(min(R1, lo(MSTAR))))-b0 > dbeta) R1 = R+0.7*(R1-R); R = R1; RC.push_back(R); } }
   if (part == 0) printf("# E %.3f nodes %d (largest gap %.5f) lambda %d R-cells %zu rho-cells %zu, last rho %.7f >= M_* : %d\n", E, N+1, dmaxUp, nl, RC.size()-1, RH.size()-1, RH.back(), (int)arb_gt(A(RH.back()).v, MSTAR.v));
   long cells = 0, empty = 0, voids = 0, bad = 0; double worst = INFINITY; double piLo = lo(PI);
-  for (size_t rc = 0; rc+1 < RC.size(); rc++) { if ((int)(rc%nparts) != part) continue; double Rw[2] = {RC[rc], RC[rc+1]}; double be = max(MU, betaLo(Rw[0])); A BE(be), RA[2] = {A(Rw[0]), A(Rw[1])};
+  for (size_t rc = 0; rc+1 < RC.size(); rc++) { if ((int)(rc%nparts) != part || RC[rc+1] <= rlo) continue; double Rw[2] = {RC[rc], RC[rc+1]}; double be = max(MU, betaLo(Rw[0])); A BE(be), RA[2] = {A(Rw[0]), A(Rw[1])};
     // geometry at P for every cell a of r* (a = -1: [0,b1])
     int na = mid+1; struct G { bool usable; int pHi, qLo; vector<int> qA, qB; vector<double> lUP[2][2], iUP[2][2], lPV[2][2], iPV[2][2], cUP, cPU; double da2, sw2, cw2; A w[2]; V2 P[2]; }; vector<G> g(na);
     for (int a = -1; a < mid; a++) { G &h = g[a+1]; A r0 = a < 0 ? A(0) : ph[a], r1 = ph[a+1]; h.w[0] = r0+HPI; h.w[1] = r1+HPI; h.usable = lo(PI-h.w[1]) > 0.02; if (!h.usable) continue;
@@ -100,7 +100,7 @@ int main(int argc, char **argv) {
       for (int e = 0; e < 2; e++) for (int k = 0; k < 2; k++) { h.lUP[e][k].assign(N+1, INFINITY); h.iUP[e][k].assign(N+1, 0); h.lPV[e][k] = h.lUP[e][k]; h.iPV[e][k] = h.iUP[e][k];
         for (int p = from; p <= h.pHi; p++) { V2 U{RA[k]*sn[p], RA[k]*cs[p]}; h.lUP[e][k][p] = up(dist(U, h.P[e])); h.iUP[e][k][p] = lo(edgeI(U, h.P[e])); }
         for (int q = h.qLo; q <= N; q++) { V2 V{RA[k]*sn[q], RA[k]*cs[q]}; h.lPV[e][k][q] = up(dist(h.P[e], V)); h.iPV[e][k][q] = lo(edgeI(h.P[e], V)); } } }
-    for (size_t ro = 0; ro+1 < RH.size(); ro++) { double r0w[2] = {RH[ro], RH[ro+1]}; if (r0w[0] > Rw[1] || r0w[1] < rlo || r0w[0] > rhi) continue; A R0[2] = {A(r0w[0]), A(r0w[1])};
+    for (size_t ro = 0; ro+1 < RH.size(); ro++) { double r0w[2] = {RH[ro], RH[ro+1]}; if (r0w[0] >= Rw[1] || r0w[1] <= rlo || r0w[0] >= rhi) continue; A R0[2] = {A(r0w[0]), A(r0w[1])};
       A tm = Sqrt(R0[1]*R0[1]/(A(MU)*A(MU))-A(1)); 
       vector<double> lF[2][2], gF[2][2]; vector<double> cF(N+1, 0), cE(N+1, 0); vector<char> okF(N+1, 1), okE(N+1, 1);
       for (int p = 0; p <= N; p++) { okF[p] = !provedLess(R0[1], RA[0]*(Cos(phr(p))-tm*Sin(phr(p)))); okE[p] = !provedLess(R0[1], RA[0]*(-Cos(phl(p))-Sin(phl(p)))); }
@@ -122,7 +122,7 @@ int main(int argc, char **argv) {
         if (provedLess(R0[1], RA[0]*(Cos(q1)-tm*Sin(q1)))) { empty++; continue; }
         { A m1 = Sin(q0)/BE+Cos(q0)/RA[0], m2 = Sin(q1)/BE+Cos(q1)/RA[0]; A dd = q1-q0; A sup = A(max(up(m1), up(m2)))/(A(1)-dd*dd/A(8)); if (provedLess(sup, A(1)/R0[1])) { empty++; continue; } }
         cells++; bool useP = h.usable; int from = max(a, 0);
-        vector<char> endA(N+1, 0), endB(N+1, 0), a0A(N+1, 0); double lPE[2][2], iPE[2][2], FC_l[2][2], FC_i[2][2], cPE = 0;
+        vector<char> endA(N+1, 0), endB(N+1, 0), a0A(N+1, 0); double lPE[2][2], iPE[2][2], cPE = 0; vector<double> CL[2][2], CI[2][2]; for (int e = 0; e < 2; e++) for (int i = 0; i < 2; i++) { CL[e][i].assign(N+2, -INFINITY); CI[e][i].assign(N+2, 0); }
         if (useP) {
           bool closedB = false; for (int p = from; p <= h.pHi && useP; p++) { A r = phr(p);
             if (!provedLess(r, h.w[0])) endA[p] = 1; else { A i0 = invX(r, RA[1], rEnd, xEnd, h.w[0]), i1 = invX(r, RA[1], rEnd, xEnd, h.w[1]); endA[p] = !(provedLess(A(1)/BE, i0) && provedLess(A(1)/BE, i1)); }
@@ -132,12 +132,19 @@ int main(int argc, char **argv) {
               r = phl(p); A dd = h.w[1]-h.w[0], infl = A(1)/(A(1)-dd*dd/A(8)); A i0 = invX(r, RA[0], PI, R0[0], h.w[0])*infl, i1 = invX(r, RA[0], PI, R0[0], h.w[1])*infl;
               if (provedLess(i0, A(1)/BE) && provedLess(i1, A(1)/BE)) closedB = true; else { endB[p] = 1; if (h.qB[p] <= N && !provedLess(h.w[1], phl(h.qB[p]))) { useP = false; break; } } } }
           cPE = up(A(2)*A(max(0.0, up(BE*A(h.cw2)-R0[0])))*A(h.da2)*A(h.sw2));
-          for (int e = 0; e < 2; e++) for (int i = 0; i < 2; i++) { V2 E0{A(0), -R0[i]}; lPE[e][i] = up(dist(h.P[e], E0)); iPE[e][i] = lo(R0[i]*Log(h.P[e].z/(A(2)*R0[i]))); A Z(zeta); V2 VV{Z, -R0[i]-Z}; FC_l[e][i] = up(dist(h.P[e], VV)+Sqrt(A(2))*Z); FC_i[e][i] = lo(edgeI(h.P[e], VV)+R0[i]*Log(Z/(A(2)*R0[i]))); }
+          for (int e = 0; e < 2; e++) for (int i = 0; i < 2; i++) { V2 E0{A(0), -R0[i]}; lPE[e][i] = up(dist(h.P[e], E0)); iPE[e][i] = lo(R0[i]*Log(h.P[e].z/(A(2)*R0[i])));  }
+          // type (C): upper bound z# of zeta_U over all positions that belong to the node p (index p; index N+1: U = A0), then the edges P -> V(z#) -> -A0
+          { A wb = Hull(h.w[0], h.w[1]), rb = Hull(RA[0], RA[1]), ob = Hull(R0[0], R0[1]); V2 Pb = pt(BE, wb); A DP = ob+Pb.z+Pb.s;
+            for (int p = 0; p <= N+1; p++) { if (p <= N && !endB[p]) continue; if (p == N+1 && a >= 0) continue; double zb = -INFINITY; int m = 4; A r1 = p <= N ? phl(p) : A(0), r2 = p <= N ? phr(p) : A(B1);
+              for (int j = 0; j < m; j++) { V2 U = pt(p <= N ? rb : Hull(R0[0], RA[1]), Hull(r1+(r2-r1)*A(j)/A(m), r1+(r2-r1)*A(j+1)/A(m))); A DU = ob+U.z+U.s, dn = DU-DP; if (arb_is_nonpositive(dn.v)) continue;
+                zb = max(zb, arb_is_positive(dn.v) ? min(zeta, up((Pb.z*DU-U.z*DP)/dn)) : zeta); }
+              if (!(zb > 0)) continue; A Z(zb); for (int e = 0; e < 2; e++) for (int i = 0; i < 2; i++) { V2 VV{Z, -R0[i]-Z}; CL[e][i][p] = up(dist(h.P[e], VV)+Sqrt(A(2))*Z); CI[e][i][p] = lo(edgeI(h.P[e], VV)+R0[i]*Log(Z/(A(2)*R0[i]))); } } }
           if (a < 0) for (int q = h.qLo; q <= N; q++) { A t = phl(q); if (!provedLess(h.w[1], t)) { a0A[q] = 1; continue; } A z0 = Hull(A(0), A(B1)), x0 = Hull(R0[0], RA[1]); A i0 = invX(z0, x0, t, RA[1], h.w[0]), i1 = invX(z0, x0, t, RA[1], h.w[1]); a0A[q] = !(provedLess(A(1)/BE, i0) && provedLess(A(1)/BE, i1)); } }
-        if (!useP) voids++;
-        double lA0P[2][2] = {{0}}, iA0P[2][2] = {{0}}, lA0V = 0; bool a0B = false; (void)lA0V;
-        if (useP && a < 0) { a0B = true; for (int e = 0; e < 2; e++) for (int i = 0; i < 2; i++) { V2 A0{A(0), R0[i]}; lA0P[e][i] = up(dist(A0, h.P[e])); iA0P[e][i] = lo(R0[i]*Log(h.P[e].z/(A(2)*R0[i]))); } }
-        fesetround(FE_UPWARD); double best = -INFINITY; int bl = -1;
+        double lA0P[2][2] = {{0}}, iA0P[2][2] = {{0}}, lA0V = 0; bool a0B = false; int q0B = N+1; (void)lA0V;
+        if (useP && a < 0) { a0B = true;                                                     // arcs A0, P, V_q: convex at P only if the chord from A0 to V_q is below P
+          for (int q = N; q >= h.qLo; q--) { A t = phr(q), dd = h.w[1]-h.w[0], infl = A(1)/(A(1)-dd*dd/A(8)); if (!provedLess(h.w[1], t)) break; A i0 = invX(A(0), R0[0], t, RA[0], h.w[0])*infl, i1 = invX(A(0), R0[0], t, RA[0], h.w[1])*infl; if (provedLess(i0, A(1)/BE) && provedLess(i1, A(1)/BE)) break; q0B = q; }
+          if (q0B <= N && !provedLess(h.w[1], phl(q0B))) { printf("a0B: neighbour of P in the interval of w\n"); exit(1); } for (int e = 0; e < 2; e++) for (int i = 0; i < 2; i++) { V2 A0{A(0), R0[i]}; lA0P[e][i] = up(dist(A0, h.P[e])); iA0P[e][i] = lo(R0[i]*Log(h.P[e].z/(A(2)*R0[i]))); } }
+        fesetround(FE_UPWARD); double best = -INFINITY; int bl = -1; bool useP0 = useP; for (int att = 0; att < (useP0 ? 2 : 1) && best < 0; att++) { useP = useP0 && att == 0;
         for (int st = 0; st < 2*nl && best < 0; st++) { int l = lg+((st&1) ? -(st+1)/2 : st/2); if (l < 0 || l >= nl) continue; double la = LAM[l], sl = INFINITY;
           for (int i = 0; i < 2 && sl > best; i++) for (int k = 0; k < 2 && sl > best; k++) { const vector<double> &S = St[4*l+2*i+k], &W = En[4*l+2*i+k]; double R = Rw[k], F = -INFINITY; const double *BB = B[l].data(), *ff = f[l].data();
             for (int v = max(a, 0); v <= a+1; v++) { if (a >= 0 && !(S[v] > -INFINITY)) continue; double Gm = -INFINITY;
@@ -147,13 +154,13 @@ int main(int argc, char **argv) {
                   int qa = h.qA[p]; if (p >= h.qLo) m = max(m, W[p]); for (int q = max(p+1, h.qLo); q <= qa; q++) m = max(m, R*ff[ix(p, q)]+W[q]);
                   if (endA[p] && okE[p]) m = max(m, la*lF[i][k][N-p]+(-gF[i][k][N-p])+cE[p]);
                   if (endB[p]) for (int e = 0; e < 2; e++) { double t = -INFINITY; for (int q = max(h.qB[p], h.qLo); q <= N; q++) t = max(t, la*h.lPV[e][k][q]+(-h.iPV[e][k][q])+W[q]);
-                    t = max(t, la*lPE[e][i]+(-iPE[e][i])+cPE); t = max(t, la*FC_l[e][i]+(-FC_i[e][i])+cPE); m = max(m, la*h.lUP[e][k][p]+(-h.iUP[e][k][p])+h.cUP[p]+h.cPU[p]+t); }
+                    t = max(t, la*lPE[e][i]+(-iPE[e][i])+cPE); if (CL[e][i][p] > 0) t = max(t, la*CL[e][i][p]+(-CI[e][i][p])+cPE); m = max(m, la*h.lUP[e][k][p]+(-h.iUP[e][k][p])+h.cUP[p]+h.cPU[p]+t); }
                   Gm = max(Gm, pre+m); }
                 if (a < 0) { for (int q = h.qLo; q <= N; q++) if (a0A[q]) Gm = max(Gm, la*lF[i][k][q]+(-gF[i][k][q])+cF[q]+W[q]);
-                  if (a0B) for (int e = 0; e < 2; e++) { double t = max(la*lPE[e][i]+(-iPE[e][i]), la*FC_l[e][i]+(-FC_i[e][i]))+cPE; for (int q = h.qLo; q <= N; q++) t = max(t, la*h.lPV[e][k][q]+(-h.iPV[e][k][q])+W[q]); Gm = max(Gm, la*lA0P[e][i]+(-iA0P[e][i])+t); } } }
+                  if (a0B) for (int e = 0; e < 2; e++) { double t = la*lPE[e][i]+(-iPE[e][i])+cPE; if (CL[e][i][N+1] > 0) t = max(t, la*CL[e][i][N+1]+(-CI[e][i][N+1])+cPE); for (int q = q0B; q <= N; q++) t = max(t, la*h.lPV[e][k][q]+(-h.iPV[e][k][q])+W[q]); Gm = max(Gm, la*lA0P[e][i]+(-iA0P[e][i])+t); } } }
               F = max(F, a < 0 ? Gm : S[v]+Gm); if (a < 0) break; }
             double tot = F+la*cLen+la*cAx+tar[i]+(-la)*piLo; sl = min(sl, -tot); }                  // tot <= 0 is needed
-          if (sl > best) { best = sl; bl = l; } }
-        fesetround(FE_TONEAREST); if (bl >= 0) lg = bl; worst = min(worst, best);
-        if (!(best >= 0)) { bad++; if (verbose || bad < 40) printf("FAIL rho [%.5f,%.5f] R [%.5f,%.5f] be %.4f a %d r* %.4f slack %.5f lam %.3f useP %d\n", r0w[0], r0w[1], Rw[0], Rw[1], be, a, a < 0 ? 0 : arf_get_d(arb_midref(ph[a].v), ARF_RND_NEAR), best, bl < 0 ? 0 : LAM[bl], (int)useP); } } } }
+          if (sl > best) { best = sl; bl = l; } } }
+        fesetround(FE_TONEAREST); if (bl >= 0) lg = bl; worst = min(worst, best); if (!useP) voids++;
+        if (!(best >= 0)) { bad++; if (verbose || bad < 40 || !(best > -1e9)) printf("FAIL rho [%.5f,%.5f] R [%.5f,%.5f] be %.4f a %d r* %.4f slack %.5f lam %.3f useP %d\n", r0w[0], r0w[1], Rw[0], Rw[1], be, a, a < 0 ? 0 : arf_get_d(arb_midref(ph[a].v), ARF_RND_NEAR), best, bl < 0 ? 0 : LAM[bl], (int)useP); } } } }
   printf("part %d/%d: cells %ld (P not used in %ld), empty %ld, not accepted %ld, smallest slack among the first accepted lambda %.6f\n", part, nparts, cells, voids, empty, bad, worst); return bad ? 2 : 0; }

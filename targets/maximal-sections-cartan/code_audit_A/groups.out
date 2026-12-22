@@ -1,0 +1,9 @@
+SO(2)xSO(7) invariant at x and -x: 91.28193387380806 91.28193387380806
+U(2)xU(3) invariant at x and -x: 30.605203125444078 30.605203125444078
+SO(5) on so(5) invariant at x and -x: 966.4936487544401 966.4936487544401
+U(5) on Lambda^2 invariant at x and -x: 4498.068002983501 4498.068002983501
+g=1: rotation by pi in the dihedral group of order 2g: False
+g=2: rotation by pi in the dihedral group of order 2g: True
+g=3: rotation by pi in the dihedral group of order 2g: False
+g=4: rotation by pi in the dihedral group of order 2g: True
+g=6: rotation by pi in the dihedral group of order 2g: True

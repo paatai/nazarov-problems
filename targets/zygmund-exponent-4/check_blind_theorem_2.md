@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Second reading of Theorem 2 of `blind_reconstruction_A.md` (dust without the factor $A$)
 
-Target `zygmund-exponent-4`, problem N133. 22 December 2026, 12:19 PT. Object: Section 6 of `blind_reconstruction_A.md` (md5 `3a288c9828deeab7e8e2ff7f3439a991`), which was added there after the blind proofs and is marked "one reader only; needs a second check". The reader of this file is the author of the hostile audits; both audit reports were final (12:16 PT) before he opened the blind report.
+Target `zygmund-exponent-4`, problem N133. 22 December 2026, 12:20 PT. Object: Section 6 of `blind_reconstruction_A.md` (md5 `3a288c9828deeab7e8e2ff7f3439a991`), which was added there after the blind proofs and is marked "one reader only; needs a second check". The reader of this file is the author of the hostile audits; both audit reports were final (12:16 PT) before he opened the blind report.
 
 ## Verdict: VALID (Theorem 2 and its Corollary). No gap, no correction.
 

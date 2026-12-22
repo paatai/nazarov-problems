@@ -40,12 +40,13 @@
 
 \title[Almost centered maximal operators]{Lower bounds for almost centered maximal operators\\ that do not decay with the dimension}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\date{Version 2, 22 December 2026}
 
-\subjclass[2020]{Primary 42B25; Secondary 31B05, 52A20, 60G44, 60J65}
-\keywords{almost centered maximal operator, uncentered maximal function, lower bounds, dimension-free constants, convex bodies, heat semigroup, Doob's inequality, Besov norms, superharmonic functions, fixed points}
+\subjclass[2020]{Primary 42B25; Secondary 31B05, 52A20, 60G44, 60G50, 60J65}
+\keywords{almost centered maximal operator, uncentered maximal function, lower bounds, dimension-free constants, convex bodies, heat semigroup, Doob's inequality, Besov norms, superharmonic functions, fixed points, critical exponent, random walks}
 
 \begin{abstract}
-Let $K\subset\R^n$ be a symmetric convex body and $0\le\lambda\le1$. For $f\ge0$ let $M_\lambda f(x)$ be the supremum of the averages of $f$ over the bodies $a+rK$ with $\|x-a\|_K\le\lambda r$; so $M_0$ is the centered and $M_1$ the uncentered maximal operator of $K$. Ivanisvili, Jaye and Nazarov proved that $\|M_\lambda f\|_p\ge(1+\eps)\|f\|_p$ for $0<\lambda\le1$ and $1<p<\infty$. Their $\eps=\eps(n,p,\lambda)>0$ decays exponentially with $n$, and they did not know the true dependence. We show that there is no decay: $\|M_\lambda f\|_p^p\ge(1+c_p\lambda^{2\max(p,3)})\|f\|_p^p$ with $c_p>0$ depending only on $p$, for all $n$, all $K$ and all $0<\lambda\le1$. For $p\ge3$ we also show that $\|M_\lambda f-f\|_p\ge c_p\lambda^2\|f\|_p$; here the order in $\lambda$ is best possible. The proof uses neither a covering lemma nor a maximal theorem for the averages over the dilates of $K$. We compare these averages with the heat semigroup. If $f$ oscillates, a shift of the center along the gradient of the heat extension of $f$ gives a gain. If the oscillation of $f$ is small at every scale, the gain comes from an exact form of Doob's inequality for continuous martingales. We also treat the dependence on $\lambda$ for fixed $n$. For every $K$ the best $\eps$ is at least $c(n,p)\lambda^2$. Let $p_0(K)$ be the supremum of the exponents $p$ for which such an inequality holds for $M_0$; for Euclidean balls and $n\ge3$ it is $\frac n{n-2}$. If $p<p_0(K)$, then there is no decay as $\lambda\to0$. If $p>p_0(K)$, then, with constants that depend on $K$ and $p$, the best $\eps$ is of the order $\lambda^2$ if the boundary of $K$ is of class $C^3$, for example for Euclidean balls, and for polytopes it is at most $C\lambda^2\log\frac2\lambda$.
+Let $K\subset\R^n$ be a symmetric convex body and $0\le\lambda\le1$. For $f\ge0$ let $M_\lambda f(x)$ be the supremum of the averages of $f$ over the bodies $a+rK$ with $\|x-a\|_K\le\lambda r$; so $M_0$ is the centered and $M_1$ the uncentered maximal operator of $K$. Ivanisvili, Jaye and Nazarov proved that $\|M_\lambda f\|_p\ge(1+\eps)\|f\|_p$ for $0<\lambda\le1$ and $1<p<\infty$. Their $\eps=\eps(n,p,\lambda)>0$ decays exponentially with $n$, and they did not know the true dependence. We show that there is no decay: $\|M_\lambda f\|_p^p\ge(1+c_p\lambda^{2\max(p,3)})\|f\|_p^p$ with $c_p>0$ depending only on $p$, for all $n$, all $K$ and all $0<\lambda\le1$. For $p\ge3$ we also show that $\|M_\lambda f-f\|_p\ge c_p\lambda^2\|f\|_p$; here the order in $\lambda$ is best possible. The proof uses neither a covering lemma nor a maximal theorem for the averages over the dilates of $K$. We compare these averages with the heat semigroup. If $f$ oscillates, a shift of the center along the gradient of the heat extension of $f$ gives a gain. If the oscillation of $f$ is small at every scale, the gain comes from an exact form of Doob's inequality for continuous martingales. We also treat the dependence on $\lambda$ for fixed $n$. For every $K$ the best $\eps$ is at least $c(n,p)\lambda^2$. Let $p_0(K)$ be the supremum of the exponents $p$ for which such an inequality holds for $M_0$; for Euclidean balls and $n\ge3$ it is $\frac n{n-2}$. If $p<p_0(K)$, then there is no decay as $\lambda\to0$. If $p>p_0(K)$, then, with constants that depend on $K$ and $p$, the best $\eps$ is of the order $\lambda^2$ if the boundary of $K$ is of class $C^3$, for example for Euclidean balls, and for polytopes it is at most $C\lambda^2\log\frac2\lambda$. For Euclidean balls and $p=\frac n{n-2}$ it is of the order $\lambda$.
 \end{abstract}
 
 \maketitle
@@ -105,7 +106,7 @@ Let $n\ge1$ and $1<p<\infty$, and let $K\subset\R^n$ be a symmetric convex body.
 \textup{(c)} If $K$ is a Euclidean ball, $n\ge3$ and $p>\frac n{n-2}$, then $\eps^*_K(p,\lambda)\le C(n,p)\,\lambda^2$ for all $0<\lambda\le1$, with $C(n,p)<\infty$.
 \end{theorem}
 
-So for every $K$ and $p$ there are two cases. If $\eps^*_K(p,0)>0$, then there is no decay as $\lambda\to0$, because $M_\lambda\ge M_0$. If $\eps^*_K(p,0)=0$, then $c'(n,p)\lambda^2\le\eps^*_K(p,\lambda)\le(1+\lambda)^n-1$ with $c'(n,p)>0$. The first case occurs for all $K$ if $n\le2$, and also if $n\ge3$ and $p<\frac n{n-2}$ \cite{Zb,CLI}. For Euclidean balls, $n\ge3$ and $p\ge\frac n{n-2}$ the second case occurs \cite{Ko,IJN,CLI}, and for $p>\frac n{n-2}$ the order of $\eps^*_K(p,\lambda)$ is exactly $\lambda^2$ by (a) and (c). By linear invariance the same is true for ellipsoids.
+So for every $K$ and $p$ there are two cases. If $\eps^*_K(p,0)>0$, then there is no decay as $\lambda\to0$, because $M_\lambda\ge M_0$. If $\eps^*_K(p,0)=0$, then $c'(n,p)\lambda^2\le\eps^*_K(p,\lambda)\le(1+\lambda)^n-1$ with $c'(n,p)>0$. The first case occurs for all $K$ if $n\le2$, and also if $n\ge3$ and $p<\frac n{n-2}$ \cite{Zb,CLI}. For Euclidean balls, $n\ge3$ and $p\ge\frac n{n-2}$ the second case occurs \cite{Ko,IJN,CLI}, and for $p>\frac n{n-2}$ the order of $\eps^*_K(p,\lambda)$ is exactly $\lambda^2$ by (a) and (c). For $p=\frac n{n-2}$ it is exactly $\lambda$; this is Theorem~\ref{thm:critical} in Section~\ref{sec:critical}. By linear invariance the same is true for ellipsoids. So for ellipsoids the order of $\eps^*_K(p,\lambda)$ as $\lambda\to0$ is known for all $n$ and $p$: it is $1$ if $n\le2$ or $p<\frac n{n-2}$, $\lambda$ if $n\ge3$ and $p=\frac n{n-2}$, and $\lambda^2$ if $n\ge3$ and $p>\frac n{n-2}$.
 
 For other bodies we use the critical exponent of the centered operator, which was introduced by Zbarsky \cite{Zb}:
 \[
@@ -138,11 +139,11 @@ For fixed $\lambda<1$, large $p$ and other bodies, for example cubes, the questi
 
 For Euclidean balls and $\lambda=1$ the best constant in \eqref{eq:lower} is $(\frac p{p-1})^{1/p}$ in every dimension \cite[item~(ix)]{N029}. So in this case there is equality in the last inequality of Theorem~\ref{thm:upper}. For cubes Theorem~\ref{thm:upper} is part of \cite[Theorem~A]{UMD}, and for cubes and $n\ge2$ it is not known whether there is equality for $\lambda=1$.
 
-\emph{The centered operator.} For Euclidean balls, $n\ge3$ and $p>\frac n{n-2}$ the superharmonic function $\min(1,|x|^{2-n})$ is a fixed point of $M_0$ in $L^p(\R^n)$ \cite{Ko,IJN}, and so $\eps_K^*(p,0)=0$. Zbarsky \cite[Theorem~1]{Zb} proved $\eps^*_K(p,0)>0$ for $n\le2$, all $K$ and all $1<p<\infty$; for $n=1$ see also \cite{IZ,PL}. For $n\ge3$ and $p$ close to $1$ the same follows from the lower bound for $M_1$, as noted in \cite[Section~1]{IZ} and \cite[Section~1]{Zb}. For all $K$ and the whole range $1<p<\frac n{n-2}$ it was proved in \cite[Theorem~1]{CLI}, and for Euclidean balls it is false for $p=\frac n{n-2}$ \cite[Theorem~2]{CLI}. The constants in \cite[Theorem~1]{CLI} do not depend on $K$. Theorem~\ref{thm:small}(b) is elementary. For Euclidean balls and $p>\frac n{n-2}$ the best previous upper bound for $\eps^*_K(p,\lambda)$ was of the order $\lambda$ \cite[Theorem~I]{UMD}. For $\eps^*_K(p,0)=0$ and fixed $n$ no quantitative lower bound for $\eps^*_K(p,\lambda)$ as $\lambda\to0$ was known \cite[Section~11]{UMD}.
+\emph{The centered operator.} For Euclidean balls, $n\ge3$ and $p>\frac n{n-2}$ the superharmonic function $\min(1,|x|^{2-n})$ is a fixed point of $M_0$ in $L^p(\R^n)$ \cite{Ko,IJN}, and so $\eps_K^*(p,0)=0$. Zbarsky \cite[Theorem~1]{Zb} proved $\eps^*_K(p,0)>0$ for $n\le2$, all $K$ and all $1<p<\infty$; for $n=1$ see also \cite{IZ,PL}. For $n\ge3$ and $p$ close to $1$ the same follows from the lower bound for $M_1$, as noted in \cite[Section~1]{IZ} and \cite[Section~1]{Zb}. For all $K$ and the whole range $1<p<\frac n{n-2}$ it was proved in \cite[Theorem~1]{CLI}, and for Euclidean balls it is false for $p=\frac n{n-2}$ \cite[Theorem~2]{CLI}, although $M_0$ has no fixed point $f\ne0$ in $L^p(\R^n)$ for this $p$ \cite{Ko}. The constants in \cite[Theorem~1]{CLI} do not depend on $K$. Theorem~\ref{thm:small}(b) is elementary. For Euclidean balls and $p>\frac n{n-2}$ the best previous upper bound for $\eps^*_K(p,\lambda)$ was of the order $\lambda$ \cite[Theorem~I]{UMD}. For $\eps^*_K(p,0)=0$ and fixed $n$ no quantitative lower bound for $\eps^*_K(p,\lambda)$ as $\lambda\to0$ was known \cite[Section~11]{UMD}.
 
 \emph{Upper bounds for operator norms.} The norm of $M_0$ on $L^p(\R^n)$ is bounded independently of $n$ for Euclidean balls and $p>1$ (Stein \cite{St82,SS}), for all $K$ and $p=2$ (Bourgain \cite{Bo86a}), for all $K$ and $p>\frac32$ (Bourgain \cite{Bo86b}, Carbery \cite{Ca}), for the unit balls of $\ell^n_q$, $1\le q<\infty$, and $p>1$ (M\"uller \cite{Mu}), and for cubes and $p>1$ (Bourgain \cite{Bo14}). See the survey \cite{DGM}, and \cite{KMPW} and the unrefereed preprint \cite{KNW} for discrete analogues. These theorems do not give lower bounds for $\nm{M_\lambda f}_p/\nm f_p$. But one idea is common: in Bourgain's proof for $p=2$ the averages over $x+rK$ are compared with the Poisson semigroup, by means of the decay of the Fourier transform of $\one_K$. We compare them with the heat semigroup; Gaussian kernels play a similar role in \cite{Bo14}, see \cite[Section~8]{DGM}. We do not need a bound for a maximal function of the difference; a bound in $\ell^p$ over the dyadic scales suffices. This is elementary, and it works for all $K$ and all $p>2$.
 
-As far as we know, Theorem~\ref{thm:main} and its refinement Theorem~\ref{thm:rho}, Theorem~\ref{thm:upper} for bodies other than cubes, Theorem~\ref{thm:small}(a) and~(c), Theorem~\ref{thm:bodies}, and the results of Section~\ref{sec:joint} are new. The problem sheet \cite{N029} contains Theorems~\ref{thm:main}--\ref{thm:bodies}, with short versions or sketches of the proofs.
+As far as we know, Theorem~\ref{thm:main} and its refinement Theorem~\ref{thm:rho}, Theorem~\ref{thm:upper} for bodies other than cubes, Theorem~\ref{thm:small}(a) and~(c), Theorem~\ref{thm:bodies}, Theorem~\ref{thm:critical}, and the results of Section~\ref{sec:joint} are new. (Section~\ref{sec:critical} was added in version~2 of this paper.) The problem sheet \cite{N029} contains Theorems~\ref{thm:main}--\ref{thm:bodies} and~\ref{thm:critical}, with short versions or sketches of the proofs.
 
 \subsection{Ideas of the proofs}
 \emph{Theorem~\ref{thm:main}.} By a linear change of variables we may assume that the uniform distribution on $K$ has the identity as its covariance matrix. Then $K$ contains the Euclidean unit ball. Let $u_t=e^{t\Delta/2}f$, $h=M_\lambda f-f$ and
@@ -165,7 +166,9 @@ For fixed $n$ an alternative of this kind is used in \cite{IJN}. By \cite[Lemma~
 
 \emph{Theorem~\ref{thm:bodies}.} Let first $F$ be a fixed point of $M_0$. Then $F$ is superharmonic. We compare the average of $F$ over $v+K$, $\nm v_K\le\lambda$, with $F(0)$. The body $v+K$ consists of $(1-\lambda)K$ and a thin layer. The average over $(1-\lambda)K$ is at most $F(0)$. The mass of the layer can be swept into the interior of $v+K$, by means of a non-negative function that vanishes outside $v+K$. Since $F$ is superharmonic, it follows that the average over $v+K$ exceeds $F(0)$ by at most $C\lambda$ times the mean oscillation of $F$ on $v+K$. A power $F^\theta$, $0<\theta<1$, gains a multiple of the square of the oscillation. So $M_\lambda(F^\theta)\le(1+C\lambda^2)F^\theta$. For polytopes a logarithm comes from the faces of dimension $n-2$. If $p>p_0(K)$, then there are functions which are almost fixed by $M_0$ in $L^{p_1}(\R^n)$, $p_0(K)<p_1<p$. A compactness argument shows that their powers with the exponent $\frac{p_1}p$ do what we need.
 
-Sections~\ref{sec:prelim}--\ref{sec:proof} contain the proof of Theorem~\ref{thm:main}. Theorem~\ref{thm:upper} is proved in Section~\ref{sec:upper}, Theorem~\ref{thm:small} in Section~\ref{sec:lambda} and Theorem~\ref{thm:bodies} in Section~\ref{sec:bodies}. Section~\ref{sec:joint} treats Euclidean balls, and Section~\ref{sec:open} contains open problems.
+\emph{Theorem~\ref{thm:critical}.} We call $r^{n-2}$ times the supremum of the averages of $f$ over the balls $B(x,r')$, $r'\ge r$, the flux of $f$ at $(x,r)$. If $f$ is a fixed point of $M_0$, then $f$ is superharmonic, the flux does not decrease in $r$ up to a constant factor, and the fluxes of separated balls add up. We prove inequalities of this kind for every $f$, with an error that is an integral of $M_\lambda f-f$. For this purpose we use random walks that jump from a point $z$ to a uniformly distributed point of a ball with the center $z$; such a jump costs at most $M_\lambda f(z)-f(z)$. The shift of the center that is admissible for $M_\lambda$ improves the monotonicity: towards small scales the flux decreases at least like $r^\beta$, where $\beta\ge c\lambda$. By a stopping time argument we decompose $f$ into \emph{chains}. A chain consists of all places and scales near a given ball at which the flux is at least a small fixed part of the flux of this ball, and it has at most $C/\lambda$ dyadic scales. The parts of $f$ above a chain are small peaks. One of the inequalities for random walks shows that the sum of the $p$-th powers of their fluxes is small in comparison with the $p$-th power of the flux of the chain, and so the sum over all chains is controlled by $M_\lambda f-f$. The tools are standard: random walks on balls and the potentials of their occupation measures, stopping times, and Vitali's covering lemma.
+
+Sections~\ref{sec:prelim}--\ref{sec:proof} contain the proof of Theorem~\ref{thm:main}. Theorem~\ref{thm:upper} is proved in Section~\ref{sec:upper}, Theorem~\ref{thm:small} in Section~\ref{sec:lambda} and Theorem~\ref{thm:bodies} in Section~\ref{sec:bodies}. Sections~\ref{sec:joint} and~\ref{sec:critical} treat Euclidean balls, and Section~\ref{sec:open} contains open problems.
 
 \subsection*{Notation}
 $|x|$ is the Euclidean norm of $x\in\R^n$, $B$ is the closed Euclidean unit ball, $B(a,r)=a+rB$, and $|E|$ is the Lebesgue measure of $E$. For functions with values in a Euclidean space, in particular for gradients and for matrices with the Hilbert--Schmidt norm $|\cdot|$, $\nm F_p$ is the norm of $|F|$ in $L^p(\R^n)$. $\nabla F$ is the matrix of all first derivatives of $F$, $D^2u=\nabla\nabla u$. $C_p$ and $c_p$ denote positive constants that depend only on $p$ and may change from line to line; $p'=\frac p{p-1}$. All functions $f$ to which a maximal operator is applied are non-negative.
@@ -831,11 +834,347 @@ Since $3\rho<1$, $J_1\le9\rho^2\le3\nu$. If $s\ge\sqrt\nu$, then $e^{C_1\nu/s^2}
 
 For the cube $\varrho_K^2=3$ for all $n$, and Theorem~\ref{thm:rho} gives no more than Theorem~\ref{thm:main}. For the cross-polytope $\varrho_K^2\ge\frac n2$, and the lower bounds in Proposition~\ref{prop:joint} hold, with the same proof.
 
+\section{Euclidean balls: the critical exponent}\label{sec:critical}
+
+Let $K$ be a Euclidean ball, $n\ge3$ and $p=\frac n{n-2}$. By Theorem~\ref{thm:small} and Section~\ref{ss:upperfixed} the order of $\eps^*_K(p,\lambda)$ as $\lambda\to0$ lies between $\lambda^2$ and $\lambda$. In this section we show that it is $\lambda$.
+
+\begin{theorem}\label{thm:critical}
+Let $n\ge3$ and $p=\frac n{n-2}$, and let $K$ be a Euclidean ball in $\R^n$. There is $c_n>0$, depending only on $n$, such that
+\begin{equation}\label{eq:critical}
+\nm{M_\lambda f}_p^p\ge(1+c_n\lambda)\,\nm f_p^p\qquad\text{for all }0\le\lambda\le1\text{ and }0\le f\in L^p(\R^n).
+\end{equation}
+Consequently $c_n'\lambda\le\eps^*_K(p,\lambda)\le(1+\lambda)^n-1$ with $c_n'>0$ depending only on $n$.
+\end{theorem}
+
+By linear invariance the same is true for ellipsoids. The upper bound was proved in Section~\ref{ss:upperfixed}. In the rest of this section we prove \eqref{eq:critical}. We may assume $K=B$. Let $q=p-1=\frac2{n-2}$, so that
+\begin{equation}\label{eq:exponents}
+(n-2)q=2,\qquad(n-2)p=n .
+\end{equation}
+In this section $C\ge1$ and $c>0$ denote constants that depend only on $n$ and may change from line to line; other dependences are indicated. For $a\in\R$ let $a_+=\max(a,0)$.
+
+\subsection{Reductions, and the flux}\label{ss:flux}
+The operator $M_\lambda$ is sublinear and bounded on $L^p(\R^n)$, so both sides of \eqref{eq:critical} depend continuously on $f\in L^p(\R^n)$. We may therefore assume that $f$ is continuous with compact support and $f\ne0$. Since $M_\lambda$ increases with $\lambda$, it is enough to consider $0<\lambda\le\lambda_0$, where $\lambda_0\in(0,1]$ depends only on $n$. Let $F=M_\lambda f$ and $g=F-f$. As $M_\lambda$ commutes with translations and $|M_\lambda f-M_\lambda\tilde f|\le\sup|f-\tilde f|$, the function $F$ is bounded and continuous, and
+\begin{equation}\label{eq:cost}
+A_rf(x)\le F(x)=f(x)+g(x),\qquad g(x)\ge0\qquad(x\in\R^n,\ r>0).
+\end{equation}
+Since $f\le F$, we have $F^p-f^p\ge F^p-fF^q=gF^q$. So it suffices to prove
+\begin{equation}\label{eq:goal}
+\int f^p\dd x\le\frac C\lambda\,G,\qquad G=\int gF^q\dd x .
+\end{equation}
+For $x\in\R^n$ and $r>0$ let
+\[
+S_r(x)=\sup_{r'\ge r}A_{r'}f(x),\qquad\vp(x,r)=r^{n-2}S_r(x).
+\]
+We call $\vp(x,r)$ the \emph{flux} of $f$ at $(x,r)$. For $f(y)=|y-x|^{2-n}$ it does not depend on $r$. The function $S_r(x)$ is continuous in $(x,r)$ and does not increase in $r$, and $S_r(x)\le F(x)$ and $S_r(x)\le Cr^{-n}\nm f_1$. Since $B(x,r')\subset B(x',r'+|x-x'|)$,
+\begin{equation}\label{eq:move}
+S_r(x)\le\Bigl(1+\frac{|x-x'|}r\Bigr)^nS_r(x').
+\end{equation}
+
+\begin{lemma}[growth of the flux]\label{lem:growth}
+There are $\lambda_0\in(0,1]$ and $C_1\ge1$, depending only on $n$, and for every $\lambda\in(0,\lambda_0]$ a number $\beta\in(0,\frac{n-2}2)$ with $\beta\ge c\lambda$, such that for all $y\in\R^n$ and $0<r<R$
+\begin{equation}\label{eq:growth}
+\vp(y,r)\le C_1\Bigl(\frac rR\Bigr)^\beta\vp(y,R)+C_1\int_{|w-y|<R}\frac{g(w)\dd w}{\max(|w-y|,r)^2} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $y\in\R^n$ and $r>0$ let $b(y,r)=\int_{r/e<|w-y|<r}f(w)|w-y|^{-2}\dd w$. We first show that for $R\ge e^2r$
+\begin{equation}\label{eq:shells}
+b(y,er)\le C\Bigl(\frac rR\Bigr)^\beta b(y,R)+C\int_{r<|w-y|<R}\frac{g(w)}{|w-y|^2}\dd w .
+\end{equation}
+Let $y=0$. The ball with the center $(1-\frac\lambda4)w$ and the radius $\frac{|w|}4$ is admissible in the definition of $M_\lambda f(w)$, so the average of $f$ over it is at most $f(w)+g(w)$. We take averages over the spheres $|w|=e^\ell$. Let $h(\ell)$ and $k(\ell)$ be $e^{(n-2)\ell}$ times the averages of $f$ and $g$ over this sphere, let $U$ be uniformly distributed in $B$, let $\theta$ be a unit vector and $u=\log|(1-\frac\lambda4)\theta+\frac14U|$; so $|u|<1$. By rotational invariance $\E[e^{-(n-2)u}h(\ell+u)]\le h(\ell)+k(\ell)$. Hence for every bounded Borel function $\psi\ge0$ with compact support
+\begin{equation}\label{eq:dualL}
+\int h\,\mathsf L\psi\dd\ell+\int k\,\psi\dd\ell\ge0,\qquad\mathsf L\psi(\ell)=\psi(\ell)-\E\bigl[e^{-(n-2)u}\psi(\ell-u)\bigr].
+\end{equation}
+The operator $\mathsf L$ multiplies $e^{-a\ell}$ by $1-z(a)$, where $z(a)=\E e^{(a-n+2)u}$ is a convex function of $a$. We have $z(n-2)=1$, and $z(0)=(1-\frac\lambda4)^{2-n}\ge1+c\lambda$, since $|\cdot|^{2-n}$ is harmonic outside the origin. For $\lambda=0$ the function $z$ is strictly convex and $z(0)=z(n-2)=1$, so $z(a_1)<1$ for $a_1=\frac{n-2}2$. By continuity $z(a_1)\le1-c$ for $0<\lambda\le\lambda_0$, if $\lambda_0$ is small. So there is $\beta\in(0,a_1)$ with $z(\beta)=1$. As $|z'|\le C$ on $[0,a_1]$ and $z(0)-z(\beta)\ge c\lambda$, we have $\beta\ge c\lambda$. Let $t=\ell-\log r$, $T=\log\frac Rr\ge2$ and $\psi_1=e^{-\beta t}-e^{-a_1t}$, and let $\psi=\psi_1$ for $0<t<T$ and $\psi=0$ otherwise. Since $\psi_1<0$ for $t<0$, we have for $0<t<T-1$
+\[
+\mathsf L\psi\le\psi_1(t)-\E\bigl[e^{-(n-2)u}\psi_1(t-u)\bigr]=-(1-z(a_1))\,e^{-a_1t}\le-c\,e^{-a_1t}.
+\]
+Moreover $\mathsf L\psi\le\psi\le e^{-\beta t}\le C(\frac rR)^\beta$ for $T-1\le t<T$, and $\mathsf L\psi\le0$ for all other $t$. We insert this in \eqref{eq:dualL} and use $\psi\le1$. Since $h\dd\ell$ and $k\dd\ell$ are constant multiples of the images of $f|w|^{-2}\dd w$ and $g|w|^{-2}\dd w$ under the map $w\mapsto\log|w|$, this gives \eqref{eq:shells}.
+
+Now let $0<r<R$, and let $\varrho\ge r$ be such that $S_r(y)=A_\varrho f(y)$. If $\varrho\ge R$, then $S_r(y)=S_R(y)$ and $\vp(y,r)=(\frac rR)^{n-2}\vp(y,R)$. Let $\varrho<R$. It suffices to prove
+\begin{equation}\label{eq:growth2}
+\varrho^{n-2}A_\varrho f(y)\le C\Bigl(\frac\varrho R\Bigr)^\beta\vp(y,R)+C\int_{|w-y|<R}\frac{g(w)\dd w}{\max(|w-y|,\varrho)^2},
+\end{equation}
+because we can multiply this by $(\frac r\varrho)^{n-2}\le(\frac r\varrho)^\beta\le1$. If $R\le16\varrho$, use $A_\varrho f(y)\le16^nA_Rf(y)$. Let $R>16\varrho$. We take the average of \eqref{eq:shells}, with $\varrho$ in place of $r$, $\frac R2\ge e^2\varrho$ in place of $R$ and the center $v$ in place of $y$, over $v\in B(y,4\varrho)$. If $w\in B(y,\varrho)$, then all $v$ with $\varrho<|w-v|<e\varrho$ belong to $B(y,4\varrho)$; so the left side becomes at least $c\varrho^{-2}\int_{B(y,\varrho)}f=c\varrho^{n-2}A_\varrho f(y)$. For the first term on the right, $b(v,\frac R2)\le CR^{-2}\int_{B(y,R)}f\le C\vp(y,R)$. In the second term $|w-v|<\frac R2$ implies $|w-y|<R$, and the average of $|w-v|^{-2}\one_{\{|w-v|>\varrho\}}$ over $v\in B(y,4\varrho)$ is at most $C\max(|w-y|,\varrho)^{-2}$. This proves \eqref{eq:growth2}.
+\end{proof}
+
+The size of $\lambda$ is used only in this lemma, and the factor $(\frac rR)^\beta$ only in the proof of Lemma~\ref{lem:chain}\textup{(b)}, where we count the scales of a chain. This is the origin of the factor $\frac1\lambda$ in \eqref{eq:goal}.
+
+\subsection{Two inequalities from random walks}\label{ss:walks}
+Let $\Omega$ be an open ball, and let $\rho:\Omega\to(0,\infty)$ be a Borel function that is bounded and bounded below by a positive number. Let $X_0$ be uniformly distributed on a ball $B(x,D)\subset\Omega$. Given $X_0,\dots,X_j$ with $X_j\in\Omega$, let $X_{j+1}$ be uniformly distributed on $B(X_j,\rho(X_j))$, and let $T$ be the first $j$ with $X_j\notin\Omega$. The conditional mean of $|X_{j+1}-x|^2-|X_j-x|^2$ is $\frac n{n+2}\rho(X_j)^2$, and so $\E T<\infty$. Let
+\[
+V(E)=\E\sum_{j<T}\one_E(X_j)\qquad(E\subset\Omega)
+\]
+be the occupation measure, and let $A_\rho\phi(z)=A_{\rho(z)}\phi(z)$. For every bounded Borel function $\phi$
+\begin{equation}\label{eq:dynkin}
+\E\phi(X_0)=\E\phi(X_T)+\int_\Omega(\phi-A_\rho\phi)\dd V .
+\end{equation}
+The measure $V$ has the density
+\begin{equation}\label{eq:density}
+v(\xi)=\frac{\one_{B(x,D)}(\xi)}{|B(x,D)|}+\int_{\{z\in\Omega:\,|z-\xi|<\rho(z)\}}\frac{\dd V(z)}{|B(z,\rho(z))|}\qquad(\xi\in\Omega),
+\end{equation}
+and $v$ is bounded. For $r>0$ let $\Gamma_r(y)$ be $|y|^{2-n}$ minus the average of $|\cdot|^{2-n}$ over $B(y,r)$. The function $|\cdot|^{2-n}$ is superharmonic on $\R^n$, and harmonic outside the origin. So $0\le\Gamma_r(y)\le|y|^{2-n}$, $\Gamma_r(y)$ does not decrease in $r$, and $\Gamma_r(y)=0$ for $|y|\ge r$. Moreover
+\begin{equation}\label{eq:Gammar}
+\Gamma_r(y)\ge c\,r^{2-n}\qquad(|y|\le\tfrac r2),
+\end{equation}
+because $\Gamma_r(y)=|y|^{2-n}-r^{2-n}\bigl(\frac n2-\frac{n-2}2\frac{|y|^2}{r^2}\bigr)$ for $|y|\le r$; this decreases in $|y|$, and for $|y|=\frac r2$ it is $r^{2-n}\bigl(2^{n-2}-\frac n2+\frac{n-2}8\bigr)>0$. We apply \eqref{eq:dynkin} to $\min(|\cdot-\xi|^{2-n},m)$ and let $m\to\infty$. Since $v$ is bounded, we obtain
+\begin{equation}\label{eq:potential}
+\E|X_0-\xi|^{2-n}=\E|X_T-\xi|^{2-n}+\int_\Omega\Gamma_{\rho(z)}(z-\xi)\dd V(z)\qquad(\xi\in\R^n).
+\end{equation}
+
+\begin{lemma}[number of visits]\label{lem:visits}
+\textup{(i)} Let $0<c_1\le1$, let $A$ be a ball of radius $a$, and let $\rho\ge c_1a$ on $A\cap\Omega$. Then $V(A\cap\Omega)\le C(n,c_1)(\frac aD)^{n-2}$.
+
+\textup{(ii)} Let $\Omega$ be the interior of $B(x,11D)$, and let $\rho\le6D$ and $|\rho(z)-\rho(z')|\le\frac12|z-z'|$ on $\Omega$. Then $v\le CD^{2-n}\rho^{-2}$ on $\Omega$, and $v\ge cD^{2-n}\rho^{-2}$ on $B(x,3D)$.
+\end{lemma}
+
+\begin{proof}
+(i) We cover $A$ by $C(n,c_1)$ sets $A_i$ of diameter at most $\frac12c_1a$ and choose $\xi_i\in A_i$. For $z\in A_i\cap A\cap\Omega$ we have $\Gamma_{\rho(z)}(z-\xi_i)\ge\Gamma_{c_1a}(z-\xi_i)\ge c(c_1a)^{2-n}$. By \eqref{eq:potential} $c(c_1a)^{2-n}V(A_i\cap A\cap\Omega)\le\E|X_0-\xi_i|^{2-n}\le CD^{2-n}$. We sum over $i$.
+
+(ii) For $\xi\in\Omega$ let $Z_\xi=\{z\in\Omega:|z-\xi|<\rho(z)\}$. If $z\in Z_\xi$, then $|\rho(z)-\rho(\xi)|\le\frac12\rho(z)$, and so $\frac23\rho(\xi)\le\rho(z)\le2\rho(\xi)$ and $|z-\xi|<2\rho(\xi)$. We cover $Z_\xi$ by at most $C$ balls of radius $\frac18\rho(\xi)$ that contain points of $Z_\xi$. On these balls $\rho\ge\frac23\rho(\xi)-\frac18\rho(\xi)\ge\frac12\rho(\xi)$, and (i) gives $V(Z_\xi)\le C(\rho(\xi)/D)^{n-2}$. By \eqref{eq:density} and $\rho\le6D$
+\[
+v(\xi)\le CD^{-n}+C\rho(\xi)^{-n}V(Z_\xi)\le CD^{2-n}\rho(\xi)^{-2}.
+\]
+Now let $\xi\in B(x,3D)$. Then $|X_0-\xi|\le4D$ and $|X_T-\xi|\ge8D$, and by \eqref{eq:potential}
+\[
+\int_{Z_\xi}\Gamma_{\rho(z)}(z-\xi)\dd V(z)\ge(4D)^{2-n}-(8D)^{2-n}\ge\tfrac12(4D)^{2-n}.
+\]
+Let $0<\sigma\le1$. By the upper bound for $v$ the part of the integral with $|z-\xi|<\sigma\rho(\xi)$ is at most $CD^{2-n}\rho(\xi)^{-2}\int_{|y|<\sigma\rho(\xi)}|y|^{2-n}\dd y\le C\sigma^2D^{2-n}$. We choose $\sigma=\sigma(n)$ such that this is at most $\frac14(4D)^{2-n}$. In the other part $\Gamma_{\rho(z)}(z-\xi)\le(\sigma\rho(\xi))^{2-n}$. So $V(Z_\xi)\ge c(\rho(\xi)/D)^{n-2}$, and by \eqref{eq:density} $v(\xi)\ge c\rho(\xi)^{-n}V(Z_\xi)\ge cD^{2-n}\rho(\xi)^{-2}$.
+\end{proof}
+
+\begin{lemma}[peaks]\label{lem:peaks}
+Let $\delta:\R^n\to(0,\infty)$ satisfy $|\delta(z)-\delta(z')|\le|z-z'|$. Let $0<\epsilon\le\frac12$, $x\in\R^n$, $D>0$, and $\delta\le12D$ on $B(x,11D)$. Then
+\[
+\int_{B(x,3D)}\frac{\bigl(f(z)-A_{\epsilon\delta(z)}f(z)\bigr)_+}{\delta(z)^2}\dd z\le C\epsilon^2D^{n-2}A_Df(x)+C\int_{B(x,11D)}\frac{g(z)}{\delta(z)^2}\dd z .
+\]
+\end{lemma}
+
+\begin{proof}
+We use the walk with $\rho=\epsilon\delta$ in the interior $\Omega$ of $B(x,11D)$. By \eqref{eq:dynkin} $A_Df(x)=\E f(X_0)\ge\int_\Omega(f-A_\rho f)\dd V$, and by \eqref{eq:cost} the negative part of $f-A_\rho f$ is at most $g$. Hence
+\[
+\int_{B(x,3D)}(f-A_\rho f)_+\,v\dd z\le A_Df(x)+\int_\Omega g\,v\dd z .
+\]
+Insert the bounds of Lemma~\ref{lem:visits}(ii) and multiply by $\epsilon^2D^{n-2}$.
+\end{proof}
+
+\begin{lemma}[the fluxes add up]\label{lem:fluxes}
+Let $\Lambda\ge3$, $L=\Lambda+1$, $x\in\R^n$, $d>0$ and $0<t\le\frac d{4L}$. Let $Y\subset B(x,d)$ be a finite set with $|y-y'|\ge2Lt$ for different $y,y'\in Y$. Then
+\[
+c\Bigl(\frac td\Bigr)^{n-2}\sum_{y\in Y}\bigl(A_tf(y)-A_tA_{\Lambda t}f(y)\bigr)\le A_{2d}f(x)+C(n,\Lambda)\,d^{2-n}\int_{B(x,8d)}\frac{g(w)\dd w}{\max(\dist(w,Y),t)^2} .
+\]
+\end{lemma}
+
+\begin{proof}
+We may assume $Y\ne\emptyset$. Let $\delta_Y(z)=\dist(z,Y)$ and $\delta_t=\max(\delta_Y,t)$. We use the walk with $D=2d$ in the interior $\Omega$ of $B(x,8d)$ and
+\[
+\rho(z)=\tfrac12\delta_Y(z)\ \text{ if }\delta_Y(z)>2t,\qquad\rho(z)=3t\ \text{ if }t<\delta_Y(z)\le2t,\qquad\rho(z)=\Lambda t\ \text{ if }\delta_Y(z)\le t .
+\]
+So $\rho\ge\frac12\delta_t$. We show the following.
+
+(a) $v\le C(n,\Lambda)\,d^{2-n}\delta_t^{-2}$ on $\Omega$.
+
+(b) There is $c>0$ such that $V(E)\ge v_0|E|/|B(y,t)|$ with $v_0=c(\frac td)^{n-2}$ for all $y\in Y$ and all Borel sets $E\subset B(y,t)$.
+
+\noindent These two statements imply the lemma. By \eqref{eq:dynkin} $A_{2d}f(x)\ge\int_\Omega(f-A_\rho f)\dd V$. By (b) the measure $V$ is on $B(y,t)$ the sum of $v_0$ times the uniform probability measure and of a non-negative measure. On $B(y,t)$ we have $A_\rho f=A_{\Lambda t}f$, so the first part contributes exactly $v_0(A_tf(y)-A_tA_{\Lambda t}f(y))$ to the integral. For the rest of $V$ we use $f-A_\rho f\ge-g$, and (a).
+
+\emph{Proof of \textup{(a)}.} Let $z_0\in\Omega$ and $A=B(z_0,\frac14\delta_t(z_0))$. On $A\cap\Omega$ we have $\rho\ge\frac12\delta_t\ge\frac38\delta_t(z_0)$, and so $V(A\cap\Omega)\le C(\delta_t(z_0)/d)^{n-2}$ by Lemma~\ref{lem:visits}(i). Let $\xi\in\Omega$. We estimate the terms in \eqref{eq:density}. As $\delta_t\le3d$ on $B(x,2d)$, the first term is at most $Cd^{-n}\le Cd^{2-n}\delta_t(\xi)^{-2}$. The points $z$ with $|z-\xi|<\rho(z)$ and $\delta_Y(z)>2t$ satisfy $\frac23\delta_Y(\xi)\le\delta_Y(z)\le2\delta_Y(\xi)$; in particular $\delta_Y(\xi)>t$. They are covered by at most $C$ balls $A$ of the form above whose radii are comparable to $\delta_t(\xi)$. So they contribute at most $C\delta_t(\xi)^{-n}(\delta_t(\xi)/d)^{n-2}=Cd^{2-n}\delta_t(\xi)^{-2}$. If there are points $z$ with $|z-\xi|<\rho(z)$ and $t<\delta_Y(z)\le2t$, then $\delta_t(\xi)\le5t$, and they contribute at most $Ct^{-n}(t/d)^{n-2}$. If $|z-\xi|<\rho(z)$ and $\delta_Y(z)\le t$, then there is $y\in Y$ with $z\in B(y,t)$ and $|\xi-y|<Lt$. There is at most one such $y$. So these $z$ contribute at most $C(\Lambda t)^{-n}(t/d)^{n-2}$, and $\delta_t(\xi)\le Lt$. This proves (a).
+
+\emph{Proof of \textup{(b)}.} Let $y\in Y$, $h_y(z)=|z-y|^{2-n}$, and let $\tau$ be the first $j$ with $|X_j-y|\le2t$. Let $z\in\Omega$ and $|z-y|>2t$. If $\delta_Y(z)>2t$, then $\rho(z)\le\frac12|z-y|$. If $\delta_Y(z)\le2t$, then the point of $Y$ nearest to $z$ is not $y$. So $|z-y|\ge2Lt-2t\ge6t=2\rho(z)$ if $\delta_Y(z)>t$, and $|z-y|\ge2Lt-t=\rho(z)+Lt$ if $\delta_Y(z)\le t$. In all cases $\rho(z)<|z-y|$, and hence $A_\rho h_y(z)=h_y(z)$. Moreover, if $\delta_Y(z)\le2t$, then the distance of the next point of the walk from $y$ is at least $3t$. So the walk can enter $B(y,2t)$ only from points $z$ with $\delta_Y(z)>2t$, and then the distance of the new point from $y$ is at least $\frac12|z-y|>t$. It follows that on the event $\{\tau\ge1\}$ the process $h_y(X_{j\wedge\tau\wedge T})$, $j\ge0$, is a martingale with values in $(0,t^{2-n}]$. The probability of $\{\tau=0\}$ is $(\frac td)^n\le\frac14$. We have $|X_0-y|\le3d$ and $|X_T-y|\ge7d$. Hence
+\[
+\tfrac34(3d)^{2-n}\le\E\bigl[h_y(X_0);\,\tau\ge1\bigr]\le t^{2-n}\,\Pb(1\le\tau<T)+(7d)^{2-n},
+\]
+and $\Pb(1\le\tau<T)\ge c(\frac td)^{n-2}$, because $\frac34-(\frac37)^{n-2}\ge\frac34-\frac37>0$. On the event $\{1\le\tau<T\}$ we have $t<|X_\tau-y|\le2t$, and $y$ is the point of $Y$ nearest to $X_\tau$. So $\rho(X_\tau)=3t$ and $B(X_\tau,3t)\supset B(y,t)$. Hence $V(E)\ge\Pb(1\le\tau<T,\,X_{\tau+1}\in E)=\Pb(1\le\tau<T)\,|E|/|B(y,3t)|$ for $E\subset B(y,t)$.
+\end{proof}
+
+\subsection{Chains}\label{ss:chains}
+We fix $\theta_1=\frac1{4C_1+4}$ with the constant $C_1$ of Lemma~\ref{lem:growth}. In the rest of the proof we use small constants $\theta,\epsilon,\kappa,\kappa_2\in(0,\frac12]$. They are chosen in this order, each of them sufficiently small in terms of $n$ and of the constants before it. The constants $C$ and $c$ do not depend on them; $C_\theta$ may depend on $\theta$, and $\bar C$ on all of them. The numbers $L$, $N$, $\kappa_3$ and $c_0$ below depend only on $n$ and $\theta$.
+
+\begin{lemma}[number of places]\label{lem:places}
+There are $L\ge4$, $N<\infty$ and $\kappa_3\in(0,1)$, depending only on $n$ and $\theta$, with the following property. Let $\vp=\vp(x,R)>0$ and $0<t\le\frac RL$, and let $Y\subset B(x,4R)$ be a finite set with $|y-y'|\ge2Lt$ for different $y,y'\in Y$. If $\vp(y,s)\ge\theta\vp$ for all $y\in Y$ and $t\le s\le R$, and if
+\begin{equation}\label{eq:Yerror}
+\int_{B(x,40R)}\frac{g(w)\dd w}{\max(\dist(w,Y),t)^2}\le\kappa_3\vp ,
+\end{equation}
+then $Y$ has at most $N$ elements.
+\end{lemma}
+
+\begin{proof}
+Let $y\in Y$. By \eqref{eq:move} $\vp(y,R)\le5^n\vp$, and by Lemma~\ref{lem:growth} and \eqref{eq:Yerror} $\vp(y,s)\le C\vp$ for $t\le s\le R$. Let $S_t(y)=A_\varrho f(y)$, $\varrho\ge t$. For $w\in B(y,t)$ we have $B(y,\varrho)\subset B(w,2\varrho)$, and so $f(w)+g(w)\ge A_{2\varrho}f(w)\ge2^{-n}S_t(y)$. By \eqref{eq:Yerror} $A_tg(y)\le Ct^{2-n}\kappa_3\vp$. We take the average over $w$ and get
+\[
+A_tf(y)\ge2^{-n}t^{2-n}\vp(y,t)-Ct^{2-n}\kappa_3\vp\ge2^{-n-1}\theta\,\vp\,t^{2-n},
+\]
+if $\kappa_3=c\theta$ with a small $c$. Let $\Lambda=L-1$. As $B(w,\Lambda t)\subset B(y,Lt)$ for $w\in B(y,t)$,
+\[
+A_tA_{\Lambda t}f(y)\le\Bigl(\frac L\Lambda\Bigr)^nA_{Lt}f(y)\le2^n(Lt)^{2-n}\vp(y,Lt)\le CL^{2-n}\vp\,t^{2-n}\le2^{-n-2}\theta\,\vp\,t^{2-n},
+\]
+if $L=L(n,\theta)$ is large. So all brackets in Lemma~\ref{lem:fluxes} are at least $2^{-n-2}\theta\vp t^{2-n}$. We apply this lemma with $d=4R$. Since $A_{8R}f(x)\le S_R(x)=\vp R^{2-n}$, we get $c\,\theta\,\vp\,\#Y\le C\vp+C(n,\Lambda)\kappa_3\vp$.
+\end{proof}
+
+A pair $(x,R)$ with $R>0$ is called \emph{quiet} if
+\begin{equation}\label{eq:quiet}
+\vp(x,R)>0\qquad\text{and}\qquad\int_{B(x,40R)}g\dd w\le\kappa_2R^nS_R(x)=\kappa_2R^2\vp(x,R).
+\end{equation}
+Let $(x,R)$ be quiet and $\vp=\vp(x,R)$. For $0<t\le R$ let $\mathcal Y_t$ be the set of all $y\in B(x,4R)$ with $\vp(y,s)\ge\theta\vp$ for all $s\in[t,R]$. These are the places near $x$ that carry at least the part $\theta$ of the flux at all scales between $t$ and $R$. The sets $\mathcal Y_t$ increase with $t$, we have $x\in\mathcal Y_R$, and $\mathcal Y_t=\emptyset$ if $t$ is small, because $\vp(y,t)\le t^{n-2}\sup f$.
+
+\emph{The region.} Let $c_0=\frac1{N(4L+3)}$. If $\kappa_2\le c_0^2\kappa_3$, then \eqref{eq:quiet} implies \eqref{eq:Yerror} for $t=c_0R$ and all $Y\subset\mathcal Y_{c_0R}$. By Lemma~\ref{lem:places} the set $\mathcal Y_{c_0R}$ is covered by $N$ balls of radius $2Lc_0R$. Since $N(4L+2)c_0<1$, there is a number $b\in[R,2R]$ with
+\begin{equation}\label{eq:window}
+\bigl||y-x|-b\bigr|>c_0R\qquad\text{for all }y\in\mathcal Y_{c_0R}.
+\end{equation}
+Let $U=\{z:|z-x|<b\}$ and
+\[
+\delta^0(z)=\inf\bigl\{\max(t,|z-y|):\ 0<t\le R,\ y\in\mathcal Y_t\cap U\bigr\}\qquad(z\in\R^n).
+\]
+This function has the Lipschitz constant $1$ and a positive lower bound, and $\delta^0(z)\le\max(R,|z-x|)$.
+
+\emph{The floor.} For $0\le s\le1$ let $\Phi(s)=(\theta\vp)^q\int_{B(x,40R)}g\,\max(\delta^0,sR)^{-2}\dd z$. This function is continuous and does not increase, and $\Phi(1)\le\theta^q\kappa_2\vp^p\le\kappa\vp^p$ by \eqref{eq:quiet}. Let $s$ be the smallest number in $[0,1]$ with $\Phi(s)\le\kappa\vp^p$, and put
+\[
+\delta=\max(\delta^0,sR),\qquad h=\theta\vp\,\delta^{2-n}.
+\]
+By \eqref{eq:exponents} $h^q=(\theta\vp)^q\delta^{-2}$ and $h^p=(\theta\vp)^p\delta^{-n}$. So
+\begin{equation}\label{eq:chaincost}
+\int_{B(x,40R)}g\,h^q\dd z\le\kappa\vp^p,\qquad\int_{B(x,40R)}g\,\delta^{-2}\dd z\le\kappa\theta^{-q}\vp,
+\end{equation}
+and there is equality in the first inequality if $s>0$. We call $(x,R)$ with these data a \emph{chain}. If $s>0$, then we say that the chain \emph{has a floor}. By definition
+\begin{equation}\label{eq:deltabound}
+\delta(w)\le\max(t,|w-y|)\quad\text{for all }w\in\R^n,\qquad\text{if }sR\le t\le R\text{ and }y\in\mathcal Y_t\cap U.
+\end{equation}
+
+\begin{lemma}\label{lem:chain}
+For every chain the following is true.
+
+\textup{(a)} $\delta\le2R$ on $U$, $\delta\le12R$ on $B(x,11R)$, and $c\,\theta S_R(x)\le h\le CF$ on $U$.
+
+\textup{(b)} $\int_Uh^p\dd z\le\frac{C_\theta}\lambda\,\vp^p$.
+
+\textup{(c)} Let $z\in U$ and $r=\frac12\epsilon\delta(z)$. Then $S_r(z)\le C_2\epsilon^{2-n}h(z)$ if the chain has no floor, and $S_r(z)\le C_2\epsilon^{2-n}\theta^{-1}h(z)$ if it has a floor. Here $C_2$ depends only on $n$.
+
+\textup{(d)} Let $W=\{w:\delta(w)<\frac12c_0R\}$. Then $|w-x|<b-\frac12c_0R$ for all $w\in W$. If the chain has a floor, then $\vp^p\le\frac2\kappa\int_Wg\,h^q\dd w$.
+\end{lemma}
+
+\begin{proof}
+(a) The bounds for $\delta$ follow from $\delta\le\max(R,|\cdot-x|)$, and they give $h\ge\theta\vp(2R)^{2-n}=2^{2-n}\theta S_R(x)$ on $U$. Let $w\in U$, $y\in\mathcal Y_t\cap U$ and $m=\max(t,|w-y|)$. If $m\le R$, then $\theta\vp m^{2-n}\le S_m(y)\le2^nS_m(w)\le2^nF(w)$ by \eqref{eq:move}. If $m>R$, then $\theta\vp m^{2-n}\le S_R(x)\le3^nF(w)$. This proves $h\le CF$ on $U$.
+
+(b) Let $sR\le t<R$ and $y\in\mathcal Y_t\cap U$. By Lemma~\ref{lem:growth}, \eqref{eq:move}, \eqref{eq:deltabound} and \eqref{eq:chaincost}
+\[
+\theta\vp\le\vp(y,t)\le C\Bigl(\frac tR\Bigr)^\beta\vp+C\kappa\theta^{-q}\vp .
+\]
+If $\kappa$ is small, the last term is at most $\frac12\theta\vp$, and so $t\ge t_1:=(c\theta)^{1/\beta}R$. Since the sets $\mathcal Y_t$ increase with $t$, we get $\delta\ge t_2:=\max(sR,t_1)$ everywhere. For $a=2^jt_2$, $j=0,1,\dots$, $a\le2R$, let $E_a=\{z\in U:a\le\delta(z)<2a\}$. If $2La\le R$, then every point of $E_a$ has a distance less than $2a$ from $\mathcal Y_{2a}\cap U$. By \eqref{eq:deltabound}, \eqref{eq:chaincost} and $\kappa\theta^{-q}\le\kappa_3$ we can apply Lemma~\ref{lem:places} with $t=2a$ to the subsets of $\mathcal Y_{2a}\cap U$. So $\mathcal Y_{2a}\cap U$ is covered by $N$ balls of radius $4La$, and $|E_a|\le C_\theta a^n$. If $2La>R$, this is trivial. Hence $\int_{E_a}h^p=(\theta\vp)^p\int_{E_a}\delta^{-n}\le C_\theta\vp^p$. The number of the sets $E_a$ is at most $2+\log_2\frac R{t_1}\le\frac{C_\theta}\beta\le\frac{C_\theta}\lambda$.
+
+(c) By (a) $r\le\epsilon R$. For all $w$ we have $\delta(w)\le\delta(z)+|w-z|\le\frac4\epsilon\max(|w-z|,r)$. So Lemma~\ref{lem:growth} and \eqref{eq:chaincost} give, with constants $C_3$ and $C$ that depend only on $n$,
+\begin{equation}\label{eq:upwards}
+\vp(z,r)\le C_3\vp(z,r')+C\epsilon^{-2}\kappa\theta^{-q}\vp\le C_3\vp(z,r')+\theta\vp\qquad(r<r'\le R),
+\end{equation}
+if $\kappa$ is small. For $r'=R$ we get $\vp(z,r)\le C\vp$, that is, $S_r(z)\le C\vp r^{2-n}\le C\epsilon^{2-n}\theta^{-1}h(z)$. Now let $s=0$. If $\vp(z,r)\ge(C_3+1)\theta\vp$, then \eqref{eq:upwards} gives $\vp(z,r')\ge\theta\vp$ for all $r'\in[r,R]$. So $z\in\mathcal Y_r\cap U$ and $\delta(z)=\delta^0(z)\le r<\delta(z)$, a contradiction. Hence $S_r(z)<(C_3+1)\theta\vp r^{2-n}\le C\epsilon^{2-n}h(z)$.
+
+(d) If $\delta(w)<\frac12c_0R$, then there are $t<\frac12c_0R$ and $y\in\mathcal Y_t\cap U$ with $|w-y|<\frac12c_0R$. As $\mathcal Y_t\subset\mathcal Y_{c_0R}$ and $|y-x|<b$, \eqref{eq:window} gives $|y-x|<b-c_0R$. This proves the first statement. By \eqref{eq:quiet} the part of $\int_{B(x,40R)}gh^q$ outside $W$ is at most $(\theta\vp)^q(\frac12c_0R)^{-2}\kappa_2R^2\vp\le\frac12\kappa\vp^p$, if $\kappa_2$ is small. If $s>0$, then the whole integral is equal to $\kappa\vp^p$.
+\end{proof}
+
+For a chain let $H=2^{2n+3}C_2\epsilon^{2-n}$ if it has no floor, and $H=2^{2n+3}C_2\epsilon^{2-n}\theta^{-1}$ if it has a floor. So Lemma~\ref{lem:chain}(c) says
+\begin{equation}\label{eq:above}
+S_{\epsilon\delta(z)/2}(z)\le2^{-2n-3}\,H\,h(z)\qquad(z\in U).
+\end{equation}
+
+\subsection{Selection of the chains}\label{ss:selection}
+If $f(x)>0$, let $r_f(x)=\sup\{r>0:S_r(x)\ge\frac12f(x)\}$. This number is positive and finite, because $S_r(x)\to\sup_{r'>0}A_{r'}f(x)\ge f(x)$ as $r\to0$ and $S_r(x)\to0$ as $r\to\infty$, and $S_r(x)\ge\frac12f(x)$ for $0<r\le r_f(x)$. For $x\in\R^n$ and $r>0$ we consider the condition
+\[
+\textup{(N)}\qquad\int_{B(x,40r)}g\dd w\ge\kappa_2r^nS_r(x).
+\]
+Let $\mathcal X$ be the set of all $x$ with $f(x)>0$ for which (N) is true for some $r\in(0,r_f(x)]$. It is a countable union of compact sets.
+
+\begin{lemma}\label{lem:paid}
+$\int_{\mathcal X}f^p\dd x\le\bar C\,G$.
+\end{lemma}
+
+\begin{proof}
+Let $i\in\Z$ and $\mathcal X_i=\{x\in\mathcal X:2^i<f(x)\le2^{i+1}\}$. For $x\in\mathcal X_i$ let $r\le r_f(x)$ be such that (N) is true. Then $S_r(x)\ge2^{i-1}$, and $F\ge c2^i$ on $B(x,40r)$ by \eqref{eq:move}. As $F\in L^p(\R^n)$, these radii are bounded. By Vitali's covering lemma there are such balls $B(x_j,40r_j)$ that are disjoint and satisfy
+\[
+|\mathcal X_i|\le C\sum_jr_j^n\le\frac{C}{\kappa_22^i}\sum_j\int_{B(x_j,40r_j)}g\dd w\le\frac C{\kappa_22^i}\int_{\{F\ge c2^i\}}g\dd w .
+\]
+We multiply by $2^{(i+1)p}$ and sum over $i$. Since $q>0$, $\sum_i2^{iq}\one_{\{F\ge c2^i\}}\le CF^q$.
+\end{proof}
+
+Let $\eta>0$ and $Z_0=\{x\notin\mathcal X:f(x)\ge\eta\}$. Suppose that $m\ge0$ chains $(x_k,R_k)$, $1\le k\le m$, have been selected. We denote the data of the $k$-th chain by $\vp_k,b_k,U_k,s_k,\delta_k,h_k,W_k,H_k$. Let
+\[
+Z_m=\{x\in Z_0:\ f(x)>H_kh_k(x)\text{ for all }k\le m\text{ with }x\in U_k\}.
+\]
+If $Z_m=\emptyset$, the selection stops. For $x\in Z_m$ let $r_m(x)$ be the smallest $r>0$ for which (N) or at least one of the following conditions is true:
+\[
+\textup{(D)}\quad\vp(x,r)\le\theta_1\max_{0<r'\le r}\vp(x,r');\qquad\textup{(A)}\quad S_r(x)\le\tfrac12H_kh_k(x)\ \text{for some }k\le m\text{ with }x\in U_k .
+\]
+\emph{This number exists, $r_m(x)>r_f(x)$, and $r_m$ is bounded on $Z_m$.} Let $r\le r_f(x)$. Then (N) is false, because $x\notin\mathcal X$, and (A) is false, because $S_r(x)\ge\frac12f(x)>\frac12H_kh_k(x)$ for all $k\le m$ with $x\in U_k$. Since $g$ is continuous and (N) is false for all small $r$, $g(x)\le C\kappa_2F(x)\le\frac12F(x)$, and so $F(x)\le2f(x)$. For $r'\le r$ this gives $\vp(x,r)\ge\frac12r^{n-2}f(x)\ge\frac14r^{n-2}F(x)\ge\frac14\vp(x,r')$. As $\theta_1<\frac14$, (D) is false. By the uniform continuity of $f$ there is $r_*>0$ with $r_f\ge r_*$ on $\{f\ge\eta\}$. So $\max_{r'\le r}\vp(x,r')\ge\frac12r_*^{n-2}\eta$ for $r\ge r_*$, while $\vp(x,r)\le Cr^{-2}\nm f_1$. Hence (D) is true for all large $r$, uniformly in $x\in Z_0$.
+
+We choose $x_{m+1}\in Z_m$ with $r_m(x_{m+1})\ge\frac12\sup_{Z_m}r_m$ and put $R_{m+1}=r_m(x_{m+1})$. As (N) is false for $x=x_{m+1}$ and all $r<R_{m+1}$, the pair $(x_{m+1},R_{m+1})$ is quiet, and it is the next chain. For $k<k'$ we have the following properties.
+
+\textup{(P1)} \emph{If $x_{k'}\in U_k$, then $R_{k'}\le\frac12\epsilon\delta_k(x_{k'})\le\epsilon R_k$ and $S_{R_{k'}}(x_{k'})\ge\frac12H_kh_k(x_{k'})\ge4S_{R_k}(x_k)$.} By \eqref{eq:above} (A) is true for $x=x_{k'}$ and $r=\frac12\epsilon\delta_k(x_{k'})$. For $r<R_{k'}$ it is false, and by continuity $S_{R_{k'}}(x_{k'})\ge\frac12H_kh_k(x_{k'})$. The last inequality follows from Lemma~\ref{lem:chain}(a), since $\epsilon^{2-n}\theta$ is large.
+
+\textup{(P2)} \emph{If $x_{k'}\notin U_k$, then $R_{k'}\le2R_k$, and the balls $B(x_k,\frac14R_k)$ and $B(x_{k'},\frac14R_{k'})$ are disjoint.} The sets $Z_m$ and the functions $r_m$ decrease with $m$. So $R_{k'}\le r_{k-1}(x_{k'})\le2R_k$. Moreover $|x_k-x_{k'}|\ge b_k\ge R_k$.
+
+\textup{(P3)} \emph{The selection stops.} All $x_k$ belong to the bounded set $\{f\ge\eta\}$, and $R_k\ge r_f(x_k)\ge r_*$. If there were infinitely many chains, then infinitely many $x_k$ would belong to one ball of radius $\frac13r_*$. For any two of them $x_{k'}\in U_k$ and $R_{k'}\le\epsilon R_k$ by (P1), a contradiction.
+
+\textup{(P4)} \emph{If \textup{(D)} is true for $x=x_k$ and $r=R_k$, then the $k$-th chain has a floor.} We omit the index $k$. By continuity $\vp=\theta_1\vp(x,r')$ for some $r'<R$, and for $r'\le r<R$ we have $\vp(x,r)>\theta_1\vp(x,r')=\vp$, because (D) is false. So $x\in\mathcal Y_{r'}\cap U$ and $\delta^0(w)\le\max(r',|w-x|)$ for all $w$. By Lemma~\ref{lem:growth}
+\[
+(4C_1+4)\vp=\vp(x,r')\le C_1\vp+C_1\int_{|w-x|<R}g(w)\,\delta^0(w)^{-2}\dd w .
+\]
+So the integral is larger than $\vp$, and $\Phi(0)>\theta^q\vp^p\ge\kappa\vp^p$. Hence $s>0$.
+
+\subsection{The sum over the chains}\label{ss:sum}
+Let $\mathcal T=\sum_k\vp_k^p$. This is a finite sum. We show $\mathcal T\le\bar C\,G$. Every chain belongs to at least one of the following three classes: (N) is true for $x=x_k$ and $r=R_k$; the chain has a floor; or (A) is true for $x=x_k$ and $r=R_k$. This follows from (P4).
+
+\emph{First class.} Let $i\in\Z$. By (P1) and (P2) the balls $B(x_k,\frac14R_k)$ of the chains of the first class with $2^i\le S_{R_k}(x_k)<2^{i+1}$ are disjoint. By Vitali's covering lemma, (N) and \eqref{eq:move}
+\[
+\sum_kR_k^n\le C\,\Bigl|\bigcup_kB(x_k,40R_k)\Bigr|\le\frac C{\kappa_22^i}\int_{\{F\ge c2^i\}}g\dd w
+\]
+for the sum over these chains, as in the proof of Lemma~\ref{lem:paid}. By \eqref{eq:exponents} $\vp_k^p=R_k^nS_{R_k}(x_k)^p$. So $\sum\vp_k^p\le\bar C\,G$ for the sum over the first class.
+
+\emph{Second class.} By Lemma~\ref{lem:chain}(d) the sum of $\vp_k^p$ over the chains with a floor is at most
+\[
+\frac2\kappa\int g(w)\sum_{k:\,w\in W_k}h_k(w)^q\dd w .
+\]
+We fix $w$. Let $k<k'$ and $w\in W_k\cap W_{k'}$. If $x_{k'}\in U_k$, then $|w-x_{k'}|\le2R_{k'}\le\epsilon\delta_k(x_{k'})$ by (P1), and so $h_k(w)\le2h_k(x_{k'})$ for small $\epsilon$. By Lemma~\ref{lem:chain}(a) and (P1)
+\[
+h_{k'}(w)\ge c\,\theta S_{R_{k'}}(x_{k'})\ge\tfrac12c\,\theta H_kh_k(x_{k'})\ge4h_k(x_{k'})\ge2h_k(w).
+\]
+If $x_{k'}\notin U_k$, then $\frac14c_0R_k\le R_{k'}\le2R_k$; otherwise $|x_{k'}-x_k|\le|x_{k'}-w|+|w-x_k|<2R_{k'}+b_k-\frac12c_0R_k<b_k$ by Lemma~\ref{lem:chain}(d). Now consider all $k$ with $w\in W_k$ and $2^i\le h_k(w)<2^{i+1}$, for a fixed $i\in\Z$. For any two of them the second case occurs. So their radii are comparable, with constants that depend on $c_0$, the balls $B(x_k,\frac14R_k)$ are disjoint, and $|w-x_k|\le2R_k$. Hence their number is at most $C_\theta$. Since $h_k\le CF$ on $U_k\supset W_k$ and $q>0$, we get $\sum_{k:w\in W_k}h_k(w)^q\le C_\theta\sum_{2^i\le CF(w)}2^{iq}\le C_\theta F(w)^q$. So the sum of $\vp_k^p$ over the chains with a floor is at most $\bar C\,G$.
+
+\emph{Third class.} For a chain of the third class we choose an index $i<k$ with $x_k\in U_i$ and $S_{R_k}(x_k)\le\frac12H_ih_i(x_k)$, and we call the $k$-th chain a \emph{child} of the $i$-th. By (P1)
+\begin{equation}\label{eq:child}
+S_{R_k}(x_k)=\tfrac12H_ih_i(x_k),\qquad R_k\le\tfrac12\epsilon\delta_i(x_k)\le\epsilon R_i .
+\end{equation}
+We fix $i$ and show that
+\begin{equation}\label{eq:children}
+\sum_{k\text{ child of }i}\vp_k^p\le\tfrac12\vp_i^p\ \text{ if the $i$-th chain has no floor,}\qquad\sum_{k\text{ child of }i}\vp_k^p\le C\vp_i^p\ \text{ if it has a floor.}
+\end{equation}
+\emph{The balls $B(x_k,\frac14R_k)$ of the children are disjoint.} Let $k<k'$ be children of $i$, and suppose that $x_{k'}\in U_k$. By (P1) and \eqref{eq:child} $h_i(x_{k'})\ge4h_i(x_k)$. But $|x_{k'}-x_k|\le2R_k\le\epsilon\delta_i(x_k)$ gives $h_i(x_{k'})\le2h_i(x_k)$. So $x_{k'}\notin U_k$, and (P2) applies.
+
+\emph{Every child is a peak.} Let $k$ be a child of $i$, $S=S_{R_k}(x_k)$, $r=\frac12\epsilon\delta_i(x_k)$ and $z\in B(x_k,\frac14R_k)$. As in the proof of Lemma~\ref{lem:places}, $f(z)+g(z)\ge2^{-n}S$. By \eqref{eq:quiet} the average of $g$ over $B(x_k,\frac14R_k)$ is at most $C\kappa_2S$. So the average of $f$ over this ball is at least $2^{-n-1}S$. On the other hand $\epsilon\delta_i(z)\ge r\ge|z-x_k|$, and by \eqref{eq:move}, \eqref{eq:above} and \eqref{eq:child}
+\[
+A_{\epsilon\delta_i(z)}f(z)\le S_r(z)\le2^nS_r(x_k)\le2^{-n-3}H_ih_i(x_k)=2^{-n-2}S .
+\]
+Moreover $h_i(z)\ge c\,h_i(x_k)=2c\,S/H_i$. Hence
+\[
+\vp_k^p=R_k^nS^p\le C\,H_i^q\int_{B(x_k,R_k/4)}\bigl(f(z)-A_{\epsilon\delta_i(z)}f(z)\bigr)_+\,h_i(z)^q\dd z .
+\]
+The balls are disjoint and contained in $B(x_i,3R_i)$. We apply Lemma~\ref{lem:peaks} with $x=x_i$, $D=R_i$ and $\delta=\delta_i$, multiply by $(\theta\vp_i)^q$, and use $A_{R_i}f(x_i)\le R_i^{2-n}\vp_i$ and \eqref{eq:chaincost}:
+\[
+\sum_{k\text{ child of }i}\vp_k^p\le C\,H_i^q\int_{B(x_i,3R_i)}\bigl(f-A_{\epsilon\delta_i}f\bigr)_+\,h_i^q\dd z\le C\,H_i^q\,(\epsilon^2\theta^q+\kappa)\,\vp_i^p .
+\]
+Since $(n-2)q=2$, we have $H_i^q\le C\epsilon^{-2}$ if the $i$-th chain has no floor, and $H_i^q\le C\epsilon^{-2}\theta^{-q}$ if it has a floor. So \emph{the powers of $\epsilon$ cancel}: in the first case the right side is at most $C(\theta^q+\epsilon^{-2}\kappa)\vp_i^p$, and in the second case at most $C(1+\epsilon^{-2}\theta^{-q}\kappa)\vp_i^p$. The constants $C$ depend only on $n$. We choose first $\theta$ and then $\epsilon$ and $\kappa$ sufficiently small, and \eqref{eq:children} follows.
+
+\emph{Conclusion.} The sum of the three estimates is
+\[
+\mathcal T\le\bar C\,G+\tfrac12\mathcal T+C\sum_{i:\,s_i>0}\vp_i^p\le\bar C\,G+\tfrac12\mathcal T ,
+\]
+and so $\mathcal T\le\bar C\,G$. When the selection stops, every $x$ with $f(x)\ge\eta$ belongs to $\mathcal X$, or $f(x)\le H_kh_k(x)$ for some $k$ with $x\in U_k$. By Lemmas~\ref{lem:paid} and~\ref{lem:chain}(b)
+\[
+\int_{\{f\ge\eta\}}f^p\dd x\le\bar C\,G+\sum_kH_k^p\int_{U_k}h_k^p\dd x\le\bar C\,G+\frac{\bar C}\lambda\,\mathcal T\le\frac{\bar C}\lambda\,G .
+\]
+All constants are now fixed and depend only on $n$; they do not depend on $\eta$. We let $\eta\to0$ and obtain \eqref{eq:goal}. This proves Theorem~\ref{thm:critical}.\qed
+
 \section{Open problems}\label{sec:open}
 
 (1) \emph{The power of $\lambda$ in \eqref{eq:main}.} Is $\nm{M_\lambda f}_p^p\ge(1+c_p\lambda^2)\nm f_p^p$ for all $n$, $K$ and $\lambda$, with $c_p>0$ depending only on $p$? By Theorem~\ref{thm:small}(a) this is true with $c(n,p)$ in place of $c_p$, and by Theorem~\ref{thm:small}(c) no power smaller than $2$ is possible. For $p<3$ we do not know whether \eqref{eq:diff} holds.
 
-(2) \emph{The critical exponent for balls.} Let $K$ be a Euclidean ball, $n\ge3$ and $p=\frac n{n-2}$. What is the order of $\eps^*_K(p,\lambda)$ as $\lambda\to0$? It lies between $\lambda^2$ and $\lambda$. The problem sheet \cite[item~(xv)]{N029} contains two partial results for this $p$, which are not included here. If only radial functions that do not increase with $|x|$ are admitted, then the order is $\lambda$. For all $0\le f\in L^p(\R^n)$ there is a quantitative form of Korry's theorem \cite{Ko} that $M_0$ has no fixed point $f\ne0$ in $L^p(\R^n)$. The order is also not known for other bodies with $p_0(K)<\infty$ and $p=p_0(K)$.
+(2) \emph{The critical exponent.} The order of $\eps^*_K(p,\lambda)$ as $\lambda\to0$ is not known for $p=p_0(K)$ if $p_0(K)<\infty$ and $K$ is not an ellipsoid. For ellipsoids it is $\lambda$ by Theorem~\ref{thm:critical}, but we do not know how the constant $c_n$ in this theorem depends on $n$.
 
 (3) \emph{Other bodies.} Let $n\ge3$ and $p>p_0(K)$. By Theorem~\ref{thm:small} the order of $\eps^*_K(p,\lambda)$ lies between $\lambda^2$ and $\lambda$ for every $K$. Is it always $\lambda^2$? In particular, is the logarithm in Theorem~\ref{thm:bodies} necessary for polytopes?
 

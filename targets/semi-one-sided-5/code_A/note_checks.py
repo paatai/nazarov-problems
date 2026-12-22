@@ -5,7 +5,9 @@
 #     and the identity R_k = (B[K-1]^{-1})_{k-1,k-1} / (B[K]^{-1})_{kk} for a random measure and head;
 # (3) sum_{j<=n} log(1+M/j) <= (n + M) log 2;
 # (4) constant-mass path mu_r = P_r * mu: log cost_mu(K)^2 = 2 int_0^1 f(mu_r) dr / r, f = sum q |v^(q)|^2 / |v|^2 (mean frequency of the minimizer);
-# (5) K = {1..n}, mu with mass M/n at each n-th root of unity: R_n = 1 + 4M^2, R_k = 1 for k < n (so removing the largest element is no good).
+# (5) K = {1..n}, mu with mass M/n at each n-th root of unity: R_n = 1 + 4M^2, R_k = 1 for k < n (so removing the largest element is no good);
+# (6) one atom: cost^2 = max |c_0|^2 over F = c_0 + sum_{k in K} c_k L_k (Laguerre polynomials) with int_a^inf |F(s)|^2 e^{-(s-a)} ds <= 1, a = 2M;
+# (7) R_k = 1 + cost(K)^2 |e_k(0)|^2, e_k in V_K the unit vector orthogonal to C_j, j in K minus k.
 import math
 import numpy as np
 from nonconc import minimizer_arcs_hp
@@ -38,4 +40,16 @@ print("(4) log cost^2 = %.10f, 2 int f dr/r = %.10f" % (L, I)); assert abs(L - I
 n = 5; M = 4.0; d = delta_np(M * np.array([1.0 if q % n == 0 else 0.0 for q in range(n + 1)], complex), n); K = list(range(1, n + 1))
 cc = lambda J: 1 / float((np.abs(resid(d, J)) ** 2).sum()); Rs = [cc(K) / cc([j for j in K if j != k]) for k in K]
 print("(5) n = 5, M = 4: R_k = %s, 1 + 4M^2 = %g" % ([round(v, 8) for v in Rs], 1 + 4 * M * M)); assert max(abs(v - 1) for v in Rs[:-1]) < 1e-9 and abs(Rs[-1] - 65) < 1e-8
+from numpy.polynomial.laguerre import laggauss, lagval
+a, K = 3.4, [2, 3, 7, 10]; u, wu = laggauss(24); J = [0] + K                    # one atom of mass M = a/2 at 1: cost^2 = max |c_0|^2 over
+V = np.array([lagval(a + u, [0] * j + [1]) for j in J]); G = (V * wu) @ V.T      # F = c_0 + sum_K c_k L_k with int_a^inf |F|^2 e^{-(s-a)} ds <= 1
+c2L = np.linalg.inv(G)[0, 0]; d = delta_np(a / 2 * mu_hat(np.ones(1), np.zeros(1), K[-1]), K[-1]); c2 = cc(K)
+w = np.array([0.4, 0.35, 0.25]); x = np.array([0.05, 0.3, 0.62]); K = [1, 3, 4, 8]; d = delta_np(2.2 * mu_hat(w, x, 8), 8); err = 0.0
+for k in K:                                      # (7) R_k = 1 + cost^2 |e_k(0)|^2, e_k in V_K the unit vector orthogonal to C_j, j in K minus k
+    A = np.zeros((9, 4), complex)
+    for i, j in enumerate([j for j in K if j != k] + [k]): A[:j + 1, i] = np.conj(d[j::-1])
+    e = np.linalg.qr(A)[0][:, -1]; R = cc(K) / cc([j for j in K if j != k]); err = max(err, abs(1 + cc(K) * abs(e[0]) ** 2 - R) / R)
+print("(7) dual vector form of R_k, K = %s: largest relative error %.1e" % (K, err)); assert err < 1e-10
+a, K = 3.4, [2, 3, 7, 10]; d = delta_np(a / 2 * mu_hat(np.ones(1), np.zeros(1), K[-1]), K[-1]); c2 = cc(K)
+print("(6) one atom, a = 2M = %g, K = %s: cost^2 = %.10f, Laguerre form %.10f" % (a, K, c2, c2L)); assert abs(c2 / c2L - 1) < 1e-8
 print("all checks passed")

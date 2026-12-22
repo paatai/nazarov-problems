@@ -14,3 +14,4 @@ n=4 20          isotropic: E_b h/vr 1.1057 (E h/vr 1.1005, cov/E h +0.0047, e^{-
 n=5 cube        isotropic: E_b h/vr 1.3351 (E h/vr 1.3070, cov/E h +0.0215, e^{-J/n} 0.9910) | min mean width: E_b h/vr 1.3316 (E h/vr 1.3068, cov/E h +0.0190, e^{-J/n} 0.9915) ; (U) quotient 7.15 ; sd b/sd h^ 3.13 (3(n+3)/n = 4.80)
 n=5 cross       isotropic: E_b h/vr 1.4049 (E h/vr 1.3395, cov/E h +0.0488, e^{-J/n} 0.9869) | min mean width: E_b h/vr 1.4034 (E h/vr 1.3394, cov/E h +0.0477, e^{-J/n} 0.9878) ; (U) quotient 3.69 ; sd b/sd h^ 3.28 (3(n+3)/n = 4.80)
 n=5 double cone isotropic: E_b h/vr 1.1640 (E h/vr 1.1453, cov/E h +0.0163, e^{-J/n} 0.9964) | min mean width: E_b h/vr 1.1601 (E h/vr 1.1378, cov/E h +0.0195, e^{-J/n} 0.9913) ; (U) quotient 3.96 ; sd b/sd h^ 5.01 (3(n+3)/n = 4.80)
+(run stopped by hand after the double cone, n = 5; the cylinder and random polytopes for n = 5 and all of n = 6 were not computed)

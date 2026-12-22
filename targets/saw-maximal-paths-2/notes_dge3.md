@@ -47,3 +47,10 @@ through the good blocks until it touches s. So |s cap Q| >= c_d K^d in a typical
 P(w_0 != min) small. Keep the sites of positive weight z_1,...,z_m of a maximal path in their order and choose the segments between them anew, at random among shortest paths; two such segments with typical length xi meet with probability of
 order xi^{2-d}, so the Lovasz local lemma should give exponentially many disjoint choices. Weight does not decrease and the length does not increase. Difficulty: positive sites at small distance from each other (keep the old path near them), and
 the additional free sites needed to restore the length n.
+
+## 5. Exact surgery in d >= 3 (12:32 PT; see constructor_A_part4.md)
+- Lemmas 3.1, 4.1 and 4.2 of part 4 (second fillings, exact surgery, multi-valued map in boxes with given link sets) work for OPEN paths in every dimension and need no re-linking. So for (Sat) it is enough that, up to probability e^{-cn}, every open n-path has linearly many places
+  or linearly many boxes with a second filling. A place is a segment s(i..j) of bounded length and a longer corridor from s_i to s_j without contact to the rest of s, with one symmetric room. So only crowded paths are a problem.
+- **Entrances without contact, every d >= 2 [proved].** Let B be a set of sites, x^0 a point, 0 < e < 1, f(x) = x_1+e*sum_{k>=2}|x_k-x^0_k|, and y a site of s in B with minimal f(y). Then c = y-e_1 and all neighbours of c except y have f < f(y); so those which lie in B are not in s: c is an entrance to y
+  whose only neighbour in s is y (if c and its neighbours are in B). Proof: f(y-2e_1) = f(y)-2, f(y-e_1+-e_k) <= f(y)-1+e. (Touching with a flat cone instead of a ball; the diagonal contacts of Lemma 5.1 do not occur.) The same with any other coordinate direction.
+- Missing in d >= 3: two such entrances on the same strand at bounded distance along s that are connected through free space. If the sites on long open paths are sparse, count: touching sites against the number of strands in a box. For p close to 1 the paths may be dense; there Section 3 of these notes says where free places must exist.

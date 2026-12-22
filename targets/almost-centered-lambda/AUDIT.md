@@ -94,10 +94,10 @@ Known: M₀ has no non-zero fixed point in L^p(ℝⁿ) for p = n/(n−2) (Korry)
 
 Nothing for balls and ellipsoids if n is fixed. Constants were not computed, and the dependence of c_n on n was not studied. Other bodies at p = p₀(K): see Part 4.
 
-### Sentences in papers that are no longer true (not changed)
+### Sentences in papers that are no longer true
 
-- `paper/almost-centered-lower-bounds/main.tex`, l. 838, open problem (2): "What is the order … It lies between λ² and λ … contains two partial results". A draft of a new version of this paper, with the Theorem and a complete proof, is in `/tmp/coord/drafts_N029/`.
-- `paper/uncentered-maximal-dimension/main.tex`, l. 1315 (note of version 5.3): "for p = n/(n−2) its order lies between λ² and λ": it is λ.
+- **Settled (12:31 PT).** `paper/almost-centered-lower-bounds`, version 1, l. 838, open problem (2): "What is the order … It lies between λ² and λ … contains two partial results". Version 2 of this paper is final (26 pages): its Section 10 contains the Theorem (there Theorem 6) with a complete proof, and the open problem is restated for other bodies. The proof is that of `blind_reconstruction_A7.md`, Section 4, with one variant: in Lemma 10.4 (Lemma 3 of the constructor) the walk makes one jump of radius Λt near the points of Y, not two, with Λ ≥ 3 and L = Λ+1. A second reader checked the variant, its use in Lemma 10.5 and the whole section line by line (`AUDIT_paper_3.md` in the folder of the paper: no gap, four small fixes of the wording).
+- *Not changed yet:* `paper/uncentered-maximal-dimension/main.tex`, l. 1315 (note of version 5.3): "for p = n/(n−2) its order lies between λ² and λ": it is λ.
 
 ## Part 6 (22 December 2026, 09:44 PT), question (b), balls in ℝ³, the endpoint p = n/(n−2) = 3, all f: VERIFIED — addition to N029 (already recorded as solved)
 
@@ -141,9 +141,9 @@ Known: M₀ has no non-zero fixed point in L³(ℝ³) (Korry); the upper bound M
 
 Nothing for balls (n ≥ 4: Part 7). The proof of this part uses p − 1 = 2/(n−2) > 1 in two places (`constructor_A6.md`, Section 7; `NOTE_endpoint.md`). Other bodies at p = p₀(K): see Part 4.
 
-### Sentences in papers that become incomplete (not changed)
+### Sentences in papers that become incomplete
 
-- `paper/almost-centered-lower-bounds/main.tex`, l. 838 (open problem (2)): "What is the order … It lies between λ² and λ … contains two partial results": the order is λ (Part 7).
+- `paper/almost-centered-lower-bounds`, version 1, l. 838 (open problem (2)): "What is the order … It lies between λ² and λ … contains two partial results": the order is λ (Part 7). Settled in version 2 of the paper, see Part 7.
 - `paper/uncentered-maximal-dimension/main.tex`, l. 1315 (note of version 5.3): "for p = n/(n−2) its order lies between λ² and λ".
 
 ## Part 5 (22 December 2026, 06:36 PT), question (b), balls, n ≥ 3, the endpoint p₀ = n/(n−2): VERIFIED — partial

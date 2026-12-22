@@ -2,8 +2,9 @@
 // Theorem 2(b). Rigorous proof (interval arithmetic with directed rounding, bisection) that the polynomial
 //   Phi(tau,eta,A,q) = d int_0^1 f(qu) u^{d-1} du ,  f(R) = C - y + l1(y,r) (1-2AR) + l2(y,r) tau ,  y = tau+R(eta-tau),  r = -4AR(1-R),
 // is positive on  tau in [-35/128,1], eta in [-1,1], A in [0,1], q in [0,1],  1-tau^2-eta^2-c^2+2 tau eta c >= 0  (c = 1-2A).
-// A box is accepted if the Taylor expansion at its centre (all coefficients are intervals) is positive, or if the Gram determinant is negative on it.
-// Compile: g++ -O3 -march=native -frounding-math -o verify_Cd verify_Cd.cpp ;  input: file of make_poly.py ;  options: limit on the number of boxes
+// With g = the Gram determinant above, a box is accepted if its Taylor expansions at the centre (coefficients are intervals) show
+// g < 0,  or Phi > 0,  or Phi - lam*g > 0 with some constant lam >= 0 (then Phi > 0 where g >= 0). Otherwise it is bisected.
+// Compile: g++ -O3 -march=native -frounding-math -fno-trapping-math -o verify_Cd verify_Cd.cpp ;  input: file of make_poly.py ;  options: limit on the number of boxes
 #include <cstdio>
 #include <cstdlib>
 #include <cfenv>
@@ -56,17 +57,20 @@ int main(int argc, char**argv) { double mult = 0; { int g[11][3] = {{0,0,0},{1,0
       for (int i = 0; i < NP; i++) { double m1 = 1, m2 = 1; for (int v = 0; v < 4; v++) { m1 *= pow(z[v], ex[i][v]); m2 *= pow(x[v], ex[i][v]); } A1 += .5*(b.T.h[i]-b.T.n[i])*m1; A2 += .5*(P.h[i]-P.n[i])*m2; }
       gram_taylor(b.c, b.h, gn, gh); for (int j = 0; j < 11; j++) { double m = 1; for (int v = 0; v < 4; v++) m *= pow(z[v], ex[GI[j]][v]); g1 += .5*(gh[j]-gn[j])*m; if (gh[j]+gn[j] < 0) { puts("empty coefficient"); return 3; } }
       double g2 = 4*x[2]-4*x[2]*x[2]-(x[0]-x[1])*(x[0]-x[1])-4*x[0]*x[1]*x[2]; tests++; if (fabs(A1-A2) > 1e-10 || fabs(g1-g2) > 1e-12) { printf("self-test failed: %g %g\n", A1-A2, g1-g2); return 3; } }
-    if (gram_sup(b.c, b.h) < 0) { disc++; vol += ldexp(1., -b.dep); continue; }
+    double gn[11], gh[11]; gram_taylor(b.c, b.h, gn, gh); double sg = gh[0]; for (int j = 1; j < 11; j++) sg += (j >= 4 && j <= 6) ? (gh[j] > 0 ? gh[j] : 0) : (gn[j] > gh[j] ? gn[j] : gh[j]);
+    if (sg < 0 || gram_sup(b.c, b.h) < 0) { disc++; vol += ldexp(1., -b.dep); continue; }
     const Poly&T = b.T; double s = T.n[0]; for (int i = 1; i < NP; i++) { double u = T.n[i], w = ev[i] ? 0. : T.h[i]; s += u > w ? u : w; }
     if (s < 0) { good++; vol += ldexp(1., -b.dep); if (s > worst) worst = s; continue; }
     double am[11]; bool adj = false;
     // third test: Phi - lam*g > 0 on the box with a constant lam >= 0; since g >= 0 on the domain, Phi > 0 there
-    { double gn[11], gh[11]; gram_taylor(b.c, b.h, gn, gh); double num = 0, den = 1e-300; for (int j = 1; j < 4; j++) { double p = .5*(T.h[GI[j]]-T.n[GI[j]]), g = .5*(gh[j]-gn[j]); num += p*g; den += g*g; }
+    { double num = 0, den = 1e-300; for (int j = 1; j < 4; j++) { double p = .5*(T.h[GI[j]]-T.n[GI[j]]), g = .5*(gh[j]-gn[j]); num += p*g; den += g*g; }
       double base = s; bool ok = false; double lam = num/den; adj = false; if (lam > 0) { double z = s; for (int j = 0; j < 11; j++) { int i = GI[j]; double w0 = i == 0 ? T.n[0] : (ev[i] ? (T.n[i] > 0 ? T.n[i] : 0) : (T.n[i] > T.h[i] ? T.n[i] : T.h[i]));
           double nn = T.n[i]+lam*gh[j], hh = T.h[i]+lam*gn[j]; am[j] = nn > hh ? nn : hh; double w1 = i == 0 ? nn : (ev[i] ? (nn > 0 ? nn : 0) : (nn > hh ? nn : hh)); z += w1+(-w0); } z += 1e-12; if (z < 0) ok = true; base = z; adj = z < s; }
       if (ok) { mult++; vol += ldexp(1., -b.dep); if (base > worst) worst = base; continue; } }
     double ct[4] = {0, 0, 0, 0}; for (int i = 1; i < NP; i++) { double m = T.n[i] > T.h[i] ? T.n[i] : T.h[i]; for (int v = 0; v < 4; v++) ct[v] += ex[i][v] ? m : 0.; }
-    if (adj) for (int j = 1; j < 11; j++) { int i = GI[j]; double m = am[j]-(T.n[i] > T.h[i] ? T.n[i] : T.h[i]); for (int v = 0; v < 4; v++) if (ex[i][v]) ct[v] += m; }   // heuristic: split where Phi-lam*g varies most
+    double vg = 0; for (int j = 1; j < 11; j++) vg += gn[j] > gh[j] ? gn[j] : gh[j];
+    if (-gh[0] > .6*vg) { for (int v = 0; v < 4; v++) ct[v] = 0; for (int j = 1; j < 11; j++) { double m = gn[j] > gh[j] ? gn[j] : gh[j]; for (int v = 0; v < 4; v++) if (ex[GI[j]][v]) ct[v] += m; } }   // centre far outside of the domain: split for the exclusion test
+    else if (adj) for (int j = 1; j < 11; j++) { int i = GI[j]; double m = am[j]-(T.n[i] > T.h[i] ? T.n[i] : T.h[i]); for (int v = 0; v < 4; v++) if (ex[i][v]) ct[v] += m; }
     int v = 0; for (int k = 1; k < 4; k++) if (ct[k] > ct[v]) v = k; B&l = st[top], &r = st[top+1]; top += 2; memcpy(l.c, b.c, 64); memcpy(r.c, b.c, 64); l.dep = r.dep = b.dep+1; l.h[v] = r.h[v] = b.h[v]/2; l.c[v] = b.c[v]-l.h[v]; r.c[v] = b.c[v]+l.h[v];
     if (v == 0) half<N1*N2*N3, N0>(T, l.T, r.T); else if (v == 1) half<N2*N3, N1>(T, l.T, r.T); else if (v == 2) half<N3, N2>(T, l.T, r.T); else half<1, N3>(T, l.T, r.T); }
   printf("%s d=%d VERIFIED: Phi > 0. Boxes %.0f (positive %.0f, positive with multiplier %.0f, outside of the Gram domain %.0f), depth %d, smallest certified lower bound %.1e, self-tests %.0f\n", argc > 1 ? strrchr(argv[1], '/')+1 : "", d, cnt, good, mult, disc, maxd, -worst, tests); return 0; }

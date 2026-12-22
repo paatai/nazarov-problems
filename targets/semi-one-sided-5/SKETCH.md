@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Sketch — N134, fifth pass (semi-one-sided-5)
 
-Started Tuesday 22 December 2026, 06:40 PT; last update 12:26 PT (Sections 5, 6 and the remark in Section 3 are new). **Main problem: N134** (remove the logarithm in Nazarov's Theorem 2.4). No second
+Started Tuesday 22 December 2026, 06:40 PT; last update 12:29 PT (Sections 5, 6 and the remark in Section 3 are new). **Main problem: N134** (remove the logarithm in Nazarov's Theorem 2.4). No second
 problem. Rules: WAVE2 and WAVE3. Earlier passes: `targets/semi-one-sided/`, `-2/`, `-4/` and the paper (version 4).
 
 ## 0. Reformulation (07:00 PT)
@@ -47,10 +47,11 @@ one atom, value 2.743 (M ≈ 0.71). The coordinator found 3.48 for K = {1,2,3,5,
   with gaps on a half-line (Corollary 5.1).
 - False: ∫|e_i|²dμ̄ ≤ 1 for all measures, max|v| ≤ Λ, the one-term lemma of Section 3.
 
-## 6. Weaker bounds: removing one frequency, paths of measures (10:38–12:25 PT; NOTE.md)
+## 6. Weaker bounds: removing one frequency, paths of measures (10:38–12:29 PT; NOTE.md)
 - *Removal lemma (R)*, some k ∈ K with cost(K)² ≤ C(1+M/n)^p cost(K∖k)²: implies N134 [proved], open; numerically the constant (p = 2) stays below 4, extremal for one
   atom and {1,…,n}. It does not follow from |δ| ≤ e^M (example with a zero of δ in the disc). The Euler multiplier gives a proved bound that is far too large.
 - *The ray:* numerically ∫|v|²dμ̄/‖v‖² ≤ 1.36(1+(n/M)^{1/2}) for all measures; this would give N134. For μ = lχ_Edm it is a statement that v does not concentrate on E.
 - *Other orders of filling E* end with the same non-concentration problem. *Constant mass P_r∗μ:* exact identity log cost = ∫_0^1(mean frequency of v_r)dr/r; the
   trivial bound of the mean frequency by max K gives max K in place of |K|.
-- Decision: no theorem in this step. Recommended next: (R) for one atom (Laguerre form in NOTE.md).
+- Decision: no theorem in this step. Recommended next: (R) for one atom with k = max K (a statement on sparse Laguerre sums on [2M,∞), NOTE.md);
+  numerically the constant is 3.82 there, extremal for {1,…,n}.

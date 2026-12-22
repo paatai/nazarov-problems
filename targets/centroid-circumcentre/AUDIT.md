@@ -156,7 +156,7 @@ The sheet was rewritten and shortened (one table for all pairs of centres; 10 pa
 S1 and S3 (the directional width for (g,o) and (i,o)) are now verified: Theorem 8 in part 4 of `../centroid-circumcentre-2`. S2 (|i−o| < w̄(K)/(2γ_d), sharp) is on the sheet as an immediate consequence of |i−o| < R and Linhart's theorem; the recorder checked the needles that show the sharpness.
 
 ## Open
-The pair (g,o) relative to the diameter for every fixed d ≥ 3, and relative to the mean width for d ≤ 6 (see the records of the two other folders).
+The pair (g,o) relative to the diameter for every fixed d ≥ 3, and relative to the mean width for d = 2 and d = 3 (updated 12:32 PT; see `../centroid-circumcentre-2/AUDIT.md`, Part 6, and `../centroid-circumcentre-diameter-large-d/AUDIT.md`).
 
 ## Recorded
 Sheet N121 (stays partial), the index entry, `catalog/openness/D_convex.md` (last line of P139-Q3), log and progress entries, at 11:50 PT.

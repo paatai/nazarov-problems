@@ -1,0 +1,6 @@
+g = |x|(1 + 0.02 F)                LHS 0.005927  RHS 0.002755  RHS/LHS 0.4648   D/A at the nodes: 0.0000 0.0000 0.0001 0.0002 0.0003 0.0004
+g = |x|(1 + 0.06 F)                LHS 0.053762  RHS 0.026828  RHS/LHS 0.4990   D/A at the nodes: 0.0000 0.0001 0.0006 0.0016 0.0028 0.0038
+g = |x|(1 + 0.11 F)                LHS 0.184559  RHS 0.092786  RHS/LHS 0.5027   D/A at the nodes: 0.0000 0.0004 0.0020 0.0052 0.0093 0.0126
+lambda_min >= -1, lambda_max <= 2.0 LHS 9.715392  RHS 6.078934  RHS/LHS 0.6257   D/A at the nodes: 0.0008 0.0067 0.0214 0.0445 0.0595 0.0610
+lambda_min >= -1, lambda_max <= 1.6 LHS 6.341444  RHS 2.525642  RHS/LHS 0.3983   D/A at the nodes: 0.0001 0.0020 0.0104 0.0302 0.0486 0.0622
+lambda_min >= -1, lambda_max <= 1.2 LHS 2.371020  RHS 0.621914  RHS/LHS 0.2623   D/A at the nodes: 0.0001 0.0003 0.0021 0.0074 0.0158 0.0279

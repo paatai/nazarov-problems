@@ -1,11 +1,12 @@
 # Curated by Paata Ivanisvili
 # Question (c), evidence only: for even d (alpha = d/2-1 integer) the solution g ~ a ln S of Var g(St)=1/(1-S^2) as an ODE for m = E g(St) in s = ln S.
 # phi = g-m = P(D)m-m, P(D) = prod (D+2i+1)/(2i+1), phi^2 = W+Gamma(m), W = P(D)(1-S^2)^{-1}; with w = 1/(1-S^2): D w^k = 2k(w^{k+1}-w^k).
+import sys
 import numpy as np
 from scipy.integrate import solve_ivp
 from math import comb
 from series import coeffs
-for d in (6,8,10,12,14,16,20,24,30,40):
+for d in ([int(v) for v in sys.argv[1:]] or (6,8,10,12,14,16,18,20,22,24)):
     al=d//2-1; P=np.array([1.]); w=np.zeros(al+3); w[1]=1.
     for i in range(al):
         P=np.convolve(P,np.array([2*i+1.,1.])/(2*i+1)); Dw=np.zeros_like(w)

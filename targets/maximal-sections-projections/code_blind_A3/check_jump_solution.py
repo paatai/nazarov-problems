@@ -61,3 +61,7 @@ for d in (8, 10, 12, 16):
     for w in (1, 4, 12, 40):
         b, mm, err, o = run(d, .1, .95, .2, w)
         print(f"d={d:2d} {w:3d} sign intervals: min of the bracket (g-Ag)^2 = {b:8.4f}, sup|Ag| = {mm:7.3f}, |Var - target| <= {err:.1e}")
+
+print("refinement of the grid (is the difference an error of the trapezoidal rule at the jumps?)")
+for d, w in ((8, 12), (16, 4)):
+    print(f"d={d:2d} {w:3d} sign intervals: |Var - target| for n = 12000, 24000, 48000:", *(f"{run(d, .1, .95, .2, w, n)[2]:.1e}" for n in (12000, 24000, 48000)))

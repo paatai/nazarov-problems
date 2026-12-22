@@ -165,3 +165,4 @@ The text above is unchanged. The status is now: verified (`AUDIT.md`). No statem
 * Explicit constants: `blind_reconstruction_A2.md` proves Proposition 6 with c_0 = 1/6 and Theorem 5 (b) with d_0 = 7. Theorem 5 (b) with d_0 = 20 is also Theorem 11 of `../centroid-circumcentre-2/constructor_A_part5.md`; for 7 ≤ d ≤ 19 there is one proof and one check. By the example of the auditor (the triangle conv{p,−p,v}, p ⊥ v) c_0 cannot be larger than (√2−1)/2 = 0.2071….
 * Section 7: part (a) for d = 4, 5 depends on Theorem 7 of [T1], whose proof contains a computation for 3 ≤ d ≤ 99.
 * Section 6: open are now d = 3 for all bodies, 4 ≤ d ≤ 6 for bodies with diam K < 2R, and a second check for 7 ≤ d ≤ 19.
+* **Note (12:32 PT).** Theorem 5 (b) is now verified for every d ≥ 4: `../centroid-circumcentre-2/AUDIT.md`, Part 6. Open are only d = 2 (the sharp constant) and d = 3.

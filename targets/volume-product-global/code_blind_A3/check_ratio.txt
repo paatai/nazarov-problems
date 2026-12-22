@@ -1,0 +1,72 @@
+n= 12 q=  1 log rho = 0.001 cos 4th  delta=8.117e-06  D(M)=2.042e-07  n^2 D/delta=3.623  check V_1(K,K)/|K|-1=0e+00
+n= 12 q=  1 log rho = 0.01 cos 4th   delta=6.693e-04  D(M)=1.772e-05  n^2 D/delta=3.813  check V_1(K,K)/|K|-1=0e+00
+n= 12 q=  1 ellipsoid 1:1.3          delta=-1.776e-15  D(M)=-2.487e-14  n^2 D/delta=nan  check V_1(K,K)/|K|-1=0e+00
+n= 12 q=  1 l_1.5-sum                delta=5.012e-02  D(M)=1.449e-03  n^2 D/delta=4.164  check V_1(K,K)/|K|-1=0e+00
+n= 12 q=  1 l_4.0-sum                delta=2.018e-01  D(M)=2.076e-03  n^2 D/delta=1.481  check V_1(K,K)/|K|-1=0e+00
+n= 12 q=  1 product B^p x B^q        delta=1.986e+00  D(M)=4.778e-03  n^2 D/delta=0.346  check V_1(K,K)/|K|-1=0e+00
+n= 12 q=  2 log rho = 0.001 cos 4th  delta=1.832e-05  D(M)=4.606e-07  n^2 D/delta=3.621  check V_1(K,K)/|K|-1=0e+00
+n= 12 q=  2 log rho = 0.01 cos 4th   delta=1.627e-03  D(M)=4.299e-05  n^2 D/delta=3.806  check V_1(K,K)/|K|-1=0e+00
+n= 12 q=  2 ellipsoid 1:1.3          delta=-8.882e-16  D(M)=-1.155e-14  n^2 D/delta=nan  check V_1(K,K)/|K|-1=0e+00
+n= 12 q=  2 l_1.5-sum                delta=6.426e-02  D(M)=1.908e-03  n^2 D/delta=4.275  check V_1(K,K)/|K|-1=0e+00
+n= 12 q=  2 l_4.0-sum                delta=2.809e-01  D(M)=3.667e-03  n^2 D/delta=1.880  check V_1(K,K)/|K|-1=0e+00
+n= 12 q=  2 product B^p x B^q        delta=2.771e+00  D(M)=9.929e-03  n^2 D/delta=0.516  check V_1(K,K)/|K|-1=0e+00
+n= 12 q=  6 log rho = 0.001 cos 4th  delta=4.461e-05  D(M)=1.121e-06  n^2 D/delta=3.618  check V_1(K,K)/|K|-1=0e+00
+n= 12 q=  6 log rho = 0.01 cos 4th   delta=4.545e-03  D(M)=1.198e-04  n^2 D/delta=3.795  check V_1(K,K)/|K|-1=0e+00
+n= 12 q=  6 ellipsoid 1:1.3          delta=2.487e-14  D(M)=2.487e-14  n^2 D/delta=nan  check V_1(K,K)/|K|-1=0e+00
+n= 12 q=  6 l_1.5-sum                delta=7.585e-02  D(M)=2.307e-03  n^2 D/delta=4.379  check V_1(K,K)/|K|-1=0e+00
+n= 12 q=  6 l_4.0-sum                delta=3.557e-01  D(M)=6.090e-03  n^2 D/delta=2.465  check V_1(K,K)/|K|-1=0e+00
+n= 12 q=  6 product B^p x B^q        delta=3.641e+00  D(M)=2.187e-02  n^2 D/delta=0.865  check V_1(K,K)/|K|-1=0e+00
+n= 20 q=  1 log rho = 0.001 cos 4th  delta=3.683e-06  D(M)=4.029e-08  n^2 D/delta=4.375  check V_1(K,K)/|K|-1=0e+00
+n= 20 q=  1 log rho = 0.01 cos 4th   delta=2.708e-04  D(M)=3.105e-06  n^2 D/delta=4.586  check V_1(K,K)/|K|-1=0e+00
+n= 20 q=  1 ellipsoid 1:1.3          delta=-3.197e-14  D(M)=-5.063e-14  n^2 D/delta=nan  check V_1(K,K)/|K|-1=0e+00
+n= 20 q=  1 l_1.5-sum                delta=4.489e-02  D(M)=5.397e-04  n^2 D/delta=4.809  check V_1(K,K)/|K|-1=0e+00
+n= 20 q=  1 l_4.0-sum                delta=1.881e-01  D(M)=6.944e-04  n^2 D/delta=1.477  check V_1(K,K)/|K|-1=0e+00
+n= 20 q=  1 product B^p x B^q        delta=2.740e+00  D(M)=1.555e-03  n^2 D/delta=0.227  check V_1(K,K)/|K|-1=0e+00
+n= 20 q=  2 log rho = 0.001 cos 4th  delta=8.931e-06  D(M)=9.769e-08  n^2 D/delta=4.375  check V_1(K,K)/|K|-1=0e+00
+n= 20 q=  2 log rho = 0.01 cos 4th   delta=7.021e-04  D(M)=8.066e-06  n^2 D/delta=4.595  check V_1(K,K)/|K|-1=0e+00
+n= 20 q=  2 ellipsoid 1:1.3          delta=0.000e+00  D(M)=-3.553e-14  n^2 D/delta=nan  check V_1(K,K)/|K|-1=0e+00
+n= 20 q=  2 l_1.5-sum                delta=5.714e-02  D(M)=7.279e-04  n^2 D/delta=5.096  check V_1(K,K)/|K|-1=0e+00
+n= 20 q=  2 l_4.0-sum                delta=2.664e-01  D(M)=1.212e-03  n^2 D/delta=1.819  check V_1(K,K)/|K|-1=0e+00
+n= 20 q=  2 product B^p x B^q        delta=3.929e+00  D(M)=3.095e-03  n^2 D/delta=0.315  check V_1(K,K)/|K|-1=0e+00
+n= 20 q= 10 log rho = 0.001 cos 4th  delta=4.599e-05  D(M)=5.030e-07  n^2 D/delta=4.375  check V_1(K,K)/|K|-1=0e+00
+n= 20 q= 10 log rho = 0.01 cos 4th   delta=4.740e-03  D(M)=5.492e-05  n^2 D/delta=4.635  check V_1(K,K)/|K|-1=0e+00
+n= 20 q= 10 ellipsoid 1:1.3          delta=3.553e-14  D(M)=4.974e-14  n^2 D/delta=nan  check V_1(K,K)/|K|-1=0e+00
+n= 20 q= 10 l_1.5-sum                delta=7.049e-02  D(M)=9.704e-04  n^2 D/delta=5.506  check V_1(K,K)/|K|-1=0e+00
+n= 20 q= 10 l_4.0-sum                delta=3.751e-01  D(M)=2.463e-03  n^2 D/delta=2.626  check V_1(K,K)/|K|-1=0e+00
+n= 20 q= 10 product B^p x B^q        delta=6.212e+00  D(M)=9.113e-03  n^2 D/delta=0.587  check V_1(K,K)/|K|-1=0e+00
+n= 50 q=  1 log rho = 0.001 cos 4th  delta=7.334e-07  D(M)=1.544e-09  n^2 D/delta=5.263  check V_1(K,K)/|K|-1=0e+00
+n= 50 q=  1 log rho = 0.01 cos 4th   delta=4.494e-05  D(M)=9.735e-08  n^2 D/delta=5.415  check V_1(K,K)/|K|-1=0e+00
+n= 50 q=  1 ellipsoid 1:1.3          delta=-5.151e-14  D(M)=-1.492e-13  n^2 D/delta=nan  check V_1(K,K)/|K|-1=0e+00
+n= 50 q=  1 l_1.5-sum                delta=4.060e-02  D(M)=8.740e-05  n^2 D/delta=5.382  check V_1(K,K)/|K|-1=0e+00
+n= 50 q=  1 l_4.0-sum                delta=1.701e-01  D(M)=1.035e-04  n^2 D/delta=1.521  check V_1(K,K)/|K|-1=0e+00
+n= 50 q=  1 product B^p x B^q        delta=4.753e+00  D(M)=2.280e-04  n^2 D/delta=0.120  check V_1(K,K)/|K|-1=0e+00
+n= 50 q=  2 log rho = 0.001 cos 4th  delta=1.887e-06  D(M)=3.974e-09  n^2 D/delta=5.264  check V_1(K,K)/|K|-1=0e+00
+n= 50 q=  2 log rho = 0.01 cos 4th   delta=1.203e-04  D(M)=2.612e-07  n^2 D/delta=5.431  check V_1(K,K)/|K|-1=0e+00
+n= 50 q=  2 ellipsoid 1:1.3          delta=-1.066e-14  D(M)=-1.208e-13  n^2 D/delta=nan  check V_1(K,K)/|K|-1=0e+00
+n= 50 q=  2 l_1.5-sum                delta=5.112e-02  D(M)=1.202e-04  n^2 D/delta=5.880  check V_1(K,K)/|K|-1=0e+00
+n= 50 q=  2 l_4.0-sum                delta=2.454e-01  D(M)=1.767e-04  n^2 D/delta=1.800  check V_1(K,K)/|K|-1=0e+00
+n= 50 q=  2 product B^p x B^q        delta=7.046e+00  D(M)=4.345e-04  n^2 D/delta=0.154  check V_1(K,K)/|K|-1=0e+00
+n= 50 q= 25 log rho = 0.001 cos 4th  delta=4.733e-05  D(M)=9.999e-08  n^2 D/delta=5.281  check V_1(K,K)/|K|-1=0e+00
+n= 50 q= 25 log rho = 0.01 cos 4th   delta=4.965e-03  D(M)=1.126e-05  n^2 D/delta=5.669  check V_1(K,K)/|K|-1=0e+00
+n= 50 q= 25 ellipsoid 1:1.3          delta=2.274e-13  D(M)=2.274e-13  n^2 D/delta=nan  check V_1(K,K)/|K|-1=0e+00
+n= 50 q= 25 l_1.5-sum                delta=6.478e-02  D(M)=1.802e-04  n^2 D/delta=6.953  check V_1(K,K)/|K|-1=0e+00
+n= 50 q= 25 l_4.0-sum                delta=3.930e-01  D(M)=4.300e-04  n^2 D/delta=2.735  check V_1(K,K)/|K|-1=0e+00
+n= 50 q= 25 product B^p x B^q        delta=1.620e+01  D(M)=1.658e-03  n^2 D/delta=0.256  check V_1(K,K)/|K|-1=0e+00
+n=200 q=  1 log rho = 0.0001 cos 4th delta=5.469e-10  D(M)=7.994e-14  n^2 D/delta=nan  check V_1(K,K)/|K|-1=0e+00
+n=200 q=  1 log rho = 0.001 cos 4th  delta=5.125e-08  D(M)=7.439e-12  n^2 D/delta=5.806  check V_1(K,K)/|K|-1=0e+00
+n=200 q=  1 ellipsoid 1:1.3          delta=7.105e-15  D(M)=-6.111e-13  n^2 D/delta=nan  check V_1(K,K)/|K|-1=0e+00
+n=200 q=  1 l_1.5-sum                delta=3.864e-02  D(M)=5.462e-06  n^2 D/delta=5.655  check V_1(K,K)/|K|-1=0e+00
+n=200 q=  1 l_4.0-sum                delta=1.582e-01  D(M)=6.245e-06  n^2 D/delta=1.579  check V_1(K,K)/|K|-1=0e+00
+n=200 q=  1 product B^p x B^q        delta=1.034e+01  D(M)=1.368e-05  n^2 D/delta=0.053  check V_1(K,K)/|K|-1=-9e-16
+n=200 q=  2 log rho = 0.0001 cos 4th delta=1.444e-09  D(M)=2.109e-13  n^2 D/delta=5.843  check V_1(K,K)/|K|-1=0e+00
+n=200 q=  2 log rho = 0.001 cos 4th  delta=1.355e-07  D(M)=1.967e-11  n^2 D/delta=5.805  check V_1(K,K)/|K|-1=0e+00
+n=200 q=  2 ellipsoid 1:1.3          delta=-3.268e-13  D(M)=-4.690e-13  n^2 D/delta=nan  check V_1(K,K)/|K|-1=0e+00
+n=200 q=  2 l_1.5-sum                delta=4.834e-02  D(M)=7.564e-06  n^2 D/delta=6.259  check V_1(K,K)/|K|-1=-9e-16
+n=200 q=  2 l_4.0-sum                delta=2.306e-01  D(M)=1.053e-05  n^2 D/delta=1.826  check V_1(K,K)/|K|-1=0e+00
+n=200 q=  2 product B^p x B^q        delta=1.578e+01  D(M)=2.551e-05  n^2 D/delta=0.065  check V_1(K,K)/|K|-1=0e+00
+n=200 q=100 log rho = 0.0001 cos 4th delta=4.779e-07  D(M)=6.931e-11  n^2 D/delta=5.801  check V_1(K,K)/|K|-1=0e+00
+n=200 q=100 log rho = 0.001 cos 4th  delta=4.808e-05  D(M)=7.026e-09  n^2 D/delta=5.845  check V_1(K,K)/|K|-1=0e+00
+n=200 q=100 ellipsoid 1:1.3          delta=2.728e-12  D(M)=1.819e-12  n^2 D/delta=nan  check V_1(K,K)/|K|-1=0e+00
+n=200 q=100 l_1.5-sum                delta=6.161e-02  D(M)=1.217e-05  n^2 D/delta=7.903  check V_1(K,K)/|K|-1=0e+00
+n=200 q=100 l_4.0-sum                delta=4.011e-01  D(M)=2.784e-05  n^2 D/delta=2.776  check V_1(K,K)/|K|-1=0e+00
+n=200 q=100 product B^p x B^q        delta=6.753e+01  D(M)=1.095e-04  n^2 D/delta=0.065  check V_1(K,K)/|K|-1=-1e-14

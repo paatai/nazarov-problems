@@ -1,0 +1,11 @@
+--- two ellipsoids, exponent 3
+3.3: E_w 4 rho^4 t^2 = 0.00017339, E_u 4|x| h t^2 f = 0.00017339  volume check: 0.47918956 0.47918956
+3.1: ratio 1.0111, |Y_2|^2 = 6.225e-11 <= eta^2 V = 2.356e-09 ; Var from harmonics/direct 1.000000 ; |grad Y|^2 harmonics/direct 1.000000
+3.2: |grad X|^2 = 2.438e-05 <= (1/16)E<X,Y> + (15/128)|grad Y|^2 + (63/64)|Y_2|^2 = 2.438e-05
+--- N^4 = x1^4+x2^4+x3^4+|x|^4/2 (isotropic by symmetry)
+3.3: E_w 4 rho^4 t^2 = 0.11017336, E_u 4|x| h t^2 f = 0.11023163  volume check: 0.94578499 0.94548203
+3.1: ratio 1.1561, |Y_2|^2 = 5.563e-17 <= eta^2 V = 2.470e-04 ; Var from harmonics/direct 1.000000 ; |grad Y|^2 harmonics/direct 1.000000
+3.2: |grad X|^2 = 1.527e-02 <= (1/16)E<X,Y> + (15/128)|grad Y|^2 + (63/64)|Y_2|^2 = 1.540e-02
+Theorem A with ratio 1.285: 4*omega*theta*(3/2) = 0.95739 < 1: True
+Theorem A with ratio 1.300: 4*omega*theta*(3/2) = 0.97374 < 1: True
+D1: bound for C^2|K^o|/|K| from Busemann = pi^2 * (3/4)/g : ['1.0000 pi^2', '0.9615 pi^2', '0.9271 pi^2']

@@ -144,3 +144,14 @@ arc of measure at least $\mu/2$ remains, for which \eqref{eq:arcs} is used. $\sq
 
 \noindent\emph{Credit and novelty.} The relation step and the filling scheme are Nazarov's \cite{N93}; batches of small holes and the average over steps are those of the periodic case above. As far as we can tell, the gap filling and the theorem are new.
 ```
+
+## Errata after the audit (22 December 2026)
+
+Added by the recorder; the text above is unchanged. No proof is affected. Details: `audit_hostile_A2.md`, Section 5.
+
+- **E1.** In 4.2, "By (C2) $s\le d_{j'}\eta_{j'}$" should read "as in the proof of (C2)": the hole $h'$ need not be free. The computation is the same.
+- **E2 (G1).** In Section 9, "the factor $\log(2K)$ … is not needed" should read "is replaced by $\log\frac{2R}\mu$".
+- **E3 (G2).** In Section 9 the sentence on Problem 8.4 omits hypotheses ($d_1\le\frac\mu4$, $n\mu\ge8$, $n\ge63$ for a fixed placement; $n|I|\ge48$ for random positions), and it must say that the problem puts no lower bound on the ratios.
+- **E4 (G3).** For the probability see erratum E4 of `constructor_A.md`.
+- **E5.** The question marked "open" in Section 2 (ratios of order $n$ and $L\gg n$ scales) and the obstruction in Section 6, item 3 (a), are settled for small holes, $\rho_j\le c_0/A$, by `theorem_X.md` (checked in `check_theorem_X.md`), where neither $L$ nor the ratios occur.
+- The sheet does not use the text of Section 9 literally.

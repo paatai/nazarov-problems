@@ -187,3 +187,18 @@ R_0 ≥ 0: where q ≠ 0, put X = q̄q'' and Y = (q̄q')²/ρ, so |Y| = |q'|², 
 5. Proposition 2(a): sign of ⟨𝒢_1(α),r⟩; all terms of degree ≥ 3 of 𝒢 are only bounded, not small.
 6. Theorem F, (iii)⇒(i): the uniform bounds for α^{(n)} and r^{(n)}, in particular the sup norms near the left cut; the ℓ⁶ version of the splitting.
 7. Remark 2: that the pointwise correction of [A2] is not enough for m ≥ 3 (only a remark, not used).
+
+---
+
+## Errata after the audit (22 December 2026)
+
+No statement and no proof step needed a change. Fixes of the hostile audit (`audit_hostile_A3.md`, Section 5), all on credits or wording:
+- **F1** (Section 9). Z. Du, arXiv:2312.01323, has not only theorems for special points. His Theorem 5.9 is for every even weight P ≥ 0 with P(0) = 0 and P''(0) = 0: if α ∈ ℓ⁶ and (S−1)α ∈ ℓ³, then ∫P log w > −∞ if and only if ∏(S−e^{−iθ_k})^{m_k}α ∈ ℓ². Theorem 5.12 is the case P = 1−cos nθ (with α ∈ ℓ⁴ as a second condition). Both are contained in Theorem E.
+- **F2** (Theorem E). The equivalence (ii) ⟺ (iii) is in substance known: M. Lukic, Constr. Approx. 38 (2013), Theorem 2.1; J. Breuer, B. Simon, O. Zeitouni, Duke Math. J. 167 (2018), Theorems 2.1 and 2.4.
+- **F3** (sharpness). The mechanism and the threshold 1/6 are in J. Yan, arXiv:2607.26419 (text after Remark 1.3; his example has the exponent 3/20). New is the end point 1/6.
+- **F4** (Section 9, one critical point). Known: m = 2 (B. Simon, A. Zlatoš, J. Approx. Theory 134 (2005), Theorem 1.4); (iii) ⟹ (i) for every m (J. Yan, Constr. Approx. 48 (2018), Theorem 4); the converse for every m is claimed by D. Piao, arXiv:2605.06722 (unrefereed).
+- **F5** (Remark 1 after Theorem F). Read "so ‘dj ∈ ℓ⁶ and (ii)’ is then a characterization for all J ∈ 𝒥".
+- **F6** ("Method"). The quartic terms are not bounded by ‖α‖_6 alone, but by a small multiple of the quadratic part plus a function of ‖α‖_6 (this is what Proposition 1 says).
+- The status line "not yet audited" is outdated.
+
+*Remark.* The blind reconstruction (`blind_reconstruction_A3.md`) proves the sharpness directly, for every 0 < c_0 < ½, without Theorem 10(a) of the sheet, and Lemma 4 with the larger lower bound 0.28∫|q'''|²dt+5∫|q|⁸dt.

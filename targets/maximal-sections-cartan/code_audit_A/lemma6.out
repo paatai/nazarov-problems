@@ -1,0 +1,18 @@
+m=1: closed forms of P_k(0), P_k'(0): True; (E1), i<=12: True; Lemma 2 for i<=5, relative error 2.0e-31
+     Lemma 5 for j<=29: True ; trace up to j=41: 0.56598, tail <= 0.01445, Theta_1 <= 0.5804
+     best constant (numerical, j<=41): 0.47676; first term 3/7 = 0.42857; smallest eigenvalue 0.0000
+m=2: closed forms of P_k(0), P_k'(0): True; (E1), i<=12: True; Lemma 2 for i<=5, relative error 3.9e-31
+     trace up to j=41: 0.423757, tail <= 1.1e-05
+     best constant (numerical, j<=41): 0.42376; first term 2/5 = 0.40000; smallest eigenvalue -0.0000
+m=4: closed forms of P_k(0), P_k'(0): True; (E1), i<=12: True; Lemma 2 for i<=5, relative error 6.9e-31
+     i=1: N_i <= 0.3066556 (tail 2.5e-10), decrease of j^3 g^2 for j >= 21: True, ratio formula: True
+     i=3: N_i <= 0.0498651 (tail 1.9e-06), decrease of j^3 g^2 for j >= 21: True, ratio formula: True
+     Theta_4 <= 0.45770 (i+k<=m), 0.45770 (all pairs)
+     best constant (numerical, j<=41): 0.38476; first term 3/8 = 0.37500; smallest eigenvalue -0.0043
+m=8: closed forms of P_k(0), P_k'(0): True; (E1), i<=12: True; Lemma 2 for i<=5, relative error 5.6e-27
+     i=1: N_i <= 0.2112999 (tail 2.2e-23), decrease of j^3 g^2 for j >= 41: True, ratio formula: True
+     i=3: N_i <= 0.0087845 (tail 2.4e-18), decrease of j^3 g^2 for j >= 41: True, ratio formula: True
+     i=5: N_i <= 0.0016625 (tail 2.4e-14), decrease of j^3 g^2 for j >= 41: True, ratio formula: True
+     i=7: N_i <= 0.0008000 (tail 5.1e-11), decrease of j^3 g^2 for j >= 41: True, ratio formula: True
+     Theta_8 <= 0.42790 (i+k<=m), 0.42790 (all pairs)
+     best constant (numerical, j<=41): 0.36040; first term 5/14 = 0.35714; smallest eigenvalue -0.0016

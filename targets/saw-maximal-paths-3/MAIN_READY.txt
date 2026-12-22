@@ -1,0 +1,19 @@
+Curated by Paata Ivanisvili
+MAIN READY (PROVED, not yet audited), 12:23 PT, 22 December 2026. Target saw-maximal-paths-3, problem N210.
+1. Theorem 1. For every d >= 2 and every law with finite support and P(w_0 = max) < p_c^site(Z^d): P(N_n <= 2^{delta n}) <= e^{-delta n}, i.e. the full conjecture for these laws.
+   Theorem 1'. With probability >= 1-e^{-delta n} every maximal path can be changed in >= delta n disjoint l1-balls of a fixed radius.
+2. Lemma 2 (deterministic, every d >= 2). Any path that starts outside Q = {|x|_1 <= M} and visits {|x|_1 <= M-1} can be re-linked inside Q so that a prescribed path in the middle cube is inserted; at most C M^{d-1} log M
+   other sites of Q are used; nothing changes outside Q. It replaces the property (R_d) of saw-maximal-paths-2, Section 8 (l1-ball instead of a cube).
+3. Lemma 3 (deterministic, every d >= 2). Disjoint staircases for the sites of |x|_1 = m that compete for an inner neighbour (max-flow with explicit weights).
+Uses saw-maximal-paths-2/constructor_A.md, Sections 3 and 4 (audited). Not covered: P(w_0 = max) >= p_c^site(Z^d). No computer in the proof; tests in code_A are evidence only.
+Re-read once as a hostile referee. Files frozen from now on; corrections go into a separate file.
+constructor_A.md                   md5 47b24ea5a558925e629a5688e8b11be0
+blind_statements_A.md              md5 8e7ddb291878d44a0663d962e9c0d5b4
+blind_hints_A.md                   md5 7d1757fc44b34a323bd2b8f093613ff5
+SKETCH.md                          md5 89de0cd7fb8715c61e9b7e5d500b3e07
+code_A/chains_orthant.cpp          md5 6d8759b97bd0a8cea688bad3e4f52f18
+code_A/chains_orthant.txt          md5 02aeb8cb3f02d7dd0888798ffa5c05fe
+code_A/hypercube_linking.cpp       md5 7709bd6c6ab9979cab85b837d36afc28
+code_A/hypercube_linking.txt       md5 a00cfca12e434789e468ce0a6ddfb221
+code_A/relink_ball.py              md5 0276a9b8333d2046fa60c98590a7f781
+code_A/relink_ball.txt             md5 d401f8d6ef9bf677c2eb60ce667c35fe

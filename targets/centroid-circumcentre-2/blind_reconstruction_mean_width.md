@@ -3,14 +3,14 @@ Curated by Paata Ivanisvili
 # Blind reconstruction, level 1: centroid and circumcentre relative to the mean width, d >= 4 (N121)
 
 Statements: `blind_statements_mean_width.md`, md5 4c6b1feb1a9e4a08dda1a30ec4cffa1c. Read before the proofs were finished: this file and the rules, nothing else. The hints were **not** opened (level 1).
-22 December 2026, started 11:36 PT, first version 12:19 PT, final version @@TIME@@ PT.
+22 December 2026, started 11:36 PT, first version 12:16 PT, final version 12:28 PT.
 
 ## 0. Verdicts
 
 | Statement | Verdict | Does it depend on a computer? |
 |---|---|---|
 | Theorem 2(a), also the sharper form with t | **VALID** | no |
-| Theorem 2(b), d = 2, 3, 4, 5, 6 | @@V2B@@ | yes: positivity of one explicit polynomial in 4 variables for each d, interval arithmetic |
+| Theorem 2(b), d = 2, 3, 4, 5, 6 | **VALID** | yes: positivity of one explicit polynomial in 4 variables for each d, interval arithmetic (1 second for all d), confirmed by a second program |
 | Theorem 1, all d >= 4 | **VALID** | yes: positivity of explicit functions of one variable, ball arithmetic (5 seconds for all d), and for d = 4 the bound \|g\| <= 0.71 R of the kind of Theorem 2(b) |
 
 - For d >= 20 I do not use Theorem 11(a) of part 5; Section 6.4 has an own proof, for all d >= 20 at once.
@@ -41,7 +41,7 @@ So E_λτ = 0 and Σλ_jw_jn_j = 0. For p ∈ K let μ_p be the probability meas
 
 (2.2) E_λ[(T−G)R_κ(τ)+τR_κ(τ)+(1−κ)τ²−1] ≥ 0.
 
-*Proof.* Let ρ = R_κ(τ)−κτ. Then ρ ≥ 0, with ρ = 0 only for τ = 1, and ρ²+2κτρ = R_κ²−κ²τ² = 1−τ², so w²/ρ = ρ+2κτ. Put c_j = −ρ_jv+w_jn_j (points with τ_j = 1 have c_j = 0 and are left out in the sums). By (ii) ⟨p_j−g,c_j⟩ ≤ ⟨Nc_j,c_j⟩^{1/2} ≤ ½(Tρ_j+⟨Nc_j,c_j⟩/(Tρ_j)). Here ⟨p_j−g,c_j⟩ = ρ_j(G−τ_j)+w_j², and
+*Proof.* Let ρ = R_κ(τ)−κτ. Then ρ ≥ 0 and ρ²+2κτρ = R_κ²−κ²τ² = 1−τ² = w². So w²/ρ = ρ+2κτ if ρ > 0; if ρ = 0, then w = 0 and ρ+2κτ ≥ 0. Put c_j = −ρ_jv+w_jn_j. Points with ρ_j = 0 have c_j = 0 and are left out in the sums; they contribute 0 to E[ρ(G−τ)+w²]. By (ii) ⟨p_j−g,c_j⟩ ≤ ⟨Nc_j,c_j⟩^{1/2} ≤ ½(Tρ_j+⟨Nc_j,c_j⟩/(Tρ_j)). Here ⟨p_j−g,c_j⟩ = ρ_j(G−τ_j)+w_j², and
 
 Σλ_jc_jc_j^T/ρ_j = E[ρ]vv^T − Σλ_jw_j(vn_j^T+n_jv^T) + Σλ_j(w_j²/ρ_j)n_jn_j^T.
 
@@ -73,7 +73,7 @@ I take t_0 = 35/128 and ℓ_1, ℓ_2 of degree 2, with the 12 coefficients in `f
 
 **(C1)** *Φ > 0 on the domain for C = C_d.* Proved by `verify_Cd.cpp`, see Section 8.
 
-The linear program shows C_d−C ≈ 0.0011 (d = 2) to 0.0028 (d = 6) for the best C of this degree; so the constants of the statement are close to what fields of degree 2 give, but not to the best constants.
+Numerically, the linear program gives C_d−C ≈ 0.0011 (d = 2) to 0.0028 (d = 6) for the best C of this degree; so the constants of the statement are close to what fields of degree 2 give, but not to the best constants.
 
 ## 4. A lower bound for the mean width
 
@@ -125,11 +125,11 @@ The function X log⁺(X_0/|X|) is odd. It makes the inequality exact for all pai
 
 For a contact point P let d_1 = |P−p_1|, d_2 = |P−q_1|. The triangle p_1q_1P lies in K; so ¼(L+d_1+d_2) ≤ W ≤ s, that is, d_1+d_2 ≤ L+E_0 with E_0 = 4s−2L.
 
-*Claim: min(d_1,d_2) ≤ r with some r < D.* Write P = p_1+xe_1+η, e_1 = (q_1−p_1)/L, η ⊥ e_1. If x < 0, then d_2 ≥ L and d_1 ≤ E_0; if x > L, then d_2 ≤ E_0. Let 0 ≤ x ≤ L and x' = min(x,L−x). Then min(d_1,d_2) ≤ E_0+x'. Since |p_1| = 1 and |q_1| ≤ 1, |p_1+xe_1|² ≤ 1−x(L−x). The component of p_1 orthogonal to ℓ has the length D. So 1 = |P|² implies
+*Claim: min(d_1,d_2) ≤ r with some r < D.* Write P = p_1+xe_1+ζ, e_1 = (q_1−p_1)/L, ζ ⊥ e_1. If x < 0, then d_2 ≥ L and d_1 ≤ E_0; if x > L, then d_2 ≤ E_0. Let 0 ≤ x ≤ L and x' = min(x,L−x). Then min(d_1,d_2) ≤ E_0+x'. Since |p_1| = 1 and |q_1| ≤ 1, |p_1+xe_1|² ≤ 1−x(L−x). The component of p_1 orthogonal to ℓ has the length D. So 1 = |P|² implies
 
-(5.2) x'(L−x') ≤ 2D|η|+|η|².
+(5.2) x'(L−x') ≤ 2D|ζ|+|ζ|².
 
-First, |η|² ≤ ¼((L+E_0)²−L²) ≤ E_0+E_0²/4 (small half axis of the ellipsoid d_1+d_2 = L+E_0), and L−x' ≥ L/2; this gives a first bound of x'. Secondly, |η|²+x'² ≤ (E_0+x')², so |η|² ≤ E_0²+2E_0x', and (5.2) gives a better bound of x'; this is repeated. All quantities are powers of β times constants: E_0 ≤ aβ², x' ≤ nβ², b_−β ≤ D ≤ b_+β, b_− = (d−1)/(2d). The constants for ε ≤ 0.05 are computed in `corner.py` from (5.1), from L ≥ 2(1−ε(d²−1)/(2d²))^{1/2} (valid for s ≥ 1) and from G ≤ s(d−1)/(d+1). The result is r/β ≤ (a+n)β ≤ 0.3388 < 0.3750 = b_− for d = 4, 0.3187 < 0.4 for d = 5, …, and 0.2381 < 0.475 for all d ≥ 20. For d = 4, for example, a ≤ 0.898 and n ≤ 0.187.
+First, |ζ|² ≤ ¼((L+E_0)²−L²) ≤ E_0+E_0²/4 (small half axis of the ellipsoid d_1+d_2 = L+E_0), and L−x' ≥ L/2; this gives a first bound of x'. Secondly, |ζ|²+x'² ≤ (E_0+x')², so |ζ|² ≤ E_0²+2E_0x', and (5.2) gives a better bound of x'; this is repeated. All quantities are powers of β times constants: E_0 ≤ aβ², x' ≤ nβ², b_−β ≤ D ≤ b_+β, b_− = (d−1)/(2d). The constants for ε ≤ 0.05 are computed in `corner.py` from (5.1), from L ≥ 2(1−ε(d²−1)/(2d²))^{1/2} (valid for s ≥ 1) and from G ≤ s(d−1)/(d+1). The result is r/β ≤ (a+n)β ≤ 0.3388 < 0.3750 = b_− for d = 4, 0.3187 < 0.4 for d = 5, …, and 0.2381 < 0.475 for all d ≥ 20. For d = 4, for example, a ≤ 0.898 and n ≤ 0.187.
 
 *Contradiction.* Let J be the set of all j with |p_j−p_1| ≤ r; for the others |p_j−q_1| ≤ r. With λ_− = Σ_Jλ_j, λ_+ = 1−λ_−, Σλ_jp_j = 0 gives |λ_−p_1+λ_+q_1| ≤ r. This point lies on ℓ, so D ≤ r. ∎
 
@@ -161,22 +161,36 @@ So W ≤ s is impossible, and s < W, that is, |g−o| < κ_d·w̄(K). ∎
 
 1. *κ_d is the best possible constant.* For a cone with apex −e_1 and a small base near e_1: G → (d−1)/(d+1), W → 1, so |g|/(κ_dw̄) → 1.
 2. *Where equality is nearly attained* the argument is elementary (Lemma 5.1); a computer is only used away from it.
-3. *Theorem 2(b) for t = 0 and p_2 = −p_1.* The supremum of G is then attained in the limit by thin wedges over conv({±p_1} ∪ cap); it is at least (d/(d+1))∫_0^π sin^{d−1}/∫_0^π sin^{d−2} = 0.4244, 0.5890, 0.6791, 0.7363, 0.7761 for d = 2,…,6. So the constants C_d are at most 2.5 percent above the best ones.
+3. *How good are the constants C_d?* The thin wedge {|x''| ≤ δ⟨x,v⟩} ∩ B(0,1), where x'' is the component of x orthogonal to v and to a unit vector p ⊥ v, contains ±p, so o = 0 and R = 1. As δ → 0, G → (d/(d+1))·∫_0^π sin^{d−1}/∫_0^π sin^{d−2} = 0.4244, 0.5890, 0.6791, 0.7363, 0.7761 for d = 2,…,6. So C_d is at most 2.5 percent above the best constant. For d = 2 the best constant 0.4278… is known (Section 9).
 4. *Quoted results.* The point o as a convex combination of contact points; Linhart's theorem, only for s ≤ 1; w̄ = γ_d·per/2 for planar bodies. The inclusion of Minkowski and Radon is (1.1).
-5. *d = 3.* The method needs |g| < 0.5915 at t = 0 (solve H(0;s) = s), and wedges show that 0.5890 is possible. So there is very little room; I did not try to close this case.
+5. *d = 3.* The method needs |g| < 0.5915 at t = 0 (solve H(0;s) = s), and wedges show that 0.5890 is possible. So there is very little room. In a numerical test, which is not a proof, certificates (6.1) with (2.3) alone exist for d = 3 at t = 0.5, 0.6, …, 0.9, and do not exist at t = 0, 0.02, 0.05, 0.1, 0.2, 0.3, 0.4; there a better bound of G is needed. I did not close this case.
 
 ## 8. The computer steps
 
-Folder `code_blind_mean_width/`. Nothing else in the proof depends on a computer.
+Folder `code_blind_mean_width/`. Nothing else in the proof depends on a computer. To run: `mkdir -p /tmp/cmw; python3 make_poly.py 2 3 4 5 6 4:0.71` (writes /tmp/cmw/phi_*.txt), compile `verify_Cd.cpp` as said in its header and call it with one of these files; `python3 crosscheck_Cd.py`; `python3 verify_width.py 4 5 … 19 20+`; `python3 corner.py`. Only (C1) and (C1') were checked with a second program; (C2) and (C3) with one program.
 
-**(C1), (C1').** `make_poly.py` computes the coefficients of Φ from `fields.json` with exact rational numbers and rounds them outwards. `verify_Cd.cpp` bisects the box [−35/128,1]×[−1,1]×[0,1]². On each box Φ and γ are expanded at the centre, with interval coefficients and rounding upwards. A box is accepted if (1) γ < 0, or (2) Φ > 0, or (3) Φ−λγ > 0 with a constant λ ≥ 0; since γ ≥ 0 on the domain, (3) implies Φ > 0 there. Results (`verify_Cd.txt`):
+**(C1), (C1').** `make_poly.py` computes the coefficients of Φ from `fields.json` with exact rational numbers and rounds them outwards. `verify_Cd.cpp` bisects the box [−35/128,1]×[−1,1]×[0,1]². On each box Φ and γ are expanded into Taylor polynomials at the centre, with interval coefficients and rounding upwards. A box is accepted if (1) γ < 0, or (2) Φ > 0, or (3) Φ−λγ > 0 with a constant λ ≥ 0; since γ ≥ 0 on the domain, (3) implies Φ > 0 there. Results (`verify_Cd.txt`):
 
-@@RUNS@@
+| d | C | boxes | depth | smallest certified lower bound | second program: boxes |
+|---|---|---|---|---|---|
+| 2 | .4327 | 22263 | 33 | 5.7e-09 | 21655 |
+| 3 | .6025 | 28713 | 40 | 5.2e-08 | 27551 |
+| 4 | .6954 | 25507 | 33 | 1.2e-06 | 24509 |
+| 5 | .7540 | 30171 | 34 | 2.1e-07 | 29159 |
+| 6 | .7950 | 29499 | 34 | 1.6e-06 | 29051 |
+| 4 | .71 (C1') | 9559 | 27 | 1.6e-05 | 9231 |
 
-A self-test compares the recursion with a direct evaluation at random points of every 997th box.
+A self-test compares the recursion with a direct evaluation at random points of every 997th box. `crosscheck_Cd.py` is a second program (other language, own construction of Φ, breadth first, double precision with a margin of 1e−9, which is far above the possible rounding error); it confirms all six cases (`crosscheck_Cd.txt`).
 
 **(C2), (C3).** `verify_width.py`, ball arithmetic of the library FLINT (python-flint), 64 bits. The numbers κ, μ, k are found in floating point and then rounded to rational numbers; (6.2) is then proved by bisection in τ with the mean value form, F' = (es/4)(1/D_+−1/D_−)+(h/4){log[(s−τ+D_−)(s+τ+D_+)/(1−τ²)]−s(1/D_−+1/D_+)}−k−μV'. On the last interval [1−δ,1] the term (1−τ)log(1−τ²) lies in [−δ log(1/δ),0]. A cell is empty if (2.3) fails at (s_0,t_0). Output `verify_width.txt`: all d = 4,…,19 and d ≥ 20 verified; 5 seconds.
 
 **`corner.py`**: the constants in Lemma 5.1, ball arithmetic, output `corner.txt`.
 
 **Tests without any role in the proof.** `check_bodies.py`: (2.2), (2.3), (4.1) and Theorem 1 on 780 random polytopes for d = 3, 4, 5 and on thin cones; no violation; thin cones reach |g|/(κ_dw̄) = 0.98. `check_pointwise.py`: Lemma 4.1 for 2 million pairs, minimum 0 up to rounding; (4.1) for planar triples of contact points, minimum 0.00003 ≥ 0; equality for antipodal pairs up to 1e−15.
+
+## 9. Literature (searched after the proofs were written down, 12:26 PT)
+
+- *Linhart's theorem* was checked in K. Böröczky, D. Hug, A reverse Minkowski-type inequality, Proc. Amer. Math. Soc. 148 (2020), 4907–4922, arXiv:1909.00782, Theorem 1.4(i): V_1(K) ≥ 2R(K) for every convex body of dimension at least 1, with equality only for segments; V_1 = w̄/γ_d. Original: J. Linhart, Arch. Math. 29 (1977), 558–560.
+- *d = 2:* the sharp bound |g−o| ≤ 0.4278… R is due to Yu. G. Dutkevich, Mat. Zametki 19 (1976), no. 2, 161–164 (only the abstract was read). So C_2 = .4327 is true but not new and not the best; the statements do not claim that. H. G. Eggleston, Compositio Math. 21 (1969), 125–136, has the sharp bound by the diameter in the plane.
+- For d ≥ 3 I found no bound of |g−o| by R or by the mean width (web search and Crossref, three queries each; not a complete search).
+- No page of this project was opened.

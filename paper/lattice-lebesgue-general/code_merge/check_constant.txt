@@ -1,0 +1,4 @@
+gamma=1.0: ['N=1e12 m=5: 0.4000 (limit gamma(m-1)/(2m)=0.4000)', 'N=1e60 m=20: 0.4750 (limit gamma(m-1)/(2m)=0.4750)', 'N=1e200 m=50: 0.4900 (limit gamma(m-1)/(2m)=0.4900)']
+gamma=0.5: ['N=1e12 m=5: 0.2000 (limit gamma(m-1)/(2m)=0.2000)', 'N=1e60 m=20: 0.2375 (limit gamma(m-1)/(2m)=0.2375)', 'N=1e200 m=50: 0.2450 (limit gamma(m-1)/(2m)=0.2450)']
+gamma=0.2: ['N=1e12 m=5: 0.0800 (limit gamma(m-1)/(2m)=0.0800)', 'N=1e60 m=20: 0.0950 (limit gamma(m-1)/(2m)=0.0950)', 'N=1e200 m=50: 0.0980 (limit gamma(m-1)/(2m)=0.0980)']
+violations of the two elementary inequalities in 3000 random cases: 0

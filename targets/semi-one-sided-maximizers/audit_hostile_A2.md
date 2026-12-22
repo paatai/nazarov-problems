@@ -1,0 +1,71 @@
+Curated by Paata Ivanisvili
+
+# Hostile audit A2 of `constructor_A2.md` (N134; an inequality for the minimum of |v| on the support)
+
+Audited file: `targets/semi-one-sided-maximizers/constructor_A2.md`, md5 `0584a34f05f0c07d646290a55af93c93` ("Finished 12:27").
+Rules: `/tmp/work/RULES_AUDIT2.md`. Started 12:16 PT (on drafts of the file), first version 12:30 PT, FINALTIME, 22 December 2026. No `blind_*` file of part A2 was opened. Own code and outputs: `code_audit_A2/`. Notation as in the file; "[S5]" is `targets/semi-one-sided-5`.
+
+## 1. Verdicts
+
+| claim | verdict |
+|---|---|
+| Proposition 6(a), the implication (S-min) for K ⇒ Conjecture X for K | **VALID as an implication, but its hypothesis "for every measure" is FALSE for K = {2,3}**, and also for {2,5}, {4,5}, {2,3,4} (Section 2). With the maximizers only it is item (9)(d) of the sheet |
+| Proposition 6(b) | **VALID**; it is Corollary 3(iii) of the first report in other words. Its hypothesis is not refuted |
+| Proposition 7 (one-element K, the inequality (m_k)) | **VALID**; (m_k) is open for k ≥ 3, and not refuted |
+| Remark 8 | **VALID** (exact check) |
+| Section 4: (m_k) holds for tμ with some t ∈ (0,1] | **VALID** |
+| Section 4: one atom | **true and known**: proved in [S5], blind reconstruction A, 8.3(b)(iii), and audit A2 there, Proposition C. The file presents it as open |
+| "Numerically (S-min) survived all searches" (status, Section 3) | true for the searches of the file (mass ≤ 24), but misleading: (S-min) is false |
+
+No error in a proof. Conjecture X and N134 are not affected.
+
+## 2. (S-min) is false for general measures
+
+**Counterexample** (`smin_false.py`, ball arithmetic, 400 bits). K = {2,3}, two atoms of equal mass M/2 at 1 and e^{2πix}. By reflection |v| has the same value at both atoms, so the minimum is the average.
+
+- M = 403.4, x = 0.5155: |v|² = 288 708 425.6 at both atoms, Ψ_2(‖v‖²) ≤ 287 134 926.1, quotient 1.00548.
+- M = 150, x = 0.52505: quotient 1.0020.
+
+The first example is not mine: it is in `targets/semi-one-sided-5/blind_reconstruction_A.md`, Section 8.1. In this family (S-min) fails for K = {2,3} from a mass between 110 and 120 on; the largest quotient found is 1.0058. It also fails for K = {2,5} and {4,5} (masses above about 3000) and {2,3,4} (from about 126) (`two_atoms_fine.cpp`, quadruple precision). The window is narrow: for M = 400, x = 0.5159 the quotient is 0.98. So a coarse grid or a hill climb with few steps does not see it. In all examples cost² is far below D² (2.8·10⁸ against 1.06·10¹¹).
+
+*Reason.* As in the counterexamples to (S): at x ≈ ½ and |x−½| ~ M^{−1/2} a low coefficient of δ_μ is small, and the cost makes a step.
+
+**Consequence.** For |K| ≥ 2 the inequality can only be used for maximizers. Then it is the condition max|v|² ≤ Ψ_n(‖v‖²) for maximizers, which is on the sheet, item (9)(d), and in the record of [S5] (audit A, Proposition 4′; blind reconstruction A, Proposition 8). What is new in Proposition 6(a) is the case of one-element sets K, where (S-min) for all measures is not refuted.
+
+## 3. The proofs (own derivations)
+
+**Proposition 6(a).** c = e^{−2M}m_K, c′(M+) = 2(V_K^+(M)²−c(M)) by Theorem 1. A maximizer with V = V_K^+ has |v| = V on its support, so the minimum in (S-min) is V². Γ is C¹ on (1,∞), and c > 1 on (a,M_1]; so Γ∘c has the right derivative Γ′(c)c′(M+) ≤ 1, and a continuous function with right derivatives ≤ 1 increases by at most the length of the interval. At a, Γ(c) → 0. Correct; no differentiability of c is needed.
+**(b)** At maximizers min_{supp μ}|v|² = V² = U‖v‖². Correct.
+**Proposition 7.** C_k = conj(δ̂(k))+g with ĝ(0) = 0, so x = (G−δ̂(k)g)/(G+|δ̂(k)|²), ‖x‖² = G/(G+|δ̂(k)|²) and v = 1−(δ̂(k)/G)g; |g| = |p_k| on 𝕋. The triangle inequality is used in the right direction. Ψ_1(1+a²) = (1+a)². Correct. As only maximizers matter, (m_k) is needed only for them.
+**Remark 8.** k = 2: |p_2|²−G = −4Re(μ̂(1)ζ), with the integral −4|μ̂(1)|². k = 3: G = 97, |p_3(±1)|² = 81±56√2, average 299/3. Correct (symbolic check).
+**Section 4, tμ.** G′(t) = 2∫(G(t)−|p_k^{(t)}|²)dμ (checked numerically, 10^{−27}); if all atoms had |p_k^{(t)}|² > G(t) for all t ∈ (0,1], G would decrease from its minimum G(0) = 1. Correct.
+
+## 4. Attempts to refute (m_k), and an identity (mine)
+
+1. *No violation:* two atoms of equal mass, 3 ≤ k ≤ 12, M ≤ 7943, fine grid with local refinement in quadruple precision (this method finds the violations of Section 2); 3690 max–min climbs with up to 6 atoms, k ≤ 14, masses up to 600; the measures with about k atoms that refute (Z′) (k = 300, 600: the smallest quotient over the atoms is 0.52 to 0.69), and 6924 other measures of that family with k ≤ 300. The supremum 1 is approached for small mass and for measures with μ̂(1) = … = μ̂(k−1) = 0.
+2. *Identity.* For every finite positive measure μ and k ≥ 1
+
+       ∫_𝕋|D|(|p_k|²)dμ = −Σ_{i<k} i|δ̂_μ(i)|².
+
+   *Proof.* For μ_r = P_r∗μ, Σ_{i<k}|δ̂_{μ_r}(i)|² = Σ_{i<k}r^{2i}|δ̂_μ(i)|², with the derivative 2Σi|δ̂_μ(i)|² at r = 1. By the formula for G′, for the direction with the Fourier coefficients |q|μ̂(q) (mass 0), it is −2∫|D|(|p_k|²)dμ. ∎ (Checked for 80 random measures, 10^{−41}.) So at least one atom ζ satisfies |D|(|p_k|²)(ζ) ≤ 0. This is (m_k) with the weight 1/(2sin²(s/2)) in the mean over e^{is} instead of the weight 1. It may help with (m_k).
+
+## 5. Required fixes
+
+- **H1.** (S-min) for every measure is false for K = {2,3}: correct the title, the status paragraph, the remark before Proposition 6, Section 3 and the first item of Section 4. Keep Proposition 6(a) for maximizers, or for one-element K.
+- **H2.** The case of one atom in Section 4 is proved ([S5]); so (m_k) holds for point masses and all k.
+- **H3.** Section 3: 10 of the "96 maximizers of the survey" are not maximizers (`ERRATA_A.md`, F4).
+- **H4.** Credit: the condition for maximizers is in [S5] and on the sheet, item (9)(d).
+
+## 6. Novelty
+
+Proposition 7 with (m_k): new as far as I can tell; elementary; a sufficient condition for the sharp inequality |a_k|² ≤ 4log²(1/|a_0|)Σ_{i<k}|a_i|² for zero-free functions bounded by 1. Proposition 6: known in this project apart from the formulation with the minimum.
+
+## 7. Accepted wording for the sheet (addition to item (11))
+
+```latex
+(d) \emph{Sets with one element.} Let $k\ge1$ and $p=\sum_{i<k}\hat\delta_\mu(i)z^i$. If for every finite positive measure $\mu\ne0$ there is a point $\zeta$ in the support of $\mu$ with
+$|p(\zeta)|^2\le\|p\|_2^2$, then the conjecture in (9)(b) holds for $K=\{k\}$. This condition is satisfied for $k\le2$, and for all $k$ by the point masses. For $k\ge3$ it is open. For sets $K$ with more elements
+the corresponding inequality, $\min|v_{\mu,K}|^2\le\Psi_{|K|}(\|v_{\mu,K}\|_2^2)$ on the support, is false for some measures, for instance if $K=\{2,3\}$.
+```
+
+The status of N134 does not change (partial).

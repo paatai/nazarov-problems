@@ -163,3 +163,11 @@ Folder `code_blind_A_part5/`:
 - `check_centroid_bound.py`, `.txt`: inequality (3.2) for d = 2,…,6. Adaptive subdivision of (angle of p, angle of y, |y|); on each cell a Taylor bound of order two, with global bounds for the second derivatives from the Fourier coefficients. Double precision, safety margin 10⁻⁹ (the rounding error is about 10⁻¹⁴).
 - `check_width.py`, `.txt`: (5.2) and Case 2 for d = 4, 5, 6 with ball arithmetic (rigorous). The file also tests (4.1) and the closed form of J_φ numerically.
 - `joint_lp_d3.py`, `.txt`: the linear program of Section 6 for d = 3 (floating point, inconclusive). No theorem of this file uses it.
+
+## Errata after the audit (22 December 2026, 12:32 PT; added when the result was recorded)
+
+The text above is unchanged. The status is now: Theorems 1 and 2 verified (`AUDIT.md`, Part 6). The word "Idea" in the title and "not audited" in the header describe the state of 11:30 PT.
+
+* **F1 (required by the audit).** Section 7: `code_blind_A_part5/check_centroid_bound.py` works in double precision and is not a proof of inequality (3.2). The proof is `code_audit_mean_width/prove_poly.py` (exact rational coefficients, ball arithmetic), with the coefficients of the table in Section 3. This program is a part of the proof of Theorem 2 (b).
+* **Section 5.** In place of Theorem 2 (b) one can use |g−o| < c_dR (Theorem 10 of `../centroid-circumcentre/constructor_A3.md`, verified). Then r_c = 1.149, 1.122, 1.104 for d = 4, 5, 6, inside the range of r for which the inequalities are proved. So Theorem 1 does not need Theorem 2 (b).
+* **Section 7.** The inequalities of Section 5 were proved a second time by `code_audit_mean_width/prove_width.py` with other formulas.
