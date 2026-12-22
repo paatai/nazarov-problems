@@ -169,7 +169,7 @@ One stage replaces the mass $\rho$ of the bad set by $\rho^\theta$, where $\thet
 In the scheme of de~Leeuw, Katznelson and Kahane the error of the approximation tends to zero if the norm of the correction is allowed to grow. Then the levels can be divided by factors that tend to $1$ so fast that their product converges, and nothing is lost. The dual condition gives no such approximation; it only says that the scalar product of $(b_j)$ and $(|x_j(f)|)$ is at least $c$.
 
 \subsection{What remains open}
-(1) The two questions of Nazarov. By Theorem~\ref{thm:main} a counterexample to the conjecture needs a square-summable family for which $\sum_ja_j^2(\ln\frac e{a_j})^\gamma=\infty$ for all $\gamma>2+4\log_2\frac1c$; for the second question the same is true with $c=1/C_0$. In finite dimension the question is whether $L(V)$ stays bounded for $d(V)\ge c$ and $m\to\infty$. By Corollary~\ref{cor:fd} it grows at most like a power of $\ln m$, where every exponent greater than $1+2\log_2\frac1c$ is possible.
+(1) The two questions of Nazarov. By Theorem~\ref{thm:main} a counterexample to the conjecture needs a square-summable family for which $\sum_ja_j^2(\ln\frac e{a_j})^\gamma=\infty$ for all $\gamma>2+4\log_2\frac1c$; for the second question the same is true with $c=1/C_0$. In finite dimension the question is whether $L(V)$ stays bounded for $d(V)\ge c$ and $m\to\infty$. Corollary~\ref{cor:fd} says that it grows at most like $(\ln m)^p$ for every $p>1+2\log_2\frac1c$.
 
 (2) In our proof every stage loses a constant factor in the level, and this is where the logarithm comes from. We do not know whether it is necessary, even if arbitrary shifts $z_j$ are allowed.
 
@@ -211,7 +211,7 @@ For $\alpha=(\alpha_j)_{j\in J}$ with $\alpha_j\ge0$ and $\sum_j\alpha_j^2<\inft
 \[
 D_\alpha(F)=\sum_{j\in J}\bigl(R\alpha_j-|u_j(F)|\bigr)_+^2,\qquad m_\alpha(F)=\sum\bigl\{\alpha_j^2:\ j\in J,\ |u_j(F)|<\alpha_j\bigr\}.
 \]
-Both are at most $R^2\sum_j\alpha_j^2$. The number $m_\alpha(F)$ is the mass of the set of indices at which $F$ does not reach the level $\alpha_j$.
+Both are at most $R^2\sum_j\alpha_j^2$. The number $m_\alpha(F)$ measures the set of indices at which $F$ does not reach the level $\alpha_j$.
 
 \begin{lemma}\label{lem:step}
 Let $F\in X$, let $B$ be a nonempty finite set of indices with $|u_j(F)|<\alpha_j$ for $j\in B$, and let $w=\sum_{j\in B}\alpha_j^2$. Then there is $h\in X$ with $\|h\|=Rc_0w^{1/2}$ and $D_\alpha(F+h)\le D_\alpha(F)-\mu w$.
@@ -321,7 +321,7 @@ Let $X$, $\{x_j\}$, $c$ and $\gamma$ be as in Theorem~\ref{thm:main}, let $a_j\i
 
 (b) \emph{Let $J=\N$ and $\sum_ja_j^2(\ln(ej))^\gamma<\infty$. Then there is $F\in X$ with $|z_j+x_j(F)|\ge a_j$ for all $j$.} We apply (a) to $a_j'=\max(a_j,\frac1j)$. Since $\ln\frac e{a_j'}\le\ln(ej)$, we have $\sum_ja_j'^2(\ln\frac e{a_j'})^\gamma\le\sum_j(a_j^2+j^{-2})(\ln(ej))^\gamma<\infty$.
 
-(c) \emph{Let $0<p<2$ and $\sum_ja_j^p\le1$. Then there is $F\in X$ with $|z_j+x_j(F)|\ge a_j$ for all $j$ and with a bound for $\|F\|$ that depends only on $c$, $\gamma$ and $p$.} The number $C_p=\sup_{0<a\le1}a^{2-p}(\ln\frac ea)^\gamma$ is finite, and the sum in \eqref{eq:L} is at most $C_p$. So we can apply (a) with $Q=\max(1,C_p)$.
+(c) \emph{Let $0<p<2$ and $\sum_ja_j^p\le1$. Then there is $F\in X$ with $|z_j+x_j(F)|\ge a_j$ for all $j$ and with a bound for $\|F\|$ that depends only on $c$, $\gamma$ and $p$.} The number $C_p=\sup_{0<a\le1}a^{2-p}(\ln\frac ea)^\gamma$ is finite, and the sum in \eqref{eq:L} is at most $C_p$. So we can apply (a) with $Q=\max(1,C_p)$. If $\sum_ja_j^p$ is finite but greater than $1$, we first divide the numbers $a_j\ge0$ and $z_j$ by $(\sum_ja_j^p)^{1/p}$.
 
 \subsection{Finite dimension: proof of Corollary \ref{cor:fd}}
 Let $d(V)\ge c>0$, and let $X$ be the linear span of $V$ in $\K^m$ with the norm whose unit ball is $V$. This is a finite-dimensional Banach space, since $V$ is compact and absolutely convex. The coordinate functionals $x_j(v)=v_j$ satisfy \eqref{eq:B} because $V\subset B^m$, and by the definition of $d(V)$ they satisfy the dual condition with the constant $c$.
