@@ -49,7 +49,7 @@ No fatal error, no gap, no correction needed in the mathematics. Three small cha
 
 Rooms: 6, 4, 6 longest passages for c = -2, -1, 0 (own enumeration); exchange of u and v. The event depends on B_{n+7}. Russo's formula. Exponential decay below p_c for site percolation. The bound for n < n_0. Theorem 2 for open paths: it is the case of the law with the values 0 and 1, since N_n >= 1 means that the maximal paths are the open ones; so it holds for p = p_c as well, and trivially for p < p_c.
 
-*Attempts to break the claim.* (1) For p close to 1 the statement of Theorem 1 is false; the proof does not contradict this, as (2.2) gives only a small interval. (2) The general theorem on enhancements is not proved in the literature; the proof uses only its probabilistic part, which is written out, and an own lemma. (3) At p = p_c in d = 2 the probability of an open connection decays polynomially, the one without good edges exponentially; I looked for a contradiction with known lower bounds for arm events and found none.
+*Attempts to break the claim.* (1) For p close to 1 the statement of Theorem 1 is false; the proof does not contradict this, as (2.2) gives only a small interval. (2) The general theorem on enhancements is not proved in the literature; the proof uses only its probabilistic part, which is written out, and an own lemma. (3) At p = p_c in d = 2 the probability of an open connection decays polynomially, the one without good edges exponentially; I see no contradiction in this.
 
 ## 4. Tests (`code_audit_A/`; evidence only)
 
