@@ -14,7 +14,7 @@ The ten issues concern credit, references and wording. The most important one is
 All replacements are in code_audit2/fixes.diff (26 replacements, each old text occurs once). Tested on a copy: `patch -p1` applies, three
 runs of pdflatex give no warning, no overfull or underfull box, 16 pages, all 30 references are cited.
 
-Outside the audit proper, the third open question of Section 10 has a short answer: s_0 = 1/2 is allowed if the negative spectrum of A does
+Outside the audit proper, I found an answer to the third open question of Section 10: s_0 = 1/2 is allowed if the negative spectrum of A does
 not accumulate at 0, and in general not if the spectrum accumulates at 0 from both sides (Section 6 and code_audit2/addendum_s0.md). It
 has had one check only and is not in fixes.diff.
 
@@ -88,7 +88,7 @@ Complete proofs in code_audit2/addendum_s0.md; one check only.
 - Numerical test (check_s0.py, exact solutions in high precision, m = 0.99): the smallest value of |kappa|/[x]_s decreases per scale by the factor 0.7728 (predicted 0.7702) and 0.8336 (predicted 0.8314) for ratio R = 100 of the scales, and does not decrease to 0 above the threshold.
   If the same negative spectral values are moved into [-1,-1/2] (check_s0_onesided.py), the smallest value stays near 0.38 for N = 6, 12, 18, 24 already at s = 0.51; in the two-sided case it is 0.044, 0.011, 0.0031, 0.00087 there, and at s = 0.7 it stabilizes near 0.05.
 
-So the paper's restriction s > s_0 is not an artefact of the method. If the authors add this, both parts need a second check. The present text of Section 10 ("We do not know") is correct as it stands.
+If B is confirmed, the restriction s > s_0 in Theorem 3 is not an artefact of the method. Before the authors use A or B, both need a second check. The present text of Section 10 ("We do not know") is fine as it stands.
 
 ## 7. Paper against the sheet; writing; house rules
 

@@ -761,7 +761,7 @@ problems:
   year: 2016
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: for cubes the best constant cannot grow with the dimension: ε*(n,p,1) ≤ (p/(p−1))^(1/p) − 1 in every dimension and is non-increasing in n; if every union of lattice cubes admits a fractional cover by cubes that meet its complement with total volume at most its own (a fractional form of the Bennett–Sharpley tiling problem, whose exact form fails by Trotter 1985), then ε*(n,p,1) = (p/(p−1))^(1/p) − 1 exactly for cubes in every dimension; K-radial non-increasing functions satisfy the bound p/(p−1) for every body K; for balls every tested family grows with the dimension (radial functions at least 2^(n/2−p), slabs at least of order √n), suggesting that ε* tends to infinity for balls; and for balls with n ≥ 3, p > n/(n−2), ε*(n,p,λ) ≤ (n−2)λ + O(n²λ²) as λ → 0 (new as far as we can tell except where noted) Second pass: the fractional tiling statement with constant 1 is false — a 128×128 square with two unit holes has no such cover (exact integer certificate), in every dimension n ≥ 2, and the level-set inequality and the restricted inequality |{M1_E > t}| ≥ |E|/t (t ≤ 3/4) fail for cubes; every open set has a cover by cubes meeting its complement of total volume at most 2^(n/2) times its own, which gives ε*(2,p,1) > 0 for squares when 1 < p < 2; the conjectured sharp value is not refuted (new as far as we can tell) Third pass: averaging, over all centres, the largest body centred at each point of a level set gives a level-set inequality whose constant does not depend on the dimension, for every symmetric convex body; hence for 1 < p < 2 the uncentered maximal function satisfies ||Mf||_p ≥ (p/(2(p−1)))^(1/p) ||f||_p in every dimension, for cubes, balls and all symmetric bodies, so the gain does not decay with the dimension (Question (a) for p < 2); at p = 2 it decays at most like 1/n; and every open set has a fractional cover by cubes meeting its complement of total volume less than twice its own, in every dimension (new as far as we can tell). Fourth pass: Question (a) is answered for every p — because each averaged body is centred at its own point, the overlap of the average is controlled in L² by the centred maximal operator, which Bourgain bounded independently of the dimension and of the body; hence for every p > 1, every dimension and every symmetric convex body, ||Mf||_p^p ≥ (1 + c/(1 + (p−1)²))||f||_p^p with an absolute c > 0, so the gain of the uncentered maximal function over the identity does not decay with the dimension (new as far as we can tell). Sixth pass: for fixed λ < 1 the part of the λ-transport that lands outside U is at most 3(1 − λ)|U| for every symmetric convex body and exponentially small in the dimension for Euclidean balls and cross-polytopes (a ray-by-ray argument with the Brunn principle; the order 1 − λ is sharp); hence for every body the gain is dimension-free for p < 1 + λ/((1+λ)(1−λ)(1+2λ)), and for Euclidean balls and cross-polytopes the gain is bounded below independently of the dimension for every λ ∈ (0,1] and every p > 1 — question (a) answered for these bodies at every λ (new as far as we can tell); open: cubes and other bodies with flat caps at fixed λ < 1 and large p, the dependence on λ (Question (b)), and the sharp constants'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: question (a) is answered for the uncentered operator, question (b) in part. (a) For every p > 1, every dimension n and every symmetric convex body K, ‖M₁f‖_p^p ≥ (1 + c/(1 + (p−1)²))‖f‖_p^p for all f ≥ 0, with an absolute constant c > 0. So the gain ε*(n,p,1) of the uncentered maximal function is bounded below independently of n and does not decay with the dimension (new as far as we can tell; the proof uses Bourgain''s dimension-free L² bound for the centered maximal operator). For 1 < p < 2 there is the simple bound ε*(n,p,1) ≥ (p/(2(p−1)))^(1/p) − 1. For fixed λ < 1: for Euclidean balls and cross-polytopes the gain ε*(n,p,λ) is bounded below independently of n, for every λ ∈ (0,1] and every p > 1; for every symmetric convex body this holds if p < 1 + λ/((1+λ)(1−λ)(1+2λ)), a bound that tends to infinity as λ → 1 (new as far as we can tell). Cubes: ε*(n,p,1) ≤ (p/(p−1))^(1/p) − 1 in every dimension (known in substance), and ε*(n,p,1) does not increase with n; whether equality holds is open. A level-set inequality that would give equality fails in every dimension n ≥ 2: a 128×128 square with two unit holes has no fractional cover of total area at most its own by squares that meet its complement (exact integer certificate). On the other hand every open set has a fractional cover by cubes that meet its complement with total volume less than twice its own, in every dimension. Balls: every tested family of functions grows with n (radial non-increasing functions at least like 2^(n/2−p), slabs at least like √n), which suggests that ε*(n,p,1) tends to infinity. (b) If n ≥ 3 and 1 < p < n/(n−2), then ε*(n,p,λ) ≥ c(n,p) > 0 for all λ ∈ [0,1] and every symmetric convex body, so there is no decay as λ → 0; this follows from the inequality for the centered maximal operator proved for N023. For balls, n ≥ 3 and p > n/(n−2), ε*(n,p,λ) ≤ (n−2)λ + O(n²λ²) as λ → 0 (new as far as we can tell). Open: cubes and other bodies with flat caps at fixed λ < 1 and large p; for balls, n ≥ 3 and p ≥ n/(n−2), a quantitative lower bound as λ → 0; the sharp constants'
   openness_file: catalog/openness/A2_weights.md
   target: uncentered-maximal-dimension
   progress: partial
@@ -774,8 +774,8 @@ problems:
   - rising sun lemma
   - tilings by cubes
   - Bennett-Sharpley problem
-  recorded: 2026-12-09 13:51 PT
-  recorded_commit: eab4d9c
+  recorded: '2026-12-09 13:51 PT'
+  recorded_commit: 'eab4d9c'
 - id: N030
   slug: the-matrix-a-2-conjecture-linear-bound-for-czos
   title: the matrix \(A_2\) conjecture (linear bound for CZOs on \(L^2(W)\))
@@ -1823,6 +1823,9 @@ problems:
   our_status: 'verified (passed hostile audit and blind reconstruction) — partial: every skeleton is connected with N disc faces of equal area, S = N + M − 2 saddles, and an isthmus exactly at loop saddles; critical points are the fixed points of an anti-holomorphic rational map, so there are at most 2N − 4 maxima and 5N − 10 critical points in total (sharp for N = 3, 4, 6, 12; partly known for N = 3, 4); for N = 1, 2 the realized skeletons are determined, and for N = 3 the figure-eight and the theta both occur with positive probability; second pass (verified): for N = 3 almost every configuration is Morse–Smale (the no-persistent-saddle-connection lemma holds), the dumbbell never occurs, so the realized skeletons lie within five candidate maps, and one maximum forces the figure-eight; open: whether only the figure-eight and the theta occur for N = 3 (reduced to the absence of saddle connections on an explicit connected parameter region; supported by sampling), and N ≥ 4'
   openness_file: catalog/openness/C1_random_zeros.md
   status_refs:
+  - label: N. A. Tyurin, preprint (2015); the skeleton for N = 2 and for N equally spaced points on a great circle (two vertices joined by N edges)
+    url: https://arxiv.org/abs/1508.06804
+    locator: §3
   - label: N. A. Tyurin, Izv. Math. 87 (2023); the same graph as Weinstein skeleton of the sphere minus N points; the theta graph for N = 3, stated for generic sections (it holds only for a part of the configurations)
     url: https://doi.org/10.4213/im9374e
     locator: §4, Example
@@ -2798,13 +2801,16 @@ problems:
   our_status: No progress yet.
   openness_file: catalog/openness/D_convex.md
   status_refs:
-  - label: T.-A. Vu-Le, unrefereed 2026 preprint with a machine-checked Lean 4 proof — claims a solution
+  - label: 'T.-A. Vu-Le (2026) — claimed, unrefereed: formal proof accepted by a proof assistant; automated assistance disclosed by the author'
     url: https://aixiv.online/abs/2611.01240
-  - label: F. Xue, unrefereed AI-assisted 2026 preprint (about 430 pp.) — claims a solution
+  - label: F. Xue, arXiv preprint (2026, about 430 pp.) — claimed, unrefereed; automated assistance disclosed by the author
     url: https://arxiv.org/abs/2611.21470
     locator: Thm 1.1
-  - label: L. Schmutz, unrefereed AI-assisted 2026 preprint (Zenodo) — claims a solution
+  - label: L. Schmutz, Zenodo preprint (2026, computer-assisted) — claimed, unrefereed; automated assistance disclosed by the author
     url: https://doi.org/10.5281/zenodo.24268922
+    locator: Thm 1.1
+  - label: T. C. Hales, preprint (25 November 2026) — combines ideas of the three claimed proofs in one shorter argument; unrefereed
+    url: https://hexagonmath.org/2611.01057v1
 - id: N102
   slug: milman-s-question-on-directions
   title: Milman's question on ψ₂-directions
@@ -2971,7 +2977,19 @@ problems:
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — partial (modest): every fixed point of the projection body operator modulo linear maps also satisfies Π²K = cK; linear images of products of segments, planar symmetric convex bodies and balls are fixed points (known in substance), and Weil''s classification of polytope solutions holds in every dimension (a matroid proof, known in substance); in ℝ³, a fixed point whose generating measure has finitely many atoms is strictly convex, a linear image of a prism over a planar symmetric body, or of a narrow mixed type, and sums of a strictly convex zonoid with a planar body and/or a segment are never fixed points; every body of revolution solving Π²K = cK is a cylinder or strictly convex; and the cylinder repels small strictly convex perturbations (rate between √2 and π/2) (new as far as we can tell) Second pass: for zonoids of revolution the fixed-point equation is a single scalar equation (the shadow of every polar cap equals 2π times its generating flux); every fixed point with continuous positive curvature function f has ∫ log f ≤ 0 with equality only for the ball; solutions of revolution with L^p densities (p > 2) are smooth, and the ball is the only one near the ball (for bounded L^p norm), the only one with monotone density (or monotone running mean), and the only one with polynomial density; one of the two remaining mixed configuration types is impossible, so only near-pencil configurations with at least three atoms remain; numerically there are sign-changing non-convex solutions of the scalar equation but no positive nonconstant ones (new as far as we can tell) Third pass: no convex body of the near-pencil type with three or four atoms satisfies Π²K = cK (reductions to finite polynomial systems and exact positivity certificates), so every fixed point in ℝ³ whose generating measure has at most four atoms is strictly convex or a linear image of a prism (new as far as we can tell) Sixth pass: one uniform exact certificate excludes the near-pencil type for every number n ≥ 3 of atoms, so every fixed point ΠK = TK in ℝ³ whose generating measure has finitely many atoms is strictly convex or a linear image of a prism; for Π²K = cK the argument gives exclusions only (new as far as we can tell) Seventh pass: for every n ≥ 3 the convex bodies of revolution in R^n with Π²K = cK, in particular those with ΠK = TK, are exactly the centred ellipsoids of revolution and the centred circular cylinders (new as far as we can tell); open: strictly convex fixed points that are not of revolution, fixed points with infinitely many segment summands, and the full classification'
   openness_file: catalog/openness/D_convex.md
-  papers: [projection-body-fixed-points, busemann-petty-revolution]
+  status_refs:
+  - label: C. Saroglou, Adv. in Appl. Math. 67 (2015) — in ℝ³ every solution of Π²K = cK has 6|K| ≤ c ≤ 8|K|, with c = 8|K| only for centrally symmetric cylinders
+    url: https://doi.org/10.1016/j.aam.2015.03.004
+    locator: Thms 1.2, 1.4
+  - label: P. McMullen, Monatsh. Math. 104 (1987) — the centrally symmetric polytopes with ΠP = 2P
+    url: https://doi.org/10.1007/BF01294650
+    locator: Thm 3
+  - label: W. Weil’s question in the AIM problem list on Fourier analytic methods in convex geometry
+    url: http://aimpl.org/fourierconvex/1/
+    locator: Problem 1.44
+  papers:
+  - projection-body-fixed-points
+  - busemann-petty-revolution
   target: busemann-petty-8-revolution
   progress: partial
   result: partial
@@ -3071,11 +3089,20 @@ problems:
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — partial (modest): every face of a convex body solving the fifth Busemann–Petty problem is a point or a strictly convex facet (a translate of an explicit zonoid), so no solution has faces of dimension 1 to n−2 (polytopes, double cones and cylinders were already excluded in the literature); solutions that are bodies of revolution are strictly convex for every n ≥ 4; in dimension 4 such bodies have the curvatures of the ellipse with the same axes at the pole and the equator and, if smooth there, contact of infinite order with it, so real-analytic bodies of revolution solving the problem in dimension 4 are ellipsoids (new as far as we can tell) Second pass: in every dimension n ≥ 3, a body of revolution solving the problem whose meridian is a Radon curve (twice differentiable at the equator) is an ellipsoid, and in even dimensions up to 122 no regularity is needed (up to 130 by one verification pass); the endpoint curvature radii always satisfy r_e r_p = RZ; in even dimensions n ≥ 6 the Taylor data at the poles and the equator leave dim − 3 over 2 free parameters, so the four-dimensional argument cannot be repeated (new as far as we can tell) Third pass: in every even dimension n ≥ 4, a body of revolution solving the problem whose radial function crosses that of the ellipsoid with the same axes only finitely often is that ellipsoid, with no smoothness assumption; in particular every solution of revolution in even dimensions with a real-analytic meridian is an ellipsoid; the key tool is a crossing lemma: for two planar convex bodies containing the origin in their interiors, the differences of the support functions and of the radial functions change sign equally often (new as far as we can tell) Fourth pass: in every even dimension n ≥ 6, every origin-symmetric convex body of revolution solving the problem is an ellipsoid, with no smoothness assumption (the crossings with the ellipsoid cannot accumulate; new as far as we can tell). Fifth pass: the same holds in R^4, with no smoothness assumption (at the pole and the equator a single vanishing factor suffices, because the equator is not a ridge; inside, a one-sided argument needs only one derivative), so every origin-symmetric convex body of revolution solving the problem in an even dimension n ≥ 4 is an ellipsoid (new as far as we can tell) Sixth pass: in every dimension n ≥ 3, odd dimensions included, every origin-symmetric convex body of revolution solving the problem is an ellipsoid, and so is every solution that is invariant under O(p) × O(q), p + q = n, with no smoothness assumption (a short proof: the equation is invariant under diagonal maps, and it turns monotonicity of the support function into strict monotonicity; new as far as we can tell). Open: bodies without such symmetries'
   openness_file: catalog/openness/D_convex.md
-  papers: [busemann-petty-5, busemann-petty-revolution]
+  status_refs:
+  - label: 'Y. Zhang, arXiv preprint (2026, unrefereed) — Petty’s polar projection problem: ΠK = λK° only for ellipsoids; hence a solution of the fifth problem is an ellipsoid if and only if IK = ΠK'
+    url: https://arxiv.org/abs/2611.17926
+    locator: Thm 1.1
+  - label: F. D. Fei, Zenodo preprint (2026, unrefereed) — an inequality in ℝ³ (sixth Busemann–Petty problem) which gives C ≥ (3/4)vol(K) for every solution of the fifth problem, with equality only for ellipsoids
+    url: https://doi.org/10.5281/zenodo.25217521
+    locator: Thm 2
+  papers:
+  - busemann-petty-5
+  - busemann-petty-revolution
   target: busemann-petty-8-revolution
   progress: partial
   result: partial
-  short_title: 'The fifth Busemann-Petty problem - every solution of revolution is an ellipsoid, in every dimension n ≥ 3; faces of solutions'
+  short_title: The fifth Busemann-Petty problem - every solution of revolution is an ellipsoid, in every dimension n ≥ 3; faces of solutions
   keywords:
   - Busemann-Petty problems
   - intersection bodies
@@ -3125,6 +3152,10 @@ problems:
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — partial: an origin-symmetric body whose radial function is C^2-close to a constant (|∇ρ|, |∇²ρ| ≤ 0.1 min ρ) and whose central sections all have the same perimeter is a ball, via an integration by parts along great circles and a half-derivative smoothing estimate for the X-ray transform on the unit tangent bundle; every convex body of revolution (no smoothness) with constant section perimeters is a ball; without convexity the answer is negative: non-convex Lipschitz star bodies of revolution arbitrarily close to the ball have constant section perimeters (new as far as we can tell); open: the Hausdorff-local problem for convex bodies and the global question; paper final'
   openness_file: catalog/openness/D_convex.md
+  status_refs:
+  - label: 'A. Rusu, thesis, University of South Carolina (2008) — the infinitesimal version: analytic one-parameter families of star bodies that start at the ball'
+    url: https://people.math.sc.edu/howard/Theses/rusu.pdf
+    locator: Thm 7, Problem 8
   target: central-section-perimeters
   progress: partial
   result: partial
@@ -3136,8 +3167,8 @@ problems:
   - X-ray transform
   - local rigidity
   - bodies of revolution
-  recorded: 2026-12-09 07:29 PT
-  recorded_commit: 9266adf
+  recorded: '2026-12-09 07:29 PT'
+  recorded_commit: '9266adf'
 - id: N115
   slug: gardner-s-problem-7-6-uniqueness
   title: Gardner's Problem 7.6 (uniqueness)
@@ -3151,6 +3182,10 @@ problems:
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — partial (modest): the local version is settled in C^2: two origin-symmetric bodies whose radial functions satisfy |∇ρ|, |∇²ρ| ≤ 0.1 min ρ and whose central sections have equal perimeters coincide, with a stability estimate (new as far as we can tell; shared target with N114); open: bodies only Hausdorff-close to the ball, and the global question; paper final'
   openness_file: catalog/openness/D_convex.md
+  status_refs:
+  - label: A. Rusu, thesis, University of South Carolina (2008) — the infinitesimal version when one of the bodies is the ball
+    url: https://people.math.sc.edu/howard/Theses/rusu.pdf
+    locator: Thm 7
   target: central-section-perimeters
   progress: partial
   result: partial
@@ -3162,8 +3197,8 @@ problems:
   - uniqueness
   - X-ray transform
   - geometric tomography
-  recorded: 2026-12-09 07:29 PT
-  recorded_commit: 9266adf
+  recorded: '2026-12-09 07:29 PT'
+  recorded_commit: '9266adf'
 - id: N116
   slug: the-planar-barker-larman-problem
   title: the planar Barker–Larman problem
@@ -3175,9 +3210,17 @@ problems:
   year: 2023
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (modest): two distinct bodies with equal tangent chords have equal rotation numbers p/N with N even and at least 4, and their boundaries meet in at least N (so at least four) components; near a disc of radius sec(pi p/q) with q odd, two distinct such bodies must have many boundary intersections, so uniqueness holds there in finite-dimensional classes; the first-variation kernel is trivial for irrational or odd-denominator rotation numbers (new as far as we can tell). Rigorous (computer-assisted) near-counterexamples near the disc of radius sqrt 2: an explicit centrally symmetric strictly convex body K (129 cosine coefficients) with 1.3379B in K in 1.498B, at radial distance at least 0.1599 from its quarter rotation, whose tangent-chord function agrees with that of its quarter rotation up to 2.44e-90 (independently re-certified: 2.73e-91), and similar bodies for five further parameters; an exact counterexample
-    is not proved (the remaining step needs a tame right inverse of Nash-Moser type). Open: the question itself'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (modest): two distinct bodies with equal tangent chords have equal rotation numbers p/N with N even and at least 4, and their boundaries meet in at least N (so at least four) components; near a disc of radius sec(pi p/q) with q odd, two distinct such bodies must have many boundary intersections, so uniqueness holds there in finite-dimensional classes; the first-variation kernel is trivial for irrational or odd-denominator rotation numbers (new as far as we can tell). Rigorous (computer-assisted) near-counterexamples near the disc of radius sqrt 2: an explicit centrally symmetric strictly convex body K (129 cosine coefficients) with 1.3379B in K in 1.498B, at radial distance at least 0.1599 from its quarter rotation, whose tangent-chord function agrees with that of its quarter rotation up to 2.44e-90 (independently re-certified: 2.73e-91), and similar bodies for five further parameters; an exact counterexample is not proved (the remaining step needs a tame right inverse of Nash-Moser type). Open: the question itself'
   openness_file: catalog/openness/D_convex.md
+  status_refs:
+  - label: J. Haddad, arXiv preprint (2026, unrefereed, computer-assisted; automated assistance disclosed by the author) — in ℝ⁴ a body of revolution that is not a ball and whose sections by the tangent hyperplanes of the unit ball all have the same volume; it does not concern the planar problem
+    url: https://arxiv.org/abs/2612.32525
+    locator: Thm 1.1
+  - label: 'S. Chen, preprint (2026) — claimed, unrefereed: a similar example in ℝ³; automated assistance disclosed by the author'
+    url: https://hexagonmath.org/2611.00442v1
+  - label: E. Makai Jr., H. Martini, Acta Math. Hungar. 150 (2016) — an infinitesimal version, for an outer body that shrinks to the inner one
+    url: https://doi.org/10.1007/s10474-016-0640-z
+    locator: Thm 1
   target: barker-larman-planar
   progress: partial
   result: partial
@@ -3191,8 +3234,8 @@ problems:
   - circle diffeomorphisms
   - uniqueness
   - computer-assisted proof
-  recorded: 2026-12-08 13:36 PT
-  recorded_commit: 15ba3de
+  recorded: '2026-12-08 13:36 PT'
+  recorded_commit: '15ba3de'
 - id: N117
   slug: lutwak-s-question-ik-ck
   title: Lutwak's question IK = cK
@@ -3223,10 +3266,14 @@ problems:
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the conjecture |I_k K| ≤ |I_k B_K| holds for all origin-symmetric star bodies K for which I_k K exists, when k < n/2 divides n, with equality only for centred ellipsoids (examples: k = 2 and every even n ≥ 6; k = 3 and n = 9, 12, 15, …); if n − k divides n and k > n/2, the reversed inequality holds. A version for several bodies with k_1 + … + k_l = n, l ≥ 3. For every k < n/2 the inequality holds up to a factor 1 + O((log n/n)^(2/3)) in the volume radius, uniformly in K and k. For even n = 2N and bodies with a symmetry group that acts transitively on the spheres of both halves, the sharp inequality holds for every k < N, also when k does not divide n. Method: a multilinear Fourier identity and the Brascamp–Lieb–Luttinger rearrangement inequality. New as far as we can tell for k ≥ 2, except for the known classes with complex (k = 2) and quaternionic (k = 4) symmetry of Saroglou and Wannerer. Open: k < n/2 not dividing n, first case n = 5, k = 2'
   openness_file: catalog/openness/D_convex.md
+  status_refs:
+  - label: D. Langharst, A. Manui, A. Zvavitch, arXiv preprint (2026) — a neighbouring sharp inequality for Fourier mean bodies, for 0 < p ≤ 1 proved only when n/p is an integer
+    url: https://arxiv.org/abs/2601.20117
+    locator: Thm 15
   target: busemann-k-intersection
   progress: partial
   result: partial
-  short_title: 'Busemann''s inequality for k-intersection bodies when k divides n, and asymptotically for all k'
+  short_title: Busemann's inequality for k-intersection bodies when k divides n, and asymptotically for all k
   keywords:
   - k-intersection bodies
   - Busemann inequality
@@ -3292,11 +3339,14 @@ problems:
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — partial: for the Steiner point s and the centroid c, sup ⟨s(K) − c(K), u⟩/w_K(u) = (d−1)/d in every dimension d ≥ 2, not attained, with thin wedges extremal (new as far as we can tell); for the Steiner point and the boundary centroid the sharp constant is 1/2 in the plane and lies in [(2d−3)/(2d−2), 1] for d ≥ 3; for bodies of revolution it is 1/2; for the mean width the sharp constant for |c(∂K) − c(K)| is D_d/γ_d (the lower bound unconditional, the upper bound for d ≥ 3 conditional on an unrefereed 2026 preprint; e.g. 2 − (2/3)√6 for d = 3) and grows like √d; open: the boundary-centroid constant for d ≥ 3, an unconditional mean-width constant, other pairs'
   openness_file: catalog/openness/D_convex.md
-  target: centers-mean-width
   status_refs:
   - label: S. Myroshnychenko, D. Ryabogin, K. Tatarko, V. Yaskin, arXiv preprint (2026) — sharp constant D_d for width and diameter in all dimensions
     url: https://arxiv.org/abs/2611.11635
     locator: Thm 1.1
+  - label: Yu. G. Dutkevich, Math. Notes 19 (1976) — in the plane, the sharp bound for the distance between centroid and circumcentre in terms of the circumradius
+    url: https://doi.org/10.1007/BF01098739
+    locator: Thm 1
+  target: centers-mean-width
   progress: partial
   result: partial
   short_title: Sharp distances between centres of convex bodies (Steiner point, centroids, mean width)
@@ -3308,8 +3358,8 @@ problems:
   - mean width
   - sharp constants
   - wedges
-  recorded: 2026-12-07 09:48 PT
-  recorded_commit: 1151f2c
+  recorded: '2026-12-07 09:48 PT'
+  recorded_commit: '1151f2c'
 - id: N122
   slug: the-blaschke-lebesgue-problem-in-dimensions-n-3
   title: the Blaschke–Lebesgue problem in dimensions n ≥ 3
@@ -3324,7 +3374,7 @@ problems:
   our_status: No progress yet.
   openness_file: catalog/openness/D_convex.md
   status_refs:
-  - label: M. Liu, unrefereed AI-assisted 2026 preprint; claims Meissner's conjecture (n = 3, minimum volume and minimizers); n ≥ 4 open
+  - label: 'M. Liu, Zenodo preprint (2026) — claimed, unrefereed: Meissner’s conjecture (n = 3, minimum volume and minimizers); automated assistance disclosed by the author; n ≥ 4 open'
     url: https://doi.org/10.5281/zenodo.25122121
     locator: Thm 1.1
 - id: N123
@@ -3397,17 +3447,6 @@ problems:
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — partial: every disc of radius 0.26 contains at most n−1 zeros (Hayman 1973: 0.025; Voorhoeve: 1/8 for n > 4, as reported by van der Poorten 1977), i.e. the case l = 1 with δ = 0.26; N ≤ (1+ε)(n−1) + C(ε)r, so the question has a positive answer for l ≥ εn (this part already follows from Tijdeman 1971, Theorem 1); a zero of order n−1 repels all other zeros to distance n/40 (n ≥ 117); near a tight cluster of n−1 zeros the conjectured bound holds with δ ≈ 0.15; sharp answer for two-term sums (δ = π/2); a random-matrix (HCIZ) criterion for common zeros; open; paper final'
-  progress: partial
-  result: partial
-  short_title: Zeros of exponential sums in discs of radius δl
-  keywords:
-  - exponential sums
-  - zeros in discs
-  - Turán lemma
-  - Hayman constant
-  - random unitary matrices
-  - concentration of measure
-  - HCIZ integral
   openness_file: catalog/openness/E1_uncertainty.md
   status_refs:
   - label: 'W. K. Hayman, Pacific J. Math. 44 (1973) — settles l = 1: at most n − 1 zeros in discs of radius 0.025 (normalized spectrum)'
@@ -3419,9 +3458,26 @@ problems:
   - label: A. Khovanskii, S. Yakovenko, J. Dynam. Control Systems 2 (1996) — at most (n−1) + (2r/π)ℓ zeros, ℓ = path length of the spectrum
     url: https://doi.org/10.1007/BF02259625
     locator: Thm 2
+  - label: J. Novak, arXiv preprint (2022) — a non-vanishing theorem for HCIZ integrals that would give a positive answer; we could not complete one step of its proof, so it is not counted
+    url: https://arxiv.org/abs/2203.10746
+    locator: Thm 1.2, §4.7
+  - label: 'T. Claeys, F. Wielonsky, J. Approx. Theory 171 (2013) — two multiple frequencies of equal multiplicity: at most n − 1 zeros in discs of radius cn^(1−α), n large'
+    url: https://doi.org/10.1016/j.jat.2013.03.007
+    locator: Thm 1.1
   target: exp-sum-zeros
-  recorded: 2026-12-06 18:53 PT
-  recorded_commit: c9eb1f8
+  progress: partial
+  result: partial
+  short_title: Zeros of exponential sums in discs of radius δl
+  keywords:
+  - exponential sums
+  - zeros in discs
+  - Turán lemma
+  - Hayman constant
+  - random unitary matrices
+  - concentration of measure
+  - HCIZ integral
+  recorded: '2026-12-06 18:53 PT'
+  recorded_commit: 'c9eb1f8'
 - id: N126
   slug: level-sets-of-cauchy-integrals-of-measures-proje
   title: 'Level sets of Cauchy integrals of measures: projections and capacity'
@@ -3457,9 +3513,17 @@ problems:
   year: 1992
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: direction (ii) of the conjecture (uniform log-integrability with exponent (p−2)/2 implies Λ(p−ε)) is false for every p > 4. For every q > 4 there is a set Λ of positive integers with all differences distinct that satisfies the uniform log-integrability condition for every exponent, even with μ{|f| ≤ e^(−u)} ≤ C e^(−c√u) for all normalized f with spectrum in Λ, but is not a Λ(q)-set. There is also one Λ(4)-set with these two bounds that is not a Λ(q)-set for any q > 4 (random subsets of cubes at the critical density; the statement for these subsets is a case of a theorem of Demeter, Jung and Ryou). Tool: a power small-ball estimate, uniform in the dimension, for polynomials on the torus whose frequencies are pairwise far apart in the Hamming distance and form a set with bounded Λ(4)-constant. In direction (i) the loss of ε is necessary: for every p > 2 there is a Λ(p)-set that carries a smooth function f ≠ 0 with divergent integral of log^((p−2)/2)(1 + 1/|f|). Earlier results of the sheet: for all p, q > 2 each direction is equivalent to a uniform statement for finite sets of frequencies; the uniform condition for some p > 2 forces a Λ(2)-set; necessary conditions (arithmetic progressions, Hilbert cubes); for general orthonormal systems direction (ii) is false. New as far as we can tell, with credits to Hajela, Hare, Mikheev, Astashkin and Mandelbrojt. Open: direction (i), and direction (ii) for exponents between 2 and 4'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: direction (ii) of the conjecture (uniform log-integrability with exponent (p−2)/2 implies Λ(p−ε)) is false for every p > 4. For every q > 4 there is a set Λ of positive integers with all differences distinct that satisfies the uniform log-integrability condition for every exponent, even with μ{|f| ≤ e^(−u)} ≤ C e^(−c√u) for all normalized f with spectrum in Λ, but is not a Λ(q)-set. There is also one Λ(4)-set with these two bounds that is not a Λ(q)-set for any q > 4 (random subsets of cubes at the critical density; the statement for these subsets is a case of a theorem of Demeter, Jung and Ryou). Tool: a power small-ball estimate, uniform in the dimension, for polynomials on the torus whose frequencies are pairwise far apart in the Hamming distance and form a set with bounded Λ(4)-constant. In direction (i) the loss of ε is necessary: for every p > 2 there is a Λ(p)-set that carries a smooth function f ≠ 0 with divergent integral of log^((p−2)/2)(1 + 1/|f|). Earlier results of the sheet: for all p, q > 2 each direction is equivalent to a uniform statement for finite sets of frequencies; the uniform condition for some p > 2 forces a Λ(2)-set; necessary conditions (arithmetic progressions, Hilbert cubes); for general orthonormal systems direction (ii) is false. New as far as we can tell, with credits to Hajela, Hare, Mikheev, Fournier, Astashkin and Mandelbrojt. Open: direction (i), and direction (ii) for exponents between 2 and 4'
   openness_file: catalog/openness/E1_uncertainty.md
-  papers: [log-integrability-spectra]
+  status_refs:
+  - label: J. J. F. Fournier, Colloq. Math. 51 (1987) — Λ(2)-sets, uniform integrability and sets of large measure (qualitative)
+    url: https://doi.org/10.4064/cm-51-1-119-129
+    locator: Thm 1, Remark 11
+  - label: K. E. Hare, Colloq. Math. 56 (1988) — functions with spectrum in a uniformizable Λ(2)-set are controlled in L² by their restriction to any set of positive measure; the constant depends on the set
+    url: https://doi.org/10.4064/cm-56-2-367-381
+    locator: Thm A, P 1361
+  papers:
+  - log-integrability-spectra
   target: lambda-p-direction-two
   progress: partial
   result: partial
@@ -3521,6 +3585,12 @@ problems:
   literature_status: STILL OPEN
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the sharp constant 4 in the regime of small frequency spread, lim_{κ→0} A_∞(κ) = 4 for Λ|I| ≤ κ(n−1) (new for ratios |I|/|J| > 2), with the sharp growth rate for each fixed ratio; A_2 = 2 for two terms; the exact Chebyshev–Remez value M_n(r) = T_{n−1}(2r − 1) holds near the polynomial limit but fails for every n ≥ 3 near r = 1; the full question (is A_∞ = 4?) remains open (classically 4 ≤ A_∞ ≤ 2e, by the sharp power-sum constant of Dancs and Makai–de Bruijn, and the constant 4 is classical for ratios |I|/|J| ≤ 2); paper final'
+  openness_file: catalog/openness/E1_uncertainty.md
+  status_refs:
+  - label: 'G. Halász, in: Studies in Pure Mathematics (1983) — asks for the constant up to a factor e^(o(n)); proves the bound 30n²e^(6n√a) for |I|/|J| = 1 + a ≤ 2'
+    url: https://doi.org/10.1007/978-3-0348-5438-2_24
+    locator: p. 259, Thm 1
+  target: turan-constant
   progress: partial
   result: partial
   short_title: Sharp constant in Turán's lemma for exponential sums
@@ -3531,10 +3601,8 @@ problems:
   - Chebyshev polynomials
   - extrapolation constants
   - uncertainty principle
-  openness_file: catalog/openness/E1_uncertainty.md
-  target: turan-constant
-  recorded: 2026-12-06 12:40 PT
-  recorded_commit: da2ced9
+  recorded: '2026-12-06 12:40 PT'
+  recorded_commit: 'da2ced9'
 - id: N130
   slug: one-sided-uncertainty-principle-for-decay-in-dis
   title: One-sided uncertainty principle for decay in distribution
@@ -3574,7 +3642,15 @@ problems:
   year: 1993
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: sharp exponent π when one set is an interval (corollary of Tikhonov–Yuditskii 2020); the π/2 conjecture fails for intervals (essentially known: Reznikov 2010)'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the sharp exponent is π when one of the two sets is an interval (corollary of Tikhonov–Yuditskii 2020); the conjectured exponent π/2 fails already for two intervals (essentially known: Reznikov 2010). For the same pairs an unrefereed 2026 preprint of Abreu and Speckbacher gives more: among sets of given measures, one of them an interval, two intervals are exactly the worst case. Open: the optimal exponent for two general sets, which lies between π and 10.6'
+  openness_file: catalog/openness/E1_uncertainty.md
+  status_refs:
+  - label: L. D. Abreu, M. Speckbacher, arXiv preprint (2026, unrefereed; automated assistance disclosed by the authors) — if one set is an interval, the norm of the localization operator is largest when the other one is an interval, too (Conjecture 1 of Donoho and Stark 1989)
+    url: https://arxiv.org/abs/2607.19192
+    locator: Thm 1.1
+  - label: A. Reznikov, C. R. Math. Acad. Sci. Paris 348 (2010) — asymptotics of the sharp constant for two intervals
+    url: https://doi.org/10.1016/j.crma.2009.10.029
+  target: abn-constant
   progress: partial
   result: partial
   short_title: Sharp exponent in the Amrein–Berthier–Nazarov uncertainty principle
@@ -3585,10 +3661,8 @@ problems:
   - annihilating pairs
   - sharp exponents
   - Remez inequality
-  openness_file: catalog/openness/E1_uncertainty.md
-  target: abn-constant
-  recorded: 2026-12-05 23:51 PT
-  recorded_commit: fc14f00
+  recorded: '2026-12-05 23:51 PT'
+  recorded_commit: 'fc14f00'
 - id: N132
   slug: quantitative-zygmund-theorem-for-a-union-of-two
   title: Quantitative Zygmund theorem for a union of two Zygmund spectra
@@ -3854,6 +3928,15 @@ problems:
   literature_status: STILL OPEN
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — partial: for Banach spaces the duality characterisation is equivalent to a finite-dimensional core plus N142 (so a counterexample to N142 would disprove it); the core holds for unconditional bodies, ellipsoids and L^p-images; the normed-space reading is false; framework partly anticipated by Lust-Piquard (J. Funct. Anal. 1997); open; paper final'
+  openness_file: catalog/openness/E1_uncertainty.md
+  status_refs:
+  - label: F. Lust-Piquard, J. Funct. Anal. 149 (1997) — restates the dual condition as ℓ² ⊂ E₀(X) and asks the per-space finite question; does not settle the conjecture
+    url: https://doi.org/10.1006/jfan.1997.3111
+    locator: last section, Example (c), Prop. 15
+  - label: 'A. Kulikov, M. Saucedo, S. Tikhonov, arXiv preprint (2026) — decides which spaces of continuous functions with spectrum in ⋃[2ⁿ − rₙ, 2ⁿ + rₙ] are large for the characters: exactly those with rₙ > ε2ⁿ'
+    url: https://arxiv.org/abs/2605.06025
+    locator: Cor. 1.6
+  target: large-spaces
   progress: partial
   result: partial
   short_title: Duality characterisation of large subspaces (Banach-space version)
@@ -3864,14 +3947,8 @@ problems:
   - duality
   - finite-dimensional convex bodies
   - Banach spaces
-  openness_file: catalog/openness/E1_uncertainty.md
-  status_refs:
-  - label: F. Lust-Piquard, J. Funct. Anal. 149 (1997) — restates the dual condition as ℓ² ⊂ E₀(X) and asks the per-space finite question; does not settle the conjecture
-    url: https://doi.org/10.1006/jfan.1997.3111
-    locator: last section, Example (c), Prop. 15
-  target: large-spaces
-  recorded: 2026-12-06 16:04 PT
-  recorded_commit: 6c9a1f9
+  recorded: '2026-12-06 16:04 PT'
+  recorded_commit: '6c9a1f9'
 - id: N142
   slug: is-largeness-determined-by-finite-subsystems
   title: Is largeness determined by finite subsystems?
@@ -3883,7 +3960,13 @@ problems:
   year: 1997
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: yes for lattice norms, L²-closed unit balls, ℓ²-sums of finite blocks, and whenever all interval sections of the closed coefficient body are uniformly large (e.g. uniformly bounded coordinate projections); open in general; paper final'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: yes for lattice norms, L²-closed unit balls, ℓ²-sums of finite blocks, and whenever all interval sections of the closed coefficient body are uniformly large (e.g. uniformly bounded coordinate projections); for systems of characters in homogeneous spaces on the circle the answer is yes by a known convolution argument (de Leeuw, Katznelson and Kahane; Lust-Piquard); open in general; paper final'
+  openness_file: catalog/openness/E1_uncertainty.md
+  status_refs:
+  - label: F. Lust-Piquard, J. Funct. Anal. 149 (1997) — the passage from bounded to continuous functions by convolution, for systems of characters
+    url: https://doi.org/10.1006/jfan.1997.3111
+    locator: Thm 3(d), Lemma 9
+  target: large-spaces
   progress: partial
   result: partial
   short_title: Is largeness determined by finite subsystems?
@@ -3894,10 +3977,8 @@ problems:
   - coefficient body
   - coordinate projections
   - Banach spaces
-  openness_file: catalog/openness/E1_uncertainty.md
-  target: large-spaces
-  recorded: 2026-12-06 16:04 PT
-  recorded_commit: 6c9a1f9
+  recorded: '2026-12-06 16:04 PT'
+  recorded_commit: '6c9a1f9'
 - id: N143
   slug: bounding-the-bang-degree-by-the-degree-or-by-the
   title: Bounding the Bang degree by the degree or by the Bernstein degree
@@ -3938,10 +4019,21 @@ problems:
   year: 2002
   literature_status: UNCLEAR
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: derivative rule (if f vanishes somewhere, f′/A(1) has Bang degree ≤ N_A(e^{−(𝔫_f+2+log⁺A(1))}) − 1 in the shifted class); product rule fg ∈ C_{2A} with 𝔫^{(2A)}_{fg} ≤ N_A^{(2e)}(e^{−C_γ(𝔫_f+𝔫_g+1)}) in every regular class for the Bang degree computed from ⌈log(1/‖f‖)⌉, and for 𝔫_f itself (linear, uniformly in r) in the Cauchy classes. Open: the floor-normalized product rule in general regular classes (needs NSV Theorem B in its stated normalization for 𝔫_f ≥ 1); sums and quotients'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: derivative rule (if f vanishes somewhere, f′/A(1) has Bang degree ≤ N_A(e^{−(𝔫_f+2+log⁺A(1))}) − 1 in the shifted class); product rule fg ∈ C_{2A} with 𝔫^{(2A)}_{fg} ≤ N_A^{(2e)}(e^{−C_γ(𝔫_f+𝔫_g+1)}) in every regular class for the Bang degree computed from ⌈log(1/‖f‖)⌉, and for 𝔫_f itself (linear, uniformly in r) in the Cauchy classes. Open: the floor-normalized product rule in general regular classes (needs NSV Theorem B in its stated normalization for 𝔫_f ≥ 1); sums; quotients in classes where A(j)/j is unbounded but does not increase to ∞ (if A(j)/j increases to ∞, a rule follows from a theorem of Gröchenig and Klotz 2014, and in the Cauchy classes from Cauchy’s estimates)'
+  openness_file: catalog/openness/E1_uncertainty.md
+  status_refs:
+  - label: A. Rainer, arXiv preprint (2026) — shift rule for Bang degrees of derivatives (bookkeeping only; no bound in terms of the Bang degree of f)
+    url: https://arxiv.org/abs/2606.08183
+    locator: Lemma 2.8
+  - label: K. Gröchenig, A. Klotz, Math. Nachr. 287 (2014) — norm-controlled inversion, which gives a rule for quotients when A(j)/j increases to ∞
+    url: https://doi.org/10.1002/mana.201200312
+    locator: Thm 2.14, (29)
+  - label: Th. Bang, Math. Scand. 1 (1953) — the shift formula for the underlying norms; zeros of derivatives
+    url: https://doi.org/10.7146/math.scand.a-10374
+    locator: (25), Thm VI
+  target: bang-degree
   progress: partial
   result: partial
-  target: bang-degree
   short_title: Product and derivative rules for the Bang degree
   keywords:
   - Bang degree
@@ -3950,12 +4042,7 @@ problems:
   - product rule
   - quasianalytic functions
   recorded: '2026-12-21 01:30 PT'
-  recorded_commit: 26e6b600
-  openness_file: catalog/openness/E1_uncertainty.md
-  status_refs:
-  - label: A. Rainer, arXiv preprint (2026) — shift rule for Bang degrees of derivatives (bookkeeping only; no bound in terms of the Bang degree of f)
-    url: https://arxiv.org/abs/2606.08183
-    locator: Lemma 2.8
+  recorded_commit: '26e6b600'
 - id: N145
   slug: invariance-of-the-bang-degree-under-real-analyti
   title: Invariance of the Bang degree under real-analytic diffeomorphisms
@@ -3968,9 +4055,14 @@ problems:
   literature_status: UNCLEAR
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — partial: answered under the natural reading when A(j)/j is bounded or tends to ∞. Under a real-analytic diffeomorphism φ the Bang degree is invariant exactly up to the change of threshold e ↦ κe, κ = max|φ′| (sharp in both directions when A(j)/j → ∞); a linear bound holds in some admissible class iff sup A(j)/j < ∞ (yes for analytic-type classes, no for every quasianalytic class with A(j)/j → ∞ and φ not affine). For A(j) = j log j the sharp exponent is exp(e(κ−1)). Open: classes with A(j)/j unbounded but liminf A(j)/j < ∞'
+  openness_file: catalog/openness/E1_uncertainty.md
+  status_refs:
+  - label: 'J. F. Feinstein, H. Kamowitz, J. London Math. Soc. 69 (2004), after H. Kamowitz (1998) — compositions in algebras of infinitely differentiable functions: max|ψ′| ≤ 1 is necessary, max|ψ′| < 1 is sufficient for analytic ψ'
+    url: https://doi.org/10.1112/S0024610703005131
+    locator: Thms A, 1.2
+  target: bang-degree
   progress: partial
   result: partial
-  target: bang-degree
   short_title: Bang degree under real-analytic changes of variable
   keywords:
   - Bang degree
@@ -3979,8 +4071,7 @@ problems:
   - composition
   - change of variables
   recorded: '2026-12-21 00:48 PT'
-  recorded_commit: b9032ddf
-  openness_file: catalog/openness/E1_uncertainty.md
+  recorded_commit: 'b9032ddf'
 - id: N146
   slug: level-sets-of-logarithmic-potentials-and-the-ide
   title: Level sets of logarithmic potentials and the "ideal" bound |E|^c
@@ -4121,6 +4212,11 @@ problems:
   - label: N. Makarov, A. Poltoratski, Invent. Math. 180 (2010) — Toeplitz-kernel approach to Beurling–Malliavin theory; BM1 remains a necessary step for BM2
     url: https://doi.org/10.1007/s00222-010-0234-2
     locator: §1
+  - label: A. Poltoratski, Ann. of Math. 178 (2013) — the type problem; gives one criterion for both classes of majorants when they are prescribed at the integers only
+    url: https://doi.org/10.4007/annals.2013.178.3.4
+    locator: Thm 4 (numbering of arXiv:1006.1840)
+  - label: P. Koosis, Ukrainian Math. J. 46 (1994) — deduces the multiplier theorem from the estimate for logarithmic sums over the integers
+    url: https://doi.org/10.1007/BF01062238
 - id: N151
   slug: real-variable-proof-of-the-beurling-malliavin-en
   title: Real-variable proof of the Beurling–Malliavin "energy" theorem
@@ -4134,6 +4230,13 @@ problems:
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — partial (modest, negative): the two-step real-variable method of Mashreghi-Nazarov-Havin and Vasilyev (find a majorant whose Hilbert transform has derivative bounded above, then apply the real-variable admissibility theorem) cannot prove the Beurling-Malliavin energy theorem: there are weights of finite energy and finite logarithmic integral with no such majorant (new as far as we can tell); a one-sided extension of Vasilyev''s class of admissible weights (known in substance). Open: a real-variable proof of the energy theorem; a quantized replacement for the majorant step is identified'
   openness_file: catalog/openness/E2_approx_fourier.md
+  status_refs:
+  - label: L. Jin, R. Zhang, Math. Ann. 376 (2020) — effective form of the real-variable argument for weights whose Hilbert transform has a small Lipschitz constant
+    url: https://arxiv.org/abs/1710.00250
+    locator: Thm 3.2
+  - label: P. Lissy, arXiv preprint (2025) — explicit multipliers for weights with Hölder continuous logarithm
+    url: https://arxiv.org/abs/2502.04859
+    locator: Thm 1.3
   target: bm-energy-real-variable
   progress: partial
   result: partial
@@ -4145,8 +4248,8 @@ problems:
   - logarithmic integral
   - Dirichlet energy
   - Paley-Wiener spaces
-  recorded: 2026-12-08 15:54 PT
-  recorded_commit: 996efcd
+  recorded: '2026-12-08 15:54 PT'
+  recorded_commit: '996efcd'
 - id: N152
   slug: does-the-set-of-respectable-matrix-functions-hav
   title: Does the set of respectable matrix functions have nonempty interior in L^p?
@@ -4251,10 +4354,14 @@ problems:
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — partial: no closed form is found, and nothing is proved about a single value such as μ(1). Proved: (1) μ(p) = 1/2 − (p/4) log(e/(2p)) + O(p² log²(1/p)) as p → 0. (2) R(p) = π μ(p)/(Γ(p)|sin(πp/2)|) extends to a positive real-analytic function on (0, ∞), also through the even integers. (3) 3^p (R(p) − λ(p)) → 3/16 as p → ∞, where λ(p) is the largest eigenvalue of an explicit positive integral operator. Consequence of (1) and (2): on no interval of exponents is μ(p) an algebraic expression in functions that are meromorphic in the plane, such as Γ(ap+b), ζ(ap+b), c^p, sin cp; the known constants of the analogous problems are all of this kind. The value μ(0+) = 1/2 and the continuity in p are due to Bernstein (1938), and an upper bound of the order 3^(−p) for R − λ is in an unrefereed 2026 deposit of H. Wu; the rest is new as far as we can tell. Open: a closed form or an explicit equation, also for p = 1'
   openness_file: catalog/openness/E2_approx_fourier.md
+  status_refs:
+  - label: A. Eremenko, A. Gabrielov, project description (2010) — report a heuristic non-linear integral equation for the conformal map of the Bernstein problem; the equation is not displayed
+    url: https://www.math.purdue.edu/~eremenko/dvi/nsf2010.pdf
+    locator: §4, p. 15
   target: bernstein-constant-exponent
   progress: partial
   result: partial
-  short_title: 'The Bernstein constant μ(p) as a function of p - no algebraic expression in Gamma, zeta, sine and power functions on any interval of exponents'
+  short_title: The Bernstein constant μ(p) as a function of p - no algebraic expression in Gamma, zeta, sine and power functions on any interval of exponents
   keywords:
   - Bernstein constant
   - polynomial approximation
@@ -4368,9 +4475,15 @@ problems:
   year: 2017
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the question (is there a nonzero function supported on a set of finite measure whose spectrum has uniform density zero?) remains open. Verified: no indicator function of a set of finite positive measure has its spectrum in Lambda + [-W, W] when Lambda together with Lambda + Lambda is 4W-separated (no growth or arithmetic hypotheses; new in this generality, although the density-zero examples of such sets known so far are already excluded, for all functions, by periodization arguments or by the 1993 inequality of Nazarov); and on Riesz skeletons with Lambda + Lambda 4W-separated the space of functions with spectrum in Lambda + [-W, W] has no zero divisors, so the support of any example is recurrent (new as far as we can tell). Spectra in fast lacunary sets and in sets of bounded total degree are excluded for all functions, by known arguments (periodic gaps; Nazarov 1993). Second pass: Riesz skeletons to which
-    the theorem on indicators applies and which escape all known exclusions exist, e.g. k_j = W(11/2)^j (every non-Pisot ratio above 4A+1 works; Pisot and integer ratios and fast growth fail), via a density criterion of Berend (1990); on them limits of product-type functions are nonzero almost everywhere and the Zak fibres grow polynomially (the application to this setting new as far as we can tell).'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the question (is there a nonzero function supported on a set of finite measure whose spectrum has uniform density zero?) remains open. Verified: no indicator function of a set of finite positive measure has its spectrum in Lambda + [-W, W] when Lambda together with Lambda + Lambda is 4W-separated (no growth or arithmetic hypotheses; new in this generality, although the density-zero examples of such sets known so far are already excluded, for all functions, by periodization arguments or by the 1993 inequality of Nazarov); and on Riesz skeletons with Lambda + Lambda 4W-separated the space of functions with spectrum in Lambda + [-W, W] has no zero divisors, so the support of any example is recurrent (new as far as we can tell). Spectra in fast lacunary sets and in sets of bounded total degree are excluded for all functions, by known arguments (periodic gaps; Nazarov 1993). Second pass: Riesz skeletons to which the theorem on indicators applies and which escape all known exclusions exist, e.g. k_j = W(11/2)^j (every non-Pisot ratio above 4A+1 works; Pisot and integer ratios and fast growth fail), via a density criterion of Berend (1990); on them limits of product-type functions are nonzero almost everywhere and the Zak fibres grow polynomially (the application to this setting new as far as we can tell).'
   openness_file: catalog/openness/E2_approx_fourier.md
+  status_refs:
+  - label: 'B. Jaye, M. Mitkovski, Int. Math. Res. Not. IMRN 2022 (after Bourgain–Dyatlov 2018) — uniqueness for fractal (φ-regular) spectra: a nonzero function with such a spectrum cannot vanish on intervals of a fixed length that lie at bounded distances from each other'
+    url: https://doi.org/10.1093/imrn/rnab075
+    locator: Thm 1.6 (numbering of arXiv:1808.02149v4)
+  - label: S. Bertolini, E. Florit-Simon, L. Liehr, M. A. Taylor, arXiv preprint (2026) — explicit discrete uniqueness sets of frequencies for all supports of measure less than 1
+    url: https://arxiv.org/abs/2609.20805
+    locator: Thm 1.1
   target: density-zero-spectrum
   progress: partial
   result: partial
@@ -4383,8 +4496,8 @@ problems:
   - Riesz products
   - indicator functions
   - zero divisors
-  recorded: 2026-12-07 22:57 PT
-  recorded_commit: 7d713ed
+  recorded: '2026-12-07 22:57 PT'
+  recorded_commit: '7d713ed'
 - id: N162
   slug: lebesgue-constants-of-leja-points-in-the-complex
   title: Lebesgue constants of Leja points in the complex plane
@@ -6081,9 +6194,12 @@ problems:
   year: ''
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the conjecture for all bounded W containing a ball is equivalent to a lattice statement (sets squeezed between the cubes [0,N)^n and [−CN,CN]^n), and if that fails a cube plus a countable set of rational points is a counterexample; dimension n implies dimension n−1; in the plane c ln² N holds whenever W has a fat extreme point in a lattice direction, or one clean corner or convex cap anywhere (by localization) — e.g. sets star-shaped with respect to a disc, Lipschitz domains, the square with four exponentially thin cusps, and all sets bounded by finitely many regular C² arcs (polygons and curved boundaries were known); a multiscale perturbation theorem shows that corners survive sparse protrusions, and quasi-periodic protrusions with a concave profile are harmless; third round: the paper''s missing lemma ML-B has a negative answer (the diamond and all doubly Lipschitz sets, and random halos), and the lattice
-    statement holds uniformly for unions of boundedly many convex sets and, with an absolute constant, for rectilinear sets with boundedly many cuts (new in this uniformity); open: the planar lattice statement for protrusions of positive density near every corner at almost all scales'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the conjecture for all bounded W containing a ball is equivalent to a lattice statement (sets squeezed between the cubes [0,N)^n and [−CN,CN]^n), and if that fails a cube plus a countable set of rational points is a counterexample; dimension n implies dimension n−1; in the plane c ln² N holds whenever W has a fat extreme point in a lattice direction, or one clean corner or convex cap anywhere (by localization) — e.g. sets star-shaped with respect to a disc, Lipschitz domains, the square with four exponentially thin cusps, and all sets bounded by finitely many regular C² arcs (polygons and curved boundaries were known); a multiscale perturbation theorem shows that corners survive sparse protrusions, and quasi-periodic protrusions with a concave profile are harmless; third round: the paper''s missing lemma ML-B has a negative answer (the diamond and all doubly Lipschitz sets, and random halos), and the lattice statement holds uniformly for unions of boundedly many convex sets and, with an absolute constant, for rectilinear sets with boundedly many cuts (new in this uniformity); open: the planar lattice statement for protrusions of positive density near every corner at almost all scales'
   openness_file: catalog/openness/ATT_attributed.md
+  status_refs:
+  - label: A. E. Alsalem, arXiv preprint (2026, unrefereed; automated assistance disclosed by the author) — an inverse theorem for Littlewood’s problem; if it is correct, the Lebesgue constants grow faster than ln N for every bounded set in ℝⁿ, n ≥ 2, that contains a ball
+    url: https://arxiv.org/abs/2612.03970
+    locator: Thm 3.15
   target: lattice-lebesgue
   progress: partial
   result: partial
@@ -6096,8 +6212,8 @@ problems:
   - Wiener norm
   - McGehee–Pigno–Smith inequality
   - non-convex domains
-  recorded: 2026-12-07 06:52 PT
-  recorded_commit: b363a01
+  recorded: '2026-12-07 06:52 PT'
+  recorded_commit: 'b363a01'
 - id: N224
   slug: weak-type-lipschitz-estimate-for-operator-functi
   title: Weak-type Lipschitz estimate for operator functions (Nazarov–Peller conjecture)
@@ -6268,8 +6384,13 @@ problems:
   year: 2008
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (modest): no new admissible n; in the unit triangular grid the triangle of side 7 cannot be cut into 7, 14 or 42 congruent tile-made pieces (unions of the six barycentric 30-60-90 triangles of each cell, moved by grid symmetries; 21 pieces checked by one verification pass) or into 7 congruent cell-made pieces, and the triangle of side 11 cannot be cut into 11 congruent cell-made pieces (certified SAT proofs, encodings verified); no grid-aligned heptiamond tiling of a triangle of side ≤ 42 exists, and 22 of the 24 heptiamonds tile no equilateral triangle; the question (e.g. n = 7) remains open; public unrefereed straight-heptiamond tilings give 7j² in S for j ≥ 36 (the side-7 and side-11 results are new as far as we can tell)'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (modest): no new admissible n; in the unit triangular grid the triangle of side 7 cannot be cut into 7, 14 or 42 congruent tile-made pieces (unions of the six barycentric 30-60-90 triangles of each cell, moved by grid symmetries; 21 pieces checked by one verification pass) or into 7 congruent cell-made pieces, and the triangle of side 11 cannot be cut into 11 congruent cell-made pieces (certified SAT proofs, encodings verified); no grid-aligned heptiamond tiling of a triangle of side ≤ 42 exists, and 22 of the 24 heptiamonds tile no equilateral triangle; the question (e.g. n = 7) remains open; public unrefereed straight-heptiamond tilings give 7j² and 14j² in S for j ≥ 36. The side-7 and side-11 results are new as far as we can tell for tile-made pieces and for disconnected cell-made pieces; for connected cell-made pieces they are also contained in the computation of A. Ferudun (OEIS A397706, September 2026). According to a report of December 2026, of which we found no manuscript, every straight strip of an odd number of unit triangles tiles an equilateral triangle; this would give nk² in S for every n and some k'
   openness_file: catalog/openness/W001_unsolved_page.md
+  status_refs:
+  - label: G. Sicherman, web page (17 December 2026) — tilings of triangles by polyiamonds; reports that T. Chow proved the statement on all odd straight polyiamonds (no manuscript found)
+    url: https://www.sicherman.net/mtriangle/index.html
+  - label: 'A. Ferudun, OEIS A397706 (29 September 2026) — tilings of the triangle of side n by n congruent polyiamonds: none for n = 7 and n = 11'
+    url: https://oeis.org/A397706
   target: triangle-dissection
   progress: partial
   result: partial
@@ -6283,8 +6404,8 @@ problems:
   - polyiamond tilings
   - heptiamond
   - computer-assisted proof
-  recorded: 2026-12-10 04:30 PT
-  recorded_commit: d22ded5
+  recorded: '2026-12-10 04:30 PT'
+  recorded_commit: 'd22ded5'
 - id: N231
   slug: almost-periodicity-at-the-centre-from-almost-per
   title: Almost periodicity at the centre from almost periodicity on the circle
@@ -6343,8 +6464,13 @@ problems:
   year: 2008
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the question reduces to unions of at most n−1 arcs; arithmetic progressions in A_n force any admissible F to satisfy F(m) ≲ m^{2ℓ−1} (ℓ = ⌈2/(1−p)⌉ − 1 ≥ 4); with probability → 1 a uniform bound holds for every dilate of a union of up to ~n^{1−p−ε} arcs, with sharp exponents for arcs and periodized arcs; at fixed confidence, large sets and every fixed set (via Bourgain–Talagrand), and (Theorem 1.10 of the final paper, checked by both paper audits) every dilate of a union of up to ~n^{2(1−p)−ε} arcs. Second pass: every fixed set chosen independently of the spectrum is controlled with high probability uniformly and at a polynomial rate without Bourgain (sharp exponent: the arc), and so are polynomial-size deterministic families; at every confidence level below one, all bounded-rank Bohr-type sets with up to ~n^((1−p−ε)/K) arcs per coordinate, which settles the paper''s open test family of rank-2 boxes (new as
-    far as we can tell); general (adaptive) sets open; paper final (version 2 with the second pass)'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the question reduces to unions of at most n−1 arcs; arithmetic progressions in A_n force any admissible F to satisfy F(m) ≲ m^{2ℓ−1} (ℓ = ⌈2/(1−p)⌉ − 1 ≥ 4); with probability → 1 a uniform bound holds for every dilate of a union of up to ~n^{1−p−ε} arcs, with sharp exponents for arcs and periodized arcs; at fixed confidence, large sets and every fixed set (via Bourgain–Talagrand), and (Theorem 1.10 of the final paper, checked by both paper audits) every dilate of a union of up to ~n^{2(1−p)−ε} arcs. Second pass: every fixed set chosen independently of the spectrum is controlled with high probability uniformly and at a polynomial rate without Bourgain (sharp exponent: the arc), and so are polynomial-size deterministic families; at every confidence level below one, all bounded-rank Bohr-type sets with up to ~n^((1−p−ε)/K) arcs per coordinate, which settles the paper''s open test family of rank-2 boxes (new as far as we can tell); general (adaptive) sets open; paper final (version 2 with the second pass)'
+  openness_file: catalog/openness/W001_unsolved_page.md
+  status_refs:
+  - label: W. Burstein, A. Iosevich, B. Krause, arXiv preprint (2026) — Bourgain’s Λ(q) theorem for random sets with failure probability n^(−B); covers sets E of nearly full measure
+    url: https://arxiv.org/abs/2609.12566
+    locator: Cor. 1.2
+  target: random-sparse-zygmund
   progress: partial
   result: partial
   short_title: Uniform Zygmund-type inequality for random sparse spectra
@@ -6356,10 +6482,8 @@ problems:
   - arithmetic progressions
   - Λ(p) sets
   - random Fourier spectra
-  openness_file: catalog/openness/W001_unsolved_page.md
-  target: random-sparse-zygmund
-  recorded: 2026-12-06 23:07 PT
-  recorded_commit: b05aa61
+  recorded: '2026-12-06 23:07 PT'
+  recorded_commit: 'b05aa61'
 - id: N234
   slug: tur-n-s-lemma-with-exponent-b-e-n-b-0-0-when-e-h
   title: Turán's lemma with exponent B(|E|)n, B(0+)=0, when E has small measure
@@ -6371,8 +6495,16 @@ problems:
   year: 2008
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the answer is yes whenever the spread of the frequencies times |E| is o(n) (explicit bound e^{7.2u(n−1)}), with the sharp rate log((1+√x)/(1−√x)) when the spread is o(n); yes for any fixed number of polynomial-like clusters at arbitrary positions, and for any number of bounded-size clusters on a lattice (every spacing); the sup form is equivalent to an L² concentration form. Second pass: the answer is yes for progressions of clusters of size s = o(n), dense and at any spacing, in particular for the configuration left open in the paper (about √n clusters of about √n terms, every spacing), and for groups at arbitrary positions separated by gaps of order their size; the key is a vector form of the zero-counting lemma, independent of the number of clusters (new as far as we can tell). Open in general (frequency sets without scale separation, e.g. quadratic or Cantor-type, and sparse clusters at intermediate spacing);
-    paper final'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the answer is yes whenever the spread of the frequencies times |E| is o(n) (explicit bound e^{7.2u(n−1)}), with the sharp rate log((1+√x)/(1−√x)) when the spread is o(n); yes for any fixed number of polynomial-like clusters at arbitrary positions, and for any number of bounded-size clusters on a lattice (every spacing); the sup form is equivalent to an L² concentration form. Second pass: the answer is yes for progressions of clusters of size s = o(n), dense and at any spacing, in particular for the configuration left open in the paper (about √n clusters of about √n terms, every spacing), and for groups at arbitrary positions separated by gaps of order their size; the key is a vector form of the zero-counting lemma, independent of the number of clusters (new as far as we can tell). Open in general (frequency sets without scale separation, e.g. quadratic or Cantor-type, and sparse clusters at intermediate spacing); paper final'
+  openness_file: catalog/openness/W001_unsolved_page.md
+  status_refs:
+  - label: 'G. Halász, in: Studies in Pure Mathematics (1983) — settles the case of an interval E, with B(x) = O(√x)'
+    url: https://doi.org/10.1007/978-3-0348-5438-2_24
+    locator: Thm 1
+  - label: R. Zhang, arXiv:2607.10501 (accepted at SODA 2027) — another proof for an interval E; extrapolation bound for k-term sums with real frequencies
+    url: https://arxiv.org/abs/2607.10501
+    locator: Thm 1.1
+  target: turan-small-sets
   progress: partial
   result: partial
   short_title: Turán lemma with exponent B(|E|)n, B(0+) = 0, for small exceptional sets
@@ -6384,14 +6516,8 @@ problems:
   - small exceptional sets
   - sharp constants
   - Chebyshev polynomials
-  openness_file: catalog/openness/W001_unsolved_page.md
-  target: turan-small-sets
-  recorded: 2026-12-06 18:34 PT
-  recorded_commit: d719cc7
-  status_refs:
-  - label: R. Zhang, arXiv:2607.10501 (accepted at SODA 2027); extrapolation bound for k-term sums with real frequencies, which gives B(x) = O(√x) when E is an interval
-    url: https://arxiv.org/abs/2607.10501
-    locator: Thm 1.1
+  recorded: '2026-12-06 18:34 PT'
+  recorded_commit: 'd719cc7'
 - id: N235
   slug: uniform-l-bound-for-the-forced-constant-coeffici
   title: Uniform L^∞ bound for the forced constant-coefficient dyadic chain

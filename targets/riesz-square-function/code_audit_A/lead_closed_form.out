@@ -12,3 +12,4 @@ d=20 s_d=3.6418: 134 values of s, max phi/pi = 0.8682 (at s=10, l=0, eta=3.55), 
 d=21 s_d=3.5951: 145 values of s, max phi/pi = 0.9119 (at s=10.46, l=0, eta=3.72), min phi/pi = 9.10e-09, min slope kappa = 1.452  (104 s)
 d=22 s_d=3.5550: 157 values of s, max phi/pi = 0.9568 (at s=11, l=0, eta=3.9), min phi/pi = 9.45e-09, min slope kappa = 1.388  (118 s)
 d=23 s_d=3.5201: 168 values of s, max phi/pi = 1.0000 (at s=11.43, l=0, eta=4), min phi/pi = -1.00e+00, min slope kappa = 1.328  (140 s)
+d=24 s_d=3.4895: 180 values of s, max phi/pi = 1.0000 (at s=10.15, l=0, eta=4.31), min phi/pi = -1.00e+00, min slope kappa = 1.271  (160 s)

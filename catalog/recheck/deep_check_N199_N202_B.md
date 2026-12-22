@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Second independent reading: N199, N200, N201, N202 (persistence, permanence, global attractor conjecture)
 
-**Verdict: all four SOLVED (preprint).** I read the complete human-readable proofs line by line, re-derived them (Sections 3, 4), and found no gap. No formalization was used as an argument. First version Monday 21 December 2026, 22:42 PT; last change see the end.
+**Verdict: all four SOLVED (preprint).** I read the complete human-readable proofs line by line, re-derived them (Sections 3, 4), and found no gap. No formalization was used as an argument. First version Monday 21 December 2026, 22:42 PT; this version 23:21 PT.
 
 | sheet | answer | proof that was read |
 |---|---|---|
@@ -116,8 +116,11 @@ F2. [Co] quotes Gopalkrishnan–Miller–Shiu with wrong bibliographic data; cor
 1. *Known non-persistent or unbounded systems violate the hypotheses.* Lotka–Volterra A → 2A, A+B → 2B, B → 0: for w = (1,0) the reaction A+B → 2B has w·v = −1, source level 1, and the only reaction with w·v > 0 (A → 2A) has source level 1, not lower; (W) fails. 2A → 3A (blow-up): (W) fails for w = −1. Rates without a positive lower or finite upper bound (A ⇌ 2A with both rates e^{−t}; 0 ⇌ A with birth rate 1+t) are not permanent and are excluded by the rate interval.
 2. *Two linkage classes where the entropy fails.* 3X ⇌ 2X+Y, X+2Y ⇌ 3Y, 4X ⇌ 4X+Y (Boros–Hofbauer 2020, Section 7.1; equilibrium at the origin; the entropy is not monotone in any neighbourhood of 0). At x = h^p with p₁ ≈ p₂ > 0 the rule (3.1) for v = (1,−1) forces r₁ = r₂ for every active slope: the four cubic reactions, whose sign is not controlled there, contribute exactly 0, and r·x′ = r₂x⁴(κ₅−κ₆y) > 0. This is the mechanism of the proof: near-ties are turned into exact ties. A smooth function with gradient p instead of r (the entropy) fails exactly here.
 3. *Can the rule (3.1) be satisfied by a finite concave family at all?* I built the family of Lemma A for d = 2 with the explicit radii ρ_t (exact rational slopes, cuts and radii; own program, kept in /tmp) and tested it.
-@@NUM@@
-4. *Constant H.* If H could only be chosen depending on h, the comparison h^H·const < 1 would fail. H is computed from the finite set of slopes, which is fixed before h; confirmed in the example.
+ – *Lemma A in the limit h → 0* (exact comparison of the exponents; the lemma depends on V only). V = {(1,0),(0,1),(1,2),(1,−2)}: 71 local families, 2739 labels, H = 0.0042. At 700 points p ∈ [−1,1]² (random; on the lines p·v = 0 or 10^{−2} to 10^{−9} away from them; coordinates equal or almost equal to cuts and centres) every active label satisfies |p−r|_∞ < E(r) (largest quotient 0.854) and (3.1).
+ – *An endotactic network:* 0 → A, 2A → A, A+B → A+2B, A+3B → A+2B. It is not weakly reversible and not strongly endotactic (for w = (0,1) the reaction vectors of both lowest sources 0 and 2A are orthogonal to w); (√(κ₁/κ₂),0) is a boundary equilibrium. V: coordinate vectors and the differences (1,±3) between witnesses and adverse sources, which is all that (3.2) needs. 4538 labels, H = 0.0023. At h = 10^{−4000} (8000 digits), 120 points: every active label satisfies |p−r|_∞ < E(r) (0.820) and (3.1); r·x′ > 0 for the worst rates in [1/5,5]; plateau points have |p|_∞ < ½.
+ – *The network of item 2.* V: coordinate vectors and (1,−1); this suffices for reversible networks, because the reverse reaction can serve as a separate witness for each adverse one. 1982 labels, H = 0.0069, h = 10^{−4000}: the same at 100 points (0.824) and at 6 points where two labels are active; no non-positive flux.
+ – *Dynamics* with rates that jump between 1/5 and 5 (at random; or chosen at each step so as to drive the state outwards, or to lower the smallest coordinate), 24 starts in [10^{−3},10³]^d: after a transient the endotactic network above and the three-species network of [Mi], Section 7, stay in [0.19,5.2]^d, the network of item 2 in [0.004,160]².
+4. *Constant H.* If H could only be chosen depending on h, the comparison h^H·const < 1 would fail. H is computed from the finite set of slopes, which is fixed before h (0.0042, 0.0023, 0.0069 in the examples).
 5. *Scales.* The argument gives no bound that is uniform over all classes, and it must not: for 0 ⇌ X+Y the equilibrium in the class x−y = c has min(x,y) ~ 1/|c|. The statement (one K for each class) is consistent with this.
 
 ## 8. Provenance, objections, later versions
