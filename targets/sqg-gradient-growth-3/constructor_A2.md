@@ -21,3 +21,7 @@ Curated by Paata Ivanisvili
 **E4 (wording).** In the description of the simulation: the L² distance to the background grows slowly, from 0.068 at t = 0 to 0.081 at t = 3.5.
 
 **E5 (record of the work).** The last paragraph of `constructor_A.md` says that the report was re-read as a hostile referee from 07:48 to 08:01. That reading was too quick and missed E1. The complete line-by-line check of all steps was made after 08:01; it found E1–E4 and nothing else.
+
+## Remarks
+
+**R1 (natural limit).** Section 5 of `constructor_A.md` says that the scenario should reach the exponent 2/3. A proof for every exponent below 2/3, with another steady state (twice the period in y, plateau of constant sign near the incoming line), is in `targets/sqg-gradient-growth-4` (09:06 PT, not yet checked). It uses the functional of 4.11 and the recursion of Proposition 14 without change. If it passes the checks, it contains Theorems A and B.

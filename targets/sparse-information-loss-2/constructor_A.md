@@ -534,3 +534,19 @@ Proposition~\ref{p:four}, except the first sentence of (a), are new as far as we
 ```
 
 Version of 22 December 2026, 05:18 PT.
+
+---
+
+## Errata after the audit (22 December 2026; added by the recorder, the text above is unchanged)
+
+No proof needs a correction. The points below concern credit, wording, one slip, and statements that are now known in a stronger form.
+
+1. *Corollary 3(d)* is due to Janson [Jan77, Corollary 4] (for real multipliers; the argument is the same for real kernels). His paper is also the source for the necessity of (J).
+2. *Theorem 1(b)* for one operator without zeros of Ω is contained in [Nie, Theorem A] with X = L^p(w); new is the direct proof. (E) implies [w]_{A_p} ≤ CN_p(w)^p (`audit_hostile_A.md`, F2).
+3. *Section 7 and Section 10, remark on [Nie, Theorem A]:* the inequality [w]_{A_2} ≤ C‖T‖²_{L²(w)} is used in the proof printed in the arXiv version of 15 September 2025. It is true if Ω has no zeros and false for one Riesz transform, n ≥ 2. The equivalences in that theorem are not affected, and the bound stated there is true for one Riesz transform and X = L^p(w) (item 5). So one must not write that the theorem is false.
+4. *Theorem 4(b), (c)* hold without the logarithms, and it is enough that all Ω_j vanish at one unit vector u; the zero at −u is not needed. Two independent proofs: `audit_hostile_A.md`, A2; `blind_reconstruction_A.md`, Section 9.
+5. *Theorem 5* holds without the logarithm: ‖A_𝒮‖_{L^p(w)} ≤ C‖R_1‖²_{L^p(w)}. Two independent proofs: `audit_hostile_A.md`, A3; `blind_reconstruction_A.md`, 10.4. So the sentences "We do not know whether the logarithm is needed" are out of date.
+6. *Theorem 1(a)* holds without (ND), for every family (part 3, Theorem 1; blind reconstruction, Sections 1, 2 and 5). There one passes first to a family of good cubes.
+7. *Section 6, item 1:* the exponent for (J) without (E) is now known if the common zeros have measure zero, in particular for real-analytic kernels (part 3, Theorem 2); for p = 2 it is 1/3. *Item 3:* the theorem on martingale transforms for p ≠ 2 is Theorem 7 of `paper/sparse-information-loss`; it is not open.
+8. *Slip in 3.5, proof of (i), Claim 2:* J ⊂ [1/4, 13/16], not [5/16, 3/4]. The conclusion L ⊂ [0,1) does not change.
+9. *5.3:* the sum in Y′ runs over the cubes that are not bad.

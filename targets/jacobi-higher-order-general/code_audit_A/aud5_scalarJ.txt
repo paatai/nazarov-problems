@@ -3,3 +3,5 @@ m=2: linear part: M/<A(J_0)dj,dj> = 1.000247,  2H/<A(J_0)dj,dj> = 1.000386
 m=3: linear part: M/<A(J_0)dj,dj> = 0.999057,  2H/<A(J_0)dj,dj> = 0.998651
 m=1 n=80 amp=0.15: 2H/(M+Sigma): min 0.1486 (start 0.942, share of Sigma 0.98), max 1.2349 (start 1.008, share of Sigma 0.10)
 m=2 n=80 amp=0.15: 2H/(M+Sigma): min 0.6567 (start 1.015, share of Sigma 0.13), max 2.5757 (start 1.010, share of Sigma 0.02)
+m=2 n=120 amp=0.1: 2H/(M+Sigma): min 0.7164 (start 1.006, share of Sigma 0.02), max 1.7913 (start 1.003, share of Sigma 0.00)
+m=3 n=90 amp=0.12: 2H/(M+Sigma): min 0.0000 (start 1.011, share of Sigma 1.00), max 2.9578 (start 1.040, share of Sigma 0.06)

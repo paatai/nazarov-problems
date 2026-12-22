@@ -196,4 +196,6 @@ Numerics (evidence only, folder `code_blind_A`). `steady_and_moment.py`: the ste
 
 ## 13. Literature and disclosures
 
-(Search made after the proofs were written; see the end of this section.)
+Four web searches at 09:05 PT, after the proofs were written (key words: critical SQG, gradient growth, lower bound, small dissipation, κ^{−1/2}, hyperbolic saddle, sharpness). Found: the upper bound C‖∇θ₀‖exp exp(C‖θ₀‖_∞) of Kiselev, Nazarov and Volberg (2007), who say that they do not know how sharp it is; the bound C‖∇θ₀‖exp(C_γ‖θ₀‖_∞^{1+γ}), γ > 0 (Choi, arXiv 2112.06416); H¹ norm inflation for the critical equation (arXiv 2512.08816), which gives no lower bound for ‖∇θ‖_∞ by a power of ‖θ₀‖_∞; growth for the inviscid equation (He and Kiselev). **I found no lower bound for G(M) by a power of M in the literature**, and nothing like Statement C. The upper bound Ce^{CM} in Fact (1) is slightly stronger than what I found; it is not used here.
+
+Disclosures: no forbidden file was opened; no text of an older copy of this repository appeared in the search results. While I wrote Sections 10–13 I received the message that a second reader will check Sections 1–9; it had no mathematical content.

@@ -10,6 +10,8 @@ Status: draft 1 of version 3, before the paper audits; waits for the checks of `
 - **The last checked version is version 2:** `main_v2.tex` (md5 077bc4faf5dbc00844b0e69fe63b63f2), `main_v2.pdf` (md5 45e154a8dbbdcb0b66e6dd28ef914bf9, 11 pages), record in `STATUS_v2.md`. The lines of `README.md`, `REPORT.md` and the sheet N165 that call the paper final link to `main.pdf`, which is now the draft. Until the checks are done they should point to `main_v2.pdf`. (Not changed here.)
 - The date line on page 1 says that the text is a draft and that the proofs of Theorems 1 and 2 are being checked. It must be changed to "Version 3, <date>" at the end.
 
+**Possible replacement of the main theorem.** `targets/sqg-gradient-growth-4` (09:06 PT, not yet checked) has a proof for every exponent below 2/3. If it passes the checks, Sections 4 to 6 and the exponents of this draft are to be replaced by Sections 4 to 6 of `proof_A.tex` there; Sections 3 and 7 need only the new exponents. The LaTeX macros are the same.
+
 ## Results, and what covers them
 | in version 3 | content | checks |
 |---|---|---|
@@ -24,7 +26,7 @@ Status: draft 1 of version 3, before the paper audits; waits for the checks of `
 | file | md5 |
 |---|---|
 | `targets/sqg-gradient-growth-3/constructor_A.md` | a40d32b734d95e341c36ef93bef652c3 |
-| `targets/sqg-gradient-growth-3/constructor_A2.md` (errata; E1 is used in the paper) | 3a12ee8c66267017db7e08fe0abe8d6c |
+| `targets/sqg-gradient-growth-3/constructor_A2.md` (errata; E1 is used in the paper) | 0a4eba9090e0763f0fbe42447e073d2a |
 | `main_v2.tex` | 077bc4faf5dbc00844b0e69fe63b63f2 |
 
 ## Deviations from the report

@@ -325,3 +325,16 @@ which are in Theorem~\ref{t:dich}.
 
 \bibitem{Bru89} R.~G.~M. Brummelhuis, \emph{A microlocal F. and M. Riesz theorem with applications}, Rev.\ Mat.\ Iberoamericana \textbf{5} (1989), 21--36; DOI 10.4171/rmi/83.
 ```
+
+---
+
+## Errata after the audit (22 December 2026; added by the recorder, the text above is unchanged)
+
+No correction is required by the hostile audit or by the blind reconstruction. Remarks:
+
+1. *The lemmas (S1)–(S9) of part 2* are now verified (`targets/sparse-information-loss-2/AUDIT.md`), so the results here are not conditional.
+2. *Theorem 4, n = 2, real-analytic kernels without (J):* the blind reconstruction proves it under the condition that for every z ∈ Z some m_j satisfies m_j(z^⊥) ≠ m_j(−z^⊥), m_j′(z^⊥) ≠ 0 or m_j′(−z^⊥) ≠ 0. In the remaining, exceptional case the statement has been checked by the hostile audit only.
+3. *"Sharp"* is defined with C_n-Carleson families. It holds for every Λ > 1, because a C_n-Carleson family is a union of boundedly many Λ-Carleson families [LN, Lemma 6.6].
+4. *Theorem 4 for one Riesz transform:* R_1 has no limit configuration in any dimension, so ‖M‖_{L^p(w)} ≤ C‖R_1‖²_{L^p(w)} for all n ≥ 2 by the proof of Proposition 9. For the sparse operators the logarithm can be omitted (part 2, errata, item 5).
+5. *5.3:* the set G_h is not needed; (5.2) with σ1_Q in place of σ1_{G_h} is enough.
+6. *Lemma 10* is standard (compare Lerner and Moen, arXiv:1212.0571).

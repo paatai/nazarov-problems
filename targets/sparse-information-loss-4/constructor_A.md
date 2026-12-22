@@ -349,3 +349,17 @@ At frequency $2^k$ in the other variables the operators are averages at the scal
 \bibitem{LOPTT} A.~K. Lerner, S.~Ombrosi, C.~P\'erez, R.~H. Torres, R.~Trujillo-Gonz\'alez, \emph{New maximal functions and multiple weights for the multilinear Calder\'on--Zygmund theory}, Adv.\ Math.\ \textbf{220} (2009), 1222--1264; DOI 10.1016/j.aim.2008.10.014.
 \bibitem{LMS14} K.~Li, K.~Moen, W.~Sun, \emph{The sharp weighted bound for multilinear maximal functions and Calder\'on--Zygmund operators}, J.\ Fourier Anal.\ Appl.\ \textbf{20} (2014), 751--765; DOI 10.1007/s00041-014-9326-5.
 ```
+
+---
+
+## Errata after the audit (22 December 2026; added by the recorder, the text above is unchanged)
+
+No proof needs a correction. The points concern credit and wording (F1–F4 of `audit_hostile_A.md`).
+
+1. *Credit (F1).* That the boundedness of all m-linear Riesz transforms (there the sums S_j = Σ_iR_j^{(i)}) implies the condition for multiple weights is due to Lerner, Ombrosi, Pérez, Torres and Trujillo-González [LOPTT, Theorem 3.11]. So [w]_* ≤ CN(w)^p in Theorem 2(a) and Theorem 3(c) are quantitative versions of a known fact, for two components.
+2. *Names (F1).* The operators R_j^{(i)} should be called "components of the m-linear Riesz transforms".
+3. *7.1, T = S_j (F2):* the formula with (mn−1)^{−1} needs mn > 1. For m = n = 1, S_1 = H and H^*1 = 0.
+4. *Text for the sheet (F3):* in (a) add 1 ≤ p_1, p_4, …, p_m ≤ ∞ and that norms are taken over bounded functions with bounded support; in (b) the unbounded loss for two weights is proved for n ≥ 2, p = 2; in (c) the kernels are in C¹ off 0 and homogeneous of degree −mn.
+5. *Summary, table (F4):* the second line is the diagonal case, the same weight w ∈ A_{mp} for all functions.
+6. *Section 8, (2):* "nothing is lost" needs that the exponents p_2, p_3 of the two functions without weight are greater than 1, as in Theorem 1.
+7. *A shorter variant of the proof of Theorem 1* (blind reconstruction, Section 1) takes both free functions on parts of the same sets E_R, with the largest and the smallest first coordinates; the shifted cubes of 1.2 are then not needed. The sheet uses this variant.

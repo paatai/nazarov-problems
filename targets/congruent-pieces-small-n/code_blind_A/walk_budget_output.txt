@@ -1,0 +1,24 @@
+n = 7
+I: x,y,z > 60, none 90 or 120 (60, 120, 100, 110, 150) | budget 4 | orders within budget: none
+I: exactly one of x,y,z = 120, none 90 (60, 120, 120, 100, 140) | budget 4 | orders within budget: none
+I: x = y = z = 120 (60, 120, 120, 120, 120) | budget 4 | orders within budget: none
+I: exactly one of x,y,z = 90, none 120 (60, 120, 90, 100, 170) | budget 4 | orders within budget: none
+I: {x,y,z} = {90,120,150} (60, 120, 90, 120, 150) | budget 4 | orders within budget: none
+II: x = 60 (60, 120, 60, 140, 160) | budget 4 | orders within budget: [((60, 120, 140, 160, 60), 3), ((60, 120, 160, 140, 60), 3), ((60, 60, 120, 140, 160), 3), ((60, 60, 120, 160, 140), 3)]
+III: x < 60, 120/x and 180/x not integers (60, 120, 50, 140, 170) | budget 4 | orders within budget: none
+III: x < 60, 120/x integer, 60/x not (60, 120, 40, 150, 170) | budget 4 | orders within budget: none
+III: x < 60, 180/x integer, 60/x not (60, 120, 45, 140, 175) | budget 4 | orders within budget: none
+III: x < 60, 60/x integer (60, 120, 30, 160, 170) | budget 4 | orders within budget: none
+III: x = 20 (60/x = 3) (60, 120, 20, 170, 170) | budget 4 | orders within budget: none
+III: x = 30 (other y) (60, 120, 30, 155, 175) | budget 4 | orders within budget: none
+exceptional (30, 90, 120, 120) | budget 11 | orders within budget: [((30, 90, 120, 120), 9)]
+exceptional (60, 60, 90, 150) | budget 11 | orders within budget: [((60, 60, 90, 150), 8), ((60, 60, 150, 90), 8)]
+exceptional (15, 90, 120, 135) | budget 11 | orders within budget: none
+exceptional (30, 45, 120, 165) | budget 11 | orders within budget: none
+exceptional (45, 60, 105, 150) | budget 11 | orders within budget: none
+exceptional (60, 75, 90, 135) | budget 11 | orders within budget: none
+exceptional (20, 80, 120, 140) | budget 11 | orders within budget: none
+exceptional (40, 60, 100, 160) | budget 11 | orders within budget: [((40, 60, 100, 160), 9)]
+exceptional (60, 72, 96, 132) | budget 11 | orders within budget: none
+exceptional (30, 90, 120, 135, 165) | budget 4 | orders within budget: none
+exceptional (60, 90, 105, 135, 150) | budget 4 | orders within budget: none

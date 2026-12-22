@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+Target sqg-gradient-growth-4, problem N165 (sharpness of the Kiselev-Nazarov-Volberg gradient bound for critical SQG).
+Time: 09:06 PT, 22 December 2026
+Claims (proved in proof_A.pdf, self-checked only):
+1. For every alpha < 2/3: G(M) >= c M^alpha for large M, on the torus and on the plane (sqg-gradient-growth-3: alpha < 4/7).
+2. Torus form: for 0 < eps <= 1/500 and small kappa there are data of size O(1) in W^{1,infinity} whose solution with viscosity kappa reaches a gradient >= c kappa^(-2/3+10 eps) before the time log(1/kappa).
+Not claimed: a better upper bound; the exponent 2/3 itself; the true order of G.
+Sections 3 and 7 of the proof are the same argument as in sqg-gradient-growth-3; Sections 4 to 6 are new or changed.
+md5 of constructor_A.md: ec5f9fdb1d0544f0ae35fce822c92f82
+md5 of proof_A.tex: 24a8c78163f9b2cc7f594879b2e3d167
+md5 of proof_A.pdf: cfcc901f7f19afc5c91af7a8f86a6b95

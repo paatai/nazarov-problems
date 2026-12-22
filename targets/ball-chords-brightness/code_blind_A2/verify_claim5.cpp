@@ -65,11 +65,12 @@ static double tau_m_up() {                                // m * mean torsion on
 struct Cell { double q, G4, Hpu, Hmu, Hml, Amu, Bm, g2; int j; };  // see report: q upper, G4*(..) lower, H_+ upper, H_- upper/lower, A_- upper, (A_- - b_-) lower, g^2 lower
 static double ratio(double t1, double t2, double M, int N, int Ng, double taum, double*xs0) {
     std::vector<double> x(N+1); double sM = std::atanh(M); for (int i = 0; i <= N; i++) x[i] = std::tanh(sM*(2.0*i-N)/N); x[0] = -M; x[N] = M; x[N/2] = 0; /* uniform in artanh */ std::vector<Cell> C(N*(size_t)Ng); std::vector<char> use(N*(size_t)Ng, 1); I b = I(1.0)-I(M), one(1.0);
+    std::vector<double> frk(Ng+1); for (int k = 0; k <= Ng; k++) frk[k] = std::pow((double)k/Ng, 1.7);      // gradient grid; the same product gm*frk[k] ends one cell and starts the next one
     I c2 = frac(d, 2*m*m), c3 = frac(d*(m-1), 6*m*m*m), e2 = frac((m-1)*d*d, m*m), e3 = frac((m-1)*(2*m-1)*d*d*d, 3*m*m*m);
     for (int i = 0; i < N; i++) {
         I w(x[i], x[i+1]), ap = one+w, am = one-w; auto gmax2 = [&](double a) { I r = I(rup((I(a)/b).hi(), m)); return (I(a)*I(a)*(r*r-one)).hi(); }; double gm = std::sqrt(mx(0, std::min(gmax2(ap.hi()), gmax2(am.hi())))); 
         for (int k = 0; k < Ng; k++) {
-            double g0 = -((-gm)*k/Ng), g1 = gm*(k+1)/Ng; if (k == 0) g0 = 0; g0 = k ? std::nextafter(g0, 0.0) : 0; Cell&o = C[i*(size_t)Ng+k]; I g(g0, g1), G = g*g; if (G.lo() < 0) G = I(0, G.hi()); I sp = G/(ap*ap), sm = G/(am*am), P = one+sp, Q = one+sm, pr = ap*am;
+            double g0 = k ? gm*frk[k] : 0, g1 = k+1 < Ng ? gm*frk[k+1] : gm; Cell&o = C[i*(size_t)Ng+k]; I g(g0, g1), G = g*g; if (G.lo() < 0) G = I(0, G.hi()); I sp = G/(ap*ap), sm = G/(am*am), P = one+sp, Q = one+sm, pr = ap*am;
             I Hp = ap/hpow(P, m), Hm = am/hpow(Q, m); if (Hm.hi() < b.lo() || Hp.hi() < b.lo()) { use[i*(size_t)Ng+k] = 0; continue; }
             // q = ((1+s_-)/(1+s_+))^{d/m+m/2};  A = a(1+s)^{d/m} = a(1+s)(1+s)^{1/m}
             I r = one+G*(I(4.0)*w)/(pr*pr*P); if (r.lo() <= 0) r = Q/P; r = I(mx(r.lo(), (Q/P).lo()), std::min(r.hi(), (Q/P).hi())); I qq = r*root(r, m)*hpow(r, m); I Rp = root(P, m), Rm = root(Q, m), Ap = ap*P*Rp, Am = am*Q*Rm;
