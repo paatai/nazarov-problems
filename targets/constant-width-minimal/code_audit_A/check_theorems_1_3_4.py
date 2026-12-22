@@ -59,4 +59,4 @@ def m(Kp):
 for name,Kp,c,exact in [('octant, w=pi/2',sph_reuleaux(pi/2),0.,1/8),('Reuleaux, w=1.2',sph_reuleaux(1.2),cos(1.2),None),('polar of it, w=pi-1.2',sph_reuleaux(1.2),None,None)]:
     mk=m(Kp); psi=mk-(c*nG if c is not None else 0); v=(psi>=0).mean(); s=np.linspace(-1.5,3,46); gs=np.log([(psi>=-t_).mean() for t_ in s])
     i0=np.argmin(abs(s)); t0=(gs[i0+1]-gs[i0])/(s[1]-s[0]); A=8*(t0+1)+sqrt(8*(3+log(1/v))); t_=t0+1/A
-    print('%s: v=%.4f%s; concavity defect %.4f; t0=%.2f; E exp(t psi)=%.3f <= (4tA+1)v=%.2f; best t gives %.3f'%(name,v,'' if exact is None else ' (exact %.4f)'%exact,np.diff(gs,2)[:35].max(),t0,np.exp(t_*psi).mean(),(4*t_*A+1)*v,min(np.exp(q*psi).mean() for q in np.linspace(.1,4,40))))
+    print('%s: v=%.4f%s; concavity defect on -0.6<=s<=3: %.4f; t0=%.2f; E exp(t psi)=%.3f <= (4tA+1)v=%.2f; best t gives %.3f'%(name,v,'' if exact is None else ' (exact %.4f)'%exact,np.diff(gs[9:],2).max(),t0,np.exp(t_*psi).mean(),(4*t_*A+1)*v,min(np.exp(q*psi).mean() for q in np.linspace(.1,4,40))))

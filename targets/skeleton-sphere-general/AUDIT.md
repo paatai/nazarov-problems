@@ -56,7 +56,7 @@ Added during the checks (Section 4 below): 5 holds for every N ≥ 13, and for a
 |---|---|---|---|
 | For all sufficiently large N there is an MS configuration of N points with a loop saddle; so T_N contains a map with an isthmus | `audit_hostile_A.md`, Section 7, S1(a); `blind_reconstruction_A.md`, Theorem 13 | **two complete proofs, found independently** (S1 was on file at 03:23 PT, before the auditor opened the blind reconstruction; Theorem 13 at 03:17 PT, when the only audit file was the preliminary note of 02:43 PT, which does not mention such a proof). Both add points of small weight and use the jump of a double layer potential; they differ in the last step (integer weights, respectively moving the added point). The recorder checked Theorem 13 line by line: VALID | yes, (5) |
 | For every finite plane multigraph Γ, every m and all large N, some K ∈ T_N contains Γ as a subgraph, with at least m points in every face of Γ | S1(b); Theorem 14 | the same | yes, (6) |
-| Loop saddles on open sets for every N ≥ 13 | Section 3(b) | two different proofs, both checked | yes, (5) |
+| Loop saddles on open sets for every N ≥ 13; the edge through such a saddle is an isthmus of the skeleton (union of the boundaries of the basins) also if the configuration is not Morse–Smale | Section 3(b); for the isthmus `skeleton-sphere-pendant/second_check_S.md`, Section 4, item 2 | two different proofs, both checked; S3 has in addition the second check `second_check_S.md`: VALID; the argument for the isthmus was checked by the recorder | yes, (5) |
 | Points can be replaced by cacti with empty cycles; every cycle gives a new maximum (`blind_reconstruction_A.md`, Section 12) | one proof | check: `second_check_cacti.md` | no |
 
 ## 5. Fixes
@@ -77,4 +77,6 @@ The set T_N for N ≥ 4 (for N = 4: 115 candidates, 14 seen numerically; proved:
 - `paper/sphere-skeletons/main.tex`, draft of version 3 (md5 10a062aca26d7f8357bb91f1690e4d29), section on open questions: after the question "Which maps belong to T_N for N ≥ 4?" the last sentence ("so if almost every configuration is Morse–Smale, then G_A is not always simple") can be replaced by the unconditional statement; Theorem 1.13(a) holds with "Morse–Smale"; after the question on loop saddles one can add that T_N contains maps with isthmuses for all large N; "In random samples only maps occurred whose dual is simple" stays true.
 - `paper/skeleton-topology/main.tex`, open problem (4), "For general N no description of all skeletons is known": still true.
 
-Recorded on the sheet N069 on 22 December 2026, 03:31 PT.
+The sheet also has the supplements S1–S3 of `skeleton-sphere-pendant` (second check VALID, 03:29 PT): almost surely, for every N, every local maximum has degree at least two; an explicit polynomial example with a vertex of degree two; loop saddles for every N ≥ 13.
+
+Recorded on the sheet N069 on 22 December 2026, 03:31 PT; S1–S3 added 03:34 PT.

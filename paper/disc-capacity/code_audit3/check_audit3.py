@@ -1,81 +1,141 @@
 # Curated by Paata Ivanisvili
-# Paper audit 3 (disc-capacity, version 2).  Independent numerical tests with potentials of several atoms (not only the Moebius family):
-#   u = sum m_i log|phi_{a_i}| - M,  sum of the masses 1 after adding the harmless part on the circle: a measure sum m_i delta_{a_i} + (1 - sum m_i P_{a_i}) sigma >= 0.
-# Logarithmic capacity by a boundary collocation method (tested on discs, two discs, a segment-like ellipse).
+"""Paper audit 3 (disc-capacity, version 2): numerical tests, evidence only.
+
+Test potentials with several atoms (the script in ../code uses one atom):
+    u = sum_i m_i log|phi_{a_i}| - M   with   sum_i m_i P_{a_i} <= 1 on the circle,
+which is U_mu - M for the probability measure sum m_i delta_{a_i} + (1 - sum m_i P_{a_i}) sigma.
+
+A  small sublevel sets: {u <= -t} is a union of nearly round discs about the atoms; capacity from the energy matrix.
+B  sublevel sets of the size of the distance to the circle: level curves on a grid; capacity by collocation.
+C  Proposition 3.3 for compact sets K near the circle (K a union of small discs).
+D  Section 6.3, v(a) <= m log(e/m).
+"""
 import numpy as np
-from skimage import measure
+from contourpy import contour_generator
+
 rng = np.random.default_rng(147)
+th = np.linspace(0, 2 * np.pi, 721)[:-1]
+bad_atom = 0
 
 
-def cap(curves):
-    """capacity of the set enclosed by closed curves (arrays of complex points)"""
-    z, h = [], []
+def rho(d, e):
+    return d / np.log1p(d / e)
+
+
+def phi(z, a):
+    return np.log(np.abs((z - a) / (1 - np.conj(a) * z)) + 1e-300)
+
+
+def energy_cap(K):
+    """exp(-min w^T K w) over probability vectors, by multiplicative updates (K >= 0 after a shift)"""
+    n = len(K)
+    if n == 1:
+        return np.exp(-K[0, 0])
+    s = min(0, K.min()); A = K - s; w = np.linalg.solve(A + 1e-12 * np.eye(n), np.ones(n))
+    if w.min() <= 0:
+        w = np.ones(n) / n
+        for _ in range(4000):
+            g = A @ w; w = w * (w @ g) / g; w /= w.sum()
+    w /= w.sum()
+    return np.exp(-(w @ K @ w))
+
+
+def random_config(nmax, spread):
+    global bad_atom
+    n = rng.integers(1, nmax + 1); eta = 10 ** rng.uniform(-3, -.3)
+    a = (1 - eta * rng.uniform(.4, 1.6, n)) * np.exp(1j * eta * rng.uniform(-spread, spread, n)); a = a[np.abs(a) < .995 + .0049]
+    n = len(a)
+    if n == 0:
+        return None
+    w = rng.dirichlet(np.ones(n) * rng.choice([.5, 1, 5])); z = np.exp(1j * np.concatenate([np.angle(a) + s * eta for s in np.linspace(-6, 6, 241)]))
+    P = sum(wi * (1 - abs(ai) ** 2) / np.abs(z - ai) ** 2 for wi, ai in zip(w, a)); m = w / (1.02 * P.max())
+    M = 0. if rng.random() < .7 else rng.exponential(.5) * m.sum()
+    v = np.array([sum(m[j] * phi(a[i], a[j]) for j in range(n) if j != i) - m[i] * np.log(1 - abs(a[i]) ** 2) - M for i in range(n)])
+    bad_atom += int(np.any(v > m * np.log(np.e / m) + 1e-12))
+    return a, m, M, v, eta
+
+
+# ---------------------------------------------------------------- A
+best = {}; count = 0
+for _ in range(60000):
+    q = random_config(12, 8)
+    if q is None:
+        continue
+    a, m, M, v, eta = q; n = len(a); c = rng.uniform(.03, .97)
+    D = np.abs(a[:, None] - a[None]) + 9 * np.eye(n); room = .15 * np.minimum(1 - np.abs(a), D.min(1))
+    # smallest t for which every disc {v_i + m_i log s <= -t} fits; t = c delta is taken at or above it
+    t0 = np.max(-v - m * np.log(room)); t = max(t0, 0) * rng.uniform(1, 1.5) + 1e-9; d = t / c
+    caps = []
+    for s in (d, t):
+        K = -np.log(D); K[np.diag_indices(n)] = (s + v) / m; caps.append(energy_cap(K))
+    e, A = caps
+    if not (1e-250 < e < 1) or d > np.log(1 / e):
+        continue
+    count += 1; Q = A / (e ** c * rho(d, e) ** (1 - c)); Q2 = A / (e ** c * (d / np.log(1 / e)) ** (1 - c)); b = int(c * 5)
+    r = best.setdefault(b, [9, 9, 0]); r[0] = min(r[0], Q); r[1] = min(r[1], Q2); r[2] += 1
+print('A: %d configurations with 1 to 12 atoms, small sublevel sets' % count)
+for b in sorted(best):
+    print('   c in [%.1f,%.1f): %6d cases, min cap A/(eps^c rho^(1-c)) = %.3f, min cap A/(eps^c (delta/log)^(1-c)) = %.3f' % (b / 5, b / 5 + .2, best[b][2], best[b][0], best[b][1]))
+
+
+# ---------------------------------------------------------------- B
+def colloc_cap(curves):
+    z, h = [], []; tot = sum(np.abs(np.diff(c)).sum() for c in curves)
     for c in curves:
-        c = c[:-1] if abs(c[0] - c[-1]) < 1e-14 else c
-        s = np.abs(np.roll(c, -1) - c); L = s.sum(); n = max(24, min(160, int(L / Ltot(curves) * 420)))
-        t = np.concatenate([[0], np.cumsum(s)]); q = np.arange(n) * L / n; cc = np.append(c, c[0])
-        z.append(np.interp(q, t, cc.real) + 1j * np.interp(q, t, cc.imag)); h.append(np.full(n, L / n))
-    z, h = np.concatenate(z), np.concatenate(h); n = len(z)
-    d = np.abs(z[:, None] - z[None]); np.fill_diagonal(d, h / (2 * np.pi)); A = np.zeros((n + 1, n + 1))
-    A[:n, :n] = -np.log(d); A[:n, n] = -1; A[n, :n] = 1; b = np.zeros(n + 1); b[n] = 1
-    return np.exp(-np.linalg.solve(A, b)[n])
+        s = np.abs(np.diff(c)); L = s.sum(); n = int(np.clip(500 * L / tot, 40, 400)); t = np.r_[0, np.cumsum(s)]; q = np.arange(n) * L / n
+        z.append(np.interp(q, t, c.real) + 1j * np.interp(q, t, c.imag)); h.append(np.full(n, L / n))
+    z, h = np.concatenate(z), np.concatenate(h); n = len(z); d = np.abs(z[:, None] - z[None]); np.fill_diagonal(d, h / (2 * np.pi))
+    S = np.zeros((n + 1, n + 1)); S[:n, :n] = -np.log(d); S[:n, n] = -1; S[n, :n] = 1; b = np.zeros(n + 1); b[n] = 1
+    return np.exp(-np.linalg.solve(S, b)[n])
 
 
-def Ltot(cs): return sum(np.abs(np.diff(np.append(c, c[0]))).sum() for c in cs)
-
-
-th = np.linspace(0, 2 * np.pi, 400)
-print('capacity code: disc r=0.3: %.5f; ellipse half-axes 1, 0.02: %.5f (exact 0.51); two discs r=0.1, distance 0.5: %.5f' % (
-    cap([.3 * np.exp(1j * th)]), cap([np.cos(th) + .02j * np.sin(th)]), cap([.1 * np.exp(1j * th), .5 + .1 * np.exp(1j * th)])))
-
-
-def level_curves(u, t, boxes):
-    out = []
-    for (x0, y0, w) in boxes:
-        g = np.linspace(-w, w, 241); X, Y = np.meshgrid(x0 + g, y0 + g); Z = X + 1j * Y; V = np.where(np.abs(Z) < 1, u(Z), 1.0)
-        for c in measure.find_contours(V, -t): out.append((x0 - w + c[:, 1] * w / 120) + 1j * (y0 - w + c[:, 0] * w / 120))
-    return out
-
-
-def rho(d, e): return d / np.log1p(d / e)
-
-
-worst = {'main (1.2)': 9, 'order (1.4a)': 9, 'large delta (1.6)': 9, 'spreading (1.7): sup over the disc of radius r=B/8 of (u+c delta)/delta': -9}
-bad = 0; cnt = 0
-for it in range(400):
-    k = rng.integers(1, 4); eta = 10 ** rng.uniform(-2.5, -.3); a = (1 - eta * rng.uniform(.5, 1.5, k)) * np.exp(1j * eta * rng.uniform(-4, 4, k)); a = a[np.abs(a) < .999]
-    if not len(a): continue
-    mm = (1 - np.abs(a)) / (1 + np.abs(a)); w = rng.dirichlet(np.ones(len(a))); m = mm * w                   # sum m_i P_{a_i} <= 1 on the circle
-    M = 0 if rng.random() < .7 else rng.exponential(.5)
-    u = lambda z: sum(mi * np.log(np.abs((z - ai) / (1 - np.conj(ai) * z)) + 1e-300) for mi, ai in zip(m, a)) - M
-    # delta such that the sublevel set is resolved: use one or several boxes around the atoms
-    s = 10 ** rng.uniform(-2.5, -.6); d = -float(np.max([u(ai + s * eta * np.exp(1j * th)).max() for ai in a[:1]])); c = rng.uniform(.1, .95)
-    if d <= 0: continue
-    W = lambda t: level_curves(u, t, [(1 - 8 * eta if False else np.mean(a).real, np.mean(a).imag, W0)])
-    res = []
+c1 = np.exp(1j * np.r_[th, 2 * np.pi])
+print('B: collocation test: disc of radius .3: %.4f; ellipse with half-axes 1 and .1: %.4f (exact .55)' % (colloc_cap([.3 * c1]), colloc_cap([c1.real + .1j * c1.imag])))
+res = []; spread_checked = 0; spread_bad = 0
+for _ in range(700):
+    q = random_config(5, 3)
+    if q is None:
+        continue
+    a, m, M, v, eta = q; c = rng.uniform(.05, .95); W = rng.uniform(4, 8) * eta; x0 = a.mean()
+    g = np.linspace(-W, W, 361); X, Y = np.meshgrid(x0.real + g, x0.imag + g); Z = X + 1j * Y; ins = np.abs(Z) < 1
+    u = np.where(ins, sum(mi * phi(Z, ai) for mi, ai in zip(m, a)) - M, 0.); vals = np.sort(-u[ins]); d = vals[-rng.integers(60, 3000)]
+    if d <= 0:
+        continue
+    cg = contour_generator(X[0], Y[:, 0], u); caps = []
     for t in (d, c * d):
-        W0 = 6 * eta; ok = False
-        for _ in range(14):
-            cs = level_curves(u, t, [(np.mean(a).real, np.mean(a).imag, W0)])
-            if cs and all(abs(q[0] - q[-1]) < 1e-9 for q in cs) and max(np.abs(q - np.mean(a)).max() for q in cs) < .97 * W0:
-                r = max(np.abs(q - np.mean(a)).max() for q in cs)
-                if r > .25 * W0 or W0 < 1e-6: ok = True; break
-                W0 = r * 1.5
-            else: W0 *= 1.7
-        if ok and min(np.abs(q - q.mean()).max() for q in cs) > 5 * W0 / 120: res.append((cap(cs), cs))
-    if len(res) < 2: continue
-    e, A = res[0][0], res[1][0]; L = np.log(1 / e); cnt += 1
-    worst['main (1.2)'] = min(worst['main (1.2)'], A / (e**c * min(1, d / L) ** (1 - c)))
-    if d <= L: worst['order (1.4a)'] = min(worst['order (1.4a)'], A / (e**c * rho(d, e) ** (1 - c)))
-    worst['large delta (1.6)'] = min(worst['large delta (1.6)'], A / min(1, np.exp((1 - c) * d) * e))
-    # spreading: E inside D(z0, r) with r = (cap E)^c min(1, d/L)^(1-c)/8, only if E fits
-    pts = np.concatenate(res[0][1]); z0 = pts.mean(); R = np.abs(pts - z0).max(); B = e**c * min(1, d / L) ** (1 - c) / 8
-    if R < B:
-        zz = z0 + B * np.sqrt(rng.random(4000)) * np.exp(2j * np.pi * rng.random(4000)); zz = zz[np.abs(zz) < 1]; key = [q for q in worst if q.startswith('spreading')][0]
-        worst[key] = max(worst[key], float((u(zz) + c * d).max() / d))
-    # 6.3: v(a) <= m log(e/m) with v = u - m log|z-a|
-    for i in range(len(a)):
-        v = sum(mi * np.log(np.abs((a[i] - ai) / (1 - np.conj(ai) * a[i]))) for q, (mi, ai) in enumerate(zip(m, a)) if q != i) - m[i] * np.log(1 - abs(a[i]) ** 2) - M
-        bad += v > m[i] * np.log(np.e / m[i]) + 1e-12
-print('configurations:', cnt); [print('  %-75s %.4f' % (q, x)) for q, x in worst.items()]; print('  violations of v(a) <= m log(e/m):', bad)
-print('proved constants: (1.2) and (1.4a) k_0 e^(-3/2) = %.5f and half of it; (1.6) k_0/2 = %.5f; spreading: must be <= 0 for r <= B/5 (k_1 = 1/40 is B/5 of the tested radius B/8*8/40)' % (2 / 175 * np.exp(-1.5), 1 / 175))
+        cs = [l[:, 0] + 1j * l[:, 1] for l in cg.lines(-t)]
+        if not cs or any(abs(k[0] - k[-1]) > 1e-12 for k in cs) or min(np.ptp(k.real) for k in cs) < 6 * (g[1] - g[0]):
+            break
+        caps.append(colloc_cap(cs))
+    if len(caps) < 2:
+        continue
+    e, A = caps; L = np.log(1 / e); res.append((A / (e ** c * min(1, d / L) ** (1 - c)), A / (e ** c * rho(d, e) ** (1 - c)) if d <= L else 9, A / min(1, np.exp((1 - c) * d) * e)))
+    B = e ** c * min(1, d / L) ** (1 - c)
+    E = Z[ins & (u <= -d)]; z0 = E.mean(); rE = np.abs(E - z0).max()                 # spreading with 1/10 in place of 1/40
+    if rE <= B / 10:
+        spread_checked += 1; spread_bad += int(np.any(u[ins & (np.abs(Z - z0) < B / 10)] > -c * d))
+R = np.array(res).min(0)
+print('   %d configurations: min of cap A over (1.2): %.3f, over Theorem 1.4(a): %.3f, over Proposition 1.6: %.3f' % (len(res), *R))
+print('   Proposition 1.7 with the constant 1/10 in place of 1/40: %d cases with E in D(z0,r), violations: %d' % (spread_checked, spread_bad))
+
+# ---------------------------------------------------------------- C
+worst = 9
+for _ in range(400):
+    n = rng.integers(1, 7); eta = 10 ** rng.uniform(-4, -.5); k = (1 - eta * rng.uniform(.001, 1, n)) * np.exp(1j * eta * rng.uniform(-3, 3, n)); s = .4 * (1 - np.abs(k)) * 10 ** rng.uniform(-3, 0)
+    D = np.abs(k[:, None] - k[None]); D[np.diag_indices(n)] = 9
+    if n > 1:
+        s = np.minimum(s, .2 * D.min(1))
+    D[np.diag_indices(n)] = s; K = -np.log(D); w = np.linalg.solve(K + 20, np.ones(n))
+    if w.min() <= 0:
+        continue
+    w /= w.sum(); L = np.log(1 / energy_cap(K)); T = rng.uniform(np.log(2), max(L, 1)); W = 1.3 * np.exp(-T) + 4 * eta; x0 = k.mean()
+    p = lambda z: sum(wi * -np.log(np.maximum(np.abs(z - ki), si)) for wi, ki, si in zip(w, k, s))
+    g = np.linspace(-W, W, 421); X, Y = np.meshgrid(x0.real + g, x0.imag + g); Z = X + 1j * Y; Bset = (np.abs(Z) < 1) & (p(Z) >= T)
+    if Bset.sum() < 150:
+        continue
+    f = np.where(np.abs(Z) < 1, p(Z) - T, -.3); cs = [l[:, 0] + 1j * l[:, 1] for l in contour_generator(X[0], Y[:, 0], f).lines(0)]
+    cs = [q for q in cs if abs(q[0] - q[-1]) < 1e-12 and np.ptp(q.real) > 6 * (g[1] - g[0])]
+    if cs:
+        worst = min(worst, colloc_cap(cs) * np.exp(T))
+print('C: Proposition 3.3: smallest cap B * e^T found: %.3f (proved: k_0 = %.4f)' % (worst, 2 / 175))
+print('D: violations of v(a) <= m log(e/m): %d' % bad_atom)

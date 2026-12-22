@@ -1,0 +1,13 @@
+--- a/main.tex
++++ b/main.tex
+@@ -397,6 +397,10 @@
+ Thus $g_J$ is finite and locally bounded, and $-g_J$ is biconcave by Lemma~\ref{lem:cost}(c) and the theorem of Bernstein and Doetsch. If $J$ is not a leaf and $(P_+,P_-)$ is an axis-parallel pair with the midpoint $P$, then $-g_J(P)\ge-\frac12(g_{J_+}(P_+)+g_{J_-}(P_-))\ge\frac12(V_{J_+}(P_+)+V_{J_-}(P_-))$ by Lemma~\ref{lem:cost}(b) and (iii) for $J_\pm$. So $-g_J\in\cG_J$, and $V_J\le-g_J$.
+ \end{proof}
+ 
++\begin{remark}\label{rem:value}
++In fact $g_J=-V_J$; we do not need this. Let $m=\max_Iw$. A strategy at $J$ with the start $P$ and the defect $d$ has a cost of at least $-V_J(P)-md$. We show this by induction on the smallest $k$ such that $\nu$, $\tilde\varphi$ and $\tilde\psi$ are constant on the dyadic intervals of length $2^{-k}$. If $k=0$, then $J$ is a leaf by Lemma~\ref{lem:copies}(i), and the cost is $m_J|\xi(P)|$. This is equal to $-V_J(P)$ if $J\notin T$ or $P\in R$. Otherwise $P\in S$, so $\tilde\psi\notin G$, $d=1$ and $-V_J(P)\le m_J\le m$. If $k\ge1$, then the restrictions to the two halves of $[0,1)$ are strategies, either at $J_-$ and $J_+$ or both at $J$, and their starts form an axis-parallel pair with the midpoint $P$. So the claim follows from $W_J\le V_J$ or from the biconcavity of $V_J$.
++\end{remark}
++
+ \subsection{A maximum principle}
+ 
+ \begin{definition}

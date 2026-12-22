@@ -41,15 +41,15 @@ Curated by Paata Ivanisvili
 ## Fixes
 All applied: in `constructor_A.md`, §13, and on the sheet. F1 (for N ≥ 4 it is open whether almost every configuration is Morse–Smale), F2 (isthmuses for N ≥ 4 are not to be listed as open, see "Additions"), F3 (credits: planar version, preprint on Neumann eigenfunctions), F4 (two words in the short proof), F5 ("almost surely" for N = 3).
 
-## Additions made during the checks (NOT on the sheet)
-`audit_hostile_A.md`, Section 5. Complete proofs, one reader so far; a second reading was ordered on 22 December.
+## Additions made during the checks (on the sheet since 22 December, 03:34 PT)
+`audit_hostile_A.md`, Section 5. Complete proofs. Second reading: `second_check_S.md` (22 December, 02:00–03:29 PT, md5 e82cc7e1873eecfeafaa59fa0b945822): **S1, S2, S3 VALID**, no correction. For S3 one sentence is added there (Section 4, item 2): the union of the closures of the ascending separatrices is connected and meets the loop only in the saddle, and there are local maxima on both sides; so the edge is an isthmus also if the configuration is not Morse–Smale. The recorder checked this argument: correct.
 | Statement | Numerical evidence |
 |---|---|
 | S1. Claim 3 holds for every configuration with nondegenerate critical points, hence almost surely for every N ≥ 2 | 96 000 configurations, N = 3,…,12: no vertex of degree 0 or 1 |
 | S2. For every N ≥ 4 a vertex of degree exactly two occurs with positive probability | explicit family, N = 4,…,12; independently the blind reader found an example with N = 6 |
 | S3. For every N ≥ 13 isthmuses occur with positive probability | explicit configurations, N = 13,…,40 |
 
-If they are confirmed, the accepted text is in `audit_hostile_A.md`, Section 8 (marked [S1]–[S3]).
+The extension "loop saddles for N = 12" (`second_check_S.md`, Section 5) has one author and no second reader; it is not on the sheet. Morse–Smale configurations with a vertex of degree two (every N ≥ 4) and with an isthmus (all large N): `targets/skeleton-sphere-general/AUDIT.md`.
 
 ## Known and new
 Known: the partition into basins of equal area and the order N/log N of the expected number of vertices (Holden–Peres–Zhai 2021); structure theorem, six candidate maps for N = 3, exclusion of the dumbbell, almost sure Morse–Smale for N = 3 (this project, `paper/sphere-skeletons`); the planar version of claims 2 and 3 (this project, problem N068), which has no condition on the area; asymptotics of the Neumann function with a boundary pole on the sphere with a small cap removed (Singer–Schuss–Holcman 2006); no interior critical points for first Neumann eigenfunctions on simply connected domains in a hemisphere under a condition on the eigenvalue (Deng, Jiang, Yang, Zou, arXiv:2611.38451, preprint of November 2026, automated assistance disclosed by the authors), a different problem.

@@ -1,0 +1,80 @@
+--- a/main.tex
++++ b/main.tex
+@@ -39,7 +39,7 @@
+ \keywords{martingale transform, Haar multiplier, weak-type inequality, $A_1$ weight, Bellman function, differential subordination, separately concave function, maximum principle}
+ 
+ \begin{abstract}
+-For $Q\ge1$ we consider the best constant in the weighted weak-type $(1,1)$ inequality for dyadic martingale transforms, taken over all dyadic $A_1$ weights with characteristic at most $Q$. We show that this constant is the same for transforms by signs $\varepsilon_J=\pm1$ and for transforms by arbitrary multipliers $|\varepsilon_J|\le1$. This answers a question of Nazarov, Reznikov, Vasyunin and Volberg. The result holds for the inequality that they consider, with the level sets $\{T_\varepsilon\varphi>\lambda\}$, and also for the quasi-norm of $L^{1,\infty}(w)$, that is, for the level sets $\{|T_\varepsilon\varphi|>\lambda\}$. In both cases the Bellman functions of the two classes coincide. We prove more: a step function together with a step weight and multipliers in $[-1,1]$ can be replaced, with an arbitrarily small loss, by a step function with signs and with a rearranged weight that has the same distributions on dyadic intervals as the given one. For two-sided level sets an example shows that in general the weight has to be rearranged. No formula for the Bellman functions is used. For one-sided level sets the proof is based on homogeneity. For two-sided level sets the value functions for signs satisfy, away from two points, a maximum principle with respect to affine functions; this excludes any gain from multipliers in $(-1,1)$.
++For $Q\ge1$ we consider the best constant in the weighted weak-type $(1,1)$ inequality for dyadic martingale transforms, taken over all dyadic $A_1$ weights with characteristic at most $Q$. We show that this constant is the same for transforms by signs $\varepsilon_J=\pm1$ and for transforms by arbitrary multipliers $|\varepsilon_J|\le1$. This answers a question of Nazarov, Reznikov, Vasyunin and Volberg. The result holds for the inequality that they consider, with the level sets $\{T_\varepsilon\varphi>\lambda\}$, and also for the quasi-norm of $L^{1,\infty}(w)$, that is, for the level sets $\{|T_\varepsilon\varphi|>\lambda\}$. In both cases the Bellman functions of the two classes coincide. We prove more: a step function together with a step weight and multipliers in $[-1,1]$ can be replaced, with an arbitrarily small loss, by a step function with signs and with a rearranged weight that has the same distributions on dyadic intervals as the given one. Examples show that in general the weight has to be rearranged. No formula for the Bellman functions is used. For one-sided level sets the proof is based on homogeneity. For two-sided level sets the value functions for signs satisfy, away from two points, a maximum principle with respect to affine functions; this excludes any gain from multipliers in $(-1,1)$.
+ \end{abstract}
+ 
+ \maketitle
+@@ -88,7 +88,7 @@
+ \end{enumerate}
+ \end{theorem}
+ 
+-By (a), the weights $w$ and $\tilde w$ have the same distribution, the set of the pairs $(\av w_J,\min_Jw)$, $J\in\cD(I)$, is the same for both, and $[\tilde w]_{A_1(I)}=[w]_{A_1(I)}$. An affine change of variables shows that the theorem holds for the complement $G$ of any open interval or open half-line. In general one cannot take $\tilde w=w$: Proposition~\ref{prop:example} contains an example for $G=\R\setminus(-1,1)$.
++By (a), the weights $w$ and $\tilde w$ have the same distribution, the set of the pairs $(\av w_J,\min_Jw)$, $J\in\cD(I)$, is the same for both, and $[\tilde w]_{A_1(I)}=[w]_{A_1(I)}$. An affine change of variables shows that the theorem holds for the complement $G$ of any open interval or open half-line. In general one cannot take $\tilde w=w$: Propositions~\ref{prop:example} and~\ref{prop:example1} contain examples for $G=\R\setminus(-1,1)$ and for $G=[1,\infty)$.
+ 
+ On the line, let $w>0$ be locally integrable with $[w]_{A_1}=\sup_{J\in\cD}\av w_J/\essinf_Jw<\infty$. For $\varphi\in L^1(\R,w)$ the series $T_\eps\varphi=\sum_{J\in\cD}\eps_J(\varphi,h_J)h_J$ converges almost everywhere (see Section~\ref{s:constants}). Let $C^\R_\cE(Q)$ and $C^{*,\R}_\cE(Q)$ be the best constants in the estimates \eqref{eq:weak} and \eqref{eq:weak2} with $\R$ in place of $I$, $T_\eps$ in place of $T^I_\eps$, and $[w]_{A_1}\le Q$.
+ 
+@@ -139,7 +139,7 @@
+ For $G=\R\setminus(-1,1)$ there is no homogeneity. Let $V$ be the negative of the smallest cost, roughly speaking. This function is concave in $p$ and in $q$. We show that no strictly concave quadratic polynomial touches $V$ from above, except at the two points with $\varphi=0$, $\psi=\pm1$. For smooth functions this means that the Hessian is not negative definite. The property passes from the two halves of an interval to the interval, and it is equivalent to a maximum principle with respect to affine functions; functions with this property are the subaffine functions of Harvey and Lawson \cite{HL}. It implies that, for affine $\ell$, the maximum of $V-\ell$ over $p$ in an interval is a convex function of $q$, as long as the maximum is not attained at the ends of the interval. Suppose now that a step with $|\eps|<1$ is better than all steps with signs. We take the best such step and, if there are several, one with the largest value of $q$ at $P_+$. Then we increase $q$ at $P_+$, decrease it at $P_-$ by the same amount $\tau$, and choose the coordinates $p$ of both points in the best way. The gain is at least a convex function of $\tau$ that attains its maximum, the original gain, at $\tau=0$. So this function is constant, and we obtain a contradiction to the choice of the step.
+ 
+ \subsection{What stays open}
+-For a single weight $w$ on $I$ one can ask whether the best constants in \eqref{eq:weak} for this $w$ and for the two classes of multipliers are equal; the same question arises for \eqref{eq:weak2}. We do not know the answer. Proposition~\ref{prop:example} shows only that the replacement in Theorem~\ref{thm:main} is not always possible with $\tilde w=w$. The exact values of $C_\pm(Q)$ and $C^*_\pm(Q)$ for $Q>1$ are not known to us either.
++For a single weight $w$ on $I$ one can ask whether the best constants in \eqref{eq:weak} for this $w$ and for the two classes of multipliers are equal; the same question arises for \eqref{eq:weak2}. We do not know the answer. Propositions~\ref{prop:example} and~\ref{prop:example1} show only that the replacement in Theorem~\ref{thm:main} is not always possible with $\tilde w=w$. The exact values of $C_\pm(Q)$ and $C^*_\pm(Q)$ for $Q>1$ are not known to us either.
+ 
+ \subsection*{Acknowledgments}
+ The proofs in this paper were generated using Grok Bot using Grok Build.
+@@ -607,7 +607,7 @@
+ 
+ \section{The weight has to be rearranged}\label{s:example}
+ 
+-In this section $G=\R\setminus(-1,1)$. We show that Theorem~\ref{thm:main} becomes false if one requires $\tilde w=w$.
++We show that, for both sets $G$, Theorem~\ref{thm:main} becomes false if one requires $\tilde w=w$. We begin with $G=\R\setminus(-1,1)$.
+ 
+ \begin{proposition}\label{prop:example}
+ Let $w=1$ on $I_-$ and $w=2$ on $I_+$. For step functions $\varphi$, $\psi$ on $I$ put
+@@ -671,6 +671,41 @@
+ By (U1), $U(1,\frac1{12})=1-\frac{13}6=-\frac76$, $U(\frac1{12},-\frac1{12})\ge0$ and $U(1,-\frac1{12})=1-\frac{11}6=-\frac56$. Since $\frac16=\frac{10}{11}\cdot\frac1{12}+\frac1{11}\cdot1$ and $U$ is concave in $u$, we have $U(\frac16,-\frac1{12})\ge-\frac1{11}\cdot\frac56=-\frac5{66}$. The sum is at least $-\frac7{12}-\frac5{66}=-\frac{29}{44}$.
+ \end{proof}
+ 
++The same phenomenon occurs for $G=[1,\infty)$.
++
++\begin{proposition}\label{prop:example1}
++Let $w=1$ on $I_-$ and $w=\frac32$ on $I_+$. For step functions $\varphi$, $\psi$ on $I$ put
++\[
++\Pi_1(\varphi,\psi)=\frac1{|I|}\Bigl(w\{\psi\ge1\}-\int_I|\varphi|\,w\Bigr).
++\]
++\begin{enumerate}
++\item[(i)] If $\av\varphi_I=2$, $\av\psi_I=-3$ and $\psi$ is a transform of $\varphi$ with multipliers in $\{-1,1\}$, then $\Pi_1(\varphi,\psi)\le-\frac9{16}-\frac{3\sqrt6}8<-\frac{59}{40}$.
++\item[(ii)] For every $\eta>0$ there are step functions $\varphi$, $\psi$ with $\av\varphi_I=2$, $\av\psi_I=-3$ such that $\psi$ is a transform of $\varphi$ with multipliers in $[-1,1]$ and $\Pi_1(\varphi,\psi)>-\frac{59}{40}-\eta$.
++\end{enumerate}
++\end{proposition}
++
++If $\tilde\varphi$, $\tilde\psi$ satisfied (b) and (c) of Theorem~\ref{thm:main} with $G=[1,\infty)$ and $\tilde w=w$, then $\Pi_1(\tilde\varphi,\tilde\psi)\ge\Pi_1(\varphi,\psi)-2\delta/|I|$. This is again a contradiction for the functions in (ii), if $\eta$ and $\delta$ are small.
++
++\begin{proof}
++We use the coordinates $p$ and $q$. Let $U_1(p,q)$ be the supremum of $|\{\tilde\psi\ge1\}|-\int_0^1|\tilde\varphi|$ over all step functions $\tilde\varphi$, $\tilde\psi$ on $[0,1)$ with the position $(p,q)$ such that $\tilde\psi$ is a transform of $\tilde\varphi$ with multipliers in $\{-1,1\}$. As in (U1) and (U2) we see that $U_1$ is biconcave, that $U_1\ge-|\xi|$, that $U_1=1-|\xi|$ if $\min(p,q)\le0$, and that $U_1\le f_1$ for every biconcave function $f_1$ with $f_1\ge1-|\xi|$ on $\{p+q\le0\}$ and $f_1\ge-|\xi|$ on $\{p+q>0\}$. With $a=\min(p,q)$ and $b=\max(p,q)$ let
++\[
++f_1=\begin{cases}1-(b-a)&\text{if }a\le0,\\[2pt](1-a)(1-b)&\text{if }a>0,\ b\le1,\\[2pt](b-a)\Bigl(\dfrac1b-1\Bigr)&\text{if }a>0,\ b>1.\end{cases}
++\]
++This function has the required properties. The two lower bounds are clear. Since $f_1$ is symmetric and continuous, it remains to show that it is concave in $p$ for fixed $q$. If $q\le0$, then $f_1=1-|p-q|$. If $0<q\le1$, the derivative with respect to $p$ is $1$ for $p<0$, $-(1-q)$ for $0<p<1$ and $-1+q/p^2$ for $p>1$. If $q>1$, it is $1$ for $p<0$, $1-\frac1q$ for $0<p<q$ and $-1+q/p^2$ for $p>q$. In all cases it is nonincreasing.
++
++\emph{Proof of} (i). The starting point is $(p,q)=(1,3)$. As in the proof of Proposition~\ref{prop:example}, $\Pi_1(\varphi,\psi)$ is at most the supremum over $s\in\R$ of the two concave functions
++\[
++A_1(s)=\tfrac12f_1(1+s,3)+\tfrac34f_1(1-s,3),\qquad B_1(s)=\tfrac12f_1(1,3+s)+\tfrac34f_1(1,3-s).
++\]
++We have $f_1(p,3)=p-2$ for $p\le0$ and $f_1(p,3)=\frac23p-2$ for $0\le p\le3$. So $A_1(s)=\frac12(s-1)-\frac12(s+2)=-\frac32$ for $-2\le s\le-1$, and hence $A_1\le-\frac32$ on $\R$. Moreover $f_1(1,q)=2-q-\frac1q$ for $q\ge1$. For $0\le s\le2$ we put $t=3-s$ and use $\frac1{6-t}-\frac18-\frac t{16}=\frac{(t-2)^2}{16(6-t)}\ge0$. This gives
++\[
++B_1(s)=-\frac12-\frac t4-\frac3{4t}-\frac1{2(6-t)}\le-\frac9{16}-\Bigl(\frac{9t}{32}+\frac3{4t}\Bigr)\le-\frac9{16}-2\sqrt{\frac{27}{128}}=-\frac9{16}-\frac{3\sqrt6}8 .
++\]
++Since $B_1(0)=-\frac53$, $B_1(1)=-\frac32$ and $B_1(2)=-\frac85$, the concave function $B_1$ attains its maximum over $\R$ in $[0,2]$. Finally $-\frac32<-\frac9{16}-\frac{3\sqrt6}8<-\frac{59}{40}$, because $\frac{73}{80}<\frac{3\sqrt6}8<\frac{15}{16}$.
++
++\emph{Proof of} (ii). The points $(p,q)=(0,\frac72)$ and $(2,\frac52)$ have the midpoint $(1,3)$, and $\Delta p\,\Delta q<0$. So for the interval $I$ we can use a multiplier in $[-1,1]$ (it is $\frac13$), start on $I_-$ from the first point and on $I_+$ from the second one, and continue with multipliers in $\{-1,1\}$. The values of $\Pi_1$ that we obtain are arbitrarily close to $\frac12U_1(0,\frac72)+\frac34U_1(2,\frac52)$. Here $U_1(0,\frac72)=-\frac52$. Since $U_1(0,\frac52)=-\frac32$, $U_1(\frac52,\frac52)\ge0$ and $U_1$ is concave in $p$, we have $U_1(2,\frac52)\ge-\frac15\cdot\frac32=-\frac3{10}$. The sum is at least $-\frac54-\frac9{40}=-\frac{59}{40}$.
++\end{proof}
++
+ \begin{remark}
+ The proof of Theorem~\ref{thm:main} works for two weights. Let $\varrho>0$ be a second step function on $I$, and measure the cost by $\int_I|\varphi|\varrho$ and the level sets by $w$. In Sections~\ref{s:prep}--\ref{s:two} the weight $w$ was used for the cost, except in the last step of the proof of Proposition~\ref{prop:reduction}, where only $\tilde w\{\nu\in T\}=w\{\psi\in G\}$ and $\tilde w\le\max w$ were needed. So one obtains a rearranged pair $(\tilde\varrho,\tilde w)=(\varrho_\nu,w_\nu)$ whose joint distributions on dyadic intervals are those of $(\varrho,w)$ in the sense of (a), with $\int_I|\tilde\varphi|\,\tilde\varrho\le\int_I|\varphi|\,\varrho+\delta$ and with (c).
+ \end{remark}

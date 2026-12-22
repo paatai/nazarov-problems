@@ -16,7 +16,6 @@
 
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
-\newcommand{\Z}{\mathbb{Z}}
 \newcommand{\E}{\mathbb{E}}
 \renewcommand{\P}{\mathbb{P}}
 \newcommand{\sph}{\mathbb{S}^2}
@@ -34,7 +33,6 @@
 \DeclareMathOperator{\dist}{dist}
 \DeclareMathOperator{\diam}{diam}
 \DeclareMathOperator{\Ent}{Ent}
-\DeclareMathOperator{\Var}{Var}
 \DeclareMathOperator{\tr}{tr}
 \DeclareMathOperator{\re}{Re}
 \DeclareMathOperator{\im}{Im}
@@ -97,7 +95,7 @@ There are absolute constants $C,\eps_0>0$, and for every $\eps\in(0,\eps_0]$ the
 \end{theorem}
 
 \begin{maincorollary}\label{cor:p}
-The bound \eqref{eq:p} holds for every $p>1$, and it holds for no $p<1$. So $p_*=1$.
+The bound \eqref{eq:p} holds for every $p>1$, and it does not hold for any $p<1$. So $p_*=1$.
 \end{maincorollary}
 
 \begin{proof}
@@ -132,7 +130,7 @@ The representation of the relative entropy by a drift is due to F\"ollmer \cite{
 \subsection{The idea of the proof}\label{ss:idea}
 Put $D=2n+1$, and scale the sphere to the radius $\sqrt{n(n+1)}$. Then the wavelength is of order one and the area is about $4\pi n^2$.
 
-\emph{Reduction to a change of the law.} If a deviation of size $\eps$ has the probability $e^{-\eta D}$, then the law $Q$ of $f_n$ conditioned on this deviation has the relative entropy $\eta D$, and the mean of $N/n^2$ under $Q$ differs from $a$ by at least $\eps$. So we need the bound of Theorem~\ref{thm:ent}: the mean of $N/n^2$ changes at most by about $\eta$. At most about $\eta n^2$ nodal lines have a diameter larger than $1/\eta$, because the total length of all nodal lines is of order $n^2$. We split the other nodal lines according to their diameter $L=1,2,4,\dots$ up to $1/\eta$.
+\emph{Reduction to a change of the law.} If a deviation of size $\eps$ has the probability $e^{-\eta D}$, then the law $Q$ of $f_n$ conditioned on this deviation has the relative entropy $\eta D$, and the mean of $N/n^2$ under $Q$ differs from $a$ by at least $\eps$. Theorem~\ref{thm:ent} says that the mean of $N/n^2$ changes by at most about $\eta$, so $\eps\lesssim\eta$ up to a logarithm. At most about $\eta n^2$ nodal lines have a diameter larger than $1/\eta$, because the total length of all nodal lines is of order $n^2$. We split the other nodal lines according to their diameter $L=1,2,4,\dots$ up to $1/\eta$.
 
 \emph{First order.} The number of nodal lines of diameter about $L$ is $n^2$ times the average over $x$ of a local functional $F$ of the field near $x$. It depends on about $L$ angular Fourier modes of the field at $x$. Up to rare events it is at most of order $1/L$, because a disc of radius $L$ typically contains at most about $L$ nodal lines of diameter $L$ (by Jensen's formula), and each of them is counted with the weight $L^{-2}$. There are about $n^2$ places $x$ but only $D$ parameters. Therefore the relative entropy of a single mode at $x$ is at most $\eta$ on average over $x$, and Pinsker's inequality bounds the change of the mean of $F$ by about $L^{-1}(L\eta)^{1/2}$. The sum over $L$ is of order $\eta^{1/2}$, which corresponds to the exponent $p=2$. For general functionals this is the right order: if $f_n$ is replaced by $(1+s)f_n$ with a small $s$, then the relative entropy is of order $s^2n$, while the mean area of $\{f_n>1\}$ changes by a quantity of order $s$ times the total area.
 
@@ -218,7 +216,7 @@ There are absolute constants $c_1\in(0,1)$ and $C_1\ge1$ such that for every fra
 \end{lemma}
 
 \begin{proof}
-For complex $\theta$ Laplace's formula $P_n(\cos\theta)=\frac1\pi\int_0^\pi(\cos\theta+i\sin\theta\cos t)^ndt$ gives
+For complex $\theta$ Laplace's formula $P_n(\cos\theta)=\frac1\pi\int_0^\pi(\cos\theta+i\sin\theta\cos t)^ndt$ \cite[Section~4.8]{Sze75} gives
 \begin{equation}\label{eq:laplace}
 |P_n(\cos\theta)|\le e^{n|\im\theta|},
 \end{equation}
@@ -292,7 +290,7 @@ Let $\eta>0$ and $\Ent(Q\,|\,\gamma)\le\eta D$, and let $Q_x$ be the law of $\Pi
 (a) Let $W,b,Z$ be as in \eqref{eq:foe}. Then $\Pi_xZ_t=\Pi_xW_t+\int_0^t\Pi_xb_sds$, and $\Pi_xW$ is a standard Brownian motion in $\R^d$ with respect to the same filtration. So $\Ent(Q_x\,|\,\gamma_d)\le\frac12\E\int_0^1|\Pi_xb_t|^2dt$. Take the average over $x$ and use \eqref{eq:av} and \eqref{eq:foe}. (b) follows from (a) and \eqref{eq:gibbs}. (c) Take $\Phi=\one_A$ and $\theta=\frac12\log\frac1p$ in (b); $\log\int e^{\theta\Phi}d\gamma_d\le\log(1+pe^\theta)\le\sqrt p$. (d) By \eqref{eq:gibbs} with $\theta=\frac14$, $\E_Q|f|^2\le4(\eta D+\log\E_\gamma e^{|f|^2/4})=4(\eta D+\frac D2\log2)$.
 \end{proof}
 
-The next proposition is the main tool. If $F$ is bounded by $M$, Lemma~\ref{lem:local}(a) and Pinsker's inequality show that the mean of $\avg_xF(\Pi_xf)$ changes by at most $M\sqrt{2d\eta}$ under $Q$. If $F$ is homogeneous of degree zero, and if we first smooth $F$ a little, then we have a bound that is linear in $\eta$, apart from a term that is small for large $n$.
+The next proposition is the main tool. If $|F|\le M$, then by Lemma~\ref{lem:local}(a) and Pinsker's inequality the means of $\avg_xF(\Pi_xf)$ under $Q$ and under $\gamma$ differ by at most $M\sqrt{2d\eta}$. If $F$ is homogeneous of degree zero and is first smoothed a little, there is a bound that is linear in $\eta$, apart from a term that is small for large $n$.
 
 \begin{proposition}[second-order entropy inequality]\label{prop:second}
 Let $F:\R^d\to\R$ be a Borel function with $|F|\le M$ and $F(t\ba)=F(\ba)$ for all $\ba\in\R^d$ and all real $t\ne0$. Let $0<s_0\le\frac12$ and
@@ -517,7 +515,7 @@ By Lemmas~\ref{lem:cut} and~\ref{lem:few}(d), used for $Q$ and for $\gamma$, we 
 \section{Proofs of Theorems~\ref{thm:ent} and~\ref{thm:upper}}\label{s:proofs}
 
 \begin{proof}[Proof of Theorem~\ref{thm:ent}]
-Let $\eta\le\eta_0$, $n\ge\eta^{-12}$ and $\Ent(Q\,|\,\gamma)\le\eta D$, and let $L_1$ be the power of $2$ with $\frac1\eta\le L_1<\frac2\eta$. By Lemma~\ref{lem:basic}(c), $N\le Cn^2$ on $\cH\setminus\{0\}$, so the means are finite. By Lemma~\ref{lem:gauss}(b), $f$ is regular on $X$ almost surely with respect to $\gamma$, hence also with respect to $Q$. By \eqref{eq:count} and \eqref{eq:part}
+Let $\eta\le\eta_0$, $n\ge\eta^{-12}$ and $\Ent(Q\,|\,\gamma)\le\eta D$, and let $L_1$ be the power of $2$ with $\frac1\eta\le L_1<\frac2\eta$. By Lemma~\ref{lem:gauss}(b), $f$ is regular on $X$ almost surely with respect to $\gamma$, hence also with respect to $Q$. By Lemma~\ref{lem:basic}(c), $N(f)\le Cn^2$ if $f$ is regular on $X$, so the means are finite. By \eqref{eq:count} and \eqref{eq:part}
 \[
 N(f)=\sum_{L\le L_1}\int_X\psi_x^L(f)\,dx+N_>(f),\qquad N_>(f)=\sum_\Gamma\Bigl(1-\chi\Bigl(\frac{\diam\Gamma}{L_1}\Bigr)\Bigr),
 \]
@@ -542,7 +540,7 @@ The proof shows that one can take $n_1(\eta)=\eta^{-12}$ in Theorem~\ref{thm:ent
 \section{The lower bound}\label{s:lower}
 
 \subsection{Counting nodal domains by area}
-Let $u\in\cH$ be regular on $X$. For $x\in X$ with $u(x)\ne0$ let $\Omega_x(u)$ be the nodal domain that contains $x$, and for $R\ge1$ let
+We count nodal domains by integrating the reciprocal of their area, as one counts clusters in percolation theory. Let $u\in\cH$ be regular on $X$. For $x\in X$ with $u(x)\ne0$ let $\Omega_x(u)$ be the nodal domain that contains $x$, and for $R\ge1$ let
 \[
 F_x^R(u)=\frac{\chi(\diam\Omega_x(u)/R)}{|\Omega_x(u)|}.
 \]
@@ -597,7 +595,7 @@ so $\xi_\vt=0$ if $|\vt|\ge\vr$. Moreover, $\E F_x^R(f+\xi)\to\E F^R(g+\xi_\vt)$
 \end{lemma}
 
 \begin{proof}
-Let $y,y'\in\R^2$, $z=\exp_x(y)$ and $z'=\exp_x(y')$. By the Mehler--Heine formula $P_n(\cos\frac t\nu)\to J_0(t)$, locally uniformly in $t$. Since $X$ is asymptotically flat on bounded sets, $\E f(z)f(z')=K(z,z')\to J_0(|y-y'|)$. Consider the complex measure
+Let $y,y'\in\R^2$, $z=\exp_x(y)$ and $z'=\exp_x(y')$. By the Mehler--Heine formula \cite[Theorem~8.1.1]{Sze75}, $P_n(\cos\frac t\nu)\to J_0(t)$, locally uniformly in $t$. Since $X$ is asymptotically flat on bounded sets, $\E f(z)f(z')=K(z,z')\to J_0(|y-y'|)$. Consider the complex measure
 \[
 \mu_n^{z,z'}=\sum_{|m|\le n}Y_m(z)\overline{Y_m(z')}\,\delta_{m/n}
 \]
@@ -719,6 +717,9 @@ M.~E.~Lakshmi Priya, \emph{Concentration for the nodal component count of Gaussi
 
 \bibitem[Roz17]{Roz17}
 Y.~Rozenshein, \emph{The number of nodal components of arithmetic random waves}, Int. Math. Res. Not. IMRN (2017), no.~22, 6990--7027. Numbering of results as in arXiv:1604.00638.
+
+\bibitem[Sze75]{Sze75}
+G.~Szeg\H{o}, \emph{Orthogonal polynomials}, fourth ed., American Mathematical Society Colloquium Publications, vol.~23, American Mathematical Society, Providence, RI, 1975.
 
 \bibitem[Vil68]{Vil68}
 N.~J.~Vilenkin, \emph{Special functions and the theory of group representations}, Translations of Mathematical Monographs, vol.~22, American Mathematical Society, Providence, RI, 1968.

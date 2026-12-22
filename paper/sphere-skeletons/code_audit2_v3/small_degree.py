@@ -11,7 +11,7 @@ rng = np.random.default_rng(913)
 chart = lambda y: (y[0] + 1j * y[1]) / (1 - y[2])
 
 
-def part_a(N, eta, perturb=0.0, spread=1e-6):
+def part_a(N, eta, perturb=0.0, spread=1e-4):
     """Zeros of F and N-4 points near infinity; returns the degree of the maximum near 0."""
     B, b = N * (N - 2) / 8, N * np.sqrt((N - 2) / 6)
     assert abs(9 * b * b - 12 * N * B) < 1e-9
@@ -26,7 +26,7 @@ def part_a(N, eta, perturb=0.0, spread=1e-6):
         far[:, 2] *= -1
         far[:, 1] *= -1
         pts = np.vstack([pts, far])
-    M, s, out = skeleton(pts, rng, starts=3000, near=-7)
+    M, s, out = skeleton(pts, rng, starts=3000, near=-5)
     ok = len(M) - len(s) == 2 - N
     m0 = int(np.abs([chart(q) for q in M]).argmin())
     ends = [(z_, q) for (z_, q) in out if m0 in q]

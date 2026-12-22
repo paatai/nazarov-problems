@@ -83,7 +83,20 @@ I also read `code_A2/verify_dual.py`: the substitution X = (x₀+x₁y)/(1+y), t
 
 # 5. What the method can and cannot do
 
-*(to be completed)*
+| Pairs (s,d) | Status of the method |
+|---|---|
+| s ≤ 13; or d ≤ 50; or d−s ≤ 3; or in one of the 14 rectangles of [A] (all with d ≤ 57) | positive ([A], audited) |
+| s ≥ 62 and d−s ≥ 36; s ≥ 32 and d−s ≥ 60; also s = 31, d ≥ 91 and s = 61, d ≥ 97 | not positive; only the trivial decomposition |
+| the other pairs with d ≥ 51: s ≥ 62, 3 < d−s < 36; 32 ≤ s < 62, 3 < d−s < 60; 13 < s < 32, d−s > 3 | not known (infinitely many) |
+
+*Numerical indications* (`aud7_dual_lp.py`: my own linear programme with the ansatz 4.1, high-precision orthonormalization, constraints on about 3700 points (l,τ), test on about 7400 other points with l ≤ 10⁵; not a proof):
+@@NUM@@
+So the undecided region is probably smaller than the table says; more exact certificates would settle more pairs.
+
+*Are the hypotheses of the rigidity theorem natural?*
+- *Size.* |B| ≤ C(Mμ)^{−s} is the size of T itself. For measures of growth s a larger singularity is not integrable, so no useful kernel is excluded.
+- *Homogeneity and invariance* (remark of the auditor, not needed): for the pairs of Table 3 they are no restriction. Let B_x(y,z) be measurable, symmetric in y,z, |B_x(y,z)| ≤ C(Mμ)^{−s}, positive semi-definite for every x, with vertex sum p_s. The group of similarities of ℝ^d is amenable; an invariant mean of λ^{2s}B_{gx}(gy,gz), λ the ratio of g, is a kernel as in Theorem 4(ii) (measurable instead of continuous, which changes nothing in the proof). So the mean is T. Hence an inequality ∬B_xρρ ≥ c·S_x(ρ) for all x and ρ, S a non-negative quadratic form invariant under similarities, is possible only if S_x(ρ) is a multiple of |∫K(x−y)ρ(y)dy|².
+- What remains possible for these pairs: forms that depend on four or more points, kernels that depend on the measure, or a different method. The problems themselves are not touched.
 
 # 6. Novelty
 

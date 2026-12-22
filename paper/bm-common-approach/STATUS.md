@@ -10,11 +10,11 @@ Status: draft 1, before the paper audits
 
 | File | md5 |
 |---|---|
-| `main.tex` | MD5TEX |
-| `main.pdf` (24 pages) | MD5PDF |
-| source: `bm-common-approach/constructor_A.md` | d3bf150fa4f1064f016aeb75ddeba596 (before the errata were appended) |
+| `main.tex` | fc4f957e4cc33a319c7f786bef125906 |
+| `main.pdf` (24 pages) | 705a5643453a09790d9289b6eb6676e0 |
+| source: `bm-common-approach/constructor_A.md` | dfbf782761fa37ebcff0c9869532c0cf (with the errata; without them d3bf150fa4f1064f016aeb75ddeba596) |
 | source: `bm-common-approach/audit_hostile_A.md` | 5349b0e7cc3d3ec7991eb2df4a546aa2 |
-| source: `bm-common-approach/blind_reconstruction_A.md` | MD5BLIND |
+| source: `bm-common-approach/blind_reconstruction_A.md` | ac53179703e1b8d4bf0cfbf986d9b41c |
 | source: `beurling-malliavin-common-method/constructor_A.md` | 0fe04cfc580af6786b288f5646ccfebc |
 | source: `beurling-malliavin-common-method/audit_hostile_A.md` | 032a0a6a2422cc0250c534c4c13472c6 |
 | source: `beurling-malliavin-common-method/blind_reconstruction_A.md` | db71d4206eb644e1898d27541929f37f |
@@ -44,7 +44,7 @@ Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode m
 2. **(11.1):** the Poisson majorant of log⁺|F| is used twice, first at the height −h/2 and then for the shifted function at the height h/2.
 3. **Lemma 13.1** and its use in Sections 13 and 14; (13.2) with the restriction |b_j| ≤ 6ℓ_0(a_j).
 4. **Section 12:** the constants (m = 240, ε = min(1/960, σ/20)), and D*(Λ_i) ≤ 5σ/(9m).
-5. **Remark 7.3** (a short proof of Theorem 2 of the source). It has one reader, the writer of the paper; the reconstruction makes the same remark for its own construction. It is not recorded as a result.
+5. **Remark 7.3** (a short proof of Theorem 2 of the source). The printed proof has one reader, the writer of the paper; the reconstruction proves the same statement with its own majorant (remark after (2.7) there). It is not recorded as a result.
 6. **Remark 10.3** (condition (3) for Lipschitz weights): one reader.
 
 ## Points that a referee should check first in the old parts

@@ -4,6 +4,8 @@
 # Separatrices: integration of the field in R^3 (unit speed, projected to the sphere).
 import numpy as np
 
+np.seterr(divide="ignore", invalid="ignore")
+
 
 def to_sphere(z):
     z = np.asarray(z, complex)
@@ -66,7 +68,8 @@ def critical_points(A, rng, starts=4000, near=-3):
         c = np.minimum(1, 0.3 * dist / np.maximum(step, 1e-300))
         x = x + (c * s1)[:, None] * e1 + (c * s2)[:, None] * e2
         x /= np.linalg.norm(x, axis=1, keepdims=True)
-    good = np.linalg.norm(field(x, A), axis=1) < 1e-8
+    # scale-invariant criterion, because |X| is of the size 1/distance near clusters of points
+    good = np.linalg.norm(field(x, A), axis=1) * np.linalg.norm(x[:, None, :] - A[None], axis=2).min(1) < 1e-9
     pts = []
     for y in x[good]:
         if all(np.linalg.norm(y - q) > 1e-3 * min(1e-3, np.linalg.norm(A - y, axis=1).min()) for q in pts):

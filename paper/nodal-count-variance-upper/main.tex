@@ -792,6 +792,8 @@ N(f_n;\ell)-\E N(f_n;\ell)=\bigl(-\pi\ell\nu_\LS'(\ell)+o(1)\bigr)\,n\,\bigl(|f|
 Now $|f|^2$ is a sum of $2n+1$ independent squares of standard normal variables, with variance $2(2n+1)$.
 \end{proof}
 
+In a simulation at $\ell=2$ (program \texttt{sphere\_level.cpp} in the folder \texttt{code}; evidence only) the multiple of $|f|^2-(2n+1)$ accounts for $87$ per cent of $\Var N(f_n;\ell)$ if $n=20$ and for $93$ per cent if $n=40$, and its coefficient agrees with $-\ell\,\frac{d}{d\ell}\E N(f_n;\ell)/(2(2n+1))$ within the errors, as it must by scaling.
+
 \subsection{On the exponent \texorpdfstring{$\frac52$}{5/2}}
 In our proof only the components of diameter $n^{-1/2+o(1)}$ contribute the order $n^{5/2}$, and for these we use only the bound $\mm_n(L)\le CL$, that is, the length of the nodal set. The estimate of the correlations seems to be sharp for general functionals. Consider families $F_x$ as in Lemma~\ref{l:sum} on the sphere that belong to the chaos of order $4$. The supremum of $\|\int_XF_x\dd x\|^2/(|X|\,\|F_x\|^2)$ over all such families is the largest eigenvalue of an explicit matrix, because the projection onto the invariant tensors is explicit. For $n=40,80,160,320$ and $3\le K\le\sqrt n$ it is between $4.9$ and $6.7$ times $K^3(1+\log\frac n{K^2})$ (program \texttt{check\_order4.py} in the folder \texttt{code}; evidence only). So with no other information about the functionals $\psi_x^L$ than their norm one should not expect a better exponent; one needs more information about the number of the components of diameter about $n^{-1/2}$, as in Theorem~\ref{t:reduction}.
 

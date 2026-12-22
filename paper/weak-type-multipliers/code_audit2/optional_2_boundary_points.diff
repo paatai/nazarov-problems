@@ -1,0 +1,62 @@
+--- a/main.tex
++++ b/main.tex
+@@ -106,13 +106,13 @@
+ 
+ The last theorem concerns the Bellman functions of the two problems. Let $G_0=[0,\infty)$ or $G_0=\R\setminus(-1,1)$. For $x=(x_1,\dots,x_5)$ with
+ \begin{equation}\label{eq:domain}
+-x_3>|x_1|x_5,\qquad 0<x_5\le x_4\le Qx_5,
++x_3\ge|x_1|x_5,\qquad 0<x_5\le x_4\le Qx_5,
+ \end{equation}
+ let $\bB_\cE(x)$ be the supremum of $|I|^{-1}w\{\psi\in G_0\}$ over all triples $(\varphi,\psi,w)$ such that $\varphi$ and $\psi$ are step functions on $I$, $\psi$ is a transform of $\varphi$ with multipliers in $\cE$, $w$ is a weight on $I$ with $[w]_{A_1(I)}\le Q$, and
+ \begin{equation}\label{eq:data}
+ \av\varphi_I=x_1,\qquad\av\psi_I=x_2,\qquad\av{|\varphi|w}_I=x_3,\qquad\av w_I=x_4,\qquad\essinf_Iw=x_5 .
+ \end{equation}
+-This does not depend on $I$. For $G_0=[0,\infty)$ and $\cE=[-1,1]$ it is the Bellman function \cite[(3.1)]{NRVV18}. (Its domain in \cite[(3.2)]{NRVV18} also contains the points with $x_3=|x_1|x_5$. At these points $\varphi$ does not change its sign and vanishes almost everywhere on $\{w>x_5\}$; we do not consider them.)
++This does not depend on $I$. For $G_0=[0,\infty)$ and $\cE=[-1,1]$ it is the Bellman function \cite[(3.1)]{NRVV18}. The domain \eqref{eq:domain} is the one in \cite[(3.2)]{NRVV18}.
+ 
+ \begin{theorem}\label{thm:bellman}
+ We have $\bB_{[-1,1]}(x)=\bB_{\{-1,1\}}(x)$ for all $x$ with \eqref{eq:domain}, for $G_0=[0,\infty)$ and for $G_0=\R\setminus(-1,1)$.
+@@ -577,16 +577,16 @@
+ 
+ \section{The Bellman functions: proof of Theorem \ref{thm:bellman}}\label{s:bellman}
+ 
+-Let $b(x)$ be the supremum in the definition of $\bB_{\{-1,1\}}(x)$ taken only over step functions $w$. Then $b\le\bB_{\{-1,1\}}\le\bB_{[-1,1]}$, and we have to show that $\bB_{[-1,1]}\le b$.
++Let $b(x)$ be the supremum in the definition of $\bB_{\{-1,1\}}(x)$ taken only over step functions $w$. Then $b\le\bB_{\{-1,1\}}\le\bB_{[-1,1]}$, and we have to show that $\bB_{[-1,1]}\le b$. We first consider points with $x_3>|x_1|x_5$.
+ 
+ \subsection*{Properties of \texorpdfstring{$b$}{b}}
+-We fix $x_1$, $x_2$ and $x_4$ and consider $b$ for $x_3$, $x_5$ with \eqref{eq:domain}.
++We fix $x_1$, $x_2$ and $x_4$ and consider $b$ for $x_3$, $x_5$ with \eqref{eq:domain} and $x_3>|x_1|x_5$.
+ 
+ (1) The supremum is not taken over the empty set. Let $w=x_5$ on $I_-$ and $w=2x_4-x_5\ge x_5$ on $I_+$. Let $\varphi=0$ on $I_+$, and let $\varphi$ on $I_-$ be a step function with $\av\varphi_{I_-}=2x_1$ and $\av{|\varphi|}_{I_-}=2x_3/x_5$; this is possible because $2x_3/x_5\ge2|x_1|$. Let $\psi=\varphi-x_1+x_2$. Then $\av{|\varphi|w}_I=x_3$ and $[w]_{A_1(I)}=x_4/x_5\le Q$. Clearly $0\le b\le x_4$.
+ 
+ (2) \emph{As a function of $x_3\in(|x_1|x_5,\infty)$, $b$ is continuous.} If we put data for $x_3'$ and $x_3''$, with the same $x_1,x_2,x_4,x_5$, on the two halves of $I$, we obtain data for $\frac12(x_3'+x_3'')$: the Haar coefficients of the new functions for the interval $I$ are $0$, and $\av w_I/\min_Iw=x_4/x_5\le Q$. So $b$ is midpoint concave in $x_3$. It is bounded, hence it is concave and continuous.
+ 
+-(3) \emph{$b$ does not increase if $x_5$ increases.} Let $x_5<x_5'$, and let \eqref{eq:domain} hold for both. If we put data for $x_5$ and data for $x_5'$, with the same $x_1,\dots,x_4$, on the two halves of $I$, we obtain data for $x_5$. Hence $b(\dots,x_5)\ge\frac12(b(\dots,x_5)+b(\dots,x_5'))$.
++(3) \emph{$b$ does not increase if $x_5$ increases.} Let $x_5<x_5'$, let \eqref{eq:domain} hold for both, and let $x_3>|x_1|x_5'$. If we put data for $x_5$ and data for $x_5'$, with the same $x_1,\dots,x_4$, on the two halves of $I$, we obtain data for $x_5$. Hence $b(\dots,x_5)\ge\frac12(b(\dots,x_5)+b(\dots,x_5'))$.
+ 
+ \subsection*{The inequality}
+ Let $(\varphi,\psi,w)$ be a triple in the definition of $\bB_{[-1,1]}(x)$. For large $n$ let $w_n=E_nw$ as in Section~\ref{s:constants}. If $\varphi$ and $\psi$ are constant on the intervals of length $2^{-n}|I|$, then $\av{w_n}_I=x_4$, $\av{|\varphi|w_n}_I=x_3$ and $w_n\{\psi\in G_0\}=w\{\psi\in G_0\}$. We have seen that $[w_n]_{A_1(I)}\le Q$. The numbers $x_5^{(n)}=\min_Iw_n\ge x_5$ converge to $x_5$, since $w_n\to w$ almost everywhere. Choose $n$ such that also $x_3>|x_1|x_5^{(n)}$. Note that $x_5^{(n)}\le x_4\le Qx_5\le Qx_5^{(n)}$.
+@@ -603,7 +603,22 @@
+ \[
+ b(x)\ge b\bigl(x_1,x_2,x_3,x_4,x_5^{(n)}\bigr)\ge|I|^{-1}w\{\psi\in G_0\}.
+ \]
+-Taking the supremum over all triples we get $b(x)\ge\bB_{[-1,1]}(x)$. This proves Theorem~\ref{thm:bellman}.\qed
++Taking the supremum over all triples we get $b(x)\ge\bB_{[-1,1]}(x)$.
++
++\subsection*{The points with \texorpdfstring{$x_3=|x_1|x_5$}{x\_3=|x\_1|x\_5}}
++Let $x$ be such a point, and let $(\varphi,\psi,w)$ be a triple in the definition of $\bB_{[-1,1]}(x)$. If $x_1=0$, then $\varphi=0$ and $\psi=x_2$, and there is nothing to prove. Replacing $\varphi$ by $-\varphi$ if necessary, we may assume that $x_1>0$. Since $\int_I(|\varphi|w-\varphi x_5)=0$ and $w\ge x_5$ almost everywhere, we have $\varphi\ge0$, and $w=x_5$ almost everywhere on $\{\varphi>0\}$. So for large $n$ the weight $E_nw$ is equal to $x_5$ on $\{\varphi>0\}$, the triple $(\varphi,\psi,E_nw)$ has the data $x$, and $(E_nw)\{\psi\in G_0\}=w\{\psi\in G_0\}$. Hence we may assume that $w$ is a step function.
++
++For $r>0$ and $s\in\R$ let $\beta(r,s)=b(r,s,rx_5,x_4,x_5)$. If we put data on the two halves of $I$ as in (2), we see that $\beta$ is midpoint concave on all segments in $\{r>0\}$ on which $s-r$ or $s+r$ is constant. Since $0\le\beta\le x_4$, it follows as in Section~\ref{s:two} that $\beta$ is continuous.
++
++Let $0<\delta<1$. We apply Theorem~\ref{thm:main} as above, with $\delta|I|$ in place of $\delta$, and obtain $\tilde w$, $\tilde\varphi$ and $\tilde\psi=x_2+T^I_{\tilde\eps}\tilde\varphi$ with $\tilde\eps_J\in\{-1,1\}$. Let $C$ denote constants that do not depend on $\delta$. Since $\int_I\tilde\varphi=x_1|I|$ and $\int_I|\tilde\varphi|\,\tilde w\le(x_1x_5+\delta)|I|$,
++\[
++2x_5\int_I\max(-\tilde\varphi,0)+\int_I|\tilde\varphi|\,(\tilde w-x_5)=\int_I|\tilde\varphi|\,\tilde w-x_5\int_I\tilde\varphi\le\delta|I| .
++\]
++All values of $\tilde w$ are values of $w$. So the function $\varphi_0=\max(\tilde\varphi,0)\one_{\{\tilde w=x_5\}}$ satisfies $\int_I|\tilde\varphi-\varphi_0|\le C\delta$. For small $\delta$ let $\hat\varphi=x_1\varphi_0/\av{\varphi_0}_I$ and $\hat\psi=x_2+T^I_{\tilde\eps}\hat\varphi$. The triple $(\hat\varphi,\hat\psi,\tilde w)$ has the data $x$, and $\int_I|\tilde\varphi-\hat\varphi|\le C\delta$. By the weak-type inequality of Burkholder \cite[Theorem~1.3]{Bu84} for the Lebesgue measure, $|\hat\psi-\tilde\psi|<\sqrt\delta$ outside a set of measure at most $C\sqrt\delta$. If $G_0=[0,\infty)$, then $\hat\psi+\sqrt\delta\in G_0$ at all other points of $\{\tilde\psi\in G_0\}$, and therefore
++\[
++\beta(x_1,x_2+\sqrt\delta)\ge|I|^{-1}w\{\psi\in G_0\}-C\sqrt\delta .
++\]
++If $G_0=\R\setminus(-1,1)$, we consider $\hat\varphi/(1-\sqrt\delta)$ and $\hat\psi/(1-\sqrt\delta)$ and obtain the same bound for $\beta\bigl(x_1/(1-\sqrt\delta),x_2/(1-\sqrt\delta)\bigr)$. Let $\delta\to0$. Since $\beta$ is continuous, $b(x)=\beta(x_1,x_2)\ge|I|^{-1}w\{\psi\in G_0\}$. This proves Theorem~\ref{thm:bellman}.\qed
+ 
+ \section{The weight has to be rearranged}\label{s:example}
+ 

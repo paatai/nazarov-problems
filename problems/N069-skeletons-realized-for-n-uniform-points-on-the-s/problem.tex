@@ -40,9 +40,8 @@ Probab.\ \textbf{49} (2021); DOI 10.1214/20-AOP1452; arXiv:1704.08238~\cite{HPZ2
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: complete answer for three points; for every $N$ the complete list of the skeletons
 with exactly one vertex. For $N=3$ exactly two skeletons are realized with positive probability: the figure-eight, when $V$ has one local maximum, and the theta graph (two vertices joined by three
 edges), when $V$ has two. For every $N\ge2$ the skeletons with one vertex are exactly the duals of the plane trees with $N$ vertices. For every $N\ge4$ some skeleton has a vertex of degree exactly
-two, and for all large $N$ some skeletons have an isthmus and every finite plane multigraph is a part of some skeleton; each of these is realized with positive probability. Restrictions: if all
-critical points are nondegenerate and no trajectory joins two saddles, then every vertex has degree at least two, and there are at most $2N-4$ vertices ($N\ge3$). Open: the list of all skeletons for
-$N\ge4$ --- see the section \emph{Our progress} below.
+two, for every $N\ge13$ some skeleton has an isthmus, and for all large $N$ every finite plane multigraph is a part of some skeleton; each of these is realized with positive probability. Restrictions:
+almost surely every vertex has degree at least two, and there are at most $2N-4$ vertices ($N\ge3$). Open: the list of all skeletons for $N\ge4$ --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -154,8 +153,9 @@ attached to the zero at which the trajectory of $-\nabla\log|q_j|$ ends that com
 attached outside have $R$. Then the dual of $G$ belongs to $\mathcal T_N$ with $N=k(L+R+1)$.
 \item[(4)] \emph{Vertices of degree two.} For every $N\ge4$ some skeleton in $\mathcal T_N$ has a vertex of degree exactly two, and two edges of its zero graph join the same two points. Hence the zero graph is simple (no loops, no
 multiple edges) for all Morse--Smale configurations of $N$ points if and only if $N\le3$.
-\item[(5)] \emph{Loops and isthmuses.} For every $N\ge13$ there is a nonempty open set of configurations with a nondegenerate saddle both of whose descending separatrices end at the same point $a_i$. For all sufficiently
-large $N$ there are also Morse--Smale configurations with this property; so some skeletons in $\mathcal T_N$ have an isthmus.
+\item[(5)] \emph{Loops and isthmuses.} For every $N\ge13$ there is a nonempty open set of configurations with a nondegenerate saddle $s$ both of whose descending separatrices end at the same point $a_i$. The edge of the skeleton
+that contains $s$ is then an isthmus: without it the skeleton, that is, the union of the boundaries of the basins, is not connected. So for every $N\ge13$ the skeleton has an isthmus with positive probability. For all sufficiently large $N$ there
+are also Morse--Smale configurations with this property; so some skeletons in $\mathcal T_N$ have an isthmus.
 \item[(6)] \emph{Parts of skeletons.} For every finite plane multigraph $\Gamma$, every $m$ and all sufficiently large $N$ there is a skeleton in $\mathcal T_N$ that contains $\Gamma$ as a subgraph, with at least $m$ of the points
 $a_i$ in every face of $\Gamma$.
 \item[(7)] \emph{The known restrictions are not sufficient.} For $N\ge3$ every map in $\mathcal T_N$ has $N$ faces, at most $2N-4$ vertices and all degrees at least two (see below). For $N=3$ the digon with a loop satisfies all this and has
@@ -175,11 +175,13 @@ it is half of the area inside the cycle. Then use (2).
 \emph{(4).} Put weight $2$ at $t^2\delta-it$, weight $1$ at $t^2\delta+2it$ and weight $N-3$ at $\infty$. For small $t$ the potential is almost radial where $|z|/t$ is large, with an almost critical circle $|z|=r_*$, $r_*^2=3/(N-3)$, on which
 its first angular term is a multiple of $\cos2\theta-4\cos\psi\cos\theta$ if $\delta=4\cos\psi/r_*$. So there are two saddles near $\theta=\pm\psi$ and a local maximum near $\theta=0$ between them, and for $\psi<\pi/6$ each of the two saddles is joined by its descending separatrices
 to $\infty$ and to the point of weight $2$. The digon formed in this way has area close to $4\psi$. If $\psi<\pi/N$, it is too small to contain one of the points; by (2) the two points of weight $2$ and $N-3$ can be
-replaced such that both edges stay attached to the same two vertices.
+replaced such that both edges stay attached to the same two vertices. There are also explicit examples: if $\eta>0$ is small, $a_1,\dots,a_4$ are the zeros of $1-(\frac N2-\eta)z^2+N\sqrt{\frac{N-2}6}\,z^3-\frac{N(N-2)}8z^4$ and $a_5,\dots,a_N$ lie
+sufficiently close to $\infty$, then $0$ is a local maximum of degree two, and its two edges separate the same two basins. (Here the property Morse--Smale was not checked.)
 
 \emph{(5).} Let the configuration be symmetric with respect to two orthogonal great circles through one of its points, $a$, and suppose that one of these circles, $C$, contains no other point of the configuration. On $C$ we have
 $V(x)=\log S(\frac12|x-a|)+\mathrm{const}$ with $S(v)=\sum_{0\le i<N/2}s_iv^{N-2i}$, and every such polynomial with $S>0$ on $(0,1]$ occurs if multiple points are allowed. If
-$S'>0$ on $(0,1]$ and $S'(1)>2N\,S(1)$, then $-a$ is a saddle, and its descending separatrices are the two halves of $C$; both end at $a$. This persists when the points are moved a little. For $N=2m+1$ take for $S'$ almost the square of
+$S'>0$ on $(0,1]$ and $S'(1)>2N\,S(1)$, then $-a$ is a saddle, and its descending separatrices are the two halves of $C$; both end at $a$. This persists when the points are moved a little. The skeleton is the complement of the basins, which are disjoint open discs; so it is connected. It
+meets the closed curve formed by the two descending separatrices only in the saddle, and has local maxima on both sides of it; so the edge through the saddle is an isthmus. For $N=2m+1$ take for $S'$ almost the square of
 $\sum_{0\le j\le m,\,j\equiv m(2)}(2j+1)P_j$, $P_j$ the Legendre polynomials; then $S'(1)/S(1)$ is close to $\frac12(m+1)(m+2)$, which is larger than $2N$ if and only if $m\ge6$. For even $N$ the point $a$ gets weight two, and Jacobi polynomials take the
 place of the $P_j$; then $a$ is replaced by two points after a small change of the configuration that breaks the symmetry. \emph{Morse--Smale configurations.} Add a point $b$ of small weight $\varepsilon$ at a generic
 place. The one new saddle is harmless, separatrices that end at points of the configuration continue to do so, and a trajectory $\gamma$ that joins two saddles is broken: the two separatrices move apart by $\varepsilon M(b)+O(\varepsilon^2)$, where
@@ -239,21 +241,21 @@ Morse--Smale configuration of three points. Both types occur on open sets, see `
 
 \emph{Credit.} The number of critical points for $N=3$ was known (see Section~\ref{sec:prev}). As far as we can tell, \eqref{eq:oneway}, the statement on the separatrices and the list of the skeletons for three points are new.
 
-\textbf{No vertex of degree one (every $N\ge2$; third pass).} \emph{For every Morse--Smale configuration of $N\ge2$ points every vertex of the skeleton has degree at least two.
-If both descending separatrices of a saddle end at the same $a_i$, then each of the two domains bounded by them contains another point of the configuration.} (For $N=3$ this is contained in
-the first result.)
+\textbf{No vertex of degree one (every $N\ge2$; third pass).} \emph{Almost surely all critical points of $V$ are nondegenerate, and whenever this is the case, at least two trajectories from every local maximum end at saddles. So almost surely every
+vertex of the skeleton has degree at least two. If both descending separatrices of a saddle end at the same $a_i$, then each of the two domains bounded by them contains another point of the configuration.} (For $N=3$ this is
+contained in the result on three points.)
 
 \emph{Proof.} (1) \emph{One sink.} We use the following theorem. \emph{Let $D$ be a simply connected domain on the unit sphere of area at most $2\pi$ and $k>0$. The solution of $\Delta_SV=-k$
 in $D$ with zero normal derivative and one point sink on the boundary has no critical point in $D$.} (The boundary conditions are understood in the weak sense and the sink sits
 at a prime end; nothing is assumed about $\partial D$. The area must be restricted: for spherical caps of area larger than $3\pi$ the statement is false.)
 
-(2) \emph{Reduction.} Let both descending separatrices of a saddle $s$ end at $a$, let $J$ be the closed curve that they form, and suppose that a component $D$ of its
+(2) \emph{Reduction.} Let all critical points be nondegenerate. Let both descending separatrices of a saddle $s$ end at $a$, let $J$ be the closed curve that they form, and suppose that a component $D$ of its
 complement contains no $a_i$. In $D$ we have $\Delta_SV=-N/2$. The curve $J\setminus\{a\}$ is smooth, also at $s$, and the normal derivative of $V$ vanishes on it; near $a$, $V$ is
 $\log|z-a|$ plus a smooth function; and by Green's formula $D$ has area at most $4\pi/N\le2\pi$. So the theorem applies, and $V$ has no critical point in $D$. But one of the two ascending
-separatrices of $s$ lies in $D$ and comes from a local maximum in $D$: a contradiction. Now let $m$ be a vertex of degree at most one. All nonconstant trajectories
-from $m$, with at most one exception, end at points $a_i$, and the end point is locally constant; so they end at one point $a$. If there is no exception, they fill
-$\widehat{\C}\setminus\{a\}$, and $N=1$. Otherwise the exceptional trajectory ends at a saddle $s$, and the trajectories close to it on its two sides follow the two descending
-separatrices of $s$; so both of these end at $a$, and the trajectories from $m$ fill a component of the complement of $J$, which therefore contains no $a_i$. This was just excluded.
+separatrices of $s$ lies in $D$ and comes from a critical point in $D$: a contradiction. Now let $m$ be a local maximum from which at most one trajectory ends at a saddle. The other nonconstant trajectories
+from $m$ end at points $a_i$, and the end point is locally constant; so they end at one point $a$. If there is no exceptional trajectory, they fill
+$\widehat{\C}\setminus\{a\}$, and $N=1$. Otherwise let $W$ be the union of $m$ and all trajectories that come from $m$. This is a simply connected domain without points $a_i$, and its boundary consists of $a$ and of pieces of finitely many
+separatrices. So there is no flux through $\partial W$ except at $a$, the area of $W$ is at most $4\pi/N\le2\pi$, and $V$ is in $W$ the solution of the problem in (1), with the sink at one prime end. By the theorem $V$ has no critical point in $W$, but $m\in W$.
 
 (3) \emph{Proof of the theorem in (1).} Let $\Phi:\mathbb D\to D$ be conformal, $\Phi(0)=x_0$, with the sink at $\Phi(s_0)$, $|s_0|=1$, and let $\rho=|\Phi'|^2/(1+|\Phi|^2)^2$ in a
 stereographic coordinate; the area of $D$ is $4\int_{\mathbb D}\rho\,dA$. With the explicit Neumann function of the disc one finds that $\nabla V(x_0)=0$ if and only if
@@ -280,7 +282,7 @@ The function $\delta$ is positive and increasing on $(0,\frac12]$; for the first
 strict inequality remains true for $r\to1$. \hfill$\square$
 
 \emph{Credit.} For the Gaussian entire function the corresponding theorem is Theorem~B of problem N068. There $D$ is a plane domain, the density of the source is constant for the flat metric,
-the area is finite but otherwise arbitrary, and the inequality that replaces \eqref{eq:ineq} is a sum of squares; the reduction (2) is the same. New on the sphere is the inequality \eqref{eq:ineq} and the
+the area is finite but otherwise arbitrary, and the inequality that replaces \eqref{eq:ineq} is a sum of squares; the reduction (2) is similar. New on the sphere is the inequality \eqref{eq:ineq} and the
 condition on the area. As far as we can tell, the results of this paragraph are not in the literature.
 
 \textbf{Structure (every $N$).} For every Morse--Smale configuration the skeleton is connected; its faces are the $N$ basins, which are topological
