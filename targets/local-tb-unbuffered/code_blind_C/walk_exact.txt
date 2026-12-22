@@ -8,3 +8,8 @@ s=1.80 nu=3  sup over states for N=5,10,20,40: 91.57  9.085e+05  5.107e+08  2.28
 s=1.80 nu=5  sup over states for N=5,10,20,40: 155.7  1.136e+07  4.439e+08  1.075e+12   worst state (N=40): ('later run', 1, 1, np.float64(256.0), -1.0)
 s=1.80 nu=8  sup over states for N=5,10,20,40: 429.8  739.5  2.126e+09  1.743e+10   worst state (N=40): ('later run', 1, 1, np.float64(2048.0), -1.0)
 s=1.95 nu=3  sup over states for N=5,10,20,40: 262.7  1.051e+07  5.235e+10  1.978e+18   worst state (N=40): ('later run', 1, 1, np.float64(64.0), -1.0)
+s=1.95 nu=5  sup over states for N=5,10,20,40: 758.2  3.948e+08  3.419e+11  4.696e+17   worst state (N=40): ('later run', 1, 1, np.float64(256.0), -1.0)
+s=1.95 nu=8  sup over states for N=5,10,20,40: 4367  3.708e+04  2.58e+13  2.08e+18   worst state (N=40): ('later run', 1, 1, np.float64(2048.0), -1.0)
+s=2.20 nu=3  sup over states for N=5,10,20,40: 1650  7.107e+08  1.397e+14  9.289e+24   worst state (N=40): ('later run', 1, 1, np.float64(64.0), -1.0)
+s=2.20 nu=5  sup over states for N=5,10,20,40: 1.283e+04  2.063e+11  3.309e+16  1.865e+27   worst state (N=40): ('later run', 1, 1, np.float64(256.0), -1.0)
+s=2.20 nu=8  sup over states for N=5,10,20,40: 3.364e+05  6.271e+07  7.033e+20  3.331e+32   worst state (N=40): ('later run', 1, 1, np.float64(2048.0), -1.0)

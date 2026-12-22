@@ -7258,7 +7258,7 @@ problems:
   - negative moments
   - Poisson environment
   recorded: '2026-12-22 01:52 PT'
-  recorded_commit: 'ed801113'
+  recorded_commit: '15a8ccec'
 - id: N215
   slug: factorization-formula-in-the-fully-continuous-se
   title: Factorization formula in the fully continuous setting

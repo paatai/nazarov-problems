@@ -73,7 +73,7 @@ Let $h\in C^2_0$, that is, $h$ is of class $C^2$ and has compact support, and le
 \begin{quote}
 ``To the best of our knowledge, until now, there have been no results about large or huge deviations for smooth linear statistics of random complex zeroes when $t$ is comparable or much larger than $r$.''
 \end{quote}
-In this paper we find the asymptotics of $\log\PP\{\pm r\,\nbar(r,h)>t\}$ to first order for all $t$. (The factor $\sigma\|\Delta h\|_{L^2}$ only rescales $t$.) The case $t=\kappa r$ is a deviation of $\nbar(r,h)$ by the fixed number $\kappa$, that is, by about $r$ standard deviations. If $t=cr^3$, then the deviation is comparable to the expected number of zeros in the support of $h(\cdot/r)$.
+In this paper we find the asymptotics of $\log\PP\{\pm r\,\nbar(r,h)>t\}$ to first order for all $t$, with one exception that is described after Theorem~\ref{thm:all}. (The factor $\sigma\|\Delta h\|_{L^2}$ only rescales $t$.) The case $t=\kappa r$ is a deviation of $\nbar(r,h)$ by the fixed number $\kappa$, that is, by about $r$ standard deviations. If $t=cr^3$, then the deviation is comparable to the expected number of zeros in the support of $h(\cdot/r)$.
 
 Throughout, unless we say otherwise, $h\in C^2_0$ is real, $h\not\equiv0$, and
 \[
@@ -111,7 +111,7 @@ In particular $p$ is strictly convex, $p(0)=p'(0)=0$, $p\ge q$, and the one-side
 \begin{equation}\label{eq:pprime}
 p'_\pm(s)\le\tfrac12\log\Bigl(1+\frac{\pi s}2\Bigr)\quad\Bigl(-\frac2\pi<s<0\Bigr),\qquad p'_\pm(s)\ge\tfrac12\log\Bigl(1+\frac{\pi s}2\Bigr)\quad(s>0).
 \end{equation}
-So the slope of $p$ tends to $-\infty$ at the end point $-\frac2\pi$, although $p$ stays bounded: $\frac1\pi\le p(-\frac2\pi)\le\frac1\pi(\log2\pi-\gamma)<0.402$. The function $q$ is the free energy that one obtains if only the size of the Taylor coefficients of $F$ is changed, see Section~\ref{ssec:convex}. We do not know a closed formula for $p$.
+So the slope of $p$ tends to $-\infty$ at the end point $-\frac2\pi$, although $p$ stays bounded: $\frac1\pi\le p(-\frac2\pi)\le\frac1\pi(\log2\pi-\gamma)<0.402$. The function $q$ is the contribution of the length of the vector of the Taylor coefficients of $F$, see Section~\ref{ssec:convex}. We do not know a closed formula for $p$.
 
 \subsection{Large deviations}
 
@@ -213,13 +213,13 @@ If $M_\pm=0$, this holds for $t_0\le t\le(1-\eps)\frac{r^3}\pi\|h\|_{L^1}$, and 
 So only one case is not covered: $\pm h\le0$ and $t/r^3\to\frac1\pi\|h\|_{L^1}$. In this case the event approaches the event that $F$ has no zeros in the set $\{h(\cdot/r)\ne0\}$, and we do not treat it.
 
 \subsection{Known results}
-The order $r^2$ of $-\log\PP\{\pm r\,\nbar(r,h)>\kappa r\}$, the bound $J(\pm\kappa)\le4\kappa/A_\pm$ and the slope $4/A_\pm$ at infinity were proved in \cite[Theorem~1.1]{GD}. That paper asks whether the limit in Theorem~\ref{thm:ldp} exists \cite[Problem~7.1]{GD}. The proof of the slope in \cite{GD} uses the theorem of Seip and Wallst\'en on interpolation in the Fock space; the present proof does not. For $c\to0$ and $c\to\infty$ the asymptotics of $r^{-4}\log\PP\{\pm r\,\nbar(r,h)>cr^3\}$ are in \cite[Theorem~1.2(b), Corollary~6.3]{GD}. For the literature on the range $t\gtrsim r^3$, where part of the results follows from work of Krishnapur \cite{Kri} and of Ghosh and Nishry \cite{GN19}, we refer to \cite{GD}.
+The order $r^2$ of $-\log\PP\{\pm r\,\nbar(r,h)>\kappa r\}$, the bound $J(\pm\kappa)\le4\kappa/A_\pm$ and the slope $4/A_\pm$ at infinity were proved in \cite[Theorem~1.1]{GD}. That paper asks whether the limits in the Theorems~\ref{thm:ldp} and~\ref{thm:macro} exist \cite[Problems~7.1 and~7.3]{GD}. The proof of the slope in \cite{GD} uses the theorem of Seip and Wallst\'en on interpolation in the Fock space; the present proof does not. For $c\to0$ and $c\to\infty$ the asymptotics of $r^{-4}\log\PP\{\pm r\,\nbar(r,h)>cr^3\}$ are in \cite[Theorem~1.2(b), Corollary~6.3]{GD}. For the literature on the range $t\gtrsim r^3$, where part of the results follows from work of Krishnapur \cite{Kri} and of Ghosh and Nishry \cite{GN19}, we refer to \cite{GD}.
 
 Large deviations of additive functionals of stationary Gaussian processes go back to Donsker and Varadhan \cite{DV}. For quadratic functionals Bryc and Dembo \cite{BD} and Bercu, Gamboa and Rouault \cite{BGR} proved large deviation principles in which the limit of the exponential moments is not steep, so that the rate function has a linear part. These works do not treat the logarithm, which is unbounded below, or weights that vary in space.
 
-Theorem~\ref{thm:macro} is close to known results on random polynomials. Let $P_N$ be the Taylor polynomial of $F$ of degree $N$. The empirical measures of the zeros of $P_N(\sqrt N\,\cdot)$ satisfy a large deviation principle with speed $N^2$. This is due to Zeitouni and Zelditch \cite{ZZ} for a class of weights that does not contain this case, and to Butez \cite[Theorem~5.2]{ButT}, \cite{But} in this case. Ghosh and Nishry \cite{GN19} used the truncation of $F$ at the degree $\alpha r^2$ and the same functional to study the number of zeros in a disc, and Nishry and Wennman \cite{NW} brought the functional into the form of a Dirichlet integral with an obstacle; see also Dinh, Ghosh and Wu \cite{DGW}. An upper bound of the form $e^{-c'r^4}$ for the probabilities is stated without proof in \cite[Section~8.5]{GN19}. We prove Theorem~\ref{thm:macro} directly from the joint density of the zeros of a random polynomial.
+Theorem~\ref{thm:macro} is close to known results on random polynomials. Let $P_N$ be the Taylor polynomial of $F$ of degree $N$. The empirical measures of the zeros of $P_N(\sqrt N\,\cdot)$ satisfy a large deviation principle with speed $N^2$. This is due to Zeitouni and Zelditch \cite{ZZ} for a class of weights that does not contain this case, and to Butez \cite[Theorem~5.2]{ButT} in this case; see also \cite{But}. Ghosh and Nishry \cite{GN19} used the truncation of $F$ at the degree $\alpha r^2$ and the same functional to study the number of zeros in a disc, and Nishry and Wennman \cite{NW} brought the functional into the form of a Dirichlet integral with an obstacle; see also Dinh, Ghosh and Wu \cite{DGW}. An upper bound of the form $e^{-c'r^4}$ for the probabilities is stated without proof in \cite[Section~8.5]{GN19}. We prove Theorem~\ref{thm:macro} directly from the joint density of the zeros of a random polynomial.
 
-Our two correlation inequalities (Lemma~\ref{lem:corr}) are related to the following results for finite Gaussian vectors. The special case $w=0$ of the first one is due to Wei \cite{Wei}, for real Gaussian vectors. The second one is the complex form of an inequality of Lan, Ouimet and Sun \cite{LOS}. The first one in general rests on the FKG inequality \cite{FKG}. For positive exponents a correlation inequality of Barthe and Cordero-Erausquin \cite{BCE} for plurisubharmonic functions implies that $p(s)$ is the supremum over $L$ of the expressions in Theorem~\ref{thm:p} for $s>0$ as well; we do not need this. The decomposition of $F$ into independent parts by means of white noise is due to Tsirelson \cite{Ts08,Ts19}.
+Our two correlation inequalities (Lemma~\ref{lem:corr}) are related to the following results for finite Gaussian vectors. The special case $w=0$ of the first one is due to Wei \cite{Wei}. The second one is the complex form of an inequality of Lan, Ouimet and Sun \cite{LOS}. The first one in general rests on the FKG inequality \cite{FKG}. For positive exponents a correlation inequality of Barthe and Cordero-Erausquin \cite{BCE} for plurisubharmonic functions implies that $p(s)$ is the supremum over $L$ of the expressions in Theorem~\ref{thm:p} for $s>0$ as well; we do not need this. The decomposition of $F$ into independent parts by means of white noise is due to Tsirelson \cite{Ts08,Ts19}.
 
 As far as we know, Theorems~\ref{thm:p}--\ref{thm:all} are new, except for the facts that we have quoted.
 
@@ -307,7 +307,7 @@ Let $a\ge9$ and $\eta_a=5e^{-a/2}<\frac1{10}$, and let $z_1,\dots,z_n$ be distin
 The diagonal entries of the matrix are $1$, and the sum of the moduli of the other entries of a row is at most $\sum_{m\in\Z^2\setminus\{0\}}e^{-a|m|^2/2}\le5e^{-a/2}$. So the first statement is Gershgorin's theorem. The density of the vector is at most $(\pi\nu_-)^{-n}e^{-|v|^2/\nu_+}$. This gives the first inequality, also for each subset of the points. For the second one we expand the product and note that $\nu_+/\nu_-\le2$.
 \end{proof}
 
-We shall combine this lemma with the following remark. Let $\theta(z,v)$ be a Borel function on $\C\times\C$ with values in $[-\infty,\infty)$ that vanishes for $z$ outside a bounded set, and let $\int|\theta(z,\Fh(z))|\,dA(z)<\infty$ almost surely. The integral of $\theta(z,\Fh(z))$ is the mean over $y\in[0,\sqrt a)^2$ of $a\sum_{z\in y+\sqrt a\Z^2}\theta(z,\Fh(z))$. So by Jensen's inequality
+We shall combine this lemma with the following remark. Let $\theta(z,v)$ be a Borel function on $\C\times\C$ that is finite for $v\ne0$ and vanishes for $z$ outside a bounded set, and let $\int|\theta(z,\Fh(z))|\,dA(z)<\infty$ almost surely. The integral of $\theta(z,\Fh(z))$ is the mean over $y\in[0,\sqrt a)^2$ of $a\sum_{z\in y+\sqrt a\Z^2}\theta(z,\Fh(z))$. So by Jensen's inequality
 \begin{equation}\label{eq:jensen}
 \E\exp\Bigl(\int_\C\theta(z,\Fh(z))\,dA(z)\Bigr)\le\sup_y\ \E\exp\Bigl(a\sum_{z\in y+\sqrt a\Z^2}\theta(z,\Fh(z))\Bigr).
 \end{equation}
@@ -349,7 +349,7 @@ We multiply this by $\prod e^{-\eps_2^2u_i}u_i^{w_i/2-1}/\Gamma(w_i/2)$, where $
 \E\Bigl[e^{\Psi(V)}\prod_i(|V_i|^2+\eps_2^2)^{-w_i/2}\Bigr]\le\E\,e^{\Psi(V)}\cdot\E\prod_i(|V_i|^2+\eps_2^2)^{-w_i/2}.
 \]
 
-\emph{The field.} We divide $\C$ into squares of side $\delta$ with the centres $z_j$, take $V_j=\Fh(z_j)$ and $w_j=\int w\,dA$ over the square with the centre $z_j$, and do the same for $a$, $b$ and $w'$. Since $\Fh$ is continuous, $\sum_jw_j\psi_\eps(\Fh(z_j))\to\int w\,\psi_\eps(\Fh)\,dA$ almost surely as $\delta\to0$. In (a) all exponentials are bounded, and the constants $\frac\gamma2$ in $\psi_\eps$ contribute the same amount to both sides, since $w+(w'+a)=w'+(w+a)$. This gives (a) for $\cL^\eps$. If $\eps$ decreases to $0$, then $\exp(-\int w\,\psi_\eps(\Fh)\,dA)$ increases to $\exp(-\int w\,U\,dA)$, and (a) for $\cL$ follows by monotone convergence. In (b) the sums $\sum_jb_j\psi_{\eps_1}(\Fh(z_j))$ are bounded by $\|b\|_{L^1}(1+\max_B|\Fh|)$, where $B$ is a compact neighbourhood of $\supp b$, and the exponential of this is integrable. So we get
+\emph{The field.} We divide $\C$ into squares of side $\delta$ with the centres $z_j$, take $V_j=\Fh(z_j)$ and $w_j=\int w\,dA$ over the square with the centre $z_j$, and do the same for $a$, $b$ and $w'$. Since $\Fh$ is continuous, $\sum_jw_j\psi_\eps(\Fh(z_j))\to\int w\,\psi_\eps(\Fh)\,dA$ almost surely as $\delta\to0$. In (a) all exponentials are bounded, and the constants $\frac\gamma2$ in $\psi_\eps$ contribute the same factor to both sides, since $w+(w'+a)=w'+(w+a)$. This gives (a) for $\cL^\eps$. If $\eps$ decreases to $0$, then $\exp(-\int w\,\psi_\eps(\Fh)\,dA)$ increases to $\exp(-\int w\,U\,dA)$, and (a) for $\cL$ follows by monotone convergence. In (b) the sums $\sum_jb_j\psi_{\eps_1}(\Fh(z_j))$ are bounded by $\|b\|_{L^1}(1+\max_B|\Fh|)$, where $B$ is a compact neighbourhood of $\supp b$, and the exponential of this is integrable. So we get
 \[
 \E\exp\Bigl(\int b\,\psi_{\eps_1}(\Fh)\,dA-\int w\,\psi_{\eps_2}(\Fh)\,dA\Bigr)\le\E\exp\Bigl(\int b\,\psi_{\eps_1}(\Fh)\,dA\Bigr)\,\E\exp\Bigl(-\int w\,\psi_{\eps_2}(\Fh)\,dA\Bigr).
 \]
@@ -437,11 +437,15 @@ For $\ell\in\N$ let $Q=(0,\ell)^2$ and $\tilde a_\ell^\eps(s)=\ell^{-2}\log\E\ex
 \[
 \Lambda_\ell(\theta)=\int_\C\bigl(\tilde a_\ell^{\eps_1}(\theta w_1)+\tilde a_\ell^{\eps_2}(\theta w_2)\bigr)dA .
 \]
-Hypothesis (ii) is Lemma~\ref{lem:blocks}, since $|\Omega|\le C(w_1,w_2)\,r^2$ for $r\ge\ell$. For (i) let $\Phi(u_1,u_2)=\log\E\exp\int_Q(u_1\psi_{\eps_1}(\Fh_Q)+u_2\psi_{\eps_2}(\Fh_Q))\,dA$ for bounded Borel functions $u_1,u_2$ on $Q$. For fixed $\ell$ the function $\Phi$ is bounded and uniformly continuous on bounded sets with respect to the supremum norm. The law of $|\Fh_{Q_{(k)}}(\ell k+\cdot\,)|$ is that of $|\Fh_Q|$. So
+Hypothesis (ii) is Lemma~\ref{lem:blocks}, since $|\Omega|\le C(w_1,w_2)\,r^2$ for $r\ge\ell$. For (i) let
+\[
+\Phi(u_1,u_2)=\log\E\exp\int_Q\bigl(u_1\psi_{\eps_1}(\Fh_Q)+u_2\psi_{\eps_2}(\Fh_Q)\bigr)dA
+\]
+for bounded Borel functions $u_1,u_2$ on $Q$. For fixed $\ell$ the function $\Phi$ is bounded and uniformly continuous on bounded sets with respect to the supremum norm. The law of $|\Fh_{Q_{(k)}}(\ell k+\cdot\,)|$ is that of $|\Fh_Q|$. So
 \[
 \log\E\,e^{\theta S_r^{(\ell)}}=\sum_k\Phi\Bigl(\theta w_1\Bigl(\frac{\ell k+\cdot}r\Bigr),\theta w_2\Bigl(\frac{\ell k+\cdot}r\Bigr)\Bigr).
 \]
-Let $\tau>0$. Since $w_1$ and $w_2$ are Riemann integrable, their oscillation on the square $r^{-1}Q_{(k)}$ is at most $\tau$ for all but $o(r^2)$ of the indices $k$. At the point $x_k=\ell k/r$ at least one of them vanishes. So for the other indices the term with the index $k$ is $\ell^2\bigl(\tilde a_\ell^{\eps_1}(\theta w_1(x_k))+\tilde a_\ell^{\eps_2}(\theta w_2(x_k))\bigr)$ up to an error that is small with $\tau$. The sum of these numbers is $r^2$ times a Riemann sum for $\Lambda_\ell(\theta)$. This proves (i); clearly $\Lambda_\ell$ is differentiable.
+Let $\tau>0$. Since $w_1$ and $w_2$ are Riemann integrable, their oscillation on the square $r^{-1}Q_{(k)}$ is at most $\tau$ for all but $o(r^2)$ of the indices $k$. At the centre $x_k$ of this square at least one of them vanishes. So for the other indices the term with the index $k$ is $\ell^2\bigl(\tilde a_\ell^{\eps_1}(\theta w_1(x_k))+\tilde a_\ell^{\eps_2}(\theta w_2(x_k))\bigr)$ up to an error that is small with $\tau$. The sum of these numbers is $r^2$ times a Riemann sum for $\Lambda_\ell(\theta)$. This proves (i); clearly $\Lambda_\ell$ is differentiable.
 
 Lemma~\ref{lem:GE} for $w_1=\one_{[0,1]^2}$ and $w_2=0$ shows that the limit in (a) exists and that $p_\eps(s)=\lim_\ell\tilde a_\ell^\eps(s)$. By convexity the convergence is locally uniform in $s$. So in the general case $\Lambda_\ell(\theta)$ tends to $\Lambda(\theta)$, and (b) follows from Lemma~\ref{lem:GE}.
 \end{proof}
@@ -481,9 +485,9 @@ Let $\zeta=(\zeta_0,\dots,\zeta_n)=|\zeta|\,\omega$. Then $I(\zeta)=\log|\zeta|+
 \E\,e^{-2\beta I(\zeta)}\le\frac{\Gamma(N-\beta)}{\Gamma(N)}\,\Sigma_N^{\beta/N},\qquad\Sigma_N=\E\,e^{-2N\,I(\omega)} .
 \end{equation}
 
-\emph{The number $\Sigma_N$.} Let $F_N=\alpha q$, where $q=\sum_{k\le n}q_kz^k$ is monic with the zeros $z_1,\dots,z_n$, and let $\|q\|^2=\sum_kk!\,|q_k|^2$. Then $\zeta_k=\sqrt{k!}\,\alpha q_k$ and $|\zeta|=|\alpha|\,\|q\|$. The map $(\alpha,z_1,\dots,z_n)\mapsto\zeta$ is $n!$ to $1$, and its real Jacobian is $|\alpha|^{2n}\prod_{k\le n}k!\prod_{i<j}|z_i-z_j|^2$. We integrate over $\alpha$ and use $\int|\alpha|^{2n}e^{-|\alpha|^2\|q\|^2}dA(\alpha)=\pi\,n!\,\|q\|^{-2N}$. So for every non-negative function $\Xi$ of the zeros
+\emph{The number $\Sigma_N$.} Let $F_N=\alpha q$, where $q=\sum_{k\le n}q_kz^k$ is monic with the zeros $z_1,\dots,z_n$, and let $\|q\|^2=\sum_kk!\,|q_k|^2$. Then $\zeta_k=\sqrt{k!}\,\alpha q_k$ and $|\zeta|=|\alpha|\,\|q\|$. The map $(\alpha,z_1,\dots,z_n)\mapsto\zeta$ is $n!$ to $1$, and its real Jacobian is $|\alpha|^{2n}\prod_{k\le n}k!\prod_{i<j}|z_i-z_j|^2$. We integrate over $\alpha$ and use $\int|\alpha|^{2n}e^{-|\alpha|^2\|q\|^2}dA(\alpha)=\pi\,n!\,\|q\|^{-2N}$. So for every non-negative function $g$ of the zeros
 \[
-\E\,\Xi=\pi^{-n}\prod_{k=0}^nk!\int_{\C^n}\prod_{i<j}|z_i-z_j|^2\,\|q\|^{-2N}\,\Xi\ dA(z_1)\cdots dA(z_n).
+\E\,g=\pi^{-n}\prod_{k=0}^nk!\int_{\C^n}\prod_{i<j}|z_i-z_j|^2\,\|q\|^{-2N}\,g\ dA(z_1)\cdots dA(z_n).
 \]
 We have $I(\omega)=\frac1{\pi N}\int_{D_R}\log|q(z)e^{-|z|^2/2}|\,dA-\log\|q\|$. So $e^{-2NI(\omega)}$ contains the factor $\|q\|^{2N}$, and \emph{the norm cancels}. Moreover $\frac2\pi\int_{D_R}\frac12|z|^2dA=\frac12N^2$ and
 \[
@@ -866,7 +870,7 @@ Let $\cG$ be the event $\sum_{k<N}|\zeta_k|^2\le r^5$. Since $\E\exp(\frac12\sum
 \[
 \hat\nu=\frac1{r^2}\sum_{j\le N}\lambda_j,\qquad\hat v=\int\log|\cdot-y|\,d\hat\nu(y)-L_\beta .
 \]
-The potential of $\hat\nu$ at $x$ is the mean of $r^{-2}\sum_j\log|x'-w_j|$ over the circle $|x'-x|=\rho$. So $\hat v\le\kappa_r:=C'r^{-2}\log r$ in $D_{\sqrt\beta}$. Outside this disc $\hat v$ is subharmonic, and it tends to $0$ at infinity. By the maximum principle $\hat v\le\kappa_r$ in $\C$. Put $v=\hat v-\kappa_r\le0$. We have $\Delta v=2\pi(\hat\nu-\nu_\beta)\ge-2$ and $\nabla v\in L^2(\C)$. The mean of $\log|x-\cdot\,|$ over a circle is at least its value at the centre, and $\iint\log|x-y|\,d\lambda_j\,d\lambda_j=\log\rho$. So $\sum_{i\ne j}\log|w_i-w_j|\le r^4\iint\log|x-y|\,d\hat\nu\,d\hat\nu+N\log\frac1\rho$. By \eqref{eq:energy} for $\hat\nu$ and \eqref{eq:density}
+The potential of $\hat\nu$ at $x$ is the mean of $r^{-2}\sum_j\log|x'-w_j|$ over the circle $|x'-x|=\rho$. So $\hat v\le\omega_r:=C'r^{-2}\log r$ in $D_{\sqrt\beta}$. Outside this disc $\hat v$ is subharmonic, and it tends to $0$ at infinity. By the maximum principle $\hat v\le\omega_r$ in $\C$. Put $v=\hat v-\omega_r\le0$. We have $\Delta v=2\pi(\hat\nu-\nu_\beta)\ge-2$ and $\nabla v\in L^2(\C)$. The mean of $\log|x-\cdot\,|$ over a circle is at least its value at the centre, and $\iint\log|x-y|\,d\lambda_j\,d\lambda_j=\log\rho$. So $\sum_{i\ne j}\log|w_i-w_j|\le r^4\iint\log|x-y|\,d\hat\nu\,d\hat\nu+N\log\frac1\rho$. By \eqref{eq:energy} for $\hat\nu$ and \eqref{eq:density}
 \begin{equation}\label{eq:densityupper}
 \log\varrho(w)\le-r^4\,\cE_{\sqrt\beta}(v)+O(r^2\log r)
 \end{equation}
@@ -899,13 +903,15 @@ Let $\nu=\nu_\beta+\frac1{2\pi}\Delta v\,dA$. This measure has a density $m$ wit
 We have $\sum_{k<N}|\zeta_k|^2\le\frac1\pi\int|P_r(z)|^2e^{-|z|^2}dA(z)=\frac{r^2}\pi\int|P_r(rx)|^2e^{-r^2|x|^2}dA(x)$. The integrand is at most $e^{-\delta r^2/2}$ in $D_{\sqrt\beta}$, and for $|x|\ge\sqrt\beta$ it is at most $e^{-\delta r^2/2}\exp(-r^2(|x|^2-\beta-\beta\log\frac{|x|^2}\beta))$. So the sum tends to $0$.
 
 \emph{Jensen's inequality.} By \eqref{eq:density} we have $\log\varrho(X)\ge\sum_{i\ne j}\log|X_i-X_j|-r^4\kappa_\beta-2\beta\delta r^4-O(r^2\log r)$ on $\cG'$. Therefore
-\[
-\PP\{(w_j)\in\cG'\}\ge\int_{\cG'}\varrho(X)\prod_j\Bigl(\frac{m(X_j)}\beta\Bigr)^{-1}d\QQ\ge\QQ(\cG')\exp\Bigl(\frac1{\QQ(\cG')}\int_{\cG'}\Bigl(\log\varrho(X)-\sum_j\log\frac{m(X_j)}\beta\Bigr)d\QQ\Bigr).
-\]
+\begin{align*}
+\PP\{(w_j)\in\cG'\}&\ge\int_{\cG'}\varrho(X)\prod_j\Bigl(\frac{m(X_j)}\beta\Bigr)^{-1}d\QQ\\
+&\ge\QQ(\cG')\exp\Bigl(\frac1{\QQ(\cG')}\int_{\cG'}\Bigl(\log\varrho(X)-\sum_j\log\frac{m(X_j)}\beta\Bigr)d\QQ\Bigr).
+\end{align*}
 The last sum is at most $CN$. Since $\log|X_i-X_j|\le\log(2\sqrt\beta)$ and $N/\beta=r^2$, we have
-\[
-\int_{\cG'}\sum_{i\ne j}\log|X_i-X_j|\,d\QQ\ge\frac{N(N-1)}{\beta^2}\iint\log|x-y|\,d\nu\,d\nu-N^2\log(2\sqrt\beta)\,(1-\QQ(\cG'))=r^4\iint\log|x-y|\,d\nu\,d\nu-o(r^4).
-\]
+\begin{align*}
+\int_{\cG'}\sum_{i\ne j}\log|X_i-X_j|\,d\QQ&\ge\frac{N(N-1)}{\beta^2}\iint\log|x-y|\,d\nu\,d\nu-N^2\log(2\sqrt\beta)\,(1-\QQ(\cG'))\\
+&=r^4\iint\log|x-y|\,d\nu\,d\nu-o(r^4).
+\end{align*}
 By \eqref{eq:energy} the lower limit of $r^{-4}\log\PP\{(w_j)\in\cG'\}$ is at least $-\cE(v)-2\alpha\delta$. If $(w_j)\in\cG'$, then $r^{-2}n_r^P(h)-\frac1\pi\int h\,dA\ge\cl(v)-\delta'>c$ if $\delta'$ is small.
 \end{proof}
 

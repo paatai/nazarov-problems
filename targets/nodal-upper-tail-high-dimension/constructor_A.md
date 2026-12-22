@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # The upper tail of the number of nodal components at the speed of the volume, in every dimension (N095)
 
-Constructor A, target `nodal-upper-tail-high-dimension`. Tuesday 22 December 2026, started 02:54 PT, this version 04:15 PT.
+Constructor A, target `nodal-upper-tail-high-dimension`. Tuesday 22 December 2026, started 02:54 PT, this version 04:21 PT.
 
 **STATUS: PROVED (claimed; audit and blind reconstruction pending).**
 
@@ -471,7 +471,7 @@ With the lower tail (item (11) of the sheet, speed $R^m$) and the lower bound fo
 
 *New as far as I can tell.* Lemma 2.1 (a lower bound for the *number* of large singular values of evaluation maps at a lower degree, without any separation of the nodes); the passage from peaks to well-conditioned points (Proposition 3.4), in particular the use of the field itself to build Lagrange functions; the sorting by heights; Theorems 1–3, 5–7 and Corollary 4 for $m\ge3$, and Theorem 5 also for $m=2$.
 
-*Searches (22 December 2026, 04:00–04:06 PT; partly repeated from the N095 sheet).* arXiv (nodal and concentration, Bargmann–Fock, Kostlan, components of random polynomials, multivariate Vandermonde matrices and singular values, Hilbert functions), two general web searches. No result on the upper tail of component counts for non-eigenfunction ensembles was found. The literature on multivariate Vandermonde matrices (Kunis, Nagel, Möller, Peter, von der Ohe 2017–2021; arXiv:2601.13915) bounds the smallest singular value under separation or cluster conditions, and arXiv:2610.24670 (October 2026) finds the asymptotic size of all singular values for well separated clusters of small diameter. I found no statement like Lemma 2.1, which compares two degrees and has no condition on the nodes. (An automatic summary of one search attributed a volume-speed upper tail to McAuley and a theorem on Kostlan's ensemble to Rozenshein. Both are wrong: the sources were checked. Three of the arXiv queries — nodal and exponential concentration, Bargmann–Fock and concentration, large deviations of components — returned no answer from the server, also when they were repeated.)
+*Searches (22 December 2026, 04:00–04:06 PT; partly repeated from the N095 sheet).* arXiv (nodal and concentration, Bargmann–Fock, Kostlan, components of random polynomials, multivariate Vandermonde matrices and singular values, Hilbert functions), two general web searches. No result on the upper tail of component counts for non-eigenfunction ensembles was found. The December 2026 sweeps of the project (`catalog/recheck/sweep2_C2.md`, `sweep3_E.md`, `sweep3_G_he.md`; arXiv listings up to 21 December 2026) have no hit on this question either. The literature on multivariate Vandermonde matrices (Kunis, Nagel, Möller, Peter, von der Ohe 2017–2021; arXiv:2601.13915) bounds the smallest singular value under separation or cluster conditions, and arXiv:2610.24670 (October 2026) finds the asymptotic size of all singular values for well separated clusters of small diameter. I found no statement like Lemma 2.1, which compares two degrees and has no condition on the nodes. (An automatic summary of one search attributed a volume-speed upper tail to McAuley and a theorem on Kostlan's ensemble to Rozenshein. Both are wrong: the sources were checked. Three of the arXiv queries — nodal and exponential concentration, Bargmann–Fock and concentration, large deviations of components — returned no answer from the server, also when they were repeated.)
 
 ## 14. Steps an auditor should attack hardest
 
