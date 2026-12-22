@@ -35,6 +35,6 @@ if __name__ == '__main__':
         print("c=%g l=%d" % (c, l)); prev = None; s1 = s2 = 0
         for i in range(4, 61, 4):
             r = 2. ** -i; m2, a = data(c, l, r); m2b, _ = data(c, l, r / 2)
-            N = np.log(4 * m2 / m2b); L2 = np.cumsum(a ** 2); e = np.sqrt(max(m2 - a[l - 1] ** 2, 0) / m2); low = np.sqrt(L2[l - 2] / (m2 - L2[l - 2])); hig = np.sqrt((m2 - L2[l - 1]) / L2[l - 1])
+            N = np.log(4 * 4. ** l * m2 / m2b); L2 = np.cumsum(a ** 2); e = np.sqrt(max(m2 - a[l - 1] ** 2, 0) / m2); low = np.sqrt(L2[l - 2] / (m2 - L2[l - 2])); hig = np.sqrt((m2 - L2[l - 1]) / L2[l - 1])
             dev = N - (2 * l + 2) * np.log(2); flat = abs(c) * np.pi / 2 / (i * np.log(2))
             print("  i=%2d flatness %.4f  N-(2l+2)log2 = %+.4f  e_l=%.4f  rho_{l-1}=%.4f  1/rho_l=%.4f | e_l/flatness %.3f  dev/flatness %+.3f" % (i, flat, dev, e, low, hig, e / flat, dev / flat))

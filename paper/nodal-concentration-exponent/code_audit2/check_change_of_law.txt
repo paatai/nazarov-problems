@@ -18,3 +18,8 @@ n=100: mean of N/n^2 = 0.06112 +- 0.00012, standard deviation of N = 35.7
   l=2 s=+0.45: relative entropy eta (2n+1) with eta=0.0099, change of the mean of N/n^2 = -0.00166 +- 0.00025, divided by eta: -0.167 +- 0.025
   l=2 s=+0.90: relative entropy eta (2n+1) with eta=0.0403, change of the mean of N/n^2 = -0.00605 +- 0.00026, divided by eta: -0.150 +- 0.007
   l=2 s=-0.45: relative entropy eta (2n+1) with eta=0.0120, change of the mean of N/n^2 = -0.00149 +- 0.00024, divided by eta: -0.124 +- 0.020
+  l=2 s=-0.90: relative entropy eta (2n+1) with eta=0.0689, change of the mean of N/n^2 = -0.00987 +- 0.00026, divided by eta: -0.143 +- 0.004
+  l=4 s=+0.45: relative entropy eta (2n+1) with eta=0.0057, change of the mean of N/n^2 = -0.00074 +- 0.00024, divided by eta: -0.128 +- 0.042
+  l=4 s=+0.90: relative entropy eta (2n+1) with eta=0.0234, change of the mean of N/n^2 = -0.00326 +- 0.00026, divided by eta: -0.139 +- 0.011
+  l=4 s=-0.45: relative entropy eta (2n+1) with eta=0.0065, change of the mean of N/n^2 = -0.00063 +- 0.00024, divided by eta: -0.097 +- 0.037
+  l=4 s=-0.90: relative entropy eta (2n+1) with eta=0.0344, change of the mean of N/n^2 = -0.00326 +- 0.00026, divided by eta: -0.095 +- 0.008

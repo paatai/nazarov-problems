@@ -81,7 +81,7 @@ R sgn = 1;                                                  // +1 ascending, -1 
 C field(C z) { C v = cj(logder(z)) - z; return sgn * v; }
 const int KM = 11;
 // one step of the extrapolated midpoint rule (Gragg-Bulirsch-Stoer); returns the error estimate
-R TOL = 2e-30Q;
+R TOL = 1e-28Q;
 R gbs(C z, C f0, R H, C &out, int &kc) {
     static C A[KM][KM]; R err = 1e30Q;
     for (int k = 0; k < KM; k++) {
@@ -149,7 +149,7 @@ int main(int argc, char **argv) {
         }
         printf("iteration %2d: Y-ytilde = %.3e %.3e %.3e\n", it, (double)(Y[0] - yt[0]), (double)(Y[1] - yt[1]), (double)(Y[2] - yt[2]));
         R mx = 0; static R pl[3], pd[3]; for (int v = 0; v < 3; v++) { R d = Y[v] - yt[v], sl = 4.2Q; if (it > 0) { R q = (d - pd[v]) / (lam[fk[v]] - pl[v]); if (fabsq(q) > 1 && fabsq(q) < 20) sl = q; } mx = fmaxq(mx, fabsq(d)); pl[v] = lam[fk[v]]; pd[v] = d; if (fabsq(d) > 1e-31Q) lam[fk[v]] -= d / sl; }
-        fflush(stdout); if (mx < 1e-27Q) break;
+        fflush(stdout); if (mx < 1e-25Q) break;
     }
     for (int v = 0; v < 3; v++) { printf("lambda_%d", v); pq(" = ", lam[fk[v]]); printf("\n"); }
     // descend from every saddle along both descending separatrices

@@ -130,3 +130,118 @@ Differentiating at $\varepsilon=0$ we get $D_\varepsilon\mathbf m(\tau,0)=S(\tau
 
 *Step 4 (degree).* Choose $\tau_\pm\in I'$, $|\tau_\pm-\tau_1|<\epsilon_2$, with $\det S(\tau_-)\det S(\tau_+)<0$, and $r_0<\epsilon_2$ so small that $\varepsilon=0$ is the only zero of $\mathbf m(\tau_\pm,\cdot)$ in $|\varepsilon|\le r_0$. Let $0<r<r_0$. If $\mathbf m(\tau,\varepsilon)\ne0$ for all $\tau$ between $\tau_-$ and $\tau_+$ and all $|\varepsilon|=r$, then the Brouwer degree of
 $\mathbf m(\tau,\cdot)$ on $\{|\varepsilon|<r\}$ with respect to $0$ does not depend on $\tau$; but it is $\mathrm{sign}\det S(\tau_\pm)$ at $\tau_\pm$, a contradiction. So there is a zero with $|\varepsilon|=r$, and $g_r=\mathbf g(\tau,\varepsilon)$ is as required; $g_r\to0$ since $\mathbf g(\tau,0)=0$ and $\mathbf g$ is continuous. $\square$
+
+## 4. Bodies of revolution: the equation in the mode $j$
+
+Let $\Gamma\in\mathcal G_{\rm rev}$. Then $\Gamma=\rho\,G(z/\rho)$ for $\rho>0$, with an even $G\in C^\infty(\mathbb R)$. Put $N=G-vG'$. At the point $\rho=1$, $z=v$, in the orthonormal frame $(e_\rho,e_\chi,e_z)$, $D^2\Gamma$ has the entry $N(v)$ in the direction $e_\chi$ and the block $G''(v)(-v,1)\otimes(-v,1)$ in the $(\rho,z)$ plane;
+so $N>0$, $G''>0$. A continuous $g\in\mathcal M_j$ is written (homogeneous extension) as
+$$g=\rho\,a(z/\rho)\cos j\chi ,\qquad a \text{ even},\ |a(v)|\le C(1+|v|).$$
+If $g$ is smooth, then $a$ is smooth on $\mathbb R$. Put, for an even function $G\in C^{1,1}_{\rm loc}$ with $G,N>0$,
+$$k_G(r;v)=\frac{N(v)+r\,G''(v)}{\big[G(v)^2+r\,(N(v)^2+G'(v)^2)\big]^{3/2}},\qquad \mathcal T_{G,j}a(P)=\int_0^Pk_G(P^2-v^2;v)\,a(v)\,T_j\!\Big(\frac vP\Big)\frac{dv}{\sqrt{P^2-v^2}},\quad P>0.\tag{4.1}$$
+For $P>0$, $\beta\in\mathbb R$ let $u_{P,\beta}$ be a unit normal of the plane $z=P(x\cos\beta+y\sin\beta)$.
+
+**Lemma 4.1.** $\mathsf T_{\omega_\Gamma}g(u_{P,\beta})=4(1+P^2)\cos(j\beta)\,\mathcal T_{G,j}a(P)$.
+
+*Proof.* Replacing $\chi$ by $\chi+\beta$ and dropping the part of $\cos j(\chi+\beta)$ that is odd in $\chi$, we may take $\beta=0$. Parametrize the directions in the plane by $w(\chi)=(\cos\chi,\sin\chi,P\cos\chi)$, let $l^2=1+P^2$, and let $\Phi$ be the restriction of $\Gamma$ to the plane, with the orthonormal coordinates
+$X=l x$, $y$. Since $|\det(w,w')|=l$, $dt=l|w|^{-2}d\chi$ and $D^2\Phi(w)[w',w']=l^2|w|^{-3}D^2\Gamma(\theta)[\theta',\theta']$. As $\Gamma(\theta)^2+(d\Gamma(\theta)\theta')^2=|\nabla\Phi|^2$ and $g(\theta)=g(w)/|w|$,
+$$\omega_\Gamma g\,dt=l^{-1}D^2\Phi(w)[w',w']\,|\nabla\Phi(w)|^{-3}g(w)\,d\chi .$$
+Put $v=P\cos\chi$, $r=P^2-v^2=P^2\sin^2\chi$. From $\Gamma(w(\chi))=G(P\cos\chi)$ and $w''=-w$: $D^2\Phi(w)[w',w']=G+\frac{d^2}{d\chi^2}G(P\cos\chi)=N+rG''$. Next, $\partial_y\Phi=N\sin\chi$ and $l\,\partial_X\Phi=G\cos\chi+P\sin^2\chi\,G'=N\cos\chi+PG'$, so
+$l^2|\nabla\Phi|^2=(N\cos\chi+PG')^2+(1+P^2)N^2\sin^2\chi=N^2+2vNG'+P^2G'^2+rN^2=G^2+r(N^2+G'^2)$. Hence $\omega_\Gamma g\,dt=l^2k_G(r;v)a(v)\cos j\chi\,d\chi$. The four quarter circles give the same integral ($j$ is even), and $d\chi=dv/\sqrt{P^2-v^2}$ up to sign. $\square$
+
+**The variable $t=v^2$.** For $j$ fixed put $b(t)=a(\sqrt t)/(2\sqrt t)$, $\sigma=P^2$, $r=\sigma-t$. Then
+$$\mathcal T_{G,j}a(\sqrt\sigma)=\int_0^\sigma b(t)\,k_G(\sigma-t;\sqrt t)\,T_j(\sqrt{t/\sigma})\,(\sigma-t)^{-1/2}dt,\qquad T_4(\sqrt{t/\sigma})=1-\frac{8rt}{\sigma^2}=\frac{t^2-6tr+r^2}{\sigma^2}.\tag{4.2}$$
+From now on $\mathcal T_G=\mathcal T_{G,4}$.
+
+**Lemma 4.2 (mode 0).** Let $\Gamma_s\in\mathcal G_{\rm rev}$ depend continuously on $s\in[0,1]$ and let $g\in\mathcal M_0\cap C^\infty$, $\int_0^1\mathsf T_{\omega_{\Gamma_s}}g\,ds=0$. Then $g=0$. So $\mathsf T_{\omega_\Gamma}|\mathcal M_0$ is injective for $\Gamma\in\mathcal G_{\rm rev}$, and if $\Gamma,\Gamma'\in\mathcal G_{\rm rev}$ have $\mathrm{per}_\Gamma=\mathrm{per}_{\Gamma'}$, then $\Gamma=\Gamma'$.
+
+*Proof.* Let $\bar k=\int_0^1k_{G_s}ds>0$. Then $\int_0^\sigma b(t)\bar k(\sigma-t;\sqrt t)(\sigma-t)^{-1/2}dt=0$ for all $\sigma>0$, $|b|\le Ct^{-1/2}$ for small $t$. Apply $\frac d{d\sigma}\int_0^\sigma(\sigma-s)^{-1/2}(\cdot)(s)ds$: $\pi\bar k(0;\sqrt\sigma)b(\sigma)+\int_0^\sigma b(t)m(\sigma-t,t)dt=0$ with $m$ bounded on compact sets. By Gronwall's inequality $b=0$.
+The last statement is Lemma 1.1(i) with $\Gamma_s=\Gamma+s(\Gamma'-\Gamma)$. $\square$
+
+## 5. The mode-4 equation from the equator
+
+For $V>0$, $v_2\in(0,V]$, $C_*\ge1$ let $\mathfrak G(V,v_2,C_*)$ be the set of even $G\in C^{1,1}([-V,V])$ with $G\ge C_*^{-1}$, $N\ge C_*^{-1}$ on $[0,V]$, $\|G\|_{C^{1,1}}\le C_*$, and $G(v)=\mathfrak g(v^2)$ for $|v|\le v_2$ with $\|\mathfrak g\|_{C^4[0,v_2^2]}\le C_*$. We say $G_n\to G$ in $\mathfrak G(V,v_2,C_*)$ if
+$G_n\to G$ in $C^1[0,V]$, $G_n''\to G''$ in $L^1(0,V)$, $\mathfrak g_n\to\mathfrak g$ in $C^4[0,v_2^2]$. A function $a\in C([0,V))$ *has data* $\alpha=(\alpha_0,\alpha_1)\in\mathbb R^2$ if $a(v)=\alpha_0+\alpha_1v^2+O(v^4)$ as $v\to0$; a smooth even function has data $(a(0),\frac12a''(0))$.
+
+**Lemma 5.1.** Let $G\in\mathfrak G(V,v_2,C_*)$. (i) For every $\alpha\in\mathbb R^2$ there is exactly one $a\in C([0,V))$ with data $\alpha$ and $\mathcal T_Ga=0$ on $(0,V)$. It is linear in $\alpha$, and $|a|\le C|\alpha|$ with $C=C(V,v_2,C_*)$. (ii) If $G_n\to G$ in $\mathfrak G(V,v_2,C_*)$, $\alpha_n\to\alpha$, then the solutions $a_n$ converge to $a$ uniformly on $[0,V)$.
+
+*Proof.* Put $M(r,t)=(t^2-6tr+r^2)k_G(r;\sqrt t)$. By (4.2) the equation is $\int_0^\sigma b(t)M(\sigma-t,t)(\sigma-t)^{-1/2}dt=0$, $0<\sigma<V^2$. Apply the injective operator $\frac1\pi\frac d{d\sigma}\int_0^\sigma(\sigma-s)^{-1/2}(\cdot)(s)\,ds$. By Fubini's theorem the equation is equivalent to $J_M[b]=0$, where
+$$J_M[b](\sigma)=M(0,\sigma)b(\sigma)+\int_0^\sigma b(t)\,\widetilde M(\sigma-t,t)\,dt,\qquad\widetilde M(\varrho,t)=\frac1\pi\int_0^1\partial_rM(\varrho x,t)\frac{x\,dx}{\sqrt{x(1-x)}}.\tag{5.1}$$
+Here $M(0,\sigma)=\sigma^2N(\sqrt\sigma)G(\sqrt\sigma)^{-3}$, and $\widetilde M$ is bounded on $\{\varrho,t\ge0,\varrho+t\le V^2\}$ by $C(V,C_*)$, and linear in $G''(\sqrt t)$.
+
+*Near $\sigma=0$.* For $t\le v_2^2$, $k_G(r;\sqrt t)=K(r,t)$ with $K\in C^2$, $K(0,0)=k_0:=N(0)G(0)^{-3}>0$ (note $G'^2=4t\mathfrak g'^2$, $G''=2\mathfrak g'+4t\mathfrak g''$, $vG'=2t\mathfrak g'$). Write $K=k_0+k_1t+k_2r+K_2$ with $|K_2|\le C(t+r)^2$, $|\partial_rK_2|\le C(t+r)$. For $K\equiv k_0$,
+$$J_M[b]=k_0E[b],\qquad E[b](\sigma)=\sigma^2b-3\int_0^\sigma tb\,dt+\tfrac34\int_0^\sigma(\sigma-t)b\,dt .$$
+We have $E[t^{-1/2}]=\sigma^{3/2}(1-2+1)=0$ and $E[t^{1/2}]=\sigma^{5/2}(1-\frac65+\frac15)=0$. For $M=(t^2-6tr+r^2)r$, $\widetilde M=\frac12t^2-\frac92t\varrho+\frac{15}{16}\varrho^2$ and $J_M[t^{-1/2}]=\sigma^{5/2}(\frac15-\frac65+1)=0$; for $M=(t^2-6tr+r^2)t$, $J_M[t^{-1/2}]=E[t^{1/2}]=0$. The remaining parts of $J_M[(\alpha_0+\alpha_1t)/(2\sqrt t)]$ come from
+$\alpha_1t^{1/2}(k_1t+k_2r)$ and $(\alpha_0+\alpha_1t)t^{-1/2}K_2$, and are bounded by $C|\alpha|\sigma^{7/2}$. Hence
+$$\big|J_M[(\alpha_0+\alpha_1t)/(2\sqrt t)](\sigma)\big|\le C|\alpha|\sigma^{7/2}.\tag{5.2}$$
+Let $b=(\alpha_0+\alpha_1t)/(2\sqrt t)+\tilde b$, $\|\tilde b\|:=\sup_{0<t\le\sigma_1}t^{-3/2}|\tilde b(t)|<\infty$. If $|h|\le H\sigma^{7/2}$, the equation $E[\tilde b]=h$ has exactly one solution with $\|\tilde b\|<\infty$: with $\mathcal B(t)=\int_0^t(t-s)\tilde b(s)ds$ it reads $t^2\mathcal B''-3t\mathcal B'+\frac{15}4\mathcal B=h$, whose homogeneous solutions are $t^{3/2},t^{5/2}$, so
+$\mathcal B(t)=t^{5/2}\int_0^ts^{-7/2}h\,ds-t^{3/2}\int_0^ts^{-5/2}h\,ds$ and $|\tilde b|=|\mathcal B''|\le CHt^{3/2}$. Moreover, since $|K-k_0|\le C(t+r)$ and $|\partial_rK|\le C$, $|J_M[\tilde b]-k_0E[\tilde b]|\le C\big(\sigma^3|\tilde b(\sigma)|+\sigma^2\int_0^\sigma|\tilde b|dt\big)\le C\sigma^{9/2}\|\tilde b\|$. Therefore $J_M[b]=0$ on $(0,\sigma_1)$ is a fixed point equation for $\tilde b$ which is a contraction in $\|\cdot\|$
+if $\sigma_1=\sigma_1(v_2,C_*)$ is small, and $\|\tilde b\|\le C|\alpha|$.
+
+*For $\sigma\ge\sigma_1$* the equation $J_M[b]=0$ is a Volterra equation of the second kind with bounded kernel and $M(0,\sigma)\ge c>0$. This gives existence, uniqueness and the bound. (ii) follows from the same estimates: near 0 the coefficients converge, so the fixed points converge in $\|\cdot\|$; for $\sigma\ge\sigma_1$, $M_n(0,\cdot)\to M(0,\cdot)$ uniformly and
+$\sup_\sigma\int_0^\sigma|\widetilde M_n-\widetilde M|(\sigma-t,t)dt\le C(\|G_n-G\|_{C^1}+\int_0^V|G_n''-G''|2v\,dv)\to0$. $\square$
+
+## 6. The kernel $\kappa$, decay, and the infinite cylinder
+
+### 6.1. The resolvent
+Let $\kappa(r)=r^{-1/2}(1+r)^{-3/2}$ and let $\hat h(\lambda)=\int_0^\infty e^{-\lambda t}h(t)dt$. We have $\hat\kappa(0)=2$, $\hat\kappa(\lambda)\sim\sqrt{\pi/\lambda}$ as $\lambda\to\infty$.
+
+**Lemma 6.1.** There is a completely monotone function $\kappa^\sharp$ on $(0,\infty)$ with $\kappa*\kappa^\sharp=1$ and $\lim_{t\to\infty}\kappa^\sharp(t)=\frac12$. With $\kappa_1=\kappa^\sharp-\frac12\ge0$,
+$$\kappa_1(t)\le Ct^{-1/2}\ (0<t\le4),\qquad\kappa_1(t)\le C\,L(t)/t\ (t\ge1),\qquad|\kappa_1'(t)|\le\tfrac2t\kappa_1(\tfrac t2).\tag{6.1}$$
+
+*Proof.* $\kappa$ is a product of completely monotone functions, so it is completely monotone and $\hat\kappa$ is a Stieltjes function. Then $1/\hat\kappa$ is a complete Bernstein function and $1/(\lambda\hat\kappa(\lambda))$ is a Stieltjes function [SSV12, Thms 6.2 and 7.3]; it tends to $0$ as $\lambda\to\infty$, so it is the Laplace transform of a completely monotone function
+$\kappa^\sharp$, and $\kappa*\kappa^\sharp=1$ (see also [GLS90, Ch. 5]). $\lim_{t\to\infty}\kappa^\sharp=\lim_{\lambda\to0}1/\hat\kappa(\lambda)=\frac12$. For a nonincreasing $h\ge0$, $h(t)\le\frac et\hat h(\frac1t)$. So $\kappa^\sharp(t)\le e/\hat\kappa(1/t)\le Ct^{-1/2}$ for $t\le4$. Next, $\hat\kappa_1(\lambda)=\frac{2-\hat\kappa(\lambda)}{2\lambda\hat\kappa(\lambda)}$ and
+$0\le2-\hat\kappa(\lambda)\le\int_0^\infty\min(1,\lambda r)\kappa(r)dr\le C\lambda L(1/\lambda)$ for $\lambda\le1$, so $\kappa_1(t)\le\frac et\hat\kappa_1(\frac1t)\le CL(t)/t$ for $t\ge1$. $\kappa_1$ is convex and nonincreasing, so $\frac t2|\kappa_1'(t)|\le\kappa_1(t/2)-\kappa_1(t)$. $\square$
+
+For $\tau_0\ge0$ and a function $h$ on $(\tau_0,\sigma_*)$ put $\mathcal A_{\tau_0}h(\sigma)=\frac d{d\sigma}\int_{\tau_0}^\sigma\kappa^\sharp(\sigma-s)h(s)ds$. If $h(\sigma)=\int_{\tau_0}^\sigma\kappa(\sigma-t)\beta(t)dt$, then $\mathcal A_{\tau_0}h=\beta$. If $h$ is absolutely continuous on $[\tau_0,\sigma_*)$, then
+$$\mathcal A_{\tau_0}h(\sigma)=\tfrac12h(\sigma)+\kappa_1(\sigma-\tau_0)h(\tau_0)+\int_{\tau_0}^\sigma\kappa_1(\sigma-s)h'(s)ds .$$
+Let $\varrho=\sigma-\tau_0\ge4$ and $\sigma'=\frac12(\sigma+\tau_0)$. Since $\kappa_1(\varrho)h(\tau_0)=\kappa_1(\varrho)h(\sigma')-\int_{\tau_0}^{\sigma'}\kappa_1(\varrho)h'ds$ and, by (6.1), $|\kappa_1(\sigma-s)-\kappa_1(\varrho)|\le C(s-\tau_0)\varrho^{-2}L(\varrho)$ for $\tau_0\le s\le\sigma'$,
+$$|\mathcal A_{\tau_0}h(\sigma)|\le\tfrac12|h(\sigma)|+\kappa_1(\varrho)|h(\sigma')|+C\frac{L(\varrho)}{\varrho^2}\int_{\tau_0}^{\sigma'}(s-\tau_0)|h'(s)|ds+\int_{\sigma'}^\sigma\kappa_1(\sigma-s)|h'(s)|ds.\tag{6.2}$$
+
+**Lemma 6.2.** Let $\varphi\in C^1[0,\infty)$, $|\varphi(r)|\le\epsilon(1+r)^{-3/2}$, $|\varphi'(r)|\le\epsilon(1+r)^{-5/2}$. Then $\kappa^\sharp*(r^{-1/2}\varphi)=\varphi(0)+\int_0^{(\cdot)}e(s)ds$ with $|e(\varrho)|\le C\epsilon(1+\varrho)^{-2}L(\varrho)$.
+
+*Proof.* $r^{-1/2}\varphi=\varphi(0)\kappa+\tilde h$, $\tilde h=r^{-1/2}(\varphi-\varphi(0)(1+r)^{-3/2})$; $\tilde h(0)=0$, $|\tilde h|\le C\epsilon\min(r^{1/2},r^{-2})$, $|\tilde h'|\le C\epsilon r^{-1/2}(1+r)^{-5/2}$. So $\kappa^\sharp*(r^{-1/2}\varphi)=\varphi(0)+\kappa^\sharp*\tilde h$ and $e=\mathcal A_0\tilde h$. For $\varrho\le4$, $|e|\le\frac12|\tilde h|+\int_0^\varrho\kappa_1(\varrho-r)|\tilde h'(r)|dr\le C\epsilon$ by (6.1). For $\varrho\ge4$ use (6.2) with $\tau_0=0$:
+the four terms are $\le C\epsilon\varrho^{-2}$, $C\epsilon L\varrho^{-3}$, $C\epsilon L\varrho^{-2}$, $C\epsilon\varrho^{-3}\int_0^\varrho\kappa_1\le C\epsilon\varrho^{-3}L(\varrho)^2$. $\square$
+
+### 6.2. A priori decay
+Let $0<\sigma_*\le\infty$, $Z\ge1$, $\epsilon\ge0$, $C_0\ge1$, and let $G$ be such that $k(r;v)=k_G(r;v)$ satisfies
+
+(H1) $|k(r;\sqrt t)|\le C_0(1+r)^{-3/2}$, $|\partial_rk(r;\sqrt t)|\le C_0(1+r)^{-5/2}$ for $0\le t<\sigma_*$, $0\le r<\sigma_*$;
+
+(H2) for $Z^2\le t<\sigma_*$, $\varphi_t(r)=k(r;\sqrt t)-(1+r)^{-3/2}$ is continuous in $t$ and satisfies $|\varphi_t|\le\epsilon(1+r)^{-3/2}$, $|\varphi_t'|\le\epsilon(1+r)^{-5/2}$ for all $r\ge0$.
+
+**Lemma 6.3.** There are $t_0\ge2Z^2$, $\epsilon_0>0$, $C$, depending only on $Z$ and $C_0$, such that if $\epsilon\le\epsilon_0$ and $a\in C([0,\sqrt{\sigma_*}))$ satisfies $\mathcal T_Ga=0$ on $(0,\sqrt{\sigma_*})$, then
+$$|a(v)|\le C(1+v)^{-2}\sup_{[0,\sqrt{t_0}]}|a|\qquad(0\le v<\sqrt{\sigma_*}).$$
+For $G\equiv1$, $\sigma_*=\infty$ one has in addition $|a(v)|\le C(1+v)^{-3}L(v)^2\sup_{[0,\sqrt{t_0}]}|a|$.
+
+*Proof.* Let $t_0=2\tau_0$, $\tau_0\ge\max(Z^2,4)$ to be chosen; assume $\sigma_*>t_0$ and $\sup_{[0,\sqrt{t_0}]}|a|=1$. So $|b(t)|\le\frac12t^{-1/2}$ for $t\le t_0$. For $t_0<\sigma_1<\sigma_*$ let $M=\sup_{t_0\le t\le\sigma_1}t^{3/2}|b(t)|<\infty$ and $M'=M+t_0$; then $|b(t)|\le M't^{-3/2}$ on $[\tau_0,\sigma_1]$. $C$ below depends only on $Z,C_0$.
+By (4.2), for $\tau_0<\sigma<\sigma_1$,
+$$\int_{\tau_0}^\sigma b(t)k(r;\sqrt t)r^{-1/2}dt=h_1+h_2+h_3,\qquad r=\sigma-t,\tag{6.3}$$
+$$h_1=-\int_0^{\tau_0}b\,k\,r^{-1/2}dt,\qquad h_2=\frac8{\sigma^2}\int_0^{\tau_0}tb\,k\,r^{1/2}dt,\qquad h_3=\frac8{\sigma^2}\int_{\tau_0}^\sigma tb\,k\,r^{1/2}dt .$$
+By (H2) and Lemma 6.2 (for each $t$), application of $\mathcal A_{\tau_0}$ to (6.3) gives
+$$b(\sigma)(1+\varphi_\sigma(0))+\int_{\tau_0}^\sigma b(t)e_t(\sigma-t)dt=\mathcal A_{\tau_0}(h_1+h_2+h_3)(\sigma),\qquad|e_t(\varrho)|\le C\epsilon(1+\varrho)^{-2}L(\varrho).\tag{6.4}$$
+*Bounds for $h_1,h_2$.* By (H1), $|(kr^{-1/2})'|\le Cr^{-3/2}(1+r)^{-3/2}$ and $|(kr^{1/2})'|\le Cr^{-1/2}(1+r)^{-3/2}$. If $\sigma\ge\frac32\tau_0$, then $r\ge\sigma/3$ for $t\le\tau_0$, hence, for $i=1,2$,
+$$|h_i(\sigma)|\le C\tau_0^{1/2}\sigma^{-2},\qquad|h_i'(\sigma)|\le C\tau_0^{1/2}\sigma^{-3}\qquad(\sigma\ge\tfrac32\tau_0).$$
+Also $\int_{\tau_0}^{2\tau_0}|h_1'|d\sigma\le\int_0^{\tau_0}|b(t)|\int_{\tau_0-t}^\infty|(kr^{-1/2})'|dr\,dt\le C\int_0^{\tau_0}t^{-1/2}(\tau_0-t)^{-1/2}(1+\tau_0-t)^{-3/2}dt\le C\tau_0^{-1/2}$, and similarly $\int_{\tau_0}^{2\tau_0}|h_2'|d\sigma\le C\tau_0^{-1/2}$. Let $\sigma\ge t_0=2\tau_0$; then $\varrho=\sigma-\tau_0\ge\sigma/2$, $\sigma'\ge\frac32\tau_0$, and (6.2) gives
+$$|\mathcal A_{\tau_0}h_i(\sigma)|\le C\tau_0^{1/2}\sigma^{-2}L(\sigma)^2\qquad(i=1,2),\tag{6.5}$$
+because $\int_{\tau_0}^{\sigma'}(s-\tau_0)|h_i'|ds\le\tau_0\cdot C\tau_0^{-1/2}+C\tau_0^{1/2}\int_{2\tau_0}^\infty s^{-2}ds\le C\tau_0^{1/2}$ and $\int_0^\varrho\kappa_1\le CL(\varrho)^2$.
+
+*Bounds for $h_3$.* $h_3(\tau_0)=0$, $|h_3|\le CM'\sigma^{-2}\int_{\tau_0}^\sigma t^{-1/2}(1+\sigma-t)^{-1}dt\le CM'\sigma^{-5/2}L(\sigma)$, and, since $kr^{1/2}\to0$ as $r\to0$, $|h_3'|\le\frac2\sigma|h_3|+CM'\sigma^{-2}\int_{\tau_0}^\sigma t^{-1/2}r^{-1/2}(1+r)^{-3/2}dt\le CM'\sigma^{-5/2}$. By (6.2), for $\sigma\ge t_0$,
+$$|\mathcal A_{\tau_0}h_3(\sigma)|\le CM'\big(\sigma^{-5/2}L(\sigma)^2+\sigma^{-2}L(\sigma)\tau_0^{-1/2}\big).\tag{6.6}$$
+*The left side.* $|\varphi_\sigma(0)|\le\epsilon$ and $\int_{\tau_0}^\sigma|b||e_t|dt\le C\epsilon M'\int_{\tau_0}^\sigma t^{-3/2}(1+\sigma-t)^{-2}L\,dt\le C\epsilon M'\sigma^{-3/2}$.
+
+Multiply (6.4) by $\sigma^{3/2}$, $t_0\le\sigma\le\sigma_1$: $M\le CL(t_0)^2+C(M+t_0)\big(t_0^{-1}L(t_0)^2+\epsilon\big)$. Choose $t_0$ large and then $\epsilon_0$ small (depending on $Z,C_0$): $M\le C$. Since $\sigma_1<\sigma_*$ is arbitrary, $|a(v)|=2v|b(v^2)|\le Cv^{-2}$ for $v\ge\sqrt{t_0}$. If $G\equiv1$, then $\varphi_t=0$ and (6.4)–(6.6) with the known bound $M'\le C$ give
+$|b(\sigma)|\le C\sigma^{-2}L(\sigma)^2$. $\square$
+
+### 6.3. The infinite cylinder
+For $G\equiv1$ (the gauge function of the cylinder $\rho\le1$) $k_1(r;v)=(1+r)^{-3/2}$, so (H1), (H2) hold with $\epsilon=0$, $\sigma_*=\infty$. Let $\mathcal S$ be the set of $a\in C([0,\infty))$ which have data and satisfy $\mathcal T_1a=0$ on $(0,\infty)$. By Lemma 5.1 (for all $V$), $\mathcal S$ is 2-dimensional; $A_\alpha$ denotes the element with data $\alpha$. By Lemma 6.3
+$|a(v)|\le C(1+v)^{-3}L(v)^2$ for $a\in\mathcal S$. Let $\mathsf m(a)=\int_0^\infty a(v)dv$.
+
+**Lemma 6.4.** (i) $\mathsf m\not\equiv0$ on $\mathcal S$. So $\{a\in\mathcal S:\mathsf m(a)=0\}=\mathbb RA_*$ with $A_*\ne0$. (ii) $A_*$ takes positive and negative values on $(0,\infty)$, and it is not an affine function on $(0,\infty)$.
+
+*Proof.* (i) For $a\in\mathcal S$ let $b=a(\sqrt t)/(2\sqrt t)$; $b\in L^1(0,\infty)$, $b=O(t^{-2}L^2)$ at infinity, $\hat b(0)=\int_0^\infty b\,dt=\mathsf m(a)$. By (4.2) $\mathcal T_1a=0$ means
+$$\kappa*(t^2b)-6(r\kappa)*(tb)+(r^2\kappa)*b=0\quad\text{on }(0,\infty),\qquad\text{so}\qquad\hat\kappa\,\hat b''-6\hat\kappa'\hat b'+\hat\kappa''\hat b=0\quad(\lambda>0).\tag{6.7}$$
+Let $b_0,b_1$ correspond to a basis of $\mathcal S$. $\hat b_0,\hat b_1$ are linearly independent solutions of (6.7), so $W=\hat b_0\hat b_1'-\hat b_1\hat b_0'\ne0$, and $W'=6(\hat\kappa'/\hat\kappa)W$, that is $W=C_W\hat\kappa^6$, $C_W\ne0$. As $\lambda\to0+$, $W\to64C_W\ne0$. If $\mathsf m\equiv0$ on $\mathcal S$, then $\hat b_i(0)=0$,
+$|\hat b_i(\lambda)|\le\int_0^\infty\min(1,\lambda t)|b_i|dt\le C\lambda L(1/\lambda)^3$, $|\hat b_i'(\lambda)|\le\int_0^\infty te^{-\lambda t}|b_i|dt\le CL(1/\lambda)^3$, so $W\to0$, a contradiction. Hence $\mathsf m\neq0$ and its kernel on the 2-dimensional space $\mathcal S$ is a line.
+(ii) $A_*$ is continuous, integrable, not identically $0$, and $\int_0^\infty A_*=0$. An affine integrable function on $(0,\infty)$ is $0$. $\square$
+
+(Numerically, with $A_*=\mathsf m(A_{(0,1)})A_{(1,0)}-\mathsf m(A_{(1,0)})A_{(0,1)}$: $A_*(0)=0.3523$, one sign change at $v\approx0.82$, negative afterwards. This is not used.)

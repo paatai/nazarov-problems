@@ -2444,7 +2444,7 @@ problems:
   year: 2010
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: the limit exists for every α in [1/2, 2], the whole range of the question, and every δ > 0, and at the critical scale α = 1 the answer is a large deviation principle, whose rate function is given by a limit and by a variational formula; no closed formula for it is known. Let n(r) be the number of zeros of the Gaussian entire function in the disc of radius r and L(α,δ) = lim r^(−φ(α)) log P{|n(r) − r²| > δr^α}, where φ(α) = 2α − 1 for 1/2 ≤ α ≤ 1 and φ(α) = 3α − 2 for 1 ≤ α ≤ 2. For α = 1 (third pass, December 2026): (n(r) − r²)/r satisfies the large deviation principle with speed r and a finite, convex, even rate function J, so L(1,δ) = −J(δ), for the excess and for the deficiency of zeros. J is the Legendre transform of 2πp, where p(θ) = lim T^(−1) log E exp(θν_T) and ν_T is the number of turns around 0 on [0,T] of the stationary complex Gaussian process with covariance exp(−(x−y)²/2); equivalently, a minimum of the specific relative entropy with respect to white noise. p can be computed with an error bound, J(δ) ~ δ²/(2c₁) as δ → 0 with c₁ = ζ(3/2)/(4√π), and J(δ) = (2/3)δ³ + O(δ log δ) as δ → ∞, in agreement with the neighbouring ranges. For 1/2 < α < 1, L(α,δ) = −δ²/(2c₁) (first pass; paper final). For 1 < α < 2, L(α,δ) = −(2/3)δ³ (second pass); this is new as far as we can tell for 1 < α ≤ 4/3, and for 4/3 < α < 2 the constant is due to Ghosh and Nishry, who stated it without a written proof for the probabilities P{n(r) = m}. The endpoints were known: α = 1/2 by the central limit theorem, and α = 2, where L(2,δ) = −Z_(1+δ) with the constants Z_p of Ghosh and Nishry (contained in their paper of 2019; second proof here). The case α = 1 is new as far as we can tell; the splitting of the Gaussian entire function by cutting a white noise, on which the proof is based, is due to Tsirelson, who used it for moderate deviations of smooth statistics. Not known: a closed formula for J, and whether p is differentiable'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: the limit exists for every α in [1/2, 2], the whole range of the question, and every δ > 0, and at the critical scale α = 1 the answer is a large deviation principle, whose rate function is given by a limit and by a variational formula; no closed formula for it is known. Let n(r) be the number of zeros of the Gaussian entire function in the disc of radius r and L(α,δ) = lim r^(−φ(α)) log P{|n(r) − r²| > δr^α}, where φ(α) = 2α − 1 for 1/2 ≤ α ≤ 1 and φ(α) = 3α − 2 for 1 ≤ α ≤ 2. For α = 1 (third pass, December 2026): (n(r) − r²)/r satisfies the large deviation principle with speed r and a finite, convex, even rate function J, so L(1,δ) = −J(δ), for the excess and for the deficiency of zeros. J is the Legendre transform of 2πp, where p(θ) = lim T^(−1) log E exp(θν_T) and ν_T is the number of turns around 0 on [0,T] of the stationary complex Gaussian process with covariance exp(−(x−y)²/2); equivalently, a minimum of the specific relative entropy with respect to white noise. p can be computed with an error bound, J(δ) ~ δ²/(2c₁) as δ → 0 with c₁ = ζ(3/2)/(4√π), and J(δ) = (2/3)δ³ + O(δ log δ) as δ → ∞, in agreement with the neighbouring ranges. For 1/2 < α < 1, L(α,δ) = −δ²/(2c₁) (first pass). For 1 < α < 2, L(α,δ) = −(2/3)δ³ (second pass); this is new as far as we can tell for 1 < α ≤ 4/3, and for 4/3 < α < 2 the constant is due to Ghosh and Nishry, who stated it without a written proof for the probabilities P{n(r) = m}. The endpoints were known: α = 1/2 by the central limit theorem, and α = 2, where L(2,δ) = −Z_(1+δ) with the constants Z_p of Ghosh and Nishry (contained in their paper of 2019; second proof here). The case α = 1 is new as far as we can tell; the splitting of the Gaussian entire function by cutting a white noise, on which the proof is based, is due to Tsirelson, who used it for moderate deviations of smooth statistics. The ranges join: log P{±(n(r) − r²) > t} = −(1+o(1)) r J(t/r) whenever t/√r → ∞ and t/r² → 0. The paper with complete proofs is final (version 2, both paper audits); it also shows that p is continuously differentiable, so that J is strictly convex (found at the paper audit, two readers). Not known: a closed formula for J, and whether p is real-analytic'
   openness_file: catalog/openness/C1_random_zeros.md
   status_refs:
   - label: S. Ghosh, A. Nishry, Comm. Pure Appl. Math. 72 (2019); case α = 2 (constants Z_p; the upper bound is proved for the tail events)
@@ -2478,6 +2478,12 @@ problems:
   - label: J. Buckley, A. Nishry, R. Peled, M. Sodin, Probab. Theory Related Fields 171 (2018); method of the negative moment at equidistant points
     url: https://doi.org/10.1007/s00440-017-0782-0
     locator: Section 2.1, Lemmas 10 and 15
+  - label: T. Prosen, J. Phys. A 29 (1996); exact formula for the variance of n(r) and its linear growth
+    url: https://arxiv.org/abs/chao-dyn/9612005
+    locator: (29), (30)
+  - label: P. J. Forrester, G. Honner, J. Phys. A 32 (1999); the constant c₁ of the variance
+    url: https://arxiv.org/abs/cond-mat/9812388
+    locator: (4.16)
   papers:
   - jlm-constants
   target: jlm-critical-scale
@@ -4425,22 +4431,33 @@ problems:
   year: 1992
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (modest): if f decays like e^(−B|x|^p) on the negative half-line (pointwise, or as an L¹ tail) and |f̂| is majorized in distribution there by e^(−B′t^(p′)), then f ≡ 0 as soon as B^(1/p)B′^(1/p′) exceeds Morgan''s one-sided constant b₂(p), which is sharp (also at the threshold), and the same holds with f and f̂ exchanged; hence the doubly distributional problem holds whenever the exceptional sets on one side are localized around finitely many centres (constant K·b₂(p)); any admissible constant in the e^(Cab) form must exceed 2π (new as far as we can tell; a non-sharp version follows from Dzhrbashyan 1957 with a rearrangement lemma)'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial. (1) The form with e^(Cab): for f ∈ L²(ℝ), f ≢ 0, let α_f(a) be the infimum of ∫|f|² over the negative half-line minus a set of measure at most a, and σ_f(b) = ∫_{−∞}^{−b}|f̂|² with f̂(ξ) = ∫f(x)e^{−2πixξ}dx. Then limsup (1/(ab)) log(1/(α_f(a) + σ_f(b))) ≤ 4π² as a, b → ∞ independently, with equality for all f ≢ 0 in a residual subset of L²(ℝ), even with ∫_{−∞}^{−a}|f|² in place of α_f(a) and even along prescribed sequences of pairs (a, b); the same for ∫_{−∞}^{−a}|f|² + β_f(b), where β_f is α_f with f̂ in place of f. So question (a), with one of the two conditions replaced by a tail condition, holds for every C > 4π² and fails for every C < 4π²; in question (a) itself every admissible constant is at least 4π² (before: larger than 2π). New as far as we can tell. (2) Earlier result, a sharp one-sided Morgan theorem with one condition in distribution: if f decays like e^(−B|x|^p) on the negative half-line (pointwise, or as an L¹ tail) and |f̂| is majorized in distribution there by e^(−B′t^(p′)), then f ≡ 0 as soon as B^(1/p)B′^(1/p′) exceeds Morgan''s one-sided constant b₂(p), which is sharp; the same with the roles of f and f̂ exchanged; hence the doubly distributional problem (b) holds whenever the exceptional sets on one side are localized around finitely many centres (constant K·b₂(p)) (new as far as we can tell; a non-sharp version follows from Dzhrbashyan 1957 with a rearrangement lemma). Open: questions (a)–(c) with both conditions in distribution, and the value C = 4π² with one tail condition'
   openness_file: catalog/openness/E1_uncertainty.md
-  target: one-sided-distribution-uncertainty
-  paper: one-sided-morgan-distribution
+  status_refs:
+  - label: 'B. Malman, accepted by Amer. J. Math. (2026); related: one-sided decay of f implies that log|f̂| is locally integrable on an open set that carries f̂'
+    url: https://arxiv.org/abs/2310.20188
+    locator: Thms A, B
+  - label: A. Kulikov, F. Nazarov, M. Sodin, J. Math. Phys. Anal. Geom. 21 (2025); quotes for two half-lines only the qualitative theorem on sets of finite measure
+    url: https://doi.org/10.15407/mag21.01.04
+    locator: §1.1
+  target: distributional-uncertainty-2
   progress: partial
   result: partial
-  short_title: One-sided uncertainty in distribution - a sharp one-sided Morgan theorem with one condition in distribution
+  short_title: 'One-sided uncertainty in distribution: with one tail condition the sharp constant in the e^(Cab) form is 4π²; a sharp one-sided Morgan theorem with one condition in distribution'
   keywords:
   - uncertainty principle
   - Morgan theorem
   - decay in distribution
   - one-sided conditions
+  - Hardy space of the half-plane
+  - harmonic measure
+  - Mellin transform
+  - Baire category
   - Jensen inequality in a sector
   - decreasing rearrangement
-  recorded: 2026-12-09 19:30 PT
-  recorded_commit: 9d973297
+  recorded: '2026-12-09 19:30 PT'
+  recorded_commit: '9d973297'
+  paper: one-sided-morgan-distribution
 - id: N131
   slug: sharp-exponent-in-the-amrein-berthier-nazarov-in
   title: Sharp exponent in the Amrein–Berthier–Nazarov inequality (π/2 conjecture)

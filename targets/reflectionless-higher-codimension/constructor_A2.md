@@ -5,11 +5,11 @@ Curated by Paata Ivanisvili
 Constructor A. Started Tuesday 22 December 2026, 03:21 PT. This version: 04:19 PT. Continuation of `constructor_A.md` (frozen, md5 155356b7b1629b2feb2654d17df8f5ab), cited as [A]; notation, section and equation numbers with [A] refer to that file.
 
 **Status: PARTIAL.** The question (flatness of all n-AD-regular reflectionless measures in R^d, 2<=n<=d-2) is still **not** settled. New here, for good pairs (n,d): (Theorem 8) *if μ is not flat, its singular set S has Hausdorff dimension at least n-1+α in every ball centred on S, with α>0 depending only on d,n,c_0,C_0*, and S is large at all large scales; so μ is flat if S is bounded, or if S is close to a set of dimension at most n-1 at a sequence of scales tending to infinity.
-(Theorem 9) the regularity scale of Σ at x is comparable to dist(x,S). (Theorem 10) If a non-flat measure exists, there is one whose singular set contains a line on which the potential is linear with the smallest possible slope, and on S the potential lies above the corresponding linear function; so the open case is equivalent to the exclusion of regular sheets that go below their own boundary in this extremal situation.
+(Theorem 9) the regularity scale of Σ at x is comparable to dist(x,S). (Theorem 10) If a non-flat measure exists, there is one whose singular set contains a line on which the potential is linear with the smallest possible slope, and on S the potential lies above the corresponding linear function; so the open case is equivalent to the exclusion of regular sheets that go below their own boundary in this extremal situation. (Theorem 12) S never splits off a line along which u is linear and not constant; so the smallest possible Lipschitz constant of u|_S is strictly larger than the smallest slope λ_0 of Theorem 10, and the open case is also equivalent to the statement that these two numbers agree.
 For all 2<=n<=d-1: (Theorem 11) every piece A of the regular part minimizes ∫|∇u|dH^n among all chains modulo 2 with the same boundary (sharp form of Theorem 2 of [A]).
 *Not claimed:* flatness in general; a value of α.
 
-Theorems 8–10 depend on [A, Theorems 5–7] and so on the positivity theorem of `targets/riesz-square-function`.
+Theorems 8–10 and 12 depend on [A, Theorems 5–7] and so on the positivity theorem of `targets/riesz-square-function`.
 
 ---
 
@@ -38,6 +38,12 @@ b μ(A) <= ∫_Y|∇u|dH^n.
 
 (For flat μ, |∇u|=bκ, and this says that a bounded subset of a plane is area minimizing modulo 2.)
 
+**Theorem 12 (no splitting).** Let (n,d) be good, n>=2, μ in 𝓡, S=S(μ) != ∅.
+(a) There are no unit vector e and no real a != 0 such that S+te=S and u(x+te)=u(x)-at for all x in S, t in R.
+(b) Suppose that 𝓡(d,n,c_0,C_0) contains a measure that is not flat, let λ_0 be as in Theorem 10 and let Λ be the infimum of the Lipschitz constants Lip(u|_{S(μ)}) over all μ in 𝓡 with S(μ) != ∅. Then Λ is attained and Λ>λ_0. Consequently, for good pairs, all measures in 𝓡 are flat if and only if the existence of a measure in 𝓡 with S != ∅ implies Λ=λ_0.
+
+**Proposition 13 (slopes at typical points).** Let (n,d) be good, n>=2, μ in 𝓡, S=S(μ) != ∅, and let ν be a doubling measure with supp ν=S (such measures exist). For x in S let D^-(x), D^+(x) be the upper limits of (u(x)-u(y))/|x-y| and of (u(y)-u(x))/|x-y| as y->x, y in S. Then D^+(x)=D^-(x)=:a(x) for ν-a.e. x, and for ν-a.e. x every blow-up μ_0 of μ at x satisfies Lip(u_0|_{S(μ_0)})<=a(x), where u_0 is its potential. So a(x)>=Λ for ν-a.e. x.
+
 ---
 
 # 2. Claim ledger
@@ -47,6 +53,7 @@ b μ(A) <= ∫_Y|∇u|dH^n.
 | Theorem 8 | [conditional on the positivity theorem for good pairs, as [A, Theorem 6]] | [A, Theorem 6(a), Lemmas 3.5, 7.6, 9.9] |
 | Theorem 9 | [conditional on the same] | [A, Theorem 6(b), Lemmas 3.4, 9.9] |
 | Theorem 10 | [conditional on the same] | [A, 9.1, Theorem 7(b), Lemmas 3.5, 9.9] |
+| Theorem 12, Proposition 13 | [conditional on the same] | [A, Theorem 2, (9.2), Lemmas 3.5, 9.9]; Eilenberg's coarea inequality; existence of doubling measures on closed sets |
 | Theorem 11 | [proved] | [A, Sections 3–5]; monotonicity formula and compactness for area minimizing chains modulo 2 |
 | Flatness of all measures in 𝓡, 2<=n<=d-2 | [open] | see Section 7 |
 
@@ -134,12 +141,37 @@ By the differentiation theorem for Radon measures λ>=bκH^n⌞A. With (6.1), b�
 
 *Remark 6.6.* The proof shows more: if Z is a rectifiable n-cycle with compact support such that Z\Σ is carried by a compact set Y_1 with H^n(Y_1∩Σ)=0, and H^n(Z∩S)=0, then bμ(Z∩Σ)<=∫_{Z\Σ}|∇u|dH^n. So pieces of different sheets cannot be combined to a cycle at a low cost outside Σ. For n=d-1 (codimension one) this follows directly from the divergence theorem.
 
+# 6A. Proof of Theorem 12 and Proposition 13
+
+**6A.1. Proof of Theorem 12(a).** Suppose that S+te=S and u(x+te)=u(x)-at on S, a != 0. For c in R let S_c={x in S: u(x)=c}. By assumption S_c=S_0-(c/a)e.
+*H^{n-1}(S_c)=0 for every c.* For a ball B, Eilenberg's inequality for the Lipschitz function u gives ∫^*H^{n-1}(S_c∩B)dc<=C(n)L H^n(S∩B)=0 by [A, Lemma 7.6]. Using a sequence of balls that exhausts R^d, H^{n-1}(S_c)=0 for a.e. c, and then for every c, because the sets S_c are translates of each other.
+
+*The level sheets are cycles.* For t in R let A_t={y in Reg: u(y)=t}. It is relatively open in Σ, and its closure is contained in A_t∪S_t. So the boundary of the n-chain modulo 2 defined by A_t is supported in S_t. Let B(x,r) be a ball, r'<r and θ>0. Since H^{n-1}(S_t)=0 and S_t∩B̄(x,r') is compact, it is covered by finitely many balls B(y_i,r_i) with r_i<=θ, B(y_i,2r_i) ⊂ B(x,r) and Σr_i^{n-1}<=θ. As in the proof of [A, 9.3(a)] choose r_i' in (r_i,2r_i) such that the slices of A_t by ∂B(y_i,r_i') have mass <=Cr_i^{n-1}, and let W=∪B(y_i,r_i'). In B(x,r') the boundary of [A_t\W] has mass <=CΣr_i^{n-1}<=Cθ, and M([A_t∩W])<=CΣr_i^n->0. Let θ->0: ∂[A_t]=0 in B(x,r'). So ∂[A_t]=0 in R^d.
+
+*Conclusion.* Let y in A_t. By [A, Theorem 2] and the isoperimetric inequality, applied to A_t∩B(y,s) as in [A, 5.3 and 9.4], H^n(A_t∩B(y,s))>=cs^n for all s>0. The sets A_t are disjoint and H^n(Σ∩B(x,3r))<=Cr^n; so for every ball B(x,r), x in Σ, there are at most C numbers t with A_t∩B(x,r) != ∅. On the other hand let x in S. By [A, (9.2)] there are points y_j->x of Σ with pairwise distinct values u(y_j). Reg is dense in Σ and u is continuous, so u takes infinitely many values on Reg∩B(x,r) for every r>0. This is a contradiction. ∎
+
+**6A.2. Proof of Theorem 12(b).** *Λ is attained.* If μ_j->μ in 𝓡 and 0 in S(μ_j), then 0 in S(μ), and by [A, Lemma 9.9] all points of S(μ) are limits of points of S(μ_j); so Lip(u|_{S(μ)})<=liminf Lip(u_j|_{S(μ_j)}). Moreover Lip(u|_{S(μ)})>=D_μ(x)>=λ_0 for x in S(μ), so Λ>=λ_0.
+Suppose that Λ=λ_0 and let μ be a measure with Lip(u|_{S(μ)})=λ_0, 0 in S(μ), u(0)=0. Then (5.1) holds for μ, and 5.3, 5.4 give a limit μ' of translates of μ and a line Re ⊂ S':=S(μ') with u'(te)=-λ_0t; by semicontinuity Lip(u'|_{S'})<=λ_0. Let y in S'. From |u'(y)+λ_0t|<=λ_0|y-te| for t->+∞ and t->-∞ we get u'(y)=-λ_0y.e.
+*S' is invariant under translations by te, t>=0.* Let x in S', R>0. By 5.2 there are, for every k, chains in S' as in 5.3 that start at x: x_0=x, |x_{i+1}-x_i|<=1/k, and λ_0(x_{i+1}-x_i).e=u'(x_i)-u'(x_{i+1})>=λ_0(1-1/k)|x_{i+1}-x_i|. So all steps have directions that tend to e as k->∞, and the chains converge to the half-line x+[0,∞)e, which therefore belongs to S'.
+Let μ^{(k)}(A)=μ'(A+ke), with potentials u'(.+ke)+λ_0k. The sets S(μ^{(k)})=S'-ke increase with k. Let μ''=lim μ^{(k)} along a subsequence. By [A, 3.5(a) and Lemma 9.9] S(μ'') is the closure of the union of the sets S'-ke. It is invariant under all translations te, t in R, and the potential of μ'' is -λ_0y.e on it. This contradicts (a). So Λ>λ_0. The last claim of (b) follows: if there is a non-flat measure, then S != ∅ for some measure in 𝓡 ([A, Theorem 6(b)]) and Λ != λ_0. ∎
+
+**6A.3. Proof of Proposition 13.** S is a closed subset of R^d, hence a complete doubling metric space, and it carries a doubling measure ν with supp ν=S (Vol'berg–Konyagin; Luukkainen–Saksman). If E ⊂ S is a Borel set, then for ν-a.e. x in E
+
+(6A.1) sup{dist(y,E): y in S, |y-x|<=ρ}=o(ρ) as ρ->0,
+
+since otherwise E would miss balls B(y,ηρ), y in S∩B̄(x,ρ), for a sequence ρ->0, and x would not be a density point of E.
+*D^-<=D^+ ν-a.e.* If this fails, there are rational numbers a<b and k such that E={x in S: D^-(x)>b, u(y)-u(x)<=a|x-y| for y in S, |x-y|<1/k} has positive measure (a may be negative). Let x in E be as in (6A.1) and η>0. There are y in S, arbitrarily close to x, with u(x)-u(y)>=b|x-y|, and y' in E with |y-y'|<=η|x-y|. As y' in E, u(x)-u(y')<=a|x-y'|. So (b-Lη)|x-y|<=u(x)-u(y')<=a|x-y'|<=(a+|a|η)|x-y|, a contradiction for small η. The inequality D^+<=D^- is proved in the same way (replace u by -u).
+*Blow-ups.* Let η>0. By the first part S is, up to a ν-null set, the union of countably many sets E={x in S: |a(x)-a_0|<η, |u(y)-u(x)|<=(a_0+2η)|x-y| for y in S, |x-y|<1/k}, with a_0 rational and k in N. Let x in E be as in (6A.1), let μ_{x,r_j}->μ_0, r_j->0, and let y,z in S(μ_0). By [A, Lemma 9.9] and (6A.1) there are y_j in E and z_j in S with (y_j-x)/r_j->y, (z_j-x)/r_j->z. So |u(z_j)-u(y_j)|<=(a_0+2η)|z_j-y_j| for large j, and |u_0(z)-u_0(y)|<=(a_0+2η)|z-y|<=(a(x)+3η)|z-y|. For ν-a.e. x this holds for a sequence η->0. ∎
+
+*Remark 6A.4.* So the open case is reduced to finding one point x, typical for a doubling measure on S(μ), with a(x)=λ_0. At every point of S there are descents with slope almost λ_0 at all scales (5.2), but at a typical point the steepest descents may be steeper.
+
 # 7. Bearing on the question, and what stays open
 
-**7.1. The open case in three equivalent forms (good pairs, 2<=n<=d-2).** Each of the following statements is equivalent to "all measures in 𝓡(d,n,c_0,C_0) are flat":
+**7.1. The open case in four equivalent forms (good pairs, 2<=n<=d-2).** Each of the following statements is equivalent to "all measures in 𝓡(d,n,c_0,C_0) are flat":
 - (M1) there is no μ in 𝓡 with S != ∅ and dim_H(S∩B(x,r))>=n-1+α for all x in S, r>0 (Theorem 8);
 - (M2) for μ in 𝓡 with a line Re ⊂ S as in (1.1), u(y)>=-λ_0y.e holds on all of Σ, not only on S (Theorem 10);
-- (M3) every μ in 𝓡 with S != ∅ has a blow-down, or a limit of translates and dilates, in which 0 is a singular point and u has an affine minorant on Σ that touches at 0 ([A, Theorem 5]).
+- (M3) every μ in 𝓡 with S != ∅ has a blow-down, or a limit of translates and dilates, in which 0 is a singular point and u has an affine minorant on Σ that touches at 0 ([A, Theorem 5]);
+- (M4) if 𝓡 contains a measure with S != ∅, then Λ=λ_0 (Theorem 12(b)).
 
 **7.2. The obstruction in (M2).** Write v(y)=u(y)+λ_0y.e. Then v is (n+1)-plurisubharmonic on R^d ([A, Theorem 1]), v=0 on Re, v>=0 on S, and on every component P of Σ\S the function v is affine, v(y)=λ_0(y.e-h_P). The set P∩{y.e<h_P}, on which v<0, is a smooth sheet, relatively closed in the half-space {y.e<h_P}; its boundary lies in the hyperplane {y.e=h_P}, and its distance to S is at least cλ_0(h_P-y.e) at the point y.
 By [A, (7.4)] and v>=0 on S such pieces must occupy a definite proportion of Σ near every point of Re, on average over all scales. I found no local obstruction to one such piece: for n=d-1 the function u=|w|, w harmonic in a ball with a curved zero set, gives local examples. So a proof has to use all scales at the same time.
@@ -162,14 +194,17 @@ Searched at about 04:15 PT on 22 December 2026 (two queries for this part, after
 - *Theorem 11.* In codimension one, for solutions of ∇·(σ∇u)=0, equipotential surfaces minimize the area with weight |σ∇u|: Nachman, Tamasan and Timonov, SIAM J. Appl. Math. 70 (2010) (read: Theorem 2.6 in the authors' version), after Bombieri–De Giorgi–Giusti. Theorem 11 is an analogue in higher codimension for chains modulo 2, where no divergence-free field is available. I did not find it.
 - *Theorem 10.* The argument of 5.2–5.4 (steepest descent with the smallest slope gives a line) is an ordinary compactness argument in the style of Ekeland's principle.
 
-**Verdict.** Theorems 8–11: NEW AS FAR AS WE CAN TELL (short search).
+- *Theorem 12, Proposition 13.* The picture behind them is that of weak KAM theory: λ_0 is a critical slope and the lines in S are calibrated curves. Existence of doubling measures: A. L. Vol'berg and S. V. Konyagin, Math. USSR-Izv. 30 (1988) 629–638 (compact sets); J. Luukkainen and E. Saksman, Proc. Amer. Math. Soc. 126 (1998) 531–534 (complete spaces); quoted from memory, not read again.
+
+**Verdict.** Theorems 8–13: NEW AS FAR AS WE CAN TELL (short search).
 
 # 9. Steps an auditor should attack first
 
 1. Proposition 3.2: the choice of ε_j (both cases), inequality (3.1), and the use of [A, Lemma 9.9] for the limit measure.
 2. [A, Lemma 9.9] and [A, 3.5(b)] themselves, because Theorems 8–10 rest on the continuity of μ->S(μ).
 3. 5.2 and 5.3: the definition of λ_0 is over S, not over Σ; check that the blow-down in 5.2 is allowed to compete.
-4. 6.3: density bound at the boundary, varifold convergence, and the cone property of M_0; 6.4: the estimate J<=|z_N|.
+4. 6A.1 (every level set S_c is H^{n-1}-null, and the sheets A_t are cycles) and 6A.2 (forward invariance of S').
+5. 6.3: density bound at the boundary, varifold convergence, and the cone property of M_0; 6.4: the estimate J<=|z_N|.
 
 # 10. Proposed sheet text (LaTeX), addition to the text in [A, Section 13]
 

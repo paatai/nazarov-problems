@@ -136,11 +136,21 @@ I tested the statement numerically for a field to which Severo's theorem does no
 
 *9.1 Gradient formula and variance identity* (`code_audit_A/identity.c`, output `identity.out`): random trigonometric polynomials on $\mathbb T^2$ with $D=9$ and $D=21$ coefficients; $\operatorname{Cov}(N(\mathsf X),N(\mathsf X^{t_0}))$, $t_0=0.9$, computed directly and by $\int_0^{t_0}dt\iint K(p-q)\,\mathbb E[j_pj_q|\det H||\det H'||\dots]\,p$, with the jumps measured topologically.
 
-[results to be entered]
+| $D$ | direct | by the formula | trivial bound with $\lvert K\rvert$, $\lvert j\rvert\le1$ |
+|---|---|---|---|
+| 9 | $0.0586\pm0.0005$ | $0.0561\pm0.0023$ | $0.945$ |
+| 21 | [running] | [running] | |
+
+The jump weights reduce the integral by a factor of 17; so the test checks the sign and the normalisation of the formula.
 
 *9.2 Property (LU) without $\int k>0$* (`lu_test.py`, output `lu_test.out`): isotropic field in the plane with smooth spectral density supported in $0.6\le|\xi|\le1$, conditioned to have a singular zero at 0. Probability that the two positive cones at 0 lie in different components of the positive set in $B_R$ that both reach $\partial B_R$ (Lemma 10.1: $\mathbb P(G\notin\mathsf{Good}_R)$ is at most twice this).
 
-[results to be entered]
+| $R$ (in units of the wave length$/2\pi$) | 6 | 12 | 24 | 48 | 96 |
+|---|---|---|---|---|---|
+| band $[0.6,1]$, 4000 fields | $0.874(15)$ | $0.571(12)$ | $0.299(9)$ | $0.126(6)$ | $0.056(4)$ |
+| $[0,1]$, $\int k>0$, 2000 fields | $0.553(17)$ | $0.351(13)$ | $0.178(9)$ | $0.093(7)$ | $0.045(5)$ |
+
+In both cases the probability decays like $R^{-1}$; there is no difference between $\int k=0$ and $\int k>0$.
 
 *9.3 Mechanism of Theorem 6(b)* (`plane_wave_mix.py`, output `plane_wave_mix.out`): $s=\frac12$; mean number of nodal domains divided by $L^2$ given the amplitude $T$. For $T=0$: $0.061$ ($L=16$), $0.058$ ($L=32$). For $T=6$: $0.1250$ and $0.0625$, i.e. exactly the $2L$ stripes of the plane wave, which is $o(L^2)$. So the mean count depends on $T$ in the order $L^2$, as Proposition 3.1 says.
 

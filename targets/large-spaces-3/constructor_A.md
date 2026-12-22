@@ -159,3 +159,15 @@ Proposition 6: elementary.
 In finite dimension: $L(K)\le C(c)(\ln em)^{\gamma(c)/2}$ whenever $K\subset B_2^m$ and $d(K)\ge c$. So both conjectures are true up to a logarithmic factor. \emph{Proof in brief.} Put $\Psi(v)=\sum_ja_j^2g(v_j/a_j)$ with $g(x)=-|x|^2/2$ for $|x|\le2$ and $g''\le c^2/8$ outside, $g$ constant for $|x|\ge\rho=2+16/c^2$. If
 $S$ is the set of indices with $|v_j|<a_j$, the dual condition for $b=a1_S$ gives $y\in X$ with $\|y\|_X\approx c\,|a1_S|_2$ whose coefficients carry a fixed part of their $\ell^2$-mass in $S$; so $\Psi(v+y)+\Psi(v-y)-2\Psi(v)\le-c^4|a1_S|_2^2/32$, and $\Psi$ decreases for one of the two signs. Starting with the weights $\rho^{T(j)}a_j$
 one divides the weights by $\rho$ from stage to stage; the $\ell^2$-mass $s_i$ of the bad set after stage $i$ satisfies $s_{i+1}=s_i^{3/2}$ at a cost $O(s_i^{1/4})$, and an index is safe after $T(j)\approx\log\log(1/a_j)$ stages.
+
+## 10. Errata after the audit (22 December 2026, 04:29 PT)
+Everything above this section is unchanged (md5 831fcda418ebd5b29ae3d0df2f845663). Hostile audit A and the blind reconstruction found no error; the points below concern literature and wording (audit_hostile_A.md, Section 6) and record improvements.
+* F1 (Section 7). The class sum a_j^2 |log a_j|^gamma < oo occurs already in [N97, Part 3, Proposition]: for X = U(T) and Bessel systems with inf int |psi_j| > 0 the coefficient problem is solvable for all a_j in (0,1/2) of this class, for every gamma > 2 (with Kislyakov's
+  correction theorem). New in Theorem 1 is the generality: every Banach space with (D).
+* F2 (Section 6). "Before, for general K only bounds that are powers of m were available" should read: before, the best bound known to us for general K was L(K) <= sqrt(m)/d(K), from Ball's plank theorem (K. Ball, Invent. Math. 104 (1991), 535-543, Theorems 1 and 2). That theorem solves the coefficient
+  problem, also with shifts, for all (a_j) with sum a_j < oo in every Banach space with inf ||x_j*|| > 0; it is quoted in [N97, Part 5].
+* F3 (Section 7). Repeated corrections on the set of the remaining indices, with summable costs, are the scheme of de Leeuw, Kahane and Katznelson, see [N97, Part 1].
+* F4 (Section 9). "true up to a logarithmic factor" should read "true up to a power of the logarithm, with an exponent that depends on c".
+* R1. The condition (D) of the source is stated for all positive b with sum b_j^2 = 1; it gives (D) of Section 1 with every constant c' < c. R2. Proposition 6 shows that (B) cannot be omitted in Theorem 1 either: its target lies in the logarithmic class.
+* Better exponent (blind_reconstruction_A.md, Remark 3.3; checked in audit_hostile_A.md, Section 10): every gamma > 2 + 4 log_2(1/c) is sufficient in Theorem 1 and in the corollaries. The proof on the sheet of N141 is the one of the blind reconstruction in this form.
+* Addendum: Corollary 2' in ADDENDUM_A.md (sum a_j^2 (ln(ej))^gamma < oo for some enumeration) is correct.
