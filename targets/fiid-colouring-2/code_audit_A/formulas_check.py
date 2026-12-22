@@ -75,8 +75,8 @@ if __name__ == '__main__':
                 y = np.array(list(map(float, o[1].split()[1:]))); Zs.append([float(l.split()[3]) for l in o[3:3+S.NC]]); Fs.append([float(l.split()[2]) for l in o[3:3+S.NC]])
             Hy, _ = S.H(y); th = Hy/H1; fr = np.zeros(S.NC)
             for n in range(J): a, b, cc, dd = H1[4*n:4*n+4]; fr[4*n:4*n+4] = a*(a+b+dd), b*(a+dd), cc*cc, dd*(a+b)
-            fr[4*J] = H1[4*J]**2; z1 = (np.mean(Zs, 0)-th)/(np.std(Zs, 0, ddof=1)/len(Zs)**.5); z2 = (np.mean(Fs, 0)-fr)/(np.std(Fs, 0, ddof=1)/len(Fs)**.5)
-            print("d=%d c=%s, 12 graphs with N=%d: (3.5): t-statistics of the %d classes between %.1f and %.1f, largest |mean error| %.1e; class frequencies: between %.1f and %.1f, largest |mean error| %.1e" % (d, c, N, S.NC, z1.min(), z1.max(), np.abs(np.mean(Zs, 0)-th).max(), z2.min(), z2.max(), np.abs(np.mean(Fs, 0)-fr).max()))
+            fr[4*J] = H1[4*J]**2; I = fr*N*d > 2000; Zs, Fs, th, fr = np.array(Zs)[:, I], np.array(Fs)[:, I], th[I], fr[I]; z1 = (np.mean(Zs, 0)-th)/(np.std(Zs, 0, ddof=1)/len(Zs)**.5); z2 = (np.mean(Fs, 0)-fr)/(np.std(Fs, 0, ddof=1)/len(Fs)**.5)
+            print("d=%d c=%s, 12 graphs with N=%d, classes with at least 2000 expected edges: (3.5): t-statistics of the %d classes between %.1f and %.1f, largest |mean error| %.1e; class frequencies: between %.1f and %.1f, largest |mean error| %.1e" % (d, c, N, I.sum(), z1.min(), z1.max(), np.abs(np.mean(Zs, 0)-th).max(), z2.min(), z2.max(), np.abs(np.mean(Fs, 0)-fr).max()))
     if sys.argv[1] in ('main', 'radius'):
         for d, q in ((7, 3), (10, 4)):
             L = open('/tmp/n193aud/par_%d.txt' % d).read().split('\n')[1:101]; F = lambda a, i: (float.fromhex(a[i])+float.fromhex(a[i+1]))/2

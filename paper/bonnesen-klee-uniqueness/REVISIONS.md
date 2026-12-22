@@ -248,3 +248,13 @@ The proofs in this paper were generated using Grok Bot using Grok Build.
 No theorem, proof, number or label changed. Theorems A, B and D, Corollary C, Proposition E, Lemma 3.1, Remark 6.3 and case (a) of Proposition 6.1 remain true; case (b) of Proposition 6.1 is void, because Lemma U$_m$ is false. The text on the zonal scripts in Section 7 was corrected: the scan had examined simple zeros only, and the zero divisors of the companion paper start at a double zero. **The new sentences were not read by the paper auditors.**
 
 md5: `main.tex` 32bca46edada5e2fe81374f9f0c687d7, `main.pdf` 12ccbcf0f34c919d8529a8ef19eaad00. 16 pages (15 before). Version 1 (revision 1): `main.tex` 4131ea2519c36036bb48df451ad5ba76, `main.pdf` 68760f41230fdc450ed38a993d5412a6. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+
+## Version 1.1, one reference updated (04:55 PT, 22 December 2026)
+
+Reason: at the merge of its two paper audits the companion paper `paper/bonnesen-counterexample` got a new title (audit 1 of that paper, point m8). The version number stays 1.1.
+
+1. Bibliography, entry [BQ]. (l. 586)
+   - Old: `\emph{A negative answer to Bonnesen's question on maximal sections and projections}`
+   - New: `\emph{A negative answer to Bonnesen's uniqueness question for maximal sections and projections}`
+
+md5: `main.tex` 7149d44e35441fc9b539800573f48d48, `main.pdf` b9eed533bc6773872cfd5f1a6f984bbd (before: 32bca46edada5e2fe81374f9f0c687d7, 12ccbcf0f34c919d8529a8ef19eaad00). 16 pages.

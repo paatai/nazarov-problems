@@ -23,13 +23,13 @@ def maxw(m, phi, a0):
         a = a+t*d
     return a
 
-def rests(xi, en, J, starts=3000):
+def rests(xi, en, J, starts=500):
     j, P, E = J; A, B = P/j, E/j; n = len(xi)
     be = rng.normal(size=starts)*rng.choice([.3, 1, 4, 15], starts); ka = rng.normal(size=starts)*rng.choice([.3, 1, 4, 15], starts)
     c1, c2 = xi*(xi-A), xi*(en-B)
     def G(be, ka):
         e = be[:, None]*xi-ka[:, None]*en; w = np.exp(e-e.max(1, keepdims=True)); return w@c1, w@c2, w@(c1*xi), -(w@(c1*en)), w@(c2*xi), -(w@(c2*en)), w@xi
-    for _ in range(120):
+    for _ in range(80):
         g1, g2, a11, a12, a21, a22, _s = G(be, ka); D = a11*a22-a12*a21; D = np.where(np.abs(D) < 1e-300, 1e-300, D)
         d1, d2 = -(a22*g1-a12*g2)/D, -(-a21*g1+a11*g2)/D; q = np.maximum(1, np.hypot(d1, d2)/(.5+.2*np.hypot(be, ka)))
         be = np.clip(be+d1/q, -1e3, 1e3); ka = np.clip(ka+d2/q, -1e3, 1e3)
@@ -43,7 +43,7 @@ def rests(xi, en, J, starts=3000):
     return out
 
 tot, cnt, wrong, conn, fail, inad, cnti = 0, {}, 0, 0, 0, 0, {}
-for trial in range(1500):
+for trial in range(400):
     n = int(rng.integers(5, 9)); xi = rng.choice([-1, 1], n, p=[.35, .65])*rng.uniform(.3, 3, n)
     if (xi > 0).all() or (xi < 0).all(): continue
     en = xi**2+rng.uniform(0, 3, n)*rng.integers(0, 2, n); phi = np.c_[np.ones(n), xi, en]

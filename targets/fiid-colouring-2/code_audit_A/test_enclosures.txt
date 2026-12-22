@@ -1,0 +1,2 @@
+d=7: 12 random points: G inside the enclosures, largest width 2.0e-13; (M v)/(bound on the box) at random points of the boxes <= 0.980; violations 0
+d=10: 12 random points: G inside the enclosures, largest width 2.9e-13; (M v)/(bound on the box) at random points of the boxes <= 0.971; violations 0

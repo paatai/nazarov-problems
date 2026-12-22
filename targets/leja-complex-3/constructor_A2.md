@@ -15,7 +15,7 @@ Theorem B follows: every τ-Leja sequence (any 0 < τ ≤ 1, any starting point)
 ## 0. Claims
 
 **Definitions.**
-- A *convex arc of turning at most θ* (0 ≤ θ < π/2) is a set Γ = M({t + ih(t): t ∈ J}), where M is a rigid motion of ℂ, J ⊂ ℝ is a compact interval, h: J → ℝ is convex, and all chord slopes (h(v)−h(u))/(v−u), u < v in J, lie in an interval [σ_1,σ_2] with arctan σ_2 − arctan σ_1 ≤ θ. (h need not be differentiable; Γ may have corners.)
+- A *convex arc of turning at most θ* (0 ≤ θ < π/2) is a set Γ = M({t + ih(t): t ∈ J}), where M is a rigid motion of ℂ, J ⊂ ℝ is a compact interval with more than one point, h: J → ℝ is convex, and all chord slopes (h(v)−h(u))/(v−u), u < v in J, lie in an interval [σ_1,σ_2] with arctan σ_2 − arctan σ_1 ≤ θ. (h is then Lipschitz; it need not be differentiable, so Γ may have corners.)
 - θ_0 := arctan(1/6).
 - For q ≥ 1, 0 < τ ≤ 1 and x_0, …, x_q ∈ ℂ with x_j ≠ x_0 for 1 ≤ j ≤ q, following [AN, (3.1)],
 
@@ -35,7 +35,8 @@ Theorem B follows: every τ-Leja sequence (any 0 < τ ≤ 1, any starting point)
 > **Corollary (examples).** Theorem B gives polynomial growth of Λ_n for τ-Leja sequences (all τ ∈ (0,1], all starting points) on:
 > (a) the bent segment [e^{iβ},0] ∪ [0,1], π − θ_0 ≤ β ≤ π, whose outer boundary has a corner at 0;
 > (b) 𝒞 ∪ e^{iβ}𝒞, 𝒞 the middle-third Cantor set, β as in (a);
-> (c) every uniformly perfect compact subset of a polygonal convex arc of turning ≤ θ_0, and of the graph of h(t) = ε Σ_k 2^{−k}|t − r_k| on a compact interval, (r_k) dense in ℝ, ε small: here the corners are dense.
+> (c) every uniformly perfect compact subset of a polygonal convex arc of turning ≤ θ_0, and of the graph of h(t) = ε Σ_{k≥1} 2^{−k}|t − r_k| on a compact interval J, (r_k) dense in J, 0 < ε ≤ tan(θ_0/2): here the corners are dense;
+> (d) unions of uniformly perfect subsets of two disjoint segments that do not lie on one line, when both segments lie on one convex arc of turning ≤ θ_0, e.g. [0,1] and {2 + te^{iφ}: 0 ≤ t ≤ 1}, 0 < φ ≤ θ_0.
 
 **Claim ledger.**
 
@@ -119,7 +120,7 @@ So Φ < 0. ∎
 
 ## 4. Proof of Theorem A
 
-I_τ is invariant under rigid motions, so by Lemma 1 (with z_0 = x_0 and θ = θ_0) we may assume x_0 = 0 and that all x_j lie on the graph of a function h as in Section 3. After the reflection z ↦ −z̄ (which preserves the assumptions on h) also t_q > 0, where t_j := Re x_j; t_j ≠ 0 for 1 ≤ j ≤ q, because x_j ≠ 0 and h is a function. By (2.1), |t_j| ≤ D for 1 ≤ j ≤ q and |t_j| ≥ Δ′ := Δ/C_T for 1 ≤ j ≤ q−1. Put 𝓛 := log(D/Δ′) ≥ 0.
+I_τ depends only on the mutual distances of the points, so it is invariant under all isometries of ℂ. By Lemma 1 (with z_0 = x_0 and θ = θ_0) we may assume x_0 = 0 and that all x_j lie on the graph of a function h as in Section 3. After the reflection z ↦ −z̄ (which maps the graph of h onto the graph of h(−·) and preserves the assumptions) also t_q > 0, where t_j := Re x_j; t_j ≠ 0 for 1 ≤ j ≤ q, because x_j ≠ 0 and h is a function. By (2.1), |t_j| ≤ D for 1 ≤ j ≤ q and |t_j| ≥ Δ′ := Δ/C_T for 1 ≤ j ≤ q−1. Put 𝓛 := log(D/Δ′) ≥ 0.
 
 **Switching sequences.** For N ⊂ {1,…,q−1} define references X_{q−1} := x_q and X_{j−1} := x_j if j ∈ N, X_{j−1} := X_j if j ∉ N (1 ≤ j ≤ q−1). If N = {n_1<…<n_{m−1}}, n_0 = 0, n_m = q, then X_j = x_{n_{l+1}} for n_l ≤ j < n_{l+1}, and m = |N|+1. So I_τ = min_N τ^{−(|N|+1)}Π_N with
  Π_N := ∏_{j=0}^{q−1}|X_j−x_j| / ∏_{j=1}^q|x_j| = (|X_0|/|x_q|)·∏_{j=1}^{q−1}|X_j−x_j|/|x_j|. (4.1)
@@ -132,7 +133,7 @@ Let S_1 be the number of switches in Step 1. If S_1 ≥ 1, X_{q′} is one of x_
 
 If q′ = 0, then Π_N ≤ 1 by (4.1) and (4.3), and log I_τ ≤ (1+κ^{−1}𝓛)log(1/τ). From now on let q′ ≥ 1.
 
-**Step 2 (two references).** Put Y_1^− := x_{q′}, Y_1^+ := X_{q′}, a_1 := −t_{q′} > 0, b_1 := Re X_{q′} > 0, and q′ ∈ N with probability α_1 = b_1/(a_1+b_1). So X_{q′−1} = Y_1^± with probabilities β_1 = a_1/(a_1+b_1) and α_1, respectively (β_1 for Y_1^+).
+**Step 2 (two references).** Put Y_1^− := x_{q′}, Y_1^+ := X_{q′}, a_1 := −t_{q′} > 0, b_1 := Re X_{q′} > 0, α_1 := b_1/(a_1+b_1), β_1 := a_1/(a_1+b_1), and let q′ ∈ N with probability α_1. So X_{q′−1} = Y_1^− with probability α_1 and X_{q′−1} = Y_1^+ with probability β_1.
 For j = q′−1, …, 1 we keep a *state* (Y_s^−,Y_s^+), a_s := −Re Y_s^− > 0, b_s := Re Y_s^+ > 0, α_s := b_s/(a_s+b_s), β_s := a_s/(a_s+b_s), such that X_j = Y_s^− with probability α_s and X_j = Y_s^+ with probability β_s, where s is the state before step j. The states are deterministic; only the choice of the reference is random. At step j:
 - if t_j ∉ (−e^{−κ}a_s, e^{−κ}b_s): j ∉ N, the state does not change;
 - if 0 < t_j < e^{−κ}b_s (a *change on the right*): new state Y_{s+1}^− = Y_s^−, Y_{s+1}^+ = x_j, so a_{s+1} = a_s, b_{s+1} = t_j < b_s, α_{s+1} < α_s. If X_j = Y_s^+, put j ∈ N; if X_j = Y_s^−, put j ∈ N with probability 1 − α_{s+1}/α_s, independently of the previous choices. Then X_{j−1} = Y_{s+1}^− with probability α_{s+1}, and X_{j−1} = Y_{s+1}^+ with probability β_{s+1};
@@ -169,44 +170,47 @@ which is Theorem A with C_0 := max(C_3, e^{C_3(1+log C_T)}). ∎
 If g(z) ≤ A dist(z,K)^b for dist(z,K) ≤ δ_1, take δ := min(δ_1/2, n^{−1/b}); then nG(δ) ≤ 2^bA, and D e^{nG(δ)}/(τδ) ≤ C(K)τ^{−1}n^{1/b}, so B ≤ C(K,τ)n^{C(K,τ)}. Uniformly perfect compact sets have this property (L. Carleson, V. Totik, Acta Sci. Math. (Szeged) 70 (2004), 557–608, pp. 562–563; quoted as in [AN] and on the sheet). ∎
 
 **Corollary.** (a) The set {t + ih(t)}, h(t) = t tan β for cos β ≤ t ≤ 0 and h(t) = 0 for 0 ≤ t ≤ 1, is [e^{iβ},0] ∪ [0,1]; h is convex (slopes tan β ≤ 0, then 0), chord slopes in [tan β, 0], turning π − β ≤ θ_0. A segment is a continuum, so K is regular and g(z) ≤ C dist(z,K)^{1/2} near K (Beurling).
-(b) 𝒞 is uniformly perfect, and so is the union of two uniformly perfect compact sets with a common point (for x in one of them and r ≤ diam K, an annulus with a smaller ratio meets the same set, because each of the two sets has diameter ≥ ½ diam K). It lies on the arc of (a).
-(c) A polygonal convex arc of turning ≤ θ_0 is a convex arc in the sense above. h(t) = εΣ_k2^{−k}|t−r_k| is convex, with chord slopes in [−ε,ε] (Σ_k2^{−k} ≤ 1 for k ≥ 1), and it is not differentiable at any r_k. ∎
+(b) 𝒞 is uniformly perfect. A finite union K of uniformly perfect compact sets K_i (each with more than one point) is uniformly perfect: for x ∈ K_i and r < diam K_i use K_i; for diam K_i ≤ r < diam K, a point of K_i at distance between γ_ir_1 and r_1 from x, r_1 slightly smaller than diam K_i, lies in the annulus γr ≤ |ζ−x| ≤ r when γ ≤ ½γ_i·diam K_i/diam K. So 𝒞 ∪ e^{iβ}𝒞 is uniformly perfect; it lies on the arc of (a).
+(c) A polygonal convex arc of turning ≤ θ_0 is a convex arc in the sense above. The series for h converges uniformly on J, h is convex, its chord slopes lie in [−ε,ε] because Σ_{k≥1}2^{−k} = 1, so the turning is ≤ 2arctan ε ≤ θ_0; at r_k the one-sided derivatives of h differ by 2^{1−k}ε, so there is a corner at every r_k.
+(d) The polygonal line [0,1] ∪ [1,2] ∪ {2+te^{iφ}: 0 ≤ t ≤ 1} is a convex arc of turning φ, and finite unions of uniformly perfect compact sets are uniformly perfect (see (b)). ∎
 
 ---
 
 ## 6. Numerics (evidence only, single process)
 
-- `code_A2/check_convex_inequality.py` (output `check_convex_inequality.out`): for random convex configurations (3·10^6 for each T), max Φ outside the switching interval is ≤ 4·10^{−15} (rounding) for chord slopes T ≤ 0.7, and positive (10^{−4}, 5·10^{−3}) for T = 0.9 and T = 1. Inside the interval, Φ/[log(b/t)+log(min(a,b)/min(a,t))] ≤ 0.95. So Lemma 2 is not close to failing at T = 1/6.
+- `code_A2/check_convex_inequality.py` (output `check_convex_inequality.out`): for random convex configurations (2·10^6 for each T outside, 10^6 inside the interval; extreme slopes with positive probability), max Φ outside the switching interval is ≤ 4·10^{−15} (rounding) for chord slopes T ≤ 0.7, and positive (10^{−4}, 5·10^{−3}) for T = 0.9 and T = 1. Inside the interval, Φ/[log(b/t)+log(min(a,b)/min(a,t))] ≤ 0.95. So Lemma 2 is not close to failing at T = 1/6.
 - `code_A2/check_key_lemma.py` (output `check_key_lemma.out`): the exact minimum over all switching sequences (dynamic programming) on random polygonal convex arcs of turning ≤ arctan(1/7), for random, alternating, van der Corput and nearest-first orders with 10 ≤ q ≤ 630: max log I_1/log(D/Δ) = 0.22. For the Leja sequence of the bent segment with π−β = arctan(1/7) and for the union of two Cantor sets on its sides: Λ_n between 10 and 46 for 32 ≤ n ≤ 256 (log Λ_n/log n between 0.5 and 0.77), and max_k log(‖w_n‖/|w_n′(x_k)|) ≤ 0.13 log n.
 
 ---
 
 ## 7. Bearing on the question, and what stays open
 
-The sheet asks for polynomial growth of Λ_n for uniformly perfect K ⊂ ℂ and "a substitute for the Key Lemma valid for complex points". Theorem A is such a substitute for points on flat convex arcs, without any assumption on smoothness or on the distribution of the points, and Theorem B gives polynomial growth on all uniformly perfect subsets of such arcs, with corners, for all τ ∈ (0,1]. Before, corners were not covered by any result. On the sheet's list of smallest open cases, this settles "Cantor subsets of two non-collinear segments" when the two segments lie on one convex arc of turning ≤ θ_0. The square boundary, the cross, planar Cantor sets and the Koch curve stay open.
+The sheet asks for polynomial growth of Λ_n for uniformly perfect K ⊂ ℂ and for "a substitute for the Key Lemma valid for complex points". Theorem A is such a substitute for points on flat convex arcs. As in [AN], it assumes only that the points are separated from the base point (not from each other), and it assumes nothing about smoothness or about the distribution of the points. (The sheet records that a Key Lemma for mutually separated points holds on lines and circles, fails on the disc, and is open on analytic curves; Theorem A settles it on flat convex analytic arcs.) Theorem B gives polynomial growth on every uniformly perfect subset of such an arc, for every τ ∈ (0,1]. As far as we know, no polynomial bound was known before for a set whose outer boundary has a corner (other than end points of arcs); for piecewise C² outer boundaries only subexponential growth was known (Taylor–Totik).
+From the list of smallest open cases in `NOTE.md`, Section 4, one case is settled in part: Cantor subsets of two disjoint segments not on one line, when the two segments lie on one convex arc of turning ≤ θ_0 (Corollary (d)). The boundary of a square, the cross, planar Cantor sets with four corners, the Koch curve, and convex arcs of large turning stay open.
 
-### 7.1 Where the method stops
-**Turning larger than π/4.** Let the arc contain a segment S with x_0 in its interior and a point z with angle ψ ∈ (π/4, 3π/4) between z−x_0 and S. For references at distances a, b on S, balanced as in Section 3, αY^−+βY^+ = x_0 and, with ζ = z − x_0 on scale |ζ| ≫ a+b,
- Φ = α log|1 + a/ζ| + β log|1 − b/ζ| = −(ab/2)Re(ζ^{−2}) + O(ab(a+b)|ζ|^{−3}) = −ab cos(2ψ)/(2|ζ|²) + … > 0
-(αa² + βb² = ab). So Lemma 2(i) fails, however small κ is, and every node in this position costs ≈ ab|cos 2ψ|/(2|ζ|²). This is the situation on the boundary of a square: for x_0 on a side, all nodes on the opposite side are in the bad position. The cost is harmless if the reference scale (ab)^{1/2} is ≲ m^{−1/2} while m nodes on the opposite side are processed, that is, if every arc of length r contains one of any ≈ r^{−2} consecutive nodes. For Leja sequences on polygons this density property is not known; it is a weak form of the local law below.
+### 7.1 Where the method stops (discussion; only the displayed far-field formula is proved)
 
-**The corner local law (exact missing lemma for the smooth-curve method).** Let Γ be a piecewise smooth Jordan curve, θ the parameter with uniform equilibrium measure, θ_c a corner with exterior angle απ ≠ π, and D_m(s) := #{j < m: |θ_j − θ_c| < s} − m s/π. The method of `targets/leja-smooth-curves` extends to Γ if
+**Turning larger than π/4.** Let the arc contain a segment S with x_0 in its interior. Use coordinates with x_0 = 0 and S ⊂ ℝ. For references at −a and b on S with weights α = b/(a+b), β = a/(a+b), and a point ζ with |ζ| ≥ 2(a+b),
+ Φ = α log|1 + a/ζ| + β log|1 − b/ζ| = −(ab/2) Re ζ^{−2} + O(ab(a+b)|ζ|^{−3}),
+because αa − βb = 0 and αa² + βb² = ab. If the angle ψ between ζ and S lies in (π/4, 3π/4), then Re ζ^{−2} = cos(2ψ)/|ζ|² < 0, so Φ ≈ ab|cos 2ψ|/(2|ζ|²) > 0 for |ζ| large compared with a+b. Hence for convex arcs whose turning exceeds π/4 (and that contain a segment) Lemma 2(i) fails for every κ. The same formula applies to the boundary of a square: for x_0 in the middle part of a side, all nodes on the opposite side are in the bad position, and each costs ≈ ab|cos 2ψ|/2. Processing m such nodes with references at distances ≈ ρ costs ≈ mρ². This is O(1) per dyadic range of indices if, after processing m nodes, there are nodes among them within ≈ m^{−1/2} of x_0 on both sides, i.e. if any m consecutive nodes of the sequence come within ≈ m^{−1/2} of every point of the side. For Leja sequences on polygons no such density property is known; it is a weak form of the corner local law below. (Heuristic.)
 
- **(LL)** |D_m(s)| ≤ C log m for all m ≥ 2, 0 < s ≤ π, at every corner.
-
-Reason: near the corner the kernel log|z(x)−z(y)| − log c equals log|e^{ix}−e^{iy}| + (α−1)log max(|x−θ_c|,|y−θ_c|) + (bounded, homogeneous of degree 0), because the exterior map behaves like w ↦ w^α there. The corner contribution to U_m at distance t is −(α−1)∫_t^πD_m(s)ds/s, and the smooth statistics (Lemma 4 there), the balanced comparison (Lemma 6) and the averages (Lemmas 8, 9) are all controlled by this quantity. The energy estimates survive: for quasicircles the energy form of the discrepancy is ≥ (1−κ_Γ)Σ_{l≥1}|S_l|²/l, S_l = Σ_je^{ilθ_j}, by the Grunsky inequality. What is known about D_m at a corner is one-sided: U_m ≤ C log²m on K gives ∫_0^πD_m(s)ds/s ≥ −C log²m at the corner itself. An excess of nodes near the corner at small scales, balanced by a deficit at larger scales, is not excluded.
+**Corners in the smooth-curve method.** Let Γ be a piecewise smooth Jordan curve without cusps, θ the parameter with uniform equilibrium measure, θ_c a corner with exterior angle απ ≠ π, and D_m(s) := #{j < m: |θ_j − θ_c| < s} − ms/π. Near the corner the exterior map behaves like w ↦ w^α, so the kernel log|z(x)−z(y)| − log cap K of `targets/leja-smooth-curves` acquires the term (α−1) log max(|x−θ_c|,|y−θ_c|) plus a bounded term homogeneous of degree 0; the corner contribution to the potential of the first m nodes at distance t from the corner is −(α−1)∫_t^π D_m(s) ds/s. The smooth statistics, the balanced comparison and the averages in that proof (Lemmas 4, 6, 8, 9 there) then need a bound for D_m at all scales. The natural missing statement is
+ **(LL)** |D_m(s)| ≤ C log m for all m ≥ 2 and 0 < s ≤ π, at every corner.
+We expect, but have not proved, that (LL) would be sufficient for the method. The energy part should not be an obstacle: such curves are quasicircles, and for quasicircles the energy form of a neutral measure σ on the circle is ≥ (1−q)Σ_{l≥1}|σ̂(l)|²/l, q < 1, by the Grunsky inequality for quasicircles (quoted, not checked here). What we know about D_m at a corner is one-sided (upper bounds for the potential bound the weighted deficit, not the excess); an excess of nodes near the corner at small scales, balanced by a deficit at larger scales, is not excluded by anything we have.
 
 ### 7.2 Counterexample attempts
-A counterexample needs a node with excess of nodes at many scales around it (deficit identity: log(‖w_n‖/|w_n′(x_k)|) = M_n + log cap K + ∫_0^RD_{n,k}(r)dr/r). Two far symmetric pieces, horns (inward cusps), spikes (outward cusps), and an adversary for τ < 1 were tried; in each case the excess is O(1) at each of O(log n) scales, which is polynomial growth. No candidate for superpolynomial growth was found (`SKETCH_A2.md`, I4).
+By the deficit identity log(‖w_n‖_K/|w_n′(x_k)|) = M_n + log cap K + ∫_0^R D_{n,k}(r) dr/r (M_n the excess, D_{n,k}(r) = #{j ≠ k, j < n: |x_j−x_k| < r} − (n−1)μ(D(x_k,r))), a counterexample needs a node with an excess of nodes around it at many scales. Two far symmetric pieces with equal potential, inward cusps, outward cusps, and an adversary for τ < 1 were tried. In each case the heuristics give an excess O(1) at each of O(log n) scales, i.e. polynomial growth. No candidate for superpolynomial growth was found (`SKETCH_A2.md`, I4).
 
 ---
 
 ## 8. Literature
 
-- [AN] read in full: Key Lemma (Lemma 2) for real points, with exponent 9/8 + 2λ^{−1}log(1/τ); "it is unclear how to generalize it to the complex setting. The main obstacle is that the Key Lemma (Lemma 2) fails for complex points and we do not know a good substitute for it". The averaging over switching strategies, Elementary Inequality 1 (used in case B above) and the Separation Lemma are from [AN].
-- Known before for K ⊂ ℂ (sheet N162): circles and their subsets (Möbius transfer of [AN]), discs, sets whose outer boundary is a finite union of disjoint C^∞ curves and arcs (`targets/leja-smooth-curves`); for general uniformly perfect K, Λ_n ≤ exp(C√n log n).
-- Searches: the literature sweep of this project (21 December 2026, `catalog/recheck/sweep2_E2.md`, N162 block) and the searches recorded in `targets/leja-smooth-curves/constructor_A.md` (Section 11) found no polynomial bound for Leja sequences on sets with corners. An additional search on 22 December 2026 is recorded in the final message.
-Verdict: Theorems A and B NEW AS FAR AS WE CAN TELL. (For arcs of circles, which are convex arcs, the conclusion of Theorem B is known, with better exponents.)
+- [AN] read in full (arXiv v1): Key Lemma (Lemma 2) for real points, exponent 9/8 + 2λ^{−1}log(1/τ); "The main obstacle is that the Key Lemma (Lemma 2) fails for complex points and we do not know a good substitute for it." The switching strategy with averaging over the choices, Elementary Inequality 1 (used in case B of Lemma 2) and the Separation Lemma are from [AN].
+- C. Pouchol, arXiv:2607.01836 (2026), full text searched: improved Key Lemma and exponents on the real line, universal lower bound for Λ_n; nothing on complex configurations.
+- R. Taylor, V. Totik, IMA J. Numer. Anal. 30 (2010), 462–486: Λ_n^{1/n} → 1 for piecewise C² outer boundaries. V. V. Andrievskii, arXiv:1612.00519: subexponential Λ_n for well separated, equidistributed points on quasiconformal arcs. V. Totik, J. Approx. Theory 287 (2023), 105863: subexponential growth for all K. No polynomial bound for sets with corners in these.
+- Known before for K ⊂ ℂ (sheet N162): circles and their subsets (Möbius transfer of [AN]; this includes circular arcs), discs, sets whose outer boundary is a finite union of disjoint C^∞ curves and arcs (`targets/leja-smooth-curves`); for general uniformly perfect K, Λ_n ≤ exp(C√n log n).
+- Searches: the literature sweep of this project (21 December 2026, `catalog/recheck/sweep2_E2.md`, N162 block); the searches recorded in `targets/leja-smooth-curves/constructor_A.md`, Section 11; on 22 December 2026 two web searches on Leja points, Lebesgue constants and corners/polygons/piecewise smooth boundaries (results: the papers above).
+Verdict: Theorems A and B NEW AS FAR AS WE CAN TELL. (For circular arcs, which are convex arcs, and for subsets of a line, the conclusion of Theorem B is known, with better exponents.)
 
 ---
 

@@ -261,3 +261,11 @@ On C_{Q,P_i}, T_1 b_Q^1 = 0, and T_1^* b_Q^2 = (-D_Q(P_i) Phi + F_{i-1} - F_i) e
 Therefore T b_Q^1 = O(1), T^* b_Q^2 = O(1) on Q outside the ell-collar of the boundary, where they are O(C(N)) on a set of measure <= C ell 2^{n_K}|Q|. So ||1_Q T b_Q^1||_{q'} <= C|Q|^{1/q'} and ||1_Q T^* b_Q^2||_{p'} <= C|Q|^{1/p'}.
 Small cubes (side <= 2^{-n_K}): b_Q^i = 1_Q (Sections 5, 8). Cubes disjoint from Q_0 or containing it properly: as in Section 5 (d). Norm: ||T|| >= ||T_0|| - C >= L/3 - C >= Lambda for N large.
 This proves **Claim B** for p < 2 <= q; for p >= 2 > q replace T by T^* (b^1 <-> b^2, p <-> q); for p, q < 2 it is Claim A. **Claim B is VALID for all p, q in (1,infty) with 1/p+1/q > d/(d-1), d >= 3** (for d = 3 it is Claim A). QED
+
+## 10. Claim C (all cubes with sides parallel to the axes): plan, not a proof (05:00 PT)
+
+For a cube Q that is not dyadic, the pair (g,A) can still be started on the dyadic cubes of D_{n_k}(Q), k = k(Q), and step 1 works (collars of the boundary of Q contribute errors on tiny sets). The difficulty is the exit: the curve of P is now cut at arbitrary places and by cubes of all sizes >= dist(P, cut),
+and an exit kernel tolerates only one combination (g,a) (compatibility (3,3)): for two levels k != k' one would need a_k g_{k'} = a_{k'} g_k. Plan:
+ 1. Put b_Q = 0 in the layer of width eps side(Q) near the boundary of Q (there T_0 b_Q = O(1)). Then P c Q with b_Q != 0 on P has dist(P, boundary) >= eps side(Q), so a cut at distance s from P comes only from cubes of side between s/C and s/eps.
+ 2. Let the levels be separated by gaps larger than C/eps and use two chains per P, one for even and one for odd levels (two halves of P): on each chain the cut positions of different levels are disjoint, so every pair of balls sees only one combination.
+ 3. Curves with directions transversal to all coordinate hyperplanes, balls far apart, so that a face of Q meets at most one ball of the chain; exit kernels for a cut before this ball, with output beyond it, which is orthogonal to the combination (as h in Section 5).

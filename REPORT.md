@@ -11,7 +11,7 @@ This report summarizes a research hunt (December 6–11 and 20–21, 2026) for s
 - **Solved in this repository:** 84 (68 answered positively or constructively, 16 disproved).
 - **Partially solved in this repository:** 77 (the question itself remains open).
 - **Open, with no verified result of this project:** 3 (2 still open in the literature, 1 partially solved by others, 0 of unclear status).
-- **Papers:** 144 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
+- **Papers:** 145 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
 
 A result counts as verified only if it passed both a hostile audit (with a literature check) and an independent blind reconstruction from the statements alone (at a second level, with key lemmas, when the first was inconclusive). Every paper then passed two independent paper audits, with all required fixes confirmed by both auditors.
 
@@ -129,7 +129,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N135 | solved | Lebesgue constants of polygonal Fourier sums with an irrational slope | answer YES: for the triangle W_α with α of irrationality exponent 2 (e.g. the golden ratio), L_λ(W_α)/log²λ → 8/π³ (the irrational side counts twice); equivalently lim I_λ(α)/log²λ = 2/π³, and for irrational α this limit exists iff the exponent is 2; polygons … | [On two questions of Nazarov and Podkorytov on Lebesgue constants of polygons with irrational slopes](paper/polygon-lebesgue/main.pdf) |
 | N136 | solved | Almost-sure liminf and limsup of I_λ(α)/log²λ coincide | answer YES: for almost every α the lower and the upper limit of I_λ(α)/log²λ are both equal to 2/π³, where I_λ(α) is the L¹ norm on [0, 1] of the exponential sum with the coefficients {αv} (fractional parts), 0 ≤ v ≤ λ; indeed for every irrational α of … | [On two questions of Nazarov and Podkorytov on Lebesgue constants of polygons with irrational slopes](paper/polygon-lebesgue/main.pdf) |
 | N137 | solved | Discrete versus continuous Lebesgue constants for convex domains | answer NO: let L_λ be the Lebesgue constant of the partial sums over the integer points of λW, that is, the L¹ norm of their Dirichlet kernel over the square [−1/2, 1/2]², and let L̃_λ be the L¹ norm over the same square of the Fourier transform of the … | [Discrete and continuous Lebesgue constants for convex domains: an answer to a question of Nazarov and Podkorytov](paper/dirichlet-convex/main.pdf) |
-| N138 | partial | McGehee–Pigno–Smith inequality, 1-separated frequencies, interval of length 1: true for coefficients in a half-plane, sets locally sparser than ℤ, one coset with short interruptions; open in general | partial: the inequality holds at Δ = 1 in three large cases. (A) Coefficients in a common half-plane, arbitrary real frequencies (no separation), every interval: ∫_{−L/2}^{L/2} \|Σ a_j e^{2πiλ_j t}\| dt ≥ c₀ L Σ Re(ω̄a_j)/j if \|ω\| = 1 and all Re(ω̄a_j) ≥ 0. In … | [On a question of Nazarov about the McGehee–Pigno–Smith inequality at the critical length](paper/mps-inequality/main.pdf) |
+| N138 | partial | McGehee–Pigno–Smith inequality, 1-separated frequencies, interval of length 1: true for coefficients in a half-plane, and for sets that are locally sparser than ℤ outside one coset; open in general | partial: the inequality holds at Δ = 1 in two large cases. (A) Coefficients in a common half-plane, arbitrary real frequencies (no separation), every interval: ∫_{−L/2}^{L/2} \|Σ a_j e^{2πiλ_j t}\| dt ≥ c₀ L Σ Re(ω̄a_j)/j if \|ω\| = 1 and all Re(ω̄a_j) ≥ 0. In … | [On a question of Nazarov about the McGehee–Pigno–Smith inequality at the critical length](paper/mps-inequality/main.pdf) |
 | N139 | solved | U(𝕋) solves the coefficient problem for every Bessel system with ∫\|ψ_j\| ≥ β; so does every space that approximates bounded functions in L² at a power cost | solved: yes. For every finite or countable system of real functions ψ_j ∈ L²(𝕋) with ‖Σ c_jψ_j‖₂ ≤ (Σ c_j²)^(1/2) for all finitely supported real (c_j) and ∫\|ψ_j\| ≥ β > 0 for all j, and for all a_j ≥ 0 with Σ a_j² ≤ 1, there is a real function F with … | [Large spaces and the coefficient problem for uniformly convergent Fourier series](paper/coefficient-problem-u/main.pdf) |
 | N140 | solved | H-infinity is large in H-2 (Nazarov coefficient problem for Bessel systems) | answer YES: H^infinity of the disc is large in H^2, with a uniform constant. If psi_j in H^2 satisfy the Bessel inequality with constant 1 (for real coefficients, which is weaker than the complex condition) and each psi_j has norm at least beta as a … | [On the largeness of H^∞ in H^2: an answer to a question of Nazarov](paper/hinf-large/main.pdf) |
 | N141 | partial | Nazarov's duality conjecture for large spaces is true in every Banach space up to a power of a logarithm, and without loss if the span of the system in X* is 2-uniformly PL-convex; open in general | partial: for every Banach space the conjecture is true up to a power of the logarithm. If the dual condition holds with constant c and γ > 2 + 4 log₂(1/c), then \|(F,ψ_j)\| ≥ a_j for all j is solvable in X, with a bound for the norm that depends only on c and … | [On two questions of Nazarov about large spaces in the coefficient problem](paper/large-spaces/main.pdf); [Large spaces and the coefficient problem for uniformly convergent Fourier series](paper/coefficient-problem-u/main.pdf) |
@@ -221,7 +221,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/conditional-gauge-proof/` — N174: Reverse Jensen inequality for the conditional gauge - a proof by an explicit supermartingale
 - `targets/congruent-pieces-small-n/`
 - `targets/convex-body-domination/` — N032: Scalar sparse domination implies convex body domination
-- `targets/dense-random-spectra/`
+- `targets/dense-random-spectra/` — N127: Λ(p)-sets and uniform log-integrability: the second direction of the conjecture is false for every exponent p > 4; in the first direction the loss of ε is necessary; N233: Uniform Zygmund-type inequality for random sparse spectra
 - `targets/density-zero-spectrum-3/`
 - `targets/dilation-from-dimension-free-2/`
 - `targets/distributional-uncertainty-3/`
@@ -278,7 +278,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 
 ## 5. Papers
 
-144 final papers (each passed two independent paper audits), 3065 pages in total.
+145 final papers (each passed two independent paper audits), 3091 pages in total.
 
 | Paper | Problems | Pages | Status |
 |---|---|--:|---|
@@ -302,7 +302,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [The quasiconformal factorization of Nazarov–Polterovich–Sodin is not uniformly Lipschitz](paper/bilipschitz-factorization/main.pdf) | N082 | 20 | final |
 | [One construction for the two theorems of Beurling and Malliavin](paper/bm-common-approach/main.pdf) | N150 | 24 | final |
 | [A real-variable proof of the Beurling–Malliavin energy theorem](paper/bm-energy-real-variable/main.pdf) | N151 | 16 | final |
-| [A negative answer to Bonnesen's question on maximal sections and projections](paper/bonnesen-counterexample/main.pdf) | — | 19 | in preparation |
+| [A negative answer to Bonnesen's uniqueness question for maximal sections and projections](paper/bonnesen-counterexample/main.pdf) | — | 26 | final |
 | [On Bonnesen's uniqueness question for maximal sections and projections](paper/bonnesen-klee-uniqueness/main.pdf) | N109 | 16 | final |
 | [Constant maximal sections and constant projections: mirror symmetry and perturbations of the ball](paper/bonnesen-sections/main.pdf) | N110 | 16 | final |
 | [The doubling index at the boundary of C^1 domains](paper/boundary-doubling-c1-domains/main.pdf) | N099 | 22 | final |

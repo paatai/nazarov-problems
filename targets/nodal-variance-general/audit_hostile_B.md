@@ -4,8 +4,8 @@ Curated by Paata Ivanisvili
 
 **Audited file:** `constructor_A2_v2.md`, md5 `43bff689fae940f7de32876adf176a1f`, read completely (Theorems 6–8, 12, Corollaries 9–11, proposed sheet texts).
 **Used as input, not judged here:** Theorem 1 of [I] = `constructor_A_v2.md`. I read its Sections 0–7, 9.4, 12, 14 in the version with md5 `c9cd59019449adf068093af74401e22b`. During the audit it was replaced by md5 `0201ecd6298b003a51612aaa080c7412`. I compared the two versions: three remarks differ (end of Theorem 2, remark (2) at the end of the section on (LU), list of searches); nothing that [II] uses has changed. The proof of Theorem 1 looked correct to me, but its verdict belongs to the other audit.
-**Time:** 22 December 2026, started 04:35 PT; all times are Pacific.
-**Independence:** no `blind_*` file of this target was opened. Third-party papers were read in `/tmp` only.
+**Time:** 22 December 2026, started 04:35 PT, first version saved 04:52 PT, final version 04:56 PT; all times are Pacific.
+**Independence:** no `blind_*` file of this target was opened. The supplement `constructor_A3.md` (Theorem 13), which appeared during the audit, was not read; [II] does not use it. Third-party papers were read in `/tmp` only.
 
 ---
 
@@ -13,7 +13,7 @@ Curated by Paata Ivanisvili
 
 | Claim | Verdict |
 |---|---|
-| Theorem 6(a): $\operatorname{Var}N=o(L^{2m})$ | **VALID** |
+| Theorem 6(a): $\operatorname{Var}N=o(L^{2m})$ | **VALID** (the second statement given Theorem 1 of [I]) |
 | Theorem 6(b): no better rate, $C^\infty$ examples on $\mathbb T^m$ | **VALID** |
 | Theorem 6(c): infinite variance for $m\ge4$ | **VALID** |
 | Theorem 7(a), (b) | **VALID**, given Theorem 1 of [I] |
@@ -29,8 +29,8 @@ No gap was found that needs a new argument. The lower bounds (Theorem 8, lower h
 
 ### Required fixes
 
-- **F1 (Theorem 8(b), Lemma 6.2 as it is used there, sheet text N094 (16)).** The number $\nu(F_p)$ is quoted from [NS16, Theorem 1], which assumes that the spectral measure of the field has no atoms, and Lemma 6.2 lists "without atoms" among its hypotheses. Theorem 8(b) does not state this for $F_p$, and it does not follow from $\kappa_L^0\to0$. (Example: divide $X$ into cells of size $L^{-1/2}$ and take independent random plane waves of wave length $1/L$ in the cells, glued with a partition $\sum\chi_i^2=1$; then $\kappa_L^0\to0$, but the local limits have atoms.) *Fix:* add "the spectral measure of $F_p$ has no atoms" to the hypotheses on the set of positive measure. *Alternative:* replace $\nu(F_p)>0$ by $\liminf_{R\to\infty}R^{-m}\mathbb EN_R(F_p)>0$; the proof of Lemma 6.2 uses nothing else about $\nu$, and then no condition on atoms is needed. In (c) and in the corollaries the condition holds, or is not needed.
-- **F2 (exact order for $F_a$).** Theorem 12 is about cubes; item (13) of the sheet N225 is about discs. The lower bound is true for squares: the proof of (13) changes the spectral density by a relative amount $R^{-1/2}$ at bounded cost for the law of the field in a disc; a square of side $R$ lies in a disc of radius $R$, and $\mathbb EN=\nu(a)R^2+O(R)$ holds for squares (Kurlberg–Wigman 2018, Proposition 1.1, is stated for squares). *Fix:* say "for squares" and give this reason in one sentence. For discs the upper bound $CR^3$ for $F_a$ is not proved in [II], because the covariance formula of [BMM25] is for boxes.
+- **F1 (Theorem 8(b), Lemma 6.2 as it is used there, sheet text N094 (16)).** The number $\nu(F_p)$ is quoted from [NS16, Theorem 1], which assumes that the spectral measure of the field has no atoms, and Lemma 6.2 lists "without atoms" among its hypotheses. Theorem 8(b) does not state this for $F_p$, and it does not follow from the other hypotheses. *Example:* on $\mathbb T^m$, $L=2^n$, let $f_L=2^{-1/2}g_L+2^{-1/2}\sum_i\chi_iw_i$, where $g_L$ is the smooth cut-off ensemble of Section 3 of [II], $\sum_i\chi_i^2=1$ is subordinate to cubes of side about $L^{-1/2}$ with transition layers of width $L^{-3/4}$, and the $w_i$ are independent copies of $\xi\cos(Lx_1)+\eta\sin(Lx_1)$. The field is normalised, all scaled derivatives of the kernel are bounded, the 1-jets at one and at two points are non-degenerate because of $g_L$, $\kappa_L^0=O(L^{-m/2})$, and at almost every point (Borel–Cantelli for the layers) the local limit is $2^{-1/2}(G+\text{plane wave})$, whose spectral measure has two atoms; its density of nodal components is random, so $\nu(F_p)$ is not defined by [NS16, Theorem 1]. *Fix:* add "the spectral measure of $F_p$ has no atoms" to the hypotheses on the set of positive measure. *Alternative (mine):* replace $\nu(F_p)>0$ by $\liminf_{R\to\infty}R^{-m}\mathbb EN_R(F_p)>0$. The proof of Lemma 6.2 uses only this lower bound for the mean and the non-degeneracy of the 1-jets, so then no condition on atoms is needed, and the conclusion holds for the example too. In (c) there are no atoms, because $(\mathrm S3)$(ii) gives $k_p\in L^2(\mathbb R^m)$; in the corollaries the limit fields have the uniform measure on a sphere or on an annulus.
+- **F2 (exact order for $F_a$).** Theorem 12 is about cubes; item (13) of the sheet N225 is about discs. The lower bound is true for squares: the proof of (13) changes the spectral density by a relative amount $R^{-1/2}$ at bounded cost for the law of the field in a disc; a square of side $R$ lies in a disc of radius $R$, and $\mathbb EN=\nu(a)R^2+O(R)$ holds for squares (only components that meet the boundary cause an error, and their mean number is $O(R)$; Kurlberg–Wigman 2018, Proposition 1.1, is quoted for squares in `nodal-count-variance-lower`). *Fix:* say "for squares" and give this reason in one sentence. For discs the upper bound $CR^3$ for $F_a$ is not proved in [II], because the covariance formula of [BMM25] is for boxes.
 
 ### Remarks that need no action, or only a word
 
@@ -40,7 +40,9 @@ No gap was found that needs a new argument. The lower bounds (Theorem 8, lower h
 4. Section 7.3(b): $X_L$ has to be a Borel set; take a Borel subset with almost the same measure.
 5. The remark after Corollary 9 on windows of a fixed length (manifolds without conjugate points) is plausible but was not audited. It is not in the sheet text and should stay out of it.
 6. Corollary 10 gives nothing new for $m=2$; there the upper bound $Cn^{5/2}$ of N096 is better.
-7. In Theorem 12 the identity "the derivative of $t\mapsto\mathbb EN(F)N(F^t)$ is the mean square of the norm of a conditional gradient" is the standard semigroup identity for Gaussian variances; the new point is its use with [BMM25] and the reproducing kernel space. The text claims no more than that.
+7. Theorem 6(c) says nothing on $m=2,3$: in this example the exponent of $\delta_j$ is $3-m\ge0$. Whether the bare $C^{2,2}$ definition gives a finite variance for $m=2,3$ is not decided in [II], and [II] does not claim it.
+8. *Suggestion (optional, mine).* Apply the Bessel inequality to $h=K_L(p,\cdot)$, $\|h\|=1$: $\int K_L(p,q)^2dV_L(q)\le CB_L$, hence $\kappa_L^0\le CB_LL^{-m}$. So under the hypotheses of Theorem 1 of [I] and of Theorem 8 one has $cL^m/B_L\le\operatorname{Var}N(f_L)\le CB_LL^m$. This shows at a glance how far apart the two bounds can be (a factor $B_L^2$ at most), and that they agree for bounded $B_L$. With $B_T\le CT/w$ it gives both halves of Corollaries 9 and 10 ($w=1$ in 10).
+9. In Theorem 12 the identity "the derivative of $t\mapsto\mathbb EN(F)N(F^t)$ is the mean square of the norm of a conditional gradient" is the standard semigroup identity for Gaussian variances; the new point is its use with [BMM25] and the reproducing kernel space. The text claims no more than that.
 
 ---
 
@@ -73,7 +75,7 @@ No gap was found that needs a new argument. The lower bounds (Theorem 8, lower h
 (a) The Schur test in the proof of [I, Lemma 4.3(c)] gives $B_L\le C\int_0^{CL}(1+\varrho)^{-\beta}\varrho^{m-1}d\varrho$, i.e. $L^{m-\beta}$, $\log L$, $1$; times $L^m$: exponents $2m-\beta$, $m$ (with a logarithm), $m$. There is no interpolation in this proof; the passage from long range to short range is only the size of $B_L$. (b) [I, Lemma 12.1] with $V_0=0$ gives $B\le CT^m/D_T$ by orthogonality and elliptic regularity. For the monochromatic decay $\beta=\frac{m-1}2$, (a) gives $T^{(3m+1)/2}$ and (b) gives $T^{m+1}$; both are correct, (b) is better.
 
 ### 2.6 Theorem 8
-*What is resampled.* $f_L=\alpha f_1+\delta f_2$ in law with $\delta=c_1c_0/(L^m\kappa_L^0)$. Given $f_1$, the law of $f_2$ is compared with that of $(1+\tau G)f_2$, where $G$ is a finite-rank operator that depends on $f_1$ only and raises or lowers the variance of $f_2$ at the marked saddles of $f_1$ (critical value of the order $\delta$, prescribed local pattern), always in the direction that increases the mean count.
+*What is resampled.* $f_L=\alpha f_1+\delta f_2$ in law with $\delta=c_1c_0/(L^m\kappa_L^0)$. Given $f_1$, the law of $f_2$ is compared with that of $(1+\tau G)f_2$, where $G$ is a finite-rank operator that depends on $f_1$ only and raises or lowers the variance of $f_2$ at the marked critical points of $f_1$ (critical value of the order $\delta$, prescribed local pattern), always in the direction that increases the mean count.
 
 *Why the variance is bounded below by $1/\kappa_L^0$.* With $k\approx\delta L^m$ marked points and $\tau=(\delta L^m)^{-1/2}$:
 
@@ -94,7 +96,7 @@ So the choice of $\delta$ is dictated by $\delta\mathcal Q\le$ small, and the re
 - (7.4): the sign $\beta_pd_p=\operatorname{sgn}\theta_p$, the regression $\langle f_2,k_p\rangle=\theta_p+\zeta$, the lower bound for the determinant and the cut-off of bad events by the Borell–TIS inequality are right.
 - Step 5: (M2) is used for $q\in X_L$ and all $x$ with $d_L(q,x)\ge r_1$; this is why (M2) must hold for *all* second points.
 - *Lemma 6.2 (existence of patterns).* The path $F+tAh$ with $h$ close to $\cos(\lambda_0\cdot y)$ kills the components in the interior. The conditioned field at an event is $G+tAh_x$ with $h_x$ in the Cameron–Martin space of $G$; so its law is equivalent to that of $G$, and null events of $G$ are null along the path. Case 2 ($\beta^\pm=2$) was checked for $m=2$ (four ends) and $m\ge3$ (one side of the Morse ball is connected). Boundary events are $O(R^{m-1})$. The contradiction is right. F1 concerns only the hypothesis.
-- (b): separability gives countably many patterns, hence one pattern on a set of positive measure; (M1) by convergence in law, (M2) by the assumption on two points. (c): (S3) gives $\kappa_L^0\le CL^{-m}$. Right.
+- (b): separability gives countably many patterns, hence one pattern on a set of positive measure; (M1) by convergence in law, (M2) by the assumption on two points. (c): (S3) gives $\kappa_L^0\le CL^{-m}$ and $k_p\in L^2$. Right.
 - Nodal domains: $|\Omega-N|\le C(X)$, harmless since $1/\kappa_L^0\to\infty$.
 
 ### 2.7 Corollary 9 and conjugate points
@@ -165,7 +167,7 @@ So the choice of $\delta$ is dictated by $\delta\mathcal Q\le$ small, and the re
 
 *Searches (22 December 2026):* the works citing [NS16] from 2023 to 2026, and arXiv queries by combinations of "nodal components", "nodal domains", "variance", "fluctuations", "monochromatic", "band-limited", "arithmetic random waves", "manifold", "Gaussian ensemble", "excursion sets". No result on the variance of the number of nodal components on general closed manifolds, and no upper bound of the kind of Theorem 12, was found. **Novelty verdict: new as far as we can tell**, with the known parts above.
 
-*Bearing on the question.* Nazarov and Sodin ask for an asymptotic formula, or a decent estimate. For the whole class of tame ensembles Theorem 6 settles what can be said ($o(L^{2m})$ under mild conditions, no rate, and possibly infinite variance under the bare definition). For ensembles with finite-range or long-range correlations $c/\kappa_L^0\le\operatorname{Var}N\le CB_LL^m$. The true order for long-range ensembles (between $T^{m-1}$ and $T^{m+1}$ for monochromatic windows) stays open, and the sheet must say so.
+*Bearing on the question.* Nazarov and Sodin ask for an asymptotic formula, or a decent estimate. For the whole class of tame ensembles Theorem 6 settles what can be said: $o(L^{2m})$ under mild conditions, no rate, and for $m\ge4$ possibly an infinite variance under the bare definition. For ensembles with finite-range or long-range correlations $c/\kappa_L^0\le\operatorname{Var}N\le CB_LL^m$. The true order for long-range ensembles (between $T^{m-1}$ and $T^{m+1}$ for monochromatic windows) stays open, and the sheet must say so.
 
 ---
 
@@ -204,6 +206,6 @@ $cR^3$ in squares as well. \emph{Method:} in the covariance formula of \cite{BMM
 $t\mapsto\E N N^t$ is the mean square norm of a gradient, which is estimated by duality with the reproducing kernel space. New as far as we can tell.
 ```
 
-**Other lines that become outdated when this is recorded:** N094, "What remains": the sentence on monochromatic windows (now: order between $T^{m-1}$ and $T^{m+1}$), and "Lower bounds for long-range ensembles" (now (16) on general manifolds). N225, "What remains", second item (order for $F_a$: for squares it is $R^3$; the leading constant and discs from above remain), and the sentence after (15) with $CR^{7/2}$ for $F_a$ in squares. The open question (3) in `nodal-count-variance-lower` on the order for $F_a$ is answered for squares.
+**Other lines that become outdated when this is recorded:** N094: the sentences on the missing upper bound $T^m$ for band-limited ensembles (by [I]); "What remains": the sentence on monochromatic windows (now: order between $T^{m-1}$ and $T^{m+1}$), and "Lower bounds for long-range ensembles" (now (16) on general manifolds). N225, "What remains", second item (order for $F_a$: for squares it is $R^3$; the leading constant and discs from above remain), and the sentence after (15) with $CR^{7/2}$ for $F_a$ in squares. The open question (3) in `nodal-count-variance-lower` on the order for $F_a$ is answered for squares.
 
 **Credits to keep:** Nazarov and Sodin (class, law of large numbers, resampling at critical points with small values), Beliaev, McAuley and Muirhead (covariance formula; comparison of the mean count under two laws), Hörmander (local Weyl law), Kurlberg and Wigman (mean count of $F_a$).

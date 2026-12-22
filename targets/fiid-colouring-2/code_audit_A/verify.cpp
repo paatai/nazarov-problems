@@ -14,6 +14,7 @@
 #include <cstdlib>
 #include <cmath>
 #include <vector>
+#include <string>
 #include <algorithm>
 using namespace std; typedef vector<double> V;
 const int JM = 100, DM = 10; int d, q, J, NC; double bin[DM+2][DM+2];
@@ -47,7 +48,7 @@ __attribute__((noinline)) void evalH(int mode, const V& y, const V& w, vector<D2
     // pi_n(0) = 1, since c_n >= 1
     for (int i = 0; i <= d; i++) { D2 s = {0, 0}; for (int k = 0; k <= i; k++) s = s+(bin[i][k]*sg[k])*(pe[i-k]*B[n][k]);
       double pr = i ? r.pi[n][i] : 1.0, cr = i ? r.co[n][i] : 0.0; B[n-1][i] = pr*diffpow(pm, pz, Zc[n], i)+cr*(diffpow(ps, pt, g, i)+s); } } }
-const double cof[5] = {0, 0, 0, 0, 0}; double cj[5];                // (j-1) binom(q,j)
+double cj[5];                // (j-1) binom(q,j)
 struct Th { double om, th; };                                 // 1-t and (1-t)^3, rounded in the current mode
 __attribute__((noinline)) Th theta(int mode, double t) { fesetround(mode ? FE_UPWARD : FE_DOWNWARD); volatile double o = 1-t; double a = o*o; return {o, a*o}; }
 __attribute__((noinline)) void argy(int mode, double th, int j, const V& x, const V& v, V& y, V& w) { fesetround(mode ? FE_UPWARD : FE_DOWNWARD); double u = (double)(q-j)/q, c = (double)j/q;
@@ -63,7 +64,7 @@ void Tb(const V& lo, const V& hi, double ta, double tb, const V& v, V& out) { st
     fesetround(mode ? FE_UPWARD : FE_DOWNWARD); V& A = mode ? pos : neg; for (int k = 0; k < NC; k++) A[k] = A[k]+cj[j]*T.om*(H[k].e/Hone[1-mode][k]); }
   fesetround(FE_UPWARD); for (int k = 0; k < NC; k++) { volatile double n = neg[k]; out[k] = pos[k]-n; } }
 int main(int argc, char** argv) {
-  FILE* f = fopen(argv[1], "r"); double hmax = argc > 2 ? atof(argv[2]) : 1.0/64, target = argc > 3 ? atof(argv[3]) : 0.99; if (!f || fscanf(f, "%d %d %d", &d, &q, &J) != 3 || J != JM || d > DM || q > 4) return 1;
+  FILE* f = fopen(argv[1], "r"); bool test = argc > 3 && string(argv[2]) == "test"; double hmax = argc > 2 && !test ? atof(argv[2]) : 1.0/64, target = argc > 3 && !test ? atof(argv[3]) : 0.99; if (!f || fscanf(f, "%d %d %d", &d, &q, &J) != 3 || J != JM || d > DM || q > 4) return 1;
   for (int n = 1; n <= J; n++) { int fl; if (fscanf(f, "%d", &fl) != 1) return 1; fb[n] = fl; double* L[2][9]; for (int m = 0; m < 2; m++) { Par& r = R[m]; double* a[9] = {&r.al[n], &r.be[n], &r.ga[n], &r.de[n], &r.si[n], &r.phi[n], &r.psi[n], &r.P0[n], &r.P1[n]}; for (int k = 0; k < 9; k++) L[m][k] = a[k]; }
     for (int k = 0; k < 9; k++) if (fscanf(f, "%la %la", L[0][k], L[1][k]) != 2) return 1;
     for (int i = 1; i <= d; i++) if (fscanf(f, "%la %la %la %la", &R[0].pi[n][i], &R[1].pi[n][i], &R[0].co[n][i], &R[1].co[n][i]) != 4) return 1; }
@@ -74,6 +75,8 @@ int main(int argc, char** argv) {
   for (int m = 0; m < 2; m++) { fesetround(m ? FE_UPWARD : FE_DOWNWARD); Par& r = R[m]; Hone[m].assign(NC, 0.0); for (int n = 1; n <= J; n++) { Hone[m][ia[n]] = r.P0[n]*r.de[n]; if (fb[n]) Hone[m][ib[n]] = r.P0[n]*r.be[n]; Hone[m][ic[n]] = r.P0[n]*r.al[n]; Hone[m][id_[n]] = r.P1[n]*r.phi[n]; } Hone[m][iL] = r.P1[J]; }
   { V one(NC, 1.0), z(NC, 0.0); vector<D2> a(NC), b(NC); evalH(0, one, z, a); evalH(1, one, z, b); double w = 0; for (int k = 0; k < NC; k++) { if (!(a[k].v <= Hone[1][k] && b[k].v >= Hone[0][k] && Hone[0][k] > 0)) { printf("inconsistent data, class %d\n", k); return 1; } w = max(w, (b[k].v-a[k].v)/a[k].v); }
     printf("d = %d, q = %d, J = %d: %d classes; H(1) from the polynomials and from phase 1 agree, relative width %.1e\n", d, q, J, NC, w); }
+  if (argc > 3 && string(argv[2]) == "test") { FILE* h = fopen(argv[3], "r"); double t, ta, tb; V X(NC), L(NC), Hh(NC), vv(NC), a(NC), b(NC), c(NC); fesetround(FE_TONEAREST); auto rd = [&](double& z) { if (fscanf(h, "%lf", &z) != 1) exit(1); };
+    rd(t); rd(ta); rd(tb); for (V* u : {&X, &L, &Hh, &vv}) for (double& z : *u) rd(z); Gb(0, X, t, a); Gb(1, X, t, b); Tb(L, Hh, ta, tb, vv, c); fesetround(FE_TONEAREST); for (int k = 0; k < NC; k++) printf("%.17g %.17g %.17g\n", a[k], b[k], c[k]); return 0; }
   V xb(NC, 1.0), xn(NC), lo(NC), v(NC, 1.0), tv(NC), g(NC), xm(NC); double t = 0, h = 1.0/1024, worst = 0, vmax = 0, rmax = 0, trmax = 0; int K = 0; long its = 0; const double U = ldexp(1.0, -40);
   while (t < 1) {
     double tn = t+h; bool last = false; if (tn >= 1) { tn = 1; last = true; }

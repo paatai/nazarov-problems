@@ -1,0 +1,5 @@
+n 3 n lam^2=0.0009: gain/(n lam^2)=2.77 | n lam^2=0.01: gain/(n lam^2)=2.14 | n lam^2=0.09: gain/(n lam^2)=1.12 | n lam^2=1: gain/(n lam^2)=0.402
+n 10 n lam^2=0.0009: gain/(n lam^2)=2.25 | n lam^2=0.01: gain/(n lam^2)=2.23 | n lam^2=0.09: gain/(n lam^2)=2.09 | n lam^2=1: gain/(n lam^2)=1.95
+n 40 n lam^2=0.0009: gain/(n lam^2)=1.99 | n lam^2=0.01: gain/(n lam^2)=2 | n lam^2=0.09: gain/(n lam^2)=2.09 | n lam^2=1: gain/(n lam^2)=3.65
+n 160 n lam^2=0.0009: gain/(n lam^2)=0.928 | n lam^2=0.01: gain/(n lam^2)=1.94 | n lam^2=0.09: gain/(n lam^2)=2.09 | n lam^2=1: gain/(n lam^2)=4.89
+n 640 n lam^2=0.0009: gain/(n lam^2)=0 | n lam^2=0.01: gain/(n lam^2)=1.92 | n lam^2=0.09: gain/(n lam^2)=2.07 | n lam^2=1: gain/(n lam^2)=5.46

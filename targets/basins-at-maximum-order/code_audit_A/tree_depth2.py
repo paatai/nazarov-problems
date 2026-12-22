@@ -14,7 +14,9 @@ for name, (lev, Rx, Ry) in list(CASES.items()):
     if len(sys.argv) > 1 and not name.startswith(sys.argv[1] + ":"):
         continue
     print(name)
-    tr, a, nrm = build(lev, n, h, corr=True)
+    dec = 0.0 if 'plain' in sys.argv else 0.45
+    tr, a, nrm = build(lev, n, h, corr=True, decay=dec)
+    print('  correction P: decay %.2f, norm %.3f, adverse gradients %.4f %.4f' % (dec, nrm, *a))
     for lam in (1e-5, 1e-4, 1e-3):
         R = analyse(tr, lam, 7, Rx, Ry, name="with P")
         tot = bad = 0

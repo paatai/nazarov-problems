@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+Problem N125 (Nazarov 1992, Problem 1; Nazarov 1993, Section 4.1): the answer is YES.
+Claims: (1) Theorem 1: a nonzero exponential polynomial of order n with frequencies in a disc of radius D has at most (n-1)+C*D*r zeros in every disc of radius r, C absolute. (2) Corollary 2: Problem 1 holds for all n and l with one absolute delta>0. (3) Corollary 3: the inequality |z-z_j| >= gamma (j-(n-1))/(n-1) of the 1993 paper. (4) Corollary 4: the excess over n-1 (Khovanskii-Yakovenko 1996, Section 3.4) stays bounded for bounded spectra and bounded sets, whatever n is.
+Not claimed: "at most n-1 zeros for r <= eps*n" (stable non-vanishing hypothesis); this is stronger than the problem and stays open.
+Self-contained proof, two pages, no black boxes. Statements: blind_statements_A.md; hints (level 2): blind_hints_A.md.
+Time: 04:53 PT, Tuesday 22 December 2026.
+md5 of constructor_A.md: 1371f2cb0c2ed142c3adeb8998c2c3e2

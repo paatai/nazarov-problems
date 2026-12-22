@@ -92,7 +92,7 @@ Since $\log(1/\varepsilon)\le\log^{5/2}(1/\varepsilon)$ for $\varepsilon\le1/e$,
 
 **Idea.** Let $Q=\mathbb P(\cdot|A)$, $A$ a bad event with $\mathbb P(A)\ge e^{-\rho R}$. Write a field with law $Q$ as Brownian motion plus an adapted drift $U$ with $\mathbb E\int\|U_t\|^2dt\le2\rho R$ (Föllmer). Seen from a random point of $D(R)$ the drift has size $\sqrt\rho$. For a local bounded functional $\varphi$ of the field the change $\mathbb E_Q\varphi-\mathbb E\varphi$ is computed by the Itô formula applied twice. The part linear in the drift contains only the diagonal part of the second derivative of $\mathbb E\varphi$, and this part is 0 because $\varphi$ is invariant under rotations and under $F\mapsto\lambda F$. The rest is quadratic, $O(\rho)$, for every bounded $\varphi$, without any smoothness. So $N(R)$, which is a sum of bounded local functionals of different ranges, changes by $O(\rho\log(1/\rho))R^2$.
 
-Notation: $C$ is an absolute constant, $C(m,s_0)$ depends only on $m$ and $s_0$; $⨍_{D(R)}$ is the mean over $D(R)$; $\langle\cdot,\cdot\rangle$, $|\cdot|$ are Euclidean, $|\cdot|_{HS}$ is the Hilbert–Schmidt norm; $J_n$ is the Bessel function.
+Notation: $C$ is an absolute constant, $C(m,s_0)$ depends only on $m$ and $s_0$; $⨍_{D(R)}=(\pi R^2)^{-1}\int_{D(R)}$ is the mean over $D(R)$; $\langle\cdot,\cdot\rangle$, $|\cdot|$ are Euclidean, $|\cdot|_{HS}$ is the Hilbert–Schmidt norm; $J_n$ is the Bessel function.
 
 ### 4.1 Windows
 
@@ -120,7 +120,7 @@ $$\mathbb E\int_0^1\|U_t\|^2dt\le2\rho R,\qquad \mathbb E\int_0^1\int_{D(2R)}|\P
 
 ### 4.3 Local entropy
 
-**Lemma 4.2.** (a) The law of the path $(\Pi_xX_t)_{0\le t\le1}$ has relative entropy at most $h_x=\frac12\mathbb E\int_0^1|\Pi_xU_t|^2dt$ with respect to the Wiener measure $\mathbb W_m$ on $C([0,1];E_m)$, and $⨍_{D(R)}h_xdx\le(2m+1)C_0\rho$.
+**Lemma 4.2.** (a) For a.e. $x$ the law of the path $(\Pi_xX_t)_{0\le t\le1}$ has relative entropy at most $h_x=\frac12\mathbb E\int_0^1|\Pi_xU_t|^2dt$ with respect to the Wiener measure $\mathbb W_m$ on $C([0,1];E_m)$, and $⨍_{D(R)}h_xdx\le(2m+1)C_0\rho$.
 (b) If $H(Q'|P')\le h$ and $P'(\mathcal E)\le p\le e^{-4}$, then $Q'(\mathcal E)\le\sqrt p+4h/\log(1/p)$.
 (c) If $\mathcal E\subset C([0,1];E_m)$ and $\mathbb W_m(\mathcal E)\le p\le e^{-4}$, then $⨍_{D(R)}\mathrm{Prob}\{\Pi_xX_\cdot\in\mathcal E\}dx\le\sqrt p+4(2m+1)C_0\rho/\log(1/p)$.
 
@@ -157,7 +157,7 @@ Integrate over $x\in D$: $\pi R^2\big(⨍_D\mathbb E\varphi_{t_1}(\Pi_xX_{t_1})d
 *Step 4 (splitting $T_1$).* Let $g_r(x)=1_D(x)\nabla^2\varphi_r(\Pi_xX_r)$, a symmetric matrix on $E_m$, and $M_r=\chi_L*g_r$, $G_r=g_r-M_r$. Then $T_1=T_{1a}+T_{1b}$,
 $$T_{1a}=\int_0^{t_1}\mathbb E\int\Big\langle\int_0^tG_r(x)d\Pi_xB_r,\Pi_xU_t\Big\rangle dx\,dt,\qquad T_{1b}=\int_0^{t_1}\mathbb E\int\Big\langle\int_0^tM_r(x)d\Pi_xB_r,\Pi_xU_t\Big\rangle dx\,dt .$$
 
-*Step 5 ($T_{1a}=o(R^2)$).* For a bounded matrix function $g$ with compact support let $\mathcal G[g]=\int\Pi_x^*g(x)\Pi_x\,dx:H\to H$. Then $T_{1a}=\int_0^{t_1}\mathbb E\langle\int_0^t\mathcal G[G_r]dB_r,U_t\rangle_Hdt$. On the complexification $L^2(\sigma)$ the operator $\mathcal G[g]$ has the kernel $\sum_{n,n'}\omega^{-n}\omega'^{n'}\hat g_{nn'}(\omega-\omega')$, $\hat g(\xi)=\int g(x)e^{-i\xi\cdot x}dx$, so
+*Step 5 ($T_{1a}=o(R^2)$).* For a bounded matrix function $g$ with compact support let $\mathcal G[g]=\int\Pi_x^*g(x)\Pi_x\,dx:H\to H$. Then $T_{1a}=\int_0^{t_1}\mathbb E\langle\int_0^t\mathcal G[G_r]dB_r,U_t\rangle_Hdt$ (stochastic Fubini; $G_r$ is bounded for $r\le t_1$ and has compact support). On the complexification $L^2(\sigma)$ the operator $\mathcal G[g]$ has the kernel $\sum_{n,n'}\omega^{-n}\omega'^{n'}\hat g_{nn'}(\omega-\omega')$, $\hat g(\xi)=\int g(x)e^{-i\xi\cdot x}dx$, so
 $$\|\mathcal G[g]\|_{HS}^2\le(2m+1)^2\iint|\hat g(\omega-\omega')|_{HS}^2\,d\sigma(\omega)d\sigma(\omega').\tag{4.7}$$
 *Claim:* for $u\in L^2(\mathbb R^2)$ supported in $D(2R)$,
 $$\iint|\hat u(\omega-\omega')|^2d\sigma d\sigma'\le C\int|\hat u(\zeta)|^2\big(|\zeta|^{-1}+R^{1/2}\big)d\zeta .\tag{4.8}$$
@@ -181,7 +181,7 @@ $$\sqrt6\int_0^1V(t)\Big[\int_0^t\Big(\int_0^r(1-r')^{-3/2}V(r')dr'\Big)^2dr\Big
 
 *Step 7.* Altogether $\pi R^2|⨍_D\mathbb E\varphi_{t_1}(\Pi_xX_{t_1})dx-\mathbb E\varphi(\Pi_0F)|\le(2\sqrt2+\sqrt6)\|V\|^2+C(m,s_0)R^{15/8}$. Divide by $\pi R^2$, use the bound for $\|V\|^2$ and Step 1, and let $R$ be large. ∎
 
-*Remark.* All assumptions are used. For $\varphi$ which is not homogeneous the term (i) is of order $\sqrt\rho R^2$; e.g. for $\int_{D(R)}(F^2-1)$ the probability of a deviation $\varepsilon\pi R^2$ is $e^{-c\varepsilon^2R}$, so the power 2 is correct there.
+*Remark (the invariances are needed).* If $\varphi$ is not homogeneous, $\mathrm{tr}M_0\ne0$ in general and the term (i) is of order $\sqrt\rho R^2$. Example: for $\int_{D(R)}(F^2-1)dx$ replace $F$ by $(1+\varepsilon)F$; on $D(R)$ this costs an entropy of order $\varepsilon^2R$, so a deviation $\varepsilon\pi R^2$ has probability at least $e^{-C\varepsilon^2R}$, and the power is 2. So a proof of Theorem 1 must use that nodal sets do not change under $F\mapsto\lambda F$.
 
 ### 4.6 Decomposition of $N(R)$ by diameters
 
@@ -237,4 +237,21 @@ Now let $\rho=c\,\varepsilon/\log(1/\varepsilon)$, $R\ge R_2(\rho)$, and let $A$
 
 1. The two sources of the logarithm are the range $\ell_0\sim\log(1/\rho)$ of the basic window and the number of dyadic scales of diameters between $1$ and $1/\rho$. Together with Theorem 2 the exact order of the exponent is between $\varepsilon R/\log(1/\varepsilon)$ and $\varepsilon R$ (for $R\ge R_0(\varepsilon)$).
 2. $R_0(\varepsilon)$ is not effective here because of Step 1 of Proposition 4.3 (martingale convergence for a discontinuous $\varphi$); it could be made effective with the instability estimate.
-3. Numerical check of the cancellation in Step 6(i) (evidence only, not used): `code_blind_A/second_order_check.py`; see `second_order_check.txt`.
+3. Numerical checks (evidence only, not used): `code_blind_A/second_order_check.py` (the density of nodal components for the spectral measure $(1+\eta\cos2\theta)d\sigma$ has no linear term in $\eta$), `code_blind_A/inequality_checks.py` (constants in (4.2), (4.5), (4.6), (4.8)).
+
+## 5. Special cases and consistency
+
+* *Small $R$.* The restriction $R\ge R_0(\varepsilon)$ is natural: $\mathbb EN(R)/(\pi R^2)-\kappa$ is of order $1/R$ in general (components cut by the boundary), so for $\varepsilon\ll1/R$ the probability in Theorem 1 is not small; there the right side is $\ge1$ for small $c$ anyway.
+* *Fixed $\varepsilon$.* Both theorems give $e^{-c(\varepsilon)R}$, the known order in $R$.
+* *Theorem 1 against Theorem 2.* $c\varepsilon/\log^{5/2}(1/\varepsilon)\le C\varepsilon$: no contradiction, and Theorem 1' is still compatible with Theorem 2.
+* *Range of $\varepsilon$ in Theorem 2.* $\varepsilon_0<\kappa$ is needed (the event is empty for $\varepsilon\ge\kappa$); this is covered by "there are absolute constants".
+
+## 6. Literature (searched after the proofs were written, 04:53–05:00 PT)
+
+* F. Nazarov, M. Sodin, *On the number of nodal domains of random spherical harmonics*, Amer. J. Math. 131 (2009), arXiv:0706.2409: exponential concentration for spherical harmonics with $c(\varepsilon)\gtrsim\varepsilon^{15}$, and $\mathbb P\{N<\kappa' n^2\}\ge e^{-C(\kappa')n}$ for small $\kappa'$; they ask to reduce the power 15.
+* Y. Rozenshein, IMRN 2017, arXiv:1604.00638: arithmetic random waves, power $(d+2)^2-1$, i.e. 15 for $d=2$.
+* L. Priya, *Concentration for nodal component count of Gaussian Laplace eigenfunctions*, arXiv:2012.10302 (Ann. Inst. H. Poincaré Probab. Statist.): for the random plane wave $\mathbb P\{|N(R)/\pi R^2-\kappa|>\varepsilon\}\le Ae^{-a\varepsilon^{16}R}$ for all $R$, and a lower bound $e^{-C R}$ for the event that $N(R)/\pi R^2$ is below a small constant.
+* D. Beliaev, M. McAuley, S. Muirhead, arXiv:2303.07823: $\mathrm{Var}\,N(R)\le cR^{7/2}$ for the random plane wave; arXiv:1908.10708: at certain non-zero levels the variance is at least $cR^3$ (consistent with the remark after Proposition 4.3: without homogeneity the behaviour is different).
+* The representation of the relative entropy by the Föllmer drift: H. Föllmer (1985); J. Lehec, Ann. Inst. H. Poincaré Probab. Statist. 49 (2013), arXiv:1006.3028. A proof of the part that is used is given in Lemma 4.1.
+
+I found no published result with the power 1 of $\varepsilon$ (or any power below 15) and no published lower bound with the correct dependence on $\varepsilon$. No search result showed text from a copy of this repository.

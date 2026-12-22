@@ -1,0 +1,8 @@
+(4.2) R=   10  C0 >= 2.0267
+(4.2) R=   40  C0 >= 2.0031
+(4.2) R=  160  C0 >= 2.0056
+(4.6) largest ratios found: 1.972 (bound 2), 0.991 (bound 1)
+(4.8) sup nu(D)/(r min(1,r/|zeta|)) = 0.304, sup nu(D)/r^{3/2} = 0.104
+(4.5) m= 3  HS norms found: 1.011 (bound 1.414), 1.513 (bound 2.449)
+(4.5) m= 9  HS norms found: 1.041 (bound 1.414), 1.512 (bound 2.449)
+(4.5) m=21  HS norms found: 1.085 (bound 1.414), 1.513 (bound 2.449)

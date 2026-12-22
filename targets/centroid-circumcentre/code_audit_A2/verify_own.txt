@@ -1,0 +1,17 @@
+d=3  h in [0.7961100227457224,0.7961100227457274]  c_d=0.597082517059  eps=0.61166993  (I) ok, eps^2 L_d >= 0.0179   (III) ok, margin 0.0104
+d=4  h in [0.8620520440153222,0.8620520440153284]  c_d=0.689641635212  eps=0.55179182  (I) ok, eps^2 L_d >= 0.0357   (II) ok, margin 0.0015
+d=5  h in [0.8977486203824612,0.8977486203824663]  c_d=0.748123850319  eps=0.51125690  (I) ok, eps^2 L_d >= 0.1373   (II) ok, margin 0.0677
+d=200  h in [0.9991828301508832,0.9991828301510263]  c_d=0.994211771294  eps=0.16343397  (I) ok, eps^2 L_d >= 0.0627   (II) ok, margin 0.3652
+d=400  h in [0.9996706290804515,0.9996706290807014]  c_d=0.997177684868  eps=0.13174837  (I) ok, eps^2 L_d >= 0.0447   (II) ok, margin 0.3644
+d=600  h in [0.9998066493230555,0.9998066493234962]  c_d=0.998143077527  eps=0.11601041  (I) ok, eps^2 L_d >= 0.2212   (II) ok, margin 0.1488
+d=800  h in [0.9998675675420577,0.9998675675427214]  c_d=0.998619293426  eps=0.10594597  (I) ok, eps^2 L_d >= 0.2154   (II) ok, margin 0.1475
+d from 3 to 999: ALL VERIFIED   boxes 95748, relative width of 1-h at most 6.1e-09, eps at most 0.6117, min (I) 0.0179 at d=3, min margin (II) 0.0015 at d=4
+d from 1000 to 3000: ALL VERIFIED   boxes 192096, relative width of 1-h at most 8.0e-08, eps at most 0.0987, min (I) 0.1933 at d=3000, min margin (II) 0.1411 at d=3000
+d=5000  h in [0.9999882111497488,0.9999882111535188]  c_d=0.999788253501  eps=0.05894425  (I) ok, eps^2 L_d >= 0.1867   (II) ok, margin 0.1387
+d from 5000 to 5000: ALL VERIFIED   boxes 96, relative width of 1-h at most 3.2e-07, eps at most 0.0589, min (I) 0.1867 at d=5000, min margin (II) 0.1387 at d=5000
+d=10000  h in [0.9999952921032861,0.9999952921098841]  c_d=0.999895302576  eps=0.04707897  (I) ok, eps^2 L_d >= 0.1790   (II) ok, margin 0.1358
+d from 10000 to 10000: ALL VERIFIED   boxes 96, relative width of 1-h at most 1.4e-06, eps at most 0.0471, min (I) 0.1790 at d=10000, min margin (II) 0.1358 at d=10000
+d=30000  h in [0.9999989036627694,0.9999989036830782]  c_d=0.999965571487  eps=0.03289012  (I) ok, eps^2 L_d >= 0.1697   (II) ok, margin 0.1319
+d from 30000 to 30000: ALL VERIFIED   boxes 96, relative width of 1-h at most 1.9e-05, eps at most 0.0329, min (I) 0.1697 at d=30000, min margin (II) 0.1319 at d=30000
+d=100000  h in [0.9999997785244793,0.9999997785968304]  c_d=0.999989778663  eps=0.02214755  (I) ok, eps^2 L_d >= 0.1620   (II) ok, margin 0.1282
+d from 100000 to 100000: ALL VERIFIED   boxes 96, relative width of 1-h at most 3.3e-04, eps at most 0.0221, min (I) 0.1620 at d=100000, min margin (II) 0.1282 at d=100000

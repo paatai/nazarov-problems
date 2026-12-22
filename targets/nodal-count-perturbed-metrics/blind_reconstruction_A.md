@@ -37,3 +37,154 @@ F^{−1}(𝒞_l) has two components U_l and −U_l (annuli), and we choose Γ_c 
 (ii) *there is a set 𝖬 ⊂ ℕ of lower density ≥ 1 − 3κ_1 − ς_0 that has the property stated in Theorem 5 (for g_t instead of g_ε).*
 
 **1.4 Theorem A ⇒ Theorems 1, 2(a), 5.** In Section 2 we construct, for given δ, an even polynomial f with κ_1 ≤ δ/10, ν ≥ 1−δ/10, C_*δ_2 ≤ δ/2. Take ς_0 = δ/10 and 𝒲 = ∪_{0<ε<ε_0}𝒲_ε. This is Theorem 2(a), even with δ/2-poor eigenvalues and the bound 1 − δ/2. For Theorem 1 apply it to g = g_ε = e^{2εf}g_0: e^{2tf}g_ε = g_{ε+t}. So almost every point of the interval (ε−t_{g_ε}, ε+t_{g_ε}) has the property, and countably many of these intervals cover (0,ε_0). In the same way (ii) gives Theorem 5.
+
+## 2. The polynomial of Theorem 1
+
+**2.1 Funk transform.** The map f ↦ f̄ multiplies the spherical harmonics of degree 2j by P_{2j}(0) ≠ 0 and kills odd degrees. So for every even polynomial F there is an even polynomial f with f̄ = F on S. The restrictions of even polynomials are dense in the even functions in C³(S). So it is enough to construct F.
+
+**2.2 A smooth model F_0.** Let p be the north pole, θ ∈ [0,π] the polar angle, φ the longitude. Let η_1 ∈ (0,1/10) be small and 0 < κ ≤ sin²(2η_1)/8. Let G be a smooth π-periodic function of φ with G(0) = −1 (minimum), G(π−κ) = 1 (maximum), G′ > 0 between 0 and π−κ, G′ < 0 between π−κ and π, such that G′ = 2/(π−κ) on the rising branch and G′ = −2/κ on the falling branch wherever |G| ≤ 1−η_1/2 (a saw-tooth function with rounded corners). Let χ(θ) = χ(π−θ) be smooth, 0 for θ ≤ η_1/2, 1 for η_1 ≤ θ ≤ π/2, with χ′ > 0 where 0 < χ < 1, θ < π/2. Put F_0 = χ(θ)G(φ). It is smooth, and even because the antipodal map is (θ,φ) ↦ (π−θ,φ+π). Let 𝒞⁰ = [−1+η_1,−η_1] ∪ [η_1,1−η_1].
+
+*(A1) for F_0, 𝒞⁰.* On {F_0 = c}, c ∈ 𝒞⁰, either G′ ≠ 0, or |G| = 1 and then 0 < χ = |c| < 1, χ′ ≠ 0. So dF_0 ≠ 0. Let c > 0 and χ(θ_c) = c, θ_c < π/2. For θ_c < θ < π−θ_c the equation G(φ) = c/χ(θ) has one solution φ_1(θ) on the rising branch and one solution φ_2(θ) on the falling branch in (0,π); they meet at θ = θ_c, π−θ_c. So in {0 < φ < π} the level set is one simple closed curve Γ_c, and the rest of it is −Γ_c. For c < 0 the same holds with (−κ,π−κ) instead of (0,π).
+
+*Domination for F_0.* Let |θ_x − π/2| ≥ 2η_1. For ζ ∈ C_x, |cos θ(ζ)| ≤ sin θ_x, so C_x lies in {2η_1 ≤ θ ≤ π−2η_1}, where F_0 = G(φ). C_x avoids the poles, φ is a coordinate on it, and dφ/ds = |cos θ_x|/sin²θ. So F_0 = c ∈ 𝒞⁰ at exactly one point ζ_1 of the rising and one point ζ_2 of the falling branch of Γ_c, and at −ζ_1, −ζ_2. We have |∂_sF_0| = |G′|dφ/ds ≥ ½ sin 2η_1 where |G| ≤ 1−η_1/2, and |F_0−c| ≥ η_1/2 elsewhere; and
+|∂_sF_0(ζ_2)|/|∂_sF_0(ζ_1)| = ((π−κ)/κ)·sin²θ(ζ_1)/sin²θ(ζ_2) ≥ (2/κ)sin²(2η_1) ≥ 16.
+So x ∈ X_c(3,η_1/2) for F_0 and all c ∈ 𝒞⁰.
+
+*Areas.* The set {F_0 ∉ 𝒞⁰} lies in the caps θ < η_1, θ > π−η_1 and in {|G| < η_1} ∪ {|G| > 1−η_1}; its area is ≤ Cη_1 (the falling branch has φ-length κ ≤ η_1 per period). The set {|θ_x−π/2| < 2η_1} has area ≤ 8πη_1.
+
+**2.3 The polynomial.** Let F be an even polynomial that is close to F_0 in C²(S). The properties of 2.2 are stable: dF ≠ 0 and the structure (A1) on F^{−1}(𝒞⁰); and for all x with |θ_x−π/2| ≥ 2η_1 and c ∈ 𝒞⁰ we have |F−c|+|∂_sF| ≥ η_1/4 on C_x, C_x∩Γ_c has exactly two points, and the ratio of the derivatives is ≥ 9 (all these x, c form a compact set, all zeros of F_0−c on C_x are simple with a uniform lower bound of the derivative, and |F_0−c| is bounded below away from them). So x ∈ X_c(2,η_1/4), and |S∖X_c| ≤ 8πη_1 =: δ_2.
+
+*(A2).* a is real-analytic near 𝒞⁰. Suppose that a″ ≡ 0 on one of the two intervals. Replace F by Ψ(F), Ψ(c) = c + rc², r small. The level curves and the ratios of the derivatives do not change, and a is replaced by a∘Ψ^{−1}. If (a∘Ψ_r^{−1})″ ≡ 0 for two values r, r′ on the same interval, then an affine function of c + rc² is equal to an affine function of c + r′c², and r = r′. So for all but at most two values of r we have a″ ≢ 0 on both intervals. Hence a″ has finitely many zeros on 𝒞⁰. Remove small open intervals around them: 𝒞 ⊂ 𝒞⁰ is admissible, and κ_1 ≤ C′η_1.
+
+With 𝒞_d = 𝒞, ν = 1−κ_1 and η_1 small we get κ_1 ≤ δ/10, ν ≥ 1−δ/10 and C_*δ_2 ≤ δ/2. ∎
+
+## 3. Theorem 3
+
+Let f = Σd_ix_i² + sx_1⁴, d_1 < d_2 < d_3. The mean over C_ζ of x_i² is (1−ζ_i²)/2, that of x_1⁴ is (3/8)(1−ζ_1²)². So with α = d_2−d_1 > 0, β = d_3−d_2 > 0, p = 3s/4
+
+F = f̄ = const − ½E, E(ζ) = −αζ_1² + βζ_3² − p(1−ζ_1²)².
+
+We use levels of E instead of levels of F; this is an affine change. For small |p| the critical points of E are ±e_1 (minima), ±e_2 (nondegenerate saddles, E = −p), ±e_3 (maxima): this is clear for p = 0, the critical points are nondegenerate, and by symmetry they stay at ±e_i.
+
+**3.1 Admissible levels.** For −α < c < −p the set {E < c} is the union of two disjoint discs around ±e_1, for −p < c < β−p the set {E > c} is the union of two discs around ±e_3. So (A1) holds for every compact set of regular levels. The function a is real-analytic on both open intervals, and a′ = ±(2π)^{−1}∫_{Γ_c}dℓ/|∇E| tends to ±∞ (like a logarithm) at the saddle level. So a″ ≢ 0 on both intervals, and its zeros are isolated. So there are admissible sets 𝒞 with κ_1 as small as we like, and they can be chosen to contain a given compact interval on which a″ ≠ 0.
+
+**3.2 The separatrix.** E = −p means βζ_3² = ζ_1²(α−2p+pζ_1²), i.e. ζ_3 = σκζ_1, σ = ±1, κ = ((α−2p+pw)/β)^{1/2}, w = ζ_1². Let x ∈ S, x_2 ≠ 0. On C_x we have x_2ζ_2 = −(x_1+σκx_3)ζ_1; with |ζ| = 1 this gives
+
+(3.1) w·Den = x_2², Den = (1−x_3²) + κ²(1−x_1²) + 2σκx_1x_3.
+
+For small |p| there is exactly one solution w = w_σ for each σ. So C_x meets each of the arcs {ζ_3 = σκζ_1, ζ_1 > 0} once. The derivative along C_x is ∇E·(x×ζ). Insert ζ_2, ζ_3 and use βκ² = α−2p+pw:
+
+(3.2) A_σ := |∂_sE| = 2βκ|x_2|·|1 + (pw²/(βx_2²))·((1−x_1²) + σx_1x_3/κ)|.
+
+[In detail: x_2ζ_3−x_3ζ_2 = (ζ_1/x_2)(σκ(1−x_1²)+x_1x_3), x_1ζ_2−x_2ζ_1 = −(ζ_1/x_2)((1−x_3²)+σκx_1x_3), and ∂_sE = (−2α+4p−4pw)ζ_1(x_2ζ_3−x_3ζ_2) + 2βζ_3(x_1ζ_2−x_2ζ_1) = −(w/x_2)·2βσκ·(Den + (pw/β)((1−x_1²)+σx_1x_3/κ)).]
+
+For p = 0 both amplitudes are 2(αβ)^{1/2}|x_2|: they are equal for every x, which is the reason for the term sx_1⁴. For p ≠ 0, log(A_+/A_−) = p(D_1(x)+O(p)), uniformly on {|x_2| ≥ η_1}, where with κ_0² = α/β and w_± from (3.1) with κ = κ_0
+
+D_1(x) = (w_+−w_−)/(2α) + (βx_2²)^{−1}[w_+²((1−x_1²)+x_1x_3/κ_0) − w_−²((1−x_1²)−x_1x_3/κ_0)].
+
+D_1 is real-analytic on {x_2 ≠ 0}. For x_1x_3 → 0 (x_1² , x_3² fixed up to o(1)), with D_0 = (1−x_3²)+κ_0²(1−x_1²): w_± = (x_2²/D_0)(1∓2κ_0x_1x_3/D_0+…), and
+
+D_1 = −8κ_0³(1−x_1²)x_2²·x_1x_3/(αD_0³)·(1+o(1)).
+
+[The terms −2κ_0/(αD_0) and +2κ_0/(αD_0), multiplied by x_1x_3x_2²/D_0, cancel; the remaining term is the one written.] So D_1 ≢ 0 on {x_2 > 0} and on {x_2 < 0}, and {D_1 = 0} is a null set. `check_theorem3.py` confirms (3.2) and D_1 numerically.
+
+**3.3 Domination near the separatrix.** Given δ, let C_*δ_2 = δ. Choose η_1, η_2 > 0 so that Y = {|x_2| ≥ η_1, |D_1| ≥ η_2} satisfies |S∖Y| < δ_2. For x ∈ Y the circle C_x stays away from ±e_2. For p = 0, E|_{C_x} is a quadratic form on the plane x^⊥ whose zeros have derivative 2(αβ)^{1/2}|x_2|; so |E|+|∂_sE| ≥ c(η_1) > 0 on C_x. So there is s_0 > 0 such that for 0 < |s| < s_0 and x ∈ Y, with some τ_0 > 0: |E+p|+|∂_sE| ≥ 2τ_0 on C_x and |log(A_+/A_−)| ≥ ½|p|η_2. Fix such an s. For levels c near −p the curve Γ_c (around e_1 if c < −p, around e_3 if c > −p) consists, away from ±e_2, of two arcs that converge in C¹ to two arcs of the separatrix; one of the two may be the reflection −(·) of an arc above, which changes nothing, since E is even. By uniform continuity on the compact set Y there is c_1(s) > 0 with Y ⊂ X_c(η,τ_0), 2log(1+η) = ¼|p|η_2, for 0 < |c+p| ≤ c_1(s).
+
+Let 𝒞_d be a compact interval of positive length in {0 < |c+p| < c_1(s)} on which a″ ≠ 0. Then ν > 0. Choose an admissible 𝒞 ⊃ 𝒞_d with κ_1 ≤ ν/8, and ς_0 = ν/4. Theorem A for g = g_ε gives liminf 𝔭_δ(g_t;X) ≥ ν/2 =: c for almost every t near 0, and the covering argument of 1.4 gives Theorem 3. ∎
+
+## 4. Invariant tori
+
+In Sections 4 and 5, C, c > 0 and o(1) (ε → 0) are uniform in all parameters and do not depend on ε. Fix p ≥ 33 (later also p ≥ p(N_0), Section 6), ℓ = p+8, m = 4ℓ+2, g_ε = e^{2εf}g_0 and
+𝒲_ε = {g ∈ ℳ : ‖g−g_ε‖_{C^{ℓ+1}} < ε^m}. This set is open and contains g_ε.
+
+**4.1 Averaging.** *There are ε_1 > 0 and a smooth family χ_ε, 0 ≤ ε ≤ ε_1, of symplectic diffeomorphisms of T*S∖0 that commute with the dilations in ξ and with σ, χ_0 = id, such that*
+
+(4.1) G_{g_ε}∘χ_ε = A(1−εF_ε(ζ)) + ε^mR_ε,
+
+*where F_ε ∈ C^∞(S) is even and smooth in ε ∈ [0,ε_1], F_0 = F, and R_ε is smooth in all variables and homogeneous of degree 1.*
+Proof. Suppose that G_{g_ε}∘χ^{(j)}_ε = A + Σ_{i<j}ε^iB_i + ε^jR^{(j)}_ε with Φ-invariant B_i (for j = 1: χ^{(1)} = id, R^{(1)}_0 = −fA). Let B_j be the mean of R = R^{(j)}_0 over the orbits of Φ and w = (2π)^{−1}∫_0^{2π}s(R−B_j)∘Φ_sds. Then X_Aw = R−B_j, and w is homogeneous of degree 1. Put χ^{(j+1)} = χ^{(j)}∘exp(ε^jX_w). Since X_wA = −X_Aw, the new term of order ε^j is R−(R−B_j) = B_j, and the terms B_i change only by O(ε^{i+j}). If R∘σ = R, then B_j∘σ = B_j and w∘σ = −w (substitute s → 2π−s and use Φ_s∘σ = σ∘Φ_{−s}); as σ is antisymplectic, exp(ε^jX_w) commutes with σ. An invariant function that is homogeneous of degree 1 is A·b(ζ), and b is even if it is σ-invariant. The first term is −A·f̄(ζ). ∎
+
+**4.2 Averages of f.** Let Z_ε be the homogeneous function of degree 1 with ∂_εχ_ε = X_{Z_ε}∘χ_ε. We have ∂_εG_{g_ε} = −fG_{g_ε}. So (4.1) gives
+
+(4.2) (fG_{g_ε})∘χ_ε = A·∂_ε(εF_ε)(ζ) − ∂_ε(ε^mR_ε) + (X_{Z_ε}G_{g_ε})∘χ_ε.
+
+Let g ∈ 𝒲_ε, and let μ be a probability measure on {G_g = 1} that is invariant under the geodesic flow of g. Then ∫X_ZG_gdμ = −∫X_{G_g}Zdμ = 0 for every smooth Z. As G_g−G_{g_ε} = O(ε^m) in C^{ℓ+1},
+
+(4.3) ∫f dμ = ∫𝔮 d(χ_ε^{−1})_*μ, 𝔮 = A·∂_ε(εF_ε)(ζ) + ε^{m−1}R̃, ‖R̃‖_{C^ℓ} ≤ C near {A = 1}.
+
+**4.3 Action–angle coordinates.** Let 𝒞′ ⊃ 𝒞 be as in 1.2. For small ε, F_ε has on 𝒞′ the properties (A1), (A2) with curves Γ_c^ε close to Γ_c, functions a_ε close to a (in C^∞) and annuli U_l^ε. Let k_ε = a_ε^{−1}, k = a^{−1} (on each a(𝒞′_l)). On the cone 𝒰_l = {ζ ∈ U_l^ε} put I_1 = A, I_2 = A·a_ε(F_ε(ζ)).
+*There are functions θ: 𝒰_l → 𝕋², homogeneous of degree 0 and smooth also in ε, such that Θ_ε = (θ,I) is a diffeomorphism onto 𝕋² × {I_1 > 0, I_2/I_1 ∈ a_ε(𝒞′_l)} and α = I_1dθ_1+I_2dθ_2.*
+Proof. On the torus {A = a, F_ε = c} let γ_1 be a fibre of ζ and γ_2 the boundary of a section of the circle bundle ζ over the closed disc D_c^ε. They generate H_1. ∮_{γ_1}α = 2πa. The form dα on {A = a} is the pull-back of ±a·(area form of S): it is a multiple of it by SO(3)-invariance, and the factor follows from the volume 8π² of {A = 1}. So ∮_{γ_2}α = 2πa·a_ε(c) with the right orientation. By the Arnold–Liouville theorem I_1, I_2 are action variables: their flows are 2π-periodic and give a free action of 𝕋² whose orbits are these tori. The flows preserve α and α(X_{I_j}) = I_j, by homogeneity. Take a curve b(ρ) in {I_1 = 1} with I_2(b(ρ)) = ρ; replacing b(ρ) by its image under the flow of X_{I_1} for a time τ(ρ) we get α(ḃ) = 0. The cone over this curve is a section s(I) with s^*α = 0. Then (θ,I) ↦ exp(θ_1X_{I_1}+θ_2X_{I_2})(s(I)) is the inverse of Θ_ε. ∎
+
+For g ∈ 𝒲_ε let 𝖦 = G_g∘χ_ε∘Θ_ε^{−1}. By (4.1), 𝖦(θ,I) = I_1(1−εk_ε(I_2/I_1)) + ε^mR(θ,I) with ‖R‖_{C^ℓ} ≤ C for ½ ≤ I_1 ≤ 2.
+
+**4.4 The rescaled cover.** The twist of 𝖦 is only of size ε. To get a KAM problem with uniform constants, let N = ⌈1/ε⌉, ν_ε = Nε ∈ [1,1+ε), and pass to the N-fold cover θ_1 = Nψ_1, θ_2 = ψ_2 with I_1 = 1+𝒥_1/N, I_2 = 𝒥_2; dθ∧dI = dψ∧d𝒥. Let 𝖡(ψ,𝒥) = N(𝖦−1). Then, on 𝕋²×𝒟, 𝒟 = {|𝒥_1| ≤ 3+3sup|k|, 𝒥_2 ∈ a_ε(𝒞′_l)},
+
+(4.4) 𝖡 = 𝖡⁰_ε(𝒥) + O(ε^{m−ℓ−1}) in C^ℓ, 𝖡⁰_ε = 𝒥_1 − ν_ε(1+𝒥_1/N)k_ε(𝒥_2/(1+𝒥_1/N)) → 𝖡_* := 𝒥_1−k(𝒥_2) in C^∞.
+
+(Each derivative in ψ_1 costs a factor N.) X_𝖡 is N times the lift of X_𝖦. Let 𝖫 = 𝖡+½𝖡². The Hessian of 𝖡_*+½𝖡_*² on {𝖡_* = 0} is the matrix with rows (1,−k′), (−k′,k′²−k″); its determinant is −k″(𝒥_2) ≠ 0.
+
+For r ∈ a_ε(𝒞_l) let 𝒥^r = (j_ε(r),r) be the point with 𝖡⁰_ε(𝒥^r) = 0, and ω^r = ∇𝖡⁰_ε(𝒥^r) = (1,−k′(r))+o(1), in C¹ with respect to r. Let γ_0 ∈ (0,1/10) and
+
+𝓡_l = {r ∈ a_ε(𝒞_l) : |q·ω^r| ≥ γ_0|q|^{−2} for all q ∈ ℤ²∖0}, 𝓡 = ⊔_l𝓡_l (disjoint union).
+
+𝓡_l is compact. As r ↦ ω_2^r/ω_1^r has a derivative ≈ −k″ ≠ 0, |a_ε(𝒞_l)∖𝓡_l| ≤ CΣ_{q_2≠0}Σ_{|q_1|≤C|q_2|}γ_0|q_2|^{−1}|q|^{−2} ≤ Cγ_0.
+
+**Proposition 1.** *Let 0 < ε < ε_0(γ_0), g ∈ 𝒲_ε, r ∈ 𝓡_l. There is a C^∞ torus T_r = T_r^g ⊂ {G_g = 1}, invariant under the geodesic flow of g, such that the preimage of Θ_ε(χ_ε^{−1}(T_r)) in the cover is*
+
+T̃_r = {(ψ,𝒥) : ψ = φ+v_r(φ), 𝒥 = 𝒥^r+w_r(ψ), φ ∈ 𝕋²}, ‖v_r‖_{C^p}+‖w_r‖_{C^p} ≤ Cε³,
+
+*v_r and w_r are 2π/N-periodic in the first variable, and X_𝖡 = λ_rω^r·∂_φ on T̃_r with |λ_r−1| ≤ Cε³.*
+
+*Proof.* We use [Sal, Theorem 2]: for n ≥ 2, τ > n−1, c_0 > 0, m_K > 0, ℓ > 2τ+2+m_K, M ≥ 1, ϱ > 0 there are ε_*, C > 0 such that: if |q·ω| ≥ (c_0|q|^τ)^{−1} for q ∈ ℤⁿ∖0, B_ϱ(0) ⊂ 𝒢, H ∈ C^ℓ(𝕋ⁿ×𝒢), ‖H‖_{C^ℓ} ≤ M, |(∫H_{yy}(x,0)dx)^{−1}| ≤ M and |H(x,0)−∫H(·,0)|+|H_y(x,0)−ω|e^{τ+1} < Me^ℓ for all x and some e ≤ ε_*, then H has an invariant torus x = u(φ), y = v(φ), φ̇ = ω, with |u−id|_{C^s} ≤ Ce^{m_K+1−s} (s ≤ m_K+1) and |v∘u^{−1}|_{C^s} ≤ Ce^{m_K+τ+1−s} (s ≤ m_K+τ+1), C depending on s, s and s+τ (resp. s) not integers.
+Take n = 2, τ = 2, m_K = p+1, H = 𝖫 with the origin shifted to 𝒥^r (and the period normalized), ω = ω^r, e = ε³, s = p+½. By (4.4) the left side of the last condition is ≤ Cε^{m−ℓ−1} = Cε^{3ℓ+1} < Mε^{3ℓ} for small ε. All constants are uniform. We get a torus T̃ with frequency ω^r for 𝖫, given by functions that are Cε³-small in C^p.
+*Deck transformation.* Let e_1 = (2π/N,0), S(ψ,𝒥) = (ψ+e_1,𝒥). S preserves 𝖫, and ST̃ is an invariant torus with the same frequency. In symplectic coordinates in which T̃ is the zero section with φ̇ = ω^r (see X_T in 5.1), ST̃ is given by functions u_1, v_1 with ‖∂u_1−1‖_{C⁰}+‖v_1∘u_1^{−1}‖_{C⁴} ≤ Cε³. The uniqueness theorem [Sal, Theorem 3] (for H of class C^{γ+τ+3}, H_x(x,0) = 0, H_y(x,0) = ω, the Hessian condition as above, and ‖∂u_1−1‖_{C⁰}, ‖v_1∘u_1^{−1}‖_{C^{γ+τ+1}} ≤ δ(n,τ,c_0,γ,M), 0 < γ < 1) says that v_1 = 0 and ∂u_1 = 1. So ST̃ = T̃, and S acts on T̃ as a translation φ ↦ φ+e′. On the universal cover u(φ)+e_1 = u(φ+e′); after N steps u(φ)+Ne_1 = u(φ+Ne′), and Ne_1 ∈ 2πℤ² gives Ne′ = Ne_1. So e′ = e_1: v_r = u−id and the torus are 2π/N-periodic in the first variable.
+*Level and dilation.* The flow on T̃ is minimal, so 𝖫, and hence 𝖡, is constant on T̃: 𝖡 = b, |b| ≤ Cε³. T̃ is the preimage of a torus T′ in 𝕋²×{I} on the level 𝖦 = 1+b/N, and X_𝖫 = (1+b)X_𝖡. As 𝖦 is homogeneous of degree 1 in I, T_r := the image of (1+b/N)^{−1}T′ is an invariant torus on {G_g = 1} with the same frequencies. In the cover the dilation is (𝒥_1,𝒥_2) ↦ ((𝒥_1−b)/(1+b/N), 𝒥_2/(1+b/N)); so the bounds persist, and λ_r = 1/(1+b). T_r is C^∞ by [Sal, Theorem 4] (H ∈ C^∞, u ∈ C^{s+1}, v ∈ C^s, s > 2τ+2, and det∫(∂u)^{−1}H_{yy}(∂u)^{−T} ≠ 0 imply u, v ∈ C^∞). ∎
+
+**4.5 Consequences.** Downstairs ϕ = (Nφ_1,φ_2) ∈ 𝕋² is a coordinate on T = T_r in which the geodesic flow is linear with the frequency vector ω_T = λ_r(ω_1^r,ω_2^r/N), and |q·ω_T| ≥ γ(ε)|q|^{−2}. μ_T = dϕ/(2π)² is the invariant probability measure. T is Lagrangian: the pull-back of dα is invariant under a minimal translation flow, so it has constant coefficients, and it is exact. Let J(T) = (2π)^{−1}(∮_{ϕ_1}α,∮_{ϕ_2}α) be the actions; J(T) is the mean of I over θ. Since α(X_G) = G = 1 on T, averaging gives
+
+(4.5) ω_T·J(T) = 1.
+
+Finally θ_1 = ϕ_1+Nv_{r,1}(ϕ_1/N,ϕ_2), θ_2 = ϕ_2+v_{r,2}, I = (1,r)+O(ε). So, as ε → 0, the embeddings ι_T(ϕ) converge in C¹, uniformly in r ∈ 𝓡 and g ∈ 𝒲_ε, to those of the tori T_c⁰ = {(x,ξ) : A = 1, ζ ∈ Γ_c}, c = k_ε(r), in their coordinates θ. We call c = k_ε(r) ∈ 𝒞 the label c(T) of T. As Γ_c∩(−Γ_c) = ∅, the distance of T_r and −T_{r′} is ≥ c > 0 if r, r′ ∈ 𝓡_l.
+
+## 5. Comparison of two tori
+
+Fix ε < ε_0, g ∈ 𝒲_ε. ⟨f⟩_T = ∫f dμ_T. Let J̃(T) be the mean of 𝒥 over T̃ with respect to ψ; J̃ = (N(J_1−1),J_2) by 4.4. ω̃_r = λ_rω^r is the frequency vector of X_𝖡 on T̃_r.
+
+**5.1 Straightening.** For T = T_r let X_T(φ,y) = (ψ,𝒥), ψ = φ+v_r(φ), 𝒥 = 𝒥^r+w_r(ψ)+(1+Dv_r(φ))^{−⊤}y. X_T is symplectic, because w_r·dψ is closed (T is Lagrangian). T̃_r = {y = 0}, 𝖡 = 0 and X_𝖡 = ω̃_r·∂_φ there. So
+
+(5.1) 𝖡∘X_T(φ,y) = ω̃_r·y + ½Q(φ,y)y·y, ‖Q‖_{C^{p−1}} ≤ C; and 𝖡∘X_T(φ,y) → 𝖡_*(𝒥^r+y) in C² as ε → 0.
+
+Let r′ ∈ 𝓡_l (same l), T′ = T_{r′}. Then T̃_{r′} is the graph y = Y(φ), Y = (1+Dv_r)^⊤[𝒥^{r′}−𝒥^r+(w_{r′}−w_r)∘ψ]. The form Y·dφ is closed, so Y = Δ+∇S with Δ = J̃(T′)−J̃(T) and a periodic S; ‖Y‖_{C^{p−1}} ≤ C, and ‖∇S‖_{C⁰} ≤ C(|r−r′|+ε³).
+
+**Lemma 2.** *There is d_0 > 0 such that for |r−r′| ≤ d_0 and ε < ε_0*
+(a) ‖Y−Δ‖_{C⁰} ≤ C|Δ|^{7/4}, |ω̃_r·Δ| ≤ C|Δ|²;
+(b) Δ_2 = (r′−r)(1+o(1)+O(|r′−r|^{3/4})), |Δ_1|+|ω̃_{r′}−ω̃_r| ≤ C|r′−r|;
+(c) ⟨f⟩_{T′}−⟨f⟩_T = (k′(r)+o(1)+O(|r′−r|^{3/4}))(r′−r).
+
+*Proof.* (a) Since 𝖡 = 0 on T̃′, with E(φ) = ½Q(φ,Y)Y·Y
+
+ω̃_r·Δ + ω̃_r·∇S(φ) + E(φ) = 0.
+
+The mean gives |ω̃_r·Δ| ≤ C‖Y‖²_{C⁰}. For the rest, [Sal, Lemma 6] (|b|_{C^s} ≤ C|ω·∂b|_{C^{s+τ}} for b of mean zero, s, not an integer) and the interpolation inequality [Sal, Lemma 5] give
+‖∇S‖_{C⁰} ≤ C‖S‖_{C^{3/2}} ≤ C‖E‖_{C⁴} ≤ C‖E‖_{C⁰}^{1−4/(p−1)}‖E‖_{C^{p−1}}^{4/(p−1)} ≤ C‖Y‖_{C⁰}^{7/4}, as p ≥ 33.
+So s := ‖∇S‖_{C⁰} satisfies s ≤ C(|Δ|+s)^{7/4}. If s ≥ |Δ|, then s ≤ C(2s)^{7/4}, which is impossible for 0 < s ≤ c; and s ≤ c by the a priori bound if d_0, ε are small. So s ≤ |Δ|, and then s ≤ C(2|Δ|)^{7/4}.
+
+(b) On T̃′ we have φ̇ = V(φ) := ∂_y(𝖡∘X_T)(φ,Y(φ)) = ω̃_r+Q̃(φ)Δ+O(|Δ|^{7/4}) with Q̃(φ) = ∂_y²(𝖡∘X_T)(φ,0) = diag(0,−k″(r))+o(1). The linear coordinate φ′ of T̃′ satisfies φ = φ′+periodic; so ω̃_{r′} is the mean of V with respect to the invariant probability measure μ′ of T̃′:
+
+ω̃_{r′}−ω̃_r = diag(0,−k″(r))Δ + o(1)|Δ| + O(|Δ|^{7/4}).
+
+ω̃_r = (1,−k′(r))+o(1) and (a) give |Δ_1| ≤ C|Δ_2|+C|Δ|², so |Δ| ≤ C|Δ_2|. The slope of ω̃_r is the slope β_ε(r) of ω^r, and β_ε → −k′ in C¹. So
+β_ε(r′)−β_ε(r) = −k″(r)Δ_2(1+o(1)+O(|Δ_2|^{3/4})), and also = −k″(r)(r′−r)(1+o(1)+O(|r′−r|)).
+As |k″| ≥ c, (b) follows.
+
+(c) By (4.3), ⟨f⟩_T is the mean of 𝔮 over T̃ (lift 𝔮 to the cover). There A∂_ε(εF_ε)(ζ) does not depend on ψ_1; it is a smooth function of ψ_2, 𝒥_1/N, 𝒥_2 and ε, equal to k(𝒥_2) for ε = 0, 1/N = 0. The other term is O(ε^{m−1}N^p) in C^p. So 𝔮 → k(𝒥_2) in C^p(𝕋²×𝒟). Let 𝔮_1(φ) = 𝔮∘X_T(φ,0)−⟨f⟩_T; it is o(1) in C^{p−1} and has mean zero. Then
+⟨f⟩_{T′}−⟨f⟩_T = ∫[𝔮∘X_T(φ,Y)−𝔮∘X_T(φ,0)]dμ′ + ∫𝔮_1dμ′.
+The first integral is k′(r)Δ_2+o(1)|Δ|+O(|Δ|^{7/4}). For the second, let ω̃_r·∇b = 𝔮_1, ‖b‖_{C¹} = o(1) [Sal, Lemma 6]. Along the flow of T̃′, (d/dt)b(φ(t)) = V·∇b = 𝔮_1+(V−ω̃_r)·∇b. The mean over μ′ is 0. So ∫𝔮_1dμ′ = o(1)|Δ|. Use (b). ∎
+
+**Corollary 3.** *For ε < ε_0(γ_0), with constants C, c_1 > 0:*
+(5.2) |⟨f⟩_T−⟨f⟩_{T′}| ≥ c_1|c(T)−c(T′)| *for all T = T_r, T′ = T_{r′}, r, r′ ∈ 𝓡 (also for different l);*
+(5.3) |J(T)−J(T′)|+|ω_T−ω_{T′}| ≤ C|c(T)−c(T′)|, |ω_T·J(T′)−1| ≤ C|c(T)−c(T′)|² *for the same l;*
+(5.4) *for every ς_1 > 0: if γ_0 and then ε are small, then ρ(𝓡_l), ρ(r) = J_2(T_r)/J_1(T_r), is a compact set of measure ≥ |a(𝒞_l)|−ς_1.*
+
+*Proof.* c = k_ε(r), and |k_ε′| is bounded above and below. (5.2): for the same l and |r−r′| ≤ d_0 with d_0 small this is (c). Otherwise |c(T)−c(T′)| ≥ c > 0 (different intervals 𝒞_l have a positive distance), and ⟨f⟩_T = c(T)+o(1) since 𝔮 → k(𝒥_2). (5.3): the first part is (b). ω_T·J(T′)−1 = ω_T·(J(T′)−J(T)) = ω̃_r·Δ/N by (4.5) and 4.4; use (a). For |r−r′| ≥ d_0 both are trivial. (5.4): J_1 = 1+J̃_1/N, so by (b) ρ(r′)−ρ(r) = (r′−r)(1+o(1)+O(|r′−r|^{3/4})), and |ρ(r)−r| ≤ Cε. Cut a_ε(𝒞_l) into intervals I_i of length d ≤ d_0. On 𝓡_l∩I_i the map ρ is increasing, and its inverse is Lipschitz with the constant (1−o(1)−Cd^{3/4})^{−1}; so |ρ(𝓡_l∩I_i)| ≥ (1−o(1)−Cd^{3/4})|𝓡_l∩I_i|. These images lie in the Cε-neighbourhoods of the I_i, so their overlaps have total measure ≤ Cε/d. Hence |ρ(𝓡_l)| ≥ (1−o(1)−Cd^{3/4})(|a_ε(𝒞_l)|−Cγ_0)−Cε/d. Choose d, γ_0, then ε. ∎

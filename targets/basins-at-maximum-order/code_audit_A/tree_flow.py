@@ -23,12 +23,13 @@ def Tlog(z, n, h):
     return np.where((X + h).real > 0, a, b)
 
 
-def junction(n, h, reg=1e-2, dv=0.6, rho0=9.0):
+def junction(n, h, reg=1e-2, dv=0.6, rho0=9.0, decay=0.45):
     """Correction P of small Fock norm (Theorem 3), from junction_gradient.py, rewritten as a sum of kernels:
     P = (1/pi) int P(v) e^{-|v|^2/2} k_v dv, lattice sum with spacing 0.6 (error about e^{-27})."""
     from math import lgamma
     import junction_gradient as jg
-    c = jg.solve(n, h, reg)
+    from correction_tail import solve_decay
+    c = solve_decay(n, h, reg, decay) if decay else jg.solve(n, h, reg)
     a = jg.adverse(c, n, h)
     g = np.arange(-15, 16) * dv
     V = (g[:, None] + 1j * g[None, :]).ravel()

@@ -27,7 +27,8 @@ static I meet(I a,double lo,double hi){return I(std::max(a.lo,lo),std::min(a.hi,
 static I at(I x){ // arctan, x>=0: reduction arctan x = 2 arctan(x/(1+sqrt(1+x^2))), then the alternating series
   int k=0; while(x.hi>0.2){x=x/(I(1)+rt(I(1)+sq(x)));k++;} I x2=sq(x),p=x,s(0);
   for(int j=0;j<14;j++){I t=p/I(2*j+1); s=(j&1)?s-t:s+t; p=p*x2;} I t=p/I(29); s=I(s.lo,up(s.hi+t.hi)); // 14 terms: the next one is positive
-  while(k--)s=s*I(2); return s;}
+  while(k--){s=s*I(2);} 
+  return s;}
 // R(h) = nd int_0^{a0} cos^{d-2}a (cos a - h) da - h^d, cos a0 = h; strictly decreasing in h, zero at h = (d+1)c_d/d.  W_m = int_0^{a0} cos^m by recurrence
 static I R(int d,double hh){I h(hh),sn=rt((I(1)-h)*(I(1)+h)),W0=at(sn/h),W1=sn; I e=W0,o=W1; I hp=h; // hp = h^{m-1}
   for(int m=2;m<=d-1;m++){I add=hp*sn/I(m),f=I(m-1)/I(m); if(m&1)o=add+f*o; else e=add+f*e; hp=hp*h;}
@@ -70,11 +71,11 @@ typedef bool(*Fn)(const P&,I,double&);
 static long boxes;
 static bool rec(Fn f,const P&p,double a,double b,double&low,int depth=0){boxes++; if(f(p,I(a,b),low))return true; if(depth>22)return false; double m=0.5*(a+b); return rec(f,p,a,m,low,depth+1)&&rec(f,p,m,b,low,depth+1);}
 static bool cover(Fn f,const P&p,double a,double b,int N,double&low){for(int i=0;i<N;i++){double u=a+(b-a)*i/N,v=(i==N-1)?b:a+(b-a)*(i+1)/N; if(!rec(f,p,u,v,low))return false;}return true;}
-int main(int argc,char**argv){int d0=argc>1?atoi(argv[1]):3,d1=argc>2?atoi(argv[2]):999,verb=argc>3?atoi(argv[3]):0; PI2=at(I(1))*I(2); bool all=true;
+int main(int argc,char**argv){int d0=argc>1?atoi(argv[1]):3,d1=argc>2?atoi(argv[2]):999,verb=argc>3?atoi(argv[3]):0; /* range of d; verbose */ PI2=at(I(1))*I(2); bool all=true;
   double wmax=0,emax=0,minL=1e9,minQ=1e9; int dL=0,dQ=0;
   for(int d=d0;d<=d1;d++){P p; p.d=d;p.n=d-1;p.h=findh(d);p.eps=I(d)*(I(1)-p.h);p.g=I(d)*p.h/I(d+1);p.r0=rt((I(1)-p.h)*(I(1)+p.h)/sq(p.h));
     wmax=std::max(wmax,(p.h.hi-p.h.lo)/(1-p.h.hi)); emax=std::max(emax,p.eps.hi);
-    double s1=d==3?0.8:d==4?0.795:0.75,lL=1e9,lQ=1e9; bool ok1=cover(Lpos,p,0,s1,64,lL),ok2=d==3?cover(E3neg,p,s1,1,64,lQ):cover(Qpos,p,s1,1,32,lQ);
-    if(verb||d<=5||d%200==0||!(ok1&&ok2))printf("d=%d  h in [%.16f,%.16f]  c_d=%.12f  eps=%.8f  (I) %s, eps^2 L_d >= %.4f   (%s) %s, margin %.4f\n",d,p.h.lo,p.h.hi,0.5*(p.g.lo+p.g.hi),p.eps.hi,ok1?"ok":"FAIL",lL,d==3?"III":"II",ok2?"ok":"FAIL",lQ);
+    double s1=d==3?0.8:d==4?0.795:d<500?0.75:0.65,lL=1e9,lQ=1e9; /* s1 = switching point sigma_1 */ bool ok1=cover(Lpos,p,0,s1,64,lL),ok2=d==3?cover(E3neg,p,s1,1,64,lQ):cover(Qpos,p,s1,1,32,lQ);
+    if(verb||d<=5||(d<1000&&d%200==0)||!(ok1&&ok2))printf("d=%d  h in [%.16f,%.16f]  c_d=%.12f  eps=%.8f  (I) %s, eps^2 L_d >= %.4f   (%s) %s, margin %.4f\n",d,p.h.lo,p.h.hi,0.5*(p.g.lo+p.g.hi),p.eps.hi,ok1?"ok":"FAIL",lL,d==3?"III":"II",ok2?"ok":"FAIL",lQ);
     if(lL<minL){minL=lL;dL=d;} if(d>3&&lQ<minQ){minQ=lQ;dQ=d;} all=all&&ok1&&ok2; if(!all)break;}
   printf("d from %d to %d: %s   boxes %ld, relative width of 1-h at most %.1e, eps at most %.4f, min (I) %.4f at d=%d, min margin (II) %.4f at d=%d\n",d0,d1,all?"ALL VERIFIED":"NOT VERIFIED",boxes,wmax,emax,minL,dL,minQ,dQ); return all?0:1;}

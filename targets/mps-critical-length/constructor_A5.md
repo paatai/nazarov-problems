@@ -136,3 +136,12 @@ sup|F| ≤ 5.1. The proof needs errors ≤ 1/2.
 3. That Theorem 13 is used only through (M1)–(M3) (constants depend on K₁, K₂, K₃ only).
 4. Theorem 18: that the proof of Theorem 13 may use the ranks of Λ for the subset Λ₀; the pointwise bound (3.1); and (a), (b) in 3.4
    (they are the place where the number of runs K' enters).
+
+---
+
+## Errata after the audit (added by the recorder, 04:55 PT, 22 December 2026)
+
+The text above is the audited version (md5 b66845eb98998e79deac63a0a33b1a07). Status now: Theorems 16, 18 and Corollaries 17, 19 passed the hostile audit (`audit_hostile_A5.md`) and the blind reconstruction (`blind_reconstruction_A5.md`).
+
+- F1 (citations). The bound Σ_{y∈B'}|a_y|/r(y) ≤ 260.1∫_I|f| for one lattice run inside a 1-separated set with arbitrary other frequencies is **Theorem D** of `paper/mps-inequality`, not Corollary E (header, Section 3.5). In the remark at the end of Section 3 the bound with the constant 272.68 for one slowly twisted segment is **Theorem H**, not Corollary I.
+- F2 (wording, Section 3.4). The gaps inside a lattice run are positive integers and may be larger than 1; the proof uses only y_j − y_i ≥ j − i for i < j.
