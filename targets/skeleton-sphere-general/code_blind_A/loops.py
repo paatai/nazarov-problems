@@ -33,6 +33,12 @@ def config(N, eta, split=None, shift=0.0):
     print(f"N={N}: S'(1)/S(1)-2N = {ratio:.4f}, min |Re z| = {min(abs((z + shift).real)):.4f}, min distance of finite points {sep:.4f}, right/left {sum((z + shift).real > 0)}/{sum((z + shift).real < 0)}", file=sys.stderr)
 
 
-for N in (13, 15, 17, 21): config(N, 1e-3)
-config(14, 1e-3); config(14, 1e-3, split=1e-3, shift=1e-2); config(16, 1e-3, split=1e-3, shift=1e-2)
-config(11, 1e-6)
+def best(N, frac=0.5):
+    """a fraction of the largest eta allowed by S'(1) > 2N S(1): this makes the axis a less sharp ridge"""
+    if N % 2: m = (N - 1) // 2; r = (m + 1) * (m + 2) / 2; return frac * (r - 2 * N) / (r * (2 * N - 1))
+    m = (N - 2) // 2; k = m // 2; r = 2 * (k + 1) * (k + 2 if m % 2 else k + 1); return frac * (1 - 2 * N / r) / (N - 1)
+
+
+for N in (13, 15, 17, 19): config(N, best(N))
+for N in (14, 16, 18):
+    config(N, best(N, 0.6)); config(N, best(N, 0.6), split=1e-3, shift=-1e-12)     # finite points translated by +1e-12, infinity split into w = +-1e-3

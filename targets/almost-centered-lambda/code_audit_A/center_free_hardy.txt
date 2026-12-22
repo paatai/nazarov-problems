@@ -7,3 +7,4 @@
    narrow on wide -0.2947
    random sum 0 -1.3855
    random sum 1 -0.9621
+   random sum 2 -0.9659
