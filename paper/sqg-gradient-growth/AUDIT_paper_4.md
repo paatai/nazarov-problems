@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Paper audit 4 (hostile), version 2 of `paper/sqg-gradient-growth` (problem N165)
 
-22 December 2026, 02:13 PT – 03:18 PT. Read for context: STATUS.md, REVISIONS.md (state of 02:10 PT), `targets/ROLES.md`, `targets/sqg-gradient-growth-2/AUDIT.md`. `AUDIT_paper_3.md` was not opened.
+22 December 2026, 02:13 PT – 03:21 PT. Read for context: STATUS.md, REVISIONS.md (state of 02:10 PT), `targets/ROLES.md`, `targets/sqg-gradient-growth-2/AUDIT.md`. `AUDIT_paper_3.md` was not opened.
 
 **Versions.** The audited file is `main.tex` with md5 c0fbe144fc208141b42b19e5fcb8d285 (11 pages). At 03:00 PT, before this report was finished, both audits were merged; the folder now contains `main.tex` with md5 077bc4faf5dbc00844b0e69fe63b63f2. That merge used my `fixes.diff` of 02:35 PT and a draft of this report with empty fields. This is the final report; it replaces that draft, and the verdict and the fixes are the same. The merged version was checked separately, see Section 8.
 
@@ -49,7 +49,7 @@ Optional, not needed for acceptance: Theorem 2 can be improved to **G_𝕋(M) = 
 
 ## 2. The quoted theorems, compared with the sources
 
-All bibliographic data were compared with Crossref; no error.
+The data of all journal references were compared with Crossref; no error.
 
 | source | used for | result |
 |---|---|---|
@@ -68,7 +68,7 @@ All bibliographic data were compared with Crossref; no error.
 
 ## 3. Novelty
 
-The abstract and the introduction claim nothing beyond the theorems. The lower bound c(M/log M)^{1/2} is called new "as far as we know". My searches (citing papers of KNV, web, arXiv) found no lower bound for G, and no comparison of the torus with the plane. The mechanism is credited correctly to Drivas–Elgindi–Jeong. Upper bound and part (a) are declared as known.
+The abstract and the introduction claim nothing beyond the theorems. The lower bound c(M/log M)^{1/2} is called new "as far as we know". My searches found no lower bound for G and no comparison of the torus with the plane: five web searches, and the papers citing KNV whose title or abstract contains "gradient growth", "lower bound", "norm inflation", "double exponential", "sharp" or "growth" (about 60 titles; two further queries were refused by the server). The mechanism is credited correctly to Drivas–Elgindi–Jeong. Upper bound and part (a) are declared as known.
 
 ## 4. Fixes (`fixes.diff`; all MINOR)
 

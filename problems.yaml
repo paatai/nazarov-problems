@@ -866,6 +866,7 @@ problems:
   - Muckenhoupt–Wheeden conjecture
   - Monge–Ampère equation
   recorded: '2026-12-22 03:20 PT'
+  recorded_commit: '536c3574'
 - id: N028
   slug: what-information-is-lost-when-calder-n-zygmund-o
   title: what information is lost when Calderón–Zygmund operators are replaced by sparse operators?

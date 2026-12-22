@@ -2,27 +2,124 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction (level 1), statements A: Zygmund-type inequalities for unions of arcs and for spectra in an interval (N133)
 
-Tuesday 22 December 2026. Read: `blind_statements_A.md` only. No other file of the target, no sheet, no git history was opened. No literature search yet (it will be done after the proofs, and recorded in Section 6).
+Tuesday 22 December 2026. Read: `blind_statements_A.md` only. No other file of the target, no sheet, no paper of the project and no git history was opened. The literature was searched only after the proofs below were written (Section 9).
 
 ## 0. Verdict table
 
-| Claim | Verdict | Remark |
+| Claim | Verdict | Where |
 |---|---|---|
-| (a) unions of K arcs, log C(E,Λ) ≤ C (R/|E|) log(2K) | **NOT RECONSTRUCTED** | proved in ranges; reduced to a Remez-type inequality on a space of dimension ≤ 4R/|E| (Section 3) |
-| (b) Λ in an interval of length N, log C(E,Λ) ≤ C (R/|E|) log(2N) | **NOT RECONSTRUCTED** | proved for N ≤ R/(|E| log(2A/|E|))² and for large |E|; same reduction (Section 3) |
-| (c) K = 1, R = 1: log C ≥ c/ν for suitable arcs and Λ | **VALID**, complete proof | Section 2: Sidon set of size n ≈ 1/(505ν) in [0, 8n²], and a combination with n−1 vanishing moments |
+| (a) unions of at most K arcs: log C(E,Λ) ≤ C (R/|E|) log(2K) | **VALID**, complete proof | Sections 2–4, Theorem 4.2 |
+| (b) Λ in an interval of length N, E measurable: log C(E,Λ) ≤ C (R/|E|) log(2N) | **VALID**, complete proof | Section 5, Theorem 5.2 (uses (a) and the Turán–Nazarov lemma) |
+| (c) K = 1, R = 1: log C(E,Λ) ≥ c/ν for suitable arcs and Λ | **VALID**, complete proof | Section 6, Theorem 6.1 |
+| Is the factor log(2K) needed? (not a claim) | not decided; not needed for equally spaced arcs of equal length, for any Λ | Section 7 |
+
+**Route in four lines.** (1) The operator P_Λ1_SP_Λ minus |S| is Hilbert–Schmidt, so L²_Λ has at most 4R/|S| directions that are bad for a set S. (2) L²_Λ is invariant under translations. So some combination of n+1 ≈ 4R/|S| translates f(·+ks) has no bad part, and f satisfies on all of 𝕋 a difference equation of order n and step s with a small right side; its characteristic polynomial can be taken with unimodular roots. (3) This equation carries f from an arc to points at distance ≤ 8|E| at the cost exp(O((R/|E|) log(2K))), and so from E to a set of measure ≥ 4|E| that again is a union of at most K arcs. The costs for |E|, 4|E|, 16|E|, … form a geometric series. (4) For (b), most of the zeros of the polynomial are far from most of the arcs of length 1/N; this replaces E by a union of at most N arcs, and (a) applies.
 
 ## 1. Conventions and checks of the definitions
 
-e(x) = e^{2πix}; ‖f‖² = ∫_𝕋|f|² = Σ|c_λ|² for f = Σ_{λ∈Λ} c_λ e(λt). For finite or infinite Λ, C(E,Λ)^{-1} = inf{∫_E|f|² : f ∈ L²_Λ, ‖f‖ = 1}; this infimum is the bottom of the spectrum of the positive operator G = P_Λ 1_E P_Λ on L²_Λ, whose matrix is (∫_E e((λ′−λ)t)dt)_{λ,λ′}. Finite trigonometric polynomials with spectrum in Λ are dense in L²_Λ, so C(E,Λ) = sup C(E,Λ′) over finite subsets Λ′ of Λ.
+e(x) = e^{2πix}; ‖f‖² = ∫_𝕋|f|² = Σ|f̂(λ)|²; R = R(Λ) ≥ 1; C, C₁, … are absolute constants. "Arc" means an arc of positive length, or 𝕋; null sets do not matter. Trigonometric polynomials with spectrum in Λ are dense in L²_Λ, so C(E,Λ) is the supremum of ‖f‖²/∫_E|f|² over the trigonometric polynomials f ≠ 0 in L²_Λ. **We fix such an f and replace Λ by the finite set supp f̂**; R is then only an upper bound for the number of representations of each r ≠ 0, and this is all that is used in Sections 2–5.
 
-Trivial cases: |E| = 1 gives C = 1. If Λ has two elements a, b, then |f|² = |c_a|²+|c_b|²+2Re(c_a c̄_b e((a−b)t)); f may vanish at |a−b| points, and on an arc of length ν around such a point ∫_E|f|² ~ ν³, so C ~ ν^{−3}; the claims allow this, since log(1/ν) ≤ 1/ν and R = 1.
+Trivial cases. If |E| = 1, then C(E,Λ) = 1. If Λ has two elements a, b, then f may vanish at the |a−b| points of a coset, and on an arc of length ν around one of them ∫_E|f|² ~ ν³. So C ~ ν^{−3}, which the claims allow because log(1/ν) ≤ 1/ν.
 
-R(Λ) = 1 means that Λ is a Sidon set in the difference form: all differences λ−λ′ with λ ≠ λ′ are distinct.
+## 2. Two preliminary lemmas
 
-## 2. Claim (c): proof
+**Lemma 2.1 (few bad directions).** Let S ⊂ 𝕋 be measurable, μ = |S| > 0. There is a subspace W = W(S) of L²_Λ with dim W ≤ 4R/μ such that ∫_S|g|² ≥ (μ/2)‖g‖² for all g ∈ L²_Λ orthogonal to W.
 
-**Theorem 2.1.** For 0 < ν ≤ 1/2000 let E = [−ν/2, ν/2] (an arc with |E| = ν). There is a finite set Λ ⊂ ℤ with R(Λ) = 1 such that log C(E,Λ) ≥ 1/(400ν).
+*Proof.* Let G = P_Λ1_SP_Λ on L²_Λ, so ⟨Gg,g⟩ = ∫_S|g|². In the basis e(λt) the diagonal entries of G are μ, and the entries with λ ≠ λ′ are 1̂_S(λ−λ′) up to conjugation. Each r ≠ 0 is a difference at most R times, so ‖G−μI‖²_HS ≤ R Σ_{r≠0}|1̂_S(r)|² = R(μ−μ²). Let W be the span of the eigenvectors of G with eigenvalues < μ/2. They are eigenvectors of G−μI with eigenvalues < −μ/2, so dim W · (μ/2)² ≤ Rμ, i.e. dim W ≤ 4R/μ. On the orthogonal complement of W, G ≥ μ/2. ∎
+
+**Lemma 2.2 (L² form of the Turán–Nazarov lemma).** If f has at most n frequencies and |E| = ν > 0, then ‖f‖² ≤ (2/ν)(2A/ν)^{2(n−1)}∫_E|f|² (A ≥ 1 is the constant of the Turán–Nazarov lemma).
+
+*Proof.* Let F = {t ∈ E : |f(t)|² ≤ (2/ν)∫_E|f|²}. By Chebyshev |F| ≥ ν/2. The Turán–Nazarov lemma with I = [0,1) gives ‖f‖ ≤ sup|f| ≤ (2A/ν)^{n−1}sup_F|f|. ∎
+
+## 3. The difference equation
+
+**Lemma 3.1.** Let F ⊂ 𝕋 be measurable, s ∈ ℝ, n ∈ ℕ, S = {t ∈ 𝕋 : t+ks ∈ F for k = 0,1,…,n}, μ = |S| > 0, and n ≥ 4R/μ. Then there are unimodular numbers ζ₁,…,ζ_n such that, with Q(z) = Π_{j=1}^n(z−ζ_j) = Σ_{k=0}^n q_kz^k, the function h = Σ_{k=0}^n q_k f(·+ks) satisfies
+
+‖h‖² ≤ (2/μ)(n+1)²·64ⁿ·∫_F|f|².
+
+*Proof.* Let W = W(S) be as in Lemma 2.1; dim W ≤ n. The linear map ℂ^{n+1} → W, (a_k) ↦ P_W(Σ_k a_k f(·+ks)), has a non-trivial kernel. (L²_Λ is invariant under translations, so all these functions are in L²_Λ.) Take (a_k) in the kernel with max|a_k| = 1, and put g = Σ_k a_k f(·+ks). Then g ∈ L²_Λ is orthogonal to W. Since S+ks ⊂ F for 0 ≤ k ≤ n,
+
+(3.1) ‖g‖ ≤ (2/μ)^{1/2}(∫_S|g|²)^{1/2} ≤ (2/μ)^{1/2}Σ_k(∫_S|f(t+ks)|²dt)^{1/2} ≤ (2/μ)^{1/2}(n+1)(∫_F|f|²)^{1/2}.
+
+Let P(z) = Σa_kz^k ≠ 0; then ĝ(λ) = P(e(λs))f̂(λ). Let d ≤ n be the degree of P, P(z) = a_dΠ_{j=1}^d(z−z_j), and M = |a_d|Π_j max(1,|z_j|). By the formulas for the coefficients through the roots, 1 = max|a_k| ≤ 2^dM. Let ζ_j = z_j/|z_j| for z_j ≠ 0, and ζ_j = 1 for z_j = 0. For |w| = 1
+
+(3.2) |w−z_j|/max(1,|z_j|) ≥ |w−ζ_j|/4.
+
+Indeed, let ρ = |z_j|. If z_j = 0, the left side is 1 and |w−ζ_j| ≤ 2. If 0 < ρ ≤ 1, then |w−ζ_j| ≤ |w−z_j|+(1−ρ) ≤ 2|w−z_j|. If 1 < ρ ≤ 2, then |w−ζ_j| ≤ |w−z_j|+(ρ−1) ≤ 2|w−z_j| ≤ 4|w−z_j|/ρ. If ρ > 2, then |w−z_j|/ρ ≥ 1−1/ρ ≥ 1/2 ≥ |w−ζ_j|/4. Hence |P(w)| ≥ M·4^{−d}Π_{j≤d}|w−ζ_j| ≥ 8^{−d}Π_{j≤d}|w−ζ_j|. Put ζ_j = 1 for d < j ≤ n. Then |Q(w)| ≤ 2^{n−d}8^d|P(w)| ≤ 8ⁿ|P(w)| for |w| = 1. So |ĥ(λ)| = |Q(e(λs))f̂(λ)| ≤ 8ⁿ|ĝ(λ)| for all λ, and ‖h‖ ≤ 8ⁿ‖g‖. With (3.1) this is the claim. ∎
+
+**Lemma 3.2.** Let Q be as in Lemma 3.1, m ≥ n, u₀,…,u_m ∈ ℂ, and h_k = Σ_{i=0}^n q_iu_{k+i} for 0 ≤ k ≤ m−n. Then
+
+|u_m| ≤ binom(m+n−1, n−1)·(2ⁿ Σ_{k<n}|u_k| + Σ_{k=0}^{m−n}|h_k|).
+
+*Proof.* Let U(z) = Σ_{k≤m}u_kz^k and Q*(z) = zⁿQ(1/z) = Π_j(1−ζ_jz) = Σ_{i=0}^n q_{n−i}z^i. For n ≤ l ≤ m the coefficient of z^l in Q*U is Σ_i q_{n−i}u_{l−i} = h_{l−n}. For l < n it is b_l = Σ_{i≤l}q_{n−i}u_{l−i}, and Σ_{l<n}|b_l| ≤ (Σ|q_i|)Σ_{k<n}|u_k| ≤ 2ⁿΣ_{k<n}|u_k|. Let 1/Q*(z) = Σ_jG_jz^j. Since |ζ_j| = 1, |G_j| is at most the coefficient binom(j+n−1, n−1) of (1−z)^{−n}, which increases with j. Compare the coefficients of z^m in U = (1/Q*)(Q*U): |u_m| ≤ max_{j≤m}|G_j|·(Σ_{l<n}|b_l|+Σ_{l=n}^m|h_{l−n}|). ∎
+
+## 4. Proof of (a)
+
+**Proposition 4.1 (growth step).** There is an absolute constant C₁ such that the following holds. Let F be a union of at most K arcs, 0 < |F| = ν ≤ 1, and T = exp(C₁(R/ν)log(2K)). Then either ‖f‖² ≤ T∫_F|f|², or there is a set F₁ which is a union of at most K arcs, |F₁| ≥ 4ν and ∫_{F₁}|f|² ≤ T∫_F|f|².
+
+*Proof.* *Step 1 (short arcs).* Write F as a union of at most K pairwise disjoint half-open arcs with disjoint closures (or F = 𝕋, which is trivial). The arcs of length < ν/(2K) have total length < ν/2. Let F′ be the union of the other arcs. Then ν/2 < |F′| ≤ ν, and each of the at most K arcs of F′ has length ≥ ν/(2K).
+
+*Step 2 (the equation).* Let n = ⌈16R/ν⌉ and s = ν/(4Kn). Then 16 ≤ n ≤ 17R/ν, and each arc [a,b) of F′ satisfies b−a ≥ 2ns. Let S = {t : t+ks ∈ F′, 0 ≤ k ≤ n}. It contains [a,b−ns) for each arc [a,b) of F′, so |S| ≥ |F′|−K·ns ≥ ν/2−ν/4 = ν/4 and n ≥ 4R/|S|. Lemma 3.1 (for F′) gives Q and h with
+
+(4.1) ‖h‖² ≤ (8/ν)(n+1)²64ⁿ∫_{F′}|f|² ≤ n(n+1)²64ⁿ∫_{F′}|f|².
+
+*Step 3 (the new set).* For x ∈ 𝕋 let m(x) = sup_{0<r≤1} r^{−1}|F′∩[x−r,x)|, where [x−r,x) is the arc of length r that ends at x. Let O = {x : m(x) > 1/8}. For fixed r the quotient is continuous in x, so O is open. It contains the interior of F′.
+(i) *O = 𝕋 or |O| ≥ 8|F′| ≥ 4ν.* If O ≠ 𝕋, O is a union of disjoint open arcs (α,β) with β ∉ O, so |F′∩(α,β)| ≤ (β−α)/8. Sum over the arcs.
+(ii) *If O ≠ 𝕋, it has at most K components.* Let x be in the component (α,β) and |F′∩[x−r,x)| > r/8. If F′∩(α,x) were a null set, then r > x−α and |F′∩[x−r,α)| > r/8 > (r−(x−α))/8, so α ∈ O, a contradiction. So (α,β) meets the interior of some arc of F′. This interior is connected and contained in O, so it lies in (α,β). Different components contain different arcs of F′.
+
+*Step 4 (estimate on O∖F′).* Let x ∈ O∖F′, and choose r ≤ 1 with |F′∩[x−r,x)| > r/8. If x−r is in an arc [a,b) of F′, then x ∉ [a,b), and we may replace x−r by a: this adds only points of F′ to the arc, so the mean value stays > 1/8, and x−a ≤ 1 because x ∉ [a,b). So we may assume that [x−r,x) contains every arc of F′ which it meets. Also r < 8|F′| ≤ 8ν. Let I = [a,b) be an arc of F′ contained in [x−r,x), let m = ⌊(x−a)/s⌋ and t = x−ms ∈ [a,a+s). Then
+
+2n ≤ (b−a)/s ≤ (x−a)/s and m ≤ 8ν/s = 32Kn =: J, so 2n ≤ m ≤ J;
+t+ks ∈ [a,a+ns) ⊂ I ⊂ F′ for 0 ≤ k < n.
+
+Lemma 3.2 with u_k = f(t+ks) and h_k = h(t+ks) gives f(x) = u_m. Since binom(m+n−1,n−1) ≤ binom(m+n,n) ≤ (e(m+n)/n)ⁿ ≤ (33eK)ⁿ, the Cauchy–Schwarz inequality gives |f(x)|² ≤ B(x), where
+
+B(x) = 2(33eK)^{2n}·[4ⁿn Σ_{j=1}^J (1_{F′}|f|²)(x−js) + J Σ_{j=1}^J |h(x−js)|²].
+
+(The points used are t+ks = x−(m−k)s with 1 ≤ m−k ≤ m ≤ J.) The function B does not depend on the choices of r and I. Integrate over 𝕋 and use (4.1):
+
+∫_{O∖F′}|f|² ≤ 2(33eK)^{2n}[4ⁿnJ + J²n(n+1)²64ⁿ]∫_{F′}|f|² ≤ exp(C₂n log(2K))∫_F|f|².
+
+The last step holds with an absolute C₂, because J = 32Kn and n ≥ 16. Since n ≤ 17R/ν, we get ∫_{O∪F′}|f|² ≤ T∫_F|f|² with C₁ = 17(C₂+1). If O = 𝕋, this is the first alternative. If O ≠ 𝕋, put F₁ = O (it contains F′ up to a null set) and use (i), (ii). ∎
+
+**Theorem 4.2 (claim (a)).** If E is a union of at most K arcs and |E| > 0, then log C(E,Λ) ≤ (4/3)C₁(R/|E|)log(2K).
+
+*Proof.* Start with F₀ = E and apply Proposition 4.1 repeatedly. As long as the second alternative holds, we get unions F_i of at most K arcs with |F_i| ≥ 4^i|E|. Since |F_i| ≤ 1, the first alternative occurs after finitely many steps. So ‖f‖² ≤ exp(C₁R log(2K)Σ_{i≥0}(4^i|E|)^{−1})∫_E|f|², and Σ4^{−i} = 4/3. ∎
+
+## 5. Proof of (b)
+
+Λ consists of integers and has at least two elements, so we may replace N by ⌊N⌋ and assume that N ≥ 1 is an integer. Let ν = |E|.
+
+**Lemma 5.1 (from measurable sets to arcs).** There is a union F of at most N arcs with |F| ≥ ν/4 and
+
+∫_F|f|² ≤ (4/ν)·(4A/ν)^{208/ν}·(2N)^{416/ν}·∫_E|f|².
+
+(F may depend on f; the constant does not.)
+
+*Proof.* Multiplication by an exponential does not change |f|, so f(t) = p(e(t)) with a polynomial p(z) = cΠ_{j=1}^D(z−z_j), D ≤ N. Let Q_i = [i/N,(i+1)/N), 0 ≤ i < N, x_i the centre of Q_i, and w_i = e(x_i). For t ∈ Q_i, |e(t)−w_i| ≤ π/N. Call z_j *near* Q_i if |z_j−w_i| ≤ 4π/N, and *far* otherwise. Let m_i be the number of near zeros, and S_i = Σ_{j far}(8π/3)/(N|w_i−z_j|). Write f = cA_iB_i on Q_i, where A_i, B_i are the products of e(t)−z_j over the near and the far zeros.
+
+*Far zeros.* If z_j is far and t,t′ ∈ Q_i, then |e(t)−z_j| ≥ |w_i−z_j|−π/N ≥ (3/4)|w_i−z_j| and |e(t)−e(t′)| ≤ 2π/N. So log|e(t)−z_j| changes on Q_i by at most (8π/3)/(N|w_i−z_j|), and sup_{Q_i}|B_i| ≤ e^{S_i}inf_{Q_i}|B_i|.
+
+*Σm_i ≤ 13N.* If z_j is near Q_i and Q_{i′}, then |w_i−w_{i′}| ≤ 8π/N. Since |e(x)−e(y)| ≥ 4dist(x,y), dist(x_i,x_{i′}) ≤ 2π/N < 7/N. So z_j is near at most 13 of the arcs.
+
+*ΣS_i ≤ 26N log(2N).* Fix j, and let i₀ minimize |w_i−z_j|. Then |w_i−w_{i₀}| ≤ 2|w_i−z_j|, so |w_i−z_j| ≥ 2dist(x_i,x_{i₀}). Each distance l/N with l ≥ 1 occurs for at most two i, and then 1/(N|w_i−z_j|) ≤ 1/(2l). For i = i₀, if z_j is far, this quantity is ≤ 1/(4π). So the sum over the far i is ≤ 1/(4π)+Σ_{l=1}^N1/l ≤ 2+log N ≤ 3log(2N). Hence ΣS_i ≤ (8π/3)·3·D·log(2N) ≤ 26N log(2N).
+
+*Choice of F.* Let 𝓘₁ be the set of i with |E∩Q_i| ≥ ν/(2N). The other arcs contain at most ν/2 of E, so |𝓘₁| ≥ νN/2. Fewer than νN/8 indices have m_i > 104/ν, and fewer than νN/8 have S_i > 208log(2N)/ν. So the set 𝓘₂ of i ∈ 𝓘₁ with m_i ≤ 104/ν and S_i ≤ 208log(2N)/ν has more than νN/4 elements. Let F = ∪_{i∈𝓘₂}Q_i; then |F| > ν/4.
+
+*Estimate on Q_i, i ∈ 𝓘₂.* Let G = {t ∈ E∩Q_i : |f(t)|² ≤ (2/|E∩Q_i|)∫_{E∩Q_i}|f|²}. Then |G| ≥ |E∩Q_i|/2 ≥ ν/(4N) = (ν/4)|Q_i|. A_i is a sum of at most m_i+1 exponentials, so the Turán–Nazarov lemma gives sup_{Q_i}|A_i| ≤ (4A/ν)^{m_i}sup_G|A_i|. Therefore sup_{Q_i}|f| ≤ (4A/ν)^{m_i}e^{S_i}·|c|·sup_G|A_i|·inf_{Q_i}|B_i| ≤ (4A/ν)^{m_i}e^{S_i}sup_G|f|, and
+
+∫_{Q_i}|f|² ≤ N^{−1}(4A/ν)^{2m_i}e^{2S_i}·(2/|E∩Q_i|)∫_{E∩Q_i}|f|² ≤ (4/ν)(4A/ν)^{208/ν}(2N)^{416/ν}∫_{E∩Q_i}|f|².
+
+Sum over i ∈ 𝓘₂. ∎
+
+**Theorem 5.2 (claim (b)).** log C(E,Λ) ≤ C(R/|E|)log(2N) for every measurable E with |E| > 0.
+
+*Proof.* *Case ν ≥ N^{−2}.* By Lemma 5.1 and Theorem 4.2 for F (K ≤ N, |F| ≥ ν/4), log(‖f‖²/∫_E|f|²) ≤ log(4/ν)+(208/ν)log(4A/ν)+(416/ν)log(2N)+(16/3)C₁(R/ν)log(2N). Here log(4/ν) ≤ 4/ν, and log(4A/ν) ≤ log(4A)+2log N ≤ C log(2N).
+*Case ν < N^{−2}.* f has at most N+1 frequencies and N < ν^{−1/2}. By Lemma 2.2, log(‖f‖²/∫_E|f|²) ≤ 2N log(2A/ν)+log(2/ν) ≤ 2ν^{−1/2}log(2A/ν)+2/ν ≤ C/ν ≤ C′(R/ν)log(2N). ∎
+
+## 6. Claim (c): proof
+
+**Theorem 6.1.** For 0 < ν ≤ 1/2000 let E = [−ν/2, ν/2] (an arc with |E| = ν). There is a finite set Λ ⊂ ℤ with R(Λ) = 1 such that log C(E,Λ) ≥ 1/(400ν).
 
 *Step 1: a dense Sidon set.* For an odd prime p let A_p = {2pk + (k² mod p) : k = 0,…,p−1}, where (m mod p) ∈ {0,…,p−1}. Then A_p ⊂ [0, 2p²) and A_p has p elements. All sums a+b (a,b ∈ A_p, unordered) are distinct: if 2pk₁+r₁+2pk₂+r₂ = 2pk₃+r₃+2pk₄+r₄ with r_i = k_i² mod p, then r₁+r₂ ≡ r₃+r₄ (mod 2p) and |r₁+r₂−r₃−r₄| < 2p, so r₁+r₂ = r₃+r₄ and k₁+k₂ = k₃+k₄ =: s. Modulo p, k₁²+k₂² ≡ k₃²+k₄², hence 2k₁k₂ = s²−(k₁²+k₂²) ≡ 2k₃k₄, and since p is odd, k₁k₂ ≡ k₃k₄. So {k₁,k₂} and {k₃,k₄} are the root multisets of the same quadratic x²−sx+k₁k₂ over 𝔽_p; they coincide mod p, hence as sets of integers in [0,p−1]. Now if a−b = c−d with a ≠ b and a,b,c,d ∈ A_p, then a+d = b+c, so {a,d} = {b,c}; a ≠ b forces a = c, b = d. So all differences of distinct elements are distinct. Every subset of A_p with at least two elements therefore has R = 1.
 
@@ -40,64 +137,35 @@ Since 4νn ≤ 4/(8πe³) < 1 and −log(4e^{−4}) = 4−2log2 > 2.6, C(E,Λ) �
 
 So for R = 1 and K = 1 the bound (R/|E|)·log(2K) in (a) cannot be improved except for the constant, if (a) holds. The proof also shows where the number 1/ν comes from: a Sidon set of n points fits into [0, 8n²], and n−1 vanishing moments make f small on an arc as long as the arc length times n² is a small multiple of n.
 
-## 3. Claims (a) and (b): what is proved here, and the missing step
+So for R = 1 and K = 1 the order R/|E| in (a) is right. The proof also shows where 1/ν comes from: a Sidon set of n points fits into [0, 8n²], and n−1 vanishing moments make f small on an arc of length ν if νn is small.
 
-I could not reconstruct complete proofs of (a) and (b), and I found no counterexample. This section states exactly what is proved, isolates the missing step, and records why the natural decomposition argument fails.
+## 7. Is the factor log(2K) needed?
 
-Throughout ν = |E|, R = R(Λ), and f = Σ_{λ∈Λ} c_λ e(λt), so that |f|² = Σ_r a_r e(rt) with a_r = Σ_{λ−λ′=r} c_λ c̄_{λ′}. By Cauchy–Schwarz over the at most R representations of r,
+Not decided. I have neither a proof without the logarithm nor an example that needs it.
 
-(3.1) Σ_{r≠0} |a_r|² ≤ R Σ_{λ≠λ′} |c_λ|²|c_{λ′}|² ≤ R‖f‖⁴.
+**It is not needed for equally spaced arcs of equal length, for any Λ.** Let E = {t : Kt mod 1 ∈ I} with an arc I, |I| = ν. Write f = Σ_{j=0}^{K−1}f_j, where f_j has its spectrum in Λ∩(j+Kℤ). The spectrum of 1_E is in Kℤ, so ∫_Ef_i f̄_j = 0 for i ≠ j. Also f_j(t) = e(jt)g_j(Kt), where g_j has its spectrum in {(λ−j)/K : λ ∈ Λ, λ ≡ j mod K}; for this set each difference r ≠ 0 also occurs at most R times. Since ∫_E|f_j|² = ∫_I|g_j|² and ‖f_j‖ = ‖g_j‖, Theorem 4.2 with K = 1 gives log C(E,Λ) ≤ C·R/ν.
 
-**Lemma 3.1 (large sets).** ∫_E|f|² ≥ (ν − √(Rν(1−ν)))‖f‖². So if ν ≥ 4R/(4R+1), then C(E,Λ) ≤ 2/ν, and (a), (b) hold there with constants independent of K and N.
-*Proof.* ∫_E|f|² = ν‖f‖² + Σ_{r≠0} a_r ∫_E e(rt)dt, and |Σ_{r≠0}…| ≤ √R‖f‖²(Σ_{r≠0}|1̂_E(r)|²)^{1/2} = √R‖f‖²(ν−ν²)^{1/2} by (3.1) and Parseval. If 4R(1−ν) ≤ ν, the right side is ≤ ν‖f‖²/2. ∎
+**Where the logarithm comes from in the proof.** Only from Step 2: the step must satisfy ns ≤ ν/(4K), so that most of F′ survives n translations, while the function has to be carried over distances up to 8ν. The factor (J/n)ⁿ ~ (32K)ⁿ is the growth of the Green function of the difference equation over this ratio. For K = 1 the ratio is bounded.
 
-**Lemma 3.2 (few bad directions; any measurable E).** Let G = P_Λ1_EP_Λ on L²_Λ. Then G − νI is a Hilbert–Schmidt operator with ‖G−νI‖²_HS ≤ Rν(1−ν). Hence G has at most 4R(1−ν)/ν eigenvalues below ν/2 (with multiplicity); the corresponding spectral subspace W ⊂ L²_Λ has dim W ≤ 4R/|E|, ∫_E|f|² ≥ (ν/2)‖f‖² for f ⊥ W, and
+## 8. Checks
 
-C(E,Λ) = max{ sup_{f⊥W} ‖f‖²/∫_E|f|², sup_{w∈W} ‖w‖²/∫_E|w|² } ≤ max{ 2/ν, sup_{0≠w∈W} ‖w‖²/∫_E|w|² }.
+- **Extreme cases.** K = 1: Theorem 4.2 gives log C ≤ C·R/ν, which matches (c). Λ = {0,…,m} (R = m) and an arc of length ν: log C is about 2m log(1/ν) for small ν, which is less than Cm/ν. E = 𝕋: trivial. |E| close to 1: one or two steps of Proposition 4.1. N = 1: only the second case of Theorem 5.2 and E = 𝕋 occur.
+- **Dependence of the sets on f.** F′, S, O and s in Section 4 depend only on E, K and R; only Q and h depend on f. In Section 5, F depends on f, which is harmless because Theorem 4.2 is uniform over all unions of at most N arcs of measure ≥ ν/4.
+- **Numerical control of the two key inequalities** (random data, outside the repository): |Q(w)| ≤ 8ⁿ|P(w)| in 4000 trials with n ≤ 11, and Lemma 3.2 in 3000 trials with n ≤ 7; no violation.
+- **Numerical size of log C for one arc and R = 1** (evidence only; smallest eigenvalues of the matrices (sin πν(λ−λ′)/π(λ−λ′)) in high precision):
 
-*Proof.* In the basis (e(λt)) the matrix of G−νI has zero diagonal and entries ∫_E e((λ′−λ)t)dt for λ ≠ λ′; each value r = λ′−λ occurs at most R times, so the Hilbert–Schmidt norm squared is ≤ R Σ_{r≠0}|1̂_E(r)|² = R(ν−ν²). An eigenvalue of G below ν/2 is an eigenvalue of G−νI below −ν/2, and Σβ_i² ≥ m(ν/2)² for m such eigenvalues. G commutes with its spectral projection, so W and W^⊥ are G-orthogonal and ∫_E|f|² = ⟨Gf,f⟩ splits. ∎
-
-So both claims are equivalent, up to the factor 2/ν, to a Remez-type inequality on a space of dimension at most 4R/|E|:
-
-(3.2) ∫_E|w|² ≥ exp(−C(R/|E|)·log(2K)) ‖w‖² for all w ∈ W (resp. with log(2N)).
-
-This is exactly the shape of the Turán–Nazarov lemma with n−1 replaced by dim W and A|I|/|F| replaced by a constant multiple of K (resp. N). **The missing step is (3.2)**: W is spanned by eigenfunctions, not by few exponentials, so the Turán–Nazarov lemma does not apply to it, and I did not find a substitute.
-
-**Lemma 3.3 (L² form of the Turán–Nazarov lemma).** If Λ is finite with n elements, then ‖f‖² ≤ (2/ν)(2A/ν)^{2(n−1)} ∫_E|f|², so log C(E,Λ) ≤ 2(n−1)log(2A/ν)+log(2/ν).
-*Proof.* Let F = {t ∈ E : |f(t)|² ≤ (2/ν)∫_E|f|²}. By Chebyshev |E∖F| ≤ ν/2, so |F| ≥ ν/2. The Turán–Nazarov lemma on I = [0,1) gives sup_𝕋|f| ≤ (2A/ν)^{n−1} sup_F|f|, and ‖f‖ ≤ sup|f|. ∎
-
-**Consequences.** (i) If Λ lies in an interval of length N, then n(n−1) ≤ 2RN (differences r with 1 ≤ |r| ≤ N, each represented ≤ R times), so n ≤ 1+√(2RN) and log C(E,Λ) ≤ 2√(2RN)·log(2A/ν)+log(2/ν). This proves (b) in every case in which √(2RN)·log(2A/ν) ≤ C₀(R/ν)·log(2N), for example for N ≤ R/(ν log(2A/ν))². In that range Turán alone is stronger than (b). (ii) In the same way (a) holds for finite Λ with at most 1+C₀(R/ν)log(2K)/log(2A/ν) elements. For large or infinite Λ, Lemma 3.3 gives nothing, and one has to use (3.1).
-
-**Lemma 3.4 (determinants).** For finite Λ with n ≥ 2 elements let D = det(∫_E e((λ′−λ)t)dt / ν)_{λ,λ′∈Λ}. Then C(E,Λ) ≤ e/(νD).
-*Proof.* The matrix G/ν has trace n and positive eigenvalues μ₁ ≤ … ≤ μ_n. By AM–GM Π_{i≥2}μ_i ≤ (n/(n−1))^{n−1} < e, so μ₁ ≥ D/e. ∎
-This is not sharp when many eigenvalues are small at the same time. For Λ = {0,…,m} and an arc of length ν with mν small, D is about ν^{m(m+1)}, whereas log C(E,Λ) is about 2m log(1/ν).
-
-**Why the decomposition into close and isolated frequencies does not finish the proof.** For L > 0 call λ ∈ Λ *close* if 0 < |λ−λ′| ≤ L for some λ′ ∈ Λ; there are at most 4RL close frequencies, because at most 2RL ordered pairs have difference in [−L,L]∖{0}. For an arc E and L = A₀/ν the isolated frequencies form a Riesz sequence on E (with a smooth weight supported in E), and the close ones are only O(R/ν) many. That is the right count, and with bounded ratios |I|/|F| in the Turán–Nazarov lemma, applied over dyadic scales from ν to 1, it would give exactly C·R/ν. But the coupling between the two groups on E is only small like a power of 1/A₀ (or like exp(−c√A₀) with Gevrey weights), while the close group can be exponentially ill-conditioned: its smallest Gram eigenvalue on E can be e^{−cR/ν}, as in Section 2. To make the coupling smaller than that, L must grow, and then the number 4RL of close frequencies grows as well. This circle is what (3.2) would have to break. For general measurable E the isolated frequencies are not even nearly orthogonal on E, so the scale L would depend on the fine structure of E; this is where K or N enters.
-
-## 4. Numerical evidence for the case of an arc (evidence only, not used in any proof)
-
-Smallest eigenvalues of the Gram matrices (sin πν(λ−λ′)/π(λ−λ′)), computed in high precision; R(Λ) = 1 throughout. Scripts were run outside the repository.
-
-| Λ | 1/ν | largest ν·log C over the sizes tried |
+| Λ | 1/ν | largest ν·log C over the sets tried |
 |---|---|---|
-| Erdős–Turán sets A_p (n ≤ 32) | 10, 20, 40, 80, 160 | 0.36, 0.41, 0.42, 0.42, 0.43 |
-| optimal Golomb rulers, n = 8,…,16 | 40, 80 | 0.97, 0.84 |
-| greedy search: start {0,1,4}, add the integer in a window that increases C most, keep R = 1 | 20, 40 | 1.63, 1.47 |
+| subsets of the sets A_p of Section 6, 3 ≤ n ≤ 32 | 10, 20, 40, 80, 160 | 0.36, 0.41, 0.43, 0.42, 0.43 |
+| optimal Golomb rulers with 8 to 11 (1/ν = 40) and 9 to 16 (1/ν = 80) marks | 40, 80 | 0.97, 0.84 |
+| greedy search from {0,1,4}: add the integer that increases C most and keeps R = 1 (21 and 25 points) | 20, 40 | 1.63, 1.44 |
 
-In the greedy search ν·log C saturates: after about 15 to 20 points, further points far away change it by less than 0.01. So the numerics agree with (a) for K = 1 and R = 1, and show no growth like log(1/ν). I did not test K ≥ 2 or R ≥ 2 numerically.
+  In the greedy search the last eight added points changed ν·log C by at most 0.01 in total for 1/ν = 20. For the example of Theorem 6.1, log C is 30.2 for 1/ν = 2000 (n = 3) and 77.1 for 1/ν = 4000 (n = 7); the theorem guarantees 5 and 10.
 
-## 5. Is the factor log(2K) needed?
-
-No answer. Two observations: (i) If E is a union of K equally spaced arcs of length ν/K and Λ ⊂ Kℤ, then t ↦ Kt reduces the problem to a single arc of length ν with the set Λ/K, whose R is the same. So this family gives no lower bound beyond R/ν. (ii) By Lemma 3.2 the number of bad directions is at most 4R/|E| for every measurable E, whatever K is; K can only enter through the size of the smallest eigenvalues on W.
-
-## 6. Summary of the verdicts
-
-| Claim | Verdict | What is proved |
-|---|---|---|
-| (a) | **NOT RECONSTRUCTED** (no counterexample) | true for |E| ≥ 4R/(4R+1) (Lemma 3.1), and for finite Λ with at most 1+C₀(R/|E|)log(2K)/log(2A/|E|) elements (Lemma 3.3); in general reduced to (3.2) on a space of dimension ≤ 4R/|E| |
-| (b) | **NOT RECONSTRUCTED** (no counterexample) | true for |E| ≥ 4R/(4R+1), and for N ≤ R/(|E| log(2A/|E|))² (Lemma 3.3 with n ≤ 1+√(2RN)); in general reduced to (3.2) |
-| (c) | **VALID** | Theorem 2.1, complete proof, with c = 1/400 for ν ≤ 1/2000 |
-
-## 7. Literature
+## 9. Literature
 
 Not searched yet.
+
+## 10. Versions
+
+The first saved version (02:55 PT) contained the proof of (c) only. A version saved at 03:11 PT listed (a) and (b) as not reconstructed, with Lemma 2.1 and the missing step (a Turán-type bound on W). The missing step was then replaced by Lemma 3.1, which uses the translation invariance of L²_Λ.
