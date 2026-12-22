@@ -188,3 +188,65 @@ The first integral is k′(r)Δ_2+o(1)|Δ|+O(|Δ|^{7/4}). For the second, let ω
 (5.4) *for every ς_1 > 0: if γ_0 and then ε are small, then ρ(𝓡_l), ρ(r) = J_2(T_r)/J_1(T_r), is a compact set of measure ≥ |a(𝒞_l)|−ς_1.*
 
 *Proof.* c = k_ε(r), and |k_ε′| is bounded above and below. (5.2): for the same l and |r−r′| ≤ d_0 with d_0 small this is (c). Otherwise |c(T)−c(T′)| ≥ c > 0 (different intervals 𝒞_l have a positive distance), and ⟨f⟩_T = c(T)+o(1) since 𝔮 → k(𝒥_2). (5.3): the first part is (b). ω_T·J(T′)−1 = ω_T·(J(T′)−J(T)) = ω̃_r·Δ/N by (4.5) and 4.4; use (a). For |r−r′| ≥ d_0 both are trivial. (5.4): J_1 = 1+J̃_1/N, so by (b) ρ(r′)−ρ(r) = (r′−r)(1+o(1)+O(|r′−r|^{3/4})), and |ρ(r)−r| ≤ Cε. Cut a_ε(𝒞_l) into intervals I_i of length d ≤ d_0. On 𝓡_l∩I_i the map ρ is increasing, and its inverse is Lipschitz with the constant (1−o(1)−Cd^{3/4})^{−1}; so |ρ(𝓡_l∩I_i)| ≥ (1−o(1)−Cd^{3/4})|𝓡_l∩I_i|. These images lie in the Cε-neighbourhoods of the I_i, so their overlaps have total measure ≤ Cε/d. Hence |ρ(𝓡_l)| ≥ (1−o(1)−Cd^{3/4})(|a_ε(𝒞_l)|−Cγ_0)−Cε/d. Choose d, γ_0, then ε. ∎
+
+## 6. Quasimodes
+
+From now on ε < ε_0 and g ∈ 𝒲_ε are fixed and constants may depend on them. 𝒲_ε is open; let t_g > 0 be such that g_t = e^{2tf}g ∈ 𝒲_ε for |t| ≤ t_g. Write T_r^t = T_r^{g_t}. The set 𝓡 and the constants of Section 5 are the same for all these t. N_0 = 20, and p ≥ p(N_0) is so large that the finitely many derivatives needed below are bounded, uniformly in r ∈ 𝓡 and |t| ≤ t_g.
+
+**6.1 Lagrangian distributions.** Let T be a Lagrangian torus as in 4.5, with coordinate ϕ, actions J, Maslov indices ϑ ∈ ℤ² of the two cycles (they depend only on l), L² = L²(S,dV_{g_{t_0}}). For q ∈ ℤ²+ϑ/4−J/h and b ∈ C^∞(𝕋²) the function a = e^{iq·ϕ}b(ϕ) is a section of the flat bundle over T whose holonomy compensates e^{iS/h} (S a local primitive of α|_T) and the Maslov factor. The semiclassical symbol calculus of Lagrangian distributions ([Du], [CV], [MF]) gives a linear map a ↦ u_a ∈ C^∞(S) with the following properties; the errors are uniform for bounded q and b.
+
+(F1) ‖u_a‖² = ∫|a|²dμ_T+O(h), and ⟨Op_h(B)u_a,u_a⟩ = ∫B|a|²dμ_T+O(h) for B ∈ C_c^∞(T*S). If T∩(−T) = ∅, then ⟨Op_h(B)u_a,ū_a⟩ = O(h), also for B = 1.
+(F2) If T is over a disc the union of the graphs of dS_1,…,dS_n, then u_a = Σ_ba_be^{iS_b/h}+O(h) in L² of a smaller disc, with |a_b|² = |a|²ϱ_b, where ϱ_b is the density with respect to dV_{g_{t_0}} of the image of μ_T restricted to the b-th sheet.
+(F3) Let P be a self-adjoint second order h-differential operator with real principal symbol p, p = e_0 and X_p = ω_p·∂_ϕ on T, and subprincipal symbol p_1. Then (P−e_0)u_a = h·u_{a′}+Σ_{j=2}^{n}h^ju_{D_ja}+O(h^{n+1}), a′ = −iω_p·∂_ϕa+p_1a, with differential operators D_j on T whose coefficients are smooth. (dϕ is invariant under X_p, so half-densities are written as functions.)
+
+For P = −h²Δ_{g_{t_0}}: p = G², p_1 = 0.
+
+**Proposition 4.** *Let |t_0| ≤ t_g, T = T_r^{t_0}, r ∈ 𝓡_l, J = J(T). Let 0 < h ≤ h_0, k ∈ ℤ², q = k+ϑ/4−J/h, |q| ≤ C_0, |s| ≤ 1, t = t_0+hs. There are E = E(s) > 0 and u ∈ C^∞(S), ‖u‖ = 1, such that*
+(6.1) E = 1+h(ω_T·q−s⟨f⟩_T)+h²e(s), |e(s)|+|e′(s)| ≤ C;
+(6.2) ‖(−h²Δ_{g_t}−E²)u‖ ≤ Ch^{N_0};
+(6.3) *(F1), (F2) hold for u with |a| = 1.*
+
+*Proof.* −h²Δ_{g_t} = e^{−hsf}P_se^{hsf} with P_s = e^{−hsf}(−h²Δ_{g_{t_0}})e^{−hsf}, a self-adjoint operator with p = G² and p_1 = −2sf|ξ|². So it is enough to find v with ‖(P_s−E²)v‖ = O(h^{N_0}) and to normalize u = e^{−hsf}v. Here ω_p = 2ω_T. Put v = Σ_{j<N_0}h^ju_{a_j}, a_j = e^{iq·ϕ}b_j, E² = 1+hE_1+h²E_2+…. The terms of order h vanish if
+
+−2iω_T·∂b_0+(2ω_T·q−2sf−E_1)b_0 = 0.
+
+Take E_1 = 2ω_T·q−2s⟨f⟩_T and b_0 = e^{isβ}, where β is real and ω_T·∂β = f−⟨f⟩_T on T (Diophantine frequency). So |a_0| = 1. With b_j = b_0c_j the terms of order h^{j+1} give −2iω_T·∂c_j = E_{j+1}−ρ_j, where ρ_j is known from the previous steps; E_{j+1} is the mean of ρ_j, and c_j exists. All functions depend smoothly on (q,s). We get ‖(P_s−E²)v‖ ≤ Ch^{N_0}. Since P_s is self-adjoint, |Im E²|·‖v‖ is not larger than the same bound, and we replace E² by its real part. ∎
+
+## 7. Separation of the quasi-eigenvalues and counting
+
+**7.1 The families.** Let ς > 0 be small, R_n = (1+ς)^n, D_n = R_{n+1}²−R_n². For each n cover [−t_g,t_g] by ≤ CR_n intervals Q_{n,i} = {|t−t_{n,i}| ≤ (2R_{n+1})^{−1}}, |t_{n,i}| ≤ t_g. For every l let 𝒜_l be the set of all points rJ(T), T = T_{r′}^{t_{n,i}}, r′ ∈ 𝓡_l, R_n+3 ≤ r ≤ R_{n+1}−3. In the coordinates (I_1,ρ = I_2/I_1), dI_1dI_2 = I_1dI_1dρ, and J_1(T) = 1+O(ε); so
+
+|𝒜_l| ≥ ½(1−Cε)|ρ(𝓡_l)|D_n−CR_n.
+
+Let 𝖪_{n,i} be the set of all pairs κ = (l,k), k ∈ ℤ², for which the cell k+ϑ^{(l)}/4+[0,1)² meets 𝒜_l. For every κ choose a point rJ(T_κ) in the cell and put r_κ = (k_1+ϑ_1/4)/J_1(T_κ), h_κ = 1/r_κ, q_κ = k+ϑ/4−r_κJ(T_κ). Then R_n ≤ r_κ ≤ R_{n+1} and |q_κ| ≤ C. By (5.4) and Σ_l|a(𝒞_l)| = 1−κ_1 (Section 1.2),
+
+(7.1) 2·#𝖪_{n,i} ≥ 2Σ_l|𝒜_l| ≥ (1−κ_1−ς_1)D_n−CR_n if γ_0 and then ε are small enough.
+
+For t ∈ Q_{n,i} Proposition 4 gives a quasimode u_κ = u_κ(t) of −Δ_{g_t} with the quasi-eigenvalue Λ_κ(t) = (E/h_κ)², and
+
+(7.2) Λ_κ^{1/2} = r_κ+ω_{T_κ}·q_κ−(t−t_{n,i})r_κ⟨f⟩_{T_κ}+O(R_n^{−1}), (d/dt)log Λ_κ^{1/2} = −⟨f⟩_{T_κ}+O(R_n^{−1}).
+
+Since ω_T·J(T) = 1, the first formula is also Λ_κ^{1/2} = ω_{T_κ}·(k+ϑ/4)−(t−t_{n,i})r_κ⟨f⟩_{T_κ}+O(R_n^{−1}).
+
+**7.2 Lemma 5.** *For almost every t ∈ (−t_g,t_g) there is n_0(t) such that for n ≥ n_0(t), t ∈ Q_{n,i} and κ ≠ κ′ in 𝖪_{n,i}: |Λ_κ(t)−Λ_{κ′}(t)| > R_n^{−10}.*
+
+*Proof.* Let T, T′ be the tori of κ, κ′, and Y a large constant.
+*Case 1: |c(T)−c(T′)| ≥ Y/R_n.* By (5.2) and (7.2) |(d/dt)log(Λ_κ/Λ_{κ′})| ≥ (c_1Y−C)/R_n ≥ 1/R_n on Q_{n,i}. If |Λ_κ−Λ_{κ′}| ≤ R_n^{−10}, then |log(Λ_κ/Λ_{κ′})| ≤ CR_n^{−12}. So the set of these t ∈ Q_{n,i} has measure ≤ CR_n^{−11}.
+*Case 2: |c(T)−c(T′)| < Y/R_n.* For large n the labels are in the same 𝒞_l. Suppose that |Λ_κ^{1/2}−Λ_{κ′}^{1/2}| ≤ 1 for some t ∈ Q_{n,i}. By (7.2) |r_κ−r_{κ′}| ≤ C. So k−k′ = r_κJ(T)−r_{κ′}J(T′)+O(1) = O(1) by (5.3), and k ≠ k′. By the second form of (7.2),
+Λ_κ^{1/2}−Λ_{κ′}^{1/2} = ω_T·(k−k′)+(ω_T−ω_{T′})·(k′+ϑ/4)−(t−t_{n,i})(r_κ⟨f⟩_T−r_{κ′}⟨f⟩_{T′})+O(R_n^{−1}).
+Here (ω_T−ω_{T′})·(k′+ϑ/4) = r_{κ′}(ω_T·J(T′)−1)+(ω_T−ω_{T′})·q_{κ′} = O(R_n^{−1}) by (5.3), and |⟨f⟩_T−⟨f⟩_{T′}| = O(R_n^{−1}) (Lemma 2 (c)), so the third term is O(R_n^{−1}). Since |ω_T·(k−k′)| ≥ γ(ε)|k−k′|^{−2} ≥ c > 0, the difference is ≥ c/2 for large n. So there is no resonance in this case.
+The number of pairs is O(R_n⁴) and the number of intervals O(R_n); the exceptional set for n has measure O(R_n^{−6}). Use the Borel–Cantelli lemma. ∎
+
+**7.3 Clean clusters.** Let t be as in Lemma 5, n ≥ n_0(t), t ∈ Q_{n,i}, 𝖪 = 𝖪_{n,i}. The intervals 𝒥_κ = {|Λ−Λ_κ| < R_n^{−10}/3}, κ ∈ 𝖪, are disjoint. Let Π_κ be the spectral projector of −Δ_{g_t} for 𝒥_κ and V_κ = span(u_κ,ū_κ). −Δ_{g_t} is real, so ū_κ is a quasimode with the same Λ_κ; and ⟨u_κ,ū_κ⟩ = O(h) by (F1), since T_κ∩(−T_κ) = ∅. So dim V_κ = 2, and for v ∈ V_κ
+(7.3) ‖v−Π_κv‖ ≤ 3R_n^{10}‖(−Δ_{g_t}−Λ_κ)v‖ ≤ CR_n^{10}R_n^{2−N_0}‖v‖ ≤ R_n^{−6}‖v‖.
+So rank Π_κ ≥ 2. By Weyl's law the number of eigenvalues (with multiplicity) in the union of the 𝒥_κ is at most (|S|_{g_t}/4π)D_n+CR_n ≤ (1+Cε)D_n+CR_n. With (7.1): rank Π_κ ≥ 3 for at most (κ_1+2ς_1)D_n+CR_n of the κ. We call the other κ *clean*. For them rank Π_κ = 2 and Ran Π_κ = Π_κV_κ. So:
+
+(7.4) *if κ is clean, λ ∈ 𝒥_κ is an eigenvalue and φ is any real eigenfunction for λ, ‖φ‖ = 1, then ‖φ−Re(c_φu_κ)‖ ≤ CR_n^{−6} for a number c_φ ∈ ℂ with |c_φ| = 2^{1/2}+O(R_n^{−1}).*
+
+[φ = Π_κv, v ∈ V_κ; replace v by its real part, which is Re(cu_κ).] So the number of j with λ_j(g_t)^{1/2} ∈ [R_n,R_{n+1}] in a 𝒥_κ with clean κ is at least
+2(#𝖪−#{κ not clean})−CR_n ≥ (1−3κ_1−5ς_1)D_n−CR_n.
+In the same way, if 𝖪^d is the set of κ with c(T_κ) ∈ 𝒞_d, then 2#𝖪^d ≥ (ν−ς_1)D_n−CR_n, and at least (ν−2κ_1−5ς_1)D_n−CR_n of these j belong to clean κ ∈ 𝖪^d. (The proof of (5.4) works for the subintervals 𝒞_d.) Sum over n, and compare with #{j : λ_j(g_t) ≤ X} = (|S|_{g_t}/4π)X+O(X^{1/2}). The lower densities of the two sets of j are ≥ 1−3κ_1−ς_0 and ≥ ν−2κ_1−ς_0, if ς, ς_1, ε are small.
+
+**7.4 Proof of Theorem A (ii).** Let 𝖬 be the set of all j whose eigenvalue lies in a 𝒥_κ with a clean κ ∈ 𝖪_{n,i}, n ≥ n_0(t), t ∈ Q_{n,i}. Let φ_j, j ∈ 𝖬, be real normalized eigenfunctions, and let a subsequence have the semiclassical measure μ. For its members we have tori T_j = T_{κ(j)} ∈ {T_r^{t(j)}}, t(j) → t. After passing to a subsequence the labels converge in the compact set 𝓡_l and the embeddings, which are bounded in C^p, converge in C^{p−1} to an embedding of a torus T that is invariant for g_t, with a linear flow of a frequency proportional to (ω_1^r,ω_2^r/N), r ∈ 𝓡_l. So the frequency is Diophantine, and the conjugation is C^∞ by [Sal, Theorem 4]. T is close to a T_c⁰, so T∩(−T) = ∅. By (7.4) and (F1), for B ∈ C_c^∞(T*S), with u = u_{κ(j)}, |c|² → 2,
+⟨Op_h(B)φ_j,φ_j⟩ = ¼|c|²(⟨Op_h(B)u,u⟩+⟨Op_h(B)ū,ū⟩)+O(h) → ½(∫B dμ_T+∫B dμ_{−T}).
+(h_κ and λ_j^{−1/2} differ by a factor 1+O(h), which does not change the limit.) So μ = ½(μ_T+μ_{−T}). ∎

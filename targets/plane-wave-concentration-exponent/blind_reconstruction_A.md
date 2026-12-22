@@ -6,7 +6,7 @@ Statements file: `blind_statements_A.md`, md5 224d1624bad95a7d46a20289a85baef3 (
 
 Disclosure: at 04:15 PT a shell command `ls` of the target folder was run by mistake with its output discarded (piped to `head -0`); no file name was seen. No other file of the target folder or of the forbidden list was opened.
 
-Code (evidence only, nothing in the proofs depends on it): `code_blind_A/beam_check.py` (beam formula of Section 2.1), `code_blind_A/second_order_check.py` (cancellation of the linear response, Section 4.5), outputs in the `.txt` files.
+Code (evidence only, nothing in the proofs depends on it): `code_blind_A/beam_check.py` (beam formula of Section 2.1), `code_blind_A/inequality_checks.py` (auxiliary inequalities of Section 4), `code_blind_A/variance_check.py` (growth of Var N, a consequence of the cancellation in Section 4.5), outputs in the `.txt` files.
 
 ## 0. Verdicts
 
@@ -237,7 +237,7 @@ Now let $\rho=c\,\varepsilon/\log(1/\varepsilon)$, $R\ge R_2(\rho)$, and let $A$
 
 1. The two sources of the logarithm are the range $\ell_0\sim\log(1/\rho)$ of the basic window and the number of dyadic scales of diameters between $1$ and $1/\rho$. Together with Theorem 2 the exact order of the exponent is between $\varepsilon R/\log(1/\varepsilon)$ and $\varepsilon R$ (for $R\ge R_0(\varepsilon)$).
 2. $R_0(\varepsilon)$ is not effective here because of Step 1 of Proposition 4.3 (martingale convergence for a discontinuous $\varphi$); it could be made effective with the instability estimate.
-3. Numerical checks (evidence only, not used): `code_blind_A/second_order_check.py` (the density of nodal components for the spectral measure $(1+\eta\cos2\theta)d\sigma$ has no linear term in $\eta$), `code_blind_A/inequality_checks.py` (constants in (4.2), (4.5), (4.6), (4.8)).
+3. Numerical checks (evidence only, not used): `code_blind_A/inequality_checks.py` (constants in (4.2), (4.5), (4.6), (4.8)); `code_blind_A/variance_check.py` (VARTEXT).
 
 ## 5. Special cases and consistency
 
