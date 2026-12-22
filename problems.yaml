@@ -4611,21 +4611,36 @@ problems:
   year: 2022
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: backward uniqueness for real-analytic 𝒢 (any bounded self-adjoint A, incl. indefinite; bilinear Boltzmann-type 𝒢 = B(x,x) for solutions below 1/(48‖B‖)) via analyticity in time of bounded solutions; linear 𝒢 with ‖L‖ < 1, any A; second pass (verified): backward uniqueness also for nonlinearities in quasi-analytic Denjoy–Carleman classes C{M} with M_l/l! log-convex (for example l!(log(l+e))^l, strictly larger than the analytic class), with time regularity of bounded solutions in the corresponding class (Gevrey bounds as a by-product); general C^∞ case and general log-convex quasi-analytic classes open; paper final (version 2, final)'
-  progress: partial
-  result: partial
-  short_title: Backward uniqueness for (Ax)′ = −x + 𝒢(x) with smooth 𝒢
+  our_status: 'verified (passed hostile audit and blind reconstruction) — disproved: backward uniqueness fails in general under the smoothness condition (1.2) of the source. For every γ ∈ (0, 1/4] and every s > 1 there are a compact, injective, positive self-adjoint operator A and a C^∞ map 𝒢 with 𝒢(0) = 0, sup‖D𝒢‖ ≤ γ and all derivatives bounded (of Gevrey order s), for which (Ax)′ = −x + 𝒢(x) has two bounded C^∞ solutions that coincide for t ≥ t₀ and differ at every time t < t₀; both can be made as small as one likes. The linear equation (Ae)′ = −(I − P(t))e with a small C^∞ coupling P(t) that is not self-adjoint fails to have backward uniqueness as well, and this answers Problem 3.4 of Lions and Malgrange (1960), on parabolic equations with smooth coercive forms that are not symmetric, in the negative. The sheet contains a short explicit example with proof: one scalar parabolic equation u_t = (b∂ₓ)²u + c(t,x)u on the circle with b(x) = 1/(1 + iκ sin x) and a small C^∞ function c, whose solution vanishes for t ≥ t₀ but at no earlier time. Checked only once: the same failure in every Denjoy–Carleman class C{M} that is not quasi-analytic (M_l/l! log-convex), so that among these classes uniqueness holds exactly for the quasi-analytic ones; and, for a fixed A, a criterion by the number of eigenvalues near 0 (uniqueness for diag(2^{−n}), failure for some 𝒢 if A = diag(n^{−a}) or A is the multiplication by ξ₁/⟨ξ⟩). The mechanism goes back to Pliś (1960, 1961); the results are new as far as we can tell. Older verified results stay on the sheet (paper final): for every bounded self-adjoint A backward uniqueness holds for real-analytic 𝒢 with uniform Cauchy estimates and for quasi-analytic classes C{M} as above, for 𝒢(x) = B(x,x) and solutions of norm below 1/(48‖B‖), and for linear 𝒢 of norm less than 1. Open: solutions of the bilinear model that are not small; quasi-analytic classes without the log-convexity of M_l/l!; the exact condition on A; indefinite A with self-adjoint D𝒢'
+  openness_file: catalog/openness/F_operators_pde.md
+  status_refs:
+  - label: J.-L. Lions, B. Malgrange, Math. Scand. 8 (1960), 277–286; asks whether backward uniqueness holds for coercive non-symmetric forms that are smooth in time
+    url: https://doi.org/10.7146/math.scand.a-10611
+    locator: Problem 3.4, p. 285
+  - label: J. Johnsen, Integral Equations Operator Theory 92 (2020), art. 43; recalls this problem, answers it for time-independent forms
+    url: https://arxiv.org/abs/1912.09372
+    locator: Remark 11
+  - label: Open problems in one-parameter operator semigroups theory (2024); backward uniqueness for u′ = A(t)u with sectorial A(t)
+    url: https://arxiv.org/abs/2410.00416
+    locator: Problem 27
+  papers:
+  - smooth-backward-uniqueness
+  target: smooth-backward-nonuniqueness
+  progress: full
+  result: disproved
+  short_title: 'Backward uniqueness fails for (Ax)′ = −x + 𝒢(x) with C^∞ nonlinearity 𝒢 of small derivative: two bounded solutions can coincide from some time on and differ at all earlier times'
   keywords:
   - backward uniqueness
   - degenerate evolution equations
+  - parabolic equations with complex coefficients
+  - non-symmetric sesquilinear forms
+  - problem of Lions and Malgrange
+  - non-uniqueness in the Cauchy problem
+  - Gevrey classes
+  - quasi-analytic classes
   - real-analytic nonlinearities
   - Boltzmann equation
-  - Hilbert space
-  - self-adjoint operators
-  openness_file: catalog/openness/F_operators_pde.md
-  target: smooth-backward-uniqueness
-  recorded: 2026-12-06 06:20 PT
-  recorded_commit: e385339
+  recorded: '2026-12-21 22:13 PT'
 - id: N182
   slug: can-backward-uniqueness-fail-for-lipschitz-g-wit
   title: Can backward uniqueness fail for Lipschitz $\mathcal G$ with small Lipschitz constant?
