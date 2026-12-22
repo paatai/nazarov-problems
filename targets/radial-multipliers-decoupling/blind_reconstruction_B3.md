@@ -11,9 +11,9 @@ Curated by Paata Ivanisvili
 | **5** ($d\ge4$, $p_\sharp=p_c$) | **PROVED at level 1** | Theorem 3 and standard facts | Section 4 |
 | **4** ($d\ge4$, $p_\sharp=p_c$) | **PROVED at level 1** | Theorem 3 and the allowed black box [HNS2, Corollary 1.3]; second proof without the black box | Sections 5, 6 |
 
-First version with complete proofs (Sections 1–5) saved at 15:48 PT, 22 December 2026; then check of the source [HNS2], Lemma 5.2, Section 6 and the literature. Final version FINALTIME PT. There is no unproved step. No correction of the statements is needed; one remark on the normalization of $\mathrm{Sph}$ is in 5.1.
+First version with complete proofs (Sections 1–5) saved at 15:48 PT, 22 December 2026; then check of the source [HNS2], Lemma 5.2, Section 6 and the literature. Final version 15:57 PT. There is no unproved step. No correction of the statements is needed; one remark on the normalization of $\mathrm{Sph}$ is in 5.1.
 
-**Level 1.** Statements file: `blind_statements_B.md`, md5 e87fd72cb632e810904c5dc721e0f3a7; only the first half (lines 1–35) was opened, at 15:39 PT. Level 2 was not opened. Also read: the rules and `blind_reconstruction_A.md` (Sections 0–6, 8–11 and the beginning of 11b). None of the forbidden files was opened, and no sheet.
+**Level 1.** Statements file: `blind_statements_B.md`, md5 e87fd72cb632e810904c5dc721e0f3a7; only the first half (lines 1–35) was opened, at 15:39 PT. Level 2 was not opened; a search for its position showed the first 60 characters of its heading, which contain no statement. Also read: the rules and `blind_reconstruction_A.md` (Sections 0–6, 8–11 and the beginning of 11b). None of the forbidden files was opened, and no sheet.
 
 **What comes from `blind_reconstruction_A.md`.** The proof of Lemma 3.2 below is that of its Lemma 16, and Section 3.5 is its Step 5; both are written out here again. Everything else is different: the sum over the dyadic frequencies is done with the sharp function of Fefferman and Stein, in place of a stopping time decomposition and in place of the published reduction in Section 10 of Heo, Nazarov and Seeger (Acta Math.). Theorem 6 does not occur there.
 
@@ -77,7 +77,7 @@ The sum over $U=1,2,4,\dots$ is $\le C_\varepsilon R^\varepsilon(1+|\kappa|)^{-N
 
 **2.2. Proposition 2 (all frequency scales).** *Let $2<q<\infty$ and $A=\|M_R(D)\|_{L^q(\mathbb R^n)\to L^q(\mathbb R^n)}$. Then $\|m_R(D)f\|_q\le C(1+\log R)(1+A)\|f\|_q$ for $f\in\mathcal S_0(\mathbb R^n)$.*
 
-*Proof.* Let $T_k=M_R(2^{-k}D)$. Then $\|T_k\|_{q\to q}=A$, and $m_R(D)f=\sum_kT_kf=:F$, where only finitely many terms are not $0$, since $\operatorname{supp}M_R\subset\{\frac12\le|\zeta|\le4\}$. So $F\in L^q$. As $|\partial^\alpha M_R|\le C_\alpha R^{|\alpha|}$, the kernel $K_k=2^{kn}K_0(2^k\cdot)$ of $T_k$ satisfies $|K_0(z)|\le C_N(1+|z|/R)^{-N}$.
+*Proof.* Let $T_k=M_R(2^{-k}D)$. Then $\|T_k\|_{q\to q}=A$, and $m_R(D)f=\sum_kT_kf=:F$, where only finitely many terms are not $0$, since $\operatorname{supp}M_R\subset\{\frac12\le|\zeta|\le4\}$. So $F\in L^q$. In this proof all sums over $k$ run over the finite set of the $k$ with $T_kf\ne0$. As $|\partial^\alpha M_R|\le C_\alpha R^{|\alpha|}$, the kernel $K_k=2^{kn}K_0(2^k\cdot)$ of $T_k$ satisfies $|K_0(z)|\le C_N(1+|z|/R)^{-N}$.
 
 Let $B$ be a ball with centre $z_B$ and radius $\varrho$, $x\in B$, and $2^{-l}\le\varrho<2^{1-l}$, $l\in\mathbb Z$. Let $\mu$ be the least integer with $2^\mu\ge R^2$, and $c_B=\sum_{k\le l}T_kf(z_B)$.
 
@@ -85,7 +85,7 @@ Let $B$ be a ball with centre $z_B$ and radius $\varrho$, $x\in B$, and $2^{-l}\
 
 (b) $l<k\le l+\mu$. Here $⨍_B|T_kf|\le\mathsf M(T_kf)(x)$. The sum is at most $\mu\sup_k\mathsf M(T_kf)(x)$.
 
-(c) $k>l+\mu$. Split $f=f\mathbf 1_{2B}+f\mathbf 1_{(2B)^c}$. The multiplier $\sum_{k>l+\mu}M_R(2^{-k}\cdot)$ is bounded by $\|\vartheta\|_\infty$; so
+(c) $k>l+\mu$. Split $f=f\mathbf 1_{2B}+f\mathbf 1_{(2B)^c}$. The multiplier $\sum_{k>l+\mu}M_R(2^{-k}\cdot)$ is bounded by $\|\vartheta\|_\infty$, because $\phi\ge0$ and $\sum_k\phi(2^{-k}|\tau|)=1$; so
 $$⨍_B\Big|\sum_{k>l+\mu}T_k(f\mathbf 1_{2B})\Big|\le\Big(|B|^{-1}C\int_{2B}|f|^2\Big)^{1/2}\le C\,\mathsf M(|f|^2)(x)^{1/2}.$$
 For $z\in B$ and $y\notin2B$ we have $|z-y|\ge\varrho$ and $|x-y|\le3|z-y|$. So for $N=2n+2$
 $$|T_k(f\mathbf 1_{(2B)^c})(z)|\le C2^{kn}(2^{-k}R)^N\int_{|z-y|\ge\varrho}\frac{|f(y)|}{|z-y|^N}dy\le CR^N(2^k\varrho)^{n-N}\mathsf Mf(x)\le C2^{(k-l)(\frac N2+n-N)}\mathsf Mf(x)=C2^{-(k-l)}\mathsf Mf(x),$$
@@ -141,7 +141,7 @@ For $k>l$ let $L=2^{k-l}\ge2$ and split $H_k=H_k^{<L}+H_k^{\ge L}$ into the part
 
 (b) *Inner parts.* The kernel $\psi^{[k]}*(H_k^{<L})^{[k]}$ is supported in $\{|x|\le2^{-k}+2^{-l}\}\subset\{|x|\le2\varrho\}$. So on $B$ we can replace $f_k$ by $f_k\mathbf 1_{3B}$. By Lemma 3.3 the multiplier $a_k$ of this kernel satisfies $|a_k(\xi)|\le C\mathfrak B\,\omega(2^{-k}\xi)$ with $\omega(\xi)=|\hat\psi(\xi)||\xi|^{-d/q}\le C\min(|\xi|,|\xi|^{-1})$. So $\sum_k|a_k|\le C\mathfrak B$, and by the Cauchy–Schwarz inequality
 $$\Big\|\sum_{k>l}a_k(D)(f_k\mathbf 1_{3B})\Big\|_2^2\le\int\Big(\sum_k|a_k|\Big)\Big(\sum_{k>l}|a_k||\widehat{f_k\mathbf 1_{3B}}|^2\Big)\le C\mathfrak B^2\int_{3B}\sum_k|f_k|^2 .$$
-With $S^2=\sum_k|f_k|^2$ the inner parts contribute at most $C\mathfrak B\,\mathsf M(S^2)(x)^{1/2}$ to $⨍_B|F-c_B|$.
+With $S^2=\sum_k|f_k|^2$ the inner parts contribute at most $C\mathfrak B\,\mathsf M(S^2)(x)^{1/2}$ to $⨍_B|F-c_B|$ (Cauchy–Schwarz on $B$).
 
 (c) *Outer parts.* Let $G_{k,\ell}=\psi^{[k]}*(H_k^{\ge2^\ell})^{[k]}*f_k$, $\ell\ge1$. By (F4) with $s=2^{-l}=2^{\ell-k}$ the outer part with $k=l+\ell$ contributes at most $C\mathsf A_{2^{\ell-k}}G_{k,\ell}(x)$. Lemma 3.2, applied after the dilation $x\mapsto2^{-k}x$, gives
 $$\|\mathsf A_{2^{\ell-k}}G_{k,\ell}\|_q\le C\,N_{q,2^{\ell-k}}(G_{k,\ell})\le C2^{-\delta\ell}\mathfrak B\|f_k\|_q .$$
@@ -287,7 +287,7 @@ For $d\ge4$ and $1<p<p_c$ this is Theorem 4, with Theorem 3 for one exponent $s\
 
 ## 9. Literature (searched 15:52–15:53 PT, after the proofs of Sections 2–5 had been saved at 15:48 PT)
 
-- *Theorem 6.* The conclusion is the cone multiplier conjecture for $p<p_c$; the condition on $\lambda$ is necessary ([HNS2, Section 1]). For $d=2$ it is known (Guth, Wang, Zhang, Ann. of Math. 192 (2020), through the square function estimate). An unrefereed manuscript of D. Goel, *Stein's (1979) cone multiplier conjecture is true in every dimension*, dated 14 December 2026 (no. 2612.02023), claims it for all $d\ge2$ and all $1<p<\infty$; it deduces the bound from an unrefereed theorem on local smoothing in all dimensions, through a square function estimate. I read only its abstract and introduction. So the conclusion of Theorem 6 is not new as a claim if (LS)$_d$ is taken from there; this manuscript should be quoted. The proof in Section 2 is different and shorter: duality for each fixed time, then integration in $t$. The step "fix $t$, apply the estimate for spheres, integrate in $t$" is already in [HNS2, proof of Proposition 3.1]. That sharp plate decompositions give both local smoothing and cone multipliers is in Garrigós–Seeger, Proc. Edinburgh Math. Soc. 52 (2009), Corollary 1.3. I found no text with the implication (LS)$_d$ $\Rightarrow$ Theorem 6 in the direct form of Section 2, but I would not claim it as new.
+- *Theorem 6.* The conclusion is the cone multiplier conjecture for $p<p_c$; the condition on $\lambda$ is necessary ([HNS2, Section 1]). For $d=2$ it is known (Guth, Wang, Zhang, Ann. of Math. 192 (2020), through the square function estimate). An unrefereed manuscript of D. Goel, *Stein's (1979) cone multiplier conjecture is true in every dimension*, dated 14 December 2026 (no. 2612.02023), claims it for all $d\ge2$ and all $1<p<\infty$; it deduces the bound from an unrefereed theorem on local smoothing in all dimensions, through a square function estimate. I read only its abstract and introduction. So, if (LS)$_d$ is taken from a theorem of that kind, the conclusion of Theorem 6 has already been claimed there, and this manuscript should be quoted. The proof in Section 2 is different and shorter: duality for each fixed time, then integration in $t$. The step "fix $t$, apply the estimate for spheres, integrate in $t$" is already in [HNS2, proof of Proposition 3.1]. That sharp plate decompositions give both local smoothing and cone multipliers is in Garrigós–Seeger, Proc. Edinburgh Math. Soc. 52 (2009), Corollary 1.3. I found no text with the implication (LS)$_d$ $\Rightarrow$ Theorem 6 in the direct form of Section 2, but I would not claim it as new.
 - *Theorem 5.* Heo, Nazarov, Seeger, Acta Math. 206 (2011), arXiv:0902.0943, Theorem 1.2: $d\ge4$, $q>2+\frac4{d-3}$, the same $\alpha$. The reduction to $\mathrm{Sph}$ is theirs in substance; the proof of the summation over the frequencies in Section 4 is different.
 - *Theorem 4.* [HNS2, Corollary 1.3].
 - *Theorem 2.* For $d\ge4$, $p<\frac{2(d-1)}{d+1}$: Heo, Nazarov, Seeger, Acta Math., Theorem 1.1; under $\mathrm{Sph}$: [HNS2, Corollary 1.4].

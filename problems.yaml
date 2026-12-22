@@ -6752,7 +6752,7 @@ problems:
   - Kirszbraun extension
   - Boltzmann equation
   recorded: '2026-12-05 22:39 PT'
-  recorded_commit: 'eabddae'
+  recorded_commit: '048311df'
 - id: N183
   slug: existence-of-large-amplitude-boltzmann-shock-pro
   title: Existence of large-amplitude Boltzmann shock profiles (the "structure problem")
