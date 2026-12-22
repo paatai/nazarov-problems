@@ -1,1 +1,2 @@
 N=3 mode=0 samples ok 6000, Euler not satisfied 0, integration failed 0 | maxima 6242 saddles 12242 | degrees 0..10,>10: 0 0 0 484 5758 0 0 0 0 0 0 0 | min degree 3 | loop saddles 0, with an empty side 0 | types (1):5758 (2):242 (3):0 (4):0 (5):0
+N=4 mode=0 samples ok 6000, Euler not satisfied 0, integration failed 0 | maxima 6573 saddles 18573 | degrees 0..10,>10: 0 0 0 122 907 112 5432 0 0 0 0 0 | min degree 3 | loop saddles 0, with an empty side 0

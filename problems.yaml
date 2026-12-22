@@ -267,6 +267,7 @@ problems:
   - conformal martingales
   - infinite-dimensional Hilbert space
   recorded: '2026-12-22 00:22 PT'
+  recorded_commit: '0c266332'
 - id: N011
   slug: solve-the-bellman-equation-for-the-two-weight-in
   title: solve the Bellman equation for the two-weight inequality (3.1)
@@ -1963,6 +1964,7 @@ problems:
   - large deviations
   - lattice animals
   recorded: '2026-12-22 00:22 PT'
+  recorded_commit: '0c266332'
 - id: N067
   slug: number-m-of-basins-meeting-at-a-local-maximum-me
   title: 'Number $M$ of basins meeting at a local maximum: mean $8$ and tails'
@@ -2000,6 +2002,7 @@ problems:
   - tail estimates
   - lattice animals
   recorded: '2026-12-22 00:22 PT'
+  recorded_commit: '0c266332'
 - id: N068
   slug: almost-sure-topological-restrictions-on-finite-p
   title: Almost-sure topological restrictions on finite parts of the skeleton
@@ -2758,7 +2761,7 @@ problems:
   - Gaussian random fields
   - spectral windows
   recorded: '2026-12-21 23:20 PT'
-  recorded_commit: '6cd191ba'
+  recorded_commit: '0c266332'
 - id: N093
   slug: is-the-nodal-domain-containing-the-origin-a-s-of
   title: Is the nodal domain containing the origin a.s. of finite volume? Tails of $\operatorname{vol}(G_0)$
@@ -4347,6 +4350,7 @@ problems:
   - Wronskian
   - Bernstein degree
   recorded: '2026-12-22 00:22 PT'
+  recorded_commit: '0c266332'
 - id: N145
   slug: invariance-of-the-bang-degree-under-real-analyti
   title: Invariance of the Bang degree under real-analytic diffeomorphisms
@@ -4377,6 +4381,7 @@ problems:
   - Faà di Bruno formula
   - Dales–Davie algebras
   recorded: '2026-12-22 00:22 PT'
+  recorded_commit: '0c266332'
 - id: N146
   slug: level-sets-of-logarithmic-potentials-and-the-ide
   title: Level sets of logarithmic potentials and the "ideal" bound |E|^c
@@ -5561,6 +5566,7 @@ problems:
   - Nikolskii inequality
   - Geronimus polynomials
   recorded: '2026-12-22 00:22 PT'
+  recorded_commit: '0c266332'
 - id: N188
   slug: dimension-of-convolutions-of-arbitrary-self-simi
   title: Dimension of convolutions of arbitrary self-similar measures (correlation dimension)
