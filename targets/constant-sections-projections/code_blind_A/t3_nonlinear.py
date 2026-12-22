@@ -75,7 +75,7 @@ def solve(d, z0, P, Q, amp, c, N=26, M=70, frac=.6, reg=.25, rcond=1e-9, verbose
 
 
 if __name__ == "__main__":
-    for args in ((3, .7, 1, -1.05, 1.0, .02), (5, .85, -1.0, .82, 3.0, .01)):
+    for args in ((3, .7, 1, -1.05, 1.0, 3e-4), (3, .7, 1, -1.05, 1.0, 1e-3), (5, .85, -1.0, .82, 3.0, 1e-4)):
         K1, K2, a, zs, t0, ev, co, hist, zz = solve(*args)
         print("   residuals max|J2-J1|/(1-z) along the iteration:", " ".join("%.1e" % h for h in hist), flush=True)
         zt = zs + (1 - zs) * np.linspace(.03, .999, 23); J1, p1 = K1.maxJ(zt, nq=80); J2, p2 = K2.maxJ(zt, p1, nq=80)

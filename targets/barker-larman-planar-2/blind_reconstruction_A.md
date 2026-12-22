@@ -15,9 +15,9 @@ By-product: K can be chosen so that ∂K coincides with the circle of radius √
 
 ## 1. Conventions; calculus lemma
 
-‖f‖_m = max_{i≤m} sup|f^{(i)}|, for functions on ℝ, on an interval, or 1-periodic; ‖F‖_{C^m} is used in the same way for functions of several variables. C_m, C_{m,l},… are constants depending only on the indices (and on the cut-off functions Δ, χ₁, χ̂ fixed once for all below); they may change from line to line. "Smooth" means C^∞. For a 1-periodic function f_j denotes the j-th Fourier coefficient, exp_j(y) = e^{2πijy}.
+‖f‖_m = max_{i≤m} sup|f^{(i)}|, for functions on ℝ, on an interval, or 1-periodic; ‖F‖_{C^m} is used in the same way for functions of several variables. C_m, C_{m,l},… are constants depending only on the indices (and on the cut-off functions Δ, χ₁, η fixed once for all below); they may change from line to line. "Smooth" means C^∞. For a 1-periodic function f, f̂(j) denotes the j-th Fourier coefficient; exp_j(y) = e^{2πijy}.
 
-**Lemma 1.** Let m ≥ 1, all functions smooth on ℝ, 1-periodic, or on an interval of length ≥ 1.
+**Lemma 1.** Let m ≥ 1, all functions smooth on ℝ, 1-periodic, or on an interval of length ≥ 1. (In (c) the box [−1,1]^q may be replaced by another fixed box; the constants then depend on it.)
 
 (a) ‖f‖_j ≤ C_m ‖f‖_i^{(m−j)/(m−i)} ‖f‖_m^{(j−i)/(m−i)} for 0 ≤ i ≤ j ≤ m, i < m.
 
@@ -95,7 +95,7 @@ This is the point where one function closes both loops: the kick function w = �
 
 (iii) ‖g−id‖_{C^k}, ‖h−id‖_{C^k} < δ.
 
-**Proof of Theorem 1 from Proposition 4.** Let c = a₀+b₀ (we may assume δ < 1/10), X₁ = X+c < π/4. On J = [−X₁,X₁] let g^J(s) = c+g(s−c) for s ≥ −c and g^J = ρ(g^J)^{−1}ρ for s ≤ c, that is, g^J(s) = −c−g^{−1}(−s−c). For |s| ≤ c both formulas give s+a₀. So g^J is a smooth diffeomorphism of J, flat at ±X₁, and g^J = ρ(g^J)^{−1}ρ on J. Define h^J in the same way from h (both formulas give s+b₀ for |s| ≤ c). For s ≥ 0 the points s and (g^J)^{−1}(s) ≥ s−a₀, (h^J)^{−1}(s) ≥ s−b₀ are ≥ −c, so 𝓔_e[g^J](s) = 𝓔_e[g](s−c) = 𝓔_{e\*}[h](s−c) = 𝓔_{e\*}[h^J](s) by (ii). For s ≤ 0 the same follows from (1.1). So (3.1) holds. The C^k norms of g^J−id, h^J−id and of (h^J)^{−1}−id tend to 0 with δ (Lemma 1(e)). Lemma 3 gives σ, and Lemma 2 gives K with properties 1, 2, 4 and, by (2.1), ℓ_K(θ+π/2) = ℓ_K(θ). Finally ℓ_{Rot K}(θ) = ℓ_K(θ−π/2), so this says ℓ_{Rot K} = ℓ_K. ∎
+**Proof of Theorem 1 from Proposition 4.** Let c = a₀+b₀ (we may assume δ < 1/10), X₁ = X+c < π/4. On J = [−X₁,X₁] let g^J(s) = c+g(s−c) for s ≥ −c and g^J(s) = −c−g^{−1}(−s−c) for s ≤ c. For |s| ≤ c both formulas give s+a₀. So g^J is a smooth diffeomorphism of J, flat at ±X₁, and g^J = ρ(g^J)^{−1}ρ on J. Define h^J in the same way from h (both formulas give s+b₀ for |s| ≤ c). For s ≥ 0 we have (g^J)^{−1}(s) ≥ (g^J)^{−1}(0) = −a₀ ≥ −c and (h^J)^{−1}(s) ≥ −b₀ ≥ −c, so only the first formulas are used and 𝓔_e[g^J](s) = 𝓔_e[g](s−c) = 𝓔_{e\*}[h](s−c) = 𝓔_{e\*}[h^J](s) by (ii). For s ≤ 0 the same follows from (1.1). So (3.1) holds. The C^k norms of g^J−id, h^J−id and of (h^J)^{−1}−id tend to 0 with δ (Lemma 1(e), after extension by the identity to ℝ). Lemma 3 gives σ, and Lemma 2 gives K with properties 1, 2, 4 and, by (2.1), ℓ_K(θ+π/2) = ℓ_K(θ). Finally ℓ_{Rot K}(θ) = ℓ_K(θ−π/2), so this says ℓ_{Rot K} = ℓ_K. ∎
 
 Sections 4–8 prove Proposition 4.
 
@@ -105,7 +105,7 @@ Sections 4–8 prove Proposition 4.
 
 (4.1) w = 𝓔_e[g] = e∘D − (e∘D)∘g^{−1}.
 
-If D is constant on [s−1/10, s], then w(s) = 0. An interval where w = 0 is called *free*.
+If D is constant on [g^{−1}(s), s], then w(s) = 0. An interval where w = 0 is called *free*.
 
 **Lower orbits** are sequences (u_n, d_n) with
 
@@ -123,15 +123,15 @@ We say that *the lower family has on I the state 𝔢 with the reference point z
 
 and the right side is increasing in y on the range of labels that belong to I. If z ∈ I we speak of the state *at z*.
 
-(The orbit with label y has displacement d_𝔢(y), a 1-periodic function, so its positions are z+(y+n)d_𝔢(y).) 𝔢 = 0 means that h is the translation by b. Since |d_𝔢'| ≤ 2|𝔢'|/a and d_𝔢 ≥ a/2, (4.4) is increasing for |y| ≤ 20 if ‖𝔢'‖_0 ≤ a²/100. If in a free interval a family is given as u_n(y) = v(y)+n d̃(y), y ∈ ℝ, with v(y+1) = v(y)+d̃(y), d̃ 1-periodic, then
+(The orbit with label y has displacement d_𝔢(y), a 1-periodic function, so its positions are z+(y+n)d_𝔢(y).) 𝔢 = 0 means that h is the translation by b. Since |d_𝔢'| ≤ 2|𝔢'|/a and d_𝔢 ≥ a/2, (4.4) is increasing for |y| ≤ 20 if ‖𝔢'‖_0 ≤ a²/100. (For the longer ranges of labels in Section 5 this is part of Lemma 6.) If in a free interval a family is given as u_n(y) = v(y)+n d̃(y), y ∈ ℝ, with v(y+1) = v(y)+d̃(y), d̃ 1-periodic, then
 
 (4.5) Y(y) = (v(y)−z)/d̃(y) satisfies Y(y+1) = Y(y)+1, and if Y' > 0, the state with the reference point z is given by 𝔢∘Y = Q\*(d̃) − Q(a).
 
-**Lemma 5 (flux identity).** Suppose the lower family has the state 𝔢₋ at z₋ with respect to a₋ (on a free interval I₋ ∋ z₋) and later, on a free interval I₊, the state 𝔢₊ with some reference point z₊ with respect to a₊; I₋, I₊ are assumed to contain at least three steps of each orbit. Then ∫_0^1 𝔢₊(y)dy = ∫_0^1 𝔢₋(y)dy.
+**Lemma 5 (flux identity).** Suppose the lower family has the state 𝔢₋ at z₋ with respect to a₋ (on a free interval I₋ ∋ z₋) and later, on a free interval I₊, the state 𝔢₊ with some reference point z₊ with respect to a₊; I₋ is assumed to contain the positions with labels −1 ≤ y ≤ 1, I₊ at least three steps of each orbit. The positions are assumed to be increasing in the label. Then ∫_0^1 𝔢₊(y)dy = ∫_0^1 𝔢₋(y)dy.
 
 *Proof.* Let H(y), y ≥ −1, be the position of the family as a function of the label at z₋, H(y+1) being the next point after H(y); H is smooth and increasing. Let d(y) = H(y+1)−H(y) and let M be an integer such that H(y) ∈ I₊ for M−1 ≤ y ≤ M+1. By (4.2), with a primitive E\* of e\*, E\*(0) = 0,
 
- ∫ w(s)ds = ∫_0^M w(H)H'dy = ∫_0^M [e\*(d(y)) − e\*(d(y−1))]H'(y)dy = ∫_{M−1}^M e\*(d)H'dy − ∫_{−1}^0 e\*(d(y))H'(y+1)dy − ∫_0^{M−1} e\*(d)d' dy,
+ ∫ w(s)ds = ∫_{H(0)}^{H(M)} w(s)ds = ∫_0^M w(H)H'dy = ∫_0^M [e\*(d(y)) − e\*(d(y−1))]H'(y)dy = ∫_{M−1}^M e\*(d)H'dy − ∫_{−1}^0 e\*(d(y))H'(y+1)dy − ∫_0^{M−1} e\*(d)d' dy,
 
 because H'(y+1) = H'(y)+d'(y). The middle integral is ∫_{−1}^0 e\*(d)H'dy + E\*(d(0)) − E\*(d(−1)). Hence
 
@@ -151,7 +151,7 @@ Fix a smooth non-increasing Δ : ℝ → [½,1], Δ = 1 on (−∞,¼], Δ = ½ 
 
 (5.1) 𝔢₊∘Y = 𝔢 + a²T(·, 𝔢/a²), Y(y) = y + Φ(𝔢(y)/a²) + T₁(y, 𝔢(y)/a²), Y' > 0,
 
-where T, T₁ are smooth on ℝ×[−c_*,c_*] and 1-periodic in the first variable, Φ is smooth on [−c_*,c_*], and for all m, l
+where T, T₁ are smooth on ℝ×[−c_*,c_*] and 1-periodic in the first variable, Φ is smooth on [−c_*,c_*], T, T₁, Φ depend only on a and W (not on 𝔢), and for all m, l
 
 (5.2) ‖T‖_{C^m} + ‖T₁‖_{C^m} ≤ C_{m,l}ϵ^l, ‖Φ‖_{C^m} ≤ C_m/ϵ.
 
@@ -179,45 +179,45 @@ Moreover (ζ_n,δ_n)(p+1,x) = (ζ_{n+1},δ_{n+1})(p,x). So δ_M is 1-periodic in
 
 (5.5) |∂_p^i∂_x^jE| ≤ C_{i,j,l}ϵ^l for i ≥ 1 and all l, |∂_x^jE| ≤ C_j.
 
-The label with respect to the reference point W is P(p,x) = (ζ_M−1)/(ϵδ_M); P(p+1,x) = P(p,x)+1, and |∂_p^i∂_x^jP| ≤ C_{ij}ϵ^{i−1}. Put Φ(x) = P(0,x), T₁(p,x) = P(p,x)−p−Φ(x). For fixed j the function ∂_p∂_x^jT₁ is 1-periodic in p with mean value 0, so by Lemma 1(f) it is bounded by sup|∂_p^l∂_x^jP| ≤ C_{l,j}ϵ^{l−1} for all l ≥ 2; the same holds for the higher p-derivatives, and T₁(0,x) = 0. This gives (5.2) for T₁ and Φ. In particular ∂_pP > ½. By the flux identity (Lemma 5) the mean value of a²E(·,x) with respect to the label P is a²x. So x lies between min_pE and max_pE, |E(p,x)−x| ≤ sup|∂_pE| ≤ C_lϵ^l. The function T(p,x) := E(p,x)−x has bounded C^{2m} norm and is O(ϵ^{2l}) in C⁰, so (interpolation as in Lemma 1(a), in two variables) ‖T‖_{C^m} ≤ C_{m,l}ϵ^l.
+The label with respect to the reference point W is P(p,x) = (ζ_M−1)/(ϵδ_M); P(p+1,x) = P(p,x)+1, and |∂_p^i∂_x^jP| ≤ C_{ij}ϵ^{i−1}. Put Φ(x) = P(0,x), T₁(p,x) = P(p,x)−p−Φ(x). For fixed j the function ∂_p∂_x^jT₁ is 1-periodic in p with mean value 0, so by Lemma 1(f) it is bounded by sup|∂_p^l∂_x^jP| ≤ C_{l,j}ϵ^{l−1} for all l ≥ 2; the same holds for the higher p-derivatives, and T₁(0,x) = 0. This gives (5.2) for T₁ and Φ. In particular ∂_pP > ½. The positions are increasing in p (see *Monotonicity* below, which does not use the following). By the flux identity (Lemma 5) the mean value of a²E(·,x) with respect to the label P is a²x. So x lies between min_pE and max_pE, |E(p,x)−x| ≤ sup|∂_pE| ≤ C_lϵ^l. The function T(p,x) := E(p,x)−x has bounded C^{2m} norm and is O(ϵ^{2l}) in C⁰, so (interpolation as in Lemma 1(a), in two variables) ‖T‖_{C^m} ≤ C_{m,l}ϵ^l.
 
 *Monotonicity.* For fixed x, ∫_p^{p+1}∂_pζ_n dp = ζ_{n+1}(p,x)−ζ_n(p,x) = ϵδ_{n+1} ≥ ϵ/3 (δ_{n+1} the displacement in (5.3)), and |∂_p²ζ_n| ≤ Cϵ²; so ∂_pζ_n ≥ ϵ/4.
 
-*General states.* An orbit does not depend on the other orbits of the family. The orbit with label y is the orbit (p,x) = (y, 𝔢(y)/a²) from above. So its energy after the passage is a²E(y,𝔢(y)/a²) = 𝔢(y)+a²T(y,𝔢(y)/a²), and its label with respect to W is Y(y) = P(y,𝔢(y)/a²). Y' ≥ ½ − (C/ϵ)‖𝔢'‖_0/a² > 0, and the derivative of the position W ζ_n(y,𝔢(y)/a²) with respect to y is ≥ W(ϵ/4 − C‖𝔢'‖_0/a²) ≥ Wϵ/8, if c_* is small. This proves (5.1).
+*General states.* An orbit does not depend on the other orbits of the family. The orbit with label y is the orbit (p,x) = (y, 𝔢(y)/a²) from above. So its energy after the passage is a²E(y,𝔢(y)/a²) = 𝔢(y)+a²T(y,𝔢(y)/a²), and its label with respect to W is Y(y) = P(y,𝔢(y)/a²). Y' ≥ ½ − (C/ϵ)‖𝔢'‖_0/a² > 0, and the derivative of the position W ζ_n(y,𝔢(y)/a²) with respect to y is ≥ W(ϵ/4 − C‖𝔢'‖_0/a²) ≥ Wϵ/8, if c_* is small. This proves (5.1); note |𝔢₊| ≤ ‖𝔢‖_0 + C_1ϵa² ≤ (a/2)²/4 for small c_*, ϵ_*, so 𝔢₊ is a state.
 
 *The lower map.* On [0,W] the points are s = Wζ_n(y,x(y)), x = 𝔢/a², y ∈ [0,1], and h(s)−s = aδ_{n+1}(y,x(y)). If ‖x‖_m ≤ ϵ^m, then by (5.4) the functions ζ̃(η) = ζ_n(η/ϵ,x(η/ϵ)), δ̃(η) = δ_{n+1}(η/ϵ,x(η/ϵ)) have bounded derivatives up to order m and ζ̃' ≥ 1/8. So δ̃∘ζ̃^{−1} has bounded derivatives up to order m, and h−id = a(δ̃∘ζ̃^{−1})(·/W). ∎
 
 ## 6. The correction on a plateau
 
-Fix smooth functions: χ₁ ≥ 0 on ℝ with support in (2,4) and Σ_{i∈ℤ}χ₁(v+i) = 1 for all v (for instance χ₁ = 1_{[0,1]}∗k, k ≥ 0 smooth, supp k ⊂ (2,3), ∫k = 1); χ̂ : ℝ → [0,1] even, supported in (−1,1), χ̂ = 1 on [−½,½].
+Fix smooth functions: χ₁ ≥ 0 on ℝ with support in (2,4) and Σ_{i∈ℤ}χ₁(v+i) = 1 for all v (for instance χ₁ = 1_{[0,1]}∗k, k ≥ 0 smooth, supp k ⊂ (2,3), ∫k = 1); η : ℝ → [0,1] even, supported in (−1,1), η = 1 on [−½,½].
 
-Let 0 < a ≤ a_*, b = B(a), κ = (b−a)/b. Since b = a+⅔a²+O(a³), we may assume a ≤ b ≤ 2a, a/2 ≤ κ ≤ a. Let N_a = ⌊1/(2κ)⌋, so 1/(4a) ≤ N_a ≤ 1/a. For a 1-periodic f put
+Let 0 < a ≤ a_*, b = B(a), κ = (b−a)/b. Since b = a+⅔a²+O(a³), we may assume a ≤ b ≤ 2a, a/2 ≤ κ ≤ a. Let n_a = ⌊1/(2κ)⌋, so 1/(4a) ≤ n_a ≤ 1/a. For a 1-periodic f put
 
- S_af = Σ_j χ̂(j/N_a) f_j exp_j.
+ S_af = Σ_j η(j/n_a) f̂(j) exp_j.
 
-S_a is the convolution with a kernel whose L¹ norm is at most Λ₀ := ‖χ‖_{L¹(ℝ)} (χ the inverse Fourier transform of χ̂; Poisson summation). So with the absolute constant Λ := 1+Λ₀
+S_a is the convolution with a kernel whose L¹ norm is at most Λ₀, the L¹(ℝ) norm of the Fourier transform of η (Poisson summation). So with the absolute constant Λ := 1+Λ₀
 
-(6.1) ‖f−S_af‖_m ≤ Λ‖f‖_m for all m; ‖f−S_af‖_k ≤ Σ_{|j|≥N_a/2}(2π|j|)^k|f_j| ≤ C_m a^{m−k−1}‖f‖_m for m ≥ k+2.
+(6.1) ‖f−S_af‖_m ≤ Λ‖f‖_m for all m; ‖f−S_af‖_k ≤ Σ_{|j|≥n_a/2}(2π|j|)^k|f̂(j)| ≤ C_m a^{m−k−1}‖f‖_m for m ≥ k+2.
 
 **Lemma 7.** There is an absolute constant a_* > 0 such that the following holds for 0 < a ≤ a_*. Let 𝔢 be a state at z with respect to a, ∫_0^1𝔢 = 0, ‖𝔢‖_1 ≤ a⁹. Put
 
-(6.2) ν = Σ_{0<|j|<N_a} ν_j exp_j, ν_j = −χ̂(j/N_a)𝔢_j / (b(1−e^{2πijκ})), N(s) = χ₁((s−z)/b)ν((s−z)/b),
+(6.2) ν = Σ_{0<|j|<n_a} ν̂(j) exp_j, ν̂(j) = −η(j/n_a)𝔢̂(j) / (b(1−e^{2πijκ})), N(s) = χ₁((s−z)/b)ν((s−z)/b),
 
 (6.3) D(s) = e^{−1}(e(a)+N(s)).
 
-Then w is supported in (z+2b, z+6b), the lower family with the state 𝔢 at z passes this interval and has on the free interval behind it a state 𝔢⁺ with the same reference point z and with respect to a (labels continued by (4.4)), and there is an increasing Y, Y(y+1) = Y(y)+1, such that for all m ≥ 1
+Then w is supported in (z+2b, z+5b), the lower family with the state 𝔢 at z passes this interval and has on the free interval behind it a state 𝔢⁺ with the same reference point z and with respect to a (labels continued by (4.4)), and there is an increasing Y, Y(y+1) = Y(y)+1, such that for all m ≥ 1
 
 (6.4) 𝔢⁺∘Y = 𝔢 − S_a𝔢 + R, ‖R‖_m ≤ C_m a^{−8}‖𝔢‖_0‖𝔢‖_m, ‖Y−id‖_m ≤ C_m a^{−4}‖𝔢‖_m.
 
-Moreover sup|N^{(m)}| ≤ C_m a^{−2m−3}‖𝔢‖_0 for all m, and if ‖𝔢‖_m ≤ a⁴, then the lower map satisfies |(h−id−b)^{(i)}(s)| ≤ C_m a^{−m−3}‖𝔢‖_m for z ≤ s ≤ z+6b, i ≤ m.
+Moreover sup|N^{(m)}| ≤ C_m a^{−2m−3}‖𝔢‖_0 for all m, and the lower map satisfies |(h−id−b)^{(i)}(s)| ≤ C_m a^{−m−3}‖𝔢‖_m for z ≤ s ≤ z+6b, i ≤ m.
 
-*Proof.* Let z = 0. *Size of ν.* For 0 < |j| < N_a we have |jκ| ≤ ½, |1−e^{2πijκ}| = 2|sin πjκ| ≥ 4|j|κ, so |ν_j| ≤ |𝔢_j|/(2a²|j|). As |𝔢_j|(2π|j|)^i ≤ ‖𝔢‖_i and Σ_{j≤1/a}1/j ≤ 1/a,
+*Proof.* Let z = 0. *Size of ν.* For 0 < |j| < n_a we have |jκ| ≤ ½, |1−e^{2πijκ}| = 2|sin πjκ| ≥ 4|j|κ, so |ν̂(j)| ≤ |𝔢̂(j)|/(2a²|j|). As |𝔢̂(j)|(2π|j|)^i ≤ ‖𝔢‖_i and Σ_{j≤1/a}1/j ≤ 1/a,
 
 (6.5) ‖ν‖_m ≤ a^{−3}‖𝔢‖_m, ‖ν‖_{m+i} ≤ (7/a)^i a^{−3}‖𝔢‖_m (m, i ≥ 0).
 
 So f := χ₁ν satisfies ‖f‖_m ≤ C_ma^{−3}‖𝔢‖_m, ‖f‖_{m+1} ≤ C_ma^{−4}‖𝔢‖_m (m ≥ 0), and N^{(m)} is bounded by b^{−m}‖f‖_m ≤ C_ma^{−2m−3}‖𝔢‖_0. Note ‖f‖_1 ≤ Ca^{−4}‖𝔢‖_0 ≤ Ca⁵.
 
-*Equations.* By (4.1) w = N − N∘g^{−1}. Write positions as u = bv and displacements as d = b(1+β). With θ(N) := e^{−1}(e(a)+N)−a, θ(0) = 0, the map g is v ↦ v+(1−κ)+b^{−1}θ(f(v)) in the variable v. By Lemma 1(c),(e) its inverse is
+*Equations.* By (4.1) w = N − N∘g^{−1}. Write positions as u = bv and displacements as d = b(1+β). With λ(N) := e^{−1}(e(a)+N)−a, λ(0) = 0, the map g is v ↦ v+(1−κ)+b^{−1}λ(f(v)) in the variable v (a/b = 1−κ). By Lemma 1(c),(e) its inverse is
 
  G(v) = v−1+κ+ψ̃(v−1+κ), ‖ψ̃‖_m ≤ C_ma^{−1}‖f‖_m ≤ C_ma^{−4}‖𝔢‖_m.
 
@@ -229,7 +229,7 @@ Put ϖ_i = v_i−(y+i), ς_i = b^{−1}(f(v_i)−f(G(v_i))). Then ϖ_{i+1} = ϖ_
 
 (6.7) ‖ϖ_i‖_m, ‖β_i‖_m, ‖ς_i‖_m ≤ C_ma^{−4}‖𝔢‖_m, and the same with m = 0.
 
-In particular these functions are ≤ Ca⁵ in C¹ (this justifies the use of Lemma 1(d)), v_i = y+i+O(a⁵), the positions are increasing in y, w = 0 outside (2b,6b), and there are no kicks for i ≥ 6.
+In particular these functions are ≤ Ca⁵ in C¹ (this justifies the use of Lemma 1(d)), v_i = y+i+O(a⁵), the positions are increasing in y, w = 0 outside (2b,5b) because G(v) < 4 forces v < 5, and there are no kicks for i ≥ 6.
 
 *Energy.* Let d_in = b(1+β_{−1}), d_out = b(1+β_8), ΔE = e\*(d_out)−e\*(d_in) = Σ_{i=0}^8[f(v_i)−f(G(v_i))]. If all ϖ_i, ψ̃ were 0, this would be Σ_i(χ₁ν)(y+i) − Σ_i(χ₁ν)(y+i−1+κ) = ν(y)−ν(y+κ), by the property of χ₁ and periodicity of ν. Hence by Lemma 1(d), (6.5), (6.7)
 
@@ -239,7 +239,7 @@ Since dQ\* = d·de\*, Q\*(d_out)−Q\*(d_in) = ΔE∫_0^1d^{(t)}dt with d^{(t)} 
 
  Q\*(d_out)−Q(a) = 𝔢 + b(ν−ν(·+κ)) + R, ‖R‖_m ≤ C_ma^{−8}‖𝔢‖_0‖𝔢‖_m.
 
-By (6.2), b(ν−ν(·+κ)) has the Fourier coefficients −χ̂(j/N_a)𝔢_j, 0 < |j| < N_a; as 𝔢_0 = 0 it is −S_a𝔢. The new label is Y(y) = v_9/(1+β_8)−9 = (y+9+ϖ_9)/(1+β_8)−9, whence the bound for Y−id. The relations Y(y+1) = Y(y)+1 and d_out(y+1) = d_out(y) hold near y = 0, because the label y+1 gives the same orbit one step ahead; so everything extends periodically. This proves (6.4).
+By (6.2), b(ν−ν(·+κ)) has the Fourier coefficients −η(j/n_a)𝔢̂(j), 0 < |j| < n_a; as 𝔢̂(0) = 0 it is −S_a𝔢. The new label is Y(y) = v_9/(1+β_8)−9 = (y+9+ϖ_9)/(1+β_8)−9, whence the bound for Y−id. The relations Y(y+1) = Y(y)+1 and d_out(y+1) = d_out(y) hold near y = 0, because the label y+1 gives the same orbit one step ahead; so everything extends periodically. Also |𝔢⁺| ≤ C a⁹ ≤ a²/4. This proves (6.4).
 
 *The lower map* is s = bv_i(y) ↦ s+b(1+β_i(y)), so h−id−b = bβ_i∘v_i^{−1}(·/b), and the last claim follows from (6.7) and Lemma 1(d),(e). ∎
 
@@ -280,13 +280,13 @@ The shift by Φ(0) does not change norms, and ϵ^la^{−3} ≤ ϵ^{l−6}. So Le
 
 (7.5) ‖𝔢_{r+1}‖_m ≤ (1+C_mϵ)‖𝔢⁺‖_m + C_ma^{−3}‖𝔢⁺‖_1‖𝔢⁺‖_m + C_{m,l}ϵ^l(1+‖𝔢⁺‖_m) ≤ (Λ+C_mϵ_r)‖𝔢_r‖_m + C_{m,l}ϵ_r^l.
 
-This is the estimate without loss of derivatives: the main factor Λ does not depend on m. On the other hand, for m ≥ k+2, (6.1) gives ‖𝔣‖_k ≤ C_ma^{m−k−1}‖𝔢‖_m+C_ka^{−8}‖𝔢‖_k², and with C^k instead of C^m in the estimates above
+(In the terms that multiply ‖𝔢⁺‖_m use (5.2) with a fixed exponent, say 7; l is arbitrary in the additive term.) This is the estimate without loss of derivatives: the main factor Λ does not depend on m. On the other hand, for m ≥ k+2, (6.1) gives ‖𝔣‖_k ≤ C_ma^{m−k−1}‖𝔢‖_m+C_ka^{−8}‖𝔢‖_k², and with C^k instead of C^m in the estimates above
 
 (7.6) ‖𝔢_{r+1}‖_k ≤ C_ma_r^{m−k−1}‖𝔢_r‖_m + C_ka_r^{−8}‖𝔢_r‖_k² + C_{k,l}ϵ_r^l.
 
 (We used ‖𝔢⁺‖_k ≤ C_k‖𝔣‖_k(1+a^{−4}‖𝔢‖_k) ≤ 2C_k‖𝔣‖_k and the same for the second step.) Recall that ϵ_r^{2l} ≤ a_r^l.
 
-*(7.2).* Let m₀ = k+q+2+⌈log₂(2Λ)⌉. For a₀ small, C_{m₀}ϵ_r ≤ Λ for all r, so (7.5) with m = m₀ and 𝔢_0 = 0 gives, as long as (7.2) holds, ‖𝔢_{r+1}‖_{m₀} ≤ 2Λ‖𝔢_r‖_{m₀}+Ca_r and so ‖𝔢_r‖_{m₀} ≤ Ca₀(2Λ)^r ≤ (2Λ)^r. By (7.6) with m = m₀ and l = 2(q+1), (7.2) for r implies
+*(7.2).* Let m₀ = k+q+2+⌈log₂(2Λ)⌉. For a₀ small, C_{m₀}ϵ_r ≤ Λ for all r, so (7.5) with m = m₀, l = 2 (ϵ_r² ≤ a_r) and 𝔢_0 = 0 gives, as long as (7.2) holds, ‖𝔢_{r+1}‖_{m₀} ≤ 2Λ‖𝔢_r‖_{m₀}+Ca_r and so ‖𝔢_r‖_{m₀} ≤ Ca₀(2Λ)^r ≤ (2Λ)^r. By (7.6) with m = m₀ and l = 2(q+1), (7.2) for r implies
 
  ‖𝔢_{r+1}‖_k ≤ C[a_r^{q+1+⌈log₂2Λ⌉}(2Λ)^r + a_r^{2q−8} + a_r^{q+1}] ≤ C'a_r^{q+1} ≤ a_{r+1}^q,
 
@@ -294,17 +294,19 @@ if C'2^qa₀ ≤ 1; here a_r^{⌈log₂2Λ⌉}(2Λ)^r ≤ 1. Since 𝔢_0 = 0, (
 
 *(7.3).* Fix m. By (7.5), ‖𝔢_{r+1}‖_m ≤ 2Λ‖𝔢_r‖_m+C_m for r ≥ r(m), and each 𝔢_r is smooth; so ‖𝔢_r‖_m ≤ K_m(2Λ)^r for all r. Given L, use (7.6) with m so large that a_r^{m−k−1}(2Λ)^r ≤ a_r^{L+1}, l = 2L+2, and (7.2) in the quadratic term: ‖𝔢_{r+1}‖_k ≤ K'a_r^{L+1}+C_ka_r²‖𝔢_r‖_k. Hence t_r = a_r^{−L}‖𝔢_r‖_k satisfies t_{r+1} ≤ 2^L(K'a_r+C_ka_r²t_r) and is bounded. This is (7.3) for m ≤ k. For m > k use ‖𝔢_r‖_m ≤ C_m‖𝔢_r‖_0^{1/2}‖𝔢_r‖_{2m}^{1/2} ≤ C(a_r^{2L'}(2Λ)^r)^{1/2} with L' large. ∎
 
+*Order of the choices.* k is given; q = 2k+10; Λ is absolute; m₀ depends on k; a₀ is chosen last, so small that finitely many conditions hold which involve only the constants C_1, C_k, C_{m₀} (with fixed l) and ϵ_r ≤ min(ϵ_*, 1/100, a_r^{1/2}), Cϵ_r ≤ ¼. For (7.3) a₀ is not changed.
+
 ## 8. Proof of Proposition 4
 
-The construction defines a smooth D > 0 on (−∞,X), hence g = id+D and w = 𝓔_e[g] on (−∞,X), and the increasing sequence of labels defines the lower map h: every orbit passes all z_r and so converges to X, and the position is an increasing function of the label; so h is an increasing smooth bijection of (−∞,X) with 𝓔_{e\*}[h] = w. For s ≤ 0, g(s) = s+a₀ and h(s) = s+b₀ (𝔢_0 = 0). Put g = h = id on [X,∞).
+The construction defines a smooth D > 0 on (−∞,X), hence g = id+D and w = 𝓔_e[g] on (−∞,X). Let H(y), y ∈ ℝ, be the position of the lower family as a function of the label at z_0: H(y) = yb₀ for y ≤ 1, H(y+1) is the next point after H(y). H is smooth, H' > 0 (Lemmas 6 and 7; the new labels are increasing functions of the old ones), and H(y) → X as y → ∞, because every orbit passes all z_r. So h = H∘(id+1)∘H^{−1} is an increasing smooth bijection of (−∞,X) with 𝓔_{e\*}[h] = w. For s ≤ 0, g(s) = s+a₀ and h(s) = s+b₀ (𝔢_0 = 0). Put g = h = id on [X,∞).
 
 *The upper map.* On [z_r,z_{r+1}], by (6.3), (7.2) and Lemma 7,
 
 (8.1) |D^{(i)}| ≤ C_i a_rW_r^{−i} + C_i a_r^{−2i−3}‖𝔢_r‖_0, i ≥ 0.
 
-By (7.3) and a_rW_r^{−i} = a₀W₀^{−i}2^{−r}(r+1)^{2i} → 0, every derivative of D tends to 0 as s → X. So D, extended by 0, is smooth on ℝ. For i ≤ k, (7.2) and q = 2k+10 show that the second term is ≤ C_ka_r, so ‖g−id‖_{C^k} ≤ C(k)a₀.
+(Products of derivatives of N are absorbed, since a_r^{−3}‖𝔢_r‖_0 ≤ 1.) By (7.3) and a_rW_r^{−i} = a₀W₀^{−i}2^{−r}(r+1)^{2i} → 0, every derivative of D tends to 0 as s → X. So D, extended by 0, is smooth on ℝ. For i ≤ k, (7.2) and q = 2k+10 show that the second term is ≤ C_ka_r, so ‖g−id‖_{C^k} ≤ C(k)a₀.
 
-*The lower map.* On [z_r,z_r+6b_r], Lemma 7 gives |(h−id)^{(i)}| ≤ C_ia_r^{−i−3}‖𝔢_r‖_i for i ≥ 1 and 0 < h−id ≤ 3a_r, as soon as ‖𝔢_r‖_i ≤ a_r⁴. On [z_r+6b_r,z_{r+1}] Lemma 6 gives |(h−id)^{(i)}| ≤ C_ia_rW_r^{−i} as soon as ‖𝔢_r⁺‖_i ≤ a_r²ϵ_r^i; since ϵ_r ≥ a_r and ‖𝔢_r⁺‖_i ≤ C_i‖𝔢_r‖_i, both conditions hold for all r if i ≤ k (by (7.2), for small a₀), and for given i > k they hold for r ≥ r(i), by (7.3). So again all derivatives of h−id tend to 0 as s → X, h is smooth on ℝ, and ‖h−id‖_{C^k} ≤ C(k)a₀.
+*The lower map.* On [z_r,z_r+6b_r], Lemma 7 gives |(h−id)^{(i)}| ≤ C_ia_r^{−i−3}‖𝔢_r‖_i for i ≥ 1 and 0 < h−id ≤ 3a_r. On [z_r+6b_r,z_{r+1}] Lemma 6 (for the state 𝔢_r⁺) gives |(h−id)^{(i)}| ≤ C_ia_rW_r^{−i} as soon as ‖𝔢_r⁺‖_i ≤ a_r²ϵ_r^i; since ϵ_r ≥ a_r and ‖𝔢_r⁺‖_i ≤ C_i‖𝔢_r‖_i, this holds for all r if i ≤ k (by (7.2), for small a₀), and for given i > k it holds for r ≥ r(i), by (7.3). So again all derivatives of h−id tend to 0 as s → X, h is smooth on ℝ, and ‖h−id‖_{C^k} ≤ C(k)a₀.
 
 For small a₀ we get |D'|, |h'−1| < ½ and (iii). Since g, h are increasing and fix X, g(s), h(s) ∈ (s,X) for s < X. (ii) holds on (−∞,X) by construction, and both sides vanish on [X,∞). This proves Proposition 4 and Theorem 1. ∎
 
@@ -322,9 +324,9 @@ For small a₀ we get |D'|, |h'−1| < ½ and (iii). Since g, h are increasing a
 
  ℓ_K(θ+π/2) − ℓ_K(θ) = 2 d/dθ [u(θ+3π/4)² − u(θ+π/4)²] + O(u³).
 
- With u = p+q, p(φ+π/2) = p(φ), q(φ+π/2) = −q(φ), the bracket is −4pq at θ+π/4. So near the disc either q = 0 (the trivial solutions Rot K = K) or p is much smaller than q. The solutions constructed here are of the second kind: on the central plateau σ−id = a₀ on J and −b₀ on J+π/2, i.e. q = (a₀+b₀)/4, p = (a₀−b₀)/4 = −a₀²/6+O(a₀³) = −⅔q²+O(q³).
+ With u = p+q, p(φ+π/2) = p(φ), q(φ+π/2) = −q(φ), the bracket is −4pq at θ+π/4, so pq = 0 to leading order at every point: q = 0 are the trivial solutions Rot K = K, and where q is not small p must be of higher order. (This is only a heuristic remark.) The solutions constructed here are of the second kind: on the central plateau σ−id = a₀ on J and −b₀ on J+π/2, i.e. q = (a₀+b₀)/4, p = (a₀−b₀)/4 = −a₀²/6+O(a₀³) = −⅔q²+O(q³).
 * *Role of the radius √2.* For the disc of radius √2 the orbits of tangents are squares, so the map θ → next tangent is the rotation by π/2, which is also the symmetry in the claim. This gives the near-identity maps g, h. Nothing is said about other radii.
-* *Rot K ≠ K* is visible at the centre of J: σ(0) = a₀ while σ(π/2)−π/2 = −b₀. So ρ_K differs from ρ_{Rot K} by about a₀ > 0 there, and this tends to 0 with ε, as it must.
+* *Rot K ≠ K* is visible at the centre of J: σ(0) = a₀ while σ(π/2)−π/2 = −b₀. So ρ_K differs from ρ_{Rot K} by (a₀+b₀)/√2+O(a₀²) ≈ √2a₀ there, and this tends to 0 with ε, as it must.
 * K is not real-analytic, because ∂K contains arcs of the circle of radius √2.
 * *Not trivially true:* for u antiperiodic (p = 0) one checks that ℓ_K is π/2-periodic only if u = 0, and in the run `run_recursion.py` with the corrections switched off the lower orbits fail to land after six stages.
 
@@ -332,4 +334,4 @@ For small a₀ we get |D'|, |h'−1| < ½ and (iii). Since g, h are increasing a
 
 * `check_reduction.py`: chord lengths computed directly from ρ_K by root finding agree with (2.2) up to 10^{−15} for two test maps σ.
 * `check_landing.py`: for the transition a → a/2 (Lemma 6) the defect divided by a² is 1.1·10^{−3}, 9.6·10^{−5}, 2.9·10^{−6}, 3.4·10^{−8} for a/W = 0.2, 0.1, 0.05, 0.025, and its mean value with respect to the new label is 0 up to rounding (Lemma 5). For the correction (Lemma 7) defects of size 1.2·10^{−3}a², 1.2·10^{−4}a², 1.2·10^{−5}a² are reduced to 3.8·10^{−5}a², 3.6·10^{−7}a², 3.5·10^{−9}a²: the remainder is quadratic.
-* `run_recursion.py`: eight stages of Section 7 with a₀ = 0.02. With the corrections max|𝔢_r|/a_r² stays below 2.5·10^{−5} and then falls to the level of the rounding errors (3·10^{−8}); without the corrections it grows by the factor 4 per stage and at stage 6 the lower orbits are no longer ordered.
+* `run_recursion.py`: eight stages of Section 7 with a₀ = 0.02 and, for this test, W_r = 0.6(r+1)^{−2} and transitions starting at z_r+8b_r (the proof uses much smaller a₀). With the corrections max|𝔢_r|/a_r² stays below 2.5·10^{−5} and then falls to the level of the rounding errors (below 10^{−7}); without the corrections it grows by the factor 4 per stage and at stage 6 the lower orbits are no longer ordered.

@@ -929,6 +929,7 @@ problems:
   - tilings by cubes
   - Bennett-Sharpley problem
   recorded: '2026-12-22 01:59 PT'
+  recorded_commit: '54cb8c8b'
 - id: N030
   slug: the-matrix-a-2-conjecture-linear-bound-for-czos
   title: the matrix \(A_2\) conjecture (linear bound for CZOs on \(L^2(W)\))
@@ -1967,7 +1968,7 @@ problems:
   - complex dynamics
   - attracting fixed points
   recorded: '2026-12-22 00:51 PT'
-  recorded_commit: 'a85b884a'
+  recorded_commit: '54cb8c8b'
 - id: N065
   slug: en-z-8-3
   title: $\mathbb EN_z=8/3$
@@ -2919,6 +2920,7 @@ problems:
   - Russo–Seymour–Welsh theory
   - random plane wave
   recorded: '2026-12-22 01:59 PT'
+  recorded_commit: '54cb8c8b'
 - id: N094
   slug: variance-of-the-total-number-of-nodal-components
   title: Variance of the total number of nodal components for tame ensembles on manifolds

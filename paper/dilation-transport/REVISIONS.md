@@ -201,3 +201,43 @@ Merged the required fixes of `AUDIT_paper_1_v2.md` (R1–R6) and `AUDIT_paper_2_
 - Problem highdim: audit 2 R2 (positive results under (I2) at every point for products, and under (H_T) at boundary points for K2's class).
 No other change. Clean build, 24 pp.
 
+## Version 3 (22 December 2026, PT): the case of dimension at least two
+
+Input: version 2 (`main.tex` md5 001e140df6081f847c3ef6f132bc2916, 24 pp.); `targets/dilation-transport-2/` (`AUDIT.md`, `constructor_A.md` with errata, `audit_hostile_A.md`,
+`blind_reconstruction_A.md`); sheet N105. Version 3: 31 pp. Not yet read by a paper auditor.
+
+**New results**
+- Theorem 1.5 (n ≥ 2: the density of A on all initial pieces of all transport segments does not imply the sharp inequality; Knothe map on the cube; Brenier map on the cube, on the disc, on a disc times a cube)
+  and Corollary 1.6, with the new Section 9 (complete proofs, no other file needed).
+- Proposition 9.6: hypothesis (b) of Proposition 8.10 (old K2) cannot be dropped, even if (I_T) is required at all points of C.
+- These two results answer Problems 10.1 and 10.2 of version 2 in the negative. Since (I_T) implies (H_T), the second half of Problem 10.3 of version 2 (Knothe map of the uniform measure on a convex body in ℝⁿ) is
+  answered too, for the cube, n ≥ 2 and κ ≤ 1/n; this is one sentence in Sections 1.5, 7.4 and Problem 11.3.
+
+**Rewritten**
+- Abstract; Section 1. New order: the question, the two conditions (H_T) and (I_T) for all n (Section 1.3; before: Sections 1.6 and 7.1), dimension one (Theorem 1.2, Corollary 1.3, Theorem 1.4), dimension at least two
+  (Theorem 1.5, Corollary 1.6, what it does not say, idea of the proof), the second proof in dimension one (Theorem 1.7), further results, credits and novelty.
+- The quotation from Bobkov–Nazarov is shortened to its second paragraph (verbatim); the invitation of Nazarov, Sodin and Volberg is no longer quoted.
+- The paragraph on how the results were checked is removed from the paper (it is in `STATUS_v2.md`); "new as far as we know" is said once, in Section 1.8.
+- Section 11 (open problems): new texts of all three problems.
+- Acknowledgment: the sentence prescribed for new versions.
+
+**Numbers**
+
+| version 2 | version 3 |
+|---|---|
+| Theorem 1.2 (model transport) | Theorem 1.7 |
+| Theorem 1.3 (whole segments do not suffice) | Theorem 1.4 |
+| Theorem 1.4, Corollary 1.5 (one plan suffices) | Theorem 1.2, Corollary 1.3 |
+| (1.5), (1.6) | (1.5), (1.7); (1.6) is now the implication (I_T) ⟹ μ(A) ≥ φ(μ(C)) |
+| Sections 2–8 and everything in them | unchanged |
+| Section 9 (further remarks), Propositions 9.1, 9.2, Corollary 9.3, Remark 9.4, (9.1) | Section 10, 10.1, 10.2, 10.3, 10.4, (10.1) |
+| Section 10 (open problems), Problems 10.1–10.3 | Section 11, Problems 11.1–11.3 |
+
+**Edits in the old Sections 2–9** (all proofs are unchanged; a line-by-line comparison of the two files shows only these differences)
+- Section 7.1: shortened, because (H_T) is now defined in Section 1.3. Section 7.4, last sentences: "We have not tried to extend …" replaced by the new facts. Section 7.3(b): one cross-reference.
+- Section 8, first paragraph: the notation Δ_{x,y} and the one-dimensional form of (I_T) moved here from Section 1. After Proposition 8.7: "in dimension one" added.
+- Section 8.6: first sentence shortened; reference to Proposition 9.6 before Proposition 8.10.
+- Remark 8.12: "both checks of the second pass carried them out" replaced by the reason why the approximation steps are not written out (the inequality is Theorem 1.1; the remark is not used); the last sentence adapted.
+- References: [CGS] added (data checked in Crossref and arXiv); the others were compared with Crossref, no change.
+
+**Code.** `p7_check.py`: "Theorem 1.3" → "Theorem 1.4" in the docstring and in one printed line; rerun. New: `h7_plane_check.py` with its output, a numerical illustration of Section 9 (the paper does not refer to it).

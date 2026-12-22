@@ -64,7 +64,7 @@ These papers are final. The line numbers are those of the target records; I did 
 
 | Paper | Problem | Lines of `main.tex` | Record |
 |---|---|---|---|
-| `dilation-transport` (version 2) | N105 | 93, 128, 156, 547, 799, 879–889 | `targets/dilation-transport-2/AUDIT.md` |
+| `dilation-transport` (version 2; revised by another worker at 01:58 PT, commit 8b2f5cdd) | N105 | 93, 128, 156, 547, 799, 879–889 | `targets/dilation-transport-2/AUDIT.md` |
 | `sqg-gradient-growth` (version 1.1) | N165 | 46, 153, 180, 185, 606, 612, 621; according to the record, line 180 makes an incorrect statement about a theorem of Guo and Luo (F1) | `targets/sqg-gradient-growth-2/AUDIT.md` |
 | `sphere-skeletons` (version 2.1) | N069 | 118–127, 213–252, 493, 1013–1030, 1072, 1101–1121, 1165 | `targets/skeleton-sphere-pendant/AUDIT.md` |
 | `busemann-petty-5` (version 5) | N112 | 594, 1339, 1343, 1349 | `targets/busemann-petty-5-reductions/AUDIT.md` |
@@ -84,3 +84,28 @@ In the first, second, fourth and fifth paper I looked at some of these lines at 
 ## 6. Sources
 
 Read for this order: the sheets N018, N020–N022, N062, N076, N078, N217 (head) and N218; the `AUDIT.md` of the target `jlm-constants-2`; the lists of outdated sentences in the `AUDIT.md` of `separated-bumps`, `bergman-angular-mass-2` and the targets named in Section 4; `bergman-angular-mass-sectors`, Sections 1.2–1.5. The statements about the works of Pavlov, Zhou, Ghosh and Nishry, and Pérez-González and Ramos Fernández are those of the sheets and of that paper; I did not read these works again.
+
+## 7. Second part: the lists of outdated sentences by target (01:50–02:05 PT)
+
+Order of the coordinator of 01:49 PT, same rules. Two more papers, five sheets and seven other files were changed.
+
+| List | Found | Done |
+|---|---|---|
+| `outdated_N151.md` | items 1–5 open | All five applied word for word: sheet N151; `catalog/papers/P038.md`; `catalog/openness/E2_approx_fourier.md`; `NOTE.md` and `AUDIT.md` of `targets/bm-energy-real-variable`. The sheet says "draft, waiting for two paper audits". |
+| `outdated_N013.md` | open | `almost-intertwiners-singular`, version 1.1: the sentence in Section 1.5 is corrected, and one dated note there gives the structure theorem, the examples with X = I for every rank r ≥ 3, and what is still missing for r ≥ 2. Remark 4.2 is unchanged. Sheet N013: the line on the paper. |
+| `outdated_N191.md` | line 542 open | `packing-cantor-sums`, version 1.2: "for any of them" became "for any explicit one"; dated note at the end of the paragraph (sheet N191, item (10)). The sentence of line 603 stays true and is unchanged. Sheet N191: the line on the paper. |
+| `outdated_N158.md` | two entries open | Sheet N157: the deduction of the Bochner–Riesz conjecture in the manuscript was not checked completely (wording of N158). `catalog/openness/ATT_attributed.md`: P062-Q2 is solved (preprint), no longer unclear. |
+| `outdated_N015_N016_N206_N212.md` | one entry open, although marked "all done" | Sheet N205: the better lower bound of N207 is now stated, and the pointer to N207 is corrected (item (5); there is no item (6) any more). The same pointer in `catalog/openness/G_prob_comb.md`. |
+| `outdated_N080.md` | nothing open | One sentence of its short list was not changed in version 4.1 of `rademacher-exponent`: line 183, on "the function in a counterexample". It is true, but empty; the end of the overview in Section 1 and the note at the beginning of Section 13 say that there is no counterexample. Left as it is. |
+| `outdated_N162.md` | – | Left, as ordered. |
+
+| Paper | Version | Pages | `main.tex` | `main.pdf` |
+|---|---|---|---|---|
+| `almost-intertwiners-singular` | 1.1 | 16 | 90cbd684dc886f59e63b7ebce33bf509 | 3d350b7050cf0f3d2a66166e85e587f0 |
+| `packing-cantor-sums` | 1.2 | 15 | e537bc1e88ae40d3fbf6adb88dd4fb4d | 8f51f68968c3686944d4e4a89e71defd |
+
+Both papers stay FINAL; no theorem, proof or number of a statement changed; both builds are clean, and the page numbers are unchanged. The standard acknowledgment sentence was there already and stands exactly once in each. The new notes were read in the PDF, **not by the paper auditors**. The five sheets (N013, N151, N157, N191, N205) have 0 overfull and 0 undefined.
+
+`CATALOG.md` was rebuilt with `scripts/build_catalog.py`; only the entries P038-Q2 and P142 changed. `OPEN_STATUS.md` had the changes already.
+
+*To remember:* when the two audits of `bm-energy-real-variable` are finished, the line on the paper on sheet N151 has to be changed ("paper final, passed two independent paper audits").
