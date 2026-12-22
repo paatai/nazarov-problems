@@ -1,11 +1,11 @@
 # Curated by Paata Ivanisvili
 # Certificate for Proposition 2 of constructor_A2.md: the m-copy edge-vertex entropy is positive along an explicit curve of
 # m-tuples of proper k-colourings that joins m equal copies to m independent copies.
-#   usage: python3 entropy_curve.py            (needs mpmath; a few seconds)
+#   usage: python3 entropy_curve.py            (needs mpmath; about ten seconds)
 # States: x in [k]^m; weight w_s(x)=s^{D(x)}, D(x)=number of pairs i<j with x_i != x_j; edge law nu_s(x,x') = w_s(x)w_s(x')K(x,x')/Z(s),
 # K(x,x')=prod_i 1{x_i != x'_i}; vertex law mu_s = marginal of nu_s; F(s) = (d/2)H(nu_s) - (d-1)H(mu_s).
-# All counts are exact integers; F is evaluated with interval arithmetic for s=exp(-u) on a grid of u-intervals that covers
-# [0,U0], and with explicit monotone bounds on (0,exp(-U0)].
+# All counts are exact integers. F is evaluated with interval arithmetic for s=exp(-u), 0<=u<=U0, on subintervals found by
+# bisection, and with explicit monotone bounds on (0,exp(-U0)]. Claim checked: F(s) >= (one-copy margin)/2 for all s in (0,1].
 import itertools
 from mpmath import iv, mpf
 iv.prec=80

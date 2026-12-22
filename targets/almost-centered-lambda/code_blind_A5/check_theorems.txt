@@ -6,3 +6,8 @@ n=3, Theorem 1: lam=0.003, beta=0.1488: largest b(0,er)/(right side with C=1) fo
 n=4, Theorem 3: smallest (||M f||^p-||f||^p)/(lam ||f||^p) over 120 non-increasing f: lam=0.02: 3.14, lam=0.05: 2.74, lam=0.2: 1.84, lam=1: 6.57
 n=4, Theorem 1: lam=0, beta=0.0000: largest b(0,er)/(right side with C=1) for log(R/r) in [2,5), [5,10), [10,..): 3.65, 3.74, 3.55; Corollary 2: largest sup b(0,.)^p / D = 8.58
 n=4, Theorem 1: lam=0.001, beta=0.0594: largest b(0,er)/(right side with C=1) for log(R/r) in [2,5), [5,10), [10,..): 4.48, 5.09, 6.46
+n=4, Theorem 1: lam=0.003, beta=0.1783: largest b(0,er)/(right side with C=1) for log(R/r) in [2,5), [5,10), [10,..): 5.75, 7.78, 7.56
+n=6, Theorem 3: smallest (||M f||^p-||f||^p)/(lam ||f||^p) over 120 non-increasing f: lam=0.02: 6.42, lam=0.05: 5.75, lam=0.2: 5.89, lam=1: 36.33
+n=6, Theorem 1: lam=0, beta=0.0000: largest b(0,er)/(right side with C=1) for log(R/r) in [2,5), [5,10), [10,..): 2.75, 2.73, 2.65; Corollary 2: largest sup b(0,.)^p / D = 3.48
+n=6, Theorem 1: lam=0.001, beta=0.0790: largest b(0,er)/(right side with C=1) for log(R/r) in [2,5), [5,10), [10,..): 3.32, 3.71, 4.44
+n=6, Theorem 1: lam=0.003, beta=0.2372: largest b(0,er)/(right side with C=1) for log(R/r) in [2,5), [5,10), [10,..): 4.85, 8.43, 7.16

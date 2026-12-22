@@ -1,3 +1,4 @@
 Bernoulli digits, P(xi_j=1)=p for all j<=11; tau_N at N=2^3..2^7 (all of them must tend to 0 with p)
   p= 0.500  points= 2048  tau_N: 2.0000 2.0000 2.0000 2.0000 2.0000
   p= 0.200  points= 2048  tau_N: 1.6716 1.6484 1.6343 1.6257 1.6190
+  p= 0.100  points= 2048  tau_N: 1.2904 1.2624 1.2462 1.2367 1.2286
