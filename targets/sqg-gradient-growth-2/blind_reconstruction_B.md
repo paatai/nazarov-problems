@@ -163,3 +163,61 @@ If (H) were true, then (5.2) would give ‖∇Θ(T)‖_∞ ≥ (1/8)(√2/π)(ω
     sup_{0≤t≤T} ‖∇Θ(t)‖_∞ > c₂ (M/log M)^{1/2}.                                                          (6.1)
 
 Since ‖∇g‖_∞ ≤ C/η is an absolute constant and θ₀ := Mg satisfies ‖θ₀‖_∞ ≤ M, we get G_𝕋(M) ≥ c(M/log M)^{1/2}. **The claim for 𝕋² is proved.** ∎
+
+## 7. The plane
+
+What is used for θ₀ ∈ C_c^∞(ℝ²): the global solution (Choi) is smooth, bounded together with all its derivatives on [0,t₀]×ℝ² for every t₀ (it is in C([0,t₀];H^s) for all s), and |Θ| ≤ ‖Θ(0)‖_∞.
+
+**Proposition 5.** Let g ∈ C^∞(𝕋²), |g| ≤ 1, ∫g = 0, 0 < κ ≤ 1, let Θ be the periodic solution of (0.1), t₀ > 0. Let χ₁ ∈ C_c^∞(ℝ²), 0 ≤ χ₁ ≤ 1, χ₁ = 1 for |x| ≤ 1, and g_R(x) := χ₁(x/R)g(x). Let Θ^R be the solution of (0.1) on ℝ² with the datum g_R. Then
+
+    ‖∇Θ(t₀)‖_∞ ≤ liminf_{R→∞} ‖∇Θ^R(t₀)‖_∞.
+
+Since |g_R| ≤ 1 and ‖∇g_R‖_∞ ≤ ‖∇g‖_∞ + C/R, the Proposition, applied to the g of Section 1 and to a time t₀ with ‖∇Θ(t₀)‖_∞ > c₂(M/log M)^{1/2}, gives data θ₀ = Mg_R ∈ C_c^∞(ℝ²) ⊂ 𝒮(ℝ²) and hence **G_ℝ(M) ≥ c(M/log M)^{1/2}**.
+
+*Difficulty.* The periodic solution does not decay, and the velocity is a singular integral with a kernel of size |z|^{−2}. The remedy is to normalise the velocity by a function of t alone (a Galilean shift, which does not change ‖∇Θ‖_∞) and to compare in a weighted L² space.
+
+**7.1. The normalised velocity.** Let 𝒦(z) := (z₂,−z₁)/(2π|z|³), the kernel of ∇^⊥Λ^{−1}. For f ∈ C¹(ℝ²) with f, ∇f bounded let
+
+    𝒯f(x) := p.v.∫ [𝒦(x−y) − 1_{|y|>1}𝒦(−y)] f(y) dy.
+
+For |y| ≥ 2|x|+2 the bracket is at most C|x||y|^{−3}. So 𝒯f is well defined, and |𝒯f(x)| ≤ C(‖f‖_∞ log(2+|x|) + ‖∇f‖_∞).
+
+(a) *If f is also in L², then 𝒯f = ∇^⊥Λ^{−1}f − b[f], b[f] := ∫_{|y|>1}𝒦(−y)f(y)dy.* Clear, since 1_{|y|>1}𝒦 ∈ L².
+
+(b) *If f is smooth, periodic and has mean zero, then 𝒯f = ∇^⊥Λ^{−1}f − b[f] with ∇^⊥Λ^{−1}f defined by the Fourier series and b[f] := lim_{r→∞}∫_{1<|y|<r}𝒦(−y)f(y)dy.* For f = e^{ik·y}, k ≠ 0, the integrals ∫_{δ<|z|<r}𝒦(z)e^{−ik·z}dz are bounded uniformly in δ, r, k and tend to
+the symbol ik^⊥/|k| of ∇^⊥Λ^{−1}, and replacing {|x−y| < r} by {|y| < r} changes the integral by at most C|x|r·r^{−2} → 0. Then sum the rapidly convergent Fourier series.
+
+(c) *Let ρ(x) := (1+|x|²)^{−5/4}. Then ‖𝒯f‖_{L²(ρ)} ≤ C‖f‖_{L²(ρ)}.* Let S₀ := {|x|<2}, S_j := {2^j ≤ |x| < 2^{j+1}} for j ≥ 1, f_i := f1_{S_i}, F_i := ‖f_i‖_2, G_i := 2^{−5i/4}F_i, so ‖f‖²_{L²(ρ)} ≈ ΣG_i². We estimate 2^{−5j/4}‖𝒯f_i‖_{L²(S_j)}.
+ - i ≥ j+2: |𝒯f_i| ≤ C2^j2^{−3i}∫|f_i| ≤ C2^{j−2i}F_i on S_j; this gives C2^{−5j/4}·2^j·2^{j−2i}·2^{5i/4}G_i = C2^{−3(i−j)/4}G_i.
+ - |i−j| ≤ 1: ‖∇^⊥Λ^{−1}f_i‖_2 ≤ F_i, |b[f_i]| ≤ C2^{−2i}∫|f_i| ≤ C2^{−i}F_i; this gives CG_i.
+ - i ≤ j−2: |∇^⊥Λ^{−1}f_i| ≤ C2^{−2j}2^iF_i on S_j, and |b[f_i]| ≤ C2^{−i}F_i; this gives C(2^{−9(j−i)/4} + 2^{−(j−i)/4})G_i.
+
+ So the total is at most CΣ_i2^{−|i−j|/4}G_i, and Young's inequality in ℓ² proves (c).
+
+**7.2. The shift.** Let Y_R, Y be the solutions of the ordinary differential equations Y_R' = b[Θ^R(·+Y_R,t)], Y' = b[Θ(·+Y,t)], Y_R(0) = Y(0) = 0. The right sides are bounded and Lipschitz in Y_R, Y (for Θ^R because Θ^R, ∇Θ^R ∈ L^∞_tL²; for Θ because of the Fourier series in (b)), so the solutions exist on [0,t₀]. Put
+
+    Θ̃^R(x,t) := Θ^R(x+Y_R(t),t),     Θ̃(x,t) := Θ(x+Y(t),t).
+
+By (a), (b), 𝒯Θ̃ = U(·+Y) − Y', and the same for Θ̃^R. So both functions solve ∂_tΘ̃ + 𝒯Θ̃·∇Θ̃ + κΛΘ̃ = 0. The difference w := Θ̃^R − Θ̃ satisfies |w| ≤ 2, w(0) = g_R − g and
+
+    w_t + 𝒯Θ̃^R·∇w + 𝒯w·∇Θ̃ + κΛw = 0.                                                                   (7.1)
+
+**7.3. The weighted estimate.** Let I(t) := ∫ρw²dx. Everything in (7.1) is O(log(2+|x|)), so we may differentiate under the integral. div 𝒯f = 0, |∇ρ| ≤ Cρ, and the boundary terms on {|x| = r} are O(r·r^{−5/2}log r) → 0. Therefore
+
+    −2∫ρw 𝒯Θ̃^R·∇w = ∫w² 𝒯Θ̃·∇ρ + ∫w² 𝒯w·∇ρ ≤ C‖𝒯Θ̃‖_∞ I + C‖w‖_∞∫ρ|w||𝒯w| ≤ C_Θ I,
+    −2∫ρw 𝒯w·∇Θ̃ ≤ 2‖∇Θ̃‖_∞‖w‖_{L²(ρ)}‖𝒯w‖_{L²(ρ)} ≤ C_Θ I,
+
+by (c); here C_Θ depends on Θ, t₀ but not on R (𝒯Θ̃ = U(·+Y)−Y' is bounded). For the last term we use the pointwise inequality 2wΛw ≥ Λ(w²) (Córdoba–Córdoba; it holds for bounded smooth functions because 2wΛw−Λ(w²) = (2π)^{−1}∫(w(x)−w(y))²|x−y|^{−3}dy) and Fubini's theorem:
+
+    −2κ∫ρwΛw ≤ −κ∫ρΛ(w²) = −κ∫w²Λρ ≤ CκI.
+
+Indeed |Λρ(x)| ≤ C(1+|x|)^{−3} ≤ Cρ(x): for |x| ≥ 2 the second differences ρ(x+z)+ρ(x−z)−2ρ(x) are O(|z|²|x|^{−9/2}) for |z| < |x|/2, which contributes O(|x|^{−7/2}), and |z| > |x|/2 contributes O(ρ(x)|x|^{−1}) + O(|x|^{−3}‖ρ‖_1); note ρ ∈ L¹(ℝ²).
+So I' ≤ C_ΘI with C_Θ independent of R, and
+
+    I(t₀) ≤ e^{C_Θt₀}I(0),      I(0) ≤ ∫_{|x|>R}|x|^{−5/2}dx = CR^{−1/2} → 0      (R → ∞).
+
+**7.4. End of the proof.** Choose R_n → ∞ such that ‖∇Θ^{R_n}(t₀)‖_∞ tends to the lower limit and w = Θ̃^{R_n}(t₀)−Θ̃(t₀) → 0 almost everywhere. For almost all x, y
+
+    |Θ̃(x,t₀)−Θ̃(y,t₀)| = lim_n |Θ̃^{R_n}(x,t₀)−Θ̃^{R_n}(y,t₀)| ≤ liminf_n ‖∇Θ^{R_n}(t₀)‖_∞ |x−y|.
+
+So the Lipschitz constant of Θ(t₀) is at most the lower limit. ∎ **The claim for ℝ² is proved.**

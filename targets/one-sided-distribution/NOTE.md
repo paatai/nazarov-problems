@@ -59,8 +59,8 @@ compactly supported cut-offs leak f^ from R_+ to R_- with sub-exponential tails,
 (R) Let f in L^2(R), f not 0, and let f^ have order q > 1 on R_-. Then limsup_{s -> 0} |{x < 0 : |f(x)| > s}| /
 (log 1/s)^{1/q'} > 0, q' = q/(q-1).
 (R) says that the far pieces of f cannot conspire to beat the time cost (log 1/s)^{1/q'} of a single wave packet. It is
-known if the exceptional sets of f stay within K t of finitely many centres (Theorem M and Proposition 4.1 with
-arbitrarily large constants), so it is open only for escaping pieces. (R) implies (c): order p on R_- with 1/p < 1/q'
+known if the level sets L_s = {x < 0 : |f| > s} stay within K |L_s| of finitely many fixed centres as s -> 0 (Proposition 4.1
+and Theorem M with arbitrarily large time constants), so it is open only for escaping pieces. (R) implies (c): order p on R_- with 1/p < 1/q'
 gives |{x < 0 : |f| > s}| = O((log 1/s)^{1/p}) = o((log 1/s)^{1/q'}). Conversely (b) with a finite constant K(q') implies
 (R). Evidence for (R): the packet count above and Remark 4.4 of the earlier report (p = 2); evidence against: none found.
 

@@ -75,16 +75,17 @@ m = (1-T)**3/3+integ([0, 0, 1/T, -1/T], 1-T, Fr(1))
 print("n=2, kappa=3/4: m_max/m_min =", M/m, " (regular hexagon: (circumradius/inradius)^2 = 4/3)")
 
 # random concave profiles: the two bounds of section 3 (n=3) and the general bounds kappa^3/3 <= m <= 2 kappa^3
-rnd = random.Random(7); worst = [9., 9., 9., 9.]
+rnd = random.Random(7); worst = [9., 9., 9., 9.]; used = 0
 for _ in range(20000):
     k = rnd.randint(1, 5); lines = [(1., 0.)]
     for _ in range(k):                              # b = min of lines through points of the graph region b >= 1-s
         s0 = rnd.random(); sl = rnd.random()**2*3; v = max(1-s0, rnd.random()); lines.append((v+sl*s0, -sl))
     f = lambda s: min([1.]+[c+d*s for c, d in lines])
     if f(0) < 1 or f(1) < 0: continue
+    used += 1
     N = 400; S = [(i+.5)/N for i in range(N)]; A = [f(s)**2 for s in S]
     K = sum(A)/N; m2 = sum(s*s*x for s, x in zip(S, A))/N
     be = 1.5*(1-sqrt(max(0, 1-4*(1-K)/3)))
     lo, hi = ev([float(x) for x in mmin], be), ev([float(x) for x in mmax], be)
     for i, v in enumerate((m2-lo, hi-m2, m2-K**3/3, 2*K**3-m2)): worst[i] = min(worst[i], v)
-print("random profiles, smallest slack of the four inequalities:", ["%.2e" % w for w in worst])
+print("random profiles tested:", used, " smallest slack of the four inequalities:", ["%.2e" % w for w in worst])

@@ -26,3 +26,6 @@ place 3 pass 1  zeta_b=5.55e-04  sup|bhat'|=6.04e-17  sup|nu|=2.40e-09  -> next 
 place 4 pass 1  zeta_b=1.32e-04  sup|bhat'|=1.33e-19  sup|nu|=9.50e-11  -> next window: sup|E'|=4.630e-27  osc(E)/2=1.763e-28  factor=2.49e-04  factor/zeta_b=1.88e+00  flux/osc=2.2e-09
 place 5 pass 1  zeta_b=3.14e-05  sup|bhat'|=1.85e-22  sup|nu|=2.25e-12  -> next window: sup|E'|=1.361e-30  osc(E)/2=1.923e-32  factor=1.09e-04  factor/zeta_b=3.48e+00  flux/osc=2.5e-05
 
+disc of radius sec(1 pi/8), K_+''(0)=2.0711e-01
+delta=1.200e-01 kappa=2.3943e-01 type -1 D=3.0e+00 gap=6 w=4.0e-01
+start   zeta_X=3.04e-02  sup|E'|=8.696e-17  osc(E)/2=1.384e-17

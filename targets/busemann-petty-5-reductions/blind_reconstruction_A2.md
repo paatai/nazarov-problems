@@ -120,7 +120,7 @@ So m₊/m₋ = 6 is allowed in (5.2): 𝓔 ⊂ K ⊂ √6·𝓔. ∎
 * **n = 2 shows that n ≥ 3 is needed in (D2), (D3).** For n = 2, (1) reads 2h_K(u)ρ_K(Ru) = C with the rotation R by π/2, and h_{ΠK}(x) = 2h_K(Rx) = C‖x‖_K, so ψ = 0 for every solution. But there are solutions which are not ellipses (Radon curves). They can be as C²-close to the circle as we like: change the unit circle by a small smooth perturbation with compact support in the open first quadrant and define the arc in the second quadrant by ρ_K(φ+π/2) = 1/h_K(φ), 0 ≤ φ ≤ π/2. So the hypotheses of (D2), (D3) hold with θ close to 1 and the conclusion fails. In the proofs, n ≥ 3 enters only through (A3).
 * **Theorem E on a solution that is not an ellipse.** The regular hexagon satisfies (1) for n = 2: κ = ¾. For concave b = a and κ = ¾ the sharp bounds (constructed as for n = 3) are m₊ = 5/24, m₋ = 5/32, so (m₊/m₋)^{1/2} = 2/√3. This is exactly circumradius/inradius of the hexagon; the method loses nothing there.
 * **(D1), (2.1).** `code_blind_A/d_identity_check.py` tests the spherical form of (2.1) for n = 3 on 5 smooth bodies {Σ⟨x,a_i⟩⁴ ≤ 1} that do not satisfy (1), with random M, separately for h_{ΠK} and for N. Relative differences at most 2.4e−6 (quadrature of |⟨·,·⟩|) and 6e−8.
-* **Profiles.** 20000 random concave profiles satisfy the four inequalities for m (`e_profile_exact.out`).
+* **Profiles.** 1139 random concave profiles satisfy the four inequalities for m (`e_profile_exact.out`).
 
 ## 7. Sources and literature (searched after the proofs were saved, 00:27–00:30 PT)
 
