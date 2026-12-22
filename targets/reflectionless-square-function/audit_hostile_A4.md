@@ -79,7 +79,7 @@ In words: the s-Riesz transform of a 2-plane vanishes on the plane, so a form of
 
 ## 3.4. Is it fair to say that the proof for s<4/3 "cannot be extended" in this way?
 
-*Yes, for exactly one way:* second kernel with exponents κ_1<κ_2 (small scales, large scales), correction of natural size, non-negativity for every single x. *No,* if it is read as a statement on the identity in general; see W1 and W2.
+*Yes, for exactly one way:* second kernel with exponents κ_1<κ_2 (small scales, large scales), correction of natural size, non-negativity for every single x. For 4/3<=s<2 this is the relevant case: the scheme of [A] needs κ_1<κ_c at small scales and κ_2>s at large scales, and then Theorem A4.5 applies to non-negative densities. *No,* if it is read as a statement on the identity in general; see W1 and W2. The last line of `blind_statements_A4.md` ("a certain method of proof ... cannot work") is acceptable only with this explanation.
 
 # 4. Required changes (wording only)
 
@@ -96,7 +96,7 @@ This is not a detail: for 4/3<=s<3/2 and a pure power κ in (s,3-s) such forms w
 
 **R2. Comment 4.** (S') is needed on an open interval that contains some θ>d-2, not only for one θ (as in Theorem A4.5 itself).
 
-**R3. Credit.** A4 has no paragraph on the literature. Add: for W'(r)=r^{-s} (κ=0) and N>=0 without a positive semidefinite part the impossibility is due to H. Farag (Publ. Mat. 43 (1999), 251–260; Pacific J. Math. 196 (2000), 317–339) for integers s>=2; the positive semidefinite case for κ=0 is Theorem 3(i) of `targets/riesz-forms-higher-degree`.
+**R3. Credit.** A4 has no paragraph on the literature. Add: for W'(r)=r^{-s} (κ=0) and N>=0 without a positive semidefinite part the impossibility is due to H. Farag (Publ. Mat. 43 (1999), 251–260; Pacific J. Math. 196 (2000), 317–339) for integers s>=2; for all s>1 the symmetrization changes sign (L. Prat, Int. Math. Res. Not. 2004, no. 19, 937–981, Section 4). The positive semidefinite case for κ=0 is Theorem 3(i) of `targets/riesz-forms-higher-degree`.
 
 # 5. Numerical checks (evidence only; `code_audit_A4/`)
 
@@ -111,7 +111,11 @@ Searches (22 December 2026: web, two queries; [A, Section 11]; the literature se
 
 # 7. Accepted wording for the sheet N052 (one remark after "Where the method stops")
 
-*A remark on kernels whose exponent depends on the scale.* For $s>\frac43$ one might replace $K'$ in (i) by $K_W(x)=W'(|x|)\,x/|x|$ with $|W'(r)|\le Cr^{-s-\kappa_1}$ for $r\le1$ and $|W'(r)|\le Cr^{-s-\kappa_2}$ for $r\ge1$, where $\kappa_1<2(2-s)$ and $\kappa_2>s$, and add to $Q_x$ another three-point term whose integral against $\rho(x)\rho(y)\rho(z)$ vanishes. This does not give non-negative forms: if $W'\ne0$, $0<\kappa_1<\kappa_2\le2$ and $s+\frac{\kappa_2}2<d$, then for every such term of natural size there are $x$ and $\rho$ with $Q_x(\rho)<0$. The reason is that the negative powers $|(y-x)\wedge(z-x)|^{-\theta}$ of the area of the triangle $x,y,z$ are positive definite in $(y,z)$ and symmetric in the three points, and for $\theta$ between $d-s-\frac{\kappa_2}2$ and $d-s-\frac{\kappa_1}2$ their pairing with the kernel of $Q_x$ is zero. This concerns only this way to use the identity; it says nothing about (a), and it does not exclude other corrections for a pure power $\kappa>2(2-s)$ or positivity after integration in $x$.
+*A remark on kernels whose exponent depends on the scale.* Let $\frac43\le s<2$. One might replace $K'$ in (i) by $K_W(x)=W'(|x|)\,x/|x|$ with $|W'(r)|\le Cr^{-s-\kappa_1}$ for $r\le1$ and $|W'(r)|\le Cr^{-s-\kappa_2}$ for $r\ge1$, where $0<\kappa_1<2(2-s)$ and $s<\kappa_2\le2$, and replace the term with $w(y)-w(x)$ in $Q_x$ by another one, given by a function $N(|y-x|,|z-x|,|y-z|)$ whose integral against $\rho(x)\rho(y)\rho(z)$ vanishes for all $\rho$. This does not give non-negative forms: if $W'\ne0$, then for every $N$ of natural size there is a function $\rho\ge0$ in $C_c^\infty(\mathbb R^d)$ with $Q_x(\rho)<0$. The reason is that the power $|(y-x)\wedge(z-x)|^{-\theta}$ of the area of the triangle $x,y,z$ is positive definite in $(y,z)$ and symmetric in the three points, and that its pairing with the kernel of $Q_x$ is zero for $d-s-\frac{\kappa_2}2<\theta<d-s-\frac{\kappa_1}2$. This concerns only this way to use the identity. It says nothing about (a), and it does not exclude other functions $N$ for a pure power $\kappa>2(2-s)$, or positivity after integration in $x$.
 
-("Of natural size" means: the kernel of $Q_x$ times $|(y-x)\wedge(z-x)|^{-\theta}$ is integrable on bounded sets for one such $\theta$. If the sheet says "non-negative densities", the stronger condition of Theorem A4.5 has to be mentioned.)
-Theorem A5.1 should not be on the sheet; it is an example without a consequence.
+*Notes for the recorder.*
+- "Of natural size" means: the kernel of $Q_x$ times $|(y-x)\wedge(z-x)|^{-\theta}$ is integrable over $\mathbb R^d\times\mathbb R^d$ for these $\theta$. This is Theorem A4.5 (with Theorem A4.2): $\sigma_1<2$ holds because $\kappa_1<2(2-s)$, so the interval contains some $\theta>d-2$; and $\sigma_2\le s+1<3\le d$.
+- If only integrability on bounded sets is assumed, $\rho$ has to be real, not $\rho\ge0$ (Theorem A4.2).
+- The words "the proof cannot be extended" without the description of the kernel, or "no identity of this type", should not be used.
+- Theorem A5.1 should not be on the sheet; it is an example without a consequence. No change on the sheets N047 and N055.
+- My additions in Sections 3.1, 3.3 and W1 have been read by nobody else; the text above does not use them.

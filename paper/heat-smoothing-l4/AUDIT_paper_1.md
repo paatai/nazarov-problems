@@ -3,11 +3,11 @@ Curated by Paata Ivanisvili
 # Paper audit 1: `paper/heat-smoothing-l4`
 
 * Audited version: `main.tex` md5 `6d68758d66cf0132763553f5e3b4204c` (draft 1, 12 pages); the text of `main.pdf` is the text of my own build.
-* Date: 22 December 2026, 11:45–12:MM PT. The other auditor's files were not opened.
+* Date: 22 December 2026, 11:45–12:20 PT. The other auditor's files were not opened.
 
 ## Verdict: ACCEPT WITH FIXES
 
-**0 FATAL, 0 MAJOR, 10 MINOR.** All theorems are correct as printed and all proofs are complete. The certificates were verified again, with the program of the paper and with my own program. The fixes concern the wording of one sentence of the abstract, credit, and one short explanation; they are in `code_audit1/fixes.diff` (tested: applies with `patch -p1`, no warnings, 12 pages).
+**0 FATAL, 0 MAJOR, 11 MINOR.** All theorems are correct as printed and all proofs are complete. The certificates were verified again, with the program of the paper and with my own program. The fixes concern the wording of one sentence of the abstract, credit, and one short explanation; they are in `code_audit1/fixes.diff` (tested: applies with `patch -p1` inside the paper folder, builds without warnings, 12 pages).
 
 ## 1. Statements
 
@@ -47,7 +47,7 @@ Curated by Paata Ivanisvili
 | `code/check.py` (rerun) | all checks passed; output identical to `code/check.txt` |
 | `code_audit1/own_certificates.py` (own code, exact) | all eight windows: the full matrices over all ordered triples are symmetric and positive semidefinite, (1.6) holds for **all** graphs (143, 1377, 271, 2426, 440, 3788, 650, 901), not only for one of each class; κ_j is computed there from a generating function and not from (1.4). The numbers, matrices and tables of Theorem 2 and Section 4 are read from `main.tex` and agree |
 | `code_audit1/own_identities.py` (exact, except the last part) | for random f in V_{1,3}(R²) and V_{2,4}(R²) the integral E f³Lf−λE f⁴ is equal to the sum of the squares (3.2), built from the tensors; (5.1); the example in the plane by integration in x₁, x₂; the projection 25He₄−He₆. Floating point: n^{1/2}δ_α(n) for p = 3, 4, 6 and n ≤ 800 agrees with the limits of Proposition 6.2 to three digits |
-| `code_audit1/evidence_wide_windows.py` (floating point) | the numerical remark of Section 1.8: WIDE |
+| `code_audit1/evidence_wide_windows.py` (floating point) | the numerical remark of Section 1.8. (2,10): largest λ 1.61252, one variable 1.61259. (3,11): one variable 2.30941; the maximisation of λ stopped with reduced accuracy at 2.30952, which is above the one-variable constant and so has an error of at least 10^{−4}; therefore I tested feasibility directly: λ = 2.3093 is feasible, but only with a margin of 7·10^{−7} for the scaled matrices. So the remark is confirmed as evidence, with "about 10^{−4}" (issue 11). For (4,6) the same program gives 3.3689, in accordance with λ = 3.36 |
 
 ## 4. Credit and literature (sources opened: all except the books of Janson, Stein, Szegő and the paper of Larsson-Cohn)
 
@@ -79,10 +79,12 @@ The exact old and new texts are in `code_audit1/fixes.diff`; every old text occu
 9. **Section 2.** The operators f ↦ f(e^{−t}x+(1−e^{−2t})^{1/2}y) with fixed y are not contractions of L^p(γ_m), so "it is an average of …, so it is a contraction" is not a reason. New: the invariance of γ_m and Jensen's inequality.
 10. **`code/check.py`.** It does not test that each pair (ℓ,j) occurs only once in a window; with a repeated pair the later matrix would overwrite the earlier one without a positivity check of the result. The present file has no repeated pair (tested), so nothing is wrong. One additional line: `code_audit1/check_py.diff` (output unchanged).
 
+11. **Section 1.8.** "up to 10^{−4}" → "up to about 10^{−4}" (numerical remark, see Section 3 above).
+
 ## 7. Form
 
 Author line, pdfauthor and the sentence of the Acknowledgments are exact; no other tools, companies or addresses are named; no undefined references; no overfull or underfull boxes; no undefined symbols found.
 
 ## 8. Files in `code_audit1/`
 
-`fixes.diff` (main.tex), `check_py.diff` (code/check.py), `own_certificates.py`, `own_identities.py`, `evidence_wide_windows.py`.
+`fixes.diff` (main.tex), `check_py.diff` (code/check.py), `own_certificates.py`, `own_identities.py`, `evidence_wide_windows.py` and their outputs `output_*.txt` (in the output of `own_identities.py` the lines repeated from `own_certificates.py` are omitted).

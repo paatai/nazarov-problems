@@ -10,7 +10,7 @@ from math import pi, sqrt, gamma as Gam
 from scipy.optimize import brentq
 d, m = 7, 2.5
 I = [(.32, .45), (.53, .62), (.70, .78)]; sg = [1, -1, 1]
-br = [0, .1, .20, .32, .45, .53, .62, .70, .78]; deg = [0, 12, 14, 16, 18, 14, 18, 14]
+br = [0, .1, .20, .32, .45, .53, .62, .70, .78]; deg = [0, 16, 18, 16, 24, 16, 24, 16]
 kind = ['c', 'g', 'g', 'I', 'g', 'I', 'g', 'I']; K = 6
 off = np.cumsum([0]+[n+1 for n in deg]); nu = off[-1]
 gl = np.polynomial.legendre.leggauss(48)
@@ -53,7 +53,7 @@ def part1():
                     e = np.zeros(j+1); e[j] = 1; D = C.chebder(e, k) if k else e
                     row[off[pp]+j] = si*C.chebval(x, D)*h**k*l**k/Gam(k+1)
             J0.append(row)
-    J0 = np.array(J0)*30
+    J0 = np.array(J0)*3
     # initial guess
     c = np.zeros(nu); vals = {}
     for (a, b), s in zip(I, sg): vals[a] = s*sqrt(q2(a)); vals[b] = s*sqrt(q2(b))
@@ -157,6 +157,76 @@ class Body:
     def r(s, SS): return np.array([(kap-s.M(S))/(gm*s.e**2)-1 for S in SS])
 
 
+nb, dl = 16, .036                                      # corrections: on [S^- -dl, S^+ +dl] polynomials of degree <nb times a C^6 cut-off
+st = lambda t: t**7*sum(Gam(7+k)/(Gam(7)*Gam(k+1))*(1-t)**k for k in range(7))      # C^6 step
+
+
+def basis():                                           # list over the intervals: fine panels (a,b) and arrays of Chebyshev coefficients (20, nb)
+    out = []; t = np.cos(pi*(np.arange(28)+.5)/28); Vi = np.linalg.inv(C.chebvander(t, 27))
+    for a, b in I:
+        L = []
+        for u, v, f in ((a-dl, a, lambda z: st((z-a+dl)/dl)), (a, b, lambda z: 1+0*z), (b, b+dl, lambda z: st((b+dl-z)/dl))):
+            z = (u+v)/2+(v-u)/2*t; L.append((u, v, Vi@(C.chebvander((2*z-a-b)/(b-a+2*dl), nb-1)*f(z)[:, None])))
+        out.append(L)
+    return out
+
+
+def jac(B, SS, bas):                                   # derivative of r with respect to the coefficients, formula (F4) at the largest section
+    t = np.cos(pi*(np.arange(30)+.5)/30); Vi = np.linalg.inv(C.chebvander(t, 29)); n = nb*len(bas); IP = [[], []]; acc = np.zeros((2, n)); n0, w0 = gl
+    for a, b in zip(B.b[:-1], B.b[1:]):
+        z = (a+b)/2+(b-a)/2*t; f = np.zeros((30, n))
+        for j, L in enumerate(bas):
+            for u, v, co in L:
+                if a >= u-1e-12 and b <= v+1e-12: f[:, nb*j:nb*j+nb] = C.chebvander((2*z-u-v)/(v-u), 27)@co
+        for k in (0, 1):
+            pp = B.geo(z, k)[0]; co = C.chebint(Vi@(f/((d-1)*pp**(d-2)*z**2)[:, None]))*(b-a)/2; co[0] += acc[k]-C.chebval(-1, co); acc[k] = C.chebval(1, co); IP[k].append(co)
+    out = []
+    for S in SS:
+        B.M(S); tau = B.tau; x = S*S; tot = np.zeros(n)
+        for k in (0, 1):
+            y1 = B.ypm(tau, k); cut = np.arcsin(np.append(B.b[B.b < y1*(1-1e-9)], y1)/y1)
+            for c0, c1 in zip(cut[:-1], cut[1:]):
+                f = (c0+c1)/2+(c1-c0)/2*n0; y = np.maximum(y1*np.sin(f), 1e-300); wt = (c1-c0)/2*w0*y1*np.cos(f); p, qq, X = B.geo(y, k)
+                N = np.maximum(x*(1-y*y)*p**2-(1-x)*(tau-X)**2, 0); jj = min(max(np.searchsorted(B.b, y1*np.sin((c0+c1)/2), side='right')-1, 0), len(B.b)-2)
+                E = C.chebvander((2*y-B.b[jj]-B.b[jj+1])/(B.b[jj+1]-B.b[jj]), 30)@IP[k][jj]
+                tot += (wt*N**(m-1)*p*qq*y)@E*(-(1-2*k)*B.e)
+        out.append(-2*m*k5*x**((3-d)/2)*tot/(gm*B.e**2))
+    return np.array(out)
+
+
+def part3(eps, wp, t0):
+    bas = basis(); co = np.zeros(nb*3); T = np.cos(pi*(np.arange(24)+.5)/24)
+    col = np.concatenate([(a+b)/2+(b-a)/2*T for a, b in I]); mk = lambda co: [(u, v, c0@co[nb*j:nb*j+nb]) for j, L in enumerate(bas) for u, v, c0 in L]
+    hist = []
+    for it in range(4):
+        B = Body(eps, wp, mk(co)); R = B.r(col); hist.append(np.abs(R).max())
+        if it == 3: break
+        if it == 0: J = jac(B, col, bas); sv = np.linalg.svd(J, compute_uv=False)
+        co -= np.linalg.lstsq(J, R, rcond=1e-12)[0]
+    rng = np.random.default_rng(3); test = np.concatenate([rng.uniform(a, b, 5) for a, b in I]); Rt = B.r(test)
+    dwm = max(np.abs(C.chebval(np.linspace(-1, 1, 60), f)).max() for _, _, f in mk(co))
+    y = np.linspace(.001, .999, 6000); qmin = min(B.geo(y, k)[1].min() for k in (0, 1))
+    print("Part 3: eps=%g: max|r| in the Newton steps %s; at 15 other S: %.1e; max|w-w_0|=%.2e; singular values of the derivative: largest %.2e, 24th %.3e; min q_H=%.3f; %.0f s" % (eps, " ".join("%.1e" % h for h in hist), np.abs(Rt).max(), dwm, sv[0], sv[23], qmin, time.time()-t0), flush=True)
+    # largest section over all translates, and P_K from the area measure (Cauchy's formula)
+    for S in (.4, .575, .74):
+        v = B.M(S); tau = B.tau; al = [B.vol(tau+s*h)[0] for h in (1e-4, 1e-3, 1e-2, .03) for s in (1, -1)]; a6 = [B.vol(tau+h)[0]**(1/6) for h in (-.03, -.02, -.01, 0, .01, .02, .03)]
+        print("        S=%.3f: M_K-other sections: min %.2e; second differences of vol^(1/6): max %.2e; (kappa-M_K)/kappa=%.3e" % (S, v-max(al), max(np.diff(a6, 2)), (kap-v)/kap))
+    n0, w0 = gl; th = pi*(n0+1)/2; tw = pi/2*w0; P = []; b = B.b
+    for s0 in (0., .3, .6, .8, .95, 1.):
+        S0 = sqrt(1-s0*s0); tot = 0.
+        for a1, b1 in zip(b[:-1], b[1:]):
+            y = (a1+b1)/2+(b1-a1)/2*n0; rr = np.sqrt(1-y*y); f = B.geo(y, 0); h = B.geo(y, 1)
+            # int over S^{5}: omega_1=cos(t), |S^4| sin^4 t dt;  |s0 y+S0 rr cos t|: kink, so split at its zero
+            for D, si in ((f[0]**5*f[1], 1), (h[0]**5*h[1], -1)):
+                A = si*s0*y; Bq = S0*rr; t0_ = np.where(np.abs(A) < Bq, np.arccos(np.clip(-A/np.maximum(Bq, 1e-300), -1, 1)), np.where(A > 0, pi, 0)); inn = np.zeros_like(y)
+                for i in range(len(y)):
+                    for l0, l1 in ((0, t0_[i]), (t0_[i], pi)):
+                        if l1 > l0: tt = (l0+l1)/2+(l1-l0)/2*n0; inn[i] += np.dot((l1-l0)/2*w0, np.abs(A[i]+Bq[i]*np.cos(tt))*np.sin(tt)**4)
+                tot += np.dot((b1-a1)/2*w0, D*rr**4*inn)
+        P.append(.5*8*pi**2/3*tot)
+    print("        P_K/kappa_6-1 for |<u,e>| = 0, .3, .6, .8, .95, 1:", " ".join("%.1e" % (p/kap-1) for p in P), " %.0f s" % (time.time()-t0), flush=True)
+
+
 if __name__ == '__main__':
     t0 = time.time(); c = part1(); rng = np.random.default_rng(1)
     for (a, b), s in zip(I, sg):
@@ -170,4 +240,5 @@ if __name__ == '__main__':
     SS = np.concatenate([np.linspace(a, b, 7) for a, b in I])
     for eps in (.002, .001, .0005):
         B = Body(eps, wp); R = B.r(SS); y = np.linspace(.001, .999, 4000); qmin = min(B.geo(y, k)[1].min() for k in (0, 1)); pmin = min(B.geo(y, k)[0].min() for k in (0, 1))
-        print("Part 2: eps=%g: max|r| on I_1,I_2,I_3 = %s; r/eps^2: %s; min p_H=%.3f, min q_H=%.3f;  %.0f s" % (eps, " ".join("%.2e" % np.abs(R[7*i:7*i+7]).max() for i in range(3)), " ".join("%.1f" % (R[7*i+3]/eps**2) for i in range(3)), pmin, qmin, time.time()-t0), flush=True)
+        print("Part 2: eps=%g: max|r| on I_1,I_2,I_3 = %s; r/eps^2 in the middle: %s; min p_H=%.3f, min q_H=%.3f;  %.0f s" % (eps, " ".join("%.2e" % np.abs(R[7*i:7*i+7]).max() for i in range(3)), " ".join("%.1f" % (R[7*i+3]/eps**2) for i in range(3)), pmin, qmin, time.time()-t0), flush=True)
+        part3(eps, wp, t0)

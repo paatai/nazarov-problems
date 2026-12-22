@@ -106,7 +106,7 @@ def run(rnd,L,Qs,M,circle,mode,n_pts):
 if __name__=='__main__':
     rnd=random.Random(int(sys.argv[1])); tot=skip=0; mx={}
     for _ in range(int(sys.argv[2])):
-        L=rnd.choice([1,2,3,3,4]); Qs=[rnd.choice([17,18,20]) if L<4 else 17 for _ in range(L-1)]; M=rnd.choice([5,6,8]) if L<4 else 5
+        L=rnd.choice([1,2,3,3,4] if len(sys.argv)<4 else list(range(1,int(sys.argv[3])+1))); Qs=[rnd.choice([17,18,20]) if L<4 else 17 for _ in range(L-1)]; M=rnd.choice([5,6,8]) if L<4 else 5
         if L==4: Qs=[17,17,rnd.choice([17,18])]
         r=run(rnd,L,Qs,M,rnd.random()<.5,rnd.randint(0,4),5)
         if r is None: skip+=1; continue

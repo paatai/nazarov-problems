@@ -3,7 +3,7 @@ Curated by Paata Ivanisvili
 # Blind reconstruction A3: arbitrary multiplicities for α ∈ ℓ⁶ (circle) and dj ∈ ℓ⁶ (line) (target `jacobi-higher-order-general`, problem N149), level 1
 
 - Statements: `blind_statements_A3.md`, md5 d2716f8dd14e53e27105ecb329c7144a. Read besides, as allowed: `blind_statements_A2.md` and my own report `blind_reconstruction_A2.md` (md5 2e26dcea48d19457d7b74e595d439a8a), quoted as [R2]. No other file of the folder was opened, and no hints were used. The sheet N149 was not opened for this task; I had read it for [R2].
-- First version: 12:07 PT, 22 December 2026 (all proofs).
+- First version: 12:07 PT, 22 December 2026 (all proofs). FINAL VERSION: 12:14 PT; since the first version some steps were written out, and Sections 10 and 11 were added.
 
 ## 1. Verdicts
 
@@ -11,7 +11,7 @@ Curated by Paata Ivanisvili
 |---|---|
 | Theorem E | VALID, own complete proof (Sections 2–5) |
 | Theorem F | VALID, own complete proof (Sections 6, 7) |
-| Sharpness of α ∈ ℓ⁶ in Theorem E | VALID, own proof (Section 8); the theorem of the sheet is not used |
+| Sharpness of α ∈ ℓ⁶ in Theorem E | VALID, own proof (Section 8), for every 0 < c_0 < ½; the theorem of the sheet is not used |
 | Lemma (energy inequality) | VALID, short proof by an explicit identity (Section 9); it gives the larger lower bound 0.28∫\|q'''\|²+5∫\|q\|⁸ |
 
 No statement needs a correction.
@@ -94,7 +94,7 @@ W = ∏(1−cos(θ−θ_k))^{m_k} is a weight. α ∈ ℓ⁶, so α_n → 0. Let
 
 *(ii) ⟹ (iii).* The polynomials b_k have no common zero. So Σ_kc_kb_k = 1 with polynomials c_k. Let β^{(k)} = c_k(S)b_k(S)α. Then Σβ^{(k)} = α, β^{(k)} ∈ ℓ⁶, and (S−w_k)^{m_k}β^{(k)} = c_k(S)b(S)α ∈ ℓ². If m_k ≥ 2, then ℓ⁶ ⊂ ℓ^{2m_k+2}. If m_k = 1, then b_k is divisible by b_{≥2}, so β^{(k)} ∈ ℓ⁴.
 
-*(i) ⟹ (iii).* Let n_0 be such that |α_n| ≤ δ for n ≥ n_0. By (B) and Proposition 4 with Λ = ‖α‖_6 the numbers 𝓔(α^{(N)}) are bounded. P_kα^{(N)} → β_k := P_k(α1_{[n_0,∞)}) pointwise for N → ∞, since the kernels are in ℓ¹. By Fatou's lemma ∂^{m_k}β_k ∈ ℓ², β_k ∈ ℓ⁴ if m_k = 1, and v = α1_{[n_0,∞)}−Σβ_k ∈ ℓ². Moreover β_k ∈ ℓ⁶. Restrict to n ≥ 0 and add the restriction of v and the finite sequence α1_{[0,n_0)} to β_1. This gives (iii).
+*(i) ⟹ (iii).* Let n_0 be such that |α_n| ≤ δ for n ≥ n_0. By (B) and Proposition 4 with Λ = ‖α‖_6 the numbers 𝓔(α^{(N)}) are bounded. P_kα^{(N)} → β_k := P_k(α1_{[n_0,∞)}) pointwise for N → ∞, since the kernels are in ℓ¹. By Fatou's lemma ∂^{m_k}β_k ∈ ℓ², β_k ∈ ℓ⁴ if m_k = 1, and v = α1_{[n_0,∞)}−Σβ_k ∈ ℓ². Moreover β_k ∈ ℓ⁶ ⊂ ℓ^{2m_k+2} if m_k ≥ 2. Restrict to n ≥ 0 and add the restriction of v and the finite sequence α1_{[0,n_0)} to β_1. This gives (iii).
 
 *(iii) ⟹ (i).* Let n_0 be as before, γ_k = β^{(k)}1_{[n_0,N)}; so α^{(N)} = Σγ_k, ‖α^{(N)}‖_6 ≤ ‖α‖_6. ‖(S−w_k)^{m_k}γ_k‖_2 ≤ C uniformly in N, since the cut changes at most 2m_k terms, which are bounded; and ‖γ_k‖_4 ≤ C if m_k = 1. The symbols of P_j (j ≠ k) and of 1−Σ_jP_j vanish near θ_k. So P_jγ_k and (1−ΣP_j)γ_k are smooth multipliers applied to (S−w_k)^{m_k}γ_k, and are bounded in ℓ². Hence 𝓔(α^{(N)}) is bounded, by Proposition 4 sup_NH(α^{(N)}) < ∞, and (B) gives (i). ∎
 
@@ -108,7 +108,7 @@ that is, −α_{j−2}²−¼(α_{j−1}+α_{j−3})² for even j and −α_{j�
 
 (6.2) H_A(G(α)) = ½H_{W_A}(α)
 
-for small finitely supported α. By Fact 2, H_A is a sum of local analytic terms, which depend on the parity of the place, H_A ≥ 0 for small x, so its linear part is 0, and its quadratic part is ½⟨Tx,x⟩, T = A(J_0), the convolution operator with the symbol τ(φ) = A(2cos φ). H_A and (6.2) extend by continuity to small sequences in ℓ². 2.2(D) applies to H_A.
+for small finitely supported α. By Fact 2, H_A is a sum of local analytic terms, which depend on the parity of the place, H_A ≥ 0 for small x, so its linear part is 0, and its quadratic part is ½⟨Tx,x⟩, T = A(J_0), the convolution operator with the symbol τ(φ) = A(2cos φ). H_A and (6.2) extend by continuity to small sequences in ℓ². 2.2(D) applies to H_A. In Sections 2–5 the wave at the critical point θ_k is e^{−iθ_kn}, here it is e^{iωj}; this makes no difference, because Ω, the numbers m_ω and W_A are symmetric under ω ↦ −ω.
 
 **Proposition 5.** *There are δ, c > 0, and C(Λ) for Λ < ∞, such that every real x ∈ ℓ²(ℤ) with ‖x‖_∞ ≤ δ, ‖x‖_6 ≤ Λ can be written as x = G(α)+r, where α, r ∈ ℓ² are real, ‖α‖_∞ ≤ C‖x‖_∞, ‖α‖_6 ≤ C‖x‖_6, α = Σ_{ω∈Ω}α_ω, α_ω is a fixed smooth multiplier of α with frequencies near ω, and*
 
@@ -144,11 +144,11 @@ Take ε = c_2/4 and then δ small. ∎
 
 ## 7. Proof of Theorem F
 
-All sequences are extended by 0 to j ≤ 0. We write a ≈ b if a−b ∈ ℓ²(ℤ). Products of a sequence in ℓ³ and one in ℓ⁶, and of three sequences in ℓ⁶, are in ℓ². dj ∈ ℓ⁶ gives p_n → 1, q_n → 0. So J−J_0 is compact and J ∈ 𝒥.
+All sequences are extended by 0 to j ≤ 0. We write a ≈ b if a−b ∈ ℓ²(ℤ). Products of a sequence in ℓ³ and one in ℓ⁶, and of three sequences in ℓ⁶, are in ℓ². dj ∈ ℓ⁶ gives p_n → 1, q_n → 0. So J−J_0 is compact and J ∈ 𝒥. A polynomial R as in the definition exists: s(ω) ≠ 0 for ω ∈ Ω, so take the Hermite interpolation of order M of 1/(z^{−1}−z^{−3}) at the points e^{iω}; its coefficients are real, as Ω is symmetric. The proof below works for every admissible R; so the condition in Theorem F does not depend on the choice.
 
 **(7.1)** *Let α ∈ ℓ⁶ be real with R(S)Lα ≈ α, and dj ≈ Lα+G_2(α). Then Q(dj) ≈ G_2(α), so dj−Q(dj) ≈ Lα.* Indeed R(S)dj ≈ R(S)Lα+R(S)G_2(α) ≈ α+(ℓ³), that is, u = R(S)dj = α+ρ, ρ ∈ ℓ³. By (6.1) G_2(u)−G_2(α) is a sum of products of shifts of ρ and of u+α ∈ ℓ⁶, so it is in ℓ².
 
-*(⟹)* Let Λ_A(J) < ∞. Choose n_0 with |dj_j| ≤ δ for j ≥ 2n_0. By Fact 4, sup_nH_A(x^{(n)}) < ∞, and ‖x^{(n)}‖_6 ≤ ‖dj‖_6. Let x^{(n)} = G(α^{(n)})+r^{(n)} as in Proposition 5. Then ‖(S−e^{iω})^{m_ω}α^{(n)}_ω‖_2, ‖α^{(n)}_ω‖_4 (m_ω = 1), ‖α^{(n)}‖_6 and ‖r^{(n)}‖_2 are bounded. A subsequence of α^{(n)} converges pointwise to a real sequence α; then α^{(n)}_ω → α_ω and r^{(n)} → r := dj1_{[2n_0,∞)}−G(α) pointwise. By Fatou's lemma α ∈ ℓ⁶, (S−e^{iω})^{m_ω}α_ω ∈ ℓ², α_ω ∈ ℓ⁴ if m_ω = 1, r ∈ ℓ². As G_{≥3}(α) ∈ ℓ², dj ≈ Lα+G_2(α). The symbol of R(S)L−1 vanishes to the order M ≥ m_ω at ω; so (R(S)L−1)α_ω is a smooth multiplier of (S−e^{iω})^{m_ω}α_ω, and R(S)Lα ≈ α. By (7.1) y := dj−Q(dj) ≈ Σ_ωLα_ω. Hence b_A(S)y ∈ ℓ², and b_{≥2}(S)y ∈ ℓ⁴, because b_{≥2}(S)Lα_ω is in ℓ² if m_ω ≥ 2 and in ℓ⁴ if m_ω = 1.
+*(⟹)* Let Λ_A(J) < ∞. Choose n_0 with |dj_j| ≤ δ for j ≥ 2n_0. By Fact 4, sup_nH_A(x^{(n)}) < ∞, and ‖x^{(n)}‖_6 ≤ ‖dj‖_6. Let x^{(n)} = G(α^{(n)})+r^{(n)} as in Proposition 5. Then ‖(S−e^{iω})^{m_ω}α^{(n)}_ω‖_2, ‖α^{(n)}_ω‖_4 (m_ω = 1), ‖α^{(n)}‖_6 and ‖r^{(n)}‖_2 are bounded. A subsequence of α^{(n)} converges pointwise to a real sequence α; then α^{(n)}_ω → α_ω and r^{(n)} → r := dj1_{[2n_0,∞)}−G(α) pointwise. By Fatou's lemma α ∈ ℓ⁶, (S−e^{iω})^{m_ω}α_ω ∈ ℓ², α_ω ∈ ℓ⁴ if m_ω = 1, r ∈ ℓ². As G_{≥3}(α) ∈ ℓ², dj ≈ Lα+G_2(α). R(S)L−1 is a Laurent polynomial in S that vanishes to the order M ≥ m_ω at e^{iω}, so it is divisible by (S−e^{iω})^{m_ω}. Hence (R(S)L−1)α_ω ∈ ℓ², and R(S)Lα ≈ α. By (7.1) y := dj−Q(dj) ≈ Σ_ωLα_ω. Hence b_A(S)y ∈ ℓ², and b_{≥2}(S)y ∈ ℓ⁴, because b_{≥2}(S)Lα_ω is in ℓ² if m_ω ≥ 2 and in ℓ⁴ if m_ω = 1.
 
 *(⟸)* Let y = dj−Q(dj), b_A(S)y ∈ ℓ², b_{≥2}(S)y ∈ ℓ⁴. Q(dj) ∈ ℓ³, so y ∈ ℓ⁶. As in Section 5 take polynomials c_ω with Σ_ωc_ωb_ω = 1, b_ω = b_A/(z−e^{iω})^{m_ω}, where c_{−ω} has the conjugate coefficients of c_ω (replace c_ω by the mean of c_ω and the conjugate of c_{−ω}). Then y = Σξ^{(ω)}, ξ^{(ω)} = c_ω(S)b_ω(S)y ∈ ℓ⁶, (S−e^{iω})^{m_ω}ξ^{(ω)} ∈ ℓ², and ξ^{(ω)} ∈ ℓ⁴ if m_ω = 1. Let α^{(ω)} = R(S)ξ^{(ω)}, α = Σα^{(ω)} = R(S)y; α is real. The α^{(ω)} have the same three properties. LR(S)−1 is a Laurent polynomial in S that is divisible by (z−e^{iω})^{m_ω}, so Lα^{(ω)} ≈ ξ^{(ω)}, Lα ≈ y. Moreover u = R(S)dj = R(S)y+R(S)Q(dj) = α+(ℓ³), so Q(dj) = G_2(u) ≈ G_2(α) as in (7.1), and
 
@@ -174,7 +174,7 @@ Now let α be the sequence of the example, n_0 large, α^{(N)} = α1_{[n_0,N)}. 
 
 ## 9. The Lemma
 
-For q ∈ H³(ℝ;ℂ) the functions ρRe(q̄′q″), Re(q̄²q′q″), |q′|²Re(q̄q′) are in W^{1,1}(ℝ), so the integrals of their derivatives are 0. We have (Re(ab)·2Re(a b̄)-type products are expanded with 2Re z Re w = Re(zw)+Re(z w̄))
+For q ∈ H³(ℝ;ℂ) the functions ρRe(q̄′q″), Re(q̄²q′q″), |q′|²Re(q̄q′) are in W^{1,1}(ℝ), so the integrals of their derivatives are 0. With 2Re z·Re w = Re(zw)+Re(zw̄) one finds
 
 (ρRe(q̄′q″))′ = |q′|²Re(q̄q″)+Re(q̄q̄″q′²)+ρ|q″|²+ρRe(q̄′q‴),
 (Re(q̄²q′q″))′ = 2|q′|²Re(q̄q″)+Re(q̄²q″²)+Re(q̄²q′q‴),
@@ -192,8 +192,20 @@ Here 24ρ²|q′|²+10ρRe(q̄²q′²) ≥ 14ρ²|q′|², and 2ρ|q″|²+2|q�
 
 ## 10. Tests
 
-To be completed.
+Programs and outputs in `code_blind_A3/`. Only `check_lemma.py` concerns an exact statement; the others are numerical evidence, and no proof uses them.
+- `check_lemma.py`: symbolic check of the identity of Section 9. For 400 random periodic functions the energy is at least 1.1∫(\|q‴\|²+\|q\|⁸).
+- `check_g2.py`: formula (6.4) against the gradient of H_A for random α and four random polynomials A; error ≤ 2·10⁻⁷ for values up to 63.
+- `check_circle3.py`: κ_4 at four equal points of multiplicity 1, 2, 3, 4 has the order 0, 2, 4, 6. For slow waves of scale L = 50,…,3200 at points of multiplicity 3, 1, 2, 1 with fixed ℓ⁶ norms H grows from 0.26 to 1.00 as Σ½W″‖β_k‖_4^4 does, and the difference in Proposition 3 stays below 0.04. Section 8 with A = (x−√2)⁶: 𝔪(a,0)/a⁶ → 128 = ½W_3, so k_6 = ½W_3 there; the partial sums up to 2¹⁹ grow like log N, by 0.0642 per doubling after extrapolation (predicted 0.0647).
+- `check_line3.py`: dj = Lα+G_2(α), α a sum of waves j^{−s}cos(ωj), s = 0.19 (and s = 0.27 at a zero of multiplicity 2), zeros of A of multiplicity 6; 6 and 2 at ω and π−ω; 6 and 4. Q(dj) is computed from the definition. The increments of H_A of the truncations and of ‖b_A(S)(dj−Q(dj))‖_2² over dyadic blocks up to 10⁵ are small and decrease; for 6 and 2 those of H_A approach the convergent series given by the ℓ⁴ energy of the simple point. If G_2, or only its interaction of different waves, is left out of dj, both increments grow, for s = 0.19 by the factor 1.18 = 2^{1−4s}, as Theorem F predicts.
 
-## 11. Literature
+*Special cases.* (i) α ∈ ℓ⁴: then b_{≥2}(S)α ∈ ℓ⁴ holds always, and Theorem E is the theorem of Golinskii and Zlatoš. In the same way Q(dj) ∈ ℓ² for dj ∈ ℓ⁴, and the condition of Theorem F is b_A(S)dj ∈ ℓ². (ii) All m_k ≤ 2: Theorem E is Theorem C for α ∈ ℓ⁶, and Theorem F is Theorem D′ with Q instead of B; under the conditions of either theorem Q(dj) ≈ G_2(α) ≈ B(dj). (iii) The interaction of points with ω_1+ω_2 ≡ π and different multiplicities is harmless, because the form b^± can be divided there without a loss. (iv) The known counterexample to the decomposition without α ∈ ℓ⁶ (Section 11) has the exponent 3/20 < 1/6, so it is not in ℓ⁶ and does not contradict Theorem E.
 
-To be completed after the proofs were saved.
+## 11. Literature (searched after the first version was saved)
+
+Nine arXiv queries and three web searches, 12:12 to 12:13 PT. No result showed text from this repository.
+- *Theorem E for α ∈ ℓ⁴:* L. Golinskii, A. Zlatoš, Constr. Approx. 26 (2007), arXiv:math/0509192, Theorem 1.4 (arbitrary polynomial weights; the condition is ∏(S−w_k)^{m_k}α ∈ ℓ²). This must be cited as the predecessor.
+- *Form of the conditions:* M. Lukic, Constr. Approx. 38 (2013), arXiv:1210.6953, Conjecture 1.2, is the equivalence (i) ⟺ (iii) without α ∈ ℓ⁶; the condition of the type (ii) is discussed there, Section 2, for the multiplicities 2, 1.
+- *One critical point (K = 1), arbitrary m:* (ii) ⟹ (i), even for α ∈ ℓ^{2m+2}, is due to J. Yan, arXiv:1706.07925, Theorem 4. The converse is claimed in the preprint arXiv:2605.06722 (May 2026), Theorem 1.1, which I did not check. A single point with (S−w)α ∈ ℓ²: M. Lukic, arXiv:1310.6712.
+- *Failure without ℓ⁶:* J. Yan, arXiv:2607.26419 (July 2026), gives a counterexample to Lukic's conjecture with the multiplicities 3, 3 at 0 and π/2 and α_n = c(n+1)^{−3/20}(1+(−i)^n). He remarks that the exponent has to be at most 1/6 for the divergence of the sextic term. So the sharpness statement is close to his result, and he should be cited next to it; the example here has the borderline exponent 1/6, and the divergence comes from the non-critical frequency 3π/4.
+- *The line:* F. Nazarov, F. Peherstorfer, A. Volberg, P. Yuditskii, arXiv:math/0311469, prove Fact 4 and give no condition of the type of Theorem F. I found no such condition for zeros of multiplicity ≥ 6 in the interior.
+- *Verdict.* Theorem E for K ≥ 2 with some m_k ≥ 3, and Theorem F with some multiplicity ≥ 6, are new as far as I can tell. For K = 1 Theorem E is new only if arXiv:2605.06722 is not accepted.
