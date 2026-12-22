@@ -19,3 +19,10 @@ blocks=9 N= 1013 theta alternating 0,1/2  one   L2=  8270.72 C1= 18973.02 | eta 
 blocks=9 N= 1013 theta alternating 0,1/2  alt   L2=132949.00 C1=183465.02 | eta C1=0.50: sup|T|/C1= 1.236 err=8558.734 | eta C1=0.10: sup|T|/C1= 1.398 err=2420.578 | eta C1=0.02: sup|T|/C1= 1.438 err=512.253
 blocks=9 N= 1013 theta alternating 0,1/2  altj  L2=133245.90 C1=178564.11 | eta C1=0.50: sup|T|/C1= 1.227 err=6495.314 | eta C1=0.10: sup|T|/C1= 1.338 err=1762.666 | eta C1=0.02: sup|T|/C1= 1.365 err=373.042
 blocks=9 N= 1013 theta random             rand  L2=  3412.71 C1=  4364.47 | eta C1=0.50: sup|T|/C1= 1.117 err=43.995 | eta C1=0.10: sup|T|/C1= 1.195 err=7.812 | eta C1=0.02: sup|T|/C1= 1.215 err=1.589
+blocks=9 N= 1013 theta random             one   L2=  1024.96 C1=  1387.82 | eta C1=0.50: sup|T|/C1= 1.080 err=33.693 | eta C1=0.10: sup|T|/C1= 1.165 err=8.748 | eta C1=0.02: sup|T|/C1= 1.189 err=1.814
+blocks=9 N= 1013 theta random             alt   L2= 26641.19 C1= 34019.42 | eta C1=0.50: sup|T|/C1= 1.195 err=575.723 | eta C1=0.10: sup|T|/C1= 1.344 err=138.005 | eta C1=0.02: sup|T|/C1= 1.380 err=28.959
+blocks=9 N= 1013 theta random             altj  L2= 27058.75 C1= 34550.87 | eta C1=0.50: sup|T|/C1= 1.113 err=469.111 | eta C1=0.10: sup|T|/C1= 1.168 err=112.480 | eta C1=0.02: sup|T|/C1= 1.182 err=23.038
+
+real	1m36.603s
+user	0m31.822s
+sys	0m1.416s
