@@ -154,12 +154,15 @@ static void findall(void) {
 /* ---------- tracing ---------- */
 static cd Y(const cd *c, cd u, double sg) { cd h, h1; h01(c, u, &h, &h1); double a = creal(h * conj(h)), b = creal(h1 * conj(h1)); return sg * (a * u - h * conj(h1)) / (a + b); }
 #define TOL 1e-9
+#ifndef ITMAX
+#define ITMAX 60000
+#endif
 /* sg=+1: forward (descending); returns index of the zero, or of the maximum for sg=-1; -1 left the grid, -2 no convergence.
    path: optional polyline */
 static cd *Path; static int Np, NpMax;
 static int trace(cd z, double sg) {
   double dt = 0.05; if (Path) { Np = 0; }
-  for (int it = 0; it < 60000; it++) {
+  for (int it = 0; it < ITMAX; it++) {
     cd w; cd *c = cell(z, &w); if (!c) return -1; cd u = z - w;
     if (Path && Np < NpMax) Path[Np++] = z;
     cd h, h1; h01(c, u, &h, &h1);

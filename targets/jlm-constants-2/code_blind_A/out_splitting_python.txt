@@ -1,0 +1,4 @@
+columns: r N X | MC log P (mean of 2 runs, spread) | explicit LB(point), UB(tail) | -S_r(N) | (-logP-S)/m, m=#{k:b_k>b_N} | conditional check | eig agreement | time
+2   0   -4 |   -17.952 (0.66) |   -52.211    -1.540 |   -13.747 |  0.526 (m=8) |  0.155 | 1.000 | 62s
+2   1   -3 |    -7.681 (0.03) |   -34.906     0.000 |    -3.765 |  0.783 (m=5) | -0.107 | 1.000 | 21s
+2   8   +4 |   -11.289 (0.00) |   -45.905     0.000 |    -9.861 |  0.204 (m=7) |  0.242 | 1.000 | 53s

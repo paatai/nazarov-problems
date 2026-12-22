@@ -1,0 +1,101 @@
+# Curated by Paata Ivanisvili
+"""Hostile audit A, script 3: the truncated identity and the pointwise square-function bound on
+two-dimensional AD-regular measures in R^4 (s = n = 2, codimension two).
+
+For a finite measure nu, a point x and delta > 0 let nu' = nu restricted to {|y-x|>delta},
+   Q_{x,delta} = 2 int |y-x|^{-3} [U(y)-U(x)-(y-x).grad U(y)] dnu'(y),   U(y) = int |y-z|^{-1} dnu'(z).
+Claims tested:
+ (1) Theorem 2':  | mean of Q_{x,delta} - 2 (s-1) mean of |R_delta nu|^2 | stays bounded as delta -> 0;
+ (2) pointwise, for every x and delta (consequence of Theorem 2'(positivity) with explicit constants):
+       S_1(x)^2 := int_0^oo | r^{-s} int psi_1((y-x)/r) dnu'(y) |^2 dr/r <= C_1 Q_{x,delta},   psi_1(u) = u exp(-|u|^2),
+       S_0(x)^2 := the same with psi_0(u) = (s-2|u|^2) exp(-|u|^2)                <= C_0 Q_{x,delta},
+     C_1 = sup_tau |Gamma((s+1+i tau)/2)|^2/(8 pi b_1(tau)) * (|S| normalization, see below), C_0 similarly;
+     S_1 and S_0 have closed forms as double integrals.
+ (3) behaviour as delta -> 0: bounded for planes, two transversal planes, a torus, a complex parabola;
+     linear growth in log(1/delta) for a self-similar Cantor set of dimension 2.
+The self-interaction of the cells is included ((s+1)/2 times the mean of |y-z|^{1-s} over a cell).
+"""
+import numpy as np, time
+from scipy.special import gamma, loggamma
+s = 2.0; d = 4
+SELF = 2.9732095   # mean of 1/|a-b| for two random points of the unit square
+
+def b(l, tau):
+    i = 1j
+    k = np.exp(loggamma((l+s+i*tau)/2)+loggamma((l-1-i*tau)/2)-loggamma((l+d-s-i*tau)/2)-loggamma((l+d+1+i*tau)/2))
+    return np.pi**(d/2-1)*gamma((d+1-s)/2)/gamma((s-1)/2)*tau*np.imag(k)
+
+S3 = 2*np.pi**2
+tt = np.linspace(1e-4, 40, 40001)
+# Y_{1i} = sqrt(d/|S|) w_i, Y_00 = |S|^{-1/2}; N^_Y for Y=w_i is sqrt(|S|/d) times the one of Y_{1i}
+C1 = np.max(np.abs(np.exp(loggamma((s+1+1j*tt)/2))/2)**2/(2*np.pi*b(1, tt)))*S3/d
+C0 = np.max(np.abs(np.exp(loggamma((s+1j*tt)/2))*tt/2)**2/(2*np.pi*b(0, tt)))*S3
+
+def analyse(P, w, h, deltas, idx, SELF=SELF):
+    """P points, w weight of a cell (area), h its side"""
+    out = []
+    N = len(P)
+    selfU = (s+1)/2*w*SELF/h
+    for dl in deltas:
+        q = []; e = []; r1 = []; r0 = []
+        for ix in idx:
+            Y = P-P[ix]; p2 = (Y**2).sum(1); m = p2 > dl*dl; Y = Y[m]; p2 = p2[m]; p = np.sqrt(p2)
+            G = Y@Y.T; D2 = p2[:, None]+p2[None, :]-2*G; np.fill_diagonal(D2, np.inf); D2 = np.maximum(D2, 1e-14)
+            iD = 1/np.sqrt(D2)
+            U = w*iD.sum(1); U0 = w*(1/p).sum()
+            # -(y).grad U = (s-1) sum y.(y-z)/|y-z|^{3}
+            yg = w*((p2[:, None]-G)*iD**3).sum(1)
+            Q = 2*w*(p**-3*(U+yg-U0+selfU)).sum()
+            R = w*(Y/p[:, None]**3).sum(0)
+            A = p2[:, None]+p2[None, :]
+            s1 = 0.5*gamma(s+1)*w*w*(G/A**3).sum()
+            # S_0: int r^{-2s-1} (s-2p^2/r^2)(s-2q^2/r^2) exp(-(p^2+q^2)/r^2) dr
+            pq = p2[:, None]*p2[None, :]
+            s0 = w*w*0.5*(s*s*gamma(s)/A**s-2*s*gamma(s+1)*A/A**(s+1)+4*gamma(s+2)*pq/A**(s+2)).sum()
+            q.append(Q); e.append(R@R); r1.append(s1/Q); r0.append(s0/Q)
+        out.append((dl, np.mean(q), 2*(s-1)*np.mean(e), np.max(r1)/C1, np.max(r0)/C0, np.min(q)))
+    return out
+
+def show(name, res, t0):
+    print(name)
+    for r in res:
+        print("   delta=%.4f  mean Q=%9.4f  2(s-1)mean|R|^2=%9.4f  difference=%8.4f  max S_1^2/(C_1 Q)=%.3f  max S_0^2/(C_0 Q)=%.3f  min Q=%.3f" % (r[0], r[1], r[2], r[1]-r[2], r[3], r[4], r[5]))
+    print("   (%.0f s)" % (time.time()-t0), flush=True)
+
+if __name__ == "__main__":
+    t0 = time.time(); rng = np.random.default_rng(1)
+    print("constants C_1 = %.5f, C_0 = %.5f" % (C1, C0))
+    n = 48; h = 1.0/n*2
+    g = (np.arange(n)+0.5)*h-1.0
+    X, Y = np.meshgrid(g, g, indexing='ij'); Z = np.zeros(n*n)
+    X = X.ravel(); Y = Y.ravel()
+    dls = [0.5, 0.25, 0.125]
+    pl = np.c_[X, Y, Z, Z]
+    show("flat square [-1,1]^2", analyse(pl, h*h, h, dls, rng.choice(len(pl), 40, replace=False)), t0)
+    n2 = 34; h2 = 2.0/n2; g2 = (np.arange(n2)+0.5)*h2-1.0
+    X2, Y2 = np.meshgrid(g2, g2, indexing='ij'); X2 = X2.ravel(); Y2 = Y2.ravel(); Z2 = 0*X2
+    two = np.r_[np.c_[X2, Y2, Z2, Z2], np.c_[Z2, Z2, X2, Y2]]
+    show("two transversal squares", analyse(two, h2*h2, h2, dls, rng.choice(len(two), 40, replace=False)), t0)
+    m = 48; a = 2*np.pi*(np.arange(m)+0.5)/m; A, B = np.meshgrid(a, a, indexing='ij'); A = A.ravel(); B = B.ravel()
+    tor = np.c_[np.cos(A), np.sin(A), np.cos(B), np.sin(B)]/2
+    show("torus S^1 x S^1 (radius 1/2)", analyse(tor, (np.pi/m)**2, np.pi/m, dls, [0, 5, 77]), t0)
+    # complex parabola w = z^2 with the density dx dy (bounded above and below with respect to area)
+    zz = X+1j*Y; keep = np.abs(zz) < 0.999; zz = zz[keep]
+    par = np.c_[zz.real, zz.imag, (zz**2).real, (zz**2).imag]
+    show("graph of z^2 over the unit disc (density dx dy)", analyse(par, h*h, h, dls, rng.choice(len(par), 40, replace=False)), t0)
+    # Cantor set: 16 maps of ratio 1/4 in R^4, dimension 2
+    c = np.array([[i, j, k, l] for i in (0, 1) for j in (0, 1) for k in (0, 1) for l in (0, 1)], float)*0.75
+    P = np.zeros((1, 4))
+    for g_ in range(3):
+        P = (P[:, None, :]/4+c[None, :, :]).reshape(-1, 4)
+    P = P+0.5/64
+    # mean of 1/|a-b| for the Cantor measure of side 1: M = E[1/|a-b| ; different first cells] + (1/16)*4*M
+    lab = np.arange(4096)%16 if False else (np.floor(P/0.5+1e-9).astype(int)@np.array([8, 4, 2, 1]))
+    M = 0.
+    for i0 in range(0, 4096, 256):
+        DD = np.sqrt(((P[i0:i0+256, None, :]-P[None, :, :])**2).sum(2)); ok = lab[i0:i0+256, None] != lab[None, :]
+        M += (ok/np.where(ok, DD, 1)).sum()/4096.**2
+    M *= 4/3
+    print("mean of 1/|a-b| for the Cantor measure: %.4f" % M)
+    print("Cantor set, 16 maps of ratio 1/4, generation 3 (4096 cells of side 1/64)")
+    show("   ", analyse(P, 1/4096., 1/64., [0.6, 0.15, 0.6/16], rng.choice(4096, 24, replace=False), SELF=M), t0)

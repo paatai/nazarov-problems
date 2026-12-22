@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+Claims: endotactic networks (any number of species, real exponents, measurable rates in [eta,1/eta]) with dim S <= 2 are permanent on every positive class, with exhausting forward-invariant convex polygons (N199, N200, N201 for dim S <= 2); siphon criterion for persistence of bounded solutions of weakly reversible networks.
+Time: Mon Dec 21 10:06:12 PM PST 2026
+md5 of constructor_A.md: ca4fdff67e01f158afa12ff605a5077a

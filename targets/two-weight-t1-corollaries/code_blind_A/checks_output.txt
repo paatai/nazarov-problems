@@ -1,0 +1,20 @@
+Curated by Paata Ivanisvili
+Output of checks.py (sanity checks only, not used in any proof), December 21, 2026 (PT)
+
+Part 1: n = 1, 14 common atoms; maxima over 12 random starts + 120 climbing steps each
+kernel                  A2cal/N          B_1/(T+A2cal)            N/(A2cal+T+T^t)
+rotating (m=2)            2.285                  0.492                      0.351
+hilbert                   2.000                  0.573                      0.372
+positive                  2.000                  0.479                      0.363
+flat pieces               2.058                  0.701                      0.454
+Part 2: D2, n = 1, polynomials of degree <= 3; block E = [-1/4,1/4], F = 2 + E
+  lambda sup test ratio * lam^{1/2}  norm ratio (sqrt(alpha beta))
+      16                     1.4032                         0.1281
+      32                     1.6407                         0.1230
+      64                     1.8149                         0.1229
+     128                     1.6843                         0.1229
+     256                     1.7660                         0.1229
+     512                     1.8265                         0.1229
+    1024                     1.8217                         0.1229
+    2048                     1.8100                         0.1229
+    4096                     1.6326                         0.1229

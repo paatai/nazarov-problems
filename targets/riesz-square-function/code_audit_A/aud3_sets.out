@@ -1,0 +1,6 @@
+constants C_1 = 0.09817, C_0 = 0.70942
+flat square [-1,1]^2
+   delta=0.5000  mean Q=  15.7617  2(s-1)mean|R|^2=   8.4107  difference=  7.3510  max S_1^2/(C_1 Q)=0.430  max S_0^2/(C_0 Q)=0.265  min Q=11.288
+   delta=0.2500  mean Q=  29.7560  2(s-1)mean|R|^2=  15.7717  difference= 13.9842  max S_1^2/(C_1 Q)=0.494  max S_0^2/(C_0 Q)=0.277  min Q=19.027
+   delta=0.1250  mean Q=  43.3082  2(s-1)mean|R|^2=  21.6293  difference= 21.6789  max S_1^2/(C_1 Q)=0.475  max S_0^2/(C_0 Q)=0.247  min Q=31.487
+   (183 s)

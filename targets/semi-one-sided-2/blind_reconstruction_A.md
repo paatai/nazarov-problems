@@ -14,7 +14,7 @@ Work started 21 December 2026, 21:47 PT; first version saved 21:54 PT. Written f
 | Theorem 3 | **VALID**, proved | Section 6 | averaging, then Theorem 1 |
 | Theorem 4 | **VALID**, proved | Section 7 | random periodization; the proof gives the claim already for C_Q > 4 log C/(δϑ) |
 
-No correction of the statements is necessary and no extra hypothesis is used. The only analytic input is Jensen's inequality for H² (proved below for completeness) and the lattice averaging lemma (proved below; it is Lemma 2.1 of [N]).
+No correction of the statements is necessary and no extra hypothesis is used. The only analytic inputs are Jensen's inequality for H² and the lattice averaging lemma (Lemma 2.1 of [N]); both are proved below for completeness, so nothing is imported.
 
 Notation as in the statements file. ‖·‖ is the norm of L²(𝕋) or L²(ℝ), and ‖·‖_B the norm of L²(B).
 
@@ -158,11 +158,11 @@ The exponent is −ab(ϰ − 2(1+η)R log C/(δb)), and this is ≤ −ϰab/2 fo
 
 The left-hand side is positive and does not depend on k; the right-hand side tends to 0 because a_k → ∞ and b_k → ∞. This contradiction shows f = 0. ∎
 
-*Where the hypotheses enter.* a_k → ∞ makes the period of the random lattice small (V → 0), which bounds the zeroth term of S_1 and gives |F| ≥ 1 − δ for every δ. b_k → ∞ absorbs the interval [0,R], which has to be added to Σ since nothing is known about f̂ on [0,∞).
+*Where the hypotheses enter.* The choice V = δ/(2a) gives |F| ≥ 1 − δ. The condition a_k → ∞ makes V → 0, which bounds the terms m = 0 of S_1 and S_2. The condition b_k → ∞ absorbs the interval [0,R], which has to be added to Σ because nothing is known about f̂ on [0,∞). The estimate L(δ;C,ϑ) is used only for n ≤ 1 + (1+η)(2a(b+R)/δ).
 
 ## 8. Tests of special cases and numerical checks
 
-- *Not trivially true.* For 3nρ^{1−2β} < 1 the bound of Theorem 1 is < √2, and it tends to 0 with ρ. The setting (S) with small ρ and ĥ(N) ≠ 0 occurs: h = z^N O, O outer with |O| = ρ on F and |O| = 1 off F, has |ĥ(N)| = ρ^{1−β}. So no exponent larger than 1 − β is possible in Theorems 1–3.
+- *Not trivially true.* Always |ĥ(N)| ≤ 1. The bound of Theorem 1 is smaller than 1 as soon as (3nρ^{1−2β})^{1−β} < 1/√2, and for fixed n, β it tends to 0 with ρ. The setting (S) with small ρ and ĥ(N) ≠ 0 occurs: h = z^N O, O outer with |O| = ρ on F and |O| = 1 off F, has |ĥ(N)| = ρ^{1−β}. So no exponent larger than 1 − β is possible in Theorems 1–3.
 - *Degenerate cases.* β = 0 gives ‖h‖ ≤ ρ, consistent with all bounds. ρ = 1 is trivial. For n ≤ 2 every K satisfies (G) (k_2 ∤ k_1 as k_2 > k_1), so Theorem 1 holds for all sets with at most two elements. The first sets without (G) have three elements, for instance {1,2,3}.
 - *The role of (G) in Theorem 4.* If (G) holds and |F| ≥ 3/4, then |ĥ(N)| ≤ 5nρ^{3/8} ≤ 5ⁿρ^{3/8}, so the estimate asked for in L(1/4; 5, 3/8) holds for these K. Only sets K that violate (G) are left open.
 - *L is not trivially false.* If K = {1,…,N} (no gaps at all), the estimate in L(δ;C,ϑ) holds: |ĥ(N)| ≤ 2^N max_{|z|=1/2}|h(z)|, and Jensen's inequality for the Poisson kernels of the points |z| = 1/2, which lie between 1/3 and 3, gives |h(z)| ≤ C′ρ^{(1−δ)/3}. The difficulty is in sparse sets K.
@@ -175,7 +175,7 @@ The left-hand side is positive and does not depend on k; the right-hand side ten
 
 ## 10. Literature
 
-- [N] F. L. Nazarov, *Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type*, Algebra i Analiz 5 (1993), no. 4, 3–66. I read pp. 21–34 of the Russian original. Lemma 2.1 (p. 22): ∫_1^2 Σ_{k≠0}φ(kεv)dv ≤ ε^{−1}∫φ for summable φ ≥ 0, ε > 0; this is Lemma B (it is reproved above, so nothing is imported). Theorem 2.4 (p. 31) is the semi-one-sided uniqueness theorem with the weaker condition liminf e^{97ab log(ab)}(…) = 0, and the text after it says that the logarithm is most likely superfluous. This is the open problem behind the file. Lemma 2.5 (p. 31) is a Turán lemma for H²: if f = c_0z^{m_0} + … + c_nz^{m_n} + …, ‖f‖ ≤ 1 and exp∫log|f| ≤ G ≤ 1, then |c_n| ≤ eⁿ(1 + log(1/G))ⁿG.
+- [N] F. L. Nazarov, *Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type*, Algebra i Analiz 5 (1993), no. 4, 3–66. I read pp. 21–24 and 29–34 of the Russian original. Lemma 2.1 (p. 22): ∫_1^2 Σ_{k≠0}φ(kεv)dv ≤ ε^{−1}∫φ for summable φ ≥ 0, ε > 0; this is Lemma B (it is reproved above, so nothing is imported). Theorem 2.4 (p. 31) is the semi-one-sided uniqueness theorem with the weaker condition liminf e^{97ab log(ab)}(…) = 0, and the text after it says that the logarithm is most likely superfluous. This is the open problem behind the file. Lemma 2.5 (p. 31) is a Turán lemma for H²: if f = c_0z^{m_0} + … + c_nz^{m_n} + …, ‖f‖ ≤ 1 and exp∫log|f| ≤ G ≤ 1, then |c_n| ≤ eⁿ(1 + log(1/G))ⁿG.
 - *Comparison.* With G = √2ρ^{1−β}, Lemma 2.5 of [N] holds for every K and has the better exponent 1 − β for fixed n, but the factor (log(1/ρ))ⁿ; it is this factor that produces log(ab) in Theorem 2.4. Theorems 1 and 3 have a worse exponent, but they depend on n only through the factor (3n)^{1−β}, and Theorem 2 does not depend on n at all. So these results are neither contained in Lemma 2.5 of [N] nor do they contain it: for fixed n and ρ → 0 Lemma 2.5 is stronger; if n is large compared with log(1/ρ), Theorems 1–3 are stronger, for the sets K to which they apply.
 - *Theorem 4* uses the method of the proof of Theorem 2.4 in [N], pp. 33–34 (random periodization with the parameter δ/(2a) instead of 1/(4a)).
 - *Search.* Web searches for later work on the semi-one-sided theorem, for Turán lemmas in H² with arithmetic conditions, and for one-sided Amrein–Berthier theorems gave [N, Section 2.5], quoted in A. Kulikov, F. Nazarov, M. Sodin, *Fourier uniqueness and non-uniqueness pairs* (arXiv:2306.14013), and the higher-dimensional version of [N] by Ph. Jaming (arXiv:math/0612367). I found neither Theorems 1–3 (a condition like (G)) nor a removal of the logarithm. Verdict: the statements appear to be new, but the proofs are short and use standard tools; the uniqueness problem itself stays open.

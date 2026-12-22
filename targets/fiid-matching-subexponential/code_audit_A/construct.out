@@ -1,0 +1,179 @@
+== triangular lattice, period 60
+|V|=3600 degree 6 radius 40
+  stage 1 (L=  2): unmatched    104 = 2.89e-02 of all, bound 1/|B(1)| = 1.43e-01, changed 0.9711, pairs 1748, largest s 1
+  stage 2 (L=  4): unmatched     30 = 8.33e-03 of all, bound 1/|B(2)| = 5.26e-02, changed 0.0622, pairs 37, largest s 1
+  stage 3 (L=  8): unmatched      8 = 2.22e-03 of all, bound 1/|B(4)| = 1.64e-02, changed 0.0306, pairs 11, largest s 1
+  stage 4 (L= 16): unmatched      4 = 1.11e-03 of all, bound 1/|B(8)| = 4.61e-03, changed 0.0100, pairs 2, largest s 0
+  stage 5 (L= 32): unmatched      0 = 0.00e+00 of all, bound 1/|B(16)| = 1.22e-03, changed 0.0178, pairs 2, largest s 0
+  total change 1.092 per vertex; failures (s > 12) 0; histogram of s: 0:1779 1:21
+== triangular lattice, period 120
+|V|=14400 degree 6 radius 80
+  stage 1 (L=  2): unmatched    416 = 2.89e-02 of all, bound 1/|B(1)| = 1.43e-01, changed 0.9711, pairs 6992, largest s 1
+  stage 2 (L=  4): unmatched    140 = 9.72e-03 of all, bound 1/|B(2)| = 5.26e-02, changed 0.0564, pairs 138, largest s 1
+  stage 3 (L=  8): unmatched     46 = 3.19e-03 of all, bound 1/|B(4)| = 1.64e-02, changed 0.0321, pairs 47, largest s 1
+  stage 4 (L= 16): unmatched     10 = 6.94e-04 of all, bound 1/|B(8)| = 4.61e-03, changed 0.0240, pairs 18, largest s 1
+  stage 5 (L= 32): unmatched      2 = 1.39e-04 of all, bound 1/|B(16)| = 1.22e-03, changed 0.0100, pairs 4, largest s 1
+  stage 6 (L= 64): unmatched      0 = 0.00e+00 of all, bound 1/|B(32)| = 3.16e-04, changed 0.0063, pairs 1, largest s 1
+  total change 1.100 per vertex; failures (s > 12) 0; histogram of s: 0:7140 1:60
+== triangular lattice, period 240
+|V|=57600 degree 6 radius 160
+  stage 1 (L=  2): unmatched   1560 = 2.71e-02 of all, bound 1/|B(1)| = 1.43e-01, changed 0.9729, pairs 28020, largest s 1
+  stage 2 (L=  4): unmatched    534 = 9.27e-03 of all, bound 1/|B(2)| = 5.26e-02, changed 0.0532, pairs 513, largest s 1
+  stage 3 (L=  8): unmatched    176 = 3.06e-03 of all, bound 1/|B(4)| = 1.64e-02, changed 0.0317, pairs 179, largest s 1
+  stage 4 (L= 16): unmatched     46 = 7.99e-04 of all, bound 1/|B(8)| = 4.61e-03, changed 0.0211, pairs 65, largest s 1
+  stage 5 (L= 32): unmatched      8 = 1.39e-04 of all, bound 1/|B(16)| = 1.22e-03, changed 0.0121, pairs 19, largest s 1
+  stage 6 (L= 64): unmatched      4 = 6.94e-05 of all, bound 1/|B(32)| = 3.16e-04, changed 0.0020, pairs 2, largest s 1
+  stage 7 (L=128): unmatched      0 = 0.00e+00 of all, bound 1/|B(64)| = 8.01e-05, changed 0.0051, pairs 2, largest s 1
+  total change 1.098 per vertex; failures (s > 12) 0; histogram of s: 0:28540 1:260
+== kagome = L(honeycomb), p3, period 60
+|V|=10800 degree 4 radius 80
+  stage 1 (L=  2): unmatched    398 = 3.69e-02 of all, bound 1/|B(1)| = 2.00e-01, changed 0.9631, pairs 5201, largest s 0
+  stage 2 (L=  4): unmatched    132 = 1.22e-02 of all, bound 1/|B(2)| = 7.69e-02, changed 0.0746, pairs 133, largest s 0
+  stage 3 (L=  8): unmatched     38 = 3.52e-03 of all, bound 1/|B(4)| = 2.22e-02, changed 0.0459, pairs 47, largest s 0
+  stage 4 (L= 16): unmatched     10 = 9.26e-04 of all, bound 1/|B(8)| = 6.13e-03, changed 0.0237, pairs 14, largest s 0
+  stage 5 (L= 32): unmatched      4 = 3.70e-04 of all, bound 1/|B(16)| = 1.63e-03, changed 0.0109, pairs 3, largest s 0
+  stage 6 (L= 64): unmatched      0 = 0.00e+00 of all, bound 1/|B(32)| = 4.20e-04, changed 0.0124, pairs 2, largest s 0
+  total change 1.131 per vertex; failures (s > 12) 0; histogram of s: 0:5400
+== kagome = L(honeycomb), p3, period 120
+|V|=43200 degree 4 radius 160
+  stage 1 (L=  2): unmatched   1672 = 3.87e-02 of all, bound 1/|B(1)| = 2.00e-01, changed 0.9613, pairs 20764, largest s 0
+  stage 2 (L=  4): unmatched    582 = 1.35e-02 of all, bound 1/|B(2)| = 7.69e-02, changed 0.0758, pairs 545, largest s 0
+  stage 3 (L=  8): unmatched    156 = 3.61e-03 of all, bound 1/|B(4)| = 2.22e-02, changed 0.0505, pairs 213, largest s 0
+  stage 4 (L= 16): unmatched     32 = 7.41e-04 of all, bound 1/|B(8)| = 6.13e-03, changed 0.0270, pairs 62, largest s 0
+  stage 5 (L= 32): unmatched      8 = 1.85e-04 of all, bound 1/|B(16)| = 1.63e-03, changed 0.0106, pairs 12, largest s 0
+  stage 6 (L= 64): unmatched      2 = 4.63e-05 of all, bound 1/|B(32)| = 4.20e-04, changed 0.0048, pairs 3, largest s 0
+  stage 7 (L=128): unmatched      0 = 0.00e+00 of all, bound 1/|B(64)| = 1.07e-04, changed 0.0026, pairs 1, largest s 0
+  total change 1.133 per vertex; failures (s > 12) 0; histogram of s: 0:21600
+== L(square lattice), period 100
+|V|=20000 degree 6 radius 100
+  stage 1 (L=  2): unmatched    452 = 2.26e-02 of all, bound 1/|B(1)| = 1.43e-01, changed 0.9774, pairs 9774, largest s 0
+  stage 2 (L=  4): unmatched    166 = 8.30e-03 of all, bound 1/|B(2)| = 4.35e-02, changed 0.0454, pairs 143, largest s 0
+  stage 3 (L=  8): unmatched     38 = 1.90e-03 of all, bound 1/|B(4)| = 1.27e-02, changed 0.0348, pairs 64, largest s 0
+  stage 4 (L= 16): unmatched      6 = 3.00e-04 of all, bound 1/|B(8)| = 3.48e-03, changed 0.0161, pairs 16, largest s 0
+  stage 5 (L= 32): unmatched      2 = 1.00e-04 of all, bound 1/|B(16)| = 9.20e-04, changed 0.0040, pairs 2, largest s 0
+  stage 6 (L= 64): unmatched      2 = 1.00e-04 of all, bound 1/|B(32)| = 2.37e-04, changed 0.0000, pairs 0, largest s 0
+  stage 7 (L=128): unmatched      0 = 0.00e+00 of all, bound 1/|B(64)| = 6.68e-05, changed 0.0052, pairs 1, largest s 0
+  total change 1.083 per vertex; failures (s > 12) 0; histogram of s: 0:10000
+== p3, <r,t>: triangles plus lines, period 100
+|V|=30000 degree 4 radius 69
+  stage 1 (L=  2): unmatched   1308 = 4.36e-02 of all, bound 1/|B(1)| = 2.00e-01, changed 0.9564, pairs 14346, largest s 3
+  stage 2 (L=  4): unmatched    248 = 8.27e-03 of all, bound 1/|B(2)| = 6.67e-02, changed 0.1185, pairs 530, largest s 3
+  stage 3 (L=  8): unmatched     42 = 1.40e-03 of all, bound 1/|B(4)| = 1.33e-02, changed 0.0405, pairs 103, largest s 3
+  stage 4 (L= 16): unmatched      8 = 2.67e-04 of all, bound 1/|B(8)| = 2.46e-03, changed 0.0124, pairs 17, largest s 3
+  stage 5 (L= 32): unmatched      2 = 6.67e-05 of all, bound 1/|B(16)| = 5.17e-04, changed 0.0037, pairs 3, largest s 2
+  stage 6 (L= 64): unmatched      0 = 0.00e+00 of all, bound 1/|B(32)| = 1.18e-04, changed 0.0040, pairs 1, largest s 2
+  total change 1.136 per vertex; failures (s > 12) 0; histogram of s: 0:13376 1:1053 2:533 3:38
+== Z^2 x Z/3 (triangle fibres), period 101
+|V|=30603 degree 6 radius 101
+  stage 1 (L=  2): unmatched    757 = 2.47e-02 of all, bound 1/|B(1)| = 1.43e-01, changed 0.9753, pairs 14923, largest s 2
+  stage 2 (L=  4): unmatched    223 = 7.29e-03 of all, bound 1/|B(2)| = 4.35e-02, changed 0.0540, pairs 267, largest s 1
+  stage 3 (L=  8): unmatched     53 = 1.73e-03 of all, bound 1/|B(4)| = 1.10e-02, changed 0.0267, pairs 85, largest s 1
+  stage 4 (L= 16): unmatched     11 = 3.59e-04 of all, bound 1/|B(8)| = 2.70e-03, changed 0.0121, pairs 21, largest s 1
+  stage 5 (L= 32): unmatched      1 = 3.27e-05 of all, bound 1/|B(16)| = 6.64e-04, changed 0.0062, pairs 5, largest s 1
+  total change 1.074 per vertex; failures (s > 12) 0; histogram of s: 0:13960 1:1325 2:16
+== Z^2 x Z/3, (1,0,1),(0,1,1),(1,1,0), period 102
+|V|=31212 degree 6 radius 68
+  stage 1 (L=  2): unmatched    746 = 2.39e-02 of all, bound 1/|B(1)| = 1.43e-01, changed 0.9761, pairs 15233, largest s 3
+  stage 2 (L=  4): unmatched    160 = 5.13e-03 of all, bound 1/|B(2)| = 4.00e-02, changed 0.0686, pairs 293, largest s 3
+  stage 3 (L=  8): unmatched     34 = 1.09e-03 of all, bound 1/|B(4)| = 7.75e-03, changed 0.0218, pairs 63, largest s 3
+  stage 4 (L= 16): unmatched     10 = 3.20e-04 of all, bound 1/|B(8)| = 1.82e-03, changed 0.0074, pairs 12, largest s 2
+  stage 5 (L= 32): unmatched      4 = 1.28e-04 of all, bound 1/|B(16)| = 4.44e-04, changed 0.0033, pairs 3, largest s 2
+  stage 6 (L= 64): unmatched      0 = 0.00e+00 of all, bound 1/|B(32)| = 1.10e-04, changed 0.0047, pairs 2, largest s 2
+  total change 1.082 per vertex; failures (s > 12) 0; histogram of s: 0:13901 1:754 2:489 3:462
+== Z^2 x K_5, period 81
+|V|=32805 degree 8 radius 81
+  stage 1 (L=  2): unmatched    533 = 1.62e-02 of all, bound 1/|B(1)| = 1.11e-01, changed 0.9838, pairs 16136, largest s 1
+  stage 2 (L=  4): unmatched    145 = 4.42e-03 of all, bound 1/|B(2)| = 3.03e-02, changed 0.0350, pairs 194, largest s 1
+  stage 3 (L=  8): unmatched     33 = 1.01e-03 of all, bound 1/|B(4)| = 7.09e-03, changed 0.0162, pairs 56, largest s 1
+  stage 4 (L= 16): unmatched      7 = 2.13e-04 of all, bound 1/|B(8)| = 1.68e-03, changed 0.0069, pairs 13, largest s 1
+  stage 5 (L= 32): unmatched      1 = 3.05e-05 of all, bound 1/|B(16)| = 4.05e-04, changed 0.0031, pairs 3, largest s 1
+  total change 1.045 per vertex; failures (s > 12) 0; histogram of s: 0:15285 1:1117
+== Z^2 x C_5, period 81
+|V|=32805 degree 6 radius 82
+  stage 1 (L=  2): unmatched    819 = 2.50e-02 of all, bound 1/|B(1)| = 1.43e-01, changed 0.9750, pairs 15993, largest s 3
+  stage 2 (L=  4): unmatched    179 = 5.46e-03 of all, bound 1/|B(2)| = 4.00e-02, changed 0.0686, pairs 320, largest s 2
+  stage 3 (L=  8): unmatched     37 = 1.13e-03 of all, bound 1/|B(4)| = 8.55e-03, changed 0.0237, pairs 71, largest s 2
+  stage 4 (L= 16): unmatched      7 = 2.13e-04 of all, bound 1/|B(8)| = 1.85e-03, changed 0.0091, pairs 15, largest s 2
+  stage 5 (L= 32): unmatched      3 = 9.14e-05 of all, bound 1/|B(16)| = 4.26e-04, changed 0.0018, pairs 2, largest s 2
+  stage 6 (L= 64): unmatched      1 = 3.05e-05 of all, bound 1/|B(32)| = 1.02e-04, changed 0.0018, pairs 1, largest s 2
+  total change 1.080 per vertex; failures (s > 12) 0; histogram of s: 0:14822 1:835 2:744 3:1
+== Z^2 x C_9, period 61
+|V|=33489 degree 6 radius 64
+  stage 1 (L=  2): unmatched    805 = 2.40e-02 of all, bound 1/|B(1)| = 1.43e-01, changed 0.9760, pairs 16342, largest s 4
+  stage 2 (L=  4): unmatched    191 = 5.70e-03 of all, bound 1/|B(2)| = 4.00e-02, changed 0.0833, pairs 307, largest s 4
+  stage 3 (L=  8): unmatched     25 = 7.47e-04 of all, bound 1/|B(4)| = 7.75e-03, changed 0.0340, pairs 83, largest s 4
+  stage 4 (L= 16): unmatched      7 = 2.09e-04 of all, bound 1/|B(8)| = 1.34e-03, changed 0.0070, pairs 9, largest s 4
+  stage 5 (L= 32): unmatched      1 = 2.99e-05 of all, bound 1/|B(16)| = 2.70e-04, changed 0.0035, pairs 3, largest s 4
+  total change 1.104 per vertex; failures (s > 12) 0; histogram of s: 0:15012 1:728 2:395 3:448 4:161
+== Z^2 x Petersen, period 60
+|V|=36000 degree 7 radius 62
+  stage 1 (L=  2): unmatched    672 = 1.87e-02 of all, bound 1/|B(1)| = 1.25e-01, changed 0.9813, pairs 17664, largest s 2
+  stage 2 (L=  4): unmatched    134 = 3.72e-03 of all, bound 1/|B(2)| = 2.94e-02, changed 0.0502, pairs 269, largest s 2
+  stage 3 (L=  8): unmatched     22 = 6.11e-04 of all, bound 1/|B(4)| = 5.15e-03, changed 0.0171, pairs 56, largest s 2
+  stage 4 (L= 16): unmatched      4 = 1.11e-04 of all, bound 1/|B(8)| = 1.01e-03, changed 0.0053, pairs 9, largest s 2
+  stage 5 (L= 32): unmatched      2 = 5.56e-05 of all, bound 1/|B(16)| = 2.22e-04, changed 0.0013, pairs 1, largest s 2
+  stage 6 (L= 64): unmatched      0 = 0.00e+00 of all, bound 1/|B(32)| = 5.22e-05, changed 0.0024, pairs 1, largest s 1
+  total change 1.058 per vertex; failures (s > 12) 0; histogram of s: 0:16331 1:928 2:741
+== Z^2[K_3], period 61
+|V|=11163 degree 14 radius 60
+  stage 1 (L=  2): unmatched    161 = 1.44e-02 of all, bound 1/|B(1)| = 6.67e-02, changed 0.9856, pairs 5501, largest s 1
+  stage 2 (L=  4): unmatched     53 = 4.75e-03 of all, bound 1/|B(2)| = 2.56e-02, changed 0.0247, pairs 54, largest s 1
+  stage 3 (L=  8): unmatched     19 = 1.70e-03 of all, bound 1/|B(4)| = 8.13e-03, changed 0.0134, pairs 17, largest s 1
+  stage 4 (L= 16): unmatched      3 = 2.69e-04 of all, bound 1/|B(8)| = 2.30e-03, changed 0.0106, pairs 8, largest s 1
+  stage 5 (L= 32): unmatched      1 = 8.96e-05 of all, bound 1/|B(16)| = 6.12e-04, changed 0.0029, pairs 1, largest s 1
+  total change 1.037 per vertex; failures (s > 12) 0; histogram of s: 0:5460 1:121
+== snub square 3.3.4.3.4 (p4), period 80
+|V|=25600 degree 5 radius 120
+  stage 1 (L=  2): unmatched      0 = 0.00e+00 of all, bound 1/|B(1)| = 1.67e-01, changed 1.0000, pairs 12800, largest s 0
+  total change 1.000 per vertex; failures (s > 12) 0; histogram of s: 0:12800
+== Z^2, (1,0),(0,1),(4,0), period 151
+|V|=22801 degree 6 radius 95
+  stage 1 (L=  2): unmatched    553 = 2.43e-02 of all, bound 1/|B(1)| = 1.43e-01, changed 0.9757, pairs 11124, largest s 2
+  stage 2 (L=  4): unmatched    127 = 5.57e-03 of all, bound 1/|B(2)| = 4.00e-02, changed 0.0648, pairs 213, largest s 2
+  stage 3 (L=  8): unmatched     33 = 1.45e-03 of all, bound 1/|B(4)| = 9.17e-03, changed 0.0225, pairs 47, largest s 2
+  stage 4 (L= 16): unmatched      5 = 2.19e-04 of all, bound 1/|B(8)| = 2.13e-03, changed 0.0122, pairs 14, largest s 2
+  stage 5 (L= 32): unmatched      3 = 1.32e-04 of all, bound 1/|B(16)| = 5.11e-04, changed 0.0014, pairs 1, largest s 1
+  stage 6 (L= 64): unmatched      1 = 4.39e-05 of all, bound 1/|B(32)| = 1.49e-04, changed 0.0031, pairs 1, largest s 2
+  total change 1.080 per vertex; failures (s > 12) 0; histogram of s: 0:10321 1:836 2:243
+== Heisenberg x,y,z, period 27
+|V|=19683 degree 6 radius 26
+  stage 1 (L=  2): unmatched    361 = 1.83e-02 of all, bound 1/|B(1)| = 1.43e-01, changed 0.9817, pairs 9661, largest s 2
+  stage 2 (L=  4): unmatched     67 = 3.40e-03 of all, bound 1/|B(2)| = 3.45e-02, changed 0.0491, pairs 147, largest s 2
+  stage 3 (L=  8): unmatched      7 = 3.56e-04 of all, bound 1/|B(4)| = 5.29e-03, changed 0.0178, pairs 30, largest s 1
+  stage 4 (L= 16): unmatched      1 = 5.08e-05 of all, bound 1/|B(8)| = 5.12e-04, changed 0.0025, pairs 3, largest s 1
+  total change 1.051 per vertex; failures (s > 12) 0; histogram of s: 0:8928 1:899 2:14
+== tricosm group t,e1, period 31
+|V|=31713 degree 4 radius 36
+  stage 1 (L=  2): unmatched   1413 = 4.46e-02 of all, bound 1/|B(1)| = 2.00e-01, changed 0.9554, pairs 15150, largest s 3
+  stage 2 (L=  4): unmatched    143 = 4.51e-03 of all, bound 1/|B(2)| = 5.88e-02, changed 0.1469, pairs 635, largest s 3
+  stage 3 (L=  8): unmatched     19 = 5.99e-04 of all, bound 1/|B(4)| = 8.00e-03, changed 0.0256, pairs 62, largest s 3
+  stage 4 (L= 16): unmatched      1 = 3.15e-05 of all, bound 1/|B(8)| = 9.50e-04, changed 0.0063, pairs 9, largest s 3
+  total change 1.134 per vertex; failures (s > 12) 0; histogram of s: 0:13317 1:1539 2:792 3:208
+== Z, +-1,+-2 (two-ended control), period 40001
+|V|=40001 degree 4 radius 10000
+  stage 1 (L=  2): unmatched   2351 = 5.88e-02 of all, bound 1/|B(1)| = 2.00e-01, changed 0.9412, pairs 18825, largest s 0
+  stage 2 (L=  4): unmatched   1345 = 3.36e-02 of all, bound 1/|B(2)| = 1.11e-01, changed 0.0608, pairs 503, largest s 0
+  stage 3 (L=  8): unmatched    683 = 1.71e-02 of all, bound 1/|B(4)| = 5.88e-02, changed 0.0703, pairs 331, largest s 0
+  stage 4 (L= 16): unmatched    331 = 8.27e-03 of all, bound 1/|B(8)| = 3.03e-02, changed 0.0693, pairs 176, largest s 0
+  stage 5 (L= 32): unmatched    195 = 4.87e-03 of all, bound 1/|B(16)| = 1.54e-02, changed 0.0497, pairs 68, largest s 0
+  stage 6 (L= 64): unmatched     87 = 2.17e-03 of all, bound 1/|B(32)| = 7.75e-03, changed 0.0748, pairs 54, largest s 0
+  stage 7 (L=128): unmatched     43 = 1.07e-03 of all, bound 1/|B(64)| = 3.89e-03, changed 0.0652, pairs 22, largest s 0
+  stage 8 (L=256): unmatched     25 = 6.25e-04 of all, bound 1/|B(128)| = 1.95e-03, changed 0.0479, pairs 9, largest s 0
+  stage 9 (L=512): unmatched      9 = 2.25e-04 of all, bound 1/|B(256)| = 9.76e-04, changed 0.0898, pairs 8, largest s 0
+  stage 10 (L=1024): unmatched      5 = 1.25e-04 of all, bound 1/|B(512)| = 4.88e-04, changed 0.0456, pairs 2, largest s 0
+  stage 11 (L=2048): unmatched      1 = 2.50e-05 of all, bound 1/|B(1024)| = 2.44e-04, changed 0.0901, pairs 2, largest s 0
+  total change 1.605 per vertex; failures (s > 12) 0; histogram of s: 0:20000
+== Z x Z/3 (two-ended control), period 13001
+|V|=39003 degree 4 radius 6501
+  stage 1 (L=  2): unmatched   2023 = 5.19e-02 of all, bound 1/|B(1)| = 2.00e-01, changed 0.9481, pairs 18490, largest s 1
+  stage 2 (L=  4): unmatched    947 = 2.43e-02 of all, bound 1/|B(2)| = 9.09e-02, changed 0.0677, pairs 538, largest s 1
+  stage 3 (L=  8): unmatched    457 = 1.17e-02 of all, bound 1/|B(4)| = 4.35e-02, changed 0.0484, pairs 245, largest s 1
+  stage 4 (L= 16): unmatched    233 = 5.97e-03 of all, bound 1/|B(8)| = 2.13e-02, changed 0.0420, pairs 112, largest s 1
+  stage 5 (L= 32): unmatched    113 = 2.90e-03 of all, bound 1/|B(16)| = 1.05e-02, changed 0.0436, pairs 60, largest s 1
+  stage 6 (L= 64): unmatched     55 = 1.41e-03 of all, bound 1/|B(32)| = 5.24e-03, changed 0.0391, pairs 29, largest s 1
+  stage 7 (L=128): unmatched     25 = 6.41e-04 of all, bound 1/|B(64)| = 2.61e-03, changed 0.0408, pairs 15, largest s 1
+  stage 8 (L=256): unmatched     13 = 3.33e-04 of all, bound 1/|B(128)| = 1.30e-03, changed 0.0311, pairs 6, largest s 1
+  stage 9 (L=512): unmatched      7 = 1.79e-04 of all, bound 1/|B(256)| = 6.51e-04, changed 0.0289, pairs 3, largest s 1
+  stage 10 (L=1024): unmatched      3 = 7.69e-05 of all, bound 1/|B(512)| = 3.26e-04, changed 0.0450, pairs 2, largest s 1
+  stage 11 (L=2048): unmatched      1 = 2.56e-05 of all, bound 1/|B(1024)| = 1.63e-04, changed 0.0523, pairs 1, largest s 1
+  total change 1.387 per vertex; failures (s > 12) 0; histogram of s: 0:17986 1:1515

@@ -1,0 +1,9 @@
+pairs s=5                mu=1.562e-02  dim W_E= 5  dim/log(6/mu)=0.840
+atom s=10                mu=2.441e-04  dim W_E= 8  dim/log(6/mu)=0.791
+atom s=10                mu=2.441e-04  dim W_E= 8  dim/log(6/mu)=0.791
+pairs s=4                mu=3.125e-02  dim W_E= 4  dim/log(6/mu)=0.761
+pairs s=5                mu=7.812e-03  dim W_E= 5  dim/log(6/mu)=0.753
+atom s=9                 mu=4.883e-04  dim W_E= 7  dim/log(6/mu)=0.743
+atom s=9                 mu=4.883e-04  dim W_E= 7  dim/log(6/mu)=0.743
+atom s=10                mu=3.052e-05  dim W_E= 9  dim/log(6/mu)=0.738
+sets tested 318  largest dim/log(6/mu): 0.84 (Lemma 2: < 1/c_0)

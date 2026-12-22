@@ -1,0 +1,19 @@
+I                                    F=C N=  8 #Y=   8 B=  1.00 max|a|=1.00  random 1.66  found 1.00
+I                                    F=C N= 16 #Y=  16 B=  1.00 max|a|=1.00  random 2.61  found 1.00
+I                                    F=C N= 32 #Y=  32 B=  1.00 max|a|=1.00  random 2.55  found 1.00
+I                                    F=C N= 64 #Y=  64 B=  1.00 max|a|=1.00  random 3.04  found 1.00
+I+Hadamard                           F=C N=  8 #Y=  16 B=  2.00 max|a|=1.00  random 2.02  found 1.00
+I+Hadamard                           F=C N= 16 #Y=  32 B=  2.00 max|a|=1.00  random 2.53  found 1.08
+I+Hadamard                           F=C N= 32 #Y=  64 B=  2.00 max|a|=1.00  random 2.74  found 1.09
+I+Hadamard                           F=C N= 64 #Y= 128 B=  2.00 max|a|=1.00  random 3.23  found 1.09
+I+H+random unitary                   F=C N=  8 #Y=  24 B=  3.00 max|a|=1.00  random 1.97  found 1.17
+I+H+random unitary                   F=C N= 16 #Y=  48 B=  3.00 max|a|=1.00  random 2.22  found 1.16
+I+H+random unitary                   F=C N= 32 #Y=  96 B=  3.00 max|a|=1.00  random 2.84  found 1.16
+I+H+random unitary                   F=C N= 64 #Y= 192 B=  3.00 max|a|=1.00  random 3.11  found 1.16
+gauss1                               F=C N=  8 #Y=   8 B=  2.79 max|a|=1.00  random 1.78  found 1.01
+gauss1                               F=C N= 16 #Y=  16 B=  3.52 max|a|=1.00  random 2.01  found 1.01
+gauss1                               F=C N= 32 #Y=  32 B=  3.30 max|a|=1.00  random 2.50  found 1.01
+gauss1                               F=C N= 64 #Y=  64 B=  3.79 max|a|=1.00  random 2.73  found 1.01
+gauss2                               F=C N=  8 #Y=  16 B=  4.23 max|a|=1.00  random 2.01  found 1.10
+gauss2                               F=C N= 16 #Y=  32 B=  4.67 max|a|=1.00  random 2.69  found 1.10
+gauss2                               F=C N= 32 #Y=  64 B=  4.92 max|a|=1.00  random 2.58  found 1.10

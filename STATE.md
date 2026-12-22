@@ -8,16 +8,19 @@ Where things are: log in PROGRESS.md, section "Third run"; second literature swe
 (rules `catalog/recheck/INSTRUCTIONS_second_check.md`); constructors work by `targets/EIGHTEENTH_PASS_BRIEF.md`. Each target folder has `constructor_A.md`, `MAIN_READY.txt`, `blind_statements_A.md`, `blind_reconstruction_A.md`, `audit_hostile_A.md`,
 and `AUDIT.md` once both checks have passed.
 
-Snapshot 2026-12-21 22:03 PT:
-- Recorded: N180 solved here; N032 solved in the literature. Both checks passed, being recorded, papers being written: N181 (disproved), N023 (solved), N188 (disproved for the condition of the source).
-- Literature solutions with two positive checks, being recorded: N015, N016, N206, N212, N040 (and N038: exponent), N097. Second checks still running: N098, N213, N153, N158, N157/N160/N219/N159(b), N017 (T1 theorem for the Riesz transforms).
+Snapshot 2026-12-21 22:32 PT (237 problems: 61 solved here (47 solved, 14 disproved), 82 partial, 54 solved in the literature, 40 open):
+- Recorded in this run, solved here: N180, N023 (solved), N181 (disproved), N188 (disproved for the condition of the source). Their papers are being written (`paper/bounded-not-h1`, `paper/smooth-backward-nonuniqueness`, `paper/centered-lerner-inequality`,
+  `paper/correlation-dimension-nonhomogeneous`). Second parts (`constructor_A2.md`) of N181, N023, N188 passed the hostile audit and wait for the blind reconstruction.
+- Recorded in this run, solved in the literature after two independent checks: N032, N040, N015, N016, N206, N212, N097 (negative answer), N098 (negative answer). Also N038 (exponent; status UNCLEAR) and N213 (false for p < 2; status partial).
+- Second literature checks still running: N153, N158, N157/N160/N219/N159(b), N017 (T1 theorem for the Riesz transforms).
 - In their two checks (blind reconstruction and hostile audit running): `riesz-square-function` (blind check passed; N041, N045, N050, N056, N037), `local-tb-unbuffered` (N049), `p-harmonic-relaxation-2` (N218), `bergman-angular-mass-2` (N062),
-  `rademacher-exponent-2` (N080), `fiid-matching-subexponential` (N196), `flat-orthonormal-bases` (N187), `skeleton-topology-2` (N068), `jlm-constants-2` (N076), `nodal-count-small-potentials` (N092), `separated-bumps` (N020, N021), `semi-one-sided-2` (N134), `nodal-variance-lower` (N096);
-  since 21:57 PT also `fiid-three-colouring` (N193), `bumps-for-measures` (N019), `two-weight-t1-corollaries` (N017), `gef-linear-statistics-2` (N078), `gradient-curve-tail-2` (N064), `sqg-gradient-growth-2` (N165), `polymer-factorization-poisson` (N215).
-- Targets with statements only so far (constructor_A.md in work): `endotactic-planar` (N199-N201), `cantor-sums-2` (N190), `poincare-cube-lp-2` (N207).
-- New constructors since 21:50 PT: `fiid-matching-exponential` (N196, rest of the question), `weak-type-supersolution` and `weak-type-multipliers` (N027, N026), `cantor-convolution-*` (N189), `basin-counts-chains` and `gradient-curve-tail-3` (N064, N066, N067).
-- Constructors started about 22:10 PT on leads of the second sweep (folders appear when statements are written): N068/N069 (complete list of skeleton configurations; the sphere), N076/N078 (the critical scales), N233 (smallest singular values), N108/N230/N121, N084/N099/N082, N134/N129/N234/N161/N125/N131, N139/N213 (p > 2)/N156, N162/N149/N223, N010/N013/N105.
-- First deep checks of large unrefereed claims (`catalog/recheck/deep_check_*_A.md`): N106, N046, N086, N203 and N197, N169, N199-N202; a second reader follows only where the first one finds no gap.
+  `rademacher-exponent-2` (N080), `fiid-matching-subexponential` (N196), `flat-orthonormal-bases` (N187), `skeleton-topology-2` (N068), `jlm-constants-2` (N076), `nodal-count-small-potentials` (N092), `separated-bumps` (N020, N021), `semi-one-sided-2` (N134), `nodal-variance-lower` (N096),
+  `fiid-three-colouring` (N193), `bumps-for-measures` (N019), `two-weight-t1-corollaries` (N017), `gef-linear-statistics-2` (N078), `gradient-curve-tail-2` (N064), `sqg-gradient-growth-2` (N165), `polymer-factorization-poisson` (N215), `endotactic-planar` (N199-N201), `disc-capacity-2` (N147).
+- Constructors at work: `cantor-sums-2` (N190), `poincare-cube-lp-2` (N207), `leja-complex-2` (N162), `quasiperiodic-halos` (N223), `bang-degree-2` (N144, N145), `large-spaces-2` (N141, N142, N139), `jacobi-simon-counterpart-2` (N149), `barker-larman-planar-2` (N116), `riesz-square-function-all-pairs`,
+  `reflectionless-square-function` (N047, N051, N052, N055), `fiid-matching-exponential` (N196), `weak-type-supersolution` and `weak-type-multipliers` (N027, N026), `cantor-convolution-*` (N189), `basin-counts-chains` and `gradient-curve-tail-3` (N064, N066, N067), `polymer-uniqueness-weak-disorder` (N214),
+  and on N068/N069, N076/N078 (critical scales), N233, N108/N230/N121, N084/N099/N082, N134/N129/N234/N161/N125/N131, N139/N213 (p > 2)/N156, N162/N149/N223, N010/N013/N105 (folders appear when statements are written).
+- First deep checks of large unrefereed claims (`catalog/recheck/deep_check_*_A.md`): N106, N046, N086, N203 and N197, N169, N199-N202, N101; second reading (B) of N046 running; for the others a second reader follows only where the first one finds no gap.
+- Three workers bring the literature sections of the remaining sheets up to date (`catalog/recheck/sheet_update_*.md`).
 - Status policy: `catalog/INSTRUCTIONS_openness.md`, clarification of 2026-12-21 (unrefereed manuscripts whose complete proof was read twice here without a gap count as solved).
 
 ## CONTINUATION RUN (24 hours from Sun 2026-12-20 ~19:05 PT) - finished
