@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A4 (level 1): problem N210, the critical case in the plane
 
-Read before the proofs were written: `blind_statements_A4.md` (md5 ae934ca3aadabe81c3573c6e60f6fbd4), the rules for blind reconstructions, the sheet N210, and `targets/saw-maximal-paths/AUDIT.md`. The hints file and all other files of `saw-maximal-paths-2`, `-3`, `-4` were not opened. Level 1. Start 12:34 PT, 22 December 2026; this version 12:57 PT.
+Read before the proofs were written: `blind_statements_A4.md` (md5 ae934ca3aadabe81c3573c6e60f6fbd4), the rules for blind reconstructions, the sheet N210, and `targets/saw-maximal-paths/AUDIT.md`. The hints file and all other files of `saw-maximal-paths-2`, `-3`, `-4` were not opened. Level 1 only. Start 12:34 PT, 22 December 2026; this version 13:12 PT.
 
 ## Verdict
 
@@ -112,7 +112,7 @@ Given $\pi$, choose $J$ with $(1-c_1)^J\le\frac\pi3$, then $\eta=\frac12\,4^{-J}
 - (E2) $\mathcal A(2M,4M)$ does not contain $k+1$ disjoint open crossings;
 - (E3) $X\le\theta M^2$, where $X$ is the number of the $x\in b^*$ from which an open path in $b^*$ leads to a site at $|\cdot|_\infty$-distance at least $M$ from $x$.
 
-For large $M$ each of them fails with probability at most $\frac\pi3$: for (E1) the annuli are disjoint, so Lemma 2.2 (a) and independence apply; (E2) is Lemma 2.2 (b); for (E3), $\mathbb EX\le81M^2(1-c_1)^{\log_4(M/3)}$, and Markov's inequality applies. So the event has probability at least $1-\pi$. From now on it occurs, $M$ is large depending on $\eta,k$, and $s$ is a path that starts and ends outside $b^*$, visits $b$ and is open in $b^*$. The rest is deterministic.
+For large $M$ each of them fails with probability at most $\frac\pi3$: for (E1) the annuli are disjoint ($3N_{j+1}\le N_j$ for large $M$), so Lemma 2.2 (a) and independence apply; (E2) is Lemma 2.2 (b); for (E3), $\mathbb EX\le81M^2(1-c_1)^{\log_4(M/3)}$, and Markov's inequality applies. So the event has probability at least $1-\pi$. From now on it occurs, $M$ is large depending on $\eta,k$, and $s$ is a path that starts and ends outside $b^*$, visits $b$ and is open in $b^*$. The rest is deterministic.
 
 **(6.1)** *$s$ has no site with $|x|_\infty\le\eta M$.* Otherwise a part of $s$ inside $b^*$ would cross all annuli in (E1); note $\eta M\le N_j$.
 
@@ -141,7 +141,7 @@ Let $A_v=20v+\{0,\dots,19\}^2$, $v\in\mathbb Z^2$, and let $\mathcal G$ be the s
 
 ### 6.4 The set $U_0$
 
-$x_1\in\partial G$ has $\operatorname{dist}(x_1,s)=\rho_1\in[100,101)$, and no end of $s$ is within distance $3$ of $y$. By K2 with $\xi=x_1$ and the sign $+$ there are a neighbour $c_1$ of $y$ and a path from $c_1$ to $x_1$ inside $\{|z-x_1|<\rho_1\}$, such that the neighbours of $c_1$ in $s$ are among $s_m,s_{m+2}$ and the other sites have no neighbour in $s$. We continue it inside the square $A_v$ that contains $x_1$ to one of the four points of $C_v$. All sites of the longer path lie within distance $101$ of $x_1$; those in $W$ have no neighbour in $s$. As $c_1$ is next to $s$, it is far from $Z$. Let $g_1$ be the first site on this path that has a neighbour in $Z$, and let $\gamma_1$ be a self-avoiding path from $c_1$ to $g_1$ that uses only sites of the path up to $g_1$. Then $\gamma_1\cap Z=\emptyset$, and $g_1$ is the only site of $\gamma_1$ with a neighbour in $Z$. In the same way, with the sign $-$, we get $c_2$ next to $y'$, whose neighbours in $s$ are among $s_{m'},s_{m'-2}$, and $\gamma_2$ from $c_2$ to $g_2$, within distance $101$ of $x_2$. As $|x_1-x_2|\ge1000-202$, $\gamma_1$ and $\gamma_2$ are far from each other. Let
+$x_1\in\partial G$ has $\operatorname{dist}(x_1,s)=\rho_1\in[100,101)$, and no end of $s$ is within distance $3$ of $y$. By K2 with $\xi=x_1$ and the sign $+$ there are a neighbour $c_1$ of $y$ and a path from $c_1$ to $x_1$ inside $\{|z-x_1|<\rho_1\}$, such that the neighbours of $c_1$ in $s$ are among $s_m,s_{m+2}$ and the other sites have no neighbour in $s$. We continue it inside the square $A_v$ that contains $x_1$ to one of the four points of $C_v$. All sites of the longer path lie within distance $101$ of $x_1$; those in $W$ have no neighbour in $s$. As $c_1$ is next to $s$, it is far from $Z$. Let $g_1$ be the first site on this path that has a neighbour in $Z$, and let $\gamma_1$ be a self-avoiding path from $c_1$ to $g_1$ that uses only sites of the path up to $g_1$. Then $\gamma_1\cap Z=\emptyset$ (a site of this path in $Z$ is not $c_1$, so the site before it would have a neighbour in $Z$), and $g_1$ is the only site of $\gamma_1$ with a neighbour in $Z$. In the same way, with the sign $-$, we get $c_2$ next to $y'$, whose neighbours in $s$ are among $s_{m'},s_{m'-2}$, and $\gamma_2$ from $c_2$ to $g_2$, within distance $101$ of $x_2$. As $|x_1-x_2|\ge1000-202$, $\gamma_1$ and $\gamma_2$ are far from each other. Let
 $$U_0=\gamma_1\cup Z\cup\gamma_2 .$$
 $U_0$ contains no site of $s$. The only sites of $s$ with a neighbour in $U_0$ are $s_m$, $s_{m'}$ and possibly $s_{m+2}$, $s_{m'-2}$, and $m<m+2,\ m'-2<m'$.
 
@@ -206,7 +206,24 @@ Let $q$ be the probability of the largest value. If $q=1$, the law is constant a
 
 1. *Wording of K3.* "Have a place in $b^*$" has to mean that $U$, the neighbours of $U$ and the segment $\tau_i,\dots,\tau_j$ lie in $b^*$; otherwise K1 could not be applied to places in disjoint squares $b^*$. Section 6 proves this. For Statement I one also needs that the event in K3 depends only on $b^*$ (independence of distant squares in (8.2)); the event of Section 6.1 has this property.
 2. *Condition (a).* It allows the inner sites $\tau_{i+1},\dots,\tau_{j-1}$ to have neighbours in $U$. This is needed: the sites $s_{m+2}$ and $s_{m'-2}$ of K2 may be next to $U$. They are inner sites because $m'-m\ge1000$. For $m'=m+1$ the signs in K2 would not help.
-3. *Where $p=p_c$ is used.* In I1 (long crossings by open paths have probability bounded below) and in K3. (E1)–(E3) hold for all $p\le p_c$. For $p>p_c$, (E3) fails: $s$ may contain a positive proportion of the sites of $b^*$, and then no path in the free region needs to be longer than the segment of $s$ that it replaces.
+3. *Where $p=p_c$ is used.* In I1, because long crossings by open paths have probability bounded below, and in K3. The events (E1)–(E3) are decreasing in the set of open sites, so the proof of K3 works for all $p\le p_c$. For $p>p_c$ it does not: $s$ may contain a positive proportion of the sites of $b^*$, so (E3) can fail, and the free region need not contain a path longer than the segment of $s$ that is to be replaced.
 4. *Why the union bound works.* For one square the number of link sets is $K^{O(|L|)}$, and nothing excludes a square in which $s$ has many short blocks. Only the sum over all squares is controlled, by the choice of the grid: $O(n/K')$ blocks against $c\,n/M^2$ places, where $M$ does not depend on $K'$.
-5. *Uniqueness in K1 is needed.* If there are two longest fillings $r,\tilde r$ of $L$, and $\tilde r$ does not contain the segment $\sigma_\alpha$, then after the surgery $\tilde r$ (if it is still open) is shorter than the new longest fillings, but fillings that arise from other longest fillings with the same segment also occur.
+5. *Uniqueness in K1 cannot be dropped.* If $\omega$ has a second longest filling that contains the same segments $\tau_i,\dots,\tau_j$ at all places and no site that is closed by the surgeries, then its modifications are longest fillings in $\omega'$ too.
 6. *Trivial cases.* For $q=1$ the statement J is trivial, for $q=0$ there is no such law.
+
+## 11. Numerical checks (evidence only)
+
+Own programs in `code_blind_A4/`: `check_K1.py`, `check_K2.py`, `check_place.py` with outputs `.txt`.
+
+- K1: 4000 surgeries in a $9\times7$ rectangle with one or two pairs, 582 of them at two or three places at once. All open fillings before and after the surgery were enumerated. The set of the longest ones was always the predicted one. (Here the sets of different places were only required to be disjoint, not to lie in disjoint squares; the proof in Section 4 needs no more.)
+- K2: the explicit paths of Section 5 on 2652 positions near contours of random trees and 1802 near combs of thin fingers, with $\rho\ge9$; 365 of them in the case $a-b\le1$. No failure.
+- Sections 6.2–6.5: the set $U$ was built at its true scale (distance $100$, squares of side $20$) for ten pairs of touching points near five different paths with 32 000 or 80 000 sites. In all cases $U$ is disjoint from $s$, (a) holds, all paths through $U$ were enumerated, and there are exactly two longest ones. The inequality $\frac12|Z|\ge m'-m$, which needs $p=p_c$ and large $M$, was not tested.
+
+## 12. Literature (searched at 13:11 PT, after the proofs were complete)
+
+arXiv queries: maximal paths and last-passage percolation; self-avoiding and last passage; self-avoiding and critical percolation; greedy lattice paths; open self-avoiding paths in percolation; longest self-avoiding path and percolation; number of optimal paths. The closest works are those named on the sheet (Duminil-Copin, Kesten, Nazarov, Peres, Sidoravicius 2020 for directed paths; Nakajima 2017; Zhang 2019). None of them treats maximal self-avoiding paths of fixed length at $p_c$. **Statement I is new as far as I can tell.** The ingredients are standard: crossing estimates at $p_c$, the BK inequality, and one-to-many maps in the style of van den Berg–Kesten and of the source. That a rectangle is crossed at $p_c$ with a number of closed sites that has an exponential tail is a standard use of the BK inequality. I did not find K1–K3 in the literature; the searches were short.
+
+## 13. Disclosure
+
+- Level 1: `blind_hints_A4.md` was not opened. Imported from the project: only Theorem 1 of the sheet N210, and only in Statement J.
+- At 13:09 PT, after the proofs were written, I noticed in `code_blind_A4/` seven files that are not mine: `REPORT.md`, `surgery_test.cpp`, `surgery_test.out`, `geometry_test.py`, `geometry_test.out`, `critical_places.py`, `critical_places.out` (dated 12:46–13:03 PT). I saw their names and dates in a listing of the folder and opened none of them. Nothing in this report depends on them.

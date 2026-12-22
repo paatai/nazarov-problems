@@ -1,0 +1,2 @@
+Curated by Paata Ivanisvili
+K2: checked 2652 cases on tree contours and 1802 on finger paths, near-diagonal cases: 365 - no failure

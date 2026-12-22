@@ -1,0 +1,11 @@
+n =   3: sup ratio 1.300 (at c0 = 0.908);  at the constant of the ellipsoids c0 = 0.7500: 1.258
+n =   4: sup ratio 1.412 (at c0 = 1.069);  at the constant of the ellipsoids c0 = 0.8488: 1.356
+n =   5: sup ratio 1.506 (at c0 = 1.211);  at the constant of the ellipsoids c0 = 0.9375: 1.440
+n =   6: sup ratio 1.586 (at c0 = 1.339);  at the constant of the ellipsoids c0 = 1.0186: 1.512
+n =   7: sup ratio 1.655 (at c0 = 1.455);  at the constant of the ellipsoids c0 = 1.0937: 1.576
+n =   8: sup ratio 1.715 (at c0 = 1.563);  at the constant of the ellipsoids c0 = 1.1641: 1.632
+n =  10: sup ratio 1.814 (at c0 = 1.755);  at the constant of the ellipsoids c0 = 1.2934: 1.727
+n =  15: sup ratio 1.981 (at c0 = 2.140);  at the constant of the ellipsoids c0 = 1.5710: 1.899
+n =  20: sup ratio 2.084 (at c0 = 2.434);  at the constant of the ellipsoids c0 = 1.8066: 2.013
+n =  50: sup ratio 2.306 (at c0 = 3.475);  at the constant of the ellipsoids c0 = 2.8351: 2.287
+n = 100: sup ratio 2.385 (at c0 = 4.298);  at the constant of the ellipsoids c0 = 3.9994: 2.384

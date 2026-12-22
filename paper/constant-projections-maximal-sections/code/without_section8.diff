@@ -1,0 +1,185 @@
+--- a/main.tex
++++ b/main.tex
+@@ -65,8 +65,7 @@
+ \keywords{Convex body, maximal section, inner section function, projection function, constant brightness, Bonnesen's question, body of revolution, Nash--Moser theorem, isoparametric hypersurface, Cartan's cubic}
+ 
+ \begin{abstract}
+-For a convex body $K\subset\R^d$ and a unit vector $u$ let $P_K(u)$ be the volume of the orthogonal projection of $K$ to $u^\perp$, and let $M_K(u)$ be the largest volume of a section of $K$ by a hyperplane orthogonal to $u$. Bonnesen asked whether $K$ must be a ball if both functions are constant. This question is open in every dimension $d\ge3$, also for bodies close to a ball, and we do not answer it. We prove two results around it. First, for every $d\ge3$ there are smooth convex bodies of revolution, arbitrarily close to the unit ball but not balls, for which $P_K$ is constant and $M_K$ is equal to a smaller constant for all directions outside a set of arbitrarily small measure. The same holds for sections and projections of every dimension $k\ge2$. Second, let $K$ be invariant under a closed subgroup of $O(d)$ that has an orbit of codimension at most one in the sphere, and let $P_K$ and $M_K$ be constant. Then $K$ is a ball if $d\notin\{5,8,14,26\}$, and in these four dimensions $K$ is a ball if it is close to the unit ball in the Hausdorff metric. %R8
+-In dimension $8$ the condition of closeness is not needed. %R8
++For a convex body $K\subset\R^d$ and a unit vector $u$ let $P_K(u)$ be the volume of the orthogonal projection of $K$ to $u^\perp$, and let $M_K(u)$ be the largest volume of a section of $K$ by a hyperplane orthogonal to $u$. Bonnesen asked whether $K$ must be a ball if both functions are constant. This question is open in every dimension $d\ge3$, also for bodies close to a ball, and we do not answer it. We prove two results around it. First, for every $d\ge3$ there are smooth convex bodies of revolution, arbitrarily close to the unit ball but not balls, for which $P_K$ is constant and $M_K$ is equal to a smaller constant for all directions outside a set of arbitrarily small measure. The same holds for sections and projections of every dimension $k\ge2$. Second, let $K$ be invariant under a closed subgroup of $O(d)$ that has an orbit of codimension at most one in the sphere, and let $P_K$ and $M_K$ be constant. Then $K$ is a ball if $d\notin\{5,8,14,26\}$, and in these four dimensions $K$ is a ball if it is close to the unit ball in the Hausdorff metric.
+ The four dimensions belong to the groups that act transitively on the level sets of Cartan's cubic.
+ \end{abstract}
+ 
+@@ -129,18 +128,8 @@
+ \end{equation}
+ where $M_K$ and $A_K$ are regarded as functions of $s=\sqrt6\tr u^3$.
+ 
+-%R8 begin
+-In dimension $8$ closeness to the ball is not needed, and constancy near one orbit is sufficient. We write $\R^8$ for the space of traceless Hermitian complex $3\times3$ matrices with $|x|^2=\tr x^2$, on which $SU(3)$ acts by conjugation.
+ 
+-\begin{theorem}\label{t:eight}
+-Let $K\subset\R^8$ be an $SU(3)$-invariant convex body such that $P_K-M_K$ is constant in a neighbourhood of the orbit $\{u\in\bS^7:\det u=0\}$. Then $K$ is a ball.
+-\end{theorem}
+-
+-So in Theorem~\ref{t:coh} the dimension $8$ can be removed from the list of the exceptional dimensions. Theorem~\ref{t:eight} should be compared with Theorem~\ref{t:most}: for bodies of revolution both functions can be constant, with $c_1<c_2$, for most directions; for $SU(3)$-invariant bodies this is impossible even for the directions near a single orbit.
+-%R8 end
+-
+-%R8 (if Section 8 is removed, add $\R^8$ here and in Section 9)
+-Our results say nothing about invariant bodies in $\R^5$, $\R^{14}$ and $\R^{26}$ that are not close to a ball.
++Our results say nothing about invariant bodies in $\R^5$, $\R^8$, $\R^{14}$ and $\R^{26}$ that are not close to a ball.
+ 
+ \subsection{What was known}\label{ss:known}
+ Each of the two conditions alone has many solutions. Non-spherical convex bodies of constant brightness go back to Blaschke; see \cite{Gar06}. Bodies of revolution with constant $M_K$ that are not balls were found by Nazarov, Ryabogin and Zvavitch, first for $d=4$ \cite[Theorem~1]{NRZ13} and then for all $d\ge3$ \cite[Theorem~1]{NRZ14}; this answered a question of Klee \cite{Kle69}. Their projection functions are not constant, because a body of revolution is a ball if both functions are constant. Section problems for bodies of revolution in $\R^4$ are treated as dynamical systems in \cite{HR26}. For the uniqueness question, whether $M_K$ and $P_K$ determine $K$, the answer is negative in every dimension $d\ge3$; see \cite{NRZ13} for even $d$ and \cite{BQ} for odd $d$. If one of the two functions is replaced by the function $A_K$ of the sections through an interior point $0$ of $K$, there are positive results. If $A_K$ and $M_K$ are constant, then $K$ is a ball \cite[Theorem~3]{MM96}. If $A_K$ and $P_K$ are constant and $d\le20$, then $K$ is a ball \cite[Theorem~1.2]{BC}.
+@@ -164,13 +153,9 @@
+ 
+ \emph{Theorem~\ref{t:coh}.} By the theorems of M\"unzner and Cartan on isoparametric hypersurfaces the only case that is not settled by a centre of symmetry or by a mirror hyperplane is the case of the four groups above. Let $\Lambda(x)$ be the difference of the largest and the smallest eigenvalue of $x$. This function is linear on each Weyl chamber, and a boundary point of an invariant convex body and its outer normal lie in the same chamber. So the divergence theorem gives $\int\Lambda\dd S_K=\int_K\Delta\Lambda$, where $S_K$ is the surface area measure. This is a linear relation between $P_K$ and $A_K$. We compute it explicitly from the Laplace transform of the cone of positive definite matrices. If $P_K$ and $M_K$ are constant, it expresses the mean value of $P_K-A_K$ by the function $M_K-A_K$. Let $I$ be the mean value of $|\nabla\vr|^2$ on the sphere, multiplied by $\frac12\kappa_{d-1}$, where $\vr$ is the radial function of $K$. Near the ball the mean value of $P_K-A_K$ is at least $(1-o(1))I$, while the expression in $M_K-A_K$ is at most $(\Theta+o(1))I$ with a constant $\Theta<1$, by an estimate in spherical harmonics. So $I=0$.
+ 
+-%R8 begin
+-\emph{Theorem~\ref{t:eight}.} For $SU(3)$ the formula of Harish-Chandra makes all quantities explicit in the plane of diagonal matrices. The linear relation says that a second derivative of $P_K-A_K$ at the orbit $\{\det u=0\}$ is $9$ times the value of $P_K-A_K$ there, while the Cauchy--Schwarz inequality bounds the corresponding derivative of $M_K-A_K$ by $4$ times this value.
+-%R8 end
+ 
+ \subsection{Organization}
+-Sections~\ref{s:rev}--\ref{s:exact} contain the proofs of Theorems~\ref{t:most} and~\ref{t:lower}. Theorem~\ref{t:coh} is proved in Section~\ref{s:cartan} and %R8
+-Theorem~\ref{t:eight} in Section~\ref{s:eight}. These sections do not use Sections~\ref{s:rev}--\ref{s:exact}. %R8
++Sections~\ref{s:rev}--\ref{s:exact} contain the proofs of Theorems~\ref{t:most} and~\ref{t:lower}. Theorem~\ref{t:coh} is proved in Section~\ref{s:cartan}, which does not use Sections~\ref{s:rev}--\ref{s:exact}.
+ The appendix contains a proof of the Nash--Moser theorem in the form that we need.
+ 
+ \section{Bodies of revolution}\label{s:rev}
+@@ -965,120 +950,13 @@
+ 
+ \emph{$g=3$.} By Cartan's theorem \cite{Car39}, $d\in\{5,8,14,26\}$, and up to an isometry of $\R^d$ that fixes $0$ and a constant factor $F_\Gamma$ is the polynomial $F$ of Section~\ref{ss:cubic}. So after an isometry $K$ is a $G$-invariant convex body, and the inclusions $(1-\eps)B\subset K\subset(1+\eps)B$ are preserved. By Proposition~\ref{p:near}, $K$ is a ball if $\eps$ is the smallest of the four numbers in this proposition. In particular the case $g=3$ does not occur if $d\notin\{5,8,14,26\}$. \qed
+ 
+-%R8 begin
+-\section{Dimension 8: proof of Theorem \ref{t:eight}}\label{s:eight}
+-
+-We use the notation of Section~\ref{ss:cubic} for $\FF=\C$, that is, $m=2$, $n=7$, $E=\R^8$ and $G=SU(3)$, but none of the results on bodies near the ball. The proof is elementary; it uses two classical integral formulas.
+-
+-\subsection{The plane of diagonal matrices}
+-Let
+-\[
+-q=\tfrac1{\sqrt2}\diag(1,0,-1),\qquad q'=\tfrac1{\sqrt6}\diag(-1,2,-1),\qquad u_\eps=\cos\eps\,q+\sin\eps\,q' .
+-\]
+-These matrices belong to $\Sigma$, and $q,q'$ is an orthonormal basis of $\Sigma$. We write $x=\xi q+\eta q'$ for $x\in\Sigma$. If $\lambda_1,\lambda_2,\lambda_3$ are the diagonal entries of $x$, then
+-\[
+-\lambda_1-\lambda_2=\tfrac{\xi-\sqrt3\,\eta}{\sqrt2},\quad\lambda_2-\lambda_3=\tfrac{\xi+\sqrt3\,\eta}{\sqrt2},\qquad\Pi(x):=(\lambda_1-\lambda_2)(\lambda_2-\lambda_3)(\lambda_1-\lambda_3)=\tfrac1{\sqrt2}\,\xi\,z,\quad z:=\xi^2-3\eta^2 .
+-\]
+-The closed chamber $\cD=\{\lambda_1\ge\lambda_2\ge\lambda_3\}$ is the sector $\{\xi\ge\sqrt3|\eta|\}$, and $z=0$ on its two walls. We have $\Pi(u_\eps)=\frac1{\sqrt2}\cos3\eps$. The orbit $\{u\in\bS^7:\det u=0\}$ is $Gq$, and it contains $-q$.
+-
+-Let $K\subset\R^8$ be an invariant convex body, $K_\Sigma=K\cap\Sigma$, $\Omega=K\cap\cD$, and let $\partial'\Omega$ be the part of $\partial K_\Sigma$ in $\cD$, without the walls, with the arc length $dl$. At almost every point $x$ of $\partial'\Omega$ the outer normal $N$ of $K$ exists. By Proposition~\ref{p:bodies}(a) it belongs to $\cD$, and it is the outer normal of $K_\Sigma$ in $\Sigma$. We write $N=N_1q+N_2q'$ and $x\wedge N=\xi N_2-\eta N_1$. Since $N\in\cD$, $N_1\ge\frac{\sqrt3}2$. There is a constant $k>0$ such that for all invariant functions $f$
+-\begin{equation}\label{e:weyl}
+-\int_Kf\dd x=k\int_\Omega f\,\Pi^2\dd\xi\dd\eta,\qquad\int_{\partial K}f(N(x))\dd\cH^7(x)=k\int_{\partial'\Omega}f(N)\,\Pi(x)^2\dd l
+-\end{equation}
+-(Weyl's integration formula). The group $S_3$ acts on $\Sigma$ by permutations of the diagonal entries, and $\Pi(\sigma x)=\sgn(\sigma)\Pi(x)$. If $f_3$ is a function on $\R$ with $f_3'''=f$, then for $u,x\in\Sigma$ with $\Pi(u)\Pi(x)\ne0$
+-\begin{equation}\label{e:HC}
+-\int_Gf(\ip u{g\cdot x})\dd g=\frac2{\Pi(u)\Pi(x)}\sum_{\sigma\in S_3}\sgn(\sigma)\,f_3(\ip u{\sigma x}),
+-\end{equation}
+-where $dg$ is the normalized Haar measure. For $f(y)=e^{cy}$ this is the formula of Harish-Chandra \cite{HC57}, see also \cite{IZ80}, and the general case follows by superposition; a quadratic polynomial that is added to $f_3$ does not change the sum.
+-
+-\begin{lemma}\label{l:plane}
+-For $u\in\Sigma\cap\bS^7$ with $\Pi(u)\ne0$
+-\begin{align}
+-a_u(t)&=\frac k{\Pi(u)}\int_{K_\Sigma}\Pi(x)\,(\ip ux-t)_+^2\dd\xi\dd\eta,\label{e:sec8}\\
+-P_K(u)&=\frac k{24\,\Pi(u)}\int_{\partial'\Omega}\frac{\Pi(x)^2}{\Pi(N)}\sum_{\sigma\in S_3}\sgn(\sigma)\,h(\ip u{\sigma N})\dd l,\qquad h(y)=|y|^3y .\label{e:pro8}
+-\end{align}
+-\end{lemma}
+-
+-\begin{proof}
+-By \eqref{e:weyl} and \eqref{e:HC} with $f=1_{(t,\infty)}$ and $f_3(y)=\frac16(y-t)_+^3$ the volume of $\{x\in K:\ip ux>t\}$ is
+-\[
+-\frac{2k}{\Pi(u)}\int_\Omega\Pi(x)\sum_\sigma\sgn(\sigma)f_3(\ip u{\sigma x})\dd\xi\dd\eta=\frac k{3\,\Pi(u)}\int_{K_\Sigma}\Pi(x)\,(\ip ux-t)_+^3\dd\xi\dd\eta .
+-\]
+-The derivative with respect to $-t$ is \eqref{e:sec8}. For \eqref{e:pro8} we use $P_K(u)=\frac12\int_{\partial K}|\ip uN|\dd\cH^7$, \eqref{e:weyl}, and \eqref{e:HC} with $f(y)=|y|$, $f_3(y)=\frac1{24}|y|^3y$.
+-\end{proof}
+-
+-If $N$ is on a wall, then the quotient in \eqref{e:pro8} means the limit. It exists: the sum vanishes on the walls, and for $|N|=1$ at most one of the factors of $\Pi(N)$ is small, so the quotient is a difference quotient of a $C^3$ function. For $u=u_\eps$ and small $|\eps|$ it has a second derivative with respect to $\eps$ that is continuous in $(\eps,N)$, because $h''$ is of class $C^1$.
+-
+-Let $a(\eps,t)=a_{u_\eps}(t)$. By \eqref{e:sec8} and the last remark, $a$ is of class $C^2$ near $(0,0)$, and $\eps\mapsto P_K(u_\eps)$ is of class $C^2$ near $0$. If we exchange the first and the third diagonal entry, then $q$ becomes $-q$ and $q'$ does not change. So $-u_\eps\in Gu_{-\eps}$, and
+-\begin{equation}\label{e:sym}
+-a(-\eps,t)=a(\eps,-t).
+-\end{equation}
+-In particular $a_t(0,0)=0$ and $a_\eps(0,0)=0$. We denote by $''$ the second derivative with respect to $\eps$ at $\eps=0$ along $u_\eps$.
+-
+-\subsection{Three identities}
+-
+-\begin{proposition}\label{p:eight}
+-For every invariant convex body $K\subset\R^8$
+-\begin{gather}
+-(P_K-A_K)''=9\,(P_K-A_K)(q),\label{e:nine}\\
+-(P_K-A_K)(q)=\frac k{32}\int_{\partial'\Omega}z^2\,\frac{(x\wedge N)^2}{N_1}\dd l,\label{e:diff8}\\
+-a_{tt}(0,0)=-\frac k2\int_{\partial'\Omega}z^2N_1\dd l<0,\qquad a_{t\eps}(0,0)=\frac k4\int_{\partial'\Omega}z^2\,(x\wedge N)\dd l.\label{e:att}
+-\end{gather}
+-\end{proposition}
+-
+-\begin{proof}
+-We have $\ip qx>0$ if and only if $\lambda_1>\lambda_3$. This is the union of $\cD$, where $\Pi\ge0$, and of its images under the transpositions $(12)$ and $(23)$, where $\Pi\le0$. So for a function $\phi$ on $\Sigma$, with the images $x$, $x^{(12)}$, $x^{(23)}$ of $x\in\Omega$,
+-\begin{equation}\label{e:three}
+-\int_{K_\Sigma\cap\{\ip qx>0\}}\Pi\,\phi\dd\xi\dd\eta=\int_\Omega\Pi(x)\big[\phi(x)-\phi(x^{(12)})-\phi(x^{(23)})\big]\dd\xi\dd\eta .
+-\end{equation}
+-For the functions $1$, $\ip qx^2$, $\ip{q'}x$ and $\ip{q'}x^2-\ip qx^2$ the bracket is $-1$, $\frac12z$, $2\eta$ and $2(\eta^2-\xi^2)$; this is a direct computation with $\ip qx=\frac{\lambda_1-\lambda_3}{\sqrt2}$ and $\ip{q'}x=\sqrt{\frac32}\,\lambda_2$. We often use the divergence theorem in $\Omega$ for vector fields that vanish on the walls because they contain the factor $z$.
+-
+-\emph{Proof of \eqref{e:att}.} By \eqref{e:sec8} and \eqref{e:three} $a_{tt}(0,0)=2\sqrt2\,k\int_{\{\ip qx>0\}}\Pi=-2\sqrt2\,k\int_\Omega\Pi=-2k\int_\Omega\xi z$, and $\partial_\xi(z^2)=4\xi z$. Since $\Pi(u_\eps)$ is even in $\eps$, $a_{t\eps}(0,0)=-2\sqrt2\,k\int_{\{\ip qx>0\}}\Pi\,\ip{q'}x=-4\sqrt2\,k\int_\Omega\Pi\,\eta=-4k\int_\Omega\xi\eta z$, and the divergence of $z^2(-\eta,\xi)$ is $-16\,\xi\eta z$.
+-
+-\emph{Proof of \eqref{e:diff8}.} By \eqref{e:sec8} and \eqref{e:three} $A_K(q)=\sqrt2\,k\int_\Omega\frac12\Pi z=\frac k2\int_\Omega\xi z^2$. In \eqref{e:pro8} for $u=q$ the permutations $\sigma$ with $\ip q{\sigma N}<0$ give the same contribution as those with $\ip q{\sigma N}>0$. The sum is $\Pi(N)\frac{\sqrt2\,(7N_1^2+3N_2^2)}{4N_1}$, so $P_K(q)=\frac k{96}\int_{\partial'\Omega}\xi^2z^2\,\frac{7N_1^2+3N_2^2}{N_1}\dd l$. We have
+-\[
+-\xi^2\,\frac{7N_1^2+3N_2^2}{N_1}-\frac{3(x\wedge N)^2}{N_1}=(7\xi^2-3\eta^2)N_1+6\xi\eta N_2,\qquad\dv\big(z^2(7\xi^2-3\eta^2),\,6z^2\xi\eta\big)=48\,\xi z^2 .
+-\]
+-So $P_K(q)$ minus the right side of \eqref{e:diff8} is $\frac k{96}\int_\Omega48\,\xi z^2=A_K(q)$.
+-
+-\emph{Proof of \eqref{e:nine}.} As $\Pi(u_\eps)=\frac1{\sqrt2}\cos3\eps$, for the functions $w=A_K(u_\eps)$ and $w=P_K(u_\eps)$ we have $(w\cos3\eps)''=w''-9w(0)$. For a function $\Phi$ of one variable $\frac{\dd^2}{\dd\eps^2}\big|_0\Phi(\ip{u_\eps}x)=\Phi''(\ip qx)\ip{q'}x^2-\Phi'(\ip qx)\ip qx$. With \eqref{e:sec8}, $\Phi(y)=y_+^2$ and \eqref{e:three} this gives
+-\[
+-A_K''-9A_K(q)=2\sqrt2\,k\int_{\{\ip qx>0\}}\Pi\,\big(\ip{q'}x^2-\ip qx^2\big)=-4\sqrt2\,k\int_\Omega\Pi\,(\xi^2-\eta^2).
+-\]
+-With \eqref{e:pro8} and $\Phi=h$ the sum over $\sigma$ contains the values of $12|y|y\,y'^2-4|y|^3y$ at $y=\ip q{\sigma N}$, $y'=\ip{q'}{\sigma N}$. It is equal to $-16\sqrt2\,\Pi(N)N_1$. So
+-\[
+-P_K''-9P_K(q)=-\frac{4k}3\int_{\partial'\Omega}\Pi^2N_1\dd l=-\frac{4k}3\int_\Omega\partial_\xi(\Pi^2)=-4\sqrt2\,k\int_\Omega\Pi\,(\xi^2-\eta^2),
+-\]
+-because $\partial_\xi\Pi=\frac3{\sqrt2}(\xi^2-\eta^2)$. The two right sides agree.
+-\end{proof}
+-
+-\begin{proof}[Proof of Theorem \ref{t:eight}]
+-By the Cauchy--Schwarz inequality and Proposition~\ref{p:eight}
+-\begin{equation}\label{e:CS}
+-\frac{a_{t\eps}(0,0)^2}{|a_{tt}(0,0)|}=\frac k8\,\frac{\big(\int_{\partial'\Omega}z^2(x\wedge N)\dd l\big)^2}{\int_{\partial'\Omega}z^2N_1\dd l}\le\frac k8\int_{\partial'\Omega}z^2\,\frac{(x\wedge N)^2}{N_1}\dd l=4\,(P_K-A_K)(q).
+-\end{equation}
+-By \eqref{e:sym} the function $a(0,\cdot)$ is even. By the Brunn--Minkowski theorem $a(0,\cdot)^{1/7}$ is concave on its support, and $a_{tt}(0,0)<0$. So $0$ is the only maximum point of $a(0,\cdot)$. Hence $M_K(q)=A_K(q)$, and the maximum points of $a(\eps,\cdot)$ tend to $0$ as $\eps\to0$. By Taylor's formula
+-\[
+-M_K(u_\eps)-A_K(u_\eps)=\max_t\big[a(\eps,t)-a(\eps,0)\big]=\frac{a_{t\eps}(0,0)^2}{2\,|a_{tt}(0,0)|}\,\eps^2+o(\eps^2).
+-\]
+-Let $P_K-M_K$ be equal to a constant $c_0$ in a neighbourhood of $Gq$. Then $P_K(u_\eps)-A_K(u_\eps)=c_0+\big(M_K(u_\eps)-A_K(u_\eps)\big)$ for small $|\eps|$, and $c_0=(P_K-A_K)(q)$. The second derivative at $\eps=0$ is, by \eqref{e:nine} and \eqref{e:CS},
+-\[
+-9\,(P_K-A_K)(q)=(P_K-A_K)''=\frac{a_{t\eps}(0,0)^2}{|a_{tt}(0,0)|}\le4\,(P_K-A_K)(q).
+-\]
+-As $P_K\ge A_K$, we get $(P_K-A_K)(q)=0$. By \eqref{e:diff8}, $x\wedge N=0$ almost everywhere on $\partial'\Omega$. Along this curve $x\wedge N\dd l=\pm\frac12\dd|x|^2$, so $|x|$ is constant on $\partial'\Omega$. Hence $K$ is a ball.
+-\end{proof}
+-
+-By the proof of Theorem~\ref{t:coh} an invariant body under a group $\Gamma\subset O(8)$ with an orbit of codimension at most one is, up to an isometry, $SU(3)$-invariant if it is not covered by the cases of even $g$ and of $g=1$. So the condition of closeness in Theorem~\ref{t:coh}(b) is not needed for $d=8$.
+-
+-The proof uses that for $m=2$ the relation $\ell_m(P_K-A_K)=0$ contains only the second derivative at the orbit $\{F=0\}$. For $m=4$ and $m=8$ it contains derivatives of higher order, and for $m=1$ it is not local.
+-%R8 end
+ 
+ \section{Open questions}\label{s:open}
+ 
+ \begin{enumerate}
+ \item[(1)] Bonnesen's question remains open in every dimension $d\ge3$: is a convex body in $\R^d$ a ball if $M_K$ and $P_K$ are constant? This is not known for smooth bodies close to the ball either.
+ \item[(2)] The infinitesimal version is also open: is an odd function $\varphi\in C^\infty(\bS^{d-1})$ linear if the variance $V_\varphi(u)$ of $\partial_u\varphi$ on $\bS^{d-1}\cap u^\perp$ does not depend on $u$? Proposition~\ref{p:second} answers this for the functions that are invariant under one of the four groups of Section~\ref{s:cartan}.
+-\item[(3)] Theorem~\ref{t:coh} does not cover the invariant bodies in $\R^{5}$, $\R^{14}$ and $\R^{26}$ that are not close to a ball. For them we have the exact relation \eqref{e:c2c1} and the identity in Remark~\ref{r:closeness}.
++\item[(3)] Theorem~\ref{t:coh} does not cover the invariant bodies in $\R^{5}$, $\R^{8}$, $\R^{14}$ and $\R^{26}$ that are not close to a ball. For them we have the exact relation \eqref{e:c2c1} and the identity in Remark~\ref{r:closeness}.
+ \end{enumerate}
+ 
+ \appendix
+@@ -1165,15 +1043,9 @@
+ \bibitem[Ham82]{Ham82}
+ R.~S. Hamilton, \emph{The inverse function theorem of Nash and Moser}, Bull. Amer. Math. Soc. (N.S.) \textbf{7} (1982), no.~1, 65--222.
+ 
+-\bibitem[HC57]{HC57}
+-Harish-Chandra, \emph{Differential operators on a semisimple Lie algebra}, Amer. J. Math. \textbf{79} (1957), 87--120. %R8
+-
+ \bibitem[HR26]{HR26}
+ J.~Haddad and D.~Ryabogin, \emph{On convex bodies with constant non-central sections}, unrefereed preprint, 2026, arXiv:2605.00299.
+ 
+-\bibitem[IZ80]{IZ80}
+-C.~Itzykson and J.-B. Zuber, \emph{The planar approximation. II}, J. Math. Phys. \textbf{21} (1980), no.~3, 411--421. %R8
+-
+ \bibitem[Kle69]{Kle69}
+ V.~Klee, \emph{Is a body spherical if its HA-measurements are constant?}, Amer. Math. Monthly \textbf{76} (1969), no.~5, 539--542.
+ 

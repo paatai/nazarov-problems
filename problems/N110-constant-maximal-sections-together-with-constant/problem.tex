@@ -45,9 +45,9 @@ questions with sections or chords through one fixed interior point, in place of 
 chords through the point have the same length and all its projections have the same area; this answers a question of Gardner, printed as Question~13 in \cite{RYZ12}. A convex body in $\R^d$,
 $3\le d\le6$, is a ball if all its hyperplane sections through the point have the same volume and all its projections have the same volume; for $d\ge7$ this is proved under an
 additional condition. It follows that a counterexample to the question of this sheet in $\R^3$ has no interior point through which all chords have the same length. (2)~No body with a mirror hyperplane, in
-particular no body of revolution, is a counterexample. (3)~Near the ball the problem reduces at second order to one quadratic equation, with rigidity for support functions of
-bounded degree. (4)~In $\R^4$ there are convex bodies, not balls, with constant projections whose maximal sections have one and the same smaller volume for all directions outside a set of
-arbitrarily small measure. They are bodies of revolution, so by (2) this cannot hold for all directions. Nothing of this kind is proved for $\R^3$. See the section \emph{Our progress} below.
+particular no body of revolution, is a counterexample. Near the ball there is also no counterexample whose symmetry group has an orbit of codimension at most one in the unit sphere; in all dimensions except $5$, $14$, $26$ this holds without closeness to a ball. (3)~Near the ball the problem reduces at second order to one quadratic equation, with rigidity for support functions of
+bounded degree. (4)~In every dimension $d\ge3$, in particular in $\R^3$, there are convex bodies, not balls, with constant projections whose maximal sections have one and the same smaller volume for all directions
+outside a set of positive but arbitrarily small measure. They are bodies of revolution, so by (2) this cannot hold for all directions, and they are not counterexamples. See the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -199,27 +199,68 @@ component of $V_\varphi$ is $\beta_L$ times that of $\varphi_L^2$, with $\beta_L
 constant only for $\varphi\in H_1$. Consequences: for every $L$ there is $\varepsilon_L>0$ such that a convex body in $\R^3$ whose support function lies
 in $\bigoplus_{k\le L}H_k$, within $\varepsilon_L$ of $1$, with $M_K$ and $P_K$ constant, is a ball; and smooth families of solutions through the ball whose
 leading term is a spherical polynomial are flat, real-analytic ones consisting of balls.
-\item[(iv)] \emph{Almost all directions, in dimension four.} Let $e\in S^3$, $0<a_0<a_1<1$, $c_2=\frac{4\pi}3$, and let $\mathcal W$ be a neighbourhood of $1$ in $C^\infty(S^3)$. For every $c_1<c_2$ that is close enough
-to $c_2$ there is a convex body of revolution $K\subset\R^4$ with the axis $\R e$, not a ball, whose support function belongs to $\mathcal W$, such that
-\[P_K(u)=c_2\ \text{ for all }u\in S^3,\qquad M_K(u)=c_1\ \text{ for all }u\in S^3\text{ with }a_0\le|\langle u,e\rangle|\le a_1 .\]
-The measure of the set of the other directions tends to $0$ if $a_0\to0$ and $a_1\to1$. The set cannot be empty: for every body of revolution $M_K(u)=P_K(u)$ if $u=\pm e$ or $u\perp e$. So these bodies are not counterexamples,
-and by (i) no body of revolution is one. In $\R^d$, $d\ge4$, there are bodies of revolution, not balls, and constants $c_1<c_2$ such that all projections on three-dimensional subspaces $H$ have the volume $c_2$, and the
-largest section parallel to $H$ has the volume $c_1$ if $a_0\le\sin\angle(e,H)\le a_1$. For plane sections in $\R^3$, the main case of the question, and for hyperplane sections in $\R^d$, $d\ge5$, we have no such result.
+\item[(iv)] \emph{All directions outside a set of positive but arbitrarily small measure.} Let $d\ge3$, $e\in S^{d-1}$, $\delta>0$, let $c_2$ be the volume of the unit ball of $\R^{d-1}$, and let $\mathcal W$ be a neighbourhood
+of $1$ in $C^\infty(S^{d-1})$. There is a closed set $\mathcal D\subset S^{d-1}$, whose complement has measure less than $\delta$, such that for every $c_1<c_2$ that is close enough to $c_2$ there is a convex body of revolution
+$K\subset\R^d$ with the axis $\R e$ and a $C^\infty$ boundary of positive curvature, not a ball, whose support function belongs to $\mathcal W$, such that
+\[P_K(u)=c_2\ \text{ for all }u\in S^{d-1},\qquad M_K(u)=c_1\ \text{ for all }u\in\mathcal D .\]
+For $3\le d\le6$, in particular in $\R^3$, one can take $\mathcal D=\{u:a_0\le|\langle u,e\rangle|\le a_1\}$ with arbitrary numbers $0<a_0<a_1<1$. For $d\ge7$ our set $\mathcal D$ is the set of all $u$ for which $|\langle u,e\rangle|$ lies in
+one of finitely many intervals. The measure of the complement of $\mathcal D$ cannot be $0$: for every body of revolution $M_K(u)=P_K(u)$ if $u=\pm e$ or $u\perp e$, and $M_K$ is continuous, so $M_K\ne c_1$ near these directions. So these
+bodies are not counterexamples, and by (i) no body of revolution is one. The same holds for sections and projections of every dimension $k$, $2\le k<n$, in $\R^n$: there are bodies of revolution, not balls, and constants $c_1<c_2$ such
+that all projections on $k$-dimensional subspaces $H$ have the volume $c_2$, and the largest section parallel to $H$ has the volume $c_1$ for all $H$ outside a set of positive but arbitrarily small invariant measure (for $2\le k\le5$:
+for all $H$ with $a_0\le\sin\angle(e,H)\le a_1$).
 
-\emph{Idea of the proof.} Let $\phi$ be the angle between the outer normal and the axis, and $y$ the distance from the axis. In $\R^4$ the largest sections join boundary points at the same height $y$ \cite[Theorem~3]{NRZ13}. So
-$M_K=c_1$ on a range of directions is a relation between the normals of the right and of the left arc of the meridian at equal $y$, and $P_K=c_2$ is the relation $y_{\mathrm{right}}^3+y_{\mathrm{left}}^3=2\sin^3\phi$ for the
-normals with the angles $\phi$ and $\pi-\phi$. Together they say that the left arc is invariant under an explicit map of the plane, which is close to the identity near the ball. Such a map has smooth invariant curves near the
-integral curves of a vector field, and two free parameters settle two remaining scalar conditions. (Section problems for bodies of revolution in $\R^4$ were turned into dynamical systems before by Haddad and
-Ryabogin \cite{HR26}.) A second reader, who knew only the statement, found a complete proof with the same reduction and a different construction of the invariant curves.
+\emph{Idea of the proof.} Let $\Theta(y)$ be the $(d-1)$-st power of the principal radius of curvature along the parallels at the points whose outer normal $v$ satisfies $\langle v,e\rangle=y$. $P_K$ is constant if
+$\Theta(y)+\Theta(-y)=2$; the odd part $\varepsilon w$ of $\Theta$ is free. Then $M_K=c_2-\varepsilon^2(\dots)$, and, with a suitable normalization, the coefficient of $\varepsilon^2$ is constant if
+\[\operatorname{Var}g(St)=\frac1{1-S^2},\qquad S=\sqrt{1-\langle u,e\rangle^2},\quad g'(y)=-\frac{w'(y)}{(d-1)\,y},\]
+where $t\in[0,1]$ is random with a density proportional to $(1-t^2)^{(d-4)/2}$. This nonlinear Volterra equation can be continued to larger $S$ as long as $W(S)=g(S)-\E g(St)$ is not zero. For $d=3$ it can be written as
+$W(S)\,Sg'(S)=(\text{a sum of terms that are positive as long as }g'>0)$, for $d=4,5,6$ as $W^2=(\text{a sum of positive terms})$; so there is a solution with $W>0$ for $0<S<1$, and its singularity at $S=0$ can be removed
+without a change of the equation on a given range $S_0\le S\le S_1$. For $d\ge7$ we change the sign of $W$ very often; then the averages $\E g(St)$ are small and $W^2$ stays
+positive, and the equation can be solved outside short intervals around the changes of sign.
+
+The largest section meets the plane of $e$ and $u$ in a chord; the outer normals $v_\pm$ at its end points satisfy $\langle v_+,e\rangle=y_+$, $\langle v_-,e\rangle=-y_-$ with $y_--y_+=2\varepsilon(1-S^2)W(S)+O(\varepsilon^2)$. Since
+$W\ne0$, the linearization of the exact equation $M_K=c_1$ is, on each of the intervals, a difference equation with steps of the order $\varepsilon$ in one direction. It has a right inverse with estimates that are uniform in $\varepsilon$,
+and a Nash--Moser theorem \cite{SR89} gives exact solutions for small $\varepsilon$. Other readers, who knew only the statements, found complete proofs of all of them with the same reduction; there the equation for $g$ is solved for
+$d=3$ by a maximum principle.
+
+For $d=4$ there are two more complete proofs. In $\R^4$ the largest sections join boundary points at the same distance from the axis \cite[Theorem~3]{NRZ13}, and $M_K=c_1$ and $P_K=c_2$ together say that an arc of the meridian is
+invariant under an explicit map of the plane, which is close to the identity. (Section problems for bodies of revolution in $\R^4$ were turned into dynamical systems before by Haddad and Ryabogin \cite{HR26}.)
+\item[(v)] \emph{Symmetry groups of cohomogeneity one.} Let $\Gamma\subset O(d)$, $d\ge3$, be a closed group that has an orbit of codimension at most one in $S^{d-1}$, and let $K\subset\R^d$ be a $\Gamma$-invariant convex body with
+$M_K\equiv c_1$ and $P_K\equiv c_2$. If $d\notin\{5,14,26\}$, then $K$ is a ball. If $d\in\{5,14,26\}$, then $K$ is a ball provided that $(1-\varepsilon)B\subset K\subset(1+\varepsilon)B$, where $B$ is the unit ball with
+centre $0$, and $\varepsilon>0$ depends neither on $\Gamma$ nor on $K$. No smoothness of $K$ is assumed.
+
+If $\Gamma$ is not transitive on the sphere, there are three cases, by the theorems of M\"unzner \cite{Mun80} and Cartan \cite{Car39} on isoparametric hypersurfaces: $K$ is centrally symmetric, and Aleksandrov's projection theorem applies; or $K$ is a body of
+revolution, see (i); or, up to an isometry, $K$ is invariant under $SO(3)$, $SU(3)$, $Sp(3)$ or $F_4$, acting on the traceless Hermitian $3\times3$ matrices over $\R$, $\C$, the quaternions or the octonions ($d=3m+2$, $m=1,2,4,8$). Closeness to the ball is needed only in the third case, and not for $d=8$, see (vi).
+Such a body need not have a mirror hyperplane or a centre of symmetry. For this class also the equation of second order has only the trivial solution: if $\varphi$ is an odd invariant function of class $C^{1,1}$ on $S^{d-1}$ and the variance of $\partial_u\varphi$ on
+$S^{d-1}\cap u^\perp$ is the same for all $u$, then $\varphi=0$.
+
+\emph{Idea of the proof in the third case.} Let $f(x)=\lambda_{\max}(x)-\lambda_{\min}(x)$. This function is linear on each Weyl chamber, and a boundary point of an invariant convex body and its outer normal lie in the same chamber. So the divergence theorem gives
+$\int f\,dS_K=\int_K\Delta f\,dx$, where $S_K$ is the surface area measure. This is a linear relation between $P_K$ and the central sections $A_K$. If $P_K$ and $M_K$ are constant, it expresses $c_2-c_1$ by the behaviour of $M_K-A_K$ in the variable
+$s=\sqrt6\operatorname{tr}u^3\in[-1,1]$: for $d=5$ it says $c_2-c_1=\int_0^1(M_K-A_K)\,s^{-2}\,ds$, for $d=8$ it says that $c_2-c_1$ is the second derivative of $M_K-A_K$ at $s=0$, and for $d=14,26$ derivatives of higher order occur, too. On the other hand, $c_2-c_1$ is the mean value of
+$P_K-M_K$. Near the ball both expressions are compared with one quadratic form $I\ge0$ in the gradient of the radial function, which vanishes only for balls. The mean value is at least $(1-o(1))I$, and by an estimate in spherical harmonics the first expression is at most
+$(\Theta+o(1))I$, with $\Theta=0.71$ for $d=5$ and $\Theta<\frac12$ for $d=8,14,26$. Hence $I=0$. For bodies without smoothness this uses an exact formula for the mean value of $P_K-A_K$, and a one-sided bound for the second derivative of
+$t\mapsto\mathrm{vol}_{d-1}(K\cap(u^\perp+tu))$, which holds because of the symmetry. Invariant bodies in dimensions 5, 14, 26 that are far from the ball are not excluded.
+
+\item[(vi)] \emph{A class without mirror hyperplanes in which the answer is positive for all bodies.} Let $SU(3)$ act by conjugation on the space $\R^8$ of traceless Hermitian $3\times3$ matrices with the norm $(\operatorname{tr}x^2)^{1/2}$, and let $K\subset\R^8$ be an
+$SU(3)$-invariant convex body. If $P_K-M_K$ is constant in a neighbourhood of $\{u\in S^7:\det u=0\}$, then $K$ is a ball. In particular, no body of this class is a counterexample; no smoothness and no closeness to a ball is assumed.
+
+\emph{Proof in brief.} Let $q=\operatorname{diag}(1,0,-1)/\sqrt2$, $q'=\operatorname{diag}(-1,2,-1)/\sqrt6$, $u_\varepsilon=\cos\varepsilon\,q+\sin\varepsilon\,q'$, and let ${}''$ be the second derivative in $\varepsilon$ at $\varepsilon=0$. Since $-q$ is conjugate to $q$, the
+largest section orthogonal to $q$ passes through the centre: $M_K(q)=A_K(q)$. In the Weyl chamber $\{\xi\ge\sqrt3|\eta|\}$ of the plane $\{\xi q+\eta q'\}$ the boundary of $K$ is a graph $\xi=\xi(\eta)$ over an interval; put $z=\xi^2-3\eta^2$, which vanishes at its end points.
+By Weyl's integration formula and Harish-Chandra's formula \cite{HC57} there is an absolute constant $C>0$ such that
+\[
+(P_K-A_K)(q)=\frac C{16}\int z^2\bigl(\tfrac12z'+4\eta\bigr)^2d\eta,\qquad(P_K-A_K)''=9\,(P_K-A_K)(q),
+\]
+and for $a(\varepsilon,t)=\mathrm{vol}_7(K\cap(u_\varepsilon^\perp+tu_\varepsilon))$ one finds $a_t=0$, $a_{tt}=-C\int z^2d\eta$, $a_{t\varepsilon}=-2C\int z^2\eta\,d\eta$ at $(0,0)$. Hence $(M_K-A_K)''=a_{t\varepsilon}^2/|a_{tt}|=4C(\int z^2\eta\,d\eta)^2/\int z^2d\eta$. As
+$\int z^2z'd\eta=0$, the Cauchy--Schwarz inequality gives $(M_K-A_K)''\le4(P_K-A_K)(q)$. So $(P_K-M_K)''\ge5(P_K-M_K)(q)\ge0$. If $P_K-M_K$ is constant near $q$, then $(P_K-A_K)(q)=0$, so $\frac12z'+4\eta=\xi\xi'+\eta=0$ and $\xi^2+\eta^2$ is constant: $K$ is a ball. $\square$
 \end{itemize}
 
 \noindent\emph{Credits for Part~B.} That $M_K\equiv P_K$ pointwise forces a ball is known in substance (the inclusion of the cross-section body in the
 projection body, due to Petty and Martini, reduces it to the case of equal constants). The mirror-symmetry argument is elementary and may be
 folklore; it is not stated in the sources. The other statements are new as far as we can tell (for (iv): searches of 22 December 2026).
+In (v) the geometry of the orbits is due to Cartan and M\"unzner, in (vi) the integral formula to Harish-Chandra; the statements about convex bodies are new as far as we can tell (searches of 22 December 2026).
 
 \subsection*{What remains open}
-\noindent\emph{Still open:} the question itself, also near the ball for general smooth bodies. The smallest missing step is
-\emph{Lemma V}: if $\varphi\in C^\infty(S^2)$ is odd and $V_\varphi$ is constant, then $\varphi\in H_1$ (no solution up to degree 19 was found numerically). It is also open whether (iv) has an analogue for plane sections in $\R^3$.
+\noindent\emph{Still open:} the question itself, also near the ball, except for bodies with a symmetry group as in (v). For the bodies in the third case of (v) it is open far from the ball, in dimensions 5, 14, 26. The smallest missing step is
+\emph{Lemma V}: if $\varphi\in C^\infty(S^2)$ is odd and $V_\varphi$ is constant, then $\varphi\in H_1$ (no solution up to degree 19 was found numerically).
 
 \noindent In Part~A it remains open whether the additional condition in (A2) is necessary for $d\ge21$ (for $7\le d\le20$ it is not needed, by the paper on Part~A named below), and whether (A3) holds for $k<d-1$ without closeness to a ball.
 For $d\ge4$ the theorems say nothing about chords, nor about sections of dimension $k<\frac{d-1}2$.
@@ -227,7 +268,7 @@ For $d\ge4$ the theorems say nothing about chords, nor about sections of dimensi
 The proofs in this section were generated using Grok Bot using Grok Build.
 
 {\raggedright
-Audit records: \texttt{targets/ball-chords-brightness/AUDIT.md} (Part~A), \texttt{targets/bonnesen-constant-sections/AUDIT.md} (Part~B, (i)--(iii)), \texttt{targets/maximal-sections-projections/AUDIT.md} (Part~B, (iv); two complete proofs are in the same folder).\\
+Audit records: \texttt{targets/ball-chords-brightness/AUDIT.md} (Part~A), \texttt{targets/bonnesen-constant-sections/AUDIT.md} (Part~B, (i)--(iii)), \texttt{targets/maximal-sections-projections/AUDIT.md} (Part~B, (iv); the complete proofs are in the same folder), \texttt{targets/maximal-sections-cartan/AUDIT.md} (Part~B, (v), (vi)).\\
 Paper on Part~A: Curated by Paata Ivanisvili, \emph{Convex bodies with constant projections and constant sections or chords through a point}
 (\texttt{paper/ball-chords-brightness/main.pdf}, 17~pp.; paper final, passed two independent paper audits). It contains (A1)--(A4) with complete proofs and two additions, each checked by two readers but not by the
 full procedure behind (A1)--(A4): (A2) without the additional condition for $7\le d\le20$, where the last step is a short computation in interval arithmetic, and (A3) for $k=\frac{d-1}2$.\\
@@ -242,12 +283,16 @@ Gruyter, Berlin, 2023, 445--468, DOI 10.1515/9783110775389-011.
 (translation of \emph{Theorie der konvexen K\"orper}, Springer, Berlin, 1934).
 \bibitem[Bon26]{Bon26} T.~Bonnesen, \emph{Beweis f\"ur die Maximaleigenschaft der Kugel nebst einem Beitrag zur Theorie der konvexen K\"orper}, Math. Ann.
 \textbf{95} (1926), 267--276, DOI 10.1007/BF01206611.
+\bibitem[Car39]{Car39} \'E.~Cartan, \emph{Sur des familles remarquables d'hypersurfaces isoparam\'etriques dans les espaces sph\'eriques}, Math.~Z. \textbf{45} (1939),
+335--367, DOI 10.1007/BF01580289.
 \bibitem[Fir70]{Fir70} W.~J.~Firey, \emph{Convex bodies of constant outer $p$-measure}, Mathematika \textbf{17} (1970),
 21--27.
 \bibitem[Gar06]{Gar06} R.~J.~Gardner, \emph{Geometric Tomography}, 2nd ed., Encyclopedia Math. Appl. \textbf{58},
 Cambridge Univ. Press, Cambridge, 2006.
 \bibitem[Gar26]{Gar26} R.~J.~Gardner, \emph{Geometric Tomography, Second Edition: Corrections and Update}, Version 3.0
 (September 14, 2026).
+\bibitem[HC57]{HC57} Harish-Chandra, \emph{Differential operators on a semisimple Lie algebra}, Amer. J. Math. \textbf{79} (1957), 87--120, DOI
+10.2307/2372387.
 \bibitem[He26]{He26} Z.~He, \emph{What maximal section perimeters fail to determine}, unrefereed manuscript, version~1.0, 7~December 2026, DOI
 10.5281/zenodo.24913750 (the record has been removed from the repository; text at
 \url{https://worldresearchstate.com/research/papers/WRS-P004127/v/1/}).
@@ -260,6 +305,8 @@ Cambridge Univ. Press, Cambridge, 2006.
 (1996), 448--459, DOI 10.4153/CMB-1996-053-7.
 \bibitem[MMO00]{MMO00} E.~Makai,~Jr., H.~Martini, T.~\'Odor, \emph{Maximal sections and centrally symmetric bodies}, Mathematika
 \textbf{47} (2000), 19--30, DOI 10.1112/S0025579300015680.
+\bibitem[M\"un80]{Mun80} H.~F.~M\"unzner, \emph{Isoparametrische Hyperfl\"achen in Sph\"aren}, Math. Ann. \textbf{251} (1980), 57--71, DOI 10.1007/BF01420281; II, Math. Ann.
+\textbf{256} (1981), 215--232, DOI 10.1007/BF01450799.
 \bibitem[NRZ13]{NRZ13} F.~Nazarov, D.~Ryabogin, A.~Zvavitch, \emph{Non-uniqueness of convex bodies with prescribed volumes
 of sections and projections}, Mathematika \textbf{59} (2013), no.~1, 213--221, DOI 10.1112/S0025579312001027;
 arXiv:1112.3976.
@@ -272,5 +319,6 @@ constant volume}, J. Amer. Math. Soc. \textbf{27} (2014), 43--68, DOI 10.1090/S0
 \bibitem[RYZ12]{RYZ12} D.~Ryabogin, V.~Yaskin, A.~Zvavitch, \emph{Harmonic analysis and uniqueness questions in convex
 geometry}, in: Recent Advances in Harmonic Analysis and Applications, Springer Proc. Math. Stat. \textbf{25}, Springer,
 New York, 2013, 327--337, DOI 10.1007/978-1-4614-4565-4\_26.
+\bibitem[SR89]{SR89} X.~Saint Raymond, \emph{A simple Nash--Moser implicit function theorem}, Enseign. Math. (2) \textbf{35} (1989), 217--226, DOI 10.5169/seals-57374.
 \end{thebibliography}
 \end{document}

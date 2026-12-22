@@ -4,15 +4,15 @@ Curated by Paata Ivanisvili
 
 Statements file: md5 94a0a05d0d1672342c83fc1cb11e44db. Tuesday 22 December 2026, started 11:42 PT. Level 1 until 12:02 PT, then level 2: `blind_hints_A4.md` (md5 9fc4c6ab0b2eabd2b1d00bc1477f7183) opened at 12:02 PT.
 
-## 1. Verdicts (preliminary, updated during the work)
+## 1. Verdicts (first version, 13:10 PT; updated during the work)
 
 | Part | Verdict |
 |---|---|
-| Reduction | NOT YET RECONSTRUCTED |
-| Planar upper bound | NOT YET RECONSTRUCTED |
-| Planar lower bound | NOT YET RECONSTRUCTED |
-| Final inequalities | NOT YET RECONSTRUCTED |
-| **Theorem A4** | NOT YET RECONSTRUCTED |
+| Reduction (two equations, pairing with R^{−1}(ρ−1), free identities) | reconstructed; all identities derived and checked numerically |
+| Planar upper bound | reconstructed; rigorous program finished |
+| Planar lower bound | reconstructed; rigorous program running (most cells verified) |
+| Final inequalities | own multipliers found (positive margin); rigorous verification in preparation |
+| **Theorem A4** | not yet complete |
 
 ## 2. Level 1 (without hints)
 

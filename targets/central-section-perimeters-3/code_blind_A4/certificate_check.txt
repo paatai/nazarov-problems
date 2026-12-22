@@ -1,0 +1,4 @@
+  c0-tX: smallest value/X 0.00534 at rho=1.0950 X=0.9569 (error terms 0.00097)
+  C: smallest value/X 0.00275 at rho=1.1425 X=2.9160 (error terms 0.00408)
+  c4: smallest value/X 0.00296 at rho=1.0000 X=0.0000 (error terms 0.00013)
+VERIFIED: boxes 244090, smallest slack: c0 0.00534, C 0.00275, c4 0.00296 (t=0.0020, h0=0.0020, sub=2, cells 0-75)

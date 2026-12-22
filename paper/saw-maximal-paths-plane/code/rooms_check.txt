@@ -1,0 +1,5 @@
+Lemma 4.1: d = 2, sides 31..119, up to 324 rooms: closed paths with all properties
+Lemma 4.1: d = 3, sides 31..46, up to 432 rooms: closed paths with all properties
+Lemma 4.1: d = 4, sides 31..33, up to 1024 rooms: closed paths with all properties
+Lemma 6.4: n_1 = 1, 2, 5, K = 500..559, 777, 1000, 1500: H, the rooms and the two bounds are correct
+Lemma 9.1: 3799 positions of xi with 100 <= rho < 140: all sites that the proof calls free are free

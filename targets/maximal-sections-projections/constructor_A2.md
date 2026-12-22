@@ -290,3 +290,13 @@ Bibliography: [ANRY] M. A. Alfonseca, F. Nazarov, D. Ryabogin, V. Yaskin, *Analy
 ## 14. Code
 
 In `code_A2/`, each with its output: `check_second_order.py` (Lemma 2), `check_linearization.py` (Lemma 3), `check_limit.py` (formulas (6.2)–(6.4), (7.2)), `example_r3.py` (the example of Section 9), `even_dimensions.py` (Remark 1). They are evidence, not part of the proof.
+
+# Errata after the audit (22 December 2026; appended by the recorder, the text above is unchanged)
+
+The hostile audit (`audit_hostile_A2.md`) and the blind reconstruction (`blind_reconstruction_A2.md`) found all claims VALID. No proof changes. The audit required E1–E4.
+
+* **E1 (title, first paragraph, Section 13: "almost all directions").** This means: all directions outside a set of positive but arbitrarily small measure. It does not mean: all directions outside a null set. If $K$ is a body of revolution with $P_K\equiv c_2$ and $M_K=c_1<c_2$ in some direction, then $M_K\ne c_1$ in neighbourhoods of $\pm e$ and of $e^\perp$, because $M_K$ is continuous and $M_K=P_K$ at $\pm e$ and on $e^\perp$.
+* **E2 (Section 10, Remark 2).** Two sentences say more than is proved. (a) "For bodies of revolution the obstruction is at $\pm e$ and $e^\perp$ only": proved is, for $3\le d\le6$, that the directions of a compact set that avoids $\pm e$ and $e^\perp$ give no obstruction near the ball. (b) "So in Lemma V the smoothness of $\varphi$ at the poles and at the equator is essential": the example is singular at both sets at the same time. It shows only that Lemma V becomes false if smoothness, and the equation $V_\varphi=$ const, are required only outside $\{\pm e\}\cup e^\perp$. Neither sentence is used on the sheet.
+* **E3 (Section 5).** A self-contained proof of the Nash–Moser theorem in the form used here is in `supplement_A2.md`, which the audit checked. It covers the case, needed here, that $\Phi$ is defined only for $|v|_{3\ell}<\delta_2$ (in [SR89] the map is defined on all of $H^\infty(\mathbb R^n)$). With it the proof does not depend on the exact wording of [SR89], whose complete text was not available to the auditor.
+* **E4 (Section 13).** The proposed text was written before the part on $\mathbb R^4$ was recorded. The text on the sheet is the one accepted by the audit (`audit_hostile_A2.md`, Section 7), with the wording of E1.
+* **E5 (small points without consequence).** Proof of Lemma 7: in $G^\sharp(S)\le4G^\sharp(\frac b2)+C$ the constant $C$ is three times the second term of the inequality before it. Proof of Theorem 3: instead of the Brunn–Minkowski theorem one can use the inclusion $K\cap(H+x'+x'')-x''\subset K\cap(H+x')$; the translation by $-x''$ does not change the height and does not increase the distance from the axis.

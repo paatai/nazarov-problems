@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+MAIN_READY A5, 13:18 PT, Tuesday 22 December 2026
+Theorem 10: Problem 8 (N113), explicit neighbourhood of the ellipsoids in every dimension n >= 3 (constructor_A5.md).
+Frozen files (md5):
+6d53bc5bcfbf4088607c143e0be0a1df  constructor_A5.md
+860bb196e27def7417f8de1eba38cedb  blind_statements_A5.md
+5a2c66469ec82f1503708e3ae7f6fac4  blind_hints_A5.md
+53a36ba99c240a386344233b05474b84  code_A5/table8.py
+2a6a038e7d0b45ff863f21b8f9c87d62  code_A5/table8.out
+93c8f08318e9b5f4380ad93161381e7d  code_A5/sanity8.py
+8faeb8a133b67ba3dc9d6eaf810ef600  code_A5/sanity8.out

@@ -1,8 +1,0 @@
-part 1: obstacle sets 20, patterns 147000, failures 0
-part 2: seed 1 {'square (i)': 188, 'link at f on level 1': 317, 'outer links': 744, 'polygon (i)': 169, 'link at f on level 0': 183, 'polygon (ii)': 81, 'square (ii)': 62} most ports 152 ; no failure
-part 1: obstacle sets 20, patterns 147000, failures 0
-part 2: seed 2 {'square (i)': 192, 'link at f on level 1': 297, 'outer links': 729, 'polygon (ii)': 84, 'square (ii)': 58, 'link at f on level 0': 203, 'polygon (i)': 166} most ports 146 ; no failure
-part 1: obstacle sets 20, patterns 147000, failures 0
-part 2: seed 3 {'square (i)': 178, 'link at f on level 0': 181, 'outer links': 738, 'polygon (i)': 160, 'link at f on level 1': 318, 'polygon (ii)': 90, 'square (ii)': 71, 'skipped': 1} most ports 160 ; no failure
-part 1: obstacle sets 20, patterns 147000, failures 0
-part 2: seed 4 {'square (i)': 183, 'link at f on level 1': 308, 'outer links': 748, 'polygon (ii)': 77, 'link at f on level 0': 192, 'polygon (i)': 173, 'square (ii)': 67} most ports 200 ; no failure

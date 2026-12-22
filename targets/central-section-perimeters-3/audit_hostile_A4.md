@@ -1,10 +1,126 @@
 Curated by Paata Ivanisvili
 
-# Hostile audit of NOTE_A4.md (N114: Theorem 9, reduction to a finite verification)
+# Hostile audit of Theorem 10 (N114): `constructor_A4.md`, `PLANAR_UPPER.md`, `PLANAR_LOWER.md`, (Q)
 
-22 December 2026. Audited file: `NOTE_A4.md`, md5 2de855dbe2412ed30572b460cefdca6a. All times are Pacific time; the first version of this report is from 11:11. I also read `constructor_A2.md` and `constructor_A3.md` (as far as they are used), `code_A4/` and, after my own work on Sections 1–6, `ERRATA_A4.md`, `PLANAR_INTERFACE.md`, `PLANAR_UPPER.md`. I did not open any `blind_*` file. Own code: `code_audit_A4/`.
+22 December 2026. Final version of this report; all times are Pacific time. **Part I** audits the frozen texts. **Part II** is my earlier audit of `NOTE_A4.md` (final 11:54), with corrections.
+
+Audited versions (md5): `constructor_A4.md` b3e27777e28de28585e3a8bb67743f33; `PLANAR_UPPER.md` 6c4c62b64b3a8ea095470e3893956ecf; `PLANAR_LOWER.md` cdf7f835bef0376a927fcd99375504a1; `Q_CHECK.md` f27223f2a966cb239490bc872a02382f; `code_PL/lower.cpp` cbd5538c2c3ba9bed9fb4bf488ff270d; `code_PL/cells_56.txt` a398e71bacea7094345eeea0fd408b83; `code_Q2/certificate_56c.txt` bf280bd7bf8de61a302713d69c2a652b; `code_Q2/lower_target_56.txt` f7b344e74fa7f9e6b2c25ec9eb390869. I did not open any `blind_*` file, nor the reports of the other two readers. `PLANAR_LOWER.md` was changed at 12:13 (now md5 0debe1657150233b28e2ae6dd9bc2867): status, results, checks and list of files only; Sections 1–4 are the same, and H1 is not yet inserted there.
+
+# Part I. The frozen proof
 
 ## 1. Verdicts
+
+| Claim | Verdict |
+|---|---|
+| **Theorem 10** (every origin-symmetric convex body in $\mathbb R^3$ with constant perimeters of central sections is a ball) | **VALID** as a computer-assisted proof, **with two sentences to be added** (H1, H2) |
+| Theorem 9, in particular the new Step 3 | **VALID** |
+| Section 1: (1.1)–(1.4), the region $\Omega$ | **VALID** |
+| Corollary 11 | **VALID** |
+| `PLANAR_UPPER.md`, Theorem U | **VALID** (no computation is needed for it) |
+| `PLANAR_LOWER.md`, Theorem PL (a): Lemma 1, Proposition 2, Sections 4 and 5 | **VALID WITH FIXES** H1, H2 |
+| Finite computation for Theorem PL (a), 291 cells | **CONFIRMED** by my own program on all 291 cells (smallest slack $0.0044$) |
+| `PLANAR_LOWER.md`, Section 6 (rounding) | **VALID** |
+| (Q) with `certificate_56c.txt`, $L=L_{56}-0.06$, $\mu_*=0.56$ | **CONFIRMED** by my own program on the whole region $\Omega$ |
+
+**Not audited:** Section 6 of `constructor_A4.md` and everything that belongs only to the second route (Lemma M, Theorem PL (b), Proposition I, `certificate_Q.txt`); `verify_q.py`; the source of `qcheck.cpp` (I only ran it: its output is reproduced). Theorem 10 does not need them, because (Q) has its own confirmation.
+
+## 2. Theorem 9 and the assembly
+
+**2.1 Which bound is used where.** I checked that every hypothesis is available when it is used.
+
+| Fact | Used for |
+|---|---|
+| $\mu_*\le\rho\le M_*$, (1.2) | class $\mathcal S(\rho_0)$; $X\le\rho^2/\mu_*^2-1$; $t_m$ in `PLANAR_LOWER.md` |
+| $\beta(\lvert V\rvert)\le\rho(V^\perp)$, (1.3) | $X\le\rho^2/\beta(\rho)^2$ for $\rho\ge1$; the point $P$ (only for the farthest point $V^*$) |
+| $\rho(V^\perp)\le b(\lvert V\rvert)$, (1.3) | only in the proof of the lower bound in (1.3) |
+| Theorem U | upper half of (P), for every curve of perimeter $2\pi$ and every support slope |
+| Theorem PL (a) | lower half of (P), for $0.56\le\rho_0\le M_*$; the last node of the table, $1.2113637$, is larger than $M_*=1.21136332$ |
+| (Q) | on all of $\Omega$, including the limit $X\to0$ |
+
+Every section of $K$ through $\theta$ is in $\mathcal S(\rho(\theta))$, for every $\theta$ and every direction. The two verified versions of (Q) use $L_{56}-0.08$ and $L_{56}-0.06$; (P) is proved with $L_{56}-0.06$, and $N$ is monotone in $L$, so both fit. $U$ is finite and continuous for $x^2\le X_{\max}+0.1$.
+
+**2.2 Step 2.** Correct. $l_\bullet+N(z_\bullet)$ is continuous on $\overline\Omega$, and $(1+\mu)(\rho-1)^2/X$ is lower semicontinuous with values in $[0,\infty]$, also at $(1,0)$ with the value $0$; $\Omega$ is compact because $X_{\max}$ is continuous. So the strict inequalities survive in a neighbourhood and for $L-\varepsilon$, $U+\varepsilon$.
+
+**2.3 Step 3 (non-smooth bodies).** Correct. I checked:
+* the order of the choices ($\delta$ first, then $l$ large) and the negation of the claim that gives the sequences;
+* the local factors are $w_\delta$ in (i)–(iv) and $\rho_l-1$ in (v), (vi); they are exchanged before the division by $X_l$, and $\int(1+\mathrm{tr}Q_l+\det Q_l)$ is bounded;
+* the right side is $2\pi(1+\mu)\int k_\delta-(1+\mu)\int w_\delta=0$ in the limit $l\to\infty$, for fixed $\delta$;
+* limits of tangent planes of $K_l$ are supporting planes of $K$, so $(\rho(\theta),|v_*|^2)\in\Omega$ and $\langle v_*,e\rangle$ is a support slope;
+* the lower bound uses (P) for $K$ itself at the points $\gamma\theta_n$, the upper bound the semicontinuity of $A$. (In fact $A_\theta(e)$ is jointly continuous, by dominated convergence; the argument in the text is also correct.)
+
+**2.4 Identities.** Unchanged since Part II, Section 2. The identity (2.6) with `certificate_56c.txt` holds in my own code with a difference of $1.2\cdot10^{-11}$ (sizes $5.2$; `check_identities.txt`).
+
+**2.5 Convexity is really used.** There are non-convex star bodies near the ball with constant perimeters (sheet N114). They are no contradiction: $Q\ge0$ is used in Step 1, and both planar bounds are for convex curves.
+
+**2.6 Corollary 11.** Correct: $K\cap E$ is a convex body in every three-dimensional $E$, its central sections are the two-dimensional sections of $K$ in $E$, and the radius is the perimeter divided by $2\pi$.
+
+## 3. Theorem U
+
+I checked every line of Section 2 of `PLANAR_UPPER.md`: the sum formula for $G_+(m)+G_-(\pi-m)$ and its derivative in $\alpha$; the choice of $m_\pm$ in both cases; $z'=\lambda z\cos m$, $s'=-\lambda z\sin m$; both formulas for $H$ and $H>0$; $\frac{dr}{dm}>0$; $|\zeta|<\frac\pi2$; the calibration with $\rho\le\rho_\ell$ on $0<r\le r_\pm$; the end terms, which cancel because $m_++m_-=\pi$ and $\rho(\frac\pi2)=\rho(-\frac\pi2)$; and case (b), where the left arc is the point $(\rho_0/x,0)$. All are correct. Case (a) agrees with my own minimization over $(\lambda,m_+)$ to $3\cdot10^{-15}$ (Part II).
+
+## 4. Theorem PL (a)
+
+**4.1 Reduction.** Correct: (1.1); the reduction to $0\le r^*\le\frac\pi2$; (a)–(d); the monotonicity of $\beta$; all parts of Lemma 1, including (2.1) and $\ell''\ge-\ell/4$; convexity in $\rho_0$ and in the common radius, also for type (C) with fixed $\zeta$.
+
+**4.2 Proposition 2.** The list of cases is complete. A maximizer exists ($\mathcal K$ is compact and $F_\lambda$ is continuous on it). Every corner that is not on the circle is $P$, or $P$ is inside an adjacent edge, or it is on one of the lines $(\ast)$, $(\ast\ast)$; Steps 1–4 treat all combinations with the position before or after $P$. In Step 3 the two conditions for a maximum give $\theta_2\ge\frac{3\pi}4$, and (3.1) excludes every possible neighbour $Y$.
+
+> **H1 (required; already announced in `MAIN_READY_4.txt`).** Step 4 needs the sentence: *if the edge $E$ itself lies on the line $s=-\rho_0-z$, its free end point $V$ can be moved along the line while $P$ stays on $E$, so the argument of Step 1 excludes this case.* The sentence is correct: there $d\times e_2=0$, $d_z>0$ and $d\times e_1=\frac{\rho_0+z(V_-)+s(V_-)}{\sqrt2}>0$.
+
+**4.3 Section 4 (rounding of the angles).** Correct, with one missing sentence.
+
+> **H2 (required, no effect on the numbers).** In type (C) $\zeta$ is replaced by an upper bound. Then $V=(\zeta,-\rho_0-\zeta)$ can have a *smaller* angle than $P$, and (2.1), which was proved for $\sin(r_+-r)\ge0$, does not apply to the motion of $P$. Add: *if $P\times V<0$ and the second summand of $T_+$ is not negative, then $T_+\ge-|P\times V|/z_P\ge-\rho_0\zeta/z_P$ by $(\ast)$. As $V$ is in the disc, $\rho_0\zeta\le\frac12\rho_0\big(\sqrt{2R^2-\rho_0^2}-\rho_0\big)\le\frac{\sqrt2-1}2R^2\le0.304<\mu_*^2\le\beta'^2$, so $T_+\ge-\beta'/\sin w$, and this is covered by the term $\beta'(\sin w'+|w-w'|)/\sin^2w$ in the program.* (If the second summand is negative, the proof of (2.1) does not use the order. When $P$ is moved, $(\ast)$ can fail by at most $\sqrt2\beta'|w-w'|$; this is covered by the summand $|w-w'|$, because $P\times V<0$ is possible only for $\sin w<\frac1{\sqrt2}$.)
+
+This case does occur in the program, but rarely: 284 of about 2 million evaluations for $\rho_0\in[0.66,0.665]$, none in five other rows; the necessary term is at most $8\cdot10^{-7}$ there.
+
+**4.4 The program `lower.cpp`.** I compared it line by line with Sections 3–5: nodes, edges, the terms (4.1) and (2.1), the bounds for the radius of a chord (also for $\pm A_0$ and the removed vertices), the extra terms for a change of order with $P$, the bound for $\zeta$, the empty cells, `voidP`, the corners in $(\rho_0,R)$, the bisection in $R$. I found no error. The rows of `cells_56.txt` contain all nodes of the table, and their $L$ is $L_{56}-0.06$ up to $10^{-10}$. The ten rows with the smallest slack ($0.0010$–$0.0076$) are reproduced exactly.
+
+**4.5 Section 6 (rounding).** The estimate is sufficient: at most $700$ edges with errors below $10^{-10}$, and $10^{-6}$ is subtracted. My own program gives the same slacks in double and in 80-bit arithmetic.
+
+**4.6 Own program** (`own_lower.cpp`, written from Sections 1–3 of the text). It uses Proposition 2, but it treats $P$ differently: in every cell of $r^*$ the point $P$ is replaced by *one* fixed point below all arcs of the cell, at a node. So $P$ is never rounded, and neither the extra terms nor H2 are needed. Nodes, cells and rounding terms are different too.
+*Result:* **all 291 cells are accepted**; the smallest slack is $0.0044$, at $\rho_0\in[1.1415,1.142]$, $r^*=0$, $\lambda=1.95$ (`own_lower_56a.txt`). The critical cells are the same as in the author's run. The three most critical rows give the same digits in 80-bit arithmetic.
+*Soundness test* (`dirmax.cpp`): $F_\lambda$ is maximized directly over free convex arcs of the class $\mathcal K$ for random $(\rho_0,R,r^*,\lambda)$ and compared with the upper bound of the program: $17\,000$ cases, no violation, smallest difference $0.0007$ (`dirmax.txt`). An earlier version of my program failed this test (three violations of $5$–$7\cdot10^{-4}$, caused by a wrong monotonicity in *my* bound for edges that end at $-A_0$); the author's program treats these edges correctly.
+*Test of Proposition 2* (`prop2_test.cpp`): for random parameters $F_\lambda$ is maximized over free arcs with structured moves, and every corner of the best arc is classified: $1400$ cases (half of them in the box $\rho_0\in[0.75,1]$, $R\ge1.15$, $r^*\ge57^\circ$): $1126$ arcs of type (A), $268$ of type (B), $6$ with a corner on the line $(\ast)$ as in type (C), no other corner.
+
+**4.7 Direct search** (`search_lower.py`, `compare_L.txt`, no proof): over admissible polygons with $\mu_*=0.56$ the smallest value of $a(S)-L$ is $0.049$, at $\rho_0=1.14$. This agrees with the search of the other reader.
+
+## 5. (Q)
+
+**Own program** (`own_q.cpp`, written from Sections 2.4, 3.2 and 4 of `constructor_A4.md`). Method: on every cell $l$ and $-(U_\lambda-L)\widehat z$ are expanded to second order at the centre, with bounds for the remainder; the maximum of the convex linear part is taken at the corners. The other two programs interpolate between corners.
+
+| | (Q0) | (Q1) | (Q2) | cells |
+|---|---|---|---|---|
+| own program, $\Omega$, $L_{56}-0.06$ | $\ge0.0014$ | $\ge0.0010$ | $\ge0.0061$ | 25560, all accepted |
+
+* $\Omega$ is covered completely: $\rho$ from $0.56$ to $M_*$, $X$ from $0$ to $X_{\max}$ of each $\rho$-cell, with a lower bound for $\beta$.
+* The functions $l_\bullet$, $\widehat{z_\bullet}$ agree with my earlier Python version to $10^{-12}$; that version satisfies (2.6).
+* *Soundness test* (`test_own_q.py`): at $1218$ random points of random cells the values, computed with other code and the exact $U$, are above the bounds of the program, with no exception; the smallest differences are about $10^{-5}$.
+* *Rounding:* double precision; $10^{-8}$ is subtracted. Four critical boxes give the same digits in 80-bit arithmetic.
+* All discretization errors are bounded by proved estimates (Taylor terms computed at the centre, Cauchy bounds for the tails, $\frac{h^2}{12}\sup|\partial_\varphi^2|$ for the trapezoidal rule, and a bound for the interpolation in $\beta$).
+* `qcheck` with `certificate_56c.txt` and $L_{56}-0.08$: output reproduced (3588 cells, all proved).
+
+## 6. What the proof depends on
+
+Two finite computations (Theorem PL (a), and (Q)), each now done by at least two independent programs, and one inequality in one variable for $\mu_*=0.56$ ([A2], (1.4); audited before; checked again in closed form on a grid with steps $10^{-5}$ in $c$: the maximum is $3.12978<\pi$). The programs for Theorem PL (a), the author's and mine, share Lemma 1 and Proposition 2. So these two statements carry the most weight; I checked every step of their proofs, and tested them numerically (4.6, `check_small.py`).
+
+## 7. Novelty and wording
+
+*Search* (12:50, two searches). R. J. Gardner's file *Geometric Tomography, Second Edition: Corrections and Update*, version 3.0 of 14 September 2026, says about Problem 7.6: "The problem as stated, in all its versions, is still open." I found no later solution. *Verdict:* NEW AS FAR AS I CAN TELL.
+
+*Does it answer the sheet?* Yes. The sheet asks whether there is an origin-symmetric convex body in $\mathbb R^3$ that is not a ball and whose central sections all have the same perimeter. Theorem 10 says: no.
+
+*Wording that I accept* (after H1 and H2 are added, and after the two blind reconstructions and the other two readings are positive): the text in Section 11 of `constructor_A4.md`, with "The proof is computer-assisted: two finite computations, each confirmed by independent programs". It should say in addition:
+* that the statement is for $\mathbb R^3$ and, in $\mathbb R^n$, for sections by two-dimensional subspaces; hyperplane sections in $\mathbb R^n$, $n\ge4$, remain open globally;
+* that convexity is essential.
+
+# Part II. Earlier audit of `NOTE_A4.md` (Theorem 9 as a reduction), 11:54, with corrections
+
+Audited file: `NOTE_A4.md`, md5 2de855dbe2412ed30572b460cefdca6a.
+
+**Corrections made in the final version.** (1) The curve with $\mu_*=0.56$, $\rho_0=1.13$, $a=-1.8196$, which I gave at 11:54, is **not convex** (the reader who wrote `Q_CHECK.md` found this; a turn of $-2.9^\circ$ was hidden by edges of length $10^{-4}$, because my constraint used cross products that were not normalized). The correct smallest value found there is $-1.7741$. (2) So my statement that the lower table with $\mu_*=0.62$ is violated for $\mu_*=0.56$, and that Lemma M is therefore indispensable, is **withdrawn**. The main line of `constructor_A4.md` uses $\mu_*=0.56$ and another table. (3) The search and `counterexample_L.txt` were repeated with a test of the turning angles; the other entries of the table in G2 do not change.
+
+I also read `constructor_A2.md` and `constructor_A3.md` (as far as they are used), `code_A4/` and, after my own work on Sections 1–6, `ERRATA_A4.md`, `PLANAR_INTERFACE.md`, `PLANAR_UPPER.md`. I did not open any `blind_*` file. Own code: `code_audit_A4/`.
+
+## II.1. Verdicts
 
 | Claim | Verdict |
 |---|---|
@@ -23,9 +139,9 @@ Curated by Paata Ivanisvili
 
 Theorem 9 is a correct reduction. The note does not solve N114, and it says so.
 
-**Not covered by this audit:** the new texts and programs for (P), (Q) and Lemma M (`constructor_A4.md`, `PLANAR_LOWER.md`, `PLANAR_UPPER.md` except its Section 2, `Q_CHECK.md`). Section 8 says how the points of this report are treated there.
+The new texts for (P) and (Q) are audited in Part I.
 
-## 2. The reduction (Sections 1–5): what was checked
+## II.2. The reduction (Sections 1–5): what was checked
 
 **2.1 Lemma 1.** $I_0=0$ (in the continuation of $\int|\cos|^s$ the factor $1/\Gamma(1+\frac s2)$ vanishes at $s=-2$), $I_1=4\pi$, $I_{m+1}+I_{m-1}=-2I_m$, so $I_m=(-1)^{m+1}4\pi m$. For $w=\sin^2r\cos2\varphi$: $Rw=2\pi P_2(0)w=-\pi w$; the left side is $-1$, the right side $8\pi^2c_0$. The product is $(-1)^m\frac m\pi\int_0^\pi A\cos2m\varphi\,d\varphi$, and the rotation by $\pi/2$ from $u$ to $\tau$ gives $(-1)^m$ again. The lemma holds for each fixed $\theta$, so $Z$ need not be smooth in $\theta$ (it is not where $X=0$).
 
@@ -43,7 +159,7 @@ Theorem 9 is a correct reduction. The note does not solve N114, and it says so.
 
 **2.8 A priori bounds.** $M_*$: rhombus argument, correct. $\mu_*=0.56$: the largest half perimeter of the regions $\Pi_c$ is $3.1294<\pi$ (`check_tables.py`). For $0.57$ this argument fails ($3.147$).
 
-## 3. The approximation argument for nonsmooth $K$: required changes
+## II.3. The approximation argument for nonsmooth $K$: required changes
 
 **F1. Continuity of $A$.** No semicontinuity is needed. $\rho$ is Lipschitz, so $|\rho(\cos r\,\theta+\sin r\,e)-\rho(\theta)|/|\sin r|\le C$ for $|r|\le\frac\pi2$, and the integrand converges for every $r\ne0$ if $(\theta',e')\to(\theta,e)$. By dominated convergence $A_\theta(e)$ is **jointly continuous** on the compact set of pairs $e\perp\theta$, also where the tangent plane jumps. $A^{w_\delta}_\theta(e)$ is the mean of $A_{U^{-1}\theta}(U^{-1}e)$, so $A^{w_\delta}\to A$ uniformly. With the strict inequalities (P), the continuity of $L$, $U$ and the closedness of the set of support slopes, the contradiction argument gives both bounds at once. Delete the sentences on upper semicontinuity, second differences and compactness of $\bigcup\mathcal S(\rho_0)$.
 
@@ -58,7 +174,7 @@ The last integral is bounded by $\int\mathrm{tr}Q_l=\int(2+X_l)$ and (3.2) with 
 
 With F1–F3 the proof of Theorem 9 is complete.
 
-## 4. Section 6
+## II.4. Section 6
 
 **(6.1).** Correct: the part of the disc of radius $b$ in the strip has perimeter $2\pi b-4b(\alpha-\sin\alpha)$. The printed values of $\beta$ are right.
 
@@ -88,16 +204,16 @@ Then $V_-$ is not on the circle, since a chord of the disc that starts on the ci
 *Test* (`test_lemma4prime.py`): the derivative formulas agree with differences. In $2258$ converged local maximizations over all admissible polygons with $1$–$4$ vertices, $6$ interior vertices were of type (E); the only other two (one run) were not local maxima.
 *Use.* Cells with $\min(\sqrt{\rho_0^2/\mu_*^2-1},\rho_0/\rho_e)<1$ need no change. In the other cells the dynamic program must also contain, for every node $V_2$ beyond $P$, the arc $A_0,V_1,V_2$ with $V_1$ from (E).
 
-## 5. Sections 7 and 8
+## II.5. Sections 7 and 8
 
 **G2 (the lower table is wrong near $M_*$).** Found independently at 11:02; the author's errata, which I had not seen, are from 10:54. At $\rho_0=M_*$ the only admissible curve is the rhombus with half diagonals $M_*$ and $1$: $a=2M_*\ln\frac1{2M_*}=-2.1439$, while the table has $-1.82$. Explicit admissible curves, all constraints checked, $a$ by direct quadrature (`counterexample_L.py`):
 
-| $\rho_0$ | 1.10 | 1.13 | 1.15 | 1.17 | 1.19 | 1.205 | $M_*$ |
+| $\rho_0$ | 1.10 | 1.14 | 1.15 | 1.17 | 1.19 | 1.205 | $M_*$ |
 |---|---|---|---|---|---|---|---|
-| $a(S)$ | −1.578 | −1.820 | −1.892 | −1.957 | −2.035 | −2.107 | −2.144 |
-| `lower_table.txt` | −1.562 | −1.740 | −1.823 | −1.861 | −1.852 | −1.832 | −1.823 |
+| $a(S)$ | −1.578 | −1.842 | −1.892 | −1.957 | −2.035 | −2.107 | −2.144 |
+| `lower_table.txt` | −1.562 | −1.798 | −1.823 | −1.861 | −1.852 | −1.832 | −1.823 |
 
-Even with the room $0.04$, (P) fails with this table from $\rho_0=1.13$ on. So the check of (Q) in Section 7 has no meaning for these $\rho$, and the sentence that a direct minimization "found nothing outside these bounds" is not correct. (With the old table I reproduced (Q) with own code: minima $0.0165$, $0.0044$, $0.0072$. So the formulas and the transform $\widehat{\ }$ were implemented correctly.)
+Even with the room $0.04$, (P) fails with this table from $\rho_0=1.14$ on. So the check of (Q) in Section 7 has no meaning for these $\rho$, and the sentence that a direct minimization "found nothing outside these bounds" is not correct. (With the old table I reproduced (Q) with own code: minima $0.0165$, $0.0044$, $0.0072$. So the formulas and the transform $\widehat{\ }$ were implemented correctly.)
 
 **G3.** "For fixed vertices the functional is convex in $\rho_e$ and in $\rho_0$ (so the ends of the cells suffice)" is false if the last edge touches $P$: then $\rho_e\mapsto\Phi$ has a concave kink. Example with an excess of $0.0136$ over both ends: $\rho_e\in[0.6683,0.7183]$, $V=(0.071,1.147)$, $P=(0.634,0.111)$, $\lambda=1.54$ (`kinks.txt`). In $\rho_0$ I found no excess. Repair: lower $|P|$ also by the change of the radius of the last edge over the cell.
 
@@ -105,34 +221,17 @@ Even with the room $0.04$, (P) fails with this table from $\rho_0=1.13$ on. So t
 
 G3 and G4 are gaps in the error analysis. They are not evidence that the new lower bound is wrong.
 
-## 6. The new numbers (`PLANAR_INTERFACE.md`), only as far as they touch this note
+## II.6. The new numbers (`PLANAR_INTERFACE.md`), only as far as they touch this note
 
 * *(Q), floating point, own code* (`check_Q2.py`; `certificate_Q.txt` md5 6e63648d5abed33996233a8d17210947, `planar_tables.txt` md5 1ca79f1801ba0df3be96c57dd51009f6, $\mu_*=0.62$, the smaller region): minima $0.0068$, $0.0037$, $0.0051$ over $8100$ points and $360$ directions. They are larger than the lower bounds in `verify_q.out` ($0.0035$, $0.0014$, $0.0048$), as they should be. I did not audit the interval arithmetic.
-* *(P).* With $\mu_*=0.62$ imposed, all curves that I found for $1\le\rho_0\le1.2$ lie at least $0.03$ above the new $L$ (`compare_L.txt`). With $\mu_*=0.56$ the new $L$ is violated ($\rho_0=1.13$: $a=-1.8196$, $L=-1.796$), so **Lemma M is indispensable**.
-* *Lemma M.* The averaging step is correct: $\int_{|y|}^{y_0}\frac{b\,db}{\sqrt{b^2-y^2}}=\sqrt{y_0^2-y^2}$, equality for $\rho\equiv1$, and the identity holds to $10^{-12}$ for a random $\rho$ (`lemma_m_search.py`). A direct search over polygons of the class for the smallest value of $\frac12\int\rho_SW/\frac{\pi y_0^2}4-1$ gives, for $y_0=0.66$: $0.064$, $0.010$, $0.0020$, $-0.0072$ at $\mu'=0.58$, $0.61$, $0.6199$, $0.63$. So the claim is plausible up to $0.62$ with very little room, and false at $0.63$. The lower limit $a_{\min}$ in `constructor_A4.md`, 6.2, is right for all tilts numerically (`check_amin.txt`); the text gives a reason only for tilts for which the circle does not cut the corner, and one sentence is missing there. The program was not audited.
+* *(P).* Superseded by Part I, 4.6 and 4.7. (See correction 2 above.)
+* *Lemma M.* The averaging step is correct: $\int_{|y|}^{y_0}\frac{b\,db}{\sqrt{b^2-y^2}}=\sqrt{y_0^2-y^2}$, equality for $\rho\equiv1$, and the identity holds to $10^{-12}$ for a random $\rho$ (`lemma_m_search.py`). A direct search over polygons of the class for the smallest value of $\frac12\int\rho_SW/\frac{\pi y_0^2}4-1$ gives, for $y_0=0.66$: $0.064$, $0.010$, $0.0020$, $-0.0072$ at $\mu'=0.58$, $0.61$, $0.6199$, $0.63$. So the claim is plausible up to $0.62$ with very little room, and false at $0.63$. (The lower limit $a_{\min}$ of the version of 11:38, for which one sentence was missing, is no longer used in the frozen text.) The program was not audited.
 
-## 7. Novelty and wording
+## II.7. Later versions
 
-*Search* (two web searches, 11:06; the earlier audits have longer ones). The question is open in the literature: it is Problem 3 in the survey of Alfonseca, Nazarov, Ryabogin and Yaskin, "even in a small neighborhood of the unit ball". Known: bodies of revolution (Howard, Nazarov, Ryabogin, Zvavitch), analytic deformations of the ball (Rusu), polytopes (Yaskin). I found nothing like Theorem 9 or Proposition 3. *Verdict:* NEW AS FAR AS I CAN TELL.
+The points F1–F3 and G1–G4 are treated in the frozen texts: F2, F3 are done; F1 is optional; G1 is replaced by Proposition 2 of `PLANAR_LOWER.md` (type (C) there is the exceptional arc of Lemma 4′ in other coordinates); G2 by new tables; G3, G4 do not occur in the new program, see `PLANAR_LOWER.md`, Section 5. Novelty and wording: Part I, Section 7.
 
-*Wording that I accept for the sheet now:*
-"*A reduction (not a solution).* Suppose $\mathrm{per}_K\equiv2\pi$. Pairing $\mathrm{per}_K$ and $\Delta\mathrm{per}_K$ with $R^{-1}(\rho_K-1)$ and adding identities that hold for every body gives an integral over $S^2$ of an expression that is linear in $1$, $Q$, $\det Q$ ($Q\ge0$ the curvature tensor); its coefficients depend only on $\rho_K$, $|\nabla\log\rho_K|$ and on the integrals $\int(\rho_K-\rho_K(\theta))\,dr/|\sin r|$ over the sections through $\theta$. So a positive answer follows from two bounds for planar convex curves of perimeter $2\pi$ and three inequalities in two real variables. The verification of these is in progress."
-Not acceptable before (P), (Q) and Lemma M have rigorous proofs and a second reader: "N114 is solved".
+# Files (`code_audit_A4/`)
 
-## 8. Status of these points in the current texts
-
-Seen at 11:41: `constructor_A4.md` (md5 c62f317105299ce8a0deb1254e1749d5), `ERRATA_A4.md` (3e530905ac2683b2b46d6688f678b809), `PLANAR_LOWER.md` (f0bc7a8d6e3573bcac3d3c8ea7d28bca). I read them only for the points of this report; this is not an audit of them.
-
-| Point | Status |
-|---|---|
-| F1 | Theorem 9, Step 3, still argues with upper semicontinuity. This is correct but not needed. |
-| F2, F3 | Done (Theorem 9, Steps 2 and 3). |
-| G1 | Found independently by the author of `PLANAR_LOWER.md`. Its Proposition 2, type (C), is the exceptional arc of Lemma 4′ in other coordinates (a line of slope $1$ through $\pm A_0$). The errata and `constructor_A4.md` now refer to it. |
-| G2 | New tables. |
-| G3, G4 | The new program (circle vertices, admission of an arc for the whole cell, explicit rounding terms) is built in a different way, and the two false statements are no longer used. |
-
-At 11:41 `PLANAR_LOWER.md` had placeholders for the result of its computation. A version of 11:54 (md5 6a5d8603c769c4e929ccd8e9f39cf25c) fills them in. I have not audited it.
-
-## 9. Files (`code_audit_A4/`)
-
-`coeffs.py`, `check_identities.py/.txt` (Sections 1–4); `check_Q.py`, `check_Q2.py/.txt` ((Q), old and new certificate); `upper.py`, `check_tables.py/.txt` (6.2, tables, a priori bound); `search_lower.py`, `counterexample_L.py/.txt`, `compare_L.py/.txt` (G2, new table); `lemma4.c`, `lemma4_example.py`, `lemma4_targeted.py`, `lemma4_range.py/.txt`, `lemma4_counterexample.py/.txt`, `lemma4_inrange_hp.py/.txt`, `test_lemma4prime.py/.txt` (G1, Lemma 4′); `kinks.py/.txt` (G3, G4); `lemma_m_search.py/.txt`, `check_amin.py/.txt` (Lemma M).
+*Part I:* `own_lower.cpp`, `own_lower_56a.txt`, `own_lower_longdouble.txt`, `dirmax.cpp`, `dirmax.txt` (Theorem PL (a)); `own_q.cpp`, `own_q_56c.txt`, `own_q_longdouble.txt`, `test_own_q.py`, `test_own_q.txt` ((Q)); `check_identities.py/.txt`, `coeffs.py` (identities, coefficients); `search_lower.py`, `search_lower_56.txt`, `compare_L.py/.txt` (direct search); `prop2_test.cpp/.txt`, `check_small.py/.txt` (Lemma 1, Proposition 2, H2, a priori bound).
+*Part II:* `check_Q.py`, `check_Q2.py/.txt`; `upper.py`, `check_tables.py/.txt`; `counterexample_L.py/.txt`; `lemma4.c`, `lemma4_example.py`, `lemma4_targeted.py`, `lemma4_range.py/.txt`, `lemma4_counterexample.py/.txt`, `lemma4_inrange_hp.py/.txt`, `test_lemma4prime.py/.txt`; `kinks.py/.txt`; `lemma_m_search.py/.txt`, `check_amin.py/.txt`.

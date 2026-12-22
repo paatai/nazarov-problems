@@ -1,0 +1,5 @@
+E2 : pairing with -Lap per 0.37690114, spectral 0.37690114
+E1 : pairing with per-2pi 0.12853757, spectral 0.12853757
+free identities: largest |integral|/integral of |.| = 2.2e-09
+total: int F = 0.56369450, expected 0.56369450
+max X 0.113, rho from 0.832 to 1.034, relative variation of per 0.121

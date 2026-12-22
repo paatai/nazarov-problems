@@ -1,0 +1,59 @@
+integrals/(ab)^7:
+   (0, 0, 0) (a + 2*b)*(2*a + b)*(a**2 + 3*a*b + 3*b**2)*(3*a**2 + 3*a*b + b**2)/705600
+   (1, 0, 0) (18*a**4 + 99*a**3*b + 187*a**2*b**2 + 99*a*b**3 + 18*b**4)/705600
+   (1, 0, 1) a*b*(15*a**4 + 76*a**3*b + 132*a**2*b**2 + 76*a*b**3 + 15*b**4)/2116800
+   (1, 1, 0) (a - b)*(30*a**4 + 156*a**3*b + 277*a**2*b**2 + 156*a*b**3 + 30*b**4)/2116800
+   (2, 0, 0) (2*a**2 + 9*a*b + 2*b**2)/16800
+   (2, 0, 1) a*b*(27*a**2 + 94*a*b + 27*b**2)/1058400
+   (2, 0, 2) a**2*b**2*(a**2 + 3*a*b + b**2)/141120
+   (2, 1, 0) (a - b)*(3*a**2 + 11*a*b + 3*b**2)/58800
+   (2, 1, 1) a*b*(a - b)*(9*a**2 + 28*a*b + 9*b**2)/705600
+   (2, 2, 0) (54*a**4 + 81*a**3*b - 191*a**2*b**2 + 81*a*b**3 + 54*b**4)/2116800
+   (3, 0, 0) 1/560
+   (3, 0, 1) a*b/5600
+   (3, 0, 2) a**2*b**2/30240
+   (3, 0, 3) a**3*b**3/117600
+   (3, 1, 0) (a - b)/2800
+   (3, 1, 1) a*b*(a - b)/16800
+   (3, 1, 2) a**2*b**2*(a - b)/70560
+   (3, 2, 0) (2*a**2 - 3*a*b + 2*b**2)/16800
+   (3, 2, 1) a*b*(27*a**2 - 46*a*b + 27*b**2)/1058400
+   (3, 3, 0) (a - b)*(a**2 - a*b + b**2)/19600
+ok   coefficient of the T^8 part
+ok   table (3.2) of the coefficients of t^1,...,t^6
+ok   A_K(q)
+ok   ball
+l_8 on s^(2k): [1, -8, 16, -64/5, 128/35]  L_k: [0, 1118104/2066715, -27952/229635, 3008/229635, -128/229635]
+ok   L_k
+  psi_1 = z^11*(-tau*(386*eta + 421*tau)) + z^10*(-198*eta**2*tau*(44*eta + 57*tau)/5) + z^9*(-1056*eta**4*tau*(2*eta + 3*tau))
+  psi_2 = z^11*(9*tau*(34*eta - 35*tau)/2) + z^10*(33*tau*(1892*eta**3 + 1995*eta**2*tau + 1280*eta*tau**2 + 364*tau**3)/5) + z^9*(176*eta**2*tau*(86*eta**3 + 105*eta**2*tau + 80*eta*tau**2 + 28*tau**3))
+  psi_3 = z^11*(105*tau*(50*eta + 13*tau)/8) + z^10*(33*tau*(1204*eta**3 + 1407*eta**2*tau + 1024*eta*tau**2 + 392*tau**3)/4) + z^9*(-44*tau*(33390*eta**5 + 48405*eta**4*tau + 38240*eta**3*tau**2 + 17640*eta**2*tau**3 + 4704*eta*tau**4 + 560*tau**5)/3)
+  psi_4 = z^11*(35*tau*(358*eta + 167*tau)/16) + z^10*(-231*tau*(820*eta**3 + 759*eta**2*tau + 256*eta*tau**2 - 28*tau**3)/8) + z^9*(-154*tau*(34770*eta**5 + 50115*eta**4*tau + 39440*eta**3*tau**2 + 18060*eta**2*tau**3 + 4704*eta*tau**4 + 560*tau**5)/3) + z^8*(18480*tau*(4*eta + tau)*(8*eta**2 + 4*eta*tau + tau**2)*(32*eta**4 + 32*eta**3*tau + 24*eta**2*tau**2 + 8*eta*tau**3 + tau**4))
+ok   formula (5.3) for H
+ok   phi (4.1)
+phi_0 - sum L_k phi_k = 11534336/177147
+ok   linear relation of order 8 (independent test of [A, Theorem 2])
+ok   p1, p3, p4
+p2 = [44.38912883672905, 582.5425385712715, 2191.4687213301304, 2637.022405121171]
+ok   0 < p2 <= upper coefficients
+kappa = 426901504/870087015 0.490642311217574
+ok   quadratic and quartic positive
+ok   half second derivative of phi >= q0-q1 v^2 for v^2 <= 1/3
+ok   B >= 28/(1+r)
+ok   ||p1||^2 <= 27.2 S
+ok   majorant of 0.4 g1+0.625 g2
+ok   majorant of g3
+ok   majorant of g4
+moment ratios [17/231, 2/15, 13/63, 25/84]
+ok   moment ratios
+ok   0.4||p1||^2+0.625||p2||^2 <= 16 S
+ok   ||p3||^2 <= 185 S
+ok   ||p4||^2 <= 5900 S
+ok   tau0^2 <= z_m/40
+rests 1633.0318388825397 3570.306217447619 11734.24242705965
+ok   |G2| <= 6 S
+ok   |second derivative of psi_2| <= 10 S
+ok   |G3| <= 44 S
+ok   coefficients in G2, G3
+T0 <= 2.607681  T1 <= 14.6237783  total <= 12.958709291602805
+ok   total < 13 < 14

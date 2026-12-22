@@ -103,3 +103,12 @@ Replace in the text of [A2, Section 13] the sentence on $\mathbb R^n$ by:
 In every dimension $d\ge3$ there are such bodies with $P_K\equiv c_2$ on $S^{d-1}$ and $M_K(u)=c_1<c_2$ for all $u$ outside a set of arbitrarily small measure (for $3\le d\le6$ one can take $\{a_0\le|\langle u,e\rangle|\le a_1\}$ as the set of good directions), and the same
 holds for sections and projections of every dimension $k$, $2\le k\le n-1$, in $\R^n$.
 ```
+
+# Errata after the audit (22 December 2026; appended by the recorder, the text above is unchanged)
+
+The hostile audit (`audit_hostile_A3.md`) and the blind reconstruction (`blind_reconstruction_A3.md`) found all claims VALID. No proof changes.
+
+* **E1 (title, Section 6: "almost all directions").** This means: all directions outside a set of positive but arbitrarily small measure, not outside a null set (see E1 in the errata of `constructor_A2.md`). The same holds for the subspaces $H$ in Theorem 5: the largest section parallel to $H$ and the projection on $H$ have the same volume if $e\in H$ or $e\perp H$, so the exceptional set has positive measure.
+* **E2 (Section 6).** The text on the sheet is the one accepted by the audits, not the proposal of Section 6.
+* **E3 (reference).** `constructor_A2.md` is cited with the md5 value of its text before the errata were appended; its text did not change otherwise.
+* **E4 (Lemma 11, Step 1).** The bound $|\Gamma[g^0]|\le C(Y+h^{1/2})$ uses a bound for $|g^0|$ that does not depend on $h$. So read "as long as $Y\le1$, $|\Gamma[g^0]|\le\frac12$ and $Q^0+\Gamma[g^0]\ge\frac14$". The conclusion is $|\Gamma[g^0]|\le C'h^{1/2}$, so the usual continuity argument closes for small $h$.

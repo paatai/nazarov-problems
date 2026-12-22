@@ -1,0 +1,16 @@
+m=2 weight formula [1, -2] Pochhammer [Fraction(1, 1), Fraction(-2, 1)]
+m=4 weight formula [1, -4, 8/3] Pochhammer [Fraction(1, 1), Fraction(-4, 1), Fraction(8, 3)]
+m=8 weight formula [1, -8, 16, -64/5, 128/35] Pochhammer [Fraction(1, 1), Fraction(-8, 1), Fraction(16, 1), Fraction(-64, 5), Fraction(128, 35)]
+m=2: L1=1/|Q'(0)| True, Q'(0) formula True, x_j formula True, j^2 t_j decreasing from 3: True
+   first 0.38095 (=m(m+2)/((3m+1)(m+1)) 0.38095), sum 0.40471, E-term 0.04762 = 1/((3m+1)(m+1)) 0.04762, second square 0.000000, theta<= 0.45232
+   x3^2 y3 = 0.047924, t_3/t_1 = 0.047924; hand bound theta <= 0.46709
+m=4: L1=1/|Q'(0)| True, Q'(0) formula True, x_j formula True, j^2 t_j decreasing from 3: True
+   first 0.36923 (=m(m+2)/((3m+1)(m+1)) 0.36923), sum 0.37911, E-term 0.01538 = 1/((3m+1)(m+1)) 0.01538, second square 0.000000, theta<= 0.39449
+   x3^2 y3 = 0.023297, t_3/t_1 = 0.023297; hand bound theta <= 0.40277
+m=8: L1=1/|Q'(0)| True, Q'(0) formula True, x_j formula True, j^2 t_j decreasing from 3: True
+   first 0.35556 (=m(m+2)/((3m+1)(m+1)) 0.35556), sum 0.35883, E-term 0.00444 = 1/((3m+1)(m+1)) 0.00444, second square 0.001002, theta<= 0.36427
+   x3^2 y3 = 0.008681, t_3/t_1 = 0.008681; hand bound theta <= 0.36651
+m=8 slack: 32*(1225*p3**2 - 1960*p3*p5 + 560*p3*p7 + 824*p5**2 - 448*p5*p7 + 64*p7**2)/1225 | p1 - 2*p3 + 8*p5/5 - 16*p7/35
+   as squares: 0
+m=4 slack: 16*p3**2/9 | p1 - 2*p3/3 | m=2: 0
+m=1 trace: 0.6581463562970622 bound 0.7769784297910161

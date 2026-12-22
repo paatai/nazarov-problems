@@ -1,0 +1,10 @@
+n=3: random phase 129 bodies, best quotient 0.859 (max/min rho 1.206)
+n=3: after hill climbing (340 bodies): quotient 0.868, max/min rho 1.202, L=0.05166, R=0.05949, r_k^2 for k=4,6,8,10: [3.00e-05 4.28e-03 0.00e+00 1.50e-04]
+n=4: random phase 144 bodies, best quotient 0.558 (max/min rho 1.212)
+n=4: after hill climbing (359 bodies): quotient 0.657, max/min rho 1.252, L=0.04856, R=0.07395, r_k^2 for k=4,6,8,10: [4.00e-05 7.27e-03 5.00e-05 4.10e-04]
+n=5: random phase 145 bodies, best quotient 0.477 (max/min rho 1.148)
+n=5: after hill climbing (360 bodies): quotient 0.568, max/min rho 1.086, L=0.00490, R=0.00863, r_k^2 for k=4,6,8,10: [0.00e+00 1.15e-03 0.00e+00 1.00e-05]
+n=3 start +0.020 P_6: quotient 1.229, max/min rho 1.029
+n=3 start -0.020 P_6: quotient 1.280, max/min rho 1.029
+n=3: random phase 2 bodies, best quotient 1.280 (max/min rho 1.029)
+n=3: after hill climbing (195 bodies): quotient 1.382, max/min rho 1.082, L=0.01109, R=0.00803, r_k^2 for k=4,6,8,10: [0.      0.00084 0.      0.     ]

@@ -1,0 +1,4 @@
+seed 1: 250 paths (0 skipped), up to 98 ports, 202 pairs that contain other pairs, no failure
+seed 2: 250 paths (0 skipped), up to 100 ports, 203 pairs that contain other pairs, no failure
+seed 3: 250 paths (0 skipped), up to 100 ports, 192 pairs that contain other pairs, no failure
+seed 4: 250 paths (0 skipped), up to 100 ports, 203 pairs that contain other pairs, no failure

@@ -1,1 +1,2 @@
-OTHER: rho0 0.71698 R 1.06308 r* 30.148 lambda 0.459 P (0.48425, -0.28125) value 1.439647358 arc (radius, angle): (1.063079, 30.1478) (0.575167, 122.8922) (0.551610, 123.1220)
+seed 11 box 0: 700 cases; best arcs of type (A) 590, (B) 110, with a corner on the line (*) 0, OTHER 0
+seed 12 box 1: 700 cases; best arcs of type (A) 536, (B) 158, with a corner on the line (*) 6, OTHER 0

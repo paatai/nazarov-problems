@@ -1,8 +1,8 @@
 # Curated by Paata Ivanisvili
 # Numerical checks for blind_reconstruction_A.md (evidence only; no proof uses them).
 # (1) exact identity Theta_zz = f psi_z, Delta Theta = 0 for psi = Re(1/F), Theta = -Im(phi^{-1})/(2M), 2f = F/phi', b = -i M g
-# (2) duality: Re int V_zbar Theta_zz = (1/4) int Re(V_z) Delta Theta for compactly supported real Theta
-# (3) structure lemma: Bloch norm of g and mean of cos T for the walk gamma_j = gamma_{j-1} + sigma q(gamma_{j-1}) e^{i N_j x}
+# (2) illustration only: Bloch norm of g and mean of cos T for the walk gamma_j = gamma_{j-1} + sigma q(gamma_{j-1}) e^{i N_j x}
+#     with few steps and moderate frequency ratios. The coefficients at negative frequencies are not small here, so this is not the regime of Lemma 1.
 import numpy as np
 rng = np.random.default_rng(1)
 
@@ -36,15 +36,7 @@ for _ in range(6):
     err = max(err, abs(Tzz - f * Sz) / abs(Tzz), abs(Txx + Tyy) / abs(Tzz))
 print('(1) max relative error of Theta_zz = f psi_z and of Delta Theta = 0: %.1e' % err)
 
-# (2) duality on a grid (spectral derivatives, periodic box, functions with small support)
-n = 256; s = np.linspace(-np.pi, np.pi, n, endpoint=False); X, Y = np.meshgrid(s, s, indexing='ij'); K = np.fft.fftfreq(n, 1 / n)
-KX, KY = np.meshgrid(K, K, indexing='ij'); d = lambda f, k: np.fft.ifft2(1j * k * np.fft.fft2(f))
-B = np.exp(-6 * (X**2 + Y**2)); Th = B * (X + 0.3 * Y * X + np.sin(2 * Y)); V = B * (np.cos(X - Y) + 1j * X * Y) + 0.2j * B * Y
-dz = lambda f: (d(f, KX) - 1j * d(f, KY)) / 2; dzb = lambda f: (d(f, KX) + 1j * d(f, KY)) / 2
-A1 = np.sum(dzb(V) * dz(dz(Th))).real; A2 = np.sum(dz(V).real * (4 * dz(dzb(Th))).real) / 4
-print('(2) duality defect: %.1e (size %.1e)' % (abs(A1 - A2), abs(A1)))
-
-# (3) structure lemma, moderate parameters
+# (2) walk of Lemma 1 with moderate parameters
 def walk(sig, steps, ratio, th0=np.pi / 4, C1=3.0, e=0.02):
     n = 2**21; x = 2 * np.pi * np.arange(n) / n; gam = np.zeros(n, complex); N = 4
     dist = lambda w: np.minimum(C1 - w.real, np.pi / 2 - e - np.abs(th0 + w.imag)); used = 0
@@ -57,4 +49,4 @@ def walk(sig, steps, ratio, th0=np.pi / 4, C1=3.0, e=0.02):
     T = th0 + gam.imag
     return used, bl, np.cos(T).mean(), gam.real.max(), abs(gam.mean()), neg
 for sig, r in ((0.9, 5), (0.6, 4), (0.4, 3)):
-    print('(3) sigma=%.1f: steps %d, sup y|g\'| = %.3f, mean cos T = %.3f (start %.3f), max Re g = %.2f, |mean| = %.1e, negative frequencies %.1e' % ((sig,) + (lambda t: (t[0], t[1], t[2], np.cos(np.pi / 4), t[3], t[4], t[5]))(walk(sig, 40, r))))
+    print('(2) sigma=%.1f: steps %d, sup y|g\'| = %.3f, mean cos T = %.3f (start %.3f), max Re g = %.2f, |mean| = %.1e, negative frequencies %.1e' % ((sig,) + (lambda t: (t[0], t[1], t[2], np.cos(np.pi / 4), t[3], t[4], t[5]))(walk(sig, 40, r))))

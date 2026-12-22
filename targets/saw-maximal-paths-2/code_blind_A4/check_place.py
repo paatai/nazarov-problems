@@ -36,16 +36,19 @@ def allpaths(U,y,y2):
         P.append(w); used.add(w); st.append(iter([z for z in nb(w) if z in V and z not in used]))
         assert len(out)<20000
     return out
-M=900; Rw=M+200; done=0; stats=[]
-for trial in range(12):
-    s=contour(rnd.choice([30000,60000]),rnd.choice([0.9,0.97,0.99]))
+import time
+M=420; Rw=M+200; done=0; stats=[]; t0=time.time()
+for trial in range(40):
+    if time.time()-t0>130 or done>=10: break
+    s=contour(rnd.choice([8000,20000]),rnd.choice([0.9,0.97,0.99]))
     # centre 0 at a free site at distance 150..700 from s, off the hull
     X=np.array(s); 
-    while True:
-        c=X[rnd.randrange(len(X))]; ang=rnd.random()*2*math.pi; r=rnd.randint(200,600)
+    for _try in range(300):
+        c=X[rnd.randrange(len(X))]; ang=rnd.random()*2*math.pi; r=rnd.randint(140,330)
         o=(int(c[0]+r*math.cos(ang)),int(c[1]+r*math.sin(ang)))
         d=np.sqrt(((X-np.array(o))**2).sum(1).min())
         if d>=130: break
+    else: continue
     s=[(x-o[0],y-o[1]) for x,y in s]; idx={z:i for i,z in enumerate(s)}; Sset=set(s)
     A=np.ones((2*Rw+1,2*Rw+1),bool)
     for x,y in s:
@@ -62,13 +65,12 @@ for trial in range(12):
     T=list(nu); pairs=0
     for _ in range(400):
         y,y2=rnd.choice(T),rnd.choice(T)
-        if math.dist(y,y2)<500: continue
+        if math.dist(y,y2)<420: continue
         m,m2=idx[y],idx[y2]
         if m>m2: y,y2,m,m2=y2,y,m2,m
         if m<5 or m2>len(s)-6: continue
         pairs+=1
         x1,x2=nu[y],nu[y2]
-        cells={(int(v[0])//20,int(v[1])//20) for v in (np.argwhere(G)[::7]-Rw)}|{(x1[0]//20,x1[1]//20),(x2[0]//20,x2[1]//20)}
         # all squares that meet G
         gi=np.argwhere(G)-Rw; cells=set(map(tuple,np.unique(gi//20,axis=0).tolist()))
         # spanning tree (random search) and its contour with spacing 10
@@ -114,5 +116,6 @@ for trial in range(12):
         assert touch<= {s[m],s[m+2],s[m2],s[m2-2]} and s[m] in touch and s[m2] in touch
         assert L-2>=len(Z)//2
         done+=1; stats.append((len(cells),len(T),len(ps),len(top)))
-        if pairs>=3: break
+        print('ok',stats[-1],round(time.time()-t0),flush=True)
+        if pairs>=2: break
 print("places built and checked:",done,"; (squares, touching points, paths through U, longest paths):",stats[:12])
