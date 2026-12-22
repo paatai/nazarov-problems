@@ -1174,7 +1174,7 @@ problems:
   year: 2013
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial, recorded from N052: for n = d−1, a good (d−1)-AD-regular reflectionless measure whose support bounds a UR domain (e.g. a Lipschitz graph, the boundary of a two-sided chord-arc or NTA domain with AR boundary) is c·H^{d−1} on a hyperplane. Open for supports not bounding a UR domain and for 2 ≤ n ≤ d−2'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial, recorded from N052: for n = d−1, a good (d−1)-AD-regular reflectionless measure whose support bounds a UR domain (e.g. a Lipschitz graph, the boundary of a two-sided chord-arc or NTA domain with AR boundary) is c·H^{d−1} on a hyperplane; for every n with 1 ≤ n ≤ d−1, an n-AD-regular reflectionless measure whose support stays within bounded distance of an n-plane and projects onto it is c·H^n on an n-plane. Open for other supports'
   progress: partial
   result: partial
   target: reflectionless-codim-one
@@ -1185,7 +1185,7 @@ problems:
   - uniform rectifiability
   - UR domains
   - two-phase gluing
-  recorded: '2026-12-21 00:13 PT'
+  recorded: '2026-12-21 17:14 PT'
   recorded_commit: 60374fc0
   openness_file: catalog/openness/B_riesz.md
 - id: N052
@@ -1201,7 +1201,7 @@ problems:
   year: 2013
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: (b) in codimension one when the support bounds a UR domain (μ = hσ with 0 < h ≤ C reflectionless ⇒ half-space, h constant; Lipschitz graphs, two-sided chord-arc and NTA domains with AR boundary); every rotation-invariant reflectionless measure with 0 < s ≤ d−1 is zero (new for 1 ≤ s ≤ d−1). Open: other codimension-one supports, codimension ≥ 2, (a) for general measures with s ∈ (1, d−1)'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: (b) in codimension one when the support bounds a UR domain (μ = hσ with 0 < h ≤ C reflectionless ⇒ half-space, h constant; Lipschitz graphs, two-sided chord-arc and NTA domains with AR boundary); supports near a plane, in every codimension: an s-AD-regular reflectionless measure whose support lies in a slab lies in a hyperplane, so for integer s = n a support within bounded distance of an n-plane that projects onto it (for example the graph of a bounded continuous function) is an n-plane with constant density; every rotation-invariant reflectionless measure with 0 < s ≤ d−1 is zero (new for 1 ≤ s ≤ d−1). For s-AD-regular measures (a) follows from Jaye–Nazarov I and a theorem of Vihtilä (1996). Open: other supports in (b); (a) for measures without a lower mass bound, s ∈ (1, d−1)'
   progress: partial
   result: partial
   target: reflectionless-codim-one
@@ -1213,7 +1213,7 @@ problems:
   - two-phase gluing
   - rotation-invariant measures
   - Newton's shell theorem
-  recorded: '2026-12-21 00:13 PT'
+  recorded: '2026-12-21 17:14 PT'
   recorded_commit: 60374fc0
   openness_file: catalog/openness/B_riesz.md
   status_refs:
@@ -2360,8 +2360,8 @@ problems:
   - eigenvalue clusters
   - real algebraic curves
   - spectral measures
-  recorded: '2026-12-21 15:35 PT'
-  recorded_commit: '2b2f5d55'
+  recorded: '2026-12-21 17:10 PT'
+  recorded_commit: 7fba1704
 - id: N096
   slug: order-of-growth-of-var-n-f-n-bogomolny-schmit-n
   title: 'Order of growth of $\operatorname{Var}N(f_n)$ (Bogomolny–Schmit: $n^{2\pm\epsilon}$)'

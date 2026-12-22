@@ -35,7 +35,8 @@
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result, recorded from problem
 N052: the case $n=d-1$ when the support bounds a uniformly rectifiable domain (for example a Lipschitz graph, or the boundary
-of a two-sided chord-arc domain) --- see the section \emph{Our progress} below.
+of a two-sided chord-arc domain), and every $n$ when the support stays within bounded distance of an $n$-plane and projects onto
+it --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -69,7 +70,7 @@ By the blow-up scheme of \cite{JN14} (and \cite[Proposition~3.1]{JN19} for gener
 verified (passed hostile audit and blind reconstruction) --- partial result, recorded from problem N052.
 
 \begin{quote}
-\textbf{Partial result ($n=d-1$); the problem remains open.}
+\textbf{Partial result; the problem remains open.}
 
 Let $d\ge3$ and $n=d-1$. Let $\mu$ be a non-trivial good $(d-1)$-AD-regular measure on $\R^d$ that is reflectionless for
 the $(d-1)$-Riesz transform. Suppose $\operatorname{supp}\mu=\partial\Omega$ for a UR domain $\Omega$: a nonempty open set
@@ -93,16 +94,25 @@ and the characterization of half-spaces among UR domains by a constant normal.
 The N052 sheet has the full statement and credits, and the results on rotation-invariant measures. For $d=2$ the
 corresponding statement is contained in \cite[Proposition~8.5 of the arXiv version]{JN14}.
 
+\medskip\noindent\emph{Supports near an $n$-plane, for every $n$} (item~(4) of the progress section of problem N052). Let
+$1\le n\le d-1$ and let $\mu$ be a non-trivial $n$-AD-regular measure on $\R^d$ that is reflectionless for the $n$-Riesz transform. If
+$\operatorname{supp}\mu$ stays within bounded distance of an $n$-plane $L$ and its orthogonal projection to $L$ is all of $L$ (for example,
+if it is the graph of a bounded continuous function $\R^n\to\R^{d-n}$), then $\mu=c\,\mathcal H^n|_{L'}$ for an $n$-plane $L'$ parallel to
+$L$. The $L^2(\mu)$ bound in the definition of a good measure is not needed. The proof reads the reflectionless condition as
+the equation $\iint(v(x)-v(y))(f(x)-f(y))|x-y|^{-n-1}\,d\mu(x)\,d\mu(y)=0$ for each coordinate function $v$ orthogonal to $L$, and shows
+that bounded solutions are constant.
+
 \noindent\emph{What remains.}
 \begin{itemize}
-\item $n=d-1$ for supports that do not bound a UR domain, for example one-sided or non-separating supports;
-\item $2\le n\le d-2$.
+\item $n=d-1$ for supports that do not bound a UR domain (for example one-sided or non-separating supports) and are not covered by
+the last statement;
+\item $2\le n\le d-2$ for supports that do not stay within bounded distance of an $n$-plane, or that do not project onto it.
 \end{itemize}
 
 The proofs in this section were generated using Grok Bot using Grok Build.
 
-\noindent Audit record: \texttt{targets/reflectionless-codim-one/AUDIT.md} (hostile audit and blind reconstruction,
-December 2026).
+\noindent Audit records: \texttt{targets/reflectionless-codim-one/AUDIT.md} and
+\texttt{targets/reflectionless-liouville/AUDIT.md} (hostile audits and blind reconstructions, December 2026).
 
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
 \bibitem{JN14} B.~Jaye, F.~Nazarov, \emph{Reflectionless measures and the Mattila--Melnikov--Verdera uniform rectifiability theorem}, in: Geometric Aspects of Functional Analysis, Lecture Notes in Math.\ \textbf{2116}, Springer, Cham, 2014, 199--229; arXiv:1307.1156.
