@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Paper audit 1: "One construction for the two theorems of Beurling and Malliavin"
 
-Audited: `main.tex`, md5 fc4f957e4cc33a319c7f786bef125906 (draft 1, 24 pages, 33 references), at the start and at the end of the audit. 22 December 2026, 03:38–__TIME__ PT. The other auditor's file was not opened.
+Audited: `main.tex`, md5 fc4f957e4cc33a319c7f786bef125906 (draft 1, 24 pages, 33 references), at the start and at the end of the audit. 22 December 2026, 03:38–04:03 PT. The other auditor's file was not opened.
 
 ## 1. Verdict: ACCEPT WITH FIXES
 **FATAL 0, MAJOR 0, MINOR 8.** Every proof was read line by line and re-derived; all are complete and correct. The main claim is right: one construction proves Theorem BM1, the harder half of Theorem BM2 and their product, and neither theorem nor the multiplier theorem is used. The eight fixes concern credit and the wording of claims in the abstract and the introduction (Section 5; `code_audit1/fixes.diff`, tested: applies with `patch -p1`, compiles without warnings, 24 pages).
@@ -55,14 +55,14 @@ The older delicate points are also right: the growth estimate (3.4) in its three
 ## 5. Issues (all MINOR; old and new text in `code_audit1/fixes.diff`)
 - **M1. "Products of majorants of the two classes" (abstract, Section 1.3).** In (1.3) the second factor is not 1_{ℝ∖Λ} but ∏|x−λ|/ℓ(x), which tends to 0 at the points of Λ. A product e^{−ℓ}1_{ℝ∖Λ} is in general not a lower bound of an admissible majorant. New: "by products of a positive majorant as in the first theorem and an explicit factor that vanishes on a discrete set". In the abstract also "The same construction" for "The same formula": for Theorems 1.2 and 1.3 other measures are added to (1.6).
 - **M2. Section 1.5, first reason.** "Positive majorants and zeros enter the formula (1.6) in the same way" is not exact: a Lipschitz weight enters only through L, the set Λ through L and through the measure. New text says this. The sentence on Theorem 1.6 is corrected as in M1.
-- **M3. Missing credit: Redheffer's problem.** On p. 41 of the monograph [Kh2] that is cited here, Khabibullin also writes that Redheffer had posed the problem of a direct proof of Theorem BM2, elementary in a reasonable sense, without the multiplier theorem. This is the second thing that the paper does, so the reader should know that it was asked for. One sentence is added. (The sheet N150 has it.)
+- **M3. Missing credit: Redheffer's problem.** On p. 41 of the monograph [Kh2] that is cited here, Khabibullin also writes that Redheffer had posed the problem of a direct proof of Theorem BM2, elementary in a reasonable sense, without the multiplier theorem. (Redheffer 1972, the source named there, says that an independent proof of his stability theorem "would therefore give a new solution to the completeness problem", and that he had set it as a research problem.) This is the second thing that the paper does, so the reader should know that it was asked for. One sentence is added. (The sheet N150 has it.)
 - **M4. Page numbers.** The quotation begins on p. 728 and ends on p. 729.
 - **M5. Theorem 1.2 as a statement.** For Theorems 1.1 and 1.4 the paper says that the statement follows by multiplication; the same is true for Theorem 1.2 and is not said. Added. "The same formula" becomes "the same construction" in two places.
 - **M6. Section 1.7, on [Iv2].** "There, too, … complex analysis is replaced by real-variable arguments" suggests that this is so here; but the proofs use outer functions, H², Jensen's formula and the Schwarz lemma. The clause is deleted.
 - **M7. Khabibullin's remark.** He writes that the multiplier theorem can be derived from Theorem BM2 "с некоторыми сокращениями" (with some reductions). The restriction is added, and Theorem 1.5 is called a precise form of the remark.
 - **M8. "One first constructs a nonzero function of the Cartwright class."** Not true for [Kh1]: the introduction there says that the proof avoids the constructive step; the existence is proved without a construction. "Finds" for "constructs", and half a sentence on [Kh1].
 
-*Optional, not in the diff.* (a) In Theorem 1.6(ii) one can take c = 1 (replace ℓ by ℓ+log(1/c) if c < 1). (b) About ten displayed formulas have numbers that are never used, for instance (1.1), (5.1), (7.2), (7.4). (c) In Section 1.6 the survey of Y. Belov and V. Havin (arXiv:1309.7130) could be named next to [MNH, §3.4]; the companion paper cites it.
+*Optional, not in the diff.* (a) In Theorem 1.6(ii) one can take c = 1 (replace ℓ by ℓ+log(1/c) if c < 1). (b) The formula numbers (1.1), (5.1), (7.2), (7.4) are never used. (c) In Section 1.6 the survey of Y. Belov and V. Havin (arXiv:1309.7130) could be named next to [MNH, §3.4]; the companion paper cites it.
 
 ## 6. Citations compared with the originals
 | Reference | Opened | Result |
@@ -77,19 +77,21 @@ The older delicate points are also right: the growth estimate (3.4) in its three
 | [KTK] (through arXiv:1104.2683), [KhKh] (arXiv) | yes (statements) | as described |
 | [Be] Theorem 2; [BaHa] Theorems 1.1, 1.2; [Po1] Theorem 4, §5.5 | yes | as described |
 | [Po3], [Li] | yes (passages on BM2) | both use the multiplier theorem |
-| [BM1], [BM2], [Ko3], [Ko4], [Ko6], [HJ], [Mal], [dB], [Re] | no | [Re]: I know Theorem 78 and the remark only through [Kh2] and the sheet |
+| [Re] (published text), Theorem 78 and the remark after it, introduction | yes | "It is not hard to show that Theorem 78 implies Theorem 77 …; This makes it appear doubtful that an elementary proof of Theorem 78 will be found": as described. The introduction calls the multiplier theorem "indispensable for final determination of the completeness interval" |
+| [Va1] (introduction), [BNS] (through [Iv2]) | yes | as described |
+| [BM1], [BM2], [Ko3], [Ko4], [Ko6], [HJ], [Ma], [dB], [Du], [Ga], [Po2], [Va2] | no | |
 | [Iv1] Theorems 1.3, 1.7; [Iv2] | yes | numbers and contents agree with the final versions |
 
-Bibliographic data: all 22 DOIs agree with the registry except that the one of [Re] could not be queried (server limit). Every reference is cited, no citation is undefined.
+Bibliographic data: all 22 DOIs agree with the registry. [BNS] has the DOI 10.7146/math.scand.a-14448, which could be added. Every reference is cited, no citation is undefined.
 
 ## 7. Novelty
-Searched on 22 December 2026: 12 arXiv queries (the two theorems with density, multiplier, majorant, zeros; completeness of exponentials; radius of completeness; admissible majorants), and the works citing or neighbouring the source that are listed above. The closest recent items: B. N. Khabibullin, E. G. Kudasheva, arXiv:2210.09406 (multiplier theorem with a subharmonic majorant, after averaging or off an exceptional set; it uses the multiplier theorem and does not treat prescribed zeros); A. Bergman, arXiv:2509.21229 (cited). No common proof of the two theorems, no proof of the harder half of Theorem BM2 without the multiplier theorem, and no statement like Theorem 1.3 or Theorem 1.6 was found. The paragraph "What is new" is fair.
+Searched on 22 December 2026: two web searches and 12 arXiv queries (the two theorems with density, multiplier, majorant, zeros; completeness of exponentials; radius of completeness; admissible majorants), and the works citing or neighbouring the source that are listed above. The closest recent items: B. N. Khabibullin, E. G. Kudasheva, arXiv:2210.09406 (multiplier theorem with a subharmonic majorant, after averaging or off an exceptional set; it uses the multiplier theorem and does not treat prescribed zeros); A. Bergman, arXiv:2509.21229 (cited). No common proof of the two theorems, no proof of the harder half of Theorem BM2 without the multiplier theorem, and no statement like Theorem 1.3 or Theorem 1.6 was found. The paragraph "What is new" is fair.
 
 ## 8. House style
 Author line and pdfauthor are exactly "Curated by Paata Ivanisvili". The disclosure sentence stands once, in the unnumbered Acknowledgments. No other names of products, companies, models or assistants, no e-mail addresses, no internal jargon. The build has no warnings and no overfull lines.
 
 ## 9. Numerical tests (evidence only; `code_audit1/check_new_lemmas.py`)
-Lemma 10.1 and the measure in Lemma 10.2 on 1800 random configurations (up to 39 zeros per period, near and far from the line, with clusters): all inequalities hold, with a margin. Lemma 8.1 on random families and on families that accumulate at a point on up to 240 dyadic scales, where only 15 per cent of the intervals are kept: share of the squares ≥ ½, sum ≤ 12.6 (bound 40π). Kernel identity (2.12): error 10⁻⁶.
+Lemma 10.1 and the measure in Lemma 10.2 on 1800 random configurations (up to 39 zeros per period, near and far from the line, with clusters): all inequalities hold, with a margin. Lemma 8.1 on random families and on families that accumulate at a point on up to 240 dyadic scales, where only 15 per cent of the intervals are kept: share of the squares ≥ ½, sum ≤ 12.6 (bound 40π). Kernel identity (2.11): error 10⁻⁶.
 
 ## 10. Not checked
 The books and papers marked "no" in Section 6; the text of [Be] beyond Theorem 2.

@@ -86,7 +86,7 @@ $H$ denotes powers of two, $K=K(H)=H^{\varepsilon_1}$, $\delta=\delta(H)=KH^{-1/
 
 (5.2) $H\ge H_0$, $\ u\le U\le H^{\varepsilon_1/10}$, $\ D_i\le H^{\varepsilon_1/10}$.
 
-(In A, Proposition 4.1, the integer $B\ge10$ is arbitrary; the constants there depend on $B$, which is now absolute.) Constants in the *geometric* statements (Sections 6, 7) are absolute. Constants $C$ in the *analytic* statements may depend on $\chi,k,\varepsilon$; they occur only as factors, never in a condition "$H$ is large".
+(In A, Proposition 4.1, the integer $B\ge10$ is arbitrary; the constants there depend on $B$, which is now absolute.) Constants in the *geometric* statements (Sections 6, 7) are absolute. Constants $C$ in the *analytic* statements may depend on $\chi,k,\varepsilon$; they occur only as factors, never in a condition "$H$ is large". $c_4>0$ denotes small constants of the same kind, which may change from line to line.
 
 **5.3 Packets.** $\partial^\alpha_\omega$ denotes products of $|\alpha|$ rotation fields $\omega_a\partial_b-\omega_b\partial_a$ on $S$. A function $G(\omega,t)=g(\omega,t-\pi_\omega(P))$ on $S\times\mathbb R$ is a *packet at $P$ of order $D\ge1$* if $g(\omega,\cdot)$ has frequencies in $[c_0/2,2C_0]$ and $|\partial_\omega^\alpha g(\omega,x)|\le C_{\alpha,N}D^{|\alpha|}(1+|x|)^{-N}$ for all $\alpha,N$, with fixed constants $C_{\alpha,N}$. If $|\partial^\alpha a(\omega)|\le C_\alpha D^{|\alpha|}$ then $aG$ is a packet of order $D$ again. For packets $G,G'$ at $P,P'$ of order $\le D$ put $\Delta=P'-P=(\Delta y,\Delta r)$, $h(\omega)=\pi_\omega(\Delta)=\Delta r+\langle\Delta y,\omega\rangle$. By Plancherel in $t$
 
@@ -113,7 +113,7 @@ Two points $P,P'\in\mathbb R^4$ *interact at $\tau\in\Theta(H)$* if $|(\Delta y)
 
 *Proof.* In (5.3) $b$ is replaced by $b_\tau=\chi_\tau^2b$, supported in a cap of area $\le C\delta^2$, $|\partial_\omega^\alpha\partial_\rho^lb_\tau|\le C\delta^{-|\alpha|}$. This gives the first bound in (i). Let $v=|(\Delta y)_{\perp\omega_\tau}|$. On the cap $|(\Delta y)_{\perp\omega}-(\Delta y)_{\perp\omega_\tau}|\le4\delta|\Delta y|$.
 
-(A) *If $v\ge16\delta|\Delta y|$*, then $v/2\le|\nabla h|\le2v$ on the cap; in a variable $\omega'$ with $\omega\approx\omega_\tau+\delta\omega'$ the phase has gradient $\ge c\delta v$, higher derivatives $O(\delta^2|\Delta y|)=O(\delta v)$, and the amplitude has bounded derivatives; so $\mathsf k_\tau\le C_N\delta^2(1+\delta v)^{-N}$. (B) *If $|h|\ge h_0$ on the cap*, integrations by parts in $\rho$ give $\mathsf k_\tau\le C_N\delta^2(1+h_0)^{-N}$.
+(A) *If $v\ge16\delta|\Delta y|$*, then $v/2\le|\nabla h|\le2v$ on the cap; in a variable $\omega'$ with $\omega\approx\omega_\tau+\delta\omega'$ the phase has gradient $\ge c_4\delta v$, higher derivatives $O(\delta^2|\Delta y|)=O(\delta v)$, and the amplitude has bounded derivatives; so $\mathsf k_\tau\le C_N\delta^2(1+\delta v)^{-N}$. (B) *If $|h|\ge h_0$ on the cap*, integrations by parts in $\rho$ give $\mathsf k_\tau\le C_N\delta^2(1+h_0)^{-N}$.
 
 Let $|\Delta|\le4H$ and suppose that $P,P'$ do not interact at $\tau$. If $v>K^3H^{1/2}$, then $16\delta|\Delta y|\le64KH^{1/2}\le v$, and (A) with $\delta v\ge K^4$ gives $\mathsf k_\tau\le C_NK^{-4N}$. If $v\le K^3H^{1/2}$ and $|h(\omega_\tau)|>K^5$, then on the cap $|h(\omega)-h(\omega_\tau)|\le3\delta(K^3H^{1/2}+4\delta|\Delta y|)\le3K^4+48K^2\le K^5/2$, so (B) with $h_0=K^5/2$ applies. As $K=H^{\varepsilon_1}$ and $N$ is arbitrary, (i) follows for $|\Delta|\le4H$. The same computation shows: if $P,P'$ interact at $\tau$, then $|h|\le2K^5$ on the cap of $\tau$. Since $h(\omega)=\Delta r+|\Delta y|\langle\omega,\Delta y/|\Delta y|\rangle$, the set $\{|h|\le2K^5\}$ has measure $\le CK^5/|\Delta y|\le CK^5/|\Delta|$ if $|\Delta y|\ge|\Delta r|/2$; if $|\Delta y|<|\Delta r|/2$ it is empty unless $|\Delta|\le6K^5$, and then the bound is trivial. By bounded overlap (ii) follows for $|\Delta|\le4H$.
 
@@ -129,11 +129,11 @@ Let now $|\Delta r|\le H$ and $|\Delta|>4H$. Then $|\Delta y|\ge\frac34|\Delta|>
 
 Then $\int\!\!\int|\mathcal VG|\sigma^2d\sigma d\nu\le C\int(1+\alpha/\delta)^{-4}d\nu\int_{r/2}^\infty\sigma(1+|\sigma-r|)^{-4}d\sigma\le C\delta^2r$. Note $\sigma\delta^2\ge1/2$.
 
-*$\alpha\ge8\delta$.* For $|\omega-\theta|\le2\delta$ we have $\frac34\alpha\le\min(|\nu-\omega|,|\nu+\omega|)\le\frac54\alpha$, so $|\nu_{\perp\omega}|\ge\alpha/2$. With $\omega\approx\theta+\delta\omega'$ the phase $\rho\sigma\langle\nu,\omega\rangle$ has gradient $\ge c\mu$, $\mu=\sigma\alpha\delta\ge4$, and higher derivatives $O(\sigma\delta^2)=O(\mu)$. So integrations by parts in $\omega$ give a factor $C_N\mu^{-N}$. Further $\langle\nu,\omega\rangle=\pm(1-|\nu\mp\omega|^2/2)$, hence $|\sigma\langle\nu,\omega\rangle-r|\ge|\sigma-r|-\sigma\alpha^2$ in both cases. If $|\sigma-r|\ge2\sigma\alpha^2$, additional integrations by parts in $\rho$ give the factor $C(1+|\sigma-r|)^{-4}$. If $|\sigma-r|<2\sigma\alpha^2$, then $1+|\sigma-r|\le1+4\sigma\alpha^2\cdot\sigma\delta^2\le5\mu^2$. So $|\mathcal VG|\le C\delta^2\mu^{-4}(1+|\sigma-r|)^{-4}$ in both cases, and $\mu^{-4}=(\sigma\delta^2)^{-4}(\alpha/\delta)^{-4}\le8(\sigma\delta^2)^{-1}(\alpha/\delta)^{-4}$. This is (5.4).
+*$\alpha\ge8\delta$.* For $|\omega-\theta|\le2\delta$ we have $\frac34\alpha\le\min(|\nu-\omega|,|\nu+\omega|)\le\frac54\alpha$, so $|\nu_{\perp\omega}|\ge\alpha/2$. With $\omega\approx\theta+\delta\omega'$ the phase $\rho\sigma\langle\nu,\omega\rangle$ has gradient $\ge c_4\mu$, $\mu=\sigma\alpha\delta\ge4$, and higher derivatives $O(\sigma\delta^2)=O(\mu)$. So integrations by parts in $\omega$ give a factor $C_N\mu^{-N}$. Further $\langle\nu,\omega\rangle=\pm(1-|\nu\mp\omega|^2/2)$, hence $|\sigma\langle\nu,\omega\rangle-r|\ge|\sigma-r|-\sigma\alpha^2$ in both cases. If $|\sigma-r|\ge2\sigma\alpha^2$, additional integrations by parts in $\rho$ give the factor $C(1+|\sigma-r|)^{-4}$. If $|\sigma-r|<2\sigma\alpha^2$, then $1+|\sigma-r|\le1+4\sigma\alpha^2\cdot\sigma\delta^2\le5\mu^2$. So $|\mathcal VG|\le C\delta^2\mu^{-4}(1+|\sigma-r|)^{-4}$ in both cases, and $\mu^{-4}=(\sigma\delta^2)^{-4}(\alpha/\delta)^{-4}\le8(\sigma\delta^2)^{-1}(\alpha/\delta)^{-4}$. This is (5.4).
 
 *$\alpha=|\nu+\theta|<8\delta$.* Then $\langle\nu,\omega\rangle\le-1/2$, the $\rho$-derivative of the phase is $\ge r+\sigma/2$ in absolute value, and $|\mathcal VG|\le C\delta^2(\sigma+r)^{-9}$.
 
-*$\alpha=|\nu-\theta|<8\delta$.* Use the coordinates $v\perp\nu$ of the proof of Lemma 5.2. The amplitude $\tilde b(v,\rho)$ is supported in $|v|\le10\delta$, $|\partial_v^\beta\partial_\rho^l\tilde b|\le C\delta^{-|\beta|}$. With $v=\delta v'$, $\lambda=\rho\sigma\delta^2\ge c$,
+*$\alpha=|\nu-\theta|<8\delta$.* Use the coordinates $v\perp\nu$ of the proof of Lemma 5.2. The amplitude $\tilde b(v,\rho)$ is supported in $|v|\le10\delta$, $|\partial_v^\beta\partial_\rho^l\tilde b|\le C\delta^{-|\beta|}$. With $v=\delta v'$, $\lambda=\rho\sigma\delta^2\ge c_4$,
 $$\mathcal VG=\int e(\rho(\sigma-r))\,\delta^2\Bigl[\int\tilde b(\delta v',\rho)e(-\lambda|v'|^2/2)dv'\Bigr]d\rho,\qquad[\dots]=(i\lambda)^{-1}\int F[\tilde b(\delta\,\cdot,\rho)](\zeta)e(|\zeta|^2/(2\lambda))d\zeta .$$
 So $[\dots]$ and its $\rho$-derivatives are $O((\sigma\delta^2)^{-1})$, and four integrations by parts in $\rho$ give $|\mathcal VG|\le C\sigma^{-1}(1+|\sigma-r|)^{-4}$. $\square$
 
@@ -153,13 +153,13 @@ and let $b(P)=\#\{\tau\in\Theta:P\sim_\tau Y\text{ for some }Y\in B\}$. Then $\s
 
 By (6.1), $\omega_\tau$ has distance $\le CH^{-1/2+2\eta}$ from $\omega_0(P,Y)=-\operatorname{sgn}(\Delta r)\Delta y/|\Delta y|$. So for given $P,Y$ there are at most $CH^{4\eta}$ such $\tau$. Moreover $\#\Theta\le CH$, and for $\rho>0$ at most $CH(\rho+H^{-1/2})$ points of $\Theta$ lie in a band $\{\omega\in S:|\langle\omega,\nu\rangle-s|\le\rho\}$, at most $C(1+H\rho^2)$ in a ball of radius $\rho$.
 
-*Step 1: many common partners.* Call $P$ *rich* if $b(P)\ge H^{1-c}$; let $A_r$ be the set of rich points and $m=\#A_r$. Suppose $m\ge1$. For $P\in A_r$ choose for each contacted $\tau$ one $Y$ with $P\sim_\tau Y$. The set $\Gamma(P)\subset B$ of the chosen $Y$ has $\#\Gamma(P)\ge cH^{-4\eta}b(P)\ge cH^{1-c-4\eta}$, and there is an injective map $Y\mapsto\tau(P,Y)$ from $\Gamma(P)$ to $\Theta$ with $P\sim_{\tau(P,Y)}Y$. In particular
+*Step 1: many common partners.* Call $P$ *rich* if $b(P)\ge H^{1-c}$; let $A_r$ be the set of rich points and $m=\#A_r$. Suppose $m\ge1$. For $P\in A_r$ choose for each contacted $\tau$ one $Y$ with $P\sim_\tau Y$. The set $\Gamma(P)\subset B$ of the chosen $Y$ has $\#\Gamma(P)\ge c_4H^{-4\eta}b(P)\ge c_4H^{1-c-4\eta}$, and there is an injective map $Y\mapsto\tau(P,Y)$ from $\Gamma(P)$ to $\Theta$ with $P\sim_{\tau(P,Y)}Y$. In particular
 
 (6.3) if $A_r\ne\emptyset$, then $\#B\ge H^{1-2c}$.
 
 By the Cauchy–Schwarz inequality
-$$\sum_{P,X\in A_r}\#(\Gamma(P)\cap\Gamma(X))=\sum_{Y\in B}\#\{P\in A_r:Y\in\Gamma(P)\}^2\ge\frac{(\sum_{P\in A_r}\#\Gamma(P))^2}{\#B}\ge cm^2H^{1-2c-9\eta}.$$
-So there is $P\in A_r$ with $\sum_{X\in A_r}\#(\Gamma(P)\cap\Gamma(X))\ge cmH^{1-2c-9\eta}$. As each term is $\le\#\Theta\le CH$, the set $\mathcal X$ of those $X\in A_r$ with $\#(\Gamma(P)\cap\Gamma(X))\ge H^{1-3c}$ satisfies $\#\mathcal X\ge mH^{-3c}$. Fix this $P$. For $X\in\mathcal X$ put $x=X-P$. For $Y\in\Gamma(P)\cap\Gamma(X)$ put $v=v_Y=Y-P$, $\omega_Y=\omega_{\tau(P,Y)}$; the directions $\omega_Y$ are different for different $Y$. By (6.2) for $(P,Y)$ and $(X,Y)$, $Q_L(v)$ and $Q_L(v-x)$ are $O(H^{1+2\eta})$, hence
+$$\sum_{P,X\in A_r}\#(\Gamma(P)\cap\Gamma(X))=\sum_{Y\in B}\#\{P\in A_r:Y\in\Gamma(P)\}^2\ge\frac{(\sum_{P\in A_r}\#\Gamma(P))^2}{\#B}\ge c_4m^2H^{1-2c-9\eta}.$$
+So there is $P\in A_r$ with $\sum_{X\in A_r}\#(\Gamma(P)\cap\Gamma(X))\ge c_4mH^{1-2c-9\eta}$. As each term is $\le\#\Theta\le CH$, the set $\mathcal X$ of those $X\in A_r$ with $\#(\Gamma(P)\cap\Gamma(X))\ge H^{1-3c}$ satisfies $\#\mathcal X\ge mH^{-3c}$. Fix this $P$. For $X\in\mathcal X$ put $x=X-P$. For $Y\in\Gamma(P)\cap\Gamma(X)$ put $v=v_Y=Y-P$, $\omega_Y=\omega_{\tau(P,Y)}$; the directions $\omega_Y$ are different for different $Y$. By (6.2) for $(P,Y)$ and $(X,Y)$, $Q_L(v)$ and $Q_L(v-x)$ are $O(H^{1+2\eta})$, hence
 
 (6.4) $2\langle x,v_Y\rangle_L=Q_L(x)+O(H^{1+2\eta})$ for all $Y\in\Gamma(P)\cap\Gamma(X)$.
 
@@ -240,9 +240,9 @@ Put $K_j=K(H_j)$, $\delta_j=\delta(H_j)=H_j^{\varepsilon_1-1/2}$, $\Theta_j=\The
 
 *Bad planks.* For $1\le j\le J$, $\tau\in\Theta_j$ and $P\in S_L$ the plank $T_\tau(P)$ is *bad for $P$* if
 
-($\alpha$) the set $T_\tau(P)\cap Q_j(P)\cap S_L$ contains two points of distance $\ge H_j^{1-4\gamma}$,
+(B1) the set $T_\tau(P)\cap Q_j(P)\cap S_L$ contains two points of distance $\ge H_j^{1-4\gamma}$,
 
-or if $j=J$ and one of the conditions ($\beta$), ($\gamma$) of Section 9 holds (they depend only on $T_\tau(P)$). This depends only on the set $T_\tau(P)\cap Q_j(P)$, not on $P$ in it. Otherwise it is *good*. Put
+or if $j=J$ and one of the conditions (B2), (B3) of Section 9 holds (they depend only on $T_\tau(P)$). This depends only on the set $T_\tau(P)\cap Q_j(P)$, not on $P$ in it. Otherwise it is *good*. Put
 $$\psi_P^{(j)}=\sum_{\tau\in\Theta_j:\,T_\tau(P)\text{ good}}\chi_\tau^2,\qquad\Psi_P^{(j)}=\prod_{l=1}^j\psi_P^{(l)},\qquad\Psi_P=\Psi_P^{(J)},\qquad\Psi_P^{(0)}=1 .$$
 These functions of $\omega$ have values in $[0,1]$. By 5.5, (8.3) and (5.2), $\Psi_P^{(j)}$ has derivatives $O(\delta_j^{-|\alpha|})$, and $\Psi_P^{(j)}G_P$ is a packet at $P$ of order $C\delta_j^{-1}$, $0\le j\le J$ (with $\delta_0^{-1}$ replaced by $D_i$ for $j=0$; note $D_i\le\delta_1^{-1}$), with constants independent of $J,L,w$ and of all translations.
 
@@ -264,11 +264,66 @@ $\sum''$ over the pairs $P,P'\in S_L\cap Q\cap T$ with $|P-P'|<H^{1-4\gamma}$ in
 
 $\sum'$ over $P,P'\in S_L\cap Q'$ with $T_\tau(P)\ne T_\tau(P')$. (For $j<J$ the $Q'\subset Q$ form a partition of $Q$; for $j=J$ they form a partition of $\mathbb R^4$.) Since $\sum_\tau\|\chi_\tau F_{Q'}\|^2=\|F_{Q'}\|^2$, the asserted inequality holds with
 $$\mathcal R_j=\sum_{P\in S_L}\sum_{P'\in\mathcal A(P)}\sum_{\tau\in\Theta}\mathsf k_\tau(P,P')\bigl(2\cdot\mathbf 1[T_\tau(P)\ne T_\tau(P')]+\mathbf 1[|P-P'|<H^{1-4\gamma},\,Q_{j-1}(P)\ne Q_{j-1}(P')]\bigr),$$
-$\mathcal A(P)=\{P'\in S_L:P'\ne P\}$ if $j=J$, and $\mathcal A(P)=\{P'\in S_L:P'\neq P,|P'-P|\le2H\}$ if $j<J$. ($G'_P$ is a packet of order $\le C\delta^{-1}$, so $|\langle\chi_\tau G'_P,\chi_\tau G'_{P'}\rangle|\le\mathsf k_\tau(P,P')$; here $Q_{j-1}(P)$ denotes the cube of $\mathcal D^w_{H_{j-1}}$.) The numbers $\mathsf k_\tau(P,P')$ are not random. If $P,P'$ interact at $\tau$, then $|((\Delta y)_{\perp\omega_\tau}|\le K^3H^{1/2}$, $|\pi_{\omega_\tau}(\Delta)|\le K^5$, and therefore the probability of $T_\tau(P)\ne T_\tau(P')$ is at most $2K^3H^{1/2}/(M_1H^{1/2})+K^5/M_1\le3K^{-15}$. The pairs which do not interact contribute at most $C\#S_L$ times $H^{-1}$, by Lemma 5.3 (i) as in the proof of (iii). By (8.1), (8.3), for $|P-P'|<H^{1-4\gamma}$ the probability of $Q_{j-1}(P)\ne Q_{j-1}(P')$ is at most $2H^{1-4\gamma}/H^{1-\gamma}=2H^{-3\gamma}$. With Lemma 5.3 (iii) the expectation of $\mathcal R_j$ is at most
+$\mathcal A(P)=\{P'\in S_L:P'\ne P\}$ if $j=J$, and $\mathcal A(P)=\{P'\in S_L:P'\neq P,|P'-P|\le2H\}$ if $j<J$. ($G'_P$ is a packet of order $\le C\delta^{-1}$, so $|\langle\chi_\tau G'_P,\chi_\tau G'_{P'}\rangle|\le\mathsf k_\tau(P,P')$; here $Q_{j-1}(P)$ denotes the cube of $\mathcal D^w_{H_{j-1}}$.) The numbers $\mathsf k_\tau(P,P')$ are not random. If $P,P'$ interact at $\tau$, then $|(\Delta y)_{\perp\omega_\tau}|\le K^3H^{1/2}$, $|\pi_{\omega_\tau}(\Delta)|\le K^5$, and therefore the probability of $T_\tau(P)\ne T_\tau(P')$ is at most $2K^3H^{1/2}/(M_1H^{1/2})+K^5/M_1\le3K^{-15}$. The pairs which do not interact contribute at most $C\#S_L$ times $H^{-1}$, by Lemma 5.3 (i) as in the proof of (iii). By (8.1), (8.3), for $|P-P'|<H^{1-4\gamma}$ the probability of $Q_{j-1}(P)\ne Q_{j-1}(P')$ is at most $2H^{1-4\gamma}/H^{1-\gamma}=2H^{-3\gamma}$. With Lemma 5.3 (iii) the expectation of $\mathcal R_j$ is at most
 $$C\#S_L\bigl(K^6K^{-15}+H^{-1}+K^6H^{-3\gamma}\bigr)\le CH^{-\varepsilon_1}\#S_L,$$
-since $7\varepsilon_1<3\gamma$ ($\varepsilon_1=\gamma\cdot20/(8\cdot10^4)$). $\square$
+since $7\varepsilon_1<3\gamma$ (indeed $\varepsilon_1=\gamma/4000$). $\square$
 
-**Lemma 8.2 (cost of ($\alpha$)).** For every value of the translations
-$$\sum_{P\in S_L}\sum_{j=1}^J\delta_j^2\,\#\{\tau\in\Theta_j:T_\tau(P)\text{ is bad for $P$ by }(\alpha)\}\le CX_i^{-c/2}\#S_L .$$
+**Lemma 8.2 (cost of (B1)).** For every value of the translations
+$$\sum_{P\in S_L}\sum_{j=1}^J\delta_j^2\,\#\{\tau\in\Theta_j:T_\tau(P)\text{ is bad for $P$ by (B1)}\}\le CX_i^{-c/2}\#S_L .$$
 
-*Proof.* Let $H=H_j$ and let $T=T_\tau(P)$ be bad by ($\alpha$): there are $P_1,P_2\in T\cap Q_j(P)\cap S_L$ with $|P_1-P_2|\ge H^{1-4\gamma}$. Then $|P_l-P|\ge\frac12H^{1-4\gamma}\ge H^{1-\eta}$ for $l=1$ or $l=2$ (as $4\gamma<\eta$), and by (7.2) $|((P_l-P)_y)_{\perp\omega_\tau}|\le2M_1H^{1/2}\le H^{1/2+\eta}$, $|\pi_{\omega_\tau}(P_l-P)|\le M_1\le H^\eta$. So $P\sim_\tau P_l$ in the sense of Lemma 6.1, with $\Theta=\Theta_j$ (which is $H^{-1/2}$-separated). If $j<J$ we apply Lemma 6.1 to $A=B=S_L\cap Q$ for each $Q\in\mathcal D^w_{H}$: $A$ has at most $2u\cdot2H\le H^{1+\eta}$ points and satisfies the density hypothesis, by (5.1) and (5.2). If $j=J$, $H=L$, then $|P_l-P|\le4L$ by (7.2), and we apply it to $A=S_L\cap Q$, $B=S_L\cap Q^*$ for the $Q\in\mathcal D^w_L$, where $Q^*$ is the concentric cube of side $9L$; again $\#B\le CuL\le L^{1+\eta}$, and the $Q^*$ have bounded overlap. In all cases $\sum_{P\in S_L}\#\{\tau\in\Theta_j:\dots\}\le CH_j^{1-c}\#S_L$. Multiply by $\delta_j^2=H_j^{2\varepsilon_1-1}$ and sum over $j$: $\sum_jH_j^{-c+2\varepsilon_1}\le CX_i^{-c/2}$ by (8.3). $\square$
+*Proof.* Let $H=H_j$ and let $T=T_\tau(P)$ be bad by (B1): there are $P_1,P_2\in T\cap Q_j(P)\cap S_L$ with $|P_1-P_2|\ge H^{1-4\gamma}$. Then $|P_l-P|\ge\frac12H^{1-4\gamma}\ge H^{1-\eta}$ for $l=1$ or $l=2$ (as $4\gamma<\eta$), and by (7.2) $|((P_l-P)_y)_{\perp\omega_\tau}|\le2M_1H^{1/2}\le H^{1/2+\eta}$, $|\pi_{\omega_\tau}(P_l-P)|\le M_1\le H^\eta$. So $P\sim_\tau P_l$ in the sense of Lemma 6.1, with $\Theta=\Theta_j$ (which is $H^{-1/2}$-separated). If $j<J$ we apply Lemma 6.1 to $A=B=S_L\cap Q$ for each $Q\in\mathcal D^w_{H}$: $A$ has at most $2u\cdot2H\le H^{1+\eta}$ points and satisfies the density hypothesis, by (5.1) and (5.2). If $j=J$, $H=L$, then $|P_l-P|\le4L$ by (7.2), and we apply it to $A=S_L\cap Q$, $B=S_L\cap Q^*$ for the $Q\in\mathcal D^w_L$, where $Q^*$ is the concentric cube of side $9L$; again $\#B\le CuL\le L^{1+\eta}$, and the $Q^*$ have bounded overlap. In all cases $\sum_{P\in S_L}\#\{\tau\in\Theta_j:\dots\}\le CH_j^{1-c}\#S_L$. Multiply by $\delta_j^2=H_j^{2\varepsilon_1-1}$ and sum over $j$: $\sum_jH_j^{-c+2\varepsilon_1}\le CX_i^{-c/2}$ by (8.3). $\square$
+
+## 9. All radius scales; proof of Proposition 5.1
+
+**9.1 The conditions (B2), (B3).** Split the powers of two $L\ge L_0$ into 7 classes according to $\log_2L$ mod 7; two different members of a class have ratio $\ge128$. Let $t<L$ belong to one class. The pair is *near* if $t\ge L^{1-c'}$, and *far* if $t<L^{1-c'}$. For given $L$ let $\mathcal N(L)$ be the union of the $S_t$, $t\ge L_0$ in the class of $L$, $L^{1-c'}\le t<L$, and $\mathcal F(L)$ the union of the $S_{L'}$, $L'$ in the class of $L$, $L'>L^{1/(1-c')}$. The two conditions announced in 8.2 for $j=J$, $\tau\in\Theta_J=\Theta(L)$, $T=T_\tau(P)$, $P\in S_L$, are:
+
+(B2) there are $P_1\in T\cap S_L$ and $Y\in S_t\subset\mathcal N(L)$ with $\mathsf h(P_1,Y)\le t^{\varepsilon_2}$, $|\omega_0(P_1,Y)-\omega_\tau|\le4t^{\varepsilon_2}L^{-1/2}$;
+
+(B3) there are $P_1\in T\cap S_L$ and $Y\in\mathcal F(L)$ with $\mathsf h(P_1,Y)\le L^{\varepsilon_2}$, $|\omega_0(P_1,Y)-\omega_\tau|\le3\delta(L)$.
+
+So for a near pair of scales the planks of the *larger* spheres are deleted, for a far pair those of the *smaller* spheres. In both cases the tolerance is a power of the smaller scale.
+
+**Lemma 9.1 (cost of (B2), (B3)).** For all values of the translations
+$$\sum_{L\ge L_0}L^2\delta(L)^2\sum_{P\in S_L}\#\{\tau\in\Theta(L):T_\tau(P)\text{ is bad for $P$ by (B2) or (B3)}\}\le CL_0^{-\varepsilon_2/8}M .$$
+
+*Proof.* Note $L^2\delta(L)^2=L^{1+2\varepsilon_1}$. *(B2).* By Lemma 7.2 (i) $P\sim_\tau Y$ for some $Y\in\mathcal N(L)$ with $|P-Y|\le CL$, in the sense of Lemma 6.1 with $H=L$. For $Q\in\mathcal D_L$ let $A=S_L\cap Q$ and $B=\mathcal N(L)\cap Q^*$, $Q^*$ the concentric cube of side $CL$. By (5.1) for the scale $t$, $\#B\le\sum_tCut(L/t)^3\le CuL^{1+2c'}\le L^{1+\eta}$. So Lemma 6.1 gives at most $L^{1-c}(\#A+\#B)$ pairs $(P,\tau)$ with $P\in A$. Sum over $Q$ (bounded overlap of the $Q^*$):
+$$L^{1+2\varepsilon_1}\cdot CL^{1-c}\Bigl(\#S_L+\sum_t\#S_t\Bigr)\le CL^{-c+2\varepsilon_1+2c'}\Bigl(M_L+\sum_{L^{1-c'}\le t<L}M_t\Bigr),$$
+because $L^2\le L^{2c'}t^2$. The exponent is $\le-c/2$. Summing over $L\ge L_0$ first, each $M_t$ receives $\sum_{L\ge t}L^{-c/2}\le Ct^{-c/2}$; total $\le CL_0^{-c/2}M$.
+
+*(B3).* By Lemma 7.2 (ii) the pair $(P,Y)$ has $\mathsf h(P,Y)\le L^{2\varepsilon_2}$, $|\omega_0(P,Y)-\omega_\tau|\le4\delta(L)$. For $Q\in\mathcal D_L$ let $A=S_L\cap Q$ and let $\mathcal Y_Q$ be the set of the $Y\in\mathcal F(L)$ with $\mathsf h(P,Y)\le L^{2\varepsilon_2}$ for at least one $P\in A$. By Lemma 7.1 there are at most $L^{1-\varepsilon_2/3}(\#A+\#\mathcal Y_Q)$ pairs $(P,\tau)$ with $P\in A$. If $Y=(y_Y,r_Y)\in\mathcal Y_Q\cap S_{L'}$ and $P=(y,r)\in A$ is as above, then $||y-y_Y|-r_Y|\le r+L^{2\varepsilon_2}\le3L$; hence $Q\subset\{(y',r'):||y'-y_Y|-r_Y|\le5L,\ |r'|\le4L\}$, a set of volume $\le CL'^2L^2$. So $Y$ belongs to at most $C(L'/L)^2$ of the sets $\mathcal Y_Q$, and $\sum_QL^2\#\mathcal Y_Q\le C\sum_{L'}L'^2\#S_{L'}\le CM$. Therefore the contribution of $L$ is at most
+$$L^{1+2\varepsilon_1}\cdot L^{1-\varepsilon_2/3}\sum_Q(\#A+\#\mathcal Y_Q)\le CL^{-\varepsilon_2/3+2\varepsilon_1}(M_L+M)\le CL^{-\varepsilon_2/4}M .$$
+Sum over the powers of two $L\ge L_0$. $\square$
+
+**Lemma 9.2 (different scales).** Let $t<L$ be in one class, $t\ge L_0$, $P\in S_L$, $Y\in S_t$. For every $N$, $|\langle\Psi_PG_P,\Psi_YG_Y\rangle|\le C_NL^{-1}(t^{\varepsilon_2}+\mathsf h(P,Y))^{-N}$.
+
+*Proof.* Here $|\Delta|\ge|\Delta r|\ge L-2t\ge\frac{63}{64}L$. The packets have orders $C\delta(L)^{-1}$, $C\delta(t)^{-1}$, both $\le C|\Delta|^{1/2}$. If $\mathsf h\ge t^{\varepsilon_2}$, use Lemma 5.2 (i). Let $\mathsf h<t^{\varepsilon_2}=:K'$; then $\Delta y\ne0\neq\Delta r$ and $\omega_0=\omega_0(P,Y)$ is defined. I show that one of $\Psi_P,\Psi_Y$ vanishes for $|\omega-\omega_0|\le K'|\Delta|^{-1/2}$; then Lemma 5.2 (ii) gives the claim.
+
+*Near pair.* Let $|\omega-\omega_0|\le K'|\Delta|^{-1/2}\le1.01K'L^{-1/2}$ and $\chi_\tau(\omega)\ne0$, $\tau\in\Theta(L)$. Then $|\omega_\tau-\omega_0|\le2\delta(L)+1.01K'L^{-1/2}\le4K'L^{-1/2}$, since $\delta(L)=L^{\varepsilon_1}L^{-1/2}$ and $L^{\varepsilon_1}\le L^{(1-c')\varepsilon_2}\le t^{\varepsilon_2}=K'$. So $T_\tau(P)$ is bad by (B2) (with $P_1=P$), and $\tau$ does not occur in $\psi_P^{(J)}$. Hence $\Psi_P(\omega)=0$.
+
+*Far pair.* Now $Y\in S_t$ is the point with the smaller scale and $P\in\mathcal F(t)$. Let $|\omega-\omega_0|\le K'|\Delta|^{-1/2}\le1.01t^{\varepsilon_2}L^{-1/2}$ and $\chi_\tau(\omega)\ne0$, $\tau\in\Theta(t)$. As $L^{-1/2}\le t^{-1/2-c'/2}$ and $c'/2>\varepsilon_2$, we get $|\omega_\tau-\omega_0|\le2\delta(t)+1.01t^{-1/2}\le3\delta(t)$. So $T_\tau(Y)$ is bad for $Y$ by (B3), and $\Psi_Y(\omega)=0$. $\square$
+
+**9.2 Choice of $L_0$ and of the translations.** Let $L_0$ be the least power of two with $L_0\ge X_k^2$, $L_0\ge(C_8Z_k)^{C_3}$, $L_0\ge U^{2\kappa+2}$ ($C_3,C_8$ from A, (8.1); the last two conditions are those of A which are used for $G_0$). As $B$ is absolute, $L_0\le U^{C_9}$, $C_9=C_9(k)$. For fixed $L$, by Lemma 8.1 and (8.3) the expectation of $\sum_{i=1}^k\sum_{j=1}^{J}\mathcal R_j^{(i)}$ is at most $C\sum_i X_i^{-\varepsilon_1}\#S_L$. So for each $L$ there are values of $w$ and of all plank translations for which this sum is $\le C\#S_L$; we fix them. ($w$ is the same for all $i$, so $A_P^{(0)},\dots,A_P^{(k)}$ are fixed.) Iterating Lemma 8.1 from $j=J$ to $j=1$ and using (8.2),
+
+(9.1) $\|\sum_{P\in S_L}\Psi_PG_P^{(i)}\|_2^2\le CU^{3\varepsilon}E\,\#S_L$ for $1\le i\le k$, $L\ge L_0$ ($\Psi_P=\Psi_P^{[i]}$ depends on $i$).
+
+**9.3 End of the proof of Proposition 5.1.** Put $G_i^\flat=\sum_{L\ge L_0}\sum_{P\in S_L}\mathcal V[2L\Psi_PG_P^{(i)}]$, $G_i^{\rm del}=\sum_{L\ge L_0}\sum_{P\in S_L}\mathcal V[2L(1-\Psi_P)G_P^{(i)}]$; the sum is $G_i$.
+
+*$L^2$ bound.* $\mathcal V$ is an isometry. By Cauchy–Schwarz over the 7 classes and (9.1),
+$$\|G_i^\flat\|_2^2\le7\Bigl(\sum_{L\ge L_0}4L^2\cdot CU^{3\varepsilon}E\#S_L+2\sum_{t<L}\sum_{P\in S_L}\sum_{Y\in S_t}4Lt\,|\langle\Psi_PG_P,\Psi_YG_Y\rangle|\Bigr),$$
+$t<L$ in one class. The first sum is $\le CU^{3\varepsilon}EM$. For the second fix $P\in S_L$ and $t$. If $\mathsf h(P,Y)\le2^mt$, $m\ge0$, then $||y_Y-y_P|-r_P|\le(2^m+2)t$. If $2^mt\le L$ this shell is covered by $C(L/(2^mt))^2$ balls of radius $3\cdot2^mt$, and by (5.1) each of them contains at most $Cut2^{3m}$ of the $y_Y$, $Y\in S_t$ (counted with multiplicity); if $2^mt>L$ one ball of radius $C2^mt$ suffices. So there are at most $CuL^2t^{-1}2^{3m}$ such $Y$. With Lemma 9.2 for $N\ge4/\varepsilon_2+4$,
+$$\sum_{Y\in S_t}4Lt|\langle\cdot,\cdot\rangle|\le Ct\Bigl(uL^2t^{-1}t^{-\varepsilon_2N}+\sum_{m\ge1}uL^2t^{-1}2^{3m}(2^{m-1}t)^{-N}\Bigr)\le CuL^2t^{-4}.$$
+Sum over $t\ge L_0\ge U\ge u$ and over $P$: the second sum is $\le C\sum_LL^2\#S_L\le CM$.
+
+*$L^1$ bound.* We have $1-\Psi_P=\sum_{j=1}^J\Psi_P^{(j-1)}(1-\psi_P^{(j)})$ and $1-\psi_P^{(j)}=\sum\chi_\tau^2$ over the $\tau\in\Theta_j$ for which $T_\tau(P)$ is bad for $P$. The function $\chi_\tau^2\Psi_P^{(j-1)}G_P$ is a packet at $P$ of order $C\delta_j^{-1}$ supported in $|\omega-\omega_\tau|\le2\delta_j$, and $r_P^{-1/2}\le L^{-1/2}\le\delta_j\le1/100$. By Lemma 5.4 its image under $2L\mathcal V$ has $L^1$ norm $\le CL^2\delta_j^2$. Hence by Lemmas 8.2 and 9.1
+$$\|G_i^{\rm del}\|_1\le C\sum_{L\ge L_0}L^2\sum_{P\in S_L}\sum_{j=1}^J\delta_j^2\#\{\tau\in\Theta_j:T_\tau(P)\text{ bad for }P\}\le C\bigl(X_i^{-c/2}+L_0^{-\varepsilon_2/8}\bigr)M .$$
+Since $X_i\ge U^B$, $L_0\ge U^{2B}$ and $B\ge10/\varepsilon_1$, this is $\le CU^{-1}M$. $\square$
+
+## 10. (DI)$_p$ for $1<p<4/3$ and D3(a)–(c)
+
+**Theorem 10.1.** (DI)$_p$ holds for every finite 1-separated $\mathcal P\subset\mathbb R^3\times[1,\infty)$, all $c_P\in\mathbb C$ and $1<p<4/3$.
+
+*Proof.* I follow A, Section 8, with $d=3$, $\Gamma(P)=|c_P|$ and arbitrary $\mathcal P$. In A, Proposition 8.3, (8.2) is proved with (5.3) of A and Lemma 2.2 of A only; it holds here. For (8.3) let $\lambda\ge\Lambda=(2u)^{1/p_*}$, $U$ the least power of two $\ge\lambda^{p_*}$, $E=\lambda^{2-p_*}$, $\varepsilon=\delta/100$ and $k$ as there; then $2u\le U$ and $1\le E\le U$. Take $B$, $L_0\le U^{C_9}$ and the functions $A_P^{(i)}$ from Proposition 5.1. The part of $G$ with $L<L_0$ is treated as in A (Lemma 3.3 there, for arbitrary 1-separated sets, $d=3$). $\|G_0\|_1\le CU^\varepsilon(m_k+U^{-\kappa})M$ by A, Lemma 8.2; its proof uses A, Proposition 4.1 (a), (c) and Lemma 2.4 and is not affected by the translation of the grid. For $1\le i\le k$, by Chebyshev's inequality, Proposition 5.1 and (8.4) of A ($\lambda^{-2}E=\lambda^{-p_*}$)
+$$|\{|G_i|\ge\tfrac{\lambda}{k+3}\}|\le\frac{C\|G_i^{\rm del}\|_1}{\lambda}+\frac{C\|G_i^\flat\|_2^2}{\lambda^2}\le C\lambda^{-1}U^{-1}M+C\lambda^{-2}U^{3\varepsilon}EM\le CU^{3\varepsilon}\lambda^{-p_*}M,$$
+because $U\ge\lambda^{p_*}$ and $\lambda\ge1$. So A, Proposition 8.3 holds for $d=3$ and arbitrary $\mathcal P$, and the summation in A, 8.3 (which uses only that proposition and (5.4) of A) gives $\|\sum c_PF_P\|_p^p\le C\sum|c_P|^pr_P^2$. $\square$
+
+**Corollary 10.2.** D3(a), (b), (c) hold (Proposition 2.1 (i)).

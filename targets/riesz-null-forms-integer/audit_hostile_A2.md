@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A of `constructor_A2.md` (target `riesz-null-forms-integer`; the three-point method cannot cover all pairs)
 
-VERSION: first version, 03:20 PT, 22 December 2026. Audited: `constructor_A2.md` (md5 7dfffb7b1eceac96108353e47723d468), `code_A2/certificates_dual.json` (md5 20401bce971a51a179da05790d29e12f), `code_A2/verify_dual.py` (md5 b8a2643716f92cc37bc203e6ced155dc). [A] = `constructor_A.md` of this target (audited in `audit_hostile_A.md`), [I] = `targets/riesz-square-function/constructor_A.md`.
+VERSION: FINAL, 04:03 PT, 22 December 2026 (first version 03:12 PT). Audited: `constructor_A2.md` (md5 7dfffb7b1eceac96108353e47723d468), `code_A2/certificates_dual.json` (md5 20401bce971a51a179da05790d29e12f), `code_A2/verify_dual.py` (md5 b8a2643716f92cc37bc203e6ced155dc). [A] = `constructor_A.md` of this target (audited in `audit_hostile_A.md`), [I] = `targets/riesz-square-function/constructor_A.md`.
 No `blind_*` file of this target was opened. Scripts and outputs of this audit: `code_audit_A/aud4_dual.*`, `aud5_pairing.*`, `aud6_parseval.*`, `aud7_dual_lp.*`.
 
 ---
@@ -101,7 +101,7 @@ I also read `code_A2/verify_dual.py`: the substitution X = (x₀+x₁y)/(1+y), t
 | (201,233) | 32 | −4 | 3.5·10⁻⁵ | +1.9·10⁻⁵ |
 | (201,229) | 28 | −4 | 4.3·10⁻⁶ | +2.1·10⁻⁶ |
 | (21,81), (41,77) | 60, 36 | −7, −5 | 0 | none found (as in the text) |
-| (21,121) | 100 | −7 | 0 | none found (the text reports one; indices below −7 may be needed) |
+| (21,121), (21,241) | 100, 220 | −7 | 0 | none found (the text reports one for (21,121); indices below −7 may be needed) |
 | (13,61), (13,121), (15,56), (21,53), (37,53), (43,57), all positive by [A] | | −3 to −6 | 0 | none, as it must be |
 
 This agrees with Section 6, items 3 and 4 of the text, except for (21,121), which I cannot confirm.

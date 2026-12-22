@@ -4711,6 +4711,8 @@ problems:
   - label: S. V. Kislyakov, Ann. Inst. Fourier 38 (1988) — orthonormal systems bounded in L^s, s > 2
     url: https://doi.org/10.5802/aif.1138
     locator: Part II, Theorem 4
+  papers:
+  - coefficient-problem-u
   target: coefficient-problem-u
   progress: full
   result: solved
@@ -4784,6 +4786,9 @@ problems:
   - label: G. Pisier, Bull. Amer. Math. Soc. 49 (2012) — the little Grothendieck theorem, which is used here for subspaces of L¹
     url: https://doi.org/10.1090/S0273-0979-2011-01348-9
     locator: Thm 5.2
+  papers:
+  - large-spaces
+  - coefficient-problem-u
   target: large-spaces-2
   progress: partial
   result: partial
@@ -4822,6 +4827,9 @@ problems:
   - label: W. J. Davis, D. J. H. Garling, N. Tomczak-Jaegermann, J. Funct. Anal. 55 (1984) — complex convexity of L¹, of the duals of C*-algebras and of complex Banach lattices of cotype 2, which is used here
     url: https://doi.org/10.1016/0022-1236(84)90021-1
     locator: Cor. 4.2, Thm 4.3
+  papers:
+  - large-spaces
+  - coefficient-problem-u
   target: large-spaces-2
   progress: partial
   result: partial

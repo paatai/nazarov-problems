@@ -1,0 +1,213 @@
+--- a/main.tex	2026-12-22 12:03:27.779629675 +0000
++++ b/main.tex	2026-12-22 12:03:27.795629678 +0000
+@@ -41,7 +41,7 @@
+ \keywords{Bang degree, Denjoy--Carleman classes, quasianalytic functions, Remez inequality, zeros, Wronskian, composition, Bernstein degree}
+ 
+ \begin{abstract}
+-The Bang degree of a function in a normalized Denjoy--Carleman class on $[0,1]$, introduced by Nazarov, Sodin and Volberg, controls the number of zeros and a Remez type inequality, as the degree does for polynomials. They asked for bounds by the degree of a polynomial and by the Bernstein degree of an analytic function, for rules for linear combinations, products, quotients and derivatives, and they expected an invariance under real-analytic changes of variable. We answer these questions under natural normalizations. For polynomials of degree at most $d$, normalized in the class, we determine the largest Bang degree; a multiple of a Chebyshev polynomial attains it. For analytic functions of maximum modulus $1$ on the closed $r$-neighbourhood of $[0,1]$ the Bang degree is $e^{e/r}$ times the Bernstein degree up to an error of at most $e^{e/r}+1$. We prove rules for products in regular classes, for quotients by functions bounded away from zero, for derivatives in both directions, and for linear combinations in terms of the Wronskian. Let $\varphi$ be a real-analytic diffeomorphism of $[0,1]$, $\kappa=\max|\varphi'|$, and let the class be quasianalytic, given by $\|f^{(j)}\|\le M_j=A(1)\cdots A(j)$ with nondecreasing $A$. If $A(j)/j\to\infty$, the best possible law for $f\circ\varphi$, among all logarithmically convex classes that contain these compositions, is the change of the threshold $e$ in the definition of the Bang degree to $\kappa e$; so no linear bound for the Bang degree of $f\circ\varphi$ in terms of that of $f$ holds in any such class unless $\varphi(x)$ is $x$ or $1-x$. For other $\varphi$, if $M_j/j!$ is supermultiplicative, a linear bound holds in some such class if and only if $A(j)/j$ is bounded; in general both cases occur for unbounded $A(j)/j$. We also give a complete proof of Bang's theorem that the number of zeros is at most the Bang degree; the printed one has a gap.
++The Bang degree of a function in a normalized Denjoy--Carleman class on $[0,1]$, introduced by Nazarov, Sodin and Volberg, controls the number of zeros and a Remez type inequality, as the degree does for polynomials. They asked for bounds by the degree of a polynomial and by the Bernstein degree of an analytic function, for rules for linear combinations, products, quotients and derivatives, and they expected an invariance under real-analytic changes of variable. We answer these questions under natural normalizations. For polynomials of degree at most $d$, normalized in the class, we determine the largest Bang degree; a multiple of a Chebyshev polynomial attains it. For analytic functions of maximum modulus $1$ on the closed $r$-neighbourhood of $[0,1]$ the Bang degree is $e^{e/r}$ times the Bernstein degree up to an error of at most $e^{e/r}+1$. We prove rules for products, for quotients by functions bounded away from zero, for derivatives in both directions, and for linear combinations in terms of the Wronskian. Let $\varphi$ be a real-analytic diffeomorphism of $[0,1]$, $\kappa=\max|\varphi'|$, and let the class be quasianalytic, given by $\|f^{(j)}\|\le M_j=A(1)\cdots A(j)$ with nondecreasing $A$. If $A(j)/j\to\infty$, the best possible law for $f\circ\varphi$, among all logarithmically convex classes that contain these compositions, is the change of the threshold $e$ in the definition of the Bang degree to $\kappa e$; so no linear bound for the Bang degree of $f\circ\varphi$ in terms of that of $f$ holds in any such class unless $\varphi(x)$ is $x$ or $1-x$. For other $\varphi$, if $M_j/j!$ is supermultiplicative, a linear bound holds in some such class if and only if $A(j)/j$ is bounded; in general both cases occur for unbounded $A(j)/j$. We also give a complete proof of Bang's theorem that the number of zeros is at most the Bang degree; the printed one has a gap.
+ \end{abstract}
+ 
+ \maketitle
+@@ -84,13 +84,20 @@
+ \end{theorem}
+ 
+ \begin{theorem}\label{t:remez}
+-For every $\gamma\ge0$ there is $C=C(\gamma)$ with the following property. Let $A$ be regular with constant $\gamma$, let $f\in\cC_A$, $f\not\equiv0$, $\nn_f<\infty$, let $I\subset[0,1]$ be an interval and $E\subset I$ a measurable set with $\abs E>0$. Then
++There are an absolute constant $C_*\ge1$ and, for every $\gamma\ge0$, a constant $C=C(\gamma)$ with the following properties. Let $A$ be a weight and let $f\in\cC_A$, $f\not\equiv0$, $\nn_f<\infty$. For $K\subset[0,1]$ put $\norm f_K=\sup_K\abs f$.
++\begin{enumerate}
++\item If $E\subset[0,1]$ is measurable and $\abs E>0$, then
++\[
++\norm f_E\ge\Bigl(\frac{\abs E}{C_*}\Bigr)^{3(\nn_f+1)}.
++\]
++\item Let $m=\max(\nn_f,1)$, and let \eqref{e:reg} hold for $1\le i\le j\le2m$ (for example, let $A$ be regular with constant $\gamma$). If $I\subset[0,1]$ is an interval, $E\subset I$ is measurable and $\abs E>0$, then
+ \[
+-\norm f_I\le\Bigl(\frac{C\abs I}{\abs E}\Bigr)^{2(\nn_f+C)}\norm f_E,\qquad\norm f_K:=\sup_K\abs f.
++\norm f_I\le\Bigl(\frac{C\abs I}{\abs E}\Bigr)^{2m}\norm f_E.
+ \]
++\end{enumerate}
+ \end{theorem}
+ 
+-Theorem~\ref{t:zeros} is \cite[Theorem~A]{NSV} and Theorem~\ref{t:remez} is \cite[Theorem~B]{NSV} for regular weights, up to the form of the constants. The printed proofs contain small gaps, see Section~\ref{s:known}, and we give complete proofs.
++Theorem~\ref{t:zeros} is \cite[Theorem~A]{NSV}. Theorem~\ref{t:remez}(2) is \cite[Theorem~B]{NSV} up to the value of the constant, except that for $\nn_f=0$ the exponent is $2$ and not $0$. The printed proofs contain small gaps, see Section~\ref{s:known}, and we give complete proofs. In Theorem~\ref{t:remez}(1) the constant does not depend on the weight; with a constant that depends on the weight such an inequality follows by compactness \cite[Remark~2.6]{JMi}.
+ 
+ \smallskip\noindent\emph{Polynomials and analytic functions.} The degree of a polynomial says nothing about its size, so its Bang degree is not controlled by the degree alone: in the Cauchy class with $r=1$ the polynomial $\eps x$, $0<\eps\le1$, has a Bang degree of order $\log(1/\eps)$ as $\eps\to0$. We therefore normalize polynomials in the class. For a polynomial $P$ let $\norm P_{\cC_A}=\max_{j\ge0}\norm{P^{(j)}}/M_j$; $\norm P_{\cC_A}=1$ means that $P\in\cC_A$ and that $\norm{P^{(j)}}=M_j$ for some $j$. Let $T_d$ be the Chebyshev polynomial of degree $d$.
+ 
+@@ -119,11 +126,11 @@
+ \smallskip\noindent\emph{Arithmetic operations.}
+ 
+ \begin{theorem}[products]\label{t:prod}
+-For every $\gamma\ge0$ there is $C=C(\gamma)$ such that, if $A$ is regular with constant $\gamma$ and $f,g\in\cC_A$ are nonzero with $\nn_f,\nn_g<\infty$, then $fg\in\cC_{2A}$, $fg\not\equiv0$ and
++There is an absolute constant $C$ such that for every weight $A$ and all nonzero $f,g\in\cC_A$ with $\nn_f,\nn_g<\infty$ we have $fg\in\cC_{2A}$, $fg\not\equiv0$ and
+ \[
+ \log\frac1{\norm{fg}}\le C(\nn_f+\nn_g+1),\qquad\text{hence}\qquad\nn_{fg}^{(2A)}\le N_A^{(2e)}\bigl(e^{-C(\nn_f+\nn_g+1)}\bigr).
+ \]
+-For $A(j)=j/r$, $r>0$, the constant $C$ is absolute and $\nn_{fg}^{(2A)}<e^{2e/r}\bigl(C(\nn_f+\nn_g+1)+1\bigr)$.
++For $A(j)=j/r$, $r>0$, this gives $\nn_{fg}^{(2A)}<e^{2e/r}\bigl(C(\nn_f+\nn_g+1)+1\bigr)$.
+ \end{theorem}
+ 
+ \begin{theorem}[quotients]\label{t:quot}
+@@ -211,10 +218,10 @@
+ Part (2) contains the last statement of Theorem~\ref{t:threshold}. So for quasianalytic weights for which $A(j)/j$ is bounded or tends to infinity, and for algebra weights, a linear bound holds for some admissible weight if and only if $A(j)/j$ is bounded. The remaining quasianalytic weights are exactly those with $\liminf_jA(j)/j<\infty=\sup_jA(j)/j$ (for algebra weights with $\sup_jA(j)/j=\infty$ we have $A(j)/j\to\infty$, see the proof of (1)). For them both cases occur, by (2) and (3), for every $\vf\notin\{x,1-x\}$.
+ 
+ \subsection{What was known}\label{s:known}
+-\emph{The source.} Theorem~A of \cite{NSV} is Theorem~\ref{t:zeros}. Theorem~B is, for regular weights, Theorem~\ref{t:remez} with $\nn_f$ in place of $\nn_f+C$ in the exponent and with the explicit constant $4e^{4+\gamma}$; for general weights it has a constant that depends on $\nn_f$. Bang \cite{Ban} contains an asymptotic statement of the type of Theorem~A for the zeros on a half-line \cite[Theorem~V]{Ban}; the path through zeros of $f,f',f'',\dots$ in Lemma~\ref{l:path} comes from its proof. The following small points in the printed proofs matter for us.
++\emph{The source.} Theorem~A of \cite{NSV} is Theorem~\ref{t:zeros}. Theorem~B is Theorem~\ref{t:remez}(2) with the exponent $2\nn_f$ and with the explicit constant $4e^{4+\gamma}$. Bang \cite{Ban} contains an asymptotic statement of the type of Theorem~A for the zeros on a half-line \cite[Theorem~V]{Ban}; the path through zeros of $f,f',f'',\dots$ in Lemma~\ref{l:path} comes from its proof. The following small points in the printed proofs matter for us.
+ \begin{enumerate}
+ \item The proof of Theorem~A in \cite[Section~3]{NSV} compares levels $e^{-j}$ with integers $j$. Let $l=\log(1/\norm f)$, let $N$ be the number of zeros and let $B_f$ be the function used there. If $B_f$ has its maximum at an end-point of $[0,1]$, the comparison gives $\sum_{\lceil l\rceil<j\le N}1/A(j)<e$; the claim is this inequality with $\lfloor l\rfloor$ in place of $\lceil l\rceil$. For an interior maximum the last inequality on p.~67 replaces $\sum_{K<j\le N_2}$ by $\sum_{N_1<j\le N_1+N_2}$, where $K=\lfloor l\rfloor$ and $N_1,N_2$ are the numbers of zeros on the two sides of the maximum. This is not justified if $K\ge1$, because the second sum has more terms: for $f=\frac4ex(1-x)$ and $M_j=2^j$ one has $K=N_1=N_2=1$, the first sum is empty and the second is $\frac12$. The theorem is true; we prove it in Section~\ref{s:zeros}.
+-\item As printed, Theorem~B fails if $\nn_f=0$. For $A(j)=j/e$, $f=\frac12+\frac3{10}x$ and $E=[0,\frac1{10}]$ we have $\nn_f=0$ and $\norm f=0.8>0.53=\norm f_E$. Its proof treats $\log(1/\norm f)$ as an integer; the bound $\min B_f>e^{-\nn_f-1}$ used in the proof of \cite[Claim~4.10]{NSV} fails for $M_j=e^{-j}$ and $f=0.99\,e^{-2}(1+x+x^2/2)$. If $\log(1/\norm f)$ is rounded up in the definition of the degree, both points disappear: for degrees at least $1$ defined in this way the inequality is \cite[Theorem~5.1]{Rai3}, \cite[Theorem~B.1]{Rai1}. Theorem~\ref{t:remez} holds for every $f\not\equiv0$ with finite Bang degree. We do not know whether the inequality of Theorem~B, \cite[(1.8)]{NSV}, holds as printed when $\nn_f\ge1$ and $\log(1/\norm f)$ is not an integer.
++\item As printed, Theorem~B fails if $\nn_f=0$. For $A(j)=j/e$, $f=\frac12+\frac3{10}x$ and $E=[0,\frac1{10}]$ we have $\nn_f=0$ and $\norm f=0.8>0.53=\norm f_E$. Its proof treats $\log(1/\norm f)$ as an integer; the bound $\min B_f>e^{-\nn_f-1}$ used in the proof of \cite[Claim~4.10]{NSV} fails for $M_j=e^{-j}$ and $f=0.99\,e^{-2}(1+x+x^2/2)$. If $\log(1/\norm f)$ is rounded up in the definition of the degree, both points disappear: for degrees at least $1$ defined in this way the inequality is \cite[Theorem~5.1]{Rai3}, \cite[Theorem~B.1]{Rai1}. By Theorem~\ref{t:remez}(2), Theorem~B holds for $\nn_f\ge1$ with a larger constant that depends only on $\gamma$. We do not know whether it holds with the printed constant when $\nn_f\ge1$ and $\log(1/\norm f)$ is not an integer.
+ \end{enumerate}
+ 
+ \emph{Bernstein degree.} Novikov and Yakovenko \cite{NY} proved that the Bernstein degree of a product is at most a constant times the sum of the Bernstein degrees of the factors (corollary of Lemma~3), and that $\BB_f$ is bounded in terms of $\BB_{f'}$ for slightly different pairs of domains (Theorem~4). They also obtained lower bounds for $\BB_{fg}$, which give upper bounds for analytic quotients (Lemma~4), and lower bounds for $\BB_{f'g-fg'}$ (Theorem~4$'$). Theorems~\ref{t:prod}--\ref{t:lin} are the counterparts for the Bang degree. Further estimates are in the thesis of Roytvarf \cite{Roy}, as quoted in \cite{NSV}.
+@@ -225,11 +232,11 @@
+ 
+ \emph{Compositions.} The qualitative theory of compositions in Denjoy--Carleman classes \cite{RS1} does not see geometric factors $q^j$; these are exactly what changes the Bang degree when $A(j)/j\to\infty$. In the Banach algebras $D([0,1],M)=\{f:\sum_k\norm{f^{(k)}}/M_k<\infty\}$, for weights with $\frac{M_{k+l}}{(k+l)!}\ge\frac{M_k}{k!}\frac{M_l}{l!}$ and $(k!/M_k)^{1/k}\to0$, Kamowitz showed that analytic maps $\psi$ of $[0,1]$ into itself with $\norm{\psi'}<1$ induce compact endomorphisms \cite{Kam}, and Feinstein and Kamowitz \cite[Theorem~1.2]{FK} proved that $\norm{\psi'}\le1$ whenever $f\mapsto f\circ\psi$ maps the algebra into itself. After a change of scale and a restriction to an interval of length $1$ this gives a form of Theorem~\ref{t:lower}(1) for these weights: if $1\le q<\kappa$, then composition with $\vf$ does not map $D([0,1],M)$ into the algebra with the weights $q^kM_k$; for real-analytic $\vf$ and $q>\kappa$ it does, by \cite[Theorem~4]{FK2}. Our proof of Theorem~\ref{t:lower}(1) uses their idea, a compact operator together with a fixed point at which the derivative of the map is $1$. Bang degrees are not considered there.
+ 
+-As far as we know the following are new: the form of Bang's lemma in Proposition~\ref{p:flat}, the complete proof of Theorem~\ref{t:zeros}, the exact maximum in Theorem~\ref{t:poly} for a fixed class, the rules in Theorems~\ref{t:prod}, \ref{t:quot} and~\ref{t:lin} for Bang degrees (the class statements in Theorem~\ref{t:quot} are known, see above), Theorem~\ref{t:der}(1), the lower bounds for compositions for general weights, the threshold in Theorem~\ref{t:threshold}, and Theorem~\ref{t:linear}. Many of the proofs are elementary, and several of them combine classical facts.
++As far as we know the following are new: the form of Bang's lemma in Proposition~\ref{p:flat}, the complete proof of Theorem~\ref{t:zeros}, Theorem~\ref{t:remez}(1), the exact maximum in Theorem~\ref{t:poly} for a fixed class, the rules in Theorems~\ref{t:prod}, \ref{t:quot} and~\ref{t:lin} for Bang degrees (the class statements in Theorem~\ref{t:quot} are known, see above), Theorem~\ref{t:der}(1), the lower bounds for compositions for general weights, the threshold in Theorem~\ref{t:threshold}, and Theorem~\ref{t:linear}. Many of the proofs are elementary, and several of them combine classical facts.
+ 
+ \subsection{Open questions}\label{s:open}
+ \begin{enumerate}
+-\item Is there a rule for products in which the constant does not depend on the regularity constant $\gamma$? Does the inequality \cite[(1.8)]{NSV} hold as printed when $\nn_f\ge1$ (see Section~\ref{s:known})?
++\item Does the inequality \cite[(1.8)]{NSV} hold with the printed constant when $\nn_f\ge1$ (see Section~\ref{s:known})?
+ \item Rules for quotients in classes that are not closed under division; there $f/g$ need not lie in a multiple of any $\cC_{\lambda A}$. Quotients in which zeros of $g$ in $[0,1]$ cancel are reduced in Remark~\ref{r:cancel} to denominators without zeros, but not bounded in terms of $\nn_f$ and $\nn_g$.
+ \item For which quasianalytic weights with $\sup_jA(j)/j=\infty$ that are not covered by Theorem~\ref{t:linear}(1) and~(2) is there an admissible weight with a linear bound? By Theorem~\ref{t:linear} this is not determined by $\sup_jA(j)/j$ or $\sup_k(M_k/k!)^{1/k}$ alone.
+ \item The constants in Theorems~\ref{t:prod}--\ref{t:lin}, and versions of Section~\ref{s:up} for functions of several variables.
+@@ -392,46 +399,93 @@
+ Here $\abs{Q(x)}\le\abs I^{n+1}$, $\abs{Q(x)/(x-x_i)}\le\abs I^n$ and $\abs{Q'(x_i)}\ge(i-1)!\,(n+1-i)!\,(\abs E/n)^n$. Since $\sum_i\frac1{(i-1)!\,(n+1-i)!}=\frac{2^n}{n!}$ and $\frac{n^n}{n!}\le e^n$, $\sum_i\abs{Q'(x_i)}^{-1}\le(2e/\abs E)^n$.
+ \end{proof}
+ 
+-\begin{proof}[Proof of Theorem~\ref{t:remez}]
+-Let $L=2^\gamma$; then $A(j+1)\le(\frac{j+1}j)^\gamma A(j)\le LA(j)$ for all $j\ge1$. Let $n=\nn_f$, $l=\log(1/\norm f)$ and $\mu_k=M_k/k!$.
++\begin{proof}[Proof of Theorem~\ref{t:remez}(1)]
++Let $N=\nn_f+1$, $l=\log(1/\norm f)$, $K=\lfloor l\rfloor$, $\sigma=\abs E\in(0,1]$ and $\tau=\norm f_E$. By Lemma~\ref{l:basic}(1),(3), $K\le N-1$ and $S_A(K,N)\ge e$. Let $\abs{f(x_*)}=\norm f$. The reflection $x\mapsto1-x$ preserves $\cC_A$, so we may assume that $\abs{E\cap[x_*,1]}\ge\sigma/2$. Choose $b$ with $\abs{E\cap[x_*,b]}=\sigma/4$ and let $J=[x_*,b]$. Since $\abs{E\cap[b,1]}\ge\sigma/4$, we have $\abs J\le1-\sigma/4$.
++
++\emph{Step 1: interpolation.} As in the proof of Lemma~\ref{l:interp} there are points $x_1<\dots<x_N$ in $E\cap J$ with $x_{i+1}-x_i\ge\sigma/(8N)$. Let $P$ be the polynomial of degree at most $N-1$ with $P(x_i)=f(x_i)$ for all $i\le N$. By Lagrange's formula
++\[
++\norm P\le\tau\sum_{i=1}^N\frac1{(i-1)!\,(N-i)!}\Bigl(\frac{8N}\sigma\Bigr)^{N-1}=\frac\tau{(N-1)!}\Bigl(\frac{16N}\sigma\Bigr)^{N-1}\le\tau\Bigl(\frac{16e}\sigma\Bigr)^N ,
++\]
++because $\frac{N^{N-1}}{(N-1)!}=\frac{N^N}{N!}\le e^N$. By the Bernstein--Walsh inequality $\abs P\le(3+2\sqrt2)^{N-1}\norm P\le6^N\norm P$ on the closed $1$-neighbourhood of $[0,1]$ (see Remark~\ref{r:green} with $r=1$). So Cauchy's estimates give
++\begin{equation}\label{e:Pj}
++\norm{P^{(j)}}\le j!\,T\qquad(j\ge0),\qquad T:=\tau\Bigl(\frac{96e}\sigma\Bigr)^N .
++\end{equation}
++
++\emph{Step 2: the numbers $M_j/j!$ are not small.} Let $T_1=\frac13\bigl(\frac\sigma{2e^2}\bigr)^N$. \emph{If $\tau<T_1$, then $M_j\ge j!\,T_1$ for $0\le j\le N$.} For $j=0$ this is clear. Let $1\le j\le N$ and $\beta=M_j/j!$, and let $R$ be the Taylor polynomial of $f$ at $x_*$ of degree $j-1$. Then $\norm{f-R}\le\beta$, so $\norm R_E\le\tau+\beta$, and $\norm R\le(\frac{2e}\sigma)^{N-1}(\tau+\beta)$ by Lemma~\ref{l:interp} with $n=N-1$ and $\mu=0$ (if $N=1$, then $R$ is constant). As $l<K+1\le N$,
++\[
++e^{-N}<\norm f\le\Bigl(\frac{2e}\sigma\Bigr)^{N-1}(\tau+\beta)+\beta\le\Bigl(\frac{2e}\sigma\Bigr)^{N-1}(\tau+2\beta).
++\]
++If $\beta<T_1$, the right side is less than $3(\frac{2e}\sigma)^{N-1}T_1=\frac\sigma{2e}e^{-N}<e^{-N}$, a contradiction.
++
++\emph{Step 3: a function with $N$ zeros.} Let $\tau<T_1$, $\theta=T/T_1$ and $G=(f-P)/(1+\theta)$. By \eqref{e:Pj} and Step~2, $\norm{(f-P)^{(j)}}\le M_j+j!\,\theta T_1\le(1+\theta)M_j$ for $0\le j\le N$, and $P^{(j)}=0$ for $j\ge N$. So $G\in\cC_A$. \emph{Claim: $\theta\ge\sigma/8$.} Suppose that $\theta<\sigma/8$, and put $s=\sigma/4$. Since $T=\theta T_1\le\frac\theta3e^{-N}\le\frac\theta3\norm f$,
++\[
++\abs{G(x_*)}\ge\frac{1-\theta/3}{1+\theta}\,\norm f\ge\Bigl(1-\frac43\theta\Bigr)\norm f>\Bigl(1-\frac23s\Bigr)\norm f\ge e^{-s-l},
++\]
++because $e^{-s}\le1-s+\frac{s^2}2\le1-\frac23s$ for $0\le s\le\frac14$. Let $\lambda=e^{\min(l,s)}$. Then $\lambda G\in\cC_{\lambda A}$: we have $\lambda M_j\le\lambda^jM_j$ for $j\ge1$, and $\lambda\norm G\le\frac{\lambda\norm f+\lambda T}{1+\theta}\le1$, since $\lambda\norm f\le1$ and $\lambda T\le e^{1/4}\theta/3\le\theta$. Moreover $\lambda\abs{G(x_*)}>e^{\min(l,s)-s-l}=e^{-\max(l,s)}>e^{-(K+1)}$, so $k:=\lfloor\log\frac1{\lambda\abs{G(x_*)}}\rfloor\le K$. The function $\lambda G$ vanishes at $x_1,\dots,x_N$. By Lemma~\ref{l:end} for the weight $\lambda A$, the function $\lambda G$ and the end-point $x_*$ of $J$,
++\[
++S_A(K,N)\le\lambda\sum_{k<j\le N}\frac1{\lambda A(j)}<\lambda e\abs J\le e\cdot e^s(1-s)\le e .
++\]
++This contradicts $S_A(K,N)\ge e$ and proves the claim.
++
++\emph{Conclusion.} If $\tau<T_1$, then $\tau=(\frac\sigma{96e})^N\theta T_1\ge(\frac\sigma{96e})^N\cdot\frac\sigma{24}\cdot(\frac\sigma{2e^2})^N\ge(\frac\sigma{96e})^{3N}$. If $\tau\ge T_1$, then $\tau\ge(\frac\sigma{6e^2})^N\ge(\frac\sigma{96e})^{3N}$. So (1) holds with $C_*=96e$.
++\end{proof}
++
++\begin{proof}[Proof of Theorem~\ref{t:remez}(2)]
++Let $L=2^\gamma$; then $A(j+1)\le(\frac{j+1}j)^\gamma A(j)\le LA(j)$ for $1\le j<2m$. Let $n=\nn_f$, $l=\log(1/\norm f)$, $K=\lfloor l\rfloor\le n$, $\mu_k=M_k/k!$ and $c_1=\frac1{25L}$.
+ 
+-\emph{Step 1: no point is too flat.} \emph{For every $y\in[0,1]$ there is $j\in\{0,\dots,n+1\}$ with $\abs{f^{(j)}(y)}>\frac1{6L}e^{j-(n+1)}M_j$.} Otherwise the second part of Proposition~\ref{p:flat} applies with $N=n+1$. By Lemma~\ref{l:basic}(1), $k:=\lfloor l\rfloor+1\le n+1$, and by Lemma~\ref{l:basic}(3), $\frac1e\sum_{k\le j\le n+1}\frac1{A(j)}=\frac1eS_A(l,n+1)\ge1$. So $\abs f\le e^{-k}<e^{-l}=\norm f$ on $[0,1]$, a contradiction. Let $p=n+1+\lceil\log(6L)\rceil\ge3$. Then for every $y\in[0,1]$ there is $k\in\{0,\dots,p\}$ with
++\emph{Step 1: no point is too flat.} \emph{For every $y\in[0,1]$ there is an integer $k$ with $0\le k\le\min(m+1,2m-1)$ and}
+ \begin{equation}\label{e:notflat}
+-\abs{f^{(k)}(y)}>e^{k-p}M_k .
++\abs{f^{(k)}(y)}>c_1e^{k-m-1}M_k .
+ \end{equation}
+ 
+-\emph{Step 2: short intervals.} Let $\gamma_1=\max(\gamma-1,0)$ and $\sigma=4+\gamma_1$. We call an interval $I\subset[0,1]$ \emph{short} if $X:=\mu_{2p}\abs I^{2p}\le e^{-2p\sigma}$.
++Let $n\ge2$; so $m=n$, $\min(m+1,2m-1)=n+1$ and $n+2\le2m$. If \eqref{e:notflat} fails for all $k\le n+1$, the second part of Proposition~\ref{p:flat} applies with $N=n+1$, because $c_1\le\frac1{6L}$. We have $K+1\le n+1$ by Lemma~\ref{l:basic}(1), and $\frac1e\sum_{K+1\le j\le n+1}\frac1{A(j)}=\frac1eS_A(l,n+1)\ge1$ by Lemma~\ref{l:basic}(3). So $\abs f\le e^{-(K+1)}<e^{-l}=\norm f$ on $[0,1]$, a contradiction.
+ 
+-\emph{Claim 1. If $I$ is short, then $X\le e^{-4p}\mu_k\abs I^k$ for $0\le k\le p$.} Since $\abs I\le e^{-\sigma}\mu_{2p}^{-1/(2p)}$, $\mu_{2p}\abs I^{2p-k}\le e^{-\sigma(2p-k)}\mu_{2p}^{k/(2p)}$. So it suffices to show $\mu_{2p}^{k/(2p)}\le e^{\gamma_1(2p-k)}\mu_k$; then $\mu_{2p}\abs I^{2p-k}\le e^{-4(2p-k)}\mu_k\le e^{-4p}\mu_k$. For $k=0$ this is trivial. Let $k\ge1$ and $a_j=A(j)/j$, so $\mu_k=a_1\cdots a_k$, and $a_j\le(j/i)^{\gamma-1}a_i\le(j/i)^{\gamma_1}a_i$ for $i\le j$ by \eqref{e:reg}. Then
++Let $n\le1$; so $m=1$, $K\le1$, and $S_A(K,2)\ge e$ by Lemma~\ref{l:basic}(3). Suppose that $\abs{f(y)}\le c_1$ and $\abs{f'(y)}\le c_1M_1$; this is the case if \eqref{e:notflat} fails for $k=0$ and $k=1$. Let $a=A(1)$ and $a'=A(2)$, so $a\le a'\le La$. Then $\abs{f'(x)}\le c_1a+a\min(1,a'\abs{x-y})$, and
++\begin{equation}\label{e:small}
++\norm f\le c_1(1+a)+a\int_0^1\min(1,a't)\,dt .
++\end{equation}
++If $K=1$, then $a\le a'\le\frac1e$, and the right side is at most $c_1(1+\frac1e)+\frac12aa'<0.06+\frac12e^{-2}<e^{-2}$. This contradicts $\norm f>e^{-(K+1)}$. Let $K=0$, $u=1/a$ and $v=1/a'$; so $u\ge v\ge u/L$, $u+v\ge e$ and $a\le\frac2e$. If $v\ge1$, then $uv\ge v\max(v,e-v)\ge e-1$, because $v(e-v)$ is concave and $\frac{e^2}4>e-1$; so the last term in \eqref{e:small} is $\frac1{2uv}\le\frac1{2(e-1)}<0.292$. If $v\le1$, then $u\ge e-v\ge e-1$ and $v\ge\frac{e-1}L$, so this term is
+ \[
+-\log\frac{\mu_{2p}^{k/(2p)}}{\mu_k}=\frac{k(2p-k)}{2p}\Bigl[\frac1{2p-k}\sum_{k<j\le2p}\log a_j-\frac1k\sum_{i\le k}\log a_i\Bigr]\le\frac{k(2p-k)}{2p}\,\gamma_1\Bigl[\log(2p)-\frac1k\log k!\Bigr].
++\frac{1-v/2}u\le\frac{1-v/2}{e-v}\le\frac1e\Bigl(1-\Bigl(\frac12-\frac1e\Bigr)v\Bigr)\le\frac1e-\frac{0.08}L .
+ \]
+-Since $k!\ge(k/e)^k$, the last bracket is at most $1+\log\frac{2p}k$, and $\frac k{2p}(1+\log\frac{2p}k)\le1$, because $t(1+\log\frac1t)\le1$ for $0<t\le1$. This proves the claim.
++Since $c_1(1+a)\le c_1(1+\frac2e)<0.07/L$, the right side of \eqref{e:small} is less than $\frac1e$ in both cases. This contradicts $\norm f>e^{-(K+1)}$.
+ 
+-\emph{Claim 2. If $I$ is short, then $X\le\frac12\norm f_I$.} Let $c$ be the centre of $I$ and $P$ the Taylor polynomial of $f$ at $c$ of degree $2p-1$. Then $\norm P_I\le\norm f_I+\mu_{2p}(\abs I/2)^{2p}=\norm f_I+4^{-p}X$. We use V.~A.~Markov's bound for the coefficients of a polynomial \cite{Mar}: if $S$ is a real polynomial of degree at most $D\ge1$ and $0\le k\le D$, then $\abs{S^{(k)}(0)}\le\abs{T_m^{(k)}(0)}\norm S_{[-1,1]}$ for the number $m\in\{D-1,D\}$ with $m-k$ even. Since $T_m^{(i+2)}(0)=(i^2-m^2)T_m^{(i)}(0)$ by the differential equation of $T_m$, $\abs{T_m(0)}\le1$ and $\abs{T_m'(0)}\le m$, we have $\abs{S^{(k)}(0)}\le D^k\norm S_{[-1,1]}$. This is used in the same way in \cite[Section~4]{NSV}. Choose $k\le p$ in \eqref{e:notflat} for $y=c$. As $f^{(k)}(c)=P^{(k)}(c)$,
++\emph{Step 2: short intervals.} Let $\gamma_1=\max(\gamma-1,0)$ and $\sigma=\gamma_1+8+2\log\frac4{c_1}$. We call an interval $I\subset[0,1]$ \emph{short} if $X:=\mu_{2m}\abs I^{2m}\le e^{-2m\sigma}$.
++
++\emph{Claim 1. If $I$ is short, then $X\le e^{-(\sigma-\gamma_1)(2m-k)}\mu_k\abs I^k$ for $0\le k<2m$.} Since $\abs I\le e^{-\sigma}\mu_{2m}^{-1/(2m)}$, $\mu_{2m}\abs I^{2m-k}\le e^{-\sigma(2m-k)}\mu_{2m}^{k/(2m)}$. So it suffices to show $\mu_{2m}^{k/(2m)}\le e^{\gamma_1(2m-k)}\mu_k$. For $k=0$ this is trivial. Let $k\ge1$ and $a_j=A(j)/j$, so $\mu_k=a_1\cdots a_k$, and $a_j\le(j/i)^{\gamma-1}a_i\le(j/i)^{\gamma_1}a_i$ for $i\le j\le2m$ by \eqref{e:reg}. Then
++\[
++\log\frac{\mu_{2m}^{k/(2m)}}{\mu_k}=\frac{k(2m-k)}{2m}\Bigl[\frac1{2m-k}\sum_{k<j\le2m}\log a_j-\frac1k\sum_{i\le k}\log a_i\Bigr]\le\frac{k(2m-k)}{2m}\,\gamma_1\Bigl[\log(2m)-\frac1k\log k!\Bigr].
++\]
++Since $k!\ge(k/e)^k$, the last bracket is at most $1+\log\frac{2m}k$, and $\frac k{2m}(1+\log\frac{2m}k)\le1$, because $t(1+\log\frac1t)\le1$ for $0<t\le1$. This proves the claim.
++
++\emph{Claim 2. If $I$ is short, then $X\le\frac12\norm f_I$.} Let $c$ be the centre of $I$ and $P$ the Taylor polynomial of $f$ at $c$ of degree $2m-1$. Then $\norm P_I\le\norm f_I+\mu_{2m}(\abs I/2)^{2m}=\norm f_I+4^{-m}X$. We use V.~A.~Markov's bound for the coefficients of a polynomial \cite{Mar}: if $S$ is a real polynomial of degree at most $D\ge1$ and $0\le k\le D$, then $\abs{S^{(k)}(0)}\le\abs{T_q^{(k)}(0)}\norm S_{[-1,1]}$ for the number $q\in\{D-1,D\}$ with $q-k$ even. Since $T_q^{(i+2)}(0)=(i^2-q^2)T_q^{(i)}(0)$ by the differential equation of $T_q$, $\abs{T_q(0)}\le1$ and $\abs{T_q'(0)}\le q$, we have $\abs{S^{(k)}(0)}\le D^k\norm S_{[-1,1]}$. This is used in the same way in \cite[Section~4]{NSV}. Choose $k$ in \eqref{e:notflat} for $y=c$. As $k\le2m-1$, $f^{(k)}(c)=P^{(k)}(c)$, and
++\[
++c_1e^{k-m-1}k!\,\mu_k<\Bigl(\frac{2(2m-1)}{\abs I}\Bigr)^k\bigl(\norm f_I+4^{-m}X\bigr),
++\]
++so $\mu_k\abs I^k\le c_1^{-1}e^{m+1}\frac{(4m/e)^k}{k!}(\norm f_I+\frac X4)\le c_1^{-1}e^{4m}(\norm f_I+\frac X4)$, because $m+1+\frac{4m}e\le4m$. We have $2m-k\ge\max(m-1,1)\ge\frac m2$ and $(\sigma-\gamma_1)\frac m2=4m+m\log\frac4{c_1}$. So by Claim~1
+ \[
+-e^{k-p}k!\,\mu_k<\Bigl(\frac{2(2p-1)}{\abs I}\Bigr)^k\bigl(\norm f_I+4^{-p}X\bigr),
++X\le e^{-(\sigma-\gamma_1)m/2}\mu_k\abs I^k\le\frac1{c_1}\Bigl(\frac{c_1}4\Bigr)^m\Bigl(\norm f_I+\frac X4\Bigr)\le\frac14\Bigl(\norm f_I+\frac X4\Bigr),
+ \]
+-so $\mu_k\abs I^k\le2^ke^p\frac{(2p/e)^k}{k!}(\norm f_I+4^{-p}X)\le e^{p(\log2+1+2/e)}(\norm f_I+4^{-p}X)$. By Claim~1, $X\le e^{-4p}\mu_k\abs I^k\le e^{-1.5p}(\norm f_I+X/4)$, because $\log2+1+\frac2e-4<-1.5$. As $e^{-1.5p}<0.23$, $X<\frac12\norm f_I$.
++and $X\le\frac4{15}\norm f_I$.
+ 
+-If $I$ is short and compact, then Lemma~\ref{l:interp} with $2p-1$ in place of $n$ and Claim~2 give $\norm f_I\le(\frac{2e\abs I}{\abs E})^{2p-1}\norm f_E+\frac12\norm f_I$, hence
++If $I$ is short and compact, then Lemma~\ref{l:interp} with $2m-1$ in place of $n$ and Claim~2 give $\norm f_I\le(\frac{2e\abs I}{\abs E})^{2m-1}\norm f_E+\frac12\norm f_I$, hence
+ \begin{equation}\label{e:short}
+-\norm f_I\le2\Bigl(\frac{2e\abs I}{\abs E}\Bigr)^{2p-1}\norm f_E\le\Bigl(\frac{2e\abs I}{\abs E}\Bigr)^{2p}\norm f_E .
++\norm f_I\le2\Bigl(\frac{2e\abs I}{\abs E}\Bigr)^{2m-1}\norm f_E\le\Bigl(\frac{2e\abs I}{\abs E}\Bigr)^{2m}\norm f_E .
+ \end{equation}
+ 
+-\emph{Step 3: all intervals.} Let $I$ be compact and not short. We halve $I$ repeatedly and keep each time a half in which the density of $E$ is not smaller than before. Let $I_1$ be the first short interval that we obtain. Then $\abs{E\cap I_1}/\abs{I_1}\ge\abs E/\abs I$, and the parent of $I_1$ is not short, so $\mu_{2p}(2\abs{I_1})^{2p}>e^{-2p\sigma}$. By Claim~2 and \eqref{e:short} for $I_1$,
++\emph{Step 3: all intervals.} Let $I$ be compact and not short. We halve $I$ repeatedly and keep each time a half in which the density of $E$ is not smaller than before. Let $I_1$ be the first short interval that we obtain. Then $\abs{E\cap I_1}/\abs{I_1}\ge\abs E/\abs I$, and the parent of $I_1$ is not short, so $\mu_{2m}(2\abs{I_1})^{2m}>e^{-2m\sigma}$. By Claim~2 and \eqref{e:short} for $I_1$,
+ \[
+-1<(2e^\sigma)^{2p}\mu_{2p}\abs{I_1}^{2p}\le(2e^\sigma)^{2p}\norm f_{I_1}\le(2e^\sigma)^{2p}\Bigl(\frac{2e\abs{I_1}}{\abs{E\cap I_1}}\Bigr)^{2p}\norm f_E\le\Bigl(\frac{4e^{\sigma+1}\abs I}{\abs E}\Bigr)^{2p}\norm f_E ,
++1<(2e^\sigma)^{2m}\mu_{2m}\abs{I_1}^{2m}\le(2e^\sigma)^{2m}\norm f_{I_1}\le(2e^\sigma)^{2m}\Bigl(\frac{2e\abs{I_1}}{\abs{E\cap I_1}}\Bigr)^{2m}\norm f_E\le\Bigl(\frac{4e^{\sigma+1}\abs I}{\abs E}\Bigr)^{2m}\norm f_E ,
+ \]
+-and $\norm f_I\le1$. So in all cases $\norm f_I\le\bigl(4e^{\sigma+1}\abs I/\abs E\bigr)^{2p}\norm f_E$; for an interval that is not compact, take compact subintervals. Here $p\le\nn_f+2+\log6+\gamma\log2$ and $\sigma\le4+\gamma$. So the theorem holds with $C=4e^{5+\gamma}$.
++and $\norm f_I\le1$. So in all cases $\norm f_I\le\bigl(4e^{\sigma+1}\abs I/\abs E\bigr)^{2m}\norm f_E$; for an interval that is not compact, take compact subintervals. This is (2) with $C=4e^{\sigma+1}$, which depends only on $\gamma$.
+ \end{proof}
+ 
+ \begin{proof}[Proof of Theorem~\ref{t:prod}]
+-By Leibniz' rule and Lemma~\ref{l:basic}(4), $\abs{(fg)^{(j)}}\le\sum_i\binom jiM_iM_{j-i}\le2^jM_j$; so $fg\in\cC_{2A}$. Let $C_0\ge1$ be the constant of Theorem~\ref{t:remez}, $\tau_f=(4C_0)^{-2(\nn_f+C_0)}$ and $E_f=\{x\in[0,1]:\abs{f(x)}\le\tau_f\norm f\}$. If $\abs{E_f}\ge\frac13$, Theorem~\ref{t:remez} with $I=[0,1]$ gives $\norm f\le(3C_0)^{2(\nn_f+C_0)}\tau_f\norm f<\norm f$, a contradiction. So $\abs{E_f}<\frac13$ and likewise $\abs{E_g}<\frac13$. For $x\notin E_f\cup E_g$ we have $\abs{f(x)g(x)}>\tau_f\tau_g\norm f\norm g$. Since $\log(1/\norm f)<\nn_f+1$ by Lemma~\ref{l:basic}(1),
++By Leibniz' rule and Lemma~\ref{l:basic}(4), $\abs{(fg)^{(j)}}\le\sum_i\binom jiM_iM_{j-i}\le2^jM_j$; so $fg\in\cC_{2A}$. Let $\tau_f=(4C_*)^{-3(\nn_f+1)}$ and $E_f=\{x\in[0,1]:\abs{f(x)}\le\tau_f\}$. If $\abs{E_f}\ge\frac13$, then Theorem~\ref{t:remez}(1) gives $\tau_f\ge\norm f_{E_f}\ge(3C_*)^{-3(\nn_f+1)}$, a contradiction. So $\abs{E_f}<\frac13$ and likewise $\abs{E_g}<\frac13$. For $x\notin E_f\cup E_g$ we have $\abs{f(x)g(x)}>\tau_f\tau_g$. Hence
+ \[
+-\log\frac1{\norm{fg}}\le2(\nn_f+\nn_g+2C_0)\log(4C_0)+\nn_f+\nn_g+2\le C(\nn_f+\nn_g+1).
++\log\frac1{\norm{fg}}\le3(\nn_f+\nn_g+2)\log(4C_*)\le C(\nn_f+\nn_g+1)
+ \]
+-The bound for $\nn_{fg}^{(2A)}=N_A^{(2e)}(\norm{fg})$ follows from Lemma~\ref{l:basic}(1),(2), and in the Cauchy classes, where $\gamma=1$, from Lemma~\ref{l:basic}(5) with $\alpha=1/r$ and $\theta=2e$.
++with $C=6\log(4C_*)$. The bound for $\nn_{fg}^{(2A)}=N_A^{(2e)}(\norm{fg})$ follows from Lemma~\ref{l:basic}(1),(2), and in the Cauchy classes from Lemma~\ref{l:basic}(5) with $\alpha=1/r$ and $\theta=2e$.
+ \end{proof}
+ 
+ \section{Quotients, derivatives and linear combinations}\label{s:quot}
+@@ -508,11 +562,11 @@
+ \end{remark}
+ 
+ \begin{remark}[two functions]\label{r:converse}
+-For $m=2$ there is an estimate in the other direction. Let $A$ be regular with constant $\gamma$, $f_1,f_2\in\cC_A$, $\nu=\min\{\norm{c_1f_1+c_2f_2}:\abs{c_1}+\abs{c_2}=1\}>0$ and $N_A(\nu)<\infty$. Then
++For $m=2$ there is an estimate in the other direction. Let $A$ be a weight, $f_1,f_2\in\cC_A$, $\nu=\min\{\norm{c_1f_1+c_2f_2}:\abs{c_1}+\abs{c_2}=1\}>0$ and $N_A(\nu)<\infty$. Then
+ \[
+-\log\frac1{\norm W}\le2(N_A(\nu)+C)\log\frac C\nu+3\log\frac1\nu+\log4,\qquad C=C(\gamma,A(1)).
++\log\frac1{\norm W}\le3(N_A(\nu)+1)\log\frac C\nu+2\log\frac1\nu+\log4,\qquad C=C(A(1)).
+ \]
+-Indeed, let $\abs{f_1(x_1)}=\norm{f_1}\ge\nu$, $\rho=\min(1,\frac\nu{2A(1)})$ and $J=[0,1]\cap[x_1-\rho,x_1+\rho]$; so $\abs J\ge\rho$ and $\abs{f_1}\ge\frac\nu2$ on $J$. Since $(f_2/f_1)'=W/f_1^2$, with $a=f_2(x_1)/f_1(x_1)$ we have $\abs{f_2-af_1}\le\abs{f_1}\cdot4\norm W/\nu^2\le4\norm W/\nu^2$ on $J$. The function $h=(f_2-af_1)/(1+\abs a)$ belongs to $\cC_A$, $\norm h\ge\nu$ and $\nn_h\le N_A(\nu)$. Theorem~\ref{t:remez} with $I=[0,1]$ and $E=J$ gives $\nu\le\norm h\le(C_0/\rho)^{2(N_A(\nu)+C_0)}\cdot4\norm W/\nu^2$, where $C_0$ is the constant of Theorem~\ref{t:remez}, and $C_0/\rho\le C_0(1+2A(1))/\nu$.
++Indeed, let $\abs{f_1(x_1)}=\norm{f_1}\ge\nu$, $\rho=\min(1,\frac\nu{2A(1)})$ and $J=[0,1]\cap[x_1-\rho,x_1+\rho]$; so $\abs J\ge\rho$ and $\abs{f_1}\ge\frac\nu2$ on $J$. Since $(f_2/f_1)'=W/f_1^2$, with $a=f_2(x_1)/f_1(x_1)$ we have $\abs{f_2-af_1}\le\abs{f_1}\cdot4\norm W/\nu^2\le4\norm W/\nu^2$ on $J$. The function $h=(f_2-af_1)/(1+\abs a)$ belongs to $\cC_A$, $\norm h\ge\nu$ and $\nn_h\le N_A(\nu)$. Theorem~\ref{t:remez}(1) with $E=J$ gives $(\rho/C_*)^{3(N_A(\nu)+1)}\le\norm h_J\le4\norm W/\nu^2$, and $C_*/\rho\le C_*(1+2A(1))/\nu$.
+ \end{remark}
+ 
+ \section{Polynomials and analytic functions}\label{s:poly}
+@@ -539,7 +593,7 @@
+ For $x\in[0,1]$ the closed disc of radius $r$ about $x$ lies in $G$, so by Cauchy's estimate $\abs{f^{(j)}(x)}\le j!\,r^{-j}\norm f_G=j!\,r^{-j}$, that is, $f\in\cC_A$. Since $\norm f_G=1$, $\log(1/\norm f)=\BB_f$, and $\nn_f=N_A(e^{-\BB_f})$. Now apply Lemma~\ref{l:basic}(5).
+ \end{proof}
+ 
+-\begin{remark}
++\begin{remark}\label{r:green}
+ In the situation of Theorem~\ref{t:poly}(1) one can also normalize polynomials by $\norm P_G=1$, where $G$ is the closed $r$-neighbourhood of $[0,1]$. The leading constant is the same. Let $g$ be the Green function of $\C\setminus[0,1]$ with pole at infinity; its level sets are the ellipses $\abs z+\abs{z-1}=\cosh g$. On $G$ the function $\abs z+\abs{z-1}$ has the maximum $1+2r$, attained at $-r$ and $1+r$; so $\max_Gg=\operatorname{arccosh}(1+2r)=2\arcsinh\sqrt r$. By the Bernstein--Walsh inequality $\BB_P\le2\arcsinh(\sqrt r)\,d$ if $\deg P\le d$, and for $P=T_d(2x-1)$ we have $\BB_P\ge\log\cosh(d\,g(-r))\ge2\arcsinh(\sqrt r)\,d-\log2$. Since $\nn_P=N_A(e^{-\BB_P})$ for $\norm P_G=1$, the largest Bang degree is $e^{e/r}(2\arcsinh(\sqrt r)\,d+O(1))$.
+ \end{remark}
+ 

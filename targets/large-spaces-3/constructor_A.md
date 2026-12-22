@@ -22,8 +22,7 @@ sum b_j |F_j| >= 1, and f = F/C works.
 **Theorem 1.** For c in (0,1] put rho = 2 + 16/c^2, gamma = 2 ln(rho)/ln(3/2). There is C = C(c) such that: if X satisfies (D) with constant c, a_j in (0,1], sum_j a_j^2 (ln(e/a_j))^gamma <= 1, and z_j in E are arbitrary
 numbers, then there is F in X with ||F||_X <= C and |z_j + F_j| >= a_j for all j in J. (z = 0 is the coefficient problem.)
 
-**Corollary 2.** If X is finitely C_0-large (C_0 >= 1), Theorem 1 applies with c = 1/C_0. Hence |F_j| >= a_j for all j is solvable in X for every (a_j) in (0,1]^J with sum a_j^2 (ln(e/a_j))^gamma < oo, and, if J = N, for every
-(a_j) in [0,1]^N with sum_j a_j^2 (ln(ej))^gamma < oo. The same holds if only (D) is assumed.
+**Corollary 2.** If X is finitely C_0-large (C_0 >= 1), Theorem 1 applies with c = 1/C_0. Hence |F_j| >= a_j for all j is solvable in X for every (a_j) in (0,1]^J with sum a_j^2 (ln(e/a_j))^gamma < oo.
 
 **Corollary 3.** L(K) <= C'(c) (ln(em))^{gamma(c)/2} for every m and every compact convex K = -K in B_2^m with d(K) >= c. (d, L as in the statement file.)
 
@@ -101,8 +100,7 @@ sum_j a'_j^2 (ln(e/a'_j))^gamma <= 4 eps^2 (1 + ln(1/(2 eps)))^gamma, and this i
 
 ## 3. Proofs of the corollaries
 **Corollary 2.** The first statement was shown in Section 1. If sum a_j^2 (ln(e/a_j))^gamma = Q < oo, replace a_j by eta a_j, 0 < eta <= 1: ln(e/(eta a_j)) <= (1 + ln(1/eta)) ln(e/a_j), so the sum becomes at most eta^2 (1 + ln(1/eta))^gamma Q <= 1 for small eta;
-divide the solution by eta. If J = N, 0 <= a_j <= 1 and sum a_j^2 (ln(ej))^gamma < oo, put a'_j = max(a_j, 1/j) in (0,1]. Then ln(e/a'_j) <= ln(ej) and sum a'_j^2 (ln(e/a'_j))^gamma <= sum (a_j^2 + j^{-2}) (ln(ej))^gamma < oo; so the first part applies to (a'_j).
-Only (D) was used.
+divide the solution by eta. For a_j = j^{-s}, s > 1/2, the series sum j^{-2s} (1 + s ln j)^gamma converges.
 
 **Corollary 3.** Let X = span K with the gauge of K as norm (a finite-dimensional Banach space, since K is compact, convex, symmetric and spans X) and the coordinate functionals. (B) holds as K is contained in B_2^m, and (D) holds with constant c since the maximum
 in d(K) is attained and d(K) >= c. Let a >= 0, |a|_2 = 1, and a'_j = max(a_j, m^{-1/2}); so sum a'_j^2 <= 2, m^{-1/2} <= a'_j <= 1. Put l = ln(em) >= 1, theta = theta_1 l^{-gamma/2} with theta_1 in (0,1). Then

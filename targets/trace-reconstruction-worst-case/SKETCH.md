@@ -36,3 +36,9 @@ Tools: exact formula for the trace law, union bound P(Bin(n,p) ≥ k) ≤ C(n,k)
 ## 4. Next steps
 
 Novelty search (arXiv 2024–2026, DataCite/Zenodo, survey texts); proofs in `constructor_A.md`; statements in `blind_statements_A.md`; then `MAIN_READY.txt`.
+
+## 5. Outcome (04:02 PT)
+
+The main target is done: Theorems 1–3 and Corollaries 1–3 in `constructor_A.md`, statements in `blind_statements_A.md`. Two changes against the plan of Section 3:
+- B became stronger: with a deck-equivalent pair of length about p^{−1/2} the bound is (1 − 2δ) p^{−κ(m)/4}, m = min(n, ⌈p^{−1/2}⌉), for every n. The Thue–Morse words alone already give more than every power of 1/p.
+- The novelty search found a precedent for the mechanism: Chen, De, Lee, Servedio and Sinha (SODA 2023, Claim 21) use mixtures with equal k-decks, k constant, for approximate recovery from few traces. They are credited; the statements for exact recovery were not found.

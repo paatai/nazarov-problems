@@ -12,3 +12,4 @@ one exception n+1+0.98 between two runs of length L: L=6: 0.6101 L=12: 0.5586 L=
 runs of length 1, one exception +1+0.02 between them: N=23: 0.5823 N=47: 0.5419 N=95: 0.5247
 runs of length 1, one exception +1+0.50 between them: N=23: 0.3868 N=47: 0.3538 N=95: 0.3302
 runs of length 1, one exception +1+0.98 between them: N=23: 0.5935 N=47: 0.5566 N=95: 0.5211
+runs of length 2, one exception +1+0.02 between them: N=35: 0.5756 N=71: 0.5489 N=143: 0.5221

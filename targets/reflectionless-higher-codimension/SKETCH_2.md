@@ -12,4 +12,8 @@ P3. Extremal slopes. (i) Inside S: there is an extremal measure with a line l in
 
 P4. For a.e. c the set S∩{u=c} is H^{n-1}-null and separates {u<c} from {u>c} in Sigma. A relative isoperimetric inequality on Sigma would finish the proof.
 
+P6. (good pairs) DIMENSION GAP: there is alpha = alpha(d,n,c_0,C_0) > 0 such that S empty or dim_H(S∩B(x,r)) >= n-1+alpha for all x in S, r > 0. Proof: n(eps) := min over the class of the number of eps-separated points of S∩B(0,1), 0 in S, is supermultiplicative; if n(eps) eps^{n-1} did not tend to infinity, a limit measure would have H^{n-1}(S∩B(0,1/2)) < infty, against Theorem 6(a). Supermultiplicativity then gives a power gain. So S is uniformly fat (positive capacity of order n-1 in every ball).
+
+P7. (good pairs) EXTREMAL LINE: lambda_0 = min over the class, x in S, of sup_{y in S} (u(x)-u(y))/|x-y| is positive and attained; nearly optimal descents exist at all scales; the extremal measures contain a ray in S on which u = -lambda_0|x|, and after translation a whole line. So the question is reduced to excluding bowls: sheets on which u < -lambda_0 x.e somewhere.
+
 P5. Averages at a typical edge V (law invariant under translations along V and under dilations): mean potential ubar >= m_1 dist(., V+R e_1) >= 0, and int |z|^{-2} ubar dmubar = - E Virial(mu - mubar). No sign for the right side.

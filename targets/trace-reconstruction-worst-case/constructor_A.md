@@ -2,12 +2,12 @@ Curated by Paata Ivanisvili
 
 # N203, worst-case trace reconstruction: small retention probability and the deck problem (constructor A)
 
-Work on 22 December 2026, 03:13–04:30 PT (Pacific time). Statements for a blind reconstruction: `blind_statements_A.md`.
+Work on 22 December 2026, 03:13–04:02 PT (Pacific time). Statements for a blind reconstruction: `blind_statements_A.md`.
 
 **Status: PARTIAL.** For fixed deletion probability q, nothing new is proved. The question of the source for fixed q stands as on the sheet: the answer "not polynomial" rests on the manuscript QLB, and the order of log T(n) between log n · log log n and (log n)^3 (up to log log factors) is open. New are three results on the dependence on the retention probability p = 1 − q:
 
 - Theorem 1 determines the number of traces for small p up to a factor that does not depend on p. For fixed n it is of order p^{−κ(n)} as p → 0, where κ(n) is the threshold of the deck problem (the least k such that the k-letter subsequences, with multiplicity, determine every word of length n).
-- Theorem 2 gives lower bounds that grow faster than every power of 1/p, for all n ≥ p^{−1/2}. For p = n^{−a} the number of traces is more than every power of n. Part (a) has a complete proof of one page from first principles; part (b) uses the theorem of Dudík and Schulman.
+- Theorem 2 gives lower bounds that grow faster than every power of 1/p, for all n ≥ p^{−1/2}. For p = n^{−a} the number of traces is more than every power of n. Parts (1) and (a) have a complete proof of about one page from first principles; part (b) uses the theorem of Dudík and Schulman.
 - Theorem 3 ties the power of 1/p in any upper bound of the form exp(C p^{−α} (log n)^β) to the order of κ(n). With α < 1 such a bound would improve the known bound κ(n) = O(√n) (Krasikov–Roditty 1997) by a power of n. The best upper bound for trace reconstruction, UB1, has α = 1.
 
 Not claimed: any statement for fixed p as n → ∞, any algorithm with fast running time, or any new bound for κ(n).
@@ -63,7 +63,8 @@ The bound of UB1 (α = 1, β = 3 + ε for every ε > 0) gives κ(n) ≤ C_ε √
 
 | Claim | Tag |
 |---|---|
-| Lemmas 1–6 | [proved] |
+| Lemmas 1–3, 5–7 | [proved] |
+| Lemma 4 | [proved], uses Dudík–Schulman 2003, Theorem 4 (refereed) |
 | Theorem 1, Corollaries 1, 2 | [proved] |
 | Theorem 2 (1) and (a) | [proved], from first principles |
 | Theorem 2(b) | [proved], uses Dudík–Schulman 2003, Theorem 4 (refereed) |
@@ -224,7 +225,7 @@ The task text says that the lower bound is a power of n and that the gap between
 |---|---|
 | Traces with at most k letters carry only the k-deck | KNOWN. Motivation of the deck problem (Kalashnik 1973, quoted by Dudík–Schulman, p. 337). As a lower-bound method: Chen–De–Lee–Servedio–Sinha, SODA 2023, Claim 21 (mixtures of words with equal k-decks, k constant, approximate recovery from few traces) |
 | Upper bounds through decks | KNOWN as a method: McGregor–Price–Vorotnikova 2014; Krishnamurthy–Mazumdar–McGregor–Pal 2019, Theorem 16 (arXiv numbering); Ban–Chen–Freilich–Servedio–Sinha 2019, Theorem 4, with O(k ξ^{−2} p^{−2k}) traces for precision ξ, so with the exponent 2k of 1/p instead of k |
-| Theorem 1 and its corollaries (exact exponent κ(n)) | NEW AS FAR AS WE CAN TELL; short, from known ingredients |
+| Theorem 1 and its corollaries (exact exponent κ(n)) | NEW AS FAR AS WE CAN TELL; short, from known ingredients. The upper half refines the known deck method: only traces of length at least κ are used, which gives the exponent κ |
 | Theorem 2 | NEW AS FAR AS WE CAN TELL. Superpolynomial bounds for p → 0 were already covered by QLB, with a smaller bound for p = n^{−a} |
 | Theorem 3 and Corollary 3 | NEW AS FAR AS WE CAN TELL |
 
@@ -236,7 +237,7 @@ The task text says that the lower bound is a power of n and that the gap between
 4. Lemma 4: the quotation of Theorem 4 of Dudík and Schulman, and the passage from S(k) to κ(m) for all m ≥ 2.
 5. Lemma 7: the padding must add an independent block (data processing), not a longer deck pair; otherwise Bin(m,p) would have to be replaced by Bin(n,p), and the bound would be useless for np ≫ κ.
 6. Theorem 3(i): p = κ/(e²n) lies in [1/n,1]; this uses κ ≥ 8 > e² and κ ≤ n.
-7. The remark on p = n^{−a} in Section 5: that QLB allows q → 1 is taken from its Theorem 1.1 as quoted on the sheet.
+7. The remark on p = n^{−a} in Section 5: QLB, Theorem 1.1, is stated along every sequence of pairs (n,q) with n → ∞, 0 < q < 1 and q³ log n → ∞, so it allows q → 1 (read in the text of the manuscript).
 
 ## 8. Proposed text for the sheet
 

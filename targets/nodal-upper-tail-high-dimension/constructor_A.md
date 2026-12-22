@@ -6,7 +6,7 @@ Constructor A, target `nodal-upper-tail-high-dimension`. Tuesday 22 December 202
 
 **STATUS: PROVED (claimed; audit and blind reconstruction pending).**
 
-**Answer in terms of the printed question.** For $m\ge3$ the open point was the upper tail for analytic fields: the known speed was $R^2$ ($n$, $L^2$, $T^2$), the natural one is $R^m$ ($n^{m/2}$, $L^m$, $T^m$). **The natural speed holds, in every dimension $m\ge2$ and at every level**, for the Bargmann–Fock field and all spectral densities between two Gaussians, for Kostlan's ensemble on $\mathbb S^m$, for random trigonometric polynomials on $\mathbb T^m$, for the band-limited ensembles on $\mathbb S^m$, and (at level $0$) for stationary fields with a bounded, compactly supported spectral density that is bounded below on some ball. With the known lower tails this is exponential concentration at the natural speed, in both directions, for the examples named in the question.
+**Answer in terms of the printed question.** For $m\ge3$ the open point was the upper tail for analytic fields: the known speed was $R^2$ ($n$, $L^2$, $T^2$), the natural one is $R^m$ ($n^{m/2}$, $L^m$, $T^m$). **The natural speed holds, in every dimension $m\ge2$ and at every level**, for the Bargmann–Fock field and all spectral densities between two Gaussians, for Kostlan's ensemble on $\mathbb S^m$, for random trigonometric polynomials on $\mathbb T^m$, for the band-limited ensembles on $\mathbb S^m$, for the fields of item (25) of the sheet that are holomorphic in a strip, and (at level $0$) for stationary fields with a bounded, compactly supported spectral density that is bounded below on some ball. With the known lower tails this is exponential concentration at the natural speed, in both directions, for the examples named in the question.
 
 **Mechanism in one paragraph.** $\kappa$ components in a ball of radius $1$ cost about $\kappa^{1+1/m}$, not $\kappa^{2/m}$. Every component has a peak, a point where $|F|$ is maximal in the nodal domain inside. If there are many peaks, most of them have a tiny height $|F|=e^{-h}$. The question is how many independent conditions are imposed on $F$ by the smallness at $\kappa$ peaks. In exact algebra the answer is: a positive proportion of $\kappa$, even if only polynomials of small degree are used, because the standard monomials of a finite set form a lower set in $\mathbb N^m$. The new Lemma 2.1 is a robust version of this fact for singular values; its proof is half a page (Hilbert–Schmidt norm of a Hankel form and Bessel's inequality). The peaks are sorted by their height, and for the height $e^{-h}$ everything is done in balls of radius $\asymp\sqrt h$ (or $\asymp h$ for functions of exponential type).
 
@@ -29,6 +29,8 @@ $N(u;U)$ is the number of connected components of $\{u=0\}$ contained in $U$, an
 > **Theorem 5 (the cost of $\kappa$ components in a ball of radius 1).** Let $F$ be the Bargmann–Fock field on $\mathbb R^m$, $m\ge2$, and $B=B(0,1)$. There are $C,c,p>0$ such that for all integers $\kappa\ge2$
 > $$\exp(-C\kappa^{1+1/m}\log\kappa)\ \le\ \mathbb P\{N(F;B)\ge\kappa\}\ \le\ C\exp\Big(-c\,\frac{\kappa^{1+1/m}}{(\log\kappa)^p}\Big).$$
 
+> **Theorem 7 (fields holomorphic in a strip)** is stated in Section 10: the bound of Theorem 1 for $F=q*W$ as in item (25) of the sheet, for example $q=(1+|x|^2)^{-\gamma}$, $\gamma>\frac m2$.
+
 > **Theorem 6 (core estimate).** Let $(X,f,\ell)$ be as in Theorem 1, 2 or 3 and let $\kappa_a$ be the number of peaks of $f-\ell$ in the ball of radius $1$ (in natural units) about $a$. For every $\eta>0$ there are $C_0,c,C$ such that, for every finite set $\mathcal C\subset X$ with at most $k_0$ points in each ball of radius $1$ (Theorems 1, 3; the constants depend on $k_0$), $\mathbb P^*\{\sum_{a\in\mathcal C:\kappa_a\ge C_0}\kappa_a\ge\eta|\mathcal C|\}\le Ce^{-c|\mathcal C|}$; in the case of Theorem 2 this holds for large $L$ if $\mathcal C$ is a maximal set of points with mutual distances $\ge1$.
 
 **What is new and what is used.** The passage from Theorem 6 to Theorems 1–3 is already in the repository, with the weaker input; it runs at the speed of the volume in every dimension:
@@ -36,7 +38,9 @@ $N(u;U)$ is the number of connected components of $\{u=0\}$ contained in $U$, an
 - [BF] = `targets/natural-upper-tail-bf/constructor_A.md` (audited): §11.5 (proof of the upper tail from its Theorem 2(i)), §12 (changes for general $\varrho$ and $\ell$).
 - [BL] = `targets/natural-upper-tail-bandlimited/constructor_A.md` (audited): §8.7 and §10, case (R).
 
-So the new content is Sections 2–6, 8, 9: the core estimate at the speed of the volume.
+- [TU] = `targets/natural-upper-tail-tube/constructor_A.md` (audited): the tools for the bulk of the fields of Section 10.
+
+So the new content is Sections 2–6 and 9, and the verifications in Sections 8 and 10: the core estimate at the speed of the volume.
 
 **Claim ledger.**
 
@@ -49,6 +53,7 @@ So the new content is Sections 2–6, 8, 9: the core estimate at the speed of th
 | Proposition 6.1 (very low peaks, compact cases) | [proved] |
 | Theorems 1, 2, 3, 6, Corollary 4 | [proved], given the audited files [E], [BF], [BL] |
 | Theorem 5 | [proved] |
+| Theorem 7 | [proved], given [BF], [TU] |
 
 ---
 
@@ -79,7 +84,7 @@ where $S_1$ is the sum over pairs from $I'\times I$, $S_2$ that over an orthonor
 
 *$S_1$.* For $g\in I'$, $g'\in I$: $|\phi_c(gg')|\le|c|\,(\sum_Y|g|^2)^{1/2}(\sum_Y|g'|^2)^{1/2}\le\eta^2|c|\|g\|\|g'\|$. So $S_1(c)\le\dim I'\cdot\eta^4|c|^2\le(t+1)^M\eta^4|c|^2$.
 
-*$S_2$, $S_3$.* Put $\eta'=\sqrt2(t+1)^{M/2}\eta^2$ and let $\Phi\subset\mathbb C^Y$ be a subspace of dimension $\kappa'=N_Y(\frac32t,\eta')$ with $\sum_{|\alpha|_\infty\le3t/2}|\hat\phi_c(\alpha)|^2\ge\eta'^2|c|^2$ for $c\in\Phi$ (left singular vectors; the left side is the square of the norm of $\phi_c$ on $\mathcal L_{3t/2}$). Then $\|c\|_w\ge\eta'|c|$ on $\Phi$. Let $c^{(1)},\dots,c^{(\kappa')}$ be an orthonormal basis of $\Phi$ for the norm $\|\cdot\|_w$. For $g\in\mathcal L_{3t/2}$, the sum $\sum_j|\phi_{c^{(j)}}(g)|^2$ is the square of the norm of the functional $c\mapsto\phi_c(g)$ on $(\Phi,\|\cdot\|_w)$; as $\phi_c(g)=\sum_\alpha\hat g(\alpha)\hat\phi_c(\alpha)$, the Cauchy–Schwarz inequality gives
+*$S_2$, $S_3$.* Put $\eta'=\sqrt2(t+1)^{M/2}\eta^2$ and let $\Phi\subset\mathbb C^Y$ be a subspace of dimension $\kappa'=N_Y(\frac32t,\eta')$ with $\sum_{|\alpha|_\infty\le3t/2}|\hat\phi_c(\alpha)|^2\ge\eta'^2|c|^2$ for $c\in\Phi$ (the complex conjugates of left singular vectors; the left side is the square of the norm of the functional $\phi_c$ on $\mathcal L_{3t/2}$). Then $\|c\|_w\ge\eta'|c|$ on $\Phi$. Let $c^{(1)},\dots,c^{(\kappa')}$ be an orthonormal basis of $\Phi$ for the norm $\|\cdot\|_w$. For $g\in\mathcal L_{3t/2}$, the sum $\sum_j|\phi_{c^{(j)}}(g)|^2$ is the square of the norm of the functional $c\mapsto\phi_c(g)$ on $(\Phi,\|\cdot\|_w)$; as $\phi_c(g)=\sum_\alpha\hat g(\alpha)\hat\phi_c(\alpha)$, the Cauchy–Schwarz inequality gives
 $$\sum_j|\phi_{c^{(j)}}(g)|^2\le\sum_\alpha\frac{|\hat g(\alpha)|^2}{w(\alpha)}.\tag{2.2}$$
 Let $g_0\in R'$, $\|g_0\|=1$. Apply (2.2) to $g=g_0e_{\beta'}\in\mathcal L_{3t/2}$ and sum over $|\beta'|_\infty\le t$:
 $$\sum_{\beta'}\sum_j|\phi_{c^{(j)}}(g_0e_{\beta'})|^2\le\sum_{|\beta|_\infty\le t/2}|\hat g_0(\beta)|^2\sum_{|\beta'|_\infty\le t}\frac1{w(\beta+\beta')}\le(3+2\log t)^M,$$
@@ -412,3 +417,86 @@ At the points $x_{i,b'}$ they have the values and gradients required in Step 3. 
 **(C6) The bulk.** The proof of Theorem 1 in Section 8, that is [BF] §§11.3–11.5 with (8.1), uses of the field: stationarity and regularity on coordinate planes ([TU] Lemma 2.1), the existence of $\nu(\ell)$ with $\mathbb EN(F-\ell;(0,t)^m)\le\nu(\ell)t^m$ ([TU] Lemma 8.1), the bound $Cs^{m-1}$ for the mean of the face counts of a tile ([TU] Theorem 1 for one cell of dimension $\le m-1$), the weak law for truncated counts ([TU] Lemma 8.2), the inequality $\sum_j\sup_{Q_j}(|g|+|\nabla g|)^2\le C\|g\|^2$ on the Cameron–Martin space ([TU] (9.5)) and Gaussian isoperimetry ([TU] Lemma 8.4). So Theorem 7 follows. $\square$
 
 With the lower tail (item (11) of the sheet, speed $R^m$) and the lower bound for the upper tail ([TU] Proposition 6, if $\hat q$ has no zeros) this is exponential concentration at the exact speed $R^m$, in every dimension, at every level.
+
+---
+
+## 11. Sanity checks
+
+1. *Dimension one.* For $m=1$ the method gives the cost $\kappa^{2}$ up to logarithms for $\kappa$ zeros of the Bargmann–Fock process in an interval of length $1$; the order $\kappa^2\log\kappa$ is well known for Gaussian analytic functions. (For $m=1$ the upper tail at the natural speed is known, and is not claimed here.)
+2. *All peaks near a line.* This was the worst case for the old bound: $k$ points on a line have a covariance determinant $e^{-ck^2\log k}$, so only $k\asymp\kappa^{1/m}$ points could be used. If all $\kappa$ peaks lie near a line, then $F$ oscillates $\kappa$ times on it, so the heights are at least $c\kappa\log\kappa$, not only $\kappa^{1/m}\log\kappa$. In Section 5 these peaks belong to the class $h\asymp\kappa\log\kappa$ and are treated in a ball of radius $\asymp\sqrt h$ with polynomials of degree $\asymp h$, and all of them can be used up to a factor $(\log h)^p$. The sorting by heights takes care of all intermediate geometries.
+3. *Functions with few conditions.* $F=x_1b_1+x_2b_2$ in dimension $4$ has $(D-1)^2$ critical points with the value $0$ on the plane $x_1=x_2=0$, and vanishing on this plane is only $\asymp D^2/2$ conditions on polynomials of degree $D$. So critical points with the value $0$ need not impose independent conditions; but the ratio is bounded, as Lemma 2.2 and Corollary 2.3 say. An exponent $\mathsf a<1$ for the cost would need an unbounded ratio of the order $\kappa^{1/m}$.
+4. *The exponent $1+\frac1m$ is exact* up to logarithms (Theorem 5), so the reason for the natural speed is not an accident of the proof: the natural speed of the upper tail needs exactly that one cell has an at least exponential tail, and this holds with room to spare.
+5. *Numerical checks* (`code_A/lemmaD.py`, `code_A/lemmaP.py`; evidence only). Lemma 2.1 ($M=2$; grids, random sets, points within $10^{-4}$ of a line or $10^{-6}$ of a parabola, clusters) and Lemma 2.2 ($M=1,2,3$): both inequalities hold for all thresholds tried. The largest quotients $N(\frac32t,\cdot)/N(t,\eta)$ were $2.6$ for Lemma 2.1 (at the thresholds of the lemma), and $3.8$ for Lemma 2.2 (with the threshold $\eta^2$, that is, without the polynomial factor), close to the exact algebraic value $(\frac32)^M$ to $2^M$ and far below the bounds. The norm of $g\mapsto g/\sin\theta$ is below $\sqrt2t$.
+6. *Consistency with item (29).* For fields of finite smoothness the one-cell tail is only exponential. This is no contradiction: there the field is not analytic, and small components of size $r$ cost a fixed factor for each scale.
+
+## 12. What stays open
+
+- *Constants and the rate function.* Nothing is said about the dependence of $c$ on $\varepsilon$.
+- *Fields in item (12) of the sheet without the condition (L)*: kernels that are only holomorphic in a tube, with no lower bound for $\hat q$. There the upper tail remains at the speed $R$.
+- *Finite-range fields with a $C^\infty$ kernel* and Gevrey kernels.
+- *Random real sections of $L^d$ over real projective manifolds* (item (22), speed $\sqrt d$). The method should apply (properties (P1)–(P3) with approximate windows from peak sections), but this has not been checked.
+- *Optimality of the upper tail for the trigonometric and band-limited ensembles.* A lower bound $e^{-CL^m}$ for the upper tail is known for Kostlan's ensemble and for the fields of Theorem 1; for (T) and (S) it is not proved here.
+- *Theorem 3 at levels $\ell\ne0$*, and convex sets in place of cubes there. Only the bulk would have to be written down; the core estimate holds at every level.
+
+## 13. Novelty and credit
+
+*Known.* The scheme for the bulk (Gaussian isoperimetry): Nazarov–Sodin 2009. Peaks, the Kac–Rice inequality for selected peaks, the core estimate at the speed $R^2$ and the reduction of the upper tail to it: earlier files of this project ([BF], [BL], [E], [TU]). The speed $R^2$ was the best known for $m\ge3$; in the literature there is for these fields only a super-polynomial two-sided bound (McAuley, arXiv:2601.04002, Corollary 2.5: $O(R^{-N})$ for every $N$, for covariances with super-polynomial decay), and exponential concentration only for ensembles of Laplace eigenfunctions (Nazarov–Sodin 2009, Rozenshein 2017, Lakshmi Priya 2020). In exact algebra the bound $\operatorname{rank}_t\ge(t/T)^M\operatorname{rank}_T$ for evaluation maps follows from the description of the standard monomials (Macaulay). The Jacobian formula for Lagrange functions on the zeros of a system (Lemma 3.3) is classical (Jacobi, Kronecker).
+
+*New as far as I can tell.* Lemma 2.1 (a lower bound for the *number* of large singular values of evaluation maps at a lower degree, without any separation of the nodes); the passage from peaks to well-conditioned points (Proposition 3.4), in particular the use of the field itself to build Lagrange functions; the sorting by heights; Theorems 1–3, 5–7 and Corollary 4 for $m\ge3$, and Theorem 5 also for $m=2$.
+
+*Searches (22 December 2026, 04:00–04:05 PT; partly repeated from the N095 sheet).* arXiv (nodal and concentration, Bargmann–Fock, Kostlan, components of random polynomials, multivariate Vandermonde matrices and singular values, Hilbert functions), two general web searches. No result on the upper tail of component counts for non-eigenfunction ensembles was found. The literature on multivariate Vandermonde matrices (Kunis, Nagel, Möller, Peter, von der Ohe 2017–2021; arXiv:2601.13915) bounds the smallest singular value under separation or cluster conditions; I found no statement like Lemma 2.1. (An automatic summary of one search attributed a volume-speed upper tail to McAuley and a theorem on Kostlan's ensemble to Rozenshein. Both are wrong: the sources were checked. Five of the arXiv queries returned no answer from the server.)
+
+## 14. Steps an auditor should attack hardest
+
+1. **Lemma 2.1**: the identity for the Hilbert–Schmidt norm, inequality (2.2), and the role of the weight $w$ (the products $g_0e_{\beta'}$ lie in $\mathcal L_{3t/2}$, where $w\ge1$). Everything rests on it.
+2. **Corollary 2.3 in Proposition 3.4**: that $l$ is a constant ($C_*$ must not depend on $l$), and that the loss $\Lambda$ is a small multiple of $h$, while $k$ loses only a power of $\log h$.
+3. **Lemma 3.2**: the point $x$ is not the peak; $|u(x)|\le|u(y)|$ uses that the peak is the maximum over its component. The random $\xi$ is the same for all peaks of one ball and independent for different balls.
+4. **Lemma 3.3**: $L_x(x')=0$ for *all* other selected points, for a function $u$ that is not a polynomial.
+5. **Proposition 4.2, Step 3**: the choice of $a$, then $l$, then $\vartheta$, $L_1$; (P3) is used with $r'=r$; no decay of correlations is used, only the decay of the test functions.
+6. **Proposition 4.2, Step 4**: the density of $(\nabla\varphi_i,u_i)$, the factor $2^{|I|}$ for the random $\xi$, measurability.
+7. **Proposition 5.1**: the number of balls is at most $|\mathcal C|$ for every class; the sum over $j$; the energies.
+8. **Proposition 6.1**: the determinant (6.4), the degree $M(n+2)$, the parity argument for Kostlan's ensemble, and that $h\ge\kappa_1L^q$ makes all factors $e^{CL^q(2/3)^{l'}}$ harmless.
+9. **Sections 7, 8, 10**: that the cited proofs use the weaker core estimate exactly once, and that all other exceptional events there have the speed of the volume. ([BF] §11.5 needs the faces of the tiles only through means. This is why no core estimate on faces is needed.)
+
+## 15. Proposed text for the N095 sheet (LaTeX)
+
+*New item (30):*
+
+```latex
+\item[(30)] \emph{The upper tail at the natural speed in every dimension.} Let $m\ge2$ and $\ell\in\R$.
+(a) Let $F$ be a field as in (26) (spectral density between two Gaussians, for instance the Bargmann--Fock field) or as in (25), and let
+$S\ni0$ be a bounded open convex set. For every $\varepsilon>0$ there are $c,C>0$ and $R_0<\infty$ with
+\[
+\P\{N_S(R;F-\ell)>(\nu(\ell)+\varepsilon)\operatorname{vol}(RS)\}\le Ce^{-cR^m}\qquad(R\ge R_0).
+\]
+With the lower tail of (11) and (16) this gives $\P\{|N_S(R;F-\ell)-\nu(\ell)\operatorname{vol}(RS)|>\varepsilon\operatorname{vol}(RS)\}\le Ce^{-cR^m}$, the bound asked for
+in part (a) of the Problem; for the Bargmann--Fock field the order $R^m$ is exact in both directions. The same bound for the upper tail holds, at the level $0$ and for cubes, for the
+stationary band-limited fields of (28).
+(b) For Kostlan's ensemble, with $V_n=\operatorname{vol}(\mathbb S^m)n^{m/2}$, $\P\{|N(f_n-\ell)-\nu_{BF}(\ell)V_n|>\varepsilon V_n\}\le Ce^{-cn^{m/2}}$ for all $n\ge1$; the
+order $n^{m/2}$ is exact in both directions. For all ensembles of (28) on $\mathbb T^m$ and $\mathbb S^m$, $\P\{|N(f_T-\ell)-\E N(f_T-\ell)|>\varepsilon T^m\}\le Ce^{-cT^m}$ for all $T\ge1$; for random trigonometric polynomials
+with flat coefficients on a cube, a ball or an annulus, and for the band-limited ensembles of (19) with $V=0$ on $\mathbb S^m$, the mean is $(\nu\operatorname{vol}(M)+o(1))T^m$ at the level $0$. So part (b) of the
+Problem holds for these ensembles in every dimension.
+(c) \emph{The cost of many components in one ball.} For the Bargmann--Fock field on $\R^m$ and $B=\{|x|<1\}$ there are $c,C,p>0$ with
+\[
+\exp(-C\kappa^{1+1/m}\log\kappa)\le\P\{N(F;B)\ge\kappa\}\le C\exp\bigl(-c\,\kappa^{1+1/m}(\log\kappa)^{-p}\bigr)\qquad(\kappa\ge2).
+\]
+```
+
+*Proof in brief:*
+
+```latex
+(30): choose for every component a peak as in (26), and sort the peaks by their height $h=\log(1/|F-\ell|)$. Fix a class of heights $[h,2h]$ and a ball of radius of order $\sqrt h$
+(of order $h$ for functions of exponential type) with $\mathcal K$ such peaks. In the nodal domain of each peak there is a point $x$ at which the gradient of $\varphi=\chi(F-\ell)$, $\chi$ a cut-off
+polynomial, has a prescribed tiny value $\xi$; for a random $\xi$ the Hessian at most of these points is not too small. For two such points $x\ne x'$ the averaged Hessian
+$\int_0^1D^2\varphi(x+s(x'-x))\,ds$ annihilates $x'-x$. So $z\mapsto\det\int_0^1D^2\varphi(x+s(z-x))\,ds$, divided by $\det D^2\varphi(x)$, is a Lagrange function: it is $1$ at $x$ and $0$ at all the
+other points. It is analytic with the bound $e^{Ch}$, so it is close to a polynomial of degree $Ch$. Hence the evaluations at the $\mathcal K$ points are independent on the
+polynomials of degree $Ch$, with singular values at least $e^{-Ch}$. The main lemma passes to a small degree: if at most $k$ singular values of the evaluation on polynomials of degree $t$
+are $\ge\eta$, then at most $C(\log t)^mk$ singular values on the polynomials of degree $\frac32t$ are $\ge Ct^C\eta^2$. (Consider the bilinear form $(p,p')\mapsto\sum_xc_xp(x)p'(x)$ on polynomials of
+degree $t/2$ and $t$; on the product of two spaces of codimension $k$ it is at most $\eta^2$, and Bessel's inequality bounds the Hilbert--Schmidt norm of the rest.) Iterating it a bounded number of
+times one finds $k\ge c\mathcal K(\log h)^{-p}$ of the points and Lagrange functions for them of degree at most $\epsilon h$ and size at most $e^{\epsilon h}$. Their squares, multiplied by a window,
+bound the joint density of the values and gradients of $F$ at these points by $e^{\epsilon hk}$, jointly for separated balls, and the Kac--Rice inequality shows that the $\mathcal K$ peaks cost at least $e^{-ck h}$.
+So outside an event of probability $e^{-cR^m}$ the peaks of height at least $h_0$ are at most $\varepsilon R^m$, and the peaks of smaller height are bounded in number in every unit cell. On compact manifolds the heights
+above $cn$ (or $cT$) are treated with exact algebra, since there the functions are polynomials. The rest of the proof is that of (26)--(28).
+```
+
+*Changes elsewhere on the sheet.* Head and "Answer": the upper tail holds at the natural speeds $R^m$, $n^{m/2}$, $L^m$, $T^m$ in every dimension for these classes; delete "for these fields and ensembles the natural speed of the upper tail remains open when $m\ge3$". "Open": the fields of (12) without the condition of (25); in the plane and in higher dimensions, finite-range fields with a $C^\infty$ kernel; the random real sections of $L^d$ (speed $\sqrt d$).

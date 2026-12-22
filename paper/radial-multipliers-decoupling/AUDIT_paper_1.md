@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # AUDIT_paper_1 — paper/radial-multipliers-decoupling (draft 1)
 
-Audited: `main.tex`, md5 a697081fd1c329b58531625483691d0a (1101 lines, 23 pages), unchanged at the end of the audit. Times (PT, Tuesday 22 December 2026): started 03:32, first version 04:10, this version 04:25.
+Audited: `main.tex`, md5 a697081fd1c329b58531625483691d0a (1101 lines, 23 pages), unchanged at the end of the audit. Times (PT, Tuesday 22 December 2026): started 03:32, final version 04:03.
 
 ## Verdict: ACCEPT WITH FIXES — 0 FATAL, 1 MAJOR (credit, not mathematics), 8 MINOR
 
@@ -105,7 +105,7 @@ The journal versions of [HNS1], [HNS2] were not accessible to me; page numbers r
 
 ## 7. Credit, literature, novelty
 
-- *Credits to Lai, Sections 3–5 of the paper (F9):* compared with [La1, Sections 4, 5, 11] and [La2, Sections 4, 5 (beginning), 9]. The masks, the removal from coarse to fine scales, the transference (3.5) with the same R = (100Z)^{4d+10}, the scales (4.1), the measure for each direction, the heavy cubes, the strips, identity (4.11), the choice of the scales in Proposition 5.2 and the summation in Section 5.2 are there. New in these sections: decoupling at q_* in place of (LS)_d and (RS)_d, the general exponent p_♯, and the L² step for d ≥ 4 with arbitrary coefficients, whose idea is credited to [HNS1].
+- *Credits to Lai, Sections 3–5 of the paper (F9):* compared with [La1, Sections 4, 5, 11] and [La2, Sections 4, 5 (beginning), 9]. The masks, the removal from coarse to fine scales, the transference (3.5) with the same R = (100Z)^{4d+10}, the scales (4.1), the measure for each direction, the heavy cubes, the strips, identity (4.11) with its proof (his (5.10)), the choice of the scales in Proposition 5.2 and the summation in Section 5.2 are there. New in these sections: decoupling at q_* in place of (LS)_d and (RS)_d, the general exponent p_♯, and the L² step for d ≥ 4 with arbitrary coefficients, whose idea is credited to [HNS1].
 - *Credits to Lai, Section 6:* compared with [La1, Section 9 (first half), Section 10] and the statements of his Propositions 7.1 and 8.2. Section 1.5 is accurate here ("we follow Sections 9 and 10 closely"): the change of variables, the deletion operators, the chain of scales, the random translation, the lists and the comparison of groups are Lai's; the counting Lemmas 6.3 and 6.4 replace his two propositions and are different. The L²-average form of Proposition 7.1(b) is as in [La1, Lemma 13.1], covered by "Sections 12 and 13".
 - *Other statements compared with the sources:* [GOPSS, Problem 10], [RS, p. 26], [GWZ, footnote 2], [Cl, Theorems 1.2, 1.4], [LRS, Theorem 1.4], [Ki1, Theorem 1.1], [Ki2, Theorem 1.2], [Go], [BGS]: all correct. Crossref agrees with the journal data of the twelve published entries, except that it gives no pages for [LRS], no volume for [BD], and issue 1 for [So] (the paper's "no. 2" is the usual one; no change). The texts [GS], [LeS], [Mo] and [So] were not opened.
 - *Novelty* (22 December 2026: two web searches, the 40 most recent hits of an arXiv abstract search, up to 17 December, and a title search on the preprint server of [La1], [La2], [Go]): no other text on Sph(p,d), on (1.1) for general m, on the critical order for the cone or on (1.3) for d ≥ 3 beyond the range of 2011. "New, as far as we know" is justified, with the wording of F8.

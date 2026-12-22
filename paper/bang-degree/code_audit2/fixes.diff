@@ -1,5 +1,5 @@
---- a/main.tex	2026-12-22 11:58:31.815467789 +0000
-+++ b/main.tex	2026-12-22 11:58:31.831467802 +0000
+--- a/main.tex	2026-12-22 12:03:19.787628121 +0000
++++ b/main.tex	2026-12-22 12:03:19.803628124 +0000
 @@ -41,7 +41,7 @@
  \keywords{Bang degree, Denjoy--Carleman classes, quasianalytic functions, Remez inequality, zeros, Wronskian, composition, Bernstein degree}
  
@@ -66,7 +66,7 @@
  
  As far as we know the following are new: the form of Bang's lemma in Proposition~\ref{p:flat}, the complete proof of Theorem~\ref{t:zeros}, the exact maximum in Theorem~\ref{t:poly} for a fixed class, the rules in Theorems~\ref{t:prod}, \ref{t:quot} and~\ref{t:lin} for Bang degrees (the class statements in Theorem~\ref{t:quot} are known, see above), Theorem~\ref{t:der}(1), the lower bounds for compositions for general weights, the threshold in Theorem~\ref{t:threshold}, and Theorem~\ref{t:linear}. Many of the proofs are elementary, and several of them combine classical facts.
  
-@@ -757,12 +757,18 @@
+@@ -757,14 +757,20 @@
  \bibitem{GK}
  K.~Gr\"ochenig and A.~Klotz, \emph{Norm-controlled inversion in smooth Banach algebras, II}, Math. Nachr. \textbf{287} (2014), 917--937; arXiv:1211.2974.
  
@@ -83,5 +83,8 @@
 +J.~Martin, \emph{Uncertainty principles in Gelfand--Shilov spaces and null-controllability}, J. Funct. Anal. \textbf{283} (2022), no.~8, 109619; arXiv:2112.01788.
 +
  \bibitem{NSV}
- F.~Nazarov, M.~Sodin and A.~Volberg, \emph{Lower bounds for quasianalytic functions, I. How to control smooth functions?}, Math. Scand. \textbf{95} (2004), no.~1, 59--79; arXiv:math/0208233.
+-F.~Nazarov, M.~Sodin and A.~Volberg, \emph{Lower bounds for quasianalytic functions, I. How to control smooth functions?}, Math. Scand. \textbf{95} (2004), no.~1, 59--79; arXiv:math/0208233.
++F.~Nazarov, M.~Sodin and A.~Volberg, \emph{Lower bounds for quasianalytic functions, I. How to control smooth functions}, Math. Scand. \textbf{95} (2004), no.~1, 59--79; arXiv:math/0208233.
  
+ \bibitem{NY}
+ D.~Novikov and S.~Yakovenko, \emph{A complex analogue of the Rolle theorem and polynomial envelopes of irreducible differential equations in the complex domain}, J. London Math. Soc. (2) \textbf{56} (1997), 305--319.

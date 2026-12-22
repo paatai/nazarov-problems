@@ -1,0 +1,49 @@
+Curated by Paata Ivanisvili
+
+q=2.0  |Lambda_0|=23
+  |E|=2^-1  L= 1.39  arc: r=  2 r/L= 1.44   largest found: r=  5 r/L= 3.61 (periodic64+search)
+  |E|=2^-2  L= 2.08  arc: r=  4 r/L= 1.92   largest found: r=  8 r/L= 3.85 (random+search)
+  |E|=2^-3  L= 2.77  arc: r=  6 r/L= 2.16   largest found: r= 11 r/L= 3.97 (random+search)
+  |E|=2^-4  L= 3.47  arc: r=  8 r/L= 2.31   largest found: r= 13 r/L= 3.75 (random+search)
+  |E|=2^-5  L= 4.16  arc: r= 10 r/L= 2.40   largest found: r= 14 r/L= 3.37 (random+search)
+  |E|=2^-6  L= 4.85  arc: r= 12 r/L= 2.47   largest found: r= 16 r/L= 3.30 (random+search)
+  |E|=2^-7  L= 5.55  arc: r= 14 r/L= 2.52   largest found: r= 16 r/L= 2.89 (random+search)
+  |E|=2^-8  L= 6.24  arc: r= 16 r/L= 2.56   largest found: r= 17 r/L= 2.73 (periodic2)
+q=1.5  |Lambda_0|=37
+  |E|=2^-1  L= 1.39  arc: r=  3 r/L= 2.16   largest found: r=  6 r/L= 4.33 (random+search)
+  |E|=2^-2  L= 2.08  arc: r=  6 r/L= 2.89   largest found: r= 10 r/L= 4.81 (random+search)
+  |E|=2^-3  L= 2.77  arc: r= 10 r/L= 3.61   largest found: r= 14 r/L= 5.05 (random+search)
+  |E|=2^-4  L= 3.47  arc: r= 13 r/L= 3.75   largest found: r= 17 r/L= 4.91 (random+search)
+  |E|=2^-5  L= 4.16  arc: r= 16 r/L= 3.85   largest found: r= 20 r/L= 4.81 (random+search)
+  |E|=2^-6  L= 4.85  arc: r= 20 r/L= 4.12   largest found: r= 23 r/L= 4.74 (random+search)
+  |E|=2^-7  L= 5.55  arc: r= 23 r/L= 4.15   largest found: r= 27 r/L= 4.87 (random+search)
+  |E|=2^-8  L= 6.24  arc: r= 26 r/L= 4.17   largest found: r= 28 r/L= 4.49 (periodic4)
+q=1.2  |Lambda_0|=73
+  |E|=2^-1  L= 1.39  arc: r=  6 r/L= 4.33   largest found: r= 12 r/L= 8.66 (random+search)
+  |E|=2^-2  L= 2.08  arc: r= 13 r/L= 6.25   largest found: r= 21 r/L=10.10 (random+search)
+  |E|=2^-3  L= 2.77  arc: r= 20 r/L= 7.21   largest found: r= 28 r/L=10.10 (random+search)
+  |E|=2^-4  L= 3.47  arc: r= 28 r/L= 8.08   largest found: r= 34 r/L= 9.81 (random+search)
+  |E|=2^-5  L= 4.16  arc: r= 35 r/L= 8.42   largest found: r= 41 r/L= 9.86 (random+search)
+  |E|=2^-6  L= 4.85  arc: r= 42 r/L= 8.66   largest found: r= 46 r/L= 9.48 (periodic2)
+  |E|=2^-7  L= 5.55  arc: r= 50 r/L= 9.02   largest found: r= 53 r/L= 9.56 (periodic4)
+  |E|=2^-8  L= 6.24  arc: r= 57 r/L= 9.14   largest found: r= 59 r/L= 9.46 (periodic2)
+
+J=17 q=2.0  |Lambda_0|=31
+  |E|=2^-1  L= 1.39  arc: r=  2 r/L= 1.44   largest found: r=  5 r/L= 3.61 (arc+search)
+  |E|=2^-2  L= 2.08  arc: r=  4 r/L= 1.92   largest found: r=  9 r/L= 4.33 (random+search)
+  |E|=2^-3  L= 2.77  arc: r=  6 r/L= 2.16   largest found: r= 12 r/L= 4.33 (random+search)
+  |E|=2^-4  L= 3.47  arc: r=  8 r/L= 2.31   largest found: r= 15 r/L= 4.33 (random+search)
+  |E|=2^-5  L= 4.16  arc: r= 10 r/L= 2.40   largest found: r= 17 r/L= 4.09 (random+search)
+  |E|=2^-6  L= 4.85  arc: r= 12 r/L= 2.47   largest found: r= 19 r/L= 3.92 (random+search)
+  |E|=2^-7  L= 5.55  arc: r= 14 r/L= 2.52   largest found: r= 20 r/L= 3.61 (random+search)
+  |E|=2^-8  L= 6.24  arc: r= 16 r/L= 2.56   largest found: r= 22 r/L= 3.53 (random+search)
+
+J=16 q=1.5  |Lambda_0|=47
+  |E|=2^-1  L= 1.39  arc: r=  3 r/L= 2.16   largest found: r=  6 r/L= 4.33 (random+search)
+  |E|=2^-2  L= 2.08  arc: r=  6 r/L= 2.89   largest found: r=  9 r/L= 4.33 (random+search)
+  |E|=2^-3  L= 2.77  arc: r= 10 r/L= 3.61   largest found: r= 14 r/L= 5.05 (random+search)
+  |E|=2^-4  L= 3.47  arc: r= 13 r/L= 3.75   largest found: r= 17 r/L= 4.91 (random+search)
+  |E|=2^-5  L= 4.16  arc: r= 16 r/L= 3.85   largest found: r= 20 r/L= 4.81 (random+search)
+  |E|=2^-6  L= 4.85  arc: r= 20 r/L= 4.12   largest found: r= 23 r/L= 4.74 (random+search)
+  |E|=2^-7  L= 5.55  arc: r= 23 r/L= 4.15   largest found: r= 26 r/L= 4.69 (random+search)
+  |E|=2^-8  L= 6.24  arc: r= 27 r/L= 4.33   largest found: r= 28 r/L= 4.49 (periodic4)

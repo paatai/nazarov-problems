@@ -1,0 +1,98 @@
+--- a/main.tex	2026-12-22 12:04:01.491636990 +0000
++++ b/main.tex	2026-12-22 12:04:01.491636990 +0000
+@@ -210,7 +210,7 @@
+ \]
+ \end{theorem}
+ 
+-So for the weights in Theorem~\ref{t:two}(d) the maximal function is bounded in both directions, and the unboundedness of the sparse operator is not caused by it. For one operator Theorem~\ref{t:max} is false; see Section~\ref{ss:known}.
++So for the weights in Theorem~\ref{t:two}(d) the maximal function is bounded in both directions, and the unboundedness of the sparse operator is not caused by it. Theorems~\ref{t:one} and~\ref{t:max} have analogues for all exponents $1<p<\infty$; see Theorem~\ref{t:lp}. For one operator Theorem~\ref{t:max} is false; see Section~\ref{ss:known}.
+ 
+ \emph{One operator.} For a single operator more than a logarithm can be lost. Let $Hf(x)=\mathrm{p.v.}\int\frac{f(y)}{x-y}\,dy$.
+ 
+@@ -746,6 +746,77 @@
+ \subsection{Theorem~\ref{t:one}(a) for the class \texorpdfstring{$\cK_0$}{K0}}
+ Along a decreasing chain of cubes of $\cF_\sigma(R)$ the averages of $\sigma$ grow at least by the factor $2$. So $\sum_{F\in\cF_\sigma(R)}\av\sigma F^2\one_F\le\frac43(M(\sigma\one_R))^2$ on $R$, and Lemma~\ref{l:maxtest} gives the first inequality in \eqref{e:princ} with $\cN=C_n\cN_1$. The operators that were used in this section, namely the averages in Lemma~\ref{l:shift} and the operators $T_k$ in Theorem~\ref{t:size}(a) for one cube, are self-adjoint and have bounded kernels, so their norms from $L^2(w)$ to $L^2(\sigma)$ are at most $C_n\cN_1$. So the second inequality in \eqref{e:princ} follows by symmetry, and Lemma~\ref{l:sort} completes the proof of Theorem~\ref{t:one}(a). \qed
+ 
++\subsection{Other exponents}\label{ss:lp}
++Let $1<p<\infty$ and $p'=p/(p-1)$. If $w$ is a weight and $\sigma=w^{1-p'}$, then $\|T\|_{p;\sigma\to w}$ is the norm of $T$ on $L^p(w)$; let $[w]_{A_p}=\sup_Q\av\sigma Q^{p-1}\av wQ$. In this subsection $C$ denotes constants that depend only on $n$ and $p$.
++
++\begin{theorem}\label{t:lp}
++\begin{enumerate}
++\item[(a)] For all weights $\sigma,w$ and all $f\in L^p(\sigma)$
++\[
++\|M(f\sigma)\|_{L^p(w)}\le C\sup_{T\in\cK_0}\|T\|_{p;\sigma\to w}\,\|f\|_{L^p(\sigma)}.
++\]
++\item[(b)] Let $\cS\subset\cD$ be a $\Lambda$-Carleson family, and let $0<a\le\av\sigma Q^{p-1}\av wQ\le A<\infty$ for all $Q\in\cS$. Then
++\[
++\|\cA_\cS\|_{p;\sigma\to w}\le C\Lambda\Bigl(1+\log_2\frac Aa\Bigr)\min\Bigl\{\sup_{T\in\cM_\cD}\|T\|_{p;\sigma\to w},\ \sup_{T\in\cK_0}\|T\|_{p;\sigma\to w}\Bigr\}.
++\]
++If $\sigma=w^{1-p'}$, we can take $a=1$ and $A=[w]_{A_p}$.
++\item[(c)] For every integer $N\ge4$ there are a weight $w$ on $\R^n$, bounded and bounded away from $0$, and a $\frac38$-sparse family $\cS\subset\cD$ such that $C^{-1}N\le\log[w]_{A_p}\le CN$ and $\|\cA_\cS\|_{L^p(w)}\ge C^{-1}N\,\|T\|_{L^p(w)}$ for all $T\in\cK_0\cup\cM_\cD$.
++\end{enumerate}
++\end{theorem}
++
++\begin{lemma}\label{l:sums}
++Let $1<q<\infty$, let $\mu$ be a measure, let $\mathcal G\subset\cD$ be finite, and let $a_Q>0$ and $B$ be numbers with $\sum_{Q'\in\mathcal G,\,Q'\subset Q}a_{Q'}\mu(Q')\le Ba_Q\mu(Q)$ for all $Q\in\mathcal G$. Then $\int\bigl(\sum_{Q\in\mathcal G}a_Q\one_Q\bigr)^qd\mu\le C_qB^{q-1}\sum_{Q\in\mathcal G}a_Q^q\mu(Q)$.
++\end{lemma}
++
++\begin{proof}
++The cubes of $\mathcal G$ that contain a given point form a chain. We use $(s+a)^q-s^q\le qa(s+a)^{q-1}$ for $s,a\ge0$. If we add the terms of the chain beginning with the smallest cube, we see that the integral is at most $q\sum_Qa_Q\int_Q(\sum_{Q'\subset Q}a_{Q'}\one_{Q'})^{q-1}d\mu$. For $q\le2$ this is at most $q\sum_Qa_Q\mu(Q)(Ba_Q)^{q-1}$ by H\"older's inequality. Let $q>2$, $s_Q=\sum_{Q'\in\mathcal G,\,Q'\supset Q}a_{Q'}$, $X=\sum_Qa_Qs_Q^{q-1}\mu(Q)$ and $Y=\sum_Qa_Q^q\mu(Q)$. If we begin with the largest cube, we see that the integral is at most $qX$, and that $s_Q^{q-1}\le(q-1)\sum_{Q'\supset Q}a_{Q'}s_{Q'}^{q-2}$. So
++\[
++X\le(q-1)\sum_{Q'}a_{Q'}s_{Q'}^{q-2}\sum_{Q\subset Q'}a_Q\mu(Q)\le(q-1)B\sum_{Q'}a_{Q'}^2s_{Q'}^{q-2}\mu(Q')\le(q-1)B\,X^{\frac{q-2}{q-1}}\,Y^{\frac1{q-1}}
++\]
++by H\"older's inequality, and hence $X\le((q-1)B)^{q-1}Y$.
++\end{proof}
++
++\begin{proof}[Proof of Theorem~\ref{t:lp}]
++(a) Let $\cN$ be the supremum in (a), $\cN<\infty$. As in \eqref{e:A2K}, now with $f=\one_Q$, \eqref{e:dom} for the family $\{Q\}$ gives $\av\sigma Q^{p-1}\av wQ\le C\cN^p$ for every cube $Q$. In the proof of Lemma~\ref{l:maxtest} we average $\|\sum_k\eps_kd_k\|_{L^p(w)}^p\le C\cN^p\sigma(R)$ over the signs. By Khintchine's inequality $\int(\sum_{k\le k_2}d_k^2)^{p/2}w\,dx\le C\cN^p\sigma(R)$. This replaces \eqref{e:dk}, because $|d_{k-1}|\le(\sum_id_i^2)^{1/2}$, and the rest of the proof does not change. So $\int_R(M(\sigma\one_R))^pw\,dx\le C\cN^p\sigma(R)$ for every cube $R$, and this implies (a) as in the proof of Theorem~\ref{t:max}, with $p$ in place of $2$.
++
++(b) Let $\cN$ be one of the two suprema, $\cN<\infty$. First we show that for $R\in\cD$ with $\sigma(R)>0$ and $w(R)>0$, respectively,
++\begin{equation}\label{e:princp}
++\sum_{F\in\cF_\sigma(R)}\av\sigma F^p\,w(F)\le C\cN^p\sigma(R),\qquad\sum_{F\in\cF_w(R)}\av wF^{p'}\,\sigma(F)\le C\cN^{p'}w(R).
++\end{equation}
++Along a decreasing chain in $\cF_\sigma(R)$ the averages of $\sigma$ grow at least by the factor $2$. So $\sum_F\av\sigma F^p\one_F\le2(M(\sigma\one_R))^p$ on $R$, and for $\cK_0$ the first inequality follows from the proof of (a). For $\cM_\cD$ the function $f$ used for \eqref{e:A2N} gives $\av\sigma I^{p-1}\av wI\le\cN^p$, $I\in\cD$; this bounds the term with $F=R$. With the operators $P_F$ of that proof and Khintchine's inequality $\int(\sum_F|P_F(\sigma\one_R)|^2)^{p/2}w\le C\cN^p\sigma(R)$. If $F'\ne R$ is the smallest cube of $\cF_\sigma(R)$ that contains $x$, then $\sum_{F\ne R}\av\sigma F^p\one_F(x)\le2\av\sigma{F'}^p$, and $|P_F(\sigma\one_R)(x)|\ge\frac12\av\sigma{F'}$ for the cube $F$ in which $F'$ is chosen. This proves the first inequality for $\cM_\cD$ (as before, one considers first only the cubes $I$ with $\ell_I\ge\delta$). The second inequality in \eqref{e:princp} follows by symmetry, since the operators that we used are self-adjoint with bounded kernels, so that their norms from $L^{p'}(w)$ to $L^{p'}(\sigma)$ are at most $C\cN$.
++
++We may assume that $\cS$ is finite. The testing theorem for positive dyadic operators holds for all $p$ \cite[Theorem~1.11]{LSU09}, \cite[Theorem~2.1]{Tre15}. The assumptions are symmetric with respect to the exchange of $(p,\sigma,w)$ and $(p',w,\sigma)$, because $\av wQ^{p'-1}\av\sigma Q=(\av\sigma Q^{p-1}\av wQ)^{p'-1}$. So it suffices to show that
++\begin{equation}\label{e:testp}
++\Bigl\|\sum_{Q\in\cS,\,Q\subset R}\av\sigma Q\one_Q\Bigr\|_{L^p(w)}\le C\Lambda\Bigl(1+\log_2\frac Aa\Bigr)\cN\sigma(R)^{1/p}\qquad(R\in\cD).
++\end{equation}
++Let $\cS_k$ be the set of all $Q\in\cS$ with $Q\subset R$ and $2^ka\le\av\sigma Q^{p-1}\av wQ<2^{k+1}a$. We claim that
++\begin{equation}\label{e:Bp}
++\sum_{Q'\in\cS_k,\,Q'\subset Q}\av\sigma{Q'}w(Q')\le C\Lambda\,\av\sigma Q\,w(Q)\qquad(Q\in\cS_k).
++\end{equation}
++Let $p\le2$. The left side is at most $2^{k+1}a\sum\av\sigma{Q'}^{2-p}|Q'|$. We choose disjoint sets $E_{Q'}\subset Q'$ with $|E_{Q'}|\ge\Lambda^{-1}|Q'|$. Then the sum is at most $\Lambda\int_Q(M_\cD(\sigma\one_Q))^{2-p}dx\le\frac\Lambda{p-1}\av\sigma Q^{2-p}|Q|$, since $0\le2-p<1$ and $|\{x\in Q:M_\cD(\sigma\one_Q)>t\}|\le\min(|Q|,\sigma(Q)/t)$. As $2^ka\le\av\sigma Q^{p-1}\av wQ$, this proves \eqref{e:Bp}. For $p>2$ we write $\av\sigma{Q'}\av w{Q'}=\av w{Q'}^{2-p'}\av w{Q'}^{p'-1}\av\sigma{Q'}$ and argue in the same way with $w$ and $p'$ in place of $\sigma$ and $p$.
++
++By \eqref{e:Bp} and Lemma~\ref{l:sums} with $q=p$, $a_Q=\av\sigma Q$, $d\mu=w\,dx$ we have $\int(\sum_{Q\in\cS_k}\av\sigma Q\one_Q)^pw\le C\Lambda^{p-1}\sum_{Q\in\cS_k}\av\sigma Q^pw(Q)$. For $F\in\cF_\sigma(R)$ let $\cS_{k,F}$ and $R_1,R_2,\dots$ be defined as in the proof of Lemma~\ref{l:sort}. Then $\av\sigma Q\le2\av\sigma F$ for $Q\in\cS_{k,F}$, and
++\[
++\begin{aligned}
++\sum_{Q\in\cS_{k,F}}\av\sigma Q^pw(Q)&\le2^{k+1}a\sum_{Q\in\cS_{k,F}}\av\sigma Q|Q|\le4\Lambda\av\sigma F\sum_i2^ka|R_i|\\
++&\le4\Lambda\av\sigma F\sum_i\av\sigma{R_i}^{p-1}w(R_i)\le2^{p+1}\Lambda\av\sigma F^pw(F).
++\end{aligned}
++\]
++We sum over $F$ and use \eqref{e:princp}: the norm of $\sum_{Q\in\cS_k}\av\sigma Q\one_Q$ in $L^p(w)$ is at most $C\Lambda\cN\sigma(R)^{1/p}$. At most $1+\log_2\frac Aa$ of the families $\cS_k$ are not empty. This proves \eqref{e:testp}. If $\sigma=w^{1-p'}$, then $\av\sigma Q^{p-1}\av wQ\ge1$ by H\"older's inequality.
++
++(c) Let first $p\ge2$. We take the construction in the proof of Theorem~\ref{t:one}(b), but with
++\[
++\begin{aligned}
++\sigma&=\eps^{p'}x_j,&w&=x_j^{1-p}&&\text{on }F(R),\\
++\sigma&=x_j,&w&=\eps^px_j^{1-p}&&\text{on }D_N(R)\setminus F(R),\\
++\sigma&=\eps x_j,&w&=\eps x_j^{1-p}&&\text{on }P\setminus P',\ P\in\cP(R),
++\end{aligned}
++\]
++and $\sigma=x_K$, $w=\eps^px_K^{1-p}$ on $G_K$, $\sigma=w=\eps$ on $\R^n\setminus Q_0$. So $\sigma^{p-1}w=\eps^p$ on $\R^n$. Let $W=\eps^{-p}w=\sigma^{1-p}$. Then $\sigma=W^{1-p'}$ and $\|T\|_{L^p(W)}=\eps^{-1}\|T\|_{p;\sigma\to w}$. The proof of Theorem~\ref{t:one}(b) applies with the following changes. The pair is admissible with $p$ and $c_1=3$; in the recursion for $\mu_j$ the term $4^{-n}\eps^3$ becomes $4^{-n}\eps^{1+p'}$. If $f$ vanishes on $Q_0$, then $\|T(f\sigma)\|_{L^p(w)}\le\|T(\eps f)\|_{L^p(dx)}\le C\eps^{1/p'}\|f\|_{L^p(\sigma)}$; so Proposition~\ref{p:main} gives $\|T\|_{p;\sigma\to w}\le C$ for $T\in\cK_0\cup\cM_\cD$. The lower bound is $\int\cA_\cS(\sigma\one_{Q_0})^pw\ge(N/2)^p\sum_{j<K}x_j|F_j|\ge C^{-1}N^p$. Finally, for the cube $Q$ in the last step we have $\av\sigma Q\le x_j+3\cdot9^nx_j$ and $w\le4^{n(p-1)}x_j^{1-p}$ on $Q$, so $\av\sigma Q^{p-1}\av wQ\le C$, while $\av\sigma Q^{p-1}\av wQ\ge2^{1-p-n}$ for $Q=R_N^e$. Hence $[W]_{A_p}$ is comparable to $\eps^{-p}$, and $W$ has the properties in (c).
++
++For $1<p<2$ let $W$ be the weight for the exponent $p'$, and let $w=W^{1-p}$. Then $w^{1-p'}=W$, $\|T\|_{L^p(w)}=\|T^*\|_{L^{p'}(W)}$ and $[w]_{A_p}=[W]_{A_{p'}}^{p-1}$, and (c) follows, because $\cK_0$, $\cM_\cD$ and $\{\cA_\cS\}$ are invariant under $T\mapsto T^*$.
++\end{proof}
++
+ \section{The Hilbert transform alone}\label{s:H}
+ 
+ In this section $n=1$, $Hf(x)=\mathrm{p.v.}\int\frac{f(y)}{x-y}dy$, $\sigma=w^{-1}$, and $C$ denotes absolute constants.
+@@ -914,7 +985,7 @@
+ 
+ \begin{enumerate}
+ \item[1.] \emph{Other single operators.} Theorem~\ref{t:H} concerns the Hilbert transform. We do not know the largest loss on one weight for other single operators, for instance for one Riesz transform in $\R^n$, $n\ge2$, and for $p\ne2$. For two weights and one operator the loss can be infinite \cite{RS}.
+-\item[2.] \emph{The exponent $p$.} The two-weight results hold for $1<p<\infty$: this is Theorem~\ref{t:two}(e), and \eqref{e:dom} gives the upper bound in Theorem~\ref{t:size}(a) for all norms $\|\cdot\|_{p;\sigma\to w}$ and for weak type norms. We do not know the analogues of Theorems~\ref{t:one} and~\ref{t:H} for $p\ne2$.
++\item[2.] \emph{The exponent $p$.} The two-weight results hold for $1<p<\infty$: this is Theorem~\ref{t:two}(e), and \eqref{e:dom} gives the upper bound in Theorem~\ref{t:size}(a) for all norms $\|\cdot\|_{p;\sigma\to w}$ and for weak type norms. The analogues of Theorems~\ref{t:one} and~\ref{t:max} are in Theorem~\ref{t:lp}. We do not know the analogue of Theorem~\ref{t:H} for $p\ne2$.
+ \item[3.] \emph{The class $\cK_0$.} We do not know a description of the pairs of weights for which all operators in $\cK_0$ are bounded, nor a family of positive operators that is equivalent to $\cK_0$ in two-weight inequalities. For all martingale transforms on the line see \cite{NTV99}.
+ \item[4.] \emph{Fixed moduli of continuity.} In Theorem~\ref{t:size}(c) the exponents $\delta r$ and $C(\Lambda)\delta r$ are different. The exact exponential rate is open.
+ \item[5.] \emph{Families that depend on the function.} We compare operators with the supremum over all sparse families, or with one given family. The pointwise bound allows a family that depends on $f$. So it contains more information than the uniform bounds for all $\cA_\cS$, and we do not measure this difference.

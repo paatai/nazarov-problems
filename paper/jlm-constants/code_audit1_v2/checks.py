@@ -30,6 +30,15 @@ for r in (0.5, 1.0, 2.0, 4.0):
     n = counts(r, 40000); v = n.var(); se = np.sqrt(((n-n.mean())**4).mean()-v*v)/np.sqrt(len(n))
     print(f"   r={r}: {var_exact(r):.5f}  {c1*r+c2/r:.5f}  {v:.4f} ({se:.4f});  mean n(r)-r^2 = {n.mean()-r*r:+.4f}")
 
+print("1b. Formula of Kiro and Nishry (arXiv:1911.13051, (2.1)) for G(z) = e^z against (5.1)")
+def KN(r):
+    def g(th):
+        x = 4*r*r*np.sin(th/2)**2
+        return r*r*x/np.expm1(x) if x > 1e-14 else r*r
+    return quad(g, 0, np.pi, limit=400, epsabs=1e-13)[0]/np.pi
+for r in (0.5, 1.0, 2.0, 3.0):
+    print(f"   r={r}: {KN(r):.11f} {var_exact(r, 2000000):.11f}")
+
 def Z(p):
     y = psi(p)
     lo = 0.0 if y >= 1 else brentq(lambda x: psi(x)-y, 1e-300, 1.0) if p > 1 else p
