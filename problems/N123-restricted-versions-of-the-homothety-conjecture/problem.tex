@@ -40,7 +40,8 @@ depending on $K$).\\
 and $K^D=\lambda K$ for one $D\in(0,\frac12)$ and some $\lambda>0$, then $K$ is an ellipse. No smoothness and no closeness to an ellipse is assumed.
 For the body of buoyancy in place of the body of flotation the same is proved for every planar convex body, symmetric or not, if the homothety is centred at the centroid.
 In $\R^n$, $n=p+q\ge3$, the same is proved for all convex bodies that are invariant under $O(p)\times O(q)$, in particular for origin-symmetric convex bodies
-of revolution, and also for the body of buoyancy in place of the body of flotation. The earlier partial results on this sheet (rigidity in $C^2$ as $D\to\frac12$, uniform local rigidity near ellipses) are special cases of this theorem;
+of revolution. For the body of buoyancy it is also proved, for one density, for all linear images of unconditional convex bodies
+in $\R^n$, $n\ge3$. The earlier partial results on this sheet (rigidity in $C^2$ as $D\to\frac12$, uniform local rigidity near ellipses) are special cases of the planar theorem;
 they were proved before it by different, quantitative methods (paper final, version~5) --- see the section \emph{Our progress} below.
 
 \section{Statement}
@@ -168,16 +169,20 @@ $Q$ and $-Q$. This contradicts the Borsuk--Ulam theorem.
 \end{quote}
 
 \begin{quote}
-\textbf{One density, bodies with rotational symmetry, every dimension.} \emph{Theorem.} Let $p,q\ge1$, $n=p+q$, and let $K\subset\R^p\times\R^q$ be a
-convex body invariant under $O(p)\times O(q)$; so $K=-K$, and a homothety between $K$ and one of the bodies below is centred at $0$. No smoothness and no
-closeness to an ellipsoid is assumed.\\
-(a) If $K_\delta=\lambda K$ for one $\delta\in(0,\frac12\mathrm{vol}_n(K))$ and some $\lambda>0$, then $K$ is an ellipsoid.\\
-(b) Let $B_\delta(K)$ be the body of buoyancy: the convex body whose boundary points are the centroids of the parts of volume $\delta$ that hyperplanes cut
+\textbf{One density, bodies with symmetries, every dimension.} \emph{Theorem.} Let $n\ge2$. No smoothness and no closeness to an ellipsoid is assumed.\\
+(a) Let $n=p+q$, $p,q\ge1$, and let $K\subset\R^p\times\R^q$ be a convex body invariant under $O(p)\times O(q)$. If $K_\delta=\lambda K$ for one
+$\delta\in(0,\frac12\mathrm{vol}_n(K))$ and some $\lambda>0$, then $K$ is an ellipsoid.\\
+(b) Let $K\subset\R^n$ be a linear image of an unconditional convex body, that is, of one that is invariant under the reflections in all coordinate hyperplanes.
+Let $B_\delta(K)$ be the body of buoyancy: the convex body whose boundary points are the centroids of the parts of volume $\delta$ that hyperplanes cut
 off from $K$. If $B_\delta(K)=\lambda K$ for one $\delta\in(0,\mathrm{vol}_n(K))$ and some $\lambda>0$, then $K$ is an ellipsoid.\\
-For $q=1$, $n\ge3$ this is the class of origin-symmetric convex bodies of revolution. Part (b) answers Question~2 of \cite{Zaw25} for this class.
+In both parts $K=-K$; so a homothety between $K$ and $K_\delta$ or $B_\delta(K)$ is centred at $0$. The bodies in (a) are unconditional; so (b) applies to them, too.
+For $q=1$, $n\ge3$ they are the origin-symmetric convex bodies of revolution. Part (b) answers Question~2 of \cite{Zaw25} positively for all convex bodies with an
+unconditional linear image.
 For $n=2$, (a) is contained in the theorem above (it concerns the bodies with an axis of symmetry); the proof given here is independent of it.
+For $n=2$, (b) is contained in the theorem on the body of buoyancy of planar bodies, which needs no symmetry if the centre of the homothety is the centroid of $K$. Together: the
+answer to Question~2 of \cite{Zaw25} is positive for $n=2$ if the homothety has this centre, in particular for all $K=-K$, and for $n\ge3$ if $K$ has an unconditional linear image.
 
-\emph{Outline.} For unit vectors $\xi\in\R^p$, $\eta\in\R^q$ put $\theta_\varphi=(\xi\sin\varphi,\eta\cos\varphi)$,
+\emph{Outline of (a).} For unit vectors $\xi\in\R^p$, $\eta\in\R^q$ put $\theta_\varphi=(\xi\sin\varphi,\eta\cos\varphi)$,
 $\theta_\varphi'=\frac{d}{d\varphi}\theta_\varphi$; by symmetry $h(\varphi)=h_K(\theta_\varphi)$ and $\rho(\varphi)=\rho_K(\theta_\varphi)$ do not depend on
 $\xi,\eta$. By a theorem of Meyer and Reisner \cite[Theorem~3]{MR91}, valid for every convex $K=-K$, the equation in (a) gives
 $\lambda h'(\varphi)=\langle c,\theta_\varphi'\rangle$, where $c$ is the centroid of the section $S_\varphi=K\cap\{\langle x,\theta_\varphi\rangle=\lambda h(\varphi)\}$.
@@ -188,19 +193,43 @@ two-sided linear bounds near $\varphi=0$ and $\varphi=\frac\pi2$; $\rho$ is then
 $(0,\frac\pi2)$. At every such zero $\varphi$ the section is mirror symmetric; so $\rho$ has the same value at $\varphi-\gamma$ and $\varphi+\gamma$, the
 directions of the ends of a chord, $0<\gamma<\frac\pi2$. Hence $\rho$ is constant between them (angles folded into $[0,\frac\pi2]$), and $h'=0$ there. An
 elementary argument with these intervals shows that $\rho$ is constant; it uses $\gamma<\frac\pi2$, i.e.\ $\lambda>0$, and must do so because of the Radon
-bodies ($\lambda\to0$). In (b) one may assume $\delta\le\frac12\mathrm{vol}_n(K)$, and the reflection is applied to the sections at all levels above the
-cutting hyperplane; \cite{MR91} is not needed.
+bodies ($\lambda\to0$). For the bodies in (a) the same argument also proves (b): one may assume $\delta\le\frac12\mathrm{vol}_n(K)$, and the reflection is applied to
+the sections at all levels above the cutting hyperplane; \cite{MR91} is not needed.
+
+\emph{Outline of (b)} (by the method of \cite[Theorem~10.1]{Che26}, where $\delta=\frac12\mathrm{vol}_n(K)$). We may assume that $K$ is unconditional and that
+$\delta\le\frac12\mathrm{vol}_n(K)$. For a unit vector $u$ let $x(u)=\nabla h_K(u)$ be the point of $\partial K$ with the outer normal $u$, and $t(u)\ge0$ the level at
+which the hyperplane with the normal $u$ cuts off the volume $\delta$. The equation says that $\delta\lambda\,x(u)$ is the integral of $x$ over
+$K\cap\{\langle x,u\rangle\ge t(u)\}$; differentiation (Dupin) shows that $h_K$ is $C^2$ and that $\partial K$ has positive curvature. For a matrix $A$ with trace $0$ put
+$F_A(u)=\langle u,Ax(u)\rangle$. The divergence theorem for the vector field $(\langle x,u\rangle-t(u))_+Ax$ gives
+\[
+\delta\lambda\,F_A(u)=\int_{S^{n-1}}(\langle x(v),u\rangle-t(u))_+\,F_A(v)\,dS_K(v),
+\]
+where $S_K$ is the surface area measure of $K$. Fix $i\ne j$. The functions $f(u)=u_ix_j(u)$ and $g(u)=u_jx_i(u)$ are of this form; they are odd in $u_i$ and in $u_j$, and
+positive on $\Omega=\{u:u_i>0,\,u_j>0\}$. So on $\Omega$ both satisfy the integral equation with the kernel $\psi(z+a+b)-\psi(z-a+b)-\psi(z+a-b)+\psi(z-a-b)$, where
+$\psi(r)=(r-t(u))_+$, $a=u_ix_i(v)>0$, $b=u_jx_j(v)>0$ and $z=\sum_{l\ne i,j}u_lx_l(v)$. As $\psi$ is convex, the kernel is nonnegative; it is positive exactly for
+$|t(u)-z|<a+b$. The quotient $f/g$ extends to a continuous positive function on the closure of $\Omega$. Let $s$ be its maximum there, and let $Z$ be the set of the points of $\Omega$ with
+$f=sg$. The function $sg-f\ge0$ satisfies the same equation; so if $u\in Z$, then all $v\in\Omega$ with $|t(u)-z|<a+b$ belong to $Z$. The set $Z$ is not empty: if $f/g$ takes
+the value $s$ only at boundary points of $\Omega$, one lets $u\in\Omega$ tend to such a point in this equation. Next, $Z$ meets the plane $P$ of $e_i,e_j$: if $u\in Z$ is not in $P$,
+then either $Z$ contains points of $P$, or it contains a point $v$ for which the projection of $x(v)$ to $P$ is longer than the one of $x(u)$ by a factor bounded away
+from $1$; the second case can occur only finitely often in succession.
+For $u\in P\cap\Omega$ the point $v=u$ is admissible, since $z=0$ and $a+b=h_K(u)>t(u)$; so $Z\cap P$ is open and closed in the arc $P\cap\Omega$, and it is the whole arc. The same
+holds for the minimum of $f/g$; so $f/g$ is constant. As this is true for all pairs $i,j$, there are constants $d_l>0$ such that $\nabla h_K(u)$ is a multiple of
+$(d_1u_1,\dots,d_nu_n)$; hence $h_K^2$ is a quadratic form.
 
 \emph{Credit.} For $\delta=\frac12\mathrm{vol}_n(K)$ part (b) is not new: then $B_\delta(K)$ is the centroid body of $K$, and that only ellipsoids are
 homothetic to their centroid body is known in the plane (Petty \cite{Pet55}; a proof is in \cite[Theorem~6.2]{BMS19}; it is the planar case of Problem~8 of
 Busemann and Petty) and near the ball for $n\ge3$ \cite[Theorem~1]{Reu26}, and it is proved in an unrefereed 2026 preprint for all bodies with an unconditional
-linear image \cite[Corollary~10.3]{Che26}, which include the bodies considered here. For planar $K$ close to the disc, symmetric or not,
-and every fixed density the statement for $B_\delta(K)$ was announced by Shaw \cite{Sha26} (lecture; we have seen the abstract only). In the class of part (a),
+linear image \cite[Corollary~10.3]{Che26}, that is, for the class of part (b). Our proof of (b) uses the method of that preprint: the functions $F_A$ and their integral
+equation, there with $|\langle x,u\rangle|$ in place of $(\langle x,u\rangle-t(u))_+$, the pair $f,g$, and the positivity of the kernel under two reflections are taken from
+\cite[Lemma~9.2, Theorem~10.1]{Che26}. There the kernel of the squared operator is positive, and $f/g$ is constant by the Krein--Rutman theorem. For small $\delta$ this
+positivity fails; the argument with the maximum of $f/g$ and the set $Z$ replaces it. For planar $K$ close to the disc, symmetric or not,
+and every fixed density the statement for $B_\delta(K)$ was announced by Shaw \cite{Sha26} (lecture; stated without proof in the report of the workshop). In the class of part (a),
 the unit balls of $\ell_r^2$ were treated in \cite{WY11} for every density. Apart from this, part (a), and part (b) for $\delta\ne\frac12\mathrm{vol}_n(K)$, are
-new as far as we can tell.
+new as far as we can tell. Alfonseca, Ryabogin, Stancu and Yaskin (Acta Math.\ Sci.\ Ser.\ B \textbf{45} (2025), 280--290) characterize balls and ellipsoids by homothety
+conditions of infinitesimal type; we have seen the abstract only.
 
-\noindent\emph{Still open:} in $\R^n$, $n\ge3$, a single $\delta$, not small, for origin-symmetric bodies that are not linear images of bodies as in the last theorem; for
-the body of buoyancy, a single $\delta\ne\frac12\mathrm{vol}_n(K)$, for $n\ge3$ for origin-symmetric bodies that are not of this kind, and for $n=2$ for homotheties whose centre is not the centroid; and restricted versions for planar bodies that are not origin-symmetric: the
+\noindent\emph{Still open:} in $\R^n$, $n\ge3$, a single $\delta$, not small, for origin-symmetric bodies that are not linear images of bodies as in part (a) of the last theorem; for
+the body of buoyancy, a single $\delta\ne\frac12\mathrm{vol}_n(K)$, for $n\ge3$ for origin-symmetric bodies without an unconditional linear image, and for $n=2$ for homotheties whose centre is not the centroid; and restricted versions for planar bodies that are not origin-symmetric: the
 counterexamples of \cite{ANRSY26} have densities that accumulate at $\frac12$, and we do not know whether there are counterexamples with small $D$.
 \end{quote}
 
@@ -338,8 +367,8 @@ stay bounded as $\lambda\to0$, whereas the implicit-function route loses a facto
 \end{quote}
 
 {\raggedright
-Audit record: \texttt{targets/flotation-homothety-revolution/AUDIT.md} (the two theorems; full proofs in \texttt{constructor\_A.md} and
-\texttt{blind\_reconstruction\_B.md} there), \texttt{targets/buoyancy-homothety-planar/AUDIT.md} (the body of buoyancy in the plane), \texttt{targets/flotation-homothety/AUDIT.md} (earlier passes).\\
+Audit record: \texttt{targets/flotation-homothety-revolution/AUDIT.md} (the theorem on bodies of flotation and the theorem on bodies with symmetries; full proofs in \texttt{constructor\_A.md},
+\texttt{blind\_reconstruction\_B.md} and, for part (b) of the second theorem, \texttt{code\_audit\_A/buoyancy\_unconditional.md} and \texttt{blind\_reconstruction\_U.md} there), \texttt{targets/buoyancy-homothety-planar/AUDIT.md} (the body of buoyancy in the plane), \texttt{targets/flotation-homothety/AUDIT.md} (earlier passes).\\
 Paper: Curated by Paata Ivanisvili, \emph{Symmetric planar bodies homothetic to their convex bodies of flotation: uniform local rigidity in $C^3$ and $C^2$ limits
 as the density tends to one half} (\texttt{paper/flotation-homothety/main.pdf}, version~5, 46~pp.; paper final, passed two independent paper audits
 for each of versions~1--5; version~2 contains the second pass, items (6)--(8), version~3 the third pass, item (9), version~4 the fourth pass, item (10), version~5 the fifth pass, item (11)).\par}
@@ -386,6 +415,6 @@ DOI 10.1007/s40598-021-00180-0; arXiv:2009.04988.
 \bibitem[JC15]{JC15} J.~Jer\'onimo-Castro, \emph{A characterization of the ellipse related to illumination bodies}, Elem. Math. \textbf{70} (2015), 95--102, DOI
 10.4171/EM/282.
 \bibitem[Sha26]{Sha26} V.~Shaw, \emph{On the homothety conjecture for the body of buoyancy in the Euclidean plane}, recorded lecture, Banff International Research Station (2026),
-DOI 10.14288/1.0452427 (abstract).
+DOI 10.14288/1.0452427 (abstract); statement: Theorem~18 in the final report of the workshop 26w5574, \url{https://www.birs.ca/workshops/2026/26w5574/report26w5574.pdf}.
 \end{thebibliography}
 \end{document}

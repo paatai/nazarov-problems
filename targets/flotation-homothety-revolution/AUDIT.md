@@ -30,3 +30,14 @@ proof line by line and found no gap; this does not replace the two checks. Nothi
 
 Checked once only, therefore not on the sheet: Theorem 3′ of audit B (K_δ = SK for a linear map S implies that K is an ellipse); `code_audit_A/buoyancy_unconditional.md`.
 Recorded on the sheet N123 and in `problems.yaml` (solved) at 17:06 PT.
+
+## Verdict on the extension to unconditional bodies (2026-12-21 17:47 PT): VERIFIED
+
+Statement: let n ≥ 2 and let K ⊂ R^n be a convex body with an unconditional linear image. If B_δ(K) = λK for one δ ∈ (0, |K|) and some λ > 0 (B_δ(K) is the body of buoyancy), then K is an ellipsoid.
+
+- Source: `code_audit_A/buoyancy_unconditional.md` (md5 1d16c0364931b7e0c3d610ba23f0444f), found during hostile audit A.
+- Hostile audit U (`audit_hostile_U.md`, md5 b1f1a16c6d3f0583b051cc4b439cda9d): VALID for all n ≥ 2 and all δ; wording fixes only, applied on the sheet.
+- Blind reconstruction U, level 1 (`blind_reconstruction_U.md`, md5 097b0e6e8f74ea79ce32dd975f6e7d90 at the time of the verdict): VALID with an own complete proof of the same type (two positive eigenfunctions of one nonnegative kernel), written before any literature was opened. The coordinator read it line by line.
+- Known before: δ = |K|/2 (centroid bodies; unrefereed preprint of S. Chen, whose method the proof uses). New as far as we can tell for δ ≠ |K|/2.
+- Recorded on the sheet N123, part (b) of the second theorem. It contains the earlier statement on the body of buoyancy of O(p) × O(q)-invariant bodies.
+- Not on the sheet: the same for K = −K whose reflections have normals that span R^n (Section 7 of audit U and Section 6 of reconstruction U, two independent proofs). Hostile audit E of both was started at 17:46 PT.

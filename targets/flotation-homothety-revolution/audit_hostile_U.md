@@ -1,0 +1,128 @@
+Curated by Paata Ivanisvili
+
+# Hostile audit U: Theorem 2+ (body of buoyancy, one density, bodies with an unconditional linear image)
+
+Written 21 December 2026, 17:22-17:42 PT. Audited file: `code_audit_A/buoyancy_unconditional.md`, md5 `1d16c0364931b7e0c3d610ba23f0444f`. Sheet N123 (`problem.tex`) at the time of the audit: md5 `efebc780782dde74ff6e80046af42512`. Not opened: `blind_reconstruction_U.md`.
+
+**Claim.** `n >= 2`, `K` in `R^n` a linear image of an unconditional convex body, `B_delta(K) = lambda K` for one `delta` in `(0,|K|)` and some `lambda > 0`. Then `K` is an ellipsoid.
+
+## 0. Verdict table
+
+| Item | Verdict |
+|---|---|
+| Theorem 2+, all `n >= 2`, all `delta` in `(0,\|K\|)` | **VALID.** Every step was re-derived; no step needs a repair |
+| Step 1: reduction to `delta <= \|K\|/2`, regularity, identity (1) | VALID |
+| Step 2: formula (2), sign, positivity set; `f/g` up to the boundary of `D` | VALID (U2: one formula makes the continuity explicit) |
+| Step 3: `Z` is not empty | VALID in both cases, also for `delta = \|K\|/2` (U3: uniformity in `k` spelled out) |
+| Step 4 (a), (b) | VALID, no difference between `n = 3` and `n >= 4`; a second derivation of (b) without sequences is in Section 3 |
+| Step 5: one diagonal matrix `Delta` | VALID |
+| `n = 2` separately | VALID; Steps 3 and 4(a) alone suffice |
+| Comparison with the verified theorem for `O(p)xO(q)` | consistent: the quotient `f/g` is the function `g` of `constructor_A.md`, Section 3 |
+| Comparison with the preprint of S. Chen | done, Section 5. **ONE CORRECTION OF WORDING** (U1): the stated reason why Step 4 is needed is wrong; the kernel has zeros for `delta = \|K\|/2`, too |
+| Novelty | `delta = \|K\|/2`: KNOWN (that preprint, Corollary 10.3). `n = 2`: contained in part (b) of the second theorem on the sheet. `n >= 3`, `delta != \|K\|/2`: NEW AS FAR AS WE CAN TELL (beyond the `O(p)xO(q)` class, which is on the sheet), by the method of that preprint |
+
+Text for the sheet: `code_audit_U/n123_text_U.tex` (to be used only if the blind reconstruction U is also positive). `code_audit_U/apply_U.py` applies it to a copy in /tmp and compiles it: 7 changes, 11 pages, no overfull boxes, no undefined references; the same with the optional parts.
+
+## 1. Line by line
+
+Notation as in the file: `h = h_K`, `x(u) = grad h(u)`, `E_u = K n {<x,u> >= t(u)}`, `|E_u| = delta`.
+
+**Reduction to `delta <= |K|/2`.** An unconditional body has `K = -K`, so `int_K x dx = 0`. If `delta > |K|/2`, the complement of `E_u` in `K` is, up to a null set, the point reflection of the cap of volume `|K|-delta` with the same normal `u`; so `int_{E_u} x dx` is the same for `delta` and for `|K|-delta`, i.e. `delta B_delta(K) = (|K|-delta)B_{|K|-delta}(K)`. The equation goes over into itself with `lambda' = lambda delta/(|K|-delta) > 0`. Also `B_{|det T|delta}(TK) = T B_delta(K)`; so `K` may be assumed unconditional. Then `0 <= t(u) < h(u)`, with `t = 0` for all `u` if `delta = |K|/2`, and `t > 0` for all `u` if `delta < |K|/2`. Correct.
+
+**Regularity for a general convex body.** `delta h_{B_delta(K)}(v)` is the maximum of `int_E <x,v>dx` over `E` in `K`, `|E| = delta`; the maximizer is unique for `v != 0`, so `h_{B_delta}` is differentiable there with gradient (1/delta) `int_{E_v} x dx`. Hence `h` is `C^1` off 0, `K` is strictly convex, and `delta lambda x(u) = int_{E_u} x dx`. For continuous `phi` the function `(u,s) -> int_{K n {<x,u> >= s}} phi dx` is `C^1` as long as the hyperplane meets the interior of `K`: mollify the indicator; the derivatives are averages of the section integrals `int_{K n {<x,u> = s}} phi <x,eta> dx` (or without `<x,eta>`), which are continuous in `(u,s)`. As the derivative of the volume in `s` is `-|section| != 0`, `t` is `C^1`; so `x(u)` is `C^1`. For `|u| = 1`, `eta` orthogonal to `u`, the volume is constant if `dt(eta) = <c,eta>`, and
+
+`delta lambda D^2h(u)[eta,eta'] = int_{K n {<y,u> = t(u)}} <y-c,eta><y-c,eta'>dy`.
+
+The section has interior points in its hyperplane; so `h` is `C^2` off 0 and `D^2h(u) > 0` on `u^perp`. Two different normals at one boundary point would make `x` constant on an arc, which contradicts this. So `x` is a `C^1` diffeomorphism of the sphere onto the boundary, the boundary is `C^2` with positive curvature, and `dS_K = det(D^2h|_{u^perp})du` has a continuous positive density. No smoothness of `K` was used. Correct.
+
+**Identity (1).** `Y = (<y,u>-t)_+Ay` is Lipschitz, `div Y = 1{<y,u> > t}<u,Ay>+(<y,u>-t)_+tr A`. With `tr A = 0`: `int_{bd K}(<y,u>-t)_+<Ay,nu>dS = int_{E_u}<u,Ay>dy = <u,A(delta lambda x(u))>`. With `y = x(v)`, `nu = v`, `<v,Ax(v)>dS_K = F_A h dS_K = F_A d sigma` this is (1). The sign is right, and `tr A = 0` is needed (Section 4). `lambda` enters the whole proof only through the relation `delta lambda x(u) = int_{E_u} x dx`. Correct.
+
+**Oddness and signs.** `h` is even in each `v_l`, so `x_l` is odd in `v_l`, even in the other coordinates. `s -> d_l h(v+se_l)` vanishes where the `l`-th coordinate is 0 and increases strictly, because `D^2h(v)[e_l,e_l] > 0` if `v` is not parallel to `e_l`; and `x_l(e_l) = h(e_l) > 0`. So `x_l` has the sign of `v_l`. Correct.
+
+**Formula (2).** `sigma` is invariant under the reflections `R_i,R_j`, `x(R_iv) = R_ix(v)`, and `f,g` are odd under both; so the integral over the sphere is the integral over `D` with the kernel `q(u,v)-q(u,R_iv)-q(u,R_jv)+q(u,R_iR_jv)`. `<x(v),u> = z+a+b`, and the reflections change the signs of `a`, `b`. `int_{-b}^b(psi'(z+a+s)-psi'(z-a+s))ds = psi(z+a+b)-psi(z+a-b)-psi(z-a+b)+psi(z-a-b)`, and `psi'(z+a+s)-psi'(z-a+s)` is the indicator function of `t-z-a < s < t-z+a` (a.e.). So (2) holds, with the closed form `min(2a, 2b, (a+b-|t-z|)_+)`; it is `>= 0`, and positive iff `|t-z| < a+b`. Correct, for every real `t`.
+
+**`f/g` up to the boundary of `D`.** For `u != +-e_l`: `x_l(u)/u_l = int_0^1 d_l^2h(u^{(s)})ds`, where `u^{(s)}` is `u` with `u_l` replaced by `su_l` (never 0). So `x_l/u_l` extends to a continuous positive function on the whole sphere, also where `u_i = u_j = 0`, and `f/g = (x_j/u_j)/(x_i/u_i)` as well. The maximum `S` over the closure of `D` is attained, `w = u_iu_jW` with `W = (Sx_i/u_i-x_j/u_j)/h >= 0` continuous on the closure of `D` and zero at some `u_*`. If `u` is in `Z`, `int_D k(u,v)w(v)d sigma = 0` with continuous nonnegative factors and a positive density; so `w = 0` on `G(u)`. Correct.
+
+**Step 3.** *`u_{*i} = 0 < u_{*j}`:* for `u_k` near `u_*`, `a = (u_k)_ix_i(v)` is small and `(t-z-a,t-z+a)` lies in `(-b,b)` as soon as `|t(u_*)-z| < b` at `(u_*,v_0)`; the kernel is then `2a/(delta lambda h)`. Existence of `v_0`: if `t = 0`, `v_0` in the plane of `e_i,e_j` has `z = 0 < b`. If `t > 0`: `y = ((t+eps)/h)x(u_*)` is interior, `y_i = 0 < y_j`; `y+re_i` has the coordinates `r > 0` and `y_j > 0`, so its normal is in `D`; `z+b = <u_*,y+re_i> = t+eps`, and `b = u_{*j}y_j` stays `>= u_{*j}x_j(u_*)t/h > 0`, so `z-b = t+eps-2b < t` for small `eps`. The separation of the two cases is necessary (for `t = 0`, `b` is of order `eps`), and it is made. For `n = 2` (`u_* = e_j`) the construction works as well.
+*`u_{*i} = u_{*j} = 0`:* `v_0` is in `D` and `u_*` is not, so they are not parallel, and `D^2h(v_0)u_* != 0`: `v -> <u_*,x(v)>` has no critical point at `v_0`. The kernel is `>= min(a,b)/(delta lambda h)` if `|t-z| < max(a,b)/2`, since `a+b-|t-z| >= min(a,b)+max(a,b)/2`. The functions `v -> z(u_k,v)-t(u_k)` converge in `C^1` near `v_0` to a function that vanishes at `v_0` and has no critical point there; so `{|z(u_k,.)-t(u_k)| < s}` has measure `>= cs` for `s <= s_0`, `k >= k_0`, uniformly. With `s = c' max((u_k)_i,(u_k)_j)`: integral `>= c min max = c(u_k)_i(u_k)_j`. Correct.
+In both cases `w(v_0) > 0` would give `W(u_k) >= c > 0`, a contradiction; so `v_0` is in `Z`.
+
+**Step 4(a).** `v = u` in `A_0`: `x_l(u) = 0` for `l != i,j`, so `z = 0`, `a+b = <u,x(u)> = h(u) > |t(u)|`. `G(u)` is open. Correct.
+
+**Step 4(b).** `N_k` is symmetric in `alpha` (flip the signs of both `x_i,x_j`) and in `beta`. `P > 0` because `Z` is not empty (Step 3) and `x' != 0` on `D`; `P <= 1` because `K'` is also the projection. So `x_*' != 0`.
+*Case `x_*'' != 0`* (large `k`, so that `x_k'' != 0`). `alpha_max > 1` by strict convexity, since `(1,+-1)` are both on the boundary. `L` is unimodal on the boundary with the maximum at `(1,1)` and the minimum at `(-1,-1)`; so it decreases along the arc, on which `alpha` increases from 1 and `beta` decreases from 1 to 0. For `y = (alpha x_k',beta x_k'')`, `alpha > 0`, the normal `v` has `v_i,v_j > 0`, `z = beta r_2`, `a+b = alpha r_1`. Correct.
+End point: `z = 0`, `x(v)'' = 0`, so `v'' = 0` and `v` is in `A_0`; the condition is `|t| < alpha_max r_1`. Correct, `t >= 0` is used.
+Otherwise `L <= t(v_k)` at the end point and `L = h(v_k)` at the start; `min(h-t) > 0` on the sphere; so for one `eps` and all `k` there is a point with `L = t(v_k)+eps`. There `L-2 alpha r_1 <= t+eps-2r_1 < t`, because `alpha >= 1` and `r_1 -> <v_*',x_*'> > 0`. So `v` is in `G(v_k)`, hence in `Z`.
+`alpha >= 1+c`: if `alpha_k -> 1`, `beta_k -> beta` along a subsequence, `(x_*',beta x_*'')` is a boundary point with `0 <= beta <= 1`; the points with `|beta| < 1` are interior, because `x_*'' != 0` and `(x_*',+-x_*'')` are two different boundary points. So `beta = 1`, and `<v_k,y_k> -> <v_*,x_*> = h(v_*)`, while the left side is `t(v_k)+eps -> t(v_*)+eps < h(v_*)`. Correct. Since `P > 0`, `(1+c)P > P`, a contradiction with the supremum. Correct.
+*Case `x_*'' = 0`.* Then `v_*'' = 0` (signs), `v_*` is in the closed arc. In the interior of the arc: `w(v_*) = 0` by continuity. At `e_i`: `z(v_k,v) = 0` for `v` in `A_0`, `a+b -> x_i(v) > t(e_i)`. Correct.
+The dimension of `x''` plays no role: only the plane section `N_k` is used, and only the signs of `v_i,v_j`. For `n = 3` `x''` is a number, and nothing changes.
+
+**Step 5.** `w' = f-S'g` has the same three properties (fixed by the kernel, `>= 0`, `= u_iu_jW'` with a zero of `W'`), so Steps 3 and 4 apply. `Sg = f = S'g` at one point of `A_0` gives `S = S'`, hence `f/g` is *constant on all of `D`*, not only on `A_0`; no propagation from `A_0` to `D` is needed. *Is `Delta` one matrix?* Yes: for each `l`, `(x_l/u_l)/(x_1/u_1)` is even in all coordinates and constant on `{u_1,u_l > 0}`, so it is a number `S_{1l}` on the whole sphere; with `r = x_1/u_1` (positive, continuous), `grad h(u) = r(u)Delta u`, `Delta = diag(1,S_12,...,S_1n)`. Only the pairs `(1,l)` are used. On a level set of `<Delta u,u>` (connected for `n >= 2`) the tangential derivative of `h` vanishes; by homogeneity `h^2 = c<Delta u,u>`. Correct.
+
+## 2. `n = 2`, and the theorem on the sheet
+
+*`n = 2`.* `D = A_0` is the open quarter circle, `z = 0`, and the boundary of `D` consists of `e_i,e_j`. Step 3 needs `v_0` in `D` with `x_j(v_0) > t(e_j)`, which exists near `e_j`. By Step 4(a) `Z` is open and closed in `D`. So `Z = D` and `f = Sg` at once. Step 4(b) is not needed. This is a third proof of the case `p = q = 1` of the theorem on the sheet.
+
+*`O(p)xO(q)`.* Such bodies are unconditional. For `i` and `j` in the same block `S_ij = 1`; for `e_i` in `R^p`, `e_j` in `R^q` the quotient `(x_i/u_i)/(x_j/u_j)` is the function `g = x/(z tan phi)` of `constructor_A.md`, Section 3, whose supremum `mu^2` is the normalization there. That proof shows that `g` is constant; so both proofs give the same `Delta = diag(mu^2,...,1,...)`. Lemma 4 there corresponds to Step 3, the propagation in Section 6 there to Step 4(a). No contradiction.
+
+## 3. Second derivation of Step 4(b), without sequences
+
+Let `Z'` be the closure of `Z` in the closure of `D`. (*) *If `u` is in `Z'`, `v` in `D` and `|t(u)-z(u,v)| < a(u,v)+b(u,v)`, then `v` is in `Z`*: the inequality is open in `u`, so it holds for points of `Z` near `u`. Let `v_*` maximize `||x(v)'||_{K'}` over the compact set `Z'`; the maximum is positive, so `x_*' != 0` and `r_1 = <v_*',x_*'> > 0`.
+If `x_*'' = 0`, then `z = 0` for all `v` in `A_0`, and `a+b -> h(v_*) > t(v_*)` as `v -> v_*` in `A_0`; so `Z` meets `A_0` by (*).
+If `x_*'' != 0`, take the arc of the boundary of `N_*` from `(1,1)` to `(alpha_max,0)`. If `alpha_max r_1 > t(v_*)`, its end point, or a point of `A_0` near its normal (if `v_*` is on the boundary of `D`), satisfies the inequality in (*), and `Z` meets `A_0`. If not, there is a point of the arc with `L = t(v_*)+eps`, `0 < eps < min(2r_1,h(v_*)-t(v_*))`; it has `alpha > 1` and satisfies the inequality; so do all points `v` of `D` near its normal, and these are in `Z` with `||x(v)'||_{K'}` close to `alpha||x_*'||_{K'}`, larger than the maximum: a contradiction. []
+
+This confirms the claim `alpha >= 1+c`: it is only a compactness statement.
+
+*Uniform version (used in the outline for the sheet).* There is `c > 0` such that for every `u` in `Z` whose end point is not admissible (`alpha_max r_1 <= t(u)`) there is `v` in `Z` with `x(v)' = alpha x(u)'`, `alpha >= 1+c`. Take `eps(u) = min(r_1,(h(u)-t(u))/2)`. If `alpha_k -> 1` for some `u_k -> u_*` in the closure of `D`, then: `x_*'' = 0` is impossible, because then `r_1 -> h(u_*) > t(u_*)` and the end points are admissible for large `k`; for `x_*'`, `x_*''` both `!= 0` the argument of Section 1 applies (`eps(u_k) -> eps(u_*) < h-t`); for `x_*' = 0` one has `r_1 -> 0`, `eps -> 0`, `r_2 -> h(u_*)`, so `beta_k -> t(u_*)/h(u_*) < 1`, and the boundary points `(alpha_kx_k',beta_kx_k'')` tend to `(t/h)x_*`, an interior point: impossible. As `||x'||_{K'} <= 1`, only finitely many such steps can follow one another, and then an end point is admissible.
+
+## 4. Attempts to refute, numerics (evidence only; `code_audit_U/`)
+
+* *Linearization at the ball.* If a multiplier vanished for one `delta`, unconditional non-ellipsoidal solutions could bifurcate from the ball, and the theorem would be false. For `h = 1+eps Y_m` the first variation of `h_{B_delta(K)}` is `(1/delta)int(<v,u>-t)_+Y_m(v)dv = (c_m(t)/delta)Y_m(u)`, and Rodrigues' formula with two integrations by parts gives `c_m(t)/c_2(t) = P_{m-2}^{(n+4)}(t)`, the Legendre polynomial of degree `m-2` in dimension `n+4`, normalized by 1 at 1; `c_2(t)/delta = lambda`. So the linearized equation has the multipliers `lambda(P_{m-2}^{(n+4)}(t)-1) != 0` for all `m >= 3`, `0 <= t < 1`: no bifurcation at any density. This agrees with the theorem. (Checked for `n = 2,3,4,5,8,13`, `m = 4,...,12`: error `2e-15`.)
+* *(2):* `2*10^6` random values: error `4e-15`, no violation of the sign condition or of `k >= min(a,b)` in Step 3. *(1):* unit ball of a weighted `l_3^3` norm (not a solution), four random `(u,A,t)`, `tr A = 0`: errors `4e-7` to `2e-6`; for `tr A = 3` the two sides differ (8.18 and 3.32), as they must. *Kernel on `D`:* for the ellipsoid with the semiaxes 1, 1.4, 0.7, `t = 0, 0.3h, 0.8h`, all pairs `(i,j)`: `f` is reproduced by (2) with errors `<= 5e-7`. The part of `D` where `k(u,.)` vanishes is between 0.02 and 0.84 (three points `u`) for `t = 0`, and up to 0.78 for `t = 0.8h`: zeros also at `t = 0` (U1).
+* *Step 4(b) as an algorithm:* `n = 3,4,6`, unit balls of weighted `l_p` norms, `p = 1.6, 2, 3.5`, arbitrary continuous levels `t`, starts with `x_i,x_j` down to `10^{-6}`: the arc is always reached, in at most 2 steps for moderate `t/h` and in at most 28 steps for `t/h` in `(0.97,0.9995)`. No violation of the condition `|t-z| < a+b` at the constructed points (cases with `eps < 10^{-13}` are not tested, because of rounding).
+* *Search for solutions* with one density: `n = 2`, two axes of symmetry, 6 Fourier modes, `delta/|K| = 0.5, 0.3, 0.1, 0.02`, 8 non-circular starts each: 32 of 32 runs converge to the disc. `n = 3`, unconditional harmonics of degree 4, 6, 8 (12 modes), `delta/|K| = 0.5, 0.25, 0.08`, 3 starts each with `max|h-1|` between 0.02 and 0.07: 9 of 9 runs end at the ball up to the quadrature error (`max|h-1| <= 3e-4, 6e-6, 3e-6`). The starts are not far from the ball, so this says little beyond the linearization.
+* *Iteration of `K -> B_delta(K)`* (up to a factor), `n = 3`, from bodies far from ellipsoids (weighted `l_p` balls, `p = 5` and `1.4`, semiaxes 1, 1.6, 0.7), `delta/|K| = 0.3, 0.1, 0.03`: the relative distance of `h^2` from a diagonal quadratic form falls from 0.30-0.37 to the quadrature floor (about `1e-3`) in at most 6 steps for 0.3 and 0.1, and to `2e-3` and `5e-3`, still falling, after 9 steps for 0.03. No non-ellipsoidal fixed point was met.
+* *Does the proof prove too much?* No. For flotation the function `(r-t)_+` is replaced by the indicator function of `r >= t`, which is not convex; the mixed difference takes both signs, and the proof stops at Step 2. (The limit equation of the flotation problem for `delta -> |K|/2` has non-elliptic unconditional solutions in the plane, the Radon bodies; the limit equation of the buoyancy problem has none.) I checked the remark of the file on this point: for `K_delta = lambda K` one gets `lambda|S_u|F_A(u)h(u) = int 1{<x(v),u> >= t(u)}F_A(v)d sigma(v)`.
+
+## 5. The preprint of S. Chen: what is taken from it, what is new
+
+Read: *Rigidity and iteration of centroid bodies* (DOI 10.5281/zenodo.23903157; the file of the record, md5 `57caa745593bfa471bcb7eab9ba7a614`), Sections 1, 2, 9, 10. There `Gamma K` is the centroid body, `h_{Gamma K}(u) = (1/|K|)int_K|<u,x>|dx`; for `K = -K` this is `B_{|K|/2}(K)`. "Fixed" means `Gamma K = cK`.
+
+* Theorem 10.1: a fixed body in inertia position (covariance matrix a multiple of the identity) that is invariant under `R_i` and `R_j`, `i != j`, is invariant under all rotations in the plane of `e_i,e_j`. Corollary 10.3: for every `n >= 2`, a fixed body with an unconditional linear image is an ellipsoid. Theorem 10.4: the same if, in some linear position, the normals of the hyperplane reflections that preserve the body span `R^n`. I read the proof of Theorem 10.1 with Lemmas 2.3, 9.2 and 10.2 and found no error. So for `delta = |K|/2` Theorem 2+ has a second proof.
+
+| Ingredient | Preprint (`delta = \|K\|/2`) | File (general `delta`) |
+|---|---|---|
+| Regularity: `C^2`, positive curvature | Lemma 2.3, sections through 0 | the same differentiation, sections at the level `t(u)`, with the centroid subtracted (Dupin): routine extension |
+| `F_A(u) = <u,Ax(u)>/h(u)` and the identity | Lemma 9.2: divergence theorem for `\|<u,x>\|Ax`, all `A` | TAKEN: the same for `(<x,u>-t(u))_+Ax`, `tr A = 0` |
+| Doubly odd kernel `>= 0` by convexity | (10.1), mixed difference of `\|r\|`, positive iff `\|z\| < a+b` | TAKEN: mixed difference of `(r-t)_+`, positive iff `\|t-z\| < a+b` |
+| Two positive eigenfunctions `F_{E_ij}`, `F_{E_ji}` with the same eigenvalue | Theorem 10.1 | TAKEN |
+| They are proportional | Lemma 10.2 (Krein-Rutman): `k(u,v_0) > 0` for `v_0 = (e_i+e_j)/2^{1/2}` and *all* `u` in `D`, so the squared operator has a positive kernel | NEW: Steps 3 and 4 (maximum of `f/g`, boundary points, propagation along the sections `N_k`) |
+| From the pairs to `K` | inertia position, skew symmetry, rotations generate `SO(n)` | direct: `grad h = r Delta u`; no normal position |
+| Reduction `delta -> \|K\|-delta` | not needed | new, elementary |
+
+Why Lemma 10.2 there is not enough for `t > 0`: `k(u,v_0) > 0` iff `t(u) < u_ix_i(v_0)+u_jx_j(v_0)`, which fails for `u` near `{u_i = u_j = 0}` (`n >= 3`); for thin caps `G(u)` is contained in a small neighbourhood of `u`, so the kernel of the squared operator vanishes on open sets (`n >= 2`). For `n = 2` and `t(e_i) < x_i(v_0)`, `t(e_j) < x_j(v_0)` the lemma still applies.
+
+The second preprint of the same author (DOI 10.5281/zenodo.23913896) treats only the centroid body, too (its Lemma 8.2 and Corollary 8.3 repeat the argument); no level `t != 0` occurs in either.
+
+**Literature.** Question 2 of [Zaw25] (arXiv:2507.11850, p. 2) reads: `K` in `R^n` a convex body, `delta` in `(0,vol_n(K))` such that `B_delta(K)` and `K` are homothetic; is `K` an ellipsoid? Theorem 2+ answers it positively for its class (a homothety is centred at 0, because `K` and `B_delta(K)` are symmetric). Searches on 21 December 2026: two web searches; arXiv ("body/bodies of buoyancy", "homothety conjecture", "buoyancy" in math.MG, "centroid body" with "unconditional" or "homothetic", "floating body" with "unconditional"), Zenodo ("body of buoyancy": no record). Found: only the works on the sheet, and arXiv:2605.09776 on polytopes, a different problem. The report of the 2026 workshop 26w5574 at the Banff station (www.birs.ca/workshops/2026/26w5574/report26w5574.pdf) states the result of V. Shaw as Theorem 18 (`n = 2`, no symmetry, `K` close to the disc, uniform for `delta` in a compact subinterval of `(0,|K|/2)`) and calls the extension to all dimensions an interesting follow-up; the sheet knows only the abstract (optional change [O1] in the text file). So `n >= 3`, `delta != |K|/2` is new as far as we can tell.
+
+## 6. Corrections of wording (no step of the proof changes)
+
+* **U1** (introduction of the file). OLD: "New are the kernel for a general level `t` (Step 2) and the argument of Step 4, which is needed because for `t > 0` the kernel has zeros." NEW: "New are the kernel for a general level `t` (Step 2) and the arguments of Steps 3 and 4. The kernel has zeros for `t = 0`, too, but then `k(u,v_0) > 0` for `v_0 = (e_i+e_j)/2^{1/2}` and all `u` in `D`, so that the squared operator has a positive kernel and the Krein-Rutman theorem applies (Lemma 10.2 there). For `t > 0` this fails for `u` near `{u_i = u_j = 0}` (`n >= 3`), and for thin caps the kernel of the squared operator vanishes on open sets."
+* **U2** (Step 2). OLD: "(`x_l/u_l` tends to `d_l^2h > 0` as `u_l -> 0`)". NEW: "(for `u != +-e_l`, `x_l(u)/u_l = int_0^1 d_l^2h(u^{(s)})ds > 0`, where `u^{(s)}` is `u` with `u_l` replaced by `su_l`; so `x_l/u_l` extends to a continuous positive function on the sphere)".
+* **U3** (Step 3, second case). OLD: "and the set of such `v` near `v_0` has the measure `>= c max(a,b)`." NEW: "and `v -> z-t(u_k)` converges in `C^1` near `v_0`; so, as `a` and `b` are comparable to `(u_k)_i` and `(u_k)_j` there, the set of such `v` near `v_0` has the measure `>= c max((u_k)_i,(u_k)_j)`, with `c > 0` independent of `k`."
+* **U4** (Step 4(b), first case). Insert "for large `k`" after "The section `N_k = {...}`" (so that `x_k'' != 0`).
+
+## 7. Remark: the proof gives more (not part of the claim; checked by nobody else; not for the sheet yet)
+
+For `n <= 3` the classes in E1 and E2 are not larger than the one of Theorem 2+ (for `n = 3`, `-R_iR_j` is the third reflection); for `n >= 4` they are, e.g. the symmetry group `S_5 x {+-1}` of the difference body of a regular simplex in `R^4`, which contains no four commuting reflections.
+
+*E1.* Let `K = -K`, `B_delta(K) = lambda K` for one `delta`, and let `K` be invariant under `R_i` and `R_j` only. Then `f/g` is constant for this pair, so `<u,(E_ij-SE_ji)x(u)> = 0` for all `u`, and `K` is invariant under the group `exp(s(E_ij-SE_ji))`, a linear image of the rotations in the plane of `e_i,e_j`. Reason: for the pair `(i,j)` Steps 1-4 use only `R_i`, `R_j` and `-R_iR_j` (which fixes the plane and changes the sign of `x''`): `x'' = 0` iff `v'' = 0`, `r_2 = <v'',x''> > 0` for `v'' != 0` (the function `s -> h(v',sv'')` is even and strictly convex), and `N_k` is symmetric in both axes. This is Theorem 10.1 of the preprint for every `delta`.
+
+*E2.* Let `K = -K`, `B_delta(K) = lambda K` for one `delta`, and let the normals of the hyperplane reflections that preserve some linear image of `K` span `R^n`. Then `K` is an ellipsoid (Theorem 10.4 of the preprint for every `delta`). Proof: put this linear image in inertia position; the reflections still preserve it, because they commute with the covariance matrix. Now `Aut(K)` is in `O(n)`, and the set `N` of all unit normals of reflections that preserve `K` is closed, spans `R^n` and is invariant under `Aut(K)`. By E1 (`S = 1`), if `v,w` in `N` are orthogonal, all unit vectors of their plane are in `N`. For `n = 2` use `-R_v = R_{v^perp}`. Let `n >= 3`. If `N` is finite, it is a root system; take a simple system: `n` independent elements of `N` with products `0` or `<= -1/2`; if none were 0, `|sum|^2 <= n-n(n-1)/2 <= 0`, impossible; so two are orthogonal, and `N` is infinite, a contradiction. If `N` is infinite, two of its elements have an arbitrarily small angle `theta > 0`; the images of these two under the group generated by their reflections are all the unit vectors at multiples of `theta` in their plane; by compactness `N` contains the unit circle of a plane. Let `E`, `dim E >= 2`, be a subspace of the largest dimension with all its unit vectors in `N`; if `E != R^n`, take `w` in `N` outside `E` and a unit `e` in `E` orthogonal to `w`; by E1 the rotations in the plane of `e,w` preserve `K`, and with those of `E` they generate the rotations of `E+Rw` (Lie brackets, as in the proof of Theorem 10.4 there); so all unit vectors of `E+Rw` are in `N`, a contradiction. []
+
+If the coordinator wants E2 on the sheet, it needs its own audit and reconstruction.
+
+## 8. How this combines with the planar result
+
+`targets/buoyancy-homothety-planar` (under check at the same time) proves for `n = 2`: if the centroid of `K` is 0 and `B_delta(K) = lambda K` for one `delta`, `lambda != 0`, then `K` is an ellipse. This contains Theorem 2+ for `n = 2`, and it does not follow from it. For `n >= 3` neither result implies the other: plane sections or projections of a solution are not solutions. Together: one density suffices for `n = 2` if the centre of the homothety is the centroid, in particular for all `K = -K`, and for `n >= 3` if `K` has an unconditional linear image. Open: `n >= 3`, `K = -K` without this symmetry, `delta != |K|/2`.
