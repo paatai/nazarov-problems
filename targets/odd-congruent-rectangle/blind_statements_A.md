@@ -13,6 +13,6 @@ total length of the sides of one sign is equal to the total length of the sides 
 
 **Statement 3.** Let $n\ge2$. A square can be dissected into $n$ congruent convex polygons that are not rectangles if and only if $n$ is even.
 
-**Statement 4.** Let $p\ge3$ be a prime number. The only dissection of a square into $p$ congruent convex polygons is the one into $p$ parallel strips.
+**Statement 4.** Let $p\ge3$ be a prime number. The only dissection of a square into $p$ congruent convex polygons is the one into $p$ equal strips parallel to a side.
 
 **What may be used.** Standard theorems of geometry and algebra with exact references. Statement 1 is known for triangles (P. Monsky, 1970) and may be quoted in this case. Statement 1 was known before for $n=3,5,7$, and for $n=9$ if the rectangle is a square.

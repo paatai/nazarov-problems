@@ -78,3 +78,83 @@ The sum does not depend on i_0 up to finitely many terms: starting the recursion
 Σtr(K²)_{ii} = Σ[tr k_i²+2tr μ_iμ_i^T+2tr(I+Λ_i)(I+Λ_i)^T];
 Σtr(K³)_{ii} = Σ[tr k_i³+3tr k_i(μ_iμ_i^T+μ_{i−1}^Tμ_{i−1}+(I+Λ_i)(I+Λ_i)^T+(I+Λ_{i−2})^T(I+Λ_{i−2}))+6tr μ_iμ_{i+1}(I+Λ_i)^T]
 (three equal sites; two equal and one different site, 3 cyclic orders; the sites i, i+1, i+2, 6 orders, the two orientations giving traces of transposes). For K_0: tr Ψ(K_0)_{ii} = 2m. Now (I+Λ_i)(I+Λ_i)^T+(I+Λ_{i−2})^T(I+Λ_{i−2}) = 2I+2h_i+2h_{i−2}+Λ_iΛ_i^T+Λ_{i−2}^TΛ_{i−2}, tr(I+Λ)(I+Λ)^T = m+2tr h+tr ΛΛ^T, and −4log det(I+Λ) = −4tr Λ+2tr Λ²−(4/3)tr Λ³−4tr[log(I+Λ)−Λ+½Λ²−⅓Λ³] (as |Λ| ≤ ½, det(I+tΛ) ≠ 0 for 0 ≤ t ≤ 1, so log det(I+Λ) = tr log(I+Λ)). Collect by degree. Constants cancel; the linear terms −2tr k_i+2tr k_i and 4tr h_i−4tr Λ_i cancel. The quadratic terms are tr k_i²−2tr k_i(h_i+h_{i−2})+2tr μ_iμ_i^T−2tr μ_iμ_{i+1}+2tr Λ_iΛ_i^T+2tr Λ_i². As tr(ΛΛ^T+Λ²) = tr Λ(Λ+Λ^T) = 2tr h² (the antisymmetric part of Λ has trace 0 against h), the last two terms are 4tr h_i², and Σ4tr h_i² = Σ[tr(h_i+h_{i−2})²+tr(h_i−h_{i−2})²]. So the quadratic terms are Σ(|X_i|²+|Y_i|²)+Σ[2tr μ_iμ_i^T−2tr μ_iμ_{i+1}], and Σ|Z_i|² = Σ[tr μ_{i+1}^Tμ_{i+1}+tr μ_iμ_i^T−2tr μ_iμ_{i+1}] is the last sum. The cubic terms are C_i, the rest is R. For |Λ| ≤ ½: |log(I+Λ)−Λ+½Λ²−⅓Λ³| ≤ Σ_{j≥4}|Λ|^j/j ≤ |Λ|⁴. ∎
+
+---
+
+## 4. The folded matrix and exact relations
+
+Let G be as in Theorem A (symmetric A_i), and let E = diag(ε_iI) with ε_i = +,+,−,− (period 4). Put K = −E(G²−2)E. The blocks of G² are (G²)_{ii} = A_{i−1}²+B_i²+A_i², (G²)_{i,i+1} = B_iA_i+A_iB_{i+1}, (G²)_{i,i+2} = A_iA_{i+1}, and ε_iε_{i+1} = (−1)^i, ε_iε_{i+2} = −1. So K is the matrix of Lemma 1 with the k_i, μ_i of Section 1 and Λ_i = A_iA_{i+1}−I; then h_i = ½(Λ_i+Λ_i^T) is also the h_i of Section 1, and K_0 = −E(G_0²−2)E. For y = x²−2 one has Φ(x) = y³/6+y²/2−y−8/3; since E² = I, Φ(G) = ½EΨ(K)E−(8/3)I. Also Σ_ilog det A_i = ½Σ_ilog det(A_iA_{i+1}). If η_0 ≤ 1/5, then |Λ_i| ≤ ½ and
+
+(4.1) F(G) = ½Q, Q = M(G)+Σ_iC_i+R (Lemma 1).
+
+*Notation.* α_i = A_i−I, σ_i = α_{i−1}+α_i, τ_i = B_i+B_{i+1}, W_i = ½(Λ_i−Λ_i^T), s_i = ½(μ_i+μ_i^T), w_i = ½(μ_i−μ_i^T), a_i = ½(h_i+h_{i+1}), b_i = ½(h_i−h_{i+1}), x_i = (−1)^iD_i. So α_{i−1} = ½(σ_i+D_i), α_i = ½(σ_i−D_i), Λ_i = h_i+W_i, μ_i = s_i+w_i, h_i = a_i+b_i, h_{i+1} = a_i−b_i.
+
+**Lemma 2 (exact relations).** For all i:
+(1) k_i = −S_i−2h_{i−1};
+(2) a_i = ¼(Y_{i+1}−X_{i+1}−S_{i+1});
+(3) h_{i−1} = σ_i+¼σ_i²−¼D_i², W_i = ¼[D_{i+1},σ_{i+1}];
+(4) s_i = (−1)^{i+1}½{A_i,τ_i}, w_i = (−1)^{i+1}(½[D_{i+1},B_{i+1}]+ρ_i), ρ_i = ½[σ_{i+1},B_{i+1}]−¼[D_{i+1}+σ_{i+1},τ_i];
+(5) (−1)^ib_i = ¼{A_{i+1}, x_{i+2}−x_{i+1}};
+(6) s_{i+1}−s_i = ½(Z_i+Z_i^T), b_i+b_{i+1} = −½Y_{i+2};
+(7) with S = S_{i+1}, B = B_{i+1}, D = D_{i+1}, u_i = 2b_i, v_i = (−1)^{i+1}s_i:
+ 6tr Sb_i²+(3/2)tr Ss_i²−6tr b_i[w_i,s_i] = (3/2)|(B+√−1D)(v_i+√−1u_i)|²−3tr ρ_i[v_i,u_i].
+
+*Proof.* (1) A_{i−1}²+A_i² = D_i²+A_{i−1}A_i+A_iA_{i−1} = D_i²+2h_{i−1}+2I. (2) By (1), X_{i+1} = −S_{i+1}−2h_i−h_{i+1}−h_{i−1}, Y_{i+1} = h_{i+1}−h_{i−1}; so Y_{i+1}−X_{i+1} = S_{i+1}+2h_i+2h_{i+1} = S_{i+1}+4a_i. (3) A_{i−1}A_i+A_iA_{i−1} = 2I+2σ_i+{α_{i−1},α_i} and {α_{i−1},α_i} = ¼{σ_i+D_i,σ_i−D_i} = ½(σ_i²−D_i²). W_i = ½[A_i,A_{i+1}] = ½[α_i,α_{i+1}] = ⅛[σ+D,σ−D] = ¼[D,σ] at i+1. (4) μ_i^T = (−1)^{i+1}(A_iB_i+B_{i+1}A_i). So s_i = (−1)^{i+1}½({A_i,B_i}+{A_i,B_{i+1}}) and w_i = (−1)^{i+1}½([B_i,A_i]+[A_i,B_{i+1}]) = (−1)^{i+1}½[α_i,B_{i+1}−B_i]. Insert α_i = ½(σ_{i+1}+D_{i+1}) and B_{i+1}−B_i = 2B_{i+1}−τ_i. (5) b_i = ¼(A_iA_{i+1}+A_{i+1}A_i−A_{i+1}A_{i+2}−A_{i+2}A_{i+1}) = ¼{A_{i+1},A_i−A_{i+2}}, and A_i−A_{i+2} = D_{i+1}+D_{i+2} = (−1)^i(x_{i+2}−x_{i+1}). (6) is clear.
+(7) By (4), [w_i,s_i] = [½[D,B]+ρ_i,v_i] (the signs cancel), and b_i = ½u_i. As tr u[c,v] = tr c[v,u], −6tr b_i[w_i,s_i] = −(3/2)tr[D,B][v,u]−3tr ρ_i[v,u]. The other two terms are (3/2)tr S(u²+v²), S = B²+D². Let P = (B+√−1D)(v+√−1u). As B, D, u, v are real symmetric, P*P = (v−√−1u)(S+√−1[B,D])(v+√−1u), so |P|² = tr(u²+v²+√−1[u,v])(S+√−1[B,D]) = tr S(u²+v²)−tr[u,v][B,D] (the imaginary part is a sum of traces of a symmetric times an antisymmetric matrix, hence 0), and tr[u,v][B,D] = tr[v,u][D,B] = tr[D,B][v,u]. ∎
+
+*Remark.* In the scalar case (m = 1) all commutators vanish, so (7) is a sum of squares, and (2) is the relation (2.2) of the recorded proof of Theorem 8. For m ≥ 2 the term −6tr b_i[w_i,s_i] has no sign and has the order of the good terms; (7) shows that it is exactly absorbed.
+
+---
+
+## 5. Interpolation and ℓ³ bounds
+
+**Lemma 3.** Let y_n ∈ ℝ^{m×m}, n ∈ ℤ, be finitely supported, let π_n be linear maps of ℝ^{m×m} with norm ‖π_n‖ ≤ 2 (with respect to |·|), constant for large |n|, and μ_n = π_n(y_{n+1}−y_n). Then Σ|μ_n|³ ≤ C_0Σ_n(|y_n|⁶+‖π_{n+1}−π_n‖⁶+|μ_{n+1}−μ_n|²) with an absolute constant C_0.
+
+*Proof.* Let φ(z) = |z|z; then |φ(z)−φ(w)| = ||z|(z−w)+(|z|−|w|)w| ≤ (|z|+|w|)|z−w|. Summation by parts and the adjoint maps give Σ|μ_n|³ = Σ⟨φ(μ_n),π_n(y_{n+1}−y_n)⟩ = Σ⟨π_{n−1}*φ(μ_{n−1})−π_n*φ(μ_n),y_n⟩ ≤ Σ|y_n|(2(|μ_{n−1}|+|μ_n|)|μ_{n−1}−μ_n|+‖π_{n−1}−π_n‖|μ_n|²). Let t = ‖μ‖_3, a = ‖y‖_6, b⁶ = Σ‖π_{n+1}−π_n‖⁶, d = ‖(μ_{n+1}−μ_n)‖_2. By Hölder (1/6+1/3+1/2 = 1, 1/6+1/6+2/3 = 1), t³ ≤ 4adt+abt². If abt² ≤ t³/2, then t³ ≤ (8ad)^{3/2} ≤ C(a⁶+d²); otherwise t ≤ 2ab and t³ ≤ 4(a⁶+b⁶). ∎
+
+Put 𝒩 = M(G)+Σ(G).
+
+**Lemma 4.** If η_0 is small (depending on m), then
+ Σ_i(|s_i|³+|τ_i|³+|b_i|³+|a_i|³+|h_i|³+|σ_i|³+|W_i|³+|w_i|³+|μ_i|³+|k_i|³+|Λ_i|³) ≤ C𝒩, Σ_i(|D_i|⁶+|B_i|⁶+|S_i|³) ≤ C𝒩.
+All these quantities, and |X_i|, |Y_i|, |Z_i|, are ≤ Cη_0; |S_i| ≤ Cη_0²; |ρ_i| ≤ Cη_0(|σ_{i+1}|+|τ_i|).
+
+*Proof.* The size bounds are clear. S_i ≥ D_i² and S_i ≥ B_i² as quadratic forms, so |D_i|² = tr D_i² ≤ tr S_i, |B_i|² ≤ tr S_i, |S_i| ≤ tr S_i, and (tr S)³ ≤ m²tr S³ for S ≥ 0. This gives the second inequality.
+*s, τ.* By (4), s_n = π_n(y_{n+1}−y_n) with π_n = ½{A_n,·} and y_n = (−1)^nB_n. Here ‖π_n‖ ≤ ‖A_n‖_{op} ≤ 2, ‖π_{n+1}−π_n‖ ≤ |D_{n+1}|, and |s_{n+1}−s_n| ≤ |Z_n| by (6). Lemma 3: Σ|s_n|³ ≤ C𝒩. As {A_i,τ_i} = 2τ_i+{α_i,τ_i}, |τ_i| ≤ |s_i|/(1−η_0) ≤ 2|s_i|.
+*b.* By (5), (−1)^nb_n = π_n(y_{n+1}−y_n) with π_n = ¼{A_{n+1},·}, y_n = x_{n+1}. Here ‖π_n‖ ≤ 1, ‖π_{n+1}−π_n‖ ≤ |D_{n+2}|, and by (6) |(−1)^{n+1}b_{n+1}−(−1)^nb_n| = |b_n+b_{n+1}| = ½|Y_{n+2}|. Lemma 3: Σ|b_n|³ ≤ C𝒩.
+*a, h.* By (2), |a_i|³ ≤ C(|X_{i+1}|³+|Y_{i+1}|³+|S_{i+1}|³), and |X|³ ≤ Cη_0|X|², |Y|³ ≤ Cη_0|Y|². h_i = a_i+b_i.
+*σ, W, w, μ, k, Λ.* By (3), |σ_i| ≤ |h_{i−1}|+¼|D_i|²+¼|σ_i|², and |σ_i| ≤ 2η_0; so |σ_i| ≤ 2(|h_{i−1}|+|D_i|²). |W_i| ≤ ½|D_{i+1}||σ_{i+1}| ≤ Cη_0|σ_{i+1}|. By (4), |ρ_i| ≤ |σ_{i+1}||B_{i+1}|+½(|D_{i+1}|+|σ_{i+1}|)|τ_i| ≤ Cη_0(|σ_{i+1}|+|τ_i|) and |w_i| ≤ |D_{i+1}||B_{i+1}|+|ρ_i| with |D||B| ≤ ½(|D|²+|B|²). Finally μ = s+w, k_i = −S_i−2h_{i−1}, Λ = h+W. ∎
+
+There is no circle: s and b are bounded by Lemma 3 from D, B, Y, Z only; the rest follows from them by the exact relations.
+
+---
+
+## 6. The normal form of the cubic terms
+
+**Lemma 5.** If η_0 is small, then |Q−M(G)−Σ_i𝒞_i| ≤ Cη_0^{1/2}𝒩, where
+
+ 𝒞_i = −8tr a_i³−24tr a_ib_i²−6tr a_i(s_i²+w_iw_i^T)−6tr b_i[w_i,s_i].
+
+*Proof.* (i) |R| ≤ 4Σ|Λ_i|⁴ ≤ Cη_0Σ|Λ_i|³ ≤ Cη_0𝒩.
+(ii) By the definitions of X, Y, Z, k_i = 2h_i−Y_i+X_i, Λ_{i−2} = h_i−Y_i+W_{i−2}, μ_{i−1} = μ_i^T−Z_{i−1}, μ_{i+1} = μ_i^T+Z_i^T. After this substitution C_i is a sum of boundedly many traces of products of three of the matrices h_i, W_i, W_{i−2}, μ_i, X_i, Y_i, Z_i, Z_{i−1} (or transposes). Let C_i^0 be its value for X_i = Y_i = Z_i = Z_{i−1} = 0. With v_i = |X_i|+|Y_i|+|Z_i|+|Z_{i−1}| and g_i = |h_i|+|W_i|+|W_{i−2}|+|μ_i| we get |C_i−C_i^0| ≤ Cv_i(g_i²+v_i²). As ‖v‖_2² ≤ 8M(G), ‖g‖_∞, ‖v‖_∞ ≤ Cη_0 and ‖g‖_3³ ≤ C𝒩 (Lemma 4),
+(6.1) Σv_ig_i² ≤ ‖v‖_2‖g‖_4² ≤ ‖v‖_2‖g‖_∞^{1/2}‖g‖_3^{3/2} ≤ Cη_0^{1/2}𝒩, Σv_i³ ≤ Cη_0𝒩.
+(iii) *C_i^0.* Write h, W, μ for h_i, W_i, μ_i and W' = W_{i−2}. Then k_i = 2h, μ_{i−1}^Tμ_{i−1} = μμ^T, μ_{i+1} = μ^T, Λ_iΛ_i^T+Λ_{i−2}^TΛ_{i−2} = (h+W)(h−W)+(h−W')(h+W') = 2h²−W²−W'²+[W−W',h], and tr h[·,h] = 0. Also tr μμ^TW = 0, tr h²W = tr W³ = 0. Hence
+ C_i^0 = −(8/3)tr h³−4tr hμμ^T−4tr h³+2tr h(W²+W'²)−2tr hμμ^T−(4/3)(tr h³+3tr hW²) = −8tr h³−6tr hμμ^T+2tr h_i(W_{i−2}²−W_i²).
+The last terms sum to 2Σtr(h_{i+2}−h_i)W_i² = 2Σtr Y_{i+2}W_i² = O(‖Y‖_2‖W‖_4²) = O(η_0^{1/2}𝒩), as in (6.1).
+(iv) *Average.* Σ_i(8tr h_i³+6tr h_iμ_iμ_i^T) = ½Σ_i(8tr h_i³+8tr h_{i+1}³+6tr h_iμ_iμ_i^T+6tr h_{i+1}μ_{i+1}μ_{i+1}^T). Since μ_{i+1} = (μ_i+Z_i)^T, μ_{i+1}μ_{i+1}^T = μ_i^Tμ_i+O(|Z_i|(|μ_i|+|Z_i|)), which costs O(η_0^{1/2}𝒩) as in (6.1). With h_i = a+b, h_{i+1} = a−b, μ_i = s+w: μμ^T = s²+ww^T+[w,s], μ^Tμ = s²+ww^T−[w,s] (−w² = ww^T), tr(a+b)³+tr(a−b)³ = 2tr a³+6tr ab². So the bracket is ½(16tr a³+48tr ab²+12tr a(s²+ww^T)+12tr b[w,s]), and Σ(8tr h³+6tr hμμ^T) = −Σ𝒞_i+O(η_0^{1/2}𝒩). ∎
+
+---
+
+## 7. Proof of Theorem A
+
+Let η_0 ≤ 1/5 be small enough for Lemmas 4 and 5. *Upper bound.* Every term of C_i is a trace of a product of three of the matrices k_i, μ_{i−1}, μ_i, μ_{i+1}, Λ_i, Λ_{i−2}. By Lemma 4 |ΣC_i| ≤ C𝒩, |R| ≤ C𝒩, and Q ≤ C𝒩.
+
+*Lower bound.* Let S = S_{i+1}, e_i = ¼(Y_{i+1}−X_{i+1}); by Lemma 2(2), a_i = −¼S+e_i, and ‖e‖_2² ≤ M(G)/4. Then
+ −8tr a_i³ = ⅛tr S³−(3/2)tr S²e_i+6tr Se_i²−8tr e_i³, −24tr a_ib_i² = 6tr Sb_i²−24tr e_ib_i²,
+ −6tr a_i(s_i²+w_iw_i^T) = (3/2)tr Ss_i²+(3/2)tr Sw_iw_i^T−6tr e_i(s_i²+w_iw_i^T).
+Here tr Se_i² ≥ 0 and tr Sw_iw_i^T = tr w_i^TSw_i ≥ 0. The other terms with e_i are errors: Σ|S|²|e_i| ≤ ‖S‖_4²‖e‖_2 ≤ Cη_0𝒩 (|S| ≤ Cη_0², Σ|S|³ ≤ C𝒩), Σ|e_i|³ ≤ Cη_0𝒩, and Σ|e_i|(|b_i|²+|s_i|²+|w_i|²) ≤ Cη_0^{1/2}𝒩 as in (6.1). By Lemma 2(7) the terms 6tr Sb_i²+(3/2)tr Ss_i²−6tr b_i[w_i,s_i] are at least −3|tr ρ_i[v_i,u_i]| ≥ −12|ρ_i||s_i||b_i|, and Σ|ρ_i||s_i||b_i| ≤ Cη_0(‖σ‖_3+‖τ‖_3)‖s‖_3‖b‖_3 ≤ Cη_0𝒩 (Lemma 4 and Hölder). So Σ_i𝒞_i ≥ ⅛Σ(G)−Cη_0^{1/2}𝒩, and by Lemma 5
+
+ Q ≥ M(G)+⅛Σ(G)−C_1η_0^{1/2}(M(G)+Σ(G)) ≥ (1/16)𝒩 if C_1η_0^{1/2} ≤ 1/16.
+
+By (4.1) F(G) = ½Q; the last statement of Theorem A is Lemma 4. ∎
+
+(The constant ⅛ is attained asymptotically: for constant alternating coefficients A_i = I−½(−1)^iz, B_i = (−1)^iy with commuting small symmetric z, y, M(G) is of higher order and Q/Σ(G) → ⅛ per site.)

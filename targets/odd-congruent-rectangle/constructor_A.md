@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # If a rectangle is divided into an odd number of congruent convex pieces, the pieces are rectangles
 
-By-product of the work on N230; the question is not on a sheet. Constructor A. Begun 07:20 PT, this version TIME PT, 22 December 2026.
+By-product of the work on N230; the question is not on a sheet. Constructor A. Begun 07:20 PT, this version 08:14 PT, 22 December 2026.
 
 **Status: PROVED.** If a rectangle is divided into an odd number of congruent convex polygons (reflected copies allowed, not necessarily edge to edge), then these polygons are rectangles. This was asked for the square and prime numbers of pieces by
 Yuan, Zamfirescu and Zamfirescu (2016) and conjectured for the square and all odd numbers by Rao, Ren and Wang (2020), who also asked for rectangles; known for the square were $3$, $5$, $7$, $9$ pieces, triangles, right trapezoids and pieces with at least six sides. The proof is by hand and
