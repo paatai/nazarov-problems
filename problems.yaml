@@ -1802,7 +1802,7 @@ problems:
   - Moran sets
   - Jaye–Nazarov kernel
   recorded: '2026-12-22 03:38 PT'
-  recorded_commit: '98142257'
+  recorded_commit: 'ecec618f'
 - id: N054
   slug: measures-in-c-whose-principal-value-cauchy-trans
   title: Measures in \(\mathbb C\) whose principal-value Cauchy transform vanishes a.e. on the measure
@@ -1864,7 +1864,7 @@ problems:
   - critical measures
   - finite Hilbert transform
   recorded: '2026-12-21 16:38 PT'
-  recorded_commit: 'ebaada61'
+  recorded_commit: 'ecec618f'
 - id: N055
   slug: growth-at-infinity-of-nonzero-reflectionless-mea
   title: Growth at infinity of nonzero reflectionless measures for \(R^s\), \(1<s<d-1\)
@@ -2868,7 +2868,7 @@ problems:
   - nodal sets
   - Beurling transform
   recorded: '2026-12-08 12:34 PT'
-  recorded_commit: 'a156fe50'
+  recorded_commit: 'ecec618f'
 - id: N083
   slug: at-which-scale-does-local-quasisymmetry-break-ca
   title: At which scale does local quasisymmetry break? Can the $1/\log\lambda$ asymmetry occur at wavelength scale?
@@ -4160,7 +4160,7 @@ problems:
   - projection bodies
   - counterexample in dimension three
   recorded: '2026-12-22 00:54 PT'
-  recorded_commit: '1ab4fa4b'
+  recorded_commit: 'ecec618f'
 - id: N113
   slug: the-eighth-busemann-petty-problem
   title: the eighth Busemann–Petty problem
@@ -4211,7 +4211,7 @@ problems:
   - bodies of revolution
   - computer-assisted proof
   recorded: '2026-12-21 16:12 PT'
-  recorded_commit: '1ab4fa4b'
+  recorded_commit: 'ecec618f'
 - id: N114
   slug: gardner-s-problem-7-6-existence-constant-perimet
   title: 'Gardner''s Problem 7.6 (existence): constant perimeters of central sections'
@@ -6286,7 +6286,7 @@ problems:
   - vanishing viscosity
   - small-scale creation
   recorded: '2026-12-22 00:54 PT'
-  recorded_commit: '2348306b'
+  recorded_commit: 'ecec618f'
 - id: N166
   slug: the-wat-conjecture
   title: The WAT conjecture
