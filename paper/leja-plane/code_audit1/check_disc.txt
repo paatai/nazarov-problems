@@ -1,0 +1,20 @@
+Curated by Paata Ivanisvili
+lambda = 0.24565978 ; e^(-lambda) = 0.78219 < 0.783 ; cos(1.46) = 0.1106 > 2/21 = 0.0952
+(F1): max -0.0000 <= 0 (392424 samples)
+(F2): max -0.0000 <= 0 (400000 samples)
+(F3) first part: max -0.0000 <= 0 (105254 samples)
+(F3) second part: max -0.0000 <= 0 (48838 samples)
+(F4): max -0.0000 <= 0 (400000 samples)
+(F5): max -0.0000 <= 0 (400000 samples)
+(F6): max -0.0000 <= 0 (400000 samples)
+angle of the target interval, (S2): min 0.5520 > 0.40 (needed: > pi/100 = 0.0314)
+angle of the target interval, (R): min 0.9745 > 0.40 (needed: > pi/100 = 0.0314)
+angle of the target interval, (U): min 0.2319 > 0.19 (needed: > pi/100 = 0.0314)
+angle of the target interval, (S3), (S4): min 0.7555 > 0.60 (needed: > pi/100 = 0.0314)
+(S2): 63074 events, max(cost - log R - log 9) = -1.975 <= 0, min R = 1.601 >= 20/19 = 1.0526
+(S3): 133087 events, max(cost - log R - log 9) = -0.001 <= 0, min R = 1.000
+(S4): 103131 events, max(cost - log R - log 9) = -0.695 <= 0, min R = 2.003 >= 20/19 = 1.0526
+(R): 65863 events, max(cost - log R - log 9) = -1.871 <= 0, min R = 1.059 >= 20/19 = 1.0526
+(L): 65389 events, max(cost - log R - log 9) = -1.871 <= 0, min R = 1.059 >= 20/19 = 1.0526
+(U): 83094 events, max(cost - log R - log 9) = -2.592 <= 0, min R = 2.002 >= 20/19 = 1.0526
+kept nodes, 126464 points with hyperbolic distances about >= 2 over many scales: max over 300 pairs (a,b) of the sum of Phi: -1639.34, of the sum of the positive parts: 0.63 (the proof bounds both by C_2 N)

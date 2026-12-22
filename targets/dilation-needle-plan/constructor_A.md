@@ -157,3 +157,13 @@ segments through the points of $C$.
 ```
 
 Final version, 22 December 2026, 06:40 PT.
+
+---
+
+## Errata after the audit (added by the recorder, 22 December 2026, 07:14 PT)
+
+The text above is the version that was checked (md5 377fdf10edaee5789807c2131ec7dffb); it is not changed. The status line at the top describes the state before the checks. Both checks are positive (`audit_hostile_A.md`, `blind_reconstruction_A.md`, `AUDIT.md`). All corrections are minor; no argument changes.
+
+* **F1 (Section 5.4, Theorem 4 only).** For $x$ in a null set the measure $\mu_x$ need not be carried by a segment. Then the set of pairs $(x,y)$ in 5.4 can contain several $y$ for one $x$, and it need not be a graph. *Correction:* let $G$ be a Borel set with $\mu(G)=1$ such that for all $x\in G$ the measure $\mu_x$ has the properties of 5.3 (it is $\kappa$-concave, $\mu_x(I_x)=1$ for an open segment $I_x\subset K$ on which it has a continuous positive density, $\mu_x(C)=\theta$, and $\mu_z=\mu_x$ for $\mu_x$-almost every $z$). In the definition of the set take only $x\in G\cap C$. For these $x$ the function $y\mapsto\mu_x(\{z\prec y\})$ is strictly increasing on $I_x$, so there is at most one $y$. The set is Borel and is the graph of $T$; its projection to the first coordinate is injective, so the domain of $T$ is a Borel set and $T$ is a Borel map.
+* **F2 (Sections 6 and 9, interpretation).** Wherever the text says that the question is answered "in the literal sense", the following belongs to the same sentence: for $n\ge2$ the proof decomposes $\mu$ into the transport rays of $T$, that is, into needles; so it is also a localization argument, and the sharp inequality was stated with these needles before (F3). The status of N105 is *partial*. The text for the sheet in Section 9 is replaced by the text in Section 6 of `audit_hostile_A.md`.
+* **F3 (Section 7, credit).** The sharp dilation inequality on manifolds is stated by Klartag himself: *Needle decompositions in Riemannian geometry*, Section 5.3, inequality (2), for geodesically convex weighted manifolds of class $CD(0,N)$, $N\in(-\infty,0)\cup[n,\infty]$, of total mass one. He writes: "It was suggested to us by S. Bobkov to consider dilations of subsets of a Riemannian manifold", and "A direct generalization to the Riemannian setting of the proofs in [8] and [23] shows that" the inequality holds; [8] is Bobkov--Nazarov 2007 and [23] is Fradelizi 2009. The passage is in the published memoir (2017); it is not in the arXiv version 1408.6322v1.

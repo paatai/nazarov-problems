@@ -137,7 +137,7 @@ Let $\Lambda\subset\Z$ with $1\le R(\Lambda)<\infty$, write $R=R(\Lambda)$, and 
 \item[(b)] If $\Lambda$ lies in an interval of length $N\ge1$, then $\log C(E,\Lambda)\le C\,\frac{R}{\mu(E)}\log(2N)$, without further conditions on $E$.
 \end{itemize}
 \end{theorem*}
-For $K=1$ and $R=1$ the order $1/\mu(E)$ is right, see item (5) of the next subsection.
+For $K=1$ and $R=1$ the order $1/\mu(E)$ is right, see item (5) of the last subsection.
 
 \begin{proof}
 We keep the notation of the previous proof and use its Steps 1, 2 and 4.
@@ -158,7 +158,7 @@ The set $F^+$ is $\mathbb T$ or a finite union of disjoint closed arcs of length
 (b) After multiplication by an exponential we have $\Lambda\subset[0,N]$. Let $f\in L^2_\Lambda$, $f\ne0$; then $|f|^2$ is a trigonometric polynomial of degree at most $N$. If it is constant, then $\|f\|^2=|E|^{-1}\int_E|f|^2$, and $\log\frac1{|E|}\le\frac R{|E|}$. Otherwise its level sets are finite, so there is $c$ such that $F=\{|f|^2\le c\}$ has measure $|E|$. Then $F\setminus E$ and $E\setminus F$ have the same measure, $|f|^2\le c$ on the first set and $|f|^2>c$ on the second; hence $\int_F|f|^2\le\int_E|f|^2$. As $|f|^2-c$ has at most $2N$ zeros, $F$ is a union of at most $N$ arcs and finitely many points. By (a), $\|f\|^2\le C(F,\Lambda)\int_F|f|^2\le C(F,\Lambda)\int_E|f|^2$ with $\log C(F,\Lambda)\le C\frac R{|E|}\log(2N)$. (The set $F$ depends on $f$; the bound does not.)
 \end{proof}
 
-\emph{Credit.} For one arc \eqref{eq:arcs} is classical up to the dependence on $R$ (Mandelbrojt's theorem \cite{Man}). With $\log(2K)+\log\frac{2R}{\mu(E)}$ in place of $\log(2K)$, and the same for $N$, the bounds are in item (3) of the next subsection, and the sublevel set in the proof of (b) is taken from there. The proof above was read line by line by a second reader. A second proof was found independently, from the statement alone; it uses equally spaced shifts and a difference equation in place of Step~1. As far as we can tell, (a) for $K\ge2$ and (b) are new.
+\emph{Credit.} For one arc \eqref{eq:arcs} is classical up to the dependence on $R$ (Mandelbrojt's theorem \cite{Man}). With $\log(2K)+\log\frac{2R}{\mu(E)}$ in place of $\log(2K)$, and the same for $N$, the bounds are in item (3) of the last subsection, and the sublevel set in the proof of (b) is taken from there. The proof above was read line by line by a second reader. A second proof was found independently, from the statement alone; it uses equally spaced shifts and a difference equation in place of Step~1. As far as we can tell, (a) for $K\ge2$ and (b) are new.
 
 \emph{The factor $\log(2K)$.} We do not know whether it is needed. For very large $K$ it is not of the right order: by \eqref{eq:two} and \eqref{eq:arcs}, $\log C(E,\Lambda)\le C\frac R{\mu(E)}\min\{\log(2K),\frac R{\mu(E)}\}$. On the other hand, if the bound $C\frac R{\mu(E)}$ holds for all finite unions of arcs, then it holds for all measurable sets: for a trigonometric polynomial $f$ replace $E$ by $\{|f|^2\le c\}$ as in the proof of (b), and use that these $f$ are dense in $L^2_\Lambda$. So if the factor can be dropped for all $K$, then $\beta^*=1$.
 
@@ -186,7 +186,7 @@ We keep the notation and use Steps 1 and 4 of the proof of \eqref{eq:two}. Let $
 
 \emph{Meaning.} If every set could be enlarged by a fixed proportion at a cost of this order, the costs of the successive steps would form a geometric series, and the exponent $1$ would follow. The theorem gives such a step for all finite unions of arcs without thin gaps, whatever the lengths of the arcs. So the step is in question only for sets with thin gaps. We do not know how to fill thin gaps at many scales with an exponent below~$2$.
 
-\emph{Thin gaps, known cases.} Let $\operatorname{cl}_\theta(F)$ be the set obtained from $F$ by adding the closures of all $\theta$-thin gaps and repeating this until no $\theta$-thin gap is left or the circle is reached. Since $\int_{\operatorname{cl}_\theta(F)}|f|^2\le\|f\|_2^2\le C(F,\Lambda)\int_F|f|^2$, the known bounds for $\log C(F,\Lambda)$ also bound the cost of filling: it is at most $CR^2/|F|^2$ by \eqref{eq:two}; at most $C\frac R{|F|}\log(2K)$ for unions of $K$ arcs by \eqref{eq:arcs}; and at most $C\frac R{|F|}\log\frac{2R}{|F|}$ for the following periodic sets, by item (4) of the next subsection. Take an arc that consists of $M\ge8$ cells of length $d_1$ ($1/d_1\in\N$, $Md_1\le1$); for $j=1,\dots,L$ remove from every cell of length $d_j=d_1Q^{1-j}$ its central part of length $\rho d_j$; let $F$ be the closure of the remaining set. The hypotheses are $L\le n$ and $\rho\le\frac1{n+1}$ with $n=[8R/|F|]$, $\rho Q\in4\N$, $(1-\rho)Q$ even, and $d_1<\frac12|F|$.
+\emph{Thin gaps, known cases.} Let $\operatorname{cl}_\theta(F)$ be the set obtained from $F$ by adding the closures of all $\theta$-thin gaps and repeating this until no $\theta$-thin gap is left or the circle is reached. Since $\int_{\operatorname{cl}_\theta(F)}|f|^2\le\|f\|_2^2\le C(F,\Lambda)\int_F|f|^2$, the known bounds for $\log C(F,\Lambda)$ also bound the cost of filling: it is at most $CR^2/|F|^2$ by \eqref{eq:two}; at most $C\frac R{|F|}\log(2K)$ for unions of $K$ arcs by \eqref{eq:arcs}; and at most $C\frac R{|F|}\log\frac{2R}{|F|}$ for the following periodic sets, by item (4) of the last subsection. Take an arc that consists of $M\ge8$ cells of length $d_1$ ($1/d_1\in\N$, $Md_1\le1$); for $j=1,\dots,L$ remove from every cell of length $d_j=d_1Q^{1-j}$ its central part of length $\rho d_j$; let $F$ be the closure of the remaining set. The hypotheses are $L\le n$ and $\rho\le\frac1{n+1}$ with $n=[8R/|F|]$, $\rho Q\in4\N$, $(1-\rho)Q$ even, and $d_1<\frac12|F|$.
 
 \emph{Remark.} An inequality $\int_{\operatorname{cl}_\theta(F)}|f|^2\le\exp\{A_R|F|^{-\beta}\}\int_F|f|^2$ for \emph{all} finite unions of arcs $F$ is only another form of $\log C(E,\Lambda)\le A_R\,\mu(E)^{-\beta}$ for all measurable $E$, not a simpler problem. Indeed, one can add to $F$ a finite union of arcs of arbitrarily small measure in such a way that the closure becomes $\mathbb T$: take an arc whose complement is $\theta$-thin, remove its central part of relative length $\frac\theta{1+\theta}$, do the same with the two remaining arcs, and so on. The gaps of the last generation are $\theta$-thin, filling them gives the previous generation, and $\operatorname{cl}_\theta(F)$ increases with~$F$.
 
@@ -202,7 +202,7 @@ seen by Nazarov's argument). The absolute constants are $A''=5.3\cdot10^6$ and $
 $0<t<\tau$, of $f\in L^2(\mathbb T)$ has a normalized linear combination of norm at most $\kappa$, and $\int_G|f|^2\le\tilde\kappa^2$ on a set
 $G$ of measure $\gamma>0$, then $\|f\|_2^2\le(A''n^2/(\tau\gamma))^{2n}(\tilde\kappa^2+\kappa^2)$.
 \item[(2)] \emph{One step.} $\log C(E,\Lambda)\le2n\log\frac{A''n^2}{\tau_E\,\mu}+\log\bigl(1+\frac{4(n+1)}{\mu}\bigr)$.
-\item[(3)] \emph{Unions of arcs and spectra of bounded span} (the theorem of the previous subsection is stronger, but its constant is not explicit). If $E$ is a union of at most $K$ arcs, then
+\item[(3)] \emph{Unions of arcs and spectra of bounded span} (the bounds in the theorem with \eqref{eq:arcs} are stronger, but the constant there is not explicit). If $E$ is a union of at most $K$ arcs, then
 \[
 \log C(E,\Lambda)\le\frac{16R}{\mu}\log\frac{A_1KR^3}{\mu^5}+\log\frac{A_1R}{\mu^2};
 \]
@@ -235,7 +235,7 @@ of bounded span and for the Swiss-cheese sets are new. The lower bound $\beta^*\
 sharpness remark); (5) gives it with $R=1$ and an explicit constant. That the exceptional subspace cannot be made smaller is an instance of a known
 phenomenon for concentration operators.
 
-\noindent\emph{Still open:} whether $\beta^*<2$, that is, whether the power $2$ in \eqref{eq:two} can be lowered for general sets; whether the factor $\log(2K)$ in \eqref{eq:arcs} is needed; the doubling lemma and the gain lemma of (6); the filling of thin gaps at many scales (previous subsection), in particular sets with structure at many scales and no
+\noindent\emph{Still open:} whether $\beta^*<2$, that is, whether the power $2$ in \eqref{eq:two} can be lowered for general sets; whether the factor $\log(2K)$ in \eqref{eq:arcs} is needed; the doubling lemma and the gain lemma of (6); the filling of thin gaps at many scales (see the previous subsection), in particular sets with structure at many scales and no
 periodicity (``multi-scale dust''), for which a bound $\log C(E,\Lambda)=o(n^2)$ is necessary for $\beta^*<2$; and whether $\beta^*>1$.
 \end{quote}
 

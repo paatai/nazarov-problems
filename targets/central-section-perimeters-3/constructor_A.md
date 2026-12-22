@@ -318,3 +318,17 @@ So $|\nabla f|^2\le\eta\,\mathcal M_*f$ with small $\eta$, and $\|f\|_2\le\frac1
 ```
 
 *Still open* on the sheet becomes: "the global question (bodies far from the ball)." For N115: "two bodies that are both only Hausdorff-close to the ball" (the global question N115 has a negative answer if the claim of `targets/central-section-perimeters-2` is confirmed).
+
+## Errata after the audit (22 December 2026, 07:14 PT)
+
+Audit: `audit_hostile_A.md`, md5 `543f95c0a554b6d9393b426c4ed73403`, Section 5 (F1–F7). The audited text is everything above this section (md5 `77900d5167c947e8f8303915b5237be0`). No theorem and no step of a proof changes.
+
+- E1 (Section 11, missing credit). Convexity together with the maximal function was used before near the ball: M. A. Alfonseca, F. Nazarov, D. Ryabogin, V. Yaskin, *A solution to the fifth and the eighth Busemann–Petty problems in a small neighborhood of the Euclidean ball*, Adv. Math. 390 (2021), 107920, arXiv:2101.08384, Section 6 (Corollary 1, Lemma 2). The core of Lemma 2.1 is of the same kind.
+  There the equation gains smoothness on high frequencies; here it does not, and the small constant $\eta$ of Proposition 7.1 takes the place of this gain. New here: the identity (4.1) for arbitrary convex bodies, the reduction to $\det D^2\psi=1$, the small constant.
+- E2 (Section 9.2). The bound $|\rho_2^{1-2k}-\rho_1^{1-2k}|\le2k\,2^{2k}|g|$ is for $k\ge1$; the term $k=0$ is $g$. The estimate of $\mathsf N[D]$ already contains $C|g|$.
+- E3 (Lemma 5.2(b)). The function $(\frac{\sin t}t)^sH(\beta+\frac\pi2+t)$ is in general not even in $t$; its odd Taylor terms have integral $0$ over $[-\frac\pi2,\frac\pi2]$. So four derivatives suffice, and the only poles are $-1$ and $-3$.
+- E4 (Corollary 3(a)). Read: "in the set of all origin-symmetric convex bodies $K\subset\mathbb R^3$ for which $\mathrm{per}_K$ is constant".
+- E5 (Section 7(c)). In the coordinates $z$ the rotation of $\theta^\perp$ is $J+O(\lambda_n^2)$ on compact sets. $J$ occurs twice, so its orientation at $-x_0$ does not matter.
+- E6 (Section 13). The proposed text for the sheet is replaced; see the sheet N114.
+- E7 (Section 10, item 3). `constructor_A2.md` did not exist at the time of the audit and is not part of this record.
+- *Stronger form of Theorem 2.* The hypothesis $\|E\|_{C^4}\le\varepsilon_0$ is not needed, and the estimate is two-sided: `blind_reconstruction_A.md`, Theorem 2′ (another proof; read line by line by a second reader, see `AUDIT.md`).

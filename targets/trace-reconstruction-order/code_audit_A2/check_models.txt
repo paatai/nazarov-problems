@@ -1,0 +1,5 @@
+(1) recursion = brute force in 60 random cases (exact)
+(2) |b_j| >= b_(j-1)^2 m_j/4 in all 400 random models of depth <= 4 (one child 999, two children 0 times); smallest |b_j|/(b_(j-1)^2 m_j) = 0.333
+(2') patterns with vanishing moments, shifts up to 6500, depth <= 5: one child 7268, two children 1519 times; smallest |b_j|/(b_(j-1)^2 m_j) = 0.250 (claim: >= 0.25)
+     sequences of choices that occurred: 1, 2, 11, 12, 21, 111, 112, 121, 211, 221, 1111, 1211, 2111, 2211, 11111, 11211, 12111, 12211, 21111, 22111
+(3) sum 2^(b-j) log n_j <= (b+1) log S_b, and <= b log S_b - 2^b log S_0 if n_b <= S_b/S_(b-1)^2: 200000 random sequences
