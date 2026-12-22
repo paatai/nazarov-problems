@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A2 — `targets/busemann-petty-5-linear/constructor_A2.md` (problem N112, dimension six)
 
-**Status: first version, 14:37 PT, 22 December 2026. The dimensions n ≥ 7 (`constructor_A3.md`) are added when they are frozen.**
+**Status: final, 15:04 PT, 22 December 2026.** The dimensions 5, 7, 8 (`constructor_A3.md`) are in `audit_hostile_A3.md`.
 **Audited version:** md5 `ee9d4c6e8a2413e950cd8a688840c312`, equal to `MAIN_READY_A2.txt`; the md5 values of the programs, certificates and outputs were checked as well.
 **Not read:** any `blind_*` file, `targets/volume-product-global/`.
 

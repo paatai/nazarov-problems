@@ -1,0 +1,25 @@
+--- Statement 4: worst quotients over 300 random sets (n<=6, k<=25, a,b<=12)
+max of sup|Q(a)|^2/(n|Q|_a^2) = 1.0   max of sup(|Q|_a/|Q|_b)/|T_n(b-a)| = 1.0
+  full block n = 2 : ratios 0.9999999999999997 1.0000000000000002
+  full block n = 5 : ratios 0.9999999999999962 0.9999999999992694
+--- Statement 5: worst cost^2/bound over 300 random (N,zeta,M,K)
+max = 1.0
+--- Statement 7: random probability measures
+K=[3] M=8.000 P=8.0230 cost=8.81514 |alpha(M)|=8.81514 best bound without (n+1)^(1/2) =47.93 ok=True  max(int G_ii - M)=1.83e-13  max|M-int G_ii-log dist_i|=5.2e-06
+K=[5] M=12.000 P=12.0000 cost=3.01942 |alpha(M)|=3.01942 best bound without (n+1)^(1/2) =1.614e+05 ok=True  max(int G_ii - M)=-4.35e-13  max|M-int G_ii-log dist_i|=1.8e-05
+K=[2, 3] M=10.000 P=10.0000 cost=20.58629 |alpha(M)|=20.58629 best bound without (n+1)^(1/2) =9.276e+04 ok=True  max(int G_ii - M)=-9.06e-14  max|M-int G_ii-log dist_i|=7.3e-06
+K=[8] M=1.937 P=1.9372 cost=1.00015 |alpha(M)|=1.00015 best bound without (n+1)^(1/2) =13.17 ok=True  max(int G_ii - M)=8.44e-15  max|M-int G_ii-log dist_i|=9.0e-07
+K=[7, 11] M=2.625 P=2.6250 cost=1.04552 |alpha(M)|=1.04552 best bound without (n+1)^(1/2) =92.89 ok=True  max(int G_ii - M)=-7.15e-14  max|M-int G_ii-log dist_i|=1.6e-06
+K=[3, 6, 7, 8] M=2.072 P=2.0716 cost=1.03942 |alpha(M)|=1.03942 best bound without (n+1)^(1/2) =643 ok=True  max(int G_ii - M)=-6.75e-14  max|M-int G_ii-log dist_i|=1.2e-06
+K=[4, 11] M=0.940 P=0.9403 cost=1.04580 |alpha(M)|=1.04580 best bound without (n+1)^(1/2) =23.05 ok=True  max(int G_ii - M)=-3.06e-14  max|M-int G_ii-log dist_i|=5.9e-07
+K=[4, 10, 11] M=2.649 P=2.6494 cost=1.23004 |alpha(M)|=1.23004 best bound without (n+1)^(1/2) =381.9 ok=True  max(int G_ii - M)=-6.62e-14  max|M-int G_ii-log dist_i|=1.4e-06
+K=[5, 7] M=0.962 P=0.9621 cost=1.01059 |alpha(M)|=1.01059 best bound without (n+1)^(1/2) =23.55 ok=True  max(int G_ii - M)=-9.44e-15  max|M-int G_ii-log dist_i|=2.0e-07
+K=[6, 11] M=0.569 P=0.5693 cost=1.00114 |alpha(M)|=1.00114 best bound without (n+1)^(1/2) =12.49 ok=True  max(int G_ii - M)=1.89e-14  max|M-int G_ii-log dist_i|=4.4e-08
+K=[9, 10, 12] M=1.426 P=1.4263 cost=1.01664 |alpha(M)|=1.01664 best bound without (n+1)^(1/2) =112.4 ok=True  max(int G_ii - M)=4.49e-14  max|M-int G_ii-log dist_i|=1.4e-07
+--- Statement 9: cost^2 = 1+max|T_M(zg)(0)|^2/|T_M g|^2 ,  T_M(zg)(0) = -2 int_0^M int z T_t g dmu dt ,  cost^2 <= 1+4 M^2 kappa^2/beta
+K=[5] beta=0.5 M=0.919 cost^2=1.01715500 formula=1.01715500 |identity error|=1.1e-16  bound 7.752 ok=True
+K=[4] beta=0.1 M=2.387 cost^2=2.09075877 formula=2.09075877 |identity error|=9.6e-15  bound 228.9 ok=True
+K=[1, 4, 7, 10] beta=0.5 M=1.682 cost^2=2.04332222 formula=2.04332222 |identity error|=1.1e-15  bound 26.76 ok=True
+K=[3, 5, 9] beta=0.5 M=0.827 cost^2=1.00111868 formula=1.00111868 |identity error|=3.5e-17  bound 12.08 ok=True
+K=[1, 10] beta=0.5 M=2.426 cost^2=1.08822950 formula=1.08822950 |identity error|=6.5e-15  bound 48.55 ok=True
+K=[6, 7, 8, 10] beta=0.1 M=2.685 cost^2=2.96330233 formula=2.96330233 |identity error|=3.6e-14  bound 289.3 ok=True

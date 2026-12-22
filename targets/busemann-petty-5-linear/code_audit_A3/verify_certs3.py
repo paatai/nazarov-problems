@@ -1,15 +1,16 @@
 # Curated by Paata Ivanisvili
-# Independent verification of the certificates of part A3 (conditions (S), (P), (P'') of constructor_A3.md), own derivation and own arithmetic.
+# Independent verification of the certificates of the type of part A3 (conditions (S), (P), (P'') of constructor_A3.md), own derivation and own arithmetic.
 #   usage: python3 verify_certs3.py ../code_A3/certs_n5.txt [part parts] > verify_certs3_n5.txt
-# (S): function spectral of verify_certs.py (exact rational polynomials in l for even n; ball arithmetic and a box argument for the tail for odd n).
+# (S): for even n exact rational polynomials in l (function spectral of ../code_audit_A2/verify_certs.py), all degrees; for odd n ball arithmetic, see spectral3.
 # (P): variables rho, D, c;  b = c(1-D)/rho,  theta = 2 b vt,  theta_2 = Z b^2 ze  with numbers vt, ze >= 0 on each box.  With G = sum w_j k_j' rho^{a_j'} D^{k_j'-1}
 #   (K_s+theta)^2/(4(Z b^2+theta_2)) = (vt - kappa + G/(2c))^2/(Z(1+ze)),  kappa = tau.gdot,
 #   so  V2 = Phi - theta D + theta_2 B^2  and  c^2 V1 = c^2 V2 + A^2 (c^2 K_y + (c(vt-kappa)+G/2)^2/(Z(1+ze)))  are polynomials in (D,c); their coefficients are
 #   Laurent polynomials in rho.  Upper bounds: Bernstein coefficients in (D,c), Taylor expansion of order K in rho with rigorous remainder (Arb, 113 bits).
 # (P''): Phi at D = 0 by exact division (function near_F), the other two conditions by ball arithmetic with one constant theta.
-import sys, math, time
+import sys, os, math, time
 from flint import arb, fmpq, fmpq_poly, arb_mat, ctx
-import verify_certs as V1
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'code_audit_A2'))
+import verify_certs as V1                       # my verifier of part A2: Laurent polynomials, condition (S) for even n
 from verify_certs import q, Cert, add, mul, sc, binom, K
 ctx.prec = 113
 

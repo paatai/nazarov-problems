@@ -1,12 +1,12 @@
 Curated by Paata Ivanisvili
 
-# Problem 5 of Busemann and Petty in dimensions @@LIST@@ (problem N112), part A3
+# Problem 5 of Busemann and Petty in dimensions 5, 7 and 8 (problem N112), part A3
 
-Constructor A, target `busemann-petty-5-linear`. Tuesday 22 December 2026, 14:15–@@TIME@@ PT. Continuation of `constructor_A2.md` (dimension 6, frozen). Sections 1–4 of that file (normalization, a priori bounds, pointwise inequalities, Lemma 4.1) are proved there for every n ≥ 3 and are used here with the same notation.
+Constructor A, target `busemann-petty-5-linear`. Tuesday 22 December 2026, 14:15–15:02 PT. Continuation of `constructor_A2.md` (dimension 6, frozen). Sections 1–4 of that file (normalization, a priori bounds, pointwise inequalities, Lemma 4.1) are proved there for every n ≥ 3 and are used here with the same notation.
 
-**Status: PROVED WITH COMPUTER ASSISTANCE (interval arithmetic) for n ∈ {@@SET@@}. Sections 1–3 are proved by hand for every n ≥ 3; the numbers are verified by the programs of Section 4. Not yet audited.**
+**Status: PROVED WITH COMPUTER ASSISTANCE (interval arithmetic) for n ∈ {5, 7, 8}. Sections 1–3 are proved by hand for every n ≥ 3; the numbers are verified by the programs of Section 4. Not yet audited.**
 
-> **Theorem 1′.** Let n ∈ {@@SET@@}, and let K = −K ⊂ ℝⁿ be a convex body such that h_K(u)·|K∩u^⊥| does not depend on u ∈ S^{n−1}. Then K is an ellipsoid.
+> **Theorem 1′.** Let n ∈ {5, 7, 8}, and let K = −K ⊂ ℝⁿ be a convex body such that h_K(u)·|K∩u^⊥| does not depend on u ∈ S^{n−1}. Then K is an ellipsoid.
 
 **What is new compared with A2.** In dimension 5 the numbers λ_l|ν_l| are not bounded (they grow like l^{1/2}), and the certificates of A2, Section 6, do not exist: they allow ripples of very high degree and very small amplitude whose gradient is not small. The remedy is one more inequality (Lemma 1): convexity of 1/ρ tested with functions that vanish where ρ = h. It bounds |∇log ρ|² in the mean by D = 1−ρ/h, not only by the oscillation of ρ. This gives one type of certificate for all dimensions.
 
@@ -63,7 +63,13 @@ Now c₁ = 1, μ₁(1) = μ₂(1) = 0, κ_j = 0, and for a number δ > 0 with t_
 
 **4.4. Result.** The multipliers are the double precision numbers in `code_A3/certs_nN.txt` (N = n); how they were found (`code_A3/search3.py`) is irrelevant for the proof.
 
-@@TABLE@@
+| n | exponents a₀,…,a₃ | certificates | with c₁ = 1 | boxes in 4.2 | largest upper bound in (P) | cells in 4.3 | of these empty by the rule of Descartes | bound for R/r and c |
+|---|---|---|---|---|---|---|---|---|
+| 5 | 4, 7, −3, 12 | 150 | 2, for 1 ≤ c ≤ 1.004 | 585271 | -4e-14 | 124518 | 53843 | 1.507119 |
+| 7 | 6, 9, −5, 17 | 152 | 3, for 1 ≤ c ≤ 1.004 | 72222 | -3e-09 | 220071 | 100085 | 1.656758 |
+| 8 | 7, 10, −6, 20 | 204 | 3, for 1 ≤ c ≤ 1.004 | 102073 | -3e-09 | 295964 | 137454 | 1.716857 |
+
+For each n all certificates are verified and all cells are covered (`code_A3/verify_nN.txt`, `code_A3/cover_nN.txt`).
 
 So in these dimensions a solution in the normalization of A2, Section 1, is the unit ball, and Theorem 1′ follows. ∎
 
@@ -72,8 +78,8 @@ So in these dimensions a solution in the normalization of A2, Section 1, is the 
 # 5. Remarks and checks
 
 1. *Why Lemma 1 helps.* At ρ = h = 1 the term with a′, k′ = 1 contributes −w y+w s. So K_y < 0 at the ball is possible although T¹ is positive definite; and T¹ > 0 controls all high degrees in (S), because |ν_l| → 0. This works for every n ≥ 3 if [r,R] is short; the question in a fixed dimension is only whether the a priori range of A2, Section 2, is short enough.
-2. *Independent checks (floating point, evidence only)*, `code_A3/check3.py`: @@CHECKS@@
-3. *Not claimed:* n = 3, n = 4 and all dimensions that are not in the list. @@N4@@
+2. *Independent checks (floating point, evidence only)*, `code_A3/check3.py`: written from the text, no common code with the search and the verifier. For each n: smallest eigenvalue of the matrices in (S), l ≤ 3000, after scaling to unit diagonal; largest value of Ψ at random admissible points, certificates with c₁ > 1; largest value of Ψ/((ρ−1)²+(b−1)²+(c−1)²), certificates with c₁ = 1; smallest value of EΨ over all certificates for six convex bodies of revolution in isotropic position that are not solutions (here D and s are taken from the true support function, and b := Rp). n = 5: 1.27e-06; -2.73e-06; -2.23e-02; 1.2e-05. n = 7: 3.96e-06; -5.33e-06; -7.97e-02; 3.2e-06. n = 8: 3.76e-06; -3.66e-06; -7.05e-02; 7.2e-08. The signs are as they must be.
+3. *Not claimed:* n = 3, n = 4 and all dimensions that are not in the list. *Numerical evidence for n = 4:* near the ball the semidefinite programme with exactly these terms has solutions only if the a priori interval is about half as long (r ≥ 0.94, R ≤ 1.06 instead of r = 0.842, R = 1.153 for c close to 1). For c = 1.02 it has solutions if min h ≥ 0.91 and none if min h ≤ 0.89. The pseudo-solution that survives has 97 percent of the variance of p in degree 6; it looks like a ball with flat facets at the smallest possible distance. So for n = 4 (and n = 3) more inequalities are needed.
 4. The local theorem (`volume-product-global/constructor_A4.md`, Theorem 6) is not used.
 
 # 6. What an auditor should attack hardest

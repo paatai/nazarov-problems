@@ -40,7 +40,7 @@ DOI 10.1016/j.aim.2010.07.018, \S1, p.~2631 \cite{FNRZ11}.\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: in $\R^3$ every solution of $\Pi^2K=cK$ that is not strictly convex is a linear image of a
 prism $C\times[-1,1]$ ($C=-C$ a planar convex body), and all other solutions are strictly convex and smooth. This covers all fixed points $\Pi K=TK$, since then $\Pi^2K=|\det T|\,K$. In every dimension $d\ge3$ the
 solutions of revolution are exactly the ellipsoids and the circular cylinders. Every convex body in $\R^3$ close to an ellipsoid has iterates $\Pi^mK$ that converge to
-the ball, and is an ellipsoid if $\Pi^2K=cK$. Every solution in $\R^3$ close to a prism whose base $C$ is not a parallelogram is a prism. No regularity is assumed. Open: whether every strictly convex solution in $\R^3$ is an ellipsoid; for $d\ge4$, the classification beyond polytopes and bodies of revolution.
+the ball, and is an ellipsoid if $\Pi^2K=cK$. Every solution in $\R^3$ close to a prism whose base $C$ is not a parallelogram is a prism. More generally, for $d\ge3$ every solution close to a direct sum of solutions, at most one of which is a segment or has a segment as a direct summand, is up to a linear map a direct sum of solutions of the same dimensions. No regularity is assumed. Open: whether every strictly convex solution in $\R^3$ is an ellipsoid; for $d\ge4$, the classification beyond polytopes and bodies of revolution.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -226,7 +226,7 @@ If $\Pi^2K=cK$, then all $\Pi^{2m}K$ are dilates of $K$, and $K$ is an ellipsoid
 \noindent\emph{Solutions close to a prism (tenth pass).} \emph{Let $C=-C\subset\R^2$ be a convex body that is not a parallelogram. There is $\varepsilon>0$ such that every convex body $K\subset\R^3$ with $\Pi^2K=cK$ for some $c>0$ whose
 Banach--Mazur distance to $C\times[-1,1]$ is less than $1+\varepsilon$ is a prism.} No regularity is assumed. By the theorem above this means that strictly convex solutions cannot converge, modulo linear maps, to such a prism. The origin-symmetric convex bodies
 modulo linear maps form a compact space, and limits of solutions are solutions; so, by the result on bodies close to an ellipsoid, \emph{if there are solutions that are neither ellipsoids nor prisms, then every limit of such solutions modulo linear maps
-is again such a solution or a parallelepiped.} We do not know whether strictly convex solutions can be close to a parallelepiped.
+is again such a solution or a parallelepiped.} Whether strictly convex solutions can be close to a parallelepiped is left open here.
 
 \emph{Main steps.} Let $h_K(x)=\int|x\cdot v|\,d\mu(v)$ with an even measure $\mu$ on $S^2$. Then $\Pi^2K=cK$ if and only if
 \begin{equation}\label{eq:four}
@@ -258,6 +258,26 @@ For ellipsoids there is such a neighbourhood, see above. \emph{Proof.} Let $P(K)
 with respect to $S_K$; and $P=8$ for prisms. Let $K_1$ be a strictly convex solution and $K_t=(1-t)B+tK_1$, $0\le t\le1$. By part (b) of the theorem the generating measure of $K_t$ has full support; so $P(K_t)<8$. The space of zonoids modulo linear maps is compact, $\Pi^2$ maps the set of limit points of
 the sequence $\Pi^{2m}K_t$, $m\to\infty$, into itself, and $P$ is constant on this set. So all limit points are solutions with $P<8$, hence strictly convex solutions, and by hypothesis the sequence converges to one of them. For each solution the set of all $t$ for which it is the limit is open. As $[0,1]$ is connected, the limit does
 not depend on $t$. It is $B$ for $t=0$ and $K_1$ for $t=1$. \hfill$\square$
+
+\smallskip
+\noindent\emph{Solutions close to a direct sum, every $d\ge3$ (eleventh pass).} Here every segment $[-s,s]$ is a solution in $\R^1$. A solution $Q\subset\R^m$ \emph{has a segment summand} if it is a segment or a linear image of $M\oplus[-1,1]$, $M\subset\R^{m-1}$; in the plane these are
+the parallelograms. Direct sums of solutions are solutions. \emph{Let $L=Q_1\oplus\dots\oplus Q_s\subset\R^d$ with solutions $Q_a\subset\R^{m_a}$, at most one of which has a segment summand. There is $\varepsilon>0$, depending on $L$, such that every convex body $K\subset\R^d$ with $\Pi^2K=cK$ for some
+$c>0$ whose Banach--Mazur distance to $L$ is less than $1+\varepsilon$ is a linear image of $Q_1'\oplus\dots\oplus Q_s'$ with solutions $Q_a'\subset\R^{m_a}$. If $K$ tends to $L$ modulo linear maps, the $Q_a'$ can be chosen such that they tend to $Q_a$.} For $L=C\times[-1,1]\subset\R^3$ this is the result on prisms above. \emph{In particular,
+if $L$ is a direct sum of planar bodies $C_i=-C_i$ that are not parallelograms, of three-dimensional ellipsoids and of at most two segments, then every solution close to $L$ is a linear image of a direct sum of planar bodies, three-dimensional ellipsoids and at most one segment} (for the ellipsoids use the result above on bodies close to an ellipsoid). For polytopes all this follows from Weil's
+theorem. The hypothesis on the segments cannot be omitted: if $C$ is not a parallelogram, then close to $L=(C\times[-1,1])\oplus[-1,1]$ there are the solutions $C\oplus C'$ with planar bodies $C'$ that are close to a square, but not parallelograms.
+
+\emph{Main steps.} Let $s=2$ and $\R^d=\R^m\oplus\R^n$, and let $\nu_1,\nu_2$ be the generating measures of $Q_1,Q_2$. As in \eqref{eq:four}, $\Pi^2K=cK$ is an identity between the generating measure $\mu$ of $K$ and an integral over $(d-1)^2$ vectors with the law $\mu$. We test it with
+$F(p,q)=\min(H_1(p)/Z_1,H_2(q)/Z_2)$, where $H_1(p)=\int|\det(p,x_2,\dots,x_m)|\,d\nu_1(x_2)\cdots d\nu_1(x_m)$, $Z_1=\int H_1\,d\nu_1$, and $H_2$, $Z_2$ are defined in the same way; $F$ vanishes exactly on $\R^m\cup\R^n$. If the statement is false, there are solutions $K_j\to L$ with measures $\mu_j$ such that
+$D_j=\int F\,d\mu_j$ is positive, tends to $0$, and is minimal under the maps $(p,q)\mapsto(p+\alpha q,q+\beta p)$ with small linear maps $\alpha,\beta$. At distances comparable to $D_j$ from the two subspaces the rescaled deviation is given, in the limit, by a random linear map $\R^m\to\R^n$. Its law does not change if its values at the
+vectors of a random basis of $\R^m$ are taken from independent copies of it, and then the same is done with the transposed map. A strict inequality for first moments shows that such a map is constant. So a map $(p,q)\mapsto(p+\alpha q,q+\beta p)$ removes this part, and by the minimality almost all of $D_j$ comes from vectors whose
+distance from the subspaces is much larger than $D_j$; their total mass is small. Put one such vector $b$ in one of the $(d-1)^2$ places, let the other vectors have the laws $\nu_1,\nu_2$ in the two subspaces, and sum over the places. The result is at least $(1+\kappa)\,c\,F(b)$ with a fixed $\kappa>0$. Both inequalities use that $Q_1$ or $Q_2$
+has no segment summand. So $cD_j\ge(1+\kappa-o(1))\,cD_j$, a contradiction.
+
+\smallskip
+\noindent\emph{Stationarity (eleventh pass).} \emph{Let $K=-K\subset\R^3$ be a zonoid with generating measure $\mu$, and let $W(\mu)$ be the integral of $m$ in \eqref{eq:hlawka} with $x=v_5\times v_6$, taken over $v_1,\dots,v_6$ with respect to $\mu$. Then $8|K|^2-|\Pi K|=\frac{64}9W(\mu)$. If $K$ is a solution, but not a prism, then
+$|\Pi K|\,|K|^{-2}$ is stationary at $K$}: let $\int\varphi\,d\mu_t=\int\varphi(v+t\xi(v))(1+t\rho(v))\,d\mu(v)$ with a bounded odd Borel field $\xi$ and a bounded even Borel function $\rho$, and let $K_t$ be the zonoid of $\mu_t$; then $|K_t|$ and $|\Pi K_t|$ are differentiable at $t=0$, and the derivative of $|\Pi K_t|\,|K_t|^{-2}$
+is zero. The first formula is \eqref{eq:hlawka}, integrated with respect to $\frac13S_K$. For the second statement write $|K_t|$ and $|\Pi K_t|$ as integrals of $\frac43|\det(v_1,v_2,v_3)|$ and $\frac{32}3|\det(v_1\times v_2,v_3\times v_4,v_5\times v_6)|$. By part (b) of the theorem $\mu$ vanishes on great circles; so these determinants are almost
+everywhere different from $0$, and one may differentiate under the integrals. As $h_{\Pi^2K}=c\,h_K$, the derivative of $|\Pi K_t|$ is $2c$ times that of $|K_t|$, and $|\Pi K|=c|K|$.
 
 \smallskip
 \noindent\emph{Comparison of two solutions (ninth pass).} \emph{If $\Pi^2K=c_KK$ and $\Pi^2N=c_NN$ in $\R^3$, then}
@@ -301,20 +321,21 @@ the unit ball in $\R^m$. So $R'=2\kappa_{d-2}\delta^{d-2}Z$, which is the volume
 cylinder.
 \end{itemize}
 \noindent\emph{Still open.} In $\R^3$: whether every strictly convex solution of $\Pi^2K=cK$ is an ellipsoid. This is known for bodies of revolution and for bodies that are close to an ellipsoid in the Banach--Mazur distance, and no strictly convex solution is close to a prism whose base is not a parallelogram; for other bodies without symmetry we only know that such a
-solution is smooth and that $S_K$ and $S_{\Pi K}$ have full support and vanish on great circles. For (FP) it is enough to study $\Pi K=\lambda K$ and $\Pi K=\lambda R_{\pi/n}K$ with $R_{2\pi/n}K=K$. In $\R^d$, $d\ge4$: the classification beyond polytopes \cite{Wei71} and bodies of revolution.
+solution is smooth and that $S_K$ and $S_{\Pi K}$ have full support and vanish on great circles. For (FP) it is enough to study $\Pi K=\lambda K$ and $\Pi K=\lambda R_{\pi/n}K$ with $R_{2\pi/n}K=K$. In $\R^d$, $d\ge4$: the classification beyond polytopes \cite{Wei71} and bodies of revolution. By the result on direct sums, with all segments put together in one cube, the solutions close to a direct sum are known if those close to its summands are known. Not settled here are the solutions close to a cube of dimension at least $3$, to a ball of dimension at least $4$ (in the
+Banach--Mazur distance; under regularity assumptions see \cite{SZ17,Iva18}), and to other solutions of dimension at least $3$ that are not direct sums, if there are any.
 
 \noindent\emph{Credits.} For polytopes the theorem is due to Weil \cite{Wei71}. The scheme of proof for bodies close to an ellipsoid is that of \cite{FNRZ11,SZ17}; new as far as we can tell are the theorem without regularity assumptions and the
-estimate of $G$. New as far as we can tell are also the result on solutions close to a prism and the remainder in \eqref{eq:hlawka}; the argument on local attraction is elementary. The comparison of two solutions is new as far as we can tell; its method is known, as explained there. The inequality in (i) and its equality case are due to Schneider (1987), and the product formula in (ii) is known in substance (Weil bodies; Saroglou); the matroid proof of
+estimate of $G$. New as far as we can tell are also the results on solutions close to a prism and close to a direct sum, and the remainder in \eqref{eq:hlawka}; the statement on stationarity and the argument on local attraction are elementary. The comparison of two solutions is new as far as we can tell; its method is known, as explained there. The inequality in (i) and its equality case are due to Schneider (1987), and the product formula in (ii) is known in substance (Weil bodies; Saroglou); the matroid proof of
 Weil's theorem is known in substance (Weil also counts facets). The theorem for general bodies, the entropy inequality, the normal form and the items (iii), (iv), (v), (ix) are new as far as we can tell; the entropy inequality and the normal form are elementary. In (v) the curvature
 tensor of a zonoid and the principal radii of bodies of revolution are known in substance (Weil 1976; Mielke-Sulz 2026).
 
 The proofs in this section were generated using Grok Bot using Grok Build.
 
-Audit records: \texttt{targets/projection-fixed-points-petty/AUDIT.md} (tenth pass, dimension three);\\
+Audit records: \texttt{targets/projection-fixed-points-petty/AUDIT.md} (tenth and eleventh pass);\\
 \texttt{targets/projection-body-fixed-points-3d/AUDIT.md} (eighth and ninth pass, dimension three);\\
 \texttt{targets/projection-body-fixed-points/AUDIT.md} (first to sixth passes);\\
 \texttt{targets/busemann-petty-8-revolution/AUDIT.md} (seventh pass, item (ix)).\\
-Papers (they do not contain the tenth pass): Curated by Paata Ivanisvili, \emph{Fixed points of the projection body operator in dimension three that are not strictly convex}
+Papers (they do not contain the tenth and the eleventh pass): Curated by Paata Ivanisvili, \emph{Fixed points of the projection body operator in dimension three that are not strictly convex}
 (\texttt{paper/\allowbreak projection-body-fixed-points-3d/\allowbreak main.pdf}, 17~pp.; final, two independent paper audits; it contains the eighth and the ninth pass; its Section~9, the ninth pass, was added after the paper audits and has the two checks named in the audit record);\\
 \emph{Fixed points of the projection body operator in $\R^3$: finitely many atoms, bodies of revolution and a scalar equation}
 (\texttt{paper/\allowbreak projection-body-fixed-points/\allowbreak main.pdf}, version~4.1, 41~pp.; final, two independent paper audits for each of versions~1--4; it contains the first to sixth passes, and version~4.1 adds a note on

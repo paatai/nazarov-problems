@@ -58,3 +58,37 @@ class A:                # value and derivatives with respect to the variables 0.
     def powi(s,q): t=powi(s.v,q-1)*float(q) if q!=1 else iv(1.); return A(powi(s.v,q),{k:x*t for k,x in s.d.items()})
     def pos(s):         # max(.,0); derivative in [0,1]*derivative
         a=(s.v.lo>=0)*1.; b=(s.v.hi>0)*1.; f=I(a,b); return A(s.v.pos(),{k:x*f for k,x in s.d.items()})
+class H:                # value, gradient and Hessian with respect to 3 variables (dictionaries; missing = 0)
+    __slots__=('v','g','h')
+    def __init__(s,v,g=None,h=None): s.v=v; s.g=g or {}; s.h=h or {}
+    @staticmethod
+    def _ad(a,b):
+        d=dict(a)
+        for k,x in b.items(): d[k]=d[k]+x if k in d else x
+        return d
+    def __add__(s,o):
+        if not isinstance(o,H): return H(s.v+o,s.g,s.h)
+        return H(s.v+o.v,H._ad(s.g,o.g),H._ad(s.h,o.h))
+    __radd__=__add__
+    def __neg__(s): return H(-s.v,{k:-x for k,x in s.g.items()},{k:-x for k,x in s.h.items()})
+    def __sub__(s,o): return s+(-o)
+    def __rsub__(s,o): return (-s)+o
+    def _sc(s,o): return H(s.v*o,{k:x*o for k,x in s.g.items()},{k:x*o for k,x in s.h.items()})
+    def __mul__(s,o):
+        if not isinstance(o,H): return s._sc(iv(o))
+        g=H._ad({k:x*o.v for k,x in s.g.items()},{k:x*s.v for k,x in o.g.items()}); h=H._ad({k:x*o.v for k,x in s.h.items()},{k:x*s.v for k,x in o.h.items()})
+        for i,a in s.g.items():
+            for j,b in o.g.items():         # symmetric Hessian, keys (i,j) with i<=j
+                t=a*b; k=(min(i,j),max(i,j)); t=t*2. if i==j else t; h[k]=h[k]+t if k in h else t
+        return H(s.v*o.v,g,h)
+    __rmul__=__mul__
+    def _comp(s,f0,f1,f2):  # f(s)
+        g={k:x*f1 for k,x in s.g.items()}; h={k:x*f1 for k,x in s.h.items()}; K=sorted(s.g)
+        for a in range(len(K)):
+            for b in range(a,len(K)):
+                k=(K[a],K[b]); t=(s.g[K[a]].sq() if a==b else s.g[K[a]]*s.g[K[b]])*f2; h[k]=h[k]+t if k in h else t
+        return H(f0,g,h)
+    def sq(s): return s._comp(s.v.sq(),s.v*2.,iv(2.))
+    def inv(s): r=s.v.inv(); return s._comp(r,-(r.sq()),(r.sq()*r)*2.)
+    def powi(s,q): return s._comp(powi(s.v,q),(powi(s.v,q-1) if q!=1 else iv(1.))*float(q),(powi(s.v,q-2) if q!=2 else iv(1.))*float(q*(q-1)))
+    def pos(s): return s    # used only where the argument is known to be >=0

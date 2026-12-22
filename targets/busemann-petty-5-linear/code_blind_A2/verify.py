@@ -122,7 +122,7 @@ def cells(x,c1,c2,v1,v2,w1,w2,n0=(28,12),maxdepth=11,excl=None,stat=None):
     n=x['n']; r=rlo(n,c1,v2,w1); R=Rhi(n,c2,v1,w2)
     if r>=1: return True
     ts=np.array(x['ts'],float); ks=np.array(x['k'],float); l3=Fr(x['l'][3]); mv=iv(max(-l3*v1,-l3*v2)) if not x.get('near') else iv(-l3)
-    rf,Rf=float(dn(float(r))),float(up(float(R))); br=np.unique(np.concatenate([np.linspace(rf,Rf,n0[0]+1),ts[(ts>rf)&(ts<Rf)]])); bD=np.linspace(0,float(up(1-rf/Rf)),n0[1]+1)
+    rf,Rf=float(dn(float(r))),float(up(float(R))); br=np.unique(np.concatenate([np.linspace(rf,Rf,n0[0]+1),rf+(Rf-rf)*2.**-np.arange(5,24),ts[(ts>rf)&(ts<Rf)]])); bD=np.linspace(0,float(up(1-rf/Rf)),n0[1]+1)     # br: geometric near rho=r
     a,b_=np.meshgrid(np.arange(len(br)-1),np.arange(len(bD)-1),indexing='ij'); a,b_=a.ravel(),b_.ravel(); X=np.stack([br[a],br[a+1],bD[b_],bD[b_+1]],1); r2=iv(r*r); RR=iv(R*R)-r2
     cI,wI=I(iv(c1).lo,iv(c2).hi),I(iv(w1).lo,iv(w2).hi); cm,wm=float(c1+c2)/2,float(w1+w2)/2; cr,wr=float(up(max(cm-cI.lo,cI.hi-cm))),float(up(max(wm-wI.lo,wI.hi-wm))); tot=0
     for dep in range(maxdepth):
@@ -137,10 +137,12 @@ def cells(x,c1,c2,v1,v2,w1,w2,n0=(28,12),maxdepth=11,excl=None,stat=None):
         G=Ufun(x,A(I(X[:,0],X[:,1]),{0:iv(1.)}),A(I(X[:,2],X[:,3]),{1:iv(1.)}),A(cI,{2:iv(1.)}),A(wI,{3:iv(1.)}),sg,ind,ts,ks,mv,r)
         mg=lambda k:up(np.maximum(np.abs(G.d[k].lo),np.abs(G.d[k].hi))) if k in G.d else 0*one
         c_=[up(mg(0)*rad[:,0]),up(mg(1)*rad[:,1]),up(mg(2)*cr),up(mg(3)*wr)]; bound=np.minimum(up(up(up(up(V.hi+c_[0])+c_[1])+c_[2])+c_[3]),G.v.hi)
-        bad=~(bound<0); X=X[bad]
+        bad=~(bound<0); X=X[bad]; k0,k1=c_[0][bad]>.5*c_[1][bad],c_[1][bad]>.5*c_[0][bad]
         if len(X)==0: break
         if len(X)>400000: return False
-        m0,m1=(X[:,0]+X[:,1])/2,(X[:,2]+X[:,3])/2; X=np.concatenate([np.stack(z,1) for z in ((X[:,0],m0,X[:,2],m1),(m0,X[:,1],X[:,2],m1),(X[:,0],m0,m1,X[:,3]),(m0,X[:,1],m1,X[:,3]))])
+        def split(Z,a):       # halve the cells Z in the coordinate a (0: rho, 1: D)
+            m_=(Z[:,2*a]+Z[:,2*a+1])/2; P_,Q_=Z.copy(),Z.copy(); P_[:,2*a+1]=m_; Q_[:,2*a]=m_; return np.concatenate([P_,Q_])
+        X=np.concatenate([split(X[k0&~k1],0),split(X[k1&~k0],1),split(split(X[k0&k1],0),1),split(X[~k0&~k1],0)])
     if stat is not None: stat.append(tot)
     return len(X)==0
 EPS=Fr(1,10**9)
@@ -150,7 +152,7 @@ def verify_box(x,depth=4,stat=None):
     c1,c2,v1,v2,w1,w2=[Fr(z) for z in x['box']]; todo=[(c1-EPS,c2+EPS,w1-EPS,w2+EPS,0)]; v1-=EPS; v2+=EPS
     while todo:
         a,b,s,t,k=todo.pop()
-        if cells(x,a,b,v1,v2,s,t,stat=stat,maxdepth=8 if k<depth else 11): continue
+        if cells(x,a,b,v1,v2,s,t,stat=stat,maxdepth=12 if k<depth else 20): continue
         if k>=depth: return False,'U at c in [%.5f,%.5f], w in [%.5f,%.5f]'%(a,b,s,t)
         if k%2==0: m=(a+b)/2; todo+=[(a,m,s,t,k+1),(m,b,s,t,k+1)]
         else: m=(s+t)/2; todo+=[(a,b,s,m,k+1),(a,b,m,t,k+1)]

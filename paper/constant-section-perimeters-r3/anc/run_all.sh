@@ -1,7 +1,7 @@
 #!/bin/bash
 # Curated by Paata Ivanisvili
 # Repeats the finite verifications of the paper (Propositions 5.3 and 6.1): a few minutes of processor time.
-# Needs g++ (x86-64, C++17) and python3 with python-flint.  Every output file must end with "VERIFIED".
+# Needs g++ (x86-64, C++17) and python3 with python-flint.  The three lines printed at the end must begin with "VERIFIED".
 set -e
 cd "$(dirname "$0")"
 FLAGS="-O2 -std=c++17 -frounding-math -ffp-contract=off"

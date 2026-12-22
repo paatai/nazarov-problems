@@ -2,7 +2,11 @@ Curated by Paata Ivanisvili
 
 # AUDIT — target `busemann-petty-5-r3` (N112, the fifth Busemann–Petty problem in ℝ³; 22 December 2026, PT)
 
-**What it is.** Four statements about all solutions K = −K ⊂ ℝ³ of h_K(u)·|K∩u^⊥| = C (all unit vectors u). No smoothness of the whole class, no closeness to an ellipsoid and no symmetry is assumed. **The problem itself stays open in ℝ³** (and for 3 ≤ n < n₀). Earlier verified results on N112: `targets/volume-product-global`, `targets/busemann-petty-5-8`, `targets/busemann-petty-8-revolution`, `targets/busemann-petty-5-reductions`, `targets/volume-product-intersection-body` (an `AUDIT.md` in each).
+**This file has two parts.** Part 1: `constructor_A.md` (sheet N112, item (xii)). Part 2, at the end: `constructor_A2.md` and `constructor_A3.md` (sheet N112, item (xiv)).
+
+# Part 1: `constructor_A.md`
+
+**What it is.** Four statements about all solutions K = −K ⊂ ℝ³ of h_K(u)·|K∩u^⊥| = C (all unit vectors u). No closeness to an ellipsoid and no symmetry is assumed; smoothness only in A. **The problem itself stays open in ℝ³** (and for 3 ≤ n < n₀). Earlier verified results on N112: `targets/volume-product-global`, `targets/busemann-petty-5-8`, `targets/busemann-petty-8-revolution`, `targets/busemann-petty-5-reductions`, `targets/volume-product-intersection-body` (an `AUDIT.md` in each).
 
 ## Claims
 
@@ -71,3 +75,102 @@ No statement in `paper/busemann-petty-5`, `paper/busemann-petty-revolution`, `pa
 ## Verdict (22 December 2026, 13:45 PT): VERIFIED
 
 Recorded on the sheet N112 (partial result, status unchanged) as item (xii). Not contained in a paper.
+
+---
+
+# Part 2: `constructor_A2.md` and `constructor_A3.md` (22 December 2026, 15:06 PT)
+
+The status of the problem does not change: Problem 5 in ℝ³, and inequality (I) below for arbitrary bodies, stay open.
+
+## 2.1. Results on record
+
+Notation: 𝔼 is the mean over the unit sphere, h = h_K, ρ = ρ_K, A_K(u) = h_K(u)|K∩u^⊥|, w = log A_K; ν and ν° are the normalized cone measures of K (as a measure on normals) and of K°.
+
+- **Theorem E.** For every convex body K ⊂ ℝ³ with 0 in its interior (not necessarily symmetric or smooth): 𝔼log(h/ρ) ≤ 𝔼|∇log h|², 𝔼log(h/ρ) ≤ 𝔼|∇log ρ|², and 𝔼|∇log ρ|² ≤ 2𝔼[(1+|∇log h|²)^(3/2) − 1]; the last one also with an additional term for every smooth test function Λ. The first and the third are equalities for the unit ball without a cap, the second for the convex hull of the unit ball and a point.
+- **Theorem G.** For every n ≥ 3 there is ε_n > 0 (not computed) such that (I) 𝔼_ν°w ≥ 𝔼_νw, with equality only for ellipsoids, for all origin-symmetric convex bodies K with 𝓔 ⊂ K ⊂ (1+ε_n)𝓔 for an ellipsoid 𝓔. No smoothness is assumed.
+- **Corollary.** Let K be such a body. If A_K is constant, or if dν = F(A_K)dν° with a nondecreasing function F ≥ 0, then K is an ellipsoid.
+- **Theorem F** (n = 3: a solution of Problem 5 with 𝓔 ⊂ K ⊂ 1.001·𝓔 is an ellipsoid). Correct, but not a new result: see 2.5. It is a second proof of item (xiii) of the sheet for n = 3.
+
+## 2.2. Evidence
+
+| statement | proofs | checks |
+|---|---|---|
+| Theorem E | two, written independently, with the same exact identities | hostile audit VALID; blind reconstruction (level 1) VALID |
+| equality cases in E | two: auditor (finitely many disjoint caps), blind reader (one cap) | closed formulas, `code_record/sheet_xiv.py` |
+| Proposition F′, Theorem F | two, with different estimates and a different proof of the position | hostile audit VALID; blind reconstruction (level 1) VALID |
+| Theorem G, Corollary | two, different in the critical step (2.4) | hostile audit VALID; blind reconstruction (level 1) VALID |
+| Theorem F with 1.0019 (2.5) | **one** (blind report, remarks in Sections 3 and 4) | **one** (recorder: line by line; constants in exact arithmetic) |
+| lower bound in (I) (2.6) | **one** (auditor) | **none** beyond the auditor; the blind report has a related bound |
+
+- Hostile audits: 14:18–14:38 PT. Blind reconstruction: 14:18–14:42 PT, all proofs on file at 14:30, the hints were not opened. The recorder is the hostile auditor; he opened the blind report after his reports were frozen, read all its proofs line by line and found no gap.
+- *Disclosure of the blind reader:* he had written `paper/busemann-petty-high-dimensions` and knew `volume-product-global` (parts A, A2, A3) and `busemann-petty-5-linear`, and he was allowed to read `constructor_A.md`. He did not know the parts A4, A5 or any text on Theorems E, F, G.
+- The outputs of `check_constants.py` and `check_identities.py` (`code_blind_A2/`) were reproduced.
+
+## 2.3. Files
+
+| file | md5 |
+|---|---|
+| `constructor_A2.md` | 052d65a8f1f750fc8ab90f44599e4aad |
+| `constructor_A3.md` | f28874828603883890c1c2a9f52fa967 |
+| `audit_hostile_A2.md` | 1ea0a68c3fb90959d739cefbafd2c214 |
+| `audit_hostile_A3.md` | 4eb4cf4c1a357e73a20c5a89e3191fc1 |
+| `blind_statements_A2.md` | b20e34b0abf5afb711e172d15f7d71e6 |
+| `blind_statements_A3.md` | 083bec2845563cd476887649402fffb8 |
+| `blind_hints_A2.md` | 9339b682984a681f241429b4c7f12fd2 |
+| `blind_hints_A3.md` | 5daa7973709ac05a7b203a47a5ba0d4c |
+| `blind_reconstruction_A2.md` | 64fd8f667b2f196514f025157456c3e3 |
+| `NOTE_I.md` | 12184a8e6ac749e28a7492bb6791f66a |
+
+The two constructor files are unchanged. The corrections are listed in 2.7. `code_A2/`, `code_audit_A2/`, `code_audit_A3/`, `code_blind_A2/` are evidence; `code_A2/check_theorem_F.py` belongs to the first proof of Theorem F, `code_blind_A2/check_constants.py` to the second one. `NOTE_I.md` (numerical report) was not audited.
+
+## 2.4. The two proofs of Theorem G
+
+Both expand 𝔼_ν°w−𝔼_νw to second order. The quadratic form is Σ(1+m_k)(k(k+n−2)−2n)‖φ_k‖² with φ = log ρ and m_k ≥ −5/8 for k ≥ 4. The difficulty is the mean of a(u(θ))−a(θ), where a = log|K∩u^⊥| and u(θ) is the normal at the boundary point in the direction θ: for a polytope u(θ) takes finitely many values.
+- *First proof:* position (log ρ)₂ = 0; points θ_s on the arc from θ to u(θ), with a density ≤ (2/(1−s))^(n−1); semiconcavity of a on the last part of the arc.
+- *Second proof:* position (ρ^(n−1))₂ = 0; the points of the outer parallel surfaces ∂(K+sB) above the same boundary point, projected to the sphere (the nearest point map is a contraction, so their density is ≤ C(1+s)^(n−1)); from there to u(θ) the convexity of the polar body of IK.
+
+## 2.5. Theorem F and the explicit neighbourhood for n = 3
+
+| source | position: max ρ/min ρ | distance |
+|---|---|---|
+| `constructor_A2.md`, Proposition F′, Theorem F | e^0.00295 = 1.0029 | 1.001 |
+| `volume-product-global/constructor_A4.md`, Theorem 6 (sheet, item (xiii)) | 1.0036 | 1.0013 (the sheet states 1+1/(90n²) = 1.0012) |
+| `blind_reconstruction_A2.md`, remarks in Sections 3 and 4 | e^0.00515 = 1.0051 | **1.0019** |
+
+So the statement in `audit_hostile_A2.md` that Theorem F is superseded is right for the number 1.001 of the constructor, but the second proof of Theorem F gives more than item (xiii) for n = 3. The number 1.0019 is not on the sheet, because it has one proof and one check.
+
+## 2.6. Consequences noted by the auditor (not checked by a second reader, not on the sheet)
+
+For K near ellipsoids 𝔼_ν°w−𝔼_νw ≥ (1/(16n))·log(κ_n²/(|K||K°|)); so c₁ ≤ A_K ≤ c₂ implies log(κ_n²/(|K||K°|)) ≤ 16n·log(c₂/c₁) (`audit_hostile_A3.md`, Section 4). The blind report has 𝔼_ν°w−𝔼_νw ≥ (1/8)𝔼|∇log ρ|² in the position (ρ^(n−1))₂ = 0.
+
+## 2.7. Corrections to the constructor files
+
+*`constructor_A2.md`.*
+1. "The open range is now 1.001 to 1.285": replace 1.001 by the larger numbers in 2.5. Theorem F is a second proof, not the first explicit neighbourhood.
+2. "With exact remainder terms" (Theorem E): the formulas (1.4), (1.5) are proved for smooth bodies with positive curvature; for other bodies only the inequalities are claimed.
+3. The constant 1 in (b) is attained (equality cases in 2.1), not only approached. That the quotient 𝔼log(h/ρ)/𝔼|∇log ρ|² tends to (n−1)/2 for the convex hull of the ball and two points and to 1/n for the ball without two small caps was already in `volume-product-intersection-body/blind_reconstruction_A2.md`, Section 11.
+4. Literature for the functional 𝔼log(h/ρ): A. V. Kolesnikov, Mosc. Math. J. 20 (2020), 67–91, in place of the general reference to Oliker.
+5. Section 5, Remark 2: "`NOTE_I.md`, Section 1" should be Section 2.
+
+*`constructor_A3.md`.*
+6. "New … the fact that one inequality gives both results" is not right: sheet N112, item (xi)(a) (`volume-product-intersection-body/constructor_A2.md`, Theorem 1 and Corollary 2) is such an inequality. New are (I) and the Corollary for every nondecreasing F.
+7. Credit for the method: moving along the arc from θ to u(θ) with a bound for the density of the interpolated map, and a one-sided bound for the second derivative at the end of the arc, is the method of `volume-product-intersection-body/constructor_A2.md`, Lemma 3; the position is Lemma 4 there.
+8. Remark 4: for Problems 5 and 8 explicit neighbourhoods are known for every n ≥ 3 (`volume-product-global`, parts A4 and A5; sheets N112, item (xiii), and N113, item (iii)). For these two problems the Corollary is weaker.
+9. Notation: S is a matrix in 1.2 and the sphere elsewhere; ε has two meanings (1.2, 1.3); "η smaller than a constant depending on n" belongs before the claim in Lemma 3 (ii).
+
+## 2.8. Known and new
+
+- **Known:** the local theorems for Problems 5 and 8 (Alfonseca, Nazarov, Ryabogin and Yaskin 2021); log h and log ρ as potentials of a transport problem on the sphere (Kolesnikov 2020).
+- **New as far as we can tell:** Theorem E; Theorem G; the Corollary for general F. Searches: auditor 14:25–14:29 PT, blind reader 14:38–14:40 PT (arXiv, web); short searches, not systematic ones. The logarithmic Minkowski inequality does not give (I): together with Jensen's inequality it bounds both sides of (I) from the same side.
+
+## 2.9. What stays open
+
+(I) for arbitrary origin-symmetric convex bodies; if it holds in ℝⁿ with equality only for ellipsoids, Problems 5 and 8 have a positive answer in ℝⁿ. It held in all numerical tests, also for bodies far from ellipsoids. An explicit ε_n in Theorem G.
+
+## 2.10. Earlier papers
+
+No statement in the papers on Problems 5 and 8 becomes outdated by Part 2.
+
+## 2.11. Verdict (22 December 2026): VERIFIED
+
+Recorded on the sheet N112 as item (xiv); status unchanged (partial). Not contained in a paper.

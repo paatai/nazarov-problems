@@ -1,0 +1,38 @@
+// Curated by Paata Ivanisvili
+// Hostile audit A3: brute-force test of Lemma 5, of the structure of the pieces, of the first statement of Lemma 6 and of the inequality in Lemma 7 (a) (own program, nothing taken from other files).
+// Random open/closed configurations in a small box Q of Z^2 or Z^3 with an open cube K1 with even side; random link sets on the inner boundary of Q; ALL open fillings are enumerated.  Used are the cases in which the
+// longest filling r is unique and avoids K1.  B = 2-connected block of E = open \ V(r) that contains K1 (own block decomposition), pieces, dead/live, B', H, landings are computed from the definitions.
+// Lemma 6: two landings with different u, different y on one strand have more than ell=|K1|/2 sites between them.  Lemma 7 (a) for every ball B(v,rho): tested in the form in which it is proved, i.e. with
+// "both half-strands leave B(v,rho)" as hypothesis (true for all chosen landings), because small boxes do not allow |B(v,rho+1)| <= ell/4.      g++ -O2 -std=c++17 -o lemmas567 lemmas567.cpp ; ./lemmas567 seed
+#include <bits/stdc++.h>
+using namespace std; typedef unsigned long long U; mt19937_64 rng; int n,X[3],dim; vector<int> nb[64]; vector<array<int,3>> co;
+U openm; vector<pair<int,int>> L; long long cntf; int best,nbest; vector<vector<int>> cur,bestf; bool stop_;
+void rec(int k,int x,U used){ if(stop_)return; if(x==L[k].second){ if(k+1==(int)L.size()){ if(++cntf>4000000){stop_=true;return;} int s=__builtin_popcountll(used); if(s>best){best=s;nbest=1;bestf=cur;}else if(s==best)nbest++; return;}
+   int y=L[k+1].first; if(used>>y&1) return; cur.push_back({y}); rec(k+1,y,used|1ULL<<y); cur.pop_back(); return;}
+ for(int y:nb[x]) if((openm>>y&1)&&!(used>>y&1)){ bool res=false; for(size_t j=k+1;j<L.size();j++) if(L[j].first==y||L[j].second==y) res=true; if(res) continue; cur.back().push_back(y); rec(k,y,used|1ULL<<y); cur.back().pop_back(); }}
+U comp(U S,int a){U c=1ULL<<a,f=c; while(f){U g=0; for(U t=f;t;t&=t-1) for(int y:nb[__builtin_ctzll(t)]) if((S>>y&1)&&!(c>>y&1)) g|=1ULL<<y; c|=g; f=g;} return c;}
+U blockof(U E,U K1){ // block that contains K1: remove cut vertices' other sides repeatedly: x is in the block iff for no vertex c != x the component of x in E\c misses K1\c
+ int k=__builtin_ctzll(K1); U C=comp(E,k),B=C; for(U t=C;t;t&=t-1){int c=__builtin_ctzll(t); U K=K1&~(1ULL<<c); U good=comp(E&~(1ULL<<c),__builtin_ctzll(K)); B&=good|1ULL<<c;} return B;}
+int main(int ac,char**av){ rng.seed(ac>1?atoll(av[1]):1); long long used=0,pairs=0,balls=0,pieces=0,live=0,tight=0,land=0; int tests=ac>2?atoi(av[2]):200000; map<string,long long> per;
+ for(int T=0;T<tests;T++){ int typ=rng()%4; dim=typ==3?3:2; if(typ==0){X[0]=6;X[1]=5;X[2]=1;}else if(typ==1){X[0]=6;X[1]=6;X[2]=1;}else if(typ==2){X[0]=7;X[1]=6;X[2]=1;}else{X[0]=4;X[1]=3;X[2]=3;} int side=typ==2?4:2; n=X[0]*X[1]*X[2]; co.assign(n,{});
+  auto id=[&](int a,int b,int c){return a+X[0]*(b+X[1]*c);}; for(int a=0;a<X[0];a++)for(int b=0;b<X[1];b++)for(int c=0;c<X[2];c++)co[id(a,b,c)]={a,b,c}; for(int i=0;i<n;i++){nb[i].clear();for(int j=0;j<n;j++)if(abs(co[i][0]-co[j][0])+abs(co[i][1]-co[j][1])+abs(co[i][2]-co[j][2])==1)nb[i].push_back(j);}
+  double p=.55+.4*(rng()%1000)/1000.; openm=0; for(int i=0;i<n;i++) if((rng()%100000)<p*100000) openm|=1ULL<<i; int o[3]={0,0,0}; for(int j=0;j<dim;j++) o[j]=rng()%(X[j]-side+1); U K1=0; for(int i=0;i<n;i++){bool in=true; for(int j=0;j<dim;j++) if(co[i][j]<o[j]||co[i][j]>=o[j]+side) in=false; if(in) K1|=1ULL<<i;} openm|=K1; int ell=__builtin_popcountll(K1)/2;
+  vector<int> bd; for(int i=0;i<n;i++){bool b=false; for(int j=0;j<dim;j++) if(co[i][j]==0||co[i][j]==X[j]-1) b=true; if(b&&(openm>>i&1)&&!(K1>>i&1)) bd.push_back(i);} shuffle(bd.begin(),bd.end(),rng); int m=1+rng()%2; if((int)bd.size()<2*m) continue; L.clear(); for(int j=0;j<m;j++) L.push_back({bd[2*j],bd[2*j+1]});
+  best=-1;nbest=0;cntf=0;stop_=false;cur={{L[0].first}}; rec(0,L[0].first,1ULL<<L[0].first); if(stop_||best<0||nbest!=1) continue; U V=0; for(auto&q:bestf)for(int x:q)V|=1ULL<<x; if(V&K1) continue; used++;
+  U E=openm&~V,B=blockof(E,K1),Gs=comp(openm,__builtin_ctzll(K1)),Bp=B,rest=E&~B; assert((K1&~B)==0); vector<U> D; vector<int> ud; vector<bool> lv;
+  for(U t=rest;t;){int x=__builtin_ctzll(t);U c=comp(rest,x);t&=~c;U nB=0,nV=0;for(U s=c;s;s&=s-1)for(int y:nb[__builtin_ctzll(s)]){if(B>>y&1)nB|=1ULL<<y;if(V>>y&1)nV|=1ULL<<y;} if(!nB)continue; assert(__builtin_popcountll(nB)==1); D.push_back(c);ud.push_back(__builtin_ctzll(nB));lv.push_back(nV!=0);pieces++;live+=nV!=0;if(!nV)Bp|=c;}
+  U H=Gs&~Bp; assert((V&Gs&~H)==0);
+  auto pc=[&](int x){for(size_t i=0;i<D.size();i++)if(D[i]>>x&1)return (int)i;return -1;};
+  for(U t=H;t;t&=t-1){int x=__builtin_ctzll(t);for(int y:nb[x])if(Bp>>y&1){assert(B>>y&1);if(!(V>>x&1)){int i=pc(x);assert(i>=0&&lv[i]&&ud[i]==y);}}}                 // Lemma 5 (ii)
+  for(size_t i=0;i<D.size();i++)for(U s=D[i];s;s&=s-1)for(int y:nb[__builtin_ctzll(s)])if((openm>>y&1)&&!(D[i]>>y&1))assert(y==ud[i]||(V>>y&1));                                      // Lemma 5 (i)
+  vector<pair<int,int>> la; for(U t=B;t;t&=t-1){int u=__builtin_ctzll(t);U ys=0;for(int y:nb[u])if(V>>y&1)ys|=1ULL<<y;for(size_t i=0;i<D.size();i++)if(lv[i]&&ud[i]==u)for(U s=D[i];s;s&=s-1)for(int y:nb[__builtin_ctzll(s)])if(V>>y&1)ys|=1ULL<<y;for(U s=ys;s;s&=s-1)la.push_back({u,__builtin_ctzll(s)});} land+=la.size();
+  vector<int> st(n,-1),ps(n,-1);for(size_t a=0;a<bestf.size();a++)for(size_t i=0;i<bestf[a].size();i++){st[bestf[a][i]]=a;ps[bestf[a][i]]=i;}
+  for(auto&a:la)for(auto&b:la)if(a.first!=b.first&&a.second!=b.second&&st[a.second]==st[b.second]){int g=abs(ps[a.second]-ps[b.second])-1;pairs++;if(g<=ell){puts("LEMMA 6 FAILS");return 1;}if(g==ell+1||g==ell+2)tight++;}
+  // Lemma 7 (a) as a count
+  for(int v=0;v<n;v++)for(int rho=0;rho<3;rho++){auto d=[&](int x){return max({abs(co[x][0]-co[v][0]),abs(co[x][1]-co[v][1]),abs(co[x][2]-co[v][2])});};U In=0,Sh=0;for(int i=0;i<n;i++){if(d(i)<=rho)In|=1ULL<<i;if(d(i)==rho+1)Sh|=1ULL<<i;}bool ok=true;for(int j=0;j<dim;j++)if(co[v][j]-rho-1<0||co[v][j]+rho+1>=X[j])ok=false;if(!ok)continue;
+   int mm=__builtin_popcountll(H&Sh),uu=0,first=0;map<int,vector<int>> second;for(U t=Bp;t;t&=t-1){int u=__builtin_ctzll(t),h=-1;for(int y:nb[u])if((H>>y&1)&&(In>>y&1))h=y;if(h<0)continue;uu++;vector<int> lam;if(V>>h&1)lam={h};else{int i=pc(h);map<int,int> par;par[h]=-1;deque<int> q={h};int e=-1;while(e<0){int x=q.front();q.pop_front();for(int y:nb[x]){if(par.count(y))continue;if(V>>y&1){par[y]=x;e=y;break;}if(D[i]>>y&1){par[y]=x;q.push_back(y);}}}for(int x=e;x>=0;x=par[x])lam.push_back(x);reverse(lam.begin(),lam.end());}
+     bool f=false;for(int x:lam)if(Sh>>x&1)f=true;if(f)first++;else second[lam.back()].push_back(u);}
+   assert(first<=2*dim*mm);bool hyp=true;set<int> ex;int N=0;for(auto&kv:second){assert((int)kv.second.size()<=2*dim);int y=kv.first,a=st[y];N++;for(int s:{1,-1}){int i=ps[y]+s;while(i>=0&&i<(int)bestf[a].size()&&(In>>bestf[a][i]&1))i+=s;if(i<0||i>=(int)bestf[a].size()){hyp=false;continue;}ex.insert(bestf[a][i]*1);}}
+   if(hyp&&(int)ex.size()==2*N){balls++;assert(uu<=3*dim*mm);}}
+  per[dim==3?"d=3, 4x3x3, K1=2^3":typ==2?"d=2, 7x6, K1=4x4":typ==1?"d=2, 6x6, K1=2x2":"d=2, 6x5, K1=2x2"]++; }
+ printf("cases with unique longest filling that avoids K1: %lld (",used);for(auto&k:per)printf("%s: %lld; ",k.first.c_str(),k.second);printf(")\npieces %lld (live %lld), each with exactly one neighbour in B; Lemma 5 (i),(ii) hold; landings %lld\nLemma 6: %lld pairs of landings on one strand, always more than ell sites between them (%lld pairs with ell+1 or ell+2)\nLemma 7 (a): %lld balls, count of contacts <= 3d|H cap sphere|\nALL CHECKS PASSED\n",pieces,live,land,pairs,tight,balls);return 0;}

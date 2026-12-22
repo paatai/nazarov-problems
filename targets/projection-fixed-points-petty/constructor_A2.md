@@ -216,3 +216,9 @@ The space of zonoids with interior points modulo GL(3) is compact, the set of pr
 
 *Status line:* "In ℝ³ every prism and every ellipsoid is isolated from all other solutions; the remaining solutions, if there are any, are strictly convex and smooth and form a compact set modulo linear maps, with c ≤ (8−δ₀)|K|. Open: whether every strictly convex solution in ℝ³ is an ellipsoid; for d ≥ 4, the classification beyond polytopes and bodies of revolution."
 *New item:* "**Prisms are isolated.** There is an absolute ε₀ > 0 such that every solution in ℝ³ with a Banach–Mazur distance less than 1+ε₀ to some prism is a prism."
+
+## Errata after the audit
+Added at the record, 22 December 2026, 15:05 PT. The text above is the audited version (md5 a6840e797ab2e42f4f05b40ed6965c6c). No statement and no step of a proof is changed.
+1. *Title, corollary, Section 13 (F1).* "Isolated" means: every solution close to a prism is a prism. Prisms over neighbouring bases are solutions, too.
+2. *Section 1, credits (F2).* The four-fold formula for h_{Π²K} and the reduction of Π²K ⊂ 8|K|K to an inequality for four vectors are in Saroglou, arXiv:1409.4347, (12), (15) and Lemma 4.1. New as far as we can tell are the exact remainder and the second formula of Lemma 1.
+3. *What is on record.* Section 3 (bases that are not parallelograms), Lemma 1 and Lemma 2. Theorem A for parallelepipeds (Sections 4–9), Theorem B and the corollary: audit valid, no complete blind reconstruction, not recorded. See `AUDIT.md`.

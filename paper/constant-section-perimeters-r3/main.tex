@@ -47,7 +47,7 @@
 \keywords{Geometric tomography, central sections, perimeter, Gardner's problem, characterization of balls, Funk transform, interval arithmetic}
 
 \begin{abstract}
-We prove that an origin-symmetric convex body in $\R^3$ is a ball if all its sections by planes through the origin have the same perimeter. This answers the existence form of Problem~7.6 in Gardner's book \emph{Geometric Tomography}. It follows that an origin-symmetric convex body in $\R^n$, $n\ge3$, is a ball if all its sections by two-dimensional linear subspaces have the same perimeter. No smoothness is assumed. We integrate the equation for the perimeters and its Laplacian against the inverse Funk transform of the radial function and add integral identities that hold for every body. This reduces the theorem to inequalities at single points, in which only one nonlocal quantity occurs. It is an integral over a planar section of the body, and it is controlled by an extremal problem for symmetric convex curves of length $2\pi$ through a given point. The proof is computer-assisted: the lower bound in the planar problem and the inequalities at single points are verified by interval arithmetic.
+We prove that an origin-symmetric convex body in $\R^3$ is a ball if all its sections by planes through the origin have the same perimeter. This answers the case of Problem~7.6 in Gardner's book \emph{Geometric Tomography} in which one of the two bodies is a ball. It follows that an origin-symmetric convex body in $\R^n$, $n\ge3$, is a ball if all its sections by two-dimensional linear subspaces have the same perimeter. No smoothness is assumed. We integrate the equation for the perimeters and its Laplacian against the inverse Funk transform of the radial function and add integral identities that hold for every body. This reduces the theorem to inequalities at single points, in which only one nonlocal quantity occurs. It is an integral over a planar section of the body, and it is controlled by an extremal problem for symmetric convex curves of length $2\pi$ through a given point. The proof is computer-assisted: the lower bound in the planar problem and the inequalities at single points are verified by interval arithmetic.
 \end{abstract}
 
 \maketitle
@@ -75,12 +75,12 @@ Let $n\ge3$ and let $K\subset\R^n$ be an origin-symmetric convex body. If all se
 Let $c$ be the common perimeter. For every three-dimensional linear subspace $E$ the body $K\cap E$ satisfies the hypothesis of Theorem~\ref{thm:main} in $E$. So it is a ball, its centre is the origin, and its radius is $c/2\pi$. Every point of $\R^n$ lies in such a subspace.
 \end{proof}
 
-Convexity cannot be omitted: arbitrarily close to the unit ball there are non-convex origin-symmetric star bodies with Lipschitz radial functions, different from balls, all of whose central sections have the perimeter $2\pi$ \cite[Theorem~C]{CSP}.
+Convexity cannot be omitted: arbitrarily close to the unit ball there are non-convex origin-symmetric star bodies with Lipschitz radial functions all of whose central sections have the perimeter $2\pi$ \cite[Theorem~C]{CSP}.
 
 \subsection{What was known}\label{sec:known}
 \begin{itemize}
 \item \emph{Areas.} Origin-symmetric star bodies are determined by the areas of their central sections (Funk's section theorem, \cite[Corollary~7.2.7]{Gar06}). The area of $K\cap u^\perp$ is a linear functional of the square of the radial function, while the perimeter also contains the derivative of the radial function.
-\item \emph{Bodies of revolution.} Howard, Nazarov, Ryabogin and Zvavitch \cite{HNRZ} proved that star bodies of revolution with $C^1$ radial functions are determined by the perimeters of their central sections, as reported in \cite[\S3]{RYZ13} and \cite{Gar26}; the preprint \cite{HNRZ} is unpublished and we have not seen it. For convex bodies of revolution with constant section perimeters no smoothness is needed \cite[Corollary~B.1]{CSP}.
+\item \emph{Bodies of revolution.} Howard, Nazarov, Ryabogin and Zvavitch \cite{HNRZ} proved that two origin-symmetric star bodies of revolution with $C^1$ radial functions coincide if their central sections have equal perimeters, as reported in \cite[\S3]{RYZ13} and \cite{Gar26}; the preprint \cite{HNRZ} is unpublished and we have not seen it. For origin-symmetric convex bodies of revolution with constant section perimeters no smoothness is needed \cite[Corollary~B.1]{CSP}.
 \item \emph{Analytic families.} Rusu \cite[Theorem~7]{Rus08} proved that the ball in $\R^n$ has no non-trivial deformation $K_t$ in the class of origin-symmetric star bodies, analytic in $t$ with respect to the $C^1$ norm of the radial function, for which all $k$-dimensional central sections have the same boundary measure as those of the ball. She conjectured \cite[Conjecture~2]{Rus08} that an origin-symmetric convex body $K\subset\R^n$ is the unit ball if, for some $k$ with $2\le k\le n-1$, the boundaries of all $k$-dimensional central sections of $K$ have the same $(k-1)$-dimensional measure as those of the unit ball. Corollary~\ref{cor:n} is the case $k=2$.
 \item \emph{Polytopes.} Yaskin \cite{Yas10} proved that origin-symmetric convex polytopes are determined, among such polytopes, by the perimeters of their central sections. He notes \cite[\S1]{Yas10} that ``it is not known whether the uniqueness holds if one of the bodies is the Euclidean ball.''
 \item \emph{Near a ball, and polars of zonoids.} The conclusion of Theorem~\ref{thm:main} was proved in \cite[Theorem~1]{CSP} for bodies that are close to a ball in the Hausdorff metric, also for the surface areas of central hyperplane sections in $\R^n$, and in \cite[Theorem~3]{CSP} for bodies whose polar body is a zonoid. We do not use these results.
@@ -91,7 +91,7 @@ Convexity cannot be omitted: arbitrarily close to the unit ball there are non-co
 \subsection{The idea of the proof}\label{sec:idea}
 Let $\per_K\equiv2\pi$. Let $\rho$ be the radial function of $K$ on $\Sp$, $v=\nabla\log\rho$, $X=|v|^2$, $C_u=\Sp\cap u^\perp$, and let $R$ be the Funk transform, that is, integration over $C_u$. We use two equations, $\per_K(u)=2\pi$ and $\Delta_u\per_K(u)=0$. For smooth $K$ both are integrals over $C_u$. The second one contains the second derivatives of $\rho$, but only in the form of terms that are linear in $Q$ or $\det Q$, where $Q$ is a quadratic form on the tangent plane that is non-negative if and only if $K$ is convex.
 
-We integrate both equations against $R^{-1}(\rho-1)$ and add identities that hold for every body: integrals of total derivatives along great circles, divergence identities on $\Sp$, among them the one for the null Lagrangian $\det Q$, and an identity that comes from the cosine transform. Each identity may be multiplied by a free function of $\rho$ and $X$. The result is
+We integrate both equations against $R^{-1}(\rho-1)$ and add identities that hold for every body: integrals of total derivatives along great circles, divergence identities on $\Sp$, among them the one for the null Lagrangian $\det Q$, and an identity that comes from the cosine transform. Each of these identities contains a function that can be chosen freely. The result is
 \begin{equation}\label{eq:idea}
 0=\int_{\Sp}\bigl(L_0+\scal{L_1}{Q}+L_2\det Q\bigr)\,d\sigma ,
 \end{equation}
@@ -99,12 +99,12 @@ where $L_0,L_1,L_2$ depend at the point $\theta$ on $\rho(\theta)$, on $v(\theta
 \[
 A_\theta(\varphi)=\int_{-\pi/2}^{\pi/2}\bigl(\rho(r,\varphi)-\rho(\theta)\bigr)\frac{dr}{|\sin r|},
 \]
-where $(r,\varphi)$ are polar coordinates on $\Sp$ around $\theta$. For fixed $\varphi$ this is an integral over the section of $K$ by one plane through $\theta$. All these sections are bounded by symmetric convex curves of length $2\pi$ through the same point $\rho(\theta)\theta$. How large and how small can the integral be for such a curve? The upper bound follows from a calibration (Lemma~\ref{lem:upper}). For the lower bound we show that it is enough to consider polygons with at most two vertices in each quadrant, all on one circle (Lemma~\ref{lem:lower}); then a finite verification is possible. The two bounds are good enough. For suitable multipliers, all values of $\rho$ and $v$ that can occur, and all functions $A_\theta$ between the two bounds, we have $L_0\ge2^{-9}X$, $L_1\ge0$ and $L_2\ge0$ (Proposition~\ref{prop:point}). Since $Q\ge0$, \eqref{eq:idea} gives $\nabla\rho=0$. The multipliers were found by linear programming, but this plays no role in the proof. If $K$ is not smooth, we apply the identities to mollifications of $K$ and pass to the limit, in which only first derivatives of $\rho$ remain (Section~\ref{sec:end}).
+where $(r,\varphi)$ are polar coordinates on $\Sp$ around $\theta$. For fixed $\varphi$ this is an integral over the section of $K$ by one plane through $\theta$. All these sections are bounded by symmetric convex curves of length $2\pi$ through the same point $\rho(\theta)\theta$. How large and how small can the integral be for such a curve? The upper bound follows from a calibration (Lemma~\ref{lem:upper}). For the lower bound we show that it is enough to consider polygons that have, apart from the points on the two axes, at most two vertices in each quadrant, all on one circle (Lemma~\ref{lem:lower}); then a finite verification is possible. The two bounds are good enough. For suitable multipliers, all values of $\rho$ and $v$ that can occur, and all functions $A_\theta$ between the two bounds, we have $L_0\ge2^{-9}X$, $L_1\ge0$ and $L_2\ge0$ (Proposition~\ref{prop:point}). Since $Q\ge0$, \eqref{eq:idea} gives $\nabla\rho=0$. The multipliers were found by linear programming, but this plays no role in the proof. If $K$ is not smooth, we apply the identities to mollifications of $K$ and pass to the limit, in which only first derivatives of $\rho$ remain (Section~\ref{sec:end}).
 
 In \cite{CSP} an equation of the same kind is used near the ball. There the nonlocal terms are small and are estimated by a singular integral bound; here they are not small, and we need their exact range.
 
 \subsection{What remains open}
-For $k\ge3$ Rusu's conjecture is known, as far as we know, only for bodies close to the ball \cite[Theorem~1]{CSP}. In particular, we do not know whether an origin-symmetric convex body in $\R^4$ is a ball if all its central hyperplane sections have the same surface area. It would also be interesting to have a proof of Theorem~\ref{thm:main} without a computer.
+For $k\ge3$ Rusu's conjecture is known, as far as we know, only for bodies close to the ball \cite[Theorem~1]{CSP}. In particular, we do not know whether an origin-symmetric convex body in $\R^4$ is a ball if all its central hyperplane sections have the same surface area. It is also open, as far as we know, whether Theorem~\ref{thm:main} extends to non-convex origin-symmetric star bodies with $C^1$ radial functions; for bodies of revolution it does \cite[Corollary~B.1]{CSP}. It would be interesting to have a proof of Theorem~\ref{thm:main} without a computer.
 
 \section{Notation and a priori bounds}\label{sec:apriori}
 
@@ -141,8 +141,8 @@ Let $K$ be an origin-symmetric convex body in $\R^3$ with $\per_K\equiv2\pi$.
 \begin{enumerate}
 \item[(a)] If $W\in\partial K$, $|W|=d$, and $e$ is a unit vector orthogonal to $W$, then $d^2+\rho(e)^2\le\frac{\pi^2}4$. Moreover, $\rho\le M_0$.
 \item[(b)] In the situation of \textup{(a)}, $\rho(e)\ge m(d)$, and $K$ contains the ball of radius $\inr(d)$ with centre $0$.
-\item[(c)] If $K$ is not the unit ball, then $K$ contains the ball of radius $0.577$ with centre $0$.
-\item[(d)] Assume that $K$ is not the unit ball. Let $\theta\in\Sp$, and let $v_0\in\theta^\perp$ be a vector such that the plane $\{z:\scal z{\theta-v_0}=\rho(\theta)\}$ supports $K$ at the point $\rho(\theta)\theta$. Then
+\item[(c)] $K$ contains the ball of radius $0.577$ with centre $0$.
+\item[(d)] Let $\theta\in\Sp$, and let $v_0\in\theta^\perp$ be a vector such that the plane $\{z:\scal z{\theta-v_0}=\rho(\theta)\}$ supports $K$ at the point $\rho(\theta)\theta$. Then
 \[
 |v_0|\le\xm(\rho(\theta)),\qquad\xm(\rho)=\Bigl(\frac{\rho^2}{\max(0.577,\inr(\rho))^2}-1\Bigr)^{1/2}.
 \]
@@ -154,7 +154,7 @@ Let $K$ be an origin-symmetric convex body in $\R^3$ with $\per_K\equiv2\pi$.
 
 (b) Let $r'$ be the minimum of the support function of the planar body $K\cap W^\perp$. By (a) this body lies in the disc of radius $h_d$, and it lies in a strip of half-width $r'\le h_d$. If $r'=h_d\sin\alpha'$, $0\le\alpha'\le\frac\pi2$, the perimeter of the intersection of the disc and the strip is $4h_d(\alpha'+\cos\alpha')$. So $\alpha'+\cos\alpha'\ge\frac\pi{2h_d}$, $\alpha'\ge\alpha(d)$ and $r'\ge m(d)$. The body $K\cap W^\perp$ contains the disc of radius $r'$, and $K$ contains the convex hull of $\pm W$ and the disc of radius $m(d)$ in $W^\perp$. The inradius of this double cone is $\inr(d)$.
 
-(c) Let $r$ be the minimum of the support function of $K$, attained at the unit vector $z$. Then $K$ contains the ball of radius $r$ and lies in the slab $|\scal\cdot z|\le r$. If $r\ge1$, then every section contains a unit disc and has the perimeter $2\pi$; so every section is a unit disc and $K$ is the unit ball. Let $r<1$. By the monotonicity shown after \eqref{eq:mD} there is a unique $\alpha\in(0,\frac\pi2)$ with $r=\frac{\pi\sin\alpha}{2(\alpha+\cos\alpha)}$. Let $\varrho=\frac\pi{2(\alpha+\cos\alpha)}$; so $r=\varrho\sin\alpha$, and the intersection of a disc of radius $\varrho$ and a strip of half-width $r$ has the perimeter $4\varrho(\alpha+\cos\alpha)=2\pi$. Let $e$ be a unit vector orthogonal to $z$. The section of $K$ by the plane of $e$ and $z$ lies in the strip and has the perimeter $2\pi$. So it is this intersection, or it contains a point outside of the disc; in both cases it contains a point of norm $\varrho$. Take such points $x_1$, $x_2$ for two orthogonal vectors $e$. Then $|\scal{x_1}{x_2}|=|\scal{x_1}z\scal{x_2}z|\le r^2$. As $r<\varrho$, the points are linearly independent, and the parallelogram with the vertices $\pm x_1,\pm x_2$ lies in a section of $K$. Therefore
+(c) Let $r$ be the minimum of the support function of $K$, attained at the unit vector $z$. Then $K$ contains the ball of radius $r$ and lies in the slab $|\scal\cdot z|\le r$. If $r\ge1$, there is nothing to prove. Let $r<1$. By the monotonicity shown after \eqref{eq:mD} there is a unique $\alpha\in(0,\frac\pi2)$ with $r=\frac{\pi\sin\alpha}{2(\alpha+\cos\alpha)}$. Let $\varrho=\frac\pi{2(\alpha+\cos\alpha)}$; so $r=\varrho\sin\alpha$, and the intersection of a disc of radius $\varrho$ and a strip of half-width $r$ has the perimeter $4\varrho(\alpha+\cos\alpha)=2\pi$. Let $e$ be a unit vector orthogonal to $z$. The section of $K$ by the plane of $e$ and $z$ lies in the strip and has the perimeter $2\pi$. So it is this intersection, or it contains a point outside of the disc; in both cases it contains a point of norm $\varrho$. Take such points $x_1$, $x_2$ for two orthogonal vectors $e$. Then $|\scal{x_1}{x_2}|=|\scal{x_1}z\scal{x_2}z|\le r^2$. As $r<\varrho$, the points are linearly independent, and the parallelogram with the vertices $\pm x_1,\pm x_2$ lies in a section of $K$. Therefore
 \[
 2\pi\ge2\bigl(|x_1-x_2|+|x_1+x_2|\bigr)\ge2\sqrt2\,\Bigl(\sqrt{\varrho^2-r^2}+\sqrt{\varrho^2+r^2}\Bigr)=2\sqrt2\,\varrho\,\Bigl(\cos\alpha+\sqrt{1+\sin^2\alpha}\Bigr),
 \]
@@ -297,7 +297,7 @@ w_0=\tfrac12\bigl(\rho T-2FT-\nu_dT^2\bigr),\qquad u_0=w_0+2FT-\tfrac12\nu_qT^2,
 \begin{equation}\label{eq:G}
 \sG=c_2(\rho s-1)-\sE-\partial_\tau[\rho a]+\sum_{m\in\{1,3\}}\partial_\tau\bigl[h_m\,a\,(s^{-m}-1)\bigr]+\sum_{m\in\{0,1,3\}}\sum_{j=1}^2\partial_\tau\bigl[h_{mj}\,a\,s^{-m}b^{2j}\bigr]+\sG_F .
 \end{equation}
-For $\theta\in\Sp$ and a bounded function $A(\varphi)$ with the period $\pi$ let
+For $\theta\in\Sp$ and a bounded measurable function $A(\varphi)$ with the period $\pi$ let
 \begin{equation}\label{eq:L}
 \begin{aligned}
 L[A]={}&T\,\mean\sG+\frac1{4\pi}\int_0^{2\pi}(|D|\sG)\,A\,d\varphi-F\,\bigl[(2\rho-1)X-\rho\,(X\tr Q-Q(v,v))\bigr]\\
@@ -355,7 +355,7 @@ L_1(e_\omega,e_\omega)=\tfrac12\nu_qT^2+X\bigl(l_\omega+T\,\mean{g_\omega}+\sN[g
 \end{equation}
 To see this, let $X\alpha$, $X\beta$ and $X\gamma$ be the coefficients of $Q_{\tau\tau}$, $Q_{n\tau}$ and $Q_{nn}$ in $\sG$, without the term $2F[(1+X)\tr Q-Q(v,v)]$ of $\sG_F$, which does not depend on $\psi$; let $Xg_0$ be the part of $\sG$ without $Q$ minus its value at $X=0$, and $Xg_d$ the coefficient of $\det Q$ minus its value at $X=0$. The formulas for $g_0,\alpha,\beta,\gamma,g_d$ follow from \eqref{eq:E}, \eqref{eq:total} and the definition of $\sG_F$. The passage from $\alpha,\beta,\gamma$ to $g_{11},g_{22},g_{12}$ is the change of the basis from $(\tau,n)$ to $(e_1,e_2)$. Terms that do not depend on $\psi$ are annihilated by $|D|$. The term $2F[(1+X)\tr Q-Q(v,v)]$ contributes $2F\tr Q+2FX\,Q(e_2,e_2)$ to $\mean\sG$, the third term in \eqref{eq:L} contributes $-(2\rho-1)FX+\rho FX\,Q(e_2,e_2)$, and the other terms in \eqref{eq:l} come from \eqref{eq:loc1} and \eqref{eq:loc2}.
 
-All functions in \eqref{eq:g} and \eqref{eq:l} are smooth up to $X=0$. Moreover, $\sG$ is, for fixed $Q$, a smooth function of $\rho,a,b$, and $a=\scal v\tau$, $b=\scal vn$. So $L_0,L_1,L_2$ are continuous functions of $(\rho,v,A)$, uniformly on bounded sets, if we use the maximum norm for $A$.
+All functions in \eqref{eq:g} and \eqref{eq:l} are smooth up to $X=0$. Moreover, $\sG$ is, for fixed $Q$, a smooth function of $\rho,a,b$, and $a=\scal v\tau$, $b=\scal vn$. So $L_0,L_1,L_2$ are continuous functions of $(\rho,v,A)$, uniformly on bounded sets, if we use the supremum norm for $A$.
 
 \subsection{The choice of the multipliers}
 From now on the multipliers are those of Table~\ref{tab:cert}; the numbers are also in the ancillary file \texttt{certificate.txt}.
@@ -379,7 +379,7 @@ $F$ & $0$ & $1853438$ & $0$ & $-24485$ & & & & &
 
 \section{The planar problem}\label{sec:planar}
 
-Let $K$ be an origin-symmetric convex body with $\per_K\equiv2\pi$ that is not the unit ball. Let $\theta\in\Sp$, let $\tau\perp\theta$ be a unit vector, and let $E$ be the plane of $\theta$ and $\tau$ with the coordinates $(Z,Y)\leftrightarrow Z\theta+Y\tau$. Let $\rho(r)$ be the radius of $K\cap E$ in the direction $\cos r\,\theta+\sin r\,\tau$, $\rho_0=\rho(0)$ and $E_1=(\rho_0,0)$. The function $\rho(r)$ has the period $\pi$, and
+Let $K$ be an origin-symmetric convex body with $\per_K\equiv2\pi$. Let $\theta\in\Sp$, let $\tau\perp\theta$ be a unit vector, and let $E$ be the plane of $\theta$ and $\tau$ with the coordinates $(Z,Y)\leftrightarrow Z\theta+Y\tau$. Let $\rho(r)$ be the radius of $K\cap E$ in the direction $\cos r\,\theta+\sin r\,\tau$, $\rho_0=\rho(0)$ and $E_1=(\rho_0,0)$. The function $\rho(r)$ has the period $\pi$, and
 \begin{equation}\label{eq:length}
 \int_0^\pi\sqrt{\rho^2+\rho'^2}\,dr=\pi .
 \end{equation}
@@ -459,7 +459,7 @@ For a convex arc $\Gamma\subset\cR$ from $E_1$ to $E_2$ let $\sg(\Gamma)=\int_0^
 
 \emph{Step 1: the vertices can be put on the circle $|W|=M$.} Consider all such polygons in $\cR$ with at most $k$ vertices $W_i$. This is a compact set, and $\sg-\lambda\se$ is continuous on it. Among the minimizers we take one with the smallest number of vertices. Suppose that some vertex $W_i$ is not on the circle.
 
-(i) Fix the directions of all vertices, and move $W_i$ on its ray. On the edges at $W_i$, $\rho_\Gamma(r)=\sin(\beta'-\alpha')\bigl(\frac{\sin(\beta'-r)}d+\frac{\sin(r-\alpha')}{d'}\bigr)^{-1}$, where $\alpha'$, $\beta'$ are the directions of the end points and $d$, $d'$ their distances from $0$. This is a concave function of $d=|W_i|$. The length is a convex function of $d$. So $\sg-\lambda\se$ is concave in $d$. The admissible $d$ form an interval. At its lower end $W_i$ lies on the segment $W_{i-1}W_{i+1}$, where $W_0=E_1$ and $W_{k+1}=E_2$. At its upper end a neighbouring vertex becomes flat, or $|W_i|=M$, or $i=k$ and $W_k\in\ell_+$, or $i=1$ and $W_1\in\ell_-$. (If $W_i\in\ell_+$, then $W_{i+1},\dots,W_k$ lie on the segment $W_iE_2$, so $i=k$; the same holds for $\ell_-$.) If $d$ is an interior point of the interval, then the function, which is concave and has a minimum there, is constant, and at the lower end of the interval there is a minimizer with fewer vertices, a contradiction. If $d$ is the upper end and a neighbour is flat, we have a contradiction as well. So $W_i=W_k\in\ell_+$ or $W_i=W_1\in\ell_-$.
+(i) Fix the directions of all vertices, and move $W_i$ on its ray. On the edges at $W_i$, $\rho_\Gamma(r)=\sin(\beta'-\alpha')\bigl(\frac{\sin(\beta'-r)}d+\frac{\sin(r-\alpha')}{d'}\bigr)^{-1}$, where $\alpha'$, $\beta'$ are the directions of the end points and $d$, $d'$ their distances from $0$. This is a concave function of $d=|W_i|$. The length is a convex function of $d$. So $\sg-\lambda\se$ is concave in $d$. The admissible $d$ form an interval. At its lower end $W_i$ lies on the segment $W_{i-1}W_{i+1}$, where $W_0=E_1$ and $W_{k+1}=E_2$. At its upper end a neighbouring vertex becomes flat, or $|W_i|=M$, or $i=k$ and $W_k\in\ell_+$, or $i=1$ and $W_1\in\ell_-$. (If $W_i\in\ell_+$, then $W_{i+1},\dots,W_k$ lie on the segment $W_iE_2$, so $i=k$; the same holds for $\ell_-$.) If $d$ is the lower end of the interval, then $W_i$ can be omitted, which contradicts the choice of the minimizer. If $d$ is an interior point, then the function, which is concave and has a minimum there, is constant, and at the lower end of the interval there is a minimizer with fewer vertices, a contradiction. If $d$ is the upper end and a neighbour is flat, we have a contradiction as well. So $W_i=W_k\in\ell_+$ or $W_i=W_1\in\ell_-$.
 
 (ii) Let $W_k\in\ell_+$. We move $W_k$ along $\ell_+$. Let $W_{k-1}=(Z_p,Y_p)$ and $Y=Y(W_k)$. The line $\ell_+$ meets the axis $Y=0$ at $-\rho_0$. If $k\ge2$, the part of $\sg$ that depends on $W_k$ is
 \[
@@ -507,14 +507,14 @@ Some values of the lower bound $\ell(\rho_0)=\ell_i+k_i(\rho_0-c_i)$ and of the 
 \begin{array}{c|ccccc}
 \rho_0&0.6&0.8&1&1.1&1.2\\\hline
 \text{lower}&0.21&-0.28&-1.12&-1.67&-2.16\\
-\text{upper}&1.09&0.73&0.06&-0.42&-1.03
+\text{upper}&1.09&0.73&0.05&-0.43&-1.03
 \end{array}
 \]
-For $\rho_0=1$ the rhombus with the vertices $\pm(1,0)$, $\pm(0,M_0)$ has $\cA=2\log\frac{M_0}2=-1.003\ldots$
+For $\rho_0=1$ the rhombus with the vertices $\pm(1,0)$, $\pm(0,M_0)$ has $\cA=2\log\frac{M_0}2=-1.0028\ldots$
 
 \section{The inequalities at single points}\label{sec:point}
 
-For $\rho\in I_i$ let $\ell(\rho)=\ell_i+k_i(\rho-c_i)$ and $A^+(\rho,a)=\mu_i\pi-2\rho\log\cD(\mu_i,|a|)$, where $\mu_1,\dots,\mu_{127}$ are the positive numbers in the ancillary file \texttt{mu\_table.txt}. (If $\rho$ is a common end point of two intervals, both choices are allowed.) We call a triple $(\rho,v,A)$ of a number $\rho$, a vector $v\in\theta^\perp$ and a bounded function $A$ with the period $\pi$ \emph{admissible} if
+For $\rho\in I_i$ let $\ell(\rho)=\ell_i+k_i(\rho-c_i)$ and $A^+(\rho,a)=\mu_i\pi-2\rho\log\cD(\mu_i,|a|)$, where $\mu_1,\dots,\mu_{127}$ are the positive numbers in the ancillary file \texttt{mu\_table.txt}. (If $\rho$ is a common end point of two intervals, both choices are allowed.) We call a triple $(\rho,v,A)$ of a number $\rho$, a vector $v\in\theta^\perp$ and a bounded measurable function $A$ with the period $\pi$ \emph{admissible} if
 \begin{equation}\label{eq:adm}
 0.577\le\rho\le M_0,\qquad|v|\le\xm(\rho),\qquad\ell(\rho)\le A(\varphi)\le A^+(\rho,\scal v{\tau_\varphi})\quad\text{for all }\varphi .
 \end{equation}
@@ -563,7 +563,7 @@ The program confirms \eqref{eq:finite} on all rectangles; see Section~\ref{sec:c
 
 \section{The end of the proof}\label{sec:end}
 
-Let $K$ be an origin-symmetric convex body with $\per_K\equiv2\pi$, and suppose that $K$ is not the unit ball. For $\eps>0$ let $\eta_\eps$ be a smooth probability density on $SO(3)$ that is supported in the rotations by angles at most $\eps$, and
+Let $K$ be an origin-symmetric convex body with $\per_K\equiv2\pi$. For $\eps>0$ let $\eta_\eps$ be a smooth probability density on $SO(3)$ that is supported in the rotations by angles at most $\eps$, and
 \[
 p_\eps(z)=\int_{SO(3)}p(U^{-1}z)\,\eta_\eps(U)\,dU .
 \]
@@ -588,7 +588,7 @@ The first integral on the right tends to $0$ as $\eps\to0$, since $k$ is smooth 
 \begin{equation}\label{eq:parts}
 \int_{\Sp}F(y)\,\bigl[X\tr(\nabla^2f+fg)-(\nabla^2f+fg)(v,v)\bigr]\,d\sigma=\int_{\Sp}f\,\bigl\{2FX-F'\,H(Jv,Jv)-2F\det H\bigr\}\,d\sigma .
 \end{equation}
-Indeed, the left side is $\int F\,(\nabla^2f+fg)(Jv,Jv)$. The vector fields $V=FJv$ and $W=Jv$ are divergence free. So $\int F\,\nabla^2f(Jv,Jv)=-\int V^i(\nabla_iW^j)\nabla_jf=\int f\,\{\nabla_jV^i\,\nabla_iW^j+V^i\nabla_j\nabla_iW^j\}$. Here $V^i\nabla_j\nabla_iW^j=\Ric(V,W)=FX$, and, since $JH$ has the trace $0$ and the determinant $\det H$, $\nabla_jV^i\,\nabla_iW^j=F'\scal v{JHJv}+F\tr((JH)^2)=-F'H(Jv,Jv)-2F\det H$. By \eqref{eq:parts} with $y=y_\eps$, $f=\rho_{\eps'}-\rho_\eps$, by \eqref{eq:Q} and \eqref{eq:mass}, the error is at most $C\|\rho_{\eps'}-\rho_\eps\|_\infty$.
+Indeed, the left side is $\int F\,(\nabla^2f+fg)(Jv,Jv)$. The vector fields $V=FJv$ and $W=Jv$ are divergence free. So $\int F\,\nabla^2f(Jv,Jv)=-\int V^i(\nabla_iW^j)\nabla_jf=\int f\,\{\nabla_jV^i\,\nabla_iW^j+V^i\nabla_j\nabla_iW^j\}$. Here $V^i\nabla_j\nabla_iW^j=\Ric(V,W)=FX$, and, since $JH$ has the trace $0$ and the determinant $\det H$, $\nabla_jV^i\,\nabla_iW^j=F'\scal v{JHJv}+F\tr((JH)^2)=-F'H(Jv,Jv)-2F\det H$. By \eqref{eq:parts} with $y=y_\eps$, $f=\rho_{\eps'}-\rho_\eps$, by \eqref{eq:Q}, \eqref{eq:detH} and \eqref{eq:mass}, the error is at most $C\|\rho_{\eps'}-\rho_\eps\|_\infty$.
 
 To the left side of \eqref{eq:Geps} we apply Lemma~\ref{lem:pairing} with this $w$. In the term $w(\theta)\mean{\sG_\eps}$ we replace $w(\theta)=\rho_{\eps'}(\theta)-1$ by $\rho_\eps(\theta)-1$. As $|\sG_\eps|\le C(1+\tr Q_\eps+\det Q_\eps)$, the error is again at most $C\|\rho_{\eps'}-\rho_\eps\|_\infty$. By \eqref{eq:Nrho} for $\rho_\eps$ and by \eqref{eq:loc1} and \eqref{eq:loc2} for $K_\eps$ we obtain
 \[
@@ -608,7 +608,7 @@ As noted at the end of Section~\ref{sec:structure}, $L_0$, $L_1$ and $L_2$ are u
 \[
 \int_{\Sp}\widetilde L_{\eps,\eps'}\,d\sigma\ge2^{-9}\int_{\Sp}X_\eps\,d\sigma-C\eta .
 \]
-As $\eps\to0$, $\int X_\eps\to\int X$. With \eqref{eq:limit} we get $\int_{\Sp}|\nabla\log\rho|^2\,d\sigma\le C\eta$ for every $\eta>0$. So $\rho$ is constant, and $K$ is a ball. Since $\per_K\equiv2\pi$, it is the unit ball, contrary to our assumption. This proves Theorem~\ref{thm:main}.\qed
+As $\eps\to0$, $\int X_\eps\to\int X$. With \eqref{eq:limit} we get $\int_{\Sp}|\nabla\log\rho|^2\,d\sigma\le C\eta$ for every $\eta>0$. So $\rho$ is constant, and $K$ is a ball. This proves Theorem~\ref{thm:main}.\qed
 
 \begin{remark}
 Convexity is used three times: in $Q\ge0$, in the a priori bounds of Lemma~\ref{lem:apriori}, and in the planar problem. The symmetry of $K$ is used for the inversion of the Funk transform and for the symmetry of the planar curves.
@@ -629,9 +629,9 @@ Proposition~\ref{prop:point}, that is, \eqref{eq:finite} & \texttt{verify\_point
 \end{tabular}
 \end{table}
 
-\emph{Arithmetic.} The two C++ programs use intervals whose end points are double precision numbers. The rounding mode is ``upward'', except inside the calls of library functions, and an interval $[p,q]$ is stored as the pair $(-p,q)$; so both end points of sums, differences, products, quotients and square roots are rounded outwards. The functions $\log$, $\sin$ and $\cos$ are used only in \texttt{verify\_lower.cpp}; they are taken from the C library, whose error is documented to be at most one unit in the last place, and the results are widened by four units in the last place on both sides. The tables for \texttt{verify\_point.cpp} are computed in ball arithmetic with $100$ bits with the library Arb \cite{Joh17} through its Python interface python-flint. The multipliers are represented exactly, and a decimal number in the tables stands for the nearest double precision number. Choices that are made in floating point arithmetic ($\lambda$, the order of the bisections) do not influence the validity of the proof.
+\emph{Arithmetic.} The two C++ programs use intervals whose end points are double precision numbers. The rounding mode is ``upward'', except inside the calls of library functions, and an interval $[p,q]$ is stored as the pair $(-p,q)$; so both end points of sums, differences, products, quotients and square roots are rounded outwards. The functions $\log$, $\sin$ and $\cos$ are used only in \texttt{verify\_lower.cpp}; they are taken from the C library, whose error is documented to be at most one unit in the last place, and the results are widened by four units in the last place on both sides. After the start of the programs the rounding mode is changed only around these calls. If \texttt{verify\_lower.cpp} is compiled without optimization (\texttt{-O0}), so that no operation is moved across a change of the rounding mode, it confirms \eqref{eq:twoconds} with the same numbers of rectangles and boxes. The tables for \texttt{verify\_point.cpp} are computed in ball arithmetic with $100$ bits with the library Arb \cite{Joh17} through its Python interface python-flint. The multipliers are represented exactly, and a decimal number in the tables stands for the nearest double precision number. Choices that are made in floating point arithmetic ($\lambda$, the order of the bisections) do not influence the validity of the proof.
 
-\emph{How to run the programs.} The script \texttt{run\_all.sh} compiles the programs (with the compiler options \texttt{-frounding-math} and \texttt{-ffp-contract=off}, which are necessary), computes the tables and carries out both verifications. This takes a few minutes of processor time; we used the compiler GCC~13.3 and python-flint~0.9.0 on an x86-64 processor. The last line of each output file begins with the word \texttt{VERIFIED}. The folder \texttt{tests} contains checks that are not part of the proof: a comparison of the formulas \eqref{eq:g}, \eqref{eq:l} and \eqref{eq:L012} with the definitions \eqref{eq:G} and \eqref{eq:L}, a numerical test of Proposition~\ref{prop:total} for a body without further symmetry, an evaluation of the left sides of \eqref{eq:finite} by a separate program at $4000$ random points, where they are at least $0.0110$, $0.0154$ and $0.0200$, and a second verification of \eqref{eq:finite} with midpoint-radius arithmetic and another treatment of the cells.
+\emph{How to run the programs.} The script \texttt{run\_all.sh} compiles the programs (with the compiler options \texttt{-frounding-math} and \texttt{-ffp-contract=off}, which are necessary), computes the tables and carries out both verifications. This takes a few minutes of processor time; we used the compiler GCC~13.3 and python-flint~0.9.0 on an x86-64 processor. The last line of the output of each of the two C++ programs begins with the word \texttt{VERIFIED}. The folder \texttt{tests} contains checks that are not part of the proof: a comparison of the formulas \eqref{eq:g}, \eqref{eq:l} and \eqref{eq:L012} with the definitions \eqref{eq:G} and \eqref{eq:L}, a numerical test of Proposition~\ref{prop:total} for a body without further symmetry, an evaluation of the left sides of \eqref{eq:finite} by a separate program at $4000$ random points, where they are at least $0.0110$, $0.0154$ and $0.0200$, and a second verification of \eqref{eq:finite} with midpoint-radius arithmetic and another treatment of the cells.
 
 \subsection*{Acknowledgments}
 The proofs in this paper were generated using Grok Bot using Grok Build.
@@ -640,7 +640,7 @@ The proofs in this paper were generated using Grok Bot using Grok Build.
 
 \bibitem[ANRY23]{ANRY23} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin and V.~Yaskin, \emph{Analysis and geometry near the unit ball: proofs, counterexamples, and open questions}, in: Harmonic Analysis and Convexity (A.~Koldobsky and A.~Volberg, eds.), Adv. Anal. Geom. \textbf{9}, De Gruyter, Berlin, 2023, 445--468.
 
-\bibitem[CSP]{CSP} Curated by Paata Ivanisvili, \emph{Perimeters of central sections near the ball: local uniqueness, bodies of revolution, and non-convex examples}, companion paper, version~2, 2026.
+\bibitem[CSP]{CSP} Curated by Paata Ivanisvili, \emph{Perimeters of central sections near the ball: local uniqueness, bodies of revolution, and non-convex examples}, companion paper, version~2.1, 2026.
 
 \bibitem[Gar06]{Gar06} R.~J.~Gardner, \emph{Geometric Tomography}, 2nd ed., Encyclopedia Math. Appl. \textbf{58}, Cambridge Univ. Press, Cambridge, 2006.
 
