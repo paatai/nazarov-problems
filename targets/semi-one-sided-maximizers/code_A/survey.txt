@@ -66,3 +66,32 @@ K=[3, 6, 14] M=0.5: U=2.8824 U/(1+sqrt(n/M))=0.8356 V/Lambda=0.61765 logcost-log
 K=[3, 6, 14] M=1: U=2.3333 U/(1+sqrt(n/M))=0.8541 V/Lambda=0.48837 logcost-logD=-0.63500 atoms=3 off=0 freq=5.14
 K=[3, 6, 14] M=2: U=1.7950 U/(1+sqrt(n/M))=0.8068 V/Lambda=0.35664 logcost-logD=-0.96149 atoms=4 off=0 freq=5.66
 K=[3, 6, 14] M=4: U=1.4420 U/(1+sqrt(n/M))=0.7728 V/Lambda=0.23748 logcost-logD=-1.38212 atoms=3 off=0 freq=5.88
+K=[4, 5, 8] M=0.5: U=2.8823 U/(1+sqrt(n/M))=0.8356 V/Lambda=0.61765 logcost-logD=-0.37206 atoms=4 off=0 freq=5.18
+K=[4, 5, 8] M=1: U=2.3333 U/(1+sqrt(n/M))=0.8541 V/Lambda=0.48837 logcost-logD=-0.63500 atoms=4 off=0 freq=6.86
+K=[4, 5, 8] M=2: U=1.7950 U/(1+sqrt(n/M))=0.8068 V/Lambda=0.35664 logcost-logD=-0.96149 atoms=8 off=0 freq=7.55
+K=[4, 5, 8] M=4: U=1.4420 U/(1+sqrt(n/M))=0.7728 V/Lambda=0.23748 logcost-logD=-1.38212 atoms=4 off=0 freq=7.84
+K=[6, 15, 17, 21, 24] M=0.5: U=2.7851 U/(1+sqrt(n/M))=0.6691 V/Lambda=0.25618 logcost-logD=-1.10465 atoms=12 off=0 freq=13.74
+K=[6, 15, 17, 21, 24] M=1: U=2.2742 U/(1+sqrt(n/M))=0.7028 V/Lambda=0.13327 logcost-logD=-1.81258 atoms=12 off=0 freq=18.37
+K=[6, 15, 17, 21, 24] M=2: U=1.7763 U/(1+sqrt(n/M))=0.6882 V/Lambda=0.05589 logcost-logD=-2.71168 atoms=12 off=0 freq=20.24
+K=[6, 15, 17, 21, 24] M=4: U=1.4580 U/(1+sqrt(n/M))=0.6884 V/Lambda=0.01880 logcost-logD=-3.84068 atoms=12 off=0 freq=21.06
+K=[8, 19, 20] M=0.5: U=1.8397 U/(1+sqrt(n/M))=0.5333 V/Lambda=0.34776 logcost-logD=-0.72196 atoms=20 off=0 freq=7.07
+K=[8, 19, 20] M=1: U=1.8000 U/(1+sqrt(n/M))=0.6588 V/Lambda=0.20930 logcost-logD=-1.35254 atoms=20 off=0 freq=16.00
+K=[8, 19, 20] M=2: U=1.5268 U/(1+sqrt(n/M))=0.6863 V/Lambda=0.11241 logcost-logD=-2.03517 atoms=17 off=0 freq=17.40
+K=[8, 19, 20] M=4: U=1.4056 U/(1+sqrt(n/M))=0.7533 V/Lambda=0.06379 logcost-logD=-2.68385 atoms=16 off=0 freq=10.89
+K=[2, 7, 9] M=0.5: U=2.3741 U/(1+sqrt(n/M))=0.6882 V/Lambda=0.50717 logcost-logD=-0.47214 atoms=5 off=0 freq=4.96
+K=[2, 7, 9] M=1: U=1.9615 U/(1+sqrt(n/M))=0.7179 V/Lambda=0.32966 logcost-logD=-0.94121 atoms=6 off=0 freq=7.09
+K=[2, 7, 9] M=2: U=1.5452 U/(1+sqrt(n/M))=0.6946 V/Lambda=0.17490 logcost-logD=-1.59906 atoms=7 off=0 freq=8.24
+K=[2, 7, 9] M=4: U=1.3806 U/(1+sqrt(n/M))=0.7399 V/Lambda=0.08874 logcost-logD=-2.34471 atoms=6 off=0 freq=6.49
+K=[3, 8, 15, 16] M=0.5: U=2.8823 U/(1+sqrt(n/M))=0.7529 V/Lambda=0.40191 logcost-logD=-0.72715 atoms=16 off=0 freq=10.35
+K=[3, 8, 15, 16] M=1: U=2.3333 U/(1+sqrt(n/M))=0.7778 V/Lambda=0.25926 logcost-logD=-1.20800 atoms=8 off=0 freq=13.71
+K=[3, 8, 15, 16] M=2: U=1.7950 U/(1+sqrt(n/M))=0.7435 V/Lambda=0.14366 logcost-logD=-1.81693 atoms=8 off=0 freq=15.11
+K=[3, 8, 15, 16] M=4: U=1.4420 U/(1+sqrt(n/M))=0.7210 V/Lambda=0.06649 logcost-logD=-2.61018 atoms=16 off=0 freq=15.68
+K=[24] M=0.5: U=2.0000 U/(1+sqrt(n/M))=0.8284 V/Lambda=1.00000 logcost-logD=0.00000 atoms=24 off=0 freq=12.00
+K=[24] M=1: U=1.8000 U/(1+sqrt(n/M))=0.9000 V/Lambda=1.00000 logcost-logD=0.00000 atoms=24 off=0 freq=19.20
+K=[24] M=2: U=1.4706 U/(1+sqrt(n/M))=0.8614 V/Lambda=1.00000 logcost-logD=0.00000 atoms=24 off=0 freq=22.59
+K=[24] M=4: U=1.2462 U/(1+sqrt(n/M))=0.8308 V/Lambda=1.00000 logcost-logD=0.00000 atoms=24 off=0 freq=23.63
+K=[1, 6, 9] M=0.5: U=2.3081 U/(1+sqrt(n/M))=0.6691 V/Lambda=0.42332 logcost-logD=-0.63876 atoms=9 off=0 freq=4.70
+K=[1, 6, 9] M=1: U=2.1247 U/(1+sqrt(n/M))=0.7777 V/Lambda=0.29903 logcost-logD=-1.07869 atoms=9 off=0 freq=7.29
+K=[1, 6, 9] M=2: U=1.6975 U/(1+sqrt(n/M))=0.7630 V/Lambda=0.19489 logcost-logD=-1.53783 atoms=9 off=0 freq=8.43
+K=[1, 6, 9] M=4: U=1.3773 U/(1+sqrt(n/M))=0.7381 V/Lambda=0.11167 logcost-logD=-2.11367 atoms=9 off=0 freq=8.82
+cases 96; max U/(1+sqrt(n/M)) = 1.0886; max V/Lambda = 1.000000; max(log cost - log D) = 1.42e-14; cases with touching points off the support: 0; max atoms/maxK = 1.000

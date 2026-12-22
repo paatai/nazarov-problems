@@ -48,3 +48,28 @@ if __name__ == '__main__':
             ok &= closed(a, v) and ell(a, v) == l(x, y) and area(a, v) == A(x, y)
         print(name, 'directions', dirs(a), 'chi(u_j) =', [str(complex(W(3 * (q // 15)))) for q in dirs(a)], ' sides, l, A exact:', ok)
         assert ok
+
+    # multiples of 20 (floating point): the formulas of 3.5 and the discriminant in 3.12
+    import math, random
+    import numpy as np
+    from brute_2p import geometry
+    random.seed(6)
+    z, c = 2 * math.cos(math.radians(80)), 2 * math.cos(math.radians(20))
+    d, S, C = geometry((60, 80, 120, 100))
+    err = abs(z ** 3 - 3 * z + 1) + abs(c - 2 + z * z)
+    for _ in range(100):
+        s3, s4 = random.random(), random.random()
+        s1, s2 = S[0] @ [s3, s4], S[1] @ [s3, s4]
+        T, q = s1 + s4, s2 - s3
+        err = max(err, abs(3 * s3 - (1 - z * z) * T + (2 - z) * q), abs(3 * s4 - (1 + z) * T - (1 - z * z) * q),
+                  abs(T * T - q * q - 3 * (C @ [s3 * s3, s3 * s4, s4 * s4])))
+    print('(60,80,120,100): 3 s3, 3 s4 and T^2 - q^2 = 3A in terms of T, q: maximal error %.1e' % err)
+    for a in ((20, 80, 120, 140), (20, 80, 140, 120)):
+        d, S, C = geometry(a)
+        l = np.array([(-1.0) ** (x // 20) for x in d]) @ S
+        err = 0
+        for n in range(2, 30):
+            for N in range(1, n + 1):
+                q = 9 * n * C - N * N * np.array([l[0] ** 2, 2 * l[0] * l[1], l[1] ** 2])
+                err = max(err, abs(q[1] ** 2 - 4 * q[0] * q[2] - 36 * (c - 1) ** 2 * n * (3 * n - 2 * N * N)) / n ** 2 / N ** 2)
+        print(a, 'disc(9nA - N^2 l^2) = 36 (2cos20 - 1)^2 n (3n - 2N^2): maximal relative error %.1e' % err)

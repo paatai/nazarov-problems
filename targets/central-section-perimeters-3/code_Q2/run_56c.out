@@ -1,0 +1,11 @@
+level 0: dv=1/32, 1767 cells, 261 subdivided
+level 1: dv=1/64, 934 cells, 121 subdivided
+level 2: dv=1/128, 334 cells, 92 subdivided
+level 3: dv=1/256, 234 cells, 62 subdivided
+level 4: dv=1/512, 154 cells, 52 subdivided
+level 5: dv=1/1024, 118 cells, 29 subdivided
+level 6: dv=1/2048, 47 cells, 0 subdivided
+mu_*=0.5601, L = table - 0.08001, part 0 of 1: 3588 cells; ALL PROVED
+Q0 >= 0.00201 on all cells of this part (smallest value near rho=0.6899, X=0.5249)
+Q1 >= 0.00201 on all cells of this part (smallest value near rho=0.7699, X=0.6488)
+Q2 >= 0.00289 on all cells of this part (smallest value near rho=1.1401, X=2.9551)

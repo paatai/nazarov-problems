@@ -6,7 +6,7 @@ from lp import Fam, sigf_v, betaf, NF, phi
 certf,tab,e,mu,ncell=sys.argv[1],sys.argv[2],float(sys.argv[3]),float(sys.argv[4]),int(sys.argv[5])
 L=[l for l in open(certf) if l[0]!='#']; t=L[0].split(); var=t[0]; spec=tuple(int(z) for z in t[1:]); fam=Fam(*spec); x=np.array([float(z) for z in L[1:] if z.strip()]); assert len(x)==fam.n
 T=np.array([[float(z) for z in l.split()] for l in open(tab) if l[0]!='#']); Lf=lambda r:np.interp(r,T[:,0],T[:,1])-e
-env=dict(os.environ,QDUMP='cells_e2e.txt'); out=subprocess.run(['./qcheck3',certf,tab,str(e),str(mu),'0','1','0.002'],capture_output=True,text=True,env=env).stdout; print(out.split('\n')[-5])
+env=dict(os.environ,QDUMP='cells_e2e.txt'); out=subprocess.run(['./qcheck3',certf,tab,str(e),str(mu),'0','1',os.environ.get('TGT','0.002')],capture_output=True,text=True,env=env).stdout; print(out.split('\n')[-5])
 C=np.loadtxt('cells_e2e.txt'); rng=np.random.default_rng(3); M=np.sqrt(np.pi**2/4-1); nn=viol=0; gaps=[[],[],[]]
 def wrows(y,X):
     'rows for the variable w: chain rule through a change of the basis functions (powers of w=rho-1), done numerically by a Taylor basis change in y at the point'

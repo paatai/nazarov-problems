@@ -26,7 +26,9 @@ def part1():
             # d = 3
             gb = lambda r: E(3, lambda t: g(r * t)); v = lambda r: E(3, lambda t: G(r * t))
             W = g(S) - gb(S); D = lambda t: gb(S) - gb(S * t)
-            sub = lambda F: quad(lambda a: F(sin(a)) * sin(a) / cos(a) ** 2, [0, mpf(1) / 2, 1, mpf(3) / 2 - mpf(1) / 20, pi / 2 - mpf(1) / 1000])      # k'(t) dt = sin a / cos^2 a da
+            top = mpf(1) / 1000                                       # the integrands have a finite limit at a = pi/2; the last piece by the rectangle rule (error O(top^2))
+            Q = lambda f: quad(f, [mpf(1) / 10 ** 6, mpf(1) / 2, 1, mpf(3) / 2 - mpf(1) / 20, pi / 2 - top]) + top * f(pi / 2 - top)
+            sub = lambda F: Q(lambda a: F(sin(a)) * sin(a) / cos(a) ** 2)       # k'(t) dt = sin a / cos^2 a da
             mp.dps = 18
             e1 = abs(W - sub(D)); R = sub(lambda t: D(t) * v(S * t))
             # B V(g) with the first form of (6.2): B h = h + int theta h (S t) k(t) dt / t
@@ -49,8 +51,8 @@ def part1():
             Vd = lambda r: E(5, lambda t: g(r * t) ** 2) - g5(r) ** 2; thVd = lambda r: 2 * (E(5, lambda t: g(r * t) * G(r * t)) - g5(r) * v5(r))
             e3 = abs(Vd(S) + thVd(S) / 2 - Y(S))
             e4 = Y(S) - v5(S) ** 2 / 4
-            BY = quad(lambda a: (Y(S) - Y(S * sin(a))) * sin(a) / cos(a) ** 2, [mpf(1) / 10 ** 6, mpf(1) / 2, 1, mpf(3) / 2 - mpf(1) / 20, pi / 2 - mpf(1) / 1000]) + Y(S)
-            r = W5 ** 2 - mpf(3) / 2 * quad(lambda a: sin(a) ** 3 * D5(sin(a)) ** 2 / cos(a) ** 4, [mpf(1) / 10 ** 6, mpf(1) / 2, 1, mpf(3) / 2 - mpf(1) / 20, pi / 2 - mpf(1) / 1000])
+            BY = Q(lambda a: (Y(S) - Y(S * sin(a))) * sin(a) / cos(a) ** 2) + Y(S)
+            r = W5 ** 2 - mpf(3) / 2 * Q(lambda a: sin(a) ** 3 * D5(sin(a)) ** 2 / cos(a) ** 4)
             print(f"   d=5: |(1+theta/2)V_5 - A_3[(g-c)^2]| = {float(e3):.1e}; A_3[(g-c)^2] - v^2/4 = {float(e4):.4f} >= 0; |B_5 V_5 - formula (7.2)| = {float(abs(BY - r)):.1e}")
             mp.dps = 40
 
@@ -72,7 +74,9 @@ def part2():
         K = 420; A, a, mu, L0 = series(d, K)
         print(f"2. d={d}: A = {float(A):.6f}, all a_k > 0 for k <= {K}: {all(x > 0 for x in a[1:])}, a_1..a_4 = {[round(float(x), 5) for x in a[1:5]]}, a_{K}/a_{K - 1} = {float(a[K] / a[K - 1]):.5f}")
         mp.dps = 25
-        for S in (mpf("0.2"), mpf("0.5"), mpf("0.8"), mpf("0.93")):
+        radius = min(1.0, float(abs(a[K - 1] / a[K])))               # radius of convergence in S^2 (d = 5, 6: a zero of W at a negative S^2, see global_solution.py)
+        for S in (mpf("0.2"), mpf("0.5"), mpf("0.75"), mpf("0.8"), mpf("0.93")):
+            if radius < 0.99 and float(S * S) > 0.95 * radius: continue
             g = lambda z: A * log(z) + sum(a[k] * z ** (2 * k) for k in range(K, 0, -1))
             G = A + sum(2 * k * a[k] * S ** (2 * k) for k in range(1, K + 1)); v = A + sum(2 * k * mu[k] * a[k] * S ** (2 * k) for k in range(1, K + 1))
             W = -A * L0 + sum((1 - mu[k]) * a[k] * S ** (2 * k) for k in range(1, K + 1))

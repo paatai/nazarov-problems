@@ -1,0 +1,8 @@
+k'(t) = t (1-t^2)^(-3/2): 0
+(t k')'/2 - k' = (3/2) t^3 (1-t^2)^(-5/2)  [formula (7.2), d = 5]: 0
+int_0^1 k dt/t = log 2: 0
+(F4), all m: d/dr[N^m q] = 2 m x N^(m-1) p q G + d/dy[N^m X_G], divided by N^(m-1): 0
+X_H' = q_H: 0   p_H = -y^2 (H/y)': 0   p_H' = -y H'': 0
+Lemma 2: N_H(S) = -2 e S (1-S^2) (F'(S) - mean) + O(e^2): 0   N_1 at y = S: 0
+N_1 = x - (y-(1-x) tau)^2 - x (1-x) tau^2: 0
+(7.1) kernels, d = 6, 7, 8: [0, 0, 0] ; for d = 5 numerically at S = 0.7, z = 0.3: 0.0

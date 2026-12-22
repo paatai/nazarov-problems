@@ -86,6 +86,8 @@ if __name__ == '__main__':
         F = {k: form(a, k) for k in (1, 5, 7, 11)}
         dens = sorted({p for f in F.values() for c in f for v in c.x for p in factorint(v.denominator)})
         print(deg, 'directions', [15 * x for x in d], ' geometry check %.0e' % worst, ' primes in denominators of the forms:', dens)
+        base = sorted({p for k in (1, 5, 7, 11) for v in [x for u in shape(a, k)[1] for x in u] + shape(a, k)[2] for z in v.x for p in factorint(z.denominator)})
+        print('    primes in the denominators of q0, q1 and of the coefficients of A (all conjugates):', base)
         good = []
         for k, m in itertools.combinations((1, 5, 7, 11), 2):
             N = resultant(F[k], F[m]).norm()

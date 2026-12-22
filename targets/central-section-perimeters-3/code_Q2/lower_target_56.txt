@@ -1,5 +1,5 @@
 # Curated by Paata Ivanisvili
-# target for the planar lower bound with mu_*=0.56: rho0, L56(rho0); linear interpolation in rho0. Needed: a(S) > L56(rho0) - 0.06 for all S in S(rho0) (mu_*=0.56).
+# target for the planar lower bound with mu_*=0.56: rho0, L56(rho0); linear interpolation in rho0. Needed: a(S) > L56(rho0) - 0.10 for all S in S(rho0) (mu_*=0.56); see ../Q_CHECK.md, Section 1.
 0.5600000 0.7908
 0.5700000 0.7670
 0.5800000 0.7423

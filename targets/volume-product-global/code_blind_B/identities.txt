@@ -1,0 +1,7 @@
+kernel identities (H <-> mu_k^2, F <-> k(k+n-2)mu_k^2, lambda_4(t^4)=24/(n(n+2)(n+4)(n+6))): failures 0
+n=5: b_j>0 for 1<=j<=20000: True, max b_j/(n sqrt j)=0.226
+n=6: b_j>0 for 1<=j<=20000: True, max b_j/(n sqrt j)=0.376
+n=10: b_j>0 for 1<=j<=20000: True, max b_j/(n sqrt j)=0.677
+n=100: b_j>0 for 1<=j<=20000: True, max b_j/(n sqrt j)=1.083
+pointwise inequality: max of lhs-rhs over 72 points = -0.002035835908993343 (must be <= 0 up to rounding)
+ samples (psi-phi, slack): [(np.float64(0.0127), np.float64(0.00992)), (np.float64(0.01), np.float64(0.00788)), (np.float64(0.0111), np.float64(0.00971)), (np.float64(0.0193), np.float64(0.01981)), (np.float64(0.0176), np.float64(0.0157)), (np.float64(0.0055), np.float64(0.00437)), (np.float64(0.0118), np.float64(0.0129)), (np.float64(0.0318), np.float64(0.02012))]

@@ -1,0 +1,5 @@
+mu' 0.56 a_min 1.00676 : largest half perimeter over a<=a_min and all tilts 3.138861 (a 1.0068, kappa 0.099), pi = 3.141593
+mu' 0.58 a_min 0.98559 : largest half perimeter over a<=a_min and all tilts 3.141144 (a 0.9856, kappa 0.132), pi = 3.141593
+mu' 0.60 a_min 0.96439 : largest half perimeter over a<=a_min and all tilts 3.139059 (a 0.9644, kappa 0.132), pi = 3.141593
+mu' 0.61 a_min 0.95378 : largest half perimeter over a<=a_min and all tilts 3.138145 (a 0.9538, kappa 0.132), pi = 3.141593
+mu' 0.62 a_min 0.94318 : largest half perimeter over a<=a_min and all tilts 3.139101 (a 0.9432, kappa 0.165), pi = 3.141593

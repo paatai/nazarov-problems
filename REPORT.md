@@ -215,7 +215,9 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/boltzmann-shock-profiles-2/`
 - `targets/bonnesen-constant-2/` — N109: Two non-congruent convex bodies in ℝ³, near the ball, can have the same areas of maximal sections and of projections in every direction (Bonnesen's question of 1929; also in every odd dimension); N110: Constant maximal sections and projections (Bonnesen): open; with chords (ℝ³, question of Gardner) or hyperplane sections (3 ≤ d ≤ 6) through a fixed point instead, only balls
 - `targets/burkholder-heat-flow/`
+- `targets/busemann-petty-5-linear/`
 - `targets/busemann-petty-5-r3/`
+- `targets/busemann-petty-8-large-n/`
 - `targets/busemann-petty-8-small-n/`
 - `targets/cauchy-pv-zero-density/`
 - `targets/centroid-circumcentre-3/`

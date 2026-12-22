@@ -142,7 +142,7 @@ def run(d, S0, S1, ya, yb, eps_list, **kw):
                         e = c.copy(); e[j] += sg * h; Be = Body(pb, eps, e)
                         J[:, j] -= sg * np.array([Be.section(S * S, t) for S, t in zip(pb.Sc, taus)]) / (2 * h * pb.gam * eps ** 2)
                 sv = np.linalg.svd(J, compute_uv=False)
-            c = c - np.linalg.lstsq(J, r, rcond=1e-9)[0]
+            c = c - np.linalg.lstsq(J, r, rcond=1e-8)[0]
         ok = min(B.F[1]["p"].min(), B.F[-1]["p"].min(), B.F[1]["q"].min(), B.F[-1]["q"].min())
         dens = [np.concatenate([(B.F[sg]["p"] ** (d - 2) * B.F[sg]["q"]).ravel() for sg in (1, -1)])]
         inn = np.linspace(S0, S1, 29)[1:-1] + 0.0007; rin = [abs((pb.kap1 - B.M(S * S)) / (pb.gam * eps ** 2) - 1) for S in inn]
@@ -162,6 +162,6 @@ def run(d, S0, S1, ya, yb, eps_list, **kw):
 if __name__ == "__main__":
     E = (0.02, 0.01, 0.005, 0.0025)
     run(3, 0.42, 0.82, 0.08, 0.40, E)
-    run(3, 0.42, 0.82, 0.08, 0.40, (0.01,), nb=32, nc=19)
+    run(3, 0.42, 0.82, 0.08, 0.40, (0.01,), nb=26, nc=16)
     run(5, 0.45, 0.78, 0.10, 0.43, E)
     run(6, 0.45, 0.78, 0.10, 0.43, E)

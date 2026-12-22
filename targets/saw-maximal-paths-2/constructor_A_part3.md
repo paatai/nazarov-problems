@@ -64,9 +64,10 @@ Suppose that some u in S at distance > theta K from the boundary of S is not in 
 separates u (or a point of Ext J next to u) from infinity. The region that it cuts off contains u and has diameter >= theta K/2-1, against Step 2. Suppose that some u in D has distance > theta K from S. Take in the same way h such that the boundary of S enlarged by h (it lies in Q) has at most beta_1K sites in D. For a point o in D cap S one of the arcs of this curve in D is a chord that
 separates u from o; both parts of D have diameter >= theta K/4 (distance of u and of o from the chord), against Step 1. This proves (a); points of J are limits of points of D and of Ext J.
 
-*Step 4 ((NV)).* Let c_2' = c_0/(16 kappa_1). Let gamma be a chord with T(gamma°) <= 5. It has diameter <= 7w and at most 7w^2 sites (each closed run has at most w^2 sites). By Step 1 or Step 2 (K large) one of the parts, or the bounded part, call it R, has diameter r < c_2'K; let A be its side arc. Replace A by gamma: this gives a closed curve in Q (for Ext J, gamma stays in Q by (a) and (E2)), and minimality gives
-(2.3) T(A) <= T(gamma°)+kappa(|R|+7w^2).
-If T(A) > T(gamma°), then |R| >= K/(2 kappa_1), so r >= 50w for large K, and T(A) >= c_0(r-7w) >= c_0r/2 by (E2), while (2.3) gives T(A) <= 6+(kappa_1/K)(r+1)^2 <= 7+2 kappa_1c_2'r = 7+c_0r/8. This is false for large K. So T(A) <= T(gamma°). []
+*Step 4 ((NV)).* Let c_2' = c_0/(16 kappa_1). Let gamma be a chord with T(gamma°) <= 5. By (E1) a run of closed sites on a curve in Q has at most w^2 sites. So gamma has diameter <= 7w and at most 7w^2 sites, and an arc A of J has at most (T(A)+1)(w^2+1) sites. By Step 1 or Step 2 (K large) one of the parts, or the bounded part, call it R, has diameter r < c_2'K; let A be its side arc.
+Replace A by gamma: this gives a closed curve in Q (for Ext J, gamma stays in Q by (a) and (E2)). Only sites in R, on gamma and on A can change sides, so minimality gives
+(2.3) T(A) <= T(gamma°)+kappa(|R|+7w^2+(T(A)+1)(w^2+1)).
+Suppose T(A) > T(gamma°). As kappa w^2 -> 0, (2.3) implies kappa|R| >= 1/4 for large K (consider T(A) <= 20 and T(A) > 20 separately). So r >= 50w for large K, and T(A) >= c_0(r-7w) >= c_0r/2 by (E2). On the other hand (2.3) gives T(A) <= 7+2 kappa|R| <= 7+(2 kappa_1/K)(r+1)^2 <= 8+3 kappa_1c_2'r <= 8+c_0r/4 for large K. This is false for large r. So T(A) <= T(gamma°). []
 
 ## 3. Linking the ends of the pieces next to the curve
 Let J be a closed curve with (NV), and let E be one of the components of its complement. If E = Ext J, all points outside Q are identified to one open site "infinity"; so E is a disc in the sphere with finitely many sites in both cases. (By (3.1) and (E1) the links below stay near J and do not use this site; chords with at most 5 open sites do not reach it.) Let P = {p_1,...,p_{2k}}, k >= 1, be a set of open sites on J ("ports"), numbered in cyclic order. Let *pieces* be given: disjoint open paths without sites in E,
@@ -96,6 +97,9 @@ Let u_1,...,u_m be the sites of zeta that are on J or blocked, or points where z
 Join y_i to y_{i+1} by gamma_i, this part of zeta, and gamma_{i+1}: a curve S_i with at most tau_i+tau_{i+1}+t_i <= 5 open sites in E, so of diameter <= 7w. By (NV) for a simple arc contained in S_i there is an arc A^i of J from y_i to y_{i+1} with T(A^i) <= tau_i+tau_{i+1}+t_i, so A^i has diameter <= 7w, too. The closed curve formed by S_i and A^i has diameter <= 20w, so it does not go around Omega, and S_i can be deformed in U into A^i with fixed end points. (If y_i = y_{i+1}, A^i is empty.)
 Hence zeta, which goes once around Omega, can be deformed in U into the closed curve A^1A^2...A^m on J. So every point of J that is not one of the y_i lies in one of the open arcs A^i. Suppose first that x is different from a and b. Then a and b are not among the y_i: if u_i is on J, y_i = u_i is on zeta; if u_i is blocked, y_i is covered by a pair different from {a,b}, and such a pair covers neither a nor b.
 Let a be in A^i. Each of the tau_i pairs from (3.1) for u_i covers y_i and not a, so one of its ends lies on A^i between y_i and a. In the same way each of the tau_{i+1} pairs for u_{i+1} has an end on A^i between a and y_{i+1}. Together with a we get tau_i+tau_{i+1}+1 <= T(A^i) <= tau_i+tau_{i+1}+t_i. So t_i = 1, and A^i does not contain b, because b would be one more port. In the same way b lies in some A^l with t_l = 1, l != i. This contradicts sum t_i <= 1. If x = a, then all t_i = 0 and the argument for b gives the contradiction (b is not on zeta); the same for x = b. []
+
+*Test.* `code_A/linking_test.cpp` carries out the construction for site percolation (p = 0.65 to 0.9, boxes of side 100 to 300) and random dense open paths: it makes a curve with (NV) by cutting off as long as (NV) fails, finds the ports, the matching, and the links, and checks that they are disjoint and give one path. About 360 paths, up to 190 pairs of ports, no failure.
+With (NV) for chords with at most 5 open sites two access paths existed for all 3946 top pairs; with (NV) only for chords with at most 3 open sites they failed once in about 1350 cases, so the number 5 in Lemma 3.2 has a meaning. (Evidence only.)
 
 ## 4. Comparison of a path with the longest trace
 *Definitions* (part 2, 5.1). For a box Q let T(Q) be the set of the paths whose first and last sites are outside Q and whose sites in Q are open; m(Q) = max{|s cap Q| : s in T(Q)}. The *depth* of a point of Q is its distance from the complement of Q.
@@ -159,7 +163,7 @@ So outside an event of probability <= 2^{1-n/K^2}, O_n is empty or N_n >= 2^{del
 
 ## 8. Where to attack
 1. Lemma 2.1, Step 1: the function F, its continuity on the compact set, and the use of the Crofton measure for a norm that may not be strictly convex. The constants: beta does not depend on kappa_1.
-2. Lemma 2.1, Step 4: the area term kappa|R| for a part of diameter < c_2'K.
+2. Lemma 2.1, Step 4: the area term for a part of diameter < c_2'K (the sites of A change sides if gamma is a chord of Ext J).
 3. Lemma 3.1: number of open sites on the chord against the number of ports on both side arcs. (NV) is used only for chords with at most 3 open sites here, and with at most 5 in Lemma 3.2.
 4. Lemma 3.2: the deformation argument (zeta covers a and b), and the cases x = a, x = b, x on Omega.
 5. Lemma 4.1: blocks without site in Ext J are dropped; links may use sites of the old path s inside J, because all of s in Int J is removed.

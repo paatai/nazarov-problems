@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # N114: independent interval verification of (Q0), (Q1), (Q2) of Theorem 9 (NOTE_A4.md)
 
-22 December 2026, first version 11:28 PT. The program `code_Q2/qcheck.cpp` was written from the text of Sections 4 and 5 of `NOTE_A4.md` only; no part of the author's programs was used (from `code_A4/` I took the numbers of the certificates and of the tables, and the order of the coefficients). It uses no library for interval arithmetic or elementary functions.
+22 December 2026, first version 11:28 PT, this version 11:37 PT. The program `code_Q2/qcheck.cpp` was written from the text of Sections 4 and 5 of `NOTE_A4.md` only; no part of the author's programs was used (from `code_A4/` I took the numbers of the certificates and of the tables, and the order of the coefficients). It uses no library for interval arithmetic or elementary functions.
 
 **Not checked here:** Proposition 3 and Theorem 9 themselves, and the lower planar bound. So this file does not prove N114.
 
@@ -18,21 +18,24 @@ $U$ is the exact planar upper bound: $U(\rho_0,x)=\min_{0.3\le\lambda\le4}\tilde
 | `certificate_Q_author.txt` (= `code_A4/certificate_Q.txt`, 31 numbers) | 0.62 | `lower_table_62.txt` $-\,0.02$ (= $L$ of PLANAR_INTERFACE.md, version 2) | 0.0021 | 0.0020 | 0.0073 |
 | `certificate_56a.txt` (41 numbers, own linear program) | **0.56** | `lower_target_56.txt` $-\,0.04$ | 0.0020 | 0.0020 | 0.0071 |
 | `certificate_56b.txt` (66 numbers, own linear program) | **0.56** | `lower_target_56.txt` $-\,0.06$ | 0.0020 | 0.0020 | 0.0058 |
+| `certificate_56c.txt` (66 numbers) | **0.56** | `lower_target_56.txt` $-\,0.08$ | 0.0020 | 0.0020 | 0.0028 |
+| `certificate_56d.txt` (66 numbers) | **0.56** | `lower_target_56.txt` $-\,0.10$ | 0.0002 | 0.0002 | 0.0002 |
 
-The tables are interpolated linearly in $\rho_0$ (constant outside their nodes). The numbers 0.0020 are not the true minima: a cell is accepted if the bound is at least 0.002. As $N$ decreases if $U$ increases, the first line does not follow from the author's check with $U_{\rm table}+0.01$, and it does not imply it; for Theorem 9 one $U$ with (P) is enough.
+The tables are interpolated linearly in $\rho_0$ (constant outside their nodes). The numbers 0.0020 and 0.0002 are not the true minima: they are the levels at which a cell is accepted. As $N$ decreases if $U$ increases, the first line does not follow from the author's check with $U_{\rm table}+0.01$, and it does not imply it; for Theorem 9 one $U$ with (P) is enough.
 The old `certificate.txt` with the old `lower_table.txt` $-\,0.04$ also passes ($\ge0.004$), but that table is not a lower bound (ERRATA, item 1), so this has no value.
 
-    20|**Consequence.** In the last two lines $\mu_*=0.56$ is the proved a priori bound ([A2], (1.4)). So Lemma M is not needed. If Proposition 3 and Theorem 9 are correct, N114 follows from the single statement
+    20|**Consequence.** In the last four lines $\mu_*=0.56$ is the proved a priori bound ([A2], (1.4)). So Lemma M is not needed. If Proposition 3 and Theorem 9 are correct, N114 follows from the single statement
 
-> (P-lower) $a(S)>L_{56}(\rho_0)-0.06$ for all $\rho_0\in[0.56,M_*]$ and all $S\in\mathcal S(\rho_0)$ with $\mu_*=0.56$; $L_{56}$ = `lower_target_56.txt`.
+> (P-lower) $a(S)>L_{56}(\rho_0)-0.10$ for all $\rho_0\in[0.56,M_*]$ and all $S\in\mathcal S(\rho_0)$ with $\mu_*=0.56$; $L_{56}$ = `lower_target_56.txt`.
 
-In floating point the author's program `lower_cells.c` with `-DMU=0.56` accepts already $L_{56}-0.04$ on the whole range (90 rays, slack 0.002). (P-lower) is not proved here.
+(P-lower) is not proved here. *How much room there is (floating point):* a direct search over origin-symmetric convex polygons with at most 14 vertices, with all constraints of the class (`search_lower.cpp`, 39 values of $\rho_0$, some thousand local optimizations each) found $\min_S a(S)-L_{56}\ge-0.011$; the smallest value is at $\rho_0=1.14$, $a=-1.8418$. So the room in (P-lower) is about $0.09$ there and larger elsewhere. (At $\rho_0=0.56,0.57$ the search found no admissible polygon.) A search is no proof.
+The curve for $\mu_*=0.56$, $\rho_0=1.13$ with $a=-1.8196$ in `audit_hostile_A4.md`, Section 6 (and `counterexample_L.txt`) is not convex: its point $E=(0.6875,0)$ lies inside the chord from $A_0=(0,1.13)$ to $-W=(1.0324,-0.5066)$, which meets the axis at $0.7128$; the turn of $+2.9^\circ$ is hidden by edges of length $10^{-4}$. The search gives $-1.7741$ at this $\rho_0$. This does not affect the gap G1 in that audit.
 
 *From the inequalities to Theorem 9.* All margins are positive. So (Q) remains true if $U$ is replaced by $U+\varepsilon$ with a small $\varepsilon>0$ (then $a(S)<U+\varepsilon$ strictly), and in a neighbourhood of $\Omega(\mu_*)$, which is what the approximation argument for non-smooth $K$ uses.
 
 ## 2. Files and commands
 
-    30|`g++ -O3 -march=native -frounding-math -ffp-contract=off -o qcheck qcheck.cpp`; `./qcheck certificate table e mu 0 1 0.002` proves the inequalities for $L$ = table $-\,e$ with the acceptance level $0.002$; `run_all.sh` does this for the lines of Section 1 (outputs `run_*.out`, about 3–15 seconds each).
+    30|`g++ -O3 -march=native -frounding-math -ffp-contract=off -o qcheck qcheck.cpp`; `./qcheck certificate table e mu 0 1 0.002` proves the inequalities for $L$ = table $-\,e$ with the acceptance level $0.002$ ($0.0002$ for the last line); `run_all.sh` does this for the lines of Section 1 (outputs `run_*.out`, 3–20 seconds each).
 Certificate: a line with the variable ($y=\log\rho$ or $w=\rho-1$) and the degrees, then $\mu$, $h$, $g_j$, $F$, $e$ as polynomials in this variable and in $X/(1+X)$. The numbers that count are the doubles nearest to the printed decimals.
 
 ## 3. Method
@@ -60,9 +63,9 @@ $L$ is linear in $\rho_0$ between its nodes, the cells respect the nodes, and as
 
 ## 4. Tests (no part of the proof)
 
-1. *The formulas.* Two other implementations of Section 4 in Python (`qf.py`, `lp.py`) give for the old certificate the minima of the author's table: (Q1) $0.0039$ at $\rho=1.136$, $X=3.115$; (Q2) $0.0078$ at $\rho=1.136$, $X=0.902$.
-2. *End to end.* At $15\,171$ random points of $2100$ random cells (three certificates) the floating point values of the left sides are above the certified bound of the cell; the smallest differences are $0.0001$ (Q0), $0.0002$ (Q1), $0.00004$ (Q2), the medians $0.0002$–$0.003$. So the bounds are valid and not far from the values.
-    60|3. *Enclosures.* $139\,800$ comparisons with 30-digit arithmetic (values, first and second derivatives of the $\widehat b$ and of the means at random points of four $v$-cells; the bounds $M$ at random points of the complex domains): no violation; $|b|/M$ comes up to $0.995$.
+1. *The formulas.* An implementation of Section 4 in Python (`qf.py`) gives for the old certificate the minima that the author's program found: (Q1) $0.0039$ at $\rho=1.136$, $X=3.115$; (Q2) $0.0078$ at $\rho=1.136$, $X=0.902$. A second one (`lp.py`, used for the linear program) is used in the next test.
+2. *End to end* (`test_endtoend.py`). At about $22\,000$ random points of random cells (all five certificates) the floating point values of the left sides are above the certified bound of the cell. The smallest differences are $0.00005$ (Q0), $0.0002$ (Q1), $0.00004$ (Q2), the medians $0.0002$–$0.003$. So the bounds are not violated, and they are not far from the values.
+3. *Enclosures* (`test_enclosures.py`, `.out`). $159\,498$ comparisons with 30-digit arithmetic (values, first and second derivatives of the $\widehat b$ and of the means at random points of four $v$-cells; the bounds $M$ at random points of the two complex domains): no violation; $|b|/M$ comes up to $0.995$.
 
 ## 5. Open points for a second reader
 

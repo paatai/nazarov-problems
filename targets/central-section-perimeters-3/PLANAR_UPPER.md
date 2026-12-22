@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # N114, planar upper bound: a closed form and a certified table (for (P) in NOTE_A4.md, Section 6.2)
 
-22 December 2026. First version 10:39 PT (Sections 1, 2), with Sections 3–5: 10:41 PT. Notation as in `NOTE_A4.md`. This file concerns only the inequality $a(S)<U(\rho_0,x)$ in (P). It says nothing about the lower bound $L$ or about (Q), and it does not prove N114.
+22 December 2026. First version 10:39 PT (Sections 1, 2), with Sections 3–5: 10:41 PT; Section 3b: 11:37 PT. Notation as in `NOTE_A4.md`. This file concerns only the inequality $a(S)<U(\rho_0,x)$ in (P). It says nothing about the lower bound $L$ or about (Q), and it does not prove N114.
 
 ## 1. Result
 
@@ -72,6 +72,17 @@ $\int_0^x\sinh\bigl(\frac{\lambda\tau}{\sqrt{1+\tau^2}}\bigr)d\tau=\sum_{j\ge0}\
 *Without a table.* For every finite list of numbers $\lambda$ the minimum of the bounds of Theorem U over this list is an upper bound for $a(S)$. This needs no interpolation, and it is what I use in `code_Q2/`.
 
 *Comparison with the floating point function `up` in `code_A4/a4_lib.py`* (its $\lambda$ start at $0.8$): `up` is larger than the exact value, by $0.12$ at $\rho_0=0.58$, $0.01$–$0.03$ at $\rho_0=0.7$, and at most $0.005$ for $\rho_0\ge0.9$ (admissible slopes, floating point).
+
+## 3b. The function $U$ of PLANAR_INTERFACE.md (version 2)
+
+There $U(\rho_0,x)=U_{\rm bil}(\rho_0,x^2)+0.01$, where $U_{\rm bil}$ is the bilinear interpolation of `code_A4/planar_tables.txt` in $(\rho_0,t)$, $t=x^2$.
+
+> **Proposition I (computer-assisted, ball arithmetic).** For all $\rho_0\in[0.62,M_*]$ and $x^2\le\rho_0^2/0.62^2-1$: $a(S)\le U_{\rm bil}(\rho_0,x^2)+0.00108$. So the upper half of (P) in PLANAR_INTERFACE.md, version 2, is proved, with $0.0011$ in place of $0.01$.
+> The same holds for all $x^2\le\rho_0^2/0.56^2-1$, $\rho_0\in[0.62,M_*]$, with $0.003$.
+
+*Proof.* `code_PU/interface_upper.py` (outputs `interface_upper_0.62.out`, `interface_upper_0.56.out`). As in Proposition T, but on subcells in $(\rho_0,t)$, with $-\partial_t^2(-2\rho_0\ln\Sigma)\le2\rho_0(\partial_t^2\Sigma)^+/\Sigma$, $\partial_t\Sigma=\lambda(1+t)^{-1/2}S(\theta)$, $\theta=\frac{\lambda^2t}{1+t}$, $S(\theta)=\sum_n\frac{\theta^n}{(2n+1)!}$, $\partial_t^2\Sigma\le\lambda^3(1+t)^{-5/2}S'(\theta)$. The last node $1.2113637$ of the table is larger than $M_*$. ∎
+
+*Continuity.* Let $\tilde u(\lambda;\rho_0,x)$ be the bound (a) or (b) of Theorem U, and $+\infty$ if $\Sigma\le A$. The two formulas agree for $\Sigma=2A$, so $\tilde u$ is continuous with values in $(-\infty,\infty]$, and $U_{\rm ex}(\rho_0,x)=\min_{0.3\le\lambda\le4}\tilde u(\lambda;\rho_0,x)$ is a continuous function with $a(S)\le U_{\rm ex}$. This is the function $U$ in `Q_CHECK.md`.
 
 ## 4. Tests (floating point, no part of the proof), `test_upper.py`
 
