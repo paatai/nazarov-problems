@@ -388,7 +388,7 @@ problems:
   - Kapustin conjecture
   - Cantor measures
   recorded: '2026-12-22 01:17 PT'
-  recorded_commit: 'a45601fe'
+  recorded_commit: '0ae4d4a3'
 - id: N014
   slug: the-ntv-conjecture-for-the-two-weight-hilbert-tr
   title: the NTV conjecture for the two-weight Hilbert transform (background)
@@ -1251,7 +1251,7 @@ problems:
   - square functions
   - null forms
   recorded: '2026-12-22 00:15 PT'
-  recorded_commit: '9884a5ee'
+  recorded_commit: '0ae4d4a3'
 - id: N038
   slug: exact-rate-of-decay-of-fav-k-n
   title: Exact rate of decay of \(\mathrm{Fav}(\mathcal K_n)\)
@@ -1384,7 +1384,7 @@ problems:
   - Cantor sets
   - duality by the Fourier transform
   recorded: '2026-12-22 09:03 PT'
-  recorded_commit: '05f84263'
+  recorded_commit: '0ae4d4a3'
 - id: N042
   slug: is-the-pivotal-condition-necessary-for-two-weigh
   title: Is the pivotal condition necessary for two-weight boundedness of the Hilbert transform?
@@ -1471,7 +1471,7 @@ problems:
   - null forms
   - Cantor sets
   recorded: '2026-12-22 09:03 PT'
-  recorded_commit: '05f84263'
+  recorded_commit: '0ae4d4a3'
 - id: N046
   slug: david-semmes-problem-in-codimension-1-ad-regular
   title: David–Semmes problem in codimension > 1 (AD-regular case)
@@ -1642,7 +1642,7 @@ problems:
   - lower density
   - null forms
   recorded: '2026-12-22 00:15 PT'
-  recorded_commit: '71ad6e1b'
+  recorded_commit: '0ae4d4a3'
 - id: N051
   slug: flatness-of-ad-regular-reflectionless-measures-f
   title: Flatness of AD-regular reflectionless measures for the \(n\)-Riesz transform (higher-dimensional Jaye–Nazarov scheme)
@@ -1988,7 +1988,7 @@ problems:
   - Jones energy
   - T1 theorem
   recorded: '2026-12-22 09:03 PT'
-  recorded_commit: '05f84263'
+  recorded_commit: '0ae4d4a3'
 - id: N059
   slug: structure-of-symmetric-measures
   title: Structure of \(\varphi\)-symmetric measures
@@ -3169,7 +3169,7 @@ problems:
   - lower bounds
   - tortuosity of random curves
   recorded: '2026-12-22 01:40 PT'
-  recorded_commit: '426bde77'
+  recorded_commit: '0ae4d4a3'
 - id: N092
   slug: nodal-components-of-high-energy-eigenfunctions-o
   title: Nodal components of high-energy eigenfunctions on a perturbed sphere
@@ -3305,7 +3305,7 @@ problems:
   - FKG inequality
   - box-crossing property
   recorded: '2026-12-22 02:54 PT'
-  recorded_commit: 'fb6c0f31'
+  recorded_commit: '0ae4d4a3'
 - id: N094
   slug: variance-of-the-total-number-of-nodal-components
   title: Variance of the total number of nodal components for tame ensembles on manifolds
@@ -4326,7 +4326,7 @@ problems:
   - rearrangement inequalities
   - stability of sharp inequalities
   recorded: '2026-12-22 09:02 PT'
-  recorded_commit: '0e3743e1'
+  recorded_commit: '0ae4d4a3'
 - id: N119
   slug: the-sharp-constant-d-n-for-c-c-in-higher-dimensi
   title: the sharp constant D_n for c(Ω) − c(∂Ω) in higher dimensions
@@ -7096,7 +7096,7 @@ problems:
   - entropy inequalities
   - computer-assisted proofs
   recorded: '2026-12-22 00:54 PT'
-  recorded_commit: '426bde77'
+  recorded_commit: '0ae4d4a3'
 - id: N194
   slug: invariant-random-colourings-of-cayley-graphs-lyo
   title: Invariant random χ-colourings of Cayley graphs (Lyons–Schramm)

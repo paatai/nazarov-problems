@@ -53,8 +53,8 @@ N010 stays **partial**. The source asks for a condition on μ; none is given. Wh
 
 Recorded on the sheet N010, 22 December 2026.
 
-## Addition: the paper, and corrections of credit (22 December 2026, 09:40 PT)
+## Addition: the paper, and corrections of credit (22 December 2026, 09:35 PT)
 `paper/operator-carleson-embedding` is final (18 pages; both paper audits: ACCEPT WITH FIXES, fatal 0; all statements correct and all proofs complete). It contains S1–S7 and S10. The first paper audit found three claims of credit or novelty that were too strong. They are corrected in the paper and on the sheet, and they correct "Known / new" above:
 - **S6, the order log² d is not new in the strict sense.** It can also be obtained from the proof of Rydhe 2017, Corollary 1.11, with Hilbert's matrix and lacunary exponents (complete proof: Remark 6.2 of the paper). New as far as we can tell is the consequence for conditions on μ (S6(c)).
-- **The example of S6 (and of S2, S3) with lacunary exponentials** in place of the Rademacher functions was used before by Rydhe (Int. Math. Res. Not. IMRN 2018, Theorem 1.3 and Section 4), with loss at least c log d. This completes W7.
+- **Lacunary exponentials in place of the Rademacher functions** (S6, and with random vectors S2 and S3) are not new in this context: Rydhe used them when he transferred the example of Nazarov, Treil and Volberg to H² (Int. Math. Res. Not. IMRN 2018, Theorem 1.3 and Section 4). His measure loses at least c log d. This completes W7.
 - **S10:** the construction with the binary tree, two depth-first orders and conditions on binary digits, and both estimates for it, are those of Limani, Perfekt and Rydhe (arXiv:2612.24626, Section 4.1 and Lemma 4.1; unrefereed), not only the numbering. New is the passage to the adjoint test (adding arc length on a torus).

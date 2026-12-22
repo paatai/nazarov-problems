@@ -3,7 +3,7 @@ Curated by Paata Ivanisvili
 # Blind reconstruction A2: critical points of multiplicity at most 2 on the circle, zeros of multiplicity at most 4 on the line (target `jacobi-higher-order-general`, problem N149), level 1
 
 - Statements: `blind_statements_A2.md`, md5 274fc3dc74bef23b8c6ded01dfe9203b. No other file of the folder was opened, and no hints were used. Read besides: the sheet N149; from `paper/jacobi-higher-order-szego` only the lines with the Geronimus relations.
-- First version: 09:30 PT, 22 December 2026 (all proofs). FINAL VERSION: @T@ PT; since the first version misprints were corrected, the numbering of the lemmas was changed, some steps in 8.1, 8.4 and 9 were written out in more detail, and Section 13 was added.
+- First version: 09:30 PT, 22 December 2026 (all proofs). FINAL VERSION: 09:35 PT; since the first version misprints were corrected, the numbering of the lemmas was changed, some steps in 8.1, 8.4 and 9 were written out in more detail, and Section 13 was added.
 - The three facts of Section 3 of the statements file are used as given and are quoted as Facts 1, 2, 3.
 
 ## 1. Verdicts
@@ -97,7 +97,7 @@ The limit exists and is the mean of h along α^t. In the expansion (2.3) the ter
 
 q⁺ = q+2σp+O(t^{1/2}σq), p⁺ ≥ p+σ(2−2|η|)q−O(t^{1/2}σq) ≥ p+(3/2)σq.
 
-As p ≤ q, p⁺−½q⁺ ≥ p−½q+σ((3/2)q−p)−O(t^{1/2}σq) ≥ p−½q+¼σq for small t. Start: p = 0, q = 1. So p ≥ 0 always, q ≥ ½ during the first 5/σ blocks (for small t), p ≥ ½q after O(1/σ) blocks, and this persists. From then on q⁺ ≥ (1+σ−O(t^{1/2}σ))q. As |u| ≥ |y|, log|a_R|² ≥ ½t|ζ_k|R−C(t). Since W ≥ ½w_ks⁴ for small s, and W log|a_R|² ≥ 0 everywhere,
+As p ≤ q, p⁺−½q⁺ ≥ p−½q+σ((3/2)q−p)−O(t^{1/2}σq) ≥ p−½q+¼σq for small t. Start: p = 0, q = 1. So p ≥ 0 always, q ≥ ½ during the first 5/σ blocks (for small t), p−½q grows by at least ⅛σ per block, so p ≥ ½q after at most 4/σ blocks, and this persists. From then on q⁺ ≥ (1+σ−O(t^{1/2}σ))q. As |u| ≥ |y|, log|a_R|² ≥ ½t|ζ_k|R−C(t). Since W ≥ ½w_ks⁴ for small s, and W log|a_R|² ≥ 0 everywhere,
 
 𝓔(t) ≥ (1/2π)∫_{|s|≤t|ζ_k|/4}½w_ks⁴·½t|ζ_k|ds = c w_k(t|ζ_k|)⁶.
 
@@ -270,7 +270,7 @@ cot²(θ/2)+tan²(θ/2) = 2(1+c²)/(1−c²), cot²(θ/2)−tan²(θ/2) = 4c/(1�
 ## 12. Tests
 
 Programs and outputs in `code_blind_A2/`; no proof uses them.
-- `check_circle.py`: H from the local terms and from the integral agree. The means of H_2 and H_4 for random periodic sequences agree with W and with κ_4 of Lemma 3. For waves at points of type 2 (five configurations, with resonances) the sextic mean is equal to Σ2w_k|ζ_k|⁶+Σ_τW(τ)^{−1}|𝒩_τ(ζ)|² within the numerical error 10^{−4}; this is stronger than (4.1). For a weight with four critical points and 60 random sums of modulated waves H/(ΣE_k+‖v‖²) lies between 0.47 and 6.8.
+- `check_circle.py`: H from the local terms and from the integral agree. The means of H_2 and H_4 for random periodic sequences agree with W and with κ_4 of Lemma 3. For waves at points of type 2 (five configurations, with resonances) the sextic mean is equal to Σ2w_k|ζ_k|⁶+Σ_τW(τ)^{−1}|𝒩_τ(ζ)|² to about four digits; this is stronger than (4.1). For a weight with four critical points and 60 random sums of modulated waves H/(ΣE_k+‖v‖²) lies between 0.47 and 6.8.
 - `check_line.py`: Lemma 6 for three polynomials A (12 digits); (7.3); ⟨g_2(α),r⟩ for a wave of type 2 and a slowly varying r decreases by the factor 15–20 when the scale is doubled. Examples dj = Σξ^{(ω)}+B(ξ), ξ^{(ω)} = O(j^{−0.18}), with one or two zeros of multiplicity 4 or multiplicities 4 and 2, also with ω = 2π/3: H_A of the truncations is bounded up to 6·10⁴ places. Without B, or without the mixed terms of B, it grows.
 
 *Degenerate cases.* (i) Only type 1: 𝒦_2 = ∅, B(ξ) ∈ ℓ² for ξ^{(ω)} ∈ ℓ⁴, and D is "(r2) and dj ∈ ℓ⁴" (Theorem 2 of the sheet for A(±2) ≠ 0). (ii) Resonances such as 3ω ≡ 0 or 2ω_1 ≡ ω_2: then B(ξ) has frequencies in Ω. The fixed point in 8.1 puts this part into α, and in D it may be put into ξ. (iii) For multiplicity 3 on the circle the products of three waves are no longer in ℓ², and the method stops exactly where Theorem C fails.

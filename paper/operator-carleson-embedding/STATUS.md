@@ -20,7 +20,7 @@ Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 | `targets/operator-carleson-embedding-2/audit_hostile_A.md` | `5e5ac8bf9ed97f4e3171b74727716ee4` |
 | `targets/operator-carleson-embedding-2/blind_reconstruction_A.md` | `682ba820c59ea4d9c72c8c25601b8175` |
 
-Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; 0 errors, 0 warnings, no undefined references, no overfull or underfull boxes. The whole merged text was read once from beginning to end, and the pages were looked at. No git command that writes was run.
+Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; 0 errors, 0 warnings, no undefined references, no overfull or underfull boxes. The whole merged text was read once from beginning to end, and all pages were looked at. No git command that writes was run.
 
 ## Deviations from the audits
 None. Where both audits correct the same place, one text was taken (see `REVISIONS.md`). Both optional additions of audit 1 are in the paper:
@@ -30,7 +30,9 @@ None. Where both audits correct the same place, one text was taken (see `REVISIO
 **Statements with one reader besides the writer of the merge:** none is a numbered theorem. Remark 8.4 (one measure on the bidisc for which the adjoint test on rectangles holds and the embedding fails) and the last four sentences of Remark 6.1 (densities of rank one) come from audit 2, and the author of audit 2 did the merge. Both follow in a few lines from Theorem 7 and from the proof of Theorem 5(b). They can be removed without any other change than the reference to Remark 8.4 after Theorem 7.
 
 ## State of the results
-Every numbered theorem passed the hostile audit and the blind reconstruction of the target (S1 to S7 and S10 of `blind_statements_A.md`; partly level 2, see `AUDIT.md` there) and both paper audits.
+Every numbered theorem passed both paper audits, the hostile audit of the target and, **with one exception**, its blind reconstruction (S1 to S7 and S10 of `blind_statements_A.md`; partly level 2, see `AUDIT.md` there).
+
+**The exception** is the last sentence of Theorem 6 (for every d ≥ 2 there is μ ≠ 0 with C(μ) ≥ c log(d+1) A(μ)). It is not a part of S7. It was found in the hostile audit and follows in three lines from Theorem 5(b) by Lemma 7.4. The blind reconstruction does not contain it; it uses the same argument in its proof of S10. Both paper audits checked the proof.
 
 | paper | target | sheet N010 |
 |---|---|---|
@@ -39,10 +41,12 @@ Every numbered theorem passed the hostile audit and the blind reconstruction of 
 | Theorem 3 (families of operator functions, N columns) | S3 | Theorem 2(c) |
 | Corollary 4 (low McMillan degree, products z^N; dim H infinite) | S4, S5 | Theorem 2(c), (d) |
 | Theorem 5 (conditions with a symmetry lose log²d) | S6 | Theorem 3 |
-| Theorem 6 (adjoint test on boxes loses exactly log d) | S7 | Theorem 4 |
+| Theorem 6 (adjoint test on boxes loses exactly log d) | S7; last sentence: W2 of the hostile audit | Theorem 4 |
 | Theorem 7 (bidisc: adjoint test on rectangles is not sufficient) | S10 | Theorem 5 |
 
 Items that were not checked twice in the target, and now have two complete checks by the paper audits: Appendix A; Lemmas 7.4 and 8.1; the constant 10 in Theorem 5(b); the proof of Lemma 8.3; the text after Theorem 5. In Remark 5.2 the count of the vectors was wrong; it is corrected (found by both audits), and the result did not change.
+
+**Origin of the proofs.** Theorems 2 and 3, Corollary 4: construction of the blind reconstruction (one random measure) with Fejér's kernel. Theorems 5 and 6: proofs of the constructor; Lemma 7.2 from the blind reconstruction. Theorem 7: measure of the blind reconstruction, with a shorter proof of Lemma 8.3. Appendix A: the proof of Nazarov, Treil and Volberg, transferred to H².
 
 **Left out, because only the hostile audit of the target covers them:** S8 and S9 (Theorem 4(ii), Theorem 5(i) and Corollary 5A of `constructor_A.md`). The paper does not mention them.
 
@@ -50,4 +54,6 @@ Items that were not checked twice in the target, and now have two complete check
 Theorems 2 and 3 with Corollary 4; the consequence (c) in Theorem 5; the upper bound in Theorem 6 for H²; all "as far as we know". Not claimed as new: the order log²d in Theorem 5(b) (Remark 6.2), the use of lacunary monomials in the example (Rydhe 2018), the construction for Theorem 7 and its two estimates (Limani, Perfekt and Rydhe, unrefereed), the symmetrization (Chalmoukis and Dayan).
 
 ## Literature
-Opened and compared at the two audits or at the merge: [NTV], [Go], [Ry1], [Ry2], [BP], [CD], [LPR], [Ha], [Ma], [PTW], [BCTW] (theorems that are quoted), [Tr] (Section 2). Not opened: [Ca], [Ch], [DP], [Ka], [NPTV], [Pa] (cited through the papers above), [Ga], [Po] (standard theorems).
+Opened and compared at the two audits or at the merge: [NTV], [Go], [Ry1], [Ry2], [BP], [CD], [LPR], [Ha], [Ma], [PTW], [BCTW] (theorems that are quoted), [Tr] (Section 2). [Ga, Theorem I.5.6] was compared by the writer of draft 1. Not opened: [Ca], [Ch], [DP], [Ka], [Pa] (cited through the papers above), [Po] (standard theorem).
+
+**[NPTV] was not accessible to anybody here.** The paper says three things about it: that it contains the counterexample for H²(H), that it has the sharp order log²d, and that it repeats question 3. The first two rest on [Ry2, Proposition 1.2], which states the lower bound for H² and attributes it to [NPTV]; the third rests on [Ry1], and the paper says so.

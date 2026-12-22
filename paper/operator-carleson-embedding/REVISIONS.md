@@ -1,8 +1,8 @@
 Curated by Paata Ivanisvili
 
-# Revisions of `main.tex`: merge of the two paper audits (22 December 2026, 09:29–09:35 PT)
+# Revisions of `main.tex`: merge of the two paper audits (22 December 2026; final text 09:31 PT)
 
-Base: draft 1, `main.tex` md5 2b9c3c112cbec65a8ec8740cec0f006a (17 pages). Result: md5 6a52abf7a1443102301574580c950d8f (18 pages). "A1" is `AUDIT_paper_1.md` (issues MAJOR 1–3, m1–m9, optional O1, O2), "A2" is `AUDIT_paper_2.md` (issues 1–8). No theorem and no proof changed, except for the stronger last sentence of Theorem 6, which is what its proof gives. The numbers of all theorems, lemmas and formulas are the same; new are Remarks 6.2 and 8.4.
+Base: draft 1, `main.tex` md5 2b9c3c112cbec65a8ec8740cec0f006a (17 pages). Result: md5 6a52abf7a1443102301574580c950d8f (18 pages). "A1" is `AUDIT_paper_1.md` (issues MAJOR 1–3, m1–m9, optional O1, O2), "A2" is `AUDIT_paper_2.md` (issues 1–8). No theorem and no proof changed, except for the stronger last sentence of Theorem 6, which is what its proof gives. The numbers of all theorems, lemmas and formulas are the same (the 61 labels of draft 1 were compared); new are Remarks 6.2 and 8.4.
 
 ## Credit and novelty (A1, MAJOR 1–3)
 
@@ -11,7 +11,7 @@ Base: draft 1, `main.tex` md5 2b9c3c112cbec65a8ec8740cec0f006a (17 pages). Resul
 3. **MAJOR 3, with A2-7. Section 1.3, "Analytic and antianalytic functions".**
    - The sentence "New are the order log²d, the explicit measure, and the consequence (c)" is gone. New text: the order log²d is not stated by Rydhe (2017), but it can also be obtained from the proof of his Corollary 1.11, see Remark 6.2; the consequence (c) is new as far as we know.
    - Question 3 of Nazarov, Treil and Volberg is described correctly: they suspected that the two embeddings are different and asked for an example. (Text of A1; A2 had proposed a shorter one.)
-4. **O1 (optional, accepted). New Remark 6.2** with the proof for item 3. Checked line by line at the merge: ‖(1/(j−k))_{j≠k}‖ ≤ π; φ′f = (φf)′ − φf′ and (7.3) give C(ν) ≤ 4π²; Bernoulli's inequality for k < j; the terms with k > j are at most 2n_k exp(−2n_k/n_j) with n_k/n_j ≥ 16; the annulus has v-measure about 4n_j^{−2}; the transposed measure acts by φ′f̄. The first sentence was reworded, so that it says that Hilbert's matrix and the lacunary exponents are our choice in Rydhe's proof.
+4. **O1 (optional, accepted). New Remark 6.2** with the proof for item 3. Checked line by line at the merge: ‖(1/(j−k))_{j≠k}‖ ≤ π; φ′f = (φf)′ − φf′ and (7.3) give C(ν) ≤ 4π²; Bernoulli's inequality for k < j; the terms with k > j are at most 2n_k exp(−2n_k/n_j) with n_k/n_j ≥ 16; the annulus has v-measure at least 2n_j^{−2} (computed again: about 6n_j^{−2}); the transposed measure acts by φ′f̄. The first sentence was reworded, so that it says that Hilbert's matrix and the lacunary exponents are our choice in Rydhe's proof.
 5. **O2 (optional, accepted). "Adjoint tests":** one sentence on Bickel, Culiuc, Treil and Wick, Theorem 4.1. Compared with arXiv:1611.06667: tests on 1_Q e and on a second class of simple functions, also for the adjoint, constant C(d) from the matrix Carleson embedding theorem.
 6. **m9. "The bidisc":** observation of Pott and Sadosky, cited through Rydhe (2018), Section 1.
 7. **A2-6. Section 1.4, Theorem 6:** bounded potentials and Green's formula for scalar measures, Petermichl, Treil and Wick (2007).
