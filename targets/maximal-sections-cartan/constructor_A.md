@@ -137,7 +137,7 @@ On $H^t_{\rm inv}$, $t>m+\frac12$ ($t>\frac52$ if $m=1$), the functional $\ell_m
 
 Finally let $M_K\equiv c_1$. As $\ell_m(1)=1$, (6.4) gives $\ell_m(M_K-A_K)=c_1-c_2$. If $F(u)=0$, then $-u\in Gu$, so $t\mapsto\mathrm{vol}_n(K\cap(u^\perp+tu))$ is even; by the Brunn–Minkowski theorem its maximum is at $t=0$. So $M_K-A_K=0$ at $s=0$. This gives the formulas for $m=1,2$. $\square$
 
-**Comparison with the mirror argument.** For bodies of revolution the chamber is a half-plane, the function that is linear on it is $f=|x_\perp|$ ($x_\perp$ the component orthogonal to the axis $\mathbb Re$), it is the cosine transform of the uniform measure on $S^n\cap e^\perp$, and the same computation gives $\int_{S^n\cap e^\perp}(P_K-A_K)=0$. As $P_K\ge A_K$, this means $P_K=A_K$ for $u\perp e$, which is the mirror argument. For Cartan's class the functional is not positive, and the relation does not force $P_K=M_K$ anywhere. It is only one linear relation, and one needs Lemma 6 in addition.
+**Comparison with the mirror argument.** For bodies of revolution the chamber is a half-plane, the function that is linear on it is $f=|x_\perp|$ ($x_\perp$ the component orthogonal to the axis $\mathbb Re$), it is, up to a constant factor, the cosine transform of the uniform measure on $S^n\cap e^\perp$, and the same computation gives $\int_{S^n\cap e^\perp}(P_K-A_K)=0$. As $P_K\ge A_K$, this means $P_K=A_K$ for $u\perp e$, which is the mirror argument. For Cartan's class the functional is not positive, and the relation does not force $P_K=M_K$ anywhere. It is only one linear relation, and one needs Lemma 6 in addition.
 
 ## 7. Proof of Theorem 3
 
@@ -166,7 +166,7 @@ Hence $N=\varkappa\beta^2(\eta-\frac12\eta^2Q)=\frac\varkappa2\beta^2(1+e)$ with
 
 *Proof of Corollary 4.* Let $\Gamma_0$ be the identity component. If it is transitive on $S^{d-1}$, $K$ is a ball. Otherwise its principal orbits are connected hypersurfaces of $S^{d-1}$ with constant principal curvatures. By Münzner [Mün80] they are level sets of a homogeneous polynomial $F$ of degree $g$, where $g\in\{1,2,3,4,6\}$ is the number of different principal curvatures, and every continuous $\Gamma_0$-invariant function on $S^{d-1}$ is a function of $F$. If $g$ is even, then $h_K$ is even, $K=-K$, and $K$ is a ball because $P_K$ is constant (Aleksandrov). If $g=1$, $K$ is a body of revolution, and the mirror argument applies (sheet, Part B, (i)). If $g=3$, then by Cartan [Car39] $F$ is, up to an isometry, the cubic of Section 1, so $d\in\{5,8,14,26\}$ and $h_K$ is a function of $F$, that is, $K$ is invariant under $G$. Apply Theorem 3 ($k\le12$). $\square$
 
-*Higher cohomogeneity.* Let $\Gamma\subset O(d)$ be a polar representation with section $\mathfrak t$ and Weyl chamber $\mathfrak t^+$, $q\in\mathfrak t$, and $f_q(x)=\langle x^+,q\rangle$, where $x^+$ is the point of $\Gamma x$ in $\overline{\mathfrak t^+}$. The proof of (6.2) works for $f_q$: a boundary point and its normal lie in the same chamber, and the walls have orbits of codimension $\ge2$ in $\mathbb R^d$. So $\int f_q\,dS_K=\int_K\Delta f_q\,dx$ for all $\Gamma$-invariant convex bodies: one linear relation between $P_K$ and $A_K$ for each $q$ (only the even part of $f_q$ counts). For the groups of higher cohomogeneity Theorem 3 is thereby reduced to an inequality like Lemma 6. We have not examined it.
+*Higher cohomogeneity.* Let $\Gamma\subset O(d)$ be a compact *connected* group whose action is polar, with section $\mathfrak t$ and Weyl chamber $\mathfrak t^+$, $q\in\mathfrak t$, and $f_q(x)=\langle x^+,q\rangle$, where $x^+$ is the point of $\Gamma x$ in $\overline{\mathfrak t^+}$. The proof of (6.2) works for $f_q$: a boundary point and its normal lie in the same chamber, and the union of the orbits of the points on the walls has codimension $\ge2$ in $\mathbb R^d$. (Finite reflection groups are not included: there the gradient of $f_q$ jumps on the walls.) So $\int f_q\,dS_K=\int_K\Delta f_q\,dx$ for all $\Gamma$-invariant convex bodies: one linear relation between $P_K$ and $A_K$ for each $q$ (only the even part of $f_q$ counts). For the groups of higher cohomogeneity Theorem 3 is thereby reduced to an inequality like Lemma 6. We have not examined it.
 
 *What remains.* (i) Invariant bodies in $\mathbb R^5,\mathbb R^8,\mathbb R^{14},\mathbb R^{26}$ that are not close to the ball: Theorem 2 is one necessary condition, for example $c_2-c_1=\int_0^1(M_K-A_K)s^{-2}ds$ in $\mathbb R^5$; we found no contradiction and no example. The lower bound (a) uses that $\partial K$ has almost constant curvature. (ii) Closeness in the Hausdorff metric instead of $C^k$. (iii) N110 and Lemma V without symmetry: the method needs a function whose Hessian (plus itself) annihilates $\nabla\varphi$, and this comes from the symmetry.
 
@@ -182,10 +182,10 @@ with $p(0)=t'(0)=0$, $p'(\frac\pi6)=t(\frac\pi6)=0$. The solutions from $\tau=0$
 ## 10. Literature and novelty
 
 * The class of bodies was proposed by the coordinator. The question itself: [NRZ13], [ANRY]. Isoparametric hypersurfaces with three principal curvatures: [Car39]; degree and possible $g$: [Mün80].
-* We found no paper that studies convex bodies with isoparametric symmetry in connection with sections and projections (search of 22 December 2026, short).
+* Two web searches on 22 December 2026 (convex bodies invariant under polar representations or with isoparametric symmetry, sections and projections; Bonnesen's question with the symmetry of the Cartan cubic) gave nothing on this combination. This is a short search, not a systematic one. Convex hulls of orbits of polar representations are studied in arXiv:0909.0379, without sections or projections.
 * For $m=2$ formulas of Harish-Chandra type make the section function of an invariant body local; this is behind the differential equation of Section 9. It is not used in the proofs.
 
-Verdict: Theorems 1–3 and Corollary 4 NEW AS FAR AS WE CAN TELL.
+Verdict: Theorems 1–3 and Corollary 4 NEW AS FAR AS WE CAN TELL (after a short search).
 
 ## 11. Steps an auditor should attack hardest
 

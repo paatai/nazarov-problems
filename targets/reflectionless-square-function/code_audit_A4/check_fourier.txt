@@ -9,3 +9,8 @@ s=1.40 k1=0.40 k2=1.90 A=0.550 theta=2.050
    lam=1.0  t(w,w) direct -3057599.542472   4c_A lam^-A s(lam) 443.503558   rel. diff. -6.9e+03
    lam=2.0  t(w,w) direct -2353484.160195   4c_A lam^-A s(lam) 420.500358   rel. diff. -5.6e+03
    x(1,1)x(2,2)-x(1,2)^2 = -24449.4975,  x(.5,.5)x(1,1)-x(.5,1)^2 = -33202.8366  (must be >= 0 for a non-negative form)
+s=1.70 k1=0.30 k2=2.00 A=0.400 theta=1.900
+   lam=0.5  t(w,w) direct -241640943.463336   4c_A lam^-A s(lam) 258.677747   rel. diff. -9.3e+05
+   lam=1.0  t(w,w) direct -220453086.066235   4c_A lam^-A s(lam) 319.838898   rel. diff. -6.9e+05
+   lam=2.0  t(w,w) direct -186925380.346418   4c_A lam^-A s(lam) 351.663250   rel. diff. -5.3e+05
+   x(1,1)x(2,2)-x(1,2)^2 = -12279.9512,  x(.5,.5)x(1,1)-x(.5,1)^2 = -12767.7439  (must be >= 0 for a non-negative form)

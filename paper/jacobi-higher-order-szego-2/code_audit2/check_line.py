@@ -43,8 +43,9 @@ if __name__ == "__main__":
         P, cA = Phi_c(A); L = len(P)+2; N = len(x)//2; R = int(np.ceil(L/N))+1; y = np.tile(x, 2*R+1); n = len(y)//2; p, q = 1+y[0::2]/2, y[1::2]; J = np.diag(q)+np.diag(p[1:], 1)+np.diag(p[1:], -1); J0 = np.diag(np.ones(n-1), 1)+np.diag(np.ones(n-1), -1); S = 0*J; X, X0 = np.eye(n), np.eye(n)
         for c in P: S = S+c*(X-X0); X, X0 = X@J, X0@J0
         return np.diag(S)[R*N:(R+1)*N].sum()-cA*np.log(p[:N]).sum()
+    import sys
     N = 48
-    for name, ks, mult in (("one zero, multiplicity 4", [7], [2]), ("multiplicities 4, 4", [7, 16], [2, 2]), ("4, 4 with om1+2 om2 = pi", [4, 10], [2, 2]), ("4, 4 with om1 = 3 om2", [15, 5], [2, 2]), ("multiplicities 4, 2", [7, 16], [2, 1]), ("4, 2 with om1+om2 = pi", [9, 15], [2, 1]), ("4, 4, 2", [5, 9, 20], [2, 2, 1])):
+    for name, ks, mult in () if "blocks" in sys.argv else (("one zero, multiplicity 4", [7], [2]), ("multiplicities 4, 4", [7, 16], [2, 2]), ("4, 4 with om1+2 om2 = pi", [4, 10], [2, 2]), ("4, 4 with om1 = 3 om2", [15, 5], [2, 2]), ("multiplicities 4, 2", [7, 16], [2, 1]), ("4, 2 with om1+om2 = pi", [9, 15], [2, 1]), ("4, 4, 2", [5, 9, 20], [2, 2, 1])):
         ang = [2*np.pi*k/N for k in ks]; A = np.array([1.]); j = np.arange(N); ph = np.exp(2j*np.pi*rng.random(len(ks)))
         for t, m in zip(ang, mult): A = Po.polymul(A, Po.polypow([-2*np.cos(t), 1], 2*m))
         om = [u*t for t in ang for u in (1, -1)]; r = []
@@ -56,7 +57,7 @@ if __name__ == "__main__":
     # (4) blocks
     Ph4 = np.array([0, 0, -1., 0, -.5, 0, 1/6])
     def block(Ab, Bb):                                      # lists of m x m matrices; returns F(G) and the quantities of Section 8 from their definitions
-        m = Ab[0].shape[0]; n = len(Ab); pad = 5; I = np.eye(m); O = np.zeros((m, m)); AA = [I]*pad+Ab+[I]*pad; BB = [O]*pad+Bb+[O]*pad; Nn = len(AA); G = np.zeros((m*Nn, m*Nn)); G0 = G.copy()
+        m = Ab[0].shape[0]; n = len(Ab); pad = 9; I = np.eye(m); O = np.zeros((m, m)); AA = [I]*pad+Ab+[I]*pad; BB = [O]*pad+Bb+[O]*pad; Nn = len(AA); G = np.zeros((m*Nn, m*Nn)); G0 = G.copy()
         for i in range(Nn):
             G[m*i:m*i+m, m*i:m*i+m] = BB[i]
             if i+1 < Nn: G[m*i:m*i+m, m*i+m:m*i+2*m] = AA[i]; G[m*i+m:m*i+2*m, m*i:m*i+m] = AA[i].T; G0[m*i:m*i+m, m*i+m:m*i+2*m] = I; G0[m*i+m:m*i+2*m, m*i:m*i+m] = I
@@ -82,12 +83,12 @@ if __name__ == "__main__":
             for i in range(n):                              # E_i = (-1)^i a R0 - (quadratic correction so that 4E^+ + Q is small), B_i = (-1)^i a R1
                 E, Bb_ = (-1)**i*a[i]*R0, (-1)**i*a[i]*R1; Ab.append(np.eye(m)+E-(E@E*0+Bb_@Bb_/8)); Bb.append(Bb_)
             F, M2, C3, Q, NQ, S3 = block(Ab, Bb); out.append(((F-M2/2-Q/16-3/4*NQ)/(M2+S3), F/(M2+S3)))
-        print("(4) m=%d slowly varying (-1)^i waves, e = .08, .04, .02: (F - M_2/2 - Q/16 - 3|Nq|^2/4)/M = %s ; F/M = %s" % (m, " ".join("%.4f" % q[0] for q in out), " ".join("%.4f" % q[1] for q in out)))
+        print("(4) m=%d slowly varying (-1)^i waves, e = .08, .04, .02: (F - M_2/2 - Q/16 - 3|Nq|^2/4)/M = %s ; F/M = %s (Proposition 8.4: the first tends to 0)" % (m, " ".join("%.4f" % q[0] for q in out), " ".join("%.4f" % q[1] for q in out)))
     # formula (9.2) and the gauge (1.15)
     for m in (2, 3):
         U = [np.array([1.]), np.array([0, 1.])]; T = [np.array([2.]), np.array([0, 1.])]
         for _ in range(4): U.append(Po.polysub(Po.polymul([0, 1], U[-1]), U[-2])); T.append(Po.polysub(Po.polymul([0, 1], T[-1]), T[-2]))
-        A0 = m*Po.polymul(Po.polypow(T[m], 4), Po.polypow(U[m-1], 2)); P, cA = Phi_c(A0); Q_ = Po.polyint(Po.polymul(Po.polyder(Ph4)[1:] if False else np.zeros(1), [1.])) if False else None
+        A0 = m*Po.polymul(Po.polypow(T[m], 4), Po.polypow(U[m-1], 2)); P, cA = Phi_c(A0)
         comp = np.zeros(1); pw = np.array([1.])
         for c in Ph4: comp = Po.polyadd(comp, c*pw); pw = Po.polymul(pw, T[m])
         d = Po.polysub(Po.polyder(P), Po.polyder(comp)); n = 6*m; x = .2*rng.normal(size=2*n); pad = 12*m; N = n+2*pad; p, q = np.ones(N+1), np.zeros(N); p[pad:pad+n] = 1+x[0::2]/2; q[pad:pad+n] = x[1::2]; J = np.diag(q)+np.diag(p[1:N], 1)+np.diag(p[1:N], -1); X = np.zeros((N, N)); Y = np.eye(N)

@@ -16,7 +16,9 @@ LAP = (lambda s: 1/(1+s*s), lambda s: -2*s/(1+s*s)**2, lambda s: (6*s*s-2)/(1+s*
 def bess(m):
     """characteristic function of <U,e>, U uniform in the unit ball of R^m, as a function of z = |s|: series/asymptotics by jv, and derivatives with respect to z^2."""
     nu = m/2
-    def J(nu, z): z = np.maximum(z, 1e-6); return np.exp(gammaln(nu+1)-nu*np.log(z/2))*jv(nu, z)
+    def J(nu, z):
+        x = z*z/4; ser = 1-x/(nu+1)*(1-x/(2*(nu+2))*(1-x/(3*(nu+3))*(1-x/(4*(nu+4))))); y = np.maximum(z, 1.0)
+        return np.where(z < 1, ser, np.exp(gammaln(nu+1)-nu*np.log(y/2))*jv(nu, y))      # power series for small z (no overflow)
     return lambda z: J(nu, z), lambda z: -J(nu+1, z)/(2*(nu+1)), lambda z: J(nu+2, z)/(4*(nu+1)*(nu+2))*0.5*2/2     # f, df/d(z^2)*2 , spare
 class Prod:
     """blocks: list of (kind, size, scale); kind in cube, lap, ball."""
@@ -68,19 +70,20 @@ def test(name, blocks, T, N, invariant4=False, fourth=None):
     print(line, flush=True)
 def lapl(one, n, pw, extra):
     """E[ extra_1(X) |X|^{-pw} ] for iid coordinates: 1/Gamma(pw/2) int t^{pw/2-1} E[extra(x)e^{-t x^2}] (E e^{-t x^2})^{n-1} dt."""
-    s = np.linspace(-14, 8, 1601); t = np.exp(s); x, w = one; e = np.exp(-t[:, None]*x[None, :]**2); m0 = e@w; m1 = (e*extra(x)[None, :])@w
+    s = np.linspace(-44, 8, 3001); t = np.exp(s); x, w = one; e = np.exp(-t[:, None]*x[None, :]**2); m0 = e@w; m1 = (e*extra(x)[None, :])@w
     return np.trapezoid(t**(pw/2)*m1*m0**(n-1), s)/gamma(pw/2)
 x1, w1 = np.polynomial.legendre.leggauss(400); cube1 = ((x1+1)/2, w1/2)
 def cube4(n): L = lapl(cube1, n, 1, lambda x: 0*x+1); return (n*lapl(cube1, n, 5, lambda x: x**4))/L-3/(n+2)
 def cross4(n):
     """uniform on the cross-polytope: X = R*Y/|Y|_1, Y iid Laplace; r dsigma is the cone-type law: E F(X/|X|)|X|^{-1} with |X|^{-1} -> |Y|_2^{-1} by independence of Y/|Y|_1 and |Y|_1."""
     # E[Y/|Y|_1 stuff homogeneous of degree -1] = E[stuff(Y)]/E|Y|_1^{-1}; the constant cancels.
-    xx, ww = np.polynomial.laguerre.laggauss(120); s = np.linspace(-22, 8, 1201); t = np.exp(s); y = np.linspace(0, 45, 9001); f = np.exp(-y); h = y[1]-y[0]
+    xx, ww = np.polynomial.laguerre.laggauss(120); s = np.linspace(-44, 8, 1801); t = np.exp(s); y = np.linspace(0, 45, 9001); f = np.exp(-y); h = y[1]-y[0]
     def mom(k): return np.array([np.trapezoid(y**k*f*np.exp(-tt*y*y), dx=h) for tt in t])
     m0, m4 = mom(0), mom(4); I = lambda pw, a: np.trapezoid(t**(pw/2)*a*m0**(n-1), s)/gamma(pw/2); return n*I(5, m4)/I(1, m0)-3/(n+2)
 def balance(n, m):
-    """scale a of the cube [-a,a]^m against the unit ball of R^{n-m} such that E|X_1|^2|X|^{-3} = (m/n) E|X|^{-1}."""
-    s = np.linspace(-10, 12, 901); t = np.exp(s); k = n-m; u, wu = np.polynomial.legendre.leggauss(300); u = (u+1)/2; wu = wu/2*k*u**(k-1)
+    """scale a of the cube [-a,a]^m against the unit ball of R^{n-m} such that E|X_1|^2|X|^{-3} = (m/n) E|X|^{-1}.
+    The lower limit of the t-integral must be tiny: int_0^{t0} t^{-1/2} dt = 2 sqrt(t0)."""
+    s = np.linspace(-44, 14, 2601); t = np.exp(s); k = n-m; u, wu = np.polynomial.legendre.leggauss(300); u = (u+1)/2; wu = wu/2*k*u**(k-1)
     def f(a):
         e = np.exp(-t[:, None]*(a*cube1[0])[None, :]**2); c0 = e@cube1[1]; c2 = (e*(a*cube1[0])**2)@cube1[1]; b0 = np.exp(-t[:, None]*u[None, :]**2)@wu
         return m*np.trapezoid(t**1.5*c2*c0**(m-1)*b0, s)/gamma(1.5)-m/n*np.trapezoid(t**.5*c0**m*b0, s)/gamma(.5)
