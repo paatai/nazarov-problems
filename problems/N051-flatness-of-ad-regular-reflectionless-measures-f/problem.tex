@@ -31,7 +31,7 @@
 \sloppy
 
 \noindent\textbf{Area:} Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability.\\
-\textbf{Source:} B.~Jaye, F.~Nazarov, \emph{Reflectionless measures and the Mattila--Melnikov--Verdera uniform rectifiability theorem}, in: Geometric Aspects of Functional Analysis, Israel Seminar (GAFA) 2011--2013, Lecture Notes in Math.\ \textbf{2116}, Springer, Cham, 2014, 199--229, DOI~10.1007/978-3-319-09477-9\_15; arXiv:1307.1156; \S1 Introduction, p.~1, together with Proposition~9.1 \cite{JN14}.\\
+\textbf{Source:} B.~Jaye, F.~Nazarov, \emph{Reflectionless measures and the Mattila--Melnikov--Verdera uniform rectifiability theorem}, in: Geometric Aspects of Functional Analysis, Israel Seminar (GAFA) 2011--2013, Lecture Notes in Math.\ \textbf{2116}, Springer, Cham, 2014, 199--229, DOI~10.1007/978-3-319-09477-9\_15; arXiv:1307.1156; \S1 Introduction, p.~1, together with Proposition~8.5 of the arXiv version \cite{JN14}.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result, recorded from problem
 N052: the case $n=d-1$ when the support bounds a uniformly rectifiable domain (for example a Lipschitz graph, or the boundary
@@ -47,12 +47,12 @@ Subsequently, Mattila's theorem was generalized to the case of singular integral
 
 \noindent The proof in \cite{JN14} reduces the Mattila--Melnikov--Verdera theorem to the following classification:
 \begin{quote}
-\textbf{Proposition 9.1.} Suppose that $\mu$ is a non-trivial reflectionless good AD-regular measure. Then $\mu=c\mathcal H^1_{L}$ for a line $L$, and a positive constant $c>0$.
+\textbf{Proposition 8.5.} Suppose that $\mu$ is a non-trivial reflectionless good AD-regular measure. Then $\mu=c\mathcal H^1_{L}$ for a line $L$, and a positive constant $c>0$.
 \end{quote}
-\noindent\hfill --- \cite[\S9]{JN14}
+\noindent\hfill --- \cite[\S8 of the arXiv version]{JN14}
 
 \subsection*{Precise restatement}
-Let $1\le n<d$ be integers and $R_\mu f(x)=\int\frac{x-y}{|x-y|^{n+1}}f(y)\,d\mu(y)$. Following \cite{JN14} (where $n=1$, $d=2$): a measure $\mu$ on $\R^d$ is \emph{$C_0$-good} if $\mu(B(x,r))\le C_0r^n$ for all balls and the smoothly regularized operators $R_{\mu,\delta}$ satisfy $\sup_{\delta>0}\|R_{\mu,\delta}\|_{L^2(\mu)\to L^2(\mu)}\le C_0$; it is \emph{AD-regular} if moreover $\mu(B(x,r))\ge c_0r^n$ for all $x\in\operatorname{supp}\mu$, $r>0$; it is \emph{reflectionless} if $\langle R_\mu(\varphi\mu),1\rangle_\mu=0$ for every compactly supported Lipschitz $\varphi$ with $\int\varphi\,d\mu=0$ (the pairing being defined through weak limits of the regularized operators, as in \cite{JN14,JN18}).
+Let $1\le n<d$ be integers and $R_\mu f(x)=\int\frac{x-y}{|x-y|^{n+1}}f(y)\,d\mu(y)$. Following \cite{JN14} (where $n=1$, $d=2$): a measure $\mu$ on $\R^d$ is \emph{$C_0$-good} if $\mu(B(x,r))\le C_0r^n$ for all balls and the smoothly regularized operators $R_{\mu,\delta}$ satisfy $\sup_{\delta>0}\|R_{\mu,\delta}\|_{L^2(\mu)\to L^2(\mu)}\le C_0$; it is \emph{AD-regular} if moreover $\mu(B(x,r))\ge c_0r^n$ for all $x\in\operatorname{supp}\mu$, $r>0$; it is \emph{reflectionless} if $\langle R_\mu(\varphi),1\rangle_\mu=0$ for every compactly supported Lipschitz $\varphi$ with $\int\varphi\,d\mu=0$ (the pairing being defined through weak limits of the regularized operators, as in \cite{JN14,JN18}).
 \begin{problem*}
 Let $2\le n\le d-1$. Is every non-trivial good $n$-AD-regular measure on $\R^d$ that is reflectionless for the $n$-Riesz transform of the form $c\,\mathcal H^n|_L$ for an $n$-plane $L$ and a constant $c>0$?
 \end{problem*}
@@ -60,7 +60,7 @@ By the blow-up scheme of \cite{JN14} (and \cite[Proposition~3.1]{JN19} for gener
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
-\item \emph{$n=1$ (Cauchy transform):} Jaye--Nazarov \cite[Proposition~8.5 of the arXiv version]{JN14}, by showing that the Cauchy transform of a reflectionless good measure is constant in each component of $\C\setminus\operatorname{supp}\mu$ (\S10 of \cite{JN14}); this yields a curvature-free proof of the Mattila--Melnikov--Verdera theorem \cite{MMV96}.
+\item \emph{$n=1$ (Cauchy transform):} Jaye--Nazarov \cite[Proposition~8.5 of the arXiv version]{JN14}, by showing that the Cauchy transform of a reflectionless good measure is constant in each component of $\C\setminus\operatorname{supp}\mu$ (\S9 of the arXiv version); this yields a curvature-free proof of the Mattila--Melnikov--Verdera theorem \cite{MMV96}.
 \item \emph{$n\ge2$:} open, \emph{including} the AD-regular codimension-one case $n=d-1$. Although AD-regular measures with bounded $(d-1)$-Riesz transform are uniformly rectifiable \cite{NToV14}, uniform rectifiability does not force flatness of reflectionless measures; for the same reason the unrefereed 2026 David--Semmes claim (N046) does not settle this problem.
 \item \emph{Special classes, all $n$:} Chen--Liu--Liu \cite{CLL26} (arXiv:2609.32179, September 2026, unrefereed) prove flatness, under polynomial growth and a large-scale lower mass bound, for (i) measures on Lipschitz graphs with finite $\dot H^{1/2}$ energy and an $L^2$-perturbed density, and (ii) measures that are flat outside a compact set.
 \item \emph{Most recent confirmation of openness:} Tolsa, ICM 2026 \cite[Question~4.10]{Tol26}: ``Only in the case $n=1$ is the answer to this question known, and it is true, as shown by Jaye and Nazarov''. Tolsa \cite{Tol25}: ``It is not known if they are all $n$-flat even in the $n$-Ahlfors regular case with $n=d-1$''. Chen--Liu--Liu \cite{CLL26}: ``That survey records the classification for $n=1$ and lists the case $2\le n\le d-1$ as open, including the AD-regular codimension-one case.''
@@ -78,7 +78,7 @@ with uniformly rectifiable boundary and $\mathcal H^{d-1}(\partial\Omega\setminu
 \cite[Definition~3.1.7]{HMT10}. Then $\Omega$ is an open half-space and $\mu=c\,\mathcal H^{d-1}|_{\partial\Omega}$.
 
 This covers supports that are Lipschitz graphs, boundaries of two-sided chord-arc domains, and boundaries of two-sided
-corkscrew (for example NTA) domains with Ahlfors regular boundary.
+corkscrew (for example NTA) domains with Ahlfors regular boundary, the corkscrew condition holding at all scales.
 \end{quote}
 
 \noindent\emph{Proof in brief.}

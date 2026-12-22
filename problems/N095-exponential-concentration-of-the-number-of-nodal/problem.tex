@@ -37,24 +37,25 @@ arXiv v1 PDF).\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result, which gives exponential concentration at
 the natural speed for the main examples in dimension two. \emph{Dimension two.} Part (a) holds, at every level $\ell$, for the
 Bargmann--Fock field and every stationary planar field whose spectral density lies between two Gaussians, and for $F=q*W$ ($W$ white noise) with
-$q$ holomorphic in a strip, of power decay there, and $\int e^{-b|\xi|}|\hat q(\xi)|^{-2}d\xi<\infty$ for some $b$, for example
+$q$ holomorphic in a strip, $O(|x|^{-\beta})$ there with $\beta>2$, and $\int e^{-b|\xi|}|\hat q(\xi)|^{-2}d\xi<\infty$ for some $b$, for example
 $q=(1+|x|^2)^{-\gamma}$, $\gamma>1$:
 \[
 \P\{|N_S(R;F-\ell)-\nu(\ell)\operatorname{vol}(RS)|>\varepsilon\operatorname{vol}(RS)\}\le Ce^{-cR^2},
 \]
 where $S$ is a bounded open convex set containing the origin and $N_S$ counts the components of the level set contained in $RS$; the order $R^2$
-is exact. Part (b) holds for Kostlan's ensemble on $\mathbb S^2$ at the speed $n$, which is exact as well, for random trigonometric polynomials on
+is exact. At the level $0$, and for squares in place of $RS$, the same bound holds for planar fields with a bounded, compactly supported spectral
+density that is bounded below by a positive constant on some disc ((16) and (28)). Part (b) holds for Kostlan's ensemble on $\mathbb S^2$ at the speed $n$, which is exact as well, for random trigonometric polynomials on
 $\mathbb T^2$ (cube and ball cut-offs) at the speed $L^2$, and for the band-limited ensembles on $\mathbb T^2$ and on the round $\mathbb S^2$
 (frequencies between $\alpha T$ and $T$, $0\le\alpha<1$) at the speed $T^2$. \emph{Every dimension $m\ge2$.} For the same classes the lower tail
 holds at the natural speeds $R^m$, $n^{m/2}$, $L^m$, $T^m$, and the upper tail at the speeds $R^2$, $n$, $L^2$, $T^2$. The lower tail at the natural
-speed also holds for all white-noise fields $q*W$ with a $C^3$ kernel that decays faster than $|x|^{-m}$ (a sharp condition), for the random real
+speed also holds for all white-noise fields $q*W$ with a $C^3$ kernel $q=O(|x|^{-\beta})$, $\beta>m$ (a sharp condition), whose derivatives up to order three are in $L^2$, for the random real
 sections of $L^d$ over every real projective manifold, for the band-limited ensembles of $-\Delta_g+V$ on every closed Riemannian manifold, and for
 the single eigenvalue clusters of $-\Delta+V$ on $\mathbb S^2$. These results are new as far as we can tell, except for the lower tail of fields with
 compactly supported covariance. \emph{Fields of finite smoothness.} Part (a) holds in every dimension $m\ge2$, at every level and at the exact speed $R^m$, for the stationary fields
 with $C^2$ paths whose spectral density is bounded and comparable to a power $|\xi|^{-2s}$ at infinity (so $s>\frac m2+2$), among them Mat\'ern fields and fields of finite range.
 \emph{Open:} the upper tail at the natural speed in dimensions $m\ge3$ for analytic fields, for instance the Bargmann--Fock field, and for the
-ensembles of part (b); in the plane, for fields outside the classes above, for instance for finite-range fields with a $C^\infty$ kernel; and for the random real sections of $L^d$, where we prove it at the speed $\sqrt d$. The paper on items
-(1)--(4) is final --- see the section \emph{Our progress} below.
+ensembles of part (b); in the plane, for fields outside the classes above, for instance for finite-range fields with a $C^\infty$ kernel; and for the random real sections of $L^d$, where we prove it at the speed $\sqrt d$. The papers on items
+(1)--(4), (25)--(26) and (27)--(28) are final --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -127,14 +128,14 @@ verified (passed hostile audit and blind reconstruction) --- partial result.
 \begin{quote}
 \textbf{Answer (partial). In dimension two, exponential concentration at the natural speed holds beyond Laplace eigenfunctions: in part (a), at every
 level, for the Bargmann--Fock field, for all planar fields with a spectral density between two Gaussians, and for the kernels of (25), which are
-holomorphic in a strip; in part (b) for Kostlan's ensemble on $\mathbb S^2$ (speed $n$), for the trigonometric ensembles on $\mathbb T^2$ (cube and
+holomorphic in a strip, and at the level $0$, for squares, for the stationary band-limited planar fields of (28); in part (b) for Kostlan's ensemble on $\mathbb S^2$ (speed $n$), for the trigonometric ensembles on $\mathbb T^2$ (cube and
 ball cut-offs, speed $L^2$) and for the band-limited ensembles with $V=0$ on $\mathbb T^2$ and on the round $\mathbb S^2$ (speed $T^2$).
 In every dimension $m\ge2$ these fields and ensembles satisfy the lower tail at the natural speed ($R^m$, $n^{m/2}$, $L^m$, $T^m$) and the upper tail
 at the speeds $R^2$, $n$, $L^2$, $T^2$; for these fields and ensembles the natural speed of the upper tail remains open when $m\ge3$. For stationary fields of finite smoothness, with a
 bounded spectral density comparable to $|\xi|^{-2s}$ at infinity, $s>\frac m2+2$ (that is, with $C^2$ paths), part (a) holds in every dimension $m\ge2$ at the exact natural speed
 $R^m$ (item (29)).}
 \emph{Lower tail, part (a).} In every dimension $m\ge2$ and at every level it holds at the speed $R^m$ for the
-white-noise fields $q*W$ with a $C^3$ kernel, $|q(x)|\le A(1+|x|)^{-\beta}$, $\beta>m$ (a sharp condition); for long-range kernels,
+white-noise fields $q*W$ with a $C^3$ kernel, $\partial^\alpha q\in L^2$ for $|\alpha|\le3$ and $|q(x)|\le A(1+|x|)^{-\beta}$, $\beta>m$ (a sharp condition); for long-range kernels,
 $|\partial^\alpha q|\le A(1+|x|)^{-\beta}$ ($|\alpha|\le3$) with $\frac m2<\beta\le m$, it holds in every dimension $m\ge1$ and at every level at the
 speed $R^{2\beta-m}$ ($R^m/\log^2R$ for $\beta=m$), which is the exact speed when moreover $q\ge a(1+|x|)^{-\beta}$, for instance for
 $q=(1+|x|^2)^{-\beta/2}$. Under a Cameron--Martin restriction estimate, for instance for the band-limited limit fields, it holds at speed $R^m$ at every
@@ -142,7 +143,7 @@ level, and for $m\ge2$ and $C^2$ paths a lower tail at speed $R^m$ forces a spec
 $p(\lambda)=O(\log(2+|\lambda|))$; without such control at high frequencies the probability of having no nodal component in $RS$ can exceed
 $e^{-R^{\varepsilon}}$ for all large $R$, for any given $\varepsilon>0$, even for smooth positive spectral densities with all moments finite, and for
 planar monochromatic waves Lakshmi Priya's speed is sharp up to $\log R$ for every atomless spectral measure.
-\emph{Upper tail, part (a), for other fields.} For kernels that are holomorphic in a tube with power decay it holds at speed $R$ in every dimension, and
+\emph{Upper tail, part (a), for other fields.} For kernels that are holomorphic in a tube and $O(|x|^{-\beta})$ there, $\beta>m$, it holds at speed $R$ in every dimension $m\ge2$, and
 in the plane at speed $R^{1/\mathfrak s}$ for Gevrey kernels of order $\mathfrak s$.
 \emph{Part (b), other ensembles.} The lower tail holds at the optimal speed $d^{m/2}$ and the upper tail at speed $\sqrt d$ for the random real
 sections of $L^d$ over every real projective manifold of dimension $m\ge1$ (for $m=1$ this is the number of real zeros on a real curve, which
@@ -341,7 +342,7 @@ $U\subset\mathbb S^m$ and $\kappa<\nu_{BF}(\ell)$ there are $c=c(\kappa,\ell,m)>
 \[
 \P\{N(f_n-\ell;U)<\kappa\operatorname{vol}(U)\,n^{m/2}\}\le e^{-c\operatorname{vol}(U)\,n^{m/2}}\qquad(n\ge n_0).
 \]
-\item[(18)] \emph{The spectral density must be bounded.} Let $F$ be a centred stationary Gaussian field on $\R^m$ whose spectral
+\item[(18)] \emph{The spectral density must be bounded.} Let $F$ be a centred stationary Gaussian field on $\R^m$, $m\ge1$, whose spectral
 measure $\rho$ satisfies $(\rho1)$--$(\rho3)$ of \cite{NS16}, and let $S$ be a bounded open convex set containing $0$.
 (a) If $\rho(B_r(0))/(r^m\log\frac1r)\to\infty$ as $r\to0$, then there are $c=c(S)>0$ and $C,R_0<\infty$, depending on $F$ and $S$,
 with
@@ -558,7 +559,7 @@ $\delta_0T$ (whose centre may depend on $T$).
 On the unit sphere $M=\mathbb S^m$: $f_T=\sum_{j\le T}\sum_kc_{j,k}Y_{j,k}$, where $(Y_{j,k})_k$ is an orthonormal basis of the spherical
 harmonics of degree $j$, the $c_{j,k}$ are independent, $\E c_{j,k}^2$ does not depend on $k$, is at most $g_+T^{-m}$ for every $j$, and
 is at least $g_-T^{-m}$ for every integer $j\in[\alpha_1T,\alpha_2T]$ (of both parities).
-Up to constant factors these are, for instance, the ensembles of (13), (14) (with $T=L$) and those of (19) with $V=0$ on $\mathbb T^m$ and
+These are, for instance, the ensembles of (13), (14) (with $T=L$) and, after multiplication by $T^{-m/2}$, those of (19) with $V=0$ on $\mathbb T^m$ and
 $\mathbb S^m$, $0\le\alpha<1$. For $\ell\in\R$ let $N(f_T-\ell)$ be the number of components of $\{f_T=\ell\}$. For every $\ell\in\R$ and
 $\varepsilon>0$ there are $c,C>0$, depending only on $m$, $\ell$, $\varepsilon$ and the constants above, such that for all $T\ge1$
 \begin{gather*}
@@ -576,6 +577,7 @@ polynomials on $\mathbb T^2$ and for the band-limited ensembles on $\mathbb T^2$
 of components of $\{f_T\ne\ell\}$, for $\ell=0$ the number of nodal domains. Similarly, for a stationary Gaussian field on
 $\R^m$ whose spectral density is bounded, compactly supported and bounded below by a positive constant on some ball, the number of components of
 the zero set in $[0,R]^m$ exceeds $(\nu+\varepsilon)R^m$ with probability at most $Ce^{-cR^2}$, $R\ge1$, where $\nu$ is the constant of the field.
+With the lower tail of (16) this gives, for $m=2$, the two-sided bound of part (a) for these fields, at the level $0$ and for squares.
 \emph{Joint tails.} Let $\ell\in\R$, $R\ge1$, $k_0\in\N$, and choose in every component of $\{f_T\ne\ell\}$ a point where $|f_T-\ell|$ is maximal, a
 \emph{peak}. Let $\mathcal B$ be a finite family of sets $a\subset M$, each contained in a geodesic ball of radius $R/T$, such that every point of $M$
 lies in at most $k_0$ of them; no separation of the sets is needed. For $m=2$ the numbers $\kappa_a$ of peaks in the sets $a$ satisfy
@@ -896,7 +898,7 @@ inequality, as in (1).
 $\Gamma$ from inside; different peaks lie in different nodal domains. If a
 ball of radius $\varrho$ contains $n$ peaks, compare $F$ with its Taylor polynomial of degree $D\asymp n^{1/m}$: by a B\'ezout bound \cite{Mil64} at
 least half of the peaks have $\log(1/|F-\ell|)\ge c\,n^{1/m}\log(n^{1/m}/(C\varrho^2))$. Let a
-ball of radius $r\ge1$ contain $\mathcal K\ge C_0r^{2m}$ peaks. Using this at all dyadic scales, an averaging argument (which needs $m\ge2$)
+ball of radius $r\ge1$ contain $\mathcal K$ peaks, where $C_0r^{2m}\le\mathcal K<C_0(3r)^{2m}$. Using this at all dyadic scales, an averaging argument (which needs $m\ge2$)
 selects $k\asymp r^2$ of these peaks for which $\sum\log(1/|F(x)-\ell|)$ exceeds
 $4(m+1)\sum_{\{x,y\}}\log(1+3r/|x-y|)$ by at least $c\,r^2\mathcal K^{1/m}\log C_0$. The density of $(F,\nabla F)$ at $k$ points is at most
 $\exp(2(m+1)\sum_{\{x,y\}}\log(1+3r/|x-y|)+Ck^2)$ (test functions: a Gaussian times squares of linear factors), so in the Kac--Rice inequality for the
@@ -1239,8 +1241,8 @@ all scales, in which the position of a cube costs only a constant factor. The lo
 comparable to one power $|\xi|^{-2s}$ at infinity (for instance $q=(1-|x|^2)_+^\alpha$, whose Fourier transform has zeros at arbitrarily
 large $|\xi|$), and fields that are not $C^2$, and the question for which fields $q*W$ it holds; the upper
 tail at any exponential or stretched-exponential
-speed for kernels outside every Gevrey class that are not covered by (29) (for example $C^\infty$ kernels that are not Gevrey), and the optimality of
-the speeds $R$ (outside the classes of (25) and (26)) and $R^{1/\mathfrak s}$ in (9); the joint tail bound of (7) for all local extrema with tiny values;
+speed for kernels outside every Gevrey class of (9) that are not covered by (26), (28) or (29) (for example $C^\infty$ kernels that are not Gevrey), and the optimality of
+the speeds $R$ (outside the classes of (25), (26) and (28)) and $R^{1/\mathfrak s}$ in (9); the joint tail bound of (7) for all local extrema with tiny values;
 \emph{in dimensions $m\ge3$}, the upper tail at the natural speeds: $R^m$ for the fields of (12), (25) and (26), $n^{m/2}$ for Kostlan's ensemble,
 $T^m$ for the ensembles of (28), where we have the speeds $R^2$ ($R$ in (12)), $n$ and $T^2$; also in dimensions $m\ge3$, any exponential or stretched-exponential speed for
 fields of finite smoothness outside (29), for instance with a spectral density that is not comparable to one power $|\xi|^{-2s}$ at infinity, or without $C^2$ paths. In (25)--(28) the natural speed would follow, by the
@@ -1248,7 +1250,7 @@ proofs, from joint exponential tails $\prod_iCe^{-ck_i}$ for the numbers of peak
 diameter at least $\delta$ (in natural units) it would follow from such tails for the restrictions to separated pieces of coordinate planes of
 dimension $k$, $3\le k\le m-1$, in (25) and (26), and of great $k$-spheres, $2\le k\le m-1$, for Kostlan's ensemble; for one cube $Q$, the
 order of $-\log\P\{N(F-\ell;Q)\ge k\}$ for large $k$, which is at least $ck^{2/m}$ in (25), at least $ck^{2/m}\log k$ in (26) and at least $ck$ in (29); Gevrey kernels for $m\ge3$;
-\emph{in part (b)}, matching lower bounds for the upper tail in (28), also for $m=2$; ensembles on $\mathbb S^m$ in which only degrees of one parity occur;
+\emph{in part (b)}, matching lower bounds for the upper tail in (28), also for $m=2$; the analogue of (28) for band-limited ensembles on $\mathbb S^m$ in which only degrees of one parity occur;
 the upper tail at speed $d^{m/2}$ for the real algebraic ensembles of (15) when $m\ge2$ (proved in (22) for $N^{\ge\delta}_d$ when $m=2$, and in (27) for
 Kostlan's ensemble when $m=2$);
 for the band-limited ensembles of (19): the upper tail on other manifolds, for $V\ne0$ and for windows, the optimality of the speed $D_T$ in (19) for $0<\alpha<1$ and for
@@ -1274,8 +1276,10 @@ The proofs in this section were generated using Grok Bot using Grok Build.
 {\raggedright
 Audit record: \texttt{targets/nodal-concentration-bf/AUDIT.md} (items (5)--(7): constructor B, hostile audit B and blind reconstruction B);
 item (8): \texttt{targets/kostlan-lower-tail/AUDIT.md}; item (9): \texttt{targets/analytic-upper-tail/AUDIT.md}; item (10): \texttt{targets/kostlan-upper-tail/AUDIT.md}; item (11): \texttt{targets/rm-lower-tail/AUDIT.md}; item (12): \texttt{targets/rm-upper-tail/AUDIT.md}; item (13): \texttt{targets/trig-lower-tail/AUDIT.md}; item (14): \texttt{targets/trig-upper-tail/AUDIT.md}; item (15): \texttt{targets/kodaira-lower-tail/AUDIT.md}; items (16)--(18): \texttt{targets/ns09-lower-tail/AUDIT.md}; item (19): \texttt{targets/bandlimited-lower-tail/AUDIT.md}; item (20): \texttt{targets/longrange-lower-tail/AUDIT.md}; item (21): \texttt{targets/potential-clusters/AUDIT.md}; item (22): \texttt{targets/algebraic-upper-tail/AUDIT.md}; item (23): \texttt{targets/spike-lower-tail/AUDIT.md}; item (24): \texttt{targets/bandlimited-upper-tail/AUDIT.md}; item (25): \texttt{targets/natural-upper-tail-tube/AUDIT.md}; item (26): \texttt{targets/natural-upper-tail-bf/AUDIT.md}; item (27): \texttt{targets/natural-upper-tail-kostlan/AUDIT.md}; item (28): \texttt{targets/natural-upper-tail-bandlimited/AUDIT.md}; item (29): \texttt{targets/upper-tail-finite-smoothness/AUDIT.md}.\\
-Paper: Curated by Paata Ivanisvili, \emph{The lower tail of the number of nodal components of planar Gaussian fields at the optimal speed}
-(\texttt{paper/nodal-concentration-bf/main.pdf}, 15~pp.; paper final, passed two independent paper audits).\par}
+Papers (all final; each passed two independent paper audits): Curated by Paata Ivanisvili, \emph{The lower tail of the number of nodal components of planar Gaussian fields at the optimal speed}
+(\texttt{paper/nodal-concentration-bf/main.pdf}, 15~pp.; items (1)--(4)); \emph{Exponential concentration of the number of nodal components of planar Gaussian fields}
+(\texttt{paper/nodal-upper-tail-plane/main.pdf}, 22~pp.; items (25), (26)); \emph{Exponential concentration of the number of nodal components for Kostlan's ensemble and for band-limited ensembles}
+(\texttt{paper/nodal-upper-tail-ensembles/main.pdf}, 23~pp.; items (27), (28)).\par}
 
 {\small
 \begin{thebibliography}{99}

@@ -33,8 +33,8 @@
 \textbf{Source:} F.~Nazarov, S.~Treil and A.~Volberg, \emph{Bellman function in stochastic control and harmonic analysis}, in: Systems, Approximation, Singular Integral Operators, and Related Topics (Bordeaux, 2000), Oper.\ Theory Adv.\ Appl.\ \textbf{129}, Birkh\"auser, Basel, 2001, 393--423; DOI 10.1007/978-3-0348-8362-7\_16; zbMATH 0999.60064 (no arXiv version). Location: \S5 ``Conclusions'', fifth bullet, p.~30 of the preprint version (page numbers refer to the preprint); the Bellman equation is (1.8) in \S1.1.\\
 \textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction); answer for the reading proposed in the source (the supremum is attained at a non-zero control, in the viscosity
-sense): on convex state spaces and for additive gains the equation is solvable if and only if the estimate holds, and the Bellman function is the
-least solution; in general a solution need not give the estimate, and the Bellman function need not be a solution --- see the section
+sense): if the state space is convex, all moves in it are admissible and gains are additive, the equation is solvable if and only if the estimate holds, and
+the Bellman function is the least solution; in general a solution need not give the estimate, and the Bellman function need not be a solution --- see the section
 \emph{Our progress} below.
 
 \section{Statement}
@@ -143,7 +143,7 @@ equation in $\Omega$, and $V\ge B$ in $\Omega$ for every continuous viscosity su
 Theorem~1 applies. For the Carleson embedding the equation is
 $\max\{\max_{|\alpha|=1}\frac12D^2B\alpha\cdot\alpha,\ \mathbf f^2-\partial B/\partial M\}=0$. This is (3.11) with the gain and the sign of the drift
 restored; whether it is necessary was left open in \cite[p.~24]{NTV01}. The supersolution $4(F-\mathbf f^2/(1+M))$ of Nazarov and Treil \cite[\S1.3]{NT}, which is affine in $F$,
-is another solution of (P).
+is another solution of (P). (On p.~24 of \cite{NTV01} it is said not to satisfy the equation; but the supremum is attained at the chords in the direction of $F$.)
 
 (c) \emph{Inverse H\"older inequality \textup{(\S3.2)}.} Let $c>1$ be the constant in (3.5), and let $a\in(0,1)$, $\lambda\in(1,2)$ be given by
 $(1-a)e^a=\frac1c=\lambda(2-\lambda)$. Then $1<\frac{\log2}{\log\lambda}<\frac1a$. If $\frac{\log2}{\log\lambda}<p<\frac1a$, there is a continuous function
@@ -170,7 +170,7 @@ $\inf_{\lambda>0}V(\lambda u,v/\lambda)=w(\sqrt{uv})$; chords in the directions 
 slope at least $16$. (c) Choose $c'>c$ with $p<1/a'$, $(1-a')e^{a'}=1/c'$, and put
 $V=\frac{e^{-pa'}}{1-pa'}(1+p\sigma)e^{p(x_2-\sigma)}$, where $\sigma\in[-a',0)$ solves $c'(1+\sigma)e^{-\sigma}=x_1e^{-x_2}$. The weights $w=\mu^k$ on
 $[2^{-k-1},2^{-k})$, $1<\mu<\lambda$, $\mu^p\ge2$, truncated as before, satisfy (3.5) with the constant $1/(\mu(2-\mu))<c$, and
-$\langle w^p\rangle\ge n/2$. Full proofs: \texttt{targets/bellman-equation-solvability/constructor\_A.md}.
+$\langle w^p\rangle\ge n/2$. Full proofs: \texttt{paper/bellman-equation-viscosity/main.pdf}.
 
 \smallskip\noindent\emph{Credits.} The method of Theorem~1 is standard in the theory of viscosity solutions \cite{CIL}; without gains, and on convex
 domains, the theorem is close to results on convex envelopes in \cite{Obe,OR}; on convex domains its part on supersolutions is known in substance \cite[\S1.1.4]{NT}. In Theorem~2(a), $b_\varepsilon$ and $\sqrt2\log2$ are due to Slavin and
