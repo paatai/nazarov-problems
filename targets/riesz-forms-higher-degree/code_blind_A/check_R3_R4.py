@@ -7,13 +7,13 @@ from math import gamma, pi, log
 from scipy.integrate import quad, dblquad
 def ps(s, r, u, big=False):  # x=0, y=e, |z|=r (or 1/r if big), angle u at x; K(v)=v|v|^{-s-1}; formulas without cancellation
     c = np.cos(u); h = 2 * np.sin(u / 2) ** 2                       # h = 1-c
-    L = np.log1p(r * r - 2 * r * c)
+    L = np.log1p(np.where(r < 0.5, r * r - 2 * r * c, 0))          # used only for r < 1/2
     if big:                    # |z| = 1/r, r < 1/2
         E = np.exp(-(s + 1) / 2 * L)
         return -c * r ** s * np.expm1(-(s + 1) / 2 * L) + r ** (s + 1) * E + r ** (2 * s) * (1 - c * r) * E
     small = r < 0.5
-    E = np.exp(-(s + 1) / 2 * np.where(small, L, 0))
-    A = -c * r ** (-s) * np.expm1(-(s + 1) / 2 * np.where(small, L, 0)) + r ** (1 - s) * E + (1 - r * c) * E
+    E = np.exp(-(s + 1) / 2 * L)
+    A = -c * r ** (-s) * np.expm1(-(s + 1) / 2 * L) + r ** (1 - s) * E + (1 - r * c) * E
     D2 = (1 - r) ** 2 + 2 * r * h
     B = c * r ** (-s) + D2 ** (-(s + 1) / 2) * (-(1 - r) * np.expm1(-s * np.log(r)) + h * (r + r ** (-s)))
     return np.where(small, A, B)
@@ -41,6 +41,16 @@ def J(d, s, f):
         U, WU = graded(ua, ub, us); rr, uu = np.meshgrid(R, U, indexing='ij'); r = 1 / rr
         tot += np.einsum('i,j,ij', WR, WU, f(s, rr, uu, True) * (r * np.sin(uu)) ** (-(d - s)) * r ** (d - 1) * np.sin(uu) ** (d - 2) / rr ** 2)
     return tot
+K = lambda v, s: v * np.linalg.norm(v) ** (-s - 1)
+def direct(s, r, u):
+    x = np.zeros(2); y = np.array([1., 0]); z = r * np.array([np.cos(u), np.sin(u)])
+    return K(x - y, s) @ K(x - z, s) + K(y - x, s) @ K(y - z, s) + K(z - x, s) @ K(z - y, s)
+rg = np.random.default_rng(0); err = 0
+for _ in range(300):
+    s, r, u = rg.uniform(1.1, 6), rg.uniform(.05, 2), rg.uniform(.05, 3.1); v = direct(s, r, u)
+    err = max(err, abs(ps(s, r, u) - v) / (1 + abs(v)))
+    if r < .5: v = direct(s, 1 / r, u); err = max(err, abs(ps(s, r, u, True) - v) / (1 + abs(v)))
+print('largest error of the formula for p_s at random points: %.1e' % err)
 print('R4:  d    s      J(p_s)        J(|p_s|)')
 for d, s in [(2, 1.5), (3, 1.4), (3, 2.0), (3, 2.7), (5, 1.8), (5, 3.5), (8, 6.3)]:
     print('    %2d  %.1f   %11.3e   %9.4f' % (d, s, J(d, s, ps), J(d, s, lambda s, r, u, big=False: abs(ps(s, r, u, big)))))

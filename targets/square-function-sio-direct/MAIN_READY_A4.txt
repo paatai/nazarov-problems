@@ -1,0 +1,12 @@
+Curated by Paata Ivanisvili
+Target square-function-sio-direct (N058), constructor A, part 4 (duality s <-> d-s for positive pairs). Written 05:44-06:15 PT, 22 December 2026, re-read as a referee. Not audited yet.
+
+1. Theorem 1: if (kappa,d) is positive, 1 < kappa < d-1, with a kernel that is a finite sum of monomials P^a Q^b R^c, then (d-kappa,d) is positive. The kernel is the Fourier transform of the given one.
+2. Corollary 2: all pairs with d-s <= 13 are positive (real s > 1). With targets/riesz-null-forms-integer: all pairs with min(s,d-s) <= 13.
+3. Corollary 3: all real s if d <= 51, all integers s if d <= 53.
+Consequences: (a) N058: (iii) => (i) and (ii) => (i) directly for min(s,d-s) <= 13 or d <= 51 (with constructor_A3.md) and for 0 < s <= 1 (constructor_A.md); open: s > 13, d-s > 13, d >= 52.
+(b) N037, N046, N050 for all integers n with d-n <= 13, N041, N045, N056 for all non-integer s with d-s <= 13 (by Theorem 2 of targets/riesz-null-forms-integer).
+Rests on: Lemma 2.1, Propositions 2.5, 2.6, 4.1, 5.1, Theorem 3 of targets/riesz-null-forms-integer/constructor_A.md (verified).
+
+md5 of constructor_A4.md: dc5ae677a14710a52c5f63b6ac2ae6ca
+md5 of blind_statements_A4.md: 70a56e4a031aa2e41f7602a94f088ff7

@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A of targets/distributional-uncertainty-3 (N131, Theorems A and B)
 
-22 December 2026, first version 06:12 PT, final version 06:13 PT. Audited file: `constructor_A.md`, md5 576f67edd8b385f55605b57dbf0d65a6. Also read: `NOTE.md` (md5 0108aad17b5c261e844a04570c7d25d3), `SKETCH.md`, `code_A/`, `blind_statements_A.md`; no other `blind_*` file. Notation as in the audited file; T = b|E|, a = |E|.
+22 December 2026, first version 06:12 PT, final version 06:15 PT. Audited file: `constructor_A.md`, md5 576f67edd8b385f55605b57dbf0d65a6. Also read: `NOTE.md` (md5 0108aad17b5c261e844a04570c7d25d3), `SKETCH.md`, `code_A/`, `blind_statements_A.md`; no other `blind_*` file. Notation as in the audited file; T = b|E|, a = |E|.
 
 ## 1. Verdicts
 
@@ -15,7 +15,7 @@ Curated by Paata Ivanisvili
 | Both theorems with E and Sigma exchanged | **VALID** | |
 | `NOTE.md`, Facts 1-3 | **VALID** | elementary; Fact 1 is worth one line on two sheets (Section 5) |
 
-No fatal and no major issue. The fixes of Section 4 concern two degenerate cases, one citation, missing credits and the wording. The result is a partial result for N131: it does not change the known range pi <= kappa* < 10.6 for two general sets.
+No fatal and no major issue. The fixes of Section 4 concern two degenerate cases, one overstatement in the discussion (F5), one citation, missing credits and the wording. The result is a partial result for N131: it does not change the known range pi <= kappa* < 10.6 for two general sets.
 
 ## 2. Line-by-line check
 
@@ -52,10 +52,11 @@ No fatal and no major issue. The fixes of Section 4 concern two degenerate cases
 - **F1** (Section 4). If there is only one interval, no distance d is given; put d = Kb. (One can put d = Kb in all cases.)
 - **F2** (Section 4). E* can be empty. Then N is empty, |N| = 0, and the use of (T1) is trivial. Say so.
 - **F3** (Section 6). Donoho-Stark, Theorem 10 (p. 920): W an interval, T a union of n intervals of equal length, minimal separation Delta tending to infinity. The parenthesis "no rate" is not correct: the proof (p. 921) contains an additive error of order 1/Delta for fixed n and |T|. This error says nothing about leakages that are exponentially small in |T||W|. Correct the parenthesis. (Hogan-Lakey 2012 was not opened; leave it out or mark it so.)
-- **F4** (Section 6). **Credits.** Spectra in unions of intervals are a known subject: O. Kovrijkine, Proc. Amer. Math. Soc. 129 (2001), 3037-3047 (arXiv:math/0012186), Theorem 2: for spectra in n intervals of length b at arbitrary positions the constant in the Logvinenko-Sereda theorem depends on n, not on the positions. If |E| < infinity, R \ E is thick (intervals of length 2|E|, density 1/2), so this theorem gives C(E,Sigma) <= C_n^{1+b|E|}, with C_n doubly exponential in n. For lacunary sequences of intervals: Kovrijkine, Contemp. Math. (2003), and M. Saucedo, S. Tikhonov, arXiv:2603.21950 (March 2026, unrefereed preprint). None of them contains the exponent pi or Theorem B.
-- **F5** (Section 8). The sheet text must say that K is enormous, that E* may have larger measure (|E|/(1-kappa)), and that the pairs of Theorem A satisfy the corrected conjecture with a constant that depends on q. "Fragmentation is harmless" is acceptable only with the factor.
-- **F6** (optional simplification). Since 0 <= phi_j <= 1, the operator phi_j(D) has norm at most 1 on L^2; the factor 6T^{1/2} in front of ||1_{R \ E*} f|| is not needed. Then Theorem A follows from Theorem B in a few lines (Section 7).
-- **F7** (`NOTE.md`, Section 1). N134 has four passes now, items (4)-(8).
+- **F4** (Section 6). **Credits.** Spectra in unions of intervals are a known subject: O. Kovrijkine, Proc. Amer. Math. Soc. 129 (2001), no. 10, 3037-3047 (arXiv:math/0012186), Theorem 2: for spectra in n intervals of length b at arbitrary positions the constant in the Logvinenko-Sereda theorem depends on n, not on the positions. If |E| < infinity, R \ E is thick (intervals of length 2|E|, density 1/2), so this theorem gives C(E,Sigma) <= C_n^{1+b|E|}, with C_n doubly exponential in n. For lacunary sequences of intervals: O. Kovrizhkin, Contemp. Math. 320 (2003), 249-257, and J. Math. Anal. Appl. 288 (2003), no. 2, 606-633; M. Saucedo, S. Tikhonov, arXiv:2603.21950 (March 2026, unrefereed preprint). None of them contains the exponent pi or Theorem B.
+- **F5** (Section 5, last clause of the sentence "so such pairs never beat intervals"; an **overstatement**). Theorem A gives the exponent pi b|E|, where b is the length of the windows. This is at most pi|E||Sigma| only if b <= |Sigma|, for instance if Sigma is a union of intervals and b is the length of the longest one. If Sigma is thin inside its windows (|Sigma| < b), Theorem A does not show that intervals of measure |Sigma| are worse. Write: "so unions of boundedly many, widely separated intervals never beat one interval". The paragraph "In particular" under the claims is correct as it stands.
+- **F6** (Section 8). The sheet text must say that K is enormous and that E* may have the larger measure |E|/(1-kappa). "Fragmentation is harmless" is acceptable only together with the factor e^{eta b|E|}.
+- **F7** (optional simplification). Since 0 <= phi_j <= 1, the operator phi_j(D) has norm at most 1 on L^2; the factor 6T^{1/2} in front of ||1_{R \ E*} f|| is not needed. Then Theorem A follows from Theorem B in a few lines (Section 7).
+- **F8** (`NOTE.md`, Section 1). N134 has four passes now, items (4)-(8).
 
 ## 5. `NOTE.md` (N130(a))
 
@@ -73,7 +74,7 @@ Accepted text for N134:
 
 ## 6. Literature (22 December 2026)
 
-Twenty-four arXiv queries (Amrein-Berthier, Nazarov's inequality, annihilating pairs, Logvinenko-Sereda, unions of intervals, multiband operators, Donoho-Stark, plunge region), three web searches, titles of all works that OpenCitations lists for Reznikov 2010 (4), Kovrijkine 2001 (69), Tikhonov-Yuditskii 2020 (10) and Jaming 2007 (65). Opened: arXiv:2607.19192 (one interval only; no statement on unions or on two general sets), arXiv:math/0012186, arXiv:2603.21950, arXiv:2610.32082 (multiband prolate matrices: number of eigenvalues in the transition region, not the top eigenvalue), Donoho-Stark 1989, pp. 920-922, N93 (Theorems 1.5 and 2.2). No version of Theorem A or B was found. **Novelty verdict: new as far as I can tell**, by short proofs from known tools.
+Twenty-four arXiv queries (Amrein-Berthier, Nazarov's inequality, annihilating pairs, Logvinenko-Sereda, unions of intervals, multiband operators, Donoho-Stark, plunge region), three web searches, titles of all works that OpenCitations lists for Reznikov 2010 (4), Kovrijkine 2001 (69), Tikhonov-Yuditskii 2020 (10) and Jaming 2007 (65). Opened: arXiv:2607.19192 (one interval only; no statement on unions or on two general sets), arXiv:math/0012186, arXiv:2603.21950, arXiv:2610.32082 (introduction; multiband prolate matrices: number of eigenvalues in the transition region, not the top eigenvalue), Donoho-Stark 1989, pp. 920-922, N93 (Theorems 1.5 and 2.2). No version of Theorem A or B was found. **Novelty verdict: new as far as I can tell**, by short proofs from known tools.
 
 ## 7. Accepted wording for the sheet N131
 
@@ -83,7 +84,7 @@ Twenty-four arXiv queries (Amrein-Berthier, Nazarov's inequality, annihilating p
 
 *Previous results* (new item): Kovrijkine's theorem and what it gives (F4). *What remains open:* two general sets; already pairs in which $\Sigma$ consists of two intervals with a gap comparable to their length; unboundedly many pieces.
 
-*Short proof for the sheet* (checked; the step from B to A is simplified as in F6). Let $\delta(E,\Sigma)=1-\|P_\Sigma P_E\|^2$. This is the smallest value of $\int_{\R\setminus E}|f|^2$ for $\|f\|=1$, $\operatorname{supp}\hat f\subset\Sigma$, and $1/C\le\delta\le2/C$. Let $T=b|E|$.
+*Short proof for the sheet* (checked; the step from B to A is simplified as in F7). Let $\delta(E,\Sigma)=1-\|P_\Sigma P_E\|^2$. This is the smallest value of $\int_{\R\setminus E}|f|^2$ for $\|f\|=1$, $\operatorname{supp}\hat f\subset\Sigma$, and $1/C\le\delta\le2/C$. Let $T=b|E|$.
 
 (1) *Second statement.* Let $f$ be extremal for $\delta(E,\Sigma)$, $f=\sum_{j\le q}e^{2\pi ic_jt}g_j$ with spectra of $g_j$ in $[0,b]$. Divide $\R$ into intervals $I$ of length $c|E|$, and let $E^*$ be the union of those with $|E\cap I|>(1-\kappa)|I|$. There are at most $2/c$ of them, and $|E^*|\le|E|/(1-\kappa)$. On each $I$ replace the $g_j$ by their Taylor polynomials of degree less than $M=\lceil LcT\rceil$ at an end point; this gives $p_I$. By $\|g_j^{(M)}\|\le(2\pi b)^M\|g_j\|$ the sum of all $\int_I|f-p_I|^2$ is at most $q(2\pi ecT/M)^{2M}\le q(2\pi e/L)^{2LcT}$. If $I\not\subset E^*$, then $|I\setminus E|\ge\kappa|I|$, and Nazarov's Turan lemma \cite[Theorem~1.5]{N93} for the at most $qM$ frequencies of $p_I$ (polynomial coefficients are limits of exponential sums) gives $\int_I|p_I|^2\le C(q,\kappa)e^{2qM\Lambda}\int_{I\setminus E}|p_I|^2$ with $\Lambda=\log(632/\kappa)$. Choose first $Lc=\eta/(2q\Lambda)$ and then $L$ so large that $q(2\pi e/L)^{2LcT}\le qe^{-(66q+\eta)T}$. Summation gives $\delta(E^*,\Sigma)\le\int_{\R\setminus E^*}|f|^2\le C(e^{\eta T}\delta(E,\Sigma)+e^{-66qT})$, and $e^{-66qT}\le130\,\delta(E,\Sigma)$ by \cite[Theorem~2.2]{N93}, since $|\Sigma|\le qb$.
 

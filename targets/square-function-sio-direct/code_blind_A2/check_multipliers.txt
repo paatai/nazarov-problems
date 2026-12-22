@@ -1,0 +1,5 @@
+(s,d)=(2,3): min of normalised b_l = 3.012 at (l,tau)=(0, 0.001) ; asymptotic ratios 0.994045 0.995074
+(s,d)=(1.5,2): min of normalised b_l = 3.6538 at (l,tau)=(0, 0.001) ; asymptotic ratios 1.00002 1.00003
+(s,d)=(2.5,4): min of normalised b_l = 2.0338 at (l,tau)=(0, 0.001) ; asymptotic ratios 0.9881 0.990163
+(s,d)=(5,11): min of normalised b_l = 0.0011557 at (l,tau)=(0, 0.001) ; asymptotic ratios 0.947295 0.956938
+(s,d)=(6,12): min of normalised b_l = -0.00083883 at (l,tau)=(0, 0.3) ; asymptotic ratios 0.941585 0.952347

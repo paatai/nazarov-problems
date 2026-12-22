@@ -65,7 +65,7 @@ Let $f\colon[0,1]\to(0,1)$. A \emph{Bernoulli factory} for $f$ turns independent
 \[
 \Delta_n(p)=\max\bigl\{\sqrt{p(1-p)/n},\ 1/n\bigr\}.
 \]
-For $\beta>0$ that is not an integer they prove that $f$ has a factory with $\Pb_p(N>n)\le C\Delta_n(p)^\beta$ if and only if $f\in C^\beta[0,1]$ \cite[Theorem~8]{HNP}. At the end of their paper they ask about moments. We quote from \cite[Section~7, last paragraph; p.~28 of arXiv:0808.1936v3]{HNP}; the reference in the quotation is \cite{DL}.
+For $\beta>0$ that is not an integer they prove that $f$ has a factory with $\Pb_p(N>n)\le C\Delta_n(p)^\beta$ if and only if $f\in C^\beta[0,1]$ \cite[Theorem~8]{HNP}; for integers $\beta$ see \cite[Theorem~13]{HNP} and \cite{BF}. At the end of their paper they ask about moments. We quote from \cite[Section~7, last paragraph; p.~28 of arXiv:0808.1936v3]{HNP}; the reference in the quotation is \cite{DL}.
 
 \begin{quote}
 Finally, we note that that for any $\alpha>0$, it is natural to ask which functions $f$ can be simulated with a finite $\alpha$ moment, i.e., when is there a simulation algorithm for an $f(p)$-coin such that the number $N$ of tosses of $p$-coins and fair coins it uses satisfies
@@ -165,7 +165,7 @@ Let $\alpha>0$, let $q\ge0$ be an integer with $q+1>2\alpha$, let $c>0$, and let
 The same is true if \Ucond{} is replaced by \Pcond{} in \textup{(1)}, and ``$\sup_{0<p<1}\sum\ldots<\infty$'' by ``$\sum\ldots<\infty$ for every $p\in(0,1)$'' in \textup{(2)}, \textup{(3)} and \textup{(4)}.
 \end{theorem}
 
-Theorem~\ref{thm:main} is the equivalence of (1) and (4) for $c=1$. The conditions (3) and (4) do not depend on $c$ and on $q$, because (1) does not. Form (2) explains the ranking. The rule $T$ is a sequential test that must not stop too early near the points where $f$ is not smooth, and a sequential test can keep small error probabilities at all times only if it spends them on the scales in some order.
+Theorem~\ref{thm:main} is the equivalence of (1) and (4) for $c=1$. The conditions (3) and (4) do not depend on $c$ and on $q$, because (1) does not. Form (2) explains the rankings. If the bias is $y$, then the rule must keep running up to time $m$ with a probability of at least the order of $b_m(f;y)$. At every scale $n$ there is a small probability that the observed frequency of heads is far from $y$. The sum of these probabilities stays bounded only if the tolerated distance, in units of $n^{-1/2}$, grows with the rank of the scale.
 
 \subsection{Consequences}
 
@@ -175,14 +175,15 @@ Let $f_1,f_2\colon[0,1]\to(0,1)$ be continuous, $b_n(f_1;p)\le C\,b_n(f_2;p)$ fo
 
 \begin{corollary}[explicit conditions]\label{cor:explicit}
 \textup{(a)} Let $f$ satisfy \Econd, and let for some $c>0$
-\begin{equation}\label{eq:suffB}
-\sup_{0<p<1}\ \sum_{\substack{n\in\DD\\nv(p)\ge1}}n^\alpha\sup\Bigl\{b_m(f;y):(m,y)\in\cQ,\ m\ge n,\ nv(y)\ge1,\ |\vt(y)-\vt(p)|\le c\,\bigl(\tfrac1n\log(5+\log_2\tfrac mn)\bigr)^{1/2}\Bigr\}<\infty .
-\end{equation}
+\begin{multline}\label{eq:suffB}
+\sup_{0<p<1}\ \sum_{n\in\DD,\ nv(p)\ge1}n^\alpha\sup\Bigl\{b_m(f;y):\ (m,y)\in\cQ,\ m\ge n,\ nv(y)\ge1,\\
+|\vt(y)-\vt(p)|\le c\,\Bigl(\frac{\log(5+\log_2(m/n))}n\Bigr)^{1/2}\Bigr\}<\infty .
+\end{multline}
 Then $f$ has \Ucond. If the sum is finite for every $p\in(0,1)$, then $f$ has \Pcond.
 
 \textup{(b)} If $f$ has \Ucond, then for every $H\ge1$
 \begin{equation}\label{eq:necC}
-\sup_{0<p<1}\ \sum_{\substack{n\in\DD\\nv(p)\ge1}}n^\alpha\sup\bigl\{b_m(f;y):(m,y)\in\cQ,\ m\ge n,\ |\vt(y)-\vt(p)|\le Hn^{-1/2}\bigr\}<\infty .
+\sup_{0<p<1}\ \sum_{n\in\DD,\ nv(p)\ge1}n^\alpha\sup\bigl\{b_m(f;y):\ (m,y)\in\cQ,\ m\ge n,\ |\vt(y)-\vt(p)|\le Hn^{-1/2}\bigr\}<\infty .
 \end{equation}
 If $f$ has \Pcond, the sum is finite for every $p\in(0,1)$ and every $H\ge1$. The functions of Theorem~\textup{\ref{thm:tree}} satisfy \eqref{eq:necC} for every $H\ge1$, but do not have \Pcond.
 \end{corollary}
@@ -202,7 +203,7 @@ Let $q+1>2\alpha$ and $\delta>0$. For $Q$ in a countable index set let $n(Q)\ge1
 \begin{equation}\label{eq:atoms}
 \sup_{0<p<1}\ \sum_Qn(Q)^\alpha\,|c_Q|\,D_Q(p)^{-2\alpha}\bigl(\log(5+\log_2D_Q(p))\bigr)^\alpha<\infty,
 \end{equation}
-then $f$ has \Ucond. If the sum is finite for every $p\in(0,1)$, then $f$ has \Pcond. In particular $\sup_p\sum_Qn(Q)^\alpha|c_Q|D_Q(p)^{-s}<\infty$ for some $s<2\alpha$ implies \Ucond; for $s=2\alpha$ this is false, by Theorem~\textup{\ref{thm:tree}}.
+then $f$ has \Ucond. If the sum is finite for every $p\in(0,1)$, then $f$ has \Pcond. In particular $f$ has \Ucond{} if $\sup_{0<p<1}\sum_Qn(Q)^\alpha|c_Q|D_Q(p)^{-s}<\infty$ for some $s<2\alpha$. For $s=2\alpha$ this is false, by Theorem~\textup{\ref{thm:tree}}.
 \end{corollary}
 
 The last result concerns one sequence of bumps. Here the criterion can be evaluated, and one sees that the ranking has to be adapted to $f$.
@@ -223,7 +224,7 @@ then $\sum_kK_k^{-2\alpha}\log K_k<\infty$.
 \end{itemize}
 \end{proposition}
 
-For example, let $K_k^{2\alpha}$ be of the order $k\log k\,(\log\log k)^{1+\alpha/2}$. Then the series in (a) converges, so $f$ has \Ucond, while the series in (b) and (c) diverge. So none of the sufficient conditions \eqref{eq:suffB}, \eqref{eq:atoms} and \eqref{eq:weighted} (for the last one see Remark~\ref{rem:weighted}) is necessary.
+For example, let $K_k^{2\alpha}$ be of the order $k\log k\,(\log\log k)^{1+\alpha/2}$. Then the series in (a) converges, so $f$ has \Ucond, while the series in (b) and (c) diverge. So none of the sufficient conditions \eqref{eq:suffB}, \eqref{eq:atoms}, and \eqref{eq:weighted} with $\kappa<2\alpha$ (see Remark~\ref{rem:weighted}) is necessary.
 
 \subsection{Relation to the question and to classical smoothness}\label{sec:relation}
 Theorem~\ref{thm:main} is a necessary and sufficient condition on $f$, for every $\alpha>0$, for all $f\colon[0,1]\to(0,1)$, and for both readings of ``$<\infty$''. Is it of the form that Holtz, Nazarov and Peres expected?
@@ -233,29 +234,29 @@ Theorem~\ref{thm:main} is a necessary and sufficient condition on $f$, for every
 \emph{No, in this sense.} The criterion is none of the classical conditions of order $2\alpha$, and it contains a choice. Let $E_k(f)$ be the error of best uniform approximation of $f$ on $[0,1]$ by polynomials of degree at most $k$.
 \begin{itemize}
 \item The condition $\sum_kk^{2\alpha-1}E_k(f)<\infty$ (the space $B^{2\alpha}_{\infty,1}$ with the step $\Delta_n$) is sufficient for \Ucond{} \cite[Theorem~A]{FM}, but not necessary \cite[Theorem~B]{FM}; see also Remark~\ref{rem:examples}(a).
-\item The condition $E_k(f)=O(k^{-2\alpha})$ (the space $B^{2\alpha}_{\infty,\infty}$) is necessary for \Ucond{} \cite[Proposition~4.3]{Ta}, but not sufficient, not even for \Pcond; see Remark~\ref{rem:examples}(b).
+\item The condition $E_k(f)=O(k^{-2\alpha})$ (the space $B^{2\alpha}_{\infty,\infty}$) is necessary for \Ucond{} by \cite[Proposition~4.3]{Ta} and Markov's inequality, but not sufficient, not even for \Pcond; see Remark~\ref{rem:examples}(b).
 \item The condition $\sup_p\sum_nn^\alpha b_n(f;p)<\infty$, the sum over $n\in\DD$ with $nv(p)\ge1$, is necessary, but not sufficient, not even for \Pcond{} (Corollary~\ref{cor:explicit}(b)). It is stronger than the corresponding condition with averages over $p$ in place of the supremum, which is of the type of the Triebel--Lizorkin space $F^{2\alpha}_{\infty,1}$.
 \end{itemize}
 The choice of the rankings matters only within an iterated logarithm in the size of the windows, by Corollary~\ref{cor:explicit}. In the uniform case it can be removed in a formal way, by a compactness argument (Proposition~\ref{prop:compact}). We do not have a formula for the best rankings.
 
 \subsection{What was known, and credit}\label{sec:known}
-\emph{Moments.} Nacu and Peres \cite[Propositions~22 and~23]{NP} proved necessary conditions for finite moments with uniformly decreasing tails and for $\sup_p\E_pN<\infty$. A theorem of Abraham, published by Berk \cite[Proposition~1]{Be}, says that $f$ is differentiable at $p$ if $\E_pN<\infty$. The paper \cite{FM} proves that the condition $\sum_kk^{2\alpha-1}E_k(f)<\infty$ is sufficient for \Ucond{} and not necessary, that \eqref{eq:weighted} is sufficient for \Ucond{} if $\kappa<2\alpha$, and Corollary~\ref{cor:atoms} for sums of bumps of small total height. For algorithms whose number of tosses is drawn in advance the condition $\sum_kk^{2\alpha-1}E_k(f)<\infty$ is necessary and sufficient \cite{An} (manuscript, not refereed). Taylor \cite{Ta} (unrefereed preprint) characterized uniform power tails: $\sup_p\Pb_p(N>n)=O(n^{-s})$ is possible if and only if $E_k(f)=O(k^{-2s})$. Mendo \cite{Me} studied $\E_pN$ for functions given by power series and found factories that are asymptotically optimal as $p\to0$.
+\emph{Moments.} Nacu and Peres \cite[Propositions~22 and~23]{NP} proved necessary conditions for finite moments with uniformly decreasing tails and for $\sup_p\E_pN<\infty$. A theorem of Abraham, published by Berk \cite[Proposition~1]{Be}, says that $f$ is differentiable at $p$ if $\E_pN<\infty$. The paper \cite{FM} proves that the condition $\sum_kk^{2\alpha-1}E_k(f)<\infty$ is sufficient for \Ucond{} and not necessary, that a condition of the form \eqref{eq:weighted} is sufficient for \Ucond{} if $\kappa<2\alpha$, and Corollary~\ref{cor:atoms} for sums of bumps of small total height \cite[Theorems~A, B, 7.6 and Proposition~7.9]{FM}. For algorithms whose number of tosses is drawn in advance the condition $\sum_kk^{2\alpha-1}E_k(f)<\infty$ is necessary and sufficient \cite{An} (manuscript, not refereed). Taylor \cite{Ta} (unrefereed preprint) characterized uniform power tails: $\sup_p\Pb_p(N>n)=O(n^{-s})$ is possible if and only if $E_k(f)=O(k^{-2s})$. Mendo \cite{Me} studied $\E_pN$ for functions that are given by power series with nonnegative coefficients, and found factories that are asymptotically optimal as $p\to0$. There are many constructions of efficient factories for special classes of functions, for instance \cite{MLNW} for rational functions; they contain no criterion for general $f$. The online notes \cite{Oc} list the question as open.
 
-\emph{The preprint of Long.} C.~D.~Long \cite{Lon} (unrefereed preprint) proved the following. The attainable budgets for the moments are described by linear inequalities between the values of $f$ at finitely many points and the values of optimal stopping problems \cite[Theorem~1.1]{Lon}; this is a dual form of the definition, in the spirit of Le Cam \cite{LC}. The local sums $\sum_nn^\alpha b_n(f;p)$ are finite if $\E_pN^\alpha<\infty$ \cite[Theorem~2.1]{Lon}, uniformly in the interior under \Ucond{} \cite[Proposition~2.4]{Lon}. For $\alpha\ge1$ they need not be bounded at the end points \cite[Theorem~2.2]{Lon}. The boundedness of the local sums does not imply \Ucond{} \cite[Theorem~2.5]{Lon}, and not even \Pcond{} \cite[Proposition~2.7]{Lon}. So the case $\phi=1$ of Theorem~\ref{thm:tree} is due to Long in substance; we give a short proof by means of Theorem~\ref{thm:forms}, disjoint bumps, and the optimal order of the factor. For \Ucond{} this order is contained in \cite[Remark~7.10]{FM}. The tree of Section~\ref{sec:tree} is a variant of his tree, and a step in the proof of Lemma~\ref{lem:compare} is a variant of his absorption argument.
+\emph{The preprint of Long.} C.~D.~Long \cite{Lon} (unrefereed preprint) proved the following. The attainable budgets for the moments are described by linear inequalities between the values of $f$ at finitely many points and the values of optimal stopping problems \cite[Theorem~1.1]{Lon}; this is a dual form of the definition, in the spirit of Le Cam \cite{LC}. The local sums $\sum_nn^\alpha b_n(f;p)$ are finite if $\E_pN^\alpha<\infty$ \cite[Theorem~2.1]{Lon}, uniformly in the interior under \Ucond{} \cite[Proposition~2.4]{Lon}. For $\alpha\ge1$ they need not be bounded at the end points \cite[Theorem~2.2]{Lon}. The boundedness of the local sums does not imply \Ucond{} \cite[Theorem~2.5]{Lon}, and not even \Pcond{} \cite[Proposition~2.7]{Lon}. So the case $\phi=1$ of Theorem~\ref{thm:tree} is due to Long in substance. We give a short proof by means of Theorem~\ref{thm:forms}, with disjoint bumps and with the optimal order of the factor. For \Ucond{} this order is contained in \cite[Remark~7.10]{FM}. The tree of Section~\ref{sec:tree} is a variant of his tree, and a step in the proof of Lemma~\ref{lem:compare} is a variant of his absorption argument.
 
-\emph{Sequential tests.} The iterated logarithm goes back to Farrell \cite{Fa}: a test of $p<p_0$ against $p>p_0$ with bounded error probabilities needs, for suitable $p$ close to $p_0$, a number of tosses of the order $|p-p_0|^{-2}\log\log(1/|p-p_0|)$ on average. The condition \eqref{eq:widths} is of the type of the tests of Kolmogorov, Erd\H os, Feller and Petrowsky for the law of the iterated logarithm.
+\emph{Sequential tests.} The iterated logarithm goes back to Farrell \cite[Theorem~1]{Fa}: a test of $p<p_0$ against $p>p_0$ with bounded error probabilities needs, for suitable $p$ close to $p_0$, a number of tosses of the order $|p-p_0|^{-2}\log\log(1/|p-p_0|)$ on average. The condition \eqref{eq:widths} is of the type of the tests of Kolmogorov, Erd\H os, Feller and Petrowsky for the law of the iterated logarithm.
 
-\emph{The construction.} We do not use the polynomial envelopes of \cite{NP,HNP}. We construct bounded unbiased estimators. The ingredients are known. A coin can be made from an unbiased estimator with values in $[0,1]$ \cite[Lemma~2.1]{LKPR}. An expansion into corrections, one of which is chosen at random, was used for Bernoulli factories by Taylor \cite[Proposition~3.3]{Ta} and by Koskela, Karvonen, {\L}atuszy\'nski and Span\`o \cite{KKLS}; in general see McLeish \cite{McL} and Rhee and Glynn \cite{RG}. The operators $I-(I-\cB_N)^\nu$, where $\cB_N$ is the Bernstein operator, are classical \cite{Mi}. In these works the number of tosses does not depend on the results. The point here is that the corrections are combined with stopping times that depend on the tosses, and that the error that remains after each step is smooth at the right scale.
+\emph{The construction.} We do not use the polynomial envelopes of \cite{NP,HNP}. We construct bounded unbiased estimators. The ingredients are known. A coin can be made from an unbiased estimator with values in $[0,1]$ \cite[Lemma~2.1]{LKPR}. An expansion into corrections, one of which is chosen at random, was used for Bernoulli factories by Taylor \cite[Proposition~3.3]{Ta} and by Koskela, Karvonen, {\L}atuszy\'nski and Span\`o \cite{KKLS}; in general see McLeish \cite{McL} and Rhee and Glynn \cite{RG}. The operators $I-(I-\cB_N)^\nu$, where $\cB_N$ is the Bernstein operator, are classical \cite{Mi}. In \cite{Ta} and \cite{KKLS} the number of tosses does not depend on their results. Here the corrections are combined with stopping times that depend on the tosses, and the main point is that the error that remains after each step is smooth at the right scale.
 
 Theorems~\ref{thm:main} and~\ref{thm:forms}, Corollary~\ref{cor:monotone}, Corollary~\ref{cor:explicit}(a) and Proposition~\ref{prop:sequence} are new as far as we know.
 
 \subsection{Idea of the proof}
-\emph{Necessity.} Let $(N,Y)$ be a factory. The function $x\mapsto\Pb_x(N=m,Y=1)$ is a polynomial with nonnegative Bernstein coefficients, bounded by $\Pb_x(N=m)$. Hence it is smooth on the scale $\Delta_m$, and $b_n(f;p)$ is at most of the order of $\Pb_p(N>n)$, if this function is replaced by a regular one. A regular majorant is obtained by multiplying $N$ by an independent random power of two (Section~\ref{sec:regular}). This gives (2). To pass from the rule to the widths we use that undecided mass cannot disappear unnoticed: if many runs stop between the times $k$ and $n$ under $\Pb_p$, then some runs stop between $k$ and $n$ under $\Pb_y$ (Lemma~\ref{lem:inert}). Suppose that at the scales $k_1<k_2<\dots$ the set of those $x$ at which the rule has decided comes unusually close to $y$. Then undecided mass at $y$ is lost at each of these scales, and the total amount of undecided mass is limited. This gives $\sum_ke^{-\lambda s_k^2}\le\frac18$ for the distances $s_kk^{-1/2}$ (Lemma~\ref{lem:height}).
+\emph{Necessity.} Let $(N,Y)$ be a factory. The function $x\mapsto\Pb_x(N=m,Y=1)$ is a polynomial with nonnegative Bernstein coefficients, bounded by $\Pb_x(N=m)$. Hence it is smooth on the scale $\Delta_m$, and $b_n(f;p)$ is at most of the order of $\Pb_p(N>n)$, if this function is replaced by a regular one. A regular majorant is obtained by multiplying $N$ by an independent random power of two (Section~\ref{sec:regular}). This gives (2). To pass from the rule to the widths let $M_n(p)=\Pb_p(T>n)$ be the undecided mass. It cannot disappear unnoticed: if $M_n(p)$ is much smaller than $M_k(y)$ for a point $p$ near $y$, then $M_n(y)$ is smaller than $M_k(y)$ by a certain factor (Lemma~\ref{lem:inert}). Let $u=M_m(y)$, and let $s_kk^{-1/2}$ be the distance from $y$ to the set of the points at which $M_k$ is much smaller than $u$. If $s_k$ is not large, then undecided mass at $y$ is lost shortly before the time $k$. But the total loss up to time $m$ is limited, because $M_m(y)=u$. This gives $\sum_ke^{-\lambda s_k^2}\le\frac18$, with a constant $\lambda$ that does not depend on the number of scales (Lemma~\ref{lem:height}).
 
 \emph{Sufficiency.} The widths define a rule: stop at time $n$ if the observed frequency $X_n$ is outside all funnels with a large value of $b_m(f;y)$. The bound \eqref{eq:widths} says that a run with the bias $y$ stays in the funnel of $(m,y)$ up to time $m$ with probability at least $\frac12$. Let $M_n(p)$ be the survival function of a regular version of this rule, so $b_n(f;p)\le CM_n(p)$. We estimate $f$ in stages. In stage $i$ we stop when $M_n(X_n)$ is below a small multiple of the height $B^{-i}$, and we use a Bernstein estimator of high order for the part of $f$ that the earlier stages have not explained. We prove that after stage $i$ this part is at most of the size $B^{-i-1}$ (Theorem~\ref{thm:estimator}). One stage, chosen with a probability proportional to $B^{-i}$, then gives a bounded unbiased estimator with $\Pb_p(N>Cn)\le CM_n(p)$. The end points need a preliminary experiment (Section~\ref{sec:experiment}).
 
 \subsection{Conventions}
-Sums over $n,m,k$ are over $\DD$ if nothing else is said. $C$ denotes constants $\ge1$, and $c$ in proofs denotes positive constants, that may change from line to line and that do not depend on $n,m,k\in\DD$ and on the points $p,x,y,z$. The constant $c$ in \eqref{eq:W} and in $U_n^c$ is fixed. The relation $a\asymp b$ means $C^{-1}b\le a\le Cb$. $X_n=\frac1n(\epsilon_1+\dots+\epsilon_n)$ is the frequency of heads, $\logit p=\log\frac p{1-p}$, and $D(p\|y)=p\log\frac py+(1-p)\log\frac{1-p}{1-y}$ is the relative entropy.
+Sums over $n,m,k$ are over $\DD$ if nothing else is said. $C$ denotes constants $\ge1$ and $c'$ denotes positive constants. They may change from line to line, and they do not depend on $n,m,k\in\DD$ and on the points $p,x,y,z$. The constant $c$ in \eqref{eq:W} and in $U_n^c$ is fixed. The relation $a\asymp b$ means $C^{-1}b\le a\le Cb$. $X_n=\frac1n(\epsilon_1+\dots+\epsilon_n)$ is the frequency of heads, $\logit p=\log\frac p{1-p}$, and $D(p\|y)=p\log\frac py+(1-p)\log\frac{1-p}{1-y}$ is the relative entropy.
 
 \section{Tools}\label{sec:tools}
 
@@ -291,7 +292,11 @@ The first inequality follows from Jensen's inequality, $D(p\|y)\ge-2\log(\sqrt{p
 \begin{proof}
 (a) The first statement is the exponential change of measure for Bernoulli laws. Let $x_r$ be the point with $\logit x_r=\logit y+r\ell$, so $x_0=y$, $x_1=p$ and $p_t=x_{1+t}$. Let $B(\theta)=\log(1+e^\theta)$; then $B''(\logit x)=v(x)$. Since $D(p\|y)$ is the Bregman distance of $B$, we have $D(p\|y)=\ell^2\int_0^1r\,v(x_r)\dd r$. Further $K(0)=0$, $K'(0)=\E_p\log\Lambda_1=D(p\|y)$ and $K''(r)=\ell^2v(x_{1+r})$. In the variable $\theta=\logit x$ we have $|\frac{\mathrm d}{\mathrm d\theta}\log v|\le1$. As $t|\ell|\le1$, it follows that $v(x_r)\ge e^{-1}v(p)$ for $1-t\le r\le1$ and $v(x_{1+r})\le e\,v(p)$ for $0\le r\le t$. So $D(p\|y)\ge\ell^2e^{-1}v(p)(t-\frac{t^2}2)\ge\frac{t\ell^2v(p)}{2e}$, and $K(t)\le tD(p\|y)+\frac{t^2\ell^2}2e\,v(p)\le(1+e^2)\,tD(p\|y)$.
 
-(b) Let $\Lambda=\dd\Pb_x/\dd\Pb_p$ on $\cF_n$. By the Cauchy--Schwarz inequality $\Pb_x(\cE)=\E_p[\one_\cE\Lambda]\le\Pb_p(\cE)^{1/2}\,\E_p[\one_\cE\Lambda^2]^{1/2}$. Moreover $\E_p[\one_\cE\Lambda^2]=(1+\frac{h^2}{v(p)})^n\,\Pb_z(\cE)$ with $z-p=\frac{2h+(1-2p)h^2/v(p)}{1+h^2/v(p)}$, so $|z-p|\le2|h|+h^2/v(p)\le3|h|$.
+(b) Let $\Lambda=\dd\Pb_x/\dd\Pb_p$ on $\cF_n$. By the Cauchy--Schwarz inequality
+\[
+\Pb_x(\cE)=\E_p[\one_\cE\Lambda]\le\Pb_p(\cE)^{1/2}\,\E_p[\one_\cE\Lambda^2]^{1/2}.
+\]
+Moreover $\E_p[\one_\cE\Lambda^2]=(1+\frac{h^2}{v(p)})^n\,\Pb_z(\cE)$, where $z-p=\bigl(2h+(1-2p)\frac{h^2}{v(p)}\bigr)\big/\bigl(1+\frac{h^2}{v(p)}\bigr)$, so $|z-p|\le2|h|+h^2/v(p)\le3|h|$.
 \end{proof}
 
 \subsection{Polynomials with nonnegative Bernstein coefficients}
@@ -562,7 +567,18 @@ Let $\lambda,k\in\DD$ and $p\in[0,1]$, and let $\sup_y$ be the supremum over $\{
 \end{lemma}
 
 \begin{proof}
-On $\{T_w>\lambda k\}$ we have, by \eqref{eq:chain} and \eqref{eq:near}, $w\le C_2^4M_k(X_{\lambda k})\le C_2^{6+\xi}M_k(p)$ with $\xi=\sqrt k\,|\vt(X_{\lambda k})-\vt(y)|$, and $\Pb_y(\xi\ge t)\le2e^{-t^2}$ by \eqref{eq:chernoff}. (a) With $H=C_2^6M_k(p)$ the supremum is at most $\min\{1,2\exp(-(\log^+_{C_2}(u_j/H))^2)\}$. Multiply by $u_j$ and sum over the geometric sequence $(u_j)$. The result is at most $CH$. (b) Here $C_2^{2+\xi}\ge B^{d-1/2}$. So $\xi\ge\frac d4\log_{C_2}B$ if $\log_{C_2}B\ge8$, and $2\exp(-\frac{d^2}{16}(\log_{C_2}B)^2)\le B^{-11d}$ for large $B$.
+Let $w>0$ and let $\xi=\sqrt k\,|\vt(X_{\lambda k})-\vt(y)|$. On the event $\{T_w>\lambda k\}$ we have
+\[
+w\le C_2^4M_k(X_{\lambda k})\le C_2^{6+\xi}M_k(p)
+\]
+by \eqref{eq:chain} and \eqref{eq:near}, and $\Pb_y(\xi\ge t)\le2e^{-t^2}$ by \eqref{eq:chernoff}.
+
+(a) Let $H=C_2^6M_k(p)$. The supremum in (a) is at most $1$, and for $u_j>H$ it is at most
+\[
+2\exp\bigl(-(\log_{C_2}(u_j/H))^2\bigr).
+\] Multiply by $u_j=u_0B^{-j}$ and sum over $j$. The terms with $u_j\le H$ give at most $2H$. The other terms give at most $CH$, because $(u_j)$ is a geometric sequence with a ratio of at most $\frac12$.
+
+(b) Here $C_2^{2+\xi}\ge B^{d-1/2}$. So $\xi\ge\frac d4\log_{C_2}B$ if $\log_{C_2}B\ge8$, and $2\exp(-\frac{d^2}{16}(\log_{C_2}B)^2)\le B^{-11d}$ for large $B$.
 \end{proof}
 
 For $h\colon[0,1]\to\R$ and an integer $N\ge1$ let $\cB_Nh(x)=\E_xh(X_N)$ be the Bernstein polynomial, and $V_N=\sum_{l=0}^{\nu-1}(I-\cB_N)^l$. Then
@@ -577,7 +593,7 @@ Let $p\in[0,1]$, let $m'\ge2$ be an integer, $r=\Delta_{m'}(p)$ and $\cI=I_{m'}(
 \begin{proof}
 As $r\le\frac12$, the interval $\cI$ has length at least $r$. For polynomials $R$ of degree at most $q'$ let $\|R\|=\sup_\cI|R|$. For $x\in\cI$ we have $\cB_NR(x)-R(x)=\sum_{l=2}^{q'}\frac{R^{(l)}(x)}{l!}\E_x(X_N-x)^l$. Here $|R^{(l)}(x)|\le Cr^{-l}\|R\|$ by Markov's inequality, and $\E_x|X_N-x|^l\le C\Delta_N(x)^l$ by \eqref{eq:geom} and \eqref{eq:chernoff}. Since $v(x)\le v(p)+r$, $\frac1{m'}\le r$, $\frac{v(p)}{m'}\le r^2$ and $N\ge tm'$, we have $\Delta_N(x)\le2t^{-1/2}r$. So $\|(I-\cB_N)R\|\le Ct^{-1}\|R\|$. As $\cB_N$ maps polynomials of degree at most $q'$ to such polynomials, $\|(I-\cB_N)^\nu Q\|\le Ct^{-\nu}\|Q\|\le Ct^{-\nu}$.
 
-The function $g=h-Q$ is at most $\varkappa$ on $\cI$ and at most $C(|x-p|/r)^{q'}$ on $[0,1]\setminus\cI$, in absolute value. Further $\cB_N^lg(p)=\E g(Y_l)$, where $Y_0=p$ and $Y_{i+1}$ is the frequency of heads in $N$ tosses with bias $Y_i$. So $\Pb(|\vt(Y_l)-\vt(p)|\ge s)\le2l\,e^{-Ns^2/l^2}$. By \eqref{eq:geom}, $|x-p|>\varsigma r$ with $\varsigma\ge1$ implies $\sigma=|\vt(x)-\vt(p)|\ge\frac14\sqrt{\varsigma/m'}$; indeed, either $2\sigma\sqrt{v(p)}\ge\frac{\varsigma r}2\ge\frac\varsigma2\sqrt{v(p)/m'}$ or $\sigma^2\ge\frac{\varsigma r}2\ge\frac\varsigma{2m'}$. So $\Pb(|Y_l-p|>\varsigma r)\le Ce^{-ct\varsigma}$, and $|\cB_N^lg(p)|\le\varkappa+Ce^{-ct}\le\varkappa+Ct^{-\nu}$ for $0\le l\le\nu$. Expanding $(I-\cB_N)^\nu g(p)$ we get the lemma.
+The function $g=h-Q$ is at most $\varkappa$ on $\cI$ and at most $C(|x-p|/r)^{q'}$ on $[0,1]\setminus\cI$, in absolute value. Further $\cB_N^lg(p)=\E g(Y_l)$, where $Y_0=p$ and $Y_{i+1}$ is the frequency of heads in $N$ tosses with bias $Y_i$. So $\Pb(|\vt(Y_l)-\vt(p)|\ge s)\le2l\,e^{-Ns^2/l^2}$. By \eqref{eq:geom}, $|x-p|>\varsigma r$ with $\varsigma\ge1$ implies $\sigma=|\vt(x)-\vt(p)|\ge\frac14\sqrt{\varsigma/m'}$; indeed, either $2\sigma\sqrt{v(p)}\ge\frac{\varsigma r}2\ge\frac\varsigma2\sqrt{v(p)/m'}$ or $\sigma^2\ge\frac{\varsigma r}2\ge\frac\varsigma{2m'}$. So $\Pb(|Y_l-p|>\varsigma r)\le Ce^{-c't\varsigma}$, and $|\cB_N^lg(p)|\le\varkappa+Ce^{-c't}\le\varkappa+Ct^{-\nu}$ for $0\le l\le\nu$. Expanding $(I-\cB_N)^\nu g(p)$ we get the lemma.
 \end{proof}
 
 \subsection{Proof of Theorem \ref{thm:estimator}}
@@ -632,13 +648,17 @@ Altogether $\varkappa_i\le C_0\kappa+C(B^{-3/2}+B^{-10})$. Fix $B$ so large that
 By Lemma~\ref{lem:late}(a), $\Pb_p(N_Z>(K+1)\lambda k)\le\sum_iB^{-i}\,\Pb_p(T_{u_i}>\lambda k)\le\frac C{\kappa A}M_k(p)$ for $k\in\DD$. \qed
 
 \section{Sufficiency: (3) implies (1)}\label{sec:sufficiency}
-Let $f$ satisfy (3) in the uniform or in the pointwise version, for some $c>0$. We construct a factory as in \Ucond{} or as in \Pcond, respectively, and we speak of the case \Ucond{} and the case \Pcond. Let $\epsilon_f=\min\{\min f,1-\max f\}>0$. Put
+Let $f$ satisfy (3) in the uniform or in the pointwise version, for some $c>0$. We construct a factory as in \Ucond{} or as in \Pcond, respectively, and we speak of the case \Ucond{} and the case \Pcond. In the case \Ucond{} let $K_1=\sup_{0<p<1}\sum_{nv(p)\ge1}n^\alpha W_n(p)$. Then
+\begin{equation}\label{eq:K1}
+b_n(f;p)\le W_n(p)\le K_1n^{-\alpha}\qquad\text{for }(n,p)\in\cQ\text{, in the case \Ucond}.
+\end{equation}
+Let $\epsilon_f=\min\{\min f,1-\max f\}>0$. Put
 \[
 \beta=\max\{\alpha-1,0\}\ \text{ in the case \Ucond},\qquad\beta=0\ \text{ in the case \Pcond},\qquad\gamma=\alpha+1,\qquad\nu=\lceil4\gamma\rceil .
 \]
 
 \subsection{An experiment for the end points}\label{sec:experiment}
-Let $r^{(e)}_n$, $n=0,1,2,\dots$, $e=0,1$, be nonincreasing sequences in $[0,1]$ with limit $0$ and $r_0^{(e)}=1$, to be chosen. Let $K_0$ and $K_1$ be independent auxiliary times with $\Pb(K_e>n)=r_n^{(e)}$. The \emph{experiment} is the following. Toss once, and let $e$ be the result. Then toss until the other symbol $1-e$ appears, but at most $K_e$ times. If it appears, the experiment is a \emph{success}. Otherwise stop after $K_e$ tosses and output $1$ with probability $f(e)$. The probability of a success is
+Let $r^{(e)}_n$, $n=0,1,2,\dots$, $e=0,1$, be nonincreasing sequences in $[0,1]$ with limit $0$ and $r_0^{(e)}=1$, to be chosen. Let $J_0$ and $J_1$ be independent auxiliary times with $\Pb(J_e>n)=r_n^{(e)}$. The \emph{experiment} is the following. Toss once, and let $e$ be the result. Then toss until the other symbol $1-e$ appears, but at most $J_e$ times. If it appears, the experiment is a \emph{success}. Otherwise stop after $J_e$ tosses and output $1$ with probability $f(e)$. The probability of a success is
 \[
 a_0(p)=p\sum_{n\ge0}(1-p)^nr^{(0)}_n\ \text{ after a first tail},\qquad a_1(p)=(1-p)\sum_{n\ge0}p^nr^{(1)}_n\ \text{ after a first head}.
 \]
@@ -648,7 +668,7 @@ f=\varphi_0f(0)+\varphi_1f(1)+a\,g .
 \end{equation}
 \emph{If after a success we can produce, with fresh tosses, a coin with bias $g(p)$ for $0<p<1$, then we have a factory for $f$.} For $p\in\{0,1\}$ there is never a success, and the output has the bias $f(p)$.
 
-\emph{Choice of $r^{(e)}$.} Let $N_0\ge1$ and $L\ge1$. If $\alpha\ge1$, let $r_n^{(e)}=1$ for $n\le N_0$ and $r_n^{(e)}=0$ for $n>N_0$. If $\alpha<1$, let $r_n^{(e)}=1$ for $n\le N_0$ and $r_n^{(e)}=\min\{1,L\,\omega_e(\frac1n)\}$ for $n>N_0$. Then $\E K_e^\alpha<\infty$; for $\alpha<1$ this follows from \Econd{} and \eqref{eq:moments}.
+\emph{Choice of $r^{(e)}$.} Let $N_0\ge1$ and $L\ge1$. If $\alpha\ge1$, let $r_n^{(e)}=1$ for $n\le N_0$ and $r_n^{(e)}=0$ for $n>N_0$. If $\alpha<1$, let $r_n^{(e)}=1$ for $n\le N_0$ and $r_n^{(e)}=\min\{1,L\,\omega_e(\frac1n)\}$ for $n>N_0$. Then $\E J_e^\alpha<\infty$; for $\alpha<1$ this follows from \Econd{} and \eqref{eq:moments}.
 
 \begin{lemma}\label{lem:g}
 For every $\eta>0$ one can choose $L$ and $N_0$ such that $|g-f|\le\eta$ on $(0,1)$. For each choice there is $C$ such that for $0<p\le\frac12$, and symmetrically for $\frac12\le p<1$, the following holds.
@@ -659,7 +679,7 @@ For every $\eta>0$ one can choose $L$ and $N_0$ such that $|g-f|\le\eta$ on $(0,
 \end{lemma}
 
 \begin{proof}
-Let $0<p\le\frac12$. We have $1-a_1(p)=(1-p)\sum_np^n(1-r^{(1)}_n)\le p^{N_0+1}$. So $\varphi_1(p)\le p^{N_0+2}$ and $a(p)\ge pa_1(p)\ge p(1-p^{N_0+1})\ge\frac p2$. Further $a_0(p)=\E[1-(1-p)^{K_0}]\le\E\min\{1,K_0p\}\le p^{\min\{1,\alpha\}}\,\E K_0^{\min\{1,\alpha\}}$, so $a(p)\le a_0(p)+p\le Cp^{\min\{1,\alpha\}}$. The function $a_0(x)$ is nondecreasing and $a_0(x)/x$ is nonincreasing. As $p\le2a(p)$ and $a_0(p)\le2a(p)$, we get $a(y)\le a_0(y)+y\le6a(p)$ for $0<y\le\frac32p$. This is the last statement of (a).
+Let $0<p\le\frac12$. We have $1-a_1(p)=(1-p)\sum_np^n(1-r^{(1)}_n)\le p^{N_0+1}$. So $\varphi_1(p)\le p^{N_0+2}$ and $a(p)\ge pa_1(p)\ge p(1-p^{N_0+1})\ge\frac p2$. Further $a_0(p)=\E[1-(1-p)^{J_0}]\le\E\min\{1,J_0p\}\le p^{\min\{1,\alpha\}}\,\E J_0^{\min\{1,\alpha\}}$, so $a(p)\le a_0(p)+p\le Cp^{\min\{1,\alpha\}}$. The function $a_0(x)$ is nondecreasing and $a_0(x)/x$ is nonincreasing. As $p\le2a(p)$ and $a_0(p)\le2a(p)$, we get $a(y)\le a_0(y)+y\le6a(p)$ for $0<y\le\frac32p$. This is the last statement of (a).
 
 \emph{The difference $g-f$.} By \eqref{eq:gdef} and $\varphi_0=1-a-\varphi_1$,
 \begin{equation}\label{eq:gf}
@@ -708,7 +728,7 @@ By symmetry let $p\le\frac12$. Let $v=v(p)$, $F=1/a$, $c_5=(8/c_4)^2$ and $l=\lc
 \]
 The first summand is a polynomial of degree at most $q+l\le q'$. The second one is at most $2b_n/a(p)$. For the third one we have $|P-f(0)|\le b_n+\sup_{I_n(p)}|f-f(0)|\le b_n+C\,a(p)$ on $I_n(p)$, by Lemma~\ref{lem:g}(a), so it is at most $C(1+\frac{b_n}{a(p)})(nv)^{-\gamma}$ by \eqref{eq:Taylor}. Together with $|g|\le1$ this gives (a).
 
-\emph{Proof of \textup{(b)}.} Now $\alpha>1$ and $r^{(e)}_n=\one_{\{n\le N_0\}}$. As $W_n(p)\ge b_n(f;p)$, (3) gives a constant $K_1$ with $b_n(f;p)\le K_1n^{-\alpha}$ for $(n,p)\in\cQ$. Note that $q\ge2$ and $q>\alpha$, as $q>2\alpha-1$.
+\emph{Proof of \textup{(b)}.} Now $\alpha>1$ and $r^{(e)}_n=\one_{\{n\le N_0\}}$, and we use \eqref{eq:K1}. Note that $q\ge2$ and $q>\alpha$, as $q>2\alpha-1$.
 
 \emph{Step 1.} For every $n\in\DD$ there is a polynomial $P_n^*(x)=f(0)+\sum_{j=1}^qc_{n,j}x^j$ with
 \begin{equation}\label{eq:Pstar}
@@ -730,7 +750,7 @@ g(x)=f(0)+\frac{S_n(x)+(f(0)-f(1))x^{N_0+1}}{\bar a(x)}+\frac{f(x)-P_n^*(x)}{x\,
 \end{equation}
 By \eqref{eq:Pstar} the last term is at most $Cn^{1-\alpha}$ on $(0,\frac1n]$. So the oscillation of $g$ at $0$ is at most $Cn^{1-\alpha}$ for every $n$, and $g$ has a limit at $0$. The derivative of order $q'+1$ of the second term is at most $C(1+\sum_j|c_{n,j}|)\le Cn^{q-\alpha}(1+\log n)$ on $[0,\frac12]$.
 
-\emph{Step 3: $nv\le c_5$.} Then $I_n(p)\subset[0,\frac Cn]$. Take $n'\in\DD$ with $\frac1{n'}\ge\frac Cn$ and $n'\ge cn$, and use \eqref{eq:gnear0} with $n'$. (If this is impossible, then $n$ is bounded and there is nothing to prove.) The Taylor polynomial of degree $q'$ of the second term has an error of at most $Cn^{-q'-1+q-\alpha}(1+\log n)\le Cn^{-\alpha}$. So $b'_n(g;p)\le Cn^{1-\alpha}=Cn^{-\beta}$.
+\emph{Step 3: $nv\le c_5$.} Then $I_n(p)\subset[0,\frac Cn]$. Take $n'\in\DD$ with $\frac1{n'}\ge\frac Cn$ and $n'\ge c'n$, and use \eqref{eq:gnear0} with $n'$. (If this is impossible, then $n$ is bounded and there is nothing to prove.) The Taylor polynomial of degree $q'$ of the second term has an error of at most $Cn^{-q'-1+q-\alpha}(1+\log n)\le Cn^{-\alpha}$. So $b'_n(g;p)\le Cn^{1-\alpha}=Cn^{-\beta}$.
 
 \emph{Step 4: $nv\ge c_5$.} As $I_n(p)\subset I_{n''}(p)$ for $n''\le n$, Step~3 gives $b'_n(g;p)\le Cv^\beta$. If $p\ge\frac14$, then $a(p)$ and $v$ are bounded below, and the proof of (a) gives the statement. Let $p<\frac14$, and let $n_1\in\DD$ with $2p\le\frac1{n_1}<4p$. We have $I_n(p)\subset[0,2p]$. By \eqref{eq:Pstar}, $|f-P^*_{n_1}|\le Cp^\alpha$ on $[0,2p]$. With $P$ and $b_n$ as in the proof of (a), $|P-P_{n_1}^*|\le b_n+Cp^\alpha$ on $I_n(p)$. On $I_n(p)$ we have
 \[
@@ -790,7 +810,7 @@ a(p)\sum_{kv\le24}k^{\alpha-\beta}\le C\,a(p)\,v^{\beta-\alpha}\le C\qquad\text{
 \end{equation}
 because $\alpha-\beta=\min\{1,\alpha\}$ and $a(p)\le Cv^{\min\{1,\alpha\}}$ by Lemma~\ref{lem:g}(a). In the case \Pcond{} these are finitely many terms.
 
-Let $kv>24$ and $\cN=\{|\vt(X_{\lambda'k})-\vt(p)|\le\frac18\sqrt v\}$, so $\Pb_p(\cN^c)\le2e^{-\lambda'kv/64}$. On $\cN^c$ we use $w_k(X)\le k^{-\beta}+v(X)^\beta$, the Cauchy--Schwarz inequality and \eqref{eq:vmom}: $\E_p[w_k(X_{\lambda'k});\cN^c]\le Cv^\beta e^{-ckv}$, with some $c>0$. As in \eqref{eq:endcost}, $a(p)\sum_{kv>24}k^\alpha v^\beta e^{-ckv}\le C\,a(p)v^{\beta-\alpha}\le C$ in the case \Ucond, and the sum is finite in the case \Pcond. On $\cN$ we have $0.73v\le v(X)\le1.27v$, so $kv(X)\ge12$ and $w_k(X)\le\hW_k(X)/a(X)\le C\,\hW_k(X)/a(p)$. So it remains to bound $\sum_{kv>24}k^\alpha\,\E_p[\hW_k(X_{\lambda'k});\cN]$.
+Let $kv>24$ and $\cN=\{|\vt(X_{\lambda'k})-\vt(p)|\le\frac18\sqrt v\}$, so $\Pb_p(\cN^c)\le2e^{-\lambda'kv/64}$. On $\cN^c$ we use $w_k(X)\le k^{-\beta}+v(X)^\beta$, the Cauchy--Schwarz inequality and \eqref{eq:vmom}: $\E_p[w_k(X_{\lambda'k});\cN^c]\le Cv^\beta e^{-c'kv}$, with some $c'>0$. As in \eqref{eq:endcost}, $a(p)\sum_{kv>24}k^\alpha v^\beta e^{-c'kv}\le C\,a(p)v^{\beta-\alpha}\le C$ in the case \Ucond, and the sum is finite in the case \Pcond. On $\cN$ we have $0.73v\le v(X)\le1.27v$, so $kv(X)\ge12$ and $w_k(X)\le\hW_k(X)/a(X)\le C\,\hW_k(X)/a(p)$. So it remains to bound $\sum_{kv>24}k^\alpha\,\E_p[\hW_k(X_{\lambda'k});\cN]$.
 
 \emph{Claim.} Let $x$ be a value of $X_{\lambda'k}$ on $\cN$, $\xi=\sqrt k\,|\vt(x)-\vt(p)|$, and let $k'\in\DD$ with $k'\le k$, $k'\le\frac{c^2s_0^2}{4\xi^2}k$ and $k'v\ge2$, where $c$ is the constant in \eqref{eq:W}. Then $\hW_k(x)\le\max\{W_k(p),W_{k'}(p)\}$.
 
@@ -800,11 +820,11 @@ Let $kv>24$ and $\cN=\{|\vt(X_{\lambda'k})-\vt(p)|\le\frac18\sqrt v\}$, so $\Pb_
 \]
 Here $k'v(y)\ge1$ and $k'\le m$. So $b_m(f;y)\le W_{k'}(p)$. This proves the claim.
 
-Let $\xi_0=\frac12cs_0$. If $\xi\le\xi_0$, take $k'=k$. If $2^i\xi_0<\xi\le2^{i+1}\xi_0$ with $i\ge0$, take $k'=4^{-i-1}k$ as long as $4^{-i-1}kv\ge2$. If $4^{-i-1}kv<2$, then $\xi^2\ge\frac18\xi_0^2kv$, and we use a trivial bound: $\hW_k(x)\le K_1k^{-\alpha}$ in the case \Ucond, because $b_m(f;y)\le W_m(y)\le K_1m^{-\alpha}$ and $m\ge k$; and $\hW_k\le1$ in the case \Pcond. By \eqref{eq:chernoff}, $\Pb_p(\xi>s)\le2e^{-\lambda's^2}$. So
+Let $\xi_0=\frac12cs_0$. If $\xi\le\xi_0$, take $k'=k$. If $2^i\xi_0<\xi\le2^{i+1}\xi_0$ with $i\ge0$, take $k'=4^{-i-1}k$ as long as $4^{-i-1}kv\ge2$. If $4^{-i-1}kv<2$, then $\xi^2\ge\frac18\xi_0^2kv$, and we use a trivial bound: $\hW_k(x)\le K_1k^{-\alpha}$ in the case \Ucond, by \eqref{eq:K1} and $m\ge k$; and $\hW_k\le1$ in the case \Pcond. By \eqref{eq:chernoff}, $\Pb_p(\xi>s)\le2e^{-\lambda's^2}$. So
 \[
 \E_p[\hW_k(X_{\lambda'k});\cN]\le W_k(p)+\sum_{\substack{i\ge0\\4^{-i-1}kv\ge2}}2e^{-\lambda'4^i\xi_0^2}\bigl(W_k(p)+W_{4^{-i-1}k}(p)\bigr)+C\,\overline K_k\,e^{-c'kv}
 \]
-with $c'>0$, where $\overline K_k=k^{-\alpha}$ in the case \Ucond{} and $\overline K_k=1$ in the case \Pcond. Multiply by $k^\alpha$ and sum over $kv>24$. The result is at most
+with some $c'>0$, where $\overline K_k=k^{-\alpha}$ in the case \Ucond{} and $\overline K_k=1$ in the case \Pcond. Multiply by $k^\alpha$ and sum over $kv>24$. The result is at most
 \[
 C\Bigl(1+\sum_{i\ge0}4^{i\alpha}e^{-\lambda'4^i\xi_0^2}\Bigr)\sum_{k'v\ge1}k'^\alpha\,W_{k'}(p)+C\sum_{kv>24}k^\alpha\,\overline K_k\,e^{-c'kv}.
 \]
@@ -825,7 +845,7 @@ Let $\cP=\{p\in[0,1]:M_n(p)\to0\}$. We apply Theorem~\ref{thm:estimator} to $T_*
 b'_n(g;p)\le C\min\Bigl\{v(p)^\beta,\frac{b_n(f;p)}{a(p)}\Bigr\}+Cv(p)^\beta(nv(p))^{-\gamma}\le C\,\Pb_p(\hT>n)+C\mu_n(p)\le CM_n(p).
 \]
 
-\emph{The factory.} Theorem~\ref{thm:estimator} gives $N_Z$ and $Z$ with $|Z|\le2^{\nu+1}\cdot2\eta=\frac{\epsilon_f}2$ and $\E_pZ=g_0(p)$ for $p\in\cP$. After a success of the experiment toss $n_*$ fresh coins with the frequency of heads $X$, then run the estimator with fresh tosses, and output $1$ with probability $f(X)+Z\in[0,1]$. For $0<p<1$ this output has the bias $\cB_{n_*}f(p)+g_0(p)=g(p)$. By Section~\ref{sec:experiment} we have a factory for $f$. Its number of tosses satisfies $N\le1+K_0+K_1+\one_{\{\text{success}\}}(n_*+N_Z)$, so by \eqref{eq:moments}
+\emph{The factory.} Theorem~\ref{thm:estimator} gives $N_Z$ and $Z$ with $|Z|\le2^{\nu+1}\cdot2\eta=\frac{\epsilon_f}2$ and $\E_pZ=g_0(p)$ for $p\in\cP$. After a success of the experiment toss $n_*$ fresh coins with the frequency of heads $X$, then run the estimator with fresh tosses, and output $1$ with probability $f(X)+Z\in[0,1]$. For $0<p<1$ this output has the bias $\cB_{n_*}f(p)+g_0(p)=g(p)$. By Section~\ref{sec:experiment} we have a factory for $f$. Its number of tosses satisfies $N\le1+J_0+J_1+\one_{\{\text{success}\}}(n_*+N_Z)$, so by \eqref{eq:moments}
 \[
 \E_pN^\alpha\le C+C\,a(p)\Bigl(1+\sum_nn^\alpha M_n(p)\Bigr)\quad(0<p<1),\qquad\E_eN^\alpha\le C\quad(e\in\{0,1\}).
 \]
@@ -837,7 +857,7 @@ a(p)\sum_nn^\alpha\mu_n(p)\le C\,a(p)\Bigl(\sum_{nv(p)\le1}n^{\alpha-\beta}+v(p)
 as in \eqref{eq:endcost}. So $\sup_p\E_pN^\alpha<\infty$. This proves that (3) implies (1), and it completes the proof of Theorems~\ref{thm:forms} and~\ref{thm:main}. \qed
 
 \begin{remark}\label{rem:endauto}
-In the uniform case with $\alpha>1$ the condition \Econd{} follows from the rest of (3) or (4). Indeed, the proof of \eqref{eq:Pstar} for $n\ge8$ uses only $b_n(f;p)\le K_1n^{-\alpha}$, and \eqref{eq:Pstar} for $n=8$ gives $|f(x)-f(0)|\le Cx$ for $0\le x\le\frac18$. For $\alpha\le1$ this is false; see Remark~\ref{rem:examples}(c).
+In the uniform case with $\alpha>1$ the condition \Econd{} follows from the rest of (3) or (4). Indeed, the proof of \eqref{eq:Pstar} for $n\ge8$ uses only \eqref{eq:K1} and the continuity of $f$, and \eqref{eq:Pstar} for $n=8$ gives $|f(x)-f(0)|\le Cx$ for $0\le x\le\frac18$. For $\alpha\le1$ this is false; see Remark~\ref{rem:examples}(c).
 \end{remark}
 
 \section{A tree of bumps: proof of Theorem \ref{thm:tree}}\label{sec:tree}
@@ -906,7 +926,7 @@ If $f_2$ has \Ucond, then (3) holds for $f_2$ with some widths. The functions $W
 |f(x)-P_p(x)|\le b_n(f;p)+C_p\sum_{j\le q}\sum_{m\ge n}\Bigl(\frac mn\Bigr)^{j/2}b_m(f;p)\le C_pn^{-\alpha}\sum_{m\ge n}m^\alpha b_m(f;p)=o(|x-p|^{2\alpha}).
 \end{equation}
 
-(b) Under \Ucond{} the constants in \eqref{eq:peano} are uniform for $p$ in a compact interval $J\subset(0,1)$, and $c_d$ is bounded there. So $|f(x)-P_x(\cdot)|\le C|\cdot-x|^d$ near $x$, and the $d$-th differences satisfy $|\Delta_h^df(x)|\le C|h|^d$ for $x\in J$ and small $h$. Let $f_\rho$ be the convolution of $f$ with a smooth probability density of support $[-\rho,\rho]$. Then $|f_\rho^{(d)}|\le C$ on a smaller interval, uniformly in $\rho$, and $f_\rho\to f$ uniformly as $\rho\to0$. Hence $f_\rho^{(j)}$, $j\le d-1$, are uniformly bounded and uniformly Lipschitz there, so $f\in C^{d-1}$ and $f^{(d-1)}$ is Lipschitz. The function $f_\eps$ of Remark~\ref{rem:examples}(a) for $2\alpha=d$ has \Ucond. It satisfies $f_\eps^{(d)}(\xi_j+2^{-j}t)=\eps\psi^{(d)}(t)$ for all $j$ and $|t|\le1$. If $f_\eps$ were in $C^d(0,1)$, then $f_\eps-\frac12=o(|x-\frac12|^d)$ would give $f_\eps^{(d)}(\frac12)=0$, so $\psi^{(d)}=0$, which is false.
+(b) Let $J\subset(0,1)$ be a compact interval. Under \Ucond{} the constants in \eqref{eq:peano} are uniform for $p\in J$, and the coefficient $c_d$ of $P_p$ is bounded for $p\in J$. So $|f(z)-P_p(z)|\le C|z-p|^d$ for $p\in J$ and $z$ near $p$. As $\Delta_h^dP_p=d!\,c_dh^d$, the $d$-th differences satisfy $|\Delta_h^df(p)|\le C|h|^d$ for $p\in J$ and small $h$. Let $f_\rho$ be the convolution of $f$ with a smooth probability density supported in $[-\rho,\rho]$. On a smaller interval $|f_\rho^{(d)}|\le C$, uniformly in $\rho$, and $f_\rho\to f$ uniformly as $\rho\to0$. Hence the derivatives $f_\rho^{(j)}$, $j\le d-1$, are bounded and Lipschitz there, uniformly in $\rho$. It follows that $f\in C^{d-1}$ and that $f^{(d-1)}$ is Lipschitz on this interval. The function $f_\eps$ of Remark~\ref{rem:examples}(a) for $2\alpha=d$ has \Ucond. It satisfies $f_\eps^{(d)}(\xi_j+2^{-j}t)=\eps\psi^{(d)}(t)$ for all $j$ and $|t|\le1$. Suppose that $f_\eps\in C^d(0,1)$. As $f_\eps(x)-\frac12=o(|x-\frac12|^d)$, we have $f_\eps^{(d)}(\frac12)=0$. As $\xi_j+2^{-j}t\to\frac12$, it follows that $\psi^{(d)}=0$ on $[-1,1]$. This is false, because $\psi$ is not a polynomial there.
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{cor:atoms}]
@@ -917,7 +937,7 @@ Near the end points $f=c_0$, so \Econd{} holds. If $f=\sum_if_i$ uniformly, then
 \end{multline}
 Indeed, the right side is comparable with $N^\alpha D_Q(p)^{-2\alpha}(\log(5+\log_2D_Q(p)))^\alpha$. Since $\Delta_m(y)\le m^{-1/2}$, Taylor's formula gives $b_m(a;y)\le C\min\{1,(N/m)^{(q+1)/2}\}$. Moreover $b_m(a;y)=0$ if $|y-x_0|>N^{-1/2}+m^{-1/2}$.
 
-Let $\sqrt Nd\le4$. The terms with $n\le N$ give at most $CN^\alpha$, those with $n>N$ at most $\sum_{n>N}n^\alpha C(N/n)^{(q+1)/2}\le CN^\alpha$.
+Let $\sqrt Nd\le4$. The terms with $n\le N$ give at most $CN^\alpha$. As $\frac{q+1}2>\alpha$, the terms with $n>N$ give at most $\sum_{n>N}Cn^\alpha(N/n)^{(q+1)/2}\le CN^\alpha$.
 
 Let $\sqrt Nd>4$. For $m\in\DD$ let $i=\max\{0,\lceil\log_2(m/N)\rceil\}$. So $m\le2^iN$ and $b_m(a;y)\le C2^{-i(q+1)/2}$. Suppose that $b_m(a;y)\ne0$ for an admissible pair $(m,y)$. As $|y-p|\le|\vt(y)-\vt(p)|$ and $m\ge n$,
 \[
@@ -931,17 +951,17 @@ Let $a$ be an atom as in Corollary~\ref{cor:atoms}, and use the notation of its 
 \end{proof}
 
 \begin{remark}[weighted local sums]\label{rem:weighted}
-If $0<\kappa<2\alpha$, then \eqref{eq:weighted} implies \Ucond. This is \cite[Theorem~7.6]{FM}. It also follows from Corollary~\ref{cor:explicit}(a). For let $\beta_m(p)=m^\alpha\sup_yb_m(f;y)(1+\sqrt m\,|\vt(p)-\vt(y)|)^{-\kappa}$, so $\sum_m\beta_m(p)\le C$. If $m=2^in$ and $|\vt(y)-\vt(p)|\le(\frac1n\log(5+i))^{1/2}$, then $n^\alpha b_m(f;y)\le C2^{-i(\alpha-\kappa/2)}(\log(5+i))^{\kappa/2}\beta_{2^in}(p)$. Summing over $i\ge0$ and $n$ we get \eqref{eq:suffB} with $c=1$. The condition \Econd{} follows from the terms of \eqref{eq:weighted} with $y=0$, as $p\to0$, and similarly at $1$: we have $\sum_nn^\alpha b_n(f;0)<\infty$, and by comparison of the best approximations on $[0,\frac1m]$, $m\le n$, $\omega_0(1/n)\le\frac Cn\bigl(1+\sum_{m\le n}m\,b_m(f;0)\bigr)$.
+If $0<\kappa<2\alpha$, then \eqref{eq:weighted} implies \Ucond. With slightly different local errors this is \cite[Theorem~7.6(a)]{FM}. Here it follows from Corollary~\ref{cor:explicit}(a). For let $\beta_m(p)=m^\alpha\sup_yb_m(f;y)(1+\sqrt m\,|\vt(p)-\vt(y)|)^{-\kappa}$, so $\sum_m\beta_m(p)\le C$. If $m=2^in$ and $|\vt(y)-\vt(p)|\le(\frac1n\log(5+i))^{1/2}$, then $n^\alpha b_m(f;y)\le C2^{-i(\alpha-\kappa/2)}(\log(5+i))^{\kappa/2}\beta_{2^in}(p)$. Summing over $i\ge0$ and $n$ we get \eqref{eq:suffB} with $c=1$. The condition \Econd{} follows from the terms of \eqref{eq:weighted} with $y=0$, as $p\to0$, and similarly at $1$: we have $\sum_nn^\alpha b_n(f;0)<\infty$, and by comparison of the best approximations on $[0,\frac1m]$, $m\le n$, $\omega_0(1/n)\le\frac Cn\bigl(1+\sum_{m\le n}m\,b_m(f;0)\bigr)$.
 \end{remark}
 
 \begin{proof}[Proof of Proposition~\ref{prop:sequence}\textup{(a)}]
-\emph{The first statement.} Let $x_k=\frac12+d_k$, $N_k=w_k^{-2}$ and $d(y)=|y-\frac12|$. Near $0$ and $1$ we have $f=\frac12$, so \Econd{} holds. For $(m,y)\in\cQ$ let $\kappa=\kappa(m,y)$ be the smallest element of $\DD$ that is at least $\min\{m,d(y)^{-2}\}$, and let
+\emph{The first statement.} Let $x_k=\frac12+d_k$, $N_k=w_k^{-2}$ and $d(y)=|y-\frac12|$. Near $0$ and $1$ we have $f=\frac12$, so \Econd{} holds. For $(m,y)\in\cQ$ let $\hat n=\hat n(m,y)$ be the smallest element of $\DD$ that is at least $\min\{m,d(y)^{-2}\}$, and let
 \[
-\pi_{m,y}(n)=2\log_2\tfrac n\kappa\quad\text{for }n>\kappa,\qquad\pi_{m,y}(n)=1+2\log_2\tfrac\kappa n\quad\text{for }n\le\kappa .
+\pi_{m,y}(n)=2\log_2\frac n{\hat n}\quad\text{for }n>\hat n,\qquad\pi_{m,y}(n)=1+2\log_2\frac{\hat n}n\quad\text{for }n\le\hat n .
 \]
 This is one-to-one. So the scales near $d(y)^{-2}$ come first. We verify the condition in Theorem~\ref{thm:main}(i). By subadditivity it is enough to estimate for each $k$ the sum over $n$ for the bump $a=\eps w_k^{2\alpha}\psi((x-x_k)/w_k)$ alone at a point $p\in(0,1)$, and to add over $k$. Let $D=|p-x_k|$. Let $(m,y)$ occur in $U_n(p)$ with $b_m(a;y)\ne0$, and let $i\ge0$ be minimal with $m\le2^iN_k$. Then $b_m(a;y)\le C\eps w_k^{2\alpha}2^{-i(q+1)/2}$ and $|y-x_k|\le w_k+m^{-1/2}$.
 
-\emph{Claim: if $D\ge2w_k$, then $n\le n_*:=C\,D^{-2}\log\bigl(5+|\log_2\frac{d_k}D|\bigr)$.} Put $g=|\log_2(nd_k^2)|$. If $m\ge16d_k^{-2}$, then $|y-x_k|\le\frac{d_k}8+\frac{d_k}4$, so $\frac12d_k\le d(y)\le\frac32d_k$ and $d(y)^{-2}\le4d_k^{-2}\le m$. Hence $|\log_2(\kappa d_k^2)|\le3$ and $|\log_2\frac n\kappa|\le g+3$. If $m<16d_k^{-2}$, then $w_k\le\frac12m^{-1/2}$ and $d(y)\le d_k+w_k+m^{-1/2}\le6m^{-1/2}$. So $\frac m{36}\le\kappa\le m$ and $|\log_2\frac n\kappa|\le6+\log_2\frac mn\le10+g$. In both cases $\log(4+\pi_{m,y}(n))\le\log(25+2g)\le2\log(5+g)$. So
+\emph{Claim: if $D\ge2w_k$, then $n\le n_*:=C\,D^{-2}\log\bigl(5+|\log_2\frac{d_k}D|\bigr)$.} Put $g=|\log_2(nd_k^2)|$. If $m\ge16d_k^{-2}$, then $|y-x_k|\le\frac{d_k}8+\frac{d_k}4$, so $\frac12d_k\le d(y)\le\frac32d_k$ and $d(y)^{-2}\le4d_k^{-2}\le m$. Hence $|\log_2(\hat nd_k^2)|\le3$ and $|\log_2\frac n{\hat n}|\le g+3$. If $m<16d_k^{-2}$, then $w_k\le\frac12m^{-1/2}$ and $d(y)\le d_k+w_k+m^{-1/2}\le6m^{-1/2}$. So $\frac m{36}\le\hat n\le m$ and $|\log_2\frac n{\hat n}|\le6+\log_2\frac mn\le10+g$. In both cases $\log(4+\pi_{m,y}(n))\le\log(25+2g)\le2\log(5+g)$. So
 \[
 D\le|p-y|+|y-x_k|\le\bigl(\tfrac2n\log(5+g)\bigr)^{1/2}+w_k+n^{-1/2},
 \]
@@ -957,13 +977,17 @@ with $n_*=\infty$ if $D<2w_k$. Let $\delta=|p-\frac12|$. If $d_k\ge2\delta$, the
 \end{proof}
 
 \begin{proof}[Proof of Proposition~\ref{prop:sequence}\textup{(b)}, \textup{(c)}]
-Let $c_\psi$ be as in \eqref{eq:cpsi}, and in (b) let $\ell_k=\log(5+\log K_k)$. For \eqref{eq:atoms} take $p=\frac12$; here $n(Q)=N_k$, $|c_Q|$ is a constant times $\eps w_k^{2\alpha}$ and $D_Q(\frac12)=1+K_k$. For \eqref{eq:suffB} take $p=\frac12$, $y=x_k$ and $m\in\DD$ with $w_k\le\Delta_m(x_k)<\sqrt2\,w_k$. Then $b_m(f;x_k)\ge c_\psi\eps w_k^{2\alpha}$, $m\ge\frac1{11}N_k$ and $|\vt(x_k)-\vt(\frac12)|\le2d_k$. Let $c'=\min\{\frac14,\frac{c^2}4\}$. If $n\le c'd_k^{-2}\ell_k$, then $\frac mn\ge K_k$, so $\log(5+\log_2\frac mn)\ge\ell_k$, and the window of $(m,x_k)$ at the scale $n$ contains $\frac12$. Let $n'_k$ be the largest such $n\in\DD$. As $d_{k+1}^{-2}\ell_{k+1}\ge4d_k^{-2}\ell_k$, the $n'_k$ are different. So the sum in \eqref{eq:suffB} at $p=\frac12$ is at least $\sum_{k\ge k_0}(n'_k)^\alpha c_\psi\eps w_k^{2\alpha}\ge c''\eps\sum_{k\ge k_0}K_k^{-2\alpha}\ell_k^\alpha$ with $c''>0$ and some $k_0$.
+Let $c_\psi$ be as in \eqref{eq:cpsi}, and in (b) let $\ell_k=\log(5+\log K_k)$. For \eqref{eq:atoms} take $p=\frac12$; here $n(Q)=N_k$, $|c_Q|$ is a constant times $\eps w_k^{2\alpha}$ and $D_Q(\frac12)=1+K_k$. For \eqref{eq:suffB} take $p=\frac12$, $y=x_k$ and $m\in\DD$ with $w_k\le\Delta_m(x_k)<\sqrt2\,w_k$. Then $b_m(f;x_k)\ge c_\psi\eps w_k^{2\alpha}$, $m\ge\frac1{11}N_k$ and $|\vt(x_k)-\vt(\frac12)|\le2d_k$. Let $c_6=\min\{\frac14,\frac{c^2}4\}$. If $n\le c_6d_k^{-2}\ell_k$, then $\frac mn\ge K_k$, so $\log(5+\log_2\frac mn)\ge\ell_k$, and the window of $(m,x_k)$ at the scale $n$ contains $\frac12$. Let $n'_k$ be the largest such $n\in\DD$. As $d_{k+1}^{-2}\ell_{k+1}\ge4d_k^{-2}\ell_k$, the $n'_k$ are different. So the sum in \eqref{eq:suffB} at $p=\frac12$ is at least $\sum_{k\ge k_0}(n'_k)^\alpha c_\psi\eps w_k^{2\alpha}\ge c'\eps\sum_{k\ge k_0}K_k^{-2\alpha}\ell_k^\alpha$ with some $k_0$ and some $c'>0$.
 
 (c) It is enough to consider $\kappa=2\alpha$. Take $p=\frac12$, $y=x_k$ and all $n\in\DD$ with $w_k\le\Delta_n(x_k)\le\frac14d_k$. There are at least $c'\log K_k$ such $n$, with some $c'>0$. They are different for different $k$, because $d_{k+1}\le w_k$. We have $b_n(f;x_k)\ge c_\psi\eps w_k^{2\alpha}$, and $n^\alpha w_k^{2\alpha}(1+2\sqrt nd_k)^{-2\alpha}\ge3^{-2\alpha}K_k^{-2\alpha}$, as $\sqrt nd_k\ge1$.
 \end{proof}
 
 \begin{remark}[examples]\label{rem:examples}
-(a) \emph{Separated bumps.} Let $f_\eps(x)=\frac12+\eps\sum_{j\ge10}2^{-2\alpha j}\psi(2^j(x-\xi_j))$ with $\xi_j=\frac12+\frac142^{-j/2}$ and $0<\eps\le\frac14$. The supports are disjoint. By \cite[Theorem~B]{FM}, $E_k(f_\eps)$ is of the exact order $k^{-2\alpha}$, so $\sum_kk^{2\alpha-1}E_k(f_\eps)=\infty$. But $f_\eps$ has \Ucond. This is also part of \cite[Theorem~B]{FM}, for small $\eps$, and it follows from Corollary~\ref{cor:atoms}. For let $\xi_i$ be a centre nearest to $p$. Its term in \eqref{eq:atoms} is bounded. For $j\ne i$ we have $|p-\xi_j|\ge\frac12|\xi_i-\xi_j|\ge c\,2^{-\min\{i,j\}/2}$, so the $j$-th term is at most $C\eps(2^{-j}2^{\min\{i,j\}/2})^{2\alpha}(\log(5+j))^\alpha\le C\eps2^{-\alpha j}(\log(5+j))^\alpha$, which is summable. Further $f_\eps(x)-\frac12=o(|x-\frac12|^{2\alpha})$ as $x\to\frac12$, because the $j$-th bump has the height $\eps2^{-2\alpha j}$ and the distance $\frac142^{-j/2}$ from $\frac12$.
+(a) \emph{Separated bumps.} Let $0<\eps\le\frac14$, $\xi_j=\frac12+\frac142^{-j/2}$ and
+\[
+f_\eps(x)=\frac12+\eps\sum_{j\ge j_0}2^{-2\alpha j}\,\psi\bigl(2^j(x-\xi_j)\bigr)
+\]
+with an integer $j_0\ge10$. The supports of the bumps are disjoint. By \cite[Theorem~B]{FM}, for some $j_0$ that depends only on $\alpha$ the numbers $E_k(f_\eps)$ are of the exact order $k^{-2\alpha}$, so $\sum_kk^{2\alpha-1}E_k(f_\eps)=\infty$. But $f_\eps$ has \Ucond. This is also contained in \cite[Theorem~B]{FM}, for small $\eps$, and it follows from Corollary~\ref{cor:atoms}, for every $j_0\ge10$. For let $\xi_i$ be a centre nearest to $p$. Its term in \eqref{eq:atoms} is bounded. For $j\ne i$ we have $|p-\xi_j|\ge\frac12|\xi_i-\xi_j|\ge c'2^{-\min\{i,j\}/2}$, so the $j$-th term is at most $C\eps(2^{-j}2^{\min\{i,j\}/2})^{2\alpha}(\log(5+j))^\alpha\le C\eps2^{-\alpha j}(\log(5+j))^\alpha$, which is summable. Further $f_\eps(x)-\frac12=o(|x-\frac12|^{2\alpha})$ as $x\to\frac12$, because the $j$-th bump has the height $\eps2^{-2\alpha j}$ and the distance $\frac142^{-j/2}$ from $\frac12$.
 
 (b) \emph{Cusps.} Let $f(x)=\frac12+c_0(x-\frac12)_+^{2\alpha}$ with $0<c_0<2^{2\alpha-1}$. By scaling, $n^\alpha b_n(f;\frac12)$ is a positive constant for $n\ge4$. By Corollary~\ref{cor:explicit}(b) $f$ does not have \Pcond. By Jackson's theorem $E_k(f)=O(k^{-2\alpha})$. If $\alpha\notin\N$, the same is true for $\frac12+c_0|x-\frac12|^{2\alpha}$; this case is due to Long \cite[Theorem~2.1]{Lon}.
 
@@ -973,7 +997,7 @@ Let $c_\psi$ be as in \eqref{eq:cpsi}, and in (b) let $\ell_k=\log(5+\log K_k)$.
 \section{Complements and open points}\label{sec:open}
 
 \subsection{The choice in the uniform case}
-In the case \Ucond{} the rankings can be removed from the statement, at the price of a minimum over finitely many choices for every finite set of pairs $(m,y)$. For a finite set $F\subset\cQ$ consider families $\pi=(\pi_{m,y})_{(m,y)\in F}$, where $\pi_{m,y}$ is a bijection of $\{n\in\DD:1/v(y)\le n\le m\}$ onto $\{1,\dots,L_{m,y}\}$ and $L_{m,y}$ is the number of these scales. Let $U_n^{F,\pi}(p)$ be the quantity \eqref{eq:U1} with $\cQ$ replaced by $F$, and
+In the case \Ucond{} the rankings can be removed from the statement, at the price of a minimum over finitely many choices for every finite set of pairs $(m,y)$. For a finite set $F\subset\cQ$ consider families $\pi=(\pi_{m,y})_{(m,y)\in F}$, where $\pi_{m,y}$ is a bijection of $\{n\in\DD:1/v(y)\le n\le m\}$ onto $\{1,\dots,L_{m,y}\}$ and $L_{m,y}$ is the number of these scales. Let $U_n^{F,\pi}(p)$ be the quantity \eqref{eq:U1} with the pairs $(m,y)\in\cQ$ replaced by the pairs $(m,y)\in F$ (and $\sup\emptyset=0$), and
 \[
 \mathfrak N_F(f)=\min_\pi\ \sup_{0<p<1}\ \sum_{n\in\DD,\ nv(p)\ge1}n^\alpha\,U_n^{F,\pi}(p),\qquad\mathfrak N(f)=\sup_F\mathfrak N_F(f).
 \]
@@ -990,7 +1014,7 @@ Conversely let $\mathfrak N(f)\le K<\infty$, and let $f$ satisfy \Econd. The set
 The homogeneity is clear. For the last statement let $\pi^{(1)}$ and $\pi^{(2)}$ be optimal families for $F$ and for $f_1$ and $f_2$. For $(m,y)\in F$ let $\pi_{m,y}=\pi_{m,y}^{(i)}$, where $i$ is such that $b_m(f_i;y)$ is the larger one of the two numbers $b_m(f_1;y)$ and $b_m(f_2;y)$. As $b_m(f_1+f_2;y)\le2b_m(f_i;y)$, the quantity $U_n^{F,\pi}$ of $f_1+f_2$ is at most twice the sum of the two quantities $U_n^{F,\pi^{(1)}}$ of $f_1$ and $U_n^{F,\pi^{(2)}}$ of $f_2$.
 \end{proof}
 
-So the functions with \Ucond{} are the functions with values in $(0,1)$ that satisfy \Econd{} and belong to a space with the quasi-norm $\mathfrak N$, up to polynomials of degree at most $q$. For $q>\alpha$ and $\alpha>1$ the condition \Econd{} can be omitted (Remark~\ref{rem:endauto}).
+So the continuous functions with values in $(0,1)$ that have \Ucond{} are those that satisfy \Econd{} and belong to a vector space on which $\mathfrak N$ is a quasi-seminorm. It vanishes only on the polynomials of degree at most $q$. For $\alpha>1$ the condition \Econd{} can be omitted (Remark~\ref{rem:endauto}).
 
 \subsection{What stays open}
 \begin{itemize}

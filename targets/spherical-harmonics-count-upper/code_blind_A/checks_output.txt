@@ -1,5 +1,3 @@
-/agent/repos/nazarov-problems/targets/spherical-harmonics-count-upper/code_blind_A/checks.py:13: ComplexWarning: Casting complex values to real discards the imaginary part
-  return float(np.arccos(np.max(L.legroots(c))))
 n  theta_n  n*theta_n  n/sin(theta_n)  odd: 1+(n-1)/sin  lower bound j1/sqrt((n+.5)^2+.149)<=theta_n  M_n
 1 1.570796 1.5708 1.0 1.0 True 2
 2 0.955317 1.91063 2.4495 2.2247 True 4

@@ -2,9 +2,9 @@ Curated by Paata Ivanisvili
 
 # Status audit, group 3: N029, N067, N235, N049, N181, N188, N116, N099, N109, N092; later N161, N125, N115, N186, N095
 
-FIRST VERSION, 22 December 2026, 06:05 PT, last change 06:13 PT (work from 05:48 PT). Of the later problems N161 was recorded at 06:09 PT and is included. N125, N115, N186, N095 are still recorded as partial; they are looked at again at the end.
+FIRST VERSION, 22 December 2026, 06:05 PT, last change 06:19 PT (work from 05:48 PT). Of the later problems N161 was recorded at 06:09 PT and is included. N125, N115, N186, N095 are still recorded as partial; they are looked at again at the end.
 
-Read for every problem: the complete sheet, the entry in `problems.yaml`, the `AUDIT.md` of the target (parts on the question, the verdicts and what is open), and the passage of the source. The proofs were not checked again (exception: the short proof on the sheet N161).
+Read for every problem: the complete sheet, the entry in `problems.yaml`, the `AUDIT.md` of the target (parts on the question, the verdicts and what is open), and the passage of the source. The proofs were not checked again (exceptions: the short proof on the sheet N161, and the proof for all cubes in N049).
 
 ## Table
 
@@ -49,6 +49,29 @@ The sheet names the difference; I made the sentence in "What remains" explicit. 
 
 *Replacement for `short_title`* (191 characters):
 > Local Tb theorem with L^p test functions on dyadic cubes: testing Tb_Q on Q itself suffices for all exponents if d ≤ 2; for d ≥ 3 exactly if 1/p + 1/q ≤ d/(d − 1), with counterexamples beyond
+
+*Extra check: second reading of the proof for all cubes.* `AUDIT.md` and the sheet say that the counterexample for all cubes and max(p,q) ≥ 2 has one proof (Theorem C, Section 10 of `targets/local-tb-unbuffered/blind_reconstruction_C.md`) which had been read only once. I read this section line by line, and also everything on which it rests: Lemmas 1–3 and Sections 3, 4, 7, 8 (file of 06:07 PT, md5 edaf373caa6a019765c1ce4b09cb19d4; since the version of 05:32 PT these sections changed only in notation and in a few explanations). I had no part in this target before. **Verdict: VALID, no correction needed**, for all p, q ∈ (1,∞) with 1/p + 1/q > d/(d−1), d ≥ 3.
+
+| Step | Check |
+|---|---|
+| Lemma 1 (walk, s < 2) | phase step (v,w) → (w/π − v, 2v) and (−v, 2v), exit probabilities π and π²/(1−π)², coefficients of the induction, starts in later runs: ✓ |
+| Lemma 3 (two companions) | block: w → w − σgτZ; type I needs θ > 1/p′ and p < 2, type II needs θ < 1/q; a further phase is independent of the variables Z: ✓. Constants of the induction recomputed |
+| Section 8 (T₀ for q ≥ 2) | the symbol (1−t)(1−t/4) vanishes at the frequencies ±w, ±2w, so φ̃ ∗ ρ = 0 and φ̃ ∗ ρ² = 1; norm at least L/3 − 2: ✓ |
+| (10.1) | steps below, at and above the level of Q; step k+1 for type II by conditioning on one event of probability at least π: ✓ |
+| (10.2) flux identity | all cases of levels and types by hand; own random model with four levels: defect 7·10⁻¹⁵ |
+| 10.3 skeleton | projected balls cover less than ω^⊥; d ≥ 3 used only for the paths; (d−1)(1/p+1/q) > d makes all balls of radius ρ free of cost and all kernels (C2)–(C5) small, with a power of ρ to spare: ✓ |
+| (10.4), (10.5) | rays stay in Q or leave it through the side of the larger coordinates; two balls further everything is outside: ✓, also 20,000 random cubes |
+| (C1)–(C5) | compatibility conditions and telescoping sums: ✓ by hand and in the model; the gate ball costs C\|R\| in L^p and L^q, and the error there costs C\|R\| in L^{q′} and L^{p′} |
+| 10.6 | cross terms tend to 0 with ρ; collar of R harmless, because α vanishes near ∂R: ✓ |
+
+Programs: `catalog/recheck/code_status_audit_3/n049_check10.py`, `n049_lemma3.py`, output `n049_output.txt`.
+
+**Consequence, if this second reading is accepted for the record:** the answer is the same for test functions on all cubes and for test functions on the dyadic cubes. Then N049 is **A**, `short_title` can stay as it is, and the open variant above is not needed in `our_status`. Instead, in `our_status`, the sentence "The test functions of the counterexample are given on the dyadic cubes, and for p, q < 2 (always the case if d = 3) also on all cubes." becomes
+> The test functions of the counterexample can be given on all cubes, not only on the dyadic ones, by another construction for max(p, q) ≥ 2 (two proofs for p, q < 2, always the case if d = 3; one proof with two independent readings for max(p, q) ≥ 2)
+
+and on the sheet, in "Dyadic cubes and all cubes", the last two sentences become
+> For $d\ge4$ and $\max\{p,q\}\ge2$ the same is true; the proof uses another construction (one proof, read line by line by two readers; it is not in the paper).
+
 
 ### N188
 *Source* (arXiv:0905.3850v1, pp. 18–19): "we do not know if Theorem 1.1 is valid for measures on arbitrary self-similar measures." Exact. Theorem 1.1 is about the correlation dimension; the abstract names the Hausdorff and packing dimensions as well.

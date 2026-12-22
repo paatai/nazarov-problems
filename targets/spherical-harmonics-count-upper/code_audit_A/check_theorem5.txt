@@ -1,0 +1,32 @@
+(1) n=3 t=0.1: E|f(w)|^2 / (P_n(cosh 2t) mean f^2) = 1.000000000000
+(1) n=3 t=0.4: E|f(w)|^2 / (P_n(cosh 2t) mean f^2) = 1.000000000000
+(1) n=7 t=0.1: E|f(w)|^2 / (P_n(cosh 2t) mean f^2) = 1.000000000000
+(1) n=7 t=0.4: E|f(w)|^2 / (P_n(cosh 2t) mean f^2) = 1.000000000000
+(1) n=12 t=0.1: E|f(w)|^2 / (P_n(cosh 2t) mean f^2) = 1.000000000000
+(1) n=12 t=0.4: E|f(w)|^2 / (P_n(cosh 2t) mean f^2) = 1.000000000000
+(2) n=6 t=0.05: min over circles of m(t)-m(0)-(t/2)#zeros = -0.0018 (>= 0 up to quadrature)
+(2) n=6 t=0.2: min over circles of m(t)-m(0)-(t/2)#zeros = -0.0018 (>= 0 up to quadrature)
+(2) n=6 t=0.6: min over circles of m(t)-m(0)-(t/2)#zeros = -0.0018 (>= 0 up to quadrature)
+(2) n=13 t=0.05: min over circles of m(t)-m(0)-(t/2)#zeros = -0.0029 (>= 0 up to quadrature)
+(2) n=13 t=0.2: min over circles of m(t)-m(0)-(t/2)#zeros = -0.0029 (>= 0 up to quadrature)
+(2) n=13 t=0.6: min over circles of m(t)-m(0)-(t/2)#zeros = -0.0029 (>= 0 up to quadrature)
+(3) n, kind: kappa, length/(2 pi n), min over t of (5.1)/(2 pi n), N / n^2
+      8 random             0.588  0.7319  0.9463  0.125   ok
+      8 zonal              0.422  0.6793  0.8572  0.125   ok
+      8 separable m=n/2    0.792  0.9476  0.9979  0.156   ok
+      8 sectoral           2.199  1.0018  1.0142  0.062   ok
+     16 random             0.626  0.7269  0.9367  0.070   ok
+     16 zonal              0.420  0.6575  0.8328  0.062   ok
+     16 separable m=n/2    0.978  0.9414  0.9998  0.078   ok
+     16 sectoral           4.491  1.0032  1.0180  0.039   ok
+     24 random             0.595  0.7203  0.9169  0.087   ok
+     24 zonal              0.419  0.6504  0.8242  0.042   ok
+     24 separable m=n/2    1.158  0.9411  1.0003  0.066   ok
+     24 sectoral           6.849  1.0038  1.0197  0.028   ok
+(4) zonal n=50: kappa = 0.4190; predicted limit 0.7258 - log(2)/2 + ... = 0.4189
+(4) zonal n=200: kappa = 0.4189; predicted limit 0.7258 - log(2)/2 + ... = 0.4189
+(4) K=0.5000: Theta(K) = 0.85607, Theta(K)/j1 = 0.35598, minimiser 2 tau = 3.82
+(4) K=0.6931: Theta(K) = 0.93038, Theta(K)/j1 = 0.38688, minimiser 2 tau = 7.46
+(4) K=0.6352: Theta(K) = 0.91309, Theta(K)/j1 = 0.37969, minimiser 2 tau = 6.05
+(4) K=1.0000: Theta(K) = 0.97906, Theta(K)/j1 = 0.40712, minimiser 2 tau = 24.13
+(4) K=2.0000: Theta(K) = 1.00021, Theta(K)/j1 = 0.41592, minimiser 2 tau = 400.00

@@ -1,12 +1,10 @@
 Curated by Paata Ivanisvili
 n=3 lam=0 beta=0.0000: largest ratio for log(R/r) in [2,5) [5,10) [10,20) [20,40) [40,80) [80,150): 4.96 5.88 5.92 6.32 6.21 6.86; proof: 1700; limit for powers (Lemma 1): nan
 n=3 lam=0.001 beta=0.0496: largest ratio for log(R/r) in [2,5) [5,10) [10,20) [20,40) [40,80) [80,150): 5.37 7.05 9.45 19.17 58.54 126.00; proof: 2011; limit for powers (Lemma 1): 267.5
-n=3 lam=0.003 beta=0.1488: largest ratio for log(R/r) in [2,5) [5,10) [10,20) [20,40) [40,80) [80,150): 6.93 12.20 34.28 120.32 245.72 263.45; proof: 2860; limit for powers (Lemma 1): 314.4
+n=3 lam=0.003 beta=0.1488: largest ratio for log(R/r) in [2,5) [5,10) [10,20) [20,40) [40,80) [80,150): 6.65 12.20 34.28 120.32 245.72 263.45; proof: 2860; limit for powers (Lemma 1): 314.4
 n=4 lam=0 beta=0.0000: largest ratio for log(R/r) in [2,5) [5,10) [10,20) [20,40) [40,80) [80,150): 3.55 3.95 4.09 4.18 4.12 4.31; proof: 655; limit for powers (Lemma 1): nan
 n=4 lam=0.001 beta=0.0594: largest ratio for log(R/r) in [2,5) [5,10) [10,20) [20,40) [40,80) [80,150): 3.96 5.10 8.24 18.21 57.01 95.80; proof: 769; limit for powers (Lemma 1): 157.7
-/agent/repos/nazarov-problems/targets/almost-centered-lambda/code_blind_A5/check_growth.py:56: RuntimeWarning: divide by zero encountered in divide
-  ra = B[i] / (np.exp(-beta * dist) * B[T - one] + np.exp(beta * t[i]) * (ew[T] - ew[i]))
-n=4 lam=0.003 beta=0.1783: largest ratio for log(R/r) in [2,5) [5,10) [10,20) [20,40) [40,80) [80,150): inf inf inf inf 156.83 160.81; proof: 1064; limit for powers (Lemma 1): 178.7
+n=4 lam=0.003 beta=0.1783: largest ratio for log(R/r) in [2,5) [5,10) [10,20) [20,40) [40,80) [80,150): 5.85 11.33 34.85 100.81 156.83 160.81; proof: 1064; limit for powers (Lemma 1): 178.7
 n=6 lam=0 beta=0.0000: largest ratio for log(R/r) in [2,5) [5,10) [10,20) [20,40) [40,80) [80,150): 2.52 2.65 2.79 2.77 2.73 2.77; proof: 361; limit for powers (Lemma 1): nan
 n=6 lam=0.001 beta=0.0790: largest ratio for log(R/r) in [2,5) [5,10) [10,20) [20,40) [40,80) [80,150): 3.26 4.51 8.09 21.02 59.75 76.09; proof: 434; limit for powers (Lemma 1): 104.9
-n=6 lam=0.003 beta=0.2372: largest ratio for log(R/r) in [2,5) [5,10) [10,20) [20,40) [40,80) [80,150): inf inf inf inf 107.32 107.88; proof: 630; limit for powers (Lemma 1): 118.7
+n=6 lam=0.003 beta=0.2372: largest ratio for log(R/r) in [2,5) [5,10) [10,20) [20,40) [40,80) [80,150): 5.33 12.36 39.53 89.02 107.32 107.88; proof: 630; limit for powers (Lemma 1): 118.7

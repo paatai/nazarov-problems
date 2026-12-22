@@ -2,21 +2,27 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A2: `blind_statements_A2.md` (Theorem G, Corollary H, Theorem B) and `blind_statements_A3.md` (Theorem I, Corollary J), problem N058
 
-Started 05:56 PT, Tuesday 22 December 2026. Early skeleton, saved while working. Statements files: md5 46c3d0b1a4f28eaf48c3b3a6c13a3b2d (A2), 150e9436f8e869a94f3f507b03955488 (A3).
+Started 05:56 PT, Tuesday 22 December 2026; first complete version 06:15 PT, proofread version 06:17 PT. Statements files: md5 46c3d0b1a4f28eaf48c3b3a6c13a3b2d (A2), 150e9436f8e869a94f3f507b03955488 (A3).
 
-## 0. Verdicts (preliminary)
+## 0. Verdicts
 
-| Claim | Verdict |
-|---|---|
-| Theorem G (a), (b) | open |
-| Corollary H (i), (ii) | open |
-| Theorem B | open |
-| Theorem I (a), (b) | open |
-| Corollary J | open |
+All proofs are at **level 1**: no hint file was opened, and Theorem A′ (the level 2 black box of A3) was not used; a statement of this kind is proved in Section 5.
+
+| Claim | Verdict | Where |
+|---|---|---|
+| Theorem G (a), (b) | VALID, for every good, not exceptional pair; follows from Theorem I ($N_*=2M+d$) | 3.2 |
+| Corollary H (i), (ii) | VALID | 3.2 |
+| Theorem B | VALID; the evenness of $f$ is not needed | Section 2 |
+| Theorem I (a), (b) | VALID, for every positive pair | Sections 3–8 |
+| Corollary J | VALID | 3.2 |
+
+**Idea of the proof of Theorem I.** (1) The positive form controls, for spherical harmonics of every degree $l$, the square functions of all averages of $\nu$ over dyadic shells that have cancellation in $|x-y|$ (Section 4). So a form $F(x;y,z)$ is harmless if at one of the three vertices it has cancellation in *both* sides. (2) *One scale.* Which smooth forms are sums of such forms? With $\mathsf E$ the dilation field and $E_s=\frac12\mathsf E+s$, cancellation in both sides at the vertex $v$ means $F=(E_s^2-H_v^2)G$, where $H_x,H_y,H_z$ are three linear vector fields on the space of triangles that span a copy of $\mathfrak{sl}_2$ (translations of the hyperbolic plane of the shapes along the sides of an ideal triangle). The identity
+$$(H^2+\mu)\bigl((H'-2)^2+\mu\bigr)-(H'^2+\mu)\bigl((H-2)^2+\mu\bigr)=(4\mu+1)(H-H')\qquad\text{if }[H,H']=H-H'$$
+shows that $(1-4E_s^2)H_v$ and $E_s^2(1-4E_s^2)$ map into the space of the harmless forms. From this it follows by elementary integrations that a smooth form at one scale is harmless if two integrals vanish, those of $F$ and of $F\log(\mathrm{Area})$ against $\mathrm{Area}^{s-3}dP\,dQ\,dR$ (Section 5). (3) *Two scales.* For odd kernels both integrals vanish. Antisymmetry in the finer scale gives the factor $2^{-m}$, and by telescoping sums everything is reduced to forms at one scale for which both integrals vanish again (Section 7). (4) Summation over scales and spherical harmonics gives (a); for (b) the low frequencies in $\log\frac pq$ are controlled by the square function and the rest is absorbed (Section 8).
 
 ## 1. Reading and disclosures
 
-Read: `/tmp/work/RULES_BLIND2.md`, `blind_statements_A.md`, `blind_statements_A2.md`, `blind_statements_A3.md` of this folder. No hint file has been opened (level 1). The git status shown at the start of this session listed the name `constructor_A2.md` of this folder; it was not opened.
+Read: `/tmp/work/RULES_BLIND2.md`; `blind_statements_A.md`, `blind_statements_A2.md`, `blind_statements_A3.md` of this folder; the paper `paper/square-function-direct/main.tex` (allowed; its Sections 2–6 were read; the general plan — averages with cancellation, two scales, absorption — is taken from it). For the black boxes named in the statements I read two files that contain statements only, `targets/riesz-square-function/blind_statements_A.md` and `targets/riesz-null-forms-integer/blind_statements_A.md`; the constructor files named there were not opened, because constructor files are forbidden in my task. No hint file, no other file of this folder, no sheet, no git history. The git status shown at the start of this session listed the name `constructor_A2.md` of this folder and names of other files; nothing in them was opened. No literature search was made.
 
 ## 2. Theorem B
 
@@ -67,13 +73,13 @@ $$\int\Bigl[\sum_{l,m}\int\mathbf w_l|A_{lm}|^2d\tau+\sum_m\int\mathbf w'|A_{1m}
 
 *Integration over $x$.* Let $U_\delta=\{p,q,r>\delta\}$. On $U_\delta$ all functions are bounded, and by symmetry and (A1) $\iiint_{U_\delta}B\,d\nu^3=\frac13\iiint_{U_\delta}\operatorname{Sym}B\,d\nu^3=\frac{c_B}3\iiint_{U_\delta}\operatorname{Sym}[\mathsf K(x-y)\cdot\mathsf K(x-z)]d\nu^3=c_B\iiint_{U_\delta}\mathsf K(x-y)\cdot\mathsf K(x-z)d\nu^3$. If $p,q>\delta\ge r$, then $\frac12\le\frac pq\le2$, $|B|\le Cp^{-s-1}r^{1-s}$, and $\iint p^{-s-1}r^{1-s}\mathbf 1_{r\le\delta<p}d\nu d\nu\le C\Lambda\delta\cdot\Lambda\delta^{-1}$; similarly $|\mathsf K(x-y)\cdot\mathsf K(x-z)|\le Cp^{-2s}$ contributes $\le C\Lambda\delta^s\cdot\Lambda\delta^{-s}$. So $\iiint_{p,q>\delta}B\,d\nu^3=c_B\int|R^s_\delta\nu|^2d\nu+O(\Lambda^2\nu(\mathbb R^d))$. $\square$
 
-**Averages.** Let $\zeta\in C_c^{N_1}((-4,4))$, where $N_1\ge\frac N2+2$ is a fixed integer, $t>0$, and
+**Averages.** Let $A_1\ge4$ be a number (it will be fixed in terms of $d,s$), $\zeta\in C_c^{N_1}((-A_1,A_1))$, where $N_1\ge\frac N2+2$ is a fixed integer, $t>0$, and
 $$D^{\zeta,lm}_t(x)=\int p^{-s}\zeta'\bigl(\log\tfrac pt\bigr)Y_{lm}(\omega_y)d\nu(y).$$
 These are averages of $\nu$ at the scale $t$ with cancellation: $\int\zeta'=0$. By growth $|D_t^{\zeta,lm}|\le C\Lambda\|\zeta'\|_\infty\|Y_{lm}\|_\infty$.
 
-**Lemma 4.2.** For every $\kappa\in[1,2)$, $l\ge0$: $\ \sum_m\sum_{i\in\mathbb Z:\,2^{-i}\kappa\ge64\delta}\int|D^{\zeta,lm}_{2^{-i}\kappa}|^2d\nu\le C(1+l)^N\|\zeta\|_{C^{N_1}}^2\mathcal E.$
+**Lemma 4.2.** For every $\kappa\in[1,2)$, $l\ge0$: $\ \sum_m\sum_{i\in\mathbb Z:\,2^{-i}\kappa\ge e^{A_1}\delta}\int|D^{\zeta,lm}_{2^{-i}\kappa}|^2d\nu\le C(1+l)^N\|\zeta\|_{C^{N_1}}^2\mathcal E.$
 
-*Proof.* If $t\ge64\delta$, then $p\ge e^{-4}t>\delta$ whenever $\zeta'(\log\frac pt)\ne0$. So for the function $h(a)=\int_{p>\delta}p^{-s}\zeta'(\log p-a)Y_{lm}(\omega_y)d\nu(y)$ we have $D_t=h(\log t)$, and $|\hat h(\tau)|=|\widehat{\zeta'}(\pm\tau)||A_{lm}(\pm\tau)|\le C|\tau|(1+|\tau|)^{-N_1}\|\zeta\|_{C^{N_1}}|A_{lm}(\pm\tau)|$. By Sobolev's inequality on intervals of length $\frac12\log2$ and Plancherel's theorem $\sum_i|h(\log\kappa-i\log2)|^2\le C\int(1+\tau^2)|\hat h|^2d\tau\le C\|\zeta\|^2_{C^{N_1}}\int\tau^2(1+|\tau|)^{2-2N_1}|A_{lm}|^2d\tau$, and $\tau^2(1+|\tau|)^{2-2N_1}\le\min(1,\tau^2)(1+|\tau|)^{4-2N_1}\le(1+l)^N\mathbf w_l(\tau)$. Sum over $m$, integrate, and use Lemma 4.1. $\square$
+*Proof.* If $t\ge e^{A_1}\delta$, then $p>e^{-A_1}t\ge\delta$ whenever $\zeta'(\log\frac pt)\ne0$. So for the function $h(a)=\int_{p>\delta}p^{-s}\zeta'(\log p-a)Y_{lm}(\omega_y)d\nu(y)$ we have $D_t=h(\log t)$, and $|\hat h(\tau)|=|\widehat{\zeta'}(\pm\tau)||A_{lm}(\pm\tau)|\le C|\tau|(1+|\tau|)^{-N_1}\|\zeta\|_{C^{N_1}}|A_{lm}(\pm\tau)|$. By Sobolev's inequality on intervals of length $\frac12\log2$ and Plancherel's theorem $\sum_i|h(\log\kappa-i\log2)|^2\le C\int(1+\tau^2)|\hat h|^2d\tau\le C\|\zeta\|^2_{C^{N_1}}\int\tau^2(1+|\tau|)^{2-2N_1}|A_{lm}|^2d\tau$, and $\tau^2(1+|\tau|)^{2-2N_1}\le\min(1,\tau^2)(1+|\tau|)^{4-2N_1}\le(1+l)^N\mathbf w_l(\tau)$. Sum over $m$, integrate, and use Lemma 4.1. $\square$
 
 (The part of Lemma 4.1 with $l=1$ and the weight $\mathbf w'$ will not be needed.)
 
@@ -96,7 +102,7 @@ $$\bigl((u+2)^2+\mu\bigr)(v^2+\mu)-\bigl((v+2)^2+\mu\bigr)(u^2+\mu)=(4\mu+1)(u-v
 $$(u^2+\mu)\bigl((v-2)^2+\mu\bigr)-(v^2+\mu)\bigl((u-2)^2+\mu\bigr)=(4\mu+1)(u-v).\tag{5.3}$$
 
 *Proof.* From $uv=vu+u-v$ we get $u^2v=vu^2+2u^2-uv-vu$, $v^2u=uv^2+2v^2-uv-vu$ and $uvu=vu^2+u^2-vu$. Hence
-$[u^2,v^2]=u[u,v^2]+[u,v^2]u$ with $[u,v^2]=uv+vu-2v^2$, that is $[u^2,v^2]=u^2v+2uvu+vu^2-2uv^2-2v^2u=4(v+1)u^2-4(u+1)v^2+(u-v)$. The left side of the first identity is $[u^2,v^2]+4(u+1)v^2-4(v+1)u^2+\mu\{(u+2)^2-(v+2)^2+v^2-u^2\}=(u-v)+4\mu(u-v)$. The second identity follows from the first one by the anti-automorphism $u\mapsto-u$, $v\mapsto-v$, $\mu\mapsto\mu$ of the algebra generated by $u,v,\mu$ with this relation (it preserves the relation, since $[-v,-u]=-[u,v]=-(u-v)=(-u)-(-v)$, where the order of the products is reversed). $\square$
+$[u^2,v^2]=u[u,v^2]+[u,v^2]u$ with $[u,v^2]=uv+vu-2v^2$, that is $[u^2,v^2]=u^2v+2uvu+vu^2-2uv^2-2v^2u=4(v+1)u^2-4(u+1)v^2+(u-v)$. The left side of the first identity is $[u^2,v^2]+4(u+1)v^2-4(v+1)u^2+\mu\{(u+2)^2-(v+2)^2+v^2-u^2\}=(u-v)+4\mu(u-v)$. The second identity follows from the first one by the anti-automorphism $u\mapsto-u$, $v\mapsto-v$, $\mu\mapsto\mu$ (which reverses the order of products) of the algebra generated by $u,v,\mu$ with this relation; it is well defined, because it maps $uv-vu-(u-v)$ to $vu-uv+(u-v)$. $\square$
 
 **Proposition 5.2.** There are polynomials $\mathcal D^{(w)}_v$, $\mathcal D_v$ ($v,w\in\{x,y,z\}$) with constant coefficients in the non-commuting operators $H_x,H_y,H_z,E_s$, such that for every smooth function $G$ of $(P,Q,R)$ and $w\in\{x,y,z\}$
 $$(1-4E_s^2)H_wG=\sum_{v}(E_s^2-H_v^2)\mathcal D_v^{(w)}G,\qquad E_s^2(1-4E_s^2)G=\sum_v(E_s^2-H_v^2)\mathcal D_vG .\tag{5.4}$$
@@ -135,13 +141,89 @@ $$F=\mathcal A(1-4E_s^2)\bigl(E_s^2F_1+H_xN_x+H_yN_y\bigr)=\mathcal A\sum_v(E_s^
 **Proposition 6.1.** Let $I\Subset(0,\infty)$. There are $k_0$, $C_I$, $C$ depending on $d,s,I$ (and the constants in (3.1)) such that for $\kappa\in[1,2)$, $t_j=2^{-j}\kappa$ and all $F_j\in\mathcal T(I)$ with $\|F_j\|_{C^{k_0}}\le1$ and $I_0(F_j)=I_1(F_j)=0$
 $$\sum_{j:\,t_j\ge C_I\delta}\Bigl|\iiint t_j^{-2s}F_j\bigl(\tfrac p{t_j},\tfrac q{t_j},\cos\theta_x\bigr)d\nu^3\Bigr|\le C\mathcal E .$$
 
-*Proof.* Let $I\Subset I'=(\frac1{a},a)$ and $C_I=64a$. *Trivial bound:* if $|\Phi|\le1$ and $\Phi=0$ unless two sides with a common vertex are $\le at$ and $\le bt$, then $|\iiint t^{-2s}\Phi\,d\nu^3|\le C_ab^s\Lambda^2\nu(\mathbb R^d)$, by growth.
+*Proof.* Let $I\Subset I'=(\frac1{A_2},A_2)$, $A_2\ge4$; choose $A_1>\log A_2+2$ and $C_I=e^{A_1}$. (The proposition will be used for finitely many intervals $I$, which depend on nothing; so $A_1$ can be fixed.) *Trivial bound:* if $|\Phi|\le1$ and $\Phi=0$ unless two sides with a common vertex are $\le A_2t$ and $\le\beta_0t$, then $|\iiint t^{-2s}\Phi\,d\nu^3|\le C\beta_0^s\Lambda^2\nu(\mathbb R^d)$, by growth.
 
 *Reduction.* Insert Proposition 5.4 (scaled by $t_j$). With $t=t_je^{-\eta}$ we have $t_j^{-2s}e^{2s\eta}\widehat G_j(e^\eta T/t_j)=t^{-2s}\widehat G_j(T/t)$. So the sum is at most $\int\frac12e^{-|\eta|}\sum_j|\iiint(t_je^{-\eta})^{-2s}\widehat G_j(T/(t_je^{-\eta}))d\nu^3|d\eta$. The terms with $t_je^{-\eta}<C_I\delta$ are at most $C\Lambda^2\nu(\mathbb R^d)$ each, and $\sum_{t_j\ge C_I\delta}\int_{e^\eta>t_j/(C_I\delta)}e^{-|\eta|}d\eta\le C$. For fixed $\eta$ the numbers $t_je^{-\eta}$ form again a geometric progression with ratio 2. So it is enough to prove for each vertex $v$ and all $G_j\in\mathcal T(I')$ with $\|G_j\|_{C^{k_1}}\le1$, with $\kappa$ arbitrary,
 $$\sum_{j:\,t_j\ge C_I\delta}\Bigl|\iiint t_j^{-2s}\bigl[(E_s^2-H_v^2)G_j\bigr](T/t_j)\,d\nu^3\Bigr|\le C\mathcal E.\tag{6.1}$$
 
-*The vertex $v=y$.* The sides at $y$ are $p$ and $r$, let $\gamma_y=\cos\theta_y$. On $\operatorname{supp}G_j$ we have $p,q\in I'$, $0\le r\le2a$, $q=(p^2+r^2-2pr\gamma_y)^{1/2}$ and $\gamma=(p-r\gamma_y)/q$. So $G_j$ is a smooth function of $(p,r,\gamma_y)\in I'\times[0,2a]\times[-1,1]$, with bounded derivatives. Let $\chi_0\in C_c^\infty((\frac12,2))$, $\sum_{i\in\mathbb Z}\chi_0(2^ir)=1$ for $r>0$. Then $G_j=\sum_{i\ge-i_0}G_j\chi_0(2^ir)$, and by (5.2) at the vertex $y$
+*The vertex $v=y$.* The sides at $y$ are $p$ and $r$, let $\gamma_y=\cos\theta_y$. On $\operatorname{supp}G_j$ we have $p,q\in I'$, $0\le r\le2A_2$, $q=(p^2+r^2-2pr\gamma_y)^{1/2}$ and $\gamma=(p-r\gamma_y)/q$. So $G_j$ is a smooth function of $(p,r,\gamma_y)\in I'\times[0,2A_2]\times[-1,1]$, with bounded derivatives. Let $\chi_0\in C_c^\infty((\frac12,2))$, $\sum_{i\in\mathbb Z}\chi_0(2^ir)=1$ for $r>0$. Then $G_j=\sum_{i\ge-i_0}G_j\chi_0(2^ir)$, and by (5.2) at the vertex $y$
 $$(E_s^2-H_y^2)\bigl(G_j\chi_0(2^ir)\bigr)=(pr)^{-s}2^{-is}\,[\partial_a\partial_bg_{ij}](\log p,\log(2^ir),\gamma_y),\qquad g_{ij}(a,b,\gamma_y)=e^{s(a+b)}\chi_0(e^b)G_j\big|_{p=e^a,\,r=2^{-i}e^b}.$$
-The functions $g_{ij}$ are bounded in $C^{k_1}$ uniformly in $i,j$ and have their supports in $[-\log a,\log a]\times[-\log2,\log2]\times[-1,1]$. (The sum over $i$ converges in the integral because of the factor $2^{-is}$ in the trivial bound: the $i$-th term is $O(1)$ and vanishes unless $p\le a$, $r\le2^{1-i}$.) I expand in $\gamma_y=\omega\cdot\omega'$: $g_{ij}=\sum_lg_{ijl}(a,b)P_l(\gamma_y)$. Since $\omega'\mapsto g_{ij}(a,b,\omega\cdot\omega')$ is a smooth function on the sphere, repeated application of the spherical Laplacian gives $\|g_{ijl}\|_{C^{k_2}}\le C(1+l)^{-k_3}$, where $k_2,k_3$ are as large as we like if $k_1$ is large. Finally, with a bounded open interval $J\subset(-4,4)$ if $a$ is small — in general one replaces $(-4,4)$ in Section 4 by a larger interval and 64 by a larger constant — and $\psi\in C_c^\infty(J)$ equal to 1 on the supports, $e_\alpha(a)=e^{2\pi i\alpha a/|J|}$: $g_{ijl}(a,b)=\sum_{\alpha,\beta\in\mathbb Z}c^{ijl}_{\alpha\beta}(\psi e_\alpha)(a)(\psi e_\beta)(b)$, $|c^{ijl}_{\alpha\beta}|\le C(1+l)^{-k_3}(1+|\alpha|+|\beta|)^{-k_2}$. So the integral in (6.1), restricted to the $i$-th piece, equals
+The functions $g_{ij}$ are bounded in $C^{k_1}$ uniformly in $i,j$ and have their supports in $[-\log A_2,\log A_2]\times[-\log2,\log2]\times[-1,1]$. (The sum over $i$ converges in the integral because of the factor $2^{-is}$ in the trivial bound: the $i$-th term is $O(1)$ and vanishes unless $p\le A_2$, $r\le2^{1-i}$.) I expand in $\gamma_y=\omega\cdot\omega'$: $g_{ij}=\sum_lg_{ijl}(a,b)P_l(\gamma_y)$. Since $\omega'\mapsto g_{ij}(a,b,\omega\cdot\omega')$ is a smooth function on the sphere, repeated application of the spherical Laplacian gives $\|g_{ijl}\|_{C^{k_2}}\le C(1+l)^{-k_3}$, where $k_2,k_3$ are as large as we like if $k_1$ is large. Finally, with $J=(-A_1,A_1)$ and $\psi\in C_c^\infty(J)$ equal to 1 on $[-\log A_2-1,\log A_2+1]$, $e_\alpha(a)=e^{2\pi i\alpha a/|J|}$: $g_{ijl}(a,b)=\sum_{\alpha,\beta\in\mathbb Z}c^{ijl}_{\alpha\beta}(\psi e_\alpha)(a)(\psi e_\beta)(b)$, $|c^{ijl}_{\alpha\beta}|\le C(1+l)^{-k_3}(1+|\alpha|+|\beta|)^{-k_2}$. So the integral in (6.1), restricted to the $i$-th piece, equals
 $$2^{-is}\sum_{l,\alpha,\beta}c_{\alpha\beta}^{ijl}D_l^{-1}\sum_m\int D_{t_j}^{\psi e_\alpha,lm}(y)\,D^{\psi e_\beta,lm}_{2^{-i}t_j}(y)\,d\nu(y),$$
 because $t_j^{-2s}(\frac p{t_j})^{-s}(\frac r{t_j})^{-s}=(pr)^{-s}$. Here is the point of the whole construction: *both* factors are averages with cancellation. For the $i$ with $2^{-i}t_j\ge C_I\delta$ use the Cauchy–Schwarz inequality in $(j,m,y)$ and Lemma 4.2: for fixed $i,l,\alpha,\beta$ the sum over $j$ is at most $C2^{-is}(1+l)^{N-k_3}(1+|\alpha|)^{N_1}(1+|\beta|)^{N_1}(1+|\alpha|+|\beta|)^{-k_2}\mathcal E$, which can be summed over $i\ge-i_0,l,\alpha,\beta$. For the $i$ with $2^{-i}t_j<C_I\delta$ use the trivial bound $C2^{-is}\Lambda^2\nu(\mathbb R^d)$; the sum over these $i$ is $\le C(\delta/t_j)^s\Lambda^2\nu(\mathbb R^d)$, and the sum over $j$ is $\le C\Lambda^2\nu(\mathbb R^d)$. This proves (6.1) for $v=y$. The vertex $z$ is the same with $q$ in place of $p$. For $v=x$ both sides $p,q$ are in $I'$, no partition is needed, and the rest of the argument is the same. $\square$
+
+## 7. Two scales
+
+Let $t_j=2^{-j}$. For odd $n$ and $\kappa,\kappa'\in C_c^{k_4}((\frac12,2))$ let
+$$W^{(n)}_{jk}[\kappa,\kappa']=\iiint(pq)^{-s}\kappa\bigl(\tfrac p{t_j}\bigr)\kappa'\bigl(\tfrac q{t_k}\bigr)P_n(\cos\theta_x)\,d\nu^3 ;\qquad W^{(n)}_{jk}[\kappa,\kappa']=W^{(n)}_{kj}[\kappa',\kappa].$$
+
+**Proposition 7.1.** There are $k_4$, $\mathsf A$, $C_0$, $C$, depending only on $d,s$ (and on (3.1)), such that for all odd $n$, all $m\ge0$ and all $\kappa_j,\kappa_j'$ with $C^{k_4}$ norms $\le1$
+$$\sum_{j:\,t_{j+m}\ge C_0\delta}\bigl|W^{(n)}_{j,j+m}[\kappa_j,\kappa_j']\bigr|\le Cn^{\mathsf A}(1+m)^2\,2^{-m}\,\mathcal E .$$
+
+*Proof.* (By density $\kappa_j,\kappa'_j$ may be assumed to be $C^\infty$.) **$m\le4$.** $W^{(n)}_{j,j+m}$ is the integral of $t_j^{-2s}F_j(\frac p{t_j},\frac q{t_j},\gamma)$ with $F_j=(pq)^{-s}\kappa_j(p)\kappa_j'(2^mq)P_n(\gamma)$. $F_j$ is odd in $\gamma$, and $dm$ and $\log\mathrm{Area}$ are even in $\gamma$; so $I_0(F_j)=I_1(F_j)=0$. By Markov's inequality $\|F_j\|_{C^{k_0}}\le Cn^{2k_0}$, and Proposition 6.1 applies.
+
+**$m\ge5$.** Let $k=j+m$; I omit the index $j$ of $\kappa,\kappa'$.
+
+*Step 1: antisymmetry gives the factor $2^{-m}$.* Let $F_0=(pq)^{-s}\kappa(\frac p{t_j})\kappa'(\frac q{t_k})P_n(\cos\theta_x)$ and
+$$F'(x;y,z)=\tfrac12\bigl[F_0(x;y,z)+F_0(z;y,x)\bigr],\qquad W^{(n)}_{jk}=\iiint F'd\nu^3 .$$
+Since $\cos\theta_z=\frac{q-p\gamma}r$, $\gamma=\cos\theta_x$, and $P_n$ is odd, $F'=\frac12q^{-s}\kappa'(\frac q{t_k})[\Theta(p,0,\gamma)-\Theta(p,q,\gamma)]$ with $\Theta(p,q,\gamma)=r^{-s}\kappa(\frac r{t_j})P_n(\frac{p\gamma-q}r)$, $r=(p^2-2pq\gamma+q^2)^{1/2}$. On the support $q\le\frac1{16}t_j$ and $p\in(\frac14t_j,4t_j)$, so $\Theta$ is smooth. By Taylor's formula in $q$
+$$F'=2^{-m}(pq)^{-s}G\bigl(\log\tfrac p{t_j},\log\tfrac q{t_k},\gamma\bigr),\qquad\|G\|_{C^{k'}}\le C(k')n^{2k'+2},\tag{7.1}$$
+$\operatorname{supp}G\subset[-\log4,\log4]\times[-\log2,\log2]\times[-1,1]$, uniformly in $m$, $j$. Moreover
+$$\int F'\,dm=\int F'\log q\,dm=\int F'\log(\mathrm{Area})\,dm=0,\tag{7.2}$$
+because $dm$, $q=|x-z|$ and the area do not change if $x$ and $z$ are exchanged, so each integral is equal to the one with $F_0$ in place of $F'$, and $F_0$ is odd in $\gamma$ while the other factors are even.
+
+*Step 2: moments.* Expand $G=\sum_lG_l(a,b)P_l(\gamma)$ as in Section 6; $\|G_l\|_{C^{k'}}\le Cn^{\mathsf A}(1+l)^{-k''}$ with $k''$ as large as needed. Let $\alpha_l=\int P_l(\gamma)(1-\gamma^2)^{(s-3)/2}d\gamma$, $\alpha_l'=\frac12\int P_l(\gamma)\log(1-\gamma^2)(1-\gamma^2)^{(s-3)/2}d\gamma$ (bounded in $l$), $M_l=\iint G_lda\,db$. As $\log\mathrm{Area}=\log p+\log q+\frac12\log(1-\gamma^2)-\log2$ and $dm=c_s(pq)^s(1-\gamma^2)^{(s-3)/2}da\,db\,d\gamma$, (7.2) says
+$$\sum_l\alpha_lM_l=0,\qquad\sum_l\alpha_l\iint bG_l=0,\qquad\sum_l\alpha_l\iint aG_l+\sum_l\alpha_l'M_l=0.\tag{7.3}$$
+
+*Step 3: splitting.* Fix an even $\beta\in C_c^\infty((-\frac12,\frac12))$ with $\int\beta=1$, and put $\beta_i(p)=\beta(\log\frac p{t_i})$. Let $h_l(b)=\int G_l(a,b)da-M_l\beta(b)$, $\tilde h_l(a)=\int G_l(a,b)db-M_l\beta(a)$; their integrals are 0. Then
+$$G_l(a,b)=G^{cc}_l(a,b)+\beta(a)h_l(b)+\tilde h_l(a)\beta(b)+M_l\beta(a)\beta(b),$$
+where the integrals of $G_l^{cc}$ in $a$ and in $b$ vanish, i.e. $G_l^{cc}=\partial_a\partial_bg_l$ with $g_l$ of compact support. We have $\beta_i-\beta_{i+1}=\zeta_0'(\log\frac\cdot{t_i})$ with a fixed $\zeta_0\in C_c^\infty((-2,2))$.
+
+*Admissible error terms.* I call a product $\iiint(pq)^{-s}\zeta'(\log\frac p{t_i})\xi'(\log\frac q{t_{i'}})P_l(\gamma)d\nu^3=D_l^{-1}\sum_m\int D^{\zeta,lm}_{t_i}D^{\xi,lm}_{t_{i'}}d\nu$ with $j\le i,i'\le k$ *admissible*. For fixed differences $i-j$, $i'-j$ the sum over $j$ of the moduli is at most $C(1+l)^N\|\zeta\|\|\xi\|\mathcal E$ by Lemma 4.2, if $\zeta,\xi$ depend on $j$ but have norms $\le\|\zeta\|,\|\xi\|$ (all scales are $\ge t_k\ge C_0\delta$).
+
+(1) $G_l^{cc}$: a double Fourier series of $g_l$ (as in Section 6) gives admissible terms.
+
+(2) $\beta_j(p)h_l(\log\frac q{t_k})=\beta_k(p)h_l(\log\frac q{t_k})+\sum_{i=j}^{k-1}(\beta_i-\beta_{i+1})(p)\,h_l(\log\frac q{t_k})$. The terms of the sum are admissible. The first terms, summed over $l$, give the form $(pq)^{-s}\beta(\log p)\sum_lh_l(\log q)P_l(\gamma)$ at the single scale $t_k$. For it $I_0=c_s\sum_l\alpha_l\int\beta\int h_l=0$, and $I_1=c_s\sum_l\alpha_l\int bh_l(b)db=c_s\sum_l\alpha_l\iint bG_l=0$ by (7.3) (the other terms contain $\int h_l=0$ or $\int b\beta=0$). So Proposition 6.1 applies.
+
+(3) $\tilde h_l(\log\frac p{t_j})\beta_k(q)=\tilde h_l(\log\frac p{t_j})\beta_j(q)-\sum_{i=j}^{k-1}\tilde h_l(\log\frac p{t_j})(\beta_i-\beta_{i+1})(q)$. The sum is admissible.
+
+(4) Let $\Sigma(\gamma)=\sum_lM_lP_l(\gamma)$, a smooth function; $\int\Sigma\,(1-\gamma^2)^{(s-3)/2}d\gamma=\sum\alpha_lM_l=0$. We have
+$$\beta_j(p)\beta_k(q)=\beta_j(p)\beta_j(q)-\sum_{i=j}^{k-1}\beta_i(p)(\beta_i-\beta_{i+1})(q)-\sum_{j\le i'<i<k}(\beta_{i'}-\beta_{i'+1})(p)(\beta_i-\beta_{i+1})(q).$$
+The terms of the double sum, multiplied by $(pq)^{-s}\Sigma(\gamma)$, are admissible; there are at most $m^2$ of them. The terms of the simple sum give the forms $(pq)^{-s}\beta(\log p)\zeta_0'(\log q)\Sigma(\gamma)$ at the single scale $t_i$; $I_0=I_1=0$ because $\int\Sigma(1-\gamma^2)^{(s-3)/2}=0$ and $\int\zeta_0'=0$. Proposition 6.1 applies.
+
+(5) It remains the form at the single scale $t_j$ from (3) and (4):
+$$F^{(5)}=(pq)^{-s}\beta(\log q)\Bigl[\sum_l\tilde h_l(\log p)P_l(\gamma)+\beta(\log p)\Sigma(\gamma)\Bigr].$$
+$I_0(F^{(5)})=c_s\sum\alpha_lM_l=0$ and $I_1(F^{(5)})=c_s\bigl[\sum_l\alpha_l\int a\tilde h_l+\sum_l\alpha_l'M_l\bigr]=c_s\bigl[\sum_l\alpha_l\iint aG_l+\sum_l\alpha_l'M_l\bigr]=0$ by (7.3) (recall $\int u\beta(u)du=0$). Proposition 6.1 applies.
+
+All norms are $\le Cn^{\mathsf A}$, the sums over $l$ converge, there are at most $C(1+m)^2$ sums over $j$, and there is the common factor $2^{-m}$ from (7.1). $\square$
+
+## 8. Proof of Theorem I
+
+Let $\chi_0\in C_c^\infty((\frac12,2))$, $\chi_0\ge0$, $\sum_{j\in\mathbb Z}\chi_0(2^jv)=1$, and $\phi(v)=\sum_{j:t_j\ge C_0\delta}\chi_0(v/t_j)$. Then $0\le\phi\le1$, $\phi=0$ on $(0,\frac12C_0\delta]$, $\phi=1$ on $[2C_0\delta,\infty)$, and for $|K(u)|\le|u|^{-s}$ by growth
+$$\Bigl|\int_{p>\delta}K(y-x)d\nu(y)-\int\phi(p)K(y-x)d\nu(y)\Bigr|\le\int_{\delta<p<2C_0\delta}p^{-s}d\nu(y)\le C\Lambda.\tag{8.1}$$
+
+**(a)** Let $K\in\mathcal K(s,M)$. For odd $n$ let $\psi_{ni}(\varrho)=\int_{S^{d-1}}\varrho^sK(\varrho\omega)Y_{ni}(\omega)d\sigma_1(\omega)$. As $K$ is odd, $\varrho^sK(\varrho\omega)=\sum_{n\text{ odd}}\sum_i\psi_{ni}(\varrho)Y_{ni}(\omega)$. Green's formula on the sphere, applied $a$ times, gives $|(\varrho\partial_\varrho)^{k}\psi_{ni}|\le Cn^{-2a}$ for $k\le k_4$ if $M=k_4+2a$. Let $T_{ni}(x)=\int\phi(p)p^{-s}\psi_{ni}(p)Y_{ni}(\omega_y)d\nu(y)$. Adding the non-negative integrals for the other harmonics of degree $n$ with the same radial factor we get
+$$\int|T_{ni}|^2d\nu\le D_n\iiint\phi(p)\phi(q)(pq)^{-s}\psi_{ni}(p)\psi_{ni}(q)P_n(\cos\theta_x)d\nu^3=D_n\sum_{t_j,t_k\ge C_0\delta}W^{(n)}_{jk}[\kappa_j,\kappa_k],\quad\kappa_j(v)=\chi_0(v)\psi_{ni}(t_jv).$$
+(The double sum converges absolutely, since $\nu$ is finite.) By Proposition 7.1 and the symmetry of $W$ this is at most $CD_nn^{\mathsf A-4a}\sum_{m\in\mathbb Z}(1+|m|)^22^{-|m|}\mathcal E\le CD_nn^{\mathsf A-4a}\mathcal E$. As $|Y_{ni}|\le D_n^{1/2}$ and $D_n\le Cn^{d-2}$, for $a=a(d,\mathsf A)$ large the expansion converges uniformly on $\{p>\frac12C_0\delta\}$ and $\sum_{n,i}\|T_{ni}\|_{L^2(\nu)}\le C\mathcal E^{1/2}$. With (8.1) (and $K(x-y)=-K(y-x)$): $\int|T_{K,\delta}\nu|^2d\nu\le C\mathcal E$. This is (a). $\square$
+
+**(b)** By (a) it is enough to show $\mathcal E\le C\bigl(\int S_\nu^2d\nu+\Lambda^2\nu(\mathbb R^d)\bigr)$.
+
+*Low frequencies* (Lemma 2.3 of the paper; its proof holds for every $s>0$). Let $g\in C_c^\infty((-1,1))$ be even, $g\ge0$, $\int g=1$, $h(a)=\int g(\tau)\cos(\tau a)d\tau$. There is $\epsilon_0=\epsilon_0(s,\varphi)\in(0,1]$ such that for $0<\epsilon\le\epsilon_0$ and all $x$
+$$0\le\iint\phi(p)\phi(q)\,\mathsf K(y-x)\cdot\mathsf K(z-x)\,h\bigl(\epsilon\log\tfrac pq\bigr)d\nu(y)d\nu(z)\le C(\epsilon)\bigl(S_\nu(x)^2+\Lambda^2\bigr).\tag{8.2}$$
+Indeed, let $\sigma$ be the image of $\phi(p)\mathsf K(y-x)d\nu(y)$ under $y\mapsto\log p$. The integral is $\int\epsilon^{-1}g(\tau/\epsilon)|\hat\sigma(\tau)|^2d\tau$. For $w=\log t$ let $J(w)=\int\phi(p)\frac{y-x}{t^{s+1}}\varphi(\frac pt)d\nu(y)=\int\Phi(e^{a-w})d\sigma(a)$, $\Phi(v)=v^{s+1}\varphi(v)$. Its Fourier transform is $\hat\sigma(\tau)m(\tau)$ with $m(\tau)=\int_0^\infty v^{s-i\tau}\varphi(v)dv$ continuous and $m(0)>0$, so $|m|\ge\frac12m(0)$ on $[-\epsilon_0,\epsilon_0]$, and the integral is $\le C(\epsilon)\int|J|^2dw$. $J=0$ for $t\le c\delta$, $|J|\le C\Lambda$ for $c\delta\le t\le2C_0\delta$, and for $t>2C_0\delta$ $J$ differs from $\int\frac{y-x}{t^{s+1}}\varphi(\frac pt)d\nu(y)$ by at most $Ct^{-s-1}\delta\Lambda\delta^s$. So $\int|J|^2dw\le2S_\nu(x)^2+C\Lambda^2$.
+
+*High frequencies.* By (8.1) $\int|R^s_\delta\nu|^2d\nu\le2(\mathcal J_1+\mathcal J_2)+C\Lambda^2\nu(\mathbb R^d)$, where $\mathcal J_1$ is the integral of (8.2) over $x$, and
+$$\mathcal J_2=\iiint\phi(p)\phi(q)(pq)^{-s}\cos\theta_x\bigl[1-h(\epsilon\log\tfrac pq)\bigr]d\nu^3=\sum_{t_j,t_k\ge C_0\delta}\iiint(pq)^{-s}\Gamma_{k-j}\bigl(\tfrac p{t_j},\tfrac q{t_k}\bigr)\cos\theta_x\,d\nu^3,$$
+$\Gamma_m(u,v)=\chi_0(u)\chi_0(v)[1-h(\epsilon(m\log2+\log\frac uv))]$. Since $|1-h(a)|\le a^2$, $|h'(a)|\le|a|$ and $|h^{(i)}|\le1$, all $C^{k'}$ norms of $\Gamma_m$ are $\le C(k')\epsilon^2(1+|m|)^2$. A double Fourier series separates the variables, $\Gamma_m=\sum c_{\alpha\beta}\kappa_\alpha(u)\kappa_\beta(v)$ with $\kappa_\alpha\in C_c^\infty((\frac12,2))$ and $\sum|c_{\alpha\beta}|\|\kappa_\alpha\|_{C^{k_4}}\|\kappa_\beta\|_{C^{k_4}}\le C\epsilon^2(1+|m|)^2$. By Proposition 7.1 with $n=1$ ($P_1(\gamma)=\gamma$)
+$$|\mathcal J_2|\le\sum_{m\in\mathbb Z}C\epsilon^2(1+|m|)^4\,2^{-|m|}\mathcal E\le C_2\epsilon^2\mathcal E,$$
+$C_2$ independent of $\epsilon$. Altogether $\mathcal E\le2C(\epsilon)\bigl(\int S_\nu^2d\nu+\Lambda^2\nu(\mathbb R^d)\bigr)+2C_2\epsilon^2\mathcal E+C\Lambda^2\nu(\mathbb R^d)$. Choose $\epsilon$ with $2C_2\epsilon^2\le\frac12$. $\mathcal E$ is finite, because $|R^s_\delta\nu|\le\delta^{-s}\nu(\mathbb R^d)$. So $\mathcal E\le C\bigl(\int S_\nu^2d\nu+\Lambda^2\nu(\mathbb R^d)\bigr)$. $\square$
+
+## 9. Tests and remarks
+
+**9.1 Computer checks** (folder `code_blind_A2/`; exact or symbolic unless stated otherwise). `check_fields.py`: the fields $X,\dots,Z'$, $X+X'=\mathsf E$, divergences, invariance of the area, brackets (5.1), formulas (5.5). `check_identity.py`: the second identity (5.3) for the three pairs of vector fields, applied to a random polynomial in $P,Q,R$ with $\mu=-E_s^2$, $s=\frac73$; and (5.2) at $x$. `check_lemma53.py`: the divergence formula in Lemma 5.3 (a), the brackets in the coordinates $(\lambda,t,\gamma)$, and (5.2) at the vertex $y$ (numerically). `sl2_identity.py`, `sl2_scan.py`: linear algebra in $U(\mathfrak{sl}_2)$ by which the identity was found (with another normalisation of the signs of the $H_v$, which does not change the squares): $H_x,H_y,H_z$ are in the left ideal generated by the squares $H_v^2$ (coefficients of degree 2), and $1$ is in the left ideal generated by the $H_v^2+\mu$ (coefficients of degree 3) for the tested values $\mu=\frac37,-1,-\frac94,2$, but not for $\mu=0,-\frac14$ with coefficients of degree $\le5$ (these are the zeros of $\mu(4\mu+1)$). `check_multipliers.py`: Lemma 3.1 numerically for $(2,3),(\frac32,2),(\frac52,4),(5,11)$; for $(6,12)$ the multiplier of degree 0 is negative near $\tau=0.3$, in agreement with the remark in the statements that this pair is not good.
+
+**9.2 Special cases.** (1) *Flat measures.* If $\nu$ is close to $s$-dimensional Lebesgue measure on an $s$-plane, $\mathcal E$ is small compared with $\nu(\mathbb R^d)\cdot$(number of scales), and the estimate must see the cancellation of odd kernels on planes. This is the meaning of $I_0(F)=0$: for integer $s$, $\mathrm{Area}^{s-3}dP\,dQ\,dR$ is the distribution of the shape of triangles with a fixed vertex in $\mathbb R^s$. (2) *The second condition.* $I_1$ appears because the multipliers $b_l$, $l\neq1$, vanish at $\tau=0$ to second order. For homogeneous kernels it is not needed scale by scale (it only gives telescoping terms), but Theorem I allows kernels that vary arbitrarily from scale to scale. (3) *$s\to1$.* In Lemma 5.3 (a) the condition $s>1$ is needed for the integrability of $(1-\gamma^2)^{(s-3)/2}$; for $s=1$ the measure $dm$ is concentrated on collinear triangles, in agreement with the different proof in the paper. (4) *Even kernels.* For even $K$ the condition $I_0=0$ fails, as it must. (5) *Theorem B* shows that no homogeneous form that is dominated by the square function has a symmetrization $\ge cL^{-2s}$; so for $s>1$ the triangle-by-triangle comparison of the case $s<1$ is impossible, and cancellation between triangles must be used, as is done here.
+
+**9.3 What to check first.** (1) Lemma 5.1 and Proposition 5.2 (short, algebraic). (2) Lemma 5.3, step (b): the bookkeeping of the two moments. (3) Proposition 6.1 at the vertices $y,z$: the forms $G_j$ are supported in $p,q\approx t_j$, but at the vertex $y$ the side $r$ may be arbitrarily small; the factor $2^{-is}$ comes from $(pr)^s$ in (5.2). (4) Proposition 7.1: the third integral in (7.2), with $\log q$; without it the leftover forms at the scales $t_j$ and $t_k$ would not have $I_1=0$ separately. (5) Lemma 3.1 (iii): the lower bounds for the multipliers of an arbitrary positive form are not uniform in $l$; adding a small multiple of the explicit form makes them uniform.
+
+**9.4 Facts used.** Theorem 2 of `riesz-square-function` (expansion of the explicit form); for A3 the definition of positive pairs; Stirling's formula; Plancherel, Sobolev and Markov inequalities; the addition theorem for spherical harmonics; for the corollaries Tolsa's $T1$ theorem and Lemma 2.2 of the paper. No Wolff or Jones energy, no $\beta$-numbers, no rectifiability, no corona decomposition, no compactness argument is used in Theorems G and I. (In the proof of Theorem B only averages over explicit measures are used.)

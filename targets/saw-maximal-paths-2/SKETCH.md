@@ -31,3 +31,19 @@ Main problem: N210 (the only one of the task).
   at least gain(s) - h is flexible in B.
 - I3. Opposite direction: laws for which the maximal path is unique with probability at least e^{-o(n)} (confined regions, frozen patterns).
 - I4. High dimension or a restricted model.
+
+## State after the long thinking session (I2 works when the top value does not percolate)
+Target theorem A: for every d >= 2 and every finite law with P(omega_0 = max) < p_c^site(Z^d) the conjecture holds (P(N_n <= 2^{delta n}) <= e^{-delta n}).
+Scheme (0 = min, 1 = max, mu = lim E M_n / n):
+1. mu < 1 iff the top value does not percolate (p < p_c: exponential decay of cluster size + BK inequality).
+2. Lagrangian instead of the fixed length: Lambda(k) = mu k + eps|k - n0| (slopes mu -+ eps inside (0,1)); L^h = max over ALL self-avoiding paths
+   from 0 (any length) of W - Lambda(|s|) - h X(s). E L^0 = o(n0), L^0 - L^h >= h X(s^h), and M^h_{n0} <= L^h + mu n0. Hence
+   E X(s^h) >= c n0  ==>  E M^h_{n0} <= E M_{n0} - h c n0/2  ==>  (Talagrand) P(some maximal path of length n0 has X < c' n0) <= e^{-c'' n0}.
+   So the length constraint disappears: a local change may change the number of sites, at a price per site strictly between 0 and 1.
+3. Clearing lemma (2-opt moves): in a box Q any path can be re-linked so that it keeps everything outside Q and uses only O(K^{d-1}) sites near the
+   boundary of Q; the outside pieces are re-ordered and reversed. Then a long "highway" H of ones in a sea of zeros is inserted.
+4. H carries many symmetric cores (a fork, invariant under a reflection that fixes entry and exit). A path that maximises W - Lambda - hX and
+   visits Q must cross some core cleanly (else clear Q and insert the whole of H: strict gain, since a missed one costs 1 - price and a wasted zero costs the
+   price). Reflection of the core gives another path of the same length and weight: flexible.
+5. Resampling of one box Q: linear number of boxes for which the highway forces a visit. So E X(s^h) >= c n0.
+Not covered: p >= p_c (saturated case, (Sat)); there the price per site is 1 and nothing can be forced.

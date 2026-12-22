@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+constructor_A3.md (Theorem 7): the pairs (49,65), (61,76), (101,115), (201,214), (401,412) are positive; so (Theorem 3 of constructor_A.md) every real s <= 48 with d-s <= 16, s <= 60 with d-s <= 15, s <= 100 with d-s <= 14, s <= 200 with d-s <= 13, s <= 400 with d-s <= 11. New cases of N037, N041, N045, N046, N050, N056.
+Exact certificates: code_A3/verify_strip.py (standard library, about 3 minutes), output code_A3/verify_strip.out.
+Files: constructor_A3.md, blind_statements_A3.md, blind_hints_A3.md, code_A3/.
+Time: Tue Dec 22 06:16:32 AM PST 2026
+md5 of constructor_A3.md: bb80e3b63cb53e2498fc6141d6200ad6

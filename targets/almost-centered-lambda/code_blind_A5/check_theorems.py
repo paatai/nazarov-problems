@@ -68,11 +68,11 @@ for n in (3, 4, 6):
                 a, l = rng.uniform(-6, 8), rng.exponential(3); sel = (t > a) & (t < a + min(l, 9 - a)); u[sel] += rng.exponential() * np.exp(rng.uniform(-3, 3) * (t[sel] - a) / max(l, 1))
             if u.max() == 0: continue
             v = maximal(u, ks) - u; one = int(round(1 / h)); cu = np.concatenate([[0], np.cumsum(u) * h]); B = cu[one:] - cu[:-one]          # B[i] = int_{t_i}^{t_i+1} u
-            ew = np.concatenate([[0], np.cumsum(v * np.exp(-beta * t)) * h])
             for i in range(0, len(B) - 3 * one, 25):
                 if B[i] <= 1e-12: continue
                 T = np.arange(i + 2 * one, len(t) - 1, 25)                                                                                  # index of log R
-                rhs = np.exp(-beta * (t[T] - t[i])) * B[T - one] + np.exp(beta * t[i]) * (ew[T] - ew[i])
+                W = np.cumsum(v[i:] * np.exp(-beta * (t[i:] - t[i]))) * h                                                                           # summed from t_i on (no cancellation)
+                rhs = np.exp(-beta * (t[T] - t[i])) * B[T - one] + W[T - i - 1]
                 dist = t[T] - t[i]; ra = B[i] / rhs
                 for c_, (lo_, hi_) in enumerate(((2, 5), (5, 10), (10, 99))):
                     m_ = (dist >= lo_ - 1e-9) & (dist < hi_)

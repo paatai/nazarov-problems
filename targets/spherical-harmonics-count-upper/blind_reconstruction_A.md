@@ -1,9 +1,10 @@
 Curated by Paata Ivanisvili
 
-# Blind reconstruction A (level 1) of `blind_statements_A.md`, target `spherical-harmonics-count-upper` (N089)
+# Blind reconstruction A (level 1) of `blind_statements_A.md` and `blind_statements_A2.md`, target `spherical-harmonics-count-upper` (N089)
 
 Statements file: md5 ecba85f2b32b64f30466d7c84fecd2fd. Started 05:59 PT, 22 December 2026; first version 06:03 PT; complete proofs 06:10 PT.
-Opened in the target folder: only `blind_statements_A.md`. The hints (level 2) were **not** used. No paper or target on the number of nodal domains of spherical harmonics was opened. No literature search before the proofs were written down.
+Second statements file `blind_statements_A2.md` (md5 e90ff9e308d809afbbb47a21657df384; Theorem 5): opened 06:11 PT, proof written 06:17 PT, see Section 11.
+Opened in the target folder: only these two statements files. The hints (level 2) were **not** used. No paper or target on the number of nodal domains of spherical harmonics was opened. No literature search before the proofs were written down.
 
 ## 1. Verdicts
 
@@ -17,6 +18,8 @@ Opened in the target folder: only `blind_statements_A.md`. The hints (level 2) w
 | Theorem 3 (b) | **VALID** | 1 | |
 | Theorem 4 (a) | **VALID** | 1 | |
 | Theorem 4 (b) | **VALID** | 1 | the last term can be halved: N(f) ≤ λ²\|T\|/(4πj_1) + λ\|T\|/(2s) |
+| A2, Theorem 5: bound for H¹(Z(f)) | **VALID** | 1 | Jensen's formula on complexified great circles, averaged; Section 11 |
+| A2, Theorem 5: limsup ≤ Θ(K)/j_1, Θ(K) < 1, Θ(½)/j_1 < 0.357 | **VALID** | 1 | |
 
 No correction of the statements is needed.
 
@@ -29,8 +32,12 @@ S^d ⊂ ℝ^{d+1} is the unit sphere, d ≥ 2, |·| the d-dimensional measure, B
 (I3) *Federer.* If U is open and H^{d−1}(∂U) < ∞, then U has finite perimeter and P(U) ≤ H^{d−1}(∂U).
 (I4) *Pólya–Szegő inequality* on S^d and in ℝ²: if u ≥ 0 is Lipschitz (with compact support in ℝ²) and |{u>0}| < |S^d|, then its spherically symmetric decreasing rearrangement u* satisfies ∫|∇u*|² ≤ ∫|∇u|² and ∫u*² = ∫u². (It follows from (I1), (I2) and the coarea formula.)
 (I5) *Crofton formula on S^d.* If Σ ⊂ S^d is rectifiable of dimension d−1 with H^{d−1}(Σ) < ∞ and C is a great circle, then ∫_{O(d+1)} #(Σ∩gC) dg = 2H^{d−1}(Σ)/|S^{d−1}|, dg the Haar probability measure (the constant is checked with Σ = equator). For d = 2: H¹(Σ) = π·(mean number of points of Σ on a random great circle).
+*Proof of (I5).* For a C¹ hypersurface Σ the area formula gives a mean of the form ∫_Σc(x,T_xΣ)dH^{d−1}, and c is invariant under O(d+1), which acts transitively on the pairs (point, hyperplane through it in the tangent space); so c is constant. Sets of H^{d−1}-measure zero do not contribute, because a random great circle meets a ball of radius r with probability ≤ Cr^{d−1}. A rectifiable set is, up to such a null set, a countable disjoint union of pieces of C¹ hypersurfaces.
 (I6) A real algebraic set has finitely many components (Whitney). It is a finite union of real-analytic manifolds. A compact one of dimension ≤ d−1 is rectifiable and has finite H^{d−1}-measure. Z(f) is such a set because f ≢ 0 is analytic.
-(I7) *Compactness of sets of finite perimeter*: sets E_k in a fixed ball of ℝ² with bounded perimeters have a subsequence that converges in L¹, and P(E) ≤ liminf P(E_k) for the limit.
+(I7) *Compactness of sets of finite perimeter* (De Giorgi): sets E_k in a fixed ball of ℝ² with bounded perimeters have a subsequence that converges in L¹, and P(E) ≤ liminf P(E_k) for the limit.
+
+*Sources checked after the proofs were written (22 December 2026, 06:17–06:19 PT).* (I1): E. Schmidt; stated for measurable E ⊂ S^n, n ≥ 2, with |E| = |B_ϑ|, ϑ ∈ (0,π), in V. Bögelein, F. Duzaar, N. Fusco, *A quantitative isoperimetric inequality on the sphere*, Adv. Calc. Var. 10 (2017), Introduction, and in N. Fusco, *The quantitative isoperimetric inequality and related topics*, Bull. Math. Sci. 5 (2015), (5.35). (I2): De Giorgi 1958, stated with the equality case in Fusco's survey, (1.4). (I3): L. Ambrosio, N. Fusco, D. Pallara, *Functions of bounded variation and free discontinuity problems*, Proposition 3.62 (read; for ℝ^N); on S^d it is used in local charts, where P(U) = H^{d−1}(∂*U) and ∂*U ⊂ ∂U. (I4): E. Sperner, Math. Z. 134 (1973), 317–327 (sphere); the resulting Faber–Krahn inequality λ_1(Ω) ≥ λ_1(B), |Ω| = |B|, for open subsets of the round sphere is stated in M. Allen, D. Kriventsov, R. Neumayer, arXiv:2107.03505, Introduction, and in M. Ashbaugh, R. Benguria, Journées EDP 1997, (2.14). (I6): H. Whitney, Ann. of Math. 66 (1957), 545–556, Theorem 3 (seen through two secondary sources). (I7): Ambrosio–Fusco–Pallara, Theorems 3.23 and 3.39. The formulas for Bessel and Legendre functions (Laplace's and Bessel's integrals) are standard.
+*Literature on the claims.* Not searched: papers on the number of nodal domains of spherical harmonics were excluded by the task. No page of an older public copy of this repository appeared in the searches.
 
 ## 3. Basic lemmas
 
@@ -41,7 +48,7 @@ S^d ⊂ ℝ^{d+1} is the unit sphere, d ≥ 2, |·| the d-dimensional measure, B
 *Proof.* V exists: by (I6) K has positive distance δ from Z∖K, and the δ/2-neighbourhood of the connected set K is connected. Near x ∈ K the function f takes both signs: if f ≥ 0 near x, then −Δf = μf ≥ 0 there and f has an interior minimum 0, so f ≡ 0 by the strong maximum principle and analyticity. V∖K does not meet Z, so it has at least two components (f > 0 and f < 0). The Mayer–Vietoris sequence for S^d = V ∪ (S^d∖K), with H_1(S^d) = 0 because d ≥ 2, gives H̃_0(V∖K) ≅ H̃_0(V)⊕H̃_0(S^d∖K) = H̃_0(S^d∖K). ∎
 
 **Lemma 3 (volume).** Let W ⊂ S^d be open, nonempty, with ∂W ⊂ Z. Then |W| ≥ V_n.
-*Proof.* f ≢ 0 on W. Let x ∈ W with f(x) ≠ 0 and Ω the nodal domain containing x. Ω is connected and does not meet ∂W, so Ω ⊂ W. The function u = |f|1_Ω is Lipschitz, because f = 0 on ∂Ω. Testing −Δf = μf with u gives ∫|∇u|² = μ∫u². By (I4), λ_1(B(r)) ≤ μ = λ_1(B(θ_n)) for the ball with |B(r)| = |Ω|. As λ_1(B(r)) is strictly decreasing in r, r ≥ θ_n and |W| ≥ |Ω| ≥ V_n. ∎
+*Proof.* f ≢ 0 on W. Let x ∈ W with f(x) ≠ 0 and Ω the nodal domain containing x. Ω is connected and does not meet ∂W, so Ω ⊂ W. The function u = |f|1_Ω is Lipschitz, because f = 0 on ∂Ω, and |Ω| < |S^d|, because f changes sign (∫f = 0). Testing −Δf = μf with u gives ∫|∇u|² = μ∫u². By (I4), λ_1(B(r)) ≤ μ = λ_1(B(θ_n)) for the ball with |B(r)| = |Ω|. As λ_1(B(r)) is strictly decreasing in r, r ≥ θ_n and |W| ≥ |Ω| ≥ V_n. ∎
 
 **Lemma 4.** Every component K of Z satisfies H^{d−1}(K) ≥ |S^{d−1}| sin^{d−1} θ_n.
 *Proof.* By Lemma 2, S^d∖K has two components U, U′. Their boundaries lie in K, so |U|, |U′| ≥ V_n by Lemma 3, hence V_n ≤ |U| ≤ |S^d|−V_n. By (I3) and (I1), H^{d−1}(K) ≥ H^{d−1}(∂U) ≥ P(U) ≥ |S^{d−1}| sin^{d−1} θ_n. ∎
@@ -65,7 +72,8 @@ S^d ⊂ ℝ^{d+1} is the unit sphere, d ≥ 2, |·| the d-dimensional measure, B
 With Lemma 4 for the other components, 2π + (N−1)·2π sin θ_n ≤ H¹(Z) ≤ 2πn, that is, N ≤ 1+(n−1)/sin θ_n.
 
 *The limit.* Let v = (sin θ)^{1/2}P_n(cos θ) and w = θ^{1/2}J_0(νθ). They satisfy v″+(ν_n²+1/(4 sin²θ))v = 0 with ν_n = n+½, and w″+(ν²+1/(4θ²))w = 0. The function 1/sin²θ−1/θ² has positive Taylor coefficients at 0, so it increases on (0,π/2], from 1/3 to 1−4/π² < 0.596. Sturm's comparison (the Wronskian v′w−vw′ tends to 0 at 0) with ν = ν_n and with ν² = ν_n²+0.149 gives
-  j_1/((n+½)²+0.149)^{1/2} ≤ θ_n ≤ j_1/(n+½). (4.1)
+  j_1/((n+½)²+0.149)^{1/2} ≤ θ_n ≤ j_1/(n+½) (4.1)
+(the comparison is made on (0,π/2]; if j_1/(n+½) > π/2, the upper bound is trivial).
 So nθ_n → j_1 and n^{−2}N(f) ≤ 1/(n sin θ_n) → 1/j_1 = 0.4158…, that is, κ_N ≤ 1/j_1. ∎
 
 *Remark.* If n is even and N(f) is odd, the involution K ↦ −K on the components has a fixed point, so N(f) ≤ 1+(n−1)/sin θ_n holds in this case as well.
@@ -111,7 +119,7 @@ by the bound for low frequencies (m ≤ K) and (6.1). So |f(x)| ≤ C M_1. ∎
 
 ## 7. Theorem 3
 
-**(b) follows from (a).** Let η = 1/(2j_1) and take ε, n_0 from (a). For n ≥ n_0 all but at most ηn² components are longer than (1+ε)2π sin θ_n, and all have length ≥ 2π sin θ_n. By Lemma 5, n/sin θ_n ≥ (1+ε)(N−ηn²)+(number of the exceptional ones) ≥ (1+ε)N−εηn². Hence n^{−2}N ≤ (1/(n sin θ_n)+εη)/(1+ε), and κ_N ≤ j_1^{−1}(1+ε/2)/(1+ε) < 1/j_1.
+**(b) follows from (a).** Let η = 1/(2j_1) and take ε, n_0 from (a). For n ≥ n_0 let e ≤ ηn² be the number of components of length ≤ (1+ε)2π sin θ_n. All components have length ≥ 2π sin θ_n. By Lemma 5, n/sin θ_n ≥ (1+ε)(N−e)+e = (1+ε)N−εe ≥ (1+ε)N−εηn². Hence n^{−2}N ≤ (1/(n sin θ_n)+εη)/(1+ε), and κ_N ≤ j_1^{−1}(1+ε/2)/(1+ε) < 1/j_1.
 
 **(a).** Suppose that (a) fails for some η ∈ (0,1). Then for every k ≥ 1 there are n = n_k ≥ k and 0 ≠ f_k ∈ H_n such that the set 𝒦_k of the components K of Z(f_k) with H¹(K) ≤ (1+1/k)2π sin θ_n has more than ηn² elements. All statements below hold for large k.
 
@@ -145,6 +153,7 @@ If N_0 and N_1 are the numbers of components of the types (2) and (1), then 2πj
 - n = 1: Z is a great circle, N = 1 = n/sin θ_1; equality in Theorem 1. f = xy (n = 2): Z is two great circles through ±e_3, connected; H¹(Z) = 4π = 2πn, D = 4 = M_2, one pair of singular zeros of order 2: D−N−1 = 2. The hypothesis "non-singular" in Corollary 2(b) is needed.
 - Torus, f = sin 2πx_1 on ℝ²/ℤ²: H¹(Z) = 2 ≤ π = ½λ|T|, N = 2, both components of type (1).
 - Numerical, evidence only: `code_blind_A/checks.py`, output `checks_output.txt`. (1) θ_n for n ≤ 40, the bounds (4.1) and 1+n/sin θ_n < M_n. (2) N(f) on a grid for random and hill-climbed f ∈ H_n, n = 2,3,4,5,6,8,10: the largest values found are 2, 3, 6, 7, 12, 18, 28; no violation of the bounds and no even N for odd n. (3) Nodal length of random eigenfunctions on the square torus for |ξ|²/(2π)² = 1, 5, 25, 65: about 0.7 of the bound ½λ|T|.
+- `code_blind_A/check_lemma7.py`, output `check_lemma7_output.txt`: the limit (ii) and the ratio estimate (iv) of Lemma 7 for n = 30, 100, 300.
 
 ## 10. Steps an auditor should attack first
 
@@ -152,3 +161,40 @@ If N_0 and N_1 are the numbers of components of the types (2) and (1), then 2πj
 2. Step 3 of Theorem 3: the count of the bad indices uses the disjointness of the U_K (Step 2) and Lemma 5.
 3. Step 5: the limit of U^i_k is a disc of area exactly πj_1²; the zeros of g on its boundary come from K^i_k, not from convergence of nodal domains.
 4. Lemma 2 for d ≥ 3 (Mayer–Vietoris) and the use of (I6).
+
+## 11. Second statements file: Theorem 5
+
+**Verdict: VALID, level 1, all parts.** The proof uses, besides the permitted inequality, only Lemma 1 and the Crofton formula (I5).
+
+*Remark on the statement.* For n ≥ 1 one has κ(f) > 0: equality in Jensen's inequality would mean that |f| is constant, but f changes sign. So for K = 0 the set in the limsup is empty, and for small K it is empty for large n (see the end of the proof). With the convention max ∅ = 0 the statement is true for every K ≥ 0.
+
+**Notation.** F is the extension of f to a homogeneous harmonic polynomial on ℂ³, x·y = Σx_jy_j (bilinear), |z|² = z·z̄. For g ∈ SO(3) with columns a, b, c let q_g(z) = F(a cos z+b sin z), z ∈ ℂ. This is a trigonometric polynomial of degree ≤ n, real for real z, and q_g(s) = f(a cos s+b sin s). g is random with the Haar probability measure. log|f| is integrable on S² (Lemma 1), and κ(f) ≥ 0 by Jensen's inequality.
+
+*Step 1 (one great circle).* Let q ≢ 0 be a trigonometric polynomial of degree ≤ n, real on ℝ, with N_q zeros in [0,2π) (without multiplicity), and M_q(y) = (1/2π)∫_0^{2π}log|q(s+iy)|ds. Then for t > 0
+ M_q(t)−M_q(0) ≥ ½tN_q. (11.1)
+*Proof.* w^nq(z), w = e^{iz}, is a polynomial cw^l∏_j(w−ζ_j) in w, ζ_j ≠ 0. Since (1/2π)∫_0^{2π}log|e^{−y}e^{is}−ζ|ds = max(−y,log|ζ|), with λ_j = log|ζ_j|
+ M_q(y) = log|c|+(n−l)y+Σ_jmax(−y,λ_j), and M_q(t)+M_q(−t)−2M_q(0) = Σ_j(t−|λ_j|)_+ ≥ t#{j: |ζ_j| = 1} ≥ tN_q.
+q is real on ℝ, so q(z̄) is the conjugate of q(z) and M_q(−t) = M_q(t). ∎
+
+*Step 2 (means over great circles).* For almost every g the function q_g does not vanish identically (as in Lemma 5).
+(a) By (I5), E N_{q_g} = H¹(Z(f))/π.
+(b) For fixed s the point a cos s+b sin s is uniformly distributed on S². By Fubini's theorem E M_{q_g}(0) = (1/4π)∫_{S²}log|f|.
+(c) Let R_s be the rotation by s about e_3. Then a cos(s+u)+b sin(s+u) = gR_s(cos u, sin u, 0) for real s,u, and by analyticity for complex u. With u = it: a cos(s+it)+b sin(s+it) = gR_sz_t, z_t = (cosh t, i sinh t, 0). gR_s has the Haar distribution, so E M_{q_g}(t) = E log|F(gz_t)| ≤ ½log E|F(gz_t)|². (The mean is not −∞, by (11.1) and (b).)
+
+*Step 3 (mean square on a complex orbit).* Let z ∈ ℂ³, z·z = 1. Then
+ E|F(gz)|² = P_n(|z|²)·(1/4π)∫_{S²}f². (11.2)
+*Proof.* The addition theorem Σ_jY_j(x)Y_j(y) = k(x,y) := ((2n+1)/4π)P_n(x·y) for an orthonormal basis (Y_j) of H_n and x,y ∈ S² extends to all x,y ∈ ℂ³ with x·x = y·y = 1: both sides are the restrictions of polynomials (P_n(x·y) is the restriction of (x·x)^{n/2}(y·y)^{n/2}P_n(x·y(x·x)^{−1/2}(y·y)^{−1/2})) that agree on ℝ³×ℝ³ near S²×S². Hence F(w) = ∫_{S²}f(x)k(x,w)dx if w·w = 1. Note (gz)·(gz) = 1. So E|F(gz)|² = ∫∫f(x)f(y)β(x,y)dxdy with β(x,y) = E k(x,gz)k(y,gz̄).
+β is invariant under simultaneous rotations of x and y, and belongs to H_n in x. So for fixed y it is a zonal function about y in H_n (⊗ℂ), hence β(x,y) = β_0P_n(x·y). The constant is found from x = y: 4πβ_0 = E∫_{S²}|k(x,gz)|²dx = E k(gz,gz̄) = ((2n+1)/4π)P_n(|z|²), by the reproducing property (k(x,·) has real coefficients, so k(x,z̄) is the conjugate of k(x,z)). Finally ∫∫f(x)f(y)P_n(x·y)dxdy = (4π/(2n+1))∫f². ∎
+
+*Step 4 (first inequality).* |z_t|² = cosh²t+sinh²t = cosh 2t and z_t·z_t = 1. By (11.1), (a), (b), (c) and (11.2)
+ (t/2π)H¹(Z(f)) = ½tE N_{q_g} ≤ E M_{q_g}(t)−E M_{q_g}(0) ≤ ½log P_n(cosh 2t)+½log((1/4π)∫f²)−(1/4π)∫log|f| = ½log P_n(cosh 2t)+κ(f).
+(For t → ∞ one gets H¹(Z(f)) ≤ 2πn again.)
+
+*Step 5 (consequence).* By Laplace's integral P_n(cosh u) = (1/π)∫_0^π(cosh u+sinh u cos ψ)^ndψ. With u = 2τ/n the integrand tends uniformly to e^{2τcos ψ}, so P_n(cosh(2τ/n)) → I_0(2τ) for every τ > 0. Let κ(f) ≤ K. With t = τ/n and the permitted inequality,
+ n^{−2}N(f) ≤ H¹(Z(f))/(2πn² sin θ_n) ≤ (½log P_n(cosh(2τ/n))+K)/(τ·n sin θ_n) → (log I_0(2τ)+2K)/(2τj_1),
+uniformly in f. Take the infimum over τ > 0. This proves limsup ≤ Θ(K)/j_1.
+*Θ(K) < 1:* e^{−x}I_0(x) = (1/π)∫_0^πe^{−x(1−cos ψ)}dψ → 0 as x → ∞ (dominated convergence). So log I_0(x)+2K < x for large x = 2τ.
+*Θ(½)/j_1 < 0.357:* I_0(4) = Σ_k4^k/(k!)² < 11.302, since the first ten terms are 1, 4, 4, 1.7778, 0.44445, 0.07112, 0.00791, 0.00065, 0.00005, 0.000003 (rounded up) and the rest is smaller. So log I_0(4) < 2.4250 and Θ(½) ≤ (2.4250+1)/4 < 0.8563, and 0.8563/2.4048 < 0.3561.
+*Empty sets (remark, not needed).* There is an absolute c > 0 with H¹(Z(f)) ≥ cn for all f ∈ H_n, n ≥ 1. Indeed, a closed ball B on which f > 0 has radius < θ_n: if ψ > 0 is its first Dirichlet eigenfunction, Green's formula gives (μ−λ_1(B))∫_Bfψ = ∫_{∂B}f∂_νψ < 0. So every ball of radius C/n, C > j_1, n large, meets Z(f). Take ≥ c_1n² points with mutual distances ≥ 4C/n. A component of Z(f) that meets B(x_i,C/n) either leaves B(x_i,2C/n), and then has length ≥ C/n there, or lies in it and has length ≥ 2π sin θ_n (Lemma 4). The balls B(x_i,2C/n) are disjoint; this gives the claim for large n, and for the other n it follows from Lemma 4. So if Θ(K) < c/(2π), then for large n no f ∈ H_n satisfies κ(f) ≤ K. ∎
+
+*Tests (evidence only).* `code_blind_A/check_A2.py`, output `check_A2_output.txt`: zonal, sectoral and random f, n = 1,2,3,5,8,12. The mean of |F(gz_t)|² over 4000 random g agrees with (11.2) within the Monte Carlo error (at most 5%). Inequality (11.1) holds on 600 random great circles in each case. The best bound over t divided by the length H¹(Z(f)) (Crofton with 600 circles; exact for sectoral f) is between 1.0025 and 1.35, the smallest for n = 1. Θ(½) = 0.85607…, Θ(½)/j_1 = 0.35598….

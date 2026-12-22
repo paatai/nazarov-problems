@@ -54,7 +54,7 @@ The triples have p ≤ 5 and q in a sparse set that grows geometrically (ratio 1
 
 # 3. Checks, and what the numerics say about larger s
 
-1. The formula (2.10) of [A] for the forms of Table 4 was compared with the Gamma-function formula of the multipliers at several (l,τ), for (101,113) and (201,211) (earlier certificates of the same type): agreement to more than 70 digits [numerical].
+1. For all five forms of Table 4 the polynomial form (2.10) of [A] was compared with the Gamma-function formula of the multipliers at six points (l,τ) (`code_A3/check_gamma.py`, 150-digit arithmetic): agreement to more than 140 digits [numerical].
 2. [numerical] With this family and this criterion the largest codimension that worked is 16 at s = 49 (17 fails), 15 at s = 61 (16 fails), 14 at s = 101 (15 fails with fewer null forms), 13 at s = 201, and 11 at s = 401 (12 fails with fewer null forms). It decreases slowly as s grows; it is not known whether the width of the strip of positive pairs stays above 3 as s → ∞. By [A2] it is at most 35 for s ≥ 62.
 3. [numerical] Forms with a fixed finite set of null-form indices (independent of s) appear to fail for d−s = 4, 5 when s → ∞; the largest index that is needed grows roughly like s^{1/2}, and the size of the coefficients grows. A proof for all s at a fixed codimension d−s ≥ 4 therefore seems to need an asymptotic analysis on the scale s^{1/2}, not one more certificate.
 4. [numerical] For all dimensions at once the largest order is probably between 13 and 15: for s = 15 the best margin of linear programming in the class (K1), (K2) of [A] with K = 6, 7 is about −4·10⁻⁴.

@@ -49,7 +49,7 @@ $$e_{ab}=\mathbb E\Bigl[2-\frac2{|C(o)|};\,o\in F\Bigr]<2\,\mathbb P(o\in F)=2(p
 a contradiction. $\square$
 
 *Remarks.* (1) For a colouring whose law is invariant under permutations of the colours, every pair has the average $\frac d{k-1}$ exactly.
-(2) The assumption $k\le1+\frac d2$ holds for $(5,3)$, $(8,4)$, $(9,4)$, $(11,5)$, $(12,5)$, $(13,5)$, and also for the solved cases $(4,3)$, $(7,4)$, $(10,5)$. So in all these cases some two colour classes contain infinite chains of alternately coloured vertices. Consequently a method that repairs a colouring with few errors by exchanging two colours in a component of the two classes cannot be local with finite components for all pairs of colours. This is one reason why the repair rules of Section 4 do not end.
+(2) The assumption $k\le1+\frac d2$ holds for $(5,3)$, $(8,4)$, $(9,4)$, $(11,5)$, $(12,5)$, $(13,5)$, and also for the solved cases $(4,3)$, $(7,4)$, $(10,5)$. So in every such colouring some two colour classes contain an infinite connected set of alternately coloured vertices. In particular one cannot hope to reach such a colouring from a colouring with few errors by exchanging two colours inside finite connected sets only.
 
 ## 2. Proof of Proposition 2
 

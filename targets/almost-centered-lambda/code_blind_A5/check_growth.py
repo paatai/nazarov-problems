@@ -49,11 +49,12 @@ for n in (3, 4, 6):
                 for _ in range(rng.integers(1, 7)):
                     a, l = rng.uniform(-6, 120), rng.exponential(20); sel = (t > a) & (t < min(a + l, 156)); u[sel] += rng.exponential() * np.exp(rng.uniform(-3, 3) * (t[sel] - a) / max(l, 1))
             if u.max() == 0: continue
-            v = np.maximum(maximal(u, ks) - u, 0); cu = np.concatenate([[0], np.cumsum(u) * h]); B = cu[one:] - cu[:-one]; ew = np.concatenate([[0], np.cumsum(v * np.exp(-beta * t)) * h])
+            v = np.maximum(maximal(u, ks) - u, 0); cu = np.concatenate([[0], np.cumsum(u) * h]); B = cu[one:] - cu[:-one]
             for i in range(0, len(B) - 3 * one, 25):
                 if B[i] <= 1e-9 * u.max(): continue
                 T = np.arange(i + 2 * one, len(t) - 1, 25); dist = t[T] - t[i]
-                ra = B[i] / (np.exp(-beta * dist) * B[T - one] + np.exp(beta * t[i]) * (ew[T] - ew[i]))
+                W = np.cumsum(v[i:] * np.exp(-beta * (t[i:] - t[i]))) * h          # summed from t_i on: a difference of global cumulative sums loses all digits for large t
+                ra = B[i] / (np.exp(-beta * dist) * B[T - one] + W[T - i - 1])
                 for c_, (lo_, hi_) in enumerate(edges):
                     m_ = (dist >= lo_ - 1e-9) & (dist < hi_)
                     if m_.any(): worst[c_] = max(worst[c_], ra[m_].max())

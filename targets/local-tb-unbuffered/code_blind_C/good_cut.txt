@@ -1,0 +1,6 @@
+constants                    bad cubes   0, length 0.000; min psi on the core 1.000; coarea 3.067 <= bound 77.719; best cut 2.880 (removed 0.00); plain cut-off 2.755
+random heavy tails           bad cubes   0, length 0.000; min psi on the core 1.000; coarea 1.735 <= bound 42.862; best cut 1.493 (removed 0.00); plain cut-off 1.525
+touching spikes, p = q = 1.1 bad cubes   1, length 0.094; min psi on the core 1.000; coarea 0.074 <= bound 1.625; best cut 0.041 (removed 0.00); plain cut-off 35.449
+touching spikes, p = q = 1.5 bad cubes   1, length 0.094; min psi on the core 1.000; coarea 0.003 <= bound 0.058; best cut 0.001 (removed 0.00); plain cut-off 1.262
+two pairs in a row, p = 1.1  bad cubes   2, length 0.188; min psi on the core 1.000; coarea 3.093 <= bound 16.518; best cut 0.019 (removed 0.72); plain cut-off 13.670
+two pairs apart, p = 1.1     bad cubes   2, length 0.188; min psi on the core 1.000; coarea 0.033 <= bound 6.045; best cut 0.013 (removed 0.71); plain cut-off 11.371

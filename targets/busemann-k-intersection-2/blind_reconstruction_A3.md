@@ -220,4 +220,4 @@ Searched on arXiv and on the web after 06:02 PT. I did not find C1, Theorem 5, o
 
 ## 10. Time line (22 December 2026, Pacific time)
 
-- 05:46 statements of part 3 read. 05:58 tests. 06:02 first version with complete proofs on file (level 1, no hints, no literature search before this time). 06:02–06:12 literature search (Section 9) and the test of Theorem 5. Then final reading; added after 06:02: the alternative in Remark 3, Section 9, one test and two short explanations. The proofs are unchanged since 06:02.
+- 05:46 statements of part 3 read. 05:58 tests. 06:02 first version with complete proofs on file (level 1, no hints, no literature search before this time). 06:02–06:12 literature search (Section 9) and the test of Theorem 5. Then final reading; added after 06:02: the alternative in Remark 3, Section 9, one test and two short explanations. The proofs are unchanged since 06:02. 06:16 all tests repeated with the final script. FINAL.

@@ -1,0 +1,49 @@
+Curated by Paata Ivanisvili
+
+== check_band.py (Lemma 3.1)
+b=1            c_b (from the proof) = 3.183e-01   min mass/tau = 9.957e-01 at (tau, z0/tau) = (1.0e-06, 0.05000000)   ratio 3.128
+|t|>0.95       c_b (from the proof) = 1.592e-02   min mass/tau = 7.180e-01 at (tau, z0/tau) = (7.5e-01, 1.00000000)   ratio 45.115
+|t|>0.999      c_b (from the proof) = 3.183e-04   min mass/tau = 6.739e-01 at (tau, z0/tau) = (7.5e-01, 1.00000000)   ratio 2117.229
+|t|<0.05       c_b (from the proof) = 6.207e-01   min mass/tau = 6.369e-01 at (tau, z0/tau) = (1.0e-06, 0.40000000)   ratio 1.026
+|t|<0.001      c_b (from the proof) = 6.363e-01   min mass/tau = 6.366e-01 at (tau, z0/tau) = (1.0e-06, 0.55000000)   ratio 1.001
+0.5<|t|<0.55   c_b (from the proof) = 3.024e-01   min mass/tau = 7.482e-01 at (tau, z0/tau) = (1.0e-06, 0.30000000)   ratio 2.474
+
+== check_pairs.py (Lemma 4.1, set Sigma'; (5.3))
+b=1            b1=  1.00  min mass(Sigma')/tau=0.9944  (5.3): violations 0, max (lhs-rhs)/Phi(S)=-9.909e-02
+|t|>0.95       b1= 20.00  min mass(Sigma')/tau=0.8570  (5.3): violations 0, max (lhs-rhs)/Phi(S)=-1.313e-02
+|t|<0.05       b1= 20.00  min mass(Sigma')/tau=0.6190  (5.3): violations 0, max (lhs-rhs)/Phi(S)=-1.147e-01
+0.5<|t|<0.55   b1= 20.00  min mass(Sigma')/tau=0.7106  (5.3): violations 0, max (lhs-rhs)/Phi(S)=-1.167e-01
+|t|            b1=  2.00  min mass(Sigma')/tau=0.8952  (5.3): violations 0, max (lhs-rhs)/Phi(S)=-7.718e-02
+
+== check_shell_kernel.py ((4.4); Lemma 5.1, Step 3)
+ratio <K(t)> / [4^{-m(1-gamma)} E_1(u)(1+|log u|+log(4^m/r))], maximum over random pairs of class m
+gamma=0.0 r=1e-01  m=0,1,3,6:    9.316     8.764    10.214    11.614
+gamma=0.0 r=1e-02  m=0,1,3,6:    9.467    10.099    10.828    11.482
+gamma=0.0 r=1e-04  m=0,1,3,6:   11.241    10.422    11.544     7.746
+gamma=0.5 r=1e-01  m=0,1,3,6:    8.830     7.435     5.637     3.586
+gamma=0.5 r=1e-02  m=0,1,3,6:    6.597     5.511     4.155     2.916
+gamma=0.5 r=1e-04  m=0,1,3,6:    3.991     3.411     2.904     2.196
+gamma=1.0 r=1e-01  m=0,1,3,6:   10.304     7.161     4.418     2.806
+gamma=1.0 r=1e-02  m=0,1,3,6:    5.706     4.573     3.276     2.297
+gamma=1.0 r=1e-04  m=0,1,3,6:    3.126     2.758     2.227     1.727
+
+Lemma 5.1, Step 3: extremal sequence of (5.5) with equality, shells l+1..l+M, abar_l=1; Y/delta_l should not depend on M
+q=6 M=  2: min y=2.39e-07  Y/delta_l = 5.0422   bound C_4 = 4*C_6 = 20
+q=6 M=  5: min y=6.78e-21  Y/delta_l = 5.0422   bound C_4 = 4*C_6 = 20
+q=6 M= 20: min y=3.49e-251  Y/delta_l = 5.0422   bound C_4 = 4*C_6 = 20
+q=6 M= 60: min y=0.00e+00  Y/delta_l = 5.0422   bound C_4 = 4*C_6 = 20
+q=8 M=  2: min y=1.49e-08  Y/delta_l = 5.0393   bound C_4 = 4*C_6 = 20
+q=8 M=  5: min y=4.24e-22  Y/delta_l = 5.0393   bound C_4 = 4*C_6 = 20
+q=8 M= 20: min y=2.18e-252  Y/delta_l = 5.0393   bound C_4 = 4*C_6 = 20
+q=8 M= 60: min y=0.00e+00  Y/delta_l = 5.0393   bound C_4 = 4*C_6 = 20
+
+== dsmc_gamma.cpp (g++ -O2 -march=native)
+gamma=0.00 b on [0.00,1.00] M= 2.0: N=17645 cells=312 | flux err j 0.009 P 0.010 E 0.012 | sup shell/P 2.135  sup m2/P 2.240  sup <v^2>/(P/j)^2 1.101  sup m4/(P a^2) 3.15  rho_max/rho_+ 0.999 | grazing energy/(rP), r=.4,.2,.1,.05: 1.48 1.40 1.38 1.40
+gamma=0.00 b on [0.00,1.00] M= 5.0: N=29741 cells=486 | flux err j 0.004 P 0.004 E 0.004 | sup shell/P 2.349  sup m2/P 2.448  sup <v^2>/(P/j)^2 1.023  sup m4/(P a^2) 2.73  rho_max/rho_+ 0.996 | grazing energy/(rP), r=.4,.2,.1,.05: 1.90 1.84 1.83 1.85
+gamma=0.00 b on [0.00,1.00] M=20.0: N=33756 cells=547 | flux err j 0.005 P 0.005 E 0.006 | sup shell/P 2.387  sup m2/P 2.493  sup <v^2>/(P/j)^2 1.002  sup m4/(P a^2) 2.60  rho_max/rho_+ 0.997 | grazing energy/(rP), r=.4,.2,.1,.05: 1.98 1.93 1.92 1.92
+gamma=0.50 b on [0.00,1.00] M= 5.0: N=24944 cells=367 | flux err j 0.008 P 0.010 E 0.009 | sup shell/P 2.361  sup m2/P 2.462  sup <v^2>/(P/j)^2 1.025  sup m4/(P a^2) 2.74  rho_max/rho_+ 1.003 | grazing energy/(rP), r=.4,.2,.1,.05: 1.91 1.84 1.84 1.86
+gamma=0.50 b on [0.00,1.00] M=20.0: N=27998 cells=402 | flux err j 0.010 P 0.009 E 0.011 | sup shell/P 2.392  sup m2/P 2.498  sup <v^2>/(P/j)^2 1.002  sup m4/(P a^2) 2.60  rho_max/rho_+ 1.003 | grazing energy/(rP), r=.4,.2,.1,.05: 1.99 1.94 1.93 1.95
+gamma=1.00 b on [0.00,1.00] M=20.0: N=24165 cells=306 | flux err j 0.010 P 0.011 E 0.010 | sup shell/P 2.401  sup m2/P 2.509  sup <v^2>/(P/j)^2 1.002  sup m4/(P a^2) 2.62  rho_max/rho_+ 1.003 | grazing energy/(rP), r=.4,.2,.1,.05: 2.01 1.95 1.94 1.97
+gamma=0.00 b on [0.80,1.00] M= 5.0: N=106070 cells=1733 | flux err j 0.001 P 0.001 E 0.001 | sup shell/P 2.347  sup m2/P 2.448  sup <v^2>/(P/j)^2 1.023  sup m4/(P a^2) 2.72  rho_max/rho_+ 0.996 | grazing energy/(rP), r=.4,.2,.1,.05: 1.89 1.82 1.81 1.81
+gamma=0.00 b on [0.00,0.10] M= 5.0: N=19917 cells=325 | flux err j 0.009 P 0.008 E 0.010 | sup shell/P 2.354  sup m2/P 2.456  sup <v^2>/(P/j)^2 1.023  sup m4/(P a^2) 2.73  rho_max/rho_+ 1.001 | grazing energy/(rP), r=.4,.2,.1,.05: 1.90 1.84 1.85 1.87
+finished

@@ -40,3 +40,10 @@ All three were checked completely before they were used, see `SECOND_CHECK_optio
 2. Layout: the command `\enlargethispage` before the references is removed. The paper has 27 pages.
 
 No theorem, lemma or proof is changed otherwise.
+
+## D. After the final version
+
+22 December 2026, 06:18 PT: **no change of `main.tex`** (md5 d4b8d7fb00d88f927ebb1017b9476d89). Two points were examined because the last independent reconstruction (report C) is finished.
+
+1. *Truncations.* Report C now has its own proof of Theorem 1(b) in the whole range. The paper never had a restriction here, so there is nothing to correct. Only the table of checks in `STATUS.md` is changed.
+2. *All cubes.* The second part of Theorem 2 (p, q < 2) is confirmed by a different construction. The same construction covers max(p,q) >= 2, which is case (iii) of Section 1.5. This has had only one check, so it is not added, and the sentence in Section 1.5 stays as it is. It is still true: the paper does not treat this case.

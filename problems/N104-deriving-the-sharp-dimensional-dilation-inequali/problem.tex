@@ -12,6 +12,7 @@
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdfauthor={Curated by Paata Ivanisvili}}
 \usepackage{xcolor}
+\newtheorem{theorem}{Theorem}
 \newtheorem*{problem*}{Problem}
 \newtheorem*{conjecture*}{Conjecture}
 \newtheorem*{question*}{Question}
@@ -35,9 +36,10 @@ Zap. Nauchn. Sem. POMI \textbf{351} (2007), 54--78; English transl. J. Math. Sci
 826--839, DOI 10.1007/s10958-008-9100-9; no arXiv version. Location: \S1 (Introduction), pp.~54--55 of the Zapiski
 version, the sentence after (1.3) \cite{BN07}.\\
 \textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result for precisely defined classes of
-derivations --- no derivation that averages instances of the dimension-free inequality gives the sharp one; the question remains open for
-other kinds of derivations; see the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: in every dimension, (1.3) cannot be obtained from the
+dimension-free inequality by arguments that use only the formal properties of $A\mapsto A_\delta$ (affine invariance, monotonicity, restrictions, liftings);
+adding one further property, on the prolongation of intervals, is sufficient, but it leads to (1.3) only through the known theorem; for $n=1$ there is a
+derivation. The question remains open for $n\ge2$; see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -82,8 +84,9 @@ deduced from the dimension-free inequality (1.1) (valid for all convex bodies in
 Brunn--Minkowski inequality $|\lambda X+(1-\lambda)Y|^{1/n}\ge\lambda|X|^{1/n}+(1-\lambda)|Y|^{1/n}$ follows from its
 multiplicative form $|\lambda X+(1-\lambda)Y|\ge|X|^{\lambda}|Y|^{1-\lambda}$ by homogeneity?
 \end{question*}
-The catalogue notes the main obstruction: $A_\delta$ is determined by $A$, so there is no free scaling parameter
-playing the role of the rescaling of $X$ and $Y$ in the Brunn--Minkowski argument.
+The main obstruction is that $A_\delta$ is determined by $A$, so there is no obvious free scaling parameter
+playing the role of the rescaling of $X$ and $Y$ in the Brunn--Minkowski argument. (For $n=1$ the length of an inserted interval can play this role,
+see Section~\ref{sec:prog}.)
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
@@ -106,55 +109,135 @@ Riemannian manifolds with non-negative weighted Ricci curvature; Tsuji \cite{Tsu
 inequalities to lower curvature bounds $\mathrm{Ric}_N\ge K$, and Tsuji \cite{Tsu24} studies analytic aspects of the
 dilation inequality for symmetric convex sets. None of these papers discusses deriving (1.3) from (1.1).
 \item \textbf{Why UNCLEAR.} The question is methodological and has no definite yes/no content: both inequalities are
-proved. According to the openness check, no later paper discusses such a derivation; the titles of the 20 works citing
-\cite{BN07} and the 29 works citing \cite{Fra09} listed by OpenAlex were scanned, and \cite{Tsu21,Tsu24} were read.
+proved. No later paper that we found discusses such a derivation: the titles of the works citing
+\cite{BN07} and \cite{Fra09} (about 20 and 34, last search in December 2026) were scanned, and \cite{Tsu21,Tsu24} were read.
 \item \textbf{Most recent confirmation of openness:} none found; nobody has restated the question.
 \end{itemize}
 
-\section{Our progress}
-verified (passed hostile audit and blind reconstruction) --- partial result.
+\section{Our progress}\label{sec:prog}
+verified (passed hostile audit and blind reconstruction) --- partial result. Theorems~\ref{t:pairs} and \ref{t:sharp} are an obstruction in every dimension, Theorem~\ref{t:ext}
+gives a sufficient property, and for $n=1$ there is a derivation. Results on special classes of derivations follow at the end. The question remains open for $n\ge2$.
 
-\begin{quote}
-Fix $\delta\in(0,1)$. Write (LC) for $\mu(A)\ge\mu(A_\delta)^\delta$ (log-concave $\mu$) and $(K_\kappa)$ for $\mu(A)\ge(\delta\mu(A_\delta)^\kappa+1-\delta)^{1/\kappa}$
-($\kappa$-concave $\mu$); the sharp dimensional inequality is $(K_{1/n})$ for normalized volume on a convex body in $\R^n$.
+\medskip
+Fix $\delta\in(0,1)$. We call $A_\delta$ the \emph{core} of $A$ in $K$, and we write (LC) for the inequality $\nu(A)\ge\nu(A_\delta)^\delta$ for all log-concave probability measures
+$\nu$ on open convex sets $K$, in all dimensions. Volume is one of these measures, so (LC) contains (1.1).
+
+\subsection*{One pair of sets}
+\begin{theorem}\label{t:pairs}
+Let $n\ge1$. \textup{(a)} For all $u\in(0,1)$ and $\varepsilon>0$ there are Borel sets $D\subset A\subset(0,1)^n$ with $|D|=u$ and $|A|\le u^\delta+\varepsilon$ such that
+$\nu(A)\ge\nu(D)^\delta$ for \emph{every} log-concave probability measure $\nu$ on $(0,1)^n$. \textup{(b)} For every bounded open convex set $K\subset\R^n$ and every $\eta>0$ there are
+Borel sets $D\subset A\subset K$ with $|D|>0$ and $|A|\le\eta|K|$ such that $\nu(A)\ge\nu(D)^\delta$ for every log-concave probability measure $\nu$ on $K$.
+\end{theorem}
+So the inequalities (LC) for one pair $(A,A_\delta)$, for all log-concave measures on $K$ together, imply no better lower bound for $|A|$ in terms of $|A_\delta|$ and $|K|$ than (1.1). With
+$D$ in the place of $A_\delta$, (1.3) would give $|A|\ge(\delta u^{1/n}+1-\delta)^n>u^\delta$ in (a) and $|A|\ge(1-\delta)^n|K|$ in (b).
+
+\subsection*{Formal properties of the core are not enough}
+For an open convex set $K\subset\R^n$ and a Borel set $A\subset K$ let $A^\sharp$ be the set of all $x\in A$ such that
+\[
+\nu([y,x)\setminus A)+\nu([x,z])^\delta\le1
+\]
+for all $y,z\in K$ with $x\in[y,z]$ and all log-concave probability measures $\nu$ on the segment $[y,z]$.
+\begin{theorem}\label{t:sharp}
+\textup{(a)} $A_\delta\subset A^\sharp\subset A$, and $A^\sharp$ is universally measurable. \textup{(b)} Like $A\mapsto A_\delta$, the operation $A\mapsto A^\sharp$ commutes with affine bijections and is
+monotone in $A$; $A^\sharp\cap K'\subset(A\cap K')^\sharp$, computed in $K'$, for open convex $K'\subset K$ (restrictions); and
+$\tilde K\cap P^{-1}(A^\sharp)\subset(\tilde K\cap P^{-1}(A))^\sharp$, computed in $\tilde K$, for open convex $\tilde K\subset\R^N$ and affine $P$ with $P(\tilde K)\subset K$ (liftings).
+\textup{(c)} $\nu(A)\ge\nu(A^\sharp)^\delta$ for every log-concave probability measure $\nu$ on $K$, in all dimensions. \textup{(d)} The sets of Theorem~\ref{t:pairs} can be chosen with $D\subset A^\sharp$.
+\end{theorem}
+Hence (1.3) cannot be derived from (1.1) or (LC) by an argument that uses about $A\mapsto A_\delta$ only the properties in (a)--(c), whatever bodies, sets, measures and dimensions it uses and
+however it combines the inequalities: the same argument would apply to $A\mapsto A^\sharp$, for which (1.3) is false in every dimension. The same holds for the inequality (1.5) with any
+$\kappa\in(0,1]$. This excludes a class of arguments. It is not a negative answer to the question, because an argument may also use the definition of the core.
+
+\subsection*{A property that is sufficient}
+The core has the following \emph{extension property}.
+\begin{itemize}
+\item[(E)] If $K=(y,z)$ is an interval, $x\in A_\delta$ and $[x,z)\subset A$, then for every $z'>z$ all points of $[x,z')$ belong to $(A\cup[z,z'))_\delta$, computed in $(y,z')$. The mirror image holds as well.
+\end{itemize}
+\begin{theorem}\label{t:ext}
+Let $A\mapsto A^\flat\subset A$ be an operation, defined for open convex sets in all dimensions, with measurable values, that is monotone and compatible with restrictions and liftings as in
+Theorem~\ref{t:sharp}\,\textup{(b)}. Suppose that on bounded intervals $K$ it has the property \textup{(E)}, with $\flat$ in the place of $\delta$, and satisfies $|A|\ge|A^\flat|^\delta|K|^{1-\delta}$. Then $A^\flat\subset A_\delta$ always.
+\end{theorem}
+So $A\mapsto A_\delta$ is the largest operation with these properties. In this sense adding (E) to the properties in Theorem~\ref{t:sharp} is sufficient: every such operation satisfies (LC), and (1.3) if
+$|A^\flat|>0$, because $A_\delta$ does. But (1.3) for $A_\delta$ is quoted here from \cite{BN07}; so Theorem~\ref{t:ext} is not a derivation of (1.3) from (1.1).
+
+The operation $A\mapsto A^\sharp$ does not have (E). More precisely, if $x\in A^\sharp$ and $[x,z)\subset A$, then $[x,z)\subset A^\sharp$; what fails is that $x$ stays in the set when the interval is
+prolonged by points of $A$.
+
+\subsection*{The case $n=1$}
+Here (1.3) says that $|K\setminus A|\le\delta|K\setminus A_\delta|$ if $A_\delta\ne\emptyset$. It can be derived from (1.1) by a change of scale. Cut the interval $K$ at a point $x_0\in A_\delta$ and insert an
+interval of length $R$ that belongs to the new set. Then the inserted points and the (shifted) points of $A_\delta$ belong to the new core: if a segment $\Delta$ contains such a point, then the part of $\Delta$ outside
+the new set is the part outside $A$ of a segment of $K$ that is not longer than $\Delta$ and contains a point of $A_\delta$. So (1.1) for the new set gives
+\[
+|K\setminus A|\le(|K|+R)\Bigl(1-\Bigl(1-\frac{|K\setminus A_\delta|}{|K|+R}\Bigr)^\delta\Bigr)\longrightarrow\delta\,|K\setminus A_\delta|\qquad(R\to\infty).
+\]
+For $n=1$, however, (1.3) is elementary: it also follows directly from the definition. If $x\in A_\delta$, then $|\Delta\setminus A|\le\delta|\Delta|$ for every segment $\Delta\subset K$ with the end point $x$. By
+continuity this holds for all $x$ in the closure $F$ of $A_\delta$ in $K$. So $|F\setminus A|=0$ by Lebesgue's density theorem, and $|J\setminus A|\le\delta|J|$ for every component $J$ of $K\setminus F$; sum over $J$.
+
+\subsection*{Ideas of the proofs}
+\emph{Theorems~\ref{t:pairs} and \ref{t:sharp}.} Let $n=1$ and $D=(0,u)$. If $T$ has the law Beta$(\delta,1-\delta)$, then $\E[(Ta+(1-T)b)^{-1}]=a^{-\delta}b^{-(1-\delta)}$ for $a,b>0$. For a log-concave function
+$f$ on $(0,1)$ the function $h(x)=x/\int_0^xf$ is convex; this is a case of a theorem of Ball \cite{Bal88,Kla06}. Let $X=Tu+1-T$ and $\alpha(r)=u^\delta\,\E[X^{-1}\mathbf 1_{\{X>r\}}]$. Then $\alpha=1$ on
+$(0,u)$, $\int_0^1\alpha=u^\delta$, and
+\[
+\int_0^1\alpha f=u^\delta\,\E\Bigl[\frac1{h(X)}\Bigr]\ge u^\delta h(u)^{-\delta}h(1)^{-(1-\delta)}=\Bigl(\int_0^uf\Bigr)^{\delta}\Bigl(\int_0^1f\Bigr)^{1-\delta}.
+\]
+A set $A$ is obtained from $\alpha$, taken for a slightly smaller $\delta$, by cutting $(u,1)$ into intervals that accumulate at $u$ and removing from each of them a right part of the proportion $1-\alpha$. A projection to a
+line gives the sets in $\R^n$. For (c) in dimension one we consider the relatively closed set $D_*$ of all $x\in K$ that satisfy the condition in the definition of $A^\sharp$. Every component $J$ of $K\setminus D_*$ satisfies
+$\nu(J\setminus A)\le1-(1-\nu(J))^\delta$: apply the condition at the end points of $J$, after a cut of $J$ in the ratio of the masses on its two sides. The function $v\mapsto1-(1-v)^\delta$ is
+superadditive, so we can sum over $J$. The localization theorem \cite{FG04} gives $n\ge2$.
+
+\emph{Theorem~\ref{t:ext}.} Let $n=1$, $K=(y_0,z_0)$, $x\in A^\flat$ and $y_0<y<x$. Restrict to $(y,z_0)$, add $[x,z_0)$ to $A$, and prolong the interval to $(y,z')$. By monotonicity and (E) all points of
+$[x,z')$ belong to the new set. With $\ell=z'-y$ the assumed inequality gives $|(y,x)\setminus A|\le\ell\bigl(1-(1-\frac{x-y}\ell)^\delta\bigr)$, and this tends to $\delta(x-y)$ as $z'\to\infty$. The other side of $x$ is
+treated in the same way, so $x\in A_\delta$. Liftings of segments give all dimensions.
+
+As far as we can tell, Theorems~\ref{t:pairs}--\ref{t:ext} are new.
+
+\subsection*{Earlier results on special classes of derivations}
+Write $(K_\kappa)$ for $\mu(A)\ge(\delta\mu(A_\delta)^\kappa+1-\delta)^{1/\kappa}$ ($\kappa$-concave $\mu$); (1.3) is $(K_{1/n})$ for normalized volume on a convex body in $\R^n$.
 \begin{itemize}
 \item[(i)] \emph{Liftings.} Applying (LC) to $\tilde K\cap P^{-1}(A)$, for a convex $\tilde K\subset\R^{n+m}$ projecting onto $K$, is the same as applying it to the
 marginal of the lifted measure (the lifting identity is known \cite{BM16}); hence the sharp inequality in all dimensions is equivalent to $(K_{1/N})$
 for all $1/N$-concave measures, and liftings never change $\kappa$.
-\item[(ii)] \emph{A Jensen barrier.} Every derivation that averages instances of (LC) over log-concave pieces of $\mu$ (mixtures of liftings,
-restrictions to convex sub-bodies, changes of log-concave measure) gives at most $\mu(A)\ge\mu(A_\delta)^\delta$; so no such derivation yields $(K_\kappa)$
-for any $\kappa>0$, in particular not the sharp dimensional inequality. The proof is one application of Jensen's inequality; the content is the
-precise list of what the argument excludes.
+\item[(ii)] \emph{A Jensen barrier.} Every derivation that averages instances of (LC) over log-concave pieces of $\mu$ gives at most $\mu(A)\ge\mu(A_\delta)^\delta$, by Jensen's inequality; so no such
+derivation yields $(K_\kappa)$ for any $\kappa>0$. For volume, Theorem~\ref{t:pairs} removes the restriction to averages.
 \item[(iii)] For $\kappa<0$ the gamma mixture $V^{-(m+1)}=\Gamma(m+1)^{-1}\int_0^\infty s^me^{-sV}\,ds$, $m=-1/\kappa$, is lossless at the extremal model,
 but the natural mixture lemma that would turn it into a derivation of $(K_\kappa)$ from (LC) is false: for $m=1$, $V(x)=1+|x|$, $\delta=\frac12$ the
 two sides are $\sqrt2(\pi+2)/8<10/11$. A monotone variant also fails in a high-precision numerical example.
-\item[(iv)] \emph{Gap-level certificates, $\kappa>0$} (second pass). The one-dimensional argument needs analytic input only on one boundary gap.
+\item[(iv)] \emph{Certificates on a gap, $\kappa>0$.} The one-dimensional argument needs analytic input only on one boundary gap.
 There, the largest class of linear certificates built from (LC) --- an arbitrary decomposition of $\mu$, chosen after seeing $\mu$, into
 log-concave pieces (each bounded by (LC)), a part with nondecreasing density on the gap and a neutral part --- does not reach $(K_\kappa)$ at the
-extremal model for any $\kappa\in(0,1)$; the optimum is attained, so no limit of certificates works either. In particular this route cannot give
-the sharp inequality for convex bodies. As far as we can tell this is new.
-\item[(v)] \emph{Gap-level certificates, $\kappa<0$.} Such certificates reach the target in many cases: a transport decomposition (for tails $G$
+extremal model for any $\kappa\in(0,1)$; the optimum is attained, so no limit of certificates works either. As far as we can tell this is new.
+\item[(v)] \emph{Certificates on a gap, $\kappa<0$.} Such certificates reach the target in many cases: a transport decomposition (for tails $G$
 with $(G^{\kappa})'$ log-concave), a lemma combining a monotone part with a remainder, level-splitting certificates, all two-piece profiles on the
 line, and a reduction from intervals to half-lines, which settles the counterexamples to the mixture lemma in (iii). One explicit conjecture
 (``some level splitting always works'', supported by about 2000 numerical configurations) would give the derivation of $(K_\kappa)$, $n=1$.
 \end{itemize}
-\noindent\emph{Still open:} the conjecture in (v) (it would give the derivation for $\kappa<0$, $n=1$); derivations outside these classes ---
-with applications of (LC) to sets other than liftings of $A$ or nonlinear combinations of its instances, which is what the Brunn--Minkowski
-argument uses.
-\end{quote}
 
-Audit record: \texttt{targets/dilation-lifting/AUDIT.md}.\\
-Paper: Curated by Paata Ivanisvili, \emph{Deriving dimensional dilation inequalities from the log-concave one: liftings, barriers and
-gap certificates} (\texttt{paper/dilation-lifting/main.pdf}, 21~pp.; paper final, passed two independent paper audits).
+\subsection*{What remains open}
+\begin{itemize}
+\item For $n\ge2$: a derivation of (1.3) from (1.1) or (LC) that applies these inequalities to other bodies and sets and uses the definition of the core, without repeating the known proof by localization. By
+Theorem~\ref{t:sharp} it must use more about the core than its formal properties.
+\item For $\kappa<0$: the conjecture in (v), which would give a derivation of $(K_\kappa)$ from (LC) for $n=1$. Theorems~\ref{t:pairs} and \ref{t:sharp} say nothing about $\kappa<0$.
+\end{itemize}
+
+Audit records: \texttt{targets/dilation-from-dimension-free-2/AUDIT.md} (Theorems~\ref{t:pairs}--\ref{t:ext}),\\
+\texttt{targets/dilation-lifting/AUDIT.md} (earlier results).\\
+Paper on the earlier results: Curated by Paata Ivanisvili, \emph{Deriving dimensional dilation inequalities from the log-concave one: liftings, barriers and
+gap certificates}, 21~pp.\ (paper final, passed two independent paper audits); \\
+\texttt{paper/dilation-lifting/main.pdf}.
+
+The proofs in this section were generated using Grok Bot using Grok Build.
 
 \begin{thebibliography}{NSV02}
+\bibitem[Bal88]{Bal88} K.~Ball, \emph{Logarithmically concave functions and sections of convex sets in $\R^n$}, Studia Math.\ \textbf{88} (1988), 69--84 (even functions).
 \bibitem[BM16]{BM16} S.~G.~Bobkov, J.~Melbourne, \emph{Hyperbolic measures on infinite dimensional spaces}, Probab.\ Surv.\ \textbf{13} (2016),
 57--88, Lemma~A.3.
 \bibitem[BN07]{BN07} S.~G.~Bobkov, F.~L.~Nazarov, \emph{Sharp dilation-type inequalities with fixed parameter of
 convexity}, Zap. Nauchn. Sem. POMI \textbf{351} (2007), 54--78; English transl. J. Math. Sci. (N.Y.) \textbf{152}
 (2008), no.~6, 826--839, DOI 10.1007/s10958-008-9100-9.
+\bibitem[FG04]{FG04} M.~Fradelizi, O.~Gu\'edon, \emph{The extreme points of subsets of $s$-concave probabilities and a geometric localization theorem}, Discrete
+Comput.\ Geom.\ \textbf{31} (2004), no.~2, 327--335.
 \bibitem[Fra09]{Fra09} M.~Fradelizi, \emph{Concentration inequalities for $s$-concave measures of dilations of Borel sets
 and applications}, Electron. J. Probab. \textbf{14} (2009), no.~71, 2068--2090, DOI 10.1214/EJP.v14-695.
+\bibitem[Kla06]{Kla06} B.~Klartag, \emph{On convex perturbations with a bounded isotropic constant}, Geom.\ Funct.\ Anal.\ \textbf{16} (2006), 1274--1290 (functions that are not even).
 \bibitem[Kla17]{Kla17} B.~Klartag, \emph{Needle decompositions in Riemannian geometry}, Mem. Amer. Math. Soc.
 \textbf{249} (2017), no.~1180, DOI 10.1090/memo/1180; arXiv:1408.6322.
 \bibitem[LS93]{LS93} L.~Lov\'asz, M.~Simonovits, \emph{Random walks in a convex body and an improved volume algorithm},

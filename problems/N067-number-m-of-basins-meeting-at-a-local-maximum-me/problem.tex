@@ -174,12 +174,21 @@ to the root by $i=0,\dots,J$, let every crest have $N$ side crests, and let the 
 The price is height. At each branching point $U_F$ rises, on the way to the root, by some $\delta>0$, so $|F|^2e^{-|z|^2}$ is of order $e^{2\delta i}$ on the crests of generation $i$. But there are only $N^{J-i}$ of them, and the total cost
 $\sum_iN^{J-i}\lambda^ie^{2\delta i}$ is of order $N^J$, like the area of $S$, as soon as $e^{2\delta}<N/\lambda$. The tree has to fit into the plane without overlaps; this requires $\lambda\ge\sqrt N$ up to constants.
 
-\emph{The branching points.} There are two proofs with different constructions. In the first one $N$ is large and $\lambda\approx\sqrt N$, so that $N>e^{4\delta}$, and the difficulty is that a crest has to stay monotone although it carries so many side crests: each of them may
+\emph{The branching points.} There are three proofs with different constructions. In the first one $N$ is large and $\lambda\approx\sqrt N$, so that $N>e^{4\delta}$, and the difficulty is that a crest has to stay monotone although it carries so many side crests: each of them may
 disturb it only by less than $e^{-4\delta}$. A side crest starts with a function whose trace on the main crest is smaller than $e^{-2\delta}$ (the integral of a Gaussian times a polynomial with one zero of high order), and it is multiplied by the phase factor $i$; then its
 effect on $\log|F|$ along the main crest is of second order, that is, smaller than $e^{-4\delta}$. In the second proof the tree is binary, $N=2$ and $\lambda=5/3$. Near a branching point $(\log F)'$ is, after a change of scale, an explicit combination of functions $\log(1+e^{\omega z+b})$ and a small rational function, and the local
 pieces are glued by solving a $\bar\partial$-equation with H\"ormander's $L^2$-estimate. The equation $\Delta U=-2$, which holds off the zeros, is invariant under $U\mapsto w^2U(\cdot/w)$; so the rise $\delta$ can be made as small as one likes by making $S$ thinner.
 
-In both constructions, for $f$ as in the statement, $\nabla U$ points into $S$ at every boundary point of $S$. So $S$ is invariant under the flow of $\nabla U$, every curve of this flow that starts in $S$ converges to a critical point in $S$, and $p$ is the only one. \qed
+The third proof (again with $N$ large and $\lambda\approx\sqrt N$) uses \emph{cheap branching: for all $h\in[1,3]$ and $\varepsilon>0$ there are an integer $n$ and a real polynomial $q$ such that, for
+$J(z)=e^{z^2/2}+e^{-h-z^2/2}+q(z^2)$ and $u=\log|J|-\frac12|z|^2$,
+\[
+|u(x)|+|u'(x)|\le\varepsilon e^{-x^2/4}\quad\text{and}\quad\Bigl|u(iy)-\frac1n\log\bigl(e^{-ny^2}+e^{-nh}\bigr)\Bigr|\le\varepsilon e^{-y^2/4}\qquad(x,y\in\R).
+\]}
+So a side crest whose level is lower by $h$ can be attached to a flat crest with a disturbance as small as one likes, and $N$ can be taken as large as needed while $\delta$ stays bounded. The function $T(z)=(e^{nz^2/2}+e^{-nh-nz^2/2})^{1/n}$, holomorphic for $|\operatorname{Im}z^2|<\pi/n$, has
+this behaviour on the two axes, up to $O(e^{-nh})$. The difference $T(z)-e^{z^2/2}-e^{-h-z^2/2}$ is a function of $X=z^2$ that decays like $e^{-|\operatorname{Re}X|/2}$, and on the strip $|\operatorname{Im}X|\le1/n$ it can be approximated by polynomials in $X$ with an error at most $\tau e^{|\operatorname{Re}X|/8}$, $\tau$ as small as one likes. This follows from
+the Hahn--Banach theorem, as in Bernstein's approximation problem on the line.
+
+In all constructions, for $f$ as in the statement, $\nabla U$ points into $S$ at every boundary point of $S$. So $S$ is invariant under the flow of $\nabla U$, every curve of this flow that starts in $S$ converges to a critical point in $S$, and $p$ is the only one. \qed
 
 \smallskip\noindent\emph{Weaker lower bounds.} The function $F(z)=(n!)^{-1/2}z^ne^{z/R}$, $n=R^2$, with the single crest $|z|=R$, gives $e^{-Cm\log m}$; this was the bound of the project before. The perturbations of $z^m-\rho^m$ suggested in \cite{NSV07} also give
 a rigorous lower bound, but only $e^{-Cm^2}$ (with $\rho=\frac13\sqrt m$): they place $m$ zeros in a disc where about $m/9$ are expected.
@@ -187,7 +196,7 @@ a rigorous lower bound, but only $e^{-Cm^2}$ (with $\rho=\frac13\sqrt m$): they 
 \smallskip\noindent\emph{Novelty and credit for (b).} No bound for the tail of $M$ was found in the literature, including the works citing
 \cite{NSV07} and \cite{Ab22} (searches of 2026-12-06, 2026-12-21 and 2026-12-22). That a long gradient curve forces the gradient to be small in many separated places, which is unlikely, is the idea of the proof of the long gradient curve theorem
 \cite[Section~6]{NSV07}; new are the use of $e^U$ and of cells of constant size, which allow trees of curves. Single crests, and the way to estimate the probability that $f$ is close to a given function, are in \cite[Section~9]{NSV07}. New as far as we can tell: both bounds in (b), the
-inequality $M(p)\ge|A(p)|/\pi$ and its use, and the trees of crests.
+inequality $M(p)\ge|A(p)|/\pi$ and its use, the trees of crests, and cheap branching. (That polynomials are dense for the weight $e^{-c|x|}$ on the line is classical.)
 
 \smallskip\noindent\emph{Not asked, and open:} whether $\frac1m\log\P^0\{M\ge m\}$ has a limit as $m\to\infty$. The constants $C$ and $c$ in (b) are absolute but not explicit; the proofs give extremely bad values. The exact value of $\E^0M$ is not known either (simulations give about $7.922$).
 
@@ -196,6 +205,7 @@ The proofs in this section were generated using Grok Bot using Grok Build.
 \noindent Audit records: \texttt{targets/gef-basins/AUDIT.md} for (a);\\
 \texttt{targets/basin-counts-chains/AUDIT.md} for the upper bound in (b);\\
 \texttt{targets/maxima-tail-exponential/AUDIT.md} for the lower bound in (b);\\
+\texttt{targets/basins-at-maximum-order/AUDIT.md} for the third proof and cheap branching;\\
 \texttt{targets/maxima-basin-tails/AUDIT.md} for the earlier bounds in (b).\\
 Paper (part (a)): Curated by Paata Ivanisvili, \emph{Neighbouring basins of the gradient flow of the Gaussian entire function potential} (\texttt{paper/gef-basins/main.pdf}, version~1.1, 23~pp.; paper final, passed two independent paper audits).
 

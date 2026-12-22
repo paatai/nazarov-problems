@@ -1,0 +1,4 @@
+Y f must be small compared with T f only if mu(J)/s is large AND max mu(K) is small (first j, then i to infinity).
+  s      tau   arcs K  sigma | mass(G)  |T|    |S|    |S'|   |Y|   | |Tf|  |Yf|  |T'f| |Y'f| | |b1|+|a2|  form of D_N  max mu(K) | mass spread
+1e-02 1e-06   14     0.0 | 0.530   0.70   0.65   0.62   0.92 | 0.201 0.036 0.198 0.035 | 0.330  0.227  0.010 | 3.0e+01
+1e-02 1e-06   14     1.5 | 0.621   0.70   0.97   1.06   1.30 | 0.176 0.110 0.197 0.108 | 0.559  0.250  0.221 | 7.3e+07

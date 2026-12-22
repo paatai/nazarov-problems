@@ -434,3 +434,15 @@ of $H^3$ and on a fixed time interval, solutions with arbitrarily large gradient
 \bibitem{S} L.~Silvestre, \emph{Formation of singularities for the surface quasi-geostrophic equation}, preliminary version, December 2026.
 \bibitem{CMZ} D.~C\'ordoba, L.~Mart\'inez-Zoroa, F.~Zheng, \emph{Finite time blow-up for the hypodissipative Navier--Stokes equations with a force in $L^1_tC^{1,\varepsilon}_x\cap L^\infty_tL^2_x$}, Arch.\ Ration.\ Mech.\ Anal.\ \textbf{250} (2026), 38; arXiv:2407.06776.
 ```
+
+## Errata after the audit (22 December 2026, PT)
+
+The text above is unchanged (its md5 was 1a6d7beb1b6d848bdeefe7ffc2c4d623). Items 1–5 are the fixes F1–F5 of `audit_hostile_A.md`, Section 7; items 6 and 7 come from the third reading. They concern the wording of Sections 9.4, 10, 11 and 13. No statement and no proof changes. Section 13 is superseded by the sheet N164.
+
+1. (F1, scope; Section 13) The first words must say that the result is about the equation with a force, and that the question without a force stays open for every α ∈ (0,½).
+2. (F2; 9.4, Sections 10 and 13) "The equation is locally well posed in this class" is not proved here: 9.4 is an estimate for smooth solutions. Read: as long as ∫‖∇θ‖_∞dt and ∫‖f‖_{C^{1,ϵ}}dt are finite, the norm of θ in C^{1,ϵ} stays bounded.
+3. (F3; Section 13) "removes only a fraction H_j^{−1/3}": by (7.10) the fraction is at most H_j^{−2/5}.
+4. (F4; Section 13) The statement of the theorem must say that its proof uses Sections 6–8 of the unrefereed manuscript [S].
+5. (F5; Section 13) The sheet must also cite arXiv:2608.17192, Li–Rodrigo (2009) and Constantin–Tarfulea–Vicol, Comm. Math. Phys. 335 (2015), 93–141 (forced critical SQG: global regularity for forces in L^∞∩H¹ that do not depend on time).
+6. (Credit; Sections 1, 11 and 13) Singularities with a force that stays in C^{1,ε} were constructed earlier by D. Córdoba and L. Martínez-Zoroa for the 3D Euler equations, *Blow-up for the incompressible 3D-Euler equations with uniform C^{1,1/2−ε}∩L² force*, arXiv:2309.08495 (September 2023); the paper with F. Zheng adds the dissipation and refers to it.
+7. (Independence) `blind_reconstruction_A.md` proves Theorem 1 by another, elementary method, without the manuscript [S], and with α₀ = 1/3200000, ϵ = 1/400000. So "α₀ is not estimated" (Sections 0 and 10) refers only to the proof in this file.

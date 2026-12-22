@@ -8,6 +8,8 @@
 \newtheorem*{problem*}{Problem}
 \newtheorem*{conjecture*}{Conjecture}
 \newtheorem*{question*}{Question}
+\newtheorem*{theorem*}{Theorem}
+\newtheorem*{lemma*}{Lemma}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Z}{\mathbb{Z}}
@@ -30,7 +32,9 @@
 (2) A.~Kiselev, F.~Nazarov, R.~Shterenberg, \emph{Blow up and regularity for fractal Burgers equation}, Dyn.\ Partial Differ.\ Equ.\ \textbf{5} (2008), no.~3, 211--240; arXiv:0804.3549, DOI 10.4310/DPDE.2008.v5.n3.a2 \cite{KNS}; \S1, paragraph after Theorem~1.4, p.~4 of arXiv v1.\\
 (3) A.~Kiselev, F.~Nazarov, \emph{Global regularity for the critical dispersive dissipative surface quasi-geostrophic equation}, Nonlinearity \textbf{23} (2010), no.~3, 549--554; arXiv:0908.0925, DOI 10.1088/0951-7715/23/3/006 \cite{KN}; \S1, second paragraph, p.~1 of arXiv v1.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial, \emph{for the equation with a force}. For all sufficiently small $\alpha>0$ (the proof gives $0<\alpha<3\cdot10^{-7}$) there are solutions of
+$\theta_t+u\cdot\nabla\theta+(-\Delta)^\alpha\theta=f$ on $\T^2$ that are smooth for $t<T$ and blow up at the time $T$. The force $f$ is smooth for $t<T$ and continuous up to the time $T$ with values in $C^{1,\epsilon}$, and its norm there can be arbitrarily small. The
+question itself, without a force, stays open for every $\alpha\in(0,\frac12)$ (see Section~\ref{sec:ours}).
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -64,15 +68,80 @@ The endpoint $\alpha=0$ (inviscid SQG), also included in \cite{KNV,KN}, is probl
 \item \emph{Data-dependent window} (Coti Zelati--Vicol \cite{CZV}): if $\|\theta_0\|_{L^2}^{\gamma/2}\|\theta_0\|_{\dot H^2}^{1-\gamma/2}\le R$, the solution is global and smooth for every dissipation order $\gamma=2\alpha\in[\gamma_1(R),1)$.
 \item \emph{Eventual regularity and partial regularity:} Leray--Hopf weak solutions become smooth after a finite time for every $\alpha\in(0,\frac12)$ (Silvestre \cite{Si}; Dabkowski \cite{Da}); the singular set has bounded dimension (Colombo--Haffter \cite{CH}).
 \item \emph{Special global solutions:} small data in critical spaces; small perturbations of large radial data (Bulut--Dong \cite{BuD}); specially constructed large data (Zhang--Li \cite{ZL}); large dispersive forcing (Cannone--Miao--Xue \cite{CMX}).
-\item No paper proves global regularity for large data at any fixed $\alpha<\frac12$, and none constructs a singularity.
+\item No paper proves global regularity for large data at any fixed $\alpha<\frac12$, and none constructs a singularity for this equation without a force.
+\item \emph{Singularities for related equations.} Li and Rodrigo \cite{LR} prove blow-up with supercritical dissipation and without a force for generalized SQG equations in which radial solutions move; radial solutions of the SQG
+equation do not. With a force: C\'ordoba and Mart\'inez-Zoroa \cite{CMZ23} for the 3D Euler equations and a force in $C^{1,\frac12-\varepsilon}\cap L^2$; C\'ordoba, Mart\'inez-Zoroa and Zheng \cite{CMZ26} for the Navier--Stokes equations with a small power $|\nabla|^\alpha$ as dissipation and a force in $L^1_tC^{1,\varepsilon}_x\cap L^\infty_tL^2_x$; C\'ordoba, Dom\'inguez,
+Lucas-Manch\'on and Mart\'inez-Zoroa \cite{CDLM26} for generalized SQG equations without dissipation whose velocity is more singular by $\gamma\in(0,1)$ derivatives. They write that SQG ($\gamma=0$) is out of the scope of their approach.
+\item \emph{Forces and critical dissipation.} For $\alpha=\frac12$ global regularity also holds with a force in $L^\infty\cap H^1$ that does not depend on time (Constantin--Tarfulea--Vicol \cite{CTV15}).
 \item \emph{Most recent confirmation of openness.} Kumar \cite{Ku,Ku2} (May and August 2026), in the first paper: ``global regularity remains an outstanding open problem in the supercritical regime''; Guo--Luo \cite{GL} (2026): ``Global regularity remains open in general''; the 2026 revision of \cite{ZL}: ``whether or not classical solutions to the supercritical dissipation SQG equation can develop finite time singularities remains an outstanding open problem''.
 \end{itemize}
 
-\section{Our progress}
-No progress yet.
+\section{Our progress}\label{sec:ours}
+\textbf{Blow-up with a small force} (December 2026). \emph{This is a result for the equation with a force. The question itself (no force) stays open for every $\alpha\in(0,\frac12)$.}
+
+\smallskip
+Write $\Lambda=(-\Delta)^{1/2}$ and $\T=\R/2\pi\Z$.
+\begin{theorem*}
+There are $\alpha_0,\epsilon\in(0,\frac14)$ such that for all $\alpha\in(0,\alpha_0)$ and $\kappa>0$ there are $T\in(0,1]$ and functions $\theta\in C^\infty([0,T)\times\T^2)$ and
+$f\in C^\infty([0,T)\times\T^2)\cap C([0,T];C^{1,\epsilon}(\T^2))$ with $\sup_{0\le t\le T}\|f(t)\|_{C^{1,\epsilon}}\le\kappa$ such that
+\[
+\theta_t+u\cdot\nabla\theta+(-\Delta)^{\alpha}\theta=f,\qquad u=\nabla^\perp\Lambda^{-1}\theta,\qquad\int_0^T\|\nabla\theta(t)\|_\infty\,dt=\infty .
+\]
+Without the bound by $\kappa$ one can take $\theta(0,\cdot)=0$.
+\end{theorem*}
+\noindent There are two different proofs. One is elementary: it uses no theorem from the literature, and it gives $\alpha_0=\frac1{3200000}$ and $\epsilon=\frac1{400000}$ (no attempt was made to find good values). The other one uses the theory of one periodic wave in
+Sections~6--8 of Silvestre's manuscript \cite{Sil26}, which is unrefereed. So the theorem does not depend on that manuscript.
+
+\smallskip
+\noindent\emph{Meaning.} As long as $\int\|\nabla\theta\|_\infty\,dt$ and $\int\|f\|_{C^{1,\epsilon}}\,dt$ are finite, the norm of $\theta$ in $C^{1,\epsilon}$ stays bounded. So the solution leaves the class $C^{1,\epsilon}$ at the time $T$, while the
+force stays in it and can be arbitrarily small there. In particular, for $\alpha<\alpha_0$ a proof of global regularity without a force cannot consist of estimates that survive such forces. For $\alpha=\frac12$ there are proofs that survive forces
+\cite{CTV15}. The theorem says nothing about solutions without a force.
+
+\smallskip
+\noindent\emph{Idea of the elementary proof.} Let $\theta=\sum_j\theta_j$, and let $f$ be defined by the equation. Let $N_{j+1}=N_j^2$ and $H_j=N_j^\beta$ with a small $\beta>0$. Near the origin
+\[
+\theta_j=a_j\bigl(\cos(\xi_j\cdot x)-c_j\cos(\xi_j^\perp\cdot x)\bigr),\qquad|\xi_j^\perp|=|\xi_j|,
+\]
+and at the end $|\xi_j|\approx N_j$ and $a_j|\xi_j|\approx H_j$. Two waves with the same wave number form a steady state of the inviscid equation and an eigenfunction of $(-\Delta)^\alpha$. So the self-interaction of $\theta_j$ almost vanishes, and the dissipation only
+multiplies $\theta_j$ by a number. The first wave alone produces a shear flow at the origin, which stretches too slowly. The second wave, with a tiny $c_j>0$, makes the origin a hyperbolic point with the rate $\sqrt{c_j}H_j$. It is so weak that a force that is small in
+$C^{1,\epsilon}$ can create it and keep it orthogonal to the first one. During a time $\tau_j$, a small negative power of $N_j$, this flow multiplies the wave number of the next term $\theta_{j+1}$, a packet in a small ball around the origin, by at least
+$N_{j+1}^{3\beta}$. So the force can insert $\theta_{j+1}$ with a much smaller wave number, when its $C^{1,\epsilon}$ norm is still small; the flow does the rest. If $\alpha$ is small, then $N_{j+1}^{2\alpha}\tau_j\to0$, and the dissipation has no time to act. All errors
+are small in $C^{1,\epsilon}$, and their sum converges uniformly up to the time $T=\sum_j\tau_j$. Finally $\int_0^T\|\nabla\theta\|_\infty\,dt\ge\frac12\sum_{j\ge2}H_j\tau_j=\infty$.
+
+\smallskip
+\noindent\emph{The other proof} uses thin strips through the origin in place of the packets. Each strip carries the slowly growing wave of Silvestre's construction \cite{Sil26} for the equation without dissipation and without a force, and its velocity stretches the next strips.
+With dissipation, strips that are present at the time $0$ would be destroyed. Here the force inserts each strip only shortly before the final time, when it is still wide.
+
+\smallskip
+\noindent\emph{A reduction for the equation without a force.} The following is a standard argument.
+\begin{lemma*}
+Let $0<\alpha<\frac12$ and let $m\ge3$ be an integer. If every $\theta_0\in C^\infty(\T^2)$ of mean zero has a global smooth solution without a force, then for all $A,T$ the norms $\|\theta(t)\|_{H^m}$, $0\le t\le T$, are bounded uniformly for all such
+data with $\|\theta_0\|_{H^m}\le A$.
+\end{lemma*}
+\noindent So for a singularity without a force it is enough to construct, with data in a fixed ball of $H^3$ and on a fixed time interval, solutions with arbitrarily large gradient.
+\emph{Proof.} The energy estimate $\frac{d}{dt}\|\theta\|_{H^m}^2+2\|\Lambda^\alpha\theta\|_{H^m}^2\le C\|\theta\|_{H^m}^3$ and the smoothing by the dissipation give $\tau=\tau(A,m)>0$ with $\|\theta(t)\|_{H^m}\le2A$ for $t\le\tau$ and
+$\|\theta(\tau)\|_{H^s}\le C(A,s)$ for all $s$. Suppose that solutions $\theta^n$ with $\|\theta^n(0)\|_{H^m}\le A$ have unbounded norms on $[0,T]$. A subsequence of $\theta^n(\tau)$ converges in every $H^s$ to some $\varphi\in C^\infty(\T^2)$. Let $\Phi$ be the global smooth
+solution with the datum $\varphi$. For the difference $g=\theta^n(\tau+\cdot)-\Phi$ one has $\frac{d}{dt}\|g\|_{H^m}\le C(\|\Phi\|_{H^{m+1}}+\|g\|_{H^m})\|g\|_{H^m}$. As $\|g(0)\|_{H^m}\to0$, $g\to0$ in $H^m$ uniformly on $[0,T]$, a contradiction. $\square$
+
+\smallskip
+\noindent\emph{Credit and novelty.} The scheme --- infinitely many layers of very different scales, each stretched by the flow of the previous ones, with all errors in a force that stays in $C^{1,\varepsilon}$ --- is due to C\'ordoba and Mart\'inez-Zoroa for the 3D Euler equations
+\cite{CMZ23}, and to C\'ordoba, Mart\'inez-Zoroa and Zheng with dissipation \cite{CMZ26}. The authors of \cite{CDLM26} explain in their introduction why a hyperbolic flow or a shear flow alone seems not to be enough for the SQG equation; the weak orthogonal wave supplied by
+the force avoids this difficulty. The strips and the slowly growing wave of the other proof are due to Silvestre \cite{Sil26}. The theorem is new as far as we can tell (searches of Dec.~22, 2026): we found no earlier construction of a singularity for the SQG equation itself with a force, with or
+without dissipation.
+
+\smallskip
+\noindent\emph{What remains open.} (1) The question without a force, for every $\alpha\in(0,\frac12)$. In both proofs the force acts at every step, so nothing follows for $f=0$. (2) The theorem with a force for $\alpha$ that are not extremely small, for instance for all
+$\alpha<\frac12$. (3) Forces that are smooth up to the time $T$.
+
+\smallskip
+\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+
+\smallskip
+\noindent Audit records: \texttt{targets/sqg-dissipative-blowup/AUDIT.md}.
 
 \small
-\begin{thebibliography}{99}\setlength{\itemsep}{0pt}
+\small
+\begin{thebibliography}{99}\setlength{\itemsep}{-3pt}
 \bibitem{KNV} A.~Kiselev, F.~Nazarov, A.~Volberg, \emph{Global well-posedness for the critical 2D dissipative quasi-geostrophic equation}, Invent.\ Math.\ \textbf{167} (2007), 445--453; arXiv:math/0604185.
 \bibitem{KNS} A.~Kiselev, F.~Nazarov, R.~Shterenberg, \emph{Blow up and regularity for fractal Burgers equation}, Dyn.\ Partial Differ.\ Equ.\ \textbf{5} (2008), 211--240; arXiv:0804.3549.
 \bibitem{KN} A.~Kiselev, F.~Nazarov, \emph{Global regularity for the critical dispersive dissipative surface quasi-geostrophic equation}, Nonlinearity \textbf{23} (2010), 549--554; arXiv:0908.0925.
@@ -92,5 +161,11 @@ No progress yet.
 \bibitem{Ku} A.~Kumar, \emph{Asymptotic study of supercritical generalized SQG equations in critical Sobolev spaces}, arXiv:2605.13176 (2026).
 \bibitem{Ku2} A.~Kumar, \emph{Existence of weak solutions to the generalized SQG equations in Sobolev spaces}, arXiv:2608.23059 (2026).
 \bibitem{GL} D.~Guo, X.~Luo, \emph{Norm inflation for the critical SQG equation}, Int.\ Math.\ Res.\ Not.\ IMRN (2026); arXiv:2512.08816.
+\bibitem{Sil26} L.~Silvestre, \emph{Formation of singularities for the surface quasi-geostrophic equation}, preliminary version, 14~December 2026, 56~pp.; Hexagon preprint 2612.02082v1. Unrefereed; automated assistance disclosed by the author.
+\bibitem{CMZ23} D.~C\'ordoba, L.~Mart\'inez-Zoroa, \emph{Blow-up for the incompressible 3D-Euler equations with uniform $C^{1,\frac12-\epsilon}\cap L^2$ force}, arXiv:2309.08495 (2023).
+\bibitem{CMZ26} D.~C\'ordoba, L.~Mart\'inez-Zoroa, F.~Zheng, \emph{Finite time blow-up for the hypodissipative Navier Stokes equations with a force in $L^1_tC^{1,\epsilon}_x\cap L^\infty_tL^2_x$}, Arch.\ Ration.\ Mech.\ Anal.\ \textbf{250} (2026), no.~3, Paper No.~38; arXiv:2407.06776.
+\bibitem{CDLM26} D.~C\'ordoba, \'O.~Dom\'inguez, J.~Lucas-Manch\'on, L.~Mart\'inez-Zoroa, \emph{Blow-up at finite time for the generalized SQG equations in the Sobolev well-posedness regime}, arXiv:2608.17192 (August 2026).
+\bibitem{LR} D.~Li, J.~Rodrigo, \emph{Blow up for the generalized surface quasi-geostrophic equation with supercritical dissipation}, Comm.\ Math.\ Phys.\ \textbf{286} (2009), no.~1, 111--124.
+\bibitem{CTV15} P.~Constantin, A.~Tarfulea, V.~Vicol, \emph{Long time dynamics of forced critical SQG}, Comm.\ Math.\ Phys.\ \textbf{335} (2015), no.~1, 93--141; arXiv:1308.0640.
 \end{thebibliography}
 \end{document}

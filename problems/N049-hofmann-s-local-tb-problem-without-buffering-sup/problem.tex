@@ -35,7 +35,8 @@
 \textbf{Source:} T.~Hyt\"onen, F.~Nazarov, \emph{The local $Tb$ theorem with rough test functions}, Adv.\ Math.\ \textbf{372} (2020), Article~107306, 35~pp., DOI~10.1016/j.aim.2020.107306; arXiv:1206.0907; Abstract and Introduction (pp.~1--2), and Remark~2.11 in \S2 (p.~4) \cite{HN20}. Page and theorem numbers of \cite{HN20} are those of arXiv version~2 throughout.\\
 \textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- solved: for $d\le2$ the buffer is not needed, for any $p,q\in(1,\infty)$; for $d\ge3$ it can be dropped
-if and only if $\frac1p+\frac1q\le\frac d{d-1}$. Beyond this line there are kernels with uniform constants, and uniform systems on the dyadic cubes that are not buffered, for which $\|T\|_{L^2\to L^2}$ is arbitrarily large. See Section~\ref{sec:ours}.
+if and only if $\frac1p+\frac1q\le\frac d{d-1}$. Beyond this line there are kernels with uniform constants, and uniform systems on the dyadic cubes that are not buffered, for which $\|T\|_{L^2\to L^2}$ is arbitrarily large; if $p,q<2$, such systems exist even on all cubes at once. The positive part
+also holds for truncated operators, uniformly in the truncation. See Section~\ref{sec:ours}.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -89,8 +90,8 @@ $T$ is not bounded on $L^2(\R^d)$.
 $\frac1p+\frac1q\le\frac d{d-1}$ if $d\ge3$. No pair $(p,q)$ is left open.
 
 \smallskip\noindent\textbf{Dyadic cubes and all cubes.} As in \cite{HN20}, the systems are indexed by the dyadic cubes. Part (a) needs no other cubes, so it holds also if test functions are given on all
-cubes with sides parallel to the axes. In (b) the test functions are given on the dyadic cubes. If $p,q<2$, which is always the case for $d=3$, they can be given on all cubes, with the same conclusion. For $d\ge4$ and $\max\{p,q\}\ge2$ we claim (b) for systems on
-the dyadic cubes only.
+cubes with sides parallel to the axes. In (b) the test functions are given on the dyadic cubes. If $p,q<2$, which is always the case for $d=3$, then there are operators as in (b) that have such test functions, with uniform constants, on all cubes with sides parallel to the axes at once.
+For $d\ge4$ and $\max\{p,q\}\ge2$ we claim (b) for systems on the dyadic cubes only. There is a construction for all cubes also in this case, but so far its proof has been checked only once.
 
 \subsection*{Proof of (a)}
 We multiply the test functions by cut-offs which do not vary where the test functions are concentrated. This makes them buffered. The constants in $\lesssim$ depend only on
@@ -137,7 +138,7 @@ $s_-\le t\le s_+$ contribute nothing to $E_1(s,x')$. If $t<s_-$, then $|s_--t|\l
 first case holds, with twice the constant, for every $s\in[-\frac12,\frac32]$. We integrate the power $q'$ of this norm over $s$ and get (1). \hfill$\square$
 
 \smallskip\noindent\textbf{Truncations.} Part (a) also holds for $T_\delta f(x)=\int_{|x-y|>\delta}K(x,y)f(y)\,dy$, where $K$ is standard and not necessarily bounded, if $T_\delta$ and $(T_\delta)^*$ have such systems; the bound does not
-depend on $\delta$. (This was checked by the hostile audit and by two paper audits; independent reconstructions cover only $\frac1p+\frac1q\le1$.) Steps 1--3 use only that the kernel is bounded and $\lesssim|x-y|^{-d}$. So they give buffered systems $\{\tilde b^1_Q\}$ for $T_\delta$ and $\{\tilde b^2_Q\}$ for
+depend on $\delta$. Steps 1--3 use only that the kernel is bounded and $\lesssim|x-y|^{-d}$. So they give buffered systems $\{\tilde b^1_Q\}$ for $T_\delta$ and $\{\tilde b^2_Q\}$ for
 $(T_\delta)^*$. The kernel of $T_\delta$ is not standard. But for truncation levels $\varepsilon\ge16\sqrt d\,\delta$ the proof of the Cotlar inequality \cite[Lemma~3.2]{HN20} applies to $T_\delta$, because
 there the kernel is used only at distances larger than $\delta$, and for $\delta<\varepsilon<16\sqrt d\,\delta$ a trivial estimate is enough. Let $T^\delta$ be the operator with the kernel
 $K(x,y)\psi(|x-y|/\delta)$, where $\psi$ is smooth, $\psi=0$ on $[0,1]$ and $\psi=1$ on $[2,\infty)$. This kernel is bounded, and it is standard uniformly in $\delta$. It follows that $\{\tilde b^1_Q\}$ and
@@ -146,7 +147,8 @@ Finally $|T_\delta f-T^\delta f|$ is at most a constant times the maximal functi
 
 \smallskip\noindent\textbf{Remark (a Cotlar inequality without buffer).} A second proof of (a) replaces the Cotlar inequality of \cite[Lemma~3.2]{HN20} by $1_QT_\#b^1_Q\lesssim M_pb^1_Q+M_{q'}(1_QTb^1_Q)$, where $M_rf=(M|f|^r)^{1/r}$ and $M$ is the
 maximal operator, and uses \cite[Theorem~2.13]{HN20}. One tests on small cubes $R\subset Q$ with $\eta b^2_R$ in place of $b^2_R$, where the cut-off $\eta$ is a function of the distance to $R^c$, measured along paths that may pass for free through the cubes in which
-$|b^1_Q|^p+|b^2_R|^q$ has a large mass in comparison with their side. The complete text is kept with the audit records.
+$|b^1_Q|^p+|b^2_R|^q$ has a large mass in comparison with their side. The same argument works for $T_\delta$ and truncation levels $\varepsilon\ge\delta$: the smoothness of $K$ is needed only at distances larger than $\varepsilon$, where $T_\delta$ and $T$ have the same kernel. This gives a second proof of the statement
+on truncations. The complete texts are kept with the audit records.
 
 \smallskip\noindent\textbf{Remark (bounded kernels).} That $K$ is bounded, or truncated, is used in the proof of (a) (Fubini's theorem), but the bound does not enter the estimates. If $K$ is unbounded and $T$ is only known to be
 bounded on $L^2$, then for $\frac1p+\frac1q>1$ the identity $\int\beta\,Tf=\int f\,T^*\beta$ can fail for $f\in L^p$, $\beta\in L^q$, even if both integrals converge absolutely. An example is the Hilbert transform
@@ -203,7 +205,7 @@ do not change the test functions. Known before without buffer: $\frac1p+\frac1q\
 exponents are necessary to control $\langle Tb^1_Q,b^2_Q\rangle$. We found no counterexample in the literature. The theorem is new as far as we can tell, apart from the known cases of (a).
 
 \smallskip\noindent\textbf{What remains.} Nothing for the problem as stated. For $d\ge3$ and $\frac1p+\frac1q>\frac d{d-1}$ two variants with stronger hypotheses are open: the same functions $b_Q$ satisfy the testing conditions for all truncations $T_\varepsilon$ with uniform constants, as in \cite{MMT18,MMP26}
-(in our example this is not so); the kernel is antisymmetric. In \cite{MMT18} the problem is stated with test functions on every cube, not only on the dyadic ones. In this form the positive half (a) is the same, but the negative half is proved here only for $p,q<2$; for $d\ge4$, $\max\{p,q\}\ge2$ and $\frac1p+\frac1q>\frac d{d-1}$ this form is not settled here.
+(in our example this is not so); the kernel is antisymmetric. In \cite{MMT18} the problem is stated with test functions on every cube, not only on the dyadic ones. In this form the positive half (a) is the same, and the negative half is proved here for $p,q<2$. For $d\ge4$, $\max\{p,q\}\ge2$ and $\frac1p+\frac1q>\frac d{d-1}$ there is a proof as well, but it has been checked only once; until there is a second check we do not count this form as settled.
 
 \smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
 

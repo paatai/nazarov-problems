@@ -9,6 +9,8 @@ so at most four types are needed.  We list all such families up to renaming, wit
 Step 2.  Families that do not force the angles 60 and 120 have one parameter t.  All corner relations (sum = 1) with at most RMAX
 corners are solved for t, and for every such t we look for a certificate w (rational vector) with w.m >= 0 for all half and full
 vertex types, w.m >= 1 for all corner types and sum w_j <= 0; it shows that the angles cannot be balanced.
+RMAX = 40 is enough: a corner with more than 24 pieces has an angle < 1/24 (Lemma 4.3 of constructor_A.md; the table of the ends
+of the parameter intervals that is used there is printed and checked here).
 """
 import itertools, sys
 from fractions import Fraction as F
@@ -102,6 +104,17 @@ for size in range(1,5):
             forced=any(a==1 and b==0 for a,b in zip(A,B)) and any(a==2 and b==0 for a,b in zip(A,B))
             print('  ',T,'packing',packing(T),'angles',s,'t in (%s,%s)'%(lo,hi),'(60 and 120 occur)' if forced else '')
             if not forced: lines.append((A,B,lo,hi))
+print('Ends of the parameter intervals at which angles tend to 0 (s = smallest vanishing angle, others A+B s):')
+table=set()
+for A,B,lo,hi in lines:
+    for t0,sg in ((lo,1),(hi,-1)):                       # t = t0 + sg*u, u > 0 small
+        val=[a+b*t0 for a,b in zip(A,B)]; slope=[sg*b for b in B]; van=[j for j in range(k) if val[j]==0]
+        assert all(0<=v<=3 for v in val)
+        if not van: assert min(val)>=F(1,24); continue
+        m=min(slope[j] for j in van); assert m>0
+        row=tuple(sorted((val[j],slope[j]/m) for j in range(k))); table.add(row)
+        assert all((v==0 and b>=1) or (v>=F(3,2) and (4*v).denominator==1 and abs(b)<=F(3,2)) for v,b in row) and sum(b for v,b in row)==0
+for row in sorted(table): print('   ',['%s%+gs'%(v,float(b)) for v,b in row])
 def reps(al,target):
     out=[]
     def rec(j,rem,m):

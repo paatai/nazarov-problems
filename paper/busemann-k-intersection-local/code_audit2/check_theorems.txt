@@ -1,0 +1,2 @@
+(n,k)=(5,2): m_j^2<gamma: True; maxima (all should be <=0): Thm1 -5.71e-07, Thm2 -6.85e-07, Thm3 -3.73e-07, Thm4(b) -1.42e-06, R-1 (conjecture) -2.59e-08, Thm6(a) -9.57e-09
+(n,k)=(7,3): m_j^2<gamma: True; maxima (all should be <=0): Thm1 -6.66e-07, Thm2 -6.48e-07, Thm3 -4.80e-07, Thm4(b) -2.04e-06, R-1 (conjecture) -2.39e-08, Thm6(a) -8.67e-09

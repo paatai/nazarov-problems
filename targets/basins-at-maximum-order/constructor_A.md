@@ -230,3 +230,13 @@ needed.
 ```
 Bibliography to add: Z. Šidák, *Rectangular confidence regions for the means of multivariate normal distributions*, J. Amer. Statist. Assoc. 62 (1967), 626–633; P. Koosis, *The Logarithmic Integral I*, Cambridge Univ. Press, 1988.
 [NSV] = F. Nazarov, M. Sodin, A. Volberg, Geom. Funct. Anal. 17 (2007) 887–935, arXiv:math/0510654v3.
+
+## Errata after the audit (22 December 2026)
+
+Status: verified, see `AUDIT.md`; the text above is unchanged. From the hostile audit; no estimate changes.
+
+- **W1 (Section 5.3, definition of O(z)).** Add the case: (iv) z on one of the remaining end parts (ℓ_j−R_j < s ≤ ℓ_j on a bar that is not the root, ℓ_J−R_J < |s| ≤ ℓ_J on the root): O(z) = {B}. Lemma 4 holds with the same proof, because the last junction has distance ≥ R_j from these points. The case is needed for Lemma 13.
+- **W2 (Section 5.3, convention).** The junction c counts as an element of the bar that carries it and of the ancestors of this bar, not of the children with foot c.
+- **O1 (Section 12).** The weight is e^{|Re z²|/8} on the set |Im z²| ≤ 1/n, not e^{|z|²/8}; what is used is the density of polynomials on a strip (Lemma 2).
+- **O2.** "Q large" means very large: λ < ϖ²/4 holds only from about log Q = 31 on. The constant C is absolute, but extremely large.
+- Section 9 and Section 12 say that the lower bound e^{−Cm log m} was the best one before. On the same day the bound e^{−Cm} was also found, earlier and by another construction, in `../maxima-tail-exponential/`.

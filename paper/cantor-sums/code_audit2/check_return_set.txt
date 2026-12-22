@@ -1,0 +1,6 @@
+Q_0 : property (P) True ; intervals 16907 ; shortest longest interval 0.20167534 ; over mu=1: |c| <= 0.99982323
+   random exact tests: 12000, failures: 0
+   40 expansions with 60 maps: largest error 4.4e-15
+Q_1 : property (P) True ; intervals 19094 ; shortest longest interval 0.20044561 ; over mu=1: |c| <= 0.99979462
+   random exact tests: 12000, failures: 0
+   40 expansions with 60 maps: largest error 3.8e-15

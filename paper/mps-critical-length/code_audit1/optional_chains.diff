@@ -1,0 +1,240 @@
+--- a/main.tex
++++ b/main.tex
+@@ -38,7 +38,7 @@
+ \keywords{Littlewood problem, McGehee--Pigno--Smith inequality, non-harmonic trigonometric polynomials, Ingham's inequality, biorthogonal functions, Riesz sequences of exponentials}
+ 
+ \begin{abstract}
+-Let $\lambda_1<\dots<\lambda_N$ be real numbers and $f(t)=\sum_ja_je^{2\pi i\lambda_jt}$ with complex coefficients. McGehee, Pigno and Smith proved that $\int_{-1/2}^{1/2}|f|\ge c\sum_j|a_j|/j$ if the $\lambda_j$ are integers. Nazarov proved the same inequality on every interval of length $\Delta>1$ for real frequencies with $\lambda_{j+1}-\lambda_j\ge1$, and he asked whether $\Delta=1$ is allowed. We show first that a lower $L^2$ bound of Ingham's type for the exponentials on one interval implies the $L^1$ inequality on every longer interval with the same centre, with a constant that is explicit up to an absolute factor. This gives a short proof of Nazarov's theorem, and it allows us to replace the condition on the gaps by a condition on the density of the frequencies. At the critical length $\Delta=1$ we prove the inequality for all complex coefficients, with a uniform constant, if for some real $\theta$ the frequencies outside $\theta+\mathbb Z$ form blocks that are short or locally sparser than the integers. The frequencies in $\theta+\mathbb Z$ are arbitrary, and boundedly many long runs in other cosets of $\mathbb Z$ may be added. We also prove the inequality for arbitrary real frequencies, on intervals of every length that are centred at $0$, if the arguments of the nonzero coefficients lie in a fixed arc of length less than $\pi$; in particular $\int_{-1/2}^{1/2}|\sum_{j\le N}e^{2\pi i\lambda_jt}|\,dt\ge c\log N$. For general frequencies and coefficients Nazarov's question remains open. We describe what a counterexample would have to contain and the simplest case that we cannot decide.
++Let $\lambda_1<\dots<\lambda_N$ be real numbers and $f(t)=\sum_ja_je^{2\pi i\lambda_jt}$ with complex coefficients. McGehee, Pigno and Smith proved that $\int_{-1/2}^{1/2}|f|\ge c\sum_j|a_j|/j$ if the $\lambda_j$ are integers. Nazarov proved the same inequality on every interval of length $\Delta>1$ for real frequencies with $\lambda_{j+1}-\lambda_j\ge1$, and he asked whether $\Delta=1$ is allowed. We show first that a lower $L^2$ bound of Ingham's type for the exponentials on one interval implies the $L^1$ inequality on every longer interval with the same centre, with a constant that is explicit up to an absolute factor. This gives a short proof of Nazarov's theorem, and it allows us to replace the condition on the gaps by a condition on the density of the frequencies. At the critical length $\Delta=1$ we prove the inequality for all complex coefficients, with a uniform constant, if for some real $\theta$ the frequencies outside $\theta+\mathbb Z$ form blocks that are short or locally sparser than the integers. The frequencies in $\theta+\mathbb Z$ are arbitrary, and boundedly many long runs in other cosets of $\mathbb Z$ may be added. The same holds for the chains of runs that lie alternately in $\mathbb Z$ and in $\frac12+\mathbb Z$ and have the lengths $1,3,7,15,\dots$; for these sets the lower $L^2$ bound on the interval fails. We also prove the inequality for arbitrary real frequencies, on intervals of every length that are centred at $0$, if the arguments of the nonzero coefficients lie in a fixed arc of length less than $\pi$; in particular $\int_{-1/2}^{1/2}|\sum_{j\le N}e^{2\pi i\lambda_jt}|\,dt\ge c\log N$. For general frequencies and coefficients Nazarov's question remains open. We describe what a counterexample would have to contain.
+ \end{abstract}
+ 
+ \maketitle
+@@ -58,7 +58,7 @@
+ \end{equation}
+ for all $1$-separated sets, and that this is false for $T=1$ (see \cite[Section~2.2]{JS}). For arbitrary real frequencies Hudson and Leckband \cite{HL} proved \eqref{eq:mps} with the mean $\lim_{T\to\infty}\frac1T\int_{-T/2}^{T/2}$ in place of the integral over $I$.
+ 
+-In the companion paper \cite{Iv} we proved \eqref{eq:mps} for $1$-separated sets that are unions of boundedly many pieces of cosets of $\Z$. Here we prove results of three kinds. We show that $L^2$ bounds imply $L^1$ bounds on slightly longer intervals (Section~\ref{ss:L2L1}). We prove \eqref{eq:mps} for all complex coefficients and larger classes of $1$-separated sets, in which the number of pieces is not bounded (Section~\ref{ss:critical}). And we prove it for all sets of frequencies if the arguments of the nonzero coefficients lie in a fixed arc of length less than $\pi$ (Section~\ref{ss:halfplane}). In general the question remains open. What our results say about a possible counterexample is collected in Section~\ref{ss:counter}.
++In the companion paper \cite{Iv} we proved \eqref{eq:mps} for $1$-separated sets that are unions of boundedly many pieces of cosets of $\Z$. Here we prove results of three kinds. We show that $L^2$ bounds imply $L^1$ bounds on slightly longer intervals (Section~\ref{ss:L2L1}). We prove \eqref{eq:mps} for all complex coefficients and larger classes of $1$-separated sets, in which the number of pieces is not bounded (Sections~\ref{ss:critical} and~\ref{ss:counter}). And we prove it for all sets of frequencies if the arguments of the nonzero coefficients lie in a fixed arc of length less than $\pi$ (Section~\ref{ss:halfplane}). In general the question remains open. What our results say about a possible counterexample is collected in Section~\ref{ss:counter}.
+ 
+ \subsection{\texorpdfstring{From $L^2$ to $L^1$}{From L2 to L1}}\label{ss:L2L1}
+ 
+@@ -165,7 +165,16 @@
+ \end{enumerate}
+ \end{corollary}
+ 
+-In (a) all gaps between the $K+1$ elements are less than $1+\eta$. So, if the answer to the question is negative, there are $1$-separated sets that contain, for every coset $\theta+\Z$, long stretches of points outside this coset with gaps close to $1$, even after the removal of any bounded number of lattice runs. The simplest sets of this kind are chains of many long runs that lie alternately in $\Z$ and in $\frac12+\Z$. We cannot decide the question for them (Section~\ref{s:open}).
++In (a) all gaps between the $K+1$ elements are less than $1+\eta$. So, if the answer to the question is negative, there are $1$-separated sets that contain, for every coset $\theta+\Z$, long stretches of points outside this coset with gaps close to $1$, even after the removal of any bounded number of lattice runs. The simplest sets of this kind are chains of many long runs that lie alternately in $\Z$ and in $\frac12+\Z$. For them Theorem~\ref{thm:main2} gives no uniform constant, and there is no uniform lower $L^2$ bound on $I$. Nevertheless the $L^1$ inequality holds for the dyadic chains.
++
++\begin{theorem}\label{thm:chains}
++There is an absolute constant $c>0$ such that \eqref{eq:mps} holds with this $c$ for all $n\ge1$, all complex $a_j$ and the sets
++\[
++\Lambda_n=\bigcup_{i=1}^n\bigl(\theta_i+\{2^i,2^i+1,\dots,2^{i+1}-2\}\bigr),\qquad\theta_i=0\text{ for even }i,\quad\theta_i=\tfrac12\text{ for odd }i .
++\]
++\end{theorem}
++
++The sets $\Lambda_n$ are $1$-separated, since the gaps between their runs are $\frac32$ and $\frac52$. By Proposition~\ref{prop:run} alone the constant is only $c/n$, where $n$ is about $\log_2N$. The question is open for general subsets of $\Z\cup(\frac12+\Z)$ (Section~\ref{s:open}).
+ 
+ \subsection{Ideas of the proofs}\label{ss:ideas}
+ By duality one has to find a bounded function $F$ on the interval such that $\int F(t)e(\lambda_kt)\dd$ is close to $u_k/k$ for prescribed unimodular $u_k$. For integers this is the function of McGehee, Pigno and Smith: one takes the dyadic pieces $f_q=\sum_{2^q\le j<2^{q+1}}\frac{u_j}je(-\lambda_jt)$ and puts $F=\sum_qf_qG_q$, where the factors $G_q$ make the sum bounded and contain no negative frequencies. For real frequencies the exponentials are not orthogonal on the interval. Nazarov multiplies $F$ by a cutoff whose Fourier transform makes a certain matrix diagonally dominant, and here he uses $\Delta>1$.
+@@ -176,8 +185,10 @@
+ 
+ For Theorem~\ref{thm:main3} all $u_k$ can be taken equal. Then a cutoff with nonnegative Fourier transform suffices, and no dominance is needed.
+ 
++For the sets of Theorem~\ref{thm:chains} there are still functions $\Psi_\lambda$ as above, but their Fourier transforms are large near the ends of the runs, and $\|\sum_\lambda b_\lambda\Psi_\lambda\|_2\le C|b|$ does not hold with a uniform constant. We replace $\ell^2$ by weighted $\ell^2$ spaces, with power weights at the ends of the runs, and $L^2(I)$ by $L^3(I)$. With these norms the construction works again. The remaining errors are small in the weighted spaces, but not at every single frequency, and they are removed by iteration.
++
+ \subsection{Credit}
+-The dual functions are those of McGehee, Pigno and Smith in the form given by Nazarov \cite{Na}. Entire functions like \eqref{eq:Q} below are standard in the theory of exponential Riesz bases, and the cancellation of averaged displacements that we use in Section~\ref{s:local} occurs in Avdonin's theorem \cite{Av}. On intervals longer than the density of the frequencies, biorthogonal functions with quadratically decaying Fourier transforms occur in the proof of Kahane's theorem \cite[Lemme~6]{Ka}. As far as we know, Theorems~\ref{thm:main1}, \ref{thm:main2} and~\ref{thm:main3} are new. Apart from standard facts, the proofs of the theorems and corollaries use only one result without proof, Kahane's theorem in Corollary~\ref{cor:density}.
++The dual functions are those of McGehee, Pigno and Smith in the form given by Nazarov \cite{Na}. Entire functions like \eqref{eq:Q} below are standard in the theory of exponential Riesz bases, and the cancellation of averaged displacements that we use in Section~\ref{s:local} occurs in Avdonin's theorem \cite{Av}. On intervals longer than the density of the frequencies, biorthogonal functions with quadratically decaying Fourier transforms occur in the proof of Kahane's theorem \cite[Lemme~6]{Ka}. As far as we know, Theorems~\ref{thm:main1}, \ref{thm:main2}, \ref{thm:main3} and~\ref{thm:chains} are new. Apart from standard facts, the proofs of the theorems and corollaries use only one result without proof, Kahane's theorem in Corollary~\ref{cor:density}.
+ 
+ \section{Tools}\label{s:tools}
+ 
+@@ -578,6 +589,164 @@
+ So $\sum_ng_n|E(n)|\le16\eps\sum_i\frac5iB_i=80\eps W$. For $\eps=\frac1{40\pi^2}$ this is $\frac2{\pi^2}W$. Therefore $\frac2{\pi^2}W\le|\int_I\tilde f\varphi F\dd|\le\frac4\eps\int_I|\tilde f|\dd$, which proves the theorem.
+ \end{proof}
+ 
++\section{Chains of runs}\label{s:chains}
++
++In this section we prove Theorem~\ref{thm:chains}. Let $n\ge1$, let $A$ be the set of the odd numbers in $\{1,\dots,n\}$, let $\theta_i=\frac12$ for $i\in A$ and $\theta_i=0$ for the other $i$, and let $\Gamma_i=\theta_i+\{2^i,2^i+1,\dots,2^{i+1}-2\}$, $\Lambda=\Lambda_n=\bigcup_{i=1}^n\Gamma_i$, $R=\Lambda\cap\Z$ and $S=\Lambda\setminus\Z$. We use only that $A$ does not contain two consecutive numbers. By $C$ we denote absolute constants, and $\|\cdot\|_p$ is the norm of $L^p(I)$.
++
++The smallest element of $\Gamma_m$ has the rank $1+\sum_{i<m}(2^i-1)=2^m-m\ge2^{m-1}$. For $2^m\le x<2^{m+1}$, $m\ge1$, let
++\[
++D(x)=2^{-m}\min\{x-2^m+1,\,2^{m+1}-x\}\in(0,1].
++\]
++This is the distance from the ends of the block $[2^m,2^{m+1})$, relative to its length. We need $D(x)$ only for $x\in\frac12\Z$, and we use that for $0\le\kappa<1$
++\begin{equation}\label{eq:Dsum}
++\sum_{x\in\alpha+\Z,\ 2^m\le x<2^{m+1}}D(x)^{-\kappa}\le C_\kappa2^m\qquad(\alpha\in\{0,\tfrac12\},\ m\ge1).
++\end{equation}
++For a family $e=(e_\lambda)$ of complex numbers, indexed by $\Lambda$ or by a subset of $\Lambda$, we put
++\[
++\|e\|_*=\max_{1\le m\le n}2^{m/2}\Bigl(\sum_{\lambda\in\Gamma_m}D(\lambda)^{-1/4}|e_\lambda|^2\Bigr)^{1/2},
++\]
++where missing numbers are replaced by $0$. By \eqref{eq:Dsum}, $\|e\|_*\le C$ if $|e_\lambda|\le1/r(\lambda)$ for all $\lambda$. By the Cauchy--Schwarz inequality, $\sum_{\lambda\in\Gamma_m}|e_\lambda|\le C\|e\|_*$ for every $m$.
++
++\begin{proposition}\label{prop:chain}
++For every family $e=(e_\lambda)_{\lambda\in\Lambda}$ with $\|e\|_*\le1$ there is a continuous function $F$ on $\R/\Z$ with $|F|\le C$ and $\hat F(\lambda)=e_\lambda$ for all $\lambda\in\Lambda$.
++\end{proposition}
++
++Theorem~\ref{thm:chains} follows: take $e_\lambda=cu_\lambda/r(\lambda)$ with $u_\lambda=\bar a_\lambda/|a_\lambda|$ and a small absolute constant $c>0$. For $f=\sum_\lambda a_\lambda e(\lambda t)$ we get $c\sum_\lambda|a_\lambda|/r(\lambda)=\int_IfF\dd\le C\int_I|f|\dd$.
++
++\subsection{Two facts}
++(1) Let $\alpha\in\{0,\frac12\}$, let $c_x$ be complex numbers for the $x\in\alpha+\Z$ with $2^m\le x<2^{m+1}$, and let $\sum_xD(x)^{1/4}|c_x|^2\le1$. By H\"older's inequality and \eqref{eq:Dsum}
++\begin{equation}\label{eq:l32}
++\Bigl(\sum_x|c_x|^{3/2}\Bigr)^{2/3}\le\Bigl(\sum_xD(x)^{1/4}|c_x|^2\Bigr)^{1/2}\Bigl(\sum_xD(x)^{-3/4}\Bigr)^{1/6}\le C2^{m/6},\qquad\sum_x|c_x|\le C2^{m/2}.
++\end{equation}
++So $g=\sum_xc_xe(\pm xt)$ satisfies $\|g\|_3\le C2^{m/6}$ by the Hausdorff--Young inequality. If $\Phi\in L^{3/2}(I)$, then $\sum_{y\in\Gamma_m}c_y\hat\Phi(y)=\int_I\Phi g\dd$ with $g=\sum_yc_ye(yt)$. By duality
++\begin{equation}\label{eq:L32}
++2^{m/2}\Bigl(\sum_{y\in\Gamma_m}D(y)^{-1/4}|\hat\Phi(y)|^2\Bigr)^{1/2}\le C2^{2m/3}\|\Phi\|_{3/2}\qquad(1\le m\le n).
++\end{equation}
++
++(2) Let $v_1,\dots,v_n$ be Lipschitz functions on $\R/\Z$ with $0\le v_i\le1$ and $\|v_i\|_3\le C2^{-i/3}$. For every $\eps\in(0,1]$ there are $G_1,\dots,G_n\in\cA$ such that on the circle
++\begin{equation}\label{eq:damp3}
++|G_i|\le1,\qquad\sum_iv_i|G_i|\le\frac2\eps,\qquad\|G_i-1\|_3\le C\eps2^{-i/3}.
++\end{equation}
++The proof is that of Lemma~\ref{lem:damp}. Only the bound for the norm of $h$ is replaced by the theorem of M.~Riesz, $\|h\|_3\le C\|v\|_3$.
++
++\subsection{The integers}
++\emph{Claim.} Let $\|e\|_*\le1$ and $0<\eps\le1$. There is a continuous function $F_R$ on $\R/\Z$ such that $|F_R|\le C/\eps$, the family $(\hat F_R(\lambda)-e_\lambda)_{\lambda\in R}$ has norm at most $C\eps$, and the family $(\hat F_R(\lambda))_{\lambda\in S}$ has norm at most $C/\eps$.
++
++For $i\notin A$ let $f_i=\sum_{n\in\Gamma_i}e_ne(-nt)$. As $\sum_{n\in\Gamma_i}D(n)^{1/4}|e_n|^2\le2^{-i}$, fact (1) gives $|f_i|\le C_0$ and $\|f_i\|_3\le C_02^{-i/3}$ with an absolute constant $C_0$. Let $F_R=\sum_{i\notin A}f_iG_i$ with the functions $G_i$ of \eqref{eq:damp3} for $v_i=|f_i|/C_0$ ($v_i=0$ for $i\in A$). Then $\sum_i|f_iG_i|\le2C_0/\eps$. By \eqref{eq:L32} with $\Phi=f_i(G_i-1)$, $\|\Phi\|_{3/2}\le\|f_i\|_3\|G_i-1\|_3$, the numbers $\hat\Phi(y)$, $y\in\Gamma_m$, contribute at most $C\eps2^{2(m-i)/3}$ to the norm. We use this for $i\ge m-1$. The sum over these $i$ is at most $C\eps$.
++
++Let $\lambda\in\Gamma_m$ be an integer. Then $\hat F_R(\lambda)-e_\lambda$ is the sum of the integrals of $f_i(G_i-1)e(\lambda t)$. They vanish for $i<m$, because then all frequencies of the integrand are positive. This proves the second statement.
++
++Let $y\in\Gamma_m$, $m\in A$. For $i\le m-2$ let $n_i=\max\Gamma_i$. Then $e(n_it)f_iG_i\in\cA$ and $y-n_i\ge2^{m-1}$, and Lemma~\ref{lem:radial} gives $\sum_{i\le m-2}|\int_If_iG_ie(yt)\dd|\le\frac C\eps2^{-m}$. For $i\ge m-1$ it remains to consider $\hat f_i(y)$, and here $i\ne m$. If $i\ge m+2$, then $|y-n|\ge2^{i-1}$ for $n\in\Gamma_i$, and $|\hat f_i(y)|\le2^{1-i}\sum_{n\in\Gamma_i}|e_n|\le C2^{-i}$. Let $i=m\pm1$. Let $d(y)=2^{m+1}-y$ and $d(n)=n-2^{m+1}+1$ if $i=m+1$, and $d(y)=y-2^m+1$ and $d(n)=2^m-n$ if $i=m-1$. Then $d(y)\ge\frac32$, $d(n)\ge1$ and $|y-n|=d(y)+d(n)-1\ge\frac13(d(y)+d(n))$. Hence
++\[
++|\hat f_i(y)|\le\sum_{n\in\Gamma_i}\frac{|e_n|}{\pi|y-n|}\le\sum_{n\in\Gamma_i}\frac{|e_n|}{d(y)+d(n)} .
++\]
++If $D(y)\ne2^{-m}d(y)$, then $d(y)\ge2^{m-1}$ and $|\hat f_i(y)|\le C2^{-m}$. If $D(y)=2^{-m}d(y)$, we use $D(n)\le2^{1-m}d(n)$ and get
++\[
++D(y)^{-1/8}|\hat f_i(y)|\le2\sum_{n\in\Gamma_i}\frac{(d(n)/d(y))^{1/8}}{d(y)+d(n)}\,D(n)^{-1/8}|e_n| .
++\]
++By Schur's test with the weights $d^{-1/2}$ this matrix is bounded on $\ell^2$. So the numbers $\hat f_{m\pm1}(y)$ contribute at most $C$ to the norm. All pointwise bounds $C2^{-m}$ contribute at most $C$ by \eqref{eq:Dsum}. This proves the claim.
++
++\subsection{Biorthogonal functions}
++For $j\in A$ let $J_j=\{2^j,2^j+1,\dots,2^{j+1}-1\}$, $c_j=\frac32\,2^j-\frac12$ and $z_j=c_j+2^j\sqrt{-1}$. The sets $J_j$ are disjoint and do not meet $R$. Let
++\[
++Q(\xi)=\sin(\pi\xi)\prod_{j\in A}\rho_j(\xi),\qquad\rho_j(\xi)=(\xi-z_j)\prod_{\mu\in\Gamma_j}(\xi-\mu)\prod_{n\in J_j}(\xi-n)^{-1}.
++\]
++This is an entire function that vanishes on $\Lambda$ and at the points $z_j$. For $\lambda\in\Gamma_i$, $i\in A$, let
++\begin{equation}\label{eq:Pchain}
++P_\lambda(\xi)=\frac{\lambda-z_i}{Q'(\lambda)}\cdot\frac{Q(\xi)}{(\xi-\lambda)(\xi-z_i)} .
++\end{equation}
++Then $P_\lambda(\mu)=\delta_{\lambda\mu}$ for $\mu\in\Lambda$, and as at the end of the proof of Lemma~\ref{lem:local} we have $P_\lambda=\hat\Psi_\lambda$ with $\Psi_\lambda=\sum_{j\in A}\sum_{n\in J_j}P_\lambda(n)e(-nt)$.
++
++\begin{lemma}\label{lem:Qchain}
++Let $i\in A$ and $\lambda\in\Gamma_i$, and let $\xi\in\frac12\Z$, $2^m\le\xi<2^{m+1}$, $m\ge1$. Then
++\[
++\frac{|Q(\xi)|}{|Q'(\lambda)|}\le C\,2^{\max\{i-m,0\}/3}\Bigl(\frac{D(\lambda)}{D(\xi)}\Bigr)^{1/2}.
++\]
++Moreover there is $q_i>0$ such that $|Q(\xi)|\le q_iD(\xi)^{-1/2}$ if $m=i$, and $|Q'(\lambda)|\ge\frac1Cq_iD(\lambda)^{-1/2}$.
++\end{lemma}
++
++\begin{proof}
++Let $\gamma(u)=\Gamma(u)/\Gamma(u+\frac12)$ for $u>0$. As $\Gamma$ is logarithmically convex, $\gamma$ is decreasing, $\gamma(u)\ge u^{-1/2}$, and $\gamma(u)\le(u-\frac12)^{-1/2}$ for $u>\frac12$. Since $\gamma(\frac12)=\sqrt\pi$, we have $u^{-1/2}\le\gamma(u)\le2u^{-1/2}$ for $u\ge\frac12$. Let $j\in A$, $N=2^j$ and $x=\xi-c_j$. The sets $\Gamma_j$ and $J_j$ are symmetric about $c_j$, and
++\[
++\prod_{\mu\in\Gamma_j}(\xi-\mu)\prod_{n\in J_j}(\xi-n)^{-1}=\frac{\Gamma(x+\frac N2)\,\Gamma(x-\frac N2+\frac12)}{\Gamma(x+\frac N2+\frac12)\,\Gamma(x-\frac N2+1)} .
++\]
++This and the reflection formula for $\Gamma$ give
++\begin{align}
++|\rho_j(\xi)|&=(x^2+N^2)^{1/2}\,\gamma\bigl(|x|+\tfrac N2\bigr)\,\gamma\bigl(|x|-\tfrac N2+\tfrac12\bigr)&&\text{for }|x|\ge\tfrac N2,\label{eq:rhoout}\\
++|\sin(\pi\xi)\rho_j(\xi)|&=|\cos\pi\xi|\,(x^2+N^2)^{1/2}\,\gamma\bigl(\tfrac N2+x\bigr)\,\gamma\bigl(\tfrac N2-x\bigr)&&\text{for }|x|\le\tfrac{N-1}2.\label{eq:rhoin}
++\end{align}
++We draw four conclusions for $\xi\in\frac12\Z$, $2^m\le\xi<2^{m+1}$. Let $d_1=\xi-2^m+1$ and $d_2=2^{m+1}-\xi$. Then $D(\xi)=2^{-m}\min\{d_1,d_2\}$ and $\max\{d_1,d_2\}>2^{m-1}$.
++
++(i) \emph{If $m=j$, then $|\sin(\pi\xi)\rho_j(\xi)|\le CD(\xi)^{-1/2}$, and the derivative of $\sin(\pi\,\cdot)\rho_j$ at $\lambda\in\Gamma_j$ is at least $\frac1CD(\lambda)^{-1/2}$ in modulus.} In \eqref{eq:rhoin} we have $\frac N2+x=d_1-\frac12$ and $\frac N2-x=d_2-\frac12$. If $d_1,d_2\ge1$, then the product of the two values of $\gamma$ lies between $(d_1d_2)^{-1/2}$ and $C(d_1d_2)^{-1/2}$, and $d_1d_2$ is comparable to $N\min\{d_1,d_2\}=N^2D(\xi)$. The remaining case $\xi=2^{j+1}-\frac12$ follows from \eqref{eq:rhoout} with $x=\frac N2$. At $\lambda$ only the factor $\cos\pi\xi$ vanishes.
++
++(ii) \emph{If $m=j+1$, then $|\rho_j(\xi)|\le C(2^m/d_1)^{1/2}$. If $m=j-1$, then $|\rho_j(\xi)|\le C(2^m/d_2)^{1/2}$.} This follows from \eqref{eq:rhoout}, where $|x|\le3N$ and $|x|-\frac N2+\frac12$ is equal to $d_1$ or to $d_2$, respectively.
++
++(iii) \emph{If $m\ge j+2$, then $|\log|\rho_j(\xi)||\le C(4^{j-m}+2^{-m})$.} Here $x\ge\frac582^m\ge\frac52N$. By \eqref{eq:rhoout} and the bounds for $\gamma$, $|\rho_j(\xi)|^2$ lies between $(x^2+N^2)/((x+\frac N2)(x-\frac N2+\frac12))$ and $(x^2+N^2)/((x+\frac N2-\frac12)(x-\frac N2))$, and both quotients are $1+O(\frac1x+\frac{N^2}{x^2})$.
++
++(iv) \emph{If $m\le j-2$, then $|\rho_j(\xi)|\ge1$, and $|\log|\rho_j(\xi)|-\log|\rho_j(\xi')||\le C2^{m-j}$ for $0\le\xi'<2^{m+1}$. Moreover $|\rho_j(0)|\le2^{2/3}$.} Here $N-\frac12\le|x|\le\frac32N$. The lower bound for $\gamma$ gives $|\rho_j(\xi)|^2\ge(x^2+N^2)/(x^2+\frac12|x|-\frac14N^2+\frac14N)\ge1$. The logarithmic derivative of $\gamma$ lies between $-\frac1u$ and $0$, so $\log|\rho_j|$ has a derivative of modulus at most $C/N$ on $[0,2^{m+1}]$. The upper bound for $\gamma$ gives $|\rho_j(0)|^2\le(c_j^2+N^2)/((2N-1)(N-\frac12))\le\frac52<2^{4/3}$, because $c_j=\frac32N-\frac12$ and $N\ge2$.
++
++Now we multiply. Consider first the factor $\sin\pi\xi$ and the factors $\rho_j(\xi)$ with $|j-m|\le1$. As $A$ does not contain two consecutive numbers, (i) and (ii) show that their product is at most $CD(\xi)^{-1/2}$. The product of the $|\rho_j(\xi)|$ with $j\le m-2$ lies between $\frac1C$ and $C$ by (iii). Hence
++\[
++|Q(\xi)|\le CD(\xi)^{-1/2}\prod_{j\in A,\,j\ge m+2}|\rho_j(\xi)|,\qquad|Q'(\lambda)|\ge\tfrac1CD(\lambda)^{-1/2}\prod_{j\in A,\,j\ge i+2}|\rho_j(\lambda)| .
++\]
++By (iv) the last statement of the lemma holds with $q_i=C\prod_{j\in A,\,j\ge i+2}|\rho_j(0)|$, and it implies the first one for $m=i$. If $m>i$, then by (iv) the factors with $j\ge m+2$ of both products are comparable, and the factors $|\rho_j(\lambda)|$ with $i+2\le j\le m+1$ are at least $1$. If $m<i$, then the factors with $j\ge i+2$ are comparable, and by (iv) the product of the $|\rho_j(\xi)|$ over the $j\in A$ with $m+2\le j\le i+1$ is at most $C2^{(i-m)/3}$, because there are at most $\frac12(i-m+1)$ of them.
++\end{proof}
++
++\begin{lemma}\label{lem:pchain}
++Let $\beta=(\beta_\lambda)_{\lambda\in S}$ with $\|\beta\|_*\le1$ and $p_i=\sum_{\lambda\in\Gamma_i}\beta_\lambda\Psi_\lambda$ for $i\in A$. Then
++\begin{enumerate}
++\item[(a)] $|p_i|\le C$ and $\|p_i\|_3\le C2^{-i/3}$;
++\item[(b)] if $m\ge i+2$ and $\alpha\in\{0,\frac12\}$, then $\bigl(\sum_{\eta\in\alpha+\Z,\,\eta\ge2^m}|\hat p_i(\eta)|^{3/2}\bigr)^{2/3}\le C2^{i-4m/3}$.
++\end{enumerate}
++\end{lemma}
++
++\begin{proof}
++Let $\lambda\in\Gamma_i$, $\xi\in\frac12\Z$ and $2^m\le\xi<2^{m+1}$. If $m\ge i+2$, then $|\xi-\lambda|$ and $|\xi-z_i|$ are at least $2^{m-1}$. If $m\le i-2$, they are at least $2^{i-1}$. As $|\lambda-z_i|\le2^{i+1}$, Lemma~\ref{lem:Qchain} gives
++\[
++|P_\lambda(\xi)|\le C2^{i-2m}D(\xi)^{-1/2}\quad(m\ge i+2),\qquad|P_\lambda(\xi)|\le C2^{-i+(i-m)/3}D(\xi)^{-1/2}\quad(m\le i-2).
++\]
++Since $\sum_{\lambda\in\Gamma_i}|\beta_\lambda|\le C$, the same bounds hold for $\hat p_i(\xi)=\sum_{\lambda\in\Gamma_i}\beta_\lambda P_\lambda(\xi)$. With \eqref{eq:Dsum} for $\kappa=\frac34$ we obtain (b), and
++\[
++\Bigl(\sum_{n\in J_j}|\hat p_i(n)|^{3/2}\Bigr)^{2/3}\le C2^{i-4j/3}\quad(j\ge i+2),\qquad\Bigl(\sum_{n\in J_j}|\hat p_i(n)|^{3/2}\Bigr)^{2/3}\le C2^{-i/3-(i-j)/3}\quad(j\le i-2).
++\]
++Similarly $\sum_{n\in J_j}|\hat p_i(n)|\le C2^{-|i-j|/2}$ for $j\in A$, $j\ne i$. We claim that
++\begin{equation}\label{eq:weighted}
++\sum_{n\in J_i}D(n)^{1/4}|\hat p_i(n)|^2\le C2^{-i}.
++\end{equation}
++By \eqref{eq:l32} this gives $(\sum_{n\in J_i}|\hat p_i(n)|^{3/2})^{2/3}\le C2^{-i/3}$ and $\sum_{n\in J_i}|\hat p_i(n)|\le C$. As $p_i=\sum_{j\in A}\sum_{n\in J_j}\hat p_i(n)e(-nt)$, (a) follows with the Hausdorff--Young inequality.
++
++It remains to prove \eqref{eq:weighted}. By \eqref{eq:Pchain}, $P_\lambda(n)=\frac{Q(n)}{Q'(\lambda)}\bigl(\frac1{n-\lambda}-\frac1{n-z_i}\bigr)$. Let $b_\lambda=q_i\beta_\lambda/Q'(\lambda)$. Then $|b_\lambda|\le CD(\lambda)^{1/2}|\beta_\lambda|$ and
++\[
++|\hat p_i(n)|\le D(n)^{-1/2}\Bigl(\Bigl|\sum_{\lambda\in\Gamma_i}\frac{b_\lambda}{n-\lambda}\Bigr|+2^{-i}\sum_{\lambda\in\Gamma_i}|b_\lambda|\Bigr)\qquad(n\in J_i).
++\]
++The contribution of the last sum to \eqref{eq:weighted} is at most $C2^{-2i}\sum_nD(n)^{-3/4}\le C2^{-i}$. For the first sum let $w=D^{-3/8}$. We show that
++\begin{equation}\label{eq:whilbert}
++\sum_{n\in J_i}\Bigl|w(n)\sum_{\lambda\in\Gamma_i}\frac{b_\lambda}{n-\lambda}\Bigr|^2\le C\sum_{\lambda\in\Gamma_i}w(\lambda)^2|b_\lambda|^2 .
++\end{equation}
++The right-hand side is at most $C\sum_\lambda D(\lambda)^{1/4}|\beta_\lambda|^2\le C2^{-i}$, so this proves \eqref{eq:weighted}. The matrix $(\frac1{n-\lambda})$, $n\in\Z$, $\lambda\in\frac12+\Z$, is $\pi$ times a unitary matrix. So we may replace $w(n)$ by $w(n)-w(\lambda)$ inside the sum. We have $w=\max\{w_1,w_2\}$ with $w_k=(2^{-i}d_k)^{-3/8}$, $d_1(x)=x-2^i+1$, $d_2(x)=2^{i+1}-x$, and therefore
++\[
++\frac{|w(n)-w(\lambda)|}{|n-\lambda|\,w(\lambda)}\le\sum_{k=1}^2\frac{|w_k(n)-w_k(\lambda)|}{|n-\lambda|\,w_k(\lambda)}=\sum_{k=1}^2\frac{|(d_k(\lambda)/d_k(n))^{3/8}-1|}{|d_k(n)-d_k(\lambda)|} .
++\]
++The numbers $d_k(n)$ are different positive integers and the $d_k(\lambda)$ are different elements of $\frac12+\Z$ that are at least $\frac32$. For $u=d_k(n)$ and $v=d_k(\lambda)$ the last quotient is at most $\frac Cu$ if $v<2u$, and at most $\frac2v(\frac vu)^{3/8}$ if $v\ge2u$. By Schur's test with the weights $u^{-1/2}$ and $v^{-1/2}$ these matrices are bounded on $\ell^2$, and \eqref{eq:whilbert} follows.
++\end{proof}
++
++\subsection{\texorpdfstring{Proof of Proposition~\ref{prop:chain}}{Proof of the proposition}}
++\emph{Claim.} Let $\beta=(\beta_\lambda)_{\lambda\in S}$, $\|\beta\|_*\le1$, and $0<\eps\le1$. There is a continuous function $F_S$ on $\R/\Z$ with $|F_S|\le C/\eps$ such that the family $\hat F_S(y)-\beta_y$ for $y\in S$, $\hat F_S(y)$ for $y\in R$, has norm at most $C\eps$.
++
++By Lemma~\ref{lem:pchain}(a) there is an absolute constant $C_0$ with $|p_i|\le C_0$ and $\|p_i\|_3\le C_02^{-i/3}$. Let $F_S=\sum_{i\in A}p_iG_i$ with the functions $G_i$ of \eqref{eq:damp3} for $v_i=|p_i|/C_0$ ($v_i=0$ for $i\notin A$). Then $|F_S|\le2C_0/\eps$. By biorthogonality, $\sum_i\hat p_i(y)$ is equal to $\beta_y$ for $y\in S$ and to $0$ for $y\in R$. So we have to estimate the numbers $\int_Ip_i(G_i-1)e(yt)\dd$ for $y\in\Gamma_m$. For $i\ge m-1$ they contribute at most $C2^{2m/3}\|p_i\|_3\|G_i-1\|_3\le C\eps2^{2(m-i)/3}$ to the norm, by \eqref{eq:L32}. Let $i\le m-2$, $G_i-1=\sum_{k\ge0}w_ke(kt)$ and
++\[
++p_{i,m}(t)=\sum_{\eta\in\theta_m+\Z,\ \eta\ge2^m}\hat p_i(\eta)e(-\eta t).
++\]
++As $y+k\in\theta_m+\Z$ and $y+k\ge2^m$ for $k\ge0$, we have
++\[
++\int_Ip_i(G_i-1)e(yt)\dd=\sum_{k\ge0}w_k\hat p_i(y+k)=\int_Ip_{i,m}(G_i-1)e(yt)\dd .
++\]
++By Lemma~\ref{lem:pchain}(b) and the Hausdorff--Young inequality $\|p_{i,m}\|_3\le C2^{i-4m/3}$. So by \eqref{eq:L32} these numbers contribute at most $C2^{2m/3}2^{i-4m/3}\eps2^{-i/3}=C\eps2^{-2(m-i)/3}$. The sum over all $i$ is at most $C\eps$. This proves the claim.
++
++Now let $\|e\|_*\le1$. We take $F_R$ with a parameter $\eps_1$, and we apply the last claim with a parameter $\eps_2$ to $\beta_\lambda=e_\lambda-\hat F_R(\lambda)$, $\lambda\in S$, where $\|\beta\|_*\le C/\eps_1$. For $F=F_R+F_S$ the family $\hat F(\lambda)-e_\lambda$, $\lambda\in\Lambda$, has norm at most $C\eps_1+C\eps_2/\eps_1$. We choose first $\eps_1$ and then $\eps_2$ as absolute constants such that this is at most $\frac12$. So for every $e$ with $\|e\|_*\le1$ there is $F$ with $|F|\le C$ and $\|e-\hat F|_\Lambda\|_*\le\frac12$. We apply this to $e$, then to twice the remaining family, and so on. The sum of the resulting functions, with the factors $1,\frac12,\frac14,\dots$, has the required properties. This proves Proposition~\ref{prop:chain} and Theorem~\ref{thm:chains}.\qed
++
++By duality Proposition~\ref{prop:chain} says that $\sum_{m=1}^n2^{-m/2}\bigl(\sum_{\lambda\in\Gamma_m}D(\lambda)^{1/4}|a_\lambda|^2\bigr)^{1/2}\le C\int_I|\sum_\lambda a_\lambda e(\lambda t)|\dd$ for all complex $a_\lambda$. The weights $D$ cannot be omitted in our method: the functions $p_i$ do not satisfy $\|p_i\|_2\le C2^{-i/2}$, and the lower $L^2$ bound on $I$ fails for the sets $\Lambda_n$. To see this, consider sums over the $i$-th and the $(i+1)$-st block only. If $\lambda$ and $\mu$ have the distances $x$ and $y$ from the ends of these blocks at the common junction, then $\lambda-\mu=x+y+g$ with $g\in\{\frac32,\frac52\}$ and $\int_Ie((\lambda-\mu)t)\dd=\pm\frac{(-1)^{x+y}}{\pi(x+y+g)}$. So the Gram matrix of these exponentials has the form $\bigl(\begin{smallmatrix}1&T\\T^*&1\end{smallmatrix}\bigr)$, and up to signs $T$ is a finite section of the Hilbert matrix $\frac1\pi(\frac1{x+y+g})_{x,y\ge0}$, whose norm is $1$. Hence the smallest eigenvalue tends to $0$ as $i\to\infty$. This is the mechanism of Ingham's example \cite{In1}. By Remark~\ref{rem:L2} functions as in \eqref{eq:Psi} with a constant that does not depend on $n$ do not exist for the sets $\Lambda_n$.
++
+ \section{Counterexamples and the open case}\label{s:open}
+ 
+ \begin{proof}[Proof of Corollary~\ref{cor:counter}]
+@@ -589,22 +758,10 @@
+ \end{remark}
+ 
+ \begin{question}\label{q:chains}
+-For $n\ge1$ let
+-\[
+-\Lambda_n=\bigcup_{i=1}^n\bigl(\theta_i+\{2^i,2^i+1,\dots,2^{i+1}-2\}\bigr),\qquad\theta_i=0\text{ for even }i,\quad\theta_i=\tfrac12\text{ for odd }i .
+-\]
+-Is there $c>0$ such that \eqref{eq:mps} holds with this $c$ for all $n$, $\Lambda=\Lambda_n$, and all complex $a_j$?
++Is there $c>0$ such that \eqref{eq:mps} holds with this $c$ for all finite $1$-separated sets $\Lambda\subset\Z\cup(\frac12+\Z)$ and all complex $a_j$?
+ \end{question}
+ 
+-The sets $\Lambda_n$ are $1$-separated. Every coset of $\Z$ is avoided by unboundedly many long lattice runs of $\Lambda_n$, so Theorem~\ref{thm:main2} gives no uniform constant. Proposition~\ref{prop:run} gives the constant $c/n$, where $n$ is about $\log_2N$. If the arguments of the nonzero coefficients lie in a fixed arc of length less than $\pi$, the answer is positive by Theorem~\ref{thm:main3}.
+-
+-The method of Section~\ref{s:dual} cannot work for these sets. If there were functions as in \eqref{eq:Psi} for $\Lambda_0=\Lambda=\Lambda_n$, or for translates of these sets, with $C_0$ independent of $n$, then Remark~\ref{rem:L2} would give a lower $L^2$ bound on $I$ that is uniform in $n$. There is no such bound. To see this, consider sums over the $i$-th and the $(i+1)$-st block only. If $\lambda$ and $\mu$ have the distances $x$ and $y$ from the ends of these blocks at the common junction, then $\lambda-\mu=x+y+g$ with $g\in\{\frac32,\frac52\}$ and $\int_Ie((\lambda-\mu)t)\dd=\pm\frac{(-1)^{x+y}}{\pi(x+y+g)}$. So the Gram matrix of these exponentials has the form $\bigl(\begin{smallmatrix}1&T\\T^*&1\end{smallmatrix}\bigr)$, and up to signs $T$ is a finite section of the Hilbert matrix $\frac1\pi(\frac1{x+y+g})_{x,y\ge0}$, whose norm is $1$. Hence the smallest eigenvalue tends to $0$ as $i\to\infty$. This is the mechanism of Ingham's example \cite{In1}. A jump by $\frac12$ is critical for $L^2$ methods, and it is not clear whether it is critical for the $L^1$ inequality.
+-
+-\begin{remark}[a plan; nothing in this remark is proved]\label{rem:plan}
+-We describe an approach that might give a weaker result for the sets $\Lambda_n$. Let $S=\{\frac12,\frac32,\dots,p-\frac12\}$ be a run between two long runs of integers. The free integers near $S$ are $0,1,\dots,p$, and there is exactly one system of functions $\Psi_\lambda$, $\lambda\in S$, with frequencies $0,-1,\dots,-p$ that is biorthogonal to the exponentials with frequencies in $S$ and vanishes at $\pm\frac12$. Numerically, the norm of the map $b\mapsto\sum_\lambda b_\lambda\Psi_\lambda$ from $\ell^2(S)$ to $L^2(I)$ grows like $\log p$: it is $1.37$, $1.59$, $1.84$ and $2.10$ for $p=8$, $32$, $128$ and $512$. Suppose now that all integers in $[-\delta p,p+\delta p]$ are removed from $\Lambda$, so that more lattice points are free. Then, numerically, the smallest possible norm of such a system stays bounded as $p\to\infty$, and it grows like $\log\frac1\delta$ as $\delta\to0$: for $p=2048$ it is $1.20$, $1.39$, $1.62$ and $1.85$ for $\delta=2^{-2}$, $2^{-4}$, $2^{-6}$ and $2^{-8}$. These numbers are evidence only; they were computed with the scripts \texttt{free\_points.py} and \texttt{cleared\_zones.py} that accompany this paper.
+-
+-This suggests the following plan. Remove from $\Lambda_n$ all points whose distance to a junction is less than $\delta$ times the length of the adjacent runs, with $\delta=\frac1n$. The sum of $|a_j|/j$ over the removed points is at most $C\max_j|a_j|\le2C\int_I|f|$. For the remaining set try to carry out Section~\ref{s:dual} with constants that are powers of $\log\frac1\delta$. This would give \eqref{eq:mps} for $\Lambda_n$ with a constant $c(1+\log n)^{-C}$ in place of $c/n$. We have not carried out the necessary estimates, and we do not claim this result. The plan cannot give a constant that does not depend on $n$: the sum over the removed points is bounded only if the removed zones shrink as $n$ grows, and then the constants of the construction grow. For a uniform constant one seems to need an $L^1$ estimate at one junction in which the influence on the other runs decays; compare \cite[Question~9.3]{Iv}.
+-\end{remark}
++This is \cite[Question~9.4(a)]{Iv} for the shift $\frac12$. If the arguments of the nonzero coefficients lie in a fixed arc of length less than $\pi$, the answer is positive by Theorem~\ref{thm:main3}. Theorem~\ref{thm:main2} covers the sets for which all but boundedly many lattice runs in one of the two cosets have bounded length, and Theorem~\ref{thm:chains} covers the dyadic chains. The proof of Theorem~\ref{thm:chains} uses that the lengths of the runs grow geometrically, so that only boundedly many runs meet a dyadic block of ranks. We have not treated other chains, for instance chains of long runs of equal length.
+ 
+ \subsection*{Acknowledgments}
+ The proofs in this paper were generated using Grok Bot using Grok Build.

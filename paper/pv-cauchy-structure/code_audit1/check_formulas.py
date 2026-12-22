@@ -28,24 +28,15 @@ for i in range(N):
         if i!=j: K[i,j]=chi(abs(x[i]-x[j])/((Ph[i]+Ph[j])/2))/(x[i]-x[j])
 lhs=(w*np.abs(K@w)**2).sum(); I=np.indices((N,N,N)).reshape(3,-1); T=(K[I[0],I[1]]*np.conj(K[I[0],I[2]])+K[I[1],I[0]]*np.conj(K[I[1],I[2]])+K[I[2],I[0]]*np.conj(K[I[2],I[1]])).real; print("(2) relative difference: %.1e"%abs(1-(T*w[I[0]]*w[I[1]]*w[I[2]]).sum()/3/lhs))
 g=lambda t:.12*np.sin(3*t)+.05*t*t; ga=lambda t:.36*np.cos(3*t)+.1*t; Z=lambda t:t+1j*g(t); J=[(0.,.35),(.6,1.)]
-def b(z,exc=None):                                       # int_E dw/(z-w); branch: continuous argument along the arc, by summation over short pieces
-    s=0
-    for i,(p,q) in enumerate(J):
-        t=Z(np.linspace(p,q,4001)); r=(z-t[1:])/(z-t[:-1]); s=s-np.log(r).sum()
-    return s
-def bpv(t0):                                             # mean of the limits from both sides
-    e=1e-6; return (b(Z(t0)+1j*e)+b(Z(t0)-1j*e))/2
-th=(np.arange(600)+.5)*np.pi/600; G=[]
+def b(z):                                                # int_E dw/(z-w) off the graph: sum of logarithms over short pieces (continuous argument)
+    return -sum(np.log((z-t[1:])/(z-t[:-1])).sum() for t in (Z(np.linspace(p,q,4001)) for p,q in J))
+def bpv(t0):                                             # principal value on E; Re(w-p), Re(q-w) > 0, so principal logarithms can be used
+    w=Z(t0); L=np.log; return sum(L(w-Z(p))-L(Z(q)-w) if p<t0<q else (L(w-Z(p))-L(w-Z(q)) if t0>q else L(Z(p)-w)-L(Z(q)-w)) for p,q in J)
+M=400; th=(np.arange(M)+.5)*np.pi/M; G=[]                # t = mid - half cos(theta): the integrands are even and analytic in theta
 for p,q in J:
-    t=(p+q)/2-(q-p)/2*np.cos(th); dt=(q-p)/2*np.sin(th)*np.pi/600; G.append((t,2/np.pi*np.array([np.cosh(bpv(s)/2) for s in t])*(1+1j*ga(t))*dt))
-tt=np.concatenate([a for a,_ in G]); m=np.concatenate([a for _,a in G]); err=max(abs((m/(z-Z(tt))).sum()-2*np.sinh(b(z)/2)) for z in (.5+.3j,-.4-.2j,.2-.35j,1.3+.1j,.475+Z(.475).imag*1j+.05j))
-# principal value at the node t_i of the quadrature: symmetric deletion in theta plus the correction for the smooth density
-pv=[]
-for (t,mm) in G:
-    for i in (150,300,437):
-        w0=Z(t[i]); r=np.arange(len(tt)); o=[k for k in r if tt[k]!=t[i]]; s=(m[o]/(w0-Z(tt[o]))).sum()
-        D=mm; h=lambda k: D[k]/(w0-Z(t[k])); s+=-(h(i+1)+h(i-1)) + (4*(h(i+1)+h(i-1))-(h(i+2)+h(i-2)))/3 + (h(i+1)+h(i-1)); s-= (h(i+1)+h(i-1))*0
-        near=(4*(h(i+1)+h(i-1))-(h(i+2)+h(i-2)))/3/2; pv.append(abs((m[o]/(w0-Z(tt[o]))).sum()+near))
+    t=(p+q)/2-(q-p)/2*np.cos(th); G.append((t,2/np.pi*np.array([np.cosh(bpv(s)/2) for s in t])*(1+1j*ga(t))*(q-p)/2*np.sin(th)*np.pi/M))
+tt=np.concatenate([a for a,_ in G]); m=np.concatenate([a for _,a in G]); err=max(abs((m/(z-Z(tt))).sum()-2*np.sinh(b(z)/2)) for z in (.5+.3j,-.4-.2j,.2-.35j,1.3+.1j,.475+.2j))
+pv=[abs((m/(Z((p+q)/2-(q-p)/2*np.cos(k*np.pi/M))-Z(tt))).sum()) for p,q in J for k in (90,200,333)]   # points in the middle between two nodes: the rule gives the principal value
 print("(3) |C nu_E - 2 sinh(b/2)| <= %.1e at five points; principal values on E <= %.1e"%(err,max(pv)))
 a,bb,e=1.,2.,.4; f=lambda x:(x*x-e)/(np.pi*np.abs(x)*np.sqrt((x*x-a*a)*(bb*bb-x*x))); M=4000; th=(np.arange(M)+.5)*np.pi/M; t=(a+bb)/2-(bb-a)/2*np.cos(th); ds=(bb-a)/2*np.sin(th)*np.pi/M; mass=2*(f(t)*ds).sum(); 
 def pv2(x0):                                             # subtract the known transform of dx/(pi sqrt((x-a)(b-x))), which vanishes on (a,b)

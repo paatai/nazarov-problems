@@ -56,7 +56,7 @@ Let $R\ge1$ and $\Lambda=\Lambda_1\cup\Lambda_2\subset\Z$ with $R(\Lambda_1),R(\
 \item \textbf{Qualitative finiteness for the union.} Expanding $|f|^2$ shows $\|f\|_4^4\le(1+R)\|f\|_2^4$ when $\operatorname{spec}f\subset\Lambda_i$, so $\Lambda_1\cup\Lambda_2$ is a $\Lambda(4)$-set with constant depending only on $R$. By H\"older's inequality $\int_E|f|^2\le\mu(E)^{1/2}\|f\|_4^2$, so Mikheev's theorem \cite{Mik} (as quoted in \cite[\S3.4]{N93}) gives $C(E,\Lambda)<\infty$ for every $E$ with $\mu(E)>0$, without any bound in terms of $\mu(E)$.
 \item \textbf{Why the known proofs fail.} The union need not satisfy (3.1): for $\Lambda_2=\Lambda_1+1$ with $\Lambda_1$ infinite the difference $1$ has infinitely many representations. The cross differences $\Lambda_1-\Lambda_2$ can have unbounded multiplicity, which breaks the argument based on $|f|^2$ used in \cite{N93,N95,Sar}.
 \item \textbf{Relation to other problems.} The question is the simplest test case of the ``quantitative Mikheev'' direction of N127 (Kislyakov-type conjecture), since $\Lambda$ is a $\Lambda(4)$-set.
-\item \textbf{Sets of measure close to $1$.} The estimate of $\|f\|_4$ gives $C(E,\Lambda)\le2$ for $\mu(E)\ge1-\frac1{16(1+R)}$. This was the only bound of the required kind for general unions; the range shrinks as $R$ grows.
+\item \textbf{Sets of measure close to $1$.} The estimate of $\|f\|_4$ gives $C(E,\Lambda)\le2$ for $\mu(E)\ge1-\frac1{16(1+R)}$. As far as we know this was the only bound of the required kind for general unions; the range shrinks as $R$ grows.
 \item \textbf{A thickened spectrum on the line.} Kovrizhkin \cite[Theorem~2]{Kov}: if $E\subset\R$ is $1$-periodic, $|E\cap[0,1]|=\gamma>0$, and $\hat f$ is supported in $\bigcup_{n\in\Gamma}[n-\frac12,n+\frac12]$ with $\Gamma\subset\Z$, then $\|f\|_{L^2(\R)}^2\le C\int_E|f|^2$ with $C$ depending only on $\gamma$ and $R(\Gamma)$. This is one spectrum with (3.1), thickened, and the proof reduces the statement to Nazarov's theorem.
 \item \textbf{Most recent confirmation of openness.} No later work on unions of Zygmund spectra was found (searches up to 22 December 2026). The latest related results assume more: Sartori \cite{Sar} (2023) again needs $R(\Lambda)<\infty$, and Saucedo and Tikhonov \cite[Theorem~1.4]{ST} (2026), who prove a Logvinenko--Sereda theorem on $\R$ for functions with spectrum in $\bigcup_k[\lambda_k,\lambda_k+1]$, $\lambda_k>0$, impose a condition on the differences $\lambda_k-\lambda_l$ that is stronger than Zygmund's. In the literature neither form of the question is answered. The section \emph{Our progress} settles both for $\mu(E)>1/2$; for $\mu(E)\le1/2$ neither form is known.
 \end{itemize}
@@ -74,14 +74,15 @@ For all $J,R\in\N$ there is a non-increasing function $M_{R,J}\colon(1-\frac1J,1
 $\Lambda\subset\Gamma_1\cup\dots\cup\Gamma_J\subset\Z$, $R(\Gamma_j)\le R$ for all $j$, and $\mu(E)>1-\frac1J$.
 \end{theorem*}
 For $J=2$: for all $\Lambda_1,\Lambda_2$ with $R(\Lambda_i)\le R$ and all $E$ with $\mu(E)>1/2$, the constant $C(E,\Lambda_1\cup\Lambda_2)$ is bounded by
-a function of $R$ and $\mu(E)$. So Nazarov's question is now exactly the case $\mu(E)\le1/2$. For $J=1$ the theorem is a qualitative form of
+a function of $R$ and $\mu(E)$. So what remains of Nazarov's question is exactly the case $\mu(E)\le1/2$. For $J=1$ the theorem is a qualitative form of
 \cite[Theorem~3.6]{N93}.
 
 \emph{Small-ball form.} Equivalently, for $0<\varepsilon<\frac1J$ there is $\delta=\delta(J,R,\varepsilon)>0$ such that
 $\mu\{|f|<\delta\|f\|\}<1-\frac1J+\varepsilon$ for all these $\Lambda$ and all $f\in L^2_\Lambda$; for $J=2$ the right-hand side is
 $\frac12+\varepsilon$. Indeed, if the set $\{|f|<\delta\|f\|\}$ has measure at least $m=1-\frac1J+\varepsilon$ and $\delta=(2M_{R,J}(m))^{-1/2}$, then
-the theorem gives $\|f\|^2\le M_{R,J}(m)\,\delta^2\|f\|^2=\frac12\|f\|^2$, so $f=0$ and the set is empty, a contradiction. Conversely, $|f|\ge\delta\|f\|$ on a part of $E$ of measure at least
-$\mu(E)-1+\frac1J-\varepsilon$, which is positive for small $\varepsilon$ if $\mu(E)>1-\frac1J$.
+the theorem gives $\|f\|^2\le M_{R,J}(m)\,\delta^2\|f\|^2=\frac12\|f\|^2$, so $f=0$ and the set is empty, a contradiction. Conversely, let $\mu(E)>1-\frac1J$ and
+$\varepsilon=\frac12(\mu(E)-1+\frac1J)$. Then $|f|\ge\delta\|f\|$ on a part of $E$ of measure at least $\varepsilon$, so
+$\int_E|f|^2\ge\varepsilon\delta^2\|f\|^2$.
 
 \begin{proof}
 Let $1-\frac1J<m<1$. We look for a bound for all $E$ with $\mu(E)\ge m$; for $\mu(E)=1$ we have $C(E,\Lambda)=1$. Put
@@ -109,7 +110,7 @@ $S=\mathbb T\setminus E$, since $\|A_j(S)\|\le\sqrt{R\kappa}$ by \eqref{eq:hs}.
 \emph{Step 2: few exceptional directions.} If $\mu(E')\ge m'$, then there is a subspace $W\subset L^2_\Lambda$ with $\dim W\le N$ such that
 $\int_{E'}|f|^2\ge c_0\|f-P_Wf\|^2$ for all $f\in L^2_\Lambda$, where $P_W$ is the orthogonal projection onto $W$.
 
-Let $S=\mathbb T\setminus E'$. By \eqref{eq:hs}, $A_j(S)$ has at most $R/(4\eta^2)$ eigenvalues larger than $\eta$. Let $V$ be the span of the corresponding
+Let $S=\mathbb T\setminus E'$. By \eqref{eq:hs}, $A_j(S)$ has at most $R/(4\eta^2)$ eigenvalues larger than $\eta$, counted with multiplicity. Let $V$ be the span of the corresponding
 eigenvectors for all $j$, so that $\dim V\le N$. If $g\in L^2_\Lambda$ is orthogonal to $V$, then $\langle A_j(S)g_j,g_j\rangle\le\eta\|g_j\|^2$ for all $j$,
 and \eqref{eq:cs} gives $\int_S|g|^2\le J(1-m'+\eta)\|g\|^2=(1-c_0)\|g\|^2$, that is, $\int_{E'}|g|^2\ge c_0\|g\|^2$. Let $T$ be the compression to
 $L^2_\Lambda$ of the multiplication by $\chi_{E'}$, and $W$ its spectral subspace for the interval $[0,c_0)$. We have $\langle Tg,g\rangle<c_0\|g\|^2$ for
@@ -122,7 +123,7 @@ $E_k=\bigcap_{i=0}^{k-1}(E-t_i)$ satisfy
 \mu(E_k\setminus(E-t_k))=c\quad(1\le k\le N),\qquad\mu(E_k)=\mu(E)-(k-1)c\ge m'\quad(1\le k\le N+1).
 \end{equation}
 Indeed, if $t_0,\dots,t_{k-1}$ are found, then $g(t)=\mu(E_k\setminus(E-t))$ is a continuous function on $\mathbb T$ with $g(0)=0$ and, by Fubini's theorem,
-$\int_{\mathbb T}g\,d\mu=\mu(E_k)(1-\mu(E))\ge m'\kappa\ge c$. So $g(t_k)=c$ for some $t_k$, and $\mu(E_{k+1})=\mu(E_k)-c$.
+$\int_{\mathbb T}g\,d\mu=\mu(E_k)(1-\mu(E))\ge m'\kappa\ge c$. By the intermediate value theorem $g(t_k)=c$ for some $t_k$, and then $\mu(E_{k+1})=\mu(E_k)-c$.
 
 \emph{Step 4: enlargement of $E$.} There is a number $C_1\ge1$ that depends only on $N$ and $c_0$ such that the following holds. Let
 $m\le\mu(E)\le1-\kappa$, $f\in L^2_\Lambda$, $\|f\|=1$ and $\int_E|f|^2\le\theta$ with $0<\theta\le1$. Then there is a set $\widetilde E\supset E$ with
@@ -131,7 +132,7 @@ $\mu(\widetilde E)=\mu(E)+c$ and $\int_{\widetilde E}|f|^2\le C_1\theta^{1/(N+1)
 We take the shifts of Step~3 and put $f_i(x)=f(x+t_i)$. Then $f_i\in L^2_\Lambda$, $\|f_i\|=1$ and $\int_{E-t_i}|f_i|^2\le\theta$. For $1\le k\le N$ the set
 $\widetilde E=E\cup(E_k+t_k)$ has measure $\mu(E)+c$ by \eqref{eq:shifts}, and $\int_{E_k+t_k}|f|^2=\int_{E_k}|f_k|^2$. So we have to find $k$ such that
 $f_k$ is small on $E_k$. Let $\rho=\theta^{1/(2(N+1))}$; below, $C$ stands for numbers that depend only on $N$ and $c_0$. We may assume that $\rho$ is smaller
-than such a number, since otherwise every $k$ will do.
+than such a number, since otherwise $\int_{\widetilde E}|f|^2\le1\le C_1\rho^2=C_1\theta^{1/(N+1)}$ for every $k$.
 
 The set $E_{N+1}$ is contained in $E-t_i$ for $0\le i\le N$. So by Step~2 with $E'=E_{N+1}$ we have $\|f_i-P_Wf_i\|\le(\theta/c_0)^{1/2}$ with one space $W$ of
 dimension at most $N$. The $N+1$ vectors $P_Wf_i$ are linearly dependent. Hence there is $a\in\C^{N+1}$ with $\sum_i|a_i|^2=1$ and
@@ -149,23 +150,26 @@ $\int_{\widetilde E}|f|^2\le\theta+C\rho^2\le C_1\theta^{1/(N+1)}$.
 \emph{Step 5: conclusion.} Let $\mu(E)\ge m$, $f\in L^2_\Lambda$, $\|f\|=1$ and $\int_E|f|^2\le\theta$ with $0<\theta\le1$. We apply Step~4 to $E$, then to
 $\widetilde E$, and so on, as long as the measure of the set is at most $1-\kappa$. After at most $\lceil1/c\rceil$ applications we have a set of measure larger
 than $1-\kappa$ on which the integral of $|f|^2$ is at most $\Psi(\theta)$, where $\Psi$ is the $\lceil1/c\rceil$-fold iterate of
-$\theta\mapsto\min\{1,C_1\theta^{1/(N+1)}\}$. By Step~1, $\Psi(\theta)\ge\frac12$. Now $\Psi$ depends only on $J$, $R$ and $m$, and $\Psi(\theta)\to0$ as
+$\theta\mapsto\min\{1,C_1\theta^{1/(N+1)}\}$, a non-decreasing map of $(0,1]$ with values $\ge\theta$. By Step~1, $\Psi(\theta)\ge\frac12$. Now $\Psi$ depends only on $J$, $R$ and $m$, and $\Psi(\theta)\to0$ as
 $\theta\to0$. So $\theta\ge\theta_*$ for some $\theta_*=\theta_*(J,R,m)>0$, and therefore $\int_E|f|^2\ge\theta_*$. This is the theorem with
 $M_{R,J}(m)=\sup\{C(E,\Lambda)\}\le1/\theta_*$, where the supremum is over all $\Lambda$ as in the theorem and all $E$ with $\mu(E)\ge m$.
 \end{proof}
 
 \emph{The threshold.} The condition $\mu(E)>1-\frac1J$ is used only in Step~2. An argument that works on every compact abelian group cannot give Step~2 for
-sets of measure $1-\frac1J$: on $\mathbb T\times\Z/J$ Step~2 holds with the same proof, for spectra in the dual group $\Z\times\Z/J$. But for an infinite set
+sets of measure $1-\frac1J$: on $\mathbb T\times\Z/J$ Step~2 holds with the same proof for sets of measure larger than $1-\frac1J$ and spectra in the dual group
+$\Z\times\Z/J$. But for an infinite set
 $\Gamma\subset\Z$ with $R(\Gamma)\le R$ the $J$ spectra $\Gamma\times\{j\}$ satisfy the same hypothesis, and the functions $g(x)\mathbf 1_{\{p=0\}}$ of
-$(x,p)\in\mathbb T\times\Z/J$, $g\in L^2_\Gamma$, have their spectrum in the union of these sets and vanish on a set of measure $1-\frac1J$. So for smaller sets
-one has to use a property of $\Z$ that $\Z\times\Z/J$ does not have, for example that $\Z$ is torsion free. This is not evidence for a negative answer.
+$(x,p)\in\mathbb T\times\Z/J$, $g\in L^2_\Gamma$, have their spectrum in the union of these sets and vanish on a set of measure $1-\frac1J$. So an extension of
+Step~2 to sets of measure at most $1-\frac1J$ needs a property of $\Z$ that $\Z\times\Z/J$ does not have, for example that $\Z$ is torsion free. This is not
+evidence for a negative answer.
 
 \emph{Credit.} The scheme (few exceptional directions, linear combinations of shifts, growth of the set $E$ in small steps) and the count \eqref{eq:hs} are
-those of Nazarov's proof of \cite[Theorem~3.6]{N93}. The passage from the pieces to the sum in \eqref{eq:cs} is standard: it is the inequality
-$\|A\|\le\sum_j\|A_{jj}\|$ for positive semidefinite block operators (\cite[p.~217, Problem~22]{HJ}, \cite[(5)]{Aud}). A criterion of the same kind for the
-union of two $\Lambda(2)$-sets is in \cite[Section~1, Remark~5]{Fou}. As far as we can tell, the theorem is new for $J\ge2$. A second proof, found
-independently, uses Nazarov's expansion step \cite[Corollary~3.5$'$]{N93} in place of Steps~3 and~4; it gives a better bound. Both bounds tend to infinity as
-$\mu(E)$ decreases to $1-\frac1J$, and we do not know how the best bound behaves there.
+those of Nazarov's proof of \cite[Theorem~3.6]{N93}. The passage from the pieces to the sum is standard: the bound
+$\int_S|g|^2\le J(1-m'+\eta)\|g\|^2$ in Step~2 is a case of the inequality $\|A\|\le\sum_j\|A_{jj}\|$ for positive semidefinite block operators
+(\cite[p.~217, Problem~22]{HJ}, \cite[(5)]{Aud}). A criterion of the same kind for the union of two $\Lambda(2)$-sets is in
+\cite[Section~1, Remark~5]{Fou}. As far as we can tell, the theorem is new for $J\ge2$. A second proof, found independently, uses Nazarov's expansion step
+\cite[Corollary~3.5$'$]{N93} in place of Steps~3 and~4 and gives a smaller bound: its logarithm is at most a power of $JR/(\mu(E)-1+\frac1J)$, up to an
+absolute factor. Both bounds tend to infinity as $\mu(E)$ decreases to $1-\frac1J$; for $J\ge2$ we do not know how the best bound behaves there.
 
 \subsection*{A cube model}
 Let $n\ge2$, $0<\kappa\le1$, and let $\Lambda_1,\Lambda_2\subset\{0,\dots,n-1\}^r$ with $R(\Lambda_1),R(\Lambda_2)\le R$ (differences in $\Z^r$). Suppose that any
@@ -175,7 +179,8 @@ $\mathbb T^r$, every $f=\sum_kc_kz^k$ with spectrum in $\Lambda_1\cup\Lambda_2$ 
 \P(|f|\le\varepsilon)\le32(1+R)\,\varepsilon^\gamma\quad(0<\varepsilon\le1),\qquad\gamma=\frac{\kappa}{4(n-1)\log3}.
 \]
 This follows from item (6b) of problem N127, where the right-hand side is $8\lambda_4^4\varepsilon^\gamma$ with the best constant $\lambda_4$ in
-$\|f\|_4\le\lambda_4\|f\|_2$; here $\lambda_4^4\le4(1+R)$. So for fixed $n$, $R$ and $p>0$, unions in this model whose constants on sets $E$ with $\P(E)\ge p$ are
+$\|f\|_4\le\lambda_4\|f\|_2$; here $\lambda_4^4\le4(1+R)$, because $\|g\|_4^4\le(1+R)\|g\|_2^4$ if $g$ has its spectrum in one of the
+sets $\Lambda_i$. So for fixed $n$, $R$ and $p>0$, unions in this model whose constants on sets $E$ with $\P(E)\ge p$ are
 arbitrarily large must contain pairs of distinct points with arbitrarily small relative Hamming distance.
 
 \subsection*{All sets of positive measure: special unions, special sets, reformulations}

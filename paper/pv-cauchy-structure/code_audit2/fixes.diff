@@ -1,0 +1,102 @@
+--- a/main.tex	2026-12-22 14:16:11.113526976 +0000
++++ b/main.tex	2026-12-22 14:16:43.533558494 +0000
+@@ -94,7 +94,7 @@
+ \end{enumerate}
+ \end{theorem}
+ 
+-For positive measures Theorem~\ref{thm:structure} is due to Tolsa \cite[Theorems~1.1 and~1.3]{To2}. The part $\mu_0$ can be different from zero, as the area measure on a disc shows; it is zero in Theorem~\ref{thm:main}, by \cite{CPV}.
++For positive measures, and with $X(\nu)$ replaced by the set on which $C_*\nu<\infty$ or by the set on which $C_r\nu(z)=o(|\nu|(B(z,r))/r)$ as $r\to0$, Theorem~\ref{thm:structure} is due to Tolsa \cite[Theorems~1.1 and~1.3]{To2}. The part $\mu_0$ can be different from zero, as the area measure on a disc shows; it is zero in Theorem~\ref{thm:main}, by \cite{CPV}.
+ 
+ A measurable function $u$ has the \emph{approximate limit} $q\in\C$ at $x$ if $A(\{z\in B(x,r):|u(z)-q|>\eta\})=o(r^2)$ as $r\to0$, for every $\eta>0$. We write $\cC\nu(z)=\int(z-w)^{-1}d\nu(w)$ for the Cauchy transform as a function defined $A$-almost everywhere.
+ 
+@@ -120,9 +120,9 @@
+ \end{enumerate}
+ \end{theorem}
+ 
+-For $E=[-1,1]$ the measure in (a) is twice the arcsine measure. Part (c) says that the purely unrectifiable sets are exactly the sets of uniqueness for the equation $C(\nu)=0$ $|\nu|$-almost everywhere among measures without atoms. For positive solutions the situation is different: a circular arc carries non-zero complex solutions but no positive one (Remark~\ref{rem:convex}).
++For $E=[-1,1]$ the measure in (a) is twice the arcsine measure. Part (c) says that the purely unrectifiable sets are exactly the sets of uniqueness for the equation $C(\nu)=0$ $|\nu|$-almost everywhere among measures without atoms. For positive solutions the situation is different: a circular arc carries non-zero complex solutions without atoms but no positive one (Remark~\ref{rem:convex}).
+ 
+-Let $\mu$ be a positive measure with compact support and finite logarithmic energy, and let $P$ be a compact polar set. For $h\in C^1(\C)$ with $h|_P=0$ let $\mu^t$ be the image of $\mu$ under $z\mapsto z+th(z)$. The measure $\mu$ is \emph{$P$-critical} if the derivative of the energy $\iint\log\frac1{|z-w|}\,d\mu^t(z)\,d\mu^t(w)$ at $t=0$ vanishes for all such $h$. Mart\'inez-Finkelshtein and Rakhmanov asked whether every positive solution of finite energy is critical with respect to a polar set (\cite[Conjecture~5.13]{MFR}, \cite[Problem~5.1]{VA}; in \cite{VA} the polar sets are compact).
++Let $\mu$ be a positive measure with compact support and finite logarithmic energy, and let $P$ be a compact polar set. For $h\in C^1(\C)$ with $h|_P=0$ let $\mu^t$ be the image of $\mu$ under $z\mapsto z+th(z)$. The measure $\mu$ is \emph{$P$-critical} if the derivative of the energy $\iint\log\frac1{|z-w|}\,d\mu^t(z)\,d\mu^t(w)$ at $t=0$ vanishes for all such $h$. Mart\'inez-Finkelshtein and Rakhmanov conjectured that every positive solution of finite energy is critical with respect to a polar set (\cite[Conjecture~5.13]{MFR}, \cite[Problem~5.1]{VA}; in \cite{VA} the polar sets are compact).
+ 
+ \begin{corollary}\label{cor:critical}
+ Let $E\subset\R$ be a compact set of positive length without interior points. The measure $\nu_E$ of Theorem~\ref{thm:sets}\textup{(a)} is a positive solution with compact support and finite logarithmic energy, and it is not $P$-critical for any compact polar set $P$.
+@@ -131,11 +131,11 @@
+ An unrefereed preprint \cite{Ko} announced a positive solution with this property before; its support is an interval, and the construction is different.
+ 
+ \subsection{Earlier work}
+-\emph{Positive measures.} Mattila \cite{Ma1} proved that a positive measure $\mu$ is carried by countably many rectifiable curves if $C(\mu)$ exists and $\liminf_{r\to0}\mu(B(z,r))/r>0$ $\mu$-almost everywhere. Tolsa \cite{To1,To2} removed the density assumption. His theorem \cite[Theorem~1.1]{To2} is Theorem~\ref{thm:structure} for positive measures and for the set of points at which $C_*\mu<\infty$; it says moreover that $\mu_0$ is a countable sum of measures of finite Menger curvature (see Remark~\ref{rem:curvature}). In \cite[Theorem~1.3]{To2} the condition $C_*\mu<\infty$ is replaced by $C_r\mu(z)=o(\mu(B(z,r))/r)$.
++\emph{Positive measures.} Mattila \cite{Ma1} proved that a positive measure $\mu$ is carried by countably many rectifiable curves if $C(\mu)$ exists and $\liminf_{r\to0}\mu(B(z,r))/r>0$ $\mu$-almost everywhere. Jones and Poltoratski \cite[Theorem~1.4]{JP} showed that the restriction of $\mu$ to a $C^1$ curve has no singular continuous part if $C(\mu)$ exists $\mu$-almost everywhere on the curve. Tolsa \cite{To1,To2} removed the density assumption of Mattila. His theorem \cite[Theorem~1.1]{To2} is Theorem~\ref{thm:structure} for positive measures and for the set of points at which $C_*\mu<\infty$; it says moreover that $\mu_0$ is a countable sum of measures of finite Menger curvature (see Remark~\ref{rem:curvature}). In \cite[Theorem~1.3]{To2} the condition $C_*\mu<\infty$ is replaced by $C_r\mu(z)=o(\mu(B(z,r))/r)$.
+ 
+ \emph{Complex measures.} Two parts of Theorem~\ref{thm:structure} were known. First, let $\nu$ be a complex measure on $\R$ with singular part $\nu_s$. By a theorem of Jones and Poltoratski \cite[Theorem~1.1]{JP}, the restriction of $\nu_s$ to a Borel set $\Sigma$ is discrete if the conjugate Poisson integral of $\nu$ is $o(P_\nu)$ on the vertical line over $\nu_s$-almost every point of $\Sigma$, $P_\nu$ being the Poisson integral. Over a point with $C_*\nu<\infty$ the conjugate Poisson integral is bounded, since it is a mean of the numbers $C_r\nu$, while $|P_\nu|\to\infty$ over $\nu_s$-almost every point. So for measures on a line Theorem~\ref{thm:structure}(a) follows from \cite{JP} on the set $\{C_*\nu<\infty\}$. Second, if $C_*\nu<\infty$ and the upper linear density is finite $|\nu|$-almost everywhere, then a theorem of Nazarov, Treil and Volberg \cite[Theorems~2 and~3]{NTV2}, applied near a Lebesgue point of $d\nu/d|\nu|$, bounds the Cauchy operator on $L^2$ of a set of positive $|\nu|$-measure; with the formula of Melnikov and Verdera \cite{MV} and L\'eger's theorem \cite{Le} one obtains the rectifiability of the part of positive density. What is new in Theorem~\ref{thm:structure} concerns the points of infinite density of complex measures that are not carried by a line.
+ 
+-\emph{The solutions on the line.} Functions of the form $\exp(\frac12\int_E\frac{dt}{t-z})$ are the standard reflectionless Herglotz functions of spectral theory; see for instance \cite{PR}. Theorem~\ref{thm:sets}(a) is an elementary consequence. In \cite[Theorem~5.4]{MPV} positive solutions on $E\subset\R$ are obtained from the harmonic measure of $\C\setminus E$ if this measure is absolutely continuous.
++\emph{The solutions on the line.} Functions of the form $\exp(\frac12\int_E\frac{dt}{t-z})$ are the standard reflectionless Herglotz functions of spectral theory; see for instance \cite{PR}. Theorem~\ref{thm:sets}(a) is an elementary consequence. In \cite[Theorem~5.4]{MPV} positive solutions on $E\subset\R$ are obtained from the harmonic measure of $\C\setminus E$ if this measure is absolutely continuous; this hypothesis is used in the proof but is not stated in the arXiv version. Without it the principal value of the harmonic measure vanishes almost everywhere on $E$ with respect to length \cite[Theorem~1.1]{NVY}. This weaker condition is common in spectral theory. Positive measures that satisfy it can have a singular continuous part \cite[Theorem~1.1]{Li}; by Theorem~\ref{thm:main}, solutions cannot.
+ 
+ As far as we know, Theorem~\ref{thm:structure}(a) in the generality stated, Theorem~\ref{thm:main} and Theorem~\ref{thm:sets}(b), (c) are new.
+ 
+@@ -146,7 +146,7 @@
+ 
+ (2) $T$ is bounded on $L^2(\mu)$ with a norm that does not depend on the number of scales between $\ell$ and $1$. This follows from the $T1$ theorem for non-doubling measures \cite{NTV1} by an absorption argument: $T1=T(f)+T(1-f)$, the first term is bounded, and $1-f$ is small in the mean on all discs centred at $F$. So $T\mu$ is close to $T\nu$ in $L^2(\mu)$, and $\int|T\mu|^2d\mu\le C(1+\delta^2\Lambda^2)$ plus terms that tend to $0$ with $\eps$.
+ 
+-(3) The symmetrization of the truncated kernel is non-negative, like the square of the Menger curvature in Melnikov's identity. Each disc $B(y,\ell(y))$ contributes at least $cA^2$ per unit of mass to $\int|T\mu|^2d\mu$, because near $y$ the measure is close to a multiple of length on a line. This last fact is proved by compactness: the possible limits are symmetric measures of linear growth, and isolated clusters of mass are excluded because $F$ contains no atoms.
++(3) The symmetrization of the truncated kernel is non-negative, like the square of the Menger curvature in Melnikov's identity. Each disc $B(y,\ell(y))$ contributes at least $c\Lambda^2$ per unit of mass to $\int|T\mu|^2d\mu$, because near $y$ the measure is close to a multiple of length on a line. This last fact is proved by compactness: the possible limits are symmetric measures of linear growth, and isolated clusters of mass are excluded because $F$ contains no atoms.
+ 
+ If $\delta$ is small, then $\Lambda$ large and then $\eps$ small, (1)--(3) contradict each other. For positive $\nu$ step (2) is not needed. Truncations at a variable scale occur in the work of Nazarov, Treil and Volberg (suppressed kernels); see \cite{NTV2} and \cite{Vo}.
+ 
+@@ -173,7 +173,7 @@
+ \end{equation}
+ 
+ \subsection{Three theorems}
+-The first one is a special case of the $T1$ theorem of Nazarov, Treil and Volberg \cite[Theorems~0.1 and~0.3]{NTV1}; see \cite[Section~0.3.3]{NTV1} for operators with bounded kernels and \cite[Section~1.1]{NTV1} for the space $\mathrm{BMO}^2_\lambda$, in which squares may be replaced by discs and every $\lambda>1$ is allowed.
++The first one is a special case of the $T1$ theorem of Nazarov, Treil and Volberg \cite[Theorems~0.1 and~0.3]{NTV1}; see \cite[Section~0.3.3]{NTV1} for operators with bounded kernels and \cite[Section~1.1]{NTV1} for the space $\mathrm{BMO}^2_\lambda$, in which squares may be replaced by discs and every $\lambda>1$ is allowed. Discs with centres in $\supp\sigma$ suffice, because a square $Q$ of side $s$ with $\sigma(Q)>0$ lies in a disc $B(z,\sqrt2\,s)$ with $z\in Q\cap\supp\sigma$.
+ 
+ \begin{quoted}[Nazarov, Treil, Volberg]\label{thm:T1}
+ Let $\sigma$ be a finite positive measure on $\C$ with $\sigma(B(x,r))\le r$ for all $x\in\C$, $r>0$. Let $K$ be a bounded Borel function on $\C\times\C$ with $K(y,x)=-K(x,y)$, $|K(x,y)|\le C_0|x-y|^{-1}$, and $|K(x,y)-K(x',y)|\le C_0|x-x'||x-y|^{-2}$ if $|x-y|\ge2|x-x'|$. Let $\lambda>1$ and $B\ge1$, and suppose that for every disc $D=B(z,r)$ with $z\in\supp\sigma$ there is a number $c_D$ with
+@@ -419,7 +419,7 @@
+ \[
+ \Bigl|\int\frac{\psi_2(|u_j-u'|)}{u_j-u'}\,d\tau_j(u')\Bigr|\le\frac{r_j}{m_j}\Bigl[\|\psi_2'\|_1\max_{a\le t\le b}\Bigl|\int_{|x_j-w'|>tr_j}\frac{f_j^*\,d\sigma_j}{x_j-w'}\Bigr|+\frac{\|\psi_2\|_\infty}{ar_j}\int_D|f_j^*-1|\,d\sigma_j\Bigr].
+ \]
+-By \eqref{eq:N2s} the maximum is at most $\eps_j(1+m_j/(ar_j))$. So the right side tends to $0$, and \eqref{eq:sym} for $\tau$ follows. Let $u$ be a point of $\supp\tau$ with $|u|$ maximal. Then $\langle u-u',u\rangle\ge0$ for $u'\in\supp\tau$, with equality only for $u'=u$. By \eqref{eq:sym}, $\int\psi(|u-u'|)\langle u-u',u\rangle\,d\tau(u')=0$ for all $\psi\ge0$. So $\supp\tau=\{u\}$, a contradiction.
++By \eqref{eq:N2s} the maximum is at most $\eps_j(1+m_j/(ar_j))$. So the right side tends to $0$, and \eqref{eq:sym} for $\tau$ follows. As $\tau$ is finite, $\supp\tau$ is a point by Lemma~\ref{lem:symmetric}. This is a contradiction.
+ 
+ \emph{Step 3.} By Lemma~\ref{lem:symmetric} and Step 2, $\sigma=c\,\cH|_L$ with a line $L$. By \eqref{eq:sym} at $w=0$, the foot of the perpendicular from $0$ to $L$ is $0$. So $0\in L$. As $1\le\sigma(B(0,1))\le1$, $c=\frac12$. The functions $\varphi$ in \eqref{eq:flat} form a compact subset of $C(B(0,K))$, so $\int\varphi\,d\sigma_j\to\frac12\int_L\varphi\,d\cH$ uniformly for them. This contradicts the choice of the configurations.
+ \end{proof}
+@@ -670,7 +670,7 @@
+ \section{Remarks and open questions}\label{s:remarks}
+ 
+ \begin{remark}[Finite curvature]\label{rem:curvature}
+-In Theorem~\ref{thm:structure}(b), $\mu_0$ is a countable sum of measures of finite curvature, as in \cite[Theorem~1.1]{To2}. Here $\sigma$ has finite curvature if $\iiint c_M(x,y,z)^2\,d\sigma\,d\sigma\,d\sigma<\infty$. By exhaustion it is enough to show that every compact set $K$ with $\mu(K)>0$ on which $C_*\nu\le M$ and $\sup_{r>0}\Theta(\cdot,r)\le M$ contains a compact set $F$ with $\mu(F)>0$ such that $\mu|_F$ has finite curvature. For $\mu$-almost every $x_0\in K$ there are arbitrarily small $r_0$ with $\mu(B(x_0,20r_0))\le20^3\mu(B(x_0,r_0))$, since $\mu(B(x_0,r))=O(r^3)$ only on a $\mu$-null set. Let $x_0$ be such a point at which the means considered in the proof of Proposition~\ref{prop:rect} tend to $0$. Define $\mu',\nu'$ and $\mu_0$ as there, and let $m=\mu'(B(0,1))$. Then $\int_{B(0,20)}(\one_{\C\setminus K'}+|f'-1|)d\mu'=o(m)$. By the maximal theorem there is a compact set $F\subset K'\cap B(0,3)$ that satisfies (iii) of Proposition~\ref{prop:L2} and $\mu_0(\C\setminus F)\le m/2$, if $r_0$ is small. The rest of that proof does not use the lower bound for the density, and it shows that $\mu_0|_{F\cap B(0,1)}$ has finite curvature.
++In Theorem~\ref{thm:structure}(b), $\mu_0$ is a countable sum of measures of finite curvature, as in \cite[Theorem~1.1]{To2}. Here $\sigma$ has finite curvature if $\iiint c_M(x,y,z)^2\,d\sigma\,d\sigma\,d\sigma<\infty$. By exhaustion it is enough to show that every compact set $K$ with $\mu(K)>0$ on which $C_*\nu\le M$ and $\sup_{r>0}\Theta(\cdot,r)\le M$ contains a compact set $F$ with $\mu(F)>0$ such that $\mu|_F$ has finite curvature. For $\mu$-almost every $x_0\in K$ there are arbitrarily small $r_0$ with $\mu(B(x_0,20r_0))\le20^3\mu(B(x_0,r_0))$, since $\mu(B(x_0,r))=O(r^3)$ only on a $\mu$-null set. Let $x_0$ be such a point at which the means considered in the proof of Proposition~\ref{prop:rect} tend to $0$. Define $\mu'$ and $\nu'$ as there, let $\mu_1=\phi_0\mu'$ be the measure that is called $\mu_0$ there, and let $m=\mu'(B(0,1))$. Then $\int_{B(0,20)}(\one_{\C\setminus K'}+|f'-1|)d\mu'=o(m)$. By the maximal theorem there is a compact set $F\subset K'\cap B(0,3)$ that satisfies (iii) of Proposition~\ref{prop:L2} and $\mu_1(\C\setminus F)\le m/2$, if $r_0$ is small. The rest of that proof does not use the lower bound for the density, and it shows that $\mu_1|_{F\cap B(0,1)}$ has finite curvature.
+ \end{remark}
+ 
+ \begin{remark}[Solutions with atoms]\label{rem:atoms}
+@@ -688,7 +688,7 @@
+ \[
+ \re\bigl(n\,C_r\mu(x)\bigr)=\int_{|x-y|>r}\frac{\langle x-y,n\rangle}{|x-y|^2}\,d\mu(y)
+ \]
+-is non-negative and does not decrease as $r$ decreases to $0$. Its limit is $0$. Hence $\langle x-y,n\rangle=0$ for $\mu$-almost every $y$. In particular a circular arc carries no non-zero positive solution without atoms, while every subset of positive length of a circle carries complex ones, by Theorem~\ref{thm:sets}(c).
++is non-negative and does not decrease as $r$ decreases to $0$. Its limit is $0$. Hence $\langle x-y,n\rangle=0$ for $\mu$-almost every $y$. In particular a circular arc carries no non-zero positive solution without atoms, while every Borel subset of positive length of a circle carries complex ones, by Theorem~\ref{thm:sets}(c).
+ \end{remark}
+ 
+ \begin{remark}[All solutions on a line]\label{rem:line}
+@@ -733,6 +733,9 @@
+ \bibitem{Le}
+ J.-C.~L\'eger, \emph{Menger curvature and rectifiability}, Ann. of Math. (2) \textbf{149} (1999), no.~3, 831--869.
+ 
++\bibitem{Li}
++L.~Li, \emph{Reflectionless measures with singular continuous components on Widom sets}, preprint, arXiv:2609.27133.
++
+ \bibitem{Ma1}
+ P.~Mattila, \emph{Cauchy singular integrals and rectifiability of measures in the plane}, Adv. Math. \textbf{115} (1995), no.~1, 1--34.
+ 
+@@ -757,6 +760,9 @@
+ \bibitem{NTV2}
+ F.~Nazarov, S.~Treil and A.~Volberg, \emph{The $Tb$-theorem on non-homogeneous spaces that proves a conjecture of Vitushkin}, CRM preprint no.~519, Barcelona, 2000; arXiv:1401.2479.
+ 
++\bibitem{NVY}
++F.~Nazarov, A.~Volberg and P.~Yuditskii, \emph{Reflectionless measures with a point mass and singular continuous component}, preprint, arXiv:0711.0948.
++
+ \bibitem{PR}
+ A.~Poltoratski and C.~Remling, \emph{Reflectionless Herglotz functions and generalized Lyapunov exponents}, preprint, arXiv:0805.4439.
+ 

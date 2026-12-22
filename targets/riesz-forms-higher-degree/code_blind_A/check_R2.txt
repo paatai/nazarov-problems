@@ -20,3 +20,9 @@
    m=3 n=6 delta=3.5  9.94e-01   (delta >= m-1 or integer: True)
 (3) connection coefficients for m = 2
    largest relative error of C_j^(a) = sum c_{j,i} P_{j-2i}: 1.3e-15;  min coefficient for a=0.8: 3.20e-02
+(4) k = 4, d = 3: (1-delta) * int_{-1}^1 P_2(y) g(y) dy, g(y) = int_{-1}^1 |x-y|^{-delta} dx; quadrature against Gegenbauer closed form
+   delta=0.1  -0.03126175  -0.03126175
+   delta=0.3  -0.08035000  -0.08035000
+   delta=0.5  -0.10774960  -0.10774960
+   delta=0.7  -0.10481011  -0.10481011
+   delta=0.9  -0.05388053  -0.05388053

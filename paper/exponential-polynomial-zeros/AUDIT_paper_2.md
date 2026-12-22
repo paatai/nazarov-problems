@@ -3,7 +3,7 @@ Curated by Paata Ivanisvili
 # Paper audit 2 of `paper/exponential-polynomial-zeros` (N125)
 
 - Audited file: `main.tex`, md5 `cc387a94b7eb6a11a18986758c6b3dd8` (399 lines, 8 pages), `main.pdf` md5 `3d3fedc8d95332e9aba4701b1d8e6711`. The md5 in the assignment (`27318d9e...`) belongs to an older version; the file was replaced at 05:51 PT, before the audit started.
-- Time: Tuesday 22 December 2026, 05:51 to 06:20 PT.
+- Time: Tuesday 22 December 2026, 05:51 to 06:15 PT.
 - `AUDIT_paper_1.md` was not opened.
 
 ## 1. Verdict
@@ -12,7 +12,7 @@ Curated by Paata Ivanisvili
 
 Theorem 1 with C = 3500, Corollaries 2-4 and Proposition 5 are correct, and their proofs are complete as printed. I found no gap. The MAJOR item is one false sentence in the introduction ("For smaller r we do not know whether more than n-1 zeros are possible at all"). No theorem depends on it. It contradicts Remark 6.4 of the companion paper, which this paper cites.
 
-All fixes are in `code_audit2/fixes.diff` (use `patch -p1` in the paper folder; md5 `6ad4329baeaf3dc11106c9e1dd126fe0`). Tested on a copy: three runs, no warnings, no overfull boxes, 9 pages (six references go to page 9); md5 of the result `c3725be2282cb5202fc08740e6eaedf8`.
+All fixes are in `code_audit2/fixes.diff` (use `patch -p1` in the paper folder; md5 `6ad4329baeaf3dc11106c9e1dd126fe0`). Tested on a copy: three runs, no warnings, no overfull boxes, 9 pages (five references go to page 9); md5 of the result `c3725be2282cb5202fc08740e6eaedf8`.
 
 ## 2. Findings
 
@@ -46,7 +46,7 @@ For n = 10 the argument principle gives 10 zeros in the disc of radius 1.02 j/2 
 
 *All n >= 3.* The function sum_(k<n) exp(w^k z), w = exp(2 pi i/n), equals n sum_m z^(nm)/(nm)!. Put z^n = -x and g(x) = sum_m (-x)^m/(nm)!. Then g(0) = 1. For x = 3 n!/2 the terms decrease from m = 1 on, so g(x) <= 1 - 3/2 + (9/4)/binom(2n,n) < 0. So there are n distinct zeros with |z| < (3 n!/2)^(1/n), and this is less than pi(n-1)/2. Radii: 1.850 for n = 3, 2.221 for n = 4, asymptotically n/e.
 
-The companion paper already contains both examples: Remark 6.4 (the Bessel function) and the last paragraph of its Section 8 (rho_3 <= 1.8499, rho_4 < 2.2215).
+The companion paper already contains both examples: Remark 6.4 (the Bessel function, with the zero of order n-1 at the centre) and the end of its Section 8 (rho_3 <= 1.8499, rho_4 < 2.2215).
 
 New text in Section 1.3:
 
@@ -79,7 +79,7 @@ The original page reads: "if sigma >= 4 then R <= 1/8 Omega implies n(F,R) <= si
 
 Claeys and Wielonsky (J. Approx. Theory 171 (2013), 1-32) treat two frequencies of the same multiplicity. The problem sheet cites them, the paper does not.
 
-*Why the sentence in F1 follows from their Theorem 1.1.* Let the function have order n = 2m+2, and suppose that it had n zeros in a disc of radius c n^(1-alpha), for arbitrarily large n. Move one of these zeros to 0 and use the other 2m+1 as interpolation points. By part (iii) of the theorem, for large m the function is near 0 a zero-free factor times the product of the (z - z_j). So its order at 0 is the number of j with z_j = 0. This contradicts the additional zero at 0.
+*Why the last sentence of the new text in F1 follows from their Theorem 1.1.* Let the function have order n = 2m+2. After multiplication by an exponential and a change of variable with a factor of modulus at most 2 the frequencies are -1/2 and 1/2, as in the theorem. Suppose that there are n zeros in a disc of radius c n^(1-alpha), for arbitrarily large n. Move one of these zeros to 0 and use the other 2m+1 as interpolation points. By part (iii) of the theorem, for large m the function is near 0 a zero-free factor times the product of the (z - z_j). So its order at 0 is the number of j with z_j = 0. This contradicts the additional zero at 0.
 
 New bibliography item, before `\bibitem[dB]{dB}`:
 
@@ -143,7 +143,7 @@ The bound (n-1) + (T/pi)(r+eps) for all eps > 0 gives the claim directly; that t
 | Step 1, Step 2, end | Correct; constants in 3.3. |
 | Corollaries 2, 3, 4 | Correct, including s = 0 in Corollary 3 and d = 0 in Corollary 4(a). |
 
-`check_lemmas.py` tests Lemmas 2.1-2.5 on random data (n <= 5, N <= n+5, 60 digits). The formula of Lemma 2.1 holds to 60 digits. The bounds of Lemmas 2.2, 2.3, 2.4 and 2.5 held in all trials.
+`check_lemmas.py` tests Lemmas 2.1-2.5 on random data (n <= 5, N <= n+5, 60 digits). The formula of Lemma 2.1 holds to 60 digits. The bounds of Lemmas 2.2, 2.3, 2.4 and 2.5 held in all trials. `check_contraction.py` tests the central step from the other side: for the true zeros of an exponential polynomial, S must be at least 1 for all M and rho. For seven zero sets (sin z, the function p_3, the Bessel example, the triangle of frequencies) the smallest S on a grid of 168 pairs (M, rho) is 51.9.
 
 ### 3.2 The seven statements that STATUS.md lists as not covered by the checks of the result
 
@@ -184,11 +184,11 @@ The bound (n-1) + (T/pi)(r+eps) for all eps > 0 gives the claim directly; that t
 | [Fr] | Lemma B.1 | yes |
 | [Nov] | (1.2), Theorem 1.2, Theorems 4.7 and 4.9, Section 4.7 | yes, a fair description |
 | [Po] | review JFM 47.0303.04 only | as in the review |
-| [ESZ] | version 1.3, compiled: Theorems D, 4.3, 5.8, 6.3, Remark 6.4, Proposition 8.1, (8.2), Question 8.2 | numbers correct; F1, F6 |
+| [ESZ] | version 1.3, compiled: Theorems D, 4.3, 5.8, 6.3, Remark 6.4, Proposition 8.1, (8.2), Question 8.2 | numbers correct; F1, F6. The radius 0.3358 is proved there for distinct frequencies; multiple ones follow by approximation, because the bound 0.99978 < 1 in its Theorem 5.8 leaves room |
 | [CW] (new) | Theorem 1.1, Remark 1.3 | F3 |
 | [La], [dB] | not opened; standard, [La] used in the form of [Na2, Lemma 1.3] | |
 
-**Earlier work.** I looked for a bound (n-1) + O(Delta r) for general complex frequencies in the papers above, in the list of papers that cite Tijdeman, and by searches in arXiv, zbMATH and the web. I found none. "As far as we know, ... are new" is justified. Not needed in the paper: Knab, Results Math. 7 (1984) (discs whose radius depends on the function), Voorhoeve's report of 1979 (measures on arcs), van der Poorten, Math. Slovaca 26 (1976) (3(n-1) + 6R Delta).
+**Earlier work.** I looked for a bound (n-1) + O(Delta r) for general complex frequencies in the papers above, among the papers that cite Tijdeman, Voorhoeve, Khovanskii-Yakovenko or Hayman (71, 28, 36 and 87 titles read; the text, the abstract or a review of the relevant ones), and by searches in arXiv, zbMATH and the web. I found none. "As far as we know, ... are new" is justified. Not needed in the paper: Knab, Results Math. 7 (1984) (discs whose radius depends on the function), Voorhoeve's report of 1979 (measures on arcs), van der Poorten, Math. Slovaca 26 (1976) (3(n-1) + 6R Delta).
 
 The bibliographic data agree with zbMATH or Crossref; [Na2] was compared with the other papers of the collection.
 
@@ -198,10 +198,11 @@ Author line, pdfauthor and the Acknowledgments sentence are as required. No name
 
 ## 6. For the recorder (outside this paper)
 
-The misquotation of F2 comes from the companion paper (`paper/exp-sum-zeros/main.tex`, abstract and Section 1.2: "n>4", "p. 29") and is also on the sheet N125 (three places). Correct are p. 28, n >= 4 and Delta r <= 1/8. The sheet can also mention that the epsilon of the open question is at most 1/4.
+The misquotation of F2 comes from the companion paper (`paper/exp-sum-zeros/main.tex`, abstract and list of known results: "n>4", "p. 29") and is also on the sheet N125 (three places). Correct are p. 28, n >= 4 and Delta r <= 1/8. The sheet can also mention that the epsilon of the open question is at most 1/4.
 
 ## 7. Files in `code_audit2/`
 
 - `fixes.diff`: F1-F9.
 - `check_lemmas.py`, `check_lemmas.txt`: Lemmas 2.1-2.5 on random data; constants of Steps 1 and 2.
+- `check_contraction.py`, `check_contraction.txt`: S >= 1 for true zero sets.
 - `check_examples.py`, `check_examples.txt`: the examples of F1 and the zero count for the regular n-gon.

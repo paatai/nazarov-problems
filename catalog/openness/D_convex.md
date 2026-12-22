@@ -101,6 +101,7 @@ New findings that change catalogue assessments:
   - MathOverflow "dilation inequality log-concave" (1, irrelevant), "dilation Nazarov" (2, irrelevant); MSE (0/0).
 - Attack assessment: precision=vague; tractability in a 2-day intense effort=medium; key difficulty=A_δ is determined by A, so there is no free scaling parameter to tensorize;
   suggested angle=apply the dimension-free inequality to the sub-bodies K′ ⊂ K and use (A ∩ K′)_δ ⊇ A_δ ∩ K′, or apply it to product/cone liftings of K in R^{n+m}, then optimize.
+- Update 2026-12-22 (project result, N104): status unchanged, UNCLEAR (a question about a method); partial answer, verified by a hostile audit and a blind reconstruction. In every dimension the sharp inequality does not follow from the dimension-free one by arguments that use only the formal properties of A ↦ A_δ; an extension property on intervals is sufficient, but only through the known theorem; for n = 1 there is a derivation by a change of scale. Open for n ≥ 2. `targets/dilation-from-dimension-free-2/AUDIT.md`. Citing works of Bobkov–Nazarov and Fradelizi 2009 scanned again on 22 December 2026: no paper on such a derivation.
 
 ### P051-Q2: a transport proof of the sharp dilation inequalities
 - Statement: Give a proof by transference plans (Knothe-type or other transport maps) of the sharp inequality μ(A) ≥ (δμ(A_δ)^κ + 1 − δ)^{1/κ} for κ-concave probability measures μ, already for measures on an interval.

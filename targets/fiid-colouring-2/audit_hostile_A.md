@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A of `targets/fiid-colouring-2/constructor_A.md` (N193)
 
-Audited file: `constructor_A.md`, md5 `d5fbecb97a1cf4ae9f67ac4c3200f703`. Started 04:20 PT, first version 05:25 PT, 22 December 2026. The blind reconstruction was not opened before this verdict was saved.
+Audited file: `constructor_A.md`, md5 `d5fbecb97a1cf4ae9f67ac4c3200f703`. Started 04:20 PT, first version 05:18 PT, final version 06:18 PT, 22 December 2026. The blind reconstruction was not opened before this verdict was saved.
 
 ## 1. Verdicts
 
@@ -70,24 +70,26 @@ No gap was found. The two corrections do not touch a statement or a proof.
 | largest $(T_kv)_\kappa/v_\kappa$ | $0.989619$ | $0.989919$ |
 | largest component of $v$ | 96.3 | 99.2 |
 | result | (C) verified on $[0,1)$ | (C) verified on $[0,1)$ |
-| spectral radius of $M(x(t),t)$, floating point | about $0.9444$ near $t=0.014$ | about $0.976$ near $t=0.014$ |
+| spectral radius of $M(x(t),t)$, floating point | about $0.944$ near $t=0.014$ | about $0.976$ near $t=0.014$ |
 
-Outputs: `verify_7.out`, `verify_10.out`. The program gives a different answer when it should: for $(d,q)=(8,3)$ and $(11,4)$ with thresholds of the same type it stops at $t\approx0.0050$ and $t\approx0.0079$, where the ratio tends to $1$ and the intervals shrink to a point (`controls.out`). This agrees with the constructor's remark that the rule fails for $(d,k)=(8,4)$ and $(11,5)$.
+Outputs: `verify_7.out`, `verify_10.out`. The program gives a different answer when it should: for $(d,q)=(8,3)$ and $(11,4)$ with thresholds of the same type (`thresholds_rule.py`) it stops at $t\approx0.0050$ and $t\approx0.0079$, where the ratio tends to $1$ and the intervals shrink to a point (`controls.out`). This agrees with the constructor's remark that the rule fails for $(d,k)=(8,4)$ and $(11,5)$.
 
 *Lemma 8 and the constructor's code* (read after my program had finished): Lemma 8 is correct. The induction carries both $x(t_k)\le\overline x_k$ and $G(\overline x_k,t_k)\le\overline x_k$; the second is needed to start the monotone iteration. `phase1.py`, `certificate.cpp`: outward rounding after each operation, correct treatment of exact zeros; `verify2.py` takes only the grid from the first program.
 
-*Simulation* (`mc.cpp`, `formulas_check.py`). Two-phase rule on random $d$-regular multigraphs, $J=100$, activation controlled as in Section 9 of the text:
+*Simulation* (`mc.cpp`, `formulas_check.py`, `seeds_control.py`). Two-phase rule on random $d$-regular multigraphs, $J=100$, activation controlled as in Section 9 of the text; means over independent graphs, with standard errors in the last digits:
 
-| | $d=7$: tree | $N=4\cdot10^6$ | $d=10$: tree | $N=4\cdot10^6$ |
-|---|---|---|---|---|
-| density of $I$ | 0.29862 | 0.29858 | 0.24960 | 0.24965 |
-| uncoloured in $F$, $t=0.01$ | 0.56610 | 0.56512 | 0.57763 | 0.57843 |
-| $t=0.02$ | 0.19470 | 0.19338 | 0.13401 | 0.13514 |
-| $t=0.03$ | 0.13672 | 0.13618 | 0.08726 | 0.08793 |
-| $t=0.1$ | 0.05376 | 0.05391 | 0.02106 | 0.02103 |
-| $t=0.3$ | 0.01842 | 0.01846 | 0.00184 | 0.00185 |
+| | $d=7$, $q=3$: tree | 100 graphs, $N=10^6$ | 16 graphs, $N=4\cdot10^6$ | $d=10$, $q=4$: tree | 12 graphs, $N=10^6$ |
+|---|---|---|---|---|---|
+| density of $I$ | 0.29862 | 0.29864(1) | 0.29863(2) | 0.24960 | 0.24956(3) |
+| uncoloured in $F$, $t=0.01$ | 0.56610 | 0.56635(14) | 0.56622(15) | 0.57763 | 0.57754(20) |
+| $t=0.02$ | 0.19470 | 0.19515(17) | 0.19491(26) | 0.13401 | 0.13403(29) |
+| $t=0.03$ | 0.13672 | 0.13682(9) | 0.13691(12) | 0.08726 | 0.08722(18) |
+| $t=0.1$ | 0.05376 | 0.05381(3) | 0.05381(3) | 0.02106 | 0.02103(4) |
+| $t=0.3$ | 0.01842 | 0.01843(1) | 0.01844(2) | 0.00184 | 0.00184(1) |
 
-The number of conflicts is 3, 2, 3 ($d=7$) and 7, 3, 7 ($d=10$) for $N=10^5,10^6,4\cdot10^6$. It does not grow with $N$, as it must be if the conflicts come only from the short cycles of the graph. For supercritical parameters ($(5,3)$ and $(7,3)$ with 4 and 5 rounds) it is proportional to $N$ (39390 of $4\cdot10^6$; 473671 of $3\cdot10^6$). With few rounds and fixed thresholds the class frequencies and the generating functions (3.5) at a random point agree with the simulation: 12 independent graphs in each of three cases, $t$-statistics between $-2.0$ and $2.6$ (`formulas_check_seeds.txt`).
+* *Is there a systematic error? No sign of one.* For $d=7$ and $t=0.02$ one batch deviates by $+2.7$ standard errors (the 100 graphs above) and another one by $-2.2$ (12 graphs). The sign changes from batch to batch (240 graphs with $N=10^5$ give $-0.8$), and this case is close to critical, so random fluctuations are amplified. A sharper test uses the same phase 1 with four colours in phase 2, which is far from critical and tests the same classes: 30 graphs with $N=10^6$, all seven quantities (density and six times) within $1.6$ standard errors, absolute differences at most $1.3\cdot10^{-4}$. The simulation is only a plausibility check; the proof does not use it.
+* *Conflicts.* For $d=7$ the mean number of conflicts is $2.3$, $2.4$, $2.8$ for $N=10^5,10^6,4\cdot10^6$, so it does not grow with $N$, as it must be if conflicts come only from the short cycles of the graph; for $d=10$ it is $4.3$ ($N=10^6$). For supercritical parameters ($(d,q)=(5,3)$ and $(7,3)$ with 4 and 5 rounds) it is proportional to $N$ (39390 of $4\cdot10^6$; 473671 of $3\cdot10^6$).
+* *Classes.* With few rounds and fixed thresholds the class frequencies and the generating functions (3.5) at a random point agree with the simulation: 12 graphs in each of three cases, $t$-statistics between $-2.0$ and $2.6$ (`formulas_check_seeds.txt`).
 
 ### (5) Lower bounds: correct
 
@@ -105,7 +107,7 @@ The number of conflicts is 3, 2, 3 ($d=7$) and 7, 3, 7 ($d=10$) for $N=10^5,10^6
 
 ## 3. Required corrections (minor)
 
-* **F1** (Section 7, after the table). The largest spectral radius of $M(x(t),t)$ for $(10,4)$ is about $0.976$, not $0.973$ (floating point; not used in the proof). Two of my programs agree: $0.9764$ near $t=0.014$ by power iteration in `verify.cpp`, and $0.97636$ at $t=0.0139$ from the eigenvalues of the full matrix (`formulas_check_radius.txt`). The maximum lies between the grid points of the constructor. For $(7,3)$ the value $0.945$ is right ($0.94441$ at $t=0.0140$).
+* **F1** (Section 7, after the table). The largest spectral radius of $M(x(t),t)$ for $(10,4)$ is about $0.976$, not $0.973$ (floating point; not used in the proof). Two of my programs agree: $0.9764$ near $t=0.014$ by power iteration at the 360 grid points of `verify.cpp`, and $0.97636$ at $t=0.0139$ from the eigenvalues of the full matrix (`formulas_check_radius.txt`). For $(7,3)$ the value $0.945$ is right ($0.94441$ at $t=0.0140$).
 * **F2** (Section 11, "Random regular graphs", last sentence; same remark in Section 10, "Finite graphs"). Replace "So for random $7$-regular graphs the value is open in the literature that we know" by: "So for random $7$-regular graphs we know no explicit statement that decides between $4$ and $5$. By Theorem 4.3 of Chen, Wang and Zhang (arXiv:2610.40510) the value is $4$ if $7<d_{\mathrm{RSB}}(4)$ for a threshold that is defined there by a variational problem; its value for four colours is not computed there. A sampler for uniform proper colourings in the regime of strict non-reconstruction is given by Galanis, Štefankovič and Zhang (arXiv:2612.35408, Theorem 1.6); their explicit condition does not cover four colours and $d=7$. Both papers concern finite graphs and do not give FIID colourings of $T_d$."
 
 If these preprints are cited on the sheet: both disclose automated assistance.
@@ -118,4 +120,4 @@ Item (3) of the sheet must be adapted: two values are left only for $d=5$ ($3$ o
 
 ## 5. Files
 
-`code_audit_A/`: `phase1_arb.py`, `thresholds_7.txt`, `thresholds_10.txt`, `verify.cpp`, `verify_7.out`, `verify_10.out`, `controls.out`, `test_enclosures.py`, `test_enclosures.txt`, `mc.cpp`, `formulas_check.py`, `formulas_check.txt`, `formulas_check_main.txt`, `formulas_check_seeds.txt`, `formulas_check_radius.txt`.
+`code_audit_A/`: `phase1_arb.py`, `thresholds_7.txt`, `thresholds_10.txt`, `verify.cpp`, `verify_7.out`, `verify_10.out`, `controls.out`, `test_enclosures.py`, `test_enclosures.txt`, `mc.cpp`, `formulas_check.py`, `formulas_check.txt`, `formulas_check_main.txt`, `formulas_check_seeds.txt`, `formulas_check_radius.txt`, `seeds_control.py`, `seeds_control.txt`, `thresholds_rule.py`.

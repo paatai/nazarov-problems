@@ -65,11 +65,12 @@ S0, S1, S2 = [sp.lambdify((V, C, R), sp.diff(Gsph, V, i)) for i in range(3)]
 for c, Rc, fac in ((3.0, 0.9, 1.05), (6.0, 0.8, 1.02), (12.0, 0.95, 1.3)):
     B = np.sqrt((c / Rc) ** 2 - 1)
     vs = fac * c / Rc
-    co = rng.standard_normal(5)
-    af = lambda w: co[0] + co[1] * w + co[2] * np.cos(w) + co[3] * w * np.sin(3 * w / vs) + co[4] / w      # any continuous function of at most linear growth
+    co = rng.standard_normal(6)
+    af = lambda w: w * np.polynomial.polynomial.polyval(vs / w, co) + rng_cos * np.cos(4 * vs / w)      # continuous on [vs, infinity), linear growth, oscillating
+    rng_cos = 2.0
 
-    def Tsharp(P):
-        cm = np.arccos(vs / P)                    # v = P cos(chi), 0 < chi < arccos(vs/P)
+    def Tsharp(P):                                # v = P cos(chi), 0 < chi < arccos(vs/P)
+        cm = np.arccos(vs / P)
         chi, w = (xq + 1) * cm / 2, wq * cm / 2
         q = P * np.cos(chi)
         r = P * P - q * q
@@ -77,10 +78,10 @@ for c, Rc, fac in ((3.0, 0.9, 1.05), (6.0, 0.8, 1.02), (12.0, 0.95, 1.3)):
         N = g0 - q * g1
         return (1 + P * P) * np.sum(w * (N + r * g2) / (g0 ** 2 + r * (N ** 2 + g1 ** 2)) ** 1.5 * af(q) * np.cos(4 * chi))
 
-    # x in (0, B/vs); near x = B/vs the integrand behaves like a square root: substitute x = (B/vs)(1 - s^2)
+    # x in (0, B/vs): near B/vs the integrand behaves like a square root, near 0 like x log x (a need not decay): substitute x = (B/vs)(1 - s^2)^4
     s, w = (xq + 1) / 2, wq / 2
-    x = B / vs * (1 - s * s)
-    jac = B / vs * 2 * s
+    x = B / vs * (1 - s * s) ** 4
+    jac = B / vs * 8 * s * (1 - s * s) ** 3
     val = np.array([Tsharp(B / xx) for xx in x])
     W = lambda i: x ** (2 * i) * np.sqrt(1 - x * x) * B * B / (x * x + B * B)
     print('   c=%4.1f R=%.2f v_sharp=%.2f:' % (c, Rc, vs), ['%+.2e' % np.sum(w * jac * W(i) * val) for i in (0, 1, 2)], '%.2e' % np.sum(w * jac * W(0) * np.abs(val)))

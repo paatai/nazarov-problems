@@ -1,0 +1,34 @@
+1. constants
+  log(4e/60) = -1.7080502 < -1.708 ;  log 60 - 1/4 = 3.8443446 > 3.84 ;  721/450 = 1.60222 < 1.69 ;  3.84*190 = 729.6 > 721
+  beta+beta^2 = 0.0169444 ;  64 e^4 = 3494.2816 ;  1/4+1/16+1/3494+1/2-3/2 = -0.687214
+  (3500 pi/8 - 1)^2 = 1886356.1 (Khovanskii-Yakovenko bound smaller than 3500 Delta r up to this n)
+2. identity (2.1): max relative error
+  multiplicities of frequencies [1, 1, 1] and of points [1, 1, 1, 1] : 4.09e-78
+  multiplicities of frequencies [3] and of points [2, 1] : 3.46e-81
+  multiplicities of frequencies [2, 1, 2] and of points [3, 1, 2] : 1.75e-78
+  multiplicities of frequencies [4, 2] and of points [5, 3] : 1.09e-74
+  multiplicities of frequencies [1, 1, 1, 1, 1, 1] and of points [1, 1, 1, 1, 1, 1, 1, 1] : 3.43e-73
+3. sum_k exp(w^k z): modulus of the n first zeros;  (2 n!)^(1/n);  pi(n-1)/2;  modulus/n
+  n=  2  1.570796   2.0        1.5708     0.7854
+  n=  3  1.849813   2.289428   3.14159    0.6166
+  n=  4  2.221441   2.632148   4.71239    0.55536
+  n=  5  2.607251   2.992556   6.28319    0.52145
+  n= 10  4.528731   4.853771   14.1372    0.45287
+  n= 20  8.304361   8.597214   29.8451    0.41522
+  n= 50  19.48325   19.75523   76.969     0.38967
+  n=100  37.99269   38.25695   155.509    0.37993
+  n=300  111.7599   112.0184   469.668    0.37253
+4. g_b(z) = sum_k w^{-bk} exp(w^k z): radius r of a disc about 0 with n+b zeros, r/n, (excess)/r; check |g_b(zero)|
+  n=  3 b=  0  r=1.849813   bound 2.289428   r/n=0.6166   excess/r=0.5406   |g|/e^r=4.3e-38
+  n=  3 b=  2  r=4.233207   bound 4.932424   r/n=1.4111   excess/r=0.7087   |g|/e^r=8.12e-38
+  n=  5 b=  2  r=4.815838   bound 5.501563   r/n=0.96317  excess/r=0.6229   |g|/e^r=2.63e-38
+  n= 12 b=  3  r=8.807716   bound 9.33143    r/n=0.73398  excess/r=0.4541   |g|/e^r=1.99e-37
+  n= 12 b= 11  r=17.15288   bound 18.17038   r/n=1.4294   excess/r=0.6996   |g|/e^r=1.03e-37
+  n= 60 b=  6  r=31.47572   bound 31.84145   r/n=0.5246   excess/r=0.2224   |g|/e^r=9.61e-43
+  n= 60 b= 30  r=57.87237   bound 58.54481   r/n=0.96454  excess/r=0.5357   |g|/e^r=1.28e-39
+  n=200 b= 20  r=103.4815   bound 103.8408   r/n=0.51741  excess/r=0.2029   |g|/e^r=3.3e-79
+  n=200 b=199  r=293.7937   bound 294.8137   r/n=1.469    excess/r=0.6807   |g|/e^r=5.51e-53
+5. zeros of sum_k exp(w^k z) on the rays arg z = pi(2l+1)/n, |z| < r (sign changes), compared with (n/pi) sin(pi/n) r
+  n=3 r=60: 51 zeros, expected 49.6196
+  n=5 r=80: 75 zeros, expected 74.8391
+  n=8 r=60: 56 zeros, expected 58.4697

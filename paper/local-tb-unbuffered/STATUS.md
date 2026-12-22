@@ -8,6 +8,8 @@ Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
 **Note, 22 December 2026, 05:37 PT.** The independent reconstruction of the negative part is finished and positive (`targets/local-tb-unbuffered/blind_reconstruction_B.md`, `blind_reconstruction_C.md`; summary in `AUDIT.md` there). Problem N049 is recorded as solved. The last column of the table of checks and the paragraph after it are updated. `main.tex` and `main.pdf` say nothing about the checks and are unchanged.
 
+**Note, 22 December 2026, 06:18 PT.** The final version of report C (`targets/local-tb-unbuffered/blind_reconstruction_C.md`, md5 edaf373caa6a019765c1ce4b09cb19d4, 06:07 PT) contains, in Section 11, an independent proof of both parts of Theorem 1 in the whole range (1.5), and for all exponents if d <= 2, given the theorem of Hytönen and Nazarov for maximal truncations. It was compared with the proof of Theorem 1(b) in the paper and with the one in `constructor_A2.md`; all three are correct (`AUDIT.md` there). So the entry "for 1/p + 1/q <= 1 only" in the table of checks is outdated and is replaced. `main.tex` and `main.pdf` are unchanged: Theorem 1(b) is printed in the whole range, without any remark on the checks. Test functions on all cubes: see the paragraph after the table.
+
 - Title: "The local Tb theorem without buffer: the sharp range of exponents". 27 pages, `amsart`, 2 figures, 3 tables, 12 references.
 - Target: `targets/local-tb-unbuffered` (problem N049, question of Hytönen and Nazarov: arXiv:1206.0907, version 1, Remark 2.10, p. 3; version 2, Remark 2.11, p. 4).
 
@@ -35,8 +37,8 @@ Compilation: `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`
 
 | Statement in the paper | Hostile audit | Paper audits 1, 2 (line by line) | Independent reconstruction |
 |---|---|---|---|
-| Theorem 1(a): no buffer needed for d <= 2, and for d >= 3 if 1/p + 1/q <= d/(d-1) | A: VALID | correct, correct | A (level 1): VALID, own proof; this proof is used in the paper |
-| Theorem 1(b): the same for truncations, uniformly | A: VALID | correct, correct | B and C: own proofs for 1/p + 1/q <= 1 only |
+| Theorem 1(a): no buffer needed for d <= 2, and for d >= 3 if 1/p + 1/q <= d/(d-1) | A: VALID | correct, correct | A (level 1): VALID, own proof; this proof is used in the paper. C (Section 11): own proof |
+| Theorem 1(b): the same for truncations, uniformly | A: VALID | correct, correct | C (Section 11): VALID, own proof in the whole range. B: own proof for 1/p + 1/q <= 1 |
 | Theorem 2, dyadic cubes, p, q < 2 (Sections 3-6) | B: VALID | correct, correct | B and C (level 2): VALID, own proofs |
 | Theorem 2, dyadic cubes, all p, q (Section 7) | B: VALID | correct, correct | C (level 2): VALID, own proof |
 | Theorem 2, all cubes, p, q < 2 (Section 8) | B: VALID WITH FIXES (included) | correct, correct | C (Section 10): VALID, by a different construction |
@@ -45,7 +47,7 @@ Compilation: `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`
 | Theorem 5 ((s,s)-systems, s < 2) | B: checked as a by-product | correct, correct | B, Corollary in Section 2: VALID, own proof, all cubes |
 | The sentences O1 and O3 (all (s,s)-systems are buffered; stronger testing conditions on Q) | - | proposed by audit 1, checked by the merger | - |
 
-Reader C also gives a proof of Theorem 2 with test functions on all cubes for all p, q, which is case (iii) of Section 1.5 ("What we do not treat"). It has been read once; it needs a second check before it is used. If it is confirmed, it can be added in a later version; no statement of the present version changes.
+Reader C also gives a proof of Theorem 2 with test functions on all cubes for all p, q (his Theorem C, Section 10). For p, q < 2 this is the second part of Theorem 2, which is printed and has all checks. For max(p,q) >= 2 it is case (iii) of Section 1.5 ("What we do not treat"), so it is stronger than the paper. This part has been read once, by the author of the hostile audits, without finding an error; it needs a second check before it is used. If it is confirmed, it can be added in a later version; no statement of the present version changes.
 
 ## Sources (md5)
 

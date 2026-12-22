@@ -4,3 +4,5 @@ s=49, d=65 (d-s=16): vertex sum = 2(s-1) p_s; P(X_l,e) > 0 for all l >= 0, e >= 
 s=61, d=76 (d-s=15): vertex sum = 2(s-1) p_s; P(X_l,e) > 0 for all l >= 0, e >= 0 (l0=6, k=60, 35 null forms, 106 coefficients beta): OK
 s=101, d=115 (d-s=14): vertex sum = 2(s-1) p_s; P(X_l,e) > 0 for all l >= 0, e >= 0 (l0=7, k=60, 50 null forms, 151 coefficients beta): OK
 s=201, d=214 (d-s=13): vertex sum = 2(s-1) p_s; P(X_l,e) > 0 for all l >= 0, e >= 0 (l0=8, k=90, 87 null forms, 262 coefficients beta): OK
+s=401, d=412 (d-s=11): vertex sum = 2(s-1) p_s; P(X_l,e) > 0 for all l >= 0, e >= 0 (l0=8, k=40, 85 null forms, 256 coefficients beta): OK
+ALL 5 CERTIFICATES VERIFIED

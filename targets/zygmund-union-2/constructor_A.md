@@ -292,3 +292,26 @@ pairwise in at least $\kappa r$ coordinates satisfy the power small-ball bound $
 $\gamma=\kappa/(4(n-1)\log3)$ (from item (6b) of N127), so in a family of counterexamples in this model the smallest relative
 Hamming distance between distinct points must tend to $0$.
 ```
+
+## Errata after the audit (22 December 2026; added by the recorder, nothing above was changed)
+
+The audited text has md5 16c6827c3ee398acfdde822c8d8754cb. The fixes are those of `audit_hostile_A.md`, Section 2. All are corrections of wording, credits and
+notation; no proof changes.
+
+- **E1 (F1), status paragraph and title of Proposition 3.** "The threshold 1 − 1/J is the best possible for the properties of the pieces that the proof uses" is too
+  strong. Correct: it is the best possible for the two properties used in the counting step, Lemma 4.1 (orthogonality of the pieces and uniform equidistribution). The
+  proof of Theorem 1 also uses that L²_Λ is invariant under translations, and the spaces H_j are not. A better example (audit, 3.4): on 𝕋 × ℤ/J Lemma 4.1 holds with
+  the same proof; for an infinite set Γ with R(Γ) ≤ R the J spectra Γ × {j} satisfy its hypothesis, and the functions g(x)1_{p=0}, g ∈ L²_Γ, have spectrum in their union and
+  vanish on a set of measure 1 − 1/J.
+- **E2 (F2), Lemma 4.1 and the table in Section 9.** Lemma 4.1 is a combination of Nazarov's count with the standard inequality ‖A‖ ≤ Σ_j‖A_jj‖ for positive
+  semidefinite block operators: R. A. Horn, C. R. Johnson, *Topics in Matrix Analysis* (1991), p. 217, Problem 22; K. M. R. Audenaert, Linear Algebra Appl. 413 (2006),
+  155–176, inequality (5). A criterion of the same kind for the union of two Λ(2)-sets: J. J. F. Fournier, Colloq. Math. 51 (1987), Section 1, Remark 5 (p. 124).
+- **E3 (F3), end of Section 7, Section 8 (item 2) and the sheet text in Section 11.** The statement on families of counterexamples is proved for the cube model on 𝕋^r, for
+  fixed n, R and measure level, and for digit maps Σ_j k_jN_j whose N_j grow fast enough, depending on the set. It is not proved for a fixed base N_j = b^j.
+- **E4 (F4), notation.** On the sheet the function of Theorem 1 is called M_{R,J}, because F_{R,J} is used there for translates of one spectrum.
+- **E5 (F5), references.** S. W. Drury, C. R. Acad. Sci. Paris Sér. A-B 271 (1970), A162–A163. O. Kovrizhkin, Contemp. Math. 320 (2003), 249–257 (arXiv:math/0212129).
+- **E6 (F6, optional), shorter arguments.** Lemma 4.1: apply the Cauchy–Schwarz inequality |f|² ≤ JΣ_j|g_j|² on 𝕋 ∖ E′. Proposition 3(a), (c): g ∈ L²_Γ with Γ ⊂ Jℤ has
+  period 1/J.
+
+The text proposed in Section 11 was not used. The sheet prints the proof of `blind_reconstruction_A.md`, which needs neither Nazarov's Corollary 3.5′ nor the lemmas of
+`paper/zygmund-union`; the proof of this file is mentioned there as the second proof, with the better bound.

@@ -41,7 +41,7 @@ F1 (Lemma 5.5(a), twin), F2 (size of X), F3 (a formulation in Section 5.4): in `
 **N067: solved.** Part (a), "prove that E⁰M = 8", has a negative answer: E⁰M < 8, while the mean number of boundary curves that end at the maximum is 8 (`../gef-basins/AUDIT.md`). Part (b), "determine the order of decay of P⁰{M > m}": the order is e^{−Θ(m)}, in the sense of the theorems of the source (two-sided bounds with different constants in the exponent). These are all questions of the sheet.
 *Not asked and open:* the limit of m^{−1} log P⁰{M ≥ m}; explicit constants of a reasonable size; the exact value of E⁰M. N066 (tail of the number of neighbours) is not touched.
 
-A third construction with the same conclusion, `../basins-at-maximum-order/`, has a positive hostile audit (05:22 PT) and waits for the final version of its blind reconstruction; it is not needed for the status.
+A third construction with the same conclusion, `../basins-at-maximum-order/`, has passed both checks as well (blind reconstruction final at 05:36 PT) and is recorded on the sheet; it is not needed for the status.
 
 Recorded on the sheet N067, 22 December 2026.
 

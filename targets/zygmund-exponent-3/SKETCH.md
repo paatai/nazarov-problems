@@ -37,3 +37,7 @@ All of these give μ{|f| < e^{-t}} ≲ C(R)/t. **Heuristic conclusion: β* = 1**
 2. "Most shifts" as in the Rademacher/Hadamard proof (pigeonhole over the set of good shifts): the common set then has measure e^{-cn}μ. For Hadamard gaps the number of bad directions grows only like log(1/μ), so this is absorbed; here it grows like R/μ(E′), so it is not. This is the structural difference between the two classes.
 3. Numerics: for fixed B₂-sets Λ (Mian–Chowla, Erdős–Turán blocks) minimize the least eigenvalue of T_E over all E of measure μ by alternating between the eigenvector and its sublevel set, from random starts (random unions of arcs, thick Cantor sets). Is the best E an arc? — to run next.
 4. If nothing closes: an OBSTRUCTION report with the smallest missing lemma, and the partial results that are complete.
+
+## Update, 06:17 PT
+- The numerics of item 3 are done (constructor_A.md, §6): for Mian–Chowla sets the arc beats every multi-component set found; for blocks at measures above their natural scale many short arcs win (a finite-size effect). They cannot decide β*.
+- The crux of §2 is now exact: β* is the optimal exponent in the *thin-gap lemma* (constructor_A.md, Theorem 2 and Proposition 4). Everything except thin gaps grows by a fixed proportion per step (Lemma 1). The simplest open instance is an arc with thin holes at L ≫ n ≍ R/μ levels, already with periodic positions (Theorem B9 covers only L ≲ n), and then with random positions.

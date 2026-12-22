@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Paper audit 1: `paper/reflectionless-higher-codimension` (problems N051 and N052(b))
 
-**Object:** `main.tex`, md5 3b7e3393ba3e3d3abb1ca33a76d35c85 at the start and at the end; 22 pages (draft 1 of 22 December 2026, 05:34 PT). Started 22 December 2026, 05:41 PT; finished @@TIME@@ PT.
+**Object:** `main.tex`, md5 3b7e3393ba3e3d3abb1ca33a76d35c85 at the start and at the end; 22 pages (draft 1 of 22 December 2026, 05:34 PT). Started 22 December 2026, 05:41 PT; finished 22 December 2026, 06:14 PT.
 
 - **Verdict: ACCEPT WITH FIXES. FATAL 0, MAJOR 0, MINOR 8.**
 - All proofs are complete and correct. The fixes concern one outdated sentence on the maximum principle, credits, one support in Lemma 3.2, and wording.
@@ -13,7 +13,7 @@ Curated by Paata Ivanisvili
 
 | Statement | Verdict | What was checked |
 |---|---|---|
-| **Theorem 2(ii)** for all Y (one inequality with A∖Y and Y∖Σ) | **proof complete and correct** | First variation: ∂T_s = Z, because ∂Z = 0. The limit (3.7): ∇u_ε → 0 on Σ∖S, also on the part of Y in Σ∖S; S is a null set. At almost every x ∈ A∖Y both densities in (3.9) are o(r^n), so points of Y∩Σ are harmless. Slices: \|πz\|² + δ² < R² for \|πz\| < R₁, δ ≤ √R; the (n+1)-chain and σ_ε have image 0 under π; the graph over the disc has height o(1) < s₀; o(1) is uniform in s. θ_R → 1. Fubini with \#: H^n(A′∩B(y,s)) ≤ (1+η)ω_n s^n for all y ∈ R^d; Fatou; order of the limits ε, η, s₀, R₁, then R |
+| **Theorem 2(ii)** for all Y (one inequality with A∖Y and Y∖Σ) | **proof complete and correct** | First variation: ∂T_s = Z, because ∂Z = 0. The limit (3.7): ∇u_ε → 0 on Σ∖S, also on the part of Y in Σ∖S; S is a null set. At almost every x ∈ A∖Y both densities in (3.9) are o(r^n), so points of Y∩Σ are harmless. Slices: \|πz\|² + δ² < R² for \|πz\| < R₁, δ ≤ √R; the (n+1)-chain and σ_ε have image 0 under π; the graph over the disc has height o(1) < s₀; o(1) is uniform in s. θ_R → 1. Fubini: H^n(A′∩B(y,s)) ≤ (1+η)ω_n s^n for all y ∈ R^d; Fatou; order of the limits ε, η, s₀, R₁, then R |
 | **Theorem 4(ii)** in the uniform form (every x ∈ S, every r) | **proof complete and correct** | Lemma 7.2 with the radius r/2; distances of the projections ≥ (√3/2)s; number of s/2-separated points in a ball of radius r/2 of Π at most (1+4/ε)^(n−1) ≤ (5/ε)^(n−1) < Kε^(1−n); c = ε/8 |
 | **Theorem 4(iii)** (curves), Lemma 7.3, Proposition 7.4 | **proof complete and correct** | λ₀ is attained (both directions of Lemma 7.1(i)) and positive by Lemma 5.5; the minimum of u+λ\|y\| over S∩B̄₁ is a minimum over S; edges have length between η/K_λ and η, so t_k → ∞; the limit curve lies in the closed set S and u(γ(t)) ≤ u(x) − λ₀t; equality case |
 | **Proposition 2.1** (new wording, formula (2.3) without an auxiliary vector) | **proof complete and correct** | independence of G; P_x(f) = 0 if ∫f dμ = 0, by (2.2) and (2.3) of [Flat]; the three terms of the bound Λ; the formula for V(δ), \|V(δ)\| ≤ C; all signs in (2.4)–(2.7); properties (a)–(d) |
@@ -48,7 +48,7 @@ Independent tests (not part of any proof): `code_audit1/identities_check.py`, ou
 | Fleming 1966 | (7.4)–(7.6), (10.1); (5.7) is the slicing inequality in (C3): agree |
 | Nazarov–Tolsa–Volberg 2014; Eiderman–Nazarov–Volberg 2014; Eiderman–Nazarov 2018 | Section 10 (touching balls, two steps down); maximum principle, written for d = 2 and valid for d−1 < s < d by the concluding remarks; Conjecture 1.1 (fix 4) |
 | Fraser–Howroyd–Käenmäki–Yu; Balka–Orgoványi–Rutar | Theorem 1.1; Theorem B: agree |
-| Federer 1969, Mattila 1995 (book), Petrosyan–Shahgholian–Uraltseva 2012 | not available to me; the statements are the standard ones, numbers from memory plausible |
+| Federer 1969; Petrosyan–Shahgholian–Uraltseva 2012; Mattila 1995 (book) | the books were not available to me. 2.10.25, 4.5.6 and 4.5.11 agree with quotations in lecture notes and in arXiv:1804.11216; the case of equality is in Section 2.2 of Chapter 2 according to the table of contents and to lecture notes of the first author; Theorem 2.8 (Vitali) and Section 4.2.26 (flat chains modulo ν) from memory |
 | Simon | no work of Simon is cited in this draft |
 
 The bibliography was compared with Crossref (23 entries): no difference.

@@ -1,0 +1,5 @@
+Lemma 5.3 (a), residual: 0
+[Hx,Hy]-(Hy-Hx): 0
+[Hx,Hz]+Hx+Hz: 0
+[Hy,Hz]-(Hy-Hz): 0
+(5.2) at y, numerical difference: 1.42108547152020e-14
