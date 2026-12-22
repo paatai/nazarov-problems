@@ -1252,22 +1252,22 @@ problems:
   year: 2014
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: every finite positive measure μ without atoms whose principal-value Cauchy transform vanishes μ-almost everywhere is carried by countably many rectifiable curves and is absolutely continuous with respect to arc length; so a purely unrectifiable positive solution, or one of zero linear density, is zero. For every finite positive μ, the points of zero linear density at which the principal value equals a given holomorphic function form a μ-null set, with no curvature or maximal-function hypothesis. Positive solutions are exactly the rectifiable measures whose potential has opposite one-sided gradients. Also: complex measures with locally holomorphic phase, and all complex solutions with a finite exceptional set. Main tool: a lower bound for the integral of log|C(ν)| dν for smooth positive ν, in the spirit of Carleson and Jones–Wolff. New as far as we can tell, except for the part of μ that is absolutely continuous with respect to area. Open: general complex measures'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: for every finite complex measure ν, the points of zero linear density at which the principal-value Cauchy transform of ν exists and equals a given holomorphic function form a ν-null set, with no curvature or maximal-function hypothesis; so every complex solution is carried by a set of σ-finite length (no solution has dimension greater than one, which answers a question of Melnikov, Poltoratski and Volberg). Every finite positive measure without atoms whose principal-value Cauchy transform vanishes almost everywhere is carried by countably many rectifiable curves and is absolutely continuous with respect to arc length; the same holds for complex measures of finite upper linear density almost everywhere. Positive solutions are exactly the rectifiable measures whose potential has opposite one-sided gradients. Also: all complex solutions with a finite exceptional set. Main tools: a lower bound for the integral of log|C(ν)| dν for smooth positive ν, in the spirit of Carleson and Jones–Wolff, and a localized Radó theorem: if f is continuous and its ∂̄-derivative is a measure, then this measure does not charge the zero set of f. New as far as we can tell, except for the part of the measure that is absolutely continuous with respect to area. Open: complex measures whose upper linear density is infinite, and an intrinsic description of the rectifiable solutions'
   openness_file: catalog/openness/B_riesz.md
   target: cauchy-pv-zero-density
   progress: partial
   result: partial
-  short_title: 'Positive measures with vanishing principal-value Cauchy transform are rectifiable'
+  short_title: 'Principal-value Cauchy transform - complex measures vanish at zero linear density, and positive solutions are rectifiable'
   keywords:
   - Cauchy transform
   - principal value
   - rectifiability
   - zero linear density
+  - Radó theorem
   - subharmonic functions
   - critical measures
   - S-property
-  recorded: '2026-12-21 14:42 PT'
-  recorded_commit: 'be1a9e38'
+  recorded: '2026-12-21 16:38 PT'
 - id: N055
   slug: growth-at-infinity-of-nonzero-reflectionless-mea
   title: Growth at infinity of nonzero reflectionless measures for \(R^s\), \(1<s<d-1\)

@@ -29,3 +29,12 @@ absolutely continuous with respect to area, Theorem 1 was known (Tolsa–Verdera
 countably many rectifiable curves and are absolutely continuous with respect to arc length. Open: general complex measures; an intrinsic description of the rectifiable solutions. Paper in preparation: `paper/cauchy-pv-zero-density/`.
 
 **Addendum (14:44 PT).** Final version of `audit_hostile_A.md` (only its closing lines changed): md5 642deb08adfc64c5052d9ea81507506a.
+
+## Extension to complex measures: second check and verdict (16:38 PT)
+**The claims** (`blind_statements_B.md`): R, the localized Radó theorem; A, uniqueness at points of zero linear density for all complex measures; B, rectifiability for complex measures of finite upper linear density. They were found in the blind reconstruction A (its Section 9).
+- **Hostile checks:** paper audit 1 (`paper/cauchy-pv-zero-density/AUDIT_paper_1.md`): R, A and B VALID. Paper audit 2: R and A checked line by line, no gap.
+- **Blind reconstruction B, level 1** (bc-a77103d0; `blind_reconstruction_B.md`, md5 14e8cbff7aead173f239a7193c43bd77): **R, A and B VALID**, with own complete proofs; nothing found in print. "Without atoms" is redundant in B.
+
+**VERIFIED.** Recorded on N054, which stays partial. Consequence: no solution, complex or positive, has dimension greater than one; Melnikov, Poltoratski and Volberg had left this open (p. 291 of their paper). Open: complex solutions without atoms and with infinite upper density; an intrinsic description of the rectifiable solutions.
+
+**Paper** `paper/cauchy-pv-zero-density`: FINAL (20 pages), now for all complex measures. The two paper audits passed with fixes, all applied. The new Section 6 and the proof of Theorem 5 were read once more after the merge.

@@ -2,119 +2,113 @@ Curated by Paata Ivanisvili
 
 # STATUS — paper/cauchy-pv-zero-density
 
-**Status: draft 1, before the paper audits** (21 December 2026, PT).
+**Status: FINAL** (main theorem for all finite complex measures; both paper audits passed, all fixes applied; the second independent check of the extension passed; 21 December 2026, 16:38 PT).
 
-- Title: "Positive measures in the plane with vanishing principal-value Cauchy transform". 17 pages, `amsart`.
+- Title: "Measures in the plane with vanishing principal-value Cauchy transform". 20 pages, `amsart`.
 - Target: `targets/cauchy-pv-zero-density` (problem N054, question recorded by Jaye and Nazarov, J. Anal. Math. 135 (2018), Section 1.2).
 - Verification of the results: `targets/cauchy-pv-zero-density/AUDIT.md` (hostile audit A: VALID WITH FIXES; blind reconstruction A, level 1: C1–C6 VALID;
-  coordinator's verdict of 14:42 PT: VERIFIED). The paper itself has not been audited yet.
+  coordinator's verdict of 14:42 PT: VERIFIED). The extension to complex measures: see below.
 - Files and md5 sums:
 
 | File | md5 |
 |---|---|
-| `main.tex` (816 lines) | 3051fd27282b360789a4cde68758951c |
-| `main.pdf` (17 pages) | 1d1891cd90df95476c91f3a020edbc11 |
+| `main.tex` (888 lines) | 78abe8a98d4e89284fc1d15c75fad687 |
+| `main.pdf` (20 pages) | 80902dbe81ba69656caf2753235cd3fd |
+| `main.tex`, draft 1 (the version read by both auditors) | 3051fd27282b360789a4cde68758951c |
 
 - Compilation: `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`, three runs; no warnings, no undefined references, no overfull or underfull
   boxes. Auxiliary files removed.
 
-## Decision needed: the blind report changed after the verdict
+## Paper audits
 
-`blind_reconstruction_A.md` was edited at 14:56 PT, after the verdict (verdict version md5 107307c0c015efc8c5e070b59448898d, committed; current version md5
-017526ac0b019b53d5f7bb5dfd7a7a56, not committed). Its Section 9, item 3 used to list the localized Radó problem as open. The new Section 9 claims, with
-proofs, and marked there as not audited by anybody else:
+| Audit | Report (md5) | Verdict on draft 1 |
+|---|---|---|
+| 1 | `AUDIT_paper_1.md` (4714b99f7cf6d4292b05cd2c1e3e9a3c) | ACCEPT WITH FIXES: fatal 0, major 0, minor 11. The extension to complex measures (R, A, B): VALID |
+| 2 | `AUDIT_paper_2.md` (fa1f8d3a034d8f9957ae121220f091a7) | ACCEPT WITH FIXES: fatal 0, major 2, minor 10. The extension (R, A): checked line by line, no gap |
 
-- Theorem R: if f is continuous and ∂̄f = πν with a complex measure ν, then |ν|({f = 0}) = 0. This is statement (B) of Proposition 10.1 of the paper.
-- Theorem A: Theorem 1 of the paper holds for all finite complex measures.
-- Theorem B: Theorem 2 of the paper holds for complex measures with finite upper linear density |ν|-a.e.
+**Applied fixes.** Audit 1: M1–M11. Audit 2: M1 and m1–m10; M2 (the complex case) is the extension described below. In short: credits (Tolsa's survey of 2006, Section 5, Problem 4; Tolsa–Verdera, p. 480;
+Melnikov–Poltoratski–Volberg, p. 291; Martínez-Finkelshtein–Rakhmanov, Conjecture 5.13, Remark 5.11 and Proposition 5.23; Borcea–Bøgvad; Baryshnikov–Shapiro; Carleson's proof
+in the paper of Jones and Wolff; the unrefereed preprint on Conjecture 5.13), "solution" and the curvature are defined, the points a_k are distinct, compact support in the
+sketch of the method, the coarea formula is applied to both parts of k, a reason for the formula for N(t), order at infinity "at least" two, the solutions on the real line.
 
-The writer read these proofs line by line and found no gap. That is one reading, not a hostile audit and not a blind reconstruction, and the novelty of
-Theorem R has not been searched. So the paper does **not** claim R, A or B. It also does not say that the complex case of Theorem 1 is open or unknown, although
-the brief asked for this: Section 10.2 proves the equivalence of (A) and (B), says that (B) holds for positive measures, and ends with "We do not treat (B) for
-general complex measures here." This sentence has to be revisited when the status of the new Section 9 is settled. If R and A are confirmed, then Theorem 1 can be
-stated for complex measures, and the hypothesis on the phase in the last assertion of Theorem 4 is superfluous.
+**Overlaps and small differences from the audits.**
+- Conjecture 5.13: both audits add it, in different places. It is stated once, in Section 1.1, together with the preprint (audit 2); Section 11.3 points back to it. The class of
+  measures in the source is "positive, compact support", so "with compact support" was added and "without atoms" dropped (finite energy excludes atoms).
+- Audit 2, m8: "with compact support" was added, because Proposition 5.23 is stated for such measures.
+- Audit 2, m10: for the absolute continuity on the line the last remark in Section 5 of Melnikov–Poltoratski–Volberg is cited besides the structure theorem; it is already there.
+- Tolsa's survey was read in the author's version: item 4 of Section 5, "Vanishing Cauchy transforms", asks for a complex Borel measure ν whose principal value exists and vanishes
+  |ν|-a.e. whether ν is atomic, and notes the decomposition for positive ν.
+
+## The extension to complex measures
+
+Theorem 1 is stated for all finite complex measures. State of the verification:
+
+- Statement and proof: `targets/cauchy-pv-zero-density/blind_reconstruction_A.md` (md5 8ed37cb036b5c8bd60058cfc335adf70), Sections 9.1 (Theorem R) and 9.2 (Theorem A).
+- Hostile audit: paper audit 1, Section 2: VALID. Paper audit 2, Section 5: checked line by line, no gap.
+- Second independent check: `targets/cauchy-pv-zero-density/blind_reconstruction_B.md` (md5 4072a914b3a97e7b62a8308930094a5f): R, A and B VALID with own complete proofs, nothing found in print.
+- The text of Section 6 and of the proof of Theorem 5 (Section 7) in its present form was read line by line once more after the merge; no gap was found.
+
+**Choice between the two proofs** (`code_audit1/insert_complex.diff`, `code_audit2/complex_case.diff`). Both are the proof of Section 9 of the blind report; they differ in the organization.
+
+| Step | Audit 1 | Audit 2 | In the paper |
+|---|---|---|---|
+| Organization | localized Radó theorem on an open set, proved through an auxiliary lemma with a weight β; then Theorem 1 | equivalence (A) ⇔ (B) (Proposition 10.1), then (B) in three steps, then Theorem 1 | three steps, without the auxiliary lemma (its generality is needed only for the structure theorem of audit 1) and without the equivalence |
+| The dual measure does not charge E | density from (2.7) | density from a cut-off function | (2.7), which is shorter |
+| Duality; bounded test functions | with β | with \|f\| | with \|f\| |
+| General h | inside the smearing step | reduction to h = 0 by a complex measure on a circle | reduction to h = 0 |
+| Smearing with δ = 0 | condensed | proof of Proposition 10.1 | text of the proof of Proposition 10.1, unchanged |
+
+**Included after the merge:** the structure theorem of audit 1 (its Theorem 8, Theorem B of the blind report: rectifiability for complex measures of finite upper density) as Theorem 5, with its proof in Section 7. The later theorems move up by one number: the table below uses the numbers without it.
+
+**Consequences in the text:** Corollary 1.1 (every solution is carried by a set of σ-finite length; this answers the question in Melnikov–Poltoratski–Volberg, p. 291, for complex measures); the last assertion of
+the theorem on locally holomorphic phase is dropped, since Corollary 1.1 (b) contains it; Proposition 10.1 of draft 1 is replaced by the proof of Theorem 1; one more reference on duality (audit 1; its data
+were checked, not its text) and one on a variant of Radó's theorem (Gong–Rosay, Proposition C; read in the arXiv version). By a remark in the second check the text says that Radó's theorem itself is not a special case of Theorem 2.
 
 ## Source versions
 
-C = `constructor_A.md` (md5 32fdf1b942c64ac393d86deef7dde046); H = `audit_hostile_A.md` (md5 642deb08adfc64c5052d9ea81507506a; only its closing lines differ from
-the version of the verdict); B = `blind_reconstruction_A.md`, verdict version (md5 107307c0…). From the current version of B only one step is used: the short Fubini
-argument for the points of K in the proof of Proposition 10.1 (B, new Section 9.2).
+C = `constructor_A.md` (md5 32fdf1b942c64ac393d86deef7dde046); H = `audit_hostile_A.md` (md5 642deb08adfc64c5052d9ea81507506a); B = `blind_reconstruction_A.md` (Sections 1–8: verdict version, md5
+107307c0c015efc8c5e070b59448898d; Section 9: current version, see above).
 
 ## Map: statements of the paper → sources
 
 | Paper | Source |
 |---|---|
-| Theorem 1 | C Theorem 1; B C1 |
-| Theorem 2 | C Theorem 2; B C2 |
-| Corollary 1.1 (a), (b) | C Corollary (a), (b); B Section 2, "Consequences" |
-| Theorem 3 | C Theorem 2'; B C3 |
-| text after Theorem 3 (equilibrium, S-property, length on [0,1]) | C, paragraph after Theorem 2'; H 2.5; B Section 7, "Around C3" |
-| Theorem 4 and the example after it | C Corollary 2; B C4 |
-| Theorem 5 | C Theorem 3; B C5 |
-| text after Theorem 5 (credits) | C Section 8; H Section 5; B Section 7 |
-| Section 1.4 (method, history, novelty) | H F1–F4 and Section 5; C Section 8 (heuristic: "Credit", last sentence); B Section 7 and 1.4 |
-| Lemma 2.1, (2.6) | B (7); C (7.3) |
-| Lemma 2.1, (2.7) | elementary; used only in Proposition 10.1 |
-| Lemma 2.1, (2.8) | B 3.2, "Principal values" |
-| Lemma 3.1 (entropy inequality) | B Lemma 1 (this proof); C Lemma 1 |
-| Remark 3.2 (identity) | B, parenthesis after (1), and Section 9, item 4; C Claims A–C; H R2 |
-| Corollary 3.3, (3.9) | C Lemma 1 |
-| Corollary 3.3, (3.10) | H R3; C (3.3) |
-| Lemma 4.1, (4.4), (4.5) | B Lemma 2 and 1.3 (α), (β) |
-| Lemma 4.2 | B Lemma 2 (first part) and 1.3, "Upper bound" |
-| Section 5 (proof of Theorem 1), Remark 5.1 | B 1.3; H F5 |
-| Theorem A (Tolsa) | Tolsa, GAFA 2007, Theorem 1.1, read in the author's version; C Section 6; B Section 2; H 2.4 |
-| Lemma 6.1 | C and B, proofs of Theorem 2 / C2 |
-| Lemma 7.1 and the text after the proof of Theorem 3 | B Lemma 3, (8), (9) and the last parenthesis of Section 4 |
-| Section 8 | B Section 5; C proof of Corollary 2 |
+| Theorem 1 | B 9.2 (Theorem A); for positive measures C Theorem 1 and B C1 |
+| Corollary 1.1 (a) | audit 2, `complex_case.diff`, last paragraph (Mattila, Theorem 6.9) |
+| Corollary 1.1 (b) | B 9.2, "In particular"; the examples: C Corollary (a) |
+| Theorem 2 (localized Radó theorem) | B 9.1 (Theorem R) |
+| Theorem 3, Corollary 1.2 | C Theorem 2 and Corollary (b); B C2 |
+| Theorem 4 and the text after it | C Theorem 2'; B C3; H 2.5 |
+| Theorem 5 and the example after it | C Corollary 2; B C4 |
+| Theorem 6 and the text after it | C Theorem 3 and Section 8; B C5 and Section 7; H Section 5; audit 2, m4 and m8 |
+| Section 1.5 (method, history, novelty) | H F1–F4 and Section 5; C Section 8; B Section 7 and 1.4; audit 1, M8 and M9 |
+| Lemma 2.1, (2.6)–(2.8) | B (7) and 3.2; C (7.3) |
+| Lemma 3.1 (entropy inequality), Remark 3.2 | B Lemma 1 and Section 9, item 4; C Lemma 1, Claims A–C; H R2; audit 1, M10; audit 2, m6 |
+| Corollary 3.3 | C Lemma 1, (3.3); H R3 |
+| Lemmas 4.1, 4.2, (4.4), (4.5) | B Lemma 2 and 1.3 |
+| Proposition 5.1 (positive measures), Remark 5.2 | B 1.3; H F5; Remark 5.2 contains the first part of Section 10.2 of draft 1 |
+| Section 6 | see the table above |
+| Theorem A (Tolsa) | Tolsa, GAFA 2007, Theorem 1.1, read in the author's version |
+| Lemma 7.1 | C and B, proofs of Theorem 2 / C2 |
+| Lemma 8.1 and the text after the proof of Theorem 4 | B Lemma 3, (8), (9) |
+| Section 9 | B Section 5; C proof of Corollary 2 |
 | Theorem B (De Giorgi) | Ambrosio–Fusco–Pallara, Theorem 3.59; B 3.2; C Section 6bis |
-| Sections 9.1, 9.2, 9.3, 9.4 | B 3.1, 3.2, 3.3; C Section 6bis |
-| Remark 9.1 (compact support is automatic) | H R1 |
-| Remark 9.2 (support; more complex solutions) | C Section 6bis, "Support" and Remark (2) |
-| Section 10.1: arcsine measure; area measure; liminf; quantitative form | B C6; H R4; B Section 9, item 2; H R3 |
-| Proposition 10.1 and the text after it | B Section 9, items 1 and 3; H Section 5 (Král; Gardiner–Sjödin) |
-| Section 10.3 | C Section 7, "Open", (b) |
+| Sections 10.1–10.4 | B 3.1–3.3; C Section 6bis |
+| Remarks 10.1, 10.2 | H R1; C Section 6bis |
+| Section 11.1 | B C6 and Section 9, item 2; H R3, R4 |
+| Section 11.3 | C Section 7, "Open", (b); the solutions on the line: audit 2, m10 (`code_audit2/check_line.py`) |
 
 ## Deviations from the sources
 
-1. Lemma 3.1 assumes W = a log|z| + b + o(1) at infinity and W harmonic outside a compact set (B: equality outside a disc). So it contains both B Lemma 1 and
-   C Lemma 1. The proof integrates over the sublevel sets {W < T} instead of discs; the boundary term is (3.4).
-2. Lemma 4.1 is stated for complex measures and also for δ = 0; both are needed in Proposition 10.1.
-3. The localization in Theorem 1 is the gluing of B. The sweeping of C (Step 2), the transversality argument and the Poincaré–Hopf count of C are not used.
-4. Theorem 5: the proofs are those of B (fixed ζ instead of normal families; principal values from means over discs; short energy proof of uniqueness). The
-   description of the support is not part of the theorem; Remark 9.2 quotes it from Martínez-Finkelshtein–Rakhmanov, Lemma 5.5.
-5. Theorem 5(d) keeps the verified hypothesis "compactly supported". Remark 9.1 shows that it is automatic, with more details than H R1.
-6. Proposition 10.1: B only sketches the equivalence. The paper gives a complete proof. Added steps: zero linear density of |ν| when the Cauchy transform is
-   continuous, from (2.7); absolute convergence; the values at the points of K, needed when K has positive area.
-7. Remark 9.2: "Jordan domain with rectifiable boundary" instead of "any bounded domain with rectifiable boundary".
-8. The complex case is not called open (see "Decision needed").
-9. Not mentioned: numerics; Conjecture 5.13 of Martínez-Finkelshtein–Rakhmanov and the unrefereed 2026 preprint about it; the recent papers that H and B list as
-   having no overlap.
-
-## Points about the sources
-
-- No mathematical error was found in C, H or the verdict version of B.
-- Melnikov–Poltoratski–Volberg, Theorem 5.4: the arXiv version omits the hypothesis that the harmonic measure is absolutely continuous; the published version has it. The
-  paper quotes the published version. C is correct here.
-- C, B and the sheet do not say that the critical points in the Carleson–Jones–Wolff formula are counted with multiplicity; the paper does (1.3).
+1. Lemma 3.1 assumes W = a log|z| + b + o(1) at infinity and W harmonic outside a compact set; the proof integrates over the sublevel sets {W < T} instead of discs.
+2. Lemma 4.1 is stated for complex measures and also for δ = 0; both are needed in the proof of Theorem 1.
+3. The localization for positive measures is the gluing of B. The sweeping, the transversality argument and the Poincaré–Hopf count of C are not used.
+4. Theorem 6: the proofs are those of B; the description of the support is quoted from Martínez-Finkelshtein–Rakhmanov, Lemma 5.5. Part (d) keeps the verified hypothesis "compactly supported"; Remark 10.1 shows that it is automatic.
+5. Not mentioned: numerics; the recent papers that H and B list as having no overlap.
+6. Melnikov–Poltoratski–Volberg, Theorem 5.4: the arXiv version omits the hypothesis that the harmonic measure is absolutely continuous; the paper quotes the published version.
 
 ## Bibliography
 
-All 29 entries are cited. Volume, year and pages were checked on 21 December 2026: Crossref for most entries; title pages of the open-access files for Tolsa–Verdera,
-Jones–Poltoratski, Carleson and Alessandrini–Magnanini; Numdam for Hopf; arXiv for Cufí–Tolsa–Verdera. For Léger the last page number is taken from the bibliography
-of Tolsa 2007.
-
-- *Statements read in the source by the writer:* Tolsa 2007 (Theorem 1.1, Corollary 1.2), Tolsa–Verdera, Melnikov–Poltoratski–Volberg (published version),
-  Jones–Poltoratski (introduction), Martínez-Finkelshtein–Rakhmanov (arXiv), Carleson p. 121, Alessandrini–Magnanini (introduction; display (1.6) is not legible in the
-  text layer, so its form is taken from H), Ambrosio–Ponce–Rodiac Theorem 1.1, both papers of Rodiac (introductions), Cufí–Tolsa–Verdera, both papers of Jaye–Nazarov.
-- *Theorem numbers confirmed through quotations by other authors:* Ambrosio–Fusco–Pallara, Theorems 2.83 and 3.59.
-- *Not opened by the writer (no access or not needed); attributions as in H, B or in the papers that quote them:* Jones–Wolff ((0.1), Lemma 3.1), Wolff, Mattila (paper and
-  book), Tolsa 2000, Léger, Volberg, Stahl, Gonchar–Rakhmanov, Bergkvist–Rullgård, Hopf, Radó, Král, Gardiner–Sjödin, Evans–Gariepy.
-
-## What an auditor should check first
-
-1. Lemma 3.1: Step 1 (signs, the limit κ → 0), Step 2 (connected complement, rotation number), and the boundary term (3.4) for the o(1) version.
-2. Section 5: the constants a, M_0, M_1 do not depend on δ; the gluing; (5.3) against (5.4).
-3. Lemma 4.1, in particular (4.2) and the case δ = 0.
-4. Proposition 10.1 and Remark 9.1: here the written proofs go beyond the sources.
-5. Section 9.1, Step 1 (the identity (9.4) at fixed ζ).
+All 35 entries are cited. New against draft 1: Tolsa's survey of 2006, Borcea–Bøgvad, Baryshnikov–Shapiro, the preprint of December 2026, Khavinson, Gong–Rosay. Their data were checked on 21 December 2026 against the publishers' records or the title pages.
+The data of the other entries were checked for draft 1 and by both audits; no error. Not opened by the writers and auditors: Stahl, Gonchar–Rakhmanov,
+Léger (journal version), Mattila 1995 (quoted through Tolsa and Jones–Poltoratski), Král, Radó, Volberg, Evans–Gariepy, Khavinson.

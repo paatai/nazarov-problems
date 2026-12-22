@@ -1,0 +1,30 @@
+three points: v = (0.25707898426695014+0.5265612436831669j)  Re I_j = [1.1e-16, -5.6e-17, 2.9e-12]  masses [np.float64(0.44851187352452637), np.float64(0.30610891129856393), np.float64(0.24537921518087574)]
+  arc 0 ends at distance 3.3e-05 from v
+  arc 1 ends at distance 2.5e-05 from v
+  arc 2 ends at distance 2.2e-05 from v
+== three points (critical measure, zero of R on the support)
+  total mass 0.9999999000039661
+  max |(C mu)^2 - R| off the support: 1.52e-07
+  x=-0.7023+0.1195i  |C_eps mu(x)|, eps=1e-1..1e-4: 1.07e-01 1.05e-02 1.05e-03 1.05e-04   pi*density=1.125  sum|x-a|^-1/2=3.346
+  x=0.9444+0.1281i  |C_eps mu(x)|, eps=1e-1..1e-4: 1.08e+00 1.20e-01 1.19e-02 1.19e-03   pi*density=2.311  sum|x-a|^-1/2=5.627
+  x=0.2948+0.8532i  |C_eps mu(x)|, eps=1e-1..1e-4: 1.20e-01 1.18e-02 1.18e-03 1.18e-04   pi*density=0.765  sum|x-a|^-1/2=3.475
+four points: v = (-0.06056328551569787+0.042005028264831344j)  I/(i pi) = [np.complex128(0.45+0j), np.complex128(0.5500000000050427+5.041885960048888e-13j)]
+  halves meet with error 1.4e-10
+  halves meet with error 1.5e-10
+== four points, m1 = 0.45 (critical, not equilibrium)
+  total mass 1.0000000000050429
+  max |(C mu)^2 - R| off the support: 1.72e-10
+  x=-1.1720-0.1631i  |C_eps mu(x)|, eps=1e-1..1e-4: 4.34e-01 3.72e-02 3.71e-03 3.71e-04   pi*density=1.612  sum|x-a|^-1/2=5.206
+  x=-0.5054+0.1377i  |C_eps mu(x)|, eps=1e-1..1e-4: 8.54e-02 7.75e-03 7.75e-04 7.75e-05   pi*density=0.802  sum|x-a|^-1/2=5.056
+  x=0.5717-0.1644i  |C_eps mu(x)|, eps=1e-1..1e-4: 1.51e-01 1.40e-02 1.40e-03 1.40e-04   pi*density=1.143  sum|x-a|^-1/2=5.025
+  x=0.9091+0.1991i  |C_eps mu(x)|, eps=1e-1..1e-4: 8.60e-02 8.45e-03 8.45e-04 8.45e-05   pi*density=1.163  sum|x-a|^-1/2=4.430
+  U on the four half arcs: -0.325349 -0.325349 -0.501393 -0.501393
+== complex solution: arcsine measure and the boundary of a rectangle
+  x=0.300+0.000i  |C_eps nu(x)|, eps=1e-1..1e-4: 2.21e-02 2.20e-03 2.20e-04 2.20e-05
+  x=-0.850+0.000i  |C_eps nu(x)|, eps=1e-1..1e-4: 4.16e-01 3.71e-02 3.70e-03 3.70e-04
+  x=1.500+0.200i  |C_eps nu(x)|, eps=1e-1..1e-4: 6.11e-02 6.14e-03 6.14e-04 6.14e-05
+  x=0.400+0.800i  |C_eps nu(x)|, eps=1e-1..1e-4: 2.78e-02 2.78e-03 2.78e-04 2.78e-05
+  x=-1.400-0.100i  |C_eps nu(x)|, eps=1e-1..1e-4: 8.97e-02 9.06e-03 9.07e-04 9.07e-05
+  z=(0.2+0.4j)  |(C nu)^2 - 1/(z^2-1)| = 2.0e-15
+  z=(2+1j)  |(C nu)^2 - 1/(z^2-1)| = 8.8e-17
+  z=(-1-0.3j)  |(C nu)^2 - 1/(z^2-1)| = 4.4e-15
