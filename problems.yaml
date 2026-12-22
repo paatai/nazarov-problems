@@ -4161,7 +4161,7 @@ problems:
   - projection bodies
   - counterexample in dimension three
   recorded: '2026-12-22 00:54 PT'
-  recorded_commit: 'ecec618f'
+  recorded_commit: '941d2912'
 - id: N113
   slug: the-eighth-busemann-petty-problem
   title: the eighth Busemann–Petty problem
@@ -4213,7 +4213,7 @@ problems:
   - bodies of revolution
   - computer-assisted proof
   recorded: '2026-12-21 16:12 PT'
-  recorded_commit: 'ecec618f'
+  recorded_commit: '941d2912'
 - id: N114
   slug: gardner-s-problem-7-6-existence-constant-perimet
   title: 'Gardner''s Problem 7.6 (existence): constant perimeters of central sections'
