@@ -1,3 +1,9 @@
+## Version 1.3 (05:51 PT, 22 December 2026): dated note that Problem 1 is solved; the paper stays FINAL
+
+Problem 1 has a positive answer: at most (n-1) + C r zeros in every disc of radius r, for all n and r (`paper/exponential-polynomial-zeros`; target `exponential-sum-zeros-2`, hostile audit VALID; the new paper is draft 1). A dated paragraph after the abstract says so and lists what is superseded: Theorem D (up to the values of the constants), the statements that Problem 1 is open, and the open questions of Section 8 ((8.2) and Question 8.2, both answered positively). Theorems A, B, C and E are not superseded. One reference added, version line changed. No theorem, proof or number changed.
+**The new paragraph was not read by the paper auditors.** Exact text: `REVISIONS.md`, section "Version 1.3". The line "Problem 1 remains open" in the older entries below is out of date.
+15 pages. `main.tex` md5 `ac5b3c40519d224c9fa0212375db99a3`, `main.pdf` md5 `c1d861f0fbb91483fac98cdc5f4adda7`.
+
 ## Version 1.2 (01:03 PT, 22 December 2026): a statement on matrix integrals that would settle Problem 1 is cited; the paper stays FINAL
 
 By Theorem E, a theorem stated by J. Novak (arXiv:2203.10746v1, 2022, Theorem 1.2: the HCIZ integral has no zeros in a complex neighbourhood of 0 of the natural size, uniformly in n) would give a positive answer to Problem 1. Its proof is written there for Taylor coefficients of order at most n; the extension to orders up to a constant times n^2 (Section 4.7 there) is described as a mechanism, and we could not complete it. So Problem 1 is still called open. The last paragraph of the subsection on known results says so; one reference added. (Version 1.1 is the credit correction of 20 December 2026.)

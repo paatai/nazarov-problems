@@ -1,0 +1,82 @@
+diff -ru a/code/cleared_zones.py b/code/cleared_zones.py
+--- a/code/cleared_zones.py
++++ b/code/cleared_zones.py
+@@ -1,5 +1,5 @@
+ # Curated by Paata Ivanisvili
+-"""Evidence for the remark on critical chains (Section 8).  Floating point; not used in any proof.
++"""Evidence for the remark on critical chains (Section 9).  Floating point; not used in any proof.
+ 
+ S = {1/2, 3/2, ..., L - 1/2}; all integers in [-g, L + g], g = delta * L, are free.  Among all systems Psi_lambda (lambda in S) of
+ functions sum_n x_n e(-n t), n in [-g, L + g], that are biorthogonal to the exponentials with frequencies in S and vanish at +-1/2,
+diff -ru a/code/free_points.py b/code/free_points.py
+--- a/code/free_points.py
++++ b/code/free_points.py
+@@ -1,5 +1,5 @@
+ # Curated by Paata Ivanisvili
+-"""Evidence for the remark on critical chains (Section 8).  Floating point; not used in any proof.
++"""Evidence for the remark on critical chains (Section 9).  Floating point; not used in any proof.
+ 
+ S = {1/2, 3/2, ..., L - 1/2} lies between two runs of integers; the free integers are 0, 1, ..., L.  Psi_lambda (lambda in S) is the
+ unique function sum_{0<=n<=L} x_n e(-n t) with int_I Psi_lambda(t) e(mu t) dt = delta_{lambda mu} for mu in S and Psi_lambda(+-1/2) = 0.
+diff -ru a/main.tex b/main.tex
+--- a/main.tex
++++ b/main.tex
+@@ -38,7 +38,7 @@
+ \keywords{Littlewood problem, McGehee--Pigno--Smith inequality, non-harmonic trigonometric polynomials, Ingham's inequality, biorthogonal functions, Riesz sequences of exponentials}
+ 
+ \begin{abstract}
+-Let $\lambda_1<\dots<\lambda_N$ be real numbers and $f(t)=\sum_ja_je^{2\pi i\lambda_jt}$ with complex coefficients. McGehee, Pigno and Smith proved that $\int_{-1/2}^{1/2}|f|\ge c\sum_j|a_j|/j$ if the $\lambda_j$ are integers. Nazarov proved the same inequality on every interval of length $\Delta>1$ for real frequencies with $\lambda_{j+1}-\lambda_j\ge1$, and he asked whether $\Delta=1$ is allowed. We show first that a lower $L^2$ bound of Ingham's type for the exponentials on one interval implies the $L^1$ inequality on every longer interval with the same centre, with a constant that is explicit up to an absolute factor. This gives a short proof of Nazarov's theorem, and it allows us to replace the condition on the gaps by a condition on the density of the frequencies. At the critical length $\Delta=1$ we prove the inequality for all complex coefficients, with a uniform constant, if for some real $\theta$ the frequencies outside $\theta+\mathbb Z$ form blocks that are short or locally sparser than the integers. The frequencies in $\theta+\mathbb Z$ are arbitrary, and boundedly many long runs in other cosets of $\mathbb Z$ may be added. We also prove the inequality for arbitrary real frequencies and intervals of every length if the coefficients lie in a half-plane; in particular $\int_{-1/2}^{1/2}|\sum_{j\le N}e^{2\pi i\lambda_jt}|\,dt\ge c\log N$. For general frequencies and coefficients Nazarov's question remains open. We describe what a counterexample would have to contain and the simplest case that we cannot decide.
++Let $\lambda_1<\dots<\lambda_N$ be real numbers and $f(t)=\sum_ja_je^{2\pi i\lambda_jt}$ with complex coefficients. McGehee, Pigno and Smith proved that $\int_{-1/2}^{1/2}|f|\ge c\sum_j|a_j|/j$ if the $\lambda_j$ are integers. Nazarov proved the same inequality on every interval of length $\Delta>1$ for real frequencies with $\lambda_{j+1}-\lambda_j\ge1$, and he asked whether $\Delta=1$ is allowed. We show first that a lower $L^2$ bound of Ingham's type for the exponentials on one interval implies the $L^1$ inequality on every longer interval with the same centre, with a constant that is explicit up to an absolute factor. This gives a short proof of Nazarov's theorem, and it allows us to replace the condition on the gaps by a condition on the density of the frequencies. At the critical length $\Delta=1$ we prove the inequality for all complex coefficients, with a uniform constant, if for some real $\theta$ the frequencies outside $\theta+\mathbb Z$ form blocks that are short or locally sparser than the integers. The frequencies in $\theta+\mathbb Z$ are arbitrary, and boundedly many long runs in other cosets of $\mathbb Z$ may be added. We also prove the inequality for arbitrary real frequencies and intervals of every length if the arguments of the nonzero coefficients lie in a fixed arc of length less than $\pi$; in particular $\int_{-1/2}^{1/2}|\sum_{j\le N}e^{2\pi i\lambda_jt}|\,dt\ge c\log N$. For general frequencies and coefficients Nazarov's question remains open. We describe what a counterexample would have to contain and the simplest case that we cannot decide.
+ \end{abstract}
+ 
+ \maketitle
+@@ -58,7 +58,7 @@
+ \end{equation}
+ for all $1$-separated sets, and that this is false for $T=1$ (see \cite[Section~2.2]{JS}). For arbitrary real frequencies Hudson and Leckband \cite{HL} proved \eqref{eq:mps} with the mean $\lim_{T\to\infty}\frac1T\int_{-T/2}^{T/2}$ in place of the integral over $I$.
+ 
+-In the companion paper \cite{Iv} we proved \eqref{eq:mps} for $1$-separated sets that are unions of boundedly many pieces of cosets of $\Z$. Here we prove results of three kinds. We show that $L^2$ bounds imply $L^1$ bounds on slightly longer intervals (Section~\ref{ss:L2L1}). We prove \eqref{eq:mps} for all complex coefficients and larger classes of $1$-separated sets, in which the number of pieces is not bounded (Section~\ref{ss:critical}). And we prove it for all sets of frequencies if the coefficients lie in a half-plane (Section~\ref{ss:halfplane}). In general the question remains open. What our results say about a possible counterexample is collected in Section~\ref{ss:counter}.
++In the companion paper \cite{Iv} we proved \eqref{eq:mps} for $1$-separated sets that are unions of boundedly many pieces of cosets of $\Z$. Here we prove results of three kinds. We show that $L^2$ bounds imply $L^1$ bounds on slightly longer intervals (Section~\ref{ss:L2L1}). We prove \eqref{eq:mps} for all complex coefficients and larger classes of $1$-separated sets, in which the number of pieces is not bounded (Section~\ref{ss:critical}). And we prove it for all sets of frequencies if the arguments of the nonzero coefficients lie in a fixed arc of length less than $\pi$ (Section~\ref{ss:halfplane}). In general the question remains open. What our results say about a possible counterexample is collected in Section~\ref{ss:counter}.
+ 
+ \subsection{\texorpdfstring{From $L^2$ to $L^1$}{From L2 to L1}}\label{ss:L2L1}
+ 
+@@ -146,11 +146,11 @@
+ \]
+ \end{theorem}
+ 
+-No separation is assumed. If the arguments of the nonzero $a_j$ lie in an arc of length $2\alpha<\pi$, then the right-hand side is at least $c_2L\cos\alpha\sum_j|a_j|/j$ for a suitable $\omega$. For $L=1$ and $a_j=1$ we obtain Littlewood's inequality for real frequencies at the critical length,
++No separation is assumed. If the arguments of the nonzero $a_j$ lie in an arc of length $2\alpha<\pi$, then the right-hand side is at least $c_2L\cos\alpha\sum_j|a_j|/j$ for a suitable $\omega$. Real coefficients of both signs satisfy the hypothesis with $\omega=i$, but then the right-hand side is $0$. For $L=1$ and $a_j=1$ we obtain Littlewood's inequality for real frequencies at the critical length,
+ \[
+ \int_I\Bigl|\sum_{j=1}^Ne(\lambda_jt)\Bigr|\dd\ \ge\ c_2\log N\qquad\text{for all real }\lambda_1<\dots<\lambda_N .
+ \]
+-The order $\log N$ is right even for $1$-separated sets: by \cite[Theorem~1.2]{Iv} the integral is at most $\frac2{\pi^2}\log N+O(\log\log N)$ for the frequencies $\lambda_j=(2-\frac2{\log N})j$. For nonnegative coefficients, Theorem~\ref{thm:main3} with $L=1$ does not follow from Nazarov's theorem by a comparison of intervals. By \cite[Theorem~5]{BR} there are, for every $\eps>0$, sums $f$ with nonnegative coefficients and $1$-separated frequencies such that $\int_{|t|\le1/2}|f|\le\eps\int_{|t|\le1}|f|$. For even powers and nonnegative coefficients Weber \cite[Theorem~1]{We} proved that $\frac1{2T}\int_{-T}^T|f|^{2q}\dd\ge c_q(\sum_ja_j^2)^q$ for all $T>0$ and all real frequencies. For $L<1$ Theorem~\ref{thm:main3} does not extend to all complex coefficients, not even for integer frequencies. Indeed, for $\lambda_j=j$ and $a_j=(-1)^{j-1}\binom n{j-1}$, $1\le j\le n+1$, the integral is at most $(2\sin\frac{\pi L}2)^n$, while $\sum_j|a_j|/j=(2^{n+1}-1)/(n+1)$.
++The order $\log N$ is right even for $1$-separated sets: by \cite[Theorem~1.2]{Iv} the integral is at most $\frac2{\pi^2}\log N+O(\log\log N)$ for the frequencies $\lambda_j=(2-\frac2{\log N})j$. For nonnegative coefficients, Theorem~\ref{thm:main3} with $L=1$ does not follow from Nazarov's theorem by a comparison of intervals. By \cite[Theorem~5]{BR} there are, for every $\eps>0$, sums $f$ with nonnegative coefficients and $1$-separated frequencies such that $\int_{|t|\le1/2}|f|\le\eps\int_{|t|\le1}|f|$. (Take gaps at least $2$ and the set $\frac14<|t|\le\frac12$ there, and replace $t$ by $\frac t2$.) For even powers and nonnegative coefficients Weber \cite[Theorem~1]{We} proved that $\frac1{2T}\int_{-T}^T|f|^{2q}\dd\ge c_q(\sum_ja_j^2)^q$ for all $T>0$ and all real frequencies. For $L<1$ Theorem~\ref{thm:main3} does not extend to all complex coefficients, not even for integer frequencies. Indeed, for $\lambda_j=j$ and $a_j=(-1)^{j-1}\binom n{j-1}$, $1\le j\le n+1$, the integral is at most $(2\sin\frac{\pi L}2)^n$, while $\sum_j|a_j|/j=(2^{n+1}-1)/(n+1)$.
+ 
+ \subsection{What a counterexample must contain}\label{ss:counter}
+ 
+@@ -596,7 +596,7 @@
+ Is there $c>0$ such that \eqref{eq:mps} holds with this $c$ for all $n$, $\Lambda=\Lambda_n$, and all complex $a_j$?
+ \end{question}
+ 
+-The sets $\Lambda_n$ are $1$-separated. Every coset of $\Z$ is avoided by unboundedly many long lattice runs of $\Lambda_n$, so Theorem~\ref{thm:main2} gives no uniform constant. Proposition~\ref{prop:run} gives the constant $c/n$, where $n$ is about $\log_2N$. For coefficients in a half-plane the answer is positive by Theorem~\ref{thm:main3}.
++The sets $\Lambda_n$ are $1$-separated. Every coset of $\Z$ is avoided by unboundedly many long lattice runs of $\Lambda_n$, so Theorem~\ref{thm:main2} gives no uniform constant. Proposition~\ref{prop:run} gives the constant $c/n$, where $n$ is about $\log_2N$. If the arguments of the nonzero coefficients lie in a fixed arc of length less than $\pi$, the answer is positive by Theorem~\ref{thm:main3}.
+ 
+ The method of Section~\ref{s:dual} cannot work for these sets. If there were functions as in \eqref{eq:Psi} for $\Lambda_0=\Lambda=\Lambda_n$, or for translates of these sets, with $C_0$ independent of $n$, then Remark~\ref{rem:L2} would give a lower $L^2$ bound on $I$ that is uniform in $n$. There is no such bound. To see this, consider sums over the $i$-th and the $(i+1)$-st block only. If $\lambda$ and $\mu$ have the distances $x$ and $y$ from the ends of these blocks at the common junction, then $\lambda-\mu=x+y+g$ with $g\in\{\frac32,\frac52\}$ and $\int_Ie((\lambda-\mu)t)\dd=\pm\frac{(-1)^{x+y}}{\pi(x+y+g)}$. So the Gram matrix of these exponentials has the form $\bigl(\begin{smallmatrix}1&T\\T^*&1\end{smallmatrix}\bigr)$, and up to signs $T$ is a finite section of the Hilbert matrix $\frac1\pi(\frac1{x+y+g})_{x,y\ge0}$, whose norm is $1$. Hence the smallest eigenvalue tends to $0$ as $i\to\infty$. This is the mechanism of Ingham's example \cite{In1}. A jump by $\frac12$ is critical for $L^2$ methods, and it is not clear whether it is critical for the $L^1$ inequality.
+ 
+@@ -615,7 +615,7 @@
+ S.~A.~Avdonin, \emph{On the question of Riesz bases of exponential functions in $L^2$}, Vestnik Leningrad. Univ. \textbf{13} (1974), 5--12 (Russian); English transl., Vestnik Leningrad Univ. Math. \textbf{7} (1979), 203--211.
+ 
+ \bibitem[BR]{BR}
+-A.~Bonami and Sz.~Gy.~R\'ev\'esz, \emph{Failure of Wiener's property for positive definite periodic functions}, C. R. Math. Acad. Sci. Paris \textbf{346} (2008), no.~1--2, 39--44; arXiv:0711.0676.
++A.~Bonami and Sz.~Gy.~R\'ev\'esz, \emph{Failure of Wiener's property for positive definite periodic functions}, C. R. Math. Acad. Sci. Paris \textbf{346} (2008), no.~1--2, 39--44; arXiv:0711.0676 (numbering as in the arXiv version).
+ 
+ \bibitem[HL]{HL}
+ S.~Hudson and M.~Leckband, \emph{Hardy's inequality and fractal measures}, J. Funct. Anal. \textbf{108} (1992), no.~1, 133--160.
+@@ -651,7 +651,7 @@
+ F.~L.~Nazarov, \emph{On a proof of the Littlewood conjecture by McGehee, Pigno and Smith}, Algebra i Analiz \textbf{7} (1995), no.~2, 106--120 (Russian); English transl., St. Petersburg Math. J. \textbf{7} (1996), no.~2, 265--275.
+ 
+ \bibitem[We]{We}
+-M.~Weber, \emph{On mean values of Dirichlet polynomials}, Math. Inequal. Appl. \textbf{14} (2011), no.~3, 529--534; arXiv:0907.4767.
++M.~Weber, \emph{On mean values of Dirichlet polynomials}, Math. Inequal. Appl. \textbf{14} (2011), no.~3, 529--534; arXiv:0907.4767 (numbering as in the arXiv version).
+ 
+ \end{thebibliography}
+ 

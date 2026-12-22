@@ -3,7 +3,7 @@ Curated by Paata Ivanisvili
 # Hostile audit A — `busemann-k-intersection-2`, part 1 (problem N118)
 
 Audited file: `constructor_A.md`, md5 8f9791760284d94a0505cd8af79c22b7 (frozen 05:13 PT; the version of 05:11 PT, md5 0f1b46c3…, differs only by two added lines on numerics in Section 7).
-Audit of 22 December 2026, 05:12–@@END@@ PT. No `blind_*` file of the target was opened. Notation of the audited file: S = S^{n−1}, F = ‖x‖_K^{−n+k}, W = F^, k = (n−β)/2, σ = normalized measure.
+Audit of 22 December 2026, 05:12–05:51 PT. No `blind_*` file of the target was opened. Notation of the audited file: S = S^{n−1}, F = ‖x‖_K^{−n+k}, W = F^, k = (n−β)/2, σ = normalized measure.
 
 ## 1. Verdicts
 
@@ -69,7 +69,11 @@ that is, ‖ρ_N‖_n^{m} ≤ C‖ρ_K‖_n^{2(n−k)}, with equality for balls.
 
 ## 5. Numerical checks (`code_audit_A/`, independent of the author's code)
 
-@@NUM@@
+- `lemma1_plane.py`: Lemma 1 for n = 2, β = 0.5, 1, 1.4, 1.8, a non-round body M and two functions f (one with sign changes of f and W). q(W,v_M) by quadrature over S×ℝ² agrees with 2∫f²ψ_M to a relative error ≤ 2·10⁻⁷. This tests the constant γ_β, the normalization of the Fourier transform and the factor 2.
+- `revolution_52.py`: bodies of revolution, (n,k) = (5,2), (7,3), (5,1.8), (5,2.3), (3,1), (3,0.75), (6,2.5), 60 even harmonics, 400 random bodies each, F^ with sign changes in up to 213 of 400. Ellipsoids: equality in Theorem A up to 10⁻¹⁴. Theorem A, A3 and Theorem B hold in every case.
+- `adversary.py`: local ascent of the left side of Theorem A′ from random starts, in the plane (all even f, k = 0.25, 0.5, 0.75) and for zonal f in (5,2) and (7,3), positive and signed f. All ascents end at values ≤ 1 (up to rounding). It also checks γ_{2j}m_j² < 1 for n ≤ 40, j < 200 on a grid in k (maximum 0.999995).
+- `theoremB_allk.py`: Section 4.3 for (5,2), (7,2), (8,3), (9,2), (9,4), (10,3), (10,4), (11,4), 120 bodies each: T_m[ρ_L^{2k}] > 0 whenever I_kK exists, and the volume inequality holds in every case.
+The conjecture itself held in all tests.
 
 ## 6. Literature
 

@@ -1,0 +1,5 @@
+2500 configurations, 90 of them with (4.1); no violation
+(i)   largest mean number of holes with k>=3, divided by 4N|F|: 0.323  (proof: <= 1)
+(ii)  largest probability of an outermost hole / (4|X_(2 eps w) cap A_w|/w): 1.000  (proof: <= 1)
+(iii) smallest share of good dilations under (4.1): 1.000  (proof: >= 1/4)
+window: largest min_w |Y cap A_w| / |Y| = 0.176  (proof: <= 2/3)

@@ -102,9 +102,9 @@ There are an origin-symmetric convex body of revolution $K\subset\R^3$, whose bo
 At the unit ball there is no such function $g$. There the derivative is $-\int_{\Sp\cap u^\perp}g$, and the Funk transform is injective on even functions.
 
 \subsection{What was known, and what remains true}\label{ss:known}
-\emph{Near the ball.} Let $\rho_1,\rho_2\in C^2(\Sp)$ be the radial functions of two origin-symmetric star bodies, and suppose that the norms of their gradients and Hessians on $\Sp$ are at most $\frac1{10}\min(\min\rho_1,\min\rho_2)$. If the central sections of the bodies have equal perimeters, then the bodies coincide \cite[Theorem~A]{P1}. So the pairs in Theorem~\ref{t:main} are not close to balls in $C^2$; in our construction they look like long cylinders. Rusu \cite[Theorem~7]{Rus08} proved earlier that analytic one-parameter families that start at the ball and keep the perimeters are constant.
+\emph{Near the ball.} Let $\rho_1,\rho_2\in C^2(\Sp)$ be the radial functions of two origin-symmetric star bodies, and suppose that the norms of their gradients and Hessians on $\Sp$ are at most one tenth of the smaller one of the numbers $\min\rho_1$ and $\min\rho_2$. If the central sections of the bodies have equal perimeters, then the bodies coincide \cite[Theorem~A]{P1}. So the pairs in Theorem~\ref{t:main} are not close to balls in $C^2$; in our construction they look like long cylinders. Rusu \cite[Theorem~7]{Rus08} proved earlier that analytic one-parameter families that start at the ball and keep the perimeters are constant.
 
-\emph{Near generic bodies.} The situation in Theorem~\ref{t:first} is exceptional. For an open and dense set of smooth bodies $K$ of positive curvature there is no such function $g$, and two bodies that are close enough to such a body $K$ and have equal perimeters of central sections coincide (Proposition~\ref{p:generic}).
+\emph{Near generic bodies.} The situation in Theorem~\ref{t:first} is exceptional. For an open and dense set of smooth bodies $K$ of positive curvature there is no such function $g$, and two bodies whose gauge functions are close enough to the one of such a body $K$ in some $C^k$ norm coincide if their central sections have equal perimeters (Proposition~\ref{p:generic}).
 
 \emph{Bodies of revolution.} Howard, Nazarov, Ryabogin and Zvavitch \cite{HNRZ} proved uniqueness in the class of origin-symmetric star bodies of revolution with $C^1$ radial functions; the preprint is unpublished, and we rely on the reports in \cite[\S3]{RYZ13} and \cite[p.~12]{Gar26} (\cite[\S1]{Yas10} mentions only the case in which one of the bodies is a ball). For smooth bodies of positive curvature with the same axis there is a short proof in Lemma~\ref{l:mode0}. By Theorem~\ref{t:main}(a), a body of revolution is not determined among all origin-symmetric convex bodies.
 
@@ -115,6 +115,8 @@ At the unit ball there is no such function $g$. There the derivative is $-\int_{
 \emph{Without symmetry.} For convex bodies that contain the origin but are not symmetric the answer was known to be negative, also for \eqref{e:RYZ} with all $i\le k\le n-1$ \cite[Theorem~2.4]{RY13}. There the two bodies have the same pairs of values $\{\rho(\theta),\rho(-\theta)\}$ of the radial functions, a construction that gives nothing for symmetric bodies.
 
 \emph{Largest perimeters.} Instead of the central sections one can consider, for each $u$, the largest perimeter of a section orthogonal to $u$. According to an unrefereed manuscript \cite{He26} there are bodies without a centre of symmetry, arbitrarily close to the ball, for which this function is constant; the proof also uses a weighted circle transform and the Nash--Moser theorem.
+
+\emph{Comparison.} If the perimeters of all central sections of $K$ are smaller than those of $L$, then the surface area of $K$ can still be larger than that of $L$; this is a special case of a result in the unrefereed preprint \cite[Corollary~1.2]{Tao26} on problems of Busemann--Petty type. It does not concern the case of equality.
 
 \emph{Weighted transforms.} Weighted Radon transforms with smooth positive weights need not be injective; Boman \cite{Bom93} gave an example for lines in the plane. Theorem~\ref{t:first} shows that this happens on the sphere for weights that come from convex bodies.
 
@@ -321,7 +323,7 @@ with $\omega=\omega_{\Gamma_\tau+g}$. This weight is invariant under $\Sigma$ an
 \begin{equation}\label{e:low}
 \nr g0+|\mu|\le C\big(\nr f{1/2}+|\ee|\big)\qquad\text{if }\mathbf B_\omega(g,\mu)=(f,\ee).
 \end{equation}
-We also assume that $\delta_2$ is so small that the estimate of Lemma~\ref{l:elliptic}(ii), with $\mathcal K=\{\omega_1\}$, holds for these $\omega$. If $f$ is smooth, then $g$ is smooth by Lemma~\ref{l:elliptic}(i). We claim that for every $k\in\N$ and smooth $f$
+We also assume that $\delta_2$ is so small that these $\omega$ are positive and satisfy the estimate of Lemma~\ref{l:elliptic}(ii) with $\mathcal K=\{\omega_1\}$. If $f$ is smooth, then $g$ is smooth by Lemma~\ref{l:elliptic}(i). We claim that for every $k\in\N$ and smooth $f$
 \begin{equation}\label{e:tame}
 \nr gk+|\mu|\le C_k\Big(\nr f{k+1/2}+|\ee|+\nr\omega{C^{m_0+k}}\big(\nr f{1/2}+|\ee|\big)\Big).
 \end{equation}
@@ -942,7 +944,7 @@ Let $\mathbf A_j(\tau)=\T_{\omega_{\Gamma_\tau}}|\cM_j$.
 \end{equation}
 If $\eps$ is small, then $\Gamma_\tau+g\in\cG$. Let $K_1$ and $K_2$ be the bodies with the gauge functions $\Gamma_\tau$ and $\Gamma_\tau+g$. Then $K_1$ is a body of revolution, $\per_{K_1}=\per_{K_2}$, and $K_1\ne K_2$ since $g\ne0$.
 
-Suppose that $K_2$ is invariant under all rotations about a line. This line contains the centroid of $K_2$, which is the origin; let it be $\R e$, $|e|=1$. If $e=\pm e_3$, then $\Gamma_\tau$ and $\Gamma_\tau+g$ belong to $\cGr$, and Lemma~\ref{l:mode0}(i) gives $g=0$, a contradiction. Let $e\ne\pm e_3$. Since $g\in X_n$, $K_2$ is invariant under the rotation $R_{2\pi/n}$. As $n\ge4$, the lines $\R e$ and $\R R_{2\pi/n}e$ are different, and $K_2$ is invariant under all rotations about both of them. These rotations generate the group of all rotations. So $K_2$ is a ball with centre $0$; in particular, it is invariant under the rotations about $\R e_3$, and we get the same contradiction as before. Hence $K_2$ is not a body of revolution.
+Suppose that $K_2$ is invariant under all rotations about a line. This line contains the centroid of $K_2$, which is the origin; let it be $\R e'$, $|e'|=1$. If $e'=\pm e_3$, then $\Gamma_\tau$ and $\Gamma_\tau+g$ belong to $\cGr$, and Lemma~\ref{l:mode0}(i) gives $g=0$, a contradiction. Let $e'\ne\pm e_3$. Since $g\in X_n$, $K_2$ is invariant under the rotation $R_{2\pi/n}$. As $n\ge4$, the lines $\R e'$ and $\R R_{2\pi/n}e'$ are different, and $K_2$ is invariant under all rotations about both of them. These rotations generate the group of all rotations. So $K_2$ is a ball with centre $0$; in particular, it is invariant under the rotations about $\R e_3$, and we get the same contradiction as before. Hence $K_2$ is not a body of revolution.
 
 The pair $(K_1,K_2)$ determines $\Gamma_\tau$ and $g$, so by \eqref{e:final} different values of $\eps$ give different pairs. For small $\eps$ the gauge functions of $K_1$ and $K_2$ are close to each other in $C^m(\Sp)$.
 
@@ -1017,6 +1019,9 @@ D.~Ryabogin, V.~Yaskin and A.~Zvavitch, \emph{Harmonic analysis and uniqueness q
 
 \bibitem[SSV12]{SSV12}
 R.~L. Schilling, R.~Song and Z.~Vondra\v{c}ek, \emph{Bernstein Functions: Theory and Applications}, 2nd ed., De Gruyter Stud. Math. \textbf{37}, De Gruyter, Berlin, 2012.
+
+\bibitem[Tao26]{Tao26}
+J.~Tao, \emph{On the Busemann--Petty problem for quermassintegrals}, unrefereed preprint, December~20, 2026, arXiv:2612.32832.
 
 \bibitem[Yas10]{Yas10}
 V.~Yaskin, \emph{On perimeters of sections of convex polytopes}, J. Math. Anal. Appl. \textbf{371} (2010), no.~2, 447--453.

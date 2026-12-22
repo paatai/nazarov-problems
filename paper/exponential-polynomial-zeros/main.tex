@@ -120,7 +120,7 @@ Let $N$ be the number of zeros in a disc of radius $r$ of an exponential polynom
 
 For small discs one can ask for the exact bound $n-1$. Hayman \cite[Theorem~7]{Ha} proved $N\le n-1$ for $\Delta r<0.025$. According to \cite[p.~28]{vdP}, Voorhoeve showed the same for $\Delta r<\frac18$ and $n>4$. In \cite{ESZ} it is proved for $\Delta r\le0.3358$ and all $n$.
 
-So the bound $(n-1)+O(\Delta r)$ was known for frequencies on a curve of length $O(\Delta)$ and for zeros on a line, and for general frequencies the known bounds had a factor larger than $1$ in front of $n-1$ or a factor $\sqrt n$ in front of $\Delta r$. As far as we know, Theorem~\ref{thm:main} and Corollaries~\ref{cor:problem}--\ref{cor:sets} are new.
+So the bound $(n-1)+O(\Delta r)$ was known for frequencies on a curve of length $O(\Delta)$ and for zeros on a line, and for general frequencies the known bounds had a factor larger than $1$ in front of $n-1$ or a factor $\sqrt n$ in front of $\Delta r$. As far as we know, Theorem~\ref{thm:main} and Corollaries~\ref{cor:problem}--\ref{cor:sets} are new. The new point is the form of the bound: with our value $C=3500$, the bounds of Tijdeman, Waldschmidt and Voorhoeve are numerically better than Theorem~\ref{thm:main} if $\Delta r\ge n/1500$.
 
 \subsection{The idea of the proof}\label{ss:idea}
 Suppose that $p$ vanishes at $N$ points $z_1,\dots,z_N$ of a disc of radius $r$. Let $B(z)=\prod_{j=1}^N(z-z_j)$ and $p=Bh$. By Newton's interpolation formula, $h(w)$ is the $N$-th divided difference of $p$ at $z_1,\dots,z_N,w$. By the Hermite--Genocchi formula it is an average of the derivative $p^{(N)}$ over the convex hull of these points. Since $Q(D)p=0$, all derivatives of $p$ are combinations of $p,p',\dots,p^{(n-1)}$. This gives a formula
@@ -339,7 +339,7 @@ Problem~1 arose in connection with \eqref{eq:TN}. The proof of \eqref{eq:TN} for
 \end{remark}
 
 \begin{remark}[the companion paper]\label{rem:esz}
-The paper \cite{ESZ} contains partial results on Problem~1, which it calls open. Theorem~\ref{thm:main} supersedes the following parts of it: Theorem~D there (the bound $(1+\eps)(n-1)+C(\eps)\Delta r$, which is due to Tijdeman), the reduction in Proposition~8.1 there, the open question (8.2) there on the number of zeros in unit discs, and Question~8.2 there. By Theorem~\ref{thm:main} both questions have a positive answer. The other results of \cite{ESZ} do not follow from Theorem~\ref{thm:main}. They are a disc of radius $0.3358/\Delta$ with at most $n-1$ zeros, better bounds near a zero of order $n-1$ or near a tight cluster of $n-1$ zeros, and a criterion for common zeros in terms of a matrix integral.
+The paper \cite{ESZ} contains partial results on Problem~1, which it calls open. Up to the values of the constants, Theorem~\ref{thm:main} supersedes the following parts of it: Theorem~D there (the bound $(1+\eps)(n-1)+C(\eps)\Delta r$, which is due to Tijdeman), the reduction in Proposition~8.1 there, the open question (8.2) there on the number of zeros in unit discs, and Question~8.2 there. By Theorem~\ref{thm:main} both questions have a positive answer. The other results of \cite{ESZ} do not follow from Theorem~\ref{thm:main}. They are a disc of radius $0.3358/\Delta$ with at most $n-1$ zeros, better bounds near a zero of order $n-1$ or near a tight cluster of $n-1$ zeros, and a criterion for common zeros in terms of a matrix integral.
 \end{remark}
 
 \subsection{An open question}\label{ss:open}

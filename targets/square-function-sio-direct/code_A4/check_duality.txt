@@ -1,0 +1,15 @@
+null form                  sides (1, 1, 1): values -2.35159e-08 -2.35159e-08 -2.35159e-08  sum -7.055e-08  sum/p_s -0.000000
+null form                  sides (1, 1.3, 1.7): values  1.29410e-01 -9.22119e-02 -3.71979e-02  sum  6.467e-08  sum/p_s  0.000000
+null form                  sides (1, 0.8, 0.6): values -1.77590e-01 -6.07246e-01  7.84836e-01  sum  1.031e-06  sum/p_s  0.000000
+null form                  sides (1, 2, 2.4): values  3.96945e-02 -4.53401e-02  5.64553e-03  sum -9.925e-08  sum/p_s -0.000001
+null form                  sides (1.5, 0.7, 1.1): values -3.55001e-01 -1.35014e-01  4.90013e-01  sum -2.222e-06  sum/p_s -0.000006
+VL_0                       sides (1, 1, 1): values  1.48489e+00  1.48489e+00  1.48489e+00  sum  4.455e+00  sum/p_s  2.969775
+VL_0                       sides (1, 1.3, 1.7): values  3.16488e-02  3.77670e-01  6.12920e-01  sum  1.022e+00  sum/p_s  2.969775
+VL_0                       sides (1, 0.8, 0.6): values  5.02697e+00  2.95603e+00  6.78855e-01  sum  8.662e+00  sum/p_s  2.969776
+VL_0                       sides (1, 2, 2.4): values -2.49737e-02  5.83106e-02  2.39678e-01  sum  2.730e-01  sum/p_s  2.969767
+VL_0                       sides (1.5, 0.7, 1.1): values  4.17354e-01  1.16536e+00 -4.27339e-01  sum  1.155e+00  sum/p_s  2.969750
+positive form of order 5   sides (1, 1, 1): values  1.48489e+00  1.48489e+00  1.48489e+00  sum  4.455e+00  sum/p_s  2.969775
+positive form of order 5   sides (1, 1.3, 1.7): values  2.25764e-01  2.39352e-01  5.57123e-01  sum  1.022e+00  sum/p_s  2.969775
+positive form of order 5   sides (1, 0.8, 0.6): values  4.76058e+00  2.04516e+00  1.85611e+00  sum  8.662e+00  sum/p_s  2.969776
+positive form of order 5   sides (1, 2, 2.4): values  3.45680e-02 -9.69956e-03  2.48146e-01  sum  2.730e-01  sum/p_s  2.969766
+positive form of order 5   sides (1.5, 0.7, 1.1): values -1.15148e-01  9.62839e-01  3.07681e-01  sum  1.155e+00  sum/p_s  2.969742

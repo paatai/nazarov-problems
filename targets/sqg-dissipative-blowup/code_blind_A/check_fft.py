@@ -3,7 +3,8 @@
 (B) steady state: u.grad theta = 0 for that theta (integer xi); with |eta| != |xi| it is not 0.
 (C) theta'=chi cos(xi.x), theta''=-c kappa cos(xi^perp.x): the interaction term, divided by c|xi|, is O(1/(|xi| lambda)).
 (D) self-interaction of a packet divided by |xi| is O(1/(|xi| l)).
-(E) growth: a small packet with xi parallel to e_1 in the flow of theta_1=cos x_1-c cos x_2: |grad| grows like cosh(sqrt(c) t)."""
+(E) growth: a small packet chi cos(m x_1) in the flow of theta_1=cos x_1-c cos x_2 (linearised SQG): the local wave vector at 0
+    follows xi' = -M_1^T xi, i.e. xi(t) = m(cosh(sqrt(c)t), sqrt(c) sinh(sqrt(c)t))."""
 import numpy as np
 n = 512; x = 2*np.pi*np.arange(n)/n; x = np.where(x > np.pi, x-2*np.pi, x); X, Y = np.meshgrid(x, x, indexing='ij')
 k = np.fft.fftfreq(n, 1/n); KX, KY = np.meshgrid(k, k, indexing='ij'); KK = np.hypot(KX, KY); KI = np.where(KK > 0, 1/np.where(KK > 0, KK, 1), 0)
@@ -28,13 +29,17 @@ for m in (5, 10, 20, 40, 80):
     i = abs(adv(t1, t2)+adv(t2, t1)).max()/(c*w); one = abs(adv(t1, t2)).max()/(c*w)
     p = cut(R/0.8)*np.cos(z[0]*X+z[1]*Y); s = abs(adv(p, p)).max()/w
     print("   %3d   %.4f (%.3f)  [single term: %.3f]    %.4f (%.3f)" % (m, i, i*w*0.8, one, s, s*w*0.8))
-c = 0.25; t1 = np.cos(X)-c*np.cos(Y); u = vel(t1); l = 0.12; q = 1e-6*cut(R/l)*np.cos(30*X)*1.0
-def rhs(h):
-    t = I(h); g = I(1j*KX*h), I(1j*KY*h); v = I(-1j*KY*KI*h), I(1j*KX*KI*h); b1 = grad(t1)
-    return -F(u[0]*g[0]+u[1]*g[1]+v[0]*b1[0]+v[1]*b1[1])*(KK < 130)
-h = F(q); dt = 0.01; g0 = np.hypot(I(1j*KX*h), I(1j*KY*h)).max(); out = []
-for s in range(240):
-    a1 = rhs(h); a2 = rhs(h+dt/2*a1); a3 = rhs(h+dt/2*a2); a4 = rhs(h+dt*a3); h = h+dt/6*(a1+2*a2+2*a3+a4)
-    if (s+1) % 60 == 0: out.append(((s+1)*dt, np.hypot(I(1j*KX*h), I(1j*KY*h)).max()/g0))
-C, S = np.cosh, np.sinh; r = np.sqrt(c)
-print("(E) t, growth of sup|grad q|, prediction |xi(t)|/|xi(0)|:", ["%.1f: %.3f %.3f" % (t, g, np.hypot(C(r*t), r*S(r*t))) for t, g in out])
+c = 0.25; t1 = np.cos(X)-c*np.cos(Y); u = vel(t1); b1 = grad(t1); r = np.sqrt(c)
+def rhs(h):                                             # linearised equation: q_t + u_1.grad q + (U q).grad theta_1 = 0
+    g = I(1j*KX*h), I(1j*KY*h); v = I(-1j*KY*KI*h), I(1j*KX*KI*h)
+    return -F(u[0]*g[0]+u[1]*g[1]+v[0]*b1[0]+v[1]*b1[1])*(KK < 170)
+def wave(h):                                            # local wave vector at 0 from the Hessian: D^2 q(0) = -q(0) xi x xi
+    q0 = np.sum(h).real; H11, H12, H22 = [np.sum(m*h).real/q0 for m in (KX*KX, KX*KY, KY*KY)]
+    return np.sqrt(H11+H22), H12/H11
+for m in (20, 40):
+    h = F(cut(R/0.3)*np.cos(m*X)); w0 = wave(h)[0]; dt = 0.0125; out = []
+    for s in range(160):
+        a1 = rhs(h); a2 = rhs(h+dt/2*a1); a3 = rhs(h+dt/2*a2); a4 = rhs(h+dt*a3); h = h+dt/6*(a1+2*a2+2*a3+a4)
+        if (s+1) % 40 == 0:
+            T = (s+1)*dt; C, S = np.cosh(r*T), np.sinh(r*T); W = wave(h); out.append("t=%.1f: %.3f (%.3f), %.3f (%.3f)" % (T, W[0]/w0, np.hypot(C, r*S), W[1], r*S/C))
+    print("(E) |xi(0)|=%d; growth of the local wave number at 0 (prediction), slope xi_2/xi_1 (prediction): " % m+";  ".join(out))

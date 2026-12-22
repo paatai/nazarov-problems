@@ -126,3 +126,31 @@ So the variational formula is the Legendre transform of a function that depends 
 No theorem, proof or number of a statement changed.
 
 md5: `main.tex` 0fb14e759d0d5e647af768bb6b45c33f, `main.pdf` 751694fa7fa371c59d0bb3ae9769df45. Build: pdfTeX (TeX Live), three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+
+## Version 2.5 (05:51 PT, 22 December 2026): missing credit for t = cr³; the paper stays FINAL
+
+Reason: finding 1 of `paper/gef-linear-statistics/AUDIT_paper_1.md`; order of the coordinator of 22 December 2026. For smooth h the bound P{|n̄(r,h)| > cr²} ≤ e^(−c′r⁴) has a published proof: A. Drewitz, B. Liu, G. Marinescu, J. Inst. Math. Jussieu 24 (2025), 1197–1262, Theorem 1.2 and Example 3.5 (arXiv numbering); for compact manifolds B. Shiffman, S. Zelditch, S. Zrebiec, Indiana Univ. Math. J. 57 (2008), 1977–1997, Theorem 1.5. Both statements were compared with the texts.
+
+1. Version line on the first page.
+   - Old: `\date{Version 2.4, 22 December 2026}`
+   - New: `\date{Version 2.5, 22 December 2026}`
+2. Section 1.3, paragraph "An Offord-type estimate", last sentence.
+   - Old: `for $t\gtrsim r^3$, results on the number of zeros in a disc also give bounds (Remarks~\ref{rem:krishnapur} and~\ref{rem:huge-lit}).`
+   - New: `for $t\gtrsim r^3$ there are also a bound for Gaussian holomorphic sections, which is quoted in the next paragraph, and bounds that follow from results on the number of zeros in a disc (Remarks~\ref{rem:krishnapur} and~\ref{rem:huge-lit}).`
+3. Section 1.3, paragraph "Conditional deviation inequalities".
+   - Old: `for the probabilities in Theorem~\ref{thm:huge}(b). They also prove \cite[Theorem~6]{GN19}`
+   - New: `for the probabilities in Theorem~\ref{thm:huge}(b). A bound $\Prob\{|\nbar(r,h)|\ge cr^2\}\le e^{-c'r^4}$ with an unspecified constant $c'=c'(c,h)$ has a published proof for smooth $h$: it follows from a theorem of Drewitz, Liu and Marinescu on Gaussian holomorphic sections \cite[Theorem~1.2 and Example~3.5]{DLM25}. For compact manifolds the corresponding bound is due to Shiffman, Zelditch and Zrebiec \cite[Theorem~1.5]{SZZ08}. Ghosh and Nishry also prove \cite[Theorem~6]{GN19}`
+4. Section 1.3, paragraph "What is new", two sentences.
+   - Old: `other than Sodin's estimate and the bound of \cite[\S8.5]{GN19} above (for $t\gtrsim r^3$ see the next paragraph); both are upper bounds for the probabilities, and the latter is weaker than Corollary~\ref{cor:sharp} for $t\ll r^3$.`
+   - New: `other than Sodin's estimate, the bound of \cite[\S8.5]{GN19} and, for $t=cr^3$, the bound of \cite{DLM25} above (for $t\gtrsim r^3$ see also the next paragraph); all of them are upper bounds for the probabilities, and the second one is weaker than Corollary~\ref{cor:sharp} for $t\ll r^3$.`
+   - Old: `for smooth $h$ an upper bound of this order for the probabilities follows from the bound stated in \cite[\S8.5]{GN19};`
+   - New: `for smooth $h$ an upper bound of this order for the probabilities is contained in \cite[Theorem~1.2]{DLM25} and follows from the bound stated in \cite[\S8.5]{GN19};`
+5. End of Section 1.3, dated note.
+   - New: `\emph{Note added in version 2.5 (22 December 2026).} The results of \cite{DLM25} and \cite{SZZ08} were not cited in the earlier versions, and the sentences above on the known estimates for $t=cr^3$ have been corrected. No theorem and no proof of this paper is affected.`
+6. References, two new entries.
+   - New: `\bibitem[DLM25]{DLM25} A. Drewitz, B. Liu and G. Marinescu, \emph{Gaussian holomorphic sections on noncompact complex manifolds}, J. Inst. Math. Jussieu \textbf{24} (2025), no.~4, 1197--1262; arXiv:2302.08426 (the numbers of the theorem and of the example are those of the arXiv version).`
+   - New: `\bibitem[SZZ08]{SZZ08} B. Shiffman, S. Zelditch and S. Zrebiec, \emph{Overcrowding and hole probabilities for random zeros on complex manifolds}, Indiana Univ. Math. J. \textbf{57} (2008), no.~5, 1977--1997; arXiv:0805.2598.`
+
+No theorem, proof or number of a statement changed; the acknowledgment is unchanged.
+
+md5: `main.tex` 503715fe6160d3c00ec99eb74f96f3cf, `main.pdf` 2e17e04a981cbd08245d21c4b0bbdd69. 25 pages. Build: pdfTeX (TeX Live), three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.

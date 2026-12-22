@@ -48,12 +48,13 @@
 \title[Perimeters of central sections near the ball]{Perimeters of central sections near the ball:\\ local uniqueness, bodies of revolution, and non-convex examples}
 
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\date{Version 1.1, 22 December 2026}
 
 \subjclass[2020]{Primary 52A20; Secondary 44A12, 52A38, 22E30}
 \keywords{Geometric tomography, central sections, perimeter, Gardner's problem, Funk transform, X-ray transform, unit tangent bundle, Peter--Weyl theorem, bodies of revolution, Abel equation}
 
 \begin{abstract}
-Gardner asked whether an origin-symmetric convex body in $\R^3$ is determined by the perimeters of its central sections, and in particular whether a body all of whose central sections have the same perimeter must be a ball. Both questions are open, even near the ball. We prove three results. (A) Local uniqueness with stability: if $\rho_1,\rho_2$ are even positive $C^2$ functions on $S^2$ whose gradients and Hessians are bounded by $0.1\min_i\min\rho_i$, then $\|\rho_1-\rho_2\|_{L^2}\le0.2743\,\|\per_{\rho_1}-\per_{\rho_2}\|_{H^{1/2}}$, where $\per_\rho$ is the perimeter function of the star body with radial function $\rho$. Consequently a body whose radial function $\rho$ satisfies $\|\rho/r-1\|_{C^2}\le0.09$ for some constant $r>0$ and whose central sections have equal perimeters $c$ is the ball of radius $c/2\pi$, and $C^2$-continuous families of such bodies through a ball consist of balls. The proof writes $\per_{\rho_1}-\per_{\rho_2}$ as a weighted X-ray transform of $\rho_1-\rho_2$ on the unit tangent bundle of $S^2$, with no derivatives of $\rho_1-\rho_2$, and uses an explicit Peter--Weyl computation on $SO(3)$, with sharp constant, showing that this transform gains half a derivative at the cost of one derivative of the weight along the fibres. (B) An origin-symmetric convex body of revolution, without smoothness assumptions, all of whose central sections have the same perimeter is a ball; the same holds for origin-symmetric star bodies of revolution with $C^1$ radial functions, a case due to Howard, Nazarov, Ryabogin and Zvavitch, and both statements hold zone by zone. (C) Convexity cannot be dropped: there are non-convex origin-symmetric star bodies of revolution with Lipschitz radial functions, arbitrarily close to the ball in the Hausdorff metric, all of whose central sections have perimeter $2\pi$. We isolate an a priori curvature estimate for convex near-solutions that, together with (A), would settle the existence question for convex bodies in a Hausdorff neighbourhood of the ball.
+Gardner asked whether an origin-symmetric convex body in $\R^3$ is determined by the perimeters of its central sections, and in particular whether a body all of whose central sections have the same perimeter must be a ball. When this paper was written, both questions were open, even near the ball. A companion paper now answers the first one negatively; the second one remains open, and the results below are not affected. We prove three results. (A) Local uniqueness with stability: if $\rho_1,\rho_2$ are even positive $C^2$ functions on $S^2$ whose gradients and Hessians are bounded by $0.1\min_i\min\rho_i$, then $\|\rho_1-\rho_2\|_{L^2}\le0.2743\,\|\per_{\rho_1}-\per_{\rho_2}\|_{H^{1/2}}$, where $\per_\rho$ is the perimeter function of the star body with radial function $\rho$. Consequently a body whose radial function $\rho$ satisfies $\|\rho/r-1\|_{C^2}\le0.09$ for some constant $r>0$ and whose central sections have equal perimeters $c$ is the ball of radius $c/2\pi$, and $C^2$-continuous families of such bodies through a ball consist of balls. The proof writes $\per_{\rho_1}-\per_{\rho_2}$ as a weighted X-ray transform of $\rho_1-\rho_2$ on the unit tangent bundle of $S^2$, with no derivatives of $\rho_1-\rho_2$, and uses an explicit Peter--Weyl computation on $SO(3)$, with sharp constant, showing that this transform gains half a derivative at the cost of one derivative of the weight along the fibres. (B) An origin-symmetric convex body of revolution, without smoothness assumptions, all of whose central sections have the same perimeter is a ball; the same holds for origin-symmetric star bodies of revolution with $C^1$ radial functions, a case due to Howard, Nazarov, Ryabogin and Zvavitch, and both statements hold zone by zone. (C) Convexity cannot be dropped: there are non-convex origin-symmetric star bodies of revolution with Lipschitz radial functions, arbitrarily close to the ball in the Hausdorff metric, all of whose central sections have perimeter $2\pi$. We isolate an a priori curvature estimate for convex near-solutions that, together with (A), would settle the existence question for convex bodies in a Hausdorff neighbourhood of the ball.
 \end{abstract}
 
 \maketitle
@@ -72,6 +73,8 @@ Problem 3. (Gardner [Ga, Problem 7.6]). Does there exist an origin-symmetric con
 Problem 4. (Gardner [Ga, Problem 7.6]). Let $K_1$ and $K_2$ be two origin-symmetric convex bodies in $\R^3$ whose central sections have equal perimeters. Does it follow that $K_1 = K_2$?
 \end{quote}
 After their Problem~5 they write: ``We do not know the answer to any of these questions even in a small neighborhood of the unit ball.'' Closeness to the ball is measured in the Hausdorff metric there \cite[\S2]{ANRY23}. We call Problem~3 the \emph{existence question} (E) and Problem~4 the \emph{uniqueness question} (U). A body with constant perimeters $c$ has the same perimeters as the ball $\frac c{2\pi}B$, where $B$ is the closed unit ball, so (E) is the case of (U) in which one body is a ball.
+
+\emph{Note added in version~1.1 (December 2026).} The uniqueness question (U) has a negative answer. There are two origin-symmetric convex bodies in $\R^3$ with smooth boundaries of positive curvature and with equal perimeters of all central sections such that one of them is a body of revolution and the other one is not \cite[Theorem~1]{NU}. The bodies in this construction are long, and by Theorem~\ref{thmA} below they are not $C^2$-close to a ball. The existence question (E) remains open. The theorems of the present paper remain true; they show where such pairs cannot be found.
 
 \subsection{What is known}\label{sec:known}
 \begin{itemize}
@@ -611,7 +614,7 @@ The construction was carried out numerically by three independent programs (\S\r
 
 \begin{remark}[consequences]
 (a) The $C^1$ hypothesis in the theorem of Howard, Nazarov, Ryabogin and Zvavitch and in Theorem~\ref{thmB}(i), and the hypothesis (ii) of Theorem~\ref{thmB}, cannot be replaced by ``Lipschitz''.
-(b) Among star bodies with Lipschitz radial functions, constant section perimeters do not force a ball, even arbitrarily close to $B$ in the Hausdorff metric. So any proof of (E) or (U), local or global, must use convexity, and so must the missing lemma of \S\ref{sec:open}. Formulations of Gardner's question for star bodies without regularity assumptions, such as \cite[Problem~2]{Gar17}, are answered negatively by Theorem~\ref{thmC}; the convex formulation of \cite{Yas10,RY13,ANRY23} and the formulation for $C^1$ star bodies are not affected.
+(b) Among star bodies with Lipschitz radial functions, constant section perimeters do not force a ball, even arbitrarily close to $B$ in the Hausdorff metric. So any proof of (E), local or global, or of (U) near the ball must use convexity, and so must the missing lemma of \S\ref{sec:open}. Formulations of Gardner's question for star bodies without regularity assumptions, such as \cite[Problem~2]{Gar17}, are answered negatively by Theorem~\ref{thmC}; the convex formulation of \cite{Yas10,RY13,ANRY23} and the formulation for $C^1$ star bodies are not affected.
 \end{remark}
 
 \section{Remarks: polytopes and numerical evidence}\label{sec:remarks}
@@ -670,10 +673,10 @@ Local arguments near the ball also apply near other bodies, which shows their li
 As in Theorem~\ref{thmA}, $\per_{\rho_1}-\per_{\rho_2}=I[W(g\circ\pi)]$. Since $\Phi$ is smooth for $a>0$ and $\pa_\psi$ acts on its arguments without further derivatives in $\theta$ (proof of Lemma~\ref{lem:weight}), $\|W-w_0\|_\infty+\|\pa_\psi(W-w_0)\|_\infty\le A(\rho_0)\eta_1$. By Lemma~X, $\|g\|\le C_0\|I[(w_0-W)(g\circ\pi)]\|_{H^{1/2}}\le C_0C_XA(\rho_0)\eta_1\|g\|$, so $g=0$ if $\eta_1$ is small.
 \end{proof}
 
-Theorem~\ref{thmA} is the case $\rho_0\equiv1$, $w_0\equiv1$. For smooth strictly convex $\rho_0$ the hypothesis is expected to be equivalent to injectivity of the linearization at $\rho_0$ (by elliptic Fourier integral operator theory, a step we have not checked), so a non-ball solution with injective linearization would be isolated up to dilation, and local arguments near the ball cannot exclude distant solutions.
+Theorem~\ref{thmA} is the case $\rho_0\equiv1$, $w_0\equiv1$. For smooth $\rho_0$ with positive curvature the hypothesis is equivalent to injectivity of the linearization at $\rho_0$ \cite[Lemma~2.3]{NU}; there are bodies of revolution for which the linearization is not injective \cite[Theorem~2]{NU}. So a non-ball solution with injective linearization would be isolated up to dilation, and local arguments near the ball cannot exclude distant solutions.
 
 \subsection{Global questions}
-Both (E) and (U) remain open for convex bodies, and (E) remains open for star bodies with $C^1$ radial functions outside the class of bodies of revolution. Bodies with a finite symmetry group (prism, cube or icosahedral symmetry) do not inherit the Volterra structure of \S\ref{sec:revolution}, and we have no results for them. Finally the higher-dimensional questions of \cite[Question~1]{RYZ12} for $i<k$ are open near the ball as well; Lemma~\ref{lem:diff} and Lemma~X presumably have analogues for the X-ray transform on Grassmannians; we have not pursued this.
+The question (E) remains open for convex bodies, and also for star bodies with $C^1$ radial functions outside the class of bodies of revolution. The question (U) has a negative answer \cite[Theorem~1]{NU} (see the note in \S\ref{sec:intro}); it remains open for convex bodies that are close to the ball only in the Hausdorff metric. Bodies with a finite symmetry group (prism, cube or icosahedral symmetry) do not inherit the Volterra structure of \S\ref{sec:revolution}, and we have no results for them. Finally the higher-dimensional questions of \cite[Question~1]{RYZ12} for $i<k$ are open near the ball as well; Lemma~\ref{lem:diff} and Lemma~X presumably have analogues for the X-ray transform on Grassmannians; we have not pursued this.
 
 \section{Computations}\label{sec:code}
 The directory \texttt{code/} contains the scripts and their outputs (files \texttt{*.txt}). Only one finite computation enters a proof, the bound $T_l^2<1.103^2$ for $l\le200$ in Lemma~\ref{lem:K}, which was done in exact rational arithmetic by two independent scripts; Theorem~\ref{thmA} as a uniqueness statement does not depend on it (Remark~\ref{rem:closing}). All other computations are evidence only. All scripts except \texttt{harmonic\_search.py} and \texttt{weighted\_injectivity.py} run in a few minutes in total. When this paper was prepared, the stored outputs of all other scripts below were reproduced exactly, up to file paths printed in warning messages; the outputs of \texttt{revolution\_branches.py} and \texttt{fold\_3d\_check.py} collect the summary lines of several runs, under headers giving the arguments.
@@ -694,7 +697,7 @@ The directory \texttt{code/} contains the scripts and their outputs (files \text
 \end{sloppypar}
 
 \subsection*{Acknowledgments}
-This work was done with Grok Bot and Cursor agents.
+The proofs in this paper were generated using Grok Bot using Grok Build.
 
 \begin{thebibliography}{ANRY23}
 
@@ -717,6 +720,8 @@ This work was done with Grok Bot and Cursor agents.
 \bibitem[Gro96]{Gro96} H.~Groemer, \emph{Geometric Applications of Fourier Series and Spherical Harmonics}, Encyclopedia Math. Appl. \textbf{61}, Cambridge Univ. Press, Cambridge, 1996.
 
 \bibitem[HNRZ]{HNRZ} R.~Howard, F.~Nazarov, D.~Ryabogin and A.~Zvavitch, \emph{Determining starlike bodies by the perimeters of their central sections}, preprint (unpublished).
+
+\bibitem[NU]{NU} Curated by Paata Ivanisvili, \emph{Origin-symmetric convex bodies are not determined by the perimeters of their central sections}, companion paper, 2026.
 
 \bibitem[Rus08]{Rus08} A.~Rusu, \emph{Determining starlike bodies by their curvature integrals}, Ph.D. thesis, University of South Carolina, 2008.
 

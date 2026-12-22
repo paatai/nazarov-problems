@@ -52,6 +52,15 @@ print('d=3 wedges V_N, N=3,10,30,100,300: s_1-b_1 =',[round(x,5) for x in V])
 print('d=3 local search for s_1-b_1 from V_10 and V_100: %.6f, %.6f'%tuple(-climb(gap,normalize(wedge(2,N,1.0)),None,1500)[0] for N in (10.0,100.0)),flush=True)
 for i in range(4):
     print('d=3 local search from a random polytope: %.5f'%(-climb(gap,randP(3,8),None,2500)[0]),flush=True)
+# (c') the cut at the height T: wedge with the ridge at the height T0 and one point at the height 1; 4 b_1/T >= 1 (d=3), 6 b_1/T >= 1 (d=4)
+for d in (3,4):
+    n=d-1; O=np.vstack([np.eye(n)[:1],dirs(n,40)]); best=9
+    def rT(P,om=None):
+        T=max(firstpeak(P,o) for o in O); return 9 if T<1e-6 else 2*(d-1)*centres(P)[0]/T
+    for T0 in (0.2,0.5,0.8,0.95):
+        W=wedge(n,30.0,1.0); W[:,0]*=T0; K=normalize(np.vstack([W,np.concatenate([[1.0],W[W[:,0]>0][:,1:].mean(0)])]))
+        v0=rT(K); v=climb(rT,K,None,300)[0]; best=min(best,v0,v)
+    print("d=%d bodies with T<1: min of 2(d-1) b_1/T = %.6f (claim >= 1)"%(d,best),flush=True)
 # (d) (6.1) and Theorem 2
 def f61(P,om=None):
     A,h1,h2=shadow(P); return -abs((h1+h2)/(2*A)-centres(P)[1])

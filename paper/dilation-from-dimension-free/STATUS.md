@@ -4,25 +4,29 @@ Curated by Paata Ivanisvili
 
 **Status: DRAFT 1, waits for the checks and for two paper audits.** The paper presents a PARTIAL result; it does not claim to answer the question of Bobkov and Nazarov.
 
-Written 22 December 2026, 05:40 PT. Title: "From the dimension-free dilation inequality to the sharp one: an obstruction and a sufficient property", 10 pp. Problem N104 (Bobkov and Nazarov 2007, Section 1, pp. 54-55). Target: `targets/dilation-from-dimension-free-2`.
+Written 22 December 2026, last change 05:50 PT. Title: "From the dimension-free dilation inequality to the sharp one: an obstruction and a sufficient property", 10 pp. Problem N104 (Bobkov and Nazarov 2007, Section 1, pp. 54-55). Target: `targets/dilation-from-dimension-free-2`.
 
 | File | md5 |
 |---|---|
-| `main.tex` | 682a3469e31d43114cbcbfc79209c2d2 |
-| `main.pdf` | e70a05c5dadec3f96ed093ca972c48f2 |
+| `main.tex` | d50bbea706641136df1bf9b151f9fef4 |
+| `main.pdf` | c65c0050ecf36bf95f351a004f4398a2 |
 | `constructor_A.md` (source, frozen) | e7ab5448481701650becb1291776c27c |
 | `blind_statements_A.md` (statements, frozen) | 2ab261a433b6a37b2eefe928a90882d0 |
-| `audit_hostile_A.md` (as read at 05:32 PT; the file calls itself "DRAFT, NOT FINAL", Section 5 pending) | d860d3138153b9984d104146ab8019a5 |
+| `audit_hostile_A.md`, version read at 05:32 PT (all proofs VALID; fixes 1-7) | f458cf1169c3b848b8f52e27e423f6f6 |
+| `audit_hostile_A.md`, version of 05:37 PT, read at 05:41 PT (NOT FINAL; verdict on Theorem 2 suspended, see below) | d860d3138153b9984d104146ab8019a5 |
 | `blind_reconstruction_A.md` (final, 05:30 PT; all claims VALID) | 5f77382863ebc7d3c1e7f2e1ad8d6e7c |
 
 Three pdflatex runs: no errors, no warnings, no overfull or underfull boxes. Abstract below the 1920 characters of arXiv. No computation is used.
+
+## Open point in the checks
+The hostile audit is not final. Since 05:37 PT it suspends its verdict on Theorem 2 (Theorem 1.3 of the paper), because a numerical test of the operation with the sharp sign gave a quotient 0.985 < 1. The writer tested the same statement (n = 1) exactly, without a grid in the set or in the condition: 3000 random sets and a search that minimizes the quotient; the smallest value is 1.000000000, and it is attained in the known equality cases. A coarse grid gives values below 1, because it tests only finitely many instances of the condition; they disappear under refinement (`targets/dilation-from-dimension-free-2/code_addendum_A/`). No error in the proof is known. Theorem 1.3 must not be recorded before the auditor's final verdict; if it falls, the paper falls with it, except Theorems 1.1 and 1.4.
 
 ## Statements and their checks
 
 | Paper | Source | Checks |
 |---|---|---|
 | Theorem 1.1 | Theorem 1 | both |
-| Theorem 1.3 | Theorem 2, items 1-7 | both |
+| Theorem 1.3 | Theorem 2, items 1-7 | blind reconstruction: VALID; audit: proof read, VALID, but the verdict is suspended (see above) |
 | Theorem 1.4 | Proposition 3 and Corollary 5 | both |
 | Section 6.3, proof of (1.3) for n = 1 from the definition | second half of the proof of Proposition 6; audit, 2.2 | both |
 | Section 6.3, derivation from (1.1) by insertion | constructor, Section 7 | audit only (it is not in the statements file) |
@@ -31,8 +35,8 @@ Three pdflatex runs: no errors, no warnings, no overfull or underfull boxes. Abs
 1. Remark 5.1 (the operation with the sharp sign is the largest one with (S) and (1.2) for n = 1). New.
 2. Remark 6.2 ((E) is equivalent to (S) and (E0)) and Remark 6.3 (gluing). Found by the hostile auditor, checked line by line by the writer.
 3. Remark 6.4 (an operation that satisfies (1.3) for n = 1 is contained in the core operation). New.
-4. Lemma 3.2: the proof is a variant of the one in the report (the same formula for h'', then a comparison with the exponential function). Proposition 3.3 is Proposition 4 of the report with an explicit density.
-Items 1-3 are remarks; no theorem uses them, and each can be deleted without other changes (for Remark 6.3 also the sentence in brackets in Section 1.4).
+4. Section 3: Lemma 3.1 is Lemma 1 of the report with 1/a, 1/b instead of a, b. Lemma 3.2: the proof is a variant of the one in the report (the same formula for h'', then a comparison with the exponential function). Proposition 3.3 has a new and shorter proof. It describes the same density as Proposition 4 of the report: P(Y > r) = P(T < u(1-r)/(r(1-u))) is the closed form that the hostile auditor found (Section 5, item 2). The writer checked the identity by hand and numerically.
+Items 1-3 are remarks; no theorem uses them (item 4 is used), and each can be deleted without other changes (for Remark 6.3 also the sentence in brackets in Section 1.4).
 
 ## Fixes demanded by the audit
 

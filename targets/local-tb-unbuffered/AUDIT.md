@@ -51,7 +51,7 @@ The positive half was recorded on 21 December 2026, 23:47 PT, as a partial resul
 | `blind_reconstruction_A.md` | 4b6edbdc6081495ea58dc784b9ca9d44 | final version, 22 December, 00:30 PT; Sections 1–3 positive half, Sections 4–6 counterexample |
 | `audit_hostile_B.md` | 46bde2dcb3656f3f00f129a3f5e641d9 | 22 December, 01:11 PT; counterexample |
 | `blind_reconstruction_B.md` | 04fde8e9dde64ad73da04d39fe9419f1 | version 3, 22 December, 04:46 PT |
-| `blind_reconstruction_C.md` | fbac85e0eb6bc15c6e029c442d2ab87c | 22 December, 05:32 PT; the head of the file says "final reading in progress". Section 10 was still "not reconstructed" in the version of 05:23 PT |
+| `blind_reconstruction_C.md` | fbac85e0eb6bc15c6e029c442d2ab87c (05:32 PT, the version read for this record); 3cf0784db35a426bd927bd769e3e2e9f (05:48 PT) | Sections 1–10 are the same in both versions; the later one extends only Section 11 (truncations, side question; nothing of it is recorded). The head of the file says that the final reading is in progress. Section 10 was still "not reconstructed" in the version of 05:23 PT |
 | `blind_statements_A.md`, `blind_statements_B.md` | 50b44ad6daad877acf38352183a87c35, 7572db825036268adc57eee138b1d724 | statements for the readers |
 | `blind_hints_B.md`, `blind_hints_B2.md` | af5f4ce5a9eb62055ea0a3ffee7cca59, d43c7380f66c7d4a9f8325401c403296 | hints of level 2 |
 

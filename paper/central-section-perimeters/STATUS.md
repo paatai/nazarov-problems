@@ -1,5 +1,13 @@
 # STATUS — paper/central-section-perimeters
 
+## Version 1.1 (05:51 PT, 22 December 2026): dated note; depends on the checks of a new paper
+
+The uniqueness question (U) of this paper has a negative answer (`targets/central-section-perimeters-2`; `paper/section-perimeters-nonuniqueness`, draft 1; hostile audit VALID, blind reconstruction and paper audits still open). The abstract, a dated note in Section 1.1, the last remark of Section 6 and Sections 8.1 and 8.2 say so now. One reference added ([NU]). The acknowledgment is the sentence prescribed for new versions, and the version line is printed on the first page.
+Theorems A, B, B' and C and their corollaries are not affected. No theorem, proof, number or label changed. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 1.1". If a check of the new paper fails, restore version 1, revision 1 (md5 below).
+18 pages. `main.tex` md5 `a8e83b1e4da607bfc1d3e12c5520101a`, `main.pdf` md5 `fcd15d3d077afbda3f0d06e9ce31bfc7`. Build: four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull boxes (two underfull lines in Section 9, as before). No git command that writes was run.
+
+The record of version 1 follows.
+
 Status: **FINAL (version 1; 2026-12-09 08:56 PT). Version 1, revision 1 passed both paper audits: audit 1 (`AUDIT_paper_1.md`) PASS WITH FIXES → confirmation PASS; audit 2 (`AUDIT_paper_2.md`) PASS WITH FIXES → confirmation PASS. `main.tex` md5 3df6f5019e1f845581e63ec0bb321f58, `main.pdf` md5 1cc0446c9695ddcbee30814584d711ec, 18 pp. History: Version 1: draft (awaiting two paper audits)** (2026-12-09, 16:11 UTC; `main.tex` md5 99972c417b1427ade4aaac8e8865890e,
 `main.pdf` md5 e4a21aaf065c30bdd6e6fb81703d3461, **18 pp.**). Not committed: the writer ran no git commands that write.
 

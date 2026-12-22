@@ -1,15 +1,13 @@
 # Curated by Paata Ivanisvili
-# Constants and small-degree values used in constructor_A.md (elementary checks; no proof depends on them except the
-# strict inequality pi*j1/2 + j2 - j1 > 2*pi, which has a margin of 0.6).
+# Constants and small-degree values quoted in constructor_A.md (elementary checks; no proof depends on them).
 import numpy as np
 from scipy.special import jn_zeros, jv, gammaln
 from scipy.optimize import brentq
 from scipy.ndimage import label
 from math import pi, sin, sqrt, exp
 
-j1, j2 = jn_zeros(0, 2)
-print("j1 = %.10f, j2 = %.10f, 1/j1 = %.10f, 4/j1^2 = %.10f, 2/j1 = %.6f" % (j1, j2, 1/j1, 4/j1**2, 2/j1))
-print("pi*j1/2 + (j2-j1) = %.6f,  2*pi = %.6f,  quotient 2*pi/(...) = %.4f" % (pi*j1/2 + j2 - j1, 2*pi, 2*pi/(pi*j1/2 + j2 - j1)))
+j1 = jn_zeros(0, 1)[0]
+print("j1 = %.10f, 1/j1 = %.10f, 4/j1^2 = %.10f, 2/j1 = %.6f, 1/pi = %.6f" % (j1, 1/j1, 4/j1**2, 2/j1, 1/pi))
 
 print("\nn, n/sin(theta_n), bound for N (parity used), max number of nodal domains of Y_{n,m}")
 for n in range(1, 13):

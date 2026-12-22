@@ -40,7 +40,27 @@ Proposition 3 shows that the Cauchy–Schwarz step is sharp at μ(S) = 1/J.
 - By the Nazarov–Turán inequality for the N+1 exponentials in p (L² norm 1 on the circle), |p| < δ only on a union of at most N arcs of total length ≤ Aδ^{1/N}. So the spectral measure of f lies, up to ε₁²/δ², on the λ with λh mod 1 in these arcs.
 - Along each orbit k ↦ f(x + kh), f is then an exponential sum with at most N terms, up to errors O(kδ^{1/N} + ε₁/δ) in L²(dx).
 
-**Where it stops.** To conclude one needs a Turán-type step along the orbits x + kh, k ≤ K, with K h ≳ 1, so that the orbits sample E with density about μ(E). This forces δ ≪ h^N, and hence θ ≪ h^{2N}, where h ≤ h₀(E) depends on the modulus ω_E. The resulting bound for C(E,Λ) depends on E, not only on μ(E). A uniform bound needs a spreading argument of Nazarov type. Lemma A is exactly the "bounded number of bad directions for all sets of measure ≥ m′" input of such a scheme.
+**Spreading lemma (own proof).** Notation: for t ∈ 𝕋 let G_E(t) = μ(E \ ⋂_{i=1}^N (E − it)) and E⁺_n(t) = ⋂_{i=1}^n (E + it). Let μ(E) ≥ m′, f ∈ L²_Λ, ‖f‖ = 1, ∫_E|f|² ≤ θ ≤ 1 and G_E(t) ≤ μ(E) − m′. Then for some 1 ≤ n ≤ N,
+∫_{E ∪ E⁺_n(t)} |f|² ≤ C₁θ^{1/(N+1)}, with C₁ = C₁(N, c₀).
+
+*Proof.* If θ is above a threshold depending only on N and c₀, the bound is trivial for C₁ large (‖f‖ = 1). So let θ be small.
+1. E* = E ∩ ⋂_{i≤N}(E − it) has μ(E*) = μ(E) − G_E(t) ≥ m′. As above, some unit a ∈ ℂ^{N+1} gives Σ_λ|f̂(λ)|²|p(w_λ)|² ≤ ε₁² := (N+1)θ/c₀, where p(w) = Σ_i a_i w^i and w_λ = e^{2πiλt}.
+2. On |w| = 1 one has |p(w)| ≥ 9^{−N} Π_{|ζ_l| ≤ 2} |w − ζ_l|, with ζ_l the roots of p.
+   - For |ζ_l| > 2 the factor |w − ζ_l| lies between |ζ_l|/2 and 3|ζ_l|/2.
+   - Let β be the leading coefficient times Π_{|ζ_l|>2}|ζ_l|. Since max_{|w|=1}|p| ≥ ‖p‖_{L²(circle)} = 1, one gets β ≥ (2/9)^N.
+   (If there are no roots with |ζ_l| ≤ 2, then |p| ≥ 9^{−N} on the circle, which contradicts step 1 for small θ.)
+3. Put δ = ε₁^{N/(N+1)} and s = 9ε₁^{1/(N+1)}. If |p(w_λ)| ≤ δ, then |w_λ − ζ_l| ≤ s for some root with ||ζ_l| − 1| ≤ s, hence |w_λ − u_l| ≤ 2s for u_l = ζ_l/|ζ_l|. Let q(w) = Π_l(w − u_l) over these roots, of degree n ≤ N. It is monic with |q(0)| = 1 and |coefficients| ≤ 2^N. Then |q(w_λ)| ≤ 2^N s if |p(w_λ)| ≤ δ, and the other λ carry mass ≤ ε₁²/δ². Hence Σ_λ|f̂(λ)|²|q(w_λ)|² ≤ 4^N(s² + ε₁²/δ²) ≤ C θ^{1/(N+1)}. (If n = 0 then q = 1 and this contradicts ‖f‖ = 1 for small θ.)
+4. By translation invariance, r := f + Σ_{i<n} q_i f(· − (n−i)t) satisfies ‖r‖² ≤ Cθ^{1/(N+1)}. On E⁺_n(t) all points x − jt, 1 ≤ j ≤ n, lie in E, so ∫_{E⁺_n}|f|² ≤ (N+1)(‖r‖² + N4^Nθ) ≤ C₁′θ^{1/(N+1)}. ∎
+
+Since n ≤ N, E⁺_n(t) ⊇ E⁺_N(t). So the measure gain is at least d_E(t) := μ(E⁺_N(t) \ E), the measure of the points just after N consecutive points of E on the t-orbit.
+
+**Lemma S (shift selection; NOT proved).** For N ≥ 1, m > 0, κ ∈ (0, ½) and c₁ > 0 there is c₂ > 0 such that every measurable E with m ≤ μ(E) ≤ 1 − κ has some t ∈ 𝕋 with G_E(t) ≤ c₁ and d_E(t) ≥ c₂.
+
+**Theorem 1 follows from Lemma S.**
+- *Large sets.* By Cauchy–Schwarz over the pieces and the bound ‖A_j‖ ≤ ‖A_j‖_HS ≤ (Rμ(S))^{1/2}, μ(S) ≤ κ gives ∫_S|f|² ≤ J(κ + (Rκ)^{1/2})‖f‖² ≤ ½‖f‖² for κ = κ(J,R) small. So sets of measure ≥ 1 − κ have C ≤ 2.
+- *Iteration.* For E with m ≤ μ(E) ≤ 1 − κ and ∫_E|f|² ≤ θ‖f‖², apply Lemma S with c₁ = m − m′ and the spreading lemma. This enlarges E by measure ≥ c₂, while the smallness θ becomes C₁θ^{1/(N+1)}. After at most 1/c₂ steps the set has measure > 1 − κ, so the last smallness is ≥ ½. Hence θ ≥ θ_*(J,R,m) > 0, and F_{R,J}(m) = 1/θ_* works.
+
+*On Lemma S.* The map t ↦ G_E(t) is continuous with G_E(0) = 0, and its average over t is ≥ μ(E)(1 − μ(E)). So for small c₁ there are t with G_E(t) = c₁. The difficulty is to find such a t at which a definite part of the exits from E occurs after N consecutive points of E. For intervals, and for sets that look self-similar, this is easy. A counting argument gives d_E(t) ≥ ω_E(Kt) − (K−1)ω_E(t) for K ≥ N; so near-additivity of ω_E at one scale suffices. Sets with structure at many scales at once are the open case. In the limit (Furstenberg–Szemerédi type) one meets sets that are full on one part and periodic, with period prime to t, on another; there a larger shift works.
 
 ## 2. Corollary 2 from Theorem 1
 

@@ -3448,6 +3448,7 @@ problems:
   papers:
   - boundary-doubling-cones
   - boundary-doubling-c1-domains
+  - boundary-sign-changes
   target: lipschitz-cone-nodal-count
   progress: full
   result: disproved

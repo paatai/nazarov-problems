@@ -18,7 +18,7 @@ Known before: $\frac14+0.00108\le\kappa_N\le4/j_1^2-\delta=0.6916\ldots-\delta$ 
 |---|---|---|
 | Theorem 1 | $N(f)\le\dfrac{n}{\sin\theta_n}$ for every $0\ne f\in\mathcal H_n$, $n\ge1$; for odd $n$ even $N(f)\le1+\dfrac{n-1}{\sin\theta_n}$. Hence $\kappa_N\le\dfrac1{j_1}=0.41583\ldots$ | [proved] |
 | Corollary 2 | (a) $\kappa_N<\frac12\le\kappa_D$. (b) For $n\ge2$ a harmonic with the maximal number of nodal domains is never non-singular; it has at least $(\frac12-\frac1{j_1})n^2-O(n)$ singular points, counted with multiplicity $\operatorname{ord}-1$. (c) $\max N=1,2,3,6$ for $n=1,2,3,4$. | [proved] |
-| Theorem 3 | $\kappa_N<\dfrac1{j_1}$. | [proved] |
+| Theorem 3 | (a) Almost minimal components are rare: for every $\eta>0$ there is $\varepsilon>0$ such that for large $n$ at most $\eta n^2$ components have length $\le(1+\varepsilon)2\pi\sin\theta_n$. (b) $\kappa_N<\dfrac1{j_1}$. | [proved] |
 | Theorem 4 | The analogue of Theorem 1 on $S^d$, $d\ge2$ (better than the bound for domains for $2\le d\le12$), and on flat tori $\mathbb R^2/\Lambda$. | [proved] |
 
 **Not claimed.** The value of $\kappa_N$; an explicit $\delta>0$ in $\kappa_N\le1/j_1-\delta$; existence of the limit; anything new on $\kappa_D$ beyond (a), (b).
@@ -36,8 +36,9 @@ Known before: $\frac14+0.00108\le\kappa_N\le4/j_1^2-\delta=0.6916\ldots-\delta$ 
 | Lemma 3.1 | weak-type inequality for $T'/T$, constant 8 | [proved] (Kolmogorov's argument) |
 | Lemma 3.2 | bounded growth of $f$ on most great circles at most points, at scale $1/n$ | [proved] |
 | Lemma 3.3 | positive solutions of $\Delta v+v=0$ in the disc of radius $j_1$ are multiples of $J_0$ | [proved] |
-| Lemma 3.4 | almost extremal components are almost circles | [proved] |
-| Section 3.3–3.5 | counting arcs on great circles | [proved] |
+| Lemma 3.4 | almost minimal components are almost circles | [proved] |
+| Lemma 3.5 | on a great circle, typical almost minimal components are far apart (two reflections give a period; $J_0$ decays) | [proved] |
+| Section 3.4 | counting on great circles | [proved] |
 | Section 4 | $S^d$ and flat tori | [proved] |
 
 ---
@@ -105,7 +106,11 @@ Every great circle meets $K_0$: otherwise the connected set $K_0$ would lie in a
 > For $D(f)\ge M_n$ the right-hand side is at least $(\frac12-\frac1{j_1})n^2-O(n)$, and $\frac12-\frac1{j_1}=0.0841\ldots$
 > (c) $\max_{\mathcal H_n}N=1,2,3,6$ for $n=1,2,3,4$.
 
-*Proof.* The harmonics $P_n^m(\cos\theta)\cos m\varphi$, $m\ge1$, have $2m(n-m+1)$ nodal domains; $m=\frac n2$, respectively $m=\frac{n+1}2$, gives $M_n$. This and Theorem 1 prove (a).
+> **Lemma 2.1.** $\max_{\mathcal H_n\setminus\{0\}}N$ is attained at some $f$ for which $0$ is a regular value.
+
+*Proof.* Let $f$ attain the maximum (finite by Theorem 1), let $K_1,\dots,K_N$ be the components of $Z(f)$ and $V_i$ disjoint open connected neighbourhoods with $\overline{V_i}\cap Z(f)=K_i\subset V_i$ (as in Lemma 1.1). $f$ takes both signs in $V_i$, and $f\ne0$ on $\partial V_i$. If $g\in\mathcal H_n$ is small enough, $f+g$ has both properties too; so $Z(f+g)\cap V_i$ is nonempty, open and closed in $Z(f+g)$. Hence $N(f+g)\ge N(f)$. The map $(g,x)\mapsto(f+g)(x)$ on $\mathcal H_n\times S^2$ is a submersion, because the functions of $\mathcal H_n$ have no common zero. By Sard's theorem $0$ is a regular value of $f+g$ for almost every $g$. $\square$
+
+*Proof of Corollary 2.* The harmonics $P_n^m(\cos\theta)\cos m\varphi$, $m\ge1$, have $2m(n-m+1)$ nodal domains; $m=\frac n2$, respectively $m=\frac{n+1}2$, gives $M_n$. This and Theorem 1 prove (a).
 
 *The formula in (b).* Near a zero $x$ of order $m$ the set $Z$ consists of $m$ smooth arcs crossing at $x$ at equal angles (Cheng 1976), and singular zeros are isolated. So $Z$ is a finite graph with the singular points as vertices, of degree $2\operatorname{ord}_xf$, together with smooth closed curves, on each of which we put one vertex of degree 2. If $V,E$ are the numbers of vertices and edges, then $E-V=\sum(\operatorname{ord}_xf-1)$, and Euler's formula $V-E+D=1+N$ gives the equality. The inequality is Theorem 1. With $\frac n{\sin\theta_n}=\frac{n^2}{j_1}+O(n)$ (by (2.1) below) the last assertion follows.
 
@@ -116,7 +121,7 @@ $$M_n-1-\frac n{\sin\theta_n}\ge0.0142n^2+0.742n-1>0,$$
 and for odd $n\ge3$
 $$M_n-2-\frac{n-1}{\sin\theta_n}\ge0.0142n^2+1.228n-1.243>0.$$
 
-(c) The bounds of Theorem 1 are $1$; $2.449$; $4.162$ (odd case); $7.868$. For odd $n$, $N$ is odd (Lemma 1.3). For even $n$ the maximum of $N$ is attained by a non-singular harmonic (Lemma 3.0 below), and then $N$ is even: a component $\gamma=-\gamma$ would be a Jordan curve whose two sides are exchanged by $x\mapsto-x$ (a side mapped to itself would contain a fixed point, by Brouwer's theorem for the closed disc), but $f(-x)=f(x)$ has opposite signs on the two sides of $\gamma$ near $\gamma$. So $N\le1,2,3,6$. The zonal harmonics $P_n(\cos\theta)$, $n=1,2,3$, have $n$ components. For $n=4$ take
+(c) The bounds of Theorem 1 are $1$; $2.449$; $4.162$ (odd case); $7.868$. For odd $n$, $N$ is odd (Lemma 1.3). For even $n$ the maximum of $N$ is attained by a non-singular harmonic (Lemma 2.1), and then $N$ is even: a component $\gamma=-\gamma$ would be a Jordan curve whose two sides are exchanged by $x\mapsto-x$ (a side mapped to itself would contain a fixed point, by Brouwer's theorem for the closed disc), but $f(-x)=f(x)$ has opposite signs on the two sides of $\gamma$ near $\gamma$. So $N\le1,2,3,6$. The zonal harmonics $P_n(\cos\theta)$, $n=1,2,3$, have $n$ components. For $n=4$ take
 $$f=P_4^2(\cos\theta)\cos2\varphi-\varepsilon\sin^4\theta\cos4\varphi+\eta P_4(\cos\theta),\qquad0<\eta\ll\varepsilon\ll1 .$$
 The nodal set of the first term $Y$ consists of the four half-meridians $\cos2\varphi=0$ and two latitudes. $Y$ has 6 negative nodal domains $G_1,\dots,G_6$, two in each of the three strips. The corners of the $G_m$ are the 8 crossings off the poles and the two poles. Let $\sigma_m$ be a Jordan curve which passes through the corners of $G_m$ and runs between consecutive corners in the positive domain of $Y$ on the other side of the corresponding side of $G_m$, close to that side; at a pole it passes along the two directions $\cos2\varphi=1$. The $\sigma_m$ can be chosen so that the open regions $R_m\supset G_m$ which they enclose are disjoint. On $\sigma_m$ we have $Y\ge0$, with equality only at the corners. At the crossings off the poles $\cos4\varphi=-1$; so near them the sum of the two last terms of $f$ is positive if $\eta\ll\varepsilon$. Near a pole, at distance $r$, $Y\ge cr^2$ on $\sigma_m$, and $f\ge cr^2-\varepsilon r^4+\frac\eta2>0$. On the rest of $\sigma_m$, $Y$ is bounded below by a positive constant. So $f>0$ on all $\sigma_m$ if $\varepsilon\le\varepsilon_0$ and $\eta\le\eta_0(\varepsilon)$. In $R_m$ there is a point with $f<0$ (the minimum of $Y$ in $G_m$, if $\varepsilon_0$ is small). Hence each of the 6 disjoint regions $R_m$ contains a component of $Z(f)$, and $N(f)\ge6$. $\square$
 
@@ -124,29 +129,32 @@ The nodal set of the first term $Y$ consists of the four half-meridians $\cos2\v
 
 ---
 
-## 3. Theorem 3: the constant $1/j_1$ is not attained
+## 3. Theorem 3: almost minimal components are rare, and $1/j_1$ is not attained
 
-> **Theorem 3.** $\kappa_N<\dfrac1{j_1}$.
+> **Theorem 3.** (a) For every $\eta>0$ there are $\varepsilon>0$ and $n_0$ such that for all $n\ge n_0$ and $0\ne f\in\mathcal H_n$ at most $\eta n^2$ components $K$ of $Z(f)$ satisfy $\mathcal H^1(K)\le(1+\varepsilon)\,2\pi\sin\theta_n$.
+> (b) $\kappa_N<\dfrac1{j_1}$.
 
-### 3.1 Preparations
+*(a) implies (b).* Take $\eta=\frac1{2j_1}$ and the corresponding $\varepsilon,n_0$. Let $n\ge n_0$ and let $N_1\le\eta n^2$ be the number of components in (a). By Lemma 1.2 and (1.1)
+$$N_1+(1+\varepsilon)(N(f)-N_1)\le\frac n{\sin\theta_n},\qquad\text{so}\qquad N(f)\le\frac1{1+\varepsilon}\Big(\frac n{\sin\theta_n}+\varepsilon N_1\Big).$$
+Hence $\kappa_N\le\dfrac{1+\varepsilon/2}{1+\varepsilon}\cdot\dfrac1{j_1}<\dfrac1{j_1}$. $\square$
 
-> **Lemma 3.0.** $\max_{\mathcal H_n\setminus\{0\}}N$ is attained at some $f$ for which $0$ is a regular value.
+*Idea of (a).* If a component is almost as short as possible, it is almost a circle of radius $j_1/n$, and near it $f\approx cJ_0(n\,\cdot)$, up to a large multiple of the radius, except at few places. On a great circle through two such components at bounded distance (in units $1/n$) the function would be close to $J_0(\sqrt{d^2+t^2})$ and to a multiple of a translate of such a function. Two reflections give a translation, so the limit would be periodic; but $J_0$ decays. So such components are far apart along most great circles which meet them, and there are only few of them.
 
-*Proof.* Let $f$ attain the maximum (finite by Theorem 1), let $K_1,\dots,K_N$ be the components of $Z(f)$ and $V_i$ disjoint open connected neighbourhoods with $V_i\cap Z(f)=K_i$ and $\overline{V_i}\cap Z(f)=K_i$ (as in Lemma 1.1). $f$ takes both signs in $V_i$, and $f\ne0$ on $\partial V_i$. If $g\in\mathcal H_n$ is small enough, $f+g$ has both properties too; so $Z(f+g)\cap V_i$ is nonempty, open and closed in $Z(f+g)$. Hence $N(f+g)\ge N(f)$. The map $(g,x)\mapsto(f+g)(x)$ on $\mathcal H_n\times S^2$ is a submersion, because the functions of $\mathcal H_n$ have no common zero. By Sard's theorem $0$ is a regular value of $f+g$ for almost every $g$. $\square$
+### 3.1 Four lemmas
 
 > **Lemma 3.1** (Kolmogorov). Let $T\not\equiv0$ be a real trigonometric polynomial of degree at most $n$ and $\lambda>0$. Then $|\{s\in[0,2\pi):|T'(s)|>\lambda|T(s)|\}|\le8n/\lambda$.
 
 *Proof.* Let $d\le n$ be the degree; $d\ge1$ without loss of generality. Then $T(\zeta)=A\prod_{l=1}^{2d}\sin\frac{\zeta-z_l}2$, where $z_l$ are the zeros in a period strip. Put $z_l^*=z_l$ if $\operatorname{Im}z_l\le0$, $z_l^*=\bar z_l$ otherwise, and
 $$G(\zeta)=\tfrac12\sum_{l=1}^{2d}\cot\tfrac{\zeta-z_l^*}2 .$$
-$\cot\frac{x+iy}2=\frac{\sin x-i\sinh y}{\cosh y-\cos x}$, so $G$ is holomorphic in $\{\operatorname{Im}\zeta>0\}$ with $\operatorname{Im}G<0$, it is $2\pi$-periodic, and $G(\zeta)\to-id$ as $\operatorname{Im}\zeta\to\infty$. For real $s$ with $T(s)\ne0$, $\operatorname{Re}G(s)=\operatorname{Re}\frac12\sum\cot\frac{s-z_l}2=\frac{T'(s)}{T(s)}$. For $w$ in the closed lower half-plane, $w\neq\pm\lambda$, let $\omega(w)=1-\frac1\pi\cdot$(the angle under which $[-\lambda,\lambda]$ is seen from $w$). This is a harmonic function with values in $[0,1]$, and $\omega(w)\ge\frac12$ if $|w|\ge\lambda$. The function $h=\omega\circ G$ is harmonic, bounded and periodic in the upper half-plane and continuous up to the real line except at finitely many points (the real zeros of $T$, and the points where $G=\pm\lambda$; the latter can occur only if all $z_l$ are real, and then they are among the zeros of the trigonometric polynomials $T'\mp\lambda T\not\equiv0$). Its mean over a horizontal period does not depend on the height; therefore
+$\cot\frac{x+iy}2=\frac{\sin x-i\sinh y}{\cosh y-\cos x}$, so $G$ is holomorphic in $\{\operatorname{Im}\zeta>0\}$ with $\operatorname{Im}G<0$, it is $2\pi$-periodic, and $G(\zeta)\to-id$ as $\operatorname{Im}\zeta\to\infty$. For real $s$ with $T(s)\ne0$, $\operatorname{Re}G(s)=\operatorname{Re}\frac12\sum\cot\frac{s-z_l}2=\frac{T'(s)}{T(s)}$. For $w$ in the closed lower half-plane, $w\neq\pm\lambda$, let $\omega(w)=1-\frac1\pi\cdot$(the angle under which $[-\lambda,\lambda]$ is seen from $w$). This is a bounded harmonic function in the open lower half-plane, continuous up to the boundary except at $\pm\lambda$, with values in $[0,1]$, and $\omega(w)\ge\frac12$ if $|w|\ge\lambda$. The function $h=\omega\circ G$ is harmonic, bounded and periodic in the upper half-plane and continuous up to the real line except at finitely many points (at a real zero of $T$, $|G|\to\infty$ and $h\to1$; the value $G=\pm\lambda$ on the real line is possible only if all $z_l$ are real, and then only at zeros of the trigonometric polynomials $T'\mp\lambda T\not\equiv0$). Its mean over a horizontal period does not depend on the height; therefore
 $$\frac1{2\pi}\int_0^{2\pi}h(s)\,ds=\omega(-id)=1-\frac2\pi\arctan\frac\lambda d=\frac2\pi\arctan\frac d\lambda\le\frac{2d}{\pi\lambda}.$$
 Where $|T'/T|>\lambda$ we have $|G(s)|\ge|\operatorname{Re}G(s)|>\lambda$ and $h(s)\ge\frac12$. $\square$
 
-> **Lemma 3.2** (growth). For all $R\ge1$ and $\varepsilon>0$ there is $K=K(R,\varepsilon)$ such that for every $n\ge4R$ and every real trigonometric polynomial $T\not\equiv0$ of degree at most $n$ the set
-> $$E(T)=\Big\{s\in[0,2\pi):\max_{\zeta\in\mathbb C,|\zeta|\le R/n}|T(s+\zeta)|>e^K|T(s)|\Big\}$$
+> **Lemma 3.2** (growth). For all $R\ge1$ and $\varepsilon>0$ there is $\Lambda=\Lambda(R,\varepsilon)$ such that for every $n\ge4R$ and every real trigonometric polynomial $T\not\equiv0$ of degree at most $n$ the set
+> $$E(T)=\Big\{s\in[0,2\pi):\max_{\zeta\in\mathbb C,|\zeta|\le R/n}|T(s+\zeta)|>e^\Lambda|T(s)|\Big\}$$
 > has measure at most $2\pi\varepsilon$.
 
-*Proof.* Let $\rho=R/n\le\frac14$, $T=A\prod_{l=1}^{2d}\sin\frac{\zeta-z_l}2$ as above, $\|w\|=\operatorname{dist}(w,2\pi\mathbb Z)$ for $w\in\mathbb C$. We use $|\sin\frac w2|\ge\|w\|/\pi$ and $|\sin\frac w2|\le|w|$ for $|w|\le1$. Let
+*Proof.* Let $\rho=R/n\le\frac14$, $T=A\prod_{l=1}^{2d}\sin\frac{\zeta-z_l}2$ as above, $\|w\|=\operatorname{dist}(w,2\pi\mathbb Z)$ for $w\in\mathbb C$. We use $|\sin\frac w2|\ge\|w\|/\pi$ for all $w$, and $|\sin\frac w2|\le|w|$ for $|w|\le1$. Let
 $$\Sigma(s)=\sum_l\min\big(1,\rho^2\|s-z_l\|^{-2}\big),\qquad\int_0^{2\pi}\Sigma\,ds\le2d\cdot4\rho\le8R .$$
 Let $K_1,K_2\ge1$ and $0<\kappa<1$. Outside a set of measure at most $\frac{8R}{K_1}+4\kappa R+\frac8{K_2}$ we have
 $$\Sigma(s)\le K_1,\qquad\|s-z_l\|\ge\kappa\rho\ \text{ for all }l,\qquad|T'(s)|\le K_2n|T(s)|$$
@@ -154,8 +162,8 @@ $$\Sigma(s)\le K_1,\qquad\|s-z_l\|\ge\kappa\rho\ \text{ for all }l,\qquad|T'(s)|
 $$\log\Big|\frac{T(s+\zeta)}{T(s)}\Big|=\sum_{l\text{ near}}\log\Big|\frac{\sin\frac{s+\zeta-z_l}2}{\sin\frac{s-z_l}2}\Big|+\operatorname{Re}\big(g(\zeta)-g(0)\big),\qquad g(\zeta)=\sum_{l\text{ not near}}\log\sin\tfrac{s+\zeta-z_l}2,$$
 $g$ being holomorphic for $|\zeta|<2\rho$. Each near term is at most $\log\frac{3\rho}{\kappa\rho/\pi}=\log\frac{3\pi}\kappa$. For $l$ not near and $|\zeta|\le\rho$, $\|s+\zeta-z_l\|\ge\frac12\|s-z_l\|$; so $|g''(\zeta)|\le\frac14\sum\frac{4\pi^2}{\|s-z_l\|^2}\le\pi^2K_1\rho^{-2}$. Finally
 $$g'(0)=\frac{T'(s)}{T(s)}-\frac12\sum_{l\text{ near}}\cot\frac{s-z_l}2,\qquad|g'(0)|\le K_2n+4K_1\cdot\frac2{\kappa\rho},$$
-since $\frac12|\cot\frac w2|\le\frac{\cosh(1/4)\,\pi}{2\|w\|}\le\frac2{\|w\|}$ for $|w|\le\frac12$. Altogether
-$$\log\Big|\frac{T(s+\zeta)}{T(s)}\Big|\le4K_1\log\frac{3\pi}\kappa+\frac{\pi^2}2K_1+K_2R+\frac{8K_1}\kappa=:K .$$
+since $\frac12|\cot\frac w2|\le\frac{\pi\cosh(1/4)}{2\|w\|}\le\frac2{\|w\|}$ for $|w|\le\frac12$. Altogether
+$$\log\Big|\frac{T(s+\zeta)}{T(s)}\Big|\le4K_1\log\frac{3\pi}\kappa+\frac{\pi^2}2K_1+K_2R+\frac{8K_1}\kappa=:\Lambda .$$
 Choose $K_1,K_2,\kappa$ depending on $R,\varepsilon$ so that the exceptional measure is at most $2\pi\varepsilon$. $\square$
 
 > **Lemma 3.3.** Let $r_k\uparrow j_1$, let $L_k$ be second order elliptic operators on $B(0,r_k)\subset\mathbb R^2$ whose coefficients converge to those of $\Delta+1$ in $C^\infty$ on compact subsets of $B(0,j_1)$, and let $L_kv_k=0$, $v_k>0$, $v_k(0)=1$. Then $v_k\to J_0(|y|)$ locally uniformly in $B(0,j_1)$.
@@ -164,55 +172,51 @@ Choose $K_1,K_2,\kappa$ depending on $R,\varepsilon$ so that the exceptional mea
 $$|c_m|\,J_{|m|}(\rho)=\Big|\frac1{2\pi}\int_0^{2\pi}v(\rho,\varphi)e^{-im\varphi}d\varphi\Big|\le\frac1{2\pi}\int_0^{2\pi}v(\rho,\varphi)\,d\varphi=J_0(\rho).$$
 Let $\rho\uparrow j_1$. The right-hand side tends to $0$ and $J_{|m|}(j_1)>0$; so $c_m=0$. $\square$
 
-> **Lemma 3.4.** Let $D_k\subset\mathbb R^2$ be Jordan domains with rectifiable boundaries, $\mathcal H^1(\partial D_k)\to2\pi j_1$ and $\liminf|D_k|\ge\pi j_1^2$. Then there are points $a_k$ and $r_k\uparrow j_1$ with $B(a_k,r_k)\subset D_k$.
+> **Lemma 3.4.** Let $D_k\subset\mathbb R^2$ be bounded, simply connected open sets with $\limsup\mathcal H^1(\partial D_k)\le2\pi j_1$ and $\liminf|D_k|\ge\pi j_1^2$. Then there are points $a_k$ and numbers $r_k\uparrow j_1$ with $B(a_k,r_k)\subset D_k$ for all large $k$.
 
-*Proof.* It suffices to show this for a subsequence of every subsequence. The $D_k$ have bounded diameters; translate them into a fixed disc. By compactness in $BV$, $1_{D_k}\to1_E$ in $L^1$ along a subsequence, $|E|\ge\pi j_1^2$ and $P(E)\le2\pi j_1$; by the isoperimetric inequality $E$ is a disc of radius $j_1$, say $B(0,j_1)$. Let $\eta>0$ and suppose that for infinitely many $k$ there is $x_k\in B(0,j_1-2\eta)\setminus D_k$. $|B(x_k,\frac\eta4)\setminus D_k|\to0$, so $B(x_k,\frac\eta4)$ meets $D_k$ and hence $\partial D_k$. $\partial D_k$ is connected and is not contained in $B(0,j_1-\eta)$ for large $k$ (otherwise $|D_k|$ would be too small). So $\mathcal H^1(\partial D_k\cap B(0,j_1-\eta))\ge\frac{3\eta}4$. In the open set $A=\{|x|>j_1-\eta\}$ lower semicontinuity of the perimeter gives $\liminf\mathcal H^1(\partial D_k\cap A)\ge P(E;A)=2\pi j_1$. Together $\liminf\mathcal H^1(\partial D_k)\ge2\pi j_1+\frac{3\eta}4$, a contradiction. $\square$
+*Proof.* It suffices to show: for every $\beta>0$ and every subsequence there is a further subsequence along which $D_k$ contains a disc of radius $j_1-2\beta$. $\partial D_k$ is connected, because $D_k$ is bounded and simply connected; so $\operatorname{diam}D_k\le\mathcal H^1(\partial D_k)$ is bounded, and we may translate the $D_k$ into a fixed disc. The perimeters satisfy $P(D_k)\le\mathcal H^1(\partial D_k)$. By compactness in $BV$, $1_{D_k}\to1_E$ in $L^1$ along a subsequence, $|E|\ge\pi j_1^2$ and $P(E)\le2\pi j_1$. By the isoperimetric inequality and its case of equality $E$ is (up to a null set) a disc of radius $j_1$, say $B(0,j_1)$. Suppose that for infinitely many $k$ there is $x_k\in B(0,j_1-2\beta)\setminus D_k$. $|B(x_k,\frac\beta4)\setminus D_k|\to0$, so $B(x_k,\frac\beta4)$ meets $D_k$ and hence $\partial D_k$. $\partial D_k$ is connected and not contained in $B(0,j_1-\beta)$ for large $k$ (otherwise $D_k\subset B(0,j_1-\beta)$ would be too small). So $\mathcal H^1(\partial D_k\cap B(0,j_1-\beta))\ge\frac{3\beta}4$. In the open set $A=\{|x|>j_1-\beta\}$ lower semicontinuity of the perimeter gives $\liminf\mathcal H^1(\partial D_k\cap A)\ge\liminf P(D_k;A)\ge P(E;A)=2\pi j_1$. Together $\liminf\mathcal H^1(\partial D_k)\ge2\pi j_1+\frac{3\beta}4$ along these $k$, a contradiction. $\square$
 
 ### 3.2 The good components
 
-Suppose that Theorem 3 is false. By Theorem 1 and Lemma 3.0 there are $n=n_k\to\infty$ and $f=f_k\in\mathcal H_n$, with $0$ as a regular value, such that $N(f)/n^2\to1/j_1$. All $o(1)$ below refer to $k\to\infty$ and are uniform in all other data. The components of $Z(f)$ are analytic Jordan curves $\gamma_1,\dots,\gamma_N$. Let $\ell_n=2\pi\sin\theta_n=(1+o(1))\frac{2\pi j_1}n$. By Lemma 1.2 and (1.1)
-$$\sum_{i=1}^N\Big(\frac{\mathcal H^1(\gamma_i)}{\ell_n}-1\Big)\le\frac n{\sin\theta_n}-N=o(n^2),$$
-and all terms are $\ge0$. So there are $\varepsilon_k\to0$ and sets $\mathcal I_k\subset\{1,\dots,N\}$ of *good* indices with
-$$\#\mathcal I_k=\Big(\frac1{j_1}+o(1)\Big)n^2,\qquad\mathcal H^1(\gamma_i)\le(1+\varepsilon_k)\ell_n\quad(i\in\mathcal I_k).$$
+Suppose that (a) is false. Then there are $\eta\in(0,1)$, $\varepsilon_k\to0$, $n=n_k\to\infty$ and $0\ne f=f_k\in\mathcal H_n$ such that more than $\eta n^2$ components $K$ of $Z(f)$ satisfy $\mathcal H^1(K)\le(1+\varepsilon_k)\ell_n$, where $\ell_n=2\pi\sin\theta_n=(1+o(1))\frac{2\pi j_1}n$. Let $K_i$, $i\in\mathcal I_k$, be these components; $\#\mathcal I_k>\eta n^2$. All $o(1)$ refer to $k\to\infty$ and are uniform in all other data.
 
-For $i\in\mathcal I_k$ let $\Omega_i$ be the component of $S^2\setminus\gamma_i$ of smaller area. By (I), $2\pi|\Omega_i|\le|\Omega_i|(4\pi-|\Omega_i|)\le(1+\varepsilon_k)^2\ell_n^2$; so $|\Omega_i|=O(n^{-2})$, and then $|\Omega_i|\le(1+o(1))\pi j_1^2n^{-2}$. Nodal domains have area at least $|B(\theta_n)|=(1+o(1))\pi j_1^2n^{-2}$. If $f$ had a zero in $\Omega_i$, it would take both signs in $\Omega_i$ by (S), and $\Omega_i$ would contain two nodal domains, which is impossible for large $k$. So $\Omega_i$ is a nodal domain. The $\Omega_i$, $i\in\mathcal I_k$, are pairwise different, because their boundaries $\gamma_i$ are; hence they are pairwise disjoint. Moreover $|\Omega_i|=(1+o(1))\pi j_1^2n^{-2}$.
+Let $\Omega_i$ be a component of $S^2\setminus K_i$ with $|\Omega_i|\le2\pi$ (Lemma 1.1). As in Lemma 1.2, $\partial\Omega_i\subset K_i$ and $|\Omega_i|\ge|B(\theta_n)|=(1+o(1))\pi j_1^2n^{-2}$. By (I), $2\pi|\Omega_i|\le|\Omega_i|(4\pi-|\Omega_i|)\le(1+\varepsilon_k)^2\ell_n^2$; so $|\Omega_i|=O(n^{-2})$, and then $|\Omega_i|\le(1+o(1))\pi j_1^2n^{-2}$. If $f$ had a zero in $\Omega_i$, it would take both signs in $\Omega_i$ by (S), and $\Omega_i$ would contain two nodal domains (a nodal domain which meets $\Omega_i$ is contained in it), each of area at least $|B(\theta_n)|$: impossible for large $k$. So $\Omega_i$ is a nodal domain. Different $i$ give different nodal domains, because $\emptyset\ne\partial\Omega_i\subset K_i$; so the $\Omega_i$ are pairwise disjoint. $\Omega_i$ is simply connected, since $K_i$ is connected.
 
-The maps $x\mapsto n\exp_p^{-1}(x)$ on $B(p,\frac{100}n)$ change lengths by factors $1+O(n^{-2})$. By Lemma 3.4 (applied to a sequence of worst choices of $i$) there are $r_k\uparrow j_1$ and points $p_i\in\Omega_i$ with
+The maps $x\mapsto n\exp_p^{-1}(x)$ on $B(p,\frac{100}n)$ change lengths by factors $1+O(n^{-2})$, and $\operatorname{diam}\Omega_i\le\operatorname{diam}K_i\le\mathcal H^1(K_i)\le\frac{20}n$ for large $k$. By Lemma 3.4, applied to a sequence of worst choices of $i$, there are $r_k\uparrow j_1$ and points $p_i\in\Omega_i$ with
 $$B\big(p_i,\tfrac{r_k}n\big)\subset\Omega_i\qquad(i\in\mathcal I_k).\tag{3.1}$$
 Put $c_i=f(p_i)\ne0$ and $v_i(y)=f(\exp_{p_i}(y/n))/c_i$, $y\in\mathbb R^2\cong T_{p_i}S^2$. In $B(0,r_k)$ the function $v_i$ is positive and satisfies $\Delta_{g_k}v_i+(1+\frac1n)v_i=0$, where $g_k$ (the metric of $S^2$ in normal coordinates, scaled by $n$) converges to the Euclidean metric in $C^\infty_{loc}$. By Lemma 3.3, for every $\rho<j_1$
 $$\max_{i\in\mathcal I_k}\ \max_{|y|\le\rho}\big|v_i(y)-J_0(|y|)\big|\to0.\tag{3.2}$$
 
 ### 3.3 Typical arcs
 
-Let $C$ be a great circle with $f|_C\not\equiv0$. The *arcs* of $C$ are the components of $C\setminus Z(f)$. Fix $\delta\in(0,\frac14)$ and put $\varepsilon=\delta^{3/2}$, $R=20$, $K=K(R,\varepsilon)$ from Lemma 3.2; $E(C)\subset C$ is the exceptional set of $T=f\circ C$; $|E(C)|\le2\pi\varepsilon$. For $i\in\mathcal I_k$ let $d_i=d_i(C)=n\operatorname{dist}(p_i,C)$.
+Put $\delta=\frac\eta8$, $\varepsilon=\delta^{3/2}$, $R=\frac{40}\eta$, and let $\Lambda=\Lambda(R,\varepsilon)$ be the constant of Lemma 3.2. Let $C$ be a great circle with $f|_C\not\equiv0$, and $E(C)\subset C$ the exceptional set of $T=f\circ C$; $|E(C)|\le2\pi\varepsilon$ for $n\ge4R$. For $i\in\mathcal I_k$ let $d_i=d_i(C)=n\operatorname{dist}(p_i,C)$ and let $q_i$ be the point of $C$ closest to $p_i$.
 
-If $d_i\le j_1-2\delta$, then $J_i=C\cap B(p_i,\frac{j_1-\delta}n)$ is one arc of the circle $C$, of length at least $\frac2n\sqrt{(j_1-\delta)^2-(j_1-2\delta)^2}\,(1+o(1))\ge\frac{\sqrt\delta}n$, and by (3.1) it is contained in $\Omega_i$, hence in one arc $I_i(C)$ of $C\setminus Z(f)$. We call the arc $I=I_i(C)$ **typical** if $d_i\le j_1-2\delta$ and $J_i\not\subset E(C)$. Different $i$ give different typical arcs. The sets $J_i$ are disjoint; so at most $\frac{2\pi\varepsilon}{\sqrt\delta/n}=2\pi\delta n$ of them are contained in $E(C)$. By (0.1),
-$$\mathbb E_C\#\{\text{typical arcs}\}\ge\#\mathcal I_k\sin\frac{j_1-2\delta}n-2\pi\delta n\ge(1-8\delta)\,n\tag{3.3}$$
-for large $k$. In the same way the total length of the typical arcs is estimated from below by $\sum|J_i|$ over the typical indices. By (0.1), $\mathbb E_C|C\cap B(p_i,\frac{j_1-\delta}n)|=\frac12|B(\frac{j_1-\delta}n)|=(1+o(1))\frac\pi2(j_1-\delta)^2n^{-2}$. The great circles with $j_1-2\delta<d_i<j_1-\delta$ have probability at most $\frac\delta n$ and contribute lengths at most $\frac5n$. The indices with $J_i\subset E(C)$ contribute at most $2\pi\delta n\cdot\frac5n$. Hence
-$$\mathbb E_C\sum_{I\text{ typical}}|I|\ \ge\ \Big(\frac1{j_1}+o(1)\Big)n^2\Big[\frac\pi2\frac{(j_1-\delta)^2}{n^2}-\frac{5\delta}{n^2}\Big]-10\pi\delta\ \ge\ \frac{\pi j_1}2-40\delta\tag{3.4}$$
-for large $k$.
+If $d_i\le j_1-2\delta$, then $J_i=C\cap B(p_i,\frac{j_1-\delta}n)$ is an arc with midpoint $q_i$ and length
+$$|J_i|=(1+o(1))\tfrac2n\sqrt{(j_1-\delta)^2-d_i^2}\ \ge\ (1+o(1))\tfrac2n\sqrt{\delta(2j_1-3\delta)}\ \ge\ \tfrac{\sqrt\delta}n,$$
+and $J_i\subset\Omega_i$ for large $k$, by (3.1). We call the index $i$ **typical for $C$** if $d_i\le j_1-2\delta$ and $J_i\not\subset E(C)$. The arcs $J_i$ are pairwise disjoint; so at most $\frac{2\pi\varepsilon}{\sqrt\delta/n}=2\pi\delta n$ of them are contained in $E(C)$. By (0.1), for large $k$,
+$$\mathbb E_C\#\{\text{typical }i\}\ \ge\ \#\mathcal I_k\,\sin\frac{j_1-2\delta}n-2\pi\delta n\ \ge\ 1.8\,\eta n-0.8\,\eta n=\eta n,\tag{3.3}$$
+since $j_1-2\delta\ge2.15$ and $2\pi\delta<0.8\eta$.
 
-### 3.4 The neighbours of typical arcs
+> **Lemma 3.5** (typical indices are isolated). For all large $k$, for every great circle $C$ with $f|_C\not\equiv0$ and any two different indices $i,i'$ which are typical for $C$, the distance of $q_i$ and $q_{i'}$ along $C$ is larger than $\frac R{2n}$.
 
-> **Lemma 3.5.** Let $\delta$ be as above and $\eta>0$. For all large $k$, for every great circle $C$ with $f|_C\not\equiv0$ and every typical arc $I$ of $C$: the two arcs adjacent to $I$ have length at least $\frac{j_2-j_1-\eta}n$, and neither of them is typical.
+*Proof.* Otherwise there are infinitely many $k$ with counterexamples $C,i,i'$. Parametrize $C$ by $t=n\cdot$(arc length from $q_i$), oriented such that $q_{i'}$ has the parameter $\tau_k\in(0,\frac R2]$. $J_i$ and $J_{i'}$ are disjoint, so $\tau_k\ge\frac n2(|J_i|+|J_{i'}|)\ge\sqrt\delta$. Pass to a subsequence with $\tau_k\to t_0\in[\sqrt\delta,\frac R2]$, $d_i\to d$, $d_{i'}\to d'$; $d,d'\in[0,j_1-2\delta]$. We write $f(t)$ for $f$ on $C$ as a function of $t$; it is a trigonometric polynomial in $t/n$ and extends to complex $t$.
 
-*Proof.* Otherwise there are infinitely many $k$ with counterexamples $C,I=I_i(C)$. Let $q$ be the point of $C$ closest to $p_i$, parametrize $C$ by $t=n\cdot$(arc length from $q$), and let $T(t)=f(C(t))/c_i$, extended to complex $t$. Pass to a subsequence with $d_i\to d\in[0,j_1-2\delta]$. In the coordinates $y$ of $T_{p_i}S^2$ the circle $C$ converges to a straight line at distance $d$ from $0$, uniformly on bounded $t$-intervals. So by (3.2)
-$$T(t)\to J_0\big(\sqrt{d^2+t^2}\big)\quad\text{uniformly for }|t|\le a:=\tfrac12\sqrt{(j_1-\delta)^2-d^2}.$$
-Since $I$ is typical, there is a point of $J_i\setminus E(C)$, with parameter $t_k$ say, $|t_k|\le j_1$; along a subsequence $t_k\to t^*$. By (3.2) $|T(t_k)|\le2$ for large $k$, so $|T(t)|\le2e^K$ for complex $t$ with $|t-t_k|\le20$. By Montel's theorem a subsequence converges locally uniformly in $|t-t^*|<20$ to a holomorphic function, which equals $G(t)=J_0(\sqrt{d^2+t^2})$ on $[-a,a]$. $J_0$ is even, so $G$ is entire, and
-$$T(t)\to G(t)=J_0\big(\sqrt{d^2+t^2}\big)\quad\text{locally uniformly in }|t-t^*|<20.\tag{3.5}$$
-All zeros of $J_0$ are real; so the zeros of $G$ are $\pm\sqrt{j_m^2-d^2}$, real and simple. The disc contains $[-17,17]$. By Hurwitz' theorem, and because $T$ is real on the real line, for large $k$ the zeros of $T$ in $[-6,6]$ are simple and close to the zeros $\pm\sqrt{j_1^2-d^2}$, $\pm\sqrt{j_2^2-d^2}$ of $G$ ($\sqrt{j_2^2-d^2}\le j_2<6$, and $\sqrt{j_3^2-d^2}>6$). So $I$ is close to $(-\sqrt{j_1^2-d^2},\sqrt{j_1^2-d^2})$, and the lengths (in $t$) of the adjacent arcs converge to $\sqrt{j_2^2-d^2}-\sqrt{j_1^2-d^2}\ge j_2-j_1$, since this difference increases with $d$. This contradicts the first way in which the counterexamples could arise.
+*Convergence.* In the coordinates $y$ of $T_{p_i}S^2$ the circle $C$ converges to a straight line at distance $d$ from $0$, uniformly on bounded $t$-intervals. So by (3.2)
+$$\frac{f(t)}{c_i}\to J_0\big(\sqrt{d^2+t^2}\big)\quad\text{uniformly for }|t|\le a:=\tfrac12\sqrt{(j_1-\delta)^2-d^2}>0.$$
+Since $i$ is typical, there is a point of $J_i\setminus E(C)$, with parameter $t_k$ say, $|t_k|\le3$; along a subsequence $t_k\to t^*$. By (3.2), $|f(t_k)|\le2|c_i|$ for large $k$; so $|f(t)|\le2e^\Lambda|c_i|$ for complex $t$ with $|t-t_k|\le R$. By Montel's theorem a subsequence of $f(t)/c_i$ converges locally uniformly in $|t-t^*|<R$ to a holomorphic function, which equals $J_0(\sqrt{d^2+t^2})$ on $[-a,a]$. $J_0$ is even, so
+$$G(t)=J_0\big(\sqrt{d^2+t^2}\big)$$
+is an entire function, and $f(t)/c_i\to G(t)$ locally uniformly for $|t|<R-3$. In the same way, along a further subsequence,
+$$\frac{f(t)}{c_{i'}}\to G'(t)=J_0\big(\sqrt{d'^2+(t-t_0)^2}\big)\quad\text{locally uniformly for }|t-t_0|<R-3 .$$
 
-It remains that, for infinitely many $k$, an arc $I'$ adjacent to $I$ is typical, $I'=I_{i'}(C)$. By the above it stays in a bounded range of $t$. Apply the argument to $I'$: after passing to a subsequence $f(C(t))/c_{i'}\to G'(t)=J_0(\sqrt{d'^2+(t-t_0)^2})$ locally uniformly in a disc of radius 20 whose centre lies in the closure of the limit of $I'$, where $d'\le j_1-2\delta$ and $t_0$ is the limit of the parameter of the point of $C$ closest to $p_{i'}$. The two discs overlap, and $G,G'$ do not vanish identically; so $c_{i'}/c_i$ converges to a number $c\ne0$ and $G=cG'$, first on the overlap, then on $\mathbb C$. By the first part, the limit of $I'$ is the open interval $|t-t_0|<\sqrt{j_1^2-d'^2}$ and the limit of $I$ is $|t|<\sqrt{j_1^2-d^2}$. $I$ and $I'$ are disjoint, so these intervals are disjoint, and $t_0\ne0$. $G$ is even and $G'(t_0+t)=G'(t_0-t)$; hence
-$$G(2t_0+t)=cG'(2t_0+t)=cG'(-t)=G(-t)=G(t):$$
-$G$ is periodic with real period $2t_0\ne0$. But $G(t)=J_0(\sqrt{d^2+t^2})\to0$ as $t\to+\infty$. So $G\equiv0$, a contradiction. $\square$
+*Contradiction.* $R\ge40$ and $0<t_0\le\frac R2$; so the two discs overlap. $G$ and $G'$ do not vanish identically; hence $c_{i'}/c_i$ converges to a number $c\ne0$, and $G=cG'$ on the overlap, so on $\mathbb C$. $G$ is even and $G'(t_0+t)=G'(t_0-t)$. Therefore
+$$G(2t_0+t)=c\,G'(2t_0+t)=c\,G'(-t)=G(-t)=G(t)\qquad(t\in\mathbb C):$$
+$G$ has the real period $2t_0\ne0$. But $G(t)=J_0(\sqrt{d^2+t^2})\to0$ as $t\to+\infty$. So $G\equiv0$, a contradiction. $\square$
 
-### 3.5 End of the proof
+### 3.4 End of the proof of (a)
 
-Fix an orientation of $C$, and for a typical arc $I$ let $I^+$ be the next arc. For large $k$ the arcs $I^+$ are not typical, and $I\mapsto I^+$ is injective. So the arcs $I$, $I^+$ ($I$ typical) are pairwise different and disjoint, and by Lemma 3.5
-$$2\pi\ \ge\sum_{I\text{ typical}}\big(|I|+|I^+|\big)\ \ge\sum_{I\text{ typical}}|I|+\frac{j_2-j_1-\eta}n\,\#\{\text{typical arcs}\}$$
-for almost every $C$. Take $\mathbb E_C$ and use (3.3), (3.4):
-$$2\pi\ge\frac{\pi j_1}2-40\delta+(1-8\delta)(j_2-j_1-\eta).$$
-Let $\delta,\eta\to0$: $2\pi\ge\frac{\pi j_1}2+j_2-j_1=3.7774\ldots+3.1152\ldots=6.8927\ldots$, while $2\pi=6.2831\ldots$ This contradiction proves Theorem 3. $\square$
+By Lemma 3.5 the points $q_i$, $i$ typical for $C$, are more than $\frac R{2n}$ apart on the circle $C$ of length $2\pi$. So for large $k$ and almost every $C$ their number is at most $\max(1,\frac{4\pi n}R)=\frac\pi{10}\eta n<\eta n$. This contradicts (3.3). $\square$
+
+*Remark.* Only (3.1) and (3.2) use that the $K_i$ are almost minimal. The proof shows that a fixed solution pattern can be repeated at bounded distances, at a positive proportion of places, only if its restrictions to lines are compatible with this; the hexagonal and the square pattern have components whose length exceeds the minimum by a fixed factor.
 
 ---
 

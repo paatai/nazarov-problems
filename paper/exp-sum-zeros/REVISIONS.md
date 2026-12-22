@@ -257,3 +257,18 @@ J.~Novak, \emph{Topological expansion of oscillatory BGW and HCIZ integrals at s
 No theorem, proof or number changed.
 
 md5: `main.tex` 09299c083aba5d1eeb46cd8ead09336a, `main.pdf` ce96a5b9e867836ffdd219b588f21893. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+
+## Version 1.3 (05:51 PT, 22 December 2026): dated note, Problem 1 is solved; the paper stays FINAL
+
+Reason: message of the coordinator of 22 December 2026. Problem 1 has a positive answer; see `paper/exponential-polynomial-zeros` (target `exponential-sum-zeros-2`; hostile audit VALID, no required fixes).
+
+1. New paragraph after the abstract, before Section 1:
+   "\noindent\emph{Note added on 22 December 2026.} Problem~1 has a positive answer: there is an absolute constant $C$ such that every exponential sum $p(z)=\sum_{k=1}^nc_ke^{i\lambda_kz}\not\equiv0$ with $|\lambda_k|\le1$ has at most $(n-1)+Cr$ zeros in every disc of radius $r$ \cite{Iv}. Up to the values of the constants, this supersedes Theorem~D; it also supersedes the statements in the abstract, in Section~\ref{sec:known} and in Section~\ref{sec:open} that Problem~1 is open. It also supersedes the discussion in Section~\ref{sec:open} of what is missing, including the question \eqref{eq:L1} on the excess in unit discs and Question~\ref{q:cluster}; both have a positive answer. Theorems~A, B, C and~E do not follow from \cite{Iv}. They give the bound $n-1$ in larger discs, and better constants near a zero of order $n-1$ or near a tight cluster of $n-1$ zeros. They also bear on a question that is still open: is there an absolute $\eps>0$ such that every disc of radius $\eps n$ contains at most $n-1$ zeros of such a $p$? The rest of the text is unchanged."
+2. Bibliography, new entry [Iv] before [KY]: "Curated by Paata Ivanisvili, \emph{The number of zeros of an exponential polynomial in a disc}, companion preprint, 2026."
+3. Version line on the first page: "Version 1.2" becomes "Version 1.3".
+
+What is superseded, in the numbering of this paper: Theorem D and Corollary 3.4 (weaker than the new bound in form; for r >= n/1500 the explicit constants of Theorem 3.3 can still be better than the new constant 3500); the statements in the abstract, at the end of Section 1.2 and at the start of Section 8 that Problem 1 is open; the reduction of Proposition 8.1, which is no longer needed; the question (8.2) on the excess in unit discs and Question 8.2, which both have a positive answer. Not superseded: Theorems A, B, C and E, Theorem 5.8 and Remark 6.2 (exact bound n-1 in larger discs, better constants near an (n-1)-fold zero or a tight cluster, the matrix-integral criterion).
+
+No theorem, proof or number of this paper changed. **The new paragraph was not read by the paper auditors.**
+
+md5: `main.tex` ac5b3c40519d224c9fa0212375db99a3, `main.pdf` c1d861f0fbb91483fac98cdc5f4adda7. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; 15 pages; metadata unchanged. Only `main.tex` and `main.pdf` were copied here. No git command that writes was run.

@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A2 — `busemann-k-intersection-2`, part 2 (problem N118)
 
-Audited file: `constructor_A2.md`, md5 10cbe15ab5498b9b090df5bc4bcdce1c. Audit of 22 December 2026, 05:37–@@END@@ PT, after the audit of part 1 (`audit_hostile_A.md`). No `blind_*` file of the target was opened.
+Audited file: `constructor_A2.md`, md5 10cbe15ab5498b9b090df5bc4bcdce1c. Audit of 22 December 2026, 05:37–05:51 PT, after the audit of part 1 (`audit_hostile_A.md`). No `blind_*` file of the target was opened.
 Notation of the audited file: p = n/(n−k) ∈ (1,2), q = n/k > 2, Λ = T_k/T_k1 with multipliers m_j on H_{2j}, R(f) = ‖Λf‖_q/‖f‖_p, V_k(K) = |{|(‖·‖_K^{−n+k})^| > 1}|, d(K) = inf_E|K △ E|/|K| over centred ellipsoids E.
 
 ## 1. Verdicts

@@ -2,63 +2,62 @@ Curated by Paata Ivanisvili
 
 # STATUS: paper/square-function-direct
 
-**Status: draft 1, before the paper audits** (05:02 PT, 22 December 2026)
+Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
-- Title: From a square function to singular integrals: a direct proof for measures of dimension at most one
-- 14 pages; three runs of pdflatex without errors, warnings, undefined references or overfull boxes
-- Target: `targets/square-function-sio-direct` (N058, partial: 0 < s <= 1)
+- **Title:** From a square function to singular integrals: a direct proof for kernels of dimension at most one. **Pages:** 15, 28 references, `amsart`. **Date:** 22 December 2026, 05:55 PT.
+- **Problem:** N058 (question of Jaye, Nazarov and Tolsa, 2018, arXiv:1612.04754, p. 6), partial: answered for 0 < s ≤ 1.
+- **Target:** `targets/square-function-sio-direct/` (part 1; see `AUDIT.md` there).
+- **Paper audits:** `AUDIT_paper_1.md` f6faace4e74927dffab6ed25e2d4eaf3 (0 fatal, 0 major, 10 minor); `AUDIT_paper_2.md` 6e75598899181f5510ed6c9cbf39487f (0 fatal, 0 major, 8 minor). Both read draft 1 (14 pages, `main.tex` md5 c1622ab8d073ffb257bb3296e0a6b90c) line by line, independently. Both found no gap and no error.
+- **Changes against draft 1:** `REVISIONS.md`.
+
+## Files
 
 | File | md5 |
 |---|---|
-| `main.tex` | c1622ab8d073ffb257bb3296e0a6b90c |
-| `main.pdf` | 71556e7180c08c374bed0d2387be5aaf |
+| `main.tex` (768 lines) | 9f276f10134c521d265dbf98b37691e7 |
+| `main.pdf` (15 pages) | 8bb779497ba77f0421618e6dd282030c |
+| `code_audit1/fixes.diff` | 6d47cabe84d2c476de4464674661484d |
+| `code_audit2/fixes.diff` | 6edab659b5dc04904419ee858c8ecc29 |
 | source: `constructor_A.md` | 2a324db27e595aea3e5e5bb5518179c6 |
 | source: `audit_hostile_A.md` | 2a44c26cbf3bb28371443baea74c8c32 |
-| source: `blind_reconstruction_A.md` | 9e851169d26e81d038c8041572481c2f (the record has 388daf5fec81eddcf0975921b639318b; later only its Section 11, numerical notes and literature, was changed) |
-| source: `AUDIT.md` | b58a83aede9dd7003133353aeaadf084 |
+| source: `blind_reconstruction_A.md` | 9e851169d26e81d038c8041572481c2f |
 
-## What is proved
-1. **Theorem 1.1** (0 < s <= 1, every d >= 2, mu without atoms, square function bounded with norm N): (a) growth CN; (b) testing of all odd kernels on cubes; (c) all odd kernels in K(s,M) are bounded with norm <= CN. M = 1 for s < 1, M = M(d) for s = 1.
-2. **Theorem 1.2** (s = 1): if the Riesz transform is bounded, then all kernels in K(1,M) are bounded.
-3. **Theorem 1.3**: the two inequalities for finite measures with growth from which 1 and 2 follow; only (c) and Theorem 1.2 use a theorem from outside (T1 for non-doubling measures).
+Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory: no warnings, no undefined references, no overfull or underfull boxes. No proof uses a computation. No git command that writes was run.
 
-Section 8 is one dated paragraph on 1 < s < d. `constructor_A2.md` is not used: at the time of this draft its audit was running, without a verdict, and there was no blind reconstruction. The paragraph stays true if A2 is confirmed, since A2 (by its own summary) does not prove (iii) => (ii) or (ii) => (i) in full.
+## Applied fixes
 
-## Origin of the steps, deviations from `constructor_A.md`
-| Paper | Origin |
+All 18 points of the two audits. Title, one sentence of the abstract, exact statement of the theorem and of the question of the source, credits with four new references, neutral text on s > 1, and three small additions in the proofs (the adjoint operator in 2.3, b > 1 in Lemma 2.3, a reason in the proof of Proposition 6.1). No theorem, constant or number of a statement changed.
+
+## Deviations from the audits
+
+1. Where both audits repair the same place, one text is used; `REVISIONS.md` says which one. For regular measures (1-M5, 2-m6) the two texts are joined in a new paragraph of Section 1.4.
+2. Not applied, because they are optional and were not part of the order: `code_audit1/optional_1.diff` (remark on smooth densities; checked during the merge, correct) and `code_audit2/optional.diff` (Theorem 1.2 with a norm bound; one reader only).
+
+## Statements and checks
+
+| Statement | Checks |
 |---|---|
-| Lemma 2.2 (growth; stated for 0 < s < d and also for the Riesz kernel) | blind reconstruction |
-| 2.3 (use of the T1 theorem) | constructor, with fix F6. New: reduction to finite measures; the hypotheses of [Tol01, Theorem 1.3] are verified in the text |
-| Lemma 2.3, Section 3, Lemmas 4.1, 4.2 | constructor |
-| Proposition 4.3 | constructor; simpler lower bound: one even and one odd n for each tau. The weight is (1+abs(tau))^(-d-2) instead of (1+abs(tau))^(-d), so Lemma 5.1 needs N_1 >= d/2+2 |
-| Lemmas 5.1, 5.2, 5.4, 5.5 | constructor |
-| Lemma 5.3 | one-sided version of the constructor's Lemma 6.3 (compact support, only finer scales); **the decomposition in (b) was rewritten** |
-| **Proposition 6.1** | **NEW PROOF by the writer; not in this form in either source.** Product rule identity (6.2) on the line, then interpolation (6.1) between the two collinear positions of a triangle with two fixed sides. It replaces the Fourier multiplier of the constructor (Lemmas 8.2, 8.3). The reconstruction (7.1, Step 4) also splits the term on the line into two parts with different base points, but by a second primitive, Gaussian decompositions and averages over directions |
-| Proposition 6.2 | constructor; Step 2 and the case m <= 3 use (6.1) |
-| Section 7 | constructor |
+| Theorem 1.1 (0 < s ≤ 1: growth, testing on cubes, all odd kernels), Theorem 1.2 (s = 1: the Riesz transform alone), Theorem 1.3 (the inequalities) | hostile audit and blind reconstruction (level 1) of the target; both paper audits |
+| Lemma 2.2 (growth, 0 < s < d, also for the Riesz kernel) | blind reconstruction (square function, every s > 0); both paper audits |
+| 2.3: reduction to finite measures, hypotheses of the T1 theorem | both paper audits; compared with [Tol01, Theorem 1.3] and [Tol05, Theorem 4] |
+| Proposition 4.3, lower bound (simplified against the source) | both paper audits |
+| Lemma 5.3 (b), decomposition (new in the paper) | both paper audits; numerically |
+| Proposition 6.1 (new proof in the paper: product rule on the line, interpolation between collinear triangles) | both paper audits; numerically |
+| Proposition 6.2 (Step 2 and the case m ≤ 3 changed against the source) | both paper audits; numerically |
+| (1.3) for s < 1 (known, [MPV05]) | proof in the text, both paper audits |
+| all other steps | hostile audit of the target, both paper audits |
 
-So neither the audit nor the reconstruction covers the proof of Proposition 6.1 and the decomposition in Lemma 5.3(b). They were checked only by the writer: by hand and numerically. The remark at the end of Section 3 ((1.3) for s < 1) is known [MPV05]; its proof is in the text.
+The paper goes beyond the sheet N058 at two points only: φ may be any bounded Borel function with bounded support and φ ≥ 1 on [0,1), and Lemma 2.2 is stated for 0 < s < d.
 
-Not in the paper: the second proof (reconstruction), the remark on homogeneous kernels with M = 2, `constructor_A2.md`.
+## Which proofs are printed
 
-## Fixes of the hostile audit
-All seven are in the text: F1 in 1.3 and in the abstract (for s < 1 the density of the Wolff energy stands between the two forms); F2, F3, F5 in 1.4; F4 in 1.1; F6 in 2.3; F7 in 1.1 (page of the arXiv version).
+The first proof (constructor), with the changes named in the table; Lemma 2.2 is from the blind reconstruction. Not in the paper: the second proof (reconstruction), the remark on homogeneous kernels, everything on s > 1 (`constructor_A2.md`, `constructor_A3.md`, `constructor_A4.md`). When a part for s > 1 is recorded, a reference can be added in Section 8; the present text stays true in any case.
 
-## What a referee should check first
-1. Proposition 6.1, line by line: the two vanishing integrals of N, the values D(1) and D(-1), the bound abs(D'') <= C near p = 1/8, the base points x, z of I_1, I_2, and the sum of I_3 over the scales.
-2. Lemma 5.3(b): vanishing integrals of Gamma_i, and alpha^+_(-4) = 0.
-3. Proposition 4.3: majorant for lambda -> 1, and the lower bound for large abs(tau).
-4. Lemma 5.4: measures with varying density along the chain of scales.
-5. Proposition 6.2, Steps 1 and 2: antisymmetry in x and z; e and o do not depend on n.
-6. Proposition 7.1: absorption; C_2 does not depend on eps, and C_delta is finite. The order of the constants N_1, N_0, N_2, N_3, A, M.
-7. All constants are uniform in the truncation delta (ranges t_j >= 16 delta, 64 delta).
-8. 2.3 (T1 theorem) and the credits in 1.3 and 1.4.
+## Sources
 
-## Numerical checks (evidence only; no proof depends on them; scripts not in the repository)
-- Sym B = kappa^2, closed form and expansion of B: error 1e-15. Fourier transforms of beta_n.
-- Proposition 6.1: abs(D - N_e - N_o gamma) <= 1.4 (1 - gamma^2) on 2*10^6 random triangles, also for angles near 0 and pi; the vanishing integrals are zero to 1e-11.
-- Lemma 5.3(b), for Gamma = N_e: vanishing integrals zero to 5e-10, the pieces add up to Gamma to 1e-15.
-- Proposition 6.2: Step 1 on a measure with 140 atoms, n = 1, 3, 5: 14 digits; Step 2: the constant grows about like n^2 for n <= 9 (the text needs n^6).
+Statements quoted from [JNT18], [AT15], [MPV05], [JN19], [GS19], [CPT16], [MV09a], [MV09b], [CMT20], [Tol01], [Tol04], [Tol05], [Tol17], [CGLT16], [JNRT20], [DT26] were compared with the sources by at least one auditor. [Dav91], [DS91], [MMV96] are cited as in [JNT18] and [Tol04]; these three and [CMPT12], [Far99] (opened by the writer of draft 1), [MP95], [Mel95], [MeV95], [NTV97], [NTV03], [Pra04], [SW71] were not opened by the auditors. Bibliographic data of all 28 entries: compared with public databases.
 
-## References
-Statements quoted from [JNT18], [Tol01], [Tol04], [Tol05], [Tol17], [AT15], [CPT16], [MV09a], [MV09b], [JN19], [GS19], [MPV05], [Far99] and [CMT20] were compared with the sources (for [Tol05]: Theorem 4). [Dav91], [DS91], [MP95] are cited as in [JNT18], and [CMPT12] as in [CMT20]; these four and [Mel95], [MeV95], [NTV97], [NTV03], [Pra04], [SW71] were not opened. Bibliographic data were compared with public databases, except [NTV97], [MeV95], [Pra04] (no usable record) and [DS91] (not compared).
+## Notes
+
+- The merge was done by the second paper auditor.
+- Searches of 22 December 2026 (both audits): no other direct proof, and no reference for Theorem 1.2 for general measures and d ≥ 3.

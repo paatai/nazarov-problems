@@ -37,12 +37,13 @@
 
 \title[Eigenfunctions with few nodal domains]{Small potentials on the sphere\\ and eigenfunctions with few nodal domains}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\date{Version 1.1, 22 December 2026}
 
 \subjclass[2020]{Primary 58J50; Secondary 35J10, 35P20, 58J40, 81Q20}
 \keywords{Nodal domains, nodal sets, Schr\"odinger operators on the sphere, averaging method, semiclassical measures, random spherical harmonics, random wave model}
 
 \begin{abstract}
-Nazarov and Sodin proved that a random spherical harmonic of degree $n$ has about $an^2$ nodal components, where $a>0$ is a constant. They asked whether this models the high-energy eigenfunctions on a sphere that is slightly perturbed in a generic way; one may perturb the metric or add a potential. We consider potentials and show that for the number of nodal components of individual eigenfunctions the answer is negative. For every $\delta\in(0,1)$ there is a non-empty open cone of smooth real potentials $V$ on the round sphere such that at least a $(1-\delta)$-portion of the eigenfunctions of $-\Delta+V$, ordered by their eigenvalues $\lambda$, have at most $\delta\lambda$ nodal domains. The cone contains potentials that are arbitrarily small together with all derivatives. We also give simple examples: for $V=d_1x_1^2+d_2x_2^2+d_3x_3^2+\varepsilon x_1^4$ with $d_1<d_2<d_3$ and small $\varepsilon\ne0$, and for all potentials close to $V$, a positive proportion (depending on $\delta$) of the eigenfunctions have at most $\delta\lambda$ nodal domains. The reason is that near most points of the sphere these eigenfunctions are, on the scale of the wavelength, sums of two plane waves with different amplitudes, and such sums have no closed nodal lines. The question for perturbations of the metric remains open.
+Nazarov and Sodin proved that a random spherical harmonic of degree $n$ has about $an^2$ nodal components, where $a>0$ is a constant. They asked whether this models the high-energy eigenfunctions on a sphere that is slightly perturbed in a generic way; one may perturb the metric or add a potential. We consider potentials and show that for the number of nodal components of individual eigenfunctions the answer is negative. For every $\delta\in(0,1)$ there is a non-empty open cone of smooth real potentials $V$ on the round sphere such that at least a $(1-\delta)$-portion of the eigenfunctions of $-\Delta+V$, ordered by their eigenvalues $\lambda$, have at most $\delta\lambda$ nodal domains. The cone contains potentials that are arbitrarily small together with all derivatives. We also give simple examples: for $V=d_1x_1^2+d_2x_2^2+d_3x_3^2+\varepsilon x_1^4$ with $d_1<d_2<d_3$ and small $\varepsilon\ne0$, and for all potentials close to $V$, a positive proportion (depending on $\delta$) of the eigenfunctions have at most $\delta\lambda$ nodal domains. The reason is that near most points of the sphere these eigenfunctions are, on the scale of the wavelength, sums of two plane waves with different amplitudes, and such sums have no closed nodal lines. (For perturbations of the metric the question has been answered since, also in the negative; see the note in Section~\ref{ss:decided}.)
 \end{abstract}
 
 \maketitle
@@ -116,7 +117,7 @@ Our results concern the numbers $N(\varphi_j)$ for individual eigenfunctions. Fo
 \item \emph{The version of \cite{NS2}.} Read for a potential, it expects that for small generic $V$ the ratio $N(\varphi_j)/\lambda_j$ is close to $a$ for a randomly chosen eigenfunction. By Corollary~\ref{c:count} this is false for every $V\in\cV_\delta$, $\delta<a$. A property that holds for generic small potentials, that is, for a residual subset of a neighbourhood of $0$ in $C^\infty(\sph)$, holds for some $V\in\cV_\delta$, because residual sets are dense. So the expected property does not hold for generic small potentials. If $V$ is random and its law gives positive probability to every non-empty open subset of $C^\infty(\sph)$, then the property fails with positive probability, and the probability of $\{V\in\cV_\delta\}$ does not change if $V$ is multiplied by a positive number.
 \item \emph{The version of \cite{So2}.} For $V\in\cV_\delta$, $\delta<a$, the portion of the eigenfunctions with $N(\varphi_j)$ close to $a\lambda_j$ is at most $\delta$. We do not know whether for a given $V\in\cV_\delta$, or for generic small $V$, such a portion of positive density exists. It is also open whether the expected behaviour fails for every smooth $V$ for which $\bar V$, the mean of $V$ over great circles, is not constant.
 \item \emph{Question~8 of \cite{So1}.} We prove upper bounds for $N(\varphi_j)$ only. Whether $\limsup_jN(\varphi_j)=+\infty$ for generic small potentials remains open.
-\item \emph{Metrics.} In all three texts the question is asked first for perturbations of the metric. We prove nothing about metrics.
+\item \emph{Metrics.} In all three texts the question is asked first for perturbations of the metric. We prove nothing about metrics. \emph{Note added in version~1.1 (22 December 2026).} The version for metrics has been answered since, also in the negative \cite{IvM}: for every $\delta\in(0,1)$ there is an open set of smooth metrics on $\sph$, with the round metric in its closure, such that for all metrics in a residual subset of this set and for arbitrarily large $X$ at least a $(1-\delta)$-portion of the eigenfunctions with eigenvalues $\lambda\le X$ have at most $\delta\lambda$ nodal domains.
 \end{itemize}
 
 \subsection{Idea of the proof}\label{ss:idea}
@@ -686,7 +687,7 @@ For $\eps=0$ the mean of $V_\eps$ is $b_0$, and the restriction of $b_0$ to $C_x
 \end{remark}
 
 \begin{remark}[Metrics]\label{r:metrics}
-We do not know whether the results have an analogue for metrics close to the round one. On an ellipsoid the variables separate; for ellipsoids close to the round sphere a conjecture on the exact number of nodal domains is stated in \cite{EK}. For metrics close to that of an ellipsoid with three different axes the geodesic flow is a perturbation of an integrable flow, and most of the phase space is filled by invariant tori. One can expect that most eigenfunctions are again locally sums of two waves with different amplitudes. To prove this one would have to exclude resonances between quasimodes that belong to different tori.
+We do not know whether the results have an analogue for metrics close to the round one. On an ellipsoid the variables separate; for ellipsoids close to the round sphere a conjecture on the exact number of nodal domains is stated in \cite{EK}. For metrics close to that of an ellipsoid with three different axes the geodesic flow is a perturbation of an integrable flow, and most of the phase space is filled by invariant tori. One can expect that most eigenfunctions are again locally sums of two waves with different amplitudes. To prove this one would have to exclude resonances between quasimodes that belong to different tori. \emph{Note added in version~1.1 (22 December 2026).} For metrics close to the round one this is done in \cite{IvM}. There the resonances are excluded for almost every value of a parameter. Metrics close to that of a given ellipsoid which is not close to the round sphere are not treated there.
 \end{remark}
 
 \begin{remark}[Numerical evidence]\label{r:numerics}
@@ -725,6 +726,8 @@ The proofs in this paper were generated using Grok Bot using Grok Build.
 \bibitem{Ho} L. H\"ormander, \emph{The analysis of linear partial differential operators IV. Fourier integral operators}, reprint of the 1994 edition, Classics in Mathematics, Springer, Berlin, 2009.
 
 \bibitem{In} M. Ingremeau, \emph{Local weak limits of Laplace eigenfunctions}, Tunis. J. Math. \textbf{3} (2021), no.~3, 481--515.
+
+\bibitem{IvM} Curated by Paata Ivanisvili, \emph{Eigenfunctions with few nodal domains for generic metrics close to the round sphere}, companion preprint, 2026.
 
 \bibitem{JZ} J. Jung and S. Zelditch, \emph{Boundedness of the number of nodal domains for eigenfunctions of generic Kaluza--Klein $3$-folds}, Ann. Inst. Fourier (Grenoble) \textbf{70} (2020), no.~3, 971--1027.
 
