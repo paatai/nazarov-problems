@@ -19,19 +19,21 @@ def rnd(m, low):
     for _ in range(m):
         f = f + rng.normal() * (ca(rng.integers(0, 6)) * s2(2 * rng.integers(0, 5) + 1) if rng.random() < .5 else np.sin(rng.integers(1, 6) * a * X) * np.sin(rng.integers(1, 6) * Y)) * 10**rng.uniform(-1, 0)
     return f + low * (rng.normal() * S1 + rng.normal() * N1)
-err, sup = 0, -9
+err, sup, err2 = 0, -9, 0
 L = lambda f: f - le * mul(Ki, f)
 for t in range(150):
     v = rnd(rng.integers(3, 14), 10**rng.uniform(-1, 1)); up = (-dy(mul(Ki, v)), dx(mul(Ki, v))); ub = (dy(e), -dx(e)); r = []
     for c in (S1, N1):
         d = ip(v, ub[0] * dx(c) + ub[1] * dy(c)) + ip(-le * e, up[0] * dx(c) + up[1] * dy(c)); err = max(err, abs(d + ip(L(v), J(e, c))) / (abs(d) + 1e-3)); r.append(d)
     q, n = ip(v, S1) / (2 * A0), ip(v, N1) / A0; P = 3 / nu * q * q + n * n; E = ip(L(v), v)
+    c6 = [ip(v, s2(3)) / (2 * A0), ip(v, ca(1) * s2(3)) / A0, ip(v, ca(2) * s2(1)) / A0, ip(v, ca(2) * s2(3)) / A0]; lN, l1, l3 = 1 - np.sqrt(5) / 3, 1 - np.sqrt(10) / 4, 1 - 5 * np.sqrt(2) / 12
+    Pd = 2 * (3 / nu * q * r[0] / (2 * A0) + n * r[1] / A0); Pf = -a / 4 * (3 * lN / nu * q * c6[1] + n * (c6[0] - l3 * c6[3] + 3 * l1 * c6[2])); err2 = max(err2, abs(Pd - Pf) / (P + sum(z * z for z in c6)))
     if E <= 0: sup = max(sup, (3 / nu * q * r[0] / (2 * A0) + n * r[1] / A0) / P / a)
 # the extremal direction: maximize over the six coefficients with E = 0 by random search
 best = -9; el = np.array([1 / 3, 1 - np.sqrt(5) / 3, 1 - np.sqrt(10) / 4, 1 - 5 * np.sqrt(2) / 12]); z = rng.normal(size=(2000000, 6)); q, n = z[:, 0], z[:, 1]; w = z[:, 2:]
 P = 3 / nu * q**2 + n**2; Dp = (el * w**2).sum(1); w = w * np.sqrt(nu * P / Dp)[:, None]
 rate = -(1 / 8) * (3 * el[1] / nu * q * w[:, 1] + n * (w[:, 0] - el[3] * w[:, 3] + 3 * el[2] * w[:, 2])) / P; best = rate.max()
-print(f'(1) relative error of the formula for d/dt <theta\',chi>: {err:.1e}; largest growth quotient/a: {sup:.4f} (random fields with E <= 0), {best:.5f} (six coefficients, E = 0); bound 0.179')
+print(f'(1) relative error of the formula for d/dt <theta\',chi>: {err:.1e}; error of the formula for P\' (six coefficients against the grid): {err2:.1e}; largest growth quotient/a: {sup:.4f} (random fields with E <= 0), {best:.5f} (six coefficients, E = 0); bound 0.179')
 # (2)
 sym = lambda f: (lambda h: .5 * (h + np.roll(h[::-1, (ny // 2 - np.arange(ny)) % ny], 1, axis=0)))(.5 * (f - f[:, (-np.arange(ny)) % ny]))
 for s, b, proj in [(.015, .003, False), (.03, .006, True), (.015, .003, True), (.0075, .0015, True)]:

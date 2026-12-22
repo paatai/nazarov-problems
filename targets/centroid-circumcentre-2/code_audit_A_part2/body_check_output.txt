@@ -1,0 +1,3 @@
+d=3: 400 bodies, refinements 20, not resolved to 2e-03: 0; largest int F_e/V (sigma>=-sigma_1): -0.02595; largest int h/V if some sigma_j<=-sigma_1: -0.07365; 46 s
+   positive on the coarse grid: 0.0543 -> fine grid -0.02838 (error of the exactly known integral 6.1e-05, volume 1.0e-02)
+d=4: 120 bodies, refinements 28, not resolved to 5e-03: 0; largest int F_e/V (sigma>=-sigma_1): -0.05589; largest int h/V if some sigma_j<=-sigma_1: -0.12306; 334 s

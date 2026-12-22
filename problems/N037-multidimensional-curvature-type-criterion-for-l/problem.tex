@@ -22,8 +22,8 @@
 \newcommand{\E}{\mathbb{E}}
 \renewcommand{\P}{\mathbb{P}}
 % RANGE OF THE EXTENSION (1<m<n-1; the case m=n-1 is known). If it is proved for more pairs (m,n), change these two lines.
-\newcommand{\provedrange}{if $n\le53$, and for $n\ge54$ if $m\le13$ or $n-m\le13$ (and for some further pairs)}
-\newcommand{\openrange}{$n\ge54$, $m\ge14$ and $n-m\ge14$ (some of these pairs are also settled; the first open ones are $n=54$, $20\le m\le34$)}
+\newcommand{\provedrange}{if $n\le59$, and for $n\ge60$ if $m\le14$ or $n-m\le14$ (and for some further pairs)}
+\newcommand{\openrange}{$n\ge60$, $m\ge15$ and $n-m\ge15$ (some of these pairs are also settled; the first open ones are $n=60$, $m=18,20,\dots,42$)}
 
 \title{N037. Multidimensional curvature-type criterion for $L^2$-boundedness of Riesz transforms}
 \author{Curated by Paata Ivanisvili}
@@ -81,7 +81,7 @@ for measures with $\mu(B(x,r))\le r^{n-1}$, with constants that depend only on $
 
 \smallskip\noindent For three points put $p=|x-y|$, $q=|x-z|$, $r=|y-z|$, $K(u)=u|u|^{-m-1}$,
 \[\begin{aligned}B_x(y,z)={}&p^{-m-1}(r^{1-m}-q^{1-m})+q^{-m-1}(r^{1-m}-p^{1-m})\\&+(m-1)\bigl[K(y-x)\cdot K(y-z)+K(z-x)\cdot K(z-y)\bigr].\end{aligned}\]
-Let $N_x(y,z)$ be a \emph{null form}: a kernel, symmetric in $y,z$, of the same homogeneity, with $N_x(y,z)+N_y(x,z)+N_z(x,y)=0$. If $n\le11$ or $\min(m,n-m)\le3$ take $N_x=0$. For the other pairs above there are explicit $N_x$: for some odd $m$ they are rational functions of $|x-y|^2,|x-z|^2,|y-z|^2$, and the others are obtained from these by integration over additional variables and by a Fourier transform in $y-x$ and $z-x$, which exchanges $m$ and $n-m$ (problem N041, section \emph{Our progress}, step 3). For a finite measure $\nu$ and $\delta>0$ let
+Let $N_x(y,z)$ be a \emph{null form}: a kernel, symmetric in $y,z$, of the same homogeneity, with $N_x(y,z)+N_y(x,z)+N_z(x,y)=0$. If $n\le11$ or $\min(m,n-m)\le3$ take $N_x=0$. For the other pairs above there are explicit $N_x$: for some odd $m$ they are rational functions of $|x-y|^2,|x-z|^2,|y-z|^2$, and the others are obtained from such functions by integration over additional variables and by a Fourier transform in $y-x$ and $z-x$, which exchanges $m$ and $n-m$ (problem N041, section \emph{Our progress}, step 3). For a finite measure $\nu$ and $\delta>0$ let
 \[Q_{x,\delta}(\nu)=\iint_{|x-y|>\delta,\,|x-z|>\delta}\bigl[B_x(y,z)+N_x(y,z)\bigr]\,d\nu(y)\,d\nu(z)\]
 and $R^m_\delta\nu(x)=\int_{|x-y|>\delta}K(x-y)\,d\nu(y)$.
 \begin{quote}

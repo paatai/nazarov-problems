@@ -23,7 +23,7 @@ for n in (1, 2, 3, 5, 10, 30, 100, 300, 800):
         R0 = 20 * (k + 1) / N
         if R0 <= 1:
             q = (t >= R0) & (t <= 1); lo.append(((m[q] / t[q]).min(), n, k))
-print('mu_k(R)/R: largest value %.3f (n=%d, k=%d), claimed <= 3; smallest value for 20(k+1)/N <= R <= 1: %.3f (n=%d, k=%d), claimed >= 1/16' % (max(hi) + min(lo)))
+print('mu_k(R)/R: largest value for 0 < R <= pi/2: %.3f (n=%d, k=%d), claimed <= 3 (trivial for R >= 1/3); smallest value for 20(k+1)/N <= R <= 1: %.3f (n=%d, k=%d), claimed >= 1/16' % (max(hi) + min(lo)))
 
 # --- 2. tail in (d): 2 sum_{k>m} (n-k)!/(n+k)! P_n^k(cos t)^2 <= exp(-2m) for m >= 15 n rho, t <= 2 rho
 from scipy.special import gammaln

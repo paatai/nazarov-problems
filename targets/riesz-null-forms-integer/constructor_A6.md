@@ -86,3 +86,15 @@ So with kernels of this kind one could add single pairs with d ≥ 60, for examp
 3. The use of Theorem 8 of [A4] in (i).
 
 No literature search was made for this file. Credits as in [A], [A4], [A5].
+
+---
+
+# Errata after the audit (22 December 2026, 09:29 PT)
+
+From `audit_hostile_A6.md`, Section 6, and `blind_reconstruction_A6.md`. No proof changes.
+1. *Proof of Theorem 13(ii), (iii).* The pairs of [A3] had no audit before; their certificates were verified for this record with two further programs (`code_audit_A6/aud2_a3pairs.py`, `aud7_cross.py`). (49,65) with its dual (16,65) is enough: for s > 42 and d ≤ 57 use (49,65) if s ≤ 48, and d−s ≤ 13 if s > 48. The pairs (61,76), (15,76) and Theorem 12 are not needed for (ii) and (iii).
+2. *Title, Section 5.* Add N058 (non-integer s as for N041, integers as for N050). N056 is settled by `targets/homogeneous-kernels-all-pairs`.
+3. *Section 5, macros.* The sheets keep their form of the range; the change was made together with that of [A5].
+4. *Proposition 1.* Add the hypothesis "H ≥ 2 an integer".
+5. *Section 4.* "The method is almost exhausted" is an impression. Undecided are, for example, all orders from 15 to 30 for large d. The numerical remarks concern integer exponents.
+6. *Own certificates of the second reader* (`blind_reconstruction_A6.md`): in dimension 60 forms with K = 0 are enough for s = 17, 19, 21, 35, 37, and with K = 1 for s = 31, 33 (25 to 105 coefficients). Part (i) follows from these seven forms too.

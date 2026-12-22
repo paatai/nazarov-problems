@@ -81,12 +81,12 @@ Let D_ε ⊂ R^{d−1} be the projection of K_ε along the y-axis. It is the con
 
 ## 6. Numerical checks (not used in the proof)
 
-`code_A/check_boundary_incentre.py`, output `check_boundary_incentre_output.txt`: random polytopes, d = 2, …, 5. The two sides of (3.1) agree up to rounding errors; (1.1) was never violated; a random ascent for ⟨c(∂K)−i,u⟩/w_K(u) approaches (d−1)/d from below for d = 2, 3, 4 and does not exceed it.
+`code_A/check_boundary_incentre.py`, output `check_boundary_incentre_output.txt`: random polytopes, d = 2, …, 5. The two sides of (3.1) agree up to rounding errors; (1.1) was never violated; a random ascent for ⟨c(∂K)−i,u⟩/w_K(u) reaches .4998, .6659, .7456, .6803 for d = 2, 3, 4, 5 and does not exceed (d−1)/d = .5, .6667, .75, .8.
 
 ## 7. Match with the question
 
 The sheet lists under "What remains open", item (3): "The boundary centroid against the incentre or the circumcentre, …". The first of these pairs is settled by Theorem 6 for all sizes that the sheet considers. The printed sources (Croft–Falconer–Guy, Problem A25; Nazarov–Ryabogin–Yaskin 2025, concluding remarks) mention "other pairs of distinguished points and other notions of linear size", but they do not name the incentre.
-*Still open after this part:* the boundary centroid against the circumcentre; the Steiner point against the circumcentre; the Steiner point against the incentre for sizes other than the directional width; the centroid against the circumcentre relative to the diameter (d ≥ 3) and to the mean width.
+*Not treated here:* the boundary centroid against the circumcentre; the Steiner point against the circumcentre; the Steiner point against the incentre for sizes other than the directional width; the centroid against the circumcentre relative to the diameter (d ≥ 3) and to the mean width. (Further results, if any, go to separate files.)
 
 ## 8. Literature and novelty
 

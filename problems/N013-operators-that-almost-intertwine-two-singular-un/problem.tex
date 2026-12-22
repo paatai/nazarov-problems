@@ -79,7 +79,7 @@ are bounded uniformly in $\varepsilon$; and then $X$ is the sum of a multiplicat
 
 After Part~B two questions were open (Section~1.5 of our paper on Part~B). Both are answered in Part~C; $U$ is the multiplication by $z$ on $L^2(\mu)$.
 \begin{itemize}
-\item \emph{Does every singular measure $\mu$ without atoms admit a bounded $X$ on $L^2(\mu)$ with $\operatorname{rank}(XU-UX)=3$ for which $W_N^--W_N^+$ does not tend to zero?} \textbf{No.} If $\mu(B(x,2r))/\mu(B(x,r))\to1$ in $\mu$-measure as $r\to0$, where $B(x,r)$ is the arc with the centre $x$ and the length $2r$, then $W_N^--W_N^+\to0$ for \emph{every} bounded $X$, and there are singular measures without atoms with this property. If a measure does not have this property, there is a bounded $X$ with $\operatorname{rank}(XU-UX)\le5$ for which $W_N^--W_N^+$ does not tend to zero.
+\item \emph{Does every singular measure $\mu$ without atoms admit a bounded $X$ on $L^2(\mu)$ with $\operatorname{rank}(XU-UX)=3$ for which $W_N^--W_N^+$ does not tend to zero?} \textbf{No.} If $\mu(B(x,2r))/\mu(B(x,r))\to1$ in $\mu$-measure as $r\to0$, where $B(x,r)$ is the arc with the centre $x$ and the length $2r$, then $W_N^--W_N^+\to0$ for \emph{every} bounded $X$, and there are singular measures without atoms with this property. If a measure does not have this property, there is a bounded $X$ with $\operatorname{rank}(XU-UX)\le5$ for which $W_N^--W_N^+$ does not tend to zero; for singular measures without atoms there is even one with a commutator of rank three (see (i) in Part~C).
 \item \emph{Can both averaged wave operators exist and be different, if $U_1$, $U_2$ are singular and $K$ has finite rank?} \textbf{Yes}, for every rank $r\ge3$. For rank at most two this is impossible, by Bessonov's theorem.
 \end{itemize}
 Scalar products are linear in the first variable.
@@ -217,8 +217,9 @@ Section~\ref{sec:prev} with $U_1=U_2=U$. All limits of operators are taken in th
 \item[(b)] $W_N^--W_N^+\to0$ for every bounded $X$ on $L^2(\mu)$ with $\operatorname{rank}(XU-UX)\le5$;
 \item[(c)] $\mu(B(x,2r))/\mu(B(x,r))\to1$ in $\mu$-measure as $r\to0$.
 \end{itemize}
-In (b) the number $5$ can be replaced by $3$; this improvement has been checked by one further reader only. No smaller number is possible for singular
-$\mu$: if $\operatorname{rank}(XU-UX)\le2$, then $W_N^--W_N^+\to0$, by Bessonov's theorem.
+In (b) the number $5$ can be replaced by $3$. If $\mu$ is singular, has no atoms and does not satisfy (c), then for every $r\ge3$ there is a bounded $X$ with
+$\operatorname{rank}(XU-UX)=r$ for which $W_N^--W_N^+$ does not tend to zero. (For the number $5$ there are two independent proofs. For this improvement there is one proof; it has
+been read line by line three times, by two further readers.) No smaller number than $3$ is possible for singular $\mu$: if $\operatorname{rank}(XU-UX)\le2$, then $W_N^--W_N^+\to0$, by Bessonov's theorem.
 
 For two unitary operators $U_1,U_2$ on separable spaces with scalar spectral measures $\mu_1,\mu_2$ the same equivalence holds for
 $X:\mathcal H_1\to\mathcal H_2$ and $\operatorname{rank}(XU_1-U_2X)$, if $\mu$ in (c) is replaced by the restriction of $\mu_1+\mu_2$
@@ -244,9 +245,9 @@ for every $K>1$ there is $\varepsilon>0$ with
 \]
 
 \smallskip
-\textbf{(v) Cantor measures.} Let $0<\lambda\le\frac13$ and let $\mu$ be the law of $e^{ix}$, $x=\sum_{i\ge1}\omega_i\lambda^i$, with independent
-$\omega_i\in\{0,1\}$, $P(\omega_i=1)=\frac12$; for $\lambda=\frac13$ the law of $x$ is, up to scaling, the classical Cantor measure. Then (c) fails, so there is a bounded
-$X$ on $L^2(\mu)$ with a commutator of finite rank for which $W_N^--W_N^+$ does not tend to zero. But whenever both averaged wave operators
+\textbf{(v) Cantor measures.} Let $0<\lambda\le\frac13$ and let $\mu$ be the law of $e^{ix}$, $x=\sigma\sum_{i\ge1}\omega_i\lambda^i$, with independent
+$\omega_i\in\{0,1\}$, $P(\omega_i=1)=\frac12$, and a number $0<\sigma<2\pi$; for $\lambda=\frac13$ and $\sigma=2$ the law of $x$ is the classical Cantor measure. Then (c) fails, so there is a bounded
+$X$ on $L^2(\mu)$ with a commutator of finite rank (of rank three, by the improvement in (i)) for which $W_N^--W_N^+$ does not tend to zero. But whenever both averaged wave operators
 exist for a bounded $X$ on $L^2(\mu)$, they are equal.
 
 \smallskip
@@ -293,9 +294,9 @@ change the sum of the digits by a fixed mean amount on every scale; Bessel's ine
 \emph{(vi)} On trigonometric polynomials $\alpha_j(V)U-U\alpha_j(V)=(\cdot,a_j)1-(\cdot,\bar z)\,\overline{za_j}$, and
 $\sum_j\bar a_jb_j=0$ $\mu$-almost everywhere (Kapustin \cite[Theorem~6.1]{Ka10}). So the difference of the two sides of the formula commutes with $U$, and it
 vanishes at $p=1$. For bounded $\alpha$ the operator $\alpha(V)$ is symmetric with respect to the conjugation $f\mapsto\bar z\bar f$, for which $U$ is
-symmetric, too; this exchanges the past and the future. Complete proofs: \texttt{targets/averaged-wave-operators-2/}.
+symmetric, too; this exchanges the past and the future. Complete proofs of (i)--(vi) are in the paper on Part~C that is named at the end of this section; the direct construction with rank five is in \texttt{targets/averaged-wave-operators-2/}.
 
-\medskip\noindent\emph{Known and new.} Known are the results on rank one and two (Kapustin, Bessonov), the identity $\sum_j\bar a_jb_j=0$, the pair $U,V$ (Clark), the use of functions of
+\medskip\noindent\emph{Known and new.} Known are the results on rank one and two (Kapustin, Bessonov), the identity $\sum_j\bar a_jb_j=0$, the pair $U,V$ (Clark) and its spectral representation (Liaw and Treil \cite{LT16}), the use of functions of
 $V$ (Kapustin \cite{Ka13}), and for truncated Toeplitz operators on finite-dimensional model spaces a formula like (vi) (Cima, Ross and Wogen \cite{CRW08}). As far as
 we can tell, (i)--(vi) are new. Every statement of Part~C was proved twice, independently, except for the number $3$ in (i).
 
@@ -306,7 +307,8 @@ we can tell, (i)--(vi) are new. Every statement of Part~C was proved twice, inde
 \smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
 
 {\raggedright\smallskip\noindent Audit records: \texttt{targets/almost-intertwiners-rank-r/AUDIT.md} (Part~A), \texttt{targets/singular-almost-intertwiners/AUDIT.md} (Part~B), \texttt{targets/averaged-wave-operators-2/AUDIT.md} (Part~C).\\
-Paper on Part~B: Curated by Paata Ivanisvili, \emph{Almost intertwiners of singular unitary operators and a conjecture of Kapustin} (\texttt{paper/almost-intertwiners-singular/main.pdf}, version~1.1, 16~pp.; paper final, passed two independent paper audits). It was written before Parts~A and~C were found; version~1.1 adds a note on Part~A. The two questions of its Section~1.5 are answered in Part~C. Its example with $X=I$ has rank six.\par}
+Paper on Part~B: Curated by Paata Ivanisvili, \emph{Almost intertwiners of singular unitary operators and a conjecture of Kapustin} (\texttt{paper/almost-intertwiners-singular/main.pdf}, version~1.2, 16~pp.; paper final, passed two independent paper audits). It was written before Parts~A and~C were found; version~1.2 contains notes on both. The two questions of its Section~1.5 are answered in Part~C. Its example with $X=I$ has rank six.\\
+Paper on Part~C: Curated by Paata Ivanisvili, \emph{A criterion for Kapustin's conjecture on averaged wave operators} (\texttt{paper/averaged-wave-operators/main.pdf}, 27~pp.; paper final, passed two independent paper audits).\par}
 
 \begin{thebibliography}{99}
 \bibitem{NV02} F.~Nazarov and A.~Volberg, \emph{The Bellman function, the two-weight Hilbert transform, and embeddings of the model spaces $K_\theta$}, J. Anal.\ Math.\ \textbf{87} (2002), 385--414; DOI 10.1007/BF02868482.

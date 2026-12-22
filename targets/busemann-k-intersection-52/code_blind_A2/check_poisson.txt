@@ -1,0 +1,12 @@
+disc: p=0  left 38.3548   right 38.2792 +- 0.1028
+disc: p=1  left 34.8821   right 34.8678 +- 0.1109
+star: p=0  left 28.9768   right 28.7500 +- 0.0806
+star: p=1  left 24.4094   right 24.4869 +- 0.0775
+ratio |Gamma_p K| / |Gamma_p B| for the star body (at most 1):
+  p=-0.90  0.83422
+  p=-0.50  0.79463
+  p=-0.10  0.76258
+  p= 0.00  0.75549
+  p= 0.30  0.73611
+  p= 1.00  0.69977
+  p= 1.90  0.66612

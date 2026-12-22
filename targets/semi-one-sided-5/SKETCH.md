@@ -2,40 +2,40 @@ Curated by Paata Ivanisvili
 
 # Sketch — N134, fifth pass (semi-one-sided-5)
 
-Started Tuesday 22 December 2026, 06:40 PT. **Main problem: N134** (remove the logarithm in Nazarov's Theorem 2.4). No second problem.
-Rules: /tmp/coord/WAVE2.md. Earlier passes: `targets/semi-one-sided/`, `-2/`, `-4/` and the paper (version 4).
+Started Tuesday 22 December 2026, 06:40 PT; last update 09:28 PT. **Main problem: N134** (remove the logarithm in Nazarov's Theorem 2.4). No second
+problem. Rules: WAVE2 and WAVE3. Earlier passes: `targets/semi-one-sided/`, `-2/`, `-4/` and the paper (version 4).
 
-## 0. Reformulation used throughout (07:00 PT)
-
-For a positive measure mu on the circle of mass M let delta_mu = exp(M - H[mu]) = exp(-2 sum_{q>=1} mu^(q) z^q), where H is the Herglotz
-transform. For a finite set K of positive integers let
-
-    cost_mu(K) = min{ ||v||_2 : v in H^2, v(0) = 1, (delta_mu v)^(k) = 0 for k in K }.
-
-The missing lemma (L*) of the paper, for |F| = nu, is |h^(N)| <= sqrt2 rho^nu cost_mu(K) with mu = l chi_E dm, E = T \ F, l = log 1/rho,
-M = l(1-nu) (constructor_A.md of semi-one-sided-4, Lemma 2.3). The class {delta_mu : mass M} is exactly
-{delta_e o omega : omega Schur, omega(0) = 0}, delta_e = exp(-2Mz/(1-z)) (one atom of mass M at 1): write H[mu] = M(1+omega)/(1-omega).
+## 0. Reformulation (07:00 PT)
+For a positive measure μ of mass M on the circle let δ_μ = exp(−2Σ_{q≥1}μ̂(q)z^q) and, for a finite set K of positive integers,
+cost_μ(K) = min{‖v‖ : v ∈ H², v(0) = 1, (δ_μv)^(k) = 0 for k ∈ K}. The missing lemma (L*) of the paper, for |F| = ν, follows from a bound
+cost_μ(K) ≤ c_0e^{B|K|+AM} for μ = l·χ_E dm, E = 𝕋∖F, l = log(1/ρ), M = l(1−ν) (constructor_A.md, Theorem 1).
 
 ## 1. The decision (07:40 PT): the proof side is right, and there is a sharp extremal principle
+Numerics (random search, hill climbs, joint optimization of measure and head): cost_μ(K) ≤ D(M,|K|), where D(M,n) is the cost of the dense head
+{1,…,n} for one atom of mass M. Equality only for one atom and K = {1,…,n}. This is **Conjecture X**. It gives (L*) with C = 4√2, ϑ = 1/6.
+Proved: the dense heads (coefficient majorants). Lacunary blocks are far below the bound. No counterexample mechanism (Riesz products,
+refinement of the measure at many far apart places at different scales, heads with 2–4 terms in each scale) comes near it.
 
-Numerics (`code_A/random_test.py`, `hill.py`; 320 000 random examples and 910 hill climbs, n <= 8, heads up to 120, masses up to 15):
+## 2. Certificates for general K that fail
+- Gap-confined corrections (the construction of the fourth pass; optimal for {1,…,n}): exceed D by factors up to e^{14.9} for clusters.
+- Certificates supported on {0} ∪ K (triangular system): exceed D by up to e^{55}.
+- The Euler operator D = z d/dz − z(log δ)′ (v ↦ v − Dv/k, optimal for {1,…,n}), one shot or iterated with truncation: exceed D by up to
+  e^{16.7} and e^{9.6}.
+- Increments of cost² when the head positions are added in increasing order: numerically each is ≤ E_i(M)², but the recursion of the majorant,
+  d_i ≤ (2M/i)Σ_jj·d_{i−j}, fails (ratio 1.088). The weaker recursion d_i ≤ 2MΣ_{j<i}d_j holds numerically and gives only (1+2M)^n.
 
-    cost_mu(K) <= D(M, |K|),   D(M, n) = || (exp(2Mz/(1-z)))_{<= n} ||_2  = cost of the dense head {1..n} for one atom.
+## 3. Comparison in the mass (08:20 PT; SURVIVES)
+c(M) = cost_{Mμ̄}(K)² satisfies c′ = 2(∫|v|²dμ̄ − c), v the minimizer. Numerically ∫|v|²dμ̄ ≤ Ψ_n(‖v‖²) (**inequality (S)**), with equality for one atom and
+{1,…,n}; and this inequality implies Conjecture X by comparison (constructor_A.md, Proposition 4).
+*A step that fails.* For one head term k, (S) would follow from ∫|δ_{<k}|²dμ̄ ≤ ‖δ_{<k}‖², but this is false (ratio up to 1.127 in a hill climb,
+three atoms, mass about 12, k = 6). So (S) needs the interaction with the constant term.
 
-No violation; equality only for one atom and K = {1,...,n}. Lacunary blocks are far below the bound (`adversary.py`).
-
-**Consequence (if true):** D(M,n) <= r^{-n} exp(2Mr/(1-r)) for every r in (0,1) (Parseval on |z| = r). With M = l(1-nu):
-|h^(N)| <= sqrt2 r^{-n} rho^{nu - 2(1-nu) r/(1-r)}. For nu = 1/2, r = 1/4: |h^(N)| <= sqrt2 4^n rho^{1/6}. That is (L*) as stated in the
-paper (|F| >= 1/2, every head), hence an affirmative answer to Problem Q with an absolute constant (paper, Proposition 8.1(c)).
-
-**Proved so far:** the dense head K = {1,...,n}: cost = ||(1/delta)_{<=n}|| and 1/delta = E o omega, E = exp(2Mz/(1-z)); Rogosinski's
-theorem on subordinate functions (or the majorant principle for exp) gives <= D(M,n).
-
-**Not yet proved:** general K. The certificate supported on {0} u K is useless (`tri_test.py`: it exceeds D by e^55 where the true cost
-is e^-14 below D). So a proof must use certificates with frequencies outside K.
-
-## 2. Ideas in progress
-- (A) For fixed K, is one atom the worst measure? (test numerically; would reduce to delta_e)
-- (B) For delta_e, does moving a head position down into a gap increase the cost? (would give the dense head as the worst)
-- Intertwining: T_delta C_omega = C_omega T_{delta_e}, C_omega^* e_0 = e_0, so cost_{delta_e o omega}(K) <= 1/dist(e_0, C_omega^* X_K(delta)).
-  True but circular so far.
+## 4. The coordinator's facts and the product inequality (from 09:00 PT)
+Checked: (1) is the derivative formula above; (2) follows from the block inverse of the Gram matrix; (3) and (4) are Proposition 3(a), (b);
+(7) and (8) are Proposition 3(c), (d); (10): for the projection determinantal process on the span of conj(θ)z^k (k ∈ K), P(J ⊂ [0,∞)) = e^{−2Mn}det B[K] and
+P(J ⊂ [1,∞)) = e^{−2Mn}det B[K−1], so the ratio is cost²; (11) for inner θ. (6), the Laguerre form for one atom, was only derived formally.
+On (9): U_K ≤ C(1+n/M) would give cost ≤ e^{C(M+n log(2+M))}. This is not new: it is not better than Nazarov's Lemma 2.5, which gives
+C^n(1+log 1/ρ)^n in place of the cost. A bound U ≤ C(1+(n/M)^{1−ε}) would solve the problem.
+Product inequality UP, (U−1)·min_{k∈K}log R_k ≤ C: a hill climb over measure, mass and head (n ≤ 7, positions ≤ 40) stopped at the dense head and
+one atom, value 2.743 (M ≈ 0.71). The coordinator found 3.48 for K = {1,2,3,5,6,7,8} and two groups of atoms. Both (S) and UP stand; (S) is stronger
+(it gives the sharp bound for each K) and has the extremal case built in.

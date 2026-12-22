@@ -3,7 +3,7 @@ Curated by Paata Ivanisvili
 # Paper audit 2 of `paper/square-function-riesz-all-odd-kernels` (draft 1)
 
 - Audited file: `main.tex`, md5 `2d6f9cfb08d85f4dda80af25f18b6549` (28 pages); `anc/verify.py` 20dc9f2269af0c2163aa5c539679ba27, `anc/certificates.json` e2269c35e10d9c21f94519f41b53b3ad.
-- Tuesday 22 December 2026, 08:56–@@END@@ PT. The file of the other auditor was not opened. Disclosure: I wrote the hostile audits A2 and A3 of the target of N058, on which Theorem 1.5 rests; the proof printed here is the other one (blind reconstruction A2).
+- Tuesday 22 December 2026, 08:56–09:21 PT. The file of the other auditor was not opened. Disclosure: I wrote the hostile audits A2 and A3 of the target of N058, on which Theorem 1.5 rests; the proof printed here is the other one (blind reconstruction A2).
 
 ## 1. Verdict
 
@@ -43,15 +43,15 @@ Curated by Paata Ivanisvili
 - The kernel of order 13 is confirmed for all dimensions d ≥ 19 by a different argument: the coefficients of the powers of γ in k_B have positive Fourier transforms, |Γ(ξ_n−9+it)|²·t²·Q₁(ξ_n,t²)/n! up to a constant, ξ_n = (n+13)/2, and Q₁(ξ_n,T) > 0 for all n ≥ 0 and T ≥ 0.
 - `check_formulas.py` (evidence): Proposition 2.5 against quadrature of (2.3) for orders 13 and 15, d = 30, 56 (relative difference 10⁻⁶ to 10⁻²¹); (8.1), (8.4), (8.3) for the three pairs of fields exactly.
 
-**Imports and sources.** [RSF], Theorem 1.1, (1.3), Corollary 1.3, Lemmas 2.1, 4.5, Propositions 5.1–5.3 and [SFD], Lemmas 2.2, 2.3, Section 2.3: statements and proofs hold for the ranges in which they are used. The relation of the multipliers of B^♯ for the orders κ and d−κ (end of Section 3): derived from [RSF, (1.3)], correct. [JNT18]: Theorems 1.1–1.3, 3.1, (2.3), Lemma 4.2, Section 8, and the quotation on p. 6; [JN19], Theorem A.1, Lemma A.2; [JN16], p. 3; [DT26], Corollary 1.4; [RdVT10], [MV09b]: read at the source, cited correctly. All 26 published items were compared with Crossref: no error. Searches of today (three queries on the Riesz transform and the Wolff energy, on direct proofs for square functions, and on rectifiability in higher codimension) found nothing that is missing.
+**Imports and sources.** [RSF], Theorem 1.1, (1.3), Corollary 1.3, Lemmas 2.1, 4.5, Propositions 5.1–5.3 and [SFD], Lemmas 2.2, 2.3, Section 2.3: statements and proofs hold for the ranges in which they are used. The relation of the multipliers of B^♯ for the orders κ and d−κ (end of Section 3): derived from [RSF, (1.3)], correct. [JNT18]: Theorems 1.1–1.3, 3.1, (2.3), Lemma 4.2, Section 8, and the quotation on p. 6; [JN19], Theorem A.1, Lemma A.2; [JN16], p. 3; [DT26], Corollary 1.4; [RdVT10], [MV09b]: read at the source, cited correctly. The published items were compared with Crossref (22 of 25 were found there): no error. Searches of today (three queries on the Riesz transform and the Wolff energy, on direct proofs for square functions, and on rectifiability in higher codimension) found nothing that is missing.
 
 **House style.** Author line, `pdfauthor`, Acknowledgments sentence: correct. No other names of tools or companies. No undefined symbols, no overfull lines.
 
 ## 4. Optional
 
-1. **Supplement A5** (`targets/riesz-null-forms-integer/constructor_A5.md`: min(s,d−s) ≤ 14; hostile audit VALID, blind reconstruction VALID). The formula in the second item under "Computations" is the natural tool: integrate a kernel of order 15 over 1 ≤ j ≤ 2 further variables. The conclusion then holds in every dimension without the condition d > 2s, because all but finitely many terms of the series are positive.
+1. **Supplement A5** (`targets/riesz-null-forms-integer/constructor_A5.md`: min(s,d−s) ≤ 14; hostile audit VALID, blind reconstruction VALID). In the notation of the paper its kernel of order 15 is a monomial kernel with 95 terms and exponents in [−11,6] that satisfies (C1) and (C2). It suffices to integrate it over one additional variable: this gives (14,d) for all d, and the rest of Theorem 1.2(a) with 14 in place of 13 follows from (R1)–(R3) as before. The multipliers of the integrated kernel are series with positive coefficients, of which only finitely many terms can be negative; so no condition such as d > 2s is needed. I verified the two positivity statements of A5 with the routines of `check_certificates.py` (n ≤ 12: thirteen numerators; 13 ≤ n < 100 one by one; n ≥ 100 with 57 boxes).
 2. **Supplement A6** (`constructor_A6.md`; hostile audit VALID; blind reconstruction not finished at the time of this report): seven kernels in dimension 60 would replace the thirteen kernels of Table 1, with larger ranges (all real s for d ≤ 57). It would make the set Σ in (1.3) simpler: the pairs (s₁,60) with s₁ = 17, 19, …, 43.
 
 ## 5. Files
 
-`code_audit2/fixes.diff` (md5 @@DIFF@@), `check_certificates.py`, `check_certificates.txt`, `check_formulas.py`, `check_formulas.txt`.
+`code_audit2/fixes.diff` (md5 a6c3d4095da99c913cdcc78a464c12ce), `check_certificates.py`, `check_certificates.txt`, `check_formulas.py`, `check_formulas.txt`.

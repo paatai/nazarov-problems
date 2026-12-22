@@ -2,9 +2,9 @@ Curated by Paata Ivanisvili
 
 # N052(a) for 4/3 <= s < 3/2: reduction to a statement about homogeneous kernels, with numerical evidence
 
-Constructor A, fourth part. Started Tuesday 22 December 2026, 05:55 PT; this version 08:45 PT. Supplement to `constructor_A.md` (= [A]; "[A, 4.5]" means Section 4.5 there; its audited text has md5 5b7bfee3ee863cacacdef634796fd4ee). Notation of [A].
+Constructor A, fourth part. Started Tuesday 22 December 2026, 05:55 PT; this version 09:30 PT. Supplement to `constructor_A.md` (= [A]; "[A, 4.5]" means Section 4.5 there; its audited text has md5 5b7bfee3ee863cacacdef634796fd4ee). Notation of [A].
 
-**Status: CONDITIONAL.** Proved: (1) Theorem A4.1: if there is a "running system" (W,Ψ) with the positivity property (RF) for (s,d), then every nice reflectionless measure for the s-Riesz transform in R^d is zero, for 1<s<3/2. (2) Proposition A4.2: the choice of Ψ which gives [A, Theorem 4] for homogeneous kernels never works for a running kernel. (3) Proposition A4.3: (RF) follows from a hypothesis (HF) which concerns only homogeneous kernels: a family of corrections, analytic in the exponent κ, for which all 2-homogeneous measures (in particular 2-planes) are null and the Mellin multipliers are otherwise positive, with bounds that are uniform in the degree. NOT proved: (HF) or (RF) for any pair (s,d) with s>=4/3; so N052(a) for s in [4/3+η_d,3/2) is NOT claimed. Numerical evidence (Section 4): for d=3 (several s in (4/3,3/2)) and d=4 (s=1.4, 1.45) such corrections exist for the first degrees (l<=16 to 40), with multipliers of uniform size in the tested range; the analyticity in κ and the bounds for all l were not checked.
+**Status: CONDITIONAL.** Proved: (1) Theorem A4.1: if there is a "running system" (W,N), a kernel whose exponent depends on the scale together with a null kernel, with the positivity property (RF) for (s,d), then every nice reflectionless measure for the s-Riesz transform in R^d is zero, for 1<s<3/2. (2) Proposition A4.2: the choice of Ψ which gives [A, Theorem 4] for homogeneous kernels never works for a running kernel. (3) Proposition A4.3: (RF) follows from a hypothesis (HF) which concerns only homogeneous kernels: a family of corrections, analytic in the exponent κ, for which all 2-homogeneous measures (in particular 2-planes) are null and the Mellin multipliers are otherwise positive, with bounds that are uniform in the degree. NOT proved: (HF) or (RF) for any pair (s,d) with s>=4/3; so N052(a) for s in [4/3+η_d,3/2) is NOT claimed. Numerical evidence (Section 4): for d=3 (several s in (4/3,3/2)) and d=4 (s=1.4, 1.45) such corrections exist for the first degrees (l<=16 to 40), with multipliers of uniform size in the tested range; the analyticity in κ and the bounds for all l were not checked.
 This replaces the conditional Proposition 10.1 of [A]; its hypothesis (RP) is about measures.
 
 ---
@@ -18,14 +18,13 @@ Let d>=3, 1<s<3/2, κ_c=2(2-s), so 1<κ_c<2 and s<3-s.
     |(r d/dr)^j W'(r)| <= C_j r^{-s-κ_1} for 0<r<=1,      |(r d/dr)^j W'(r)| <= C_j r^{-s-κ_2} for r>=1.
 
 For example W'(r)=r^{-s}exp(-∫_0^{log r}κ(t)dt) with a smooth κ that increases from κ_1 to κ_2, all derivatives of κ bounded and κ(t)-κ_1, κ(t)-κ_2 integrable at -∞, +∞ respectively. Put K_W(z)=W'(|z|)z/|z|=∇(W(|.|))(z). (At small scales K_W is comparable to K_{s+κ_1}, at large scales to K_{s+κ_2}: the exponent "runs" from s+κ_1 to s+κ_2.)
-Let Ψ:(0,∞)^2->R be Borel, and suppose that there is a<d such that for every T>0, |Ψ(p,q)|<=C_T p^{-a}q^{-a} for 0<p,q<=T. For y,z in R^d\{0}, y != z, put
+A *null kernel* is a Borel function N(p,q,r) of p,q,r>0 with N(p,q,r)=N(q,p,r) and N(p,q,r)+N(p,r,q)+N(q,r,p)=0. Example: N(p,q,r)=½[Ψ(p,r)-Ψ(p,q)+Ψ(q,r)-Ψ(q,p)] for a Borel function Ψ on (0,∞)^2 (the only kind used in Section 3). Suppose that for every T>0 and 0<p,q,r<=T, |N(p,q,r)|<=C_TΣ_jp^{-α_j}q^{-β_j}r^{-γ_j}, a finite sum with α_j,β_j,γ_j in [0,3) and α_j+β_j+γ_j<6. For y,z in R^d\{0}, y != z, put
 
-    𝒦(y,z) = ½[ |y|^{-s-1}y.K_W(y-z) + |z|^{-s-1}z.K_W(z-y) ]
-             + ½[ Ψ(|y|,|y-z|) - Ψ(|y|,|z|) + Ψ(|z|,|y-z|) - Ψ(|z|,|y|) ],
+    𝒦(y,z) = ½[ |y|^{-s-1}y.K_W(y-z) + |z|^{-s-1}z.K_W(z-y) ] + N(|y|,|z|,|y-z|),
 
-and for ρ bounded with compact support 𝒬_x(ρ)=∬𝒦(y-x,z-x)ρ(y)ρ(z)dydz. The integral converges absolutely, also after a further integration of ρ(x)𝒬_x(ρ) in x: on bounded sets 𝒦(y-x,z-x) is bounded by a sum of products of a power |·|^{-a'} of one of the differences y-x, z-x, y-z and a power |·|^{-a'} of another one, with a'<d (for the first bracket a'=max(s,s+κ_1)<3<=d).
+and for ρ bounded with compact support 𝒬_x(ρ)=∬𝒦(y-x,z-x)ρ(y)ρ(z)dydz. The integral converges absolutely, also after a further integration of ρ(x)𝒬_x(ρ) in x: on bounded sets 𝒦(y-x,z-x) is bounded by a finite sum of products of powers of the three distances |y-x|, |z-x|, |y-z| with exponents in (-3,0] and total exponent larger than -6 (for the first bracket |y|^{-s}|y-z|^{-s-κ_1} and s+κ_1<3); as 3<=d, such products are integrable over bounded sets of (x,y,z), also near double and triple points.
 
-**(RF) for (s,d).** There are κ_1, κ_2, W, Ψ as above and 0<a_0<b_0 with
+**(RF) for (s,d).** There are κ_1, κ_2, W, N as above and 0<a_0<b_0 with
 
 (P1) 𝒬_0(ρ)>=0 for all real ρ in C_c^∞(R^d);
 (P2) for every φ in C_c^∞((a_0,b_0)) with ∫_0^∞φ(t)t dt=0 and every spherical harmonic Y there is c(φ,Y)>0 such that for all real ρ in C_c^∞(R^d)
@@ -39,17 +38,16 @@ By translation 𝒬_x satisfies the same with y-x in place of y.
 *Remarks.* 1. For s<4/3 this is [A, Theorem 1]. New range: 4/3<=s<3/2 (for s<4/3+η_d the conclusion is known by [A, Theorem 5]).
 2. The moment condition in (P2) cannot be dropped for even degrees: 2-planes through 0 must be null for 𝒬_0, because for a 2-plane L the field K_W*H^2|_L vanishes on L (symmetry), and the null part of 𝒦 integrates to 0 against (H^2|_L)^3; for even l the function φ(|y|)Y has the integral ∫φ t dt∫_{L∩S}Y over L. For odd l planes do not require it, but the weaker (P2) stated here is enough for the theorem (see 2.4). It allows that all measures |y|^{2-d}g(y/|y|)dy are null; the solutions of 4.3 with zeros for all l have this property.
 3. It is enough to have (P1), (P2) for ρ>=0.
-4. If (RF) holds for (s,d') with a constant a<3 in the bound for Ψ, it holds for (s,d), 3<=d<d', with the same W and Ψ: for ρ in C_c^∞(R^d) apply it to the functions ρ(y')ζ_h(y'') on R^{d'}, ζ_h an approximate identity in the additional variables, and let h->0 (𝒦 is locally integrable with respect to products of d-dimensional measures because a, s+κ_1<3<=d). So one system in a large dimension serves all smaller dimensions.
+4. If (RF) holds for (s,d'), it holds for (s,d), 3<=d<d', with the same W and N: for ρ in C_c^∞(R^d) apply it to the functions ρ(y')ζ_h(y'') on R^{d'}, ζ_h an approximate identity in the additional variables, and let h->0 (𝒦 is locally integrable with respect to products of d-dimensional measures, because all exponents are larger than -3). So one system in a large dimension serves all smaller dimensions.
 
 ---
 
 # 2. Proof of Theorem A4.1
 
-Let μ be 1-nice and reflectionless, R>=1, ν=χ_Rμ, m=ν(R^d)<=(2R)^s, 0<ε<=1/4, ν_ε=ν*φ_ε. Constants C depend on d, s and the system (W,Ψ), not on μ, R, ε.
+Let μ be 1-nice and reflectionless, R>=1, ν=χ_Rμ, m=ν(R^d)<=(2R)^s, 0<ε<=1/4, ν_ε=ν*φ_ε. Constants C depend on d, s and the system (W,N), not on μ, R, ε.
 
 **2.0. The null part.** *For ρ bounded with compact support, ∫𝒬_x(ρ)ρ(x)dx=∫R^sρ.(K_W*ρ)ρdx.*
-The first bracket of 𝒦 gives ∫(K_W*ρ)(y).∫|y-x|^{-s-1}(y-x)ρ(x)dx ρ(y)dy=∫(K_W*ρ).R^sρ ρ. For the second put p=|x-y|, q=|x-z|, r=|y-z| and T(p,q,r)=½[Ψ(p,r)-Ψ(p,q)+Ψ(q,r)-Ψ(q,p)]. Its integral against ρ(x)ρ(y)ρ(z) is, by Fubini (absolute convergence) and permutation of the names of the three points,
-∭½[Ψ(p,r)+Ψ(q,r)-Ψ(p,q)-Ψ(q,p)]ρρρ = ∭½[Ψ(p,q)+Ψ(q,p)-Ψ(p,q)-Ψ(q,p)]ρρρ = 0, since (p,r) and (q,r) become (p,q) or (q,p) after exchanging y with x or z with x. (Equivalently: the sum of T over the three choices of the centre is 0 pointwise.)
+The first bracket of 𝒦 gives ∫(K_W*ρ)(y).∫|y-x|^{-s-1}(y-x)ρ(x)dx ρ(y)dy=∫(K_W*ρ).R^sρ ρ. For the second put p=|x-y|, q=|x-z|, r=|y-z|. Its integral ∭N(p,q,r)ρ(x)ρ(y)ρ(z) is absolutely convergent, and by permutation of the names of the three points it is equal to ∭N(p,r,q)ρρρ and to ∭N(q,r,p)ρρρ (exchange x with y, or x with z, and use N(p,q,r)=N(q,p,r)). The sum of these three integrals is 0.
 
 **2.1. From ν_ε to ν.** Let F=K_W*φ_ε*φ_ε*ν and J_W^0=½∬K_s(a-b).[F(a)-F(b)]dν(a)dν(b). The proof of [A, 4.2] uses only the oddness of the second kernel and the bounds (4.1) for it. By the bounds for W' and κ_2>κ_1, |K_W(z)|<=C|z|^{-s-κ_1} and |∇K_W(z)|<=C|z|^{-s-κ_1-1} for all z != 0. So these bounds hold with s'=s+κ_1, and
 
@@ -88,9 +86,9 @@ Apply this to the measures μ_λ(F)=λ^{-s}μ(λF), which are 1-nice and reflect
 
 # 3. The correction of [A] never works for a running kernel
 
-For homogeneous W (W'(r)=r^{-s-κ}) the form of [A, Theorem 4] is the form 𝒦 of Section 1 with Ψ(p,u)=-p^{-s-1}V(u), where V(u)=½[(1+s)W(u)+uW'(u)]; for this W one has V=(1-κ/2)W. This choice of Ψ is allowed for every running system. It never works:
+For homogeneous W (W'(r)=r^{-s-κ}) the form of [A, Theorem 4] is the form with kernel 𝒦 of Section 1 and the null kernel given by Ψ(p,u)=-p^{-s-1}V(u), where V(u)=½[(1+s)W(u)+uW'(u)]; for this W one has V=(1-κ/2)W. This choice of Ψ is allowed for every running system. It never works:
 
-**Proposition A4.2.** Let d>=3, 1<s<3/2, let W be any running system as in Section 1, and let Ψ(p,u)=-p^{-s-1}V(u). Then (P1) fails. More precisely, for every l>=0 and every real spherical harmonic Y of degree l (normalized in L^2(S^{d-1})) there is a real g in C_c^∞(0,∞) with 𝒬_0(g(|y|)Y(y/|y|))<0.
+**Proposition A4.2.** Let d>=3, 1<s<3/2, let W be any running system as in Section 1, and let N be the null kernel of Section 1 with Ψ(p,u)=-p^{-s-1}V(u). Then (P1) fails. More precisely, for every l>=0 and every real spherical harmonic Y of degree l (normalized in L^2(S^{d-1})) there is a real g in C_c^∞(0,∞) with 𝒬_0(g(|y|)Y(y/|y|))<0.
 
 *Proof.* Suppose that 𝒬_0(gY)>=0 for all real g in C_c^∞(0,∞).
 (a) *Mellin transforms.* For ρ=gY with a complex g in C_c^∞(0,∞) put ρ^(w)=∫|y|^{-w}Y(y/|y|)ρ(y)dy=∫_0^∞g(r)r^{d-1-w}dr. This is an entire function that decreases rapidly on vertical lines, uniformly for Re w in compact sets.
@@ -123,7 +121,7 @@ Substitute λ=α-β, ξ=(α+β)/2 (Jacobian 1), and take ρ'=ρ̄; since ρ̄^(w
 
     𝒬_x(P,P) = R^sP(x).(K_W*P)(x) = 4π^2 t^{3-s}|W(t)|/(s-1)     (d>=3),
 
-for every Ψ with (P1): the values of 𝒬_x on planes do not depend on Ψ. For a running W they behave like t^{κ_c-κ_1} for small t (they increase) and like t^{κ_c-κ_2} for large t (they decrease), κ_c=2(2-s).
+for every null kernel N with (P1): the values of 𝒬_x on planes do not depend on N. For a running W they behave like t^{κ_c-κ_1} for small t (they increase) and like t^{κ_c-κ_2} for large t (they decrease), κ_c=2(2-s).
 If all 2-homogeneous measures |y|^{2-d}g(y/|y|)dy are null for 𝒬_0 (this contains the planes through 0), then, as such measures are superpositions of rays with the density r dr, this means
 
     (4.1)   ∫_0^∞ 𝒦(rω,z) r dr = 0     for all unit vectors ω and all z != 0,
@@ -145,7 +143,8 @@ We solved the corresponding semidefinite program for s=1.4 with an exponent runn
 (the term 0.01 only in the version with zeros for even l), with c as large as possible; the zeros are required up to 1% of the size of the right side at ξ=0 (with (σ-2)^2 replaced by max((σ-2)^2,10^{-3})). For small ξ the right side has the size of the multiplier of [A] with its double zero at 0 moved to ±i(σ-2). The multipliers were checked against the closed form of [A] and, for a solution in d=3, against (4.2) in a second, independent discretization (the coefficients of the defect of (4.2) were below 2·10^{-4} for l<=16; for the correction of [A] with κ=1.55 they are up to 1.6).
 *Zeros for all l, d=3:* there were solutions with c>0 for all the pairs tried with κ between κ_c-0.3 and 3-s, if the range of |y-z|/|y| in the program is wide enough (e^{±14} for κ close to 3-s or well below κ_c): s=1.35, κ=1, 1.45; s=1.4, κ=0.9, 1.3, 1.5, 1.55; s=1.45, κ=0.8, 1.48, 1.52; s=1.48, κ=1.49; s=1.49, κ=1.5 (L=16 or 24; s=1.4, κ=1.5 also with L=40). For s=1.4, |y-z|/|y| in [1/e,1], these h differ from the correction of [A] by at most about 1% for κ=1.3 and 5% for κ=1.5. For the solution with κ=1.5 and L=40, M_l(ξ) divided by the right side (without c) lies between 1.4 and 2.2 for 2<=l<=41 and |ξ|<=100; so there is no loss as l grows. For d=4 there were solutions of this kind for s=1.4, κ=1.1, 1.3, 1.5, 1.55 and s=1.45, κ=1.48 (L=16); for d=5 only for s=1.4, κ=1.3, and not for κ=1.1, 1.4, 1.5 (with the bounds used for h).
 *Zeros for even l only, L=16, s=1.4, κ=1.1, 1.2=κ_c, 1.5:* solutions with c>0 for d=3, 4, 5, 6; for d=8 only for κ=κ_c (with these bounds for h). Such solutions are not enough for Section 5: for large l the multipliers of both parities have the same asymptotic expansion in powers of 1/l, because it depends only on the behaviour of h near 0; so at κ=κ_c the multipliers of odd degree at ξ=0 are O(l^{-N}) for every N if h is smooth, and a uniform floor 0.01 is impossible for large odd l.
-So for d=3 and d=4 the numerics suggest that homogeneous corrections exist for κ on both sides of κ_c, up to some κ>s, for which all 2-homogeneous measures are null and the multipliers are positive with bounds that are uniform in l. This is in contrast to the remark in [A, 10.4] that linear programs gave no positive form with null planes (see `errata_A.md`).
+So for d=3 and d=4 there are corrections of the form Ψ with these properties for the first degrees, for κ on both sides of κ_c, up to some κ>s. This is in contrast to the remark in [A, 10.4] that linear programs gave no positive form with null planes (see `errata_A.md`).
+*Interpretation.* These solutions satisfy the zero conditions only for l<=L, and they use large values of h for |y-z| much larger than |y|. `constructor_A5.md` gives an explicit h for which M_l(i(σ-2))=0 for ALL l>=1 and all d, with multipliers M_l, l>=1, that are positive in all computed cases; but for it M_0(i(σ-2))<0 when κ != κ_c. For corrections of the form Ψ the conditions for all l>=1 seem to determine h up to a constant; so with corrections of this form the condition for l=0 (that is, null planes) can presumably be satisfied together with them only for finitely many degrees at a time, and null kernels of a more general form are needed for (HF).
 *What it gives.* Section 5 shows that a family of such corrections, analytic in κ and with bounds that are uniform in l, would imply (RF), and so N052(a) for these s and d.
 
 **4.4. The full problem [numerical, inconclusive].** We also looked for Ψ directly for a running W, by semidefinite programming in the variables log|y|, log|y-z| for degrees l<=L on a window [e^{-T},e^{T}]; for even l the mode |y|^{2-d}Y was projected out. With L=16, T=10 the program was feasible with clear margins for (d,s)=(3,1.35), (3,1.4), (3,1.45), (4,1.4), (4,1.5), (4,1.8), (6,1.45), but not for d=12. The solutions did not survive a finer test: for (d,s)=(3,1.4), checked on T=14 with a finer grid, the form was positive for l<=16 but strongly negative for l>=20. Runs with other parametrizations gave forms that were positive for 2<=l<=64 but negative for l=0,1 (d=3, s=1.4), or no feasible point (d=4, s=1.45). A part of these failures comes from the discretization (near the diagonal y=z the coefficient of -|y|^{-s-1}W(|y-z|) in Ψ has to be 1-κ_loc/2, κ_loc the local exponent of W at the scale |y-z|). So we cannot say whether (RF) holds for some (s,d).
@@ -154,9 +153,9 @@ So for d=3 and d=4 the numerics suggest that homogeneous corrections exist for �
 
 # 5. From homogeneous corrections to a running kernel (proved under a hypothesis on homogeneous kernels)
 
-**Hypothesis (HF) for (s,d)** (d>=3, 1<s<3/2). There are 0<κ_-<κ_c and s<κ_+<3-s, numbers b in [0,κ_-/2), N_0 and δ in (0,1/2] with δ>(κ_+-κ_-)/4, and functions h_κ on (0,∞) for κ in the strip S={κ_-<Re κ<κ_+}, such that:
-(a) κ->h_κ(x) is analytic in S, h_κ is locally Lipschitz in x and real for real κ, and |h_κ(x)|+x|h_κ'(x)|<=C(1+|Im κ|)^{N_0}x^{1-s-Re κ}(1+x)^b (so for real κ the homogeneous form below is given by an integrable convolution kernel in log|y| in each degree).
-(b) For real κ in S let M_l(ξ;κ) be the multipliers (4.3) of the homogeneous form with W_κ(r)=-r^{1-s-κ}/(s+κ-1) and Ψ_κ(p,u)=p^{-2s-κ}h_κ(u/p). They extend analytically to |Im ξ|<δ, κ in S, and M_l(i(κ-κ_c)/2;κ)=0 for all l if |κ-κ_c|/2<δ (that is, all 2-homogeneous measures are null).
+**Hypothesis (HF) for (s,d)** (d>=3, 1<s<3/2). There are 0<κ_-<κ_c and s<κ_+<3-s, numbers b in [0,κ_-/2), N_0 and δ in (0,1/2] with δ>(κ_+-κ_-)/4, and for κ in the strip S={κ_-<Re κ<κ_+} null kernels N_κ(p,q,r), homogeneous of degree -2s-κ, defined for p,q,r>0 with |p-q|<=r<=p+q, such that:
+(a) κ->N_κ(p,q,r) is analytic in S and real for real κ, and |N_κ(p,q,r)|<=C(1+|Im κ|)^{N_0}Σ_jp^{-α_j}q^{-β_j}r^{-γ_j}, a finite sum with exponents α_j,β_j,γ_j in [0,3) (that may depend on κ, but stay in a compact subset of [0,3)). For real κ the homogeneous form with W_κ(r)=-r^{1-s-κ}/(s+κ-1) and N_κ is diagonal, 𝒬_0(ρ)=Σ_{l,m}∫_RM_l(ξ;κ)|ρ^_{lm}(s+κ/2+iξ)|^2dξ for ρ in C_c^∞(R^d\{0}).
+(b) The multipliers M_l(ξ;κ) extend analytically to |Im ξ|<δ, κ in S, and M_l(i(κ-κ_c)/2;κ)=0 for all l if |κ-κ_c|/2<δ (that is, all 2-homogeneous measures are null).
 (c) Put N_l(ξ;κ)=M_l(ξ;κ)/(ξ^2+(κ-κ_c)^2/4), ⟨ξ⟩=(1+l^2+ξ^2)^{1/2} and μ_l(ξ)=⟨ξ⟩^{s-d-3}. Then N_l(ξ;κ)=⟨ξ⟩^κν_l(ξ;κ) with
 
     |∂_ξ^jν_l(ξ;κ)| <= C_j(1+|Im κ|)^{N_j} μ_l(Re ξ)(1+|ξ|)^{-j}   (|Im ξ|<δ, κ in S, j>=0),      ν_l(ξ;κ) >= c_0 μ_l(ξ)   (ξ in R, κ in S real),
@@ -165,15 +164,15 @@ and the constants C_j, N_j, c_0>0 do not depend on l. (These are the sizes of th
 
 **Proposition A4.3.** If (HF) holds for (s,d), then (RF) holds for (s,d). Hence every nice reflectionless measure for the s-Riesz transform in R^d is zero.
 
-So N052(a) for one s in [4/3,3/2) follows from a statement about homogeneous kernels only, that is, about the solutions h_κ of one linear equation for functions of one variable (for d=3 this is (4.2)) and the positivity of their multipliers. For s>=4/3 one has κ_c<=s<κ_+, so κ on both sides of κ_c are needed.
+So N052(a) for one s in [4/3,3/2) follows from a statement about homogeneous null kernels only. (For kernels N_κ of the special form with Ψ_κ(p,u)=p^{-2s-κ}h_κ(u/p) condition (b) is the linear equation (4.2) for one function h_κ of one variable, compare `constructor_A5.md`; condition (a) for them follows from |h_κ(x)|<=C(1+|Im κ|)^{N_0}x^{1-s-Re κ}(1+x)^b, b<2-s, with a corresponding bound for h_κ'.) For s>=4/3 one has κ_c<=s<κ_+, so κ on both sides of κ_c are needed.
 
 *Proof.* C denotes constants that do not depend on l and ε.
 **Step 1: the running system.** Fix κ_1 in (κ_-,κ_c) and κ_2 in (s,κ_+); then (κ_2-κ_1)/4<δ. For 0<ε<=1 let κ_ε(t)=κ_1+½(κ_2-κ_1)(1+tanh(εt)), w(t)=exp(-∫_0^t(κ_ε-κ_c)), W'(r)=r^{-s-κ_c}w(log r), W(∞)=0. As t->∓∞, w(t) is comparable to e^{-(κ_1-κ_c)t}, e^{-(κ_2-κ_c)t}, and all derivatives of log w are bounded; so W satisfies the bounds of Section 1. Let c(κ)=∫w(t)e^{(κ-κ_c)t}dt, κ_1<Re κ<κ_2, as in Section 3 (b). As w is analytic for |Im t|<π/(2ε), |c(κ_c+iλ)|<=C_εe^{-c_ε|λ|}. Put
 
-    Ψ(p,u) = (1/2π)∫_R c(κ_c+iλ) p^{-2s-κ_c-iλ} h_{κ_c+iλ}(u/p) dλ.
+    N(p,q,r) = (1/2π)∫_R c(κ_c+iλ) N_{κ_c+iλ}(p,q,r) dλ.
 
-By (a), for p,u<=T, |Ψ(p,u)|<=C_{ε,T}p^{-s-1-b}u^{1-s-κ_c}, and s+1+b<s+1+κ_c/2=3<=d, s+κ_c-1=3-s<3. So Ψ is allowed in Section 1.
-**Step 2: the form.** Let Y be a real spherical harmonic of degree l with norm 1 and ρ=|y|^{2-d}G(log|y|)Y, G in C_c^∞(R). As in Section 3, 𝒬_0(ρ,ρ̄)=(1/2π)∫c(κ_c+iλ)B^{κ_c+iλ}(ρ,ρ̄)dλ, where B^κ is the bilinear form for (W_κ,Ψ_κ). By (a) B^κ is analytic in κ in S, and by (b) and polarization B^κ(ρ,ρ')=∫M_l(ξ;κ)ρ^(s+κ/2+iξ)ρ'^(s+κ/2-iξ)dξ for real κ in S, hence for all κ in S. Here ρ^(2+iα)=Ĝ(α)=∫G(t)e^{-iαt}dt. The substitution of Section 3 (b) with κ_0=κ_c gives the kernel c(κ_c+i(α-β))M_l((α+β)/2;κ_c+i(α-β)). Now ((α+β)/2)^2+(i(α-β))^2/4=αβ, and αβĜ(α)conj Ĝ(β)=Ĝ'(α)conj Ĝ'(β), where Ĝ' is the Fourier transform of g:=G'. So
+By (a) this is a null kernel, bounded for p,q,r<=T by a finite sum of products p^{-α}q^{-β}r^{-γ} with exponents in [0,3) and, by homogeneity, α+β+γ=2s+κ_c=4<6; so it is allowed in Section 1.
+**Step 2: the form.** Let Y be a real spherical harmonic of degree l with norm 1 and ρ=|y|^{2-d}G(log|y|)Y, G in C_c^∞(R). As in Section 3, 𝒬_0(ρ,ρ̄)=(1/2π)∫c(κ_c+iλ)B^{κ_c+iλ}(ρ,ρ̄)dλ, where B^κ is the bilinear form for (W_κ,N_κ). By (a) B^κ is analytic in κ in S, and by (b) and polarization B^κ(ρ,ρ')=∫M_l(ξ;κ)ρ^(s+κ/2+iξ)ρ'^(s+κ/2-iξ)dξ for real κ in S, hence for all κ in S. Here ρ^(2+iα)=Ĝ(α)=∫G(t)e^{-iαt}dt. The substitution of Section 3 (b) with κ_0=κ_c gives the kernel c(κ_c+i(α-β))M_l((α+β)/2;κ_c+i(α-β)). Now ((α+β)/2)^2+(i(α-β))^2/4=αβ, and αβĜ(α)conj Ĝ(β)=Ĝ'(α)conj Ĝ'(β), where Ĝ' is the Fourier transform of g:=G'. So
 
     𝒬_0(ρ,ρ̄) = (1/2π)∬ c(κ_c+i(α-β)) N_l((α+β)/2;κ_c+i(α-β)) ĝ(α) conj ĝ(β) dαdβ = ⟨A_l g,g⟩,
 
@@ -209,6 +208,10 @@ Let φ_1 in C_c^∞(0,∞), ∫φ_1(t)t dt=0, and Y as above; we may assume that
 
 # 6. What is missing
 
-(HF) for a single pair (s,d) with 4/3<=s<3/2. It would give N052(a) and N047 for this s in dimension d and, since the set of admissible s is open [A, B.5], also for s in a neighbourhood. (HF) concerns only homogeneous kernels. For d=3 (and in two cases d=4) the numerics in 4.3 support its algebraic part (existence of h_κ for real κ, zeros and positivity of the multipliers for the first degrees); for d=5, 6 with κ=1.5 only solutions with zeros for even l were found, which is not enough (see 4.3). The uniform bounds in l, the analyticity in κ and the growth condition in (a) were not checked. By Proposition A4.2 the correction of [A] cannot be used if κ != κ_c. Whether (HF) can hold for large d is not clear.
+(HF) for a single pair (s,d) with 4/3<=s<3/2. It would give N052(a) and N047 for this s in dimension d and, since the set of admissible s is open [A, B.5], also for s in a neighbourhood. (HF) concerns only homogeneous kernels. What is known about it:
+- For null kernels of the form with Ψ_κ(p,u)=p^{-2s-κ}h_κ(u/p), `constructor_A5.md` gives closed formulas with M_l(i(κ-κ_c)/2;κ)=0 for all l>=1 and all d>=3, for real κ in (2-s,3-s); in all computed cases the multipliers M_l, l>=1, are positive. But M_0(i(κ-κ_c)/2;κ)<0 for κ != κ_c, so the degree-0 part of the planes is not null. Removing this defect with a more general null kernel, and keeping the multipliers positive, is the main open step.
+- This family is analytic in κ for Re κ<κ_c and for Re κ>κ_c, but it has singularities on the line Re κ=κ_c, κ != κ_c. So Proposition A4.3 cannot be applied to it directly; to build a running kernel from it one needs another gluing, for example the functional equation in `constructor_A5.md`, Section 4.
+- The uniform bounds in (c) were checked numerically only for the first degrees (4.3).
+By Proposition A4.2 the correction of [A] cannot be used if κ != κ_c.
 
 *References.* [Hö85] L. Hörmander, *The analysis of linear partial differential operators III*, Springer, 1985. [BC94] J.-M. Bony, J.-Y. Chemin, *Espaces fonctionnels associés au calcul de Weyl–Hörmander*, Bull. Soc. Math. France 122 (1994), 77–118.

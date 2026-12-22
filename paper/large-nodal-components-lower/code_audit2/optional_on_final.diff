@@ -1,0 +1,20 @@
+--- a/main.tex
++++ b/main.tex
+@@ -114,7 +114,7 @@
+ \end{itemize}
+ \end{theorem}
+ 
+-The arcs in (b) have length at least $r$. So, with the same probability, the total length of the nodal components of diameter at least $r$ is at least $\frac1{Cr}$. For $r=n^{-\alpha}$, $0<\alpha<1$, this is $c\,n^\alpha$, and the probability is $1-O(n^{-\alpha})$. For arcs in place of components the conjectured order $r^{-2}$ is therefore a lower bound. (An upper bound for the number of such arcs in the plane, better by a power than the one from the length, is \cite[Theorem~8]{NDB}.) What is missing is the information that these arcs belong to many components. The theorem gives only the existence of one component of diameter at least $r$, and of two if $n$ is even, because then the components come in antipodal pairs \cite[Section~1]{EJN07}. (For odd $n$ there is always a component that is invariant under $x\mapsto-x$, so its diameter is $\pi$; see \cite{EJN07}.)
++The arcs in (b) have length at least $r$. So, with the same probability, the total length of the nodal components of diameter at least $r$ is at least $\frac1{Cr}$. For $r=n^{-\alpha}$, $0<\alpha<1$, this is $c\,n^\alpha$, and the probability is $1-O(n^{-\alpha})$. For arcs in place of components the conjectured order $r^{-2}$ is therefore a lower bound. (An upper bound for the number of such arcs in the plane, better by a power than the one from the length, is \cite[Theorem~8]{NDB}.) It also follows that for $C\le R\le\frac nC$ a given disc of radius $\frac1n$ meets a nodal component of diameter at least $\frac Rn$ with probability at least $\frac1{CR}$; see the end of Section~\ref{sec:free}. (For some positively correlated planar fields this order is \cite[Corollary~1.8]{Mui24}.) What is missing is the information that these arcs belong to many components. The theorem gives only the existence of one component of diameter at least $r$, and of two if $n$ is even, because then the components come in antipodal pairs \cite[Section~1]{EJN07}. (For odd $n$ there is always a component that is invariant under $x\mapsto-x$, so its diameter is $\pi$; see \cite{EJN07}.)
+ 
+ \begin{proposition}[barrier]\label{prop:barrier}
+ There are absolute constants $C,c>0$ such that for $1\le R\le cn$
+@@ -388,6 +388,8 @@
+ \]
+ As $\frac M2\ge c\,r^{-2}$, this proves (b).\qed
+ 
++\subsection*{Small discs} Let $r=\frac Rn$, and let $Y$ be a maximal set of points of $\Sp$ with mutual distances at least $\frac1n$. So $|Y|\le Cn^2$, and the discs $\bar B(y,\frac1n)$, $y\in Y$, cover $\Sp$. The arcs in the proof of (b) lie in the disjoint discs $B(x_i,(\lambda_0+1)r)$. Each arc is connected and has diameter at least $r$, so it meets at least $\frac{nr}2$ of the discs $\bar B(y,\frac1n)$; and each disc $\bar B(y,\frac1n)$ meets at most $C$ of the discs $B(x_i,(\lambda_0+1)r)$. So, if $R$ is large and $r$ is small, then with probability at least $\frac12$ at least $\frac1Cr^{-2}\cdot nr=\frac n{Cr}$ of the discs $\bar B(y,\frac1n)$ meet a nodal component of diameter at least $r$. By rotation invariance each of them does so with probability at least $\frac n{2Cr|Y|}\ge\frac1{C'R}$.
++
+ \section{Proofs of Theorem~\ref{thm:circ} and Corollary~\ref{cor:alpha}}\label{sec:circ}
+ 
+ \begin{proof}[Proof of Theorem~\ref{thm:circ}]

@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A — `targets/jacobi-higher-order-general/constructor_A.md` (N149)
 
-Tuesday 22 December 2026, 08:54–09:35 PT. Audited: `constructor_A.md`, md5 c2fbd3816f7d83d7347292151ed3d2e4; statements `blind_statements_A.md`, md5 5a4305cd118e1656778d878b86a71ca5. Not opened: `blind_hints_A.md`, any blind reconstruction. `constructor_A2.md` appeared during the audit; it is not part of the task and was not read. Code: `code_audit_A/` (own code; the constructor's scripts were not used).
+Tuesday 22 December 2026, 08:54–09:25 PT. Audited: `constructor_A.md`, md5 c2fbd3816f7d83d7347292151ed3d2e4; statements `blind_statements_A.md`, md5 5a4305cd118e1656778d878b86a71ca5. Not opened: `blind_hints_A.md`, any blind reconstruction. `constructor_A2.md` is in the folder as well; it is not part of the task and was not read. Code: `code_audit_A/` (own code; the constructor's scripts were not used).
 
 ## 1. Verdicts
 
@@ -56,20 +56,20 @@ I recomputed every formula by hand; the steps where an error would be fatal:
 | `aud1_identities` | F = Q/2, gauge invariance, (1.2) for random non-symmetric blocks, m ≤ 4; Lemma 2(1)–(7) | rounding errors |
 | `aud2_ratio` | extremes of F/(M+Σ), up to 160 blocks, m = 1, 2, 3, from non-commuting slowly varying starts | [0.065, 1.04]; no decay with the length |
 | `aud10_l3` | supremum of Σ(\|h\|³+\|μ\|³+\|k\|³)/(M+Σ), n = 20,…,160 | ≤ 1.2, no growth |
-| `aud3_sumrule` | (10) of [NPVY] for A_1, A_2, A_3 from the Jost function and the eigenvalues; Lemma 6 | relative error ≤ 10^{−12} |
+| `aud3_sumrule` | (10) of [NPVY] for A_1, A_2, A_3 from the Jost function and the eigenvalues; Lemma 6 | relative error ≤ 10^{−11} |
 | `aud4_periodic` | 2m-periodic J with exactly one gap or edge displaced by ε, against Theorem 6 of the sheet, m ≤ 3 | orders of 2H and of M+tr S³: 6 at zeros of T_m, 4 at zeros of U_m, 2 at ±2; quotient bounded |
 | `aud5_scalarJ` | extremes of 2H_{A_m}(J)/(M+Σ) over scalar J; linear part of M | bounded, extremizers confirmed by separate code; linear part = ⟨A_m(J_0)dj,dj⟩, that is, (r2) |
-| `aud6_tuned` | m = 2: the wave of Theorem 3 at √2, and the same wave with the local correction | M and 2H diverge like log N for the pure wave; with the correction M+Σ and 2H stay bounded |
+| `aud6_tuned` | m = 2: the wave of Theorem 3 at √2, and the same wave with the local correction | pure wave: M and 2H grow like log N (M = 1.3, 2.8, 4.2 for N = 2000, 8000, 30000). With the correction tr S³ converges (increments halve when N grows by the factor 4), M ≤ 5·10^{−6}, mostly interpolation error (it falls when the table of the correction is refined), and 2H/(M+Σ) = 0.20, the value for the frozen matrix |
 | `aud7_nls` | density of 2F on non-commuting plateaus; continuum limit for m = 1 | ⅛tr(ψ*ψ)³ with ψ = y+√−1z, which is ≥ ⅛tr S³; 2F → 4E_5 (fifth integral of the defocusing NLS) with error O(e²) |
 | `aud8_locality`, `aud9_m2_q0` | index claims; the special case in 3.5 | exact |
 
 The limit in `aud7_nls` was computed by hand before the run, so it tests the coefficients of the normal form (Lemma 5, Lemma 2(7)) independently.
 
-*Two false alarms, for later readers.* (i) A first version of `aud5` reported a quotient 0 for m = 3; it computed (AAᵀ)^{1/2} by a series that diverged there. With a convergent iteration the minimum is 0.46. (ii) Partial sums of the local terms of H contain a boundary term of the size of the coefficients, so 2H cannot be compared with M+Σ for a sequence that is cut sharply; with complete sums the quotient of the corrected wave is 0.22–0.28.
+*Two false alarms, for later readers.* (i) A first version of `aud5` reported a quotient 0 for m = 3; it computed (AAᵀ)^{1/2} by a series that diverged there. With a convergent iteration the minimum is 0.46. (ii) Partial sums of the local terms of H contain a boundary term of the size of the coefficients, so 2H cannot be compared with M+Σ for a sequence that is cut sharply; with complete sums the quotient of the corrected wave is 0.20.
 
-## 6. Literature (09:05–09:16 PT)
+## 6. Literature (09:03–09:15 PT)
 
-Searched: arXiv (12 queries: higher-order Szegő, sum rules, Killip–Simon, block Jacobi, matrix measures, Case sum rules), the works citing [NPVY] and Damanik–Killip–Simon since 2016 (OpenAlex), two web searches.
+Searched: arXiv (15 queries: higher-order Szegő, sum rules, Killip–Simon, block Jacobi, matrix measures, Case sum rules), the works citing [NPVY] and Damanik–Killip–Simon since 2016 (OpenAlex), two web searches.
 
 - *Block Jacobi matrices, weight 1:* the sum rule and the condition "Hilbert–Schmidt" are known: Damanik–Killip–Simon, Ann. of Math. 171 (2010), Theorem 10.1 and Remark 4; for infinite multiplicity B. Missaoui, arXiv:2612.15714 (9 December 2026, unrefereed), where the gauge A_n → |A_n| appears as well. I found no block result for a weight with zeros in (−2,2).
 - *Scalar J:* nothing beyond the references on the sheet. All results on multiplicity ≥ 4 for all J that I found are on the circle.

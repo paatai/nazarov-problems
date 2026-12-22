@@ -2,9 +2,9 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A (level 1) of `blind_statements_A.md`, target `projection-fixed-points-petty` (N108, d = 3)
 
-Statements file: md5 943d508381b6bc6f173f81944313095c. Started 08:36 PT, 22 December 2026; first version saved 08:53 PT.
+Statements file: md5 943d508381b6bc6f173f81944313095c. Started 08:36 PT, 22 December 2026; first version (all proofs of C1–C4) saved 08:53 PT; final version 09:24 PT.
 
-**Read:** the statements file; the sheet `problems/N108-*/problem.tex` (allowed). **Not opened:** `constructor_A.md`, `NOTE.md`, `SKETCH.md`, `MAIN_READY.txt`, `code_A/`, any audit of this target. *Disclosure:* before reading the rules I listed the target folder once (`ls`, 08:36 PT); I saw file names, sizes and times, no contents. No literature search before the proofs were written down.
+**Read:** the statements file; the sheet `problems/N108-*/problem.tex` (allowed). **Not opened:** `constructor_A.md`, `NOTE.md`, `SKETCH.md`, `MAIN_READY.txt`, `code_A/`, any audit of this target. *Disclosure:* before reading the rules I listed the target folder once (`ls`, 08:36 PT); I saw file names, sizes and times, no contents. No literature search before the proofs were written down. *Second disclosure:* at 09:24 PT, in the literature step, I read the sheet N108 again. Its version of 09:02 PT already contains the recorded main steps of a proof of C1 (the same route) and of C2–C4. Sections 2–6 and 8 were saved at 08:53 PT and Proposition 6 at 09:23 PT, both before that; they were not changed afterwards.
 
 ## 1. Verdicts
 
@@ -131,11 +131,16 @@ where {i,k,l} = {1,2,3}.
 *Proof.* By C2 c ≤ 8|K|. So (3.1) with φ, the first formula of C2 and the symmetry of N⁴ give
  0 ≥ 8∫φ(z)dN⁴−8|K|∫φdN = (8/3)∫⁴ΨdN⁴, Ψ = Σ_πφ(z_π)−Σ_kφ(v_k)|det of the other three|, (7.2)
 with the sum over the three pairings π of {1,2,3,4}, z_π = (v_a×v_b)×(v_c×v_d) for π = {ab|cd}. Scale the four vectors to the form e_i+r, that is, integrate with respect to the β^i. The z_π and the determinants are multilinear in the vectors, and φ is a Lipschitz function. O(prod) denotes a quantity bounded by a constant times the sum of the products |r||r′| of the tilts of two *different* vectors; ∫O(prod)dN⁴ ≤ Cω². Consider the clusters in which the four vectors lie.
- - *Two in one cluster, one in each of the others* (12 orderings for each choice). Let p = (a,1), q = (b,1), u = (1,u₂,u₃), y = (y₁,1,y₃), Δ = a−b. Up to signs and O(prod) z_{pu|qy} = (b₁,a₂,1), z_{py|qu} = (a₁,b₂,1), z_{pq|uy} = (Δ₁,Δ₂,0), det(q,u,y) = det(p,u,y) = 1, det(p,q,y) = Δ₁, det(p,q,u) = Δ₂. For small tilts Ψ = (|b₁|+|a₂|)+(|a₁|+|b₂|)+min(|Δ₁|,|Δ₂|)−(|a₁|+|a₂|)−(|b₁|+|b₂|)+O(prod) = min(|Δ₁|,|Δ₂|)+O(prod); the terms φ(u)|det(p,q,y)|, φ(y)|det(p,q,u)| are O(prod).
+ - *Two in one cluster, one in each of the others* (12 orderings for each choice). Let p = (a,1), q = (b,1), u = (1,u₂,u₃), y = (y₁,1,y₃), Δ = a−b. Up to signs and O(prod) z_{pu|qy} = (b₁,a₂,1), z_{py|qu} = (a₁,b₂,1), z_{pq|uy} = (Δ₁,Δ₂,0), det(q,u,y) = det(p,u,y) = 1, det(p,q,y) = Δ₁, det(p,q,u) = Δ₂. Since |a_k|,|b_k| ≤ 1, φ(b₁,a₂,1) = |b₁|+|a₂| and φ(a₁,b₂,1) = |a₁|+|b₂|. So Ψ = (|b₁|+|a₂|)+(|a₁|+|b₂|)+min(|Δ₁|,|Δ₂|)−(|a₁|+|a₂|)−(|b₁|+|b₂|)+O(prod) = min(|Δ₁|,|Δ₂|)+O(prod); the terms φ(u)|det(p,q,y)|, φ(y)|det(p,q,u)| are O(prod).
  - *Two in each of two clusters* (6 orderings). Let p,q be as before, u = (1,u₂,u₃), u′ = (1,u′₂,u′₃), δ = u−u′. Up to signs and O(prod) z_{pu|qu′} = (Δ₂,0,δ₂), the same for {pu′|qu}, z_{pq|uu′} = 0, and all four determinants are of first order. So Ψ = 2min(|δ₂|,|Δ₂|)+O(prod). The common index is that of the third cluster.
- - *Three or four in one cluster*: all terms are O(prod).
-Large tilts (|r| between a fixed small constant and 1) need no separate discussion, since the expansions are identities up to products of tilts of different vectors: ⟨check⟩.
-Inserting this into (7.2) gives (7.1). ∎
+ - *Three in one cluster, one in another* (4 orderings). Let p,q,s lie in the third cluster and u in the first. Then z_{pq|su} = (0,0,±(a₂−b₂))+O(prod), and φ(0,0,·) = 0. The determinant det(p,q,s) is O(prod); det(q,s,u) is of first order and is multiplied by φ(p). So Ψ = O(prod).
+ - *Four in one cluster*: p×q and s×t are of first order and all determinants are O(prod). So Ψ = O(prod).
+No smallness of the tilts is used: each vector enters z_π and the determinants linearly, so every term of order ≥ 2 contains the tilts of two different vectors, and |r| ≤ 2.
+In (7.2) the first sum of (7.1) appears with the factors 12n_kn_l ≥ 3 and the second one with the factor 12. This gives (7.1). ∎
+
+*Consequence.* Let K_j be solutions that tend to the cube, none of them the cube itself; then ω_j > 0 and ω_j → 0. The first moments of the scaled tilts r/ω_j are bounded by 1, so for a subsequence their laws under β^i_j converge weakly to probability measures ν^i on ℝ². The left side of (7.1) divided by ω_j tends to 0. So min(|r_k−r′_k|,|r_l−r′_l|) = 0 for ν^i⊗ν^i-almost all r,r′, and min(|r_k−r′_k|,|s_k−s′_k|) = 0 almost surely for independent r,r′ ~ ν^i, s,s′ ~ ν^l. The first relation says that r_k or r_l is constant ν^i-almost surely (if r_k is not constant, there are disjoint intervals A,B with ν^i(r_k ∈ A), ν^i(r_k ∈ B) > 0; r_l takes the same constant value on both sets, and every other point has r_k ∉ A or r_k ∉ B). The second one says that r_k is constant ν^i-a.s. or s_k is constant ν^l-a.s. *So at the scale ω_j there is at most one non-constant tilt i→k out of each cluster and at most one into each direction:* a single tilt, two opposite tilts (this is what happens for a prism over a base close to a square), a chain i→k→l, or a 3-cycle.
+
+*What is missing.* To exclude these four patterns, and rare tilts much larger than ω_j, one has to go to the second order. There the second moments of the tilts should grow (for instance the tilt 3→2 changes by a₂ ↦ a₂+u₂(b₁−a₁) to second order, which adds 𝔼u₂²·𝔼(b₁−a₁)² to the second moment when the tilts 1→2 and 3→1 are both present). This is a heuristic remark and not a proof. A small random experiment near the cube gave no candidate for a solution that is not a prism (`random_cube.py`, Section 9); this is weak evidence. *I have neither a proof of C1 for parallelograms nor a counterexample.*
 
 ## 8. C4
 
@@ -148,3 +153,28 @@ Let 𝒳 be as in the statement; it is a compact metric space (John's theorem; z
 (3) *A path.* Let B be the ball, K₁ a strictly convex solution and K_t = (1−t)B+tK₁, 0 ≤ t ≤ 1. These are zonoids. They are strictly convex, because the support set of a sum in a direction is the sum of the support sets. Sums of at most five segments and sums of a prism and a segment are not strictly convex. So P(K_t) < 8. Prisms have P = 8 (Π(C×[−1,1]) = 4RC×[−|C|,|C|] with R the rotation by a right angle, volume 32|C|², and |C×[−1,1]|² = 4|C|²). By (1), (2) all limit points of Π^{2m}K_t are solutions with P < 8; they are not prisms, hence strictly convex.
 
 (4) *Basins.* For a strictly convex solution L let 𝓑(L) = {K ∈ 𝒳: Π^{2m}K → L}. By hypothesis 𝓑(L) contains a neighbourhood of L, and by the continuity of the iterates 𝓑(L) is open. If L is a limit point of Π^{2m}K_t, some iterate lies in this neighbourhood, so K_t ∈ 𝓑(L). Hence [0,1] is the union of the disjoint open sets {t: K_t ∈ 𝓑(L)}, and by connectedness only one of them is not empty. B ∈ 𝓑(B) and K₁ ∈ 𝓑(K₁), as both are fixed in 𝒳. So 𝓑(B) = 𝓑(K₁) and K₁ = B in 𝒳: K₁ is an ellipsoid. ∎
+
+## 9. Tests (`code_blind_A/`; evidence only, nothing above depends on them)
+
+- `check_formulas.py`: C2 for random zonotopes against volumes and projections computed from convex hulls (agreement to 8 digits); C3 for random symmetric polytopes that are not zonoids (agreement within the discretisation, about 0.03 %); the exact formula (3.4) with random data (error 3·10⁻¹³).
+- `check_gain.py`: isotropic position (5.1) and the minimum of g₀ in Lemma 5 for random ν₀ with 3 to 8 directions (always > 1).
+- `check_cube.py`: identity (7.2) and the expansion of Ψ near the cube (error O(ω²)).
+- `random_cube.py`: for a solution near the cube the function D(x) = ∫m dN⁴ is proportional to h_K, so 3·min D(e_i) is close to the average of D(±1,±1,±1). In 400 random measures near the cube the quotient was at most 0.33.
+
+## 10. Steps to attack first
+
+1. (3.4) and the choice of centre o_j (the tilts s of the vectors near the equator must not enter in the limit).
+2. Lemma 3: the order of the limits δ → 0, then R₁ → ∞, δ′ → 0, then ε → 0, and the semicontinuity of the measures of the closed arcs for ν₀ with atoms.
+3. Lemma 5: the truncated inequality for |c| ≤ R and |c| ≥ R at once, and the equality case.
+4. (5.4), case (iii) and the cross term; the existence of the centre o_R.
+5. The use of the recorded theorem (F3): without it the polar mass could keep an atom, and then ρ_j = 0 is possible.
+
+## 11. Literature (searched 09:23–09:24 PT, after the proofs)
+
+Five web searches (fixed points of Π², local uniqueness, prisms, cylinders, Petty in dimension three). No result came from a copy of this repository.
+- *Classification of polytopal solutions:* W. Weil, Arch. Math. 22 (1971), as quoted by Saroglou–Zvavitch and Ivaki.
+- *Local results:* only near ellipsoids: C. Saroglou, A. Zvavitch, J. Funct. Anal. 272 (2017), Theorem 1.1 (surface area density close to a constant); M. N. Ivaki, Mathematika 64 (2018), Theorem (C²-close); O. Ortega-Moreno, F. E. Schuster (other Minkowski valuations, near the ball). I found nothing on solutions near prisms or near the cube. So C1 is new as far as I can tell.
+- *C2:* the inclusion Π²K ⊂ 8|K|K for zonoids in ℝ³, with equality only for cylinders, is C. Saroglou, arXiv:1409.4347, Theorem 1.2. The exact remainder ∫m dN⁴ is not there; I found no other source.
+- *C3:* implies with the Brunn–Minkowski inequality Saroglou's estimate of h_{Π²K} by sections in the same paper. I did not find the formula itself.
+- *C4:* the monotonicity P(ΠK) ≤ P(K) is due to R. Schneider (class reduction). The argument with a path is elementary; I found no source.
+- Petty's projection inequality in ℝ³ (preprint of S. Chen, Y. Feng, Y. Li, D. Xi, L. Xu, DOI 10.5281/zenodo.21828434) concerns minimisers of P and has no bearing on C1.

@@ -1,9 +1,9 @@
 # Curated by Paata Ivanisvili
 # Checks of exact formulas of the paper on finite atomic measures and in exact arithmetic (evidence only, own code).
-# (1) Section 5: Lemma 5.1(c), Lemma 5.2(a),(c), Lemma 5.3(b),(c), formula (5.5)-(5.7) with random atomic measures mu
+# (1) Section 5: Lemma 5.1(c), Lemma 5.2(a),(c), Lemma 5.3(b),(c), formulas (5.1)-(5.5) with random atomic measures mu
 # (2) Theorem 7 and formula (17.4) for random matrices X on L^2(mu); Lemma 17.1; Corollary 8 (transposition)
 # (3) Lemma 10.1 in rational arithmetic: matrix, sums, rank of the derivative, determinant -2310
-# (4) formula (11.5) and the vanishing sums of Section 13 are tested in check_tree.py
+# (4) formula (11.4) and the vanishing sums of Section 13 are tested in check_tree.py
 # (5) Theorem 6: the numbers rho_i, S_m -> log 2; Remark after Lemma 15.1
 import numpy as np, sympy as sp
 from fractions import Fraction as Fr
@@ -51,7 +51,7 @@ for trial in range(40):
     with np.errstate(all='ignore'): kphi = (Ct[:, None] - Ct[None, :]) / np.sin(dx / 2)
     L = 16 * (np.outer(nu, nu)[off] * np.abs(Pn[N][off]) ** 2 * (ph(w)[:, None] - ph(w)[None, :])[off] ** 2).sum()
     E = np.exp(1j * N * x); R = (np.outer(m, m)[off] * np.abs(E[:, None] - E[None, :])[off] ** 2 * np.abs(kphi[off]) ** 2).sum()
-    rec('5.2(c) (5.6)', abs(L - R) / max(L, 1e-9))
+    rec('5.2(c), formula (5.3)', abs(L - R) / max(L, 1e-9))
     # 5.3: one-sided Cauchy operators
     S = rng.permutation(n); A, B = S[: n // 2], S[n // 2:]; al = np.zeros(n); be = np.zeros(n); al[A] = rng.uniform(0, 2, len(A)); be[B] = rng.uniform(0, 2, len(B))
     with np.errstate(all='ignore'): kT = 1j * be[:, None] * al[None, :] / (1 - np.exp(1j * (w[:, None] - w[None, :])))
@@ -78,7 +78,7 @@ for trial in range(40):
         Y += np.diag(bs[j] / s) @ aV
         lhs = aV @ U - U @ aV; em1 = e(-1) * s; rhs = 2 * np.outer(aV @ one, em1.conj()) + np.outer(one, as_[j].conj())
         rec('(17.4)', np.abs(lhs - rhs).max() / max(1, np.abs(lhs).max()))
-    rec('Theorem 7, (1.6)', np.abs(Y - X2).max() / np.abs(X2).max())
+    rec('Theorem 7, (1.4)', np.abs(Y - X2).max() / np.abs(X2).max())
     ga = rng.normal(size=n) + 1j * rng.normal(size=n); aV = P @ np.diag(ga) @ P.conj().T
     rec('Corollary 8: alpha(V)^t = U alpha(V) U^-1', np.abs(aV.T - U @ aV @ U.conj()).max() / np.abs(aV).max())
 print("(1),(2) largest deviations over 40 random atomic measures:")

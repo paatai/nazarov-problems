@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # NOTE: inequality (B) for every origin-symmetric convex body with constant section perimeters (N114)
 
-22 December 2026. Continues `blind_reconstruction_A2.md` (Theorem 4). **This note does not settle N114.** It contains an exact reformulation, two proved partial results, numerical evidence that the missing inequality is true with a large margin, and a proposal for the rest.
+22 December 2026. Continues `blind_reconstruction_A2.md` (Theorem 4). **This note does not settle N114.** It contains an exact reformulation, two proved partial results, two inequalities each of which would settle N114, numerical evidence that both are true with a large margin, and a proposal for the rest.
 
 | | Status |
 |---|---|
@@ -12,7 +12,8 @@ Curated by Paata Ivanisvili
 | Proposition 2: formula for the Laplacian in u of functionals of the section K∩u^⊥ | proved (needs a second check), checked numerically |
 | Section 5: the sign for all convex bodies, size of the nonlocal part | numerical only |
 | Section 6: the sign is false for star bodies | numerical, with a reason |
-| Inequality (S), which would settle N114 | **open** |
+| Section 7: a second sufficient inequality (T), with a test measure that is nonnegative for every convex body | formulas proved (need a second check); the sign is numerical only |
+| Inequality (S), or (T); each of them would settle N114 | **open** |
 
 Notation as in `blind_reconstruction_A2.md`: per_K ≡ 2π, N = ‖·‖_K = 1/ρ on S², w = log N, σ the area of S², C_u = S²∩u^⊥, S_x = S²∩x^⊥, τ the unit tangent of C_u, 𝒞g(x) = ½∫|⟨x,u⟩|g(u)du, ν = 𝒞^{−1}N (a distribution). In addition P = |∇w|, D = ∫P²dσ, A = D²N restricted to x^⊥ (a nonnegative symmetric matrix, in general a measure), e = ∇w/P, e′ ⊥ e in x^⊥.
 
@@ -51,12 +52,12 @@ If ν ≥ 0, then 𝒩(N) ≥ 0; this is Theorem 4. In general only the Fourier 
 
 **Proposition 1.** Let K ⊂ ℝ³ be an origin-symmetric convex body with constant per_K, normalized to 2π. If K°+2B is a zonoid, then K = B.
 
-*Proof.* (i) *The constant κ = 0.88.* Let M be a section of K, h its support function and v = log h. As in Lemma 2 of the reconstruction v is π-periodic, −0.5622 < v < 0.4516, ⨍e^v = 1 and per(M°)/(2π) = ⨍e^{−v}(1+v′²)^{1/2}. Let c(v) = 1 for v ≥ 0 and c(v) = 1−0.9v−1.2v² ≥ 1 for v < 0, and G = ½(c+1/c). Then (1+x²)^{1/2} ≤ G+x²/(2c) for all x. The file `code_blind_A3/note_constants.py` contains a positive function q(v), a polynomial on each side of 0, with
+*Proof.* (i) *The constant κ = 0.88.* Let M be a section of K, h its support function and v = log h. As in Lemma 2 of the reconstruction v is π-periodic, −0.5622 < v < 0.4516, ⨍e^v = 1 and per(M°)/(2π) = ⨍e^{−v}(1+v′²)^{1/2}. Let c(v) = 1 for v ≥ 0 and c(v) = 1−0.9v−1.2v² ≥ 1 for v < 0, and G = ½(c+1/c). Then (1+x²)^{1/2} ≤ G+x²/(2c) for all x. Let q(v) = 0.6163+0.4023v−0.3007v²+0.1371v³ for v ≥ 0 and q(v) = 0.6125−0.0131v−1.2158v²−2.4193v³−3.4762v⁴ for v < 0. By interval arithmetic (`code_blind_A3/note_constants.py`) q > 0 and
 (C1a) q² ≤ 0.88−e^{−v}/(2c) on the interval.
 Let H(v) = ∫_0^v q. By (C1a) and the Wirtinger inequality (F5) for the π-periodic function H∘v,
 ⨍e^{−v}(1+v′²)^{1/2}−1−0.88⨍v′² ≤ ⨍(e^{−v}G−1)−⨍((H∘v)′)² ≤ ⨍(e^{−v}G−1)−4⨍H²+4(⨍H)².
 Put X = 4H²−(e^v−1)−(e^{−v}G−1) and Y = 8H−5.5(e^v−1). Since ⨍(e^v−1) = 0, the right-hand side is −⨍X+(⨍Y)²/16 ≤ −⨍(X−Y²/16) ≤ 0, because
-(C1b) 16X ≥ Y² on the interval.
+(C1b) 16X ≥ Y² on the interval (same file).
 So per(M°) ≤ 2π+0.88∮v′²dθ, and with (F4) and the mean over u this is (A_κ) with κ = 0.88.
 
 (ii) *Bounds for K.* The inradius is r ≥ 0.577 (Lemma 1 of the reconstruction). Let |x| = R be maximal in K. A section through x contains the convex hull of a disc of radius r and ±x, so 2π ≥ 4(R²−r²)^{1/2}+4r arcsin(r/R), and R < 1.46 (C3). Since the supporting planes have distance ≥ r from 0, 1+P² ≤ (R/r)², so P < 2.36.
@@ -103,13 +104,34 @@ For general convex K (per_K not constant) put e_K(u) = per_K(u)−∮_{C_u}ρ an
 
 *Dual form.* By separation, ∫e_K dν_L ≥ 0 for all convex L holds if and only if e_K(u) = ∮_{C_u}M_x(τ,τ)dℓ(x) for a field M of nonnegative quadratic forms (in a limiting sense). For small P one can take M = ½ρ dw⊗dw.
 
-## 7. Proposal for (S)
+## 7. A second sufficient inequality, with a nonnegative test measure
+
+Let R be the great-circle transform, w = log N, and m = (1/8π²)R(1+Δw). Then ∫m dσ = 1, and for smooth K
+(7.1) m(u) = −A″_u(0)/(8π²), A_u(t) = area of K∩(u^⊥+tu).
+*Proof.* In polar coordinates of the slices, A″_u(0) = −∮_{C_u}D²(log N)[u,u]dℓ = −∮_{C_u}(1+Hess w[u,u])dℓ, and ∮_{C_u}Hess w[τ,τ]dℓ = 0. ∎
+By Brunn's theorem A_u^{1/2} is concave, so **m ≥ 0 for every convex K**, whereas ν = 𝒞^{−1}N can change sign. (This is the known fact that every three-dimensional normed space embeds in L₀: log N(x) = ∫log|⟨x,u⟩|m(u)du+C; Kalton, Koldobsky, Yaskin, Yaskina, Canad. J. Math. 59 (2007), Corollary 4.3.)
+
+Put T(K) = ∫per_K·(m−1/(4π))dσ = (1/8π²)∫⟨∇per_K,∇R(log ρ)⟩dσ. If per_K is constant, then T(K) = 0. So N114 follows from
+
+**(T)** T(K) > 0 for every origin-symmetric convex body K ⊂ ℝ³ that is not a ball.
+
+There is no normalization in (T), and constant perimeters are not needed. Near the ball T is H = (1/8π²)∫|∇R w|²dσ in second order. Exact formulas for smooth K, with e_K = per_K−Rρ ≥ 0 and τ the direction at x of the great circle from x to y:
+(7.2) T = (1/4π²)∬ρ(x)(1+P(x)²)(1+w_τ(x)²)^{−3/2}[w(y)−w(x)−⟨∇w(x),y⟩]sin^{−3}∠(x,y)dσ(x)dσ(y) (principal value at y = −x),
+(7.3) T = (1/8π²)∬(ρ(x)−ρ(y))(log ρ(x)−log ρ(y))sin^{−3}∠(x,y)dσ(x)dσ(y)+∫e_K(m−1/(4π))dσ.
+*Proof.* 8π²T = ∫dσ(x)∫_0^{2π}f(φ)∮_{C_φ}Hess w[u,u]dr dφ with f(φ) = ρ(1+P²cos²φ)^{1/2} and geodesic polar coordinates (r,φ) at x. The inner integral is (1+∂_φ²)∮(w(y)−w(x)−⟨∇w(x),y⟩)sin^{−2}r dr. Integrate by parts in φ: f+f″ = ρ(1+P²)(1+P²cos²φ)^{−3/2}. For (7.3) do the same with f = ρ and symmetrize. ∎
+The first term of (7.3) is ≥ 0, and by m ≥ 0 the second one is ≥ −(1/4π)∫e_K dσ.
+
+*Numerical evidence* (`note_second_test.py`). With the scale fixed by ⨍ρ = 1, T/H > 0.43 for all convex bodies that were tried: 0.87–1.47 for ℓ^p, and 0.438 as the result of a direct minimization (up to 10 vectors, max N/min N ≤ 6). For bodies close to B with many small facets the problem becomes flat: V = |x|²/2+W convex on ℝ², W periodic, T = −⟨det D²V−1,|∇|^{−1}W⟩, H = ⟨|∇|W,W⟩. There constant perimeters mean det D²V = 1, which is rigid, and direct minimization with up to 6 cells per period gave T/H ≥ 0.51 (`note_second_test_flat.py`).
+
+*Limits.* (a) Convexity has to be used. For star bodies, fast oscillations of ρ with slopes of order 1 change per_K into approximately R(ρ(1+G)) with an arbitrary G ≥ 0; if ρ(1+G) is a decreasing function of ρ, the sign of T is reversed. In an example with such oscillations T/H goes from 0.86 (no oscillation) to −2.25 (random star bodies without this structure have T > 0). This construction is not available for convex K, because there 1+P² ≤ ρ²/(min ρ)², so the slope is small where ρ is small; this explains the numerical result but is not a proof of (T). (b) At small scales both terms of (7.3) have the same order, so (T) is critical there, while in (S) the term D dominates. The advantages of (T) are the nonnegative test measure and that it needs neither κ nor a priori bounds for K. It would be enough to show that (2.2) and T(K) = 0 cannot hold together.
+
+## 8. Proposal for (S)
 
 1. *Better κ.* From 0.88 (proved) to about 0.77 (numerical value) only a factor of 2 in 1−κ can still be gained.
 2. *Low frequencies of N.* Let N_δ be a mollification with a positive kernel. Then ‖∇²N_δ‖₂ ≤ (C/δ)‖∇N‖₂, and the modes of order ≥ 4 of ν_δ on S_x have L²-norm ≤ C‖∇²N_δ‖₂. So the nonlocal part of 𝒩(N_δ) is at most (C/δ)·sup(|c₄(P)|/P)·D. A rough count gives about 0.05–0.07·D/δ for P ≤ 2.3, and about 0.02·D/δ for P ≤ 1. This is proportional to D without any regularity of K.
 3. *High frequencies.* For N−N_δ use Proposition 2 with k = (−Δ)^{−1}𝒞^{−1}(N−N_δ): each term is det A or A times P² times a function of size ≤ C sup|N−N_δ|, and ∫ρP²det A/N² and ∫ρP²A/N are bounded by explicit multiples of D and L(K) (integration by parts, the divergence-free cofactor matrix of A).
 4. *Difficulty.* With the crude a priori bounds of Section 3(ii) the sum of the estimates in 2 and 3 is of the size of (1−κ)D, not clearly below it. Better a priori bounds for constant perimeters (inradius 0.577, slope 2.36 are far from what one expects) or a dyadic decomposition instead of one cut at δ would give the missing factor of 2 to 3. Since the true size of 𝒩 is about 0.02D, a proof with explicit constants (possibly with interval arithmetic) looks realistic.
 
-## 8. Files
+## 9. Files
 
-`code_blind_A3/note_constants.py`, `note_constants.txt`: (C1)–(C3), interval arithmetic with integers. `code_blind_A3/note_numerics.py`, `note_numerics.txt`: floating-point examples for Sections 4–6 (a selection of the searches described above).
+`code_blind_A3/note_constants.py`, `note_constants.txt`: (C1)–(C3), interval arithmetic with integers. `code_blind_A3/note_numerics.py`, `note_numerics.txt`: floating-point examples for Sections 4–6 (a selection of the searches described above). `code_blind_A3/note_second_test.py`, `note_second_test_flat.py` with outputs `.txt`: floating-point checks and examples for Section 7.

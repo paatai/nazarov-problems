@@ -89,3 +89,19 @@ def lhs(w, s, nr=1500, nt=1024):
     return tot * (2 * np.pi / nt) / np.pi
 for w, s in ((0.6, 1), (0.6, 3), (0.8, 2)):
     print("   w=%.1f s=%d  left=%.5f  right=conj(w^s)=%.5f" % (w, s, lhs(w, s).real, w ** s))
+
+print("7. Fix M3: phi = sum_{j!=k} z^{n_j+n_k} E_jk/(j-k), nu = (phi')^* phi' dv; C(nu) <= 4 pi^2 = 39.48, C(nu-bar) >= c log^2 d")
+def ry(d):
+    ln = np.log(4) + np.arange(d) * np.log(16.0); J, K = np.meshgrid(range(d), range(d), indexing='ij')
+    H = np.where(J != K, 1.0 / np.where(J != K, J - K, 1), 0.0); ana = 0
+    for p in range(d):                                                       # frequencies s = n_p * factor
+        for q in (1, 1.5, 2, 4, 8, 15.9):
+            ls = ln[p] + np.log(q); e = np.logaddexp(ln[J], ln[K]) - np.logaddexp(ls, ln[J])
+            ana = max(ana, np.linalg.norm(H * np.exp(np.clip(e, -700, 700)) * (ln[K] <= ls + 1e-12), 2) ** 2)
+    G = np.zeros((d, d))                                                      # Gram matrix for f_k = x_k z^{n_k}
+    for j in range(d):
+        a = np.logaddexp(ln[j], ln); S = np.logaddexp(a[:, None], ln[None, :])
+        G += np.exp(a[:, None] + a[None, :] - 2 * S) * np.outer(H[j], H[j])
+    return ana, np.ones(d) @ G @ np.ones(d) / d
+for d in (2, 5, 10, 20, 40, 80, 160):
+    a, q = ry(d); print("   d=%4d  C(nu), sampled frequencies: %.3f   test function for nu-bar: %.3f   divided by log(d)^2: %.3f" % (d, a, q, q / np.log(d) ** 2))

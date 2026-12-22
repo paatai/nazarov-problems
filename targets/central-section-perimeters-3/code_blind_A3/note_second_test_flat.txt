@@ -1,0 +1,5 @@
+T/H and min eigenvalue of D^2V
+  one square cell           1.0000 -0.000
+  minimiser, 6 cells        0.5100 -0.000
+  minimiser, 5 cells        0.5116 -0.000
+  40 random configurations  T/H between 0.7553 and 1.2593

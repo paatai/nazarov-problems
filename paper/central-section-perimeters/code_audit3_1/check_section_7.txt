@@ -1,0 +1,9 @@
+n = 3  relative error of lambda_j, j=2,4,6,10: 0.0 0.0 1.29e-26 2.58e-26
+n = 4  relative error of lambda_j, j=2,4,6,10: 2.58e-26 2.58e-26 2.58e-26 0.0
+n = 5  relative error of lambda_j, j=2,4,6,10: 0.0 0.0 2.58e-26 0.0
+n = 6  relative error of lambda_j, j=2,4,6,10: 2.58e-26 2.58e-26 2.58e-26 2.58e-26
+n = 7  relative error of lambda_j, j=2,4,6,10: 0.0 0.0 1.29e-26 0.0
+n = 10  relative error of lambda_j, j=2,4,6,10: 2.58e-26 2.58e-26 5.17e-26 2.58e-26
+(7.7): |int g u(x)u - (Hess zeta + zeta id)| = 3.608224830031759e-16  (7.8): 6.661338147750939e-16
+direct check of zeta = C g at a point (kink, so only a few digits): -0.07533420643329959 -0.07530775447784173
+(7.12), n=3, max|grad z| = 0.268: left -0.38826872664072 right -0.38826872664076 (parts -0.357742 -0.030817 0.000290)

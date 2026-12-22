@@ -108,3 +108,16 @@ New: `main.tex` 7f0adb183d6f9bdbacfddf8572be4575, `main.pdf` d5bc875677efc51fbcb
 | Theorem 3 (small and moderate M) | Theorem 5; unchanged, Section 10 |
 | Section 1 | results, credit (new paragraph on the wave activity), idea of the proofs and open questions rewritten; the question and the paragraphs on known upper bounds, lower bounds and the inviscid equation are unchanged |
 | Section 2 | the symmetry argument is now Section 2.2; new: inequality (2.3) for convex functions, L^p bound (2.4) |
+
+## Version 3, draft 2 (09:22 PT, 22 December 2026): exponents below 2/3; not yet checked
+
+Replaces draft 1. New: `main.tex` 9fbc012852d9a26f7630fbd94134977d, `main.pdf` af569733860a31c9ca141a1675026ec8, 22 pages.
+
+| Draft 1 | Draft 2 |
+|---|---|
+| Theorems 1 and 2, exponents below 4/7 | the same statements with every exponent below 2/3; new proof in Sections 4 to 6; Sections 3 and 7 with new exponents |
+| Theorem 3 (data MΘ₀), Section 8 | left out; quoted in Remark 1.1 from version 2 |
+| Theorem 4 (torus and plane), Section 9 | Theorem 3, Section 8; proof unchanged |
+| Theorem 5 (small and moderate M), Section 10 | left out; quoted in Remark 1.1 from version 2 |
+| Section 1 | credit, idea of the proofs and open questions rewritten; the question and the paragraphs on upper bounds, lower bounds and the inviscid equation are unchanged |
+| References | Constantin–Córdoba–Wu and Nadirashvili left out; Wang–Zuo and version 2 added |

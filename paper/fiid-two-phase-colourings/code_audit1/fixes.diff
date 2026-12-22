@@ -1,0 +1,109 @@
+--- a/main.tex
++++ b/main.tex
+@@ -44,7 +44,7 @@
+ \keywords{Factor of i.i.d.\ process, regular tree, proper colouring, measurable chromatic number, Bernoulli shift, free group, local algorithm, interval arithmetic}
+ 
+ \begin{abstract}
+-We label the vertices of the $d$-regular tree by independent uniform random variables and study proper colourings that are equivariant measurable functions of the labels. Lyons and Nazarov asked for the least number of colours. We prove that it is $4$ for $d=7$ and $5$ for $d=10$; before, two consecutive values were possible for each of these degrees. It follows that the Schreier graph of the Bernoulli shift of the free group $F_5$ has measurable chromatic number $5$. The colourings are constructed in two phases. A local rule with one hundred rounds, which prefers vertices with few available neighbours, produces one large colour class. Then the remaining forest is coloured by a greedy rule in which a vertex takes its last available colour at once. The first phase leaves a branching structure with finitely many types of directed edges. We prove that the second phase is well defined on the infinite tree if a certain matrix, the derivative of an explicit polynomial map, has spectral radius less than one along a curve of fixed points. For $d=7$ and $d=10$ we verify this condition with interval arithmetic.
++We label the vertices of the $d$-regular tree by independent uniform random variables and study proper colourings that are equivariant measurable functions of the labels. Lyons and Nazarov asked for the least number of colours. For large $d$ it is $(1+o(1))\,d/\log d$, by theorems of Bernshteyn and of Rahman and Vir\'ag. We prove that it is $4$ for $d=7$ and $5$ for $d=10$; before, two consecutive values were possible for each of these degrees. It follows that the Schreier graph of the Bernoulli shift of the free group $F_5$ has measurable chromatic number $5$. The colourings are constructed in two phases. A local rule with one hundred rounds, which prefers vertices with few available neighbours, produces one large colour class. Then the remaining forest is coloured by a greedy rule in which a vertex takes its last available colour at once. The first phase leaves a branching structure with finitely many types of directed edges. We prove that the second phase is well defined on the infinite tree if a certain matrix, the derivative of an explicit polynomial map, has spectral radius less than one along a curve of fixed points. For $d=7$ and $d=10$ we verify this condition with interval arithmetic.
+ \end{abstract}
+ 
+ \maketitle
+@@ -57,12 +57,12 @@
+ What is the minimum number of colors for a proper coloring that is an IID factor?
+ \end{quote}
+ 
+-Let $\Gamma$ be a group that acts simply transitively on $V$ by automorphisms of $T_d$. These groups are the free products of $a$ groups of order two and $b$ infinite cyclic groups with $a+2b=d$; the free group $F_n$ is an example for $d=2n$. Let $\chiG(T_d)$ be the least $k$ for which $T_d$ has a $\Gamma$-FIID $k$-colouring. Clearly $\chiG(T_d)\le\chif(T_d)$. The number $\chiG(T_d)$ is also the measurable chromatic number of the Schreier graph of the Bernoulli shift $\Gamma\curvearrowright[0,1]^\Gamma$; the definitions are recalled in Section~\ref{s:values}. Kechris and Marks \cite[Problem~6.61]{KM} ask for the measurable chromatic number of the shift of $F_n$ for all $n$.
++Let $\Gamma$ be a group that acts simply transitively on $V$ by automorphisms of $T_d$. These groups are the free products of $a$ groups of order two and $b$ infinite cyclic groups with $a+2b=d$; the free group $F_n$ is an example for $d=2n$. Let $\chiG(T_d)$ be the least $k$ for which $T_d$ has a $\Gamma$-FIID $k$-colouring. Clearly $\chiG(T_d)\le\chif(T_d)$. The number $\chiG(T_d)$ is also the measurable chromatic number of the Schreier graph of the Bernoulli shift $\Gamma\curvearrowright[0,1]^\Gamma$; the definitions are recalled in Section~\ref{s:values}. Kechris and Marks \cite[Problem~6.61]{KM} ask for the measurable chromatic number of the shift of $F_n$, and for its approximate version, for all $n$. For $n=2$ this question is also in \cite[Problem~4.1]{Th} and in \cite[Problems~1.1 and~1.2]{AIM}. The answers for $n=2$ and $n=3$ are $3$ and $4$, for both versions \cite[Corollary~1.4]{C}; for the approximate version the value for $n=2$ and the upper bound for $n=3$ are due to Thornton \cite[Theorem~2.18]{Th}.
+ 
+ \subsection{What was known}\label{ss:known}
+-\emph{Large degree.} We have $\chif(T_d)=(1+o(1))\frac d{\log d}$ as $d\to\infty$. The upper bound follows from theorems of Bernshteyn \cite{Ber,Ber3}. The lower bound follows from the theorem of Rahman and Vir\'ag \cite{RV} that an FIID independent set in $T_d$ has density at most $(1+o(1))\frac{\log d}d$. See \cite[Section~1.2]{C} for details.
++\emph{Large degree.} Asymptotically the question is answered in the literature: $\chif(T_d)=(1+o(1))\frac d{\log d}$ as $d\to\infty$. The upper bound follows from a theorem of Bernshteyn on Borel graphs without cycles of length at most four \cite[Theorem~3.9]{Ber3}. The lower bound follows from the theorem of Rahman and Vir\'ag \cite[Theorem~2.1]{RV} that an $\Aut(T_d)$-FIID independent set in $T_d$ has density at most $(1+o(1))\frac{\log d}d$. For the groups $\Gamma$ the upper bound was known before \cite[Theorem~1.1]{Ber}; the abstract of that paper says that this answers a question of Lyons and Nazarov. For $\Gamma=F_n$, $d=2n$, the lower bound for $\chiG(T_d)$ was deduced from \cite{RV} in \cite[Section~3]{Ber2}. See \cite[Section~1.2]{C} for details. The exact number is known for a few degrees only, and this paper is about exact values.
+ 
+-\emph{Small degree.} The measurable Brooks theorem of Conley, Marks and Tucker-Drob \cite[Corollary~5.4]{CMT} gives $\chif(T_d)\le d$. The companion paper \cite[Theorem~1.3]{C} contains the following values and bounds.
++\emph{Small degree.} The measurable Brooks theorem of Conley, Marks and Tucker-Drob \cite[Corollary~5.4]{CMT} gives $\chif(T_d)\le d$. In particular $\chif(T_3)=3$, since two colours do not suffice. Thornton \cite[Theorems~1.1 and~1.2]{Th} found $\Aut(T_4)$-FIID $4$-colourings and $\Aut(T_6)$-FIID $5$-colourings in which one of the colours has arbitrarily small probability. The companion paper \cite[Theorem~1.3]{C} contains the following values and bounds.
+ \begin{equation}\label{eq:old}
+ \begin{tabular}{lcccccc}
+ \toprule
+@@ -109,7 +109,7 @@
+ The first phase is studied in Section~\ref{s:first}. The second phase and the criterion are in Section~\ref{s:second}, the proof of the criterion is in Section~\ref{s:proof}. Section~\ref{s:check} contains the two cases $d=7$ and $d=10$, and Section~\ref{s:values} the proofs of Theorem~\ref{t:main} and Corollary~\ref{c:free}.
+ 
+ \subsection{Open questions}
+-(1) What is $\chif(T_d)$ for $d=5,8,9,11,12$? In numerical experiments the rule of this paper, also with more rounds and with other parameters, failed for degree $8$ with four colours and for degree $11$ with five colours. (2) Is a random $7$-regular graph asymptotically almost surely $4$-colourable? Theorem~\ref{t:main} gives less: since local rules can be applied to random regular graphs, for every $\eps>0$ a random $7$-regular graph on $n$ vertices has asymptotically almost surely a map from its vertices to $[4]$ with at most $\eps n$ monochromatic edges. (3) Is there a proof of Theorem~\ref{t:main} without a computer?
++(1) What is $\chif(T_d)$ for $d=5,8,9$ and for $d\ge11$? In numerical experiments the rule of this paper, also with more rounds and with other parameters, failed for degree $8$ with four colours and for degree $11$ with five colours. (2) Is a random $7$-regular graph asymptotically almost surely $4$-colourable? A computation with the cavity method of statistical physics predicts this, also for the degrees $8$ and $9$ \cite[Table~I]{KrPW}. By a theorem in the recent preprint \cite[Theorem~4.3]{CWZ} it is true if $7$ is smaller than a threshold that is defined by a variational problem; the value of this threshold for four colours is not computed there. Theorem~\ref{t:main} gives less: since local rules can be applied to random regular graphs, for every $\eps>0$ a random $7$-regular graph on $n$ vertices has asymptotically almost surely a map from its vertices to $[4]$ with at most $\eps n$ monochromatic edges. (3) Is there a proof of Theorem~\ref{t:main} without a computer?
+ 
+ \subsection*{Acknowledgments}
+ The proofs in this paper were generated using Grok Bot using Grok Build.
+@@ -543,7 +543,7 @@
+ \end{tabular}
+ \end{table}
+ 
+-The thresholds were found as follows. In round $n$ the vertices with the smallest numbers of available neighbours are activated, such that a given available neighbour of an available vertex is activated with probability about $\frac1{100}$; so $\alpha_n\approx\frac1{100}$. The proof does not use this. The density of $I$ is $0.2986\dots$ for $d=7$ and $0.2496\dots$ for $d=10$.
++The thresholds were found as follows. In round $n$ the vertices with the smallest numbers of available neighbours are activated, such that a given available neighbour of an available vertex is activated with probability about $\frac1{100}$; so $\alpha_n\approx\frac1{100}$. The proof does not use this. The density of $I$ is $0.2986\dots$ for $d=7$ and $0.2495\dots$ for $d=10$.
+ 
+ In the rest of this section we explain how Proposition~\ref{p:cases} is verified. The programs are in the ancillary files (Section~\ref{ss:programs}). The description below is complete enough to write an independent program.
+ 
+@@ -602,12 +602,12 @@
+ number of types with $H_\kappa(1)>0$ (out of $401$)&$390$&$393$\\
+ number $K$ of time intervals&$116$&$306$\\
+ largest upper bound for a quotient $(M(z,s)v_k)_\kappa/v_{k,\kappa}$ in (a)&$0.9946$&$0.9950$\\
+-largest component of the vectors $v_k$&$23.2$&$47.3$\\
++largest component of the vectors $v_k$&$23.2$&$47.2$\\
+ \bottomrule
+ \end{tabular}
+ \end{table}
+ 
+-The numbers close to $1$ in the third line are caused by the choice $\eta=0.995$ in the search for the grid. In floating point computations the spectral radius of $M(x(t),t)$ is at most about $0.945$ for $(7,3)$ and $0.973$ for $(10,4)$. The largest values occur for $t$ near $0.014$; this is the time at which most vertices of $F$ are coloured.
++The numbers close to $1$ in the third line are caused by the choice $\eta=0.995$ in the search for the grid. In floating point computations the spectral radius of $M(x(t),t)$ is at most about $0.945$ for $(7,3)$ and $0.977$ for $(10,4)$. The largest values occur for $t$ near $0.014$; this is the time at which most vertices of $F$ are coloured.
+ 
+ The ancillary files contain: the thresholds (\texttt{thresholds\_7.txt}, \texttt{thresholds\_10.txt}); the program \texttt{phase1.py} for the numbers of the first phase; the grids (\texttt{grid\_7.txt}, \texttt{grid\_10.txt}); the program \texttt{certificate.cpp}, which checks (a) and (b); a second program \texttt{second\_check.py} for the same inequalities; and the outputs of all programs. The second program was written separately. It encloses the numbers of the first phase with a different library for interval arithmetic and computes its own candidates; it takes from the first program only the grids. The first program needs about one minute of computing time, the second one a few minutes.
+ 
+@@ -630,6 +630,9 @@
+ \bibitem{AMo}
+ D.~Achlioptas and M.~Molloy, \emph{The analysis of a list-coloring algorithm on a random graph}, Proceedings of the 38th Annual Symposium on Foundations of Computer Science, IEEE, 1997, 204--212.
+ 
++\bibitem{AIM}
++American Institute of Mathematics, \emph{Descriptive graph theory}, problem list, available at \url{http://aimpl.org/descriptgraph}.
++
+ \bibitem{Aro}
+ E.~Aronesty, \emph{Dependence range in invariant three-colourings of regular trees}, unrefereed preprint, arXiv:2612.08173v1 (4 December 2026).
+ 
+@@ -639,12 +642,18 @@
+ \bibitem{Ber}
+ A.~Bernshteyn, \emph{Measurable versions of the Lov\'asz Local Lemma and measurable graph colorings}, Adv. Math. \textbf{353} (2019), 153--223; arXiv:1604.07349.
+ 
++\bibitem{Ber2}
++A.~Bernshteyn, \emph{Borel fractional colorings of Schreier graphs}, Ann. H. Lebesgue \textbf{5} (2022), 1151--1160; arXiv:2105.11557.
++
+ \bibitem{Ber3}
+ A.~Bernshteyn, \emph{Distributed algorithms, the Lov\'asz Local Lemma, and descriptive combinatorics}, Invent. Math. \textbf{233} (2023), no.~2, 495--542; arXiv:2004.04905.
+ 
+ \bibitem{Bow}
+ L.~Bowen, \emph{Weak isomorphisms between Bernoulli shifts}, Israel J. Math. \textbf{183} (2011), no.~1, 93--102; arXiv:0812.2718.
+ 
++\bibitem{CWZ}
++Z.~Chen, C.~Wang and X.~Zhang, \emph{Zero-freeness for random regular graphs up to the replica symmetry breaking threshold}, preprint, arXiv:2610.40510v2 (3 November 2026).
++
+ \bibitem{CMT}
+ C.~T.~Conley, A.~S.~Marks and R.~D.~Tucker-Drob, \emph{Brooks' theorem for measurable colorings}, Forum Math. Sigma \textbf{4} (2016), e16; arXiv:1601.03361.
+ 
+@@ -663,6 +672,9 @@
+ \bibitem{KPW}
+ G.~Kemkes, X.~P\'erez-Gim\'enez and N.~Wormald, \emph{On the chromatic number of random $d$-regular graphs}, Adv. Math. \textbf{223} (2010), no.~1, 300--328; arXiv:0812.2937.
+ 
++\bibitem{KrPW}
++F.~Krz\c{a}ka\l a, A.~Pagnani and M.~Weigt, \emph{Threshold values, stability analysis, and high-$q$ asymptotics for the coloring problem on random graphs}, Phys. Rev. E \textbf{70} (2004), no.~4, 046705; arXiv:cond-mat/0403725.
++
+ \bibitem{LN}
+ R.~Lyons and F.~Nazarov, \emph{Perfect matchings as IID factors on non-amenable groups}, European J. Combin. \textbf{32} (2011), no.~7, 1115--1125; arXiv:0911.0092.
+ 
+@@ -672,6 +684,9 @@
+ \bibitem{SW2}
+ L.~Shi and N.~Wormald, \emph{Colouring random regular graphs}, Combin. Probab. Comput. \textbf{16} (2007), no.~3, 459--494.
+ 
++\bibitem{Th}
++R.~Thornton, \emph{Factor of iid colorings of trees}, preprint, arXiv:2402.02575 (2024).
++
+ \bibitem{Wor}
+ N.~C.~Wormald, \emph{Differential equations for random processes and random graphs}, Ann. Appl. Probab. \textbf{5} (1995), no.~4, 1217--1235.
+ 

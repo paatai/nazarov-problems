@@ -1,0 +1,58 @@
+--- a/main.tex
++++ b/main.tex
+@@ -126,7 +126,7 @@
+ \end{enumerate}
+ \end{theorem}
+ 
+-For $\lambda<\frac13$ part (ii) follows from Theorem~\ref{thm:window}, since there are gaps between the possible distances of two points. For the classical Cantor measure, $\lambda=\frac13$, there are no such gaps, and a different argument is needed. In fact no set $A$ of positive measure satisfies \eqref{eq:C1} for this measure (Remark~\ref{rem:notsuff}). So the necessary condition for two different limits that is contained in Theorem~\ref{thm:window} is not sufficient.
++For $\lambda<\frac13$ part (ii) follows from Theorem~\ref{thm:window}, since there are gaps between the possible distances of two points. For $\lambda=\frac13$ there are no such gaps, and a different argument is needed. In fact no set $A$ of positive measure satisfies \eqref{eq:C1} for $\mu_{1/3}$ (Remark~\ref{rem:notsuff}). So the necessary condition for two different limits that is contained in Theorem~\ref{thm:window} is not sufficient. The measure $\mu_{1/3}$ is the classical Cantor measure, scaled by the factor $\frac12$. The scale is not important: Theorem~\ref{thm:cantor} and its proof are the same for the law of $t\sum_i\omega_i\lambda^i$ with any number $t\in(0,2\pi)$.
+ 
+ \subsection{Operators with a commutator of finite rank}
+ We return to the question what can be said about the operator itself. Let $\mu$ be a singular probability measure on $\T$, let $(\cdot,\cdot)$ be the scalar product of $L^2(\mu)$, linear in the first variable, and let
+@@ -151,14 +151,14 @@
+ Let $\mu$ be singular, $m,b_j\in L^\infty(\mu)$ and $\alpha_j\in L^\infty(\nu)$, $1\le j\le r$. Then $D_N(X)\to0$ for $X=m(U)+\sum_{j=1}^rb_j(U)\alpha_j(V)$.
+ \end{corollary}
+ 
+-So the conjecture is true for every singular $\mu$ and every rank as long as the functions $m$, $b_j$, $\alpha_j$ are bounded, and in every counterexample at least one of them is unbounded. The proof does not use that $\mu$ is singular. For one term the corollary is also contained in \cite[Theorem, part~1]{BK}. In Section~\ref{s:struct} we also give a short proof of Theorem~\ref{thm:Be} by the method of \cite{BK}, so that the paper is self-contained.
++So the conjecture is true for every singular $\mu$ and every rank as long as the functions $m$, $b_j$, $\alpha_j$ are bounded, and in every counterexample at least one of them is unbounded. The corollary also follows from Theorem~\ref{thm:Be}, because the commutator of each of the operators $b_j(U)\alpha_j(V)$ with $U$ has rank at most two. We give a direct proof, which does not use that $\mu$ is singular; for one term compare also \cite[Theorem, part~1]{BK}. In Section~\ref{s:struct} we also give a short proof of Theorem~\ref{thm:Be} by the method of \cite{BK}, so that the paper is self-contained.
+ 
+ \subsection{The idea of the proofs}
+ \emph{Theorem~\ref{thm:crit}.} If $XU-UX$ has the kernel $k(x,y)$, then $D_N(X)$ has for $x\ne y$ the kernel
+ \[
+ -e^{-i(x+y)/2}\,k(x,y)\,G_N(x-y),\qquad G_N(t)=\frac{\sin\frac{(N+1)t}2\,\sin\frac{Nt}2}{N\sin^2\frac t2}
+ \]
+-(Bessonov \cite[Lemmas~4 and~5]{Be}). So $D_N(X)$ depends only on the commutator, and at the time $N$ only the pairs of points at distances comparable with $1/N$ matter. If (c) holds, there are almost no such pairs: inside a cluster $U^n$, $n\le N$, is almost a scalar, so both averages reproduce the block diagonal part of $X$, and between the clusters both averages are small, by a Schur multiplier argument. Let (c) fail. The main point is the algebraic remark that \emph{if $T$ is bounded and $\rank(TV-VT)\le1$, then $\rank(TU-UT)\le3$}, because $V-U$ has rank one. (Kapustin \cite[Section~4]{K12}, \cite[Section~2]{K13} used bounded functions of $V$ in place of $T$; they commute with $V$, and their commutators with $U$ have rank at most two.) In the spectral representation of $V$, on $L^2(\nu)$, we take a one-sided Cauchy operator $T$ with the kernel $i\beta(z)\alpha(w)(1-e^{i(z-w)})^{-1}$, where $\alpha,\beta\ge0$ have disjoint supports. Three facts make this work. First, the places where $\mu$ is concentrated are negligible for $\nu$, because the Herglotz functions $G_\mu$ and $G_\nu$ of the two measures satisfy $G_\mu G_\nu=1$. So operators which live near such places tend strongly to zero, and infinitely many of them, on a sparse sequence of scales, can be added; no cancellation conditions are needed. Second, there is an exact formula in which nothing cancels: up to $O(1/N)$, $-\operatorname{Im}(D_N(T)1,1)$ is the integral of
++(compare Bessonov \cite[Lemmas~4 and~5]{Be}; there the Fej\'er kernel takes the place of $G_N$, with an error of norm $O(1/N)$). So $D_N(X)$ depends only on the commutator, and at the time $N$ only the pairs of points at distances comparable with $1/N$ matter. If (c) holds, there are almost no such pairs: inside a cluster $U^n$, $n\le N$, is almost a scalar, so both averages reproduce the block diagonal part of $X$, and between the clusters both averages are small, by a Schur multiplier argument. Let (c) fail. The main point is the algebraic remark that \emph{if $T$ is bounded and $\rank(TV-VT)\le1$, then $\rank(TU-UT)\le3$}, because $V-U$ has rank one. (Kapustin \cite[Sections~3 and~4]{K12}, \cite[Section~2]{K13} used bounded functions of $V$ in place of $T$; they commute with $V$, and their commutators with $U$ have rank at most two.) In the spectral representation of $V$, on $L^2(\nu)$, we take a one-sided Cauchy operator $T$ with the kernel $i\beta(z)\alpha(w)(1-e^{i(z-w)})^{-1}$, where $\alpha,\beta\ge0$ have disjoint supports. Three facts make this work. First, the places where $\mu$ is concentrated are negligible for $\nu$, because the Herglotz functions $G_\mu$ and $G_\nu$ of the two measures satisfy $G_\mu G_\nu=1$. So operators which live near such places tend strongly to zero, and infinitely many of them, on a sparse sequence of scales, can be added; no cancellation conditions are needed. Second, there is an exact formula in which nothing cancels: up to $O(1/N)$, $-\operatorname{Im}(D_N(T)1,1)$ is the integral of
+ \[
+ \tfrac2N\,\beta(z)\alpha(w)\bigl(|P_N(w,z)|^2+|P_{N+1}(w,z)|^2\bigr)
+ \]
+@@ -303,7 +303,7 @@
+ \begin{equation}\label{eq:6.1.1}
+ \Phi^*U\Phi=(I-2(\cdot,1)1)M=M+2(\cdot,\Phi^*e_{-1})1 .
+ \end{equation}
+-So $(\mu,U,\Phi)$ and $(\nu,M,\Phi^*)$ play symmetric roles. The measures $\mu$ and $\nu$ belong to the family of Clark measures of one inner function \cite{Cl,PS}; for self-adjoint operators the corresponding pairs of measures were studied by Aronszajn and Donoghue \cite{Do}. We prove what we need. For $u\in C^2(\T)$ let
++So $(\mu,U,\Phi)$ and $(\nu,M,\Phi^*)$ play symmetric roles. If $\mu$ is singular, then $\mu$ and $\nu$ belong to the family of Clark measures of one inner function \cite{Cl,PS}; for self-adjoint operators the corresponding pairs of measures were studied by Aronszajn and Donoghue \cite{Do}. We prove what we need. For $u\in C^2(\T)$ let
+ \[
+ C_u(w)=\int\bigl(u(x)-u(w)\bigr)\cot\frac{x-w}2\,d\mu(x),\qquad C_n=C_{e_n}.
+ \]
+@@ -651,16 +651,16 @@
+ \item[(1)] $\frac2{N_m}\,\Pi_{N_m}(\alpha_m,\beta_m)\ge2c_*$.
+ \item[(2)] $\|\alpha_m\|+\|\beta_m\|\le2^{-m}$, and for $l<m$ the Hilbert--Schmidt norms of $T_{\alpha_m,\beta_l}$ and $T_{\alpha_l,\beta_m}$ are at most $4^{-m}$.
+ \item[(3)] $\|T_mT_l^*\|+\|T_m^*T_l\|\le16^{-m}$ for $l<m$.
+-\item[(4)] $|(D_N(\Phi T_m\Phi^*)1,1)|\le2^{-m}$ for $1\le N\le N_{m-1}$. Moreover $N_m\ge2^m$ and $N_m>N_{m-1}$.
++\item[(4)] $|(D_N(\Phi T_m\Phi^*)1,1)|\le2^{-m}$ for $1\le N\le N_{m-1}$, where $N_0=0$. Moreover $N_m\ge2^m$ and $N_m>N_{m-1}$.
+ \end{enumerate}
+ This is possible. For (1) we use $\nu(\T\setminus Z)=0$, inner regularity and monotone convergence. The norms in (2) are at most $\frac C{d_m}\|\alpha_m\|\|\beta_l\|$ and $\frac C{d_m}\|\alpha_l\|\|\beta_m\|$, and we use \eqref{eq:6.5.2}. For (3) and (4) we note that $T_m=\mathbf 1_{K_m}T_{\alpha^{(j_m)},\beta^{(j_m)}}\mathbf 1_{K_m}$. So $\|T_m\|\le C_0$ and $\|T_mf\|+\|T_m^*f\|\le2C_0\|\mathbf 1_{\mathcal G_{j_m}}f\|$. By \eqref{eq:6.5.2} this tends to $0$ as $j_m\to\infty$ for every $f\in L^2(\nu)$, uniformly in the choice of $K_m$ and uniformly for $f$ in a compact set, and the operators $T_l$ are compact.
+ 
+ \subsection{The operator}
+-Let $\alpha^{[M]}=\sum_{m\le M}\alpha_m$ and $\beta^{[M]}=\sum_{m\le M}\beta_m$. The closed supports of these two functions are disjoint, and
++Let $\alpha^{[q]}=\sum_{m\le q}\alpha_m$ and $\beta^{[q]}=\sum_{m\le q}\beta_m$, $q\ge1$. The closed supports of these two functions are disjoint, and
+ \[
+-T^{(M)}:=T_{\alpha^{[M]},\beta^{[M]}}=\sum_{m\le M}T_m+\sum_{l\ne m;\ l,m\le M}T_{\alpha_l,\beta_m}.
++T^{(q)}:=T_{\alpha^{[q]},\beta^{[q]}}=\sum_{m\le q}T_m+\sum_{l\ne m;\ l,m\le q}T_{\alpha_l,\beta_m}.
+ \]
+-By (3), $\|T_m\|\le C_0$ and the lemma of Cotlar and Stein \cite[Chapter~VII, Section~2]{St} the first sum converges strongly to a bounded operator as $M\to\infty$. By (2) the second one converges in the Hilbert--Schmidt norm. So $T^{(M)}\to T$ strongly with a bounded operator $T$. By (2) $\alpha^{[M]}\to\alpha$ and $\beta^{[M]}\to\beta$ in $L^2(\nu)$, and Lemma~\ref{lem:6.3}(a) gives $TM-MT=i(\cdot,\alpha e_{-1})\beta$. Let $X=\Phi T\Phi^*$. By Lemma~\ref{lem:6.3}(b) $\rank(XU-UX)\le3$.
++By (3), $\|T_m\|\le C_0$ and the lemma of Cotlar and Stein \cite[Chapter~VII, Section~2]{St} the first sum converges strongly to a bounded operator as $q\to\infty$. By (2) the second one converges in the Hilbert--Schmidt norm. So $T^{(q)}\to T$ strongly with a bounded operator $T$. By (2) $\alpha^{[q]}\to\alpha$ and $\beta^{[q]}\to\beta$ in $L^2(\nu)$, and Lemma~\ref{lem:6.3}(a) gives $TM-MT=i(\cdot,\alpha e_{-1})\beta$. Let $X=\Phi T\Phi^*$. By Lemma~\ref{lem:6.3}(b) $\rank(XU-UX)\le3$.
+ 
+ \emph{The averages.} Let $N=N_m$ and $X^{(m)}=\Phi T^{(m)}\Phi^*$. By Lemma~\ref{lem:6.3}(c), positivity and (1)
+ \[

@@ -4,7 +4,7 @@ Curated by Paata Ivanisvili
 
 - Statements: `blind_statements_A6.md`, md5 7d8aac817ccd991be0ac4457ee7e0026. Level 1 only. Not opened: `blind_hints_A6.md`, `constructor_A6.md`, `code_A6/`, audit files, and the data file `certificates_fd6.json`. **All certificates used here are my own.**
 - Read before, for the preceding task (allowed there): `blind_statements_A.md`, `_A2.md`, `_A4.md`, `constructor_A.md` ([A]), `constructor_A4.md`. My own report `blind_reconstruction_A5.md` is quoted as [B5].
-- 22 December 2026, Pacific time. Start 08:57, @@TIME@@. Code: `code_blind_A6/` (`verify60.py`, output `output.txt`; `tests60.py`, output `tests60.txt`; seven files `cert_s.json`).
+- 22 December 2026, Pacific time. Start 08:57 (after the computation for the preceding task), certificates verified 09:14, final 09:21. Code: `code_blind_A6/` (`verify60.py`, output `output.txt`; `tests60.py`, output `tests60.txt`; seven files `cert_s.json`).
 
 ## 0. Verdict
 
@@ -86,14 +86,14 @@ All checks passed (`output.txt`, a few seconds). With Lemma 2 the seven pairs (s
 ## 4. Independent checks
 - *T1, exact.* For l = 0,…,99 and all seven forms, 𝒫(X_l,0) > 0 and Sturm's theorem gives no zero of 𝒫(X_l,·) in [0,∞). This is a second exact proof of step 5 (l₀ ≤ 76 in all cases).
 - *T2, floating point.* The multipliers of the explicit kernels were computed from the definition, by two-dimensional quadrature in (t,ω·ω′) in dimension 60, and compared with (2.2): relative difference ≤ 3·10^{−6} for the forms of order 17, 19, 21 (five triples (s,l,τ)). For the orders 31 to 37 the coefficients are large (up to 6·10⁸) and double precision is not sufficient for the complete forms; (2.2) is linear in β, so there it was tested on nine simple elements of the class with H = 16, …, 19, K = 0, 1, for (l,τ) = (0,1), (3,4): relative difference ≤ 2·10^{−7}. In particular the terms with v = −1 (K = 1) are tested.
-- *The exact check is needed.* A first set of coefficients for s = 31, positive on a grid with 260 values of e per decade range used, was negative for l = 4 and 263.4 < e < 270.6; `verify60.py` found this. The final coefficients come from a grid that is about ten times finer, and only the exact check counts.
+- *The exact check is needed.* A first set of coefficients for s = 31, positive on a grid with 260 values of e between 6 and 10⁴, was negative for l = 4 and 263.4 < e < 270.5; `verify60.py` found this. The final coefficients come from a grid that is between four and five times finer, and only the exact check counts.
 - *Degenerate cases.* l = 0 (X₀ = −59/4), l = 1 (X₁ = 0, pole of Γ) and e = 0 are included in step 5. For K = 1 and l = 3 the factor |a_{−1}|² vanishes at e = 0, and 𝒫(X₃,0) > 0 comes from the terms with v = −1. b_3(0) > 0 is possible, because planes contain only harmonics of even degree.
 - *Edge pairs.* (15,59), (44,59): both from dimension 76. (16,59) from (17,60) with j = 1; (42,59) from (43,60). (s,57) with s = 16: j = 1 from (17,60); s slightly larger than 16: j slightly less than 3 from (19,60), and 60−57 = 3.
 - *Sharpness of the bookkeeping.* For d = 58 real s are not covered in this way, for example (14.5,58): j = 2.5 > 60−58. This agrees with "not claimed".
 
 ## 5. How the coefficients were found (not part of the proof)
 The β with (2.1) and the given vertex sum form an affine space. Positivity on a grid in (l,e) is a linear programme; it was solved in an orthonormal basis of this space, with weights adapted to the size of 𝒫, and refined where the solution was negative on a finer grid. The free coefficients were then rounded.
-[numerical, not used] In dimension 60 the class K = 0 seems to contain no positive form for the orders 23 to 33; for the dual orders 35, 37, … it does. K = 1 is sufficient for 31 and 33. @@FAR@@
+[numerical, not used] In dimension 60 the class K = 0 seems to contain no positive form for the orders 23 to 33; for the dual orders 35, 37, … it does. K = 1 is sufficient for 31 and 33. For the orders 29, 31, 33 and K ≤ 2 the margins become negative between d = 60 and d = 62, so with integer exponents d = 60 seems to be close to the end for the middle orders. For s = 14 half-integer exponents helped in [B5]; I did not try them here.
 
 ## 6. Literature and disclosures
 No literature search was made for this task; one query was made for [B5] after its proof was written (nothing related found, nothing from a copy of this repository). The names of the files in the target folder were seen in a listing before the task was given. No forbidden file was opened. The black boxes used are Theorem 12, (15,76), (61,76), Theorem 3, Theorem 8, and the textbook facts named in the statements.

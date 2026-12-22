@@ -23,3 +23,15 @@ Lemma R (robust, no moments): (x_i,y_i) iid, q=r|y-y'|, r<=1/4: E{(q-2|x-x''|)_+
 E|x-x''+(y'-y)c|-E|x-x''| >= E(q-2|x-x''|)_+ by averaging over centred c.
 Difficulty: vectors away from the axes (escaping mass): adjacent products are only O(theta), not o(theta).
 Energy distance: 2E|U-V| >= E|U-U'|+E|V-V'|.
+
+## Third part: EULER FIELD (this seems to work, no test function needed)
+W(N) := int^6 m(q_1..q_4) dN^6, q_i = +-[v_j v_k v_l][v_i v_5 v_6] (products of two determinants).  8|K|^2-|Pi K| = (64/9) W.
+For a solution, for every variation (transport of vectors, change of mass): dW = 2W d|K|/|K|. Reason: d|Pi K| = 6V(K,Pi^2K,dK) = 2c d|K|.
+Near the cube scale the small deviations with degrees d_ij >= 0: D[1,1',3] = D(a2) - D(a3)c2 + c1[a,a'] etc.
+Relations: 12=13*32, 23=21*13, 31=32*21 (products of A={13,32,21}); 13=12*23, 32=31*12, 21=23*31 (products of B={12,23,31}).
+Small parts: T_A^s T_B^s <= (C vartheta theta)^2, so one is negligible, say T_B^s.
+Field (a): velocity 1 for b1,b3,c1; velocity 0 for a2,a3,c2 (mod torus the same as A:1, B:2). All relations of A-type homogeneous.
+Large vectors (off the clusters): do not move, multiply mass (weight C1); off-plane component: w in E1: w1 velocity 1; w in E3: w3 velocity kappa(|w3|) in {0,1}; w in E2: 0.
+Tuples with (5,6) in (2,3) (n~e1) carry exactly (3/8)theta of W (identity E m_x = (3/16) theta h_K(x)) and all have degree >=1 (up to negligible ones).
+So dW/dt >= c theta - small theta, but dW/dt = o(theta). Contradiction. => cube isolated too.
+A-priori bounds: E min(|D(ij)|,|D(ik)|), E min(|D(ij)|,|D(kj)|) <= C theta; products (ik)(kj) <= C theta; adjacent products of small parts <= C vartheta theta; vectors off the clusters: N(E_2)*(12),(32),(21),(23) <= C_vartheta theta, int_{E_i}|w_i| <= C_vartheta theta, N(E_i)N(E_k) <= C_vartheta theta.

@@ -1,3 +1,4 @@
+% Curated by Paata Ivanisvili
 \documentclass{amsart}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[margin=1in]{geometry}
@@ -36,7 +37,7 @@
 \keywords{Hausdorff--Young inequality, homogeneous distribution, Busemann intersection inequality, $k$-intersection body, star body, stability, polar centroid body, Radon transform}
 
 \begin{abstract}
-Let $0<k<n/2$ be real, $p=n/(n-k)$ and $q=n/k$. For complex functions $F$ on $\R^n$ that are homogeneous of degree $-n+k$ we determine the best constant in the inequality $\|\widehat F\|_{L^q(\sph)}\le A\,\|F\|_{L^p(\sph)}$, which without the best constant is due to Gressman and Stein, and we show that equality holds only for $F(x)=c\,\ip{Mx}{x}^{-(n-k)/2}$ with a positive definite matrix~$M$. This answers a question of Koldobsky, Paouris and Zymonopoulou. Let $K$ be an origin-symmetric star body whose $k$-intersection body $I_kK$ exists. Among all such $K$ of given volume, the volume of $I_kK$ is largest for centred ellipsoids if $k<n/2$, and smallest for them if $k>n/2$; there are no other extremal bodies. For $k=1$ this is Busemann's intersection inequality. It also answers a question of Yaskin about real parameters~$k$. For $k<n/2$ the deficit bounds the square of the distance of $K$ to the ellipsoids, measured by the relative volume of the symmetric difference. The proof combines the sharp Hausdorff--Young inequality of Babenko and Beckner for all exponents $Q\ge2$ with a convex functional on the rays. It also gives the $L_p$ Blaschke--Santal\'o inequality for polar centroid bodies for all $-1<p<2$, an affine inequality for Fourier mean bodies, and a sharp endpoint inequality for fractional derivatives of the Radon transform.
+Let $0<k<n/2$ be real, $p=n/(n-k)$ and $q=n/k$. For complex functions $F$ on $\R^n$ that are homogeneous of degree $-n+k$ we determine the best constant in the inequality $\|\widehat F\|_{L^q(\sph)}\le A\,\|F\|_{L^p(\sph)}$, which without the best constant is due to Gressman and Stein, and we show that equality holds only for $F(x)=c\,\ip{Mx}{x}^{-(n-k)/2}$ with a positive definite matrix~$M$. This answers a question of Koldobsky, Paouris and Zymonopoulou. Let $K$ be an origin-symmetric star body whose $k$-intersection body $I_kK$ exists. Among all such $K$ of given volume, the volume of $I_kK$ is largest for centred ellipsoids if $k<n/2$, and smallest for them if $k>n/2$; there are no other extremal bodies. For $k=1$ this is Busemann's intersection inequality. It also answers a question of Yaskin about real parameters~$k$. For $k<n/2$ the deficit bounds the square of the distance of $K$ to the ellipsoids, measured by the relative volume of the symmetric difference. The proof combines the sharp Hausdorff--Young inequality of Babenko and Beckner for all exponents $Q\ge2$ with a convex functional on the rays. It also gives the $L_p$ Blaschke--Santal\'o inequality for polar centroid bodies for all $-1<p<2$, an affine inequality for Fourier mean bodies, and a sharp endpoint inequality for fractional integrals and derivatives of the Radon transform.
 \end{abstract}
 
 \maketitle
@@ -54,7 +55,7 @@ Let $1\le k\le n-1$ be an integer and let $K,L$ be origin-symmetric star bodies 
 \begin{equation}\label{eq:def}
 |L\cap H|=|K\cap H^\perp|\qquad\text{for every $k$-dimensional subspace }H\subset\R^n .
 \end{equation}
-For $k=1$ this means that $L$ is one half of the intersection body $IK$ of $K$. For $k>1$ the body $I_kK$ need not exist, but if it exists, it is unique. Busemann's intersection inequality \cite{Bus53}, \cite[Corollary~9.4.5]{Gar06} says that $|I_1K|\le|I_1B_K|$, with equality if and only if $K$ is a centred ellipsoid. Koldobsky, Paouris and Zymonopoulou \cite[Section~6, Question~3]{KPZ11} asked:
+For $k=1$ this means that $L$ is one half of the intersection body $IK$ of $K$. For $k>1$ the body $I_kK$ need not exist, but if it exists, it is unique. Busemann's intersection inequality \cite{Bus53}, \cite[Corollary~9.4.5]{Gar06} says that $|I_1K|\le|I_1B_K|$ for $n\ge3$, with equality if and only if $K$ is a centred ellipsoid. Koldobsky, Paouris and Zymonopoulou \cite[Section~6, Question~3]{KPZ11} asked:
 \begin{quote}
 ``Is it true that if $K$ is a symmetric star body of volume $1$, $1\leqslant k\leqslant n-1$ and if $I_k(K)$ exists, then $|I_k(K)|\leqslant|I_k(D_n)|$?''
 \end{quote}
@@ -88,7 +89,7 @@ The exponents are conjugate, $\frac1p+\frac1q=1$ and $1<p<2$, and $F(x)=|x|^{-n+
 Let $1\le k\le n-1$ be an integer and let $K\subset\R^n$ be an origin-symmetric star body for which $I_kK$ exists. If $k<n/2$, then $|I_kK|\le|I_kB_K|$. If $k>n/2$, then $|I_kK|\ge|I_kB_K|$. In both cases equality holds if and only if $K$ is a centred ellipsoid.
 \end{corollary}
 
-Neither $K$ nor $I_kK$ is assumed to be convex. By \eqref{eq:def} for balls, the inequality for $k<n/2$ can also be written as $|I_kK|^k\le\kappa_n^{2k-n}\kappa_{n-k}^{\,n}\kappa_k^{-n}\,|K|^{n-k}$, where $\kappa_m$ is the volume of the unit ball of $\R^m$.
+So the answer to the question of \cite{KPZ11} is yes for $k\le n/2$ and no for $k>n/2$: in the second case every body $K$ that is not an ellipsoid and for which $I_kK$ exists is a counterexample, and there are such bodies \cite[Remark~1.1]{Ivk1}. Neither $K$ nor $I_kK$ is assumed to be convex. By \eqref{eq:def} for balls, the inequality for $k<n/2$ can also be written as $|I_kK|^k\le\kappa_n^{2k-n}\kappa_{n-k}^{\,n}\kappa_k^{-n}\,|K|^{n-k}$, where $\kappa_m$ is the volume of the unit ball of $\R^m$.
 
 \begin{corollary}\label{cor:yaskin}
 Let $K\subset\R^n$, $n\ge2$, be an origin-symmetric star body.
@@ -113,7 +114,7 @@ V_k(K)\le e^{-c\,d(K)^2}\,V_k(B_K).
 In particular, $|I_kK|\le e^{-c\,d(K)^2}|I_kB_K|$ if $k$ is an integer and $I_kK$ exists.
 \end{theorem}
 
-The exponent $2$ is optimal \cite[Theorem~4(a)]{Ivk2}. If $k>n/2$ is an integer and $I_kK$ exists, we apply Theorem~\ref{thm:stab} to $L=I_kK$ and $K=I_{n-k}L$; this gives $|I_kK|\ge e^{c\,d(I_kK)^2}|I_kB_K|$ with $c=c(n,k)>0$.
+If $d(K)$ is smaller than a constant that depends only on $n$ and $k$, this is \cite[Theorem~4(a)]{Ivk2}; the exponent $2$ is optimal, as shown there. In two cases the theorem follows from known results for all $K$. For $k=1$ and $n\ge3$ a central projection (see Section~\ref{ss:radon}) transforms it into Drouot's quantitative form of the endpoint inequality for the Radon transform \cite[Theorem~2]{Dro15}. For $n=2$ the same projection leads to the sharp Hardy--Littlewood--Sobolev inequality on the line \cite{Lie83}; a quadratic remainder term for it follows from a theorem of Chen, Frank and Weth \cite[Theorem~1]{CFW13} by the duality argument of Carlen \cite[Theorem~1.1]{Car17}, who states the result for dimensions at least $3$. If $k>n/2$ is an integer and $I_kK$ exists, we apply Theorem~\ref{thm:stab} to $L=I_kK$ and $K=I_{n-k}L$; this gives $|I_kK|\ge e^{c\,d(I_kK)^2}|I_kB_K|$ with $c=c(n,k)>0$.
 
 \subsection{Three neighbouring inequalities}\label{ss:neighbours}
 The proof of Theorem~\ref{thm:main} also works for $-2<k\le0$, if the integrals are read in the right way. This gives an inequality for polar centroid bodies. For a star body $K\subset\R^n$, not necessarily origin-symmetric, and $p>-1$ let $\Gamma_pK$ be the star-shaped set with the radial function
@@ -121,7 +122,7 @@ The proof of Theorem~\ref{thm:main} also works for $-2<k\le0$, if the integrals 
 \rho_{\Gamma_pK}(\theta)=\Bigl(\frac1{|K|}\int_K|x\cdot\theta|^p\,dx\Bigr)^{-1/p}\ (p\ne0),\qquad
 \rho_{\Gamma_0K}(\theta)=\exp\Bigl(-\frac1{|K|}\int_K\log|x\cdot\theta|\,dx\Bigr).
 \end{equation}
-For $p\ge1$ this is a dilate of the polar $L_p$ centroid body of $K$.
+For $p\ge1$ this is a dilate of the polar $L_p$ centroid body of $K$; for $-1<p<1$ see \cite{YY06} and \cite[Section~1]{APPS24}.
 
 \begin{theorem}\label{thm:centroid}
 Let $n\ge2$, $-1<p<2$, and let $K\subset\R^n$ be a star body, not necessarily origin-symmetric. Then
@@ -131,7 +132,9 @@ Let $n\ge2$, $-1<p<2$, and let $K\subset\R^n$ be a star body, not necessarily or
 with equality if and only if $K$ is a centred ellipsoid.
 \end{theorem}
 
-For $p\ge1$ this is a theorem of Lutwak and Zhang \cite[Theorem~B]{LZ97}. For $0\le p<1$, and for $-1<p<0$ if $n/|p|$ is an integer, the inequality is due to Adamczak, Paouris, Pivovarov and Simanjuntak \cite[Theorems~2.2 and~2.3]{APPS24}; for $-1<p<0$ and symmetric bodies it was also known if $n$ is a power of $2$ (Section~\ref{ss:known}). Langharst, Manui and Zvavitch \cite[Section~1.4]{LMZ26} ask whether their affine inequality for the polar mean zonoids of convex bodies holds for all $p>-1$, and they note that this would follow from the inequality of Theorem~\ref{thm:centroid} for the same~$p$. So this question has a positive answer.
+For $p\ge1$ this is a theorem of Lutwak and Zhang \cite[Theorem~B]{LZ97}. For $0\le p<1$, and for $-1<p<0$ if $n/|p|$ is an integer, the inequality (without the equality cases) is due to Adamczak, Paouris, Pivovarov and Simanjuntak \cite[Theorems~2.2 and~2.3]{APPS24}. For $-1<p<0$ and symmetric bodies the theorem is Corollary~\ref{cor:yaskin}(a) with $k=-p$, because $\widehat{F_K}(\theta)$ is then a positive multiple of $\int_K|x\cdot\theta|^{-k}\,dx$, as noted in \cite[Section~1]{Yas24}; here the inequality was also known if $n$ is a power of $2$ (Section~\ref{ss:known}). For $n=2$ and symmetric bodies the substitution $\theta\mapsto2\theta$ leads to the sharp Hardy--Littlewood--Sobolev inequality on the circle: for $p<0$ this is Lieb's theorem \cite{Lie83}, for $p>0$ the reversed inequality of Dou and Zhu \cite[Theorem~1.2]{DZ15}, both with the equality cases, and for $p=0$ the logarithmic form \cite{CL92,Bec93}.
+
+The remaining exponents were asked for in two papers. About the condition that $n/|p|$ is an integer the authors of \cite{APPS24} write on p.~9 of the published version: ``we make no claim that it is a necessary condition and hope our work attracts interest in resolving the non-integer values.'' By Theorem~\ref{thm:centroid} this condition is not necessary. With \cite[Theorem~D]{EH23} it can also be dropped in an inequality of Ellmeyer and Hofst\"atter \cite[Corollary~E]{EH23}: among the star bodies $K\subset\mathbb C^n$ of given volume, the volume of the complex $L_p$-intersection body $I_{C,p}K$ is largest for centred Hermitian ellipsoids, for every origin-symmetric convex body $C\subset\mathbb C$ with interior points. Langharst, Manui and Zvavitch \cite[Section~1.4]{LMZ26} ask whether their affine inequality for the polar mean zonoids of convex bodies holds for all $p>-1$, and they note that this would follow from the inequality of Theorem~\ref{thm:centroid} for the same~$p$. So the answer is yes.
 
 The next result is about the integrals that define the Fourier mean bodies of Langharst, Manui and Zvavitch \cite{LMZ26}.
 
@@ -167,14 +170,14 @@ Let $d\ge1$ be an integer, $0<k<\frac{d+1}2$ real, $P=\frac{d+1}{d+1-k}$ and $Q=
 for all Schwartz functions $g$, and $R_k$ extends to $L^P(\R^d)$. For the extension and $g\ne0$, equality holds if and only if $g(y)=c\,\ip{M(1,y)}{(1,y)}^{-(d+1-k)/2}$ almost everywhere, with $c\in\C$ and a real symmetric positive definite $(d+1)\times(d+1)$ matrix~$M$.
 \end{corollary}
 
-For $k=1$ the boundedness is due to Oberlin and Stein \cite{OS82}, and the best constant and the extremizers were found by Christ \cite{Chr14}. For one-sided fractional integrals and derivatives of the Radon transform the boundedness with these exponents is due to Rubin \cite[Theorem~6.1]{Rub23}, who notes that the operators $R_k$ can be treated in the same way. For $d=1$ the corollary is the conformal case of the sharp Hardy--Littlewood--Sobolev inequality of Lieb \cite{Lie83} on the line.
+For $k=1$ the boundedness is due to Oberlin and Stein \cite{OS82}, and the best constant and the extremizers were found by Christ \cite{Chr14}. For $0<k<1$ and integers $\frac{d+1}k$ the best constant (without the extremizers) follows from \cite[Theorem~2.3]{APPS24} by the central projection of Section~\ref{ss:radon}, because the kernel of $R_k$ is then positive. For one-sided fractional integrals and derivatives of the Radon transform the boundedness with these exponents is due to Rubin \cite[Theorem~6.1]{Rub23}, who notes that the operators $R_k$ can be treated in the same way. For $d=1$ the corollary is the conformal case of the sharp Hardy--Littlewood--Sobolev inequality of Lieb \cite{Lie83} on the line.
 
 \subsection{The idea of the proof}\label{ss:idea}
 Let $K$ be an origin-symmetric star body with $|K|=|B|$, $f(x)=e^{-\pi\|x\|_K^2}$ and $g=\widehat f$. Since $\|x\|_K^{-n+k}$ is a multiple of $\int_0^\infty t^{n-k-1}f(tx)\,dt$, the number $\widehat{F_K}(\theta)$ is the same multiple of
 \[
 \int_0^\infty r^{k-1}a_\theta(r)\,dr,\qquad a_\theta(r)=g(r\theta),
 \]
-a linear functional of the restriction of $g$ to the ray through $\theta$. For $K=B$ we have $a_\theta=G$ with $G(r)=e^{-\pi r^2}$. We look for a convex functional $J$ of functions on a ray with two properties: its derivative at $G$ is this linear functional, and its integral over all rays can be compared with the value for the ball. The formula
+a linear functional of the restriction of $g$ to the ray through $\theta$. For $K=B$ we have $a_\theta=G$ with $G(r)=e^{-\pi r^2}$. We look for a convex functional $J$ of functions on a ray with two properties: this linear functional is a supporting functional of $J$ at $G$, and the integral of $J$ over all rays can be compared with the value for the ball. The formula
 \[
 r^{-(n-k)}=c\int_0^\infty x^{\kappa-1}G(r)^x\,dx,\qquad\kappa=\tfrac{n-k}2,
 \]
@@ -185,12 +188,12 @@ If equality holds, then strict convexity shows that $g$ is a Gaussian function o
 \subsection{What was known}\label{ss:known}
 For all regular homogeneous distributions of degree $-\frac np+i\tau$, and also for non-isotropic dilations, Gressman and Stein \cite[Theorem~1]{GS06} proved $\|\widehat F\|_{L^q(\sph)}\le C\|F\|_{L^p(\sph)}$. For $1<p<2$ they deduce it from the Hausdorff--Young inequality by interpolation, because $F$ belongs to weak $L^p$. For even $F$, Yaskin \cite[Theorem~2]{Yas24} obtained \eqref{eq:main} with the additional factor $(\frac n{2k})^{k/2}$. For even $F$ and $n=2$, \eqref{eq:main} is Lieb's sharp inequality on the circle \cite{Lie83}.
 
-For $F=F_K$ the sharp inequality was known in the following cases: $k=1$ (Busemann \cite{Bus53}, and Petty \cite{Pet61} for star bodies); integers $n/k\ge3$ if $\widehat{F_K}\ge0$ \cite{Ivk1}, where a multilinear formula and rearrangement inequalities are used; real $k$ close to $n/m$ with even $m\ge4$ \cite[Theorem~5]{Ivk2}; $0<k<1$ if $n/k$ is an integer \cite[Theorem~2.3]{APPS24}, or if $n$ is a power of $2$ (\cite{Lie83} for $n=2$, \cite[Remark~7.3]{Ivk1}); bodies close to the Euclidean ball in the Banach--Mazur distance (Yaskin \cite[Theorem~5]{Yas24}) and bodies close to an ellipsoid in volume \cite[Theorem~4]{Ivk2}; bodies with certain symmetries (Saroglou and Wannerer \cite{SW25} for $k=2,4$; \cite[Theorem~4]{Ivk1}). For all $k<n/2$ it was known up to a factor $1+O((\log n/n)^{2/3})$ for the volume radii \cite[Theorem~3]{Ivk1}. The first integers for which it was open are $n=5$, $k=2$. A counterexample to the question of \cite{KPZ11} for $k>n/2$ follows from Yaskin's local theorem by duality. As far as we know, the best constant in Theorem~\ref{thm:main} and its equality cases are new, and so are the results of Sections~\ref{ss:results} and~\ref{ss:neighbours} beyond the cases that are quoted there and here.
+For $F=F_K$ the sharp inequality was known in the following cases: $k=1$ (Busemann \cite{Bus53}, and Petty \cite{Pet61} for star bodies); integers $n/k\ge3$ if $n/k$ is even or $\widehat{F_K}\ge0$ (\cite[Theorem~3.1]{Ivk1}, see \cite[Section~1.3]{Ivk2}), where a multilinear formula and rearrangement inequalities are used; real $k$ close to $n/m$ with even $m\ge4$ \cite[Theorem~5]{Ivk2}; $0<k<1$ if $n/k$ is an integer \cite[Theorem~2.3]{APPS24}, or if $n$ is a power of $2$ (\cite{Lie83} for $n=2$, \cite[Remark~7.3]{Ivk1}); bodies close to the Euclidean ball in the Banach--Mazur distance (Yaskin \cite[Theorem~5]{Yas24}) and bodies close to an ellipsoid in volume \cite[Theorem~4]{Ivk2}; bodies with certain symmetries (Saroglou and Wannerer \cite{SW25} for $k=2,4$; \cite[Theorem~4]{Ivk1}). For all $k<n/2$ it was known up to a factor $1+O((\log n/n)^{2/3})$ for the volume radii \cite[Theorem~3]{Ivk1}. The first integers for which it was open are $n=5$, $k=2$. A counterexample to the question of \cite{KPZ11} for $k>n/2$ follows from Yaskin's local theorem by duality. As far as we know, the best constant in Theorem~\ref{thm:main}, its equality cases and the results of Sections~\ref{ss:results} and~\ref{ss:neighbours} are new, except for the cases that are quoted there and here.
 
-Theorem~\ref{thm:main} contains Theorems~1, 3 and~4 of \cite{Ivk1} and Theorems~2 and~5 of \cite{Ivk2}; together with Theorem~\ref{thm:centroid} it contains Theorem~1 of \cite{Ivk2}. The following results of these papers give more. Theorem~2 of \cite{Ivk1} is an inequality for several bodies, with exponents $k_1+\dots+k_l=n$; it follows from Theorem~\ref{thm:main} and H\"older's inequality if all $k_i\le n/2$, but not if one of them is larger. Theorem~3 of \cite{Ivk2} says that $I_{n-2k}(I_kK)$ exists and that its volume is at most that of $I_{n-2k}(I_kB_K)$; the bound follows from Theorem~\ref{thm:main} only if $k\ge n/4$. Theorem~4 of \cite{Ivk2} is the quadratic estimate near the ellipsoids that we use for Theorem~\ref{thm:stab}. Theorem~6 of \cite{Ivk2} is about the iteration $K\mapsto I_kK$: the quotient $|I_kK|\,|K|^{-(n-k)/k}$ does not decrease along the iteration, and if $K$ is close to an ellipsoid, then $d(I_k^jK)\to0$. By Theorem~\ref{thm:main} this quotient is bounded by its value for balls.
+Theorem~\ref{thm:main} contains Theorems~1, 3 and~4 of \cite{Ivk1} and Theorems~2 and~5 of \cite{Ivk2}; together with Theorem~\ref{thm:centroid} it contains Theorem~1 of \cite{Ivk2}. (Both papers were written before the present one; there the inequality of Corollary~\ref{cor:kpz} is still called open for the integers $k<n/2$ that do not divide $n$.) The following results of these papers give more. Theorem~2 of \cite{Ivk1} is an inequality for several bodies, with exponents $k_1+\dots+k_l=n$; if all $k_i\le n/2$, it follows from Theorem~\ref{thm:main}, H\"older's inequality and, for $k_i=n/2$, Parseval's formula, but it does not follow if one of the $k_i$ is larger. Theorem~3 of \cite{Ivk2} says that $I_{n-2k}(I_kK)$ exists and that its volume is at most that of $I_{n-2k}(I_kB_K)$; the bound follows from Theorem~\ref{thm:main} only if $k\ge n/4$. Theorem~4 of \cite{Ivk2} is the quadratic estimate near the ellipsoids that we use for Theorem~\ref{thm:stab}. Theorem~6 of \cite{Ivk2} is about the iteration $K\mapsto I_kK$: the quotient $|I_kK|\,|K|^{-(n-k)/k}$ does not decrease along the iteration, and if $K$ is close to an ellipsoid and all iterates exist, then $d(I_k^jK)\to0$. By Theorem~\ref{thm:main} this quotient is bounded by its value for balls.
 
 \subsection{What remains open}\label{ss:open}
-(1) We do not know whether Theorem~\ref{thm:Fmean} holds for $n/2<p<n$; for these $p$, (b) is the statement (M)$_{n,p}$ of \cite[Section~7]{Ivk1}. For $p=n$ both sides of (a) are equal by Plancherel's formula. (2) Let $1<k<n/2$ and suppose that $I_k(I_kK)$ is a dilate of $K$; this is the Euler--Lagrange equation for the volume of $I_kK$ under the constraint that $|K|$ is fixed. Is $K$ a centred ellipsoid? For $k=1$ the answer is yes, by a theorem of Milman, Shabelman and Yehudayoff \cite{MSY25}. (3) The constant in Theorem~\ref{thm:stab} is not explicit.
+(1) We do not know whether Theorem~\ref{thm:Fmean} holds for $n/2<p<n$; for these $p$, (b) is the statement (M)$_{n,p}$ of \cite[Section~7]{Ivk1}. For $p=n$ both sides of (a) are equal by Plancherel's formula. (2) Let $1<k<n/2$ be an integer and suppose that $I_k(I_kK)$ is a dilate of $K$; this is the Euler--Lagrange equation for the volume of $I_kK$ under the constraint that $|K|$ is fixed. Is $K$ a centred ellipsoid? For $k=1$ the answer is yes, by a theorem of Milman, Shabelman and Yehudayoff \cite{MSY25}. (3) The constant in Theorem~\ref{thm:stab} is not explicit. It cannot be uniform in $k$, because for $k=n/2$ there is equality for every $K$.
 
 \section{Functions that are Gaussian on rays}\label{s:prelim}
 
@@ -430,7 +433,7 @@ Let $1\le k\le n-1$ be an integer and let $K,L$ be origin-symmetric star bodies 
 \end{lemma}
 
 \begin{proof}
-(a) Let $\Phi$ be even, homogeneous of degree $-n+k$ and infinitely differentiable on $\R^n\setminus\{0\}$. We show that $\widehat\Phi$ is continuous on $\R^n\setminus\{0\}$ and that for every $k$-dimensional subspace $H$
+(a) Let $\Phi$ be even, homogeneous of degree $-n+k$ and infinitely differentiable on $\R^n\setminus\{0\}$. We show that the distribution $\widehat\Phi$ is a locally integrable function, continuous on $\R^n\setminus\{0\}$, and that for every $k$-dimensional subspace $H$
 \begin{equation}\label{eq:parseval}
 \int_{\sph\cap H}\widehat\Phi=\int_{\sph\cap H^\perp}\Phi ,
 \end{equation}
@@ -442,11 +445,11 @@ with the surface measures on the two spheres (counting measures in dimension $0$
 \[
 \frac1k\int_{\sph\cap H}\bigl(\|\cdot\|_L^{-k}\bigr)_\eta=\frac1{n-k}\int_{\sph\cap H}\widehat{(F_K)_\eta}\qquad\text{for all }H .
 \]
-By (b), $\widehat{(F_K)_\eta}=\frac{n-k}k(\|\cdot\|_L^{-k})_\eta$. If $\eta$ runs through an approximate identity, then both sides converge as tempered distributions, and the lemma follows.
+By (b), $\widehat{(F_K)_\eta}=\frac{n-k}k(\|\cdot\|_L^{-k})_\eta$ on $\sph$. Both sides are homogeneous of degree $-k>-n$ and locally integrable, the left side by (a); so they are equal as distributions on $\R^n$. If $\eta$ runs through an approximate identity, then both sides converge as tempered distributions, and the lemma follows.
 \end{proof}
 
 \begin{remark}\label{rem:Sk}
-Let $1\le k<n/2$ be an integer. For an even function $f\in C^\infty(\sph)$ let $\mathcal S_kf$ be the restriction to $\sph$ of the Fourier transform of $|x|^{-n+k}f(x/|x|)$, divided by its value for $f=1$. By \eqref{eq:parseval}, $\mathcal S_kf$ is the even function whose mean value on $\sph\cap H$ is the mean value of $f$ on $\sph\cap H^\perp$, for every $k$-dimensional subspace $H$. So Theorem~\ref{thm:main} says that $\mathcal S_k$ is a contraction from $L^{n/(n-k)}$ to $L^{n/k}$, with respect to the normalized measure on $\sph$; compare \cite[Section~4, formula~(6)]{ANRY23}.
+Let $1\le k<n/2$ be an integer. For an even function $f\in C^\infty(\sph)$ let $\mathcal S_kf$ be the restriction to $\sph$ of the Fourier transform of $|x|^{-n+k}f(x/|x|)$, divided by its value for $f=1$. By \eqref{eq:parseval}, $\mathcal S_kf$ is the even function whose mean value on $\sph\cap H$ is the mean value of $f$ on $\sph\cap H^\perp$, for every $k$-dimensional subspace $H$. So Theorem~\ref{thm:main} says that $\mathcal S_k$ extends to a contraction from the space of even functions in $L^{n/(n-k)}$ to $L^{n/k}$, with respect to the normalized measure on $\sph$; compare \cite[Section~4, formula~(6)]{ANRY23}. By approximation, the relation between the mean values holds for all even $f\in L^{n/(n-k)}(\sph)$ and almost every $H$.
 \end{remark}
 
 \begin{proof}[Proof of Corollary~\textup{\ref{cor:yaskin}}]
@@ -483,9 +486,9 @@ G_i(r\theta)=\zeta_i(\theta)\,e^{-\pi r^2/\lambda_i(\theta)^2},\qquad\zeta_i(\th
 \]
 where $G_i(r\theta)=0$ and $\zeta_i(\theta)=1$ if $\lambda_i(\theta)=0$. Let
 \[
-V_i=\{r\theta:\ \theta\in\sph,\ 0\le r<\lambda_i(\theta)\} .
+U_i=\{r\theta:\ \theta\in\sph,\ 0\le r<\lambda_i(\theta)\} .
 \]
-This set is star-shaped, $|V_i|=\mu_i|B|$, and $|G_i|\ge e^{-\pi t^2}$ on $tV_i$ for every $t>0$.
+This set is star-shaped, $|U_i|=\mu_i|B|$, and $|G_i|\ge e^{-\pi t^2}$ on $tU_i$ for every $t>0$.
 
 \subsection*{Step 0: \texorpdfstring{$\|g_i-G_i\|_2\to0$}{comparison of g and G}}
 By \eqref{eq:deficit}, $\|g_i-G_i\|_4\to0$. In polar coordinates $\int|G_i|^s\,d\xi=s^{-n/2}\mu_i$ for $s>0$. Therefore
@@ -493,8 +496,8 @@ By \eqref{eq:deficit}, $\|g_i-G_i\|_4\to0$. In polar coordinates $\int|G_i|^s\,d
 \|g_i-G_i\|_2^2=\|g_i\|_2^2-\|G_i\|_2^2-2\int(g_i-G_i)G_i\,d\xi\le2^{-n/2}(1-\mu_i)+2\|g_i-G_i\|_4\,\|G_i\|_{4/3}\to0 .
 \]
 
-\subsection*{Step 1: tightness of \texorpdfstring{$V_i$}{V}}
-\emph{We show that there are matrices $D_i$ with $|\det D_i|=1$ and a number $R_1$, depending only on $n$, such that $|D_iV_i\setminus R_1B|\to0$.} We omit the index $i$. For $y\in\R^n$ let
+\subsection*{Step 1: tightness of \texorpdfstring{$U_i$}{U}}
+\emph{We show that there are matrices $D_i$ with $|\det D_i|=1$ and a number $R_1$, depending only on $n$, such that $|D_iU_i\setminus R_1B|\to0$.} We omit the index $i$. For $y\in\R^n$ let
 \[
 \sigma(y)=\Bigl(\int_{\R^n}f(x)\sin^2(2\pi x\cdot y)\,dx\Bigr)^{1/2}.
 \]
@@ -504,25 +507,25 @@ Since $|\sin(\alpha+\beta)|\le|\sin\alpha|+|\sin\beta|$, Minkowski's inequality 
 \end{equation}
 So the set $\{\sigma\le\frac12\}$ is contained in $\{y:g(2y)\ge\frac12\}$, and its measure is at most $2^{-n}\cdot4\|g\|_2^2\le4$.
 
-Let $s_0=\frac1{4\sqrt2\,n}$, choose $t>0$ with $\pi t^2=\frac12s_0^2$, and let $Y=\{y\in tV:|g(y)|\ge1-s_0^2\}$. On $tV$ we have $|G|\ge e^{-\pi t^2}\ge1-\frac12s_0^2$. So $|g-G|\ge\frac12s_0^2$ on $tV\setminus Y$, and $|tV\setminus Y|\le4s_0^{-4}\|g-G\|_2^2\to0$. By \eqref{eq:sigma}, $\sigma\le\sqrt2\,s_0$ on $Y$.
+Let $s_0=\frac1{4\sqrt2\,n}$, choose $t>0$ with $\pi t^2=\frac12s_0^2$, and let $Y=\{y\in tU:|g(y)|\ge1-s_0^2\}$. On $tU$ we have $|G|\ge e^{-\pi t^2}\ge1-\frac12s_0^2$. So $|g-G|\ge\frac12s_0^2$ on $tU\setminus Y$, and $|tU\setminus Y|\le4s_0^{-4}\|g-G\|_2^2\to0$. By \eqref{eq:sigma}, $\sigma\le\sqrt2\,s_0$ on $Y$.
 
-For $x\in tV$ let $b(x)=|\{s\in(0,1]:sx\notin Y\}|$. As $sx\in tV$ for $0<s\le1$,
+For $x\in tU$ let $b(x)=|\{s\in(0,1]:sx\notin Y\}|$. As $sx\in tU$ for $0<s\le1$,
 \[
-\int_{tV}b\,dx=\int_0^1|\{x\in tV:sx\in tV\setminus Y\}|\,ds\le\int_0^1\min\bigl\{|tV|,s^{-n}|tV\setminus Y|\bigr\}\,ds\to0 .
+\int_{tU}b\,dx=\int_0^1|\{x\in tU:sx\in tU\setminus Y\}|\,ds\le\int_0^1\min\bigl\{|tU|,s^{-n}|tU\setminus Y|\bigr\}\,ds\to0 .
 \]
-So the set $Y'=\{x\in tV:b(x)\le\frac18\}$ satisfies $|tV\setminus Y'|\to0$. Let $x\in Y'$ and $|s|\le\frac12$. The set $\Lambda=\{\tau\in(0,1]:\tau x\in Y\}$ has measure at least $\frac78$, and $\Lambda$ and $\Lambda+s$ are contained in an interval of length at most $\frac32<\frac74$. So there is $\tau\in\Lambda\cap(\Lambda+s)$, and $sx=\tau x-(\tau-s)x$ with $\tau x,(\tau-s)x\in Y$. Hence $\sigma(sx)\le2\sqrt2\,s_0$. For $x_1,\dots,x_n\in Y'$ and $|s_j|\le\frac12$ we get $\sigma(\sum_js_jx_j)\le2\sqrt2\,ns_0=\frac12$. So the parallelepiped $\{\sum_js_jx_j:|s_j|\le\frac12\}$ is contained in $\{\sigma\le\frac12\}$, and therefore
+So the set $Y'=\{x\in tU:b(x)\le\frac18\}$ satisfies $|tU\setminus Y'|\to0$. Let $x\in Y'$ and $|s|\le\frac12$. The set $\Lambda=\{\tau\in(0,1]:\tau x\in Y\}$ has measure at least $\frac78$, and $\Lambda$ and $\Lambda+s$ are contained in an interval of length at most $\frac32<\frac74$. So there is $\tau\in\Lambda\cap(\Lambda+s)$, and $sx=\tau x-(\tau-s)x$ with $\tau x,(\tau-s)x\in Y$. Hence $\sigma(sx)\le2\sqrt2\,s_0$. For $x_1,\dots,x_n\in Y'$ and $|s_j|\le\frac12$ we get $\sigma(\sum_js_jx_j)\le2\sqrt2\,ns_0=\frac12$. So the parallelepiped $\{\sum_js_jx_j:|s_j|\le\frac12\}$ is contained in $\{\sigma\le\frac12\}$, and therefore
 \[
 |\det(x_1,\dots,x_n)|\le4\qquad\text{for all }x_1,\dots,x_n\in Y' .
 \]
 For large $i$ we have $|Y'|>0$, so the supremum $\Delta$ of these determinants is positive. Choose $x_1,\dots,x_n\in Y'$ with $|\det(x_1,\dots,x_n)|\ge\frac12\Delta$. By Cramer's rule every $x\in Y'$ is of the form $\sum_jc_jx_j$ with $|c_j|\le2$. Let $D$ be the linear map with $Dx_j=me_j$, where $e_1,\dots,e_n$ is the standard basis and $m=|\det(x_1,\dots,x_n)|^{1/n}\le4$. Then $|\det D|=1$, and $DY'\subset[-2m,2m]^n\subset tR_1B$ with $R_1=8\sqrt n/t$. Hence
 \[
-|DV\setminus R_1B|=t^{-n}|D(tV)\setminus tR_1B|\le t^{-n}|tV\setminus Y'|\to0 .
+|DU\setminus R_1B|=t^{-n}|D(tU)\setminus tR_1B|\le t^{-n}|tU\setminus Y'|\to0 .
 \]
 
-If we replace $K_i$ by $TK_i$ with $|\det T|=1$, then $f_i$, $g_i$, $G_i$ and $V_i$ are replaced by $f_i\circ T^{-1}$, $g_i\circ T^*$, $G_i\circ T^*$ and $(T^*)^{-1}V_i$, while $\mu_i$ and $d(K_i)$ do not change. With $T=(D_i^*)^{-1}$ we may assume from now on that $D_i$ is the identity, that is, $|V_i\setminus R_1B|\to0$.
+If we replace $K_i$ by $TK_i$ with $|\det T|=1$, then $f_i$, $g_i$, $G_i$ and $U_i$ are replaced by $f_i\circ T^{-1}$, $g_i\circ T^*$, $G_i\circ T^*$ and $(T^*)^{-1}U_i$, while $\mu_i$ and $d(K_i)$ do not change. With $T=(D_i^*)^{-1}$ we may assume from now on that $D_i$ is the identity, that is, $|U_i\setminus R_1B|\to0$.
 
 \subsection*{Step 2: equicontinuity of \texorpdfstring{$f_i$}{f}}
-If $\lambda_i(\theta)\le2R_1$, then $\int_\rho^\infty r^{n-1}|G_i(r\theta)|^2dr\le\int_\rho^\infty r^{n-1}e^{-\pi r^2/(2R_1^2)}dr$. The directions with $\lambda_i(\theta)>2R_1$ contribute to $\|G_i\|_2^2$ at most $C\int_{\{\lambda_i>2R_1\}}\lambda_i^n\,d\theta\le C'|V_i\setminus R_1B|\to0$ with $C,C'$ depending only on $n$, because $\lambda^n\le(1-2^{-n})^{-1}(\lambda^n-R_1^n)$ for $\lambda>2R_1$. With Step~0 we get
+If $\lambda_i(\theta)\le2R_1$, then $\int_\rho^\infty r^{n-1}|G_i(r\theta)|^2dr\le\int_\rho^\infty r^{n-1}e^{-\pi r^2/(2R_1^2)}dr$. The directions with $\lambda_i(\theta)>2R_1$ contribute to $\|G_i\|_2^2$ at most $C\int_{\{\lambda_i>2R_1\}}\lambda_i^n\,d\theta\le C'|U_i\setminus R_1B|\to0$ with $C,C'$ depending only on $n$, because $\lambda^n\le(1-2^{-n})^{-1}(\lambda^n-R_1^n)$ for $\lambda>2R_1$. With Step~0 we get
 \begin{equation}\label{eq:tightg}
 \lim_{\rho\to\infty}\limsup_{i\to\infty}\int_{\{|\xi|>\rho\}}|g_i|^2\,d\xi=0 .
 \end{equation}
@@ -545,7 +548,7 @@ By (i) and (ii), $\limsup_i|K_i\setminus R(n,\tau)B|\le2c_3^{-2}e(\tau)$. As $\t
 \begin{equation}\label{eq:tightK}
 \lim_{R\to\infty}\limsup_{i\to\infty}|K_i\setminus RB|=0 .
 \end{equation}
-In the same way as \eqref{eq:tightg}, with $K_i$ and $f_i$ in place of $V_i$ and $G_i$, we get $\lim_{\rho\to\infty}\limsup_i\int_{\{|x|>\rho\}}f_i^2\,dx=0$.
+In the same way as \eqref{eq:tightg}, with $K_i$ and $f_i$ in place of $U_i$ and $G_i$, we get $\lim_{\rho\to\infty}\limsup_i\int_{\{|x|>\rho\}}f_i^2\,dx=0$.
 
 \subsection*{Step 4: the limit}
 By \eqref{eq:equi}, by the last statement, and by the Fr\'echet--Kolmogorov--Riesz theorem, the sequence $(f_i)$ is relatively compact in $L^2(\R^n)$. We pass to a subsequence with $f_i\to f$ in $L^2(\R^n)$ and almost everywhere. Then $g_i\to g:=\widehat f$ in $L^2(\R^n)$, and by Step~0, for a further subsequence, $G_i\to g$ almost everywhere. For almost every $\theta$ there is convergence at $r\theta$ for almost every $r>0$. Since $f_i(r\theta)=e^{-\pi r^2/\rho_{K_i}(\theta)^2}$, the numbers $\rho_{K_i}(\theta)$ converge in $[0,\infty]$, and
@@ -622,7 +625,7 @@ By \eqref{eq:tangent} and \eqref{eq:zero}, $J[a_\theta]=\lambda(\theta)^nJ[a_{\t
 \[
 J[G]\int_{\sph}\lambda(\theta)^n\,d\theta\le\int_{\sph}J[a_\theta]\,d\theta\le|\sph|\,J[G].
 \]
-This says that $|\Gamma_pK|\le|\Gamma_pB|$. If equality holds, then $g(r\theta)=e^{-\pi r^2/\lambda(\theta)^2}$ for almost every $\theta$ and all $r>0$. Since $f$ has a Gaussian bound and $g(0)=1$, Step~3 of the proof of Lemma~\ref{lem:rigid} shows that $g$ and $f$ are Gaussian functions, that is, $K$ is a centred ellipsoid. Conversely, for centred ellipsoids equality holds by linear invariance. This completes the proof of Theorem~\ref{thm:centroid}. \qed
+This says that $|\Gamma_pK|\le|\Gamma_pB|$. If equality holds, then $g(r\theta)=e^{-\pi r^2/\lambda(\theta)^2}$ for almost every $\theta$ and all $r>0$, and hence for all $\theta$, because $g$ and $\lambda$ are continuous; moreover $\int_{\R^n}|g|\,d\xi=\frac1{|\sph|}\int_{\sph}\lambda^n\,d\theta=1$. Since $f$ has a Gaussian bound and $g(0)=1$, Step~3 of the proof of Lemma~\ref{lem:rigid} shows that $g$ and $f$ are Gaussian functions, that is, $K$ is a centred ellipsoid. Conversely, for centred ellipsoids equality holds by linear invariance. This completes the proof of Theorem~\ref{thm:centroid}. \qed
 
 \section{Fourier mean bodies and the Radon transform}\label{s:Fmean}
 
@@ -645,7 +648,7 @@ where $A_{n,p}$ is the constant in \eqref{eq:main} and $A_{n,n/2}=1$. If $\chi$ 
 We have $\widehat{g_\chi}=|\widehat\chi|^2$, and this function is bounded and integrable. Since $r^{p-1}$ is integrable near $0$ and $r^{p-1}\le r^{n-1}$ for $r\ge1$, the function $\int_0^\infty r^{p-1}|\widehat\chi(r\xi)|^2dr$ is locally integrable, and the formula follows from Fubini's theorem as in the proof of Lemma~\ref{lem:ray}. For $p<n/2$ the inequality is Theorem~\ref{thm:main} with $k=p$. For $p=n/2$ it is the equality $\|\widehat F\|_{L^2(\sph)}=\|F\|_{L^2(\sph)}$ for homogeneous functions of degree $-n/2$; see \cite[Theorem~2]{GS06} for functions that are smooth outside the origin, from which the general case follows by density. If $\chi$ is radial, then $F_\chi$ is a multiple of $|x|^{-n+p}$.
 \end{proof}
 
-\emph{Proof of \textup{(a)}.} Let $\chi=\one_E$. For convex bodies the following inequality is due to Haddad and Ludwig, see \cite{HL25} and \cite[Section~1.4]{LMZ26}. We include the proof, because we need it for all measurable sets:
+\emph{Proof of \textup{(a)}.} Let $\chi=\one_E$. The following inequality is contained in a lemma of Haddad and Ludwig \cite[Lemma~10]{HL25}; for convex bodies they also determined the equality cases, see \cite[Section~1.4]{LMZ26}. We include the proof, because we need the equality cases for all measurable sets:
 \begin{equation}\label{eq:HL}
 \|F_{\one_E}\|_{L^{n/\alpha}(\sph)}\le\|F_{\one_{E^*}}\|_{L^{n/\alpha}(\sph)},\qquad\text{with equality only if $E$ is an ellipsoid up to a null set.}
 \end{equation}
@@ -667,7 +670,7 @@ which is the inequality in (a), and equality holds only for ellipsoids. Converse
 \]
 This proves the inequality in (b), and if there is equality, then $\chi=a\chi_0\circ\phi$. Conversely, $\chi_0$ is radial, bounded and integrable, so all steps are equalities for $\chi_0$. If $\chi$ is replaced by $\chi(T\,\cdot+x_0)$ with $T\in\GL(n)$, then both sides of (b) are multiplied by $|\det T|^{-2+p/n}$. \qed
 
-\subsection{Proof of Corollary~\ref{cor:radon}}
+\subsection{Proof of Corollary~\ref{cor:radon}}\label{ss:radon}
 Let $n=d+1$ and write $x=(x_1,x')\in\R\times\R^d$. If $h\ge0$ is homogeneous of degree $-n$ on $\R^n$, then
 \begin{equation}\label{eq:central}
 \int_{\sph}h\,d\theta=\int_{\R^d}\bigl(h(1,y)+h(-1,-y)\bigr)\,dy=\int_{S^{d-1}}\int_{\R}h(s,\omega)\,ds\,d\omega .
@@ -697,17 +700,31 @@ The proofs in this paper were generated using Grok Bot using Grok Build.
 
 \bibitem[Bec75]{Bec75} W.~Beckner, \emph{Inequalities in Fourier analysis}, Ann. of Math. (2) \textbf{102} (1975), no.~1, 159--182, \href{https://doi.org/10.2307/1970980}{doi:10.2307/1970980}.
 
+\bibitem[Bec93]{Bec93} W.~Beckner, \emph{Sharp Sobolev inequalities on the sphere and the Moser--Trudinger inequality}, Ann. of Math. (2) \textbf{138} (1993), no.~1, 213--242, \href{https://doi.org/10.2307/2946638}{doi:10.2307/2946638}.
+
 \bibitem[Bur96]{Bur96} A.~Burchard, \emph{Cases of equality in the Riesz rearrangement inequality}, Ann. of Math. (2) \textbf{143} (1996), no.~3, 499--527, \href{https://doi.org/10.2307/2118534}{doi:10.2307/2118534}.
 
 \bibitem[Bus53]{Bus53} H.~Busemann, \emph{Volume in terms of concurrent cross-sections}, Pacific J. Math. \textbf{3} (1953), no.~1, 1--12, \href{https://doi.org/10.2140/pjm.1953.3.1}{doi:10.2140/pjm.1953.3.1}.
 
+\bibitem[Car17]{Car17} E.~A.~Carlen, \emph{Duality and stability for functional inequalities}, Ann. Fac. Sci. Toulouse Math. (6) \textbf{26} (2017), no.~2, 319--350, \href{https://doi.org/10.5802/afst.1535}{doi:10.5802/afst.1535}; arXiv:1609.00936 (theorem number of the arXiv version).
+
+\bibitem[CL92]{CL92} E.~A.~Carlen and M.~Loss, \emph{Competing symmetries, the logarithmic HLS inequality and Onofri's inequality on $S^n$}, Geom. Funct. Anal. \textbf{2} (1992), no.~1, 90--104, \href{https://doi.org/10.1007/BF01895706}{doi:10.1007/BF01895706}.
+
+\bibitem[CFW13]{CFW13} S.~Chen, R.~L.~Frank and T.~Weth, \emph{Remainder terms in the fractional Sobolev inequality}, Indiana Univ. Math. J. \textbf{62} (2013), no.~4, 1381--1397, \href{https://doi.org/10.1512/iumj.2013.62.5065}{doi:10.1512/iumj.2013.62.5065}; arXiv:1205.5666 (theorem number of the arXiv version).
+
 \bibitem[Chr14]{Chr14} M.~Christ, \emph{Extremizers of a Radon transform inequality}, in: Advances in Analysis: The Legacy of Elias M. Stein, Princeton Univ. Press, Princeton, NJ, 2014, 84--107, \href{https://doi.org/10.1515/9781400848935-006}{doi:10.1515/9781400848935-006}; arXiv:1106.0719.
+
+\bibitem[Dro15]{Dro15} A.~Drouot, \emph{Quantitative form of certain $k$-plane transform inequalities}, J. Funct. Anal. \textbf{268} (2015), no.~5, 1241--1276, \href{https://doi.org/10.1016/j.jfa.2014.11.014}{doi:10.1016/j.jfa.2014.11.014}; arXiv:1205.3251 (theorem number of the arXiv version).
+
+\bibitem[DZ15]{DZ15} J.~Dou and M.~Zhu, \emph{Reversed Hardy--Littlewood--Sobolev inequality}, Int. Math. Res. Not. IMRN \textbf{2015}, no.~19, 9696--9726, \href{https://doi.org/10.1093/imrn/rnu241}{doi:10.1093/imrn/rnu241}; arXiv:1309.1974 (theorem number of the arXiv version).
+
+\bibitem[EH23]{EH23} S.~Ellmeyer and G.~C.~Hofst\"atter, \emph{Complex $L_p$-intersection bodies}, Adv. Math. \textbf{431} (2023), 109247, \href{https://doi.org/10.1016/j.aim.2023.109247}{doi:10.1016/j.aim.2023.109247}; arXiv:2304.00794 (theorem numbers of the arXiv version).
 
 \bibitem[Gar06]{Gar06} R.~J.~Gardner, \emph{Geometric Tomography}, 2nd ed., Encyclopedia Math. Appl. \textbf{58}, Cambridge Univ. Press, Cambridge, 2006, \href{https://doi.org/10.1017/CBO9781107341029}{doi:10.1017/CBO9781107341029}.
 
 \bibitem[GS06]{GS06} P.~T.~Gressman and E.~M.~Stein, \emph{Regularity of the Fourier transform on spaces of homogeneous distributions}, J. Anal. Math. \textbf{100} (2006), 211--222, \href{https://doi.org/10.1007/BF02916761}{doi:10.1007/BF02916761}.
 
-\bibitem[HL25]{HL25} J.~Haddad and M.~Ludwig, \emph{Affine Hardy--Littlewood--Sobolev inequalities}, J. Eur. Math. Soc. (2025), published online first, \href{https://doi.org/10.4171/jems/1648}{doi:10.4171/jems/1648}; arXiv:2212.12194 (theorem number of the arXiv version).
+\bibitem[HL25]{HL25} J.~Haddad and M.~Ludwig, \emph{Affine Hardy--Littlewood--Sobolev inequalities}, J. Eur. Math. Soc. (2025), published online first, \href{https://doi.org/10.4171/jems/1648}{doi:10.4171/jems/1648}; arXiv:2212.12194 (theorem and lemma numbers of the arXiv version).
 
 \bibitem[Ivk1]{Ivk1} Curated by Paata Ivanisvili, \emph{Busemann's inequality for $k$-intersection bodies}, companion preprint, 2026.
 
@@ -721,7 +738,7 @@ The proofs in this paper were generated using Grok Bot using Grok Build.
 
 \bibitem[Lie90]{Lie90} E.~H.~Lieb, \emph{Gaussian kernels have only Gaussian maximizers}, Invent. Math. \textbf{102} (1990), no.~1, 179--208, \href{https://doi.org/10.1007/BF01233426}{doi:10.1007/BF01233426}.
 
-\bibitem[LMZ26]{LMZ26} D.~Langharst, A.~Manui and A.~Zvavitch, \emph{On the Fourier mean bodies of a convex body}, unrefereed preprint, arXiv:2601.20117 (2026; version~3).
+\bibitem[LMZ26]{LMZ26} D.~Langharst, A.~Manui and A.~Zvavitch, \emph{On the Fourier mean bodies of a convex body}, to appear in Math. Ann.; arXiv:2601.20117 (theorem and section numbers of version~3, 2026).
 
 \bibitem[LZ97]{LZ97} E.~Lutwak and G.~Zhang, \emph{Blaschke--Santal\'o inequalities}, J. Differential Geom. \textbf{47} (1997), no.~1, 1--16, \href{https://doi.org/10.4310/jdg/1214460036}{doi:10.4310/jdg/1214460036}.
 
@@ -736,6 +753,8 @@ The proofs in this paper were generated using Grok Bot using Grok Build.
 \bibitem[SW25]{SW25} C.~Saroglou and T.~Wannerer, \emph{Complex and quaternionic analogues of Busemann's random simplex and intersection inequalities}, Math. Ann. \textbf{393} (2025), no.~2, 1797--1825, \href{https://doi.org/10.1007/s00208-025-03279-3}{doi:10.1007/s00208-025-03279-3}.
 
 \bibitem[Yas24]{Yas24} V.~Yaskin, \emph{On a generalization of Busemann's intersection inequality}, J. Funct. Anal. \textbf{287} (2024), no.~8, 110561, \href{https://doi.org/10.1016/j.jfa.2024.110561}{doi:10.1016/j.jfa.2024.110561}; arXiv:2208.03882 (theorem and question numbers of the arXiv version).
+
+\bibitem[YY06]{YY06} V.~Yaskin and M.~Yaskina, \emph{Centroid bodies and comparison of volumes}, Indiana Univ. Math. J. \textbf{55} (2006), no.~3, 1175--1194, \href{https://doi.org/10.1512/iumj.2006.55.2761}{doi:10.1512/iumj.2006.55.2761}.
 
 \end{thebibliography}
 \endgroup

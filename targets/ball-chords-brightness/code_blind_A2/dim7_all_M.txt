@@ -1,0 +1,32 @@
+d=7  tau_m <= 0.7238  M_d=0.5625  c-1 <= 0.8302 for M >= M_d
+  c-1 in [0.4151, 0.8302]: max w < 0.9999, deficit bound/sqrt(2(c2-1)): 0.867 0.867 0.001, ratio 1.0614 -
+  c-1 in [0.58114, 0.8302]: max w < 0.9983, deficit bound/sqrt(2(c2-1)): 0.710 0.710 0.006, ratio 0.3232 OK
+  c-1 in [0.29057, 0.58114]: max w < 1.0000, deficit bound/sqrt(2(c2-1)): 1.198 1.198 0.001, ratio 3.2738 -
+  c-1 in [0.4068, 0.58114]: max w < 0.9999, deficit bound/sqrt(2(c2-1)): 1.019 1.019 0.001, ratio 0.9000 OK
+  c-1 in [0.2034, 0.4068]: max w < 0.9999, deficit bound/sqrt(2(c2-1)): 1.231 1.231 0.001, ratio 1.7072 -
+  c-1 in [0.28476, 0.4068]: max w < 0.9999, deficit bound/sqrt(2(c2-1)): 1.231 1.231 0.001, ratio 1.2195 -
+  c-1 in [0.34578, 0.4068]: max w < 0.9999, deficit bound/sqrt(2(c2-1)): 1.231 1.231 0.001, ratio 1.0043 -
+  c-1 in [0.37833, 0.4068]: max w < 0.9999, deficit bound/sqrt(2(c2-1)): 1.231 1.231 0.001, ratio 0.9179 OK
+  c-1 in [0.18917, 0.37833]: max w < 0.9999, deficit bound/sqrt(2(c2-1)): 1.243 1.243 0.001, ratio 1.5704 -
+  c-1 in [0.26483, 0.37833]: max w < 0.9999, deficit bound/sqrt(2(c2-1)): 1.243 1.243 0.001, ratio 1.1217 -
+  c-1 in [0.32158, 0.37833]: max w < 0.9999, deficit bound/sqrt(2(c2-1)): 1.243 1.243 0.001, ratio 0.9238 OK
+  c-1 in [0.16079, 0.32158]: max w < 0.9999, deficit bound/sqrt(2(c2-1)): 1.276 1.276 0.002, ratio 1.3446 -
+  c-1 in [0.22511, 0.32158]: max w < 0.9999, deficit bound/sqrt(2(c2-1)): 1.276 1.276 0.002, ratio 0.9604 OK
+  c-1 in [0.11256, 0.22511]: max w < 0.9997, deficit bound/sqrt(2(c2-1)): 1.366 1.366 0.003, ratio 1.0506 -
+  c-1 in [0.15758, 0.22511]: max w < 0.9997, deficit bound/sqrt(2(c2-1)): 1.366 1.366 0.003, ratio 0.7504 OK
+  c-1 in [0.078786, 0.15758]: max w < 0.9995, deficit bound/sqrt(2(c2-1)): 1.472 1.472 0.004, ratio 0.9917 OK
+  c-1 in [0.039393, 0.078786]: max w < 0.9992, deficit bound/sqrt(2(c2-1)): 1.695 1.695 0.008, ratio 1.0641 -
+  c-1 in [0.05515, 0.078786]: max w < 0.9992, deficit bound/sqrt(2(c2-1)): 1.695 1.695 0.008, ratio 0.7601 OK
+  c-1 in [0.027575, 0.05515]: max w < 0.9991, deficit bound/sqrt(2(c2-1)): 1.805 1.805 0.010, ratio 1.1131 -
+  c-1 in [0.038605, 0.05515]: max w < 0.9991, deficit bound/sqrt(2(c2-1)): 1.805 1.805 0.010, ratio 0.7951 OK
+  c-1 in [0.019303, 0.038605]: max w < 0.9990, deficit bound/sqrt(2(c2-1)): 1.904 1.904 0.012, ratio 1.1822 -
+  c-1 in [0.027024, 0.038605]: max w < 0.9990, deficit bound/sqrt(2(c2-1)): 1.904 1.904 0.012, ratio 0.8445 OK
+  c-1 in [0.013512, 0.027024]: max w < 0.9977, deficit bound/sqrt(2(c2-1)): 1.759 1.759 0.026, ratio 0.9453 OK
+  c-1 in [0.0067559, 0.013512]: max w < 0.9847, deficit bound/sqrt(2(c2-1)): 1.344 1.344 0.116, ratio 0.5386 OK
+  c-1 in [0.003378, 0.0067559]: max w < 0.9511, deficit bound/sqrt(2(c2-1)): 1.129 1.129 0.248, ratio 0.4324 OK
+  c-1 in [0.001689, 0.003378]: max w < 0.8960, deficit bound/sqrt(2(c2-1)): 1.036 1.036 0.384, ratio 0.3654 OK
+  c-1 in [0.00084449, 0.001689]: max w < 0.8255, deficit bound/sqrt(2(c2-1)): 0.991 0.991 0.505, ratio 0.3191 OK
+  c-1 in [0.00042225, 0.00084449]: max w < 0.7470, deficit bound/sqrt(2(c2-1)): 0.967 0.967 0.606, ratio 0.2878 OK
+  c-1 in [0.00021113, 0.00042225]: max w < 0.6663, deficit bound/sqrt(2(c2-1)): 0.955 0.955 0.687, ratio 0.2667 OK
+  c-1 in [0.00010557, 0.00021113]: max w < 0.5877, deficit bound/sqrt(2(c2-1)): 0.947 0.947 0.752, ratio 0.2518 OK
+c-1 <= 0.00010557 implies max w < M_d (report A, section 9).  COMPLETE

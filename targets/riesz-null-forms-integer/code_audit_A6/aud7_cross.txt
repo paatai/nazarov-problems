@@ -1,0 +1,14 @@
+(1) program of the second reader
+s=49 (H=25, K=0, 76 coefficients, 76 monomials): vertex sum = 96 p_49; P has degree 24 and 325 terms; P>0 for all l>=24 (coefficients) and for l=0,...,23 (66 intervals). (49,65) IS POSITIVE. time 0s
+s=61 (H=31, K=0, 106 coefficients, 106 monomials): vertex sum = 120 p_61; P has degree 30 and 496 terms; P>0 for all l>=30 (coefficients) and for l=0,...,29 (82 intervals). (61,76) IS POSITIVE. time 0s
+(2) certificates of the second reader, own program
+   (17,60): 25 numbers beta, K=0, c_B=32, (K2) true; l<28 positive (depth 11), l>=28: all coefficients >= 0  [0.0 s]
+   (19,60): 30 numbers beta, K=0, c_B=36, (K2) true; l<36 positive (depth 9), l>=36: all coefficients >= 0  [0.0 s]
+   (21,60): 35 numbers beta, K=0, c_B=40, (K2) true; l<36 positive (depth 9), l>=36: all coefficients >= 0  [0.0 s]
+   (31,60): 99 numbers beta, K=1, c_B=60, (K2) true; l<76 positive (depth 12), l>=76: all coefficients >= 0  [0.4 s]
+   (33,60): 108 numbers beta, K=1, c_B=64, (K2) true; l<70 positive (depth 12), l>=70: all coefficients >= 0  [0.4 s]
+   (35,60): 90 numbers beta, K=0, c_B=68, (K2) true; l<35 positive (depth 13), l>=35: all coefficients >= 0  [0.2 s]
+   (37,60): 100 numbers beta, K=0, c_B=72, (K2) true; l<59 positive (depth 11), l>=59: all coefficients >= 0  [0.2 s]
+(3) ranges
+   min(s,d-s)<=13 and the eight pairs with their duals: all integers for d <= 59, all real s for d <= 57
+   min(s,d-s)<=14 and the eight pairs with their duals: all integers for d <= 59, all real s for d <= 57

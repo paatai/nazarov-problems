@@ -1,5 +1,5 @@
 # Curated by Paata Ivanisvili
-# Independent check of Proposition 5.1 from the text of the paper only: formulas (2.5)-(2.11), (3.7), Table 2, Lemma 5.2.
+# Independent check of Proposition 5.1 from the text of the paper only: formulas (2.1), (2.4)-(2.10), (3.5), Table 2, Lemma 5.2.
 #   usage: python3 check_paper.py main.tex d q grid_file        (numpy, python-flint)
 # Thresholds are read from Table 2 in main.tex. Rigorous part: ball arithmetic of python-flint (arb), evaluated at points only:
 # M(z,s)v <= M^+(xbar,t_k)v - M^-(xunder,t_{k+1})v, by the monotonicity stated before (5.1). Candidates: own numpy code.
@@ -12,7 +12,7 @@ i=tex.index("{$d=%d$, $q=%d$}"%(d,q)); j=min(x for x in (tex.find("\\midrule",i)
 th=[None]+[int(x) for x in re.findall(r"\d+",tex[i:j].split("\n",1)[1])]; assert len(th)==J+1
 grid=[float(x) for l in open(sys.argv[4]) if l[0]!="#" for x in l.split()]; K=len(grid)-1; assert grid[0]==0 and grid[-1]==1
 mil=lambda n,i:min(1000,max(0,th[n]-1000*i))
-# ---- first phase, (2.5),(2.6), with 1500 bits; then the numbers are kept as balls with 120 bits
+# ---- first phase, (2.4)-(2.6), with 1500 bits; then the numbers are kept as balls with 120 bits
 ctx.prec=1500; A=arb
 pi=[None]+[[A(mil(n,i))/1000 for i in range(d+1)] for n in range(1,J+1)]; co=[None]+[[A(1000-mil(n,i))/1000 for i in range(d+1)] for n in range(1,J+1)]
 p=[A(0)]*d+[A(1)]; P=[A(1)]; al,ga,be,de,si=([None] for _ in range(5)); D=range(1,d+1)
@@ -31,7 +31,7 @@ cut=lambda x: x if x is None else +x
 al,ga,be,de,si,P=[[cut(x) for x in L] for L in (al,ga,be,de,si,P)]; pi=[None]+[[+x for x in r] for r in pi[1:]]; co=[None]+[[+x for x in r] for r in co[1:]]
 print("d=%d q=%d: first phase, largest relative radius 10^(%.0f); P_100=%.6f; all sigma_n>0: %s"%(d,q,w,float(P[-1]),all(x>0 for x in si[1:])))
 T=[(c,n) for n in range(1,J+1) for c in "rbcs"]+["e"]
-# ---- polynomials (2.7)-(2.11). A value is a pair (a,b)=a+b eps, or (a,None)
+# ---- polynomials (2.7)-(2.10). A value is a pair (a,b)=a+b eps, or (a,None)
 class V:
     __slots__=("a","b")
     def __init__(s,a,b=None): s.a=a; s.b=b
@@ -83,7 +83,7 @@ live=[k for k in T if k in H1 and not (k!="e" and {"r":de,"b":be,"c":al,"s":None
 assert all(H1[k].a>0 for k in live); dens=1-R0.a
 print("types with H(1)>0: %d of %d; density of I = %s; average degree of F = %.4f"%(len(live),len(T),dens.str(8,radius=False),float(d*(1-2*dens)/(1-dens))))
 nu=[None]+[H1["s",n].a/P[n] if ("s",n) in live else A(0) for n in range(1,J+1)]; assert all(-1e-12<float(x)<1+1e-12 for x in nu[1:])
-def GM(x,v,t,N,nu,H1,one,num):                                   # returns (G+,G-) as V; (3.7), y=(1-t)^3(1-(j/q)(1-x))
+def GM(x,v,t,N,nu,H1,one,num):                                   # returns (G+,G-) as V; (3.5), y=(1-t)^3(1-(j/q)(1-x))
     s=1-t; out=[{},{}]
     for j in range(2,q+1):
         y={k:V(num((s**3)*(one*(q-j)/q)) + (x[k]*(j*s**3/q) if k in x else 0*one), (v[k]*(j*s**3/q) if (v is not None and k in x) else None)) for k in T}

@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+# python3 ode_test.py 60 23 (22 December 2026, 08:20 PT)
+56783 cases (seed 23). Relative error of the derivative formula (finite differences): 3.80e-09
+largest int|v*|^2 dmubar / Psi_n(|v*|^2):
+   1.00000  t = 4.486 n = 4 K = [1, 2, 3, 4] mubar [(1.0, 0.6092)]
+   1.00000  t = 2.214 n = 5 K = [1, 2, 3, 4, 5] mubar [(1.0, 0.0775)]
+   1.00000  t = 4.348 n = 5 K = [1, 2, 3, 4, 5] mubar [(1.0, 0.2689)]
+   1.00000  t = 3.260 n = 6 K = [1, 2, 3, 4, 5, 6] mubar [(1.0, 0.4765)]
+   1.00000  t = 4.525 n = 5 K = [1, 2, 3, 4, 5] mubar [(1.0, 0.3116)]
+   1.00000  t = 2.970 n = 6 K = [1, 2, 3, 4, 5, 6] mubar [(1.0, 0.6195)]

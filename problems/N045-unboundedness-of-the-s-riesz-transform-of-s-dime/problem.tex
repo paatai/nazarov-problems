@@ -22,8 +22,8 @@
 \newcommand{\E}{\mathbb{E}}
 \renewcommand{\P}{\mathbb{P}}
 % RANGE OF THE THEOREM. If it is proved for more pairs (s,d), change these two lines.
-\newcommand{\provedrange}{if $d\le51$, and for $d\ge52$ if $s\le13$ or $d-s\le13$ (and for some further pairs)}
-\newcommand{\openrange}{$d\ge52$, $s>13$ and $d-s>13$ (some of these pairs are also settled)}
+\newcommand{\provedrange}{if $d\le57$, and for $d\ge58$ if $s\le14$ or $d-s\le14$ (and for some further pairs)}
+\newcommand{\openrange}{$d\ge58$, $s>14$ and $d-s>14$ (some of these pairs are also settled)}
 
 \title{N045. Unboundedness of the $s$-Riesz transform of $s$-dimensional measures for non-integer $s\in(1,d-1)$}
 \author{Curated by Paata Ivanisvili}
@@ -38,7 +38,7 @@
 (1) V.~Eiderman, F.~Nazarov, A.~Volberg, \emph{The $s$-Riesz transform of an $s$-dimensional measure in $\R^2$ is unbounded for $1<s<2$}, J.\ Anal.\ Math.\ \textbf{122} (2014), 1--23, DOI~10.1007/s11854-014-0001-1; arXiv:1109.2260; \S21 ``Concluding remarks'', p.~22, and Introduction, p.~2 \cite{ENV14}.
 (2) B.~Jaye, F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators}, arXiv:1309.6661 (2013; preliminary version of the series \cite{JN18,JN19}); \S1, p.~2, property ($\dagger$) \cite{JN13}.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: \textbf{the statement is proved for all non-integer $s\in(1,d-1)$ \provedrange.} In particular the problem is answered completely for $d\le51$, and in every dimension for $s\le13$ and for $s\ge d-13$. It remains open only for \openrange. An earlier result for every $s\in(0,d)$ concerns measures on Cantor-type sets with large branching. See Section~\ref{sec:prog}.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: \textbf{the statement is proved for all non-integer $s\in(1,d-1)$ \provedrange.} In particular the problem is answered completely for $d\le57$, and in every dimension for $s\le14$ and for $s\ge d-14$. It remains open only for \openrange. An earlier result for every $s\in(0,d)$ concerns measures on Cantor-type sets with large branching. See Section~\ref{sec:prog}.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -82,7 +82,7 @@ Prove that if $R^s_\mu$ is bounded on $L^2(\mu)$, then $\mu=0$. Equivalently, in
 \end{quote}
 So both forms of the problem are answered for these pairs; in (b) no growth condition is assumed.
 
-\smallskip\noindent\emph{Which pairs.} The proof uses an identity for $\int|R^s\mu|^2d\mu$ with a quadratic form that must be non-negative. The simplest form is non-negative if $d\le11$ or $\min(s,d-s)\le3$. After a correction by kernels that do not change the identity, and with a Fourier transform that exchanges $s$ and $d-s$, this holds for all pairs above (problem N041, section \emph{Our progress}, step 3).
+\smallskip\noindent\emph{Which pairs.} The proof uses an identity for $\int|R^s\mu|^2d\mu$ with a quadratic form that must be non-negative. The simplest form is non-negative if $d\le11$ or $\min(s,d-s)\le3$. After a correction by kernels that do not change the identity, with integration over additional variables and with a Fourier transform that exchanges $s$ and $d-s$, this holds for all pairs above (problem N041, section \emph{Our progress}, step 3).
 
 \smallskip\noindent\emph{Proof in brief.} For the pairs of the theorem there is an exact identity that represents $\int|R^s\mu|^2d\mu$ as a sum of non-negative square functions (problem N041, section \emph{Our progress}). Let $R^s_\varepsilon\mu$ be the truncation of $R^s\mu$ to $|x-y|>\varepsilon$. The identity implies, for every finite $\mu$ with $\mu(B(x,r))\le\Lambda r^s$,
 \[\int\!\!\int_0^\infty\Bigl(\frac{\mu(B(x,r))}{r^s}\Bigr)^2\frac{dr}r\,d\mu(x)\le C(d,s)\Bigl(\liminf_{\varepsilon\to0}\int|R^s_\varepsilon\mu|^2d\mu+\Lambda^2\mu(\R^d)\Bigr).\]

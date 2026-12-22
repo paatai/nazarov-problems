@@ -30,26 +30,27 @@ def check(P,u,p):
     V=H.volume; c=(a[:,None]*m).sum(0)/S; rho=hp.min(); return left,right,(d-1)*top+d*V/S-rho-d*(c-p)@u,S
 def ratio(P,u):
     H,T,N,b,a,m=data(P); c=(a[:,None]*m).sum(0)/a.sum(); i,r=incentre(N,b); q=P@u; return (c-i)@u/(q.max()-q.min())
-print('Curated by Paata Ivanisvili')
-for d in (2,3,4,5):
-    e1=0.; e2=9.; n=0; t0=time.time()
-    while time.time()-t0<8:
-        P=rng.normal(size=(int(rng.integers(d+1,3*d+4)),d))*np.exp(rng.normal(size=d)*rng.choice([0,1,2])); u=rng.normal(size=d); u/=np.linalg.norm(u); w=rng.dirichlet(np.ones(len(P))*rng.choice([.1,1])); p=w@P
-        try: L,R,s,S=check(P,u,p)
-        except Exception: continue
-        n+=1; W=(P@u).max()-(P@u).min(); e1=max(e1,abs(L-R)/(S*W)); e2=min(e2,s/W)
-    best=-9.; t0=time.time(); k=0
-    while time.time()-t0<25:
-        P=rng.normal(size=(int(rng.integers(d+1,3*d+2)),d))*np.exp(rng.normal(size=d)*rng.choice([0,1,2])); u=np.eye(d)[0]
-        try: cur=ratio(P,u)
-        except Exception: continue
-        st=.3
-        for it in range(250):
-            Q=P+st*rng.normal(size=P.shape)*P.std(0)*(rng.random((len(P),1))<.4)
-            try: z=ratio(Q,u)
+if __name__=="__main__":
+    print('Curated by Paata Ivanisvili')
+    for d in (2,3,4,5):
+        e1=0.; e2=9.; n=0; t0=time.time()
+        while time.time()-t0<8:
+            P=rng.normal(size=(int(rng.integers(d+1,3*d+4)),d))*np.exp(rng.normal(size=d)*rng.choice([0,1,2])); u=rng.normal(size=d); u/=np.linalg.norm(u); w=rng.dirichlet(np.ones(len(P))*rng.choice([.1,1])); p=w@P
+            try: L,R,s,S=check(P,u,p)
             except Exception: continue
-            k+=1
-            if z>cur: P,cur=Q,z
-            else: st*=.98
-        best=max(best,cur)
-    print('d=%d: %d tests, identity error %.1e, smallest slack of (*) / width %.2e (must be >= 0); %d evaluations of <c-i,u>/w: largest %.4f, bound (d-1)/d = %.4f'%(d,n,e1,e2,k,best,(d-1)/d),flush=True)
+            n+=1; W=(P@u).max()-(P@u).min(); e1=max(e1,abs(L-R)/(S*W)); e2=min(e2,s/W)
+        best=-9.; t0=time.time(); k=0
+        while time.time()-t0<25:
+            P=rng.normal(size=(int(rng.integers(d+1,3*d+2)),d))*np.exp(rng.normal(size=d)*rng.choice([0,1,2])); u=np.eye(d)[0]
+            try: cur=ratio(P,u)
+            except Exception: continue
+            st=.3
+            for it in range(250):
+                Q=P+st*rng.normal(size=P.shape)*P.std(0)*(rng.random((len(P),1))<.4)
+                try: z=ratio(Q,u)
+                except Exception: continue
+                k+=1
+                if z>cur: P,cur=Q,z
+                else: st*=.98
+            best=max(best,cur)
+        print('d=%d: %d tests, identity error %.1e, smallest slack of (*) / width %.2e (must be >= 0); %d evaluations of <c-i,u>/w: largest %.4f, bound (d-1)/d = %.4f'%(d,n,e1,e2,k,best,(d-1)/d),flush=True)

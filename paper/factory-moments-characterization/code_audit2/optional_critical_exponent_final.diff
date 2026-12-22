@@ -1,0 +1,92 @@
+--- a/main.tex
++++ b/main.tex
+@@ -224,7 +224,7 @@
+ \end{itemize}
+ \end{proposition}
+ 
+-For example, let $K_k^{2\alpha}$ be of the order $k\log k\,(\log\log k)^{1+\alpha/2}$. Then the series in (a) converges, so $f$ has \Ucond, while the series in (b) and (c) diverge. So none of the sufficient conditions \eqref{eq:suffB}, \eqref{eq:atoms}, and \eqref{eq:weighted} with $\kappa<2\alpha$ (see Remark~\ref{rem:weighted}) is necessary.
++For example, let $K_k^{2\alpha}$ be of the order $k\log k\,(\log\log k)^{1+\alpha/2}$. Then the series in (a) converges, so $f$ has \Ucond, while the series in (b) and (c) diverge. So none of the sufficient conditions \eqref{eq:suffB}, \eqref{eq:atoms}, and \eqref{eq:weighted} with $\kappa\le2\alpha$ is necessary. That \eqref{eq:weighted} is sufficient for $\kappa\le2\alpha$, and for no larger $\kappa$, is shown in Proposition~\ref{prop:weighted}.
+ 
+ \subsection{Relation to the question and to classical smoothness}\label{sec:relation}
+ Theorem~\ref{thm:main} is a necessary and sufficient condition on $f$, for every $\alpha>0$, for all $f\colon[0,1]\to(0,1)$, and for both readings of ``$<\infty$''. Is it of the form that Holtz, Nazarov and Peres expected?
+@@ -240,7 +240,7 @@
+ The choice of the rankings matters only within an iterated logarithm in the size of the windows, by Corollary~\ref{cor:explicit}. In the uniform case it can be removed in a formal way, by a compactness argument (Proposition~\ref{prop:compact}). We do not have a formula for the best rankings.
+ 
+ \subsection{What was known, and credit}\label{sec:known}
+-\emph{Moments.} Nacu and Peres \cite[Propositions~22 and~23]{NP} proved necessary conditions for finite moments with uniformly decreasing tails and for $\sup_p\E_pN<\infty$. A theorem of Abraham, published by Berk \cite[Proposition~1]{Be}, says that $f$ is differentiable at $p\in(0,1)$ if $\E_pN<\infty$. The paper \cite{FM} proves that the condition $\sum_kk^{2\alpha-1}E_k(f)<\infty$ is sufficient for \Ucond{} and not necessary, that a condition of the form \eqref{eq:weighted} is sufficient for \Ucond{} if $\kappa<2\alpha$, and Corollary~\ref{cor:atoms} for sums of bumps of small total height \cite[Theorems~A, B, 7.6 and Proposition~7.9]{FM}. For algorithms whose number of tosses is drawn in advance the condition $\sum_kk^{2\alpha-1}E_k(f)<\infty$ is necessary and sufficient \cite{An} (manuscript, not refereed). Taylor \cite{Ta} (unrefereed preprint) characterized uniform power tails: $\sup_p\Pb_p(N>n)=O(n^{-s})$ is possible if and only if $E_k(f)=O(k^{-2s})$. Mendo \cite{Me} studied $\E_pN$ for functions that are given by power series with nonnegative coefficients, and found factories that, for some of these functions, are asymptotically optimal as $p\to0$ among all factories that are fast in the sense of \cite{NP}. There are many constructions of efficient factories for special classes of functions, for instance \cite{MLNW} for rational functions; they contain no criterion for general $f$. The online notes \cite{Oc} list the question as open.
++\emph{Moments.} Nacu and Peres \cite[Propositions~22 and~23]{NP} proved necessary conditions for finite moments with uniformly decreasing tails and for $\sup_p\E_pN<\infty$. A theorem of Abraham, published by Berk \cite[Proposition~1]{Be}, says that $f$ is differentiable at $p\in(0,1)$ if $\E_pN<\infty$. The paper \cite{FM} proves that the condition $\sum_kk^{2\alpha-1}E_k(f)<\infty$ is sufficient for \Ucond{} and not necessary, that a condition of the form \eqref{eq:weighted} is sufficient for \Ucond{} if $\kappa<2\alpha$, and Corollary~\ref{cor:atoms} for sums of bumps of small total height \cite[Theorems~A, B, 7.6 and Proposition~7.9]{FM}. The critical exponent $\kappa=2\alpha$ was left open there; see Proposition~\ref{prop:weighted}. For algorithms whose number of tosses is drawn in advance the condition $\sum_kk^{2\alpha-1}E_k(f)<\infty$ is necessary and sufficient \cite{An} (manuscript, not refereed). Taylor \cite{Ta} (unrefereed preprint) characterized uniform power tails: $\sup_p\Pb_p(N>n)=O(n^{-s})$ is possible if and only if $E_k(f)=O(k^{-2s})$. Mendo \cite{Me} studied $\E_pN$ for functions that are given by power series with nonnegative coefficients, and found factories that, for some of these functions, are asymptotically optimal as $p\to0$ among all factories that are fast in the sense of \cite{NP}. There are many constructions of efficient factories for special classes of functions, for instance \cite{MLNW} for rational functions; they contain no criterion for general $f$. The online notes \cite{Oc} list the question as open.
+ 
+ \emph{The preprint of Long.} C.~D.~Long \cite{Lon} (unrefereed preprint) proved the following. The attainable budgets for the moments are described by linear inequalities between the values of $f$ at finitely many points and the values of optimal stopping problems \cite[Theorem~1.1]{Lon}; this is a dual form of the definition, in the spirit of Le Cam \cite{LC}. The local sums $\sum_nn^\alpha b_n(f;p)$ are finite if $0<p<1$ and $\E_pN^\alpha<\infty$ \cite[Theorem~2.1]{Lon}. Under \Ucond{} the parts of these sums with $nv(p)\ge1$ are bounded uniformly in $p$ \cite[Proposition~2.4]{Lon}. For $\alpha\ge1$ the complete sums need not be bounded at the end points \cite[Theorem~2.2]{Lon}. The boundedness of the local sums does not imply \Ucond{} \cite[Theorem~2.5]{Lon}, and not even \Pcond{} \cite[Proposition~2.7]{Lon}. So the case $\phi=1$ of Theorem~\ref{thm:tree} is due to Long in substance. We give a short proof by means of Theorem~\ref{thm:forms}, with disjoint bumps and with the optimal order of the factor. For \Ucond{} this order is contained in \cite[Remark~7.10]{FM}. The tree of Section~\ref{sec:tree} and the choice of a random path in it are variants of his, Lemma~\ref{lem:fair} is contained in \cite[Section~1.1]{Lon}, and a step in the proof of Lemma~\ref{lem:compare} is a variant of his absorption argument.
+ 
+@@ -248,7 +248,7 @@
+ 
+ \emph{The construction.} We do not use the polynomial envelopes of \cite{NP,HNP}. We construct bounded unbiased estimators. The ingredients are known. A coin can be made from an unbiased estimator with values in $[0,1]$ \cite[Lemma~2.1]{LKPR}. An expansion into corrections, one of which is chosen at random, was used for Bernoulli factories by Taylor \cite[Proposition~3.3]{Ta} and by Koskela, Karvonen, {\L}atuszy\'nski and Span\`o \cite{KKLS}; in general see McLeish \cite{McL} and Rhee and Glynn \cite{RG}. The operators $I-(I-\cB_N)^\nu$, where $\cB_N$ is the Bernstein operator, are classical \cite{Mi}. In \cite{Ta} and \cite{KKLS} the number of tosses does not depend on their results. Here the corrections are combined with stopping times that depend on the tosses, and the main point is that the error that remains after each step is smooth at the right scale.
+ 
+-Theorems~\ref{thm:main} and~\ref{thm:forms}, Corollary~\ref{cor:monotone}, Corollary~\ref{cor:explicit}(a) and Proposition~\ref{prop:sequence} are new as far as we know.
++Theorems~\ref{thm:main} and~\ref{thm:forms}, Corollary~\ref{cor:monotone}, Corollary~\ref{cor:explicit}(a), Proposition~\ref{prop:sequence} and the case $\kappa=2\alpha$ of Proposition~\ref{prop:weighted} are new as far as we know.
+ 
+ \subsection{Idea of the proof}
+ \emph{Necessity.} Let $(N,Y)$ be a factory. The function $x\mapsto\Pb_x(N=m,Y=1)$ is a polynomial with nonnegative Bernstein coefficients, bounded by $\Pb_x(N=m)$. Hence it is smooth on the scale $\Delta_m$, and $b_n(f;p)$ is at most of the order of $\Pb_p(N>n)$, if this function is replaced by a regular one. A regular majorant is obtained by multiplying $N$ by an independent random power of two (Section~\ref{sec:regular}). This gives (2). To pass from the rule to the widths let $M_n(p)=\Pb_p(T>n)$ be the undecided mass. It cannot disappear unnoticed: if $M_n(p)$ is much smaller than $M_k(y)$ for a point $p$ near $y$, then $M_n(y)$ is smaller than $M_k(y)$ by a certain factor (Lemma~\ref{lem:inert}). Let $u=M_m(y)$, and let $s_kk^{-1/2}$ be the distance from $y$ to the set of the points at which $M_k$ is much smaller than $u$. If $s_k$ is not large, then undecided mass at $y$ is lost shortly before the time $k$. But the total loss up to time $m$ is limited, because $M_m(y)=u$. This gives $\sum_ke^{-\lambda s_k^2}\le\frac18$, with a constant $\lambda$ that does not depend on the number of scales (Lemma~\ref{lem:height}).
+@@ -952,9 +952,59 @@
+ Let $a$ be an atom as in Corollary~\ref{cor:atoms}, and use the notation of its proof. Let $H\ge1$. If $\sqrt Nd>4$, $m\ge n$, $|\vt(y)-\vt(p)|\le Hn^{-1/2}$ and $b_m(a;y)\ne0$, then $\frac34d\le(H+1)n^{-1/2}$, so $n\le C_Hd^{-2}$. As $b_m(a;y)\le1$, the sum in \eqref{eq:necC} for the function $a$ is at most $C_H\min\{N,d^{-2}\}^\alpha$; for $\sqrt Nd\le4$ this is seen as above. So for $f=c_0+\sum_Qc_Qa_Q$ the sum in \eqref{eq:necC} is at most $C_H\sum_Qn(Q)^\alpha|c_Q|D_Q(p)^{-2\alpha}$. For the functions of Theorem~\ref{thm:tree} this is bounded, by \eqref{eq:treebound} and $\phi\ge1$.
+ \end{proof}
+ 
+-\begin{remark}[weighted local sums]\label{rem:weighted}
+-If $0<\kappa<2\alpha$, then \eqref{eq:weighted} implies \Ucond. With slightly different local errors this is \cite[Theorem~7.6(a)]{FM}. Here it follows from Corollary~\ref{cor:explicit}(a). Indeed, let $\beta_m(p)=m^\alpha\sup_yb_m(f;y)(1+\sqrt m\,|\vt(p)-\vt(y)|)^{-\kappa}$, so $\sum_m\beta_m(p)\le C$. If $m=2^in$ and $|\vt(y)-\vt(p)|\le(\frac1n\log(5+i))^{1/2}$, then $n^\alpha b_m(f;y)\le C2^{-i(\alpha-\kappa/2)}(\log(5+i))^{\kappa/2}\beta_{2^in}(p)$. Summing over $i\ge0$ and $n$ we get \eqref{eq:suffB} with $c=1$. The condition \Econd{} follows from the terms of \eqref{eq:weighted} with $y=0$, as $p\to0$, and similarly at $1$: we have $\sum_nn^\alpha b_n(f;0)<\infty$, and by comparison of the best approximations on $[0,\frac1m]$, $m\le n$, $\omega_0(1/n)\le\frac Cn\bigl(1+\sum_{m\le n}m\,b_m(f;0)\bigr)$. For $\alpha\ge1$ this is at most $\frac Cn$; for $\alpha<1$ multiply by $n^\alpha$, sum over $n$ and exchange the two sums.
+-\end{remark}
++\begin{proposition}[weighted local sums]\label{prop:weighted}
++Let $q+1>2\alpha$, and let $f\colon[0,1]\to(0,1)$ be continuous. If \eqref{eq:weighted} holds for some $\kappa\in(0,2\alpha]$, then $f$ has \Ucond. If for $\kappa=2\alpha$ the sum in \eqref{eq:weighted} is finite for every $p\in[0,1]$, then $f$ has \Pcond. If $\kappa>2\alpha$, then the functions of Theorem~\ref{thm:tree} satisfy \eqref{eq:weighted}, but they do not have \Pcond.
++\end{proposition}
++
++With slightly different local errors the first statement for $\kappa<2\alpha$ is \cite[Theorem~7.6(a)]{FM}.
++
++\begin{proof}
++The sum in \eqref{eq:weighted} decreases in $\kappa$, so let $\kappa=2\alpha$ in the first two statements. Let $\mathsf d(p,y)=|\vt(p)-\vt(y)|$ and, for $p\in[0,1]$,
++\[
++\bar b_n(p)=\sup_{0\le y\le1}b_n(f;y)\bigl(1+\sqrt n\,\mathsf d(p,y)\bigr)^{-2\alpha},\qquad S(p)=\sum_nn^\alpha\,\bar b_n(p).
++\]
++The functions $\bar b_n$ are lower semicontinuous, so by Fatou's lemma \eqref{eq:weighted} implies that $S$ is bounded on $[0,1]$. In this proof $C$ denotes constants that depend only on $\alpha$ and $q$, and $\lambda_0$ and $J_0$ are large constants that depend only on $\alpha$.
++
++\emph{The end points.} We have $\sum_nn^\alpha b_n(f;0)\le S(0)<\infty$. Comparing the best approximations on the intervals $[0,\frac1m]$, $m\le n$, we get $\omega_0(1/n)\le\frac Cn\bigl(1+\sum_{m\le n}m\,b_m(f;0)\bigr)$. For $\alpha\ge1$ the last sum is at most $S(0)$, and for $\alpha<1$ we multiply by $n^\alpha$ and sum over $n$. This gives \Econd{} at $0$. The end point $1$ is symmetric.
++
++\emph{Step 1: a regular majorant.} Let $\gamma=\alpha+1$, $\bar b_x=1$ for $x<1$, and $M_n(p)=(1-2^{-\gamma})\sum_{i\ge0}2^{-\gamma i}\,\bar b_{2^{-i}n}(p)$ for $n\in\DD$. The intervals $I_n(y)$ decrease in $n$, so $b_n(f;y)$ and $\bar b_n(p)$ are nonincreasing in $n$, and they are at most $1$. As $1+\sqrt n\,\mathsf d(p,z)\le(1+\sqrt n\,\mathsf d(p,y))(1+\sqrt n\,\mathsf d(y,z))$, we get
++\begin{equation}\label{eq:majorant}
++0<M_{2n}(p)\le M_n(p)\le2^\gamma M_{2n}(p),\qquad M_n(y)\le\bigl(1+\sqrt n\,\mathsf d(p,y)\bigr)^{2\alpha}M_n(p).
++\end{equation}
++Moreover $b_n(f;p)\le CM_n(p)$ and $\sum_nn^\alpha M_n(p)\le C(1+S(p))$.
++
++\emph{Step 2: the widths.} For $n\in\DD$ and $y\in[0,1]$ let $j(n,y)$ be the largest integer $j\ge0$ with $2^j\le n$ and $M_{2^{-j}n}(y)\le2M_{2^jn}(y)$. So $j(n,y)$ is large if $M_\cdot(y)$ is almost constant for a long time before and after $n$. Let $\omega(j)=(\log(2+j))^{1/2}$. For $(m,y)\in\cQ$ and $1/v(y)\le n\le m$ put
++\[
++s_{m,y}(n)=\lambda_0\bigl(\omega(j(n,y))+\theta_n^{1/(2\alpha)}-1\bigr),\qquad\theta_n=M_n(y)/M_m(y)\ge1 .
++\]
++For $l\ge0$ the $n\le m$ with $2^l\le\theta_n<2^{l+1}$ are the elements of $\DD$ in an interval $[a_l,b_l]$, and for these $n$ we have $j(n,y)\ge\min\{\log_2\frac n{a_l},\log_2\frac{b_l}n\}$. So
++\[
++\sum_ne^{-s_{m,y}(n)^2}\le\sum_{l\ge0}e^{-\lambda_0^2(2^{l/(2\alpha)}-1)^2}\cdot2\sum_{t\ge0}(2+t)^{-\lambda_0^2}\le\tfrac14
++\]
++for large $\lambda_0$, and \eqref{eq:widths} holds. Let $\mathsf d(p,y)\le s_{m,y}(n)\,n^{-1/2}$. If $\theta_n^{1/(2\alpha)}-1\le\omega(j(n,y))$, then $\sqrt n\,\mathsf d(p,y)\le2\lambda_0\,\omega(j(n,y))$, and $b_m(f;y)\le CM_m(y)\le CM_n(y)$. Otherwise $1+\sqrt n\,\mathsf d(p,y)\le2\lambda_0\theta_n^{1/(2\alpha)}$, and $b_m(f;y)\le CM_m(y)=C\theta_n^{-1}M_n(y)\le CM_n(p)$ by \eqref{eq:majorant}. Hence the functions $W_n$ for these widths and $c=1$ satisfy
++\[
++W_n(p)\le C\bigl(M_n(p)+M'_n(p)\bigr),\qquad M'_n(p)=\sup\bigl\{M_n(y):\sqrt n\,\mathsf d(p,y)\le2\lambda_0\,\omega(j(n,y))\bigr\}.
++\]
++By Theorem~\ref{thm:forms} it remains to show that $\sum_nn^\alpha M'_n(p)\le C\sum_nn^\alpha M_n(p)$ for every $p$.
++
++\emph{Step 3: the sums.} Fix $p$ and let $\varsigma_n=n^\alpha M_n(p)$. For $n\in\DD$ choose $y_n$ with $\sqrt n\,\mathsf d(p,y_n)\le2\lambda_0\,\omega(j_n)$, $j_n=j(n,y_n)$, and $M_n(y_n)\ge\frac12M'_n(p)$. Let $G_n=n^\alpha M_n(y_n)$ and $H_n=(1+2\lambda_0\,\omega(j_n))^2$. For $n'\in\DD$ we have
++\begin{itemize}
++\item[(i)] $G_n\le2H_n^\alpha\,\varsigma_{n'}$ if $n\le n'\le2^{j_n}n$, because $M_{n'}(y_n)\ge\frac12M_n(y_n)$ and $1+\sqrt{n'}\,\mathsf d(p,y_n)\le(n'H_n/n)^{1/2}$;
++\item[(ii)] $\varsigma_{n'}\le C(n'/n)^\alpha G_n$ if $2^{-j_n}n\le n'\le n/H_n$, because $M_{n'}(y_n)\le2M_n(y_n)$ and $\sqrt{n'}\,\mathsf d(p,y_n)\le1$;
++\item[(iii)] $\varsigma_{n'}\ge C^{-1}(n'/n)^\alpha G_n$ if $n'\le n/H_n$, because $M_{n'}(y_n)\ge M_n(y_n)$ and $\sqrt{n'}\,\mathsf d(p,y_n)\le1$.
++\end{itemize}
++If $j_n\le J_0$, then $G_n\le C\varsigma_n$ by (i). Let $j_n>J_0$ and $L_n=\lceil H_n^{2\alpha}\rceil$. As $H_n$ is of the order $\log j_n$, we have $L_n\le j_n$. Since $G_n\le\sum_{i=0}^{L_n}H_n^{-2\alpha}G_n$, it is enough to show for every $n'\in\DD$ that
++\begin{equation}\label{eq:charge}
++\sum_{n:\ j_n>J_0,\ n\le n'\le2^{L_n}n}H_n^{-2\alpha}\,G_n\le C\varsigma_{n'} .
++\end{equation}
++Let $\mathcal H_h$ be the set of the $n$ in this sum with $2^h\le H_n<2^{h+1}$, and let $n_1<n_2$ be in $\mathcal H_h$. Take $n''\in\DD$ with $n''\le n_1/H_{n_1}<2n''$; it exists because $n_1\ge2^{j_{n_1}}\ge H_{n_1}$. As $n_2\ge2n_1$ and $H_{n_2}<2H_{n_1}$, we have $n''\le n_2/H_{n_2}$. As $n_2\le n'\le2^{L_{n_1}}n_1$, we have $n_2/n''\le2H_{n_1}2^{L_{n_1}}$, and this is at most $2^{j_{n_2}}$: its logarithm is at most $C2^{2\alpha h}+Ch$, while $j_{n_2}\ge\exp(2^h/C)-2$, and $h$ is large if $J_0$ is large. So (iii) for $n_1$ and (ii) for $n_2$, both at the time $n''$, give $G_{n_1}\le C(n_1/n_2)^\alpha G_{n_2}$. With $n_2=\max\mathcal H_h$ and (i) we get
++\[
++\sum_{n\in\mathcal H_h}H_n^{-2\alpha}\,G_n\le C2^{-2\alpha h}\,G_{n_2}\le C2^{-2\alpha h}H_{n_2}^\alpha\,\varsigma_{n'}\le C2^{-\alpha h}\,\varsigma_{n'} .
++\]
++Summation over $h$ gives \eqref{eq:charge}.
++
++\emph{The exponents $\kappa>2\alpha$.} Let $a$ be an atom as in Corollary~\ref{cor:atoms}, with $N$, $x_0$ and $d=|p-x_0|$ as in its proof. We show that the sum in \eqref{eq:weighted} for the function $a$ is at most $C_\kappa\min\{N,d^{-2}\}^\alpha$. By subadditivity, \eqref{eq:treebound} and $\phi\ge1$ this gives \eqref{eq:weighted} for the functions of Theorem~\ref{thm:tree}. For $\sqrt Nd\le4$ the claim follows from $b_n(a;y)\le C\min\{1,(N/n)^{(q+1)/2}\}$. Let $\sqrt Nd>4$. The terms with $n<16d^{-2}$ add up to at most $Cd^{-2\alpha}$. If $n\ge16d^{-2}$ and $b_n(a;y)\ne0$, then $\mathsf d(p,y)\ge|p-y|\ge d-N^{-1/2}-n^{-1/2}\ge\frac d2$. So these terms are at most $Cn^\alpha(\sqrt n\,d/2)^{-\kappa}$, and they add up to at most $C_\kappa d^{-2\alpha}$, because $\kappa>2\alpha$.
++\end{proof}
+ 
+ \begin{proof}[Proof of Proposition~\ref{prop:sequence}\textup{(a)}]
+ \emph{The first statement.} Let $x_k=\frac12+d_k$, $N_k=w_k^{-2}$ and $d(y)=|y-\frac12|$. Near $0$ and $1$ we have $f=\frac12$, so \Econd{} holds. For $(m,y)\in\cQ$ let $\hat n=\hat n(m,y)$ be the smallest element of $\DD$ that is at least $\min\{m,d(y)^{-2}\}$, and let

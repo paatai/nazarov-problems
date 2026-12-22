@@ -4,6 +4,8 @@ Curated by Paata Ivanisvili
 
 Problem: N058, the question after Theorem 1.3 of B. Jaye, F. Nazarov, X. Tolsa, Adv. Math. 339 (2018), 60–112 (arXiv:1612.04754, Section 1.4): a proof of (iii) => (ii), or of (ii) => (i), that does not go through the energy conditions (iv). Here (i) = all singular integrals with smooth odd s-dimensional kernels are bounded in L^2(mu); (ii) = those with kernels x|x|^{-s-1} psi(|x|); (iii) = the square function S_mu is bounded; (iv) = Wolff energy (s not an integer), growth and Jones energy (s an integer).
 
+**Later result (22 December 2026, 09:30 PT).** The range of positive pairs is larger now: min(s,d−s) ≤ 14 in every dimension, all real s for d ≤ 57, all integers s for d ≤ 59 (`targets/riesz-null-forms-integer/AUDIT.md`, Part 2). Sheet N058 shows it. The ranges below are those of the time of each part.
+
 ## Verdict (22 December 2026, updated 07:27 PT): VERIFIED — partial
 There are direct proofs of (iii) => (i), hence of (iii) => (ii), and of (ii) => (i),
 - for 0 < s <= 1 in every dimension d >= 2 (Part 1),

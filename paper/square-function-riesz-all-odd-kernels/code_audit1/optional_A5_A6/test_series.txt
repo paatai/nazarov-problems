@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+Output of test_series.py (evidence only)
+n=0 tau=1.0: quadrature 0.04137190381  series 0.04137194909  relative difference -1.1e-6
+n=1 tau=1.0: quadrature 0.5355986223  series 0.5355986223  relative difference 8.7e-12
+n=2 tau=1.0: quadrature 0.0009195519881  series 0.0009195530409  relative difference -1.1e-6
+n=0 tau=3.0: quadrature 0.01984412693  series 0.01984409953  relative difference 1.4e-6
+n=1 tau=3.0: quadrature 0.07638652168  series 0.07638652168  relative difference 5.0e-11
+n=2 tau=3.0: quadrature 0.0008629008985  series 0.000862900235  relative difference 7.7e-7

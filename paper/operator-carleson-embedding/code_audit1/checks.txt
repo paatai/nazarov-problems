@@ -30,3 +30,11 @@
    w=0.6 s=1  left=0.60000  right=conj(w^s)=0.60000
    w=0.6 s=3  left=0.21601  right=conj(w^s)=0.21600
    w=0.8 s=2  left=0.64000  right=conj(w^s)=0.64000
+7. Fix M3: phi = sum_{j!=k} z^{n_j+n_k} E_jk/(j-k), nu = (phi')^* phi' dv; C(nu) <= 4 pi^2 = 39.48, C(nu-bar) >= c log^2 d
+   d=   2  C(nu), sampled frequencies: 1.000   test function for nu-bar: 0.579   divided by log(d)^2: 1.204
+   d=   5  C(nu), sampled frequencies: 2.801   test function for nu-bar: 2.245   divided by log(d)^2: 0.867
+   d=  10  C(nu), sampled frequencies: 3.491   test function for nu-bar: 4.401   divided by log(d)^2: 0.830
+   d=  20  C(nu), sampled frequencies: 4.049   test function for nu-bar: 7.424   divided by log(d)^2: 0.827
+   d=  40  C(nu), sampled frequencies: 4.525   test function for nu-bar: 11.359   divided by log(d)^2: 0.835
+   d=  80  C(nu), sampled frequencies: 4.947   test function for nu-bar: 16.228   divided by log(d)^2: 0.845
+   d= 160  C(nu), sampled frequencies: 5.326   test function for nu-bar: 22.045   divided by log(d)^2: 0.856

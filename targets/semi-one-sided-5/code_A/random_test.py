@@ -1,6 +1,6 @@
 # Curated by Paata Ivanisvili
 # Random search for violations of  cost_mu(K) <= D(M,n) := |(exp(2Mz/(1-z)))_{<=n}|_2  (= cost of {1,...,n} for one atom of mass M), |K| = n, mass(mu) = M.
-# Double precision; candidates with ratio > 0.9 are recomputed in 400-bit arithmetic. Usage: random_test.py seconds seed
+# Double precision (selected cases are recomputed with 400 bits in recheck.py). Usage: random_test.py seconds seed
 import sys, time, math
 import numpy as np
 from adversary import delta_np, logcost_np, mu_hat

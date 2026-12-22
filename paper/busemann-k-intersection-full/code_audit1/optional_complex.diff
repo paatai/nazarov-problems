@@ -1,0 +1,20 @@
+--- a/main.tex	2026-12-22 17:26:45.919184415 +0000
++++ b/main.tex	2026-12-22 17:26:45.923184419 +0000
+@@ -132,7 +132,7 @@
+ with equality if and only if $K$ is a centred ellipsoid.
+ \end{theorem}
+ 
+-For $p\ge1$ this is a theorem of Lutwak and Zhang \cite[Theorem~B]{LZ97}. For $0\le p<1$, and for $-1<p<0$ if $n/|p|$ is an integer, the inequality (without the equality cases) is due to Adamczak, Paouris, Pivovarov and Simanjuntak \cite[Theorems~2.2 and~2.3]{APPS24}. For $-1<p<0$ and symmetric bodies Theorem~\ref{thm:centroid} is Corollary~\ref{cor:yaskin}(a) with $k=-p$, and the inequality was also known if $n$ is a power of $2$ (Section~\ref{ss:known}). For $n=2$ and symmetric bodies the substitution $\theta\mapsto2\theta$ leads to the sharp Hardy--Littlewood--Sobolev inequality on the circle: for $p<0$ this is Lieb's theorem \cite{Lie83}, for $p>0$ the reversed inequality of Dou and Zhu \cite[Theorem~1.2]{DZ15}, both with the equality cases, and for $p=0$ the logarithmic form \cite{CL92,Bec93}. Langharst, Manui and Zvavitch \cite[Section~1.4]{LMZ26} ask whether their affine inequality for the polar mean zonoids of convex bodies holds for all $p>-1$, and they note that this would follow from the inequality of Theorem~\ref{thm:centroid} for the same~$p$. So this question has a positive answer.
++For $p\ge1$ this is a theorem of Lutwak and Zhang \cite[Theorem~B]{LZ97}. For $0\le p<1$, and for $-1<p<0$ if $n/|p|$ is an integer, the inequality (without the equality cases) is due to Adamczak, Paouris, Pivovarov and Simanjuntak \cite[Theorems~2.2 and~2.3]{APPS24}. For $-1<p<0$ and symmetric bodies Theorem~\ref{thm:centroid} is Corollary~\ref{cor:yaskin}(a) with $k=-p$, and the inequality was also known if $n$ is a power of $2$ (Section~\ref{ss:known}). For $n=2$ and symmetric bodies the substitution $\theta\mapsto2\theta$ leads to the sharp Hardy--Littlewood--Sobolev inequality on the circle: for $p<0$ this is Lieb's theorem \cite{Lie83}, for $p>0$ the reversed inequality of Dou and Zhu \cite[Theorem~1.2]{DZ15}, both with the equality cases, and for $p=0$ the logarithmic form \cite{CL92,Bec93}. Langharst, Manui and Zvavitch \cite[Section~1.4]{LMZ26} ask whether their affine inequality for the polar mean zonoids of convex bodies holds for all $p>-1$, and they note that this would follow from the inequality of Theorem~\ref{thm:centroid} for the same~$p$. So this question has a positive answer. Ellmeyer and Hofst\"atter \cite{EH23} introduced complex $L_p$-intersection bodies, which are defined by an origin-symmetric convex body in the complex plane. For $-1\le p<1$, $p\ne0$, they bound the volume of these bodies by the volume of the real $L_p$-intersection bodies, and with \cite{APPS24} they deduce that for given volume of $K$ it is largest for centred Hermitian ellipsoids, if $0<p<1$, or if $-1<p<0$ and $n/|p|$ is an integer. With Theorem~\ref{thm:centroid} in place of \cite{APPS24} their argument gives this for all $-1<p<1$, $p\ne0$.
+ 
+ The next result is about the integrals that define the Fourier mean bodies of Langharst, Manui and Zvavitch \cite{LMZ26}.
+ 
+@@ -716,6 +716,8 @@
+ 
+ \bibitem[DZ15]{DZ15} J.~Dou and M.~Zhu, \emph{Reversed Hardy--Littlewood--Sobolev inequality}, Int. Math. Res. Not. IMRN \textbf{2015}, no.~19, 9696--9726, \href{https://doi.org/10.1093/imrn/rnu241}{doi:10.1093/imrn/rnu241}; arXiv:1309.1974 (theorem number of the arXiv version).
+ 
++\bibitem[EH23]{EH23} S.~Ellmeyer and G.~C.~Hofst\"atter, \emph{Complex $L_p$-intersection bodies}, Adv. Math. \textbf{431} (2023), 109247, \href{https://doi.org/10.1016/j.aim.2023.109247}{doi:10.1016/j.aim.2023.109247}; arXiv:2304.00794.
++
+ \bibitem[Gar06]{Gar06} R.~J.~Gardner, \emph{Geometric Tomography}, 2nd ed., Encyclopedia Math. Appl. \textbf{58}, Cambridge Univ. Press, Cambridge, 2006, \href{https://doi.org/10.1017/CBO9781107341029}{doi:10.1017/CBO9781107341029}.
+ 
+ \bibitem[GS06]{GS06} P.~T.~Gressman and E.~M.~Stein, \emph{Regularity of the Fourier transform on spaces of homogeneous distributions}, J. Anal. Math. \textbf{100} (2006), 211--222, \href{https://doi.org/10.1007/BF02916761}{doi:10.1007/BF02916761}.

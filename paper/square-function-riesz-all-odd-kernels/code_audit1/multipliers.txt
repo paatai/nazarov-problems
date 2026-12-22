@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+Output of multipliers.py (evidence only; 120 digits)
+s=15 d=56 l=0 tau=1: quadrature 1.1465400835e-16  formula 1.1465400835e-16  relative difference 5.0e-15
+s=15 d=56 l=1 tau=0.7: quadrature 1.38192875846e-18  formula 1.38192875846e-18  relative difference 2.2e-28
+s=15 d=56 l=2 tau=3: quadrature 1.88160926302e-19  formula 1.88160926302e-19  relative difference -6.7e-15
+s=15 d=56 l=5 tau=2: quadrature 2.0814956306e-21  formula 2.0814956306e-21  relative difference -1.8e-43
+s=13 d=21 l=0 tau=1: quadrature 0.0033802866089  formula 0.0033802866089  relative difference 3.9e-15
+s=13 d=21 l=1 tau=0.7: quadrature 0.000178248515114  formula 0.000178248515114  relative difference 1.0e-24
+s=13 d=21 l=2 tau=3: quadrature 0.000160741894488  formula 0.000160741894488  relative difference -1.2e-15
+s=13 d=21 l=5 tau=2: quadrature 1.11312606327e-5  formula 1.11312606327e-5  relative difference 1.7e-23

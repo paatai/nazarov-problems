@@ -92,9 +92,10 @@ the boundary of a half-plane, slab or quarter-plane.
 $\{F\ge|u|\}$ with probability at most $C_{u,\delta}R^{-1/2}(\ln R)^{2+\delta}$. With H\"older's inequality and the moments of the length it follows that the components of $\{F=u\}$
 of diameter at least $R$ have density at most $C_{u,\varepsilon}R^{-3/2+\varepsilon}$. For macroscopic components of $\{f_n=u\}$, $u\ne0$, see Muirhead--Wigman
 \cite[Theorem~1.6]{MW25}. These bounds are not uniform as $u\to0$ and say nothing about the nodal set.
-\item \emph{Other ensembles}: for positively correlated fields with fast decay of correlations crossing estimates are available at the level $0$, and the probability that the
-disc of radius $s$ is joined to distance $t$ by a nodal line is at most $C(s/t)^\eta$ (Beffara--Gayet \cite[Theorem~1.3]{BG17}); for Kostlan-type ensembles see
-K\i\c{s}isel--Bayraktar \cite{KB26}. For fields $q*W$, $W$ white noise, with a smooth, rapidly decaying and $D_4$-symmetric kernel $q$, also without positive correlations, Vernotte
+\item \emph{Other ensembles}: for positively correlated fields with the symmetries of the square crossing estimates are available at the level $0$, whatever the decay of correlations is (K\"ohler-Schindler--Tassion \cite{KST23}; for nodal
+lines and slow decay Muirhead \cite[Theorem~1.7]{Mui24}). For fast decay the probability that the
+disc of radius $s$ is joined to distance $t$ by a nodal line is at most $C(s/t)^\eta$ (Beffara--Gayet \cite[Theorem~1.3]{BG17}). For random real algebraic curves (Kostlan ensemble)
+the mean number of components that are slightly longer than the typical ones tends to infinity with the degree (Bayraktar--K\i\c{s}isel \cite[Theorem~5.5]{KB26}). For fields $q*W$, $W$ white noise, with a smooth, rapidly decaying and $D_4$-symmetric kernel $q$, also without positive correlations, Vernotte
 \cite[Theorem~1.13]{Ver24} proves that with probability close to one all long nodal lines have superlinear length. These methods use that distant regions are almost
 independent and do not apply to the oscillating, slowly decaying correlations of $f_n$.
 \item \emph{Most recent confirmation of openness}: Muirhead--Wigman, Probab.\ Theory Related Fields (2025)
@@ -112,7 +113,7 @@ verified (passed hostile audit and blind reconstruction) --- partial result.
 \item \emph{Upper bound.} The mean number of nodal components of diameter at least $n^{-\alpha}$ is at most $C\,n^{1+\alpha-c(1-\alpha)}$ with absolute constants $C$ and $c>0$; the length gives only $C\,n^{1+\alpha}$.
 See (1) and (2).
 \item \emph{Lower bound under a hypothesis.} If closed curves of $\{f_n>0\}$ around a disc of radius $n^{-\alpha}$ exist with probability at least $n^{-o(1)}$ in annuli of ratio $n^{o(1)}$, then the mean number of
-nodal components of diameter $n^{-\alpha+o(1)}$ is at least $n^{2\alpha-o(1)}$, the conjectured order. For $f_n$ no bound of this kind is known; for positively correlated fields with fast decay of correlations the
+nodal components of diameter $n^{-\alpha+o(1)}$ is at least $n^{2\alpha-o(1)}$, the conjectured order. For $f_n$ no bound of this kind is known; for positively correlated planar fields with the symmetries of the square the
 probability is bounded below, already in annuli of a fixed ratio. See (4) and (5).
 \item \emph{Lower bounds without a hypothesis.} With probability close to one, nodal components of diameter at least $n^{-\alpha}$ come close to almost every point of the sphere, contain at least $c\,n^{2\alpha}$
 disjoint arcs whose end points have distance $n^{-\alpha}$, and have total length at least $c\,n^\alpha$. But all these arcs could belong to few components. See (6).
@@ -227,6 +228,10 @@ around a disc of radius $n^{-\alpha}$, in annuli of ratio $n^\varepsilon$, had p
 
 \noindent Audit records: \texttt{targets/nodal-large-components/AUDIT.md} (for (1)--(3)) and \texttt{targets/large-components-lower/AUDIT.md} (for (4)--(6)).
 
+\noindent Paper on (4)--(6): Curated by Paata Ivanisvili, \emph{Lower bounds for large nodal components of random spherical harmonics} (\texttt{paper/\allowbreak large-nodal-components-lower/\allowbreak main.pdf}, 15~pp.; paper final, passed two independent paper audits). It contains (4)--(6) with complete proofs, (4) and (5) without the factor $K$ in the
+range of the diameters and in the condition on $nr$. Its Theorem~6 has exponentially small error terms: for $C\frac{\log^2n}n\le r\le\frac1{CK}$ the mean number of nodal components with diameter in $[\frac r{C\log n},2Kr]$ is at least
+$\frac7{8K^2}r^{-2}\bigl(p_n(r,Kr)-n^{-10}\bigr)$. So if circuits had probability at least $(nr)^{-x}$ for one fixed $x>0$ and all $r$ in this range, then the mean number of nodal components of diameter at least $n^{-\alpha}$ would tend to infinity for every $\alpha>\frac x{2+x}$.
+
 
 \begin{thebibliography}{99}
 \bibitem{NS10} F.~Nazarov, M.~Sodin, \emph{Random complex zeroes and random nodal lines}, Proc.\ ICM 2010, Vol.~III,
@@ -248,8 +253,10 @@ DOI 10.1214/23-aop1633; arXiv:2010.11770.
 Sci.\ \textbf{126} (2017); arXiv:1605.08605.
 \bibitem{Ver24} D.~Vernotte, \emph{Fractal behavior for nodal lines of smooth planar Gaussian fields at criticality},
 arXiv:2410.01453 (2024).
-\bibitem{KB26} A.~U.~\"O.~Ki\c{s}isel, T.~Bayraktar, \emph{On nests and large components of random real algebraic
+\bibitem{KB26} T.~Bayraktar, A.~U.~\"O.~Ki\c{s}isel, \emph{On nests and large components of random real algebraic
 curves}, arXiv:2604.18350 (2026).
+\bibitem{KST23} L.~K\"ohler-Schindler, V.~Tassion, \emph{Crossing probabilities for planar percolation}, Duke Math.\ J.\ \textbf{172} (2023), no.~4, 809--838; arXiv:2011.04618.
+\bibitem{Mui24} S.~Muirhead, \emph{Percolation of strongly correlated Gaussian fields II. Sharpness of the phase transition}, Ann.\ Probab.\ \textbf{52} (2024), no.~3, 838--881; arXiv:2206.10724.
 \bibitem{MW25} S.~Muirhead, I.~Wigman, \emph{The giant component of excursion sets of spherical Gaussian ensembles:
 existence, uniqueness, and volume concentration}, Probab.\ Theory Related Fields (2025), DOI 10.1007/s00440-025-01367-8;
 arXiv:2406.09659.

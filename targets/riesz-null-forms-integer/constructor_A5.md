@@ -167,3 +167,16 @@ is a kernel of order $14$, and its multipliers are weighted sums, with positive 
 ```
 
 No new entries in the bibliography are needed.
+
+---
+
+# Errata after the audit (22 December 2026, 09:29 PT)
+
+From `audit_hostile_A5.md`, Section 6, and `blind_reconstruction_A5.md`. No proof changes.
+1. *Section 7, item 3, last sentence.* Read "14 ≤ s₀ ≤ 32". [A2, Theorems 5, 6] excludes s = 31 (d ≥ 91) and s ≥ 32 (d−s ≥ 60), but no s with 31 < s < 32. For integer orders: the largest one lies between 14 and 30.
+2. *Section 7, item 3.* The remark that 14 is probably the largest integer order concerns integer exponents u, v only. With exponents in ¼ℤ the second reader reports a very small positive margin for s = 15 on a grid [numerical, not verified]. So this question is open also numerically.
+3. *Title, Corollary, Section 8.* Add N058 (direct proofs; range as for N041, integers included). N056 is settled for all non-integer s by `targets/homogeneous-kernels-all-pairs`; there Theorem 12 only enlarges the range in which the Riesz transform alone suffices.
+4. *Section 11, second paragraph.* Not "weighted sums of the multipliers of B", but: the multipliers in dimension d are combinations, with non-negative coefficients, of the multipliers of B in dimension d+1 with the degrees l, l+2, l+4, … (`audit_hostile_A5.md`, formula (2.a)).
+5. *Section 11, macros.* The sheets keep their form of the range, with "(and for some further pairs)".
+6. *Header.* `code_A5/verify_order14.py` imports `code_A/verify_alldim.py`.
+7. *Second proof* (`blind_reconstruction_A5.md`). There is an explicit kernel VL of order 14 with integers and half-integers u, v that is positive in every dimension d ≥ 15. It is a finite sum of monomials. So for d−s ≤ 14 the duality on record (`targets/square-function-sio-direct/AUDIT.md`, Part 3, Theorem 1) can be used in place of Theorem 8(a) of [A4].

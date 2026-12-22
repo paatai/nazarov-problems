@@ -2,6 +2,12 @@ Curated by Paata Ivanisvili
 
 N121, second target.
 
+PART 3 (item (3) of the open list: boundary centroid and incentre). Time: 2026-12-22 09:23 PT. Report: constructor_A_part3.md (re-read once as a hostile referee; frozen). Blind files: blind_statements_A_part3.md, blind_hints_A_part3.md.
+Theorem 5. For every convex body K in R^d (d >= 2), p in K, unit vector u:  d<c(bd K)-p,u> <= (d-1)h_(K-p)(u) + d|K|/|bd K| - dist(p,bd K); equality for cones with apex p.
+Theorem 6. For every incentre i of K: |<c(bd K)-i,u>| < ((d-1)/d) w_K(u), |c(bd K)-i| < ((d-1)/d) diam K, < (2(d-1)/d) R, < ((d-1)/(d gamma_d)) x (mean width). All four constants optimal for every d >= 2.
+   Proof by hand (one page). New as far as we can tell. This settles the pair (boundary centroid, incentre) completely.
+md5 of constructor_A_part3.md: d3e017cb1c3247acf54d0c52caf0a259
+
 PART 2 (new main result). Time: 2026-12-22 08:36 PT. Report: constructor_A_part2.md (re-read once as a hostile referee; frozen). Blind files: blind_statements_A_part2.md, blind_hints_A_part2.md.
 Theorem 4. For 3 <= d <= 9 every convex body K in R^d satisfies |g-o| < c_d R (g centroid, o circumcentre, R circumradius, c_d the constant of the sheet; c_3 = 0.59708...). No symmetry is assumed. The constant is optimal.
    This answers item (1) of "What remains open" on the sheet for d = 3,...,9 (new as far as we can tell). Computer-assisted: inequalities between elementary functions of three real variables, verified in ball arithmetic (code_A/oc_near.py, code_A/oc_far.py, about 3 minutes for all d).

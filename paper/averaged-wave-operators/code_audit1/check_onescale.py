@@ -7,10 +7,12 @@
 # K=12, the program computes
 #   rho_J, m_J;  products P_mu P_nu <= 1;  Lambda_J/(rho_J/m_J)^2 with the functions phi_J of the three cases of Lemma 6.1;
 #   the quality of the operators of Lemma 7.1:  q_J = (2/N) Pi_N(alpha_J,beta_J) / (mu(J) ||T_{alpha_J,beta_J}||_HS) in the better one of the two cases;
-#   the constants in (iv), (v);
+#   the case as in the proof (I if at least half of (7.2) comes from |z-x_J| <= 2 L_1 s, with L_1=6, eps_2=1/8, else II), and the constants in (iv), (v)
+#   for the arcs that satisfy also (6.2) with eps_1=1/20 (this condition is needed: without it (iv) and (v) are not bounded);
 # then the family of Lemma 7.2 (disjoint arcs B(x_J,10 r_J)), the norm of T_{alpha,beta}, and  -Im(D_N(X)1,1)/||T||  for this family, directly from
 # the matrices of U^n (not from the formula of Lemma 5.3).
 import numpy as np, sys
+np.seterr(all='ignore')
 rng = np.random.default_rng(int(sys.argv[1]) if len(sys.argv) > 1 else 0)
 circ = lambda u: np.abs((u + np.pi) % (2 * np.pi) - np.pi)
 
@@ -58,6 +60,7 @@ def run(name, x, m, scales):
             if eta < 1 / q: continue
             xJ = a + s / 2; K = (m * s * s / (s * s + circ(x - xJ) ** 2)).sum() / mj
             if K > 12: continue
+            e2 = (np.where(circ(x - xJ) >= 6 * s, m * s * s / np.maximum(circ(x - xJ), s) ** 2, 0)).sum() / mj
             rho = mj / s; mJ = abs(G((1 - s) * np.exp(1j * xJ))); d = circ(w - xJ)
             prod = max(Pm(xJ, r) * Pn(xJ, r) for r in s * 2. ** np.arange(0, 6))
             # Lemma 6.1: phi_J
@@ -68,22 +71,22 @@ def run(name, x, m, scales):
             r61 = lamb / (rho / mJ) ** 2
             # Lemma 7.1
             L1 = 6.; best = (0, None)
-            SJ = d <= 3 * s; near = d <= 2 * L1 * s
+            SJ = d <= 3 * s; near = d <= 2 * L1 * s; big = circ(dz) >= s / 8; tot = (W * big)[SJ].sum(); inner = (W * big)[np.ix_(SJ, near)].sum(); case1 = inner >= tot / 2
             idx = np.flatnonzero(near); cells = np.floor((w[idx] - xJ) / (s / 4)).astype(int); cc, inv = np.unique(cells, return_inverse=True)
             B1 = np.zeros((len(cc), len(idx))); B1[inv, np.arange(len(idx))] = 1
             Hc = B1 @ H[np.ix_(idx, idx)] @ B1.T; Wc = B1 @ W[np.ix_(idx, idx)] @ B1.T; okp = np.abs(cc[:, None] - cc[None, :]) >= 2
-            if okp.any():
+            if okp.any() and case1:
                 Q = np.where(okp, 2 / N * Wc / np.sqrt(np.maximum(Hc, 1e-300)) / mj, 0); u, v = np.unravel_index(Q.argmax(), Q.shape)
                 A = np.zeros(n, bool); A[idx[inv == u]] = True; B = np.zeros(n, bool); B[idx[inv == v]] = True; best = (Q[u, v], ('I', A, B, 2 * L1 * s))
             order = np.argsort(-d); col = W[SJ].sum(0); F = np.cumsum(col[order]); out = d[order] > 2 * L1 * s
-            if out.any() and F[out][-1] > 0:
+            if not case1 and out.any() and F[out][-1] > 0:
                 F0 = F[out][-1]; rJ = d[order][np.searchsorted(F, .5 * F0)]; B = (d > 2 * L1 * s) & (d <= rJ)
                 if B.any() and rJ < .5:
                     val = 2 / N * W[np.ix_(SJ, B)].sum() / np.sqrt(H[np.ix_(SJ, B)].sum()) / mj
                     if val > best[0]: best = (val, ('II', SJ, B, rJ))
             if best[1] is None: continue
             kind, A, B, rJ = best[1]; c4 = m[circ(x - xJ) < 50 * rJ].sum() / mj; c5 = rJ * abs(G((1 - min(rJ, .5)) * np.exp(1j * xJ))) / mj
-            fam.append((mj, xJ, rJ, A, B, best[0], r61, prod, eta, kind, c4, c5))
+            fam.append((mj, xJ, rJ, A, B, best[0], r61, prod, eta, kind, c4, c5, e2 <= .05))
         if not fam: continue
         # one residue class modulo 4 is not needed: take a greedy disjoint family of arcs B(x_J,10 r_J)
         fam.sort(key=lambda f: (-f[2], -f[0])); sel = []
@@ -108,14 +111,27 @@ def run(name, x, m, scales):
         with np.errstate(all='ignore'): P3 = np.abs((C1[:, None] - C1[None, :]) / (4 * np.sin(dz / 2))) ** 2
         np.fill_diagonal(P3, 0)
         form = 2 / N * ((be[:, None] * al[None, :] * (P2 + P3).T * nu[:, None] * nu[None, :]).sum() - .25 * (al * nu).sum() * (be * nu).sum())
-        res.append((s, N, len(fam), min(f[5] for f in fam), min(f[6] for f in fam), max(f[7] for f in fam), max(f[10] for f in fam), max(min(f[11], 1e9) for f in fam if f[9] == 'II') if any(f[9] == 'II' for f in fam) else 0,
-                    sum(f[9] == 'II' for f in fam), len(sel), sum(f[0] for f in sel), nT, form / nT, direct / nT)); r = res[-1]
-        print("   s=%.1e N=%6d split arcs %4d: min q_J %.4f, min Lambda-ratio %.4f, max P_mu P_nu %.3f, (iv) %.0f, (v) %.1f, case II %d | family of %d arcs, mass %.2f, ||T|| %.2f, -Im(D_N 1,1)/||T||: formula %.4f, direct %.4f" % r, flush=True)
-    return min(r[3] for r in res), min(r[4] for r in res), max(r[5] for r in res)
+        res.append((s, N, len(fam), min(f[5] for f in fam), min(f[6] for f in fam), max(f[7] for f in fam), sum(f[12] for f in fam), max([f[10] for f in fam if f[12]] + [0]), max([f[11] for f in fam if f[9] == 'II' and f[12]] + [0]),
+                    sum(f[9] == 'II' for f in fam), sum(f[9] == 'II' and f[12] for f in fam), len(sel), sum(f[0] for f in sel), nT, form / nT, direct / nT)); r = res[-1]; allv[0] = max(allv[0], max(f[10] for f in fam)); allv[1] = max([allv[1]] + [f[11] for f in fam if f[9] == 'II'])
+        print("   s=%.1e N=%6d split arcs %4d: min q_J %.4f, min Lambda-ratio %.4f, max P_mu P_nu %.3f; %d of them with (6.2): (iv) %.0f, (v) %.1f; case II %d, with (6.2) %d | family of %d arcs, mass %.2f, ||T|| %.2f, -Im(D_N 1,1)/||T||: formula %.4f, direct %.4f" % r, flush=True)
+    return min(r[3] for r in res), min(r[4] for r in res), max(r[5] for r in res), max(r[7] for r in res), max(r[8] for r in res)
 
-L = 9; out = []
+L = 9; out = []; allv = [0, 0]
 out.append(run("Cantor, ratio 1/3", *bernoulli(L, 1 / 3, .5), [.1, .03, .01, 3e-3, 1e-3]))
 out.append(run("Cantor, ratio 0.45", *bernoulli(L, .45, .5), [.1, .03, .01, 5e-3]))
 out.append(run("Bernoulli, ratio 1/3, p=0.05", *bernoulli(L, 1 / 3, .05), [.1, .03, .01, 3e-3, 1e-3]))
-for lo in (.1, .01, .001): out.append(run(f"random cascade, smallest relative mass {lo}", *cascade(L, lo), [.1, .03, .01, 3e-3]))
-print("over all: min q_J = %.4f, min Lambda-ratio = %.4f, max P_mu P_nu = %.4f" % (min(o[0] for o in out), min(o[1] for o in out), max(o[2] for o in out)))
+for lo in (.2, .1, .05, .02): out.append(run(f"random cascade, smallest relative mass {lo}", *cascade(L, lo), [.1, .03, .01, 3e-3]))
+print("over all: min q_J = %.4f, min Lambda-ratio = %.4f, max P_mu P_nu = %.4f; with (6.2): max of (iv) %.0f, max of (v) %.1f" % (min(o[0] for o in out), min(o[1] for o in out), max(o[2] for o in out), max(o[3] for o in out), max(o[4] for o in out)) + "; without (6.2): %.0f and %.1f" % tuple(allv))
+
+# Lemma 7.2: the part Sigma for K disjoint arcs B(x_J,10 r_J), with alpha_J, beta_J replaced by point masses of size r_J^(1/2) at random points
+# of the arcs (the extreme case of Lemma 7.1(i)): norm of the matrix (r_J r_J')^(1/2) cot((w_J'-z_J)/2)/2, J != J'. It must stay bounded in K.
+# (This is also the weighted Hilbert inequality of Montgomery and Vaughan.)
+line = []
+for K in (4, 16, 64, 256, 1024):
+    top = 0
+    for _ in range(6):
+        g = np.exp(rng.normal(0, 3, K)); r = g / g.sum() * 2 * np.pi / 20 * .999; c = np.cumsum(20 * r) - 10 * r
+        a, b = c + r * rng.uniform(-1, 1, K), c + r * rng.uniform(-1, 1, K); M = np.sqrt(np.outer(r, r)) / np.tan((a[None, :] - b[:, None]) / 2) / 2; np.fill_diagonal(M, 0)
+        top = max(top, np.linalg.norm(M, 2))
+    line.append(f"K={K}: {top:.3f}")
+print("Lemma 7.2, norm of the interaction of K arcs with very different radii: " + ", ".join(line))

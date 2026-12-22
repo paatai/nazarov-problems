@@ -22,8 +22,8 @@
 \newcommand{\E}{\mathbb{E}}
 \renewcommand{\P}{\mathbb{P}}
 % RANGE OF THE THEOREM. If it is proved for more pairs (n,d), change these two lines.
-\newcommand{\provedrange}{if $d\le53$, and for $d\ge54$ if $n\le13$ or $d-n\le13$ (and for some further pairs)}
-\newcommand{\openrange}{$d\ge54$, $n\ge14$ and $d-n\ge14$ (some of these pairs are also settled; the first open ones are $d=54$, $20\le n\le34$)}
+\newcommand{\provedrange}{if $d\le59$, and for $d\ge60$ if $n\le14$ or $d-n\le14$ (and for some further pairs)}
+\newcommand{\openrange}{$d\ge60$, $n\ge15$ and $d-n\ge15$ (some of these pairs are also settled; the first open ones are $d=60$, $n=18,20,\dots,42$)}
 
 \title{N050. Rectifiability from a bounded $n$-Riesz transform in codimension $>1$, non-AD-regular version}
 \author{Curated by Paata Ivanisvili}
@@ -36,7 +36,7 @@
 \noindent\textbf{Area:} Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability.\\
 \textbf{Source:} F.~Nazarov, X.~Tolsa, A.~Volberg, \emph{The Riesz transform, rectifiability, and removability for Lipschitz harmonic functions}, Publ.\ Mat.\ \textbf{58} (2014), no.~2, 517--532, DOI~10.5565/PUBLMAT\_58214\_26; arXiv:1212.5431; Introduction, p.~3 \cite{NToV14b}.\\
 \textbf{Literature status:} STILL OPEN; by the solution of problem N046 it is reduced to sets whose lower density vanishes almost everywhere (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: \textbf{the answer is yes for all $1<n<d-1$ \provedrange.} In particular the problem is answered completely for $d\le53$, and in every dimension for $n\le13$ and for $n\ge d-13$. It remains open only for \openrange. See Section~\ref{sec:prog}.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: \textbf{the answer is yes for all $1<n<d-1$ \provedrange.} In particular the problem is answered completely for $d\le59$, and in every dimension for $n\le14$ and for $n\ge d-14$. It remains open only for \openrange. See Section~\ref{sec:prog}.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -74,7 +74,7 @@ Following the codimension-one proof, it suffices to have (a) the David--Semmes t
 \end{quote}
 No lower bound for the density of $E$ is assumed; ingredient (b) above is a consequence.
 
-\smallskip\noindent\emph{Which pairs.} The proof uses an identity for $\int|R^n\mu|^2d\mu$ with a quadratic form that must be non-negative. The simplest form is non-negative if $d\le11$ or $\min(n,d-n)\le3$. After a correction by kernels that do not change the identity, and with a Fourier transform that exchanges $n$ and $d-n$, this holds for all pairs above (problem N041, section \emph{Our progress}, step 3).
+\smallskip\noindent\emph{Which pairs.} The proof uses an identity for $\int|R^n\mu|^2d\mu$ with a quadratic form that must be non-negative. The simplest form is non-negative if $d\le11$ or $\min(n,d-n)\le3$. After a correction by kernels that do not change the identity, with integration over additional variables and with a Fourier transform that exchanges $n$ and $d-n$, this holds for all pairs above (problem N041, section \emph{Our progress}, step 3).
 
 \smallskip\noindent\emph{Proof in brief.} For these pairs an identity represents $\int|R^n\mu|^2d\mu$ as a sum of non-negative square functions, exactly for bounded densities with compact support, and up to an error $C\Lambda^2\mu(\R^d)$ for the truncations $R^n_\varepsilon\mu$ (integration over $|x-y|>\varepsilon$) of a finite measure with $\mu(B(x,r))\le\Lambda r^n$ (problem N041, section \emph{Our progress}). For such $\mu$ it gives
 \[\int\!\!\int_0^\infty\Bigl|\int\frac{x-y}{t^{n+1}}\,\varphi\bigl(\tfrac{|x-y|}t\bigr)d\mu(y)\Bigr|^2\frac{dt}t\,d\mu(x)\le C\Bigl(\liminf_{\varepsilon\to0}\int|R^n_\varepsilon\mu|^2d\mu+\Lambda^2\mu(\R^d)\Bigr),\]

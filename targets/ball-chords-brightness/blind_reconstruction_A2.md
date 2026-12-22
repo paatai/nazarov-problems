@@ -10,10 +10,10 @@ Curated by Paata Ivanisvili
 
 | statement | verdict | remarks |
 |---|---|---|
-| Claim 5 (3 ≤ d ≤ 6, no further hypothesis) | VALID | section 3 (max w ≥ ((d−1)/(d+1))²) together with section 9 of report A (max w smaller). An explicit iteration with rigorous interval arithmetic for one parameter, the quotient c of the two constants: 9, 11, 14, 17 parameter intervals for d = 3, 4, 5, 6. For d = 3 this is a second, independent proof of Claim 2 of report A |
+| Claim 5 (3 ≤ d ≤ 6, no further hypothesis) | VALID | section 3 (max w ≥ ((d−1)/(d+1))²) together with section 9 of report A (max w smaller). An explicit iteration with rigorous interval arithmetic for one parameter, the quotient c of the two constants: 9, 11, 14, 17 parameter intervals for d = 3, 4, 5, 6. For d = 3 this is a second proof of Claim 2 of report A, independent of sections 4–7 there |
 | Claim 6 (d ≥ 7, inner ball with relative section volume ≥ 2/d) | VALID | section 2; the proof of report A, section 9, with the torsional rigidity of the hemisphere; by hand for d ≥ 60, rigorous interval check of an explicit inequality for 7 ≤ d ≤ 62 |
 
-For small d ≥ 7 the hypothesis with 2/d is not needed (section 4); for large d my method needs a hypothesis of this kind.
+Addition: for d = 7 the hypothesis on the inner ball is not needed (proved with the program of section 3, see section 4), and numerically it is not needed for d ≤ 10; for large d my method needs a hypothesis of this kind.
 
 ## 1. What is used from report A
 
@@ -39,7 +39,7 @@ So it is enough that τ_mZ̄² < 2τm for all τ ∈ (0,1) (τ ≤ M < 1 always)
  τ_mZ̄²/(2τm) ≤ (2τ_m/m)(d/2)^{1+4d/m²} = τ_m·(d/(d−1))·(d/2)^{4d/(d−1)²}.
 The product of the last two factors decreases for d ≥ 60, and for d = 60 it is < 1.2858; by (1.5) τ_m ≤ 0.7650 for m ≥ 59. The product is < 0.984 < 1. ∎
 
-**7 ≤ d ≤ 62, by computer (rigorous).** `check_claim6.py` (interval arithmetic of mpmath) takes the weight ω₂ of report A, M = 1−2/d, an upper sum for τ_m, and proves τ_mZ̄² < 2τm for all τ ∈ (0,1]; output in `claim6_output.txt`. For τ → 0 the quotient is at most 0.975 (d = 7), 0.939 (d = 8), 0.915 (d = 9), 0.885 (d = 10), …, 0.77 (d = 20) including the discretisation error, and it decreases when τ increases.
+**7 ≤ d ≤ 62, by computer (rigorous).** `check_claim6.py` (interval arithmetic of mpmath) takes the weight ω₂ of report A, M = 1−2/d, an upper sum for τ_m, and proves τ_mZ̄² < 2τm for all τ ∈ (0,1]; output in `claim6_output.txt`. For τ → 0 the quotient is at most 0.975 (d = 7), 0.939 (d = 8), 0.915 (d = 9), 0.885 (d = 10), …, 0.77 (d = 20) including the discretisation error; in floating point it decreases when τ increases (the values near 0.985 in the output come from the choice of long τ-intervals).
 
 Hence c = 1 and K is a ball with centre o. ∎
 
@@ -107,7 +107,7 @@ So τ > 0 is impossible, c = 1 and K is a ball with centre o. ∎
 
 ## 4. Remarks
 
-1. *Claim 6 without the inner ball.* The method of section 3 can be applied for every fixed d. In floating point (`explore_all_M.py`) the quotient τ_mZ̄²/(2τm) stays below 1 for all possible M if 7 ≤ d ≤ 10 (largest values about 0.5 for d = 7, 8 and 0.9 for d = 10), so for these d I expect the statement without any hypothesis on an inner ball. DIM7TEXT For d = 20 the quotient exceeds 1 for M near 0.999: for large d bodies with a thin spike (M near 1, τ very small) are not excluded by this method, and a hypothesis as in Claim 6 (or a localised version of Lemma B) is needed.
+1. *Claim 6 without the inner ball.* The method of section 3 can be applied for every fixed d. In floating point (`explore_all_M.py`) the quotient τ_mZ̄²/(2τm) stays below 1 for all possible M if 7 ≤ d ≤ 10 (largest values about 0.5 for d = 7, 8 and 0.9 for d = 10), so for these d I expect the statement without any hypothesis on an inner ball. **For d = 7 this is proved:** `verify_claim5.cpp` is complete also for d = 7 (18 intervals, grid 3600×400, output `dim7_all_M.txt`), so for d = 7 the hypothesis on the inner ball can be omitted. For d = 20 the quotient exceeds 1 for M near 0.999: for large d bodies with a thin spike (M near 1, τ very small) are not excluded by this method, and a hypothesis as in Claim 6 (or a localised version of Lemma B) is needed.
 2. *The constant 2/d.* For the argument of section 2 the exact threshold is, in floating point, 1−M ≥ 1.95/d (d = 7), 1.81/d (d = 10), 1.46/d (d = 20), 1.12/d (d = 50).
 3. *Report A, Claim 1.* The announcement of this task mentioned a proof of the statement on equal chords (Claim 1 of `blind_statements_A.md`) without a computer. The statements file A2 does not contain it, and I did not find such a proof. What I can say: the analogues of Lemmas A and B for k = 1, d = 3 are f_− ≤ 2h_−−1+2τ+𝒮(1−h_−), 𝒮(x) = ess sup{(2h_+−1−f_+)⁺ : φ ≥ x}, and −ΔV(φ) ≤ Z̄, V(0) = 0, V′ ≥ 1 ⇒ 2τ ≤ (4log²2−6log2+3)Z̄² = 0.7629 Z̄² (from e ≤ 2φ²+|∇φ|² and V(φ)* ≤ Z̄u on the hemisphere, u = log(1+cos t)). In floating point V(φ) = φ is already sufficient for c ≤ 1.3 (quotient 0.763 for c → 1, 0.61 for c = 1.15, 0.82 for c = 1.3), and a better V for all c (at most 0.95). So a proof by hand would have to establish two explicit inequalities in two variables; I did not do this. The proof in report A is complete, but uses the computer.
 4. The proofs use only: K convex, ρ^{d−1}(θ)+ρ^{d−1}(−θ) = const, S_K+S_{−K} = const·σ.
@@ -116,4 +116,5 @@ So τ > 0 is impossible, c = 1 and K is a ball with centre o. ∎
 
 * 08:51 statements file read (report A was finished before).
 * 08:57 Claim 6 checked for small d; 09:01–09:12 Claim 5 complete for d = 4, 5, 6 and 3.
+* 09:21 d = 7 complete without the hypothesis on the inner ball; report closed.
 * No other file of the folder was opened, no git command was used, no literature search beyond the one described in report A.

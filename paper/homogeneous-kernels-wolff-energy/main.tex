@@ -31,7 +31,6 @@
 \newcommand{\wt}{\widetilde}
 \DeclareMathOperator{\supp}{supp}
 \DeclareMathOperator{\dist}{dist}
-\DeclareMathOperator{\im}{Im}
 
 \begin{document}
 
@@ -42,7 +41,7 @@
 \keywords{Calder\'on--Zygmund operator, homogeneous kernel, Riesz transform, Wolff energy, square function, positive definite kernel, spherical harmonics}
 
 \begin{abstract}
-Let $1<s<d$, where $s$ is not an integer, and let $\mu$ be a locally finite measure without atoms on $\R^d$. Jaye and Nazarov proved that all $s$-dimensional Calder\'on--Zygmund operators with smooth odd kernels are bounded on $L^2(\mu)$ if and only if the Wolff energy of the restriction of $\mu$ to every cube $Q$ is at most a constant times $\mu(Q)$. They asked whether it is enough to assume that the operators with homogeneous kernels are bounded. We prove that it is. It even suffices to consider the kernels $|x|^{-s}Y(x/|x|)$, where $Y$ is a spherical harmonic of odd degree at most $D(d,s)$. The proof uses an explicit function of the three vertices of a triangle, which contains a power of the area. This function is positive semi-definite about each vertex. Its sum over the three vertices can be expanded in homogeneous kernels, and the tail of the expansion is controlled by a small multiple of the Wolff energy. We also show that the dual certificates that rule out an argument of this kind for the Riesz transform alone, when $s$ and $d-s$ are large, do not exist for the class of all homogeneous odd kernels.
+Let $1<s<d$, where $s$ is not an integer, and let $\mu$ be a locally finite measure without atoms on $\R^d$. Jaye and Nazarov proved that all $s$-dimensional Calder\'on--Zygmund operators with smooth odd kernels are bounded on $L^2(\mu)$ if and only if the Wolff energy of the restriction of $\mu$ to every cube $Q$ is at most a constant times $\mu(Q)$. They asked whether it is enough to assume that the operators with homogeneous kernels are bounded. We prove that it is. It even suffices to consider the kernels $|x|^{-s}Y(x/|x|)$, where $Y$ is a spherical harmonic of odd degree at most $D(d,s)$. The proof uses an explicit function of the three vertices of a triangle, which contains a power of the area. This function is positive semi-definite about each vertex. Its sum over the three vertices can be expanded in homogeneous kernels, and the tail of the expansion is controlled by a small multiple of the Wolff energy. This is done for $s>3$; the case $s<3$ is reduced to it by passing to $s+2$ and $\R^{d+2}$. We also show that the dual certificates that rule out an argument of this kind for the Riesz transform alone, when $s$ and $d-s$ are large, do not exist for the class of all homogeneous odd kernels.
 \end{abstract}
 
 \maketitle
@@ -88,9 +87,9 @@ Let $1<s<d$ and $s\notin\Z$. There are an odd integer $D\ge1$ and a constant $C$
 
 Theorem~\ref{thm:main} follows from Theorem~\ref{thm:finite}: there is $\lambda=\lambda(d,s)$ such that the kernels $\lambda^{-1}K_{lm}$ with odd $l\le D$ satisfy \eqref{eq:CZ}, so the hypothesis of Theorem~\ref{thm:finite} holds with $\lambda A$ in place of $A$. Together with the theorem of Jaye and Nazarov we get the following equivalence for $s\in(1,d)\setminus\Z$ and measures $\mu$ without atoms. (i) All operators $T_K$ with kernels \eqref{eq:CZ} are bounded on $L^2(\mu)$, with one constant. (ii) $T_K$ is bounded on $L^2(\mu)$ for every homogeneous odd kernel $K$, with a norm that may depend on $K$. (iii) $T_{K_{lm}}$ is bounded on $L^2(\mu)$ for all odd $l\le D(d,s)$ and all $m$. (iv) The condition \eqref{eq:wolff} holds with some constant $C$.
 
-The components of $u|u|^{-s-1}$ are linear combinations of the kernels $K_{1m}$, and conversely. So the conjecture that the $s$-Riesz transform alone suffices is the statement that one can take $D=1$ in Theorem~\ref{thm:finite}; see Section~\ref{ss:known}. For $1<s<3$ this is \cite[Theorem~1.4(b) and Corollary~1.3(a)]{RSF}. So it remains to prove Theorem~\ref{thm:finite} for $s>3$. The main step will be an inequality for the Wolff energy of every measure with bounded support and growth of order $s$; see Proposition~\ref{prop:ineq}.
+The components of $u|u|^{-s-1}$ are linear combinations of the kernels $K_{1m}$, and conversely. So the conjecture that the $s$-Riesz transform alone suffices is the statement that one can take $D=1$ in Theorem~\ref{thm:finite}; see Section~\ref{ss:known}. The main step of the proof is an inequality for the Wolff energy of every measure $\nu$ with bounded support and growth of order $s$; see Proposition~\ref{prop:ineq}. We prove it first for $s>3$. For $1<s<3$ we apply it in $\R^{d+2}$, with $s+2$ in place of $s$, to the products of $\nu$ with the Lebesgue measure on large squares in $\R^2$. (For $1<s<3$ one can even take $D=1$ \cite[Theorem~1.4(b) and Corollary~1.3(a)]{RSF}; this is not used here.)
 
-The following qualitative consequence is known for the $s$-Riesz transform alone if $0<s<1$ or $d-1<s<d$, and for the pairs $(s,d)$ in \cite{RSF,SFR}; see \cite[Section~1.1]{RSF}. We write $\cH^s$ for the $s$-dimensional Hausdorff measure.
+The following qualitative consequence is known for the $s$-Riesz transform alone if $0<s<1$ \cite{MPV05} or $d-1<s<d$ \cite{ENV14,JNRT20}, and for the pairs $(s,d)$ in \cite{RSF,SFR}; see \cite[Section~1.1]{RSF}. We write $\cH^s$ for the $s$-dimensional Hausdorff measure.
 
 \begin{corollary}\label{cor:hausdorff}
 Let $1<s<d$, $s\notin\Z$, let $D$ be the number in Theorem~\textup{\ref{thm:finite}}, and let $\mu$ be a measure without atoms with $\cH^s(\supp\mu)<\infty$. If $T_{K_{lm}}$ is bounded on $L^2(\mu)$ for all odd $l\le D$ and all $m$, then $\mu=0$.
@@ -148,16 +147,18 @@ For $s>3$ our proof does not work with the kernel $u|u|^{-s-1}$ alone, and for t
 \end{equation}
 where $\ee\in S$ is fixed and $P_l$ is the Gegenbauer polynomial of degree $l$ for $\R^d$ with $P_l(1)=1$. These integrals converge absolutely; see \eqref{eq:psibound}. If $\wh\psi_l(\tau)\ge0$ for all $l$ and $\tau$, $\wh\psi_1(0)=0$ and $\Phi\ne0$, then $\Phi$ is a \emph{dual certificate}: a certain integral of $B_x(y,z)\Phi$ is zero for all these functions $B_x(y,z)$ with the vertex sum $\Sigma_F$, $F(c)=c$, but it would be positive if the quadratic form of $B_x$ were bounded from below as in \eqref{eq:squares}. In \cite[Section~5]{SFR} such functions are given for $(s,d)=(61,97)$ and $(31,91)$.
 
-If all homogeneous odd kernels are admitted, then the vertex sum may be $\Sigma_F$ with any odd function $F$. The integral vanishes for all odd polynomials $F$ if and only if $\wh\psi_l(0)=0$ for all odd $l$; see \eqref{eq:zero}. So only such functions $\Phi$ could be an obstruction in this larger class.
+If all homogeneous odd kernels are admitted, then the vertex sum may be $\Sigma_F$ with any odd function $F$. The integral vanishes for all odd polynomials $F$ if and only if $\wh\psi_l(0)=0$ for all odd $l$; this is seen as in \eqref{eq:zero}, with $F$ in place of $G$. So only such functions $\Phi$ could be an obstruction in this larger class.
 
 \begin{proposition}\label{prop:dual}
-Let $1<s<d$, where $s$ may be an integer, and let $\Phi$ be a finite real linear combination of functions $S_\sigma$ as above. If $\wh\psi_l(\tau)\ge0$ for all $l\ge0$ and $\tau\in\R$, and $\wh\psi_l(0)=0$ for all odd $l$, then $\Phi=0$.
+Let $3<s<d$, where $s$ may be an integer, and let $\Phi$ be a finite real linear combination of functions $S_\sigma$ as above. If $\wh\psi_l(\tau)\ge0$ for all $l\ge0$ and $\tau\in\R$, and $\wh\psi_l(0)=0$ for all odd $l$, then $\Phi=0$.
 \end{proposition}
 
-\subsection{What was known, and what stays open}\label{ss:known}
-For $0<s<1$ \cite{MPV05} and for $d-1<s<d$ \cite{JNRT20} the boundedness of the $s$-Riesz transform implies \eqref{eq:wolff}. So the question about homogeneous kernels was asked for $1<s<d-1$. The conjecture that the $s$-Riesz transform suffices for all $s\in(0,d)\setminus\Z$ is called the Mateu--Prat--Verdera conjecture \cite[Section~1.1]{JNT18}. Jaye, Nazarov and Tolsa \cite[Theorem~1.3]{JNT18} proved that for \eqref{eq:wolff} it suffices that the operators with the kernels $\ph(|u|)\,u|u|^{-s-1}$ are bounded, where $\ph\in C^\infty(0,\infty)$ and $|\ph^{(k)}(t)|\le C_kt^{-k}$. The only homogeneous kernels in this class are multiples of $u|u|^{-s-1}$. For $0<s<1$ and $d=2$ Chousionis and Prat \cite[Theorem~1.1]{CP16} studied the homogeneous kernels $u_i^{2j-1}|u|^{1-2j-s}$, $i=1,2$, for fixed $j\ge1$; the capacity that belongs to them is comparable with a Riesz capacity, and the proof goes through the Wolff energy. For the same kernels with $s=1$ see \cite{CMPT12}. The conjecture was proved in \cite{RSF} if $d\le11$ or $\min\{s,d-s\}\le3$ (and for some more pairs), and in \cite{SFR}, with the help of exact computations, if $d\le51$ or $\min\{s,d-s\}\le13$. In these cases one can take $D=1$ in Theorem~\ref{thm:finite}, and Theorem~\ref{thm:main} is not new. The proof below for $s>3$ works for all $d$, does not use the results of these papers, and needs no computation. As far as we know, Theorems~\ref{thm:main} and~\ref{thm:finite} are new for the other pairs, and so are Propositions~\ref{prop:kernel} and~\ref{prop:dual}.
+For $1<s\le3$ see Section~\ref{ss:small}.
 
-The following is open. (1) The Mateu--Prat--Verdera conjecture if $d\ge52$ and $13<s<d-13$, except for some of these pairs. For $s>3$ we do not know how the number $D$ in our proof depends on $d$ and $s$, because Section~\ref{s:sf} contains a compactness argument. (2) Let $s$ be an integer. The boundedness of all operators with smooth odd kernels is then characterized by the growth of $\mu$ and a condition with Jones' $\beta$-numbers in place of \eqref{eq:wolff} \cite{GS19,JNT18}. We do not know whether, for all integers $1<s<d$, the boundedness of all homogeneous odd operators implies this condition. Sections~\ref{s:order3}, \ref{s:kernel}, \ref{s:compare} and~\ref{s:energy} hold for integers $s>3$ as well, but the error in Section~\ref{s:energy} is a small multiple of the Wolff energy, which for integer $s$ is not controlled by square functions.
+\subsection{What was known, and what stays open}\label{ss:known}
+For $0<s<1$ \cite{MPV05} and for $d-1<s<d$ \cite{JNRT20} the boundedness of the $s$-Riesz transform implies \eqref{eq:wolff}. So the question about homogeneous kernels was asked for $1<s<d-1$. The conjecture that the $s$-Riesz transform suffices for all $s\in(0,d)\setminus\Z$ is called the Mateu--Prat--Verdera conjecture \cite[Section~1.1]{JNT18}. Jaye, Nazarov and Tolsa \cite[Theorem~1.3]{JNT18} proved that for \eqref{eq:wolff} it suffices that the operators with the kernels $\ph(|u|)\,u|u|^{-s-1}$ are bounded, where $\ph\in C^\infty([0,\infty))$ and $|\ph^{(k)}(t)|\le C_kt^{-k}$ for all $k\ge0$. The only homogeneous kernels in this class are multiples of $u|u|^{-s-1}$. For $0<s<1$ and $d=2$ Chousionis and Prat \cite[Theorem~1.1]{CP16} studied the homogeneous kernels $u_i^{2j-1}|u|^{1-2j-s}$, $i=1,2$, for fixed $j\ge1$; the capacity that belongs to them is comparable with a Riesz capacity, and the proof goes through the Wolff energy. For the same kernels with $s=1$ see \cite{CMPT12}. The conjecture was proved in \cite{RSF} if $d\le11$ or $\min\{s,d-s\}\le3$ (and for some more pairs), and in \cite{SFR}, with the help of exact computations, if $d\le57$ or $\min\{s,d-s\}\le14$. In these cases one can take $D=1$ in Theorem~\ref{thm:finite}, and Theorem~\ref{thm:main} is not new. The proofs below work for all $d$, do not use the results of these papers, and need no computation. As far as we know, Theorems~\ref{thm:main} and~\ref{thm:finite} are new for the other pairs, and Propositions~\ref{prop:kernel} and~\ref{prop:dual} are new.
+
+The following is open. (1) The Mateu--Prat--Verdera conjecture if $d\ge58$ and $14<s<d-14$, except for some of these pairs. We do not know how the number $D$ in our proof depends on $d$ and $s$, because Section~\ref{s:sf} contains a compactness argument. (2) Let $s$ be an integer. The boundedness of all operators with smooth odd kernels is then characterized by the growth of $\mu$ and a condition with Jones' $\beta$-numbers in place of \eqref{eq:wolff} \cite{GS19,JNT18}. The boundedness of the $s$-Riesz transform alone implies this condition if $s=d-1$ \cite[Theorem~1.2]{DT26}, and for $1<s<d$ also if $d\le59$ or $\min\{s,d-s\}\le14$ \cite[Theorem~1.6(c)]{RSF}, \cite[Theorem~1.8(d)]{SFR}. For the other integers $1<s<d$ we do not know whether the boundedness of all homogeneous odd operators implies it. Sections~\ref{s:order3}, \ref{s:kernel}, \ref{s:compare} and~\ref{s:energy} hold for integers $s>3$ as well, but the error in Section~\ref{s:energy} is a small multiple of the Wolff energy, which for integer $s$ is not controlled by square functions.
 
 \subsection{Idea of the proof}\label{ss:idea}
 Let $\nu$ be a finite measure. For the $s$-Riesz transform $R^s\nu$ the integral $\int|R^s\nu|^2\,d\nu$ is a triple integral of a function with the vertex sum $\Sigma_F$, $F(c)=c$. One may replace this function by another one with the same vertex sum. For $s=3$ the function \eqref{eq:B} arises in this way \cite{RSF}. Seen from $x=0$ it is equal to
@@ -377,7 +378,7 @@ Let $\nu$ be a finite measure with growth $\Lambda$, and $\delta>0$. Then $\iiin
 \end{lemma}
 
 \begin{proof}
-By Lemma~\ref{lem:sizeB}(c) $B_x(y,z)$ is integrable over $\{p>\delta,\,q>\delta\}$ with respect to $d\nu^3$. The integral over this set without $U_\delta$ is estimated in Lemma~\ref{lem:sizeB}(d). As $U_\delta$ is invariant under permutations, the integral of $B_x(y,z)$ over $U_\delta$ is one third of the integral of the sum in Proposition~\ref{prop:kernel}(a).
+By Lemma~\ref{lem:sizeB}(c) $B_x(y,z)$ is integrable over $\{p>\delta,\,q>\delta\}$ with respect to $d\nu^3$, and \eqref{eq:Q} converges absolutely for every $x$. The integral over $\{p>\delta,\,q>\delta\}\setminus U_\delta$ is estimated in Lemma~\ref{lem:sizeB}(d). As $U_\delta$ is invariant under permutations, the integral of $B_x(y,z)$ over $U_\delta$ is one third of the integral of the sum in Proposition~\ref{prop:kernel}(a).
 \end{proof}
 
 \section{Square functions and the Wolff energy for non-integer \texorpdfstring{$s$}{s}}\label{s:sf}
@@ -399,7 +400,7 @@ W_\delta(\nu)\le C\sum_{j=1}^N\int\!\!\int_\delta^\infty|V^{g_j}_t\nu(x)|^2\,\fr
 \end{equation}
 \end{proposition}
 
-This is \cite[Proposition~6.3]{RSF}, up to small changes. The proof follows the scheme of \cite{JN16,JNRT20,JNT18}. Similar results are \cite[Theorem~3.1]{JNT18} and \cite[Theorem~1.1]{CPT16}. We give the proof for completeness.
+Inequalities of this kind are known. Jaye, Nazarov and Tolsa \cite[Theorem~3.1]{JNT18} proved one with the single function $u\,\ph(|u|)$, where $\ph$ is a smooth cut-off function that is equal to $1$ near $0$, and with all $t>0$ in place of $t\ge\delta$; see also \cite[Theorem~1.1]{CPT16}. One can deduce Corollary~\ref{cor:lower} from it: apply it to the convolution of $\nu$ with a smooth probability density supported in $B(0,\delta)$, and use the terms with $l=1$ in \eqref{eq:squares}. We prefer to give a complete proof of \eqref{eq:absorb}. It is the proof of \cite[Proposition~6.3]{RSF} with small changes and follows the scheme of \cite{JN16,JNRT20,JNT18}.
 
 \begin{lemma}\label{lem:rigid}
 Let $s\in(1,d)\setminus\Z$, and let $\nu\ne0$ be a measure such that $\int g(z-y)\,d\nu(z)=0$ for all $y\in\supp\nu$ and all $g\in\cG$. Then $\nu$ is a point mass.
@@ -570,7 +571,7 @@ Let $p,q>0$ and $0<\vartheta\le1$. For $x\in\R^d$ let $\cP_x$ be the set of all 
 \begin{proof}
 Let $\vartheta\ge\frac18$. Then $(\nu\otimes\nu)(\cP_x)\le\nu(B(x,2p))\,\nu(B(x,2q))$. For $r=p,q$ we have $2r\le16\vartheta r$, so $\nu(B(x,2r))^2\le(16\vartheta r)^s\theta_\nu(x,16\vartheta r)\,(16r)^s\theta_\nu(x,16r)$. Now \eqref{eq:aligned} follows from the Cauchy--Schwarz inequality, and $\vartheta^{s-1}$ is bounded from below.
 
-Let $\vartheta<\frac18$. For $e,e'\in S$ the number $\sin\angle(e,e')$ depends only on the lines $\R e$ and $\R e'$. Let $e_1,\dots,e_I\in S$ be a maximal set with $\sin\angle(e_i,e_{i'})\ge\vartheta$ for $i\ne i'$. For $r>0$ let
+Let $\vartheta<\frac18$. For $e,e'\in S$ the number $\sin\angle(e,e')$ depends only on the lines $\R e$ and $\R e'$, and it is a metric on the set of these lines. Let $e_1,\dots,e_I\in S$ be a maximal set with $\sin\angle(e_i,e_{i'})\ge\vartheta$ for $i\ne i'$. For $r>0$ let
 \[
 Z_i^r(x)=\{w:r\le|w-x|<2r,\ \sin\angle(w-x,e_i)\le2\vartheta\}.
 \]
@@ -637,14 +638,14 @@ and the integral of this function over $\{p>\delta,\,q>\delta\}$ is $\sum_lg_{n,
 \end{proof}
 
 \begin{proposition}\label{prop:ineq}
-Let $s\in(3,d)\setminus\Z$, and let $\varrho_0$ be the number in Corollary~\textup{\ref{cor:lower}}. There are an odd integer $D\ge1$ and a constant $C$, which depend only on $d$ and $s$, such that for every measure $\nu$ with bounded support and growth $\Lambda<\infty$ and every $\delta>0$
-\[
+Let $s\in(1,d)\setminus\Z$. There are $\varrho_0\in(0,1]$, an odd integer $D\ge1$ and a constant $C$, which depend only on $d$ and $s$, such that for every measure $\nu$ with bounded support and growth $\Lambda<\infty$ and every $\delta>0$
+\begin{equation}\label{eq:ineq}
 W_\delta(\nu)\le C\Bigl(\sum_{\substack{l\le D\\l\text{ odd}}}\sum_m\int|T_{K_{lm},\varrho_0\delta}\nu|^2\,d\nu+\Lambda^2\nu(\R^d)\Bigr).
-\]
+\end{equation}
 \end{proposition}
 
-\begin{proof}
-Let $n\ge1$, $D=2n-1$ and $\delta_1=\varrho_0\delta$, and let $X_n$ be the double sum on the right side. By Corollary~\ref{cor:lower} and Lemma~\ref{lem:trunc}
+\begin{proof}[Proof for $s>3$]
+Let $\varrho_0$ be the number in Corollary~\ref{cor:lower}. Let $n\ge1$, $D=2n-1$ and $\delta_1=\varrho_0\delta$, and let $X_n$ be the double sum on the right side. By Corollary~\ref{cor:lower} and Lemma~\ref{lem:trunc}
 \[
 W_\delta(\nu)\le C_0\int\cQ_{x,\delta_1}(\nu)\,d\nu(x)+C_0\Lambda^2\nu(\R^d)\le\frac{C_0}3\iiint_{U_{\delta_1}}\Sigma_G\,d\nu^3+C\Lambda^2\nu(\R^d).
 \]
@@ -653,6 +654,36 @@ We write $\Sigma_G=\Sigma_{G_n}+(\Sigma_G-\Sigma_{G_n})$. The integral of $\Sigm
 W_\delta(\nu)\le C(n)\bigl(X_n+\Lambda^2\nu(\R^d)\bigr)+C_1n^{-1/2}\bigl(W_{\delta_1}(\nu)+\Lambda^2\nu(\R^d)\bigr)+C\Lambda^2\nu(\R^d),
 \]
 where $C_1$ depends only on $d$ and $s$. As $\theta_\nu\le\Lambda$, we have $W_{\delta_1}(\nu)\le W_\delta(\nu)+\Lambda^2\nu(\R^d)\log\frac1{\varrho_0}$. We choose $n$, depending only on $d$ and $s$, such that $C_1n^{-1/2}\le\frac12$. Since $W_\delta(\nu)<\infty$, the assertion follows.
+\end{proof}
+
+\begin{proof}[Proof for $1<s<3$]
+Let $s'=s+2$ and $d'=d+2$. Then $3<s'<d'$ and $s'\notin\Z$. Let $\varrho_0$ and $D$ be the numbers that belong to $s'$ and $d'$, and for odd $l\le D$ let $K'_{lm}$ be the kernels $K_{lm}$ of order $s'$ on $\R^{d'}$. We show that \eqref{eq:ineq} holds for $s$ and $d$ with the same $\varrho_0$ and $D$. The points of $\R^{d'}$ are written as $(x,v)$ with $x\in\R^d$ and $v\in\R^2$.
+
+\emph{Step 1: the kernels.} Let $K'=K'_{lm}$ with an odd $l\le D$. We have $|K'(u,w)|\le C|(u,w)|^{-s-2}$. For fixed $u\in\R^d$ we introduce polar coordinates for $w\in\R^2$ and then the variable $\lambda=|(u,w)|$, for which $\lambda\,d\lambda=|w|\,d|w|$. So for $\varrho>0$
+\begin{equation}\label{eq:slice}
+\int_{|(u,w)|>\varrho}|K'(u,w)|\,dw\le C\int_\varrho^\infty\lambda^{-s-2}\,\lambda\,d\lambda\le C\varrho^{-s}.
+\end{equation}
+For $u\ne0$ let $K(u)=\int_{\R^2}K'(u,w)\,dw$. This function is homogeneous of degree $-s$. There is a homogeneous polynomial $H$ of degree $l$ with $K'(u,w)=|(u,w)|^{-s-2-l}H(u,w)$. The monomials of $H$ that contain an odd power of a coordinate of $w$ do not contribute to $K(u)$. So on $S$ the function $K$ is a polynomial all of whose monomials have odd degrees, at most $l$. Hence $K$ is a linear combination of the kernels $K_{l'm'}$ with odd $l'\le l$, and the coefficients depend only on $d$, $s$, $l$ and $m$.
+
+\emph{Step 2: the measures.} For $L\ge\delta$ let $I=[0,L]^2$, and let $\nu_L$ be the product of $\nu$ and the Lebesgue measure on $I$. As $B((x,v),r)\subset B(x,r)\times B(v,r)$, this measure has growth $\pi\Lambda$ for the order $s'$. If $v\in I$ and $r\le L$, then $B((x,v),r)$ contains $B(x,\frac r2)\times B(v,\frac r2)$, and at least a quarter of the disc $B(v,\frac r2)$ lies in $I$. So $\nu_L(B((x,v),r))\ge\frac\pi{16}\,r^2\,\nu(B(x,\frac r2))$. Let $W'_\delta(\nu_L)$ be the number \eqref{eq:W} for $\nu_L$ and the order $s'$. With a constant $c>0$ that depends only on $s$
+\[
+W'_\delta(\nu_L)\ge cL^2\int\!\!\int_\delta^L\theta_\nu\bigl(x,\tfrac r2\bigr)^2\,\frac{dr}r\,d\nu(x)\ge cL^2\int\!\!\int_\delta^{L/2}\theta_\nu(x,r)^2\,\frac{dr}r\,d\nu(x).
+\]
+
+\emph{Step 3: the operators.} Let $\eps=\varrho_0\delta$, let $K'$ and $K$ be as in Step~1, and for $v\in I$ let $t(v)$ be the distance from $v$ to $\R^2\setminus I$. We have
+\[
+T_{K',\eps}\nu_L(x,v)=\int\int_{w\in I,\ |(x-y,\,v-w)|>\eps}K'(x-y,v-w)\,dw\,d\nu(y).
+\]
+Suppose first that the inner integral is extended to all $w\in\R^2$ with $|(x-y,v-w)|>\eps$. Then it is equal to $K(x-y)$ if $|x-y|>\eps$, and by \eqref{eq:slice} it is at most $C\eps^{-s}$ in absolute value if $|x-y|\le\eps$. The points $y$ of the second kind contribute at most $C\eps^{-s}\nu(B(x,2\eps))\le C\Lambda$. The additional points $w\notin I$ satisfy $|v-w|\ge t(v)$; by \eqref{eq:slice} they contribute at most $C\nu(\R^d)\max\{\eps,t(v)\}^{-s}$. So
+\[
+|T_{K',\eps}\nu_L(x,v)|\le|T_{K,\eps}\nu(x)|+C\Lambda+C\nu(\R^d)\max\{\eps,t(v)\}^{-s}\qquad(v\in I).
+\]
+The set of all $v\in I$ with $t(v)\le t$ has measure at most $4Lt$, and $2s>1$. So $\int_I\max\{\eps,t(v)\}^{-2s}\,dv\le C(\eps)L$ and
+\[
+\int|T_{K',\eps}\nu_L|^2\,d\nu_L\le3L^2\int|T_{K,\eps}\nu|^2\,d\nu+CL^2\Lambda^2\nu(\R^d)+C(\eps,\nu)L .
+\]
+
+\emph{Conclusion.} We insert Steps~2 and~3 into the inequality \eqref{eq:ineq} for $\nu_L$, $s'$ and $d'$, where $\nu_L(\R^{d'})=L^2\nu(\R^d)$. We divide by $L^2$ and let $L\to\infty$. By Step~2 the lower limit of the left side is at least $c\,W_\delta(\nu)$, and by Step~1 the integrals of $|T_{K,\eps}\nu|^2$ are bounded by those of $|T_{K_{l'm'},\eps}\nu|^2$ with odd $l'\le D$. This is \eqref{eq:ineq} for $\nu$, $s$ and $d$.
 \end{proof}
 
 \begin{lemma}\label{lem:growth}
@@ -664,11 +695,11 @@ This is well known; see \cite[Chapter~3, Proposition~1.4]{Dav91}. The components
 \[
 \int_BT_{K,\eps}(\one_B\mu)(x)\cdot(x-x_0)\,d\mu(x)=\frac12\iint_{(x,y)\in B\times B,\ |x-y|>\eps}|x-y|^{1-s}\,d\mu(x)\,d\mu(y).
 \]
-The left side is at most $\varrho\,\mu(B)^{1/2}\,CA\,\mu(B)^{1/2}$. As $\eps\to0$, the right side tends to at least $\frac12(2\varrho)^{1-s}\mu(B)^2$, because $\mu$ has no atoms. So $\mu(B)\le CA\varrho^s$.
+The left side is at most $\varrho\,\mu(B)^{1/2}\,CA\,\mu(B)^{1/2}$. As $\eps\to0$, the lower limit of the right side is at least $\frac12(2\varrho)^{1-s}\mu(B)^2$, because $\mu$ has no atoms. So $\mu(B)\le CA\varrho^s$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\textup{\ref{thm:finite}}]
-For $s<3$ see Section~\ref{ss:results}. Let $s>3$, let $D$ be the number in Proposition~\ref{prop:ineq}, and let $\mu$ satisfy the hypothesis of the theorem with this $D$. By Lemma~\ref{lem:growth} $\mu$ has growth $\Lambda\le CA$. Let $Q$ be a cube with $\mu(Q)>0$, and $\nu=\mu|_Q$. This measure has bounded support and growth $\Lambda$, and $\nu(\R^d)=\mu(Q)$. For all $\eps>0$, all odd $l\le D$ and all $m$
+Let $D$ be the number in Proposition~\ref{prop:ineq}, and let $\mu$ satisfy the hypothesis of the theorem with this $D$. By Lemma~\ref{lem:growth} $\mu$ has growth $\Lambda\le CA$. Let $Q$ be a cube with $\mu(Q)>0$, and $\nu=\mu|_Q$. This measure has bounded support and growth $\Lambda$, and $\nu(\R^d)=\mu(Q)$. For all $\eps>0$, all odd $l\le D$ and all $m$
 \[
 \int|T_{K_{lm},\eps}\nu|^2\,d\nu\le\|T_{K_{lm},\eps}(\one_Q\mu)\|_{L^2(\mu)}^2\le A^2\mu(Q).
 \]
@@ -677,7 +708,7 @@ So $W_\delta(\nu)\le CA^2\mu(Q)$ for every $\delta>0$ by Proposition~\ref{prop:i
 
 \section{Dual certificates}\label{s:dual}
 
-In this section we prove Proposition~\ref{prop:dual}. In Sections~\ref{ss:perm}--\ref{ss:pos} we assume that $3<s<d$, where $s$ may be an integer; the case $1<s\le3$ is treated in Section~\ref{ss:small}.
+In this section we prove Proposition~\ref{prop:dual}. So let $3<s<d$, where $s$ may be an integer.
 
 \subsection{An integral that is invariant under permutations}\label{ss:perm}
 The function $B_x(y,z)$ depends only on the distances $p,q,r$. So we write $B_x(y,z)=B(P,Q,R)$ with $P=p^2$, $Q=q^2$ and $R=r^2$. Here $(P,Q,R)$ belongs to the set $\cT$ of the triples that arise from triangles. Then $B_y(x,z)=B(P,R,Q)$, $B_z(x,y)=B(Q,R,P)$ and $B(P,Q,R)=B(Q,P,R)$. For a Borel function $f$ on $\cT$ with $f(\lambda P,\lambda Q,\lambda R)=\lambda^{-d}f(P,Q,R)$ for $\lambda>0$ let
@@ -718,7 +749,7 @@ On the other hand, let $\beta_k(t,c)=2c^{2k+1}E(t,c)$ for $k\ge0$. As $\zeta^{3-
 \end{equation}
 
 \subsection{Positivity}\label{ss:pos}
-We show that $I_k\ge0$ for all $k$ and that $I_0>0$ unless $\Phi=0$. As $c_0=1$, this and \eqref{eq:sumI} prove Proposition~\ref{prop:dual} for $s>3$. The functions $\beta_k$ and $\psi$ are integrable over $\R\times S$ and even in $t$. By Lemmas~\ref{lem:zonal}(b), \ref{lem:E} and~\ref{lem:positive} the transforms $\wh{(\beta_k)}_l$ are non-negative, and $\wh{(\beta_0)}_l=2\pi b_l$.
+We show that $I_k\ge0$ for all $k$ and that $I_0>0$ unless $\Phi=0$. As $c_0=1$, this and \eqref{eq:sumI} prove Proposition~\ref{prop:dual}. The functions $\beta_k$ and $\psi$ are integrable over $\R\times S$ and even in $t$. By Lemmas~\ref{lem:zonal}(b), \ref{lem:E} and~\ref{lem:positive} the transforms $\wh{(\beta_k)}_l$ are non-negative, and $\wh{(\beta_0)}_l=2\pi b_l$.
 
 \emph{Regularization.} The number $\dist((t,\omega),(t',\omega'))=(|t-t'|^2+|\omega-\omega'|^2)^{1/2}$ is a metric on $\R\times S$. For $0<\eta\le\frac14$ let $\chi_\eta(t,\omega\cdot\ee)\ge0$ be continuous, even in $t$, at most $C\eta^{-d}$, equal to $0$ if $t^2+|\omega-\ee|^2\ge\eta^2$, and with integral $1$. The convolution of functions of this kind is
 \[
@@ -737,10 +768,10 @@ So $\psi_\eta(t,c)=(2\pi|S|)^{-1}\sum_lN(l)P_l(c)\int_\R\wh\psi_l(\tau)\,\wh\chi
 \[
 I_0\ge\frac1{|S|}\sum_lN(l)\int_\R b_l(\tau)\,\wh\psi_l(\tau)\,d\tau .
 \]
-If $I_0=0$, then $b_l\wh\psi_l=0$ for all $l$, because these functions are non-negative and continuous. By Lemma~\ref{lem:positive} $\wh\psi_l=0$ on $\R\setminus\{0\}$ and by continuity on $\R$. So $\psi=0$ almost everywhere, by the uniqueness of the transform, and everywhere by continuity. As $\Phi$ is homogeneous, $\Phi=0$ on $\cT$, and since $\Phi$ is real analytic on $(0,\infty)^3$, $\Phi=0$. This proves Proposition~\ref{prop:dual} for $s>3$.
+If $I_0=0$, then $b_l\wh\psi_l=0$ for all $l$, because these functions are non-negative and continuous. By Lemma~\ref{lem:positive} $\wh\psi_l=0$ on $\R\setminus\{0\}$ and by continuity on $\R$. So $\psi=0$ almost everywhere, by the uniqueness of the transform, and by continuity everywhere except at $(0,\ee)$. As $\Phi$ is homogeneous, $\Phi=0$ on $\cT$, and since $\Phi$ is real analytic on $(0,\infty)^3$, $\Phi=0$.\qed
 
-\subsection{The case \texorpdfstring{$1<s\le3$}{1<s<=3}}\label{ss:small}
-Let $B^\sharp_x(y,z)$ be the kernel in \cite[(1.2)]{RSF} for the order $s$. It is symmetric in $y$ and $z$, homogeneous of degree $-2s$, a continuous function of $p,q,r$ for distinct points, and its vertex sum is $2(s-1)\Sigma_F$ with $F(c)=c$. On $\R\times S$, in the coordinates of Section~\ref{ss:int}, its absolute value is at most $C\varpi^{1-s}$ for $|t|\le1$ and at most $Ce^{-|t|}$ for $|t|\ge1$ \cite[Lemma~2.1]{RSF}. Its transforms are the multipliers in \cite[(1.3)]{RSF}, multiplied by $2\pi$; to see this, compare \cite[(1.5)]{RSF} with \eqref{eq:mellin} for the densities $|y|^{s-d}g(\log|y|)Y_{lm}(y/|y|)$, $g\in C_c^\infty(\R)$. By \cite[Theorem~1.2 and Corollary~1.3(a)]{RSF} these are positive for $\tau\ne0$, because $s\le3$. So we can repeat the proof with $B^\sharp$ in place of $B$, with the single function $\beta_0=B^\sharp$, and with $\varpi^{1-s}$, $s-1<d$, in place of $\varpi^{-2}$. In place of \eqref{eq:integrable} we need that $(1+\varpi^{1-s})|\psi|$ is integrable, which holds because $s-1+2\sigma_*<s-1+\delta_0=d-1$. In place of \eqref{eq:zero} we get $J(B^\sharp\Phi)=2(s-1)\,\wh\psi_1(0)=0$, and as before $J(B^\sharp\Phi)=I_0>0$ unless $\Phi=0$. For $s\le3$ only the hypotheses $\wh\psi_l\ge0$ and $\wh\psi_1(0)=0$ are used.\qed
+\subsection{Remark on the case \texorpdfstring{$1<s\le3$}{1<s<=3}}\label{ss:small}
+For $1<s\le3$ the assertion of Proposition~\ref{prop:dual} is true as well, even if $\wh\psi_l(0)=0$ is assumed only for $l=1$. This is not used elsewhere, and we only indicate the proof. It is the same as above, with a single term in \eqref{eq:sumI} and with the kernel $B^\sharp_x(y,z)$ of \cite[(1.2)]{RSF} for the order $s$ in place of $B_x(y,z)$. The vertex sum of $B^\sharp$ is $2(s-1)\Sigma_F$ with $F(c)=c$. In the coordinates of Section~\ref{ss:int} its absolute value is at most $C\varpi^{1-s}$ for $|t|\le1$ and at most $Ce^{-|t|}$ for $|t|\ge1$ \cite[Lemma~2.1]{RSF}, and $(1+\varpi^{1-s})|\psi|$ is integrable, because $s-1+2\sigma_*<s-1+\delta_0=d-1$. The transforms of $B^\sharp$ are positive for $\tau\ne0$ by \cite[Theorem~1.2 and Corollary~1.3(a)]{RSF}.
 
 \subsection*{Acknowledgments}
 The proofs in this paper were generated using Grok Bot using Grok Build.
@@ -756,11 +787,17 @@ V.~Chousionis and L.~Prat, \emph{Some Calder\'on--Zygmund kernels and their rela
 \bibitem{CPT16}
 V.~Chousionis, L.~Prat and X.~Tolsa, \emph{Square functions of fractional homogeneity and Wolff potentials}, Int. Math. Res. Not. IMRN \textbf{2016}, no.~8, 2295--2319; arXiv:1410.5272.
 
+\bibitem{DT26}
+D.~D{\fontencoding{T1}\selectfont\k{a}}browski and X.~Tolsa, \emph{The measures with $L^2$-bounded Riesz transform and the Painlev\'e problem}, Mem. Amer. Math. Soc. \textbf{321} (2026), no.~1634; arXiv:2402.08615.
+
 \bibitem{Dav91}
 G.~David, \emph{Wavelets and Singular Integrals on Curves and Surfaces}, Lecture Notes in Mathematics \textbf{1465}, Springer, Berlin, 1991.
 
 \bibitem{ENV10}
 V.~Eiderman, F.~Nazarov and A.~Volberg, \emph{Vector-valued Riesz potentials: Cartan-type estimates and related capacities}, Proc. Lond. Math. Soc. (3) \textbf{101} (2010), no.~3, 727--758; arXiv:0801.1855.
+
+\bibitem{ENV14}
+V.~Eiderman, F.~Nazarov and A.~Volberg, \emph{The $s$-Riesz transform of an $s$-dimensional measure in $\mathbb R^2$ is unbounded for $1<s<2$}, J. Anal. Math. \textbf{122} (2014), 1--23; arXiv:1109.2260.
 
 \bibitem{GS19}
 D.~Girela-Sarri\'on, \emph{Geometric conditions for the $L^2$-boundedness of singular integral operators with odd kernels with respect to measures with polynomial growth in $\mathbb R^d$}, J. Anal. Math. \textbf{137} (2019), no.~1, 339--372; arXiv:1505.07264.

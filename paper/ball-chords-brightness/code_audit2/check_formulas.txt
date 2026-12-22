@@ -1,0 +1,9 @@
+d=3 p=1  Lemma 2.2: 2.2e-16   (2.7): 1.4e-10   normal, h(N): 1.7e-11   area element: 1.1e-10
+d=3 p=2  Lemma 2.2: 2.2e-16   (2.7): 1.4e-10   normal, h(N): 1.8e-11   area element: 1.2e-10
+d=4 p=1  Lemma 2.2: 2.2e-16   (2.7): 1.8e-10   normal, h(N): 1.9e-11   area element: 1.7e-10
+d=4 p=2  Lemma 2.2: 2.5e-16   (2.7): 1.6e-10   normal, h(N): 2.5e-11   area element: 1.6e-10
+d=4 p=3  Lemma 2.2: 2.5e-16   (2.7): 1.6e-10   normal, h(N): 1.5e-11   area element: 1.7e-10
+d=5 p=2  Lemma 2.2: 2.7e-16   (2.7): 2.2e-10   normal, h(N): 1.9e-11   area element: 2.1e-10
+d=5 p=4  Lemma 2.2: 2.4e-16   (2.7): 2.1e-10   normal, h(N): 1.6e-11   area element: 2.1e-10
+d=3  (8.1) with T = grad phi x grad phi: left 0.135203  right 0.135204 (kink of |<u,.>| limits the quadrature);  mean of Y - mean of |grad phi|^2 = -5.6e-17
+d=4  (8.1) with T = grad phi x grad phi: left 0.265576  right 0.265595 (kink of |<u,.>| limits the quadrature);  mean of Y - mean of |grad phi|^2 = -4.8e-17

@@ -1,0 +1,27 @@
+controls (must be alive)
+equilateral triangle               [60, 60, 60]               alive (16 pieces)   nodes 49, linear programs 60, largest number of pieces placed 16
+kite                               [60, 90, 120, 90]          alive (12 pieces)   nodes 334, linear programs 681, largest number of pieces placed 12
+trapezoid                          [60, 60, 120, 120]         alive (12 pieces)   nodes 57, linear programs 77, largest number of pieces placed 12
+trapezoid                          [60, 90, 90, 120]          alive (12 pieces)   nodes 37, linear programs 35, largest number of pieces placed 12
+right triangle                     [30, 60, 90]               alive (12 pieces)   nodes 37, linear programs 40, largest number of pieces placed 12
+pentagons
+P2                                 [60, 90, 120, 150, 120]    dead   nodes 122, linear programs 168, largest number of pieces placed 7
+P3                                 [60, 90, 150, 120, 120]    dead   nodes 102, linear programs 172, largest number of pieces placed 4
+P4 a,b,d,e,c                       [30, 90, 135, 165, 120]    dead   nodes 143, linear programs 207, largest number of pieces placed 5
+P4 a,b,e,d,c                       [30, 90, 165, 135, 120]    dead   nodes 138, linear programs 199, largest number of pieces placed 5
+P4 a,b,e,c,d                       [30, 90, 165, 120, 135]    dead   nodes 47, linear programs 69, largest number of pieces placed 5
+P4 a,b,d,c,e                       [30, 90, 135, 120, 165]    dead   nodes 24, linear programs 29, largest number of pieces placed 3
+P1 with y = 121, ..., 179: 59 cases, alive: 0, largest number of pieces placed 3
+other orders of the same angles (excluded by Lemma 4.3)
+P4 a,b,c,d,e                       [30, 90, 120, 135, 165]    dead   nodes 21, linear programs 22, largest number of pieces placed 3
+P4 a,b,c,e,d                       [30, 90, 120, 165, 135]    dead   nodes 129, linear programs 175, largest number of pieces placed 7
+quadrilaterals of Section 3
+60,60,90,150                       [60, 60, 90, 150]          dead   nodes 26, linear programs 20, largest number of pieces placed 2
+60,90,60,150                       [60, 90, 60, 150]          dead   nodes 11, linear programs 4, largest number of pieces placed 1
+60,40,160,100                      [60, 40, 160, 100]         dead   nodes 29, linear programs 27, largest number of pieces placed 3
+60,150,30,120 (3.1, not local)     [60, 150, 30, 120]         alive (12 pieces)   nodes 46, linear programs 20, largest number of pieces placed 12
+all pentagons and 3.2, 3.3 dead: True
+
+real	0m25.419s
+user	0m12.504s
+sys	0m0.224s

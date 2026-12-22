@@ -1,0 +1,15 @@
+Rerun of the programs of the constructor (22 December 2026, 09:01-09:08 PT)
+d=3 near region s0=0.05 lam0=0.02: VERIFIED {'I.2': 2.7647, 'I.4': 0.5992, 'I.1': -9.4046, 'I.3': -9.8383}
+d=4 near region s0=0.05 lam0=0.02: VERIFIED {'I.2': 3.5186, 'I.4': 0.8055, 'I.1': -13.1629, 'I.3': -13.8922}
+d=5 near region s0=0.05 lam0=0.02: VERIFIED {'I.2': 4.1622, 'I.4': 0.8411, 'I.1': -16.595, 'I.3': -17.7901}
+d=6 near region s0=0.05 lam0=0.02: VERIFIED {'I.2': 4.7227, 'I.4': 0.7452, 'I.1': -19.6281, 'I.3': -21.4561}
+d=7 near region s0=0.05 lam0=0.02: VERIFIED {'I.2': 5.2141, 'I.4': 0.5326, 'I.1': -22.159, 'I.3': -24.8131}
+d=8 near region s0=0.05 lam0=0.02: VERIFIED {'I.2': 5.6457, 'I.4': 0.2101, 'I.1': -24.1325, 'I.3': -27.8026}
+d=9 near region s0=0.03 lam0=0.02: VERIFIED {'I.2': 6.2033, 'I.4': 1.0203, 'I.1': -28.1395, 'I.3': -32.5368}
+d=3 far region: VERIFIED
+d=4 far region: VERIFIED
+d=5 far region: VERIFIED
+d=6 far region: VERIFIED
+d=7 far region: VERIFIED
+d=8 far region: VERIFIED
+d=9 far region: VERIFIED

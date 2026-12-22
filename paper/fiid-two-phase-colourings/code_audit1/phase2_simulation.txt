@@ -1,8 +1,32 @@
-d=7 q=3 n=200000 seed=1 power=3: density of I 0.2984, average degree of F 4.0223, available after 100 rounds 0.0059
+d=7 q=3 n=200000 seed=1 power=3 alpha=0.01 rounds=100: density of I 0.2984, average degree of F 4.0223, available after the rounds 0.0059
    vertices of F: 140313; forced: 0.7340 of F; largest chain: 1230; vertices without a colour: 1; monochromatic edges: 0
-d=7 q=3 n=1000000 seed=2 power=3: density of I 0.2985, average degree of F 4.0210, available after 100 rounds 0.0058
+d=7 q=3 n=1000000 seed=2 power=3 alpha=0.01 rounds=100: density of I 0.2985, average degree of F 4.0210, available after the rounds 0.0058
    vertices of F: 701474; forced: 0.7317 of F; largest chain: 1041; vertices without a colour: 2; monochromatic edges: 0
-d=10 q=4 n=200000 seed=3 power=3: density of I 0.2496, average degree of F 6.6732, available after 100 rounds 0.0043
+d=10 q=4 n=200000 seed=3 power=3 alpha=0.01 rounds=100: density of I 0.2496, average degree of F 6.6732, available after the rounds 0.0043
    vertices of F: 150073; forced: 0.6668 of F; largest chain: 2611; vertices without a colour: 5; monochromatic edges: 0
-d=10 q=4 n=1000000 seed=4 power=3: density of I 0.2495, average degree of F 6.6756, available after 100 rounds 0.0043
+d=10 q=4 n=1000000 seed=4 power=3 alpha=0.01 rounds=100: density of I 0.2495, average degree of F 6.6756, available after the rounds 0.0043
    vertices of F: 750503; forced: 0.6673 of F; largest chain: 7908; vertices without a colour: 5; monochromatic edges: 0
+d=8 q=3 n=200000 seed=5 power=3 alpha=0.01 rounds=100: density of I 0.2799, average degree of F 4.8910, available after the rounds 0.0053
+   vertices of F: 144027; forced: 0.8369 of F; largest chain: 98793; vertices without a colour: 5458; monochromatic edges: 0
+d=8 q=3 n=800000 seed=6 power=3 alpha=0.01 rounds=100: density of I 0.2800, average degree of F 4.8887, available after the rounds 0.0051
+   vertices of F: 575990; forced: 0.8358 of F; largest chain: 392868; vertices without a colour: 21919; monochromatic edges: 0
+d=11 q=4 n=200000 seed=7 power=3 alpha=0.01 rounds=100: density of I 0.2369, average degree of F 7.5857, available after the rounds 0.0040
+   vertices of F: 152626; forced: 0.7601 of F; largest chain: 82031; vertices without a colour: 3498; monochromatic edges: 0
+d=11 q=4 n=800000 seed=8 power=3 alpha=0.01 rounds=100: density of I 0.2371, average degree of F 7.5808, available after the rounds 0.0039
+   vertices of F: 610299; forced: 0.7569 of F; largest chain: 329638; vertices without a colour: 13962; monochromatic edges: 0
+d=8 q=3 n=200000 seed=9 power=1 alpha=0.01 rounds=100: density of I 0.2802, average degree of F 4.8856, available after the rounds 0.0050
+   vertices of F: 143957; forced: 0.8357 of F; largest chain: 98038; vertices without a colour: 5515; monochromatic edges: 0
+d=8 q=3 n=200000 seed=10 power=6 alpha=0.01 rounds=100: density of I 0.2803, average degree of F 4.8849, available after the rounds 0.0053
+   vertices of F: 143948; forced: 0.8361 of F; largest chain: 98664; vertices without a colour: 5370; monochromatic edges: 0
+d=8 q=3 n=200000 seed=11 power=3 alpha=0.002 rounds=700: density of I 0.2863, average degree of F 4.7916, available after the rounds 0.0010
+   vertices of F: 142750; forced: 0.8326 of F; largest chain: 93905; vertices without a colour: 4680; monochromatic edges: 0
+d=8 q=3 n=200000 seed=12 power=6 alpha=0.002 rounds=700: density of I 0.2863, average degree of F 4.7913, available after the rounds 0.0011
+   vertices of F: 142746; forced: 0.8323 of F; largest chain: 93972; vertices without a colour: 4540; monochromatic edges: 0
+d=11 q=4 n=200000 seed=13 power=1 alpha=0.01 rounds=100: density of I 0.2375, average degree of F 7.5735, available after the rounds 0.0041
+   vertices of F: 152497; forced: 0.7568 of F; largest chain: 83632; vertices without a colour: 3506; monochromatic edges: 0
+d=11 q=4 n=200000 seed=14 power=6 alpha=0.01 rounds=100: density of I 0.2374, average degree of F 7.5759, available after the rounds 0.0039
+   vertices of F: 152523; forced: 0.7566 of F; largest chain: 81944; vertices without a colour: 3376; monochromatic edges: 0
+d=11 q=4 n=200000 seed=15 power=3 alpha=0.002 rounds=700: density of I 0.2426, average degree of F 7.4760, available after the rounds 0.0008
+   vertices of F: 151473; forced: 0.7531 of F; largest chain: 81025; vertices without a colour: 2848; monochromatic edges: 0
+d=11 q=4 n=200000 seed=16 power=6 alpha=0.002 rounds=700: density of I 0.2432, average degree of F 7.4654, available after the rounds 0.0007
+   vertices of F: 151363; forced: 0.7517 of F; largest chain: 80654; vertices without a colour: 2766; monochromatic edges: 0

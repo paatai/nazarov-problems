@@ -15,7 +15,7 @@ Curated by Paata Ivanisvili
 | `blind_statements_A.md` | 4626059b1dd3c96369a2f22bb6936656 | Claims 1–4 |
 | `blind_statements_A2.md` | 8d5873e8c4ff367c4cfebd66435a5a4f | Claims 5, 6 |
 | `blind_reconstruction_A.md` | 915bdca1b3c8a92843093df17f92c666 | own complete proofs of Claims 1–4; code in `code_blind_A/` |
-| `blind_reconstruction_A2.md` | 3c874814ce5acedacb59312eb55777ae (state of 09:17; remarks outside the claims were still being added, see Section 6) | own complete proofs of Claims 5, 6; code in `code_blind_A2/` |
+| `blind_reconstruction_A2.md` | 2b1591f70b6a7d7d0cb287dd138cdc43 (closed 09:21) | own complete proofs of Claims 5, 6; code in `code_blind_A2/` |
 
 Notation: A_K, M_K, P_K are the volumes of the section through the origin, of the largest parallel section, and of the projection, in the direction u; the origin is an interior point of K.
 
@@ -33,7 +33,7 @@ Recorded statements (names as on the sheet):
 | Hostile audit A | 07:07–07:49 | all claims VALID, no gap; three fixes of the text for the sheet (F1–F3) |
 | Blind reconstruction A, level 1 | 07:12–08:55 | Claims 1–4 VALID, own complete proofs, no correction of the statements |
 | Hostile audit A2 | 08:08–08:25 | all claims VALID, no gap, no fix |
-| Blind reconstruction A2, level 1 | 08:51–09:12, report completed 09:17 | Claims 5, 6 VALID, own complete proofs, no correction of the statements |
+| Blind reconstruction A2, level 1 | 08:51–09:12, report closed 09:21 | Claims 5, 6 VALID, own complete proofs, no correction of the statements |
 | Third reading, when recording | 09:08–09:19 | both blind reports read; no gap; see below |
 
 **The proofs are different.**
@@ -79,6 +79,6 @@ The recorder ran the same program for d = 6 independently (version md5 d600df133
 
 * The conclusion φ = const for *even* φ in (A4) (remark in `blind_reconstruction_A.md`, Section 2, and in the draft of the paper; the same proof).
 * (A3) for k = (d−1)/2, d odd (Remark 7.1 in the draft of `paper/ball-chords-brightness`).
-* (A2) without the additional condition for d = 7, …, 10. `blind_reconstruction_A2.md` says in Section 0 that the condition is not needed for small d ≥ 7. When this was recorded, the statement rested on floating-point computations (its Section 4); a rigorous run for d = 7 was in progress. It would be a new claim, which needs its own audit. For large d that method needs a condition of this kind as well.
+* **(A2) for d = 7 without the additional condition.** `blind_reconstruction_A2.md`, Section 4, proves this with the program of its Section 3 (`code_blind_A2/dim7_all_M.txt`: 18 intervals, complete, no gaps, largest quotient 0.992; finished at 09:21, after the sheet was recorded). It is a new claim of one author. It was not among the statements that were audited, and it needs its own audit before it can go on the sheet. For d = 8, 9, 10 there is floating-point evidence only; for large d that method needs a condition of this kind as well.
 
-Recorded 22 December 2026, 09:19 PT: sheet N110 (head, previous results, "Our progress": Part A new, Part B as before), `catalog/openness/D_convex.md`, index entry, entries for `PROGRESS.md` and `catalog/recheck/LOG.md`.
+Recorded 22 December 2026, 09:19 PT (this file completed at 09:21): sheet N110 (head, previous results, "Our progress": Part A new, Part B as before), `catalog/openness/D_convex.md`, index entry, entries for `PROGRESS.md` and `catalog/recheck/LOG.md`.

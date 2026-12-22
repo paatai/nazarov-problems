@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+# python3 joint_search.py 240 1 (22 December 2026, 07:56 PT)
+5282 joint runs (seed 1, 240 s). Largest log cost - log D:
+  +0.000000  M = 3.372 n = 7 grid 8 K = [1, 2, 3, 4, 5, 6, 7], masses (index on the grid, mass) [(5, 3.372)]
+  +0.000000  M = 4.217 n = 6 grid 8 K = [1, 2, 3, 4, 5, 6], masses (index on the grid, mass) [(7, 4.217)]
+  +0.000000  M = 1.612 n = 7 grid 8 K = [1, 2, 3, 4, 5, 6, 7], masses (index on the grid, mass) [(6, 1.612)]
+  +0.000000  M = 2.982 n = 4 grid 6 K = [1, 2, 3, 4], masses (index on the grid, mass) [(4, 2.982)]
+  +0.000000  M = 0.699 n = 4 grid 12 K = [1, 2, 3, 4], masses (index on the grid, mass) [(8, 0.699)]
+  +0.000000  M = 1.301 n = 5 grid 8 K = [1, 2, 3, 4, 5], masses (index on the grid, mass) [(6, 1.301)]
+  +0.000000  M = 3.207 n = 4 grid 6 K = [1, 2, 3, 4], masses (index on the grid, mass) [(2, 3.207)]
+  +0.000000  M = 1.648 n = 5 grid 8 K = [1, 2, 3, 4, 5], masses (index on the grid, mass) [(0, 1.648)]

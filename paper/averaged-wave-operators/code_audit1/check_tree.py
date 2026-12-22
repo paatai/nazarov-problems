@@ -1,7 +1,7 @@
 # Curated by Paata Ivanisvili
 # Sections 11-14 of the paper on a finite tree (own code, evidence only).
 # Points: words of length D over {0,1,2,3}, equal masses 4^-D. The series for x, g, h, a are cut off after D terms.
-# (1) formula (11.5) for k is checked against the definition (11.4) for a random family z;
+# (1) formula (11.4) for k is checked against the definition (11.3) for a random family z;
 # (2) the equations E_n s_n = E_n s*_n = 0, n <= D, are solved by Newton's method (minimum norm steps) with start z^0;
 #     then ||z-z^0||, the exact cancellation (13.3), the rank of the commutator, the norm of X and the mean of D_N are computed;
 # (3) the mean of (D_N 1,1) over one period of log N is compared with pi/16 * (-11/9) / E xi_1 * (number of levels per unit of log N),
@@ -32,7 +32,7 @@ def kernel(z, T):                                                      # z: arra
     with np.errstate(all='ignore'): K = k / (2 * np.sin((x[:, None] - x[None, :]) / 2))
     np.fill_diagonal(K, 0); return k, K, a, g, h
 
-def expansion(z, T, i, j):                                             # right-hand side of (11.5)
+def expansion(z, T, i, j):                                             # right-hand side of (11.4)
     words, rho, G, P, pre, x, ell, ks = T; D = P.shape[1]; l = ell[i, j]; v = pre[i, l - 1]
     def parts(p):
         r = c = al = si = 0.; hh = []
@@ -54,7 +54,7 @@ def residual(z, T):
 rng = np.random.default_rng(5)
 T = tree(3, 0.005); z = z0 + rng.uniform(-.3, .3, (len(T[0]), 12)); k = kernel(z, T)[0]
 dev = max(abs(k[i, j] - expansion(z, T, i, j)) / max(1e-12, abs(k[i, j])) for i, j in (rng.integers(0, 64, 2) for _ in range(300)) if i != j)
-print(f"(1) formula (11.5): largest relative deviation {dev:.1e}")
+print(f"(1) formula (11.4): largest relative deviation {dev:.1e}")
 
 D = int(sys.argv[1]) if len(sys.argv) > 1 else 3
 for kap in (3e-3, 1e-3, 3e-4, 1e-4):          # smaller kappa: the differences at the third level (scale kappa^3) are lost in double precision

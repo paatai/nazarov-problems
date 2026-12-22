@@ -1,0 +1,221 @@
+--- a/main.tex
++++ b/main.tex
+@@ -59,7 +59,7 @@
+ \keywords{Square function, singular integral, Riesz transform, Wolff energy, rectifiability, positive definite kernel, three-point kernel, symmetrization, non-doubling measure}
+ 
+ \begin{abstract}
+-Let $1<s<d$, and let $\mu$ be a locally finite measure without atoms on $\mathbb R^d$. Jaye, Nazarov and Tolsa proved that the following conditions are equivalent: (i) all singular integrals with smooth odd $s$-dimensional kernels are bounded on $L^2(\mu)$; (ii) those with the kernels $\psi(|x|)\,x|x|^{-s-1}$ are bounded; (iii) the square function formed with smooth truncations of the $s$-dimensional Riesz kernel is bounded on $L^2(\mu)$. Their proof goes through a bound for the Wolff energy or the Jones energy of $\mu$, and they remark that proofs of (iii)$\Rightarrow$(ii) or (ii)$\Rightarrow$(i) that avoid the energies appear to be non-trivial. We give such proofs if $\min(s,d-s)\le13$ or $d\le51$, and for integers $s$ if $d\le53$; in these cases the boundedness of the $s$-Riesz transform alone implies (i). The proof starts from a representation of $\int|R^s\mu|^2\,d\mu$ by a quadratic form with three points of the measure that is a sum of squares. We call $(s,d)$ positive if there is such a form. We prove that the Fourier transform turns a form for $(s,d)$ into one for $(d-s,d)$, and we obtain all the pairs above from fourteen explicit forms, whose positivity is verified in exact arithmetic. We also prove that there are no such forms if $s\ge62$ and $d-s\ge36$, or if $s\ge32$ and $d-s\ge60$. For positive pairs we obtain the conjecture of Mateu, Prat and Verdera on measures with bounded $s$-Riesz transform for non-integer $s$, and the rectifiability of sets of finite $\mathcal H^n$ measure with bounded $n$-Riesz transform. Finally, for all non-integer $s\in(0,d)$ we give a short proof without compactness of the theorem of Jaye, Nazarov and Tolsa that the square function controls the Wolff energy.
++Let $1<s<d$, and let $\mu$ be a locally finite measure without atoms on $\mathbb R^d$. Jaye, Nazarov and Tolsa proved that the following conditions are equivalent: (i) all singular integrals with smooth odd $s$-dimensional kernels are bounded on $L^2(\mu)$; (ii) those with the kernels $\psi(|x|)\,x|x|^{-s-1}$ are bounded; (iii) the square function formed with smooth truncations of the $s$-dimensional Riesz kernel is bounded on $L^2(\mu)$. Their proof goes through a bound for the Wolff energy or the Jones energy of $\mu$, and they remark that proofs of (iii)$\Rightarrow$(ii) or (ii)$\Rightarrow$(i) that avoid the energies appear to be non-trivial. We give such proofs if $\min(s,d-s)\le14$ or $d\le58$, and for integers $s$ if $d\le59$; in these cases the boundedness of the $s$-Riesz transform alone implies (i). The proof starts from a representation of $\int|R^s\mu|^2\,d\mu$ by a quadratic form with three points of the measure that is a sum of squares. We call $(s,d)$ positive if there is such a form. We prove that the Fourier transform turns a form for $(s,d)$ into one for $(d-s,d)$, and we obtain all the pairs above from eight explicit forms and finite computations in exact arithmetic. We also prove that there are no such forms if $s\ge62$ and $d-s\ge36$, or if $s\ge32$ and $d-s\ge60$. For positive pairs we obtain the conjecture of Mateu, Prat and Verdera on measures with bounded $s$-Riesz transform for non-integer $s$, and the rectifiability of sets of finite $\mathcal H^n$ measure with bounded $n$-Riesz transform. Finally, for all non-integer $s\in(0,d)$ we give a short proof without compactness of the theorem of Jaye, Nazarov and Tolsa that the square function controls the Wolff energy.
+ \end{abstract}
+ 
+ \maketitle
+@@ -120,26 +120,19 @@
+ \end{enumerate}
+ \end{definition}
+ 
+-The kernel $T_s$ itself satisfies (A1), but not (A2); its form is $|\Kf_s*\nu(x)|^2$, and it gives nothing new. The explicit kernel in \cite[(1.2)]{RSF}, divided by $2(s-1)$, is a kernel $B^\sharp$ that satisfies (A1) and (A2) for all $1<s<d$. Its multipliers are non-negative if and only if $\min(s,d-s)\le s_d$, where $s_d=\infty$ for $d\le11$ and $s_d\in(3,6)$ decreases to $3$ for $d\ge12$ \cite[Theorem~1.2 and Corollary~1.3]{RSF}; these pairs are called \emph{good}. If $\min(s,d-s)<s_d$, then $B^\sharp$ satisfies (A3) \cite[proof of Lemma~4.5]{RSF}, so $(s,d)$ is positive. The first theorem gives more pairs. Let $\Sigma$ be the set of the $26$ pairs
+-\begin{equation}\label{eq:Sigma}
+-\begin{gathered}
+-(15,56),\ (17,56),\ (19,56),\ (21,53),\ (23,53),\ \dots,\ (35,53),\ (37,53),\ (43,57),\\
+-(41,56),\ (39,56),\ (37,56),\ (32,53),\ (30,53),\ \dots,\ (18,53),\ (16,53),\ (14,57);
+-\end{gathered}
+-\end{equation}
+-in the first row the numbers $s$ with $d=53$ are odd, and the pairs in the second row are $(d-s,d)$ for the pairs $(s,d)$ in the first row.
++The kernel $T_s$ itself satisfies (A1), but not (A2); its form is $|\Kf_s*\nu(x)|^2$, and it gives nothing new. The explicit kernel in \cite[(1.2)]{RSF}, divided by $2(s-1)$, is a kernel $B^\sharp$ that satisfies (A1) and (A2) for all $1<s<d$. Its multipliers are non-negative if and only if $\min(s,d-s)\le s_d$, where $s_d=\infty$ for $d\le11$ and $s_d\in(3,6)$ decreases to $3$ for $d\ge12$ \cite[Theorem~1.2 and Corollary~1.3]{RSF}; these pairs are called \emph{good}. If $\min(s,d-s)<s_d$, then $B^\sharp$ satisfies (A3) \cite[proof of Lemma~4.5]{RSF}, so $(s,d)$ is positive. The first theorem gives more pairs.
+ 
+ \begin{theorem}\label{thm:range}
+ Let $1<s<d$. The pair $(s,d)$ is positive in each of the following cases.
+ \begin{enumerate}
+-\item[(a)] $\min(s,d-s)\le13$.
+-\item[(b)] $d\le51$.
+-\item[(c)] $s$ is an integer and $d\le53$.
+-\item[(d)] There is a pair $(s_1,d_1)\in\Sigma$ such that either $s=s_1$ and $d\le d_1$, or $s\le s_1-1$ and $d-s\le d_1-s_1$.
++\item[(a)] $\min(s,d-s)\le14$.
++\item[(b)] $d\le58$.
++\item[(c)] $s$ is an integer and $d\le59$.
++\item[(d)] $s$ is an odd integer and $d=60$.
+ \end{enumerate}
+ \end{theorem}
+ 
+-The proof uses fourteen explicit kernels, whose positivity is a finite number of statements on polynomials with rational coefficients; they are verified in exact arithmetic (Section~\ref{s:cert}). All other pairs are obtained from these by integration over additional variables and by the following duality. Let $\Kf_s$ and $\Kf_{d-s}$ be the Riesz kernels of order $s$ and $d-s$; up to a constant factor each is the Fourier transform of the other. A kernel is called \emph{regular} if its derivatives have the size that one expects from (A2); see Definition~\ref{def:regular}.
++The proof uses eight explicit kernels. What has to be known about them is a finite number of statements on polynomials with rational coefficients; they are verified in exact arithmetic (Section~\ref{s:cert}). All pairs are obtained from these kernels by integration over additional variables and by the following duality. Let $\Kf_s$ and $\Kf_{d-s}$ be the Riesz kernels of order $s$ and $d-s$; up to a constant factor each is the Fourier transform of the other. A kernel is called \emph{regular} if its derivatives have the size that one expects from (A2); see Definition~\ref{def:regular}.
+ 
+ \begin{theorem}\label{thm:duality}
+ Let $1<\kappa<d-1$ and $s=d-\kappa$. Let $B$ be a regular kernel of order $\kappa$ that satisfies \textup{(A1)} and \textup{(A3)} in $\R^d$, with multipliers $b_l$. Then the Fourier transform in $\R^d\times\R^d$ of the function $(y,z)\mapsto B(|y|^2,|z|^2,|y-z|^2)$ is, up to a constant factor and the change of the sign of one variable, of the form $B^*(|\eta|^2,|\zeta|^2,|\eta-\zeta|^2)$ with a regular kernel $B^*$ of order $s$ that satisfies \textup{(A1)} and \textup{(A3)} in $\R^d$. Its multipliers are
+@@ -224,7 +217,7 @@
+ As far as we know, the following is new: Theorems~\ref{thm:range} and~\ref{thm:conseq} for the pairs that are not good; Theorems~\ref{thm:duality}, \ref{thm:limit} and~\ref{thm:ineq}, and with the last one the direct proofs of (iii)$\Rightarrow$(i) and (ii)$\Rightarrow$(i) for $s>1$; and the proof of Theorem~\ref{thm:nonint}, in which all scales are compared through the number of the eigenvalues of $\Xi_t(x)$ near $1$ (see below), without a condition on the density.
+ 
+ \subsection{Idea of the proofs}\label{ss:idea}
+-\emph{Positive kernels.} If a kernel $B$ is a finite sum of monomials $P^aQ^bR^c$, then its multipliers are finite sums of products of Gamma functions, and for integer exponents they are a common positive factor times a polynomial in $l(l+d-2)$ and $\tau^2$. Integration over additional variables, $B(P,Q,R)\mapsto\iint B(P+|a|^2,Q+|b|^2,R+|a-b|^2)$ with a suitable measure on the pairs $(a,b)$, lowers the order and the dimension by a real number $j\ge1$ and an integer $\ge j$. With the duality, one kernel of order $13$ that is positive in all high dimensions gives all pairs with $\min(s,d-s)\le13$.
++\emph{Positive kernels.} If a kernel $B$ is a finite sum of monomials $P^aQ^bR^c$, then its multipliers are finite sums of products of Gamma functions, and for integer exponents they are a common positive factor times a polynomial in $l(l+d-2)$ and $\tau^2$. Integration over additional variables, $B(P,Q,R)\mapsto\iint B(P+|a|^2,Q+|b|^2,R+|a-b|^2)$ with a suitable measure on the pairs $(a,b)$, lowers the order and the dimension by a real number $j\ge1$ and an integer $\ge j$. There is a kernel of order $15$ that becomes positive in all dimensions when it is integrated over one additional variable; with the duality this gives all pairs with $\min(s,d-s)\le14$. The other pairs come from kernels of the odd orders $15,17,\dots,45$ in dimension $60$.
+ 
+ \emph{Limits.} If $\Phi$ is a symmetric function on $\cT$, homogeneous of degree $-(d-s)$, whose multipliers are positive except for one zero at the place where $T_s$ lives, then integration of $B$ against $\Phi$ shows that $T_s$ is the only positive semi-definite kernel with $\Cyc B=\Cyc T_s$. Such functions $\Phi$ exist for $(s,d)=(61,97)$ and $(31,91)$.
+ 
+@@ -237,7 +230,7 @@
+ \emph{Non-integer $s$.} Let $\alpha(x,t)$ be a smooth version of $\nu(B(x,t))t^{-s}$. Its logarithmic derivative is $\tr \Xi_t(x)-s$ with a matrix $\Xi_t(x)\ge0$, and $I-\Xi_t$ is, up to a factor, the derivative of $R_t\nu$. If $R_t\nu$ is small near $x$, then every direction that $\nu$ has near $x$ at much smaller scales is an eigenvector of $\Xi_t(x)$ with eigenvalue close to $1$. So $\nu$ has an integer dimension near $x$, and if $s$ is not an integer, then the density increases or decreases geometrically and can be absorbed.
+ 
+ \subsection{What stays open}\label{ss:open}
+-Pairs that are not listed in Theorem~\ref{thm:range} satisfy $s>13$, $d-s>13$ and $d\ge52$; the first integer pairs among them are $d=54$, $20\le s\le34$. The numbers in Theorem~\ref{thm:range} reflect the computations that we have made; we do not claim that they are optimal. For the pairs in Theorem~\ref{thm:limit} there is no positive kernel; for the others we do not know. For all pairs that are not listed, integer or not, proofs of (iii)$\Rightarrow$(ii) or (ii)$\Rightarrow$(i) that avoid the energies are open. For integers $s$ and general measures we also know no proof without compactness. The statements of Theorem~\ref{thm:conseq} are open for these pairs, too. For integers $s$ special cases of (c) and (d) are known, see \cite[Sections~1.7 and~1.8]{RSF}. For non-integer $s$ the condition \eqref{eq:wolff} is known to hold if all singular integrals with homogeneous odd kernels of degree $-s$ are bounded on $L^2(\mu)$ \cite{HKW}. Theorem~\ref{thm:limit} does not exclude kernels whose form is non-negative only for (positive) measures, nor arguments with more than three points.
++Pairs that are not listed in Theorem~\ref{thm:range} satisfy $s>14$, $d-s>14$ and $d\ge59$; the first integer pairs among them are $d=60$, $s=16,18,\dots,44$. The numbers in Theorem~\ref{thm:range} reflect the computations that we have made; we do not claim that they are optimal, and other kernels of the same kind give some further pairs. For the pairs in Theorem~\ref{thm:limit} there is no positive kernel; for most of the others we do not know. For all pairs that are not listed, integer or not, proofs of (iii)$\Rightarrow$(ii) or (ii)$\Rightarrow$(i) that avoid the energies are open. For integers $s$ and general measures we also know no proof without compactness. The statements of Theorem~\ref{thm:conseq} are open for these pairs, too. For integers $s$ special cases of (c) and (d) are known, see \cite[Sections~1.7 and~1.8]{RSF}. For non-integer $s$ the condition \eqref{eq:wolff} is known to hold if all singular integrals with homogeneous odd kernels of degree $-s$ are bounded on $L^2(\mu)$ \cite{HKW}. Theorem~\ref{thm:limit} does not exclude kernels whose form is non-negative only for (positive) measures, nor arguments with more than three points.
+ 
+ \subsection{Plan of the paper}
+ Sections~\ref{s:kernels}--\ref{s:cert} contain the kernels, the change of dimension, the duality and the proof of Theorem~\ref{thm:range}. Theorem~\ref{thm:limit} is proved in Section~\ref{s:limit} and Theorem~\ref{thm:conseq} in Section~\ref{s:conseq}. Sections~\ref{s:averages}--\ref{s:scales} contain the proof of Theorem~\ref{thm:ineq}, which uses only Definition~\ref{def:positive} and Section~\ref{ss:mult}. Section~\ref{s:nonint} is independent of the other sections. Sections and theorems of \cite{RSF,SFD} are quoted from these papers; for papers with an arXiv number, theorems, sections and pages are quoted from the arXiv version.
+@@ -538,6 +531,7 @@
+ 
+ \section{The certificates, and the proof of Theorem \texorpdfstring{\ref{thm:range}}{1.2}}\label{s:cert}
+ 
++\subsection{A criterion in a fixed dimension}
+ \begin{proposition}\label{prop:criterion}
+ Let $s\ge3$ be an odd integer, $h=\frac{s+1}2$, and let $d>s$ be an integer. Let $B$ be a monomial kernel of order $s$ with integer exponents $\ge-K$, where $K$ is an integer with $h\le K<\frac d2$. Suppose that \textup{(C1)} and \textup{(C2)} hold and that
+ \begin{enumerate}
+@@ -550,45 +544,125 @@
+ (A1) follows from (C1), and $B$ is regular by Lemma~\ref{lem:regular}. For (A3) let $t=\frac\tau2\ne0$. By Corollary~\ref{cor:pol} $b_l(\tau)=c\,t^2|\phi_{-K}(t)|^2\cP_1(\Lambda_l,t^2)$ with $c>0$. For fixed $l$ the polynomial $\cP_1(\Lambda_l,\cdot)$ is positive on $[0,\infty)$, so it is bounded below by a positive constant. The function $\phi_{-K}$ has no zeros on $\R\setminus\{0\}$; it is continuous there, it has a limit $\neq0$ or a pole at $0$, and $|\phi_{-K}(t)|\ge c_l|t|^{-N}$ for $|t|\ge1$ by Stirling's formula. This gives the lower bound for all $l$. For $l=1$ the number $\frac{l+s}2-K=h-K$ is an integer $\le0$, so $\Gamma(h-K+it)$ has a pole at $t=0$, and $t^2|\phi_{-K}(t)|^2\ge c>0$ for $|t|\le1$. This gives the lower bound for $b_1$.
+ \end{proof}
+ 
+-\begin{proposition}[computer-assisted]\label{prop:cert}
+-\textup{(a)} There is a monomial kernel of order $13$ with rational coefficients and integer exponents in $[-9,2]$, with $52$ terms, that satisfies the hypotheses of Proposition~\textup{\ref{prop:criterion}} with $K=9$ for all integers $d\ge19$. \textup{(b)} For each of the $13$ pairs $(s_1,d_1)$ in the first row of \eqref{eq:Sigma} there is a monomial kernel of order $s_1$ with rational coefficients and integer exponents, with at most $153$ terms, that satisfies the hypotheses of Proposition~\textup{\ref{prop:criterion}} with $K=h$ for $d=d_1$.
++\subsection{Order \texorpdfstring{$14$}{14} in all dimensions}\label{ss:order14}
++We do not know a kernel of order $15$ that satisfies (A3) in all dimensions. But there is a kernel $B'$ of order $15$ such that the kernel \eqref{eq:descent} of order $14$, formed with $j=1$, satisfies (A3) in all dimensions. To see this we use the expansion in powers of $P+Q-R$. For a kernel $B$ of order $s$ let
++\[
++\beta_B(w,X)=B(e^w,e^{-w},2\cosh w-X)\qquad\bigl(w\in\R,\ |X|\le2,\ (w,X)\ne(0,2)\bigr),
++\]
++so $k_B(w,\gamma)=\beta_B(w,2\gamma)$. We write $(c)_i=c(c+1)\cdots(c+i-1)$.
++
++\begin{lemma}\label{lem:powers}
++Let $B$ be a kernel of order $s>1$ with \textup{(A2)}. Suppose that there are even functions $\beta_n\in L^1(\R)$ with $\sum_{n\ge0}\varrho^n\|\beta_n\|_{L^1(\R)}<\infty$ for every $\varrho<2$ and $\beta_B(w,X)=\sum_{n\ge0}\beta_n(w)X^n$ for almost all $w$ and all $X\in(-2,2)$. Let $m_n(\tau)=\int\beta_n(w)e^{-i\tau w}\,dw$. If $m_n(\tau)\ge0$ for all $n\ge0$ and $\tau\in\R$, then for every integer $d>s$ the multipliers of $B$ in $\R^d$ satisfy
++\begin{equation}\label{eq:powers}
++b_l(\tau)\ge\pi^{\frac d2-1}\,\frac{(l+2k)!}{k!\,\Gamma(l+k+\frac d2)}\,m_{l+2k}(\tau)\qquad(l,k\ge0,\ \tau\in\R).
++\end{equation}
++\end{lemma}
++
++\begin{proof}
++For $0<\vartheta<1$ let $B^\vartheta(P,Q,R)=B(P,Q,R_\vartheta)$ with $R_\vartheta=P+Q-\vartheta(P+Q-R)$. As $\cT$ is the set of all $P,Q,R>0$ with $|P+Q-R|\le2(PQ)^{1/2}$, we have $(P,Q,R_\vartheta)\in\cT$. Moreover $R_\vartheta\ge\min(R,P+Q)\ge\frac12R$ and $\max(P,Q)\ge\frac14\MM^2$. So $|B^\vartheta|\le C\MM^{-s-1}\mm^{1-s}$, where $C$ does not depend on $\vartheta$, and by \eqref{eq:kint} and dominated convergence the multipliers $b_l^\vartheta$ of $B^\vartheta$ converge to $b_l$ as $\vartheta\to1$. On the other hand $k_{B^\vartheta}(w,\gamma)=\beta_B(w,2\vartheta\gamma)=\sum_n\beta_n(w)(2\vartheta\gamma)^n$. By Rodrigues' formula $\int_S(2\omega\cdot e)^nP_l(\omega\cdot e)\,d\sigma(\omega)$ is $2\pi^{d/2}\,n!\,\bigl(k!\,\Gamma(l+k+\frac d2)\bigr)^{-1}$ if $n=l+2k$ with an integer $k\ge0$, and it is $0$ for all other $n$. So \eqref{eq:multdef} gives
++\[
++b_l^\vartheta(\tau)=\pi^{\frac d2-1}\sum_{k\ge0}\frac{(l+2k)!}{k!\,\Gamma(l+k+\frac d2)}\,\vartheta^{l+2k}\,m_{l+2k}(\tau).
++\]
++All terms are non-negative. We keep one of them and let $\vartheta\to1$.
++\end{proof}
++
++\begin{lemma}\label{lem:monopowers}
++Let $B$ be a monomial kernel of order $s>1$ that satisfies \textup{(C2)} and whose exponents are integers $\ge-K$, where $K\ge1$.
++\begin{enumerate}
++\item[(a)] We have $\beta_B(w,X)=\sum_{n\ge0}\beta_n(w)X^n$ for $w\in\R$ and $|X|<2$ with even continuous functions $\beta_n$, and $\sum_{n\ge0}\varrho^n|\beta_n(w)|\le C(2-\varrho)^{-K}e^{-|w|}$ for $0\le\varrho<2$.
++\item[(b)] Let $m_n$ be as in Lemma~\textup{\ref{lem:powers}}, $z_n=\frac{n+s}2$ and
++\begin{equation}\label{eq:Pi}
++\Pi(z,t^2)=\sum_{f:\,c_f<0}\frac{x_f}{(-c_f-1)!}\ \re\Bigl[\ \prod_{j=-K}^{a_f-1}(z+j+it)\ \overline{\prod_{j=-K}^{b_f-1}(z+j+it)}\ \Bigr].
++\end{equation}
++Then $\Pi$ is a polynomial in $z$ and $t^2$, and $m_n(\tau)=\frac1{2\,n!}\,|\Gamma(z_n-K+it)|^2\,\Pi(z_n,t^2)$ for $t=\frac\tau2\ne0$.
++\end{enumerate}
++\end{lemma}
++
++\begin{proof}
++By the binomial series $\beta_n(w)=\sum_fx_f\,\frac{(-c_f)_n}{n!}\,\cosh\bigl((a_f-b_f)w\bigr)\,(2\cosh w)^{c_f-n}$.
++
++(a) Let $|w|\le2$. As $c_f\ge-K$, we have $|(-c_f)_n|\le C\,n!\,(n+1)^{K-1}$, and $\sum_n(n+1)^{K-1}(\frac\varrho2)^n\le C(2-\varrho)^{-K}$. Let now $w<-2$ and $X\in\mathbb C$, $|X|\le3$. For $P=e^w$, $Q=e^{-w}$ and $R=2\cosh w-X$ we have $R=Q(1+\xi)$ with $\xi=e^{2w}-Xe^w$, $|\xi|\le\frac12$. As in the first case of the proof of Lemma~\ref{lem:regular}, $\beta_B(w,X)$ is a finite sum of terms $P^eQ^{-s-e}\xi^{N_e}\tilde g_e(\xi)$, and these are at most $Ce^{(2e+s+N_e)w}\le Ce^w$, because $2e+N_e\ge1-s$. By Cauchy's estimates $|\beta_n(w)|\le C3^{-n}e^{-|w|}$. Since $\beta_n$ is even, this proves (a).
++
++(b) For $\nu>0$, real $\alpha$ and $|\re\zeta-\alpha|<\nu$ the Beta integral gives
++\[
++\int_\R e^{\alpha w}(2\cosh w)^{-\nu}e^{-\zeta w}\,dw=\frac1{2\,\Gamma(\nu)}\,\Gamma\Bigl(\frac{\nu+\alpha-\zeta}2\Bigr)\,\Gamma\Bigl(\frac{\nu-\alpha+\zeta}2\Bigr).
++\]
++We use this for the terms of $\beta_n$ with $\nu=n-c_f$ and $\alpha=\pm(a_f-b_f)$ at $\zeta=i\tau$. If the integral of a single term does not converge there, we argue by analytic continuation of the integrals over the two half-lines, as in the proof of Proposition~\ref{prop:monomult}; the terms with $c_f\ge0$ give $0$. As $-c_f=s+a_f+b_f$, the arguments of the Gamma functions are $z_n+a_f\mp it$ and $z_n+b_f\pm it$, and since $(-c_f)_n/\Gamma(n-c_f)=1/(-c_f-1)!$, we obtain
++\[
++m_n(\tau)=\frac1{2\,n!}\sum_{f:\,c_f<0}\frac{x_f}{(-c_f-1)!}\,\re\Bigl[\Gamma(z_n+a_f+it)\,\overline{\Gamma(z_n+b_f+it)}\Bigr].
++\]
++Now $\Gamma(z+a+it)=\Gamma(z-K+it)\prod_{j=-K}^{a-1}(z+j+it)$ for integers $a\ge-K$.
++\end{proof}
++
++\begin{proposition}[computer-assisted]\label{prop:order15}
++There is a monomial kernel $B'$ of order $15$ with rational coefficients, $95$ terms and integer exponents in $[-11,6]$ that satisfies \textup{(C1)} and \textup{(C2)} and has the following properties. Let $\Pi$ be the polynomial \eqref{eq:Pi} of $B'$ with $K=11$, let $z_n=\frac{n+15}2$ and $D(z,T)=\prod_{r=1}^{11}\bigl((z-r)^2+T\bigr)$. Then $\Pi(z,T)=T\,\Pi_1(z,T)$ with a polynomial $\Pi_1$, and
++\begin{enumerate}
++\item[(i)] for $n=0,1,\dots,12$ the function
++\[
++G_n(T)=\sum_{i\ge0,\ n+2i\le25}\frac{(\frac12)_i}{i!}\cdot\frac{\Pi_1(z_{n+2i},T)}{D(z_{n+2i},T)} ,
++\]
++written over the least common multiple of the denominators, has a numerator that is positive for all $T\ge0$;
++\item[(ii)] $\Pi_1(z_n,T)>0$ for $n=13,14,\dots,320$ and all $T\ge0$;
++\item[(iii)] with $Z=160+X$, all coefficients of $\bigl[(9Z+T)(3Z^2+10T)\bigr]^{40}\,\Pi_1(Z+8,T)$ as a polynomial in $X$ and $T$ are non-negative, and the constant term is positive.
++\end{enumerate}
++\end{proposition}
++
++The proof is given together with that of Proposition~\ref{prop:cert}.
++
++\begin{proposition}\label{prop:order14}
++$(14,d)\in\cR$ for every integer $d\ge15$.
+ \end{proposition}
+ 
+ \begin{proof}
+-The kernels are listed in the ancillary file \texttt{anc/certificates.json}. The program \texttt{anc/verify.py} (standard library only, exact arithmetic with integers and fractions) reads them, checks the finitely many equations in (C1) and (C2), computes $\cP$ from \eqref{eq:Aj} and \eqref{eq:pol}, checks that it is divisible by $T=t^2$, and proves the positivity in (C3) as follows.
++Let $B$ be the kernel \eqref{eq:descent} with $s'=15$, $j=k=1$ and the kernel $B'$ of Proposition~\ref{prop:order15}; here $dG_1=da\,db$ on $\R\times\R$. By Lemma~\ref{lem:regular} $B'$ is regular in all dimensions. The first two parts of the proof of (R3) do not use (A3). They show that $B$ is a kernel of order $14$ that is regular in all dimensions and satisfies (A1). We have to prove (A3) in $\R^d$ for $d\ge15$.
+ 
+-(b) Let $D=\frac14d^2$ and $w=\frac1{20}$. With the integers $l_0$ and $n$ in Table~\ref{tab:cert}, all coefficients of the polynomials
++\emph{Step 1: the numbers $m_n(\tau)$.} Let $\beta_n'$ and $m_n'$ belong to $B'$ as in Lemma~\ref{lem:monopowers}. We show that $B$ has an expansion as in Lemma~\ref{lem:powers}, and that for $t=\frac\tau2\ne0$
++\begin{equation}\label{eq:mn14}
++m_n(\tau)=\frac\pi{2\kappa\,n!}\,\Bigl|\Gamma\Bigl(\frac{n+14}2+it\Bigr)\Bigr|^2\,\sum_{i\ge0}\frac{(\frac12)_i}{i!}\cdot\frac{\Pi(z_{n+2i},t^2)}{D(z_{n+2i},t^2)} .
++\end{equation}
++For $w,a,b\in\R$ and $|X|<2$ let $P'=e^w+a^2$, $Q'=e^{-w}+b^2$, $\rho=(P'Q')^{1/2}$ and $u=\frac12\log\frac{P'}{Q'}$. As $P'+Q'-\bigl(2\cosh w-X+(a-b)^2\bigr)=X+2ab$, homogeneity gives
++\[
++\kappa\,\beta_B(w,X)=\iint\rho^{-15}\,\beta_{B'}\Bigl(u,\frac{X+2ab}\rho\Bigr)\,da\,db .
++\]
++By the Cauchy--Schwarz inequality $\rho\ge1+|ab|$, so $\frac{|X|+2|ab|}\rho\le2-\frac{2-|X|}{1+|ab|}$, and Lemma~\ref{lem:monopowers}(a) gives
++\[
++\sum_{N\ge0}\rho^{-15-N}\,|\beta'_N(u)|\,\bigl(|X|+2|ab|\bigr)^N\le C\,(2-|X|)^{-11}\,\rho^{-4}\,e^{-|u|} .
++\]
++The right side is integrable with respect to $da\,db\,dw$: for $a=e^{w/2}a'$ and $b=e^{-w/2}b'$ we have $da\,db=da'\,db'$, $ab=a'b'$, $\rho^2=(1+a'^2)(1+b'^2)$ and $u=w+\frac12\log\frac{1+a'^2}{1+b'^2}$. So we may expand $(X+2ab)^N$ and integrate term by term. The odd powers of $ab$ have the integral $0$, and $\int\beta'_N(u)e^{-i\tau w}\,dw=\bigl(\frac{1+a'^2}{1+b'^2}\bigr)^{it}m'_N(\tau)$ for fixed $a',b'$. This gives the expansion of $\beta_B$ and
+ \[
+-(\Lambda'+T'+w)^n\,\cP_1(\Lambda_{l_0}+D\Lambda',DT')\qquad\text{and}\qquad(T'+w)^n\,\cP_1(\Lambda_l,DT')\quad(0\le l<l_0)
++\kappa\,m_n(\tau)=\sum_{i\ge0}\binom{n+2i}{2i}\,4^i\,\Bigl|\int_\R a^{2i}(1+a^2)^{-z_{n+2i}+it}\,da\Bigr|^2\,m'_{n+2i}(\tau).
+ \]
+-in $\Lambda',T'$ and in $T'$ are non-negative, and the constant terms are positive. As $\Lambda_l\ge\Lambda_{l_0}$ for $l\ge l_0$, this gives (C3).
++The integral is $\Gamma(i+\frac12)\,\Gamma(\frac{n+14}2-it)/\Gamma(z_{n+2i}-it)$. With Lemma~\ref{lem:monopowers}(b), $\Gamma(i+\frac12)^2=\pi(\frac12)_i^2$, $(2i)!=4^i\,i!\,(\frac12)_i$ and $|\Gamma(z-11+it)|^2=|\Gamma(z+it)|^2/D(z,t^2)$ we get \eqref{eq:mn14}.
++
++\emph{Step 2: signs.} For $T>0$ let $F_n(T)=\sum_{i\ge0}\frac{(1/2)_i}{i!}\,\Pi_1(z_{n+2i},T)/D(z_{n+2i},T)$. By (ii) and (iii) $\Pi_1(z_N,T)>0$ for all $N\ge13$ and $T\ge0$. So $F_n(T)\ge\Pi_1(z_n,T)/D(z_n,T)>0$ if $n\ge13$, and $F_n(T)\ge G_n(T)>0$ if $n\le12$, by (i). Hence $m_n(\tau)>0$ for $\tau\ne0$, and $m_n(0)\ge0$ by continuity. Let $d\ge15$. By \eqref{eq:powers} and \eqref{eq:mn14} there is $c=c(d)>0$ with
++\begin{equation}\label{eq:low14}
++b_l(\tau)\ge c\,\frac{\bigl|\Gamma(\frac{l+14}2+k+it)\bigr|^2}{k!\,\Gamma(l+k+\frac d2)}\,T\,F_{l+2k}(T)\qquad(T=t^2>0,\ l,k\ge0).
++\end{equation}
++
++\emph{Step 3: $|\tau|\le1$.} We take $k=0$ in \eqref{eq:low14}. The denominators of $G_l$ and of $\Pi_1/D$ are products of factors $\alpha^2+T$. So $F_l(T)\ge c_l>0$ for $0<T\le\frac14$, and $b_l(\tau)\ge c_l\tau^2$. For $l=1$ we have $z_{1+2i}=8+i$; so $D(z_{1+2i},T)$ contains the factor $T$ once if $i\le3$, and it does not contain it if $i>3$. Hence the least common multiple in (i) for $n=1$ contains the factor $T$ once, $F_1(T)\ge G_1(T)\ge c/T$, and $b_1(\tau)\ge c$ for $0<|\tau|\le1$, and also for $\tau=0$ by continuity.
+ 
+-(a) The coefficients of $\cP_1$ are polynomials in $l$ and $d$. We insert $l=20+u$ and $d=19+v$ and write $\cP_1=\sum_{i,j}u^iv^j\,p_{ij}(T)$. By Sturm's theorem all $p_{ij}$ are non-negative on $[0,\infty)$, and $p_{00}$ is positive there. For each $l=0,\dots,19$ we insert $d=19+v$ and argue in the same way with $\cP_1=\sum_jv^jp_j(T)$.
++\emph{Step 4: $|\tau|\ge1$.} Let $k$ be the integer with $T+7\le k<T+8$, $n=l+2k\ge13$ and $y=\frac{l+14}2+k$, so $y\ge T$ and $y\ge1$. Then
++\[
++|\Gamma(y+it)|^2=\Gamma(y)^2\prod_{q\ge0}\Bigl(1+\frac T{(y+q)^2}\Bigr)^{-1}\ge\Gamma(y)^2\exp\Bigl(-T\sum_{q\ge0}\frac1{(y+q)^2}\Bigr)\ge e^{-2}\,\Gamma(y)^2 ,
++\]
++and $\Gamma(y)^2\ge c_l\,k^{-N_l}\,k!\,\Gamma(l+k+\frac d2)$ by Stirling's formula. The numbers $k$, $z_n$ and $T$ are at most $C_l\tau^2$. So $D(z_n,T)\le C_l|\tau|^{N_l}$. Moreover $\Pi_1(z_n,T)\ge c_l|\tau|^{-N_l}$: for $n\le320$ by (ii), because these are finitely many polynomials that are positive on $[0,\infty)$, and for $n>320$ by (iii), because the product there is at least its constant term. As $F_n(T)\ge\Pi_1(z_n,T)/D(z_n,T)$, \eqref{eq:low14} gives $b_l(\tau)\ge c_l|\tau|^{-N_l}$ with another $N_l$.
+ \end{proof}
+ 
+-\begin{table}[ht]
+-\begin{tabular}{l|ccccccccccccc}
+-$s_1$ & 15 & 17 & 19 & 21 & 23 & 25 & 27 & 29 & 31 & 33 & 35 & 37 & 43\\
+-$d_1$ & 56 & 56 & 56 & 53 & 53 & 53 & 53 & 53 & 53 & 53 & 53 & 53 & 57\\
+-terms & 26 & 33 & 39 & 45 & 53 & 61 & 68 & 78 & 87 & 96 & 107 & 118 & 153\\
+-$l_0$ & 4 & 5 & 6 & 6 & 6 & 6 & 5 & 5 & 4 & 4 & 3 & 3 & 3\\
+-$n$ & 12 & 24 & 40 & 40 & 40 & 40 & 32 & 24 & 18 & 12 & 4 & 0 & 0
+-\end{tabular}
+-\caption{The kernels in Proposition~\ref{prop:cert}(b): number of terms, and the numbers $l_0$ and $n$ in the proof of positivity.}\label{tab:cert}
+-\end{table}
++\subsection{Dimension \texorpdfstring{$60$}{60}}
++\begin{proposition}[computer-assisted]\label{prop:cert}
++For each $s_1\in\{15,17,19,21,23,25,27,31\}$ there is a monomial kernel of order $s_1$ with rational coefficients and integer exponents, with at most $152$ terms, that satisfies the hypotheses of Proposition~\textup{\ref{prop:criterion}} for $d=60$, with $K=11$ if $s_1=15$ and $K=\frac{s_1+5}2$ if $s_1\ge17$. For $s_1=15$ this is the kernel of Proposition~\textup{\ref{prop:order15}}.
++\end{proposition}
+ 
+-The kernels were found by linear programming in floating point arithmetic and rounded to rational numbers; this plays no role in the proof. The output of the program is \texttt{anc/verify.txt}. As an example we print the shortest kernel, the one for $(15,56)$, a pair that is not good. Its terms $\langle a,b;c\rangle$ have the following coefficients:
++\begin{proof}[Proof of Propositions~\ref{prop:order15} and~\ref{prop:cert}]
++The kernels are listed in the ancillary file \texttt{anc/certificates.json}. The program \texttt{anc/verify.py} (standard library only, exact arithmetic with integers and fractions) reads them, checks the finitely many equations in (C1) and (C2), computes $\cP$ from \eqref{eq:Aj} and \eqref{eq:pol} and $\Pi$ from \eqref{eq:Pi}, and checks that these polynomials are divisible by $T=t^2$. For Proposition~\ref{prop:cert} it verifies that all coefficients of $\cP_1(\Lambda_{80}+\Lambda',T)$ as a polynomial in $\Lambda'$ and $T$ are non-negative and that the constant term is positive. As $\Lambda_l\ge\Lambda_{80}$ for $l\ge80$, this gives (C3) for these $l$. For $l=0,\dots,79$ the polynomial $\cP_1(\Lambda_l,\cdot)$ is positive at $0$ and has no zero in $(0,\infty)$, by Sturm's theorem. The polynomials in (i) and (ii) of Proposition~\ref{prop:order15} are treated in the same way, and the product in (iii) is multiplied out.
++\end{proof}
+ 
+-\smallskip
+-{\small\raggedright\noindent$\langle-8,-7;0\rangle\colon523/1400$, $\langle-8,-6;-1\rangle\colon{-}7/4$, $\langle-8,-5;-2\rangle\colon773/700$, $\langle-8,-4;-3\rangle\colon357/100$, $\langle-8,-3;-4\rangle\colon{-}5459/1400$, $\langle-8,-2;-5\rangle\colon{-}1339/700$, $\langle-8,-1;-6\rangle\colon87/28$, $\langle-8,0;-7\rangle\colon{-}13/140$, $\langle-8,1;-8\rangle\colon{-}1/2$, $\langle-7,-6;-2\rangle\colon943/1400$, $\langle-7,-5;-3\rangle\colon{-}2041/700$, $\langle-7,-4;-4\rangle\colon{-}4989/1400$, $\langle-7,-3;-5\rangle\colon28361/2450$, $\langle-7,-2;-6\rangle\colon{-}6851/980$, $\langle-7,0;-8\rangle\colon1007/1400$, $\langle-6,-6;-3\rangle\colon542/175$, $\langle-6,-5;-4\rangle\colon3/70$, $\langle-6,-4;-5\rangle\colon{-}60703/9800$, $\langle-6,-3;-6\rangle\colon{-}542/175$, $\langle-6,-2;-7\rangle\colon61909/9800$, $\langle-6,-1;-8\rangle\colon{-}19/14$, $\langle-5,-4;-6\rangle\colon60283/9800$, $\langle-5,-3;-7\rangle\colon{-}8487/980$, $\langle-5,-2;-8\rangle\colon283/350$, $\langle-4,-4;-7\rangle\colon4989/1400$, $\langle-4,-3;-8\rangle\colon461/1400$.\par}
+-\smallskip
++The kernels were found by linear programming in floating point arithmetic and rounded to rational numbers; this plays no role in the proof. The output of the program is \texttt{anc/verify.txt}.
+ 
+ \begin{proof}[Proof of Theorem~\ref{thm:range}]
+-By Propositions~\ref{prop:criterion} and~\ref{prop:cert} we have $(13,d')\in\cR$ for all integers $d'\ge19$, and the pairs in the first row of \eqref{eq:Sigma} belong to $\cR$. By (R1) $(d'-13,d')\in\cR$ for $d'\ge19$, and the pairs in the second row of \eqref{eq:Sigma} belong to $\cR$. Now (d) follows from (R2) and (R3). (In (R3) with $j=s_1-s\ge1$ the condition $j\le d_1-d$ says $d-s\le d_1-s_1$.)
+-
+-(a) Let first $0<d-s\le13$. We apply (R3) with $d'=d+17\ge19$, $s'=d'-13=d+4$ and $j=s'-s=(d-s)+4$. Then $4<j\le17=d'-d$ and $s'-j=s$, so $(s,d)\in\cR$. Let now $s\le13$ and $d-s>13$. By what we have just shown, $(d-s,d)\in\cR$, because its second number minus its first number is $s\le13$. As $1<d-s<d-1$, (R1) gives $(s,d)\in\cR$.
++(a) By Proposition~\ref{prop:order14} we have $(14,d')\in\cR$ for all integers $d'\ge15$, and by (R1) $(d'-14,d')\in\cR$ for $d'\ge16$. Let first $0<d-s\le14$. We apply (R3) with $d'=d+17\ge19$, $s'=d'-14=d+3$ and $j=s'-s=(d-s)+3$. Then $3<j\le17=d'-d$ and $s'-j=s$, so $(s,d)\in\cR$. Let now $s\le14$ and $d-s>14$. By what we have just shown, $(d-s,d)\in\cR$, because its second number minus its first number is $s\le14$. As $1<d-s<d-1$, (R1) gives $(s,d)\in\cR$.
+ 
+-(b), (c) We show first that $(m,53)\in\cR$ for all integers $m$ with $14\le m\le39$. For odd $m$ this follows from (R2) for the pairs $(15,56)$, $(17,56)$, $(19,56)$, it is contained in \eqref{eq:Sigma} for $21\le m\le37$, and for $m=39$ it follows from (R3) for the pair $(43,57)$ with $j=4$. For even $m$ the number $53-m$ is odd and between $14$ and $39$, and we use (R1). This proves (c) for $d=53$, together with (a), and for $d=52$ with (R2). Let $d\le51$ and $s$ real. By (a) we may assume $13<s<d-13$. The interval $[s+1,s+53-d]$ has length $52-d\ge1$, so it contains an integer $m$. We have $m>14$ and $m<40$. So (R3) for $(m,53)$ with $j=m-s\in[1,53-d]$ gives $(s,d)\in\cR$.
++(b)--(d) We show first that $(m,60)\in\cR$ for all odd integers $m$ with $15\le m\le45$. For $m\in\{15,17,19,21,23,25,27,31\}$ this follows from Propositions~\ref{prop:criterion} and~\ref{prop:cert}. For the other $m$ the number $60-m$ belongs to this set, and we use (R1). With (a) this proves (d). For (b) and (c) we may assume $14<s<d-14$, by (a). Let $d\le59$, and suppose that the interval $[s+1,s+60-d]$ contains an odd integer $m$. Then $15<m<46$, and (R3) for $(m,60)$ with $j=m-s\in[1,60-d]$ gives $(s,d)\in\cR$. This applies to all $s$ if $d\le57$, since then the length of the interval is at least $2$. If $d=58$ and $[s+1,s+2]$ contains no odd integer, then $2i<s<2i+1$ for an integer $i$, so $[59-s,60-s]$ contains the odd integer $59-2i$. Hence $(58-s,58)\in\cR$, and $(s,58)\in\cR$ by (R1). If $d=59$ and $s$ is an even integer, we take $m=s+1$; if $s$ is odd, then $59-s$ is even, $(59-s,59)\in\cR$, and we use (R1).
+ \end{proof}
+ 
+ \section{Limits of the method: proof of Theorem \texorpdfstring{\ref{thm:limit}}{1.4}}\label{s:limit}

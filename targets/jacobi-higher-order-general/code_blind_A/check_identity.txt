@@ -1,0 +1,45 @@
+1. identity, random finite perturbations
+  m=1 eta=0.02 F=0.0456419552  F-(M/2+C3+theta)=-1.4e-15  |theta|/sum|g|^4=0.509
+  m=1 eta=0.10 F=0.5841816881  F-(M/2+C3+theta)=-5.6e-16  |theta|/sum|g|^4=0.544
+  m=2 eta=0.02 F=0.1770688510  F-(M/2+C3+theta)=-2.6e-15  |theta|/sum|g|^4=0.439
+  m=2 eta=0.10 F=3.3364349924  F-(M/2+C3+theta)=-6.2e-15  |theta|/sum|g|^4=0.386
+  m=3 eta=0.02 F=0.2155549984  F-(M/2+C3+theta)=-1.6e-15  |theta|/sum|g|^4=0.354
+  m=3 eta=0.10 F=7.8193037121  F-(M/2+C3+theta)=-4.4e-15  |theta|/sum|g|^4=0.405
+2./3. slow sequences: amplitude eta, length 1/eta: all terms of order 6 are comparable
+  m=1 eta=0.1000 F=3.9189e-05  M/2=3.9008e-05  C3=1.8080e-07  lead=1.8396e-07  (C3-lead)/(M+Sig)=-0.0000  F/(M+Sig)=0.5022
+  m=1 eta=0.0500 F=1.8695e-05  M/2=1.7892e-05  C3=8.0082e-07  lead=7.9847e-07  (C3-lead)/(M+Sig)=+0.0001  F/(M+Sig)=0.5170
+  m=1 eta=0.0250 F=1.2644e-06  M/2=1.0515e-06  C3=2.1294e-07  lead=2.1420e-07  (C3-lead)/(M+Sig)=-0.0005  F/(M+Sig)=0.5314
+  m=1 eta=0.0125 F=1.9148e-07  M/2=6.5928e-08  C3=1.2554e-07  lead=1.2584e-07  (C3-lead)/(M+Sig)=-0.0002  F/(M+Sig)=0.1589
+  m=2 eta=0.1000 F=1.9910e-02  M/2=6.7263e-03  C3=1.3089e-02  lead=1.3620e-02  (C3-lead)/(M+Sig)=-0.0040  F/(M+Sig)=0.1497
+  m=2 eta=0.0500 F=1.4995e-04  M/2=1.0244e-04  C3=4.7464e-05  lead=4.7659e-05  (C3-lead)/(M+Sig)=-0.0005  F/(M+Sig)=0.4076
+  m=2 eta=0.0250 F=4.2788e-05  M/2=1.8060e-05  C3=2.4719e-05  lead=2.4833e-05  (C3-lead)/(M+Sig)=-0.0005  F/(M+Sig)=0.1985
+  m=2 eta=0.0125 F=3.1387e-07  M/2=2.1928e-07  C3=9.4586e-08  lead=9.5052e-08  (C3-lead)/(M+Sig)=-0.0006  F/(M+Sig)=0.3753
+  m=3 eta=0.1000 F=2.0102e-02  M/2=1.0918e-02  C3=9.1448e-03  lead=9.4476e-03  (C3-lead)/(M+Sig)=-0.0040  F/(M+Sig)=0.2657
+  m=3 eta=0.0500 F=8.2737e-04  M/2=2.9386e-04  C3=5.3299e-04  lead=5.4426e-04  (C3-lead)/(M+Sig)=-0.0035  F/(M+Sig)=0.2578
+  m=3 eta=0.0250 F=1.5213e-05  M/2=9.3328e-06  C3=5.8791e-06  lead=5.8997e-06  (C3-lead)/(M+Sig)=-0.0004  F/(M+Sig)=0.3172
+  m=3 eta=0.0125 F=2.0619e-07  M/2=1.4824e-07  C3=5.7947e-08  lead=5.8017e-08  (C3-lead)/(M+Sig)=-0.0001  F/(M+Sig)=0.4054
+4. long slow sequences (length c/eta, c large): the cubic part dominates; amplitudes do not commute
+  m=2 eta=0.100 c=3  Sig/(M+Sig)=0.948  |[A,B]|/eta^2=0.88  C3/lead=0.9866  F/(M+Sig)=0.1126
+  m=2 eta=0.050 c=3  Sig/(M+Sig)=0.855  |[A,B]|/eta^2=1.17  C3/lead=0.9932  F/(M+Sig)=0.1929
+  m=2 eta=0.025 c=3  Sig/(M+Sig)=0.946  |[A,B]|/eta^2=0.94  C3/lead=0.9987  F/(M+Sig)=0.1116
+  m=2 eta=0.013 c=3  Sig/(M+Sig)=0.992  |[A,B]|/eta^2=1.85  C3/lead=0.9996  F/(M+Sig)=0.0719
+  m=2 eta=0.100 c=12  Sig/(M+Sig)=0.998  |[A,B]|/eta^2=2.97  C3/lead=0.9616  F/(M+Sig)=0.0737
+  m=2 eta=0.050 c=12  Sig/(M+Sig)=0.997  |[A,B]|/eta^2=4.97  C3/lead=0.9926  F/(M+Sig)=0.1396
+  m=2 eta=0.025 c=12  Sig/(M+Sig)=0.995  |[A,B]|/eta^2=1.67  C3/lead=0.9996  F/(M+Sig)=0.0850
+  m=2 eta=0.013 c=12  Sig/(M+Sig)=0.998  |[A,B]|/eta^2=0.18  C3/lead=0.9997  F/(M+Sig)=0.0657
+  m=3 eta=0.100 c=3  Sig/(M+Sig)=0.985  |[A,B]|/eta^2=1.62  C3/lead=0.9770  F/(M+Sig)=0.0793
+  m=3 eta=0.050 c=3  Sig/(M+Sig)=0.864  |[A,B]|/eta^2=1.56  C3/lead=0.9923  F/(M+Sig)=0.1934
+  m=3 eta=0.025 c=3  Sig/(M+Sig)=0.959  |[A,B]|/eta^2=2.99  C3/lead=0.9962  F/(M+Sig)=0.1173
+  m=3 eta=0.013 c=3  Sig/(M+Sig)=0.854  |[A,B]|/eta^2=1.71  C3/lead=0.9978  F/(M+Sig)=0.2110
+  m=3 eta=0.100 c=12  Sig/(M+Sig)=0.998  |[A,B]|/eta^2=3.44  C3/lead=0.9950  F/(M+Sig)=0.0860
+  m=3 eta=0.050 c=12  Sig/(M+Sig)=0.997  |[A,B]|/eta^2=1.54  C3/lead=0.9985  F/(M+Sig)=0.0726
+  m=3 eta=0.025 c=12  Sig/(M+Sig)=0.996  |[A,B]|/eta^2=3.13  C3/lead=0.9993  F/(M+Sig)=0.1025
+  m=3 eta=0.013 c=12  Sig/(M+Sig)=0.997  |[A,B]|/eta^2=3.56  C3/lead=0.9996  F/(M+Sig)=0.1058
+5. smallest ratio F/(M+Sig) over 3000 random profiles (amplitude at most 0.05, length c/0.05, c between 0.5 and 12, m = 1,2,3)
+  min {1: 0.0638, 2: 0.0643, 3: 0.0663}  max {1: 0.5532, 2: 0.5597, 3: 0.5488}  (limit value of the lower constant: 1/16 = 0.0625)
+6. one fixed profile, m = 2, amplitude eta and length 3/eta, eta -> 0
+  eta=0.10000  C3/lead=0.98196  |C3-lead|/(M+Sig)=0.00188  theta/(M+Sig)=2.5e-04  F/(M+Sig)=0.1348
+  eta=0.05000  C3/lead=0.99394  |C3-lead|/(M+Sig)=0.00063  theta/(M+Sig)=6.0e-05  F/(M+Sig)=0.1349
+  eta=0.02500  C3/lead=0.99773  |C3-lead|/(M+Sig)=0.00023  theta/(M+Sig)=1.5e-05  F/(M+Sig)=0.1350
+  eta=0.01250  C3/lead=0.99905  |C3-lead|/(M+Sig)=0.00010  theta/(M+Sig)=3.7e-06  F/(M+Sig)=0.1350
+  eta=0.00625  C3/lead=0.99957  |C3-lead|/(M+Sig)=0.00004  theta/(M+Sig)=7.0e-07  F/(M+Sig)=0.1350

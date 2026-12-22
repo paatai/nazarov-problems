@@ -1,0 +1,23 @@
+--- Lemma 7.9: lambda_j = -int Y log|<w,u>| , Y the zonal harmonic with Y(u)=1
+n=3 relative errors for j=2,4,6,10: ['2.2e-16', '4.4e-16', '5.6e-16', '4.4e-15']
+n=4 relative errors for j=2,4,6,10: ['2.0e-11', '6.0e-11', '1.2e-10', '3.0e-10']
+n=5 relative errors for j=2,4,6,10: ['8.9e-16', '1.1e-15', '1.3e-15', '8.2e-15']
+n=7 relative errors for j=2,4,6,10: ['2.2e-16', '2.2e-16', '1.1e-15', '1.0e-14']
+--- Lemma 7.9: int Omega log^+((1/a)min(b,|t|/|<w,u>|)) for n=3, Omega=P_2, 20000 random (a,b,t): max of the modulus / int|log|<w,u>||
+max 0.3333, bound ||Omega||_inf*int_0^1 log(1/q)dq = 1
+--- Lemma 8.5 for the Lipschitz function f=max(|x1|,|x2|,|x3|)+0.3|x1+x2|: left side via RH, right side directly
+l=2: left -0.061746 right -0.061757
+l=4: left -0.041586 right -0.041766
+l=6: left 0.015831 right 0.015788
+--- Lemma 9.3 and Remark 9.7
+min (8a-b^2)/v^2 on J = 0.7493 at v=-0.5621 (limit 7 at v=0: 6.9990)
+8a(-1/4)*16=5.5907  8a(-s0)/s0^2=1.16567  b(-1/4)/(1/4)=0.19358  b(-s0)/s0=-0.64526  sqrt(8+8v1-6v1^2)=3.2232  |b(v1)|/v1=2.8479
+Remark 9.7: largest admissible c' = 0.0247, so c_1=c'/4 = 0.0062 > 0
+--- Lemma 9.1
+beta(0.54)=-0.005477, r(0.54)=0.57780
+--- Lemma 9.4: random symmetric convex bodies (sums of segments and discs, and their polars), per(M)=2pi, h>=0.57
+1948 bodies, largest (per(M polar)-2pi)/int(h'/h)^2 = 0.7377 (must be < 1)
+--- Sections 3, 4
+max T_l, l<120: 1.09031 at l=118 (bound 1.55); T_1=0.86603
+min s_a pi/sqrt3 = 1.1547  2pi sqrt(1.55)*0.2083=1.6294, (4 sqrt3 pi)^(1/2)=4.6654
+Lemma 4.1: sampled maximum of the norm 0.20366 <= 0.2083
