@@ -185,13 +185,13 @@ Let $q>2$ be such that (L$_q$) and (S$_q$) of [B, Section 4] hold for $d=3$, and
 
 **Proposition 7.1.** [B, Proposition 8.1] holds for $d=3$ for these data: if $|a_P|\le1$, $G=\sum_L\sum_{P\in\mathcal S_L^{i,u}}a_PF_P$, $M=M^i$, $\Lambda=(2u)^{1/p_\sharp}$, then $|\{|G|\ge\lambda\}|\le C_\delta u^{-1+\delta}(1+\lambda^{-1})M$ for $\lambda<\Lambda$ and $\le C_\delta\lambda^{-p_\sharp(1-\delta)}M$ for $\lambda\ge\Lambda$.
 
-*Proof.* For $\lambda<\Lambda$ the proof in [B] applies word for word. Let $\lambda\ge\Lambda$, and let $U$, $E=\lambda^{2-p_\sharp}$, $\delta'=\delta/4$, $k$ be as there: $2u\le\lambda^{p_\sharp}\le U<2\lambda^{p_\sharp}$, $1\le E\le U$, $\lambda^{-1}E^{-\varsigma}=\lambda^{-2}E=\lambda^{-p_\sharp}$. Let $B$ be an absolute integer with $B\ge4/\gamma$, $B\beta\ge2$, $3\gamma B\ge2$, $2^B\ge X_*$; let $D_i,X_i,Z_i$ ($i\le k$) be the scales of [B, Prop. 5.1] for this $B$ and $\delta'$, and $L_0=U^{\Gamma'}$ dyadic with $\Gamma'$ so large (depending on $q,k,\delta$) that the conditions in [B] and $L_0\ge X_k^2$, $L_0\ge U(CD_k)^{J_0}$ hold ($J_0$ from Lemma 4.3). Then $X_i\ge(UD_i)^B$ gives $X_i^{1/2}\ge D_i$, $u\le X_i^{\gamma/2}$, $X_i^{-\beta},X_i^{-3\gamma},L_0^{-\beta}\le U^{-1}$. Write $\mathcal S_L=\mathcal S_L^{i_0,u}$ ($i_0$ the index fixed in the statement).
+*Proof.* For $\lambda<\Lambda$ the proof in [B] applies word for word. Let $\lambda\ge\Lambda$, and let $U$, $E=\lambda^{2-p_\sharp}$, $\delta'=\delta/4$, $k$ be as there: $2u\le\lambda^{p_\sharp}\le U<2\lambda^{p_\sharp}$, $1\le E\le U$, $\lambda^{-1}E^{-\varsigma}=\lambda^{-2}E=\lambda^{-p_\sharp}$. Let $B$ be an absolute integer with $B\ge4/\gamma$, $B\beta\ge2$, $3\gamma B\ge2$, $2^B\ge X_*$; let $D_i,X_i,Z_i$ ($i\le k$) be the scales of [B, Prop. 5.1] for this $B$ and $\delta'$, and $L_0=U^{\Gamma'}$ dyadic with $\Gamma'$ so large (depending on $q,k,\delta$) that the conditions in [B] and $L_0\ge X_k^6$, $L_0\ge U(CD_k)^{J_0}$ hold ($J_0$ from Lemma 4.3). Then $X_i\ge(UD_i)^B$ gives $X_i^{1/2}\ge D_i$, $u\le X_i^{\gamma/2}$, $X_i^{-\beta},X_i^{-3\gamma},L_0^{-\beta}\le U^{-1}$. Write $\mathcal S_L=\mathcal S_L^{i_0,u}$ ($i_0$ the index fixed in the statement).
 
 *Radii $<L_0$:* step (a) in [B].
 *Bad points.* For each $L\ge L_0$ consider the $k$ ladders from $X_1,\dots,X_k$ to $L$. By Section 5 there is $v_L$ such that the set $\mathcal S_L^{\rm b}$ of points of $\mathcal S_L$ which are not good for at least one ladder has at most $C_kX_1^{-3\gamma}\#\mathcal S_L\le C_kU^{-1}\#\mathcal S_L$ elements. As $\|F_P\|_1\le CL^2$, $\|\sum_L\sum_{\mathcal S_L^{\rm b}}a_PF_P\|_1\le C_kU^{-1}M$, and $\lambda^{-1}U^{-1}\le\lambda^{-p_\sharp}$. Put $\mathcal S_L^{\rm g}=\mathcal S_L\setminus\mathcal S_L^{\rm b}$.
 *Local decomposition.* Steps (b), (c), (d) in [B] for $\mathcal S_L^{\rm g}$, with the cubes of $\mathcal D^{v_L}$: [B, Prop. 5.1] holds for every finite separated set, and for translated grids, since a translation $P\mapsto P-v$ changes $\mathcal H_{\mathcal C}$ only by $t\mapsto t+\pi_\omega(v)$ and maps masks to masks. So $\sum_{L\ge L_0}\sum_{\mathcal S_L^{\rm g}}a_PF_P$ is, up to functions which satisfy the required bound, $\sum_{i=1}^kG_i$, $G_i=\sum_{L\ge L_0}\sum_{P\in\mathcal S_L^{\rm g}}a_PK_{P,\mathbf a_P}$, $\mathbf a_P=(\mathbf b_{i-1}-\mathbf b_i)(P,\cdot)\in[0,1]$, of roughness $D_i\le X_i^{1/2}$ (constants depending on $k$), with
 $$\sum_{Q\in\mathcal D^{v_L}_{X_i}}\Big\|\sum_{P\in\mathcal S_L^{\rm g}\cap Q}a_P\mathbf a_P(\omega)\phi(t-\pi_\omega P)\Big\|^2\le CU^{\delta'}E\,\#\mathcal S_L .\tag{7.1}$$
-*Global part.* Here $\phi$ has frequencies of both signs: $\phi=\phi_++\phi_-$. As $\mathbf a_P$ and $a_P$ do not depend on $t$, the function with $\phi_\pm$ in (7.1) is the projection to $\pm\rho>0$, so (7.1) holds for $\phi_\pm$. We treat $\phi_+$; $\phi_-$ follows by complex conjugation. By Lemma 4.3 we may replace $K_{P,\mathbf a_P}$ (profile $\phi_+$) by $i\,r_P\mathcal Vg_{P,\mathbf a_P}$; the error has $L^1$ norm $\le C(CD_i)^{J_0}L_0^{-1}M\le CU^{-1}M$. In (7.1) we may replace $a_P$ by $a'_P=a_Pr_P/(2L)$: in a cube $Q$ of side $X_i$ the factor $r_P/(2L)$ varies by at most $CX_i/L$, and the error is at most $C(X_i/L)^2(\#(\mathcal S_L\cap Q))^2$, in total $\le CL_0^{-1}X_i^6\#\mathcal S_L\le C\#\mathcal S_L$ (take $L_0\ge X_k^6$). Split the scales $L\ge L_0$ into 10 classes modulo 10 of $\log_2L$. For one class apply first Proposition 5.1 to each $\mathcal S_L^{\rm g}$ with $X=X_i$, coefficients $a'_P$ and amplitudes $\mathbf a_P$, and then Proposition 6.1 to $\mathcal P_L=\mathcal S_L^{\rm g}$ with the amplitudes $\mathbf m_P\mathbf a_P$ (roughness $CL^{1/2}$). The result is a decomposition of the sum into $G^\flat+G^\sharp$,
+*Global part.* Here $\phi$ has frequencies of both signs: $\phi=\phi_++\phi_-$. As $\mathbf a_P$ and $a_P$ do not depend on $t$, the function with $\phi_\pm$ in (7.1) is the projection to $\pm\rho>0$, so (7.1) holds for $\phi_\pm$. We treat $\phi_+$; $\phi_-$ follows by complex conjugation. By Lemma 4.3 we may replace $K_{P,\mathbf a_P}$ (profile $\phi_+$) by $i\,r_P\mathcal Vg_{P,\mathbf a_P}$; the error has $L^1$ norm $\le C(CD_i)^{J_0}L_0^{-1}M\le CU^{-1}M$. In (7.1) we may replace $a_P$ by $a'_P=a_Pr_P/(2L)$: in a cube $Q$ of side $X_i$ the factor $r_P/(2L)$ varies by at most $CX_i/L$, and the error is at most $C(X_i/L)^2(\#(\mathcal S_L\cap Q))^2$, in total $\le CL_0^{-1}X_i^6\#\mathcal S_L\le C\#\mathcal S_L$. Split the scales $L\ge L_0$ into 10 classes modulo 10 of $\log_2L$. For one class apply first Proposition 5.1 to each $\mathcal S_L^{\rm g}$ with $X=X_i$, coefficients $a'_P$ and amplitudes $\mathbf a_P$, and then Proposition 6.1 to $\mathcal P_L=\mathcal S_L^{\rm g}$ with the amplitudes $\mathbf m_P\mathbf a_P$ (roughness $CL^{1/2}$). The result is a decomposition of the sum into $G^\flat+G^\sharp$,
 $$\|G^\sharp\|_{L^1}\le C(X_i^{-\beta}+L_0^{-\beta})M\le CU^{-1}M,\qquad\|G^\flat\|_{L^2}^2\le C\sum_LL^2(U^{\delta'}E+1)\#\mathcal S_L+CM\le CU^{\delta'}EM .$$
 Hence $|\{|G_i|\ge\frac\lambda{8k}\}|\le C_k(\lambda^{-1}U^{-1}+\lambda^{-2}U^{\delta'}E)M\le C_kU^{\delta'}\lambda^{-p_\sharp}M$. This is what step (e) in [B] needs. $\square$
 
@@ -217,7 +217,21 @@ $p_\sharp=\frac43$, or $p_\sharp=\frac32$ under (LS)$_3$ and (RS)$_3$.
 
 ## 9. Checks
 
-CHECKS
+**Examples (by hand).**
+* *Random walk along a light ray* (`sph_d3_notes.md`, Proposition 2; density $\le2$, but $\|\sum F_P\|_2^2\ge(c\log N-C)L^2N$). All contact directions at distance $\asymp V$ lie within $CV^{-1/2}$ of $-\theta$, so $N(P)\le C$ in Lemma 2.3. The ladder deletes discs around $-\theta$ whose largest radius is about $X^{-1/2+5\gamma}$; this costs $X^{-1+10\gamma}$ in $L^1$ and removes the logarithm. There is no contradiction with that proposition, because the decomposition is $L^1+L^2$.
+* *Circle and hyperbola* $\{(H\cos\alpha,H\sin\alpha,0;0)\}$, $\{(0,0,z;(H^2+z^2)^{1/2})\}$ (this is the picture of tangent families, Dupin cyclides, up to Lorentz maps): all $\asymp H^2$ pairs are in contact, the directions of one point fill an arc, $N(P)\asymp H^{1/2}$, any four of them are coplanar and the determinant in Lemma 2.1 vanishes. Deletion costs $H^{-1/2}$.
+* *One point with $H$ points on its light cone in general position:* $N(P)\asymp H$ for this point; it alone contributes $H$, which is $\le H^{1-\beta'}n$. For the $H$ other points $N\le$ the number of their mutual contacts, which Lemma 2.3 controls.
+* *Few points* ($n\le H^{1-\beta'}$): $N(P)\le n$, trivial. *$n=1$, empty scales, $L=X$:* trivial.
+* *$p\ge p_c=\frac32$:* the claims fail there; the only place where $p<p_\sharp$ is used is [B, Theorem 8.2].
+
+**Numerics** (evidence only; $\hat\phi(\rho)=e^{-((\rho-0.5)/0.1)^2}$). (1) For the random walk, $\|\sum_{n\le N}g_{P_n,1}\|^2/\sum\|g_{P_n,1}\|^2$ restricted to $|\omega+\theta|<\frac12$, and the part of it outside the disc $|\omega+\theta|<\frac18$:
+
+| $N$ | 250 | 1000 | 4000 |
+|---|---|---|---|
+| all | 0.70 | 0.87 | 1.15 |
+| outside the disc | 0.38 | 0.39 | 0.40 |
+
+So the logarithm sits in the contact discs, and each dyadic annulus $N^{-1/2}\lesssim|\omega+\theta|\lesssim1$ carries about the same amount ($0.16$–$0.22$). (2) Lemma 2.1: for four random light-like partners of one point at distances $\asymp H$ (determinant $>0.05$, $\epsilon=3$; 40 samples) the number of integer points in contact with all four has median $3217,\,4581,\,4548$ for $H=10^2,10^3,10^4$: no growth in $H$.
 
 ## 10. What an auditor should attack
 
@@ -230,4 +244,4 @@ CHECKS
 
 **Literature.** No search was made before the proof was written. The inputs are the published theorem of Bourgain–Demeter (through [B]), for (b) the corollary of Heo–Nazarov–Seeger, and for (d) the two hypotheses.
 
-END
+**Closed** 01:23 PT, Tuesday 22 December 2026.

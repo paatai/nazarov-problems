@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A (level 1): averages of Lagrange polynomials and nodal polynomials for tau-Leja sequences (problem N162)
 
-Work started 22 December 2026, 01:00 PT. Written from `blind_statements_A.md` alone.
+Work started 22 December 2026, 01:00 PT. Written from `blind_statements_A.md` alone; all proofs were on file at 01:12 PT, the literature search (Section 8) began at 01:18 PT. No copy of this repository was opened, and no search result came from one.
 
 ## 0. Verdict table
 
@@ -12,15 +12,20 @@ Work started 22 December 2026, 01:00 PT. Written from `blind_statements_A.md` al
 | Theorem E.1–E.3 | **VALID**, proved | Section 5 |
 | Proposition F.1, F.2 | **VALID**, proved | Section 6 |
 
-Key estimate, not stated in the file: **M_n ≤ C log² n for n ≥ 2** (Lemma 3, C depending only on A, b, τ, cap K). It is needed for the second half of D.1, for E.1 and for the bound CB log² n in E.3. I suggest stating it explicitly in Theorem D: as printed, the constant in the parenthesis of E.3 is "as in Theorem D", but Theorem D bounds only a_n. No other correction.
+**Corrections and suggestions** (none affects the truth of a claim).
+1. The key estimate **M_n ≤ C log² n for n ≥ 2** (Lemma 3; C depends only on A, b, τ, cap K) is not stated in the file, but it is needed for the second half of D.1, for E.1, E.2 and for the bound CB log² n in E.3. It should be stated in Theorem D; as printed, "C as in Theorem D" in E.3 refers to a constant for a_n, not for M_n.
+2. The first inequality in D.1 is two-sided: |a_n − M_n| ≤ C log n for n ≥ 2 ((4.1), (4.2)). So "a_n ≤ C log n for all n" and "M_n ≤ C log n for all n" are equivalent.
+3. The constant in Theorem D does not depend on diam K.
+4. For K ⊂ ℝ, log² n can be replaced by log n in D.1 and E.1–E.3, by a published theorem and F.1 (Section 8).
+5. The interpolation step of F.1 and the product formula behind (4.2) are in a preprint of 2026, which should be cited (Section 8).
 
 ## 1. Notation and standard facts
 
-c = cap K, D = diam K, ν_n = Σ_{j<n}δ_{x_j}. For z ∈ ℂ let U^σ(z) = ∫log|z−t|dσ(t). All logarithms are natural.
+c = cap K, D = diam K, ν_n = Σ_{j<n}δ_{x_j}. For z ∈ ℂ let U^σ(z) = ∫log|z−t|dσ(t). All logarithms are natural. Facts used without proof (Frostman's theorem, capacity as minimal energy, the extended maximum principle, Harnack's inequality) are in textbooks, for example T. Ransford, *Potential Theory in the Complex Plane*, Cambridge University Press, 1995.
 
 (P1) By (H), g_K is continuous on ℂ, and it is subharmonic there. By Frostman's theorem g_K = log(1/c) + U^μ outside a polar set; both sides are subharmonic in ℂ, so they agree everywhere. Hence U^μ = log c on K; in particular μ has no atoms.
 
-(P2) *Bernstein–Walsh.* If p is a polynomial of degree ≤ n, then |p(z)| ≤ ‖p‖_K e^{ng_K(z)} for all z ∈ ℂ. If p is monic of degree n, then ‖p‖_K ≥ cⁿ. So M_n ≥ 0 for all n.
+(P2) *Bernstein–Walsh.* If p is a polynomial of degree ≤ n, then |p(z)| ≤ ‖p‖_K e^{ng_K(z)} for all z ∈ ℂ: the function log|p| − log‖p‖_K − n g_K is subharmonic in Ω ∪ {∞} with boundary values ≤ 0; off Ω use the maximum principle. If p is monic of degree n, then z → ∞ gives ‖p‖_K ≥ cⁿ. So M_n ≥ 0 for all n.
 
 (P3) For m ≥ 0, cap{z : g_K(z) ≤ m} = ce^m. So, by (H), cap K_r ≤ c e^{Ar^b} for 0 < r ≤ 1, where K_r = {z : dist(z,K) ≤ r}. (The Green function of the complement of {g_K ≤ m} is g_K − m.)
 
@@ -70,6 +75,7 @@ Summation over t = 1,…,n gives M_n = B_0 ≤ B_n + Σ_{t=1}^nκ_{t+1}/t, and (
 
 *Remarks.* (a) The point is to use Lemma 2 for all windows that end at n, not only for the window starting at 0. The latter gives only the average bound (2.1), and with M_{m+1} ≤ M_m + log(D/c) the pointwise bound O(√(n log n)).
 (b) (3.1) gives M_n ≤ (1/(4b) + o(1)) log² n. I do not know whether log² n can be replaced by log n for every K with (H); the window inequalities alone do not give this (Section 7).
+(c) If the Leja condition holds only for the indices ≥ m (arbitrary distinct starting points x_0,…,x_{m−1} ∈ K), the same proof, stopped at t = n−m, gives M_n ≤ M_m + κ_{n−m+1} + Σ_{t=1}^{n−m}κ_{t+1}/t for n > m.
 
 ## 4. Theorem D
 
@@ -80,6 +86,12 @@ Summation over t = 1,…,n gives M_n = B_0 ≤ B_n + Σ_{t=1}^nκ_{t+1}/t, and (
 Now L_{k,n} = w_{n,k}/w_n′(x_k), and Π_{k<n}|w_n′(x_k)| = Π_{i<k<n}|x_k − x_i|² = Π_{m<n}|w_m(x_m)|². By the Leja condition Σ_{k<n}log|w_n′(x_k)| ≥ 2Σ_{m<n}(log τ + m log c + M_m). With Lemma 4 and S_n := Σ_{m<n}M_m,
 
   a_n = (1/n)Σ_{k<n}(log‖w_{n,k}‖_K − log|w_n′(x_k)|) ≤ M_n − 2S_n/n + log c + A + (1/b)log n + 2 log(1/τ). (4.1)
+
+*Lower bound.* Since |L_{k,n}(x_n)| = |w_n(x_n)|/(|x_n − x_k||w_n′(x_k)|), the product formula above gives Π_{k<n}|L_{k,n}(x_n)| = |w_n(x_n)|^{n−1}/Π_{m<n}|w_m(x_m)|². The powers of c cancel, and by the Leja condition and (2.1)
+
+  a_n ≥ (1 − 1/n)(M_n − log(1/τ)) − 2S_n/n ≥ M_n − M_n/n − log(1/τ) − 2κ_n. (4.2)
+
+By Lemma 3, M_n/n is bounded. So |a_n − M_n| ≤ C log n for n ≥ 2. (Not needed for Theorem D.)
 
 **D.1.** As S_n ≥ 0, (4.1) gives a_n ≤ M_n + C log n for n ≥ 2, and Lemma 3 gives a_n ≤ C log² n. All terms log‖L_{k,n}‖_K are ≥ 0, so by Markov's inequality at most n a_n/t of them exceed t; take t = (C/ε)log² n. ∎
 
@@ -132,12 +144,22 @@ F.1 and F.2 use only that the x_k are distinct points of K; the Leja condition i
 ## 7. Remarks and tests
 
 1. *Constants.* In Theorem D the constant depends only on A, b, τ and cap K; diam K is not needed. It enters only in Proposition F.
-2. *The statements are not trivial.* For points of K without the Leja condition, M_n and a_n can grow linearly (let the x_j cluster at one point), so D and E really use it. M_n is not bounded in general: for the greedy sequence (τ = 1) on the unit circle x_0,…,x_{2^k−1} are the 2^k-th roots of a unimodular number, so for n = 2^k − 1 we have w_n(z) = (z^{n+1} − x_n^{n+1})/(z − x_n) and M_n = log(n+1).
+2. *The statements are not trivial.* Without the Leja condition M_n can grow linearly and a_n arbitrarily fast (let the x_j cluster at one point), so D and E really use it. M_n is not bounded in general: for the greedy sequence (τ = 1) on the unit circle x_0,…,x_{2^k−1} are the 2^k-th roots of a unimodular number, so for n = 2^k − 1 we have w_n(z) = (z^{n+1} − x_n^{n+1})/(z − x_n) and M_n = log(n+1).
 3. *Limit of the method.* The window inequalities of Lemma 2 alone do not give more than (3.1): for κ_j = 1 + ½ log j and n = 10, 20, 40, 80 the linear program "maximize M_n subject to M_0 = 0, M ≥ 0 and all window inequalities" has the value of the right-hand side of (3.1), up to 10^{−6}. To replace log² n by log n one needs more information on the points.
 4. *The parenthesis in (H)* ("every uniformly perfect compact set satisfies (H)") is correct. Short proof: let cap(K ∩ D̄(z₀,r)) ≥ γr for z₀ ∈ K, 0 < r ≤ diam K, let E = K ∩ D̄(z₀,r), L = 1 + (2/γ)² and m(r) = max_{|z−z₀|≤r}g_K. Then g_E ≤ log(2/γ) for |z−z₀| ≤ r and g_E ≥ log(L−1) = 2 log(2/γ) for |z−z₀| = Lr. The extended maximum principle in {|z−z₀| < Lr}∖E gives g_K ≤ m(Lr)g_E/log(L−1), so m(r) ≤ ½m(Lr). Iteration gives m(r) ≤ C r^b with b = log 2/log L, uniformly in z₀ ∈ K.
 5. *Degenerate cases.* For n = 1, F.1 says ‖z − x_0‖_K ≤ 2c·diam(K)e^A, which is true because ce^A ≥ 1. For diam K < 1 the term log(diam K) in F.1 is negative and the proof still gives it. In E.3, m = 0 is allowed (M_0 = 0).
-6. *Numerics* (`code_blind_A/check_leja.py`, `check_windows.py`, outputs in the same folder). Sets: circles of radius 1, 3, 0.4; [−2,2]; [−2,−1] ∪ [1,2] (cap = √3/2, A computed numerically); the closed disc with a two-dimensional grid, so that for τ < 1 the points may be interior. Sequences up to n = 3000: greedy (τ = 1), random among the points with |w_m| ≥ τ‖w_m‖ (τ = 0.3, 0.05), and adversarial (among these points the one farthest from a fixed target, to build a spike). In all 30 runs Lemma 2 (all s, 2 ≤ j ≤ 400), (3.1), Lemma 4, (4.1) and F.1 hold with explicit constants. For 100 ≤ n ≤ 3000, M_n/log n has maxima between 0.89 and 1.78; I saw no growth like log² n. E.3 with dλ = cos(mθ)dμ on the unit circle (m = 1, 2, 3, 7, all index pairs up to 600): the left side is at most 0.36 of the bound 2(M_m + M_n).
+6. *Numerics* (`code_blind_A/check_leja.py`, `check_windows.py`; outputs in the same folder). Sets: circles of radius 1, 3, 0.4; [−2,2]; [−2,−1] ∪ [1,2] (cap = √3/2, A computed numerically); the closed disc with a two-dimensional grid, so that for τ < 1 the points may be interior. Sequences up to n = 3000: greedy (τ = 1), random among the points with |w_m| ≥ τ‖w_m‖ (τ = 0.3, 0.05), and adversarial (among these points the one farthest from a fixed target, to build a spike). In all 30 runs Lemma 2 (all s, 2 ≤ j ≤ 400), (3.1), Lemma 4, (4.1), (4.2) and F.1 hold with the explicit constants of the proofs. For 100 ≤ n ≤ 3000 the maxima of M_n/log n lie between 0.89 and 1.78; I saw no growth like log² n. E.3 with dλ = cos(mθ)dμ on the unit circle (m = 1, 2, 3, 7, all index pairs up to 600): the left side is at most 0.36 of 2(M_m + M_n). Remark (c) of Section 3 with 5, 20 or 80 clustered starting points on the circle: holds.
 
 ## 8. Literature
 
-(Search started after Sections 1–7 were on file; to be completed.)
+*What was known.*
+- V. Totik, *The Lebesgue constants for Leja points are subexponential*, J. Approx. Theory 287 (2023), 105863, Theorem 1: Λ_n^{1/n} → 1 for τ-Leja sequences on every compact set of positive capacity. No rate. (I could read only the abstract, the introduction and the section previews on the journal page.)
+- V. Andrievskii, F. Nazarov, J. Approx. Theory 275 (2022), 105699 (arXiv:2111.04607), Theorem 2: for K ⊂ ℝ regular and τ-Leja points, Λ_n ≤ (2/τ²) n [(diam K/(τδ)) e^{nG(δ)}]^q for all δ > 0, with q = q(τ) and G(δ) = max{g_K(z) : dist(z,K) ≤ 2δ}. Under (H), δ = n^{−1/b}/2 gives Λ_n ≤ n^{C} for n ≥ 2. By F.1 then M_n ≤ C log n, so for K ⊂ ℝ the proofs above give D.1 and E.1–E.3 with log n in place of log² n. The authors say that their key lemma fails for complex points.
+- I. E. Pritsker, *Equidistribution of points via energy*, Ark. Mat. 49 (2011), 149–173, Theorem 2.2 and Corollaries 2.3, 2.5. For the same sets K (Hölder continuous g_K) and Leja points: M_n ≤ C√n log n + 1; |log|w_n| − n(g_K + log c)| ≤ C√n log n where g_K ≥ 1/n; |Σ_{j<n}x_j^m − n∫t^m dμ| ≤ C√(n log n). Lemma 3, E.1 and E.2 replace √n by a power of log n. His proof uses only the energy of the set {x_0,…,x_{n−1}}, and his Example 2.8 (products of cyclotomic polynomials) shows that such information cannot give more than √(n log n). This explains why one has to use the Leja condition in all windows.
+- Unit circle, τ = 1: 0 < log‖w_n‖ ≤ log(n+1), with equality only for n = 2^m − 1 (A. López-García, R. E. McCleary, J. Math. Anal. Appl. 508 (2022), 125866, Theorem 1.1). For greedy sequences on the circle with arbitrary starting points, S. Steinerberger (Mathematika 67 (2021), 553–568, Theorem 2) has an average over n of the regularity with bound log² N; Remark (c) in Section 3 gives ∫|log|w_n||dμ ≤ 2M_n ≤ 2M_m + C log² n for every single n.
+- C. Pouchol, arXiv:2607.01836v2 (25 September 2026), Section 2: formula (10) is |w_n(x_n)| ≤ (1 + Λ_n) min‖Q‖_K (Q monic of degree n), i.e. the interpolation step of F.1; formulas (11), (12) are the product formula behind (4.2). They are used there for lower bounds of Λ_n. F.1 is (10) together with the bound of Lemma 1 for Fekete points.
+- L. Białas-Cież, M. Kosek, M. Stawiska, J. Math. Anal. Appl. 464 (2018), 507–530, Section 5, still quote (log n)/√n as the rate for Leja sequences under a Hölder condition.
+- "Uniformly perfect ⇒ (H)": both papers above (2011, 2022) cite L. Carleson, V. Totik, Acta Sci. Math. (Szeged) 70 (2004), 557–608, pp. 562–563. I did not see that source; a proof is in Section 7.
+- M. Götz, *On the distribution of Leja–Górski points*, J. Comput. Anal. Appl. 3 (2001), 223–241, has discrepancy estimates on quasiconformal curves and arcs. Only the abstract was accessible to me, so I cannot compare the rate.
+
+*Verdict.* I found no earlier source for Lemma 3 (M_n ≤ C log² n for all n on general sets with (H)), for Theorem D, or for Theorem E with a polylogarithmic error; they appear to be new and improve Pritsker's √n log n. F.1 is a short combination of known steps; F.2 is elementary. Searches: general web searches, the arXiv listings for "Leja" and "greedy energy" up to December 2026, and the papers citing the first three items.

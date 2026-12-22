@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit of `constructor_A2.md` (Theorems B and B′: explicit lower bounds for the variance of the nodal count)
 
-Audit 21 December 2026, 23:15 PT – 22 December 2026 (final time at the end). Audited version: `constructor_A2.md`, md5 `6299a3b94f34f7e184f2835462605bd4` (23:30 PT, 21 December 2026). No `blind_*` file was read. Code: `code_audit_B/` (numerics only; no verdict depends on it).
+Audit 21 December 2026, 23:15 PT – 22 December 2026, 01:22 PT (final version). Audited version: `constructor_A2.md`, md5 `6299a3b94f34f7e184f2835462605bd4` (23:30 PT, 21 December 2026). No `blind_*` file was read. Code: `code_audit_B/` (numerics only; no verdict depends on it).
 
 ## 0. Verdicts
 
@@ -129,4 +129,4 @@ of the saddles.
 
 ## 7. Remark (not needed)
 
-For a regular ensemble with $|k_L(d)|\lesssim(1+d)^{-\gamma}$ and a non-degenerate local limit for which private saddles exist, the same proof should work with $\delta$ determined by $\varepsilon_1^2\iint K_L^2\ll\delta L^2$. For $0<\gamma<1$ this suggests the lower bound $L^{2\gamma}/\log L$. This is not checked and should not be put on the sheet.
+For a regular ensemble with $|k_L(d)|\lesssim(1+d)^{-\gamma}$ and a non-degenerate local limit for which private saddles exist, the same proof should work with $\delta$ determined by $\varepsilon_1^2\iint K_L^2\ll\delta L^2$. For $0<\gamma<\frac47$ this suggests the lower bound $L^{2\gamma}/\log L$; for larger $\gamma$ the good event ($\delta\ll h^3$, $h\ll L^{-2/7}$) does not allow more than about $L^{8/7}$. This is not checked and should not be put on the sheet.

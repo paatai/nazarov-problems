@@ -4287,21 +4287,33 @@ problems:
   year: 1997
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the space U(𝕋) of functions with uniformly convergent Fourier series is large, in the sense of the coefficient problem, for two classes of real Bessel systems with ∫|ψ_j| ≥ β: systems whose spectra lie in disjoint symmetric blocks, each a union of boundedly many intervals, with a bounded number of arbitrary functions per block (not orthogonal, almost parallel, unbounded in L^p for p > 2 are allowed); and systems that are uniformly minimal in L^q for some q < 2. Both follow from a general criterion with test functions that are bounded in L^p, p > 2. New as far as we can tell. Second pass (also passed hostile audit and blind reconstruction): asked for all β > 0, the question is equivalent to its version for finite systems with a bound that depends only on β, and the answer does not change if U(𝕋) is replaced by the space of functions with bounded partial sums. Open: general Bessel systems, that is, a bound for finite systems that does not depend on the number of functions per block'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: yes. For every finite or countable system of real functions ψ_j ∈ L²(𝕋) with ‖Σ c_jψ_j‖₂ ≤ (Σ c_j²)^(1/2) for all finitely supported real (c_j) and ∫|ψ_j| ≥ β > 0 for all j, and for all a_j ≥ 0 with Σ a_j² ≤ 1, there is a real function F with uniformly convergent Fourier series such that |∫Fψ_j| ≥ a_j for all j and all partial sums of F over intervals of frequencies are bounded by C₀β⁻³ log(2/β), with an absolute constant C₀. So under this Bessel inequality U(𝕋) is large in the sense of the coefficient problem if and only if inf_j ∫|ψ_j| > 0. The same holds for complex-valued systems. The only deep ingredient is the correction theorem of Kislyakov (1995); the proof repeats the maximization of Bang and Nazarov in smaller and smaller L^∞ boxes, with the approximation errors put into the functional. More generally, every Banach space X ⊂ L² in which all functions bounded by 1 can be approximated in L² with any error δ at a cost Aδ^(−θ), θ arbitrary, is large with respect to all these systems; for U(𝕋) and Bessel systems the duality conjecture (N141) and the question on finite subsystems (N142) therefore have positive answers. Before, the statement was known with a loss of a power of |log a_j| (Nazarov 1997) and for orthonormal systems bounded in L^s, s > 2 (Kislyakov 1988). New as far as we can tell. Open: the best power of β; the general questions N141 and N142'
   openness_file: catalog/openness/E1_uncertainty.md
-  target: u-large-bang
-  progress: partial
-  result: partial
-  short_title: U(𝕋) is large for systems with boundedly many functions per spectral block and for uniformly minimal systems
+  status_refs:
+  - label: F. L. Nazarov, St. Petersburg Math. J. 9 (1998) — the question; largeness of L^p and C(T); for U(𝕋) a version with a logarithmic loss
+    url: https://zbmath.org/?q=an%3A0908.42002
+    locator: Parts 3 and 5
+  - label: S. V. Kisliakov, Studia Math. 113 (1995) — the sharp correction theorem used in the proof
+    url: https://doi.org/10.4064/sm-113-2-177-196
+    locator: Theorem 4
+  - label: S. V. Kislyakov, Ann. Inst. Fourier 38 (1988) — orthonormal systems bounded in L^s, s > 2
+    url: https://doi.org/10.5802/aif.1138
+    locator: Part II, Theorem 4
+  target: coefficient-problem-u
+  progress: full
+  result: solved
+  short_title: U(𝕋) solves the coefficient problem for every Bessel system with ∫|ψ_j| ≥ β; so does every space that approximates bounded functions in L² at a power cost
   keywords:
   - coefficient problem
   - Bang solution
   - Bessel systems
   - uniformly convergent Fourier series
-  - uniform minimality
+  - bounded partial sums
+  - correction theorem
   - large spaces
-  recorded: '2026-12-22 00:54 PT'
-  recorded_commit: '2348306b'
+  - plank problem
+  - variational principle
+  recorded: '2026-12-22 01:24 PT'
 - id: N140
   slug: is-h-large-in-h
   title: Is H^∞(𝔻) large in H²(𝔻)?

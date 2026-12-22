@@ -636,10 +636,12 @@ is false. Sources and checksums: `STATUS.md`.
 
 ## Text that is taken over from version 2
 Copied line by line (checked with a program that compares the two files): Section 3; in Section 4 Lemma 4.1, the proof of Theorem 1.4(a), the paragraph after it, the step (iii) ⇒ (ii) of the
-proof of Theorem 1.4(b), and the proof of Theorem 1.4(c); in Section 6 the first paragraph, Lemmas 6.1 and 6.2; Sections 7 and 8; Section 9 except for the edits below; in Section 1 the statements that keep their
-content (Theorems 1.8, 1.9, 1.11, Proposition 1.10, Corollary 1.12).
+proof of Theorem 1.4(b), and the proof of Theorem 1.4(c); in Section 6 the first paragraph, Lemmas 6.1 and 6.2; Sections 7 and 8; Section 9 except for the edits below; in Section 1 Definition 1.2,
+Question 1.3, Theorems 1.8, 1.9, 1.11 and Corollary 1.12.
 
 Edits inside this text:
+- Section 1: Definition 1.1 now defines "isthmus"; Theorem 1.4 has lost its old part (c); the last sentence of Proposition 1.10 is new ("In every occurrence of Θ the vertex that corresponds to v is of this kind") and replaces
+  the conditional sentence on [Iva1, Question 12.4]; the proof in Section 9 already contained it and is unchanged.
 - Section 4: a subsection heading; Lemma 4.2 is Lemma 3.2(i) of version 2 with a last sentence and its proof ("In particular, e_s is an isthmus of K"); the proof of (i) ⇔ (ii) ⇒ (iii) of Theorem 1.4(b) now refers to it.
 - Section 6: the proof of the last statement of Theorem 1.6 is inserted before Lemma 6.2; Remark 6.3 is rewritten.
 - Section 9: Figure 1(d) is now Figure 1(e) (three places); "Theorem 1.4(d)" is "Theorem 1.4(c)" (one place); two sentences that related Θ to cut edges are deleted.

@@ -26,7 +26,7 @@
 \noindent\textbf{Area:} Uncertainty principles, exponential sums and quasianalyticity (topic: coefficient problems and plank-type arguments).\\
 \textbf{Source:} F.~L.~Nazarov, \emph{The Bang solution of the coefficient problem}, Algebra i Analiz \textbf{9} (1997), no.~2, 272--287 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{9} (1998), no.~2, 407--419; no arXiv version \cite{N97}. Part~3, subsection ``How about $U(\T)$?'', and Part~5, ``Concluding remarks (written a year later)''.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- $U(\T)$ is large with respect to all systems of real functions $\psi_j$ with $\|\psi_j\|_2\le1$ and $\int_\T|\psi_j|\,d\mu\ge\beta$ whose spectra lie in pairwise disjoint frequency blocks (symmetric unions of at most $K$ intervals), with at most $n$ functions in each block, and with respect to all real Bessel systems that are uniformly minimal in $L^q(\T)$ for some $q<2$. The question for all Bessel systems remains open. Asked for all $\beta>0$, it is equivalent to the question whether finite systems can be solved with a bound that depends only on $\beta$ (second pass, December 2026; also passed hostile audit and blind reconstruction), and this is open too --- see the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- solved: yes. For every finite or countable system of real functions $\psi_j\in L^2(\T)$ with $\|\sum_jc_j\psi_j\|_2\le(\sum_jc_j^2)^{1/2}$ and $\int_\T|\psi_j|\,d\mu\ge\beta>0$, and all $a_j\ge0$ with $\sum_ja_j^2\le1$, there is a real $F\in U(\T)$ with $|(F,\psi_j)|\ge a_j$ for all $j$ and $\|F\|_U\le C_0\beta^{-3}\log\frac2\beta$, $C_0$ absolute. So under this Bessel inequality $U(\T)$ is large if and only if $\inf_j\int_\T|\psi_j|\,d\mu>0$. More generally, every Banach space $X\subset L^2$ with $\|f\|_2\le\|f\|_X$ in which all functions bounded by $1$ can be approximated in $L^2$ with any error $\delta$ at a cost $A\delta^{-\theta}$, $\theta$ arbitrary, is large with respect to all these systems --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -49,61 +49,136 @@ Let real-valued $\psi_j\in L^2(\T)$ satisfy $\|\sum_jc_j\psi_j\|_2\le(\sum_jc_j^
 \begin{itemize}
 \item \textbf{Main theorems of the source} \cite[Parts~2--3]{N97}. Under the same Bessel assumption, $L^p(T)$, $2\le p\le\infty$, is large as soon as $\|\psi_j\|_q\ge\beta$ ($\frac1p+\frac1q=1$), with $\|F\|_p\le(\frac{3\pi}2)^{1-2/p}\beta^{-2}\le5\beta^{-2}$; and $C(T)$ is large when $\int|\psi_j|\ge\beta$ (for topological $T$ with $C(T)$ dense in $L^2(T)$). The proof runs Bang's plank argument with the metric projection onto a ball of $L^\infty$ (truncation).
 \item \textbf{Partial result for $U(\T)$} \cite[Part~3, Proposition]{N97}: if $a_j\in(0,\frac12)$ and $\sum_ja_j^2|\log a_j|^\gamma<\infty$ for some $\gamma>2$, then there is $F\in U(\T)$ with $|(F,\psi_j)|\ge a_j$ for all $j$. Equivalently, for every $(a_j)$ with $\sum a_j^2=1$ one gets $|(F,\psi_j)|\ge a_j/|\log a_j|^{\gamma/2}$. The proof combines the $C(T)$ argument with Kislyakov's correction theorem (as stated in \cite{N97}: if $\|f\|_\infty\le1$ and $\delta\in(0,\frac12)$, there is $g\in U(\T)$ with $\|f-g\|_2\le\delta$ and $\|g\|_U\le C\log\frac1\delta$), whose logarithmic loss produces the factor $|\log a_j|^{\gamma/2}$.
-\item \textbf{Orthonormal bounded systems.} $U(\T)$ is large with respect to any orthonormal system with $\sup_j\|\psi_j\|_\infty<\infty$ \cite[Part~1]{N97} (de Leeuw--Kahane--Katznelson-type random-sign technique). Kislyakov \cite[Part~II, Theorem~4 and the remark at the end of \S1]{Ki88} proved this for orthonormal systems with $\sup_j\|\psi_j\|_s<\infty$ for some $s>2$.
+\item \textbf{Orthonormal bounded systems.} $U(\T)$ is large with respect to any orthonormal system with $\sup_j\|\psi_j\|_\infty<\infty$ \cite[Part~1]{N97} (random-sign technique of de Leeuw, Kahane and Katznelson \cite{LKK77}; for the characters this is due to Kislyakov (1981), see \cite{Ki88}). Kislyakov \cite[Part~II, Theorem~4 and the remark at the end of \S1]{Ki88} proved this for orthonormal systems with $\sup_j\|\psi_j\|_s<\infty$ for some $s>2$.
 \item \textbf{Neighbouring results of recent years} (none of them treats general Bessel systems). Kislyakov \cite[Theorem~B]{Ki24}: for the characters of $\T^d$ and $l=0,1,2,\dots$, if $\sum_k(|k|^l|c_k|)^2<\infty$, then some $f\in C^{(l)}(\T^d)$ has $|\hat f(k)|\ge|c_k|$ for all $k\in\Z^d$. Kashin \cite[Theorem~1]{Kas}: for every orthonormal basis $\Phi$ of $\R^n$ and every coefficient vector of unit Euclidean norm one can change at most $\varepsilon n$ of the coefficients so that all partial sums with respect to $\Phi$ are bounded by $C_\varepsilon n^{-1/2}$.
-\item \textbf{Most recent confirmation of openness.} Verreault's survey of plank theorems \cite{Ver} (\S5.3) discusses Bang's lemma and Nazarov's solution of the coefficient problem but reports no progress on this question. No later work on the coefficient problem for $U(\T)$ and Bessel systems was found (openness check of 6 December 2026). Best known: the $|\log a_j|^{\gamma/2}$ loss above.
+\item \textbf{Status in the literature.} Verreault's survey of plank theorems \cite{Ver} (\S5.3) discusses Bang's lemma and Nazarov's solution of the coefficient problem but reports no progress on this question. No later work on the coefficient problem for $U(\T)$ and Bessel systems was found (searches of 6 and 22 December 2026, including the papers that cite \cite{N97} and \cite{Ki95}); the best published result is the one with the factor $|\log a_j|^{\gamma/2}$ above. For the answer see the next section.
 \end{itemize}
 
 \section{Our progress}
-Partial; the question remains open.
+verified (passed hostile audit and blind reconstruction) --- solved: yes.
 
 \begin{quote}
-\textbf{Theorem 1 (disjoint frequency blocks).} Let $0<\beta\le1$ and let $n,K\ge1$ be integers. Let $\{\psi_j\}$ be a finite or countable system of real functions in $L^2(\T)$ with
+\textbf{Answer: yes.} \emph{Theorem 1. There is an absolute constant $C_0$ with the following property. Let $\{\psi_j\}_{j\in J}$ be a finite or countable system of real functions in $L^2(\T)$ such that
+\begin{align*}
+\text{\rm(B)}&\quad\Bigl\|\sum_jc_j\psi_j\Bigr\|_2\le\Bigl(\sum_jc_j^2\Bigr)^{1/2}\ \text{ for all finitely supported real }(c_j),\\
+\text{\rm(N)}&\quad\int_\T|\psi_j|\,d\mu\ge\beta\ \text{ for all }j,
+\end{align*}
+where $0<\beta\le1$. Then for all $a_j\ge0$ with $\sum_ja_j^2\le1$ there is a real $F\in U(\T)$ with
 \[
-\|\psi_j\|_2\le1,\qquad \int_\T|\psi_j|\,d\mu\ge\beta ,
+|(F,\psi_j)|\ge a_j\ \text{ for all }j\in J,\qquad \|F\|_U\le C_0\,\beta^{-3}\log\tfrac2\beta .
 \]
-and let $\Lambda_i=-\Lambda_i\subset\Z$ be pairwise disjoint sets, each of them a union of at most $K$ intervals of $\Z$. Suppose that the spectrum $\{m:\hat\psi_j(m)\ne0\}$ of every $\psi_j$ lies in one of the $\Lambda_i$, and that every $\Lambda_i$ contains the spectra of at most $n$ of the $\psi_j$. Then for all $a_j\ge0$ with $\sum_ja_j^2\le1$ there is a real $F\in U(\T)$ with
-\[
-|(F,\psi_j)|\ge a_j\ \text{ for all }j,\qquad \|F\|_U\le C(\beta,n,K).
-\]
-In particular, $U(\T)$ is large with respect to $\{\psi_j\}$.
+}
+So for a system with (B) the space $U(\T)$ is large if and only if $\inf_j\int_\T|\psi_j|\,d\mu>0$. The partial sums $\sum_{n=k}^l\hat F(n)z^n$ converge uniformly to $F$ when $k\to-\infty$ and $l\to\infty$ independently of each other. The only deep ingredient of the proof is Kislyakov's correction theorem (see (\ref{eq:corr}) below).
 
-An example of such blocks is $\Lambda_i=\{m:N_i\le|m|<N_{i+1}\}$, $0=N_0<N_1<\cdots$ ($K=2$). Functions with spectra in different blocks are orthogonal. The functions in one block are arbitrary: they may be nearly parallel, and they may be unbounded in every $L^p(\T)$ with $p>2$.
+\smallskip
+\emph{Theorem 2 (general form). Let $\mu$ be a probability measure and let $X\subset L^2(\mu)$ be a Banach space with $\|f\|_2\le\|f\|_X$. Suppose that for some $A\ge1$, $b\ge0$ and $0<\alpha<\frac23$ and for every $f$ with $\|f\|_\infty\le1$ and every $\delta\in(0,\frac12]$ there is $g\in X$ with
+\begin{equation}\label{eq:approx}
+\|f-g\|_2\le\delta,\qquad\|g\|_X\le A\exp(b\,\delta^{-\alpha}).
+\end{equation}
+Then for every finite or countable system in $L^2(\mu)$ with {\rm(B)} and {\rm(N)} and all $a_j\ge0$ with $\sum_ja_j^2\le1$ there is $F\in X$ with $|(F,\psi_j)|\ge a_j$ for all $j$ and $\|F\|_X\le C(\beta,b,\alpha)A$. If the cost in (\ref{eq:approx}) is only $A\delta^{-\theta}$ with some $\theta>0$, then $\|F\|_X\le C(\theta)\beta^{-3-3\theta}A$.}
 
-\textbf{Theorem 2 (criterion).} Let $p>2$, $M\ge1$ and $0<\kappa\le1$. Let $\{\psi_j\}$ be a finite or countable real system that satisfies the Bessel assumption of the Problem and is divided into groups. Suppose that for every group there is a real function $G\in L^p(\T)$ with $\|G\|_p\le M$, $|(G,\psi_j)|\ge\kappa$ for all $\psi_j$ of this group, and $(G,\psi_j)=0$ for all other $\psi_j$. Then the conclusion of Theorem~1 holds with a constant $C(p,M,\kappa)$. (By the Bessel assumption such a group has at most $M^2/\kappa^2$ elements.)
+\smallskip
+In both theorems all functions may also be complex-valued; then (B) is assumed for complex $(c_j)$. Besides $U(\T)$, Theorem~2 covers every such space $X$ that satisfies the two conditions A1 and A2 of \cite{Ki95} (by \cite[Theorem~1]{Ki95} the cost is $C\log\frac1\delta$), for example the bounded functions on a cube whose convolutions with finitely many given Calder\'on--Zygmund kernels are bounded.
 
-\textbf{Corollary 3 (uniformly minimal systems).} Let $1<q<2$ and $\rho>0$. Let a real system $\{\psi_j\}$ satisfy the Bessel assumption and
-\[
-\Bigl\|\psi_j-\sum_{k\ne j}c_k\psi_k\Bigr\|_q\ge\rho\qquad\text{for all $j$ and all finitely supported real }(c_k).
-\]
-Then the conclusion of Theorem~1 holds with a constant $C(q,\rho)$. The hypothesis means that there are real functions $G_j$ with $\|G_j\|_{q'}\le1/\rho$, $\frac1q+\frac1{q'}=1$, and $(G_j,\psi_k)=\delta_{jk}$ for all $j,k$.
-
-\textbf{The number of functions in a block.} In Theorem~1 the constant must grow with $n$: for the functions $\psi_j(e^{i\theta})=\sqrt2\cos(N\theta-\pi j/n)$, $1\le j\le n$, and $a_j=n^{-1/2}$, every real $F$ with $|(F,\psi_j)|\ge a_j$ for all $j$ has $\|F\|_2\ge\frac2\pi\sqrt n$ (compare \cite[Part~2, Remark~1]{N97}; the complex function $\sqrt2\,z^N$ is a solution, so the example is special to real $F$). This system satisfies the Bessel assumption only after division by a number of order $\sqrt n$. Under the Bessel assumption no bound independent of $n$ is known, even for one block, and this is the whole question for finite systems. Indeed, let finitely many $\psi_j$ satisfy the assumptions of the Problem. For large $D$ the partial sums $\sigma_j=\sum_{|m|\le D}\hat\psi_j(m)z^m$ satisfy them with $\beta/2$ in place of $\beta$, and their spectra lie in the single block $\{|m|\le D\}$. If $F$ solves the problem for $\{\sigma_j\}$, then $\sum_{|m|\le D}\hat F(m)z^m$ solves it for $\{\psi_j\}$, and its norm in $U(\T)$ is not larger.
-
-\textbf{Reduction to finite systems.} The Problem, asked for all $\beta>0$, is equivalent to its uniform version for finite systems. That is, $U(\T)$ is large with respect to every countable real system $\{\psi_j\}$ that satisfies the Bessel assumption and $\inf_j\int_\T|\psi_j|\,d\mu>0$ if and only if for every $\beta\in(0,1]$ there is $C(\beta)$ such that for every finite real system that satisfies the Bessel assumption and $\int_\T|\psi_j|\,d\mu\ge\beta$, and all $a_j\ge0$ with $\sum_ja_j^2\le1$, some $F$ with $\|F\|_U\le C(\beta)$ has $|(F,\psi_j)|\ge a_j$ for all $j$. In particular, the answer does not change if $U(\T)$ is replaced by the space of all functions with uniformly bounded partial sums. This does not touch the analytic difficulty of the Problem.
+\smallskip
+\emph{Corollary 3 (duality and finite subsystems; see the sheets N141 and N142). Let $X$ be as in Theorem~2, and let $\|f\|_X\ge c_0\|f\|_p$ for some $c_0>0$ and some $p>2$; for $X=U(\T)$ this holds with $p=\infty$, $c_0=1$. For a system with {\rm(B)} the following are equivalent: (i) $X$ is large; (ii) for some $c>0$ and all $b_j>0$ with $\sum_jb_j^2=1$ some $f\in X$ with $\|f\|_X=1$ has $\sum_jb_j|(f,\psi_j)|\ge c$; (iii) for some $C$ every finite subsystem can be solved in $X$ with norm at most $C$, for all $a_j>0$ with $\sum_ja_j^2=1$; (iv) $\inf_j\int|\psi_j|\,d\mu>0$.} So for $U(\T)$ and Bessel systems Nazarov's duality conjecture is true, and largeness is decided by the finite subsystems.
 \end{quote}
 
-\emph{Proof in brief.} \emph{Theorem 2.} We may assume that $p\le4$. Let $J_i$ be the groups, $G_i$ their test functions, $n$ the largest number of elements of a group, and $B_i=(\sum_{j\in J_i}a_j^2)^{1/2}$. We construct $F$ with $|(F,\psi_j)|\ge B_i$ for all $i$ and all $j\in J_i$, by the ``minor corrections'' of de Leeuw, Kahane and Katznelson (\cite{LKK77}, \cite[Part~1]{N97}). Suppose that a real $F_k\in U(\T)$ has this property for all groups except those with $i\in I_k$, where $\sum_{i\in I_k}B_i^2\le4^{-k}$; at the start, $F_0=0$.
-\begin{itemize}
-\item[(a)] For every $i\in I_k$ there is one number $s_i\in[0,4nB_i/\kappa]$ with $|(F_k,\psi_j)\pm s_i(G_i,\psi_j)|\ge B_i$ for both signs and all $j\in J_i$. Indeed, for each $j$ the numbers $s\ge0$ for which this fails form an interval of length at most $2B_i/\kappa$.
-\item[(b)] By Khinchine's inequality there are signs $\varepsilon_i$ for which $f=\sum_{i\in I_k}\varepsilon_is_iG_i$ satisfies $\|f\|_p\le C2^{-k}$. The function $F_k+f$ has the required property for all groups, because $G_i$ does not change the coefficients of the other groups.
-\item[(c)] Truncate $f$ at the height $2^{-k}\lambda_k$, $\lambda_k=\lambda_02^{k/2}$, and apply Kislyakov's correction theorem to the bounded part, in the form quoted in Section~\ref{sec:prev} (see also \cite[Theorem~4]{Ki95}). This gives $f=g+h$ with $\|g\|_U\le C2^{-k}\lambda_k\log\lambda_k$ and $\|h\|_2\le C_12^{-k}\lambda_k^{-(p-2)/2}$. Put $c_k=2C_1\lambda_k^{-(p-2)/2}$, which is at most $\frac12$ if $\lambda_0$ is large, and $F_{k+1}=(F_k+g)/(1-c_k)$. If the group $J_i$ fails for $F_{k+1}$, then $|(h,\psi_j)|>c_kB_i$ for some $j\in J_i$. By the Bessel assumption the sum of $B_i^2$ over these groups is at most $c_k^{-2}\|h\|_2^2\le4^{-k-1}$.
+\medskip\noindent
+\textbf{Proof of Theorem 1.} Let $\|\cdot\|$ be the norm of $L^2(\T)$. We may assume that $a_j>0$ for all $j$. By (B) and duality
+\begin{equation}\label{eq:bes}
+\sum_j|(h,\psi_j)|^2\le\|h\|^2\quad(h\in L^2(\T)),\qquad\text{in particular }\|\psi_j\|\le1 .
+\end{equation}
+Hence $L(F)=\sum_ja_j|(F,\psi_j)|$ is a seminorm on $L^2(\T)$ with $L(F)\le\|F\|$, and it is weakly continuous on bounded sets, because there it is a uniform limit of finite sums. The correction theorem \cite[Theorem~4]{Ki95} says: if $\|f\|_\infty\le1$ and $0<\varepsilon\le1$, there is $G$ with $|G|+|f-G|=|f|$, $\mu\{f\ne G\}\le\varepsilon$ and $\sup_{k\le l}\|\sum_{n=k}^l\hat G(n)z^n\|_\infty\le C(1+\log\frac1\varepsilon)$. We take $\varepsilon=\delta^2/4$, so that $\|f-G\|\le\delta/2$, and pass to a Poisson mean of $G$ and to its real part. This gives an absolute constant $C_1$ such that
+\begin{equation}\label{eq:corr}
+\begin{gathered}
+\text{for every real $h$ with $|h|\le\lambda$ and every $\varepsilon\in(0,\lambda/2]$ there is a real $g\in U(\T)$}\\
+\text{with }\ \|h-g\|\le\varepsilon,\quad\|g\|_U\le C_1\lambda\log(\lambda/\varepsilon).
+\end{gathered}
+\end{equation}
+
+\emph{Construction.} Let $\lambda_k=\frac{64}\beta2^{-k}$ for $k\ge0$, and $\kappa_k=2^{-k-1}$, $\varepsilon_k=2^{-5k-2}$ for $k\ge1$. Let $H_{-1}=0$ and $S_0=0$. For $k=0,1,2,\dots$ let $H_k$ be a maximum point of
+\[
+\Phi_k(H)=L(S_k+H)-\tfrac12\|H\|^2-\sum_{i=1}^k\kappa_i\|H-H_{i-1}\|^2
+\]
+on the set $\mathcal H_k=\{H:|H-H_{i-1}|\le\lambda_i\text{ a.e.},\ 0\le i\le k\}$. It exists, because $\mathcal H_k$ is weakly compact and $\Phi_k$ is weakly upper semicontinuous on it. Let $h_k=H_k-H_{k-1}$, so $|h_k|\le\lambda_k$. By (\ref{eq:corr}) there is a real $g_k\in U(\T)$ with
+\begin{equation}\label{eq:gk}
+\|h_k-g_k\|\le\varepsilon_{k+1},\qquad\|g_k\|_U\le C_1\lambda_k\log\frac{\lambda_k}{\varepsilon_{k+1}}\le\frac{64\,C_1}\beta\,2^{-k}(4k+14)\log\frac2\beta .
+\end{equation}
+Let $E_{k+1}=g_k-h_k$ and $S_{k+1}=S_k+E_{k+1}$. So $S_k$ is the sum of all errors made before step $k$, and
+\begin{equation}\label{eq:tel}
+S_k+H_k=\sum_{i<k}g_i+h_k .
+\end{equation}
+Note that $\mathcal H_k\subset\mathcal H_{k-1}$ and $H_{k-1}\in\mathcal H_k$ for $k\ge1$.
+
+\emph{Step 1: $\|h_k\|\le4^{-k}$.} For $k=0$: the function $\Phi_0(tH_0)=tL(H_0)-\frac12t^2\|H_0\|^2$ is maximal on $[0,1]$ at $t=1$, hence $\|H_0\|^2\le L(H_0)\le\|H_0\|$. Let $k\ge1$. We add the inequalities $\Phi_k(H_k)\ge\Phi_k(H_{k-1})$ and $\Phi_{k-1}(H_{k-1})\ge\Phi_{k-1}(H_k)$. All quadratic terms cancel except one, and
+\begin{equation}\label{eq:key}
+\begin{aligned}
+\kappa_k\|h_k\|^2&\le\bigl[L(S_{k-1}+E_k+H_k)-L(S_{k-1}+H_k)\bigr]\\
+&\quad-\bigl[L(S_{k-1}+E_k+H_{k-1})-L(S_{k-1}+H_{k-1})\bigr]\le2\|E_k\|\le2\varepsilon_k .
+\end{aligned}
+\end{equation}
+So $\|h_k\|^2\le2\varepsilon_k/\kappa_k=16^{-k}$.
+
+\emph{Step 2: if $a_j\le2\lambda_k/\beta$, then $|(S_k+H_k,\psi_j)|\ge\frac{\beta^2}{16}a_j$.} Let $D$ be the set where $|H_k-H_{i-1}|\le\lambda_i/2$ for all $0\le i\le k$. By Step~1, $\|H_k-H_{i-1}\|\le\sum_{l\ge i}4^{-l}=\frac43\cdot4^{-i}$, and Chebyshev's inequality gives $\mu(\T\setminus D)\le\sum_i4\bigl(\frac43\cdot4^{-i}\bigr)^2\lambda_i^{-2}<\beta^2/4$. Hence $\int_D|\psi_j|\,d\mu\ge\beta-\mu(\T\setminus D)^{1/2}\|\psi_j\|\ge\beta/2$. Let $P=\frac\beta4a_j\operatorname{sgn}\psi_j$ on $D$ and $P=0$ elsewhere. Since $|P|\le\lambda_k/2\le\lambda_i/2$ for $i\le k$, the functions $H_k\pm P$ lie in $\mathcal H_k$, so $\Phi_k(H_k+P)+\Phi_k(H_k-P)\le2\Phi_k(H_k)$. With $x_i=(S_k+H_k,\psi_i)$ and $y_i=(P,\psi_i)$ this is
+\[
+\sum_ia_i\bigl(|x_i+y_i|+|x_i-y_i|-2|x_i|\bigr)\le\Bigl(1+2\sum_{i=1}^k\kappa_i\Bigr)\|P\|^2\le2\|P\|^2 .
+\]
+Since $|x+y|+|x-y|\ge2\max(|x|,|y|)$, all terms on the left are non-negative, and the term with $i=j$ is at least $2a_j(|y_j|-|x_j|)$. Here $|y_j|=\frac\beta4a_j\int_D|\psi_j|\,d\mu\ge\frac{\beta^2}8a_j$ and $\|P\|^2\le\frac{\beta^2}{16}a_j^2$. So $|x_j|\ge|y_j|-\|P\|^2/a_j\ge\frac{\beta^2}{16}a_j$.
+
+\emph{Step 3: $|(S_k+H_k,\psi_j)|\ge\beta^2\bigl(\frac1{16}-\frac1{100}\sum_{i=1}^k2^{-i}\bigr)a_j$ for all $k$ and all $j$.} If $a_j\le2\lambda_k/\beta$, in particular if $k=0$, this is Step~2. Let $a_j>2\lambda_k/\beta=128\beta^{-2}2^{-k}$. When $k-1$ is replaced by $k$, the number $(S_k+H_k,\psi_j)$ changes by at most $\|E_k\|+\|h_k\|\le\frac{33}{32}\cdot4^{-k}<\frac{33}{32}\cdot\frac{\beta^2}{128}2^{-k}a_j<\frac{\beta^2}{100}2^{-k}a_j$, and we use the inequality for $k-1$.
+
+\emph{Conclusion.} By (\ref{eq:gk}), $\sum_k\|g_k\|_U\le64\cdot36\,C_1\beta^{-1}\log\frac2\beta$. So $F_0=\sum_kg_k$ converges in $U(\T)$. By (\ref{eq:tel}) and Step~1, $S_k+H_k\to F_0$ in $L^2(\T)$, and Step~3 gives $|(F_0,\psi_j)|\ge\frac{\beta^2}{20}a_j$ for all $j$. The function $F=20\beta^{-2}F_0$ has the required properties. \hfill$\square$
+
+If $U(\T)$ is large with respect to $\{\psi_j\}$, one constant $C$ serves for all $(a_j)$ \cite[Part~1]{N97}. Letting $a_j\to1$ for a single $j$ we get $1\le C\int_\T|\psi_j|\,d\mu$; so $\inf_j\int_\T|\psi_j|\,d\mu>0$. This is the ``only if'' part of the remark after Theorem~1. For complex-valued functions one takes $\overline{\psi_j}/|\psi_j|$ in place of $\operatorname{sgn}\psi_j$; nothing else changes.
+
+\medskip
+\noindent\textbf{Proof of Theorem 2.} We use the same construction, with $g_k\in X$ from (\ref{eq:approx}) and with other parameters. The point is a better estimate of the second difference in (\ref{eq:key}). For numbers $x\ne0$, $y$, $e$ we have
+\begin{equation}\label{eq:sd}
+\bigl||x+y+e|-|x+y|-|x+e|+|x|\bigr|\le\frac{8\,|y|\,|e|}{|x|} .
+\end{equation}
+Indeed, the left side is at most $2\min(|y|,|e|)$, which is enough if $|x|\le2(|y|+|e|)$; if $|x|>2(|y|+|e|)$, then the second derivative of $z\mapsto|z|$ has norm at most $2/|x|$ at all points $x+sy+te$, $0\le s,t\le1$. Choose $\tau\in(0,\frac12]$ with $(\frac32+2\tau)\alpha<1$ and put
+\begin{gather*}
+r_k=2^{-k},\qquad t_k=c_2(k+1)^{-\frac12-\tau},\qquad\lambda_k=\frac{160\,r_k}{\beta\,t_k}\qquad(k\ge0),\\
+\kappa_k=c_1k^{-1-\tau},\qquad\varepsilon_k=\frac{\beta^2\kappa_kr_k}{160}\qquad(k\ge1),
+\end{gather*}
+where $c_1,c_2\in(0,1)$ are such that $\sum_k\kappa_k=\frac12$ and $\sum_kt_k^2=1$. The sequence $\lambda_k$ is non-increasing, and $\lambda_0\ge160/\beta$. Let $x_j^{(k)}=(S_k+H_k,\psi_j)$. We show by induction on $k$:
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item[(a)] $\|h_k\|\le r_k$;
+\item[(b)] if $a_j\le2\lambda_k/\beta$, then $|x_j^{(k)}|\ge\frac{\beta^2}{16}a_j$;
+\item[(c)] $|x_j^{(k)}|\ge\frac{\beta^2}{20}a_j$ for all $j\in J$.
 \end{itemize}
-The series $\sum_kc_k$ and $\sum_k2^{-k}\lambda_k\log\lambda_k$ converge. Hence $F_k$ converges in the norm of $U(\T)$, and the limit has the required property. The argument treats infinite systems directly.
+\emph{(a)} For $k=0$ see Step~1. For $k\ge1$ the middle part of (\ref{eq:key}) is $\sum_ja_jD_j$, where $D_j$ is the second difference in (\ref{eq:sd}) for $x=x_j^{(k-1)}$, $y=(h_k,\psi_j)$ and $e=(E_k,\psi_j)$. By (c) for $k-1$ we have $a_j/|x_j^{(k-1)}|\le20\beta^{-2}$. So (\ref{eq:sd}), the Cauchy--Schwarz inequality and (\ref{eq:bes}) give $\kappa_k\|h_k\|^2\le160\beta^{-2}\|h_k\|\,\varepsilon_k=\kappa_kr_k\|h_k\|$.
 
-\emph{Theorem 1.} Divide all $\psi_j$ by $\sqrt n$; then the Bessel assumption holds. For the functions $\psi_1,\dots,\psi_m$ $(m\le n)$ with spectra in one block $\Lambda$, a suitable combination $h=\frac1m\sum_lu_l\operatorname{sgn}\psi_l$ with $|u_l|\le1$ satisfies $|h|\le1$ and $|(h,\psi_l)|\ge\frac1{2m^2}\int_\T|\psi_l|\,d\mu$ for all $l\le m$; independent random $u_l$, uniform on $[-1,1]$, have this property with probability at least $\frac12$. By M.~Riesz's theorem the projection $G=\sum_{m\in\Lambda}\hat h(m)z^m$ is bounded in $L^4(\T)$ by a constant that depends only on $K$. Moreover $(G,\psi_l)=(h,\psi_l)$ for $l\le m$, and $(G,\psi_j)=0$ for all $\psi_j$ with spectra in other blocks. So Theorem~2 applies with $p=4$. Corollary~3 is the case of groups with one element; the $G_j$ exist by the Hahn--Banach theorem.
+\emph{(b)} As in Step~2; now $\|H_k-H_{i-1}\|\le2r_i$ and $\mu(D^c)\le\sum_i16r_i^2\lambda_i^{-2}=\frac{\beta^2}{1600}\sum_it_i^2<\frac{\beta^2}4$, where $D^c$ is the complement of $D$.
 
-\emph{Reduction to finite systems.} `If': let $\{\psi_j\}$ be countable with $\int_\T|\psi_j|\,d\mu\ge\beta$, and let $\varepsilon>0$ be small. There are a real even $k\in L^1(\T)$ and numbers $t_j\in(0,1]$ such that $\sum_ja_j^2/t_j^2\le2$ and the functions $\varphi_j=t_j^{-1}\,k*\psi_j$ satisfy $\|\sum_jc_j(\varphi_j-\psi_j)\|_2\le\varepsilon(\sum_jc_j^2)^{1/2}$; so, divided by $1+\varepsilon$, they form a system of the same kind with a slightly smaller $\beta$. If $G_N$ solves the problem for $\varphi_1,\dots,\varphi_N$ and the numbers $a_j/t_j$, then $k*G_N$ solves it for $\psi_1,\dots,\psi_N$ and the numbers $a_j$, because $(k*G_N,\psi_j)=t_j(G_N,\varphi_j)$. The operator $G\mapsto k*G$ is compact on $U(\T)$, so a subsequence of $(k*G_N)$ converges in norm (the details are on the sheet of N142, item (vi)). `Only if': otherwise there are $\beta$ and, for every $n$, a finite system of real trigonometric polynomials for which the constant $n$ is not sufficient. The factors $\sqrt2\cos(M_n\theta)$ with fast growing $M_n$ move these systems to disjoint frequency bands. All functions together again satisfy the Bessel assumption, and their $L^1$ norms are bounded below. A large space admits solutions with one constant \cite[Part~1]{N97}. Since multiplication by $z^M$ is an isometry of $U(\T)$, this constant serves, up to a factor $\sqrt2$, for each of the finite systems, a contradiction.
+\emph{(c)} If $a_j\le2\lambda_k/\beta$, this is (b). Otherwise let $i$ be the least index with $a_j>2\lambda_i/\beta$. Since $a_j\le1\le2\lambda_0/\beta$, we have $i\ge1$, and (b) gives $|x_j^{(i-1)}|\ge\frac{\beta^2}{16}a_j$. The later changes are at most $\sum_{l\ge i}(\varepsilon_l+r_l)\le3r_i=\frac{3\beta t_i\lambda_i}{160}<\frac{3\beta^2}{320}a_j<\bigl(\frac1{16}-\frac1{20}\bigr)\beta^2a_j$.
 
-\emph{What was known.} For real orthonormal systems with $\sup_j\|\psi_j\|_s<\infty$ for some $s>2$ the largeness of $U(\T)$ is due to Kislyakov \cite[Part~II, Theorem~4 and the remark at the end of \S1]{Ki88}, applied to $X=U(\T)$ (his hypothesis A1 follows from Vinogradov's weak type inequality, see \cite[\S2.5]{Ki95}); this is the case $G_j=\psi_j$ of Corollary~3. His theorem on massive sets \cite[Part~II, Lemma~4 and its Corollary]{Ki88} also gives the following case of Theorem~1, with a complex-valued $F$ and a constant independent of $n$: the blocks are $\pm[\alpha_i,\beta_i]$ with $\alpha_{i+1}\ge B\beta_i$ for some $B>1$, and the functions of each block have a common Fourier coefficient that is bounded away from zero. In the generality stated above, Theorems~1 and~2, and Corollary~3 for systems that are not orthogonal, are new as far as we can tell. The scheme of the proof is the classical one of \cite{LKK77}. Kislyakov \cite{Ki88} combined it with interpolation inequalities; here his correction theorem takes their place. The additions are the test functions $G_i$, which replace the $\psi_j$ in the random sums, and the choice (a) of one number for a whole group. They are needed because in a system that is not orthogonal one can in general not correct one coefficient without influencing the others \cite[Part~1]{N97}. The reduction to finite systems is new as far as we can tell; for $C(\T)$ in place of $U(\T)$ both sides of the equivalence are true by \cite[Parts~2--3]{N97}.
+Finally $\delta_k=\varepsilon_{k+1}/\lambda_k=c\,\beta^3(k+1)^{-\frac32-2\tau}$ with $c=c(\tau)<\frac12$. So $\|g_k\|_X\le A\lambda_k\exp(b\,\delta_k^{-\alpha})$, where $\lambda_k\le C\beta^{-1}2^{-k}(k+1)^{\frac12+\tau}$ and $\delta_k^{-\alpha}=C'(k+1)^{(\frac32+2\tau)\alpha}$ with an exponent less than $1$; hence $\sum_k\|g_k\|_X\le C(\beta,b,\alpha)A$. For the cost $A\delta^{-\theta}$ take $\tau=\frac14$. As before, $F=20\beta^{-2}\sum_kg_k$ is the required function. \hfill$\square$
 
-\emph{What remains open.} The Problem for Bessel systems with unboundedly many functions whose spectra overlap, in particular for general orthonormal systems with $\int_\T|\psi_j|\,d\mu\ge\beta$. Even for finite systems no bound $\|F\|_U\le C(\beta)$ is known; by the reduction above such a bound would answer the whole question, asked for all $\beta$.
+\medskip
+\noindent\textbf{Proof of Corollary 3.} (i) implies (ii) and (iii), because a large space admits solutions with one constant for all $(a_j)$ \cite[Part~1]{N97}. Each of (ii) and (iii), applied to sequences concentrated at one index, gives $\inf_j\|\psi_j\|_{X^*}>0$. Since $\|\psi_j\|_{X^*}\le c_0^{-1}\|\psi_j\|_q$ with $\frac1p+\frac1q=1$, $q<2$, and $\|\psi_j\|_q\le\|\psi_j\|_1^{1-t}\|\psi_j\|_2^t\le\|\psi_j\|_1^{1-t}$ for some $t<1$, (iv) follows. (iv) implies (i) by Theorem~2.
+
+\medskip
+\noindent\textbf{Addition.} If the right-hand side of (\ref{eq:approx}) is replaced by an arbitrary finite function of $\delta$, then the conclusion of Theorem~2 still holds for all $(a_j)$ with $\sum_ja_j^p\le1$, for every fixed $p<2$, with a constant that depends on $\beta$, $p$ and this function. (The proof is a refinement of the one above; it is kept with the audit records and has had one independent check.) Such a function exists if and only if $\inf\{\|\psi\|_{X^*}:\|\psi\|_2\le1,\ \|\psi\|_1\ge\beta\}>0$ for every $\beta\in(0,1]$, where $\|\psi\|_{X^*}=\sup\{|(g,\psi)|:\|g\|_X\le1\}$.
+
+\medskip
+\noindent\textbf{Where the logarithm is saved.} In \cite[Part~3]{N97} the truncations of all sums $\sum_j\pm a_j\psi_j$ are approximated in $U(\T)$ at every precision $\delta_k$, with weights that must be summable against $\log\frac1{\delta_k}$; the index $j$ is served by the precision $\delta_k\approx a_j^2$, and this costs a power of $|\log a_j|$. Here the error made at step $k$ is put into the functional, and one maximizes again over a much smaller box around the old maximum point. By (\ref{eq:key}) the new maximum point is so close to the old one that the coefficients with large $a_j$ are not disturbed; those with small $a_j$ are repaired by the maximum property; and the function that has to be approximated in $U(\T)$ is bounded by $\lambda_k\approx2^{-k}$, so that the cost of step $k$ is about $k2^{-k}$.
+
+\medskip
+\noindent\textbf{Credit.} The step $k=0$ is Bang's method in the form of Nazarov, who maximizes the same functional and changes one sign in $\sum_j\pm a_j\psi_j$ instead of adding $\pm P$. The correction theorem is Kislyakov's; its proof uses a weak type inequality of Vinogradov, which rests on Carleson's theorem. Small quadratic penalties centred at earlier maximum points are used in the variational principles of Ekeland \cite{Ek} and of Borwein and Preiss \cite{BP}. Theorems~1 and~2 and Corollary~3 are new as far as we can tell; no work on the question after \cite{N97} was found.
+
+\medskip
+\noindent\textbf{Earlier results.} The special cases that this project had verified before are contained in Theorem~1: systems with $\|\psi_j\|_2\le1$ and (N) whose spectra lie in disjoint frequency blocks, with at most $n$ functions in each block (divide by $\sqrt n$ to obtain (B)), and systems with (B) that are uniformly minimal in $L^q(\T)$ for some $q<2$ (then (N) holds with some $\beta>0$). The same holds for orthonormal systems with $\sup_j\|\psi_j\|_s<\infty$, $s>2$ (Kislyakov), and for the statement with a logarithmic loss in Section~\ref{sec:prev}.
+
+\medskip
+\noindent\textbf{What remains open.} (1) The best power of $\beta$. For real $F$ it lies between $\beta^{-2}$ and $\beta^{-3}\log\frac2\beta$: the functions $\psi_j(e^{i\theta})=\frac2{\sqrt n}\cos(N\theta-\frac{\pi j}n)$, $1\le j\le n$, where $n\ge2$ and $N\ge1$, satisfy (B) and $\int_\T|\psi_j|\,d\mu=\frac4{\pi\sqrt n}=:\beta$, and for $a_j=n^{-1/2}$ every real $F$ with $|(F,\psi_j)|\ge a_j$ for all $j$ has $\|F\|_2\ge\frac{\sqrt2}\pi n\ge\frac12\beta^{-2}$ (compare \cite[Part~2, Remark~1]{N97}; the complex function $z^N$ is a solution). (2) Whether Theorem~2 holds with an arbitrary finite function of $\delta$ in (\ref{eq:approx}). (3) The general questions N141 and N142, for spaces that do not approximate the bounded functions in this sense.
 
 \smallskip
 \noindent The proofs in this section were generated using Grok Bot using Grok Build.
 
-\noindent Audit records: \texttt{targets/u-large-bang/AUDIT.md};\\
-\texttt{targets/large-spaces-2/AUDIT.md} for the reduction to finite systems.
+\noindent Audit records: \texttt{targets/coefficient-problem-u/AUDIT.md}. Theorem~1, and Theorem~2 for a cost $A\delta^{-\theta}$ with $\theta<1$, have two independent proofs, and each of them has been checked; the proof above covers all $\theta$ and, like the addition, has been checked by one independent reader.\\
+\texttt{targets/u-large-bang/AUDIT.md} for the earlier special cases.
 
 \begin{thebibliography}{99}
 \bibitem{N97} F.~L.~Nazarov, \emph{The Bang solution of the coefficient problem}, Algebra i Analiz \textbf{9} (1997), no.~2, 272--287 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{9} (1998), no.~2, 407--419.
@@ -113,5 +188,7 @@ The series $\sum_kc_k$ and $\sum_k2^{-k}\lambda_k\log\lambda_k$ converge. Hence 
 \bibitem{Ki24} S.~V.~Kislyakov, \emph{On absolutely divergent Fourier series}, Zap.\ Nauchn.\ Sem.\ POMI \textbf{537} (2024), 94--103 (Russian); English transl.\ J.\ Math.\ Sci.\ (N.Y.) \textbf{295} (2025), no.~4, 433--439, DOI 10.1007/s10958-026-08189-6.
 \bibitem{Kas} B.~S.~Kashin, \emph{Remarks on the uniform and absolute convergence of orthogonal series}, Mat.\ Zametki \textbf{108} (2020), no.~5, 782--786 (Russian); English transl.\ Math.\ Notes \textbf{108} (2020), 743--747, DOI 10.1134/S0001434620110139.
 \bibitem{LKK77} K.~de~Leeuw, Y.~Katznelson, J.-P.~Kahane, \emph{Sur les coefficients de Fourier des fonctions continues}, C.~R.\ Acad.\ Sci.\ Paris S\'er.~A \textbf{285} (1977), 1001--1003.
+\bibitem{Ek} I.~Ekeland, \emph{On the variational principle}, J.\ Math.\ Anal.\ Appl.\ \textbf{47} (1974), no.~2, 324--353, DOI 10.1016/0022-247X(74)90025-0.
+\bibitem{BP} J.~M.~Borwein, D.~Preiss, \emph{A smooth variational principle with applications to subdifferentiability and to differentiability of convex functions}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{303} (1987), no.~2, 517--527, DOI 10.1090/S0002-9947-1987-0902782-7.
 \end{thebibliography}
 \end{document}

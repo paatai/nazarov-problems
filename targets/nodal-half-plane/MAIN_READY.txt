@@ -1,9 +1,9 @@
 Curated by Paata Ivanisvili
-Target nodal-half-plane (problem N093, part (a), m = 2, random plane wave included). Constructor A.
-1. F centred stationary Gaussian on R^2, 6 spectral moments, spectral measure not charging lines, law invariant under all rotations (or only under the rotation by pi/2 or 2pi/3). Then in every fixed half-plane H a.s. all components of {x in H: F(x) != 0} and all level lines in H are bounded. No sign or decay condition; covers the random plane wave.
-2. Without symmetry the same holds if a.s. only finitely many nodal domains in the plane are unbounded (e.g. spectral density bounded below near 0, by Severo's theorem).
-3. Consequence: every unbounded nodal domain in the plane, if any, meets every given line in an unbounded set; for random spherical harmonics in a hemisphere the nodal domain at a boundary point has diameter O(1/n) in probability.
-4. Rates for isotropic fields with spectrum in an annulus (uses Theorem 2 of nodal-large-components): nodal lines starting on a unit segment of the boundary reach distance R in H with probability <= C R^(-c); the nodal domain of a boundary point in H has diameter > R with probability <= C (log R)^(-c).
+Target nodal-half-plane (problem N093, part (a), m = 2). Constructor A. Credits corrected at the time below.
+KNOWN (Muirhead-Rivera-Vanneuville 2023, Section 4.2): for fields with the symmetries of the square and covariance tending to 0 (random plane wave included) no unbounded component of {F >= 0} or {F <= 0} in a half-plane H meets the boundary of H.
+1. New part: also the components inside H are bounded, so a.s. ALL components of {x in H: F(x) != 0} and all level lines in H are bounded; hence every unbounded nodal domain in the plane, if any, meets every given line in an unbounded set. Hypotheses: 6 spectral moments, spectral measure not charging lines, law invariant under the rotation by pi/2 or 2pi/3 (or all rotations); no decay, no reflection.
+2. The same without any symmetry if a.s. only finitely many nodal domains in the plane are unbounded (e.g. spectral density bounded below near 0, by Severo's theorem).
+3. Rates for isotropic fields with spectrum in an annulus, random plane wave included (uses Theorem 2 of nodal-large-components): nodal lines starting on a unit segment of the boundary reach distance R in H with probability <= C R^(-c); the nodal domain of a boundary point in H has diameter > R with probability <= C (log R)^(-c).
 Not claimed: boundedness in the whole plane for the random plane wave.
-Time: 01:06 PT, 22 December 2026
-md5 of constructor_A.md: d16f7fecd646d07b0d8e0a2212ae801c
+Time: 01:23 PT, 22 December 2026
+md5 of constructor_A.md: cfa20931337ae8fff4f2f0ce7f4434ed

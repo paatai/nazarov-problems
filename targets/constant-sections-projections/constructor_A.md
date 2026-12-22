@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # N109: Bonnesen's uniqueness question has a negative answer in every odd dimension
 
-Problem ids: N109 (main), remarks on N110. Role: Constructor A. Started 00:55 PT, report written 01:15–02:30 PT, 22 December 2026.
+Problem ids: N109 (main), remarks on N110. Role: Constructor A. Started 00:55 PT, report written 01:15–02:10 PT, 22 December 2026.
 
 **Status: PROVED (counterexample).** For every $d\ge3$, $d\ne4$, there are two non-congruent convex bodies of revolution $K_1,K_2\subset\mathbb R^d$ with $C^\infty$
 boundaries of positive curvature, as close to the unit ball as we wish in $C^\infty$, with $M_{K_1}\equiv M_{K_2}$ (maximal sections) and
@@ -29,7 +29,7 @@ $P_K(u)=\mathrm{vol}_{d-1}(K|u^\perp)$; $h_K$ is the support function. An isomet
 > equator $\{\langle\theta,e\rangle=0\}$, with $B(a,b)\equiv0$. Neither lies in $H_1$.
 
 **Ledger.** Theorem 1 [proved]; Corollary [proved]; Theorem 2 [proved]; Lemmas 1.1–1.5, 2.1–2.3, 3.1–3.2, Prop. 4.1, Lemma 5.1, Prop. 5.2 [proved];
-first-order formulas (5.1)–(5.2) and the sign of $\sigma_d$ also [numerical/exact check] in `code_A/first_order.py`; numerical pair in `code_A/pair_d3.py` [numerical] (section 9).
+first-order formulas (5.1)–(5.2) and the values of $\sigma_d$ also checked numerically / in exact arithmetic (`code_A/first_order.py`); a zero divisor and an explicit pair were computed numerically (section 9) [numerical, not used in the proof].
 
 **The idea in a few lines.** Work with bodies of revolution, and let $y=\langle v,e\rangle$ be the latitude of the normal. (1) $P_{K_1}=P_{K_2}$ is a local condition: with $r(y)$ the
 radius of the parallel of $\partial K$ with normal latitude $y$, it says that $r(y)^{d-1}+r(-y)^{d-1}$ is the same for both bodies; it is solved in closed form
@@ -79,7 +79,7 @@ formula follows. ∎
 
 *Tame maps (conventions).* We use Hamilton's paper [Ham82]. Spaces $C^\infty(Q)$, $Q$ a compact interval or rectangle, are graded by the $C^k$ norms; they are tame: a linear extension operator of Seeley type [See64] makes $C^\infty(Q)$ a tame direct summand of
 $C^\infty$ of a torus, which is tame by [Ham82, II.1.3.6]. Compositions of smooth tame maps are smooth tame. We use:
-(T1) linear maps with $\|Lf\|_k\le C_k\|f\|_{k+r}$ for all $k$ are smooth tame: differentiation, restriction, extension, integration of $f(b,\theta)$ in $\theta$ against a fixed $L^1$ weight, division by $1-x$ of functions vanishing at $x=1$.
+(T1) linear maps with $\|Lf\|_k\le C_k\|f\|_{k+r}$ for all $k$ are smooth tame: differentiation, restriction, extension, integration of $f(b,\theta)$ in $\theta$ against a fixed $L^1$ weight.
 (T2) $f\mapsto F(\cdot,f(\cdot))$ with $F$ smooth, and the composition $(f,\varphi)\mapsto f(b,\varphi(b,\theta))$, are smooth tame [Ham82, II.2.2.6 and II.2.3.3].
 (T3) Let $F_0\in C^\infty(Q\times J)$ have for every $b\in Q$ exactly one zero $w_0(b)$ in the interval $J$, in its interior, with $\partial_wF_0(b,w_0(b))\neq0$. Then every $F$ in a $C^1$-neighbourhood has the same property, and $F\mapsto w_F\in C^\infty(Q)$ is smooth
 tame. (Locally $w_F$ is a component of the inverse of $(b,w)\mapsto(b,F(b,w))$, so the tame estimate is the one of [Ham82, II.2.3.5]: differentiate $F(b,w_F(b))=0$ and interpolate. The derivative is $Dw_F[G]=-(G/\partial_wF)(b,w_F(b))$, so smoothness and tameness of all
@@ -162,9 +162,9 @@ and we set $\hat\varkappa=\Gamma(\alpha)^{-1}(u^nk^\sharp)^{(n)}$ (if $\alpha=n$
 
 Now let $\zeta\in U$, $H=H_\zeta$, $y_\pm=y_\pm^\zeta(x)$, $N(x,y)=N_H(x,\tau_\zeta(x),y)$, and define $Q_\pm(x,y)>0$ by $N(x,\pm y)=(y_\pm(x)-y)Q_\pm(x,y)$ (as in the proof of Lemma 1.4). Put
 $$g_\pm(x,y)=Q_\pm(x,y)^{m-1}\,(p_Hq_H)(\pm y)\,y,\qquad k_\pm(x,t)=\frac{\Gamma(m+1)}{(d-1)\,p_H(\pm t)^{d-2}t^2}\int_0^1(1-\theta)^{m-1}g_\pm\big(x,t+\theta(y_\pm(x)-t)\big)d\theta .$$
-These are smooth and positive for $x\in[\frac18,1]$, $t\in[\frac25,1]$, and, as $Q_\pm(x,y_\pm)=|\partial_yN(x,\pm y_\pm)|$,
+These are smooth and positive for $x\in[\frac18,1]$, $t\in J:=[\frac38,1]$ (the points $t+\theta(y_\pm-t)$ stay in $[\frac14,1]$, where $Q_\pm>0$ on both sides of $y_\pm$ by Lemma 1.4(ii)), and, as $Q_\pm(x,y_\pm)=|\partial_yN(x,\pm y_\pm)|$,
 $$k_\pm(x,y_\pm(x))=\frac{\Gamma(m)}{d-1}\cdot\frac{|\partial_yN(x,\pm y_\pm)|^{m-1}\,q_H(\pm y_\pm)}{y_\pm\,p_H(\pm y_\pm)^{d-3}} .\tag{3.1}$$
-Let $T=T_\zeta=y_+\circ y_-^{-1}$, $x=x(z)=y_-^{-1}(z)$, and with $\varkappa_\pm(x,t)=\varkappa[k_\pm](x,y_\pm(x),t)$ from Lemma 3.1 with $\alpha=m+1$:
+For $z\in[\frac25,1]$ let $x=x(z)=y_-^{-1}(z)$, $T(z)=T_\zeta(z)=y_+(x(z))$ (both lie in $J$ if $\mathcal N$ is small), and with $\varkappa_\pm(x,t)=\varkappa[k_\pm](x,y_\pm(x),t)$ from Lemma 3.1 with $\alpha=m+1$, $\Lambda=[\frac18,1]$:
 $$\nu(z)=\frac{k_-(x,z)}{k_+(x,T(z))},\qquad L_1(z,t)=-\frac{\varkappa_+(x,t)}{k_+(x,T(z))},\qquad L_2(z,t)=\frac{\varkappa_-(x,t)}{k_+(x,T(z))}\qquad(x=x(z)).\tag{3.2}$$
 
 **Lemma 3.2.** Let $\zeta\in U$, $\eta\in\mathcal E$, $E=I^{m+1}\eta$, $f\in\mathcal F$. Then $D\mathcal M(\zeta)\eta=f$ if and only if for all $z\in I$
@@ -219,8 +219,9 @@ at $z$ and $T(z)$, and integrals of $E$) and one integral expression, so $R_k\in
 $1-T^iz$ decays geometrically), $(u_0-u)(T^nz)$ is small when $T^nz$ is close to $1$, and if $T^nz<1-r'$ then all but $n(r')$ of the first $n$ steps were in $V_0$, where $1/\nu\le\bar\theta<1$. Differentiating, $u_{n+1}'=w_{k+1}u_n'\circ T+w_k'u_n\circ T+R_k'$, where the last two terms converge uniformly; by Step 2 for $w_{k+1}$, $u_n'$ converges uniformly. So $u\in C^1$ and
 $u'=w_{k+1}u'\circ T+R_{k+1}$.
 
-*Step 4: estimates.* By Step 2, $\|E^{(k)}\|_0\le C_k\|R_k\|_0$ for $k\ge1$. $R_k$ is the sum of $-(\nu^{-1}f)^{(k)}$ and of terms in which a derivative $E^{(l)}$, $0\le l\le k-1$, is multiplied by derivatives of $T,\nu^{-1},L_i$ of total weight at most $k+1-l$ (a factor $T^{(i)}$ has weight $i$ when it stands alone and contributes $i-1$ in products; this is the formula of Fa\`a di Bruno). By the
-interpolation inequalities [Ham82, II.2.2.1–2.2.2] and the bound on $\|\mathfrak p\|_{C^3}$ each is at most $C(\|E\|_{k-1}+[\mathfrak p]_{k+1}\|E\|_0)$. So $\|E\|_k\le C_k(\|f\|_k+[\mathfrak p]_{k}\|f\|_0+\|E\|_{k-1}+[\mathfrak p]_{k+1}\|E\|_0)$, and induction on $k$ together with (4.4) gives (c).
+*Step 4: estimates.* By Step 2, $\|E^{(k)}\|_0\le C_k\|R_k\|_0$ for $k\ge1$. By Leibniz' rule and the formula of Faà di Bruno, $R_k$, which is the $k$-th derivative of $\nu^{-1}(E\circ T-\mathbf LE-f)$ without the term $w_kE^{(k)}\circ T$, is the sum of $-(\nu^{-1}f)^{(k)}$, of terms
+$\mathrm{const}\cdot(\nu^{-1})^{(i)}\,E^{(l)}\circ T\,\prod_{j=1}^lT^{(i_j)}$ with $l\le k-1$, $i_j\ge1$, $i+\sum(i_j-1)=k-l$, and of the analogous terms from $\mathbf LE$, which contain fewer derivatives. Since $\|\mathfrak p\|_{C^3}$ is bounded, the interpolation inequalities
+[Ham82, II.2.2.1–2.2.2] bound the coefficient of $E^{(l)}\circ T$ by $C[\mathfrak p]_{k-l+1}$, and then $\|E\|_l[\mathfrak p]_{k-l+1}\le C(\|E\|_{k-1}+[\mathfrak p]_{k+1}\|E\|_0)$, as $(l,k-l+1)$ lies on the segment between $(k-1,2)$ and $(0,k+1)$. So $\|E\|_k\le C_k(\|f\|_k+[\mathfrak p]_{k}\|f\|_0+\|E\|_{k-1}+[\mathfrak p]_{k+1}\|E\|_0)$, and induction on $k$ together with (4.4) gives (c).
 
 *Step 5: (b).* At $z=y_0$, (4.1) reads $E(y_0)=\nu(y_0)E(y_0)$, so $E(y_0)=0$. If $E^{(j)}(y_0)=0$ for $j<k$, differentiate (4.1) $k$ times at $y_0$: since $(\mathbf LE)^{(k)}(y_0)$ is a combination of $E^{(j)}(y_0)$, $j<k$, we get $T'(y_0)^kE^{(k)}(y_0)=\nu(y_0)E^{(k)}(y_0)$, and $T'(y_0)=1\ne\nu(y_0)$. ∎
 

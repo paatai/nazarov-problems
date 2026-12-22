@@ -83,6 +83,8 @@ int main(int argc, char **argv)
         int stop = gain < 1e-6 && N * fabs(c1 - last) < 1e-5; last = c1; c = c1; if (stop) break;
     }
     printf("Q %g S %d N %d P %d J %d : k_N = %.5f%s   (log N = %.4f, %d iterations)\n", Q, S, N, P, J, N * c, Q > 0 ? " (lower bound of C(Q)/Q)" : "", log(N), it);
+    if (getenv("DUMP")) { FILE *f = fopen(getenv("DUMP"), "wb"); int hd[4] = {S, P, EX, N}; fwrite(hd, 4, 4, f);     /* the policy, for explicit_example.py */
+        fwrite(code, sizeof(int), (long)(S + 1) * P * P, f); fclose(f); }
     if (getenv("ALPHA")) for (int i = 0; i <= 10; i++) { double p = N * (1 - i / 10.0); int q = (int)p; double t = p - q;
         printf("   alpha(%.1f) = %.4f\n", i / 10.0, (1 - t) * v[IDX(S, 0, q)] + t * v[IDX(S, 0, q + 1)]); }
     return 0;

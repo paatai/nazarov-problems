@@ -1,0 +1,29 @@
+check f=1: [0.99999999 1.         0.99999999]
+check min(1,1/|x|) at d=5, r=3 (harmonic there): 0.1999999989 (exact 0.2)
+
+f=(1+|x|^2)^(-alpha/2): sup_x (M f/f-1)/lambda^2, the maximizing r/(1+|x|) there, and ((||M f||_p^p/||f||_p^p)-1)/lambda^2 for p=1.2*3/alpha
+alpha=0.3 lambda=0.3: sup gain/lambda^2=   0.619 at |x|=10000.00, r/(1+|x|)=0.7907; L^p gain/lambda^2 (p=12.0) = 6.719; far away |x|=1e4: 0.619
+alpha=0.3 lambda=0.1: sup gain/lambda^2=   0.961 at |x|=10000.00, r/(1+|x|)=0.5805; L^p gain/lambda^2 (p=12.0) = 8.225; far away |x|=1e4: 0.961
+alpha=0.3 lambda=0.03: sup gain/lambda^2=   1.059 at |x|=3567.69, r/(1+|x|)=0.2103; L^p gain/lambda^2 (p=12.0) = 8.664; far away |x|=1e4: 1.059
+alpha=0.3 lambda=0.01: sup gain/lambda^2=   1.086 at |x|=0.00, r/(1+|x|)=0.0013; L^p gain/lambda^2 (p=12.0) = 8.652; far away |x|=1e4: 1.068
+alpha=0.3 lambda=0.003: sup gain/lambda^2=  12.066 at |x|=0.00, r/(1+|x|)=0.0013; L^p gain/lambda^2 (p=12.0) = 6.376; far away |x|=1e4: 0.907
+alpha=0.6 lambda=0.3: sup gain/lambda^2=   1.530 at |x|=1272.84, r/(1+|x|)=0.8083; L^p gain/lambda^2 (p=6.0) = 8.097; far away |x|=1e4: 1.530
+alpha=0.6 lambda=0.1: sup gain/lambda^2=   2.935 at |x|=725.48, r/(1+|x|)=0.7734; L^p gain/lambda^2 (p=6.0) = 11.676; far away |x|=1e4: 2.935
+alpha=0.6 lambda=0.03: sup gain/lambda^2=   3.637 at |x|=2693.47, r/(1+|x|)=0.3494; L^p gain/lambda^2 (p=6.0) = 13.453; far away |x|=1e4: 3.637
+alpha=0.6 lambda=0.01: sup gain/lambda^2=   3.736 at |x|=660.59, r/(1+|x|)=0.1238; L^p gain/lambda^2 (p=6.0) = 13.680; far away |x|=1e4: 3.736
+alpha=0.6 lambda=0.003: sup gain/lambda^2=  12.048 at |x|=0.00, r/(1+|x|)=0.0013; L^p gain/lambda^2 (p=6.0) = 12.692; far away |x|=1e4: 3.692
+alpha=0.9 lambda=0.3: sup gain/lambda^2=   2.893 at |x|=10000.00, r/(1+|x|)=0.8264; L^p gain/lambda^2 (p=4.0) = 9.893; far away |x|=1e4: 2.893
+alpha=0.9 lambda=0.1: sup gain/lambda^2=   7.673 at |x|=1397.87, r/(1+|x|)=0.9228; L^p gain/lambda^2 (p=4.0) = 18.325; far away |x|=1e4: 7.672
+alpha=0.9 lambda=0.03: sup gain/lambda^2=  16.690 at |x|=1535.18, r/(1+|x|)=0.8636; L^p gain/lambda^2 (p=4.0) = 32.029; far away |x|=1e4: 16.689
+alpha=0.9 lambda=0.01: sup gain/lambda^2=  21.407 at |x|=10000.00, r/(1+|x|)=0.4554; L^p gain/lambda^2 (p=4.0) = 38.716; far away |x|=1e4: 21.407
+alpha=0.9 lambda=0.003: sup gain/lambda^2=  22.386 at |x|=960.95, r/(1+|x|)=0.1478; L^p gain/lambda^2 (p=4.0) = 39.576; far away |x|=1e4: 22.383
+
+the old test function min(1,1/|x|), p=6: L^p gain/lambda and /lambda^2 (first order does not vanish)
+lambda=0.1: 0.993  9.93
+lambda=0.03: 0.852  28.41
+lambda=0.01: 0.801  80.08
+lambda=0.003: 0.774  257.87
+
+real	0m20.432s
+user	0m5.026s
+sys	0m0.150s

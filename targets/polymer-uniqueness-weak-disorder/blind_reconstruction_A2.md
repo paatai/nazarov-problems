@@ -6,16 +6,16 @@ Written 21–22 December 2026, Pacific time. Read for this work: the common rule
 
 ## 0. Verdicts
 
-*First complete version for A3 and A2; the parts A4 and A5 are being written. The table will be updated.*
-
 | Claim | Verdict | Where |
 |---|---|---|
 | A3, Theorem A (p*(β) ≥ 1+2/d under uniform integrability; > for 0 < β < β_c) | **VALID** | Section 2 |
 | A3, Theorem B (W1), (W2), (W3) for 0 ≤ β < β_c | **VALID** | Section 3 |
 | A3, Theorem C ((0)–(vii) for 0 ≤ β < β_c) | **VALID** | Section 4 (with a proof of the implication (W1)–(W3) ⇒ (0)–(vii)) |
 | A2, Theorem (0)–(vii), β² < β²_{L²} | **VALID** | Section 4.5 |
-| A4 (semidiscrete lattice model) | open (in progress) | – |
-| A5 (Poissonian forcing) | open (in progress) | – |
+| A4, Theorem (0)–(vi), lattice ℤ^d, β² < 1/G | **VALID** | Section 5 |
+| A5, Theorem (0)–(vi), Poissonian forcing, λ² < γ_d | **VALID** | Section 6 |
+
+All proofs are complete (first version, under self-review). No correction of the statements is needed.
 
 ## 1. Conventions and local estimates (Gaussian model of files A2, A3)
 
@@ -215,3 +215,154 @@ We use Lemma 4.3 with t₀ := t, b₁ := (y,t), b₂ := (0,t) and T₁ := ¼T^{2
 **(vii)** The proof of Corollary 3 in Section 8 of report A uses only (0), (4.3), (4.4), (iii) (with t₀ = t) and that for fixed s < r < t, z, y the quotient Z^{z,r}_{x,s}/Z^{y,t}_{x,s} is bounded in x; the latter follows from (4.1), as p_{r−s}(z−x)/p_{t−s}(y−x) ≤ Ce^{−c|x|²}. For completeness: P^v has the densities 𝒦_v(x₁,r₁)∏_{i=1}^nZ^{x_{i+1},r_{i+1}}_{x_i,r_i}/𝒦_v(y,t), consistent by (0), (4.3), and X_s/s → v by (4.4). If Q is a one-sided polymer ending at (y,t) and m_s is the law of X_s, then u(z,r) := ∫m_s(dx)Z^{z,r}_{x,s}/Z^{y,t}_{x,s} is finite, m_r(dz) = u(z,r)Z^{y,t}_{z,r}dz for r > s, and by (0) u does not depend on s < r. So u is a positive solution on (−∞,t), u = ∫𝒦_vμ(dv), and Q = ∫P^vϱ(dv) with ϱ(dv) = 𝒦_v(y,t)μ(dv), a probability measure. The law of X_s/s under Q converges to ϱ; so X_s/s → v₀ in probability forces Q = P^{v₀}. ∎
 
 **Theorem C** follows from Theorem B. **The theorem of file A2:** let β² < β²_{L²} and β² < β'² < β²_{L²}. Then E Z_T(β')² = E exp(β'²∫₀^TR(√2B_r)dr) is bounded, so (Z_T(β'))_T is UI, β < β' ≤ β_c, and Theorem C applies. (For β in the L²-region one can take p = 2 in (W1) directly, see Section 5 for the analogous argument.) ∎
+
+## 5. File A4: the semidiscrete lattice model
+
+Now x, y, z ∈ ℤ^d, times are real, |·|₁ is the ℓ¹-norm. For a random path X (walk or bridge, possibly † on a set of times) Φ_β(X) := exp(β∫dW^{X_r}_r−½β²Leb{X ≠ †}), F_β[X] := ÊΦ_β(X). E Φ_β(X) = 1, E[Φ_β(X)Φ_β(X')] = exp(β²ℒ(X,X')), ℒ(X,X') := ∫1{X_r = X'_r ≠ †}dr; ℒ_J is the integral over J. The conditional expectation of Φ_β(X) given the noise outside J is Φ_β(X^J).
+
+### 5.1 The free walk
+
+Let X^λ be the walk with the jump rates e^{±λ_i}/(2d) for the jumps ±e_i. Its transition function is p^λ_t(x) = e^{λ·x−H(λ)t}p_t(x), its velocity is v(λ). The coordinates of X^λ_t are independent; the i-th is a difference of two independent Poisson variables with the means a_i = te^{λ_i}/(2d), b_i = te^{−λ_i}/(2d) and has the variance σ_i² = t cosh(λ_i)/d ≥ t/d. v is a homeomorphism of ℝ^d and |λ−λ'| ≤ d|v(λ)−v(λ')|.
+
+**Lemma 5.1.** Constants are uniform in λ ∈ ℝ^d.
+(a) For σ_i ≥ 1 and k ∈ ℤ, |P((X^λ_t)_i = k)−(2πσ_i²)^{−1/2}exp(−(k−a_i+b_i)²/(2σ_i²))| ≤ Cσ_i^{−2}. Hence sup_xp^λ_t(x) ≤ C∏_iσ_i^{−1} for t ≥ d; for every A there are c(A), t(A) with p^λ_t(tv(λ)+ξ) ≥ c(A)∏_iσ_i^{−1} if t ≥ t(A), |ξ_i| ≤ Aσ_i; and for every K', sup_{0≤r≤K'}sup_xp^λ_{t−r}(x)/p^λ_t(n) ≤ 1+o(1) as t → ∞, uniformly in λ with n = tv(λ) ∈ ℤ^d.
+(b) P(|X^λ_t−tv(λ)| > u) ≤ C exp(−c min{u²/(t⟨v(λ)⟩),u}).
+(c) For τ, δ > 0: p_{τ+δ}(n) ≥ e^{−δ}(1+δ/τ)^{|n|₁}p_τ(n); p_τ(n+k) ≤ (1+2d|n|/τ)^{|k|₁}p_τ(n); |∂_τln p_τ(n)| ≤ 1+2d|n|/τ.
+(d) P(X^λ_r = X'^λ_r) ≤ p_{2r}(0) ≤ C(1+r)^{−d/2} for independent copies X^λ, X'^λ.
+*Proof.* (a) The characteristic function gives P(k) = (2π)^{−1}∫_{−π}^{π}exp(−σ²(1−cos θ)−iξθ−i(a−b)(θ−sin θ))dθ, ξ = k−a+b. As |a−b| ≤ σ², |θ−sin θ| ≤ |θ|³/6, 1−cos θ ≥ 2θ²/π² and |e^{−σ²(1−cos θ)}−e^{−σ²θ²/2}| ≤ σ²θ⁴e^{−2σ²θ²/π²}/24, the difference to (2π)^{−1}∫_ℝe^{−σ²θ²/2−iξθ}dθ is ≤ C(σ^{−3}+σ^{−2}). The other statements follow by multiplication over i. (b) E exp(θ(X_i−a_i+b_i)) = exp(a_i(e^θ−1−θ)+b_i(e^{−θ}−1+θ)) ≤ e^{σ_i²θ²} for |θ| ≤ 1, and σ_i² ≤ t⟨v(λ)⟩. (c) p_τ(n) = e^{−τ}Σ_{N≥|n|₁}(τ^N/N!)P(S_N = n), S the discrete time walk; this gives the first bound. p_τ(n) = e^{−τ}∏_iI_{|n_i|}(τ/d) with the Bessel functions I_m, I_{m+1} ≤ I_m (m ≥ 0) and I_{m−1}(u) = I_{m+1}(u)+(2m/u)I_m(u) ≤ (1+2m/u)I_m(u) (m ≥ 1): a step that increases |n_i| gives a factor ≤ 1, a step that decreases it a factor ≤ 1+2d|n_i|/τ. The last bound follows from ∂_τp_τ = Δp_τ. (d) The i-th coordinate of X^λ−X'^λ is a symmetric walk with total rate 2cosh(λ_i)/d ≥ 2/d; its probability to be at 0 is (2π)^{−1}∫exp(−(2r cosh(λ_i)/d)(1−cos θ))dθ, which is decreasing in |λ_i|. ∎
+
+In particular Ê e^{β²ℒ(X^λ,X'^λ)} = Σ_kβ^{2k}(∫₀^∞P(X^λ_r = X'^λ_r)dr)^k ≤ (1−β²G)^{−1} for walks on [0,∞), and the same for finite intervals.
+
+### 5.2 (W1), (W2), (W3) for the lattice
+
+**Proposition 5.2.** Let β² < 1/G. There are q > 1, θ > 0, C, C_u, C_Λ such that for all s < t, z, w ∈ ℤ^d, T = t−s, λ ∈ ℝ^d, τ > 0 (Z^{±,τ}_{·,λ} the partition functions of the walk X^λ that starts at (z,s), resp. ends at (w,t), on an interval of length τ):
+(W1) Ê e^{qβ²ℒ(X,X')} ≤ C for independent bridges X, X' from (z,s) to (w,t) and for independent copies of X^λ. In particular E(𝒵^{w,t}_{z,s})² ≤ C, E(Z^{±,τ}_{·,λ})² ≤ C.
+(W2) If T ≥ 16, |λ| ≤ Λ: E|𝒵^{w,t}_{z,s}−Z^{+,√T}_{z,s,λ}Z^{−,√T}_{w,t,λ}| ≤ C_Λ(T^{−θ}+|v(λ)−(w−z)/T|^θ).
+(W3) E(𝒵^{w,t}_{z,s})^{−u}, E(Z^{±,τ}_{·,λ})^{−u} ≤ C_u for all u < ∞.
+*Proof.* **(W1)** Let h_t(x) := p_t(x)², (h⋆g)_T(n) := ∫₀^TΣ_zh_r(z)g_{T−r}(n−z)dr. For bridges from 0 to n of length T, Êℒ^k/k! = h^{⋆(k+1)}_T(n)/h_T(n). Let b_k := sup_{T>0,n}h^{⋆k}_T(n)/h_T(n). *Claim: for every ϵ > 0 there are T₀, C₃ with* b_{k+1} ≤ max{T₀^k/k!,(G+ϵ)b_k+C₃G^k}. For T ≤ T₀ use ℒ ≤ T. Let T > T₀, v(λ) = n/T. Tilting does not change the bridge: h^{⋆k}_T(n)/h_T(n) is the same expression for h^λ := (p^λ)². Split h^{⋆(k+1)}_T(n) = ∫₀^TΣ_zh_r(z)h^{⋆k}_{T−r}(n−z)dr at r = T−K, 2K ≤ T₀.
+*r > T−K.* By 5.1(a) p^λ_r(z) ≤ Cp^λ_T(n) for r ≥ T/2, so this part, divided by h_T(n), is ≤ C∫₀^∞Σ_w(h^λ)^{⋆k}_{r'}(w)dr' = C(∫₀^∞P(X^λ_r = X'^λ_r)dr)^k ≤ CG^k.
+*r ≤ T−K.* Here h^{⋆k}_{T−r} ≤ b_kh_{T−r}, so this part, divided by h_T(n), is ≤ b_k∫₀^{T−K}P(X_r = X'_r)dr for two bridges X, X', and P(X_r = X'_r) = Σ_zp^λ_r(z)²p^λ_{T−r}(n−z)²/p^λ_T(n)². By 5.1(a),(d) this is ≤ (1+o(1))p_{2r}(0) for r ≤ K', ≤ Cr^{−d/2} for r ≤ T/2, and ≤ C(T−r)^{−d/2} for r ≥ T/2. So the integral is ≤ (1+o(1))G+CK'^{1−d/2}+CK^{1−d/2} ≤ G+ϵ for suitable K', K, T₀. The claim follows. Let C₄ ≥ max{1,C₃,sup_k(T₀/G)^k/k!}. By induction b_{k+1} ≤ C₄(k+1)(G+ϵ)^k. If qβ²(G+ϵ) < 1, then Ê e^{qβ²ℒ} = Σ_k(qβ²)^kÊℒ^k/k! ≤ Σ_k(qβ²)^kb_{k+1} < ∞. The walks X^λ were treated after Lemma 5.1.
+**(W2)** Let K := √T, J := (s+K,t−K), X the bridge. As ℒ ≥ 0, ‖F_β[X]−F_β[X^J]‖₂² = Ê[e^{β²ℒ}−e^{β²ℒ_{J^c}}] ≤ β²Ê[ℒ_Je^{β²ℒ}] ≤ C(Êℒ_J^{q'})^{1/q'} ≤ C(Êℒ_J)^{1/(2q')}, 1/q+1/q' = 1, since all moments of ℒ are bounded. By the bounds above (with v(λ') = (w−z)/T; for T ≤ T₀ the claim is trivial) Êℒ_J ≤ CK^{1−d/2} ≤ CK^{−1/2}. It remains to compare path laws, as E Φ_β = 1. Put v := (w−z)/T = v(λ'); we may assume |v−v(λ)| ≤ 1, so |λ'| ≤ Λ+d. The law of X^J has with respect to the pair of independent walks with tilt λ' (from (z,s), and to (w,t), on intervals of length K) the density p^{λ'}_{T−2K}(w'−x')/p^{λ'}_T(w−z), x', w' the inner end points. Here w'−x' = (T−2K)v+ξ, E|ξ|² ≤ C_ΛK. By 5.1(a) the L¹-norm of this density minus 1 is ≤ C_Λ(K/T+T^{−1/2}) ≤ C_ΛT^{−1/2}. The relative entropy of the path laws with tilts λ' and λ on an interval of length K is ≤ C_ΛK|λ−λ'|², so by Pinsker's inequality the change λ' → λ costs ≤ C_ΛK^{1/2}|v−v(λ)|; conclude as in the proof of (W2) in Section 3.
+**(W3)** Let F := F_β[X], X one of the paths in (W1). As in (b) of the proof of (W3) in Section 3 let F^{(n)} be the conditional expectation given n orthonormal Gaussian coordinates ξ of the noise, F^{(n)} = Ê exp(βV_X·ξ−½β²|V_X|²), μ^{(n)} its Gibbs measure, O_n := |μ^{(n)}[V_X]|². Then E(F^{(n)})² ≤ E F² ≤ C and E F^{(n)} = 1, so P(F^{(n)} ≥ ½) ≥ c. Furthermore E[(F^{(n)})²O_n] = Ê[(V_X·V_{X'})e^{β²V_X·V_{X'}}] ≤ C+CÊ e^{qβ²V_X·V_{X'}} = C+CE(F^{(n)}_{√qβ})² ≤ C+CE F_{√qβ}² = C+CÊ e^{qβ²ℒ} ≤ C. So E[O_n;F^{(n)} ≥ ½] ≤ C, and for a constant A the set 𝒜 := {F^{(n)} ≥ ½, O_n ≤ A} has probability ≥ c/2. By (3.3) and the Gaussian isoperimetric inequality (P(dist(ξ,𝒜) > r₀(c)+r) ≤ e^{−r²/2}) all negative moments of F^{(n)} are bounded uniformly; let n → ∞. ∎
+
+### 5.3 Crude bounds, version of the kernel
+
+**Lemma 5.3.** 𝒵^{y,t}_{x,s} has a version that is continuous in (s,t), s < t, and positive. Almost surely (0) holds for all s < r < t, x, y, and for all j ∈ ℕ, ε > 0 and all z = (x,s,y,t) with t−s ≥ 1/j
+  (5.5) −C_{j,ε}(ω)−ε ln⟨z⟩ ≤ ln 𝒵^{y,t}_{x,s} ≤ C_j(ω)+m₀ln⟨z⟩, m₀ := 2d+4.
+Moreover for fixed 0 < T₀ < T₁, all q and all x, y, s₀: ‖sup(𝒵^{y,t}_{x,s})^{±1}‖_q ≤ C(q,T₀,T₁)⟨y−x⟩², the supremum over s, t ∈ [s₀,s₀+T₁], t−s ≥ T₀.
+*Proof.* For times in a bounded interval ℒ is bounded, so all positive and negative moments are bounded (as in Lemma 1.1). For fixed x, y, s < s' = s+h: Z^{y,t}_{x,s}−Z^{y,t}_{x,s'} = (Z^{x,s'}_{x,s}−1)Z^{y,t}_{x,s'}+Σ_{x'≠x}Z^{x',s'}_{x,s}Z^{y,t}_{x',s'} has an L^q-norm ≤ Ch^{1/2}; similarly for t and for 1/Z. Kolmogorov's criterion gives the continuous positive version. For rational times (0) holds a.s.; hence for all s < s' < t (by continuity) Z^{y,t}_{x,s} ≥ Z^{x,s'}_{x,s}Z^{y,t}_{x,s'}, and Z^{x,s'}_{x,s} ≥ exp(−(1+½β²)(s'−s)+β(W^x_{s'}−W^x_s)), the contribution of the path without jumps; similarly for t. Let n := y−x and let S, S' be intervals of length δ ≤ 1/(4j) for s and t, with t−s ≥ 1/j for some s ∈ S, t ∈ S', where δ ≤ c_j/⟨n⟩ is so small that p_{t−s}(n) changes at most by a factor 4 on the δ-neighbourhood (5.1(c)). Then sup_{S×S'}𝒵^{y,t}_{x,s} ≤ C𝒵^{y,sup S'}_{x,inf S}e^{βω}, inf_{S×S'}𝒵^{y,t}_{x,s} ≥ c𝒵^{y,inf S'}_{x,sup S}e^{−βω}, ω := osc_SW^x+osc_{S'}W^y. A unit square of times is covered by ≤ C_j⟨n⟩² such pairs. This gives the last statement of the lemma, and with (W1), (W3) and Hölder's inequality E sup_Q𝒵^{3/2} ≤ C_j⟨n⟩², E sup_Q𝒵^{−q} ≤ C_{j,q}⟨n⟩² for unit squares Q of times. As (3/2)m₀−2 > 2d+2, (5.5) follows from the Borel–Cantelli lemma. By (5.5) and the decay of p, both sides of (0) are continuous in the times, so (0) holds for all times. ∎
+
+### 5.4 Mixing
+
+The velocity of (x,s) relative to (0,t₀) is again V := −x/(t₀−s). For base points b = (y₁,t₁) put r_b(x,s) := Z^{y₁,t₁}_{x,s}/Z^{0,t₀}_{x,s}.
+
+**Proposition 5.4.** For all ϖ, Λ, C₀ there are c > 0, T₁ such that for T ≥ T₁, t₀ ∈ ℤ, |λ| ≤ Λ, and integers s, s' ∈ [t₀−8T,t₀−2T], x, x' ∈ ℤ^d with |V−v(λ)|, |V'−v(λ)| ≤ T^{−1/2}
+  P(sup_b|ln r_b(x,s)−ln r_b(x',s')| > T^{−c}) ≤ T^{−C₀}, the supremum over b = (y₁,t₁), |y₁| ≤ ϖ, |t₁−t₀| ≤ ϖ, t₁ ∈ ℝ.
+*Proof.* This is the proof of Proposition 4.2 with b₂ := (0,t₀) and the following changes. Instead of a shear we multiply all kernels Z^{y,t}_{x,s} by exp(λ·(y−x)−H(λ)(t−s)), that is, p is replaced by p^λ; the polymer measures do not change and ln r_b changes by a quantity independent of (x,s). Put N_i := {z ∈ ℤ^d : |z+2^iv(λ)| ≤ C_*2^{i/2}}, A_i := Z^{+,√T_i}_{·,λ}, M_i := Z^{−,√T_i}_{·,λ}; integrals become sums.
+(a) For z ∈ N_i, z' ∈ N_{i−1}: |(z'−z)/T_i−v(λ)| ≤ 4C_*2^{−i/2}. So (W2) gives E|𝒵_i(z,z')−A_i(z)M_i(z')| ≤ e_i → 0. With (W1) (p = 2), (W3) the proof is the same.
+(b) By 5.1(a), c(C_*,Λ)T_i^{−d/2} ≤ p^λ_{T_i}(z'−z) ≤ C_ΛT_i^{−d/2} for z ∈ N_i, z' ∈ N_{i−1}, i ≥ i₀. So the overlap of OK points is ≥ c_* := c(C_*,Λ)/(16C_Λ).
+(c) (4.2) holds with p^λ. For P_free: the law of the bridge from (x,s) to (0,t₀) on [θ_{i₁},t₀] has with respect to the backward walk with tilt λ from (0,t₀) the density p^λ_{θ_{i₁}−s}(z_{i₁}−x)/p^λ_{t₀−s}(−x) ≤ C, because |−x−(t₀−s)v(λ)| = (t₀−s)|V−v(λ)| ≤ 8T^{1/2}. For the backward walk ẑ_i := 2^{−i/2}(z_i+2^iv(λ)) is a sum 2^{−i/2}Σ_{j≤i}ξ_j of independent centred variables with E exp(2^{−j/2}c|ξ_j|) ≤ C_Λ; since Σ_i|ẑ_i| ≤ CΣ_j2^{−j/2}|ξ_j|, E exp(c₂Σ_i|ẑ_i|) ≤ C₂^{n+1}. Hence P_free(∩_{I₁}far_i) ≤ CC₂^{n+1}e^{−c₂C_*|I₁|}, which is all that is used.
+(d) does not change.
+(e) Let R̂(z) := sup_b(r̂_b(z)+1/r̂_b(z)), r̂_b(z) = Z^{y₁,t₁}_{z,θ}/Z^{0,t₀}_{z,θ}, θ = t₀−2^{i₀−1}. By 5.1(c) the quotient p_{t₁−θ}(y₁−z)/p_{t₀−θ}(−z) and its inverse are ≤ C(i₀)^{1+|z|}, so by the last statement of Lemma 5.3 E[Z^{0,t₀}_{z,θ}R̂(z)^q] ≤ C(q,i₀)^{1+|z|}p_{t₀−θ}(−z), and by 5.1(a) p^λ_{θ−s}(z−x) ≤ C(i₀)p^λ_{t₀−s}(−x). So E[Z^{0,t₀}_{x,s}∫R̂^qd𝒫^x] ≤ C(q,i₀)p_{t₀−s}(−x), as p_{t₀−θ}(−z) decays faster than exponentially. The end of the proof is unchanged and gives the bound for all b at the same time. ∎
+
+**Lemma 5.5.** Almost surely for every K ∈ ℕ, with some c = c(K) > 0, T(ω,K) < ∞: if T ≥ T(ω,K), t₀ ∈ ℤ, |t₀| ≤ T^K, |y₁| ≤ K, |t₁−t₀| ≤ K, (x,s), (x',s') ∈ ℤ^d×ℝ, t₀−s, t₀−s' ≥ 2T, |V|, |V'| ≤ K, |V−V'| ≤ ½T^{−1/2}, then |ln r_b(x,s)−ln r_b(x',s')| ≤ T^{−c}, b = (y₁,t₁).
+*Proof.* For T = 2^k and integers s, s' ∈ [t₀−8T,t₀−2T] there are ≤ T^{C(K)} cases; use Proposition 5.4 with v(λ) = V, C₀ = C(K)+1 and Borel–Cantelli. *Non-integer s.* Let t₀−s ∈ [2T+2,8T], s⁺ := ⌈s⌉+1. By (5.5) and 5.1(c) the polymer from (x,s) to (0,t₀) satisfies P(X_{s⁺} = x+k) ≤ C(ω)(T^K⟨k⟩)^CC_K^{1+|k|₁}p_{s⁺−s}(k), p_{s⁺−s}(k) ≤ 2^{|k|₁}/|k|₁!, and r_b(x+k,s⁺) ≤ C(ω)(T^K⟨k⟩)^CC_K^{1+|k|₁}. So in r_b(x,s) = Σ_kP(X_{s⁺} = x+k)r_b(x+k,s⁺) the terms with |k| > T^{1/4} contribute ≤ e^{−T^{1/4}}, while r_b ≥ T^{−C(K)}. For |k| ≤ T^{1/4} the velocity of (x+k,s⁺) is V+O(T^{−3/4}). So r_b(x,s) agrees with the values at integer times up to a factor 1+O(T^{−c}). Distances larger than 8T are treated by a dyadic sequence of points as in Lemma 4.3 (positions rounded to ℤ^d, which changes velocities by O(1/T)). ∎
+
+### 5.5 Displacement, tails, growth
+
+*ω is fixed in the event of probability one of Lemmas 5.3 and 5.5.* Lemma 4.5 holds without change.
+
+**Lemma 5.6.** There is C_* = C_*(ω): if v = (y−x)/(t−s), D ≥ ⟨v⟩², D^{1/2} ≥ C_*(1+ln⟨(v,y,t)⟩), t−s ≥ 2D, then the polymer from (x,s) to (y,t) satisfies |(y−X_{t−D})/D−v| ≤ 7⟨v⟩^{1/2}D^{−1/4} with probability ≥ ½.
+*Proof.* Notation E_j, x_j, V_j, D_j as in Lemma 4.4. If |D_i| ≤ ⟨v⟩^{1/2}E_i^{3/4} for i ≥ j, then |V_j−v| ≤ 7⟨v⟩^{1/2}E_j^{−1/4} ≤ 7. Given x_{j+1}, the bridge has with V_{j+1} = v(λ') the probabilities P(D_j = u) = p^{λ'}_{E_j}(E_jV_{j+1}+u)p^{λ'}_{E_j}(E_jV_{j+1}−u)/p^{λ'}_{2E_j}(2E_jV_{j+1}) ≤ Cp^{λ'}_{E_j}(E_jV_{j+1}+u) by 5.1(a) (for j = J similarly with (x,s) and v(λ') = v). By 5.1(b), for u₀ := ⟨v⟩^{1/2}E_j^{3/4}, min{u₀²/(E_j⟨V_{j+1}⟩),u₀} ≥ cE_j^{1/2}. By (5.5) the polymer has an additional factor ≤ C(ω)(E_j⟨(v,y,t)⟩⟨u⟩)^C. So P(|D_j| > u₀) ≤ C(ω)(E_j⟨(v,y,t)⟩)^Ce^{−cE_j^{1/2}}; sum over j. ∎
+
+**Lemma 5.7 (tails).** For y₁, y₂ ∈ ℤ^d, t₁ < t₂ there are S, C, c > 0 with Z^{y₁,t₁}_{x,s}/Z^{y₂,t₂}_{x,s} ≤ Ce^{−c|x/s|} for all s ≤ −S, x ∈ ℤ^d.
+*Proof.* Let V := x/s, v₁ := (y₁−x)/(t₁−s) = V+O(⟨V⟩/|s|), δ := t₂−t₁, k := y₂−y₁. By 5.1(c), for τ ≥ 1, n ∈ ℤ^d
+  (5.6) p_τ(n)/p_{τ+δ}(n+k) ≤ e^δ(1+δ/τ)^{−|n|₁}(1+2d(|n|+|k|)/τ)^{|k|₁} ≤ Ce^{−c|n|/τ}.
+Let D := C₁⟨V⟩², C₁ = C₁(ω) large. If |s| ≥ 4D, use Lemma 4.5 with θ := t₁−D and G₁ := {z : |(y₁−z)/D−v₁| ≤ 7} (Lemma 5.6): for z ∈ G₁ (5.6) with τ = D, n = y₁−z gives ≤ Ce^{−c|V|}, and the 𝒵-factors ≤ C⟨V⟩^C. If |s| < 4D, use (5.6) with τ = t₁−s, n = y₁−x directly; the 𝒵-factors are ≤ C⟨(x,s)⟩^C ≤ C⟨V⟩^C. ∎
+
+**Lemma 5.8 (growth).** Let m := 13(m₀+1), λ ∈ ℝ^d, L := ⟨(v(λ),y,t)⟩, −s ≥ C(ω)L^{12}, |x/s−v(λ)| ≤ L^{−2}. Then |ln(Z^{y,t}_{x,s}/Z^{0,0}_{x,s})+λ·y−H(λ)t| ≤ C(ω)+m ln L.
+*Proof.* Let D₀ := C₁(ω)L^{12}, θ := −D₀. As in Lemma 4.7, by Lemma 5.6 one can take G₁, G₂ consisting of points z = −D₀v̂ with v̂ = v(λ)+O(L^{−2}). Let v̂ = v(λ̂); |λ̂−λ| ≤ CL^{−2}. Then
+  p_{D₀+t}(y−z)/p_{D₀}(−z) = e^{−λ̂·y+H(λ̂)t}p^{λ̂}_{D₀+t}(y−z)/p^{λ̂}_{D₀}(−z).
+−z is the mean of X^{λ̂}_{D₀}, and y−z differs from the mean of X^{λ̂}_{D₀+t} by |y−tv̂| ≤ CL² ≤ D₀^{1/2}; so by 5.1(a) the last quotient is in [1/C,C]. |(λ̂−λ)·y| ≤ C and |H(λ̂)−H(λ)||t| ≤ CL|λ̂−λ||t| ≤ C, since ∇H = v. The 𝒵-factors have parameters ≤ C(ω)L^{13} and are controlled by (5.5). Use Lemma 4.5. ∎
+
+### 5.6 Conclusions for file A4
+
+**(0)**: Lemma 5.3. **(ii)**: by Lemma 5.5 with t₀ = 0, Z^{y,t}_{x,s}/Z^{0,0}_{x,s} converges as s → −∞, x/s → v(λ), uniformly for (λ,y,t) in compact sets; the limit 𝒦_λ(y,t) is positive, 𝒦_λ(0,0) = 1, continuous in t as a uniform limit of continuous functions, and |ln 𝒦_λ(y,t)−ln 𝒦_{λ'}(y,t)| ≤ T^{−c} for |v(λ)−v(λ')| ≤ ¼T^{−1/2}, so it is continuous in (λ,t). **(i)**: the growth bound is Lemma 5.8. *Solution property:* Z^{y,t}_{x₀,s₀}/Z^{0,0}_{x₀,s₀} = Σ_x(Z^{x,s}_{x₀,s₀}/Z^{0,0}_{x₀,s₀})Z^{y,t}_{x,s} with x₀/s₀ → v(λ). For |x| ≤ |s₀|^{1/13} and |x₀/s₀−v(λ)| ≤ C/|s₀| the bracket is ≤ C⟨x⟩^me^{|λ||x|} (Lemma 5.8); for all x it is ≤ C|s₀|^C⟨x⟩^CC^{|x|} by (5.5), 5.1(c); and Z^{y,t}_{x,s} ≤ C⟨x⟩^CC^{|x|}/|x|₁!. Dominated convergence gives
+  (5.7) 𝒦_λ(y,t) = Σ_x𝒦_λ(x,s)Z^{y,t}_{x,s}, s < t.
+*Law of large numbers:* since e^{−λ·x+H(λ)s}p_{t−s}(y−x) = e^{−λ·y+H(λ)t}p^λ_{t−s}(y−x), by the growth bound, (5.5) and 5.1(b), Σ_{|x/s−v(λ)|>η}𝒦_λ(x,s)Z^{y,t}_{x,s} → 0 as s → −∞. **(iii)**: as in Section 4.5. λ_s is the image of u(x,s)Z^{0,t₁}_{x,s} under x ↦ x/s; Lemma 5.7 gives ∫_{|v|≥K}Ψ_sdλ_s ≤ Ce^{−cK}u(0,t₂); a weak limit on the space of velocities is transported to λ ∈ ℝ^d by the homeomorphism v ↦ λ. Uniqueness as in 4.5 by (5.7) and the law of large numbers. **(iv)**: as in Section 4.5, with 𝒦_λ(x,t₁) ≥ ce^{−λ·x}⟨x⟩^{−m} locally uniformly in λ.
+
+**(v)** With s = −T, x = −Tv(b)+z: e^{−b·x}p_{T+t}(y−x) = e^{−b·y+H(b)(T+t)}p^b_{T+t}(y−x). Let ψ(r) ≤ εr+C_ε. By 5.1(b) and (5.5) the part |z| > ηT of u_T(y,t) is ≤ C_εT^Cexp(H(b)T+ε|v(b)|T)Σ_{|z|>ηT}⟨z⟩^Ce^{ε|z|}p^b_{T+t}(y−x) ≤ C_εT^Cexp(H(b)T+ε|v(b)|T−c_ηT), c_η = c_η(b) > 0, for ε ≤ ε(η,b), whereas u_T(0,0) ≥ c_εT^{−C}exp(H(b)T−ε|v(b)|T). So only |x/s−v(b)| ≤ η matters, and (ii) and the continuity of 𝒦 give (v), as in 4.5.
+
+**(vi)** Let T := t−s, γ := (3+σ)/4, x = −Tv(b)+z. As e^{−b·x}p_T(y−x) = e^{−b·y+H(b)T}p^b_T(y−x), by 5.1(b) and (5.5) the part |z| > T^γ of u(y,t) is ≤ T^Ce^{H(b)T−b·y}Σ_{|z|>T^γ}⟨z⟩^Cexp(C(T^σ+|z|^σ))p^b_T(y−x) ≤ exp(H(b)T−b·y−cT^{2γ−1}), 2γ−1 > σ, and u(y,t) ≥ T^{−C}exp(H(b)T−b·y−CT^σ). For |z| ≤ T^γ the velocities relative to (0,t₀), t₀ := ⌊t⌋, differ from v(b) by ≤ 2T^{γ−1}. Lemma 5.5 with T₁ := T^{2(1−γ)}/64 and the base points (y,t), (0,t) (two quotients with the same denominator Z^{0,t₀}) gives, exactly as in 4.5, ln[u(y,t)/u(0,t)] = ln[Z^{y,t}_{x_b,s}/Z^{0,t}_{x_b,s}]+o(1) with x_b ∈ ℤ^d next to −Tv(b), and the same for 𝒦_b instead of u. ∎
+
+## 6. File A5: Poissonian forcing
+
+λ = e^β−1 > 0. For a path X in ℝ^d (possibly † on a set of times) V(X) := {(r,z) : X_r ≠ †, z ∈ U(X_r)}, |V(X)| = Leb{X ≠ †}, Φ(X) := exp(βη(V(X))−λ|V(X)|), F[X] := ÊΦ(X). E Φ(X)^q = exp((e^{qβ}−1−qλ)|V(X)|), in particular E Φ(X) = 1, and E[Φ(X)Φ(X')] = exp(λ²I(X,X')), I(X,X') := |V(X)∩V(X')| = ∫v₀(X_r−X'_r)dr. The conditional expectation of Φ(X) given η outside the time set J is Φ(X^J). The law of η is invariant under shears (r,z) ↦ (r,z+a(r−s₀)). Kernels Z^{y,t}_{x,s} are also used for real times s < t; the claims concern integer times. ρ₀ is the radius of U(0).
+
+### 6.1 Overlaps
+
+**Lemma 6.1.** Let 0 ≤ κ < γ_d. There is C < ∞ such that for all T > 0
+(a) Ê e^{κI(X,X')} ≤ C for independent copies X, X' of a Brownian bridge of length T, or of a (forward or backward) Brownian motion with drift on an interval of length T;
+(b) ÊI_J(X,X') ≤ CK^{1−d/2} for bridges of length T and J = (K,T−K).
+*Proof.* (b) X−X' is √2 times a bridge from 0 to 0, so Ê v₀(X_r−X'_r) ≤ C min(r,T−r)^{−d/2}. (a) For Brownian motions X−X' is √2B from 0 (or its time reversal), and the bound is h₀(κ) := E exp(κ∫₀^∞v₀(√2B_r)dr) < ∞. For bridges let K_tf(x) := E_x[exp(κ∫₀^tv₀(Y_r)dr)f(Y_t)], Y = √2B started at x, be the Feynman–Kac semigroup of Δ+κv₀, with the continuous symmetric kernel K_t(x,y). Then Ê e^{κI(X,X')} = K_T(0,0)(4πT)^{d/2}. *Step 1.* The Fourier transform of v₀ = 1_{U(0)}∗1_{U(0)} is |1̂_{U(0)}|² ≥ 0 and integrable, so E∏_iv₀(x+ξ_i) ≤ E∏_iv₀(ξ_i) for centred Gaussian vectors (ξ_i). Expanding the exponential, K_t1(x) ≤ K_t1(0) ≤ h₀(κ) for all x, t. So K_t has norm ≤ h₀(κ) on L^∞, by symmetry on L¹, and by interpolation on L², for all t. *Step 2.* Apply Step 1 to κ' ∈ (κ,γ_d): the self-adjoint semigroup of Δ+κ'v₀ is bounded on L² uniformly in t, so Δ+κ'v₀ ≤ 0, i.e. κ'∫v₀g² ≤ ‖∇g‖₂² for g ∈ H¹. *Step 3.* Let 0 ≤ f ∈ L¹∩L², ‖f‖₁ = 1, g_t := K_tf. Then ‖g_t‖₁ ≤ h₀(κ) and
+  (d/dt)‖g_t‖₂² = −2(‖∇g_t‖₂²−κ∫v₀g_t²) ≤ −2(1−κ/κ')‖∇g_t‖₂² ≤ −c‖g_t‖₂^{2+4/d}
+by Nash's inequality ‖g‖₂^{2+4/d} ≤ C‖∇g‖₂²‖g‖₁^{4/d}. Hence ‖g_t‖₂² ≤ Ct^{−d/2}, and K_{2t}(x,y) = ∫K_t(x,z)K_t(z,y)dz ≤ Ct^{−d/2} for all x, y. For (x,y) = (0,0) this is (a). ∎
+
+### 6.2 (W1), (W2), (W3) for Poissonian forcing
+
+**Proposition 6.2.** Let λ² < γ_d. Then (W1) with p = 2, (W2) and (W3) hold as in file A3 (for all a ∈ ℝ^d, bridges and drifted motions on real time intervals), 𝒵, Z^{±,τ} formed with Φ.
+*Proof.* Fix q > 1 with qλ² < γ_d. **(W1)**: E F[X]² = Ê e^{λ²I} ≤ C. **(W2)**: With J = (s+K,t−K), K = √T, ‖F[X]−F[X^J]‖₂² = Ê[e^{λ²I}−e^{λ²I_{J^c}}] ≤ λ²Ê[I_Je^{λ²I}] ≤ C(ÊI_J)^{c} ≤ CT^{−c'} as in Proposition 5.2. The comparison of the laws of X^J and of the two drifted pieces is the one in Section 3; it only uses E Φ = 1. **(W3)**: Let X be one of the paths. Let Q_R ↑ ℝ×ℝ^d be bounded boxes, F_R := E[F|η∩Q_R] = Ê exp(βη(V(X)∩Q_R)−λ|V(X)∩Q_R|), μ_{R,η} its Gibbs measure, w_{R,η}(ζ) := μ_{R,η}(ζ ∈ V(X)), S_R(η) := Σ_{ζ∈η∩Q_R}w_{R,η}(ζ)². Then E F_R = 1, E F_R² ≤ C, and by the Mecke formula, with I_R := |V(X)∩V(X')∩Q_R| ≤ I,
+  E[F_R²S_R] = E ÊÊ'[Φ_R(X)Φ_R(X')η(V(X)∩V(X')∩Q_R)] = e^{2β}Ê[I_Re^{λ²I_R}] ≤ C.
+So for constants c > 0, C₂ the event 𝒜 := {F_R ≥ ½, S_R ≤ C₂} has probability ≥ c. For two configurations η, η' in Q_R, as adding points increases F_R, and by Jensen's inequality,
+  (6.1) ln F_R(η) ≥ ln F_R(η∩η') = ln F_R(η')+ln μ_{R,η'}[e^{−β(η'∖η)(V(X))}] ≥ ln F_R(η')−βΣ_{ζ∈η'∖η}w_{R,η'}(ζ).
+Divide Q_R into small cells B₁,…,B_n; η is the vector of the independent components η∩B_i. For a measurable set 𝒢 let d_T(η',𝒢) := sup_{|α|₂≤1}inf_{η∈𝒢}Σ_iα_i1{η∩B_i ≠ η'∩B_i}; Talagrand's inequality for the convex distance says P(𝒢)P(d_T(·,𝒢) ≥ r) ≤ e^{−r²/4}. Let 𝒢 := {ln F_R ≤ −ln 2−r}. For η' ∈ 𝒜 with at most one point in each cell take α_i := C₂^{−1/2}Σ_{ζ∈η'∩B_i}w_{R,η'}(ζ), so |α|₂² = S_R(η')/C₂ ≤ 1. By (6.1), r ≤ βC₂^{1/2}Σ_iα_i1{η∩B_i ≠ η'∩B_i} for all η ∈ 𝒢, that is d_T(η',𝒢) ≥ r/(βC₂^{1/2}). Refining the cells we get P(𝒜)P(𝒢) ≤ exp(−r²/(4β²C₂)). So E F_R^{−u} ≤ C_u uniformly in R and X; let R → ∞ (martingale convergence, Fatou). ∎
+
+### 6.3 Local estimates, continuity, crude bounds
+
+**Lemma 6.3.** (a) 𝒵^{y,t}_{x,s} ≥ e^{−λ(t−s)} for all s < t, x, y and all η.
+(b) Let q < ∞, T₁ ∈ ℕ. For cubes Q, Q' of side length 2 and integers k < l ≤ k+T₁, ‖sup_{x∈Q,y∈Q'}Z^{y,l}_{x,k}‖_q ≤ Ce^{−c dist(Q,Q')²}, C, c > 0 depending on q, T₁, d, β.
+(c) Almost surely, for all integers k < l, 𝒵^{y,l}_{x,k} is finite and continuous in (x,y) ∈ ℝ^{2d}. (0) holds for all these η, for all x, y.
+(d) Let m₀ := d+2. Almost surely for all ε > 0, all integers k < l and all x, y, with z = (x,k,y,l): −C_ε(η)−ε ln⟨z⟩ ≤ ln 𝒵^{y,l}_{x,k} ≤ C(η)+m₀ln⟨z⟩.
+*Proof.* (a) η ≥ 0. (b) By Minkowski's inequality (6.2) ‖Z^{y,t}_{x,s}‖_q ≤ Cp_{t−s}(y−x) for fixed x, y and real s < t ≤ s+T₁. Let Q = x₀+[−1,1]^d, Q₃ := x₀+[−3,3]^d, N := η((k,k+½]×(Q₃+U(0))), x ∈ Q, and let τ be the exit time of X from Q₃. As long as X stays in Q₃ it collects at most N points. The law of (τ,X_τ) on {τ < k+½} has a density ≤ C with respect to dr times the surface measure of ∂Q₃, uniformly in x ∈ Q: on a face {w_i = x_{0,i}±3} it is at most the density a(2πr³)^{−1/2}e^{−a²/(2r)}, a ≥ 2, of the passage time of the i-th coordinate times the density ≤ (2πr)^{−(d−1)/2} of the other coordinates (r is the time elapsed), by the independence of the coordinates. So by the strong Markov property
+  (6.3) sup_{x∈Q}Z^{z,k+1/2}_{x,k} ≤ Ce^{βN}(1_{Q₃}(z)+∫_k^{k+1/2}∫_{∂Q₃}Z^{z,k+1/2}_{w,r}dw dr).
+N has all exponential moments; by Hölder's inequality, (6.2) and ∫₀^{1/2}∫_{∂Q₃}p_r(z−w)dw dr ≤ Ce^{−c|z−x₀|²} the L^q-norm of the left side is ≤ Ce^{−c|z−x₀|²}. The same holds at the end point by time reversal. Decompose Z^{y,l}_{x,k} at the times k+½ and l−½ and use independence and Minkowski's inequality.
+(c) Let Z^{(R)} be the part of Z^{y,l}_{x,k} of the paths that leave [−R,R]^d. The proof of (b) with the additional restriction to such paths (in the first, second or third time interval) gives E sup_{x∈Q,y∈Q'}Z^{(R)} ≤ Ce^{−cR²} for R ≥ R(Q,Q'). So a.s. sup_{Q×Q'}Z^{(R)} → 0 as ℕ ∋ R → ∞ for all k, l and all Q, Q' of a countable cover. The part Z−Z^{(R)} of the paths that stay in the cube depends on finitely many points (r_i,z_i) of η, a.s. at different, non-integer times, and it equals e^{−λ(l−k)}E_x[∏_i(1+λ1{|X_{r_i}−z_i| ≤ ρ₀}); no exit; X_l ∈ dy]/dy, which is a continuous function of (x,y), because the transition density of Brownian motion killed outside a cube is continuous and bounded for times bounded away from 0. So Z is a locally uniform limit of continuous functions. (0) is the Markov property of the bridge and Tonelli's theorem, since Φ is multiplicative.
+(d) Let Q ∋ x, Q' ∋ y be unit cubes. By a shear (the times are fixed integers) we may assume Q, Q' ⊂ [−C,C]^d. For l−k ≤ 4 use (a), (b). For l−k ≥ 5 decompose at the times k+1, l−1: by (b), (W1) and Minkowski's inequality ‖sup_{Q×Q'}Z^{y,l}_{x,k}‖₂ ≤ C(l−k)^{−d/2}, and by (a), (W3) and Jensen's inequality (restrict the inner points to the unit ball) ‖sup 1/Z^{y,l}_{x,k}‖_u ≤ C_u(l−k)^{d/2}. So E sup 𝒵² ≤ C, E sup 𝒵^{−u} ≤ C_u. The set of (Q,k,Q',l) has the dimension 2d+2 < 2m₀; use Borel–Cantelli. ∎
+
+### 6.4 Mixing
+
+r_b(x,s) := Z^{y₁,t₁}_{x,s}/Z^{0,t₀}_{x,s} for b = (y₁,t₁), and V = −x/(t₀−s), as before.
+
+**Proposition 6.4.** For all ϖ, Λ, C₀ there are c > 0, T₁ such that for T ≥ T₁, t₀ ∈ ℤ, |a| ≤ Λ, integers s ∈ [t₀−8T,t₀−2T] and x ∈ ℝ^d with |V−a| ≤ T^{−1/2} there are events S_a(x,s), measurable in (x,η), with P(S_a(x,s)) ≥ 1−T^{−C₀} and: if S_a(x,s) and S_a(x',s') occur, then |ln r_b(x,s)−ln r_b(x',s')| ≤ T^{−c} for all b = (y₁,t₁), |y₁| ≤ ϖ, t₁ ∈ ℤ, |t₁−t₀| ≤ ϖ.
+*Proof.* The proof of Proposition 4.2 applies with b₂ := (0,t₀); the times θ_i = t₀−2^i are integers, it uses (W1)–(W3), shears, the independence of the noise in disjoint time intervals and Gaussian transition densities. Only part (e) is changed: put R̂(z) := sup_b(r̂_b(z)+1/r̂_b(z)), r̂_b(z) := Z^{y₁,t₁}_{z,θ}/Z^{0,t₀}_{z,θ}. For each of the finitely many t₁, a shear that fixes the points at the time t₁ and moves z to 0, together with Lemma 6.3(a),(b), gives ‖sup_{|y₁|≤ϖ}(𝒵^{y₁,t₁}_{z,θ})^{±1}‖_q ≤ C(q,i₀) uniformly in z, so E[Z^{0,t₀}_{z,θ}R̂(z)^q] ≤ C(q,i₀)sup_bp_{t₀−θ}(z)(p_{t₁−θ}(y₁−z)/p_{t₀−θ}(z))^{±q} ≤ C(q,i₀)e^{−c(i₀)|z|²} for 2^{i₀} large depending on q, ϖ. Let S_a(x,s) be the event that (c) holds for (x,s) and ∫R̂^qd𝒫^x ≤ T^{qc₃/8}. On S_a(x,s)∩S_a(x',s') the end of the proof of 4.2 applies for all b. ∎
+
+**Lemma 6.5.** Almost surely for every K ∈ ℕ, with some c = c(K) > 0, T(η,K) < ∞: if T ≥ T(η,K), t₀, t₁ ∈ ℤ, |t₀| ≤ T^K, |t₁−t₀| ≤ K, y₁ ∈ ℝ^d, |y₁| ≤ K, (x,s), (x',s') ∈ ℝ^d×ℤ, t₀−s, t₀−s' ≥ 2T, |V|, |V'| ≤ K, |V−V'| ≤ ½T^{−1/2}, then |ln r_b(x,s)−ln r_b(x',s')| ≤ T^{−c}, b = (y₁,t₁).
+*Proof.* Let T = 2^k and let 𝒱_T be a lattice of mesh T^{−1/2}/(8d). For a ∈ 𝒱_T, |a| ≤ K+1, |t₀| ≤ T^K, s ∈ [t₀−8T,t₀−2T] let 𝓔(a,s,t₀) := {x : |V−a| ≤ T^{−1/2}, S_a(x,s) does not occur}. By Fubini E Leb 𝓔(a,s,t₀) ≤ CT^{d/2−C₀}. There are ≤ T^{C(K)} triples (a,s,t₀); so if C₀ is large depending on K, a.s. Leb 𝓔(a,s,t₀) ≤ T^{−C₀/2} for all of them and all T ≥ T(η). Let (x,s) and (x',s') be as in the lemma with t₀−s, t₀−s' ∈ [2T+1,8T], and a ∈ 𝒱_T, |V−a| ≤ ¼T^{−1/2}, |V'−a| ≤ ¾T^{−1/2}. The position x₁ at the time s+1 of the polymer from (x,s) to (0,t₀) has the density Z^{x₁,s+1}_{x,s}Z^{0,t₀}_{x₁,s+1}/Z^{0,t₀}_{x,s} ≤ C(η)T^{C'}e^{−|x₁−x|²/4} by 6.3(d), as p_{D−1}(x₁)/p_D(x) ≤ Ce^{|x||x₁−x|/D}; C' depends only on d, K. So P(x₁ ∈ 𝓔(a,s+1,t₀) or |x₁−x| > T^{1/4}) ≤ T^{C''−C₀/2}. By 6.3(d) r_b(x₁,s+1) ≤ C(η)T^{C''}e^{|x₁−x|²/8} (the Gaussian factor of r_b is ≤ exp(C_K(1+|V₁|²)), V₁ = V(x₁,s+1), |V₁| ≤ C_K+|x₁−x|/T) and r_b(x,s) ≥ T^{−C''}, C'' = C''(d,K). So in r_b(x,s) = E[r_b(x₁,s+1)] these x₁ contribute a relative error ≤ T^{−1} if C₀ is large. All other x₁ satisfy |V(x₁,s+1)−a| ≤ ¾T^{−1/2}+CT^{−3/4} ≤ T^{−1/2} and x₁ ∉ 𝓔(a,s+1,t₀). The same holds for (x',s'). By Proposition 6.4 all these values of r_b differ at most by factors e^{±T^{−c}}. This proves the lemma for these distances (with a smaller c); the general case follows with a dyadic sequence of points as in Lemma 4.3. ∎
+
+### 6.5 Conclusions for file A5
+
+*η is fixed in the event of probability one of Lemmas 6.3 and 6.5.* All times are integers. Lemmas 4.4–4.7 and their proofs hold for integer times and integers D, D₀, since they use only (0), the crude bounds and Gaussian kernels. **(0)** is Lemma 6.3. **(ii), (i)**, (4.3), (4.4) follow as in Section 4.5; 𝒦_v(y,k) is continuous in (v,y) as a locally uniform limit of the functions Z^{y,k}_{vs,s}/Z^{0,0}_{vs,s}, which are continuous by 6.3(c); m = 9(m₀+1).
+
+**(iii)** Let u be a positive solution on {k < k₀}. If k₀ < ∞ put k₁ := k₀−2, otherwise k₁ := 0. In the existence proof of Section 4.5 with t₁ := k₁ one needs for given k an integer t₂ with max(k,k₁) < t₂ < k₀; it exists if k ≤ k₀−2. So there is μ with u(y,k) = ∫𝒦_v(y,k)μ(dv) for all k ≤ k₀−2. For the last time k = k₀−1, by (4.3) and Tonelli's theorem, u(y,k₀−1) = ∫u(x,k₀−2)Z^{y,k₀−1}_{x,k₀−2}dx = ∫μ(dv)∫𝒦_v(x,k₀−2)Z^{y,k₀−1}_{x,k₀−2}dx = ∫𝒦_v(y,k₀−1)μ(dv). Uniqueness as in Section 4.5.
+
+**(iv), (v), (vi)** The proofs in Section 4.5 apply without change, in (vi) with t₀ := k, the base points (y,k), (0,k) and Lemma 6.5 (uniform in |y| ≤ ϖ) instead of Lemma 4.3. ∎
+
+## 7. Special cases, degenerate cases, use of the hypotheses
+
+1. **Trivial noise.** β = 0 (or φ = 0 a.e.): 𝒵 = 1 and the assertions are the classical representation of positive ancient solutions of the heat equation; 𝒦_v = e^{−v·y+½|v|²t}, on the lattice 𝒦_λ = e^{−λ·y+H(λ)t}. The measure μ in (iii) may be infinite and t₀ matters (example in Section 9 of report A).
+2. **The number 1+2/d.** For p < 1+2/d the lower bound in Step 5 of Section 2 has the exponent 1−(p−1)d/2 > 0. For p > 1+2/d the sum Σ_kk^{−d(p−1)/2} in Lemma 3.2 converges. So the same number is what is available and what is needed. Without the strict inequality of Theorem A the sum would diverge logarithmically; the strict inequality is where β < β_c (and not only uniform integrability at β) is used.
+3. **Role of φ ≥ 0** (and of β > 0 in file A5). It gives R ≥ 0, monotonicity of partition functions under the spine measure (2.4), and that adding points increases F in (6.1).
+4. **d ≥ 3.** For d = 1, 2 and φ ≠ 0 there is no weak disorder phase; here d ≥ 3 is used through ∫^∞r^{−d/2}dr < ∞ and, in Section 3, through 1+2/d < 2.
+5. **"For all velocities at once."** In (iii) the measures λ_s live on all velocities; the tail bounds (Lemmas 4.6, 5.7) need only polynomial crude bounds with an exponent that depends on d, because ln⟨V⟩ many units of time are enough for the polymer to forget large values of the starting point; this is why no smallness of the exponent m₀ is needed. In report A the exponents had to be small, here not.
+6. **Integer times in file A5.** With k₀ < ∞ the last time k₀−1 has no later time; (iii) at this time follows from the representation at the time k₀−2.
+7. **Slope and velocity on the lattice.** In (iv)–(vi) of file A4 the slope b is the tilt, not the velocity: 𝒦_b has the velocity v(b) = ∇H(b). Tails in the velocity are only exponential (Lemma 5.7), which suffices for tightness.
+8. **(W2) on the lattice** is claimed and used only for tilts in compact sets; its constant depends on Λ. (W1), (W3) are uniform in all tilts.
+9. **Consistency of (iv) and (vi).** For f = 𝒦_b(·,s) both sides of (vi) are equal, since u = 𝒦_b by (4.3).
+
+## 8. Imported facts
+
+Used with the hypotheses stated here: Burkholder–Davis–Gundy inequality E sup|N|^p ≤ C_pE⟨N⟩^{p/2} for continuous local martingales N, N₀ = 0, 0 < p < ∞; Doob's inequalities; Nelson's hypercontractivity and reverse hypercontractivity (for exponents 1 < p' ≤ p, resp. −q₀ < u < 1; both follow from the Gaussian logarithmic Sobolev inequality by the computation in Lemma 1.1 of report A with p₀ = p', resp. p₀ = u); Gaussian isoperimetric inequality in ℝ^n (C. Borell; V. Sudakov, B. Tsirelson): P(ξ ∈ 𝒜) ≥ Φ(a) implies P(dist(ξ,𝒜) > r) ≤ 1−Φ(a+r); Kolmogorov's continuity criterion; Cameron–Martin formula; Gaussian integration by parts; de la Vallée-Poussin's criterion; Pinsker's inequality; Nash's inequality in ℝ^d; self-adjointness and the Feynman–Kac formula for Δ+κv₀, v₀ bounded and continuous; the recurrences of the Bessel functions I_m; Mecke's formula; Talagrand's convex distance inequality on product spaces (M. Talagrand, Publ. Math. IHÉS 81 (1995) 73–205, Theorem 4.1.1: ∫exp(¼d_T(·,𝒢)²)dP ≤ 1/P(𝒢)). These are standard textbook theorems; I quote them from memory and did not open the sources. Lemma 3.3 (Stein) is proved above.
+
+## 9. Literature and disclosures
+
+*(To be completed after the search.)*

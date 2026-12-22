@@ -1,1 +1,8 @@
 run started 2026-12-22 01:21:23 PT
+isosceles triangles: 399  with a saddle connection: 201
+   133 base longer | no connection on the axis | M=1 | same zero graph on both sides | ((0, 1), (0, 2)) | ((0, 1), (0, 2))
+   15 base longer | no connection on the axis | M=2 | same zero graph on both sides | ((0, 1), (0, 2), (1, 2)) | ((0, 1), (0, 2), (1, 2))
+   50 base shorter | no connection on the axis | M=2 | same zero graph on both sides | ((0, 1), (0, 2), (1, 2)) | ((0, 1), (0, 2), (1, 2))
+   201 base shorter | saddle connection | M=1 | zero graph changes | ((0, 1), (1, 2)) | ((0, 2), (1, 2))
+exit code 0
+run ended 2026-12-22 01:24:31 PT

@@ -1,0 +1,3 @@
+n= 40  residual of (3.3): 6.5e-15   initial values: 2.5e-15   max|t_kl|sqrt(D) (K^2<=D): 0.803   max ||t||/min(1,K/sqrt D): 1.589
+n=120  residual of (3.3): 5.3e-14   initial values: 1.9e-14   max|t_kl|sqrt(D) (K^2<=D): 0.800   max ||t||/min(1,K/sqrt D): 1.530
+plane: max |error in (3.2)| D^2/(1+m^2) for m^2<=D: 0.314    max ||t||/min(1,K/sqrt D): 1.634

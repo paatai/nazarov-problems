@@ -8,8 +8,8 @@ This report summarizes a research hunt (December 6–11 and 20–21, 2026) for s
 
 - **Problems checked:** 237 problems were extracted from Nazarov's papers ([CATALOG.md](CATALOG.md)), and the current status of each was checked against the literature ([OPEN_STATUS.md](OPEN_STATUS.md)).
 - **Solved before this project:** 65 (citations in the README).
-- **Solved in this repository:** 78 (64 answered positively or constructively, 14 disproved).
-- **Partially solved in this repository:** 83 (the question itself remains open).
+- **Solved in this repository:** 79 (65 answered positively or constructively, 14 disproved).
+- **Partially solved in this repository:** 82 (the question itself remains open).
 - **Open, with no verified result of this project:** 11 (4 still open in the literature, 3 partially solved by others, 4 of unclear status).
 - **Papers:** 121 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
 
@@ -20,8 +20,8 @@ A result counts as verified only if it passed both a hostile audit (with a liter
 | Category | Problems | Definition | Status |
 |---|--:|---|:-:|
 | SOLVED IN THE LITERATURE | 65 | solved before this project; citation only (section *Solved problems*) | <img src="assets/status/known.svg" width="20" height="20" alt="known"> |
-| SOLVED IN THIS REPO | 78 | answered by this project (64 solved, 14 disproved); verified: the hostile audit and the blind reconstruction both passed | <img src="assets/status/solved.svg" width="20" height="20" alt="solved"> |
-| PARTIALLY SOLVED IN THIS REPO | 83 | verified partial result of this project (hostile audit and blind reconstruction both passed); the question itself is still open | <img src="assets/status/partial.svg" width="20" height="20" alt="partial"> |
+| SOLVED IN THIS REPO | 79 | answered by this project (65 solved, 14 disproved); verified: the hostile audit and the blind reconstruction both passed | <img src="assets/status/solved.svg" width="20" height="20" alt="solved"> |
+| PARTIALLY SOLVED IN THIS REPO | 82 | verified partial result of this project (hostile audit and blind reconstruction both passed); the question itself is still open | <img src="assets/status/partial.svg" width="20" height="20" alt="partial"> |
 | OPEN — literature status STILL OPEN | 4 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
 | OPEN — literature status PARTIALLY SOLVED | 3 | partly answered by others; no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
 | OPEN — literature status UNCLEAR | 4 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
@@ -127,7 +127,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N136 | solved | Almost-sure liminf and limsup of I_λ(α)/log²λ coincide | answer YES: for almost every α the lower and the upper limit of I_λ(α)/log²λ are both equal to 2/π³, where I_λ(α) is the L¹ norm on [0, 1] of the exponential sum with the coefficients {αv} (fractional parts), 0 ≤ v ≤ λ; indeed for every irrational α of … | [On two questions of Nazarov and Podkorytov on Lebesgue constants of polygons with irrational slopes](paper/polygon-lebesgue/main.pdf) |
 | N137 | solved | Discrete versus continuous Lebesgue constants for convex domains | answer NO: let L_λ be the Lebesgue constant of the partial sums over the integer points of λW, that is, the L¹ norm of their Dirichlet kernel over the square [−1/2, 1/2]², and let L̃_λ be the L¹ norm over the same square of the Fourier transform of the … | [Discrete and continuous Lebesgue constants for convex domains: an answer to a question of Nazarov and Podkorytov](paper/dirichlet-convex/main.pdf) |
 | N138 | partial | Littlewood-type L¹ inequality for 1-separated frequencies | partial (question open): C(1) = lim_{Δ↓1} C(Δ), so the question is equivalent to Nazarov's constants staying bounded as Δ ↓ 1; C(Δ) ≤ 1/(2π) for Δ ∈ [1,2) (dilated near-extremizers of Hardy's inequality; C_Z ≤ 1/π for integers; also 2/π² via arithmetic … | [On a question of Nazarov about the McGehee–Pigno–Smith inequality at the critical length](paper/mps-inequality/main.pdf) |
-| N139 | partial | U(𝕋) is large for systems with boundedly many functions per spectral block and for uniformly minimal systems | partial: the space U(𝕋) of functions with uniformly convergent Fourier series is large, in the sense of the coefficient problem, for two classes of real Bessel systems with ∫\|ψ_j\| ≥ β: systems whose spectra lie in disjoint symmetric blocks, each a union of … | — |
+| N139 | solved | U(𝕋) solves the coefficient problem for every Bessel system with ∫\|ψ_j\| ≥ β; so does every space that approximates bounded functions in L² at a power cost | solved: yes. For every finite or countable system of real functions ψ_j ∈ L²(𝕋) with ‖Σ c_jψ_j‖₂ ≤ (Σ c_j²)^(1/2) for all finitely supported real (c_j) and ∫\|ψ_j\| ≥ β > 0 for all j, and for all a_j ≥ 0 with Σ a_j² ≤ 1, there is a real function F with … | — |
 | N140 | solved | H-infinity is large in H-2 (Nazarov coefficient problem for Bessel systems) | answer YES: H^infinity of the disc is large in H^2, with a uniform constant. If psi_j in H^2 satisfy the Bessel inequality with constant 1 (for real coefficients, which is weaker than the complex condition) and each psi_j has norm at least beta as a … | [On the largeness of H^∞ in H^2: an answer to a question of Nazarov](paper/hinf-large/main.pdf) |
 | N141 | partial | Duality characterisation of large subspaces (Banach-space version) | partial: for Banach spaces the duality characterisation is equivalent to a finite-dimensional core plus N142 (so a counterexample to N142 would disprove it); the core holds for unconditional bodies, ellipsoids and L^p-images; the normed-space reading is … | — |
 | N142 | partial | Is largeness determined by finite subsystems? | partial: yes for lattice norms, L²-closed unit balls, ℓ²-sums of finite blocks, and whenever all interval sections of the closed coefficient body are uniformly large (e.g. uniformly bounded coordinate projections); for systems of characters in homogeneous … | — |
@@ -216,7 +216,6 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/busemann-k-intersection-2/` — N118: Busemann's inequality for k-intersection bodies when k divides n, and asymptotically for all k
 - `targets/cantor-sums-pisot-2/`
 - `targets/centroid-circumcentre/`
-- `targets/coefficient-problem-u/`
 - `targets/conditional-gauge-proof/` — N174: Reverse Jensen inequality for the conditional gauge - a proof by an explicit supermartingale
 - `targets/constant-sections-projections/`
 - `targets/convex-body-domination/` — N032: Scalar sparse domination implies convex body domination
@@ -256,7 +255,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/sparse-information-loss/`
 - `targets/sqg-dissipative-blowup/`
 - `targets/square-function-sio-direct/` — N058: Direct proof of the implications between square-function and SIO boundedness
-- `targets/u-large-bessel/` — N139: U(𝕋) is large for systems with boundedly many functions per spectral block and for uniformly minimal systems; N140: H-infinity is large in H-2 (Nazarov coefficient problem for Bessel systems); N141: Duality characterisation of large subspaces (Banach-space version); N142: Is largeness determined by finite subsystems?
+- `targets/u-large-bessel/` — N139: U(𝕋) solves the coefficient problem for every Bessel system with ∫\|ψ_j\| ≥ β; so does every space that approximates bounded functions in L² at a power cost; N140: H-infinity is large in H-2 (Nazarov coefficient problem for Bessel systems); N141: Duality characterisation of large subspaces (Banach-space version); N142: Is largeness determined by finite subsystems?
 - `targets/uncentered-balls-sharp/`
 
 ## 5. Papers

@@ -1,0 +1,11 @@
+1. trace of the Hessian of g on random (n+1)-planes versus (n+1)|z^perp|^2|z|^{-n-3}
+   n=1 d=3: 2.189587  2.189587
+   n=2 d=4: 0.427523  0.427523
+   n=3 d=5: 0.001543  0.001543
+   n=2 d=5: 0.480550  0.480550
+   n=4 d=7: 0.146606  0.146606
+2. algebra of Lemma 6.1 for discrete measures: lhs - rhs
+   n=2 d=4: lhs 11.91449639  diff 0.0e+00
+   n=3 d=5: lhs -239.87727416  diff -2.8e-14
+   n=4 d=6: lhs 40.96650389  diff -2.1e-14
+   n=5 d=8: lhs 96.81660271  diff -1.4e-14

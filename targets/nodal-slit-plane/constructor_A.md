@@ -5,7 +5,7 @@ Curated by Paata Ivanisvili
 Problem: N093 (Nazarov–Sodin 2016, Section 1.1.3), part (a), $m=2$. Target `nodal-slit-plane`. Constructor A. Started 01:10 PT, 22 December 2026.
 
 **Status: PROVED (partial answer to part (a); it covers the random plane wave).** Let $F$ be a smooth isotropic stationary Gaussian field on $\mathbb R^2$ whose spectral measure has no mass at $0$. Almost surely every path to infinity on which $F$ does not change sign winds around every point infinitely often in both directions. Hence, almost surely and simultaneously for all rays $r$, all components of $\{x\notin r:F(x)\ne0\}$ are bounded.
-Nothing is assumed about the sign or the decay of the covariance. For fields invariant under all rotations this is stronger than the theorem on half-planes in `nodal-half-plane`; the proof is different and shorter.
+Nothing is assumed about the sign or the decay of the covariance. For fields invariant under all rotations this is stronger than the known results on half-planes and quarter-planes (Muirhead–Rivera–Vanneuville 2023, Section 4.2: components that meet the boundary) and than the theorem in `nodal-half-plane`; the proof is different and shorter.
 
 **Not claimed:** that the nodal domains in the whole plane are bounded. The soft properties used here do not exclude an analogue of the uniform spanning tree, which is infinite and whose branches wind without bound (Section 8).
 
@@ -148,7 +148,7 @@ $\mathbb P(\mathcal D_R(g_n))\to\mathbb P(\mathcal D_R(F))$. For large $n$, $D_n
 
 ## 8. Bearing on the question, and what stays open
 
-*Part (a) for the random plane wave.* The only way in which a nodal domain of the random plane wave can be unbounded is that every path to infinity in it winds around every point infinitely often in both directions. If the plane is cut along a single ray, all nodal domains are bounded. We know of no earlier result on unbounded nodal domains of the random plane wave.
+*Part (a) for the random plane wave.* The only way in which a nodal domain of the random plane wave can be unbounded is that every path to infinity in it winds around every point infinitely often in both directions. If the plane is cut along a single ray, all nodal domains are bounded. The earlier results for the plane wave are those of Muirhead, Rivera and Vanneuville (2023, Section 4.2): no unbounded component of $\{F\ge0\}$ or $\{F\le0\}$ in a half-plane or a quarter-plane meets the boundary, and there is none in a slab. All of this is contained in Theorem 2 for isotropic fields (closed half-planes, quarter-planes and slabs lie in the complement of a ray).
 
 *Why the method stops here.* It uses only soft properties of the field, and these do not exclude coexistence of unbounded nodal domains: the uniform spanning tree of $\mathbb Z^2$ and its dual are stationary, mixing, symmetric, both infinite; the winding number of a branch up to distance $R$ has variance of order $\log R$ (Kenyon 2000; from memory), so it is not confined on either side. See also Häggström–Mester 2009 for coexistence with finite energy.
 
@@ -156,7 +156,10 @@ $\mathbb P(\mathcal D_R(g_n))\to\mathbb P(\mathcal D_R(F))$. For large $n$, $D_n
 
 ## 9. Literature and verdict
 
-The question for half-planes was raised and answered for percolation on $\mathbb Z^2$ with finitely many infinite clusters by F. R. Klausen and N. Kravitz, *Half-plane non-coexistence without FKG*, arXiv:2602.12261 (2026), and extended to unimodular planar maps by Á. Timár, arXiv:2603.13642 (2026). They need the finiteness of the number of infinite clusters, or insertion and deletion tolerance; neither is known for the random plane wave (F. Severo, IMRN 2024, no. 11, 9002–9009, states that uniqueness for the monochromatic wave is open). Slit planes and winding are not considered there. O. Häggström, P. Mester,
+Closest earlier result for Gaussian fields: S. Muirhead, A. Rivera, H. Vanneuville (with an appendix by L. Köhler-Schindler), *The phase transition for planar Gaussian percolation models without FKG*, Ann. Probab. 51 (2023), no. 5, 1785–1829, arXiv:2010.11770, Section 4.2 (read): slabs, and components that meet the boundary of a half-plane or a quarter-plane, for fields with the symmetries of the square and covariance tending to $0$. Slit planes, sectors of angle $>\pi$ and winding are not considered. K. S. Alexander, Ann. Probab. 24 (1996), 1653–1674, was not accessible to us today; as quoted in the sheet it contains the alternative
+"bounded or treelike" and no statement on winding.
+
+The question for half-planes in percolation on $\mathbb Z^2$ was raised and answered for percolation on $\mathbb Z^2$ with finitely many infinite clusters by F. R. Klausen and N. Kravitz, *Half-plane non-coexistence without FKG*, arXiv:2602.12261 (2026), and extended to unimodular planar maps by Á. Timár, arXiv:2603.13642 (2026). They need the finiteness of the number of infinite clusters, or insertion and deletion tolerance; neither is known for the random plane wave (F. Severo, IMRN 2024, no. 11, 9002–9009, states that uniqueness for the monochromatic wave is open). Slit planes and winding are not considered there. O. Häggström, P. Mester,
 Electron. Commun. Probab. 14 (2009), arXiv:1011.2872. At most two ends: R. M. Burton, M. Keane, Israel J. Math. 76 (1991), 299–316 (from memory); R. Lyons, Y. Peres, *Probability on Trees and Networks*, Exercise 7.24 (quoted by Klausen and Kravitz). Winding angles of arms in critical percolation: C.-L. Yao, arXiv:1310.1244 (abstract).
 
 Searched on arXiv (22 December 2026): "slit plane" and percolation (1, first-passage percolation), winding and "infinite cluster(s)" (2 and 1, critical percolation), "spiral" and "infinite clusters" (0), winding and "nodal lines" (33, solid state physics), "half-plane" and nodal and Gaussian (0), "random plane wave" and unbounded (0), "without FKG" (4). Nothing similar.
@@ -197,5 +200,5 @@ For fields that have only the symmetries of the square, (7) and (8) hold if $\rh
 \item \emph{No spiral.} If all arguments tended to $+\infty$, or all to $-\infty$, one of two events that are exchanged by reflections would have probability $1$. So $S^+=+\infty$ and $S^-=-\infty$ for all ends of nodal lines, and by comparison for all paths in nodal domains. A path that avoids a ray has bounded argument; so there is none.
 \end{itemize}
 
-\noindent\emph{Novelty and credit.} For percolation on $\Z^2$ with finitely many infinite clusters, Klausen and Kravitz \cite{KK26} excluded coexistence in half-planes without the FKG inequality. For the random plane wave the finiteness is not known, and (8) is stronger than the statement for half-planes. The whole plane remains open; the uniform spanning tree shows that these soft arguments cannot settle it.
+\noindent\emph{Novelty and credit.} Muirhead, Rivera and Vanneuville \cite{MRV23} excluded, for the random plane wave and other fields with the symmetries of the square, unbounded components that meet the boundary of a half-plane or of a quarter-plane. For percolation on $\Z^2$ with finitely many infinite clusters, Klausen and Kravitz \cite{KK26} excluded coexistence in half-planes without the FKG inequality. (8) is stronger than these statements for isotropic fields, and the method is different. The whole plane remains open; the uniform spanning tree shows that these soft arguments cannot settle it.
 ```

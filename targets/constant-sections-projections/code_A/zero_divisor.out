@@ -1,0 +1,8 @@
+sigma/(2 w0) = 7.341353e-03, kappa = 8.813294e-03, psi(1)/psi(start) = 6.791e+10
+rho = 0.72   covariance +4.31e-16    integral of the absolute value 1.78e-05
+rho = 0.75   covariance +1.17e-15    integral of the absolute value 7.74e-05
+rho = 0.80   covariance +5.00e-15    integral of the absolute value 4.23e-04
+rho = 0.85   covariance +1.58e-14    integral of the absolute value 1.47e-03
+rho = 0.90   covariance +3.91e-14    integral of the absolute value 3.95e-03
+rho = 0.95   covariance +8.37e-14    integral of the absolute value 8.99e-03
+rho = 1.00   covariance +1.60e-13    integral of the absolute value 1.83e-02

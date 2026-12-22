@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # STATUS: paper/skeleton-topology
 
-**Status: new version (version 3), draft, waiting for two paper audits.** 22 December 2026, 01:22 PT.
+**Status: new version (version 3), draft, waiting for two paper audits.** 22 December 2026, 01:23 PT.
 
 - Title: "On the topology of the skeleton of the gradient flow of the Gaussian entire function potential", 44 pp. Problem N068 (Nazarov, Sodin and Volberg, Question 12.5).
 - `main.tex` md5 1e87f2c32cccc4dfd86e42ea29f9a6e8, `main.pdf` md5 18b55b669d3b7f746ea98f3b1d2bd04a. Four pdflatex runs; no errors, warnings, undefined references, overfull or underfull boxes; no auxiliary files here.

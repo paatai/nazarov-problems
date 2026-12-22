@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+Q=2 N=120 Kw=8 mesh=0.045: C(Q)/Q ~ 2.273, C(Q)/Q - theta* log(Q^2/C(Q)) = 2.370
+Q=4 N=120 Kw=12 mesh=0.100: C(Q)/Q ~ 2.649, C(Q)/Q - theta* log(Q^2/C(Q)) = 2.337
+Q=8 N=120 Kw=16 mesh=0.225: C(Q)/Q ~ 3.032, C(Q)/Q - theta* log(Q^2/C(Q)) = 2.297
+Q=16 N=144 Kw=20 mesh=0.299: C(Q)/Q ~ 3.441, C(Q)/Q - theta* log(Q^2/C(Q)) = 2.277
+Q=32 N=160 Kw=32 mesh=0.500: C(Q)/Q ~ 3.889, C(Q)/Q - theta* log(Q^2/C(Q)) = 2.293

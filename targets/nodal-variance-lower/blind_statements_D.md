@@ -16,12 +16,12 @@ Written 22 December 2026, Pacific time. This file contains statements only. Task
 
 ## 2. Claims
 
-**Theorem D (anisotropic plane waves).** (i) inf{ν(b) : b ∈ 𝒜} = 0, while ν(1) > 0. So there are b ∈ 𝒜 with ν(b) ≠ ν(1).
-(ii) Let b ∈ 𝒜 with ν(b) ≠ ν(1), and for s ∈ [0,1] let a_s = (1−s) + s b. Then the set of all s ∈ (0,1) with
+**Theorem D (anisotropic plane waves).** (i) inf{ν(b) : b ∈ 𝒜} = 0, while ν(1) > 0. So ν is not constant on 𝒜.
+(ii) Let a₀, b ∈ 𝒜 with ν(a₀) ≠ ν(b) (for instance a₀ = 1 and ν(b) < ν(1)), and for s ∈ [0,1] let a_s = (1−s)a₀ + s b. Then the set of all s ∈ (0,1) with
 
   liminf_{R→∞} R^{−3} Var N(R;F_{a_s}) > 0
 
-has positive Lebesgue measure.
+contains a Lebesgue measurable set of positive measure.
 
 **Theorem E (isotropic plane wave).** Let b ∈ C^∞(ℝ) be real with b(θ+π) = b(θ). There are C, R₀ < ∞ and ε₀ > 0, depending on b, such that for all R ≥ R₀ and 0 < ε ≤ ε₀
 

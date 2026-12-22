@@ -1,0 +1,9 @@
+min |det|/sigma^5 = 0.4638 (lemma: >= 0.125)
+second solution: relative defect 8.5e-12
+phase identity: relative error 2.2e-15
+  Delta=  0  |G|/r = 5.154e-01
+  Delta=  2  |G|/r = 2.339e-02
+  Delta=  5  |G|/r = 4.126e-03
+  Delta= 10  |G|/r = 2.532e-04
+  Delta= 20  |G|/r = 6.054e-06
+  Delta= 40  |G|/r = 1.904e-08

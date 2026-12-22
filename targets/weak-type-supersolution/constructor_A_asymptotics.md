@@ -3,7 +3,7 @@ Curated by Paata Ivanisvili
 # N027 (b), second part: the exact leading asymptotics C(Q) = (4/(8−e)+o(1)) Q log Q
 
 **Problem:** N027, source (b) (arXiv:1612.03958, §3.2: "to find the function 𝐁 … and then to find the constant we are interested in: C(Q)").
-**Times (PT):** idea and numerics 21 December 2026, 23:55; both proofs 22 December, 00:35; this version 01:05.
+**Times (PT):** idea and numerics 21 December 2026, 23:55; both proofs 22 December, 00:35; this version 01:24.
 **Relation to the first part:** this file supplements `constructor_A.md` (explicit supersolution of the sharp order, finished and unchanged). From there only Step 8 (from a supersolution to the weak-type bound) and the a priori bound C(Q) = O(Q log Q) are used.
 
 **Status: PROVED.** With θ\* = 4/(8−e) = 0.757329… we prove lim_{Q→∞} C(Q)/(Q log Q) = θ\*, for one-sided and for two-sided level sets and for multipliers ε_J = ±1 as well as |ε_J| ≤ 1. For every θ > θ\* there is an *explicit* supersolution that gives C(Q) ≤ θ Q log Q + C_θ Q for large Q; for θ < θ\* there is none. So the constant in C(Q) ≍ Q log Q is determined; before, only liminf ≥ 1/432 was known from below.
@@ -39,6 +39,7 @@ As in `constructor_A.md` let D_Q = {V = (F,f,λ,w,m) ∈ ℝ⁵: m > 0, F ≥ |f
 | one-step inequality for B_1 on 3·10⁷ random and adversarial splittings, four choices of θ (0.77–0.95), Q = 10⁸, 10¹⁴, 10⁶⁰, parameters chosen by the rules (P0)–(P5): no violation; violations appear when θ < θ\* or when a condition is dropped | [numerical], `code_A/asymptotics_checks.py`, `.log` |
 | growth rate (per unit of the logarithm of the range of |φ|) in the limit problem on a lattice, σ ∈ ℤ/16: without jumps over w = Qm 0.497–0.498 (theory 1/2); with dyadic jumps 0.819, 0.787, 0.779, 0.775, 0.768 for ranges up to 64, 128, 256, 512, 1024, decreasing (theory 0.7573) | [numerical], `code_A/reduced_lattice.c`, `.log` |
 | Lemma 4 as a linear program on grids σ ∈ ℤ/K: smallest feasible θ = 0.7547, 0.7567, 0.7572, 0.7573, 0.7573 for K = 8, 16, 32, 64, 128; without (5): 0.4894, 0.4974, 0.4993, 0.4998, 0.5000 | [numerical], `code_A/limit_problem_lp.py`, `.log` |
+| lattice values of C(Q)/Q (one-sided) for Q = 2, 4, 8, 16, 32: 2.27, 2.65, 3.03, 3.44, 3.89; the difference C(Q)/Q−θ\* log(Q²/C(Q)) is 2.37, 2.34, 2.30, 2.28, 2.29 | [numerical], `code_A/full_lattice.c`, `.log` |
 | exact 𝐁_Q and C(Q) for fixed Q | open, not claimed |
 
 **Idea.** Let K = C(Q), let w = Qmσ, and look at the exact function at the scale |φ| ≈ e^{−L}, 1 ≪ L ≪ log Q. Up to small errors it is Qm[σα(ψ)+|φ|(G(σ)+θL+const)] with α ≈ |ψ|: a function that grows like the logarithm of the scale. The number θ is the growth rate: K/Q must pay for log Q scales, so K ≈ θ Q log Q. The function |φ|(G(σ)−θ log|φ|)+σ|ψ| is concave along steps with |dψ| = |dφ| if and only if **e^{(G(σ)+σ)/θ} and e^{(G(σ)−σ)/θ} are concave** in σ ∈ (0,1). A jump over the boundary w = Qm raises m; the most profitable one brings φ to 0 and gives the condition **2N(σ) ≥ N(σ′) for σ′ < σ, N = e^{(G−σ)/θ}**. These three conditions can be satisfied if and only if θ ≥ 4/(8−e). The lower bound makes this precise by averaging the exact function over ψ and over all scales; the upper bound uses the extremal G to write down a supersolution.
@@ -245,7 +246,7 @@ As C(Q), C_±(Q), C^{(2)}_±(Q) ≤ C^{(2)}(Q), the limsup of all four ratios is
 1. *Where 4/(8−e) comes from.* The extremal N_− is n(s) = se^{−2s/θ} on [0,θ] and the affine function (2θ−s)e^{−2} on [θ,2θ]. Its maximum is n(θ/2) = θ/(2e), and the condition 2n(1) = n(θ/2) is 4(2θ−1) = eθ. The corresponding critical step takes a point with w = Qm and φ = x to φ = 0, w_+ = (2−θ/2)Qm and to φ = 2x, w_− = (θ/2)Qm.
 2. *Role of the dyadic jumps.* Without the condition (5) the same limit problem has the solution θ = ½ (N_−(1) ≥ 0). So the jumps over w = Qm, which are typical for the dyadic filtration, are visible in the leading constant. (For martingales with continuous paths one expects ½; this is not claimed here.)
 3. *The line.* By Theorem 2 of `targets/weak-type-multipliers/constructor_A.md` and Theorem 6 of `constructor_A_twosided.md` there, the constants for dyadic martingale transforms on ℝ are the same. So sup_{[w]_{A_1}≤Q}sup_ε‖T_ε‖_{L¹(w)→L^{1,∞}(w)} = (θ\*+o(1))Q log Q as well.
-4. *Numerical illustration (not used).* Lattice values of the limit problem in the ledger. The convergence of the growth rates to θ\* is slow, as expected when the critical condition is attained at one point only.
+4. *Numerical illustration (not used).* See the ledger. In the proof of the lower bound the logarithmic scale L runs over an interval of length log(Q/k)+O(1), k = C(Q)/Q; and the lattice values of the original problem for Q ≤ 32 fit C(Q)/Q = θ\* log(Q/k)+2.3 within 0.1. This suggests C(Q) = θ\*Q(log Q−log log Q+O(1)), which is not claimed. In the limit problem the growth rates converge slowly to θ\*, as expected when the critical condition is attained at one point only.
 
 ## 6. What this means for the sheet, and what stays open
 
@@ -279,15 +280,15 @@ level sets $\{|T_\varepsilon\varphi|\ge\lambda\}$. Moreover, for every $\theta>\
 $B$ as in (a) with $B\le(\theta Q\log Q+C_\theta Q)F/\lambda$.
 \end{theorem*}
 \begin{proof}[Idea of the proof]
-Let $K=C(Q)$, $w=Qm\sigma$, and let $\alpha(\psi)$ be the value of $\frac1{Qm}\bigl(\mathbf B-KF\bigr)$ at $\varphi=0$, $\sigma=1$; it is convex with
-$\alpha(0)=0$, $\alpha(1)=1$ and is close to $\psi$ on average. Subtract $\sigma\alpha(\psi)$ from the exact function, average over $\psi\in(0,1)$,
+Let $K=C(Q)$, $w=Qm\sigma$, $v=\frac1{Qm}\sup_F(\mathbf B_Q-KF)$, a function of $(\varphi,\psi,\sigma)$, and let $\alpha(\psi)$ be its value at
+$\varphi=0$, $\sigma=1$; $\alpha$ is convex, $\alpha(0)=0$, $\alpha(1)=1$. Subtract $\sigma\alpha(\psi)$ from $v$, average over $\psi\in(0,1)$,
 put $|\varphi|=e^{-L}$ and average over $L\in(\log\log Q,\log Q)$. In the limit one gets a concave function $G$ on $(0,1)$ and a number
 $\theta\le\liminf C(Q)/(Q\log Q)$, the mean growth rate in $L$, such that $N_\pm=e^{(G\pm\sigma)/\theta}$ are concave and, because of the
 steps with $w_+>Qm$, $2N_-(\sigma)\ge N_-(\sigma')$ for $\sigma'<\sigma$. Now $N_+=e^{2\sigma/\theta}N_-$ gives
 $N_-(\frac\theta2)\ge\frac e2N_-(\theta)$ and $N_-(1)\le(2-\frac1\theta)N_-(\theta)$, so $2-\frac1\theta\ge\frac e4$. Conversely, for
 $\theta>\frac4{8-e}$ the extremal profile $e^{G/\theta'}=\sigma e^{-\sigma/\theta'}$ for $\sigma\le\theta'$, $(2\theta'-\sigma)e^{\sigma/\theta'-2}$
-for $\sigma\ge\theta'$, $\frac4{8-e}<\theta'<\theta$, slightly shifted, gives the supersolution $\min\{w,KF+Qm\,v\}$,
-$v\approx|1-\lambda|\sigma+|f|\bigl(G(\sigma)-\kappa-\theta\log(Q|f|)\bigr)$, regularized near $f=0$ and near $\lambda=1$.
+for $\sigma\ge\theta'$, $\frac4{8-e}<\theta'<\theta$, slightly shifted, gives the supersolution $\min\{w,KF+Qm\,\tilde v\}$,
+$\tilde v\approx|1-\lambda|\sigma+|f|\bigl(G(\sigma)-\kappa-\theta\log(Q|f|)\bigr)$, regularized near $f=0$ and near $\lambda=1$.
 \end{proof}
 \textbf{Novelty.} Before, only $\liminf C(Q)/(Q\log Q)\ge\frac1{432}$ \cite{Os21} and $C(Q)\lesssim Q\log Q$ \cite{LOP} were known.
 \textbf{What remains.} The exact function $\mathbf B_Q$, and $C(Q)$ for fixed $Q$.

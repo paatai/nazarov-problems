@@ -33,7 +33,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 171 catalogu
 | P011-Q2 | are the five conditions independent? | STILL OPEN | N005: answered (disproved) |
 | P011-Q3 | are the Green-potential sufficient conditions for the two-weight Hilbert transform necessary? | STILL OPEN | N006: answered |
 | P013-Q4 | characterize the measures that embed analytic vector functions | STILL OPEN | N010: partial |
-| P014-Q1 | Is U(𝕋) large for Bessel systems with ∫/ψ_j/ ≥ β? | STILL OPEN | N139: partial |
+| P014-Q1 | Is U(𝕋) large for Bessel systems with ∫/ψ_j/ ≥ β? | STILL OPEN | N139: answered |
 | P014-Q2 | Is H^∞(𝔻) large in H²(𝔻)? | STILL OPEN | N140: answered |
 | P014-Q3 | Duality characterization of large spaces (believed false by the author) | STILL OPEN | N141: partial |
 | P014-Q4 | Is largeness determined by finite subsystems? | STILL OPEN | N142: partial |
@@ -1280,7 +1280,8 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 171 catalogu
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=Bang's argument needs a metric projection onto the unit ball of the target space, which is not explicit for U(𝕋), and the correction theorem loses |log a_j|^{γ/2};
   suggested angle=run Bang's functional with the L^∞ truncation and correct to U(𝕋) with a loss that is summable over dyadic blocks of (a_j).
 - 2026-12-22 (project result, `targets/large-spaces-2/AUDIT.md`): status word unchanged, STILL OPEN. Asked for all β > 0, the question is equivalent to its version for finite systems with a bound C(β), and it has the same answer for U(𝕋) and for the space of functions with bounded partial sums. No bound for finite systems is known. Earlier positive cases of the project: `targets/u-large-bang/AUDIT.md`.
-- Our progress (verified, from `problems.yaml`): N139 — partial; see [sheet](problems/N139-is-u-large-for-bessel-systems-with-j/problem.pdf), `targets/u-large-bang/AUDIT.md`.
+- 2026-12-22 (project result, `targets/coefficient-problem-u/AUDIT.md`; the line above is outdated): ANSWERED by this project: yes. For every Bessel system with ∫|ψ_j| ≥ β and all a_j ≥ 0 with Σa_j² ≤ 1 there is F ∈ U(𝕋) with |(F,ψ_j)| ≥ a_j for all j and ‖F‖_U ≤ C₀β⁻³ log(2/β); hostile audit and blind reconstruction VALID. No answer in the literature was found (searches of 22 December 2026). Open: the best power of β.
+- Our progress (verified, from `problems.yaml`): N139 — answered; see [sheet](problems/N139-is-u-large-for-bessel-systems-with-j/problem.pdf), `targets/coefficient-problem-u/AUDIT.md`.
 
 ### P014-Q2: Is H^∞(𝔻) large in H²(𝔻)?
 - Statement: Let ψ_j ∈ H² be a Bessel system with constant 1 and ‖ψ_j‖_{(H^∞)*} ≥ β > 0, and let (a_j) satisfy Σ a_j² = 1. Is there F ∈ H^∞ with |(F, ψ_j)_{H²}| ≥ a_j for all j?

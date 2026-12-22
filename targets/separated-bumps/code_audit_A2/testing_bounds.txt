@@ -6,3 +6,4 @@ p=1.4 depth  7: loglog 5.75 (0.557); power 7.67 (0.569); stairs 4.29 (0.657); bi
 p=1.4 depth 10: loglog 5.62 (0.544); power 9.58 (0.710); stairs 4.27 (0.653); bigsteps 3.14 (0.758); entropy a=0.2 1.88 (0.313); entropy a=1.0 1.15 (0.574); averages a=0.2 2.99 (0.272); averages a=1.0 2.16 (0.721)
 p=3.0 depth  4: loglog 6.31 (5.123); power 12.71 (3.632); stairs 4.84 (4.817); bigsteps 6.74 (6.526); entropy a=0.2 7.79 (1.298); entropy a=1.0 6.35 (3.177); averages a=0.2 12.85 (1.168); averages a=1.0 5.16 (1.720)
 p=3.0 depth  7: loglog 5.65 (4.590); power 15.09 (4.310); stairs 4.28 (4.260); bigsteps 4.07 (3.945); entropy a=0.2 8.20 (1.366); entropy a=1.0 5.40 (2.701); averages a=0.2 15.09 (1.372); averages a=1.0 6.28 (2.093)
+p=3.0 depth 10: loglog 3.75 (3.047); power 14.77 (4.219); stairs 2.48 (2.462); bigsteps 2.36 (2.282); entropy a=0.2 5.54 (0.924); entropy a=1.0 4.15 (2.073); averages a=0.2 7.16 (0.651); averages a=1.0 5.14 (1.714)

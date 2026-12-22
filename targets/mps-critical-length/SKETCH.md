@@ -69,3 +69,10 @@ So for 1-separated sets with gaps <= G the Littlewood sum satisfies ∫_I|f| >= 
 "c log N" questions are settled on bounded-gap sets (dyadic chains, interleaved cosets, tapered dilations, ...). What remains for
 the Littlewood part is sets with unbounded gaps (where Σ 1/(λ_j - λ_1) can stay bounded). **Survives.** To be checked against the
 literature (JKS, JKSW, JS) and pushed further.
+
+**Idea 8 (positive; 01:45 PT).** Combine Nazarov's scheme with positivity: for a_j >= 0 use the dual with all targets equal to 1 and a
+window φ = ψ*ψ~ (ψ in C_c^∞(-1/4,1/4)), so φ^ = |ψ^|^2 >= 0. The main term Σ_j (1/j) Σ_k a_k φ^(λ_k - λ_j) is then >= φ^(0) Σ a_j/j
+for EVERY set of real frequencies: the diagonal-dominance condition, the only place where Nazarov needs Δ > 1, is replaced by
+positive definiteness. If the MPS error terms of Nazarov's proof do not use the dominance, this gives the inequality at Δ = 1 with rank
+weights for all nonnegative coefficients, in particular L_N(1) >= c log N. Checking the error terms (one-sidedness and local L^2
+bounds for the analytic completions) against the published proof in JKS / the survey JS.

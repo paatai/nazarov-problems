@@ -49,10 +49,10 @@ for b in [2.05, 2.5, 4.0, None]:
                     r.append((c1, cross(A[:2 * s, :s]), np.mean(u), c1 and c2, c2))
             res[s].append(np.mean(r, axis=0))
         lab, m = label(P, T)
-        cnt = np.bincount(lab.ravel(), minlength=m + 1)
         ob = find_objects(lab)
-        d = np.array([max(o[0].stop - o[0].start, o[1].stop - o[1].start) for o in ob])
-        tail.append([(cnt[1:] * (d >= R)).sum() / cnt[1:].sum() for R in (16, 32, 64, 128, 256)])
+        d = np.array([0] + [max(o[0].stop - o[0].start, o[1].stop - o[1].start) for o in ob])
+        c = lab[3 * N // 8:5 * N // 8, 3 * N // 8:5 * N // 8]          # origins in the central part of the window only
+        tail.append([(d[c] >= R).sum() / (c > 0).sum() for R in (16, 32, 64, 128, 256)])
     print("b=%s: var %.3f, min of covariance %.3f" % (b, k[0, 0], k.min()))
     for s in sizes:
         x = np.array(res[s]); m = x.mean(axis=0); e = x.std(axis=0) / np.sqrt(ns)

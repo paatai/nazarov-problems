@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit of `constructor_A3.md` (Theorems C and C′: the number of small nodal components)
 
-Audit 22 December 2026, 00:15 PT – (final time at the end). Audited version: `constructor_A3.md`, md5 `7c4bcf536e76d9cc27965a18b9317c82` (23:58 PT, 21 December 2026). No `blind_*` file was read. Code: `code_audit_C/` (no verdict depends on it).
+Audit 22 December 2026, 00:15–01:22 PT (final version). Audited version: `constructor_A3.md`, md5 `7c4bcf536e76d9cc27965a18b9317c82` (23:58 PT, 21 December 2026). No `blind_*` file was read. Code: `code_audit_C/` (no verdict depends on it).
 
 ## 0. Verdicts
 

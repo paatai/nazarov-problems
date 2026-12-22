@@ -1,0 +1,13 @@
+positive definite A     True   pivots 15, 1/15
+positive definite B     True   pivots 69, 799/138, 7052/2397, 22541/42312, 520865/45082, 112318/520865, 381349/673908
+positive definite C     True   pivots 29, 109/174, 17, 283/24, 445/218, 8641/30260
+positive definite E     True   pivots 271/48, 643/1626
+positive definite D+2O  True   pivots 11/8, 35/198, 1/9
+positive definite D-O   True   pivots 113/16, 355/4068, 139/36
+identity for n = 1: 3 coefficients compared, 0 mismatches
+identity for n = 2: 11 coefficients compared, 0 mismatches
+identity for n = 3: 50 coefficients compared, 0 mismatches
+identity for n = 4: 276 coefficients compared, 0 mismatches
+identity for n = 5: 1768 coefficients compared, 0 mismatches
+identity for n = 6: 12496 coefficients compared, 0 mismatches
+ALL CHECKS PASSED

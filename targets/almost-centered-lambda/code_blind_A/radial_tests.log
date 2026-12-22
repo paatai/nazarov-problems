@@ -1,0 +1,18 @@
+Test 1: n=3, p=4, f=(1+|x|^2)^(-beta/2)
+  beta 0.800 lam 0.200: (||Mf||^p/||f||^p-1)/lam^2 =   13.557   max(Mf/f-1)/lam^2 =    3.363
+  beta 0.800 lam 0.100: (||Mf||^p/||f||^p-1)/lam^2 =   19.940   max(Mf/f-1)/lam^2 =    5.659
+  beta 0.800 lam 0.050: (||Mf||^p/||f||^p-1)/lam^2 =   26.142   max(Mf/f-1)/lam^2 =    7.909
+  beta 0.800 lam 0.020: (||Mf||^p/||f||^p-1)/lam^2 =   30.503   max(Mf/f-1)/lam^2 =    9.507
+  beta 0.800 lam 0.010: (||Mf||^p/||f||^p-1)/lam^2 =   31.464   max(Mf/f-1)/lam^2 =    9.867
+  beta 0.875 lam 0.200: (||Mf||^p/||f||^p-1)/lam^2 =   12.594   max(Mf/f-1)/lam^2 =    3.970
+  beta 0.875 lam 0.100: (||Mf||^p/||f||^p-1)/lam^2 =   18.750   max(Mf/f-1)/lam^2 =    7.129
+  beta 0.875 lam 0.050: (||Mf||^p/||f||^p-1)/lam^2 =   26.384   max(Mf/f-1)/lam^2 =   11.343
+  beta 0.875 lam 0.020: (||Mf||^p/||f||^p-1)/lam^2 =   33.872   max(Mf/f-1)/lam^2 =   15.604
+  beta 0.875 lam 0.010: (||Mf||^p/||f||^p-1)/lam^2 =   36.103   max(Mf/f-1)/lam^2 =   16.934
+  beta 0.950 lam 0.200: (||Mf||^p/||f||^p-1)/lam^2 =   11.810   max(Mf/f-1)/lam^2 =    4.655
+  beta 0.950 lam 0.100: (||Mf||^p/||f||^p-1)/lam^2 =   17.629   max(Mf/f-1)/lam^2 =    8.855
+  beta 0.950 lam 0.050: (||Mf||^p/||f||^p-1)/lam^2 =   26.130   max(Mf/f-1)/lam^2 =   16.280
+  beta 0.950 lam 0.020: (||Mf||^p/||f||^p-1)/lam^2 =   39.783   max(Mf/f-1)/lam^2 =   30.928
+  beta 0.950 lam 0.010: (||Mf||^p/||f||^p-1)/lam^2 =   47.758   max(Mf/f-1)/lam^2 =   40.344
+/agent/repos/nazarov-problems/targets/almost-centered-lambda/code_blind_A/radial_tests.py:104: RuntimeWarning: overflow encountered in exp
+  b = np.concatenate([np.repeat(4 / (1 + np.exp(-z[:m])), k), [tail_min + np.exp(np.clip(z[m], -12, 3))] * 20])

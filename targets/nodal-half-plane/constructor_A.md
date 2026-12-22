@@ -1,12 +1,14 @@
 Curated by Paata Ivanisvili
 
-# N093. In a half-plane all nodal domains are bounded: isotropic planar Gaussian fields, the random plane wave included
+# N093. Half-planes: no unbounded nodal domains, and rates for the random plane wave
 
 Problem: N093 (Nazarov–Sodin 2016, Section 1.1.3), part (a), $m=2$. Target `nodal-half-plane`. Constructor A. Started 00:40 PT, 22 December 2026.
 
 **Status: PROVED (partial answer to part (a); it covers the random plane wave).** Let $F$ be a smooth stationary Gaussian field on $\mathbb R^2$ which is isotropic (or only invariant under the rotation by $\pi/2$ or $2\pi/3$) and whose spectral measure does not charge lines. Then in every fixed half-plane $H$ almost surely all components of $\{x\in H:F(x)\ne0\}$ are bounded.
 Nothing is assumed about the sign or the decay of the covariance. So an unbounded nodal domain of the random plane wave, if there is one, crosses every given line infinitely often. For the random plane wave there are also rates: $R^{-c}$ for nodal lines that start on $\partial H$, and $(\log R)^{-c}$ for nodal domains.
 
+**Known before.** Muirhead, Rivera and Vanneuville (Ann. Probab. 51 (2023), Section 4.2, Proposition and Corollary on the half-plane) proved: if $F$ is $C^3$, invariant under the symmetries of the square, with $\kappa(x)\to0$ (random plane wave included), then almost surely no unbounded component of $\{x\in H:F(x)\ge0\}$ or $\{x\in H:F(x)\le0\}$ *meets $\partial H$*.
+**New here:** (1) also the components that do not meet $\partial H$ are bounded, which is what gives Corollary 3(i); no decay of $\kappa$ and no reflection symmetry is needed; (2) a version without any symmetry (Theorem 2); (3) rates (Theorem 4). See Section 11.
 **Not claimed:** that the nodal domains of the random plane wave in the whole plane are bounded. The argument cannot give this (Section 10).
 **Relation to `nodal-slit-plane`:** for fields that are invariant under *all* rotations a stronger qualitative statement (the plane cut along any ray, all rays simultaneously) is proved there by a different method. The present report is needed for fields with less symmetry (Theorem 1 for the rotation by $\pi/2$ or $2\pi/3$; Theorem 2) and for the rates (Theorem 4).
 
@@ -184,7 +186,7 @@ which is (9.5). As $R_j=R_0^{A^j}$, (9.5) gives $a_j\le C2^{-j}$. If $R_j\le R\l
 
 ## 10. Bearing on the question, and what stays open
 
-*What is new for N093 (a).* We know of no earlier result on unbounded nodal domains of the random plane wave; it is not even known that there are only finitely many of them (the uniqueness theorem of Severo needs spectral mass near $0$; he remarks that uniqueness for the monochromatic wave is open). Theorem 1 answers the question of part (a) for the restriction of the plane wave to a half-plane, and Theorem 4 gives a rate. For fields with spectral mass near $0$ (Theorem 2) no symmetry is needed.
+*What is new for N093 (a).* For the random plane wave it is not known whether there are unbounded nodal domains, nor that there are only finitely many of them (the uniqueness theorem of Severo needs spectral mass near $0$; he remarks that uniqueness for the monochromatic wave is open). The earlier result (Muirhead–Rivera–Vanneuville) excludes unbounded components that meet the boundary of a half-plane. Theorem 1 excludes all unbounded components in a half-plane, and Theorem 4 gives rates. For fields with spectral mass near $0$ (Theorem 2) no symmetry is needed.
 
 *Consequences for the plane.* If the random plane wave has unbounded nodal domains, then: they are linearly ordered, each has at most two unbounded boundary lines (Lemma 4.1); the unbounded nodal lines have density zero (Lemma 5.1); each of them crosses every given line infinitely often, and none is contained in a half-plane.
 
@@ -196,14 +198,18 @@ which is (9.5). As $R_j=R_0^{A^j}$, (9.5) gives $a_j\le C2^{-j}$. If $R_j\le R\l
 
 ## 11. Literature and verdict
 
+**Closest earlier result.** S. Muirhead, A. Rivera, H. Vanneuville (with an appendix by L. Köhler-Schindler), *The phase transition for planar Gaussian percolation models without FKG*, Ann. Probab. 51 (2023), no. 5, 1785–1829, arXiv:2010.11770, Section 4.2 (read): slabs, quarter-planes and half-planes for fields with the symmetries of the square and $\kappa\to0$, the random plane wave included. For half-planes and quarter-planes only components that meet the boundary are treated; they write that they believe that there are no unbounded components at all in a quarter-plane. Their proof is different
+(Harris' argument; reflections and translations of nodal lines). No rates.
+
 Read: F. R. Klausen, N. Kravitz, *Half-plane non-coexistence without FKG*, arXiv:2602.12261 (12 February 2026, version 2; introduction, Section 2, questions): for a translation-invariant ergodic edge percolation on $\mathbb Z^2$ with almost surely finitely many infinite clusters, the restrictions of the primal and of the dual process to a half-plane do not both have infinite clusters. Á. Timár, *Parabolic-hyperbolic dichotomy through half-plane coexistence*, arXiv:2603.13642
 (March 2026; statements): extension to unimodular planar maps, under the condition (A) finitely many infinite clusters or (B) insertion and deletion tolerance. F. Severo, IMRN 2024, no. 11, 9002–9009, DOI 10.1093/imrn/rnad262. O. Häggström, P. Mester, *Some two-dimensional finite energy percolation processes*, Electron. Commun. Probab. 14 (2009), arXiv:1011.2872 (abstract). D. Beliaev, S. Muirhead, A. Rivera, Ann. Probab. 48 (2020), 2845–2893, DOI 10.1214/20-AOP1438 (Section 1.3).
 Quoted from memory: R. M. Burton, M. Keane, *Topological properties of infinite clusters in stationary two-dimensional site percolation*, Israel J. Math. 76 (1991), 299–316; R. Lyons, Y. Peres, *Probability on Trees and Networks*.
 
 Searched on arXiv (22 December 2026): "without FKG" (4), "half-plane" with nodal and Gaussian (0), "half-plane" with percolation and "Gaussian field" (0), "random plane wave" with unbounded (0) and with percolation (2), "monochromatic random wave" with percolation (3), coexistence with "half-plane" and percolation (2: the two papers above). No result on unbounded nodal domains of the plane wave.
 
-- Theorem 1: **NEW AS FAR AS WE CAN TELL.** The idea to look at half-planes, and the arguments of Lemma 6.2 (uniqueness of the component at the boundary) and of equivariant extremal heights, are close to Klausen–Kravitz. New: the finiteness hypothesis, unknown for the plane wave, is replaced by symmetry (order of the unbounded lines, density zero by the triangle argument, local finiteness of the heights), and the treatment of smooth fields.
+- Theorem 1: **PARTLY KNOWN.** For fields with the symmetries of the square and $\kappa\to0$ the statement on components that meet $\partial H$ (Lemma 6.2) is due to Muirhead, Rivera and Vanneuville. New as far as we can tell: the components in the interior of $H$ (Lemma 7.1), hence Corollary 3(i); the weaker hypotheses. The arguments of Lemma 6.2 (uniqueness of the component at the boundary) and of equivariant extremal heights are close to Klausen–Kravitz; their finiteness hypothesis, unknown for the plane wave, is replaced here by symmetry (order of the unbounded lines, density zero by the triangle argument, local finiteness of the heights).
 - Theorem 2: adaptation of the theorem of Klausen and Kravitz to smooth fields, combined with Severo's theorem. New as a statement, not as an idea.
+- Corollary 3(ii): new as a statement; it follows already from the theorem of Muirhead, Rivera and Vanneuville, because the component of $p$ meets the boundary.
 - Theorem 4: **NEW AS FAR AS WE CAN TELL**; it depends on the companion target.
 
 ## 12. Steps an auditor should attack hardest
@@ -219,7 +225,7 @@ Searched on arXiv (22 December 2026): "without FKG" (4), "half-plane" with nodal
 
 ```latex
 \begin{quote}
-\textbf{Partial result: in half-planes the answer to (a) is positive for the random plane wave.}
+\textbf{Partial result: half-planes (complement to a theorem of Muirhead, Rivera and Vanneuville).}
 
 Let $F$ be a centred stationary Gaussian field on $\R^2$ with spectral measure $\rho$, $\int|\lambda|^6d\rho<\infty$, $\rho(\ell)=0$ for every line $\ell$. Assume that $F$ is isotropic (or only that its law is invariant under the rotation by $\pi/2$). The random plane wave is an example. No assumption is made on the sign or on the decay of the covariance.
 \begin{itemize}
@@ -238,7 +244,7 @@ The same statement (5) holds without symmetry if $\rho$ has eight moments and a 
 \item \emph{Rates.} The bound for the number of long nodal lines in the note on N091 gives the second statement of (6). So at large scales the two signs do not coexist near a boundary segment. Comparing many distant places one finds that the probability in (6) is halved when $R$ is replaced by $R^A$.
 \end{itemize}
 
-\noindent\emph{Novelty and credit.} Klausen and Kravitz \cite{KK26} proved, without the FKG inequality, that infinite primal and dual clusters of a percolation process on $\Z^2$ do not coexist in a half-plane if the number of infinite clusters is finite. For the random plane wave this hypothesis is not known; here it is replaced by isotropy. In the whole plane the corresponding statement for general stationary processes is false (uniform spanning tree), and the question for the plane wave remains open.
+\noindent\emph{Novelty and credit.} For fields with the symmetries of the square and covariance tending to $0$, Muirhead, Rivera and Vanneuville \cite{MRV23} proved that no unbounded component of $\{F\ge0\}$ or $\{F\le0\}$ in $H$ meets $\partial H$. New are the components in the interior of $H$ (and so the second sentence of (5)), the version without symmetry, and the rates (6). Klausen and Kravitz \cite{KK26} proved, without the FKG inequality, that infinite primal and dual clusters of a percolation process on $\Z^2$ do not coexist in a half-plane if the number of infinite clusters is finite. For the random plane wave this hypothesis is not known; here it is replaced by symmetry. In the whole plane the corresponding statement for general stationary processes is false (uniform spanning tree), and the question for the plane wave remains open.
 ```
 
 Bibliography entry to add: `KK26`: F. R. Klausen, N. Kravitz, *Half-plane non-coexistence without FKG*, arXiv:2602.12261 (2026).

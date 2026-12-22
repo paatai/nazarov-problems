@@ -1,0 +1,1 @@
+35 inequalities checked;  J = 1004000000  tau = 9.9601593625498e-16

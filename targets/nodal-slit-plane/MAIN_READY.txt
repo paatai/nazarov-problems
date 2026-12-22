@@ -7,5 +7,5 @@ F isotropic centred stationary Gaussian on R^2, 6 spectral moments, no spectral 
 4. The conclusions 1 and 2 also hold for fields with only the symmetries of the square (rotation by pi/2 or 2pi/3 and a reflection) if a.s. at most one component of {F > 0} is unbounded, e.g. if the spectral density is bounded below near 0 (Severo).
 Stronger than Theorem 1 of nodal-half-plane for fields invariant under all rotations; different proof, self-contained.
 Not claimed: boundedness in the whole plane.
-Time: 01:21 PT, 22 December 2026
-md5 of constructor_A.md: 59f342a78ae7696647882df6cbbaf218
+Time: 01:23 PT, 22 December 2026
+md5 of constructor_A.md: 6b0a0b489ea9f2f7373f6e1c6aab6cdf

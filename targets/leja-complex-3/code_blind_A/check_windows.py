@@ -8,6 +8,8 @@ Curated by Paata Ivanisvili
 (c) Lemma 1 for roots of unity (circle, A = b = c = 1) and for Chebyshev and random points of [-2,2] (c = 1, b = 1/2).
 (d) E.3 on the unit circle with d lambda = cos(m theta) d mu (B = 1, U^lambda(e^{i theta}) = -cos(m theta)/(2m)):
     |sum_{m0<=j<n} cos(m theta_j)|/(2m) <= 2 (M_{m0} + M_n), for greedy and adversarial tau-Leja sequences.
+(e) Remark (c) of Section 3 on the unit circle: the first m points are clustered near 1, then the sequence is greedy.
+    M_n <= M_m + kappa_{n-m+1} + sum_{t<=n-m} kappa_{t+1}/t  for n > m.
 
 Run:  OPENBLAS_NUM_THREADS=1 nice -n 10 python3 check_windows.py
 """
@@ -87,6 +89,19 @@ def main():
             iu = np.triu_indices(601, 1)
             w = max(w, float(np.max(diff[iu] / np.maximum(den[iu], 1e-12))))
         print(f"(d) circle {kind:9s} tau={tau:4.2f}: max ratio lhs/rhs in E.3 = {w:.3f}")
+
+    for m in (5, 20, 80):
+        logw, M, N = np.zeros(z.size), [0.0], 1500
+        nxt = lambda k: 7 * k if k < m else int(np.argmax(logw))
+        for k in range(N):
+            with np.errstate(divide="ignore"):
+                logw = logw + np.log(np.abs(z - z[nxt(k)]))
+            M.append(float(logw.max()))
+        M = np.array(M); t = np.arange(1, N - m + 1)
+        kap = lambda j: 0.5 + 0.5 * np.log(j)
+        rhs = M[m] + kap(t + 1) + np.cumsum(kap(t + 1) / t)
+        print(f"(e) m={m:3d}: M_m={M[m]:6.2f}, max_(n>m) M_n={M[m + 1:].max():6.2f}, M_{N}={M[N]:5.2f}, "
+              f"min slack={np.min(rhs - M[m + 1:]):.2f}")
 
 
 if __name__ == "__main__":

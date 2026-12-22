@@ -6,6 +6,8 @@ Target `nodal-half-plane`. Started 00:40 PT, 22 December 2026.
 
 **Aim.** A theorem on part (a) that is true for the random plane wave and uses no positivity, no decay of correlations, no finite energy.
 
+**Known.** Muirhead–Rivera–Vanneuville 2023, Section 4.2: for fields with the symmetries of the square and $\kappa\to0$ no unbounded component of $\{F\ge0\}\cap H$ or $\{F\le0\}\cap H$ meets $\partial H$. Not treated there: components inside $H$, fields without symmetry, rates. (This was noticed only after the first version of the report.)
+
 **Starting point.** Klausen and Kravitz (February 2026) proved for percolation on $\mathbb Z^2$ that infinite primal and dual clusters do not coexist in a half-plane, without FKG, provided the number of infinite clusters in the plane is finite. For the plane wave this proviso is an open problem (uniqueness fails to follow from Severo's theorem, because the spectral measure has no mass near $0$; there is no finite energy because the field is analytic). Timar (March 2026) needs the same proviso or insertion and deletion tolerance.
 
 **Plan.**

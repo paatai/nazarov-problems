@@ -239,3 +239,15 @@ Borwein and Preiss. The theorem is new as far as we can tell.
 
 \emph{What remains open.} The best power of $\beta$; the analogous general question N141.
 ```
+
+## 13. Errata after the audit (22 December 2026; wording only, no statement and no formula is changed)
+
+The hostile audit (`audit_hostile_A.md`) and the blind reconstruction (`blind_reconstruction_A.md`) found Theorem 1, the Corollary, Theorem 2 and the complex version correct as stated.
+
+**F1 (Sections 1 and 12).** "Uniformly convergent" means: S_{k,l}f → f uniformly as k → −∞ and l → +∞ independently of each other. For symmetric partial sums S_{−n,n} the space is larger and the norm is smaller, so the theorem holds for that reading too.
+
+**F2 (Section 12, "This is Nazarov's argument for L^∞").** Read "a variant of Nazarov's argument": Nazarov changes one sign in Σε_ja_jψ_j and compares the two projections; here the maximum point F_* itself is moved by ±sτ.
+
+**F3 (Sections 9 and 12, "What stays open").** Read: the best power of β (for real F between β^{−2} and β^{−3}log(2/β)); the general questions N141 and N142. For X = U(𝕋) and systems with (B) both have a positive answer. The restriction θ < 1 in Theorem 2 is not needed: see `blind_reconstruction_A.md`, Section 7.
+
+**F4 (Section 8, item 7).** This item compares the proof with earlier notes of the project; it is not meant for a public text.
