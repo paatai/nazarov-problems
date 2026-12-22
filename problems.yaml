@@ -2628,7 +2628,7 @@ problems:
   - overcrowding
   - Fock space
   recorded: '2026-12-22 03:52 PT'
-  recorded_commit: '7df2aecb'
+  recorded_commit: '69232d67'
 - id: N079
   slug: range-of-gaussian-taylor-series-in-the-critical
   title: Range of Gaussian Taylor series in the critical regime (Question 1.4)
@@ -5235,7 +5235,7 @@ problems:
   - Verblunsky coefficients
   - CMV matrices
   recorded: '2026-12-22 02:20 PT'
-  recorded_commit: '4beabd21'
+  recorded_commit: '69232d67'
 - id: N150
   slug: common-approach-to-bm1-positive-majorants-and-bm
   title: Common approach to BM1 (positive majorants) and BM2 (majorants vanishing on Λ)
