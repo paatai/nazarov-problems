@@ -11,3 +11,4 @@ ell=0.20 random  N=  64:  0.61    0.67 |    inf    nan (nan)   N= 256:  0.63    
 ell=0.20 step+   N=  64:  0.54    0.53 |    inf    nan (nan)   N= 256:  0.53    0.53 |    inf    nan (nan)   N=1024:  0.53    0.53 |    inf    nan (nan)
 ell=0.20 step-   N=  64:  0.89    1.78 |    inf    nan (nan)   N= 256:  0.88    1.78 |    inf    nan (nan)   N=1024:  0.88    1.77 |    inf    nan (nan)
 ell=0.20 runs    N=  64:  0.82    0.79 |    inf    nan (nan)   N= 256:  0.79    0.78 |    inf    nan (nan)   N=1024:  0.78    0.74 |    inf    nan (nan)
+ell=0.24 random  N=  64:  0.62    0.67 |    inf    nan (nan)   N= 256:  0.66    0.70 |    inf    nan (nan)   N=1024:  0.64    0.69 |    inf    nan (nan)

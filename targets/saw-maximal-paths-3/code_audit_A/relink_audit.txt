@@ -83,3 +83,9 @@ verified: 2 paths in Case E, 4 in Case I, 0 without relevant strand; no failure
 
 ## the same runs with statistics of the strands (counted for every path that was re-linked)
 ## relink_audit saw 2 40 2 60 1
+verified: 281 paths in Case E, 199 in Case I, 0 without relevant strand; no failure
+strands: 3277 kept (one site), 13435 relevant, 2264 of these visit L_M also between their ends; last site: 226 times outside Q, 55 in a kept strand, 199 in a relevant strand
+## relink_audit saw 2 60 3 40 2
+verified: 199 paths in Case E, 121 in Case I, 0 without relevant strand; no failure
+strands: 1000 kept (one site), 7198 relevant, 632 of these visit L_M also between their ends; last site: 165 times outside Q, 34 in a kept strand, 121 in a relevant strand
+## relink_audit saw 3 44 2 4 1 11

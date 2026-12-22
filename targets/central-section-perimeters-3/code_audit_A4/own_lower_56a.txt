@@ -123,3 +123,6 @@ row 120 rho0 [1.11200,1.11300] L -1.7117 -1.7177 : smallest slack 0.02344 at R=1
 row 121 rho0 [1.11300,1.11400] L -1.7177 -1.7237 : smallest slack 0.02670 at R=1.1523 r*=64.06 lambda=1.20  cells 1570 ok
 row 122 rho0 [1.11400,1.11500] L -1.7237 -1.7297 : smallest slack 0.03070 at R=1.1529 r*=64.06 lambda=1.20  cells 1570 ok
 row 123 rho0 [1.11500,1.11600] L -1.7297 -1.7357 : smallest slack 0.03170 at R=1.1535 r*=64.06 lambda=1.20  cells 1570 ok
+row 124 rho0 [1.11600,1.11700] L -1.7357 -1.7418 : smallest slack 0.03363 at R=1.1541 r*=64.06 lambda=1.35  cells 1570 ok
+row 125 rho0 [1.11700,1.11800] L -1.7418 -1.7478 : smallest slack 0.04047 at R=1.1547 r*=64.06 lambda=1.20  cells 1570 ok
+row 126 rho0 [1.11800,1.11900] L -1.7478 -1.7538 : smallest slack 0.03873 at R=1.1367 r*=61.06 lambda=3.00  cells 1570 ok

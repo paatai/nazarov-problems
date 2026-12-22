@@ -1,3 +1,4 @@
+Curated by Paata Ivanisvili
 Lemma 1.1: 150 random (S, S', L); 86 with V != 0; largest entry of the basis 15 (all <= s L^s)
 Theorem 4(c): 415 random M with beta > 1/2; violations of R <= 1/(2 beta - 1): 0; equality: 244
    1 paths with 1 edges: beta = 1, R = 1, bound 1

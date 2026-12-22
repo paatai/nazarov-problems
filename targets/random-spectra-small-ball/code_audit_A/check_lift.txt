@@ -1,3 +1,4 @@
+Curated by Paata Ivanisvili
 Lemma 3.1: 60 random sets S with planted relations: rank t, <M_a,theta> = a, the rank formula for all S', and (iv): correct
 Lemma 3.2 for S = {N, N+1, N+1+r}, W_L(S) = 0 for L = 2r+1; |int phi(P) - int phi(Q)| against the series bound
    eta 0.6, r   1 (L =   3): difference 3.651e-06, bound 9.294e+07

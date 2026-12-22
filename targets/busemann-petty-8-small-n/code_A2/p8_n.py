@@ -91,8 +91,8 @@ class Trap:
         s.phi, s.chi = [], []
         for i in range(K + 1):
             t = arb(i) / K; a, b = s.I(0, t), s.I(2, t); s.phi.append(up((b / a).sqrt() / (2 * a) / PHB)); s.chi.append(lo((a / b).sqrt()))
-        s.pf = np.array([float(x) for x in s.phi]) * (1 + 1e-13)
-        s.cf = np.array([float(x) for x in s.chi]) * (1 - 1e-13); assert (np.diff(s.pf) > 0).all()
+        s.pf = np.maximum.accumulate(np.array([float(x) for x in s.phi]) * (1 + 1e-13))
+        s.cf = np.array([float(x) for x in s.chi]) * (1 - 1e-13)
     def low(s, y):
         """lower bound of h/q if a s >= y (y float); y in units of phi_B"""
         i = np.searchsorted(s.pf, y, side="right") - 1

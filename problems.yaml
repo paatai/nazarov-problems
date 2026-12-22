@@ -2076,7 +2076,7 @@ problems:
   - concentric spheres
   - fractional Laplacian
   recorded: '2026-12-08 08:09 PT'
-  recorded_commit: '22e9fb4'
+  recorded_commit: 'f0015e61'
 - id: N061
   slug: 1-as-0-in-coarse-equidistribution-of-the-argumen
   title: $\kappa(\rho)\to1$ as $\rho\to0$ in coarse equidistribution of the argument

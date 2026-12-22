@@ -1,1 +1,2 @@
+Curated by Paata Ivanisvili
 192 random pairs (M, D): violations of |C| <= (r+1)/beta or of "large classes contain <= 2r/beta elements": 0
