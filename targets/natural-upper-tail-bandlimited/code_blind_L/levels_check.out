@@ -1,0 +1,9 @@
+variance check: 0.983
+alpha=0.0 T=8 n=128 reps=300: l=0.0: mean 0.00334, sd*T 0.0072; l=0.5: mean 0.00704, sd*T 0.0101; l=1.0: mean 0.00960, sd*T 0.0083; l=2.0: mean 0.00414, sd*T 0.0085
+alpha=0.0 T=16 n=256 reps=200: l=0.0: mean 0.00307, sd*T 0.0074; l=0.5: mean 0.00715, sd*T 0.0108; l=1.0: mean 0.00956, sd*T 0.0092; l=2.0: mean 0.00419, sd*T 0.0088
+alpha=0.0 T=32 n=512 reps=100: l=0.0: mean 0.00298, sd*T 0.0070; l=0.5: mean 0.00709, sd*T 0.0104; l=1.0: mean 0.00961, sd*T 0.0074; l=2.0: mean 0.00428, sd*T 0.0086
+alpha=0.5 T=8 n=128 reps=300: l=0.0: mean 0.00270, sd*T 0.0065; l=0.5: mean 0.00847, sd*T 0.0093; l=1.0: mean 0.01149, sd*T 0.0081; l=2.0: mean 0.00501, sd*T 0.0099
+alpha=0.5 T=16 n=256 reps=200: l=0.0: mean 0.00243, sd*T 0.0071; l=0.5: mean 0.00866, sd*T 0.0100; l=1.0: mean 0.01187, sd*T 0.0082; l=2.0: mean 0.00521, sd*T 0.0098
+alpha=0.5 T=32 n=512 reps=100: l=0.0: mean 0.00235, sd*T 0.0060; l=0.5: mean 0.00878, sd*T 0.0105; l=1.0: mean 0.01194, sd*T 0.0081; l=2.0: mean 0.00526, sd*T 0.0092
+violations of (1) or (3): 0
+peaks in a disc of radius 6/T, T=16, l=0.5: mean 0.83; P(kappa>=k): {1: 0.649, 2: 0.17075, 3: 0.013}

@@ -21,3 +21,11 @@ Not claimed: speed T^m for m ≥ 3, lower bounds for the upper tail, other manif
 - **Blind reconstruction A** (`blind_reconstruction_A.md`, md5 2d64d94a19b9e62d3f8d5be4d2e620a9): P1–P7 VALID. The two-sided statement is restricted to the ensembles covered on both sides: cube, ball and annulus on the torus, bands 0 ≤ α < 1 on the round sphere, V = 0. The sheet states it in this form.
 
 **STATUS: VERIFIED** (hostile audit and level-1 blind reconstruction). Recorded as item (28) of the N095 sheet.
+
+## Levels and joint tails (L1–L3): coordinator's verdict (2026-12-21 17:50 PT): VERIFIED
+
+Statements: for the trigonometric and band-limited ensembles on T^m and S^m (general coefficients) the upper tail at speed T² and the lower tail at speed T^m at every level; joint tails at every level for sets with bounded overlap, also for Kostlan's ensemble.
+
+- Source: `paper/nodal-upper-tail-ensembles`, Theorems 1.1, 1.2, 1.4 (items N2, N9, N11 of its STATUS.md, which were new in the paper). Both paper audits went through these proofs and found them valid.
+- Blind reconstruction L, level 1 (`blind_reconstruction_L.md`, md5 007adc6c628fa9c3371a937703694316 at the time of the verdict): L1, L2, L3 VALID with complete proofs.
+- Recorded on the sheet N095, items (27), (28). Not recorded (one check only): Proposition M of the reconstruction (limit constant ν(ℓ) of the means at levels ℓ ≠ 0 for the flat ensembles).
