@@ -2,12 +2,14 @@
 Audit of N186, Theorem 6.1 at an end point outside of the set P (beta = 0): M_n(p) = P_p(G tau > n), M_n(0) = 1 for all n.
 g_0(p) = sin(c log_2 p) (1-p)^2 has no limit at p = 0; its local approximation numbers are O((np)^{-s}) for every s, so the hypothesis holds.
 The stages g_{i+1}(p) = sum_n P_p(T_i = n) (I - B_{Kn})^nu g_i(p) are computed with exact binomial laws; g_i(0) := 0 as in the proof.
-Heights u_i = kappa B^{-i}; the factor C_2^4 is replaced by 1. Printed: sup |g_i| near 0, in the middle and up to p = 0.6."""
+Heights u_i = kappa B^{-i}; the factor C_2^4 is replaced by 1. As p -> 0 the problem is invariant under p -> p/8, so the stage
+functions are continued with this period below p = 2^-10. Printed: sup |g_i| near 0, in the middle and up to p = 0.6.
+Usage: gamma nu lambda K B R0 stages  (kappa = R0^-gamma)"""
 import numpy as np, sys
 from scipy.stats import binom
 from scipy.interpolate import CubicSpline
 gamma, nu, lam, K = float(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]); B, R0 = float(sys.argv[5]), float(sys.argv[6]); stages = int(sys.argv[7])
-PER = 3; c = 2 * np.pi / PER; L = 13; x = np.concatenate([np.arange(-L, -2, 1 / 10), np.log2(np.linspace(.25, .9, 27))]); p = 2 ** x
+PER = 3; c = 2 * np.pi / PER; L = 14; LO = -L + 4; x = np.concatenate([np.arange(-L, -2, 1 / 10), np.log2(np.linspace(.25, .9, 27))]); p = 2 ** x
 
 
 def M(k, z):                                                               # survival function of G_gamma * tau
@@ -16,12 +18,13 @@ def M(k, z):                                                               # sur
     return (1 - 2 ** -gamma) * s + 2 ** (-gamma * i)
 
 
-def ext(vals):                                                             # interpolation in log p; log-periodic continuation below the grid
+def interp(vals):                                                          # interpolation in log p, value 0 at z = 0
     sp = CubicSpline(x, vals)
-    def g(z):
-        z = np.asarray(z, float); y = np.log2(np.where(z > 0, z, 1.0)); lo = -L + 2; y = np.where(y < lo, lo + np.mod(y - lo, PER), np.minimum(y, x[-1]))
-        return np.where(z > 0, sp(y), 0.0)
-    return g
+    return lambda z: np.where(np.asarray(z) > 0, sp(np.clip(np.log2(np.where(np.asarray(z) > 0, z, 1.0)), x[0], x[-1])), 0.0)
+
+
+def periodic(vals):                                                        # below 2^LO a stage function is continued with period 3 in log_2 p
+    sp = CubicSpline(x, vals); return np.where(x < LO, sp(LO + np.mod(x - LO, PER)), vals)
 
 
 def bern(g, N):                                                            # B_N g on the grid
@@ -43,16 +46,16 @@ def stopping(u):                                                           # P_p
     return W[:np.nonzero(W.max(1) > 1e-14)[0].max() + 1]
 
 
-g = np.sin(c * x) * (1 - p) ** 2; A = 1.0; zones = [('p<2^-7', p < 2 ** -7), ('2^-7..0.1', (p >= 2 ** -7) & (p < .1)), ('0.1..0.6', (p >= .1) & (p <= .6))]
+g = np.sin(c * x) * (1 - p) ** 2; A = 1.0; zones = [('2^-10..2^-7', (x >= LO) & (p < 2 ** -7)), ('2^-7..0.1', (p >= 2 ** -7) & (p < .1)), ('0.1..0.6', (p >= .1) & (p <= .6))]
 kappa = R0 ** -gamma
 print(f'gamma={gamma} nu={nu} lambda={lam} K={K} B={B} R0={R0}')
 for i in range(stages + 1):
     print(f' stage {i}: ' + '  '.join(f'{nm}: {abs(g[z]).max():.3e}' for nm, z in zones), flush=True)
     if i == stages: break
-    W = stopping(kappa * B ** -i); new = np.zeros(len(p)); f = ext(g)
+    W = stopping(kappa * B ** -i); new = np.zeros(len(p))
     for j in range(len(W)):
         if W[j].max() < 1e-13: continue
         N = K * lam * 2 ** j; r = g.copy()
-        for _ in range(nu): r = r - bern(ext(r), N)
+        for _ in range(nu): r = r - bern(interp(r), N)
         new += W[j] * r
-    g = new
+    g = periodic(new)

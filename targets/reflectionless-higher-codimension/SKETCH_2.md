@@ -17,3 +17,7 @@ P6. (good pairs) DIMENSION GAP: there is alpha = alpha(d,n,c_0,C_0) > 0 such tha
 P7. (good pairs) EXTREMAL LINE: lambda_0 = min over the class, x in S, of sup_{y in S} (u(x)-u(y))/|x-y| is positive and attained; nearly optimal descents exist at all scales; the extremal measures contain a ray in S on which u = -lambda_0|x|, and after translation a whole line. So the question is reduced to excluding bowls: sheets on which u < -lambda_0 x.e somewhere.
 
 P5. Averages at a typical edge V (law invariant under translations along V and under dilations): mean potential ubar >= m_1 dist(., V+R e_1) >= 0, and int |z|^{-2} ubar dmubar = - E Virial(mu - mubar). No sign for the right side.
+
+P8. SPLITTING CRITERION (good pairs): S cannot be invariant under translations along e with u(x+te)=u(x)-at on S, a != 0. (All level sets S_c are translates of each other, so by coarea and H^n(S)=0 they are all H^{n-1}-null; so all level sheets are cycles mod 2, only finitely many levels occur in a ball; contradiction with descents.) Consequence: if u is lambda_0-Lipschitz on S for one measure with S not empty, contradiction. So min Lip(u|_S) > lambda_0, and the open case is equivalent to min Lip(u|_S) = lambda_0.
+
+P9. For a doubling measure nu on S (exists for every closed set) the ascending and descending slopes of u|_S agree nu-a.e.; blow-ups at typical points have Lip(u|_S) <= a(x). Missing: a typical point with a(x) = lambda_0. Weak KAM picture: lambda_0 is a critical value, lines in S are calibrated curves, "births" (points of S without past) are the obstruction.

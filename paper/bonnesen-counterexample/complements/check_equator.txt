@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+Output of check_equator.py: (M_1 - M_2) divided by the leading term in Section 9.3 of preview.tex
+  d=3 i=1 j=1: 1.0285113 (r=0.1), 1.0070702 (r=0.05), extrapolated 0.99992321
+  d=3 i=1 j=2: 1.0321954 (r=0.1), 1.0079794 (r=0.05), extrapolated 0.99990744
+  d=5 i=1 j=1: 1.0206508 (r=0.1), 1.0051306 (r=0.05), extrapolated 0.99995721
+  d=5 i=1 j=2: 1.0250758 (r=0.1), 1.0062263 (r=0.05), extrapolated 0.99994314

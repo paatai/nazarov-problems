@@ -81,17 +81,14 @@ R sgn = 1;                                                  // +1 ascending, -1 
 C field(C z) { C v = cj(logder(z)) - z; return sgn * v; }
 const int KM = 11;
 // one step of the extrapolated midpoint rule (Gragg-Bulirsch-Stoer); returns the error estimate
+R TOL = 2e-30Q;
 R gbs(C z, C f0, R H, C &out, int &kc) {
-    static C T[KM + 1]; R err = 1e30Q;
+    static C A[KM][KM]; R err = 1e30Q;
     for (int k = 0; k < KM; k++) {
         int m = 2 * (k + 1); R h = H / m; C a = z, b = z + h * f0; for (int i = 1; i < m; i++) { C c = a + (2 * h) * field(b); a = b; b = c; }
-        C t = (R)0.5Q * (a + b + h * field(b)), prev = T[0]; 
-        for (int i = k - 1; i >= 0; i--) { R q = (R)(k + 1) / (i + 1); q = q * q; C nt = t + (1 / (q - 1)) * (t - T[i]); T[i + 1 > KM ? KM : i + 1] = t; t = nt; }
-        // Aitken-Neville with in-place storage: T[i] keeps the entry of order i of the last row
-        static C A[KM][KM]; A[k][0] = (R)0.5Q * (a + b + h * field(b));
+        A[k][0] = (R)0.5Q * (a + b + h * field(b));
         for (int i = 1; i <= k; i++) { R q = (R)(k + 1) / (k - i + 1); q = q * q; A[k][i] = A[k][i - 1] + (1 / (q - 1)) * (A[k][i - 1] - A[k - 1][i - 1]); }
-        if (k >= 1) { err = ab(A[k][k] - A[k][k - 1]); out = A[k][k]; kc = k; if (err < 1e-31Q) return err; }
-        (void)prev;
+        if (k >= 1) { err = ab(A[k][k] - A[k][k - 1]); out = A[k][k]; kc = k; if (err < TOL) return err; if (k == 5 && err > 1e-6Q) return 1; }
     }
     return err;
 }
@@ -102,13 +99,13 @@ C follow(C z, Line ln, int dir, R &tt, R tmax, bool &ok) {
     R H = 0.002Q; tt = 0; ok = true; C zn; int kc = 0; int cnt = 0;
     while (tt < tmax && cnt < 6000) {
         cnt++; C f0 = field(z); R er = gbs(z, f0, H, zn, kc);
-        if (!(er < 1e-29Q)) { H = H / 2; if (H < 1e-9Q) { ok = false; return z; } continue; }
+        if (!(er < 20 * TOL)) { H = H / 2; if (H < 1e-16Q) { ok = false; return z; } continue; }
         R s0 = dir * (loc(ln.e, z).x - ln.x), s1 = dir * (loc(ln.e, zn).x - ln.x);
         if (s0 < 0 && s1 >= 0) {                            // locate the crossing by Newton iteration in the step length
             R h = H * s0 / (s0 - s1); C w; for (int it = 0; it < 12; it++) { gbs(z, f0, h, w, kc); R d = dir * (loc(ln.e, w).x - ln.x); C v = field(w); C o = loc(ln.e, w + v) - loc(ln.e, w); R st = d / (dir * o.x); h -= st; if (fabsq(st) < 1e-32Q) break; }
             gbs(z, f0, h, w, kc); tt += h; return w;
         }
-        z = zn; tt += H; if (kc < 7) H = H * 1.6Q; else if (kc < 9) H = H * 1.15Q; if (H > 0.4Q) H = 0.4Q;
+        z = zn; tt += H; if (kc < 6) H = H * 2; else if (kc < 8) H = H * 1.4Q; else if (kc < 9) H = H * 1.1Q; if (H > 0.4Q) H = 0.4Q;
     }
     ok = false; return z;
 }
@@ -127,23 +124,23 @@ int main(int argc, char **argv) {
     for (int j = 0; j <= n + 1; j++) g_.push_back(G * powq(2, (R)j / 10)); f_.assign(n + 1, 0); L_.assign(n + 1, 0); D_.assign(n + 1, 0);
     for (int j = 0; j <= n; j++) { R fm = j >= 2 ? f_[j - 2] : 0; L_[j] = fm + mu * powq(2, 3 * (R)j / 10); f_[j] = fm + L_[j]; D_[j] = (j ? D_[j - 1] : 0) + g_[j] * (L_[j] - g_[j]) + 3 * g_[j] * g_[j]; }
     add(n, -1, 0);                                          // edges: 0 trunk, 1 right child (2,3 its children), 4 left child (5,6)
-    printf("G=%.2f mu=%.1f  L=%.2f %.2f %.2f  D=%.1f %.1f %.1f  T1=%.3f T2=%.3f\n", (double)G, (double)mu, (double)L_[0], (double)L_[1], (double)L_[2], (double)D_[0], (double)D_[1], (double)D_[2], (double)((L_[1] - g_[1]) / g_[1]), (double)((L_[2] - g_[2]) / g_[2]));
+    printf("G=%.2f mu=%.1f  L=%.2f %.2f %.2f  D=%.1f %.1f %.1f  T1=%.3f T2=%.3f\n", (double)G, (double)mu, (double)L_[0], (double)L_[1], (double)L_[2], (double)D_[0], (double)D_[1], (double)D_[2], (double)((L_[1] - g_[1]) / g_[1]), (double)((L_[2] - g_[2]) / g_[2])); fflush(stdout);
     int fk[3] = {0, 1, 4}; R th[3] = {0.4Q, 1.9Q, -1.1Q}; C S[3], es[3], eu[3]; R ls, lu, Y[3], yt[3]; C cen[3];
     cen[0] = mk(E[0].p, 0); cen[1] = mk(E[0].L, E[1].p); cen[2] = mk(E[0].L, -E[4].p);   // points zeta_e = p_j in the coordinate of the trunk
     if (ptb > 0) { srand(7); for (int k = 0; k < 400; k++) { Pert p; R x = -8 + (L_[2] + 40) * (rand() / (R)RAND_MAX), y = -60 + 120 * (rand() / (R)RAND_MAX), ph = 6.283185307179586Q * (rand() / (R)RAND_MAX); p.w = mk(x, y); p.c = mk(0, 0);
             // amplitude: ptb times |F|e^{-|z|^2/2} at the nearest relevant level, estimated by the depth of F at the centre w (never above it)
             R lev; C v; logder(p.w, &lev, &v); R m = lev + logq(ab(v) + 1e-4000Q) - (x * x + y * y) / 2; R a = ptb * expq(m); p.c = mk(a * cosq(ph), a * sinq(ph)); pert.push_back(p); } }
-    C a = mk(0, 0); for (int it = 0; it < 50; it++) { C d = mk(1, 0) / logder(a + mk(1e-3000Q, 0)); a = a - d; if (ab(d) < 1e-32Q) break; }
-    printf("zero a at %.3e %+.3e i\n", (double)a.x, (double)a.y);
+    C a = mk(1e-3Q, 0); for (int it = 0; it < 50; it++) { C d = mk(1, 0) / logder(a); a = a - d; if (ab(d) < 1e-32Q || ab(a) < 1e-32Q) break; }
+    printf("zero a at %.3e %+.3e i\n", (double)a.x, (double)a.y); fflush(stdout);
     C exitsep[2]; bool ok; R t;
     for (int it = 0; it < 14; it++) {
         for (int v = 0; v < 3; v++) {
             int e = fk[v]; C dirx = E[e].par < 0 ? mk(1, 0) : mk(0, (R)E[e].side);   // direction of increasing Re zeta_e
             S[v] = saddle(it ? S[v] : cen[v] + (1.42Q / E[e].g) * dirx, es[v], eu[v], ls, lu); if (es[v].x * dirx.x + es[v].y * dirx.y < 0) es[v] = mk(-es[v].x, -es[v].y); eu[v] = mk(-es[v].y, es[v].x);
-            sgn = -1; C q = follow(S[v] - (1e-10Q) * es[v], Line{e, E[e].p - X1 / E[e].g}, -1, t, 50, ok); sgn = 1; if (!ok) { printf("lower separatrix lost %d\n", v); return 1; } yt[v] = E[e].g * loc(e, q).y;
+            sgn = -1; C q = follow(S[v] - (1e-10Q) * es[v], Line{e, E[e].p - X1 / E[e].g}, -1, t, 50, ok); sgn = 1; if (!ok) { printf("lower separatrix lost %d\n", v); return 1; } yt[v] = E[e].g * loc(e, q).y; if (getenv("VERB")) { printf("  v=%d saddle %.5f %+.5f, ytilde %.3e, evals %ld\n", v, (double)S[v].x, (double)S[v].y, (double)yt[v], nev); fflush(stdout); }
         }
         for (int v = 0; v < 3; v++) {
-            R ss, cc; sincosq(th[v], &ss, &cc); C z = follow(a + mk(1e-7Q * cc, 1e-7Q * ss), Line{0, E[0].p - X1 / E[0].g}, 1, t, 200, ok); if (!ok) { printf("curve lost\n"); return 1; } R y1 = E[0].g * loc(0, z).y, tot = t;
+            R ss, cc; sincosq(th[v], &ss, &cc); C z = follow(a + mk(1e-3Q * cc, 1e-3Q * ss), Line{0, E[0].p - X1 / E[0].g}, 1, t, 200, ok); if (!ok) { printf("curve lost\n"); return 1; } R y1 = E[0].g * loc(0, z).y, tot = t;
             if (v == 0) { Y[0] = y1; continue; }
             int side = v == 1 ? 1 : -1; int e = fk[v]; bool mod = !(side * (y1 - yt[0]) > 0);
             if (mod) z = S[0] + ((R)side * 1e-10Q) * eu[0];
@@ -152,7 +149,7 @@ int main(int argc, char **argv) {
         }
         printf("iteration %2d: Y-ytilde = %.3e %.3e %.3e\n", it, (double)(Y[0] - yt[0]), (double)(Y[1] - yt[1]), (double)(Y[2] - yt[2]));
         R mx = 0; static R pl[3], pd[3]; for (int v = 0; v < 3; v++) { R d = Y[v] - yt[v], sl = 4.2Q; if (it > 0) { R q = (d - pd[v]) / (lam[fk[v]] - pl[v]); if (fabsq(q) > 1 && fabsq(q) < 20) sl = q; } mx = fmaxq(mx, fabsq(d)); pl[v] = lam[fk[v]]; pd[v] = d; if (fabsq(d) > 1e-31Q) lam[fk[v]] -= d / sl; }
-        fflush(stdout); if (mx < 3e-29Q) break;
+        fflush(stdout); if (mx < 1e-27Q) break;
     }
     for (int v = 0; v < 3; v++) { printf("lambda_%d", v); pq(" = ", lam[fk[v]]); printf("\n"); }
     // descend from every saddle along both descending separatrices
@@ -160,8 +157,8 @@ int main(int argc, char **argv) {
         int e = fk[v]; printf("saddle %d at %.6f %+.6f i, box coordinate %.4f %+.4f i\n", v, (double)S[v].x, (double)S[v].y, (double)(E[e].g * (loc(e, S[v]).x - E[e].p)), (double)(E[e].g * loc(e, S[v]).y));
         for (int dir = -1; dir <= 1; dir += 2) {
             sgn = -1; C z = S[v] + ((R)dir * 1e-10Q) * es[v], zn; R H = 0.002Q, tt = 0, dm = 1e9Q; int kc, cnt = 0;
-            while (cnt < 8000) { cnt++; C f0 = field(z); if (ab(f0) > 300) break; R er = gbs(z, f0, H, zn, kc); if (!(er < 1e-28Q)) { H /= 2; if (H < 1e-12Q) break; continue; } z = zn; tt += H; if (v && ab(z - S[0]) < dm) dm = ab(z - S[0]); if (kc < 7) H *= 1.6Q; if (H > 0.4Q) H = 0.4Q; }
-            C zz = z; sgn = 1; for (int it = 0; it < 60; it++) { C d = mk(1, 0) / logder(zz); zz = zz - d; if (ab(d) < 1e-31Q) break; }
+            while (cnt < 8000) { cnt++; C f0 = field(z); if (ab(f0) > 300) break; R er = gbs(z, f0, H, zn, kc); if (!(er < 50 * TOL)) { H /= 2; if (H < 1e-16Q) break; continue; } z = zn; tt += H; if (v && ab(z - S[0]) < dm) dm = ab(z - S[0]); if (kc < 6) H *= 2; else if (kc < 8) H *= 1.4Q; else if (kc < 9) H *= 1.1Q; if (H > 0.4Q) H = 0.4Q; }
+            C zz = z; sgn = 1; for (int it = 0; it < 60; it++) { C d = mk(1, 0) / logder(zz); zz = zz - d; if (ab(d) < 1e-31Q || ab(zz) < 1e-31Q) break; }
             printf("   %s separatrix: time %.3f, ends at the zero %.8f %+.8f i, |zero - a| = %.3e", dir < 0 ? "lower" : "upper", (double)tt, (double)zz.x, (double)zz.y, (double)ab(zz - a)); if (v && dir < 0) printf(", smallest distance to saddle 0: %.2e", (double)dm); printf("\n");
         }
     }

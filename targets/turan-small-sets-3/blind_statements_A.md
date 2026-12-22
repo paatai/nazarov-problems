@@ -15,7 +15,7 @@ Only definitions, hypotheses and conclusions. Prove or refute each statement fro
 ## Statements
 
 **Proposition R (reduction to the centre of an interval).** Suppose that B_c : [0,1] → [0,∞) is non-decreasing and that ε_n ≥ 0 satisfy
-|f(0)| ≤ exp{B_c(|X|) n + ε_n} sup_{[−1,1]∖X} |f| for every n ≥ 1, every n-term sum f and every measurable X ⊂ [−1,1]. Then
+|f(0)| ≤ exp{B_c(|X|) n + ε_n} sup_{[−1,1]∖X} |f| for every n ≥ 1, every n-term sum f and every measurable X ⊂ [−1,1] with |X| ≤ 1. Then
 M ≤ 30 n² exp{ 6√2 |E|^{1/4} n + B_c(|E|^{1/2}) n + ε_n } m_E for every n ≥ 1, every n-term sum P and every measurable E ⊂ I with
 0 < |E| ≤ 1/16.
 

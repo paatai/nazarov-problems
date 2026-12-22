@@ -11,15 +11,15 @@ import numpy as np
 
 def G_of(z, c, n=400):
     """G(z)=int_0^z (log(1/s)+i pi/2)^c ds = z int_0^inf e^{-x}(log(1/z)+x+i pi/2)^c dx (s=z e^{-x})"""
-    x, w = np.polynomial.laguerre.laggauss(60)
+    x, w = np.polynomial.laguerre.laggauss(24)
     return z * ((np.log(1 / z)[..., None] + x + 1j * np.pi / 2) ** c @ w)
 
 
-def data(c, l, r, nr=260, na=240, jmax=6):
+def data(c, l, r, nr=60, na=90, jmax=6):
     # polar coordinates zeta = rho e^{i phi}; region |G|<r; |G| ~ rho L^c is monotone in rho
     ph, wp = np.polynomial.legendre.leggauss(na); ph = (ph + 1) * np.pi / 2; wp = wp * np.pi / 2
     lo, hi = np.full(na, r * 1e-3), np.full(na, r * 5.)
-    for _ in range(80):
+    for _ in range(45):
         mid = np.sqrt(lo * hi); big = np.abs(G_of(mid * np.exp(1j * ph), c)) > r; hi = np.where(big, mid, hi); lo = np.where(big, lo, mid)
     R = lo; x, w = np.polynomial.legendre.leggauss(nr); x = (x + 1) / 2; w = w / 2
     rho = R[None, :] * x[:, None]; z = rho * np.exp(1j * ph[None, :]); g = G_of(z, c) / r; dG = (np.log(1 / z) + 1j * np.pi / 2) ** c

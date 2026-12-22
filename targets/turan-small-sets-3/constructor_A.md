@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Turán's lemma with small exceptional sets: a neighbourhood criterion and a spread criterion (N234, third pass)
 
-Work: 22 December 2026, 02:35–04:35 PT. Status: **PARTIAL. The question of the sheet (all frequencies and all measurable E) stays open.**
+Work: 22 December 2026, 02:35–04:28 PT. Status: **PARTIAL. The question of the sheet (all frequencies and all measurable E) stays open.**
 Proved: (1) a reduction of the question to a two-sided estimate at the centre of an interval; (2) an inequality for arbitrary frequencies and
 every measurable E whose δ-neighbourhood is small for some δ much larger than |E|; in particular for unions of at most m intervals with
 m|E| → 0, uniformly in m; (3) an inequality for arbitrary measurable E whenever Λ(P)|E|²/n is small. Not claimed: anything for general E
@@ -14,7 +14,7 @@ Notation: I = [0,1]; an *n-term sum* is P(t) = Σ_{k≤n} c_k e^{iρ_kt}, c_k �
 |·| is Lebesgue measure; N_δ(X) = {y ∈ ℝ : dist(y,X) < δ}; M = sup_I|P|, m_E = sup_{I∖E}|P|. C, c are absolute constants.
 
 > **Proposition R.** Let B_c : [0,1] → [0,∞) be non-decreasing, ε_n ≥ 0, and suppose that |f(0)| ≤ exp{B_c(|X|)n + ε_n} sup_{[−1,1]∖X}|f| for all
-> n ≥ 1, all n-term sums f and all measurable X ⊂ [−1,1]. Then for all P and all measurable E ⊂ I with 0 < |E| ≤ 1/16
+> n ≥ 1, all n-term sums f and all measurable X ⊂ [−1,1] with |X| ≤ 1. Then for all P and all measurable E ⊂ I with 0 < |E| ≤ 1/16
 > M ≤ 30n² exp{6√2 |E|^{1/4} n + B_c(|E|^{1/2}) n + ε_n} m_E.
 >
 > **Theorem C.** If n ≥ 1, P is an n-term sum, E ⊂ I is measurable, 0 < δ ≤ r ≤ 1/4 and |N_δ(E)| ≤ r/32, then
@@ -110,7 +110,7 @@ also |N_{2εw}(E) ∩ A_w| ≤ w/16. The window W = [s_*−w, s_*+w] lies in [s_
 16N|E|/w ≤ 32N|E|/r ≤ 32(16nr/δ + 1)|E|/r ≤ 512n|E|/δ + 1, because |E| ≤ |N_δ(E)| ≤ r/32. Moreover 128N ≤ 128(16nr/δ + 1) ≤ 2176nr/δ. By Lemma 1,
 M ≤ 30n²e^{6√(2r)n}(2176nr/δ)^{1/2}β^{9+512n|E|/δ} m_E, which is the claim. ∎
 
-*Proof of Corollary C1.* Let y = m|E| ≤ c := 2^{−12}, r = 64y^{2/3} ≤ ¼ and δ = r/(128m) ≤ r. Then |E| ≤ y ≤ y^{2/3} = r/64, and N_δ(E) is a union of at
+*Proof of Corollary C1.* If |E| = 0, then M = m_E by continuity. Let 0 < y = m|E| ≤ c := 2^{−12}, r = 64y^{2/3} ≤ ¼ and δ = r/(128m) ≤ r. Then |E| ≤ y ≤ y^{2/3} = r/64, and N_δ(E) is a union of at
 most m intervals, each at most 2δ longer than an interval of E; so |N_δ(E)| ≤ |E| + 2mδ ≤ r/64 + r/64 = r/32. In Theorem C, 6√(2r) = 48√2·y^{1/3},
 |E|/δ = 128m|E|/r = 2y^{1/3} and (r/δ)^{1/2} = (128m)^{1/2}. ∎
 
@@ -157,7 +157,8 @@ For small κ (depending on c_0) the last bracket is at most c_0/2, and n ≥ κ^
 M ≤ 30n²e^{6√2}|P(s_*)|. By the inequality of P. Borwein and T. Erdélyi (Proc. Amer. Math. Soc. 134 (2006), 3243–3246; quoted as Lemma 12.5 in T. Erdélyi,
 Sb. Math. 208 (2017), 433–464), |P(s_*)|² ≤ (n/r)∫_{s_*−r}^{s_*+r}|P|² ≤ n³(2r m_E² + |E|M²). So M² ≤ 900e^{12√2}n⁴(2n m_E² + n³|E|M²), and for
 900e^{12√2}n⁷|E| ≤ ½ the claim follows. ∎ Consequently, in Theorem D one may replace |E|^{−1/2} by Cn^{7/2}, and on every class of pairs with
-Λ(P)|E|² ≤ φ(n), φ(n) = o(n), the question of the sheet has the answer yes, with B(x) = Cx^{1/6} and ε_n = o(n).
+Λ(P)|E|² ≤ φ(n), φ(n) = o(n), the question of the sheet has the answer yes, with x_0 = c, B(x) = Cx^{1/6} and ε_n = o(n). (The finitely many n with
+φ(n) > cn are covered by Nazarov's lemma with a constant ε_n.)
 
 ## 5. Bearing on the question, and what remains
 
@@ -171,18 +172,18 @@ by a condition on the neighbourhood of E, because the window and its dilation ca
 Λ(P) ≥ κn/|E|². Let h = (n−1)/Λ(P) ≤ |E|²/κ and S = {t ∈ I : |E∩K_t| > ηh} as in Section 4 with a small η = η(c_0) (then (1) holds and
 |S| ≤ 2|E|/η). By Theorem C applied to S, with a small r = r(c_0): for every δ with C(c_0)|E| ≤ δ ≤ r,
 |N_δ(S)| > r/32.
-So the spots where E is dense at the scale h must be spread like dust: the set N_{ηh/4}(S) has at least c(c_0)/|E| components, each of length at
-least ηh/2 with h ≤ |E|²/κ, and the δ-neighbourhood of S has measure at least r/32 for every δ between C(c_0)|E| and r. (If S had at most c/|E| pieces, or if its pieces were
-grouped so that |N_δ(S)| ≤ r/32 for one such δ, Theorem C would give M ≤ e^{c_0n/2}m_E for large n.) In particular the configurations named on the sheet
+(Otherwise Theorem C and (1) give M ≤ C n^{5/2}(r/δ)^{1/2}e^{(6√(2r) + C|S|/δ + 7.2η^{1/3})n}m_E < e^{c_0n}m_E, if η and r are small, C(c_0) is large and κ is
+small.) So the spots where E is dense at the scale h must be spread like dust: the δ-neighbourhood of S has measure at least r/32 for every δ between C(c_0)|E|
+and r, and N_{ηh/4}(S) has at least c(c_0)/|E| components, each of length at least ηh/2 with h ≤ |E|²/κ (take δ = C(c_0)|E| in (2)). In particular the configurations named on the sheet
 (quadratic or Cantor-type frequency sets, sparse clusters at intermediate spacing) are settled for Λ(P)|E|² = o(n), and open only beyond this.
 
 **The exact point where the method stops.** For f_s in the proof of Lemma B, (L) is proved with a polynomial R = Σ_{k≤N}r_kT_k (Chebyshev
 polynomials T_k) that vanishes at the n numbers cos(ρ_jws/N) and has r_k = 0 at the holes; its zero-producing factor has degree about 8n, so the
 outermost 8n lattice points must be free of holes. For a set
-X of positive density in the outer part of every window, about 8n·|X∩A|/|A| of these points are holes for every dilation. This is not an artefact of the
-random choice: for structured holes (all multiples of q) the lattice inequality is false (Proposition 7 of `halasz-gap-inequality/constructor_A2.md`). What is
-missing is exactly the central estimate of Proposition R for sets X that reach the ends of [−1,1] with positive density; every estimate that tolerates this
-settles the question. Equivalently (Hahn–Banach and the Riesz representation theorem), one needs for every such X a complex measure μ on the closure of [−1,1]∖X with
+X of positive density in the outer part of every window, about 8n·|X∩A|/|A| of these points are holes for a typical dilation. Some condition on the outer holes is
+necessary: if the holes are all multiples of q, the lattice inequality is false (Proposition 7 of `halasz-gap-inequality/constructor_A2.md`; between the
+lattice points the sum of that example is large, so it does not contradict the central estimate). What is missing is exactly the central estimate of Proposition R for
+sets X that reach the ends of [−1,1] with positive density; if it holds for all of them, the question has a positive answer. Equivalently (Hahn–Banach and the Riesz representation theorem), one needs for every such X a complex measure μ on the closure of [−1,1]∖X with
 ∫e^{iρ_kx}dμ(x) = 1 for all k and ‖μ‖ ≤ e^{β(|X|)n+o(n)}, β(0+) = 0.
 
 **Two observations on other approaches.** (i) Subharmonicity of u = log|P| with the growth of an exponential sum with frequencies in [0,Λ] (bounded in the
@@ -191,8 +192,8 @@ interval E of length w; let ψ be its Poisson extension in the upper half-plane,
 the real line the normal derivative of ψ jumps by L − 2(−Δ)^{1/2}φ ≥ 0 if L = C/w with a constant C depending only on the shape of φ, so ψ is subharmonic in ℂ. Then u = c_0n(ψ − 1) satisfies u(t_*) = 0, u = −c_0n on ℝ∖E,
 u ≤ 0 above and u ≤ c_0nL|Im z| below; for Λ = c_0nL this allows |E| = w = Cc_0n/Λ → 0, whereas Halász's theorem excludes this for exponential sums. So a proof
 has to use more than growth. (ii) Interpolation at extremal nodes: for polynomials (frequencies tending to 0) and an end interval E, the ratio of the maximal
-generalized Vandermonde determinants |det(e^{iρ_js_k})| over I and over I∖E tends to the ratio for polynomials, exp{(½+o(1))n²|log(1−|E|)|} (capacity of an
-interval), so this route gives a rate of order n|E|,
+generalized Vandermonde determinants |det(e^{iρ_js_k})| over I and over I∖E tends to the ratio for polynomials, which is (1−|E|)^{−n(n−1)/2} (scaling), so this
+route gives a rate of order n|E|,
 which does not tend to 0 uniformly in n.
 
 ## 6. Numerical search at the centre (exploration only)
@@ -245,7 +246,7 @@ For the section "Our progress", after item (vii):
 \]
 In particular, for unions $E$ of at most $m$ intervals with $m|E|\le c$ the problem has a positive answer with $B=C(m|E|)^{1/3}$ and
 $\epsilon_n=O(\log(nm))$, uniformly in $m$; this extends item (vi) to $m=o(1/|E|)$ intervals.
-\item[(b)] If $|E|\le c$ and $\tau=\Lambda(P)|E|^2/n\le c$, then for all measurable $E$
+\item[(b)] If $0<|E|\le c$ and $\tau=\Lambda(P)|E|^2/n\le c$, then for all measurable $E$
 \[
 \sup_I|P|\ \le\ Cn^{5/2}|E|^{-1/2}\exp\bigl(Cn\max\{|E|^{1/6},\tau^{1/12}\}\bigr)\sup_{I\setminus E}|P| .
 \]
@@ -257,7 +258,7 @@ measurable $X\subset[-1,1]$. The end points of $I$ cost only $e^{6\sqrt{2r}\,n}$
 is applied on a window of radius $w\in[r/2,r]$, scaled by a random factor $s\in[\frac34,1]$. The only obstacle, a point of $E$ among the outermost $8n$ lattice
 points, has probability at most $\frac14$ if the neighbourhood of $E$ in the outer part of the window is small; averaging over $w$ gives such a window. The mean number of holes
 is $O(n|E|/\delta)$, and each hole costs a constant factor. For (b), (a) is applied to the set $S$ of the points around which $E$ has density $>\eta$ at the scale
-$(n-1)/\Lambda(P)$; outside $S$ item (i) gives a local bound, and $S$ is covered by few intervals.
+$(n-1)/\Lambda(P)$; outside $S$ item (i) gives a local bound, and the number of intervals needed to cover $S$ is of order $|E|\Lambda(P)/n$.
 ```
 
 For the paragraph "Open": *By (i), (iii), (v), (vi) and (viii), a family of counterexamples with rate $c_0$ needs $\Lambda(P)|E|^2\ge\kappa(c_0)n$, and $E$ must contain at least

@@ -83,3 +83,12 @@ Recorded on the sheet N076 on 22 December 2026, 02:36 PT.
 
 ## Outdated sentences in earlier papers (not changed)
 `paper/jlm-constants/main.tex` (version 1.1, md5 7131acadc779e19bd5352fe584b6601a): Section "The case α = 1", line 569 ("remains open") and, after the display, "we do not know whether Φ exists" (it does; Φ(θ) = p_1(2πθ), and the heuristic formula there is claim 2); line 584 ("for every α ∈ [½,2] except α = 1"). Line 117 refers to that section and stays correct.
+
+## Addition of 22 December 2026, 04:30 PT: paper `jlm-constants`, version 2, final
+The paper *The exact constants in the Jancovici–Lebowitz–Manificat law for the zeros of the Gaussian entire function* (`paper/jlm-constants`, version 2, 25 pages) contains complete proofs for all α ∈ [½,2]. Both paper audits: ACCEPT WITH FIXES, fatal 0, major 0; all fixes applied. It settles three points that are listed as unconfirmed or open above:
+- **S1 is confirmed.** Both paper auditors checked the full range √r ≪ t ≪ r (Theorem 1.3), the uniform error Ct log(t/r) for Cr ≤ t ≤ Kr² (Theorem 1.4) and the formula for all scales (Corollary 1.5). It is now on the sheet.
+- **p_1 is continuously differentiable**, so I and J are strictly convex and every maximizing Q has the mean flux p_1′(θ) (Theorem 1.8(a)).
+- **The rate in claim 5 is 1/T for bounded θ:** |p_1(θ) − T^{−1} log E e^{θΦ_T}| ≤ K(Θ)/T for |θ| ≤ Θ (Theorem 1.8(b)).
+
+Theorem 1.8 was found by the second paper auditor (`paper/jlm-constants/AUDIT_paper_2_v2.md`, Section 8) and checked line by line at the merge, so it has two readers; there was no blind reconstruction. The sheet says so.
+Still open: a closed formula for p_1 or J; whether p_1 is real-analytic. The outdated sentences of version 1.1 named above are no longer in the paper.

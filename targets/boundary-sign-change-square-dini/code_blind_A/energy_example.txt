@@ -1,0 +1,10 @@
+c=0.3 l=2
+  i= 4 flatness 0.1700  N-(2l+2)log2 = -2.5967  e_l=0.1358  rho_{l-1}=0.0000  1/rho_l=0.1371 | e_l/flatness 0.799  dev/flatness -15.278
+  i= 8 flatness 0.0850  N-(2l+2)log2 = -2.6636  e_l=0.0805  rho_{l-1}=0.0000  1/rho_l=0.0807 | e_l/flatness 0.947  dev/flatness -31.343
+  i=12 flatness 0.0567  N-(2l+2)log2 = -2.6933  e_l=0.0574  rho_{l-1}=0.0000  1/rho_l=0.0575 | e_l/flatness 1.013  dev/flatness -47.539
+  i=16 flatness 0.0425  N-(2l+2)log2 = -2.7102  e_l=0.0447  rho_{l-1}=0.0000  1/rho_l=0.0447 | e_l/flatness 1.051  dev/flatness -63.783
+  i=20 flatness 0.0340  N-(2l+2)log2 = -2.7211  e_l=0.0366  rho_{l-1}=0.0000  1/rho_l=0.0366 | e_l/flatness 1.076  dev/flatness -80.050
+  i=24 flatness 0.0283  N-(2l+2)log2 = -2.7288  e_l=0.0310  rho_{l-1}=0.0000  1/rho_l=0.0310 | e_l/flatness 1.095  dev/flatness -96.330
+  i=28 flatness 0.0243  N-(2l+2)log2 = -2.7344  e_l=0.0269  rho_{l-1}=0.0000  1/rho_l=0.0269 | e_l/flatness 1.108  dev/flatness -112.618
+  i=32 flatness 0.0212  N-(2l+2)log2 = -2.7388  e_l=0.0238  rho_{l-1}=0.0000  1/rho_l=0.0238 | e_l/flatness 1.119  dev/flatness -128.912
+  i=36 flatness 0.0189  N-(2l+2)log2 = -2.7422  e_l=0.0213  rho_{l-1}=0.0000  1/rho_l=0.0213 | e_l/flatness 1.128  dev/flatness -145.209

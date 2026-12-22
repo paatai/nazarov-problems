@@ -7,7 +7,7 @@
 import os; os.environ.setdefault('OMP_NUM_THREADS', '1')
 from pair_r3 import *
 Z = np.load('pair_data.npz'); y0 = float(Z['y0']); n = int(Z['n']); S = Setup(y0, list(Z['edges']), n, 28); zc = DD(Z['zh'], Z['zl']); B1 = Body(S, Z['h']); B2 = Body(S, Z['h'], zc); B3 = Body(S, Z['h'], zc, oneside=True)
-yy = np.concatenate([np.linspace(0, y0, 400), np.linspace(y0, 1, 3000)]); kk = np.clip(np.searchsorted(S.e, yy, side='right') - 1, -1, S.K - 1)
+yy = np.concatenate([np.linspace(1e-3, y0, 400), np.linspace(y0, 1, 3000)]); kk = np.clip(np.searchsorted(S.e, yy, side='right') - 1, -1, S.K - 1)
 for name, B in (('K_1', B1), ('K_2', B2)):
     v = [B.point(yy, sg, kk, False) for sg in (1, -1)]; print(name, 'principal radii of curvature: p in [%.4f, %.4f], q in [%.4f, %.4f]' % (min(a[0].min() for a in v), max(a[0].max() for a in v), min(a[2].min() for a in v), max(a[2].max() for a in v)))
 rng = np.random.default_rng(20261222); x = np.sort(np.concatenate([rng.uniform(0.05, 0.56, 8), rng.uniform(0.563, 1, 60), [0.5625, 0.58, 0.9999, 1.0]]))

@@ -10,7 +10,7 @@ def solve(d,nr,nth,tau,mult=False):
     row=np.repeat(np.arange(m),3); Dx=sp.csr_matrix((gx.ravel(),(row,T.ravel())),(m,n)); Dy=sp.csr_matrix((gy.ravel(),(row,T.ravel())),(m,n))
     psi=cp.Variable(n,nonneg=True); H=cp.Variable(n); V=cp.Variable(n); g=cp.Variable(); k1=cp.Variable(); k2=cp.Variable(); g0=cd(d)
     con=[cp.SOC(psi,cp.vstack([H,V])),H[np.where(r==0)[0]]==0]
-    if not mult: con+=[k1==0,k2==0]
+    con+=[k1==0,k2==0] if not mult else [cp.abs(k1)<=2,cp.abs(k2)<=2]
     a=Dx@H; b=(Dy@H+Dx@V)/2; c=Dy@V; px=Dx@psi; py=Dy@psi; s2=1-tau**2
     for k in range(3):
         i=T[:,k]; S=sp.csr_matrix((np.ones(m),(np.arange(m),i)),(m,n)); G=d*(S@psi)+cp.multiply(r[i],px)+cp.multiply(t[i],py)-g+t[i]

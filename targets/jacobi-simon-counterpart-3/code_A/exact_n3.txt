@@ -1,0 +1,11 @@
+p_n^2 = [(b - 2*c - 1)*(b - c - 1)*(b - c + 1)*(b + c + 1), (b + c - 1)*(b + c + 1)*(b + 2*c - 1)*(b + 2*c + 1), (b - 2*c + 1)*(b - c - 1)*(b - c + 1)*(b + c - 1)]
+q_n   = [-2*b**2 - 3*b*c - c**2 + 3*c, -2*b**2 - 3*b*c - c**2 - 3*c, -2*(b - 2*c)*(b - c)]
+free matrix: roots (E - 2)*(E + 1)**2
+discriminant, order t^0: 0
+discriminant, order t^1: 0
+discriminant, order t^2: 0
+discriminant, order t^3: 0
+discriminant, order t^4: 0
+discriminant, order t^5: 0
+discriminant, order t^6: 15552*b**2*c**4
+   leading g^2 = (order term)/(E_+ - r)^4 at the free matrix = /81: 192*b**2*c**4
