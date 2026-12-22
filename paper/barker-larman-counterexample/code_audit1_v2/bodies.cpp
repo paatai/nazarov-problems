@@ -50,7 +50,7 @@ struct Dbl{ double N,nc,tb,cb,beta,c0,lam,kappa,c2; vector<double> A,B,s2,t;
   Z w(Z th)const{ Z S=sin(th),X=S*S,X2=X*X,r=0; for(size_t j=0;j<A.size();j++)r+=(A[j]*X-B[j])/(X2-s2[j]*X+t[j]); return c0*sin(2.*th)+S*cos(th)*X*r; }
   vector<Z> orb(Z x,int f,int n0)const{ Z y=2.*exp(kappa*(x-double(n0))),b=y+(f?-c2:c2)*y*y,p=e(b-(y/lam+(f?-c2:c2)*y*y/(lam*lam)),f); vector<Z> o; for(int n=0;n<n0;n++){p+=w(b);b+=ei(p,f);o.push_back(b);} return o; }   // S(x-n0+1),...,S(x)
   int len(double x)const{return int(17*2.302585/kappa)+max(0,int(floor(x)))+1;} };
-struct Problem{ int N,K,Q; double DH; R beta,kappa,nc,tb,cb,lam,c0,c2,xc[2]; vector<R> tay[2]; vector<R> A,B,s2,t; double H[2],re0[2],vk1,minim; 
+struct Problem{ int N,K,Q; double DH; R beta,kappa,nc,tb,cb,lam,c0,c2,xc[2]; vector<R> tay[2]; vector<R> A,B,s2,t; double H[2],re0[2],vk1,minim; vector<vector<double>> lastJ; vector<Z> lastS[2]; bool dry=false; 
   Problem(int N_,int p,const char*kap,double eta0,double xi1,int K_,double dh):N(N_),K(K_),Q(2*K_+2),DH(dh){
     beta=PI*R(p)/R(N); kappa=R(kap); cb=Cos(beta); tb=Tan(beta); nc=R(N)*cb*cb; lam=Exp(kappa); R sh=Sinh(kappa/R(2)); c0=R(2)*sh*sh; vk1=4./3*tb.d()/N; minim=1e9;
     R il=R(1)/lam,k=tb/R(N),a=lam-R(1),b=R(1)-il; c2=-(k*(a*a-b*b)/(lam*lam-lam+il*il-il));             // S(x) = y + c2 y^2 + ..., y = 2 exp(kappa x)
@@ -99,11 +99,14 @@ struct Problem{ int N,K,Q; double DH; R beta,kappa,nc,tb,cb,lam,c0,c2,xc[2]; vec
         for(int c=0;c<n;c++)for(int q=0;q<K;q++)J[f*K+q][c]+=(P[c]*exp(Z(0,-tp*(q+1)*fr))).imag()*exp(tp*(q+1)*(H[f]-h))/m; } }
     double dg=0,sm=0,ot=0;nrm=0; for(int r=0;r<n;r++){double z=0;for(int c=0;c<n;c++){double v=fabs(J[r][c]-(r==c));z+=v;if(r==c)dg=max(dg,v);else if(r/K==c/K)sm=max(sm,v);else ot=max(ot,v);}nrm=max(nrm,z);}
     if(say){printf("   matrix of the linearized problem minus identity: diagonal %.2e, same family %.2e, coupling of the two families %.3e, maximal row sum %.3f\n",dg,sm,ot,nrm);}
+    lastJ=J;lastS[0]=s[0];lastS[1]=s[1]; if(dry)return;
     vector<double> y;for(int f=0;f<2;f++)for(double v:F[f])y.push_back(-v); // Gauss elimination
     for(int c=0;c<n;c++){int p=c;for(int r=c+1;r<n;r++)if(fabs(J[r][c])>fabs(J[p][c]))p=r;swap(J[c],J[p]);swap(y[c],y[p]);for(int r=c+1;r<n;r++){double g=J[r][c]/J[c][c];for(int k=c;k<n;k++)J[r][k]-=g*J[c][k];y[r]-=g*y[c];}} for(int r=n-1;r>=0;r--){for(int k=r+1;k<n;k++)y[r]-=J[r][k]*y[k];y[r]/=J[r][r];}
     bmax=0;for(double v:y)bmax=max(bmax,fabs(v));
     for(int i=0;i<2;i++)for(int j=0;j<Q;j++){ Z a=0;for(int k=0;k<K;k++)a+=y[i*K+k]*amp(i,k+1,j); R sr(s[i][j].real()),si(s[i][j].imag()),ar(a.real()),ai(a.imag()); A.push_back(R(2)*ar);B.push_back(R(2)*(ar*sr+ai*si));s2.push_back(R(2)*sr);t.push_back(sr*sr+si*si); }
     H[0]-=DH;H[1]-=DH; prepare(); }
+  // adds delta times the basis function (i,k) with the poles of the last matrix
+  void addbasis(int i,int k,double delta){ for(int j=0;j<Q;j++){ Z s=lastS[i][j],a=-delta*exp(Z(0,2*M_PI*k*(re0[i]+(j+.5)/Q)))/(2*M_PI*Q*s); R sr(s.real()),si(s.imag()),ar(a.real()),ai(a.imag()); A.push_back(R(2)*ar);B.push_back(R(2)*(ar*sr+ai*si));s2.push_back(R(2)*sr);t.push_back(sr*sr+si*si);} prepare(); }
   void newton(int its,int m){ for(int it=0;it<=its;it++){ vector<double> F[2]; double su[2],sy[2],r[2]; for(int f=0;f<2;f++){F[f]=residual(f,m,su[f],sy[f]);r[f]=realmism(f,2*K);} double nF=0;for(int f=0;f<2;f++)for(double v:F[f])nF=max(nF,fabs(v));
       printf("step %d: error in complex time, sup on Im x=-h_i (h=%.3f, %.3f): %.3e %.3e; largest scaled coefficient %.3e (cosine part %.1e); error on the real line %.3e %.3e\n",it,H[0]-DH/2,H[1]-DH/2,su[0],su[1],nF,max(sy[0],sy[1]),r[0],r[1]); fflush(stdout);
       if(it==its||max(r[0],r[1])<1e-62||!(nF<10))break; double bm,nr; step(F,true,bm,nr); printf("   new amplitudes: at most %.3e\n",bm); fflush(stdout); } }
