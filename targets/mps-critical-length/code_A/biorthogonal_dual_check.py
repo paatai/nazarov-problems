@@ -1,5 +1,5 @@
 # Curated by Paata Ivanisvili
-"""Check of the dual function of Theorem 7 (constructor_A2.md) for arbitrary phases. Floating point, evidence only.
+"""Check of the dual function of Theorem 7 (constructor_A3.md) for arbitrary phases. Floating point, evidence only.
 
 Length L = 1, shorter interval L' = 1 - 2 rho.  q_j = L^2(I_{L'}) biorthogonal functions (Gram matrix inverse),
 psi_j = q_j * (e(-lambda_j .) g), g a smooth bump on [-rho, rho], int g = 1; p_m = sum_{j in J_m} (u_j/j) psi_j,
@@ -43,9 +43,8 @@ def run(lam, name, rho=0.05, eps=0.05, M=2 ** 13, rng=None):
 
 
 if __name__ == '__main__':
-    rng = np.random.default_rng(5)
-    N = int(sys.argv[1]) if len(sys.argv) > 1 else 64
-    gaps = lambda pat: np.cumsum(np.concatenate([[0.0], np.resize(pat, N - 1)]))
-    run(gaps([1.0, 1.5]), 'gaps 1, 3/2 (density 0.8)', rng=rng)
-    run(gaps([1.0, 1.0, 1.0, 1.5]), 'runs of 4, junctions 3/2 (0.889)', rho=0.03, rng=rng)
-    r = rng.uniform(0.2, 0.8, N); run(np.cumsum(np.where(np.arange(N) % 3 == 0, 1 + r, 1.0)), 'gaps 1,1,1+random (0.857)', rho=0.03, rng=rng)
+    rng = np.random.default_rng(7)
+    gaps = lambda pat, N: np.cumsum(np.concatenate([[0.0], np.resize(pat, N - 1)]))
+    for N in [int(x) for x in sys.argv[1:]] or [64, 256]:
+        run(gaps([1.0] * 7 + [1.5], N), 'gaps 1 (x7), 3/2 (density 0.941)', rho=0.02, eps=0.02, M=2 ** 14, rng=rng)
+        run(gaps([1.0, 1.0, 1.0, 1.5], N), 'gaps 1,1,1,3/2 (density 0.889)', rho=0.03, eps=0.05, M=2 ** 14, rng=rng)

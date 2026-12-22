@@ -33,18 +33,18 @@
 \noindent\textbf{Area:} Problems attributed to Nazarov in later papers (random nodal sets, planar Gaussian percolation).\\
 \textbf{Source:} M.~Sodin, \emph{Lectures on random nodal portraits}, in: Probability and Statistical Physics in St.~Petersburg, Proc.\ Sympos.\ Pure Math.\ \textbf{91}, Amer.\ Math.\ Soc., Providence, RI, 2016, 395--422 (lecture notes of the St.~Petersburg Summer School, June 2012); \S1.5, Question~2, and \S4.1, Questions~4--6 \cite{Sod16}. The abstract states: ``The results presented in these lectures were obtained in joint works with Fedor Nazarov.'' The attribution to Nazarov is therefore indirect (questions in the coauthor's notes on joint work).\\
 \textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial (Q2). Let $F$ be the random plane wave with the covariance
-$J_0(|x-y|)$, and let $\nu(\ell)$ be the mean number, per unit area, of components of $\{F=\ell\}$, or of $\{F\ge\ell\}$. At every level $\ell\ne0$ with $\nu'(\ell)\ne0$ the number of these components in the disc of radius $R$
-has the variance $(1+o(1))\,\frac83\,\ell^2\nu'(\ell)^2R^3$ and is asymptotically normal. At all other levels, in particular at the nodal level $\ell=0$ of the question,
-the variance is $o(R^3)$. At the nodal level it lies between $c\,R$ and $C\,R^{5/2}$ for large $R$ (before: $R^\eta$ with a small unquantified $\eta>0$, and $R^{7/2}$), and its order remains open; there
-the number of nodal components of diameter at most $\rho$ has a variance of at least $c_\rho R^2$ for every fixed $\rho>2j$ ($j$ the first zero of $J_0$), and the count
-concentrates at speed $\exp(-c_\gamma\varepsilon^{3+\gamma}R)$, improving $\varepsilon^{16}$. For some non-isotropic plane waves, with a smooth positive spectral density on the
-unit circle, the variance at the nodal level is at least $c\,R^3$; so the assumptions of Theorem~1 of \cite{Sod16} do not imply the volume order that Question~2 expects. For planar fields with a sufficiently
-regular spectral density on $\R^2$ the variance is at least $c\,R^2$ at every level. For the plane wave the level-set count has, at every level, a lower tail at speed $R$. For short-range
-white-noise fields $q*W$ in every dimension $d\ge2$ (kernel and three derivatives decaying like $|x|^{-\beta}$, $\beta>d$),
-with no condition on $\int q$, the number of level-set or excursion-set components in a cube of side $2R$ has variance at least
-$cR^d$ at every level, so the limiting variance of Beliaev--McAuley--Muirhead is positive (new for $\int q=0$ as far as we can
-tell). For long-range white-noise fields ($\beta>d/2$, with integrable decay of one even-order directional derivative of $q$) the same $cR^d$ lower bound holds in every dimension $d\ge2$, also for balls; for $d\ge3$ this is new as far as we can tell. If the covariance is regularly varying with index $\alpha\in(0,d)$, the variance is at least $cR^{2d-\alpha}L(R)$, its exact order under mild extra conditions, at every sufficiently high level (large $|\ell|$ for level sets, large $\ell$ for excursion sets) and, if $\alpha<2$, on sets of levels of positive measure in every half-line, in every dimension (expected; new for $d\ge3$ as far as we can tell, while the lattice analogue is due to McAuley--Muirhead) --- see the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial (Q2).
+\emph{(A) Random plane wave} (covariance $J_0(|x-y|)$; $\nu(\ell)$ is the mean number, per unit area, of components of $\{F=\ell\}$, or of $\{F\ge\ell\}$): at every level
+$\ell\ne0$ with $\nu'(\ell)\ne0$ the number of these components in the disc of radius $R$ has the variance $(1+o(1))\,\frac83\,\ell^2\nu'(\ell)^2R^3$ and is
+asymptotically normal; at all other levels the variance is $o(R^3)$. At the nodal level $\ell=0$, the case of the question, it lies between $c\,R$ and $C\,R^{5/2}$ for
+large $R$ (before: $R^\eta$ with a small unquantified $\eta>0$, and $R^{7/2}$), and its order remains open.
+\emph{(B) Every field whose spectral measure has an absolutely continuous part} (stationary Gaussian on $\R^d$, $d\ge2$, with $C^3$ paths): at every level the variance of both
+counts in a cube or ball of size $R$ is at least $c\,R^d$. So for integrable covariances the limiting variance of Beliaev, McAuley and Muirhead is always positive; this
+answers their Question~1 in \cite{BMM25}.
+\emph{Further results:} for some non-isotropic plane waves the variance at the nodal level is at least $c\,R^3$, so the assumptions of Theorem~1 of \cite{Sod16} do not
+imply the volume order that Question~2 expects; for white-noise fields whose covariance is regularly varying with index $\alpha\in(0,d)$ the variance is at least
+$cR^{2d-\alpha}L(R)$, its exact order under mild extra conditions, at every sufficiently high level; the nodal count of the random plane wave concentrates at speed
+$\exp(-c_\gamma\varepsilon^{3+\gamma}R)$. See the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -81,8 +81,8 @@ Question~4 is not a precise mathematical question and is not part of this proble
 \begin{itemize}
 \item \emph{Q6 is solved.} Muirhead--Rivera--Vanneuville (appendix by K\"ohler-Schindler) \cite[Corollary~1.10]{MRV23}: let $f$ be isotropic, a.s.\ $C^3$, with $(f(0),f(x),\nabla f(0),\nabla f(x))$ non-degenerate for $x\ne0$, and with covariance $\kappa$ satisfying $|\kappa(x)|\log^{(k)}|x|\to0$ for some $k\ge1$ ($k$-fold iterated logarithm). Then for each $\ell<0$ and $\varepsilon>0$, ``$\P[\{f\ge-\ell\}\cap B_0(R)$ has a component with diameter greater than $\varepsilon R]\to0$''. They state: ``For the RPW, this answers a question of Sodin [Question 6]''; the random plane wave qualifies since $J_0(r)=O(r^{-1/2})$.
 \item \emph{Q5 is open.} \cite[Theorem~1.3]{MRV23}: for $D_4$-symmetric fields as above (including the random plane wave), the level lines at every level $\ell\ne0$ are a.s.\ bounded, and (under isotropy and $|\kappa(x)|(\log\log|x|)^{2+\delta}\to0$) $\{f\ge-\ell\}$ has a unique unbounded component for $\ell>0$. At the nodal level, boundedness is known when $\kappa\ge0$ (Alexander \cite{Ale96}), which excludes the random plane wave. \cite[Conjecture~1.11]{MRV23}: ``Let $f$ be a Gaussian field satisfying Assumption [above] that is $D_4$-symmetric (e.g.\ $f$ is the RPW). Then $\{f=0\}$ has no unbounded connected components.'' Results for other planar fields, also with a covariance that changes sign, are on the sheet of problem N093.
-\item \emph{Q2, short-range fields (answered).} Beliaev--McAuley--Muirhead \cite[Theorems~1.2--1.3]{BMM24}: if $f=q*W$ ($W$ white noise) with $q$ smooth and $\max_{|\alpha|\le2}|\partial^\alpha q(x)|\le c|x|^{-\beta}$ for some $\beta>9d$, then the number of components of $\{f\ge\ell\}$ or $\{f=\ell\}$ in the cube $[-R,R]^d$ satisfies $\operatorname{Var}/\operatorname{Vol}\to\sigma^2$ together with a central limit theorem, and $\sigma>0$ if $\int q>0$. For the Bargmann--Fock field this gives volume-order variance at every level, including the nodal one.
-\item \emph{Q2, long-range fields (open).} For the random plane wave: $\operatorname{Var}\ge cR^3$ at levels $\ell\ne0$ under a derivative condition on the mean component density \cite{BMM22}, so the variance is not of volume order there; $\operatorname{Var}\le cR^{(3d+1)/2}$ (i.e.\ $cR^{7/2}$ in the plane) at all levels for monochromatic random waves \cite[Corollary~2]{BMM25}. It is conjectured that $\operatorname{Var}\sim c(\ell)R^3$ outside a finite set of levels, at which the variance is of lower order \cite[Conjecture~2.22]{BMM22}, and asked whether $c(\ell)$ is proportional to $(\ell\nu'(\ell))^2$, where $\nu$ is the mean component density, and whether the fluctuations are Gaussian \cite[Questions~2.24 and~2.25]{BMM22}; for our answers see Theorem~A below. At the nodal level the literature has only $\operatorname{Var}\ge cR^\eta$ with a small unquantified $\eta>0$, proved by Nazarov--Sodin \cite{NS20} for nodal sets of Gaussian ensembles on $\mathbb S^2$ with local limits \cite[\S1]{BMM25}. Priya \cite[Theorem~1.6]{Pri26} proves concentration for the nodal count of the random plane wave, $\P(|N(R;F)/(\pi R^2)-c|>\varepsilon)\le Ae^{-a\varepsilon^{16}R}$, with the rate $R$ sharp; integrating gives $\operatorname{Var}N(R;F)\lesssim R^{4-1/8}$, which \cite{BMM25} superseded. For planar isotropic fields whose spectral density is unbounded at the origin, \cite[Theorem~2.7]{BMM22} with the proof of \cite[Corollary~1.19]{BMM18} gives $\operatorname{Var}\ge cR^2g(1/R)$, where $g(r)$ is the infimum of the spectral density over the disc of radius $2r$, at the levels $|\ell|>\sqrt2/\chi$ (see the credit for (8)). So, before our work, the order of $\operatorname{Var}N(R;F)$ for the random plane wave was known to lie between $R^\eta$ and $R^{7/2}$; our results give $c\,R$ from below and $C\,R^{5/2}$ from above at the nodal level (Section~Our progress). For the Gaussian free field on $\mathbb Z^d$, $d\ge3$, McAuley--Muirhead \cite[Theorem~1.4]{MM25} prove $\operatorname{Var}N_R(\ell)\sim\beta_{d,1}\mu'(\ell)^2R^{d+2}$ for the number $N_R(\ell)$ of clusters of $\{f>\ell\}$ and $\{f<\ell\}$ in a box of side $2R$, with density $\mu(\ell)$, at non-critical levels with $\mu'(\ell)\ne0$, which include all sufficiently large $|\ell|$ \cite[Lemma~4.2]{MM25} (smaller orders occur where $\mu'(\ell)=0$); this is the lattice analogue of the order $R^{2d-\alpha}$ with $\alpha=d-2$.
+\item \emph{Q2, short-range fields (answered).} Beliaev--McAuley--Muirhead \cite[Theorems~1.2--1.3]{BMM24}: if $f=q*W$ ($W$ white noise) with $q$ smooth and $\max_{|\alpha|\le2}|\partial^\alpha q(x)|\le c|x|^{-\beta}$ for some $\beta>9d$, then the number of components of $\{f\ge\ell\}$ or $\{f=\ell\}$ in the cube $[-R,R]^d$ satisfies $\operatorname{Var}/\operatorname{Vol}\to\sigma^2$ together with a central limit theorem, and $\sigma>0$ if $\int q>0$. For the Bargmann--Fock field this gives volume-order variance at every level, including the nodal one. For every field with $C^3$ paths and integrable covariance the limit $\sigma^2\ge0$ of $\operatorname{Var}/\operatorname{Vol}$ in cubes exists \cite[Theorem~3]{BMM25}. Whether it is always positive is Question~1 of \cite{BMM25}: ``At present we only know how to verify $\sigma^2>0$ for a restricted class of fields; for the answer (yes) see Theorem~B below.
+\item \emph{Q2, long-range fields (open).} For the random plane wave: $\operatorname{Var}\ge cR^3$ at levels $\ell\ne0$ under a derivative condition on the mean component density \cite{BMM22}, so the variance is not of volume order there; $\operatorname{Var}\le cR^{(3d+1)/2}$ (i.e.\ $cR^{7/2}$ in the plane) at all levels for monochromatic random waves \cite[Corollary~2]{BMM25}. It is conjectured that $\operatorname{Var}\sim c(\ell)R^3$ outside a finite set of levels, at which the variance is of lower order \cite[Conjecture~2.22]{BMM22}, and asked whether $c(\ell)$ is proportional to $(\ell\nu'(\ell))^2$, where $\nu$ is the mean component density, and whether the fluctuations are Gaussian \cite[Questions~2.24 and~2.25]{BMM22}; for our answers see Theorem~A below. At the nodal level the literature has only $\operatorname{Var}\ge cR^\eta$ with a small unquantified $\eta>0$, proved by Nazarov--Sodin \cite{NS20} for nodal sets of Gaussian ensembles on $\mathbb S^2$ with local limits \cite[\S1]{BMM25}. Priya \cite[Theorem~1.6]{Pri26} proves concentration for the nodal count of the random plane wave, $\P(|N(R;F)/(\pi R^2)-c|>\varepsilon)\le Ae^{-a\varepsilon^{16}R}$, with the rate $R$ sharp; integrating gives $\operatorname{Var}N(R;F)\lesssim R^{4-1/8}$, which \cite{BMM25} superseded. For planar isotropic fields whose spectral density is unbounded at the origin, \cite[Theorem~2.7]{BMM22} with the proof of \cite[Corollary~1.19]{BMM18} gives $\operatorname{Var}\ge cR^2g(1/R)$, where $g(r)$ is the infimum of the spectral density over the disc of radius $2r$, at the levels $|\ell|>\sqrt2/\chi$ (for excursion sets $\ell>\sqrt2/\chi$); here $\chi=-\sqrt3\,\partial_1^2K(0)/\sqrt{\partial_1^4K(0)}$, $K$ is the covariance, and levels are in units of the standard deviation. For the Cauchy covariances $(1+|x|^2)^{-a/2}$, $0<a<2$, this is the order $R^{4-a}$, which is exact by \cite[Corollary~2]{BMM25}. So, before our work, the order of $\operatorname{Var}N(R;F)$ for the random plane wave was known to lie between $R^\eta$ and $R^{7/2}$; our results give $c\,R$ from below and $C\,R^{5/2}$ from above at the nodal level (Section~Our progress). For the Gaussian free field on $\mathbb Z^d$, $d\ge3$, McAuley--Muirhead \cite[Theorem~1.4]{MM25} prove $\operatorname{Var}N_R(\ell)\sim\beta_{d,1}\mu'(\ell)^2R^{d+2}$ for the number $N_R(\ell)$ of clusters of $\{f>\ell\}$ and $\{f<\ell\}$ in a box of side $2R$, with density $\mu(\ell)$, at non-critical levels with $\mu'(\ell)\ne0$, which include all sufficiently large $|\ell|$ \cite[Lemma~4.2]{MM25} (smaller orders occur where $\mu'(\ell)=0$); this is the lattice analogue of the order $R^{2d-\alpha}$ with $\alpha=d-2$.
 \item \emph{What remains:} Q5; Q2 beyond short-range fields, in particular the order of the variance of the nodal component count of the random plane wave.
 \item \emph{Most recent confirmation of openness:} for Q5, \cite[\S1.5]{MRV23}: ``The most fundamental question still to be answered for planar Gaussian percolation is whether the nodal lines (i.e.\ the $\ell=0$ level lines) are bounded \ldots\ This is known in the case that $\kappa\ge0$, but not for several important examples such as the RPW.'' For Q2, \cite[\S1]{BMM25}: ``Outside of the short-range correlated fields covered by the result in [BMM24], the existing second-order results are limited to variance bounds which are mostly sub-optimal and apply only to planar fields.'' No later resolution was found (searches through December 2026).
 \end{itemize}
@@ -143,6 +143,71 @@ new as far as we can tell. That the second chaos dominates, and that it is the d
 vanishes for spherical harmonics of unit norm). A formula for the variance of the count in a box in terms of pairs of such critical points is \cite[Theorem~2]{BMM25}.
 
 \begin{quote}
+\textbf{Theorem B (Q2, every field whose spectral measure has an absolutely continuous part, in every dimension).} Let $d\ge2$, and let $F$ be a
+stationary centred Gaussian field on $\R^d$ with $C^3$ paths whose spectral measure is not singular with respect to Lebesgue measure. For
+$\ell\in\R$ let $N_{\mathrm{LS}}(R)$ and $N_{\mathrm{ES}}(R)$ be the numbers of connected components of $\{F=\ell\}$ and of $\{F\ge\ell\}$ that are
+contained in the open cube $(-R,R)^d$, or in the open ball $B(R)$.
+\begin{itemize}
+\item[(a)] \emph{Volume-order lower bound.} For every $\ell\in\R$, for $\star\in\{\mathrm{LS},\mathrm{ES}\}$ and for both kinds of domains there are
+$c>0$ and $R_0<\infty$ such that $\operatorname{Var}N_\star(R)\ge cR^d$ for all $R\ge R_0$. No decay of the covariance is assumed. The spectral
+measure may also have atoms and a singular part, and there is no condition on it near the origin.
+\item[(b)] \emph{Positivity of the limiting variance.} If in addition the covariance is integrable, then for the cube
+$\operatorname{Var}N_\star(R)=\sigma_\star^2(\ell)\,(2R)^d+o(R^d)$ by \cite[Theorem~3]{BMM25}, and $\sigma_\star^2(\ell)>0$ for every $\ell$ and
+$\star$. This answers Question~1 of \cite{BMM25} (``Is the constant $\sigma^2\ge0$ in Theorem~3 strictly positive in general?''): it is positive for
+every field in that theorem.
+\end{itemize}
+\end{quote}
+
+\noindent\emph{What is settled and what is open.} For the fields in (b) the variance in cubes is of exact volume order at every level, including the
+nodal one, as expected in Question~2. For balls, which \cite[Theorem~3]{BMM25} does not treat, we have the lower bound (a). If moreover $F$ has $C^4$ paths and
+$\sup_{|y-x|\le1}|K(y)|$ is integrable in $x$, where $K$ is the covariance function, then the count in the cube satisfies a central limit theorem
+\cite[Theorem~2.3]{McA26}, and by (b) the limit law is non-degenerate at every level. If the covariance is not integrable, the variance can be larger
+than the volume, see (9) and (10). Some condition on the spectral measure is necessary: if $d=2$ and it is carried by four points $\pm\xi_1$, $\pm\xi_2$,
+then almost surely no component of $\{F=0\}$ is bounded, and the variance is $0$ at the level $\ell=0$. Theorem~B says nothing about singular spectral
+measures, for instance those of plane waves.
+
+\smallskip\noindent\emph{Idea of the proof.} The method is that of (11) below. Here only a piece of the field with a square integrable covariance is
+resampled, and $\delta$ is a constant.
+\begin{itemize}
+\item \emph{Splitting.} The spectral measure contains a piece with a bounded density of compact support. So in law $F=\ell+\Phi+\delta g$, where $\Phi$
+and $g$ are independent, $g$ is a stationary field whose covariance $k$ is square integrable, and $\delta>0$ is a small constant.
+\item \emph{Marked points.} Condition on $\Phi$. Let $I$ be the set of the local maxima $p$ of $\Phi$ in the domain, at distance at least $1$ from its
+boundary, with a fixed standard shape and $\frac\delta2\le|\Phi(p)|\le\delta$. By the Kac--Rice formula and the support theorem $I$ has on average at least
+$c\,\delta R^d$ elements. When the value of $\Phi+\delta g$ at the maximum near $p$ passes from negative to positive values, a new small component
+appears.
+\item \emph{A second law.} Compare $g$ with $(1+\tau G)g$, $\tau=(\delta R^d)^{-1/2}$, where the operator $G$ depends on $\Phi$ only and is chosen such
+that the standard deviation of $g(p)$ changes by a relative amount of about $\pm\tau$ for most $p\in I$, with the sign for which the component at $p$
+becomes more likely. By construction the Hilbert--Schmidt norm of $\tau G$, and so the $\chi^2$-distance of the two laws, is bounded as long as $I$ has
+at most $K\delta R^d$ elements. That the standard deviations change as intended uses that the values $g(p)$ are almost uncorrelated on average: the mean
+of the sum of $k(p-q)^2$ over the pairs in $I$ is at most $C\delta^2R^d$.
+\item \emph{Counting with signs.} Along the straight path between the two fields the count changes only at critical points with value $0$, in the interior
+of the domain or on a smooth part of its boundary, each time by at most $1$, and at a local maximum by the sign of the derivative in time. By the
+Kac--Rice formula with signs the points near $I$ increase the conditional mean of the count by at least $c(\delta R^d)^{1/2}$, with errors that all carry
+the factor $\tau$; this is essential, because $\delta$ does not tend to $0$. The mean number of all other changes is at most
+$C\delta R^{d/2}+C\delta^{1/2}R^{d/2-1}$. For small $\delta$ and large $R$ the gain is larger, and the Hammersley--Chapman--Robbins inequality
+\cite{Ham50,CR51} gives (a).
+\item \emph{(b).} An integrable covariance has a continuous spectral density, which is not identically $0$. The other hypotheses of
+\cite[Theorem~3]{BMM25} (decay of the covariance and of its derivatives of order at most $2$, a spectral measure whose support contains an open set) then
+hold automatically.
+\end{itemize}
+A second, independent proof uses only the maxima $p$ of $\Phi$ with $-\delta\le\Phi(p)\le-\frac\delta2$ and replaces $g$ by $(1+\varepsilon B)g$, where
+$\varepsilon$ is of the order $(\delta R^d)^{-1/2}$ and $B$, $0\le B\le1$, is an operator on the Cameron--Martin space of $g$ that depends on $\Phi$. It makes the
+values $g(p)$ more variable, so that more of these maxima pass the level, and it is damped in the directions that matter at the other nearly critical points of
+$\Phi$; a trace inequality shows that its effect there is small.
+
+\noindent\emph{Novelty and credit for Theorem~B.}
+\begin{itemize}
+\item The existence of the limit in (b) and the question of its positivity are due to Beliaev--McAuley--Muirhead \cite{BMM25}. Positivity was known for
+$F=q*W$ ($W$ white noise) with rapidly decaying $q$ and $\int q\ne0$ (\cite[Theorem~1.3]{BMM24}; \cite[Theorem~5]{HLR24} at levels with fast decay of the
+connection probabilities) and, in the plane, for $\int K\ne0$ at levels where the mean density has a non-zero derivative \cite{BMM22}. For slowly decaying
+planar covariances \cite[Theorem~2.7]{BMM22} gives more than (a) at such levels. Our earlier results (4), (15) and, for $C^3$ paths, (3) and (8) are special cases.
+\item The comparison with a second law and the count of the changes along a path are those of \cite[\S2.3 and \S4]{BMM22}; there the second law is a shift of
+the level or, for the random plane wave, a change of the amplitude of the field.
+\item New as far as we can tell: (a) and (b) in this generality, the idea to resample only a piece of the field with a bounded spectral density, and the
+count with signs for a constant $\delta$. No values of the constants are given.
+\end{itemize}
+
+\begin{quote}
 \textbf{Partial result (Q2, random plane wave, nodal level): concentration.}
 
 Let $F$ be the random plane wave, normalized so that $\E F(x)F(y)=J_0(|x-y|)$. Let $N(R)$ be the number of components of
@@ -155,7 +220,7 @@ $R\ge1$ and $\varepsilon\in(0,1)$,
 \]
 More precisely, for every integer $m\ge3$ the exponent can be taken to be
 $c_m\varepsilon^{3+6/m}R/\log^5(e/\varepsilon)$.
-\item[(2)] \emph{Variance.} By integration, $\operatorname{Var}N(R)\le C_\gamma R^{10/3+\gamma}$ for every $\gamma>0$. This is superseded by Theorem~A.
+\item[(2)] \emph{Variance.} By integration, $\operatorname{Var}N(R)\le C_\gamma R^{10/3+\gamma}$ for every $\gamma>0$. This is superseded by (16).
 \end{itemize}
 (1) improves the concentration exponent $\varepsilon^{16}$ of \cite[Theorem~1.6]{Pri26}. The constants are not effective, and nothing is claimed at $\gamma=0$.
 \end{quote}
@@ -186,68 +251,6 @@ nodal count of the random plane wave in the literature.
 \item The architecture is Nazarov--Sodin's \cite{NS09}: stability of the count plus concentration of measure.
 \item The planar Gaussian framework (Cameron--Martin norm, isoperimetry, local comparison) is Priya's \cite{Pri26}.
 \item The local stability, the Hessian truncation and the multiplicity lemma are transplanted from N087.
-\end{itemize}
-
-\begin{quote}
-\textbf{Partial result (Q2, short-range white-noise fields in every dimension): volume-order variance with no sign condition.}
-
-Let $d\ge2$, let $W$ be white noise on $\R^d$, and let $F=q*W$, where $q\in C^3$, $q\not\equiv0$, and
-$|\partial^\alpha q(x)|\le A(1+|x|)^{-\beta}$ for all $x$ and all $|\alpha|\le3$, for some $A<\infty$ and $\beta>d$. There is
-no condition on $\int q$; $\int q=0$ is allowed. For a level $\ell\in\R$, let $N_{\mathrm{LS}}(R)$ and $N_{\mathrm{ES}}(R)$ be
-the numbers of connected components of $\{F=\ell\}$ and of $\{F\ge\ell\}$ contained in the open cube $(-R,R)^d$.
-\begin{itemize}
-\item[(3)] \emph{Volume-order lower bound.} For every $\ell\in\R$ and $\star\in\{\mathrm{LS},\mathrm{ES}\}$ there are $c>0$
-and $R_0<\infty$ such that $\operatorname{Var}N_\star(R)\ge cR^d$ for all $R\ge R_0$.
-\item[(4)] \emph{Positivity of the limiting variance.} If in addition $q\in C^4$ and the decay bound holds for $|\alpha|\le4$,
-then the limit $\sigma^2_\star(\ell)$ of $\operatorname{Var}N_\star$ divided by the volume, given by \cite[Theorem~3]{BMM25},
-is strictly positive for every $\ell$ and $\star$. So the variance is of exact volume order at every level, including the nodal
-one, and Question~1 of \cite{BMM25} (``Is the constant $\sigma^2\ge0$ in Theorem~3 strictly positive in general?'') has a
-positive answer for this class.
-\end{itemize}
-Examples with $\int q=0$: $q=\Delta(e^{-|x|^2/2})$, whose spectral density vanishes at the origin, and
-$q=\partial_1(e^{-|x|^2/2})$.
-\end{quote}
-
-\noindent\emph{Proof in brief of (3)--(4).} The scheme is that of \cite{BMM24}: split the white noise into independent pieces
-attached to disjoint boxes of a large fixed side $L$, bound $\operatorname{Var}N_\star(R)$ below by the sum over the boxes of
-the variances of the conditional expectations given a single piece, and show that a large value of one piece changes the count
-by order $L^d$. Their perturbation is a level shift, which needs $\int q\ne0$. Two new ingredients remove that condition.
-\begin{itemize}
-\item \emph{Plane-wave bump.} The piece attached to a box $Q$ is the coefficient of the normalized function
-$\mathbf 1_Q(y)\cos(\omega\cdot y)$, where $\hat q(\omega)\ne0$; such an $\omega$ exists for every $q\not\equiv0$. When the
-coefficient is large, the field on $Q$, away from a boundary layer of fixed width, is a large multiple of a plane wave
-$\cos(\omega\cdot x+\theta)$ up to a small relative error, and a plane wave has no compact level or excursion components.
-\item \emph{Tangency count.} A plane wave has many critical points, so the critical-point count used with the level shift fails.
-Instead, every compact component has a point where its normal is parallel to a fixed direction $v\perp\omega$. For the perturbed
-field such points are atypical, and a Kac--Rice bound makes their density exponentially small in the amplitude. So a large
-coefficient destroys the components inside $Q$ at small cost, while by the Gaussian support theorem the field has on average at
-least $cL^d$ components inside $Q$.
-\item \emph{Accounting.} Stratified Morse lemmas of \cite{BMM25}, with a non-degeneracy condition at the corners of the box that
-holds almost surely, bound the change of the count. The influence of the far field is of lower order for every $\beta>d$. Only
-first moments (Kac--Rice bounds) are used.
-\item \emph{(4).} The class of (4) satisfies the hypotheses of \cite[Theorem~3]{BMM25}: $C^3$ sample paths, decaying derivatives of
-the covariance, a spectral measure whose support contains an open set, and an integrable covariance. With their box
-$[-R/2,R/2]^d$, (3) gives $\sigma^2_\star(\ell)\ge c\,2^{-d}>0$.
-\end{itemize}
-There is a second, independent proof of (3) and (4), with a different local mechanism: resampling one coefficient
-of an exact Gaussian decomposition moves the value of an isolated, strongly concave local maximum of the background across $\ell$,
-which creates or destroys exactly one small component. The sign of $\int q$ plays no role there either.
-
-\noindent\emph{Novelty and credit for (3)--(4).}
-\begin{itemize}
-\item For $\int q=0$, (3) and (4) are new as far as we can tell. All earlier volume-order lower bounds for these counts assume
-$\int q\ne0$, equivalently a spectral density bounded below at the origin, which the level-shift mechanism behind them needs
-\cite{BMM22,BMM24,HLR24}; \cite{BMM25} leave the positivity of $\sigma^2$ open (their Question~1).
-\item For $\int q\ne0$ (the sign does not matter, since $q*W$ and $(-q)*W$ have the same law), positivity was known for
-$\beta>9d$ \cite[Theorem~1.3]{BMM24}. In the plane, \cite{BMM22}, with the arm-decay inputs of \cite{BMM20,MV20}, gives
-$\operatorname{Var}\ge cR^2$ for symmetric, positively correlated fields at the levels where the derivative of the mean-count
-constant is non-zero, which excludes the nodal level for the level-set count. The rest is new as far as we can tell: $d\ge3$
-with $d<\beta\le9d$, the remaining planar levels (including the nodal level for the level-set count), fields outside those
-classes, and $C^3$ kernels.
-\item The scheme (independent local pieces of the white noise, conditional expectations given one piece, and a large local
-perturbation) is Beliaev--McAuley--Muirhead's \cite{BMM24}, and McAuley--Muirhead \cite[Proposition~5.1]{MM25} is its discrete
-prototype for the Gaussian free field. The stratified Morse lemmas are from \cite{BMM25}. New as far as we can tell: the
-plane-wave bump, the tangency count and the accounting inequality for boxes.
 \end{itemize}
 
 \begin{quote}
@@ -314,78 +317,37 @@ planar framework of Priya \cite{Pri26}.
 \end{itemize}
 
 \begin{quote}
-\textbf{Partial result (Q2, long-range white-noise fields in every dimension): volume-order lower bound without an integrable covariance.}
+\textbf{Partial result (Q2, white-noise fields in every dimension); contained in Theorem B if the paths are $C^3$.}
 
 Let $d\ge2$, let $W$ be white noise on $\R^d$, and let $F=q*W$, where $q\in C^3$ is real, $q\not\equiv0$, and
-$|\partial^\alpha q(x)|\le A(1+|x|)^{-\beta}$ for all $x$ and all $|\alpha|\le3$, for some $A<\infty$ and $\beta>d/2$. Assume that for some
-$\omega\in\R^d\setminus\{0\}$ and some integer $k\ge1$ the distributional derivative $\tilde q:=(\omega\cdot\nabla)^{2k}q$ is a $C^3$ function with
-$|\partial^\alpha\tilde q(x)|\le A'(1+|x|)^{-\beta'}$ for all $|\alpha|\le3$, for some $A'<\infty$ and $\beta'>d$, and that
-$\hat q(\omega):=(-1)^k|\omega|^{-4k}\,\widehat{\tilde q}(\omega)\ne0$ (this is the value at $\omega$ of the continuous representative of $\hat q$ off the
-hyperplane $\omega^\perp$). For $\beta\le d$ the covariance need not be integrable; for $\beta>d$, (8) is contained in (3). Let $N_{\mathrm{LS}}(R)$ and $N_{\mathrm{ES}}(R)$ be as in (3).
+$|\partial^\alpha q(x)|\le A(1+|x|)^{-\beta}$ for all $x$ and all $|\alpha|\le3$, for some $A<\infty$ and $\beta>d/2$. Let $N_{\mathrm{LS}}(R)$ and
+$N_{\mathrm{ES}}(R)$ be the counts of Theorem~B in the open cube $(-R,R)^d$. The spectral density of $F$ is a multiple of $|\hat q|^2$, so Theorem~B
+applies as soon as the paths of $F$ are $C^3$, in particular if $q\in C^4$ and the bound holds for $|\alpha|\le4$. The assumption on $q$ guarantees only
+$C^2$ paths. Under it we have:
 \begin{itemize}
-\item[(8)] \emph{Volume-order lower bound for long-range fields.} For every $\ell\in\R$ and $\star\in\{\mathrm{LS},\mathrm{ES}\}$ there are $c>0$
-and $R_0<\infty$ such that $\operatorname{Var}N_\star(R)\ge cR^d$ for all $R\ge R_0$.
+\item[(3)] If $\beta>d$, then for every $\ell\in\R$ and $\star\in\{\mathrm{LS},\mathrm{ES}\}$ there are $c>0$ and $R_0<\infty$ such that
+$\operatorname{Var}N_\star(R)\ge cR^d$ for all $R\ge R_0$. There is no condition on $\int q$.
+\item[(4)] The positivity of the limiting variance for $\beta>d$, $q\in C^4$ (with the bound for $|\alpha|\le4$) is contained in Theorem~B.
+\item[(8)] The bound of (3) holds for every $\beta>d/2$ if for some $\omega\in\R^d\setminus\{0\}$ and some integer $k\ge1$ the distributional derivative
+$\tilde q:=(\omega\cdot\nabla)^{2k}q$ is a $C^3$ function with $|\partial^\alpha\tilde q(x)|\le A'(1+|x|)^{-\beta'}$ for all $|\alpha|\le3$, for some
+$A'<\infty$ and $\beta'>d$, and $\widehat{\tilde q}(\omega)\ne0$.
 \end{itemize}
-The same bound holds for the numbers of components contained in the open ball $B(R)$, as in Q2, both under these hypotheses and under those
-of (3). The hypothesis on $\tilde q$ holds, with $\beta'=\beta+2k$, at every $\omega\ne0$ where the continuous representative of $\hat q$ off the
-origin does not vanish, if $q\in C^{2k+3}$, $|\partial^\alpha q(x)|\le A(1+|x|)^{-\beta-|\alpha|}$ for $|\alpha|\le2k+3$, and $2k>d-\beta$. Examples:
-$q=(1+|x|^2)^{-\beta/2}$ with $d/2<\beta\le d$, whose covariance decays like $|x|^{d-2\beta}$ (like $|x|^{-d}\log|x|$ if $\beta=d$); and the Cauchy
-covariances $K(x)=(1+|x|^2)^{-a/2}$, $0<a<d$, realized by $\hat q=\hat K^{1/2}$, for which, together with \cite[Corollary~2]{BMM25},
-\[
-cR^d\le\operatorname{Var}N_\star(R)\le CR^{2d-a}\qquad(R\ge R_0)
-\]
-at every level and for both counts. More generally, $(\omega\cdot\nabla)^{2k}$ may be replaced by any operator $P(\partial)$ with $P$ a real
-polynomial and $P(i\omega)\ne0$, with $\hat q(\omega):=\widehat{\tilde q}(\omega)/P(i\omega)$ and $\omega=0$ allowed. This covers, for instance,
-$q=(1+|x|^2)^{-\beta/2}\sum_{m=1}^n\cos(\eta_m\cdot x)$ with $d/2<\beta\le d$ and frequencies $\eta_m$ spanning $\R^d$, for which no directional
-derivative works.
+Both bounds also hold for the numbers of components contained in the open ball $B(R)$. Examples for (8): $q=(1+|x|^2)^{-\beta/2}$ with
+$d/2<\beta\le d$, and the Cauchy covariances $K(x)=(1+|x|^2)^{-a/2}$, $0<a<d$, for which, together with \cite[Corollary~2]{BMM25},
+$cR^d\le\operatorname{Var}N_\star(R)\le CR^{2d-a}$ at every level and for both counts.
 \end{quote}
 
-\noindent\emph{Proof in brief of (8).} The scheme of (3) is kept. Two of its steps use $q\in L^1$ or $\beta>d$, and both are repaired by moving
-derivatives from the bump onto $q$.
-\begin{itemize}
-\item \emph{Derivative bump.} The piece attached to a box $Q$ is the coefficient of the normalized function
-$(\omega\cdot\nabla)^{2k}\bigl[\vartheta_Q(y)\cos(\omega\cdot y)\bigr]$, where $\vartheta_Q$ is a smooth window equal to $1$ on $Q$ minus a layer of width $1$.
-The response of the field to this coefficient is a multiple of $\tilde q*(\vartheta_Q\cos(\omega\cdot\,))$. So it decays like $\tilde q$, which is
-integrable, although $q$ is not. Where the window equals $1$, away from a boundary layer of fixed width, it is a multiple of the plane wave
-$\cos(\omega\cdot x+\theta)$ with amplitude proportional to $|\hat q(\omega)|$, up to a small relative error.
-\item \emph{Far field.} In (3) the influence of the boundary of the cube was bounded using the decay of $q$, which needs $\beta>d-1$; this fails for
-$d\ge3$ and $\beta\le d-1$. With the derivative bump it is bounded by the decay of $\tilde q$.
-\item \emph{Everything else needs only $\partial^\alpha q\in L^2$.} The regularity and non-degeneracy of the field, the stratified Morse lemmas, the
-tangency count, the Kac--Rice bounds and the accounting are unchanged. The Gaussian support theorem still yields, on average, at least $cL^d$
-components inside $Q$: the Cameron--Martin space is dense because the Fourier transform of a compactly supported measure is real-analytic, and
-$\hat q\ne0$ on a set of positive measure.
-\item \emph{Ball.} For $B(R)$ the two stratified Morse lemmas of \cite{BMM25} used for boxes are replaced by versions for the ball: Morse continuity
-via a flow tangent to the spheres near $\partial B(R)$, and a direct count of the components near a single critical point (after making the
-function exactly quadratic there).
-\end{itemize}
-There is a second, independent proof of (8), for boxes and for the ball: its bump applies the derivatives to a fixed
-compactly supported function, and it replaces the stratified Morse lemmas by its own flow-isotopy and local-change lemmas.
-
-\noindent\emph{Novelty and credit for (8).}
-\begin{itemize}
-\item For $d\ge3$, (8) is new as far as we can tell. We found no proof of a lower bound of any polynomial order for the variance of these
-counts for a stationary Gaussian field on $\R^d$ with non-integrable covariance. The survey paragraph \cite[\S1.1]{McA26} states
-$c_1R^{2d-\alpha}\le\operatorname{Var}\le c_2R^{2d-\alpha}$ in every dimension for covariances decaying like $|x|^{-\alpha}$, $0<\alpha<d$, citing
-\cite{BMM22,BMM25}; but the lower bound there is that of \cite{BMM22}, which is planar, and \cite[\S1]{BMM25} note that outside the
-short-range case the known variance bounds ``apply only to planar fields''. In $d\ge3$ the only long-range results we found are for
-lattice fields: \cite[Theorems~1.4 and~1.10]{MM25} prove variance of order $R^{d+2}$ for the Gaussian free field on $\mathbb Z^d$, and a
-lower bound of this order for lattice fields with an independent i.i.d.\ component, at levels where the derivative of the cluster density
-is non-zero (see the credit for (9)).
-\item In the plane, \cite[Theorem~2.7]{BMM22} gives the stronger bound $\operatorname{Var}\ge cR^2g(1/R)$, where $g(r)$ is the infimum of the
-spectral density over the disc of radius $2r$ (about $R^{4-\alpha}$ when the covariance decays like $|x|^{-\alpha}$), under a spectral singularity
-at the origin or four-arm decay, at levels where a one-sided Dini derivative of the mean-count constant is non-zero. For isotropic fields
-(under the mild non-degeneracy conditions of \cite{BMM18}) this level condition holds for excursion sets at $\ell>\sqrt2/\chi$ and for level
-sets at $|\ell|>\sqrt2/\chi$, where $\chi=-\sqrt3\,\partial_1^2K(0)/\sqrt{\partial_1^4K(0)}$ and levels are in units of the standard deviation:
-the proof of \cite[Corollary~1.19]{BMM18} bounds the upper right Dini derivative of the mean-count constant by a negative number there. So
-for $q=(1+|x|^2)^{-\beta/2}$ with $1<\beta\le2$ and for the Cauchy fields with $0<a<2$, whose spectral densities blow up at the origin, these
-two published results already give variance at least of order $R^{6-2\beta}$ ($R^2\log^2R$ if $\beta=2$), resp.\ $R^{4-a}$, at these levels;
-with \cite[Corollary~2]{BMM25} this is the exact order for the Cauchy fields and for $\beta<2$. In the plane, for kernels whose covariance is not integrable, (8) is new as far as we can
-tell at the other levels, including the nodal level of the level-set count (\cite{BMM20} adds excursion levels near $0$ only for isotropic fields
-with $\chi\ge1$ under further conditions, and both examples have $\chi<1$), and for kernels that are not isotropic or whose spectral density
-is bounded near the origin, such as $q=\cos(\eta\cdot x)(1+|x|^2)^{-\beta/2}$ with $1<\beta\le2$.
-\item The scheme is that of (3) and \cite{BMM24}. New as far as we can tell: the derivative bump, and the observation that every other step
-needs only $q\in L^2$.
-\end{itemize}
+\noindent\emph{Method of (3) and (8).} These proofs differ from those of Theorem~B. The scheme is that of \cite{BMM24}, with
+\cite[Proposition~5.1]{MM25} as its discrete prototype: split the white noise into independent pieces attached to disjoint boxes of a large fixed side $L$,
+bound the variance from below by the sum of the variances of the conditional expectations given a single piece, and show that a large value of one piece
+changes the count by order $L^d$. In \cite{BMM24} the perturbation is a level shift, which needs $\int q\ne0$. Here it is, inside the box, a large multiple of a
+plane wave $\cos(\omega\cdot x+\theta)$ with $\hat q(\omega)\ne0$. A plane wave has no compact level or excursion components, so the components inside the box
+disappear, and by the Gaussian support theorem there are on average at least $cL^d$ of them (the Cameron--Martin space is dense, since $\hat q\ne0$ on a set of
+positive measure). The cost is bounded by a Kac--Rice count of the points of the level set at which the normal is parallel to a fixed direction $v\perp\omega$,
+by the stratified Morse lemmas of \cite{BMM25} at the boundary of the box (replaced by versions for the sphere in the case of balls), and by a lemma on the jump of
+the count at several critical points. For (8) the derivatives $(\omega\cdot\nabla)^{2k}$ are put on the bump, so that the response of the field decays like
+$\tilde q$, which is integrable, and not like $q$. There is a second, independent proof of (3) and of (8). New as far as we can tell are the plane-wave bump, its
+derivative form, and the count of tangencies.
 
 \begin{quote}
 \textbf{Partial result (Q2, long-range white-noise fields in every dimension): variance of order $R^{2d-\alpha}$ at levels where the mean density has a non-zero one-sided Dini derivative.}
@@ -567,8 +529,8 @@ all sufficiently large $|\ell|$, so that at all these levels \cite[Theorem~1.4]{
 $\operatorname{Var}N_R(\ell)\sim\beta_{d,1}\mu'(\ell)^2R^{d+2}$ (notation as in the credit for (9)); this includes $\alpha=d-2\ge2$. The
 reason is the same as in (b): given that the field has a high value at a site, the site is a local maximum with probability close to $1$.
 \item In the plane, (a) follows from the identities of \cite[Theorem~1.9]{BMM18}, and \cite[Corollary~1.19]{BMM18} is proved in this way: for
-isotropic fields both mean densities are strictly decreasing at the levels $\ell>\sqrt2/\chi$ (with $\chi$ and the unit of level as in the
-credit for (8)). This threshold is much better than $\ell_*$: for the Bargmann--Fock field it is $\sqrt2$, lowered to $1.03$ in
+isotropic fields both mean densities are strictly decreasing at the levels $\ell>\sqrt2/\chi$ (with $\chi$ and the unit of level as in
+Section~\ref{sec:prev}). This threshold is much better than $\ell_*$: for the Bargmann--Fock field it is $\sqrt2$, lowered to $1.03$ in
 \cite[Proposition~2.21]{BMM20}, while $\ell_*\approx7.7$. So for planar isotropic fields (c) is (9), or \cite[Theorem~2.7]{BMM22} (for $C^3$
 paths and a spectral density bounded below near the origin), combined with \cite[Corollary~1.19]{BMM18}.
 \item The strategy is that of \cite{BMM18,BMM22}: Morse theory and the Kac--Rice formula give the sign of the derivative of the mean density,
@@ -649,13 +611,9 @@ R^2\,|\nu(1+\varepsilon b)-\nu(1)|\le CR+C\,e^{CR\varepsilon^2}\bigl(\operatorna
 So if $\liminf_{\varepsilon\to0+}\varepsilon^{-2}|\nu(1+\varepsilon b)-\nu(1)|>0$ for one $b$, then $\operatorname{Var}N(R;F_1)\ge cR^2$ for all
 large $R$. This hypothesis is open. In numerical experiments with $0.5\le\varepsilon\le0.95$ the difference $4\pi(\nu(1+\varepsilon b)-\nu(1))$ is
 close to $-0.028\,\varepsilon^2$, $-0.015\,\varepsilon^2$ and $0.006\,\varepsilon^2$ for $b=\cos2\theta$, $\cos4\theta$ and $\cos6\theta$.
-\item[(15)] \emph{Spectral densities, every level: at least order $R^2$.} Let $F$ be a centred stationary Gaussian field on
-$\R^2$ whose spectral measure has a density $\rho$, let the distribution $\xi\cdot\nabla\sqrt\rho$ be a function, and let
-\[
-\int_{\R^2}(1+|\xi|^{10})\bigl(\rho+(\xi\cdot\nabla\sqrt\rho)^2\bigr)\,d\xi<\infty .
-\]
-Then for every $\ell\in\R$ there are $c>0$ and $R_0$ such that the number of components of $\{F=\ell\}$ contained in the disc $B(R)$ has variance at
-least $cR^2$ for $R\ge R_0$. The same holds for the components of $\{F\ge\ell\}$.
+\item[(15)] \emph{Spectral densities.} For planar fields whose spectral measure has a density $\rho$ such that $\xi\cdot\nabla\sqrt\rho$ is a function and
+$\int_{\R^2}(1+|\xi|^{10})\bigl(\rho+(\xi\cdot\nabla\sqrt\rho)^2\bigr)\,d\xi<\infty$ the lower bound $cR^2$ in discs, at every level and for both counts, is contained in
+Theorem~B. For these fields there is a different proof, sketched below.
 \end{itemize}
 The fields $F_a$ satisfy all assumptions of Theorem~1 of \cite{Sod16}. So by (13) these assumptions do not imply a variance of volume order,
 not even at the nodal level; at levels $\ell\ne0$ this was known for the random plane wave \cite{BMM22}. For squares in place of discs,
@@ -684,15 +642,12 @@ by a small multiple of $R$ only.
 
 \noindent\emph{Novelty and credit for (13)--(15).}
 \begin{itemize}
-\item (13), (14), and (15) in this generality, are new as far as we can tell.
+\item (13) and (14) are new as far as we can tell.
 \item The strategy is that of \cite{BMM22}: change a parameter on which the mean count depends, and bound the distance of the two laws; also the
 observation that about $R$ Gaussian variables determine a plane wave in $B(R)$ and that this gives the order $R^3$ is theirs. Their parameter is the level (for the
 plane wave a level $\ell\ne0$ is changed by multiplying the field by a constant), and they use the total variation distance. Here the parameter is
 the spectral measure.
 \item The estimate $\E N=\nu\pi R^2+O(R)$, the continuity of $\nu$, and measures with $\nu=0$ are due to Kurlberg and Wigman \cite{KW18}.
-\item (15) needs no decay of the kernel $q$ in $F=q*W$. It is restricted to the plane, and it does not cover spectral densities with a jump in the
-radial direction, for instance the uniform measure on a disc or an annulus. It contains (3) in the plane for discs and kernels with six
-derivatives, and the first two examples given for (8).
 \end{itemize}
 
 \begin{quote}
@@ -727,11 +682,12 @@ By (14), a non-zero second variation of $\nu(a)$ at $a=1$ would give the lower b
 \item For the waves $F_a$ in (13), the order of the variance; it is at least $R^3$, and for squares at most $R^{7/2}$.
 \item For the random plane wave at the levels $\ell\ne0$, the upper tail of $N_\ell(R)$ at speed $R$; by the example after
 (7), the cell-by-cell bounds behind (1) cannot give it.
-\item For long-range white-noise fields, the order of the variance. When the covariance is regularly varying with index $\alpha<d$, (10) gives a
-lower bound of order $R^{2d-\alpha}L(R)$ for the level-set count at every level $|\ell|>\ell_*$ and for the excursion-set count at every level
+\item For the fields in Theorem~B(b), the asymptotics of the variance in balls (the theorem of \cite{BMM25} is about boxes).
+\item For the fields of Theorem~B whose covariance is not integrable, the order of the variance; in general we only have the lower bound $cR^d$. For
+white-noise fields whose covariance is regularly varying with index $\alpha<d$, (10) gives a lower bound of order $R^{2d-\alpha}L(R)$ for the level-set count at every level $|\ell|>\ell_*$ and for the excursion-set count at every level
 $\ell>\ell_*$; for $\alpha<2$, (9) gives it on sets of levels of positive measure in every half-line. Under the additional hypotheses of (9) this
 is the exact order. Open: the remaining levels, including the nodal level of the level-set count and the low levels of the excursion-set
-count; there, for $\alpha\ge2$ (possible for $d\ge3$) and fields on $\R^d$, only (8) and the upper bounds of \cite{BMM25} are known, although for
+count; there, for $\alpha\ge2$ (possible for $d\ge3$) and fields on $\R^d$, only Theorem~B, (8) and the upper bounds of \cite{BMM25} are known, although for
 the lattice Gaussian free field ($\alpha=d-2$) the order $R^{d+2}=R^{2d-\alpha}$ is proved in \cite{MM25} at every non-critical level with
 $\mu'(\ell)\ne0$. Also open in $d\ge3$: a good threshold ($\ell_*$ is crude).
 \item Q5.
@@ -739,7 +695,7 @@ $\mu'(\ell)\ne0$. Also open in $d\ge3$: a good threshold ($\ell_*$ is crude).
 
 The proofs in this section were generated using Grok Bot using Grok Build.
 
-{\raggedright\noindent Audit records: Theorem~A: \texttt{targets/level-count-clt/AUDIT.md}; items (1)--(2): \texttt{targets/plane-wave-variance/AUDIT.md}; items (3)--(4):
+{\raggedright\noindent Audit records: Theorem~A: \texttt{targets/level-count-clt/AUDIT.md}; Theorem~B: \texttt{targets/nodal-variance-lower/AUDIT.md}, part~F; items (1)--(2): \texttt{targets/plane-wave-variance/AUDIT.md}; items (3)--(4):
 \texttt{targets/whitenoise-variance-lower/AUDIT.md}; items (5)--(7): \texttt{targets/plane-wave-level/AUDIT.md}; item (8):
 \texttt{targets/whitenoise-longrange/AUDIT.md}; item (9): \texttt{targets/longrange-variance-order/AUDIT.md}; item (10):
 \texttt{targets/highlevel-variance-order/AUDIT.md}; items (11)--(15): \texttt{targets/nodal-variance-lower/AUDIT.md}; item (16):
@@ -755,7 +711,6 @@ The proofs in this section were generated using Grok Bot using Grok Build.
 \bibitem{BMM20} D.~Beliaev, M.~McAuley, S.~Muirhead, \emph{Smoothness and monotonicity of the excursion set density of planar Gaussian fields}, Electron.\ J.\ Probab.\ \textbf{25} (2020), paper no.~93, 1--37. DOI~10.1214/20-EJP470; arXiv:1905.09759.
 \bibitem{BMM18} D.~Beliaev, M.~McAuley, S.~Muirhead, \emph{On the number of excursion sets of planar Gaussian fields}, Probab.\ Theory Related Fields \textbf{178} (2020), no.~3--4, 655--698. DOI~10.1007/s00440-020-00984-9; arXiv:1807.10209.
 \bibitem{McA26} M.~McAuley, \emph{Limit theorems for non-local functionals of smooth Gaussian fields via quasi-association}, arXiv:2601.04002 (2026).
-\bibitem{MV20} S.~Muirhead, H.~Vanneuville, \emph{The sharp phase transition for level set percolation of smooth planar Gaussian fields}, Ann.\ Inst.\ Henri Poincar\'e Probab.\ Stat.\ \textbf{56} (2020), no.~2, 1358--1390; arXiv:1806.11545.
 \bibitem{HLR24} C.~Hirsch, R.~Lachi\`eze-Rey, \emph{Functional central limit theorem for topological functionals of Gaussian critical points}, Ann.\ Appl.\ Probab.\ \textbf{36} (2026), no.~5, 4430--4464. DOI~10.1214/26-AAP2333; arXiv:2411.11429.
 \bibitem{MM25} M.~McAuley, S.~Muirhead, \emph{Limit theorems for the number of sign and level-set clusters of the Gaussian free field}, arXiv:2501.14707 (v2, 2026).
 \bibitem{Gas25} L.~Gass, \emph{Spectral criteria for the asymptotics of local functionals of Gaussian fields and their application to nodal volumes and critical points}, preprint, 2025, arXiv:2501.07356.

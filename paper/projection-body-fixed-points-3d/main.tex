@@ -40,7 +40,7 @@
 \keywords{Projection body, zonoid, fixed point, prism, surface area measure, cone-volume measure, random triangle, Shannon entropy, de Bruijn--Erd\H{o}s theorem}
 
 \begin{abstract}
-Let $\Pi K$ be the projection body of a convex body $K$. Fish, Nazarov, Ryabogin and Zvavitch pointed out that the description of all fixed points of $\Pi$, up to linear maps, is open. We show that a convex body $K\subset\R^3$ with $\Pi^2K=cK$ for some $c>0$ is a linear image of a prism $C\times[-1,1]$, where $C=-C$ is a planar convex body, or it is strictly convex and smooth. In the second case $\Pi K$ is strictly convex and smooth, too, and the surface area measures of $K$ and $\Pi K$ vanish on every great circle and have full support. The result applies to all $K\subset\R^3$ with $\Pi K=TK$, $T\in\GL(3)$. For polytopes this is a theorem of Weil; here nothing is assumed about the faces of $K$. The proof compares two random triangles in the projective plane, in which vertices and sides have the same laws, namely the normalised cone-volume measures of $K$ and $\Pi K$. One of the two inequalities that we use is an entropy analogue of the theorem of de Bruijn and Erd\H{o}s on the number of lines determined by $n$ points. For the equation $\Pi K=TK$ we also give a normal form in all dimensions. It remains open whether every strictly convex solution in $\R^3$ is an ellipsoid.
+Let $\Pi K$ be the projection body of a convex body $K$. Fish, Nazarov, Ryabogin and Zvavitch pointed out that the description of all fixed points of $\Pi$, up to linear maps, is open. We show that every convex body $K\subset\R^3$ with $\Pi^2K=cK$ for some $c>0$ is either a linear image of a prism $C\times[-1,1]$, where $C=-C$ is a planar convex body, or strictly convex and smooth. In the second case $\Pi K$ is strictly convex and smooth, too, and the surface area measures of $K$ and $\Pi K$ vanish on every great circle and have full support. The result applies to all $K\subset\R^3$ with $\Pi K=TK$, $T\in\GL(3)$. For polytopes this is a theorem of Weil; here nothing is assumed about the faces of $K$. The proof compares two random triangles in the projective plane, in which vertices and sides have the same laws, namely the normalised cone-volume measures of $K$ and $\Pi K$. One of the two inequalities that we use is an entropy analogue of the theorem of de Bruijn and Erd\H{o}s on the number of lines determined by $n$ points. For the equation $\Pi K=TK$ we also give a normal form in all dimensions. It remains open whether every strictly convex solution in $\R^3$ is an ellipsoid.
 \end{abstract}
 
 \maketitle
@@ -122,11 +122,11 @@ Let $K\subset\R^3$ be a convex body with $\Pi K=TK$ for some $T\in\GL(3)$, and s
 
 \emph{Finitely many atoms.} For $\Pi K=TK$ in $\R^3$ the conclusion that $K$ is a prism or strictly convex was proved in \cite[Theorem~A]{Iv1} under the assumption that $S_{\Pi K}$ has finitely many atoms, that is, $\Pi K$ has finitely many two-dimensional faces. That proof used computer-generated certificates for the insolvability of polynomial systems. Theorem~\ref{thm:main} contains Theorems A, A$'$ and B of \cite{Iv1}.
 
-\emph{The constant.} Every solution of \eqref{eq:P2} is a zonoid. Saroglou \cite[Theorems~1.2 and 1.4]{Sar15} proved that $6|K|\le c\le8|K|$ for $d=3$, with $c=8|K|$ only for prisms. So $c<8|K|$ in case (b).
+\emph{The constant.} Every solution of \eqref{eq:P2} is a zonoid. Saroglou \cite[Theorems~1.2 and 1.4]{Sar15} proved that $6|K|\le c\le8|K|$ for $d=3$, with $c=8|K|$ only for prisms. So $c<8|K|$ in case (b). As $c=|\Pi K|/|K|$ by \eqref{eq:D}, Petty's conjectured inequality, which is proved for $d=3$ in the unrefereed preprint \cite{CFLXX26}, would give $c\ge\frac{3\pi^2}4|K|$, with equality only for ellipsoids.
 
 \emph{Bodies of revolution, and bodies near the ball.} For every $d\ge3$ the bodies of revolution that satisfy \eqref{eq:P2} are exactly the ellipsoids of revolution and the circular cylinders with centre at the origin \cite[Theorem~3]{Iv2}. Near the ball, in suitable norms of the curvature function or of the support function, ellipsoids are the only solutions, by theorems of Saroglou and Zvavitch \cite{SZ17} and of Ivaki \cite{Iva18}; for related Minkowski valuations see \cite{OMS21}.
 
-\emph{Intersection bodies.} For the intersection body operator $I$ and $d\ge3$, the equation $I^2K=cK$ holds only for ellipsoids \cite{MSY25}. There is nothing like the prisms in that case.
+\emph{Intersection bodies.} For the intersection body operator $I$ and $d\ge3$, the equation $I^2K=cK$ holds only for ellipsoids \cite{MSY25}; for related operators see the unrefereed preprint \cite{LT26}. Nothing corresponds to the prisms there.
 
 As far as we know, Theorem~\ref{thm:main} and Corollaries \ref{cor:FP} and \ref{cor:rot} are new. Theorem~\ref{thm:entropy} and Proposition~\ref{prop:normal} are elementary; we have not found them in the literature.
 
@@ -558,11 +558,13 @@ For the prisms $K'=C\times[-t,t]$ the formula of Section~\ref{sec:facts} shows $
 \subsection*{Acknowledgments}
 The proofs in this paper were generated using Grok Bot using Grok Build.
 
-\begin{thebibliography}{BLYZ13}
+\begin{thebibliography}{CFLXX26}
 
 \bibitem[AIM]{AIM} American Institute of Mathematics, \emph{Fourier analytic methods in convex geometry}, problem list, \url{http://aimpl.org/fourierconvex/1/}.
 
 \bibitem[BLYZ13]{BLYZ13} K.~J.~B\"or\"oczky, E.~Lutwak, D.~Yang and G.~Zhang, \emph{The logarithmic Minkowski problem}, J. Amer. Math. Soc. \textbf{26} (2013), no.~3, 831--852.
+
+\bibitem[CFLXX26]{CFLXX26} S.~Chen, Y.~Feng, Y.~Li, D.~Xi and L.~Xu, \emph{Petty's conjectured projection inequality in dimension three}, preprint, 2026, \url{https://doi.org/10.5281/zenodo.21828435}.
 
 \bibitem[CT06]{CT06} T.~M.~Cover and J.~A.~Thomas, \emph{Elements of Information Theory}, 2nd ed., Wiley-Interscience, Hoboken, NJ, 2006.
 
@@ -575,6 +577,8 @@ The proofs in this paper were generated using Grok Bot using Grok Build.
 \bibitem[Iv2]{Iv2} Curated by Paata Ivanisvili, \emph{The fifth and eighth Busemann--Petty problems and fixed points of the projection body operator for bodies of revolution}, preprint, 2026.
 
 \bibitem[Iva18]{Iva18} M.~N.~Ivaki, \emph{A local uniqueness theorem for minimizers of Petty's conjectured projection inequality}, Mathematika \textbf{64} (2018), no.~1, 1--19.
+
+\bibitem[LT26]{LT26} Y.~Lin and Z.~Tang, \emph{Fixed and periodic shapes of bi-dual intersection operators with integer indices}, preprint, 2026, arXiv:2611.23812.
 
 \bibitem[MSY25]{MSY25} E.~Milman, S.~Shabelman and A.~Yehudayoff, \emph{Fixed and periodic points of the intersection body operator}, Invent. Math. \textbf{241} (2025), no.~2, 509--558; arXiv:2408.08171.
 

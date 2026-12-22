@@ -4,7 +4,7 @@ Curated by Paata Ivanisvili
 
 - Problem N138, target mps-critical-length. Continues `constructor_A.md` (audited text md5 5a90e1890826f518d6e17c2c7e096356, with the recorder's
   errata appended) and `constructor_A2.md` (md5 3f5d3ff121896d91c6cd0200e65cef79). Neither file is changed here.
-- Started 02:24 PT, first complete version 03:20 PT, 22 December 2026. **Status: PARTIAL for N138. Theorem 7 and Corollaries 8–12 proved
+- Started 02:24 PT, first complete version 03:07 PT, 22 December 2026. **Status: PARTIAL for N138. Theorem 7 and Corollaries 8–12 proved
   [own check only, not audited].**
 
 Notation. e(x) = e^{2πix}; weights are 1/rank, ranks counted from the smallest frequency; D⁺(Λ) = lim_{r→∞} sup_x #(Λ∩[x,x+r])/r (upper
@@ -41,8 +41,8 @@ uniform density); a set is separated if inf |λ-λ'| > 0 over λ ≠ λ'; κ = 2
 > Z). Then ∫_{-1/2}^{1/2}|Σ_{λ_j∈Λ}a_je(λ_jt)|dt ≥ c(R_0, θ, K) Σ|a_j|/j. (More generally R may be any part with
 > Σ_{λ_j∈R}|a_j|/j ≤ C_R∫_I|f| for all a; for runs C_R ≤ 260.1K by Corollary E of the paper.)
 
-So the open part of N138 now has two features at once: arbitrarily long stretches of gaps arbitrarily close to 1, and more of them
-than boundedly many lattice runs.
+Together, Corollaries 10 and 12 reduce N138 to sets that are not, for fixed R_0, θ, K, a union of a set as in Corollary 10 and at most K
+lattice runs. (By Corollary I of the paper, the slowly drifting runs of that corollary may be used in place of lattice runs, with 272.68K.)
 
 ## 2. Proof of Theorem 7
 
@@ -96,6 +96,10 @@ D := γ2^{m-1} > γk/4. By (2.3) and Σ_{J_l}1/j ≤ 1, |p_l^♯(λ_k+n/T)| ≤ 
 Σ|a_k|/(2k) ≤ Re∫_IFf dt ≤ (eA_0/ε)∫_I|f|dt, that is
   ∫_I|f|dt ≥ c Σ_k|a_k|/k,   c := ε/(2eA_0),  ε = min{1, 1/(2C_1)}.   ∎                                                             (2.9)
 
+*Monotonicity.* With γ from Step 0, c is non-decreasing in A: 1/(A_0A) = (ρ/A)^{1/2}/b_0 decreases, (TA)^{-1/2}/A_0 = (ρ/T)^{1/2}/b_0 is
+constant, W and γ^{-3/2} decrease as γ grows, and 1/A_0 increases. So one lower bound for the constants A of a class of sets gives one
+constant c for the whole class; this is used in Corollaries 9, 10 and 12.
+
 *Where the length is used.* Only through (7.1): the window and the diagonal dominance of Nazarov's proof are replaced by the exact
 biorthogonal functions (2.2), and the convolution with g localizes their spectrum without disturbing exactness.
 
@@ -136,17 +140,18 @@ Corollary 9; for K lattice runs C_R ≤ 260.1K. ∎
 
 ## 4. What is left of N138
 
-By Corollary 10, a proof of C(1) > 0 is only needed for sets with arbitrarily long stretches of gaps close to 1, and by Corollary 12 only if
-these stretches are not (a sub-critical set plus) boundedly many lattice runs. The simplest open case remains the dyadic chains of
-Question 9.2 of the paper: runs of length 2^i in cosets θ_i + Z.
+Near-minimizing sets must contain, for every M and δ, stretches of M consecutive gaps < 1+δ, and must not be covered by a sub-critical
+set plus boundedly many (possibly slowly drifting) runs. The simplest open case remains the dyadic chains of Question 9.2 of the paper:
+runs of length about 2^i in cosets θ_i + Z.
 
 *Why this method stops at density one (heuristic).* On a run of n consecutive integers, (7.1) fails on every shorter interval as n → ∞. On
-I itself, chains with jumps θ_{i+1}-θ_i not close to 1/2 (mod 1) seem to have bounded biorthogonal functions (smallest Gram eigenvalues on I
-for jumps ±0.3: 0.59, 0.46, 0.38, 0.33 at N ≈ 2^5, 2^7, 2^9, 2^11 [numerical]), but these need not vanish at the end points. A block l then
-leaks into a later run in the coset θ_m + Z about (p_l(1/2)e(θ_m) - p_l(-1/2))·G_l(±1/2)/λ_k; summed over l this is of order (A_0/ε)/λ_k
-instead of ≤ 1/(2k). Prescribing vanishing at the end points, of the order needed for (2.8), conflicts at junctions whose missing lattice
-point is filled with the local Muckenhoupt condition for exponential bases (Pavlov); filling fewer points makes the biorthogonal functions
-too large there. So the end points are the obstacle here as well, as in constructor_A2.md, §7.
+I itself, chains with jumps θ_{i+1}-θ_i not close to 1/2 (mod 1) may have bounded biorthogonal functions (smallest eigenvalues of the Gram
+matrices on I for alternating shifts 0, 0.3: 0.59, 0.46, 0.38, 0.33 at N = 26, 120, 502, 2036, `code_A/gram_dyadic.py` [numerical]; for
+shifts 0, 0.5: 0.48, 0.33, 0.23, 0.17), but these functions need not vanish at the end points ±1/2. Then block l leaks into a later run
+in θ_m + Z by about |p_l(1/2)e(θ_m) - p_l(-1/2)||G_l(1/2)|/(2πλ_k); the sum over l can be of order (A_0/ε)/λ_k, not ≤ 1/(2k). Biorthogonal
+functions that vanish at ±1/2 to the order needed would exist only for sets with room (missing points) near every junction, and leaving
+that room makes them large near the junctions; this is the local Muckenhoupt condition for exponential systems. So the end points are
+the obstacle here as well, as in constructor_A2.md, §7.
 
 ## 5. Numerics [numerical, evidence only]
 `code_A/biorthogonal_dual_check.py` builds F of Section 2 (T = 1) for random, alternating and constant phases and checks (2.2) and the

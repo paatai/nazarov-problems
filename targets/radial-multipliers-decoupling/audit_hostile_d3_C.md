@@ -87,7 +87,7 @@ The point where this must be compared with known examples: common partners of *t
 ## 6. Attempts to refute; numerics (evidence only)
 
 * Scaling tests: spheres through a point (needs p ≤ 5/3), parameters in a null hyperplane (p ≤ 5/3), box with a plane wave (p ≤ 3/2, attained when H ~ r₀), dense boxes against the gain u₀^{−ϰ}, focusing waves for (c). No conflict.
-* `deletion_C.txt`: the phase-space operator in the plane (same algebra), random walk along a light ray, 208 packets in 4 blocks. Isometry correct to 10^{−8}; squared norm per packet 4.14 without deletion, 2.29 for the sum over blocks, 0.37 after deletion; DELCROSS
+* `deletion_C.txt`: the phase-space operator in the plane (same algebra), random walk along a light ray, 208 packets in 4 blocks. Isometry correct to 10^{−8}; squared norm per packet 4.14 without deletion, 2.29 for the sum over blocks, 0.37 after deletion; the cross terms between the blocks are 80 percent of the block sum before the deletion and 9·10^{−6} after it.
 * `counting_C.txt`: |det|/σ⁵ ≥ 0.50; 220 quadruples with 87725 common approximate contacts found by a search, all near the two predicted points; share of contested directions for structured sets (H = 64, 256, 1024) decreasing about like H^{−1/2} or faster.
 * `kernel_C.txt`: scalar product of a small and a very large sphere at tangency 0.5r; 6·10^{−4}r, 5·10^{−8}r, 6·10^{−12}r after removal of |α| ≤ 2, 4, 6.
 
@@ -109,3 +109,5 @@ Nothing for d = 3 and general h, for the weak type endpoint in ℝ⁴ or for the
 ## 9. Not checked
 
 (LS)₃ and (RS)₃; the proofs in [HNS2] beyond the statements used; the parts of [cA], [cB] on N157 and N159(a); the numerical tables in Section 9 of the object.
+
+**End.** Final version 03:02 PT, Tuesday 22 December 2026.
