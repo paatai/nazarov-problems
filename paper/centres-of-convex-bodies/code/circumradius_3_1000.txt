@@ -1,3 +1,4 @@
+# Curated by Paata Ivanisvili
 d = 3: OK  F'' <= -0.0008, F left <= -0.01181, F right <= -0.00367
 d = 4: OK  F'' <= -0.0220, F left <= -0.01119, F right <= -0.00287
 d = 5: OK  F'' <= -0.0230, F left <= -0.00320, F right <= -0.00460

@@ -1,0 +1,25 @@
+# python3 tests.py overlap
+overlap: N_i and N_j have exactly the two common sites u+e_i+e_j, v+e_i+e_j; passages of sizes 2, 4, 4
+
+# python3 tests.py good
+good: d=10, p=1/(2d)=0.0500: not good in 244 of 400 samples
+good: d=10, p=0.1 log d/d=0.0230: not good in 2 of 400 samples
+good: d=10, p=0.2 log d/d=0.0461: not good in 204 of 400 samples
+good: d=20, p=1/(2d)=0.0250: not good in 79 of 400 samples
+good: d=20, p=0.1 log d/d=0.0150: not good in 0 of 400 samples
+good: d=20, p=0.2 log d/d=0.0300: not good in 241 of 400 samples
+good: d=40, p=1/(2d)=0.0125: not good in 1 of 400 samples
+good: d=40, p=0.1 log d/d=0.0092: not good in 0 of 400 samples
+good: d=40, p=0.2 log d/d=0.0184: not good in 276 of 400 samples
+good: d=80, p=1/(2d)=0.0063: not good in 0 of 400 samples
+good: d=80, p=0.1 log d/d=0.0055: not good in 0 of 400 samples
+good: d=80, p=0.2 log d/d=0.0110: not good in 291 of 400 samples
+good: d=120, p=1/(2d)=0.0042: not good in 0 of 100 samples
+good: d=120, p=0.1 log d/d=0.0040: not good in 0 of 100 samples
+good: d=120, p=0.2 log d/d=0.0080: not good in 74 of 100 samples
+
+# python3 tests.py surgery 1; python3 tests.py surgery 2
+surgery (seed 1): 202 configurations with places (of 2646 tried, 299 skipped because of the search time), 20 with 2 or 3 places: longest fillings after the surgery exactly as in Lemma 4, places recovered
+surgery (seed 2): 194 configurations with places (of 2695 tried, 312 skipped because of the search time), 26 with 2 or 3 places: longest fillings after the surgery exactly as in Lemma 4, places recovered
+
+# An earlier version of the surgery test (small boxes only: 4x4x3, 5x4x3, 7x7, 8x6; seed 1): 1500 configurations with places, no failure.

@@ -43,6 +43,6 @@
    n=9 ball in a cylinder      8.8e-01  8.8e-01  9.0e-01  9.0e-01  9.0e-01
    n=9 l_1.3-sum               9.1e-01  9.1e-01  8.9e-01  8.6e-01  8.6e-01
 5. (2.1) with all constants on real bodies: for every direction u, with c(u) = h(u) R(rho^{n-1})(u) and I = kappa_n v0/(2 kappa_{n-1} c(u)):  V_flat(I) <= tau^2/h(u)^2 <= V_sharp(I)
-   n=3: smallest relative slack below 1.3e-03, above 9.8e-03; largest error in tau^2 = (1+w) v0^2/(n+2): 1e-01
-   n=6: smallest relative slack below 2.9e-03, above 2.3e-02; largest error in tau^2 = (1+w) v0^2/(n+2): 1e-01
-   n=8: smallest relative slack below 3.6e-03, above 3.0e-02; largest error in tau^2 = (1+w) v0^2/(n+2): 9e-02
+   n=3: smallest relative slack below 1.3e-03, above 9.8e-03; largest error in tau^2 = (1+w) v0^2/(n+2): 7e-14
+   n=6: smallest relative slack below 2.9e-03, above 2.3e-02; largest error in tau^2 = (1+w) v0^2/(n+2): 7e-14
+   n=8: smallest relative slack below 3.6e-03, above 3.0e-02; largest error in tau^2 = (1+w) v0^2/(n+2): 3e-14

@@ -13,7 +13,7 @@ Curated by Paata Ivanisvili
 
 No correction to the statements is needed.
 
-Statements file: `blind_statements_A5.md`, md5 149ddd8374ad888d44d6cdaffc73522d, opened 22 December 2026, 14:18 PT. Both main proofs were complete at 14:22 PT; first version of this report: see the last line.
+Statements file: `blind_statements_A5.md`, md5 149ddd8374ad888d44d6cdaffc73522d, opened 22 December 2026, 14:18 PT. The proofs were found by 14:22 PT; first version of this report 14:23 PT.
 **Level 1.** Read: the statements file, the rules, `constructor_A_part4.md` (plane, critical case; allowed by the task) and `targets/saw-maximal-paths/AUDIT.md`; from earlier tasks I know the sheet N210. The hints file `blind_hints_A5.md` and the forbidden files were not opened. The proof of M follows the scheme of part 4 (exact surgery, multi-valued map, union bound over link sets), with changes for general d and for the new definition of a place; the proof of P is my own.
 
 *Route.* P: at a given step (u,v) of an open path there are about √d nearly independent candidates for U, a 2×3 block next to the step. Each of them has only closed neighbours with probability ≥ d^{−1/5}. So a given step has no place with probability ≤ exp(−d^{1/5}). This is much smaller than every power of d, and a path of steps without places would give a long chain of such exceptional sites; a union bound over chains excludes this. M: opening U changes the longest fillings only at the step (u,v), so the places can be recovered from the new configuration; hence uniqueness of the longest fillings in most boxes has probability e^{−cn}, with c independent of the size K of the boxes, and this beats the number of the link sets for large K.
@@ -71,7 +71,7 @@ Let p_c ≤ p < 1. C_d denotes constants that depend only on d. For M-boxes b, b
 
 **4.5 Proof of Statement M.** *Constants:* π > 0 with 4edπ^{1/(8·17^d)} ≤ ½; then M such that (Pl) has probability ≥ 1−π; then K, a large multiple of M; then ε = ρ = 1/(40K^d); then n large. Two boxes with index difference ≥ 9 in one coordinate have disjoint b\*; so every b\* meets b′\* for at most 17^d boxes b′.
 
-*Step 1.* For s ∈ Π_n let V_M be the set of the M-boxes visited by s, v = |V_M| ≥ n/M^d. It contains the box of 0, and it is connected through common sides. There are at most (2de)^v such sets. If v/8 of the boxes in such a set do not have (Pl), then at least v/(8·17^d) of these have pairwise disjoint b\*, and for these the events are independent. So the probability that this occurs for some such set with v ≥ n/M^d is at most Σ_v (2de)^v2^vπ^{v/(8·17^d)} ≤ 2·2^{−n/M^d}. We exclude this event and the event of Lemma 2.
+*Step 1.* For s ∈ Π_n let V_M be the set of the M-boxes visited by s, v = |V_M| ≥ n/M^d. It contains the box of 0, and it is connected through common sides. There are at most (2de)^v such sets. If at least v/8 of the boxes in such a set do not have (Pl), then at least v/(8·17^d) of these have pairwise disjoint b\*, and for these the events are independent. So the probability that this occurs for some such set with v ≥ n/M^d is at most Σ_v (2de)^v2^vπ^{v/(8·17^d)} ≤ 2·2^{−n/M^d}. We exclude this event and the event of Lemma 2.
 
 *Step 2 (partition).* There are (K/M)^d partitions of Z^d into K-boxes that consist of M-boxes. A step of s between two M-boxes joins two different K-boxes for a proportion M/K of these partitions. For a given b, b\* is not contained in a K-box for a proportion ≤ 8dM/K. So there is a partition for which s has at most k_0 := 3nM/K steps between different K-boxes and at most (24dM/K)v boxes b ∈ V_M have b\* not contained in a K-box. Fix it. Let V_K be the set of the K-boxes visited by s, |V_K| ≤ k_0+1. Let V″ be the set of the Q ∈ V_K that contain no end of s, in which s is open, and in which the strands of s are the unique longest open filling of L_Q(s). Let I be the set of the Q ∈ V_K that contain no end of s, in which s is open, and in which there is another open filling of L_Q(s) of at least the same size. The other boxes in V_K contain an end or a closed site of s; by Lemma 2 there are at most εn+2 of them.
 
@@ -83,14 +83,32 @@ Let p_c ≤ p < 1. C_d denotes constants that depend only on d. For M-boxes b, b
 
 ## 5. Statements L and L′
 
-**L.** Let c_1, d_0 be as in Section 3 and p_c ≤ p ≤ c_1 log d/d (< 1). By Statement P the probability of (Pl) tends to 1 as M → ∞. So the hypothesis of Statement M holds, and M gives L. ∎ (p_c^site(Z^d) ≥ 1/(2d−1) > 1/(2d), so the lower bound for p in P is satisfied. As p_c = (1+o(1))/(2d), the interval for p is not empty for large d.)
+**L.** Let c_1, d_0 be as in Section 3 and p_c ≤ p ≤ c_1 log d/d (< 1). By Statement P the probability of (Pl) tends to 1 as M → ∞. So the hypothesis of Statement M holds, and M gives L. ∎ (p_c^site(Z^d) ≥ 1/(2d−1) > 1/(2d), so the lower bound for p in P is satisfied. If c_1 log d/d < p_c, there is nothing to prove; as p_c = (1+o(1))/(2d), this does not happen for large d.)
 
 **L′.** Let w be the indicator of the open sites. If there is an open path with n sites from 0, then Π_n is the set of these paths. So {1 ≤ N_n ≤ 2^{δn}} is contained in the event of Statement L for this law. ∎
 
 ## 6. Remarks
 
 1. In P only an upper bound for p is used; the proof gives (Pl) for all p ≤ c_1 log d/d.
-2. In Lemma 1 the number c_1 only has to satisfy 26c_1 < ½. Beyond p = C log d/d with a large C a given site has typically no neighbour whose other neighbours are all closed; so this kind of place disappears.
+2. Constants. The proof of Lemma 1 needs 26c_1 < ½. With J = ⌊d/(C log d)⌋, C large, instead of ⌊√d⌋ the same proof gives P for every c_1 < 1/12, because one block needs only 12d+6 closed sites and because q only has to be small against every power of d. In the same way P holds for p ≤ C/d with any fixed C, if d ≥ d_0(C). For p = c log d/d with c > ½ a given site has typically no neighbour whose other neighbours are all closed; so places that consist of new sites next to a step disappear there.
 3. With the case p < p_c (target `saw-maximal-paths-3`, Statement S3) one gets for d ≥ d_0 the conjecture for all laws with P(w_0 = max) ≤ c_1 log d/d.
 4. In M the assumption p ≥ p_c is used only for E M_n/n → 1 (Lemma 2).
 5. As U is closed and has no other open neighbours, the surgery only opens sites. In part 4 a segment of the path had to be closed, too.
+
+## 7. Tests (evidence only; no program is used in the proofs)
+
+`code_blind_A5/tests.py`, results in `code_blind_A5/outputs.txt`.
+- *Lemma 1 (a) and (3.1)* by enumeration for d = 7, 9 (all pairs of blocks, several signs) and d = 3, 4, 5: N_i∩N_j consists exactly of u+e_i+e_j and v+e_i+e_j; the passages of a block have 2, 4, 4 sites.
+- *Good steps* by simulation (all blocks at a step). p = 1/(2d): not good in 244, 79, 1, 0 of 400 samples for d = 10, 20, 40, 80 and in 0 of 100 for d = 120. p = 0.1 log d/d: 2, 0, 0, 0 of 400 and 0 of 100. p = 0.2 log d/d: about 204, 241, 276, 291 of 400 and 74 of 100; this is expected, because the mean number of good blocks is about 2d²·d^{−2.4} there. So the bound c_1 has to be small; the lemma is not claimed for c = 0.2.
+- *Exact surgery (Lemma 4) and recovery* by complete enumeration of all open fillings in small boxes of Z^2 and Z^3: 396 configurations with places (46 of them with 2 or 3 places), and 1500 configurations in an earlier run; the longest fillings after the surgery were always exactly those of Lemma 4, and the steps that belong to some but not to all of them always marked exactly the opened places. Configurations with a too long search were skipped (611 of 5341 tried).
+
+## 8. Literature (one search, 14:27 PT, after the first version was on file)
+
+No text of this project appeared. Lacoin (arXiv:1203.6051; arXiv:1212.4641, high dimension) studies the growth rate of the number of open self-avoiding paths on the infinite cluster; there is no estimate for the probability that there are few, but not zero, such paths, and nothing on maximal paths. I found no published proof of L, L′, M or P. The search was very short.
+Used facts: the two known facts named in the statements file; p_c^site(Z^d) ≥ 1/(2d−1); at most (eΔ)^k connected sets with k vertices contain a given vertex of a graph with degrees ≤ Δ.
+
+## 9. Files
+
+`code_blind_A5/tests.py`, `code_blind_A5/outputs.txt`.
+
+Final version: 22 December 2026, 14:34 PT.

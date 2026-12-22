@@ -20,6 +20,7 @@ No gap was found. As a result Theorem F adds nothing to the sheet; it is a secon
 1. **Theorem F, "What is new".** The sentence "For n = 3 Theorem F gives an explicit neighbourhood … so the open range is now 1.001 to 1.285" has to be replaced: the larger neighbourhood 1.0013 is in `volume-product-global/constructor_A4.md`, Theorem 6(b), for the position the bound max ρ_K/min ρ_K ≤ 1.0036 instead of e^{0.00295} = 1.00295. The open range is 1.0013 to 1.285. What can be said about F: a second proof, which uses Theorem E in place of the pointwise inequality 1−ρ/h ≤ ⟨∇log h,∇log ρ⟩. (Lemma 3 is common to both proofs: the inequality Δg+2g ≥ 0 for g = 1/ρ, tested with log(h/ρ).)
 2. **Credit for the sharpness in E (b).** That 𝔼log(h/ρ)/𝔼|∇log ρ|² tends to (n−1)/2 for the convex hull of the ball and two points, and to 1/n for the ball without two small caps, is in `volume-product-intersection-body/blind_reconstruction_A2.md`, Section 11, test 2. For n = 3 these are the numbers 1 and 1/3 of Section 1.4 and Remark 1. Upper bounds of 𝔼log(h/ρ) by the energy, for bodies near the ball and with other constants, are in Section 3 of `constructor_A2.md` and in Lemma 4 of the blind report of that target. New are the inequalities for all bodies with the sharp constant.
 3. **"With exact remainder terms".** (1.4) and (1.5) are proved for bodies of class C^∞₊. For other bodies ⟨A∇h,∇h⟩ is not a function of the normal u where A has a singular part. Write "with exact remainder terms for smooth bodies". (How the singular part is to be read for polytopes: Section 3.)
+4. *(Cross-reference.)* In Section 5, Remark 2, "the classes of `NOTE_I.md`, Section 1" should be Section 2.
 
 ## 3. Theorem E: what was checked
 
@@ -54,7 +55,7 @@ No gap was found. As a result Theorem F adds nothing to the sheet; it is a secon
 
 Theorem E is not contained in these files. There 𝔼log(h/ρ) is bounded by weighted integrals of ⟨∇log h,∇log ρ⟩, from the pointwise inequality 1−ρ/h ≤ ⟨∇log h,∇log ρ⟩. By Cauchy–Schwarz this gives 𝔼(1−ρ/h) ≤ (𝔼|∇log h|²·𝔼|∇log ρ|²)^{1/2} for every body. Theorem E (b) is stronger: log(h/ρ) in place of 1−ρ/h, and the smaller of the two energies in place of their geometric mean.
 
-*Searches* (14:25–14:29 PT): eleven arXiv queries (support function with radial function, Dirichlet, Codazzi; logarithmic Minkowski), one web search. No inequality of the type (a) or (b) was found. The nearest result is A. V. Kolesnikov, *Mass transportation functionals on the sphere with applications to the logarithmic Minkowski problem*, arXiv:1807.07002: log h and log ρ are the potentials of the transport problem with the cost −log⟨x,y⟩, and Theorem 7.3 there bounds the transport cost by the entropy; there is no bound by the energy. It should be cited in place of the general reference to Oliker.
+*Searches* (14:25–14:29 PT): eleven arXiv queries (support function with radial function, Dirichlet, Codazzi; logarithmic Minkowski), one web search. No inequality of the type (a) or (b) was found. The nearest result is A. V. Kolesnikov, *Mass transportation functionals on the sphere with applications to the logarithmic Minkowski problem*, Mosc. Math. J. 20 (2020), 67–91 (arXiv:1807.07002): log h and log ρ are the potentials of the transport problem with the cost −log⟨x,y⟩, and Theorem 7.3 there bounds the transport cost by the entropy (for symmetric measures); I found no bound by the energy in the paper. It should be cited in place of the general reference to Oliker.
 **Verdict on E: new as far as I can tell.**
 
 ## 6. Wording that I accept for the sheet N112
@@ -71,7 +72,7 @@ No smoothness, symmetry or closeness to a ball is assumed. The constants $1$ and
 by integration by parts, because $\operatorname{div}\bigl((\operatorname{tr}A)\mathrm{Id}-A\bigr)=0$; the general case follows by approximation, and the second bound in the minimum by polarity. For a solution of (1) in $\R^3$ this gives $\log\frac{4C}{3|K|}\le\int\log\frac{h_K}{\varrho_K}\,d\sigma\le\int|\nabla\log h_K|^2d\sigma$.
 ```
 
-Credits: new as far as we can tell; the functional is related to the transport problem with the cost −log⟨x,y⟩ (Kolesnikov, arXiv:1807.07002). Theorem F should not be put on the sheet as a result; one clause in item (xiii) is enough: "for n = 3 there is another proof, with the smaller number 1.001".
+Credits: new as far as we can tell; the functional is related to the transport problem with the cost −log⟨x,y⟩ (Kolesnikov, Mosc. Math. J. 20 (2020), 67–91). Theorem F should not be put on the sheet as a result; one clause in item (xiii) is enough: "for n = 3 there is another proof, with the smaller number 1.001".
 
 ## 7. Programs
 `code_audit_A2/`: `identities.py` (exact identities), `theorem_F.py` (all numbers of Sections 2–4, equality for truncated balls), `stress.py` (inequalities on random bodies); outputs `output_*.txt`.

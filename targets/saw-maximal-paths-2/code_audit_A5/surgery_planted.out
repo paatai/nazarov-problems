@@ -1,0 +1,2 @@
+d=3 kind=B p=0.12: unique longest filling 21477, tested 5390 (places: 1:5139 2:251), open sites beside U in 5022, enumeration limit reached 1; failures: fillings 0, recovery 0
+d=2 kind=B p=0.30: unique longest filling 13123, tested 5418 (places: 1:4756 2:635 3:27), open sites beside U in 5146, enumeration limit reached 35; failures: fillings 0, recovery 0

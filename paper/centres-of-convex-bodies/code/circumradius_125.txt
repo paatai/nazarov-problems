@@ -1,2 +1,3 @@
+# Curated by Paata Ivanisvili
 boxes: all real d >= 125: OK, 101 boxes, min width 1.98e-03; upper bounds: F'' on [-Q0,Q0] -0.0009, F left -0.00045, F right -0.00310; evaluations 10608
 time 132 s

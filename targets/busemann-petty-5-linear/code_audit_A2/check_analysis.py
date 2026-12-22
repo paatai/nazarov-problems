@@ -94,7 +94,7 @@ for n in (3, 6, 8):
     for name, F in norms.items():
         al, W, r, r1, b, b1 = body(n, F); E = lambda z: float(np.sum(W*z)); v0 = E(r**n); w = E(r**(n+2))/v0**3-1; tau2 = (1+w)*v0*v0/(n+2)
         c, s = np.cos(al), np.sin(al); X = r[:, None]*(c[:, None]*c[None, :]+s[:, None]*s[None, :]); h = X.max(0)      # sup over the profile curve
-        ident = max(ident, abs(E(r**(n+2)*c*c)/((n+2)*v0)-tau2))
+        ident = max(ident, abs(n*E(r**(n+2)*c*c)/((n+2)*v0)-tau2))
         for i in range(0, len(al), 37):
             I = kapf(n)*v0/(2*kapf(n-1)*h[i]*b[i]); a = max(0., (n*I-1)/(n-1)); u = 1-a; vf = (a**3/3+u*(a*a/n+2*a*u/(n*(n+1))+2*u*u/(n*(n+1)*(n+2))))/I
             g = lambda q: sum(q**k for k in range(n))/n-I; q = 0. if g(0) >= 0 else brentq(g, 0, 1); vs = sum(q**k*math.comb(n-1, k)*math.factorial(k+2)*math.factorial(n-1-k)/math.factorial(n+2) for k in range(n))/I

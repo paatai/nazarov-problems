@@ -1,3 +1,4 @@
+# Curated by Paata Ivanisvili
 d=4: c_d < 0.6897 PROVED, so r < (d+1)/(d-1)*0.6897 = [1.14950 +/- 3e-10]
 d=5: c_d < 0.7482 PROVED, so r < (d+1)/(d-1)*0.7482 = [1.12230 +/- 3e-10]
 d=6: c_d < 0.7885 PROVED, so r < (d+1)/(d-1)*0.7885 = [1.10390 +/- 3e-10]
