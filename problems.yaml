@@ -3334,7 +3334,7 @@ problems:
   - upper bound for the variance
   - regular Gaussian ensembles
   recorded: '2026-12-22 03:06 PT'
-  recorded_commit: '86d6493b'
+  recorded_commit: '59f446f7'
 - id: N097
   slug: landis-conjecture-sharp-exponential-form-for-rea
   title: Landis' conjecture (sharp exponential form) for real potentials in the plane
@@ -7792,7 +7792,7 @@ problems:
   - long-range dependence
   - bounded spectral density
   recorded: '2026-12-22 03:06 PT'
-  recorded_commit: '876c7834'
+  recorded_commit: '59f446f7'
 - id: N226
   slug: maximal-p-surface-area-of-convex-bodies
   title: Maximal $\gamma_p$-surface area of convex bodies

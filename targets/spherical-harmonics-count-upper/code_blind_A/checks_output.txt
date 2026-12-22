@@ -18,3 +18,4 @@ n=2: largest N found 2; bound 2.449; violations 0; even N for odd n: 0
 n=3: largest N found 3; bound 4.162; violations 0; even N for odd n: 0
 n=4: largest N found 6; bound 7.868; violations 0; even N for odd n: 0
 n=5: largest N found 7; bound 10.459; violations 0; even N for odd n: 0
+n=6: largest N found 12; bound 16.609; violations 0; even N for odd n: 0

@@ -160,3 +160,10 @@ Now writing blind_statements_A.md and constructor_A.md.
   One fix made while re-reading: Lemma 4.10 needs c_V(a) in [0, L) (otherwise the summand is 0 anyway).
 - Next: Section 5 (Proposition 3 and what it says about QLB-type constructions; where the cube sits in UB1), Sections 6–9
   (bearing on the question, literature, weakest steps, sheet text); then a hostile re-reading and MAIN_READY.txt.
+
+### 4.3 First result filed (06:08 PT)
+constructor_A.md complete (Sections 1–9), re-read as a referee (fixes: statement of Theorem 1 needs n >= 64 for
+log_2(4s) <= 2 log n; Remark 2' renamed the query size r to avoid a clash with s). blind_hints_A.md written. MAIN_READY.txt
+filed with md5s. Next (till 12:30): (a) try to push the restricted-class result further (larger k, or a matching upper
+bound for size-k queries?); (b) return to the unrestricted lower bound with the new viewpoint (channel randomness as the
+hidden shift instead of gadgets) — does it change the binary-tree obstruction?

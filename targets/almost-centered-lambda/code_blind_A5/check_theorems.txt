@@ -1,1 +1,2 @@
 Curated by Paata Ivanisvili
+n=3, Theorem 3: smallest (||M f||^p-||f||^p)/(lam ||f||^p) over 120 non-increasing f: lam=0.02: 1.21, lam=0.05: 0.80, lam=0.2: 0.47, lam=1: 2.14
