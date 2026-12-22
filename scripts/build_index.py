@@ -131,9 +131,12 @@ def paper_title(target):
     if not m:
         return None
     t = re.sub(r"\\\\|\\newline", " ", m.group(1))
-    for a, b in ((r"\gamma", "γ"), (r"\ell", "ℓ"), (r"\infty", "∞"), (r"\alpha", "α"), (r"\lambda", "λ")):
-        t = t.replace(a, b)
-    t = re.sub(r"\^\{([^{}]*)\}", r"^\1", t).replace("$", "")
+    t = re.sub(r"\\frac\s*(\d)\s*(\d)", r"\1/\2", t)
+    t = re.sub(r"\\bar\s*z", "z\u0304", t)
+    for a, b in (("gamma", "γ"), ("ell", "ℓ"), ("infty", "∞"), ("alpha", "α"), ("lambda", "λ"), ("varphi", "φ"), ("varepsilon", "ε"),
+                 ("times", " × "), ("le", " ≤ "), ("R", "ℝ")):
+        t = re.sub(r"\\" + a + r"(?![A-Za-z])", b, t)
+    t = re.sub(r"\^\{([^{}]*)\}", lambda k: "^" + k.group(1) if k.group(1).isalnum() or len(k.group(1)) == 1 else f"^({k.group(1)})", t).replace("$", "")
     t = re.sub(r"\\texorpdfstring\{[^{}]*\}\{([^{}]*)\}", r"\1", t)
     t = re.sub(r"\\emph\{([^{}]*)\}|\\textit\{([^{}]*)\}", lambda k: k.group(1) or k.group(2), t)
     for acc, table in (('"', {"o": "ö", "a": "ä", "u": "ü", "O": "Ö", "A": "Ä", "U": "Ü"}),

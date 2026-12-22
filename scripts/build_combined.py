@@ -25,7 +25,9 @@ def pages(pdf):
 def tex_escape(s):
     for a, b in (("\\", r"\textbackslash{}"), ("&", r"\&"), ("%", r"\%"), ("#", r"\#"), ("_", r"\_"), ("{", r"\{"), ("}", r"\}")):
         s = s.replace(a, b)
-    return re.sub(r"\^(\S)", r"\\textsuperscript{\1}", s)
+    s = re.sub(r"\^\(([^()]*)\)", r"\\textsuperscript{\1}", s)
+    s = re.sub(r"\^([0-9]+|\S)", r"\\textsuperscript{\1}", s)
+    return s.replace("z\u0304", r"$\bar z$").replace("<", "$<$").replace(">", "$>$").replace("|", "$|$")
 
 
 def main():
@@ -57,6 +59,8 @@ def main():
 \usepackage[pdfauthor={Curated by Paata Ivanisvili},pdftitle={Open problems from the papers of F. L. Nazarov: collected papers}]{hyperref}
 \DeclareUnicodeCharacter{2013}{--}\DeclareUnicodeCharacter{2014}{---}
 \DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}\DeclareUnicodeCharacter{2113}{\ensuremath{\ell}}\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}\DeclareUnicodeCharacter{03B5}{\ensuremath{\varepsilon}}\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbf R}}\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
 \begin{document}
 \begin{center}{\LARGE Open problems from the papers of F.\,L. Nazarov}\\[4pt]{\Large Collected papers}\\[10pt]
 Curated by Paata Ivanisvili\\[4pt] December 2026\end{center}
