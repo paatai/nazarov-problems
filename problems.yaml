@@ -4780,6 +4780,7 @@ problems:
   - Verblunsky coefficients
   - CMV matrices
   recorded: '2026-12-22 02:20 PT'
+  recorded_commit: '4beabd21'
 - id: N150
   slug: common-approach-to-bm1-positive-majorants-and-bm
   title: Common approach to BM1 (positive majorants) and BM2 (majorants vanishing on Λ)
@@ -7157,6 +7158,7 @@ problems:
   - quasi-periodic sets
   - superlevel sets of Hölder functions
   recorded: '2026-12-22 02:20 PT'
+  recorded_commit: '4beabd21'
 - id: N224
   slug: weak-type-lipschitz-estimate-for-operator-functi
   title: Weak-type Lipschitz estimate for operator functions (Nazarov–Peller conjecture)

@@ -6,3 +6,16 @@ alpha=0.2: derivative of the crossing probability 0.2074, leading term theta*phi
 alpha=0.1: derivative of the crossing probability 0.2179, leading term theta*phi(theta) = 0.2259
 alpha=0.05: derivative of the crossing probability 0.2222, leading term theta*phi(theta) = 0.2259
 fraction of [-M0,M0]^2 in E: 0.272 ; lattice frequencies in E: 7225
+level 0.0 R=15: Var N_ES/R^2 = 0.05026, Var N_LS/R^2 = 0.06951, mean N_LS/R^2 = 0.0671
+level 0.0 R=30: Var N_ES/R^2 = 0.08171, Var N_LS/R^2 = 0.06672, mean N_LS/R^2 = 0.0753
+level 0.0 R=60: Var N_ES/R^2 = 0.13182, Var N_LS/R^2 = 0.08123, mean N_LS/R^2 = 0.0797
+level 0.0 R=120: Var N_ES/R^2 = 0.13421, Var N_LS/R^2 = 0.08617, mean N_LS/R^2 = 0.0824
+level 1.0 R=15: Var N_ES/R^2 = 0.10008, Var N_LS/R^2 = 0.09954, mean N_LS/R^2 = 0.1746
+level 1.0 R=30: Var N_ES/R^2 = 0.10113, Var N_LS/R^2 = 0.10201, mean N_LS/R^2 = 0.1823
+level 1.0 R=60: Var N_ES/R^2 = 0.11094, Var N_LS/R^2 = 0.11098, mean N_LS/R^2 = 0.1872
+level 1.0 R=120: Var N_ES/R^2 = 0.11407, Var N_LS/R^2 = 0.11400, mean N_LS/R^2 = 0.1899
+level 2.0 R=15: Var N_ES/R^2 = 0.07291, Var N_LS/R^2 = 0.07291, mean N_LS/R^2 = 0.0737
+level 2.0 R=30: Var N_ES/R^2 = 0.09986, Var N_LS/R^2 = 0.09986, mean N_LS/R^2 = 0.0741
+level 2.0 R=60: Var N_ES/R^2 = 0.13527, Var N_LS/R^2 = 0.13527, mean N_LS/R^2 = 0.0747
+level 2.0 R=120: Var N_ES/R^2 = 0.16311, Var N_LS/R^2 = 0.16311, mean N_LS/R^2 = 0.0755
+done

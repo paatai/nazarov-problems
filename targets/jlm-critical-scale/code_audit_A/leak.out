@@ -1,5 +1,2 @@
 covariance check: [(0.55787554, np.float64(0.55787554)), (0.72004358, np.float64(0.72004358)), (0.61237873, np.float64(0.61237873))]
-L=8: 53 modes; untilted, 100000 samples: var D = 0.1590, P(|D|>1/2)=0.1752, P(|D|>1)=3.2e-02, max|D|=2.46
-   lambda=  1.0  E_lambda[D]=0.1676  log E e^{lambda D} = 0.084   (divided by lambda^2: 0.0838)
-   lambda=  2.0  E_lambda[D]=0.3940  log E e^{lambda D} = 0.365   (divided by lambda^2: 0.0911)
-   lambda=  4.0  E_lambda[D]=1.1518  log E e^{lambda D} = 1.910   (divided by lambda^2: 0.1194)
+L=8: 52 modes; untilted, 40000 samples: var D = 0.1597, P(|D|>1/2)=0.1734, P(|D|>1)=3.2e-02, max|D|=2.36

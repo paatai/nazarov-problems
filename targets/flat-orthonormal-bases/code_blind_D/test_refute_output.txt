@@ -35,3 +35,6 @@ random, |Re|<100, |Im|<10, T=1                 N= 40  S: min 0.496 mean 0.500 ma
 random, |Re|<100, |Im|<100, T=1                N= 40  S: min 0.677 mean 0.695 max 0.714   largest single 1.14   chain basis 1.61 
 random, |Re|<100, |Im|<1000, T=1               N= 40  S: min 0.813 mean 0.818 max 0.825   largest single 1.22   chain basis 0.87 
 lacunary i*2^j, j=0..19, T=1                   N= 20  S: min 0.544 mean 0.567 max 0.593   largest single 0.67   chain basis 0.40 
+lacunary i*2^j and -i*2^j, T=1                 N= 24  S: min 0.336 mean 0.469 max 0.555   largest single 0.64   chain basis 0.44 
+very short J: |zeta|<1, T=1e-4                 N= 40  S: min 0.436 mean 0.504 max 0.555   largest single 0.67   chain basis 0.59 
+very long J: |Re|<20, Im=0, T=400              N= 40  S: min 0.489 mean 0.498 max 0.505   largest single 0.55   chain basis 0.50 

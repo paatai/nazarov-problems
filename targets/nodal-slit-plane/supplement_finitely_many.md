@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Supplement to `nodal-slit-plane` (N093, part (a), m = 2): finitely many unbounded nodal domains are enough
 
-22 December 2026, 02:25 PT. Found in the third reading. **Status: complete proof, not yet checked by a second reader; not on the sheet.**
+22 December 2026, 02:20 PT. Found in the third reading. **Status: complete proof, not yet checked by a second reader; not on the sheet.**
 References: Lemmas 1–4, the tree T, the class M(S) and Theorem A are those of `blind_reconstruction_A.md` (Sections 2–5).
 
 ## Statement

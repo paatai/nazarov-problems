@@ -95,7 +95,7 @@ def construct(om, eta, n, name):
     rc = ell(xc); sJ = (L**2).sum()
     wc = np.array([w[l][i] for l, i in cells])
     h = 2.0**-N0; leafx = 1 + (np.arange(2**N0) + .5)*h
-    F = np.zeros(2**N0); mus = []; worst = [1e9, 0, 0]; margin = 1e9; margin_dyadic = 1e9
+    F = np.zeros(2**N0); mus = []; worst = [1e9, 0, 0]
     for (l, i), r in zip(cells, rc):
         a, b = i << (N0 - l), (i + 1) << (N0 - l)
         mu = tree_measure(om[a:b]); mus.append((a, b, mu))
@@ -110,7 +110,6 @@ def construct(om, eta, n, name):
         K = Phi(np.maximum(d, h/4)/r)
         K = np.where(d < h/4, np.log(4*r/(h/2)) + 1, K)      # exact mean of the logarithm over the own cell
         F[lo:hi] += (K@mu[keep])/np.log(2)
-        margin = min(margin, (F[a:b] - om[a:b]).min()) if False else margin
     hm = np.zeros(2**N0, bool)
     for a, b, mu in mus: hm[a:b] = True
     margin = (F - om)[hm].min(); light = om[~hm].max(initial=0)*2.0**n/eta
@@ -121,7 +120,7 @@ def construct(om, eta, n, name):
         keep = mu > 0; T = leafx[a:b][keep]
         reg += (R((X[:, None] - T[None])/r)@mu[keep])/r/np.log(2)
         S += l*r/(r*r + (X - x0)**2)
-    # (6.8), (6.9)
+    # (6.7), (6.8)
     tt = np.concatenate([np.linspace(-3, 6, 4001), leafx[::max(1, 2**N0//2048)]]); et = ell(tt)
     ss = rng.integers(0, len(tt), (2, 40000)); d = np.abs(tt[ss[0]] - tt[ss[1]]) + 1e-300
     q8 = (et[ss[1]]/np.maximum(et[ss[0]], et[ss[0]]**.4*d**.6)).max()
@@ -132,7 +131,7 @@ def construct(om, eta, n, name):
     print(f"{name:9s} eta={eta} heavy={len(L):4d} |c| in [2^{np.log2(L.min()):.0f},2^{np.log2(L.max()):.0f}] s_J={sJ:.2e} r_c/|c|<={(rc/L).max():.1f}"
           f" | w/(eta|c|)<={(wc/(eta*L)).max():.2f}(4) | tree: slack {worst[0]:.1e} compl {worst[1]:.1e} mass/w {worst[2]:.3f}(1)"
           f" | Om1-1-<Om> on heavy >= {margin:.2e}, light max<Om>/(eta 2^-n)={light:.2f}(1)"
-          f" | reg part of (hOm1)' in [{reg.min()/eta:.2f},{reg.max()/eta:.2f}]eta | S<={S.max():.2f} | (6.8) {q8:.2f}(3) (6.9) {max(qs):.2f}", flush=True)
+          f" | reg part of (hOm1)' in [{reg.min()/eta:.2f},{reg.max()/eta:.2f}]eta | (6.9) sum<={S.max():.2f} | (6.7) {q8:.2f}(3) | (6.8) {max(qs):.2f}", flush=True)
     return reg.min()/eta
 
 if __name__ == '__main__':
