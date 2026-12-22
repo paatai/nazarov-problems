@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+one step - pencil (Lemma 2.4)              max 0.0000  over 1200 cases
+pencil - 2 log(2^(s-1) a b) (Lemma 2.5)    max -1.1876  over 400 cases
+log cost^2 - bound (Theorem 4)             max -1.6521  over 400 cases
+all assertions passed

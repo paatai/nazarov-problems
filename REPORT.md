@@ -11,7 +11,7 @@ This report summarizes a research hunt (December 6–11 and 20–22, 2026) for s
 - **Solved in this repository:** 99 (81 answered positively or constructively, 18 disproved).
 - **Partially solved in this repository:** 63 (the question itself remains open).
 - **Open, with no verified result of this project:** 0 (0 still open in the literature, 0 partially solved by others, 0 of unclear status).
-- **Papers:** 183 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
+- **Papers:** 184 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
 
 A result counts as verified only if it passed both a hostile audit (with a literature check) and an independent blind reconstruction from the statements alone (at a second level, with key lemmas, when the first was inconclusive). Every paper then passed two independent paper audits, with all required fixes confirmed by both auditors.
 
@@ -122,7 +122,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N129 | partial | Sharp constant in Turán's lemma for exponential sums | partial: the sharp constant 4 in the regime of small frequency spread, lim_{κ→0} A_∞(κ) = 4 for Λ\|I\| ≤ κ(n−1) (new for ratios \|I\|/\|J\| > 2), with the sharp growth rate for each fixed ratio; A_2 = 2 for two terms; the exact Chebyshev–Remez value M_n(r) = … | [On the sharp constant in Turán's lemma for exponential sums](paper/turan-constant/main.pdf) |
 | N130 | partial | One-sided uncertainty in distribution: with one tail condition the sharp constant in the e^(Cab) form is 4π²; a sharp one-sided Morgan theorem with one condition in distribution | partial. (1) The form with e^(Cab): for f ∈ L²(ℝ), f ≢ 0, let α_f(a) be the infimum of ∫\|f\|² over the negative half-line minus a set of measure at most a, and σ_f(b) = ∫_{−∞}^{−b}\|f̂\|² with f̂(ξ) = ∫f(x)e^{−2πixξ}dx. Then limsup (1/(ab)) log(1/(α_f(a) + … | [A sharp one-sided Morgan theorem with one condition in distribution](paper/one-sided-morgan-distribution/main.pdf); [Sharp constants in one-sided uncertainty principles](paper/distributional-uncertainty-tail/main.pdf) |
 | N131 | partial | Exponent in the Amrein–Berthier–Nazarov uncertainty inequality: the printed value π/2 is false; π is right if one set is an interval or a union of few, far apart intervals; open for two general sets | partial: the printed inequality (exponent π/2) is false, by the classical asymptotics for two intervals (essentially known: Reznikov 2010); the open question is whether the exponent π is right for all sets E, Σ of finite measure. What is proved here is the … | [On the exponent in the Amrein–Berthier–Nazarov uncertainty inequality](paper/abn-constant/main.pdf) |
-| N132 | partial | Quantitative Zygmund theorem for a union of two spectra: the constant depends only on the measure of E if this measure is larger than 1/2; open for smaller sets | partial: for two spectra the answer is yes for all sets E of measure larger than 1/2. Let R(Γ) be the largest number of representations of a nonzero integer as a difference of two elements of Γ, and let C(E,Λ) be the best constant in ‖f‖² ≤ C(E,Λ)∫_E\|f\|² for … | [On Nazarov's question about unions of two Zygmund spectra](paper/zygmund-union/main.pdf) |
+| N132 | partial | Quantitative Zygmund theorem for a union of two spectra: the constant depends only on the measure of E if this measure is larger than 1/2; open for smaller sets | partial: for two spectra the answer is yes for all sets E of measure larger than 1/2. Let R(Γ) be the largest number of representations of a nonzero integer as a difference of two elements of Γ, and let C(E,Λ) be the best constant in ‖f‖² ≤ C(E,Λ)∫_E\|f\|² for … | [On Nazarov's question about unions of two Zygmund spectra](paper/zygmund-union/main.pdf); [Zygmund's inequality for unions of spectra: large sets, and sums with few digits](paper/zygmund-union-large-sets/main.pdf) |
 | N133 | partial | Quantitative Zygmund theorem: the power 2 of 1/\|E\| holds without loss of ε; the power 1, times log K or log N, for unions of K arcs and for spectra in an interval of length N | partial: the optimal exponent β* in the quantitative Zygmund theorem still lies in [1, 2]. (a) The power 2 holds without loss: C(E,Λ) ≤ exp(C·R(Λ)²/μ(E)²) with an absolute constant C, for every measurable set E of positive measure and every spectrum Λ with 1 … | [On the optimal exponent in Nazarov's quantitative Zygmund theorem](paper/zygmund-exponent/main.pdf) |
 | N134 | partial | Semi-one-sided uniqueness: the logarithm can be removed in special cases, among them spectral sets of short intervals at lacunary distances | partial: the question (can the factor log(ab) in the exponent of Nazarov's semi-one-sided uniqueness theorem be removed?) remains open, but: any admissible constant must exceed π (Gaussian example); the logarithm is not needed when the far part of the Fourier … | [On the logarithmic factor in Nazarov's semi-one-sided uniqueness theorem](paper/semi-one-sided/main.pdf) |
 | N135 | solved | Lebesgue constants of polygonal Fourier sums with an irrational slope | answer YES: for the triangle W_α with α of irrationality exponent 2 (e.g. the golden ratio), L_λ(W_α)/log²λ → 8/π³ (the irrational side counts twice); equivalently lim I_λ(α)/log²λ = 2/π³, and for irrational α this limit exists iff the exponent is 2; polygons … | [On two questions of Nazarov and Podkorytov on Lebesgue constants of polygons with irrational slopes](paper/polygon-lebesgue/main.pdf) |
@@ -270,7 +270,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 
 ## 5. Papers
 
-183 final papers (each passed two independent paper audits), 3873 pages in total.
+184 final papers (each passed two independent paper audits), 3891 pages in total.
 
 | Paper | Problems | Pages | Status |
 |---|---|--:|---|
@@ -461,6 +461,6 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Martingale transforms by signs and by multipliers in (-1,1): the weighted weak-type constants coincide](paper/weak-type-multipliers/main.pdf) | N026 | 19 | final |
 | [On the optimal exponent in Nazarov's quantitative Zygmund theorem](paper/zygmund-exponent/main.pdf) | N133 | 18 | final |
 | [On Nazarov's question about unions of two Zygmund spectra](paper/zygmund-union/main.pdf) | N132 | 22 | final |
-| [Zygmund's inequality for unions of spectra: large sets, and sums with few digits](paper/zygmund-union-large-sets/main.pdf) | — | 18 | in preparation |
+| [Zygmund's inequality for unions of spectra: large sets, and sums with few digits](paper/zygmund-union-large-sets/main.pdf) | N132 | 18 | final |
 
 The proofs of this project were generated using Grok Bot using Grok Build.

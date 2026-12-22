@@ -1,0 +1,49 @@
+n=   3 beta_max = 2.105247e+00  beta_max*n^2 = 18.9472  positive: True   w6 = -2.7778, w8 = 0.5275
+n=   4 beta_max = 1.289362e+00  beta_max*n^2 = 20.6298  positive: True   w6 = -2.5760, w8 = 0.3086
+n=   5 beta_max = 8.021025e-01  beta_max*n^2 = 20.0526  positive: True   w6 = -2.5800, w8 = 0.1367
+n=   6 beta_max = 5.270055e-01  beta_max*n^2 = 18.9722  positive: True   w6 = -2.6620, w8 = -0.0271
+n=   7 beta_max = 3.631352e-01  beta_max*n^2 = 17.7936  positive: True   w6 = -2.7783, w8 = -0.1945
+n=   8 beta_max = 2.600012e-01  beta_max*n^2 = 16.6401  positive: True   w6 = -2.9101, w8 = -0.3694
+n=   9 beta_max = 1.920093e-01  beta_max*n^2 = 15.5528  positive: True   w6 = -3.0477, w8 = -0.5530
+n=  10 beta_max = 1.454396e-01  beta_max*n^2 = 14.5440  positive: True   w6 = -3.1862, w8 = -0.7456
+n=  11 beta_max = 1.125181e-01  beta_max*n^2 = 13.6147  positive: True   w6 = -3.3228, w8 = -0.9468
+n=  12 beta_max = 8.862037e-02  beta_max*n^2 = 12.7613  positive: True   w6 = -3.4559, w8 = -1.1562
+n=  13 beta_max = 7.087875e-02  beta_max*n^2 = 11.9785  positive: True   w6 = -3.5845, w8 = -1.3732
+n=  14 beta_max = 5.745061e-02  beta_max*n^2 = 11.2603  positive: True   w6 = -3.7082, w8 = -1.5972
+n=  15 beta_max = 4.711525e-02  beta_max*n^2 = 10.6009  positive: True   w6 = -3.8269, w8 = -1.8277
+n=  16 beta_max = 3.904237e-02  beta_max*n^2 = 9.9948  positive: True   w6 = -3.9405, w8 = -2.0642
+n=  17 beta_max = 3.265398e-02  beta_max*n^2 = 9.4370  positive: True   w6 = -4.0492, w8 = -2.3062
+n=  18 beta_max = 2.753946e-02  beta_max*n^2 = 8.9228  positive: True   w6 = -4.1530, w8 = -2.5534
+n=  19 beta_max = 2.340180e-02  beta_max*n^2 = 8.4480  positive: True   w6 = -4.2522, w8 = -2.8052
+n=  20 beta_max = 2.002267e-02  beta_max*n^2 = 8.0091  positive: True   w6 = -4.3470, w8 = -3.0614
+n=  21 beta_max = 1.723922e-02  beta_max*n^2 = 7.6025  positive: True   w6 = -4.4376, w8 = -3.3216
+n=  22 beta_max = 1.492842e-02  beta_max*n^2 = 7.2254  positive: True   w6 = -4.5242, w8 = -3.5856
+n=  23 beta_max = 1.299615e-02  beta_max*n^2 = 6.8750  positive: True   w6 = -4.6069, w8 = -3.8530
+n=  24 beta_max = 1.136968e-02  beta_max*n^2 = 6.5489  positive: True   w6 = -4.6861, w8 = -4.1236
+n=  25 beta_max = 9.992191e-03  beta_max*n^2 = 6.2451  positive: True   w6 = -4.7620, w8 = -4.3973
+n=  26 beta_max = 8.818930e-03  beta_max*n^2 = 5.9616  positive: True   w6 = -4.8346, w8 = -4.6737
+n=  27 beta_max = 7.814323e-03  beta_max*n^2 = 5.6966  positive: True   w6 = -4.9042, w8 = -4.9527
+n=  28 beta_max = 6.949872e-03  beta_max*n^2 = 5.4487  positive: True   w6 = -4.9710, w8 = -5.2341
+n=  29 beta_max = 6.202584e-03  beta_max*n^2 = 5.2164  positive: True   w6 = -5.0351, w8 = -5.5178
+n=  30 beta_max = 5.553780e-03  beta_max*n^2 = 4.9984  positive: True   w6 = -5.0966, w8 = -5.8037
+n=  31 beta_max = 4.988185e-03  beta_max*n^2 = 4.7936  positive: True   w6 = -5.1557, w8 = -6.0915
+n=  32 beta_max = 4.493236e-03  beta_max*n^2 = 4.6011  positive: True   w6 = -5.2126, w8 = -6.3812
+n=  33 beta_max = 4.058541e-03  beta_max*n^2 = 4.4198  positive: True   w6 = -5.2673, w8 = -6.6727
+n=  34 beta_max = 3.675459e-03  beta_max*n^2 = 4.2488  positive: True   w6 = -5.3200, w8 = -6.9659
+n=  35 beta_max = 3.336769e-03  beta_max*n^2 = 4.0875  positive: True   w6 = -5.3707, w8 = -7.2606
+n=  36 beta_max = 3.036406e-03  beta_max*n^2 = 3.9352  positive: True   w6 = -5.4196, w8 = -7.5568
+n=  37 beta_max = 2.769256e-03  beta_max*n^2 = 3.7911  positive: True   w6 = -5.4667, w8 = -7.8543
+n=  38 beta_max = 2.530988e-03  beta_max*n^2 = 3.6547  positive: True   w6 = -5.5122, w8 = -8.1532
+n=  39 beta_max = 2.317916e-03  beta_max*n^2 = 3.5256  positive: True   w6 = -5.5562, w8 = -8.4534
+n=  40 beta_max = 2.126898e-03  beta_max*n^2 = 3.4030  positive: True   w6 = -5.5986, w8 = -8.7547
+n=  50 beta_max = 9.849190e-04  beta_max*n^2 = 2.4623  positive: True   w6 = -5.9550, w8 = -11.8211
+n=  75 beta_max = 2.316518e-04  beta_max*n^2 = 1.3030  positive: True   w6 = -6.5108, w8 = -19.7440
+n= 100 beta_max = 8.039790e-05  beta_max*n^2 = 0.8040  positive: True   w6 = -6.8299, w8 = -27.8441
+n= 150 beta_max = 1.748685e-05  beta_max*n^2 = 0.3935  positive: True   w6 = -7.1814, w8 = -44.2556
+n= 200 beta_max = 5.814874e-06  beta_max*n^2 = 0.2326  positive: True   w6 = -7.3706, w8 = -60.7855
+n= 400 beta_max = 3.923580e-07  beta_max*n^2 = 0.0628  positive: True   w6 = -7.6731, w8 = -127.2344
+n=1000 beta_max = 1.052968e-08  beta_max*n^2 = 0.0105  positive: True   w6 = -7.8661, w8 = -327.0959
+
+real	0m4.418s
+user	0m2.366s
+sys	0m0.004s

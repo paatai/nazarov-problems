@@ -70,7 +70,7 @@ Then he writes:
 \begin{quote}
 Unfortunately, condition (3.1) plays the same crucial role in our proof as it did in original Zygmund's proof. It remains unclear, for example, whether the estimate of the constant $C(E,\Lambda)$ depending only on the measure of $E$ is possible if $\Lambda$ is a union of two spectra, each of them satisfying (3.1).
 \end{quote}
-Here (3.1) is the condition $R(\Lambda)<\infty$. A union of two sets with this property need not have it; an example is $\Lambda_1\cup(\Lambda_1+1)$ with an infinite set $\Lambda_1$. For each fixed set $E$ the constant $C(E,\Lambda_1\cup\Lambda_2)$ is finite, because $\Lambda_1\cup\Lambda_2$ is a $\Lambda(4)$-set and Mikheev's theorem \cite{Mik} applies, see \cite[Section~3.4]{N93}. So the question is whether there is a bound that depends on $E$ only through $\mu(E)$. It does not matter whether one asks this for each pair $\Lambda_1,\Lambda_2$ separately or asks for a bound that depends only on $\mu(E)$ and on a number $R$ with $R(\Lambda_1),R(\Lambda_2)\le R$: the two forms are equivalent \cite[Theorem~1.1]{Iv1}.
+Here (3.1) is the condition $R(\Lambda)<\infty$. A union of two sets with this property need not have it; an example is $\Lambda_1\cup(\Lambda_1+1)$ with an infinite set $\Lambda_1$. For each fixed set $E$ the constant $C(E,\Lambda_1\cup\Lambda_2)$ is finite, because $\Lambda_1\cup\Lambda_2$ is a $\Lambda(4)$-set and Mikheev's theorem \cite{Mik} applies, see \cite[Section~3.4]{N93}. (For $p>2$ a set $\Lambda$ is called a $\Lambda(p)$-set if $\|f\|_p\le C\|f\|$ for all trigonometric polynomials $f$ with $\spec f\subset\Lambda$, with a constant $C$.) So the question is whether there is a bound that depends on $E$ only through $\mu(E)$. It does not matter whether one asks this for each pair $\Lambda_1,\Lambda_2$ separately or asks for a bound that depends only on $\mu(E)$ and on a number $R$ with $R(\Lambda_1),R(\Lambda_2)\le R$: the two forms are equivalent \cite[Theorem~1.1]{Iv1}.
 
 The question remains open. We answer it in the affirmative for all sets $E$ with $\mu(E)>\frac12$. For smaller sets we show that the method behind the known positive results does not reach all unions, and we prove the estimate for a class of spectra that contains the examples which we use for this purpose.
 
@@ -138,7 +138,7 @@ C(E,\Lambda)\le\frac2{\mu(E)}\exp\Bigl(C\log^{(d+\kappa)/\kappa}\frac C{\mu(E)}\
 \end{enumerate}
 \end{theorem}
 
-In part~(a) the ratio $Q$ depends on $m$. If the numbers $N_j$ divide each other, this is not necessary.
+In part~(a) the ratio $Q$ depends on $m$. If each $N_j$ divides $N_{j+1}$, this is not necessary.
 
 \begin{theorem}\label{thm:chain}
 For all $d,D\in\N$ there is a function $F_{d,D}:(0,1]\to[1,\infty)$ such that $C(E,\Lambda)\le F_{d,D}(\mu(E))$ for all $E$ with $\mu(E)>0$ whenever $N_j\mid N_{j+1}$ and $N_{j+1}\ge(2D+2)N_j$ for all $j$, and $\Lambda\subset s+\Sigma_{d,D}(N)$ for some $s\in\Z$.
@@ -146,7 +146,7 @@ For all $d,D\in\N$ there is a function $F_{d,D}:(0,1]\to[1,\infty)$ such that $C
 
 For example, one can take $N_j=10^j$ and $D=4$. The proof of Theorem~\ref{thm:chain} is by compactness and gives no explicit function $F_{d,D}$.
 
-If the numbers $r_v$ in Theorem~\ref{thm:clusters} are different powers of $10$, then $\Lambda_1\cup\Lambda_2\subset\Sigma_{2,1}(N)$ with $N_j=10^j$, and Theorem~\ref{thm:chain} bounds $C(E,\Lambda_1\cup\Lambda_2)$ by $F_{2,1}(\mu(E))$ for every graph $\cG$. With a sequence that grows faster we get an explicit bound.
+If the numbers $r_v$ in Theorem~\ref{thm:clusters} are different terms of the sequence $N_j=10^j$, then $\Lambda_1\cup\Lambda_2\subset\Sigma_{2,1}(N)$, and Theorem~\ref{thm:chain} bounds $C(E,\Lambda_1\cup\Lambda_2)$ by $F_{2,1}(\mu(E))$ for every graph $\cG$. With a sequence that grows faster we get an explicit bound.
 
 \begin{corollary}\label{cor:pair}
 There are $\Lambda_1,\Lambda_2\subset\N$ with $R(\Lambda_1)=R(\Lambda_2)=1$, where $\Lambda_2$ is a sequence with ratios at least $10$, such that:
@@ -160,7 +160,7 @@ C(E,\Lambda_1\cup\Lambda_2)\le\frac2{\mu(E)}\exp\Bigl(C_\kappa\log^{1+2/\kappa}\
 \end{corollary}
 
 \subsection{A small-ball estimate}
-Theorems~\ref{thm:digits} and~\ref{thm:chain} are based on an estimate for polynomials in many independent variables. Let $\Pb$ be the Haar probability measure on $\T^n$, regarded as the set of all $z=(z_1,\dots,z_n)\in\C^n$ with $|z_1|=\dots=|z_n|=1$, and let $z^k=z_1^{k_1}\cdots z_n^{k_n}$ for $k\in\Z^n$.
+Theorem~\ref{thm:digits} is based on an estimate for polynomials in many independent variables, and the proof of Theorem~\ref{thm:chain} uses a more general form of it (Proposition~\ref{prop:top}). Let $\Pb$ be the Haar probability measure on $\T^n$, regarded as the set of all $z=(z_1,\dots,z_n)\in\C^n$ with $|z_1|=\dots=|z_n|=1$, and let $z^k=z_1^{k_1}\cdots z_n^{k_n}$ for $k\in\Z^n$.
 
 \begin{theorem}\label{thm:ball}
 For all $d,D\in\N$ there are $C,c>0$ such that the following holds for every $n$. Let $\cK\subset\Z^n$ be a finite set of vectors $k$ with $|k_j|\le D$ for all $j$ and with at most $d$ nonzero coordinates, and let $f(z)=\sum_{k\in\cK}c_kz^k$ with $\sum_{k\in\cK}|c_k|^2=1$. Then
@@ -172,15 +172,15 @@ For all $d,D\in\N$ there are $C,c>0$ such that the following holds for every $n$
 The point is that $C$ and $c$ do not depend on $n$. The exponent has to depend on $D$: for the normalized polynomial $f(z)=a\,z^{-D}(1+z)^{2D}$, $n=1$, the probability is of the order $\eps^{1/(2D)}$.
 
 \subsection{What was known}\label{ss:known}
-\emph{One spectrum.} Better bounds than \eqref{eq:naz} are known under additional hypotheses on $\Lambda$; see \cite[Theorem~4.3]{Sar} and the references there. All of them assume that $R(\Lambda)<\infty$. On the real line there are analogues for thickened spectra: Kovrizhkin \cite[Theorem~2]{Kov} proved an estimate for functions with spectrum in $\bigcup_{\lambda\in\Lambda}[\lambda-\frac12,\lambda+\frac12]$ and periodic sets $E$, with a constant that depends only on $R(\Lambda)$ and on the density of $E$, and Saucedo and Tikhonov \cite{ST} treat relatively dense sets under a condition on the differences that is stronger than Zygmund's. We found no result on general unions of spectra besides \cite{Iv1}.
+\emph{One spectrum.} In \eqref{eq:naz} the number $\eps$ can be replaced by a logarithm: Kovrizhkin \cite[Lemma~1]{Kov2} gives, with a sketch of the proof, the bound $C(E,\Lambda)\le(CR/\mu(E))^{(CR/\mu(E))^2}$ for $R(\Lambda)\le R$, $R\ge1$, with an absolute constant $C$. Better bounds are known under additional hypotheses on $\Lambda$; see \cite[Theorem~4.3]{Sar} and the references there. All of them assume that $R(\Lambda)<\infty$. On the real line there are analogues for thickened spectra: Kovrizhkin \cite[Theorem~2]{Kov} proved an estimate for functions with spectrum in $\bigcup_{\lambda\in\Lambda}[\lambda-\frac12,\lambda+\frac12]$ and periodic sets $E$, with a constant that depends only on $R(\Lambda)$ and on the density of $E$, and Saucedo and Tikhonov \cite{ST} treat relatively dense sets and positive frequencies, under a condition on the differences that is stronger than Zygmund's. We found no result on general unions of spectra besides \cite{Iv1}.
 
 \emph{Theorem~\ref{thm:large}.} The scheme of the proof (few exceptional directions, linear relations between translates of $f$, growth of the set $E$ in small steps) and the count of exceptional directions for one spectrum are those of Nazarov's proof of \eqref{eq:naz}. The passage from the sets $\Gamma_j$ to their union is standard as well. It is a case of the inequality $\|T\|\le\sum_j\|T_{jj}\|$ for positive semidefinite block operators $T=(T_{ij})$, see \cite[p.~217, Problem~22]{HJ} and \cite[inequality~(5)]{Aud}. A criterion of the same kind for the union of two $\Lambda(2)$-sets is in \cite[Section~1, Remark~5]{Fou}.
 
 \emph{Theorem~\ref{thm:clusters}.} The relation between graphs without $4$-cycles and Sidon sets is well known. We have not seen it used for clusters.
 
-\emph{Theorem~\ref{thm:ball}.} The method of the proof (decoupling by the Cauchy--Schwarz inequality, then conditioning on one group of variables after another) is standard for polynomials in independent random variables; see for example \cite{CTV}. With $C\log^{-c}(1/\eps)$ in the place of $C\eps^c$ the estimate follows from the inequality of Carbery and Wright \cite{CW} for polynomials on a cube, if one replaces the exponentials by Taylor polynomials, and this would be enough for qualitative forms of Theorem~\ref{thm:digits}. For linear sums $\sum_ja_jz_j$ the estimate is known, also with vectors $a_j$ (Ullrich \cite{Ull}, Favorov \cite{Fav}). Ullrich also noted a logarithmic form for sums over two or more independent sequences of variables; there he applies the inequality for vectors in a space of random variables, which is the idea of Lemma~\ref{lem:forms} below. For trigonometric polynomials in Gaussian variables an estimate of this kind, with a constant that does not depend on the number of variables, was stated in 2020; its author restricted it in 2021 to sums with a bounded number of terms \cite{Zel}.
+\emph{Theorem~\ref{thm:ball}.} The method of the proof (decoupling by the Cauchy--Schwarz inequality, then conditioning on one group of variables after another) is standard for polynomials in independent random variables; see for example \cite{CTV}. With $C\log^{-c}(1/\eps)$ in the place of $C\eps^c$ the estimate follows from the inequality of Carbery and Wright \cite[Theorem~2]{CW} for polynomials on a cube, if one replaces the exponentials by Taylor polynomials (one uses the case $q=1$, in which the constant does not grow with the degree), and this would be enough for qualitative forms of Theorem~\ref{thm:digits}. For linear sums $\sum_ja_jz_j$ the estimate is known, also with vectors $a_j$: Ullrich \cite{Ull} proved a logarithmic form, and Favorov \cite{Fav} bounded negative moments, which gives a power of $\eps$. Ullrich also noted the logarithmic form for sums over two or more independent sequences of variables; there he applies the inequality for vectors in a space of random variables, which is the idea of Lemma~\ref{lem:forms} below. For trigonometric polynomials in Gaussian variables an estimate of this kind, with a constant that does not depend on the number of variables, was stated in 2020; its author restricted it in 2021 to sums with a bounded number of terms \cite{Zel}.
 
-\emph{Theorems~\ref{thm:digits} and~\ref{thm:chain}.} For $d=1$ and sequences with $N_{j+1}\ge(2D+2)N_j$ the numbers $R(\Lambda)$ are bounded in terms of $D$, and the estimates follow from \eqref{eq:naz}. For $d\ge2$ the sets $\Lambda$ in Theorem~\ref{thm:chain} are $\Lambda(4)$-sets (Lemma~\ref{lem:four}), and for each fixed $E$ the finiteness of $C(E,\Lambda)$ follows from Mikheev's theorem; see \cite{Hare} for extensions of this theorem to other groups. The point of the theorems is that the bound depends on $E$ only through $\mu(E)$.
+\emph{Theorems~\ref{thm:digits} and~\ref{thm:chain}.} For $d=1$ and sequences with $N_{j+1}\ge(2D+2)N_j$ the numbers $R(\Lambda)$ are bounded in terms of $D$, and the estimates follow from \eqref{eq:naz}. Sums with more digits were studied by Bonami \cite{Bon}, for fixed sets $E$. Let $\Lambda$ be the set of all sums $\pm N_{j_1}\pm\dots\pm N_{j_d}$ with $j_1>\dots>j_d$. If $N_{j+1}\ge2N_j$ for all $j$, then $\Lambda$ is a $\Lambda(p)$-set for every $p>2$ \cite[Chapter~II, Corollary~4]{Bon}; the proof uses Riesz products and an average over phases, as our proof of Lemma~\ref{lem:four}. If $N_{j+1}\ge3N_j$ for all $j$, then $C(E,\Lambda)<\infty$ for every $E$ with $\mu(E)>0$ \cite[Chapter~IV, Theorem~5]{Bon}, and there is an analogue for polynomials in infinitely many variables $z_j$ \cite[Chapter~IV, Theorem~6]{Bon}; Bonami writes that this chapter owes much to Y.~Meyer. Our proof of Lemma~\ref{lem:unique} follows the same pattern: induction on the number of digits, and small translations of $E$. In general the sets $\Lambda$ in Theorem~\ref{thm:chain} are $\Lambda(4)$-sets (Lemma~\ref{lem:four}), and for each fixed $E$ the finiteness of $C(E,\Lambda)$ follows from Mikheev's theorem; see \cite{Hare} for extensions of this theorem to other groups. The point of Theorems~\ref{thm:digits} and~\ref{thm:chain} is that the bound depends on $E$ only through $\mu(E)$.
 
 Apart from what is said in this section, the results of the paper are new as far as we know.
 
@@ -391,7 +391,7 @@ If $S$ does not meet $B_i$, then $F_S$ takes the same value at $\xi^T$ and at $\
 \[
 \Pb(|F|\le u\tau)^{2^s}\le\Pb(|\Delta|\le2^su\tau)\le\chi_s(2^su/c_s).
 \]
-This is (i) with $\Psi(u)=\chi_s(2^su/c_s)^{2^{-s}}$, and (ii) follows from the definitions of $\chi$, $\chi_1$ and $\chi_s$.
+This is (i) with $\Psi(u)=\chi_s(2^su/c_s)^{2^{-s}}$, and (ii) follows from the definitions of $\chi$, $\chi_1$ and $\chi_s$; for $u\ge1$ the bound $C'u^{c'}$ is trivial if $C'\ge1$.
 \end{proof}
 
 \subsection{Proof of Theorem~\ref{thm:ball}}
@@ -418,7 +418,7 @@ The assertion on the exponent after Theorem~\ref{thm:ball} is clear: $|f(z)|$ is
 
 \section{Sums with few digits}\label{s:digits}
 
-In this section $d,D\in\N$ are fixed, and $C,c>0$ depend only on $d$ and $D$, unless we say otherwise. We choose $C\ge1$ and $c\le1$ such that Theorem~\ref{thm:ball} holds with these numbers. Then for every $f$ as in this theorem, but without the normalization, and for all $\eps>0$
+In this section $d,D\in\N$ are fixed, and $C,c>0$ depend only on $d$ and $D$, unless we say otherwise. We choose $C\ge1$ and $c\le1$ such that Theorem~\ref{thm:ball} holds with these numbers. Then for every $f\ne0$ as in this theorem, but without the normalization, and for all $\eps>0$
 \begin{equation}\label{eq:ball}
 \Pb(|f|\le\eps\|f\|_2)\le C\eps^c .
 \end{equation}
@@ -647,7 +647,7 @@ We shall pass to subsequences without changing the notation. The letter $\omega_
 \begin{equation}\label{eq:keep}
 \liminf_{n\to\infty}\mu\{|f_n|\le\omega_n\}\ge m
 \end{equation}
-with some $\omega_n\to0$. In the sequel we use only \eqref{eq:keep} and $\|f_n\|\le1$. By Lemma~\ref{lem:blocks}, if positions $p_a$ and numbers $g=g_n\to\infty$ satisfy the hypothesis of this lemma for $f_n$, then for the corresponding functions $F_{n,x}$
+with some $\omega_n\to0$. In the sequel we use only \eqref{eq:keep}, $\|f_n\|\le1$ and $\|f_n\|\to1$. By Lemma~\ref{lem:blocks}, if positions $p_a$ and numbers $g=g_n\to\infty$ satisfy the hypothesis of this lemma for $f_n$, then for the corresponding functions $F_{n,x}$
 \begin{equation}\label{eq:keepF}
 \liminf_{n\to\infty}\,(\mu\times\Pb)\{|F_{n,x}(\theta)|\le\omega_n\}\ge m .
 \end{equation}
@@ -712,6 +712,9 @@ The proofs in this paper were generated using Grok Bot using Grok Build.
 \bibitem{Aud}
 K.~M.~R.~Audenaert, \emph{A norm compression inequality for block partitioned positive semidefinite matrices}, Linear Algebra Appl. \textbf{413} (2006), no.~1, 155--176; arXiv:math/0505680.
 
+\bibitem{Bon}
+A.~Bonami, \emph{\'Etude des coefficients de Fourier des fonctions de $L^p(G)$}, Ann. Inst. Fourier (Grenoble) \textbf{20} (1970), no.~2, 335--402.
+
 \bibitem{CW}
 A.~Carbery and J.~Wright, \emph{Distributional and $L^q$ norm inequalities for polynomials over convex bodies in $\R^n$}, Math. Res. Lett. \textbf{8} (2001), no.~3, 233--248.
 
@@ -738,6 +741,9 @@ R.~A.~Horn and C.~R.~Johnson, \emph{Topics in Matrix Analysis}, Cambridge Univer
 
 \bibitem{Kov}
 O.~Kovrizhkin, \emph{The uncertainty principle for relatively dense sets and lacunary spectra}, Harmonic Analysis at Mount Holyoke, Contemp. Math., vol.~320, Amer. Math. Soc., Providence, RI, 2003, pp.~249--257; arXiv:math/0212129.
+
+\bibitem{Kov2}
+O.~Kovrizhkin, \emph{A version of the uncertainty principle for functions with lacunary Fourier transforms}, J. Math. Anal. Appl. \textbf{288} (2003), no.~2, 606--633.
 
 \bibitem{Mik}
 I.~M.~Mikheev, \emph{On lacunary series}, Mat. Sb. (N.S.) \textbf{98(140)} (1975), no.~4, 538--563 (Russian); English transl., Math. USSR-Sb. \textbf{27} (1975), no.~4, 481--502.

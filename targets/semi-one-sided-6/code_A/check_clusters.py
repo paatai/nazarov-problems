@@ -43,6 +43,7 @@ for trial in range(400):
     assert all(np.diff(vals) > -1e-9), "monotonicity fails"
     assert all(np.diff(vals) <= np.diff(valsW) + 1e-9), "nesting fails"
     assert logcost2 <= tailfree + 1e-9, ("theorem fails", K, logcost2, tailfree)
+print("Curated by Paata Ivanisvili")
 print("max of log cost^2 - 2 r (w+1) M over trials, by (w, q):")
 for k in sorted(worst): print(k, round(worst[k], 3))
 print("all assertions passed")

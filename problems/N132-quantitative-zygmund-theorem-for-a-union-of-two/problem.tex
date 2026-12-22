@@ -56,6 +56,7 @@ Let $R\ge1$ and $\Lambda=\Lambda_1\cup\Lambda_2\subset\Z$ with $R(\Lambda_1),R(\
 \begin{itemize}
 \item \textbf{One Zygmund spectrum.} Zygmund's theorem \cite{Zyg}: if $R(\Lambda)<\infty$ then $C(E,\Lambda)<\infty$ for every $E$ of positive measure. Nazarov's quantitative version \cite[Theorem~3.6]{N93}: $C(E,\Lambda)\le\exp\{B(\varepsilon,R(\Lambda))/\mu(E)^{2+\varepsilon}\}$ for every $\varepsilon>0$ (the $\varepsilon$ can be dropped, see problem N133). Better bounds under additional hypotheses (Hadamard gaps; difference set $D\Lambda$ a $\Lambda(p)$-set) are in Nazarov's unpublished 1995 preprint \cite{N95} and in Sartori \cite{Sar} (Theorem~4.3 and Appendix~A of arXiv v3); all of them assume $R(\Lambda)<\infty$.
 \item \textbf{Qualitative finiteness for the union.} Expanding $|f|^2$ shows $\|f\|_4^4\le(1+R)\|f\|_2^4$ when $\operatorname{spec}f\subset\Lambda_i$, so $\Lambda_1\cup\Lambda_2$ is a $\Lambda(4)$-set with constant depending only on $R$. By H\"older's inequality $\int_E|f|^2\le\mu(E)^{1/2}\|f\|_4^2$, so Mikheev's theorem \cite{Mik} (as quoted in \cite[\S3.4]{N93}) gives $C(E,\Lambda)<\infty$ for every $E$ with $\mu(E)>0$, without any bound in terms of $\mu(E)$.
+\item \textbf{Sums of few terms of a lacunary sequence, for fixed $E$.} Let $\Lambda$ be the set of all sums $\pm N_{j_1}\pm\dots\pm N_{j_d}$ with $j_1>\dots>j_d$, where $N_{j+1}\ge3N_j$ for all $j$. Then $C(E,\Lambda)<\infty$ for every $E$ with $\mu(E)>0$: Bonami \cite[Chapter~IV, Theorem~5]{Bon}, who writes that this chapter owes much to Y.~Meyer. The constant depends on $E$ itself, not only on $\mu(E)$.
 \item \textbf{Why the known proofs fail.} The union need not satisfy (3.1): for $\Lambda_2=\Lambda_1+1$ with $\Lambda_1$ infinite the difference $1$ has infinitely many representations. The cross differences $\Lambda_1-\Lambda_2$ can have unbounded multiplicity, which breaks the argument based on $|f|^2$ used in \cite{N93,N95,Sar}.
 \item \textbf{Relation to other problems.} The question is the simplest test case of the ``quantitative Mikheev'' direction of N127 (Kislyakov-type conjecture), since $\Lambda$ is a $\Lambda(4)$-set.
 \item \textbf{Sets of measure close to $1$.} The estimate of $\|f\|_4$ gives $C(E,\Lambda)\le2$ for $\mu(E)\ge1-\frac1{16(1+R)}$. As far as we know this was the only bound of the required kind for general unions; the range shrinks as $R$ grows.
@@ -308,8 +309,8 @@ generality. With $C\log^{-c}(1/\varepsilon)$ in place of $C\varepsilon^c$, (xii)
 inequality of Carbery and Wright \cite{CW} for polynomials on a cube, if one replaces the exponentials by Taylor polynomials, and this would be enough for (xi) with other bounds. For linear sums
 $\sum_ja_jz_j$ the estimate is known, also for vectors $a_j$ and with negative moments (Ullrich \cite{Ull}, Favorov \cite{Fav}). Ullrich also noted a logarithmic form for sums
 $\sum_{j,l}a_{jl}z_jw_l$ over two or more independent sequences of variables; he applies the inequality for vectors in a space of random variables, which is the conditioning of the first proof. For Gaussian angles $\theta_j$ an estimate like (xii) was stated in
-2020; its author restricted it in 2021 to sums with a bounded number of terms \cite{Zel}. For each fixed set $E$ the constants in (xi)(c) are finite by Mikheev's theorem, see
-Section~\ref{sec:prev}; the new point is that the bound depends on $E$ only through $\mu(E)$.
+2020; its author restricted it in 2021 to sums with a bounded number of terms \cite{Zel}. For each fixed set $E$ the constants in (xi)(c) are finite by Mikheev's theorem, and for sums of $d$ terms $\pm N_j$ this kind of statement is due to
+Bonami \cite{Bon}, see Section~\ref{sec:prev}; the new point is that the bound depends on $E$ only through $\mu(E)$.
 
 \subsection*{What remains open}
 The question itself for $\mu(E)\le1/2$, in both forms, which are equivalent by (i). The smallest open case is that of two Sidon sets; the test case is, by
@@ -317,9 +318,10 @@ The question itself for $\mu(E)\le1/2$, in both forms, which are equivalent by (
 evidence only. A counterexample, if there is one, needs sets $E$ with $\mu(E)\le1/2$, and by (iv) these sets cannot be unions of boundedly many arcs. By (xi) the pairs in (x)
 do not give one if the numbers $r_v$ grow fast enough.
 
-In (xi)(a) the ratio $Q$ depends on $m$. We have no verified proof of a bound for a fixed ratio and all $m$, for example for $\Lambda\subset\Sigma_{2,1}(N)$ with $N_j=10^j$. (A remark, checked by nobody
-else and not part of the verified results: if all quotients $N_{j+1}/N_j$ are integers and at least $2D+2$, a compactness argument gives a bound for $C(E,\Lambda)$,
-$\Lambda\subset s+\Sigma_{d,D}(N)$, that depends only on $d$, $D$ and $\mu(E)$; it is not explicit.)
+In (xi)(a) the ratio $Q$ depends on $m$. This is not necessary if every $N_j$ divides $N_{j+1}$ and $N_{j+1}\ge(2D+2)N_j$, for example for $N_j=10^j$ and $D\le4$: then
+$C(E,\Lambda)$, $\Lambda\subset s+\Sigma_{d,D}(N)$, has a bound that depends only on $d$, $D$ and $\mu(E)$; it is not explicit. This is Theorem~5 of the second paper named below, with a
+complete proof by compactness. The proof was checked line by line in both audits of the paper; unlike the numbered items, the theorem has no second, independent proof. We do not know whether the
+divisibility can be omitted.
 
 The proofs in this section were generated using Grok Bot using Grok Build.
 
@@ -327,14 +329,17 @@ The proofs in this section were generated using Grok Bot using Grok Build.
 \texttt{targets/zygmund-union-2/AUDIT.md} (sets of measure larger than $1/2$, cube model);\\
 \texttt{targets/zygmund-union/AUDIT.md} (items (i)--(ix));\\
 \texttt{targets/union-two-spectra-2/AUDIT.md} (items (x)--(xii), second condition in the cube model).\\
-Paper: Curated by Paata Ivanisvili, \emph{On Nazarov's question about unions of two Zygmund spectra} (\texttt{paper/zygmund-union/main.pdf}, 22~pp.,
-version~2; paper final, passed two independent paper audits). It contains items (i)--(ix), not the results on sets of measure larger than $1/2$ and on the cube
-model, and not items (x)--(xii).
+First paper: Curated by Paata Ivanisvili, \emph{On Nazarov's question about unions of two Zygmund spectra} (\texttt{paper/zygmund-union/main.pdf}, 22~pp.,
+version~2; paper final, passed two independent paper audits). It contains items (i)--(ix).\\
+Second paper: Curated by Paata Ivanisvili, \emph{Zygmund's inequality for unions of spectra: large sets, and sums with few digits}
+(\texttt{paper/zygmund-union-large-sets/main.pdf}, 18~pp.; paper final, passed two independent paper audits). It contains the results on sets of measure larger than $1/2$, with an explicit
+bound, and on the cube model, items (x)--(xii) with complete proofs, where in (xi)(b) the condition $N_{j+1}\ge(2D+2)N_j$ is not needed, and the theorem on sequences with $N_j\mid N_{j+1}$.
 
 \begin{thebibliography}{99}
 \bibitem{N93} F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{5} (1994), no.~4, 663--717.
 \bibitem{N95} F.~L.~Nazarov, \emph{Summability of large powers of logarithm of classic lacunary series and its simplest consequences}, unpublished preprint (1995), available on the author's preprint page.
 \bibitem{Aud} K.~M.~R.~Audenaert, \emph{A norm compression inequality for block partitioned positive semidefinite matrices}, Linear Algebra Appl.\ \textbf{413} (2006), no.~1, 155--176, DOI 10.1016/j.laa.2005.08.017; arXiv:math/0505680.
+\bibitem{Bon} A.~Bonami, \emph{\'Etude des coefficients de Fourier des fonctions de $L^p(G)$}, Ann.\ Inst.\ Fourier (Grenoble) \textbf{20} (1970), no.~2, 335--402, DOI 10.5802/aif.357.
 \bibitem{CW} A.~Carbery, J.~Wright, \emph{Distributional and $L^q$ norm inequalities for polynomials over convex bodies in $\R^n$}, Math.\ Res.\ Lett.\ \textbf{8} (2001), no.~3, 233--248, DOI 10.4310/MRL.2001.v8.n3.a1.
 \bibitem{Fav} S.~Yu.~Favorov, \emph{A generalized Kahane--Khinchin inequality}, Studia Math.\ \textbf{130} (1998), no.~2, 101--107, DOI 10.4064/sm-130-2-101-107.
 \bibitem{Fou} J.~J.~F.~Fournier, \emph{Uniformizable $\Lambda(2)$ sets and uniform integrability}, Colloq.\ Math.\ \textbf{51} (1987), 119--129, DOI 10.4064/cm-51-1-119-129.

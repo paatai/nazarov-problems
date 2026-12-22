@@ -1,16 +1,16 @@
 Curated by Paata Ivanisvili
 
-# The approach by positive quadratic forms cannot give N052(a) for 4/3 <= s < 3/2
+# The cubic identity with a kernel whose exponent increases with the scale never gives a non-negative quadratic form (a limit of the method for N052(a), s >= 4/3)
 
 Constructor A, fourth part. Tuesday 22 December 2026, started 05:55 PT; this version TIMESTAMP PT. Supplement to `constructor_A.md` (= [A]; "[A, 4.5]" means Section 4.5 there; its audited text has md5 5b7bfee3ee863cacacdef634796fd4ee).
 
-**Status.** PROVED: three negative results, Theorems A4.1 and A4.2 and Proposition A4.3. They are self-contained; [A] is needed only for the motivation. N052(a) itself stays open for 4/3+η_d<=s<3/2.
-*In words.* [A, Theorem 1] (N052(a) for s<4/3) rests on the identity ∫R^sρ.(K_W*ρ)ρ=∫𝒬_x(ρ)ρ(x)dx with a quadratic form 𝒬_x>=0 and a pure power W'(r)=r^{-s-κ}, s<κ<κ_c=2(2-s). For s>=4/3 there is no such κ, and one would like to use a kernel W whose exponent is s+κ_1, κ_1<κ_c, at small scales and s+κ_2, κ_2>s, at large scales, together with a better choice of the free ("null") part of 𝒬_x. We show that this is impossible: if κ_1<κ_2, then no choice of the null part (of natural size at small scales) makes 𝒬_x non-negative.
+**Status.** PROVED: three negative results, Theorems A4.1 and A4.2 and Proposition A4.3. They are self-contained; [A] is needed only for the motivation. N052(a) itself stays open for s>=4/3+η_d.
+*In words.* [A, Theorem 1] (N052(a) for s<4/3) rests on the identity ∫R^sρ.(K_W*ρ)ρ=∫𝒬_x(ρ)ρ(x)dx with a quadratic form 𝒬_x>=0 and a pure power W'(r)=r^{-s-κ}, s<κ<κ_c=2(2-s). For s>=4/3 there is no such κ. (For 4/3<=s<4/3+η_d [A, Theorem 5] uses the limit κ->κ_c.) For larger s one would like to use a kernel W whose exponent is s+κ_1, κ_1<κ_c, at small scales and s+κ_2, κ_2>s, at large scales, together with a better choice of the free ("null") part of 𝒬_x. We show that this is impossible: if κ_1<κ_2, then no choice of the null part (of natural size at small scales) makes 𝒬_x>=0.
 The reason is an invariance. Powers of the area of the triangle x,y,z are positive definite kernels in (y,z), and the area does not change if x is translated parallel to y-z. This makes the trace of 𝒬_x against such kernels equal to 0 and forces 𝒬_x to vanish on even functions; then some values of the form on odd functions are determined as well, and they violate the Cauchy–Schwarz inequality.
 
 ---
 
-    # 1. Setting and results
+# 1. Setting and results
 
 Let d>=3, s>1, 0<κ_1<κ_2<=2, σ_i=s+κ_i/2, σ_2<d. (For N052(a) 1<s<3/2, κ_1<κ_c, s<κ_2<3-s.)
 
@@ -61,7 +61,7 @@ Let χ in C_c^∞(R^d) be radial, χ>=0, ∫χ^3=1, and for R>=1
 
 Then 0<=Ξ_R<=1 (Hölder), Ξ_R(y,z)->1 as R->∞, Ξ_R(y,z)=0 if |y| or |z| is larger than C_χR, and Ξ_R(y,z) is the value at (0,y,z) of a function of three points that is invariant under permutations and isometries. Put G_R(y,z)=|y∧z|^{-θ}Ξ_R(y,z)>=0.
 
-*The null part.* For θ in I, ∬N(|y|,|z|,|y-z|)G_R(y,z)dydz=0. Indeed the integral converges absolutely by (S) and 2.2. The linear maps (y,z)->(-y,z-y) and (y,z)->(y-z,-z) preserve dydz and G_R (they only change the base point of the triangle; (-y)∧(z-y)=-y∧z, (y-z)∧(-z)=-y∧z) and transform N(p,q,r) into N(p,r,q) and into N(r,q,p)=N(q,r,p), where p=|y|, q=|z|, r=|y-z|. The sum of the three integrands is 0.
+*The null part.* For θ in I, ∬N(|y|,|z|,|y-z|)G_R(y,z)dydz=0. Indeed the integral converges absolutely by (S) and 2.2. The linear maps (y,z)->(-y,z-y) and (y,z)->(y-z,-z) preserve dydz and G_R (they only change the base point of the triangle; (-y)∧(z-y)=-y∧z, (y-z)∧(-z)=-y∧z) and transform N(p,q,r) into N(p,r,q) and into N(r,q,p)=N(q,r,p), where p=|y|, q=|z|, r=|y-z|. So 3∬NG_R=∬[N(p,q,r)+N(p,r,q)+N(q,r,p)]G_R=0.
 
 **2.2. The source part.** *Let d-σ_2<θ<d-σ_1. Then ∬_{R^d×R^d}|𝒮(y,z)||y∧z|^{-θ}dydz<∞ and ∬𝒮(y,z)|y∧z|^{-θ}dydz=0.*
 Substitute z=y-u. Then |y∧z|=|y∧u| and, with F=K_s, 𝒮(y,y-u)=½[F(y)-F(y-u)].K_W(u)=½W'(|u|)[F(y)-F(y-u)].u/|u|.
@@ -81,7 +81,7 @@ On the other hand let χ_w(y)=χ((w+y)/R), m_R(dw)=R^{-d}χ(w/R)dw and f_{w,Y}(y
     S_R = Σ_ka_kΣ_{l even, l<=2k}c_{k,l}Σ_m∫𝒬_0(f_{w,Y_{lm}})m_R(dw).
 
 Here 𝒬_0(f)=∬𝒦f(y)f(z)dydz converges absolutely by (S), since |f_{w,Y}(y)f_{w,Y}(z)|<=C(|y||z|)^{-θ}<=C|y∧z|^{-θ} with bounded support. With a smooth cut-off at 0, f_{w,Y}(y)(1-χ_0(y/ε)) is in C_c^∞(R^d); so (P1) and dominated convergence (ε->0) give 𝒬_0(f_{w,Y})>=0, and (P2), if it holds for φ,Y,c, holds also for ρ=f_{w,Y}.
-Suppose that (P2) holds for some φ != 0, c>0 and some Y != 0 of even degree l; we may assume that Y belongs to the basis. All terms of the last sum are >=0. Keeping only the term with this Y and k=l/2 we get, with w=Rv,
+Suppose that (P2) holds for some φ != 0, c>0 and some Y != 0 of even degree l; we may assume that Y belongs to the orthonormal basis. All terms of the last sum are >=0. Keeping only the term with this Y and k=l/2 we get, with w=Rv,
 
     S_R >= a_kc_{k,l}c ∫χ(v) ∫_1^2 | ∫φ(|y|/r)Y(y/|y|)^2χ(v+y/R)|y|^{-θ}dy |^2 (dr/r) dv.
 
@@ -189,7 +189,7 @@ Let 𝔙 be the linear space of all functions f=Σ_j|y|^{-δ_j}f_{ν_j} (finite 
 
 *Step 3: ||h(|y|)Y(y/|y|)||=0 for h in C_c^∞(0,∞) and Y=Y_{lm} with even l.* For w=δ+iη, 0<δ<δ_0, let V_w(y)=|y|^{-w}Y(y/|y|). Let ζ in C_c^∞(R^d) be radial, ζ=1 near 0, and let δ<δ'<δ_0. Then V_w=|y|^{-δ'}u_1+u_2 with u_1=ζ|y|^{δ'-w}Y, u_2=(1-ζ)|y|^{-w}Y. The Fourier transform of u_1 is bounded and O(|ω|^{-d-(δ'-δ)}) at infinity, that of u_2 is O(|ω|^{δ-d}) near 0 and decreases rapidly at infinity; so both are in L^1(R^d), with norms O((1+|η|)^M), and they depend analytically on w as elements of L^1. Hence V_w is in 𝔙, and for g in 𝔙 the function w->q(V_w,g) is analytic in 0<Re w<δ' for each δ'<δ_0. For real w=δ it is 0: with k=l/2 and the coefficients a_k(δ) of (1-t^2)^{-δ/2}, a_k(δ)c_{k,l}q_R^θ(V_δ,V_δ)<=∬𝒦|y∧z|^{-θ-δ}Ξ_Rdydz->0 by (2.1), because all other terms of the expansion of (1-t^2)^{-δ/2} give non-negative contributions; so ||V_δ||=0. Therefore q(V_w,g)=0 for all w in the strip. By Mellin inversion hY=(1/2π)∫_Rh^(δ+iη)V_{δ+iη}dη with a rapidly decreasing h^; the corresponding integrals of the Fourier transforms of u_1, u_2 converge in L^1, so q(hY,g)=0 for all g in 𝔙, and ||hY||=0.
 
-*Step 4: ||e_ω+e_{-ω}||=0.* Let f=e_ω+e_{-ω} and n>=2; we may assume that ζ(ny)=0 where ζ(y/n) != 1. Write f=ζ(ny)f+[ζ(y/n)-ζ(ny)]f+[1-ζ(y/n)]f.
+*Step 4: ||e_ω+e_{-ω}||=0.* Let f=e_ω+e_{-ω} and let n be so large that ζ(ny)=0 where ζ(y/n) != 1. Write f=ζ(ny)f+[ζ(y/n)-ζ(ny)]f+[1-ζ(y/n)]f.
 The first term is |y|^{-δ'}(|y|^{δ'}ζ(ny)f), and the Fourier transform of |y|^{δ'}ζ(ny) has the L^1-norm Cn^{-δ'}; so its seminorm tends to 0 as n->∞. The second term is an even function in C_c^∞(R^d\{0}); its expansion in spherical harmonics contains only even degrees and converges in C^j for every j, with supports in a fixed compact set, so the Fourier transforms converge in L^1; by Step 3 its seminorm is 0. For the third term write ζ(y)=∫ζ^(ξ)e^{iξ.y}dξ, ∫ζ^=1; then [1-ζ(y/n)]e_ω=∫(e_ω-e_{ω+ξ/n})ζ^(ξ)dξ, and its seminorm is at most ∫||e_ω-e_{ω+ξ/n}|| |ζ^(ξ)|dξ->0 by Step 2 and dominated convergence. So ||f||=0.
 
 *Step 5.* By Step 4 x(ω_1,-ω_2)=-x(ω_1,ω_2). So (3.8) in the limit is the three-term relation of 3.2(b), and (3.1) follows. QED
@@ -214,8 +214,7 @@ with X_w(r)=0 for large r, so it is χ(w)/(δ-iξ)+O(1) for |ξ|<=1, uniformly i
 
 # 5. Remarks
 
-**5.1. What it means for the problem.** For s>=4/3 the argument of [A] would need W with κ_1<κ_c<=s<κ_2. By Theorem A4.2 no null kernel with (S) gives a form 𝒬_x>=0 for such W. So for s>=4/3+η_d, N052(a) cannot be reached by an identity whose right side is non-negative for each x separately; positivity can only come from the integration in x with respect to the same measure, as in the hypothesis (RP) of [A, 10.5], which is not touched by the results above. The theorems hold for all s>1 (with σ_2<d), so the same is true for attempts to prove the maximum principle N047 for larger s with such forms.
-A quantity that is excluded less directly: forms that are non-negative only for ρ>=0 (Comment 4).
+**5.1. What it means for the problem.** For s>=4/3 the argument of [A] would need W with κ_1<κ_c<=s<κ_2. By Theorem A4.2 no null kernel with (S) gives a form 𝒬_x>=0 for such W. So for s>=4/3+η_d, N052(a) cannot be obtained from an identity of this type whose right side is non-negative for each x separately. Positivity can only come from the integration in x with respect to the same measure, as in the hypothesis (RP) of [A, 10.5], which is not touched by the results above, or perhaps from ρ>=0 (Comment 4). The theorems hold for all s>1 with σ_2<d; so they also limit attempts to prove the maximum principle N047 for larger s with such forms.
 
 **5.2. Numerical checks** (`code_A4/check_sum_rule.py`, `code_A4/check_one_dim.py`, output in `code_A4/results_obstruction.txt`).
 (a) For pure powers and absolutely convergent sums the argument of Section 4 gives the identity Σ_{l even}dim(l)b_lM_l(0)=0, where b_l>0 is the coefficient of degree l of (1-t^2)^{-(d-σ)/2}. For the kernels of `constructor_A5.md`, whose multipliers are computed there by a different method, the sum over l>=2 and the term l=0 cancel with a relative error of at most 2·10^{-9} in seven cases (d=3, 4, 5, 8); all b_l and all M_l(0), l>=2 even, are positive, and M_0(0)<0.

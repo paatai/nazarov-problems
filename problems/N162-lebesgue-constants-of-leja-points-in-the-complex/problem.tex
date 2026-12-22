@@ -33,11 +33,13 @@ sequences of uniformly perfect subsets of such arcs;
 smooth Jordan curves and arcs, and for $\tau$-Leja sequences on this boundary;
 (\ref{it:disc})~polynomial growth of $\Lambda_n$ for all $\tau$-Leja sequences of every compact set between a circle and the closed disc bounded by it, for every
 $\tau\in(0,1]$ and every starting point, with an exponent that depends only on $\tau$;
+(\ref{it:doubling})~$\Lambda_n\le\exp(C\log^Cn)$ for $\tau$-Leja sequences on every uniformly perfect outer boundary with a doubling equilibrium measure, in particular on
+the boundary of a square and on every other Jordan polygon;
 (\ref{it:rate})~$\Lambda_n\le\exp(C\sqrt n\log n)$ for every compact set with a H\"older continuous Green function, in particular for every uniformly perfect $K\subset\C$;
 (\ref{it:most})~for these sets, polynomial bounds for most of the fundamental Lagrange polynomials, which give no new bound for $\Lambda_n$;
 (\ref{it:circ})~the bound of \cite{AN}, with twice the exponent, on every regular compact subset of a circle, hence polynomial growth on the uniformly perfect ones;
 (\ref{it:key})~the natural planar substitute for the Key Lemma, a Key Lemma for mutually separated points, is false on the closed disc.
-All new as far as we can tell. Open: polynomial growth for general uniformly perfect $K\subset\C$. See the section \emph{Our progress} below.
+All new as far as we can tell. Open: polynomial growth for general uniformly perfect $K\subset\C$, already for the boundary of a square. See the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -61,7 +63,7 @@ Extend these bounds to compact sets $K\subset\C$: for Leja and $\tau$-quasi Leja
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
-\item \emph{Subexponential growth in $\C$ (solved).} Totik \cite{To}: ``It is shown that on a set of positive logarithmic capacity the Lebesgue constants associated with Leja points are subexponential. Actually, the same result is verified for the so-called $\tau$-Leja points introduced by Andrievskii and Nazarov.'' Thus $\Lambda_n^{1/n}\to1$ for every nonpolar compact $K\subset\C$; the theorem gives no rate. For $\tau=1$ and sets with piecewise $C^2$ outer boundary this is due to Taylor and Totik \cite{TT}. The $\tau$-Leja sequences are the pseudo Leja sequences of constant growth $1/\tau$ of Bia{\l}as-Cie{\.z} and Calvi \cite{BCC}; for $\tau<1$ their points may lie inside $K$.
+\item \emph{Subexponential growth in $\C$ (solved).} Totik \cite{To}: ``It is shown that on a set of positive logarithmic capacity the Lebesgue constants associated with Leja points are subexponential. Actually, the same result is verified for the so-called $\tau$-Leja points introduced by Andrievskii and Nazarov.'' Thus $\Lambda_n^{1/n}\to1$ for every nonpolar compact $K\subset\C$; the theorem gives no rate. For $\tau=1$ and sets with piecewise $C^2$ outer boundary, in particular for polygons, this is due to Taylor and Totik \cite{TT}; for nodes on an outer boundary that is a finite union of quasiconformal arcs see Andrievskii \cite{An17} and, for all $\tau$, Bia{\l}as-Cie{\.z}, Kosek and Stawiska \cite[Theorem~3.9]{BKS}. These theorems give no rate either. The $\tau$-Leja sequences are the pseudo Leja sequences of constant growth $1/\tau$ of Bia{\l}as-Cie{\.z} and Calvi \cite{BCC}; for $\tau<1$ their points may lie inside $K$.
 \item \emph{Polynomial bounds in $\C$} for Leja sequences are known in the literature only for the unit disk: for $\tau=1$ and a starting point on the circle, $\Lambda_n=O(n\log n)$ by Calvi--Phung \cite{CP}, $\Lambda_n\le2n$ by Chkifa \cite{Ch13} (see also \cite{Ch}), and $\Lambda_n\le n$ by Ouna\"ies \cite{Ou}, as conjectured by Calvi and Phung. For other point sets, Calvi and Phung \cite{CP} and Irigoyen \cite[Theorem~1.3 and Corollary~1.4]{Ir} proved polynomial bounds (in \cite{Ir}, $\Lambda_N=O(N^{1+2A/\log2})$) for the images $\Phi(\eta_0),\Phi(\eta_1),\dots$ of a Leja sequence of the closed unit disc started on the circle, where $\partial K$ is an Alper-smooth Jordan curve and $\Phi$ maps the exterior of the disc conformally onto the exterior of $K$; these points are in general not a Leja sequence of $K$.
 \item \emph{Sets with corners.} For Leja sequences we found only the subexponential bounds above. For other interpolation points (adjusted Fej\'er points) on an arc that consists of two segments, Chui and Zhong \cite{CZ} report numerical values of the Lebesgue constant of order $\log^2n$, without proof.
 \item \emph{The nodal polynomials.} Let $w_n(z)=\prod_{j<n}(z-x_j)$. If the Green function of $K$ is H\"older continuous, as it is for every uniformly perfect $K$ \cite[pp.~562--563]{CT}, then for Leja sequences $\|w_n\|_K\le(\operatorname{cap}K)^n\exp(C\sqrt n\log n)$, and $|w_n|$ has two-sided bounds of the same precision where $g>1/n$ (Pritsker \cite[Theorem~2.2 and Corollary~2.3]{Pr}, by an equidistribution theorem for points of small discrete energy). On the circle the averages of $\log\|w_n\|$ over $n\le N$ are $O(\log N)$ (Steinerberger \cite{St}). On quasiconformal curves and arcs G\"otz \cite{Goe} estimates the discrepancy of Leja points.
@@ -105,6 +107,21 @@ Examples are ellipses and other smooth Jordan domains, finite unions of disjoint
 $\tau$.} The points $x_j$ may lie in the open disc. For such $K$ we have $G(\delta)=\log(1+2\delta)$, so $\operatorname{diam}(K)\,e^{nG(\delta)}/(\tau\delta)\ge4n/\tau$ for every
 $\delta>0$. Hence for these sets, and by similarity for every compact set between a circle and the closed disc bounded by it, this is, up to the value of the exponent, the bound asked for in
 the Problem.
+\item\label{it:doubling} \textbf{Doubling equilibrium measure; polygons.} \emph{Let $\Gamma$ be the outer boundary of $K$, $\mu$ the equilibrium measure of $K$, and $B(a,r)$ the open disc of radius
+$r$ about $a$. Suppose that $\Gamma$ is uniformly perfect and that $\mu$ is doubling: there are constants $c_0\in(0,1)$ and $C_0\ge1$ such that for all $a\in\Gamma$ and $0<r\le\operatorname{diam}\Gamma$ there
+is $z\in\Gamma$ with $c_0r\le|z-a|\le r$, and $\mu(B(a,2r))\le C_0\,\mu(B(a,r))$. Let $x_j\in\Gamma$ for all $j\ge0$; for $\tau=1$ and $j\ge1$ this is automatic. Then for every $\kappa\ge1$ there is $C\ge1$, depending
+only on $K$, $\tau$ and $\kappa$, such that for all $n\ge3$}
+\[
+\Lambda_n\le\exp(C\log^Cn),\qquad|w_n'(x_k)|\ge\|w_n\|_K\exp(-C\log^Cn),\qquad|w_n(z)|\ge\|w_n\|_K\exp(-C\log^Cn)
+\]
+\emph{for all $k<n$ and all $z\in K$ with distance at least $n^{-\kappa}$ from $x_0,\dots,x_{n-1}$. Moreover, for $0\le s<t\le n$, $z\in\C$ and $r\ge n^{-\kappa}$ the number $N_{s,t}(z,r)$ of the indices $i$ with
+$s\le i<t$ and $x_i\in B(z,r)$ satisfies}
+\begin{equation}\label{eq:window}
+N_{s,t}(z,r)\le(t-s)\,\mu(B(z,3r))+C\log^Cn,\qquad N_{s,t}(z,3r)\ge(t-s)\,\mu(B(z,r))-C\log^Cn.
+\end{equation}
+The hypotheses on $\Gamma$ and $\mu$ hold if $\Gamma$ is a Jordan polygon. So for the boundary of a square, and for the closed square, every Leja sequence that starts at a boundary point satisfies
+$\Lambda_n\le\exp(C\log^Cn)$; for these sets (\ref{it:rate}) gives $\exp(C\sqrt n\log n)$. The bound is weaker than the polynomial growth asked for. That $\mu$ is doubling is a restriction: for the letter T, for
+example, it is not, because near the foot of the stem the three sides of the figure carry harmonic measure of different order.
 \item\label{it:rate} \textbf{A rate for general $K$.} \emph{Let $K$ have positive capacity $c$ and a Green function with $g(z)\le A\operatorname{dist}(z,K)^b$ whenever
 $\operatorname{dist}(z,K)\le1$, for some $A\ge1$ and $b\in(0,1]$; every uniformly perfect $K$ has this property. Then, for all $m,n\ge2$,}
 \[
