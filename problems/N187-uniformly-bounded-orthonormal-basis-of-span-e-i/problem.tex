@@ -42,7 +42,7 @@ The exponents of $N$ in this theorem are optimal. The condition (5) means that t
 \int b_I(x)e^{i\xi_jx}\,dx=0,\qquad 1\le j\le N. \tag{5}
 \]
 
-\noindent In the published version (p.~530) $H$ is considered as a subspace of $L^2(3I)$, and the question reads: ``A different approach to proving these bounds is to find an (almost) orthonormal
+\noindent In the published version (p.~530) the last two bounds are better, $\|f_I\|_1\le C|I|\lambda N^{-1/2}$ and $\|f_I-b_I\|_2\le C|I|^{1/2}\lambda$, $H$ is considered as a subspace of $L^2(3I)$, and the question reads: ``A different approach to proving these bounds is to find an (almost) orthonormal
 basis of the Hilbert space - or an appropriate perturbation of the Hilbert space - which consists of functions with universally bounded $L^\infty$ norm, independent of $N$. [\dots]
 However, we do not know a construction for such a basis in general, and the strength of the argument by Borwein and Erdelyi is to circumvent the need for it.''
 
@@ -167,7 +167,7 @@ with $|u_j|\le8M\,d^{-1/2}$. $\square$
 
 \smallskip\noindent\textbf{In which sense this answers the question.} The published version of the source asks for an ``(almost) orthonormal basis of the Hilbert space'', that is of $H\subset L^2(3I)$, ``or an appropriate perturbation of the Hilbert space'',
 consisting of functions with a universal $L^\infty$ bound. The Corollary gives such a basis of the Hilbert space itself, for all finite sets of real frequencies and with one absolute constant. The bound is on $I$, as the source needs it: there $H$ is used to
-represent functionals $v\mapsto\int_If_Iv$. On all of $3I$ such a bound is impossible: if all frequencies tend to $0$, then $H$ tends to the space of polynomials of degree less than $N$, and there every orthonormal basis has $\sum_j|u_j(-1)|^2=K(-1,-1)=N^2/3$. The source also writes ``we do not know a
+represent functionals $v\mapsto\int_If_Iv$. On all of $3I$ such a bound is impossible: if all frequencies tend to $0$, then $H$ tends to the space of polynomials of degree less than $N$, and there every orthonormal basis has $\sum_j|u_j(-1)|^2=K(-1,-1)=N^2/3$. No other inner product with \eqref{eq:adm} helps: a basis bounded by $C$ on $3I$ would give $|v(-1)|^2\le C^3N\|v\|^2_{L^2(3I)}$ for all $v\in H$, while the supremum of $|v(-1)|^2/\|v\|^2_{L^2(3I)}$ is $K(-1,-1)$. The source also writes ``we do not know a
 \emph{construction}''. The basis above is constructed up to the choice of $s$: by Step~5 and Markov's inequality the average in Step~5 is at most $2(4+40C_H)$ for a set of $s\in[0,1]$ of measure at least $\frac12$; for such an $s$ one diagonalizes the Hermitian matrix $A_s$ and
 applies Haar matrices.
 

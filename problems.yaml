@@ -5039,7 +5039,7 @@ problems:
   - pseudocontinuation
   - prediction theory
   recorded: '2026-12-21 22:56 PT'
-  recorded_commit: '73bf5365'
+  recorded_commit: '3a4009ea'
 - id: N135
   slug: can-l-log-converge-for-a-polygon-with-an-irratio
   title: Can L_λ/log²λ converge for a polygon with an irrational slope?

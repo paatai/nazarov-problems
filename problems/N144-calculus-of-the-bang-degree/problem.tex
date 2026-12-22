@@ -37,14 +37,14 @@ cannot be omitted --- see the section \emph{Our progress} below.
 \begin{quote}
 Recently, N.~Roytvarf [R] and D.~Novikov and S.~Yakovenko [NYa] obtained useful estimates for the Bernstein degree of linear combinations, products, (analytic) quotients and derivatives of given functions. It seems to be interesting to get results in that spirit for the Bang degree.
 \end{quote}
-\noindent --- \cite[\S1, p.~5]{NSV}; [R] $=$ \cite{Roy}, [NYa] $=$ \cite{NYa}.
+\noindent --- \cite[\S1, p.~5]{NSV}; [R] and [NYa] stand for the references [20] and [18] of arXiv v2, here \cite{Roy} and \cite{NYa}.
 
 \subsection*{Precise restatement}
 Notation as in N143: $\mathcal C_A([0,1])$ is the normalized Denjoy--Carleman class $\{f\in C^\infty[0,1]:\|f^{(j)}\|_{[0,1]}\le M_j\}$ with $\{M_j\}$ logarithmically convex, $M_0=1$, and the Bang degree $\mathfrak n_f$ is the largest $N$ with $\sum_{\log\|f\|_{[0,1]}^{-1}<j\le N}M_{j-1}/M_j<e$ \cite[\S1]{NSV}.
 \begin{question*}
 Estimate $\mathfrak n_{f+g}$, $\mathfrak n_{fg}$, $\mathfrak n_{f/g}$ (when the quotient lies in a class) and $\mathfrak n_{f'}$ in terms of $\mathfrak n_f$, $\mathfrak n_g$ and the classes involved (possibly passing to a modified class), in the spirit of the known estimates for the Bernstein degree.
 \end{question*}
-\noindent The source proposes a direction (``It seems to be interesting'') rather than a precise statement.
+\noindent The source proposes a direction (``It seems to be interesting'') rather than a precise statement; the first arXiv version introduces this paragraph with the words ``We finish the introduction with some suggestion''.
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
@@ -61,12 +61,14 @@ bounded away from $0$ if and only if $(M_j/j!)^{1/j}$ is almost increasing, that
 some $H$ (Rudin, Bruna, Siddiqi \cite{Sid}; see also \cite[Theorem~1]{RS16}). A quantitative form, in Banach algebras of smooth elements and for
 $A(j)/j$ increasing to $\infty$, $A(j)=M_j/M_{j-1}$, is the theorem of Gr\"ochenig and Klotz on norm-controlled inversion
 \cite[Theorem~2.14]{GK14}. These results do not mention Bang degrees.
-\item \textbf{Why the status is UNCLEAR} (our remarks, in the Cauchy class $M_j=j!\,r^{-j}$, $r\le1$). The naive forms fail because of cancellation. For $f=\frac12+\varepsilon x$, $\mathfrak n_f$ is bounded independently of $\varepsilon$, while $f'\equiv\varepsilon$ has Bang degree $\approx e^{e/r}\log(1/\varepsilon)\to\infty$ (in the same class, or after renormalizing by $M_1$). For $f=x$ and $g=-x+\varepsilon x^2$ both Bang degrees are bounded, while $\mathfrak n_{f+g}=\mathfrak n_{\varepsilon x^2}\to\infty$. So any calculus must use additional normalized information, such as lower bounds for $\|f\|_{[0,1]}$; the source does not say which. This is why the problem is not counted as open or solved.
+\item \textbf{Why the status is UNCLEAR} (our remarks, in the Cauchy class $M_j=j!\,r^{-j}$, $r\le1$). The naive forms fail because of cancellation. For $f=\frac12+\varepsilon x$, $\mathfrak n_f$ is bounded independently of $\varepsilon$, while $f'\equiv\varepsilon$ has Bang degree $\approx e^{e/r}\log(1/\varepsilon)\to\infty$ (in the same class, or after renormalizing by $M_1$). For $f=x$ and $g=-x+\varepsilon x^2$ both Bang degrees are bounded, while $\mathfrak n_{f+g}=\mathfrak n_{\varepsilon x^2}\to\infty$. So any calculus must use additional normalized information, such as lower bounds for $\|f\|_{[0,1]}$; the source does not say which. This is why the literature status is UNCLEAR, neither open nor solved.
 \item \textbf{Most recent search.} No other work on the calculus of the Bang degree was found (6 and 21 December 2026).
 \end{itemize}
 
 \section{Our progress}
-verified (passed hostile audit and blind reconstruction) --- solved in the natural reading.
+verified (passed hostile audit and blind reconstruction) --- solved in the natural reading. One part was strengthened later: the two checks cover (1) for regular
+classes, with constants that depend on the class; the form printed below, for every class and with absolute constants, was proved in the audits of the paper, and this proof has been
+checked line by line twice.
 
 \smallskip\noindent\textbf{Notation.} $A(j)=M_j/M_{j-1}$, a nondecreasing sequence. $N_A^{(\theta)}(\varepsilon)$ is the largest $N$ with
 $\sum_{\log(1/\varepsilon)<j\le N}1/A(j)<\theta$, and $N_A=N_A^{(e)}$; so $\mathfrak n_f=N_A(\|f\|)$. All norms are sup norms on $[0,1]$, and
@@ -145,7 +147,7 @@ constant that depends on the class. As far as we can tell the other statements a
 \noindent\emph{What remains open.}
 \begin{itemize}
 \item Good constants.
-\item Quotients in classes that are not closed under division; there $f/g$ need not lie in a multiple of any $\mathcal C_{\lambda A}$.
+\item Quotients in classes that are not closed under division; there $f/g$ need not lie in a multiple of any $\mathcal C_{\lambda A}$. (If $M_k\le\alpha^kk!$ for all $k$, then $f$ and $g$ lie in the Cauchy class with $r=1/\alpha$, and (2) can be applied there, because it uses only $\|f\|>e^{-(\mathfrak n_f+1)}$. So the open case is that of irregular weights with $\sup_k(M_k/k!)^{1/k}=\infty$.)
 \item Quotients in which zeros of $g$ in $[0,1]$ cancel. The source speaks of ``(analytic) quotients'', so they belong to its question; (2) does not cover
 them. By the example in (2) a bound in terms of $\mathfrak n_f$ and $\mathfrak n_g$ alone is impossible. If $A(j)/j$ is nondecreasing, a rule of the same form holds with a lower
 bound for $|g/P|$ in place of $|g|$, where $P$ is the monic polynomial with the zeros of $g$ in $[0,1]$ (Remark~5.2 of the paper cited below). For the other classes closed under

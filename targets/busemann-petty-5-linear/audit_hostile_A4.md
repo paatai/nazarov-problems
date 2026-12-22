@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A4 — `targets/busemann-petty-5-linear/constructor_A4.md` (problem N112, dimensions 9, 10, 11)
 
-**Status: first version, 15:50 PT, 22 December 2026.**
+**Status: final, 15:53 PT, 22 December 2026.** Dimension 12 (part A5) is in `audit_hostile_A5.md`.
 **Audited version:** md5 `131109257012d2b8af9584d3fd33230b`, equal to `MAIN_READY_A4.txt`; the md5 values of all programs, certificates and outputs listed there were checked as well. The theory (Lemma 1, Propositions 2 and 3, conditions (S), (P), (P″)) is that of part A3: `audit_hostile_A3.md`.
 **Not read:** `blind_statements_A3.md`, `blind_hints_A3.md`, `blind_statements_A4.md`, any blind report on A3 or A4. (I have read `blind_reconstruction_A2.md`, for the record of n = 6.)
 
@@ -48,7 +48,7 @@ Fixes: text only (Section 5).
 
 No violation. Control: with rounding to nearest in the same program the test finds more than 10⁵ violations, so it is sensitive enough.
 
-**The step in `check_cover.py` that is not directed** (fix 2 of the audit of A2): @@FIXED@@
+**The step in `check_cover.py` that is not directed** (fix 2 of the audit of A2): with `vmax*(1+1e-14)` the program gives outputs that are identical to `cover_n9.txt`, `cover_n10.txt`, `cover_n11.txt`. My covering does not have this step.
 
 **Tests of my verifier.** For n = 11 eight certificates were changed in 13 ways (`check_mutations4.txt`): a wrong sign of σ or τ, Z·1.3, T¹·0.5, R·1.08 and r·0.92 are always rejected.
 
