@@ -73,3 +73,48 @@ Here ‖w_b(0)‖_2 ≤ Cb and 𝒢(θ₀) ≤ 2s∫_{N_s}|θ₀| ≤ Cb. Next, 
  (4.5) |⟨e,w_b(t)⟩| ≤ Cs‖w_b(t)‖_2 + C‖w_b(t)‖_2² + Cb² + Cκt.
 Since θ_b is odd in x, 𝓜(θ_b) = 0, and |𝓜(w_b(t))| ≤ Cb + Cκℒt. (4.6)
 Insert this in Lemma 2 (iii). For small s the term Cs²‖w_b‖² is absorbed, and c₀‖w_b‖²/2 ≤ C‖w_b‖⁴ + Cb as long as t ≤ ℒ. Since ‖w_b(0)‖_2 ≤ Cb, continuity in t gives the claim. ∎
+
+### 4.4. The background material does not reach the grid
+**Lemma 4.** Let n = 40. For 0 ≤ t ≤ ℒ, as long as ‖∇θ‖_∞ ≤ κ^{-1}, we have |θ| ≤ (n+4)b on N_{s/3}.
+*Proof.* Let a_i = 3s/4 − (s/4)i/n (0 ≤ i ≤ n), a_i′ = (a_i+a_{i−1})/2, a_i″ = (a_i′+a_{i−1})/2 (i ≥ 1). Let χ_i be smooth and non-increasing on ℝ, χ_i = 1 for r ≤ a_i, χ_i = 0 for r ≥ a_i′ (for r ≥ 13s/16 if i = 0), χ̃_i = χ_i(ψ_s),
+ v_i = (−θ−(2+i)b)₊, v_i⁺ = (θ−(2+i)b)₊, m_i(t) = ∫_{𝕋²}χ̃_iv_i dz, A_i = {−θ > (2+i)b}.
+(In the cells with ψ_s > 0 the background is negative; m_i measures the negative material that has entered {ψ_s ≤ a_i}.) Let t* be the supremum of all t ≤ ℒ such that −θ ≤ (n+4)b on {ψ_s ≤ s/4} during [0,t]. By θ(x,−y) = −θ(x,y), ψ_s(x,−y) = −ψ_s(x,y),
+ (4.7) θ ≤ (n+4)b on {ψ_s ≥ −s/4} for t < t*.
+Let 1 ≤ i ≤ n and t < t*. We show
+ (4.8) m_i′ ≤ C b^{1/3}(m_{i−1} + κ⁵).
+We have m_i′ = ∫χ̃_i∂_tv_i, ∂_tv_i = −u·∇v_i + κ1_{A_i}Λθ.
+*Viscosity.* For z ∈ A_i: Λθ(z) = ∫((−θ)(z′)−(−θ)(z))k(z−z′)dz′ ≤ ∫(v_i(z′)−v_i(z))k(z−z′)dz′. Let ω_i = ω_i(ψ_s) be a smooth cut-off, 1 for ψ_s ≤ a_i″, 0 for ψ_s ≥ a_{i−1}; so v_i = v_iω_i on supp χ̃_i. The part of v_i(z′) with the factor 1−ω_i(z′) lives at a distance ≥ c from supp χ̃_i; it contributes at most Cκ|A_i∩supp χ̃_i| ≤ C(κ/b)m_{i−1}, because v_{i−1} ≥ b on A_i and χ̃_{i−1} = 1 on supp χ̃_i. The rest is κ∫_{A_i}χ̃_i(−Λ(v_iω_i)) ≤ κ∫_{𝕋²}χ̃_i(−Λ(v_iω_i)) = −κ∫v_iω_iΛχ̃_i ≤ Cκm_{i−1}; we used that −Λ(v_iω_i) ≥ 0 at the points of supp χ̃_i outside A_i, where v_iω_i = 0.
+*Transport.* ∫χ̃_i(−u·∇v_i) = ∫v_iu·∇χ̃_i = ∫v_i(u−u_b)·∇χ̃_i, since u_b·∇ψ_s = 0. The integration is over S_i = {a_i ≤ ψ_s ≤ a_i′} ⊂ {s/2 ≤ ψ_s ≤ 3s/4}, where χ̃_{i−1} = 1. Let ω̄ be a cut-off, 1 on N_{13s/16}, 0 outside N_{7s/8}. On N_s, θ_b = 0. Write w_b = (1−ω̄)w_b + ω̄θ and, with θ^{(i)} = max(−(2+i)b, min(θ,(2+i)b)), θ = θ^{(i)} − v_i + v_i⁺. The field u−u_b = ∇^⊥Λ^{-1}w_b is the sum of four parts.
+ (1) From (1−ω̄)w_b: its support has a distance ≥ c from S_i, so the field is ≤ C‖w_b‖_2 ≤ Cb^{1/2} on S_i (Lemma 3). Contribution ≤ Cb^{1/2}m_{i−1}.
+ (2) From ω̄[θ^{(i)} + min(v_i⁺,(n+4)b)], a function bounded by Cb: ∇^⊥Λ^{-1} has norm ≤ Cp on L^p, p ≥ 2. With p = ℒ the contribution is ≤ Cpb‖v_i1_{S_i}‖_{p′} ≤ Cℒb m_{i−1}^{1−1/ℒ} ≤ Cℒb(m_{i−1}+κ⁵) (if m_{i−1} ≥ κ⁵ then m_{i−1}^{−1/ℒ} ≤ e⁵; otherwise m_{i−1}^{1−1/ℒ} ≤ e⁵κ⁵).
+ (3) From ω̄(v_i⁺−(n+4)b)₊: by (4.7) its support lies in {ψ_s < −s/4}, at a distance ≥ c from S_i. Contribution ≤ C‖w_b‖_2m_{i−1} ≤ Cb^{1/2}m_{i−1}.
+ (4) From −ω̄v_i: let 𝐤 be the (odd) kernel of ∇^⊥Λ^{-1}, |𝐤(ζ)| ≤ C|ζ|^{-2}. Since ω̄ = 1 on S_i, antisymmetrization gives
+ −½∬ω̄v_i(z)ω̄v_i(z′)𝐤(z−z′)·[∇χ̃_i(z)−∇χ̃_i(z′)]dzdz′, which is ≤ C∫_{S_i}v_i(z)∫ω̄v_i(z′)|z−z′|^{-1}dz′dz ≤ Cm_{i−1}‖ω̄v_i‖_{L³} ≤ Cm_{i−1}‖w_b‖_2^{2/3} ≤ Cb^{1/3}m_{i−1}; here |·|^{-1} ∈ L^{3/2}(𝕋²) and ω̄v_i ≤ |w_b| ≤ C.
+This proves (4.8). At t = 0, −θ₀ ≤ 2b on {ψ_s ≤ 13s/16}, so m_i(0) = 0; also m_0 ≤ C. Hence m_i ≤ Cb^{1/3}ℒ(sup m_{i−1}+κ⁵), b^{1/3}ℒ ≤ κ^{1/8}, and m_n(t) ≤ Cκ⁵ for t < t*.
+Suppose −θ(z,t) ≥ (n+3)b at a point with ψ_s(z) ≤ s/3, t < t*. By the Lipschitz bound v_n ≥ b/2 on the disc of radius bκ/2 about z, and this disc lies in {ψ_s ≤ s/2}. So m_n ≥ cb·b²κ² ≥ cκ^{7/2}, a contradiction. Hence −θ < (n+3)b on {ψ_s ≤ s/3} for t < t*, and by continuity t* = ℒ. The reflection y → −y gives the upper bound θ < (n+3)b on {ψ_s ≥ −s/3}. ∎
+
+### 4.5. Sharper bounds
+**Lemma 5.** For 0 ≤ t ≤ ℒ, as long as ‖∇θ‖_∞ ≤ κ^{-1}:
+(i) ‖w_b(t)‖_2 ≤ Cbℒ; (ii) |u−u_b| ≤ Cbℒ on N_{s/4}; (iii) ∫_{N_{s/5}}|θ − b sgn(sin y)|dz ≤ Cb²ℒ².
+*Proof.* Let W(t) = max_{[0,t]}‖w_b‖_2. *Step 1.* On N_{s/4}
+ (4.9) |u−u_b| ≤ C(W+bℒ) =: ε_v.
+Indeed, the part of w_b outside N_{s/3} is at a distance ≥ c and gives ≤ C‖w_b‖_2. On N_{s/3} we have w_b = θ, |θ| ≤ Cb by Lemma 4. In the singular integral the region |ζ| < κ³ gives ≤ Cκ³‖∇θ‖_∞ ≤ Cκ², the region κ³ < |ζ| < 1 gives ≤ Cbℒ.
+*Step 2.* Let j₁ be an even cut-off, j₁ = 1 on [−s/8,s/8], j₁ = 0 outside [−s/5,s/5], 0 ≤ j₁ ≤ 1, let σ(y) = f₀(sin y/h₀), Ψ = j₁(ψ_s)(sσ(y)−ψ_b), and ℓ(t) = ∫Ψθ(t)dz. The integrand of 𝒢 is non-negative, |σ| ≤ 1 and g(ψ_b) = ψ_b on supp j₁(ψ_s); so 𝒢(θ(t)) ≥ ∫j₁(ψ_s)(s|θ|−ψ_bθ) ≥ ℓ(t). At t = 0, up to negligible errors, 𝒢(θ₀)−ℓ(0) = s∫(|ϕ₀|−σϕ₀) ≤ Cbh₀ = Cb², because σ = sgn(sin y) for |sin y| ≥ h₀ and ϕ₀σ ≥ 0. Therefore
+ (4.10) 𝒢(θ₀) − 𝒢(θ(t)) ≤ Cb² + |ℓ(t)−ℓ(0)|.
+We have ℓ′ = ∫θu·∇Ψ − κ∫θΛΨ. Since u_b·∇ψ_s = 0, u_b·∇Ψ = s j₁(ψ_s)u_{b,2}σ′(y), and |u_{b,2}| ≤ Cd(y), |σ′| ≤ Ch₀^{-1}1_{|sin y|≤h₀}; as |θ| ≤ Cb on N_{s/5}, this part of ∫θu·∇Ψ is ≤ Cb·h₀ = Cb². Further |∇Ψ| ≤ C(1+h₀^{-1}1_{|sin y|≤h₀}), so ∫|θ||u−u_b||∇Ψ| ≤ Cbε_v. Finally ∫|Ψ(z+j)+Ψ(z−j)−2Ψ(z)|dz ≤ C min(|j|²/h₀,|j|,1), hence ‖ΛΨ‖_1 ≤ Cℒ and κ|∫θΛΨ| ≤ Cκℒ. Altogether |ℓ(t)−ℓ(0)| ≤ Cℒ(b²+bε_v+κℒ).
+*Step 3.* By (4.4), (4.10), Q_μ(w_b(0)) ≤ Cb², (4.5), (4.6), and Lemma 2 (iii), after absorbing Cs²‖w_b‖_2² and C‖w_b‖_2⁴ (Lemma 3), ‖w_b(t)‖_2² ≤ C(b²ℒ² + bℒW + κℒ²). As κ ≤ b², W² ≤ C(b²ℒ²+bℒW), so W ≤ Cbℒ. This is (i), and (4.9) gives (ii).
+*Step 4.* Let j₂ be a cut-off, j₂ = 1 on [−s/5,s/5], j₂ = 0 outside [−s/4,s/4], Ξ = 1_{0<y<π}j₂(ψ_s), 𝓔(t) = ∫Ξ|θ−b|dz. The function β(θ) = |θ−b| satisfies ∂_tβ+u·∇β+κΛβ ≤ 0. Since u₂ = 0 for y ∈ πℤ, the transport term is ∫_{0<y<π}|θ−b|j₂′(ψ_s)(u−u_b)·∇ψ_s ≤ Cb·bℒ. The viscous term is κ·½∬(Ξ(z)−Ξ(z′))(β(z′)−β(z))k(z−z′)dzdz′; pairs on different sides of the lines y ∈ πℤ within N_{s/3} contribute ≤ Cκ∫_0^1r·min(κ^{-1}r,b)r^{-2}dr ≤ Cκbℒ, all other pairs contribute ≤ Cκ. So 𝓔(t) ≤ 𝓔(0)+Cℒ(b²ℒ+κ), and 𝓔(0) ≤ Cbh₀+Cκbℒ. With κ ≤ b² this gives (iii) for 0 < y < π, and the other half follows by oddness. ∎
+
+### 4.6. A maximum principle with cut-offs
+Let v be a smooth function near the axis, D_tv = −κΛv+S, where v is bounded and smooth on ℝ², and let χ(z,t) ≥ 0, χ ≤ 1, be a cut-off with compact support, smooth in z and Lipschitz in t, with
+ (4.11) D_tχ ≤ 0 .
+**Lemma 6.** V(t) = max(0, max_zχ(z,t)v(z,t)) satisfies for almost every t
+ V′ ≤ sup_{supp χ(t)}|S| + κ sup_{z₀}J(z₀,t), J(z₀,t) = ∫(χ(z₀)−χ(z′))v(z′)k(z₀−z′)dz′ (principal value), where z₀ runs over the maximum points of χv with positive value.
+*Proof.* V is Lipschitz, and at almost every t with V > 0, V′ = ∂_t(χv)(z₀) at every maximum point z₀. As ∇(χv)(z₀) = 0, V′ = vD_tχ+χD_tv ≤ χ(S−κΛv) at z₀, and −χ(z₀)Λv(z₀) = ∫[χ(z′)v(z′)−χ(z₀)v(z₀)]k + J ≤ J. ∎
+If |v| ≤ m on the disc B(z₀,r) and v is Lipschitz with constant ≤ κ^{-2}, |∇²χ| ≤ κ^{-2}, then the part of J from B(z₀,r) is ≤ Cmℒ‖∇χ(t)‖_∞ + κ: for |z′−z₀| < κ⁴ write v(z′) = v(z₀)+O(κ^{-2}|z′−z₀|) and use the principal value, for |z′−z₀| > κ⁴ integrate |z′−z₀|^{-2}. (4.12)
+
+*The cut-offs.* They are supported in {|x| < r₁, |y| < π} and are products of factors of the following kinds. On N_{s/4} we use |u−u_b| ≤ Cbℒ.
+ (a) χ_a = χ⁰(ψ_s/a(t)), χ⁰ even, 1 on [−1,1], 0 outside [−2,2], non-increasing in |r|, a(t) = a(2−t/ℒ), a ≥ bℒ³. With r = ψ_s/a(t), sgn(r)D_tr ≥ −Cbℒ/a(t) + |r|a/(ℒa(t)) ≥ 0 for |r| ≥ 1. So D_tχ_a ≤ 0.
+ (b) χ_X(x), even, 1 for |x| ≤ X, 0 for |x| ≥ X′, where X < X′ ≤ 2X, X ≥ bℒ², X ≥ C₀a; it is used for |y| ≤ π/2 only. On the support of χ_a we have |x| ≤ Ca ≤ X for π/4 ≤ |y| ≤ 3π/4, so the factor may be dropped for |y| ≥ π/2. Where χ_X′ ≠ 0 and |ψ_s| ≤ 4a, |y| ≤ Ca/X is small, and by (4.2) x u₁ ≥ λ₀x²/2 − Cbℒ|x| > 0. So D_tχ_X = u₁χ_X′ ≤ 0 (X′ ≤ r₁ small).
+ (c) χ_c = χ¹(τ(|y|)−(1+ν)t+A), χ¹ non-decreasing, 0 for r ≤ 0, 1 for r ≥ 1. By (4.1), D_tτ(y) = −u₂/|V₀(y)| ≤ 1+C(x²+bℒ/d(y)) for y > 0. So D_tχ_c ≤ 0 if x² and bℒ/d(y) are small compared with ν where χ_c′ ≠ 0.
+ (d) χ_b = χ²(y/y_b(t)) (only for functions on y > 0), χ² non-decreasing, 0 for r ≤ 1/2, 1 for r ≥ 1; y_b is Lipschitz, bℒ² ≤ y_b ≤ 1/4 and y_b′ ≥ −(λ₀/2)y_b, y_b′ ≤ 0. For y_b/2 ≤ y ≤ y_b and |x| ≤ r₁, u₂ ≤ −0.8λ₀y, so D_t(y/y_b) = (u₂ − y y_b′/y_b)/y_b < 0 and D_tχ_b ≤ 0.

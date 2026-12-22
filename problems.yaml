@@ -2212,7 +2212,7 @@ problems:
   - saddle connections
   - lattice animals
   recorded: '2026-12-22 00:22 PT'
-  recorded_commit: '4155a39a'
+  recorded_commit: 'b399f052'
 - id: N067
   slug: number-m-of-basins-meeting-at-a-local-maximum-me
   title: 'Number $M$ of basins meeting at a local maximum: mean $8$ and tails'
@@ -2252,7 +2252,7 @@ problems:
   - large deviations
   - lattice animals
   recorded: '2026-12-22 05:36 PT'
-  recorded_commit: 'e8fa5644'
+  recorded_commit: 'b399f052'
 - id: N068
   slug: almost-sure-topological-restrictions-on-finite-p
   title: Almost-sure topological restrictions on finite parts of the skeleton
