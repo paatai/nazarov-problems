@@ -38,7 +38,9 @@ Section~12.1, Question~12.1 (p.~51 of the arXiv v3 PDF).
 Vol.~III, Hindustan Book Agency, New Delhi, 2010, 1450--1484; arXiv:1003.4237; DOI 10.1142/9789814324359\_0106~\cite{NS10},
 Section~2.1, paragraph after Theorem~2.1 (p.~10 of the arXiv v1 PDF).\\
 \textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- parts (i) and (ii) are answered affirmatively:
+there are a translation-invariant matching between $\sqrt\pi\,\Z^2$ and $\mathcal Z$ and a transportation of $\frac1\pi m_2$ to $\mathcal Z$ with tails
+$Ce^{-cR^4}$. Part (iii) is known for $\mathcal S$ and stays open for the Ginibre process $\mathcal G$. See the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -108,7 +110,7 @@ conceivable exponent.
 \item \emph{A removed claim.} An unrefereed repository manuscript posted on 15~December 2026 claimed translation-invariant
   matchings to the GEF zeros and to the Ginibre process with tails $e^{-cr^4}$; the repository removed it on 18~December 2026. It is
   not counted (literature re-check of 21~December 2026).
-\item \emph{What remains open:} parts (i)--(ii) for the GEF zeros and part (iii) for $\mathcal{G}$.
+\item \emph{What remained open in the literature:} parts (i)--(ii) for the GEF zeros and part (iii) for $\mathcal{G}$.
 \item \emph{Most recent confirmation of openness} \cite[Section~4.2]{ESY26}: ``We do not know whether the logarithmic correction
   can be removed for the GEF zeros, and it would be interesting to find out.'' On the Ginibre process: ``Can one construct a
   translation invariant perfect matching which achieves this hole probability as a tail upper bound? We are not aware of any
@@ -116,7 +118,34 @@ conceivable exponent.
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+Let $\Lambda=\sqrt\pi\,\Z^2\subset\C$; the constants $C,c>0$ are absolute.
+
+\smallskip\noindent\textbf{Theorem.} \emph{There is a random field $(\xi_\lambda)_{\lambda\in\Lambda}$, invariant in law under the shifts of $\Lambda$, such that almost surely
+$\lambda\mapsto\lambda+\xi_\lambda$ is a bijection of $\Lambda$ onto the zero set $\mathcal Z$ of a Gaussian entire function, and $\P\{|\xi_\lambda|>R\}\le Ce^{-cR^4}$ for all $R\ge0$.}
+
+\smallskip\noindent This answers (ii). For (i) let $Q_\lambda$ be the half-open square of area $\pi$ centred at $\lambda$, and put $T(z)=\lambda+\xi_\lambda$ for $z\in Q_\lambda$. Then
+$T^{-1}\{a\}$ is one of these squares for every $a\in\mathcal Z$, and $|T(z)-z|\le|\xi_\lambda|+\sqrt{\pi/2}$. So $\sup_z\P\{|T(z)-z|>R\}\le Ce^{-cR^4}$ for $R\ge1$. By the lower bound
+for the hole probability \cite{ST05} the exponent $R^4$ is optimal in both statements.
+
+\smallskip\noindent\emph{Outline of the proof.} Let $\sigma$ be the Weierstrass sigma function of $\Lambda$. One can write $F$ as an integral over complex white noise in such a way that a shift of the noise by
+$\omega\in\Lambda$ turns $M(z)=F(z)/\sigma(z)$ into $M(z+\omega)$. For two neighbouring squares let $g(\lambda\to\mu)$ be $\frac1{2\pi}$ times the increment of $\arg M$ along the common side, corrected by the
+values of $\frac1{2\pi}\arg M\in[0,1)$ at the two ends. This is an integer, and by the argument principle $\sum_\mu g(\lambda\to\mu)=\#(\mathcal Z\cap Q_\lambda)-1$. The sum of $|g|$ over the edges in a disc of radius $L$
+exceeds $\kappa L^3$ only with probability $C_\kappa e^{-c_\kappa L^4}$; here one averages over the scale $L$, and this avoids the logarithm. So there is a slowly varying random scale $\mathcal R(\lambda)$ with
+$\P\{\mathcal R(\lambda)>t\}\le Ce^{-ct^4}$ and a partition of $\Lambda$ into blocks of size about $\mathcal R$ such that the total flow through the boundary of a block is at most half the number of its lattice points. Hence each
+block can pass its surplus of zeros to the neighbouring blocks, as prescribed by the integers $g$; after this exchange every block has as many zeros as lattice points, and they are matched inside the block. So
+$|\xi_\lambda|\le14\,\mathcal R(\lambda)$.
+
+\smallskip\noindent The same field has exponentially decaying correlations; this and more details of the proof are on the sheet N073. The field is a function of independent labels, one for each lattice point, and not of $\mathcal Z$ alone.
+
+\smallskip\noindent\emph{Credit.} The use of $\sigma$ as the deterministic counterpart of $F$ and the estimates by Cauchy's and Jensen's inequalities are taken from the work of Sodin, Tsirelson, Nazarov and Volberg
+\cite{ST06,ST05,NSV07}; an adaptive partition with local fluxes is used in \cite{ESY26}. The removed manuscript mentioned in Section~\ref{sec:prev} claimed the matching (without a statement on correlations) by a different argument; our proof is
+independent of it. Apart from this the theorem is new as far as we can tell.
+
+\smallskip\noindent\emph{Still open:} the Ginibre process in (iii); a matching or transportation with these tails that is a function of $\mathcal Z$ alone.
+
+\smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+
+\smallskip\noindent Audit record: \texttt{targets/weakly-correlated-lattice/AUDIT.md} (Theorem~1(a), (b)).
 
 \begin{thebibliography}{99}
 \bibitem{ESY26} D.~Elboim, Y.~Spinka and O.~Yakir, \emph{Optimal matchings of randomly perturbed lattices}, Int.\ Math.\ Res.\

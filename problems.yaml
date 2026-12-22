@@ -1461,12 +1461,25 @@ problems:
   year: 2005
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: parts (i) and (ii) are solved. There are a translation-invariant matching between the lattice √π Z² and the zeros of the Gaussian entire function, and a transportation of the measure m/π to the zeros, with tails C exp(−cR⁴); by the hole probability the exponent R⁴ is optimal. The known bound was exp(−cR⁴/log R). The matching is a quasi-local function of independent labels with exponentially decaying correlations (sheet N073); new as far as we can tell (a manuscript of December 2026 that claimed the matching by a different argument was removed from its repository). Part (iii) was solved in the literature for Gaussian perturbations of the lattice (Elboim–Spinka–Yakir). Open: the Ginibre process; a matching that is a function of the zeros alone'
   openness_file: catalog/openness/C1_random_zeros.md
   status_refs:
   - label: D. Elboim, Y. Spinka, O. Yakir, Optimal matchings of randomly perturbed lattices, Int. Math. Res. Not. IMRN 2026 — solves the part on Gaussian perturbations of the lattice (matching tails exp(−cr⁴)); the parts on GEF zeros and the Ginibre process remain open
     url: https://doi.org/10.1093/imrn/rnag034
     locator: §1 (displayed statement after (1.1)) and Theorem 1.1; open parts in §4.2
+  target: weakly-correlated-lattice
+  progress: partial
+  result: partial
+  short_title: 'Matching and transport to the GEF zeros with tails exp(−cR⁴)'
+  keywords:
+  - Gaussian entire function
+  - random zeros
+  - matching
+  - allocation
+  - transportation
+  - hole probability
+  - Ginibre process
+  recorded: '2026-12-21 17:10 PT'
 - id: N064
   slug: tail-of-the-length-of-the-gradient-curve-to-the
   title: Tail of the length of the gradient curve to the sink
@@ -1732,8 +1745,22 @@ problems:
   year: 2010
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — solved, for two explicit notions of weak correlation (the source fixes none). There is a field ξ on the lattice Λ = √π Z², invariant in law under shifts, such that λ + ξ_λ runs through the zeros of the Gaussian entire function (a bijection), P(|ξ_λ| > R) ≤ C exp(−cR⁴) (optimal; the known bound had an additional logarithm), and ξ is a quasi-local function of independent labels: up to exp(−cr²), ξ_λ depends only on the labels within distance r outside an event of probability C exp(−cr). Hence covariances of bounded Lipschitz functions of ξ_A and ξ_B, and, for finite sets, the total variation distance between the joint law and the product law, are at most C(|A| + |B|) exp(−c dist(A, B)). Method: the quotient of F and the Weierstrass sigma function is equivariant under Λ, the increments of its argument along the sides of the cells give an integer-valued local flow, and random blocks exchange their surplus of zeros. The upper bounds of the Jancovici–Lebowitz–Manificat law for α > 1 can be read off from the field. New as far as we can tell. Not covered: Gaussian perturbations (Section 1.4.2 of the source), the JLM law for α < 1 and its lower bounds. Open: the best rate of decorrelation; a matching that is a function of the zero set alone and has a rate'
   openness_file: catalog/openness/C1_random_zeros.md
+  target: weakly-correlated-lattice
+  progress: full
+  result: solved
+  short_title: 'GEF zeros as a perturbed lattice with exponentially decaying correlations'
+  keywords:
+  - Gaussian entire function
+  - random zeros
+  - perturbed lattice
+  - matching
+  - weak dependence
+  - total variation mixing
+  - Weierstrass sigma function
+  - Jancovici–Lebowitz–Manificat law
+  recorded: '2026-12-21 17:10 PT'
 - id: N074
   slug: number-of-zeros-conditioned-on-the-hole-event
   title: Number of zeros conditioned on the hole event
@@ -4730,6 +4757,7 @@ problems:
   - self-similar sets
   - projections of fractals
   recorded: '2026-12-21 17:08 PT'
+  recorded_commit: '1e28e46d'
 - id: N191
   slug: packing-measure-of-c-a-c-b-in-the-subcritical-ca
   title: Packing measure of C_a + C_b in the subcritical case

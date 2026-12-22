@@ -36,7 +36,10 @@
 DOI 10.1142/9789814324359\_0106~\cite{NS10}, Section~2.1, paragraph after Theorem~2.1 (p.~10 of the arXiv v1 PDF); see also
 Section~1.4.2 (p.~7).\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- the question of \cite[Section~2.1]{NS10} is answered
+affirmatively, for two explicit notions of weak correlation: $\xi$ can be constructed as a quasi-local function of independent labels, with tails
+$Ce^{-cR^4}$ and with covariances and total variation mixing coefficients that decay exponentially in the distance. The source does not fix the
+notion. The hope that this explains the JLM law is fulfilled only for the upper bounds with $\alpha>1$. See the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -100,12 +103,93 @@ and explain the JLM law.
   Elboim--Spinka--Yakir~\cite{ESY26} construct an invariant perfect matching attaining the hole probability, which is not a
   factor, and write: ``We do not know whether it is possible to construct a perfect factor matching between $\mathbb{Z}^d$ and
   $\Pi$ which attains the hole probability''.
-\item \emph{Most recent confirmation of openness:} the ICM survey (2010) quoted above; no construction with decorrelation was found
-  (OpenAlex, arXiv and web searches, 2026-12-06); the open-problems discussion of~\cite{ESY26} (2026) implicitly confirms it.
+\item \emph{Upper bounds in the JLM law.} For fixed $1<\alpha<2$ the proof in \cite[Section~3]{NSV08} gives the upper bound $\exp(-cr^{3\alpha-2})$, without
+  $\epsilon$ in the exponent; for $\alpha=2$ see \cite{ST05}, and for the overcrowding probability with $\alpha>2$ see \cite{Kr06}.
+\item \emph{A soft version, without a rate.} A theorem of Bowen, Kun and Sabok \cite[Theorem~1.1]{BKS} turns positive fractional perfect matchings into perfect
+  matchings that are equivariant functions of the configuration; with it Tim\'ar matched Poisson processes, and also more general stationary processes that have equivariant allocations with bounded
+  cells \cite[Theorems~1 and~4]{Ti23}. Applied to the areas in which the cells of the lattice meet the basins of \cite{NSV07}, this should give a field $\xi$ with \textup{(a)} that is an equivariant function
+  of $\mathcal Z$ and has the tails of the diameters of the basins. As $\mathcal Z$ is mixing, correlations in such a field tend to zero at large distances, but the argument gives no rate. We did not find
+  this remark in the literature.
+\item \emph{Openness.} No construction of $\xi$ with any statement on its correlations was found in the literature (searches of 6 and 21 December 2026).
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+\smallskip\noindent\textbf{Setting.} Let $\Lambda=\sqrt\pi\,\Z^2\subset\C$, and let $\xi_\lambda$ be the perturbation of the lattice point $\lambda\in\Lambda$. \emph{Labels} are
+independent identically distributed random elements $X=(X_\lambda)_{\lambda\in\Lambda}$ of a Polish space. All constants $C,c>0$ are absolute.
+
+\smallskip\noindent\textbf{Theorem 1.} \emph{There are labels $X$ and a measurable function $\Psi$ such that the field $\xi_\lambda=\Psi\bigl((X_{\lambda+\mu})_{\mu\in\Lambda}\bigr)$,
+$\lambda\in\Lambda$, which is invariant in law under the shifts of $\Lambda$, has the following properties.}
+
+\noindent(a) \emph{Almost surely $\lambda\mapsto\lambda+\xi_\lambda$ is a bijection of $\Lambda$ onto the zero set of a Gaussian entire function.}
+
+\noindent(b) \emph{$\P\{|\xi_\lambda|>R\}\le Ce^{-cR^4}$ for all $R\ge0$.}
+
+\noindent(c) \emph{For every $r\ge1$ there is a measurable function $\xi^{(r)}_\lambda$ of the labels $X_\mu$ with $|\mu-\lambda|\le r$, the same for all $\lambda$ up to the shift,
+such that $\P\{|\xi_\lambda-\xi^{(r)}_\lambda|>e^{-cr^2}\}\le Ce^{-cr}$.}
+
+\smallskip\noindent\textbf{Theorem 2.} \emph{Let $\xi$ be this field, let $A,B\subset\Lambda$ be non-empty with distance $d\ge1$, and let $A$ be finite. Write $\xi_A=(\xi_\lambda)_{\lambda\in A}$.}
+
+\noindent(i) \emph{Let $\varphi:\C^A\to[-1,1]$ and $\psi:\C^B\to[-1,1]$ be measurable, and $1$-Lipschitz for the sup norms. Then
+$|\operatorname{cov}(\varphi(\xi_A),\psi(\xi_B))|\le C|A|e^{-cd}$; here $B$ may be infinite. Moreover
+$|\E\xi_\lambda\overline{\xi_\mu}-\E\xi_\lambda\,\E\overline{\xi_\mu}|+|\E\xi_\lambda\xi_\mu-\E\xi_\lambda\,\E\xi_\mu|\le Ce^{-c|\lambda-\mu|}$ for $\lambda\ne\mu$.}
+
+\noindent(ii) \emph{If $B$ is finite too, then the total variation distance between the law of $(\xi_A,\xi_B)$ and the product of the laws of $\xi_A$ and $\xi_B$ is at most
+$C(|A|+|B|)e^{-cd}$. So $|\operatorname{cov}(\varphi(\xi_A),\psi(\xi_B))|\le C(|A|+|B|)e^{-cd}$ for all Borel functions $\varphi,\psi$ with values in $[-1,1]$.}
+
+\smallskip\noindent The tail in (b) is optimal up to the value of $c$, since $\P\{\mathcal Z\cap D(\lambda,R)=\emptyset\}\ge e^{-CR^4}$ for $R\ge1$ \cite{ST05}.
+
+\smallskip\noindent\textbf{Outline of the proof.}
+\emph{Step 1 (labels).} Let $\sigma$ be the Weierstrass sigma function of $\Lambda$; the function $|\sigma(z)|e^{-|z|^2/2}$ is $\Lambda$-periodic. For complex white noise $V$ put
+\[
+F(z)=\frac1{\sqrt\pi}\int_{\C}\frac{\sigma(w)}{|\sigma(w)|}\,e^{z\overline w-|w|^2/2}\,dV(w),\qquad M=\frac F\sigma .
+\]
+$F$ is a Gaussian entire function. Because of the phase $\sigma/|\sigma|$, a shift of the noise by $\omega\in\Lambda$ turns $M(z)$ into $M(z+\omega)$. The label $X_\lambda$ consists
+of the noise in the cell $Q_\lambda$ of area $\pi$ centred at $\lambda$ and of two independent uniform random variables.
+
+\emph{Step 2 (an integer flow).} For neighbours $\lambda,\mu\in\Lambda$ let $f(\lambda\to\mu)$ be $\frac1{2\pi}$ times the increment of $\arg M$ along the common side $[v_1,v_2]$ of the two cells,
+and let $h(v)\in[0,1)$ be the value of $\frac1{2\pi}\arg M(v)$ at the corner $v$. Then
+$g(\lambda\to\mu)=f(\lambda\to\mu)-h(v_2)+h(v_1)$ is an integer, it is determined by $M$ on this side, $|g-f|<1$, and by the argument principle
+$\sum_\mu g(\lambda\to\mu)=\#(\mathcal Z\cap Q_\lambda)-1$.
+
+\emph{Step 3 (scales).} Let $U=\log|F|-\frac12|z|^2$. Cauchy's inequalities, Jensen's formula and $L^1$ bounds for $U$ and $\nabla U$ on discs of radius $L$ show that, for every $\kappa>0$, the sum of $|g|$ over the edges in
+a disc of radius $L$ exceeds $\kappa L^3$ only with probability $C_\kappa e^{-c_\kappa L^4}$. (Averages on the scale $L$, instead of values on the unit scale, avoid a logarithm.) This gives a random scale
+$\mathcal R(\lambda)\ge32$, slowly varying in $\lambda$, with $\P\{\mathcal R(\lambda)>t\}\le Ce^{-ct^4}$, such that the flow is small around $\lambda$ on all dyadic scales above $\frac12\mathcal R(\lambda)$. Moreover, bad discs of
+radii $L_1,\dots,L_N$ that are far apart in comparison with their radii occur together with probability at most $\prod_iCe^{-cL_i^4}$.
+
+\emph{Step 4 (matching).} A greedy rule with the uniform labels selects centres $p$ and divides $\Lambda$ into blocks $B(p)$ of size comparable to $\mathcal R(p)$, such that the sum of $|g|$ over the boundary of
+$B(p)$ is at most $\frac12|B(p)|$. Hence a block can send its surplus of zeros to the neighbouring blocks, as prescribed by the integers $\sum g$ over the common boundaries. After this exchange every block has
+as many zeros as lattice points, and they are matched inside the block. So $|\xi_\lambda|\le14\,\mathcal R(\lambda)$, which gives (b).
+
+\emph{Step 5 (locality).} The greedy rule follows chains of centres with decreasing labels. A union bound over chains, with the product bound of Step~3, shows that such chains reach the distance $r$ only with
+probability $Ce^{-cr}$. Outside another event of this kind, a perturbation of $F$ of size $e^{-r^2/8}$ near $\lambda$ changes none of the integers and moves the zeros by at most $e^{-r^2/10}$. Setting the noise
+outside a disc of radius $2r$ equal to zero, one gets (c), and Theorem~2(i) follows.
+
+\emph{Step 6 (total variation).} Let $F_A$ and $F_B$ be the integrals over the noise near $A$ and near $B$; they are independent. On a good event a shift of $V$ by a function in $L^2(\C)$ which depends on $V$ and has norm at most
+$e^{-cd^2}$ moves the zeros of $F$ that are used by $\xi_A$ and $\xi_B$ exactly to the corresponding zeros of $F_A$ and $F_B$. When the directions of the shift are frozen, by rounding finitely many Gaussian
+coefficients of $F$, this map is injective, and the image of the Gaussian measure has a density of at most $1+e^{-cd^2}$.
+
+\smallskip\noindent\textbf{In which sense this answers the question.} The source asks for ``a version of Theorem~2.1 with weakly correlated perturbations $\xi_{k,l}$ at large distances'' and does not define weak correlation. Theorem~1 is a
+version of Theorem~2.1, with a better tail, and Theorem~2 gives exponential decay of correlations in two natural senses. This also confirms the expectation of \cite{ST06} that $\xi_{k,l}$ can be chosen nearly independent
+at large distances. Two things are \emph{not} achieved. First, the perturbations are not Gaussian, as in the words ``independent, or weakly correlated, Gaussian perturbations'' of \cite[Section~1.4.2]{NS10}. (Independent Gaussian perturbations are impossible, because the variance of smooth linear statistics
+behaves differently \cite[Section~1.2]{NS10}.) Second, Theorem~2 alone does not explain the JLM law, since its error terms $e^{-cd}$ with $d\le r$ are larger than the probabilities in this law for $\alpha>1$. But the construction gives the upper bounds in this range:
+
+\smallskip\noindent\textbf{Theorem 3.} \emph{Let $n(r)=\#\{\lambda\in\Lambda:|\lambda+\xi_\lambda|\le r\}$. For all $r\ge1$ we have $\P\{|n(r)-r^2|>s\}\le C\exp(-cs^3/r^2)$ if $Cr\le s\le r^2$, and
+$\P\{|n(r)-r^2|>s\}\le C\exp(-cs^2)$ if $s\ge r^2$.}
+
+\smallskip\noindent For $s=r^\alpha$ these are the exponents $3\alpha-2$ and $2\alpha$ of the JLM law. The bounds are not new (see Section~\ref{sec:prev}); what is new is that they are read off from the field $\xi$. In words: a displacement of size $t$ has probability about
+$e^{-ct^4}$; it comes together with displacements of the same order of a whole block of about $t^2$ points; and distant blocks behave as independent ones (Step~3). To change $n(r)$ by $r^\alpha$, $1<\alpha\le2$, one needs about $r/t$ blocks of size $t=r^{\alpha-1}$
+near the circle, at the price $(r/t)t^4=r^{3\alpha-2}$; for $\alpha\ge2$ one block of size $r^{\alpha/2}$ suffices. So the picture is that of independent blocks rather than of independent points.
+
+\smallskip\noindent\textbf{Credits.} The function $\sigma$ as the deterministic counterpart of $F$, the independence of $F$ on distant discs and the estimates by Cauchy's and Jensen's inequalities are taken from the work of Sodin, Tsirelson, Nazarov and Volberg \cite{ST06,ST05,NSV07,NSV08}. Adaptive
+scales are used in \cite{ST06}, and an adaptive partition with local fluxes in \cite{ESY26}. A translation-invariant matching with the tail $e^{-cR^4}$, without a statement on correlations, was also claimed in an unrefereed manuscript of December 2026, which was removed from its
+repository; our proof is independent of it. Changes of Gaussian measure under non-linear shifts go back to Ramer \cite{Ra74}. New, as far as we can tell, are the integer flow of Step~2, the quasi-local dependence on independent labels in Theorem~1(c), and Theorem~2.
+
+\smallskip\noindent\textbf{What remains.} The best rate of decorrelation (the covariance of $F$ would allow $e^{-cd^2}$); bounds in total variation for infinite sets; the same decay for a matching that is a function of the zero set alone (without a rate, see the remark in
+Section~\ref{sec:prev}); the JLM law for $\alpha<1$, and its lower bounds, from the field $\xi$. Full proofs: \texttt{targets/weakly-correlated-lattice/constructor\_A.md}, with the remarks in \texttt{audit\_hostile\_A.md}.
+
+\smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+
+\smallskip\noindent Audit record: \texttt{targets/weakly-correlated-lattice/AUDIT.md}.
 
 \begin{thebibliography}{99}
 \bibitem{ESY26} D.~Elboim, Y.~Spinka and O.~Yakir, \emph{Optimal matchings of randomly perturbed lattices}, Int.\ Math.\ Res.\
@@ -118,5 +202,10 @@ Funct.\ Anal.\ \textbf{17} (2007), no.~3, 887--935; arXiv:math/0510654.
 complex zeroes}, Comm.\ Math.\ Phys.\ \textbf{284} (2008), 833--865; arXiv:0707.3863.
 \bibitem{ST06} M.~Sodin and B.~Tsirelson, \emph{Random complex zeroes. II. Perturbed lattice}, Israel J.\ Math.\ \textbf{152}
 (2006), 105--124; arXiv:math/0309449.
+\bibitem{BKS} M.~Bowen, G.~Kun and M.~Sabok, \emph{Perfect matchings in hyperfinite graphings}, preprint, arXiv:2106.01988 (version~2, 2022).
+\bibitem{Kr06} M.~Krishnapur, \emph{Overcrowding estimates for zeroes of planar and hyperbolic Gaussian analytic functions}, J.\ Stat.\ Phys.\ \textbf{124} (2006), no.~6, 1399--1423; arXiv:math/0510588.
+\bibitem{Ra74} R.~Ramer, \emph{On nonlinear transformations of Gaussian measures}, J.\ Funct.\ Anal.\ \textbf{15} (1974), 166--187.
+\bibitem{ST05} M.~Sodin and B.~Tsirelson, \emph{Random complex zeroes. III. Decay of the hole probability}, Israel J.\ Math.\ \textbf{147} (2005), 371--379; arXiv:math/0312258.
+\bibitem{Ti23} \'A.~Tim\'ar, \emph{A factor matching of optimal tail between Poisson processes}, Combinatorica \textbf{43} (2023), no.~2, 421--427; arXiv:2106.04524.
 \end{thebibliography}
 \end{document}

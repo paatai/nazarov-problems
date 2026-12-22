@@ -524,3 +524,28 @@ What remains: the optimal rate of decorrelation, total variation bounds for infi
 ```
 
 Bibliography entries with checked data: the entries [ESY26], [NS10], [NSV07], [NSV08], [ST06] of the sheet; new: M. A. Klatt, G. Last, L. Lotz, D. Yogeshwaran, *Invariant transports of stationary random measures: asymptotic variance, hyperuniformity, and examples*, arXiv:2506.05907 (title and authors checked on the listing).
+
+## 15. Corrections after the audits (21 December 2026; clarifications, credits and wording; no argument is changed)
+
+These texts replace or complete the places named in them.
+
+**F1 (Section 1.3; used in (9.6) with a shift that depends on V).** After (1.6) add: "*Convention.* V is identified with the sequence of its coordinates in X. For Y' in a fixed countable family of finite unions of cells, their complements, and C, the coefficients ζ_n^{Y'} are linear series in
+these coordinates that converge a.s. The set 𝔛 of all V for which all these series converge and sup_n|ζ_n^{Y'}|/(n+1) < ∞ is a linear space of full measure that contains L²(C). On 𝔛 we define F_{Y'} by these series. So F_{Y'}[V+φ] = F_{Y'}[V]+F_{Y'}[φ] holds for all V∈𝔛 and all φ∈L²(C) at the same time."
+
+**F2 (Section 7, definition of Φ_r).** Replace "if the recipe cannot be carried out for λ (no owner, not enough zeros, …) put Φ_r(𝔇) = 0" by: "The recipe is *executable* for λ if λ has an owner c, the block of c and the blocks of all c' with G(c'→c) > 0 lie, with their lattice neighbours, in D(λ,r), these
+neighbours have owners, E ≤ n holds for c and these c', and c holds |B(c)| zeros after the exchange. This depends only on the integers n, g and on τ. If the recipe is not executable, put Φ_r(𝔇) = 0."
+
+**F3 (Section 9.1, after (g5)).** Add: "As 𝒵∩Λ = ∅ a.s., ξ_{λ_j} ≠ 0; so (g3) implies that the recipe is executable for F, and by Lemma 8.1(β) also for F_j and for F+q."
+
+**F4 (Section 0, Theorem 4, and Section 10: what is used).** Add at the end of Section 10: "Theorem 4 does not follow from Theorems 1(c), 2, 3 alone: their exceptional probabilities e^{−cr}, with r ≤ R, are larger than e^{−cR^{3α−2}} for α > 1. The proof uses (6.2) and the product bound of Lemma 4.1."
+(Otherwise a reader could think that the decay of correlations explains the JLM law.)
+
+**F5 (Section 10.3, first lines: credit).** Replace "These orders are known up to R^{±ε} from [NSV08], …, and for α ≥ 2 from [ST05], [Kr06]" by: "These upper bounds are known. For fixed 1 < α < 2 the proof in [NSV08, Section 3] ends with exp(−cR^{3α−2}), without ε (the theorem there is stated with ε); α = 2 is [ST05]; for
+α > 2 the bound of [Kr06] is stronger, exp(−(α/2−1)(1+o(1))R^{2α}log R); the lower bound exp(−CR^{3α−2}) for 1 < α < 2 is also in [Kr06]."
+
+**F6 (Section 11 and "What remains": credit for a soft version).** Add: "Without a rate, a weakly correlated ξ can be obtained from known results. By Bowen, Kun and Sabok ([BKS], *Perfect matchings in hyperfinite graphings*, arXiv:2106.01988v2, Theorem 1.1) a hyperfinite one-ended bipartite graphing with a positive measurable fractional perfect matching has a measurable perfect matching; Timár
+[Combinatorica 43 (2023), 421–427, Theorems 1 and 4] derived from it factor matchings of stationary processes that have equivariant allocations. With the weights m(Q_λ∩B(a))/π, B(a) the gradient-flow basins of [NSV07], this gives a perfect matching of Λ and 𝒵 that is an equivariant function of 𝒵 itself, with the tail of the
+basin diameters. As 𝒵 is mixing, so is this ξ. The argument gives no rate of decorrelation." In "What remains" replace "a matching that is a factor of 𝒵 alone" by "a matching that is a factor of 𝒵 alone and has a *rate* of decorrelation". One more related reference: J. Buckley, M. Sodin, *Fluctuations of the increment
+of the argument for the Gaussian entire function*, J. Stat. Phys. 168 (2017), 300–330, arXiv:1608.05590 (the increments of arg F along curves).
+
+By-product for the sheet N063: Theorem 1(a), (b) answers its part (ii), and T(z) = λ+ξ_λ for z ∈ Q_λ answers its part (i).
