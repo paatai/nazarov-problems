@@ -44,5 +44,5 @@ if not fb:
     s = ins(s, t, t + ' ' + B['open'])
     t = '\\texttt{targets/large-spaces-3/AUDIT.md} for the Theorem, (viii) and (ix),\\\\\n'
     s = ins(s, t, t + B['record'] + '\n')
-    s = ins(s, '(ix) is elementary.', '(ix) is elementary; (x) is new as far as we can tell.')
+    s = ins(s, '(ix) is elementary.', '(ix) is elementary; (x) is new as far as we can tell, in the limiting case only the constant.')
     open(os.path.join(out, 'N142.tex'), 'w', encoding='utf8').write(s)

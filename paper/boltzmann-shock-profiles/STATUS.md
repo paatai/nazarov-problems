@@ -2,62 +2,80 @@ Curated by Paata Ivanisvili
 
 # STATUS — paper/boltzmann-shock-profiles
 
-**Status: draft 1, before the paper audits.** Written 22 December 2026, 06:16 PT.
+**Status: draft 2. Both paper audits of draft 1 (ACCEPT WITH FIXES) are applied, part A5 is added. The paper waits for the blinds of the existence theorem and for the audits of the new parts.** Written 22 December 2026, 07:27 PT.
 
-- Title: "Shock profiles of the Boltzmann equation at every Mach number". 26 pages, `amsart`.
+- Title: "Shock profiles of the Boltzmann equation at every Mach number". 33 pages, `amsart`.
 - Problem N183. Targets: `targets/boltzmann-shock-profiles` and `targets/boltzmann-shock-profiles-2`.
 - Compilation: `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`, three runs; no warnings, no undefined references, no overfull or underfull boxes. Auxiliary files removed.
+- All changes: `REVISIONS.md`.
 
 | File | md5 |
 |---|---|
-| `main.tex` (1171 lines) | eaa968fa52acedb366a12fa7c5580f9f |
-| `main.pdf` | fe6bf02b9852424f758a253ed92976ec |
+| `main.tex` (1505 lines) | 88fb1e90853cec47e1b54d451094ccc9 |
+| `main.pdf` | 1c10b2655746ceb042407c9877d7fce6 |
+| `AUDIT_paper_1.md` | 0bd1bb005b399b2bdc4b2487659f0558 |
+| `AUDIT_paper_2.md` | 1712b429ab9f353d9182fafb0f3f067b |
+
+## What is proved, what is not
+
+- **Proved, hard spheres:** a shock profile exists at every Mach number larger than 1 (Theorem 1); bounded density, Gaussian tails, strong convergence (Theorem 2); the profile is smooth in (x,v) and converges exponentially with all derivatives (Theorem 3).
+- **Proved, other kernels:** existence at every Mach number for |v-v_*|^gamma b(cos theta), 0 <= gamma <= 1, b bounded, b not zero almost everywhere (Theorem 4). For these kernels nothing is claimed about bounded density, Gaussian tails, smoothness or rates.
+- **Open, and said so in the abstract and in Section 1.5:** uniqueness, stability, monotonicity (also a temperature above T_+ inside the layer), width; a value for the rate; whether for weak shocks this profile is the one of Caflisch and Nicolaenko; unbounded b, no cut-off, soft potentials; infinite Mach number.
+
+## The proof of the main theorem
+
+The paper contains **one** complete proof of Theorem 1: Sections 2–8, the proof with a lattice of `targets/boltzmann-shock-profiles-2/constructor_A.md`. It was so in draft 1, and both paper audits checked this text. The other proof (part A2, two limits, no lattice) is only described in Section 12.1, with the sentence that no details are given and that nothing depends on it.
+
+Consequence for the open checks: the blinds of part A2 confirm the existence statement by the other route. They do not cover Theorem 1(b) for all s, and they do not cover Theorem 2. For these the blind of `targets/boltzmann-shock-profiles-2/blind_statements_A.md` is the relevant one; at 07:25 PT there was no blind file in that folder.
+
+## Checks so far
+
+| Statement | Checks |
+|---|---|
+| Theorem 1, proof in Sections 2–8 | paper audits 1 and 2: proved as printed; `audit_hostile_A.md` of the second folder (07:09 PT): VALID, no proof needs a fix. The other proof (A2): two hostile audits VALID. Blinds A2, B2 pending |
+| Theorem 2, Section 9 | paper audits 1 and 2; `audit_hostile_A.md` of the second folder: VALID; A4: hostile audit and blind VALID for bounded density, continuity, strong limits. Gaussian tails: these audits, no blind yet |
+| Theorem 3, Section 10 (new) | A5: hostile audit VALID with F1, F2 (both included), blind VALID (06:54 PT). **The printed text has not been audited** |
+| Theorem 4, Section 11 | A3: hostile audit and blind VALID; the version on the lattice: paper audits 1 and 2 |
+| Proposition 12.1 (upstream tail) | auditor of A4 (S2), writer of draft 1, paper audits 1 and 2 |
+
+A5 was stated as conditional on the Gaussian bound in Theorem 2(b). This bound has now been audited three times, so Theorem 3 is stated without a condition.
+
+## New parts in draft 2, for the audits
+
+1. **Section 10 (pages 20–26) and Theorem 3.** Most important: Proposition 10.1 (constants independent of delta, order of the choices); Proposition 10.2, Steps 1 and 3; Proposition 10.3, Step 1 (contact points, the left half-line) and Step 4 (gamma); Proposition 10.5 (the iteration in L^2); Proposition 10.7, (1) with the case beta = 0 (F1) and (3) (derivatives at xi = 0).
+2. **Remark 10.8** (which properties of f are used; polynomial weights, F2) and the sentence after Theorem 3.
+3. Section 1.3 (credits) and Section 1.5.
+4. Small additions in the old part: Lemma 3.2 (hypothesis), Section 7.3, Step 3 (measurability), first paragraph of Section 8 (meaning of "dense"), Section 8.3 (representative in x), Section 9.4 (c_0 <= 1; the lattice point in Step 2), Section 11.4 (lambda).
+
+## Deviations from the audits
+
+1. Audit 1, minor 2 and audit 2, m3 are the same point; the sentence of audit 1 is used.
+2. Audit 1, minor 5 and audit 2, m5 are combined.
+3. Audit A5, W1 (state the theorem as conditional) is not needed any more, see above.
+4. Not included, because they have only one check and were not asked for:
+   - `code_audit1/optional_entropy.diff` (Gaussian lower bound for f; the total entropy production is exactly the difference of the entropy fluxes). With Theorem 3 there is a short proof, half a page: `targets/boltzmann-shock-profiles-2/optional_lower_bound_and_entropy.tex`. It fits after Remark 10.8, and the paper then has 34 pages. It was written by the writer of this draft and has not been audited.
+   - `blind_reconstruction_A5.md`, 9.1: one rate delta for all b < b_0.
+
+## If a check fails
+
+- **Section 10** can be removed together with Theorem 3, the sentence before and the paragraph after it, the paragraph "Smoothness and rate of convergence" in 1.4, the clause on smoothness and exponential convergence in the abstract, the first sentence of 1.5, the last two sentences of 1.3, half a sentence in 12.3 and the entries [BD], [CIP], [Gr2], [GMM], [Li], [Wen]. In 1.5 the sentence "We do not prove pointwise bounds, smoothness or a rate of convergence for strong shocks" comes back. Nothing in Sections 2–9, 11 and 12 depends on Section 10.
+- **Section 11** can be removed together with Theorem 4, the paragraph before it, the last paragraph of 1.4, the sentences on general kernels in the abstract and in 1.5, "The supremum argument is the one that extends to gamma < 1" in 12.1, and 12.4. Nothing else depends on it.
+- **Section 9.4 (Gaussian tails)** alone: Theorem 2(b) is dropped, the weight in Theorem 2(c) is a power of 1+|v| (use Proposition 5.4), and Theorem 3 is stated with powers of 1+|v| as in Remark 10.8(ii).
 
 ## Sources
 
 | Source | md5 | used for |
 |---|---|---|
-| `targets/boltzmann-shock-profiles-2/constructor_A.md` (second proof) | 92899fa3c773b44af874db24d82af243 | Sections 2–8 (main proof), 9.1–9.5(a)–(c) |
-| `targets/boltzmann-shock-profiles/constructor_A2.md` (first proof) | c901abeb73a17991e7e731b71d69dcaa | Remark 11.1; the statement of Theorem 1 |
-| `targets/boltzmann-shock-profiles/constructor_A3.md` | 7f5aa000f9332ac1f1e448bb27e1e33e | Section 10 |
-| `targets/boltzmann-shock-profiles/constructor_A4.md` | 7f2f00c56f6e506a2bceca98f9e74e59 | Theorem 2 (statement of the structure, entropy bound in 9.5(d)) |
-| `targets/boltzmann-shock-profiles/constructor_A.md` | 64828a200904bbf791d64a00c727ae0e | jump conditions, topological argument (Section 4, 6.2) |
-| `audit_hostile_A2.md` | 384460dcd867750ce32aa8b07576b3e8 | wording W1–W5 |
-| `audit_hostile_B2.md` | 24fba681dd878d62ffc2f6399afff927 | F1–F3 |
-| `audit_hostile_A4.md` | 1abe88ff5d865441368d6e733da6fba0 | W1–W3 of that report, supplement S2 |
+| `targets/boltzmann-shock-profiles-2/constructor_A.md` | 6b3b9005842b86e9eec846691e6308a6 (draft 1 was written from 92899fa3c773b44af874db24d82af243) | Sections 2–8, 9.1–9.5 |
+| `targets/boltzmann-shock-profiles-2/audit_hostile_A.md` | 53251ff1807eb81f8f2ae6fcd9750612 | no change needed; its F1 is in the proof of Theorem 2(d) |
+| `targets/boltzmann-shock-profiles/constructor_A2.md` | c901abeb73a17991e7e731b71d69dcaa | Section 12.1 |
+| `targets/boltzmann-shock-profiles/constructor_A3.md` | 7f5aa000f9332ac1f1e448bb27e1e33e | Section 11 |
+| `targets/boltzmann-shock-profiles/constructor_A4.md` | 7f2f00c56f6e506a2bceca98f9e74e59 | Theorem 2, entropy bound |
+| `targets/boltzmann-shock-profiles/constructor_A5.md` | a647a4b5f42e72ae7c30cf7bf1473820 | Section 10 |
+| `targets/boltzmann-shock-profiles/paper_draft2_A5.diff` | 5690e726f5cc557318a0785b99396c09 | text of Section 10 |
+| `targets/boltzmann-shock-profiles/audit_hostile_A5.md` | 0db9a693c80ef0bd43c2e91aa77843e4 | F1, F2, W2–W4 |
+| `targets/boltzmann-shock-profiles/blind_reconstruction_A5.md` | aaadf5a3c9906c159165e032856d2648 | VALID, no correction |
+| `targets/boltzmann-shock-profiles/audit_hostile_A3.md` | fd00307084daadffd698832be874fea7 | W1 and W4 (wording) |
+| `code_audit1/fixes.diff`, `code_audit2/fixes.diff` | 6041d5371d6f23e3df043122f01a14ec, 474fe117c326e4d991a7c096d221a4df | all fixes |
 
-## Results and where they were checked
-
-| Statement | Checks so far |
-|---|---|
-| Theorem 1 (existence for hard spheres, (a), (c), (d)) | first proof: two hostile audits VALID; the proof printed here is the second, independent one, read by the coordinator and re-derived line by line by the writer |
-| Theorem 1(b) (all moments, constants independent of the Mach number) | second proof; for moments up to 7/2 also the first proof; Section 10 gives another proof for the shells |
-| Theorem 2(a), (c), (d) (bounded density, continuity, strong limits, entropy) | A4: hostile audit VALID; here with the proof of the second constructor for (a), (c) |
-| Theorem 2(b) (Gaussian tails, Proposition 9.5) | only in the second proof; full proof in 9.4; please check it with care |
-| Theorem 3 (cut-off potentials, Maxwell molecules) | A3, audits running. The estimates of A3 are carried over to the lattice systems (Section 10); this version has not been audited |
-| Proposition 11.1 (the profile is not in L^2(1/M_-) if T_+ > 2T_-) | found independently by the auditor of A4 (supplement S2) and by the writer; full proof in 11.3 |
-
-## Deviations from the reports
-
-1. Relaxation rate for hot states: beta = kappa + N rho chi(m_2/(rho N^2)) instead of kappa + (rho m_2)^{1/2} theta(...); it is smooth and has the same size on hot states. For the general kernels N^gamma rho.
-2. Lattice spacing h = exp(-n^3) and kappa = exp(-2n^3) are fixed at once (no "small enough" clauses).
-3. The bound of the mass on intervals (Proposition 5.5(ii) of the second proof) is not needed, because it follows from the bound in L log L; it is dropped.
-4. Section 10: no lemma on frozen states. Hot states are excluded because their energy would sit in boundedly many shells, each of which carries at most CP.
-5. Lemma 7.2 (equality in the H-theorem, functions that are only integrable) is proved in the text (fix F3).
-6. The constant in Theorem 2(d) may depend on f (compactness); the other constants depend only on (j,P,E).
-
-## If a check fails
-
-- **Section 10 (A3)** can be removed together with Theorem 3, the paragraph before it, the last paragraph of 1.4, the sentence on general kernels in the abstract, the first paragraph of 11.1 from "The supremum argument" on, and 11.4. Nothing else depends on it.
-- **Section 9 (A4)** can be removed together with Theorem 2, the paragraphs around it, the sentence in the abstract, 11.3 and the second sentence of 11.2. Nothing in Sections 2–8 and 10 depends on it.
-- **9.4 (Gaussian tails)** alone can be removed: then Theorem 2(b) is dropped, and in (c) the weight exp(b|v|^2) is replaced by (1+|v|^2)^k; use Proposition 5.4 in 9.5(c).
-
-## Points that a referee should check first
-
-1. Lemma 3.1, (3.2)–(3.5): symmetry of the rates and exact conservation on the lattice.
-2. Lemma 5.1 (hot Maxwellians) and Lemma 5.2 with the two parts of beta.
-3. Proposition 5.3: (5.7), (5.8), the step from the bound in the mean to the pointwise bound; the constant must not depend on n and on the Mach number.
-4. Proposition 6.2 (dense gas) and Proposition 6.3 (exactly two rest points).
-5. Proposition 7.3, Steps 2 and 3; Section 8.2 (choice of the piece).
-6. Section 9: Lemma 9.1, Proposition 9.3; 9.4 (bootstrap in b).
-7. Section 10: Lemma 10.2 (three contributions, (10.7)), Lemma 10.3, Step 3, Proposition 10.4 (order of the choices).
+Deviations of the printed proofs from the reports (from draft 1, unchanged): the relaxation rate for hot states is kappa + N rho chi(m_2/(rho N^2)); h = exp(-n^3) and kappa = exp(-2n^3) are fixed at once; Section 11 has no lemma on frozen states; the constant in Theorem 2(d) may depend on f.

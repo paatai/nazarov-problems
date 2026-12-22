@@ -14,9 +14,9 @@ Curated by Paata Ivanisvili
 | Proposition 3, first statement (martingale) | **VALID** |
 | Proposition 3, second statement (L(K) ≤ 16M²/c²) | **VALID**; known, even with 4M²/c² (Section 2, point 5) |
 
-No mathematical fix is needed. There is one important remark (Section 3): the proof of Theorem 1 gives much more than the report says. **The strengthening is mine and has been checked by nobody else.** It contains Theorem 1, it applies to infinite systems, and in the limiting case it answers both questions positively:
+No mathematical fix is needed. There is one important remark (Section 3): the proof of Theorem 1 gives much more than the report says. **The strengthening is mine and has been checked by nobody else.** It contains Theorem 1 and applies to infinite systems:
 
-> **Theorem S.** *(S1)* If d(K) ≥ 1−ε, ε ≤ ε_0, then L(K) ≤ (1+Cε^{1/8})(ln(em))^{C√ε} for every m. *(S2)* If (D) holds with the constant 1−ε for a Banach space, then the Theorem on the sheets holds with the exponent γ = C√ε (there γ > 2+4log₂(1/c) > 2). *(S3)* If (D) holds with every constant c < 1, in particular if X is finitely C-large for every C > 1, then X is large, with ‖F‖ ≤ 1+δ for every δ > 0.
+> **Theorem S.** *(S1)* If d(K) ≥ 1−ε, ε ≤ ε_0, then L(K) ≤ (1+Cε^{1/8})(ln(em))^{C√ε} for every m. *(S2)* If (D) holds with the constant 1−ε for a Banach space, then the Theorem on the sheets holds with the exponent γ = C√ε (there γ > 2+4log₂(1/c) > 2). *(S3)* If (D) holds with every constant c < 1, in particular if X is finitely C-large for every C > 1, then the coefficient problem is solvable for all Σa_j² ≤ 1 with ‖F‖ ≤ 1+δ, for every δ > 0. (With ‖F‖ ≤ 8 this follows from the sections principle on the sheet N142; new is only the constant.)
 
 ## 2. The points of attack
 
@@ -70,32 +70,32 @@ Since (3/2)^k ≥ 1+k/2, V_{i+k} ≤ V_i^{1+k/2} ≤ V_ie^{−k/2}. So F = lim F
 **Consequences.**
 - (S1) contains Theorem 1: (ln(em))^{C√ε} ≤ e^C if ln(em) ≤ exp(ε^{−1/2}), and ≤ exp(Cε^{1/4}) if ln(em) ≤ exp(ε^{−1/4}). For larger m it is far better: for ln ln(em) = 1000 and ε = 10^{−6} the logarithm of the m-dependent factor is 21 in place of 1669.
 - (S2), N142: finite C_0-largeness with C_0 ≤ 1+ε gives (D) with 1/C_0 ≥ 1−ε.
-- (S3), N142: *if X is finitely C-large for every C > 1, then X is C-large for every C > 1.* For finite systems this is compactness; for infinite systems the unit ball need not be closed in ℓ². Completeness is needed: the space of finite linear combinations with the L² norm (item (v) on the sheet N142) satisfies (D) with every c < 1 and is not large.
+- (S3), N142: *if X is finitely C-large for every C > 1, then X is C-large for every C > 1.* That X is large in this case is contained in item (iv) of the sheet N142, although the sheet does not say so: if (D) holds with every c < 1, take f_n with Σb_j|x_j(f_n)| → 1 for a finitely supported unit vector b ≥ 0; then (|x_j(f_n)|)_j → b in ℓ², and a subsequence of the coefficient vectors converges to some v in the closure of the coefficient body with |v_j| = b_j for all j. So all finite sections of the closure are 1-large, and (iv) gives the constant 8. New in (S3) is only 1+δ. Completeness is needed: the space of finite linear combinations with the L² norm (item (v) on the sheet N142) satisfies (D) with every c < 1 and is not large.
 - FD-Q3, (ML), N141 and N142 stay open. For fixed c_1 < 1 the bound still tends to ∞ with m, but the exponent of ln m tends to 0 as c_1 → 1. The last sentence in the item "N141" of Section 6 of the report ("it does not give a positive answer for any class of infinite systems") is true for Theorem 1 as stated, not for its proof.
 
 ## 4. Numerical tests (`code_audit_A/`, own code; evidence only)
 
-- `one_step.py`: 4000 random cases of Lemma 3.2 with an adversarial choice of the error (coordinates just above the threshold are pushed below it at the smallest cost). The mean of Φ is always at most Φ−δ/2−0.25δ. Full runs up to m = 10⁶ with both schedules of thresholds. (For such m only one to three scales occur.)
+- `one_step.py`: 4000 random cases of Lemma 3.2 with an adversarial choice of the error (coordinates just above the threshold are pushed below it at the smallest cost). The mean of Φ is always at most Φ−δ/2−0.25δ. Full runs up to m = 10⁶ with both schedules of thresholds. (For such m at most three scales occur, so the difference between the schedules cannot be seen there.)
 - `geometric_schedule.py`: the same for Lemma S1 with the exact ratio 1−6η, real and complex scalars, finite part B of the failing set: margin again 0.25δ. Table of the two bounds for large ln ln(em).
 - `no_loss.py`: the iterations of (S2) and (S3) with an adversary.
 - `small_bodies.py`: exact d(K) (minimization) and L(K) (linear programs over all sign patterns) for polytopes in dimensions 2, 3, 4: L ≥ 1/d and d ≤ 1 ≤ L in all cases, L−1 ≤ 0.4√ε. No conflict with the normalizations.
-- `signs_and_martingale.py`: the sign rule of Lemma 4.1 on a hypergraph with 192 edges (n = 16, ε = 1/2): discrepancy ≤ 0.73, allowed 2. One sign vector (N = 1): odd cycles give ε = 2^{−1/2}, the Fano plane 0.67. The walk of Proposition 3 for two ellipsoids with L(K) > 2/c: N(W) ≤ 2.6, N(D) ≤ 1.7, ΣE N(ΔW)² = 3.1 and 3.2, required 0.78 and 0.80.
+- `signs_and_martingale.py`: the sign rule of Lemma 4.1 on a hypergraph with 192 edges (n = 16, ε = 1/2): discrepancy ≤ 0.73, allowed 2 (three of 300 weight vectors were skipped, because this random hypergraph has cycles longer than 6 but shorter than the proof needs). One sign vector (N = 1): odd cycles give ε = 2^{−1/2}, the Fano plane 0.67. The walk of Proposition 3 for two ellipsoids with L(K) > 2/c: N(W) ≤ 2.6, N(D) ≤ 1.7, ΣE N(ΔW)² = 3.1 and 3.2, required 0.78 and 0.80.
 
 ## 5. Literature and novelty
 
 Searches of 22 December 2026 (web; full text of Verreault's survey of plank theorems; Nazarov's text; Ambrus, arXiv:2201.08823, which gives the symmetrized inequality, as the report says): nothing on coefficient bodies with a dual constant close to 1, on lists of sign patterns, or on random walks as witnesses.
-- Theorem 1: new as far as I can tell; superseded by Theorem S. Theorem S: new as far as I can tell. The scheme (repairing the failing indices with summable costs) is that of de Leeuw, Kahane and Katznelson and of the Theorem on the sheet; new is the truncated functional with a loss of only 1−6η per stage.
+- Theorem 1: new as far as I can tell; superseded by Theorem S. Theorem S: (S1) and (S2) new as far as I can tell; in (S3) only the constant. The scheme (repairing the failing indices with summable costs) is that of de Leeuw, Kahane and Katznelson and of the Theorem on the sheet; new is the truncated functional with a loss of only 1−6η per stage.
 - Theorem 2: new as far as I can tell. The hypergraphs are due to Erdős and Hajnal (also Lovász).
 - Proposition 3: the witness is new as far as I can tell; the class and the bound of order M²/c² are known (Pisier's renorming and Bang's argument).
 
 ## 6. What is worth recording
 
-1. **Theorem S in place of Theorem 1**, after an independent check of Section 3. It is stronger, has one formula instead of three ranges, and says something about infinite systems, that is, about N141 and N142 themselves. Without that check: Theorem 1 as claimed (fallback text).
+1. **Theorem S in place of Theorem 1**, after an independent check of Section 3. It is stronger, has one formula instead of three ranges, and (S2) says something about infinite systems, that is, about N141 and N142 themselves. Without that check: Theorem 1 as claimed (fallback text). The limiting case (S3) deserves one sentence with the reference to item (iv) of N142.
 2. **Theorem 2**, in a few lines: it closes a natural way to attack FD-Q3.
 3. **Proposition 3**: one sentence in the paragraph "Open", without claiming the class or the constant.
 4. (ML) as the smallest open case, in half a sentence.
 
-**Exact wording.** `code_audit_A/N141_text.tex` and `code_audit_A/N142_text.tex` (recommended), `code_audit_A/N141_text_fallback.tex` (only Theorem 1, Theorem 2 and Proposition 3). Compiled in copies of the sheets.
+**Exact wording.** `code_audit_A/N141_text.tex` and `code_audit_A/N142_text.tex` (recommended), `code_audit_A/N141_text_fallback.tex` (only Theorem 1, Theorem 2 and Proposition 3; then nothing new on N142). `code_audit_A/apply_texts.py` inserts them into copies of the sheets; both versions compile without warnings (N141 13 pages, N142 7 pages; fallback N141 12 pages).
 
 ## 7. Required fixes
 

@@ -2,7 +2,7 @@
 % Text for the sheet N141 (recommended version; uses Theorem S of audit_hostile_A.md, Section 3).
 % The parts are inserted by apply_texts.py.  Macros of the sheet only (\R, \E, \T, ...).
 %%% PART heading
-If (D) holds with a constant $c$ close to $1$, every $\gamma\ge C\sqrt{1-c}$ is enough, and if (D) holds with every constant $c<1$, the conjecture is true without any loss (22 December 2026).
+If (D) holds with a constant $c$ close to $1$, every $\gamma\ge C\sqrt{1-c}$ is enough (22 December 2026).
 %%% PART items
 \item[(x)] \emph{A dual condition with a constant close to $1$.} Let $X$ and $(x_j)$ be as in the Theorem. There are absolute constants $\varepsilon_0\in(0,1)$ and $C$ with the following properties.
 \begin{itemize}
@@ -11,11 +11,11 @@ If (D) holds with a constant $c$ close to $1$, every $\gamma\ge C\sqrt{1-c}$ is 
 L(K)\le(1+C\varepsilon^{1/8})(\ln(em))^{C\sqrt\varepsilon}
 \]
 for every $m$ and every compact symmetric convex $K\subset B_2^m$ with $d(K)\ge1-\varepsilon$. So $L(K)$ is bounded by an absolute constant if $\ln(em)\le\exp(\varepsilon^{-1/2})$, and by $1+C'\varepsilon^{1/8}$ if $\ln(em)\le\exp(\varepsilon^{-1/4})$.
-\item[(b)] If (D) holds with every constant $c<1$, then $X$ is large: for all $a_j\ge0$ with $\sum_ja_j^2\le1$ and every $\delta>0$ some $F\in X$ with $\|F\|\le1+\delta$ has $|x_j(F)|\ge a_j$ for all $j$. Completeness is needed here, too: the normed space in (iii) satisfies (D) with every $c<1$ and is not large.
+\item[(b)] \emph{The limiting case.} If (D) holds with every constant $c<1$, then for all $a_j\ge0$ with $\sum_ja_j^2\le1$ and every $\delta>0$ some $F\in X$ with $\|F\|\le1+\delta$ has $|x_j(F)|\ge a_j$ for all $j$. (With the bound $\|F\|\le8$ this follows from item (iv) on the sheet of N142: for every finitely supported unit vector $b\ge0$ the closure of $K$ contains some $v$ with $|v_j|=b_j$ for all $j$, so all its finite sections are $1$-large.) Completeness is needed here, too: the normed space in (iii) satisfies (D) with every $c<1$ and is not large.
 \end{itemize}
 \item[(xi)] \emph{The signs cannot be chosen from a bounded list.} If $d(K)\ge c$, then for every $b\ge0$ there are signs $s_j$ with $\max_{v\in K}\sum_js_jb_jv_j\ge c|b|_2$. These signs must depend on $b$, even if $L(K)=1$: for all $\varepsilon\in(0,1)$ and $N$ there are $m$ and $K\subset B_2^m$ with $d(K)=L(K)=1$ such that for any $N$ sign vectors $\tau^1,\dots,\tau^N\in\{-1,1\}^m$ some $b\ge0$, $b\ne0$, satisfies $\max_{v\in K}\sum_j\tau^i_jb_jv_j\le\varepsilon|b|_2$ for all $i\le N$. For the proof let $n\ge4\varepsilon^{-2}$, and take a finite hypergraph with edges of $n$ points, chromatic number greater than $2^N$ and no cycle of length at most $4n\varepsilon^{-2}$ (Erd\H{o}s and Hajnal \cite[Theorem~13.3]{EH}). For every unit vector $b\ge0$ there are signs $s^b_j$ with $|\sum_{j\in E}s^b_jb_j|\le\varepsilon\sqrt n$ for all edges $E$: the edges form a forest on the set $\{j:b_j>\varepsilon/(2\sqrt n)\}$, so the signs can be chosen there one after another such that each edge contributes at most $1\le\frac12\varepsilon\sqrt n$, and the other $b_j$ contribute at most $\frac12\varepsilon\sqrt n$. Let $K$ be the closed convex hull of the vectors $\pm(s^b_jb_j)_j$. All $\tau^i$ are constant on some edge $E$, and the indicator function $b$ of $E$ has the required property.
 %%% PART credit
-Items (x) and (xi) are new as far as we can tell. In (x) the scheme is that of the Theorem, with a truncated functional.
+Items (x) and (xi) are new as far as we can tell; in (x)(b) this concerns only the constant. The scheme of (x) is that of the Theorem, with a truncated functional.
 %%% PART proof
 \emph{Proof of (x).} Let $\eta=2\sqrt\varepsilon$. Since $\sum_j|f_j|^2\le\|f\|^2$, (D) with the constant $1-\varepsilon$ gives, for every finite set $B\ne\emptyset$ and all $b_j>0$ with $\sum_{j\in B}b_j^2=1$, an $f$ with $\|f\|\le1$ and $\sum_j(|f_j|-b_j)^2\le\eta^2$, where $b_j=0$ for $j\notin B$. The mass of a set of indices is the sum of $a_j^2$ over it. Let $\rho>0$, $\rho'=(1-6\eta)\rho$, $\varphi(t)=\min\{1,((\rho-t)_+/(\rho-\rho'))^2\}$ and $\Phi(F)=\sum_ja_j^2\varphi(|u_j(F)|/a_j)$.
 
