@@ -58,12 +58,12 @@ def pat():
     while True:
         s = [rnd.choice((-1, 0, 1)) for _ in range(L)]
         if any(s): return s
-nt = 0
-for _ in range(60):                                       # (1)
+nt = nz = 0
+for _ in range(300):                                       # (1)
     b = rnd.choice((1, 2, 2, 3)); lev = [None]+[Level(pat(), rnd.randint(0, 2) if j < b else 0, rnd.randint(1, 2 if b == 3 else 3)) for j in range(1, b+1)]
     def rc(j): return None if j == 0 else [(x, rc(j-1)) for x in sorted(rnd.sample(range(-1, 6), rnd.randint(1, 2)))]
-    c = rc(b); assert c_rec(c, b, lev) == brute(c, b, lev); nt += 1
-print(f'(1) recursion = brute force in {nt} random cases (exact)')
+    c = rc(b); v = brute(c, b, lev); assert c_rec(c, b, lev) == v; nt += 1; nz += v != 0
+print(f'(1) recursion = brute force in {nt} random cases (exact), {nz} of them with c(S) != 0')
 worst = Fr(10**9); one = two = 0; cases = 0
 for _ in range(400):                                      # (2)
     b = rnd.randint(1, 4); lev = [None]
