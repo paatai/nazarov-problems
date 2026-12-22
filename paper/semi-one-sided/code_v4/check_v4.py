@@ -49,9 +49,9 @@ while sets < 4000:
         l = c / ak * Fr(random.choice([100, 100, random.randint(0, 100)]), 100)
         m0, m1 = math.ceil((t + lam) / om), math.floor((t + l + lam) / om)                # t <= m omega - lambda <= t + l
         check("at most one lattice point", m1 <= m0)
-        k += [m for m in range(m0, m1 + 1) if m * om > La]
+        k += [m for m in range(m0, m1 + 1) if m >= L + 1]                                 # M in Lemma 2.6: |m| >= L+1
         t = (t + l) / eta + Fr(random.choice([0, 0, random.randint(0, 200)]), 100)
-    check("L < k_1", not k or k[0] > L)
+    check("k_j omega > Lambda", all(m * om > La for m in k))
     check("k_j <= eta' k_{j+1}", all(k[j] <= e1 * k[j + 1] for j in range(len(k) - 1)))
     check("(11.4) with r = R", separated(k, r))
     sets += 1; heads += len(k); longest = max(longest, len(k))
@@ -180,13 +180,16 @@ for eta, F_arc in ((0.5, 0.35), (0.4, 0.3), (1 / 3, 0.4), (0.6, 0.5)):
         if 2 * k[-1] > 1500 or l > 400:
             break
         O0, Oz = arb(l * (1 - beta)).exp(), arb(l * (1 - e)).exp()                        # Omega(0), Omega(z_0)
-        neg = 40 + int(60 / (1 - s)); d = [u * O0 / Oz for u in coeffs(arcs, l, 2 * k[-1])]; A2 = []; acc = arb(0)
+        neg = int((e * l + 40) / -math.log(s)) + 10                                       # s^neg rho^-eps is negligible
+        if neg > 2500:
+            break
+        d = [u * O0 / Oz for u in coeffs(arcs, l, max(2 * k[-1], neg + k[-1]))]; A2 = []; acc = arb(0)
         for u in d:
             acc += abs(u) ** 2; A2.append(acc)
         check("A(inf) <= rho^-eps", math.log(f(A2[-1])) / 2 <= e * l + 1e-6)
         P = [k[0] - 1] + [k[i] - k[i - 1] - 1 for i in range(1, len(k))]
         check("(11.5)", all(p >= gam * ql - 1 - 1e-9 and f(A2[p]) >= al * al * (1 - 1e-9) for p in P))
-        neg = min(neg, 2 * k[-1]); v = {-m: arb(s) ** m / Oz for m in range(neg + 1)}; bound = n2(v.values())
+        v = {-m: arb(s) ** m / Oz for m in range(neg + 1)}; bound = n2(v.values())
         for ki, p in zip(k, P):
             Ri = sum((acb(u) * d[ki - m] for m, u in v.items() if ki - m < len(d)), acb(0))
             for qq in range(p + 1):
@@ -194,8 +197,8 @@ for eta, F_arc in ((0.5, 0.35), (0.4, 0.3), (1 / 3, 0.4), (0.6, 0.5)):
             bound *= (A2[2 * ki].sqrt() + arb(s) ** ki * arb(e * l).exp()) ** 2 / A2[p]
             check("(11.7)", f(n2(v.values()) / bound) <= 1 + 1e-6)
         Omv = lambda n: Oz * sum((acb(u) * d[n - m] for m, u in v.items() if 0 <= n - m < len(d)), acb(0))
-        check("(11.6) at k_i", all(f(abs(Omv(ki))) < 1e-6 for ki in k))
-        check("(11.6) at -m", all(abs(complex(Omv(-m)) - s ** m) < 1e-6 for m in range(0, 6)))
+        check("(11.6) at k_i", all(f(abs(Omv(ki))) < 1e-9 for ki in k))
+        check("(11.6) at -m", all(abs(complex(Omv(-m)) - s ** m) < 1e-9 for m in range(0, 6)))
         num = 1.0
         for ki, p in zip(k, P):
             num *= math.sqrt(f(A2[2 * ki] / A2[p]))

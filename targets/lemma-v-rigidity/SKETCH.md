@@ -19,3 +19,13 @@ $V_\varphi(u)=\int_{C_u}(\partial_u\varphi)^2-\frac1{2\pi}(\int_{C_u}\partial_u\
 3. **The mean term** adds $N=2\pi C^{-1}[m^2]$, $m(u)$ = mean of $\partial_u\varphi$ over $C_u$, a non-local term of the same order. Plan: replace the maximum by the multiplier $X^2$
    (integrated Riccati), where the derivative loss cancels, and prove $\int N X^2<\frac34\int X^4+\int(|\nabla_0^2\varphi|^2+2|\nabla\varphi|^2)X^2$.
 4. **Real-analytic case**: singularities at the boundary of the maximal complex tube (generalizes the top-degree argument).
+
+## State 05:45 PT
+
+* Idea 3 fails: $\int(D[\varphi]-N-\text{mean})X^2$ is negative for a truncated $\varphi$ of degree 15 (a low part plus waves; the symbol of the first-order non-local operator in $N$
+  does not cancel on triads of frequencies). Computation in /tmp, evidence only.
+* Numerical minimum of $\|C^{-1}(V_\varphi-\bar V_\varphi)\|_{L^2}/\|\Delta\varphi\|_{L^2}^2$ over degrees $\le L\le25$: fits $a+b/L$ with $a>0$, minimizers are zonal. So Lemma V should be true, also for $\varphi\in H^2$.
+* New for the local problem (no mean term): $D[\varphi]=\Delta|\nabla\varphi|^2+2\det\nabla^2\varphi$. At the maximum of $|\nabla\varphi|$ the determinant vanishes, so the constant is $\le0$. Two-line proof of rigidity.
+* This is the second-order form of a companion question: sections (or chords) through a FIXED point constant, and projections constant. For chords in $\mathbb R^3$ this is Question 13
+  (Gardner) of the survey of Ryabogin, Yaskin and Zvavitch, stated there directly after Bonnesen's question. Exact form for sections: with $\rho^{d-1}=1+y$, $y$ odd, the area vector of $K$ in
+  direction $\theta$ is $(1+y)\theta-\nabla y/(d-1)$, linear in $y$. Now trying: ball characterization for both pairs, first near the ball, then globally.

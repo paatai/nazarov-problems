@@ -1,0 +1,12 @@
+Curated by Paata Ivanisvili
+t=    2  min w1/(min(x,t/2+2)^3/8)=1.000  first sum 2.600  second sum 1.625
+t=    4  min w1/(min(x,t/2+2)^3/8)=1.000  first sum 3.045  second sum 1.948
+t=    6  min w1/(min(x,t/2+2)^3/8)=1.000  first sum 3.247  second sum 2.148
+t=   10  min w1/(min(x,t/2+2)^3/8)=1.000  first sum 3.438  second sum 2.383
+t=   20  min w1/(min(x,t/2+2)^3/8)=1.000  first sum 3.600  second sum 2.635
+t=   50  min w1/(min(x,t/2+2)^3/8)=1.000  first sum 3.707  second sum 2.836
+t=  100  min w1/(min(x,t/2+2)^3/8)=1.000  first sum 3.744  second sum 2.915
+t=  400  min w1/(min(x,t/2+2)^3/8)=1.000  first sum 3.773  second sum 2.978
+t= 1000  min w1/(min(x,t/2+2)^3/8)=1.000  first sum 3.779  second sum 2.991
+t= 2000  min w1/(min(x,t/2+2)^3/8)=1.000  first sum 3.781  second sum 2.996
+lemma without logarithm: violations 0, largest ratio of the ranks 2.09

@@ -1,0 +1,3 @@
+1. 160 configurations: max of log(K/128) - 4 #J log(beta) = -6.1151  (claim: <= 0)
+2. 393 sets: max mean/(4N|F|) = 0.313, max P(outer hole)/(4|X_(2 eps w) cap A_w|/w) = 1.000  (claims: <= 1)
+3. max of sum (|E_j|/g)^(1/2) / (2 m |E|^(1/2)) = 0.863  (claim: <= 1)

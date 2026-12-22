@@ -103,7 +103,7 @@ There are an origin-symmetric convex body of revolution $K\subset\R^3$, whose bo
 At the unit ball there is no such function $g$. There the derivative is $-\int_{\Sp\cap u^\perp}g$, and the Funk transform is injective on even functions.
 
 \subsection{What was known, and what remains true}\label{ss:known}
-\emph{Near the ball.} If two origin-symmetric bodies have radial functions that are close to constants in the sense that their gradients and Hessians on $\Sp$ are at most $\frac1{10}$ of their minima, then \eqref{e:equal} implies $K_1=K_2$ \cite[Theorem~A]{P1}. So the pairs in Theorem~\ref{t:main} are not close to balls in $C^2$; in our construction they are close to long cylinders. Rusu \cite[Theorem~7]{Rus08} proved earlier that analytic one-parameter families that start at the ball and keep the perimeters are constant.
+\emph{Near the ball.} Let $\rho_1,\rho_2\in C^2(\Sp)$ be the radial functions of two origin-symmetric star bodies, and suppose that the norms of their gradients and Hessians on $\Sp$ are at most $\frac1{10}\min(\min\rho_1,\min\rho_2)$. If the central sections of the bodies have equal perimeters, then the bodies coincide \cite[Theorem~A]{P1}. So the pairs in Theorem~\ref{t:main} are not close to balls in $C^2$; in our construction they are close to long cylinders. Rusu \cite[Theorem~7]{Rus08} proved earlier that analytic one-parameter families that start at the ball and keep the perimeters are constant.
 
 \emph{Bodies of revolution.} Howard, Nazarov, Ryabogin and Zvavitch \cite{HNRZ} proved uniqueness in the class of origin-symmetric star bodies of revolution with $C^1$ radial functions; the preprint is unpublished, and we rely on the reports in \cite[\S3]{RYZ13} and \cite[p.~12]{Gar26}. For smooth bodies of positive curvature with the same axis there is a short proof in Lemma~\ref{l:mode0}. By Theorem~\ref{t:main}(b), a body of revolution is not determined among all origin-symmetric convex bodies.
 
@@ -196,7 +196,7 @@ Then $\omega_\Gamma\in\cW$. The integral does not depend on the orientation of $
 Let $\Gamma\in C^\infty(\Sp)$ be even and positive and let $g\in C^\infty(\Sp)$ be even.
 \begin{enumerate}
 \item[(i)] $\frac{\mathrm d}{\mathrm ds}\per_{\Gamma+sg}\big|_{s=0}=-\T_{\omega_\Gamma}g$, where $\per_\Gamma$ is defined by \eqref{e:per}. If $\Gamma+sg>0$ for $0\le s\le1$, then $\per_{\Gamma+g}-\per_\Gamma=-\int_0^1\T_{\omega_{\Gamma+sg}}g\dd s$.
-\item[(ii)] Consider the curve $\{\Gamma=1\}\cap u^\perp$. Let $\varkappa$ be its curvature and $\mathrm d\ell$ its length element, and let $\nu$ be the outward normal velocity at $s=0$ of the curves $\{\Gamma+sg=1\}\cap u^\perp$ in the plane $u^\perp$. Then $\omega_\Gamma(\theta,\theta')\,g(\theta)\dd t=-\varkappa\,\nu\dd\ell$ pointwise.
+\item[(ii)] Consider the curve $\{\Gamma=1\}\cap u^\perp$. Let $\varkappa$ be its curvature and $\mathrm d\ell$ its length element, and let $\dot n$ be the outward normal velocity at $s=0$ of the curves $\{\Gamma+sg=1\}\cap u^\perp$ in the plane $u^\perp$. Then $\omega_\Gamma(\theta,\theta')\,g(\theta)\dd t=-\varkappa\,\dot n\dd\ell$ pointwise.
 \end{enumerate}
 \end{lemma}
 
@@ -207,7 +207,7 @@ E_y-\frac{\mathrm d}{\mathrm dt}E_p=-\frac{\Gamma+\Gamma_{tt}}{(\Gamma^2+\Gamma_
 \]
 Since $\theta''=-\theta$ and $\mathrm d\Gamma(\theta)\theta=\Gamma(\theta)$, we have $\Gamma_{tt}=D^2\Gamma(\theta)[\theta',\theta']-\Gamma$. An integration by parts gives the first formula, and the second one follows by integration in $s$.
 
-(ii) Let $r=1/\Gamma$. The radial velocity is $-g\Gamma^{-2}$, so $\nu\dd\ell=-r\,g\,\Gamma^{-2}\dd t=-g\Gamma^{-3}\dd t$. Moreover, $\varkappa=(r^2+2r_t^2-rr_{tt})(r^2+r_t^2)^{-3/2}$, where $r^2+2r_t^2-rr_{tt}=\Gamma^{-3}(\Gamma+\Gamma_{tt})$ and $r^2+r_t^2=\Gamma^{-4}(\Gamma^2+\Gamma_t^2)$. Hence $\varkappa=\Gamma^3(\Gamma+\Gamma_{tt})(\Gamma^2+\Gamma_t^2)^{-3/2}$, and the claim follows.
+(ii) Let $r=1/\Gamma$. The radial velocity is $-g\Gamma^{-2}$, so $\dot n\dd\ell=-r\,g\,\Gamma^{-2}\dd t=-g\Gamma^{-3}\dd t$. Moreover, $\varkappa=(r^2+2r_t^2-rr_{tt})(r^2+r_t^2)^{-3/2}$, where $r^2+2r_t^2-rr_{tt}=\Gamma^{-3}(\Gamma+\Gamma_{tt})$ and $r^2+r_t^2=\Gamma^{-4}(\Gamma^2+\Gamma_t^2)$. Hence $\varkappa=\Gamma^3(\Gamma+\Gamma_{tt})(\Gamma^2+\Gamma_t^2)^{-3/2}$, and the claim follows.
 \end{proof}
 
 \subsection{Mapping properties}\label{ss:mapping}
@@ -309,7 +309,7 @@ F_{\Gamma_\tau}(g)=0,\qquad\big|(\ell_k(g))_{k\le d}\big|=\eps,\qquad\nr g{C^m(\
 \end{proposition}
 
 \begin{proof}
-\emph{Step 1: a smooth tame map.} We use the terminology of \cite{Ham82}. The space $\cX=X\cap C^\infty(\Sp)$ with the norms $\nr\cdot k$, $k=0,1,2,\dots$, is a tame Fréchet space, because $C^\infty(\Sp)$ is tame \cite[Theorem~II.1.3.6]{Ham82} and the orthogonal projection to $X$, an average over a finite group, is a tame linear map onto $\cX$. Let $\cU$ be the set of all $(\tau,g,\mu)\in\R\times\cX\times\R^d$ with $|\tau-\tau_1|<\delta_1$, $\nr g{k_0}<\delta_1$ and $|\mu|<\delta_1$, where $k_0$ is large and $\delta_1$ is small. The map
+\emph{Step 1: a smooth tame map.} We use the terminology of \cite{Ham82}. The space $\cX=X\cap C^\infty(\Sp)$ with the norms $\nr\cdot k$, $k=0,1,2,\dots$, is a tame Fréchet space, because $C^\infty(\Sp)$ is tame \cite[Theorem~II.1.3.6]{Ham82}, the gradings by the norms of $C^k$ and of $H^k$ are tamely equivalent, and the orthogonal projection to $X$, an average over a finite group, is a tame linear map onto $\cX$. Let $\cU$ be the set of all $(\tau,g,\mu)\in\R\times\cX\times\R^d$ with $|\tau-\tau_1|<\delta_1$, $\nr g{k_0}<\delta_1$ and $|\mu|<\delta_1$, where $k_0$ is large and $\delta_1$ is small. The map
 \[
 \Phi:\cU\to\R\times\cX\times\R^d,\qquad\Phi(\tau,g,\mu)=\Big(\tau,\ -F_{\Gamma_\tau}(g)+\sum_k\mu_kf_k,\ (\ell_k(g))_k\Big)
 \]
@@ -366,7 +366,7 @@ k_G(r;v)=\frac{N(v)+r\,G''(v)}{\big[G(v)^2+r\,(N(v)^2+G'(v)^2)\big]^{3/2}}\qquad
 \begin{equation}\label{e:TG}
 \cT_{G,j}a(P)=\int_0^Pk_G(P^2-v^2;v)\,a(v)\,T_j\Big(\frac vP\Big)\frac{\dd v}{\sqrt{P^2-v^2}}\qquad(P>0).
 \end{equation}
-For $P>0$ and $\beta\in\R$ let $u_{P,\beta}\in\Sp$ be a unit normal vector of the plane $z=P(x\cos\beta+y\sin\beta)$.
+For $P>0$ and $\beta\in\R$ let $u_{P,\beta}\in\Sp$ be a unit normal vector of the plane $z=P(x_1\cos\beta+x_2\sin\beta)$, where $x_1=\rho\cos\chi$ and $x_2=\rho\sin\chi$.
 
 \begin{lemma}\label{l:mode}
 Let $\Gamma\in\cGr$, $\Gamma=\rho G(z/\rho)$, let $j\ge0$ be even and let $g\in\cM_j\cap C^\infty(\Sp)$ be given by \eqref{e:mode}. Then
@@ -377,7 +377,7 @@ More precisely, on the circle $C_u$, $u=u_{P,0}$, we have $\omega_\Gamma(\theta,
 \end{lemma}
 
 \begin{proof}
-We replace $\chi$ by $\chi+\beta$ and use $\cos j(\chi+\beta)=\cos j\chi\cos j\beta-\sin j\chi\sin j\beta$, where the second term is odd in $\chi$ and does not contribute to the integral. So we may assume that $\beta=0$. The directions in the plane $z=Px$ are parametrized by $\mathbf w(\chi)=(\cos\chi,\sin\chi,P\cos\chi)$. Let $l^2=1+P^2$ and let $\Pi$ be the restriction of $\Gamma$ to the plane, written in the orthonormal coordinates $\mathbf x=lx$ and $y$. Since $|\det(\mathbf w,\mathbf w')|=l$, we have $\mathrm dt=l|\mathbf w|^{-2}\mathrm d\chi$ on the circle, and by homogeneity $D^2\Pi(\mathbf w)[\mathbf w',\mathbf w']=l^2|\mathbf w|^{-3}D^2\Gamma(\theta)[\theta',\theta']$ for $\theta=\mathbf w/|\mathbf w|$. Moreover, $\Gamma(\theta)^2+(\mathrm d\Gamma(\theta)\theta')^2=|\nabla\Pi|^2$ and $g(\theta)=g(\mathbf w)/|\mathbf w|$. Hence
+We replace $\chi$ by $\chi+\beta$ and use $\cos j(\chi+\beta)=\cos j\chi\cos j\beta-\sin j\chi\sin j\beta$, where the second term is odd in $\chi$ and does not contribute to the integral. So we may assume that $\beta=0$. The directions in the plane $z=Px_1$ are parametrized by $\mathbf w(\chi)=(\cos\chi,\sin\chi,P\cos\chi)$. Let $l=\sqrt{1+P^2}$ and let $\Pi$ be the restriction of $\Gamma$ to the plane, written in the orthonormal coordinates $lx_1$ and $x_2$. Since $|\det(\mathbf w,\mathbf w')|=l$, we have $\mathrm dt=l|\mathbf w|^{-2}\mathrm d\chi$ on the circle, and by homogeneity $D^2\Pi(\mathbf w)[\mathbf w',\mathbf w']=l^2|\mathbf w|^{-3}D^2\Gamma(\theta)[\theta',\theta']$ for $\theta=\mathbf w/|\mathbf w|$. Moreover, $\Gamma(\theta)^2+(\mathrm d\Gamma(\theta)\theta')^2=|\nabla\Pi|^2$ and $g(\theta)=g(\mathbf w)/|\mathbf w|$. Hence
 \[
 \omega_\Gamma(\theta,\theta')\,g(\theta)\dd t=l^{-1}D^2\Pi(\mathbf w)[\mathbf w',\mathbf w']\,|\nabla\Pi(\mathbf w)|^{-3}g(\mathbf w)\dd\chi .
 \]
@@ -385,7 +385,7 @@ Let $v=P\cos\chi$ and $r=P^2-v^2=P^2\sin^2\chi$. We have $\Gamma(\mathbf w(\chi)
 \[
 D^2\Pi(\mathbf w)[\mathbf w',\mathbf w']=G+\frac{\mathrm d^2}{\mathrm d\chi^2}G(P\cos\chi)=G-vG'+rG''=N+rG'' .
 \]
-Next, $\partial_y\Pi=N\sin\chi$ and $l\,\partial_{\mathbf x}\Pi=N\cos\chi+PG'$. With $G=N+vG'$ we get
+Next, at $\mathbf w$ the derivative of $\Pi$ in the direction of $x_2$ is $N\sin\chi$, and $l$ times its derivative in the direction of $lx_1$ is $N\cos\chi+PG'$. With $G=N+vG'$ we get
 \[
 l^2|\nabla\Pi|^2=(N\cos\chi+PG')^2+(1+P^2)N^2\sin^2\chi=N^2+2vNG'+P^2G'^2+rN^2=G^2+r(N^2+G'^2).
 \]
@@ -451,7 +451,7 @@ Let $M(r,t)=(t^2-6tr+r^2)\,k_G(r;\sqrt t)$. By \eqref{e:Tb} and \eqref{e:T4} the
 \begin{equation}\label{e:abel}
 \int_0^\sigma b(t)M(\sigma-t,t)\,(\sigma-t)^{-1/2}\dd t=0\qquad(0<\sigma<V^2).
 \end{equation}
-We apply the operator $h\mapsto\frac1\pi\frac{\mathrm d}{\mathrm d\sigma}\int_0^\sigma(\sigma-y)^{-1/2}h(y)\dd y$, which is injective on continuous functions that are integrable at $0$. As in the proof of Lemma~\ref{l:mode0}, \eqref{e:abel} is equivalent to $J_M[b]=0$ on $(0,V^2)$, where
+We apply the operator $h\mapsto\frac1\pi\frac{\mathrm d}{\mathrm d\sigma}\int_0^\sigma(\sigma-y)^{-1/2}h(y)\dd y$, which is injective on continuous functions on $(0,V^2)$ that are bounded near $0$; the left side of \eqref{e:abel} is such a function, because $|b(t)|\le Ct^{-1/2}$ for small $t$. As in the proof of Lemma~\ref{l:mode0}, \eqref{e:abel} is equivalent to $J_M[b]=0$ on $(0,V^2)$, where
 \begin{equation}\label{e:JM}
 J_M[b](\sigma)=M(0,\sigma)\,b(\sigma)+\int_0^\sigma b(t)\,\widetilde M(\sigma-t,t)\dd t,\qquad\widetilde M(\varrho,t)=\frac1\pi\int_0^1\partial_rM(\varrho x,t)\,\frac{x\dd x}{\sqrt{x(1-x)}} .
 \end{equation}
@@ -479,7 +479,7 @@ Let $b_\alpha(t)=(\alpha_0+\alpha_1t)/(2\sqrt t)$. By the three identities the c
 \big|J_M[b_\alpha](\sigma)\big|\le C|\alpha|\,\sigma^{7/2}\qquad(0<\sigma\le v_0^2).
 \end{equation}
 
-\emph{Inversion of $E$.} For $\sigma_1>0$ let $\nr{\tilde b}*=\sup_{0<t\le\sigma_1}t^{-3/2}|\tilde b(t)|$. Let $h$ be continuous on $(0,\sigma_1]$ with $|h(\sigma)|\le H\sigma^{7/2}$. Then the equation $E[\tilde b]=h$ has exactly one solution with $\nr{\tilde b}*<\infty$, and it satisfies $\nr{\tilde b}*\le CH$. Indeed, for $\mathcal B(t)=\int_0^t(t-y)\,\tilde b(y)\dd y$ the equation is
+\emph{Inversion of $E$.} For $0<\sigma_1\le v_0^2$ let $\nr{\tilde b}*=\sup_{0<t\le\sigma_1}t^{-3/2}|\tilde b(t)|$. Let $h$ be continuous on $(0,\sigma_1]$ with $|h(\sigma)|\le H\sigma^{7/2}$. Then the equation $E[\tilde b]=h$ has exactly one solution with $\nr{\tilde b}*<\infty$, and it satisfies $\nr{\tilde b}*\le CH$. Indeed, for $\mathcal B(t)=\int_0^t(t-y)\,\tilde b(y)\dd y$ the equation is
 \[
 t^2\mathcal B''-3t\mathcal B'+\tfrac{15}4\mathcal B=h .
 \]
@@ -579,7 +579,7 @@ We apply $\cA$ to \eqref{e:split}. On the left side we use (H2) and Lemma~\ref{l
 b(\sigma)\big(1+\varphi_\sigma(0)\big)+\int_{\sigma_0}^\sigma b(t)\,e_t(\sigma-t)\dd t=\cA(h_1+h_2+h_3)(\sigma),\qquad|e_t(\varrho)|\le C\epsilon\,(1+\varrho)^{-2}L(\varrho).
 \end{equation}
 
-\emph{Bounds for $h_1$ and $h_2$.} By (H1), $|\partial_r(kr^{-1/2})|\le Cr^{-3/2}(1+r)^{-3/2}$ and $|\partial_r(kr^{1/2})|\le Cr^{-1/2}(1+r)^{-3/2}$. If $\sigma\ge\frac32\sigma_0$ and $t\le\sigma_0$, then $r\ge\sigma/3$. So for $i=1,2$
+\emph{Bounds for $h_1$ and $h_2$.} By (H1), $|kr^{1/2}|\le C(1+r)^{-1}$, $|\partial_r(kr^{-1/2})|\le Cr^{-3/2}(1+r)^{-3/2}$ and $|\partial_r(kr^{1/2})|\le Cr^{-1/2}(1+r)^{-3/2}$. If $\sigma\ge\frac32\sigma_0$ and $t\le\sigma_0$, then $r\ge\sigma/3$. So for $i=1,2$
 \[
 |h_i(\sigma)|\le C\sigma_0^{1/2}\sigma^{-2},\qquad|h_i'(\sigma)|\le C\sigma_0^{1/2}\sigma^{-3}\qquad(\sigma\ge\tfrac32\sigma_0).
 \]
@@ -640,7 +640,7 @@ We take Laplace transforms and get
 \begin{equation}\label{e:ode}
 \hat\kappa\,\hat b''-6\,\hat\kappa'\,\hat b'+\hat\kappa''\,\hat b=0\qquad(\lambda>0).
 \end{equation}
-Let $b_1,b_2$ belong to a basis of $\cS$. Then $\hat b_1$ and $\hat b_2$ are linearly independent solutions of the linear equation \eqref{e:ode}, whose leading coefficient $\hat\kappa$ is positive. So the Wronskian $W=\hat b_1\hat b_2'-\hat b_2\hat b_1'$ has no zeros. By \eqref{e:ode}, $W'=6(\hat\kappa'/\hat\kappa)W$, and therefore $W=c\,\hat\kappa^6$ with a constant $c\ne0$. As $\lambda\to0$, $W(\lambda)\to c\,\hat\kappa(0)^6=64c\ne0$.
+Let $b_1,b_2$ belong to a basis of $\cS$. Then $\hat b_1$ and $\hat b_2$ are linearly independent solutions of the linear equation \eqref{e:ode}, whose leading coefficient $\hat\kappa$ is positive. So the Wronskian $W=\hat b_1\hat b_2'-\hat b_2\hat b_1'$ has no zeros. By \eqref{e:ode}, $W'=6(\hat\kappa'/\hat\kappa)W$, and therefore $W=w_*\hat\kappa^6$ with a constant $w_*\ne0$. As $\lambda\to0$, $W(\lambda)\to w_*\hat\kappa(0)^6=64w_*\ne0$.
 
 Suppose that $\sm=0$ on $\cS$. Then $\hat b_i(0)=0$, and for $0<\lambda\le1$
 \[
@@ -652,7 +652,7 @@ So $W(\lambda)\to0$ as $\lambda\to0$, a contradiction.
 \end{proof}
 
 \begin{remark}\label{r:two}
-The mode $j=4$ is the first even mode in which this can happen. For $j=2$ there is one free parameter at the equator, because $T_2$ is orthogonal to $1$ but not to $v^2$, and there is one condition at the pole. On the infinite cylinder the solution is $a_2(v)=(1+v^2)^{-3/2}$: with $v=P\cos\chi$ the integral over $0<\chi<\pi/2$ vanishes, because $\cos2\chi$ is odd and the other factors are even under $\chi\mapsto\frac\pi2-\chi$. Since $a_2>0$, the arguments of Section~\ref{s:sign} show no change of sign for $j=2$. We do not use this remark.
+Why $j=4$ and not $j=2$? For $j=2$ there is one free parameter at the equator, because $T_2$ is orthogonal to $1$ but not to $v^2$, and there is one condition at the pole. On the infinite cylinder the solution is $a_2(v)=(1+v^2)^{-3/2}$. Indeed, with $v=P\cos\chi$ the integral over $0<\chi<\frac\pi2$ vanishes, because $\cos2\chi$ is odd and the other factors are even under $\chi\mapsto\frac\pi2-\chi$. For long bodies the computation of Section~\ref{s:sign} leads to the number $I_0\int_0^\infty\psi a_2\dd v+I_2\int_0^\infty a_2\dd v$ in place of a determinant of order two, and this number is positive for all $\psi\ge0$. We do not use this remark.
 \end{remark}
 
 \section{Long bodies with spherical ends}\label{s:bodies}
@@ -686,7 +686,7 @@ For $Z\le v\le v_c$ the surface $\{\rho G_{c,\tau}(z/\rho)=1\}$ is a part of the
 \]
 For $v>v_c$ let the surface $\{\rho G_{c,\tau}(z/\rho)=1\}$ be the part $\{z>z_c\}$ of $\Sigma_c$; along its meridians $z/\rho$ increases from $v_c$ to $\infty$ as the point moves up to the pole. We extend $G_{c,\tau}$ to an even function on $\R$. So the surface $\{\rho G_{c,\tau}(z/\rho)=1\}$ is a long convex surface with spherical ends, and for $|z/\rho|\ge Z$ it does not depend on $\tau$. As $c\to\infty$ we have $\mathsf r_c=1+O(c^{-1})$, $\rho_c=1+O(c^{-1})$ and $v_c=c\,(1+O(c^{-1}))$.
 
-The function $G_{c,\tau}$ belongs to $C^{1,1}_{\mathrm{loc}}(\R)$, $G_{c,\tau}''=c^{-2}\psi_\tau$ on $[0,v_c)$, and $G_{c,\tau}$ is smooth on $[v_c,\infty)$. Let $N_{c,\tau}=G_{c,\tau}-vG_{c,\tau}'$. For $v<v_c$ we have $N_{c,\tau}=1-c^{-2}\int_0^vy\,\psi_\tau\dd y\ge1-p_1c^{-2}>0$. On the spherical part let $\nn$ be the outward unit normal vector at the point $x=c\,e_3+\mathsf r_c\nn$. There $\nabla\Gamma=\nn/\langle\nn,x\rangle$ for $\Gamma=\rho G_{c,\tau}(z/\rho)$, where $\langle\nn,x\rangle=c\,\nn_z+\mathsf r_c>0$, so $N_{c,\tau}=\partial_\rho\Gamma>0$ off the axis. Since a sphere has positive curvature, $D^2\Gamma$ is positive definite on its tangent planes, and hence $G_{c,\tau}''>0$ for $v\ge v_c$.
+The function $G_{c,\tau}$ belongs to $C^{1,1}_{\mathrm{loc}}(\R)$, $G_{c,\tau}''=c^{-2}\psi_\tau$ on $[0,v_c)$, and $G_{c,\tau}$ is smooth on $[v_c,\infty)$. Let $N_{c,\tau}=G_{c,\tau}-vG_{c,\tau}'$. For $v<v_c$ we have $N_{c,\tau}=1-c^{-2}\int_0^vy\,\psi_\tau\dd y\ge1-p_1c^{-2}>0$. On the spherical part let $\nn$ be the outward unit normal vector at the point $\mathbf p=c\,e_3+\mathsf r_c\nn$. There $\nabla\Gamma=\nn/\langle\nn,\mathbf p\rangle$ for $\Gamma=\rho G_{c,\tau}(z/\rho)$, where $\langle\nn,\mathbf p\rangle=c\,\langle\nn,e_3\rangle+\mathsf r_c>0$, so $N_{c,\tau}=\partial_\rho\Gamma>0$ off the axis. Since a sphere has positive curvature, $D^2\Gamma$ is positive definite on its tangent planes, and hence $G_{c,\tau}''>0$ for $v\ge v_c$.
 
 \begin{lemma}\label{l:hyp}
 There are $c_0$ and $C_0$ such that for $c\ge c_0$ and $|\tau|\le\tau_*$ we have $\frac c2\le v_c\le2c$, and $G_{c,\tau}$ satisfies {\rm(H1)} and {\rm(H2)} with $\sigma_*=v_c^2$ and $\epsilon=C_0/c$. For every $V\ge1$, $G_{c,\tau}\to1$ in $\fG(V,1,2)$ as $c\to\infty$, uniformly in $\tau$.
@@ -714,7 +714,7 @@ e_\delta=0\text{ outside }\{z_1\le|v|\le v_c\},\qquad\int_0^\infty e_\delta\dd v
 \end{equation}
 and such that $G_{c,\tau}''+e_\delta$ is a positive function in $C^\infty(\R)$ for $|\tau|\le\tau_*$.
 
-To see this, let $G_{\mathrm{sph}}$ be the function with $\{\rho\,G_{\mathrm{sph}}(z/\rho)=1\}\subset\Sigma_c$ that is equal to $G_{c,\tau}$ for $v\ge v_c$. It is smooth, with positive second derivative, also in a neighbourhood of $v_c$, because the ray $z=v_c\rho$ meets $\Sigma_c$ transversally. Let $\eta_\delta\in C^\infty(\R)$, $0\le\eta_\delta\le1$, $\eta_\delta=0$ on $(-\infty,v_c-\delta]$, $\eta_\delta=1$ on $[v_c,\infty)$, and let $\eta\in C^\infty(\R)$, $0\le\eta\le1$, $\eta=0$ on $(-\infty,z_2]$, $\eta>0$ on $(z_2,\infty)$. For $v\ge0$ put
+To see this, let $G_{\mathrm{sph}}$ be the function with $\{\rho\,G_{\mathrm{sph}}(z/\rho)=1\}\subset\Sigma_c$ that is equal to $G_{c,\tau}$ for $v\ge v_c$. It is smooth, with positive second derivative, also in a neighbourhood of $v_c$, because the ray $\{z=v_c\rho\}$ in the $(\rho,z)$ half-plane meets the meridian of $\Sigma_c$ transversally. Let $\eta_\delta\in C^\infty(\R)$, $0\le\eta_\delta\le1$, $\eta_\delta=0$ on $(-\infty,v_c-\delta]$, $\eta_\delta=1$ on $[v_c,\infty)$, and let $\eta\in C^\infty(\R)$, $0\le\eta\le1$, $\eta=0$ on $(-\infty,z_2]$, $\eta>0$ on $(z_2,\infty)$. For $v\ge0$ put
 \[
 h_\delta=\eta_\delta\,G_{\mathrm{sph}}''+(1-\eta_\delta)\,(c^{-2}\psi_\tau+\delta\eta).
 \]
@@ -724,7 +724,7 @@ Now put
 \begin{equation}\label{e:Gd}
 G_{c,\tau,\delta}(v)=G_{c,\tau}(v)+\int_0^v(v-y)\,e_\delta(y)\dd y,\qquad\Gamma_{c,\tau,\delta}=\rho\,G_{c,\tau,\delta}(z/\rho).
 \end{equation}
-By \eqref{e:ed}, $G_{c,\tau,\delta}=G_{c,\tau}$ for $|v|\le z_1$ and for $|v|\ge v_c$. If $\delta$ is small, then $G_{c,\tau,\delta}-vG_{c,\tau,\delta}'=N_{c,\tau}-\int_0^vy\,e_\delta\dd y>0$ for all $v$. Near the axis $\Gamma_{c,\tau,\delta}$ is the gauge function of the sphere $\Sigma_c$ or of its reflection. So there is $\delta_0(c)>0$ such that
+By \eqref{e:ed}, $G_{c,\tau,\delta}=G_{c,\tau}$ for $|v|\le z_1$ and for $|v|\ge v_c$. If $\delta$ is small, then $G_{c,\tau,\delta}-vG_{c,\tau,\delta}'=N_{c,\tau}-\int_0^vy\,e_\delta\dd y>0$ for all $v$. Near the axis the surface $\{\Gamma_{c,\tau,\delta}=1\}$ is a part of $\Sigma_c\cup(-\Sigma_c)$, so $\Gamma_{c,\tau,\delta}$ is smooth and satisfies \eqref{e:pos} there. Hence there is $\delta_0(c)>0$ such that
 \begin{equation}\label{e:inG}
 \Gamma_{c,\tau,\delta}\in\cGr\qquad\text{for }|\tau|\le\tau_*,\ 0<\delta\le\delta_0(c).
 \end{equation}
@@ -745,36 +745,37 @@ Then $\displaystyle\int_0^{\bb/v_c}w_i(x)\,\Lambda^\sharp(\bb/x)\dd x=0$ for $i=
 \end{lemma}
 
 \begin{proof}
-Let $\Gamma=\rho G(z/\rho)$ and $g=\rho\,a(z/\rho)\cos4\chi$ on the set $\{z>v_c\rho\}$. The plane $z=Px$ meets the part $\{z>v_c\rho\}$ of $\Sigma_c$ in an arc, which consists of two halves with $0<\pm\chi<\frac\pi2$. By the second statement of Lemma~\ref{l:mode} and by Lemma~\ref{l:var}(ii), which hold pointwise,
+Let $\Gamma=\rho G(z/\rho)$ and $g=\rho\,a(z/\rho)\cos4\chi$ on the set $\{z>v_c\rho\}$. The plane $z=Px_1$ meets the part $\{z>v_c\rho\}$ of $\Sigma_c$ in an arc, which consists of two halves with $0<\pm\chi<\frac\pi2$. By the second statement of Lemma~\ref{l:mode} and by Lemma~\ref{l:var}(ii), which hold pointwise,
 \begin{equation}\label{e:arc}
-2\Lambda^\sharp(P)=-\int\varkappa\,\nu\dd\ell
+2\Lambda^\sharp(P)=-\int\varkappa\,\dot n\dd\ell ,
 \end{equation}
-where the integral is over this arc, $\varkappa$ is the curvature of the section of $\Sigma_c$, and $\nu$ is the normal velocity in the plane. (Here $a$ need not be smooth, because the formulas contain no derivatives of $g$.)
+where the integral is over this arc, $\varkappa$ is the curvature of the section of $\Sigma_c$, and $\dot n$ is the normal velocity in the plane. (Here $a$ need not be smooth, because the formulas contain no derivatives of $g$.)
 
-We use the coordinates $\mathbf X\in\Sp$ on $\Sigma_c$, $x=c\,e_3+\mathsf r_c\mathbf X$. The plane $z=Px$ is given by $\mathbf X_3+c'=P\mathbf X_1$. Its distance from the centre $\mathbf X=0$ is $c'(1+P^2)^{-1/2}$, so it cuts $\Sp$ in a circle whose radius $\Upsilon$ satisfies
+We write the points of $\R^3$ as $c\,e_3+\mathsf r_c\mathbf X$; then $\Sigma_c$ is the unit sphere $\mathbf X\in\Sp$. The plane $z=Px_1$ is given by $\mathbf X_3+c'=P\mathbf X_1$. Its distance from the centre $\mathbf X=0$ is $c'(1+P^2)^{-1/2}$, so it cuts $\Sp$ in a circle whose radius $\Upsilon$ satisfies
 \[
 \Upsilon^2=1-\frac{c'^2}{1+P^2}=\frac{\bb^2(1-x^2)}{x^2+\bb^2},\qquad x=\frac\bb P .
 \]
-Hence $\varkappa=(\mathsf r_c\Upsilon)^{-1}$. The normal velocity of the surfaces $\{\Gamma+sg=1\}$ in $\R^3$ at $s=0$ is $-g/|\nabla\Gamma|=\zeta\cos4\chi$, where $\zeta$ is a bounded continuous function of $z/\rho$; it is bounded because $\rho\,|a(z/\rho)|\le C(\rho+z)$. The cosine of the angle between the normal vector $\mathbf X$ of the sphere and the plane is $\Upsilon$, and so $\nu=\Upsilon^{-1}\zeta\cos4\chi$. Finally, $\mathrm d\ell=\mathsf r_c\dd\ell_{\mathbf X}$, where $\mathrm d\ell_{\mathbf X}$ is the length element on $\Sp$. Therefore
+Hence $\varkappa=(\mathsf r_c\Upsilon)^{-1}$. The normal velocity of the surfaces $\{\Gamma+sg=1\}$ in $\R^3$ at $s=0$ is $-g/|\nabla\Gamma|=\zeta\cos4\chi$, where $\zeta$ is a bounded continuous function of $z/\rho$; it is bounded because $\rho\,|a(z/\rho)|\le C(\rho+z)$. The cosine of the angle between the normal vector $\mathbf X$ of the sphere and the plane is $\Upsilon$, and so $\dot n=\Upsilon^{-1}\zeta\cos4\chi$. Finally, $\mathrm d\ell=\mathsf r_c\dd\ell_{\mathbf X}$, where $\mathrm d\ell_{\mathbf X}$ is the length element on $\Sp$. Therefore
 \begin{equation}\label{e:arc2}
-\int\varkappa\,\nu\dd\ell=\Upsilon^{-2}\int\zeta\cos4\chi\dd\ell_{\mathbf X} .
+\int\varkappa\,\dot n\dd\ell=\Upsilon^{-2}\int\zeta\cos4\chi\dd\ell_{\mathbf X} .
 \end{equation}
 
 Let $\gamma=1/c'$ and
 \[
 \Theta(\mathbf X)=\frac{\big(\sqrt{1-\gamma^2}\,\mathbf X_1,\ \sqrt{1-\gamma^2}\,\mathbf X_2,\ \mathbf X_3+\gamma\big)}{1+\gamma\mathbf X_3} .
 \]
-$\Theta$ is a conformal map of $\Sp$ onto itself with the conformal factor $\sqrt{1-\gamma^2}/(1+\gamma\mathbf X_3)$; it fixes $e_3$ and commutes with the rotations about the axis $\R e_3$. On the plane we have $1+\gamma\mathbf X_3=\gamma P\mathbf X_1$. So the first coordinate of $\Theta(\mathbf X)$ is $\sqrt{1-\gamma^2}/(\gamma P)=\bb/P=x$ there, and $\Theta$ maps the circle onto the circle $\{\mathbf Y\in\Sp:\mathbf Y_1=x\}$. In particular, a point of $\Sigma_c$ with $z/\rho=v$ and $\chi=0$ lies in the plane $z=vx$, so the circle of latitude $\{z/\rho=v\}$ is mapped to a circle of latitude at the distance $\bb/v$ from the axis. We have $\bb/v<1$ for $v\ge v_c$. Since $\Theta$ fixes $e_3$, the part $\{z>v_c\rho\}$ of $\Sigma_c$ is mapped onto the part of the upper half of $\Sp$ that lies over the disc of radius $\bb/v_c<1$.
+$\Theta$ is a conformal map of $\Sp$ onto itself with the conformal factor $\sqrt{1-\gamma^2}/(1+\gamma\mathbf X_3)$; it fixes $e_3$ and commutes with the rotations about the axis $\R e_3$. On the plane we have $1+\gamma\mathbf X_3=\gamma P\mathbf X_1$. So the first coordinate of $\Theta(\mathbf X)$ is $\sqrt{1-\gamma^2}/(\gamma P)=\bb/P=x$ there, and $\Theta$ maps the circle onto the circle $\{\mathbf Y\in\Sp:\mathbf Y_1=x\}$. In particular, a point of $\Sigma_c$ with $z/\rho=v$ and $\chi=0$ lies in the plane $z=vx_1$, so the circle of latitude $\{z/\rho=v\}$ is mapped to a circle of latitude at the distance $\bb/v$ from the axis. We have $\bb/v<1$ for $v\ge v_c$. Since $\Theta$ fixes $e_3$, the part $\{z>v_c\rho\}$ of $\Sigma_c$ is mapped onto the part of the upper half of $\Sp$ that lies over the disc of radius $\bb/v_c<1$.
 
 On the circle $\{\mathbf Y_1=x\}$ we use the coordinate $y=\mathbf Y_2$. In the upper half of $\Sp$ the length element is $\sqrt{1-x^2}\,(1-x^2-y^2)^{-1/2}\dd y$. So
 \[
 \int\zeta\cos4\chi\dd\ell_{\mathbf X}=\sqrt{1-x^2}\int_{x^2+y^2<(\bb/v_c)^2}\tilde\zeta\big(\sqrt{x^2+y^2}\,\big)\cos4\chi\dd y,\qquad\tilde\zeta=\frac{\zeta\,(1+\gamma\mathbf X_3)}{\sqrt{1-\gamma^2}\sqrt{1-x^2-y^2}} ,
 \]
 where $\tilde\zeta$ is a bounded continuous function of the distance from the axis, and $\chi$ is the polar angle of the point $(x,y)$. Since $w_i(x)\,\Upsilon^{-2}\sqrt{1-x^2}=x^{2i}$, \eqref{e:arc} and \eqref{e:arc2} give
-\[
--2\int_0^{\bb/v_c}w_i(x)\Lambda^\sharp(\bb/x)\dd x=\iint_{x>0,\ x^2+y^2<(\bb/v_c)^2}x^{2i}\,\tilde\zeta\cos4\chi\dd y\dd x=\frac12\int_0^{\bb/v_c}\tilde\zeta(s)\,s^{2i+1}\dd s\int_0^{2\pi}\cos^{2i}\chi\cos4\chi\dd\chi .
-\]
-The last integral is $0$ for $i=0$ and $i=1$.
+\begin{align*}
+-2\int_0^{\bb/v_c}w_i(x)\,\Lambda^\sharp(\bb/x)\dd x&=\iint_{x>0,\ x^2+y^2<(\bb/v_c)^2}x^{2i}\,\tilde\zeta\big(\sqrt{x^2+y^2}\,\big)\cos4\chi\dd y\dd x\\
+&=\frac12\int_0^{\bb/v_c}\tilde\zeta(s)\,s^{2i+1}\dd s\int_0^{2\pi}\cos^{2i}\chi\cos4\chi\dd\chi ,
+\end{align*}
+where we used that the integrand is even in $x$. The last integral is $0$ for $i=0$ and $i=1$.
 \end{proof}
 
 \section{The change of sign}\label{s:sign}

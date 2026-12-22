@@ -1,0 +1,145 @@
+--- a/main.tex	2026-12-22 13:38:43.553730314 +0000
++++ b/main.tex	2026-12-22 13:39:42.341744185 +0000
+@@ -1,8 +1,9 @@
+ \documentclass{amsart}
+ \usepackage{amsmath,amssymb,amsthm}
++\usepackage[T1,OT1]{fontenc}
+ \usepackage[margin=1in]{geometry}
+ \PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+-\hypersetup{pdftitle={From a square function to singular integrals: a direct proof for measures of dimension at most one},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
++\hypersetup{pdftitle={From a square function to singular integrals: a direct proof for kernels of dimension at most one},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+ 
+ \newtheorem{theorem}{Theorem}[section]
+ \newtheorem{lemma}[theorem]{Lemma}
+@@ -27,6 +28,7 @@
+ \newcommand{\ph}{\varphi}
+ \newcommand{\one}{\mathbf{1}}
+ \newcommand{\Ch}{\mathsf h}
++\newcommand{\Dabr}{D{\fontencoding{T1}\selectfont\k{a}}browski}
+ \DeclareMathOperator{\supp}{supp}
+ \DeclareMathOperator{\sgn}{sgn}
+ \DeclareMathOperator{\im}{Im}
+@@ -34,14 +36,14 @@
+ 
+ \begin{document}
+ 
+-\title[From a square function to singular integrals]{From a square function to singular integrals:\\ a direct proof for measures of dimension at most one}
++\title[From a square function to singular integrals]{From a square function to singular integrals:\\ a direct proof for kernels of dimension at most one}
+ \author{\NoCaseChange{Curated by Paata Ivanisvili}}
+ 
+ \subjclass[2020]{Primary 42B20; Secondary 42B25, 28A75, 30E20}
+ \keywords{Square function, singular integral, Riesz transform, Cauchy transform, Menger curvature, symmetrization, non-doubling measure, Wolff energy}
+ 
+ \begin{abstract}
+-Let $0<s<d$ and let $\mu$ be a locally finite measure without atoms on $\mathbb R^d$. Jaye, Nazarov and Tolsa proved that the following conditions are equivalent: (i) all singular integrals with smooth odd $s$-dimensional kernels are bounded on $L^2(\mu)$; (ii) those with the kernels $\psi(|x|)\,x|x|^{-s-1}$ are bounded; (iii) the square function formed with smooth truncations of the $s$-dimensional Riesz kernel is bounded on $L^2(\mu)$. Their proof passes from (iii) to (i) through a geometric condition on $\mu$, a bound for its Wolff energy or its Jones energy, and they remark that proofs of (iii)$\Rightarrow$(ii) or (ii)$\Rightarrow$(i) that avoid this condition appear to be non-trivial. We give such proofs for $0<s\le1$ in every dimension $d\ge2$. The tools are Plancherel's theorem in the variable $\log|x-y|$ and symmetrization over the three points of a triple. The measure is not approximated by lines or curves, and no corona decomposition or compactness argument is used. For $s<1$ the proof takes one page; there the symmetrized kernels are compared through the density of the Wolff energy. For $s=1$ we use a quadratic form that is positive in every dimension and whose symmetrization is the square of the Menger curvature, and an elementary identity for functions on the line. In this case we also show that the boundedness of the one-dimensional Riesz transform implies the boundedness of all singular integrals with odd one-dimensional kernels; for $d=2$ this is a theorem of Tolsa on the Cauchy transform.
++Let $0<s<d$ and let $\mu$ be a locally finite measure without atoms on $\mathbb R^d$. Jaye, Nazarov and Tolsa proved that the following conditions are equivalent: (i) all singular integrals with smooth odd $s$-dimensional kernels are bounded on $L^2(\mu)$; (ii) those with the kernels $\psi(|x|)\,x|x|^{-s-1}$ are bounded; (iii) the square function formed with smooth truncations of the $s$-dimensional Riesz kernel is bounded on $L^2(\mu)$. Their proof passes from (iii) to (i) through a geometric condition on $\mu$, a bound for its Wolff energy or its Jones energy, and they remark that proofs of (iii)$\Rightarrow$(ii) or (ii)$\Rightarrow$(i) that avoid this condition appear to be non-trivial. We give such proofs for $0<s\le1$ in every dimension $d\ge2$. The tools are Plancherel's theorem in the variable $\log|x-y|$ and symmetrization over the three points of a triple. The measure is not approximated by lines or curves, and no corona decomposition or compactness argument is used. For $s<1$ the proof is short; there the symmetrized kernels are compared through the density of the Wolff energy. For $s=1$ we use a quadratic form that is positive in every dimension and whose symmetrization is the square of the Menger curvature, and an elementary identity for functions on the line. In this case we also show that the boundedness of the one-dimensional Riesz transform implies the boundedness of all singular integrals with smooth odd one-dimensional kernels; for $d=2$ this is a theorem of Tolsa on the Cauchy transform.
+ \end{abstract}
+ 
+ \maketitle
+@@ -61,7 +63,7 @@
+ \]
+ The \emph{singular integral with the kernel $K$} is bounded on $L^2(\mu)$ with norm $N$ if $N$ is the smallest number with $\|T_{K,\delta}(f\mu)\|_{L^2(\mu)}\le N\|f\|_{L^2(\mu)}$ for all $\delta>0$ and all $f\in L^2(\mu)$ with bounded support. The most important kernel is the $s$-dimensional Riesz kernel $\Kf(u)=u|u|^{-s-1}$.
+ 
+-Jaye, Nazarov and Tolsa \cite[Theorem~1.3]{JNT18} proved that the following conditions are equivalent if $\mu$ has no atoms. (In their paper $\ph$ is smooth and non-increasing, $\ph=1$ on $[0,1)$ and $\ph=0$ on $[2,\infty)$.)
++Jaye, Nazarov and Tolsa \cite[Theorem~1.3]{JNT18} proved that the following conditions are equivalent if $\mu$ has no atoms and $\ph$ is smooth and non-increasing, $\ph=1$ on $[0,1)$ and $\ph=0$ on $[2,\infty)$. (Our results hold for all $\ph$ as above.)
+ \begin{itemize}
+ \item[(i)] All singular integrals with odd kernels $K\in C^\infty(\R^d\setminus\{0\})$ that satisfy $|\partial^\alpha K(x)|\le C_\alpha|x|^{-s-|\alpha|}$ for all multi-indices $\alpha$ are bounded on $L^2(\mu)$.
+ \item[(ii)] All singular integrals with kernels $\psi(|x|)\,x|x|^{-s-1}$ are bounded on $L^2(\mu)$, where $\psi\in C^\infty((0,\infty))$ and $|\psi^{(k)}(t)|\le C_kt^{-k}$ for all $k\ge0$.
+@@ -72,7 +74,7 @@
+ \end{equation}
+ If $s\in\Z$: there is a constant $C$ such that $\mu(B(x,r))\le Cr^s$ for all balls, and \eqref{eq:wolff} holds if the integrand is multiplied by the minimum over all $s$-planes $L$ of the mean value of $\bigl(\frac{\operatorname{dist}(\cdot,L)}r\bigr)^2$ over $B(x,r)$ with respect to $\mu|_Q$.
+ \end{itemize}
+-The left side of \eqref{eq:wolff} is the \emph{Wolff energy} of $\mu|_Q$; with the additional factor it is the \emph{Jones energy}. Clearly (i) implies (ii), and (ii) implies (iii) by a direct argument with random signs \cite[Section~3]{DS91}, \cite{MP95}, \cite[Section~1.4]{JNT18}. (In \cite{JNT18} condition (ii) is stated for $\psi\in C^\infty([0,\infty))$, but this argument uses functions $\psi$ that vary at arbitrarily small scales; so we take the open half-line.) That (iii) implies (iv) is proved in \cite[Theorems~1.1 and~1.2]{JNT18} by compactness. That (iv) implies (i) is due to Mateu, Prat and Verdera \cite{MPV05} for $s\notin\Z$ (see \cite[Appendix~A]{JN19}) and to Girela-Sarri\'on \cite{GS19} for $s\in\Z$. After their theorem the authors of \cite{JNT18} write (p.~6): ``Proving that (iii) implies (ii) or (ii) implies (i) without going through (iv) appears to be non-trivial. (At least we do not know how to do that.)''
++The left side of \eqref{eq:wolff} is the \emph{Wolff energy} of $\mu|_Q$; with the additional factor it is the \emph{Jones energy}. Clearly (i) implies (ii), and (ii) implies (iii) by a direct argument with random signs \cite[Section~3]{DS91}, \cite{MP95}, \cite[Section~1.4]{JNT18}. (In \cite{JNT18} condition (ii) is stated for $\psi\in C^\infty([0,\infty))$, but this argument uses functions $\psi$ that vary at arbitrarily small scales; so we take the open half-line. The growth condition in (iv) is part of \cite[Theorem~1.2]{JNT18}; it is needed, but it is not repeated in \cite[Theorem~1.3]{JNT18}.) That (iii) implies (iv) is proved in \cite[Theorems~1.1 and~1.2]{JNT18} by compactness. That (iv) implies (i) is due to Mateu, Prat and Verdera \cite{MPV05} for $s\notin\Z$ (see \cite[Appendix~A]{JN19}) and to Girela-Sarri\'on \cite{GS19} for $s\in\Z$. After their theorem the authors of \cite{JNT18} write (p.~6): ``Proving that (iii) implies (ii) or (ii) implies (i) without going through (iv) appears to be non-trivial. (At least we do not know how to do that.)''
+ 
+ We give such proofs for $0<s\le1$.
+ 
+@@ -88,7 +90,7 @@
+ \end{enumerate}
+ \end{theorem}
+ 
+-Every kernel in (i) is a multiple of an element of $\cK(s,M)$. So Theorem~\ref{thm:main}(c) is the implication (iii)$\Rightarrow$(i), which contains (iii)$\Rightarrow$(ii). Together with (ii)$\Rightarrow$(iii) it also gives (ii)$\Rightarrow$(i). For $s=1$ one kernel in (ii) is enough.
++Every kernel in (i) is a multiple of an element of $\cK(s,M)$. So Theorem~\ref{thm:main}(c) is the implication (iii)$\Rightarrow$(i), which contains (iii)$\Rightarrow$(ii). Together with (ii)$\Rightarrow$(iii) it also gives (ii)$\Rightarrow$(i). For $s=1$ the single kernel $\Kf$ in (ii), that is $\psi=1$, is enough; for $s<1$ this was known, see Section~\ref{ss:known}. So for $0<s\le1$ the implication (ii)$\Rightarrow$(i) also holds if the functions $\psi$ in (ii) have to be smooth on $[0,\infty)$, as in \cite{JNT18}.
+ 
+ \begin{theorem}\label{thm:riesz}
+ Let $s=1$, and let $\mu$ be a measure without atoms such that the singular integral with the kernel $x/|x|^2$ is bounded on $L^2(\mu)$. Then the singular integrals with all kernels in $\cK(1,M)$ are bounded on $L^2(\mu)$, where $M$ is the number in Theorem~\ref{thm:main}.
+@@ -121,16 +123,18 @@
+ this number is, up to constants, the density of the Wolff energy. So for $s<1$ our proof is at the same time a short proof of (iii)$\Rightarrow$(iv)$\Rightarrow$(i).
+ 
+ \subsection{What was known}\label{ss:known}
+-\emph{One kernel.} For $0<s<1$ it was known that (i) follows if the singular integral with the Riesz kernel is bounded: Mateu, Prat and Verdera \cite{MPV05} deduce \eqref{eq:wolff} from it by symmetrization and an inequality of Prat \cite{Pra04} (Lemma~\ref{lem:prat} below). For $s=1$ and $d=2$ this is the theorem of Tolsa \cite{Tol04} mentioned above. His proof does not use the energies in (iv), but a corona decomposition, by which the measure is approximated by the arc length on Ahlfors--David regular curves. For kernels that are homogeneous of degree $-1$ he mentions a simple argument of J.~Verdera; for these kernels the symmetrization vanishes on collinear triples. For $d\ge3$ we have found no reference for Theorem~\ref{thm:riesz}.
++\emph{Ahlfors--David regular measures.} If $\mu(B(x,r))$ is comparable with $r^s$ for $x\in\supp\mu$ and $0<r\le\operatorname{diam}(\supp\mu)$, a theorem of the above kind is due to David and Semmes \cite{DS91}; the condition in the place of (iv) is uniform rectifiability, and $s$ must be an integer. For these measures and $s=1$ also Theorem~\ref{thm:riesz} was known, for every $d$: it follows from the theorem of Mattila, Melnikov and Verdera \cite{MMV96} and \cite{DS91}; see \cite[p.~3]{JNT18}.
++
++\emph{One kernel.} For $0<s<1$ it was known that (i) follows if the singular integral with the Riesz kernel is bounded: Mateu, Prat and Verdera \cite{MPV05} deduce \eqref{eq:wolff} from it by symmetrization and an inequality of Prat \cite{Pra04} (Lemma~\ref{lem:prat} below). For $s=1$ and $d=2$ this is the theorem of Tolsa \cite{Tol04} mentioned above. His proof does not use the energies in (iv), but a corona decomposition, by which the measure is approximated by the arc length on Ahlfors--David regular curves. A second proof, through the Jones energy and for all odd kernels with two derivatives, follows from \cite[Theorem~1.4]{AT15} and \cite{GS19}. For kernels that are homogeneous of degree $-1$ Tolsa \cite{Tol04} mentions a simple argument of J.~Verdera; for these kernels the symmetrization vanishes on collinear triples. For $d\ge3$ and general measures we have found no reference for Theorem~\ref{thm:riesz}. For $d-1\le s<d$ the boundedness of the singular integral with the Riesz kernel implies (i) as well, through the energies in (iv); see Jaye, Nazarov, Reguera and Tolsa \cite{JNRT20} for $s>d-1$ and \Dabr{} and Tolsa \cite[Corollary~1.4]{DT26} for $s=d-1$.
+ 
+ \emph{Tools.} The symmetrization over triples was introduced by Melnikov \cite{Mel95} and Melnikov and Verdera \cite{MeV95}. It has been used for other kernels than the Cauchy kernel, for instance in \cite{CMPT12,CMT20}. That the symmetrization of every kernel in $\cK(s,1)$ is at most $CL^{-2s}$ if $s\le1$ (Lemma~\ref{lem:upper}) is the argument of \cite{MPV05}; see \cite[Appendix~A]{JN19}. Theorem~\ref{thm:main}(a) is \cite[Lemma~2.4]{JNT18} and goes back to David \cite[Chapter~3, Proposition~1.4]{Dav91}; we include a short proof.
+ 
+-\emph{Other square functions.} For $s\notin\Z$ the Wolff energy is comparable with a square function of differences of densities \cite{CPT16}. For $s=1$, $d=2$ and measures with linear growth Tolsa \cite[Theorem~1.3]{Tol17} proved, again by a corona decomposition, that the Cauchy transform is bounded if and only if a square function of the differences $\frac{\mu(B(x,r))}r-\frac{\mu(B(x,2r))}{2r}$ satisfies a testing condition; so in this case it was known that the Cauchy transform controls averages of the kind that occurs in Lemma~\ref{lem:averages} below. Mayboroda and Volberg \cite{MV09a,MV09b} showed that the square function of the Riesz transforms truncated to $t<|x-y|<2t$ is finite almost everywhere only if $s$ is an integer and the measure is rectifiable, provided that the upper $s$-density is positive and finite.
++\emph{Other square functions.} For $s\notin\Z$ the Wolff energy is comparable with a square function of differences of densities \cite{CPT16}; for $s\in\Z$ and Ahlfors--David regular measures the boundedness of this square function characterizes uniform rectifiability \cite{CGLT16}. For $s=1$, $d=2$ and measures with linear growth Tolsa \cite[Theorem~1.3]{Tol17} proved, again by a corona decomposition, that the Cauchy transform is bounded if and only if a square function of the differences $\frac{\mu(B(x,r))}r-\frac{\mu(B(x,2r))}{2r}$ satisfies a testing condition; so in this case it was known that the Cauchy transform controls averages of the kind that occurs in Lemma~\ref{lem:averages} below. Mayboroda and Volberg \cite{MV09a,MV09b} showed that the square function of the Riesz transforms truncated to $t<|x-y|<2t$ is finite almost everywhere only if $s$ is an integer and the measure is rectifiable, provided that the upper $s$-density is positive and finite.
+ 
+-As far as we know, the following is new: the direct proof of (iii)$\Rightarrow$(i) for $0<s\le1$; the proof of Theorem~\ref{thm:riesz} without a corona decomposition, and its statement for $d\ge3$; and the positive form \eqref{eq:B} with its expansion in all dimensions.
++As far as we know, the following is new: the direct proof of (iii)$\Rightarrow$(i) for $0<s\le1$; the proof of Theorem~\ref{thm:riesz} without a corona decomposition, and its statement for $d\ge3$ and general measures; and the positive form \eqref{eq:B} with its expansion in all dimensions.
+ 
+ \subsection{Idea of the proofs}\label{ss:idea}
+-Let $p=|x-y|$ and $q=|x-z|$. The integral $\int|T_{K,\delta}\nu|^2\,d\nu$ is the integral of $K(x-y)K(x-z)$ over the triples with $p,q>\delta$. Up to an error of the size $\Lambda^2\nu(\R^d)$ one may replace the integrand by its symmetrization over the three points.
++Let $p=|x-y|$ and $q=|x-z|$. The integral $\int|T_{K,\delta}\nu|^2\,d\nu$ is the integral of $K(x-y)K(x-z)$ over the triples with $p,q>\delta$. Up to an error of the size $\Lambda^2\nu(\R^d)$ one may replace the integrand by one third of its symmetrization, the sum over the three points.
+ 
+ \emph{$s<1$.} The square function controls the part of the Riesz form with low frequencies in $\log\frac pq$: if $h$ is a positive definite function with $h(0)=1$ whose Fourier transform is supported near $0$, then the form $\Kf(x-y)\cdot\Kf(x-z)\,h(\log\frac pq)$ is non-negative, and its integral is bounded by the square function (Lemma~\ref{lem:low}). If the support is small enough, then this form has a positive symmetrization, as the Riesz form itself, and it dominates the symmetrization of every odd kernel.
+ 
+@@ -206,7 +210,7 @@
+ \subsection{Theorems \ref{thm:main} and \ref{thm:riesz} follow from Theorem \ref{thm:ineq}}\label{ss:reduction}
+ Let $\mu$ be as in Theorem~\ref{thm:main}. Part (a) is Lemma~\ref{lem:growth}. For a cube $Q$ the measure $\nu=\one_Q\mu$ is finite and has growth $CN$, and $\int S_\nu^2\,d\nu=\int_Q|\cS_\mu\one_Q|^2\,d\mu\le N^2\mu(Q)$. So \eqref{eq:main} gives (b).
+ 
+-(c) We use the $T1$ theorem of Nazarov, Treil and Volberg \cite{NTV97,NTV03} for measures with growth, without a doubling condition. In the form that is needed here (growth, an antisymmetric kernel with the standard estimates, and the testing condition (b)) it is stated in \cite[Theorem~4]{Tol05}. We show that the hypotheses of \cite[Theorem~1.3]{Tol01}, which holds for every real growth exponent in $(0,d]$, are also satisfied. If $N=0$, then $\mu=0$ by (a). Otherwise we divide $\mu$ by $N$; this divides the norms of $\cS_\mu$ and of all singular integrals by $N$, so we may assume $N=1$. We may also assume that $\mu$ is finite. Indeed, for every cube $Q_0$ the operator $\cS_{\one_{Q_0}\mu}$ is bounded on $L^2(\one_{Q_0}\mu)$ with norm at most $1$, and the norm of a singular integral for $\mu$ is the supremum of its norms for the measures $\one_{Q_0}\mu$. Now $T_{K,\delta}1=T_{K,\delta}\mu$ is given by an absolutely convergent integral. As $K$ is odd, $\int_QT_{K,\delta}(\one_Q\mu)\,d\mu=0$ for every cube $Q$; this is the weak boundedness. The second hypothesis is that $T_{K,\delta}1$ belongs to $\mathrm{BMO}$ uniformly in $\delta$, that is, for every cube $Q$ there is a number $a_Q$ with $\int_Q|T_{K,\delta}1-a_Q|\,d\mu\le C\mu(2Q)$. By (b) for the cube $2Q$ we have $\int_Q|T_{K,\delta}(\one_{2Q}\mu)|^2\,d\mu\le C\mu(2Q)$. If $x,x'\in Q$, then $T_{K,\delta}(\one_{\R^d\setminus2Q}\mu)(x)$ and $T_{K,\delta}(\one_{\R^d\setminus2Q}\mu)(x')$ differ by at most $C$. If $\delta\le\frac12\ell(Q)$, where $\ell(Q)$ is the side length, then this follows from $|\nabla K(u)|\le C|u|^{-s-1}$ and \eqref{eq:growth}. If $\delta>\frac12\ell(Q)$, then in addition the points $y$ for which only one of the numbers $|x-y|$, $|x'-y|$ is larger than $\delta$ contribute at most $\delta^{-s}\mu(B(x,C\delta))\le C$. Since the bound in the $T1$ theorem depends only on $d$, $s$ and the constants in its hypotheses, this proves (c).
++(c) We use the $T1$ theorem of Nazarov, Treil and Volberg \cite{NTV97,NTV03} for measures with growth, without a doubling condition. In the form that is needed here (growth, an antisymmetric kernel with the standard estimates, and the testing condition (b)) it is stated in \cite[Theorem~4]{Tol05}. We show that the hypotheses of \cite[Theorem~1.3]{Tol01}, which holds for every real growth exponent in $(0,d]$, are also satisfied. If $N=0$, then $\mu=0$ by (a). Otherwise we divide $\mu$ by $N$; this divides the norms of $\cS_\mu$ and of all singular integrals by $N$, so we may assume $N=1$. We may also assume that $\mu$ is finite. Indeed, for every cube $Q_0$ the operator $\cS_{\one_{Q_0}\mu}$ is bounded on $L^2(\one_{Q_0}\mu)$ with norm at most $1$, and the norm of a singular integral for $\mu$ is the supremum of its norms for the measures $\one_{Q_0}\mu$. Now $T_{K,\delta}1=T_{K,\delta}\mu$ is given by an absolutely convergent integral. As $K$ is odd, $\int_QT_{K,\delta}(\one_Q\mu)\,d\mu=0$ for every cube $Q$; this is the weak boundedness. The second hypothesis is that $T_{K,\delta}1$ and the corresponding function for the adjoint operator, which is $-T_{K,\delta}1$ because $K$ is odd, belong to $\mathrm{BMO}$ uniformly in $\delta$; that is, for every cube $Q$ there is a number $a_Q$ with $\int_Q|T_{K,\delta}1-a_Q|\,d\mu\le C\mu(2Q)$. By (b) for the cube $2Q$ we have $\int_Q|T_{K,\delta}(\one_{2Q}\mu)|^2\,d\mu\le C\mu(2Q)$. If $x,x'\in Q$, then $T_{K,\delta}(\one_{\R^d\setminus2Q}\mu)(x)$ and $T_{K,\delta}(\one_{\R^d\setminus2Q}\mu)(x')$ differ by at most $C$. If $\delta\le\frac12\ell(Q)$, where $\ell(Q)$ is the side length, then this follows from $|\nabla K(u)|\le C|u|^{-s-1}$ and \eqref{eq:growth}. If $\delta>\frac12\ell(Q)$, then in addition the points $y$ for which only one of the numbers $|x-y|$, $|x'-y|$ is larger than $\delta$ contribute at most $\delta^{-s}\mu(B(x,C\delta))\le C$. Since the bound in the $T1$ theorem depends only on $d$, $s$ and the constants in its hypotheses, this proves (c).
+ 
+ If $\mu$ is as in Theorem~\ref{thm:riesz}, then $\mu$ has growth by Lemma~\ref{lem:growth}, \eqref{eq:mainR} for $\nu=\one_Q\mu$ gives (b), and the $T1$ theorem applies as before. It remains to prove Theorem~\ref{thm:ineq}.
+ 
+@@ -668,7 +672,7 @@
+ 
+ \section{What remains open}\label{s:open}
+ 
+-As of 22 December 2026 we know of no proof of (iii)$\Rightarrow$(ii) or of (ii)$\Rightarrow$(i) for any $s\in(1,d)$ that does not go through (iv). The proofs above start from the positivity of the symmetrized Riesz kernel, and this fails for $s>1$ \cite{Far99,MPV05}.
++As of 22 December 2026 we know of no proof of (iii)$\Rightarrow$(ii) or of (ii)$\Rightarrow$(i) for any $s\in(1,d)$ that does not go through (iv). The proofs above start from the positivity of the symmetrized Riesz kernel, and this fails for $s>1$: for the points $0,e,2e$, $|e|=1$, on a line the symmetrization is equal to $2^{1-s}-1<0$. (For integers $s\ge2$ see also \cite{Far99}.)
+ 
+ \subsection*{Acknowledgments}
+ The proofs in this paper were generated using Grok Bot using Grok Build.
+@@ -678,6 +682,9 @@
+ \bibitem{AT15}
+ J.~Azzam and X.~Tolsa, \emph{Characterization of $n$-rectifiability in terms of Jones' square function: Part II}, Geom. Funct. Anal. \textbf{25} (2015), no.~5, 1371--1412; arXiv:1501.01572.
+ 
++\bibitem{CGLT16}
++V.~Chousionis, J.~Garnett, T.~Le and X.~Tolsa, \emph{Square functions and uniform rectifiability}, Trans. Amer. Math. Soc. \textbf{368} (2016), no.~9, 6063--6102; arXiv:1401.3382.
++
+ \bibitem{CMPT12}
+ V.~Chousionis, J.~Mateu, L.~Prat and X.~Tolsa, \emph{Calder\'on--Zygmund kernels and rectifiability in the plane}, Adv. Math. \textbf{231} (2012), no.~1, 535--568.
+ 
+@@ -693,6 +700,9 @@
+ \bibitem{DS91}
+ G.~David and S.~Semmes, \emph{Singular integrals and rectifiable sets in $\mathbf R^n$: Au-del\`a des graphes lipschitziens}, Ast\'erisque \textbf{193} (1991).
+ 
++\bibitem{DT26}
++D.~\Dabr{} and X.~Tolsa, \emph{The measures with $L^2$-bounded Riesz transform and the Painlev\'e problem}, Mem. Amer. Math. Soc. \textbf{321} (2026), no.~1634; arXiv:2402.08615.
++
+ \bibitem{Far99}
+ H.~M.~Farag, \emph{The Riesz kernels do not give rise to higher dimensional analogues of the Menger--Melnikov curvature}, Publ. Mat. \textbf{43} (1999), no.~1, 251--260.
+ 
+@@ -702,12 +712,18 @@
+ \bibitem{JN19}
+ B.~Jaye and F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators II: Wolff potentials and rectifiability}, J. Eur. Math. Soc. \textbf{21} (2019), no.~2, 549--583; arXiv:1507.08329.
+ 
++\bibitem{JNRT20}
++B.~Jaye, F.~Nazarov, M.~C.~Reguera and X.~Tolsa, \emph{The Riesz transform of codimension smaller than one and the Wolff energy}, Mem. Amer. Math. Soc. \textbf{266} (2020), no.~1293; arXiv:1602.02821.
++
+ \bibitem{JNT18}
+ B.~Jaye, F.~Nazarov and X.~Tolsa, \emph{The measures with an associated square function operator bounded in $L^2$}, Adv. Math. \textbf{339} (2018), 60--112; arXiv:1612.04754. (Sections, theorems and pages are quoted from the arXiv version.)
+ 
+ \bibitem{MPV05}
+ J.~Mateu, L.~Prat and J.~Verdera, \emph{The capacity associated to signed Riesz kernels, and Wolff potentials}, J. Reine Angew. Math. \textbf{578} (2005), 201--223; arXiv:math/0411441.
+ 
++\bibitem{MMV96}
++P.~Mattila, M.~S.~Melnikov and J.~Verdera, \emph{The Cauchy integral, analytic capacity, and uniform rectifiability}, Ann. of Math. (2) \textbf{144} (1996), no.~1, 127--136.
++
+ \bibitem{MP95}
+ P.~Mattila and D.~Preiss, \emph{Rectifiable measures in $\mathbf R^n$ and existence of principal values for singular integrals}, J. London Math. Soc. (2) \textbf{52} (1995), no.~3, 482--496.
+ 

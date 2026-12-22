@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A of `constructor_A.md` (target `exponential-sum-zeros-2`, problem N125)
 
-Audited version: md5 1371f2cb0c2ed142c3adeb8998c2c3e2 (statements file `blind_statements_A.md`, md5 06b049ba13bc8d26ff05424b9a309a00). Started 22 December 2026, 04:56 PT; first complete version 05:21 PT.
+Audited version: md5 1371f2cb0c2ed142c3adeb8998c2c3e2 (statements file `blind_statements_A.md`, md5 06b049ba13bc8d26ff05424b9a309a00). Started 22 December 2026, 04:56 PT; first complete version 05:21 PT, final version 05:41 PT.
 
 Read: `constructor_A.md` completely (twice, the second time after my own derivation), the statements file, `MAIN_READY.txt`, the sheet N125, the scan of the page with Problem 1 in the original paper of 1992, and the literature named in Section 5. Not opened: `blind_hints_A.md`, `SKETCH.md`, `sheet_proposal_A.md`, and every reconstruction.
 
@@ -33,7 +33,7 @@ The proof is short, so I looked for the usual hidden places: a quantity that dep
 
 # 2. The proof, line by line
 
-Every line below was derived again on paper; the numbers were recomputed.
+Every line below was derived again independently; the numbers were recomputed.
 
 | Step | Check |
 |---|---|
@@ -129,7 +129,7 @@ All programs are mine and were written from the statement (or, for the first ite
 
    Theorem 1 says that q/r ≤ C. The largest quotient in the table is 0.72. For q = 1 the radius grows by about 0.3 when n grows by 1; so the numbers do not contradict (H). For q ≥ 3 and n ≥ 6 only few runs converge, and no value is given.
 3. **`code_audit_A/many_frequencies.py`** (output `many_frequencies.txt`). n = 3, 6, 12, 24, 40; n−1 zeros prescribed (concentrated at a point, at two or three points, on a circle, on a grid, at random; at the scales 0.12n, 0.3n, 0.6n, n), frequencies on a circle, on a grid, on a segment, near two or three points, at random. The coefficients come from linear algebra with up to several thousand bits; all other zeros in |z| ≤ R (R between 1.2n and 3n) from certified root isolation; then all discs with centre 0 or at a zero are counted. The largest value of (number of zeros − (n−1))/r is 0.763, 0.819, 0.712, 0.690, 0.500 for n = 3, 6, 12, 24, 40 (168, 119, 167, 166, 61 configurations); it always occurs for the frequencies on the circle, near the example of item 4.
-4. **`code_audit_A/roots_of_unity.py`** (output `roots_of_unity.txt`). Σ_k ω^k e^{ω^k z}, ω = e^{2πi/n}: a zero of order n−1 at 0 and n zeros on each of a sequence of circles, the first one of radius 4.233, 5.553, 6.949, 8.379, 11.285, 17.153, 34.808 for n = 3, 4, 5, 6, 8, 12, 24. The excess divided by r is 0.69–0.72 at the first circle and increases to (n/π)·sin(π/n) as r → ∞ (0.975 reached for n = 12, r = 357). So C ≥ 1; no example with excess/r > 1 was found.
+4. **`code_audit_A/roots_of_unity.py`** (output `roots_of_unity.txt`). Σ_k ω^k e^{ω^k z}, ω = e^{2πi/n}: a zero of order n−1 at 0 and n zeros on each of a sequence of circles, the first one of radius 4.233, 5.553, 6.949, 8.379, 11.285, 17.153, 34.808 for n = 3, 4, 5, 6, 8, 12, 24. The excess divided by r is 0.69–0.72 at the first circle and tends to (n/π)·sin(π/n) as r → ∞ (0.975 reached for n = 12, r = 357). So C ≥ 1; no example with excess/r > 1 was found.
 
 ---
 
