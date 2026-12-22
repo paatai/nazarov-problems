@@ -627,6 +627,7 @@ problems:
   - log-concave densities
   - convex bodies
   recorded: '2026-12-21 23:33 PT'
+  recorded_commit: 'c1dd45b7'
 - id: N024
   slug: is-p-p-1-1-p-sharp-for-the-uncentered-maximal-fu
   title: is \((p/(p-1))^{1/p}\) sharp for the uncentered maximal function on \(\mathbb R\) and over parallelepipeds?
@@ -5444,6 +5445,7 @@ problems:
   - random regular graphs
   - entropy inequalities
   recorded: '2026-12-21 23:33 PT'
+  recorded_commit: 'c1dd45b7'
 - id: N194
   slug: invariant-random-colourings-of-cayley-graphs-lyo
   title: Invariant random χ-colourings of Cayley graphs (Lyons–Schramm)
