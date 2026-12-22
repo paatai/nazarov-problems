@@ -132,3 +132,18 @@ Open, as direct implications: integers $s$ with $14\le s\le d-14$, $d\ge54$.
 ## 10. Times (PT, 22 December 2026)
 
 06:16–06:27 the argument (found while looking for a substitute for positivity in the remaining pairs); 06:28 check of the identities; 06:28–06:31 this text; 06:31–06:35 re-reading as a referee, literature, Sections 8, 9.
+
+---
+
+# Errata after the audit (22 December 2026)
+
+From `audit_hostile_A5.md`, Section 7, and `blind_reconstruction_A5.md`. The audited text has md5 0f88cce21c0b36e630a6e317fb546969; only this section was added. No proof changes.
+
+1. **(K1) The estimate (1.1) is known** (Status; Section 8). [JNT], Theorem 3.1, together with (2.3) and the bounded overlap in (3.1) there, contains (1.1) for every finite measure of growth $s$, even without the term $\Lambda^2\nu(\mathbb R^d)$. So Theorem 1.1 of [JNT] is not only "the qualitative form". There the estimate is proved by contradiction, with weak limits (Lemma 7.2, Alternative 8.2). New is only the proof.
+2. **(K2) Credit.** The trace argument at one scale, without compactness, for measures with positive and finite upper density: A. Ruiz de Villa, X. Tolsa, Indiana Univ. Math. J. 59 (2010), 115–130, arXiv:0812.2421, Lemmas 3 and 4; for the square function S. Mayboroda, A. Volberg, arXiv:0906.2666. A selection that removes fast growth: [JNT], Lemma 8.1 ("domination from above"). New as far as we can tell: the comparison of all scales through the integer $N_+$, without a condition on the density, and the form of the absorption (Lemma 1, Section 6).
+3. **(K3) What stays open** (Status; Section 9; also `MAIN_READY_A5.txt`). Theorem K goes through (iv), so it does not answer the question of the source for any pair. Direct proofs are missing for all pairs, integer or not, in the open range of `AUDIT.md`: $d\ge52$, $s>13$, $d-s>13$, except some further settled pairs. For integers the first open ones are $d=54$, $20\le s\le34$. The sentences "For integers $14\le s\le d-14$, $d\ge54$, the question stays open" and "Open, as direct implications: integers …" are withdrawn.
+4. **(K4) Constants.** Instead of "explicit constants" read "computable constants". The constant must tend to infinity when $s$ approaches an integer, at least like $1/\operatorname{dist}(s,\mathbb Z)$ (audit, Section 2; one check only).
+5. **(K5) Small points.** Corollary L (b): $\mu$ is locally finite. Section 8: domination from above is Section 8 of [JNT]; the rectifiability of the support of the limit is used in Sections 5–8 there. Idea: instead of "faster than $t^{d-s}$" read "by more than the factor $\Gamma(T/t)^{d+1-s}$". The formulas called (3.1), (3.3), (3.4) in `code_A5/check_identities.py` are (2.1), (2.2) here.
+6. **(K6) Section 9** is replaced by the text on the sheet N058 (Theorem 4).
+7. **The $T1$ theorem in Corollary L (b).** Theorem 1.3 of X. Tolsa, Adv. Math. 164 (2001), assumes weak boundedness and a $BMO$ condition, not testing on cubes. Both follow from testing on cubes, growth and oddness: `blind_reconstruction_A5.md`, Section 7, step 3.
+8. **A second proof.** `blind_reconstruction_A5.md`, Sections 1–5, is a complete and different proof of Theorem K: three alternatives for each pair $(x,t)$, no runs of scales, no lemma on points of fast growth.

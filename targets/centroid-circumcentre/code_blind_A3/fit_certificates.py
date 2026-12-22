@@ -32,15 +32,30 @@ def monomial(cs, ms):                                          # exact conversio
     return r
 
 
-def fit(d, gamma, s1sq, s2sq, D, nt=36, nR=18, nb=120):
-    r = np.sin(np.linspace(0, np.pi / 2, nR + 1)); pts = [(x * np.cos(f), x * np.sin(f)) for x in r for f in np.linspace(0, np.pi, (nb if x > .93 else nt) + 1)]; t, R = np.array(pts).T; w = R ** 2      # denser near the sphere
-    ms = mons(D); V, Vt, Vw = feat(t, w, ms); n = len(ms); a, b1, bb, l1, l2 = (cp.Variable(n) for _ in range(5)); dl = cp.Variable()
-    al = V @ a; B1 = V @ b1; E = cp.multiply(t, Vt @ a) + cp.multiply(2 * w, Vw @ a); L1 = V @ l1; L2 = V @ l2 if s2sq < 1 else 0 * (V @ l2)
-    base = -d * al - E - t + gamma + s1sq * L1 - s2sq * L2; P = Vt @ b1 - L1 + L2; X = cp.multiply(R, 2 * Vw @ b1 + Vt @ bb); W = V @ bb; Y = W + cp.multiply(2 * w, Vw @ bb)
-    con = [cp.SOC(al - dl, cp.vstack([B1, cp.multiply(R, W)]), axis=0), W + base >= dl, cp.SOC(P + Y + 2 * base - 2 * dl, cp.vstack([P - Y, X]), axis=0), L1 >= dl]
-    if s2sq < 1: con.append(L2 >= dl)
-    cp.Problem(cp.Maximize(dl), con).solve(solver=cp.CLARABEL); z = np.zeros(n)
-    return float(dl.value), ms, [a.value, b1.value, bb.value, l1.value, l2.value if s2sq < 1 else z]
+def fields(d, gamma, s1sq, s2sq, t, w, ms, c):
+    V, Vt, Vw = feat(t, w, ms); a, b1, bb, l1, l2 = c; al = V @ a; L1, L2 = V @ l1, V @ l2; R = np.sqrt(w)
+    base = -d * al - t * (Vt @ a) - 2 * w * (Vw @ a) - t + gamma + s1sq * L1 - s2sq * L2; P = Vt @ b1 - L1 + L2; X = R * (2 * Vw @ b1 + Vt @ bb); W = V @ bb; Y = W + 2 * w * (Vw @ bb)
+    return [al - np.hypot(V @ b1, R * W), W + base, P + Y + 2 * base - np.hypot(P - Y, X), L1, L2]
+
+
+def polar(r, nf): return np.array([(x * np.cos(f), (x * np.sin(f)) ** 2) for x in r for f in np.linspace(0, np.pi, nf + 1)]).T
+def fit(d, gamma, s1sq, s2sq, D, rounds=6):
+    """maximize the common margin on a sample; then add the points of a fine grid where the margin is too small, and repeat"""
+    ms = mons(D); n = len(ms); t, w = np.hstack([polar(np.sin(np.linspace(0, np.pi / 2, 13)), 24), polar([1.], 60)]); tf, wf = polar(np.linspace(0, 1, 121), 360); best = (-1, None)
+    for rd in range(rounds):
+        V, Vt, Vw = feat(t, w, ms); R = np.sqrt(w); a, b1, bb, l1, l2 = (cp.Variable(n) for _ in range(5)); dl = cp.Variable(); two = s2sq < 1
+        al = V @ a; L1 = V @ l1; L2 = V @ l2 if two else np.zeros(len(t)); E = cp.multiply(t, Vt @ a) + cp.multiply(2 * w, Vw @ a)
+        base = -d * al - E - t + gamma + s1sq * L1 - s2sq * L2; P = Vt @ b1 - L1 + L2; X = cp.multiply(R, 2 * Vw @ b1 + Vt @ bb); W = V @ bb; Y = W + cp.multiply(2 * w, Vw @ bb)
+        con = [cp.SOC(al - dl, cp.vstack([V @ b1, cp.multiply(R, W)]), axis=0), W + base >= dl, cp.SOC(P + Y + 2 * base - 2 * dl, cp.vstack([P - Y, X]), axis=0), L1 >= dl] + ([L2 >= dl] if two else [])
+        cp.Problem(cp.Maximize(dl), con).solve(solver=cp.CLARABEL); c = [a.value, b1.value, bb.value, l1.value, l2.value if two else np.zeros(n)]
+        v = fields(d, gamma, s1sq, s2sq, tf, wf, ms, c); v = v if two else v[:4]; m = min(x.min() for x in v); print('     round', rd, 'points', len(t), 'margin on the sample %.5f, on the fine grid %.5f' % (dl.value, m), flush=True)
+        if m > best[0]: best = (m, c)
+        if m > .4 * dl.value or dl.value < 0: break
+        add = set()
+        for x in v:
+            g = x.reshape(121, 361); G = np.pad(g, 1, constant_values=np.inf); loc = np.all([g <= G[1 + i:122 + i, 1 + j:362 + j] for i in (-1, 0, 1) for j in (-1, 0, 1)], axis=0) & (g < .7 * dl.value); add |= set(np.nonzero(loc.ravel())[0][:120])
+        k = np.array(sorted(add)); t = np.concatenate([t, tf[k]]); w = np.concatenate([w, wf[k]])
+    return best[0], ms, best[1]
 
 
 if __name__ == '__main__':

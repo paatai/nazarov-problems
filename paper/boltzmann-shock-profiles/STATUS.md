@@ -26,19 +26,19 @@ Curated by Paata Ivanisvili
 
 The paper contains **one** complete proof of Theorem 1: Sections 2–8, the proof with a lattice of `targets/boltzmann-shock-profiles-2/constructor_A.md`. It was so in draft 1, and both paper audits checked this text. The other proof (part A2, two limits, no lattice) is only described in Section 12.1, with the sentence that no details are given and that nothing depends on it.
 
-Consequence for the open checks: the blinds of part A2 confirm the existence statement by the other route. They do not cover Theorem 1(b) for all s, and they do not cover Theorem 2. For these the blind of `targets/boltzmann-shock-profiles-2/blind_statements_A.md` is the relevant one; at 07:25 PT there was no blind file in that folder.
+Consequence for the open checks: the blinds of part A2 confirm the existence statement by the other route. They do not cover Theorem 1(b) for all s, and they do not cover Theorem 2. For these the blind of `targets/boltzmann-shock-profiles-2/blind_statements_A.md` is the relevant one; at 07:28 PT it was running (there is a folder `code_blind_A`, but no report yet).
 
 ## Checks so far
 
 | Statement | Checks |
 |---|---|
 | Theorem 1, proof in Sections 2–8 | paper audits 1 and 2: proved as printed; `audit_hostile_A.md` of the second folder (07:09 PT): VALID, no proof needs a fix. The other proof (A2): two hostile audits VALID. Blinds A2, B2 pending |
-| Theorem 2, Section 9 | paper audits 1 and 2; `audit_hostile_A.md` of the second folder: VALID; A4: hostile audit and blind VALID for bounded density, continuity, strong limits. Gaussian tails: these audits, no blind yet |
+| Theorem 2, Section 9 | paper audits 1 and 2; `audit_hostile_A.md` of the second folder: VALID; A4: hostile audit VALID and blind without corrections for bounded density, continuity, strong limits, local entropy. Gaussian tails: both paper audits and the audit of the second folder, no blind yet |
 | Theorem 3, Section 10 (new) | A5: hostile audit VALID with F1, F2 (both included), blind VALID (06:54 PT). **The printed text has not been audited** |
 | Theorem 4, Section 11 | A3: hostile audit and blind VALID; the version on the lattice: paper audits 1 and 2 |
 | Proposition 12.1 (upstream tail) | auditor of A4 (S2), writer of draft 1, paper audits 1 and 2 |
 
-A5 was stated as conditional on the Gaussian bound in Theorem 2(b). This bound has now been audited three times, so Theorem 3 is stated without a condition.
+A5 was stated as conditional on the Gaussian bound in Theorem 2(b). This bound has now been checked in three audits (paper audits 1 and 2, `audit_hostile_A.md` of the second folder), so Theorem 3 is stated without a condition.
 
 ## New parts in draft 2, for the audits
 
@@ -52,7 +52,8 @@ A5 was stated as conditional on the Gaussian bound in Theorem 2(b). This bound h
 1. Audit 1, minor 2 and audit 2, m3 are the same point; the sentence of audit 1 is used.
 2. Audit 1, minor 5 and audit 2, m5 are combined.
 3. Audit A5, W1 (state the theorem as conditional) is not needed any more, see above.
-4. Not included, because they have only one check and were not asked for:
+4. The title of Povzner's paper is given as on Math-Net ("On the Boltzmann equation …"); [ABN] has the doi of audit 2.
+5. Not included, because they have only one check and were not asked for:
    - `code_audit1/optional_entropy.diff` (Gaussian lower bound for f; the total entropy production is exactly the difference of the entropy fluxes). With Theorem 3 there is a short proof, half a page: `targets/boltzmann-shock-profiles-2/optional_lower_bound_and_entropy.tex`. It fits after Remark 10.8, and the paper then has 34 pages. It was written by the writer of this draft and has not been audited.
    - `blind_reconstruction_A5.md`, 9.1: one rate delta for all b < b_0.
 

@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A — target `large-spaces-4` (problems N141, N142)
 
-22 December 2026, Pacific time. Audited: `constructor_A.md`, md5 d276c16303c727d5fe1ee88ef47ed539. No `blind_*` file was opened. Status word of the report: PARTIAL; it claims no answer to N141, N142 or FD-Q3, and gives none.
+22 December 2026, final version 07:26 PT. Audited: `constructor_A.md`, md5 d276c16303c727d5fe1ee88ef47ed539. No `blind_*` file was opened. Status word of the report: PARTIAL; it claims no answer to N141, N142 or FD-Q3, and gives none.
 
 ## 1. Verdicts
 
@@ -78,12 +78,12 @@ Since (3/2)^k ≥ 1+k/2, V_{i+k} ≤ V_i^{1+k/2} ≤ V_ie^{−k/2}. So F = lim F
 - `one_step.py`: 4000 random cases of Lemma 3.2 with an adversarial choice of the error (coordinates just above the threshold are pushed below it at the smallest cost). The mean of Φ is always at most Φ−δ/2−0.25δ. Full runs up to m = 10⁶ with both schedules of thresholds. (For such m at most three scales occur, so the difference between the schedules cannot be seen there.)
 - `geometric_schedule.py`: the same for Lemma S1 with the exact ratio 1−6η, real and complex scalars, finite part B of the failing set: margin again 0.25δ. Table of the two bounds for large ln ln(em).
 - `no_loss.py`: the iterations of (S2) and (S3) with an adversary.
-- `small_bodies.py`: exact d(K) (minimization) and L(K) (linear programs over all sign patterns) for polytopes in dimensions 2, 3, 4: L ≥ 1/d and d ≤ 1 ≤ L in all cases, L−1 ≤ 0.4√ε. No conflict with the normalizations.
+- `small_bodies.py`: polytopes in dimensions 2, 3, 4; d(K) by numerical minimization over b, and L(K) by linear programs over all sign patterns with a search over a: L ≥ 1/d and d ≤ 1 ≤ L in all cases, L−1 ≤ 0.4√ε. No conflict with the normalizations.
 - `signs_and_martingale.py`: the sign rule of Lemma 4.1 on a hypergraph with 192 edges (n = 16, ε = 1/2): discrepancy ≤ 0.73, allowed 2 (three of 300 weight vectors were skipped, because this random hypergraph has cycles longer than 6 but shorter than the proof needs). One sign vector (N = 1): odd cycles give ε = 2^{−1/2}, the Fano plane 0.67. The walk of Proposition 3 for two ellipsoids with L(K) > 2/c: N(W) ≤ 2.6, N(D) ≤ 1.7, ΣE N(ΔW)² = 3.1 and 3.2, required 0.78 and 0.80.
 
 ## 5. Literature and novelty
 
-Searches of 22 December 2026 (web; full text of Verreault's survey of plank theorems; Nazarov's text; Ambrus, arXiv:2201.08823, which gives the symmetrized inequality, as the report says): nothing on coefficient bodies with a dual constant close to 1, on lists of sign patterns, or on random walks as witnesses.
+Searches of 22 December 2026 (four web searches on the subject, four for the quoted sources; keyword searches in the texts of Nazarov's paper and of Verreault's survey of plank theorems, arXiv:2203.05540; Ambrus, arXiv:2201.08823, which gives the symmetrized inequality, as the report says): nothing on coefficient bodies with a dual constant close to 1, on lists of sign patterns, or on random walks as witnesses.
 - Theorem 1: new as far as I can tell; superseded by Theorem S. Theorem S: (S1) and (S2) new as far as I can tell; in (S3) only the constant. The scheme (repairing the failing indices with summable costs) is that of de Leeuw, Kahane and Katznelson and of the Theorem on the sheet; new is the truncated functional with a loss of only 1−6η per stage.
 - Theorem 2: new as far as I can tell. The hypergraphs are due to Erdős and Hajnal (also Lovász).
 - Proposition 3: the witness is new as far as I can tell; the class and the bound of order M²/c² are known (Pisier's renorming and Bang's argument).

@@ -976,6 +976,7 @@ problems:
     locator: Theorem 3.6
   papers:
   - uncentered-maximal-dimension
+  - almost-centered-lower-bounds
   target: almost-centered-lambda
   progress: full
   result: solved
