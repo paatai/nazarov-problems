@@ -134,3 +134,17 @@ behave like a weighted Hilbert kernel with exponents -f and f-1 at the two ends 
 bound fails (like L^{|f-1/2|}, logarithmically for f = 1/2; code_A/bessel_growth.py), although the sup norms stay bounded. In a chain the
 decay needed for the low blocks asks for an accumulated exponent < -1/2, the ℓ² bound for one inside (-1/2, 1/2). For Z and 1/2+Z both
 conditions are exactly critical (logarithms). A proof for the chains needs a cancellation beyond ℓ².
+Numerics for this diagnosis (04:00 PT): with phases of modulus 1 chosen to maximize the norm, the synthesis b -> Σb_jΨ_j on one half-integer
+block of length L has norm/√L = 1.46, 1.67, 1.86, 2.04 for L = 16, 64, 256, 1024 (jump 1/2; growth ~ log L), and for jump 1/4 it grows like
+L^{1/4}; the leakage of the lattice dual composed with it grows in the same way (code_A/critical_growth.py). On the chains with jump 1/2 up to
+N = 2046 the dual function of Theorem 13 still has errors <= 0.073 (code_A/critical_chain_check.py), so the logarithm is not visible at
+these sizes; it is an asymptotic obstruction.
+
+## Fourth and fifth rounds (constructor_A4.md, constructor_A5.md; 03:05-04:12 PT)
+**Idea 13 (positive; combine Theorem 13 with sparse blocks and with absorption; 03:33-04:10 PT). Survives.** The matching condition of Theorem
+13 also holds when the defect blocks are long but sparse (one gap >= 1+η among any K consecutive gaps): choose floor or ceiling with a switching
+rule that uses the free integers of the block (Theorem 16; it contains Corollary 10 of constructor_A3.md for length 1, without Kahane).
+Boundedly many long runs in other cosets can be added: the dual function of the rest is O((1+log^+(r/d))/r) at their points (d = distance to
+the lattice part), the logarithms are summable over one run, and the runs are protected by Corollary E (Theorem 18). What remains open for
+N138 (Corollaries 17, 19): sets that, relative to every coset, contain unboundedly many long almost consecutive stretches outside it; the
+first example is the dyadic chain with two cosets, where Theorem 13 is critical (Idea 12).

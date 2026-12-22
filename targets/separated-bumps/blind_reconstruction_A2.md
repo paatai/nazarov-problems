@@ -198,7 +198,18 @@ So for these Φ_1 with I_1 = ∞ there is no estimate (a) with a constant that d
 
 `code_blind_A2/check_lemma3.py`: Lemma 3 on 400 random 2^{-9}-thin trees (8344 pairs, 55542 jumps): no violation; the quotient of the two sides reaches 1 only for τ = 1 (the trivial equality case), and for τ ≤ 1/2 it is at most 0.87. The same file evaluates the testing integral for the chain of 8.2 with the exact worst v (the condition K_1 ≤ 1 is imposed on the cubes of the chain): for p = 2, Φ = t(1+log t)² (I = 1) it is 2.94, 3.29, 3.35, 3.36, 3.36, 3.36 for 4, 16, 64, 256, 1024, 4096 cubes, and for Φ = t(1+log t) (I = ∞) it is 3.77, 5.68, 7.46, 9.17, 10.85, 12.52.
 
-`code_blind_A2/stress_testing.py`: random local search for trees with 8, 16, 32, 64 cubes and for u, with the exact worst v for given u and S (nested constraints, greedy choice). NUM_STRESS
+`code_blind_A2/stress_testing.py`: random local search for trees with 8, 16, 32, 64 cubes and for u, with the exact worst v for given u and S (nested constraints, greedy choice).
+
+| Φ on [1,∞), p | I | 8 cubes | 16 | 32 | 64 |
+|---|---|---|---|---|---|
+| t(1+log t)², p = 2 | 1 | 1.43 | 1.64 | 1.63 | 1.53 |
+| t(1+log t)^{1.2}, p = 2 | 5 | 0.74 | 0.84 | 0.77 | 0.88 |
+| 2^{4k}(1+k)² on (2^{4k−4}, 2^{4k}], p = 2 | 0.60 | 1.24 | 1.11 | 1.01 | 1.09 |
+| t(1+log t), p = 3 | 1 | 3.40 | 3.56 | 2.20 | 2.91 |
+| t(1+log t)³, p = 3/2 | 2 | 0.99 | 1.02 | 1.10 | 1.12 |
+| comparison: t(1+log t), p = 2 | ∞ | 3.50 | 4.62 | 5.03 | 4.58 |
+
+The table shows the largest ratio ∫(Σ⟨u⟩_Q1_Q)^pv / ((1+I)u(R)) that was found (in the last row the factor 1+I is omitted). The program integrates I only up to t = 2^{400} and uses 3.38 and 1.88 instead of 5 and 2, so the ratios in these two rows are larger than the true ones. For I < ∞ the ratios do not grow with the number of cubes. For I = ∞ the random search is too weak to show the growth, but the chain above shows it.
 
 `code_blind_A2/check_example.py`: the example of 8.2 for four pairs (Φ,p) and N ≤ 160: over 4000 random intervals each, K_1 and K_2 stay below the bounds 16^{p−1} and 16; ∫|Hu|^pv is bounded in N when I = 1 (0.70 for p = 2; 1.18 for p = 3) and grows when I = ∞ (0.94, 1.26, 1.58, 1.79 for p = 2 and N = 4, 16, 64, 160).
 

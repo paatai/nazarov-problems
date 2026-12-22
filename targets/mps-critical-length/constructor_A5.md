@@ -7,7 +7,7 @@ Curated by Paata Ivanisvili
 - Written 22 December 2026, times in the last line of this header. **Status: PARTIAL for N138. Theorems 16, 18 and Corollaries 17, 19 proved
   [own check only, not audited].** It contains Corollary 14 of constructor_A4.md and, for length 1, Corollaries 10 and 12 of
   constructor_A3.md (now without Kahane's theorem).
-- Time: Theorem 16 written 03:45 PT, Theorem 18 added 04:10 PT, re-read 04:15 PT, 22 December 2026.
+- Time: Theorem 16 written 03:45 PT, Theorem 18 added 04:10 PT, re-read 04:11 PT, 22 December 2026.
 
 Notation as in constructor_A4.md: e(x) = e^{2πix}, I = [-1/2, 1/2], f = Σ_ja_je(λ_j·), {β} = β - ⌊β⌋.
 

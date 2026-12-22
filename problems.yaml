@@ -3678,6 +3678,7 @@ problems:
   papers:
   - projection-body-fixed-points
   - busemann-petty-revolution
+  - projection-body-fixed-points-3d
   target: projection-body-fixed-points-3d
   progress: partial
   result: partial

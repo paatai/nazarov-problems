@@ -64,12 +64,12 @@
   s=2.5 d=5 l=1: tau Im k_l tau^(d+1-s) at 2000: 69.2959, limit 69.2965; small-tau quotient 0.601802
   s=2.5 d=5 l=2: tau Im k_l tau^(d+1-s) at 2000: 69.2956, limit 69.2965; small-tau quotient 0.27362
   s=2.5 d=5 l=5: tau Im k_l tau^(d+1-s) at 2000: 69.2942, limit 69.2965; small-tau quotient 0.00316373
-    (3.8): b_1(0) pi/c0 = 0.60180222, computed at tau=1e-4: 0.60180222
+    (3.7): b_1(0) pi/c0 = 0.60180222, computed at tau=1e-4: 0.60180222
   s=4.0 d=9 l=0: tau Im k_l tau^(d+1-s) at 2000: 959.972, limit 960; small-tau quotient 0.0231481
   s=4.0 d=9 l=1: tau Im k_l tau^(d+1-s) at 2000: 959.964, limit 960; small-tau quotient 0.0253968
   s=4.0 d=9 l=2: tau Im k_l tau^(d+1-s) at 2000: 959.954, limit 960; small-tau quotient 0.0101481
   s=4.0 d=9 l=5: tau Im k_l tau^(d+1-s) at 2000: 959.914, limit 960; small-tau quotient 6.80454e-05
-    (3.8): b_1(0) pi/c0 = 0.025396825, computed at tau=1e-4: 0.025396825
+    (3.7): b_1(0) pi/c0 = 0.025396825, computed at tau=1e-4: 0.025396825
   equality case s=s_12=5.354713: tau Im k_0 / tau^4 at tau=0.1: 7.4714546e-05
   equality case s=s_12=5.354713: tau Im k_0 / tau^4 at tau=0.01: 7.559077e-05
   equality case s=s_12=5.354713: tau Im k_0 / tau^4 at tau=0.001: 7.5599622e-05

@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+Time: 2026-12-22 04:11 PT
+constructor_A5.md md5 b66845eb98998e79deac63a0a33b1a07
+  Theorem 16: length 1, all complex coefficients, 1-separated sets in which any K+1 consecutive frequencies outside one coset theta+Z span
+  at least K+eta; constant c(K,eta).  Theorem 18: the same plus at most K' lattice runs in other cosets; constant c(K,K',eta).
+  Uses Theorem 13 of constructor_A4.md (md5 f4eebe4dd6f988dcd1339a1b99f41c3f) and, for Theorem 18, Corollary E of the paper.
+Status: proofs complete and re-read by the constructor; not audited.

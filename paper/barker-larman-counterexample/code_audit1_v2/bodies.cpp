@@ -50,7 +50,7 @@ struct Problem{ int N,K,Q; R beta,kappa,nc,tb,cb,lam,c0,vk1,gap,H[2],xc[2]; vect
     legendre(Q,t,wt); b.assign(2,vector<R>(K));
     zero=true; xc[0]=center(0);xc[1]=center(1);
     // poles c = S_i(p), p = xc_i + re_i + t - i H_i, where S_i is the exact unstable curve of the family i for w0 (complex time)
-    for(int i=0;i<2;i++){ bas[i].resize(K); re0[i]=i?R(0):Ctime(C(R(xi1),-R(eta0)),0).x; for(int j=0;j<Q;j++){ R re=re0[i]+t[j]; C cc=Sc(C(xc[i]+re,-H[i]),i),sn=Csin(cc),s=sn*sn; pole[i].push_back(cc); sq[i].push_back(s);
+    for(int i=0;i<2;i++){ bas[i].resize(K); re0[i]=i?R(-1):Ctime(C(R(xi1),-R(eta0)),0).x; for(int j=0;j<Q;j++){ R re=re0[i]+t[j]; C cc=Sc(C(xc[i]+re,-H[i]),i),sn=Csin(cc),s=sn*sn; pole[i].push_back(cc); sq[i].push_back(s);
         for(int k=0;k<K;k++){ R f=R(2)*PI*R(k+1)*re; C am(-(Cos(f)*wt[j]/(R(2)*PI)),-(Sin(f)*wt[j]/(R(2)*PI))); bas[i][k].push_back(am/s);} } }
     update(); }
   C Ce(const C&t,int f){ C r=(R(f?-1:1)/R(N))*t; C v=nc*(Csin(r)/(cb*Ccos(C(beta,R(0))+r))); return f?R(-1)*v:v;}
