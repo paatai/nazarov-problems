@@ -1019,7 +1019,7 @@ problems:
   - superharmonic functions
   - fixed points
   recorded: '2026-12-22 05:03 PT'
-  recorded_commit: '80b0160c'
+  recorded_commit: '49c955e7'
 - id: N030
   slug: the-matrix-a-2-conjecture-linear-bound-for-czos
   title: the matrix \(A_2\) conjecture (linear bound for CZOs on \(L^2(W)\))
@@ -4332,7 +4332,7 @@ problems:
   - Fourier mean bodies
   - stability of sharp inequalities
   recorded: '2026-12-22 09:02 PT'
-  recorded_commit: '0ae4d4a3'
+  recorded_commit: '49c955e7'
 - id: N119
   slug: the-sharp-constant-d-n-for-c-c-in-higher-dimensi
   title: the sharp constant D_n for c(Ω) − c(∂Ω) in higher dimensions
@@ -5512,7 +5512,7 @@ problems:
   - Verblunsky coefficients
   - Geronimus relations
   recorded: '2026-12-22 02:20 PT'
-  recorded_commit: '426bde77'
+  recorded_commit: '49c955e7'
 - id: N150
   slug: common-approach-to-bm1-positive-majorants-and-bm
   title: Common approach to BM1 (positive majorants) and BM2 (majorants vanishing on Λ)

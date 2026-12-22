@@ -2,6 +2,11 @@ Curated by Paata Ivanisvili
 
 N121, second target.
 
+PART 5 (item (2) of the open list: centroid and circumcentre relative to the mean width). Time: 2026-12-22 10:06 PT. Report: constructor_A_part5.md (re-read once as a hostile referee; frozen). Blind files: blind_statements_A_part5.md, blind_hints_A_part5.md.
+Theorem 11. |g-o| < ((d-1)/(2(d+1)gamma_d)) x (mean width of K): (a) for every convex body K in R^d if d >= 20; (b) if d >= 4 and diam K = 2R; (c) the constant is optimal in both cases (needles). gamma_d = mean width of a segment of length 1.
+   Proofs by hand. New as far as we can tell. For 3 <= d <= 19 and general K the same constant is a conjecture (numerical support for d = 3, 4, 5). (The number 10 is skipped to avoid confusion with Theorem 10 of the target centroid-circumcentre.)
+md5 of constructor_A_part5.md: c853ab3f54dcb1a8fcd78a91828120cb
+
 PART 4 (circumcentre and directional width; Steiner point and circumcentre in the plane). Time: 2026-12-22 09:48 PT. Report: constructor_A_part4.md (re-read once as a hostile referee; frozen). Blind files: blind_statements_A_part4.md, blind_hints_A_part4.md.
 Theorem 7. |<c(bd K)-o,u>| < ((2d-3)/(2d-2)) w_K(u) for every convex body K in R^d, every d >= 2, every unit vector u; o the circumcentre; the constant is optimal.
 Theorem 8. Directional width, other centres and o: centroid (d-1)/d (optimal, all d >= 2); incentre and Steiner point: 1 for d >= 3 (the trivial bound is sharp), 1/2 for d = 2.

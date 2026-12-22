@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # STATUS: "The coefficient problem in general Banach spaces", version 2
 
-**Status: draft 1 of version 2, before the paper audits** (22 December 2026, 09:40 PT; only this file was changed at 10:10 PT: table of origins).
+**Status: draft 1 of version 2, before the paper audits** (22 December 2026, 09:40 PT; only this file was changed at 10:07 PT: table of origins).
 
 - 17 pages (16 and part of the references), 18 references. Problems N141 (duality conjecture) and N142 (finite subfamilies); both stay open, and the paper says so.
 - **The last checked version is version 1:** `main_v1.tex`, `main_v1.pdf` (11 pages, both paper audits passed), record in `STATUS_v1.md`. Until the audits of version 2 are done, links to the checked paper should point to `main_v1.pdf`.

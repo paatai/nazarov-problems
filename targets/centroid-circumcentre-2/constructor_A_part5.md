@@ -106,7 +106,7 @@ The sheet lists in item (2) of "What remains open": "The sharp bounds for the ce
 
 ## 9. Numerical checks (not used in the proof)
 
-`code_A/check_mean_width.py`, output `check_mean_width_output.txt`: Lemma 8 for random contact sets in R³, Lemmas 9 and 10 for random bodies in R³ (also for bodies with G > 1), the one-variable inequalities of Section 4 and (5.1).
+`code_A/check_mean_width.py`, output `check_mean_width_output.txt`: Lemma 8 for random contact sets in R³, Lemmas 9 and 10 for random bodies in R³ (also for bodies with G > 1), the one-variable inequalities of Section 4 and (5.1). The numerical constants of Sections 2, 4 and 5 are confirmed in ball arithmetic at the end of the program (last two lines of the output).
 
 ## 10. Literature and novelty
 
