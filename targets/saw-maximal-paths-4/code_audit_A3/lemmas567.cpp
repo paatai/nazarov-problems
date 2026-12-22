@@ -7,7 +7,7 @@
 #include <bits/stdc++.h>
 using namespace std; typedef unsigned long long U; mt19937_64 rng; int n,X[3],dim; vector<int> nb[64]; vector<array<int,3>> co;
 U openm; vector<pair<int,int>> L; long long cntf; int best,nbest; vector<vector<int>> cur,bestf; bool stop_;
-void rec(int k,int x,U used){ if(stop_)return; if(x==L[k].second){ if(k+1==(int)L.size()){ if(++cntf>4000000){stop_=true;return;} int s=__builtin_popcountll(used); if(s>best){best=s;nbest=1;bestf=cur;}else if(s==best)nbest++; return;}
+void rec(int k,int x,U used){ if(stop_)return; if(x==L[k].second){ if(k+1==(int)L.size()){ if(++cntf>150000){stop_=true;return;} int s=__builtin_popcountll(used); if(s>best){best=s;nbest=1;bestf=cur;}else if(s==best)nbest++; return;}
    int y=L[k+1].first; if(used>>y&1) return; cur.push_back({y}); rec(k+1,y,used|1ULL<<y); cur.pop_back(); return;}
  for(int y:nb[x]) if((openm>>y&1)&&!(used>>y&1)){ bool res=false; for(size_t j=k+1;j<L.size();j++) if(L[j].first==y||L[j].second==y) res=true; if(res) continue; cur.back().push_back(y); rec(k,y,used|1ULL<<y); cur.back().pop_back(); }}
 U comp(U S,int a){U c=1ULL<<a,f=c; while(f){U g=0; for(U t=f;t;t&=t-1) for(int y:nb[__builtin_ctzll(t)]) if((S>>y&1)&&!(c>>y&1)) g|=1ULL<<y; c|=g; f=g;} return c;}
