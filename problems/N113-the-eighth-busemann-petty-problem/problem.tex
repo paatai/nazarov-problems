@@ -19,6 +19,8 @@
 \newtheorem*{thmtwo}{Theorem 2}
 \newtheorem*{thmthree}{Theorem 3}
 \newtheorem*{thmfour}{Theorem 4}
+\newtheorem*{thmfive}{Theorem 5}
+\newtheorem*{propos}{Proposition}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Z}{\mathbb{Z}}
@@ -39,11 +41,11 @@
 Busemann--Petty problems in a small neighborhood of the Euclidean ball}, Adv. Math. \textbf{390} (2021), 107920, DOI
 10.1016/j.aim.2021.107920; arXiv:2101.08384; \S1, Problem~8, p.~1, and the discussion of smoothness on p.~3 of the
 arXiv version \cite{ANRY21}.\\
-\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}); for $n=3,4,5$ and for all sufficiently large $n$ the problem is solved in the section \emph{Our progress}.\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: Problem~8 has a positive answer for $n=3,4,5$ and in all sufficiently high
-dimensions. There is an absolute constant $n_0$, which is not computed, such that for $n\in\{3,4,5\}$ and for every $n\ge n_0$ every origin-symmetric convex body $K\subset\R^n$ that satisfies (2)
-is an ellipsoid; no smoothness and no closeness to an ellipsoid is assumed. (The proofs for $n=4$ and $n=5$ are computer-assisted.) In every dimension $n\ge3$ every body of revolution satisfying (2) is an
-ellipsoid, and so is every body invariant under $O(p)\times O(q)$, $p+q=n$. An explicit neighbourhood of the ellipsoids contains no other solutions. Open: $6\le n<n_0$, for bodies without such symmetries (see the section \emph{Our progress} below).
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}); for $n=3,4,5,6$ and for all sufficiently large $n$ the problem is solved in the section \emph{Our progress}.\\
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: Problem~8 has a positive answer for $n=3,4,5,6$ and in all sufficiently high
+dimensions. There is an absolute constant $n_0$, which is not computed, such that for $n\in\{3,4,5,6\}$ and for every $n\ge n_0$ every origin-symmetric convex body $K\subset\R^n$ that satisfies (2)
+is an ellipsoid; no smoothness and no closeness to an ellipsoid is assumed. (The proofs for $n=4,5,6$ are computer-assisted.) In every dimension $n\ge3$ every body of revolution satisfying (2) is an
+ellipsoid, and so is every body invariant under $O(p)\times O(q)$, $p+q=n$. An explicit neighbourhood of the ellipsoids contains no other solutions. Open: $7\le n<n_0$, for bodies without such symmetries (see the section \emph{Our progress} below).
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -107,14 +109,14 @@ Zarbaliev \cite[\S1]{MMZ25} (2025) write that of the ten problems of \cite{BP56}
 verified (passed hostile audit and blind reconstruction); partial result. Equation (2) is understood in the weak sense of the precise restatement. We write
 $A_K(\theta)=\mathrm{vol}_{n-1}(K\cap\theta^\perp)$ and $|\cdot|$ for the volume in $\R^n$. $K^\circ$ is the polar body of $K$, and $IK$ is the intersection body, i.e.\ $\rho_{IK}=A_K$.
 
-\subsection*{Dimensions three, four and five: a complete answer}
+\subsection*{Dimensions three to six: a complete answer}
 \begin{thmone}
-Let $n\in\{3,4,5\}$, and let $K\subset\R^n$ be an origin-symmetric convex body that satisfies (2): for some constant $C>0$ the surface area measure of $K$ has the density
+Let $n\in\{3,4,5,6\}$, and let $K\subset\R^n$ be an origin-symmetric convex body that satisfies (2): for some constant $C>0$ the surface area measure of $K$ has the density
 $C\,\mathrm{vol}_{n-1}(K\cap\theta^\perp)^{n+1}$ with respect to $\sigma$. Then $K$ is an ellipsoid.
 \end{thmone}
-\noindent So Problem~8 has a positive answer for $n=3$, $n=4$ and $n=5$. No smoothness and no closeness to an ellipsoid is assumed. The original formulation \cite{BP56}, in which the Gauss
+\noindent So Problem~8 has a positive answer for $n=3,4,5,6$. No smoothness and no closeness to an ellipsoid is assumed. The original formulation \cite{BP56}, in which the Gauss
 curvature at the points of the boundary with normal $\theta$ is proportional to $\mathrm{vol}_{n-1}(K\cap\theta^\perp)^{-n-1}$, is included. The theorem follows from inequalities for all
-bodies: Theorem~2 for $n=3$ and $n=4$, Theorem~4 below for $n=5$. Let $\kappa_n$ be the volume of the unit ball in $\R^n$.
+bodies: Theorem~2 for $n=3$ and $n=4$, Theorem~4 below for $n=5$, Theorem~5 for $n=6$. Let $\kappa_n$ be the volume of the unit ball in $\R^n$.
 \begin{thmtwo}
 Let $n\in\{3,4\}$, and let $K\subset\R^n$ be an origin-symmetric convex body in isotropic position, that is, $\int_K\langle y,u\rangle^2dy$ does not depend on $u\in S^{n-1}$. Let $S(K)$ be its
 surface area. Then
@@ -418,6 +420,69 @@ separately. A second proof was written independently, from the statement alone. 
 cells and was verified by two programs of its own. The certificates are too long for this sheet; they are in the folder that is named in the audit records below. The inequality (A) has much room: its right side was
 negative for all bodies in isotropic position that were tested (the ball excepted).
 
+\subsection*{Dimension six}
+The notation is that of dimension five. Let moreover $x=hN^{-1/n}$, and for almost every $w\in S^{n-1}$ let $\varphi(w)\in[0,\frac\pi2)$ be the angle between $w$ and the outer normal of $K$ at the point
+$\rho(w)w$ of the boundary. The following inequality contains (B) and has three free functions.
+\begin{propos}
+Let $n\ge3$, and let $K\subset\R^n$ be an origin-symmetric convex body that satisfies (2) and $\E\rho^{n-1}=1$. Let $M$, $P$ and $\gamma$ be Borel functions on $(0,\infty)$, bounded on compact sets, such that $P\ge0$ and
+\begin{equation}\tag{D}
+a^{n+1}\bigl(1-x+P(x)\bigr)+\frac{1-x^{-n}}n\ \le\ M(a)-\gamma(x)\qquad\text{for almost every direction }u\in S^{n-1}.
+\end{equation}
+Then
+\begin{equation}\tag{E}
+\E\Big[\rho^{n-1}\sec\varphi\,\Bigl(1+P\bigl(\rho N^{-1/n}\cos\varphi\bigr)\Bigr)\Big]\ \le\ N^{(n-1)/n}\bigl(1+\E M(a)-\E\gamma(x)\bigr).
+\end{equation}
+\end{propos}
+\begin{proof}
+Let $v=N^{(n-1)/n}$, $\alpha=\E a^{n+1}$ and $X=\E[xa^{n+1}]$. As in the proof of (B), $X=\frac vV\alpha$ and $\E x^{-n}\le1$. By the inequality of the arithmetic and geometric means
+$xa^{n+1}+\frac1nx^{-n}\ge\frac{n+1}na^n$, so $X\ge\frac{n+1}n\E a^n-\frac1n\ge1$; and $X\le\alpha$ by the isoperimetric inequality $V\ge v$. Let $\pi=\frac1\alpha\E[a^{n+1}P(x)]\ge0$ and
+$e=\E M(a)-\E\gamma(x)$. The mean of (D) gives $0\le\alpha(1+\pi)-X\le e$. Hence $\frac Vv(1+\pi)=\frac{\alpha(1+\pi)}X=1+\frac{\alpha(1+\pi)-X}X\le1+e$. Finally, $S_K$ is the image of the measure
+$\rho^{n-1}\sec\varphi\,d\sigma$ under the map from $w$ to the outer normal $\nu(w)$ at $\rho(w)w$, and $h(\nu(w))=\rho(w)\cos\varphi(w)$; so $V(1+\pi)=\frac1{n\kappa_n}\int(1+P(x))\,dS_K$ is the left side of (E).
+\end{proof}
+\noindent Only the mean of the right side of (D) is used, so $M(a)-\gamma(x)$ may be replaced by any Borel function of $(a,x)$ that is bounded on compact sets; with $P=0$ and $\Gamma(a,x)$ one gets (B).
+\begin{thmfive}
+Let $K\subset\R^6$ be an origin-symmetric convex body in isotropic position with $\E\rho^5=1$, and not a ball. Then there are functions $M$, $P$, $\gamma$ as in the proposition that satisfy (D) and
+\begin{equation}\tag{F}
+\E\Big[\rho^5\sec\varphi\,\Bigl(1+P\bigl(\rho N^{-1/6}\cos\varphi\bigr)\Bigr)\Big]\ >\ N^{5/6}\bigl(1+\E M(a)-\E\gamma(x)\bigr).
+\end{equation}
+\end{thmfive}
+\noindent\emph{Proof of Theorem 1 for $n=6$.} If $K\subset\R^6$ satisfies (2), then so does its linear image in isotropic position with $\E\rho^5=1$. By (E) and Theorem~5 this image is a ball. So $K$ is an ellipsoid. $\square$
+
+\smallskip\noindent\emph{Outline of the proof of Theorem 5 (computer-assisted).} Let $\lambda=\E\rho^8/\E\rho^6$ and $q^2=\lambda/8$. As for $n=5$ one gets $(3\lambda/8)^{1/2}\le h$, $\rho\le(7\lambda/2)^{1/2}$,
+$1\le N\le\lambda^{1/2}$, $\lambda\le\frac83$, a bound $h(u)\ge q\,\chi\bigl(a(u)\lambda^{1/2}/N\bigr)$ with an explicit nondecreasing function $\chi$, and $\rho^8$ has no harmonic component of degree~$2$. For $(\lambda,N)$ in a
+small rectangle this gives $x\ge H(a)$ with an explicit function $H$.
+
+\emph{The three functions.} Take $M(a)=\delta+\beta(a-1)+C(a-1)^2$. The linear term costs nothing, because $\E a=1$. Then let $\gamma$ be a nondecreasing and $P$ a nonincreasing step function, $P=0$ on $[1,\infty)$, as
+large as (D) permits for all $a$ and all $x\ge H(a)$. For $\lambda\le1.003$ one takes $P=0$ and $\delta=\beta=0$ and argues as for $n=5$. Let now $\lambda\ge1.003$.
+
+\emph{Steep parts of the boundary.} Let $r_1>0$, $k(z)=\frac{r_1}{r_1+z}$, $\omega'(z)^2=k(z)z^3$, $\omega(1)=0$ and $s=\sec\varphi$. Then $|\nabla\omega(\rho)|^2=k(\rho)\rho^5(s^2-1)$, so the left side of (F) is at least
+$1+\E|\nabla\omega(\rho)|^2+\E\rho^5g(\rho)$, where $g(z)$ is the infimum of $s-1-k(z)(s^2-1)+sP(zN^{-1/6}/s)$ over $1\le s\le z(3\lambda/8)^{-1/2}$. Without $P$ the expression is negative only for $s>z/r_1$; then the argument of $P$ is
+less than $r_1N^{-1/6}$, and $P$ is large there if $r_1$ is somewhat smaller than the radius $N^{1/6}$ of the ball of the same volume. So $r_1$ may be larger than the lower bound $(3\lambda/8)^{1/2}$ of the inradius of $K$,
+and this makes the energy larger. The eigenvalues $0,12,32$ of $-\Delta$ on even harmonics of $S^5$ bound $\E|\nabla\omega(\rho)|^2$ from below, and the multipliers
+$-\frac15,\frac3{35},\dots$ of the means over great spheres bound $\E(a-1)^2$ from above.
+
+\emph{Degree~$2$.} Let $G$ be a function on $S^5$, and let $G_2$ be its component of degree~$2$, with $\|G_2\|\le S$. The harmonics of degree~$2$ form a space of dimension~$20$, so $|G_2|\le F:=\sqrt{20}\,S$ and
+$\|G_2\|^2=\E[2GG_2-G_2^2]\le\E L(G)$, where $L(z)=z^2$ for $|z|\le F$ and $L(z)=2F|z|-F^2$ for $|z|\ge F$. This is used for $G=\omega(\rho)-c\rho^8-c_0$ and for $G=\rho^5-c\rho^8-c_0$. So values of $\rho$ that are large but
+rare enter only linearly.
+
+\emph{Large values of $\rho$.} If $\rho>X$ on a set of measure $\mu$, then $h\ge X\cos\theta$ on its neighbourhood of radius $\theta$. By L\'evy's isoperimetric inequality the measure of this neighbourhood is at least that of the
+corresponding neighbourhood of a cap of measure $\mu$, which is much larger than $\mu$. So $\E\gamma(x)$ is large.
+
+After that only the distribution of $\rho$ enters, and (F) follows from inequalities between explicit functions of one variable, with multipliers for the conditions on this distribution as for $n=5$. The range
+$1.003\le\lambda\le\frac83$, $1\le N\le\lambda^{1/2}$ is covered by $313$ rectangles and four intervals of $\lambda$ in which there is no body. $\square$
+
+\smallskip\noindent\emph{How it was checked.} An audit of the complete proof, line by line, found no gap. All inequalities in one variable were proved in interval arithmetic by two programs, which were written separately. The
+certificates are in the folder that is named in the audit records below. A second proof of Theorem~1 for $n=6$ was written independently, without knowledge of this one; it uses the next inequality.
+
+\subsection*{A second proof for dimensions three to six}
+Take $P(x)=\frac{(1-x)^2}{2x}$ in (E), and $\frac12\Gamma_2(a,x)$ in place of $M(a)-\gamma(x)$. Then (E) says that every $K$ that satisfies (2) and $\E\rho^{n-1}=1$ also satisfies
+\begin{equation}\tag{G}
+\frac{V_2}{N^{(n-2)/n}}-1\ \le\ \E\,\Gamma_2\bigl(a,hN^{-1/n}\bigr),\qquad\Gamma_2(a,x)=\sup_{y\ge x}\Big[a^{n+1}\Bigl(\frac1y-y\Bigr)+\frac2n\bigl(1-y^{-n}\bigr)\Big],
+\end{equation}
+where $V_2=\E\rho^{n-2}+\frac4{(n-2)^2}\,\E|\nabla\rho^{(n-2)/2}|^2$. For $n=3,4,5,6$ the opposite strict inequality holds for every $K$ in isotropic position with $\E\rho^{n-1}=1$ that is not a ball. For $n=3,4,5$ this gives a second and much
+shorter proof of Theorem~1, by one argument ($3$, $29$ and $358$ cells for $(\lambda,N)$; checked by one audit). For $n=6$ it is the independent second proof mentioned above ($105$ cells, which include the
+neighbourhood of the ball). Both proofs are computer-assisted, with interval or ball arithmetic.
+
 \subsection*{All sufficiently high dimensions}
 \begin{thmthree}
 There is an absolute constant $n_0$ such that for every $n\ge n_0$ every origin-symmetric convex body $K\subset\R^n$ that satisfies (2) is an ellipsoid.
@@ -479,7 +544,7 @@ the mixed volume of $K$ and $(IK)^\circ$. If $K$ satisfies (2), then by H\"older
 \begin{itemize}
 \item[(i)] \emph{Bodies of revolution and two blocks of variables.} Let $p,q\ge1$ and $p+q=n\ge3$. Every convex body $K\subset\R^p\times\R^q$ that is invariant
 under $O(p)\times O(q)$ and satisfies (2) is an ellipsoid. In particular ($q=1$), for every $n\ge3$ every origin-symmetric convex body of revolution in $\R^n$
-that satisfies (2) is an ellipsoid. No smoothness and no closeness to the ball is assumed. By linear invariance the same holds for linear images of such bodies. (For $n=3,4,5$
+that satisfies (2) is an ellipsoid. No smoothness and no closeness to the ball is assumed. By linear invariance the same holds for linear images of such bodies. (For $n=3,4,5,6$
 and $n\ge n_0$ this is contained in Theorems~1 and~3; the proof below is different.)
 \item[(ii)] \emph{A necessary condition for all bodies.} If an origin-symmetric convex body $K\subset\R^n$, $n\ge2$, satisfies (2), then
 \[
@@ -548,8 +613,8 @@ proof outlined here was written independently, from the statement alone, and was
 second proof does not contain: $\varepsilon_3$ can be replaced by $\frac1{108}$, and $\frac{10}{n^3}$ by $2.65\,\frac{\log n}{n^3}$.
 
 \smallskip
-\noindent\emph{Novelty and credits.} Theorems~1--4 are new as far as we can tell: searches on 22~December 2026 (arXiv, zbMATH, Crossref, DataCite, HAL, the works that cite
-\cite{ANRY21}, the web) found no other result on Problem~8 for general bodies than the local theorem of \cite{ANRY21}. (4) is the affine isoperimetric inequality (Blaschke,
+\noindent\emph{Novelty and credits.} Theorems~1--5 and the inequalities (B), (E), (G) are new as far as we can tell: searches on 22~December 2026 (arXiv, zbMATH, Crossref, DataCite, HAL, the works that cite
+\cite{ANRY21}, the web) found no other result on Problem~8 for general bodies than the local theorem of \cite{ANRY21}. The left side of (G) is the deficit in the $L_2$ Minkowski inequality of Lutwak \cite{Lut93} for $K$ and the ball. (4) is the affine isoperimetric inequality (Blaschke,
 Santal\'o, Petty; see \cite{Pet85}). The isotropic position, and the fact that $\rho_K^{n+2}$ then has no harmonic component of degree~$2$, are used in \cite{ANRY21} for bodies near the
 ball. (6) and (13) are classical in substance (compare Hensley \cite{Hen80}). (i) is new as far as we can tell (searches of arXiv, Crossref, DataCite, OpenAlex and the web, December 2026).
 (ii) is known in substance: (2) says that $K$ is, up to a dilation, the
@@ -559,17 +624,18 @@ $dS_K=c\,h_K^{-n-1}d\sigma$ the case of bodies of revolution is due to Petty \ci
 see problems N112 and N108.
 
 \smallskip
-\noindent\emph{Still open:} the problem for $6\le n<n_0$, for bodies without the symmetries in (i) and outside the neighbourhood in (iii); no value of $n_0$ is known. As (4) and (B) hold in every dimension, it is enough to prove, for a
-given $n$, the inequality (3) or the analogue of (A), with equality only for balls, for all origin-symmetric convex bodies in isotropic position. For $6\le n<n_0$ we do not know whether they are true; numerical tests
-(for (3) with $n=5,6$, for the analogue of (A) with $n=6,7$) agree with them. The proofs of Theorems~2 and~4 use that in isotropic position
-$\max\rho_K/\min\rho_K\le\sqrt{(n+1)(n+2)/6}$. This number is $\sqrt{10/3}$ for $n=3$, $\sqrt5$ for $n=4$ and $\sqrt7$ for $n=5$, and it grows with $n$; numerically, the argument for $n=5$ is not sufficient for
-$n=6$ as it stands.
+\noindent\emph{Still open:} the problem for $7\le n<n_0$, for bodies without the symmetries in (i) and outside the neighbourhood in (iii); no value of $n_0$ is known. As (4), (B), (E) and (G) hold in every dimension,
+it is enough to prove, for a given $n$ and for all origin-symmetric convex bodies in isotropic position that are not balls, a strict inequality in the opposite direction: that of (3), (A), (F) or the one opposite to (G). For
+$7\le n<n_0$ we do not know whether this is true; numerical tests (for the analogue of (A) with $n=7$, for (G) with $n=7,8$) agree with it. The proofs of Theorems~2, 4 and~5 use that in isotropic position
+$\max\rho_K/\min\rho_K\le\sqrt{(n+1)(n+2)/6}$. This number is $\sqrt{10/3}$, $\sqrt5$, $\sqrt7$ and $\sqrt{28/3}$ for $n=3,4,5,6$, and it grows with $n$; in numerical experiments the argument for $n=6$, as it stands, was not
+sufficient for $n=7$.
 
 \smallskip
 \noindent The proofs in this section were generated using Grok Bot using Grok Build.
 
 \noindent Audit records: \texttt{targets/volume-product-intersection-body/AUDIT.md} (Theorems~1 and~2 for $n=3$; the inequality near ellipsoids);\\
-\texttt{targets/busemann-petty-8-small-n/AUDIT.md} (Theorems~1 and~2 for $n=4$; Theorem~1 for $n=5$ and Theorem~4);\\
+\texttt{targets/busemann-petty-8-small-n/AUDIT.md} (Theorems~1 and~2 for $n=4$; Theorem~1 for $n=5,6$, Theorems~4 and~5; the second proof for $n=6$);\\
+\texttt{targets/busemann-petty-8-dim-n/audit\_hostile\_A.md} (the second proof for $n=3,4,5$);\\
 \texttt{targets/volume-product-global/AUDIT.md} (Theorem~3 and item (iii));\\
 \texttt{targets/busemann-petty-8-revolution/AUDIT.md} (items (i) and (ii)).
 
@@ -588,6 +654,7 @@ Busemann--Petty problems in a small neighborhood of the Euclidean ball}, Adv. Ma
 \bibitem[BMS19]{BMS19} V.~Balestro, H.~Martini, E.~Shonoda, \emph{Concepts of curvatures in normed planes}, Expo. Math.
 \textbf{37} (2019), no.~4, 347--381, DOI 10.1016/j.exmath.2018.04.002.
 \bibitem[BP56]{BP56} H.~Busemann, C.~M.~Petty, \emph{Problems on convex bodies}, Math. Scand. \textbf{4} (1956), 88--94.
+\bibitem[Lut93]{Lut93} E.~Lutwak, \emph{The Brunn--Minkowski--Firey theory. I. Mixed volumes and the Minkowski problem}, J. Differential Geom. \textbf{38} (1993), no.~1, 131--150, DOI 10.4310/jdg/1214454097.
 \bibitem[MMZ25]{MMZ25} H.~Martini, Z.~Mustafaev, S.~M.~Zarbaliev, \emph{Some new minimax inequalities for centered convex bodies},
 Aequationes Math. \textbf{99} (2025), 1143--1152, DOI 10.1007/s00010-024-01109-6.
 \bibitem[MSY25]{MSY25} E.~Milman, S.~Shabelman, A.~Yehudayoff, \emph{Fixed and periodic points of the intersection body

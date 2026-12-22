@@ -1,0 +1,140 @@
+Curated by Paata Ivanisvili
+
+Coverings by cells (floating point, grid only, not a proof).  Programs: p8_transport.py, run_cover.py; 22 December 2026.
+margin criterion: Psi > bound + 2e-4 on the grid (rows scaled to size about 1).  "older run": criterion 1e-7, coarser grid 20 x 20 x 18, without the rows of Lemma 6.
+
+n = 6, stage 1 (isotropic position), lambda
+   slab [2.660, 2.667]  closed 16  programmes 16  not closed 0
+   slab [2.600, 2.660]  closed 16  programmes 16  not closed 0
+   slab [2.540, 2.600]  closed 16  programmes 16  not closed 0
+   slab [2.480, 2.540]  closed 16  programmes 16  not closed 0
+   slab [2.420, 2.480]  closed 16  programmes 16  not closed 0
+   slab [2.360, 2.420]  closed 16  programmes 16  not closed 0
+   slab [2.300, 2.360]  closed 16  programmes 16  not closed 0
+   slab [2.240, 2.300]  closed 16  programmes 16  not closed 0
+   slab [2.180, 2.240]  closed 16  programmes 16  not closed 0
+   slab [2.120, 2.180]  closed 16  programmes 16  not closed 0
+   slab [2.060, 2.120]  closed 16  programmes 16  not closed 0
+   slab [2.000, 2.060]  closed 16  programmes 16  not closed 0
+   slab [1.940, 2.000]  closed 16  programmes 16  not closed 0
+   slab [1.880, 1.940]  closed 16  programmes 16  not closed 0
+   slab [1.820, 1.880]  closed 16  programmes 16  not closed 0
+   slab [1.760, 1.820]  closed 16  programmes 16  not closed 0
+   slab [1.700, 1.760]  closed 16  programmes 16  not closed 0
+   slab [1.640, 1.700]  closed 9  programmes 10  not closed 0
+   slab [1.580, 1.640]  closed 9  programmes 10  not closed 0
+   slab [1.520, 1.580]  closed 12  programmes 16  not closed 0
+   slab [1.460, 1.520]  closed 12  programmes 16  not closed 0
+   slab [1.400, 1.460]  closed 22  programmes 36  not closed 0
+   slab [1.340, 1.400]  closed 40  programmes 72  not closed 0
+   slab [1.280, 1.340]  stopped (time): closed 3 of 9 programmes so far, no failure
+
+n = 6, stage 2, Lambda0 = 1.34
+   slab [1.320, 1.340]  closed 32  programmes 32  not closed 0
+   slab [1.300, 1.320]  closed 32  programmes 32  not closed 0
+   slab [1.280, 1.300]  closed 32  programmes 32  not closed 0
+   slab [1.260, 1.280]  closed 32  programmes 32  not closed 0
+   slab [1.240, 1.260]  closed 32  programmes 32  not closed 0
+   slab [1.220, 1.240]  closed 32  programmes 32  not closed 0
+   slab [1.200, 1.220]  closed 32  programmes 32  not closed 0
+   slab [1.180, 1.200]  closed 32  programmes 32  not closed 0
+   slab [1.160, 1.180]  closed 32  programmes 32  not closed 0
+   slab [1.140, 1.160]  closed 32  programmes 32  not closed 0
+   slab [1.120, 1.140]  closed 34  programmes 36  not closed 0
+   slab [1.100, 1.120]  closed 47  programmes 62  not closed 0
+   slab [1.080, 1.100]  stopped (time): closed 21 of 27 programmes so far, no failure
+
+n = 6, stage 2, Lambda0 = 1.16 (older run)
+   slab [1.140, 1.160]  closed 16  programmes 16  not closed 0
+   slab [1.120, 1.140]  closed 16  programmes 16  not closed 0
+   slab [1.100, 1.120]  closed 16  programmes 16  not closed 0
+   slab [1.080, 1.100]  closed 16  programmes 16  not closed 0
+   slab [1.060, 1.080]  closed 16  programmes 16  not closed 0
+   slab [1.040, 1.060]  closed 16  programmes 16  not closed 0
+   slab [1.020, 1.040]  closed 66  programmes 117  not closed 0
+
+n = 7, stage 1
+   slab [2.960, 3.000]  closed 16  programmes 16  not closed 0
+   slab [2.900, 2.960]  closed 16  programmes 16  not closed 0
+   slab [2.840, 2.900]  closed 16  programmes 16  not closed 0
+   slab [2.780, 2.840]  closed 16  programmes 16  not closed 0
+   slab [2.720, 2.780]  closed 16  programmes 16  not closed 0
+   slab [2.660, 2.720]  closed 16  programmes 16  not closed 0
+   slab [2.600, 2.660]  closed 16  programmes 16  not closed 0
+   slab [2.540, 2.600]  closed 16  programmes 16  not closed 0
+   slab [2.480, 2.540]  closed 16  programmes 16  not closed 0
+   slab [2.420, 2.480]  closed 16  programmes 16  not closed 0
+   slab [2.360, 2.420]  closed 16  programmes 16  not closed 0
+   slab [2.300, 2.360]  closed 16  programmes 16  not closed 0
+   slab [2.240, 2.300]  closed 16  programmes 16  not closed 0
+   slab [2.180, 2.240]  closed 16  programmes 16  not closed 0
+   slab [2.120, 2.180]  closed 16  programmes 16  not closed 0
+   slab [2.060, 2.120]  closed 16  programmes 16  not closed 0
+   slab [2.000, 2.060]  closed 16  programmes 16  not closed 0
+   slab [1.940, 2.000]  closed 16  programmes 16  not closed 0
+   slab [1.880, 1.940]  closed 16  programmes 16  not closed 0
+   slab [1.820, 1.880]  closed 17  programmes 18  not closed 0
+   slab [1.760, 1.820]  closed 19  programmes 22  not closed 0
+   slab [1.700, 1.760]  closed 25  programmes 34  not closed 0
+
+n = 7, stage 2, Lambda0 = 1.70
+   slab [1.680, 1.700]  closed 32  programmes 32  not closed 0
+   slab [1.660, 1.680]  closed 32  programmes 32  not closed 0
+   slab [1.640, 1.660]  closed 32  programmes 32  not closed 0
+   slab [1.620, 1.640]  closed 64  programmes 64  not closed 0
+   slab [1.600, 1.620]  closed 64  programmes 64  not closed 0
+   slab [1.580, 1.600]  closed 64  programmes 64  not closed 0
+   slab [1.560, 1.580]  stopped (time): closed 31 of 31 programmes so far, no failure
+
+n = 7, stage 2, Lambda0 = 1.70, single slab
+   slab [1.300, 1.320]  closed 96  programmes 96  not closed 0
+
+n = 7, stage 2, Lambda0 = 1.70, single slab
+   slab [1.160, 1.180]  closed 83  programmes 86  not closed 0
+
+n = 8, stage 2, Lambda0 = 1.86
+   slab [1.840, 1.860]  closed 64  programmes 64  not closed 0
+   slab [1.820, 1.840]  closed 64  programmes 64  not closed 0
+   slab [1.800, 1.820]  closed 64  programmes 64  not closed 0
+
+n = 8, stage 2, Lambda0 = 1.86, single slab
+   slab [1.400, 1.420]  closed 96  programmes 96  not closed 0
+
+n = 8, stage 2, Lambda0 = 1.86, single slab
+   slab [1.200, 1.220]  stopped (time): closed 27 of 38 programmes so far, no failure
+
+n = 8, stage 1
+   slab [3.300, 3.333]  closed 16  programmes 16  not closed 0
+   slab [3.240, 3.300]  closed 16  programmes 16  not closed 0
+   slab [3.180, 3.240]  closed 16  programmes 16  not closed 0
+   slab [3.120, 3.180]  closed 16  programmes 16  not closed 0
+   slab [3.060, 3.120]  closed 16  programmes 16  not closed 0
+   slab [3.000, 3.060]  closed 16  programmes 16  not closed 0
+   slab [2.940, 3.000]  closed 16  programmes 16  not closed 0
+   slab [2.880, 2.940]  closed 16  programmes 16  not closed 0
+   slab [2.820, 2.880]  closed 16  programmes 16  not closed 0
+   slab [2.760, 2.820]  closed 16  programmes 16  not closed 0
+   slab [2.700, 2.760]  closed 16  programmes 16  not closed 0
+   slab [2.640, 2.700]  closed 16  programmes 16  not closed 0
+   slab [2.580, 2.640]  closed 16  programmes 16  not closed 0
+   slab [2.520, 2.580]  closed 16  programmes 16  not closed 0
+   slab [2.460, 2.520]  closed 16  programmes 16  not closed 0
+   slab [2.400, 2.460]  closed 16  programmes 16  not closed 0
+   slab [2.340, 2.400]  closed 16  programmes 16  not closed 0
+   slab [2.280, 2.340]  closed 16  programmes 16  not closed 0
+   slab [2.220, 2.280]  closed 16  programmes 16  not closed 0
+   slab [2.160, 2.220]  closed 16  programmes 16  not closed 0
+   slab [2.100, 2.160]  closed 16  programmes 16  not closed 0
+   slab [2.040, 2.100]  closed 17  programmes 18  not closed 0
+   slab [1.980, 2.040]  closed 18  programmes 20  not closed 0
+   slab [1.920, 1.980]  stopped (time), no failure
+n = 6, stage 2, Lambda0 = 1.34, additional cells 0.4 <= e <= 0.6
+   slabs 12, range [1.10, 1.34], closed 192, programmes 192, not closed 0
+n = 6, stage 1, additional cells 0.4 <= e <= 0.6
+   slabs 23, range [1.34, 2.67], closed 160, programmes 160, not closed 0
+n = 6, stage 2, Lambda0 = 1.34, tests below 1 (heavy tails)
+   slab [0.70, 0.72] stopped (time): closed 4 of 11 programmes
+  the same
+   slab [0.90, 0.92] stopped (time): closed 2 of 10 programmes
+  the same
+   slab [0.97, 0.99] stopped (time): closed 0 of 8 programmes

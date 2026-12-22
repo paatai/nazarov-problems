@@ -1,0 +1,5 @@
+# Curated by Paata Ivanisvili
+certificates verified: 114
+n=11: R/r <= 1.857171 for every solution, so c <= 1.857171
+n=11: 507982 parameter cells, 260861 excluded by the moment inequality: ALL COVERED
+RESULT: True

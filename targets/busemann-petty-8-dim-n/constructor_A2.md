@@ -2,9 +2,9 @@ Curated by Paata Ivanisvili
 
 # N113, Problem 8 in ℝⁿ, n ≥ 6: reduction to a linear programme at the normals ("transport programme")
 
-**Target:** busemann-petty-8-dim-n. **Constructor pass A, second file.** 22 December 2026, started 14:18 PT, this text @@TIME@@ PT. Independent of `constructor_A.md` except where quoted.
+**Target:** busemann-petty-8-dim-n. **Constructor pass A, second file.** 22 December 2026, started 14:18 PT, this text 15:42 PT. Independent of `constructor_A.md` except where quoted.
 
-**STATUS.** (1) **PROVED, for every n ≥ 3:** all relations of Sections 2–4 and the certificate principle (Section 5): if for every cell of a covering of a bounded set of four parameters a certain explicit function of three real variables is positive on an explicit domain, then Problem 8 has a positive answer in ℝⁿ. (2) **NUMERICAL ONLY (floating point, positivity tested on a grid):** for n = 6 such certificates exist for all parameters outside a neighbourhood of the ball (Section 6). The computation takes minutes, not hours. For the other dimensions tested see the table there. (3) **NOT PROVED: Problem 8 in any dimension n ≥ 6.** Missing are the interval arithmetic verification of the certificates and the cells near the ball.
+**STATUS.** (1) **PROVED, for every n ≥ 3:** all relations of Sections 2–4 and the certificate principle (Section 5): for a cell of four parameters, the positivity of an explicit function of three real variables on an explicit domain excludes all solutions with parameters in this cell. Problem 8 in ℝⁿ would follow from finitely many such certificates outside a neighbourhood of the ball and one certificate of second order at the ball. (2) **NUMERICAL ONLY (floating point, positivity tested on a grid):** for n = 6 such certificates were found for all parameters with λ̂ ≥ 1.10 (the ball has λ̂ = 1; notation of Section 3), in a few minutes on one core; the part λ̂ < 1.10, which contains the ball *and* bodies with a heavy tail, is open; for n = 7 and n = 8 they were found in all parts of the parameter set that were finished (Section 6). (3) **NOT PROVED: Problem 8 in any dimension n ≥ 6.** Missing are the part λ̂ < 1.10, the certificate at the ball, and the verification in interval arithmetic.
 
 **What is new compared with the earlier files.** There the inequality for the law of ρ was separated from the inequality for the pair (section, support function). Here *everything is written at the same normal u*: the law of (ρ, |∇log ρ|) at a random radial direction is a push-forward of the law of (h, |∇h|, density of S_K) at a random normal direction. So the unknown is one law on a three-dimensional set, and all known inequalities for K (Minkowski, Aleksandrov–Fenchel, Blaschke–Santaló, the inequality of the arithmetic and geometric means for the radii of curvature of K, for its curvatures and for the radii of its polar body, spectral gaps for ρ) are linear in it. A second new point is a linear position in which a *truncated* power of ρ has no part of degree 2; it removes the loss that stopped the earlier programmes at n = 6.
 
@@ -38,7 +38,7 @@ f_l is the part of degree l of f in spherical harmonics, d_l = dim H_l, ν_l = (
 (c) The first variation formula for the vector field F(|X|)X on ∂K: ∫((n−1)F+F′|X_T|²/|X|)dℋ = ∫H·hF dℋ, H the sum of the principal curvatures, |X_T|² = x²−h²; and H ≥ (n−1)s^{−1/(n−1)}.
 (d) q = 1/ρ is the support function of K°, so Δq+(n−1)q ≥ (n−1)f^{1/(n−1)}, f the reciprocal Gauss curvature of K° at the point with the normal w. The Gauss curvatures of K at x and of K° at the polar point have the product cos^{n+1}α, so f = (s·cos^{n+1}α)^{−1} = (Ah/x)^{−(n+1)}. Multiply by F(ρ); −⟨∇F(ρ),∇q⟩ = F′(ρ)y; use Lemma 1. ∎
 
-(b)–(d) are equalities for balls only; Proposition 2 of `targets/busemann-petty-5-linear/constructor_A2.md` is (d) without the term (Ah/x)^{−π}.
+Proposition 2 of `targets/busemann-petty-5-linear/constructor_A2.md` is (d) without the term (Ah/x)^{−π}.
 
 ## 3. The position, and what it gives
 
@@ -53,7 +53,8 @@ Let 0 < x₀ ≤ ∞ and G = min(ρ,x₀)^{n+2}, W_f = (ρ^{n+2}−x₀^{n+2})�
 (d) *With c_j as in `constructor_A.md`, (F4):* E_wρ^{n+j} ≤ c_j(λ̂+nT)^{(j−2)/2}(λ̂+T) *for j > 2, and* E_wρ^{n+1} ≥ c₁λ̂^{1/2}.
 (e) *Let λ_iso = (n+2)(det Cov K)^{1/n} be the value of λ in the isotropic position. If λ_iso ≤ Λ₀, then λ̂ ≤ Λ₀ and T ≤ (Λ₀ⁿλ̂^{1−n}−λ̂)/n.*
 (f) m ≥ (λ̂+T)^{−1/2}, m ≤ 1, e ≤ 1, λ̂ ≥ (1−(n/((n+2)x₀²))T)^{(n+2)/n}; *and* e ≥ (m√λ̂/M_n)^{n/(n+1)}, M_n < √π.
-*Proof.* (a) (n+2)q_u² = nE_w[ρ^{n+2}⟨w,u⟩²] = nE[G⟨w,u⟩²]+nE[W_f⟨w,u⟩²] = λ̂+(a number in [0,nT]). (b), (c): `constructor_A.md`, (F2), (F5), Lemma 2 and the proof of Lemma 3 there (h < H′ for the flat-top density with the same f_u(0) and q_u). (d) E_wρ^{n+j} is a constant times the mean over u of |K|^{−1}∫|⟨x,u⟩|^j, which is ≤ (≥) the value for the cone with the same q_u; E_u(n+2)q_u² = λ̂+T. (e) The eigenvalues of (n+2)Cov K are ≥ λ̂, their product is λ_isoⁿ, their mean is λ̂+T; for a given product the sum is largest if n−1 of them equal λ̂. (f) Hölder's inequality 1 = Eρⁿ ≤ m^{2/3}(Eρ^{n+2})^{1/3}; Young: s h+h^{−n}/n ≥ ((n+1)/n)Aⁿ, so E Aⁿ ≤ 1; Eρⁿ1 = 1 and ρⁿ−min(ρ,x₀)ⁿ ≤ (n/((n+2)x₀²))W_f. By (c) (m/e)A√λ̂ ≤ M_n, and 1 ≤ E A^{n+1} ≤ (max A)ⁿe. ∎
+(g) *If λ_iso ≤ Λ₀ < x₀², then λ̂ ≥ (1−V)^{(n+2)/n} with the largest V ∈ [0,1) such that x₀²V+(1−V)^{(n+2)/n} ≤ Λ₀. So by (e) all parameters lie in a bounded set.*
+*Proof.* (a) (n+2)q_u² = nE_w[ρ^{n+2}⟨w,u⟩²] = nE[G⟨w,u⟩²]+nE[W_f⟨w,u⟩²] = λ̂+(a number in [0,nT]). (b), (c): `constructor_A.md`, (F2), (F5), Lemma 2 and the proof of Lemma 3 there (h < H′ for the flat-top density with the same f_u(0) and q_u). (d) E_wρ^{n+j} is a constant times the mean over u of |K|^{−1}∫|⟨x,u⟩|^j, which is ≤ (≥) the value for the cone with the same q_u; E_u(n+2)q_u² = λ̂+T. (e) The eigenvalues of (n+2)Cov K are ≥ λ̂, their product is λ_isoⁿ, their mean is λ̂+T; for a given product the sum is largest if n−1 of them equal λ̂. (f) Hölder's inequality 1 = Eρⁿ ≤ m^{2/3}(Eρ^{n+2})^{1/3}; Young: s h+h^{−n}/n ≥ ((n+1)/n)Aⁿ, so E Aⁿ ≤ 1; Eρⁿ1 = 1 and ρⁿ−min(ρ,x₀)ⁿ ≤ (n/((n+2)x₀²))W_f. By (c) (m/e)A√λ̂ ≤ M_n, and 1 ≤ E A^{n+1} ≤ (max A)ⁿe. (g) By minimality Φ(Id) ≤ Φ(isotropic position) ≤ ½λ_iso, since γ(t) ≤ t²/2. With V = E[ρⁿ; ρ ≥ x₀] and P(ρ ≥ x₀) ≤ V/x₀ⁿ one has Φ(Id) ≥ x₀²(½+1/n)V−x₀²V/n+½E[ρ^{n+2}; ρ < x₀] ≥ ½x₀²V+½(1−V)^{(n+2)/n}, and λ̂ ≥ E[ρ^{n+2}; ρ < x₀] ≥ (1−V)^{(n+2)/n} by Hölder's inequality. The function x₀²V+(1−V)^{(n+2)/n} is convex in V with the value x₀² > Λ₀ at V = 1. ∎
 
 ## 4. Spectral relations
 
@@ -81,7 +82,7 @@ A *cell* is a product of intervals for (λ̂,T,m,e). In a cell the products are 
 
 *Proof.* Otherwise Σy_kb_k ≥ E_uΨ+⟨Σy_kc_k,D⟩ > Σy_kb_k, as D ≥ 0. ∎
 
-*Two stages.* Stage 1: x₀ = ∞ (then T = 0, λ̂ = λ_iso ∈ [1,(n+2)/3]); it is used to prove λ_iso < Λ₀. Stage 2: x₀ = 1.3; by Lemma 4 (e) T is bounded, and by (f) all parameters are in a bounded set.
+*Two stages.* Stage 1: x₀ = ∞ (then T = 0, λ̂ = λ_iso ∈ [1,(n+2)/3]); it is used to prove λ_iso < Λ₀. Stage 2: x₀ < ∞ with x₀² > Λ₀; then all parameters are in a bounded set by Lemma 4 (e)–(g). (In the experiments x₀ = 1.3, so Λ₀ < 1.69; for n = 7, 8 a slightly larger x₀ has to be taken, or a smaller Λ₀.)
 
 *Verification.* s = A^{n+1} enters linearly in all terms except A^π, A^{−π}; J-terms are s times functions of (h,x). So for fixed (h,x) Ψ is an elementary function of A, and the check is essentially two-dimensional.
 
@@ -89,23 +90,38 @@ A *cell* is a product of intervals for (λ̂,T,m,e). In a cell the products are 
 
 ## 6. Numerical results (floating point; not a proof)
 
-`code_A2/p8_transport.py` sets up the programme for a cell: grid for (h,x) with 20–26 points per variable, 18–24 values of A; about 90 fixed rows; the relations (E), (S), D ≥ 0 are added as cutting planes for the most violated a ∈ ℝ³; columns are generated. A cell counts as closed only if the multipliers y_k satisfy Ψ > Σy_kb_k *on the grid*. `code_A2/run_cover.py` divides the parameter set.
+`code_A2/p8_transport.py` sets up the programme for a cell: about 200 fixed rows (hinge functions for F in Lemma 2, several x₁, θ, ε, L in Lemmas 5 and 6); the relations (E), (S), D ≥ 0 are added as cutting planes for the most violated a ∈ ℝ³; columns are generated. `code_A2/run_cover.py` divides the parameter set.
 
-@@RESULTS@@
+A cell is called *closed* if on the grid Ψ > Σy_kb_k + 2·10⁻⁴ (all rows scaled to size about 1, Σy_k ≤ 1). Grid: 24 values each for h and x, 22 for A, and more near 1. Everything ran on one core; all numbers are in `code_A2/cover_results.txt`.
 
-*Checks of the relations themselves.* `code_A2/check_rows.py` (`check_rows.txt`): for ellipsoids of revolution (which are solutions) and for h = 1+ε·(zonal harmonic of degree 4 or 6) in ℝ⁶, ℝ⁷, ℝ⁸, all rows that do not use the position hold, with violations below 10⁻⁹. `code_A2/check_sym.py` (`check_sym.txt`): for three bodies with the symmetries of the cube in ℝ⁶ and in ℝ⁸ (all parts of degree 2 vanish), which are not solutions, all rows and all cutting planes hold within the Monte Carlo error; only (R), the relation that uses the equation (1.1), is violated, as it must be.
+| n | stage | parameters covered | cells | closed | not closed |
+|---|---|---|---|---|---|
+| 6 | 1 | 1.34 ≤ λ_iso ≤ 8/3 | 432 programmes | 376 | 0 |
+| 6 | 2, Λ₀ = 1.34 | 1.10 ≤ λ̂ ≤ 1.34, all T, m, e | 418 | 401 | 0 |
+| 7 | 1 | 1.70 ≤ λ_iso ≤ 3 | 378 | 365 | 0 |
+| 7 | 2, Λ₀ = 1.70 | λ̂ in [1.58,1.70], [1.30,1.32], [1.16,1.18] | 470 | 467 | 0 |
+| 8 | 1 | 1.98 ≤ λ_iso ≤ 10/3 | 374 | 371 | 0 |
+| 8 | 2, Λ₀ = 1.86 | λ̂ in [1.80,1.86], [1.40,1.42] | 288 | 288 | 0 |
+
+(The difference between programmes and closed cells is the number of cells that were divided. The table is for 0.6 ≤ e ≤ 1. For n = 6 the cells with 0.4 ≤ e ≤ 0.6 were closed in a separate run, 352 of 352; smaller e is impossible in this range by Lemma 4 (f). For n = 7, 8 smaller e was not run.) So for n = 6 the whole parameter set with λ̂ ≥ 1.10 is covered on the grid. **Not covered: λ̂ < 1.10.** By Lemma 4 (g) this means about 0.25 ≤ λ̂ < 1.10 for Λ₀ = 1.34, with T up to Λ₀⁶λ̂^{−5}/6. Short tests at λ̂ = 0.7, 0.9, 0.98 (n = 6) closed only 4 of 11, 2 of 10 and 0 of 8 cells before the time ran out: heavy tails are the hard case for this version. For n = 7 and n = 8 stage 2 was only sampled, because of the time; no slab that was finished had a cell that could not be closed. The unfinished ones: n = 6, λ̂ in [1.08,1.10]; n = 7, [1.56,1.58]; n = 8, [1.20,1.22] and stage 1 between 1.86 and 1.98.
+
+*Closer to the ball, n = 6, weaker evidence.* An older run (criterion 10⁻⁷ instead of 2·10⁻⁴, coarser grid, without Lemma 6, Λ₀ = 1.16) closed all cells with 1.02 ≤ λ̂ ≤ 1.16. But on a finer grid 3 of 84 of its cells with λ̂ ≥ 1.04 and 6 of 75 cells of its stage 1 were no longer closed, all with a margin below 3·10⁻⁵; and for λ̂ ≤ 1.005, T ≈ 0.09 cells stayed open. For the runs in the table 45 of 47 cells of a sample (n = 6, stage 2) reached the margin again on a grid with 36 and 34 values; the median margin was 0.006.
+
+*Why stage 2.* In the isotropic position a small set of far points (ρ ≈ 2) can hide a part of degree 2 of the bulk of the body, because ρ^{n+2} is large there. This costs a factor of 2–3 in (R). In the position of Lemma 3 with x₀ = 1.3 this effect is absent. In the isotropic position alone the programme fails for n = 6 at λ_iso ≈ 1.12–1.14, for n = 7 at about 1.1–1.25, for n = 8 at about 1.74.
+
+*Checks of the relations themselves.* `code_A2/check_rows.py` (`check_rows.txt`): for ellipsoids of revolution (which are solutions) and for h = 1+ε·(zonal harmonic of degree 4 or 6) in ℝ⁶, ℝ⁷, ℝ⁸, all rows that do not use the position hold, with violations below 10⁻⁹. `code_A2/check_sym.py` (`check_sym.txt`): for three bodies with the symmetries of the cube in ℝ⁶ and in ℝ⁸ (all parts of degree 2 vanish), which are not solutions, all rows and all cutting planes hold within the Monte Carlo error (one row of one body was 4.3 standard errors above its bound with 4·10⁵ samples; with 1.5·10⁶ samples and three seeds no row was more than 1.7 above); only (R), the relation that uses the equation (1.1), is violated, as it must be.
 
 *An error that was found.* In a first version numerical failures of the solver were counted as closed cells; this gave a false covering for n = 6, 7, 8. The numbers above are from the corrected program.
 
 ## 7. How this scales with n
 
-Put h = 1+H/n, x²/h²−1 = Z/n, A = 1+α/n. For fixed H, Z, α and n → ∞ all rows have limits: s → e^α, ρ^{n−1} → e^{H+Z/2}, J → e^{α−H−Z/2}; Lemma 2 (b) becomes E[F(H)(H−α)−F′(H)Z] ≥ 0; the eigenvalue of −Δ/n in degree l tends to l, so the spectral gaps become 2 and 4 (Gaussian space). Only (R) keeps a power of n: n²E(A−e)² ≤ (9/n²)E p̂²+…, so in the limit A is constant as soon as E p̂² is bounded, and then H is constant by the uniqueness in Minkowski's problem. So **the programme has a formal limit, and the only relation that uses the equation gets stronger by the factor 1/n²**. What does not scale is the a priori information: ρ ranges over an interval [√3q₋,√(n/2)], and bounds for E p̂² and T that do not depend on n have to come from Stage 1. @@SCALING@@
+Put h = 1+H/n, x²/h²−1 = Z/n, A = 1+α/n. For fixed H, Z, α and n → ∞ all rows have limits: s → e^α, ρ^{n−1} → e^{H+Z/2}, J → e^{α−H−Z/2}; Lemma 2 (b) becomes E[F(H)(H−α)−F′(H)Z] ≥ 0; the eigenvalue of −Δ/n in degree l tends to l, so the spectral gaps become 2 and 4 (Gaussian space). Only (R) keeps a power of n: n²E(A−e)² ≤ (9/n²)E p̂²+…, so in the limit A is constant as soon as E p̂² is bounded, and then H is constant by the uniqueness in Minkowski's problem. So **the programme has a formal limit, and the only relation that uses the equation gets stronger by the factor 1/n²**. What does not scale is the a priori information: ρ ranges over an interval [√3q₋,√(n/2)], and bounds for E p̂² and T that do not depend on n have to come from Stage 1. In the numbers this is visible only in part: the bound that stage 1 reaches gets worse with n (about 1.14, 1.25, 1.8 for n = 6, 7, 8), while stage 2 closed with cells of the same size for n = 6, 7, 8 (32–96 cells for a slab of width 0.02). **I see no obstruction in stage 2 for these n, but no uniform argument either;** the truncation level x₀ should probably depend on n (x₀−1 of order 1/n in the limit), and this was not tested.
 
 ## 8. What is missing for a proof, in the order of difficulty
 
-1. *Interval arithmetic for Theorem 1:* write out the multipliers with a margin (the search now stops at the first certificate on the grid), and verify Ψ > Σy_kb_k on 𝒟. Routine; three variables, a few hundred cells for n = 6.
-2. *The cells near the ball* for n = 6 (λ̂ < 1.02): certificates with a double zero (Section 5).
-3. *Larger n:* see the table.
+1. *Interval arithmetic for Theorem 1:* write out the multipliers with a margin (the search now stops at the first certificate on the grid), and verify Ψ > Σy_kb_k on 𝒟. Routine for the cells in the table; three variables, about 800 cells for n = 6.
+2. *The part λ̂ < 1.10* for n = 6. It has two pieces: the ball itself (T → 0: a certificate with a double zero, Section 5), and bodies with a tail, 0.25 ≤ λ̂ < 1.10. The laws that remain have a round bulk and a moderately far tail (for example ρ ≈ 1.4–1.5 on a set of measure 0.005). Stage 1 down to Λ₀ ≈ 1.15 reduces T and is feasible for n = 6. A second truncation level, or relations between ρ(v), h(v) and A(v) at the same point v (as in the programme for Problem 5), should help; only (D) and (G) of Lemma 6 were used so far.
+3. *n = 7, 8:* finish stage 2 (about 40 slabs of 20–60 seconds each), then 1 and 2. This is only worth while after 2 is solved for n = 6.
 
 ## 9. Claim ledger
 

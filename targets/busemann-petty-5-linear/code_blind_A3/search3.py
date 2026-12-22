@@ -9,7 +9,7 @@ import verify3 as V3
 warnings.filterwarnings('ignore')
 WT=[(1,1),(-4,1),(6,1),(1,2),(-4,2),(6,2)]
 def sym(v,m): return cp.bmat([[(v[j] if i==0 else 0)/2+(v[i] if j==0 else 0)/2 for j in range(m)] for i in range(m)])
-def lmi(n,pw,A,B,d,e,be,ga,near,eps=2e-4,kmax=40,singular=False):
+def lmi(n,pw,A,B,d,e,be,ga,near,eps=1e-6,kmax=40,singular=False):
     m=len(pw); E1=np.zeros((m,m)); E1[0,0]=1; Sd,Se=sym(d,m),sym(e,m); c=[]
     for k in range(2,kmax+1,2):
         la,Ek=lam(k,n),k*(k+n-2); M=A+Ek*B+la*Sd+Ek*la*Se+(be*la**2+ga*Ek*la**2)*E1
@@ -17,12 +17,12 @@ def lmi(n,pw,A,B,d,e,be,ga,near,eps=2e-4,kmax=40,singular=False):
         c.append(M-eps*np.eye(M.shape[0])>>0)
     K1=kmax+2; Ek=K1*(K1+n-2); l1=abs(lam(K1,n)); ab=cp.Variable(); c+=[ab>=be,ab>=-be]
     if n<6:
-        for la in (l1,-l1): N=B+la*Se+ga*la**2*E1; c+=[N-1e-6*np.eye(m)>>0,A+Ek*N+la*Sd-ab*l1**2*E1-eps*np.eye(m)>>0]
+        for la in (l1,-l1): N=B+la*Se+ga*la**2*E1; c+=[N-1e-8*np.eye(m)>>0,A+Ek*N+la*Sd-ab*l1**2*E1-eps*np.eye(m)>>0]
     else:
-        cm=3. if n==6 else Ek*l1; c.append(B-1e-6*np.eye(m)>>0)
+        cm=3. if n==6 else Ek*l1; c.append(B-1e-8*np.eye(m)>>0)
         for s in (1,-1): c.append(A+Ek*B+s*cm*Se+(ga*cm*l1-ab*l1**2)*E1-1.5*eps*np.eye(m)>>0)
     ix=[i for i in range(m) if pw[i]!=n-1 and (near or pw[i]!=n+2)]
-    if ix: c.append(cp.bmat([[A[i,j] for j in ix] for i in ix])-1e-5*np.eye(len(ix))>>0)
+    if ix: c.append(cp.bmat([[A[i,j] for j in ix] for i in ix])-1e-6*np.eye(len(ix))>>0)
     return c
 def forms(n,pw,rho,h,c,w):
     m=len(pw); b=c/h; D=1-rho/h; iu=[(i,j) for i in range(m) for j in range(i,m)]
@@ -50,6 +50,32 @@ def near(n,pw,c0,wm,c1=None,W=(1,1,.3,1.),NR=46,NH=11,tj=(.84,.88,.92),wt=WT,sol
     x['l'][2]=max(0.,x['l'][2]); x['l'][3]=max(0.,x['l'][3])
     if c1 is not None: x['c1']=c1
     return x
+def near2(n,pw,c0,wm,c1=None,W=(1,1,.3,1.),NR=36,NH=10,tj=(.84,.88,.92),wt=None,sig0=None):
+    """one-sided certificate with gamma<0 and a free sigma>=0 (constant sigma near the ball)"""
+    wt=wt or [(1,1),(-(n-2),1),(-int(1.6*n),1),(1,2),(-n,2),(1,3)]
+    m=len(pw); v2=min(c0**n,wm**(1/3)); r=rlo(n,1.,v2,1.); R=Rhi(n,c0,1.,wm); P=[]
+    xs=np.unique(np.concatenate([np.linspace(r,R,NR),1-np.array([.1,.06,.03,.015,.007,.003,.001]),1+np.array([0,.001,.003,.006,.01,.015,.02,.03,.04,.06,.08,.1])])); xs=xs[(xs>=r)&(xs<=R)]
+    for x in xs:
+        Hm=min(R,(r*r+sqrt(max(0,(x*x-r*r)*(R*R-r*r))))/x)
+        for y in np.unique(np.concatenate([np.linspace(0,1,NH)**1.5,[.002,.01]])): P.append((x,x+(Hm-x)*y))
+    P=np.array(P); cs=[1,(1+c0)/2,c0] if c1 is None else list(np.linspace(c1,c0,3)); pts=np.concatenate([np.c_[P,np.full(len(P),c)] for c in cs]); rho,h,c=pts.T; Dd=1-rho/h; Wt=W[0]*(rho-1)**2+W[1]*(h-1)**2+W[2]*Dd+W[3]*(c-1); k=Wt>1e-9; rho,h,c,Wt=[z[k] for z in (rho,h,c,Wt)]; K=len(rho)
+    b,D,g,dg,G2,DG,iu=forms(n,pw,rho,h,c,None); ts=np.array([z for z in tj if z>r]); A=cp.Variable((m,m),symmetric=True); B=cp.Variable((m,m),symmetric=True); d=cp.Variable(m); e=cp.Variable(m); be=cp.Variable(); ga=cp.Variable(); l=cp.Variable(4); t=cp.Variable(); kj=cp.Variable(len(ts),nonneg=True); wj=cp.Variable(len(wt),nonneg=True); tau=cp.Variable(K,nonneg=True); sg=cp.Variable(K,nonneg=True); q=1/Wt; Ym=rho**2/r**2-1; s0=cp.Variable(nonneg=True)
+    Av=cp.hstack([A[i,j] for i,j in iu]); Bv=cp.hstack([B[i,j] for i,j in iu]); L=np.stack([rho**(n-1)-1,b-1,rho**(n+2)-1,rho**n-1],1)
+    T0=np.stack([(n-1)*rho**(a-1.)*D**ka for a,ka in wt],1); T1=np.stack([rho**(a-1.)*(a*D**ka-ka*D**(ka-1)*(1-D)) for a,ka in wt],1); T2=np.stack([ka*rho**(a-1.)*D**(ka-1)*(1-D) for a,ka in wt],1); Q=lambda M:M*q[:,None]
+    U=Q(G2)@Av+Q((b-1)[:,None]*g)@d+be*((b-1)**2*q)+Q(L)@l+Q(np.stack([(n-1)*np.maximum(x-rho,0)/rho for x in ts],1))@kj+Q(T0)@wj-cp.multiply(D*q,sg)+cp.multiply(Ym,tau)
+    Y=DG@Bv-np.stack([(rho<x-1e-12)*1. for x in ts],1)@kj+T1@wj; S=(b[:,None]*dg)@e-T2@wj; Zm=-ga*b**2; X=cp.multiply(Wt,tau)-Y
+    cons=[U<=-t,X>=0,cp.SOC(X+Zm,cp.vstack([S-sg,X-Zm]),axis=0),ga<=-1e-3,l[2]>=0,l[3]>=0,t<=1,l[1]==(n-1)*l[0]+(n+2)*l[2]+n*l[3]]
+    if c1 is None: nb=(np.abs(rho-1)<.012)&(D<.004); cons.append(sg[np.where(nb)[0]]==s0)
+    y1=sum(p_*x for p_,x in zip(DGone(pw,iu),Bv))-sum(ka*wj[i] for i,(a,ka) in enumerate(wt) if ka==1); cons.append(y1<=-1e-4)
+    cons+=lmi(n,pw,A,B,d,e,be,ga,True); cons.append(cp.norm(cp.hstack([Av,d,cp.reshape(be,(1,),order='C'),l]),'inf')<=1); pr=cp.Problem(cp.Maximize(t),cons)
+    try: pr.solve(solver='CLARABEL')
+    except Exception: return None
+    if t.value is None: return None
+    x=dict(n=n,pw=pw,near=True,t=float(t.value),A=A.value.tolist(),B=B.value.tolist(),d=d.value.tolist(),e=e.value.tolist(),be=float(be.value),ga=float(ga.value),l=l.value.tolist(),k=np.maximum(kj.value,0).tolist(),ts=ts.tolist(),w=np.where(wj.value<1e-9,0,wj.value).tolist(),wt=[list(z) for z in wt],c0=c0,wm=wm)
+    x['l'][2]=max(0.,x['l'][2]); x['l'][3]=max(0.,x['l'][3])
+    if c1 is not None: x['c1']=c1
+    else: x['sig0']=float(s0.value)
+    return x
 def DGone(pw,iu): return [pw[i]*pw[j]*(1 if i==j else 2) for i,j in iu]
 def box(n,pw,bx,NR=28,NH=11,nt=5,wt=WT):
     c1,c2,v1,v2,w1,w2=bx; m=len(pw); r=rlo(n,c1,v2,w1); R=Rhi(n,c2,v1,w2)
@@ -68,13 +94,3 @@ def box(n,pw,bx,NR=28,NH=11,nt=5,wt=WT):
     except Exception: return None
     if t.value is None: return None
     return dict(n=n,pw=pw,t=float(t.value),A=A.value.tolist(),B=B.value.tolist(),d=d.value.tolist(),e=e.value.tolist(),be=float(be.value),ga=float(ga.value),l=l.value.tolist(),k=np.maximum(kj.value,0).tolist(),ts=ts.tolist(),w=np.where(wj.value<1e-9,0,wj.value).tolist(),wt=[list(z) for z in wt],box=list(bx))
-if __name__=='__main__':
-    n=5; t0=time.time()
-    for pw in ([4,7,-8,12],[4,7,-3,10],[4,7,-4]):
-        for c1,c0,wm in ((None,1.002,1.02),(1.005,1.007,1.03),(1.016,1.02,1.047)):
-            x=near(n,pw,c0,wm,c1=c1,W=(.3,.3,.2,3.) if c1 is None else (1,1,.3,1.))
-            if x is None: print(pw,c1,c0,None,flush=True); continue
-            print(pw,c1,c0,wm,'t %.5f'%x['t'],'w',np.round(x['w'],4).tolist(),'%.0f s'%(time.time()-t0),V3.verify_strip(x) if c1 else V3.verify_corner(x,.005,.001),flush=True)
-    for bx in ((1.01,1.012,1.0,1.006,1.01,1.02),(1.02,1.025,1.0,1.01,1.02,1.04),(1.05,1.06,1.01,1.02,1.05,1.08)):
-        for pw in ([4,7,-8,12],[4,7,-3,10]):
-            x=box(n,pw,bx); print(bx,pw,None if x is None else ('t %.5f'%x['t'],V3.verify_box(x,depth=1)),'%.0f s'%(time.time()-t0),flush=True)

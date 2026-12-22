@@ -1,0 +1,8 @@
+n = 7 corner 1<=c<=1.0025, w0<=1.03: (True, 'cells 3560, r 0.7584 R 1.2277')
+strip 1.0025<=c<=1.005, w0<=1.03: (True, 'c-intervals 36, cells 55165')
+strip 1.005<=c<=1.00875, w0<=1.047: (True, 'c-intervals 29, cells 41784')
+strip 1.00875<=c<=1.01275, w0<=1.047: (True, 'c-intervals 20, cells 26924')
+strip 1.01275<=c<=1.01675, w0<=1.047: (True, 'c-intervals 14, cells 18507')
+strip 1.01675<=c<=1.02, w0<=1.047: (True, 'c-intervals 9, cells 11934')
+boxes 400 verified 400 cells 290709 time 123 s
+failures []

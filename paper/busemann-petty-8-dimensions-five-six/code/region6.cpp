@@ -23,12 +23,12 @@ int main(){
   I s1=q.d1(1.0)/I(m),b1=I(b)+s1*I(By),L=I(m)/I(n)*Log(I(N1))+I(Cc)*I(v);double Lb=L.b;I eL(wid(exp(Lb),-1),wid(exp(Lb),1));I th((I(Lb)/(eL-I(1))).a);                      // L/(e^L-1) decreases in L
   double be=0.05;while(!(cap(be).a>=Bs))be+=0.0002;double jz=4.4934;I js=Sin(jz),jc2(wid(cos(jz),-1),wid(cos(jz),1));bool okj=(js-I(jz)*jc2).a>0&&jz>3.1416&&jz<6.28;                       // sin z - z cos z increases on (0,pi), decreases on (pi,2pi): no zero of J_{3/2} on (0, 4.4934]
   double Lam=(sq(I(jz)/I(be))-I(10)/I(3)).a;I cn=I(9)*PI/I(32);double kf=1e9;for(double t=0.05;t<1.55;t+=0.005){I s=Sin(t),co(wid(cos(t),-1),wid(cos(t),1)),s3=(I(2)-I(3)*co+co*sq(co))/I(3),s4=(I(12)*I(t)-I(8)*Sin(2*t)+Sin(4*t))/I(32);I ym=ipow(I(q.R),m)-I(1)-y0;kf=min(kf,(cn*(I(By)/s+I(2)*ym*(s3-s4/s)/(I(3)*PI/I(8)))).b);}
-  // table (4.1) of constructor_A2.md
+  // the inequality (H), that is (6.2)
   double alo=(YN/I(q.smax)).a,ahi=min(MN.b,(MN*I(N1)).b),kh=(Sqrt(I(1)/I(n+2))/I(q.sb)).a;bool o4=Cc>3.5&&g1>=0&&g2>=0&&gamok(Cc,0,0,alo,ahi,kh);
-  // 0 <= xi <= 0.02, all a > 0:  C(a-1)^2 - Gamma(a,1+xi) >= xi^2 min( (7/2)(1-7/(2C)) - (28/3) xi, (C-7/2)/(1+xi)^2 )   (Bernoulli; derived by hand)
+  // 0 <= xi <= 0.02, all a > 0:  C(a-1)^2 - Gamma(a,1+xi) >= xi^2 min( (7/2)(1-7/(2C)) - (28/3) xi, (C-7/2)/(1+xi)^2 )   (Lemma 6.4)
   for(int i=0;i<200;i++){I X(0.0001*i,0.0001*(i+1)+1e-18);I m1=I(3.5)*(I(1)-I(3.5)/I(Cc))-I(28)/I(3)*X,m2=(I(Cc)-I(3.5))/sq(I(1)+X),g=I(g1)/(I(1)+I(g2)*X);if(!(m1.a>=g.b&&m2.a>=g.b))o4=false;}
-  double x=0.02;while(o4&&x<q.R-0.99){double z=x*1.003;I Z(z);if(!gamok(Cc,(I(g1)*sq(Z)/(I(1)+I(g2)*Z)).b,dn(1+x),alo,ahi,kh)){o4=false;printf("(4.1) fails near xi = %.4f\n",x);}x=z;}
-  // the function (6.1) minus (x-1)^2/4
+  double x=0.02;while(o4&&x<q.R-0.99){double z=x*1.003;I Z(z);if(!gamok(Cc,(I(g1)*sq(Z)/(I(1)+I(g2)*Z)).b,dn(1+x),alo,ahi,kh)){o4=false;printf("(H) fails near xi = %.4f\n",x);}x=z;}
+  // the function F of Proposition 6.3 minus (x-1)^2/4
   I E(eps),EJ(ej),cc(c),cQ(cq),d2(20),k1=(I(1)+I(1)/E)*d2*I(BQ);double c0=q.sb;Po vol;vol[n]=I(m)/I(n);vol[m]=I(-1);vol[0]=I(1)/I(n);Po sqr;sqr[2]=I(1);sqr[1]=I(-2);sqr[0]=I(1);
   auto gam=[&](I x){T xi=I(1)/I(c0)*tp1(x)-C(I(1));I u=I(1)+I(g2)*xi.v;T iu{I(1)/u,-(I(g2)*xi.d)/sq(u),sq(I(g2)*xi.d)/(u*sq(u))};return I(g1)*(sq(xi)*iu);};
   auto Fn=[&](I x,bool g){T w=q.om(x),yy=poly(x,y),QQ=poly(x,Q);T r=th*(I(32)*(sq(w)-b1*(s1*yy-w))-I(20)*(I(1)+E)*sq(w-cc*QQ))-I(Cc)*(I(1)+EJ)*(NU4*sq(yy)+th4*(I(1)+E)*sq(yy-cQ*QQ))-poly(x,vol)-I(kap4)*poly(x,sqr);return g?r+gam(x):r;};
@@ -38,6 +38,6 @@ int main(){
   bool o3n=sup([&](I x,I){return neg(Fn(x,false));},pieces(1.029,x0,64),0,NB,0.0)<0,o3=o3n||(sup([&](I x,I){return neg(Fn(x,false));},pieces(1.029,c0>1.029?c0:1.029,8),0,NB,0.0)<0&&sup([&](I x,I){return neg(Fn(x,true));},pieces(max(1.029,c0),x0,64),0,NB,0.0)<0);
   bool o5=sup([&](I x,I){return neg(Ff(x));},pieces(x0,q.R,64),0,NB,0.0)<0;
   printf("n = 6, 1 <= lambda <= %.17g: N1 %.7f, b %.7f, B_Q %.6f, B_y %.6f, B_sigma %.6f, v %.7f, b_1 %.6f, theta >= %.5f\n",lb,N1,b,BQ,By,Bs,v,b1.b,th.a);
-  printf("Faber-Krahn: angle %.4f, Lambda >= %.2f (first zero %s); kernel bound kappa_f <= %.6f; table (4.1), C' = %.5f, gamma = %.4f xi^2/(1+%.2f xi), a in [%.4f,%.4f]: %s\n",be,Lam,okj?"ok":"NO",kf,Cc,g1,g2,alo,ahi,o4?"ok":"NO");
+  printf("Faber-Krahn: angle %.4f, Lambda >= %.2f (first zero %s); kernel bound kappa_f <= %.6f; inequality (H), C' = %.5f, gamma = %.4f xi^2/(1+%.2f xi), a in [%.4f,%.4f]: %s\n",be,Lam,okj?"ok":"NO",kf,Cc,g1,g2,alo,ahi,o4?"ok":"NO");
   printf("F - (x-1)^2/4: value and derivative 0 at x = 1: %s; half second derivative >= %.4f on [0.97,1.03]: %s; > 0 on [%.5f,0.971]: %s; on [1.029,x0]: %s (without gamma: %s); on [x0,%.5f]: %s\n",o1?"ok":"NO",ms,ms>0?"ok":"NO",q.r,o2?"ok":"NO",o3?"ok":"NO",o3n?"ok":"NO",q.R,o5?"ok":"NO");
   printf(okj&&o4&&o1&&ms>0&&o2&&o3&&o5?"REGION PROVED\n":"REGION NOT PROVED\n");}

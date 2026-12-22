@@ -1,0 +1,29 @@
+Curated by Paata Ivanisvili
+
+Folder: targets/busemann-petty-5-linear, part A4 (problem N112, Problem 5 of Busemann and Petty). Tuesday 22 December 2026, 15:36 PT. The files listed below are frozen; corrections only in separate files.
+
+Theorem 1'' (COMPUTER-ASSISTED, interval arithmetic). For n = 9, 10, 11: every origin-symmetric convex body K in R^n with h_K(u) |K cap u^perp| = const is an ellipsoid. No smoothness, further symmetry or closeness to a ball is assumed.
+
+Proof: Lemma 1 and Propositions 2, 3 of constructor_A3.md (every n >= 3); new numbers (226, 113, 114 certificates for n = 9, 10, 11); a sharper test for the high degrees (constructor_A4.md, Section 1 (b), proved there).
+Programs: code_A4/verify4.cpp (less than 1 second per dimension), code_A2/check_cover.py (2 to 3 minutes per dimension). The search (search4.py) is heuristic and not part of the proof.
+Section 3 of constructor_A4.md is evidence and heuristics, except for one short remark with a proof.
+Not claimed: n = 3, n = 4, n >= 12; Problem 8. No explicit n_0.
+
+md5:
+  131109257012d2b8af9584d3fd33230b  constructor_A4.md
+  0f28b995a778034e77cb085797948354  blind_statements_A4.md
+  5723086a9c3c30d2dfbb80a8496ecd47  code_A4/verify4.cpp
+  049521a4eef99166c81136905b740dfe  code_A2/check_cover.py
+  36926e2576c95f3f43c77f86450ac2a5  code_A4/certs_n9.txt
+  a52612861e1bbd1f64264c8650b4781e  code_A4/verify_n9.txt
+  b84cc30fb34580ae011753c760daef96  code_A4/cover_n9.txt
+  d735d59ade24e5e409ac150bde4dcc99  code_A4/check3_n9.txt
+  dbd90475fce1e8f2315a0efad1ad9768  code_A4/certs_n10.txt
+  09225162648bea17fd7bf8083a770888  code_A4/verify_n10.txt
+  d06c8290c0605dc7b4c8213bf3070310  code_A4/cover_n10.txt
+  d8f53f80f4734d1b0f31a2640e105a48  code_A4/check3_n10.txt
+  96e038e9b50420ef75dff25573b00f42  code_A4/certs_n11.txt
+  0ed17979de56d8ee5633ae74284be808  code_A4/verify_n11.txt
+  0e8a09aa356b5ad3c42a709bbc3f7f5c  code_A4/cover_n11.txt
+  bb8f4fe2010d39810df791d78fafa736  code_A4/check3_n11.txt
+  04a76b53c138f0d09f94cb0f79174937  code_A4/search4.py

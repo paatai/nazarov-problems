@@ -1,6 +1,6 @@
 # Curated by Paata Ivanisvili
 # writes the records of the certificate file for n = 6 (data only) in the plain input format of verify6.cpp; 17 digits, so every double is reproduced exactly.
-# The levels X_j are free parameters of the proof (Lemma 12); they are not stored in the records and are written here by the rule of the text (1.04, 1.09, ..., then steps 0.1).
+# The levels X_j are free parameters (Section 4.3 of the paper); they are not stored in the records and are written here by the rule of the text (1.04, 1.09, ..., then steps 0.1).
 import json, sys, math
 import numpy as np
 f = lambda L: " ".join("%.17g" % t for t in L); ct = lambda c: f([c[0], len(c[1])] + list(c[1]))

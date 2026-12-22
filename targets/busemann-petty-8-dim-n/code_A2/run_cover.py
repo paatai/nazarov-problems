@@ -1,10 +1,10 @@
 # Curated by Paata Ivanisvili
-# Two-stage covering of the parameters by cells (floating point, grid only; not a proof).  usage: run_cover.py n stage lo hi seconds out.jsonl Lambda0
+# Two-stage covering of the parameters by cells (floating point, grid only; not a proof).  usage: run_cover.py n stage lo hi seconds out.jsonl Lambda0 [e_min,e_max]
 # stage 1: isotropic position (x0 = infinity), lo <= lambda <= hi;  stage 2: position with x0 = 1.3, bodies with isotropic value <= Lambda0.
 import sys,time,json
 from p8_transport import *
 n,stage,lo,hi,tmax,out=int(sys.argv[1]),int(sys.argv[2]),float(sys.argv[3]),float(sys.argv[4]),float(sys.argv[5]),sys.argv[6]
-L0=float(sys.argv[7]) if len(sys.argv)>7 else 1.2; x0=1.3 if stage==2 else 50.; G,S,fk=Geo(n),Sph(n),FK(n); t0=time.time(); c0=.004; sc=np.array([.03,.8,.010,.016])
+L0=float(sys.argv[7]) if len(sys.argv)>7 else 1.2; ER=tuple(float(t) for t in sys.argv[8].split(',')) if len(sys.argv)>8 else (.6,1.); x0=1.3 if stage==2 else 50.; G,S,fk=Geo(n),Sph(n),FK(n); t0=time.time(); c0=.004; sc=np.array([.03,.8,.010,.016])
 def width(b): (l,T,m,e)=b; return np.array([l[1]-l[0],np.log((T[1]+c0)/(T[0]+c0)),m[1]-m[0],e[1]-e[0]])/sc
 def split(b,i):
     A=[tuple(t) for t in b]; B=list(A); a,c=A[i]; mid=(a+c)/2 if i!=1 else np.sqrt((a+c0)*(c+c0))-c0; A[i]=(a,mid); B[i]=(mid,c); return [A,B]
@@ -19,7 +19,7 @@ f=open(out,'a'); pool=[]; tot=dict(closed=0,lp=0,fail=0,free=0)
 def log(d): f.write(json.dumps(d)+'\n'); f.flush()
 edges=np.arange(lo,hi-1e-9,.02 if (stage==2 or hi<1.3) else .06); edges=np.r_[edges,hi][::-1]
 for l2,l1 in zip(edges[:-1],edges[1:]):
-    root=[(l1,l2),(0.,max(Tmax(l1),.01) if stage==2 else 0.),((l2+(Tmax(l1) if stage==2 else 0))**-.5,1.),(.6,1.)]; st=[root]; ts=time.time(); cnt=dict(closed=0,lp=0,fail=0,free=0)
+    root=[(l1,l2),(0.,max(Tmax(l1),.01) if stage==2 else 0.),((l2+(Tmax(l1) if stage==2 else 0))**-.5,1.),ER]; st=[root]; ts=time.time(); cnt=dict(closed=0,lp=0,fail=0,free=0)
     while st:
         if time.time()-t0>tmax: log(dict(timeout=[l1,l2],left=len(st),cnt=cnt)); print('TIMEOUT in slab',l1,l2,cnt,'left',len(st)); sys.exit()
         b=st.pop()

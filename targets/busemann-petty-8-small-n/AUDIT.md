@@ -1,12 +1,12 @@
 Curated by Paata Ivanisvili
 
-# AUDIT: target `busemann-petty-8-small-n` (N113, the eighth Busemann–Petty problem in ℝ⁴ and ℝ⁵; 22 December 2026, PT)
+# AUDIT: target `busemann-petty-8-small-n` (N113, the eighth Busemann–Petty problem in ℝ⁴, ℝ⁵ and ℝ⁶; 22 December 2026, PT)
 
-**Results on record.** Part A2 (Section 8): Problem 8 of Busemann and Petty has a positive answer in ℝ⁵. Part A (Sections 1–6): it has a positive answer in ℝ⁴: every origin-symmetric convex body K ⊂ ℝ⁴ whose surface area measure has the density C·|K∩u^⊥|⁵ is an ellipsoid. No smoothness, no closeness to an ellipsoid. It follows from the affine isoperimetric inequality and from a new inequality for all bodies in isotropic position:
+**Results on record.** Part A3 (Section 9): Problem 8 of Busemann and Petty has a positive answer in ℝ⁶. Part A2 (Section 8): it has a positive answer in ℝ⁵. Part A (Sections 1–6): it has a positive answer in ℝ⁴: every origin-symmetric convex body K ⊂ ℝ⁴ whose surface area measure has the density C·|K∩u^⊥|⁵ is an ellipsoid. No smoothness, no closeness to an ellipsoid. It follows from the affine isoperimetric inequality and from a new inequality for all bodies in isotropic position:
 
 S(K)⁴(∫A_K⁴)⁵ ≥ 256π⁴|K|³(∫A_K⁵)⁴, with equality only for balls.
 
-The proof of the inequality is computer-assisted (inequalities between explicit functions of one variable, proved in interval arithmetic). With `targets/volume-product-intersection-body` (n = 3) Problem 8 is answered completely in dimensions 3 and 4. N113 stays **partial**: open for 6 ≤ n < n₀, for bodies without symmetries (n ≥ n₀: Section 7).
+The proof of the inequality is computer-assisted (inequalities between explicit functions of one variable, proved in interval arithmetic). With `targets/volume-product-intersection-body` (n = 3) Problem 8 is answered completely in dimensions 3 and 4. N113 stays **partial**: open for 7 ≤ n < n₀, for bodies without symmetries (n ≥ n₀: Section 7).
 
 ## 1. Files
 
@@ -22,7 +22,7 @@ The proof of the inequality is computer-assisted (inequalities between explicit 
 | `code_record/check_sheet.cpp`, `sheet_tables.py`, `check_sheet.txt` | 3585a49d24aaccad0a5e464cd94fc665, 2509d32e370d97ea784e8af66577e9b7, 777c40da12d9fec57b8392032d9d5f02 |
 | `code_record/sheet_steps4.py`, `sheet_steps4.txt` | 75bf53d9b069c5a4f3aba5d51e0ce1f6, 995937e865e4995636f6d73666c7ba7a |
 
-`SKETCH.md`, `MAIN_READY*.txt` and `code_A3/` are plans and work in progress; nothing of them is on record.
+`SKETCH*.md` and `MAIN_READY*.txt` are plans and notes of the authors; nothing of them is on record.
 
 ## 2. Verdicts
 
@@ -118,9 +118,69 @@ New as far as we can tell: Theorems A₅, B₅ and Proposition 2 (searches: `aud
 
 ### 8.4. What stays open
 
-Problem 8 for 6 ≤ n < n₀, for bodies without symmetries. The method does not close for n = 6 as it stands (floating point). In all tests E Γ is negative for isotropic bodies, except for tiny values near the ball; so the inequality itself has much room.
-A further proof for n = 3, 4, 5 is in `../busemann-petty-8-dim-n`; it has not been checked at the time of this record.
+Problem 8 for 6 ≤ n < n₀, for bodies without symmetries (n = 6 is settled since: Section 9). The method does not close for n = 6 as it stands (floating point). In all tests E Γ is negative for isotropic bodies, except for tiny values near the ball; so the inequality itself has much room.
+A further proof for n = 3, 4, 5 is in `../busemann-petty-8-dim-n`; it had not been checked at the time of this record (checked since: Section 9.4).
 
 ### 8.5. Record
 
 22 December 2026, 14:20 PT. Sheet N113 (14 pages): Theorem 1 is now stated for n = 3, 4, 5; new subsection "Dimension five" (Theorem 4, proof of Theorem 1 for n = 5, outline of the proof of Theorem 4, how it was checked); head, credits, "Still open" and the note on the paper brought up to date. Sheet N112: one sentence in item (viii). `catalog/openness/D_convex.md` (one line), `/tmp/coord/log/N113.md`, `/tmp/coord/progress/N113.md`, `/tmp/coord/yaml/N113.yaml`. Progress and result unchanged (partial); literature status unchanged.
+
+## 9. Part A3: the eighth problem in ℝ⁶
+
+**Theorem A₆.** Every origin-symmetric convex body K ⊂ ℝ⁶ whose surface area measure has the density C·|K∩u^⊥|⁷ is an ellipsoid. No smoothness, no closeness to an ellipsoid.
+**Proposition 3 (all n ≥ 3, every position).** A master inequality for solutions with three free functions M, P ≥ 0, γ. Exact statement: `constructor_A3.md`, Section 1; on the sheet: "Proposition", (D), (E).
+
+### 9.1. Files
+
+| file | md5 |
+|---|---|
+| `constructor_A3.md` (frozen 15:20 PT; not changed) | 4ecdb1df347fccd8f0dc783a60d84775 |
+| `blind_statements_A3.md`, `blind_hints_A3.md` | 975f542dce901d0f6e6e12ff398e7fc3, b56d34bacfea083757cff023a1f36e85 |
+| `audit_hostile_A3.md` | 185a90984747dcd70f0f0b5cd5de1fb1 |
+| `blind_reconstruction_A3.md` | version of 15:36 PT: 7c6c2876fa81d5572756a5cfc7361563 |
+| `code_A3/p8_n6.py`, `verify_n6.py`, `p8_n6_certificates.json` | afb255aee076db98eb3b8a30b8ed9d69, 3f9658f1c575480c5c4851eb1596e07f, f639076dedeff55bc6f844c8a628c87b |
+| `code_A3/region_n6.py`, `region_n6.json`, `verify_region_n6.py` | 7980c55dc3316e7e480d048eba3c67bf, 169662395d62000dbf5dc377c0541775, ccc1cc8187d1e047078aa9c0e2e9416d |
+| `code_audit_A3/verify6.cpp`, `region6_check.cpp`, `test_H.py` | 105c48a38628732a0f0d056a3d82fbbf, e83bae189dd7d57068cdc0d52753511c, 199b79b22246b3cfac774fbb61e30adf |
+| `code_blind_A3/` | `verify6.py`, `certificate6.json`: 88d1e0840fd3a78021f7922e0a80eb34, 6eebf6aa32c81805bdb0406741e78b02 |
+| `../busemann-petty-8-dim-n/constructor_A.md`, `audit_hostile_A.md` (Section 9.4) | 35125281e27f10d5ffb8474f46b57d11, baa22c1591a9eb14b4cf29d98173cde1 |
+
+### 9.2. Verdicts
+
+| Check | Time (PT) | Verdict |
+|---|---|---|
+| hostile audit A3 | 14:59–15:34 | Proposition 3, Lemmas 10–12, Sections 5 and 6, the computation and Theorem A₆ VALID; no gap. Six points of wording (below) |
+| blind reconstruction A3, level 1 | 15:20–15:36 (first version) | Proposition 3 and Theorem A₆ PROVED, the theorem by another route with an own certificate |
+
+**The two proofs of Theorem A₆.**
+- *Constructor:* Proposition 3 with M a quadratic polynomial, P and γ step functions; energy with an effective inradius; parts of degree 2 with a bound that is linear for large values; Lévy's inequality. 313 cells and 4 intervals for λ ≥ 1.003; for λ ≤ 1.003 Section 6 of `constructor_A2.md` with the Faber–Krahn inequality.
+- *Blind reconstruction:* the special case P(x) = (1−x)²/(2x), that is the L₂ form V₂/N^{2/3}−1 ≤ E Γ of the criterion, known to its author from `../busemann-petty-8-dim-n/constructor_A.md`; the opposite strict inequality for every isotropic body that is not a ball ("Theorem B₆"). Far values of ρ are split off before the parts of degree 2 are estimated; no Faber–Krahn inequality. 105 cells, which include the neighbourhood of the ball.
+- Common to both: the comparison of the sections with truncated cones, the moment bounds, the multipliers, Lévy's inequality, the reduction to the law of ρ.
+
+**Computations.**
+
+| certificate | program | remark |
+|---|---|---|
+| constructor | `code_A3/p8_n6.py`, `region_n6.py` | search and first check, double precision with margins (region: ball arithmetic) |
+| | `code_A3/verify_n6.py`, `verify_region_n6.py` | numpy interval arithmetic; 368 of 368 records; run again by the auditor |
+| | `code_audit_A3/verify6.cpp`, `region6_check.cpp` | own programs of the audit; everything in interval arithmetic, no tolerance in the covering; 368 of 368 records, region proved |
+| blind reconstruction | `code_blind_A3/verify6.py` | ball arithmetic, 200 bits; ALL VERIFIED |
+
+*Points of wording from the audit* (`constructor_A3.md` is frozen; they are listed here, and the sheet text has them): (1) lower bound of the left side = Dirichlet energy plus E ρ⁵g(ρ), g may be negative; normalised mean; (H) for almost all directions. (2) "λ ≥ 2.4305" → 2.4306. (3) 1+E M−E γ > 0 by Proposition 3. (4) For a proof of the inequalities refer to `code_audit_A3/`. (5) Borel functions; inf instead of min in Lemma 10. (6) r₁ is 0.8 or 0.9 times a lower bound of the radius of the ball of the same volume.
+
+*Third reading.* The recorder (author of the audits A, A2, A3) read the blind reconstruction and checked its Sections 1–7 and 9 step by step; no error. He did not write a program for its certificate. The text on the sheet was written by him.
+
+### 9.3. Known and new
+
+New as far as we can tell: Theorem A₆ and Proposition 3 (searches: `audit_hostile_A3.md`, Section 7). Known: the local theorem for all n ≥ 3 (Alfonseca, Nazarov, Ryabogin, Yaskin 2021).
+
+### 9.4. Second proof for n = 3, 4, 5
+
+`../busemann-petty-8-dim-n/constructor_A.md`: the L₂ form of the criterion for all n ≥ 3, and the opposite strict inequality in isotropic position for n = 3, 4, 5 (3, 29 and 358 cells). Hostile audit 14:22–14:39 PT: VALID, all cells proved again by an own program; six points of wording. No blind reconstruction of this file; but the criterion itself was proved again in the blind reconstruction A3 (Section 2, all n ≥ 3). The sheet says that this second proof has one audit.
+
+### 9.5. What stays open
+
+Problem 8 for 7 ≤ n < n₀, for bodies without symmetries and outside the explicit neighbourhood of the ellipsoids (`../volume-product-global/AUDIT.md`). The program for n = 6 does not close for n = 7 as it stands (floating point: E F ≥ −0.037 in a cell with λ = 1.2).
+
+### 9.6. Record
+
+22 December 2026, 15:40 PT. Sheet N113 (16 pages): Theorem 1 is now stated for n = 3, 4, 5, 6; new subsection "Dimension six" (the proposition with a complete proof, Theorem 5, proof of Theorem 1 for n = 6, outline of the proof of Theorem 5, how it was checked); new subsection "A second proof for dimensions three to six" ((G)); head, credits, "Still open" and audit records brought up to date; one new reference. `catalog/openness/D_convex.md` (one line), `/tmp/coord/log/N113.md`, `/tmp/coord/progress/N113.md`, `/tmp/coord/yaml/N113.yaml`, `/tmp/coord/N113_outdated_lines.md` (sentences in other files that are outdated now; not changed). Progress and result unchanged (partial); literature status unchanged.

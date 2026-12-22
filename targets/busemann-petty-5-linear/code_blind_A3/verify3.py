@@ -164,6 +164,57 @@ def verify_corner(x,x0,D0):
         if q1<-1e-6 and q2<-1e-6: good=True; break
     if not good: return False,'Taylor: Hxx %.3f a %.4f l2 %.4f S %s'%(Hxx,a,l2,np.round([S1,S2,S3,S4,S5],2))
     ok,msg=rest(x,r,R,1.,ce,x0,D0); return ok,msg+', r %.4f R %.4f'%(float(r),float(R))
+# ---- one-sided certificates with gamma<0 (sigma>=0 is free; no sign condition on S)
+def Ug(x,rho,D,c,sg,on,ym,fac):
+    i0,Y,S,b=parts(x,rho,D,c,None,on); q=S-I(sg); Y=Y+q.sq()*((b.sq()*fac).inv()); return i0-D*I(sg)+(rho.sq()*ym-1.)*Y.pos()
+def restg(x,r,R,ca,cb,x0,D0,maxcells=600000):
+    ts=x['ts']; cI=I(ca,cb); X,rf,Rf=grid(r,R,ts,60,30,[1-x0,1+x0] if x0>0 else [1.],[D0] if D0>0 else []); r2=iv(r*r); RR=iv(R*R)-r2; ym=iv(1/(r*r)); fac=iv(-4*x['gaF']); tot=0
+    for dep in range(32):
+        out=outside(X,r2,RR,Rf)
+        if x0>0: out=out|((X[:,0]>=1-x0)&(X[:,1]<=1+x0)&(X[:,3]<=D0))
+        X=X[~out]; N=len(X)
+        if N==0: break
+        tot+=N; on=[(X[:,1]<=t)*1. for t in ts]; sg=sigma(x,(X[:,0]+X[:,1])/2,(X[:,2]+X[:,3])/2,(ca+cb)/2,1.,r); G=Ug(x,A(I(X[:,0],X[:,1]),{0:iv(1.)}),A(I(X[:,2],X[:,3]),{1:iv(1.)}),A(cI,{2:iv(1.)}),sg,on,ym,fac); z0=np.zeros(N)
+        md=(G.d[1].hi+z0)<0; mc=(G.d[2].hi+z0)<0; m0=(X[:,0]+X[:,1])/2; m1=np.where(md,X[:,2],(X[:,2]+X[:,3])/2); m2=np.where(mc,ca,(ca+cb)/2)
+        rad=[up(np.maximum(m0-X[:,0],X[:,1]-m0)),np.where(md,0,up(np.maximum(m1-X[:,2],X[:,3]-m1))),np.where(mc,0,up(np.maximum(m2-cI.lo,cI.hi-m2)))]; val=Ug(x,A(I(m0)),A(I(m1)),A(I(m2)),sg,on,ym,fac).v.hi
+        c_=[up(mg(G,k,N)*rad[k]) for k in range(3)]; bound=np.minimum(up(up(up(val+c_[0])+c_[1])+c_[2]),G.v.hi); bad=~(bound<0)
+        if not bad.any(): X=X[:0]; break
+        X=refine(X,c_,bad)
+        if len(X)>maxcells: return False,'too many cells, e.g. '+str(X[0])
+    return len(X)==0,('cells %d'%tot if len(X)==0 else 'open cells %d, e.g. %s'%(len(X),X[0]))
+def prepg(x):
+    x=prep(x); x['ga']=x['gam']; x['gaF']=Fr(x['gam']); assert x['gaF']<0; ok,msg=V.matrices(dict(x),40); return x,ok,msg
+def verify_stripg(x,frac=.05):
+    x,ok,msg=prepg(x)
+    if not ok: return False,msg
+    r,R,end=dims(x); a=float(Fr(x['c1'])-EPS); k=tot=0
+    while a<end:
+        st=frac*(a-1)
+        while True:
+            b=min(end,a+st); ok,msg=restg(x,r,R,a,b,0,0,maxcells=60000)
+            if ok: break
+            st/=2
+            if st<1e-3*(a-1): return False,'c near %.6f: %s'%(a,msg)
+        a=b; k+=1; tot+=int(msg.split()[1])
+    return True,'c-intervals %d, cells %d'%(k,tot)
+def verify_cornerg(x,x0,D0,s0):
+    """near the ball sigma=s0 is constant and Y+(S-s0)^2/(4|gamma|b^2)<0, hence U=I0-s0 D there"""
+    x,ok,msg=prepg(x)
+    if not ok: return False,msg
+    r,R,ce=dims(x); ts=x['ts']; ym=iv(1/(r*r)); fac=iv(-4*x['gaF']); assert max(list(ts)+[0])<1-x0 and s0>=0
+    n0=(1200,6,3); er,eD,ec=np.linspace(1-x0,1+x0,n0[0]+1),np.linspace(0,D0,n0[1]+1),np.linspace(1.,ce,n0[2]+1); ia,ib,ic=[z.ravel() for z in np.meshgrid(*[np.arange(k) for k in n0],indexing='ij')]; on=[None]*len(ts)
+    def f(p,D,c): i0,Y,S,b=parts(x,p,D,c,None,on); q=S-iv(s0); return i0-D*iv(s0),Y+q.sq()*((b.sq()*fac).inv())
+    G,Y=f(H(I(er[ia],er[ia+1]),{0:iv(1.)}),H(I(eD[ib],eD[ib+1]),{1:iv(1.)}),H(I(ec[ic],ec[ic+1]),{2:iv(1.)})); g0=f(H(I(1.),{0:iv(1.)}),H(I(0.),{1:iv(1.)}),H(I(1.),{2:iv(1.)}))[0]
+    if not np.all(Y.v.hi<0): return False,'Y near the ball %.2e'%Y.v.hi.max()
+    assert g0.v.lo<=0<=g0.v.hi and g0.g[0].lo<=0<=g0.g[0].hi
+    ab=lambda k:float(np.max(np.maximum(np.abs(G.h[k].lo),np.abs(G.h[k].hi)))) if k in G.h else 0.; Hxx=float(np.max(G.h[(0,0)].hi)); a=-float(g0.g[1].hi); l2=float(g0.g[2].hi); eta=float(up(ce-1)); S1,S2,S3,S4,S5=ab((0,2)),ab((0,1)),ab((1,1)),ab((1,2)),max(0.,float(np.max(G.h[(2,2)].hi)))
+    if not(Hxx<0 and a>0 and l2<0): return False,'signs Hxx %.4f a %.5f l2 %.5f'%(Hxx,a,l2)
+    good=False
+    for fr in np.linspace(.05,.94,60):
+        th1,th2=-Hxx*fr,-Hxx*(.99-fr); q1=l2+(S1*S1*eta/th1+S5*eta+S4*D0)/2; q2=-a+(S2*S2*D0/th2+S3*D0+S4*eta)/2
+        if q1<-1e-6 and q2<-1e-6: good=True; break
+    if not good: return False,'Taylor: Hxx %.4f a %.5f l2 %.5f S %s'%(Hxx,a,l2,np.round([S1,S2,S3,S4,S5],3))
+    ok,msg=restg(x,r,R,1.,ce,x0,D0); return ok,msg+', r %.4f R %.4f'%(float(r),float(R))
 def _one(x): s=[]; r=verify_box(x,stat=s); return r[0],r[1],sum(s)
 if __name__=='__main__':
     from multiprocessing import Pool

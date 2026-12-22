@@ -182,7 +182,10 @@ def ball(r,lo,hi,comb_,l1,l2,N1,N2,y,X):
 def moments(l1,l2,N1,N2,ki,T,hi):
     """the functions G_i of Section 6"""
     x=X1; x2=x*x; x6=x2*x2*x2; x8=x6*x2; smax=l2.sqrt()/N1; G=[x8-l2*x6,l1*x6-x8,x6-N2,N1-x6]
-    for p,i in zip(PS,ki): a,l=A(T[str(p)][i][0]),A(T[str(p)][i][1]); G.append((x**(6+p)-(a+l*smax)*l2.sqrt()**p*x6)*(1/arb(hi)**p) if p>2 else (a-l*smax)*l1.sqrt()*x6-x6*x)
+    for p,i in zip(PS,ki):
+        a,l=A(T[str(p)][i][0]),A(T[str(p)][i][1])
+        if not (a+l*smax>0 if p>2 else a-l*smax>0): raise SystemExit('moment constant not positive')
+        G.append((x**(6+p)-(a+l*smax)*l2.sqrt()**p*x6)*(1/arb(hi)**p) if p>2 else (a-l*smax)*l1.sqrt()*x6-x6*x)
     return G
 def covering(z):
     """the intervals of lambda cover [1,8/3]; for each of them 1<=N<=lambda^(1/2) gives N-<N<N+, and the cells cover [N-,N+]"""

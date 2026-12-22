@@ -62,3 +62,8 @@ The fourth moment of marginals (kurtosis ≤ 6) gives only nJ ≤ (9/16)(β−1)
 - n = 6: `constructor_A3.md` is frozen (two independent programs). My linear program does not close n = 7 (−0.02 to −0.05), and I do not expect that it will without a new idea.
 - **Lemma 13 (exact, all n), useful for your programme:** t = R y, E y = 0: E t² ≤ (ν₄−ν₆)E[t·y] + ν₄ν₆E y² + (ν₂²+(ν₄−ν₆)ν₂−ν₄ν₆)‖y₂‖², because the multipliers of R change their sign. The term E[t·y(ρ)] can be put into the pointwise inequality, since h ≥ ρ. This is a gain by the factor 5/(n+3).
 - In the semidefinite programme this is a special choice of the cross term 2⟨b−1,σᵀg⟩. The programme can also use that the energy grows with the degree; that is what my method cannot see.
+
+## 7. Added 15:43 PT: everything at the same normal (see `constructor_A2.md`)
+For a solution with |K| = κ_n let h = h(u), x = |∇h(u)| (norm of the boundary point), A = s^{1/(n+1)}, s the density of S_K. **E_wF(ρ,|∇log ρ|²) = E_u[s h x^{−n}F(x,x²/h²−1)]** [proved]. So all relations for ρ and all relations for (a,h) are linear in *one* law on a three-dimensional set.
+Useful for the cell method: (i) the position with (min(ρ,x₀)^{n+2})₂ = 0 exists for every x₀ [proved]; in it far points no longer spoil the degree 2. (ii) Three inequalities of the arithmetic and geometric means (radii of K, curvatures of K, radii of K°) with free test functions [proved].
+For n = 6 the programme closes on a grid for λ̂ = E min(ρ,1.3)⁸ ≥ 1.10 with a few hundred cells [numerical]. Open: λ̂ < 1.10, that is the ball and bodies with a heavy tail.

@@ -182,7 +182,7 @@ and with $V=\E[\rho^{n-1}z]$ and \eqref{eq:norm} we get $V(1+\pi)=1+\E\Psi$.
 \[
 \ell^{-(n-2)}\,\E\Bigl[\rho^{n-2}+\frac4{(n-2)^2}\bigl|\nabla\rho^{(n-2)/2}\bigr|^2\Bigr]\ \le\ 1+\E\Bigl[a^{n+1}\Bigl(\frac1\hb-\hb\Bigr)+\frac2n\bigl(1-\hb^{-n}\bigr)\Bigr]
 \]
-for every solution. Here the left side is exactly a Dirichlet energy. For $n\le5$ this special case is sufficient for a proof of Theorem~\ref{thm:main}, with a shorter computation. We do not carry this out, because for $n=6$ we need other functions $P$.
+for every solution. Here the left side is exactly a Dirichlet energy, so nothing is lost at the points where the boundary is steep. This special case is not used below.
 \end{remark}
 
 \subsection{Isotropic position}\label{ss:position}
@@ -359,7 +359,7 @@ Let $K$ be a body, let $0<y<X$, $\theta=\arccos\frac yX$, and suppose that $\sg\
 \end{lemma}
 
 \begin{proof}
-Let $D=\{\rho>X\}$ and $\mu=\sg(D)>0$. If $w\in D$ and if the angle between $u$ and $w$ is at most $\theta$, then $h(u)\ge\rho(w)\la w,u\ra\ge X\cos\theta=y$. So $\{h\ge y\}$ contains the set of all points with geodesic distance at most $\theta$ from $D$. By L\'evy's isoperimetric inequality on the sphere \cite{FLM77} its measure is at least $\Lambda(\mu,\theta)$. As long as $\beta=\beta(\mu)<\pi-\theta$ we have
+Let $D=\{\rho>X\}$ and $\mu=\sg(D)$. We may assume $\mu>0$. If $w\in D$ and if the angle between $u$ and $w$ is at most $\theta$, then $h(u)\ge\rho(w)\la w,u\ra\ge X\cos\theta=y$. So $\{h\ge y\}$ contains the set of all points with geodesic distance at most $\theta$ from $D$. By L\'evy's isoperimetric inequality on the sphere \cite{FLM77} its measure is at least $\Lambda(\mu,\theta)$. As long as $\beta=\beta(\mu)<\pi-\theta$ we have
 \[
 \frac{\partial\Lambda}{\partial\mu}(\mu,\theta)=\Bigl(\frac{\sin(\beta+\theta)}{\sin\beta}\Bigr)^{n-2}=\bigl(\cos\theta+\cot\beta\,\sin\theta\bigr)^{n-2},
 \]
@@ -376,8 +376,9 @@ We use the lemma as follows. Let $\gamma=\gamma_0+\sum_i\delta_i\one_{[y_i,\inft
 \subsection{Cells and certificates}\label{ss:cert}
 Let $1\le\lambda_a<\lambda_b\le\frac{n+2}3$ and $1\le N_a<N_b$. The \emph{cell} $\mathcal C=(\lambda_a,\lambda_b,N_a,N_b)$ is the set of all isotropic bodies $K\subset\R^n$ with \eqref{P8}, \eqref{eq:norm}, $\lambda\in[\lambda_a,\lambda_b]$ and $N\in[N_a,N_b]$. Put
 \[
-s_a=N_a^{1/n},\quad s_b=N_b^{1/n},\quad r_0=r(\lambda_a),\quad R_0=R(\lambda_b),\quad J=[r_0,R_0],\quad s_{\min}=\max\Bigl(1,\frac{\sqrt{\lambda_a}}{N_b}\Bigr),\quad s_{\max}=\frac{\sqrt{\lambda_b}}{N_a},
+s_a=N_a^{1/n},\quad s_b=N_b^{1/n},\quad r_0=r(\lambda_a),\quad R_0=R(\lambda_b),\quad s_{\min}=\max\Bigl(1,\frac{\sqrt{\lambda_a}}{N_b}\Bigr),\quad s_{\max}=\frac{\sqrt{\lambda_b}}{N_a},
 \]
+$J=[r_0,R_0]$, and
 \begin{equation}\label{eq:hhat}
 \hat h(v)=\Bigl(\frac{\lambda_a}{n+2}\Bigr)^{1/2}\frac{\chi_*(s_{\min}v)}{s_b}\quad(v>0).
 \end{equation}
@@ -589,7 +590,7 @@ n&\nu_2&\nu_4&d_2&4(n+2)&2n+8&\varphi_n&Y_n&M_n&\frac{n+2}3&j\\\hline
 \end{array}
 \]
 
-\emph{Close to the ball.} We use Proposition~\ref{prop:near} with $\lambda_1=1.01$ for $n=5$ and $\lambda_1=1.003$ for $n=6$. Table~\ref{tab:near} contains the free parameters, upper bounds for $N_1$, $b$, $B_Q$, $B_y$, $B_\sigma$ and $\kappa$, and lower bounds for the admissible number $\Lambda$ and for $\vartheta$. (In the table all numbers are rounded; the exact parameters are in the files listed in Section~\ref{ss:files}.) The result is $F(x)\ge\frac14(x-1)^2$ on $J$ in both cases.
+\emph{Close to the ball.} We use Proposition~\ref{prop:near} with $\lambda_1=1.01$ for $n=5$ and $\lambda_1=1.003$ for $n=6$. The numbers in \eqref{eq:nearnumbers} are obtained by certificates for the cell $\mathcal C_1$; for $T_1$ one uses that by Lemma~\ref{lem:iso}(f) and Lemma~\ref{lem:deg2} $\E t^2\le\E\bigl[\nu_4^2\,y^2+(\nu_2^2-\nu_4^2)(y-c'Q)^2\bigr]$. Table~\ref{tab:near} contains the free parameters, upper bounds for $N_1$, $b$, $B_Q$, $B_y$, $B_\sigma$ and $\kappa$, and lower bounds for the admissible number $\Lambda$ and for $\vartheta$. (In the table all numbers are rounded; the exact parameters are in the files listed in Section~\ref{ss:files}.) The result is $F(x)\ge\frac14(x-1)^2$ on $J$ in both cases.
 
 \begin{table}[ht]
 \caption{Bodies close to the ball: Proposition~\ref{prop:near}.}\label{tab:near}
@@ -603,7 +604,7 @@ $6$&$1.003$&$[0.6123,1.8737]$&$1.3$&$0.34$&$0.29$&$0.033$&$0.374$&$8.7184$&$2.01
 \begin{tabular}{c|cccccccc}
 $n$&$N_1\le$&$b\le$&$B_Q\le$&$B_y\le$&$B_\sigma\le$&$\Lambda\ge$&$\kappa\le$&$\vartheta\ge$\\\hline
 $5$&$1.00418$&$0.00180$&$0.0111$&$0.00148$&$0.00148$&$160$&$0.0096$&$0.9962$\\
-$6$&$1.00136$&$0.00066$&$0.0048$&$0.00103$&$0.00150$&$127$&$0.0066$&$0.9939$
+$6$&$1.00136$&$0.00066$&$0.0048$&$0.00103$&$0.00150$&$126$&$0.0066$&$0.9939$
 \end{tabular}
 \end{table}
 
@@ -613,7 +614,7 @@ $6$&$1.00136$&$0.00066$&$0.0048$&$0.00103$&$0.00150$&$127$&$0.0066$&$0.9939$
 \caption{Bodies that are not close to the ball: the numbers of the cells.}\label{tab:cells}
 \begin{tabular}{l|c|c}
 &$n=5$&$n=6$\\\hline
-interval of $\lambda$ that is divided in $\lambda$ and $N$&$[1.01,\,2.1126]$&$[1.003,\,2.4306]$\\
+interval of $\lambda$ with a division in $N$&$[1.01,\,2.1126]$&$[1.003,\,2.4306]$\\
 number of intervals $[\lambda_a,\lambda_b]$ in it&$31$&$51$\\
 number of cells $(\lambda_a,\lambda_b,N_a,N_b)$&$200$&$313$\\
 \quad excluded by (E1)&$36$&$3$\\
@@ -633,11 +634,11 @@ Here is a certificate of the simplest type (E1). Let $n=6$ and $2.6485\le\lambda
 \[
 x^5-1+0.2085\,\bigl(1.4945\,x^6-x^7\bigr)>0\qquad(0.9965\le x\le3.0551),
 \]
-and the mean of the left side for $x=\rho$ is at most $0$. So there is no isotropic body in $\R^6$ with such a $\lambda$; equation \eqref{P8} is not needed here. The certificates of type (E2) and (E3) have the same structure, but $f$ is composed of the functions in Proposition~\ref{prop:cell}, and usually between two and five of the multipliers $\eta_H$ are different from zero.
+and the mean of the left side for $x=\rho$ is at most $0$. So there is no isotropic body in $\R^6$ with such a $\lambda$; equation \eqref{P8} is not needed here. The certificates of type (E2) and (E3) have the same structure, but $f$ is composed of the functions in Proposition~\ref{prop:cell}. In all certificates at most five of the multipliers $\eta_H$ are different from zero.
 \end{remark}
 
 \subsection{What is verified, and how}\label{ss:verify}
-The certificates were found with linear programming in floating point arithmetic. For the proof this is irrelevant. What has to be verified is a finite list of inequalities, and this is done in interval arithmetic: every real number is represented by an interval with end points in double precision, and after every operation the interval is enlarged by at least one unit in the last place on both sides (by eight units for the values of the elementary functions of the C library). The certificate files contain the numbers $\lambda_a,\lambda_b,N_a,N_b$, the free parameters and the multipliers $m_1$, $\eta_H$, $w_{ij}$. All other quantities are computed by the verifying program as described below; for $n=5$ the files also contain proposed values of the constants $m_0$, of $A_p+l_ps_{\max}$ and of the values of $\gamma$, and the program proves that they are admissible.
+The certificates were found with linear programming in floating point arithmetic. For the proof this is irrelevant. What has to be verified is a finite list of inequalities, and this is done in interval arithmetic: every real number is represented by an interval with end points in double precision, and after every operation the interval is enlarged by at least one unit in the last place on both sides (by eight units for the values of $\log$, $\exp$, $\sin$, $\cos$ and $\arccos$ from the C library). The certificate files contain the numbers $\lambda_a,\lambda_b,N_a,N_b$, the free parameters and the multipliers $m_1$, $\eta_H$, $w_{ij}$. All other quantities are computed by the verifying program as described below; for $n=5$ the files also contain proposed values of the constants $m_0$, of $A_p+l_ps_{\max}$ and of the values of $\gamma$, and the program proves that they are admissible.
 
 \emph{(1) The function $\chi_*$.} We take $\theta_i=\frac i{20000}$, $0\le i\le20000$. The integrals $I_j(\theta)$ in \eqref{eq:phichi} are polynomials in $\theta$.
 
@@ -653,7 +654,7 @@ This is \eqref{eq:Hcell} for $P=0$. For $n=6$ the values $0\le\gamma_0\le\gamma_
 \[
 \min\Bigl\{v^{-n-1}\Bigl(M(v)-\gamma_0-\tfrac1n\bigl(1-x_{i+1}^{-n}\bigr)\Bigr):v\in I,\ \hat h(v)\le x_{i+1}\Bigr\}-(1-x_i),
 \]
-diminished, if necessary, to $P_{i-1}$ (so $P$ is nonincreasing). This implies \eqref{eq:Hcell}. If $\gamma$ is of the form $\frac{g_1\xi^2}{1+g_2\xi}$, and also for \eqref{eq:Hball}, the same argument is applied to a fine partition of the range of $x$: on $1+\xi_1\le x\le1+\xi_2$ the function $\gamma$ is replaced by its value at $1+\xi_2$, and $x'=\max(\hat h(v),1+\xi_1)$. For $0\le\xi\le0.02$ we use Lemma~\ref{lem:near11} instead, and for $x\le1$ the inequality \eqref{eq:G}.
+diminished, if necessary, to $P_{i-1}$ (so $P$ is nonincreasing). This implies \eqref{eq:Hcell}. If $\gamma$ is of the form $\frac{g_1\xi^2}{1+g_2\xi}$, and also for \eqref{eq:Hball}, the same argument is applied to a fine partition of the range of $x$: on $1+\xi_1\le x\le1+\xi_2$ the function $\gamma$ is replaced by its value at $1+\xi_2$, and $x'=\max(\hat h(v),1+\xi_1)$. For $0\le\xi\le0.02$ we use Lemma~\ref{lem:near11} instead. For $x\le1$, where $\gamma=0$, the inequality follows from \eqref{eq:G} if $\frac1n\sum_{i=1}^niv^{i-1}\le C$, and for the other $v\in I$ we take $x'=\hat h(v)$.
 
 \emph{(5) The function $g$.} $J$ is divided into intervals of length at most $10^{-4}$, and $[1,R_0/r_0]$ into $1600$ intervals for $v$. On each product of two such intervals the expression in \eqref{eq:g} is bounded from below; here one uses that $k$ is decreasing, that $v\mapsto v-1-k(v^2-1)$ is concave for fixed $k$, and that $P$ is nonincreasing.
 
@@ -664,7 +665,7 @@ diminished, if necessary, to $P_{i-1}$ (so $P$ is nonincreasing). This implies \
 \emph{(8) Covering.} It is checked that the intervals $[\lambda_a,\lambda_b]$ cover $[1,\frac{n+2}3]$, and that for each of them the intervals $[N_a,N_b]$ cover $[N_-,N_+]$.
 
 \subsection{Files}\label{ss:files}
-The directory \texttt{code} that accompanies this paper contains the following files. The program \texttt{verify5.cpp} performs the whole verification for $n=5$, \texttt{verify6.cpp} for $n=6$ and $\lambda\ge1.003$, and \texttt{region6.cpp} for $n=6$ and $\lambda\le1.003$. The certificates are in \texttt{p8\_n5\_certificates.json}, \texttt{p8\_n6\_certificates.json} and \texttt{region\_n6.json}, and three short scripts \texttt{convert5.py}, \texttt{convert6.py}, \texttt{convert\_region6.py} write them in the input format of the programs, without any computation (each double precision number is reproduced exactly). The outputs are \texttt{verify5.txt}, \texttt{verify6.txt} and \texttt{region6.txt}. The verification takes a few seconds for $n=5$ and a few minutes for $n=6$ on one processor. The numbers of intervals in $x$ and $v$ are about $7.5\cdot10^4$ and $7.9\cdot10^6$ for $n=5$, and $2.5\cdot10^7$ and $5.1\cdot10^7$ for $n=6$. The certificates were verified a second time by the independent programs \texttt{verify\_n5.py}, \texttt{verify\_n6.py} and \texttt{verify\_region\_n6.py}, which are written in another language and use other enclosures and other partitions; in these programs only the inequality \eqref{eq:Hcell} is checked in double precision with a safety margin, and not in interval arithmetic. The programs with which the certificates were found are also included. They are not needed for the proof.
+The directory \texttt{code} that accompanies this paper contains the following files. The program \texttt{verify5.cpp} performs the whole verification for $n=5$, \texttt{verify6.cpp} for $n=6$ and $\lambda\ge1.003$, and \texttt{region6.cpp} for $n=6$ and $\lambda\le1.003$. The certificates are in \texttt{p8\_n5\_certificates.json}, \texttt{p8\_n6\_certificates.json} and \texttt{region\_n6.json}, and three short scripts \texttt{convert5.py}, \texttt{convert6.py}, \texttt{convert\_region6.py} write them in the input format of the programs, without any computation (each double precision number is reproduced exactly). The outputs are \texttt{verify5.txt}, \texttt{verify6.txt} and \texttt{region6.txt}. The verification takes less than a minute for $n=5$ and a few minutes for $n=6$ on one processor. The numbers of intervals in $x$ and $v$ are about $7.5\cdot10^4$ and $7.9\cdot10^6$ for $n=5$, and $2.5\cdot10^7$ and $5.1\cdot10^7$ for $n=6$. The certificates were verified a second time by the independent programs \texttt{verify\_n5.py}, \texttt{verify\_n6.py} and \texttt{verify\_region\_n6.py}, which are written in another language and use other enclosures and other partitions; in these programs the inequalities \eqref{eq:Hcell} and \eqref{eq:Hball} are checked only in double precision with a safety margin, and not in interval arithmetic. The programs with which the certificates were found are also included. They are not needed for the proof.
 
 \subsection{Proof of Theorem~\ref{thm:main}}\label{ss:proof}
 Let $n\in\{5,6\}$. As explained in Section~\ref{ss:position}, we have to prove \eqref{eq:claim}. Let $K\subset\R^n$ be an isotropic body with \eqref{P8} and \eqref{eq:norm}. By Lemma~\ref{lem:iso}(c) $1\le\lambda\le\frac{n+2}3$ and $1\le N\le\sqrt\lambda$. If $\lambda\le\lambda_1$, then $K$ belongs to the cell \eqref{eq:cellball}. By the computation the hypotheses of Proposition~\ref{prop:near} are satisfied, so $K$ is the unit ball. If $\lambda\ge\lambda_1$, then $K$ belongs to one of the cells counted in Table~\ref{tab:cells}. But by the computation each of these cells is excluded, so it is empty. This is a contradiction. Hence $K$ is the unit ball.\qed
@@ -854,7 +855,7 @@ The proofs in this paper were generated using Grok Bot using Grok Build.
 
 \bibitem[Sch14]{Sch14} R.~Schneider, \emph{Convex bodies: the Brunn--Minkowski theory}, second expanded edition, Encyclopedia of Mathematics and its Applications, vol.~151, Cambridge University Press, Cambridge, 2014, \href{https://doi.org/10.1017/CBO9781139003858}{doi:10.1017/CBO9781139003858}.
 
-\bibitem[Spe73]{Spe73} E.~Sperner, Jr., \emph{Zur Symmetrisierung von Funktionen auf Sph\"aren}, Math. Z. \textbf{134} (1973), 317--327, \href{https://doi.org/10.1007/BF01214695}{doi:10.1007/BF01214695}.
+\bibitem[Spe73]{Spe73} E.~Sperner, Jr., \emph{Zur Symmetrisierung von Funktionen auf Sph\"aren}, Math. Z. \textbf{134} (1973), no.~4, 317--327, \href{https://doi.org/10.1007/BF01214695}{doi:10.1007/BF01214695}.
 
 \end{thebibliography}
 

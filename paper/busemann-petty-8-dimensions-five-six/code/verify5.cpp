@@ -1,7 +1,7 @@
 // Curated by Paata Ivanisvili
 // Verification of the computation for n = 5: Section 7 of the paper "The eighth Busemann-Petty problem in dimensions five and six".  Input: the output of convert5.py.
 // Everything is done in interval arithmetic with double precision end points: IEEE operations followed by one step outward; log, exp, sin, cos widened by 8 steps.
-// Certificates (5.4) are verified with Taylor forms of second order and bisection.  "(H)" is the inequality (5.6) with P = 0, and (6.3) for the cell near the ball; it is proved
+// Certificates, inequality (5.5), are verified with Taylor forms of second order and bisection.  "(H)" is the inequality (5.7) with P = 0, and (6.2) for the cell near the ball; it is proved
 // for all v = a and all x by bisection in a and the monotonicity of the left side in x; near (1,1) by Lemma 6.4.
 #include <cstdio>
 #include <cmath>
@@ -52,12 +52,12 @@ static void constants(){
   for(int p=1;p<=40;p++)EP[p]=I(3)/I((p+1.0)*(p+3.0));
   for(int k=0;k<8;k++){int p=PC[k];I f(120);for(int i=1;i<=5;i++)f=f/I(p+i);I h=ipow(I(3),p/2);if(p&1)h=h*Sqrt(I(3));CP[k]=I(p+5)/(I(5)*EP[p])*f*h;}
   PHB=I(15)/(I(16)*Sqrt(I(7)));M5=I(8)/(I(3)*Sqrt(I(3)));Y5=I(16)*Sqrt(I(7))/(I(15)*Sqrt(I(12)));}
-// ---- Lemma 6: for tau_i on a grid, a s >= FI[i] implies h/q >= CH[i]
+// ---- Lemma 3.1(e): for theta_i on a grid, a s >= FI[i] implies h/q >= CH[i]
 static vector<double> FI,CH;
 static I Ij(int j,I t){static const int b[5]={1,-4,6,-4,1};I s(0),p(1);for(int i=0;i<5;i++){s=s+I(b[i])*p/I(i+j+1);p=p*t;}return s;}
 static void trap(){int K=20000;double mx=0,cm=0;for(int i=0;i<=K;i++){I t=I(i)/I(K);if(i==K)t=I(1);I a=Ij(0,t),b=Ij(2,t);I f=Sqrt(b/a)/(I(2)*a)/PHB,c=Sqrt(a/b);mx=max(mx,f.b);cm=max(cm,c.a);FI.push_back(mx);CH.push_back(cm);}}
 static double chi(double y){int i=int(upper_bound(FI.begin(),FI.end(),y)-FI.begin())-1;return i>=0?max(CH[i],dn(sqrt(3.0))):dn(sqrt(3.0));}
-// ---- Lemma 8: enclosures of Phi/phi_B and C_p on boxes for beta; I_p^beta increases with beta
+// ---- Lemma 3.2(b): enclosures of Phi/phi_n and C_p on intervals for beta; I_p^beta increases with beta
 static const int NBX=12000;static vector<I> PHX;static vector<I> CX[6];
 static I Ip(int p,double b){I be(b),c=I(1)-be;I s=ipow(be,p+1)/I(p+1);if(b==0)s=I(0);I bin(1),t(0);for(int j=0;j<=p;j++){I f(24);for(int i=1;i<=5;i++)f=f/I(j+i);I u=bin*f*ipow(c,j);if(p-j>0)u=(b==0)?I(0):u*ipow(be,p-j);t=t+u;bin=bin*I(p-j)/I(j+1);}return s+c*t;}
 static void joint(){vector<vector<I>> A(13);for(int p:{0,1,2,3,4,6,8,12})for(int i=0;i<=NBX;i++)A[p].push_back(Ip(p,double(i)/NBX));auto box=[&](int p,int i){return I(A[p][i].a,A[p][i+1].b);};
@@ -66,8 +66,8 @@ static void joint(){vector<vector<I>> A(13);for(int p:{0,1,2,3,4,6,8,12})for(int
 static bool jointok(int k,double K,double s){static map<pair<int,double>,double> seen;auto it=seen.find({k,K});if(it!=seen.end()&&it->second>=s)return true;
   static const double L[6]={6,6,6,14,30,120};int p=PJ[k];double best=1e9;auto val=[&](double l){double A=-1e9;for(int i=0;i<NBX;i++)A=max(A,p>2?(CX[k][i]-I(l)*PHX[i]).b:-(CX[k][i]+I(l)*PHX[i]).a);return (I(A)+I(l)*I(s)).b;};
   double lo=0,hi=L[k];for(int it2=0;it2<40;it2++){double u=lo+(hi-lo)/3,v=hi-(hi-lo)/3;double a=val(u),b=val(v);best=min(best,min(a,b));if(a<b)hi=v;else lo=u;if(best<=(p>2?K:-K))break;}
-  bool ok=best<=(p>2?K:-K);if(ok)seen[{k,K}]=s;else printf("   Lemma 8 constant p=%d K=%.6f s=%.5f: not proved (%.6f)\n",p,K,s,best);return ok;}
-// ---- (4.1)
+  bool ok=best<=(p>2?K:-K);if(ok)seen[{k,K}]=s;else printf("   constant of Lemma 3.2(b), p=%d K=%.6f s=%.5f: not proved (%.6f)\n",p,K,s,best);return ok;}
+// ---- the inequality (H);  Gamma(a,z) = max over x >= z of a^{n+1}(1-x) + (1-x^{-n})/n
 static I Gq(I a){return (I(1)+I(2)*a+I(3)*sq(a)+I(4)*a*sq(a)+I(5)*sq(sq(a)))/I(5);}                              // Gamma <= G = (a-1)^2 Gq(a)
 // proves  Gamma(a, max(kh chi(a sl), x0)) <= C (a-1)^2 - g  for all a in [alo,ahi]
 static bool gam_ok(double Cc,double g,double x0,double alo,double ahi,double sl,double kh){
@@ -78,12 +78,12 @@ static bool gam_ok(double Cc,double g,double x0,double alo,double ahi,double sl,
     if(v-u<1e-9)return false;double m=0.5*(u+v);st.push_back({u,m});st.push_back({m,v});}
   return true;}
 static bool table(double Cc,double g1,double g2,bool steps,const vector<double>&stp,double alo,double ahi,double sl,double kh){
-  if(steps){for(size_t j=0;j<stp.size();j++){if(j&&stp[j]<stp[j-1])return false;if(!gam_ok(Cc,stp[j],j?1+0.02*j-1e-12:0.0,alo,ahi,sl,kh)){printf("   (4.1) step %zu\n",j);return false;}}return true;}
-  if(!(Cc>3&&g1>=0&&g2>=0)||!gam_ok(Cc,0,0,alo,ahi,sl,kh)){printf("   (4.1) without gamma\n");return false;}
-  // (*) C(a-1)^2 - Gamma(a,1+xi) >= xi^2 min(3(1-3/C)-7 xi, (C-3)/(1+xi)^2) for all a > 0, 0 <= xi <= 0.02
-  for(int i=0;i<200;i++){I X(0.0001*i,0.0001*(i+1)+1e-18);I m1=I(3)*(I(1)-I(3)/I(Cc))-I(7)*X,m2=(I(Cc)-I(3))/sq(I(1)+X),g=I(g1)/(I(1)+I(g2)*X);if(!(m1.a>=g.b&&m2.a>=g.b)){printf("   (4.1) small xi\n");return false;}}
+  if(steps){for(size_t j=0;j<stp.size();j++){if(j&&stp[j]<stp[j-1])return false;if(!gam_ok(Cc,stp[j],j?1+0.02*j-1e-12:0.0,alo,ahi,sl,kh)){printf("   (H) step %zu\n",j);return false;}}return true;}
+  if(!(Cc>3&&g1>=0&&g2>=0)||!gam_ok(Cc,0,0,alo,ahi,sl,kh)){printf("   (H) without gamma\n");return false;}
+  // Lemma 6.4: C(a-1)^2 - Gamma(a,1+xi) >= xi^2 min(3(1-3/C)-7 xi, (C-3)/(1+xi)^2) for all a > 0, 0 <= xi <= 0.02
+  for(int i=0;i<200;i++){I X(0.0001*i,0.0001*(i+1)+1e-18);I m1=I(3)*(I(1)-I(3)/I(Cc))-I(7)*X,m2=(I(Cc)-I(3))/sq(I(1)+X),g=I(g1)/(I(1)+I(g2)*X);if(!(m1.a>=g.b&&m2.a>=g.b)){printf("   (H) small xi\n");return false;}}
   double x=0.02;while(x<1.62){double y=x*1.004;I Y(y);double g=(I(g1)*sq(Y)/(I(1)+I(g2)*Y)).b;if(!gam_ok(Cc,g,dn(1+x,2),alo,ahi,sl,kh)){                          // smaller steps where needed
-      bool ok=true;for(int i=0;i<16&&ok;i++){double x1=x+(y-x)*i/16,x2=x+(y-x)*(i+1)/16+1e-15;I Z(x2);ok=gam_ok(Cc,(I(g1)*sq(Z)/(I(1)+I(g2)*Z)).b,dn(1+x1,2),alo,ahi,sl,kh);}if(!ok){printf("   (4.1) xi = %.4f\n",x);return false;}}
+      bool ok=true;for(int i=0;i<16&&ok;i++){double x1=x+(y-x)*i/16,x2=x+(y-x)*(i+1)/16+1e-15;I Z(x2);ok=gam_ok(Cc,(I(g1)*sq(Z)/(I(1)+I(g2)*Z)).b,dn(1+x1,2),alo,ahi,sl,kh);}if(!ok){printf("   (H) xi = %.4f\n",x);return false;}}
     x=y;}
   return true;}
 // ---- cells
@@ -105,7 +105,7 @@ struct Cell{double r,R;I la,lb,Na,Nb,r0,w1;V K;
 static T one(){return C(I(1));}
 static T Uf(I x,I c,I k){T y=mono(x,4)-one(),z=y-c*(mono(x,7)-one())-C(k);return I(1)/I(64)*sq(y)+I(3)/I(64)*sq(z);}   // nu_4^2 = 1/64, nu_2^2 - nu_4^2 = 1/16 - 1/64 = 3/64
 int main(){
-  constants();trap();joint();printf("c_p:");for(int k=0;k<8;k++)printf(" %.6g",CP[k].b);printf("; M_5 = %.9f, Y_5 = %.9f, phi_B = %.9f; Lemma 6: chi up to %.6f, phi/phi_B up to %.6f\n",M5.b,Y5.a,PHB.a,CH.back(),FI.back());
+  constants();trap();joint();printf("c_p:");for(int k=0;k<8;k++)printf(" %.6g",CP[k].b);printf("; M_5 = %.9f, Y_5 = %.9f, phi_n = %.9f; Lemma 3.1(e): chi up to %.6f, phi/phi_n up to %.6f\n",M5.b,Y5.a,PHB.a,CH.back(),FI.back());
   string tag,ty;long good=0,tot=0;map<pair<double,double>,vector<pair<double,double>>> cov;map<pair<double,double>,double> top;map<pair<double,double>,bool> full;double minF=9;int nF=0,nD=0,nE=0;bool all=true;
   while(cin>>tag){cin>>ty;double la=rd(),lb=rd(),Na=rd(),Nb=rd();V K;double k0=rd();if(k0!=-1){K.push_back(k0);for(int i=0;i<5;i++)K.push_back(rd());}
     Cell q(la,lb,Na,Nb,K);pair<double,double> key(la,lb);bool ok=true;tot++;double smax=(Sqrt(q.lb)/q.Na).b;
@@ -138,7 +138,7 @@ int main(){
                   -I(Cc)*((I(1)+E1)*(C(I(1)/I(64)*sq(y0)+I(3)/I(64)*(I(1)+E)*sq(y0-ccq*Q0))+(I(3)/I(64)*k1*sq(ccq))*Qf)+((I(1)+I(1)/E1)*I(kf))*yf)+gm-vol-I(kap)*sq(mono(x,1)-one());};
           double ms=1e9;for(int i=0;i<80;i++){I X(0.96+0.001*i-1e-12,0.961+0.001*i+1e-12);ms=min(ms,Fn(X).s.a);}T f1=Fn(I(1));
           bool o4=ms>0&&f1.v.a<=0&&f1.v.b>=0&&f1.d.a<=0&&f1.d.b>=0&&positive(Fn,q.r,0.961,"F small x")&&positive(Fn,1.039,x0,"F middle");bool o5=positive(Ff,x0,q.R,"F far");
-          printf("region I, lambda <= %.4g: B_Q %.5f, B_y %.6f, B_sigma %.6f (%s); v (%s); (4.1) with C' = %.4f (%s); Lambda >= %.1f, kappa_f <= %.5f, theta >= %.5f; range [%.5f,%.5f]; (F-(x-1)^2/4)''/2 >= %.3f near 1, F > (x-1)^2/4 elsewhere (%s), far (%s)\n",lb,BQ.b,By.b,Bs.b,o1?"ok":"NO",o2?"ok":"NO",Cc,o3?"ok":"NO",Lam.a,kf,th.a,q.r,q.R,ms,o4?"ok":"NO",o5?"ok":"NO");
+          printf("region I, lambda <= %.4g: B_Q %.5f, B_y %.6f, B_sigma %.6f (%s); v (%s); (H) with C' = %.4f (%s); Lambda >= %.1f, kappa_f <= %.5f, theta >= %.5f; range [%.5f,%.5f]; (F-(x-1)^2/4)''/2 >= %.3f near 1, F > (x-1)^2/4 elsewhere (%s), far (%s)\n",lb,BQ.b,By.b,Bs.b,o1?"ok":"NO",o2?"ok":"NO",Cc,o3?"ok":"NO",Lam.a,kf,th.a,q.r,q.R,ms,o4?"ok":"NO",o5?"ok":"NO");
           ok=ok&&o1&&o2&&o3&&o4&&o5;full[key]=true;}
         else{
           double Cc=rd(),g1=rd(),g2=rd();bool steps=rd()>0;int ns=int(rd());V st;while(ns--)st.push_back(rd());V Tp;for(int i=0;i<4;i++)Tp.push_back(rd());Cert cT=rc();double Dp0=rd(),Dp1=rd();string s;cin>>s;bool hasD=s!="none";Cert cD;if(hasD){cD.m0=stod(s);cD.m1=rd();int k=int(rd());while(k--)cD.e.push_back(rd());}

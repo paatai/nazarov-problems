@@ -61,12 +61,12 @@ static I hp(I x,int p){I r=ipow(x,p/2);return (p&1)?r*Sqrt(x):r;}               
 static I ep(int p){return ghalf(p+1)*ghalf(n)/(ghalf(1)*ghalf(n+p));}
 static I CP[8],PHB,MN,YN;static const I NU2=I(1)/I(25),NU4=I(9)/I(1225);                                                          // (1/5)^2, (3/35)^2
 static void constants(){PHB=kap(n-1)/kap(n)/Sqrt(I(n+2));MN=I(n)/Sqrt(I(2*(n+1)*(n+2)))/PHB;YN=I(1)/Sqrt(I(12))/PHB;for(int k=0;k<8;k++){int p=PC[k];I f(1);for(int i=1;i<=n;i++)f=f*I(i)/I(p+i);CP[k]=I(n+p)/(I(n)*ep(p))*f*hp(I(n+1)/I(2),p);}}
-// ---- (F6): a s >= FI[i] implies h/q >= CH[i]
+// ---- Lemma 3.1(e): a s >= FI[i] implies h/q >= CH[i]
 static V FI,CH;static double R3;
 static I Ij(int j,I t){I s(0),p(1),b(1);for(int i=0;i<=m;i++){s=s+b*p/I(i+j+1);p=p*t;b=-(b*I(m-i)/I(i+1));}return s;}
 static void trap(){R3=dn(dn(sqrt(3.0)));int K=20000;double mx=0,cm=R3;for(int i=0;i<=K;i++){I t=i==K?I(1):I(i)/I(K),a=Ij(0,t),b=Ij(2,t),f=Sqrt(b/a)/(I(2)*a)/PHB,c=Sqrt(a/b);mx=max(mx,f.b);cm=max(cm,c.a);FI.push_back(mx);CH.push_back(cm);}}
 static double chi(double y){int i=int(upper_bound(FI.begin(),FI.end(),y)-FI.begin())-1;return i>=0?CH[i]:R3;}
-// ---- (F4), constants A_p + l_p s: enclosures of Phi/phi_B and C_p on boxes for beta (I_p^beta increases with beta)
+// ---- Lemma 3.2(b), constants A_p + l_p s: enclosures of Phi/phi_n and C_p on intervals for beta (I_p^beta increases with beta)
 static const int NBX=16000;static vector<I> PHX,CX[6];
 static I Jp(int p,double b){I be(b),c=I(1)-be,s=b==0?I(0):ipow(be,p+1)/I(p+1),t(0),bin(1);for(int j=0;j<=p;j++){I f(1);for(int i=1;i<=m;i++)f=f*I(i)/I(j+i);f=f/I(j+n);I u=bin*f*ipow(c,j);if(p-j>0)u=b==0?I(0):u*ipow(be,p-j);t=t+u;bin=bin*I(p-j)/I(j+1);}return s+c*t;}
 static void joint(){map<int,vector<I>> A;for(int p:{0,1,2,3,4,6,8,12})for(int i=0;i<=NBX;i++)A[p].push_back(Jp(p,double(i)/NBX));auto bx=[&](int p,int i){return I(A[p][i].a,A[p][i+1].b);};
@@ -104,7 +104,7 @@ static double bound(const Cell&q,const Cert&c,const Po&f,double tol,const vector
   Fun F;F.q=&q;Po p=f;add(p,q.comb(c),I(-1));F.P=Pl(p);F.w=w;F.lin=lin;F.sqc=sqc;F.caps=caps;return sup(F,pc?*pc:pieces(q.r,q.R,64),tol,NB,goal);}
 #ifndef PART_OF_REGION
 int main(){
-  constants();trap();joint();printf("n = 6: phi_B = %.9f, M_6 = %.9f, Y_6 = %.9f; c_p:",PHB.a,MN.b,YN.a);for(int k=0;k<8;k++)printf(" %.6g",CP[k].b);printf("; chi_* up to %.6f, phi/phi_B up to %.6f; constants of Lemma 8 at s = 1: ",CH.back(),FI.back());for(int k=0;k<6;k++)printf(" %.5f",PJ[k]>2?jc(k,1.0):-jc(k,1.0));printf("\n");
+  constants();trap();joint();printf("n = 6: phi_n = %.9f, M_6 = %.9f, Y_6 = %.9f; c_p:",PHB.a,MN.b,YN.a);for(int k=0;k<8;k++)printf(" %.6g",CP[k].b);printf("; chi_* up to %.6f, phi/phi_n up to %.6f; constants of Lemma 3.2(b) at s = 1: ",CH.back(),FI.back());for(int k=0;k<6;k++)printf(" %.5f",PJ[k]>2?jc(k,1.0):-jc(k,1.0));printf("\n");
   string tag,ty;long tot=0,good=0,nE=0,nD=0,nF=0,nBr=0;double minF=9,minD=9;typedef pair<double,double> K2;map<K2,vector<K2>> cov;map<K2,K2> rng;map<K2,bool> full;
   while(cin>>tag){cin>>ty;int num=int(rd());double la=rd(),lb=rd(),Na=rd(),Nb=rd(),rr=rd();Cell q(la,lb,Na,Nb,rr);K2 key(la,lb);bool ok=true;tot++;Po xn;xn[n]=I(1);Po mxn;mxn[n]=I(-1);Po zero;
     if(ty=="range"){Cert c1=rc(),c0=rc();double N1=min(bound(q,c1,xn,1e-9),q.Nb),N0=max(1.0,-bound(q,c0,mxn,1e-9));if(Na!=1.0||Nb<q.Nb)ok=false;if(ok)rng[key]={N0,N1};good+=ok;continue;}
@@ -112,7 +112,7 @@ int main(){
     double dl=rd(),be=rd(),Cc=rd(),c=rd(),k=rd(),c2=rd(),k2=rd();if(!(dl>=0&&Cc>=0))die("majorant");Cert cN=rc(),cb=rc(),cbp=rc();vector<Cert> cS[2];for(int i=0;i<2;i++){int z=int(rd());while(z--)cS[i].push_back(rc());}
     int nl=int(rd());bool broad=nl>=0;map<int,pair<double,Cert>> lev;for(int i=0;i<nl;i++){int j=int(rd());double X=rd();lev[j]={X,rc()};}Cert cT=rc();vector<Wt> wT=rw();Cert cD=rc();string s;cin>>s;double th=0,w0=0,N0=0;Cert cF;vector<Wt> wF;bool hasF=s=="F";if(hasF){th=rd();w0=rd();N0=rd();cF=rc();wF=rw();}
     double N1=min(bound(q,cN,xn,1e-9),q.Nb);
-    // ---- tables: gamma_j and P for (H), a in [alo, ahi]
+    // ---- tables: gamma_j and P for the inequality (H), that is (5.7), a = v in [alo, ahi]
     double alo=(YN/I(q.smax)).a,ahi=min(MN.b,(MN*I(N1)/Sqrt(I(la))).b);Po M;M[0]=I(dl)-I(be)+I(Cc);M[1]=I(be)-I(2)*I(Cc);M[2]=I(Cc);
     auto Hh=[&](double a){return dn(q.kh*chi(dn(a*q.smin)));};V gam(61);
     for(int j=0;j<=60;j++){double yj=j?1+0.02*j:0;auto f=[&](I x,I X){double z=max(Hh(X.a),yj);Po p;for(auto&t:M)p[t.first]=-t.second;I Z(z);if(dn(X.a*z)>=1){add(p,n+1,I(1)-Z);add(p,0,(I(1)-I(1)/ipow(Z,n))/I(n));}                      // Gamma(a,z) for a z >= 1
@@ -135,7 +135,7 @@ int main(){
     auto gplain=[&](double x){double g=gam[0];for(int j=1;j<=60;j++)if(x>=Bj[j])g=gam[j];return g;};
     sort(brk.begin(),brk.end());brk.erase(unique(brk.begin(),brk.end()),brk.end());vector<Pc> pT;double c0T=0;vector<pair<double,double>> JT;if(broad)JT=steps(wT,1.0,c0T);for(size_t i=0;i+1<brk.size();i++)for(auto&w:pieces(brk[i],brk[i+1],4))pT.push_back({w.a,w.b,broad?-dn(c0T+gl(JT,brk[i])):-gplain(brk[i])});
     I th4=NU2-NU4;Po y2;add(y2,2*m,I(1));add(y2,m,I(-2));add(y2,0,I(1));Po fT;add(fT,y2,I(Cc)*NU4);add(fT,0,I(dl));double Tt=bound(q,cT,fT,1e-10,&pT,false,I(0),I(0),{Cap{(I(Cc)*th4).b,FS[1],false,Pl(gy)}});
-    // ---- Lemma 10: lower bounds of x^{n-1} g(x) on a grid
+    // ---- Lemma 4.1: lower bounds of x^{n-1} g(x) on a grid
     V nd=brk;int KX=int((q.R-q.r)/1.0e-4)+1;for(int i=1;i<KX;i++)nd.push_back(q.r+(q.R-q.r)*i/KX);sort(nd.begin(),nd.end());nd.erase(unique(nd.begin(),nd.end()),nd.end());int LS=1600;V S(LS+1);double sm=up(up(q.R/q.r));for(int l=0;l<=LS;l++){double t=double(l)/LS;S[l]=l<LS?1+t*sqrt(t)*(sm-1):sm;}
     V zg(nd.size()-1);double dx=(1-x0)/NP;for(size_t i=0;i+1<nd.size();i++){double u=nd[i],v=nd[i+1],kk=up((I(q.r1)/(I(q.r1)+I(u))).b),sl=up(v/q.r),vs=up(v/q.sa),g=9,c1=0;for(int l=0;l<LS&&S[l]<=sl;l++){double s1=S[l],s2=S[l+1],cc=(s2-1)-kk*(s2*s2-1);double z=up(vs/s1),pz=0;if(z<=1){int t=int((z-x0)/dx);t=max(0,min(NP-1,t));while(t<NP-1&&xs[t+1]<z)t++;pz=P[t];}
         double val=min(c1,cc)+s1*pz;if(val<g)g=val;c1=cc;}g-=1e-12;/* rounding: a few operations with terms below 200 */zg[i]=g>=0?(I(g)*ipow(I(u),m)).a:(I(g)*ipow(I(v),m)).a;}
