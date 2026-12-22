@@ -136,7 +136,7 @@ For $n=1$ there is also a derivation of \eqref{eq:sharp} from a single applicati
 (2) \emph{Earlier work.} The question whether \eqref{eq:sharp} can be derived from \eqref{eq:lc} is studied in \cite{DL}. There it is shown that averages of the inequalities \eqref{eq:lc} for liftings of $A$ give nothing better than \eqref{eq:lc}; the proof is an application of Jensen's inequality. Theorem~\ref{thm:pairs} covers all combinations of these inequalities, and Theorem~\ref{thm:sharpop} also covers applications to other sets. Theorems~\ref{thm:pairs} and~\ref{thm:sharpop} are new as far as we know.
 
 \subsection{Idea of the proof of Theorem~\ref{thm:pairs}}\label{ss:idea}
-Let $n=1$ and $D=(0,u)$. We first look for a function $\alpha$ with values in $[0,1]$ in place of the set $A$, with $\alpha=1$ on $D$. An average of the indicator functions of intervals $(0,Y)$, where $Y$ is a random variable with values in $(u,1)$, gives such a function, $\alpha(r)=\Pb(Y>r)$. For a density $f$ with $F(x)=\int_0^xf$ the desired inequality becomes $\E F(Y)\ge F(u)^\delta F(1)^{1-\delta}$. Two facts lead to the right law of $Y$. First, the geometric mean of two numbers is related to their harmonic means: if $T$ has the beta distribution with parameters $\delta$ and $1-\delta$, then $\E[(Ta+(1-T)b)^{-1}]=a^{-\delta}b^{-(1-\delta)}$. Second, for a log-concave function $f$ the function $x/F(x)$ is convex. We then replace $\alpha$ by the indicator function of a set, by dividing $(u,1)$ into short intervals that accumulate at $u$. The general case follows by projection to a line and by localization.
+Let $n=1$ and $D=(0,u)$. We first look for a function $\alpha$ with values in $[0,1]$ in place of the set $A$, with $\alpha=1$ on $D$. An average of the indicator functions of intervals $(0,Y)$, where $Y$ is a random variable with values in $(u,1)$, gives such a function, $\alpha(r)=\Pb(Y>r)$. For a density $f$ with $F(x)=\int_0^xf$ the desired inequality becomes $\E F(Y)\ge F(u)^\delta F(1)^{1-\delta}$. Two facts about harmonic means lead to the right law of $Y$. First, if $T$ has the beta distribution with parameters $\delta$ and $1-\delta$, then the harmonic mean of $a$ and $b$ with the random weights $T$ and $1-T$ has the expectation $a^\delta b^{1-\delta}$. Second, for a log-concave function $f$ the value of $F$ at a harmonic mean of $u$ and $1$ is at least the harmonic mean of $F(u)$ and $F(1)$ with the same weights. So we take for $Y$ the harmonic mean of $u$ and $1$ with the weights $T$ and $1-T$. We then replace $\alpha$ by the indicator function of a set, by dividing $(u,1)$ into short intervals that accumulate at $u$. The general case follows by projection to a line and by localization.
 
 \section{Preliminaries}\label{sec:prelim}
 
@@ -165,13 +165,16 @@ The function $f=\one_D-w$ is upper semicontinuous, and $\mu\in\cP_f$. The functi
 In this section $\delta$ and $u$ are fixed numbers in $(0,1)$.
 
 \begin{lemma}\label{lem:beta}
-Let $T$ have the beta distribution with parameters $\delta$ and $1-\delta$, that is, the density $\frac{\sin\pi\delta}\pi\,t^{\delta-1}(1-t)^{-\delta}$ on $(0,1)$. Then $\E\bigl[(Ta+(1-T)b)^{-1}\bigr]=a^{-\delta}b^{-(1-\delta)}$ for all $a,b>0$.
+Let $T$ have the beta distribution with parameters $\delta$ and $1-\delta$, that is, the density $\frac{\sin\pi\delta}\pi\,t^{\delta-1}(1-t)^{-\delta}$ on $(0,1)$. Then for all $a,b>0$
+\[
+\E\Bigl[\Bigl(\frac Ta+\frac{1-T}b\Bigr)^{-1}\Bigr]=a^\delta b^{1-\delta}.
+\]
 \end{lemma}
 
 \begin{proof}
-With $t=\frac v{1+v}$ and then $v=\frac baw$ we get
+With $t=\frac v{1+v}$ and then $v=\frac abw$ we get
 \[
-\int_0^1\frac{t^{\delta-1}(1-t)^{-\delta}}{ta+(1-t)b}\dd t=\int_0^\infty\frac{v^{\delta-1}}{va+b}\dd v=a^{-\delta}b^{\delta-1}\int_0^\infty\frac{w^{\delta-1}}{1+w}\dd w=\frac\pi{\sin\pi\delta}\,a^{-\delta}b^{\delta-1}.\qedhere
+\int_0^1\frac{t^{\delta-1}(1-t)^{-\delta}}{\frac ta+\frac{1-t}b}\dd t=\int_0^\infty\frac{v^{\delta-1}}{\frac va+\frac1b}\dd v=a^\delta b^{1-\delta}\int_0^\infty\frac{w^{\delta-1}}{1+w}\dd w=\frac\pi{\sin\pi\delta}\,a^\delta b^{1-\delta}.\qedhere
 \]
 \end{proof}
 
@@ -190,18 +193,15 @@ Since $f$ is log-concave, $f(r)\le f_0(r)=f(x)e^{k(r-x)}$ for $0<r<1$. Hence $0<
 \end{proof}
 
 \begin{proposition}\label{prop:Y}
-Let $Y$ be a random variable with the density
-\[
-q(y)=\frac{\sin\pi\delta}\pi\cdot\frac{u^\delta}{y\,(y-u)^\delta\,(1-y)^{1-\delta}},\qquad u<y<1.
-\]
-Then $q$ is a probability density, $\E Y=u^\delta$, and $\E F(Y)\ge F(u)^\delta F(1)^{1-\delta}$ for every function $F$ as in Lemma~\textup{\ref{lem:convex}}.
+Let $T$ be as in Lemma~\textup{\ref{lem:beta}}, and let $Y=\bigl(\frac Tu+1-T\bigr)^{-1}$. Then $u<Y<1$, $\E Y=u^\delta$, and $\E F(Y)\ge F(u)^\delta F(1)^{1-\delta}$ for every function $F$ as in Lemma~\textup{\ref{lem:convex}}.
 \end{proposition}
 
 \begin{proof}
-Let $T$ be as in Lemma~\ref{lem:beta} and $X=Tu+1-T$. Then $X$ has the density $\frac{\sin\pi\delta}\pi(y-u)^{-\delta}(1-y)^{\delta-1}$ on $(u,1)$. Therefore $\int gq=u^\delta\,\E[g(X)/X]$ for every bounded Borel function $g$. For $g=1$ this is $1$, by Lemma~\ref{lem:beta} with $a=u$ and $b=1$, and for $g(y)=y$ it is $u^\delta$. Let $F$ and $h$ be as in Lemma~\ref{lem:convex}. We may assume that $F(u)>0$. Then $h$ is convex on $[u,1]$, so $h(X)\le Th(u)+(1-T)h(1)$, and Lemma~\ref{lem:beta} gives
+The first statement is clear, and the second one is Lemma~\ref{lem:beta} with $a=u$ and $b=1$. For the third one let $F(u)>0$, and let $h$ be as in Lemma~\ref{lem:convex}. Since $h$ is convex on $[u,1]$, the function $\rho\mapsto\rho\,h(1/\rho)=1/F(1/\rho)$ is convex on $[1,1/u]$. Hence
 \[
-\E F(Y)=u^\delta\,\E\Bigl[\frac1{h(X)}\Bigr]\ge u^\delta\,\E\Bigl[\frac1{Th(u)+(1-T)h(1)}\Bigr]=u^\delta h(u)^{-\delta}h(1)^{-(1-\delta)}=F(u)^\delta F(1)^{1-\delta}.\qedhere
+\frac1{F(Y)}\ \le\ \frac T{F(u)}+\frac{1-T}{F(1)},
 \]
+and Lemma~\ref{lem:beta} with $a=F(u)$ and $b=F(1)$ gives $\E F(Y)\ge F(u)^\delta F(1)^{1-\delta}$.
 \end{proof}
 
 Let $\beta(r)=\Pb(Y\le r)$ and $\alpha=1-\beta$ on $(0,1)$. By Fubini's theorem Proposition~\ref{prop:Y} says that
@@ -213,7 +213,7 @@ for every integrable log-concave function $f:(0,1)\to[0,\infty)$. So $\alpha$, w
 \section{Proof of Theorem~\ref{thm:pairs}}\label{sec:pairs}
 
 \subsection{The sets in dimension one}\label{ss:sets}
-Let $u,\delta\in(0,1)$ and $0<\delta'<\delta$. From now on $\alpha$ and $\beta=1-\alpha$ are the functions of Section~\ref{sec:extremal} for $\delta'$ instead of $\delta$. So $\beta=0$ on $(0,u]$, $\beta$ is continuous and nondecreasing, and $0<\beta<1$ on $(u,1)$. Let $M\ge4$ be an integer, and for $j\ge0$ let
+Let $u,\delta\in(0,1)$ and $0<\delta'<\delta$. From now on $\alpha$ and $\beta=1-\alpha$ are the functions of Section~\ref{sec:extremal} for $\delta'$ instead of $\delta$. So $\beta=0$ on $(0,u]$, $\beta$ is continuous and nondecreasing, and $0<\beta<1$ on $(u,1)$, because $Y$ is a continuous decreasing function of $T$ with the range $(u,1)$. Let $M\ge4$ be an integer, and for $j\ge0$ let
 \[
 r_j=u+(1-u)\bigl(1-\tfrac1M\bigr)^j,\qquad I_j=(r_{j+1},r_j],\qquad\ell_j=r_j-r_{j+1}=\frac{r_j-u}M,\qquad\beta_j=\beta(r_{j+1}).
 \]
@@ -260,7 +260,7 @@ As $\int_0^ze^{sx}\dd x\le e^{sz}/s$, we obtain
 \[
 \nu(A)\ \ge\ s\,e^{-sz}\cdot\alpha(r_1)\,\frac{z-u}{2M}\cdot e^{sr_{k+2}}\ \ge\ \alpha(r_1)\,\frac L{2M}\,e^{-4L/M}\ \ge\ \frac{\alpha(r_1)}{2\sqrt M}\,e^{-4L/M}.
 \]
-With $X=Tu+1-T$ as in the proof of Proposition~\ref{prop:Y}, for $\delta'$, we have $X>r_1$ if and only if $T<\frac1M$. Hence $\alpha(r_1)=u^{\delta'}\E[X^{-1}\one_{\{X>r_1\}}]\ge u^{\delta'}\Pb(T<\frac1M)\ge c\,M^{-\delta'}$, where $c>0$ depends only on $u$ and $\delta'$. So for large $M$ we have $\alpha(r_1)/(2\sqrt M)\ge e^{-\delta\sqrt M/2}\ge e^{-\delta L/2}$ and $e^{-4L/M}\ge e^{-\delta L/2}$, and therefore $\nu(A)\ge e^{-\delta L}\ge v^\delta$.
+Here $\alpha(r_1)=\Pb(Y>r_1)$, where $Y$ belongs to $\delta'$, and since $1-r_1=(1-u)/M$, we have $Y>r_1$ if and only if $T<\frac u{r_1M}$. Hence $\alpha(r_1)\ge\Pb(T<\frac uM)\ge c\,M^{-\delta'}$, where $c>0$ depends only on $u$ and $\delta'$. So for large $M$ we have $\alpha(r_1)/(2\sqrt M)\ge e^{-\delta\sqrt M/2}\ge e^{-\delta L/2}$ and $e^{-4L/M}\ge e^{-\delta L/2}$, and therefore $\nu(A)\ge e^{-\delta L}\ge v^\delta$.
 \end{proof}
 
 \subsection{All log-concave measures in dimension one}\label{ss:alllc}

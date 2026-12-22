@@ -531,3 +531,15 @@ sequence $\alpha$ of Theorem~10. The failure of necessity, the Jacobi version, t
 ## 12. Disclosure
 
 While looking for recorded material I opened `targets/jacobi-higher-order-criterion/blind_statements_A.md` by mistake (the statements file of another target, on the edge weight (2−x)⁴: a criterion under a differences condition in ℓ⁶ and an energy of KdV type). Nothing from it is used here.
+
+---
+
+## Errata after the audit (22 December 2026)
+
+The text above is the audited version (md5 ffc2c7d5a1b1d428d22d4e65e5280f51); only this section was added. No statement and no proof of Theorems 1–3, Lemmas 1–4, Proposition 5 and Corollaries 1, 2 changes. The fixes are those of `audit_hostile_A.md`, Section 1. They concern the proposed sheet text of Section 11, the title, one remark and the credits; they are applied on the sheet N149 (Theorems 10 and 11 there).
+
+- **F1** (title, first lines, Section 11 (A)). The natural criterion (1.2) is *in general* false for interior zeros of multiplicity 6, for example for A = (x−√2)⁶. It is not false for every such A: if the only zero of A in [−2,2] is 0, 1 or −1, with multiplicity 6, then (1.2) is the right condition in the class of Theorem 3 (Remark (ii) in 1.3).
+- **F2** (Section 11 (A), (D)). The criterion (C) is a condition on the Verblunsky coefficients α of the measure on the circle, for matrices J = J(α), so with spectrum [−2,2]; it is not a condition on p_n, q_n. It is proved only for α of bounded variation modulo a period; for all α → 0 it is Conjecture C. A formulation in terms of p_n and q_n remains open.
+- **F3** (Section 9, Section 11 (E)). The mechanism was foreseen by M. Lukic. In the introduction of Constr. Approx. 38 (2013) he writes that he is not confident that the modified conjecture is true: for α ∈ ℓ^p, p > 3, of generalised bounded variation, combinations φ_a+φ_b−φ_c of critical phases can be new exceptional points (Comm. Math. Phys. 306 (2011), Theorem 1.1; also Krüger), and for large multiplicities this could contradict the conjecture. Yan's preprint refutes only the implication "decomposition ⇒ finite integral".
+- **F4** (Remark (iii) in 1.3, last paragraph of Section 11 (B)). For multiplicities larger than 6 it is not enough to continue the normal form to higher odd orders. Example (audit): A = x²(x−√2)⁸, α_n = 2c_n cos(πn/4) − c_n³cos(3πn/4) + 2e_n cos(πn/2), c_n = c_0(n+1)^{−s}, e_n = e_0(n+1)^{−t}, s > 1/10, t > 1/4, 4s+2t ≤ 1. Then (C) holds, but the gap at the critical energy 0 has length about 8e_n and is shifted by about 4√2c_n², so that Λ_A(J(α)) = ∞. So the conditions on the pieces β^{(k)} have to change too. The sheet only says that no precise conjecture is known for larger multiplicities.
+- **F5** (Section 9). Yan's sequence becomes the sequence α of Theorem 1 after a rotation by −π/4 *and multiplication by the constant* e^{iπ/4}, which does not affect the finiteness of the integral.

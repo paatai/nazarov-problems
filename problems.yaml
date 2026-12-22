@@ -6339,6 +6339,7 @@ problems:
   - entropy flux
   - heteroclinic orbits
   recorded: '2026-12-22 05:49 PT'
+  recorded_commit: '8e2396c5'
 - id: N184
   slug: busemann-petty-problem-in-4
   title: Busemann–Petty problem in ℝ^4
