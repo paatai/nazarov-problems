@@ -32,8 +32,13 @@
 \textbf{Source:} A.~Logunov, E.~Malinnikova, N.~Nadirashvili, F.~Nazarov, \emph{The Landis conjecture on exponential
 decay}, Invent.\ Math.\ \textbf{241} (2025), no.~2, 465--508; arXiv:2007.07034, DOI~10.1007/s00222-025-01340-1; \S1
 ``The main result'', before and after Theorem~1.1 (pp.~1--2 of the arXiv v1 PDF).\\
-\textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Literature status:} SOLVED (preprint), in the negative: Kukavica and Xu \cite[Theorem~4]{KX26} (see Section~\ref{sec:prev}). The
+exponential form of the conjecture, with decay $e^{-C|x|}$ and a large constant $C$, is \emph{false} for real potentials in the plane. The weak
+form, with decay $e^{-|x|^{1+\varepsilon}}$, is \emph{true} for real potentials in the plane; it is contained in Theorem~1.1 of Logunov,
+Malinnikova, Nadirashvili and Nazarov \cite{LMNN25}.\\
+\textbf{Our progress:} found already solved in the literature \cite{KX26} (proof checked independently twice by this project). A verified remark
+of this project stays on this sheet: for potentials of the form $V_1(x_1)+V_2(x_2)$ the exponential form is true --- see the section \emph{Our
+progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -68,7 +73,8 @@ $\Delta u+Vu=0$ on $\R^2$, and $|u(x)|\le\exp(-C|x|)$ for all large $|x|$, then 
 \end{conjecture*}
 \noindent By the example above the exponential rate would be sharp. Theorem~1.1 proves the statement with
 $\exp(-C|x|\log^{1/2}|x|)$, so the question is whether the factor $\sqrt{\log|x|}$ can be removed. (If $V$ is real, the
-real and imaginary parts of a complex solution are again solutions, so real-valuedness of $u$ is no restriction.)
+real and imaginary parts of a complex solution are again solutions, so real-valuedness of $u$ is no restriction.) The answer is no: the
+conjecture in this form is false for every $C$, see Section~\ref{sec:prev}.
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
@@ -77,25 +83,56 @@ $u\equiv0$; this proves the weak form in the plane) and its local version, Theor
 \exp(-CR\log^{3/2}R)$ for $|x_0|=R/2$, improving Bourgain--Kenig's $\exp(-CR^{4/3}\log R)$ \cite{BK05}. Earlier results
 required sign or decay assumptions on $V$ (e.g.\ Kenig--Silvestre--Wang \cite{KSW15}). Le Balc'h--Souza \cite{LS26}
 extend LMNN-type estimates to equations with bounded real drifts; see the survey \cite{FSR26}.
-\item \emph{Claimed counterexample} (the reason for the status UNCLEAR): Kukavica and Xu \cite{KX26} (arXiv v1 of
-25 Nov 2026), Theorem (Decay at infinity): ``There exist real $u,V\in C^\infty(\R^2)$ satisfying $\Delta u=Vu$ on $\R^2$,
-with $u(0)=\|u\|_\infty=1$ and $\|V\|_\infty\le1$, such that for some $c>0$ and $r_0>2$, $\sup_{|x|=r}|u(x)|\le
-\exp(-cr\sqrt{\log r})$, $r\ge r_0$''; and ``Thus the exponential form of the Landis conjecture fails in the plane even
-for real potentials.'' (Their sign convention $\Delta u=Vu$ is equivalent, replacing $V$ by $-V$.) They also claim that
-the local bound $\exp(-CR\log^{3/2}R)$ of \cite{LMNN25} is sharp and that the vanishing order for $|V|\le M$ is
-$\asymp\sqrt{M\log M}$. If correct, Theorem~1.1 of \cite{LMNN25} is sharp up to constants and the conjecture is false.
-\item \emph{An unpublished counterexample.} The survey \cite{FSR26} (introduction, and the remark after its statement of Theorem~1.1 of \cite{LMNN25}) reports a private communication
+\item \emph{Negative answer (preprint).} Kukavica and Xu \cite[Theorem~4]{KX26}, version~1 of 25~November 2026: there are real
+$u,V\in C^\infty(\R^2)$ with $\Delta u=Vu$ on $\R^2$, $u(0)=\|u\|_\infty=1$ and $\|V\|_\infty\le1$ such that for some $c>0$ and $r_0>2$
+\[
+\sup_{|x|=r}|u(x)|\le\exp\bigl(-c\,r\sqrt{\log r}\bigr),\qquad r\ge r_0 .
+\]
+(The sign of $V$ is immaterial.) For every $C>0$ this one function satisfies $|u(x)|\le e^{-C|x|}$ for all large $|x|$, and $u\not\equiv0$. So the
+conjecture above is false for every $C$, and so is the version in which $u$ decays faster than every exponential. By restriction and scaling the
+same holds for the original question of Kondrat'ev and Landis in the exterior of a ball, with $|V|\le k^2$ and
+$|u(x)|\le C_0e^{-(k+\varepsilon)|x|}$ \cite[\S1]{FSR26}. On the other hand, by Theorem~1.1 of \cite{LMNN25} the decay
+$e^{-C|x|\sqrt{\log|x|}}$ with a large $C$ forces $u\equiv0$. So the factor $\sqrt{\log|x|}$ in that theorem cannot be removed, and the fastest
+possible decay in the plane is known up to the constant in the exponent.
+\item \emph{Outline of the construction.} Let $r_j=j^2/\sqrt{\log j}$ and
+\[
+P(z)=\prod_{j\ge J}\frac1{1-(z/r_j)^j},\qquad z\in\C .
+\]
+This is a meromorphic function without zeros; its poles are the points $r_j\alpha$ with $\alpha^j=1$, $j\ge J$. If $|z|$ is close to $r_j$, the factors
+with index $i<j$ have size about $(r_i/|z|)^i$, and their product is at most $e^{-cj^2}$. Since $j^2\asymp r_j\sqrt{\log r_j}$, this is the decay
+that is claimed. So $\mathrm{Re}\,P$ is harmonic and decays fast enough, but it has poles, and they have to be removed by means of a bounded
+potential.
+
+Put $k=j^2$ and $w=z/r_j$. In the disc $|w-\alpha|\lesssim k^{-1/2}$ one has $P=c\,(w-\alpha)^{-1}e^{b(w-\alpha)+h(w)}$ with a bounded holomorphic $h$
+and a frequency $|b|\lesssim k$. Where $e^{b(w-\alpha)}$ does not oscillate, the pole can be cut off at distance $s$: write
+$P=c'\,\bar\xi/|\xi|^2$ with a holomorphic $\xi\approx(w-\alpha)/s$ and replace $|\xi|^{-2}$ by a function $q(|\xi|)$ that is constant near $0$. Then
+$\Delta\bigl(q(|\xi|)\bar\xi\bigr)=|\xi'|^2\bigl(q''+3q'/|\xi|\bigr)\bar\xi$, so the real part solves $\Delta u=Vu$ with a real $V$ of size $s^{-2}$. For
+$s\asymp1/k$ this would be too large by a factor $\log k$. Therefore the frequency is lowered first. Let $s=\sqrt{\log k}/k$, and on the annulus
+$4s<|w-\alpha|<\mathrm{const}\cdot k^{-1/2}$ replace $b$ by a radial function $\beta$ that goes from $b$ on the outer circle to a number of modulus at most
+$1/(2s)$ on the inner circle. The annulus has length $\asymp\log k$ on the logarithmic scale, so $\beta$ can be chosen with
+$|w-\alpha|\,|\nabla\beta|\lesssim k/\log k$. Let $f$ be the real part of the modified function $F$. Then $|\nabla f|\ge\frac14|\beta||F|$ and
+$|\Delta f|\lesssim\frac k{\log k}|\beta||F|$, and $u=e^gf$ with $g=-f\Delta f/(2|\nabla f|^2)$ satisfies
+\[
+\Delta u=\Bigl(\Delta g+|\nabla g|^2-\nabla f\cdot\nabla\frac{\Delta f}{|\nabla f|^2}\Bigr)u ,
+\]
+also at the zeros of $f$, with a real smooth potential of size at most a constant times $k^2/\log k$. In the variable $z$ all these potentials are
+divided by $r_j^2$, and $r_j^{-2}k^2/\log k=\frac12$. Finally a maximum point of $|u|$ is moved to the origin, and a dilation gives $|V|\le1$.
+\item \emph{Local form.} With the same step the preprint shows that the lower bound $\exp(-CR\log^{3/2}R)$ of \cite[Theorem~1.2]{LMNN25} is sharp, and
+that on every closed surface the largest order of vanishing of real solutions of $\Delta_gU+QU=0$, $|Q|\le M$, is of order $\sqrt{M\log M}$ for large
+$M$ (\cite[Theorems~1 and~2, Corollary~3]{KX26}; the upper bound is \cite[Corollary~2.5]{LMNN25}).
+\item \emph{An earlier unpublished example.} The survey \cite{FSR26} (acknowledgments and Remark~5.1) reports a private communication
 of A.~Logunov and F.~Nazarov (2024): ``F.~Nazarov sent us an example of a real non-zero function satisfying $|\Delta u|\le|u|$ and $|u(x)|\le C\exp[-c|x|\log^{1/2}|x|]$, therefore showing
 the optimality of Theorem [1.1 of \cite{LMNN25}] and hence disproving the (strong) Landis' conjecture in the plane.'' We have not seen a text with this example.
-\item \emph{Why not counted as solved}: the preprint is unrefereed and 11 days old (as of Dec.~6, 2026), has no
-citations and no independent check (AI assistance disclosed).
-\item \emph{Most recent confirmation of openness}: Kukavica--Xu themselves (25 Nov 2026): ``Whether the factor
-$\sqrt{\log|x|}$ can be removed, that is, whether the conjecture holds in its original exponential form for real
-planar potentials, remained open.''
+\item \emph{Why this counts as solved.} \cite{KX26} is a preprint and is not refereed (automated assistance disclosed by the authors). Its proof is
+complete and self-contained; it was checked line by line, independently, by two readers of this project, who found no gap
+(\texttt{catalog/recheck/second\_check\_N097.md}). No objection to it was found (December 2026), and the example reported in \cite{FSR26} has the same
+rate. The status should be revisited if a critique appears.
+\item \emph{Higher dimensions.} For real potentials in $\R^n$, $n\ge3$, also the weak form is false; see the sheet of problem N098.
 \end{itemize}
 
 \section{Our progress}
-No progress yet on the question for general potentials. We record a remark on a special class of potentials.
+The credit for the answer belongs to I.~Kukavica and Q.~Xu \cite{KX26}, and for the earlier unpublished example to A.~Logunov and F.~Nazarov (see
+Section~\ref{sec:prev}). The following remark of this project concerns a special class of potentials for which the conjecture is true.
 
 \begin{quote}
 \textbf{Remark (potentials $V_1(x_1)+V_2(x_2)$).}
@@ -108,9 +145,9 @@ potential is arbitrary. If $\Delta u+Vu=0$ in $\R^2$ and $\sup_x|u(x)|e^{\kappa|
 
 So the conjecture holds for the potentials in (i), with every $C>1$. This is the range of exponents in the original question of
 Kondrat'ev and Landis (\cite[\S3.5]{KL88}, quoted in \cite[\S1]{FSR26}), who ask it in the exterior of a ball. For decay $e^{-C|x|\sqrt{\log|x|}}$ with a large $C$, the
-conclusion of (ii) is true for all bounded real potentials, by Theorem~1.1 of \cite{LMNN25}. The remark says nothing about
-potentials that do not split. It is independent of the unrefereed claim \cite{KX26} recorded above; if that claim is correct, the
-potential constructed there does not have, after any rotation, the form in (ii) in any half-plane.
+conclusion of (ii) is true for all bounded real potentials, by Theorem~1.1 of \cite{LMNN25}; under the hypothesis of (ii) it is false for general
+bounded real potentials, by \cite[Theorem~4]{KX26}. In particular, the potential constructed there does not have, after any rotation, the form in
+(ii) in any half-plane.
 \end{quote}
 
 \noindent\emph{Proof.} The oscillations $\mathrm{ess\,sup}-\mathrm{ess\,inf}$ of $V_1$ and $V_2$ add up to that of $V$, which is at most $2$ in
@@ -144,7 +181,7 @@ Theorem~II.2 of \cite{FHHH82}. The proof above is a direct application of the sp
 the idea is new.
 
 \smallskip
-\noindent\emph{What remains.} The conjecture for all real potentials that do not split.
+\noindent\emph{What remains.} Nothing of the question as stated. The best constant $C$ in Theorem~1.1 of \cite{LMNN25} is not known.
 
 \smallskip
 \noindent The proofs in this section were generated using Grok Bot using Grok Build. The remark is verified (passed hostile audit and blind reconstruction); audit record:\\
@@ -166,7 +203,7 @@ order elliptic equations in the plane}, Anal.\ PDE \textbf{19} (2026), 1061--110
 \bibitem{FSR26} A.~Fern\'andez-Bertolin, D.~Stan, L.~Roncal, \emph{Landis' conjecture: a survey}, RIMS K\^oky\^uroku
 Bessatsu \textbf{B99} (2026), 35--78; arXiv:2412.00788.
 \bibitem{KX26} I.~Kukavica, Q.~Xu, \emph{The sharp logarithmic loss in vanishing order for real planar Schr\"odinger
-equations}, arXiv:2611.33801 (2026), unrefereed preprint.
+equations}, preprint, arXiv:2611.33801 (version~1, 25~November 2026; not refereed; automated assistance disclosed by the authors).
 \bibitem{Sit23} S.~M.~Sitnik, \emph{On the decay rate of solutions to the stationary Schr\"odinger equation with a potential depending on
 one variable} (Russian), Itogi Nauki i Tekhniki. Sovrem.\ Mat.\ Pril.\ Temat.\ Obz.\ \textbf{225} (2023), 115--122.
 \bibitem{Elt20} D.~M.~Elton, \emph{Decay rates at infinity for solutions to periodic Schr\"odinger equations}, Proc.\ Roy.\ Soc.\ Edinburgh

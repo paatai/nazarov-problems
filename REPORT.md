@@ -7,10 +7,10 @@ This report summarizes a research hunt (December 6–11 and 20–21, 2026) for s
 ## Summary
 
 - **Problems checked:** 237 problems were extracted from Nazarov's papers ([CATALOG.md](CATALOG.md)), and the current status of each was checked against the literature ([OPEN_STATUS.md](OPEN_STATUS.md)).
-- **Solved before this project:** 47 (citations in the README).
+- **Solved before this project:** 48 (citations in the README).
 - **Solved in this repository:** 60 (47 answered positively or constructively, 13 disproved).
 - **Partially solved in this repository:** 83 (the question itself remains open).
-- **Open, with no verified result of this project:** 47 (10 still open in the literature, 10 partially solved by others, 27 of unclear status).
+- **Open, with no verified result of this project:** 46 (10 still open in the literature, 10 partially solved by others, 26 of unclear status).
 - **Papers:** 115 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
 
 A result counts as verified only if it passed both a hostile audit (with a literature check) and an independent blind reconstruction from the statements alone (at a second level, with key lemmas, when the first was inconclusive). Every paper then passed two independent paper audits, with all required fixes confirmed by both auditors.
@@ -19,12 +19,12 @@ A result counts as verified only if it passed both a hostile audit (with a liter
 
 | Category | Problems | Definition | Status |
 |---|--:|---|:-:|
-| SOLVED IN THE LITERATURE | 47 | solved before this project; citation only (section *Solved problems*) | <img src="assets/status/known.svg" width="20" height="20" alt="known"> |
+| SOLVED IN THE LITERATURE | 48 | solved before this project; citation only (section *Solved problems*) | <img src="assets/status/known.svg" width="20" height="20" alt="known"> |
 | SOLVED IN THIS REPO | 60 | answered by this project (47 solved, 13 disproved); verified: the hostile audit and the blind reconstruction both passed | <img src="assets/status/solved.svg" width="20" height="20" alt="solved"> |
 | PARTIALLY SOLVED IN THIS REPO | 83 | verified partial result of this project (hostile audit and blind reconstruction both passed); the question itself is still open | <img src="assets/status/partial.svg" width="20" height="20" alt="partial"> |
 | OPEN — literature status STILL OPEN | 10 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
 | OPEN — literature status PARTIALLY SOLVED | 10 | partly answered by others; no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
-| OPEN — literature status UNCLEAR | 27 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
+| OPEN — literature status UNCLEAR | 26 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
 | **Total** | **237** | | |
 
 ## 2. What was proved
@@ -179,11 +179,11 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 
 ## 3. Confirmed open
 
-10 problems are still open in the literature as of December 2026 and have no verified result here; 10 are partially solved by others; 27 have an unclear status. Each has a problem sheet (`problems/<id>/problem.pdf`) and an openness record in OPEN_STATUS.md.
+10 problems are still open in the literature as of December 2026 and have no verified result here; 10 are partially solved by others; 26 have an unclear status. Each has a problem sheet (`problems/<id>/problem.pdf`) and an openness record in OPEN_STATUS.md.
 
 - **Still open:** N010, N027, N050, N056, N088, N091, N160, N164, N183, N219
 - **Partially solved:** N017, N026, N037, N049, N093, N157, N159, N189, N193, N203
-- **Unclear:** N015, N016, N019, N020, N021, N028, N038, N040, N046, N058, N086, N097, N098, N101, N106, N122, N150, N153, N158, N169, N197, N199, N200, N201, N202, N206, N212
+- **Unclear:** N015, N016, N019, N020, N021, N028, N038, N046, N058, N086, N097, N098, N101, N106, N122, N150, N153, N158, N169, N197, N199, N200, N201, N202, N206, N212
 
 ## 4. What failed, or remains open after an attack
 

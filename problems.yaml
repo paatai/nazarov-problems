@@ -916,12 +916,27 @@ problems:
   year: 2008
   literature_status: UNCLEAR
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'No progress by this project yet. Literature: the exponent is settled, Fav(K_n) = n^{−1+o(1)}, so p = 1; more precisely c log n / n ≤ Fav(K_n) ≤ C (log n)^A / n for n ≥ 2 (lower bound: Bateman–Volberg 2010; upper bound: Marshall–Uriarte-Tuero 2026 preprint, proof checked independently twice by this project, see N040). Open: the exact order, that is, the power of the logarithm. An unrefereed preprint of Peng, Tang and Zheng (December 2026) claims Fav(K_n) ~ C log n / n; it has not been checked by this project and is not counted as a solution'
   openness_file: catalog/openness/B_riesz.md
   status_refs:
-  - label: Y. Peng, H. Tang, Z. Zheng, unrefereed AI-assisted 2026 preprint (Hexagon 2612.01998v2); claims Fav(K_n) ~ C log n/n
+  - label: C. Marshall, I. Uriarte-Tuero, arXiv:2612.32861 (2026 preprint, version 1); Fav(K_n) ≤ C (log(n+2))^A / n, so the exponent is 1 (proof checked twice by this project)
+    url: https://arxiv.org/abs/2612.32861
+    locator: Thm 1.1
+  - label: M. Bateman, A. Volberg, Math. Res. Lett. 17 (2010), 959–967; lower bound c log n / n
+    url: https://doi.org/10.4310/MRL.2010.v17.n5.a12
+    locator: Thm 1
+  - label: Y. Peng, H. Tang, Z. Zheng, unrefereed 2026 preprint (Hexagon 2612.01998v2; automated assistance disclosed by the authors); claims Fav(K_n) ~ C log n / n
     url: https://hexagonmath.org/2612.01998v2
     locator: Thm 1.1
+  short_title: Exact rate of decay of the Favard length (average projection length) of the n-th stage of the four-corner Cantor set
+  keywords:
+  - Favard length
+  - Buffon needle problem
+  - four-corner Cantor set
+  - orthogonal projections
+  - purely unrectifiable sets
+  - rate of decay
+  - Riesz products
 - id: N039
   slug: does-fav-k-n-decay-like-n-1
   title: Does \(\mathrm{Fav}(\mathcal K_n)\) decay like \(n^{-1}\)?
@@ -949,17 +964,34 @@ problems:
   source: Nazarov–Peres–Volberg, The power law for the Buffon needle probability of the four-corner Cantor set, St. Petersburg Mathematical Journal 22, no. 1, 61-72 (2011), arXiv:0801.2942
   source_short: Nazarov–Peres–Volberg
   year: 2008
-  literature_status: UNCLEAR
-  solution_citation: ''
-  our_status: No progress yet.
+  literature_status: SOLVED
+  solution_citation: 'C. Marshall, I. Uriarte-Tuero, "The Favard length of the four-corner Cantor set", arXiv:2612.32861v1 (20 Dec 2026; preprint, unrefereed; automated assistance disclosed by the authors), Theorem 1.1: there are absolute constants A, C > 0 with Fav(K_n) ≤ C (log(n+2))^A / n for all n ≥ 1. So Fav(K_n) ≤ C_p n^{−p} for every p < 1, and the problem asks for one p > 1/4; p = 1 is impossible by the lower bound c log n / n of Bateman–Volberg (2010). The sets of the preprint are the sets of the sheet scaled by 1/3. The complete proof was checked independently twice by this project, line by line (2026-12-21; catalog/recheck/sweep2_A.md and catalog/recheck/second_check_N040.md); no gap found. The proof does not rest on a computation or on a formalization. The curator is not an author.'
+  our_status: 'found already solved in the literature (Marshall–Uriarte-Tuero 2026 preprint, version 1, Theorem 1.1: Fav(K_n) ≤ C (log(n+2))^A / n, so every exponent p < 1 is admissible; proof checked independently twice by this project). Not settled: the power of the logarithm, see N038'
   openness_file: catalog/openness/B_riesz.md
+  solution_refs:
+  - label: C. Marshall, I. Uriarte-Tuero, The Favard length of the four-corner Cantor set, arXiv:2612.32861 (2026; preprint, version 1)
+    url: https://arxiv.org/abs/2612.32861
+    locator: 'Theorem 1.1 (proof: Sections 2–7; Prop. 1.4, 4.1, 5.1, 7.1)'
   status_refs:
-  - label: C. Marshall, arXiv preprint (2025, rev. 2026); exponent 1/5 (v1's 1/4 claim withdrawn)
+  - label: M. Bateman, A. Volberg, Math. Res. Lett. 17 (2010), 959–967; lower bound c log n / n, so p = 1 is impossible
+    url: https://doi.org/10.4310/MRL.2010.v17.n5.a12
+    locator: Thm 1
+  - label: C. Marshall, arXiv preprint (2025, rev. 2026); exponent 1/5 (superseded; v1's 1/4 claim withdrawn)
     url: https://arxiv.org/abs/2509.02882
     locator: Thm 1.2 (v2)
-  - label: Y. Peng, H. Tang, Z. Zheng, unrefereed AI-assisted 2026 preprint (Hexagon 2612.01998v2); claims Fav(K_n) <= B log n/n, i.e. every exponent p < 1
+  - label: Y. Peng, H. Tang, Z. Zheng, unrefereed 2026 preprint (Hexagon 2612.01998v2; automated assistance disclosed by the authors); claims Fav(K_n) ≤ B log n / n
     url: https://hexagonmath.org/2612.01998v2
     locator: Thm 1.1
+  short_title: Power decay n^{−p} with p > 1/4 for the Favard length (average projection length) of the n-th stage of the four-corner Cantor set
+  keywords:
+  - Favard length
+  - Buffon needle problem
+  - four-corner Cantor set
+  - orthogonal projections
+  - purely unrectifiable sets
+  - Riesz products
+  - stopping times
+  - power law
 - id: N041
   slug: mateu-prat-verdera-conjecture-for-non-integer-s
   title: Mateu–Prat–Verdera conjecture for non-integer \(s\)
