@@ -3244,6 +3244,7 @@ problems:
   - log-concave measures
   - counterexamples
   recorded: '2026-12-22 01:09 PT'
+  recorded_commit: '8c703012'
 - id: N106
   slug: symmetric-mahler-conjecture
   title: symmetric Mahler conjecture
