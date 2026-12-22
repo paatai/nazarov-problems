@@ -20,7 +20,7 @@ def J(c, al, n, k):
     B = sum((c[i]*np.conj(c[j])).real*quad01(lambda s: (al[i]+al[j]*s)**(-n/2), ka) for i in range(len(c)) for j in range(len(c)))/S(n)
     s0 = c.sum()
     if abs(s0-1) < 1e-12:                  # stable logarithm near r = 0
-        z = sum(cj*np.expm1(-pi*a*r*r) for cj, a in zip(c, al)); L = 0.5*np.log1p(np.maximum(2*z.real+abs(z)**2, -1+1e-300))
+        z = sum(cj*np.expm1(-pi*a*r*r) for cj, a in zip(c, al)); L = 0.5*np.log1p(np.maximum(2*z.real+abs(z)**2, -1+1e-15))
     else:
         L = np.log(np.maximum(abs(sum(cj*np.exp(-pi*a*r*r) for cj, a in zip(c, al))), 1e-300))
     if L.max() > 1e-12: return None

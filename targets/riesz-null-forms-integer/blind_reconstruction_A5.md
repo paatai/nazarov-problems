@@ -4,7 +4,7 @@ Curated by Paata Ivanisvili
 
 - Statements: `blind_statements_A5.md`, md5 6d3165f1142352f1a0de3576751ea75a. Level 1 only; `blind_hints_A5.md` was not opened, nor `constructor_A5.md`, `code_A5/`, `MAIN_READY_A5.txt`, SKETCH files or audits.
 - Read as tools (allowed): `blind_statements_A.md`, `_A2.md`, `_A4.md`, `constructor_A.md` ([A]), `constructor_A4.md` ([A4]).
-- 22 December 2026, Pacific time. Start 08:36, @@TIME@@. Own code: `code_blind_A5/` (`common.py`, `verify14.py`, `form14.json`; output `output.txt`; tests `tests14.py`, `tests14.txt`).
+- 22 December 2026, Pacific time. Start 08:36, proof and computation complete 09:10, final 09:11. Own code: `code_blind_A5/` (`common.py`, `verify14.py`, `form14.json`; output `output.txt`; tests `tests14.py`, `tests14.txt`).
 
 ## 0. Verdict
 
@@ -116,4 +116,4 @@ For s = 14 the exponent H is a half-integer; the exponents of p₁₄ are two ha
 [numerical, not verified] With exponents in ¼ℤ and k = 0 the same linear programme for s = 15 has a very small positive margin on a grid. So the class used here may not be the end of the method.
 
 ## 7. Literature and disclosures
-The proof was complete before any search. No web page and no other file of the project was opened for this task, except those named at the top; the names of the files in the target folder were seen in a listing. The statement extends [A], Theorem 1 and [A4], Theorem 9, by one unit in s and in d−s; for the literature on such decompositions see the record in [A], Section 10. No separate search was made.
+The proof was written down before any search. No other file of the project was opened for this task, except those named at the top; the names of the files in the target folder were seen in a listing. One web query (09:10 PT, on positive kernels that replace the symmetrization for Riesz transforms of any order) gave known results only for symmetrization-type identities in other settings (order 1 and coordinate kernels in the plane) and for curvatures of Menger type that are not related to the norm of the Riesz transform; nothing of the kind of Theorem 12, and nothing from a copy of this repository. The statement extends [A], Theorem 1, and [A4], Theorem 9, by one unit in s and in d−s; verdict as there: new as far as I can tell.

@@ -25,7 +25,7 @@ for k in (.2, .5, .8, .95):
         F = bumps(False)*np.exp(1j*(rng.integers(-2, 3)*t+rng.normal()*np.cos(t-rng.uniform(0, 6))*rng.integers(0, 2)))
         best = max(best, mean(abs(fourier(F, k))**q)**(1/q)/(A*mean(abs(F)**p)**(1/p)))
     M = np.array([[3, .8], [.8, .5]]); X = np.array([np.cos(t), np.sin(t)]); E = np.einsum('it,ij,jt->t', X, M, X)**(-(2-k)/2)
-    print("  k=%.2f  random %.6f   ellipse %.12f" % (k, best, mean(abs(fourier(E, k))**q)**(1/q)/(A*mean(E**p)**(1/p))))
+    print("  k=%.2f  random %.9f   ellipse %.12f" % (k, best, mean(abs(fourier(E, k))**q)**(1/q)/(A*mean(E**p)**(1/p))))
 print("Theorem 5, n=2 (star bodies, not symmetric): largest |K||Gamma_p K|/(|B||Gamma_p B|)")
 j = fr/2
 def integral(rho, p):                       # int_K |x.theta|^p, or int_K log|x.theta| for p=0
@@ -34,10 +34,9 @@ def integral(rho, p):                       # int_K |x.theta|^p, or int_K log|x.
         c = np.where(fr == 0, -np.log(2), 0.0); ev = (fr % 2 == 0) & (fr > 0); c[ev] = -(-1.)**(j[ev])/(2*j[ev])
         I = 2*pi*np.fft.ifft(np.fft.fft(rho**2)*c).real/2
         return I+2*pi*mean(rho**2*np.log(rho)/2-rho**2/4)
-    c = np.where(fr % 2 == 0, 2.0**-p*gamma(p+1)*rgamma(1+p/2+j)*rgamma(1+p/2-j), 0.0)
-    c = np.where(np.isfinite(c), c, 0.0)
-    if p < 1.99:                            # large j: reflection formula instead of rgamma of large negative numbers
-        big = (fr % 2 == 0) & (j > 20)
+    c = np.zeros(N); small = (fr % 2 == 0) & (j <= 20); big = (fr % 2 == 0) & (j > 20)
+    c[small] = 2.0**-p*gamma(p+1)*rgamma(1+p/2+j[small])*rgamma(1+p/2-j[small])
+    if True:                                # large j: reflection formula instead of rgamma of large negative numbers
         c[big] = 2.0**-p*gamma(p+1)*(-np.sin(pi*(p/2-j[big]))/pi)*np.exp(gammaln(j[big]-p/2)-gammaln(1+p/2+j[big]))
     return 2*pi*np.fft.ifft(np.fft.fft(rho**(2+p))*c).real/(2+p)
 def product(rho, p):
@@ -47,7 +46,7 @@ def product(rho, p):
 for p in (-.95, -.7, -.3, 0, .4, 1, 1.6, 1.95):
     b = product(np.ones(N), p); best = 0
     for _ in range(1500): best = max(best, product(bumps(False)**rng.uniform(.2, 1), p)/b)
-    print("  p=%5.2f  random %.6f   centred ellipse %.12f   shifted disc %.6f" % (p, best, product(np.einsum('it,ij,jt->t', X, M, X)**-.5, p)/b,
+    print("  p=%5.2f  random %.9f   centred ellipse %.12f   shifted disc %.6f" % (p, best, product(np.einsum('it,ij,jt->t', X, M, X)**-.5, p)/b,
           product(.4*np.cos(t)+np.sqrt(1-.16*np.sin(t)**2), p)/b))
 print("Theorem 6(a), n=2: value for E / value for the disc of the same area")
 def side(F, p): return mean(abs(fourier(F, p))**(2/p))**(p/2)

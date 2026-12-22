@@ -25,3 +25,8 @@ d=6  tau_m <= 0.7294  M_d=0.5103  c-1 <= 0.7558 for M >= M_d
   c-1 in [0.012955, 0.025909]: max w < 0.9872, deficit bound/sqrt(2(c2-1)): 1.440 1.440 0.089, ratio 0.7246 OK
   c-1 in [0.0064771, 0.012955]: max w < 0.9495, deficit bound/sqrt(2(c2-1)): 1.118 1.118 0.235, ratio 0.4716 OK
   c-1 in [0.0032386, 0.0064771]: max w < 0.8825, deficit bound/sqrt(2(c2-1)): 1.013 1.013 0.391, ratio 0.4046 OK
+  c-1 in [0.0016193, 0.0032386]: max w < 0.7953, deficit bound/sqrt(2(c2-1)): 0.967 0.967 0.527, ratio 0.3565 OK
+  c-1 in [0.00080963, 0.0016193]: max w < 0.7000, deficit bound/sqrt(2(c2-1)): 0.945 0.945 0.636, ratio 0.3231 OK
+  c-1 in [0.00040482, 0.00080963]: max w < 0.6062, deficit bound/sqrt(2(c2-1)): 0.933 0.933 0.718, ratio 0.3005 OK
+  c-1 in [0.00020241, 0.00040482]: max w < 0.5179, deficit bound/sqrt(2(c2-1)): 0.927 0.927 0.780, ratio 0.2848 OK
+c-1 <= 0.00020241 implies max w < M_d (report A, section 9).  COMPLETE

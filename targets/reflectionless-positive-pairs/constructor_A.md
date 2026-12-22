@@ -261,3 +261,14 @@ the kernel with $\psi(\frac n2)+\psi(\frac{d-n}2)\le\psi(\frac32)+\psi(\frac{d+1
 *Credit.* The function s|X|^{−n−1} and Green's formula replace the maximum principle on minimal surfaces used in [P, Section 3]; subharmonicity of |x−y|^{1−n}-type kernels on (n+1)-dimensional minimal surfaces is classical (J. Choe, Ann. Scuola Norm. Sup. Pisa 17 (1990), Lemma 2; see [P, Section 1.5]). Theorem 4 uses standard tools for varifolds (monotonicity, tangent varifolds; W. K. Allard, Ann. of Math. 95 (1972)). [Mat95] = P. Mattila, Geometry of sets and measures in Euclidean spaces, Cambridge 1995.
 
 *Clock readings during the work* (PT): 07:41, 07:49, 07:59, 08:03 (first draft), 08:10, 08:18, 08:19, 08:24 (this version), 08:25.
+
+---
+
+# 13. Errata after the audit (22 December 2026, 09:12 PT; added by the recorder)
+
+Nothing above this line was changed; the audited version has the md5 988bae9dc82278f83e37d746a6601d49.
+
+- **E1 (fix F1 of the audit).** Theorem 1 is a statement about the quadratic forms on all *real* densities. The method for good pairs uses positivity only for nonnegative measures. So the answer to question (1) ("negative answer for the present method", Status and Section 3) is proved in this sense: in the family 𝖪_{α,β} only the nonnegative multiples of 𝖡 have a form that is nonnegative on all real densities, and, except for 0, only for good pairs. *One check only:* the hostile auditor wrote a proof that for s ≥ 2 the same is true for the forms on nonnegative densities (`audit_hostile_A.md`, Section 2, "Addition to Theorem 1"). Nobody else has read this proof. It is not used, and it is not claimed on the sheets.
+- **E2 (fix F2).** The *Remark* in Section 11 is withdrawn, because it says more than Theorem 1 proves. The text that counts is the one on the sheets N051 and N052.
+- **E3 (F3, for clarity).** In 6.2, Step 1, G may be any Borel set in Σ∖S on which u = τ, and the base point need not belong to G. Only Step 2 uses that the base point is a point of density of G.
+- **E4 (credit, from the blind reconstruction).** Blow-ups at typical points of the boundary part of a first variation were studied before by L. De Masi, *Rectifiability of the free boundary for varifolds*, Indiana Univ. Math. J. 70 (2021), 2603–2651, for varifolds with a free boundary. There the boundary lies in a given hypersurface; the antisymmetry argument of Section 7.3 takes the place of this condition.

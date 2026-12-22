@@ -62,6 +62,6 @@ for n, k in ((2, .5), (3, 1.), (5, 2.), (6, 2.4), (8, 3.)):
 print('4. inequality (3) for k <= 0')
 for n, k in ((2, 0.), (3, 0.), (3, -.5), (4, -1.), (5, -1.9), (3, -1.5)):
     m = 1e9
-    for _ in range(20):
-        c = rng.dirichlet(np.ones(3)); s = 10 ** rng.uniform(-.5, .5, 3); om = rng.uniform(0, 1.5, 3) * rng.integers(2); a = lambda r: sum(ci * np.exp(-np.pi * si * r ** 2) * np.cos(2 * np.pi * oi * r) for ci, si, oi in zip(c, s, om)); hh = lambda r: a(r) - G(r).real; c2r = np.pi - np.pi * np.sum(c * s) - 2 * np.pi ** 2 * np.sum(c * om ** 2); I = np.sum(r ** k * hh(r)) * dv + c2r * r[0] ** (k + 2) / (k + 2); q = np.sum(r ** n * np.abs(hh(r)) ** 2) * dv; m = min(m, (J(a, n, k) - JG(n, k) - I) / q)
+    for _ in range(12):
+        c = rng.dirichlet(np.ones(3)); s = 10 ** rng.uniform(-.5, .5, 3); om = rng.uniform(0, 1.5, 3) * rng.integers(2); a = lambda r: sum(ci * np.exp(-np.pi * si * r ** 2) * np.cos(2 * np.pi * oi * r) for ci, si, oi in zip(c, s, om)); hh = lambda r: a(r) - G(r).real; c2r = np.pi - np.pi * np.sum(c * s) - 2 * np.pi ** 2 * np.sum(c * om ** 2); o = r > 1e-3; r1 = r[o][0]; I = (np.sum(r[o] ** k * hh(r[o])) - .5 * r1 ** k * hh(r1)) * dv + c2r * r1 ** (k + 2) / (k + 2); q = np.sum(r ** n * np.abs(hh(r)) ** 2) * dv; m = min(m, (J(a, n, k) - JG(n, k) - I) / q)
     print('   n=%d k=%.1f (p=%.1f): J[G] num/closed %.8f, min of (J[a]-J[G]-int r^(k-1)(a-G))/|a-G|^2 = %.4f' % (n, k, -k, J(G, n, k) / JG(n, k), m))

@@ -1,0 +1,4 @@
+pure wave:      sums over blocks up to [312, 1250, 5000, 19980] : M [4.2301 5.6964 7.1693 8.6422]  tr S^3 [0.4572 0.4924 0.51   0.5189]  2H [ 5.3175  6.9277  8.4983 10.038 ]
+corrected wave: sums over blocks up to [312, 1250, 5000, 19980] : M [7.90e-05 8.20e-05 9.30e-05 1.42e-04]  tr S^3 [0.006834 0.007376 0.007651 0.007788]  2H [0.1992   0.237154 0.264458 0.283936]
+tuned pieces, amp=0.2, length 80: 2H/(M+Sigma) = 0.747 (share of tr S^3 0.37), 0.847 (share of tr S^3 0.25), 0.952 (share of tr S^3 0.09)
+tuned pieces, amp=0.1, length 160: 2H/(M+Sigma) = 0.760 (share of tr S^3 0.32), 0.951 (share of tr S^3 0.08), 0.966 (share of tr S^3 0.06)

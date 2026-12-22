@@ -94,7 +94,13 @@ The bounds (l) and (ψ) are non-decreasing in M.
 
 Result: **complete for d = 4, 5, 6** (tables in `claim5_d4.txt`, `claim5_d5.txt`, `claim5_d6.txt`).
 
-RESULTTABLE
+| d | number of intervals [τ₁,τ₂] | range of τ covered | largest M̄ | largest value of τ_mZ̄²/(2τ₁m) |
+|---|---|---|---|---|
+| 4 | 11 | [0.00081, 0.501] | 0.9818 | 0.972 |
+| 5 | 14 | [0.00042, 0.650] | 0.9966 | 0.976 |
+| 6 | 17 | [0.0002, 0.756] | 0.9994 | 0.970 |
+
+The values near 1 are caused by the choice of long intervals and by the discretisation; in floating point the quotient is ≤ 0.76 (d = 4), ≤ 0.62 (d = 5), ≤ 0.46 (d = 6) for all possible (M,τ). For smaller τ (ψ) gives M < M_d.
 
 So τ > 0 is impossible, c = 1 and K is a ball with centre o. ∎
 

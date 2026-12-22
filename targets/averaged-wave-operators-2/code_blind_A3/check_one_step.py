@@ -58,7 +58,6 @@ def run(base, rk, r):
     order = np.argsort(np.concatenate([xk, xk + r]), kind="stable")
     g[:] = np.concatenate([gk, -gk])[order]
     N = int(np.floor(np.pi / r))
-    ms = np.arange(1, N + 1)
     M = one1[:, None] * P1 * one1[None, :]
     t = x1[None, :] - x1[:, None]
     s = np.where(np.abs(np.sin(t / 2)) < 1e-14, 0.0,
@@ -69,10 +68,10 @@ def run(base, rk, r):
     low1 = max(np.linalg.norm(P1 @ (np.exp(1j * j * x1) * one1)) for j in range(-3, 4))
     print(f"   3. r = {r:g}, N = {N}: |int g D_N(phi(S'))1 dmu'| = {abs(coef):.4f} (2/pi*|tr|/n = {2 / np.pi * tr:.4f}), "
           f"max ||phi(S')e_j|| = {low1:.2e}, max ||phi(S')^*(conj g e_j)|| = {adj:.2e}")
-    del ms
 
 
-run([0.0, 1.0], 1e-2, 1e-5)
-run([0.0, 1.0], 1e-3, 1e-6)
-run([0.0, 0.7, 1.9, 3.0], 1e-3, 1e-6)
-run([0.0, 0.7, 1.9, 3.0, 3.1, 4.5, 5.0, 5.9], 1e-4, 1e-7)
+print("r is chosen much smaller than the height n r_k^2/16 of the eigenvalues (phi is fixed before r)")
+for base, rk in [([0.0, 1.0], 1e-2), ([0.0, 1.0], 1e-3), ([0.0, 0.7, 1.9, 3.0], 1e-3),
+                 ([0.0, 0.7, 1.9, 3.0, 3.1, 4.5, 5.0, 5.9], 1e-3)]:
+    n = 2 * len(base)
+    run(base, rk, 1e-3 * n * rk ** 2 / 16)

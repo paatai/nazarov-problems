@@ -128,13 +128,13 @@ In particular $f$ is continuous in $x$ with values in $L^1((1+|v|^2)\,dv)$, has 
 The third theorem says that the profile is smooth, also at the velocities with $\xi=0$, where the equation degenerates, and that the convergence is exponential.
 
 \begin{theorem}\label{thm:smooth}
-The solution $f$ in Theorems~\ref{thm:main} and~\ref{thm:structure} is, after a change on a null set, in $C^\infty(\R\times\R^3)$. For every $b<b_0$ there is $\delta>0$, and for all integers $i\ge0$ and multi-indices $\beta$ there is a constant $C_{i,\beta}$, such that
+The solution $f$ in Theorems~\ref{thm:main} and~\ref{thm:structure} is, after a change on a null set, in $C^\infty(\R\times\R^3)$ and positive everywhere. For every $b<b_0$ there is $\delta>0$, and for all integers $i\ge0$ and multi-indices $\beta$ there is a constant $C_{i,\beta}$, such that
 \[
 \bigl|\partial_x^i\partial_v^\beta\bigl(f(x,v)-M_\pm(v)\bigr)\bigr|\le C_{i,\beta}\,e^{-\delta|x|-b|v|^2}\qquad(\pm x\ge0,\ v\in\R^3).
 \]
 \end{theorem}
 
-We do not know whether the profile is unique. But the estimate of Theorem~\ref{thm:smooth} holds, with constants that depend on the solution, for every symmetric mild solution that has the properties {\rm(a)}--{\rm(c)} of Theorem~\ref{thm:structure} and the fluxes $(j,P,E)$ (Remark~\ref{r:hyp}).
+We do not know whether the profile is unique. But Theorem~\ref{thm:smooth} holds, with constants that depend on the solution, for every symmetric mild solution that has the properties {\rm(a)}--{\rm(c)} of Theorem~\ref{thm:structure} and the fluxes $(j,P,E)$ (Remark~\ref{r:hyp}); see also Theorem~\ref{thm:every}.
 
 The existence theorem is not restricted to hard spheres. Let $0\le\gamma\le1$, let $b:[-1,1]\to[0,\infty)$ be bounded and measurable and not equal to $0$ almost everywhere, and replace $|v-v_*|\,d\sigma$ in \eqref{eq:Q} and \eqref{eq:D} by
 \begin{equation}\label{eq:kernel}
@@ -149,6 +149,18 @@ Let $M_\pm$ be as in Theorem~\ref{thm:main}. The Boltzmann equation \eqref{eq:B}
 \]
 \end{theorem}
 
+The last theorem concerns every profile for hard spheres, however it was obtained.
+
+\begin{theorem}\label{thm:every}
+Let $f$ be a symmetric mild solution of \eqref{eq:B} for hard spheres. Suppose that for almost every $x$ its fluxes are $(j,P,E)$ and $\int|v|^2f(x,v)\,dv\le C_2P$ with the constant $C_2$ of Theorem~\ref{thm:main}{\rm(b)}, that $\rho\in L^1_{\loc}(\R)$ and $\int_\R D(f(x,\cdot))\,dx<\infty$, and that $f$ tends to $M_\pm$ as $x\to\pm\infty$ in the sense of Theorem~\ref{thm:main}{\rm(d)}. After a change of $f$ on a null set the following holds.
+\begin{enumerate}
+\item[(a)] For every $x$ the bounds of $\int|v|^sf\,dv$ in Theorem~\ref{thm:main}{\rm(b)} and of $\int(e^{b_0|v|^2}-1)f\,dv$ in Theorem~\ref{thm:structure}{\rm(b)} hold, with constants of the same kind. For almost every $x$ and all $v$ we have $\int|v-v_*|f(x,v_*)\,dv_*\ge c(1+|v|)$, where $c>0$ depends only on $(j,P,E)$.
+\item[(b)] If $\rho\in L^2_{\loc}(\R)$, then $\rho$ is bounded, and $f$ has all the properties of the solution in Theorems~\ref{thm:main}, \ref{thm:structure} and~\ref{thm:smooth}.
+\end{enumerate}
+\end{theorem}
+
+The solutions that we construct satisfy all hypotheses, also $\rho\in L^2_{\loc}(\R)$. The proof is in Appendix~\ref{s:every}. (Theorem~\ref{thm:every} has one proof, which was checked line by line by a second reader.)
+
 \subsection{What was known}\label{ss:known}
 The structure of shock waves is one of the first problems of kinetic theory in which the gas is far from equilibrium. Mott-Smith \cite{MS} proposed to approximate the profile by a combination of the two Maxwellians. Grad \cite{Gr} studied it with his system for thirteen moments, which has continuous profiles only up to a Mach number of about $1.65$; for general hyperbolic systems of balance laws such a restriction is a theorem of Boillat and Ruggeri \cite{BR}. Strong shocks were computed for the Boltzmann equation, for instance by Ohwada \cite{Oh} for hard spheres, and the limit of infinite Mach number was studied in \cite{CFG}.
 
@@ -158,10 +170,10 @@ Profiles of every amplitude were known for simpler models: for the Broadwell mod
 
 For large data the stationary Boltzmann equation has been solved in a bounded slab. Arkeryd, Cercignani and Illner \cite{ACI} found measure solutions. Arkeryd and Nouri \cite{AN1,AN2} proved the existence of $L^1$ solutions for Maxwellian, hard and soft forces, with given ingoing data or diffuse reflection and a prescribed weighted mass. In \cite{AN2} they use the space variable $y$ with $dy=\rho\,dx$, which Krook \cite{Kr} introduced into gas kinetics for the BGK equation and Cercignani \cite{Ce} used for the Boltzmann equation with Maxwellian forces, and since \cite{AN0} they obtain compactness from the entropy production. We use both of these tools. For a truncated collision operator they also studied a half-space problem \cite{AN3}. On the whole line there are no boundary data; the bounds have to be derived from the fluxes, and one has to exclude that the transition between the two states is lost in the limit.
 
-As far as we know, Theorems~\ref{thm:main}--\ref{thm:kernels} are new. For weak shocks and hard spheres M\'etivier and Zumbrun \cite[Theorem~1.1]{MZ} proved exponential convergence for the profile and all its derivatives in $x$, with a weight that is close to a Maxwellian. For cut-off kernels a possible singularity of the profile at $\xi=0$ is mentioned in \cite{DLZ}; for hard spheres there is none by Theorem~\ref{thm:smooth}.
+As far as we know, Theorems~\ref{thm:main}--\ref{thm:every} are new. For weak shocks and hard spheres M\'etivier and Zumbrun \cite[Theorem~1.1]{MZ} proved exponential convergence for the profile and all its derivatives in $x$, with a weight that is close to a Maxwellian. For cut-off kernels a possible singularity of the profile at $\xi=0$ is mentioned in \cite{DLZ}; for hard spheres there is none by Theorem~\ref{thm:smooth}.
 
 \subsection{Idea of the proof}\label{ss:idea}
-Theorem~\ref{thm:main} is proved in Sections~\ref{s:coll}--\ref{s:proof}, Theorem~\ref{thm:structure} in Section~\ref{s:structure}, Theorem~\ref{thm:smooth} in Section~\ref{s:smooth} and Theorem~\ref{thm:kernels} in Section~\ref{s:kernels}. Section~\ref{s:remarks} contains remarks.
+Theorem~\ref{thm:main} is proved in Sections~\ref{s:coll}--\ref{s:proof}, Theorem~\ref{thm:structure} in Section~\ref{s:structure}, Theorem~\ref{thm:smooth} in Section~\ref{s:smooth}, Theorem~\ref{thm:kernels} in Section~\ref{s:kernels} and Theorem~\ref{thm:every} in Appendix~\ref{s:every}. Section~\ref{s:remarks} contains remarks.
 
 \emph{Finite systems.} In the variables $(\xi,|v|^2)$ all conservation laws of a symmetric gas are linear. So a lattice in these variables has collisions that conserve mass, momentum and energy exactly, and the Boltzmann equation can be approximated by finite systems of the form $\xi_iF_i'=Q_i(F)+\kappa(M_i[F]-F_i)$, which have the correct invariants, an $H$-theorem and, for the given fluxes, exactly two equilibria (Sections~\ref{s:systems} and~\ref{ss:rest}). The set $\cK$ of nonnegative states with the given fluxes is a compact convex polytope. Orbits leave $\cK$ through the faces $F_i=0$ with $\xi_i<0$. This exit set is a deformation retract of $\cK$, and a topological argument in the spirit of Wa\.zewski and Conley \cite{Wa,Co} shows that the two equilibria are joined by an orbit in $\cK$ (Section~\ref{s:orbit}). Here no smallness is used, and nothing is continued from weak shocks.
 
@@ -173,8 +185,10 @@ Theorem~\ref{thm:main} is proved in Sections~\ref{s:coll}--\ref{s:proof}, Theore
 
 \emph{Other kernels.} For $\gamma<1$ fast particles have long free paths, and the argument for the energy and for the moments breaks down. In Section~\ref{s:kernels} we give different a priori bounds. They are proved separately for each dyadic shell $\{4^l\le|v|<4^{l+1}\}$ of speeds, on windows whose length is the free path of the shell, and then summed over all fast shells.
 
+\emph{Every profile.} For an arbitrary profile we do not know in advance that moments of order larger than $2$ are finite. The critical moment is the one of order $3$, which belongs to the constant energy flux. The energy flux of the particles with $|v|^2>N$ is almost monotone in $x$, and its limits at $\pm\infty$ are controlled by a functional $\int\xi^2\chi(|v|^2)f\,dv\ge0$ whose derivative is minus this flux up to small errors. So this flux is $O(N^{-1/4})$ everywhere, and then the bounds for the moments after a collision give all moments (Appendix~\ref{s:every}).
+
 \subsection{What is proved and what remains open}\label{ss:open}
-For hard spheres we prove that a profile exists at every Mach number $\mathcal M>1$, that it is smooth and has Gaussian tails, and that it converges exponentially. For the kernels \eqref{eq:kernel} we prove existence at every Mach number, with the properties stated in Theorem~\ref{thm:kernels}. Theorems~\ref{thm:structure} and~\ref{thm:smooth} are proved for hard spheres only. Kernels with unbounded $b$, in particular kernels without angular cut-off, and soft potentials are not treated.
+For hard spheres we prove that a profile exists at every Mach number $\mathcal M>1$, that it is smooth and has Gaussian tails, and that it converges exponentially. For the kernels \eqref{eq:kernel} we prove existence at every Mach number, with the properties stated in Theorem~\ref{thm:kernels}. Theorems~\ref{thm:structure}, \ref{thm:smooth} and~\ref{thm:every} are proved for hard spheres only. For the kernels \eqref{eq:kernel} other than hard spheres we do not prove a bound of the density that is uniform in $x$, convergence in $L^1(\R^3)$ for every $x\to\pm\infty$, Gaussian tails, smoothness or a rate of convergence. Kernels that are not of the product form \eqref{eq:kernel}, kernels with unbounded $b$, in particular kernels without angular cut-off, and soft potentials are not treated.
 
 We do not know whether the profile is unique up to translations, whether it is stable as a solution of the time dependent equation, whether $\rho$ and $u$ are monotone, whether the temperature exceeds $T_+$ inside the layer, which is asked in \cite[Problem~4.3]{AIMPL}, or how wide the layer is. For weak shocks we do not prove that our profile is the one constructed in \cite{CN}. Our proof gives no value for the rate $\delta$ in Theorem~\ref{thm:smooth}. We do not know whether the profile converges to $M_+$ in the weighted $L^2$ space that is used in \cite{PZ1,NZ}. At the other end the corresponding statement is false for $\mathcal M>1.94$: then the profile is not in $L^2(M_-^{-1}dv)$ at any position (Proposition~\ref{p:upstream}). The limit $\mathcal M\to\infty$ is not treated.
 
@@ -1076,10 +1090,12 @@ By Lemma~\ref{l:gainreg} and $\mathsf P(s)$ its norm in $L^2(\langle v\rangle^kd
 \end{proof}
 
 \subsection{Proof of Theorem~\ref{thm:smooth}}\label{ss:psmooth}
-By Proposition~\ref{p:smv} and Sobolev's inequality in $v$ all distributional derivatives of $f$ are bounded functions. So $f$ is, after a change on a null set, in $C^\infty(\R\times\R^3)$, and all its derivatives are bounded. Let $h=f-M_\pm$ for $\pm x\ge0$, and let $b<b_1<b_2<b_0$. By Proposition~\ref{p:pointwise} $|h|\le Ce^{-b_2|v|^2}$. Since $\|h(x,\cdot)\|_{L^\infty}\le C\|h(x,\cdot)\|_{L^1}^{1/4}\|h(x,\cdot)\|_{C^1}^{3/4}$, Proposition~\ref{p:expo} gives $|h|\le Ce^{-\delta_2|x|}$ with some $\delta_2>0$. So $|h|\le Ce^{-\delta_1|x|-b_1|v|^2}$ with $\delta_1=(1-\frac{b_1}{b_2})\delta_2$. For a derivative $\partial^\alpha$ of order $|\alpha|$ use the interpolation inequality $|\partial^\alpha h(x,v)|\le C(\sup|h|)^{1-|\alpha|/n}(\|h\|_{C^n})^{|\alpha|/n}$, where the supremum and the $C^n$ norm are taken over the intersection of the unit ball around $(x,v)$ with $\{\pm x\ge0\}$ and $n>|\alpha|$ is large. This gives the bound of the theorem with $\delta=\frac12\delta_1$ for all $\alpha$. \qed
+By Proposition~\ref{p:smv} and Sobolev's inequality in $v$ all distributional derivatives of $f$ are bounded functions. So $f$ is, after a change on a null set, in $C^\infty(\R\times\R^3)$, and all its derivatives are bounded. Let $h=f-M_\pm$ for $\pm x\ge0$, and let $b<b_1<b_2<b_0$. By Proposition~\ref{p:pointwise} $|h|\le Ce^{-b_2|v|^2}$. Since $\|h(x,\cdot)\|_{L^\infty}\le C\|h(x,\cdot)\|_{L^1}^{1/4}\|h(x,\cdot)\|_{C^1}^{3/4}$, Proposition~\ref{p:expo} gives $|h|\le Ce^{-\delta_2|x|}$ with some $\delta_2>0$. So $|h|\le Ce^{-\delta_1|x|-b_1|v|^2}$ with $\delta_1=(1-\frac{b_1}{b_2})\delta_2$. For a derivative $\partial^\alpha$ of order $|\alpha|$ use the interpolation inequality $|\partial^\alpha h(x,v)|\le C(\sup|h|)^{1-|\alpha|/n}(\|h\|_{C^n})^{|\alpha|/n}$, where the supremum and the $C^n$ norm are taken over the intersection of the unit ball around $(x,v)$ with $\{\pm x\ge0\}$ and $n>|\alpha|$ is large. This gives the bound of the theorem with $\delta=\frac12\delta_1$ for all $\alpha$.
+
+\emph{Positivity.} Since $f$ is smooth and has Gaussian bounds, \eqref{eq:B} holds for all $x$ and $v$. Suppose that $f(x,v)=0$ and $\xi\ne0$. The gain term is nonnegative, so $\frac d{dt}f(x-\xi t,v)\le\nu(x-\xi t,v)f(x-\xi t,v)$, and therefore $f(x-\xi t,v)=0$ for all $t>0$. But as $t\to\infty$ this function tends to $M_-(v)>0$ if $\xi>0$ and to $M_+(v)>0$ if $\xi<0$. So $f(x,v)>0$ if $\xi\ne0$. If $\xi=0$, then $\nu(x,v)f(x,v)=Q^+(f,f)(x,v)$ by \eqref{eq:B}, and this is positive, because $\xi'\ne0$ and $\xi_*'\ne0$ for almost all $(v_*,\sigma)$. \qed
 
 \begin{remark}\label{r:hyp}
-(i) The proof uses only the properties of $f$ that are listed at the beginning of this section. So the estimate of Theorem~\ref{thm:smooth} holds for every solution with these properties, with constants that depend on the solution.
+(i) The proof uses only the properties of $f$ that are listed at the beginning of this section. So Theorem~\ref{thm:smooth} holds for every solution with these properties, with constants that depend on the solution.
 
 (ii) Suppose that instead of the first bound in \eqref{eq:sm0} we only know that $\sup_x\int\langle v\rangle^kf(x,v)\,dv<\infty$ for every $k$. Then the same proof gives the estimate of the theorem with $\langle v\rangle^{-k}$, $k$ arbitrary, instead of $e^{-b|v|^2}$. The weight $e^{b|v|^2}$ is replaced by powers of $\langle v\rangle$; note that $\langle v'\rangle\le\langle v\rangle\langle v_*\rangle$. Only the proof of Proposition~\ref{p:pointwise} needs a change. There put $F=\langle v\rangle^kf_0^*$ with $k\ge1$. Since
 \[
@@ -1325,7 +1341,191 @@ For $x\ge x'$ this holds by Step 2. In this cone $M_-(v)^{-1}\ge c\,e^{|v|^2/(2T
 \end{proof}
 
 \subsection{What the proof uses of the kernel}
-For hard spheres in $\R^3$ the density of $\xi'$ after a collision is exactly $1/|v-v_*|$ on an interval. For the kernels \eqref{eq:kernel} we need only the upper bound \eqref{eq:dens}, the lower bound of the collision frequency in Lemma~\ref{l:kdamp}, and the gain of moments \eqref{eq:pov}. The product form of the kernel is not essential. For soft potentials slow particles in a hot gas are absorbed too slowly for the proof of Lemma~\ref{l:shell}, and without angular cut-off the gain and the loss term cannot be separated.
+For hard spheres in $\R^3$ the density of $\xi'$ after a collision is exactly $1/|v-v_*|$ on an interval. For the kernels \eqref{eq:kernel} we need only the upper bound \eqref{eq:dens}, the lower bound of the collision frequency in Lemma~\ref{l:kdamp}, and the gain of moments \eqref{eq:pov}. We expect that the product form of the kernel is not essential, but we do not prove this. For soft potentials slow particles in a hot gas are absorbed too slowly for the proof of Lemma~\ref{l:shell}, and without angular cut-off the gain and the loss term cannot be separated.
+
+\appendix
+\section{Every profile: proof of Theorem~\ref{thm:every}}\label{s:every}
+
+In this appendix $f$ is a solution as in Theorem~\ref{thm:every}. The equation and the statements are compatible with the substitution $v=a\hat v$, $x=(a^2/P)\hat x$, $f=(P/a^5)\hat f$. So we assume $a=P=j=1$. Then $\frac14<u_\pm<1$, $\rho_\pm=1/u_\pm$ and $T_\pm=u_\pm(1-u_\pm)\le\frac14$, by the proof of Proposition~\ref{p:rest}. In Sections~\ref{ss:evset}--\ref{ss:evgauss} the constants $C,c$ are absolute, and $C_q$ depends only on $q$.
+
+\subsection{Setting}\label{ss:evset}
+By the Cauchy--Schwarz inequality $\rho\ge1$ for almost every $x$. So the variable $y$ of \eqref{eq:y} is a homeomorphism of $\R$ that is, together with its inverse, locally absolutely continuous. Let $F(y,v)=f(x(y),v)$, where we use the representative of $f$ that is continuous in $x$ for almost every $v$, and
+\[
+\alpha(y,v)=\frac1\rho\int|v-v_*|\,F(y,v_*)\,dv_*,\qquad G=\frac1\rho\,Q^+(F,F),\qquad m_s(y)=\int|v|^sF(y,v)\,dv .
+\]
+For almost every $v$ the function $F(\cdot,v)$ is locally absolutely continuous, and
+\begin{equation}\label{eq:ev1}
+\xi\,\partial_yF=G-\alpha F .
+\end{equation}
+By Fatou's lemma $m_2(y)\le C$ for \emph{every} $y$. For almost every $y$ the mean velocity of $F(y,\cdot)$ is $\rho^{-1}\ax$, and $(m_1/\rho)^2\le m_2/\rho\le C$. So by Jensen's inequality, for almost every $y$ and all $v$,
+\begin{equation}\label{eq:ev2}
+\max(|v_\pe|,|v|-1)\le\alpha(y,v)\le|v|+C .
+\end{equation}
+
+(i) \emph{Weights.} Let $q\ge1$ and let $m_{q+1}$ be locally integrable in $y$; for $q=1$ this is the case. Since $g^2\le2S$ and $|v'|^2\le S$,
+\begin{equation}\label{eq:ev3}
+\int|v|^q(G+\alpha F)\,dv\le\frac{C_q}\rho\iint FF_*\,S^{(q+1)/2}\,dv\,dv_*\le C_q\,m_{q+1} .
+\end{equation}
+So for a weight $\psi$ with $|\psi(v)|\le C'(|v|+|v|^q)$ the function $y\mapsto\int\xi\psi F\,dv$ is locally absolutely continuous, and with $\mathsf I[\psi]=\Ex_\sigma[\psi(v')+\psi(v_*')]-\psi(v)-\psi(v_*)$ we have for almost every $y$
+\begin{equation}\label{eq:ev4}
+\frac d{dy}\int\xi\psi F\,dv=\int\psi\,(G-\alpha F)\,dv=\frac1\rho\iint_{\{|v_*|\le|v|\}}FF_*\,g\,\mathsf I[\psi]\,dv\,dv_* .
+\end{equation}
+If $\psi$ depends also on $y$, then $\int\xi\,\partial_y\psi\,F\,dv$ is to be added on the right.
+
+(ii) \emph{Duhamel's formula.} For every $y$ and almost every $v$ with $\xi>0$
+\begin{equation}\label{eq:ev5}
+F(y,v)=\int_0^\infty\exp\Bigl(-\frac1\xi\int_0^t\alpha(y-t',v)\,dt'\Bigr)\,G(y-t,v)\,\frac{dt}\xi ,
+\end{equation}
+and for $\xi<0$ the same holds with $y+t$, $y+t'$ and $|\xi|$. Indeed, on an interval $[y_m,y]$ there is an additional term, which by \eqref{eq:ev2} is at most $e^{-|v_\pe|(y-y_m)/\xi}F(y_m,v)$. As $f$ tends to $M_-$, there are $y_m\to-\infty$ with $y_m-y_{m+1}\ge1$ and $\rho(y_m)\le\rho_-+1\le5$. For $\eta\in(0,1)$ the integral of the additional term over $\{|v_\pe|\ge\eta,\ |v|\le\eta^{-1}\}$ is at most $5e^{-\eta^2(y-y_m)}$, and the sum over $m$ is finite. So the additional term tends to $0$ for almost every $v$ as $m\to\infty$. The case $\xi<0$ is the same.
+
+(iii) \emph{Small $|\xi|/|v|$.} Let $0<\theta\le\frac1{100}$ and $s\ge2$. If $|\xi|\le\theta|v|$, then $\alpha\ge|v_\pe|\ge0.9|v|$ and $0.9\,|v|t/|\xi|\ge0.4\,t/\theta+|v|t/(2|\xi|)$. So \eqref{eq:ev5}, Lemma~\ref{l:coll}(iii) and Lemma~\ref{l:K} give for every $y$
+\begin{equation}\label{eq:ev6}
+\int_{\{|\xi|\le\theta|v|\}}|v|^sF(y,v)\,dv\le\int_\R k_\theta(y-y')\Bigl[\frac1\rho\iint FF_*\,S^{s/2}\,dv\,dv_*\Bigr](y')\,dy' ,
+\end{equation}
+where $k_\theta(t)=C\,e^{-0.4|t|/\theta}K(|t|)$ and $C$ does not depend on $s$ and $\theta$. The function $k_\theta$ has a logarithmic singularity at $0$ and decays exponentially, and $\int_\R k_\theta\,dt\to0$ as $\theta\to0$.
+
+(iv) \emph{Differential inequalities.} If $Y$ is bounded and locally absolutely continuous on $\R$ and if $Y'\ge c|Y|-C'$ almost everywhere, or $Y'\le-c|Y|+C'$ almost everywhere, then $|Y|\le C'/c$. Otherwise $|Y|$ would grow exponentially in one of the two directions.
+
+(v) \emph{From means to values.} Let $U_p=\sup_y\int_y^{y+1}m_p\,dy'$. \emph{If $q\ge1$ and $U_{q+1}<\infty$, then $\sup_ym_{q+1}\le C_qU_{q+1}$.} The function $\zeta=\int|\xi||v|^qF\,dv\le m_{q+1}$ satisfies $|\zeta'|\le C_qm_{q+1}$ by \eqref{eq:ev3}, and every interval of length $1$ contains a point with $\zeta\le U_{q+1}$. So $\zeta\le C_qU_{q+1}$. By \eqref{eq:ev6} with $\theta=\frac1{100}$ we have $m_{q+1}\le100\,\zeta+C_q\int k_\theta(y-y')\,m_{q+1}(y')\,dy'$, and the claim follows as at the end of the proof of Proposition~\ref{p:energy}.
+
+\subsection{\texorpdfstring{The moment of order $5/2$}{The moment of order 5/2}}\label{ss:ev52}
+For $|v_*|\le|v|$ we write $z=|v|^2$ and $z_*=|v_*|^2$, so $S=z+z_*$. Let $\Psi$ be concave on $[0,\infty)$ and $\psi(v)=\Psi(|v|^2)$. By Lemma~\ref{l:coll}(i) $\Ex_\sigma[\psi(v')+\psi(v_*')]=\int_{-1}^1\Psi(\frac S2+2r|V|\mu)\,d\mu$. This is a nonincreasing function of $2r|V|\in[0,\frac S2]$. Hence
+\begin{equation}\label{eq:ev7}
+\Ex_\sigma[\psi(v')+\psi(v_*')]\ge\frac2S\int_0^S\Psi(t)\,dt .
+\end{equation}
+
+For $N\ge1$ let $\Psi(z)=z^{3/4}$ for $z\le N$ and $\Psi(z)=N^{1/4}z^{1/2}$ for $z>N$. This function is increasing and concave, and $\Psi(\vartheta z)\ge\vartheta^{3/4}\Psi(z)$ for $0\le\vartheta\le1$. So the right side of \eqref{eq:ev7} is at least $\frac87\Psi(S)\ge\frac87\Psi(z)$, and $\mathsf I[\psi]\ge\frac17\Psi(z)-\Psi(z_*)$. Let $Y=\int\xi\psi F\,dv$. As $|\psi|\le N^{1/4}|v|$, $Y$ is bounded, and by \eqref{eq:ev4}
+\[
+Y'\ge\frac1{7\rho}\iint_{\{|v_*|\le|v|\}}FF_*\,g\,\psi(v)\,dv\,dv_*-\frac2\rho\,m_1m_{3/2} .
+\]
+The last term is at most $2\rho^{-1/4}m_2^{5/4}\le C$ by H\"older's inequality. Let $B$ be a large absolute constant. For $|v|\ge B$ the partners with $|v_*|\le\frac12|v|$ have mass at least $\frac12\rho$, because $m_2\le C$ and $\rho\ge1$, and $g\ge\frac12|v|$ for them. The part $|v|<B$ of $\int|v|\psi F\,dv$ is at most $B^{1/2}m_2$. So $Y'\ge c\int|v|\psi F\,dv-C\ge c|Y|-C$. By (iv) $|Y|\le C$, and then $\int_y^{y+1}\int|v|\psi F\,dv\,dy'\le C$, uniformly in $N$. Let $N\to\infty$: $U_{5/2}\le C$, and by (v)
+\begin{equation}\label{eq:ev8}
+m_{5/2}(y)\le C\qquad\text{for all }y .
+\end{equation}
+
+\subsection{The energy flux of the fast particles}\label{ss:evflux}
+The next power, $3$, is the critical one, because it belongs to the constant flux $E$. For $N\ge1$ and $z\ge0$ let
+\begin{gather*}
+\Theta_N(z)=\frac{Nz}{N+z},\qquad\phi_N(z)=z-\Theta_N(z)=\frac{z^2}{N+z},\\
+\Lambda_N(z)=\frac{Nz^2}{(N+z)^2}=N\,\partial_N\Theta_N(z)=\Theta_N(z)-z\,\Theta_N'(z),
+\end{gather*}
+and $Y_N(y)=\int\xi\,\Theta_N(|v|^2)F\,dv$. For almost every $y$ the number $E-Y_N=\int\xi\,\phi_N(|v|^2)F\,dv$ is the energy flux of the fast particles.
+
+\begin{lemma}\label{l:evflux}
+There are absolute constants $N_0$ and $C$ with $|Y_N(y)-E|\le CN^{-1/4}$ for all $y\in\R$ and $N\ge N_0$.
+\end{lemma}
+\begin{proof}
+\emph{Step 1: $Y_N$ is almost monotone.} \emph{There is an absolute $c_*>0$ with}
+\begin{equation}\label{eq:ev9}
+Y_N'\ge c_*\int|v|\,\Lambda_N(|v|^2)\,F\,dv-\frac CN\qquad(N\ge N_0).
+\end{equation}
+Let $\psi=\Theta_N(|\cdot|^2)$. Since $\Theta_N$ is concave, \eqref{eq:ev7} gives for $|v_*|\le|v|$
+\[
+\mathsf I[\psi]\ge\Bigl[\frac2S\int_0^S\Theta_N\,dt-\Theta_N(S)\Bigr]-\bigl[\phi_N(S)-\phi_N(z)-\phi_N(z_*)\bigr].
+\]
+The first bracket is $\frac1S\int_0^S\Lambda_N\,dt\ge\frac13\Lambda_N(S)\ge\frac13\Lambda_N(z)$, because $\Lambda_N$ is increasing and $\Lambda_N(t)\ge(t/S)^2\Lambda_N(S)$ for $t\le S$. As $\phi_N$ is convex, the second bracket is at most $z_*\phi_N'(S)\le\frac{2z_*S}{N+S}\le\frac{4zz_*}{N+z}$. So
+\begin{equation}\label{eq:ev10}
+\mathsf I[\psi]\ge\tfrac13\Lambda_N(z)-\frac{4zz_*}{N+z} .
+\end{equation}
+If $z_*\le\frac1{100}\min(z,N)$, then the last term is at most $\frac2{25}\Lambda_N(z)$, and $\mathsf I[\psi]\ge\frac16\Lambda_N(z)$. If $z_*>\frac1{100}\min(z,N)$, then $g$ times the last term is at most $\frac{8z^{3/2}z_*}{N+z}\le\frac CN(zz_*)^{5/4}$, because $\frac{Nz^{1/4}}{N+z}\le\min(z,N)^{1/4}\le Cz_*^{1/4}$; and $\frac1\rho\iint FF_*(zz_*)^{5/4}\,dv\,dv_*=\frac1\rho m_{5/2}^2\le C$ by \eqref{eq:ev8}. Let $B$ be a large absolute constant and $N\ge B^2$. For $|v|\ge B$ the partners with $|v_*|\le\frac1{10}B$ have mass at least $\frac12\rho$, they belong to the first case, and $g\ge\frac12|v|$ for them. The part $|v|<B$ of the integral in \eqref{eq:ev9} is at most $B^3m_2/N$. This proves \eqref{eq:ev9}.
+
+\emph{Step 2: a moving level.} Fix $y_*\in\R$ and $N\ge N_0$. Let $N(y)=(N^{1/2}+|y-y_*|)^2$ and $\widetilde Y(y)=\int\xi\,\Theta_{N(y)}(|v|^2)F\,dv$. We have $|N'(y)|/N(y)=2N(y)^{-1/2}\le\frac12c_*$, if $N_0$ is large, and $\partial_N\Theta_N=\Lambda_N/N$. So by \eqref{eq:ev4} and \eqref{eq:ev9}, applied at the level $N(y)$, $\widetilde Y'\ge\frac12c_*\int|v|\Lambda_{N(y)}(|v|^2)F\,dv-\frac C{N(y)}\ge-\frac C{N(y)}$. As $\int_\R\frac{dy}{N(y)}=2N^{-1/2}$,
+\begin{equation}\label{eq:ev11}
+\widetilde Y(y_2)\ge\widetilde Y(y_1)-CN^{-1/2}\qquad(y_1<y_2).
+\end{equation}
+
+\emph{Step 3: a nonnegative functional.} Let $\mathsf h_N(z)=z^{-1/2}\phi_N(z)=\frac{z^{3/2}}{N+z}$ and $\chi_N(z)=\mathsf h_N(z)+2\int_0^z\mathsf h_N(t)\frac{dt}t$. Integration by parts gives $\int_0^zt\,\chi_N(t)\,dt=z^2\int_0^z\mathsf h_N(t)\frac{dt}t$, so
+\begin{equation}\label{eq:ev12}
+\chi_N(z)-\frac2{z^2}\int_0^zt\,\chi_N(t)\,dt=z^{-1/2}\phi_N(z) .
+\end{equation}
+The function $\chi_N$ decreases in $N$, and one checks that
+\begin{equation}\label{eq:ev13}
+\chi_N+z|\chi_N'|\le C\,\frac{z^{3/2}}{N+z},\qquad|N\,\partial_N\chi_N|\le C\min\bigl(z^{3/2}N^{-1},\,N^{1/2}\bigr).
+\end{equation}
+For $M\ge N$ let $\chi_{N,M}=\chi_N-\chi_M\ge0$ and $\psi(v)=\xi\,\chi_{N,M}(|v|^2)$; by \eqref{eq:ev13} $\chi_{N,M}\le CM^{1/2}$. For $v_*=0$ we have $|v'|^2=\frac{1+\mu}2z$ with $\mu=\sigma\cdot\frac v{|v|}$, and the mean of $v'$ for given $\mu$ is $\frac{1+\mu}2v$; for $v_*'$ replace $\mu$ by $-\mu$. So \eqref{eq:ev12} gives for $v_*=0$
+\[
+g\,\mathsf I[\psi]=|v|\,\xi\,\Bigl[\frac2{z^2}\int_0^zt\,\chi_{N,M}(t)\,dt-\chi_{N,M}(z)\Bigr]=-\xi\,(\phi_N-\phi_M)(z) .
+\]
+For $|v_*|\le|v|$ the vectors $v'$, $v_*'$ and the number $g$ differ from their values for $v_*=0$ by at most $|v_*|$. As $|\nabla\psi(w)|\le C\frac{|w|^3}{N+|w|^2}$ by \eqref{eq:ev13}, the error in this formula is at most $C|v_*|\frac{z^2}{N+z}$. The partners with $|v_*|>|v|$ have mass at most $C/z$, and $m_1\le C\rho$. So \eqref{eq:ev4} and \eqref{eq:ev8} give
+\begin{equation}\label{eq:ev14}
+\int\psi\,(G-\alpha F)\,dv=-\int\xi\,(\phi_N-\phi_M)(|v|^2)\,F\,dv+O(N^{-1/4}) ,
+\end{equation}
+because the error is at most $C\int\frac{z^2+z^{3/2}}{N+z}F\,dv\le CN^{-1/4}m_{5/2}$.
+
+Let now $N(y)$ and $\widetilde Y$ be as in Step 2 and $\mathsf D(y)=\int\xi^2\chi_{N,N(y)}(|v|^2)\,F\,dv\ge0$. By \eqref{eq:ev13} the change of the level contributes to $\mathsf D'$ at most $\frac{|N'(y)|}{N(y)}\,C\int z\min\bigl(z^{3/2}N(y)^{-1},N(y)^{1/2}\bigr)F\,dv\le CN(y)^{-1/2}N(y)^{1/4}m_{5/2}\le CN^{-1/4}$. Since $\phi_N-\phi_M=\Theta_M-\Theta_N$, \eqref{eq:ev14} gives
+\begin{equation}\label{eq:ev15}
+\mathsf D'=Y_N-\widetilde Y+O(N^{-1/4}) .
+\end{equation}
+
+\emph{Step 4: conclusion.} We have $|\xi|\Theta_N(|v|^2)\le r|v|^2$ if $|\xi|\le r$, and $|\xi|\Theta_N(|v|^2)\le N|v|^2/L$ if $|v|\ge L$. So by $m_2\le C$ and the hypothesis on the limits of $f$, $Y_N(y)\to\int\xi\,\Theta_N(|v|^2)M_\pm\,dv$ as $y\to\pm\infty$. This limit differs from $E$ by at most $\frac1N\int|v|^5M_\pm\,dv\le\frac CN$. Let $C_*$ be a large absolute constant. If $\widetilde Y\le E-C_*N^{-1/4}$ on a half-line $(-\infty,y_0]$, then $\mathsf D'\ge N^{-1/4}$ near $-\infty$ by \eqref{eq:ev15}, so $\mathsf D(y)\to-\infty$ as $y\to-\infty$. This contradicts $\mathsf D\ge0$. So there are $y\to-\infty$ with $\widetilde Y(y)\ge E-C_*N^{-1/4}$, and \eqref{eq:ev11} gives $\widetilde Y(y_*)\ge E-CN^{-1/4}$. If $\widetilde Y\ge E+C_*N^{-1/4}$ on a half-line $[y_0,\infty)$, then $\mathsf D'\le-N^{-1/4}$ near $+\infty$ and $\mathsf D(y)\to-\infty$ as $y\to\infty$, again a contradiction. So there are $y\to+\infty$ with $\widetilde Y(y)\le E+C_*N^{-1/4}$, and \eqref{eq:ev11} gives $\widetilde Y(y_*)\le E+CN^{-1/4}$. Finally $\widetilde Y(y_*)=Y_N(y_*)$, because $N(y_*)=N$, and $y_*$ is arbitrary.
+\end{proof}
+
+\subsection{All moments and the Gaussian bound}\label{ss:evgauss}
+\emph{A moment of order larger than $3$.} By \eqref{eq:ev9} and Lemma~\ref{l:evflux} $\int_y^{y+1}\int|v|\Lambda_N(|v|^2)F\,dv\,dy'\le CN^{-1/4}$ for $N\ge N_0$. Multiply by $N^{-7/8}$ and integrate over $N\ge N_0$. For $z\ge N_0$ we have $\int_{N_0}^\infty N^{-7/8}\Lambda_N(z)\,dN\ge\int_z^{2z}\frac{N^{1/8}z^2}{(N+z)^2}\,dN\ge\frac19z^{9/8}$. So $U_{13/4}\le C$.
+
+\emph{All moments.} \emph{Let $q'>q>2$. Then $U_{q'+1}$ is bounded by a number that depends only on $q$, $q'$ and $U_{q+1}$.} In this paragraph the constants depend on these numbers. For $N\ge1$ let $\Psi(z)=z^{q'/2}$ for $z\le N$, $\Psi(z)=N^{(q'-q)/2}z^{q/2}$ for $z>N$, and $\psi(v)=\Psi(|v|^2)$. Then $\Psi(\vartheta z)\le\max(\vartheta^{q/2},\vartheta^{q'/2})\Psi(z)$ for $\vartheta\ge0$. If $|v_*|\le\lambda|v|$ with $\lambda\le1$, then by Lemma~\ref{l:coll}(i) $|v'|^2\le(\frac{1+\mu}2+3\lambda)z$ and $|v_*'|^2\le(\frac{1-\mu}2+3\lambda)z$, so
+\[
+\Ex_\sigma[\psi(v')+\psi(v_*')]\le2\Psi(z)\int_0^1\max\bigl((t+3\lambda)^{q/2},(t+3\lambda)^{q'/2}\bigr)dt .
+\]
+As $\lambda\to0$ the right side tends to $\frac4{q+2}\Psi(z)$, and $\frac4{q+2}<1$. So for a small $\lambda$ we have $\mathsf I[\psi]\le-c\Psi(z)$ if $|v_*|\le\lambda|v|$, and $\mathsf I[\psi]\le C\Psi(z)$ if $\lambda|v|<|v_*|\le|v|$. The partners of the second kind have mass at most $C\lambda^{-2}|v|^{-2}$. As in Step 1 of the proof of Proposition~\ref{p:moments} it follows that $Y=\int\xi\psi F\,dv$ satisfies $Y'\le-c\int|v|\psi F\,dv+C\le-c|Y|+C$. For fixed $N$ we have $|\psi|\le C_N|v|^q$, so $Y$ is bounded by (v). By (iv) $|Y|\le C$, hence $\int_y^{y+1}\int|v|\psi F\,dv\,dy'\le C$, uniformly in $N$. Let $N\to\infty$.
+
+We start with $q=\frac94$, and (v) gives $m_s(y)\le C_s$ for all $s\ge2$ and all $y$.
+
+\emph{The Gaussian bound.} For integers $k\ge1$ let $X_k=\sup_ym_{2k}/k!$, $A_k=\sup_y\int_y^{y+1}m_{2k+1}\,dy'/k!$, $\gamma_k=\frac2{k+1}$, and for $k\ge2$ let $s_k=X_k+\gamma_k\sum_{i=1}^{k-1}A_iX_{k-i}$.
+
+(1) \emph{$A_k\le27s_k$ for $k\ge2$.} By Lemma~\ref{l:coll}(v) $\Ex_\sigma[|v'|^{2k}+|v_*'|^{2k}]\le\gamma_kS^k$. We expand $S^k$ and use $g\le|v|+|v_*|$, $\int|v|^{2k}\alpha F\,dv\ge m_{2k+1}-m_{2k}$, $1-\gamma_k\ge\frac13$ and $\rho\ge1$. So $Y_k=\int\xi|v|^{2k}F\,dv$ satisfies
+\begin{equation}\label{eq:ev16}
+Y_k'\le-\tfrac13m_{2k+1}+\mathsf S_k,\qquad\mathsf S_k=m_{2k}+\gamma_k\sum_{i=1}^{k-1}\binom kim_{2i+1}m_{2(k-i)} ,
+\end{equation}
+and the integral of $\mathsf S_k$ over an interval of length $1$ is at most $k!\,s_k$. As $|Y_k|\le m_{2k+1}$ and $Y_k$ is bounded, integration from $-\infty$ and from $+\infty$ gives $|Y_k|\le k!\,s_k\sum_{l\ge0}e^{-l/3}\le4\,k!\,s_k$. Now integrate \eqref{eq:ev16} over $[y,y+1]$.
+
+(2) \emph{$\int|\xi||v|^{2k}F\,dv\le C\,k!\,s_k$ for $k\ge2$ and all $y$.} The derivative of this function of $y$ is at most $\int|v|^{2k}(G+\alpha F)\,dv\le2\int|v|^{2k}\alpha F\,dv+\mathsf S_k$, by the same expansion. By \eqref{eq:ev2} and (1) its integral over an interval of length $1$ is at most $C\,k!\,s_k$, and every such interval contains a point where the function is at most $k!A_k$.
+
+(3) Fix an absolute $\theta$ with $\int k_\theta\,dt\le\frac14$. By \eqref{eq:ev6} with $s=2k$ the part $|\xi|\le\theta|v|$ of $m_{2k}$ is at most $\frac14k!\,\bigl[2X_k+\sum_{i=1}^{k-1}X_iX_{k-i}\bigr]$. Hence
+\begin{equation}\label{eq:ev17}
+X_k\le\frac2{\theta\,k!}\sup_y\int|\xi||v|^{2k-1}F\,dv+\frac12\sum_{i=1}^{k-1}X_iX_{k-i} .
+\end{equation}
+Let $k\ge3$ and $\eps>0$. Since $|v|^{2k-1}\le\frac12\bigl(\eps k^{-1/2}|v|^{2k}+\eps^{-1}k^{1/2}|v|^{2k-2}\bigr)$, (2) for $k$ and for $k-1$ shows that the first term in \eqref{eq:ev17} is at most $C(\eps s_k+\eps^{-1}s_{k-1})$. As $s_k\le X_k+\sum_{i=1}^{k-1}A_iX_{k-i}$, we can take a small absolute $\eps$ and get $X_k\le C\sum_{i=1}^{k-1}(A_i+X_i)X_{k-i}+Cs_{k-1}$.
+
+(4) Let $B_1=\max(X_1,A_1)$ and $B_k=\max(X_k,s_k,A_k)$ for $k\ge2$. By (1) and (3) there is an absolute $C_3$ with $B_k\le C_3\sum_{i=1}^{k-1}B_iB_{k-i}+C_3B_{k-1}$ for $k\ge3$, and $B_1,B_2$ are bounded by absolute constants. We have $\sum_{i=1}^{k-1}i^{-2}(k-i)^{-2}\le C_4k^{-2}$. Let $\omega_0=(2C_3C_4)^{-1}$, and let $K_0\ge8C_3$ be so large that $B_1\le\omega_0K_0$ and $B_2\le\frac14\omega_0K_0^2$. By induction $B_k\le\omega_0K_0^kk^{-2}$ for all $k$; indeed, for $k\ge3$ the two terms are at most $C_3C_4\omega_0^2K_0^kk^{-2}$ and $4C_3\omega_0K_0^{k-1}k^{-2}$, each at most half of the bound. So with $c_0=(2K_0)^{-1}$
+\[
+\int\bigl(e^{c_0|v|^2}-1\bigr)F(y,v)\,dv=\sum_{k\ge1}c_0^k\,\frac{m_{2k}(y)}{k!}\le\omega_0\qquad\text{for all }y .
+\]
+In the original units these are the bounds of the moments and the Gaussian bound in Theorem~\ref{thm:every}(a).
+
+\subsection{The density}\label{ss:evdens}
+From now on the constants depend on $J=(j,P,E)$. For almost every $x$ the function $f(x,\cdot)$ has the fluxes $J$ and bounded moments. So $\nu(f)(x,v)\ge c(1+|v|)$ for all $v$, by the argument in Section~\ref{ss:pstructure}. This completes the proof of (a). It follows that
+\begin{equation}\label{eq:ev18}
+\alpha(y,v)\ge c\,|v|\qquad\text{for almost every }y\text{ and all }v .
+\end{equation}
+Indeed, if $|v-\rho^{-1}\ax|\ge\frac12|v|$, this holds by Jensen's inequality; otherwise $|v|\le2/\rho$ and $\alpha=\nu(f)/\rho\ge c/\rho\ge\frac c2|v|$.
+
+The proofs of Lemma~\ref{l:carry} and of Proposition~\ref{p:dense} apply to $f(x,\cdot)$: replace the sums with $\Gamma_{ii_*}^{kk_*}$ by integrals with $g\,d\sigma\,dv\,dv_*$; all collisions are allowed. So $D(f(x,\cdot))\ge c_2\,\rho(x)\log\frac{\rho(x)}{R_1}$ for almost every $x$. Let $H_f=\int_\R D(f(x,\cdot))\,dx$. In the variable $y$ this gives $\int_\R\log_+\frac\rho{R_1}\,dy\le H_f/c_2$. So for $X>R_1$
+\begin{equation}\label{eq:ev19}
+\bigl|\{y:\rho(y)>X\}\bigr|\le\frac{H_f}{c_2\log(X/R_1)} .
+\end{equation}
+
+\emph{Boundedness of $\rho$.} Let $\rho\in L^2_{\loc}(\R)$; in the variable $y$ this means $\rho\in L^1_{\loc}(dy)$. Let $I=[y_1,y_2]$. We use Duhamel's formula on $I$, starting from $y_1$ for $\xi>0$ and from $y_2$ for $\xi<0$. With \eqref{eq:ev18} and Lemma~\ref{l:K0} we get
+\begin{equation}\label{eq:ev20}
+\rho(y)\le\rho(y_1)+\rho(y_2)+\int_I\mathsf q(y-y')\,\rho(y')\,dy'\quad(y\in I),\qquad\mathsf q(t)=C\,K_0(c|t|) .
+\end{equation}
+Let $\eps>0$ be so small that $\int_{|t|\le4\eps}\mathsf q\,dt\le\frac14$, and choose $X$, depending on $J$ and $H_f$, such that the right side of \eqref{eq:ev19} is at most $\eps$. For every $y_0$ there are $y_1\in(y_0-2\eps,y_0)$ and $y_2\in(y_0,y_0+2\eps)$ with $\rho(y_1),\rho(y_2)\le X$. On $I=[y_1,y_2]$ the integral operator in \eqref{eq:ev20} has norm at most $\frac14$ on $L^1(I)$ and on $L^\infty(I)$. Since $\rho\in L^1(I,dy)$, iteration of \eqref{eq:ev20} gives $\rho\le2X\sum_{l\ge0}4^{-l}\le3X$ almost everywhere on $I$, and then \eqref{eq:ev20} gives $\rho\le3X$ everywhere on $I$. So $\rho\le3X$ on $\R$.
+
+\emph{All other properties.} Since $\rho$ is bounded and (a) holds, the proofs of Lemma~\ref{l:marg} and of part (c) in Section~\ref{ss:pstructure} apply to $f$. So $f$ has the properties (a)--(c) of Theorem~\ref{thm:structure}, with constants that depend on $J$ and $H_f$. By Remark~\ref{r:hyp}(i) the assertions of Theorem~\ref{thm:smooth} hold for $f$. In particular $f>0$, and with some $b>0$ and a constant $C$ that depends on $f$
+\begin{equation}\label{eq:ev21}
+f(x,v)+|Q(f,f)(x,v)|\le C\,e^{-b|v|^2}\qquad\text{for all }x,v ,
+\end{equation}
+which implies (d) of Theorem~\ref{thm:structure}.
+
+\emph{The total entropy production.} It remains to show that the constants in Theorem~\ref{thm:structure} depend on $J$ only. We show that $H_f\le H_\infty$, with $H_\infty$ from \eqref{eq:Hinf}. Let $\mathsf m(v)=e^{-|v|^2}$, $0<\delta<1$ and $B_\delta(x)=\int\xi\,(f+\delta\mathsf m)\log(f+\delta\mathsf m)\,dv$. As $|\log(f+\delta\mathsf m)|\le C+|v|^2+\log\frac1\delta$, we may differentiate under the integral sign, and $\int Q(f,f)\,dv=0$ gives
+\[
+B_\delta'=\int Q(f,f)\log(f+\delta\mathsf m)\,dv=-\frac14\iiint g\,(f'f_*'-ff_*)\log\frac{\Pi'}\Pi\,d\sigma\,dv\,dv_* ,
+\]
+where $\Pi=(f+\delta\mathsf m)(f_*+\delta\mathsf m_*)$ and $\Pi'=(f'+\delta\mathsf m')(f_*'+\delta\mathsf m_*')$. Since $\mathsf m\mathsf m_*=\mathsf m'\mathsf m_*'$, we have $f'f_*'-ff_*=\Pi'-\Pi-\delta(f'\mathsf m_*'+\mathsf m'f_*'-f\mathsf m_*-\mathsf mf_*)$. By \eqref{eq:ev21} the last term contributes at most $C\delta(1+\log\frac1\delta)$ to $B_\delta'$, uniformly in $x$. So for $x_1<x_2$
+\[
+\int_{x_1}^{x_2}\frac14\iiint g\,(\Pi'-\Pi)\log\frac{\Pi'}\Pi\,d\sigma\,dv\,dv_*\,dx\le B_\delta(x_1)-B_\delta(x_2)+C(x_2-x_1)\,\delta\bigl(1+\log\tfrac1\delta\bigr).
+\]
+Let $\delta\to0$. By Fatou's lemma and \eqref{eq:ev21} $\int_{x_1}^{x_2}D(f(x,\cdot))\,dx\le\int\xi f\log f(x_1,v)\,dv-\int\xi f\log f(x_2,v)\,dv$. As $x_1\to-\infty$ and $x_2\to\infty$ the right side tends to $H_\infty$ by dominated convergence. This completes the proof of Theorem~\ref{thm:every}. \qed
 
 \begin{thebibliography}{99}
 

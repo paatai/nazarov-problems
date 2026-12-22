@@ -5,7 +5,7 @@ Theorem 5: the integral of |x.theta|^p over K is a convolution of rho_K^(n+p) wi
 multipliers (n = 2: Fourier series; n = 3: bodies of revolution, Legendre series).  Theorem 6(a): n = 3, E = two unit balls at the distance D, or an
 ellipsoid of revolution; the inner integral is the Fourier transform of the homogeneous function F(x) = int t^(n-p-1) g_E(tx) dt."""
 import numpy as np
-from scipy.special import gammaln, gamma, eval_legendre, roots_legendre, digamma
+from scipy.special import gammaln, gamma, eval_legendre, roots_legendre
 rng = np.random.default_rng(5)
 def rgamma(x): return 1/gamma(x) if not (x <= 0 and float(x).is_integer()) else 0.
 # ---------- Theorem 5, n = 2 ----------
@@ -14,7 +14,7 @@ def mult2(p):   # int_0^{2 pi} |cos t|^p e^{imt} dt for even m, 0 for odd m
     even = np.arange(0, N//2+1, 2); s = np.zeros(N//2+1)
     c = 2*np.pi*gamma(1+p)/2**p
     # 1/Gamma(1+p/2-m/2) = Gamma(m/2-p/2) sin(pi(m/2-p/2))/pi
-    v = np.exp(gammaln(even/2-p/2+0j if False else np.abs(even/2-p/2))-gammaln(1+p/2+even/2))*np.sin(np.pi*(even/2-p/2))/np.pi
+    v = np.exp(gammaln(np.abs(even/2-p/2))-gammaln(1+p/2+even/2))*np.sin(np.pi*(even/2-p/2))/np.pi
     if p > 0: v[0] = rgamma(1+p/2)**2
     else: v[0] = np.exp(gammaln(-p/2)-gammaln(1+p/2))*np.sin(-np.pi*p/2)/np.pi if p < 0 else 1.
     s[even] = c*v; return s[m]
