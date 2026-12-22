@@ -45,10 +45,10 @@ def ascend(T, z, smax=None, maxit=40000):
         u = f(abs(F0).log() - abs(Z)**2/2 + T.delta*T.J)
         if U_ is not None and u < U_ - 1e-9: h /= 4; z = path[-2]; path.pop(); U_ = None; n += 1; continue
         U_ = u; h = min(h*4, 1e7)
-        near = abs(V) > .05
+        near = abs(V) > .05 or abs(z) < 3*T.Xf          # small steps off the crests, in the necks and near the start of the root
         while True:
             A = 1/h + 1; D = A*A - abs(B)**2; d = (A*V + B*V.conjugate())/D if D > 0 else None
-            if d is not None and abs(d) <= (.12 if near else smax) and (d*V.conjugate()).real > 0: break
+            if d is not None and abs(d) <= (.1 if near else smax) and (d*V.conjugate()).real > 0: break
             h /= 2
             if h < 1e-12: break
         if abs(V) < 1e-11 or abs(d) < 1e-11: break

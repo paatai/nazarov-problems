@@ -24,16 +24,15 @@ for case in range(4):
             a, b = frame(n); C = np.cos(ang)[:, None] * a + np.sin(ang)[:, None] * b; d = dens(C); s2 = np.sin(ang[:, None] - ang[None, :])**2; out[i] = .5 * 4 * (d[:, None] * d[None, :] * s2).sum() * (np.pi / 180)**2 / 2
         return out
     gG = g(G); hK = .5 * np.abs(G @ G.T) @ (w * gG); fG = Phi(g, G); vol = (hK * fG * w).sum() / 3; hM = .5 * np.abs(G @ G.T) @ (w * fG)                                    # h_K, density f of S_K, |K|, h_{Pi K}
-    fine = Phi(g, G[:1]);                                                 # density of S_M, for |M|
     from scipy.interpolate import RegularGridInterpolator
     fi = RegularGridInterpolator((z, np.r_[f, 2 * np.pi]), np.c_[fG.reshape(nz, nf), fG.reshape(nz, nf)[:, :1]], method='cubic', bounds_error=False, fill_value=None); fun = lambda U: fi((U[..., 2], np.mod(np.arctan2(U[..., 1], U[..., 0]), 2 * np.pi)))
     volM = (hM * Phi(fun, G) * w).sum() / 3; lawS, lawX = w * fG * hK / (3 * vol), w * gG * hM / (3 * vol)
     Q = (lawS * np.log(fG * hK**4)).sum() - (lawX * np.log(gG * hM**4)).sum() + math.log(volM / vol)
     # D and I by Monte Carlo over triples from g x g x g with weights |det|
-    N = 1500000; pg = w * gG / (w * gG).sum(); I = rng.choice(len(G), size=(3, N), p=pg); X, Y, Z = G[I[0]], G[I[1]], G[I[2]]; jit = lambda U: U                                # (grid points as nodes of the quadrature)
+    N = 1500000; pg = w * gG / (w * gG).sum(); I = rng.choice(len(G), size=(3, N), p=pg); X, Y, Z = G[I[0]], G[I[1]], G[I[2]]                       # grid points as nodes of the quadrature
     dt = np.abs(np.einsum('ij,ij->i', X, np.cross(Y, Z))); W = dt / dt.sum(); cr = lambda U, V: np.linalg.norm(np.cross(U, V), axis=1); ok = dt > 1e-9; X, Y, Z, dt, W, I = X[ok], Y[ok], Z[ok], dt[ok], W[ok], I[:, ok]
     a, b, c = unit(np.cross(Y, Z)), unit(np.cross(Z, X)), unit(np.cross(X, Y)); dabc = dt**2 / (cr(X, Y) * cr(Y, Z) * cr(Z, X)); E = lambda q: (W * q).sum()
     lf = sum(np.log(fun(q)) for q in (a, b, c)); lg = np.log(gG[I[0]]) + np.log(gG[I[1]]) + np.log(gG[I[2]])
     D = E(lg + np.log(dt) - math.log(6 * vol) - (lf + np.log(dabc) - math.log(6 * volM)) - 3 * np.log(dabc / dt))
     Hs = -(lawS * np.log(fG * hK / (3 * vol))).sum(); Hx = -(lawX * np.log(gG * hM / (3 * vol))).sum(); XA = np.abs(np.einsum('ij,ij->i', X, a)); In = Hs - Hx - E(np.log(XA)) + 2 * E(np.log(cr(X, Y)))
-    print('case %d: int g h_M/(3|K|) = %.5f, |K| two ways %.5f; Q = %.5f, D - 4I = %.5f (D = %.5f, I = %.5f)' % (case, lawX.sum(), (np.abs(np.linalg.det(np.stack([G[I[0][:1000]], G[I[1][:1000]], G[I[2][:1000]]], 1))).mean() > 0) * vol, Q, D - 4 * In, D, In))
+    print('case %d: total mass of the law of X %.5f; Q = %.5f, D - 4I = %.5f (Monte Carlo error about 10^-3; D = %.5f, I = %.5f)' % (case, lawX.sum(), Q, D - 4 * In, D, In))

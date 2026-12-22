@@ -15,3 +15,6 @@ ratio with absolute values | ratio with signs | control (even kernel)
   curve, angle 1/sqrt j    N =   64 : 0.0071 | -0.0005 | 0.040
   curve, angle 1/sqrt j    N =  256 : 0.0047 | -0.0001 | 0.061
   curve, angle 1/sqrt j    N = 1024 : 0.0068 | +0.0003 | 0.091
+  curve, angle 1/sqrt j    N = 2048 : 0.0040 | +0.0004 | 0.105
+  Cantor gaps 1/(j+2)      N =   64 : 0.0153 | -0.0023 | 0.052
+  Cantor gaps 1/(j+2)      N =  256 : 0.0130 | -0.0018 | 0.082

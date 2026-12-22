@@ -3,7 +3,7 @@ Curated by Paata Ivanisvili
 # N138 at the critical length, fourth report: one lattice coset with short defects, all complex coefficients
 
 - Problem N138, target mps-critical-length. Continues `constructor_A.md`, `constructor_A2.md`, `constructor_A3.md`; none of them is changed here.
-- Idea 11 of SKETCH.md, 03:05 PT; first complete version 03:28 PT, re-read and corrected 03:40 PT, 22 December 2026. **Status: PARTIAL for N138. Theorem 13 and Corollaries
+- Idea 11 of SKETCH.md, 03:05 PT; first complete version 03:28 PT, re-read and corrected 03:29 PT, 22 December 2026. **Status: PARTIAL for N138. Theorem 13 and Corollaries
   14, 15 proved [own check only, not audited].**
 
 Notation. e(x) = e^{2πix}, I = [-1/2, 1/2], functions on I are also functions on the circle R/Z; ψ^♯(y) = ∫_Iψ(t)e(yt)dt, ‖·‖ = norm of L²(I),

@@ -125,3 +125,12 @@ exactly biorthogonal to S, vanishing at t = ±1/2 (decay d^{-2}): Ψ_j^(y) = c s
 integers m_i next to λ_i and bounded partial sums of m_i - λ_i; each defect block has one spare missing integer. (3) Subtract from F_R a
 damped MPS sum of Ψ_j with targets t_k: this removes the leakage with errors O(1/r) without logarithm. Expected: c(K_0) for ALL complex
 coefficients. To be written with full proof (constructor_A4.md).
+**Outcome (03:30 PT):** survives; constructor_A4.md, Theorem 13 (criterion) and Corollary 14 (K_0 consecutive elements outside the coset at most;
+constant independent of the number of runs). Numerics: code_A/lattice_defect_dual_check.py (without step (3) the errors exceed 1; with it
+they are below 0.1).
+
+**Idea 12 (the same for long defect blocks, e.g. the dyadic chains; 03:18-03:25 PT). Fails, critical.** For a long defect block the duals Ψ_λ
+behave like a weighted Hilbert kernel with exponents -f and f-1 at the two ends of the block (f = shift). One of them is <= -1/2, so the ℓ²
+bound fails (like L^{|f-1/2|}, logarithmically for f = 1/2; code_A/bessel_growth.py), although the sup norms stay bounded. In a chain the
+decay needed for the low blocks asks for an accumulated exponent < -1/2, the ℓ² bound for one inside (-1/2, 1/2). For Z and 1/2+Z both
+conditions are exactly critical (logarithms). A proof for the chains needs a cancellation beyond ℓ².
