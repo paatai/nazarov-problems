@@ -3020,6 +3020,7 @@ problems:
   - Wiener chaos
   - Cameron–Martin formula
   recorded: '2026-12-22 01:52 PT'
+  recorded_commit: 'ed801113'
 - id: N097
   slug: landis-conjecture-sharp-exponential-form-for-rea
   title: Landis' conjecture (sharp exponential form) for real potentials in the plane
@@ -5721,6 +5722,7 @@ problems:
   - real-analytic nonlinearities
   - Boltzmann equation
   recorded: '2026-12-22 01:52 PT'
+  recorded_commit: 'ed801113'
 - id: N182
   slug: can-backward-uniqueness-fail-for-lipschitz-g-wit
   title: Can backward uniqueness fail for Lipschitz $\mathcal G$ with small Lipschitz constant?
@@ -6071,6 +6073,7 @@ problems:
   - Liouville numbers
   - correlation dimension
   recorded: '2026-12-22 01:52 PT'
+  recorded_commit: 'ed801113'
 - id: N192
   slug: furstenberg-s-projection-question-for-the-one-di
   title: Furstenberg's projection question for the one-dimensional Sierpiński gasket
@@ -6798,6 +6801,7 @@ problems:
   - negative moments
   - Poisson environment
   recorded: '2026-12-22 01:52 PT'
+  recorded_commit: 'ed801113'
 - id: N215
   slug: factorization-formula-in-the-fully-continuous-se
   title: Factorization formula in the fully continuous setting
@@ -6834,6 +6838,7 @@ problems:
   - shear invariance
   - rate of convergence
   recorded: '2026-12-22 01:52 PT'
+  recorded_commit: 'ed801113'
 - id: N216
   slug: tails-of-ln-z-and-growth-of-the-moments-of-z
   title: Tails of Φ = −ln Z^∞ and growth of the moments of Z^∞
@@ -7119,6 +7124,7 @@ problems:
   - Cameron–Martin shifts
   - small nodal components
   recorded: '2026-12-22 01:52 PT'
+  recorded_commit: 'ed801113'
 - id: N226
   slug: maximal-p-surface-area-of-convex-bodies
   title: Maximal $\gamma_p$-surface area of convex bodies

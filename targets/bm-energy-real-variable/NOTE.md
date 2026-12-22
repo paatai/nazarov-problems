@@ -1,6 +1,8 @@
 # N151 / P038-Q2 — real-variable proof of the Beurling–Malliavin energy theorem
 
-Status of the problem: **STILL OPEN** (re-checked 2026-12-08, see §6). This note is written by the constructor run of
+**Update, 22 December 2026: solved, see `../beurling-malliavin-real-variable/AUDIT.md`; the missing lemma (QN) is a by-product. The text below shows the state of 8 December 2026.**
+
+Status of the problem on 8 December: **STILL OPEN** (re-checked 2026-12-08, see §6). This note is written by the constructor run of
 2026-12-08; the claim ledger of the attack is at the end of `constructor_A.md`.
 
 ## 1. Statement (P038 = Mashreghi–Nazarov–Havin, St. Petersburg Math. J. 17 (2006) 699–744, §3.4, p. 730)

@@ -116,5 +116,5 @@ G. Halász (Studies in Pure Mathematics, Birkhäuser, 1983, 259–269) can be us
 - Sheet N234: item (vi), md5 of `problem.tex` ba25c1c005abbbe0616a93e65bd4f212. **N234 stays PARTIAL.** The paper (version 2) is corrected separately.
 
 ## Later additions (01:41 PT, 22 December 2026)
-- The paper is corrected: version 2.1 of `paper/turan-small-sets/` states Propositions 10.2 and 10.3 without a hypothesis (10.2 (i) for δ ≤ 1/2, (ii) for δ ≤ 1/3). A second reading of the printed Section 10.2 is in `paper/turan-small-sets/READING_10_2.md`.
+- The paper is corrected: version 2.1 of `paper/turan-small-sets/` states Propositions 10.2 and 10.3 without a hypothesis (10.2 (i) for δ ≤ 1/2, (ii) for δ ≤ 1/3). The printed Section 10.2 was read line by line by an independent reader (`paper/turan-small-sets/READING_10_2.md`): correct; four small corrections, applied in version 2.1, revision 1 (01:53 PT). For real frequencies the inequality of Halász, with the same constants, also follows from Corollary 2.1 of Lorch and Russell, so nothing rests on his unread proof.
 - Sheet N234, item (vii): a linear rate for all measurable E in the middle of I, from the inequality across a gap in the middle (`targets/halasz-gap-inequality/AUDIT.md`). N234 stays PARTIAL.

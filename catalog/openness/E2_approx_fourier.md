@@ -73,7 +73,7 @@
 - Statement: Using the real-variable (Hilbert-transform) method of Havin–Mashreghi–Nazarov, prove the Beurling–Malliavin theorem in the form stated in P038 (§3.4, p. 730): if Ω = |log ω| ∈ L¹(dP) and the Dirichlet-type energy E(Ω/x) < ∞, then for every p ∈ [1, ∞) the space L^p_ω contains a nonzero function with spectrum of arbitrarily small width, and (p = ∞) for every ε > 0 the regularized majorant ω_ε(x) = |Ext ω|(x + iε) is fully admissible (ω itself if Ω ∈ Lip₁(ℝ)).
 - Status: STILL OPEN.
 - Evidence:
-  - No elementary or real-variable proof of the energy theorem has been found.
+  - No elementary or real-variable proof of the energy theorem has been found in the literature (for the solution of this project see the last line of this block).
   - The real-variable method has been extended only from Lipschitz Ω to the classes V_β: I. Vasilyev, "A generalization of the Beurling–Malliavin majorant theorem", Anal. PDE 17 (2024) 3355–3369, arXiv:2203.16674. Theorem 1.1 covers Ω ∈ L¹(dP) ∩ V_β, meaning Ω is β-Hölder on each dyadic block J_j with constants κ_j satisfying Σ_j 2^{−|j|} κ_j^{1/(1−β)} < ∞. This class does not contain general finite-energy Ω.
   - The Belov–Havin survey, arXiv:1309.7130, gives no elementary proof.
 - Most recent confirmation of openness: Limani, arXiv:2604.24900 (April 2026), on BM1 under the energy condition: "The proof is, again, long, and we refer the reader to [Koosis] and [Havin–…] for details."

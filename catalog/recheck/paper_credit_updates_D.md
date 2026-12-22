@@ -38,6 +38,8 @@ md5 (`main.tex`, `main.pdf`):
 | `lattice-lebesgue` | b4b4c3fa6074e8289d5b61509f14d5fe | 5d6b467a6a9862eb7fd94cd4b4531d8a |
 | `abn-constant` | 3d1a3ef06ba27a691d44846d00846462 | a7640c79e4fcde6bf1a4dfe2744b6364 |
 
+(Later, 01:53 PT: `turan-small-sets` is at version 2.1, revision 1, after an independent reading of its Section 10.2; md5 values in its `STATUS.md`.)
+
 ## 2. Sheets
 
 - **N143.** New item in "Previous results": the gap in the printed proof of Theorem A of Nazarov, Sodin and Volberg (interior maximum of |f|), and a complete repair of half a page. **It proves Theorem A exactly as stated**, with the unrounded Bang degree. The end-point case is taken from N144, item (5) (`targets/bang-degree-2`, Theorem 2 (a); verified there). Around the maximum the n zeros on the shorter side are divided out; the quotient lies in the class with shifted, smaller weights, and the end-point case is used on both sides.

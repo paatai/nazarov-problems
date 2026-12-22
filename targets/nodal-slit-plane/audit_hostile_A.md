@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A: `nodal-slit-plane` (N093, part (a), plane cut along a ray)
 
-December 22, 2026, 01:24–01:49 PT. Two versions of `constructor_A.md` were audited completely:
+December 22, 2026, 01:24–01:53 PT. Two versions of `constructor_A.md` were audited completely:
 
 - **current version** ("general version"), md5 `485c925492604885b29550541ce39068` (01:26 PT): law invariant under *one* rotation by an angle $\alpha\notin\pi\mathbb Z$;
 - the version named in the task, md5 `6b0a0b489ea9f2f7373f6e1c6aab6cdf` (01:23 PT): isotropic fields, and a Theorem 4 for the symmetries of the square or the triangle under a uniqueness assumption. The current version contains it and needs no uniqueness.
@@ -40,7 +40,7 @@ In rows with large $r$ a curve and its tail at $R'>R$ have the same points. So t
 
 **F4 (decay; wording).** For isotropic fields "no atoms" is *equivalent* to $\kappa(x)\to0$, because $\kappa(x)=\int J_0(|x||\omega|)\,d\rho(\omega)$. Write "no assumption on the sign of the covariance or on its rate of decay" (Section 11 and status line), at least where the random plane wave is meant.
 
-**F5 (literature).** Add C. D. Howard and C. M. Newman, Ann. Probab. 29 (2001), 577–623, Section 1.3: for the minimal spanning tree of a planar Poisson process, rotation invariance implies that the directions along the path to infinity accumulate at every point of the circle. This is the principle of 6.3 for a *unique* end. Add T. Garcia-Sanchez, arXiv:2604.04672 (2026), on the possible numbers of one-ended and two-ended trees in stationary planar forests. For the winding of spanning trees cite R. Kenyon, J. Math. Phys. 41 (2000), 1338–1363.
+**F5 (literature).** Add C. D. Howard and C. M. Newman, Ann. Probab. 29 (2001), 577–623, Section 1.3: for the minimal spanning tree of a planar Poisson process, rotation invariance implies that the directions along the path to infinity accumulate at every point of the circle. This is the principle of 6.3 for a *unique* end. Add J. Chaika and A. Krishnan, Probab. Theory Related Fields 175 (2019), 655–675, Corollary 2.14: disjoint two-sided infinite trajectories of a stationary lattice model have a common asymptotic velocity, and by ergodicity its direction is deterministic. This is close to 5.1 with 6.3, but it gives nothing at speed 0 and does not treat winding. Add T. Garcia-Sanchez, arXiv:2604.04672 (2026), on the possible numbers of one-ended and two-ended trees in stationary planar forests. For the winding of spanning trees cite R. Kenyon, J. Math. Phys. 41 (2000), 1338–1363.
 
 **F6 (for the sheet).** The question is about finite *volume*. For stationary fields this is the same as boundedness: almost surely every unbounded component of $\{F\ne0\}$ has infinite area (Alexander 1996, Proposition 2.7).
 
@@ -104,9 +104,9 @@ So stationarity, ergodicity, all isometries, symmetry of the signs and planarity
 - *Klausen–Kravitz* (arXiv:2602.12261v2, 7 August 2026) and *Timár* (arXiv:2603.13642v2) (read): half-planes, under finiteness or tolerance assumptions. No winding, no slit plane.
 - *`nodal-half-plane`:* half-planes for fields with a rotation symmetry are contained in Theorem 2, and for all half-planes at once. The reduced version of that target (no symmetry but finitely many unbounded domains; rates) is not contained and remains a separate result.
 
-*Searches* (22 December 2026, 01:27–01:45 PT): full texts of the papers above, of Alexander 1996 and Severo, parts of Garcia-Sanchez; titles of the works that cite the papers of 1991, 1996, 2009 and 2023 (27, 31, 9 and 34 titles); 12 arXiv queries (winding, asymptotic direction, slit, two-ended, treelike, nodal lines in half-planes); five web searches; three Zenodo queries. Nothing on winding or slit planes for unbounded nodal domains or for infinite clusters of stationary processes. For the random plane wave in the whole plane the question is still open.
+*Searches* (22 December 2026, 01:27–01:45 PT): full texts of the papers above, of Alexander 1996 and Severo, parts of Garcia-Sanchez and of Chaika–Krishnan; titles of the works that cite the papers of 1991, 1996, 2009 and 2023 (27, 31, 9 and 34 titles); 12 arXiv queries (winding, asymptotic direction, slit, two-ended, treelike, nodal lines in half-planes); five web searches; three Zenodo queries. Nothing on winding or slit planes for unbounded nodal domains or for infinite clusters of stationary processes. For the random plane wave in the whole plane the question is still open.
 
-*Verdict:* Theorems 1 and 2 and Corollary 3 are **new as far as I can tell**. Known ingredients: at most two boundary lines (Alexander 1996), strips (Burton–Keane 1991), no direction for a unique end (Howard–Newman 2001). New: the comparison of the arguments of disjoint curves, infinitely many ends, winding in both directions, the slit plane.
+*Verdict:* Theorems 1 and 2 and Corollary 3 are **new as far as I can tell**. Known ingredients: at most two boundary lines (Alexander 1996), strips (Burton–Keane 1991), no direction for a unique end (Howard–Newman 2001), common directions of disjoint trajectories (Chaika–Krishnan 2019). New: the comparison of the arguments of disjoint curves, infinitely many ends, winding in both directions, the slit plane.
 
 ## 8. Wording that I accept for the sheet
 
@@ -117,13 +117,14 @@ Let $F$ be a centred stationary Gaussian field on $\R^2$ whose spectral measure 
 of $F$ is invariant under the rotation by some angle that is not a multiple of $\pi$. This holds for isotropic fields, for instance the random plane wave, and
 for fields with the symmetries of the square. Then almost surely, simultaneously for all rays $r\subset\R^2$, all connected components of $\{x\notin r:F(x)\ne0\}$
 are bounded; in particular all nodal domains of $F$ in half-planes and in sectors of angle less than $2\pi$ are bounded. If the law of $F$ is also invariant under a
-reflection, then almost surely every path to infinity on which $F\ne0$, and every unbounded nodal line, winds around every point infinitely often in both directions.
+reflection, then almost surely every path to infinity on which $F\ne0$, and every unbounded nodal line, winds around every point infinitely often in both
+directions: the upper limit of its argument is $+\infty$ and the lower limit is $-\infty$.
 \end{theorem*}
-No assumption is made on the sign of the covariance or on its rate of decay. So for the plane cut along a ray the answer to (a) is yes. In the whole plane the
-question remains open for the random plane wave: an unbounded nodal domain, if there is one, has the winding property of the theorem. The proof uses only
+No assumption is made on the sign of the covariance or on its rate of decay. So for these fields the answer to (a) is yes if the plane is cut along a ray. In the
+whole plane the question remains open for the random plane wave: an unbounded nodal domain, if there is one, has the winding property of the theorem. The proof uses only
 stationarity, ergodicity and symmetry. Such arguments cannot settle the whole plane: the uniform spanning tree of $\Z^2$ and its dual are both infinite.
 
-\emph{Proof in brief.} (1) An unbounded nodal domain has at most two unbounded boundary lines (Alexander \cite[Lemma~2.6]{Ale96}). So the unbounded nodal lines are
+\emph{Proof in brief.} (1) An unbounded nodal domain has at most two unbounded boundary lines (Alexander \cite[Lemma~2.6 and Remark~2.10]{Ale96}). So the unbounded nodal lines are
 ordered like an interval of $\Z$, and their ends have a cyclic order at infinity. (2) If two disjoint curves go to infinity, then for suitable branches of the
 argument the upper limits satisfy $S^+(E)\le S^+(E')\le S^+(E)+2\pi$, and the same holds for the lower limits. So $S^+$ is finite for all ends or for none.
 (3) Suppose that it is finite. By (1) and (2) the values of $S^+$ form two bounded monotone sequences, whose extreme values or limits give two pairs of directions $c_+$, $c_-$. The
@@ -137,9 +138,9 @@ Muirhead, Rivera and Vanneuville \cite[Section~4.2]{MRV23} proved that slabs con
 quarter-plane meets the boundary. For percolation on $\Z^2$ with finitely many infinite clusters, primal and dual infinite clusters do not coexist in a half-plane
 (Klausen and Kravitz \cite{KK26}). That the infinite clusters of stationary planar processes form adjacent strips is due to Burton and Keane \cite{BK91}.
 ```
-Add to the restatement of (a): "(For stationary planar fields an unbounded component has infinite area \cite[Proposition~2.7]{Ale96}, so (a) asks whether $G_0$ is bounded.)" Corollary 3 in one sentence: "For random spherical harmonics of degree $n$ on the sphere cut along an arc of a great circle, the nodal domain next to the tip of the cut has diameter $O(1/n)$ in probability."
+Add to the restatement of (a): "(For stationary planar fields an unbounded component has infinite area \cite[Proposition~2.7]{Ale96}, so (a) asks whether $G_0$ is bounded.)" In Section 2 of the sheet, "prove only the versions for half-planes, slabs and quarter-planes" must become more precise: in half-planes and quarter-planes they treat only components that meet the boundary. Corollary 3 in one sentence: "For random spherical harmonics of degree $n$ on the sphere cut along an arc of a great circle, the nodal domain next to the tip of the cut has diameter $O(1/n)$ in probability."
 
-**Not acceptable:** "part (a) is answered for the random plane wave"; credit for the order of the lines; "no assumption on the decay" for isotropic fields.
+**Not acceptable:** "part (a) is answered for the random plane wave"; "the answer to (a) is yes in the cut plane" without the rotation symmetry, because (a) assumes none; credit for the order of the lines; "no assumption on the decay" for isotropic fields.
 
 ## 9. Numerics and disclosures
 

@@ -1,0 +1,4 @@
+L=1e12: True ['10.513', '0.277771', '-13.9957', '-18.7607']
+grid log L from 27.63 to 687.4, step 0.2: all conditions hold: True
+Lemma 5.4(d): max ratio measure/(30R(R/g+1)) = 0.10378010954647625
+Lemma 5.4(c): min distance 7.4313 >= g1 = 7.4210 (g = 7.4338)
