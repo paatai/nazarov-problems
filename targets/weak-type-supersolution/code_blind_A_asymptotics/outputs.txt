@@ -1,0 +1,13 @@
+Curated by Paata Ivanisvili
+== check_lower.py
+identities (should be 0): II 8.0e-15  S 7.5e-15  J 5.1e-15
+delta=0.10 log Q=20: gain/(f0 log(fmax/f0)) = 0.75826 (c = 0.75733), sum rho = 1.000000, sum rho f/f0 = 1.000000, weighted jumps = 1.234
+delta=0.10 log Q=100: gain/(f0 log(fmax/f0)) = 0.75597 (c = 0.75733), sum rho = 1.000000, sum rho f/f0 = 1.000000, weighted jumps = 1.234
+delta=0.10 log Q=400: gain/(f0 log(fmax/f0)) = 0.75547 (c = 0.75733), sum rho = 1.000000, sum rho f/f0 = 1.000000, weighted jumps = 1.234
+delta=0.03 log Q=20: gain/(f0 log(fmax/f0)) = 0.75360 (c = 0.75733), sum rho = 1.000000, sum rho f/f0 = 1.000000, weighted jumps = 1.234
+delta=0.03 log Q=100: gain/(f0 log(fmax/f0)) = 0.75651 (c = 0.75733), sum rho = 1.000000, sum rho f/f0 = 1.000000, weighted jumps = 1.234
+delta=0.03 log Q=400: gain/(f0 log(fmax/f0)) = 0.75698 (c = 0.75733), sum rho = 1.000000, sum rho f/f0 = 1.000000, weighted jumps = 1.234
+delta=0.01 log Q=20: gain/(f0 log(fmax/f0)) = 0.75200 (c = 0.75733), sum rho = 1.000000, sum rho f/f0 = 1.000000, weighted jumps = 1.234
+delta=0.01 log Q=100: gain/(f0 log(fmax/f0)) = 0.75628 (c = 0.75733), sum rho = 1.000000, sum rho f/f0 = 1.000000, weighted jumps = 1.234
+delta=0.01 log Q=400: gain/(f0 log(fmax/f0)) = 0.75706 (c = 0.75733), sum rho = 1.000000, sum rho f/f0 = 1.000000, weighted jumps = 1.234
+== check_local.py

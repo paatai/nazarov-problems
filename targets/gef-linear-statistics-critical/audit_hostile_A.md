@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A: large deviations of smooth linear statistics of the zeros of the Gaussian entire function at t ≍ r (N078)
 
-Audited texts: `constructor_A.md`, md5 91471e32b6acddfadcff3301fc7eecf7 (Theorems 1–3), and `constructor_A2.md`, md5 d74508a78272b2a3b9c5a40b30df5184 (Theorem 4, Corollary 5). No `blind_*` file of the target was opened. First version 22 December 2026, 02:50 PT; the last line gives the time of the final version.
+Audited texts: `constructor_A.md`, md5 91471e32b6acddfadcff3301fc7eecf7 (Theorems 1–3), and `constructor_A2.md`, md5 d74508a78272b2a3b9c5a40b30df5184 (Theorem 4, Corollary 5; the file was later extended by two notes, md5 cab6ffb83d6a4b0901726359442f5d3f, the audited lines are unchanged). The third text, `constructor_A3.md`, is audited in `audit_hostile_A3.md`; Sections 5–8 below take it into account. No `blind_*` file of the target was opened. First version 22 December 2026, 02:38 PT; the last line gives the time of the final version.
 
 Notation of the texts: Ū = log|F|−|z|²/2+γ/2, X_r = 2πr²n̄(r,h) = ∫g(z/r)Ū dA, g = Δh, A_+ = max(−g), A_− = max g, P(θ) = ∫_ℂ p(θg/2π) dA.
 
@@ -15,6 +15,7 @@ Notation of the texts: Ū = log|F|−|z|²/2+γ/2, X_r = 2πr²n̄(r,h) = ∫g(z
 | Theorem 3 (linear part beyond κ_c; variational form) | **VALID** |
 | Theorem 4 (p bounded up to −2/π; p' ≤ ½log(1+πs/2)+γ/2) | **VALID** |
 | Corollary 5 (κ_c finite for generic h; κ_c = ∞ for flat maxima) | **VALID** |
+| `constructor_A3.md` (Lemmas 18, 20, 21, Proposition 19, Theorems 6, 7, Corollaries 8, 9) | **VALID**, see `audit_hostile_A3.md`; the short proof of the upper bound is right |
 | Novelty | **new as far as I can tell** |
 | Text for the sheet (Section 16 of A) | needs the fixes of Section 4; accepted text in Section 7 |
 | Status of N078 | **solved** in the sense of Section 6, with one degenerate case stated as an exception |
@@ -76,7 +77,7 @@ I found no error in a proof. The required fixes concern wording, scope and credi
 1. **Existence of p, and where it is finite.** Proved. With Theorem 4 the precise statement is: p(s) < ∞ **exactly for s ≥ −2/π**; the end point is included. (Theorem 1 alone leaves it open.)
 2. **Localisation.** The exponential moment is the one of r²n̄, not of r n̄: for every fixed θ with −4/A_− < θ < 4/A_+,
  lim r^{−2} log E exp(θ r² n̄(r,h)) = ∫_ℂ p(θΔh/2π) dA.
- In A this is proved as an upper bound for the truncated functional V_r, which is all that Theorem 2 needs. It also holds for r²n̄ itself (mine): on 𝓖_r^c use Hölder's inequality, (8.1) and the bound E exp(p'θX_r) ≤ e^{Cr²}, p' > 1 close to 1. The convergence is locally uniform in the open interval by convexity. Uniformity up to the end point is neither claimed nor needed. Only the continuity of Δh is used; the source assumes h ∈ C²₀ (Section 1.4.4, Theorem 1.4), so nothing is lost.
+ In A this is proved as an upper bound for the truncated functional V_r, which is all that Theorem 2 needs. For r²n̄ itself it follows from the short proof of the upper bound in `constructor_A3.md`, Section 5.2, and Theorem 2. (Without A3: on 𝓖_r^c use Hölder's inequality, (8.1) and the bound E exp(p'θX_r) ≤ e^{Cr²}, p' > 1 close to 1.) The convergence is locally uniform in the open interval by convexity. Uniformity up to the end point is neither claimed nor needed. Only the continuity of Δh is used; the source assumes h ∈ C²₀ (Section 1.4.4, Theorem 1.4), so nothing is lost.
 3. **Gärtner–Ellis at the boundary.** p is not known to be differentiable, and P is not steep at 4/A_+ for generic h, so the theorem cannot be applied to X_r. The text does not do this. It proves a full large deviation principle for the functionals with ε > 0, whose limiting functions are finite on all of ℝ and are limits of differentiable ones (Lemma 6). Their rate functions are finite everywhere and converge to J_+ from above in the sense of Lemma 11, also for κ > κ_c. So the lower bound for the linear part is proved, not assumed.
 4. **Both signs and the neighbouring regimes.** The lower deviations are the statement for −h. As κ → 0, J_±(κ) ~ κ²/(2σ²‖Δh‖²_{L²}), which is Corollary 3 in `paper/tsirelson-moderate`; this follows from Theorem 1 there for the given h. As κ → ∞, J_±(κ) = 4κ/A_±−P(±4/A_±)+o(1) for *every* h, by Theorem 4; the leading term is the constant of the regime r ≪ t ≪ r³.
 5. **Normalization.** In the source the event is {r n(r,h) > tσ‖Δh‖_{L²}} (n centred), σ² = ζ(3)/16π. So t = Kr corresponds to κ = Kσ‖Δh‖_{L²}. Correct in the text.
@@ -84,7 +85,7 @@ I found no error in a proof. The required fixes concern wording, scope and credi
 7. **Literature.** See Section 8.
 
 ### Required fixes
-- **F1 (scope, Section 13 of A).** "The asymptotics of log P{±r n̄ > t} is known for all t ≫ 1" needs one exception: if h has one sign (M_± = 0) and t/r³ tends to the end point ‖h‖_{L¹}/π of the range, the event approaches a hole event, and nothing is proved. (There the answer can depend on the speed of the approach if {h ≠ 0} has a bad boundary, for example a disc without a segment.)
+- **F1 (scope, Section 13 of A).** "The asymptotics of log P{±r n̄ > t} is known for all t ≫ 1" needs one exception: if h has one sign (M_± = 0) and t/r³ tends to the end point ‖h‖_{L¹}/π of the range, the event approaches a hole event, and nothing is proved in A. (There the answer can depend on the speed of the approach if {h ≠ 0} has a bad boundary, for example a disc without a segment. If {h ≠ 0} is a Jordan domain with piecewise C² boundary without cusps, the formula extends to the end point: `constructor_A3.md`, Section 10, item 3, with fix G3 of `audit_hostile_A3.md`.)
 - **F2 (end point).** On the sheet write "finite for s ≥ −2/π", and P(±4/A_±) < ∞ for every h.
 - **F3 (interpretation).** "The excess κ−κ_c is carried by one well near a maximum point" is not proved: Theorem 3 is a formula for the rate, there is no statement on the field conditioned on the event. Call it an interpretation.
 - **F4 (small s).** Section 12, item 1: Theorem 1 of the companion paper is about X_r for a given h. It gives the asymptotics of J_± directly. For p(s) = (πζ(3)/8+o(1))s² one more step is needed: with q(s) = p(s)/s², c = πζ(3)/8, functions g that are close to a step function with the values 1 and −M on sets of areas proportional to M and 1 give q(λ)+Mq(−Mλ) = c(1+M)+o(1). For M = 1, 2 this yields q(λ)−c = 2(q(2λ)−c)+o(1), and as q is bounded, q → c.
@@ -93,11 +94,42 @@ I found no error in a proof. The required fixes concern wording, scope and credi
 ### Optional
 - **O1.** One formula for both signs: n̄(r,h) satisfies the large deviation principle on ℝ with speed r² and rate function J(κ) = sup_θ(θκ−P(θ)), θ ∈ [−4/A_−, 4/A_+] (the remark at the end of Section 10 of A).
 - **O2.** With Theorem 4(a), Theorems 1–3 do not need the interpolation theorem of Seip and Wallstén. The a priori bound E exp(∫bŪ) ≤ e^{Cr²}, b ≥ −β_0 > −2/π, follows from Lemma 4 for weights: E exp(−∫w_1Ū) ≤ Z_Q(−β) if 0 ≤ w_1 ≤ β1_Q.
-- **O3.** p(s) ≥ π^{−1}(1−τ+τ log τ), τ = 1+πs/2, for all s ≥ −2/π (Gaussian trial law); this gives an explicit upper bound for J.
+- **O3.** p(s) ≥ π^{−1}(1−τ+τ log τ), τ = 1+πs/2, for all s ≥ −2/π (Gaussian trial law); this gives an explicit upper bound for J. (Done, with more, in Theorem 7 and Corollary 8 of `constructor_A3.md`.)
 
 ## 5. Numerical tests (evidence only; `code_audit_A/`)
 
-NUMERICS_PLACEHOLDER
+All runs are Markov chains (random blocks of Taylor coefficients, with moves that scale a block), started from two different states; the errors are standard errors over 20 to 24 chains. Finite radius, so agreement is expected up to boundary effects.
+
+**(a) Tilted law of density ∝ exp(s∫_{|z|<ϱ}Ū)** (`virial_check.py`, `out_virial.txt`). τ = 1+πs/2 is the predicted mean of |F̂|² in the bulk; p'(s) is the bulk mean of Ū; Theorem 7 predicts p' ≤ ½log τ for s < 0, p' ≥ ½log τ for s > 0.
+
+| s | ϱ | bulk mean of |F̂|² | τ | p'(s) | ½log τ |
+|---|---|---|---|---|---|
+| −0.6 | 7 | 0.098 ± 0.003 | 0.058 | −1.454 ± 0.021 | −1.428 |
+| −0.5 | 7 | 0.229 ± 0.004 | 0.215 | −0.913 ± 0.014 | −0.770 |
+| −0.4 | 4.5 | 0.392 ± 0.009 | 0.372 | −0.580 ± 0.013 | −0.495 |
+| −0.3 | 4.5 | 0.524 ± 0.009 | 0.529 | −0.390 ± 0.010 | −0.319 |
+| −0.2 | 4.5 | 0.699 ± 0.007 | 0.686 | −0.215 ± 0.006 | −0.189 |
+| −0.1 | 4.5 | 0.858 ± 0.005 | 0.843 | −0.091 ± 0.003 | −0.085 |
+| 0.15 | 4.5 | 1.245 ± 0.008 | 1.236 | 0.133 ± 0.003 | 0.106 |
+| 0.5 | 4.5 | 1.788 ± 0.015 | 1.785 | 0.342 ± 0.005 | 0.290 |
+| 1 | 4.5 | 2.554 ± 0.026 | 2.571 | 0.552 ± 0.006 | 0.472 |
+| 2 | 4.5 | 4.089 ± 0.052 | 4.142 | 0.814 ± 0.007 | 0.711 |
+| 3 | 4.5 | 5.599 ± 0.064 | 5.712 | 0.986 ± 0.007 | 0.871 |
+
+The identity E|F̂|² = τ holds within the errors except near s = −2/π = −0.637, where the deviation decreases with ϱ (at s = −0.6: 0.116 for ϱ = 4.5, 0.098 for ϱ = 7). The bounds of Theorems 4(b) and 7 hold in all cases, and p'(s)−½log⟨|F̂|²⟩ increases in s through all eleven values (from −0.29 to 0.13), as the convexity of p−p_G requires (`predict.py`, `out_predict.txt`). Integration gives p(−2/π) ≈ 0.36 (not a rigorous value; Theorem 7 gives ≥ 1/π).
+
+**(b) Localisation formula** (`local_check.py`, `out_local.txt`). h(x) = (1−|x|²)⁴ on the unit disc, A_+ = 16, A_− = 4, law ∝ exp(θr²n̄(r,h)). Prediction: E_θ n̄ → P'(θ) = ∫(Δh/2π)p'(θΔh/2π)dA, computed from the table above.
+
+| θ | r = 4 | r = 8 | r = 11 | extrapolated in 1/r from r = 8, 11 | P'(θ) |
+|---|---|---|---|---|---|
+| 0.225 (critical value 0.25) | 0.287 ± 0.013 | 0.446 ± 0.012 | 0.480 ± 0.016 | 0.57 ± 0.07 | 0.556 |
+| −0.8 (critical value −1) | −0.689 ± 0.012 | −0.871 ± 0.009 | −0.931 ± 0.005 | −1.09 ± 0.03 | −1.045 |
+
+The approach is of order 1/r. For comparison, the exact variance: r²Var n̄ = 1.150 (r = 4), 1.498 (r = 8), limit 1.648. The Gaussian (linear response) values at these two θ would be 0.371 and −1.319, so the data distinguish the formula from linear response, in both directions.
+
+**(c) Lemma 16** (`gram_admissible.py`): for random and for clustered admissible sets n^{−2}log det Γ ≥ −1.12 for all sizes tried; no decay with n.
+
+**(d) Lemma 18**: see `audit_hostile_A3.md`, Section 2.
 
 ## 6. Solved or partial?
 

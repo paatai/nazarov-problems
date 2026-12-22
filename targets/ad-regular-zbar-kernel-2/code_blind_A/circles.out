@@ -1,0 +1,3 @@
+one circle, relative errors: outside 4.2e-16, inside 7.6e-17, on the circle 2.0e-12
+mu_*: x/(1-x) - 2x^3/(1-x^3) = 0.500000000000000; max |pv| on circles 0..11: 1.3e-11 (largest single term 3.14)
+random families: max |pv - z^{-3}(sum_{j>i} m_j(r_i^2-2r_j^2) - m_i r_i^2/2)| r_i = 3.4e-13

@@ -402,3 +402,35 @@ Three queries, December 22, 2026, 01:36–01:37 Pacific time, after the proofs h
 *Verdict:* (a), (b), (c) are new as far as I can tell. (d) depends on two unrefereed estimates.
 
 **References.** [HNS2] Y. Heo, F. Nazarov, A. Seeger, *On radial and conical Fourier multipliers*, J. Geom. Anal. 21 (2011), 96–117. The other works are quoted through [cA], [cB].
+
+---
+
+## Credits (added by the recorder on 22 December 2026; the text above is unchanged, md5 7311dd90697d40ccb2e10da9361a91d1)
+
+The disclosure in Section 0 says less than it should. The plan of Sections 3, 5, 6 and 7 is that of X. Lai, *Radial Fourier multipliers in the plane*, Hexagon preprint 2612.04146v2 (19 December 2026), Sections 9–11, carried over from the plane to $\mathbb R^3$, step by step and partly with the same parameters. This was pointed out in `audit_hostile_d3_B.md`, Section 5, and in `audit_hostile_d3_C.md`, F1, and compared again with the source by the recorder.
+
+| Lai, 2612.04146v2 | Here | Relation |
+|---|---|---|
+| Section 9: the isometry, (9.1), the norms $B_j$, $S_j$ | (3.1), (3.2), $B_n$, $S_n$ | the same, for $\mathbb R^3$ |
+| Lemma 9.1 | Lemma 3.1 | the same proof |
+| 9.1, (9.3)–(9.6) | 5.1, (5.1)–(5.4) | the same change of variables, with two angular variables |
+| 9.2, (9.8)–(9.15), Lemma 9.2 | 5.1, (5.5), Lemma 5.1(i)–(iii), (v) | the same multipliers $1-\zeta_K*\mathbf 1_\Omega$, $K=H^\kappa$, and the same estimates |
+| 9.3, (9.16)–(9.18) | 5.2, Lemma 5.2 | the same idea: one block is left on each cell, so that the factor in $L^2$ is 1 plus a power of $1/H$. Simplified: every contested cell is deleted, for all packets; Lai keeps in each cell the subcube with the largest number of points and uses a maximal matching |
+| **Proposition 7.1** (matching estimate, from cone decoupling) | **Lemmas 4.1(b), 4.2, 5.3** | **new:** an elementary count with four contacts in general position |
+| **Proposition 8.2** (contact with much larger circles, from his Lemma 8.1) | **Lemma 4.3** | **new:** an elementary count for a list of planes |
+| (9.19) | Lemma 5.1(iv) | the same |
+| Proposition 10.1 | Proposition 6.1 | the same statement for $\mathbb R^3$ |
+| 10.1, (10.4)–(10.6) | 6.1–6.4 | the same groups, classes, chain of scales and translated grid |
+| 10.2, (10.7) | 6.6 | the same telescoping formula and the same uniform control of the amplitudes |
+| 10.3, (10.8)–(10.11) | 6.5 | the same lists, with $20T$ and $T^{1/16}$; planes in place of lines |
+| 10.4, (10.12) | 6.8, 6.9, Lemma 3.2(a) | the same |
+| 10.5, (10.13)–(10.15) | 6.10, 6.11, Lemma 3.2(b), (c) | the same |
+| Section 11, (11.1)–(11.4) | Section 7, proof of Proposition 7.1 | the same order of the parameters and the same splitting $1=\mathbf b_k+\sum_i(\mathbf b_{i-1}-\mathbf b_i)$; here with any exponent $q$ |
+
+New for $d=3$ are therefore: Lemmas 4.2 and 4.3; with them the deletion of *all* contested cells for *all* packets (Lemma 5.2); the observation that the plan works in $\mathbb R^3$ for arbitrary coefficients and with any exponent $q$ for which the local estimates hold, which gives parts (a)–(d) of the theorem; and Proposition 2.1 (the $L^2$ estimate itself fails). The case $d=2$ of the results is due to Lai.
+
+## Three remarks from `audit_hostile_d3_C.md` (no gap; added on the same day)
+
+1. Section 6.6: for $j=1$ the inequality $A_0\le A_1/2$ holds because $X^{1/4}\le\frac12H_1^{(1-\tau)/2}$ for large $X$.
+2. Section 7, (d): the masks are constructed separately for each $L$. Only Proposition 6.1 treats all $L$ together.
+3. Section 11: the preprints 2612.04146v2 ($d=2$, arbitrary coefficients) and 2612.04130v2 ($d\ge3$, coefficients of product form) state nothing for $d=3$ and arbitrary coefficients.

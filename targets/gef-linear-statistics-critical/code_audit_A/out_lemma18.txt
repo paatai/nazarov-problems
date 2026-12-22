@@ -1,0 +1,2 @@
+(a) 40 matrices: min of the second difference -2.220e-16 (max 1.971); min of the mixed derivatives 2.229e-04
+(b) 200 cases (50 with a common point): log of the ratio left/right between -13.177 and -1.506e-01 (must be <= 0)

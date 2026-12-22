@@ -206,7 +206,6 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 These targets were attacked (a locked note and at least one constructor pass) without a verified answer. For some of the problems named here another target gave a verified result later (Section 2), and `targets/landis-split-potentials/` contains a verified remark on a special class of potentials in N097 and N098 (both problems are now solved in the literature). The attack records, including refuted claims and the smallest missing lemmas, are in `targets/<slug>/` (`NOTE.md`, `constructor_*.md`, `AUDIT.md`). In addition, many verified results are partial: the open part of each is stated in its paper and in the table above.
 
 - `targets/ad-regular-zbar-kernel-2/`
-- `targets/almost-centered-lambda/`
 - `targets/bonnesen-complements/`
 - `targets/bonnesen-constant-2/` — N109: Two non-congruent convex bodies in ℝ³, near the ball, can have the same areas of maximal sections and of projections in every direction (Bonnesen's question of 1929; also in every odd dimension); N110: Constant maximal sections and projections - mirror symmetry and second-order rigidity near the ball
 - `targets/burkholder-heat-flow/`
@@ -246,6 +245,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/riesz-square-function-all-pairs/`
 - `targets/salem-lp/` — N232: The Salem (Ingham) inequality in L^p, 0<p<2, for spectra with huge gaps
 - `targets/scalar-to-convex-body/`
+- `targets/semi-one-sided-4/`
 - `targets/separated-bumps/`
 - `targets/skeleton-sphere-general/`
 - `targets/sqg-dissipative-blowup/`
