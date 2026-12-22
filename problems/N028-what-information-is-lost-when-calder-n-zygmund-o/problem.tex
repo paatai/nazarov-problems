@@ -193,8 +193,8 @@ norm on $L^2(\R^n)$ and whose size constant are at most $1$ and for which $\omeg
 \[
 \|\mathcal A_{\mathcal S}\|_{\sigma\to w}\le C(n,\delta,\Lambda)\,2^{C(\Lambda)\delta r}\sup_{T\in\mathcal K_\delta}\|T\|_{\sigma\to w} .
 \]
-On the other hand, for every integer $r\ge1$ there are bounded weights $\sigma,w$, not both $0$, and a $\frac38$-sparse family that satisfies $($i$)$ with $r+2$ and $($ii$)$ with $n(r+1)$, such that
-$\|\mathcal A_{\mathcal S}\|_{\sigma\to w}\ge c(n,\delta)\,2^{\delta r}\sup_{T\in\mathcal K_\delta}\|T\|_{\sigma\to w}$.
+On the other hand, for every integer $r\ge1$ there are bounded weights $\sigma,w$ and a $\frac38$-sparse family that satisfies $($i$)$ with $r+2$ and $($ii$)$ with $n(r+1)$ in place of $r$, such that
+$\|\mathcal A_{\mathcal S}\|_{\sigma\to w}\ge c(n,\delta)\,2^{\delta r}$ and $\|T\|_{\sigma\to w}\le1$ for all $T\in\mathcal K_\delta$.
 \end{proposition}
 
 \subsection*{One weight}
@@ -345,10 +345,10 @@ $\int_I|Hf|\,dx\le\|Hf\|_{L^2(w)}\sigma(I)^{1/2}\le\|H\|_{L^2(w)}\sigma(I)$, and
 $Hf\ge0$ and $\int_1^2Hf\,dx\le\int f(y)\bigl(\log2+\log\frac1{1-y}\bigr)dy$. Let $\psi(x)=\min(1,\max(0,3x-1))$ on $I$ and $\psi=0$ outside. Then $|H\psi(y)-\log\frac1{1-y}|\le3$ on $I$, and
 $\int fH\psi=-\int_I\psi Hf$; so $\int_1^2|Hf|\,dx\le\int_I|Hf|\,dx+4\int f$. The interval $(-1,0)$ is treated in the same way, and outside $(-1,2)$ one uses $\int g=0$. We get
 $\|g\|_1+\|Hg\|_1\le C(\int_I|Hf|+\int f)$, and the maximal characterization of the Hardy space $H^1(\R)$ gives the claim. By \eqref{e:FW} and the Carleson condition, for dyadic $R$,
-\[
-\int\Bigl(\sum_{Q\in\mathcal S,\,Q\subset R}\langle\sigma\rangle_Q\mathbf 1_Q\Bigr)^2w\le2\Lambda[w]_{A_2}\sum_{Q\in\mathcal S,\,Q\subset R}\sigma(Q)\le C\Lambda^2[w]_{A_2}\int_RM(\sigma\mathbf 1_R)\,dx
-\le C\Lambda^2[w]_{A_2}\|H\|_{L^2(w)}\sigma(R),
-\]
+\begin{align*}
+\int\Bigl(\sum_{Q\in\mathcal S,\,Q\subset R}\langle\sigma\rangle_Q\mathbf 1_Q\Bigr)^2w&\le2\Lambda[w]_{A_2}\sum_{Q\in\mathcal S,\,Q\subset R}\sigma(Q)\\
+&\le C\Lambda^2[w]_{A_2}\int_RM(\sigma\mathbf 1_R)\,dx\le C\Lambda^2[w]_{A_2}\|H\|_{L^2(w)}\sigma(R),
+\end{align*}
 and the same with $\sigma$ and $w$ exchanged. By the testing theorem $\|\mathcal A_{\mathcal S}\|_{L^2(w)}\le C\Lambda[w]_{A_2}^{1/2}\|H\|_{L^2(w)}^{1/2}$. Both inequalities follow, because
 $[w]_{A_2}^{1/2}\le2\|H\|_{L^2(w)}$. $\square$
 
@@ -356,15 +356,15 @@ $[w]_{A_2}^{1/2}\le2\|H\|_{L^2(w)}$. $\square$
 \noindent\emph{The weight in Theorem~\ref{t:H}$($b$)$.} Let $\mathcal C_0=\{[0,1)\}$, and let every $I=[p,p+\ell)\in\mathcal C_k$, $k<N$, have the two children $[p+\frac\ell4,p+\frac{5\ell}{16})$
 and $[p+\frac{3\ell}4,p+\frac{13\ell}{16})$ in $\mathcal C_{k+1}$. Let $Z_I$ be $I$ without its children. Let $\gamma$ be the measure with the density $8^N$ on the intervals of
 $\mathcal C_N$; so $\gamma(I)=2^{-k}$ and $\langle\gamma\rangle_I=8^k$ for $I\in\mathcal C_k$. Between the two children of $I$ there is exactly one zero $\zeta_I$ of $H\gamma$. Let $J_I$ be the interval with centre
-$\zeta_I$ and length $|I|/(16\sqrt N)$. Put $\mathcal S=\mathcal C_0\cup\dots\cup\mathcal C_{N-1}$ and
+$\zeta_I$ and length $|I|/(16\sqrt N)$. Put $\mathcal S=\mathcal C_0\cup\dots\cup\mathcal C_{N-1}$, and let $w^{-1}=8^N$ on the intervals of $\mathcal C_N$, $w^{-1}=\frac1N$ outside $[0,1)$, and
 \[
-w^{-1}=8^N\ \text{on }\mathcal C_N,\qquad w^{-1}=\frac{8^k}N\ \text{on }Z_I\setminus J_I,\qquad w^{-1}=\frac{8^k}{32N^{5/2}}\ \text{on }J_I\quad(I\in\mathcal C_k,\ k<N),\qquad w^{-1}=\frac1N\ \text{outside }[0,1).
+w^{-1}=\frac{8^k}N\ \text{ on }Z_I\setminus J_I,\qquad w^{-1}=\frac{8^k}{32N^{5/2}}\ \text{ on }J_I\qquad(I\in\mathcal C_k,\ k<N).
 \]
 On $J_I$, $I\in\mathcal C_k$, we have $\mathcal A_{\mathcal S}(w^{-1}\mathbf 1_{[0,1)})\ge8^k$, and $w(J_I)=2N^2\,128^{-k}$. So
 $\int\mathcal A_{\mathcal S}(w^{-1}\mathbf 1_{[0,1)})^2w\ge\sum_{k<N}2^k\,64^k\cdot2N^2\,128^{-k}=2N^3$, while $\int_0^1w^{-1}\le2$. The Hilbert transform does not see these large averages. The
-weight $w$ is large only near the zeros of $H\gamma$. The rest of $w^{-1}$ is at most $\rho/N$, where $\rho=8^k$ on $Z_I$, and near $\zeta_I$ the function $H\rho$ is a multiple of $H\gamma$, of size
-at most $N$, up to an error $O(8^k)$, because $\rho\mathbf 1_{Z_I}$ and $\frac78\gamma\mathbf 1_I$ have the same mass for every $I$. With martingale differences with respect to $\gamma$ and to $\rho$ this
-gives $\|H\|_{L^2(w)}\le CN$. The complete proof is in the files listed in the audit record.
+weight $w$ is large only near the zeros of $H\gamma$. The rest of $w^{-1}$ is at most $\rho/N$, where $\rho=8^k$ on $Z_I$ and $\rho=1$ outside $[0,1)$. Since
+$\rho\mathbf 1_{Z_I}$ and $\frac78\gamma\mathbf 1_I$ have the same mass for every $I$, near $\zeta_I$ we have $H\rho=c_kH\gamma+O(8^k)$ with $0\le c_k\le N$. With martingale differences with respect
+to $\gamma$ and to $\rho$ this gives $\|H\|_{L^2(w)}\le CN$. The complete proof is in the files listed in the audit record.
 
 \medskip
 \noindent\emph{Credit and novelty.} Theorem~\ref{t:class} is known in substance. It is a formal consequence of \cite[Theorem~13.2]{LN} and of the remark that a sparse operator with

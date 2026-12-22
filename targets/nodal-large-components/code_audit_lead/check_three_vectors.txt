@@ -1,0 +1,4 @@
+delta=1e-01  sup_w measure/(delta^2 log(1/delta)) = 0.219 at w=0
+delta=1e-02  sup_w measure/(delta^2 log(1/delta)) = 0.158 at w=0
+delta=1e-03  sup_w measure/(delta^2 log(1/delta)) = 0.138 at w=(-1+1j)
+delta=1e-04  sup_w measure/(delta^2 log(1/delta)) = 0.127 at w=0

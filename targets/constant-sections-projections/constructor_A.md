@@ -387,3 +387,14 @@ even-dimensional case is settled. The Nash--Moser theorem is used in the form of
 \bibitem[Ham82]{Ham82} R.~S.~Hamilton, \emph{The inverse function theorem of Nash and Moser}, Bull. Amer. Math. Soc. (N.S.) \textbf{7} (1982),
 no.~1, 65--222, DOI 10.1090/S0273-0979-1982-15004-2.
 ```
+
+## 13. Errata after the audit (22 December 2026, 02:50 PT)
+
+Everything above this section (389 lines) is unchanged; its md5 is 8da2001cc291b891cc2573ad4fc3e2e9 (`head -n 389 constructor_A.md | md5sum`). Hostile audit A and the blind reconstruction found no error in the mathematics. The changes concern literature and credits.
+
+* **E1 (Section 10, workshop report; audit A, R1).** "We read this as a reference to [NRZ13], [NRZ14]" can be supported as follows. R. J. Gardner's *Corrections and Update*, Version 3.0 of 14 September 2026, which is later than the workshop, puts Problem 8.9(i) of his book (the present question) and Problem 8.8 (Klee) in its list of
+solved problems, while its detailed report on Problem 8.9 credits [NRZ13] with a negative answer "when $n\ge4$ is even" and mentions nothing for odd $n$. Three of the five organizers of the workshop are authors of the papers that settled Klee's questions and the even-dimensional case. No solution in odd dimensions was found.
+* **E2 (status, Theorem 1, Section 12; audit A, R2).** For every even $d\ge4$, $d=4$ included, non-uniqueness is Theorem 2 of [NRZ13], with $A_{K_1}\equiv A_{K_2}$ in addition. So for even $d\ge6$ Theorem 1 is weaker than the known result, and the new cases are the odd dimensions $d\ge3$. The sheet text proposed in Section 12 is replaced by the text on the sheet of N109.
+* **E3 (Theorem 1, a small addition, contained in the blind reconstruction).** The bodies $K_2(c)$, $0<|c|<c_0$, are not only different but pairwise non-congruent. The proof is the last paragraph of Section 6: an isometry from $K_2(c)$ to $K_2(c')$ gives $H_{\zeta_{c'}}(y)=H_{\zeta_c}(\pm y)+by$, and both functions are equal to $H_1$ on $[-y_0,y_0]$. With the sign $+$ we get $b=0$,
+$\zeta_c=\zeta_{c'}$ and $c=c'$; with the sign $-$, $a_\varepsilon$ would be linear on $[-y_0,y_0]$.
+* **E4 (Section 9).** The experiment described there has a simple zero of $T(z)-z$. Audit A computed a pair in the situation of the theorem (exact double zero, $\zeta$ flat at $y_0$); see `audit_hostile_A.md`, Section 8.

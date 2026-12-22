@@ -71,7 +71,7 @@ def test_B(n, N, r1, inside, xi, h):
     tau = p[nz, 0].min(); low = nz & (p[:, 0] < tau + h / 2)
     e3 = float(a[low].min()) if low.any() else 9
     e4 = float(np.abs(p[nz, 0] - x[nz] @ xi).max() * L / (2 * n))          # (5.2): must be <= 1
-    return e1, e2, tau * L / (2 * n), e3 / (.75 ** n), e4, int(low.sum())
+    return e1, e2, -tau * L / (2 * n), e3 / (.75 ** n), e4, int(low.sum())       # tau: minimum over the lattice points; -tau <= 2n/L is the claim
 
 
 for n, N in ((2, 1e4), (2, 1e6), (3, 1e4)):
@@ -88,10 +88,10 @@ for n, N in ((2, 1e4), (2, 1e6), (3, 1e4)):
         g = g[ins(g)]; far = np.linalg.norm(g, axis=1) >= r1 / 4; h = min(1.0, float((g[far] @ xi).min()))
         res.append(test_B(n, N, r1, ins, xi, h))
     res = np.array(res)
-    print(f'   n={n} N={N:.0e}: max|p-Tx| {res[:,0].max():.1e}; wrong supports {int(res[:,1].sum())}; |tau|L/2n <= {np.abs(res[:,2]).max():.3f}; '
+    print(f'   n={n} N={N:.0e}: max|p-Tx| {res[:,0].max():.1e}; wrong supports {int(res[:,1].sum())}; -tau L/2n <= {res[:,2].max():.3f} (claim: <= 1); '
           f'min a_m/(3/4)^n on low nodes {res[:,3].min():.3f}; (5.2) quotient {res[:,4].max():.3f}; low points >= {int(res[:,5].min())}')
 
-print('(3) thin sections, n = 3, i = 1, 2: largest number / (lambda^i delta^alpha), and the same with a random rotation')
+print('(3) thin sections of unions of 40 horns, n = 3, i = 1, 2: largest number / (lambda^i delta^alpha), lambda = 64, 128')
 for al in (1.0, .5):
     H = 40; base = rng.uniform(-.6, .6, (H, 3)); nu = rng.normal(size=(6, 3)); nu /= np.linalg.norm(nu, axis=1)[:, None]; ix = rng.integers(0, 6, H)
     out = []
@@ -126,3 +126,42 @@ for tr in range(100):
     left = W(np.array(x0) + Q * m); right = (((m - (b - np.array(x0)) / Q) / (N / Q) - c) ** 2).sum(-1) < rad ** 2
     worst += int((left != right).sum())
 print('   100 random cases, wrong points:', worst)
+
+
+print('(5) norms: ||Z^n cap (N W + b)|| / log^n N, random b')
+
+
+def l1mask(mk):
+    sh = [int(2 ** np.ceil(np.log2(4 * d))) for d in mk.shape]
+    f = np.abs(np.fft.rfftn(mk.astype(float), s=sh, axes=tuple(range(mk.ndim)))); w = np.full(f.shape[-1], 2.0); w[[0, -1]] = 1
+    return float((f * w).sum() / np.prod(sh))
+
+
+def koch(z, depth=7):                                                      # indicator of the snowflake: union of triangles
+    r3 = sqrt(3); tri = [(np.array([0, 0]), 1.0, 0)]
+    c = np.exp(1j * (np.pi / 2 + 2 * np.pi / 3 * np.arange(3))) / r3; seg = [(c[i], c[(i + 1) % 3]) for i in range(3)]; T = [tuple(c)]
+    for _ in range(depth):
+        new = []
+        for a, b in seg:
+            p, q = a + (b - a) / 3, a + 2 * (b - a) / 3; t = p + (q - p) * np.exp(1j * np.pi / 3)
+            if abs(t) < abs((p + q) / 2): t = p + (q - p) * np.exp(-1j * np.pi / 3)
+            new += [(a, p), (p, t), (t, q), (q, b)]; T.append((p, t, q))
+        seg = new
+    out = np.zeros(z.shape, bool); xs = z[:, 0].real; ys = z[0].imag; cr = lambda u, v: u.real * v.imag - u.imag * v.real
+    for a, b, d in T:
+        i = slice(*np.searchsorted(xs, [min(a.real, b.real, d.real), max(a.real, b.real, d.real) + 1e-12])); j = slice(*np.searchsorted(ys, [min(a.imag, b.imag, d.imag), max(a.imag, b.imag, d.imag) + 1e-12]))
+        zz = z[i, j]
+        if zz.size:
+            s1, s2, s3 = cr(b - a, zz - a), cr(d - b, zz - b), cr(a - d, zz - d); out[i, j] |= ((s1 >= 0) & (s2 >= 0) & (s3 >= 0)) | ((s1 <= 0) & (s2 <= 0) & (s3 <= 0))
+    return out
+
+
+for N in (50, 200, 800):
+    b = rng.random(2); k = np.arange(-int(.7 * N) - 1, int(.7 * N) + 2); z = ((k - b[0]) / N)[:, None] + 1j * ((k - b[1]) / N)[None, :]
+    print(f'   snowflake N={N}: {l1mask(koch(z)) / log(N) ** 2:.3f}')
+cs = rng.random((25, 3)) * .8; ed = .08 + .12 * rng.random(25)
+for N in (16, 32, 64):
+    b = rng.random(3); k = np.arange(0, N + 2); x = [(k - t) / N for t in b]; mk = np.zeros((len(k),) * 3, bool)
+    for c, e in zip(cs, ed):
+        I = [np.nonzero((x[t] > c[t]) & (x[t] < c[t] + e))[0] for t in range(3)]; mk[np.ix_(*I)] = True
+    print(f'   union of 25 cubes in R^3, N={N}: {l1mask(mk) / log(N) ** 3:.3f}')

@@ -3,7 +3,7 @@ Curated by Paata Ivanisvili
 # Addendum B: the exact formula in short form, almost centred operators, other norms
 
 22 December 2026, PT. Problem N029. Author: the recorder (auditor A), written after the audit was frozen and after the blind reconstruction was final.
-**Status:** Section 1 is a shortened form of Section 2 of `blind_reconstruction_A.md`; the statement for s = 1 has passed both checks. **Section 1 for s ≠ 1 and Sections 2, 3, 4 have not been checked by a second reader.** They are not on the sheet.
+**Status:** Section 1 is a shortened form of Section 2 of `blind_reconstruction_A.md`; the statement for s = 1 has passed both checks. Section 1 for s ≠ 1 and Sections 2, 3, 4 were **checked line by line by a second reader** on 22 December 2026 (`second_check_additions.md`: valid with the fixes F1–F5, which are applied below; the version that was checked has md5 9e72fe7a81ba9f0a7a19ba752caaf5bb). There was no blind reconstruction of these parts.
 
 Notation: σ = |S^{n−1}| (n = 1: σ = 2). U ⊂ ℝⁿ is open, 0 < |U| < ∞, d(a) = dist(a, ℝⁿ∖U), so d is bounded, 1-Lipschitz, d = 0 outside U and |∇d| = 1 a.e. in U. ⟨f⟩_B is the average over a ball, ⟨f⟩_{∂B} the average over a sphere. "λ" is the centring parameter: M_λf(x) = sup{⟨f⟩_{B(a,r)} : |x−a| ≤ λr}, 0 < λ ≤ 1.
 
@@ -15,7 +15,7 @@ Notation: σ = |S^{n−1}| (n = 1: σ = 2). U ⊂ ℝⁿ is open, 0 < |U| < ∞,
 
 (1)  s² ∫_U ⟨f⟩_{B(a,sd(a))} dm(a) = ∫_U f + (s²−1) ∫_U ⟨f⟩_{∂B(a,sd(a))} da.
 
-For s = 1 this is ∫_U f = ∫_U ⟨f⟩_{B(a,d(a))} dm(a), the tiling formula. For s ≥ 1 all terms are nonnegative if f ≥ 0, and (1) holds for all measurable f ≥ 0 (s > 1: the last term is the integral of f against the image of σ^{−1}dω da under (a,ω) ↦ a+sd(a)ω).
+For s = 1 this is ∫_U f = ∫_U ⟨f⟩_{B(a,d(a))} dm(a), the tiling formula. For s ≥ 1 all terms are nonnegative if f ≥ 0, and (1) holds for all Borel functions f ≥ 0 (s > 1: the last term is the integral of f against the image of σ^{−1}dω da under (a,ω) ↦ a+sd(a)ω; s = 1: there is no last term). For 0 < s < 1 the same is true if the last term is moved to the left side. (A null set may be seen by the averages over spheres if s = 1; for s ≠ 1 formula (1) shows that this does not happen.)
 
 *Proof.* Let f ∈ C_c^∞(ℝⁿ).
 *Step 1.* For a unit vector ω put f_s(a) = f(a+sd(a)ω). Then ∂_s[f_s(1+s∇d·ω)] = div(f_s d ω) a.e.: both sides are d(ω·∇f)(1+s∇d·ω)+f_s∇d·ω. The field f_s d ω is Lipschitz, has compact support and vanishes outside U. Hence
@@ -27,9 +27,9 @@ For s = 1 this is ∫_U f = ∫_U ⟨f⟩_{B(a,d(a))} dm(a), the tiling formula.
   ∫_{S^{n−1}} f(a+sdω)(1+s∇d·ω) dω = s^{2−n}d^{1−n}∇d·∇v_s + (1−s²)∫_{S^{n−1}} f(a+sdω) dω.
 
 *Step 3.* ∫_U d^{1−n}∇d·∇v_s da = n∫_U d^{−n}v_s dm. For Lipschitz v with compact support in U this is −∫∇ψ·∇(d^{−n}v) = ∫(d∇d−a)·∇(d^{−n}v) = ∫d^{1−n}∇d·∇v. The function v_s is Lipschitz on ℝⁿ with bounded support and |v_s| ≤ C dⁿ; insert the cut-off χ_ε = min(1,(d/ε−1)₊). The additional term is ∫d^{1−n}v_s∇d·∇χ_ε, at most C·2ε·ε^{−1}|{ε < d < 2ε}| → 0. (Let f ≥ 0 first; then monotone convergence on the side of m. The general case by linearity.)
-Integrate the identity of Step 2 over U, use (2) and v_s = (σ/n)sⁿdⁿ⟨f⟩_{B(a,sd)}, and divide by σ. ∎
+Integrate the identity of Step 2 over U, use (2) and v_s = (σ/n)sⁿdⁿ⟨f⟩_{B(a,sd)}, and divide by σ. This is (1) for f ∈ C_c^∞(ℝⁿ). For s = 1 and f ↑ 1 we get m(U) = |U| < ∞. So both sides of (1) are continuous for uniform convergence with supports in a fixed compact set, and (1) holds for all f ∈ C_c(ℝⁿ). ∎
 
-**Lemma B2.** For s ≥ 0 and measurable f ≥ 0: ∫_U ⟨f⟩_{∂B(a,sd(a))} da ≥ (1+s)^{−1}∫_U f.
+**Lemma B2.** For s ≥ 0 and Borel functions f ≥ 0: ∫_U ⟨f⟩_{∂B(a,sd(a))} da ≥ (1+s)^{−1}∫_U f.
 
 *Proof.* Fix ω and Φ(a) = a+sd(a)ω. Every y ∈ U is a value of Φ on U: r−sd(y−rω) is negative or zero at r = 0 and positive for r > s·sup d; at a zero r put a = y−rω; then sd(a) = r, and a ∈ U (if r = 0, then s = 0 and a = y). The Jacobian of Φ is |1+s∇d·ω| ≤ 1+s. By the area formula (1+s)∫_U f(Φ(a)) da ≥ ∫_U f. Average over ω. ∎
 
@@ -47,9 +47,9 @@ Hence, for every n ≥ 1 and 1 < p < ∞, **λ·p/(p−1) ≤ inf_f ‖M_λf‖_
 
 The lower bound follows as for λ = 1 (M_λf ≥ f a.e., multiply by pt^{p−2}, integrate). The upper bound: M_λ ≤ M₁. ∎
 
-*Remarks.* (a) So the best constant tends to p/(p−1) as λ → 1, uniformly in the dimension. The constructor's remark (§8, 2) has λⁿ instead of λ. Item (vi) of the sheet has, for every body, γ_n(λ) instead of λ, and γ_n(λ) → λ/(1+λ) as n → ∞; for small n and small λ, γ_n(λ) is larger than λ (n = 2: λ < 0.4). So for balls the infimum is at least max(λ, γ_n(λ))·p/(p−1).
+*Remarks.* (a) So the best constant tends to p/(p−1) as λ → 1, uniformly in the dimension. The constructor's remark (§8, 2) has λⁿ instead of λ. Item (vi) of the sheet has, for every body, γ_n(λ) instead of λ, and γ_n(λ) → λ/(1+λ) as n → ∞; for small n and small λ, γ_n(λ) is larger than λ (n = 2: λ < 0.397). So for balls the infimum is at least max(λ, γ_n(λ))·p/(p−1).
 (b) The bound is larger than 1 only for p < 1/(1−λ); for the other p see item (viii) of the sheet (balls, every p, constant not explicit).
-(c) *The order 1/λ is optimal among constants that do not depend on n.* Let n ≥ 3, f(x) = |x|^{2−n}. Then M_λf = c f with c ≤ (1+λ)^{n−1}: let |x| = 1 and |x−a| ≤ λr. If r ≤ |a|, then |a| ≥ 1/(1+λ) and ⟨f⟩_{B(a,r)} = |a|^{2−n} ≤ (1+λ)^{n−2}. If r > |a|, then ⟨f⟩_{B(a,r)} = r^{2−n}(1+½(n−2)(1−|a|²/r²)); write r = ρ/(1+λ), ρ ≥ 1; from |a| ≥ 1−λr one gets 1−|a|²/r² ≤ 2(1+λ)(ρ−1), and ρ^{n−2} ≥ 1+(n−2)(ρ−1) gives ⟨f⟩_{B(a,r)} ≤ (1+λ)^{n−1}. The set {M_λf > t} is a ball, and ∫_{M_λf>t}f = (n/(2c))·t|{M_λf > t}|. For λ = 1/n the factor is at least n/(2e) = 1/(2eλ).
+(c) *The order 1/λ is optimal among constants that do not depend on n:* if ∫_{M_λf>t} f ≤ C(λ)·t|{M_λf > t}| holds for balls in all dimensions, then C(λ) ≥ 1/(3eλ) for 0 < λ ≤ 1/3. Let n ≥ 3, f(x) = |x|^{2−n}. Then M_λf = c f with c ≤ (1+λ)^{n−1}: let |x| = 1 and |x−a| ≤ λr. If r ≤ |a|, then |a| ≥ 1/(1+λ) and ⟨f⟩_{B(a,r)} = |a|^{2−n} ≤ (1+λ)^{n−2}. If r > |a|, then ⟨f⟩_{B(a,r)} = r^{2−n}(1+½(n−2)(1−|a|²/r²)); write r = ρ/(1+λ), ρ ≥ 1; from |a| ≥ 1−λr one gets 1−|a|²/r² ≤ 2(1+λ)(ρ−1), and ρ^{n−2} ≥ 1+(n−2)(ρ−1) gives ⟨f⟩_{B(a,r)} ≤ (1+λ)^{n−1}. The set {M_λf > t} is a ball, and ∫_{M_λf>t}f = (n/(2c))·t|{M_λf > t}|. For n = ⌊1/λ⌋ ≥ 3 we have c ≤ (1+λ)^{n−1} < e, and the factor is at least n/(2e) ≥ (1/λ−1)/(2e) ≥ 1/(3eλ).
 (d) For n = 1 a single interval gives the better constant 2/(1+λ): if (0,ℓ) is a component of U, use the interval with centre ℓλ/(1+λ) and half length ℓ/(1+λ). For n = 2 and a ball U one ball gives (2/(1+λ))² ≤ 1/λ. The sharp constants for λ < 1 are open.
 
 ## 3. Other norms
@@ -78,6 +78,8 @@ For Euclidean balls in every dimension the infima are not attained: `blind_recon
 **Proposition B5.** For n = 1 the infimum p/(p−1) of ‖Mf‖_p^p/‖f‖_p^p is not attained. For the maximal function over all parallelepipeds with sides parallel to n fixed vectors it is not attained either, for every n.
 
 *Proof.* n = 1: let 0 ≤ f ∈ L^p, f ≠ 0, with equality. Since ‖Mf‖_p^p ≥ ∫_0^∞ pt^{p−2}∫_{Mf>t}f dt = (p/(p−1))∫f(Mf)^{p−1} ≥ (p/(p−1))‖f‖_p^p, there is t ∈ (0,‖Mf‖_∞) with ∫_U f = t|U|, U = {Mf > t}, 0 < |U| < ∞. For a component (a,b) of U and a < x < b the intervals [a,x] and [x,b] contain points where Mf ≤ t, so ∫_a^x f ≤ t(x−a) and ∫_x^b f ≤ t(b−x). The sum over all components is an equality, so both are equalities for every x, and f = t a.e. on U. Outside U, f ≤ Mf ≤ t a.e. So f ≤ t a.e., Mf ≤ t everywhere and U = ∅, a contradiction. n ≥ 2: after a linear change of variables the sides are parallel to the axes; by the slicing lemma of that paper (Lemma 2.5 there: M_S f(x₁,x') ≥ M[f(·,x')](x₁) for a.e. x' and all x₁) equality for f would give equality for almost every slice f(·,x'); so all slices vanish and f = 0. ∎
+
+*Addition (second reader).* For the same family 𝒬 of parallelepipeds and 0 < t < 1, inf_E |{M_𝒬1_E > t}|/|E| = 1/t, and this infimum is not attained. Upper bound: `blind_reconstruction_A.md`, Section 5.1. Lower bound: by slicing and the case n = 1, |{M_𝒬1_E > t}| ≥ ∫|{M1_{E_{x'}} > t}| dx' ≥ |E|/t. If equality holds, then almost every slice has equality, and the argument for n = 1 gives 1_{E_{x'}} ≤ t < 1 a.e., so |E| = 0.
 
 ## 5. Numerics
 
