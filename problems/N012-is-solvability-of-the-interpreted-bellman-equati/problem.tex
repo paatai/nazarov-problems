@@ -62,7 +62,7 @@ Fix an interpretation of (1.8) that is not satisfied trivially, for example by r
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
-\item \emph{In the source.} If $B$ is $C^2$-smooth, then (under some additional assumption) the Bellman function must satisfy the equation (\cite{NTV01}, \S2.3.4, p.~12); but smoothness is usually hard to prove, or false. The same page notes that ``in rare cases when we can solve the equation, it is usually possible to show that the solution is indeed the Bellman function''. Supersolutions always give the estimate; on non-convex domains extra work is needed to pass from the differential inequality to the discrete one (pp.~17--18).
+\item \emph{In the source.} If $B$ is $C^2$-smooth, then (under some additional assumption) the Bellman function must satisfy the equation (\cite{NTV01}, \S2.3.4, p.~12); but smoothness is usually hard to prove, or false. The same page notes that ``in rare cases when we can solve the equation, it is usually possible to show that the solution is indeed the Bellman function''. Supersolutions always give the estimate; on non-convex domains extra work is needed to pass from the differential inequality to the discrete one (pp.~17 and~19). For the Carleson embedding, whose domain is convex, Nazarov and Treil \cite[\S1.1.4]{NT} had stated that the main inequality is equivalent to the infinitesimal inequalities, also for functions that are not smooth: the derivatives ``can be understood in any reasonable sense''. This is repeated in \cite[p.~22]{NTV01} for derivatives in the sense of distributions.
 \item \emph{An example where the supersolution is the true Bellman function.} For the two-weight inequality (3.1) of \cite{NTV01}, Vasyunin and Volberg \cite{VV} computed the exact Bellman function. In the normalization of \cite{NTV01} it is the supersolution $16\sqrt{uv}-4uv$, so the constant $16$ is sharp.
 \item \emph{Complete answers for specific classes.} For Bellman functions of integral functionals on BMO-type (parabolic strip) domains, and more generally for minimal locally concave functions on simple non-convex planar domains, Paata Ivanisvili, Osipov, Stolyarov, Vasyunin and Zatitskiy \cite{IOSVZ}, Stolyarov and Zatitskiy \cite{SZ}, and Paata Ivanisvili, Stolyarov, Vasyunin and Zatitskiy \cite{ISVZ} show that the true Bellman function is the minimal locally concave function, built from Monge--Amp\`ere foliations, i.e.\ it is characterized by a homogeneous Monge--Amp\`ere equation. This gives necessity and sufficiency within these classes, not in general.
 \item \emph{Two cases in which parts of the answer were known.} (1) For the dyadic $\mathrm{BMO}$ with constant $\varepsilon$ and $\sup\langle e^\varphi\rangle$,
@@ -79,7 +79,7 @@ the corresponding obstacle problem was proved by Oberman and by Oberman and Ruan
 verified (passed hostile audit and blind reconstruction)
 
 \smallskip\noindent\textbf{Answer.} We read the Bellman equation as \cite{NTV01} proposes: the supremum is $0$ and is attained at a non-zero control;
-for functions that are not smooth, in the viscosity sense. If all moves run inside the state space (for example, if it is convex) and gains are
+for functions that are not smooth, in the viscosity sense. If the admissible moves are exactly those that run inside the state space (for example, if it is convex and all moves in it are admissible) and gains are
 additive, the equation is necessary and sufficient: the estimate holds if and only if the equation, with natural side conditions, has a solution, and
 then the Bellman function, smooth or not, is the least solution. In general a solution need not give the estimate, and the Bellman function need not
 be a solution. In four of the five problems of \cite{NTV01} the equation is necessary and sufficient; for the inverse H\"older inequality (\S3.2) with a
@@ -142,7 +142,7 @@ equation in $\Omega$, and $V\ge B$ in $\Omega$ for every continuous viscosity su
 (b) \emph{Carleson embedding \textup{(\S3.3)} and Burkholder's inequality \textup{(\S4.1)}.} Here $D$ is convex, $B$ is finite by the known theorems, and
 Theorem~1 applies. For the Carleson embedding the equation is
 $\max\{\max_{|\alpha|=1}\frac12D^2B\alpha\cdot\alpha,\ \mathbf f^2-\partial B/\partial M\}=0$. This is (3.11) with the gain and the sign of the drift
-restored; whether it is necessary was left open in \cite[p.~24]{NTV01}. The supersolution $4(F-\mathbf f^2/(1+M))$ of \cite{NTV01}, which is affine in $F$,
+restored; whether it is necessary was left open in \cite[p.~24]{NTV01}. The supersolution $4(F-\mathbf f^2/(1+M))$ of Nazarov and Treil \cite[\S1.3]{NT}, which is affine in $F$,
 is another solution of (P).
 
 (c) \emph{Inverse H\"older inequality \textup{(\S3.2)}.} Let $c>1$ be the constant in (3.5), and let $a\in(0,1)$, $\lambda\in(1,2)$ be given by
@@ -173,7 +173,7 @@ $[2^{-k-1},2^{-k})$, $1<\mu<\lambda$, $\mu^p\ge2$, truncated as before, satisfy 
 $\langle w^p\rangle\ge n/2$. Full proofs: \texttt{targets/bellman-equation-solvability/constructor\_A.md}.
 
 \smallskip\noindent\emph{Credits.} The method of Theorem~1 is standard in the theory of viscosity solutions \cite{CIL}; without gains, and on convex
-domains, the theorem is close to results on convex envelopes in \cite{Obe,OR}. In Theorem~2(a), $b_\varepsilon$ and $\sqrt2\log2$ are due to Slavin and
+domains, the theorem is close to results on convex envelopes in \cite{Obe,OR}; on convex domains its part on supersolutions is known in substance \cite[\S1.1.4]{NT}. In Theorem~2(a), $b_\varepsilon$ and $\sqrt2\log2$ are due to Slavin and
 Vasyunin \cite{SV}. The formulas for $B$ in Theorem~3(a) are from \cite[\S2.3.5]{NTV01} and \cite{VV}. In Theorem~3(c), $V$ is Vasyunin's Bellman function
 \cite[Theorem~$2_\infty$]{Vas} for weights that satisfy (3.5) with the constant $c'$ on \emph{all} intervals.
 
@@ -186,6 +186,7 @@ the solution of (P) unique?
 
 \begin{thebibliography}{99}
 \bibitem{NTV01} F.~Nazarov, S.~Treil and A.~Volberg, \emph{Bellman function in stochastic control and harmonic analysis}, in: Systems, Approximation, Singular Integral Operators, and Related Topics (Bordeaux, 2000), Oper.\ Theory Adv.\ Appl.\ \textbf{129}, Birkh\"auser, Basel, 2001, 393--423; DOI 10.1007/978-3-0348-8362-7\_16.
+\bibitem{NT} F.~L. Nazarov and S.~R. Treil, \emph{The hunt for a Bellman function: applications to estimates for singular integral operators and to other classical problems of harmonic analysis}, Algebra i Analiz \textbf{8} (1996), no.~5, 32--162; English transl.\ St.\ Petersburg Math.\ J. \textbf{8} (1997), no.~5, 721--824.
 \bibitem{VV} V.~Vasyunin and A.~Volberg, \emph{The Bellman functions for a certain two-weight inequality: a case study}, Algebra i Analiz \textbf{18} (2006), no.~2, 24--56; English transl.\ St.\ Petersburg Math.\ J. \textbf{18} (2007), 201--222; DOI 10.1090/S1061-0022-07-00953-3.
 \bibitem{IOSVZ} Paata Ivanisvili, N.~Osipov, D.~Stolyarov, V.~Vasyunin and P.~Zatitskiy, \emph{Bellman function for extremal problems in BMO}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{368} (2016), 3415--3468; DOI 10.1090/tran/6460.
 \bibitem{SZ} D.~Stolyarov and P.~Zatitskiy, \emph{Theory of locally concave functions and its applications to sharp estimates of integral functionals}, Adv.\ Math.\ \textbf{291} (2016), 228--273; DOI 10.1016/j.aim.2015.11.048.

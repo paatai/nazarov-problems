@@ -64,14 +64,14 @@ This is a question about a method of proof; the inequality itself is a theorem.
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
-\item \emph{The analytic proof} \cite{FNV}: for a quasi-metric kernel $K$ on a $\sigma$-finite measure space with $\|T\|<1$, $K e^{cK_2/K}\le\sum_{j\ge1}K_j\le Ke^{CK_2/K}$ with $c=c(\kappa)$, $C=C(\kappa,\|T\|)$ (Theorem~1.1), extended to quasi-metrically modifiable kernels; (1.8) follows. The lower bound (1.7) with $c=1$ follows from (1.9) by Jensen's inequality when $\alpha=2$.
+\item \emph{The analytic proof} \cite{FNV}: for a quasi-metric kernel $K$ (a class studied before by Kalton and Verbitsky \cite{KV}) on a $\sigma$-finite measure space with $\|T\|<1$, $K e^{cK_2/K}\le\sum_{j\ge1}K_j\le Ke^{CK_2/K}$ with $c=c(\kappa)$, $C=C(\kappa,\|T\|)$ (Theorem~1.1), extended to quasi-metrically modifiable kernels; (1.8) follows. The lower bound (1.7) with $c=1$ follows from (1.9) by Jensen's inequality when $\alpha=2$.
 \item \emph{Conditional gauge theory} proves finiteness and two-sided boundedness of the conditional gauge (Chung--Zhao \cite{CZ}; Chen \cite{Ch}; Chen--Song \cite{CS}), not the exponential-of-the-mean bound (1.10).
 \item \emph{Later work by the authors' school} uses only the analytic method: Grigor'yan--Verbitsky \cite{GV}; Frazier--Verbitsky \cite{FV17}; Frazier--Verbitsky \cite{FV20} (uniform domains), which notes that ``the so-called Conditional Gauge Theorem fails in this setup''.
 \item \emph{Difficulty.} $E_{x,y}\int_0^\zeta q(X_t)\,dt$ may be unbounded in $(x,y)$, so Khasminskii-type arguments, which need $\sup E\int q<1$, do not apply directly.
-\item \emph{Khas'minskii-type bounds with a scale.} Let $A_1\subset\dots\subset A_k$ be absorbing sets of a kernel, so that it moves only from a slice $A_j\setminus A_{j-1}$ to slices with a smaller or equal index. If the kernel is small on each slice and bounded from
+\item \emph{Khas'minskii-type bounds with a scale.} Let $A_1\subset\dots\subset A_k$ be absorbing sets of a kernel, so that it moves only from a slice $A_j\setminus A_{j-1}$ to slices with a smaller or equal index. If, relative to a control function, the kernel is small on each slice and bounded from
 slice to slice, then its Neumann series is at most (local constant)$\,\times\,$(exponential of the number of slices): Bogdan--Hansen--Jakubowski \cite[Theorem~3.2]{BHJ}. For kernels on space-time with $KqK\le(\eta+Q)K$, $\eta<1$ and $Q$ superadditive in time, see
 Bogdan--Jakubowski--Sydor \cite{BJS}. Both need a scale, such as time, along which the motion is monotone. For Brownian motion conditioned by a harmonic function $h$, the scales $\{h\approx2^m\}$ were used by Cranston and McConnell \cite{CM} to bound the mean lifetime.
-\item \emph{Most recent confirmation of openness.} Only \cite{FNV} itself. No probabilistic proof was found in the works that cite \cite{FNV} (three of them from 2026) or on the web (checks of 6 and 21 December 2026).
+\item \emph{Most recent confirmation of openness.} Only \cite{FNV} itself. No probabilistic proof was found in the works that cite \cite{FNV} (four of them from 2026) or on the web (checks of 6 and 21 December 2026).
 \end{itemize}
 
 \section{Our progress}
@@ -92,7 +92,7 @@ M_t=e^{A_t}\,\Phi(X_t)\quad(t<\zeta),\qquad M_t=e^{A_\zeta}\quad(t\ge\zeta),
 \[
 E_{w,y}\int_0^\zeta g(X_t)\,dA_t=Ug(w):=\int\frac{g(z)\,\mu(dz)}{d(w,z)},\qquad d(w,z)=\frac{h(w)h(z)}{G(w,z)},\quad \mu=h^2\omega .
 \]
-By Ptolemy's inequality for quasi-metrics \cite[Lemma~2.2]{FNV}, $d(u,w)\le K\max\{d(u,v),d(v,w)\}$ with $K=4\kappa^2$. The metrization lemma (\cite[Lemma~2.4]{FNV}, whose proof uses the inequality in this form) gives, with $\beta=2\log_2K$, a function $D\ge0$ such that
+By Ptolemy's inequality for quasi-metrics \cite[Lemma~2.2]{FNV}, $d(u,w)\le K\max\{d(u,v),d(v,w)\}$ with $K=4\kappa^2$; this is due to Hansen and Netuka \cite[Proposition~8.1]{HN}. The metrization lemma (\cite[Lemma~2.4]{FNV}, whose proof uses the inequality in this form) gives, with $\beta=2\log_2K$, a function $D\ge0$ such that
 $D(u,w)\le D(u,v)+D(v,w)$ and $D^\beta\le d\le K^2D^\beta$; it is universally measurable in each variable.
 The map $g\mapsto hg$ is an isometry of $L^2(\mu)$ onto $L^2(\omega)$ that carries $U$ into $T$, so $U$ has the norm $\|T\|$ on $L^2(\mu)$.
 
@@ -100,18 +100,18 @@ The map $g\mapsto hg$ is an isometry of $L^2(\mu)$ onto $L^2(\omega)$ that carri
 \[
 \xi(z)=\beta\log D(x,z),\qquad f=e^{-\xi/2}=D(x,\cdot)^{-\beta/2},\qquad \psi=\frac1f\sum_{k\ge0}\gamma^kU^kf\ge1,\qquad \nu=c\,f^2\psi\,\mu .
 \]
-The scale $\xi$ measures the progress of the path from $x$ to $y$; in $\R^n$ with $\alpha=2$, $n\ge3$, one can take $\xi(z)=(n-2)\log\frac{|z-x|}{|z-y|}$ up to an additive constant. The function $\psi$ is a gauge in which progress is discounted:
+The scale $\xi$ measures the progress of the path from $x$ to $y$; in $\R^n$ with $\alpha=2$, $n\ge3$, one can take $\beta=n-2$ (instead of $2\log_2K$), and then $\xi(z)=(n-2)\log\frac{|z-x|}{|z-y|}$ up to an additive constant. The function $\psi$ is a gauge in which progress is discounted:
 $\psi(w)=1+\gamma\,E_{w,y}\int_0^\zeta e^{\gamma A_t-\frac12(\xi(X_t)-\xi(w))}dA_t$. Two facts are used.
 
 (a) First-step analysis: $\psi=1+\gamma\,e^{\xi/2}\,U(e^{-\xi/2}\psi)$.
 
-(b) Forgetting: if $\xi(z)>\xi(w)+\delta$, then $D(w,z)\ge D(x,z)-D(x,w)\ge(1-\gamma^{-2/\beta})D(x,z)$, hence $1/d(w,z)\le c\,f(z)^2$. So in any set beyond the level $\xi(w)+\delta$ the path from $w$ collects in the mean at most $cK^2$ times as much as the path from $x$.
+(b) Forgetting: if $\xi(z)>\xi(w)+\delta$, then $D(w,z)\ge D(x,z)-D(x,w)\ge(1-\gamma^{-2/\beta})D(x,z)$, hence $1/d(w,z)\le c\,f(z)^2$. So in any set beyond the level $\xi(w)+\delta$ the path from $w$ collects on average at most $cK^2$ times as much as the path from $x$.
 
 \emph{Step 3 (the supermartingale).} Put $\Psi(x)=\infty$ and, for $w\ne x$,
 \[
 \Psi(w)=\psi(w)\inf_{s\ge\xi(w)}\exp\bigl(\tfrac12(s-\xi(w))+\nu\{\xi>s\}\bigr),\qquad \Phi=1+U\Psi .
 \]
-So $\Psi$ is the gauge at the present scale times the exponential of what is still to be collected; the infimum allows to skip scales that carry too much mass. Claim: $\Phi\le\Psi$. Let $w\ne x$, $\psi(w)<\infty$, $s\ge\xi(w)$ and $\nu\{\xi>s\}<\infty$. In the integral
+So $\Psi$ is the gauge at the present scale times the exponential of what is still to be collected; the infimum allows one to skip scales that carry too much mass. Claim: $\Phi\le\Psi$. Let $w\ne x$, $\psi(w)<\infty$, $s\ge\xi(w)$ and $\nu\{\xi>s\}<\infty$. In the integral
 $U\Psi(w)$ estimate $\Psi(z)$ by the value $s+\delta$ in its infimum if $\xi(z)\le s+\delta$, and by the value $\xi(z)$ if $\xi(z)>s+\delta$. By (a) and (b) the two parts are at most (in the second one, expand the exponential under the integral)
 \[
 e^{\frac12(s-\xi(w))+\nu\{\xi>s+\delta\}}\bigl(\psi(w)-1\bigr)\qquad\text{and}\qquad\int_{\{\xi>s+\delta\}}e^{\nu\{\xi>\xi(z)\}}\,\nu(dz)\le e^{\nu\{\xi>s+\delta\}}-1 .
@@ -125,7 +125,7 @@ Together with the term $1$ this is at most $\psi(w)\exp(\frac12(s-\xi(w))+\nu\{\
 \]
 
 \smallskip\noindent\textbf{In which sense this answers the question.} The proof works with the random variable $A_\zeta$ under $P_{x,y}$: first-step analysis, a comparison of the mean occupation from different starting points, and a supermartingale. No bound for the iterated kernels $G_j$
-is proved or used. The two hypotheses enter through two analytic steps: the quasi-metric property through the triangle inequality in (b), and $\|T\|<1$ through the Cauchy--Schwarz inequality in Step~4. The function $f$, the scale (there $D(x,\cdot)/D(y,\cdot)$) and the
+is proved or used. The two hypotheses enter through two analytic steps: the quasi-metric property through the triangle inequality in (b), and $\|T\|<1$ through the Cauchy--Schwarz inequality in Step~4. The function $f$, the scale (there $\widetilde D(x,\cdot)/\widetilde D(y,\cdot)$, with $\widetilde D$ as in Step~1, but for $m(u)m(w)/G(u,w)$ in place of $d$) and the
 splitting into small and big steps are taken from the proof in \cite{FNV}; the supermartingale replaces the combinatorics of chains of points. The process is not indispensable: iteration of $1+U\Psi\le\Psi$ gives $\sum_kU^k1(x)\le\Phi(x)$, which is a short analytic proof
 of the upper bound in \cite[Corollary~3.3]{FNV}, also for the Riesz kernels with $2<\alpha<n$. These are not Green functions of Markov processes (they violate the maximum principle), so there (1.10) has no meaning.
 
@@ -166,9 +166,11 @@ The product over the blocks is (1.10). Here the supermartingale is a geometric m
 \bibitem{CS} Z.-Q.~Chen, R.~Song, \emph{General gauge and conditional gauge theorems}, Ann.\ Probab.\ \textbf{30} (2002), 1313--1339.
 \bibitem{GV} A.~Grigor'yan, I.~Verbitsky, \emph{Pointwise estimates of solutions to semilinear elliptic equations and inequalities}, J.\ Anal.\ Math.\ \textbf{137} (2019), 559--601; arXiv:1511.03188.
 \bibitem{FV17} M.~Frazier, I.~Verbitsky, \emph{Positive solutions to Schr\"odinger's equation and the exponential integrability of the balayage}, Ann.\ Inst.\ Fourier (Grenoble) \textbf{67} (2017), 1393--1425; arXiv:1509.09005.
-\bibitem{FV20} M.~W.~Frazier, I.~E.~Verbitsky, \emph{Positive solutions and harmonic measure for Schr\"odinger operators in uniform domains}, arXiv:2011.04083.
+\bibitem{FV20} M.~W.~Frazier, I.~E.~Verbitsky, \emph{Positive solutions and harmonic measure for Schr\"odinger operators in uniform domains}, Pure Appl.\ Funct.\ Anal.\ \textbf{7} (2022), 993--1024; arXiv:2011.04083.
 \bibitem{BHJ} K.~Bogdan, W.~Hansen, T.~Jakubowski, \emph{Localization and Schr\"odinger perturbations of kernels}, Potential Anal.\ \textbf{39} (2013), 13--28; doi:10.1007/s11118-012-9320-y.
 \bibitem{BJS} K.~Bogdan, T.~Jakubowski, S.~Sydor, \emph{Estimates of perturbation series for kernels}, J.\ Evol.\ Equ.\ \textbf{12} (2012), 973--984; arXiv:1201.4538.
+\bibitem{HN} W.~Hansen, I.~Netuka, \emph{On the Picard principle for $\Delta+\mu$}, Math.\ Z.\ \textbf{270} (2012), 783--807.
+\bibitem{KV} N.~J.~Kalton, I.~E.~Verbitsky, \emph{Nonlinear equations and weighted norm inequalities}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{351} (1999), 3441--3497.
 \bibitem{CM} M.~Cranston, T.~R.~McConnell, \emph{The lifetime of conditioned Brownian motion}, Z.\ Wahrsch.\ Verw.\ Gebiete \textbf{65} (1983), 1--11.
 \end{thebibliography}
 \end{document}
