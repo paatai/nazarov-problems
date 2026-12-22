@@ -1,3 +1,4 @@
+# Curated by Paata Ivanisvili
 Step 1: Taylor coefficients of Omega found and proved;  R_00 = {0: '231/256', 2: '-737/5376', 4: '121/5376', 6: '-11/5376'}  corner constant 165/128
 Step 2: phi'' = -(49*tau**6 - 435*tau**4 + 1779*tau**2 - 4209)/11088
         phi'' decreases in tau^2; e(sigma,tau) >= phi''(1)/2 = 8/63

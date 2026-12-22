@@ -203,10 +203,10 @@ leading term is a spherical polynomial are flat, real-analytic ones consisting o
 of $1$ in $C^\infty(S^{d-1})$. There is a closed set $\mathcal D\subset S^{d-1}$, whose complement has measure less than $\delta$, such that for every $c_1<c_2$ that is close enough to $c_2$ there is a convex body of revolution
 $K\subset\R^d$ with the axis $\R e$ and a $C^\infty$ boundary of positive curvature, not a ball, whose support function belongs to $\mathcal W$, such that
 \[P_K(u)=c_2\ \text{ for all }u\in S^{d-1},\qquad M_K(u)=c_1\ \text{ for all }u\in\mathcal D .\]
-For $3\le d\le6$, in particular in $\R^3$, one can take $\mathcal D=\{u:a_0\le|\langle u,e\rangle|\le a_1\}$ with arbitrary numbers $0<a_0<a_1<1$. For $d\ge7$ our set $\mathcal D$ is the set of all $u$ for which $|\langle u,e\rangle|$ lies in
-one of finitely many intervals. The measure of the complement of $\mathcal D$ cannot be $0$: for every body of revolution $M_K(u)=P_K(u)$ if $u=\pm e$ or $u\perp e$, and $M_K$ is continuous, so $M_K\ne c_1$ near these directions. So these
+For $3\le d\le6$, in particular in $\R^3$, one can take $\mathcal D=\{u:a_0\le|\langle u,e\rangle|\le a_1\}$ with arbitrary numbers $0<a_0<a_1<1$. For $d\ge7$ the set $\mathcal D$ of the proof described below is the set of all $u$ for which $|\langle u,e\rangle|$ lies in
+one of finitely many intervals; the paper on (iv)--(vi) proves for every $d\ge3$ that one can take $\mathcal D=\{u:a_0\le|\langle u,e\rangle|\le a_1\}$. The measure of the complement of $\mathcal D$ cannot be $0$: for every body of revolution $M_K(u)=P_K(u)$ if $u=\pm e$ or $u\perp e$, and $M_K$ is continuous, so $M_K\ne c_1$ near these directions. So these
 bodies are not counterexamples, and by (i) no body of revolution is one. The same holds for sections and projections of every dimension $k$, $2\le k<n$, in $\R^n$: there are bodies of revolution, not balls, and constants $c_1<c_2$ such
-that all projections on $k$-dimensional subspaces $H$ have the volume $c_2$, and the largest section parallel to $H$ has the volume $c_1$ for all $H$ outside a set of positive but arbitrarily small invariant measure (for $2\le k\le5$:
+that all projections on $k$-dimensional subspaces $H$ have the volume $c_2$, and the largest section parallel to $H$ has the volume $c_1$ for all $H$ outside a set of positive but arbitrarily small invariant measure (for $2\le k\le5$, and by the same paper for every $k\ge2$:
 for all $H$ with $a_0\le\sin\angle(e,H)\le a_1$).
 
 \emph{Idea of the proof.} Let $\Theta(y)$ be the $(d-1)$-st power of the principal radius of curvature along the parallels at the points whose outer normal $v$ satisfies $\langle v,e\rangle=y$. $P_K$ is constant if
@@ -215,7 +215,8 @@ $\Theta(y)+\Theta(-y)=2$; the odd part $\varepsilon w$ of $\Theta$ is free. Then
 where $t\in[0,1]$ is random with a density proportional to $(1-t^2)^{(d-4)/2}$. This nonlinear Volterra equation can be continued to larger $S$ as long as $W(S)=g(S)-\E g(St)$ is not zero. For $d=3$ it can be written as
 $W(S)\,Sg'(S)=(\text{a sum of terms that are positive as long as }g'>0)$, for $d=4,5,6$ as $W^2=(\text{a sum of positive terms})$; so there is a solution with $W>0$ for $0<S<1$, and its singularity at $S=0$ can be removed
 without a change of the equation on a given range $S_0\le S\le S_1$. For $d\ge7$ we change the sign of $W$ very often; then the averages $\E g(St)$ are small and $W^2$ stays
-positive, and the equation can be solved outside short intervals around the changes of sign.
+positive, and the equation can be solved outside short intervals around the changes of sign. In the paper the equation is written for all $d\ge3$ with a positive kernel in
+the unknown $Sg'(S)$; then it has a maximum principle and can be solved on the whole range.
 
 The largest section meets the plane of $e$ and $u$ in a chord; the outer normals $v_\pm$ at its end points satisfy $\langle v_+,e\rangle=y_+$, $\langle v_-,e\rangle=-y_-$ with $y_--y_+=2\varepsilon(1-S^2)W(S)+O(\varepsilon^2)$. Since
 $W\ne0$, the linearization of the exact equation $M_K=c_1$ is, on each of the intervals, a difference equation with steps of the order $\varepsilon$ in one direction. It has a right inverse with estimates that are uniform in $\varepsilon$,
@@ -273,7 +274,9 @@ Paper on Part~A: Curated by Paata Ivanisvili, \emph{Convex bodies with constant 
 (\texttt{paper/ball-chords-brightness/main.pdf}, 17~pp.; paper final, passed two independent paper audits). It contains (A1)--(A4) with complete proofs and two additions, each checked by two readers but not by the
 full procedure behind (A1)--(A4): (A2) without the additional condition for $7\le d\le20$, where the last step is a short computation in interval arithmetic, and (A3) for $k=\frac{d-1}2$.\\
 Paper on Part~B, (i)--(iii): Curated by Paata Ivanisvili, \emph{Constant maximal sections and constant projections: mirror symmetry and perturbations of the ball}
-(\texttt{paper/bonnesen-sections/main.pdf}, 16~pp.; paper final, passed two independent paper audits).\par}
+(\texttt{paper/bonnesen-sections/main.pdf}, 16~pp.; paper final, passed two independent paper audits).\\
+Paper on Part~B, (iv)--(vi): Curated by Paata Ivanisvili, \emph{Convex bodies with constant projections and constant maximal sections in most directions}
+(\texttt{paper/constant-projections-maximal-sections/main.pdf}, 25~pp.; paper final, passed two independent paper audits).\par}
 
 \begin{thebibliography}{ANRY23}
 \bibitem[ANRY23]{ANRY23} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin, V.~Yaskin, \emph{Analysis and geometry near the unit

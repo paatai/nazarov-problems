@@ -4142,6 +4142,7 @@ problems:
   papers:
   - busemann-petty-5
   - busemann-petty-revolution
+  - busemann-petty-high-dimensions
   target: volume-product-global
   progress: partial
   result: partial
@@ -4193,6 +4194,7 @@ problems:
   papers:
   - busemann-petty-revolution
   - busemann-petty-8
+  - busemann-petty-high-dimensions
   target: volume-product-global
   progress: partial
   result: partial
