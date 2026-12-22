@@ -52,3 +52,6 @@ Recorded on the sheet N076, 21 December 2026.
 ## Outdated sentences in earlier papers (not changed)
 - `paper/jlm-constants/main.tex` (final, 16 pp.): line 117, "The cases α = 1 and α > 1 remain open" (now only α = 1, for α ≤ 2). Subsection "The range 1 < α ≤ 4/3", lines 575–584: line 580, "They also assert, without proof, that the lower bound … If this assertion is granted, it gives" (now proved); line 584, "For 1 < α ≤ 4/3 no matching upper bound is known, and the question of Nazarov and Sodin remains open. For 4/3 < α < 2 the tail version would follow from a form of the point asymptotics that is uniform in τ; we have not checked this" (all three settled). Line 569 (α = 1 remains open) is still correct.
 - `paper/gef-deviations/main.tex` (version 2): nothing is wrong because of this result. Line 191 ("Sharp constants are known for the hole probability, … and for overcrowding") could now include r² ± δr^α, 1 < α < 2. Lines 1033 and 1043–1044 are outdated by `gef-linear-statistics-2` and are listed there.
+
+## Addendum (22 December 2026)
+The case α = 1, named above as the only open one, is settled in the target `jlm-critical-scale` (`targets/jlm-critical-scale/AUDIT.md`): a large deviation principle for (n(r) − r²)/r with speed r. With this N076 is recorded as solved; the sections "Status word" and "Open" above describe the state of 21 December.

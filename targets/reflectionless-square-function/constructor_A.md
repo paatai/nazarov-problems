@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Reflectionless measures for the s-Riesz transform: N052(a), N055, N047 by a cubic identity with two exponents
 
-Constructor A. Started Monday 21 December 2026, 21:04 PT. This version: Tuesday 22 December 2026, 01:47 PT.
+Constructor A. Started Monday 21 December 2026, 21:04 PT. This version: Tuesday 22 December 2026, 02:30 PT.
 
 **Status: PARTIAL (complete proofs for the ranges stated).** Proved for the s-Riesz transform in R^d, d>=3 ("nice" means μ(B(x,r))<=Λr^s for all balls):
 1. *N052(a).* For 1<s<4/3 the only nice reflectionless measure is 0 (Theorem 1). By a separate argument the same holds for s=4/3 and for 4/3<s<4/3+η_d with some η_d>0 that is not explicit (Theorem 5, Section 7B). This answers Question 1.2(a) of Jaye–Nazarov 2019 for these s.
@@ -481,7 +481,7 @@ For w in L^⊥ let Ψ_i(w)=∫_Lψ_i(v-w)dH^2(v). By the moment condition Ψ_i(0
 The functions w_{i,k} and their y-derivatives converge locally uniformly on R^d×(0,∞); let w_i be the limit.
 (a) *ν_k{y in B(0,R'): |y''|>=η}=o(δ_k^2) for all η>0.* If w != 0, then Ψ_i(w/t) != 0 for some i,t; otherwise H_{L-w} would satisfy (5.1) for y=0 and would be invariant under dilations. By compactness there is I with Σ_{i<=I}∫_{1/I}^I|Ψ_i(w/t)|^2dt/t>=c(η)>0 for η<=|w|<=R'. By (B.7), Σ_{i<=I}∫_{1/I}^I|U_i(y,t)|^2dt/t>=c' for y in B(0,R'), |y''|>=η and large k. Use (B.4).
 (b) *There is a smooth h: L->L^⊥ with ∫_{B(0,R')}|y''/δ_k-h(y')|^2dν_k->0 for all R'.* (Here and in (d) we also use finite linear combinations of functions ψ_i with the same φ_i^{κ_c} and the same degree; (B.4) and (B.7) hold for them.) For a unit vector e in L^⊥ take ψ_i=φ(|u|)u.e/|u|, φ=φ_i^{κ_c}, with ∫_0^∞φdt != 0; such an i exists, since otherwise, by density, ∫φdt=0 whenever ∫φt dt=0. Then ∂''ψ_i(v)=φ(|v|)|v|^{-1}e on L and m_i=2π(∫φdt)e. By (B.7) U_i/δ_k=w_{i,k}-c_km_i.y''/(tδ_k)+O(|y''|^2/δ_k) for 1<=t<=2.
-The error has L^2(ν_k)-norm at most Cη on {|y''|<η}, by (B.6), and the set {|y''|>=η} is negligible by (a), since |y''|/δ_k is bounded by R'/δ_k there. By (B.4), and since w_{i,k}(y,t)-w_{i,k}((y',0),t)=O(|y''|), we get ∫_{B(0,R')}∫_1^2|w_i(y',t)-c_∞m_i.y''/(tδ_k)|^2(dt/t)dν_k->0. So for almost all t,t' in [1,2] the L^2(ν_k)-norm of tw_i(y',t)-t'w_i(y',t') on B(0,R') tends to 0, and as ν_k->c_∞H_L the continuous function tw_i(y',t) does not depend on t. Put h.e:=tw_i(y',t)/(2πc_∞∫φdt), which is smooth in y'.
+The error has L^2(ν_k)-norm at most Cη on {|y''|<η}, by (B.6), and the set {|y''|>=η} is negligible by (a), since |y''|/δ_k is bounded by R'/δ_k there. By (B.4), and since w_{i,k}(y,t)-w_{i,k}((y',0),t)=O(|y''|), we get ∫_{B(0,R')}∫_1^2|w_i(y',t)-c_∞m_i.y''/(tδ_k)|^2(dt/t)dν_k->0. So ∫_1^2∫_1^2∫_{B(0,R')}|tw_i(y',t)-t'w_i(y',t')|^2dν_k(y)dtdt'->0. The integrand is continuous and does not depend on k, and ν_k->c_∞H_L weakly; so tw_i(y',t)=t'w_i(y',t') for y' in L, t,t' in [1,2]. Put h.e:=tw_i(y',t)/(2πc_∞∫φdt), which is smooth in y'.
 (c) *Structure of τ_∞.* Let ζ_0 be a cut-off in y'', ζ_0=1 near 0, and <ϱ,g>=<τ_∞,g(y')ζ_0(y'')> for g in C_c^∞(L). For f in C_c^∞(R^d) the function f-f(y',0)ζ_0-∂''f(y',0).y''ζ_0 vanishes on L and is O(|y''|^2), so by (B.6) its pairing with τ_k is O(δ_k). With (b),
 
     (B.8)   <τ_∞,f>=<ϱ,f|_L>+c_∞∫_L∂''f.h dH^2.

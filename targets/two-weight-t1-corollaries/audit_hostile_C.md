@@ -52,7 +52,7 @@ It uses the same subtraction trick (tests on nested intervals), but not R1 or R2
 3. the far part by grouping the dyadic shells according to the dyadic levels of `w` between the interval and the shell, and by one application of the subtraction trick to each group. This replaces the grouping by `σ`-mass in R2.
 Both proofs give constants that depend only on `C_0, c_0`.
 
-**Numerics (evidence only).** `code_blind_C/r_search.py` (hill climbing over discrete pairs with common atoms; Hilbert kernel, `|x-y|^{-1}`, and vector kernels with turning direction): the largest ratio `𝒜_2/(𝒯+𝒯^t)` seen is about `1.9`. The 118 discrete pairs of Section 10 of `audit_hostile_A.md` point the same way.
+**Numerics (evidence only).** `code_blind_C/r_search.py` (hill climbing over discrete pairs with common atoms; Hilbert kernel, `|x-y|^{-1}`, and vector kernels with turning direction): 24 completed runs with 12 points, four for each of the six kernels, finished 02:36 PT; the largest ratio `𝒜_2/(𝒯+𝒯^t)` is `1.98` (vector kernel, `γ = 3`, even). `r_search_2.log` also contains the first two lines of a run that was interrupted and repeated. The 118 discrete pairs of Section 10 of `audit_hostile_A.md` point the same way.
 
 ## 4. Novelty and credit (revised 02:07 PT)
 

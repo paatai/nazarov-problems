@@ -79,7 +79,7 @@ S1 (`audit_hostile_A.md`, Section 6, complete proof): for every t = t_r with t/�
 ## Open
 A closed formula for p_1 or J; differentiability of p_1 (then the maximizing Q would have a unique mean flux); the true rate in claim 5 (numerically 1/T); S1 until it is confirmed.
 
-Recorded on the sheet N076 on 22 December 2026, 02:45 PT.
+Recorded on the sheet N076 on 22 December 2026, 02:36 PT.
 
 ## Outdated sentences in earlier papers (not changed)
 `paper/jlm-constants/main.tex` (version 1.1, md5 7131acadc779e19bd5352fe584b6601a): Section "The case α = 1", line 569 ("remains open") and, after the display, "we do not know whether Φ exists" (it does; Φ(θ) = p_1(2πθ), and the heuristic formula there is claim 2); line 584 ("for every α ∈ [½,2] except α = 1"). Line 117 refers to that section and stays correct.

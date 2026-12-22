@@ -10,7 +10,7 @@ Three characterizations of two-weight boundedness for p = 2 that follow from The
 - `audit_hostile_A.md`: md5 c3dd70e3bc487483cd54adc1cebccc43 (final version 22 December, 00:01 PT; Section 12 is an addendum written after the blind reconstruction had been opened).
 - `blind_statements_A.md` (statements only), `blind_reconstruction_A.md`: md5 1ad930a7b42b70261b28ac5a21592363 (21 December, 22:26 PT).
 - Checks of the source of (H): `catalog/recheck/sweep2_A.md`, block N017 (first check, 21 December, 20:47 PT; Sections 2–5 re-derived, Sections 6–10 followed); `catalog/recheck/second_check_N017.md`: md5 2d52cfc44e74900178ff423653683322 (second check, 22 December, 00:01 PT; Sections 2–10 and 11.1 re-derived completely). Both: no gap.
-- `audit_hostile_C.md`: md5 5436e846e4f757471b01d028565000e0 (22 December 2026; hostile audit of the strengthenings of Section 5 of `audit_hostile_A.md`; Sections 4 and 5, credits and wording, revised after a literature search at 02:02–02:08 PT).
+- `audit_hostile_C.md`: md5 7628544c14ca0f50eda672b161cd00e7 (22 December 2026; hostile audit of the strengthenings of Section 5 of `audit_hostile_A.md`; Sections 4 and 5, credits and wording, revised after a literature search at 02:02–02:08 PT).
 - `blind_reconstruction_C.md`: md5 eb64d44cd76d5796f57f60db7b85cabf (22 December 2026, file time 01:53 PT, the times written in the file are approximate; level 1: only the statements of the three strengthenings and Section 1 of `constructor_A.md` were read before the proofs were written).
 - `code_A/`, `code_audit_A/`, `code_blind_A/`, `code_blind_C/`: numerics, evidence only.
 
