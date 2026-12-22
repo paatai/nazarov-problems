@@ -23,3 +23,4 @@ Test 3: endpoint p=3
   p=3 lam 0.20000: smallest (||Mf||^p/||f||^p-1) found 0.120246 = 0.601 lam^1,  3.006 lam^2   slopes [0. 0. 0. 0.] (blocks of length 1.5), tail 21.086
   p=3 lam 0.10000: smallest (||Mf||^p/||f||^p-1) found 0.067899 = 0.679 lam^1,  6.790 lam^2   slopes [0. 0. 0. 0.] (blocks of length 1.5), tail 21.086
   p=3 lam 0.05000: smallest (||Mf||^p/||f||^p-1) found 0.049039 = 0.981 lam^1,  19.616 lam^2   slopes [0. 0. 0. 0.] (blocks of length 3.0), tail 21.086
+  p=3 lam 0.02500: smallest (||Mf||^p/||f||^p-1) found 0.030593 = 1.224 lam^1,  48.949 lam^2   slopes [0.692 0.597 0.622 0.656] (blocks of length 6.0), tail 21.086

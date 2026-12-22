@@ -5163,7 +5163,7 @@ problems:
   year: 2021
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: let K be a compact set that contains a circle and lies in the closed disc bounded by it (closed disc, circle, annulus); for every τ ∈ (0,1] and every starting point the Lebesgue constants of every τ-Leja sequence of K satisfy Λ_n ≤ n^(C_τ) for n ≥ 2, where C_τ depends only on τ; the points may lie inside the disc. For every compact K ⊂ ℂ with a Hölder continuous Green function, in particular every uniformly perfect K, and every τ: Λ_n ≤ exp(C√n log n), and the nodal polynomials satisfy (cap K)^m ≤ ‖w_m‖_K ≤ (cap K)^m exp(C log² m). Moreover most fundamental Lagrange polynomials L_(k,n) are polynomially bounded on these K: for every ε ∈ (0,1) and N ≥ 2 all but εN² of the pairs k < n ≤ N satisfy ‖L_(k,n)‖_K ≤ N^(C/ε); this gives no new bound for Λ_n. Before, only Λ_n^(1/n) → 1 was known for such K (Totik 2023), and exp(C√m log m) for the nodal polynomials of Leja sequences (Pritsker 2011). Earlier results of this project: on every regular compact subset of a circle the bound of Andrievskii and Nazarov holds with twice the exponent, by a Möbius map that sends the circle to a line; so the growth is polynomial on arcs, finite unions of arcs and all uniformly perfect subsets of circles (Λ_n = O(n^(13/4)) for Leja sequences on arcs shorter than a semicircle); their Key Lemma fails in the plane, and so does its version for mutually separated points: on the closed disc, for every τ, no bound that is polynomial in the ratio of diameter and separation holds. All new as far as we can tell. Open: polynomial growth of Λ_n for general uniformly perfect K ⊂ ℂ; it is equivalent to |w_n''(x_k)| ≥ n^(−C)‖w_n‖_K for all k < n'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: if the outer boundary of a compact set K ⊂ ℂ (the boundary of the unbounded component of ℂ∖K) is a finite union of disjoint smooth (C^∞) Jordan curves and arcs, then the Lebesgue constants of every Leja sequence of K, with any starting point in K, satisfy Λ_n ≤ C n^C with C = C(K), and the same holds for τ-Leja sequences whose points after the first lie on this boundary. Let K be a compact set that contains a circle and lies in the closed disc bounded by it (closed disc, circle, annulus); for every τ ∈ (0,1] and every starting point the Lebesgue constants of every τ-Leja sequence of K satisfy Λ_n ≤ n^(C_τ) for n ≥ 2, where C_τ depends only on τ; the points may lie inside the disc. For every compact K ⊂ ℂ with a Hölder continuous Green function, in particular every uniformly perfect K, and every τ: Λ_n ≤ exp(C√n log n), and the nodal polynomials satisfy (cap K)^m ≤ ‖w_m‖_K ≤ (cap K)^m exp(C log² m). Moreover most fundamental Lagrange polynomials L_(k,n) are polynomially bounded on these K: for every ε ∈ (0,1) and N ≥ 2 all but εN² of the pairs k < n ≤ N satisfy ‖L_(k,n)‖_K ≤ N^(C/ε); this gives no new bound for Λ_n. Before, only Λ_n^(1/n) → 1 was known for such K (Totik 2023), and exp(C√m log m) for the nodal polynomials of Leja sequences (Pritsker 2011). Earlier results of this project: on every regular compact subset of a circle the bound of Andrievskii and Nazarov holds with twice the exponent, by a Möbius map that sends the circle to a line; so the growth is polynomial on arcs, finite unions of arcs and all uniformly perfect subsets of circles (Λ_n = O(n^(13/4)) for Leja sequences on arcs shorter than a semicircle); their Key Lemma fails in the plane, and so does its version for mutually separated points: on the closed disc, for every τ, no bound that is polynomial in the ratio of diameter and separation holds. All new as far as we can tell. Open: polynomial growth of Λ_n for general uniformly perfect K ⊂ ℂ, already for outer boundaries with corners or cusps; it is equivalent to |w_n''(x_k)| ≥ n^(−C)‖w_n‖_K for all k < n'
   openness_file: catalog/openness/E2_approx_fourier.md
   status_refs:
   - label: V. Totik, J. Approx. Theory 287 (2023) — subexponential growth on every nonpolar compact set, all τ, no rate
@@ -5182,10 +5182,10 @@ problems:
     locator: Thms 1.1–1.2
   papers:
   - leja-complex
-  target: leja-complex-2
+  target: leja-smooth-curves
   progress: partial
   result: partial
-  short_title: Polynomial Lebesgue constants for τ-Leja sequences of the disc and of uniformly perfect subsets of circles; exp(C√n log n) for uniformly perfect plane sets; a separated Key Lemma fails in the plane
+  short_title: 'Leja points in the plane: polynomial Lebesgue constants for smooth outer boundaries and, for all τ, on the disc; exp(C√n log n) for all uniformly perfect sets; a separated Key Lemma fails'
   keywords:
   - Leja points
   - pseudo Leja sequences
@@ -5196,9 +5196,10 @@ problems:
   - harmonic measure
   - uniformly perfect sets
   - Moebius transformations
-  - Sudler products
-  recorded: '2026-12-22 01:32 PT'
-  recorded_commit: '325948e2'
+  - equilibrium measure
+  - logarithmic energy
+  - smooth Jordan curves
+  recorded: '2026-12-22 01:42 PT'
 - id: N163
   slug: schwartz-convergent-interpolation-formula-for-su
   title: Schwartz-convergent interpolation formula for supercritical pairs

@@ -293,7 +293,7 @@ Sets that are not contained in a line or a circle: an ellipse, a non-convex curv
 | M_n/(1+log n), 8 ≤ n ≤ 512; τ = 1, 0.5, 0.2; x_0 on Γ, in the interior, at distance 10^{−3} and 10^{−4} from Γ | ≤ 0.73 |
 | min_kU_n^{(k)}/(1+log n), same runs | ≥ −0.01 |
 | log Λ_n/log n (Λ_n on a grid), same runs | ≤ 1.06 |
-| Lemmas 3, 8(b), 10 (`energy.py`, n = 200, 0.015 ≤ r ≤ 0.12) | 𝓔_m > 0 for m ≥ 1; (𝓔_{m+1}−𝓔_m+2M_m)/(1+log(1/r)) ≤ 3.3; sup abs(V_m′)/(λ+1+L/r) ≤ 0.49 |
+| Lemmas 3, 8(b), 10 (`energy.py`, n = 200, 0.015 ≤ r ≤ 0.12) | 𝓔_m > 0 for m ≥ 1; (𝓔_{m+1}−𝓔_m+2M_m)/(1+log(1/r)) ≤ 3.3; sup abs(V_m′)/(λ+1+L/r) ≤ 0.46; 𝓔(f)/‖f‖²_{H^{−1/2}} between 11 and 40 at its minimum over even trigonometric polynomials of mass 0 and degree ≤ 24 |
 | Lemma 4, trigonometric ψ on single components | quotient ≤ 0.48 |
 | Lemma 9, worst set (`lemma9_plateau.py`) | sup abs(e_m)/(r²λ) = 4.33 at r = 0.0075; limit r → 0 from Taylor's formula, computed independently: 4.30 |
 

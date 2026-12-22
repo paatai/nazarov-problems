@@ -1,0 +1,4 @@
+inverse_square_A.txt covers exactly 1.0 1.283203125 265
+inverse_square_A.txt done, worst rate 1.153581262366297 count 265 length 0.283203125 time 33.85177946090698
+inverse_square_B.txt covers exactly 1.2880859375 1.49609375 690
+inverse_square_B.txt done, worst rate 1.1539807173386287 count 955 length 0.4912109375 time 475.6237714290619

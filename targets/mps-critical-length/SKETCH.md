@@ -82,3 +82,10 @@ dominance) and through the δ-dependent decay of the smoothed cosine window. Wit
 dominance is replaced by φ^ >= 0, and every other step goes through at Δ = 1 with absolute constants. **Candidate theorem:**
 Nazarov's inequality holds at the critical length for all nonnegative coefficients; in particular L_N(1) >= c log N.
 Next: write the proof in full, re-read it as a hostile referee, check the literature (JKS, JKSW, survey) for this statement.
+
+## Outcome for N138 (about 02:50 PT)
+Idea 8 survives: `constructor_A.md` contains a complete proof that Nazarov's inequality holds at the critical length (and on every interval
+[-L/2, L/2], L > 0) for all coefficients with arguments in a common arc shorter than π; in particular the Littlewood bound c log N holds for
+every 1-separated set. Ideas 1–6 fail as recorded above; Idea 7 gives an elementary explicit bound for bounded gaps. What stays open
+for N138: general phases, i.e. phases concentrated at the endpoints t = ±1/2 (constructor_A.md, §5; Proposition 4 there shows that windows
+with uniform decay cannot reach them).

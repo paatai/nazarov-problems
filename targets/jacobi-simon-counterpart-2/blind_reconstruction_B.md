@@ -52,7 +52,7 @@ Hence the right side is sum { k_n^2 - 2k_n(l_n + l_{n-2}) + 4 l_n^2 + 2|m_n|^2 -
 
 Write M = sum_n ( X_n^2 + Y_n^2 + |Z_n|^2 ).
 
-**Lemma 2 (normal form of the cubic terms).** If |k_n|, |l_n|, |m_n| <= eta <= 1/2 for all n, then
+**Lemma 2 (normal form of the cubic terms).** If |k_n|, |l_n|, |m_n| <= eta <= 1/2 for all n (an absolute bound on the size of the coefficients), then
 
  | Q - M + sum_n ( 8 l_n^3 + 6 l_n |m_n|^2 ) | <= C eta^{1/2} ( M + ||l||_3^3 + ||m||_3^3 ).
 
@@ -121,7 +121,7 @@ For q = 0 and A = x^4 this is (N1), because (r2) then says p_n + 2p_{n+1} + p_{n
 Indeed, by (10) of [NPVY] Lambda_{x^4}(J(N)) = sum_{n>=0} {Phi(J(N)) - Phi(J_0)}_{nn} - 4 sum_{1<=k<N} log p_k. The entry Phi(.)_{nn} is a fixed polynomial in the coefficients with indices at distance at most 3 from n. So the terms with n >= n_0 + 4 agree in both expressions, the terms of F with n < n_0 - 3 vanish, and the remaining boundedly many terms, as well as sum_{k<n_0} log p_k, are bounded by C(J,n_0).
 Write M_N, G_N, l^N, ... for the quantities of Section 2 formed with (p^N,q^N), and X_n, Y_n, Z_n, delta_n, l_n, m_n (n >= n_0+2) for those formed with J.
 
-**Step 2: Lambda_A(J) < oo iff (a) X, Y, Z in l^2 and delta in l^3.** *Only if:* Lambda_A(J) < oo forces sigma'_ac > 0 a.e. on [-2,2]; the essential spectrum is [-2,2]; so p_n -> 1, q_n -> 0 by [D]. By [NPVY] Lambda_{x^4}(J(N)) stays bounded, by (3.1) F(p^N,q^N) stays bounded, and by Proposition 1 M_N + G_N + ||l^N||_3^3 + ||m^N||_3^3 <= C uniformly in N. For fixed n >= n_0+2 the terms do not depend on N once N > n+4. Let N -> oo: (a) holds, and moreover l, m in l^3. *If:* (a) gives q_n -> 0, p_n - p_{n+1} -> 0, by (2.2) a_n -> 0, and b_n = p_{n+2}(p_{n+1} - p_{n+3})/2 -> 0; so l_n -> 0 and p_n -> 1. Thus Step 1 applies, and M_N + G_N differs from the partial sums of the series in (a) by boundedly many bounded terms, so it is bounded; by Proposition 1 and (3.1) sup_N Lambda_{x^4}(J(N)) < oo, and Corollary 2.3 of [NPVY] gives Lambda_{x^4}(J) < oo.
+**Step 2: Lambda_A(J) < oo iff (a) X, Y, Z in l^2 and delta in l^3.** *Only if:* Lambda_A(J) < oo forces sigma'_ac > 0 a.e. on [-2,2]; the essential spectrum is [-2,2]; so p_n -> 1, q_n -> 0 by [D]. By [NPVY] Lambda_{x^4}(J(N)) stays bounded (it converges to Lambda_{x^4}(J); it differs from a partial sum of the convergent series (11) by boundedly many terms near N, which tend to 0), by (3.1) F(p^N,q^N) stays bounded, and by Proposition 1 M_N + G_N + ||l^N||_3^3 + ||m^N||_3^3 <= C uniformly in N. For fixed n >= n_0+2 the terms do not depend on N once N > n+4. Let N -> oo: (a) holds, and moreover l, m in l^3. *If:* (a) gives q_n -> 0, p_n - p_{n+1} -> 0, by (2.2) a_n -> 0, and b_n = p_{n+2}(p_{n+1} - p_{n+3})/2 -> 0; so l_n -> 0 and p_n -> 1. Thus Step 1 applies, and M_N + G_N differs from the partial sums of the series in (a) by boundedly many bounded terms, so it is bounded; by Proposition 1 and (3.1) sup_N Lambda_{x^4}(J(N)) < oo, and Corollary 2.3 of [NPVY] gives Lambda_{x^4}(J) < oo.
 
 **Step 3: (a) with l, m in l^3 implies (i)-(iii).** q_n^2 <= 4 delta_n gives q in l^6. From p_n^2 - 1 = l_{n-1} + p_n(p_n - p_{n+1}) and |p_n - p_{n+1}| <= 2 delta_n^{1/2} we get P in l^6. So (i) holds. Next
  (3.2) q_n + q_{n+1} = +- m_n/p_{n+1} in l^3, P_n + P_{n+1} = l_{n-1} - P_nP_{n+1} in l^3.
@@ -210,11 +210,27 @@ This is coercive: |z|^2|z'|^2 dominates the fourth-order term of indefinite sign
 1. (N1) and (N2) do not assume anything about the eigenvalues outside [-2,2]; they enter only through [NPVY].
 2. The conditions of (N2) are equivalent to: q_n and p_{n+1} - p_n in l^6 and X, Y, Z in l^2, which is what comes out of the proof first.
 3. Theorem B covers by rotation any two antipodal critical points with multiplicities 2 and 1. Nothing is claimed for other pairs of points or other multiplicities.
+4. Why (N2) has a correction term and (N3) has none (heuristics, not used). In (N2) the product of two critical modes (each in l^6) is only in l^3, and it sits at the non-critical frequency 0, where l^2 is required. On the circle the functional is even in alpha, so the first possible corrections are products of three components; for multiplicities at most 2 they are in l^6 . l^6 . l^6, contained in l^2, and may be ignored. For multiplicity 3 the components are only in l^8 and three-fold products need not be in l^2; this is exactly the range of exponents (1/8, 1/6] in the counterexample of J. Yan to the general form of Lukic's conjecture (Section 7).
+5. The weights in (N2) and (N3) are the same after the substitution kappa = x^2 - 2 and kappa = 2 cos theta: x^4 sqrt(4-x^2) dx = (1/2)(2 + kappa) sqrt(4-kappa^2) dkappa, and W dtheta is proportional to (2 - kappa) sqrt(4-kappa^2) dkappa. This is why one lemma serves both.
 
 ## 7. Tables, files, literature
 
-(to be completed: optimisation table, literature check after the proofs)
+**Table (local optimisation, evidence only).** R = F(p,q)/N2 with N2 the sum in 5.4(b), and R' = Q(alpha)/sum( |alpha|^6 + |(S-1)alpha|^4 + |(S-1)^2(S+1)alpha|^2 ) for complex alpha; extreme values found with 12 random starts.
 
-- `code_blind_B/exact_identities.py`: Lemma 1, Lemma 4, (2.2), entries of E + E^*, symbolic, exact.
-- `code_blind_B/leading_terms.py`: Section 5.1, exact.
-- `code_blind_B/spectral_side.py`, `code_blind_B/refute_search.py`: numerical, evidence only.
+| support, sup norm | min R | max R | min R' | max R' |
+|---|---|---|---|---|
+| 8, 0.2 | 0.394 | 2.78 | 0.880 | 1.83 |
+| 16, 0.2 | 0.370 | 2.80 | 0.868 | 3.75 |
+| 40, 0.2 | 0.369 | 4.91 | 0.865 | 8.63 |
+| 40, 0.1 | 0.416 | 2.37 | 0.957 | 5.06 |
+| 80, 0.1 | 0.397 | 5.15 | 0.956 | 8.67 |
+| 120, 0.05 | @A120@ | 0.987 | 7.47 |
+
+The random starts miss the worst case, long flat profiles, which were therefore tested separately. By (5.1) the ratio must tend to 1/16 = 0.0625 for q_n = (-1)^n delta (flat top, p corrected) and to 4 for p_n - 1 = (-1)^n delta. Computed for delta = 0.05 and length 200000: 0.06251 and 4.0012. Optimisation started from flat profiles (delta = 0.3, supports 60, 120, 200) gave the minima 0.0812, 0.0665, 0.0641, i.e. nothing below 1/16. For the circle the same test gives the ratios 8.002 (slowly varying) and 0.9990 (alternating), limits 8 and 1.
+
+**Files** (`code_blind_B/`): `exact_identities.py` (Lemmas 1 and 4, (2.2), (3.3), (3.4), the formulas of Step 4, the entries of E + E^*, the expansion behind (4.3); symbolic, exact), `leading_terms.py` (Section 5.1, exact), `spectral_side.py`, `refute_search.py` (numerical, evidence only), `outputs.txt` (their output).
+
+**Literature** (searched 22 December 2026, 01:40-01:46 PT, after Sections 1-6 had been written; no result came from a copy of this repository).
+- (N1), (N2): **not found.** For interior zeros the known explicit results concern multiplicity 2: Laptev-Naboko-Safronov (Comm. Math. Phys. 241 (2003)) and [NPVY], Theorem 6.4 (A = U_n^2). For A = (4-x^2)^m Kupin (J. Funct. Anal. 227 (2005)) has sufficient conditions and states the necessary and sufficient ones as open. [NPVY], Theorem 1.4, and Gamboa-Nagel-Rouault (arXiv:2004.13566, polynomial potentials) give criteria in terms of the trace functional only.
+- (N3): Lukic (arXiv:1210.6953), Theorem 1.3, has the equivalence under the additional assumption (S^2-1)alpha in l^2, alpha in l^6. Breuer-Simon-Zeitouni, Theorem 9.1: sufficiency for real alpha. **Necessity without extra assumptions, and the complex case, were not found in a valid form.** A proof of the general conjecture was announced in D. Piao, arXiv:2601.12332 (January 2026); the arXiv record of version 2 states that the proofs of Theorem 3.9 and Lemma 4.1 are incorrect, and indeed its Lemma 4.14 (beta bounded and (S - e^{-i theta})^m beta in l^2 imply beta in l^{2m+2}), on which the necessity part rests, fails for beta = 1, theta = 0. The general conjecture is false: J. Yan, arXiv:2607.26419 (July 2026), gives alpha satisfying Lukic's conditions for the angles 0, pi/2 with multiplicities (3,3) and with divergent integral; this does not concern multiplicities (2,1). For one critical point necessity is claimed in D. Piao, arXiv:2604.23032 (m <= 3) and arXiv:2605.06722 (all m); these proofs were not checked here.
+- So Theorem B, if confirmed by the audit, settles the case (2,1) at antipodal points completely, for complex coefficients.

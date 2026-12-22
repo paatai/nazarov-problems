@@ -1,0 +1,86 @@
+Curated by Paata Ivanisvili
+
+# Status sentences that recent results made outdated, part E: six papers, nine sheets, one catalogue file
+
+22 December 2026, 01:10–01:50 PT (two orders of the coordinator; the second asks for the standard acknowledgment in every paper rebuilt today). Only status sentences, credits and acknowledgments changed: no theorem, proof or number of a statement. The exact old and new text of every change is in the `REVISIONS.md` of the paper, a summary at the top of its `STATUS.md`. All six papers stay FINAL. The changed passages were read in the PDF. **The new sentences were not read by the paper auditors.** No git command that writes was run.
+
+## 1. Papers
+
+| Paper | Version | Pages | Change |
+|---|---|---|---|
+| `jlm-constants` | 1.1 | 16 | The limit of N076 is known for every α in [1/2, 2] except α = 1: one passage in Section 1.3, two places in Section 6.4, one of them a dated note. Section 6.3 (α = 1 is open) is unchanged. |
+| `lp-boundary` | 1.1 | 21 | The conjecture of Amir, Nazarov and Peres is true, and all open problems of the paper are answered (N218): abstract, Sections 1.3, 5, 6 and 7.6; a dated note with the results at the end of Section 9. The two lines of the old record in `STATUS.md` are corrected. |
+| `bellman-bump` | 1.1 | 13 | Section 1.1: the one-sided bump conjecture is proved (Pavlov; before him Zhou for a class; an independent proof on N020). Wording and references of N020 and N021 as of 01:30 PT. |
+| `mini-observations` | 2.2 | 10 (before: 9) | The same in Section 1, "Scope and novelty". |
+| `gef-deviations` | 2.2 | 25 | Section 1.2, "Indicator statistics": one sentence with the result of N076. The passages on Problem 7.3 (N078) had been corrected in version 2.1. |
+| `bergman-angular-mass` | 1.1 | 12 (before: 11) | Found by the search of item 5. The Question of the paper has the answer yes, for every sector (N062): abstract, Sections 1.1 and 7, a dated note at the end of Section 7. Section 1.4 said that none of the works citing Marshall and Smith treats functions that are not univalent; that was not correct, and it is corrected. |
+
+*Acknowledgment.* The standard acknowledgment sentence stands exactly once in each of the six papers. It is new in `bellman-bump`, `jlm-constants`, `lp-boundary` and `bergman-angular-mass`; the other two had it already.
+
+*Builds.* Four runs in a scratch directory, no warnings, no undefined references, no overfull boxes. The list of programs in `bergman-angular-mass`, Section 9, has two slightly underfull lines, as in version 1.
+
+md5 (`main.tex`, `main.pdf`):
+
+| Paper | `main.tex` | `main.pdf` |
+|---|---|---|
+| `jlm-constants` | 7131acadc779e19bd5352fe584b6601a | 996fec94738679a28d66f86b66d84341 |
+| `lp-boundary` | 25c06182048f8d2f20ce0ee9391edf4c | 258fceedae4c4dadf5d2ee47624d4974 |
+| `bellman-bump` | 743e804a63ddb604a182d537a571eb91 | 7efe0844b29d7e018706783a04fcdd72 |
+| `mini-observations` | 05acc92e18ced697129cf410f2b85cc8 | 6b117fcea10ce1cc7b5d9d2045cdd038 |
+| `gef-deviations` | 272c6f7c1198aa168e2c30c5cec1c8f0 | b59f471204f60b901f1220540aebea73 |
+| `bergman-angular-mass` | 9fe749ffc4b53bb34a7482da0e6eaeee | a630f1bd845ce5b3ffbdc4c14472a5b3 |
+
+Two intermediate forms are in the history under the same version number: `bellman-bump` 1.1 with the older acknowledgment (commit 325948e2) and `bergman-angular-mass` 1.1 without the correction in Section 1.4 (commit 33850f4c). Both `STATUS.md` files give their md5.
+
+## 2. Sheets and catalogue
+
+- **N018.** The separated bump conjecture is proved; wording and references of N020.
+- **N022.** The same in "Previous results". Since the conjecture is true, it is no obstruction to the function B, and the non-existence of B only shows that this Bellman route fails. In the list of open points: the conjecture has been proved by other methods. The sheet now has 4 pages.
+- **N062, N076, N078, N218.** The line on the paper: new version; the remarks that the paper calls the question open, or is superseded, are replaced.
+- **N023, N146, N231.** Version and number of pages of `mini-observations`.
+- All nine sheets: 0 overfull, 0 undefined.
+- `catalog/papers/P142.md`, line 44: Q1 is answered on N217 (no), Q2 on N218 (the conjecture is true).
+
+## 3. The search (item 5)
+
+Method: all `main.tex` and all sheets were searched for `open`, `not known`, `unknown`, `conjecture` and `we do not know` near the problem numbers, authors and key words of the listed problems. Every hit was read in its context. Afterwards the result was compared with the lists of outdated sentences in `targets/*/AUDIT.md`.
+
+*Corrected:* `bergman-angular-mass`. No other false sentence about a listed problem was found in a final paper or on a sheet.
+
+*Already up to date for the listed problems:* `uncentered-maximal-dimension` 5.1, `bounded-onb-exponentials` 3.1 (the version with a weight is still open), `two-point-bellman` 1.1, `convex-body-domination` 1.1, `cube-poincare-duality` 1.1, `poincare-cube-lp` 2.2, `heat-smoothing-real` 2.1, `nonsmooth-decay`, `bounded-not-h1`, `backward-uniqueness`, `smooth-backward-uniqueness`, `rademacher-exponent` 4.1, `disc-capacity` 1.2, `sublevel-logarithmic-potentials` 1.1, `riesz-max-principle` 1.1, `correlation-dimension-nonhomogeneous`. Sheets: N037, N041, N045, N047, N050–N052, N077, N081, N084, N157–N160, N164, N165, N182, N183, N199–N202, N205, N207, N209, N219.
+
+*Not false, left as it is:*
+- `basin-tails`: the order of decay in Question 12.4 is still open (N066 is partial). See Section 4 for its upper bound.
+- `rough-burgers`: the question on uniqueness there is a different one.
+- `small-order-argument`: the quantity κ*(ρ) there is not the one that was settled (N061).
+- `large-spaces`: its three questions are still open (N141 and N142 are partial). The new positive cases of the second pass could be mentioned.
+- The lines "Literature status: STILL OPEN" on sheets that this project solved describe the literature.
+
+*Drafts, not touched:* `barker-larman-counterexample` (final since 01:42 PT), `bm-energy-real-variable`, `boundary-doubling-c1-domains`, `bounded-onb-all-frequencies`, `factory-moments` (final since 01:25 PT), `fiid-perfect-matchings`, `flat-reflectionless-measures`, `gradient-curve-tail` (version 3), `p-harmonic-relaxation-times`, `riesz-square-function`, `separated-bumps`, `skeleton-topology`, `smooth-backward-nonuniqueness` (final since 01:22 PT).
+
+## 4. Outdated sentences about problems outside the list (not changed)
+
+These papers are final. The line numbers are those of the target records; I did not work through them.
+
+| Paper | Problem | Lines of `main.tex` | Record |
+|---|---|---|---|
+| `dilation-transport` (version 2) | N105 | 93, 128, 156, 547, 799, 879–889 | `targets/dilation-transport-2/AUDIT.md` |
+| `sqg-gradient-growth` (version 1.1) | N165 | 46, 153, 180, 185, 606, 612, 621; line 180 makes an incorrect statement about a theorem of Guo and Luo | `targets/sqg-gradient-growth-2/AUDIT.md` |
+| `sphere-skeletons` (version 2.1) | N069 | 118–127, 213–252, 493, 1013–1030, 1072, 1101–1121, 1165 | `targets/skeleton-sphere-pendant/AUDIT.md` |
+| `busemann-petty-5` (version 5) | N112 | 594, 1339, 1343, 1349 | `targets/busemann-petty-5-reductions/AUDIT.md` |
+| `gef-basins` (version 1.1) | N066, N067 | 907 | `targets/basin-counts-chains/AUDIT.md` |
+| `basin-tails` | N066 | 47–51, 101–113, 122, 513, 522–527 (true, but no longer the best bound) | the same |
+
+In the first, second, fourth and fifth paper I looked at some of these lines at 01:40 PT: they are still there. `sphere-skeletons` still has the md5 given in the record.
+
+## 5. For the coordinator
+
+1. **`lp-boundary`, Problem 6.1: a second reader.** The answer to this problem is not stated on N218; I read it off from Step 5 of the proof there. Start the dynamics from h + δ on the interior. After t ≤ C_p n³D^θ steps the error exceeds δ/2 with probability less than 1/4, and by monotonicity it never exceeds δ. Independent repetition gives S^±(δ) ≤ C_p n³D^θ ≤ C_p n^{β_p} for 0 < δ ≤ 1. The bound could also be stated in `p-harmonic-relaxation-times`.
+2. **α = 1.** If `targets/jlm-critical-scale` passes its checks, these places change: `jlm-constants`, lines 117, 569–573 and the end of 584; `gef-deviations`, line 192; the sheet N076.
+3. **`p-harmonic-relaxation-times`** (draft, not touched): its `STATUS.md`, "After the audits", still says that `lp-boundary` calls the conjecture open.
+4. **Section 4** needs a separate order; the most urgent one is `sqg-gradient-growth`, line 180.
+5. `problems.yaml` was not changed. The `our_status` texts of N018, N022, N062, N076, N078 and N218 were read, and nothing in them is outdated.
+
+## 6. Sources
+
+Read for this order: the sheets N018, N020–N022, N062, N076, N078, N217 (head) and N218; the `AUDIT.md` of the targets `jlm-constants-2`, `separated-bumps`, `bergman-angular-mass-2` and those named in Section 4; `bergman-angular-mass-sectors`, Sections 1.2–1.5. The statements about the works of Pavlov, Zhou, Ghosh and Nishry, and Pérez-González and Ramos Fernández are those of the sheets and of that paper; I did not read these works again.

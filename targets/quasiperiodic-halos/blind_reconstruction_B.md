@@ -91,7 +91,7 @@ Proposition 2 gives ‖S‖ ≥ c_1^n ∏(σ_i/8)(log N)^n = (c_1/8)^n (ab/8)^{0
 - *Fractal superlevel sets.* The boundary of W_u plays no role. Only the volume of the layers {u < G_i ≤ u+δ} enters.
 - *Thin sections.* F(x_1,x_2) = (x_1−|x_2|^a)_+, cut off for large x_1: W_u is a cusp, and the N^{1−a} leftmost columns have at most 3 points. The remaining columns still give (a/2) log²N + O(log N) in the sum of Lemma 1. So thin sections cost a factor that depends on a, not a power of log N. In this order of the coordinates the dependence on a is real; whether c(n,a) can be chosen independent of a is not decided here.
 - *All real N, fixed u.* Thin nodes are counted by volume, and ν_i([u−r,u+r]) ≤ Kr for all small r covers all large N at once. No union bound over N is needed.
-- *Exceptional levels.* If F or a partial maximum G_i has a plateau at the height u, then ν_i has an atom at u and a positive proportion of the nodes can be thin. In this proof "almost every" cannot be replaced by "every". Example (n = 2): let W be the union of the square (0,1)² and of sets D_j, where D_j consists of tiny discs around the points (k/N_j, 1/N_j), k/N_j ∈ I_j. Here N_j are rapidly increasing primes, I_1, I_2, … ⊂ (−1,0) are disjoint intervals, each to the left of the previous one, of lengths ℓ_j with log(1/ℓ_j) = o(log N_j), and the discs of D_j are so small that they contain no other point of (1/N_j)ℤ² and no point of (1/N_i)ℤ² for i < j. For N = N_j the leftmost ≈ ℓ_jN_j columns contain one point each. So the sum in Lemma 1 is O((1+log(1/ℓ_j)) log N_j) = o(log²N_j). W is a superlevel set of a Lipschitz function: take u_0χ + dist(·,ℝ²∖W) at the level u_0 > 0, with a Lipschitz cut-off χ ≤ 1 that is 1 near the closure of W. This concerns the method only; it is not a counterexample to the conjecture.
+- *Exceptional levels.* If a partial maximum G_i, i < n, has a plateau at the height u, then ν_i has an atom at u and a positive proportion of the nodes can be thin. In this proof "almost every" cannot be replaced by "every". Example (n = 2): let W be the union of the square (0,1)² and of sets D_j, where D_j consists of tiny discs around the points (k/N_j, 1/N_j), k/N_j ∈ I_j. Here N_j are rapidly increasing primes, I_1, I_2, … ⊂ (−1,0) are disjoint open intervals, each to the left of the previous one, of lengths ℓ_j with log(1/ℓ_j) = o(log N_j), and the discs of D_j lie over I_j and are so small that they contain no other point of (1/N_j)ℤ² and no point of (1/N_i)ℤ² for i < j. For N = N_j the leftmost ≈ ℓ_jN_j columns contain one point each. So the sum in Lemma 1 is O((1+log(1/ℓ_j)) log N_j) = o(log²N_j). W is a superlevel set of a Lipschitz function: take u_0χ + dist(·,ℝ²∖W) at the level u_0 > 0, with a Lipschitz cut-off χ ≤ 1 that is 1 near the closure of W. This concerns the method only; it is not a counterexample to the conjecture. (Numerically, for a square with one such row the norm stays near 0.3 log²N; `extra.py`.)
 
 ### 6.2 Stronger forms
 
@@ -104,21 +104,21 @@ Proposition 2 gives ‖S‖ ≥ c_1^n ∏(σ_i/8)(log N)^n = (c_1/8)^n (ab/8)^{0
 
 The Corollary does not give the conjecture for W itself: N_0(W_j) may tend to infinity with j.
 
-### 6.4 Tests (`code_blind_B/tests.py`, output `tests.out`; evidence only)
+### 6.4 Tests (`code_blind_B/tests.py`, `extra.py`, with outputs `*.out`; evidence only)
 
 - (A) Lemma 1: over 60 random or structured sets in each of the dimensions 1, 2, 3 the smallest ratio ‖S‖/Σw(k) is 0.64, 0.52, 0.58.
-- (B) n = 2, fractal functions with a = 0.3, 0.6, 1, cusps with a = 0.3, 1, and a maximum of cones of very different heights; six levels each; N = 16, 37.3, 90.51, 256, 611.7, 1023.9. ‖S‖/log²N lies between 0.11 and 1.30 for every function and N (minimum over the levels). No decay with N, except for a slow decrease from 0.27 to 0.21 in the last example.
-- (C) Steps (2) and (3) of Section 4 with their explicit constants, for functions with explicit G_i, n = 2 and 3, 24 random choices of F, u, N, y and δ, about 16,000 nodes: no violation.
+- (B) n = 2, fractal functions with a = 0.3, 0.6, 1, cusps with a = 0.3, 1, and a maximum of cones of very different heights; six levels each; N = 16, 37.3, 90.51, 256, 611.7, 1023.9. The minimum of ‖S‖/log²N over the levels lies between 0.11 and 1.30 for every function and every N. The only slow decrease (0.27 to 0.21, last example) comes from the level u = 0.1, where W_u is just a square; for a square the quotient tends to (4/π²)² ≈ 0.16 (`extra.py`).
+- (C) Steps (2) and (3) of Section 4 with their explicit constants, for functions with explicit G_i, n = 2 and 3, 24 random choices of F, u, N, y and δ, about 16,000 nodes (volumes by Monte Carlo): no violation.
 
 The values of N are far too small to test the constant c(n,a).
 
-### 6.5 Literature (searched after the proofs were on file, 01:31–01:45)
+### 6.5 Literature (searched after the proofs were on file, 01:31–01:39)
 
 **Neither Theorem L, nor the Corollary, nor a stronger statement was found.**
 
 - *Known ingredient.* The inequality in the proof of Lemma 1 is Theorem 1.2 of B. Hanson, *Littlewood's problem for sets with multidimensional structure*, arXiv:2003.01561. His Theorem 1.3 iterates it when **all** fibres are large. Proposition 2 allows a small proportion of poor fibres. An earlier, weaker result is due to G. Petridis, *The L¹-norm of exponential sums in ℤ^d*, arXiv:1110.2014. The one-dimensional theorem: McGehee, Pigno, Smith, Ann. of Math. 113 (1981), 613–618.
 - *The conjecture.* E. Liflyand, *Lebesgue constants of multiple Fourier series*, Online J. Anal. Comb. 1 (2006), Section 4.2, attributes it to Nazarov and calls it open. The bound log^n N for convex sets that contain a ball: V. A. Yudin, Math. Notes 25 (1979), 63–65 (as quoted there).
-- *Recent papers opened:* arXiv:2602.16482, 2609.26619, 2612.03970 (inverse theorems for sets with small norm). They contain no lower bound for dilates of general open sets.
+- *Recent papers opened:* arXiv:2602.16482, 2609.26619, 2612.03970 (inverse theorems for sets with small norm). Their introductions, and a search for key words in the last two, show no lower bound for dilates of general open sets.
 - *Method:* five web searches; eight arXiv listings; the works that cite Hanson, Petridis, Liflyand's survey and arXiv:1801.00608, read by title.
 - *If this is published,* Lemma 1 should be credited to Hanson.
 

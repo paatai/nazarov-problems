@@ -1,0 +1,149 @@
+Curated by Paata Ivanisvili
+Outputs of the scripts of this folder (22 December 2026). Evidence only.
+
+== lemma5.py
+max of Phi outside the critical interval: 2.20e-16   (E1: must be <= 0)
+largest quotient in (E2): 0.677
+
+== leja_smooth.py 512   (Leb is computed on a grid; U_n^(k) at the nodes)
+ellipse 2:1; tau=1.0; x0=None; cap=1.500000; masses [1.]; residual 8.0e-15; min density 1.000
+   n=   2  M_n=  0.799  M_n/(1+log n)= 0.472  min_k U_n^(k)/(1+log n)=  0.579  log Leb/log n= 0.161  Lemma 6 quotient= 0.801
+   n=   8  M_n=  0.826  M_n/(1+log n)= 0.268  min_k U_n^(k)/(1+log n)=  0.599  log Leb/log n= 0.437  Lemma 6 quotient= 0.733
+   n=  32  M_n=  1.240  M_n/(1+log n)= 0.278  min_k U_n^(k)/(1+log n)=  0.607  log Leb/log n= 0.475  Lemma 6 quotient= 0.608
+   n=  64  M_n=  1.964  M_n/(1+log n)= 0.381  min_k U_n^(k)/(1+log n)=  0.419  log Leb/log n= 0.630  Lemma 6 quotient= 0.620
+   n= 128  M_n=  2.507  M_n/(1+log n)= 0.428  min_k U_n^(k)/(1+log n)=  0.392  log Leb/log n= 0.595  Lemma 6 quotient= 0.557
+   n= 256  M_n=  3.402  M_n/(1+log n)= 0.520  min_k U_n^(k)/(1+log n)=  0.434  log Leb/log n= 0.693  Lemma 6 quotient= 0.479
+   n= 512  M_n=  3.126  M_n/(1+log n)= 0.432  min_k U_n^(k)/(1+log n)=  0.432  log Leb/log n= 0.635  Lemma 6 quotient= 0.502
+non-convex curve; tau=1.0; x0=None; cap=1.099640; masses [1.]; residual 4.5e-15; min density 0.117
+   n=   2  M_n=  1.307  M_n/(1+log n)= 0.772  min_k U_n^(k)/(1+log n)=  0.465  log Leb/log n= 0.808  Lemma 6 quotient= 0.780
+   n=   8  M_n=  1.842  M_n/(1+log n)= 0.598  min_k U_n^(k)/(1+log n)=  0.424  log Leb/log n= 0.823  Lemma 6 quotient= 0.737
+   n=  32  M_n=  2.430  M_n/(1+log n)= 0.544  min_k U_n^(k)/(1+log n)=  0.552  log Leb/log n= 0.759  Lemma 6 quotient= 0.686
+   n=  64  M_n=  3.253  M_n/(1+log n)= 0.631  min_k U_n^(k)/(1+log n)=  0.505  log Leb/log n= 0.845  Lemma 6 quotient= 0.606
+   n= 128  M_n=  3.069  M_n/(1+log n)= 0.524  min_k U_n^(k)/(1+log n)=  0.429  log Leb/log n= 0.729  Lemma 6 quotient= 0.551
+   n= 256  M_n=  3.211  M_n/(1+log n)= 0.491  min_k U_n^(k)/(1+log n)=  0.476  log Leb/log n= 0.685  Lemma 6 quotient= 0.502
+   n= 512  M_n=  4.269  M_n/(1+log n)= 0.590  min_k U_n^(k)/(1+log n)=  0.499  log Leb/log n= 0.764  Lemma 6 quotient= 0.511
+parabolic arc; tau=1.0; x0=None; cap=0.792042; masses [1.]; residual 7.1e-14; min density 0.826
+   n=   2  M_n=  1.645  M_n/(1+log n)= 0.972  min_k U_n^(k)/(1+log n)=  0.547  log Leb/log n= 0.850  Lemma 6 quotient= 1.494
+   n=   8  M_n=  1.867  M_n/(1+log n)= 0.606  min_k U_n^(k)/(1+log n)=  0.569  log Leb/log n= 0.681  Lemma 6 quotient= 1.396
+   n=  32  M_n=  2.833  M_n/(1+log n)= 0.634  min_k U_n^(k)/(1+log n)=  0.443  log Leb/log n= 0.822  Lemma 6 quotient= 1.057
+   n=  64  M_n=  2.673  M_n/(1+log n)= 0.518  min_k U_n^(k)/(1+log n)=  0.492  log Leb/log n= 0.700  Lemma 6 quotient= 0.576
+   n= 128  M_n=  3.474  M_n/(1+log n)= 0.594  min_k U_n^(k)/(1+log n)=  0.519  log Leb/log n= 0.750  Lemma 6 quotient= 0.752
+   n= 256  M_n=  3.825  M_n/(1+log n)= 0.584  min_k U_n^(k)/(1+log n)=  0.525  log Leb/log n= 0.716  Lemma 6 quotient= 0.510
+   n= 512  M_n=  3.632  M_n/(1+log n)= 0.502  min_k U_n^(k)/(1+log n)=  0.554  log Leb/log n= 0.693  Lemma 6 quotient= 0.497
+spiral arc; tau=1.0; x0=None; cap=1.019923; masses [1.]; residual 9.6e-14; min density 0.348
+   n=   2  M_n=  0.914  M_n/(1+log n)= 0.540  min_k U_n^(k)/(1+log n)=  0.513  log Leb/log n= 0.409  Lemma 6 quotient= 0.879
+   n=   8  M_n=  1.757  M_n/(1+log n)= 0.571  min_k U_n^(k)/(1+log n)=  0.435  log Leb/log n= 0.720  Lemma 6 quotient= 1.389
+   n=  32  M_n=  2.079  M_n/(1+log n)= 0.465  min_k U_n^(k)/(1+log n)=  0.468  log Leb/log n= 0.655  Lemma 6 quotient= 1.111
+   n=  64  M_n=  2.937  M_n/(1+log n)= 0.569  min_k U_n^(k)/(1+log n)=  0.497  log Leb/log n= 0.745  Lemma 6 quotient= 0.554
+   n= 128  M_n=  3.179  M_n/(1+log n)= 0.543  min_k U_n^(k)/(1+log n)=  0.473  log Leb/log n= 0.696  Lemma 6 quotient= 0.561
+   n= 256  M_n=  3.652  M_n/(1+log n)= 0.558  min_k U_n^(k)/(1+log n)=  0.522  log Leb/log n= 0.705  Lemma 6 quotient= 0.576
+   n= 512  M_n=  3.820  M_n/(1+log n)= 0.528  min_k U_n^(k)/(1+log n)=  0.540  log Leb/log n= 0.679  Lemma 6 quotient= 0.557
+two hyperbola arcs; tau=1.0; x0=None; cap=0.707107; masses [0.5 0.5]; residual 4.7e-14; min density 0.500
+   n=   2  M_n=  1.386  M_n/(1+log n)= 0.819  min_k U_n^(k)/(1+log n)=  0.647  log Leb/log n= 0.461  Lemma 6 quotient= 1.579
+   n=   8  M_n=  2.016  M_n/(1+log n)= 0.655  min_k U_n^(k)/(1+log n)=  0.660  log Leb/log n= 0.656  Lemma 6 quotient= 1.454
+   n=  32  M_n=  2.903  M_n/(1+log n)= 0.650  min_k U_n^(k)/(1+log n)=  0.617  log Leb/log n= 0.702  Lemma 6 quotient= 1.192
+   n=  64  M_n=  3.003  M_n/(1+log n)= 0.582  min_k U_n^(k)/(1+log n)=  0.572  log Leb/log n= 0.667  Lemma 6 quotient= 1.164
+   n= 128  M_n=  2.708  M_n/(1+log n)= 0.463  min_k U_n^(k)/(1+log n)=  0.606  log Leb/log n= 0.556  Lemma 6 quotient= 1.016
+   n= 256  M_n=  2.958  M_n/(1+log n)= 0.452  min_k U_n^(k)/(1+log n)=  0.545  log Leb/log n= 0.636  Lemma 6 quotient= 0.934
+   n= 512  M_n=  3.930  M_n/(1+log n)= 0.543  min_k U_n^(k)/(1+log n)=  0.567  log Leb/log n= 0.648  Lemma 6 quotient= 0.611
+disc and parabolic arc; tau=1.0; x0=None; cap=1.418141; masses [0.6238 0.3762]; residual 3.7e-14; min density 0.103
+   n=   2  M_n=  1.392  M_n/(1+log n)= 0.822  min_k U_n^(k)/(1+log n)=  0.265  log Leb/log n= 1.448  Lemma 6 quotient= 1.548
+   n=   8  M_n=  1.602  M_n/(1+log n)= 0.520  min_k U_n^(k)/(1+log n)=  0.521  log Leb/log n= 0.729  Lemma 6 quotient= 1.510
+   n=  32  M_n=  1.893  M_n/(1+log n)= 0.424  min_k U_n^(k)/(1+log n)=  0.501  log Leb/log n= 0.656  Lemma 6 quotient= 1.219
+   n=  64  M_n=  2.810  M_n/(1+log n)= 0.545  min_k U_n^(k)/(1+log n)=  0.488  log Leb/log n= 0.758  Lemma 6 quotient= 1.179
+   n= 128  M_n=  2.961  M_n/(1+log n)= 0.506  min_k U_n^(k)/(1+log n)=  0.508  log Leb/log n= 0.690  Lemma 6 quotient= 1.087
+   n= 256  M_n=  3.271  M_n/(1+log n)= 0.500  min_k U_n^(k)/(1+log n)=  0.456  log Leb/log n= 0.677  Lemma 6 quotient= 0.830
+   n= 512  M_n=  3.108  M_n/(1+log n)= 0.429  min_k U_n^(k)/(1+log n)=  0.550  log Leb/log n= 0.622  Lemma 6 quotient= 0.606
+two ellipses; tau=1.0; x0=None; cap=1.222783; masses [0.5286 0.4714]; residual 1.3e-14; min density 0.076
+   n=   2  M_n=  1.158  M_n/(1+log n)= 0.684  min_k U_n^(k)/(1+log n)=  0.291  log Leb/log n= 1.263  Lemma 6 quotient= 0.810
+   n=   8  M_n=  1.467  M_n/(1+log n)= 0.476  min_k U_n^(k)/(1+log n)=  0.282  log Leb/log n= 0.721  Lemma 6 quotient= 0.812
+   n=  32  M_n=  1.999  M_n/(1+log n)= 0.448  min_k U_n^(k)/(1+log n)=  0.401  log Leb/log n= 0.729  Lemma 6 quotient= 0.686
+   n=  64  M_n=  1.947  M_n/(1+log n)= 0.377  min_k U_n^(k)/(1+log n)=  0.487  log Leb/log n= 0.600  Lemma 6 quotient= 0.660
+   n= 128  M_n=  2.609  M_n/(1+log n)= 0.446  min_k U_n^(k)/(1+log n)=  0.403  log Leb/log n= 0.686  Lemma 6 quotient= 0.675
+   n= 256  M_n=  3.034  M_n/(1+log n)= 0.464  min_k U_n^(k)/(1+log n)=  0.386  log Leb/log n= 0.677  Lemma 6 quotient= 0.577
+   n= 512  M_n=  3.652  M_n/(1+log n)= 0.504  min_k U_n^(k)/(1+log n)=  0.407  log Leb/log n= 0.695  Lemma 6 quotient= 0.572
+ellipse 2:1; tau=1.0; x0=(0.3+0.2j); cap=1.500000; masses [1.]; residual 8.0e-15; min density 1.000
+   n=   2  M_n=  1.114  M_n/(1+log n)= 0.658  min_k U_n^(k)/(1+log n)=  0.255  log Leb/log n= 1.305  Lemma 6 quotient= 0.819
+   n=   8  M_n=  1.266  M_n/(1+log n)= 0.411  min_k U_n^(k)/(1+log n)=  0.263  log Leb/log n= 0.864  Lemma 6 quotient= 0.737
+   n=  32  M_n=  1.771  M_n/(1+log n)= 0.397  min_k U_n^(k)/(1+log n)=  0.028  log Leb/log n= 0.751  Lemma 6 quotient= 0.664
+   n=  64  M_n=  2.708  M_n/(1+log n)= 0.525  min_k U_n^(k)/(1+log n)= -0.004  log Leb/log n= 0.860  Lemma 6 quotient= 0.599
+   n= 128  M_n=  3.072  M_n/(1+log n)= 0.525  min_k U_n^(k)/(1+log n)=  0.042  log Leb/log n= 0.833  Lemma 6 quotient= 0.566
+   n= 256  M_n=  2.829  M_n/(1+log n)= 0.432  min_k U_n^(k)/(1+log n)=  0.048  log Leb/log n= 0.739  Lemma 6 quotient= 0.652
+   n= 512  M_n=  3.810  M_n/(1+log n)= 0.526  min_k U_n^(k)/(1+log n)=  0.036  log Leb/log n= 0.759  Lemma 6 quotient= 0.533
+ellipse 2:1; tau=1.0; x0=(1.9999+0j); cap=1.500000; masses [1.]; residual 8.0e-15; min density 1.000
+   n=   2  M_n=  0.798  M_n/(1+log n)= 0.472  min_k U_n^(k)/(1+log n)=  0.579  log Leb/log n= 0.161  Lemma 6 quotient= 0.820
+   n=   8  M_n=  0.826  M_n/(1+log n)= 0.268  min_k U_n^(k)/(1+log n)=  0.599  log Leb/log n= 0.437  Lemma 6 quotient= 0.741
+   n=  32  M_n=  1.240  M_n/(1+log n)= 0.278  min_k U_n^(k)/(1+log n)=  0.607  log Leb/log n= 0.475  Lemma 6 quotient= 0.619
+   n=  64  M_n=  1.964  M_n/(1+log n)= 0.381  min_k U_n^(k)/(1+log n)=  0.419  log Leb/log n= 0.630  Lemma 6 quotient= 0.591
+   n= 128  M_n=  2.506  M_n/(1+log n)= 0.428  min_k U_n^(k)/(1+log n)=  0.392  log Leb/log n= 0.595  Lemma 6 quotient= 0.583
+   n= 256  M_n=  3.402  M_n/(1+log n)= 0.520  min_k U_n^(k)/(1+log n)=  0.434  log Leb/log n= 0.693  Lemma 6 quotient= 0.586
+   n= 512  M_n=  3.130  M_n/(1+log n)= 0.432  min_k U_n^(k)/(1+log n)=  0.432  log Leb/log n= 0.635  Lemma 6 quotient= 0.526
+disc and parabolic arc; tau=1.0; x0=0.999j; cap=1.418141; masses [0.6238 0.3762]; residual 3.7e-14; min density 0.103
+   n=   2  M_n=  1.333  M_n/(1+log n)= 0.787  min_k U_n^(k)/(1+log n)=  0.405  log Leb/log n= 1.065  Lemma 6 quotient= 1.563
+   n=   8  M_n=  1.323  M_n/(1+log n)= 0.430  min_k U_n^(k)/(1+log n)=  0.515  log Leb/log n= 0.606  Lemma 6 quotient= 1.475
+   n=  32  M_n=  2.281  M_n/(1+log n)= 0.511  min_k U_n^(k)/(1+log n)=  0.486  log Leb/log n= 0.713  Lemma 6 quotient= 1.331
+   n=  64  M_n=  2.373  M_n/(1+log n)= 0.460  min_k U_n^(k)/(1+log n)=  0.422  log Leb/log n= 0.650  Lemma 6 quotient= 1.073
+   n= 128  M_n=  2.740  M_n/(1+log n)= 0.468  min_k U_n^(k)/(1+log n)=  0.443  log Leb/log n= 0.690  Lemma 6 quotient= 0.990
+   n= 256  M_n=  3.448  M_n/(1+log n)= 0.527  min_k U_n^(k)/(1+log n)=  0.498  log Leb/log n= 0.674  Lemma 6 quotient= 0.807
+   n= 512  M_n=  3.987  M_n/(1+log n)= 0.551  min_k U_n^(k)/(1+log n)=  0.475  log Leb/log n= 0.703  Lemma 6 quotient= 0.501
+disc and parabolic arc; tau=0.5; x0=(0.1+0j); cap=1.418141; masses [0.6238 0.3762]; residual 3.7e-14; min density 0.103
+   n=   2  M_n=  0.746  M_n/(1+log n)= 0.441  min_k U_n^(k)/(1+log n)=  0.396  log Leb/log n= 0.839  Lemma 6 quotient= 0.497
+   n=   8  M_n=  1.443  M_n/(1+log n)= 0.469  min_k U_n^(k)/(1+log n)=  0.208  log Leb/log n= 0.817  Lemma 6 quotient= 0.513
+   n=  32  M_n=  2.449  M_n/(1+log n)= 0.548  min_k U_n^(k)/(1+log n)=  0.131  log Leb/log n= 0.919  Lemma 6 quotient= 0.417
+   n=  64  M_n=  2.505  M_n/(1+log n)= 0.486  min_k U_n^(k)/(1+log n)=  0.078  log Leb/log n= 0.835  Lemma 6 quotient= 0.379
+   n= 128  M_n=  4.114  M_n/(1+log n)= 0.703  min_k U_n^(k)/(1+log n)=  0.201  log Leb/log n= 0.958  Lemma 6 quotient= 0.383
+   n= 256  M_n=  4.018  M_n/(1+log n)= 0.614  min_k U_n^(k)/(1+log n)=  0.162  log Leb/log n= 0.884  Lemma 6 quotient= 0.354
+   n= 512  M_n=  3.882  M_n/(1+log n)= 0.536  min_k U_n^(k)/(1+log n)=  0.158  log Leb/log n= 0.766  Lemma 6 quotient= 0.443
+two hyperbola arcs; tau=0.2; x0=None; cap=0.707107; masses [0.5 0.5]; residual 4.7e-14; min density 0.500
+   n=   2  M_n=  1.373  M_n/(1+log n)= 0.811  min_k U_n^(k)/(1+log n)=  0.636  log Leb/log n= 0.477  Lemma 6 quotient= 0.726
+   n=   8  M_n=  2.232  M_n/(1+log n)= 0.725  min_k U_n^(k)/(1+log n)=  0.493  log Leb/log n= 0.865  Lemma 6 quotient= 0.631
+   n=  32  M_n=  2.979  M_n/(1+log n)= 0.667  min_k U_n^(k)/(1+log n)=  0.637  log Leb/log n= 1.001  Lemma 6 quotient= 0.484
+   n=  64  M_n=  3.681  M_n/(1+log n)= 0.713  min_k U_n^(k)/(1+log n)=  0.209  log Leb/log n= 1.055  Lemma 6 quotient= 0.399
+   n= 128  M_n=  4.089  M_n/(1+log n)= 0.699  min_k U_n^(k)/(1+log n)=  0.333  log Leb/log n= 0.964  Lemma 6 quotient= 0.354
+   n= 256  M_n=  4.130  M_n/(1+log n)= 0.631  min_k U_n^(k)/(1+log n)=  0.382  log Leb/log n= 0.829  Lemma 6 quotient= 0.274
+   n= 512  M_n=  4.372  M_n/(1+log n)= 0.604  min_k U_n^(k)/(1+log n)=  0.510  log Leb/log n= 0.796  Lemma 6 quotient= 0.230
+
+== energy.py
+ellipse 2:1: n=200, lambda=3.680; max|int k dmu| = 2.3e-13
+    Lemma 3: smallest quotient E(f)/|f|^2_{H^-1/2} on even f of mass 0, degree <= 24: 18.610
+    r=0.12: E_m in [0.0000, 12.481], min over m>=1 2.929; max(E_{m+1}-E_m+2M_m)/(1+log 1/r)=2.276; |e_m|, |e_m'| over r^2 lambda: 0.000, 0.000; sup|V_m'|/(lambda+1+L/r)=0.264
+    r=0.06: E_m in [0.0000, 24.717], min over m>=1 4.393; max(E_{m+1}-E_m+2M_m)/(1+log 1/r)=1.794; |e_m|, |e_m'| over r^2 lambda: 0.000, 0.000; sup|V_m'|/(lambda+1+L/r)=0.243
+    r=0.03: E_m in [0.0000, 51.057], min over m>=1 5.082; max(E_{m+1}-E_m+2M_m)/(1+log 1/r)=1.448; |e_m|, |e_m'| over r^2 lambda: 0.000, 0.000; sup|V_m'|/(lambda+1+L/r)=0.235
+    r=0.01: E_m in [0.0000, 103.000], min over m>=1 5.797; max(E_{m+1}-E_m+2M_m)/(1+log 1/r)=1.204; |e_m|, |e_m'| over r^2 lambda: 0.000, 0.000; sup|V_m'|/(lambda+1+L/r)=0.215
+    Lemma 4: largest quotient for trigonometric test functions 0.476
+non-convex curve: n=200, lambda=3.841; max|int k dmu| = 2.7e-11
+    Lemma 3: smallest quotient E(f)/|f|^2_{H^-1/2} on even f of mass 0, degree <= 24: 13.436
+    r=0.12: E_m in [0.0000, 12.499], min over m>=1 3.629; max(E_{m+1}-E_m+2M_m)/(1+log 1/r)=2.345; |e_m|, |e_m'| over r^2 lambda: 1.386, 61.608; sup|V_m'|/(lambda+1+L/r)=0.262
+    r=0.06: E_m in [0.0000, 23.907], min over m>=1 4.323; max(E_{m+1}-E_m+2M_m)/(1+log 1/r)=1.768; |e_m|, |e_m'| over r^2 lambda: 3.062, 178.160; sup|V_m'|/(lambda+1+L/r)=0.238
+    r=0.03: E_m in [0.0000, 49.470], min over m>=1 5.013; max(E_{m+1}-E_m+2M_m)/(1+log 1/r)=1.465; |e_m|, |e_m'| over r^2 lambda: 5.862, 457.484; sup|V_m'|/(lambda+1+L/r)=0.230
+    r=0.01: E_m in [0.0000, 99.968], min over m>=1 5.727; max(E_{m+1}-E_m+2M_m)/(1+log 1/r)=1.254; |e_m|, |e_m'| over r^2 lambda: 7.732, 685.555; sup|V_m'|/(lambda+1+L/r)=0.214
+    Lemma 4: largest quotient for trigonometric test functions 0.416
+spiral arc: n=200, lambda=3.789; max|int k dmu| = 7.5e-09
+    Lemma 3: smallest quotient E(f)/|f|^2_{H^-1/2} on even f of mass 0, degree <= 24: 28.336
+    r=0.12: E_m in [0.0000, 9.201], min over m>=1 2.072; max(E_{m+1}-E_m+2M_m)/(1+log 1/r)=2.961; |e_m|, |e_m'| over r^2 lambda: 0.206, 2.524; sup|V_m'|/(lambda+1+L/r)=0.452
+    r=0.06: E_m in [0.0000, 15.998], min over m>=1 5.763; max(E_{m+1}-E_m+2M_m)/(1+log 1/r)=2.462; |e_m|, |e_m'| over r^2 lambda: 0.216, 2.856; sup|V_m'|/(lambda+1+L/r)=0.440
+    r=0.03: E_m in [0.0000, 29.255], min over m>=1 8.618; max(E_{m+1}-E_m+2M_m)/(1+log 1/r)=2.153; |e_m|, |e_m'| over r^2 lambda: 0.222, 2.987; sup|V_m'|/(lambda+1+L/r)=0.399
+    r=0.01: E_m in [0.0000, 53.843], min over m>=1 10.047; max(E_{m+1}-E_m+2M_m)/(1+log 1/r)=1.932; |e_m|, |e_m'| over r^2 lambda: 0.217, 2.935; sup|V_m'|/(lambda+1+L/r)=0.348
+    Lemma 4: largest quotient for trigonometric test functions 0.367
+two hyperbola arcs: n=200, lambda=4.432; max|int k dmu| = 3.9e-09
+    Lemma 3: smallest quotient E(f)/|f|^2_{H^-1/2} on even f of mass 0, degree <= 24: 39.513
+    r=0.12: E_m in [0.0000, 22.241], min over m>=1 6.888; max(E_{m+1}-E_m+2M_m)/(1+log 1/r)=3.252; |e_m|, |e_m'| over r^2 lambda: 0.014, 0.033; sup|V_m'|/(lambda+1+L/r)=0.457
+    r=0.06: E_m in [0.0000, 34.302], min over m>=1 9.071; max(E_{m+1}-E_m+2M_m)/(1+log 1/r)=2.686; |e_m|, |e_m'| over r^2 lambda: 0.014, 0.034; sup|V_m'|/(lambda+1+L/r)=0.440
+    r=0.03: E_m in [0.0000, 59.700], min over m>=1 10.450; max(E_{m+1}-E_m+2M_m)/(1+log 1/r)=2.319; |e_m|, |e_m'| over r^2 lambda: 0.014, 0.034; sup|V_m'|/(lambda+1+L/r)=0.399
+    r=0.01: E_m in [0.0000, 112.768], min over m>=1 11.878; max(E_{m+1}-E_m+2M_m)/(1+log 1/r)=2.284; |e_m|, |e_m'| over r^2 lambda: 0.014, 0.036; sup|V_m'|/(lambda+1+L/r)=0.348
+    Lemma 4: largest quotient for trigonometric test functions 0.226
+disc and parabolic arc: n=200, lambda=3.914; max|int k dmu| = 1.2e-08
+    Lemma 3: smallest quotient E(f)/|f|^2_{H^-1/2} on even f of mass 0, degree <= 24: 11.159
+    r=0.12: E_m in [0.0000, 21.948], min over m>=1 2.347; max(E_{m+1}-E_m+2M_m)/(1+log 1/r)=3.073; |e_m|, |e_m'| over r^2 lambda: 1.085, 23.853; sup|V_m'|/(lambda+1+L/r)=0.460
+    r=0.06: E_m in [0.0000, 42.299], min over m>=1 3.022; max(E_{m+1}-E_m+2M_m)/(1+log 1/r)=2.536; |e_m|, |e_m'| over r^2 lambda: 1.225, 42.825; sup|V_m'|/(lambda+1+L/r)=0.441
+    r=0.03: E_m in [0.0000, 76.789], min over m>=1 3.715; max(E_{m+1}-E_m+2M_m)/(1+log 1/r)=2.430; |e_m|, |e_m'| over r^2 lambda: 1.491, 52.963; sup|V_m'|/(lambda+1+L/r)=0.400
+    r=0.01: E_m in [0.0000, 153.616], min over m>=1 4.431; max(E_{m+1}-E_m+2M_m)/(1+log 1/r)=2.381; |e_m|, |e_m'| over r^2 lambda: 1.553, 54.257; sup|V_m'|/(lambda+1+L/r)=0.348
+    Lemma 4: largest quotient for trigonometric test functions 0.398
+
+== lemma9_plateau.py   (non-convex curve, n = 60)
+r=0.1200: |e_m|/(r^2 lambda)=1.386, |e_m'|/(r^2 lambda)=51.9
+r=0.0600: |e_m|/(r^2 lambda)=2.819, |e_m'|/(r^2 lambda)=118.3
+r=0.0300: |e_m|/(r^2 lambda)=4.046, |e_m'|/(r^2 lambda)=213.2
+r=0.0150: |e_m|/(r^2 lambda)=4.257, |e_m'|/(r^2 lambda)=314.3
+r=0.0075: |e_m|/(r^2 lambda)=4.330, |e_m'|/(r^2 lambda)=397.3
+limit r -> 0 from the Taylor formula: 4.302

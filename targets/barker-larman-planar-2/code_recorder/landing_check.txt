@@ -11,3 +11,4 @@ N=4 p=1 a0=0.02 with corrections     max|E_r|/a_r^2: 1.2e-05  1.8e-04  1.5e-04  
 N=4 p=1 a0=0.02 without corrections  max|E_r|/a_r^2: 1.2e-05  2.1e-04  9.9e-04  4.0e-03  orbits not ordered in stage 4
 N=6 p=1 a0=0.01 with corrections     max|E_r|/a_r^2: 3.6e-08  1.5e-06  1.4e-06  3.7e-07  4.6e-08  2.6e-09  1.3e-10  2.7e-10  8.0e-10
       mean of E_r/a_r^2: -6e-15  -5e-16  3e-14  -3e-13  -3e-13  6e-12  -2e-11  3e-11  1e-11    a_r/W_r: 0.01 0.03 0.03 0.03 0.02 0.01 0.01 0.01 0.00
+N=6 p=1 a0=0.01 without corrections  max|E_r|/a_r^2: 3.6e-08  1.4e-06  5.0e-06  2.0e-05  8.0e-05  3.2e-04  1.3e-03  orbits not ordered in stage 7

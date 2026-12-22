@@ -1,5 +1,5 @@
 #!/bin/bash
-# Reproduces every file of this folder that contains results. Needs g++, python3 with numpy; one process, about 6 minutes.
+# Reproduces every file of this folder that contains results. Needs g++, python3 with numpy; one process, about 3 minutes of processor time.
 # usage: ./run_all.sh OUTDIR
 set -e
 cd "$(dirname "$0")"; S="$PWD"; O="${1:?output folder}"; mkdir -p "$O"; O="$(cd "$O" && pwd)"

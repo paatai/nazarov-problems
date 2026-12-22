@@ -28,7 +28,7 @@ Notation: f(x) = Σ_{j≤n} b_j e^{λ_jx} with arbitrary complex b_j, λ_j; E_a 
 | `audit_hostile_A.md` | 1635129775322c532422ac2e056b6eba | hostile audit |
 | `blind_statements_A.md` | 925ccd13b52164d417c56d142add5f96 | statements given to the blind reconstruction |
 | `blind_reconstruction_A.md` | b8a0088256b1cfb25ce873b638514533 | blind reconstruction, level 1, final form of 01:25 PT |
-| `NOTE_turan_small_sets.md` | b7c236eb819ab4cf7729276b0d56a923 | on Halász's Theorem 1 and the paper |
+| `NOTE_turan_small_sets.md` | dde46518e6aa35b136c49140e2998adc | on Halász's Theorem 1 and the paper |
 
 `code_A/`: numerical tests, not used in any proof.
 
