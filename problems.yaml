@@ -1268,6 +1268,7 @@ problems:
   - critical measures
   - S-property
   recorded: '2026-12-21 16:38 PT'
+  recorded_commit: '812b7680'
 - id: N055
   slug: growth-at-infinity-of-nonzero-reflectionless-mea
   title: Growth at infinity of nonzero reflectionless measures for \(R^s\), \(1<s<d-1\)
