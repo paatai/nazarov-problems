@@ -97,10 +97,18 @@ distance for planar convex sets of diameter $d$ is $\frac13d\sin2q$, where
 $\sin2q\,(2q+\sin2q-\frac12\pi)-1+2\cos^4q=0$, about $0.214\,d$; this is best possible. (Eggleston states
 $2q\approx140^\circ3.3'$ and the value $\cdot2140\ldots d$ \cite[p.~125]{Egg69}; solving the displayed equation numerically gives
 $2q\approx140^\circ4.4'$ and $\frac13\sin2q\approx0.21394$.)
-Scott \cite{Sco89} found the sharp bound in terms of the circumradius.
+In terms of the circumradius $R$ the sharp bound is due to Dutkevich \cite[Theorem~1]{Dut76} (1976): the distance is at most
+$\frac23zR$, where $z$ is the positive root of $2z\arccos z+z^2=2\sqrt{1-z^2}$, so $\frac23z\approx0.4279$. Equality holds only for
+the convex hull of a diameter of the circumscribed disc and the arc cut off by the parallel chord at distance $zR$ from the centre (up
+to similarity). Scott \cite{Sco89} proved the sharp bound in terms of $R$ again in 1989.
+\item \textbf{Other pairs of centres, related questions.} Meyer, Sch\"utt and Werner \cite[Theorem~1]{MSW10}: there are an absolute
+constant $c>0$ and, for all large $n$, convex bodies $K\subset\R^n$ whose centroid and Santal\'o point have distance at least
+$c\,w_K(u)$, where $u$ is the direction from one point to the other; no sharp constant is known. For finite point sets in normed
+spaces, the distances between the mean, the Chebyshev centres and the medians were estimated by Baronti, Casini and Papini
+\cite{BCP97}.
 \item \textbf{What remains.} The sharp constant for the mean width when $d\ge3$ (it is finite for each $d$, since the mean
 width is at least a dimensional constant times the diameter), and sharp bounds for other pairs of distinguished points
-in dimension $d\ge3$ and, beyond \cite{Egg69,Sco89}, in the plane. The openness check found no results on these.
+in dimension $d\ge3$ and, beyond \cite{Egg69,Dut76,Sco89}, in the plane. The openness check found no results on these.
 \item \textbf{Most recent confirmation of openness:} the concluding remark of \cite{NRY25} quoted above; the November 2026
 paper \cite{MRTY26} treats only the width and the diameter.
 \end{itemize}
@@ -138,12 +146,19 @@ Paper: Curated by Paata Ivanisvili, \emph{The Steiner point, the centroid and th
 bounds} (\texttt{paper/centers-mean-width/main.pdf}, 18~pp.; paper final, passed two independent paper audits).
 
 \begin{thebibliography}{MRTY26}
+\bibitem[BCP97]{BCP97} M.~Baronti, E.~Casini, P.~L.~Papini, \emph{Centroids, centers, medians: what is the difference?},
+Geom. Dedicata \textbf{68} (1997), 157--168, DOI 10.1023/A:1004934900506.
 \bibitem[CFG91]{CFG91} H.~T.~Croft, K.~J.~Falconer, R.~K.~Guy, \emph{Unsolved Problems in Geometry}, Problem Books in
 Mathematics, Springer-Verlag, New York, 1991.
+\bibitem[Dut76]{Dut76} Yu.~G.~Dutkevich, \emph{Deviation of the centroid of a convex figure from the center of the
+circumscribed disk}, Mat. Zametki \textbf{19} (1976), no.~2, 161--164 (Russian); English transl.: Math. Notes \textbf{19} (1976),
+no.~2, 97--99, DOI 10.1007/BF01098739.
 \bibitem[Egg69]{Egg69} H.~G.~Eggleston, \emph{The centroid and circumcentre of a plane convex set}, Compositio Math.
 \textbf{21} (1969), 125--136.
 \bibitem[MRTY26]{MRTY26} S.~Myroshnychenko, D.~Ryabogin, K.~Tatarko, V.~Yaskin, \emph{The sharp bound on the distance
 between the centers of mass of a convex body and its boundary}, arXiv:2611.11635 (2026).
+\bibitem[MSW10]{MSW10} M.~Meyer, C.~Sch\"utt, E.~M.~Werner, \emph{A convex body whose centroid and Santal\'o point are far
+apart}, arXiv:1001.0714 (2010).
 \bibitem[MTY24]{MTY24} S.~Myroshnychenko, K.~Tatarko, V.~Yaskin, \emph{How far apart can the projection of the centroid
 of a convex body and the centroid of its projection be?}, Math. Ann. \textbf{390} (2024), 1155--1169, DOI
 10.1007/s00208-023-02783-8; arXiv:2212.14456.
