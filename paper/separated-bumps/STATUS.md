@@ -28,13 +28,13 @@ Both paper auditors read every proof line by line. The column lists the other ch
 | Section 2 (testing theorems, reduction) | both first reports; the two theorems are published |
 | Proposition 3.1 with Lemma 3.4 | hostile audit A2 (line by line, VALID); the blind reconstruction proves the consequences in a different way |
 | Theorem 1.1 for general growth functions, the factor 1 + I_i, Corollary 1.2 | hostile audit A2 and blind reconstruction A2 (two independent proofs), third reading |
-| Theorem 1.4 (optimality), with the normalization at the end of Section 5 | hostile audit A2; not in the blind reconstruction |
+| Theorem 1.4 (optimality), with the normalization at the end of Section 5 | hostile audit A2; the final version of the blind reconstruction A2 has an independent proof of the lower bound for growth functions that vanish on [0,1) and for which Φ(t)/t is nondecreasing (its Section 8.2) |
 | Theorems 1.5 and 1.6, strong and weak type | hostile audit A2 and blind reconstruction A2 (two independent proofs), third reading |
 | Section 6 (Proposition 6.1) | proof of the sheet N020 |
 | Section 7.1, loglog functions with σ ≤ 1 | sheet N021 |
 | Section 7.3 (Rahm's conjecture for positive order) | found in the hostile audit A2, simplified and tested numerically by the writer; both paper auditors tested it numerically, too |
 
 ## Sources (md5)
-`constructor_A.md` c1b95b68a908ce6ef1d558b813627d87, `audit_hostile_A.md` becdc742b25967b380d0f49ee967856a, `blind_reconstruction_A.md` cb220607b2a994f38af3f341a006fb3d, `constructor_A2.md` f63c2e2b4cca5dc234685fc7a2d9bd06 (audited version 3ee03e490d83e73cba629ecc74571124), `audit_hostile_A2.md` eb867d221bfc1d348ba49fdeabc42bbf, `blind_reconstruction_A2.md` 05b8a177eacf126d21d3723af6f7ac2f.
+`constructor_A.md` c1b95b68a908ce6ef1d558b813627d87, `audit_hostile_A.md` becdc742b25967b380d0f49ee967856a, `blind_reconstruction_A.md` cb220607b2a994f38af3f341a006fb3d, `constructor_A2.md` f63c2e2b4cca5dc234685fc7a2d9bd06 (audited version 3ee03e490d83e73cba629ecc74571124), `audit_hostile_A2.md` eb867d221bfc1d348ba49fdeabc42bbf, `blind_reconstruction_A2.md` 95b6c78dd4f3f0604cd42ac8063ae113 (final version; the version used for the record, 05b8a177eacf126d21d3723af6f7ac2f, has the same proofs of the claims, and the later text adds the exact form of the sparse domination theorem, Section 8.2, numerical tests and literature).
 
 The main proof is that of `constructor_A2.md`. The verified proof for Young functions is Section 6. The packing inequality (3.7) is proved by counting heights (Lemma 3.3), not with the maximal operator of the sheet.

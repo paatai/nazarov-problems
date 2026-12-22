@@ -88,3 +88,62 @@ All other steps are unchanged. QED
 Proof. As in [A, B.3]. The hypotheses of [A, Sections 3–6] hold for κ=κ_c-2τ and for κ_1=κ_c: (P) is assumed; s+κ/2=k-τ lies in (s,k), so (NI) holds on [0,κ]; and s+κ_c=2k-s<k+1<=d. The change of the moment condition gives |U_i(x,r)|<=r^{s-k}|V^{ψ_i^κ}_rν(x)|+CτD_ν(x,2r) for i<=N, and r^{2(s-k)}r^{2τ}=r^{-κ}. By Lemmas A and B (2.1, 2.2), W_τ(ν)<=C𝒬+C'τW_τ(ν). The bound for 𝒬 and for J^0 is the one of [A] (with κ' in (0,κ_c), κ'>2κ_c-2, which is possible because κ_c<2). QED
 
 *Proof of Theorem A2.1.* Let τ->0 in 2.3 and use Fatou's lemma. For the last statement: by (1.1) and (e2), δ_ν(x,r)->0 as r->0 for ν-almost every x; and for |x|<R the difference between μ^{x,r} and ν^{x,r} is at most r^{-k}∫_{|z|>=R}(1+|z-x|/r)^{-M}dμ(z)<=C(R-|x|)^{s-M}r^{M-k} in the norm ||.||_*, while N_ν(x,r)<=Cr^{s-k}. QED
+
+---
+
+# 3. Proof of Theorem A2.2
+
+For 1<s<=4/3 the theorem is contained in [A, Theorems 1 and 5(a)]. So let s>4/3 if k=2; if k>=3, then s>k-1>=2k/3. Put
+
+    g:=2k/3 < s,      κ_c=2(k-s) in (0,2),      so that 3g-2s=κ_c.
+
+After multiplication by a constant μ is 1-nice. C denotes constants that depend only on d and s.
+
+**3.0. Homogeneity.** [A, 4.1(c)] and [A, Proposition 6.3(b)] are stated for C_1>=1, but they hold for every C_1>0. In [A, 4.5(ii)] every term is either η^2h_κ(4R) or of the form C_1^2R^{2(g-s)-κ}m with m<=CC_1R^g, that is at most CC_1^3η^{-2s}R^{3g-2s-κ}; [A, 4.5(i)] is a qualitative statement; and [A, Lemma 6.1] only needs 𝔅>0.
+
+**3.1. Lemma.** *There are numbers κ' in (max(0,2κ_c-2),κ_c), τ_1 in (0,τ_0] and C, depending only on d and s, such that the following holds. Let μ be a 1-nice reflectionless measure with μ(B(0,t))<=C_1t^g for all t>=1, C_1>0. Then for all R>=1 and 0<τ<=τ_1*
+
+    W_τ(χ_Rμ) <= C C_1^3 R^{2τ}.
+
+*Proof.* Choose κ' in the given interval (non-empty since κ_c<2) and τ_1<=τ_0 (τ_0 from 2.3) with κ_c-2τ_1>=(κ'+κ_c)/2. Let κ=κ_c-2τ, 0<τ<=τ_1. Then b:=2-2κ+κ' satisfies 2-2κ_c+κ'<=b<=2-κ_c, so b lies in a compact subinterval of (0,2) which depends only on s and κ'.
+
+*Step 1: h_{κ'}(R)<=CC_1^3R^{κ_c-κ'} for R>=1.* The hypotheses of [A, Section 6] hold for κ' (note s+κ'<s+κ_c=2k-s<k+1<=d and (NI) on [0,κ']). By [A, Proposition 6.3(b)] for κ' and 3.0, h_{κ'}(R)<=C'{η^2h_{κ'}(4R)+C_1^3η^{-2s}R^{κ_c-κ'}} for η in (0,1]. Choose η with C'η^2=4^{-s-1}. As 0<κ_c-κ'<s, iteration gives
+
+    h_{κ'}(R) <= 4^{-(s+1)J}h_{κ'}(4^JR) + C'C_1^3η^{-2s}Σ_{0<=j<J}4^{-(s+1)j}(4^jR)^{κ_c-κ'} <= 4^{-(s+1)J}h_{κ'}(4^JR) + CC_1^3R^{κ_c-κ'}     for all J>=1,
+
+and by [A, Proposition 6.3(a)] h_{κ'}(4^JR)<=C(4^JR)^{s-κ'}, so the first term tends to 0 as J->∞.
+
+*Step 2: |J^0(κ,ε,R)|<=CC_1^3R^{2τ} for 0<ε<=R, R>=1.* By the first display in [A, 4.5(ii)] (with κ_1=κ_c; its constant does not depend on κ in (0,κ_c])
+
+    |J^0(κ,ε,R)| <= (C/R)∫dν(x)∫_ε^{16R}θ_ν(x,r)r^{1-κ}N_1(x,r)dr/r,    N_1(x,r)=∫_{r/4}^∞θ_μ(x,t)dt/t+r^{-1}∫_0^{6r}θ_μ(x,t)dt.
+
+By the Cauchy–Schwarz inequality |J^0|<=(C/R)h_{κ'}(R)^{1/2}S^{1/2}, S=∫dν(x)∫_0^{16R}r^bN_1(x,r)^2dr/r. By Hardy's inequalities (the first part of N_1 needs b>0, the second b<2)
+
+    ∫_0^{16R}r^bN_1^2dr/r <= C{∫_0^{100R}θ_μ(x,t)^2t^bdt/t + R^b(∫_{100R}^∞θ_μ(x,t)dt/t)^2}.
+
+Let x in supp ν, so |x|<=2R; put m=ν(R^d)<=μ(B(0,2R))<=CC_1R^g.
+- t<=R: B(x,t) lies in B(0,3R), so θ_μ(x,t)=θ_{χ_{4R}μ}(x,t), and ν<=χ_{4R}μ. So this part contributes at most R^{b+κ'}h_{κ'}(4R)<=CC_1^3R^{b+κ_c}, by Step 1.
+- R<=t<=100R: θ_μ(x,t)<=R^{-s}μ(B(0,102R))<=CC_1R^{g-s}; contribution <=CC_1^2R^{2(g-s)+b}m<=CC_1^3R^{3g-2s+b}=CC_1^3R^{κ_c+b}.
+- t>=100R: θ_μ(x,t)<=CC_1t^{g-s}, so (∫_{100R}^∞θ_μdt/t)^2<=CC_1^2R^{2(g-s)}; contribution <=CC_1^3R^{κ_c+b}.
+So S<=CC_1^3R^{κ_c+b}, and |J^0|<=(C/R)(C_1^3R^{κ_c-κ'}C_1^3R^{κ_c+2-2κ+κ'})^{1/2}=CC_1^3R^{κ_c-κ}=CC_1^3R^{2τ}.
+
+*Step 3.* By the proof of 2.3 (the part before the bound for J^0; it uses only that μ is nice and reflectionless), W_τ(χ_Rμ)<=C liminf_j|J^0(κ,ε_j,R)| for some sequence ε_j->0. QED
+
+**3.2. Proof of Theorem A2.2.** Suppose M_*:=limsup_{R->∞}R^{-g}μ(B(0,R))<∞. For R_0>=1 put M(R_0)=sup_{T>=R_0}T^{-g}μ(B(0,T))<∞; then M(R_0) decreases to M_* as R_0->∞.
+(a) *If μ is as in 3.1, then ∫∫_0^∞δ_μ^2(dr/r)dμ<=CC_1^3.* Let τ->0 in 3.1 and use Fatou's lemma: ∫∫_0^∞δ_{χ_Rμ}^2(dr/r)d(χ_Rμ)<=CC_1^3 for all R>=1. Let R->∞. For fixed (x,r), ||(χ_Rμ)^{x,r}-μ^{x,r}||_*<=r^{-k}∫_{|z|>=R}(1+|z-x|/r)^{-M}dμ(z)->0, and the quadratic terms in the definition of δ change by at most C times the same quantity; so δ_{χ_Rμ}(x,r)->δ_μ(x,r). As χ_Rμ=μ on B(0,R), Fatou's lemma gives the claim.
+(b) *∫∫_0^∞δ_μ^2(dr/r)dμ<=CM_*^3.* Let R_0>=1 and μ_0(F)=R_0^{-s}μ(R_0F). Then μ_0 is 1-nice and reflectionless, and μ_0(B(0,t))<=R_0^{g-s}M(R_0)t^g for t>=1. Since μ_0^{x,r}=R_0^{k-s}μ^{R_0x,R_0r}, δ_{μ_0}(x,r)=R_0^{k-s}δ_μ(R_0x,R_0r). By (a) for μ_0,
+
+    R_0^{2(k-s)-s}∫∫_0^∞δ_μ^2(dr/r)dμ = ∫∫_0^∞δ_{μ_0}^2(dr/r)dμ_0 <= C R_0^{3(g-s)}M(R_0)^3 = C R_0^{2k-3s}M(R_0)^3.
+
+Both exponents are 2k-3s. Let R_0->∞.
+(c) *M_*=0.* Suppose M_*>0, and choose R_j->∞ with R_j^{-g}μ(B(0,R_j))->M_*. Put λ_j(F)=R_j^{-g}μ(R_jF). For fixed t>0 and large j, λ_j(B(0,t))<=M(R_jt)t^g, and M(R_jt)->M_*. So the λ_j are bounded on bounded sets, uniformly in j, and the tails ∫_{|y|>T}(1+|y|)^{-M}dλ_j^{x,r}(y) tend to 0 as T->∞, uniformly for (x,r) in compact sets. A subsequence converges weakly to a measure λ with λ(closed B(0,1))>=M_*>0 and λ(B(0,t))<=M_*t^g for all t>0.
+As in (b), δ_{λ_j}(x,r)=R_j^{k-g}δ_μ(R_jx,R_jr). So for every A>1
+
+    ∫_{B(0,A)}∫_{1/A}^A δ_{λ_j}^2(dr/r)dλ_j = R_j^{2(k-g)-g}∫_{B(0,AR_j)}∫_{R_j/A}^{AR_j}δ_μ^2(dr/r)dμ -> 0     (j->∞),
+
+because 2(k-g)-g=2k-3g=0 and the integral in (b) is finite. By the bounds above δ_{λ_j}->δ_λ uniformly on B(0,A)×[1/A,A] (the argument for [A, (e5)]). Hence δ_λ(x,r)=0 for λ-almost every x and every r>0, and, by continuity of δ_λ, for all x in supp λ. As in [A, B.4], λ=cH^k|_{L'} for an affine k-plane L', and L' meets the closed ball B(0,1). So λ(B(0,t))>=cω_k(t^2-1)^{k/2} for t>=1 (ω_k the volume of the unit ball of R^k), and this is at most M_*t^{2k/3} for all t>=1 only if c=0. So λ=0, a contradiction.
+(d) So M_*=0, and by (b) δ_μ(x,r)=0 for μ-almost every x and all r>0; hence μ=cH^k on an affine k-plane. As μ is nice and s<k, c=0. QED
+
+*Remarks.* 1. The exponent 2k/3 is the exponent at which the bound R^{3g-2s-κ} of [A, 4.1(c)] is scale-invariant for κ=κ_c. For g>2k/3 the method gives no information.
+2. By (b), the same proof gives, for every nice reflectionless μ and s as in the theorem, the inequality ∫∫_0^∞δ_μ^2(dr/r)dμ<=C(d,s)(limsup_{R->∞}R^{-2k/3}μ(B(0,R)))^3. (If the right side is finite, both sides are 0.)
+3. We could not prove the analogous endpoint for the lower limit ([A, Theorem 2(a)], exponent 2k/(3s+3-2k)): the bound of [A, Proposition 6.3(a)] has the factor (1+log(1/a_*))^2 at the critical exponent, and small mass at a sequence of radii gives no control at the other radii.

@@ -1220,7 +1220,7 @@ problems:
   - square functions
   - null forms
   recorded: '2026-12-22 00:15 PT'
-  recorded_commit: 'ef60b151'
+  recorded_commit: '18d590de'
 - id: N038
   slug: exact-rate-of-decay-of-fav-k-n
   title: Exact rate of decay of \(\mathrm{Fav}(\mathcal K_n)\)
@@ -1350,7 +1350,7 @@ problems:
   - three-point kernels
   - Cantor sets
   recorded: '2026-12-22 00:15 PT'
-  recorded_commit: 'ef60b151'
+  recorded_commit: '18d590de'
 - id: N042
   slug: is-the-pivotal-condition-necessary-for-two-weigh
   title: Is the pivotal condition necessary for two-weight boundedness of the Hilbert transform?
@@ -1434,7 +1434,7 @@ problems:
   - null forms
   - Cantor sets
   recorded: '2026-12-22 00:15 PT'
-  recorded_commit: 'ef60b151'
+  recorded_commit: '18d590de'
 - id: N046
   slug: david-semmes-problem-in-codimension-1-ad-regular
   title: David–Semmes problem in codimension > 1 (AD-regular case)
@@ -1593,7 +1593,7 @@ problems:
   - lower density
   - null forms
   recorded: '2026-12-22 00:15 PT'
-  recorded_commit: 'ef60b151'
+  recorded_commit: '18d590de'
 - id: N051
   slug: flatness-of-ad-regular-reflectionless-measures-f
   title: Flatness of AD-regular reflectionless measures for the \(n\)-Riesz transform (higher-dimensional Jaye–Nazarov scheme)
@@ -1825,7 +1825,7 @@ problems:
   - square functions
   - null forms
   recorded: '2026-12-22 00:15 PT'
-  recorded_commit: 'ef60b151'
+  recorded_commit: '18d590de'
 - id: N057
   slug: integer-dimensional-analogue-is-the-girela-sarri
   title: 'Integer-dimensional analogue: is the Girela-Sarrión \(\beta\)-condition necessary?'
