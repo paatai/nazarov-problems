@@ -1,0 +1,72 @@
+--- a/main.tex	2026-12-22 00:53:33.847410967 +0000
++++ b/main.tex	2026-12-22 00:53:33.847410967 +0000
+@@ -41,7 +41,6 @@
+ \newcommand{\ws}{\varpi^\sharp}
+ \newcommand{\Bo}{B^\circ}
+ \newcommand{\norm}[1]{\lVert#1\rVert}
+-\newcommand{\bnorm}[1]{\bigl\lVert#1\bigr\rVert}
+ \newcommand{\cell}[2]{\norm{#1}_{(#2)}}
+ \DeclareMathOperator{\vol}{vol}
+ \DeclareMathOperator{\dist}{dist}
+@@ -63,7 +62,7 @@
+ \keywords{Nodal components, Gaussian random fields, Bargmann--Fock field, large deviations, Kac--Rice formula, Nazarov--Sodin constant}
+ 
+ \begin{abstract}
+-Let $F$ be a stationary Gaussian field on $\R^m$, $m\ge2$, of one of two kinds: its spectral density lies between two Gaussians (for example, $F$ is the Bargmann--Fock field), or $F$ is the convolution of white noise with a kernel $q$ that is holomorphic in a tube around $\R^m$, is $O((1+|x|)^{-\beta})$ there for some $\beta>m$, and satisfies $\int e^{-b|\xi|}|\hat q(\xi)|^{-2}d\xi<\infty$ for some $b$ (for example, $F$ has the covariance $(1+|x-y|^2)^{-(m+1)/2}$). Let $N$ be the number of connected components of the level set $\{F=\ell\}$ contained in $RS$, where $S$ is a bounded open convex set containing the origin, and let $\nu(\ell)$ be the asymptotic density of such components. We prove that $\Prob\{N>(\nu(\ell)+\eps)\vol(RS)\}\le Ce^{-cR^2}$ for every $\eps>0$. In the plane this is the speed of the area, and the order $R^2$ is exact. Together with the lower tail it gives the exponential concentration asked for by Nazarov and Sodin, for two classes of planar fields that do not consist of eigenfunctions. We also prove joint exponential moments for the numbers of components in unit squares, which gives a positive answer to a problem posed in an earlier paper. For $m\ge3$ the upper tail at the natural speed $R^m$ remains open. The proof selects, among the critical points enclosed by too many components, a few points at which $F$ is very close to $\ell$ and which do not cluster too much, and combines a Kac--Rice bound for these points with a bound for the joint density of the field and its gradient at arbitrary finite sets.
++Let $F$ be a stationary Gaussian field on $\R^m$, $m\ge2$, of one of two kinds: its spectral density lies between two Gaussians (for example, $F$ is the Bargmann--Fock field), or $F$ is the convolution of white noise with a kernel $q$ that is holomorphic in a tube around $\R^m$, is $O((1+|x|)^{-\beta})$ there for some $\beta>m$, and satisfies $\int e^{-b|\xi|}|\hat q(\xi)|^{-2}d\xi<\infty$ for some $b$ (for example, $F$ has the covariance $(1+|x-y|^2)^{-(m+1)/2}$). Let $N$ be the number of connected components of the level set $\{F=\ell\}$ contained in $RS$, where $S$ is a bounded open convex set containing the origin, and let $\nu(\ell)$ be the asymptotic density of such components. We prove that $\Prob\{N>(\nu(\ell)+\eps)\vol(RS)\}\le Ce^{-cR^2}$ for every $\eps>0$. In the plane this is the speed of the area, and the order $R^2$ is exact. Together with the lower tail it gives the exponential concentration asked for by Nazarov and Sodin, for two classes of planar fields that do not consist of eigenfunctions. We also prove joint exponential moments for the numbers of components in unit squares, which gives a positive answer to a problem posed in an earlier paper. For $m\ge3$ the upper tail at the natural speed $R^m$ remains open. If there are too many components, the proof selects, among the critical points that they enclose, a few points at which $F$ is very close to $\ell$ and which do not cluster too much, and combines a Kac--Rice bound for these points with a bound for the joint density of the field and its gradient at arbitrary finite sets.
+ \end{abstract}
+ 
+ \maketitle
+@@ -75,7 +74,7 @@
+ \begin{quote}
+ We were unable to prove the exponential concentration for other ensembles considered here. The difficulty is caused by the small components, which do not exist when $f_L$ is an eigenfunction of the Laplacian.
+ \end{quote}
+-For stationary fields the question reads: under which conditions on $F$ is it true that for every $\eps>0$
++Sodin asks the same question in \cite[Question~7]{Sod16}. For stationary fields it reads: under which conditions on $F$ is it true that for every $\eps>0$
+ \begin{equation}\label{eq:question}
+ \Prob\Bigl\{\Bigl|\frac{N_S(R;F)}{\vol(RS)}-\nu\Bigr|>\eps\Bigr\}\le C(\eps)e^{-c(\eps)R^m}\ ?
+ \end{equation}
+@@ -184,7 +183,7 @@
+ \section{Preliminaries}\label{sec:prelim}
+ 
+ \subsection{Conventions}
+-$B(x,\rho)$ and $\Bo(x,\rho)$ are closed and open balls in $\R^m$; $|\cdot|$ is the Euclidean norm on $\R^m$ and the Hermitian norm on $\C^m$, and $|\cdot|_\infty$ is the maximum norm. For $z,w\in\C^m$, $z\cdot w=\sum_jz_jw_j$. We write $z=x+iy$ with $x=\Re z$, $y=\Im z$ in $\R^m$. $Z(u)$ is the zero set of $u$, and ``component'' means connected component. We fix $\ell\in\R$ and put $f=F-\ell$. The letters $C,c$ denote positive constants that depend only on $m$, on the law of $F$ and on $\ell$; they may change from line to line. We write $\N=\{1,2,\dots\}$. In Sections~\ref{sec:bulk} and~\ref{sec:lowerbound} they may also depend on $\eps$, $S$ and $\Lambda$, but never on $R$. We do not prove the measurability of all variables defined through critical points; $\Po$ and $\Eo$ are outer probability and outer expectation, and for them we use only monotonicity, countable subadditivity and Markov's inequality.
++$B(x,\rho)$ and $\Bo(x,\rho)$ are closed and open balls in $\R^m$; $|\cdot|$ is the Euclidean norm on $\R^m$ and the Hermitian norm on $\C^m$, and $|\cdot|_\infty$ is the maximum norm. For $z,w\in\C^m$, $z\cdot w=\sum_jz_jw_j$. We write $z=x+iy$ with $x=\Re z$, $y=\Im z$ in $\R^m$. $Z(u)$ is the zero set of $u$, and ``component'' means connected component. We fix $\ell\in\R$ and put $f=F-\ell$. The letters $C,c$ denote positive constants that depend only on $m$, on the law of $F$ and on $\ell$; they may change from line to line. In Sections~\ref{sec:bulk} and~\ref{sec:lowerbound} they may also depend on $\eps$, $S$ and $\Lambda$, but never on $R$. We write $\N=\{1,2,\dots\}$. We do not prove the measurability of all variables defined through critical points; $\Po$ and $\Eo$ are outer probability and outer expectation, and for them we use only monotonicity, countable subadditivity and Markov's inequality.
+ 
+ \subsection{The spectral density}
+ In case (B), $\E F(x)F(0)=\int q(x+z)q(z)\,dz$, so $p=(2\pi)^{-m}|\hat q|^2$, and \eqref{eq:L} says that $\int e^{-b|\xi|}p(\xi)^{-1}d\xi<\infty$. We may assume $b>0$. In both cases $p>0$ almost everywhere.
+@@ -688,7 +687,7 @@
+ \end{lemma}
+ 
+ \begin{proof}
+-On the open set $V=\{x\in W_\Gamma:|u(x)|<\mu\}$ we have $|\nabla u|>\mu$. So $\Gamma$ is a compact $C^2$ manifold of dimension $k-1$, and $\nabla u/|\nabla u|^2$ is a $C^1$ vector field on $V$ of length less than $1/\mu$. Let $\varphi(x,\cdot)$ be its integral curve with $\varphi(x,0)=x\in\Gamma$. Then $u(\varphi(x,s))=s$ and $|\varphi(x,s)-x|\le|s|/\mu$. For $s_1<\mu$ the set $\{x':|x'-x|\le s_1/\mu,\ |u(x')|\le s_1\}$ is a compact subset of $V$, so the curve exists for $|s|<\mu$. The map $\varphi:\Gamma\times(-\mu,\mu)\to V$ is continuous and injective: apply $u$ and then follow the flow back. By invariance of domain its image $A_\Gamma$ is open. By the same argument $A_\Gamma\cap A_{\Gamma'}=\varnothing$ if $\Gamma'\ne\Gamma$ also has the properties of the lemma. Let $\sup_{W_\Gamma}|g|<s_0<\mu$ and $Q=\varphi(\Gamma\times[-s_0,s_0])$. This is a compact set, and its boundary is contained in $\varphi(\Gamma\times\{\pm s_0\})$, where $u-g=\pm s_0-g\ne0$. Along each curve $u-g$ changes sign between $-s_0$ and $s_0$. So $Z(u-g)$ meets $Q$ and does not meet $\partial Q$, and a component of $Z(u-g)$ that meets $Q$ is contained in $Q\subset A_\Gamma\subset W_\Gamma$.
++On the open set $V=\{x\in W_\Gamma:|u(x)|<\mu\}$ we have $|\nabla u|>\mu$. So $\Gamma$ is a compact $C^2$ manifold of dimension $k-1$, and $\nabla u/|\nabla u|^2$ is a $C^1$ vector field on $V$ of length less than $1/\mu$. Let $\varphi(x,\cdot)$ be its integral curve with $\varphi(x,0)=x\in\Gamma$. Then $u(\varphi(x,s))=s$ and $|\varphi(x,s)-x|\le|s|/\mu$. For $s_1<\mu$ the set $\{x':|x'-x|\le s_1/\mu,\ |u(x')|\le s_1\}$ is a compact subset of $V$, so the curve exists for $|s|<\mu$. The map $\varphi:\Gamma\times(-\mu,\mu)\to V$ is continuous and injective: apply $u$ and then follow the flow back. By invariance of domain its image $A_\Gamma$ is open. All these flows are restrictions of the flow of one vector field, $\nabla u/|\nabla u|^2$ on $\{\nabla u\ne0\}$. So, by the same argument, $A_\Gamma\cap A_{\Gamma'}=\varnothing$ if $\Gamma'\ne\Gamma$ also has the properties of the lemma. Let $\sup_{W_\Gamma}|g|<s_0<\mu$ and $Q=\varphi(\Gamma\times[-s_0,s_0])$. This is a compact set, and its boundary is contained in $\varphi(\Gamma\times\{\pm s_0\})$, where $u-g=\pm s_0-g\ne0$. Along each curve $u-g$ changes sign between $-s_0$ and $s_0$. So $Z(u-g)$ meets $Q$ and does not meet $\partial Q$, and a component of $Z(u-g)$ that meets $Q$ is contained in $Q\subset A_\Gamma\subset W_\Gamma$.
+ \end{proof}
+ 
+ \emph{Measurability.} Let $u\in C^2(\R^k)$ with $|u|+|\nabla u|>0$ everywhere, let $U\subset\R^k$ be bounded and open, and let $\Gamma_1,\dots,\Gamma_n\subset U$ be components of $Z(u)$. Lemma~\ref{lem:stab}, applied after a dilation of $\R^k$, shows that $N(u';U)\ge n$ for all $u'$ that are sufficiently close to $u$ uniformly on $\overline U$. So $u\mapsto N(u;U)$ is lower semicontinuous on the set of these $u$, which is a Borel subset of $C^2(\R^k)$. By Lemma~\ref{lem:regular} the numbers $N(f;U)$, and those for the restrictions of $f$ to coordinate planes, are random variables.
+@@ -821,7 +820,7 @@
+ \item[(4)] \emph{The rate.} For $m=2$, does $R^{-2}\log\Prob\{N_S(R;F-\ell)>(\nu(\ell)+\eps)\vol(RS)\}$ have a limit?
+ \end{itemize}
+ 
+-\section*{Acknowledgments}
++\subsection*{Acknowledgments}
+ The proofs in this paper were generated using Grok Bot using Grok Build.
+ 
+ \begin{thebibliography}{BDFZ20}
+@@ -889,11 +888,14 @@
+ \bibitem[RV19]{RV19}
+ A.~Rivera and H.~Vanneuville, \emph{Quasi-independence for nodal lines}, Ann. Inst. Henri Poincar\'e Probab. Stat. \textbf{55} (2019), no.~3, 1679--1711; arXiv:1711.05009.
+ 
++\bibitem[Sod16]{Sod16}
++M.~Sodin, \emph{Lectures on random nodal portraits}, Proc. Sympos. Pure Math. \textbf{91}, Amer. Math. Soc., Providence, RI, 2016, 395--422; numbering of the version on the author's web page.
++
+ \bibitem[TCT24]{TCT24}
+ J.~Tonelli-Cueto and E.~Tsigaridas, \emph{Condition-based low-degree approximation of real polynomial systems I: the zero-dimensional case}, MEGA 2024 (Effective Methods in Algebraic Geometry), Leipzig, 2024; HAL preprint hal-04902434.
+ 
+-\bibitem[TOS16]{TOS16}
+-K.~Tanaka, T.~Okayama, and M.~Sugihara, \emph{Potential theoretic approach to design of accurate formulas for function approximation in symmetric weighted Hardy spaces}, IMA J. Numer. Anal., published online 2016, doi:10.1093/imanum/drw022; arXiv:1511.04530.
++\bibitem[TOS17]{TOS16}
++K.~Tanaka, T.~Okayama, and M.~Sugihara, \emph{Potential theoretic approach to design of accurate formulas for function approximation in symmetric weighted Hardy spaces}, IMA J. Numer. Anal. \textbf{37} (2017), no.~2, 861--904; arXiv:1511.04530.
+ 
+ \bibitem[Wal03]{Wal03}
+ M.~Waldschmidt, \emph{Tijdeman's mathematical contributions related to transcendental numbers}, slides of a lecture, Leiden, July 30, 2003, available at the author's web page.

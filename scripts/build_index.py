@@ -150,13 +150,13 @@ def tracked(path):
                           capture_output=True).returncode == 0
 
 
-def paper_slug(p):
-    """Directory under paper/ for a problem: the optional `paper` field of problems.yaml, else its target."""
-    return p.get("paper") or p.get("target")
+def paper_slugs(p):
+    """Directories under paper/ for a problem: the optional `papers` (list) or `paper` field of problems.yaml, else its target."""
+    slugs = p.get("papers") or [p.get("paper") or p.get("target")]
+    return [s for s in slugs if s]
 
 
-def paper_info(p):
-    target = paper_slug(p)
+def paper_info_for(p, target):
     if not target or p.get("our_status", "").startswith("No progress"):
         return None
     pdf = os.path.join("paper", target, "main.pdf")
@@ -167,13 +167,20 @@ def paper_info(p):
     return paper_title(target) or "paper", pdf, final
 
 
+def paper_infos(p):
+    return [i for i in (paper_info_for(p, s) for s in paper_slugs(p)) if i]
+
+
+def paper_info(p):
+    return next(iter(paper_infos(p)), None)
+
+
 def our_paper_link(p):
-    info = paper_info(p)
-    if not info:
-        return ""
-    title, pdf, final = info
-    tag = "paper (final)" if final else "paper (in preparation)"
-    return f" — {tag}: [{link_label(title)}]({pdf})"
+    out = ""
+    for title, pdf, final in paper_infos(p):
+        tag = "paper (final)" if final else "paper (in preparation)"
+        out += f" — {tag}: [{link_label(title)}]({pdf})"
+    return out
 
 
 def counts_section(probs):
@@ -231,11 +238,10 @@ def results_section(probs):
            "`scripts/record_dates.py`).", "",
            "| Found (verified) | ID | Problem | Keywords | Paper | Result |", "|---|---|---|---|---|---|"]
     for p in rows:
-        info = paper_info(p)
-        if info:
-            title, pdf, final = info
-            paper = f"[{link_label(title)}]({pdf}) ({'final' if final else 'in preparation'})"
-        elif paper_slug(p) and os.path.isdir(os.path.join(ROOT, "paper", paper_slug(p))):
+        infos = paper_infos(p)
+        if infos:
+            paper = "; ".join(f"[{link_label(title)}]({pdf}) ({'final' if final else 'in preparation'})" for title, pdf, final in infos)
+        elif any(os.path.isdir(os.path.join(ROOT, "paper", s)) for s in paper_slugs(p)):
             paper = "in preparation"
         else:
             paper = "—"

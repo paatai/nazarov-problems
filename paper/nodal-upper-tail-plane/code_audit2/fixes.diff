@@ -1,0 +1,61 @@
+--- a/main.tex
++++ b/main.tex
+@@ -41,7 +41,6 @@
+ \newcommand{\ws}{\varpi^\sharp}
+ \newcommand{\Bo}{B^\circ}
+ \newcommand{\norm}[1]{\lVert#1\rVert}
+-\newcommand{\bnorm}[1]{\bigl\lVert#1\bigr\rVert}
+ \newcommand{\cell}[2]{\norm{#1}_{(#2)}}
+ \DeclareMathOperator{\vol}{vol}
+ \DeclareMathOperator{\dist}{dist}
+@@ -160,7 +159,7 @@
+ \subsection{Known results}\label{sec:known}
+ Numbers of theorems and pages in the literature refer to the arXiv versions, where the bibliography gives one. For $m=1$, \eqref{eq:question} (for the number of zeros) was proved by Basu, Dembo, Feldheim and Zeitouni \cite[Theorem~1.1]{BDFZ20} under conditions that include the covariances $e^{-t^2/2}$ and $1/(1+t^2)$. In higher dimensions exponential concentration was known for fields made of eigenfunctions of the Laplacian: random spherical harmonics \cite{NS09}, arithmetic random waves \cite[Theorem~1.3]{Roz17}, and planar fields whose spectral measure lies on a circle and has no atoms \cite[Theorem~1.6]{LP26}; in the last case the speed is $R$ for bounded densities on the circle, and this is sharp for smooth positive ones \cite[Theorem~1.8]{LP26}. These fields have no small nodal domains.
+ 
+-For other stationary fields there are bounds for the lower tail. Rivera and Vanneuville \cite[Theorem~1.4]{RV19} proved the speed $R$ for planar fields whose covariance decays like a Gaussian. Beliaev, Muirhead and Rivera \cite[Corollary~1.6]{BMR20} obtained the bound $e^{-\gamma R^{m\alpha/(m+\alpha)}}$ for every $\gamma>0$ if the covariance is $O(e^{-c|x|^\alpha})$. The speed $R^2$ for the planar fields $q*W$ described after Proposition~\ref{prop:lowertail}, and its optimality for the Bargmann--Fock field, are in \cite[Theorem~1.1, Proposition~1.2]{Iva26}. In both directions McAuley \cite[Corollary~2.5]{McA26} proved, by moments, bounds $O(R^{-N})$ for every $N$ if the covariance decays faster than every power (in dimension $m\ge3$ under an additional hypothesis on the decay of connection probabilities). As far as we know, the literature contains no exponential bound for the upper tail for any field on $\R^m$, $m\ge2$, that is not made of eigenfunctions. Rivera and Vanneuville write, before the proof of \cite[Theorem~1.4]{RV19}, that upper concentration ``seems to require some control of the tail of the density of nodal components''; for fields of finite range an exponential tail of the count in one square is in fact necessary \cite[Proposition~1.3]{Iva26}. Theorem~\ref{thm:joint} provides such control. Results in this direction are the finiteness of all moments of the number of critical points in a compact set \cite{GS24,AL25}, without a rate of growth in the order, and overcrowding bounds for the nodal length \cite[Theorem~1.2]{LP23}, which do not see small components. For $m$ random polynomials in $m$ variables with independent coefficients, standard Gaussian or uniform on $[-1,1]$, the number of common zeros in $[-1,1]^m$ is at least $k$ with probability $O(e^{-ck^{1/m}})$, where $c$ depends on $m$ and the degrees \cite[Theorem~1.1]{TCT24}. Gaussian ensembles on spheres and tori, to which the question of \cite{NS16} also refers, are the subject of the companion paper \cite{Iva26b}.
++For other stationary fields there are bounds for the lower tail. Rivera and Vanneuville \cite[Theorem~1.4]{RV19} proved the speed $R$ for planar fields whose covariance decays like a Gaussian. Beliaev, Muirhead and Rivera \cite[Corollary~1.6]{BMR20} obtained the bound $e^{-\gamma R^{m\alpha/(m+\alpha)}}$ for every $\gamma>0$ if the covariance is $O(e^{-c|x|^\alpha})$. The speed $R^2$ for the planar fields $q*W$ described after Proposition~\ref{prop:lowertail}, and its optimality for the Bargmann--Fock field, are in \cite[Theorem~1.1, Proposition~1.2]{Iva26}. In both directions McAuley \cite[Corollary~2.5]{McA26} proved, by moments, bounds $O(R^{-N})$ for every $N$ if the covariance decays faster than every power (in dimension $m\ge3$ under an additional hypothesis on the decay of connection probabilities). Beliaev, McAuley and Muirhead \cite[Theorem~1.2]{BMM24} proved a central limit theorem with the normalization $R^{m/2}$ for $F=q*W$ with an even smooth kernel $q$ that is, with its derivatives up to order two, $O(|x|^{-\beta})$ for some $\beta>9m$. As far as we know, the literature contains no exponential bound for the upper tail for any field on $\R^m$, $m\ge2$, that is not made of eigenfunctions. Rivera and Vanneuville write, before the proof of \cite[Theorem~1.4]{RV19}, that upper concentration ``seems to require some control of the tail of the density of nodal components''; for fields of finite range an exponential tail of the count in one square is in fact necessary \cite[Proposition~1.3]{Iva26}. Theorem~\ref{thm:joint} provides such control. Results in this direction are the finiteness of all moments of the number of critical points in a compact set \cite{GS24,AL25}, without a rate of growth in the order, and overcrowding bounds for the nodal length \cite[Theorem~1.2]{LP23}, which do not see small components. For $m$ random polynomials in $m$ variables with independent coefficients, standard Gaussian or uniform on $[-1,1]$, the number of common zeros in $[-1,1]^m$ is at least $k$ with probability $O(e^{-ck^{1/m}})$, where $c$ depends on $m$ and the degrees \cite[Theorem~1.1]{TCT24}. Gaussian ensembles on spheres and tori, to which the question of \cite{NS16} also refers, are the subject of the companion paper \cite{Iva26b}.
+ 
+ Several ingredients are known. Low-degree approximation together with a bound of B\'ezout type is the mechanism of the rarefaction results \cite{DL22,Anc24} for real hypersurfaces with many components; the first rarefaction result, for curves, is in \cite{GW11}, by a different method. Gaussian isoperimetry combined with the stability of nodal components goes back to \cite{NS09}. In dimension one, Basu, Dembo, Feldheim and Zeitouni describe the route through the tails of local counts; it requires ``a lower bound on the determinant of nearly singular matrices'', namely covariance matrices of the values at close points, ``at a level of accuracy which seems out of reach'' \cite[p.~4]{BDFZ20}, and they bypass it by complex analysis. We follow this route. For $m=1$ and values only, duality with a window times $\prod_i(x-x_i)$ is used in \cite[Theorem~4.1]{KS26}; the products $\prod_i\tanh(\alpha(x-x_i))$ are the Blaschke products of a strip, which determine the error of optimal interpolation there \cite[(1.5)]{TOS16}; and for the covariance $1/\cosh(x-y)$ on $\R$ the determinant is $\prod_{i<j}\tanh^2(x_i-x_j)$, by Cauchy's formula. New, as far as we can tell, are the use of few selected critical points in the Kac--Rice bound, the averaging argument that selects them (Section~\ref{sec:select}), and the density bounds for values and gradients at arbitrary finite subsets of $\R^m$ (Section~\ref{sec:density}).
+ 
+@@ -727,11 +726,11 @@
+ \begin{proof}
+ Let $\mathsf g(t)=\E N(f;(0,t)^m)$. By Theorem~\ref{thm:cells}(ii) for one cell, $\Eo N^*(Q_u)\le C$ for all $u$, so $\mathsf g(t)\le C(t+1)^m$ by (P2). If $t\ge s'>0$, then $(0,t)^m$ contains $\lfloor t/s'\rfloor^m$ disjoint translates of $(0,s')^m$, so $\mathsf g(t)\ge\lfloor t/s'\rfloor^m\mathsf g(s')$ by stationarity. Hence $\liminf_{t\to\infty}t^{-m}\mathsf g(t)\ge s'^{-m}\mathsf g(s')$ for all $s'$, which is the first claim.
+ 
+-Let $\sigma$ be a face, $k=\dim\sigma$ and $\Pi=\aff\sigma$. If $k\ge2$, then by Lemma~\ref{lem:inner} in $\Pi$ the number $N(f|_\sigma;\sigma^1)$ is at most the number of critical points of $F|_\Pi$ in the convex set $\sigma^1$, and by Lemma~\ref{lem:regular} they are nondegenerate. As in the proof of Lemma~\ref{lem:KR} the expectation of this number is at most
++Let $\sigma$ be a face, $k=\dim\sigma$ and $\Pi=\aff\sigma$. If $k\ge2$, then by Lemma~\ref{lem:inner} in $\Pi$ the number $N(f|_\sigma;\sigma^1)$ is at most the number of critical points of $F|_\Pi$ in the convex set $\sigma^1$, and by Lemma~\ref{lem:regular} they are nondegenerate. Let $c_k$ be the reciprocal of the volume of the unit ball of $\R^k$. As in the proof of Lemma~\ref{lem:KR} the expectation of this number is at most
+ \[
+ \liminf_{\epsilon\to0}\frac{c_k}{\epsilon^k}\int_{\sigma^1}\E\bigl[\one\{|\nabla_\Pi F(x)|<\epsilon\}\,|\det D^2_\Pi F(x)|\bigr]dx .
+ \]
+-Since $p$ is even, $\E\,\partial_iF(x)\partial_j\partial_lF(x)=0$; so $\nabla_\Pi F(x)$ and $D_\Pi^2F(x)$ are independent, and the expression is at most $C\vol_k(\sigma^1)\le Cs^k$. If $k=1$, use in the same way $\frac1{2\epsilon}\int_{\sigma^1}\one\{|f(x)|<\epsilon\}|\partial_lF(x)|dx$ and the independence of $F(x)$ and $\partial_lF(x)$. Sum over the faces.
++Since $p$ is even, $\E\,\partial_iF(x)\partial_j\partial_lF(x)=0$; so $\nabla_\Pi F(x)$ and $D_\Pi^2F(x)$ are independent, and the expression is at most $Cs^k$. If $k=1$, use in the same way $\frac1{2\epsilon}\int_{\sigma^1}\one\{|f(x)|<\epsilon\}|\partial_lF(x)|dx$ and the independence of $F(x)$ and $\partial_lF(x)$. Sum over the faces.
+ \end{proof}
+ 
+ For $\ell=0$ the limit is the constant of \cite{NS16}, by the convergence in $L^1$ in \cite[Theorem~1]{NS16}. Its hypotheses hold, since $p$ has finite moments and is positive almost everywhere.
+@@ -821,7 +820,7 @@
+ \item[(4)] \emph{The rate.} For $m=2$, does $R^{-2}\log\Prob\{N_S(R;F-\ell)>(\nu(\ell)+\eps)\vol(RS)\}$ have a limit?
+ \end{itemize}
+ 
+-\section*{Acknowledgments}
++\subsection*{Acknowledgments}
+ The proofs in this paper were generated using Grok Bot using Grok Build.
+ 
+ \begin{thebibliography}{BDFZ20}
+@@ -835,6 +834,9 @@
+ \bibitem[BDFZ20]{BDFZ20}
+ R.~Basu, A.~Dembo, N.~Feldheim, and O.~Zeitouni, \emph{Exponential concentration for zeroes of stationary Gaussian processes}, Int. Math. Res. Not. IMRN \textbf{2020}, no.~23, 9769--9796; arXiv:1709.06760.
+ 
++\bibitem[BMM24]{BMM24}
++D.~Beliaev, M.~McAuley, and S.~Muirhead, \emph{A central limit theorem for the number of excursion set components of Gaussian fields}, Ann. Probab. \textbf{52} (2024), no.~3, 882--922; arXiv:2205.09085.
++
+ \bibitem[BMR20]{BMR20}
+ D.~Beliaev, S.~Muirhead, and A.~Rivera, \emph{A covariance formula for topological events of smooth Gaussian fields}, Ann. Probab. \textbf{48} (2020), no.~6, 2845--2893; arXiv:1811.08169.
+ 
+@@ -893,7 +895,7 @@
+ J.~Tonelli-Cueto and E.~Tsigaridas, \emph{Condition-based low-degree approximation of real polynomial systems I: the zero-dimensional case}, MEGA 2024 (Effective Methods in Algebraic Geometry), Leipzig, 2024; HAL preprint hal-04902434.
+ 
+ \bibitem[TOS16]{TOS16}
+-K.~Tanaka, T.~Okayama, and M.~Sugihara, \emph{Potential theoretic approach to design of accurate formulas for function approximation in symmetric weighted Hardy spaces}, IMA J. Numer. Anal., published online 2016, doi:10.1093/imanum/drw022; arXiv:1511.04530.
++K.~Tanaka, T.~Okayama, and M.~Sugihara, \emph{Potential theoretic approach to design of accurate formulas for function approximation in symmetric weighted Hardy spaces}, IMA J. Numer. Anal. \textbf{37} (2017), 861--904; arXiv:1511.04530.
+ 
+ \bibitem[Wal03]{Wal03}
+ M.~Waldschmidt, \emph{Tijdeman's mathematical contributions related to transcendental numbers}, slides of a lecture, Leiden, July 30, 2003, available at the author's web page.

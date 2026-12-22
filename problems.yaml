@@ -2336,6 +2336,7 @@ problems:
   - label: 'M. E. Lakshmi Priya, Ann. Inst. Henri Poincaré Probab. Stat. 62 (2026) — planar monochromatic waves: concentration at rate e^{−cR} on growing balls, sharp in R'
     url: https://doi.org/10.1214/25-AIHP1574
     locator: 'Thm 1.6 (sharpness: Thm 1.8)'
+  papers: [nodal-concentration-bf, nodal-upper-tail-plane]
   target: nodal-concentration-bf
   progress: partial
   result: partial
