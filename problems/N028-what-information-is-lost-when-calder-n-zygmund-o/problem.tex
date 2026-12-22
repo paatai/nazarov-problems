@@ -38,8 +38,8 @@
 versions of it. (1) For the class of all Calder\'on--Zygmund operators nothing is lost: an inequality that depends only on $|f|$ and monotonically on $|Tf|$
 holds uniformly for all normalized operators if and only if it holds uniformly for all sparse operators (known in substance). (2) For the operators with
 $T1=T^*1=0$ and two weights there is a real loss: for one pair of weights all these operators, and all martingale transforms, satisfy the two-weight $L^2$ inequality with one
-constant, but a sparse operator does not. The loss is at most of order $r$ if consecutive cubes of the sparse family have ratio of sides at most $2^r$, and this order is attained.
-(3) For one weight $w$ the loss against the martingale transforms is at most $C(1+\log[w]_{A_2})$, and the logarithm is attained. (4) For one weight and the Hilbert transform alone the
+constant, but a sparse operator does not. If the operators are normalized by the Dini integral of the kernel, as usual, then the loss is at most of order $r$ for sparse families in which consecutive cubes have ratio of
+sides at most $2^r$, and this order is attained. (3) For one weight $w$ the loss against the martingale transforms is at most $C(1+\log[w]_{A_2})$, and the logarithm is attained. (4) For one weight and the Hilbert transform alone the
 loss is at most $C[w]_{A_2}^{1/4}$, and the exponent $\frac14$ is attained. Other single operators, exponents $p\ne2$ and matrix weights are not settled (see Section~\ref{sec:ours}).
 
 \section{Statement}
@@ -377,7 +377,8 @@ of weights for all operators with bounded $T1$ and all martingale transforms at 
 operators up to one logarithm, and not without it.
 
 Theorem~\ref{t:H} and Proposition~\ref{p:mod} are new as far as we can tell. The last step in the proof of Theorem~\ref{t:H}(a) is the argument of Hyt\"onen and P\'erez for mixed bounds
-\cite{HP13}, who also show that $[w]_{A_2}\le C\|H\|_{L^2(w)}$ is false \cite[(1.5)]{HP13}; inequalities close to \eqref{e:FW}, with an integral over $2I$, go back to Fujii \cite{Fu78}. The idea to put
+\cite{HP13}, who also show that $[w]_{A_2}\le C\|H\|_{L^2(w)}$ is false \cite[(1.5)]{HP13}; a form of \eqref{e:FW} with the integral of $|H(\sigma\mathbf 1_I)|$ over $2I$ on
+the right side is due to Fujii \cite{Fu78}, see \cite[Remark~2.3]{Tsu14}. The idea to put
 mass at the zeros of $H\gamma$ for a Cantor measure $\gamma$ is taken from \cite{LSU12,RS}. For $X=L^2(w)$ and $T=H$ Theorem~\ref{t:H} improves the general bound
 $\sup_{\mathcal S}\|\mathcal A_{\mathcal S}\|_{X\to X}\le C\|T\|_{X\to X}^2$ of \cite[Theorem~A]{Nie}.
 
@@ -397,7 +398,7 @@ all $\mathcal A_{\mathcal S}$.
 \noindent The proofs in this section were generated using Grok Bot using Grok Build.
 
 \smallskip
-\noindent Audit records: \texttt{targets/sparse-information-loss/AUDIT.md}; the same folder contains two complete proofs of the results.
+\noindent Audit records: \texttt{targets/sparse-information-loss/AUDIT.md}; the same folder contains complete proofs of all results.
 
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
 \bibitem{LN} A.~K. Lerner and F.~Nazarov, \emph{Intuitive dyadic calculus: the basics}, Expo.\ Math.\ \textbf{37} (2019), no.~3, 225--265; DOI 10.1016/j.exmath.2018.01.001; arXiv:1508.05639.
@@ -429,5 +430,6 @@ all $\mathcal A_{\mathcal S}$.
 \bibitem{Tre15} S.~Treil, \emph{A remark on two weight estimates for positive dyadic operators}, in: Operator-related function theory and time-frequency analysis, Abel Symp.\ \textbf{9}, Springer, 2015, pp.~185--195; DOI 10.1007/978-3-319-08557-9\_8; arXiv:1201.1455.
 \bibitem{HP13} T.~Hyt\"onen and C.~P\'erez, \emph{Sharp weighted bounds involving $A_\infty$}, Anal.\ PDE \textbf{6} (2013), no.~4, 777--818; DOI 10.2140/apde.2013.6.777; arXiv:1103.5562.
 \bibitem{Fu78} N.~Fujii, \emph{Weighted bounded mean oscillation and singular integrals}, Math.\ Japon.\ \textbf{22} (1977/78), no.~5, 529--534.
+\bibitem{Tsu14} Y.~Tsutsui, \emph{$A_\infty$ constants between BMO and weighted BMO}, Proc.\ Japan Acad.\ Ser.\ A Math.\ Sci.\ \textbf{90} (2014), no.~1, 11--14; DOI 10.3792/pjaa.90.11.
 \end{thebibliography}
 \end{document}

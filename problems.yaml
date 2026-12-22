@@ -3239,15 +3239,15 @@ problems:
   year: 2021
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — disproved: for every d ≥ 3 the boundary doubling index need not be bounded, neither for arbitrary nor for small Lipschitz constant, and not even in C¹ domains. For every d ≥ 3 and ε > 0 there are a function f ∈ C¹(ℝ^(d−1)) with f(0) = 0, ∇f(0) = 0 and |∇f| ≤ ε (for d = 3 smooth outside the origin) and a harmonic function h ≢ 0 in {|y| < 1, y_d > f(y′)}, continuous up to the boundary and zero on the graph of f, with doubling index N_h(0,r) → ∞ as r → 0. This h vanishes to infinite order at the boundary point 0, so strong unique continuation at boundary points fails for C¹ domains; this also answers a question of Gallegos (2023). What stays true: for d = 2 the index is bounded for every Lipschitz constant (conformal method, folklore-level), and in all dimensions it is bounded for C^{1,Dini} and for convex domains (known). No conflict with Tolsa''s theorem (2023) on sets of positive measure: in the examples the points of infinite order form a single point (d = 3) or a set of dimension d − 3. Complement, for C¹ domains whose normal has the modulus of continuity ω: at each boundary point the index is either bounded or larger than c/ω(128r) − C at all small scales r (the qualitative dichotomy is due to Kriventsov and Li; the rate is new as far as we can tell), and it is uniformly bounded if ∫_r^1 ω(t) dt/t − (1/C_*) log log(1/r) is not bounded below as r → 0, for example for ω(r) = ε/log(1/r) with small ε, so the Dini condition is not necessary (new as far as we can tell at the boundary; the interior analogue with the same borderline is due to Koch and Tataru, 2001). The counterexample is new as far as we can tell; its scheme is a boundary version of the examples of Pliś and Miller for operators with Hölder continuous coefficients. Older results of this project: the index is bounded for Lipschitz graph cones with Dini-flat sides and for stratified uniformly Dini-conical domains, for every Lipschitz constant, and at log-spiral vertices with moderate twist (paper final). Open: the sharp modulus of continuity for d ≥ 3, for example ω(r) = C/log(1/r) with large C; a quantitative bound in the plane; log-spiral vertices with large twist and log-periodic vertices'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — disproved: for every d ≥ 3 the boundary doubling index need not be bounded, neither for arbitrary nor for small Lipschitz constant, and not even in C¹ domains. For every d ≥ 3 and ε > 0 there are a function f ∈ C¹(ℝ^(d−1)) with f(0) = 0, ∇f(0) = 0 and |∇f| ≤ ε (for d = 3 smooth outside the origin) and a harmonic function h ≢ 0 in {|y| < 1, y_d > f(y′)}, continuous up to the boundary and zero on the graph of f, with doubling index N_h(0,r) → ∞ as r → 0. This h vanishes to infinite order at the boundary point 0, so strong unique continuation at boundary points fails for C¹ domains; this also answers a question of Gallegos (2023). What stays true: for d = 2 the index is bounded for every Lipschitz constant (conformal method, folklore-level), and in all dimensions it is bounded for C^{1,Dini} and for convex domains (known). No conflict with Tolsa''s theorem (2023) on sets of positive measure: in the examples the points of infinite order form a single point (d = 3) or a set of dimension d − 3. Complement, for C¹ domains whose normal has the modulus of continuity ω: at each boundary point the index is either bounded or larger than c/ω(128r) − C at all small scales r (the qualitative dichotomy is due to Kriventsov and Li; the rate is new as far as we can tell), and it is uniformly bounded if ∫_r^1 ω(t) dt/t − (1/C_*) log log(1/r) is not bounded below as r → 0, for example for ω(r) = ε/log(1/r) with small ε, so the Dini condition is not necessary (new as far as we can tell at the boundary; the interior analogue with the same borderline is due to Koch and Tataru, 2001). Second complement: in a C¹ domain the set of the boundary points near which h changes sign has upper Minkowski dimension at most d − 2; this is sharp, and it answers, for harmonic functions and C¹ domains, another question of Gallegos (2023), who proved the bound d − 1 − ε₁ with a small ε₁(d) > 0. All boundary points at which the doubling index is unbounded belong to this set. If the boundary is only Lipschitz with constant τ, the dimension is at most d − 2 + ε(d,τ), where ε(d,τ) → 0 as τ → 0. The second complement is new as far as we can tell; for functions with uniformly bounded index the bound d − 2 in C¹ domains follows in substance from work of Kenig and Zhao (2025) and of Jiang and Wang (2026), but the index need not be bounded. The counterexample is new as far as we can tell; its scheme is a boundary version of the examples of Pliś and Miller for operators with Hölder continuous coefficients. Older results of this project: the index is bounded for Lipschitz graph cones with Dini-flat sides and for stratified uniformly Dini-conical domains, for every Lipschitz constant, and at log-spiral vertices with moderate twist (paper final). Open: the sharp modulus of continuity for d ≥ 3, for example ω(r) = C/log(1/r) with large C; the bound d − 2 for Lipschitz domains with a fixed small constant; the largest dimension of the set of points with unbounded index in C¹ domains (between d − 3 and d − 2); a quantitative bound in the plane; log-spiral vertices with large twist and log-periodic vertices'
   openness_file: catalog/openness/C2_nodal.md
   status_refs:
   - label: D. Kriventsov, Z. Li, Rev. Mat. Iberoam. 41 (2025) — at conical boundary points the doubling index has a limit, possibly infinite; whether the value +∞ occurs was left open
     url: https://doi.org/10.4171/RMI/1513
     locator: Thm 1.3
-  - label: J. M. Gallegos, Calc. Var. Partial Differential Equations 62 (2023), 113 — asks whether points of infinite vanishing order can occur at a Lipschitz boundary on which the solution is zero
+  - label: J. M. Gallegos, Calc. Var. Partial Differential Equations 62 (2023), 113 — asks whether points of infinite vanishing order can occur at a Lipschitz boundary on which the solution is zero, and whether the boundary points near which it changes sign form a set of dimension at most d − 2; proves the bound d − 1 − ε₁ for small Lipschitz constant
     url: https://doi.org/10.1007/s00526-022-02426-x
-    locator: Section 1, “Further questions”
+    locator: Thm 1.1 and Section 1, “Further questions”
   - label: X. Tolsa, Comm. Pure Appl. Math. 76 (2023) — for C¹ domains and small Lipschitz constant the normal derivative of h ≢ 0 vanishes at most on a null set of the part of the boundary where h = 0; no bound for the frequency
     url: https://doi.org/10.1002/cpa.22025
     locator: Thm 1.1
@@ -3261,6 +3261,15 @@ problems:
     locator: Thm 1
   - label: K. Miller, Arch. Rational Mech. Anal. 54 (1974), after A. Pliś (1963) — failure of unique continuation in the interior for elliptic operators with Hölder continuous coefficients; the model for the construction
     url: https://doi.org/10.1007/BF00247634
+  - label: C. Kenig, Z. Zhao, Trans. Amer. Math. Soc. 378 (2025) — in C¹ domains h extends across the boundary as a solution of an equation with continuous coefficients
+    url: https://doi.org/10.1090/tran/9418
+    locator: Section 4
+  - label: W. Jiang, J. Wang, arXiv preprint (September 2026) — volume estimates for singular strata, for continuous coefficients and solutions with bounded doubling index
+    url: https://arxiv.org/abs/2609.17224
+    locator: Thm 4.8
+  - label: 'L. Teng, Z. Wang, J. Zhu, arXiv preprint (21 December 2026) — interior analogue of the main step of the second complement: nearly equal frequencies at the vertices of a nondegenerate simplex are impossible'
+    url: https://arxiv.org/abs/2612.35272
+    locator: Lemma 2
   target: lipschitz-cone-nodal-count
   progress: full
   result: disproved
@@ -3278,8 +3287,7 @@ problems:
   - Dini condition
   - modulus of continuity
   - counterexample
-  recorded: '2026-12-22 02:15 PT'
-  recorded_commit: 'a5bf5d07'
+  recorded: '2026-12-22 02:49 PT'
   paper: boundary-doubling-cones
 - id: N100
   slug: boundary-uniqueness-conjecture-lin-for-harmonic
@@ -3949,7 +3957,7 @@ problems:
   year: 2023
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: for the Steiner point s and the centroid c, sup ⟨s(K) − c(K), u⟩/w_K(u) = (d−1)/d in every dimension d ≥ 2, not attained, with thin wedges extremal (new as far as we can tell); for the Steiner point and the boundary centroid the sharp constant is 1/2 in the plane and lies in [(2d−3)/(2d−2), 1] for d ≥ 3; for bodies of revolution it is 1/2; for the mean width the sharp constant for |c(∂K) − c(K)| is D_d/γ_d (the lower bound unconditional, the upper bound for d ≥ 3 conditional on an unrefereed 2026 preprint; e.g. 2 − (2/3)√6 for d = 3) and grows like √d; open: the boundary-centroid constant for d ≥ 3, an unconditional mean-width constant, other pairs'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: sharp distances between centres of a convex body K in every dimension d ≥ 2. For the centroid g and every incentre i (centre of a largest inscribed ball): |⟨g − i, u⟩| < ((d−1)/d)·w_K(u) for every unit vector u, hence |g − i| < ((d−1)/d)·diam K, |g − i| < (2(d−1)/d)·R and |g − i| < ((d−1)/(dγ_d))·w̄(K), where R is the circumradius, w̄ the mean width and γ_d the mean width of a unit segment; all four constants are sharp (new as far as we can tell, also in the plane). For the circumcentre o: if K is invariant under a half-turn about a line, then |g − o| ≤ c_d·R with an explicit sharp constant c_d (c_2 = 0.4278…, c_3 = 0.5970…); for every K the distance from g to the flat spanned by contact points of the circumscribed ball whose convex hull contains o is at most c_d·R, also sharp; and |g − o| < √((d−1)/(d+1))·R for all K. For d = 2 the statements with c_d are contained in the theorem of Dutkevich and Scott; for d ≥ 3 they are new as far as we can tell. In dimension 3 the analogues of the planar extremal figures (the convex hull of a cap of the ball and two antipodal points) are not extremal. Incentre and circumcentre: |i − o| < R (elementary) and |i − o| < √((d−1)/(2d))·diam K (follows from an inequality of Dekster, 1985) are sharp in every dimension. Earlier results: for the Steiner point s, sup ⟨s(K) − g, u⟩/w_K(u) = (d−1)/d in every dimension, not attained (new as far as we can tell); for the Steiner point and the boundary centroid the sharp constant is 1/2 in the plane and lies in [(2d−3)/(2d−2), 1] for d ≥ 3; for bodies of revolution it is 1/2; for the mean width the sharp constant for |c(∂K) − c(K)| is D_d/γ_d (the lower bound unconditional, the upper bound for d ≥ 3 conditional on an unrefereed 2026 preprint). Open: whether |g − o| ≤ c_d·R for all convex bodies if d ≥ 3; the centroid and the circumcentre relative to the diameter for d ≥ 3 and to the mean width; the boundary centroid with the incentre or the circumcentre; the constant for the Steiner point and the boundary centroid for d ≥ 3; an unconditional mean-width constant for d ≥ 3'
   openness_file: catalog/openness/D_convex.md
   status_refs:
   - label: S. Myroshnychenko, D. Ryabogin, K. Tatarko, V. Yaskin, arXiv preprint (2026) — sharp constant D_d for width and diameter in all dimensions
@@ -3958,20 +3966,29 @@ problems:
   - label: Yu. G. Dutkevich, Math. Notes 19 (1976) — in the plane, the sharp bound for the distance between centroid and circumcentre in terms of the circumradius
     url: https://doi.org/10.1007/BF01098739
     locator: Thm 1
-  target: centers-mean-width
+  - label: B. V. Dekster, Israel J. Math. 50 (1985) — lower bound for the inradius in terms of the circumradius and the diameter; it bounds the distance between incentre and circumcentre by the diameter
+    url: https://doi.org/10.1007/BF02761397
+    locator: Lemma 1.3
+  papers:
+  - centers-mean-width
+  target: centroid-circumcentre
   progress: partial
   result: partial
-  short_title: Sharp distances between centres of convex bodies (Steiner point, centroids, mean width)
+  short_title: 'Sharp distances between the centroid, the incentre and the circumcentre of a convex body in every dimension (centroid–circumcentre: for bodies with a half-turn symmetry); Steiner point, mean width'
   keywords:
   - convex bodies
-  - Steiner point
   - centroid
+  - incentre
+  - circumcentre
+  - circumradius
+  - Steiner point
   - boundary centroid
+  - directional width
   - mean width
   - sharp constants
-  - wedges
-  recorded: '2026-12-07 09:48 PT'
-  recorded_commit: 'aaeca029'
+  - mixed volumes
+  - contact points
+  recorded: '2026-12-22 02:49 PT'
 - id: N122
   slug: the-blaschke-lebesgue-problem-in-dimensions-n-3
   title: the Blaschke–Lebesgue problem in dimensions n ≥ 3
@@ -4482,22 +4499,45 @@ problems:
   year: 1995
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (question open): C(1) = lim_{Δ↓1} C(Δ), so the question is equivalent to Nazarov''s constants staying bounded as Δ ↓ 1; C(Δ) ≤ 1/(2π) for Δ ∈ [1,2) (dilated near-extremizers of Hardy''s inequality; C_Z ≤ 1/π for integers; also 2/π² via arithmetic progressions); Nazarov''s diagonal-dominance step provably fails at Δ = 1 (bounded windows). Second pass: the inequality holds at Δ = 1 with an absolute constant for every 1-separated set made of two blocks, each in one coset of the integers (constant 1/313.5, uniform in shifts, sizes and sparsity), and every lattice run is protected against arbitrary other frequencies, so a union of k runs has constant at least 1/(260k) and a negative answer needs unboundedly many non-integer gaps (new as far as we can tell); third round: the inequality holds with an absolute constant whenever the fractional parts of the frequencies vary at most logarithmically in the rank (every
-    gap may be non-integer), slowly twisted segments are protected, so a negative answer needs unboundedly many fast twist changes (new as far as we can tell); paper final (version 3 with the third round)'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the inequality holds at Δ = 1, and on every interval [−L/2, L/2], L > 0, for all coefficients in a common half-plane, for arbitrary real frequencies λ_1 < … < λ_N (no separation needed): ∫_{−L/2}^{L/2} |Σ a_j e^{2πiλ_j t}| dt ≥ c₀ L Σ_j Re(ω̄a_j)/j whenever |ω| = 1 and Re(ω̄a_j) ≥ 0 for all j, with an absolute constant c₀ > 0; so ≥ c₀ L cos α Σ|a_j|/j if the arguments of the a_j lie in an arc of length 2α < π. In particular ∫_{−1/2}^{1/2} |Σ_{j≤N} e^{2πiλ_j t}| dt ≥ c₀ log N (Littlewood''s case a_j = 1); the minimum over 1-separated sets of N frequencies has exactly the order log N. The proof is Nazarov''s scheme (after McGehee, Pigno and Smith) with one essential change, a cutoff with nonnegative Fourier transform instead of a diagonally dominant matrix; complete on the sheet; new as far as we can tell. The result is partial because the question is printed for arbitrary complex coefficients (Russian original, p. 107). For them it remains open; it is equivalent to the case of real coefficients of both signs (this reduction checked by the hostile audit only). The cutoff method alone cannot settle it: for λ_j = j, a_j = ±|a_j| with alternating signs no cutoffs with uniform decay satisfy the condition the method needs. Earlier results for arbitrary coefficients (paper, version 3, written before the theorem above): C(1) = lim_{Δ↓1} C(Δ) for the best constants; C(Δ) ≤ 1/(2π) for Δ ∈ [1,2); Nazarov''s condition on the cutoff cannot be satisfied at Δ = 1; the inequality holds at Δ = 1 for two blocks, each in one coset of the integers (constant 1/313.5), for unions of k lattice runs (constant 1/(260.1k)), and for frequencies whose fractional parts vary at most logarithmically in the rank; so a negative answer needs frequency sets with unboundedly many fast changes of the fractional parts.'
+  openness_file: catalog/openness/E1_uncertainty.md
+  status_refs:
+  - label: F. L. Nazarov, Algebra i Analiz 7 (1995), no. 2, 106–120 (Russian original); the question is on p. 107
+    url: https://www.mathnet.ru/eng/aa550
+    locator: §1, p. 107
+  - label: P. Jaming, K. Kellay, C. Saba, Math. Ann. 389 (2024); explicit constants for long intervals, T = 1 called open
+    url: https://arxiv.org/abs/2303.10919
+    locator: Theorem 1.1 and the introduction
+  - label: P. Jaming, C. Saba, survey (2024); constants for 1 < T ≤ 2, the case T = 1 as an open question
+    url: https://arxiv.org/abs/2311.17714
+    locator: §4.2; §5, Question 2
+  - label: P. Jaming, K. Kellay, C. Saba, Y. Wang, J. Fourier Anal. Appl. 31 (2025); every T > 0 if the gaps tend to infinity
+    url: https://arxiv.org/abs/2409.07093
+    locator: Theorem 1.5
+  - label: M. Weber, Math. Inequal. Appl. 14 (2011); nonnegative coefficients, arbitrary real frequencies, even powers instead of the L¹ norm
+    url: https://arxiv.org/abs/0907.4767
+    locator: Theorem 1
+  - label: A. Bonami, Sz. Gy. Révész, C. R. Math. Acad. Sci. Paris 346 (2008); for nonnegative coefficients the L¹ norm on a short interval is not a fixed part of the norm on a longer one
+    url: https://arxiv.org/abs/0711.0676
+    locator: Theorem 5
+  papers:
+  - mps-inequality
+  target: mps-critical-length
   progress: partial
   result: partial
-  short_title: Littlewood-type L¹ inequality for 1-separated frequencies
+  short_title: 'McGehee–Pigno–Smith inequality for 1-separated real frequencies on an interval of length 1: true for coefficients in a half-plane (∫|Σe(λ_jt)| ≥ c log N); open for all complex coefficients'
   keywords:
   - exponential sums
   - Littlewood conjecture
+  - McGehee–Pigno–Smith inequality
   - L¹ norms
   - separated frequencies
+  - critical length
+  - nonnegative coefficients
+  - Hardy inequality
   - Ingham-type inequalities
   - sharp constants
-  openness_file: catalog/openness/E1_uncertainty.md
-  target: mps-inequality
-  recorded: 2026-12-06 06:33 PT
-  recorded_commit: a397360
+  recorded: '2026-12-22 02:49 PT'
 - id: N139
   slug: is-u-large-for-bessel-systems-with-j
   title: Is U(𝕋) large for Bessel systems with ∫|ψ_j| ≥ β?
@@ -6426,6 +6466,9 @@ problems:
   - label: G. Kun, arXiv:2106.02013 (preprint); asks for which groups every free p.m.p. ergodic action has measurable perfect matchings
     url: https://arxiv.org/abs/2106.02013
     locator: Question 5.1
+  - label: 'Z. Nie, preprint, version 2.0 (13 December 2026; unrefereed; automated assistance disclosed by the author); the answer to Kun''s question is no for free groups of finite rank at least 2: a free ergodic p.m.p. action whose Schreier graph has no measurable perfect matching'
+    url: https://ghoulrabbit.github.io/matchings-rotation-factors/
+    locator: Cor. 2.2
   papers:
   - fiid-perfect-matchings
   target: fiid-matching-exponential

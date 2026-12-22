@@ -99,6 +99,11 @@ C_{[-1,1]}(Q)=C_\pm(Q)=C^\R_{[-1,1]}(Q)=C^\R_\pm(Q)\qquad\text{and}\qquad C^*_{[
 \]
 \end{theorem}
 
+In terms of the norms of the operators $T_\eps$ from $L^1(\R,w)$ to $L^{1,\infty}(\R,w)$ the second part says that
+\[
+\sup_{[w]_{A_1}\le Q}\ \sup_{|\eps_J|\le1}\|T_\eps\|_{L^1(w)\to L^{1,\infty}(w)}=\sup_{[w]_{A_1}\le Q}\ \sup_{\eps_J=\pm1}\|T_\eps\|_{L^1(w)\to L^{1,\infty}(w)} .
+\]
+
 The last theorem concerns the Bellman functions of the two problems. Let $G_0=[0,\infty)$ or $G_0=\R\setminus(-1,1)$. For $x=(x_1,\dots,x_5)$ with
 \begin{equation}\label{eq:domain}
 x_3>|x_1|x_5,\qquad 0<x_5\le x_4\le Qx_5,
@@ -349,15 +354,15 @@ These points correspond to $(x,y)=(0,1)$ and $(0,-1)$. All sets and functions be
 \subsection{The functions \texorpdfstring{$V_J$}{V\_J}}
 A function on $\R^2$ is called \emph{biconcave} if it is concave in $p$ for every fixed $q$ and concave in $q$ for every fixed $p$. Since a locally concave function on a line is concave, biconcavity is a local property. A locally bounded biconcave function is continuous, because its difference quotients in $p$ and in $q$ are bounded on bounded sets.
 
-A node is called \emph{active} if it contains a leaf that belongs to $T$. We define continuous functions $V_J\colon\R^2\to\R$ by induction from the leaves to $I$. If $J$ is not active, let
+A node is called \emph{active} if it contains a leaf that belongs to $T$. We define functions $V_J\colon\R^2\to\R$ by induction from the leaves to $I$. If $J$ is not active, let
 \[
 V_J=-m_J|\xi| .
 \]
 If $J$ is active, let $\cG_J$ be the set of all biconcave functions $f\colon\R^2\to\R$ such that $f\ge-m_J|\xi|$ on $R$ and, if $J$ is not a leaf,
 \begin{equation}\label{eq:split}
-f(P)\ge\tfrac12\bigl(V_{J_+}(P_+)+V_{J_-}(P_-)\bigr)\quad\text{for all $P\in\R^2$ and all axis-parallel pairs $(P_+,P_-)$ with the midpoint $P$,}
+f\bigl(\tfrac12(P_++P_-)\bigr)\ge\tfrac12\bigl(V_{J_+}(P_+)+V_{J_-}(P_-)\bigr)\qquad\text{for all axis-parallel pairs }(P_+,P_-),
 \end{equation}
-and let $V_J(P)=\inf\{f(P):f\in\cG_J\}$. If $J$ is not a leaf, let $W_J(P)$ be the supremum of the right side of \eqref{eq:split} over all axis-parallel pairs with the midpoint $P$.
+and let $V_J(P)=\inf\{f(P):f\in\cG_J\}$. If $J$ is not a leaf, let $W_J(P)$ be the supremum of the right side of \eqref{eq:split} over all axis-parallel pairs with the midpoint $P$; so \eqref{eq:split} means that $f\ge W_J$.
 
 \begin{lemma}\label{lem:VJ}
 For every node $J$ the following holds.

@@ -40,7 +40,7 @@ So for the Hilbert transform on one weight the largest loss is exactly of the or
 
 **Section "Why 1/4 is natural".** Correct as a heuristic remark: ⟨σ⟩_I = 8^k((7/8)τ_k+S_{k+1}).
 
-**Credits.** Hytönen and Pérez, arXiv:1103.5562, Theorem 1.3 and (1.5), opened: inf_w‖T‖_{L²(w)}/[w]_{A₂} = 0 for every fixed T, "the 'reverse A₂ conjecture' … is false". The statement in Section 6 is correct. Fujii's paper was not accessible; secondary sources (for example Rev. Un. Mat. Argentina, DOI 10.33044/revuma.4355, Theorem 1.8 and its introduction) confirm that he characterizes A_∞ by Riesz transforms. Three searches (02:40–02:46 PT) for a lower bound of ‖H‖_{L²(w)} by A_∞ constants and for the exponents 3/2 and 1/4 found nothing.
+**Credits.** Hytönen and Pérez, arXiv:1103.5562, Theorem 1.3 and (1.5), opened: inf_w‖T‖_{L²(w)}/[w]_{A₂} = 0 for every fixed T, "the 'reverse A₂ conjecture' … is false". The statement in Section 6 is correct. Fujii's paper was not accessible; secondary sources (for example Rev. Un. Mat. Argentina, DOI 10.33044/revuma.4355, Theorem 1.8 and its introduction) confirm that he characterizes A_∞ by Riesz transforms; Y. Tsutsui, Proc. Japan Acad. 90 (2014), Remark 2.3 (opened), quotes [w]_{A_∞} ≈ sup_Qw(Q)^{-1}∫_{2Q}|R_j(w1_Q)|dx from it. The passage from 2Q to Q is the new point of Lemma S1. Three searches (02:40–02:46 PT) for a lower bound of ‖H‖_{L²(w)} by A_∞ constants and for the exponents 3/2 and 1/4 found nothing.
 
 ## 3. Remarks on constants (no correction)
 

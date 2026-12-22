@@ -75,7 +75,7 @@ h_ψ(t) = h_1(t) − t∫_0^t (w_ψ−w_1)(τ)τ^{−2}dτ. (2.1)
 
 Then h_ψ−th_ψ' = w_ψ, h_ψ ∈ C^∞, and h_ψ = h_1 for |t| ≤ t_0. For small ψ, m_ψ and w_ψ are positive, so h_ψ is the support function of a convex body K_ψ. **By Lemma 1, P_{K_ψ} = P_{K_1}.**
 
-*Directions with z ≤ z_0.* K_ψ and K_1 coincide in the slab x_1(−t_0) ≤ <X,e> ≤ x_1(t_0). Let z < z_0. The maximal section K_1∩H lies in the interior of the slab. For z ≥ ¼ this follows from T_±(z) < t_0. For z ≤ ¼ the maximal hyperplane of a body near the ball is near the centre; so |<v,u>| is small for the normals v at the points of ∂K_1∩H, and |<v,e>| ≤ √z + small ≤ ½ + small < ¾. By convexity K_ψ∩H' = K_1∩H' for H' = H and for all nearby parallel hyperplanes. So the volume for K_ψ has a local maximum at H, and this is global (Brunn). Hence M_{K_ψ} = M_{K_1} for z < z_0, and by continuity for z = z_0. We also see p_{K_ψ} = p_{K_1} on [¼,z_0].
+*Directions with z ≤ z_0.* K_ψ and K_1 coincide in the slab x_1(−t_0) ≤ <X,e> ≤ x_1(t_0). Let z < z_0. The maximal section K_1∩H lies in the interior of the slab. For z ≥ ¼ this follows from T_±(z) < t_0. For z ≤ ¼ the maximal hyperplane of a body near the ball is near the centre; so |<v,u>| is small for the normals v at the points of ∂K_1∩H, and |<v,e>| ≤ √z + small ≤ ½ + small < ¾. So K_ψ∩H' = K_1∩H' for H' = H and for all nearby parallel hyperplanes: K_ψ∩H' is convex, and its part in the slab is K_1∩H', which does not reach the boundary of the slab. So the volume for K_ψ has a local maximum at H, and this is global (Brunn). Hence M_{K_ψ} = M_{K_1} for z < z_0, and by continuity for z = z_0. We also see p_{K_ψ} = p_{K_1} on [¼,z_0].
 
 *Directions with z ≥ z_0.* Let 𝓜(ψ)(z) = J_ψ(z,p_{K_ψ}(z)) − J_1(z,p_{K_1}(z)) for z ∈ [z_0,1]. This function is C^∞ on [¼,1] and vanishes on [¼,z_0]. By Lemma 3, 𝓜(ψ)(1) = 0. So
 
@@ -131,7 +131,7 @@ k_±(z) = κ_±(z,z) > 0. 𝒦_ψU is a linear combination of ∫_{z_0}^zκ_±^�
 
 ## 5. First order at the ball
 
-Let h = 1+εa with a in a bounded set of odd polynomials of degree ≤ 9, and ψ = 0. For these bodies T_±(z), p_K(z), κ_±, κ̃_±, κ_±^♯, κ̃_±^♯ (for ¼ ≤ ζ ≤ z ≤ 1) are C^∞ functions of z, ζ, ε and the coefficients of a. If U vanishes on [¼,½+c], c > 0, then (3.2)–(4.2) hold with the lower limits t_0 and z_0 replaced by ¼, whether or not T_+ and T_− agree anywhere; we use 𝔉 and 𝒦 in this sense. At ε = 0: p_K = 0, T_± = √z, w = m = 1, κ_± = 1/(2√ζ), so κ_±^♯ = 0, ℓ_± = 0, 𝒦 = 0. Hence
+Let h = 1+εa with a in a bounded set of odd polynomials of degree ≤ 9, and ψ = 0. For these bodies T_±(z), p_K(z), κ_±, κ̃_±, κ_±^♯, κ̃_±^♯ (for ¼ ≤ ζ ≤ z ≤ 1) are C^∞ functions of z, ζ, ε and the coefficients of a. If U vanishes on [¼,½+c], c > 0, then (3.2)–(4.2) hold with the lower limits t_0 and z_0 replaced by ¼, whether or not T_+ and T_− agree anywhere; we use 𝔉 and 𝒦 in this sense. In this section and in 7.2 the base point of I and I^ν is 0; this makes no difference, because all functions to which they are applied vanish near [0,¼]. At ε = 0: p_K = 0, T_± = √z, w = m = 1, κ_± = 1/(2√ζ), so κ_±^♯ = 0, ℓ_± = 0, 𝒦 = 0. Hence
 
 **𝒦 = ε𝒦̂_ε with 𝒦̂_ε: C^0 → C^1 bounded uniformly in ε.** (5.0)
 
@@ -241,13 +241,13 @@ On (z_*,1] we have δ ≠ 0, so V ∈ C^1(z_*,1].
 
 ‖U‖_k ≤ C_k{‖F‖_k+(1+|ψ|_{k+r})(|c|+‖F‖_0)} for all k ≥ 0.
 
-*Proof.* We use (T0)–(T3) of 8.1. By 8.1, the C^k norms of Q, φ, T_±^{±1}, 1/k_− and of the kernels in 𝒦_ψ are ≤ C_k(1+|ψ|_{k+r}), and their C³ norms are bounded. We have U = Q·U∘φ+f, f = −((F−𝒦_ψU)/k_−)∘T_−^{−1}.
+*Proof.* We use (T0)–(T4) of 8.1. By 8.1, the C^k norms of Q, φ, T_±^{±1}, 1/k_− and of the kernels in 𝒦_ψ are ≤ C_k(1+|ψ|_{k+r}), and their C³ norms are bounded. We have U = Q·U∘φ+f, f = −((F−𝒦_ψU)/k_−)∘T_−^{−1}.
 
 *Equation for U^{(k)}.* Suppose U ∈ C^{k−1}, k ≥ 1. Then 𝒦_ψU ∈ C^k and ‖𝒦_ψU‖_k ≤ C_k(‖U‖_{k−1}+(1+|ψ|_{k+r})‖U‖_0), so f ∈ C^k. Formally
 
 U^{(k)} = M_kU^{(k)}∘φ+R_k, M_k = Q(φ')^k, R_k = f^{(k)}+Σ_{i<k}c_{k,i}U^{(i)}∘φ, (7.3)
 
-where c_{k,i} is a sum of terms const·Q^{(a)}φ^{(b_1)}⋯φ^{(b_i)}, a+Σb_l = k, b_l ≥ 1. By interpolation ‖c_{k,i}‖_0 ≤ C(1+|ψ|_{k−i+r}). The points (k−i,i), 0 ≤ i ≤ k−1, lie on the segment from (k,0) to (1,k−1); so, again by interpolation, |ψ|_{k−i+r}‖U‖_i ≤ C(|ψ|_{k+r}‖U‖_0+|ψ|_{1+r}‖U‖_{k−1}). Hence
+where c_{k,i} is a sum of terms const·Q^{(a)}φ^{(b_1)}⋯φ^{(b_i)}, a+Σb_l = k, b_l ≥ 1. By (T0) ‖c_{k,i}‖_0 ≤ C(1+|ψ|_{k−i+r}). The points (k−i,i), 0 ≤ i ≤ k−1, lie on the segment from (k,0) to (1,k−1); so by (T4) |ψ|_{k−i+r}‖U‖_i ≤ C(|ψ|_{k+r}‖U‖_0+|ψ|_{1+r}‖U‖_{k−1}). The mixed terms in ‖f‖_k are treated in the same way. Hence
 
 ‖R_k‖_0 ≤ C_k{‖F‖_k+‖U‖_{k−1}+(1+|ψ|_{k+r})(‖U‖_0+‖F‖_0)}. (7.4)
 
@@ -263,12 +263,13 @@ where c_{k,i} is a sum of terms const·Q^{(a)}φ^{(b_1)}⋯φ^{(b_i)}, a+Σb_l =
 (T0) ‖f‖_j ≤ C‖f‖_i^{1−s}‖f‖_k^s for j = (1−s)i+sk;
 (T1) ‖fg‖_k ≤ C_k(‖f‖_k‖g‖_0+‖f‖_0‖g‖_k);
 (T2) ‖Φ∘f‖_k ≤ C_k(1+‖f‖_k), Φ smooth near the range of f, ‖f‖_0 ≤ C;
-(T3) ‖f∘G‖_k ≤ C_k(‖f‖_k+‖f‖_1‖G‖_k), k ≥ 1, ‖G‖_1 ≤ C.
+(T3) ‖f∘G‖_k ≤ C_k(‖f‖_k+‖f‖_1‖G‖_k), k ≥ 1, ‖G‖_1 ≤ C;
+(T4) ‖f‖_i‖g‖_j ≤ C(‖f‖_{i_0}‖g‖_{j_0}+‖f‖_{i_1}‖g‖_{j_1}) if (i,j) lies on the segment from (i_0,j_0) to (i_1,j_1) (this follows from (T0) and Young's inequality).
 
 Call a map u ↦ Φ(u) from a ball {u ∈ E: |u|_{r_0} < δ_0} to C^∞(X) tame if it has two directional derivatives and for some r and all k
 ‖Φ(u)‖_k ≤ C_k(1+|u|_{k+r}), ‖Φ'(u)v‖_k ≤ C_k(|v|_{k+r}+|u|_{k+r}|v|_r), ‖Φ''(u)(v,v)‖_k ≤ C_k(|v|_{k+r}|v|_r+|u|_{k+r}|v|_r²).
 
-(After an increase of r_0, r we may assume r ≤ r_0 and use the bound |u|_r ≤ C.) By the chain rule and (T0)–(T3), tame maps are closed under: sums, products, division by functions ≥ c > 0, superposition with smooth functions; differentiation in the variables of X; integration in one variable, also against (1−y²)^{ν−1}dy or θ^{ν−1}(1−θ)^{ν⁺−ν−1}dθ; divided differences (they are integrals of derivatives); composition Φ_1(u)∘Φ_2(u), where the first derivative is Φ_1'(u)v∘Φ_2+(∇Φ_1∘Φ_2)·Φ_2'(u)v; and solutions s = s(u)(y) of scalar equations Φ(u)(y,s) = 0 with |∂_sΦ| ≥ c. For the last point, ∂_ys = −∂_yΦ/∂_sΦ at (y,s(y)), so (T1)–(T3) give ‖s‖_{k+1} ≤ C_k(1+‖Φ‖_{k+1}+‖Φ‖_2‖s‖_k) and induction applies; the derivative is s'v = −(Φ'(u)v)(y,s)/∂_sΦ(y,s), a composition of the previous type, and one more differentiation gives s''.
+(After an increase of r_0, r we may assume r ≤ r_0 and use the bound |u|_r ≤ C.) By the chain rule and (T0)–(T4), tame maps are closed under: sums, products, division by functions ≥ c > 0, superposition with smooth functions; differentiation in the variables of X; integration in one variable, also against (1−y²)^{ν−1}dy or θ^{ν−1}(1−θ)^{ν⁺−ν−1}dθ; divided differences (they are integrals of derivatives); composition Φ_1(u)∘Φ_2(u), where the first derivative is Φ_1'(u)v∘Φ_2+(∇Φ_1∘Φ_2)·Φ_2'(u)v; and solutions s = s(u)(y) of scalar equations Φ(u)(y,s) = 0 with |∂_sΦ| ≥ c. For the last point, ∂_ys = −∂_yΦ/∂_sΦ at (y,s(y)), so (T1)–(T3) give ‖s‖_{k+1} ≤ C_k(1+‖Φ‖_{k+1}+‖Φ‖_2‖s‖_k) and induction applies; the derivative is s'v = −(Φ'(u)v)(y,s)/∂_sΦ(y,s), a composition of the previous type, and one more differentiation gives s''.
 
 In this way we obtain from ψ, in this order: ψ̄, w_ψ, h_ψ, x_ψ, m_ψ; Γ(t;z,p) and Z(t,p); T_±(z,p); Γ_0; J and Ξ by (1.5); p_{K_ψ}(z) from Ξ = 0; 𝓜(ψ); T_±(z), T_±^{−1}; Δ_±, κ_±, κ̃_±, κ_±^♯, κ̃_±^♯, k_±, Q, φ. (Here ‖ψ̄‖_{C^k[−1,1]} = |ψ|_k, because ψ is flat at t_0.) So all these maps are tame. In particular the map
 
@@ -298,7 +299,7 @@ Let N = 20r+5. There is y_0 > 0 such that for every y ∈ G with ‖y‖_N ≤ y
 
 |u_j|_k+‖y‖_k = A_j ≤ C_k''‖y‖_kθ_j^{λ}. (8.2)
 
-*The new error.* e_{j+1} = 𝓝'(u_j)(1−S_{θ_j})𝒱(u_j)e_j−{𝓝(u_j+v_j)−𝓝(u_j)−𝓝'(u_j)v_j}. By (i), 8.3 and (8.2) with k = N, the norm ‖·‖_r of the first term is ≤ C|(1−S_{θ_j})𝒱(u_j)e_j|_{2r} ≤ Cθ_j^{−(N−4r)}|𝒱(u_j)e_j|_{N−2r} ≤ Cϱθ_j^{λ−N+4r}. Next, |v_j|_{2r} ≤ Cθ_j^{2r}|𝒱(u_j)e_j|_0 ≤ Cθ_j^{2r}‖e_j‖_r ≤ Cϱθ_j^{2r−μ}. So by (ii) the second term is ≤ Cϱ²θ_j^{4r−2μ}. Now λ−N+4r = −12r−4 = −3μ/2−1 and 4r−2μ = −12r−4 = −3μ/2−1. Hence ‖e_{j+1}‖_r ≤ 2Cϱθ_j^{−1}θ_j^{−3μ/2} ≤ ϱθ_{j+1}^{−μ} if θ_0 ≥ 2C. Fix such a θ_0. Finally |u_{j+1}|_{2r} ≤ Σ_{i≤j}|v_i|_{2r} ≤ C'ϱ ≤ ½δ_0 if ϱ_0 is small.
+*The new error.* e_{j+1} = 𝓝'(u_j)(1−S_{θ_j})𝒱(u_j)e_j−{𝓝(u_j+v_j)−𝓝(u_j)−𝓝'(u_j)v_j}. By (i), 8.3 and (8.2) with k = N, the norm ‖·‖_r of the first term is ≤ C|(1−S_{θ_j})𝒱(u_j)e_j|_{2r} ≤ Cθ_j^{−(N−4r)}|𝒱(u_j)e_j|_{N−2r} ≤ Cϱθ_j^{λ−N+4r}. Next, |v_j|_{2r} ≤ Cθ_j^{2r}|𝒱(u_j)e_j|_0 ≤ Cθ_j^{2r}‖e_j‖_r ≤ Cϱθ_j^{2r−μ}. So by (ii) the second term is ≤ Cϱ²θ_j^{4r−2μ}. Now λ−N+4r = −12r−4 = −3μ/2−1 and 4r−2μ = −12r−4 = −3μ/2−1. Hence ‖e_{j+1}‖_r ≤ 2Cϱθ_j^{−1}θ_j^{−3μ/2} ≤ ϱθ_{j+1}^{−μ} if θ_0 ≥ 2C. Fix such a θ_0. Finally |u_{j+1}|_{2r} ≤ Σ_{i≤j}|v_i|_{2r} ≤ C'ϱ ≤ ½δ_0 if ϱ_0 is small. (Then also |u_j+sv_j|_{r} ≤ C'ϱ < δ_0 for 0 ≤ s ≤ 1, so (ii) could be applied.)
 
 *Convergence.* Let k ≥ 2r. Interpolate between |v_j|_{2r} ≤ Cϱθ_j^{−6r−2} and |v_j|_{N'} ≤ C‖y‖_{N'}θ_j^{6r+1}. For N' large the exponent of θ_j is < −1. So Σ_j|v_j|_k converges, and the sum tends to 0 for y → 0 in G. The limit u of u_j lies in E, |u|_{2r} ≤ ½δ_0, and 𝓝(u) = lim(y−e_j) = y. ∎
 
@@ -316,7 +317,7 @@ B_d(a,b) = 0 for all u ⟺ I^ν(αV') = ᾱI^νV' ⟺ 𝓛V = 0 ⟺ δV' = νᾱ
 
 ## 10. What is used from outside
 
-Cauchy's projection formula; Brunn's theorem; the second order expansion of volume in the support function; stability of the Fredholm index under compact perturbations; Arzelà–Ascoli; the implicit function theorem; the classical estimates (T0)–(T3). The inverse function theorem of Nash and Moser is not quoted, since the version that is needed is proved in 8.4. (I wanted to compare it with Hamilton, Bull. AMS 7 (1982), but could not open the paper: both hosts refused automated access.)
+Cauchy's projection formula; Brunn's theorem; the second order expansion of volume in the support function; stability of the Fredholm index under compact perturbations; Arzelà–Ascoli; the implicit function theorem; the classical estimates (T0)–(T4). The inverse function theorem of Nash and Moser is not quoted, since the version that is needed is proved in 8.4. (I wanted to compare it with Hamilton, Bull. AMS 7 (1982), but could not open the paper: both hosts refused automated access.)
 
 ## 11. Numerical tests
 
@@ -326,20 +327,21 @@ Own programs in `code_blind_A/`, with their output in the `.txt` files. The proo
 |---|---|---|
 | `t1_linear.py` | Theorem 2: 𝒜(αβ) = 𝒜α·𝒜β for the flat solution, by quadrature, d = 3, 5, 6, 7 | relative error at most 6·10^{−10} (d = 3), 3·10^{−14} (d = 5, 6, 7) |
 | `t5_symbols.py` | Lemma 9 by computer algebra; (5.3) and p_K = εᾱ+O(ε²) against the exact body, d = 3, 5, 6, 8 | confirmed; error/ε² stays bounded |
-| `t2_double_zero.py` | Lemma 11: exact double zero by a small change ϑ of the coefficient of t³ | found (d = 3: ϑ = −5·10^{−5}) |
-| `t3_nonlinear.py` | Lemma 5 against finite differences of the exact section function, d = 3 | difference 5·10^{−6} of 1.3·10^{−2} |
-| `t4_adapted.py` | singular values of 𝓜'(0) in the basis exp(−C/τ)τ^γ·(polynomials), τ = t−t_0, C predicted from k_±, T_± | exactly one tiny value: 4·10^{−9}, the next is 4·10^{−3} (d = 3); 5·10^{−8} and 1·10^{−4} (d = 5) |
+| `t2_double_zero.py` | Lemma 11: exact double zero by a small change ϑ of the coefficient of t³, d = 3, 5 | found (d = 3: ϑ = −5·10^{−5}) |
+| `t3_linearisation.py` | Lemma 5 against finite differences of the exact section function, d = 3, 5, 6 | relative difference 10^{−8} (d = 3), 10^{−4} (d = 5, 6; rounding) |
+| `t4_kernel.py` | singular values of 𝓜'(0) in the basis exp(−C/τ)τ^γ·(12 polynomials), τ = t−t_0, C predicted from k_±, T_± | exactly one tiny value: 4·10^{−9}, the next is 4·10^{−3} (d = 3); 8·10^{−8} and 1·10^{−4} (d = 5); 1·10^{−8} and 3·10^{−5} (d = 7) |
+| `t7_bruteforce.py` | independent program for M and P in R³: boundary points from the support function only, areas by the trapezoidal rule, maximum over the position of the plane; tested on ellipsoids of revolution | error ≤ 2·10^{−15} |
 | `t6_conditions.py` | (C1)–(C3) and Lemmas 11, 12 for explicit bodies with max|εa| = 0.06, d = 3, 5, 6, 7, 9, 11 | all hold |
 | `t8_series.py` | **nonlinear problem, d = 3**: ψ_c = cψ_1+c²ψ_2+c³ψ_3, defect max_z|𝓜(ψ_c)| of the partial sums for c = 1, 2, 4·10^{−6} | 6.8c², (4.5 to 5.9)·10^5c³, (7.7 to 8.7)·10^{10}c⁴, as it must be if the family exists |
-| `t8_series.py`, `t7_pair.py` | the same pair with a brute force program: boundary points from the support function only, areas by the trapezoidal rule, maximum over the position of the plane; six directions, c = 3·10^{−6} | |M_{K_2}−M_{K_1}| ≤ 2.4·10^{−12}, against up to 2.3·10^{−9} for another flat ψ of the same size; |P_{K_2}−P_{K_1}| ≤ 5·10^{−16}. All radii of curvature are ≥ 0.18 |
+| `t8_series.py` | the same pair with the program `t7_bruteforce.py`; six directions, c = 3·10^{−6} | |M_{K_2}−M_{K_1}| ≤ 2.4·10^{−12}, against up to 2.3·10^{−9} for another flat ψ of the same size; |P_{K_2}−P_{K_1}| ≤ 5·10^{−16}. All radii of curvature are ≥ 0.18 |
 
-The example with d = 3 is K_1 with (q_0,q_1) = (1,−1.05), z_* = 0.7, max|εa| = 0.17. It is not in the perturbative range of the proof (z_* near 1, ε small), so the phenomenon is more robust than the proof. For this body the usable range of c is small (about 10^{−5}), because ψ_2 is of size 10^5ψ_1².
+The example with d = 3 is K_1 with (q_0,q_1) = (1,−1.05), z_* = 0.7, max|εa| = 0.17. It is not in the perturbative range of the proof (z_* near 1, ε small), so the phenomenon is more robust than the proof. For this body the usable range of c is small (about 10^{−5}), because max|ψ_2| ≈ 10^5max|ψ_1|.
 
 ## 12. Special cases and remarks
 
 - **d = 4.** Here ν = 1 and (z^{1/2}𝒜f)' = ½z^{−1/2}f, so 2z(𝒜f)' = f−𝒜f. Hence ᾱ' = δ/(2z), S_1 = S_2 = 0, and (C2) fails at z_*. Moreover B_4(a,b) = 0 for all u is equivalent to (α−𝒜α)(β−𝒜β) = 0: put D = 𝒜(αβ)−𝒜α𝒜β; then 2zD'+D = (α−𝒜α)(β−𝒜β). If a is a non-linear polynomial, then β = 𝒜β on a dense set, so 𝒜β is constant and b is linear. So the analogue of Theorem 2 is false for d = 4.
-- **Degree.** S_1 = n(n−3)(n+1)/((n−1)(n+3)(n²+7n+15)) with n = d−1. For d ≥ 5, S_1 > 0 and q_1 = 0, q_0 = −1 (degree 7) already gives (C1) and ᾱ_*'(1) < 0. For d = 3, S_1 < 0, so with degree 7 the signs of δ'' and ᾱ' at z_* are opposite, the exponential 𝓔 grows at z_*, and there is no flat solution. This explains the degree 9 in the statement.
-- **Trivial solutions.** b = t gives V = √z, which solves the linearized equation for every a (translations) but does not vanish near z_*.
+- **Degree.** S_1 = n(n−3)(n+1)/((n−1)(n+3)(n²+7n+15)) with n = d−1. For d ≥ 5, S_1 > 0 and q_1 = 0, q_0 = −1 (degree 7) already gives (C1) and ᾱ_*'(1) < 0. For d = 3, S_1 < 0, so with degree 7 the signs of δ'' and ᾱ' at z_* are opposite, the function 𝓔 is unbounded at z_*, and a solution that vanishes for z ≤ z_* must vanish (|V(z)| ≤ C(z−z_*)sup_{[z_*,z]}|V|). This explains the degree 9 in the statement.
+- **Trivial solutions.** b = t gives V = √z, which solves the linearized equation for every a (translations) but does not vanish near z_*. This is also a check of Lemma 5: for g = t the integral is N = −½∫Γ^{ν−1}(r²)'dt, and ∫Γ^{ν−1}Γ'dt = 0 gives N = −((1−z)/z)Ξ = 0, as it must be.
 - **The pole.** Near t = 1, 1−Z = r²/ρ² gives T_±'(1) = (x−p)²/(2w²) at t = ±1, and with m = w there k_±(1) = 2^{ν−1}(T_±'(1))^ν. So Q(1) = φ'(1)^ν < 1. The functional equation without the smoothing terms has therefore only the zero solution in Y. The deformation exists because of 𝒦_ψ and (4.3). An argument that drops the smoothing terms near the pole would be wrong.
 
 **Where an error would be most likely, and why there is none.**
@@ -348,3 +350,14 @@ The example with d = 3 is K_1 with (q_0,q_1) = (1,−1.05), z_* = 0.7, max|εa| 
 3. *Smoothness at the pole.* T_±(z) and all kernels are C^∞ up to z = 1, because Z(±1,p) = 1 for all p and ∂_tZ ≠ 0 there.
 4. *Loss of derivatives.* The multipliers Q(φ')^k may exceed 1 on a middle interval for large k, but every orbit passes this interval in a bounded number of steps.
 5. *Directions with z ≤ z_0.* There K_2 and K_1 have literally the same maximal sections, because these lie in the slab where the bodies coincide.
+
+## 13. Literature (searched after 02:45 PT, when two complete versions of the proof were saved)
+
+- Nazarov, Ryabogin, Zvavitch, *Non-uniqueness of convex bodies with prescribed volumes of sections and projections*, Mathematika 59 (2013), 213–221 (arXiv:1112.3976): for even d ≥ 4 there are two essentially different bodies of revolution with equal central sections, equal maximal sections and equal projections. This settles Bonnesen's question for even d. Theorem 1 above is new for odd d; for even d ≥ 6 it is a different construction (without the statement on central sections).
+- Nazarov, Ryabogin, Zvavitch, J. Amer. Math. Soc. 27 (2014), 43–68 (arXiv:1201.0393): a non-ball with constant M for every d ≥ 3. Projections are not controlled there.
+- Alfonseca, Nazarov, Ryabogin, Yaskin, survey *Analysis and geometry near the unit ball*: "The case of odd dimensions still remains open as far as we know"; Bonnesen's question in R³ is their Problem 2, and they say that they do not know the answer even in a small neighbourhood of the unit ball. Theorem 1 answers it in every neighbourhood of the ball.
+- Gardner, *Geometric Tomography, second edition, corrections and update*, version 3.0 of 14 September 2026: for Problem 8.9 (i) only the result for even n is reported.
+
+**Verdict:** I found no earlier answer for odd d. The other question of Bonnesen (is a body with constant M and constant P a ball?) is not touched by the claims.
+
+**Disclosure.** At 02:48 PT one search result showed a few lines from an older public copy of this repository: a catalogue row on N109 with a summary of partial uniqueness results and the words "still open". I did not open the page and stopped this line of search. Nothing from it is used here; the proof had been complete and saved since 02:17 PT.

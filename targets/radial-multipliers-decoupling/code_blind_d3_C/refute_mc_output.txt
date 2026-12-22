@@ -67,3 +67,4 @@ bundle     extra=9 s=1.0 p=1.300 N=  32 #P=  288 L=   32.0  ratio(c=1)=  0.291+-
 bundle     extra=9 s=1.0 p=1.300 N= 128 #P= 1152 L=  128.0  ratio(c=1)=  0.265+-0.003  ratio(signs)=  0.318+-0.002
 bundle     extra=9 s=1.0 p=1.300 N= 512 #P= 4608 L=  512.0  ratio(c=1)=  0.255+-0.003  ratio(signs)=  0.316+-0.002
 bundle     extra=25 s=1.0 p=1.300 N=   8 #P=  200 L=   10.0  ratio(c=1)=  0.243+-0.002  ratio(signs)=  0.259+-0.001
+bundle     extra=25 s=1.0 p=1.300 N=  32 #P=  800 L=   32.0  ratio(c=1)=  0.181+-0.002  ratio(signs)=  0.228+-0.001
