@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # L^p Poincaré inequalities on the discrete cube for 1 ≤ p ≤ 4/3: the bound (2/π)^{(4−3p)/2} (problem N207)
 
-Constructor A. Written on Monday 21 December 2026, 22:28 PT – 22:50 PT.
+Constructor A. Monday 21 December 2026; written from 22:24 PT on, last revision 22:40 PT.
 
 **Status: PROVED** (complete proof of the inequality and of both inputs; to be audited). For 1 ≤ p ≤ 4/3, all n and all real f on {−1,1}^n: E|f|^p − |E f|^p ≤ (π/2)^{(4−3p)/2}E|∇f|^p. So (2/π)^{(4−3p)/2} ≤ c_p ≤ T_p ≤ 1, with the correct values √(2/π) at p = 1 and 1 at p = 4/3. The exact values of c_p and T_p for 1 < p < 4/3 remain open. One step is a polynomial identity in seven variables, checked in exact rational arithmetic (0.2 seconds).
 
@@ -94,7 +94,7 @@ The numerator is h(z)−h(−z) with h(z) = (1+z)²e^{−u(1−z)/(1+z)}, so it 
 
 For fixed r put 𝒢(z) = ∏_jF_{l_jr}(z), a bounded holomorphic function on 𝔻, continuous up to the unit circle except at ±1. The mean value property on circles of radius R < 1 and dominated convergence for R → 1 give
   ∏_j(1+l_jr)e^{−l_jr} = 𝒢(0) = (1/2π)∫_{−π}^{π}𝒢(e^{iθ})dθ = (1/π)∫_0^πRe 𝒢(e^{iθ})dθ = (2/π)∫_0^{π/2}Re∏_jΦ_{l_jr}(α)dα.
-Inserting this in (2.8) gives the equality in (2.7). For the inequality: κ(u) = log(1+u)−u+u²/2 has κ(0) = 0 and κ′(u) = u²/(1+u) ≥ 0, so (1+u)e^{−u} ≥ e^{−u²/2} for u ≥ 0. Hence
+Inserting this in (2.8) gives the equality in (2.7). For the inequality: the function u ↦ log(1+u)−u+u²/2 vanishes at u = 0 and has the derivative u²/(1+u) ≥ 0, so (1+u)e^{−u} ≥ e^{−u²/2} for u ≥ 0. Hence
   J(l) ≤ ∫_0^∞(1−e^{−|l|²r²/2})dr/r² = |l|∫_0^∞(1−e^{−s²/2})ds/s² = |l|∫_0^∞e^{−s²/2}ds = √(π/2)|l|
 (integration by parts; for l = 0 everything is 0). Steps 2 and 3 give (2.2). ∎(Theorem 1)
 
@@ -110,8 +110,8 @@ where both sums are over all ordered quadruples of subsets of {1,…,n} with A+B
   X(A,B,C,D) = 3𝐰(A)𝐰(B)𝐰(C)𝐰(D)−|A∩B||C∩D|−|A∩C||B∩D|−|A∩D||B∩C|, s = |A|+|B|+|C|+|D|.
 The quadruple of four empty sets contributes m⁴ to E g⁴ and 0 to E|b|⁴. So, with Σ′ the sum over all quadruples as above except (∅,∅,∅,∅),
   F(g) := E g⁴−(E g)⁴−E|Tg|⁴ = ⅓Σ′X(A,B,C,D)v_Av_Bv_Cv_D. (3.1)
-Replacing g by P_tg multiplies v_S by e^{−t|S|}. So for φ(t) = F(P_tg)
-  −¼φ′(0)+4φ(0) = ⅓Σ′(s/4+4)X(A,B,C,D)v_Av_Bv_Cv_D. (3.2)
+Replacing g by P_tg multiplies v_S by e^{−t|S|}. So for 𝓕(t) = F(P_tg)
+  −¼𝓕′(0)+4𝓕(0) = ⅓Σ′(s/4+4)X(A,B,C,D)v_Av_Bv_Cv_D. (3.2)
 *We shall show that (3.2) is a sum of squares.*
 
 **3.2 The certificate.** To every unordered pair {A,B} of finite sets we attach vectors φ_{β,I}(A,B); β is one of ten names and I a tuple of distinct integers. Put a = |A|, b = |B|, p = |A∩B|, U = A+B. For i ∈ U let o(i) be the cardinality of that one of the sets A, B which does not contain i. Two elements of U are *together* if they lie in the same one of the sets A∖B, B∖A, and *apart* otherwise. All vectors that are not listed are 0.
@@ -146,7 +146,7 @@ For sets with A+B = C+D let
   K(A,B;C,D) = Σ_βΣ_I⟨φ_{β,I}(A,B), G_βφ_{β,I}(C,D)⟩.
 
 **Proposition.** *For every g: Ω → ℝ*
-  −¼φ′(0)+4φ(0) = Σ_{U⊂{1,…,n}}Σ_βΣ_I⟨Φ_{β,I,U}, G_βΦ_{β,I,U}⟩ ≥ 0, Φ_{β,I,U} = Σ_{(A,B): A+B=U}v_Av_Bφ_{β,I}(A,B) (3.4)
+  −¼𝓕′(0)+4𝓕(0) = Σ_{U⊂{1,…,n}}Σ_βΣ_I⟨Φ_{β,I,U}, G_βΦ_{β,I,U}⟩ ≥ 0, Φ_{β,I,U} = Σ_{(A,B): A+B=U}v_Av_Bφ_{β,I}(A,B) (3.4)
 *(ordered pairs (A,B)).* This follows from the next lemma.
 
 **Lemma 3.1.** *For all finite sets A, B, C, D with A+B+C+D = ∅, not all four empty,*
@@ -173,7 +173,7 @@ and K(∅,C;B,D), K(∅,D;B,C) by renaming. Again both sides of (3.5) are the sa
 
 *(d)* Three empty sets are impossible. ∎(Lemma 3.1)
 
-**3.4 End of the proof of Theorem 2.** (3.4) holds for every g, in particular for P_tg instead of g; so −¼φ′(t)+4φ(t) ≥ 0 for all t ≥ 0. Hence (e^{−16t}φ(t))′ = −4e^{−16t}(−¼φ′(t)+4φ(t)) ≤ 0. φ is bounded on [0,∞) by (3.1). So F(g) = φ(0) ≥ lim_{t→∞}e^{−16t}φ(t) = 0. ∎(Theorem 2)
+**3.4 End of the proof of Theorem 2.** (3.4) holds for every g, in particular for P_tg instead of g; so −¼𝓕′(t)+4𝓕(t) ≥ 0 for all t ≥ 0 (the semigroup property P_{t+t′} = P_tP_{t′} shows that the derivative of t′ ↦ F(P_{t′}P_tg) at t′ = 0 is 𝓕′(t)). Hence (e^{−16t}𝓕(t))′ = −4e^{−16t}(−¼𝓕′(t)+4𝓕(t)) ≤ 0. 𝓕 is bounded on [0,∞), because by (3.1) it is a finite linear combination of the functions e^{−ts}, s ≥ 0. So F(g) = 𝓕(0) ≥ lim_{t→∞}e^{−16t}𝓕(t) = 0. ∎(Theorem 2)
 
 ---
 
@@ -214,8 +214,8 @@ Finally γp = (q−4)p/q = (q−4)(p−1) = p−4(p−1) = 4−3p, since q(p−1
 
 1. *n = 1.* f = α+βx: E|f|^p−|α|^p ≤ |β|^p for 1 ≤ p ≤ 2 is stronger than Theorem 3; for g = α+βx, Tg = β and Theorem 2 is α⁴+β⁴ ≤ α⁴+6α²β²+β⁴.
 2. *Functions with values where f = 0 or g = 0:* ψ is defined as 0 there; nothing is divided by f.
-3. *Theorem 1, l = (1,…,1)/√n:* (2.7) gives J(l) = ∫_0^∞(1−(1+r/√n)^ne^{−r√n})dr/r², which increases to √(π/2) = 1.2533…: values 1 (n = 1), 1.0607 (n = 2), 1.0906 (n = 3). For n = 1, J(1) = ∫_0^∞(1−(1+r)e^{−r})dr/r² = 1, and indeed |Tg| = |β| ≤ max|α±β|.
-4. *Exponents:* the function p ↦ (2/π)^{(4−3p)/2} increases from 0.7979 at p = 1 to 1 at p = 4/3; at p = 1.1 it is 0.854, at p = 1.2 it is 0.914. No contradiction with the known fact T_p < 1 for 1 ≤ p ≤ 1.1122 (there the test function gives values above our bound).
+3. *Theorem 1, l = (1,…,1)/√n:* (2.7) gives J(l) = ∫_0^∞(1−(1+r/√n)^ne^{−r√n})dr/r², which tends to √(π/2) = 1.2533… as n → ∞; values 1 (n = 1), 1.0607 (n = 2), 1.0906 (n = 3). For n = 1, J(1) = ∫_0^∞(1−(1+r)e^{−r})dr/r² = 1, and indeed |Tg| = |β| ≤ max|α±β|.
+4. *Exponents:* the function p ↦ (2/π)^{(4−3p)/2} increases from 0.7979 at p = 1 to 1 at p = 4/3; at p = 1.1 it is 0.854, at p = 1.2 it is 0.914. This is consistent with item (4) of the sheet (T_p < 1 for 1 ≤ p ≤ 1.1122).
 5. *Code* (`code_A/`): `verify_polynomials.py` (output `verify_polynomials.out`): positivity of the ten matrices by Sylvester's criterion and the polynomial identity (3.5) in the cases (a), (b), (c), with integers and rational numbers only. `verify_direct.py` (output `verify_direct.out`): for 472 random integer-valued functions on {−1,1}^n, n ≤ 4, the two sides of (3.4) were computed from the definitions (left side pointwise on the cube, right side from table (3.3)); they agree exactly; Theorems 1–3 are not violated. The second script is a check of the transcription, not part of the proof.
 
 ---
@@ -224,7 +224,7 @@ Finally γp = (q−4)p/q = (q−4)(p−1) = p−4(p−1) = 4−3p, since q(p−1
 
 *Verbatim question of N207:* "To the best of our knowledge, the constants c_p, T_p are unknown for p ∈ [1,2)."; the sheet asks: "Determine c_p and T_p for 1 ≤ p < 2."
 - The normalization is that of (41) and (42) of the source (constants in front of p-th powers, gradient |∇f|² = Σ(D_jf)² with the factor ½ in D_j).
-- *Answered here:* the values at p = 1 (√(2/π)) and at p = 4/3 (1), and for 1 < p < 4/3 the two-sided bound (2/π)^{(4−3p)/2} ≤ c_p ≤ T_p ≤ 1. It improves the bound (2/π)^{4−3p} on the sheet by a square root and is the first bound that is continuous at p = 1. The sheet already has c_p = T_p = 1 for 4/3 ≤ p ≤ 2.
+- *Answered here:* the values at p = 1 (√(2/π)) and at p = 4/3 (1), and for 1 < p < 4/3 the two-sided bound (2/π)^{(4−3p)/2} ≤ c_p ≤ T_p ≤ 1. It improves the bound (2/π)^{4−3p} on the sheet by a square root and has the correct limit at p = 1. The sheet already has c_p = T_p = 1 for 4/3 ≤ p ≤ 2.
 - *Open:* c_p and T_p for 1 < p < 4/3, in particular whether they are equal, and where they become 1.
 - For N206 (p = 1): Section 2 is a complete proof of c_1 = T_1 = √(2/π).
 

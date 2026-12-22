@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A — perfect matchings in graphings of subexponential growth (N196)
 
-Level 1. Of the repository only the rules file and `blind_statements_A.md` were read. Final version of 21 December 2026, 22:30 PT.
+Level 1. Of the repository only `blind_statements_A.md` was read (besides the rules file, which lies outside the repository). Final version of 21 December 2026, 22:31 PT.
 
 ## 0. Verdicts
 
@@ -241,7 +241,7 @@ Code and outputs are in `code_blind_A/`: `ge_common.h`, `ge_depth.cpp`, `local_a
 | kagome 3.6.3.6; ℤ²×C_5 | 3; 4 |
 | 3.12.12 (exceptional) | 6 |
 
-   In each random case the program also checked the exact edge count for the whole of F, Σ_K(|∂K|−d) + 2e(A) + e(A, V∖(A∪D)) + d·(number of uncovered vertices) = e(D, V∖F), which is the global form of (5.3), and the bounds |∂K| ≥ d and |∂K| ≥ d+1 (for |K| ≥ 2) for the components K of G[D]. There was no violation, except for the failures of |∂K| ≥ d+1 in the exceptional graph 3.12.12, as Lemma 2(b) predicts.
+   In each random case the program also checked the exact edge count for the whole of F, Σ_K(|∂K|−d) + 2e(A) + e(A, V∖(A∪D)) + d·(number of uncovered vertices) = e(D, V∖F), which is the global form of (5.3), and the bounds |∂K| ≥ d and |∂K| ≥ d+1 (for |K| ≥ 2) for the components K of G[D]. The identity and the bound |∂K| ≥ d held in every case. Components with |K| ≥ 2 and |∂K| = d occurred only in the exceptional graph 3.12.12 (3770 times), as Lemma 2(b) predicts.
 2. *Repair* (`local_augment`; Lemma 6). Starting from a random maximal matching on a torus, the matching was made maximum inside B_R(u) for all uncovered u, R = 1,…,14 (7 for the Heisenberg group with generators x, y, z). For all non-bipartite graphs and all R ≥ 3, two uncovered vertices always had distance at least R+1, and their density was between 0.04 and 0.23 times 1/|B_{⌊R/2⌋}|. For the two bipartite controls the smallest distance stayed 2. The total density of changed vertices converged quickly (0.15–0.37).
 3. *Local cuts* (`local_cut`; Lemma 3). By min-cut computations Lemma 3 holds with s = 2 for the triangular lattice and the king graph, s = 3 for the square lattice, kagome, the two graphs with (2,2), (3,3) and the Heisenberg group, and s = 4 for 3³.4². For 3.12.12 the bound d+1 is not reached for s ≤ 6, as expected.
 
@@ -256,4 +256,4 @@ Code and outputs are in `code_blind_A/`: `ge_common.h`, `ge_depth.cpp`, `local_a
 
 ## 14. What is not proved here
 
-The bipartite half of Corollary 2 rests on black box 5, whose proof I did not re-derive. Nothing is claimed for exponential growth, for two-ended graphs, for bipartite G in Theorem 1, or for matchings defined at every point. The constants ρ and s come from compactness and are not estimated.
+The bipartite half of Corollary 2 rests on black box 5, whose proof I did not re-derive. Nothing is claimed for exponential growth, for two-ended graphs, for bipartite G in Theorem 1, or for matchings defined at every point. The constant s comes from a compactness argument and ρ from s and the growth of G; they are not estimated.
