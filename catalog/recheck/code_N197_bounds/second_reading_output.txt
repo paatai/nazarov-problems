@@ -24,3 +24,4 @@ base 0.360943421 bonus 0.000699781
 SIM d=5 n=3000000 rounds=1048: base 0.360896 bonus 0.000701, selected 0.361596, conflicting edges 0 (loops and short cycles)
 d=6: rounds 1330, base 331749561511e-12, types {('del', 6): 2, ('del', 7): 211, ('del', 8): 235, ('del', 9): 149, ('star', 1): 56, ('star', 2): 602, ('star', 3): 66, ('star', 4): 9}
 base 0.331749562 bonus 0.000616019
+SIM d=6 n=3000000 rounds=1347: base 0.331799 bonus 0.000612, selected 0.332411, conflicting edges 0 (loops and short cycles)

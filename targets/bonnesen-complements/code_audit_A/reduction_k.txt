@@ -14,3 +14,4 @@ Curated by Paata Ivanisvili
   d=5 k=3 random    s=0.4500  M_k direct 4.449005253  low-dim 4.449005253  diff 5.9e-11   P_k direct 4.455279449 low-dim 4.455279415 diff 3.4e-08
   d=5 k=3 e in H    s=0.0000  M_k direct 4.501853200  low-dim 4.501853215  diff -1.5e-08   P_k direct 4.501853215 low-dim 4.501853215 diff -7.1e-14
   d=5 k=3 H perp e  s=1.0000  M_k direct 4.188790205  low-dim 4.188790205  diff -1.8e-15   P_k direct 4.188790205 low-dim 4.188959668 diff -1.7e-04
+  d=6 k=4 random    s=0.6073  M_k direct 5.187901461  low-dim 5.187901464  diff -2.7e-09

@@ -4,9 +4,9 @@ Curated by Paata Ivanisvili
 
 **Status: draft 1, before the paper audits.** 22 December 2026, 03:02 PT.
 
-- Title: "Fixed points of the projection body operator in dimension three that are not strictly convex". 13 pages, `amsart`, 17 references. Problem N108.
+- Title: "Fixed points of the projection body operator in dimension three that are not strictly convex". 12 pages, `amsart`, 17 references. Problem N108.
 - Target: `targets/projection-body-fixed-points-3d` (hostile audit and blind reconstruction positive, recorded 22 December 2026, 02:51 PT).
-- `main.tex` md5 f765c2996bba25dd42f6912ba1ac4d44; `main.pdf` md5 ff66c16f0882b961b2608a5e1b0d6325.
+- `main.tex` md5 a1dae529247aef72b727e0b7f407fc6f; `main.pdf` md5 43b65371a65f57dede68a9201fd60a00.
 - Compilation: three runs of pdflatex; no errors, warnings, undefined references, overfull boxes. No computation is used in the paper, so there is no `code/`.
 - The result is not in `paper/projection-body-fixed-points` (version 4, 41 pages, final; cited as [Iv1]) and not in `paper/busemann-petty-revolution` (final; cited as [Iv2]). A separate short paper was chosen because the new proof uses nothing from [Iv1].
 

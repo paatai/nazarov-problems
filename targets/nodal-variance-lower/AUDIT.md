@@ -189,7 +189,7 @@ Section 3 of `audit_hostile_C.md` also contains the limit of Var N_ρ(f_n)/(n² 
 - *New as far as we can tell:* Theorems C and C′, and both arguments for the lower bound.
 
 ## What stays open
-Whether the factor log n in Theorem C is needed (added 22 December, 02:40 PT: Var N_ρ(f_n) = 576 b_ρ² n² log n + O(n²) is proved in `targets/nodal-small-components-clt/`, so it is needed exactly when b_ρ ≠ 0, which is not proved there; see the `AUDIT.md` of that folder); uniformity in ρ; the number of the components of diameter much larger than 1/n, and with it Var N(f_n).
+Whether the factor log n in Theorem C is needed (added 22 December, 02:40 PT: Var N_ρ(f_n) = 576 b_ρ² n² log n + O(n²) is proved in `targets/nodal-small-components-clt/`, so it is needed exactly when b_ρ ≠ 0; since 03:03 PT this is proved there for ρ slightly larger than 2j, Proposition N, and open for other ρ; see the `AUDIT.md` of that folder); uniformity in ρ; the number of the components of diameter much larger than 1/n, and with it Var N(f_n).
 
 ---
 

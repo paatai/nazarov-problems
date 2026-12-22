@@ -7,10 +7,10 @@ All searches and checks were run on 2026-12-06. Twins are grouped in one block, 
 
 | Status | Count | IDs |
 |---|---|---|
-| SOLVED | 11 | P082-Q1 and P110-Q1 (preprint; moved from UNCLEAR on 2026-12-21), P052-Q3 (preprint; moved from UNCLEAR on 2026-12-21), P030-Q1 (negative), P052-Q2 (negative), P069-Q1 (negative), P069-Q2, P069-Q3 (preprint; moved from UNCLEAR in the re-check of 2026-12-20), P083-Q2 (immediate corollary of JNRT), P097-Q1 (as stated, for \(s\in(d-1,d)\)), P108-Q3 |
+| SOLVED | 12 | P082-Q1 and P110-Q1 (preprint; moved from UNCLEAR on 2026-12-21), P052-Q3 (preprint; moved from UNCLEAR on 2026-12-21), P052-Q1 (preprint; moved from UNCLEAR on 2026-12-22), P030-Q1 (negative), P052-Q2 (negative), P069-Q1 (negative), P069-Q2, P069-Q3 (preprint; moved from UNCLEAR in the re-check of 2026-12-20), P083-Q2 (immediate corollary of JNRT), P097-Q1 (as stated, for \(s\in(d-1,d)\)), P108-Q3 |
 | PARTIALLY SOLVED | 7 | P049-Q1, P053-Q1, P083-Q1, P104-Q2, P085-Q1, P092-Q2, P104-Q1 |
 | STILL OPEN | 17 | P030-Q2, P108-Q1, P110-Q2, P111-Q1, P075-Q1, P092-Q1, P086-Q1, P091-Q1, P082-Q2, P083-Q3, P118-Q1, P111-Q2, P104-Q3, P097-Q2, P094-Q1, P108-Q2, P110-Q4 |
-| UNCLEAR | 2 | P110-Q3 (methodological question), P052-Q1 (claimed in an AI-assisted unrefereed preprint of Dec 2026; moved from STILL OPEN in the re-check of 2026-12-20) |
+| UNCLEAR | 1 | P110-Q3 (methodological question) |
 
 Labelling note. Three entries (P052-Q3, P082-Q1, P110-Q1) rest on proofs that are unrefereed but formally verified in Lean 4/Mathlib.
 I checked that each formal statement matches the catalogue problem. I also rebuilt the P052-Q3 proof locally and printed its axioms.
