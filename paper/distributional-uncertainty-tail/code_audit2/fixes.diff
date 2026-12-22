@@ -1,0 +1,82 @@
+--- a/main.tex
++++ b/main.tex
+@@ -50,7 +50,7 @@
+ \begin{equation}\label{eq:twosided}
+ \int_a^\infty\Phi^2\,dt+\int_b^\infty\Psi^2\,dt\ge\frac1{130}\,e^{-66ab}\int_\R|f|^2\,dx\qquad(a,b>0)
+ \end{equation}
+-by \cite[Corollary~2.3]{N93}. At the end of \cite[Section~2.3]{N93} he asks:
++by \cite[Corollary~2.3]{N93}. In \cite[p.~121]{N92} he had remarked that he had no good analogue, for decay in distribution, of the one-sided form of Morgan's theorem. At the end of \cite[Section~2.3]{N93} he asks:
+ \begin{quote}
+ What happens if the condition of fast distribution decrease is one-sided (i.e., it holds only on one of the semiaxis)?
+ \end{quote}
+@@ -147,7 +147,7 @@
+ For Theorem~\ref{thm:interval} let $\varphi$ be the Fourier transform of $f\one_I$, $|I|\le a$. This is an entire function of exponential type $\pi a$. It is of size $e^{-M}$ on $\Rm\setminus\Sigma$, where $|\Sigma|\le b$. We estimate $\log|\varphi|$ along a random walk on the real line that is stopped when it leaves $\Sigma\cup(0,\rho)$. The densities of the steps decrease with the distance. Therefore the bound does not become smaller if we move the parts of $\Sigma$ together, and $\Sigma=(-b,0)$ is the extremal case, in which the bound can be computed.
+ 
+ \subsection{What stays open}
+-We do not know whether there are admissible constants for $\alpha_f(a)+\beta_f(b)$ and for $A_f(a)+\beta_f(b)$. If there are, it is possible that the critical constants are $4\pi^2$ and $\pi^2$ again. The first method above needs the tail of $\hat f$, because it uses the analytic extension of $f$ to a half-plane, and the second one needs the analytic extension of $\hat f$. If $\hat f$ is small only on $\Rm\setminus\Sigma$, then $f$ is close to a function with the spectrum in $\Sigma\cup(0,\infty)$, and there is no control of its extension if $\Sigma$ is far from $0$. We also do not know whether the constant $\pi^2$ itself is admissible for $\TT_f(a)+\beta_f(b)$.
++We do not know whether there are admissible constants for $\alpha_f(a)+\beta_f(b)$ and for $A_f(a)+\beta_f(b)$. If there are, it is possible that the critical constants are $4\pi^2$ and $\pi^2$ again. The first method above needs the tail of $\hat f$, because it uses the analytic extension of $f$ to a half-plane, and the second one needs the analytic extension of $\hat f$. If $\hat f$ is small only on $\Rm\setminus\Sigma$, then $f$ is close to a function with the spectrum in $\Sigma\cup(0,\infty)$, and there is no control of its extension if $\Sigma$ is far from $0$. We also do not know whether the constant $\pi^2$ itself is admissible for $\TT_f(a)+\beta_f(b)$ or for $T_f(a)+\beta_f(b)$.
+ 
+ \section{The basic estimates}
+ 
+@@ -273,7 +273,7 @@
+ Let $s=\frac K{\pi^2}+1$ and $p<q\le-s$. If $a_k\ge\max(3,2|p|)$, then \eqref{eq:v1} shows that $v_k\le\frac{2K}\pi$ on the set $R$ of Lemma~\ref{lem:rect}. So $\int_p^qf\,dx=0$ by this lemma. It follows that $f=0$ almost everywhere on $(-\infty,-s)$. By Lemma~\ref{lem:halfline} we have $\sigma_f(b_k)\ge e^{-Cb_k}$ for large $k$. But $\sigma_f(b_k)\le e^{-2M_k}$ and $M_k/b_k\to\infty$. This contradiction proves \eqref{eq:lower1}.
+ 
+ \subsection{The second inequality}
+-Suppose that \eqref{eq:lower2} fails for some $f$ with $\|f\|=1$ and some $K>0$. There are $a_k,b_k\to\infty$ and sets $E_k\subset\R$ with $|E_k|\le a_k$ such that, with $G_k=\R\setminus E_k$, the sum $\int_{G_k}|f|^2\,dx+\sigma_f(b_k)$ is at most $\exp(-\pi^2a_kb_k+K(a_k+\frac{b_k}{a_k}))$. Let
++Suppose that \eqref{eq:lower2} fails for some $f\not\equiv0$ and some $K>0$. As above we may assume that $\|f\|=1$. There are $a_k,b_k\to\infty$ and sets $E_k\subset\R$ with $|E_k|\le a_k$ such that, with $G_k=\R\setminus E_k$, the sum $\int_{G_k}|f|^2\,dx+\sigma_f(b_k)$ is at most $\exp(-\pi^2a_kb_k+K(a_k+\frac{b_k}{a_k}))$. Let
+ \[
+ M_k=\frac{\pi^2}2a_kb_k-K\Bigl(a_k+\frac{b_k}{a_k}\Bigr),\qquad\theta_k=\frac{b_k}{a_k^2}.
+ \]
+@@ -396,7 +396,7 @@
+ \]
+ We add these inequalities for $n\ge0$ and get the first part of \eqref{eq:compare}. The probability of a step from $s$ to $[\rho,\infty)$ is $\int_{\rho-s}^\infty k_c$. It does not decrease if $s$ is replaced by $\kappa(s)\ge s$. So the second part follows in the same way. Since $N$ and $N^*$ are finite almost surely, we also have $\PP\{X_N<0\}\ge\PP\{X^*_{N^*}\le-b\}$.
+ 
+-\emph{Step 3: the limit $c\to0$.} Let $0<\delta<1$, $p=-b-\delta$ and $q=\rho+\delta$. In $\Omega=\C\setminus((-\infty,p]\cup[q,\infty))$ let
++\emph{Step 3: the limit $c\to0$.} For small $c$ the walk is close to a Cauchy process with the time step $c$. The mean exit time of this process from $D^*$ and the probability that it leaves $D^*$ on the left side are known explicitly \cite{Get,BGR}. We need only one inequality and prove it directly. Let $0<\delta<1$, $p=-b-\delta$ and $q=\rho+\delta$. In $\Omega=\C\setminus((-\infty,p]\cup[q,\infty))$ let
+ \[
+ G(\xi)=\re\sqrt{(\xi-p)(q-\xi)},\qquad h(\xi)=\frac2\pi\re\arcsin\sqrt{\frac{q-\xi}{q-p}},
+ \]
+@@ -426,11 +426,11 @@
+ \[
+ \int_{\R\setminus I_k}|f|^2\,dx+\int_{\Rm\setminus\Sigma_k}|\hat f|^2\,d\xi\le\frac14\,e^{-2M_k}.
+ \]
+-Let $c_k$ be the centre of $I_k$ and $\varphi_k(\xi)=\int_{I_k}f(x)e^{-2\pi i(x-c_k)\xi}\,dx$. This is an entire function with $|\varphi_k(\xi+i\eta)|\le a_k^{1/2}e^{\pi a_k|\eta|}$. On the real line $|\varphi_k|$ is the modulus of the Fourier transform of $f\one_{I_k}$, whose distance from $\hat f$ in $L^2(\R)$ is at most $\frac12e^{-M_k}$. Hence $\int_{\Rm\setminus\Sigma_k}|\varphi_k|^2d\xi\le e^{-2M_k}$. We choose $\eps\in(0,1)$ with $(1-\eps)C'>\pi^2$ and put $D_k=\{\xi<0:|\varphi_k(\xi)|>e^{-(1-\eps)M_k}\}$. This is an open set, and $|D_k\setminus\Sigma_k|\le e^{-2\eps M_k}\le1$. So $|D_k|\le b_k+1$. For $x>0$ we apply Lemma~\ref{lem:walk} with $\varphi=\varphi_k$, $a=a_k$, $\Lambda=\max(1,a_k^{1/2})$, $D_-=D_k$, $b=b_k+1$, $M=(1-\eps)M_k$ and $\rho=x+1$. For large $k$ it gives
++Let $c_k$ be the centre of $I_k$ and $\varphi_k(\xi)=\int_{I_k}f(x)e^{-2\pi i(x-c_k)\xi}\,dx$. This is an entire function with $|\varphi_k(\xi+i\eta)|\le a_k^{1/2}e^{\pi a_k|\eta|}$. On the real line $|\varphi_k|$ is the modulus of the Fourier transform of $f\one_{I_k}$, whose distance from $\hat f$ in $L^2(\R)$ is at most $\frac12e^{-M_k}$. Hence $\int_{\Rm\setminus\Sigma_k}|\varphi_k|^2d\xi\le e^{-2M_k}$. Let $D_k=\{\xi<0:|\varphi_k(\xi)|>e^{-M_k}\}$. This is an open set, and $|D_k\setminus\Sigma_k|\le1$ by Chebyshev's inequality. So $|D_k|\le b_k+1$. The norm of $\varphi_k$ in $L^2(\R)$ tends to $1$, so $\varphi_k\not\equiv0$ for large $k$. For $x>0$ we apply Lemma~\ref{lem:walk} with $\varphi=\varphi_k$, $a=a_k$, $\Lambda=\max(1,a_k^{1/2})$, $D_-=D_k$, $b=b_k+1$, $M=M_k$ and $\rho=x+1$. For large $k$ it gives
+ \[
+-\log|\varphi_k(x)|\le\frac12\log a_k+\pi a_k(b_k+1+x)^{1/2}-\frac{(1-\eps)C'}\pi\cdot\frac{a_kb_k}{(b_k+2+x)^{1/2}} .
++\log|\varphi_k(x)|\le\frac12\log a_k+\pi a_k(b_k+1+x)^{1/2}-\frac{C'}\pi\cdot\frac{a_kb_k}{(b_k+2+x)^{1/2}} .
+ \]
+-Since $(1-\eps)C'>\pi^2$, the right side tends to $-\infty$ as $k\to\infty$, uniformly for $x$ in a bounded subset of $(0,\infty)$. On the other hand, $|\varphi_k|\to|\hat f|$ in $L^2(\R)$. So $\hat f=0$ almost everywhere on $(0,\infty)$.
++Since $C'>\pi^2$, the right side tends to $-\infty$ as $k\to\infty$, uniformly for $x$ in a bounded subset of $(0,\infty)$. On the other hand, $|\varphi_k|\to|\hat f|$ in $L^2(\R)$. So $\hat f=0$ almost everywhere on $(0,\infty)$.
+ 
+ Let $m>0$ and $g(x)=e^{2\pi imx}f(x)$. Then $\hat g(\xi)=\hat f(\xi-m)$, so $\TT_g=\TT_f$ and $\beta_g\le\beta_f$. Therefore the same argument applies to $g$ and shows that $\hat g=0$ on $(0,\infty)$, that is, $\hat f=0$ on $(-m,\infty)$. Since $m$ is arbitrary, $f\equiv0$. This contradiction proves Theorem~\ref{thm:interval}.\qed
+ 
+@@ -440,12 +440,18 @@
+ \begingroup\raggedright
+ \begin{thebibliography}{OSM}
+ 
++\bibitem[BGR]{BGR}
++R.~M.~Blumenthal, R.~K.~Getoor, and D.~B.~Ray, \emph{On the distribution of first hits for the symmetric stable processes}, Trans. Amer. Math. Soc. \textbf{99} (1961), 540--554, \href{https://doi.org/10.1090/S0002-9947-1961-0126885-4}{doi:10.1090/S0002-9947-1961-0126885-4}.
++
+ \bibitem[Dem]{Dem}
+ B.~Demange, \emph{Uncertainty principles associated to non-degenerate quadratic forms}, M\'em. Soc. Math. Fr. (N.S.) \textbf{119} (2009), \href{https://doi.org/10.24033/msmf.431}{doi:10.24033/msmf.431}.
+ 
+ \bibitem[Ga]{Ga}
+ J.~B.~Garnett, \emph{Bounded Analytic Functions}, revised first edition, Graduate Texts in Mathematics \textbf{236}, Springer, New York, 2007, \href{https://doi.org/10.1007/0-387-49763-3}{doi:10.1007/0-387-49763-3}.
+ 
++\bibitem[Get]{Get}
++R.~K.~Getoor, \emph{First passage times for symmetric stable processes in space}, Trans. Amer. Math. Soc. \textbf{101} (1961), 75--90, \href{https://doi.org/10.1090/S0002-9947-1961-0137148-5}{doi:10.1090/S0002-9947-1961-0137148-5}.
++
+ \bibitem[HJ]{HJ}
+ V.~Havin and B.~J\"oricke, \emph{The Uncertainty Principle in Harmonic Analysis}, Ergebnisse der Mathematik und ihrer Grenzgebiete (3) \textbf{28}, Springer, Berlin, 1994, \href{https://doi.org/10.1007/978-3-642-78377-7}{doi:10.1007/978-3-642-78377-7}.
+ 
+@@ -455,6 +461,9 @@
+ \bibitem[Mor]{Mor}
+ G.~W.~Morgan, \emph{A note on Fourier transforms}, J. London Math. Soc. \textbf{9} (1934), no.~3, 187--192, \href{https://doi.org/10.1112/jlms/s1-9.3.187}{doi:10.1112/jlms/s1-9.3.187}.
+ 
++\bibitem[N92]{N92}
++F.~L.~Nazarov, \emph{On the theorems of Tur\'an, Amrein--Berthier, and Zygmund}, Zap. Nauchn. Sem. POMI \textbf{201} (1992), 117--123 (Russian); English transl. J. Math. Sci. \textbf{78} (1996), no.~2, 195--198, \href{https://doi.org/10.1007/BF02366034}{doi:10.1007/BF02366034}. The page number in the text refers to the Russian original.
++
+ \bibitem[N93]{N93}
+ F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl. St. Petersburg Math. J. \textbf{5} (1994), no.~4, 663--717. Quoted from the English version of 1992 that was posted on the author's web page.
+ 

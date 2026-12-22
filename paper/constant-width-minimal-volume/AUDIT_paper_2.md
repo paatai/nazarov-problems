@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Paper audit 2: "The smallest volume of bodies of constant width in high dimensions"
 
-Audited: `main.tex`, md5 81225c3b2a2e849a8009b23e6e79c046 (draft 1, 14 pages), the same at the start (04:52 PT) and at the end (05:28 PT), 22 December 2026. The report of audit 1 and its folder were not opened.
+Audited: `main.tex`, md5 81225c3b2a2e849a8009b23e6e79c046 (draft 1, 14 pages), the same at the start (04:52 PT) and at the end (05:31 PT), 22 December 2026. The report of audit 1 and its folder were not opened.
 
 ## Verdict: ACCEPT WITH FIXES
 
@@ -70,7 +70,7 @@ Audited: `main.tex`, md5 81225c3b2a2e849a8009b23e6e79c046 (draft 1, 14 pages), t
 Both compile without warnings, alone and together. By the rules they need a second reader before they are used.
 
 - **`optional_short_c.diff`** (md5 a95b7babed1faf9c61b9b96ce4ae4c90): a proof of Theorem 1.5(c) in eight lines. A body with the symmetries of a regular simplex is, in suitable orthonormal coordinates, invariant under all permutations of the coordinates. So the lower bound in (c) is the case of one block of (b); the upper bound for U_n is in [ABPR25]. The subspace V, (6.8) and the body K′ are no longer needed. I recommend it. If it is not used, the exact inequality Φ(K) ≥ Φ(U_n) in every dimension, proved in Section 6.4, deserves a place in Theorem 1.5.
-- **`optional_Mn.diff`** (md5 87b50ed2984437de576150199b245acc): a remark with complete proof. For every n ≥ 2, M_n is not even a local minimizer among the bodies invariant under all permutations. For normals in the open positive orthant the boundary is a sphere of radius √2, and opposite to it a sphere of radius 2−√2. A small odd symmetric change of the support function moves the first part inwards and the second outwards; the first variation of the volume is (2^{(n−1)/2} − (2−√2)^{n−1})∫φ < 0. The formula was checked for n = 2 (numerically) and for n = 3 (against the volume formula (A.1) of [ABPR25]). This answers the question in (4) of draft 1.
+- **`optional_Mn.diff`** (md5 87b50ed2984437de576150199b245acc): a remark with complete proof. For every n ≥ 2, M_n is not even a local minimizer among the bodies invariant under all permutations. For normals in the open positive orthant the boundary is a sphere of radius √2, and opposite to it a sphere of radius 2−√2. A small odd symmetric change of the support function moves the first part inwards and the second outwards; the first variation of the volume is (2^{(n−1)/2} − (2−√2)^{n−1})∫φ < 0. The formula was checked numerically for n = 2 and n = 3. This answers the question in (4) of draft 1.
 
 ## 5. Literature and house style
 
@@ -82,4 +82,4 @@ Both compile without warnings, alone and together. By the rules they need a seco
 
 ## 6. Files in `code_audit2/`
 
-`fixes.diff`, `optional_short_c.diff`, `optional_Mn.diff`; `r0_interval.py` (Section 2); `lemmas_general.py` (Sections 3 and 4 of the paper), `section4_bodies.py` (Lemma 4.1 for M_n up to n = 50 000), `sphere.py` (Section 5), `symmetric.py` (Section 6, U_n against M_n, open problem (4)); outputs in `.txt`. Apart from Section 2 and the fractions for Lemma 4.1 the programs are floating point and evidence only.
+`fixes.diff`, `optional_short_c.diff`, `optional_Mn.diff`; `r0_interval.py` (Section 2); `lemmas_general.py` (Sections 3 and 4 of the paper), `section4_bodies.py` (Lemma 4.1 for M_n up to n = 50 000), `sphere.py` (Section 5), `symmetric.py` (Section 6, U_n against M_n, open problem (4) for n = 2), `optional_Mn_n3.py` (the same for n = 3); outputs in `.txt`. Apart from Section 2 and the fractions for Lemma 4.1 the programs are floating point and evidence only.

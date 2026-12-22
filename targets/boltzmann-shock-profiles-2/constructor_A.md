@@ -148,7 +148,7 @@ For an orbit we use the variable y with dy = ρdx (y(x) = ∫₀^xρ); by (5.1) 
 *Proof.* Let p_i = M_i/ρ = exp(α₀+α₁ξ_i+α₂e_i). This is a probability on 𝖵, Σp_iξ_i = u ∈ (0,a], Σp_ie_i = m₂/ρ ≥ c_hN². Put N₁ := c_h^{1/2}N/4 and 𝖧 := {e_i ≥ c_hN²/2}. As e_i ≤ N², p(𝖧) ≥ c_h/2. If i ∈ 𝖧 and η+2ϵ ≤ |ξ′| ≤ 2N₁, ξ′ ∈ ϵ(ℤ+½), then (ξ′,e_i) ∈ 𝖵, because ξ′² ≤ c_hN²/4.
 (1) *p(|ξ| ≥ N₁/5) ≥ c_h/4.* This is clear if p(𝖧∩{|ξ| > N₁/4}) ≥ p(𝖧)/2. Otherwise shift the points of 𝖧∩{|ξ| ≤ N₁/4} by (±Δ,0), Δ ≈ N₁/2, with the sign of α₁. This is injective and does not decrease p. (1) gives the first claim, as (ρm₂)^{1/2} ≤ ρN.
 (2) *0 < α₁ ≤ 1/N.* By the symmetry ξ → −ξ of 𝖵, u = Σ_{ξ_i>0}ξ_ip_i(1−e^{−2α₁ξ_i}). So α₁ > 0, hence p(ξ ≥ N₁/5) ≥ c_h/8, and a ≥ u ≥ (N₁/5)(c_h/8)(1−e^{−2α₁N₁/5}). As N₁ → ∞, α₁N₁ → 0 for n → ∞.
-(3) *α₂ ≥ −C/N².* Let α₂ = −A/N², A > 0. Moving the points of 𝖧∩{|ξ| ≤ 2N₁} by (0,−Δ), Δ ≈ c_hN²/8, multiplies p by at least e^{Ac_h/9}; so p(𝖧∩{|ξ| ≤ 2N₁}) ≤ e^{−Ac_h/9}. A point (ξ,e) with |ξ| > 2N₁ is mapped to a point of 𝖵 next to (ξ/2,e−ξ²/2); this map is at most 6 to 1, and multiplies p by at least e^{−2}e^{A(2N₁)²/2N²} = e^{−2}e^{Ac_h/8}. So c_h/2 ≤ p(𝖧) ≤ (1+6e²)e^{−Ac_h/9}, and A ≤ C.
+(3) *α₂ ≥ −C/N².* Let α₂ = −A/N², A > 0. Moving the points of 𝖧∩{|ξ| ≤ 2N₁} by (0,−Δ), Δ ≈ c_hN²/8, multiplies p by at least e^{Ac_h/9}; so p(𝖧∩{|ξ| ≤ 2N₁}) ≤ e^{−Ac_h/9}. A point (ξ,e) with |ξ| > 2N₁ is mapped to a point of 𝖵 next to (ξ/2,e−ξ²/2); this map is at most 6 to 1, and multiplies p by at least e^{−α₁N}exp(A((2N₁)²/2−ϵ)/N²) ≥ e^{−1}e^{Ac_h/9}, as (2N₁)²/2 = c_hN²/8. So c_h/2 ≤ p(𝖧) ≤ (1+6e)e^{−Ac_h/9}, and A ≤ C.
 (4) *Columns.* Let |ξ₀| ≤ N₁. Shifting the points (ξ₀,e) ∈ 𝖧 to all (ξ′,e), |ξ′| ≤ 2N₁, changes p at most by a factor e, by (2). So p({ξ₀}×[c_hN²/2,N²]) ≤ Cϵ/N₁. Moving the points (ξ₀,e), e < c_hN²/2, by (0,Δ), Δ ≈ c_hN²/2, multiplies p by at least e^{−C}, by (3). So p({ξ = ξ₀}) ≤ Cϵ/N. If |ξ₀| > N₁, compare with the columns ξ′ of the same sign, N₁/2 ≤ |ξ′| ≤ |ξ₀|, which contain the same values e; again p changes at most by a factor e. ∎
 
 **Lemma 5.2 (production of |ξ|).** *For n ≥ n₀ and F ∈ 𝒦: Σ𝒩_i(F)|ξ_i| ≥ c₂ρm₂−C₂ρP, with absolute constants c₂,C₂ > 0.*
@@ -188,8 +188,8 @@ and Step 2 gives the bound as in Proposition 5.3. ∎
 **Proposition 5.5 (transport of energy; mass).** *There are c₁,C₁ > 0 and δ > 0, depending only on (j,P,E), such that for n ≥ n₀ and every orbit: (i) Σ_{|v_i|>δ}|v_i|³F_i ≥ c₁ for all x; (ii) ∫_Iρdx ≤ C₁(1+|I|) for every interval I.*
 *Proof.* (i) c₀ := E−P²/j > 0 (proof of Lemma 3.2(i)). For every x, Σξ_i|v_i−ue₁|²F_i = E−2uP+u²j = c₀+j(u−a)² ≥ c₀. The terms with |v_i| ≤ δ contribute at most 2δ(m₂+ρu²) ≤ 2δ(C₀+1)P, those with |v_i| > δ at most 2(1+a²/δ²)Σ_{|v_i|>δ}|v_i|³F_i. Take δ := c₀/(4(C₀+1)P).
 (ii) By (i) and Cauchy–Schwarz m₄ ≥ m₃²/m₂ ≥ c₁²/(C₀P) =: c₆. Integrate (5.6) with s = 3 over the image Y of I. Let A_I := |Y| = ∫_Iρdx. For every R > 0 the part of Y where ρ ≤ R has length ≤ R|I|. So
-c₃c₆A_I ≤ 2sup|Ψ₃|+CP(P/R)A_I+CPa²R|I|+ζ_n(3)A_I (here c₃ is the constant c_s for s = 3).
-Choose R large and n ≥ n₀, so that the second and the last term are ≤ ¼c₃c₆A_I each. ∎
+c₇c₆A_I ≤ 2sup|Ψ₃|+CP(P/R)A_I+CPa²R|I|+ζ_n(3)A_I, where c₇ is the constant c_s in (5.6) for s = 3.
+Choose R large and n ≥ n₀, so that the second and the last term are ≤ ¼c₇c₆A_I each. ∎
 
 **Proposition 5.6 (entropy production of dense gas).** *There are c₅,R₁ > 0, depending only on (j,P,E), such that for n ≥ n₀ and every orbit 𝔇(F(x)) ≥ c₅ρ(x)log(ρ(x)/R₁) for all x.*
 *Proof.* Constants in this proof depend on (j,P,E). Let δ be as in Proposition 5.5, ℓ := Σ_{|v_i|>δ}|v_i|F_i. By Hölder c₁ ≤ ℓ^{1/3}m₄^{2/3}, so ℓ ≥ c. Let λ := 2(C₀P/ρ)^{1/2}; then Σ_{|v_j|≤λ}F_j ≥ ¾ρ. Let ρ be so large that λ ≤ δ/8. Put κ₀ := δ/100 and let 𝖰 be the set of all (i,j,k,l) with |v_i| > δ, |v_j| ≤ λ, |v_k|,|v_l| ≥ κ₀. All terms of 𝔇 are ≥ 0. So by (2.7), for L ≥ 2,
@@ -197,3 +197,81 @@ Choose R large and n ≥ n₀, so that the second and the last term are ≤ ¼c�
 *First sum.* For v,v_* belonging to i,j: g ≥ |v_i|/2, r ≥ δ/5, and by (2.4), (3.3) the probability that 𝒜 occurs and |v′|,|v′_*| ≥ 2κ₀ is ≥ ½. So Σ_𝖰ΓF_iF_j ≥ ¼·¾ρℓ ≥ cρ.
 *Second sum.* By the symmetry of Γ it is ≤ Σ_{|v_k|,|v_l|≥κ₀}F_kF_l𝐄_{kl}[gP_σ(|v′_*| ≤ 2λ)], and gP_σ(|v′_*| ≤ 2λ) ≤ g·min(1,16λ²/r²) ≤ 8λ by (2.4). So Σ_𝖰ΓF_kF_l ≤ 8λ(m₂/κ₀²)² ≤ Cρ^{−1/2}.
 Hence 𝔇 ≥ (1/8)log L(cρ−LCρ^{−1/2}). For L := (c/2C)ρ^{3/2} and ρ large this is ≥ c₅ρlog(ρ/R₁). Enlarge R₁ to include all other ρ. ∎
+
+---
+
+## 6. The approximating orbits
+
+For F ∈ [0,∞)^𝖵 let f_F(dv) := ΣF_iκ_i(dv), a symmetric measure on ℝ³.
+
+**Proposition 6.1.** *For n ≥ n₀ the system (3.4) has exactly two rest points M₋^n, M₊^n in 𝒦_n. Both are hyperbolic, f_{M_±^n} → M_±dv narrowly and with all moments, and h(M₋^n)−h(M₊^n) → H_∞ := ∫ξM₋log M₋dv−∫ξM₊log M₊dv > 0.*
+*Proof.* *The jump conditions.* A Maxwellian density with parameters (ρ,u,T) has the fluxes (ρu,ρ(u²+T),ρu(u²+5T)). They are equal to (j,P,E) if and only if ρ = j/u, T = u(a−u), 0 < u < a and 5au−4u² = E/j. The last equation has the roots u₋ and u₊ = 5a/4−u₋. Let u_* := 5a/8. The condition u₋² > (5/3)T₋ means u₋ > u_*; so a/4 < u₊ < u_* < u₋ < a, and there are exactly two solutions. In the coordinates (j,P,u) the map (ρ,u,T) ↦ (j,P,E) is E = 5Pu−4ju², ∂_uE = 5P−8ju = 8j(u_*−u) ≠ 0 at u_±; so its derivative is invertible at both solutions. Next ∫ξMlog M dv = j(log ρ−(3/2)log T)+const·j. Along ρ = j/u, T(u) = u(a−u), S(u) := −log u−(3/2)log T(u) has S′(u_*+t) = 4t/T(u_*+t). With b := u₋−u_*, H_∞/j = S(u₋)−S(u₊) = ∫₀^b4t[1/T(u_*+t)−1/T(u_*−t)]dt > 0, because T(u_*−t)−T(u_*+t) = 2t(2u_*−a) = ta/2 > 0.
+*Rest points.* By Lemma 3.2(iii),(iv) they are the Maxwellians in 𝒦_n. Write them as M_i = πϵ²e^{α·φ_i} (so e^{α·φ} is the density with respect to dv, Section 3.1). Let M^{(n)} be Maxwellians in 𝒦_n with parameters α^{(n)}, n → ∞. They are constant orbits. So by Proposition 5.6 (𝔇 = 0) ρ ≤ R₁, and by Proposition 5.4 all moments are bounded.
+Suppose |α^{(n)}| → ∞ along a subsequence and α^{(n)}/|α^{(n)}| → b. If b·φ > 0 at an interior point of Par, then M_i/ϵ² → ∞ uniformly on a square, which contradicts ρ ≤ R₁. So b·φ ≤ 0 on Par, and either b·φ is a negative constant, or b·φ = −b′((ξ−w)²+|v_⊥|²)−b″ with b′ > 0, b″ ≥ 0. In both cases, for every neighbourhood 𝖴 of z = (w,w²) (for 𝖴 = ∅ in the first case or if b″ > 0) the mass outside 𝖴 tends to 0. As ρ ≥ ρ_*, the measures f_{M^{(n)}} converge to a multiple ρ₀δ_{we₁}, ρ₀ > 0. The fluxes converge, so j = ρ₀w, P = ρ₀w², E = ρ₀w³ and E = P²/j, a contradiction to c₀ > 0.
+So α^{(n)} is bounded. Every limit point α has ∫e^{α·φ}dv ≤ R₁, so α₂ < 0, and f_{M^{(n)}} → e^{α·φ}dv with all moments; the fluxes of e^{α·φ} are (j,P,E). So α ∈ {α₋,α₊}, M_± = e^{α_±·φ}.
+Near α_± the functions Ψ_n(α) := Σξ_iπϵ²e^{α·φ_i}φ_i converge in C¹ to Ψ(α) := ∫ξe^{α·φ}φdv (Riemann sums, Gaussian decay), and DΨ(α_±) is invertible. So for n ≥ n₀ there is exactly one solution of Ψ_n(α) = J near α₋, one near α₊, no other one, and DΨ_n = Σξ_iM_iφ_i⊗φ_i is invertible there. Use Lemma 3.2(v). Finally h(M) = Σξ_iM_i(log M_i−1) = α·J+(log(πϵ²)−1)j, so h(M₋^n)−h(M₊^n) → (α₋−α₊)·J = H_∞. ∎
+
+By Propositions 6.1 and 4.1, for every n ≥ n₀ there is an orbit F^n with F^n(−∞) = M₋^n, F^n(+∞) = M₊^n, and by Lemma 3.2(iv)
+(6.1) ∫_ℝ𝔇(F^n(x))dx = h(M₋^n)−h(M₊^n) ≤ H := H_∞+1.
+We write f^n(x,dv) := f_{F^n(x)}(dv), ρ_n(x) for its mass. By Proposition 5.6 and (6.1)
+(6.2) ∫_ℝρ_nlog₊(ρ_n/R₁)dx ≤ H/c₅.
+
+---
+
+## 7. Compactness
+
+𝒪 := {v ∈ ℝ³: ξ ≠ 0}, 𝗃(A,B) := (A−B)log(A/B) for A,B ≥ 0 (𝗃(0,0) = 0, 𝗃(A,0) = 𝗃(0,A) = ∞ for A > 0); this is a convex, lower semicontinuous function, homogeneous of degree 1. For measures Π,Π′ put 𝒥(Π,Π′) := ∫𝗃(dΠ/dλ,dΠ′/dλ)dλ, λ = Π+Π′. For a symmetric measure μ with ∫(1+|v|)dμ < ∞ let Π_μ be the image of g μ(dv)μ(dv_*)dσ under (v,v_*,σ) ↦ (z(v),z(v_*),z(v′),z(v′_*)) ∈ (ℝ²)⁴, and let Π′_μ be its image under the exchange of the first two with the last two arguments. If μ = f dv, then Π_μ has the density ff_* and Π′_μ the density f′f′_* with respect to the image of g dvdv_*dσ. So
+(7.1) ¼𝒥(Π_μ,Π′_μ) = D(f) := ¼∭g(f′f′_*−ff_*)log(f′f′_*/(ff_*))dσdvdv_*.
+
+**7.1. Lemma S.** *If 𝒥(Π_μ,Π′_μ) < ∞, then μ is a multiple of a Dirac mass or absolutely continuous.*
+(The hypothesis of Lemma S in Section 1 implies this one: the functional 𝒥 does not increase under images.)
+*Proof.* Let μ not be a multiple of a Dirac mass; then n(v) := ∫|v−v_*|μ(dv_*) > 0 for all v. As 𝒥 < ∞, Π_μ and Π′_μ are mutually absolutely continuous. So are their first marginals, which are the images of nμ and of Q⁺(μ,μ) := the law of v′ under gμ(dv)μ(dv_*)dσ. Both are symmetric, so μ ≪ Q⁺(μ,μ). By (2.4) P_σ(v′_⊥ = 0) = 0 if g > 0; so Q⁺(μ,μ)({v_⊥ = 0}) = 0 and hence μ({v_⊥ = 0}) = 0. By symmetry the directions of v_⊥ and v_{*⊥} are independent and uniformly distributed under μ⊗μ; so V_⊥ ≠ 0 and g > 0 almost everywhere. For such v,v_* the vectors e₁ and V are linearly independent, and (ξ′,|v′|²) = (m+rσ·e₁,𝓔/2+2rσ·V) has an absolutely continuous law in ℝ², because the projection of σ to a plane has the density (2π)^{−1}(1−|p|²)^{−1/2} on the unit disc. So the image of Q⁺(μ,μ) in the variable z is absolutely continuous, and as Q⁺(μ,μ) is symmetric, it is absolutely continuous in ℝ³. ∎
+
+**7.2. Lemma (functional equation).** *(i) Let 0 ≤ G ∈ L¹(ℝ³), G ≠ 0, ∫|v|G dv < ∞, GG_* = G′G′_* for a.e. (v,v_*,σ). Then G(v) = Ae^{−b|v−w|²}, A,b > 0. (ii) If 0 ≤ f ∈ L¹(ℝ³), f ≠ 0 and D(f) < ∞, then f > 0 almost everywhere.*
+*Proof.* (i) G(v)G(v_*) is equal a.e. to its average over σ, i.e. the function GG_* on ℝ⁶ is invariant under the maps (V,v−v_*) ↦ (V,R(v−v_*)), R ∈ SO(3). These maps are orthogonal on ℝ⁶ in the variables (v,v_*). So its Fourier transform has the same invariance: Ĝ(ζ)Ĝ(ζ_*) = Ĝ(ζ′)Ĝ(ζ′_*) for *all* ζ,ζ_* and all ζ′,ζ′_* with the same sum and |ζ′−ζ′_*| = |ζ−ζ_*|. Ĝ is C¹ and Ĝ(0) > 0. On a ball around 0 on which Ĝ ≠ 0 let ℓ = log Ĝ (continuous branch). Differentiating at ζ′ = ζ, (∇ℓ(ζ)−∇ℓ(ζ_*))·τ = 0 for τ ⊥ ζ−ζ_*. So X(ζ) := ∇ℓ(ζ)−∇ℓ(0) is of the form λ(ζ)ζ, and for linearly independent ζ,ζ_* the vector λ(ζ)ζ−λ(ζ_*)ζ_* is parallel to ζ−ζ_*, hence λ(ζ) = λ(ζ_*). So λ is constant and Ĝ = exp(α+β·ζ+γ|ζ|²) on the ball. This formula shows Ĝ ≠ 0 on the closed ball; so the largest such ball is ℝ³. As Ĝ → 0 at infinity and G is real, γ < 0 and iβ, α are real. (ii) As 𝗃(A,0) = ∞, 1_X(v)1_X(v_*) = 1_X(v′)1_X(v′_*) a.e. for X = {f > 0}. Apply (i) to G = 1_Xe^{−|v|²}. ∎
+
+**Proposition 7.3.** *Let x_n ∈ ℝ and g^n(x,·) := f^n(x_n+x,·), G^n(x) := F^n(x_n+x). There are a subsequence (not relabelled) and a mild solution f of (1) with (a), (b), (d), (e), (f) of Theorems 5, 6 and f > 0 a.e., such that:*
+*(i) ∫ψg^n(x,dv) → ∫ψf(x,dv), locally uniformly in x ∈ ℝ, for every symmetric ψ ∈ C_c(𝒪); here f(x,dv) is, for every x, a symmetric measure on 𝒪, and f(x,dv) = f(x,v)dv for a.e. x;*
+*(ii) for a.e. x, g^n(x,·) → f(x,v)dv narrowly on ℝ³ and with all moments;*
+*(iii) ∫_ID(f(x,·))dx ≤ liminf_n∫_I𝔇(G^n)dx for every interval I.*
+
+*Proof.* C_ψ denotes constants that depend on (j,P,E) and ψ. By Section 5 and (6.2), for all x: m_s ≤ C_sPa^{s−2} if n ≥ n₀(s), and the functions ρ_n(x_n+·) are uniformly integrable on bounded intervals, uniformly in n and in the position of the interval.
+
+*Step 1: equicontinuity.* Let ψ ∈ C_c¹(𝒪) be symmetric, χ := ψ/ξ, supp χ ⊂ {|ξ| ≥ 2η₀, |v| ≤ R}. Then (d/dx)Σψ_iG_i^n = Σχ_i𝒩_i(G^n) = ½ΣG_iG_j𝐄_{ij}[g1_𝒜(χ_k+χ_l−χ_i−χ_j)]+κ_nΣχ_i(M_i−G_i). If the bracket is not 0, then e_i+e_j ≥ 4η₀², so max(|v_i|,|v_j|) ≥ η₀; and Σ_{|v_i|≥η₀}G_i ≤ m₂/η₀² ≤ C_ψ. The terms with χ_i,χ_j are ≤ C_ψΣ_jG_j(R+|v_j|+1) ≤ C_ψρ_n. For the terms with χ_k,χ_l note that 𝐄_{ij}[g1_{|ξ′|≤R+1}] ≤ 2(R+1) by (2.1); so they are ≤ C_ψΣ_{max(|v_i|,|v_j|)≥η₀}G_iG_j ≤ C_ψρ_n. So
+(7.2) |(d/dx)∫ψg^n(x,dv)| ≤ C_ψρ_n(x_n+x).
+Hence these functions are bounded and equicontinuous. A diagonal argument over a countable dense set of ψ gives (i), with measures f(x,dv) on 𝒪.
+
+*Step 2.* *Claim: let x ∈ ℝ, and let 𝔇(G^n(x)) be bounded along a subsequence. Then f(x,dv) has a density f(x,v), g^n(x,·) → f(x,v)dv narrowly on ℝ³ and with all moments along this subsequence, and D(f(x,·)) ≤ liminf 𝔇(G^n(x)) along it.* By Proposition 5.6 ρ_n(x_n+x) is bounded. So by the moment bounds every subsequence has a further subsequence along which g^n(x,·) converges narrowly, with all moments, to a symmetric measure μ on ℝ³; μ = f(x,·) on 𝒪, and μ has the fluxes (j,P,E). Let Π^n be the measure with the mass G_iG_jΓ_{ij}^{kl} at (i,j,k,l) ∈ (ℝ²)⁴, and Π′^n its image under the exchange, which has there the mass G_kG_lΓ_{ij}^{kl}. For Φ ∈ C_c((ℝ²)⁴), ∫ΦdΠ^n = ΣG_iG_j𝐄_{ij}[g1_𝒜Φ(i,j,k,l)]. On bounded sets of pairs gP_σ(𝒜^c) ≤ 16η+o(1) → 0 by (3.3), and the lattice points differ from z(v),…,z(v′_*) by at most ϵ. So ∫ΦdΠ^n = ∬g^n(x,dv)g^n(x,dv_*)E[gΦ]+o(1), where E is the expectation over the angles and σ; this is a continuous function of (z(v),z(v_*)) with compact support. Hence Π^n → Π_μ and Π′^n → Π′_μ weakly-*. Since 𝗃 is convex, lower semicontinuous and 1-homogeneous, 𝒥 is lower semicontinuous (Reshetnyak; it is a supremum of functionals (Π,Π′) ↦ ∫pdΠ+∫qdΠ′ with p,q ∈ C_c). So
+¼𝒥(Π_μ,Π′_μ) ≤ liminf ¼𝒥(Π^n,Π′^n) ≤ liminf 𝔇(G^n(x)) < ∞.
+By Lemma S μ is absolutely continuous or a multiple of a Dirac mass. The second case is impossible: by symmetry μ = ρ₀δ_{we₁}, and the fluxes would give E = P²/j. So μ({ξ = 0}) = 0, μ = f(x,·) does not depend on the subsequence, and (7.1) gives the last assertion.
+
+*Step 3.* By Fatou's lemma and (6.1) liminf_n𝔇(G^n(x)) < ∞ for a.e. x. With Step 2 we get (iii), D(f(x,·)) < ∞ and the existence of the density for a.e. x. Let d_n(x) be the distance of g^n(x,·) and f(x,v)dv in a metric for narrow convergence on ℝ³. For A,δ′ > 0 and a bounded interval I the measure of {x ∈ I: 𝔇(G^n(x)) ≤ A, d_n(x) > δ′} tends to 0: otherwise a set of positive measure of points x belongs to infinitely many of these sets, which contradicts Step 2. The set {𝔇(G^n) > A} has measure ≤ H/A. So d_n → 0 in measure on I. Passing to a subsequence we get d_n → 0 a.e., i.e. (ii). In particular ρ_n(x_n+x) → ρ(x) := ∫f(x,v)dv a.e., and by the uniform integrability in L¹_loc(ℝ).
+
+*Step 4: the equation.* Let χ ∈ C_c¹(ℝ×𝒪) be symmetric in v. By (3.4) and (3.5)
+0 = ∫(Σξ_iG_i∂_xχ(x,i)+½ΣG_iG_j𝐄_{ij}[g1_𝒜(χ_k+χ_l−χ_i−χ_j)]+κ_nΣχ_i(M_i−G_i))dx.
+By (i), the first term converges to ∬ξf∂_xχ dvdx. The last one tends to 0. For a.e. x the second one converges to ½∬ff_*E_σ[g(χ′+χ′_*−χ−χ_*)]dvdv_* by (ii) and gP_σ(𝒜^c) → 0; and by Step 1 it is ≤ C_χρ_n(x_n+x), which converges in L¹_loc. So its integral converges. The estimates of Step 1 for f instead of g^n show that Q⁺(f,f) and ν(f)f are in L¹_loc(ℝ×𝒪), with ∫_I∫_{suppχ}(Q⁺+νf)dvdx ≤ C_χ∫_Iρdx. Hence ∬(ξf∂_xχ+Q(f,f)χ)dvdx = 0. As f and Q(f,f) are symmetric, this holds for all χ ∈ C_c¹(ℝ×𝒪). So ∂_xf = ξ^{−1}Q(f,f) ∈ L¹_loc(ℝ×𝒪) in the sense of distributions, and f is a mild solution.
+
+*Step 5: bounds.* (a), (d), (f) and the bound for ∫|v|²f follow from (ii) and Section 5, for a.e. x; j² ≤ Pρ(x) by Cauchy–Schwarz. (e) follows from Proposition 5.5(ii), (6.2) and Fatou's lemma, (b) from (iii) with I = ℝ and (6.1). Finally f > 0 a.e. by Lemma 7.2(ii). ∎
+
+---
+
+## 8. The limits at ±∞
+
+Let (ψ_m) be a dense sequence in the space of symmetric functions in C_c(𝒪), and d(μ,μ′) := Σ_m2^{−m}min(1,|∫ψ_mdμ−∫ψ_mdμ′|). For every n the map x ↦ f^n(x,·) is continuous for d. d(M₋,M₊) > 0. Let ϑ := d(M₋,M₊)/4.
+
+**Lemma 8.1.** *For every ϑ′ > 0 there are n(ϑ′) and D(ϑ′) > 0 such that for n ≥ n(ϑ′) and x₀ ∈ ℝ: if d(f^n(x₀,·),M_±) ≥ ϑ′ for both signs, then ∫_{x₀−1}^{x₀+1}𝔇(F^n)dx ≥ D(ϑ′).*
+*Proof.* Otherwise there are, for a sequence n → ∞, points x_n with d(f^n(x_n,·),M_±) ≥ ϑ′ and ∫_{x_n−1}^{x_n+1}𝔇(F^n)dx → 0. Apply Proposition 7.3. D(f(x,·)) = 0 for a.e. x ∈ (−1,1), so ff_* = f′f′_* and by Lemma 7.2 f(x,·) is a Maxwellian for a.e. x ∈ (−1,1). Hence Q(f,f) = 0 and ∂_xf = 0 on (−1,1)×𝒪. So f(x,·) = M does not depend on x ∈ (−1,1), and M has the fluxes (j,P,E), i.e. M ∈ {M₋,M₊}. But d(f(0,·),M_±) ≥ ϑ′ by (i). Contradiction. ∎
+
+**8.2. Choice of the shifts.** Let n be large. Take a maximal set of points x₁,…,x_q with mutual distances ≥ 2 in the closed set 𝖡^n := {x: d(f^n(x,·),M_±) ≥ ϑ for both signs}. By Lemma 8.1 and (6.1) q ≤ H/D(ϑ). The set 𝖡^n is contained in the union of the intervals [x_i−2,x_i+2]. The complement of this union consists of at most q+1 open intervals, and on each of them f^n(x,·) stays at a distance < ϑ from exactly one of M₋,M₊ (the two sets are open and disjoint, the interval is connected); we call it of type − or +. By Proposition 6.1 the interval that reaches −∞ is of type −, the one that reaches +∞ is of type +. Along a subsequence the number of these intervals is constant and each length converges in (0,∞] or to 0. Consider only those with length → ∞ (this includes the first and the last one), in their order on the line. The first has type − and the last has type +. So there are two consecutive ones, I′_n of type − and I″_n of type +. The distance between the right end b_n of I′_n and the left end of I″_n is bounded, say ≤ L₁, since only finitely many intervals with bounded lengths lie between them.
+Apply Proposition 7.3 with x_n := b_n. For the limit f we get, by (i),
+(8.1) d(f(x,·),M₋) ≤ ϑ for all x < 0, d(f(x,·),M₊) ≤ ϑ for all x > L₁.
+
+**8.3. First part of (c).** *d(f(x,·),M₋) → 0 as x → −∞.* Otherwise there are 0 < ϑ₁ < ϑ and points x_k → −∞ with mutual distances ≥ 2 and d(f(x_k,·),M₋) ≥ ϑ₁. Let K be an integer. For n large, d(f^n(b_n+x_k,·),M₋) ≥ ϑ₁/2 and, by (8.1), d(f^n(b_n+x_k,·),M₊) ≥ 4ϑ−2ϑ ≥ ϑ₁/2 for k = 1,…,K. By Lemma 8.1 ∫𝔇(F^n)dx ≥ KD(ϑ₁/2). For large K this contradicts (6.1). In the same way d(f(x,·),M₊) → 0 as x → +∞. As ∫_{|ξ|≥η₀}f(x,dv) ≤ P/η₀², convergence in d implies ∫ψf(x,dv) → ∫ψM_±dv for all symmetric ψ ∈ C_c(𝒪), and for all ψ ∈ C_c(𝒪) by averaging over the rotations about e₁.
+
+**8.4. Second part of (c).** Consider x → +∞; the other case is the same. If the assertion is false, there are ϵ′,ϵ₁ > 0 and y_k → ∞ such that ‖f(x,·)−M₊‖_{L¹} > ϵ′ on a subset X_k of [y_k,y_k+1] of measure ≥ ϵ₁. As ∫_{y_k}^{y_k+1}D(f(x,·))dx → 0 and ∫_{y_k}^{y_k+1}ρdx ≤ 2C₁, there are x_k ∈ X_k such that G_k := f(x_k,·) satisfies D(G_k) → 0, ∫G_kdv ≤ C, and has the moment bounds (d) and the fluxes (j,P,E).
+*G_k → M₊ narrowly.* Let μ be a narrow limit of a subsequence. By 8.3 μ = M₊dv on 𝒪. As in Step 2 of Proposition 7.3, 𝒥(Π_μ,Π′_μ) ≤ liminf 4D(G_k) = 0, and by Lemma S μ is absolutely continuous. So μ = M₊dv.
+*Q⁺(G_k,G_k)−ν(G_k)G_k → 0 in L¹(ℝ³).* From (√A−√B)² ≤ ¼𝗃(A,B) we get |A−B| ≤ 𝗃(A,B)^{1/2}(A+B)^{1/2}. So the L¹ norm is ≤ (4D(G_k))^{1/2}(2∬gG_kG_{k*}dvdv_*)^{1/2} → 0.
+*Q⁺(G_k,G_k) → Q⁺(M₊,M₊) in L¹(ℝ³).* For z₁,z₂ ∈ Par let w(z₁,z₂;·) ∈ L¹(ℝ²) be the density of the law of z(v′), weighted with g, if v ~ κ_{z₁}, v_* ~ κ_{z₂}, σ are independent. It exists if not both rings are points of the axis (proof of Lemma S), and on this set of pairs (z₁,z₂) ↦ w(z₁,z₂;·) is continuous with values in L¹: for fixed angles with g > 0, V_⊥ ≠ 0 the density is an affine image of a fixed integrable function, depending continuously on z₁,z₂, its norm is g, and the exceptional angles form a null set (where g = 0 the norm is 0). Let ω_τ(z₁,z₂) ∈ [0,1] be continuous, with compact support in {|v_⊥|²+|v_{*⊥}|² > 0}, ω_τ ↑ 1 there as τ → 0. Then ∬G_kG_{k*}ω_τw dvdv_* → ∬M₊M_{+*}ω_τw dvdv_* in L¹(ℝ²) as k → ∞, because ω_τw is a continuous function with compact support and values in L¹. The remainder has L¹ norm ∬G_kG_{k*}(1−ω_τ)g dvdv_*, which converges to ∬M₊M_{+*}(1−ω_τ)g dvdv_* as k → ∞, and this tends to 0 as τ → 0.
+*Conclusion.* ν(G_k)G_k → Q⁺(M₊,M₊) = ν(M₊)M₊ in L¹. ν(G_k) → ν(M₊) locally uniformly and ν(M₊) > 0. So G_k → M₊ in L¹_loc, and in L¹(ℝ³) by the bound of the second moments. This contradicts ‖G_k−M₊‖_{L¹} > ϵ′.
+
+This proves (c). With Proposition 7.3, Theorems 5 and 6 are proved. ∎

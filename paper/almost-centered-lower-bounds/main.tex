@@ -103,7 +103,7 @@ Let $n\ge1$ and $1<p<\infty$, and let $K\subset\R^n$ be a symmetric convex body.
 
 \textup{(b)} If $\eps^*_K(p,0)=0$, then $\eps^*_K(p,\lambda)\le(1+\lambda)^n-1$ for all $0<\lambda\le1$.
 
-\textup{(c)} If $K$ is a Euclidean ball, $n\ge3$ and $p>\frac n{n-2}$, then $\eps^*_K(p,\lambda)\le C(n,p)\,\lambda^2$ for all $0<\lambda\le1$.
+\textup{(c)} If $K$ is a Euclidean ball, $n\ge3$ and $p>\frac n{n-2}$, then $\eps^*_K(p,\lambda)\le C(n,p)\,\lambda^2$ for all $0<\lambda\le1$, with $C(n,p)<\infty$.
 \end{theorem}
 % ======================================================================
 % PLACE FOR THE RESULT ON OTHER BODIES (C^3 boundary; polytopes), PART 1 OF 3: part (d) of this theorem, or a separate theorem.
@@ -130,7 +130,7 @@ For Euclidean balls and $\lambda=1$ the best constant in \eqref{eq:lower} is $(\
 
 \emph{The centered operator.} For Euclidean balls, $n\ge3$ and $p>\frac n{n-2}$ the superharmonic function $\min(1,|x|^{2-n})$ is a fixed point of $M_0$ in $L^p(\R^n)$ \cite{Ko,IJN}, and so $\eps_K^*(p,0)=0$. Zbarsky \cite[Theorem~1]{Zb} proved $\eps^*_K(p,0)>0$ for $n\le2$, all $K$ and all $1<p<\infty$; for $n=1$ see also \cite{IZ,PL}. For $n\ge3$ and $1<p<\frac n{n-2}$ this was proved for all $K$ in \cite[Theorem~1]{CLI}, and for Euclidean balls it is false for $p=\frac n{n-2}$ \cite[Theorem~2]{CLI}. The constants in \cite[Theorem~1]{CLI} do not depend on $K$. The best $p_0(K)$ with $\eps^*_K(p,0)>0$ for $p<p_0(K)$ was introduced by Zbarsky \cite{Zb}; for many bodies, for example for cubes and $n\ge3$, it is larger than $\frac n{n-2}$ \cite{Zb,CLI}. Theorem~\ref{thm:small}(b) is elementary. For Euclidean balls and $p>\frac n{n-2}$ the best previous upper bound for $\eps^*_K(p,\lambda)$ was of the order $\lambda$ \cite[Theorem~I]{UMD}. For $\eps^*_K(p,0)=0$ and fixed $n$ no quantitative lower bound for $\eps^*_K(p,\lambda)$ as $\lambda\to0$ was known \cite[Section~11]{UMD}.
 
-\emph{Upper bounds for operator norms.} The norms of $M_0$ on $L^p(\R^n)$ are bounded independently of $n$. This was proved by Stein \cite{St82,SS} for Euclidean balls and $p>1$, by Bourgain \cite{Bo86a} for all $K$ and $p=2$, by Bourgain \cite{Bo86b} and Carbery \cite{Ca} for all $K$ and $p>\frac32$, by M\"uller \cite{Mu} for the unit balls of $\ell^n_q$, $1\le q<\infty$, and $p>1$, and by Bourgain \cite{Bo14} for cubes and $p>1$. See the survey \cite{DGM}, and \cite{KMPW} for discrete analogues. In \cite{Bo86a,Bo86b,Ca} the averages over $x+rK$ are compared with the Poisson semigroup. We use the same idea for lower bounds, with the heat semigroup. We do not need a bound for a maximal function of the difference; a bound in $\ell^p$ over the dyadic scales suffices. This is elementary, and it works for all $K$ and all $p>2$.
+\emph{Upper bounds for operator norms.} The norm of $M_0$ on $L^p(\R^n)$ is bounded independently of $n$ for Euclidean balls and $p>1$ (Stein \cite{St82,SS}), for all $K$ and $p=2$ (Bourgain \cite{Bo86a}), for all $K$ and $p>\frac32$ (Bourgain \cite{Bo86b}, Carbery \cite{Ca}), for the unit balls of $\ell^n_q$, $1\le q<\infty$, and $p>1$ (M\"uller \cite{Mu}), and for cubes and $p>1$ (Bourgain \cite{Bo14}). See the survey \cite{DGM}, and \cite{KMPW} and the unrefereed preprint \cite{KNW} for discrete analogues. These theorems do not give lower bounds for $\nm{M_\lambda f}_p/\nm f_p$. But one idea is common: in Bourgain's proof for $p=2$ the averages over $x+rK$ are compared with the Poisson semigroup, by means of the decay of the Fourier transform of $\one_K$. We compare them with the heat semigroup. We do not need a bound for a maximal function of the difference; a bound in $\ell^p$ over the dyadic scales suffices. This is elementary, and it works for all $K$ and all $p>2$.
 
 As far as we know, Theorem~\ref{thm:main}, Theorem~\ref{thm:upper} for bodies other than cubes, Theorem~\ref{thm:small}(a) and~(c), and the results of Section~\ref{sec:joint} are new. The problem sheet \cite{N029} contains the first three of them, with short versions of the proofs.
 
@@ -152,6 +152,8 @@ For fixed $n$ an alternative of this kind is used in \cite{IJN}. By \cite[Lemma~
 \emph{Theorem~\ref{thm:upper}.} We remove from a cube thin parallel slabs of relative density $1-\theta$, and repeat this at much finer scales. The level sets of $M_1\one_E$ for the resulting set $E$ are nearly as small as possible.
 
 \emph{Theorem~\ref{thm:small}.} The lower bound rests on a quantitative form of \cite[Lemma~1]{IJN}. If $0\le g\le1$ and the mean of $M_\lambda g-g$ on a body is at most $\eta\lambda^2$, then the gradient of a mollification of $g$ is of the order $\sqrt\eta$, and so $g$ is nearly constant. A stopping-time argument and Vitali's covering lemma give (a). For (c) we show that $M_\lambda(u^\alpha)\le(1+C\lambda^2)u^\alpha$ if $u>0$ is superharmonic and $0<\alpha<1$. A shift of the center can raise the average of $u$ by a term of the first order in $\lambda$, but for $u^\alpha$ the strict concavity compensates this up to $C\lambda^2$.
+
+Sections~\ref{sec:prelim}--\ref{sec:proof} contain the proof of Theorem~\ref{thm:main}. Theorem~\ref{thm:upper} is proved in Section~\ref{sec:upper} and Theorem~\ref{thm:small} in Section~\ref{sec:lambda}. Section~\ref{sec:joint} treats Euclidean balls, and Section~\ref{sec:open} contains open problems.
 
 \subsection*{Notation}
 $|x|$ is the Euclidean norm of $x\in\R^n$, $B$ is the closed Euclidean unit ball, $B(a,r)=a+rB$, and $|E|$ is the Lebesgue measure of $E$. For functions with values in a Euclidean space, in particular for gradients and for matrices with the Hilbert--Schmidt norm $|\cdot|$, $\nm F_p$ is the norm of $|F|$ in $L^p(\R^n)$. $\nabla F$ is the matrix of all first derivatives of $F$, $D^2u=\nabla\nabla u$. $C_p$ and $c_p$ denote positive constants that depend only on $p$ and may change from line to line; $p'=\frac p{p-1}$. All functions $f$ to which a maximal operator is applied are non-negative.
@@ -191,7 +193,7 @@ If $F$ is a smooth function with values in a Euclidean space and $F,\nabla F\in 
 \end{lemma}
 
 \begin{proof}
-By \eqref{eq:normal}, $\E|Sw|^2=|S|^2=\E|Sg|^2$. By Borell's lemma \cite{Bo74,Bo75} the moments of a seminorm of a random vector with a log-concave distribution are comparable, with constants that depend only on the order of the moments. This proves \eqref{eq:borell}. For \eqref{eq:diffq} write $F(x+rw)-F(x)=\int_0^r\nabla F(x+sw)w\dd s$. By Minkowski's inequality the first left side is at most $\int_0^r(\E\int|\nabla F(x+sw)w|^q\dd x)^{1/q}\dd s$. For fixed $w$ and $s$ the substitution $x\mapsto x-sw$ removes the shift. So the integrand is $(\int\E|\nabla F(x)w|^q\dd x)^{1/q}\le C_q\nm{\nabla F}_q$ by \eqref{eq:borell}. The proof for $g$ is the same.
+By \eqref{eq:normal}, $\E|Sw|^2=|S|^2=\E|Sg|^2$. The distributions of $w$ and $g$ are log-concave. By Borell's lemma \cite{Bo74,Bo75} the moments of a seminorm of a random vector with a log-concave distribution are comparable, with constants that depend only on the order of the moments. This proves \eqref{eq:borell}. For \eqref{eq:diffq} write $F(x+rw)-F(x)=\int_0^r\nabla F(x+sw)w\dd s$. By Minkowski's inequality the first left side is at most $\int_0^r(\E\int|\nabla F(x+sw)w|^q\dd x)^{1/q}\dd s$. For fixed $w$ and $s$ the substitution $x\mapsto x-sw$ removes the shift. So the integrand is $(\int\E|\nabla F(x)w|^q\dd x)^{1/q}\le C_q\nm{\nabla F}_q$ by \eqref{eq:borell}. The proof for $g$ is the same.
 \end{proof}
 
 \begin{lemma}\label{lem:fourier}
@@ -233,7 +235,7 @@ For $f\in L^q(\R^n)$, $1<q<\infty$, put
 \begin{equation}\label{eq:mart}
 u_t=P_tf\quad(t>0),\qquad m_s=u_{T-s}(X_s)\quad(0\le s<T),\qquad m_T=f(X_T).
 \end{equation}
-For almost every fixed $x$ this is the martingale $\E[f(x+b_T)|b_{s'},s'\le s]$. It is continuous for $s<T$, and $m_s\to m_T$ almost surely as $s\to T$.
+Fix $x$. Then $\E|f(x+b_T)|^q=P_T|f|^q(x)<\infty$, and by the Markov property $m_s=\E[f(x+b_T)\,|\,b_{s'},\,s'\le s]$. So $m$ is a martingale. It is continuous for $s<T$, and $m_s\to m_T$ almost surely as $s\to T$ by the martingale convergence theorem.
 
 \begin{lemma}\label{lem:LP}
 \textup{(i)} $\nm{\sup_{t>0}P_t|f|}_q\le q'\,\nm f_q$ for $1<q<\infty$.
@@ -244,11 +246,11 @@ For almost every fixed $x$ this is the martingale $\E[f(x+b_T)|b_{s'},s'\le s]$.
 \end{lemma}
 
 \begin{proof}
-(i) Let $f\ge0$. By Doob's inequality for almost every $x$, integrated over $x$, $\tn{\sup_{s<T}m_s}_q\le q'\tn{m_T}_q=q'\nm f_q$. By \eqref{eq:reversal} $m_{T-t}=u_t(y+\beta_t)$, and the mean of this over $\beta$ is $P_tu_t(y)=P_{2t}f(y)$. So $\sup_{t\le T}P_{2t}f(y)$ is at most the mean over $\beta$ of $\sup_{s<T}m_s$, and its norm in $L^q(dy)$ is at most $q'\nm f_q$. Let $T\to\infty$.
+(i) Let $f\ge0$. We use Doob's inequality for every fixed $x$ and integrate over $x$: $\tn{\sup_{s<T}m_s}_q\le q'\tn{m_T}_q=q'\nm f_q$. By \eqref{eq:reversal} $m_{T-t}=u_t(y+\beta_t)$, and the mean of this over $\beta$ is $P_tu_t(y)=P_{2t}f(y)$. So $\sup_{t\le T}P_{2t}f(y)$ is at most the mean over $\beta$ of $\sup_{s<T}m_s$, and its norm in $L^q(dy)$ is at most $q'\nm f_q$. Let $T\to\infty$.
 
 (ii) By Lemma~\ref{lem:heat}(i) the function is at most $(\sup_tP_t(f^2))^{1/2}$. Use (i) with the exponent $\frac q2>1$.
 
-(iii) By It\^o's formula the quadratic variation of $m$ on $[0,T)$ is $\int_0^T|\nabla u_{T-s}(X_s)|^2\dd s$. By the inequality of Burkholder, Davis and Gundy \cite{BDG} for almost every $x$, integrated over $x$, $\tn{(\int_0^T|\nabla u_{T-s}(X_s)|^2\dd s)^{1/2}}_q\le C_q\tn{m_T-m_0}_q\le C_q\nm f_q$. By \eqref{eq:reversal} the integral is $\int_0^T|\nabla u_t(y+\beta_t)|^2\dd t$. Since $\frac q2\ge1$, Jensen's inequality for the mean over $\beta$ gives $\nm{(\int_0^TP_t|\nabla u_t|^2\dd t)^{1/2}}_q\le C_q\nm f_q$. Finally $|\nabla u_{2t}|^2=|P_t\nabla u_t|^2\le P_t|\nabla u_t|^2$, so $\int_0^{2T}|\nabla u_t|^2\dd t=2\int_0^T|\nabla u_{2t}|^2\dd t\le2\int_0^TP_t|\nabla u_t|^2\dd t$. Let $T\to\infty$.
+(iii) By It\^o's formula the quadratic variation of $m$ on $[0,T)$ is $\int_0^T|\nabla u_{T-s}(X_s)|^2\dd s$. By the inequalities of Burkholder, Davis and Gundy \cite{BDG} and of Doob for every fixed $x$, integrated over $x$, $\tn{(\int_0^T|\nabla u_{T-s}(X_s)|^2\dd s)^{1/2}}_q\le C_q\tn{m_T-m_0}_q\le C_q\nm f_q$. By \eqref{eq:reversal} the integral is $\int_0^T|\nabla u_t(y+\beta_t)|^2\dd t$. Since $\frac q2\ge1$, Jensen's inequality for the mean over $\beta$ gives $\nm{(\int_0^TP_t|\nabla u_t|^2\dd t)^{1/2}}_q\le C_q\nm f_q$. Finally $|\nabla u_{2t}|^2=|P_t\nabla u_t|^2\le P_t|\nabla u_t|^2$, so $\int_0^{2T}|\nabla u_t|^2\dd t=2\int_0^T|\nabla u_{2t}|^2\dd t\le2\int_0^TP_t|\nabla u_t|^2\dd t$. Let $T\to\infty$.
 \end{proof}
 
 \subsection{The oscillation of a function}
@@ -331,7 +333,7 @@ Let $K$ be in normal position, $2<p<\infty$, $0\le f\in L^p(\R^n)$ and $0\le h\i
 \begin{proof}
 We may assume $f\ne0$. Let $T=4^{k_0}$, $k_0\in\N$. We use the martingale \eqref{eq:mart}, and put $m^*=\sup_{0\le s<T}m_s$; so $m^*\ge m_T$.
 
-\emph{Step 1: a lower bound for $m^*-m_T$.} Fix $x$, such that $m$ is a martingale with $\E(m_T)^p<\infty$. Then $m_0=u_T(x)$ is a number, and $\E m_T=m_0$. For $\alpha>m_0$ let $\sigma_\alpha$ be the first time $s<T$ with $m_s=\alpha$. By continuity $\{m^*>\alpha\}\subset\{\sigma_\alpha<T\}\subset\{m^*\ge\alpha\}$. So $\E[m_T;m^*\ge\alpha]=\alpha\,\Pb(m^*\ge\alpha)$ for all $\alpha>m_0$ except countably many. We multiply by $(p-1)\alpha^{p-2}$ and integrate over $\alpha>m_0$:
+\emph{Step 1: a lower bound for $m^*-m_T$.} This step is the well-known proof of Doob's inequality; for continuous martingales there are equalities in it. Fix $x$. Then $m_0=u_T(x)$ is a number, and $\E m_T=m_0$. For $\alpha>m_0$ let $\sigma_\alpha$ be the first time $s<T$ with $m_s=\alpha$, and $\sigma_\alpha=T$ if there is no such time. By continuity $\{m^*>\alpha\}\subset\{\sigma_\alpha<T\}\subset\{m^*\ge\alpha\}$. By the optional stopping theorem $\E[m_T;\sigma_\alpha<T]=\alpha\,\Pb(\sigma_\alpha<T)$. So $\E[m_T;m^*\ge\alpha]=\alpha\,\Pb(m^*\ge\alpha)$ for all $\alpha>m_0$ except countably many. We multiply by $(p-1)\alpha^{p-2}$ and integrate over $\alpha>m_0$:
 \[
 \E\bigl[m_T\bigl((m^*)^{p-1}-m_0^{p-1}\bigr)\bigr]=\tfrac{p-1}p\,\E\bigl[(m^*)^p-m_0^p\bigr].
 \]
@@ -360,11 +362,15 @@ A supremum over $k$ is at most the $\ell^p$ norm over $k$. So
 \begin{equation}\label{eq:Z}
 (P_{\rho^2}-A_\rho)f=(1-A_\rho)u_{\rho^2}+\int_0^{\rho^2/2}R_\sigma\bigl(\sqrt\sigma\,\nabla u_\sigma\bigr)\frac{d\sigma}\sigma,\qquad R_\sigma F=\sqrt\sigma\,A_\rho\dv P_\sigma F .
 \end{equation}
-By \eqref{eq:diffq} $\nm{(1-A_\rho)u_{\rho^2}}_p\le C_p\rho\nm{\nabla u_{\rho^2}}_p=C_pa(4^k)$. The operator $R_\sigma$ maps vector fields to functions. By Lemma~\ref{lem:heat}(ii) its norm on $L^{2p}$ is at most $C_p$. On $L^2$ it acts on the Fourier transform by $\hat F(\xi)\mapsto i\sqrt\sigma\,\ip{\hat F(\xi)}\xi\,\E e^{i\rho\ip\xi w}\,e^{-\sigma|\xi|^2/2}$. By Lemma~\ref{lem:fourier} its norm on $L^2$ is at most $\sup_\xi\sqrt\sigma\,|\xi|\frac C{\rho|\xi|}=C\sqrt\sigma/\rho$. By the Riesz--Thorin theorem its norm on $L^p$ is at most $C_p(\sqrt\sigma/\rho)^\theta$ with $\theta=\frac1{p-1}$, because $\frac1p=\frac{1-\theta}{2p}+\frac\theta2$. Hence
+By \eqref{eq:diffq} $\nm{(1-A_\rho)u_{\rho^2}}_p\le C_p\rho\nm{\nabla u_{\rho^2}}_p=C_pa(4^k)$. The operator $R_\sigma$ maps vector fields to functions. By Lemma~\ref{lem:heat}(ii) its norm on $L^{2p}$ is at most $C_p$. On $L^2$ it acts on the Fourier transform by $\hat F(\xi)\mapsto i\sqrt\sigma\,\ip{\hat F(\xi)}\xi\,\E e^{i\rho\ip\xi w}\,e^{-\sigma|\xi|^2/2}$. By Lemma~\ref{lem:fourier} its norm on $L^2$ is at most $\sup_\xi\sqrt\sigma\,|\xi|\frac C{\rho|\xi|}=C\sqrt\sigma/\rho$. By the Riesz--Thorin theorem (for fields with values in $\mathbb C^n$) its norm on $L^p$ is at most $C_p(\sqrt\sigma/\rho)^\theta$ with $\theta=\frac1{p-1}$, because $\frac1p=\frac{1-\theta}{2p}+\frac\theta2$. Hence
 \[
 \nm{(P_{4^k}-A_{2^k})f}_p\le C_pa(4^k)+C_p\int_0^{4^k}\bigl(\sigma4^{-k}\bigr)^{\theta/2}a(\sigma)\,\frac{d\sigma}\sigma .
 \]
-By H\"older's inequality the $p$-th power of the integral is at most $C_p\int_0^{4^k}(\sigma4^{-k})^{\theta/2}a(\sigma)^p\frac{d\sigma}\sigma$, and $\sum_{k:\,4^k\ge\sigma}(\sigma4^{-k})^{\theta/2}\le C_p$. With Lemma~\ref{lem:B}(iii) it follows that the last sum in \eqref{eq:UVZ} contributes at most $C_p\cB$.
+In particular the integral in \eqref{eq:Z} converges absolutely in $L^p$. By H\"older's inequality the $p$-th power of the last integral is at most
+\[
+C_p\int_0^{4^k}\bigl(\sigma4^{-k}\bigr)^{\theta/2}a(\sigma)^p\,\frac{d\sigma}\sigma .
+\]
+We sum over $k$. For fixed $\sigma$ the sum of $(\sigma4^{-k})^{\theta/2}$ over all $k$ with $4^k\ge\sigma$ is at most $C_p$. With Lemma~\ref{lem:B}(iii) it follows that the last sum in \eqref{eq:UVZ} contributes at most $C_p\cB$.
 
 \emph{Conclusion.} By \eqref{eq:doob} and \eqref{eq:UVZ} $\frac1p(\nm f_p-\nm{P_Tf}_p^p\nm f_p^{1-p})\le\nm h_p+C_p\cB$, where $C_p$ does not depend on $T$. As $T\to\infty$, $\nm{P_Tf}_p\to0$.
 \end{proof}
@@ -698,6 +704,9 @@ S.~Korry, \emph{Fixed points of the Hardy--Littlewood maximal operator}, Collect
 
 \bibitem{KMPW}
 D.~Kosz, M.~Mirek, P.~Plewa and B.~Wr\'obel, \emph{Some remarks on dimension-free estimates for the discrete Hardy--Littlewood maximal functions}, Israel J. Math. \textbf{254} (2023), no.~1, 1--38; arXiv:2010.07379.
+
+\bibitem{KNW}
+D.~Kosz, J.~Niksi\'nski and B.~Wr\'obel, \emph{Uniform estimates for Delannoy numbers and dimension-free estimates for discrete maximal functions over cross-polytopes}, unrefereed preprint, 2026, arXiv:2604.15844.
 
 \bibitem{Le10}
 A.~K.~Lerner, \emph{Some remarks on the Fefferman--Stein inequality}, J. Anal. Math. \textbf{112} (2010), 329--349.

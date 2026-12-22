@@ -2,6 +2,36 @@ Curated by Paata Ivanisvili
 
 # Revisions — paper/lattice-lebesgue
 
+## Version 4, after the paper audits (22 December 2026, 05:31 PT): FINAL
+
+Both paper audits of version 4: ACCEPT WITH FIXES (`AUDIT_paper_1_v4.md`: 0 FATAL, 1 MAJOR, 13 MINOR; `AUDIT_paper_2_v4.md`: 0 FATAL, 0 MAJOR, 10 MINOR). All fixes are applied.
+Before: `main.tex` md5 5a6855e9db6bddc210e50eb44a061dbd, 14 pages. After: `main.tex` md5 32b089b1e34c60664fe60f42e669b830, `main.pdf` md5 31f0258dfb90bdc5181711bc9cba155d, 15 pages, 21 references.
+No theorem, no constant and no number of a statement changed. Audit 1 numbers its minor points 1–13, audit 2 calls its points F1–F10.
+
+| Request | Location | Change |
+|---|---|---|
+| Audit 1, MAJOR 1 | abstract; after Theorem 1.4; Section 1.4 | Travaglini (1993, p. 110) stated the bound for planar sets that agree with an angle near one point. New paragraph "Sets that agree with a polygon near one point"; the credit is also in the abstract and after Theorem 1.4, where it includes the example of the square with thin cusps. The abstract also says that the order for polyhedra was known |
+| Audit 1, 1 | Section 1.4 | polygons with real dilations are in [NP, §0]; new are the constant c(n) for polyhedra that are not convex and the uniformity in the translations |
+| Audit 1, 2 | Section 1.4 | comment on the constants in [Li, (6.1)] |
+| Audit 1, 3 = F2 | Section 1.4 | Lebedev: the integral of the square over ∣x∣ > R is at most C/R; with this Hölder's inequality gives a power of R |
+| Audit 1, 4 | Section 1.4 | how the inverse theorem in [Als] is applied (integers k₁+Mk₂) |
+| Audit 1, 5 = F3 | Section 1.5(3) | "n ≥ 3" removed; for n = 2 the case that version 3 contains (Corollary 7.8(c), sets that are the closure of their interior) is named |
+| Audit 1, 6 | Section 1.6 | list of the main results of version 3 that are not contained in version 4: explicit constants in every dimension (Theorem 1.7, and also Theorem 1.8 with Corollary 1.9), Theorem 1.5 also for sets without a ball, profiles that depend on N, the lower bound of order N for random sets (Theorem 11.9) |
+| Audit 1, 7 | after the proof of Theorem 1.5 | general form: fewer than Qⁿ changed points imply ‖R‖ ≥ c₁ lnⁿ(N/Q) |
+| Audit 1, 8 = F6 | Section 7 | only "if κ is a node of level 1, then t ∈ π(W)" is said and used |
+| Audit 1, 9 = F7 | end of Section 9 | the conclusion for counterexamples is stated for sequences; for sets with nonnegative coordinates credit to Hardy's inequality, new reference [KL] |
+| Audit 1, 10 | Corollary 1.3(2) | definition of a Hölder domain |
+| Audit 1, 11 | after Theorem 1.9 | for F of class Cⁿ, n ≥ 2, almost every level gives at least the order N^((n−1)/2) (Sard's theorem and [Li, Theorems 1.3 and 4.2]) |
+| Audit 1, 12 | Section 1.1 | boundedness and the dependence of the constant on W are implicit in the source |
+| Audit 1, 13; F10 | Sections 1.3, 1.4, 8 (Step 4) | wording; [Li, Lemma 4.2] for the localization by windows; the functions g_i and measures μ_i depend on N, the constants do not |
+| F1 | Section 1.1 | L_N([0,1)ⁿ) ≤ (1+ln N)ⁿ for all integers N ≥ 1 |
+| F4 | Remark 4.4 | c or α has to be fixed too |
+| F5 | proof of Lemma 6.2 | m(s) = min(1, min g) |
+| F8 | proof of Theorem 1.11 | Bertrand's postulate is named |
+| F9 | proof of Corollary 1.3(1) | reference for the snowflake domain, new reference [BK] |
+
+Not applied (optional in both audits): the case n = 2 of Theorem 1.7(2) for all o-minimal expansions of the real field (two independent proofs), and one remark on functions with values in [0,1]; see `STATUS.md`.
+
 ## Version 4 (22 December 2026, 04:50 PT): new text, draft 1, before the paper audits
 
 Before: version 3.2, `main.tex` md5 d1c20e21d30a21b896d3733713d6f835, 40 pages; kept unchanged in `version_3_2/`. After: `main.tex` md5 5a6855e9db6bddc210e50eb44a061dbd, 14 pages.
@@ -10,10 +40,10 @@ Reason: the conjecture is now proved for large classes of sets in every dimensio
 | New | Relation to version 3.2 |
 |---|---|
 | Title "Lebesgue constants of dilates of non-convex sets and a conjecture of Nazarov" | before: "Lower bounds for Lebesgue constants of dilates of non-convex sets: a lattice reformulation, fat extremes, and localization in the plane" |
-| Theorem 1.2, Corollary 1.3 (corkscrew and horn conditions) | contain Corollary 1.6(a)–(c), without explicit constants |
+| Theorem 1.2, Corollary 1.3 (corkscrew and horn conditions) | contain Corollary 1.6(a), (b), without explicit constants; Corollary 1.6(c) (polygons) is in Theorem 1.7(1) |
 | Theorem 1.4, Corollary 1.6 (one good exposed point) | contain Theorems 1.7 and 1.10 and Corollaries 7.7, 7.8 and 8.2 (dilates of a fixed set), without explicit constants, in every dimension |
-| Theorem 1.5 (stability) | contains Theorem 1.8 and Corollary 1.9: N^{n−ε} points in place of N^{1−ε} hyperplanes |
-| Theorem 1.7 (polyhedra, tame sets), Theorem 1.8 (domains), Theorem 1.9 (superlevel sets) | new |
+| Theorem 1.5 (stability) | contains Corollary 1.9(iii) for convex W₀, without explicit constants: N^{n−ε} points in place of points on N^{1−ε} hyperplanes. The explicit bounds of Theorem 1.8 and Corollary 1.9 for p hyperplanes are only in version 3 (entry corrected after paper audit 1) |
+| Theorem 1.7 (polyhedra, tame sets), Theorem 1.8 (domains), Theorem 1.9 (superlevel sets) | new, except for polygons (see above) |
 | Theorem 1.10 (quasi-periodic sets) | contains Proposition 10.3 for Hölder continuous profiles |
 | Theorem 1.11 (finite sets of lattice points) | Theorem 1.2 and Corollary 1.3, shorter proof |
 | Proposition 9.1 (vertices) | replaces Proposition 10.1(1), (4) near the vertices, in every dimension |

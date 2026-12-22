@@ -22,8 +22,8 @@
  
  (3) \emph{The sphere.} The value of the limit in Theorem~\ref{thm:sphere} is known only for $w=\frac\pi2$ \cite{Rad26}. For bounds see \cite{HPS26}, and \cite{Pul26} for $w=\frac{2\pi}3$ (unrefereed preprint).
  
--(4) \emph{Fixed dimension.} Which bodies have the smallest volume in the two symmetric classes of Theorem~\ref{thm:sym}, if $n$ is fixed? Among the bodies that are invariant under all permutations of the coordinates $M_n$ is not a minimizer already for $n=2$, because the Reuleaux triangles with the axis $x_1=x_2$ belong to this class. In the class with the symmetries of a regular simplex $U_n$ is not a minimizer if $n\ge4$ \cite{Wan26}.
-+(4) \emph{Fixed dimension.} Which bodies have the smallest volume in the two symmetric classes of Theorem~\ref{thm:sym}, if $n$ is fixed? The body $M_n$ is not a minimizer in its class if $n\ge2$ (Remark~\ref{rem:notmin}; for $n=2$ the Reuleaux triangles with the axis $x_1=x_2$ belong to this class), and $U_n$ is not a minimizer in its class if $n\ge4$ \cite{Wan26}.
+-(4) \emph{Fixed dimension.} Which bodies have the smallest volume in the classes of Theorem~\ref{thm:sym}, if $n$ is fixed? Among the bodies that are invariant under all permutations of the coordinates $M_n$ is not a minimizer already for $n=2$, because the Reuleaux triangles with the axis $x_1=x_2$ belong to this class. In the class with the symmetries of a regular simplex $U_n$ is not a minimizer if $n\ge4$ \cite{Wan26}.
++(4) \emph{Fixed dimension.} Which bodies have the smallest volume in the classes of Theorem~\ref{thm:sym}, if $n$ is fixed? The body $M_n$ is not a minimizer in its class if $n\ge2$ (Remark~\ref{rem:notmin}; for $n=2$ the Reuleaux triangles with the axis $x_1=x_2$ belong to this class), and $U_n$ is not a minimizer in its class if $n\ge4$ \cite{Wan26}.
  
  \subsection*{Acknowledgments}
  The proofs in this paper were generated using Grok Bot using Grok Build.

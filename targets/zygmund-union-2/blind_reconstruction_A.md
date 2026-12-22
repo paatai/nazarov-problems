@@ -17,9 +17,30 @@ Disclosure of earlier exposure. In an earlier task today (problem N127) I read n
 | Proposition 3 | VALID | Section 3, own proof |
 | Proposition 4 | VALID | Section 4, own proof from the stated known fact |
 
-## 1. Theorem 1 (in progress)
+## 1. Theorem 1 (level 1 work, 05:09–05:50 PT)
 
-Generic directions are proved; the finite-dimensional bad directions are open. To be completed.
+Fix J, R and m > 1 − 1/J. The case m = 1 is trivial (C = 1), so let m < 1. Choose 1 − 1/J < m′ < m, put η = (1/J − (1 − m′))/2 and c₀ = 1 − J(1 − m′ + η) > 0, and let N = ⌊JR/(4η²)⌋. Replacing Γ_j by Γ′_j = Λ ∩ Γ_j \ (Γ_1 ∪ … ∪ Γ_{j−1}), we may assume that Λ is the disjoint union of the Γ′_j and that R(Γ′_j) ≤ R. Write f = Σ_j f_j with f_j ∈ L²_{Γ′_j}; these pieces are orthogonal.
+
+**Lemma A (few bad directions for large sets).** If μ(E′) ≥ m′, there is a subspace W(E′) ⊂ L²_Λ with dim W ≤ N such that ‖f − P_W f‖² ≤ c₀^{−1}∫_{E′}|f|² for every f ∈ L²_Λ.
+
+*Proof.* Put S = 𝕋 \ E′, so μ(S) ≤ 1 − m′. For each j, the compression A_j of multiplication by 1_S − μ(S) to L²_{Γ′_j} has ‖A_j‖²_HS ≤ Rμ(S)(1 − μ(S)) ≤ R/4, as in Proposition 3(b). Let V_j be the span of its eigenvectors with |eigenvalue| > η; then dim V_j ≤ R/(4η²). Put V = ⊕_jV_j, so dim V ≤ N.
+- If g ∈ L²_Λ and g ⊥ V, then each piece satisfies g_j ⊥ V_j. Hence ‖1_Sg_j‖² ≤ (μ(S)+η)‖g_j‖², and by Cauchy–Schwarz
+  ‖1_Sg‖² ≤ (Σ_j‖1_Sg_j‖)² ≤ J(μ(S)+η)‖g‖² ≤ (1−c₀)‖g‖², so ∫_{E′}|g|² ≥ c₀‖g‖².
+- Let T be the compression of multiplication by 1_{E′} to L²_Λ, and W its spectral subspace for [0, c₀). If dim W > dim V, some 0 ≠ g ∈ W ∩ V^⊥ would satisfy ⟨Tg,g⟩ < c₀‖g‖², contradicting the first item. So dim W ≤ N.
+- W is T-invariant and ⟨Tg,g⟩ ≥ c₀‖g‖² on W^⊥. So for f = w + g with w ∈ W, g ∈ W^⊥: ∫_{E′}|f|² = ⟨Tw,w⟩ + ⟨Tg,g⟩ ≥ c₀‖g‖². ∎
+
+Proposition 3 shows that the Cauchy–Schwarz step is sharp at μ(S) = 1/J.
+
+**Lemma B (shifts).** For t ∈ ℝ let f_t(x) = f(x+t) and ω_E(t) = μ(E \ (E − t)). Then f_t ∈ L²_Λ, and ω_E(t) → 0 as t → 0 (continuity of translation in L¹). If t_1, …, t_N satisfy Σ_i ω_E(t_i) ≤ m − m′, then E* = E ∩ ⋂_i(E − t_i) has μ(E*) ≥ m′. Moreover ∫_{E*}|f_{t_i}|² ≤ ∫_E|f|², because E* + t_i ⊂ E.
+
+**Consequence (approximate recurrence).** Let ∫_E|f|² ≤ θ‖f‖² with ‖f‖ = 1, and let h > 0 be so small that Σ_{i≤N} ω_E(ih) ≤ m − m′.
+- By Lemmas A and B, f_0, f_h, …, f_{Nh} all lie within distance (θ/c₀)^{1/2} of the same space W(E*), whose dimension is at most N.
+- So some unit a ∈ ℂ^{N+1} gives ‖Σ_i a_i f_{ih}‖ ≤ ((N+1)θ/c₀)^{1/2} =: ε₁. By translation invariance the same bound holds for Σ_i a_i f_{(k+i)h} for every k ∈ ℤ.
+- In Fourier terms, Σ_λ|f̂(λ)|²|p(e^{2πiλh})|² ≤ ε₁², where p(w) = Σ_i a_i w^i.
+- By the Nazarov–Turán inequality for the N+1 exponentials in p (L² norm 1 on the circle), |p| < δ only on a union of at most N arcs of total length ≤ Aδ^{1/N}. So the spectral measure of f lies, up to ε₁²/δ², on the λ with λh mod 1 in these arcs.
+- Along each orbit k ↦ f(x + kh), f is then an exponential sum with at most N terms, up to errors O(kδ^{1/N} + ε₁/δ) in L²(dx).
+
+**Where it stops.** To conclude one needs a Turán-type step along the orbits x + kh, k ≤ K, with K h ≳ 1, so that the orbits sample E with density about μ(E). This forces δ ≪ h^N, and hence θ ≪ h^{2N}, where h ≤ h₀(E) depends on the modulus ω_E. The resulting bound for C(E,Λ) depends on E, not only on μ(E). A uniform bound needs a spreading argument of Nazarov type. Lemma A is exactly the "bounded number of bad directions for all sets of measure ≥ m′" input of such a scheme.
 
 ## 2. Corollary 2 from Theorem 1
 

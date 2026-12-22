@@ -255,7 +255,7 @@ Now let $y=0$, $v=\nu(D)\in(0,1)$ and $L=s(z-u)$. By \eqref{eq:alpha}, for $\del
 \]
 If $v\le v_M$ with $v_M=e^{-\epsilon/(\delta-\delta')}$, then the second bound gives $\nu(A)\ge v^\delta$. As $v\uparrow1$, the quotient $(1-v^\delta)/(1-v^{\delta'})$ tends to $\delta/\delta'>1$. Since $v_M\to1$ and $\epsilon\to0$ as $M\to\infty$, this quotient is at least $e^\epsilon$ for all $v\in[v_M,1)$ if $M$ is large. Then the first bound gives $\nu(B)\le1-v^\delta$.
 
-\emph{Case 3: $L>\sqrt M$.} Since $(e^a-1)/(e^b-1)\le e^{a-b}$ for $0<a<b$, we have $v\le e^{-L}$. Let $z\in I_k$. The interval $I_{k+1}$ lies in $(0,z)$, and its part in $A$ has the length $(1-\beta_{k+1})\ell_{k+1}$, up to a point. Here $1-\beta_{k+1}=\alpha(r_{k+2})\ge\alpha(r_1)$. Moreover $z-u\le r_k-u\le2(z-u)$, so
+\emph{Case 3: $L>\sqrt M$.} Since $(e^a-1)/(e^b-1)\le e^{a-b}$ for $0<a<b$, we have $v\le e^{-L}$. Let $z\in I_k$. The interval $I_{k+1}$ lies in $(0,z)$, and its part in $A$ has the length $(1-\beta_{k+1})\ell_{k+1}$. Here $1-\beta_{k+1}=\alpha(r_{k+2})\ge\alpha(r_1)$. Moreover $z-u\le r_k-u\le2(z-u)$, so
 \[
 \ell_{k+1}=\bigl(1-\tfrac1M\bigr)\frac{r_k-u}M\ge\frac{z-u}{2M},\qquad z-r_{k+2}\le\ell_k+\ell_{k+1}\le\frac{2(r_k-u)}M\le\frac{4(z-u)}M .
 \]
@@ -273,3 +273,164 @@ Let $M$ be so large that Lemma~\ref{lem:logaffine} holds, and let $\nu$ be a log
 Let $D_1\subset A_1\subset(0,1)$ be sets for $n=1$. For part (a) with $n\ge2$ we take $D=D_1\times(0,1)^{n-1}$ and $A=A_1\times(0,1)^{n-1}$. The image of a log-concave probability measure on $(0,1)^n$ under $x\mapsto x_1$ is a log-concave probability measure on $(0,1)$. So \eqref{eq:pair} follows from the case $n=1$.
 
 For part (b) let $P:\R^n\to\R$ be an affine function with $P(K)=(0,1)$, and let $D=K\cap P^{-1}(D_1)$ and $A=K\cap P^{-1}(A_1)$. Then $\nu(A)\ge\nu(D)^\delta$ for all log-concave probability measures $\nu$ on $K$, again by projection. Since $K$ is bounded, the image under $P$ of the normalized volume on $K$ has a density that is bounded by a number $c_K$. So $|A|\le c_K|A_1|\,|K|\le c_K(u^\delta+\eps)|K|$, and this is at most $\eta|K|$ if $u$ and $\eps$ are small. Clearly $|D|>0$. \qed
+
+\section{The operation \texorpdfstring{$\sharp$}{sharp}: proof of Theorem~\ref{thm:sharpop}}\label{sec:sharpop}
+
+\subsection{Definition and formal properties}\label{ss:defsharp}
+For $x,y\in\R^n$ let $[y,x)=[y,x]\setminus\{x\}$. Let $K\subset\R^n$ be a nonempty open convex set, $A\subset K$ a Borel set and $B=K\setminus A$. Let $A^\sharp$ be the set of all $x\in A$ such that
+\begin{equation}\label{eq:sharpdef}
+\nu\bigl(B\cap[y,x)\bigr)+\nu\bigl([x,z]\bigr)^\delta\ \le\ 1
+\end{equation}
+for all $y,z\in K$ with $x\in[y,z]$ and all log-concave probability measures $\nu$ on $[y,z]$. This means that $\nu(A')\ge\nu([x,z])^\delta$ for the set $A'=(A\cap[y,x))\cup[x,z]$, as \eqref{eq:lc} would give if $[x,z]$ were in the core of $A'$. Since $y$ and $z$ can be exchanged, \eqref{eq:sharpdef} is a condition for both directions at $x$. It holds trivially if $\nu$ is a point mass, if $x=y$, or if $x=z$ and $\nu$ is not a point mass.
+
+Property \pM\ is clear. For \pP\ let $P$ and $\tK$ be as in Definition~\ref{def:op}, let $x\in\tK$ and $P(x)\in A^\sharp$, let $x\in[y,z]\subset\tK$, and let $\nu$ be a log-concave probability measure on $[y,z]$. If $P$ is constant on $[y,z]$, then $[y,z]\subset P^{-1}(A)$, and \eqref{eq:sharpdef} for $\tK\cap P^{-1}(A)$ is trivial. Otherwise $P$ is injective on $[y,z]$, and \eqref{eq:sharpdef} for $\tK\cap P^{-1}(A)$ and $\nu$ at $x$ is \eqref{eq:sharpdef} for $A$ and $P_\#\nu$ at $P(x)$.
+
+For \pS\ let $K=(y_0,z_0)$, $x\in A^\sharp$, $[x,z_0)\subset A$ and $x'\in[x,z_0)$. Let $y\le x'\le z$ be points of $K$, and let $\nu$ be a log-concave probability measure on $[y,z]$. Since $B\cap(x',z]=\varnothing$, \eqref{eq:sharpdef} for $x'$ is trivial if $y$ and $z$ are exchanged. As it stands it is trivial if $y\ge x$, and for $y<x$ it follows from \eqref{eq:sharpdef} for $x$, because $B\cap[y,x')=B\cap[y,x)$ and $\nu([x',z])\le\nu([x,z])$.
+
+\emph{Measurability.} Let $\cL$ be the set of all log-concave probability measures on $[0,1]$. It is closed in the compact metrizable space of all probability measures on $[0,1]$ \cite[Theorem~2.2]{Bor74}. Every instance of \eqref{eq:sharpdef} with $y\ne z$ is given by $x=y+\tau(z-y)$ with $\tau\in[0,1]$ and by the image $\nu$ of a measure $\rho\in\cL$ under $t\mapsto y+t(z-y)$. It fails if and only if
+\[
+\rho\bigl(\{t\in[0,\tau):\ y+t(z-y)\in B\}\bigr)+\rho([\tau,1])^\delta>1 .
+\]
+The set $S$ of all $(y,z,\tau,\rho)\in K\times K\times[0,1]\times\cL$ with this property is a Borel set \cite[Theorem~17.25]{Kec}. For $x\in A$ we have $x\notin A^\sharp$ if and only if $x=y+\tau(z-y)$ for some $(y,z,\tau,\rho)\in S$. So $A\setminus A^\sharp$ is the intersection of $A$ with a continuous image of a Borel set, that is, with an analytic set. Hence $A^\sharp$ is universally measurable \cite[Theorem~21.10]{Kec}, and $\sharp$ is a core operation with the property \pS.
+
+\subsection{Comparison with other core operations}\label{ss:compare}
+We prove that $A_\delta\subset A^\sharp$. Let $x\in A_\delta$, let $x\in[y,z]\subset K$, and let $\nu$ be a log-concave probability measure on $[y,z]$. We may assume that $\nu$ is not a point mass and that $x\ne y,z$. We consider the open segment $I=(y,z)$ as an interval with $y<x<z$. Let $A'=(A\cap(y,x))\cup[x,z)$. Every $x'\in[x,z)$ belongs to the core $A'_\delta$ in $I$. Indeed, let $x'\in[c,d]\subset I$. If $c\ge x$, then $[c,d]\subset A'$. If $c<x$, then $|[c,d]\setminus A'|=|[c,x]\setminus A|\le\delta|x-c|\le\delta|d-c|$, because $x\in A_\delta$. So \eqref{eq:lc} for the interval $I$ gives $\nu(A')\ge\nu([x,z))^\delta$. This is \eqref{eq:sharpdef}.
+
+Part (ii) of Theorem~\ref{thm:sharpop} is proved in the same way. Let $\flat$ be a core operation that has the property \pS\ and satisfies \eqref{eq:lc} for $n=1$. Let $x\in A^\flat$, and let $y,z,\nu,I$ and $A'$ be as before. By \pP\ for an affine map of $I$ into $K$, $x$ belongs to the $\flat$-core of $A\cap I$ in $I$, and by \pM\ to that of $A'$. By \pS, $[x,z)$ is contained in the $\flat$-core of $A'$. So \eqref{eq:lc} for $\flat$ gives $\nu(A')\ge\nu([x,z))^\delta$, and \eqref{eq:sharpdef} follows. Hence $A^\flat\subset A^\sharp$.
+
+\subsection{The dimension-free inequality for \texorpdfstring{$\sharp$}{sharp} in dimension one}\label{ss:lcone}
+Let $K=(\alpha_0,\beta_0)\subset\R$ be an open interval, bounded or not, and let $\mu$ be a log-concave probability measure on $K$. We show that $\mu(A)\ge\mu(A^\sharp)^\delta$. This is clear for a point mass, so let $\mu$ have a density. Let $D_*$ be the set of all $x\in K$, in $A$ or not, such that \eqref{eq:sharpdef} holds for all $y,z\in K$ with $x\in[y,z]$ and all log-concave probability measures $\nu$ on $[y,z]$. Then $A^\sharp=A\cap D_*$. We may assume that $\mu(D_*)>0$.
+
+\emph{The set $D_*$ is closed in $K$.} Let $x_k\in D_*$ converge to $x\in K$, and let $x\in[y,z]\subset K$. For the nontrivial instances of \eqref{eq:sharpdef} we have $x\ne y,z$, and $\nu$ has a density. Then $x_k\in[y,z]$ for large $k$, and both terms in \eqref{eq:sharpdef} are continuous functions of $x\in[y,z]$. So \eqref{eq:sharpdef} for $x_k$ implies \eqref{eq:sharpdef} for $x$.
+
+\emph{The set $D_*\cap B$ is a null set.} Otherwise there is a point $x\in D_*\cap B$ at which $B$ has density $1$. For the uniform measure $\nu$ on $[x-h,x+h]$ the left side of \eqref{eq:sharpdef} tends to $\frac12+2^{-\delta}>1$ as $h\to0$, a contradiction.
+
+\emph{The gaps.} Let $\chi(v)=1-(1-v)^\delta$ for $0\le v\le1$. Let $J=(a,b)$ be a component of the open set $K\setminus D_*$. We claim that
+\begin{equation}\label{eq:gap}
+\mu(B\cap J)\ \le\ \chi(\mu(J)).
+\end{equation}
+Let $\mu(J)>0$. Put $p=\mu((\alpha_0,a])$, $p'=\mu([b,\beta_0))$ and $\sigma=p+p'=1-\mu(J)$. Then $0<\sigma<1$, because $\mu(D_*)>0$ and $D_*\cap J=\varnothing$.
+
+Let $p=0$. Then $p'>0$, so $b\in K$ and $b\in D_*$. We apply \eqref{eq:sharpdef} with $x=b$ to the normalized restriction of $\mu$ to $[y,z]$, where $a<y<b<z<\beta_0$, and let $y\to a$ and $z\to\beta_0$. We obtain $\mu(B\cap J)+(p')^\delta\le1$. This is \eqref{eq:gap}, since $p'=1-\mu(J)$. The case $p'=0$ is symmetric.
+
+Let $p,p'>0$. Then $a,b\in D_*$. The distribution function $\mu((\alpha_0,x))$ is equal to $p<\frac p\sigma$ at $x=a$ and to $1-p'$ at $x=b$, and $1-p'>\frac p\sigma$ because $\sigma(1-p')-p=p'(1-\sigma)>0$. So there is $t\in(a,b)$ with $\mu((\alpha_0,t))=\frac p\sigma$ and $\mu([t,\beta_0))=\frac{p'}\sigma$. We apply \eqref{eq:sharpdef} with $x=b$ to the normalized restriction of $\mu$ to $[t,z]$, and let $z\to\beta_0$. The core side $[b,\beta_0)$ has the proportion $\sigma$ of the mass. So
+\[
+\mu(B\cap[t,b))\le\frac{p'}\sigma(1-\sigma^\delta),\qquad\text{and in the same way}\qquad\mu(B\cap(a,t])\le\frac p\sigma(1-\sigma^\delta).
+\]
+The sum of these inequalities is \eqref{eq:gap}, because $\sigma=1-\mu(J)$.
+
+\emph{The sum.} The function $\chi$ is convex with $\chi(0)=0$, hence superadditive. Therefore $\mu(B)=\sum_J\mu(B\cap J)\le\sum_J\chi(\mu(J))\le\chi(1-\mu(D_*))=1-\mu(D_*)^\delta$, where $J$ runs through the components of $K\setminus D_*$. So $\mu(A)\ge\mu(D_*)^\delta\ge\mu(A^\sharp)^\delta$.
+
+\subsection{Higher dimensions}\label{ss:lcn}
+Let $n\ge2$, let $\mu$ be a log-concave probability measure on $K\subset\R^n$, and suppose that $\mu(A)<\mu(A^\sharp)^\delta$. Then there is a compact convex set $K_0\subset K$ such that $\mu_0(A)<\mu_0(A^\sharp)^\delta$ for the normalized restriction $\mu_0$ of $\mu$ to $K_0$. By regularity there are a compact set $D\subset A^\sharp\cap K_0$ and a relatively open set $G\subset K_0$ with $A\cap K_0\subset G$ and $\mu_0(G)<w^\delta$, where $w=\mu_0(D)>0$. By Corollary~\ref{cor:loc} with $s=0$ there is a log-affine probability measure $\lambda$ on a segment $[a,b]\subset K_0$ with $\lambda(D)=w$ and $\lambda(G)\le\mu_0(G)<w^\delta$. Let $I$ be the open segment $(a,b)$. By \pP\ the points of $D\cap I$ belong to the $\sharp$-core of $A\cap I$ in $I$. So the case $n=1$ gives $\lambda(G)\ge\lambda(A)\ge\lambda(D)^\delta=w^\delta$, a contradiction. This completes the proof of part (i).
+
+\subsection{Small sets with large \texorpdfstring{$\sharp$}{sharp}-cores}\label{ss:small}
+Let $D_1=(0,u)\subset A_1\subset(0,1)$ be the sets of Section~\ref{sec:pairs}, and let $B_1=(0,1)\setminus A_1$. We show that $D_1\subset A_1^\sharp$. Let $x\in D_1$, let $y\le x\le z$ be points of $(0,1)$, and let $\nu$ be a log-concave probability measure on $[y,z]$. Then $B_1\cap[y,x)=\varnothing$, so \eqref{eq:sharpdef} holds as it stands. If $y$ and $z$ are exchanged, it says that $\nu(B_1\cap(x,z])+\nu([y,x])^\delta\le1$. This is true, because $\nu([y,x])\le\nu(D_1)$ and $\nu(B_1)\le1-\nu(D_1)^\delta$ by Theorem~\ref{thm:pairs}. So $|A_1^\sharp|\ge u$. For the sets $D\subset A$ of Section~\ref{ss:higher}, which are preimages of $D_1$ and $A_1$ under affine functions, \pP\ gives $D\subset A^\sharp$. This proves part (iii). \qed
+
+\section{The extension property: proof of Theorem~\ref{thm:E}}\label{sec:E}
+
+\subsection{The core and the change of scale}\label{ss:scale}
+
+\begin{lemma}\label{lem:coreE}
+The operation $A\mapsto A_\delta$ is a core operation with the property \pE.
+\end{lemma}
+
+\begin{proof}
+The set $A_\delta$ is universally measurable \cite[p.~57]{BN}, and \pM\ is clear. For \pP\ let $x\in\tK$, $P(x)\in A_\delta$, and let $\Delta\subset\tK$ be a segment that contains $x$. If $P$ is constant on $\Delta$, then $\Delta\subset P^{-1}(A)$. Otherwise $P$ maps $\Delta$ affinely onto a segment in $K$ that contains $P(x)$, and the density of $P^{-1}(A)$ on $\Delta$ is the density of $A$ on this segment. For \pE\ let $K=(y,z)$, $x\in A_\delta$, $[x,z)\subset A$ and $z'>z$. Let $x'\in[x,z')$ and $x'\in[c,d]\subset(y,z')$. If $c\ge x$, then $[c,d]\subset A\cup[z,z')$. If $c<x$, then the part of $[c,d]$ outside $A\cup[z,z')$ is $[c,x]\setminus A$, and its length is at most $\delta|x-c|\le\delta|d-c|$, because $x\in A_\delta$.
+\end{proof}
+
+\begin{proposition}\label{prop:scale}
+Let $\natural$ be a core operation that has the property \pE\ and satisfies \eqref{eq:df} for $n=1$. Then $A^\natural\subset A_\delta$ for all $K$ and $A$ in all dimensions.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1.} Let $K=(y_0,z_0)$ be a bounded interval, $x\in A^\natural$ and $y\in(y_0,x)$. We show that
+\begin{equation}\label{eq:dens1}
+|(y,x)\setminus A|\ \le\ \delta\,|x-y| .
+\end{equation}
+By \pP, $x$ belongs to the $\natural$-core of $A\cap(y,z_0)$ in $(y,z_0)$, and by \pM\ to that of $A_1=(A\cap(y,x))\cup[x,z_0)$. By \pE, for every $z'>z_0$ the interval $[x,z')$ is contained in the $\natural$-core of $A_1\cup[z_0,z')$ in $(y,z')$. Let $R=z'-y$. The complement of the set $A_1\cup[z_0,z')$ in $(y,z')$ is $(y,x)\setminus A$, so \eqref{eq:df} for $n=1$ gives
+\[
+|(y,x)\setminus A|\ \le\ R-\bigl(R-|x-y|\bigr)^\delta R^{1-\delta}\ =\ R\Bigl(1-\Bigl(1-\frac{|x-y|}R\Bigr)^\delta\Bigr).
+\]
+The right side tends to $\delta|x-y|$ as $z'\to\infty$.
+
+\emph{Step 2.} Let $K\subset\R^n$, $x\in A^\natural$, and let $\Delta\subset K$ be a segment that contains $x$, $|\Delta|>0$. Since $K$ is open, there are a bounded open interval $I$, an injective affine map $P:\R\to\R^n$ with $P(I)\subset K$, and $[a,b]\subset I$ with $P([a,b])=\Delta$. Let $x=P(\xi)$. By \pP, $\xi$ belongs to the $\natural$-core of $I\cap P^{-1}(A)$ in $I$. By \eqref{eq:dens1} and its mirror image, the complement of $P^{-1}(A)$ has at most the length $\delta(\xi-a)$ in $[a,\xi]$ and at most the length $\delta(b-\xi)$ in $[\xi,b]$. Hence $|\Delta\setminus A|\le\delta|\Delta|$, and $x\in A_\delta$.
+\end{proof}
+
+\subsection{A weighted interval}\label{ss:weighted}
+
+\begin{lemma}\label{lem:weighted}
+Let $n\ge1$, let $I=(a,b)$ be a bounded interval, let $\ell:I\to(0,\infty)$ be affine, and let $\mu(E)=\int_E\ell(r)^{n-1}\dd r$ for Borel sets $E\subset I$. Let $F\subset I$ be nonempty and closed in $I$, and let $B\subset I$ be a Borel set such that
+\begin{equation}\label{eq:weightedhyp}
+|B\cap[x,y]|\ \le\ \delta\,|x-y|\qquad\text{for all }x\in F\text{ and }y\in I .
+\end{equation}
+Then $\mu(I\setminus B)^{1/n}\ge\delta\,\mu(F)^{1/n}+(1-\delta)\,\mu(I)^{1/n}$.
+\end{lemma}
+
+\begin{proof}
+By symmetry we may assume that $\ell$ is nondecreasing. Let $c=\sup F$, $m=\delta c+(1-\delta)b$ and $\Gamma(x)=\mu((a,x))$. By \eqref{eq:weightedhyp} no point of $F$ is a density point of $B$, so $\mu(B\cap F)=0$.
+
+Let $J=(d,e)$ be a component of $(a,c)\setminus F$. Its right end point $e$ belongs to $F$. (This is clear for $e<c$. If $e=c$, then $c<b$, because $F$ accumulates at $c$ if $c=b$; and $c<b$ implies $c\in F$.) By \eqref{eq:weightedhyp} with $x=e$ we have $|B\cap(r,e)|\le\delta(e-r)$ for $r\in J$. Since $\ell^{n-1}$ is nondecreasing, an integration by parts gives
+\[
+\mu(B\cap J)=\ell(d)^{n-1}|B\cap J|+\int_J|B\cap(r,e)|\dd(\ell^{n-1})(r)\ \le\ \delta\,\mu(J).
+\]
+Let $v=\mu((a,c)\setminus F)$. We obtain $\mu(B\cap(a,c))\le\delta v$ and $\mu(F)=\Gamma(c)-v$. If $c<b$, then $|B\cap(c,b)|\le\delta(b-c)=b-m$ by \eqref{eq:weightedhyp} with $x=c$, and since $\ell^{n-1}$ is nondecreasing, $\mu(B\cap(c,b))\le\mu((m,b))$. So in all cases $\mu(I\setminus B)\ge\Gamma(m)-\delta v$, and it suffices to prove that
+\begin{equation}\label{eq:bellman}
+\bigl(\Gamma(m)-\delta v\bigr)^{1/n}\ \ge\ \delta\bigl(\Gamma(c)-v\bigr)^{1/n}+(1-\delta)\,\Gamma(b)^{1/n}\qquad\text{for }0\le v\le\Gamma(c).
+\end{equation}
+For $v=0$ this holds because $m=\delta c+(1-\delta)b$ and $\Gamma^{1/n}$ is concave on $[a,b]$. The concavity is clear if $\ell$ is constant. Otherwise $\Gamma=(\ell^n-\ell(a)^n)/(n\ell')$, and the derivative of $(\ell^n-\ell(a)^n)^{1/n}$ with respect to $\ell$ is $\bigl(1-(\ell(a)/\ell)^n\bigr)^{1/n-1}$, which is nonincreasing in $\ell$. For $v>0$ we note that $\Gamma(m)-\delta v\ge\Gamma(c)-v$, because $m\ge c$. So the derivative of the difference of the two sides of \eqref{eq:bellman} with respect to $v$ is
+\[
+\frac\delta n\Bigl(\bigl(\Gamma(c)-v\bigr)^{\frac1n-1}-\bigl(\Gamma(m)-\delta v\bigr)^{\frac1n-1}\Bigr)\ \ge\ 0 .
+\]
+Hence \eqref{eq:bellman} holds for all $v$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:E}}\label{ss:proofE}
+(a)$\Rightarrow$(b) is Proposition~\ref{prop:scale}, and (b)$\Rightarrow$(a) follows from Lemma~\ref{lem:coreE} and \eqref{eq:df}. The implication (d)$\Rightarrow$(c) is trivial.
+
+(b)$\Rightarrow$(c). Let $K$ be a bounded open interval and $\varnothing\ne A^\flat\subset A_\delta$. Let $F$ be the closure of $A^\flat$ in $K$, and $B=K\setminus A$. By the definition of $A_\delta$, \eqref{eq:weightedhyp} holds for $x\in A^\flat$, and by continuity it holds for $x\in F$. So Lemma~\ref{lem:weighted} with $n=1$ gives $|A|\ge\delta|F|+(1-\delta)|K|\ge\delta|A^\flat|+(1-\delta)|K|$.
+
+(c)$\Rightarrow$(b). Let $x\in A^\flat$, computed in $K\subset\R^n$, and let $\Delta\subset K$ be a segment that contains $x$, $|\Delta|>0$. Let $P:\R\to\R^n$ be an affine map with $P([0,1])=\Delta$, and let $x=P(\xi)$. For small $\eps>0$ the interval $I_\eps=(-\eps,1+\eps)$ satisfies $P(I_\eps)\subset K$. By \pP, $\xi$ belongs to the $\flat$-core of $I_\eps\cap P^{-1}(A)$ in $I_\eps$. So this core is not empty, and \eqref{eq:sharp} for $n=1$ gives $|I_\eps\cap P^{-1}(A)|\ge(1-\delta)|I_\eps|$. As $\eps\to0$ we get $|A\cap\Delta|\ge(1-\delta)|\Delta|$. Hence $x\in A_\delta$.
+
+(b)$\Rightarrow$(d). It suffices to prove \eqref{eq:sharp} for the operation $A\mapsto A_\delta$ and $n\ge2$. Let $K\subset\R^n$ be bounded, $A_\delta\ne\varnothing$ and $B=K\setminus A$.
+
+First let $|A_\delta|=0$, and let $x_0\in A_\delta$. For a unit vector $\theta$ let $R(\theta)$ be the length of the segment $\{x_0+r\theta\in K:r>0\}$. The set $A$ contains at least the proportion $1-\delta$ of this segment, and $r^{n-1}$ is increasing. So the integral of $r^{n-1}$ over the part in $A$ is at least $\int_0^{(1-\delta)R(\theta)}r^{n-1}\dd r$. Integration over $\theta$ gives $|A|\ge(1-\delta)^n|K|$, and this is \eqref{eq:sharp}.
+
+Now let $|A_\delta|>0$, and suppose that \eqref{eq:sharp} is false. By regularity there are a compact convex set $K_0\subset K$ with interior points, a compact set $D\subset A_\delta\cap K_0$ and a relatively open set $G\subset K_0$ with $A\cap K_0\subset G$ such that the normalized volume $\mu$ on $K_0$ satisfies $w=\mu(D)>0$ and
+\begin{equation}\label{eq:false}
+\mu(G)^{1/n}\ <\ \delta w^{1/n}+1-\delta .
+\end{equation}
+The measure $\mu$ is $\frac1n$-concave, and $\mu(G)<1$. By Corollary~\ref{cor:loc} with $s=\frac1n$ there is a probability measure $\lambda$ on a segment $[p,q]\subset K_0$ with a density of the form $\ell^{n-1}$, where $\ell\ge0$ is affine, such that $\lambda(D)=w$ and $\lambda(G)\le\mu(G)$. We consider the open segment $I=(p,q)$ as an interval. Then $\ell>0$ on $I$, and the set $F=D\cap I$ is closed in $I$ and not empty, because $\lambda(F)=w>0$. Since $D\subset A_\delta$ and $I\setminus G\subset B$, \eqref{eq:weightedhyp} holds for $F$ and $I\setminus G$. So Lemma~\ref{lem:weighted} gives
+\[
+\mu(G)^{1/n}\ \ge\ \lambda(G)^{1/n}\ \ge\ \delta w^{1/n}+1-\delta ,
+\]
+which contradicts \eqref{eq:false}. \qed
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{Bor74}
+
+\bibitem[BM]{BM} S.~G.~Bobkov and J.~Melbourne, \emph{Hyperbolic measures on infinite dimensional spaces}, Probab. Surv. \textbf{13} (2016), 57--88; arXiv:1405.2961.
+
+\bibitem[BN]{BN} S.~G.~Bobkov and F.~L.~Nazarov, \emph{Sharp dilation-type inequalities with fixed parameter of convexity}, Zap. Nauchn. Sem. POMI \textbf{351} (2007), 54--78; English transl. in J. Math. Sci. (N.Y.) \textbf{152} (2008), no.~6, 826--839. Page numbers refer to the Zapiski version.
+
+\bibitem[Bor74]{Bor74} C.~Borell, \emph{Convex measures on locally convex spaces}, Ark. Mat. \textbf{12} (1974), 239--252.
+
+\bibitem[Bor75]{Bor75} C.~Borell, \emph{Convex set functions in $d$-space}, Period. Math. Hungar. \textbf{6} (1975), no.~2, 111--136.
+
+\bibitem[DL]{DL} Curated by Paata Ivanisvili, \emph{Deriving dimensional dilation inequalities from the log-concave one: liftings, barriers and gap certificates}, companion preprint, 2026.
+
+\bibitem[DT]{DT} Curated by Paata Ivanisvili, \emph{A transport proof of the one-dimensional sharp dilation inequality and an obstruction for transference plans}, companion preprint, 2026.
+
+\bibitem[FG]{FG} M.~Fradelizi and O.~Gu\'edon, \emph{The extreme points of subsets of $s$-concave probabilities and a geometric localization theorem}, Discrete Comput. Geom. \textbf{31} (2004), no.~2, 327--335.
+
+\bibitem[Fra]{Fra} M.~Fradelizi, \emph{Concentration inequalities for $s$-concave measures of dilations of Borel sets and applications}, Electron. J. Probab. \textbf{14} (2009), no.~71, 2068--2090; arXiv:0807.0080.
+
+\bibitem[Kec]{Kec} A.~S.~Kechris, \emph{Classical descriptive set theory}, Graduate Texts in Mathematics \textbf{156}, Springer-Verlag, New York, 1995.
+
+\bibitem[NSV]{NSV} F.~Nazarov, M.~Sodin and A.~Volberg, \emph{The geometric Kannan--Lov\'asz--Simonovits lemma, dimension-free estimates for volumes of sublevel sets of polynomials, and distribution of zeroes of random analytic functions}, Algebra i Analiz \textbf{14} (2002), no.~2, 214--234; English transl. in St.~Petersburg Math. J. \textbf{14} (2003), no.~2, 351--366; arXiv:math/0108212.
+
+\end{thebibliography}
+
+\end{document}

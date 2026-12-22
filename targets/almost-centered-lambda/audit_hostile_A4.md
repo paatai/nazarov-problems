@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit of `constructor_A4.md` (N029, question (b) for bodies other than balls)
 
-Audited file: `constructor_A4.md`, md5 ea1641d0172aafbf69b53a937e2ee4a0 (checked). Tuesday 22 December 2026, 04:44–@@END@@ PT.
+Audited file: `constructor_A4.md`, md5 ea1641d0172aafbf69b53a937e2ee4a0 (checked). Tuesday 22 December 2026, 04:44–05:30 PT.
 Read: `constructor_A4.md`, `MAIN_READY_A4.txt`, `constructor_A.md` (for the lower bound), `AUDIT.md` of this target (record of the first two files), the sheets N029 and N023, `AUDIT.md` of `centered-lerner-inequality`. Not opened before this verdict: every `blind_*` file of the target (also `blind_statements_A4.md`, of which I only checked the md5), `constructor_A3.md`.
 
 ## 1. Verdicts

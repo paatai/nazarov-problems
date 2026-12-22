@@ -1,0 +1,84 @@
+--- a/main.tex
++++ b/main.tex
+@@ -220,7 +220,7 @@
+ If $M_\pm=0$, this holds for $t_0\le t\le(1-\eps)\frac{r^3}\pi\|h\|_{L^1}$, and the probability is $0$ for $t\ge\frac{r^3}\pi\|h\|_{L^1}$.
+ \end{theorem}
+ 
+-So only one case is not covered: $\pm h\le0$ and $t/r^3\to\frac1\pi\|h\|_{L^1}$. In this case the event approaches the event that $F$ has no zeros in the set $\{h(\cdot/r)\ne0\}$, and we do not treat it.
++So only one case is not covered: $\pm h\le0$ and $t/r^3\to\frac1\pi\|h\|_{L^1}$. In this case the event approaches the event that $F$ has no zeros in the set $\{h(\cdot/r)\ne0\}$. The formula is still true if the set $\{h\ne0\}$ is convex, but it is not true in general; see Section~\ref{ssec:remaining}.
+ 
+ \subsection{Known results}
+ The order $r^2$ of $-\log\PP\{\pm r\,\nbar(r,h)>\kappa r\}$, the bound $J(\pm\kappa)\le4\kappa/A_\pm$ and the slope $4/A_\pm$ at infinity were proved in \cite[Theorem~1.1]{GD}. That paper asks whether the limits in the Theorems~\ref{thm:ldp} and~\ref{thm:macro} exist \cite[Problems~7.1 and~7.3]{GD}. The proof of the slope in \cite{GD} uses the theorem of Seip and Wallst\'en \cite{SW} on interpolation in the Fock space; the present proof does not. For $c\to0$ and $c\to\infty$ the asymptotics of $r^{-4}\log\PP\{\pm r\,\nbar(r,h)>cr^3\}$ are in \cite[Theorem~1.2(b), Corollary~6.3]{GD}. For the literature on the range $t\gtrsim r^3$, where part of the results follows from work of Krishnapur \cite{Kri} and of Ghosh and Nishry \cite{GN19}, we refer to \cite{GD}.
+@@ -239,7 +239,7 @@
+ For the upper bound we split the weight $\theta\Delta h/2\pi$ into its positive and its negative part; by the second correlation inequality the two parts can be treated separately. For the negative part, which contains the singularity of the logarithm, we add the level sets of the weight one after the other, in the order of increasing level, and compare the increments with those for a constant weight. Here we need the first inequality in its general form. The critical value $-\frac2\pi$ comes from the fact that it costs about $2s$ to make a Taylor coefficient smaller than $e^{-s}$, while there is one coefficient per area $\pi$. The bound \eqref{eq:pupper} follows from an exact computation with the joint density of the zeros of a Taylor polynomial: at $s=-\frac2\pi$ the norm of the polynomial cancels, and what remains is a determinantal point process. The same process serves as a trial measure for the lower bounds near $-\frac2\pi$. The convexity of $p-q$ is seen in polar coordinates for the vector of the Taylor coefficients. The regularity of $p$ on $(-\frac2\pi,0)$ follows from a bound for the variance of $\int U\,dA$ under the law with the density proportional to $e^{s\int U\,dA}$. For this we use H\"ormander's theorem for the $\bar\partial$-operator together with an invariance argument of Berndtsson \cite{Be} and Cordero-Erausquin \cite{CE}; see also Chafa\"{\i} \cite{Cha}, where a similar argument is applied to the Ginibre gas.
+ 
+ \subsection{What stays open}
+-We do not know a closed formula or good numerical values for $p$, and we do not know whether $p$ is differentiable on $(0,\infty)$. As $s\downarrow-\frac2\pi$, we know $p'(s)$ only up to a constant factor. The case $\pm h\le0$, $t/r^3\to\frac1\pi\|h\|_{L^1}$ is excluded in Theorem~\ref{thm:all}. The behaviour of the zeros under the condition that a deviation occurs, and the asymptotics of the probabilities themselves instead of their logarithms, are not studied here.
++We do not know a closed formula or good numerical values for $p$, and we do not know whether $p$ is differentiable on $(0,\infty)$. As $s\downarrow-\frac2\pi$, we know $p'(s)$ only up to a constant factor. The case $\pm h\le0$, $t/r^3\to\frac1\pi\|h\|_{L^1}$ is excluded in Theorem~\ref{thm:all}, and in Section~\ref{ssec:remaining} we treat it only under an additional assumption on the set $\{h\ne0\}$. The behaviour of the zeros under the condition that a deviation occurs, and the asymptotics of the probabilities themselves instead of their logarithms, are not studied here.
+ 
+ \section{Preliminaries}\label{sec:prelim}
+ 
+@@ -1118,6 +1118,53 @@
+ The last statement of the theorem is contained in Theorem~\ref{thm:macro}.
+ \end{proof}
+ 
++\subsection{The remaining case}\label{ssec:remaining}
++Let $h\le0$ be continuous with compact support, $h\not\equiv0$, let $G=\{h\ne0\}$ and $c_*=c_*(h)=\frac1\pi\|h\|_{L^1}$. The function $I_h$ is increasing and bounded on $(0,c_*)$, since there is $v\in\cV$ with $\cl(v)=c_*$. Let $I_h(c_*-)$ be its limit as $c\uparrow c_*$.
++
++\begin{proposition}\label{prop:remaining}
++Suppose that there is a point $x_0$ such that $\overline G\subset\{x_0+\lambda(x-x_0):x\in G\}$ for every $\lambda>1$. This is so, for example, if $G$ is convex. Then
++\[
++\lim_{r\to\infty}\frac1{r^4}\log\PP\{F\text{ has no zeros in }rG\}=-I_h(c_*-).
++\]
++If in addition $h\in C^2_0$, then the inequality in Theorem~\ref{thm:all} (for the upper sign) holds for all $r\ge r_0$ and $t_0\le t<\frac{r^3}\pi\|h\|_{L^1}$.
++\end{proposition}
++
++\begin{proof}
++If $F$ has no zeros in $rG$, then $n(r,h)=0$ and $r\,\nbar(r,h)=c_*r^3$. So the probability in question is at most $\PP\{r\,\nbar(r,h)>cr^3\}$ for every $c<c_*$, and by Theorem~\ref{thm:macro} the upper limit in the proposition is at most $-I_h(c)$. Let $c\uparrow c_*$. For the lower bound we may assume that $x_0=0$, since neither the law of $\cZ$ nor the function $I_h$ changes under translations. Let $D_{R_0}$ be as in Section~\ref{sec:macro}.
++
++\emph{A limit function.} Let $c_k\uparrow c_*$, and let $v_k\in\cV$ be such that $\cl(v_k)\ge c_k$ and $\cE(v_k)\le I_h(c_k)+\frac1k$. The functions $v_k$ are bounded in $L^1(\C)$, and their gradients are bounded in $L^2(\C)$. So for a subsequence we have $v_k\to v$ in $L^1_{\rm loc}(\C)$ and $\nabla v_k\to\nabla v$ weakly in $L^2(\C)$. It follows that $v\le0$, $\Delta v\ge-2$ and $\cE(v)\le I_h(c_*-)$. The positive measures $\Delta v_k+2\,dA$ converge to $\Delta v+2\,dA$ also if they are tested with $h$. Since $\frac1\pi\int h\,dA=-c_*$,
++\[
++\frac1{2\pi}\int h\,d(\Delta v+2\,dA)=\lim_{k\to\infty}\frac1{2\pi}\int h\,d(\Delta v_k+2\,dA)=\lim_{k\to\infty}\bigl(\cl(v_k)-c_*\bigr)\ge0 .
++\]
++As $h<0$ in $G$ and $h=0$ outside $G$, we get $\Delta v=-2$ in $G$.
++
++\emph{A smooth function.} Let $1<\lambda\le2$ and $v^\lambda(x)=\lambda^2v(x/\lambda)$. Then $\cE(v^\lambda)=\lambda^4\cE(v)$ and $\Delta v^\lambda\ge-2$, with equality in the neighbourhood $\lambda G$ of $\overline G$. Let $v_1=v^\lambda*\chi_\eps$ with a radial mollifier $\chi_\eps$. If $\eps$ is small, then $\Delta v_1=-2$ in a neighbourhood of $\overline G$. The function $v_1\le0$ is smooth and bounded, $\Delta v_1\ge-2$, and $\cE(v_1)\le\cE(v^\lambda)$ by convexity. We change $v_1$ outside $D_{2R_0}$ as in the proof of Lemma~\ref{lem:local}: with the function $g$ from there, for a sufficiently large $R_2$, let $v_2=v_1$ in $\overline{D_{2R_0}}$, $v_2=\max(v_1,g)$ in $D_{R_2}\setminus D_{2R_0}$ and $v_2=0$ outside $D_{R_2}$. Then $v_2\in\cV$ and $v_1\le v_2\le0$, and $\cE(v_2)\le\cE(v_1)$ by \eqref{eq:comparison} with $O=\C$. Finally let $u=v_2*\chi_{\eps'}$ with a small $\eps'$. So $u\in\cV$ is smooth, $\cE(u)\le\lambda^4I_h(c_*-)$, and there is $d\in(0,1)$ such that $\Delta u=-2$ in $G_d=\{x:\dist(x,G)<d\}$.
++
++\emph{The lower bound.} Let $0<\delta\le1$ and $\lambda_r=e^{-\delta r^2}$. Let $\alpha\ge\sup|u|+4$ be so large that $h$ and $u$ vanish outside $D_{\sqrt\alpha-1}$ and that Step~1 in the proof of Lemma~\ref{lem:trunc} applies. We use the notation of the proof of Lemma~\ref{lem:macrolower}, with $u$ in place of $v$. Now the density $m$ vanishes in $G_d$. So $\QQ$-almost surely $|x-X_j|\ge d$ for all $x\in G$ and all $j$. Let $\cG''$ be the event
++\[
++\frac1{r^2}\sum_j\log|x-X_j|\le L(x)+\frac\delta2\quad(x\in\C),\qquad\frac1{r^2}\sum_j\log|x-X_j|\ge L(x)-1\quad(x\in G).
++\]
++The functions $\log|\cdot-y|$ with $|y|\le\sqrt\beta$ and $y\notin G_d$ are uniformly bounded and uniformly equicontinuous on $G$. So by Chebyshev's inequality at the points of a finite net the second condition holds with a probability that tends to $1$; for the first one this was shown in the proof of Lemma~\ref{lem:macrolower}. Hence $\QQ(\cG'')\to1$, and as in that proof the lower limit of $r^{-4}\log\PP\{(w_j)\in\cG''\}$ is at least $-\cE(u)-2\alpha\delta$. If $(w_j)\in\cG''$, then by \eqref{eq:potential} we have for all $x\in G$ and large $r$
++\[
++\frac1{r^2}\log|P_r(rx)|\ge\tfrac12|x|^2+u(x)-1-\delta-o(1)\ge-\sup|u|-3 .
++\]
++The event that $|\zeta_k|\le2^{k/2}$ for all $k\ge N$ is independent of $P_r$, and its probability is at least $\frac12$. If it occurs, then $|F(rx)-P_r(rx)|\le e^{-\alpha r^2}<|P_r(rx)|$ for $x\in G$, and $F$ has no zeros in $rG$. So the lower limit of $r^{-4}\log\PP\{F\text{ has no zeros in }rG\}$ is at least $-\cE(u)-2\alpha\delta$. Let $\delta\to0$ and then $\lambda\to1$.
++
++\emph{The last statement.} In the proof of Theorem~\ref{thm:all} there is now one more case: $M_+=0$, $t_j/r_j^3\to c_*$ and $t_j<c_*r_j^3$. For $c<c_*$ and large $j$
++\[
++\PP\{F\text{ has no zeros in }r_jG\}\le\PP\{r_j\,\nbar(r_j,h)>t_j\}\le\PP\{r_j\,\nbar(r_j,h)>cr_j^3\}.
++\]
++So $\Pi_j/r_j^4\to I_h(c_*-)$, and $R_j/r_j^4=I_h(t_j/r_j^3)$ has the same limit.
++\end{proof}
++
++\begin{remark}[A condition on $G$ is needed]\label{rem:remaining}
++Let $h(x)=-(1-4|x|^2)^2(1-|x|^2)^3$ for $|x|<1$ and $h(x)=0$ for $|x|\ge1$. Then $h\in C^2_0$, and $G$ is the disc $D_1$ without the circle $|x|=\frac12$. Almost surely $F$ has no zero $a$ with $|a|=\frac r2$. So for fixed $r$ the number $\PP\{r\,\nbar(r,h)>t\}$ decreases to $\PP\{F\text{ has no zeros in }D_r\}$ as $t\uparrow c_*r^3$. By a theorem of Nishry \cite{Nis} the latter probability is $\exp(-(\frac{e^2}4+o(1))r^4)$. Hence there are $t(r)<c_*r^3$ with $t(r)/r^3\to c_*$ and $-\log\PP\{r\,\nbar(r,h)>t(r)\}\ge(\frac{e^2}4-o(1))r^4$. On the other hand let $0<a\le\frac18$, let $M\in(1,e)$ be the solution of $M(1-\log M)=2a\log2$, and let $b(x)=0$ for $|x|\le\frac12$, $b(x)=a\log(2|x|)$ for $\frac12\le|x|\le1$, $b(x)=a\log2+M\log|x|$ for $1\le|x|\le\sqrt M$ and $b(x)=\frac12|x|^2$ for $|x|\ge\sqrt M$. This is a continuous subharmonic function, $b(x)\le\frac12|x|^2$, and the support of $\Delta b$ is contained in the set $\{h=0\}$. So $v=b-\frac12|x|^2$ belongs to $\cV$ and $\cl(v)=c_*$. With $b=b(\varrho)$, $\varrho=|x|$, we find
++\[
++I_h(c_*-)\le\cE(v)=\int_0^{\sqrt M}\bigl(\varrho\,b'(\varrho)^2-\varrho^3\bigr)d\varrho=\frac{M^2}4-a(M-a)\log2<\frac{e^2}4 .
++\]
++So for this $h$ and $t=t(r)$ the inequality in Theorem~\ref{thm:all} is false if $\eps$ is small.
++\end{remark}
++
+ \subsection*{Acknowledgments}
+ The proofs in this paper were generated using Grok Bot using Grok Build.
+ 
+@@ -1186,6 +1233,9 @@
+ \bibitem{NS10}
+ F.~Nazarov, M.~Sodin, \emph{Random complex zeroes and random nodal lines}, Proceedings of the International Congress of Mathematicians (Hyderabad, 2010), Vol.~III, Hindustan Book Agency, New Delhi, 2010, 1450--1484; arXiv:1003.4237.
+ 
++\bibitem{Nis}
++A.~Nishry, \emph{Asymptotics of the hole probability for zeros of random entire functions}, Int. Math. Res. Not. IMRN \textbf{2010}, no.~15, 2925--2946.
++
+ \bibitem{NW}
+ A.~Nishry, A.~Wennman, \emph{The forbidden region for random zeros: appearance of quadrature domains}, Comm. Pure Appl. Math. \textbf{77} (2024), no.~3, 1766--1849.
+ 

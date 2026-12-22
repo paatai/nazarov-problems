@@ -4,10 +4,10 @@ Curated by Paata Ivanisvili
 
 **Verdict: ACCEPT WITH FIXES.** FATAL 0, MAJOR 0, MINOR 8.
 
-- **Date:** 22 December 2026, first version 05:15 PT.
+- **Date:** 22 December 2026, first version 05:15 PT, final version 05:40 PT (new in it: Sections 6 and 7; the findings and `fixes.diff` are unchanged).
 - **Audited file:** `main.tex`, md5 d2abd1ff94f6b992b9758dc53a651364 (11 pages). The task named the md5 1b44b90d728235bd738328b63de855de; the file was replaced at 04:50:09 PT, before this audit began to read, and `STATUS.md` names the new md5. The whole new version was read.
 - **Patch:** `code_audit2/fixes.diff` (all MINOR fixes together). It applies with `patch -p1`; the patched file compiles three times without warnings, 11 pages.
-- **Optional:** `code_audit2/optional_shifts.diff` (Theorem 6 with arbitrary shifts, Section 5 below). It needs a second reader before it is used.
+- **Optional:** `code_audit2/optional_shifts.diff` (Theorem 6 with arbitrary shifts, Section 5 below), and a remark on the loss in one stage (Section 6, no patch). Both need a second reader before they are used.
 - The files of paper audit 1 were not opened.
 
 ## 1. Result of the reading
@@ -42,7 +42,7 @@ Every line of every proof was read, and every step was computed again by hand. T
 8. *Proposition 7.* Σa² ≤ 1/4 + 3/16 = 7/16; the nearest integer l to −u_nr_n/t satisfies |l| ≤ r_n because r_n is an integer; |x_{n,l}(F)| ≤ |t|/(2r_n) ≤ n/(2r_n) < n/r_n for n ≥ |t|. The passage to a_j with small sum in (1.4) after the proposition is right.
 9. *Abstract and introduction* claim what is proved, with one inaccuracy for real scalars (finding 1).
 
-Numerical checks (evidence only): `code_audit2/check_steps.py`, output `check_steps.txt`: Lemma 2.1; the constants of Section 2.4; Section 3.1(a); the proof of Theorem 1 run as a program in ℓ²_d with an adversary who chooses f; Proposition 7(ii); the optional theorem. No violation.
+Numerical checks (evidence only): `code_audit2/check_steps.py`, output `check_steps.txt`: Lemma 2.1; the constants of Section 2.4; Section 3.1(a); the proof of Theorem 1 run as a program in ℓ²_d with an adversary who chooses f; Proposition 7(ii); the two optional statements. No violation.
 
 ## 2. Findings
 
@@ -94,3 +94,25 @@ Theorems 1 and 2 allow shifts z_j, Theorem 6 does not. The same proof gives them
 *Proof (short form).* Y, T, u_j, α_j as in the paper; s_j = ½kβ²z_j. For finite N maximize Ψ(ζ) = ½‖y(ζ)‖² + Re Σ_{j≤N} ζ_jα_js_j over 𝕊^N, y(ζ) = Σ_{j≤N} ζ_jα_ju_j. At a maximum point let h = ζ_jα_ju_j. If ζ_j is replaced by ξζ_j, Ψ does not increase; the mean over ξ and (1.7) give ½‖y−h‖² + ½k‖h‖² ≤ ½‖y‖² + Re(ζ_jα_js_j), because the mean of ξ is zero. Take φ_N with ‖φ_N‖ = ‖y‖ and φ_N(y) = ‖y‖². Then ½‖y−h‖² ≥ ½‖y‖² − Re φ_N(h). So ½k‖h‖² ≤ α_j|φ_N(u_j)+s_j|, that is, |φ_N(u_j)+s_j| ≥ ½kβ²a_j for j ≤ N. A weak* cluster point φ of (φ_N) satisfies this for all j, since u_j ∈ Y; F = 2(kβ²)⁻¹Tφ is the solution, and ‖F‖ ≤ 2(4/3)^(1/2)/(kβ²).
 
 The finite sets are needed, because Σα_js_j need not converge.
+
+## 6. Optional remark: with shifts, a loss in one stage cannot be avoided
+
+Section 1.5 (2) says that every stage of the proof loses a constant factor R > 2/c² in the level. The following example shows that Lemma 2.3 needs a large ratio R if c is small. It does not show that the logarithm in Theorem 1 is necessary.
+
+*Statement.* Let R ≥ 1 and c = (2+8R³)^(−1/2). For every K < ∞ there are a finite-dimensional real Hilbert space X, functionals x₀,…,x_m on X with (1.1) and the dual condition with the constant c, and shifts z₀ = 0, |z_j| = R (j ≥ 1), such that every F ∈ X with |z_j + x_j(F)| ≥ 1 for all j has ‖F‖ ≥ K.
+
+So F = 0 reaches the level R at all indices except one, but the level 1 cannot be reached at all indices at a cost that depends only on R and c. In Lemma 2.3 take α_j = 1, ρ = ½ and F = 0; then D_α(0) = R², and the lemma would give such a bound. Hence for this ratio R and this c there is no lemma of this kind; it needs R > ½(c^(−2)−2)^(1/3). In particular the exponent γ ≥ 2 log₂R that the method gives must grow at least like (4/3) log₂(1/c).
+
+*Proof.* Write β = c, q = (R+½)/(R−½) and ξ_i = 2β(R−½)q^(−i) for 0 ≤ i ≤ I, where q^(I+1) ≥ 2βK. Take a finite rooted tree in which every vertex that is not an end point has the children (i,+), (i,−), 0 ≤ i ≤ I, and in which all paths from the root to an end point have L+1 vertices, (L+1)/(4β²) ≥ K². Let X = ℓ² of the set of vertices. For the root let x₀(f) = βf₀ and z₀ = 0. For a child j = (i,±) of p let x_j(f) = βf_j + ξ_if_p and z_j = ∓R.
+- *(1.1).* Σ_j|x_j(f)|² ≤ Σ_j(2β² + 4Σ_iξ_i²)f_j², and 4Σ_iξ_i² ≤ 16β²(R−½)²/(1−q^(−2)) = 8β²(R²−¼)²/R ≤ 8β²R³. So the factor is at most β²(2+8R³) = 1.
+- *Dual condition.* ‖x_j‖ ≥ β. The mean of ‖Σ_j±b_jx_j‖² is Σ_jb_j²‖x_j‖² ≥ β², so some choice of signs gives a functional of norm at least β.
+- *One vertex forces the next one.* Let 1/(2β) ≤ |f_p| < K. Choose i with q^i ≤ 2β|f_p| < q^(i+1); then R−½ ≤ ξ_i|f_p| < R+½. For the child j with the right sign |z_j + ξ_if_p| ≤ ½. So |z_j + x_j(f)| ≥ 1 gives β|f_j| ≥ ½, that is, |f_j| ≥ 1/(2β).
+- Let ‖f‖ < K and |z_j + x_j(f)| ≥ 1 for all j. Then |f₀| ≥ 1/β, and there is a path from the root to an end point with |f_j| ≥ 1/(2β) at all its L+1 vertices. So ‖f‖² ≥ (L+1)/(4β²) ≥ K², a contradiction. ∎
+
+## 7. Files
+
+| File | md5 |
+|---|---|
+| `main.tex`, audited, unchanged at the end of the audit | d2abd1ff94f6b992b9758dc53a651364 |
+| `code_audit2/fixes.diff` | f3604779e2cd7ddc0fbcf36fd584857f |
+| `code_audit2/optional_shifts.diff` | d922448c73bee8e7f699f62e395cd262 |

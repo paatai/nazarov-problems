@@ -1,0 +1,19 @@
+q=2 N=1 cells=75 min dist(zero, child)/|I|=0.219  [u]/kappa=  8.46  ||H||/N=11.124  sup_r||beta_r||/N= 3.912  n=2: pi||R_1||/N=11.063 pi||R_2||/N= 4.628  ||A_S||/N^1.5>=1.822
+q=2 N=2 cells=125 min dist(zero, child)/|I|=0.211  [u]/kappa= 10.02  ||H||/N=10.353  sup_r||beta_r||/N= 3.752  n=2: pi||R_1||/N=10.310 pi||R_2||/N= 3.802  ||A_S||/N^1.5>=1.531
+q=2 N=3 cells=221 min dist(zero, child)/|I|=0.209  [u]/kappa= 10.76  ||H||/N= 9.973  sup_r||beta_r||/N= 3.760  n=2: pi||R_1||/N= 9.936 pi||R_2||/N= 3.468  ||A_S||/N^1.5>=1.433
+q=2 N=4 cells=413 min dist(zero, child)/|I|=0.208  [u]/kappa= 11.15  ||H||/N= 9.745  sup_r||beta_r||/N= 3.901  n=2: pi||R_1||/N= 9.711 pi||R_2||/N= 3.281  ||A_S||/N^1.5>=1.381
+q=2 N=5 cells=828 min dist(zero, child)/|I|=0.208  [u]/kappa= 11.41  ||H||/N= 9.621  sup_r||beta_r||/N= 3.903  n=2: pi||R_1||/N= 9.589 pi||R_2||/N= 3.160  ||A_S||/N^1.5>=1.350
+q=2 N=6 cells=1691 min dist(zero, child)/|I|=0.208  [u]/kappa= 11.59  ||H||/N= 9.531  sup_r||beta_r||/N= 3.900  ||A_S||/N^1.5>=1.329
+q=2 N=7 cells=3355 min dist(zero, child)/|I|=0.208  [u]/kappa= 11.72  ||H||/N= 9.442  sup_r||beta_r||/N= 3.897  ||A_S||/N^1.5>=1.313
+q=1.5 N=1 cells=75 min dist(zero, child)/|I|=0.219  [u]/kappa=  6.63  ||H||/N>=12.314  ||A_S||/N^1.5>=2.175
+q=1.5 N=2 cells=125 min dist(zero, child)/|I|=0.211  [u]/kappa=  6.74  ||H||/N>=11.413  ||A_S||/N^1.5>=1.829
+q=1.5 N=3 cells=221 min dist(zero, child)/|I|=0.209  [u]/kappa=  6.58  ||H||/N>=10.961  ||A_S||/N^1.5>=1.678
+q=1.5 N=4 cells=413 min dist(zero, child)/|I|=0.208  [u]/kappa=  6.53  ||H||/N>=10.736  ||A_S||/N^1.5>=1.588
+q=1.5 N=5 cells=828 min dist(zero, child)/|I|=0.208  [u]/kappa=  6.49  ||H||/N>=10.610  ||A_S||/N^1.5>=1.526
+q=1.5 N=6 cells=1691 min dist(zero, child)/|I|=0.208  [u]/kappa=  6.45  ||H||/N>=10.516  ||A_S||/N^1.5>=1.481
+q=1.2 N=1 cells=75 min dist(zero, child)/|I|=0.219  [u]/kappa=  8.07  ||H||/N>=23.221  ||A_S||/N^1.5>=3.424
+q=1.2 N=2 cells=125 min dist(zero, child)/|I|=0.211  [u]/kappa=  7.90  ||H||/N>=21.385  ||A_S||/N^1.5>=2.952
+q=1.2 N=3 cells=221 min dist(zero, child)/|I|=0.209  [u]/kappa=  7.56  ||H||/N>=20.648  ||A_S||/N^1.5>=2.697
+q=1.2 N=4 cells=413 min dist(zero, child)/|I|=0.208  [u]/kappa=  7.27  ||H||/N>=20.317  ||A_S||/N^1.5>=2.526
+q=1.2 N=5 cells=828 min dist(zero, child)/|I|=0.208  [u]/kappa=  7.04  ||H||/N>=19.853  ||A_S||/N^1.5>=2.402
+q=1.2 N=6 cells=1691 min dist(zero, child)/|I|=0.208  [u]/kappa=  6.87  ||H||/N>=19.599  ||A_S||/N^1.5>=2.308

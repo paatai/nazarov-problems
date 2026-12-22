@@ -1,0 +1,6 @@
+d=3 x=0.35  DA: rel.err 2.9e-17   D2A: rel.err 2.5e-14   D2B: rel.err 1.3e-14   (D2B-D2A=-0.082275185)
+d=3 x=0.8  DA: rel.err 2.1e-15   D2A: rel.err 1.7e-14   D2B: rel.err 4.2e-14   (D2B-D2A=0.29314829)
+d=5 x=0.35  DA: rel.err 3.8e-16   D2A: rel.err 3.8e-15   D2B: rel.err 3.3e-15   (D2B-D2A=-0.11325813)
+d=5 x=0.8  DA: rel.err 4.8e-16   D2A: rel.err 4.4e-14   D2B: rel.err 2.1e-14   (D2B-D2A=0.073903598)
+d=7 x=0.35  DA: rel.err 1.4e-15   D2A: rel.err 3.7e-15   D2B: rel.err 1.9e-15   (D2B-D2A=-0.095179101)
+d=7 x=0.8  DA: rel.err 1.2e-15   D2A: rel.err 1.2e-12   D2B: rel.err 1.9e-13   (D2B-D2A=-0.02381282)

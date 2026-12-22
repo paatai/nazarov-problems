@@ -64,3 +64,45 @@ log T ≈ (log n)^{log_2 3}.
 2. In parallel: can the per-step cost of UB1 be lowered below 8 (bispectrum chain with deficit sum 3 + o(1); tilt o(1))?
    Even a factor 6 would give exponent log_2 6 = 2.58 < 3, a power improvement.
 3. At least one idea in the opposite direction (could log T be (log n)^{1+o(1)}?).
+
+## 3. Restart after the technical error (05:15 PT); new instruction of 05:11 PT
+
+New aim of the coordinator: any strict improvement with a complete proof (first the lower bound, or the exponent 3),
+or a clean conditional statement, or a new result for a restricted class of algorithms (mean-based, k-mer based).
+
+### 3.1 Lower bound: why QLB gains only an additive constant per step, and a first obstruction (05:15–05:30 PT)
+
+QLB, Section 7 (read in /tmp/n203/lb.txt): at an odd vertex the two forced active children carry one factor sigma and one
+factor chi of the same displacement Y_I. Summing the two expansion roles, the odd two-child term is, up to singletons,
+  sigma(xi)(1-chi(xi+D)) + (1-chi(xi))sigma(xi+D),  D = h'-h in (-L,L) \ {0}.
+For a ternary forced tree (which would give (log n)^{log_2 3}) these terms must vanish after smoothing in Y_I.
+- For odd s (antisymmetric Thue–Morse block, sigma_{L-1-a} = -sigma_a) the zeroth moment vanishes for every D: the two
+  negativity sets are reflections of each other, hence homometric. (This is what /tmp/n203ord/bnd.py tested.)
+- The first moment never vanishes for D = 1 (it equals -L sigma_0).
+- General form (to be proved in constructor_A.md): two different finite 0/1 sequences f != g cannot have equal zeroth AND
+  first weighted moments of all their pair products f(a)f(a+D), g(a)g(a+D). Proof idea: generating functions give
+  F(z)F(1/z) = G(z)G(1/z) and (theta F)(1/z)F(z) = (theta G)(1/z)G(z); on |z| = 1 this forces the phases of F and G to have
+  the same derivative, so F = cG, and c = 1.
+- Even the zeroth-moment cancellation does not help: the two sibling factors at the parent share the global offset V,
+  and the product of two zero-mean factors has no reason to have zero mean; only the independent parts H_I (spread
+  sqrt(t_j), t_j = N^eps) smooth it. Gain per pair L^2/t_j = N^{-eps+o(eps)}: negligible.
+- Geometry of hiding: a gadget (pair of runs w^k, w^{k+1}) has length about |w|^2 and blurs by one copy of w. So blur is
+  always much smaller than the length of the gadget, and the relative positions of the elements of a motif are either
+  rigid (no gadget between them) or known (gadgets between them). Rigid motifs + one hidden common shift is forced.
+Conclusion: within compositions of QLB type the forced tree is binary and the gain per step is additive; an order
+improvement of the lower bound needs a new hiding mechanism. Recorded as an obstruction (Prop. "rigid pairs").
+
+### 3.2 Upper bound: where the exponent 3 sits (05:30 PT)
+In UB1 the factor 8 appears three times and consistently: B grows by 8 per step; the final cost of the masks is
+Sum_h 4^{b-h} (R_h/t_h) B_h with 4 = copies per step and R_h/t_h = 2^{b-h}; each level h contributes 8^b. So lowering
+the growth of B alone (e.g. 8 -> 7.21 by cutting margins) changes nothing: the masks still cost 8^b. An exponent below 3
+needs simultaneously fewer copies per step (3: bispectrum only), R_h/t_h = O(1), and a smaller growth of B. This is a
+re-engineering of the whole manuscript; not attempted with complete proofs today.
+
+### 3.3 New lead: restricted class "k-junta statistics" (05:30 PT)
+Key observation: a k-junta of the trace at fixed positions s_1 < ... < s_k is E g(x_{pi(s_1)}, ..., x_{pi(s_k)}), where
+pi(s) is the position in x of the s-th retained bit, and the law of pi does not depend on x. In a QLB-type composition
+with depth b every odd likelihood term with fewer than 2^b leaves has a singleton odd vertex and is killed by smoothing.
+So k-junta statistics with k < 2^b see only the smoothing error. To check: novelty (Chen–De–Lee–Servedio 2024 treat
+local SQ = windows of consecutive bits; non-local k-juntas?), and a clean direct proof on genuine traces with single-bit
+leaves (no surrogate space needed, since pi is independent of x).

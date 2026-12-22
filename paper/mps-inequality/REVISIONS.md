@@ -167,4 +167,4 @@ No other change. Clean build, 25 pp.
 
 ## Version 4 (22 December 2026)
 
-The changes from version 3 to version 4 are listed in `STATUS.md`; the diff is `v3_to_v4.diff`.
+The changes from version 3 to version 4 are listed in `STATUS.md`.

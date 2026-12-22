@@ -2,14 +2,14 @@ Curated by Paata Ivanisvili
 
 # Paper audit 1: paper/constant-width-minimal-volume
 
-"The smallest volume of bodies of constant width in high dimensions", 14 pages, draft 1. Tuesday, 22 December 2026. First version 05:35 PT.
+"The smallest volume of bodies of constant width in high dimensions", 14 pages, draft 1. Tuesday, 22 December 2026. 04:52–05:40 PT.
 Audited `main.tex`: md5 81225c3b2a2e849a8009b23e6e79c046 at the start and at the end. The report of the other auditor was not opened.
 
 ## 1. Verdict: ACCEPT WITH FIXES
 
-FATAL 0, MAJOR 1, MINOR 9. All theorems are correct as printed, and all proofs are complete and correct. The MAJOR issue is not in a proof: the first question in Section 7, item (4), is printed as open, but its answer is no, already for n = 2.
+FATAL 0, MAJOR 1, MINOR 11. All theorems are correct as printed, and all proofs are complete and correct. The MAJOR issue is not in a proof: the first question in Section 7, item (4), is printed as open, but its answer is no, already for n = 2.
 
-`code_audit1/fixes.diff` contains all replacements (14, each old text occurs once). Applied to the audited text it compiles without errors, warnings or bad boxes (14 pages). `code_audit1/optional_1.diff` (after `fixes.diff`) adds a remark with a complete proof that M_n is not a local minimizer in its class for any n ≥ 2.
+`code_audit1/fixes.diff` contains all replacements (17, each old text occurs once). Applied to the audited text it compiles without errors, warnings or bad boxes (14 pages). `code_audit1/optional_1.diff` (after `fixes.diff`) adds a remark with a complete proof that M_n is not a local minimizer in its class for any n ≥ 2.
 
 ## 2. Proofs
 
@@ -71,6 +71,8 @@ Old text: "Has $M_n$ the smallest volume among the bodies of constant width $2$ 
 - **m7.** Section 1.1. The minimizers for n = 3 are the two Meissner tetrahedra "up to congruence" (so in [Liu26]).
 - **m8.** Section 6.4 (c). The simplex in the text has a fixed size. One sentence is missing: the group does not depend on the size of the simplex.
 - **m9.** Sections 1.4 and 6.1. The letter w is the width in the whole paper, but here it is a normal vector. New letter: θ, which is not used elsewhere.
+- **m10.** After Theorem 1.2. "We found no earlier improvement" can be supported by a source: Artstein-Avidan and Florentin (arXiv:2505.09200v3, Section 6.3.1, May 2025) call Schramm's bound the best known one and call the optimal asymptotic behaviour an open problem. New: one clause and one reference.
+- **m11.** Section 1.3, sentence after Question 1.3. "M_n has the same property" is not clear, because M_n does not have the symmetries of a simplex. New: "M_n has the analogous property among the bodies that are invariant under all permutations of the coordinates".
 
 ## 5. Optional: `optional_1.diff`
 
@@ -82,7 +84,7 @@ This is a complete proof, but it needs a second check before it is used. The com
 
 ## 6. Sources and novelty
 
-- Opened and compared: Schramm 1988 (p. 181); arXiv:2405.18501v2 (Section 3, Remark 1); arXiv:2406.18428v2 (Theorem 1.4, Question 1.3, the remarks on p. 3 and p. 4); arXiv:2606.30960v2 (Section 1, Theorem 1.1, definition of the width); arXiv:1905.09098 (Theorem 1, Lemma 2.3); arXiv:2004.10110 (Theorem 2); Hexagon 2612.02091v1, 2612.02994v1 (Theorem 1, Corollary 2), 2610.00650v2 (Theorems 1.1, A.1); Liu (Theorem 1.1); the abstract of Pullagurla. All quotations and numbers of statements are right. The bibliographic data agree with Crossref.
+- Opened and compared: Schramm 1988 (p. 181); arXiv:2405.18501v2 (Section 3, Remark 1); arXiv:2406.18428v2 (Theorem 1.4, Question 1.3, the remarks on p. 3 and p. 4); arXiv:2606.30960v2 (Section 1, Theorem 1.1, definition of the width); arXiv:1905.09098 (Theorem 1, Lemma 2.3); arXiv:2004.10110 (Theorem 2); arXiv:2505.09200v3 (Sections 3 and 6.3.1); Hexagon 2612.02091v1, 2612.02994v1 (Theorem 1, Corollary 2), 2610.00650v2 (Theorems 1.1, A.1); Liu (Theorem 1.1); the abstract of Pullagurla. All quotations and numbers of statements are right. The bibliographic data agree with Crossref.
 - Not opened: Jessen 1929, Jung 1901, Federer 1969, the book of Martini, Montejano and Oliveros. They are cited for standard facts.
 - Search for earlier proofs of Theorems 1.1 to 1.5 (web, arXiv listings, Hexagon, until 22 December 2026): none found. Related texts that do not contain these results: Hexagon 2610.00561v2 and 2612.03774 (dimension 4), arXiv:2610.38257 (a necessary condition for minimizers), arXiv:2608.05125 (planar bodies with symmetries). They need not be cited.
 - House style: author line, pdfauthor, the sentence in the Acknowledgments (once), claims of novelty, no internal words: in order.
@@ -95,9 +97,11 @@ This is a complete proof, but it needs a second check before it is used. The com
 | `best_const.py` | best constant of the argument in Section 4: 0.798506 |
 | `check_sym.py` | Proposition 6.2, Step 3: 40,000 random cases with random blocks, no violation, largest |P+Q| = 2.000000; Lemma 6.3 for the ball: the n-th root of the quotient tends to 1 (0.990 for n = 1200) |
 | `check_n3.py` | Theorem 1.5(a) for n = 3: the smallest quotient Φ(K)/Φ(M₃) over 300 random bodies is 1.0596 |
-| `check_notmin.py` | the volumes in M1; the first variation in Section 5 for n = 2 |
+| `check_notmin.py` | the volumes in M1; the first variation in Section 5 for n = 2: difference quotients −0.2278, −0.2215, −0.2184 for ε = 0.02, 0.01, 0.005, predicted limit −0.2153 |
+
+I also looked for a body with Θ(K) < r_0, which would give r_∞ < r_0 by Theorem 1.3. For M_n the quotient Θ(M_n)ⁿ/r_0ⁿ tends to about 1.52, and small changes of M_n that keep the invariance under permutations do not bring it below 1.43 (numerical, not a proof). So nothing is added to Section 7, item (1).
 
 ## 8. Files
 
-- `code_audit1/fixes.diff`: md5 984e64218d495a92c5884d2d24eccdd2; use `patch -p1` in the folder of the paper.
-- `code_audit1/optional_1.diff`: md5 91f0810a475e73d5cccb452572877394; after `fixes.diff`.
+- `code_audit1/fixes.diff`: md5 7e09a9214e5038be22fcc5ebb8a24f42; use `patch -p1` in the folder of the paper.
+- `code_audit1/optional_1.diff`: md5 1f0898aa065a61fa9bdd89ae51495349; after `fixes.diff`.

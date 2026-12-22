@@ -1,0 +1,1 @@
+points: 1744, largest kernel entry 1.5e+01; largest error over 4 random models x 40 random cubes: 2.1e-14

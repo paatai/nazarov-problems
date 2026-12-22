@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A, level 1 — semi-one-sided uniqueness, sparse heads at lacunary distances (N134)
 
-22 December 2026, PT. Statements read at 04:40. The proofs of all claims were complete on paper before 05:05; this file was written after that and before any search of the literature (Section 8).
+22 December 2026, PT. Statements read at 04:40. The proofs of all claims were complete on paper before 05:05; Sections 1–7 were written after that and before any search of the literature (Section 9). Section 8, an addition, was found during that search, at 05:26–05:31; its proof uses nothing from the literature except Privalov's theorem.
 Read: `blind_statements_A.md`, and of `paper/semi-one-sided` only Lemmas 2.1, 2.3 and 2.6, which the statements file names. Nothing else in this folder, in the other folders `semi-one-sided*`, on the sheet or in the git history was opened. No hints file was opened, and I did not look whether there is one.
 
 ## 1. Verdict
@@ -14,7 +14,7 @@ Read: `blind_statements_A.md`, and of `paper/semi-one-sided` only Lemmas 2.1, 2.
 | T2, ratio θ | **VALID** | from T1 |
 | T2, k_i = ⌊(3/2)^i⌋ | **VALID** | r = 4 works, r = 3 does not satisfy the hypothesis of T1 |
 | T3 | **VALID** | from T1 and Lemma R. The explicit values are correct; the smaller C* = 16(R(θ)+3) log 2 and the larger c < 1/(4(R(θ)+3)) are also enough |
-| T4 | **VALID** | from T2 |
+| T4 | **VALID** | from T2. The condition on the measure is not needed: \|{f = 0}\| > 0 is enough (Section 8, complete proof) |
 
 No correction of a statement is needed.
 
@@ -136,22 +136,56 @@ because C > 16M log 2, a_k → ∞ and Λ_k → ∞. This is (6.1). So f = 0, a 
 
 *Degenerate cases checked by hand:* n = 0; n < r; ρ = 1; ν − r(1−ν) ≤ 0 (the bound is then at least √2 and trivial); θ = 2 (R = 2, not 1, because the inequality in the definition is strict); finite Q; intervals I_i of length 0; t_{k,1} = 0; λ of both signs.
 
-## 8. Literature
+## 8. The condition on the measure in T4 can be dropped (addition, not part of the claims)
+
+**T4⁺.** Let θ > 1 and Q be as in T4. If f ∈ L²(𝕋), f̂(−m) = 0 for every integer m ≥ 1 with m ∉ Q, and |{f = 0}| > 0, then f = 0 almost everywhere.
+
+*Idea.* In T4 the set F is fixed while ρ → 0. For a fixed F the numbers s(k) are close to their largest possible value K as soon as k is large compared with log(1/ρ). So heads at such distances cost almost nothing. If this regime is not reached, then the negative part of f has exponentially small coefficients, and f is analytic in an annulus.
+
+Let F = {f = 0} and ν = |F|; we may assume 0 < ν < 1. For 0 < ρ < 1 let Y = log(1/ρ), K = e^{(1−ν)Y}, and let u be the outer function of Lemma 4 with F_0 = F. So log|u| = Y(χ_F − ν) on 𝕋.
+
+**Lemma 5.** For every ε > 0 there are A_ε and Y_ε, depending only on F and ε, such that s(k) ≥ ½√ν·K e^{−εY} whenever Y ≥ Y_ε and k ≥ A_εY.
+
+*Proof.* Let P_t be the Poisson kernel. As t → 1, P_t∗χ_F → 1 almost everywhere on F. So there is t < 1 with |{P_t∗χ_F ≥ 1−ε}| ≥ ν/2. Since u is outer, log|u(te(x))| = Y(P_t∗χ_F(x) − ν), and
+
+Σ_l |u_l|²t^{2l} = ∫|u(te(x))|²dx ≥ (ν/2)K²e^{−2εY}.
+
+Let A_ε = 2ε/log(1/t) and k ≥ A_εY. Then Σ_{l>k}|u_l|²t^{2l} ≤ t^{2k}‖u‖² ≤ K²e^{−4εY}, and this is at most (ν/4)K²e^{−2εY} if e^{−2εY} ≤ ν/4. So s(k)² ≥ Σ_{l≤k}|u_l|²t^{2l} ≥ (ν/4)K²e^{−2εY}. ∎
+
+**Lemma 6.** There are A, B, Y_0 ≥ 1, depending only on F and θ, with the following property. In setting (S) with this F, with L = 0, n ≥ 1 and k_{i+1} ≥ θk_i: if Y ≥ Y_0 and k_1 ≥ AY, then |ĥ(N)| ≤ Bρ^{ν/2}.
+
+*Proof.* Let r = R(θ), ε = ν/(2r), A = (A_ε+1)θ/(θ−1), Y_0 = max(1, Y_ε). With k_0 = 0 we have k_i − k_{i−1} ≥ (1−1/θ)k_i ≥ (1−1/θ)k_1 ≥ (A_ε+1)Y for all i ≥ 1. So k_i−k_{i−1}−1 ≥ A_εY, and s(k_i−k_{i−1}−1) ≥ ½√ν·K e^{−εY} by Lemma 5. For i > r we also have s(k_i−k_{i−1}−1) ≥ s(k_{i−r}), as in Section 4. In the product Π_i s(k_i−k_{i−1}−1)/s(k_i) of Lemma 1 we use the first bound for i ≤ r and the second for i > r. Then all but m := min(n,r) factors of the denominator cancel, and these are at most K. So dist ≥ (½√ν·e^{−εY})^m ≥ (½√ν)^r ρ^{rε} = (½√ν)^r ρ^{ν/2}. Lemma 4 gives |ĥ(N)| ≤ √2(2/√ν)^r ρ^{ν/2}. ∎
+
+*Proof of T4⁺.* Let ‖f‖ ≤ 1, c_j = f̂(−q_j), T_n = Σ_{j>n}c_jz^{−q_j} and τ_n = ‖T_n‖ for n ≥ 0. If τ_n = 0 for some n (in particular if Q is finite), then z^{q_n}f ∈ H², or f ∈ H² if n = 0. This function vanishes on F, so f = 0. Assume now that τ_n > 0 for all n. Then Y_n := log(1/τ_n) ≥ 0 is nondecreasing and Y_n → ∞.
+
+(a) Let 1 ≤ i ≤ n. As in Section 5, h = z^{q_n}(f−T_n) and N = q_n−q_i give setting (S) with ρ = τ_n, ĥ(N) = c_i and the heads q_{i+l}−q_i, 1 ≤ l ≤ n−i. These grow at least by the factor θ, and the smallest one is q_{i+1}−q_i ≥ (θ−1)q_i.
+
+(b) For i = n there are no heads and N = 0. The proof of Lemma 4 holds in this case too, with distance 1, and gives |c_n| ≤ √2τ_n^ν. So τ_{n−1}² = |c_n|²+τ_n² ≤ 3τ_n^{2ν}, hence Y_{n−1} ≥ νY_n − 1 for n ≥ 1.
+
+(c) *The c_i decay exponentially.* Let A' = A/(θ−1) and i ≥ 1. Let n ≥ i−1 be the least index with A'Y_n > q_i.
+- If n = i−1, then |c_i| ≤ τ_{i−1} < e^{−q_i/A'}.
+- If n ≥ i, then A'Y_{n−1} ≤ q_i, and Y_{n−1} ≥ νY_n − 1 > νq_i/A' − 1 by (b).
+ For n = i this gives |c_i| ≤ τ_{i−1} = e^{−Y_{n−1}}. For n = i+1, (b) gives |c_i| ≤ √2τ_i^ν = √2e^{−νY_{n−1}}.
+ For n ≥ i+2 we apply Lemma 6 with ρ = τ_{n−1}. This is possible, since the smallest head is at least (θ−1)q_i ≥ (θ−1)A'Y_{n−1} = AY_{n−1}, and Y_{n−1} ≥ Y_0 if q_i is large. So |c_i| ≤ Be^{−νY_{n−1}/2}.
+
+In all cases |c_i| ≤ B'e^{−cq_i} for all large i, with c = ν²/(2A') > 0.
+
+(d) So Σ_jc_jz^{−q_j} is analytic in |z| > e^{−c}, and φ(z) = Σ_jc_jz^{−q_j} + Σ_{m≥0}f̂(m)z^m is analytic in the annulus e^{−c} < |z| < 1. At almost every point of F it has the angular limit f = 0. By Privalov's uniqueness theorem, applied in a sector of the annulus, φ = 0. The numbers f̂(m), m ∈ ℤ, are the Laurent coefficients of φ. So f = 0. ∎
+
+*Remarks.* (1) The constants depend on F and not only on |F|. So this argument does not improve T1–T3, where F varies. (2) Test: `code_blind_A/check_T4_fixed_set.py`, output `check_T4_fixed_set.txt`. For F a union of 1 or 3 arcs, ν = 0.15, 0.3, 0.6, and six heads with ratio 1.5, the loss log(1/dist)/log(1/ρ) is at most 0.28 for k_1 ≈ Y/4 and at most 0.002 for k_1 ≈ 4Y. The bound used in T1 allows 3(1−ν).
+
+## 9. Literature
 
 The search began at 05:12, after the first version of this file was saved. No text from an older public copy of this repository appeared.
 
-**T4.** The nearest source is B. Jöricke, *Pseudocontinuation and properties of analytic functions on boundary sets of positive measure*, Zap. Nauchn. Sem. LOMI 126 (1983), 88–96; I read the original. Theorem 1 there, for one variable: let Φ(z) = Σ a_k z^{n_k} be analytic in the disc, where n_{k+1} = α_k n_k with *integers* α_k ≥ 2. If Φ coincides on a set of positive measure, in the sense of angular limits, with a function analytic outside the disc, then Φ is analytic in a larger disc. The paper adds that for one variable another proof follows from an argument of H. S. Shapiro (Publ. Ramanujan Inst. 1 (1969), 179–182).
+**T4 and T4⁺.** The nearest results that I found:
+- *Zygmund* (Trigonometric Series I, p. 206), as quoted in J.-P. Kahane, *Lacunary Taylor and Fourier series*, Bull. Amer. Math. Soc. 70 (1964), 199–213, second part, III: if a series with Hadamard gaps coincides on a set E of positive measure with a function that is analytic in a neighbourhood of E, then it is analytic. In T4⁺ the comparison function is analytic on one side only.
+- *B. Jöricke*, Pseudocontinuation and properties of analytic functions on boundary sets of positive measure, Zap. Nauchn. Sem. LOMI 126 (1983), 88–96; I read the original. Theorem 1 there, for one variable: let Φ(z) = Σ a_kz^{n_k} be analytic in the disc, where n_{k+1} = α_kn_k with *integers* α_k ≥ 2. If Φ coincides on a set of positive measure, in the sense of angular limits, with a function analytic outside the disc, then Φ is analytic in a larger disc. The proof uses differences Φ(ze^{iπh}) − Φ(ze^{−iπh}). For Q with q_j | q_{j+1} this contains T4⁺: take Φ(z) = Σ_jf̂(−q_j)z^{q_j} for |z| < 1 and G(z) = −Σ_{m≥0}f̂(m)z^{−m} for |z| > 1; for almost all z ∈ {f = 0} they have equal angular limits at the conjugate point. So Φ extends to a bounded entire function, Φ = Φ(0) = 0, G = 0 and f = 0.
+- *A. B. Aleksandrov*, Lacunary series and pseudocontinuations (1996), J. Math. Sci. 92 (1998), 3550–3559: this method was developed "only for some special Hadamard lacunary sets", and "it is not clear whether this method can be applied to some irregular Hadamard lacunary sets". His own theorem on Λ(1)-sets and the theorems of Douglas–Shapiro–Shields (1970) and Abakumov (1995) assume coincidence almost everywhere on the whole circle.
+- *Not read:* A. B. Aleksandrov, Gap series and pseudocontinuations. An arithmetic approach, St. Petersburg Math. J. 9 (1998), 1–20. The text was not accessible. I read only a review and the theorem quoted in arXiv:0704.2789 (Theorem 2.2). They concern conditions on residue classes, and coincidence on the whole circle or on an arc. A Hadamard sequence can meet every residue class of every modulus infinitely often, so conditions of this kind do not cover all Q in T4. This paper should be looked at before the novelty of T4 or T4⁺ is stated in print.
 
-*What this gives for T4.* If q_j divides q_{j+1} for all j, then T4 holds for every set {f = 0} of positive measure. Indeed, let Φ(z) = Σ_j f̂(−q_j)z^{q_j} for |z| < 1 and G(z) = −Σ_{m≥0} f̂(m)z^{−m} for |z| > 1. At \bar z they have equal angular limits for almost all z ∈ {f = 0}. So Φ is analytic in |z| < 1+ε, Φ = G in the annulus by Privalov's theorem, and Φ extends to a bounded entire function. Hence Φ = Φ(0) = 0, G = 0 and f = 0.
-
-*What it does not give.* General ratios q_{j+1}/q_j ≥ θ are not covered. A. B. Aleksandrov, *Lacunary series and pseudocontinuations* (1996; J. Math. Sci. 92 (1998), 3550–3559), says of this method that it was developed "only for some special Hadamard lacunary sets", and that "it is not clear whether this method can be applied to some irregular Hadamard lacunary sets". His own theorem on Λ(1)-sets and the theorems of Douglas–Shapiro–Shields (1970) and Abakumov (1995) assume coincidence almost everywhere on the whole circle.
-
-*Not read.* A. B. Aleksandrov, *Gap series and pseudocontinuations. An arithmetic approach*, St. Petersburg Math. J. 9 (1998), 1–20: the text was not accessible. I read only a review and the theorem quoted in arXiv:0704.2789 (Theorem 2.2). They concern conditions on residue classes, and coincidence on the whole circle or on an arc. A Hadamard sequence can meet every residue class of every modulus infinitely often, so conditions of this kind do not cover all Q in T4. Somebody should look at this paper before the novelty of T4 is stated in print.
-
-**A remark on the measure condition in T4 (not part of the claims).** *If infinitely many integers M divide all but finitely many of the q_j, then T4 holds for every set F = {f = 0} of positive measure.* Proof. Let g(x) = f(x+1/M) − f(x). Then ĝ(m) = (e(m/M)−1)f̂(m), so g has only finitely many negative frequencies. It vanishes on F ∩ (F−1/M), and the measure of this set tends to |F| as M → ∞. So g = 0 for all large M of this kind, that is, f̂(m) = 0 unless M divides m. For m ≠ 0 take such an M > |m|; then f̂(m) = 0. So f is constant, and f = 0. ∎ This is the method of differences of the paper of Jöricke. For example, for q_j = 2^j the threshold R(2)/(R(2)+1) = 2/3 is not needed. So the condition in T4 is not sharp for such Q, and T4 is of interest for the other ones.
-
-**T1, T2.** The condition for r = 1, k_i > 2k_{i−1}, and a constant that does not depend on the number of terms are familiar from Paley's theorem on lacunary coefficients (see Fournier, arXiv:1407.1458, Theorems 1.1 and 3.1). There the L¹ norm on the whole circle is used, and no smallness on a part of the circle appears. The infimum in Lemma 4 is a weighted prediction problem with additional known values. I found no bounds for it that are uniform in the number of these values.
+**T1, T2.** The condition for r = 1, that is k_i > 2k_{i−1}, and a constant independent of the number of terms are familiar from Paley's theorem on lacunary coefficients (see Fournier, arXiv:1407.1458, Theorems 1.1 and 3.1). There the L¹ norm on the whole circle is used, and no smallness on a part of the circle appears. The infimum in Lemma 4 is a weighted prediction problem with additional known values. I found no bounds for it that are uniform in the number of these values.
 
 **T3.** Nazarov's one-sided theorem (1993), as quoted in Kulikov–Nazarov–Sodin, arXiv:2306.14013, Section 1.1, has an exceptional set of finite measure. I found no source for lacunary exceptional sets of infinite measure.
 
-**Verdict.** T1, T2, T3: new as far as I can tell. T4: new as far as I can tell for general ratios, with the reservation on the unread paper; for q_j | q_{j+1} it is contained, without the condition on the measure, in Jöricke's theorem.
+**Verdict.** T1, T2, T3: new as far as I can tell. T4 and T4⁺: new as far as I can tell for general ratios, with the reservation on the unread paper; for q_j | q_{j+1} both are contained in Jöricke's theorem.

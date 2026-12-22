@@ -1,0 +1,4 @@
+T=16 N=33 M=60: |Q''|=15840 (8NM=15840); max over R of |Q'' cap W|/(40R/T+16) = 0.149; best constants needed: |Q'' cap W| <= 4.03 R/T + 8
+T=16 N=101 M=40: |Q''|=32320 (8NM=32320); max over R of |Q'' cap W|/(40R/T+16) = 0.148; best constants needed: |Q'' cap W| <= 4.18 R/T + 8
+T=40 N=81 M=60: |Q''|=38880 (8NM=38880); max over R of |Q'' cap W|/(40R/T+16) = 0.190; best constants needed: |Q'' cap W| <= 4.01 R/T + 8
+T=100 N=201 M=40: |Q''|=64320 (8NM=64320); max over R of |Q'' cap W|/(40R/T+16) = 0.222; best constants needed: |Q'' cap W| <= 4.01 R/T + 8

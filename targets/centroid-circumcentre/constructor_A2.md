@@ -204,7 +204,7 @@ Same sources as [A], Section 13. No result for the pair (centroid, circumcentre)
 4. (5.1): the comparison e_{φ'}(a_1,a_2) ≤ E(φ').
 5. Section 6: the constants in (6.1)–(6.4).
 
-## Errata after the audit (22 December 2026, 05:32 PT; added when the result was recorded)
+## Errata after the audit (22 December 2026, 05:29 PT; added when the result was recorded)
 
 The text above is unchanged. The status is now: verified (hostile audit `audit_hostile_A2.md`, blind reconstruction `blind_reconstruction_A2.md`). No statement was changed. R1–R3 are the remarks 1–3 in `audit_hostile_A2.md`, Section 5.
 

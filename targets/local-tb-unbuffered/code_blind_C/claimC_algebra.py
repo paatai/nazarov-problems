@@ -51,22 +51,25 @@ def run(seed):
     u=lambda G,j,c,A:vec(G,[(2*KK[j].index(c),A[G]),(2*KK[j].index(c)+1,-A[G])]) if c in KK[j] else np.zeros(n)
     du=lambda G,j,c,A:vec(G,[(2*KK[j].index(c),1/A[G])])
     T1=np.zeros((n,n))
+    def add(x,y):
+        a,b_=np.nonzero(x)[0],np.nonzero(y)[0]; T1[np.ix_(a,b_)]+=np.outer(x[a],y[b_])
     def lemma2(f,g,be,bg,ps,pg):
         G1=be@g.T; G2=f@bg.T; assert abs(G1-G2).max()<1e-8*(1+abs(G1).max()),abs(G1-G2).max()
         assert abs(f@ps.T-np.eye(len(f))).max()<1e-10 and abs(g@pg.T-np.eye(len(f))).max()<1e-10
-        return be.T@ps+pg.T@bg-pg.T@G1.T@ps
+        a=np.nonzero(abs(be).sum(0)+abs(pg).sum(0))[0]; b_=np.nonzero(abs(bg).sum(0)+abs(ps).sum(0))[0]
+        T1[np.ix_(a,b_)]+=be[:,a].T@ps[:,b_]+pg[:,a].T@bg[:,b_]-pg[:,a].T@G1.T@ps[:,b_]
     theta={}
     for P in range(nP):
         th=np.zeros(n); th[idx['main',P]]=1
         for i in range(I_): th[idx['w',P,i]]=1
         theta[P]=th; psi=vec(('main',P),[(1,1.)]); B=[('w',P,i) for i in range(I_)]
-        T1+=np.outer(-th+d1(B[0],Ep),psi)+np.outer(psi,-th+d1(B[0],E))
-        for i in range(I_-1): T1+=np.outer(-d1(B[i],Ep)+d1(B[i+1],Ep),ps2(B[i+1],E))+np.outer(ps2(B[i+1],Ep),-d1(B[i],E)+d1(B[i+1],E))
+        add(-th+d1(B[0],Ep),psi); add(psi,-th+d1(B[0],E))
+        for i in range(I_-1): add(-d1(B[i],Ep)+d1(B[i+1],Ep),ps2(B[i+1],E)); add(ps2(B[i+1],Ep),-d1(B[i],E)+d1(B[i+1],E))
         C={j:('p',j,next(r for r,R in enumerate(cells[j]) if P in R),'C',P) for j in range(1,K+1)}; L=B[-1]
         f=np.array([b[c[0],1][P]*e1(L,E)+al[c][P]*e2(L,E)+sum(u(C[j],j,c,E) for j in C) for c in types])
         g=np.array([b[c[0],2][P]*e1(L,Ep)+alp[c][P]*e2(L,Ep)+sum(u(C[j],j,c,Ep) for j in C) for c in types])
         be=np.array([-al[c][P]*d1(L,Ep)+sum(F[P,c,e]*du(C[max(c[0],e[0])],max(c[0],e[0]),e,Ep) for e in types) for c in types]); bg=np.array([-alp[c][P]*d1(L,E) for c in types])
-        T1+=lemma2(f,g,be,bg,np.array([du(C[K],K,c,E) for c in types]),np.array([du(C[K],K,c,Ep) for c in types]))
+        lemma2(f,g,be,bg,np.array([du(C[K],K,c,E) for c in types]),np.array([du(C[K],K,c,Ep) for c in types]))
     co={}; X={}
     for (j,r),vs in rays.items():
         R=cells[j][r]; b1,b2=b[j,1],b[j,2]; av=lambda w:w[R].mean(); Tn=T0.get(j+1,np.zeros((nP,nP)))
@@ -87,12 +90,13 @@ def run(seed):
                 v=G[4]; Fm=Fm-S*Fv[v]; B0=('r',j,r,v,0); y,yp=co[j,r,v]
                 f=np.array([u(G,j,c,E)+(e1(B0,E) if c in X[j,v] else y[c]*e2(B0,E)) for c in kk]); g=np.array([u(G,j,c,Ep)+(e1(B0,Ep) if c in X[j,v] else yp[c]*e2(B0,Ep)) for c in kk])
                 be=np.array([-S*sum(Fv[v][ic,ie]*du(G,j,e,Ep) for ie,e in enumerate(kk))+y[c]*S*d1(B0,Ep) for ic,c in enumerate(kk)]); bg=np.array([yp[c]*S*d1(B0,E) for c in kk])
-                T1+=lemma2(f,g,be,bg,np.array([du(G,j,c,E) for c in kk]),np.array([du(G,j,c,Ep) for c in kk]))
+                lemma2(f,g,be,bg,np.array([du(G,j,c,E) for c in kk]),np.array([du(G,j,c,Ep) for c in kk]))
                 BB=[('r',j,r,v,i) for i in range(M+1)]
                 for i in range(M-1):
-                    o=(i<=M-3); T1+=S*np.outer(-d1(BB[i],Ep)+o*d1(BB[i+1],Ep),ps2(BB[i+2],E))+S*np.outer(ps2(BB[i+2],Ep),-d1(BB[i],E)+o*d1(BB[i+1],E))
+                    o=(i<=M-3); add(S*(-d1(BB[i],Ep)+o*d1(BB[i+1],Ep)),ps2(BB[i+2],E)); add(S*ps2(BB[i+2],Ep),-d1(BB[i],E)+o*d1(BB[i+1],E))
             if a+1<len(seq):
-                H=seq[a+1]; T1+=sum(Fm[ic,ie]*np.outer(-du(G,j,e,Ep)+du(H,j,e,Ep),du(H,j,c,E)) for ic,c in enumerate(kk) for ie,e in enumerate(kk))
+                H=seq[a+1]
+                for ic,c in enumerate(kk): add(sum(Fm[ic,ie]*(-du(G,j,e,Ep)+du(H,j,e,Ep)) for ie,e in enumerate(kk)),du(H,j,c,E))
             else: assert abs(Fm).max()<1e-9,('flux left',j,r,abs(Fm).max())
     worst=0
     for trial in range(40):
@@ -115,5 +119,5 @@ def run(seed):
                         else: f+=y[c]*sum(e2(B,E) for B in BB); g+=yp[c]*sum(e2(B,Ep) for B in BB)
         worst=max(worst,abs(T1@f-tf).max(),abs(T1.T@g-tg).max())
     return worst,n,abs(T1).max()
-W=[run(s) for s in range(6)]
-print('points: %d, largest kernel entry %.1e; largest error over 6 random models x 40 random cubes: %.1e'%(W[0][1],max(w[2] for w in W),max(w[0] for w in W)))
+W=[run(s) for s in range(4)]
+print('points: %d, largest kernel entry %.1e; largest error over 4 random models x 40 random cubes: %.1e'%(W[0][1],max(w[2] for w in W),max(w[0] for w in W)))

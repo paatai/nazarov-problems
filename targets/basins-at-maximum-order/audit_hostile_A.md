@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A: `basins-at-maximum-order` (N067, part (b))
 
-File audited: `constructor_A.md`, md5 09167745e3bca5f7e22db5261fed9ebb (unchanged during the audit). Tuesday 22 December 2026, Pacific time. Started 04:37 PT; verdict saved 05:22 PT (first complete version); this version with small corrections of the report, same verdict: 05:26 PT. No `blind_*` file of the target was opened before this version was saved.
+File audited: `constructor_A.md`, md5 09167745e3bca5f7e22db5261fed9ebb (unchanged during the audit). Tuesday 22 December 2026, Pacific time. Started 04:37 PT; verdict saved 05:22 PT (first complete version); final version, same verdict, with small corrections of the report and the runs with other seeds: 05:30 PT. No `blind_*` file of the target was opened before this version was saved.
 
 ## 1. Verdicts
 
@@ -66,7 +66,7 @@ The true parameters cannot be simulated (log Q ≥ 31). Two kinds of tests were 
 | C2: root 15, 2 of 11, 4 of 5 | – | 1, 1.000, 261, 315 | 4, 0.968, 189, 252 |
 | C3: root 12, 2 of 14, 4 of 5 | – | 1, 1.000, 292, 358 | 5, 0.950, 201, 266 |
 
-("Share": part of the tested crest points that ascend to the maximum p at the centre of the root. Seed 7; other seeds for A, B, C in `tree_seeds.txt`.) In all cases the number of basins found is ≥ |A(p)|/π, as (F3) says.
+("Share": part of the tested crest points that ascend to the maximum p at the centre of the root. Seed 7. Five more seeds for A, B, C at both values of λ, `tree_seeds.txt`: 1 maximum on the crests in all 30 runs; share 1.000 in 29 of them and 0.999 in one, C with λ = 10^{−4}.) In all cases the number of basins found is ≥ |A(p)|/π, as (F3) says.
 - *The first version of P failed.* I first fitted P with a bound on its norm only. The trees with one generation were fine, but in C, C2, C3 the smallest bars were lost (share 0.83–0.89). Near the crests this P is as good as the final one; but its size at distance 10 was 10^{−2}, more than the amplitude e^{−5} of the smallest bars. With a P that decays faster (5·10^{−12} at distance 10) and the same trees the share is 1.000. In the proof this point is taken care of by the order of the choices: first p_h, then R, then Δ. (`tree_depth2_plain.txt` keeps the failed case C3.)
 - *λ = 10^{−3}* is not small against the amplitude e^{−5} of the smallest bars; the losses in C2, C3 are at the ends of these bars.
 - *The range m = 6–20* asked for lies below the construction: one bar of half-length 0.5 already has 22–38 basins at its maximum (`tree_seeds.txt`). The table covers 134–358 basins.

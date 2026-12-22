@@ -25,10 +25,10 @@ class Z:
 print('1. second variation')
 for n, k in ((3, 1.), (3, .4), (5, 2.), (5, 1.3), (8, 3.), (12, 5.5)):
     z = Z(n, k, 400, 60); Y = z.P[2]; e = 1e-3; L2 = z.w @ Y ** 2; print('   n=%d k=%.1f: (q-1) l_1^2/(p-1) = %.12f;  -log R/eps^2 = %.6f, formula %.6f' % (n, k, (z.q - 1) * z.l[1] ** 2 / (z.p - 1), -(np.log(z.R(1 + e * Y)) + np.log(z.R(1 - e * Y))) / 2 / e ** 2, .5 * ((z.p - 1) - (z.q - 1) * z.l[2] ** 2) * L2))
-print('2. normalized perturbations: f = a f_E (1 + phi), phi orthogonal to H_0 and H_2 (zonal case: one parameter c of E)')
+print('2. normalized perturbations: f = a f_E (1 + phi), phi orthogonal to H_0 and H_2 (zonal case: one parameter of E)')
 for n, k in ((3, 1.), (3, .4), (5, 2.), (5, 1.3), (6, 2.5)):
-    z = Z(n, k); lo = 9; mx = 0; cnt = 0; big = 0
-    for _ in range(1500):
+    z = Z(n, k); lo = lm = 9; mx = err = 0; cnt = 0; big = 0
+    for _ in range(1200):
         typ = rng.integers(3); f = np.ones_like(z.t)
         if typ == 0: f = f + 10 ** rng.uniform(-2, -.3) * rng.normal(size=5) @ z.P[1:6]
         else:
@@ -38,16 +38,17 @@ for n, k in ((3, 1.), (3, .4), (5, 2.), (5, 1.3), (6, 2.5)):
             A = np.sqrt((1 - z.t ** 2) + (z.t / s) ** 2); return z.w @ (f * A ** -k * (n * (z.t / s / A) ** 2 - 1)) / (n - 1)
         s = np.geomspace(.3, 3, 41); m = np.array([mom(x) for x in s]); i = np.nonzero(m[:-1] * m[1:] < 0)[0]
         if len(i) == 0: continue
-        i = i[np.argmin(np.abs(np.log(s[i])))]; s0 = brentq(mom, s[i], s[i + 1]); A = np.sqrt(1 - z.t ** 2 + (z.t / s0) ** 2); al = z.w @ (f * A ** -k)       # mean of f^B times det B
-        ph = f / al * A ** (n - k) - 1; np_ = (z.w @ (A ** -n * np.abs(ph) ** z.p)) ** (1 / z.p)                                       # |phi|_p computed on the original sphere; f_E = A^-(n-k) up to a constant
+        i = i[np.argmin(np.abs(np.log(s[i])))]; s0 = brentq(mom, s[i], s[i + 1]); A = np.sqrt(1 - z.t ** 2 + (z.t / s0) ** 2); al = z.w @ (f * A ** -k) / s0       # B = diag(1,..,1,s0), A = |B^-1 x|, al = mean of f^B
+        ph = f / al * A ** (n - k) - 1; J_ = z.w * A ** -n / s0; np_ = (J_ @ np.abs(ph) ** z.p) ** (1 / z.p); mn = J_ @ np.minimum(ph ** 2, np.abs(ph) ** z.p); err = max(err, abs(J_ @ ph), abs(J_ @ (ph * (n * (z.t / s0 / A) ** 2 - 1))))       # phi = f^B/al - 1 in the variable x of the original sphere; J_ = pushforward of sigma
         if np_ > .35: continue
-        r = z.R(f); cnt += 1; mx = max(mx, r); lo = min(lo, -np.log(r) / np_ ** 2); big = max(big, np.abs(ph).max())
-    print('   n=%d k=%.1f: %d functions with |phi|_p < .35 (|phi|_inf up to %.1f): max R = %.8f, min -log R/|phi|_p^2 = %.4f' % (n, k, cnt, big, mx, lo))
+        r = z.R(f); cnt += 1; mx = max(mx, r); lo = min(lo, -np.log(r) / np_ ** 2); lm = min(lm, -np.log(r) / mn); big = max(big, np.abs(ph).max())
+    print('   n=%d k=%.1f: %d functions with |phi|_p < .35 (|phi|_inf up to %.1f): max R = %.8f, min -log R/|phi|_p^2 = %.4f, min -log R/int min(phi^2,|phi|^p) = %.4f; H_4 value of the first quotient for eps -> 0: %.4f; moment error %.0e' % (n, k, cnt, big, mx, lo, lm, .5 * ((z.p - 1) - (z.q - 1) * z.l[2] ** 2) * (z.w @ z.P[2] ** 2) / z.norm(z.P[2], z.p) ** 2, err))
 print('3. bodies: V_k(K)/V_k(B_K) = R(f_K)^q')
 for n, k in ((3, 1.), (5, 2.)):
     z = Z(n, k)
     for name, rho in (('spike', 1 + 1.5 * np.exp(-((1 - np.abs(z.t)) / .02) ** 2)), ('equatorial fin', 1 + .8 * np.exp(-(z.t / .03) ** 2)), ('dent', 1 - .9 * np.exp(-((np.abs(z.t) - .5) / .03) ** 2)), ('ellipsoid 1:2', (1 - z.t ** 2 + z.t ** 2 / 4) ** -.5)):
-        d = min(z.w @ np.abs(rho ** n - a * (1 - z.t ** 2 + c * z.t ** 2) ** (-n / 2)) / (z.w @ rho ** n) for a in np.linspace(.6, 1.6, 101) for c in np.geomspace(.2, 5, 101)); print('   n=%d k=%g %-15s d(K) = %.4f, V_k(K)/V_k(B_K) = %.8f' % (n, k, name, d, z.R(rho ** (n - k)) ** z.q))
+        F = lambda v: z.w @ np.abs(rho ** n - np.exp(v[0]) * (1 - z.t ** 2 + np.exp(v[1]) * z.t ** 2) ** (-n / 2)) / (z.w @ rho ** n)
+        v0 = min(((a, c) for a in np.linspace(-.6, .6, 25) for c in np.linspace(-1.6, 1.6, 33)), key=F); d = minimize(F, v0, method='Nelder-Mead', options=dict(xatol=1e-10, fatol=1e-13, maxiter=2000)).fun; print('   n=%d k=%g %-15s d(K) = %.5f, V_k(K)/V_k(B_K) = %.8f' % (n, k, name, d, z.R(rho ** (n - k)) ** z.q))
 print('4. C3: bodies with M_K = c I: |K tri B_K|/|K| <= 2 sqrt(n^2/(n+2) ((L_K/L_B)^2 - 1))')
 for n in (3, 5):
     z = Z(n, 1., 400, 30); worst = 0

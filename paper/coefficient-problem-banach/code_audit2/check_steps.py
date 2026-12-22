@@ -135,8 +135,8 @@ for n in range(1, 9):
         l = round(-u * r / t); bad += not (abs(l) <= r and abs(l * t / r + u) < n / r)
 print("6  Proposition 7: violations", bad)
 
-# 7. Example for the optional remark (loss in one stage; X = l^2_d, tree of functionals): Bessel's inequality
-#    and the forcing step: for 1/(2 beta) <= |t| < K some child j has |z_j + xi_j t| <= 1/2.
+# 7. Example in Section 6 of the report (loss in one stage; X = l^2 of a finite tree): Bessel's inequality,
+#    norms >= beta, and the forcing step: for 1/(2 beta) <= |t| < K some child has |z_j + xi_j t| <= 1/2.
 for R in (1.0, 1.5, 3.0):
     beta = (2 + 8 * R ** 3) ** -0.5; K = 40.0; q = (R + .5) / (R - .5)
     I = 0

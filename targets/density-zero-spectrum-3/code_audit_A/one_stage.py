@@ -19,22 +19,26 @@ def run(T,kap,M,A,seed=0):
     de=T**-.5; Lam=np.ceil(4*N*(1+kap*M)+4*Om+10); w=1/(A*Lam)
     lam=Lam+kap*np.arange(N); ik=np.arange(N)-Om
     xq=np.linspace(-1,1,1601)[1:-1]; h=xq[1]-xq[0]
-    pulses=0; tn=[];c=[]
+    pulses=0; tn=[];c=[]; B=512
+    def geo(x,k,C,n0,q):                                 # sum over n of C_n exp(-i x t_n), t_n=2 pi n/lam_k, by blocks of length B (exact, only faster)
+        a=2*np.pi/lam[k]; E1=np.exp(-1j*np.outer(x,a*np.arange(B))); E2=np.exp(-1j*np.outer(x,a*(n0+B*np.arange(q))))
+        return np.einsum('xj,xj->x',E2@C,E1)
     for k in range(N):
         y=ik[k]+xq; gk=Gh(y)*(1-th(y))*chi(xq)/psih(w*y)
-        n=np.arange(-int(lam[k]*T/2/np.pi),int(lam[k]*T/2/np.pi)+1); t=2*np.pi*n/lam[k]
+        n0=-int(lam[k]*T/2/np.pi); n=np.arange(n0,-n0+1); t=2*np.pi*n/lam[k]
         g=np.empty(t.size,complex)
-        for i in range(0,t.size,4000): g[i:i+4000]=np.exp(1j*np.outer(t[i:i+4000],y))@gk*h/2/np.pi
-        tn.append(t); c.append(2*np.pi/lam[k]*g*rho(t/T)); pulses+=2*w*np.count_nonzero(np.abs(c[-1])>0)
+        for i in range(0,t.size,4000): g[i:i+4000]=np.exp(1j*np.outer(t[i:i+4000],y[::4]))@gk[::4]*4*h/2/np.pi
+        cc=2*np.pi/lam[k]*g*rho(t/T); pulses+=2*w*np.count_nonzero(np.abs(cc)>0)
+        q=-(-t.size//B); C=np.zeros(q*B,complex); C[:t.size]=cc; tn.append((n0,q)); c.append(C.reshape(q,B))
     def Fh(x):   # transform of G - sum P_k, by direct summation over all pulses
         x=np.asarray(x,float); out=Gh(x).astype(complex)
         for k in range(N):
-            for i in range(0,x.size,200): out[i:i+200]-=psih(w*x[i:i+200])*(np.exp(-1j*np.outer(x[i:i+200],tn[k]))@c[k])
+            for i in range(0,x.size,200): out[i:i+200]-=psih(w*x[i:i+200])*geo(x[i:i+200],k,c[k],*tn[k])
         return out
     rng=np.random.default_rng(seed); emax=np.max(np.abs(Gh(np.linspace(-9,9,4001))))
-    xb=np.linspace(-Om,Om,1201); band=np.max(np.abs(Fh(xb)-Gh(xb)*th(xb)))
+    xb=np.linspace(-Om,Om,1201); Fb=Fh(xb); band=np.max(np.abs(Fb-Gh(xb)*th(xb)))
     thn=lambda x: Phi(x,1.2,2.2,.30,.45)                 # enlarged cut-off: new error in the old zone
-    old=np.max(np.abs(Fh(xb)*(1-thn(xb)))); wrong=np.max(np.abs(Fh(xb)*(1-th(xb))))
+    old=np.max(np.abs(Fb*(1-thn(xb)))); wrong=np.max(np.abs(Fb*(1-th(xb))))
     cen=lambda k,m: ik[k]+lam[k]*m
     res=[]
     for ms in ([1,-1],[M//2,M],[M+1,3*M+1],[20*M,-20*M-3]):  # near and far copies: at the copy, and at distance >= delta/2
@@ -50,4 +54,4 @@ def run(T,kap,M,A,seed=0):
     print(f"T={T:4d} Lam={Lam:.0f} w={w:.1e} |supp|={pulses:.3f} (bound {8*T/np.pi/A*N:.3f}) | band {band/emax:.1e} old zone: enlarged cut-off {old/emax:.1e}, same cut-off {wrong/emax:.1e} | "
           f"copies m=1: at {res[0]/emax:.1e} off {res[1]/emax:.1e}; m=M/2,M: at {res[2]/emax:.1e} off {res[3]/emax:.1e}; m>M (all points) {res[5]/emax:.1e}; m=20M {res[7]/emax:.1e}; gap {g/emax:.1e}",flush=True)
 if __name__=='__main__':
-    for T in (16,32,64,128): run(T,20,3,12)
+    for T in (16,32,64,128,256): run(T,20,3,12)

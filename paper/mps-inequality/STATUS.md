@@ -13,7 +13,6 @@ Curated by Paata Ivanisvili
 |---|---|
 | `main.tex` (995 lines) | 35b80a6d127817e308b3d769ad4b47c8 |
 | `main.pdf` (25 pages) | 77a13120bbb9e699bf87d82f7db3b9f2 |
-| `v3_to_v4.diff` (`patch -p1`, version 3 → version 4) | aaeba31ec1cee49f529493321742be2c |
 
 Compilation as for version 3: no warnings, no undefined references, no overfull or underfull boxes.
 
@@ -37,4 +36,4 @@ Compilation as for version 3: no warnings, no undefined references, no overfull 
 
 ## Points for the paper audits
 
-Only the changed lines need a check (`v3_to_v4.diff`, 143 lines): do they claim no more than [Iv2] proves? In particular the discussion after Question 9.4: in (a), after the removal of boundedly many long runs the remaining runs in that coset are separated by elements of the other coset, so Theorem 1.5 of [Iv2] applies.
+Only the changed lines, listed in the table above, need a check: do they claim no more than [Iv2] proves? In particular the discussion after Question 9.4: in (a), after the removal of boundedly many long runs the remaining runs in that coset are separated by elements of the other coset, so Theorem 1.5 of [Iv2] applies.
