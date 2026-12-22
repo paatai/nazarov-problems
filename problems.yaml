@@ -7233,6 +7233,7 @@ problems:
   - Poisson environment
   - rate of convergence
   recorded: '2026-12-22 03:48 PT'
+  recorded_commit: '13019721'
 - id: N216
   slug: tails-of-ln-z-and-growth-of-the-moments-of-z
   title: Tails of Φ = −ln Z^∞ and growth of the moments of Z^∞

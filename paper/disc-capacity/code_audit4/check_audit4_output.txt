@@ -3,3 +3,4 @@
 2. many atoms: d*max(sum of Poisson kernels) 6.299 (<= 30);
    smallest log(bound for cap E_{s0} / eps) 2.588 (>= 0), 1500 samples;
    largest -u/(c delta) outside D(1,4 ell) 0.253 (< 1), 150 samples
+3. area: smallest quotient |A_{c delta}| / (|E|^c min{1,delta/log(1/|E|)}^(2(1-c))) = 1.222

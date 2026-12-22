@@ -21,3 +21,6 @@ alive only if k in {1,2}           beta 1.0 gamma 3.0  (R2) const 4.44   (3.2) c
 alive only if k=2 at n=1024        beta 1.0 gamma 3.0  (R2) const 5.30   (3.2) const 15.42
 tube at .2, width 1                beta 1.0 gamma 3.0  (R2) const 16.83   (3.2) const 161.30
 tube at .2, width 2                beta 1.0 gamma 3.0  (R2) const 8.26   (3.2) const 46.80
+tube at .01, width 1.5             beta 1.0 gamma 3.0  (R2) const 9.41   (3.2) const 63.87
+kill inside tube .05 (w 1)         beta 1.0 gamma 3.0  (R2) const 47.86   (3.2) const 200.00
+kill left of .1                    beta 1.0 gamma 3.0  (R2) const 35.06   (3.2) const 200.00

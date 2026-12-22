@@ -64,14 +64,12 @@ Attempts to refute it: V of dimension 1 spanned by a zonal function K(·,p) has 
 
 ## 6. The quoted theorems in the originals
 
-| Citation | What the original says | Result |
-|---|---|---|
-| [FM, Theorem 2.2], J. Fourier Anal. Appl. 16 (2010), 629–657 | ||T P||_p <= c L^{K-alpha} ||P||_p for 1 <= p <= infinity and all P in the span of the phi_k with l_k <= L, if the heat kernel and T applied to it have Gaussian bounds. After the theorem this is written as ||d^m P||_p <= c L^m ||P||_p, and the introduction says that the hypotheses hold for the Laplace operator and the gradient on smooth compact manifolds without boundary | covers the use in D (p = infinity) |
-| [OCP, formula (4)], J. Funct. Anal. 263 (2012), 2102–2140; text of arXiv:1105.2501 | ||grad f_L||_inf <= C L ||f_L||_inf for f_L in E_L, with a reference to [FM, Theorem 2.2] | correct |
-| [OCP, Theorem 3], same text | a triangular family is a finite union of uniformly separated families (distances >= eps/L) if and only if (1/k_L) sum_j |f_L(z_{Lj})|^2 <= C int |f_L|^2 for all L >= 1 and f_L in E_L, k_L = dim E_L | correct; the normalization with dim E_Lambda is the one used in D |
-| hypotheses of [OCP] | M smooth, connected, compact, without boundary, dimension at least 2; E_L is the span of the eigenfunctions with lambda_i <= L for the eigenvalues lambda_i^2, L >= 1 | the same as in Proposition 5.9 |
-| [MOC, Theorem 2.3] | for every eps > 0 and L there are at least (1-eps) dim E_L orthonormal functions in E_L with a bound C_eps; compact two-point homogeneous manifolds of dimension at least 2 | correct; the quantifier of eps is missing in D (D1) |
-| [DR, Corollary 1.3] | real orthonormal bases of the polynomials of degree at most n on the sphere S^d, d >= 1, with a bound C_d | correct |
+* **[FM, Theorem 2.2]**, J. Fourier Anal. Appl. 16 (2010), 629–657. For 1 <= p <= infinity and all P in the span of the phi_k with l_k <= L the original has ||T P||_p <= c L^{K-alpha} ||P||_p, if the heat kernel and T applied to it have Gaussian bounds. After the theorem this is written as ||d^m P||_p <= c L^m ||P||_p, and the introduction says that the hypotheses hold for the Laplace operator and the gradient on smooth compact manifolds without boundary. This covers the use in D (p = infinity).
+* **[OCP, formula (4)]**, J. Funct. Anal. 263 (2012), 2102–2140, read in arXiv:1105.2501: ||grad f||_inf <= C L ||f||_inf for f in E_L, with a reference to [FM, Theorem 2.2]. Correct.
+* **[OCP, Theorem 3]**, same text: a triangular family of points z_{Lj} is a finite union of uniformly separated families (distances >= eps/L) if and only if (1/dim E_L) sum_j |f(z_{Lj})|^2 <= C int |f|^2 for all L >= 1 and f in E_L. Correct; the normalization with dim E_Lambda is the one used in D.
+* **Hypotheses of [OCP]:** M is smooth, connected, compact, without boundary, of dimension at least 2; E_L is the span of the eigenfunctions with lambda_i <= L for the eigenvalues lambda_i^2, L >= 1. The same as in Proposition 5.9.
+* **[MOC, Theorem 2.3]:** for every eps > 0 and every L there are at least (1-eps) dim E_L orthonormal functions in E_L with a bound C_eps, on compact two-point homogeneous manifolds of dimension at least 2. Correct; the quantifier of eps is missing in D (D1).
+* **[DR, Corollary 1.3]:** real orthonormal bases of the polynomials of degree at most n on the sphere S^d, d >= 1, with a bound C_d. Correct.
 
 Theorem 3 of [OCP] is quoted there from J. Ortega-Cerdà and B. Pridhnani, Carleson measures and Logvinenko–Sereda sets on compact manifolds, Forum Math. 25 (2013), 151–172, where it is proved. In the second author's thesis it is Theorem 2.5, deduced from a characterization of Carleson measures; I read the statement and this deduction, not the proof of the characterization. The part that D needs has the independent short proof in Section 4. It is not necessary to cite the Forum paper. The numbers "(4)" and "Theorem 3" were checked only in the arXiv version (D2).
 

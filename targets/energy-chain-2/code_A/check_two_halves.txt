@@ -1,0 +1,2 @@
+Curated by Paata Ivanisvili
+front   l=  25  A=1.0210  a/l=0.038  b/l=0.038  c/l=0.018
