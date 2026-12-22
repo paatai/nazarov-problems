@@ -182,7 +182,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N218 | solved | Convergence time of ℓ^p-relaxation with boundary values: the conjectured bound C_p n^{β_p} log(1/ε) | solved: the conjecture is true. For every p > 2 (and p = 2) there is C_p such that E τ*_p(ε) ≤ C_p n^{β_p} log(1/ε), β_p = max{3, 2p/(p−1)}, for all finite connected simple graphs with n inner vertices, all boundary sets, all f₀ with values in [0,1] and all ε … | [Asynchronous ℓ^p-relaxation with boundary values: logarithm-free bounds in the linear regime and a joint lower bound](paper/lp-boundary/main.pdf) |
 | N219 | partial | Endpoint local smoothing for the wave equation without ε-loss: true for all p > 2d/(d−1) in every dimension d ≠ 3; d = 3 open | partial: for every d ≥ 4 the endpoint estimate, with (d − 1)/2 − d/p derivatives and no loss of ε, holds in the whole conjectured range p > 2d/(d − 1) (known before: p > 2(d − 1)/(d − 3), Heo–Nazarov–Seeger). For p > 2(d + 1)/(d − 1) the only deep input is … | — |
 | N223 | partial | Lebesgue constants for dilates of non-convex sets containing a ball | partial: the conjecture for all bounded W containing a ball is equivalent to a lattice statement (sets squeezed between the cubes [0,N)^n and [−CN,CN]^n), and if that fails a cube plus a countable set of rational points is a counterexample; dimension n … | [Lower bounds for Lebesgue constants of dilates of non-convex sets: a lattice reformulation, fat extremes, and localization in the plane](paper/lattice-lebesgue/main.pdf) |
-| N225 | partial | Variance of component counts: random plane wave at every level, and white-noise fields with short-range or long-range correlations in every dimension | partial (Q2, random plane wave, nodal level): for every γ > 0, P(\|N(R) − m_R\| > εR²) ≤ C_γ exp(−c_γ ε^{3+γ} R) for all R ≥ 1 and ε ∈ (0,1), hence Var N(R) ≤ C_γ R^{10/3+γ}, improving the concentration exponent ε^{16} (Priya 2026) and the variance bound … | — |
+| N225 | partial | Level-set and excursion-set components of the random plane wave: exact variance asymptotics and a central limit theorem at levels ℓ ≠ 0 with ν′(ℓ) ≠ 0; variance bounds for white-noise fields | partial (Q2): for the random plane wave, at every level ℓ ≠ 0 at which the mean component density ν has ν′(ℓ) ≠ 0, the number of components of {F = ℓ} (or of {F ≥ ℓ}) in the disc of radius R has variance ~ (8/3)ℓ²ν′(ℓ)²R³ and is asymptotically normal; at all … | — |
 | N227 | solved | The positivity set of a harmonic polynomial of degree N in R³ - exact order (log N)^(−2) | answer: the positivity set is not polynomially small. For a harmonic polynomial P of degree N in R³ with P(0) > 0 the set {P > 0} fills at least the fraction c/(log N)² of the unit ball, and this order is exact. The lower bound also follows from a theorem … | [The sharp local asymmetry bound for Laplace eigenfunctions on real-analytic manifolds of dimension at least three](paper/positivity-volume-analytic/main.pdf) |
 | N228 | solved | Shapiro question on the coefficients [z^n] of f^n for self-maps of the disc | answer YES: for every holomorphic self-map phi of the unit disc that is not a rotation, the push-forward of arc length on E = {\|phi\| = 1} under psi(zeta) = conj(zeta) phi(zeta) is absolutely continuous, hence a Rajchman measure; therefore the k-th diagonal of … | [The WAT conjecture for composition operators](paper/wat-conjecture/main.pdf) |
 | N229 | disproved | Parseval identity for functions with disjoint spectra | negative answer: explicit counterexample on the circle and on the line; paper final | [Parseval's identity for functions with disjoint spectra fails: an answer to a question of F. Nazarov](paper/nazarov-q11/main.pdf) |
@@ -218,6 +218,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/constant-sections-projections/`
 - `targets/convex-body-domination/` — N032: Scalar sparse domination implies convex body domination
 - `targets/endotactic-planar/`
+- `targets/factorization-coloured-noise/`
 - `targets/gef-linear-statistics-critical/`
 - `targets/ginibre-lattice-matching/`
 - `targets/hciz-stable-nonvanishing/` — N125: Zeros of exponential sums in discs of radius δl
@@ -251,6 +252,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/sqg-dissipative-blowup/`
 - `targets/square-function-sio-direct/` — N058: Direct proof of the implications between square-function and SIO boundedness
 - `targets/u-large-bessel/` — N139: U(𝕋) solves the coefficient problem for every Bessel system with ∫\|ψ_j\| ≥ β; so does every space that approximates bounded functions in L² at a power cost; N140: H-infinity is large in H-2 (Nazarov coefficient problem for Bessel systems); N141: Nazarov's duality conjecture for large spaces holds if the span of the system in X* is 2-uniformly PL-convex (complex scalars) or embeds in L¹ (real scalars); open in general; N142: Largeness is determined by finite subsystems if the span of the system in X* is 2-uniformly PL-convex (complex scalars) or embeds in L¹ (real scalars); open in general
+- `targets/zygmund-special-classes/`
 
 ## 5. Papers
 
@@ -281,7 +283,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [The doubling index at the boundary of C^1 domains](paper/boundary-doubling-c1-domains/main.pdf) | — | 15 | in preparation |
 | [The boundary doubling index at conical points of Lipschitz domains](paper/boundary-doubling-cones/main.pdf) | N099 | 36 | final |
 | [Bounded solutions of a degenerate evolution equation outside the H^1 stable manifold](paper/bounded-not-h1/main.pdf) | N180 | 17 | final |
-| [Bounded orthonormal bases for exponential sums with arbitrary frequencies](paper/bounded-onb-all-frequencies/main.pdf) | — | 17 | in preparation |
+| [Bounded orthonormal bases for exponential sums with arbitrary frequencies](paper/bounded-onb-all-frequencies/main.pdf) | — | 20 | in preparation |
 | [Bounded orthonormal bases of exponential sums after a change of density: arithmetic progressions](paper/bounded-onb-exponentials/main.pdf) | N187 | 29 | final |
 | [On a question of Kiselev, Nazarov and Shterenberg: continuity in H^r, 0<r<1/2, for the critical fractal Burgers equation](paper/burgers-continuity/main.pdf) | N171 | 14 | final |
 | [Busemann's inequality for k-intersection bodies](paper/busemann-k-intersection/main.pdf) | N118 | 20 | final |

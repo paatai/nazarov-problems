@@ -1,3 +1,7 @@
 box on [2,3]                       eta= 0.50 its=[11, 34, 78, 165, 331]  dJ=6.0e-15 incr=+4.6e-15 mass=0.364 mono=+0.0e+00  b=0.691  C=1.113 at x=1.91 delta=0.0625
 narrow box height 3                eta= 0.50 its=[0, 14, 43, 102, 219]  dJ=1.7e-15 incr=+1.3e-15 mass=0.262 mono=+0.0e+00  b=0.119  C=1.265 at x=3.83 delta=0.0625
 log spike at 3                     eta= 0.50 its=[13, 37, 88, 189, 385]  dJ=5.2e-15 incr=+2.8e-15 mass=0.308 mono=+0.0e+00  b=0.626  C=1.174 at x=2.63 delta=0.0625
+two log spikes                     eta= 0.50 its=[20, 52, 121, 271, 565]  dJ=4.5e-15 incr=+4.4e-15 mass=0.378 mono=+0.0e+00  b=1.077  C=0.929 at x=1.17 delta=0.0625
+40 random log spikes               eta= 0.50 its=[15, 36, 83, 182, 386]  dJ=4.7e-15 incr=+2.6e-15 mass=0.519 mono=+0.0e+00  b=0.964  C=0.950 at x=1.44 delta=0.0625
+mass near 0: x on (0,.5)           eta= 0.50 its=[0, 0, 21, 54, 120]  dJ=9.2e-16 incr=+6.3e-16 mass=0.865 mono=+0.0e+00  b=12.852  C=0.200 at x=0.01 delta=0.0625
+lacunary bumps                     eta= 0.50 its=[34, 76, 162, 287, 596]  dJ=1.9e-15 incr=+6.1e-16 mass=0.608 mono=+0.0e+00  b=0.143  C=0.959 at x=5.72 delta=0.0625

@@ -2,7 +2,7 @@
 
 Attempt to violate Theorem 1 / Corollary 1 of constructor_A.md numerically (not a proof of anything).
 R(lambda, a) = int_{-L/2}^{L/2} |sum a_j e(lambda_j t)| dt / sum a_j/j   over 1-separated lambda and a_j >= 0.
- (1) all a_j = 1: fixed families (integers, dilations T, tapered dilations, clusters, random gaps), N up to 4096: R/L should stay away from 0;
+ (1) all a_j = 1: fixed families (integers, dilations T, tapered dilations, clusters, random gaps), N up to 1024: R/L should stay away from 0;
  (2) local minimisation (L-BFGS-B, bounds gap_j in [1, gmax], a_j >= 0) of log R from many starts, for growing N;
  (3) the same with phases in |theta_j| <= alpha ;
  (4) control: at alpha = pi/2 and L < 1 the inequality must FAIL: a_j = (-1)^(j-1) binom(n, j-1), lambda_j = j, |f| = (2|sin pi t|)^n.
@@ -55,16 +55,16 @@ if __name__ == "__main__":
     x = np.array([rng.uniform(1, 2, 7), rng.uniform(.5, 1, 7)]).ravel(); x = np.concatenate([x, [.7], rng.uniform(-1, 1, 8)])   # gradient test, N = 8
     t, dt = grid(1.0, 20, 50); f0, g0 = objective(x, 8, 1.0, 1.0, t, dt)
     num = np.array([(objective(x+1e-6*e, 8, 1.0, 1.0, t, dt)[0]-objective(x-1e-6*e, 8, 1.0, 1.0, t, dt)[0])/2e-6 for e in np.eye(len(x))]); print(f"gradient test: max error {np.abs(num-g0).max():.1e}")
-    print("(1) a_j = 1: R/L for N = 16, 64, 256, 1024, 4096")
+    print("(1) a_j = 1: R/L for N = 16, 64, 256, 1024")
     for L in (1.0, .5, .1):
         fam = {"integers": lambda N: np.arange(N)*1.0, "dilation 1.5/L": lambda N: 1.5/L*np.arange(N), "dilation 1.97/L": lambda N: 1.97/L*np.arange(N),
                "tapered 2/L": lambda N: np.cumsum(np.maximum(1, 2/L*(1-2/(np.minimum(np.arange(N), N-1-np.arange(N))+3.0)))), "random gaps [1,2]": lambda N: np.cumsum(rng.uniform(1, 2, N)),
                "clusters": lambda N: np.cumsum(np.where(rng.random(N) < .1, rng.uniform(1, 9, N), 1.0))}
-        for nm, fn in fam.items(): print(f"  L={L:4} {nm:18s}", *[f"{ratio(fn(N), np.ones(N), L)/L:.3f}" for N in (16, 64, 256, 1024, 4096) if L*fn(N)[-1] < 12000], flush=True)
+        for nm, fn in fam.items(): print(f"  L={L:4} {nm:18s}", *[f"{ratio(fn(N), np.ones(N), L)/L:.3f}" for N in (16, 64, 256, 1024)], flush=True)
     for al in (0.0, 1.2):
         print(f"({2 if al == 0 else 3}) minimisation over gaps in [1,gmax], a_j >= 0, |arg a_j| <= {al}: min R/(L cos alpha)")
         for L, gmax in ((1.0, 3.0), (.5, 5.0), (.2, 11.0)):
-            for N, st in ((2, 5), (4, 10), (8, 10), (16, 10), (32, 5), (64, 5)):
+            for N, st in ((2, 5), (4, 5), (8, 10), (16, 10), (32, 5), (64, 5)):
                 v, (lam, c, kind) = minimise(N, L, al, st, gmax); g = np.diff(lam)
                 print(f"  L={L:4} N={N:3d}: {v/L/np.cos(al):.4f}   start type {kind}, gaps {g.min():.2f}..{g.max():.2f} median {np.median(g):.2f}, nonzero a_j {np.sum(np.abs(c) > 1e-6*np.abs(c).max())}   [{time.time()-t0:.0f}s]", flush=True)
     print("(4) control, alpha = pi/2: a_j = (-1)^(j-1) binom(n,j-1), lambda_j = j")

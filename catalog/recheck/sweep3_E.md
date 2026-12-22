@@ -4,7 +4,7 @@ Curated by Paata Ivanisvili
 
 Problems (all partial): N060 N066 N067 N069 N076 N078 N082 N084 N087 N089 N092 N094 N095 N096 N099 N100 N104 N105 N108 N109 N110 N112 N113 N114 N115 N116 N118 N121 N125 N127 N129 N130 N131. Question for each: does somebody have a complete solution, or a stronger partial result?
 
-FIRST VERSION, 22 December 2026, 02:32 PT.
+FIRST VERSION, 22 December 2026, 02:26 PT.
 
 **Result.**
 - No complete solution was found for any of the 33 problems.

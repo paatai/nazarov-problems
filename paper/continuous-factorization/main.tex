@@ -30,7 +30,7 @@
 
 \title[Factorization for continuum Brownian polymers]{The factorization formula for continuum Brownian polymers in the sub-ballistic range}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
-\date{Version 1.1, 22 December 2026}
+\date{Version 1.2, 22 December 2026}
 
 \subjclass[2020]{Primary 60K37; Secondary 82D60, 60H15, 60G15}
 \keywords{directed polymers, Brownian polymer, stochastic heat equation, factorization formula, local limit theorem, weak disorder, shear invariance, Wiener chaos}
@@ -411,6 +411,12 @@ Do Theorems~\ref{thm:tilted} and~\ref{thm:hkln} hold, with rates, for non-Gaussi
 \begin{problem}[Beyond the $L^2$ region]\label{prob:wd}
 Does Theorem~\ref{thm:hkln} hold in the whole weak-disorder region of our model, where $Z^\infty_{0,0}>0$ almost surely \cite{MSZ16}? In weak disorder the factors are non-negative and the point-to-line martingales are uniformly integrable, so $\la Z^\infty_{0,0}Z^{0,t}_{-\infty}\ra=\la Z^t_{0,0}Z^{0,t}_0\ra$; since $\la\cZ^{0,t}_{0,0}\ra=1$, the convergence $\la|\delta^{0,t}_{0,0}|\ra\to0$ requires $\la Z^t_{0,0}Z^{0,t}_0\ra\to1$. For the Poisson environment the unrefereed preprint \cite{Sh26} shows that this fails at some weak-disorder points outside the $L^2$ region, while an $L^p$ form with factors on disjoint time windows still holds there \cite[Theorems~1.3 and~1.5]{Sh26}. Beyond the $L^2$ region the natural question is therefore the one for factors on disjoint windows, as in Corollary~\ref{cor:L2}. Lemma~\ref{lem:shear} still reduces the tilted statement to zero displacement in every phase. What is missing is a zero-displacement factorization with a rate and a continuity estimate in the drift, in $L^1$ or $L^p$ with $1<p<2$, in the spirit of the discrete results \cite{Ju25,JL26}.
 \end{problem}
+
+\emph{Note added in version 1.2 (December 2026).} Below the critical value this has been answered for our model, with factors on disjoint windows \cite{N215}. Let $\beta_c$ be the supremum of all $\beta\ge0$ for which the variables $Z^T_{0,0}$, $T\ge0$, are uniformly integrable; so $\beta_c\ge\bL$. For $0\le\beta<\beta_c$ there are $\theta\in(0,1]$ and $C$ such that for all $x,y,a\in\R^d$ and all $s<t$ with $T=t-s\ge16$ and $\tau=\sqrt T$
+\[
+\Bigl\la\Bigl|\cZ^{y,t}_{x,s}-Z^{s+\tau,(a)}_{x,s}Z^{y,t,(a)}_{t-\tau}\Bigr|\Bigr\ra\le C\Bigl(T^{-\theta}+\Bigl|a-\frac{y-x}T\Bigr|^\theta\Bigr).
+\]
+With $a=0$ it follows that $\delta^{y,t}_{x,s}\to0$ in probability as $t-s\to\infty$, uniformly for $|x-y|\le(t-s)^\sigma$, for every $\sigma<1$; convergence in $L^1$ is not claimed outside the $L^2$ region. The case $\beta=\beta_c$ is open.
 
 \begin{problem}[Sharp exponents]\label{prob:sharp}
 What are the optimal exponents in Theorem~\ref{thm:tilted} and Proposition~\ref{prop:drift}? For $d=3$, Remark~\ref{rem:lower} shows that the $L^2$ exponent of the drift continuity is at most $\frac12$, while we prove $\frac13$. A numerical computation of the terms of order $\beta^2$ in the second moments of the errors, for $d=3$ and $\phi=\one_{B(0,1/2)}$, gives $\la\tilde\delta^2\ra\approx0.035\,\beta^2t^{-1/2}$ for the tilted error and $\la\delta^2\ra\approx\beta^2(\frac{\|R\|_1}{2\pi}t^{\sigma-1}+0.035\,t^{-1/2})$ at $|y|=t^\sigma$, up to terms of higher order in $\beta$. This suggests, for $d=3$, the exponents $\frac14$ at zero displacement and $\frac{1-\sigma}2$ for $\frac12<\sigma<1$, instead of $\frac15$ and $\frac{1-\sigma}3$. The script \texttt{code/first\_order.py} (about three seconds) and its output \texttt{code/first\_order\_out.txt} accompany this paper; this is evidence only, and no proof depends on it. The hypotheses $\phi\ge0$ and compact support are used, for instance, in Lemma~\ref{lem:unif} and in the estimate of $\Sigma_2$; extending the results to sign-changing or non-compactly supported covariances $R$ with enough decay should be technical.

@@ -2,103 +2,96 @@ Curated by Paata Ivanisvili
 
 # STATUS: "Bounded orthonormal bases for exponential sums with arbitrary frequencies"
 
-Status: revision 1 (02:16 PT, 22 December 2026), fixes of both paper audits applied, waiting for the confirmations of the two auditors
+Status: revision 2 (02:25 PT, 22 December 2026): new main theorem (Theorem U of the target), fixes of both paper audits applied; waiting for the second reading of the changed parts by both paper auditors
 
-- **Pages:** 17. **Target:** `targets/flat-orthonormal-bases` (problem N187; F. Nazarov, R. Oberlin, C. Thiele, Math. Res. Lett. 17 (2010), p. 530, and arXiv:0912.3010v1, p. 2). Verdict of the target: `AUDIT.md` there.
-- **md5 of revision 1:** `main.tex` 549b102c60c9370409dd01cd7f608efa, `main.pdf` 463ffd934040ec58e7c45085b46fa437. The md5 of the PDF changes with every build.
-- **Draft 1, the audited text:** `main.tex` bac6b093a9312d2828c2e441cb6aaf4f, `main.pdf` 53b4551c66957d701dbf4f3de5d9811d, 16 pages.
-- **Paper audits:** `AUDIT_paper_1.md` (143996844e44aa348addcb55dc776f57): ACCEPT WITH FIXES, fatal 0, major 1, minor 7. `AUDIT_paper_2.md` (bcb51be2b8250cbb0ae4a09e248b0e67): ACCEPT WITH FIXES, fatal 0, major 0, minor 9.
+- **Pages:** 20. **Target:** `targets/flat-orthonormal-bases` (problem N187; F. Nazarov, R. Oberlin, C. Thiele, Math. Res. Lett. 17 (2010), p. 530, and arXiv:0912.3010v1, p. 2). Verdict of the target: `AUDIT.md` there.
+- **md5 of revision 2:** `main.tex` 12aeb0b887a4f56ce85c2b69dddd8d0a, `main.pdf` 9e0d9c6efb9e59700ba6792848b2cfcd. The md5 of the PDF changes with every build.
+- **Revision 1** (fixes only; confirmed word by word in `AUDIT_paper_2.md`, Section 9): `main.tex` 549b102c60c9370409dd01cd7f608efa. **Draft 1** (the audited text): `main.tex` bac6b093a9312d2828c2e441cb6aaf4f.
 - **Compilation:** `TZ=America/Los_Angeles nice -n 5 pdflatex -interaction=nonstopmode main.tex`, three runs; no errors, no warnings, no undefined references, no overfull or underfull boxes; auxiliary files removed.
 - The paper relies on no computation; there is no folder `code/`.
-- The older paper `paper/bounded-onb-exponentials` (explicit weights and bases for special sets) stays; it is cited in Section 1.4. Its version 3.1 refers to this paper (Theorems 1, 3, 4, Corollary 5). **If the numbers of these statements change, the older paper must be changed too.**
+- `paper/bounded-onb-exponentials` (explicit weights and bases for special sets) stays. Its version 3.2 cites Theorem 1, Corollary 2 and Theorem 5 of this paper. **If these numbers change, the older paper must be changed too.**
 
 ## Results
 
-1. **Theorem 1.** For every multiset of N real frequencies: an inner product on H(Ξ) between C⁻¹‖·‖²_{L²(I)} and C‖·‖²_{L²(3I)}, and an orthonormal basis for it that is bounded by C on I; C absolute.
-2. **Theorem 2.** For every ε > 0 a partition of Ξ into consecutive groups of total diameter at most 10N/ε, with two-sided L² inequalities between v on J and its components on J^ε (and conversely), for all Borel sets J, with an absolute constant.
-3. **Theorem 3.** (a) Every N-dimensional subspace of 𝔽ⁿ has an orthonormal basis with coordinates at most CN^{−1/2}. (b) The same for a family of vectors with |a_y| ≤ 1 and Bessel constant B: C((1+log B)/N)^{1/2}. Form (1.6), without |a_y| ≤ 1: C(B/N)^{1/2}.
-4. **Theorem 4.** Orthonormal bases in L²(3I): (a) k intervals of total length at most KN: bound C(Kk)^{1/2} on I; (b) every Ξ: C(1+log⁺(diam Ξ/N))^{1/2}.
-5. **Corollary 5.** Two polynomial clusters of any sizes at any distance: absolute constant in L²(3I).
+1. **Theorem 1.** For every multiset Z of N complex frequencies and every bounded interval J = (a,b), H(Z) has a basis, orthonormal in L²(J), with |u_j(x)| ≤ C d(x)^(−1/2), d the distance to the end points, C absolute. **Corollary 2.** For real frequencies: orthonormal in L²(3I), bounded by C on I. This answers the source without any perturbation of the inner product.
+2. **Theorem 3.** Partition of every set of N real frequencies into consecutive groups of total diameter at most 10N/ε with two-sided L² inequalities. **Corollary 4.** A bounded almost orthonormal basis whose elements belong to single groups.
+3. **Theorem 5.** Flat orthonormal bases: (a) subspaces of 𝔽ⁿ, coordinates at most CN^(−1/2); (b) C((1+log B)/N)^(1/2) for a family with |a_y| ≤ 1 and Bessel constant B; the order is best possible (Remark 5.5).
+4. **Propositions 2.9, 2.10.** The weight e^(−2κ|x|) (elementary proof); an inner product between the two norms for which every orthonormal basis has an element of size N^(1/4)/4 on I.
+5. **Proposition 5.8.** Uniformly bounded orthonormal bases of H⁰(M,L^k) (conjecture of Shiffman for positive L).
 
-Section 1.5 (what stays open): explicit bases; an inner product given by a weight for general Ξ.
+## What the auditors have to read in revision 2
 
-## Revision 1: fixes of the paper audits
+New or changed against revision 1:
 
-All required fixes of both audits are applied (`code_audit1/fixes.diff`, `code_audit2/fixes.diff`). No statement, no proof step that was called wrong and no number of a statement or equation changed; only the numbers in the bibliography are different.
+| Part | Source |
+|---|---|
+| Abstract, Sections 1.1–1.6 | rewritten; Theorem 3 and Theorem 5 are Theorems 2 and 3 of revision 1, unchanged; the paragraphs of Section 1.5 on groups of frequencies, on Olevskii's problem and on Rudin's problem are those of revision 1 with two sentences more (Section 5.5; Cayley graphs) |
+| Sections 2.2–2.6, Remark 2.8 (proof of Theorem 1) | see "Choice of the proofs" |
+| Section 2.7 (Propositions 2.9, 2.10) | `blind_reconstruction_C.md`, Proposition 1.4 and Example 3.1 |
+| Proof of Corollary 4 (end of Section 4.3) | new; six lines from Theorems 1 and 3 |
+| Remark 5.5, second paragraph | `code_audit1/optional_2.diff` |
+| Section 5.5 (Propositions 5.7, 5.8) | `code_audit1/optional_2.diff`; the proof of Proposition 5.7 contains the step that was form (1.6) of revision 1 |
+| Bibliography | new: AGKLS, AK, BS, Ca, CK, Cl, Er, Gr, Hu, Kat, SSZ, Si, Sz; no longer cited: Na, Tu |
+
+Unchanged against revision 1 (compared by a program): Section 3; Section 4 except for the proof of Corollary 4 and the definition of the space of polynomials in Remark 4.1; Sections 5.1–5.4 (Sections 2.2–2.6 of revision 1) except for the name C_3 instead of C_0 and the addition to Remark 5.5; Section 2.1, where the order of the matrix is now called n instead of D.
+
+Removed, because Theorem 1 contains them: Theorem 1 (general perturbed inner product; now the remark after Corollary 4), Theorem 4 and Corollary 5 (inner product of L²(3I) with constants depending on k, K or diam Ξ/N) of revision 1, with Lemmas 5.1, 5.2 and Sections 6, 7. For the same reason `optional_1.diff` and `optional_A.diff` are not used.
+
+**Please check first**
+
+1. Lemma 2.4 and (2.3): the exact identity ∫((x−a)|k_a|² + (b−x)|k_b|²) = N.
+2. Lemma 2.5: at most two eigenvalues pass a point λ.
+3. Lemma 2.6: Lemma 2.3 is applied to the intervals [a+ℓ_(i+1), b], with integrals that end at b.
+4. Lemma 2.7: the function c is constant, and F does not depend on s and j. The combination of these two lemmas with Lemma 2.5 is not in this form in the reports.
+5. Section 1.5: credits for the ingredients of Theorem 1 (Carleson, Hunt; Rellich; Birman–Solomyak, Simon; Krein–Sobolev identity; Clark; Borwein–Erdélyi, Erdélyi; Christ–Kiselev).
+6. Proposition 5.8: the claim that Shiffman's conjecture was open. Searches by both paper auditors and by the writer found no earlier proof outside projective space.
+
+## Which checks cover what
+
+HA, HA2, HD = `audit_hostile_A.md`, `audit_hostile_A2.md`, `audit_hostile_D.md`; RA, RB, RC, RD = `blind_reconstruction_A.md` … `_D.md`; P1, P2 = paper audits.
+
+| paper | checks |
+|---|---|
+| Theorem 1, Corollary 2 | RC (first proof), HD (VALID), RD (independent proof), writer line by line |
+| Theorem 3 | HA2, RB (own proof), P1, P2 |
+| Corollary 4 | writer only; to be read |
+| Theorem 5(a), (b) | HA, RA (exponent 1/2), P1, P2 |
+| Remark 5.5, second paragraph | P1 (`optional_2`), P2 (`optional_C`, own version, and cross-check of P1): VALID |
+| Propositions 2.9, 2.10 | RC, HD (VALID) |
+| Propositions 5.7, 5.8 | P1 (`optional_2`), P2 (`optional_B`, own version, and cross-check of P1: VALID); the writer had found the same proof independently |
+| Remarks 4.1, 4.2, 5.6 | P1, P2 |
+
+## Choice of the proofs
+
+- **Theorem 1.** The one-parameter family A_s, Rellich's theorem and the count of eigenvalues (Lemma 2.5) are from RC. The bound for one eigenfunction by a constant c and by weighted suprema of the Fourier integrals from x to b and from a to x (Lemmas 2.6, 2.7) is from RD; it avoids the comparison points y_S of RC. The identity (Lemma 2.4) and Lemma 2.3 are in both. The constants (4C_0, 9+27mF, 9+216C_0) were computed again. A numerical test of Lemma 2.7 and of the constancy of c on four sets (not stored) agrees.
+- **Theorem 3.** Proof of `constructor_A2.md` (obstacle problem, atomization, correction with the ∂̄-equation).
+- **Theorem 5.** Proof of RA (Gaussian measure with smooth cut-offs, Cramér–Rao inequality, halving).
+- **Proposition 5.8.** Text of P1, as recommended by P2.
+
+## Fixes of the paper audits (all applied in revision 1 and kept)
 
 | Point | Audit 1 | Audit 2 | Text used |
 |---|---|---|---|
-| Literature on uniformly bounded orthonormal bases (new paragraph in Section 1.4; Bo1, Bo2, DR, GFR, MOC, Sh, WZZ) | M1 | F6 | audit 1 |
-| Question asked publicly in 2014 (one sentence, MOv) | M1 | – | audit 1 |
+| Literature on uniformly bounded orthonormal bases | M1 | F6 | audit 1 |
+| Question asked publicly in 2014 (MOv) | M1 | – | audit 1 |
 | Description of the older paper | 1 | F5 | audit 1, with one comma more |
-| Point masses in Section 3 are a standard method (Yu, LM) | 2 | – | audit 1; "(Russian)" added to Yu |
+| Point masses in Section 3 are a standard method (Yu, LM) | 2 | – | audit 1 |
 | Only one arXiv version of the source | 3 | F2 | identical |
 | Number of the theorem of Ball and Prodromou omitted | 4 | F3 | audit 2 |
 | Convention on constants holds for all later sections | 5 | – | audit 1 |
 | (S3) called Jensen's formula | 6 | – | audit 1 |
 | Remark 4.2: multiplicities now n_j; "sparse at every scale" | 7 | F7 | both |
 | Lemma 2.1: orthogonality of the Haar columns written out | – | F1 | audit 2 |
-| Remark 2.7: credit for nets on spheres | – | F4 | audit 2 |
+| Remark 5.5: credit for nets on spheres | – | F4 | audit 2 |
 | Groups of close frequencies: Vasyunin (Va) | – | F8 | audit 2 |
-| Abstract: "considered … could construct …, but not in general" | – | F9 | audit 2 |
+| Abstract: "considered … could construct …, but not in general" | – | F9 | audit 2, adapted to the new abstract |
 
-The bibliographic data of the new items were compared with the public databases.
+Fixes of HD: F1 (Birman–Solomyak and Simon cited), F2 (the basis is computable up to one parameter: Section 1.2 and end of Section 2.6).
 
-**Not applied:** the optional additions (`code_audit1/optional_1.diff`, `optional_2.diff`, `code_audit2/optional_A.diff`, `optional_B.diff`, `optional_C.diff`). They wait for the cross-check of the other auditor and for the decision how the paper treats Theorem U (see the end of this file).
+**Optional additions.** Used: `optional_2.diff` without the remark on subspaces with small projections (P2: correct, but the counterexample is already public). Not used: `optional_1`, `optional_A` (superseded by Theorem 1), `optional_B`, `optional_C` (the versions of audit 1 are used).
 
-## Which checks cover what
+The bibliographic data of all new items were compared with public databases.
 
-A, A2 = `constructor_A.md`, `constructor_A2.md`; HA, HA2 = `audit_hostile_A.md`, `audit_hostile_A2.md`; RA, RB = `blind_reconstruction_A.md`, `blind_reconstruction_B.md`. "Recorder" = the third reading recorded in `AUDIT.md`.
+## Source files (md5)
 
-| paper | target | checks |
-|---|---|---|
-| Theorem 1 | A2 Theorem 5 | HA2, RB |
-| Theorem 2 | A2 Theorem 6 | HA2, RB (own proof) |
-| Theorem 3(a), and (b) with some power of 1+log B | A Theorem 1 | HA, RA (own proof) |
-| Theorem 3(b) with the exponent 1/2 | RA Theorem 1 | RA (found there), recorder |
-| Theorem 4(a), constant C(Kk)^{1/2} | A2 Theorem 7 (constant C(K)k) | HA2 and RB, both with (Kk)^{1/2} |
-| Theorem 4(b) with the exponent 1/2 | A Theorem 3 (exponent 4), RA §5.5 | RA, recorder; HA for the exponent 4 |
-| Corollary 5 | A2 Corollary 8 | HA2, RB |
-
-**Points that only one check covered before the paper audits, or whose proof in the paper is new.** Both paper audits found all of them complete and correct.
-
-- The exponent 1/2 in Theorem 3(b) and in Theorem 4(b), and Proposition 2.6: from RA, read by the recorder and by the writer.
-- Remark 2.7 (the order in B is best possible): net argument of HA and RA, short version by the writer.
-- Remark 2.8 (Gram matrices of bounded functions): easy consequence of Theorem 3; credit in Section 1.4.
-- Remark 4.1 (J^ε cannot be replaced by J): the fact is in HA2, Section 7; the proof with squares of Fejér kernels is new.
-- Remark 4.2 (long gaps are not enough): from A2; RB has a related example.
-- Lemmas 5.1 and 5.2: the functionals (Taylor coefficients) are those of RA; the growth lemma through Turán's lemma and the Poisson integral is a combination made for the paper, with all norms on (−1/2, 3/2).
-
-## Choice of the proofs
-
-- Theorem 3 (Section 2): proof of RA (Gaussian measure with smooth cut-offs, Cramér–Rao inequality, halving). It is shorter than the proof of A and gives the sharp order in B. Absorption (Lemmas 2.1, 2.2): RA's form with the constant 8.
-- Theorem 2 (Sections 3, 4): proof of A2 (obstacle problem, atomization, ∂̄-correction on part of a gap). RB's proof (a Cauchy integral over one vertical line, a maximal function) is not used.
-- Theorem 1 (Section 6): A2, with ε = 1/4 and the functionals of Section 5.
-- Theorem 4(a) (Section 7): merging of the groups along bridged gaps, from RB; it gives (Kk)^{1/2} directly.
-
-## Deviations from the reports
-
-- I_1 = [−1/2, 3/2] is used for the inner product of the groups; J^ε for general Borel sets J.
-- The number of groups, their diameters and the choice of the compact sets A_j are treated with the set E′ (contact set minus neighbourhoods of the zeros λ_k); the letter E_0 of A2, used there for two objects (F4 of HA2), does not occur.
-- Numerics of the target folder are not mentioned.
-- The exponent 4 of the constructor is replaced by 1/2 throughout.
-
-## Corrections demanded by the checks (all included)
-
-- HA F1, F5 and HA2 F2: Olevskii's problem, Kashin–Szarek, Kashin, Pisier, Liehr–Taylor–Yu, Ball–Prodromou; Avdonin–Moran, Baiocchi–Komornik–Loreti, Avdonin–Ivanov (groups of bounded size); Cai–Chen–Shao–Wang (groups for arbitrary frequencies); Koosis (superharmonic majorants).
-- HA F2, F3, F4, F6 concern text that is not in the paper (questions called unanswered, a remark on random bases, numerics, sheet text).
-- HA2 F1: both wordings of the source are quoted (published version and arXiv version 1); "existence, not a construction" is said in the abstract and in Section 1.5.
-- HA2 F3: the statement on the angle is proved (Remark 4.1). HA2 F4: notation.
-
-## What a referee should check first
-
-1. Proposition 3.1, Steps 4–6: V(b+iy) ≤ a|y| at every contact point, the density at most a/π, and |ℝ∖E| ≤ πN/a.
-2. Section 4.2: the bound for Σ_j|m_j|² does not depend on the number of groups (the sets A_j are disjoint and have equal length), and the multiplicities in (4.3).
-3. Lemma 2.4 and Lemma 2.5: the Cramér–Rao step and the choice of half of the remaining dimensions; Proposition 2.6: the sum over all blocks and the last block.
-4. Lemma 5.1: the constant e^{C_3T|t|} with T = max(n, ℓ), without a factor that depends on n.
-5. Section 6: only the average over all groups is bounded; absorption is applied to the whole space H(Ξ).
-6. Section 1.4: the credits, in particular the relation of Theorem 3 to the problem of Olevskii.
-
-## Theorem U (open decision)
-
-`targets/flat-orthonormal-bases/blind_reconstruction_C.md`, Section 1, proves that H(Ξ) has for every finite multiset Ξ an orthonormal basis in L²(3I) itself that is bounded on I by an absolute constant. `blind_reconstruction_D.md` has an independent proof; `audit_hostile_D.md` is a draft with the verdict VALID. This statement contains Theorem 1, Theorem 4 and Corollary 5 of the present text and answers the question that Section 1.5 leaves open. **So revision 1 must not become final without a decision how the paper treats it.** Proposal of the writer: a new Section 2, as the main theorem.
+`blind_reconstruction_C.md` 5ed653da3763e427bae674c02eedbfe9, `blind_reconstruction_D.md` 2b35c29e0d76692b7150669ffe4170d8, `audit_hostile_D.md` 89efdc8649694cd96bba08a047903494, `blind_reconstruction_A.md` 4440dabe06ca038192fdf02b21effd0c, `constructor_A2.md` as audited 80e45797a6a337d2419abbbff9b737de, `AUDIT_paper_1.md` 65b2d01945e99bb9c4ec6353eae084af, `AUDIT_paper_2.md` 2c944308c6616fe8ca9fa61df596a1f8.

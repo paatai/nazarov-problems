@@ -213,3 +213,27 @@ Reason: credit and results recorded on the problem sheet N215; see `catalog/rech
 9. Version line "Version 1.1, 22 December 2026" on the first page.
 
 md5: `main.tex` 5c16ff2e15ba917f5043f457f3422e22, `main.pdf` 3b4d706f64bcc3b8a58fa290681c9dbd. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+
+## Version 1.2 (02:25 PT, 22 December 2026): a note on the region beyond L²; the paper stays FINAL
+
+Reason: order of the coordinator of 22 December 2026, 02:09 PT (papers that mention newly recorded results); `targets/polymer-uniqueness-weak-disorder/AUDIT.md`, by-product; sheets N214 and N215.
+
+1. Version line on the first page.
+   - Old: `\date{Version 1.1, 22 December 2026}`
+   - New: `\date{Version 1.2, 22 December 2026}`
+2. Section 7, dated note after the problem "Beyond the L^2 region".
+   - Old: `in $L^1$ or $L^p$ with $1<p<2$, in the spirit of the discrete results \cite{Ju25,JL26}.
+\end{problem}`
+   - New: `in $L^1$ or $L^p$ with $1<p<2$, in the spirit of the discrete results \cite{Ju25,JL26}.
+\end{problem}
+
+\emph{Note added in version 1.2 (December 2026).} Below the critical value this has been answered for our model, with factors on disjoint windows \cite{N215}. Let $\beta_c$ be the supremum of all $\beta\ge0$ for which the variables $Z^T_{0,0}$, $T\ge0$, are uniformly integrable; so $\beta_c\ge\bL$. For $0\le\beta<\beta_c$ there are $\theta\in(0,1]$ and $C$ such that for all $x,y,a\in\R^d$ and all $s<t$ with $T=t-s\ge16$ and $\tau=\sqrt T$
+\[
+\Bigl\la\Bigl|\cZ^{y,t}_{x,s}-Z^{s+\tau,(a)}_{x,s}Z^{y,t,(a)}_{t-\tau}\Bigr|\Bigr\ra\le C\Bigl(T^{-\theta}+\Bigl|a-\frac{y-x}T\Bigr|^\theta\Bigr).
+\]
+With $a=0$ it follows that $\delta^{y,t}_{x,s}\to0$ in probability as $t-s\to\infty$, uniformly for $|x-y|\le(t-s)^\sigma$, for every $\sigma<1$; convergence in $L^1$ is not claimed outside the $L^2$ region. The case $\beta=\beta_c$ is open.`
+3. Acknowledgments: standard acknowledgment sentence, `The proofs in this paper were generated using Grok Bot using Grok Build.`
+
+No theorem, proof or number of a statement changed.
+
+md5: `main.tex` f612d548cea9772bd5fafb291e35e277, `main.pdf` 579d7b9ed7808157bebfd74ee91130af. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.

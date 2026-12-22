@@ -16,7 +16,7 @@ Question 2 of the source asks for the asymptotics of the variance for the zero s
 - *Open:* the order of the variance at the exceptional levels, that is, at ℓ = 0 and at the zeros of ν′. There only o(R³) is proved. At the nodal level the lower bound is cR/log R (`targets/nodal-variance-lower/`). It is not known whether there are finitely many exceptional levels.
 
 ## Files
-- `constructor_A.md`: md5 fc31c18348da9b2bc235ded221273866 (the audited version); now 7a1203f9f0a1746844b859743cbe35b0 with Section 13, *Errata after the audit* (E1–E8: credits and wording).
+- `constructor_A.md`: md5 fc31c18348da9b2bc235ded221273866 (the audited version); now 9bcde39cb443b0583628294a72e984c2 with Section 13, *Errata after the audit* (E1–E8: credits and wording).
 - `audit_hostile_A.md`: md5 a38d650b2f03fc0ac52ef24217ed78bc (01:55 PT).
 - `blind_statements_A.md` (statements only): md5 ea1e1c4914cdf7cf06f7399ca6d69a85. `blind_reconstruction_A.md`: md5 cfc43fd8b7fce4cee268decb19c5d100 (02:10 PT). `blind_hints_A.md` was prepared, but by the report it was not opened.
 - `code_A/`, `code_audit_A/`, `code_blind_A/`: numerics, evidence only.
@@ -30,7 +30,7 @@ Question 2 of the source asks for the asymptotics of the variance for the zero s
 | (c) | VALID | VALID |
 | (d) | VALID | VALID |
 
-The two proofs of (b) are different. The constructor splits the level curves by their length up to √R, shows that each part depends on about as many Fourier–Bessel modes, and expands in Wiener chaoses; the coefficient comes from scaling. The reconstruction writes the variance as 2∫E‖DP_sN‖²ds, where DP_sN is given by a signed measure on the critical points at height ℓ at which the count jumps; the restriction estimate for the circle gives Var N ≤ CR³ at every level, and only the first chaos of the density of this measure has spectral mass on the circle. It gives the constant in a second form, c(ℓ) = ½ℓp(ℓ), p(ℓ) = density per unit area and height of these critical points, counted with the jump; p = −ν′ off 0.
+The two proofs of (b) are different. The constructor splits the level curves by their length up to √R, shows that each part depends on about as many Fourier–Bessel modes, and expands in Wiener chaoses; the coefficient comes from scaling. The reconstruction writes the variance as 2∫E‖DP_sN‖²ds, where DP_sN is given by a signed measure on the critical points at height ℓ at which the count jumps; the restriction estimate for the circle gives Var N ≤ CR³ at every level, and only the first chaos of the density of this measure has spectral mass on the circle. It gives the constant in a second form, c(ℓ) = ½ℓp(ℓ), p(ℓ) = density per unit area and height of these critical points, each counted with the change of N when the critical value increases through ℓ; p = −ν′ off 0.
 
 ## Third reading (recorder)
 The reconstruction was read completely: correct. The identity behind its constant, E[Ψ_s(0)g(0)] = e^{−2s}ℓp(ℓ), was also checked numerically (ES, ℓ = 1.5, s = 0.3: 0.012397 ± 0.000017 against 0.012394). The simulations of the three parts agree: at ℓ = 0.5, 1.5, 2 the slope of the regression of N on ∫(g² − 1) is −½ℓν′(ℓ) within the errors, and at ℓ = 0 it is 0 within the errors.

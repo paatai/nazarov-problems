@@ -1,2 +1,4 @@
 --- Lemmas 2.3, 2.4: direct quadrature of the kernel against (2.9); largest relative difference over l=0,1,2,3,5, tau=0.4,1.5,5
   s=43 d=57: 3.0e-12; all positive: True; examples (l,tau): (0,0.4) 2.038672e-15 / 2.038672e-15; (3,5) 2.509683e-17 / 2.509683e-17
+  s=49 d=57: 3.0e-12; all positive: True; examples (l,tau): (0,0.4) 1.353813e-15 / 1.353813e-15; (3,5) 2.195639e-16 / 2.195639e-16
+[311s]

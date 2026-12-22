@@ -1,3 +1,11 @@
+## Version 1.2 (02:25 PT, 22 December 2026): a note on the power 2 without loss; the paper stays FINAL
+
+No sentence of the paper was wrong. A dated note in Section 1 says that the loss ε in Nazarov's theorem can be removed: C(E,Λ) ≤ exp{C R(Λ)²/μ(E)²} with an absolute constant C, and 4/p in place of 4/p + ε (sheet N133). The exponent β* is not changed by this. Reference [N133] added.
+No theorem, proof or number of a statement changed. The author line is unchanged, and the version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 1.2".
+Acknowledgments: standard acknowledgment sentence.
+18 pages. `main.tex` md5 `e0d94e41971d0faac66c51183853795d`, `main.pdf` md5 `6fd658258cc5f90f216177452225e726`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+The version before: `main.tex` md5 `d7d25f36a3fd1330b5278c2a12a3efaf`, `main.pdf` md5 `51dde0ad4428ee41ed3d20b603d604c5`; its record follows.
+
 # Status — paper/zygmund-exponent
 
 - Target: zygmund-exponent (P005-Q4; problem N133). The question is the optimal exponent β* in Nazarov's quantitative Zygmund theorem:

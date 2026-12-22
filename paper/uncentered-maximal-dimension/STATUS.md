@@ -1,3 +1,11 @@
+## Version 5.2 (02:25 PT, 22 December 2026): the conjecture on balls is false; the sharp constant for balls is known; the paper stays FINAL
+
+Versions 2–5 conjectured that the best constant for Euclidean balls tends to infinity with the dimension. This is false: c_ball(n,p) = p/(p−1) for all n and p (sheet N029, item (ix), `targets/uncentered-balls-sharp/AUDIT.md`). The conjecture is replaced by a remark with the same number (1.5) that states this. Changed as well: the sentence on balls in the abstract (it was not in the list), a sentence after Theorem H, the title and the last paragraph of the subsection with numerical values for balls (two sentences there on the obstacle to a proof are deleted), item 2 of the open problems; reference [N029] added. The question at the end of item 5 (explicit bounds for balls and λ < 1) is unchanged, because the result on it has not been checked by a second reader. All other numbers are unchanged.
+No theorem, proof or number of a statement changed. The author line is unchanged, and the version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 5.2".
+Acknowledgments: standard acknowledgment sentence.
+42 pages. `main.tex` md5 `7d8774a51779db3d584abd5d0fc7225d`, `main.pdf` md5 `e4d1be67587aa9560f97063be7d0533f`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+The version before: `main.tex` md5 `ac9d610cf84a235e88771040b0fb43d6`, `main.pdf` md5 `01d1b08bbde71f32658c3e4bebcc4289`; its record follows.
+
 ## Version 5.1 (2026-12-21 23:08 PT; the centered inequality below the fixed-point range)
 
 **Version 5.1 (three status sentences, one reference).** The paper said that the centered inequality for n ≥ 3 is known only for p close to 1. It has been proved since for 1 < p < n/(n−2) and every symmetric convex body (sheet N023), which answers the first part of open problem 4 for these p. The sentences in §1.2, at the end of Section 11 and in Section 12 (problem 4) now say so. No theorem, proof or number changed. Exact old and new text: `REVISIONS.md`, section "Version 5.1".

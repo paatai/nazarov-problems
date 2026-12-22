@@ -93,3 +93,26 @@ Reason: the paper compares its problem with the inequality for Rademacher Fourie
 No theorem, proof or number changed.
 Build: four pdflatex passes in a scratch directory, `TZ=America/Los_Angeles`; no warnings, no overfull boxes, no undefined references. 18 pages, metadata unchanged.
 md5: `main.tex` d7d25f36a3fd1330b5278c2a12a3efaf, `main.pdf` 51dde0ad4428ee41ed3d20b603d604c5.
+
+## Version 1.2 (02:25 PT, 22 December 2026): a note on the power 2 without loss; the paper stays FINAL
+
+Reason: order of the coordinator of 22 December 2026, 02:09 PT (papers that mention newly recorded results); sheet N133, item (a).
+
+1. Version line on the first page.
+   - Old: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`
+   - New: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\date{Version 1.2, 22 December 2026}`
+2. Section 1, paragraph on the bounds for the exponent, end.
+   - Old: `So $\beta^*<2$ would improve the power $\frac12$ in Corollary~3.7 for the whole class.`
+   - New: `So $\beta^*<2$ would improve the power $\frac12$ in Corollary~3.7 for the whole class. (Note added in version~1.2, December 2026: by \cite{N133} the loss $\eps$ in Theorem~3.6 can be removed. There is an absolute constant $C$ with $C(E,\Lambda)\le\exp\{C\,R(\Lambda)^2\mu(E)^{-2}\}$ for every measurable $E$ with $\mu(E)>0$; and in the result of \cite{Na2} just mentioned $\frac4p+\eps$ can be replaced by $\frac4p$. This does not change $\beta^*$.)`
+3. Bibliography, new entry.
+   - Old: `\bibitem[Na1]{Na1}`
+   - New: `\bibitem[N133]{N133}
+Curated by Paata Ivanisvili, \emph{Optimal exponent $\beta^*$ in the quantitative Zygmund theorem}, problem sheet N133 (with proof) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
+
+\bibitem[Na1]{Na1}`
+4. Acknowledgments: standard acknowledgment sentence, `The proofs in this paper were generated using Grok Bot using Grok Build.`
+
+No theorem, proof or number of a statement changed.
+
+md5: `main.tex` e0d94e41971d0faac66c51183853795d, `main.pdf` 6fd658258cc5f90f216177452225e726. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.

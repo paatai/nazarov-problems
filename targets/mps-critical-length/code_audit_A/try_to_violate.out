@@ -1,5 +1,7 @@
 Curated by Paata Ivanisvili
 gradient test: max error 1.0e-10
-(1) a_j = 1: R/L for N = 16, 64, 256, 1024, 4096
-  L= 1.0 integers           0.625 0.565 0.530 0.507 0.491
-  L= 1.0 dilation 1.5/L     0.487 0.426 0.392 0.369 0.354
+(1) a_j = 1: R/L for N = 16, 64, 256, 1024
+  L= 1.0 integers           0.625 0.565 0.530 0.507
+  L= 1.0 dilation 1.5/L     0.487 0.426 0.392 0.369
+  L= 1.0 dilation 1.97/L    0.565 0.446 0.394 0.359
+  L= 1.0 tapered 2/L        0.582 0.480 0.419 0.380

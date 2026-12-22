@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A of `constructor_A.md` (N121: centroid, incentre, circumcentre)
 
-Object: `targets/centroid-circumcentre/constructor_A.md`, md5 3eb3306688de875d3974b2e83845a510 ("the object"). Started 22 December 2026, 01:00 PT. I did not open any `blind_*` file of this target. Own code: `code_audit_A/`.
+Object: `targets/centroid-circumcentre/constructor_A.md`, md5 3eb3306688de875d3974b2e83845a510 ("the object"). Started 22 December 2026, 01:00 PT; first full version 02:24 PT; final version 02:25 PT. I did not open any `blind_*` file of this target. Own code: `code_audit_A/`.
 
 Notation as in the object: d ≥ 2, K ⊂ R^d a convex body (compact, convex, interior points), g centroid, i an incentre, B(i,r) a largest inscribed ball, o and R circumcentre and circumradius, w_K(v) directional width, w̄ mean width, γ_d the mean width of a unit segment, h_K support function.
 
@@ -53,7 +53,7 @@ The conjecture C_d = c_d for d ≥ 3 is correctly labelled as not proved. My own
 * **F1 (required).** Header, Section 12 and the sheet text: Proposition 6 proves the failure of Lead 6 for d = 3 only. Either write "d = 3", or add Proposition 6' of Section 5 below (then "for every d ≥ 3" is correct).
 * **F2 (required on the sheet).** Define "half-turn about a line ℓ" in R^d: the isometry that fixes ℓ pointwise and is −1 on ℓ^⊥ (for d = 2 this is the reflection in ℓ). Define γ_d (mean width of a unit segment) and "incentre" (not unique).
 * **F3 (required on the sheet).** Say that for d = 2 the statement on c_d is the theorem of Dutkevich (1976) and Scott (1989).
-* **F4 (recommended).** Compare Theorem 4 with the elementary bound |g−o| < (d/(d+1))R (Lemma B with a contact point at height ≤ 0). Theorem 4 improves it only in the second order: 0.577 against 0.667 for d = 2, 0.707 against 0.750 for d = 3. The asymptotics C_d = 1−(1+o(1))/d already follows from the elementary bound and Lemma C (iii). In the same way the elementary constant for ⟨g−i,v⟩ is d/(d+1); Theorem 1 replaces it by the sharp (d−1)/d.
+* **F4 (recommended).** Compare Theorem 4 with the elementary bound |g−o| < (d/(d+1))R (Lemma B with a contact point at height ≤ 0). Theorem 4 improves it only in the second order in 1/d: 0.577 against 0.667 for d = 2, 0.707 against 0.750 for d = 3. The asymptotics C_d = 1−(1+o(1))/d already follows from the elementary bound and Lemma C (iii). In the same way the elementary constant for ⟨g−i,v⟩ is d/(d+1); Theorem 1 replaces it by the sharp (d−1)/d.
 * **F5 (recommended).** Say that |i−o| < R is elementary (|i−o| ≤ R−r). What is added is that the constant is sharp in every dimension. For d = 2 the sharpness is classical: Euler's relation |i−o|² = R²−2Rr for thin acute isosceles triangles.
 * **F6 (recommended).** Add the literature of Section 8.
 * **F7 (editorial).** Ledger, line S: Lemma C proves c_2 > 11/30 = 0.3667 by hand, not c_2 > 0.37 (which holds by the interval computation; it is not used). On the sheet write g = c(K), since c(K) already denotes the centroid there and c_d is a constant.
@@ -107,14 +107,14 @@ So d⟨g,v⟩ < (d−1)(a+b) = (d−1)w_K(v); the same for −v.
 
 ## 8. Literature and novelty
 
-Searches on 22 December 2026: arXiv (26 queries), zbMATH (10), web (about 15), citing papers of Scott, Dutkevich and Nazarov–Ryabogin–Yaskin (by title). One citation index (OpenAlex) was not reachable. I did not open the full texts of Dutkevich, Scott and Groemer; their planar result is taken from the sheet and from three secondary sources, which agree.
+Searches on 22 December 2026: arXiv (26 queries), zbMATH (10), web (about 15), citing papers of Scott, Dutkevich and Nazarov–Ryabogin–Yaskin (by title). One citation index (OpenAlex) was not reachable. I did not open the full texts of Dutkevich, Scott, Linhart and Groemer. The planar theorem of Dutkevich and Scott is taken from the sheet and from three secondary sources (listed below), which agree; Linhart's theorem is taken from arXiv:1909.00782 and arXiv:2511.11901, and a short proof is in Section 6.
 
 **Known.**
 * |g−o| ≤ c_2R in the plane: Dutkevich 1976, Scott 1989; also Finch, *Mathematical Constants*, Section 8.19; OEIS A379565; Dragomir–Keady 1996, Theorem C.1.
 * |g−o| ≤ 0.2139… diam in the plane: Eggleston 1969.
 * w̄ ≥ 2γ_dR: Linhart 1977 (used in S2).
 * R+r ≤ diam, with equality only if every incentre is a circumcentre: Brandenberg–González Merino, arXiv:1412.8693, Lemma 2.4, and older Euclidean sources cited there. It gives |i−o| ≤ diam−2r, not the bound of Theorem 2.
-* For *simplices*: R²−|i−o|² ≥ d²r², R²−|g−o|² ≥ d²r² (Klamkin; Yang–Wang), and |i−o|² ≤ (R−dr)(R+(d−2)r) (Grace, Danielsson for d = 3; Egan's conjecture, proved in arXiv:2310.10816). Here o is the centre of the sphere through the vertices. None of these gives a bound by the diameter or the width.
+* For *simplices*: R²−|i−o|² ≥ d²r², R²−|g−o|² ≥ d²r² (Klamkin; Yang–Wang; quoted in DOI 10.1186/s13660-015-0572-0, (3.2), (3.3)), and |i−o|² ≤ (R−dr)(R+(d−2)r) (Grace, Danielsson for d = 3; Egan's conjecture, proved in arXiv:2310.10816). Here o is the centre of the sphere through the vertices. None of these gives a bound by the diameter or the width.
 
 **Related, without these bounds.** Brasco–Magnanini, *The heart of a convex body* (the heart contains g, o and, if unique, i; only lower bounds for its diameter); Hernández Cifre and coauthors (planar bodies with given minimal annulus and inradius; intrinsic volumes and successive radii); Brandenberg, González Merino, Grundbacher and coauthors (Minkowski asymmetry, symmetrizations, diameter–width ratio, complete bodies, arXiv:2108.07203, 2306.11460, 2312.17512, 2512.04633, 2607.27041 and others: radii and containment, no distances between these centres); Myroshnychenko–Ryabogin–Tatarko–Yaskin, arXiv:2611.11635 (centroid and boundary centroid). I found no result of Groemer on these pairs.
 
@@ -178,6 +178,14 @@ ball and two antipodal points orthogonal to the axis of the cap do not. For all 
 \emph{Open for $d\ge3$:} is $|g-o|\le c_dR$ for all $K$? As far as we know these results are new, except for the stated planar case.
 ```
 
+In the paragraph "Still open" of the sheet replace "other pairs of centres (incentre, circumcentre in higher dimensions, \ldots)" by:
+
+```latex
+the centroid and the circumcentre for $d\ge3$ (is $c_d$ the sharp constant relative to $R$ for all bodies? the diameter), and relative to the
+mean width for all $d$; the boundary centroid or the Steiner point against the incentre or the circumcentre (except the trivial width bound
+$|\langle s(K)-i,u\rangle|<w_K(u)$, which is sharp for $d\ge3$).
+```
+
 Optional, only after another reader has checked Section 6:
 
 ```latex
@@ -186,7 +194,7 @@ $|i-o|<\overline w(K)/(2\gamma_d)$ (from Linhart's inequality $\overline w\ge2\g
 $|\langle i-o,u\rangle|\le\frac12w_K(u)$ if $d=2$. All constants are sharp; only the last one is attained.
 ```
 
-If Section 6 is not used, the sheet must list as open: (centroid, circumcentre) and (incentre, circumcentre) for the directional width, and (incentre, circumcentre) for the mean width.
+If Section 6 is not used, the sheet must also list as open: (centroid, circumcentre) and (incentre, circumcentre) for the directional width, and (incentre, circumcentre) for the mean width.
 
 ## 11. Limits of this audit
 

@@ -1,0 +1,6 @@
+d=3 amp=1 c=1e-05: z0=0.699885 t0=0.836591; max|psi|=2.97e-04 max|psi'|=5.86e-02; smallest radius of curvature K1 0.186 K2 0.186
+   residual max|J2-J1|/(1-z) along the iteration: 1.7e-13 4.0e-09 6.8e-03 nan nan nan
+   other grid: max|J2-J1|=6.4e-10;  with -psi: 6.4e-10;  with another flat function of the same size: 3.5e-09
+   brute force:      z        M(K1)            M(K2)-M(K1)   M(-psi)-M(K1)  M(other)-M(K1)   P(K2)-P(K1)
+               0.300  3.1169235879167   +0.00e+00     +0.00e+00      +0.00e+00       +0.00e+00
+               0.750  3.1277705018413   -1.27e-09     -1.27e-09      -6.75e-09       +0.00e+00

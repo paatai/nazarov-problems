@@ -240,3 +240,36 @@ On B(0,rho/2) put u=K*sigma+g, C=c*sigma+f. By Lemma 3.2 and (3.2), (3.3), the i
     <dbar(uC)+(1/2)d(C^2),phi> = 0,     <dbar(uC^2)+(1/3)d(C^3),phi> = 2 pi h_*int phi dnu.
 [(3.2), Lemma 3.2(i): the left side of the first is pi times (5.9). For the second, (3.3) and Lemma 3.2 give (pi/3)iiint s_phi + pi iint K(y-y')((2 phi f)(y)-(2 phi f)(y'))/2 + pi iint((phi g)(y)-(phi g)(y'))/(y-y') + 2 pi int phi fg, which is 2 pi times (5.10).]
 The derivatives of f and g are the limits of the far sums; since sum_{|z_P|>=r'}m_P|z-z_P|^{-2}<=C/r', they are the derivatives of the far parts of C_nu and u_nu. So u-u_nu and C-C_nu are constant on B(0,r_0). By the uniqueness of lambda in (1) the constant in u does not depend on r_0. Hence nu is reflectionless, and it has constant h with -(2pi^3/3)h_0=2pi h_*. This contradicts (H). QED
+
+## 5.5. End of the proof of Theorem C
+Assume (H). Let R in D^t_k, k_E<=k<n, and let b(x), x an atom of P(R), be as in 5.3 with eps=eps_0. Let A_1, eta be as in Lemma 5.7; we may take A_1>=n_1(eps_0)+2. An index l is counted in b(x) for one of the following reasons: l is outside [k+A_1,n-A_1] (at most C of them); dist(x,E\R)<4s_l, and by Lemma 5.1 the sum over l>=k of mu{x in R: dist(x,E\R)<Cs_l} is at most C mu(R); or l is in [k+A_1,n-A_1] and x satisfies the hypothesis of Lemma 5.7 with j=l.
+In the last case choose t' and Q as in Lemma 5.7. Q lies in one of the cubes R' of D^{t'}_k that meet R; there are at most C of these for each t', and mu(R')<=C mu(R). A given cube Q' of D^{t'}, Q'⊂R', is used only for l with |gen(Q')-l|<=A_1 and for x in the ancestor of Q' that is 2A_1 generations higher, a set of measure <=C mu(Q') (C may now depend on A_1). Hence
+
+sum_Pm_Pb(z_P) <= C mu(R) + (C/eta) sum_{t'} sum_{R'} sum_{Q'⊂R'} mu(Q')( |h_{Q'}-h_{Q'^}|^2+|U_{Q'}-U_{Q'^}|^2 ),
+
+where for each R' the last sum is mu(R')sum_j E(|h_j-h_{j-1}|^2+|U_j-U_{j-1}|^2) and is at most C mu(R')(1+V(R')^{1/2}) by Lemma 5.3. With Corollary 5.6,
+
+(5.11) V(R) <= C(1+max_{t',R'}V(R')^{1/2}), the maximum over cubes R' of the same generation k in all the families.
+
+(Different families use different atoms. This is harmless: the estimate is applied to each R' with its own atoms.) For fixed n and k, V is bounded on all cubes of generation k, since |v|<=C(1+n-k). So M_{n,k}=sup V(R), R in any D^t_k, satisfies M<=C(1+M^{1/2}), hence M_{n,k}<=C_3 with C_3 independent of n and k.
+By (5.2), int_R|int_{y in R,|x-y|>4As_n}dmu(y)/(x-y)|^2dmu(x) <= C mu(R) for all R in D^1_k and all n>k; for n<=k the inner integral is bounded, as only y in R count. So the truncated Cauchy transforms satisfy the testing condition of the T(1) theorem on all cubes, uniformly; the kernel is odd.
+By the T(1) theorem on spaces of homogeneous type (David, Journe, Semmes; Christ), the Cauchy transform is bounded on L^2(mu), and by Mattila, Melnikov and Verdera [MMV96] mu is UR. This proves: (H) and the boundedness of T_K imply UR, which is Theorem C. QED
+
+# 6. Theorem D and Corollary E
+
+**Proof of Theorem D.** Let E=supp nu, u=u_nu-lambda as in (1). On E\X we have nu=theta H^1 with theta^2e^{-4i alpha}=h_0 almost everywhere (Theorem B(b)). So h_0 is not 0, theta=D:=|h_0|^{1/2}, and e^{-4i alpha} is constant on a dense subset of E\X. As alpha is continuous along C^1 arcs, it is locally constant with values in alpha_0+(pi/2)Z.
+Hence each component of the 1-manifold E\X is an open segment, a half-line without end point or a line, with nu=D H^1 on it; end points belong to X.
+*Vertices.* Let p in X∩E. Choose r with B(p,2r)∩X={p}. A component of E\X that meets B(p,r) either has p as an end point or contains a segment of length >=r inside B(p,2r) (its end points, if any, are outside B(p,2r) or equal p). By local finiteness there are finitely many, and those that do not end at p have positive distance from p (their closures do not contain p).
+So near p, E consists of q>=1 segments from p with directions a_1,...,a_q, a_i in e^{i alpha_0}{1,i,-1,-i}, all with density D (p is not isolated, by AD-regularity). The field of the segment p+(0,r)a at z is, with zeta=z-p,
+D int_0^r (conj zeta-s conj a)(zeta-sa)^{-2}ds = D[ conj a^3 log(zeta) - conj a conj zeta/zeta ]+(continuous near p),  the branch of log(zeta) being cut along the segment
+(use conj zeta-s conj a = conj a^2(zeta-sa)+(conj zeta-conj a^2 zeta)). By (1), for phi supported near an interior point of a segment, int phi u_pv dnu=0, where u_pv is the mean of the one-sided limits; so u_pv=0 on the segments.
+As u_pv = D(sum_i conj a_i^3)log|zeta|+O(1), sum_i conj a_i^3=0. For a=e^{i alpha_0}i^m, conj a^3=e^{-3i alpha_0}i^m; so with a also -a is among the directions. If q=4, u_pv on the segments in the directions +-a_1 is, up to a continuous function, the field of the line through p with direction ia_1, which is constant and non-zero on both sides of this line, with opposite signs (see the proof of Theorem B(b): |u|=pi D). So u_pv would jump at p, a contradiction.
+Hence q=2 and E is a straight segment near p. So E is a disjoint union of full lines, all parallel (two lines in different directions meet), and locally finite; by linear growth there are finitely many, N say. On the i-th line, counted from below, u_pv = const + i pi D e^{-3i alpha_0}((N-i)-(i-1)), with the same constant for all i. As u_pv=0 for all i, N=1.
+Finally nu=D H^1|_L, and h_0=D^2e^{-4i alpha} by Theorem B(b). QED
+
+**Proof of Corollary E.** By Theorem D every reflectionless nu in W(mu) with constant h is supported by a line. So (H) holds, and Theorem C applies. A purely unrectifiable AD-regular measure is not UR.
+*Huovinen's sets.* Let E_k be the union of the segments of step k, of length l_k=l_{k-1}/N_k, and let mu be the natural measure on the limit set E, which is AD-regular. E lies within distance C l_{k+1} of E_k, and the part of mu near a segment I of E_k has mass l_k and is, up to an error of order l_{k+1} in the weak sense, uniformly distributed along I. Let x_i in E, s_i->0, l_k<=s_i<l_{k-1}, k=k(i), and mu_{x_i,s_i}->nu.
+Since N_k->infinity, at least one of s_i/l_k and l_{k-1}/s_i is unbounded, and after passing to a subsequence there are two cases. (1) l_{k-1}/s_i -> infinity and s_i/l_k has a finite limit: nu is carried by segments of equal length, perpendicular to a line and equally spaced along this line or along a half-line of it. (2) s_i/l_k -> infinity: near x_i, at scale s_i, E is close to E_{k-1}, which consists there of segments of length l_{k-1}, equally spaced along a segment of E_{k-2} of length l_{k-2}, l_{k-2}/s_i->infinity.
+If l_{k-1}/s_i has a finite limit, nu is as in (1); otherwise nu is carried by a line or a half-line. In all cases the support is locally a segment, except at the end points of the segments, which form a closed discrete set. (The same argument works for every construction in which each curve of step k is replaced by N_k->infinity small copies of patterns from a compact family of piecewise C^1 curves.) QED
+
+*Remark.* For Huovinen's sets the row in case (1) is not reflectionless for K (tips), so for them the unboundedness of T_K also follows from the first half of the argument (the increments of U alone). The new point is that constructions with reflectionless transition measures, for instance rows of closed curves or of rings, are excluded as well.
