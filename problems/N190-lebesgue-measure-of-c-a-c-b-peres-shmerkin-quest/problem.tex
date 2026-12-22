@@ -25,7 +25,10 @@
 \noindent\textbf{Area:} Probability, combinatorics and the Hamming cube (topic: fractal geometry; arithmetic sums of Cantor sets).\\
 \textbf{Source:} F.~Nazarov, Y.~Peres, P.~Shmerkin, \emph{Convolutions of Cantor measures without resonance}, Israel J.\ Math.\ \textbf{187} (2012), 93--116; arXiv:0905.3850, DOI 10.1007/s11856-011-0164-8 \cite{NPS}. Section~5 ``Remarks and open questions'', paragraph ``The measure of $C_a+\lambda C_b$'' (p.~19 of arXiv v1). Part (a) was first asked by Y.~Peres and P.~Shmerkin \cite{PS}.\\
 \textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result on part (b) --- for infinitely many pairs of Pisot numbers that are not both integers,
+$\mathrm{Leb}(C_a+\lambda C_b)=0$ for a dense $G_\delta$ set of $\lambda$, while for other Pisot pairs a known theorem shows that
+$C_a+\lambda C_b$ contains an interval for every $\lambda\neq0$. Part (a), and part (b) for the remaining Pisot pairs, are open; see
+Section~\ref{sec:own}.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -52,14 +55,89 @@ Let $0<a,b<1/2$ with $d_a+d_b>1$ and $\log b/\log a\notin\mathbb Q$.
 \item \textbf{Thickness.} By Newhouse's gap lemma ($C_a$ has thickness $a/(1-2a)$), $C_a+C_b$ contains an interval when $ab/((1-2a)(1-2b))\ge1$.
 \item \textbf{Perturbations and almost every parameter.} Y.~Takahashi \cite{Tak}: arbitrarily small perturbations within the class of homogeneous Cantor sets create an interval in the sum; the ``mysterious region'' between $d_a+d_b>1$ and the thickness condition remains. For Lebesgue-almost every $\lambda$ the sum $C_a+\lambda C_b$ has positive measure (projection theorems), and Shmerkin--Solomyak \cite{ShSo} obtain absolute continuity of $\nu^\lambda_{a,b}$ outside an exceptional set of parameters.
 \item \textbf{Part (a) outside an exceptional set (2014).} P.~Shmerkin \cite[Theorem~1.3]{Shm14}: there is a set $E\subset(0,1)$ of Hausdorff dimension zero such that, for homogeneous self-similar systems with the strong separation condition, contraction ratios $\lambda_1\notin E$ and $\lambda_2$ with $\log\lambda_2/\log\lambda_1\notin\mathbb Q$, and similarity dimensions summing to more than $1$, the convolution of the uniform self-similar measures with any nonzero rescaling of the second is absolutely continuous; ``in particular, $A(F_1)+rA(F_2)$ has positive Lebesgue measure'' for every $r\neq0$. Applied to $C_a$ (the attractor of $\{ax,\,ax+1-a\}$, strongly separated for $a<\frac12$) and $C_b$: \emph{if $a\notin E$ or $b\notin E$, then $\mathrm{Leb}(C_a+\lambda C_b)>0$ for every $\lambda\neq0$}, which answers (a) for all pairs outside $E\times E$. The set $E$ is not explicit; it contains the reciprocals of all Pisot and Salem numbers \cite[after Proposition~2.3]{Shm14}, so (b) is untouched. (This theorem was missed by our openness check of December 2026.)
-\item \textbf{Part (b) for integers (unrefereed preprints, December 2026).} J.~Branch \cite{Bra26}: if $p,q\ge3$ are multiplicatively independent integers, then $\mathrm{Leb}(C_{1/p}+\lambda C_{1/q})=0$ for a dense $G_\delta$ set of $\lambda>0$. In particular the answer to (b) is positive for $a=1/4$, $b=1/3$. We know this preprint only through the anonymous preprint \cite{An26}, which gives a complete proof for this pair and for more general invariant sets. We checked the proof; it is short. Put $A=\{\sum_{i\ge1}\varepsilon_ip^{-i}\}$ and $B=\{\sum_{i\ge1}\varepsilon_iq^{-i}\}$, $\varepsilon_i\in\{0,1\}$, so that $C_{1/p}=(p-1)A$ and $C_{1/q}=(q-1)B$. For a dense $G_\delta$ set of $t>0$ there are $n_j,m_j\to\infty$ with $\delta_j=tp^{n_j}-q^{m_j}\to0$. Since $p^nA\subset A+\Z$ and $q^mB\subset B+\Z$, we get $p^{n_j}(A+tB)\subset A+B+\Z+\delta_jB$. As $A+B\subset[0,\frac1{p-1}+\frac1{q-1}]\subset[0,\frac56]$, the sets $p^{n_j}(A+tB)$ avoid a fixed interval modulo $1$ for all large $j$, and this is possible only if $\mathrm{Leb}(A+tB)=0$.
+\item \textbf{Part (b) for integers (unrefereed preprints, December 2026).} J.~Branch \cite[Theorem~1]{Bra26}: if $p,q\ge3$ are multiplicatively independent integers, then $\mathrm{Leb}(C_{1/p}+\lambda C_{1/q})=0$ for a dense $G_\delta$ set of $\lambda>0$. In particular the answer to (b) is positive for $a=1/4$, $b=1/3$. More generally, let $p,q\ge2$ be independent integers, $1\le d<p$, $1\le e<q$, and let $K_{p,d}=\{\sum_{i\ge1}\varepsilon_ip^{-i}:\varepsilon_i\in\{0,1,\dots,d\}\}$; if $\frac d{p-1}+\frac e{q-1}<1$, then $K_{p,d}+\lambda K_{q,e}$ is a null set for a dense $G_\delta$ set of $\lambda>0$, and otherwise it is a finite union of intervals for every $\lambda>0$. The anonymous preprint \cite{An26} gives a self-contained proof for the pair $(3,4)$ and extends the argument \cite[Theorem~3.2]{An26} to all compact sets $A,B$ with $pA\subset A+\Z$ and $qB\subset B+\Z$ for which $A+B$ does not cover $\R/\Z$. This contains the case of arbitrary finite digit sets $D_1,D_2\subset\Z$: the sum $\{\sum_{j\ge0}d_jp^{-j}:d_j\in D_1\}+\lambda\{\sum_{j\ge0}d_jq^{-j}:d_j\in D_2\}$ is a null set for a dense $G_\delta$ set of $\lambda>0$ if $\frac{\max D_1-\min D_1}{p-1}+\frac{\max D_2-\min D_2}{q-1}<1$. We checked the proofs; the argument is short. Put $A=\{\sum_{i\ge1}\varepsilon_ip^{-i}\}$ and $B=\{\sum_{i\ge1}\varepsilon_iq^{-i}\}$, $\varepsilon_i\in\{0,1\}$, so that $C_{1/p}=(p-1)A$ and $C_{1/q}=(q-1)B$. For a dense $G_\delta$ set of $t>0$ there are $n_j,m_j\to\infty$ with $\delta_j=tp^{n_j}-q^{m_j}\to0$. Since $p^nA\subset A+\Z$ and $q^mB\subset B+\Z$, we get $p^{n_j}(A+tB)\subset A+B+\Z+\delta_jB$. As $A+B\subset[0,\frac1{p-1}+\frac1{q-1}]\subset[0,\frac56]$, the sets $p^{n_j}(A+tB)$ avoid a fixed interval modulo $1$ for all large $j$, and this is possible only if $\mathrm{Leb}(A+tB)=0$.
 \item \textbf{Nonlinear factors (2026 preprint).} Algom--Rodriguez Hertz--Wang \cite{ARW} prove $\mathrm{Leb}(\operatorname{supp}\mu+t\operatorname{supp}\nu)>0$ for every $t\neq0$ when the dimensions sum to more than $1$, but only when one factor comes from a $C^2$ IFS that is not $C^2$-conjugate to a linear one; affine pairs $C_a,C_b$ are not covered.
 \item \textbf{Most recent confirmation of openness.} For (a), Jin--Sahlsten \cite{JS26} (Nov 2026) state Shmerkin's theorem, with its zero-dimensional exceptional set, as the current result for homogeneous systems. Takahashi \cite{Tak} (2019): ``The problem is still open for affine Cantor sets. Even for the case of middle-$\alpha$ Cantor sets this question has not yet completely settled.'' No later result for a fixed pair outside the thickness range was found (December 2026); the 2026 results need nonlinearity.
-\item \textbf{What remains open.} Part (a) for pairs with both $a,b\in E$ (in particular every Pisot pair) and for every explicitly given pair in the region between $d_a+d_b>1$ and the thickness condition (no explicit point of $(0,1)\setminus E$ is known), and part (b) for pairs of Pisot numbers $1/a$, $1/b$ that are not both integers.
+\item \textbf{What remains open.} Part (a) for pairs with both $a,b\in E$ (in particular every Pisot pair) and for every explicitly given pair in the region between $d_a+d_b>1$ and the thickness condition (no explicit point of $(0,1)\setminus E$ is known), and part (b) for the pairs of Pisot numbers $1/a$, $1/b$ that are not covered by the theorem of Section~\ref{sec:own}.
 \end{itemize}
 
-\section{Our progress}
-No progress yet.
+\section{Our progress}\label{sec:own}
+\textbf{Partial result on part (b): the answer depends on the pair of Pisot numbers.} For a Pisot number $\theta$ with minimal
+polynomial $P$ write $1/P(z)=\sum_{n\in\Z}p_nz^n$ for $|z|=1$. The series converges absolutely, because $P$ has no zero on the unit
+circle. Put $\Lambda(\theta)=\sum_{n\in\Z}|p_n|$.
+
+\begin{quote}
+\textbf{Theorem.} Let $0<a,b<\frac12$.
+\begin{itemize}
+\item[(i)] Let $1/a$ and $1/b$ be Pisot numbers with $\log b/\log a\notin\mathbb Q$ and $\Lambda(1/a)+\Lambda(1/b)<1$. Then
+$\{\lambda\neq0:\mathrm{Leb}(C_a+\lambda C_b)=0\}$ is a dense $G_\delta$ subset of $\R\setminus\{0\}$.
+\item[(ii)] (Known: Newhouse \cite{New}, Astels \cite[Theorem~2.2(1)]{Ast}, applied to pieces of $C_a$ and $\lambda C_b$ of comparable size.) If
+$(\frac1a-2)(\frac1b-2)\le1$, then $C_a+\lambda C_b$ is a finite union of non-degenerate intervals for every $\lambda\neq0$.
+\end{itemize}
+\end{quote}
+
+\noindent\emph{Values of $\Lambda$.} For integers $\Lambda(N)=1/(N-1)$; more generally $\Lambda(\theta)=1/|P(1)|$ if all conjugates of
+$\theta$ other than $\theta$ are positive. If $P=x^2-Ax-B$ with integers $A,B\ge1$, then $\Lambda(\theta)=A/(\Delta(\Delta-B-1))$ with
+$\Delta=\sqrt{A^2+4B}$. If $P=x^D-Ax^{D-1}+\sum_{j\le D-2}a_jx^j$ with $D\ge2$, integers $a_j$, $a_0\neq0$, and $A>1+s$, where
+$s=\sum_j|a_j|$, then $P$ is irreducible (Perron's criterion), its largest root $\theta$ is a Pisot number, and
+$\Lambda(\theta)\le1/(A-1-s)$.
+
+\smallskip\noindent\emph{Examples with $d_a+d_b>1$.} For $D\ge2$ let $\alpha_D^{\pm}$ be the root $>1$ of $x^D-5x^{D-1}\pm1$ and
+$\beta_D$ the root $>1$ of $x^D-4x^{D-1}+1$. For every $D\ge2$ part (i) applies to the pairs
+\[
+\Bigl(\frac1a,\frac1b\Bigr)=(3,\alpha_D^{\pm}),\qquad(4,\beta_D),\qquad\Bigl(\frac{3+\sqrt{13}}2,\,2+\sqrt5\Bigr),\qquad
+\Bigl(\frac{3+\sqrt{13}}2,\,\alpha_D^+\Bigr);
+\]
+for instance $\beta_2=2+\sqrt3$. The last two pairs contain no integer. Part (ii) applies to the Pisot numbers $1+\sqrt2$ and
+$\frac{3+\sqrt5}2$, for which also $\log b/\log a\notin\mathbb Q$ and $d_a+d_b>1$. So both answers occur in (b), also for pairs of
+non-integers. In case (ii) the natural measure $\nu^\lambda_{a,b}$ is still singular for a dense $G_\delta$ set of $\lambda>0$
+\cite[Theorem~4.1]{NPS}, although its support is a finite union of intervals.
+
+\smallskip\noindent\emph{Proof of} (i). Let $\theta=1/a$ have the conjugates $\theta,\theta_2,\dots,\theta_D$ and put $c=1/P'(\theta)>0$. By
+partial fractions $1/P(z)=-\sum_{n\in\Z}g_nz^{-n-1}$ on $|z|=1$, where $g_n=c\theta^n$ for $n<0$ and
+$g_n=-\sum_{j\ge2}\theta_j^n/P'(\theta_j)$ for $n\ge0$. So $\sum_n|g_n|=\Lambda(\theta)$. For $n\ge0$ the number $c\theta^n-g_n$ is the
+coefficient of $z^{-n-1}$ in the expansion of $1/P$ at infinity, hence an integer. Put $t_k=c\theta^k/(1-a)$ for $k\ge0$. If
+$x=(1-a)\sum_{j\ge0}\omega_ja^j\in C_a$, then
+\[
+t_kx=\sum_{j\ge0}\omega_j\,c\theta^{k-j}\in\sum_{j\ge0}\omega_j\,g_{k-j}+\Z .
+\]
+Hence, modulo $1$, the set $t_kC_a$ lies in an interval of length $\Lambda(1/a)$ that does not depend on $k$. Let $s_l$, $l\ge0$, be the
+analogous numbers for $b$, let $L=\Lambda(1/a)+\Lambda(1/b)$ and $\eta=(1-L)/4$. If $\lambda>0$ and $|t_k\lambda-s_l|<\eta$, then
+$t_k(x+\lambda y)=t_kx+s_ly+(t_k\lambda-s_l)y$ for $x\in C_a$, $y\in C_b\subset[0,1]$, and so $t_k(C_a+\lambda C_b)$ lies, modulo $1$, in an
+interval of length $L+2\eta=(1+L)/2<1$. Since $\log b/\log a\notin\mathbb Q$, the numbers $s_l/t_k$ with $k,l\ge N$ are dense in
+$(0,\infty)$ for every $N$. So, by Baire's theorem, for a dense $G_\delta$ set of $\lambda>0$ this happens for infinitely many $k$. For such
+$\lambda$ the compact set $C_a+\lambda C_b$ misses a fixed proportion of every interval of length $1/t_k$, for infinitely many $k$; so it has no
+density point, and its measure is zero. For $\lambda<0$ use $C_b=1-C_b$. Finally, $\lambda\mapsto\mathrm{Leb}(C_a+\lambda C_b)$ is upper
+semicontinuous, and therefore the set of all $\lambda\neq0$ with measure zero is a $G_\delta$. \hfill$\square$
+
+\smallskip\noindent\emph{Remarks.} (1) The proof only uses that $\sum_n\|c\theta^n\|$ is small for some $c>0$, where $\|\cdot\|$ is the distance
+to the nearest integer. So in (i) one can replace $\Lambda(\theta)$ by $\inf_{c>0}\sum_{n\in\Z}\|c\theta^n\|$. For example, $\Lambda(3+\sqrt5)=1$,
+but $c=(\theta-1)/P'(\theta)$ gives $1/\sqrt5$ for $\theta=3+\sqrt5$; hence the conclusion of (i) holds for the pair $(3,3+\sqrt5)$, for which
+$d_a+d_b>1$.
+(2) The same proof works for other digit sets, and it can be applied to powers of Pisot numbers. For any two Pisot numbers
+$\theta_1,\theta_2$ with $\log\theta_1/\log\theta_2\notin\mathbb Q$ and any $\varepsilon>0$ there are $n,m_1,m_2$ such that the sets $K_i=\{\sum_{j\ge0}d_j\theta_i^{-nj}:d_j\in\{0,1,\dots,m_i\}\}$ satisfy
+$\dim_HK_1+\dim_HK_2>2-\varepsilon$ and $\mathrm{Leb}(K_1+\lambda K_2)=0$ for a dense $G_\delta$ set of $\lambda\neq0$. For integers $\theta_1,\theta_2$
+this is in \cite[Section~3]{Bra26}, and arbitrary digit sets in integer bases are covered by \cite[Theorem~3.2]{An26}.
+(3) If $d_a+d_b>1$ in (i), then the null sets $C_a+\lambda C_b$ have Hausdorff dimension $1$ \cite{PS}, and the set of these $\lambda$ has Hausdorff
+dimension $0$ \cite[Theorem~E]{ShSo}.
+
+\smallskip\noindent\emph{Credit and novelty.} For integers the conclusion of (i), also for arbitrary digit sets, is contained in \cite{Bra26} and
+\cite[Theorem~3.2]{An26}, and the last step of the proof (at infinitely many scales the sum misses a fixed interval modulo $1$) is taken from there; it is
+the classical argument for sets of type $H$. For one Cantor set the localization of $t_kC_a$ modulo $1$ is classical as well: Salem
+\cite[condition~(1)]{Sal48} used it, with the multipliers $T(\theta)/P'(\theta)$, $T\in\Z[z]$, to show that a homothetic copy of $C_a$ is of type $H$, and
+hence that $C_a$ is a set of uniqueness; for $T=1$ his condition is $\Lambda(1/a)<1$. The choice of $\lambda$ is \cite[Lemma~4.2]{NPS}. New as far as we can tell (searches of
+December 2026) is the combination of these ingredients for two different Pisot numbers: part (i) for pairs that are not both integers, the examples, and
+the observation that both answers occur in (b).
+
+\smallskip\noindent\emph{What remains open.} Part (b) for the pairs of Pisot numbers to which neither (i), also in the form of Remark~(1), nor (ii)
+applies; for all of them $(\frac1a-2)(\frac1b-2)>1$. For two integers the conditions in (i) and (ii) are complementary; for other Pisot numbers they are not. For example, let
+$1/a=1+\sqrt2$ and let $q=1/b\ge3$ be an integer. Then $\Lambda(1/a)+\Lambda(1/b)=\frac{2+\sqrt2}4+\frac1{q-1}$, and $d_a+d_b>1$ if and only if $q\le25$. For $q=3,4$ all sums
+$C_a+\lambda C_b$, $\lambda\neq0$, contain intervals by (ii); for $8\le q\le25$ they are null sets for a dense $G_\delta$ set of $\lambda$ by (i); for
+$q=5,6,7$ neither (i) nor (ii) applies. Part (a) is not touched.
+
+\smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+
+\smallskip\noindent Audit record: \texttt{targets/cantor-sums-pisot/AUDIT.md}.
 
 \begin{thebibliography}{99}
 \bibitem{NPS} F.~Nazarov, Y.~Peres, P.~Shmerkin, \emph{Convolutions of Cantor measures without resonance}, Israel J.\ Math.\ \textbf{187} (2012), 93--116; arXiv:0905.3850.
@@ -69,7 +147,11 @@ No progress yet.
 \bibitem{ARW} A.~Algom, F.~Rodriguez Hertz, Z.~Wang, \emph{Absolutely continuous convolutions and projections of fractal measures}, arXiv:2609.36035 (28 Sep 2026).
 \bibitem{Shm14} P.~Shmerkin, \emph{On the exceptional set for absolute continuity of Bernoulli convolutions}, Geom.\ Funct.\ Anal.\ \textbf{24} (2014), no.~3, 946--958; DOI 10.1007/s00039-014-0285-4, arXiv:1303.3992.
 \bibitem{JS26} X.~Jin, T.~Sahlsten, \emph{Diophantine conditions for absolute continuity of projections for self-similar measures}, arXiv:2611.12607 (9 Nov 2026).
-\bibitem{Bra26} J.~Branch, \emph{Zero-length projections of independent Cantor sets}, preprint, version 1.0.1, 1 December 2026 (unrefereed; cited from \cite{An26}).
+\bibitem{Bra26} J.~Branch, \emph{Zero-length projections of independent Cantor sets}, preprint, version 1.0.1, 1 December 2026 (unrefereed, published in a public repository of the author; text read on 21 December 2026).
 \bibitem{An26} Anonymous, \emph{Zero-length projections of multiplicatively invariant sets}, preprint 2612.02339, 7 December 2026 (unrefereed; AI assistance disclosed), \url{https://aixiv.online/pdf/2612.02339}.
+\bibitem{New} S.~E.~Newhouse, \emph{The abundance of wild hyperbolic sets and non-smooth stable sets for diffeomorphisms}, Publ.\ Math.\ Inst.\ Hautes \'Etudes Sci.\ \textbf{50} (1979), 101--151.
+\bibitem{Ast} S.~Astels, \emph{Cantor sets and numbers with restricted partial quotients}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{352} (2000), no.~1, 133--170.
+\bibitem{Sal48} R.~Salem, \emph{Rectifications to the papers: Sets of uniqueness and sets of multiplicity, I and II}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{63} (1948), 595--598.
+\bibitem{SeSt} H.~G.~Senge, E.~G.~Straus, \emph{PV-numbers and sets of multiplicity}, Period.\ Math.\ Hungar.\ \textbf{3} (1973), 93--100.
 \end{thebibliography}
 \end{document}

@@ -228,3 +228,15 @@ Part (ii) applies to the Pisot pair $\bigl(1+\sqrt2,\tfrac{3+\sqrt5}2\bigr)$, fo
 - 16:00 script extended (counts for Theorem 1 and Remark 2 separately, search for gaps in the pairs left over); sheet text compiled.
 - 16:05 all proofs reread against the sources; wording of "Not claimed" and of the credit for Corollary 4 made precise.
 - 16:10 small clarifications (Theorem 2(iii), all numbers in Corollary 3 are > 2, quoted facts), sheet text recompiled.
+
+## 12. Corrections after the audits (21 December 2026; credits and wording only)
+
+No proof was changed. The texts below replace the corresponding sentences of Sections 2, 7, 8 and of the claims.
+
+1. *Pisot numbers.* Step 1 for one set is classical. Salem (Trans. AMS 63 (1948), 595–598) writes λθ^m = c_m+δ_m with integers c_m, where λ = T(θ)/P′(θ), T ∈ Z[z], and shows that the set of the points Σ_{j≥1} ε_jθ^{−j} is of type H, so that C_a is a set of uniqueness, if (1) Σ_{m≥0}|δ_m| + λ/(θ−1) < 1. For T = 1 this is Λ(P) < 1; for general T it implies Σ_n‖cθⁿ‖ < 1 with c = λ, the one-set form of the condition in Remark 2. His final remark (large powers of θ) is the one-set form of the step θ → θⁿ in Corollary 4. That C_a is a set of uniqueness for every Pisot number 1/a is due to Salem and Zygmund (1955).
+2. *Integers.* The anonymous preprint (Theorem 3.2) treats all compact A, B with aA ⊂ A+Z, bB ⊂ B+Z (a, b independent integers) for which A+B does not cover R/Z; this contains Theorem 1′ for integer bases and arbitrary digit sets. In both papers multiplication by the integer base maps the set into itself modulo 1. For a non-integer Pisot number this is false, and Lemma 1 replaces it.
+3. *New as far as we can tell:* Theorems 1 and 1′ for pairs that are not both integers, Corollary 3(i)–(iii), Corollary 4 for pairs that are not both integers. The irreducibility in Theorem 2(iii) is Perron's criterion (J. reine angew. Math. 132 (1907)).
+4. *Theorem 5.* After cutting C_a and λC_b into pieces of comparable size this is Astels, Trans. AMS 352 (2000), Theorem 2.2(1); part of it goes back to Newhouse.
+5. *Remark 3, last sentence.* The method says nothing about algebraic λ.
+6. *Section 10* is replaced by the text on the sheet N190.
+
