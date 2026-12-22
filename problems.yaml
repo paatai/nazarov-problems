@@ -266,7 +266,7 @@ problems:
   year: 2001
   literature_status: UNCLEAR
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — answered for the interpretation proposed in the source: the supremum in the Bellman equation is 0 and is attained at a non-zero control, in the viscosity sense for functions that are not smooth. If all moves run inside the state space (for example, if it is convex) and gains are additive, the equation is necessary and sufficient: the estimate holds if and only if the equation, with natural side conditions, has a solution, and then the Bellman function, smooth or not, is the least solution. In general the answer is no in both directions: a solution need not give the estimate (dyadic BMO on a parabolic strip; the inverse Hölder inequality of the source with a given exponent), and the Bellman function need not be a solution (an example on a non-convex state space; the distribution function for the dyadic square function). In the other four of the five problems of the source the equation is necessary and sufficient. New as far as we can tell in this generality; the method is standard in the theory of viscosity solutions, and without gains on convex domains the theorem is close to results of Oberman and Oberman–Ruan on convex envelopes. Open: for which non-convex state spaces the equation characterizes the dyadic Bellman function; uniqueness classes.'
   openness_file: catalog/openness/A1_bellman.md
   status_refs:
   - label: 'P. Ivanisvili, N. Osipov, D. Stolyarov, V. Vasyunin, P. Zatitskiy, Trans. Amer. Math. Soc. 368 (2016); BMO class: Bellman function = minimal locally concave solution'
@@ -275,6 +275,18 @@ problems:
     url: https://doi.org/10.1016/j.aim.2015.11.048
   - label: P. Ivanisvili, D. Stolyarov, V. Vasyunin, P. Zatitskiy, Mem. Eur. Math. Soc. (2026); Bellman functions on simple non-convex plane domains
     url: https://doi.org/10.4171/mems/30
+  target: bellman-equation-solvability
+  progress: full
+  result: solved
+  short_title: 'Is solvability of the Bellman equation necessary or sufficient? — answered for the reading of the source (viscosity sense): both for convex state spaces with additive gains, where the Bellman function is the least solution; neither in general'
+  keywords:
+  - Bellman function
+  - viscosity solutions
+  - dyadic harmonic analysis
+  - Bellman equation
+  - stochastic control
+  - least supersolution
+  recorded: '2026-12-21 17:11 PT'
 - id: N013
   slug: operators-that-almost-intertwine-two-singular-un
   title: operators that almost intertwine two singular unitary operators

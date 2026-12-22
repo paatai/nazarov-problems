@@ -1,0 +1,155 @@
+% Curated by Paata Ivanisvili
+% Text for the sheet N012 from hostile audit A of targets/bellman-equation-solvability/constructor_A.md (md5 f63d01f05211c063f54fc7f3c01c2dcf).
+% Only macros and packages of the sheet are used. LABEL = current label of the target. The disclosure sentence and the line "Audit record" are to
+% be set by the coordinator.
+% AUDITOR'S ADDITIONS (proved in audit_hostile_A.md, not in constructor_A.md): the bracket after (P4) in the setting; the sentence "So for every m ..."
+% in Theorem 1; the Remark after Theorem 3; the use of c' > c in Theorem 3(c), which makes the statement one about the closed domain of the source. Each
+% of the first three can be deleted without other changes. If the fourth is not wanted, remove the upper boundary from the domain and put c' = c.
+%
+% ======================================================================================================================
+% (i) HEADER LINE. Replace the line "\textbf{Our progress:} No progress yet." by
+% ======================================================================================================================
+% \textbf{Our progress:} LABEL; answer for the reading proposed in the source (the supremum is attained at a non-zero control, in the viscosity
+% sense): on convex state spaces and for additive gains the equation is solvable if and only if the estimate holds, and the Bellman function is the
+% least solution; in general a solution need not give the estimate, and the Bellman function need not be a solution --- see the section
+% \emph{Our progress} below.
+%
+% The line "Literature status: UNCLEAR" stays.
+%
+% ======================================================================================================================
+% (ii) "Previous results". Insert the following item before the item "Why UNCLEAR"
+% ======================================================================================================================
+% \item \emph{Two cases in which parts of the answer were known.} (1) For the dyadic $\mathrm{BMO}$ with constant $\varepsilon$ and $\sup\langle e^\varphi\rangle$,
+% Slavin and Vasyunin \cite{SV} found a family $b_\delta$, $\varepsilon\le\delta<1$, of smooth solutions of the homogeneous Monge--Amp\`ere equation on the same
+% parabolic strip with the same boundary values. The dyadic Bellman function is $b_{\delta(\varepsilon)}$ with some $\delta(\varepsilon)>\varepsilon$ if
+% $\varepsilon<\sqrt2\log2$, and it is infinite off the lower boundary if $\varepsilon\ge\sqrt2\log2$. So on a non-convex domain a solution with the right boundary values
+% need not majorize the dyadic Bellman function. (2) Without gains and on convex domains the equation says that the least eigenvalue of $-D^2V$ is $0$, or
+% that the largest second derivative in the admissible directions is $0$; that concave and directionally concave envelopes are viscosity solutions of
+% the corresponding obstacle problem was proved by Oberman and by Oberman and Ruan \cite{Obe,OR}.
+%
+% ======================================================================================================================
+% (iii) BIBLIOGRAPHY. Add before \end{thebibliography}
+% ======================================================================================================================
+% \bibitem{CIL} M.~G. Crandall, H.~Ishii and P.-L. Lions, \emph{User's guide to viscosity solutions of second order partial differential equations}, Bull.\ Amer.\ Math.\ Soc.\ (N.S.) \textbf{27} (1992), no.~1, 1--67; DOI 10.1090/S0273-0979-1992-00266-5.
+% \bibitem{Kry} N.~V. Krylov, \emph{Controlled Diffusion Processes}, Applications of Mathematics \textbf{14}, Springer, New York, 1980; DOI 10.1007/978-1-4612-6051-6.
+% \bibitem{NVV} F.~Nazarov, V.~Vasyunin and A.~Volberg, \emph{On a Bellman function associated with the Chang--Wilson--Wolff theorem: a case study}, St.\ Petersburg Math.\ J. \textbf{33} (2022), no.~4, 633--659; DOI 10.1090/spmj/1719; arXiv:2204.01336.
+% \bibitem{Obe} A.~M. Oberman, \emph{The convex envelope is the solution of a nonlinear obstacle problem}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{135} (2007), no.~6, 1689--1694; DOI 10.1090/S0002-9939-07-08887-9.
+% \bibitem{OR} A.~M. Oberman and Y.~Ruan, \emph{A partial differential equation for the rank one convex envelope}, Arch.\ Ration.\ Mech.\ Anal.\ \textbf{224} (2017), no.~3, 955--984; DOI 10.1007/s00205-017-1092-5; arXiv:1605.03155.
+% \bibitem{SV} L.~Slavin and V.~Vasyunin, \emph{Sharp results in the integral-form John--Nirenberg inequality}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{363} (2011), no.~8, 4135--4169; DOI 10.1090/S0002-9947-2011-05112-3; arXiv:0709.4332.
+% \bibitem{Vas} V.~Vasyunin, \emph{The sharp constant in the reverse H\"older inequality for Muckenhoupt weights}, St.\ Petersburg Math.\ J. \textbf{15} (2004), no.~1, 49--79; DOI 10.1090/S1061-0022-03-00802-1.
+%
+% ======================================================================================================================
+% (iv) SECTION. Replaces the section "Our progress"
+% ======================================================================================================================
+\section{Our progress}
+LABEL
+
+\smallskip\noindent\textbf{Answer.} We read the Bellman equation as \cite{NTV01} proposes: the supremum is $0$ and is attained at a non-zero control;
+for functions that are not smooth, in the viscosity sense. If all moves run inside the state space (for example, if it is convex) and gains are
+additive, the equation is necessary and sufficient: the estimate holds if and only if the equation, with natural side conditions, has a solution, and
+then the Bellman function, smooth or not, is the least solution. In general a solution need not give the estimate, and the Bellman function need not
+be a solution. In four of the five problems of \cite{NTV01} the equation is necessary and sufficient; for the inverse H\"older inequality (\S3.2) with a
+given exponent it is not sufficient.
+
+\smallskip\noindent\emph{Setting.} Let $D\subset\R^d$ be the state space and $\Omega\ne\emptyset$ its interior. A \emph{chord} leads from $x$ to
+$x\pm\alpha$, with probability $\frac12$ each, and has the gain $G(x,\alpha)\ge0$; a \emph{drift} leads from $x$ to $x-\beta$ and has the gain
+$H(x,\beta)\ge0$. Here $0\ne\alpha\in\mathcal C$, $0\ne\beta\in\mathcal K$, where $\mathcal C=\R\mathcal C$ and $\mathcal K=[0,\infty)\mathcal K$ are closed
+and $\mathcal C$ spans $\R^d$; all positions lie in $D$, and a set of admissible moves is given. $B(x)$ is the supremum, over the finite trees of
+admissible moves that start at $x$, of the expected sum of the gains plus the expected bonus $g:D\to[-\infty,\infty)$ at the end; for the problems of
+\cite{NTV01} this is the Bellman function defined there. We assume that $g$ is upper semicontinuous in $\Omega$, that $B>-\infty$, and that $B$ is locally
+bounded from below in $\Omega$. The infinitesimal gains are continuous functions $f\ge0$ on $\Omega\times\mathcal C$ and $h\ge0$ on
+$\Omega\times\mathcal K$, homogeneous of degree $2$ and $1$ in the second variable, with $G(x,\alpha)\ge f(x,\alpha)-o(|\alpha|^2)$ and
+$H(x,\beta)\ge h(x,\beta)-o(|\beta|)$. For smooth $V$ the reading above of (1.8) is
+\[
+\max\Bigl\{\max_{\alpha\in\mathcal C,\,|\alpha|=1}\bigl[\tfrac12D^2V\alpha\cdot\alpha+f(x,\alpha)\bigr],\
+\max_{\beta\in\mathcal K,\,|\beta|=1}\bigl[-\nabla V\cdot\beta+h(x,\beta)\bigr]\Bigr\}=0
+\tag{E}
+\]
+(a normed Bellman equation, cf.\ \cite[Ch.~6]{Kry}). A continuous $V$ is a viscosity \emph{supersolution} (\emph{subsolution}) of (E) if at every $x_0$ the
+left side of (E), written for $\phi$, is $\le0$ ($\ge0$) whenever $\phi\in C^2$ touches $V$ at $x_0$ from below (from above); a \emph{solution} is both. A move from $x\in\Omega$ is \emph{internal} if the open segments from $x$ to its end points lie in
+$\Omega$; if $D$ is convex, all moves from points of $\Omega$ are internal. The gain of an internal move is \emph{additive} if
+$G(x,\alpha)\le\int_{-1}^1(1-|t|)f(x+t\alpha,\alpha)\,dt$, respectively $H(x,\beta)\le\int_0^1h(x-t\beta,\beta)\,dt$. We say that $V:D\to\R$, continuous in
+$\Omega$, \emph{solves} (P) if (P1) $V\ge g$; (P2) $V$ is a viscosity supersolution of (E) in $\Omega$ and a viscosity solution in
+$\{x\in\Omega:V(x)>g(x)\}$; (P3) $\liminf_{s\uparrow1}V(x+s(y-x))\ge V(y)$ if an internal move leads from $x\in\Omega$ to $y\in D\setminus\Omega$; (P4) the
+discrete main inequality, that is $V(x)\ge\frac12(V(x+\alpha)+V(x-\alpha))+G(x,\alpha)$, respectively $V(x)\ge V(x-\beta)+H(x,\beta)$, holds for the
+admissible moves that start in $D\setminus\Omega$, if there are any. (For convex $D$, additive gains, and $V$ and gains that are
+continuous on $D$, (P3) and (P4) follow from (P2).)
+
+\smallskip\noindent\textbf{Theorem 1.} \emph{Let the admissible moves from points of $\Omega$ be exactly the internal ones, and let their gains be
+additive. Then $B$ is finite on $D$ and locally bounded in $\Omega$ if and only if \textup{(P)} has a solution. In this case $B$ solves \textup{(P)}, and
+$B\le V$ for every $V:D\to\R$, continuous in $\Omega$, that satisfies \textup{(P1)}, \textup{(P3)}, \textup{(P4)} and is a viscosity supersolution of
+\textup{(E)} in $\Omega$. So for every $m:D\to\R$ that is locally bounded from above in $\Omega$, the estimate $B\le m$ holds if and only if
+\textup{(P)} has a solution $V\le m$. If $\mathcal C=\R^d$, then at almost every point of $\{x\in\Omega:B(x)>g(x)\}$ the function $B$ has a second order
+Taylor expansion and satisfies \textup{(E)} literally.}
+
+\smallskip\noindent\textbf{Theorem 2.} \emph{Neither hypothesis of Theorem~1 can be omitted.} In (a)--(c) all chords with positions in $D$ are admissible,
+$\mathcal C=\R^d$, $\mathcal K=\{0\}$ and $f=0$; in (a) and (b) $G=0$.
+
+(a) \emph{Long chords: a solution does not give the estimate.} Let $\sqrt2\log2<\varepsilon<1$, $D=\{x_1^2\le x_2<x_1^2+\varepsilon^2\}$, $g=e^{x_1}$ for
+$x_2=x_1^2$ and $g=-\infty$ elsewhere. So $B(x)=\sup\langle e^\varphi\rangle$ over the dyadic step functions $\varphi$ with
+$(\langle\varphi\rangle,\langle\varphi^2\rangle)=x$ and $\langle\varphi^2\rangle_J-\langle\varphi\rangle_J^2<\varepsilon^2$ for all dyadic $J$. The function
+$b_\varepsilon(x)=\frac{1-r}{1-\varepsilon}e^{x_1+r-\varepsilon}$, $r=(\varepsilon^2-x_2+x_1^2)^{1/2}$, solves (P) and is smooth in $\Omega$, but
+$B(a,3a^2)=\infty$ for $\log2\le a<\varepsilon/\sqrt2$.
+
+(b) \emph{Long chords: $B$ is finite, but not a solution.} Let $D$ be the comb $O\cup Q\cup T$ with $O=\{2\le|x_1|\le3,\ 0\le x_2\le1\}$,
+$Q=\{|x_1|\le\frac12,\ 0\le x_2<1\}$, $T=\{|x_1|\le3,\ 1\le x_2\le2\}$, and let $g=-|x|^2$ on $O$, $g=-20$ on $D\setminus O$. Then $-20\le B\le-4$ and
+$B(x)\le-4-x_2^2-(1-x_2)^2|x_1|$ on $Q$, with equality for $x_1=0$. So $B$ is not a viscosity subsolution at the points $(0,y)$, $0<y<1$, while (P) has
+the solution $-4-x_2^2$.
+
+(c) \emph{Gains that are not additive.} Let $D=[-1,1]$, $g=0$. If $G(x,\alpha)=\alpha^4(1-|x|)^{-4}$ for $|x|<1$, then $V=1$ solves (P), but $B=\infty$ in
+$(-1,1)$. If $G(x,\alpha)=\alpha^4$, then $0<B(x)\le1-x^2$ in $(-1,1)$, but $B$ does not solve (P).
+
+(d) \emph{A natural example.} Let $\mathbb B(x)=\sup|\{\varphi\ge x\}|$ over the $\varphi$ on $[0,1]$ with mean $0$ and dyadic square function
+$S\varphi\le1$ \cite{NVV}, and $B(x,t)=\mathbb B(x/\sqrt t)$. The interpreted equation is $\frac12B_{xx}=B_t$. In no non-empty open subset of
+$\{0<x<\sqrt3\,\sqrt t\}$ is $B$ a viscosity solution of it.
+
+\smallskip\noindent\textbf{Theorem 3} (the problems of \cite{NTV01}). (a) \emph{Theorem~2.1 and the two-weight inequality \textup{(3.1)}.} The state
+spaces are not convex and long chords are admissible. Still $B=8(\log x_2-x_1)$, respectively $B=16\sqrt{uv}-4uv$, is a classical solution of the
+equation in $\Omega$, and $V\ge B$ in $\Omega$ for every continuous viscosity supersolution $V\ge0$.
+
+(b) \emph{Carleson embedding \textup{(\S3.3)} and Burkholder's inequality \textup{(\S4.1)}.} Here $D$ is convex, $B$ is finite by the known theorems, and
+Theorem~1 applies. For the Carleson embedding the equation is
+$\max\{\max_{|\alpha|=1}\frac12D^2B\alpha\cdot\alpha,\ \mathbf f^2-\partial B/\partial M\}=0$. This is (3.11) with the gain and the sign of the drift
+restored; whether it is necessary was left open in \cite[p.~24]{NTV01}. The supersolution $4(F-\mathbf f^2/(1+M))$ of \cite{NTV01}, which is affine in $F$,
+is another solution of (P).
+
+(c) \emph{Inverse H\"older inequality \textup{(\S3.2)}.} Let $c>1$ be the constant in (3.5), and let $a\in(0,1)$, $\lambda\in(1,2)$ be given by
+$(1-a)e^a=\frac1c=\lambda(2-\lambda)$. Then $1<\frac{\log2}{\log\lambda}<\frac1a$. If $\frac{\log2}{\log\lambda}<p<\frac1a$, there is a continuous function
+$V$ on the domain $\Omega_c=\{1\le x_1e^{-x_2}\le c\}$ of \cite{NTV01} that is $C^\infty$ and solves the equation where $x_1e^{-x_2}>1$, equals $x_1^p$ where
+$x_1e^{-x_2}=1$, and satisfies the required bounds $x_1^p\le V\le Kx_1^p$. But the supremum of $\langle w^p\rangle$ that defines the Bellman function is
+infinite at some interior points of $\Omega_c$. (Without the upper boundary, $V$ solves (P); on $\Omega_c$, (P4) fails there.)
+
+% The Remark and the outlines of the proofs of Theorems 2 and 3 below can be deleted without other changes, if the section has to fit on two pages.
+\smallskip\noindent\emph{Remark.} The equation sees only the internal moves and the additive part of their gains. If all internal moves are admissible and
+$g$ is finite on $D$ and locally bounded from below in $\Omega$, apply Theorem~1 to the Bellman function $B_0\le B$ of the problem in which only the
+internal moves start from points of $\Omega$, with gains cut off at the integrals above: whenever $B$ is finite and locally bounded, (P) is solvable, with
+the least solution $B_0$. But a solution $V$ gives only $B_0\le V$.
+
+\smallskip\noindent\emph{Proof in brief.} \emph{Theorem 1.} (i) A viscosity supersolution $V$ can be restricted to lines: penalizing the orthogonal
+directions, one sees that $t\mapsto V(x+t\alpha)+P(t)$, $P''(t)=2f(x+t\alpha,\alpha)$, is concave if $[x-\alpha,x+\alpha]\subset\Omega$; for drifts there is an
+analogous monotonicity. With additivity and (P3) this gives the discrete main inequality for all internal moves, and induction over the tree gives
+$B\le V$. (ii) Let $B$ be finite and locally bounded. By its main inequality $B$ is locally Lipschitz in $\Omega$, has property (P3) and is a
+supersolution. Suppose that $\phi\in C^2$, $\phi>B$ near $x_0$ except at $x_0$, $\phi(x_0)=B(x_0)>g(x_0)$, and the left side of (E) for $\phi$ is negative
+at $x_0$. For small $\eta>0$ the function $v=\min(B,\phi-\eta)$ near $x_0$, $v=B$ elsewhere, is again a supersolution with (P1), (P3), (P4). By (i) it
+satisfies the main inequality also for the \emph{long} moves that start near $x_0$, and $B\le v$; but $v(x_0)=B(x_0)-\eta$.
+
+\emph{Theorem 2.} (a) $D^2b_\varepsilon\alpha\cdot\alpha=-\kappa(\alpha_2-2(x_1+r)\alpha_1)^2$ with $\kappa>0$. The function $\varphi=ka$ on
+$[2^{-k-1},2^{-k})$, truncated at a level $n$ without changing the averages, has positions with $x_2-x_1^2\in\{0,2a^2\}$, and
+$\langle e^\varphi\rangle\ge n/2$. (b) If a chord from $x\in Q$ has an end outside $Q$, then both ends are in $O$ and $|\alpha_1|\ge2+|x_1|$, or
+$|\alpha_2|\ge1-x_2$; use the concave majorants $-|x|^2$, $-4-x_2^2$ of $g$. (d) Near $(x_0,1)$ a solution would be $\mathbb B=q_1\Phi+q_0$ with
+$q_1>0$, $\Phi(x)=\int_x^\infty e^{-y^2/2}dy$; but $\Phi$ violates the discrete inequality for small steps if $0<x_0<\sqrt3$ \cite[\S2.6]{NVV}.
+
+\emph{Theorem 3.} (a) Restrict $V$ to the line through $x$ with direction $(1,x_2)$, up to the curve $x_2=e^{x_1}$. For (3.1) replace $V$ by
+$\inf_{\lambda>0}V(\lambda u,v/\lambda)=w(\sqrt{uv})$; chords in the directions $(u,v)$ and $(u,-v)$ show that $w(s)+4s^2$ is concave on $(0,1)$ with
+slope at least $16$. (c) Choose $c'>c$ with $p<1/a'$, $(1-a')e^{a'}=1/c'$, and put
+$V=\frac{e^{-pa'}}{1-pa'}(1+p\sigma)e^{p(x_2-\sigma)}$, where $\sigma\in[-a',0)$ solves $c'(1+\sigma)e^{-\sigma}=x_1e^{-x_2}$. The weights $w=\mu^k$ on
+$[2^{-k-1},2^{-k})$, $1<\mu<\lambda$, $\mu^p\ge2$, truncated as before, satisfy (3.5) with the constant $1/(\mu(2-\mu))<c$, and
+$\langle w^p\rangle\ge n/2$. Full proofs: \texttt{targets/bellman-equation-solvability/constructor\_A.md}.
+
+\smallskip\noindent\emph{Credits.} The method of Theorem~1 is standard in the theory of viscosity solutions \cite{CIL}; without gains, and on convex
+domains, the theorem is close to results on convex envelopes in \cite{Obe,OR}. In Theorem~2(a), $b_\varepsilon$ and $\sqrt2\log2$ are due to Slavin and
+Vasyunin \cite{SV}. The formulas for $B$ in Theorem~3(a) are from \cite[\S2.3.5]{NTV01} and \cite{VV}. In Theorem~3(c), $V$ is Vasyunin's Bellman function
+\cite[Theorem~$2_\infty$]{Vas} for weights that satisfy (3.5) with the constant $c'$ on \emph{all} intervals.
+
+\smallskip\noindent\emph{Open:} for which non-convex state spaces does the equation characterize the dyadic Bellman function, and in which classes is
+the solution of (P) unique?

@@ -1,0 +1,14 @@
+exact
+   f=0.930 M=0.903: half lambda_max=  2.26e-26  half lambda_min=   -24.1  f^2-B_M=  -0.04705  max=2.26e-26
+   f=0.102 M=0.126: half lambda_max=  2.12e-32  half lambda_min=   -3.58  f^2-B_M=  -0.02236  max=2.12e-32
+   f=0.819 M=0.712: half lambda_max=  1.09e-27  half lambda_min=   -6.82  f^2-B_M=   -0.1681  max=1.09e-27
+   f=0.666 M=0.327: half lambda_max=  6.51e-29  half lambda_min=   -4.24  f^2-B_M=   -0.4581  max=6.51e-29
+   f=0.607 M=0.596: half lambda_max=  5.21e-29  half lambda_min=   -3.61  f^2-B_M=     -0.18  max=5.21e-29
+   f=0.585 M=0.193: half lambda_max=  5.75e-30  half lambda_min=    -4.2  f^2-B_M=   -0.5459  max=5.75e-30
+4(F-f^2/(1+M))
+   f=0.446 M=0.404: half lambda_max=  1.33e-29  half lambda_min=   -3.14  f^2-B_M=   -0.2048  max=1.33e-29
+   f=0.715 M=0.945: half lambda_max=  6.47e-30  half lambda_min=   -2.33  f^2-B_M=  -0.02915  max=6.47e-30
+   f=0.923 M=0.540: half lambda_max=   2.9e-29  half lambda_min=   -3.53  f^2-B_M=    -0.586  max=2.9e-29
+   f=0.459 M=0.291: half lambda_max=  2.09e-29  half lambda_min=   -3.49  f^2-B_M=    -0.295  max=2.09e-29
+   f=0.083 M=0.075: half lambda_max=  1.91e-30  half lambda_min=   -3.74  f^2-B_M=  -0.01699  max=1.91e-30
+   f=0.478 M=0.337: half lambda_max=   1.9e-29  half lambda_min=   -3.37  f^2-B_M=   -0.2827  max=1.9e-29
