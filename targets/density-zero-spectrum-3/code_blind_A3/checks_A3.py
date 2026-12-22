@@ -2,10 +2,11 @@
 """Numerical checks for blind_reconstruction_A3.md (evidence only; no proof uses them).
 
 1  class splitting (3.2): the constant does not depend on R; sum over classes is the identity
-2  class splitting on a function that is only continuous: norms do not depend on the bandwidth,
-   while cutting into pieces of bounded bandwidth gives a growing sum of sup norms
+2  class splitting for bounded chirps: norms do not depend on the bandwidth N, while cutting
+   into pieces of bounded bandwidth gives a sum of sup norms of order sqrt(N)
 3  Lemma S: size of r, measure of {b != 0}
-4  one stage of Theorem A': telescoping identity and size of the new remainder
+4  one stage of Theorem A': telescoping identity (T is small here, so the new remainder is
+   not small; the size of r is tested in check 3)
 5  Lemma Q: decay of the Fourier coefficients of G and H, uniformly in M and eta
 """
 import numpy as np
@@ -97,57 +98,54 @@ for R in (1, 2, 3, 10, 50, 300):
     k = np.abs(kappa_hat(2 * np.pi * j / R)) / R
     print(f"R={R:4d}  sum|beta_j| = {k.sum():.3f}   sum|beta_j|(1+2pi|j|/R)^4 = {(k * (1 + 2 * np.pi * np.abs(j) / R) ** 4).sum():.1f}")
 
-print("== 2. a function that is only continuous")
+print("== 2. bounded chirps exp(i N t^2/6) on |t| < 3 (frequencies up to N, modulus <= 1)")
 n = 1 << 18
 P = 2 * np.pi * 8
 t = P * (np.arange(n) / n - 0.5)
 xi = 2 * np.pi * np.fft.fftfreq(n, d=P / n)
 env = np.clip(1 - np.abs(t) / 3, 0, None)
-f = env * sum(2.0 ** (-0.25 * k) * np.cos(2.0 ** k * t + k * k) for k in range(0, 13))
-fh = np.fft.fft(f)
-for N in (32, 128, 512, 2048):
-    p = np.fft.ifft(fh * plateau(xi / N, 0.75))
+for N in (32, 128, 512, 1024):
+    p = np.fft.ifft(np.fft.fft(env * np.exp(1j * N * t * t / 6)) * plateau(xi / (4 * N), 0.75))
+    ph = np.fft.fft(p)
     row = []
     for R in (2, 5, 20):
         sup = 0
         tot = np.zeros(n, complex)
         for c in range(R):
             d = np.mod(xi - c + R / 2, R) - R / 2
-            q = np.fft.ifft(np.fft.fft(p) * (kappa(d) if R > 2 else kappa(d) + kappa(d - R) + kappa(d + R)))
+            q = np.fft.ifft(ph * (kappa(d) if R > 2 else kappa(d) + kappa(d - R) + kappa(d + R)))
             sup = max(sup, np.max(np.abs(q)))
             tot += q
-        row.append(f"R={R}: max_c|P_c p|/|p| = {sup / np.max(np.abs(p)):.2f} (sum error {np.max(np.abs(tot - p)):.0e})")
-    ph = np.fft.fft(p)
+        row.append(f"R={R}: {sup / np.max(np.abs(p)):.2f} (sum error {np.max(np.abs(tot - p)):.0e})")
     single = 0.0
-    for m in range(-N - 1, N + 2):
+    lim = N + 60
+    for m in range(-lim, lim + 1):
         idx = np.abs(xi - m) < 1
         z = np.zeros(n, complex)
         z[idx] = ph[idx] * kappa(xi[idx] - m)
         single += np.max(np.abs(np.fft.ifft(z)))
-        if N > 600 and m > -N + 200:
-            single = float("nan")
-            break
-    print(f"N={N:5d} |p|={np.max(np.abs(p)):.2f}  " + "; ".join(row) + f";  unit pieces: sum of sups = {single:.2f}")
+    print(f"N={N:5d} |p|={np.max(np.abs(p)):.2f}  max_c|P_c p|/|p|: " + "; ".join(row)
+          + f";  unit pieces: sum of sups = {single:.1f}, over sqrt N = {single / np.sqrt(N):.2f}")
 
-print("== 3. Lemma S")
-for eta, T, M in ((0.5, 6, 6), (0.2, 10, 10), (0.05, 16, 16)):
+print("== 3. Lemma S: r = (tail of chi) + (V off its peak); measure of {b != 0} counted exactly")
+for eta, T, M in ((0.5, 50, 8), (0.5, 100, 10), (0.5, 200, 14), (0.5, 400, 18), (0.1, 400, 18)):
     eps = eta / (8 * T)
     L = int(np.ceil(2 * np.pi / eps))
     V, _ = kernel(L, M)
     sup_V = float(V(np.array([0.0]))[0])
-    outside = np.linspace(eps, np.pi, 400001)
-    lam = 37.3
-    u = np.linspace(-3 * T, 3 * T, 2000001)
-    x = np.mod(lam * u + np.pi, 2 * np.pi) - np.pi
-    th = zeta(x / eps)
-    ch = np.interp(u, np.linspace(-3 * T, 3 * T, 40001), chi(np.linspace(-3 * T, 3 * T, 40001)))
-    Vv = V(x)
-    b = ch * zeta(u / T) * Vv * th
-    r = ch * Vv - b
-    meas = np.mean((zeta(u / T) > 0) & (th > 0)) * 6 * T
-    print(f"eta={eta} T={T} M={M} L={L}: |V|={sup_V:.0f} <= {2 * np.pi * L * np.sqrt(M):.0f};"
-          f" sup V off the peak = {np.max(V(outside)):.1e} <= {2 * np.pi * L * np.sqrt(M) * 4.0 ** -M:.1e};"
-          f" measure {meas:.3f} <= {eta}; sup|r| = {np.max(np.abs(r)):.1e}")
+    off = float(np.max(V(np.concatenate([np.linspace(eps, 40 * eps, 200001), np.linspace(40 * eps, np.pi, 200001)]))))
+    s_ = np.linspace(T, 6 * T, 20001)
+    tail = float(np.max(np.abs(chi(s_)) * (1 - zeta(s_ / T)))) * sup_V
+    peak = float(np.max(np.abs(chi(np.linspace(0, 5, 501))))) * off
+    worst = 0.0
+    for lam in (1.0, 1.7, 37.3, 1000.1):
+        kk = np.arange(-int(3 * T * lam / (2 * np.pi)) - 2, int(3 * T * lam / (2 * np.pi)) + 3)
+        lo = np.maximum((2 * np.pi * kk - 2 * eps) / lam, -2 * T)
+        hi = np.minimum((2 * np.pi * kk + 2 * eps) / lam, 2 * T)
+        worst = max(worst, float(np.sum(np.clip(hi - lo, 0, None))))
+    print(f"eta={eta} T={T} M={M} L={L}: |V|={sup_V:.1e} <= {2 * np.pi * L * np.sqrt(M):.1e}; "
+          f"V off the peak {off:.1e} <= {2 * np.pi * L * np.sqrt(M) * 4.0 ** -M:.1e}; "
+          f"measure {worst:.3f} <= {eta}; sup|r| <= {tail:.1e} + {peak:.1e}")
 
 print("== 4. one stage of Theorem A' (R = 3 classes, |j| <= J)")
 nn = 1 << 21
@@ -197,13 +195,13 @@ y = np.linspace(1, 900, 3000)
 bh = np.abs(beta_hat(y))
 ok = bh > 1e-14
 print(f"sup |beta^(x)| exp(2 c0 sqrt x) for x in [1,900] above rounding: {np.max((bh * np.exp(2 * c0 * np.sqrt(y)))[ok]):.2f}")
-for M in (2, 4, 8, 12, 16, 20):
-    for eta in (1.0, 0.1):
+for M, eta in ((2, 1.0), (2, 0.1), (4, 1.0), (4, 0.1), (8, 1.0), (8, 0.1), (10, 1.0)):
+    for eta in (eta,):
         T = 9.0 * M * M
         eps = eta / (8 * T)
         L = int(np.ceil(2 * np.pi / eps))
         V, n = kernel(L, M)
-        n = min(max(n, 1 << 20), 1 << 23)
+        n = max(n, 1 << 20)
         x = 2 * np.pi * np.arange(n) / n
         x = np.where(x > np.pi, x - 2 * np.pi, x)
         Vv = V(x)
@@ -216,6 +214,6 @@ for M in (2, 4, 8, 12, 16, 20):
         sel = Gn > 1e-13
         qG = np.max((Gn * w)[sel])
         selH = Hn > 1e-15 * max(1, np.max(H))
-        qH = np.max((Hn * np.exp(M / 2 + (c0 / 2) * np.sqrt(eps * k)) / L)[selH])
+        qH = np.max((Hn * np.exp(M / 2 + (c0 / 2) * np.sqrt(eps * k)) / L)[selH]) if selH.any() else float("nan")
         print(f"M={M:2d} eta={eta:4.1f} L={L:7d} sup|G_n|={np.max(Gn):.2f}  C_G={qG:.2e}  sup H={np.max(H):.1e} "
               f"bound {2 * np.pi * L * np.sqrt(M) * 4.0 ** -M:.1e}  C_H={qH:.2e}")

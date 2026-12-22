@@ -1,0 +1,6 @@
+k=5 n=8: plane graphs read 440564; with a marked face, up to isomorphism: 0; patterns of flat angles 0; labellings with possible angles 0; also with possible lengths 0; systems 0
+k=5 n=9: plane graphs read 6384634; with a marked face, up to isomorphism: 1; patterns of flat angles 1; labellings with possible angles 4; also with possible lengths 4; systems 4
+   1 x angles: (0,0,0,0,2)=180 (0,0,0,3,0)=360 (0,1,1,0,1)=360 (0,3,0,0,0)=360 (1,0,0,0,0)=60 (1,0,2,0,0)=360 (1,1,0,0,0)=180  sides: s1=s2 s1=s5 s2=s5 s3=s4
+   1 x angles: (0,0,0,0,3)=360 (0,0,3,0,0)=360 (0,1,0,1,1)=360 (0,2,0,0,0)=180 (1,0,0,0,0)=60 (1,0,0,0,1)=180 (1,0,0,2,0)=360  sides: s1=s4 s1=s5 s2=s3 s4=s5
+   1 x angles: (0,0,0,0,3)=360 (0,1,0,0,1)=180 (0,1,1,1,0)=360 (1,0,0,0,0)=60 (1,0,0,0,1)=180 (1,0,1,1,0)=360  sides: s1=s2 s1=s3 s1=s4 s1=s5 s2=s3 s2=s4 s2=s5 s3=s4 s3=s5 s4=s5
+   1 x angles: (0,0,1,1,1)=360 (0,1,0,0,1)=180 (0,3,0,0,0)=360 (1,0,0,0,0)=60 (1,0,1,1,0)=360 (1,1,0,0,0)=180  sides: s1=s2 s1=s3 s1=s4 s1=s5 s2=s3 s2=s4 s2=s5 s3=s4 s3=s5 s4=s5

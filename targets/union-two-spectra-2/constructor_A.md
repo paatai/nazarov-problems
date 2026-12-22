@@ -39,6 +39,11 @@ by a monomial z^a, a ∈ ℤⁿ; so it holds for spectra in a Hamming ball of ra
 **Theorem 4 (one sequence, all levels).** Let N_{j+1} ≥ (2D+2)N_j for all j and log(N_{j+1}/N_j)/j^d → ∞ (for example N_j = 2^{4^j} when D = 1).
 Then for every m ∈ (0,1] there is F(m) = F_{N,d,D}(m) < ∞ with C(E,Λ) ≤ F(m) for all s ∈ ℤ, all Λ ⊂ s + Σ_{d,D}(N) and all E with μ(E) ≥ m.
 
+**Proposition 7 (quantitative form of Theorem 4).** Let N_{j+1} ≥ (2D+2)N_j and log(N_{j+1}/N_j) ≥ κ_0j^{d+κ} for all j, with κ_0, κ > 0. There are C, c > 0,
+depending only on d, D, κ_0, κ, such that for all s ∈ ℤ and all f with spec f ⊂ s + Σ_{d,D}(N) and ‖f‖ = 1
+μ{|f| ≤ e^{−t}} ≤ C exp(−c t^{κ/(d+κ)}) for all t ≥ 0. Consequently C(E,Λ) ≤ (2/m)exp(C′log^{(d+κ)/κ}(C′/m)) for Λ ⊂ s+Σ_{d,D}(N), μ(E) ≥ m, and
+sup_f∫log^p(1+1/|f|)dμ < ∞ for every p > 0 (over the same f). For d ≥ 2 these sets satisfy R(Σ_{d,D}(N)) = ∞.
+
 **Corollary 5.** There are Λ_1, Λ_2 ⊂ ℕ with R(Λ_1) = R(Λ_2) = 1, Λ_2 lacunary (ratio ≥ 10), such that
 (i) for all R′, K, J the union Λ_1 ∪ Λ_2 has no partition as in Theorem 1(a), no anchoring map (in either direction) with multiplicity ≤ K, and is not
 contained in J translates of any G with R(G) ≤ R′; so Theorems 1.2, 1.3 and Lemma 5.1 of `paper/zygmund-union` with clusters of bounded R do not apply;
@@ -53,8 +58,9 @@ distance; both conditions are necessary.)
 
 ## 2. Claim ledger
 - Theorem 1 (a), (b), (c): [proved].
-- Theorem 2: [proved]. Theorem 3: [proved]. Theorem 4: [proved].
+- Theorem 2: [proved]. Theorem 3: [proved]. Theorem 4: [proved]. Proposition 7: [proved].
 - Corollaries 5, 6: [proved].
+- Remark after Proposition 7 (Λ(p) property of Σ_{d,D}(N)): [proved, classical; uses Weissler's hypercontractivity theorem].
 - Numerical check (`code_A/smallball_check.py`, output `smallball_check.txt`): P(|f| ≤ 0.1) for quadratic chaos on incidence graphs of projective planes of
   orders 2, 3, 5, 7 with random and adversarially adjusted coefficients stays near 0.02, no trend with the degree: [numerical], evidence only; not used in
   any proof.
@@ -229,12 +235,28 @@ the argument of Lemma C, P(‖W‖ ≤ λ) ≤ 2P(|⟨W,g⟩| ≤ 2λ), where �
 P(A(g)² ≤ t) ≤ et. By (T1), given g, μ{|⟨W,g⟩| ≤ 2λ} ≤ 14(2λ/A(g))^{1/(M−1)} if M ≥ 2 (if M = 1, |⟨W,g⟩| = A(g)). Taking t = λ, P(‖W‖ ≤ λ) ≤ 2eλ + 28(2λ^{1/2})^{1/M}
 ≤ C_1λ^{1/(2M)} for 0 < λ ≤ 1 with an absolute constant C_1 (trivial if 2λ^{1/2} > 1). So P(V ≤ δ) ≤ C_1δ^{1/(4M)}.
 
-*Step 3 (choice of J).* μ{|f| ≤ ε} ≤ P(|G| ≤ 2ε) + P(|f−G| > ε) ≤ C_1δ^{1/(4M)} + C(2ε/δ^{1/2})^c + (2πdDρ_J)²ε^{−2}. Put δ = (m/(6C_1))^{4M} and
-ε = ½δ^{1/2}(m/(6C))^{1/c}; then the first two terms are at most m/6 each, and log(1/ε) ≤ C_2(2DJ)^d log(C_2/m) with C_2 = C_2(d,D). The third term is at
+*Step 3 (choice of J).* Let M_J = (2DJ)^d ≥ M; for δ ≤ 1, δ^{1/(4M)} ≤ δ^{1/(4M_J)}. So
+μ{|f| ≤ ε} ≤ P(|G| ≤ 2ε) + P(|f−G| > ε) ≤ C_1δ^{1/(4M_J)} + C(2ε/δ^{1/2})^c + (2πdDρ_J)²ε^{−2}. Put δ = (m/(6C_1))^{4M_J} and
+ε = ½δ^{1/2}(m/(6C))^{1/c} (C ≥ 1); these depend only on d, D, m and J, not on f. The first two terms are at most m/6 each, and
+log(1/ε) ≤ C_2(2DJ)^d log(C_2/m) with C_2 = C_2(d,D). The third term is at
 most m/6 if ρ_J ≤ ε(m/6)^{1/2}/(2πdD). Since log(1/ρ_J) ≥ ω(J−1)(J−1)^d − log 2 and ω(J−1) → ∞, this holds for J = J(m) large, depending
 only on N, d, D, m. With this J, μ{|f| ≤ ε} ≤ m/2 where ε = ε(N,d,D,m) > 0, so C(E,Λ) ≤ 2/(mε²) for μ(E) ≥ m; infinite spectra by approximation. ∎
 
 *Remark.* The estimate is uniform in Λ ⊂ Σ_{d,D}(N) but not in N. For N_j = 2^{4^j} and D = 1 the hypotheses hold for every d.
+
+*Proof of Proposition 7.* We use the three-term bound of Step 3 with the present J but with δ = ε = e^{−t}, t ≥ log 4 (so 2ε^{1/2} ≤ 1). By Step 1,
+ρ_J ≤ 2max_{j≥J−1}N_j/N_{j+1} ≤ 2exp(−κ_0(J−1)^{d+κ}). For J = 1 + ⌈((2t+1)/κ_0)^{1/(d+κ)}⌉ ≥ 2 this is ≤ e^{−2t}, and J ≤ C_4(1+t)^{1/(d+κ)}, so
+4M_J ≤ C_5(1+t)^{d/(d+κ)}. Hence
+μ{|f| ≤ e^{−t}} ≤ C_1exp(−t/(4M_J)) + C(2e^{−t/2})^c + (2πdD)²e^{−2t} ≤ C_6exp(−c_6t^{κ/(d+κ)}) for t ≥ log 4, since t(1+t)^{−d/(d+κ)} ≥ ½t^{κ/(d+κ)}
+for t ≥ 1. All constants depend only on d, D, κ_0, κ; for t < log 4 the bound holds after enlarging the constant. Multiplying by e(−sx) covers
+s ≠ 0, and infinite spectra follow by approximation (μ{|f| < e^{−t}} ≤ liminf μ{|f_M| < e^{−t}} along a subsequence with f_M → f a.e.; then t ↦ t+0).
+The bound for C(E,Λ): for μ(E) ≥ m choose t with C_6exp(−c_6t^{κ/(d+κ)}) = m/2 (or t = 0 if this exceeds 1); then ∫_E|f|² ≥ (m/2)e^{−2t}. The integral bound:
+∫log^p(1+1/|f|)dμ = ∫_0^∞μ{|f| < 1/(e^u−1)} pu^{p−1}du, and 1/(e^u−1) ≤ e^{−(u−1)} for u ≥ 1. ∎
+
+*Remark (Λ(p) property).* If the ratios N_{j+1}/N_j tend to ∞, then Σ_{d,D}(N) is a Λ(p)-set for every p < ∞ (classical): for p = 2s and ratios
+> 2sD+1, (∗) with B = sD shows that ‖f‖_p = ‖f̃‖_p on 𝕋ⁿ, and ‖f̃‖_p ≤ (p−1)^{dD/2}‖f̃‖_2 by hypercontractivity of the Poisson semigroup on 𝕋ⁿ (Weissler);
+the finitely many digits before the ratios exceed 2sD+1 split f into boundedly many orthogonal pieces. For d ≥ 2, R(Σ_{d,D}(N)) = ∞, because
+N_1−N_2 = (N_1+N_j)−(N_2+N_j) for all j ≥ 3. So Proposition 7 gives sets that are not Zygmund spectra and satisfy (b)_p and (c)_p of sheet N127 for every p.
 
 ## 10. Proofs of the corollaries
 *Corollary 5.* Let q_1 < q_2 < … be the primes, Γ_i the incidence graph (T4) for q_i, with disjoint vertex sets, and Γ their union, which has no
@@ -260,16 +282,22 @@ pieces with bounded R and bounded interaction, by Theorem 1. A proof has to use 
 splitting; for Σ_{d,D}(N) the proof of Theorem 2 uses the independence of the digits.
 3. NOTE_below_half.md, Section 4, sketched the cube model of two dissociate spectra Λ_1 = {e_1,…,e_r}, Λ_2 = {e_j + e_{r+t(j)}}. This is contained in Theorem 2
 (d = 2, D = 1), and, for integers with fast growth, in Theorems 3 and 4; no hypothesis on the map t is needed.
-4. Open: the full question for μ(E) ≤ 1/2; Theorem 3 for a fixed ratio Q and all m (does C(E,Λ) stay bounded for μ(E) ≥ m, Λ ⊂ Σ_{2,1}(10^j)?);
+4. The reverse status audit proposed two tests. For the test case of the paper (a Sidon set A and a displaced copy {a + i(a)}), the instances with A and all
+i(a) taken from one sequence N with fast growth lie in Σ_{2,2}(N) and are covered by Theorems 3 and 4; arbitrary A and i stay open. For the cube model with
+pairs of points at small relative Hamming distance, Corollary 6 settles the regime in which all frequencies lie in a Hamming ball of bounded radius.
+5. Open: the full question for μ(E) ≤ 1/2; Theorem 3 for a fixed ratio Q and all m (does C(E,Λ) stay bounded for μ(E) ≥ m, Λ ⊂ Σ_{2,1}(10^j)?);
 unions of a lacunary sequence and an arbitrary Sidon set.
 
 ## 12. Literature and verdict
-- Theorem 1: NEW AS FAR AS WE CAN TELL. That {r_u+r_v : uv ∈ 𝓔} is a Sidon set for a graph without 4-cycles and dissociate r is a standard observation; the use
-for the clustering question is new here.
+- Theorem 1: NEW AS FAR AS WE CAN TELL. That {r_u+r_v : uv ∈ 𝓔} is a Sidon set for a graph without 4-cycles and fast growing r is elementary; its use for the
+clustering question is new here.
 - Theorem 2: NEW AS FAR AS WE CAN TELL in this form; the method (decoupling, Cauchy–Schwarz, conditioning on blocks, Esseen's inequality) is standard, for
 instance in the work of Costello, Tao and Vu on random symmetric matrices, and experts may know the statement. For log-concave measures the analogue is the
 inequality of Carbery and Wright (Math. Res. Lett. 8 (2001)) and Nazarov, Sodin and Volberg (Algebra i Analiz 14 (2002)); a uniform measure on a product of
-circles is not log-concave. Dimension-free Remez inequalities on the polytorus of Slote, Volberg and Zhang (arXiv:2305.10828) compare sup norms over
+circles is not log-concave. Glazer and Mikulincer (arXiv:2108.04268) prove dimension-free variance bounds for polynomials under product measures on ℝⁿ and
+small-ball bounds for log-concave product measures; recent work on the polynomial Littlewood–Offord problem (Grebennikov, arXiv:2610.08708) bounds
+P(|F| ≤ γ) for multilinear F in Rademacher variables by the number of disjoint large top-degree monomials, which says nothing for few monomials. None of these
+gives Theorem 2. Dimension-free Remez inequalities on the polytorus of Slote, Volberg and Zhang (arXiv:2305.10828) compare sup norms over
 product sets, a different statement. The cube estimate in sheet N127 (6b) requires pairwise Hamming distance ≥ κr and does not cover Theorem 2.
 - Theorems 3, 4: NEW AS FAR AS WE CAN TELL. Replacing e(N_jx) by independent phases is classical; it is used in sheet N127 (6a). The finiteness of C(E,Λ) for
 each fixed E is covered by Mikheev's theorem when Λ is a Λ(4)-set; the new point is a bound that depends on E only through μ(E), without a hypothesis on R(Λ).

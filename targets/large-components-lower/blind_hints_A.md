@@ -11,3 +11,5 @@ Statements of the key lemmas for `blind_statements_A.md`, without proofs.
 5. **Separation.** If $E_\pm\subset\{\pm f>0\}$ are connected, a component $\Gamma$ of $\{f=0\}$ separates them. If both have diameter at least $s$, so has $\Gamma$. If $E_+$ is a closed curve that surrounds $E_-$ inside a disc, then $\Gamma$ lies in this disc and has at least the diameter of $E_-$.
 6. **Four arms.** Surround $B(x,r)$ by $m=\lceil2\pi(K+1)\rceil$ discs $\bar B(z_i,Kr)$ with $d(x,z_i)=(K+1)r$, $d(z_i,z_{i+1})\le r$, and glue neighbouring crossings.
 7. **Proposition 5.** Shift $f_n$ by a multiple of $P_n(\cos d(y,\cdot))$; Gaussian correlation inequality for the event that $f_n$ is bounded on two circles.
+8. **Theorem 3 (d).** Use the separating components of diameter at least $2r$ in $cr^{-2}$ disjoint discs, and cut one arc from each of them.
+9. **Proposition 6.** One variable of each chaos kernel; average the projections $P_M^z$ over $z$ (for (b) only over the rotations about $o$) and use that they become multiples of the identity on each order $m$.

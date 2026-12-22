@@ -28,7 +28,7 @@ def build(z,M):                              # list of the operators K_l * 4^-M 
         ops.append(np.where(same,4.**k*Nn/np.where(same,dx,1),0)/n)
         dif.append(np.where(same,dx,0))
     return ops[::-1],dif[::-1],logD
-for M in range(1,7):
+for M in range(1,int(sys.argv[2])+1 if len(sys.argv)>2 else 6):
     z=[np.tile(z0,(4**k,1,1)) for k in range(M)]
     for it in range(60):
         ops,dif,logD=build(z,M); err=0; rs=np.zeros(4**M); cs=np.zeros(4**M)

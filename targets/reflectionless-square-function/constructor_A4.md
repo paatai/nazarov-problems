@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # N052(a) for 4/3 <= s < 3/2: reduction to a positivity statement for a kernel with a scale-dependent exponent
 
-Constructor A, fourth part. Started Tuesday 22 December 2026, 05:55 PT; this version 07:45 PT. Supplement to `constructor_A.md` (= [A]; "[A, 4.5]" means Section 4.5 there; its audited text has md5 5b7bfee3ee863cacacdef634796fd4ee). Notation of [A].
+Constructor A, fourth part. Started Tuesday 22 December 2026, 05:55 PT; this version 08:10 PT. Supplement to `constructor_A.md` (= [A]; "[A, 4.5]" means Section 4.5 there; its audited text has md5 5b7bfee3ee863cacacdef634796fd4ee). Notation of [A].
 
 **Status: CONDITIONAL.** Theorem A4.1 (Section 1) is proved: if there is a "running system" (W,Ψ) with the positivity property (RF) for (s,d), then every nice reflectionless measure for the s-Riesz transform in R^d is zero, for 1<s<3/2. (RF) is a statement about explicit quadratic forms, without measures. It is NOT proved, and we do not know whether it is true. Section 3 shows that the choice of Ψ which gives [A, Theorem 4] for homogeneous W never satisfies (P1) for a running W; the numerical search over other Ψ (Section 4) is inconclusive. So N052(a) for s in [4/3+η_d,3/2) is NOT claimed.
 This replaces the conditional Proposition 10.1 of [A], whose hypothesis (RP) is harder to test.
@@ -28,7 +28,7 @@ and for ρ bounded with compact support 𝒬_x(ρ)=∬𝒦(y-x,z-x)ρ(y)ρ(z)dyd
 **(RF) for (s,d).** There are κ_1, κ_2, W, Ψ as above and 0<a_0<b_0 with
 
 (P1) 𝒬_0(ρ)>=0 for all real ρ in C_c^∞(R^d);
-(P2) for every φ in C_c^∞((a_0,b_0)) and every spherical harmonic Y, of degree l, with ∫_0^∞φ(t)t dt=0 if l is even, there is c(φ,Y)>0 such that for all real ρ in C_c^∞(R^d)
+(P2) for every φ in C_c^∞((a_0,b_0)) with ∫_0^∞φ(t)t dt=0 and every spherical harmonic Y there is c(φ,Y)>0 such that for all real ρ in C_c^∞(R^d)
 
     𝒬_0(ρ) >= c(φ,Y) ∫_1^2 | ∫φ(|y|/r)Y(y/|y|)ρ(y)dy |^2 dr/r.
 
@@ -37,7 +37,7 @@ By translation 𝒬_x satisfies the same with y-x in place of y.
 **Theorem A4.1.** Let d>=3, 1<s<3/2, and suppose (RF) for (s,d). Then every nice reflectionless measure for the s-Riesz transform in R^d is zero.
 
 *Remarks.* 1. For s<4/3 this is [A, Theorem 1]. New range: 4/3<=s<3/2 (for s<4/3+η_d the conclusion is known by [A, Theorem 5]).
-2. The conditions on φ in (P2) are necessary: 2-planes through 0 must be null for 𝒬_0, because for a 2-plane L the field K_W*H^2|_L vanishes on L (symmetry), and the null part of 𝒦 integrates to 0 against (H^2|_L)^3. For even l the function φ(|y|)Y has integral ∫φ t dt∫_{L∩S}Y over L, for odd l it is 0.
+2. The moment condition in (P2) cannot be dropped for even degrees: 2-planes through 0 must be null for 𝒬_0, because for a 2-plane L the field K_W*H^2|_L vanishes on L (symmetry), and the null part of 𝒦 integrates to 0 against (H^2|_L)^3; for even l the function φ(|y|)Y has the integral ∫φ t dt∫_{L∩S}Y over L. For odd l planes do not require it, but the weaker (P2) stated here is enough for the theorem (see 2.4). It allows that all measures |y|^{2-d}g(y/|y|)dy are null, which is what the solutions of 4.3 do.
 3. It is enough to have (P1), (P2) for ρ>=0.
 4. If (RF) holds for (s,d'), it holds for (s,d), 3<=d<d', with the same W and Ψ: for ρ in C_c^∞(R^d) apply it to the functions ρ(y')ζ_h(y'') on R^{d'}, ζ_h an approximate identity in the additional variables, and let h->0 (𝒦 is locally integrable with respect to the 3-dimensional products because s+κ_1<3 and s+1<3). So one system in a large dimension serves all smaller dimensions.
 
@@ -80,9 +80,9 @@ where g_r*ν(x)=∫g_r(y-x)dν(y) up to the sign of Y, which does not matter. Th
 
     ∫φ(|y-x|)Y((y-x)/|y-x|)dμ(y)=0     for every x in supp μ.      (2.3)
 
-Apply this to the measures μ_λ(F)=λ^{-s}μ(λF), which are 1-nice and reflectionless: (2.3) holds for φ(./λ), λ>0. Every function φ_1 in C_c^∞(0,∞) (with ∫φ_1t dt=0 if l is even) is a finite sum of such functions: use a partition of unity on the logarithmic scale and correct the moments of adjacent pieces. So (2.3) holds for all φ in C_c^∞(0,∞), and for even l with ∫φt dt=0.
+Apply this to the measures μ_λ(F)=λ^{-s}μ(λF), which are 1-nice and reflectionless: (2.3) holds for φ(./λ), λ>0. Every φ_1 in C_c^∞(0,∞) with ∫φ_1t dt=0 is a finite sum of functions φ(./λ), λ>0, with φ as in (P2): take a smooth partition of unity on the logarithmic scale into pieces so short that two adjacent ones fit into (a_0,b_0) after dilation, and correct the moments of adjacent pieces. So (2.3) holds for all φ in C_c^∞(0,∞) with ∫φt dt=0 and all Y.
 
-**2.4. Conclusion.** Let x in supp μ. For odd l the functional φ->∫φ(|y-x|)Y dμ is 0; hence μ is symmetric about x (outside x). For even l it vanishes on the kernel of φ->∫φt dt, so it is a multiple of this functional, and is multiplied by λ^2 when φ is replaced by φ(./λ). By the Stone–Weierstrass argument of [A, 5.1] μ(x+λF)=λ^2μ(x+F) for all x in supp μ, λ>0 and Borel sets F in R^d\{0}. As in [A, 5.1] with σ=2, either μ=aδ_{x_0} or μ=cH^2|_L with a 2-plane L, or μ=0. A nice measure has no atoms, and cH^2|_L is nice only for c=0, because s<2. So μ=0. QED
+**2.4. Conclusion.** Let x in supp μ. For every Y the functional φ->∫φ(|y-x|)Y((y-x)/|y-x|)dμ(y) on C_c^∞(0,∞) vanishes on the kernel of φ->∫φt dt, so it is a multiple of this functional, and is multiplied by λ^2 when φ is replaced by φ(./λ), λ>0. By the Stone–Weierstrass argument of [A, 5.1] μ(x+λF)=λ^2μ(x+F) for all x in supp μ, λ>0 and Borel sets F in R^d\{0}. As in [A, 5.1] with σ=2, either μ=aδ_{x_0} or μ=cH^2|_L with a 2-plane L, or μ=0. A nice measure has no atoms, and cH^2|_L is nice only for c=0, because s<2. So μ=0. QED
 
 ---
 
@@ -116,22 +116,41 @@ Substitute λ=α-β, ξ=(α+β)/2 (Jacobian 1), and take ρ'=ρ̄; since ρ̄^(w
 
 ---
 
-# 4. Necessary conditions and numerical experiments (not proofs)
+# 4. Null measures, necessary conditions and numerical experiments (not proofs)
 
-**4.1. Planes [computation, formal].** Suppose (P1). If P is a 2-plane, then 𝒬_x(P,P)=0 for x in P (Remark 2 in Section 1), so 𝒬_x(P,ρ)=0 for all ρ by the Cauchy–Schwarz inequality for the form 𝒬_x>=0. Write T(ρ_1,ρ_2,ρ_3) for the symmetric trilinear form with T(ρ,ρ,ρ)=∫R^sρ.(K_W*ρ)ρdx. In T(P,P,ρ) only the terms with the centre in supp ρ remain, and R^sP=K_W*P=0 on P; so ∫𝒬_x(P,P)ρ(x)dx=∫R^sP.(K_W*P)ρdx for all ρ. Hence for a plane P at distance t>0 from x
+**4.1. Null planes and null cones [computation, formal].** Suppose (P1). If P is a 2-plane, then 𝒬_x(P,P)=0 for x in P (Remark 2 in Section 1), so 𝒬_x(P,ρ)=0 for all ρ by the Cauchy–Schwarz inequality for the form 𝒬_x>=0. Write T(ρ_1,ρ_2,ρ_3) for the symmetric trilinear form with T(ρ,ρ,ρ)=∫R^sρ.(K_W*ρ)ρdx. In T(P,P,ρ) only the terms with the centre in supp ρ remain, and R^sP=K_W*P=0 on P; so ∫𝒬_x(P,P)ρ(x)dx=∫R^sP.(K_W*P)ρdx for all ρ. Hence for a plane P at distance t>0 from x
 
     𝒬_x(P,P) = R^sP(x).(K_W*P)(x) = 4π^2 t^{3-s}|W(t)|/(s-1)     (d>=3),
 
-for every admissible Ψ: the values of 𝒬_x on planes do not depend on Ψ. For a running W they increase like t^{κ_c-κ_1} for small t and decrease like t^{κ_c-κ_2} for large t, κ_c=2(2-s).
+for every Ψ with (P1): the values of 𝒬_x on planes do not depend on Ψ. For a running W they behave like t^{κ_c-κ_1} for small t (they increase) and like t^{κ_c-κ_2} for large t (they decrease), κ_c=2(2-s).
+If all 2-homogeneous measures |y|^{2-d}g(y/|y|)dy are null for 𝒬_0 (this contains the planes through 0), then, as such measures are superpositions of rays with the density r dr, this means
 
-**4.2. Stacks of parallel planes [numerical, `code_A4/`].** For densities that are invariant under translations by a 2-plane L, that is ρ=∫f(t)H^2|_{L+te}dt with a unit vector e in L^⊥, the form 𝒬_0 becomes a quadratic form ∬q(t_1,t_2)f(t_1)f(t_2)dt_1dt_2 on R. (P1) with null planes through 0 means: q is positive semidefinite, q(-t_1,-t_2)=q(t_1,t_2), q(0,t)=0, q(t,t)=4π^2|t|^{3-s}|W(|t|)|/(s-1), and
+    (4.1)   ∫_0^∞ 𝒦(rω,z) r dr = 0     for all unit vectors ω and all z != 0,
+
+one equation for one function of two variables (Ψ), for every W. For W'(r)=r^{-s-κ} and Ψ(p,u)=p^{-2σ}h(u/p), σ=s+κ/2=2+τ, it becomes, with u=(r^2-2rc+1)^{1/2} and W(u)=-u^{1-s-κ}/(s+κ-1), an equation for one function of one variable:
+
+    (4.2)   ∫_0^∞ (r+r^{1+2τ}) [h(u)-h(r)] dr = -∫_0^∞ { (s-1)r^{-s}(W(u)-W(1)) + (1-rc) r W'(u)/u } dr,     -1<=c<=1.
+
+For κ=κ_c the correction of [A] (h(x)=(1-κ_c/2)(s+κ_c-1)^{-1}x^{1-s-κ_c}) solves it, because then all 2-homogeneous measures are null for [A, Theorem 4]; we checked this numerically (relative error below 10^{-4}).
+
+**4.2. Stacks of parallel planes [numerical, `code_A4/stacks_sdp.py`].** For densities that are invariant under translations by a 2-plane L, that is ρ=∫f(t)H^2|_{L+te}dt with a unit vector e in L^⊥, the form 𝒬_0 becomes a quadratic form ∬q(t_1,t_2)f(t_1)f(t_2)dt_1dt_2 on R. (P1) with null planes through 0 means: q is positive semidefinite, q(-t_1,-t_2)=q(t_1,t_2), q(0,t)=0, q(t,t)=4π^2|t|^{3-s}|W(|t|)|/(s-1), and
 q(t_1,t_2)+q(-t_1,t_2-t_1)+q(-t_2,t_1-t_2)=S(t_1,t_2) for all t_1,t_2, where S(t_1,t_2) is the sum of ½[a(u)b(v)+a(v)b(u)] over the three choices (u,v)=(t_1,t_2), (-t_1,t_2-t_1), (-t_2,t_1-t_2) of the centre, a(t)=2πt|t|^{1-s}/(s-1) and b(t)=2πt|W(|t|)| (the normal components of R^sP and K_W*P). This is a necessary condition for (RF) that does not depend on d.
-For s=1.4 and an exponent running from κ_1=0.4 to κ_2=1.55 (tanh profile) we solved the corresponding semidefinite program for heights in [e^{-6},e^{10}] and [e^{-9},e^{14}] (step 0.4–0.5 in log t, positivity tested on grids 2–3 times finer; q(0,t)=0 is imposed only through q(t,t)->0 as t->0). It is feasible, and the largest λ such that (q(t_i,t_j)/(q(t_i,t_i)q(t_j,t_j))^{1/2})-λI stays positive semidefinite is between 0.46 and 0.49. So stacks of planes give no obstruction to (RF).
+We solved the corresponding semidefinite program for s=1.4 with an exponent running from κ_1=0.4 to κ_2=1.55 and for s=1.45 with 0.3 to 1.5 (tanh profile), for heights in [e^{-6},e^8] to [e^{-9},e^{14}] with step 0.4–0.5 in log t (q(0,t)=0 is imposed only through q(t,t)->0 as t->0). It is feasible: the largest λ such that (q(t_i,t_j)/(q(t_i,t_i)q(t_j,t_j))^{1/2})-λI is positive semidefinite on a finer test grid is between 0.42 and 0.49 (it decreases slowly when the test grid is refined). So stacks of planes give no obstruction to (RF).
 
-**4.3. The full problem [numerical, inconclusive].** We looked for Ψ by semidefinite programming in the variables log|y|, log|y-z| for spherical degrees l<=L, on a window [e^{-T},e^{T}] with κ running from κ_1 to κ_2; for even l the mode |y|^{2-d}Y (a component of the null planes) was projected out. With L=16, T=10 the program was feasible with clear margins for (d,s)=(3,1.35), (3,1.4), (3,1.45), (4,1.4), (4,1.5), (4,1.8), (6,1.45), but not for d=12. The solutions did not survive a finer test: for (d,s)=(3,1.4), checked on the window T=14 with a finer grid, the form was positive for l<=16 but strongly negative for l>=20. Runs with other parametrizations (degrees up to 32 in the program) gave forms that were positive for 2<=l<=64 but negative for l=0,1 (d=3, s=1.4), or no feasible point (d=4, s=1.45). A part of these failures comes from the discretization: near the diagonal y=z the form is positive only if the coefficient of -|y|^{-s-1}W(|y-z|) in Ψ is at least 1-κ_loc/2, κ_loc the local exponent of W at the scale |y-z|. So we cannot say whether (RF) holds for some (s,d).
+**4.3. Homogeneous kernels with null cones [numerical, `code_A4/homogeneous_lp.py`].** For W'(r)=r^{-s-κ} and Ψ(p,u)=p^{-2σ}h(u/p) the form is diagonal in the Mellin variable, 𝒬_0(ρ)=Σ_{l,m}∫M_l(ξ)|ρ^_{lm}(σ+iξ)|^2dξ, and all 2-homogeneous measures are null if and only if M_l(i(σ-2))=0 for all l (for planes only: for even l). For d=3 and degrees l<=16 we looked by linear programming for h (piecewise linear correction on a logarithmic grid, near the diagonal equal to the correction of [A]) with M_l(i(σ-2))=0 for all l and M_l(ξ)>=c(ξ^2+(σ-2)^2)(1+l^2+ξ^2)^{(s+κ-6)/2} on the real line, c as large as possible. (The size (1+l^2+ξ^2)^{(s+κ-6)/2}ξ^2 is that of the multiplier of [A] for small ξ.)
+There are solutions with c>0 for κ on both sides of κ_c: for s=1.35, κ in {1, 1.2, 1.45, 1.6}; for s=1.4, κ in {0.6, 0.9, 1.3, 1.5}; for s=1.45, κ in {0.8, 1.3, 1.48}; for s=1.48, κ=1.45. For s=1.4, κ=1.55, for s=1.45, κ>=1.5, and for s=1.48, κ=1.49 there was none with the bounds used for h; so the range near κ=3-s is not clear. For s=1.4, κ=1.3 the version with zeros only for even l was also solvable for l<=40. The feasible values shrink when L grows, so the solution seems to be essentially unique; close to the diagonal and for |y-z| comparable to |y| it differs from the correction of [A] only by a few percent.
+This corrects the remark in [A, 10.4] that linear programs gave no positive form with null planes; the quadrature there was less accurate for large l.
+*What it would give.* Let κ_c, κ_1, κ_2 lie in an open interval in which such solutions h_κ exist, depend analytically on κ (also for complex κ near the interval), and have multipliers M_l(ξ;κ)=(ξ^2+(κ-κ_c)^2/4)N_l(ξ;κ). For a running W take Ψ=(1/2π)∫c(κ_0+iλ)Ψ_{κ_0+iλ}dλ as in Section 3 (b). Because ((α+β)/2)^2+(γ+i(α-β)/2)^2=(α-iγ)(β+iγ), γ=(κ_0-κ_c)/2, the kernel (3.2) becomes
+
+    𝓗(α,β) = (α-iγ)(β+iγ) · c(κ_0+i(α-β)) N_l((α+β)/2; κ_0+i(α-β)).
+
+So for ρ=|y|^{2-d}G(log|y|)Y the form is exactly the form with the kernel c(κ_0+i(α-β))N_l((α+β)/2;κ_0+i(α-β)), applied to the derivative G' (in the gauge e^{-γt}). All 2-homogeneous measures are then null for every running W, and (RF) follows if this kernel is positive for all l, with a lower bound of the size of N_l. As N_l>0, one expects this when the exponent of W varies slowly, by a perturbation argument that is uniform in l. [route, not proved]
+
+**4.4. The full problem [numerical, inconclusive].** We also looked for Ψ directly for a running W, by semidefinite programming in the variables log|y|, log|y-z| for degrees l<=L on a window [e^{-T},e^{T}]; for even l the mode |y|^{2-d}Y was projected out. With L=16, T=10 the program was feasible with clear margins for (d,s)=(3,1.35), (3,1.4), (3,1.45), (4,1.4), (4,1.5), (4,1.8), (6,1.45), but not for d=12. The solutions did not survive a finer test: for (d,s)=(3,1.4), checked on T=14 with a finer grid, the form was positive for l<=16 but strongly negative for l>=20. Runs with other parametrizations gave forms that were positive for 2<=l<=64 but negative for l=0,1 (d=3, s=1.4), or no feasible point (d=4, s=1.45). A part of these failures comes from the discretization (near the diagonal y=z the coefficient of -|y|^{-s-1}W(|y-z|) in Ψ has to be 1-κ_loc/2, κ_loc the local exponent of W at the scale |y-z|). So we cannot say whether (RF) holds for some (s,d).
 
 ---
 
 # 5. What is missing
 
-(RF) for a single pair (s,d) with 4/3<=s<3/2. It would give N052(a) and N047 for this s in dimension d (and in all dimensions 3<=d'<=d by Remark 4 in Section 1) and, since the set of admissible s is open [A, B.5], also for s in a neighbourhood. By Proposition A4.2 the correction Ψ must differ from the natural one, and by 4.1 its values on planes are prescribed; 4.2 shows that the simplest reduced problem is solvable.
+(RF) for a single pair (s,d) with 4/3<=s<3/2. It would give N052(a) and N047 for this s in dimension d (and in all dimensions 3<=d'<=d by Remark 4 in Section 1) and, since the set of admissible s is open [A, B.5], also for s in a neighbourhood.
+A concrete route: (i) for κ in an interval around [κ_c,κ_2] with κ_2>s solve (4.2) and prove the positivity of the multipliers, with bounds that are uniform in l and in κ (the numerics in 4.3 suggest that this is possible for s up to about 1.45 for d=3; for s=1.4 one needs κ_2 in (1.4,1.6)); (ii) prove that the kernel in 4.3 is positive for a slowly varying exponent. By Proposition A4.2 the correction of [A] cannot be used for (i) if κ != κ_c.

@@ -5,7 +5,7 @@ Curated by Paata Ivanisvili
 **Verdict: ACCEPT WITH FIXES for draft 1; ACCEPT for the merged version, which contains both fixes.** 0 FATAL, 0 MAJOR, 2 MINOR. Neither fix changes a theorem or an estimate.
 
 - Audited versions: draft 1, `main.tex` md5 0cfba75866969c84a1928b02ec931fb8 (29 pages), and the merged version of 07:34 PT, md5 d6c2fb2007d3f2cf66b78ee34a041718, which appeared during this audit (Section 7). `code_audit1/fixes.diff` refers to draft 1.
-- Work: 06:58–07:42 PT, 22 December 2026. All proofs were read line by line and every estimate was derived again. The second auditor's files were not opened.
+- Work: 06:58–07:53 PT, 22 December 2026. All proofs were read line by line and every estimate was derived again. The second auditor's files were not opened.
 - Numbers of statements and formulas are those of the PDF.
 
 ## 1. The points named in the task

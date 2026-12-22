@@ -1,0 +1,11 @@
+(S1)
+  4 directions: left 38.12168, right 38.12193; int N 8.40330, pi*mass 8.40330
+  7 directions: left 34.66713, right 34.66768; int N 16.04903, pi*mass 16.04903
+  12 directions: left 29.94598, right 29.94618; int N 23.46073, pi*mass 23.46073
+(S2) random polygons: largest quotient (inradius/mean radius): all (np.float64(0.8490037507873841), np.float64(0.027112708064572656))  inradius>=0.57: (np.float64(0.7324060117909769), np.float64(0.6131078097040509))
+  thin bodies: predicted supremum e/pi = 0.8652559794322651
+(S3) ellipse 1: mean (h'/h)^2 0.000000, mean (N'/N)^2 0.000000; (mean h)(mean N)=1.00000=1.00000 <= 1+D=1.00000; (mean h)^2 mean h^-2=1.00000
+(S3) ellipse 1.3: mean (h'/h)^2 0.034615, mean (N'/N)^2 0.034615; (mean h)(mean N)=1.02599=1.02599 <= 1+D=1.03462; (mean h)^2 mean h^-2=1.02599
+(S3) ellipse 1.8: mean (h'/h)^2 0.177778, mean (N'/N)^2 0.177778; (mean h)(mean N)=1.13402=1.13402 <= 1+D=1.17778; (mean h)^2 mean h^-2=1.13402
+(S3) ellipse 3: mean (h'/h)^2 0.666667, mean (N'/N)^2 0.666667; (mean h)(mean N)=1.50817=1.50817 <= 1+D=1.66667; (mean h)^2 mean h^-2=1.50817
+(S3) ellipse 10: mean (h'/h)^2 4.050000, mean (N'/N)^2 4.050000; (mean h)(mean N)=4.18352=4.18352 <= 1+D=5.05000; (mean h)^2 mean h^-2=4.18352

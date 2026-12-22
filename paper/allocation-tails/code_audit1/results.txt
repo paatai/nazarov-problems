@@ -56,3 +56,11 @@ h = 0.07: end (2.37, 2.50) (figure (2.37, 2.50)); distance of the curve from the
 h = 0.25: end (2.37, 2.50) (figure (2.37, 2.50)); distance of the curve from the plotted point (1.41, 0.64): 0.007
 h = 0.55: end (2.37, 2.50) (figure (2.37, 2.50)); distance of the curve from the plotted point (1.42, 0.65): 0.008
 h = 0.95: end (2.37, 2.50) (figure (2.37, 2.50)); distance of the curve from the plotted point (1.42, 0.65): 0.012
+
+== check_cross.py
+kappa 1.0e-5 h 1.0 n 47 kappa^(1/2) n = 0.149: (a) max normal component/beta -1.9985; (b) max U_x/(kappa phi5(x)) = -1.4283; (c) max sgn(y)U_y/(kappa' phi5(|y|-2)) = -0.7959; no root: 0
+kappa 1.0e-5 h 2.1 n 47 kappa^(1/2) n = 0.149: (a) max normal component/beta -1.9958; (b) max U_x/(kappa phi5(x)) = -1.4285; (c) max sgn(y)U_y/(kappa' phi5(|y|-2)) = -0.9227; no root: 0
+kappa 1.0e-5 h 3.0 n 47 kappa^(1/2) n = 0.149: (a) max normal component/beta -1.9931; (b) max U_x/(kappa phi5(x)) = -1.4285; (c) max sgn(y)U_y/(kappa' phi5(|y|-2)) = -1.0015; no root: 0
+kappa 1.0e-7 h 1.0 n 65 kappa^(1/2) n = 0.021: (a) max normal component/beta -2.0000; (b) max U_x/(kappa phi5(x)) = -1.4285; (c) max sgn(y)U_y/(kappa' phi5(|y|-2)) = -0.7849; no root: 0
+kappa 1.0e-7 h 2.1 n 65 kappa^(1/2) n = 0.021: (a) max normal component/beta -1.9999; (b) max U_x/(kappa phi5(x)) = -1.4286; (c) max sgn(y)U_y/(kappa' phi5(|y|-2)) = -0.9116; no root: 0
+kappa 1.0e-7 h 3.0 n 65 kappa^(1/2) n = 0.021: (a) max normal component/beta -1.9999; (b) max U_x/(kappa phi5(x)) = -1.4286; (c) max sgn(y)U_y/(kappa' phi5(|y|-2)) = -0.9807; no root: 0

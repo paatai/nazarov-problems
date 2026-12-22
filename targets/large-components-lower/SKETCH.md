@@ -11,7 +11,7 @@ Target `large-components-lower`. Started 04:10 PT, 22 December 2026; rewritten 0
 **Consequences.**
 1. The dependence on $\eta$ and $K$ is polynomial. So $p_n(n^{-\alpha},n^{-\alpha+\varepsilon})\ge n^{-\varepsilon}$ for all $\varepsilon$ gives the exponent $2\alpha$; and if the mean number of components of diameter $\ge n^{-\alpha}$ stays bounded, circuits have polynomially small probability at all scales between $n^{-\alpha}$ and $1$.
 2. With the chain argument of `nodal-whole-plane` (Theorem B, on the sphere) circuits can be replaced by "four arms with probability slightly below $1/\lceil2\pi(K+1)\rceil$".
-3. Without any hypothesis: both signs have connected sets of diameter $\ge r$ in almost every disc of radius $\lambda r$. They are separated by a nodal component of diameter $\ge r$. So long components are dense and carry length $\ge c/r$.
+3. Without any hypothesis: both signs have connected sets of diameter $\ge r$ in almost every disc of radius $\lambda r$. They are separated by a nodal component of diameter $\ge r$. So long components are dense; they contain $\ge cr^{-2}$ disjoint arcs of span $r$ (the conjectured order for arcs) and carry length $\ge c/r$.
 4. Barrier method: diameters up to $c\log n/n$ occur $n^{2-\varepsilon}$ times.
 
 **What fails: the crossing case.** If circuits have polynomially small probability, large nodal arcs exist everywhere, but one component can carry them all (test model: spanning tree and dual tree on the sphere). Ideas tried:

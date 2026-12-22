@@ -11,7 +11,7 @@ This report summarizes a research hunt (December 6–11 and 20–21, 2026) for s
 - **Solved in this repository:** 95 (76 answered positively or constructively, 19 disproved).
 - **Partially solved in this repository:** 66 (the question itself remains open).
 - **Open, with no verified result of this project:** 1 (0 still open in the literature, 1 partially solved by others, 0 of unclear status).
-- **Papers:** 166 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
+- **Papers:** 168 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
 
 A result counts as verified only if it passed both a hostile audit (with a literature check) and an independent blind reconstruction from the statements alone (at a second level, with key lemmas, when the first was inconclusive). Every paper then passed two independent paper audits, with all required fixes confirmed by both auditors.
 
@@ -100,7 +100,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N099 | disproved | A nonzero harmonic function that is zero on a C¹ boundary can vanish to infinite order at a boundary point (d ≥ 3): its doubling index is unbounded, strong unique continuation fails | disproved: for every d ≥ 3 the boundary doubling index need not be bounded, neither for arbitrary nor for small Lipschitz constant, and not even in C¹ domains. For every d ≥ 3 and ε > 0 there are a function f ∈ C¹(ℝ^(d−1)) with f(0) = 0, ∇f(0) = 0 and \|∇f\| ≤ … | [The boundary doubling index at conical points of Lipschitz domains](paper/boundary-doubling-cones/main.pdf); [The doubling index at the boundary of C^1 domains](paper/boundary-doubling-c1-domains/main.pdf); [Sign changes of harmonic functions near the boundary: the square Dini condition](paper/boundary-sign-changes/main.pdf) |
 | N100 | partial | Lin's boundary uniqueness conjecture in Lipschitz domains | partial, modest (an observation derived from Tolsa's local theorem): Lin's conjecture holds whenever σ(U ∩ K_τ0) = 0, where K_τ0 is the set of boundary points near which ∂Ω is not a Lipschitz graph of slope at most τ0(d) in any frame; hence for every … | — |
 | N104 | partial | Deriving the sharp dilation inequality from the dimension-free one | partial: an obstruction in every dimension, a sufficient property, and a derivation for n = 1; the question stays open for n ≥ 2. Let A_δ be the set of the points x of A such that A has density at least 1 − δ on every segment of K that contains x, and let … | [Deriving dimensional dilation inequalities from the log-concave one: liftings, barriers and gap certificates](paper/dilation-lifting/main.pdf); [From the dimension-free dilation inequality to the sharp one: an obstruction and a sufficient property](paper/dilation-from-dimension-free/main.pdf) |
-| N105 | partial | Sharp dilation inequality for κ-concave measures from one transport map: the increasing map for n = 1, Monge's map (by needles) for n ≥ 2; the Knothe and Brenier maps carry too little information | partial: the sharp dilation inequality of Bobkov and Nazarov follows from the density of A (at least 1 − δ) on the initial pieces of the segments [x,T(x)] of one transference plan T from the normalized restriction of μ to C onto μ, in dimension one from the … | [A transport proof of the one-dimensional sharp dilation inequality and an obstruction for transference plans](paper/dilation-transport/main.pdf) (in preparation) |
+| N105 | partial | Sharp dilation inequality for κ-concave measures from one transport map: the increasing map for n = 1, Monge's map (by needles) for n ≥ 2; the Knothe and Brenier maps carry too little information | partial: the sharp dilation inequality of Bobkov and Nazarov follows from the density of A (at least 1 − δ) on the initial pieces of the segments [x,T(x)] of one transference plan T from the normalized restriction of μ to C onto μ, in dimension one from the … | [A transport proof of the one-dimensional sharp dilation inequality and an obstruction for transference plans](paper/dilation-transport/main.pdf) |
 | N107 | solved | Periodic and twisted fixed points of the intersection body operator are ellipsoids | answer yes: for d at least 3, every star body L with I^m L = TL for some m and some T in GL(d) is a centred ellipsoid (7 December 2026); the Busemann ratio \|IL\|/\|L\|^{d-1} is GL-invariant and does not decrease along I-orbits, with equality only when I^2 L = cL … | [Periodic and twisted fixed points of the intersection body operator, and its dynamics on convex bodies](paper/intersection-twisted/main.pdf) |
 | N108 | partial | Fixed points of the projection body operator: in ℝ³ every solution that is not strictly convex is a prism, and ellipsoids are isolated; solutions of revolution: ellipsoids and cylinders (d ≥ 3) | partial: in ℝ³ every solution of Π²K = cK that is not strictly convex is a linear image of a prism C × [−1, 1], C = −C a planar convex body; every other solution K is strictly convex and smooth, and so is ΠK, and the surface area measures of both vanish on … | [Fixed points of the projection body operator in ℝ^3: finitely many atoms, bodies of revolution and a scalar equation](paper/projection-body-fixed-points/main.pdf); [The fifth and eighth Busemann–Petty problems and fixed points of the projection body operator for bodies of revolution](paper/busemann-petty-revolution/main.pdf); [Fixed points of the projection body operator in dimension three that are not strictly convex](paper/projection-body-fixed-points-3d/main.pdf) |
 | N109 | disproved | Two non-congruent convex bodies in ℝ³, near the ball, can have the same areas of maximal sections and of projections in every direction (Bonnesen's question of 1929; also in every odd dimension) | disproved: in every odd dimension d ≥ 3, in particular in ℝ³, a convex body is in general not determined up to isometries by its maximal section function M_K and its projection function P_K, not even near the ball. For every d ≥ 3, d ≠ 4, every C^∞ … | [A negative answer to Bonnesen's uniqueness question for maximal sections and projections](paper/bonnesen-counterexample/main.pdf); [On Bonnesen's uniqueness question for maximal sections and projections](paper/bonnesen-klee-uniqueness/main.pdf) |
@@ -231,6 +231,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/homogeneous-kernels-all-pairs/`
 - `targets/invariant-colouring-gap/`
 - `targets/jacobi-higher-order-criterion/`
+- `targets/jacobi-higher-order-general/`
 - `targets/lambda-p-log-integrability-2/` — N127: Λ(p)-sets and uniform log-integrability: conjecture disproved as printed for p > 4 (log-integrability does not imply Λ(p−ε)); the implication from Λ(p)-sets to log-integrability is open for all p; N130: One-sided uncertainty in distribution: with one tail condition the sharp constant in the e^(Cab) form is 4π²; a sharp one-sided Morgan theorem with one condition in distribution; N132: Quantitative Zygmund theorem for a union of two spectra: the constant depends only on the measure of E if this measure is larger than 1/2; open for smaller sets
 - `targets/lambda-p-log-integrability-3/` — N127: Λ(p)-sets and uniform log-integrability: conjecture disproved as printed for p > 4 (log-integrability does not imply Λ(p−ε)); the implication from Λ(p)-sets to log-integrability is open for all p; N128: Havin's question: a function whose spectrum has distinct differences and whose logarithm is not integrable; N132: Quantitative Zygmund theorem for a union of two spectra: the constant depends only on the measure of E if this measure is larger than 1/2; open for smaller sets; N133: Quantitative Zygmund theorem: the power 2 of 1/\|E\| holds without loss of ε; the power 1, times log K or log N, for unions of K arcs and for spectra in an interval of length N
 - `targets/landis-split-potentials/`
@@ -255,6 +256,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/pv-cauchy-measures-3/`
 - `targets/random-sparse-zygmund-3/` — N133: Quantitative Zygmund theorem: the power 2 of 1/\|E\| holds without loss of ε; the power 1, times log K or log N, for unions of K arcs and for spectra in an interval of length N; N233: Uniform Zygmund-type inequality for random sparse spectra
 - `targets/random-sparse-zygmund-4/`
+- `targets/reflectionless-positive-pairs/`
 - `targets/riesz-square-function-all-pairs/`
 - `targets/salem-lp/` — N232: The Salem (Ingham) inequality in L^p, 0<p<2, for spectra with huge gaps
 - `targets/saw-maximal-paths-2/`
@@ -274,7 +276,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 
 ## 5. Papers
 
-166 final papers (each passed two independent paper audits), 3454 pages in total.
+168 final papers (each passed two independent paper audits), 3515 pages in total.
 
 | Paper | Problems | Pages | Status |
 |---|---|--:|---|
@@ -335,7 +337,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Spectra on separated skeletons and a question of Nazarov and Olevskii](paper/density-zero-spectrum/main.pdf) | — | 22 | final |
 | [From the dimension-free dilation inequality to the sharp one: an obstruction and a sufficient property](paper/dilation-from-dimension-free/main.pdf) | N104 | 10 | final |
 | [Deriving dimensional dilation inequalities from the log-concave one: liftings, barriers and gap certificates](paper/dilation-lifting/main.pdf) | N104 | 21 | final |
-| [A transport proof of the one-dimensional sharp dilation inequality and an obstruction for transference plans](paper/dilation-transport/main.pdf) | N105 | 37 | in preparation |
+| [A transport proof of the one-dimensional sharp dilation inequality and an obstruction for transference plans](paper/dilation-transport/main.pdf) | N105 | 37 | final |
 | [Discrete and continuous Lebesgue constants for convex domains: an answer to a question of Nazarov and Podkorytov](paper/dirichlet-convex/main.pdf) | N137 | 19 | final |
 | [Capacity of sublevel sets of logarithmic potentials in the disc: the sharp order](paper/disc-capacity/main.pdf) | N147 | 14 | final |
 | [Sharp constants in one-sided uncertainty principles](paper/distributional-uncertainty-tail/main.pdf) | N130 | 11 | final |
@@ -392,7 +394,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [The variance of the number of nodal and level components of random waves: an upper bound and exact asymptotics](paper/nodal-count-variance-upper/main.pdf) | N088, N096, N225 | 20 | final |
 | [On the boundedness of nodal domains of planar Gaussian fields](paper/nodal-domains-bounded/main.pdf) | N093 | 25 | final |
 | [Exponential concentration of the number of nodal components for Kostlan's ensemble and for band-limited ensembles](paper/nodal-upper-tail-ensembles/main.pdf) | N095 | 23 | final |
-| [The upper tail of the number of nodal components of analytic Gaussian fields in every dimension](paper/nodal-upper-tail-every-dimension/main.pdf) | — | 24 | in preparation |
+| [The upper tail of the number of nodal components of analytic Gaussian fields in every dimension](paper/nodal-upper-tail-every-dimension/main.pdf) | — | 24 | final |
 | [Exponential concentration of the number of nodal components of planar Gaussian fields](paper/nodal-upper-tail-plane/main.pdf) | N095 | 22 | final |
 | [An n^(7/2) bound for the variance of the number of nodal domains of random spherical harmonics](paper/nodal-variance/main.pdf) | N096 | 13 | final |
 | [The variance of the number of nodal components of Gaussian ensembles on closed manifolds](paper/nodal-variance-manifolds/main.pdf) | N094 | 32 | final |
@@ -441,6 +443,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [The number of nodal components of spherical harmonics](paper/spherical-harmonics-nodal-count/main.pdf) | — | 18 | in preparation |
 | [Lower bounds for gradient growth in the critical surface quasi-geostrophic equation](paper/sqg-gradient-growth/main.pdf) | N165 | 11 | final |
 | [From a square function to singular integrals: a direct proof for kernels of dimension at most one](paper/square-function-direct/main.pdf) | N058 | 15 | final |
+| [Square functions, Riesz transforms and all odd kernels of dimension greater than one](paper/square-function-riesz-all-odd-kernels/main.pdf) | — | 27 | in preparation |
 | [Sublevel sets of logarithmic potentials on an interval: the sharp order](paper/sublevel-logarithmic-potentials/main.pdf) | N146 | 12 | final |
 | [Congruent dissections of the equilateral triangle: certified impossibility for grid-aligned pieces](paper/triangle-dissection/main.pdf) | — | 10 | final |
 | [Moderate deviations of smooth linear statistics of zeros of the Gaussian entire function in the full range t=o(r)](paper/tsirelson-moderate/main.pdf) | N077 | 16 | final |

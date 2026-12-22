@@ -1,0 +1,21 @@
+1. largest ratio ||psi||_4/||H psi||_{L4(A)} = 1.420  (bound sqrt(6)=2.449)
+2. max relative difference of the two densities 2.7e-15, integral/m = 0.999954
+2. max relative difference of the two densities 2.6e-15, integral/m = 0.999954
+2. max relative difference of the two densities 2.4e-15, integral/m = 0.999955
+3. x=-1.90  Phi: Re=-4.0653 Im/pi=0.8791
+3. x=-1.50  Phi: Re=-4.0653 Im/pi=0.7134
+3. x=-1.10  Phi: Re=-4.0653 Im/pi=0.5659
+3. x=-0.50  Phi: Re=-3.5220 Im/pi=0.4725
+3. x= 0.10  Phi: Re=-3.4182 Im/pi=0.4725
+3. x= 0.30  Phi: Re=-3.4324 Im/pi=0.4725
+3. x= 1.00  Phi: Re=-3.5318 Im/pi=0.3937
+3. x= 2.00  Phi: Re=-3.5318 Im/pi=0.2686
+3. x= 2.90  Phi: Re=-3.5318 Im/pi=0.0828
+4. t=-0.6  g (Theorem 4) = (0.091-0.0655j)   (i/pi)u_+ at distance 1e-3 = (0.0908-0.0658j)
+4. t=-0.1  g (Theorem 4) = (-0.1421+0.0471j)   (i/pi)u_+ at distance 1e-3 = (-0.1424+0.0464j)
+4. t=1.0  g (Theorem 4) = (0.8702+0.004j)   (i/pi)u_+ at distance 1e-3 = (0.8699+0.0028j)
+4. t=1.6  g (Theorem 4) = (0.7845+0.1091j)   (i/pi)u_+ at distance 1e-3 = (0.7844+0.1099j)
+4. t=-0.6  g_E=(0.091-0.0655j)  |p.v. C(nu)| = 4.73e-07  (compare |g|=0.11)
+4. t=-0.1  g_E=(-0.1421+0.0471j)  |p.v. C(nu)| = 6.61e-07  (compare |g|=0.15)
+4. t=1.0  g_E=(0.8702+0.004j)  |p.v. C(nu)| = 3.51e-06  (compare |g|=0.87)
+4. t=1.6  g_E=(0.7845+0.1091j)  |p.v. C(nu)| = 3.84e-06  (compare |g|=0.79)

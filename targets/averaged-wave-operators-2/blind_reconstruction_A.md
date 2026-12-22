@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A — N013, averaged wave operators, second pass (level 1)
 
-Statements: `blind_statements_A.md` (md5 43b54925a93659477fff2905a0d70b62) and `blind_statements_B3.md` (md5 43b366afd8724821dbfd797421cc5109). Tuesday 22 December 2026. No other file of the target folder was opened, no hints, no sheet, no first target. Proofs written down by 07:42 PT; literature searched afterwards.
+Statements: `blind_statements_A.md` (md5 43b54925a93659477fff2905a0d70b62) and `blind_statements_B3.md` (md5 43b366afd8724821dbfd797421cc5109). Tuesday 22 December 2026. No other file of the target folder was opened, no hints, no sheet, no first target. Proofs written down by 07:42 PT; literature searched afterwards (Section 7).
 
 ## 0. Verdicts
 
@@ -192,3 +192,10 @@ by the renewal theorem for the walk after the time $m_0$ (the $\Phi^{(u)}$ are d
 
 **Theorem B** is contained in this, with $q=3$; by Bessonov's theorem $3$ is the smallest possible value.
 
+## 7. Numerics, literature, disclosures
+
+**Numerics.** `code_blind_A/exact_search.py` found the integer example of Section 6.1, `verify_example.py` checks it in exact arithmetic (used in the proof). `one_generation.py` was a first floating point search. `check_B3.py` is a control only: for $\kappa=10^{-6}$ it solves the equations $\mathcal L_v(z)=0$ on trees of depth $M\le6$ (five iterations). The norms of $X_M$ are $263.61$, $263.77$, $263.81$, $263.82$, $263.82$, $263.82$ for $M=1,\dots,6$, and the averages of $\operatorname{Im}\langle D_N(X)\mathbf 1,\mathbf 1_Q\rangle/P(Q)$ over a finite range of $\log N$ lie between $-6.6$ and $-5.7$ (predicted for $\kappa\to0$: $-5.95$).
+
+**Literature** (two searches after 07:42 PT). The statement that $D_N(X)\to0$ for singular spectral measures and all commutators of finite rank is a published conjecture: Bessonov and Kapustin, *Averaged wave operators and complex-symmetric operators*, arXiv:1504.03820, state it with a reference to Conjecture 1.2 of V. V. Kapustin, *On wave operators on the singular spectrum*, Zap. Nauchn. Sem. POMI 376 (2010), 48–63 (J. Math. Sci. 172 (2011), 207–214; not seen by me), and write that "the question is open for rank three and higher". Bessonov, arXiv:1106.5203, proves it for rank $\le2$. Kapustin, Funct. Anal. Appl. 46 (2012), 100–109, shows that the averages themselves may diverge for rank two. I found no later paper that decides the case of rank $\ge3$, and none with the criterion (c). So Theorem B and Statement B₃ (which refute the conjecture for every rank $\ge3$) and Theorem A appear to be new. The tools (Riesz projection, Hilbert's inequality, $T(1)$ arguments on trees, renewal theorem) are standard.
+
+**Disclosures.** Level 1 only; no hint file was read. One directory listing of the target folder was filtered to my own file names and showed nothing else. The searches showed no text from this project. After the searches I re-read the report and changed two things: $D_\varnothing=\kappa$ in Section 6.2 instead of $\frac1{100}$ (with the old value the factor $t\,s(t)$ of the first level would not be $1+O(\delta)$), and the wording about direct Riemann integrability in Section 6.5; `check_B3.py` was also written then.

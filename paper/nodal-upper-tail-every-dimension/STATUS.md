@@ -2,56 +2,54 @@ Curated by Paata Ivanisvili
 
 # STATUS — paper/nodal-upper-tail-every-dimension
 
-Status: draft 1, before the paper audits. It waits for the target checks (hostile audit A has verdicts, blind reconstruction A is running). Tuesday 22 December 2026, 05:14 PT.
+Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
-- **Title:** "The upper tail of the number of nodal components of analytic Gaussian fields in every dimension". 24 pages, `amsart`.
-- **Target:** `targets/nodal-upper-tail-high-dimension` (problem N095, catalogue P100-Q3, parts (a) and (b)).
+- **Title:** "The upper tail of the number of nodal components of analytic Gaussian fields in every dimension". 24 pages, `amsart`, 31 references. **Date:** 22 December 2026, 07:55 PT.
+- **Problem:** N095 (catalogue P100-Q3), parts (a) and (b); item (30)(a)–(c) of the sheet. **Target:** `targets/nodal-upper-tail-high-dimension`, verified by a hostile audit and a blind reconstruction (`AUDIT.md` there).
+- **Paper audits** (both of draft 1, `main.tex` c1d4c96543de82004cba2944bcaf7918; both found every statement correct and every proof complete):
+
+| File | md5 | Verdict |
+|---|---|---|
+| `AUDIT_paper_1.md` | f53d8948cf57ca8738bb5b4fc11501b0 | ACCEPT WITH FIXES, 0 fatal, 0 major, 6 minor |
+| `AUDIT_paper_2.md` | 9c829381de5ff527bd0a62a18be640be | ACCEPT WITH FIXES, 0 fatal, 0 major, 6 minor |
 
 | File | md5 |
 |---|---|
-| `main.tex` | c1d4c96543de82004cba2944bcaf7918 |
-| `main.pdf` | a07ee9004eb45052669bfe174b476497 |
+| `main.tex` | 9e012b9ab7fa19c8b14ca719c7bf1cbb |
+| `main.pdf` | 2763cb1974f4d77b89c47c92679942de (changes with every build) |
 
-Sources: `constructor_A.md` 787f0bdc6da11fdc647491c8c8d28988; `audit_hostile_A.md` 5b8de4bd41a7f9f65f42ebca86887bc6 (version of 05:07 PT).
+## Fixes applied (all of both audits; wording, notation and references only — no theorem, proof step, number of a statement or formula number changed)
 
-## Paper statement → source → checked?
+- Audit 1: scope of the sentence on κ components in the abstract; hypothesis of [LP23] (nontrivial absolutely continuous part); the letter i in the proof of Lemma 2.7(ii); g = mD in the proof of Lemma 7.2; the new part of Theorem 1.1 for the class (C); C(g) before (4.4).
+- Audit 2: scope of the abstract; the lower bounds in (T), (S) only for L ≥ L_0; definition of ℕ; reference [Kri06]; sentence on the dependence on ε with the reference [Iva26c]; g = mD.
 
-| Paper | Source (target) | State |
+## Deviations from the audits
+
+None in substance. (1) Abstract: both audits treat the same point; the wording of audit 2 is used, because it names exactly the classes (A) and (B). (2) As a consequence of issue 5 of audit 1, the last sentence of the paragraph on novelty in Section 1.4 now names the case (C), m = 2, ℓ ≠ 0 as well.
+
+## Not in the paper (optional diffs; the task did not ask for them)
+
+- `code_audit1/optional_joint_tails.diff` (supplement S4; sheet (30)(d)) and `code_audit1/optional_many_components.diff` (supplement S1; sheet (30)(e)): complete proofs, each with an author and two further checks. Ready to be added in a later version.
+- `code_audit2/optional.diff` (Lemma 2.1 without the logarithm; the exact orders in Theorem 1.4): checked only by its author, the second paper auditor. It needs an independent check.
+
+## Paper statement → source → checked
+
+| Paper | Source (target, `constructor_A.md`) | Checked by |
 |---|---|---|
-| Theorem 1.1, (A) and (B) | Theorems 1, 7, Corollary 4(a) | hostile audit VALID; blind check running |
-| Theorem 1.1, (C) | Theorem 3, Corollary 4(c): level 0, cubes | **more general in the paper (N4)** |
-| Theorem 1.2, Corollary 1.3 | Theorem 2, Corollary 4(b) | hostile audit VALID; blind check running |
-| Theorem 1.4 | Theorem 5; upper bound for (C): remark in Section 9 | hostile audit VALID; blind check running |
-| Theorem 1.5 | Theorem 6 | hostile audit VALID; blind check running |
-| Lemmas 2.1, 2.3, 2.5–2.7, Corollary 2.4 | Lemmas 2.1, 2.2, 2.4–2.6, Corollary 2.3 | same proofs |
-| Lemmas 3.1, 3.2, Proposition 3.3 | Lemmas 3.2, 3.3, Proposition 3.4 | proof changed in one step (N2) |
-| Lemma 4.1, Proposition 4.2, Lemma 4.3 | Sections 4.1, 8.1, 8.2, 10 (C1), (C4) | **new form (N1)** |
-| Lemmas 5.1, 5.2, Proposition 5.3 | Proposition 4.2 | same proof, split into three statements |
-| Propositions 6.1, 6.2 | Propositions 5.1, 5.2 | same proofs |
-| Proposition 7.1 | Proposition 6.1 | **new proof (N3)** |
-| Section 8.1 | [BF] 11.5, [BL] 8.7, [TU] 9 (targets), `paper/nodal-upper-tail-plane` Section 8 | one proof for (A), (B), (C) (N4) |
-| Section 8.2 | `paper/nodal-upper-tail-ensembles` Section 7.4 | cited |
+| Theorem 1.1, (A) and (B) | Theorems 1, 7, Corollary 4(a) | hostile audit, blind reconstruction, both paper audits |
+| Theorem 1.1, (C), at every level and for every convex S | Theorem 3 (level 0, cubes); general form: Section 8.1 of the paper, supplement S3 of the hostile audit | two independent proofs; both paper audits |
+| Theorem 1.2, Corollary 1.3 | Theorem 2, Corollary 4(b) | hostile audit, blind reconstruction, both paper audits |
+| Theorem 1.4 | Theorem 5; upper bound for (C): remark in Section 9 | the same; the bound for (C): both paper audits |
+| Theorem 1.5 | Theorem 6 | hostile audit, blind reconstruction, both paper audits |
 
-## Deviations from the report (the paper auditors should read these first)
-
-- **N1 (one framework).** All six classes are treated by one notion, "windows at the height h" (Section 4.3), with algebraic polynomials. For class (B) the radius is ρ_h = h and the window is a product of differences of error functions; the report used trigonometric polynomials, periodization and ρ_h ≍ √h. The windows for (A), (B), (C) are verified in full; those for (K), (T), (S) come from property (P3) of the ensembles paper.
-- **N2 (approximation).** In Proposition 3.3 the Lagrange functions are approximated by partial sums of Chebyshev series in a domain of width b, not by Taylor polynomials. This covers the strip fields.
-- **N3 (very low peaks).** Section 7 works in one rational chart in R^m, where F is a polynomial after multiplication by a power of an explicit factor. For Kostlan's ensemble at a level ℓ ≠ 0 it uses F² − ℓ². The report embedded the manifold in R^{m+1} or R^{2m} and used a determinant formula and a parity argument; none of them is needed now.
-- **N4 (class (C)).** Theorem 1.1 holds for (C) at every level and for every bounded open convex S. The report claims level 0 and cubes. The proof is complete in Section 8.1. The hostile audit proves the same independently (its supplement S3).
-- **N5 (Theorem 1.4).** The function g in the lower bound and the small ball estimate (Section 9.4, Šidák's inequality) have one form for (A) and (B). The upper bound is stated for (C) at every level.
-- **N6.** Lemma 4.3 has an additional factor ρ^m compared with Lemma 4.1(ii) of the report. This is enough for all uses here.
-- **N7.** Remark 2.2 (the simple bound without the square) is new.
-
-## Fixes of the hostile audit
-
-F1 (credit of McA26, with the hypothesis that excludes the level 0 of the Bargmann–Fock field), F2 (rarefaction results; Lakshmi Priya's overcrowding theorem for m = 1), F3 (which peaks are counted for (C)): included. F4 and E1, E2 concern the sheet and the report; the corresponding places of the paper are correct. The supplements S1, S2, S4 of the audit are not in the paper. I checked all four and found them correct (`targets/nodal-upper-tail-high-dimension/constructor_A2.md`, md5 5bbc08042e1840b7170e61bd6ee8da2a, part 2); part 3 there has LaTeX text for S4 (joint tails) and the statement of S1 with the changes it needs, in case they are to be added before the paper audits.
-
-## Points that a referee should check first
-
-1. Lemma 2.1 and the weight w. 2. Proposition 4.2, case (B): estimate (4.5) and the order of the choices η_1, δ_1, L_1, h_1. 3. Section 7: the function u for (K) with ℓ ≠ 0, the constant Γ, and the density of (F, ∇F) in the Kac–Rice step. 4. Proposition 5.3, Step 1: C_g does not depend on η_1, C_* does not depend on r. 5. Section 8.2: that Section 7.4 of the ensembles paper uses its core estimate once. 6. Section 9.3, property (b).
+The paper uses the simpler proofs of `constructor_A2.md`, part 1 (one notion of windows with algebraic polynomials; Chebyshev series in Proposition 3.3; rational charts in Section 7); both paper audits read them in full (points N1–N7 of the status file of draft 1).
 
 ## Build and hygiene
 
-Three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no errors, warnings, undefined references, overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. Author line and `pdfauthor` as in the rules; the acknowledgment sentence occurs once; no other mention of tools, models, companies or e-mail addresses. No code and no numerics in the paper. No git command that writes was run.
+Three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no errors, warnings, undefined references, overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. The merged text was read once from the beginning to the end, and an overview of all 24 pages was looked at. Author line and `pdfauthor` as in the rules; the acknowledgment sentence occurs once and is unchanged. No git command that writes was run.
 
-Bibliography: AL25, Anc24, ANW25, BDFZ20, BMR20, Bor75, DL22, GS24, GW11, LP23, LP26, McA26, NS09, NS16, NZ24, Roz17, RV19, SC78, Sod16 as in the two companion papers (checked there); BCRS96, DRRV23 (with erratum), KN20, Pit82, Sid67 checked against Crossref, DB26 and FY26 against arXiv, on 22 December 2026. Opened for this paper: McA26 (Assumption ArmDecay-NonCrit, Theorem 2.4, Corollary 2.5), LP23 (Theorem 1.1 and its consequences).
+## Links
+
+- Sheet N095: the paper is named in the list of papers (item (30)(a)–(c)).
+- `paper/nodal-concentration` and `paper/nodal-concentration-exponent` treat ensembles of eigenfunctions only; no statement there is outdated by this paper, so no note was added.
+- `paper/nodal-upper-tail-plane` (abstract, Sections 1.3 and 10(2)) and `paper/nodal-upper-tail-ensembles` (Section 9(1)) call the natural speed for m ≥ 3 open. This is outdated by the present paper. Dated notes for both are written and tested, but not applied (they were not part of the task).

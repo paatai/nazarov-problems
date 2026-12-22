@@ -3,7 +3,7 @@ Curated by Paata Ivanisvili
 # Blind reconstruction A (level 1): nodal domains of planar stationary Gaussian fields, criteria for the absence of unbounded domains (N093 (a))
 
 Input: `blind_statements_A.md` (version with Theorem G, md5 f9e4ff6bdcd3ab54e07f8206a5f41cda; it does not contain a Corollary 7.4) and nothing else.
-Times (Pacific, Tuesday 22 December 2026): work on the proofs from 07:07, first version 07:32, final FINALTIME.
+Times (Pacific, Tuesday 22 December 2026): work on the proofs from 07:07, first version (Theorems A-D, F, G complete) 07:31, final 07:57.
 Not opened and not listed: every other file of this folder, the folders `nodal-domain-bounded`, `nodal-large-components`, `nodal-domain-tail`, the sheet N093, papers of this repository, the git history. No search of the web.
 
 ## 0. Verdicts
@@ -14,9 +14,13 @@ Not opened and not listed: every other file of this folder, the folders `nodal-d
 | Theorem B | VALID | 1 | complete proof |
 | Theorem C | VALID | 1 | complete proof; only infinitely many good scales are needed, then Theorem A |
 | Theorem D | VALID | 1 | complete proof; the crossing statement holds for every K>1 |
-| Theorem E | IN PROGRESS | | |
-| Proposition F | VALID | 1 | complete proof |
-| Theorem G | VALID | 1 | complete proof |
+| Theorem E, k ≤ 4, and the last statement of Theorem E ("In particular …") | VALID | 1 | complete proof, given the lemmas of `nodal-large-components` in the form quoted in the statements file; the last statement needs only k = 4 |
+| Theorem E, k ≥ 5 | NOT RECONSTRUCTED | - | reduced to a planar statement (PL_k), Section 6.4; missing: (PL_k) for k ≥ 5 |
+| Proposition F (i), (ii) | VALID | 1 | complete proof |
+| Theorem G | VALID | 1 | complete proof; h(2a,b) ≥ ¼δ^{3k}h(a,b)² without positive association |
+
+No correction of the statements is needed. Imported facts: Bulinskaya's lemma, ergodicity of stationary Gaussian fields without atoms in the spectral measure, the ergodic theorem, Kac-Rice (finiteness of the mean length), Mehler-Heine asymptotics of Legendre polynomials, duality for crossings (plane and triangular lattice), Brouwer's fixed
+point theorem, and for Theorem E the two lemmas on angular truncation and on averages, only in the form quoted in the statements file. Ramsey's theorem is not used.
 
 ## 1. Standard facts and conventions
 
@@ -142,7 +146,15 @@ r_j come after z, or all come before z. In the first case choose r_j whose direc
 **6.3. The last statement of Theorem E.** It needs only k=4. Let a_4(R,κR) ≤ 1−2ε_0 for R ≥ R_0; we may assume κ≥2, because a_4(R,κR) is non-increasing in κ. Let 0<ε<ε_0 and let K be the number of the theorem for φ, k=4, κ, ε. If t≥R_0, then (ii) is impossible, since it gives a_4(t_1,κt_1) ≥ a_4(t_1,t_2) ≥ 1−ε. So (i) holds for K, and for all larger numbers. If 1≤t<R_0, a crossing of S_φ(t,K't)
 contains a crossing of S_φ(R_0,K't), so the probability is ≤ε if K't ≥ KR_0. So the probability in (i) is ≤ε for all t≥1 if K' ≥ KR_0. ∎
 
-**6.4. The case k > 4.** (in progress)
+**6.4. The case k ≥ 5: what is missing.** 6.0 and 6.1 hold for every k and for every choice of the finite sets P, Θ. So Theorem E follows for k from the following purely planar statement.
+
+ (PL_k) *For every φ there are finite sets P, Θ such that in the situation of 6.1 (paths Γ^±_{p,θ} from the small discs D_p to ∂B, the "+" paths disjoint from the "−" paths, and (6.1)) at least k disjoint arcs of Z cross A(0;t_1,t_2).*
+
+Section 6.2 proves (PL_4). More exactly, the proof in 6.2 uses only that all paths Γ^+_{p,θ} lie in one component of {F>0}∩B and all paths Γ^-_{p,θ} in one component of {F<0}∩B; for the configuration of 6.2 this is impossible, for any number of crossing arcs. By pigeonhole and Gallai's theorem (every finite colouring of the plane contains a
+monochromatic homothetic copy of a given finite set) one may assume, for P large, that on a copy of any given finite configuration the crossing components of {±F>0}∩A in which Γ^±_{p,θ} ends depend only on θ. What I could not prove is the contradiction when the number of crossing arcs is ≥4 and bounded and the paths of different directions θ end in different
+components: then several nodal arcs visit all discs D_p, each of them possibly many times. For an end e of such an arc C, the first visits from e give an order of the points p, and (6.1) shows only the following: if e lies on the side of G_{p,θ} that does not contain Σ_{p,θ}, then p is visited from e before all points of N_θ(p). For two arcs these orders
+need not agree a priori, and I could not exclude all patterns of repeated visits. *Smallest missing step: (PL_k) for k ≥ 5* (it is enough to show that the number of crossing arcs is unbounded when P runs through finite configurations). I have no
+counterexample; I expect the statement to be true.
 
 ## 7. Proposition F
 
@@ -167,7 +179,7 @@ So P(D≥R+1) ≤ liminf_n P(D_n≥R) ≤ limsup_n P(D_n≥R) ≤ P(D≥R−1), 
  (E1) Let A be a random finite set such that {A=A_0} is determined by σ|_{A_0} for every A_0 ("explored set"). By (T3), given A=A_0 and σ|_{A_0}, the restriction of σ to 𝕋∖N_k(A_0) has its unconditional law. So there is a colouring σ̃ with the law of σ (unconditionally) which coincides with σ on 𝕋∖N_k(A). We call the sites of 𝕋∖N_k(A) fresh.
  (E2) By (T4), for disjoint finite sets A, S we have P(σ=+ on S | σ|_A) ≥ δ^{|S|} (condition successively on all other sites). We use it for sites in N_k(A)∖A, which have not been looked at.
 Let R(a,b) = {v∈𝕋: 0≤Re v≤a, 0≤Im v≤(√3/2)b}. It has one site with Re v ≤ 1/2 in every row (left side ℓ), similarly for the right side. For a≥1/2 two sites of R(a,b) can be joined by a geodesic of 𝕋 inside R(a,b). Vertical lines {Re v=a}, a∈½Z, are symmetry axes of 𝕋. h(·,b) is non-increasing: a crossing of R(a,b), stopped at the first site with Re ≥ a'−1/2, is a crossing of R(a',b).
-Extremal paths: if there is a + path between two boundary arcs of a discrete simply connected domain, there is one closest to a complementary boundary arc; it is determined by the colours on the path and between the path and this arc.
+Extremal paths: if there is a + path between two boundary arcs of a discrete simply connected domain, there is one closest to a given complementary boundary arc; the event that it is equal to a given path is determined by the colours on this path and between it and this arc. So the path together with the sites between it and the arc is an explored set.
 
 **8.2. h(b/2,b) ≥ 1/2 for b ≥ 1.** Let Λ = {m+ne^{iπ/3} : 0≤m,n≤b}. Exactly one of the following exists: a + path in Λ from {m=0} to {m=b}; a − path in Λ from {n=0} to {n=b}. The reflection m↔n preserves 𝕋, so by (T1), (T2) both have probability 1/2. The + path starts at Re v ≤ b/2 and ends at Re v ≥ b. So it contains a crossing of {b/2≤Re v≤b, 0≤Im v≤(√3/2)b}, which is
 the image of R(b/2,b) under the reflection in {Re v=b/2}.
@@ -193,3 +205,20 @@ corners Q_i), join the paths γ_1,…,γ_5,ζ to a circuit. By (E2) they are + w
 
 **8.6. The cluster of 0.** Take w_j=8^jw_1, w_1≥w_0 even. The annuli {w_j≤|v|≤5w_j} have mutual distances >k, so the colourings of different annuli are independent by (T3). If the cluster of 0 has diameter ≥R, it reaches distance R/2 from 0, so for one of the two colours there is no circuit of this colour in any of the annuli with 5w_j<R/2. The probability is at most 2(1−c_2)^{#j} ≤ CR^{−c}, with C,c depending only on k,δ. ∎
 
+## 9. Tests and weak points attacked
+
+ 1. *Theorem A, touching circuits.* The outer boundary Γ of the union of all domains that meet B(0,r) could touch the circle; excluded by (S1). It is important that a circuit is allowed to be on either side of Γ, since the sign outside Γ is not known.
+ 2. *Theorem B.* The condition K>3 is only needed for 2R<(K−1)R. The count 1 ≤ (m+1)p + m a_4 uses 2m+1 events with the exact probabilities; no independence. The closed curve is built from a_i to a_{i+1} inside a disc that does not contain 0, so its winding number is exactly ±1, although the paths X_i may wind elsewhere.
+ 3. *Theorem C.* In the presence of unbounded domains the probability that a side is connected to one point need not tend to 0; so α_s=0 has to be allowed. This is harmless: α_s=0 makes s good, and if α_S>0 the growth argument works. All 9+7+44 events are connection events in the sense of the statement (side lengths s, 4s/3, 2s/3 ∈ [s/2,4s], all rectangles in
+    [−4s,4s]²). The hypothesis is used twice, first with q=1/16, then with q=min(η_1,1/2).
+ 4. *Theorem D.* Both signs have unbounded domains almost surely, by symmetry and ergodicity; the unbounded nodal line is found on the boundary of a complementary component of an unbounded domain, for every pair of unbounded domains of opposite sign.
+ 5. *Theorem E.* The sector is used through (6.1) only. With one direction θ for all points no contradiction is possible (visit the points in the order of increasing height), so points and directions must be two-dimensional; this is why the configuration is a circle with three central points.
+ 6. *Proposition F.* In (i) the uniqueness for even n uses Brouwer's theorem for a closed disc bounded by an invariant nodal curve; for n even no nodal curve is invariant, for n odd exactly one. In (ii) limsup in n is taken before R→∞, and the convergence is used only on discs of fixed radius.
+ 7. *Theorem G.* The points where positive association is usually used: (a) joining the lowest crossing g to the far side: replaced by the law of the unexplored region (distance >k) and by the finite energy of at most k sites which have not been looked at; (b) the intersection of two crossings of different rectangles: replaced by successive explorations. The sites on the
+    symmetry axis near g are neither fresh nor symmetric; they get independent fair signs in σ̂, and they are only used through the path from v to g. The constants depend only on k and δ (and ϱ).
+    `code_blind_A/check_hexagon_geometry.py` checks the positions of the six rectangles in 8.5 (R_1∩R_2 is the full rhombus with (w+1)² sites, the short sides have distance w/2 from it, non-neighbouring rectangles have distance w/2, everything lies in 1.73w ≤ |v| ≤ 3.61w).
+    `code_blind_A/check_triangular_rsw.py` is a small simulation for a finitely dependent, sign-symmetric colouring with *negatively* correlated neighbours (correlation −0.13): h(b/2,b) ≈ 0.77-0.79, h(b,b) ≈ 0.43-0.50, h(2b,b) ≈ 0.12-0.21 for b = 4,…,64, consistent with 8.2 (≥1/2) and with a positive lower bound.
+
+## 10. Disclosures
+
+Only the statements file was read. The target `nodal-large-components`, whose lemmas may be used for Theorem E, was not opened, because it is on the list of forbidden folders; its lemmas are used as quoted. No literature search was made.

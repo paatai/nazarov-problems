@@ -24,9 +24,11 @@ $$p_n\bigl(r,(2K+1)r\bigr)\ge\frac{1-m\,a_n\bigl(2r,(K-1)r\bigr)}{1+m} .$$
 
 (a) *For every $y\in\mathbb S^2$ and $\lambda\ge1$ with $\lambda r\le\frac1C$: with probability at least $1-C(\frac1\lambda+e^{-nr/C})$ the disc $B(y,\lambda r)$ meets a nodal component of diameter at least $r$.*
 
-(b) *$\mathbb P(N_n[r,\infty)=0)\le C(r+e^{-nr/C})$.*
+(b) *$\mathbb P(N_n[r,\infty)=0)\le C(r+e^{-nr/C})$. If $n$ is even, the nodal components come in antipodal pairs, so $N_n[r,\infty)\ge2$ outside this event.*
 
 (c) *$\mathcal L_n(r)\ge\frac1{Cr}$ with probability at least $1-C(r+e^{-nr/C})$, and $\mathbb E\mathcal L_n(r)\ge\frac1{Cr}$. In particular, for $0<\alpha<1$, the nodal components of diameter at least $n^{-\alpha}$ have total length at least $c\,n^\alpha$ with probability $1-O(n^{-\alpha})$.*
+
+(d) *With probability at least $1-C(r+e^{-nr/C})$ the nodal components of diameter at least $r$ contain at least $\frac1C\,r^{-2}$ pairwise disjoint arcs whose two endpoints have distance $r$.*
 
 **Corollary 4.** *Let $0<\alpha<1$.*
 
@@ -42,3 +44,11 @@ $$p_n(r,Kr)\le CK\max\Bigl(BKr^2,\frac{n^{-\alpha}}r\Bigr) .$$
 $$\mathbb E\,N_n\Bigl[\frac Rn,\infty\Bigr)\ge c\,\Bigl(\frac nR\Bigr)^2e^{-CR} .$$
 *So for every $\varepsilon>0$ there is $c_\varepsilon>0$ such that the mean number of nodal components of diameter at least $c_\varepsilon\frac{\log n}n$ is at least $n^{2-\varepsilon}$ for large $n$.*
 
+**Proposition 6 (two decorrelation estimates).** *For $o\in\mathbb S^2$ let $P_M^of_n$ be the projection of $f_n$ onto the spherical harmonics of degree $n$ and order $|m|\le M$ about $o$; up to an error $e^{-cn\rho}$ it contains the information on $f_n$ in $B(o,\rho)$ if $M\ge Cn\rho$.*
+
+(a) *For every square integrable functional $\mathcal O$ of $f_n$ and $1\le M\le n$*
+$$\frac1{4\pi}\int_{\mathbb S^2}\operatorname{Var}\bigl(\mathbb E[\mathcal O\mid P_M^zf_n]\bigr)dz\le\frac{2M+1}{2n+1}\operatorname{Var}\mathcal O .$$
+
+(b) *There is an absolute constant $C$ with the following property. Let $\mathcal G$ be a square integrable function of $P_M^of_n$ that is invariant under the rotations about $o$. Let $z\in\mathbb S^2$, $M'\ge1$, $d=d(o,z)$ and $C\frac{M+M'}n\le d\le1$. Then*
+$$\operatorname{Var}\bigl(\mathbb E[\mathcal G\mid P_{M'}^zf_n]\bigr)\le C\frac{M'}{nd}\operatorname{Var}\mathcal G .$$
+*So $|\operatorname{Cov}(\mathcal G,\mathcal H)|\le C\bigl(\frac{M'}{nd}\bigr)^{1/2}(\operatorname{Var}\mathcal G\operatorname{Var}\mathcal H)^{1/2}$ for every square integrable function $\mathcal H$ of $P_{M'}^zf_n$.*

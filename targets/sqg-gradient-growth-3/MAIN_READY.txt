@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+Target sqg-gradient-growth-3, problem N165 (sharpness of the Kiselev-Nazarov-Volberg gradient bound for critical SQG).
+Time: 07:56 PT, 22 December 2026
+Claims (all proved in constructor_A.md):
+A. For every a < 4/7: G(M) >= c_a M^a for large M, on the torus and on the plane (before: c (M/log M)^(1/2)).
+B. Torus form: for 0 < eta < 1/14 and small kappa there are data of size O(1) in W^{1,infinity} whose solution with viscosity kappa reaches a gradient >= c kappa^(-1/2-eta) before the time log(1/kappa).
+C. A pointwise Liapunov inequality for the finite-amplitude wave activity of a viscous front in a strain (the main tool).
+Not claimed: a better upper bound; the exponent 4/7 itself; the true order of G.
+Statements for a blind reconstruction: blind_statements_A.md (A, B); blind_statements_A2.md (C, contains a hint for A, B).
+md5 of constructor_A.md: 2bec2a69c0846d8cef570a56b1cce619

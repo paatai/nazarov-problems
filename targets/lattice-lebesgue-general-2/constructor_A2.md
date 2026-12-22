@@ -1,0 +1,203 @@
+Curated by Paata Ivanisvili
+
+# N223, second part. Sets of positive measure, typical translates, and where the junk hurts
+
+Constructor A, 22 December 2026, started 07:25 PT, this version 07:56 PT. Continuation of `constructor_A.md` (md5 8b3ed4a9abb4dc1fe786b1c478387e7a, not changed here); notation of its Section 1.1. "The sheet" is `problems/N223-*/problem.tex`; its items are (i)–(ix).
+
+**Status: PARTIAL.** Two questions were asked.
+
+**Question 1. Is $\ln^2N$ a lower bound for every bounded measurable $W\subset\mathbb R^2$ of positive measure, without any assumption on the boundary?**
+- *For all translates: no, for trivial reasons* (Section 1): null sets decide. If $W$ has interior points, this is the original conjecture, and by item (i) of the sheet the junk may be taken to be a countable set, so its measure plays no role.
+- *For typical translates* ($z$ uniformly distributed in $[0,1)^2$) we prove: the Lebesgue constants are **always superlogarithmic** (Theorem P1), for every bounded measurable $W$ with $\lvert W\rvert>0$; and they are **at least of order $\ln^2N$** as soon as in one rational direction the thin sections of $W$ (those of positive measure that contain no interval of length $\delta$, up to null sets) have measure $\le C\delta^\gamma$ (Theorem P2). $W$ may have empty interior and an arbitrarily wild boundary. In general the question is open also for typical translates; by P2 it could fail only if in every rational direction the measure of the thin sections is not $O(\delta^\gamma)$ for any $\gamma>0$.
+
+**Question 2. Where exactly does the junk hurt?**
+- *Not by softness.* Theorem M: for every function $\psi(N)\to\infty$ there is a bounded open set $W\supset(-1,1)^2$ with a boundary of measure zero such that $\int_{[-N,N]^2}\lvert\widehat{1_W}\rvert\le\psi(N)$ for all large $N$. (The integral must tend to $\infty$, since $1_W$ is not a.e. equal to a continuous function.) So the continuous analogue of Nazarov's conjecture fails as badly as possible; in dimension $1$ the same holds for the continuous analogue of Littlewood's problem. The mean over $z$ of $\lVert\mathbb Z^2\cap(NW+z)\rVert$ is at least $\int_{[-N/2,N/2]^2}\lvert\widehat{1_W}\rvert$, so the continuous Fourier transform cannot prove the conjecture. But *the same sets $W$ satisfy (N)* with the constant $C_0^2$, for all $N\ge1$ and all translates. For these sets soft junk, that is, a boundary layer that imitates a smooth density at every scale, kills the continuous transform but not the lattice sums. The construction is a variant of one by Nazarov and Olevskii (2017).
+- *Exactly where it must be.* Proposition J: in a counterexample to (N) with interior points the junk must do two things at the same time: (a) for every $\gamma>0$ and in **every** lattice direction of height $\le N^{1/4}$, more than $N^{1-\gamma}$ lattice lines meet the set in at least one and fewer than $N^\gamma$ points; (b) at all but $o(\ln^2N)$ pairs of scales, and at **every** place and in every fixed lattice frame, the set differs from every quadrant and every matched edge in positive weighted density.
+
+$C_0\in(0,1]$ is the constant of McGehee, Pigno and Smith: $\int_{\mathbb T}\lvert\sum_{j=1}^Ma_je(n_jt)\rvert dt\ge C_0\sum_{j=1}^M\lvert a_j\rvert/j$ for integers $n_1<\dots<n_M$ and $a_j\in\mathbb C$. So a set $A\subset\mathbb Z$ with $m\ge1$ points has $\lVert A\rVert\ge C_0\sum_{i\le m}\frac1i\ge C_0\ln(m+1)$.
+
+---
+
+# 1. What the question can mean
+
+**1.1 All translates, positive measure: false.** (a) Let $W_1=[0,1]^2\setminus\bigcup_{k\in\mathbb Z^2}[0,k]$, where $[0,k]$ is the segment from $0$ to $k$. A countable union of segments is a null set, so $\lvert W_1\rvert=1$. For every real $N\ge1$ and $k\in\mathbb Z^2$, $\frac kN\in[0,k]$; so $\mathbb Z^2\cap NW_1=\emptyset$. (b) Being "regular in the sense of density" does not help. Let $F\subset[0,1]^2\setminus\mathbb Q^2$ be closed with $\lvert F\rvert>0$, and let $D$ be the set of density points of $F$. Then $D\subset F$, $\lvert D\rvert=\lvert F\rvert$, every point of $D$ is a density point of $D$, and $\mathbb Z^2\cap ND=\emptyset$ for all integers $N\ge1$.
+
+**1.2 All translates, with interior points.** This is the conjecture. By item (i) of the sheet it is equivalent to the lattice statement $\lVert R\rVert\ge c(C)\ln^2N$ for all $R$ with $Q_N\subset R\subset[-CN,CN]^2$; and if that fails, it fails for some $W=[0,1)^2\cup Z$ with a countable $Z$. So for all translates the junk may be a null set, and "positive measure" is not the right category. This is why Section 2 treats typical translates.
+
+**1.3 Typical translates.** The norm $\lVert\mathbb Z^2\cap(NW+z)\rVert$ depends only on $z$ mod $\mathbb Z^2$. "Typical" refers to Lebesgue measure on $z\in[0,1)^2$. If $U\in GL_2(\mathbb Z)$, then $\lVert\mathbb Z^2\cap(NW+z)\rVert=\lVert\mathbb Z^2\cap(N\,UW+Uz)\rVert$, and $z\mapsto Uz$ preserves the measure mod $\mathbb Z^2$. So every statement about typical translates may be applied to $UW$ in place of $W$.
+
+---
+
+# 2. Typical translates
+
+For $s\in\mathbb R$ let $W_s=\{x_2:(s,x_2)\in W\}$, $f(s)=\lvert W_s\rvert$, and let
+$$\varrho(s)=\sup\{\lvert I\rvert:\ I\text{ an interval},\ \lvert I\setminus W_s\rvert=0\}\qquad(\text{the essential inner length of the section}).$$
+Both functions are measurable (for $\varrho$ take intervals with rational end points).
+
+**Theorem P1 (every set of positive measure).** Let $W\subset\mathbb R^2$ be bounded and measurable, $\lvert W\rvert>0$. For every $K$
+$$\bigl\lvert\{z\in[0,1)^2:\ \lVert\mathbb Z^2\cap(NW+z)\rVert\le K\ln N\}\bigr\rvert\to0\qquad(N\to\infty,\ N\text{ real}).$$
+
+**Theorem P2 (thin sections at a power rate).** Let $W\subset\mathbb R^2$ be bounded and measurable, $\lvert W\rvert>0$, and suppose that there are $C\ge1$ and $\gamma\in(0,1]$ with
+$$\bigl\lvert\{s:\ f(s)>0,\ \varrho(s)<\delta\}\bigr\rvert\le C\delta^\gamma\qquad(0<\delta\le1).$$
+Then for every $\varepsilon>0$
+$$\bigl\lvert\{z\in[0,1)^2:\ \lVert\mathbb Z^2\cap(NW+z)\rVert\le(1-\varepsilon)\tfrac{C_0^2\gamma}8\ln^2N\}\bigr\rvert\to0\qquad(N\to\infty).$$
+
+By 1.3 the hypothesis of P2 may be verified for $UW$ with any $U\in GL_2(\mathbb Z)$, that is, for the sections in any one rational direction.
+
+*Example.* Let $E\subset\mathbb R$ be bounded and measurable with $\lvert E\rvert>0$, $h:E\to(0,1]$ measurable with $\lvert\{h<\delta\}\rvert\le C\delta^\gamma$, and $W=\{(s,x):s\in E,\,0<x<h(s)\}$. Here $\varrho=h$ on $E$, so typical translates of $W$ satisfy the bound $c\gamma\ln^2N$. $E$ may be nowhere dense, and then $W$ has no interior points. If moreover $E\cap\mathbb Q=\emptyset$, then $\mathbb Z^2\cap NW=\emptyset$ for all integers $N$, so for all translates the bound is false.
+
+**Corollary (where the junk must be for typical translates).** Suppose there are $\eta_0>0$, $N_j\to\infty$ and $\varepsilon_j\to0$ with $\lvert\{z\in[0,1)^2:\lVert\mathbb Z^2\cap(N_jW+z)\rVert\le\varepsilon_j\ln^2N_j\}\rvert\ge\eta_0$ for all $j$. Then for every $U\in GL_2(\mathbb Z)$ and every $\gamma>0$
+$$\sup_{0<\delta\le1}\delta^{-\gamma}\bigl\lvert\{s:\lvert(UW)_s\rvert>0,\ \varrho_{UW}(s)<\delta\}\bigr\rvert=\infty .$$
+*Proof.* Otherwise P2, applied to $UW$ with $\varepsilon=\frac12$, contradicts the assumption for large $j$. ∎
+
+## 2.1 Tools
+
+**Two-sided fibre inequality.** Let $R\subset\mathbb Z^2$ be finite, with $M\ge1$ nonempty columns $R_{(1)},\dots,R_{(M)}\subset\mathbb Z$, ordered by their first coordinate. Then
+$$\lVert R\rVert\ge\frac{C_0}2\sum_{j=1}^M\frac{\lVert R_{(j)}\rVert}{\min(j,M+1-j)} .\tag{2.1}$$
+*Proof.* For fixed $t_2$ apply the inequality of McGehee, Pigno and Smith in the variable $t_1$, once in the increasing order of the columns and once, after $t_1\mapsto-t_1$, in the decreasing order. Average the two bounds, use $\frac1j+\frac1{M+1-j}\ge\frac1{\min(j,M+1-j)}$, and integrate over $t_2$. (This is Hanson's fibre inequality, used from both sides.) ∎
+
+**Lemma 2 (few bad columns).** Let $R\subset\mathbb Z^2$ be finite with $M\ge1$ nonempty columns, of which at most $b$ have fewer than $m$ points, $m\ge1$. Then $\lVert R\rVert\ge C_0^2\,\ln m\cdot\ln\frac{M}{b+3}$.
+*Proof.* If $\ln\frac M{b+3}\le0$ there is nothing to prove. The other columns have $\lVert R_{(j)}\rVert\ge C_0\ln m$. Among the indices $j$, exactly $\min(2q,M)$ have $\min(j,M+1-j)\le q$. If the at most $b$ bad indices are removed, the sum of $\frac1{\min(j,M+1-j)}$ over the remaining ones is smallest when they are those with the smallest $\min(j,M+1-j)$. So the sum over the good columns is at least the sum over the $j$ with $\min(j,M+1-j)>\lceil b/2\rceil$, that is, at least
+$$2\sum_{q=\lceil b/2\rceil+1}^{\lfloor M/2\rfloor}\frac1q\ge2\ln\frac{\lfloor M/2\rfloor+1}{\lceil b/2\rceil+1}\ge2\ln\frac{M+1}{b+3} .$$
+Insert this into (2.1). ∎
+
+**Unfolding.** For measurable $G\ge0$ on $\mathbb R\times[0,1)$ and $N>0$
+$$\int_{[0,1)^2}\sum_{k\in\mathbb Z}G\Bigl(\frac{k-z_1}N,z_2\Bigr)dz=N\int_{\mathbb R}\int_0^1G(s,z_2)\,dz_2\,ds,\tag{2.2}$$
+because $k-z_1$, $k\in\mathbb Z$, $z_1\in[0,1)$, covers $\mathbb R$ once.
+
+**Riemann sums.** For $h\in L^1(\mathbb R)$ let $\mathcal R_Nh(y)=\frac1N\sum_{k\in\mathbb Z}h(\frac{k-y}N)$. Then $\int_0^1\lvert\mathcal R_Nh(y)-\int h\rvert\,dy\to0$ as $N\to\infty$ through the reals. *Proof.* As in (2.2), $\int_0^1\lvert\mathcal R_Nh\rvert\le\lVert h\rVert_1$. For continuous $h$ with compact support $\mathcal R_Nh\to\int h$ uniformly. These functions are dense in $L^1$. ∎
+
+For $z\in[0,1)^2$ let $n(k_1)$ be the number of points of $R=\mathbb Z^2\cap(NW+z)$ in the column $k_1$, and $s(k_1)=\frac{k_1-z_1}N$. With $\nu_N(s,z_2)=\#\{k_2:\frac{k_2-z_2}N\in W_s\}$ we have $n(k_1)=\nu_N(s(k_1),z_2)$ and $\frac1N\nu_N(s,\cdot)=\mathcal R_N1_{W_s}$.
+
+*Null sections are empty for a.e. $z$.* If $f(s)=0$, then $\nu_N(s,z_2)=0$ for a.e. $z_2$, because $\bigcup_k(k-NW_s)$ is a null set. By (2.2) with $G=1[f(s)=0,\nu_N(s,z_2)\ge1]$ the expected number of the nonempty columns with $f(s(k_1))=0$ is $0$. So for a.e. $z$ there are none.
+
+## 2.2 Proof of Theorem P1
+
+Let $0<\delta<1$, $G_\delta=\{f>\delta\}$, $J_\delta=\{0<f\le\delta\}$. We use Lemma 2 with $m=\frac{\delta N}2$. For a.e. $z$ the bad columns (nonempty, with fewer than $m$ points) have $s(k_1)\in J_\delta$, or $s(k_1)\in G_\delta$ and $n(k_1)<\frac{\delta N}2$.
+
+*Columns over $J_\delta$.* By (2.2) their expected number is $N\lvert J_\delta\rvert$.
+
+*Bad columns over $G_\delta$.* For $s\in G_\delta$ let $\omega_N(s)=\lvert\{z_2\in[0,1):\nu_N(s,z_2)<\frac{\delta N}2\}\rvert$. On this set $\lvert\frac1N\nu_N(s,z_2)-f(s)\rvert>\frac\delta2$, so $\omega_N(s)\le\frac2\delta\int_0^1\lvert\mathcal R_N1_{W_s}-f(s)\rvert\to0$ for every $s\in G_\delta$. As $\omega_N\le1$ and $\lvert G_\delta\rvert<\infty$, dominated convergence gives $\int_{G_\delta}\omega_N\to0$. By (2.2) the expected number of these columns is $N\int_{G_\delta}\omega_N(s)\,ds=o(N)$.
+
+*Good columns.* The number of all columns over $G_\delta$ is $N\mathcal R_N1_{G_\delta}(z_1)$, which is $N\lvert G_\delta\rvert+o(N)$ in $L^1(dz)$. All of them, except $o(N)$ in expectation, have at least $\frac{\delta N}2\ge1$ points; so the number $M$ of nonempty columns is at least $N\lvert G_\delta\rvert-o(N)$ in probability.
+
+Let $\eta\in(0,1)$. By Markov's inequality, with probability at least $1-\eta-o(1)$ the number $b$ of bad columns is at most $(\frac{\lvert J_\delta\rvert}\eta+\eta)N$ and $M\ge\frac12\lvert G_\delta\rvert N$. Then Lemma 2 gives
+$$\lVert R\rVert\ge C_0^2\ln\frac{\delta N}2\cdot\ln\frac{\lvert G_\delta\rvert/2}{\lvert J_\delta\rvert/\eta+\eta+3/N}.\tag{2.3}$$
+As $\delta\to0$, $\lvert G_\delta\rvert\to\lvert\{f>0\}\rvert>0$, because $\int f=\lvert W\rvert>0$, and $\lvert J_\delta\rvert\to0$, because the sets $J_\delta$ decrease to the empty set and are contained in a bounded set. Given $K\ge1$ and $\eta_0\in(0,1)$, choose first $\eta\le\eta_0$ with $\ln\frac{\lvert\{f>0\}\rvert}{12\eta}\ge\frac{2K}{C_0^2}$, and then $\delta$ so small that $\lvert J_\delta\rvert\le\eta^2$ and $\lvert G_\delta\rvert\ge\frac12\lvert\{f>0\}\rvert$. For $N\ge3/\eta$ the denominator in (2.3) is at most $3\eta$, so the second factor is at least $\frac{2K}{C_0^2}$. Hence $\lVert R\rVert\ge2K\ln\frac{\delta N}2\ge K\ln N$ for large $N$, with probability at least $1-\eta_0-o(1)$. As $\eta_0$ is arbitrary, the theorem follows. ∎
+
+*Remark.* With $\eta=\lvert J_\delta\rvert^{1/2}$, (2.3) shows: for every fixed $\delta$, with probability at least $1-\lvert J_\delta\rvert^{1/2}-o(1)$, $\lVert R\rVert\ge\frac{C_0^2}2\ln\frac1{\lvert J_\delta\rvert}\cdot\ln N-O(\ln N)$. So the only loss comes from the measure of the set of thin sections. To get $\ln^2N$ one needs that this measure is at most a power of $N$ for sections of length $N^{-c}$, and control of the number of lattice points in the other sections. This is the content of P2.
+
+## 2.3 Proof of Theorem P2
+
+Let $\delta=N^{-1/2}$. A column with $\varrho(s(k_1))\ge\delta$ is good for a.e. $z$: there is an interval $I$ with rational end points, $\lvert I\rvert\ge\frac\delta2$ and $\lvert I\setminus W_{s}\rvert=0$, $s=s(k_1)$; for a.e. $z_2$ no point $\frac{k_2-z_2}N$ lies in the null set $I\setminus W_s$, so $n(k_1)\ge N\lvert I\rvert-1\ge\frac12N^{1/2}-1\ge\frac14N^{1/2}=:m$ for large $N$. By (2.2), used with the indicator function of the exceptional pairs $(s,z_2)$, this holds for a.e. $z$ simultaneously for all columns with $\varrho(s(k_1))\ge\delta$. Since columns over null sections are empty for a.e. $z$, the bad columns have $f(s(k_1))>0$ and $\varrho(s(k_1))<\delta$. Their expected number is at most $NC\delta^\gamma=CN^{1-\gamma/2}$, so $b\le CN^{1-\gamma/4}$ with probability at least $1-N^{-\gamma/4}$.
+
+By the hypothesis there is $\delta_0>0$ with $\lvert\{\varrho\ge\delta_0\}\rvert\ge\frac12\lvert\{f>0\}\rvert=:2c_1>0$. As in 2.2 at least $c_1N$ columns have $\varrho(s(k_1))\ge\delta_0\ge\delta$, with probability $1-o(1)$; these are nonempty. So $M\ge c_1N$, and Lemma 2 gives
+$$\lVert R\rVert\ge C_0^2\,\ln\frac{N^{1/2}}4\cdot\ln\frac{c_1N}{CN^{1-\gamma/4}+3}=(1-o(1))\,C_0^2\,\frac12\cdot\frac\gamma4\,\ln^2N .\qquad∎$$
+
+---
+
+# 3. The continuous analogue fails: soft junk at every scale
+
+For $f\in L^1(\mathbb R^n)$ let $\widehat f(\xi)=\int f(x)e(-x\cdot\xi)\,dx$ and $\lVert f\rVert_A=\int\lvert\widehat f\rvert\in[0,\infty]$.
+
+**Theorem M.** Let $n\ge1$ and let $\psi:[1,\infty)\to(0,\infty)$ be nondecreasing with $\psi(N)\to\infty$. There is a bounded open set $W\subset\mathbb R^n$ with $W\supset(-1,1)^n$ and $\lvert\partial W\rvert=0$ such that
+$$\int_{[-N,N]^n}\lvert\widehat{1_W}(\xi)\rvert\,d\xi\le\psi(N)\qquad\text{for all sufficiently large }N .$$
+If $n=2$, $W$ can be chosen so that moreover every nonempty section $W_s=\{x_2:(s,x_2)\in W\}$ is an open interval that contains $(-1,1)$. Then
+$$\lVert\mathbb Z^2\cap(NW+z)\rVert\ge C_0^2\ln^2N\qquad\text{for all real }N\ge1\text{ and all }z\in\mathbb R^2,\tag{3.1}$$
+so $W$ satisfies Nazarov's bound (N).
+
+**Averaging inequality.** For bounded measurable $W\subset\mathbb R^n$ and $N>0$
+$$\int_{[0,1)^n}\lVert\mathbb Z^n\cap(NW+z)\rVert\,dz\ \ge\ \int_{[-N/2,N/2]^n}\lvert\widehat{1_W}(\xi)\rvert\,d\xi .\tag{3.2}$$
+*Proof.* Let $F_z(t)=\sum_{k\in\mathbb Z^n}1_W(\frac{k-z}N)e(k\cdot t)$ and $H_t(z)=e(-z\cdot t)F_z(t)=\sum_k1_W(\frac{k-z}N)e((k-z)\cdot t)$. $H_t$ is $\mathbb Z^n$-periodic in $z$, and by unfolding $\int_{[0,1)^n}H_t(z)\,dz=\int_{\mathbb R^n}1_W(\frac yN)e(y\cdot t)\,dy=N^n\widehat{1_W}(-Nt)$. So $N^n\lvert\widehat{1_W}(-Nt)\rvert\le\int_{[0,1)^n}\lvert F_z(t)\rvert\,dz$. Integrate over $t\in[-\frac12,\frac12)^n$. ∎
+
+*What this means.* (3.2) is the natural way to transfer a lower bound for the continuous transform to the lattice. By Theorem M its right side can grow arbitrarily slowly, although $W$ contains a cube. In dimension $1$ the left side is $\ge C_0\ln N$ for every $W\supset(-1,1)$ by McGehee, Pigno and Smith; so already Littlewood's problem cannot be solved through (3.2). By (3.1) the same is true for the planar conjecture, even for sets for which it holds. The junk of $W$ is a boundary layer that at every scale looks like a smooth density (halftoning at all scales). For the continuous transform it is invisible; for the lattice it is harmless, because all sections in one lattice direction are long.
+
+## 3.1 Proof of Theorem M: the function $\Phi$
+
+Fix $\rho\in C^\infty(\mathbb T)$ with $\rho\ge0$, $\int\rho=1$, $\rho>0$ on $(-r,r)$ and $\rho=0$ elsewhere, where $r=\frac1{20}$. For $u\in\mathbb T$ and $t\in[0,1]$ let
+$$\Phi(u,t)=\int_0^t\rho(u-s)\,ds .$$
+(P1) $\Phi$ is smooth, $0\le\Phi\le1$, $\Phi(u,0)=0$, $\Phi(u,1)=1$, and $\Phi$ is nondecreasing in $t$.
+(P2) $\Phi(u,t)$ is the $\rho$-mass of the arc $u-[0,t]$. So $\Phi(u,t)=1$ if and only if $u\in[r,t-r]$ mod $1$ (this requires $t\ge2r$), or $t=1$; and $\Phi(u,t)=0$ if and only if $u\in[t+r,1-r]$ mod $1$ (this requires $t\le1-2r$), or $t=0$. In particular, if $0<\Phi(u,t)<1$, then $u\in(-r,r)\cup(t-r,t+r)$ mod $1$.
+(P3) For fixed $t$ the Fourier series in $u$ is $\Phi(u,t)=t+\sum_{m\ne0}c_m(t)e(mu)$, $c_m(t)=\widehat\rho(m)\frac{1-e(-mt)}{2\pi im}$, and it converges absolutely, uniformly in $t$; $\widehat\rho(m)=\int_{\mathbb T}\rho(u)e(-mu)du$ decays faster than every power of $\lvert m\rvert$.
+
+## 3.2 Proof of Theorem M: the construction
+
+Let $\eta\in C_c^\infty(\mathbb R)$ be even, $\eta=1$ on $[-1,1]$, strictly decreasing on $[1,2]$ and $0$ outside $(-2,2)$, and let $\theta_0(x)=\prod_{j\le n}\eta(x_j)$. Given $\theta_i\in C_c^\infty(\mathbb R^n)$ with values in $[0,1]$ and an integer $M_{i+1}\ge1$, put
+$$\theta_{i+1}(x)=\Phi(M_{i+1}x_1,\theta_i(x)).$$
+By (P1), $\theta_{i+1}\in C_c^\infty(\mathbb R^n)$, $0\le\theta_{i+1}\le1$, and $\theta_{i+1}=\theta_i$ wherever $\theta_i\in\{0,1\}$; in particular $\operatorname{supp}\theta_{i+1}\subset\operatorname{supp}\theta_i\subset[-2,2]^n$. Let $E_i^\kappa=\{\theta_i=\kappa\}$ for $\kappa\in\{0,1\}$, and $S_i=\{0<\theta_i<1\}$; so $S_{i+1}\subset S_i$. We choose $M_{i+1}$ large, depending on $\theta_i$ and $\psi$, as follows.
+
+*(1) Norm.* By (P3), $\theta_{i+1}=\theta_i+\sum_{m\ne0}g_{i,m}(x)e(mM_{i+1}x_1)$ with $g_{i,m}=c_m\circ\theta_i\in C_c^\infty(\mathbb R^n)$, supported in $\operatorname{supp}\theta_i$; the series converges uniformly and in $L^1$. For an integer $k>\frac n2$ and $f\in C_c^\infty([-2,2]^n)$, $\lVert f\rVert_A\le C\lVert f\rVert_{H^k}\le C'\lVert f\rVert_{C^k}$. By the chain rule $\lVert1-e(-m\theta_i)\rVert_{C^k}\le C_i(1+\lvert m\rvert)^k$. So $\sum_m\lVert g_{i,m}\rVert_A\le C_i\sum_{m\ne0}\lvert\widehat\rho(m)\rvert(1+\lvert m\rvert)^{k-1}<\infty$. Multiplication by $e(mM_{i+1}x_1)$ is a translation of the transform and does not change $\lVert\cdot\rVert_A$. Hence
+$$\lVert\theta_{i+1}\rVert_A\le B_{i+1}:=\lVert\theta_i\rVert_A+\sum_{m\ne0}\lVert g_{i,m}\rVert_A<\infty,\qquad\text{and }B_{i+1}\textbf{ does not depend on }M_{i+1}.$$
+
+*(2) Low frequencies.* The transform of $g_{i,m}(x)e(mM_{i+1}x_1)$ is $\widehat{g_{i,m}}(\xi-mM_{i+1}e_1)$. If $\lvert\xi\rvert_\infty\le\frac12M_{i+1}$ and $m\ne0$, then $\lvert\xi-mM_{i+1}e_1\rvert_\infty\ge\frac12M_{i+1}$. So
+$$\int_{\lvert\xi\rvert_\infty\le M_{i+1}/2}\lvert\widehat{\theta_{i+1}-\theta_i}\rvert\le\sum_{m\ne0}\int_{\lvert\eta\rvert_\infty\ge M_{i+1}/2}\lvert\widehat{g_{i,m}}(\eta)\rvert\,d\eta\ \longrightarrow\ 0\qquad(M_{i+1}\to\infty)$$
+by dominated convergence. We take $M_{i+1}$ so large that the left side is at most $2^{-i-1}$.
+
+*(3) The soft set shrinks.* By (P2), $S_{i+1}\subset\{x\in S_i:M_{i+1}x_1\in(-r,r)\cup(\theta_i(x)-r,\theta_i(x)+r)\text{ mod }1\}$. For every bounded measurable $\varphi:S_i\to\mathbb R$
+$$\limsup_{M\to\infty}\bigl\lvert\{x\in S_i:Mx_1-\varphi(x)\in(-r,r)\text{ mod }1\}\bigr\rvert\le2r\lvert S_i\rvert .$$
+Indeed, for $\epsilon>0$ there is a trigonometric polynomial $p\ge1_{(-r,r)}$ on $\mathbb T$ with $\int_{\mathbb T}p\le2r+\epsilon$ (take a continuous majorant and Fejér means, and add a small constant). By the Riemann–Lebesgue lemma $\int_{S_i}p(Mx_1-\varphi(x))\,dx\to\widehat p(0)\lvert S_i\rvert$, because every function $1_{S_i}e(-m\varphi)$ is integrable. With $\varphi=0$ and $\varphi=\theta_i$ we get $\limsup_{M_{i+1}\to\infty}\lvert S_{i+1}\rvert\le4r\lvert S_i\rvert$. We take $M_{i+1}$ so large that $\lvert S_{i+1}\rvert\le\frac12\lvert S_i\rvert$; so $\lvert S_i\rvert\le2^{-i}\lvert S_0\rvert$.
+
+*(4) Null boundaries.* We take $M_{i+1}>\lVert\partial_1\theta_i\rVert_\infty$. *Then $\lvert\partial E_i^\kappa\rvert=0$ for all $i$ and $\kappa$.* This is clear for $i=0$: $E_0^1=[-1,1]^n$, $E_0^0=\mathbb R^n\setminus(-2,2)^n$. By (P2)
+$$E_{i+1}^1=E_i^1\cup\{x:0<\theta_i(x)<1,\ M_{i+1}x_1\in[r,\theta_i(x)-r]\text{ mod }1\}.$$
+Let $x\in\partial E_{i+1}^1$; then $x\in E_{i+1}^1$, since this set is closed. If $\theta_i(x)=1$, then $x\in\partial E_i^1$ (an interior point of $E_i^1$ is an interior point of $E_{i+1}^1$). If $0<\theta_i(x)<1$ and $M_{i+1}x_1$ were in the open arc $(r,\theta_i(x)-r)$ mod $1$, this would hold in a neighbourhood of $x$, by the continuity of $\theta_i$, and $x$ would be an interior point. So $M_{i+1}x_1\in r+\mathbb Z$ or $M_{i+1}x_1-\theta_i(x)\in-r+\mathbb Z$. The first set is a countable union of hyperplanes. On every line parallel to $e_1$ the function $M_{i+1}x_1-\theta_i(x)$ is strictly increasing in $x_1$, so the second set meets the line in a countable set; by Fubini it is a null set. For $E_{i+1}^0$ the argument is the same, with the arc $[\theta_i(x)+r,1-r]$. ∎(4)
+
+*(5) Growth.* We take $M_{i+1}\ge2M_i$ (with $M_0=1$) and $\psi(\frac12M_{i+1})\ge B_{i+1}+1$. This is possible, because $B_{i+1}$ does not depend on $M_{i+1}$ and $\psi\to\infty$.
+
+All conditions hold for all large integers $M_{i+1}$. So the construction can be carried out.
+
+## 3.3 Proof of Theorem M: the set
+
+Let $W=\bigcup_i\operatorname{int}E_i^1$ and $G=\bigcup_i\operatorname{int}E_i^0$. These sets are open, and they are disjoint, because $\theta_i(x)=\kappa\in\{0,1\}$ implies $\theta_l(x)=\kappa$ for all $l\ge i$. $W\subset[-2,2]^n$, and $W\supset\operatorname{int}E_0^1=(-1,1)^n$. If $x\notin W\cup G$, then $x\in\partial E_i^1\cup\partial E_i^0$ for some $i$, or $x\in\bigcap_iS_i$. By (3) and (4) $\lvert\mathbb R^n\setminus(W\cup G)\rvert=0$. Since $\overline W\cap G=\emptyset$, $\partial W\subset\mathbb R^n\setminus(W\cup G)$, so $\lvert\partial W\rvert=0$. Almost everywhere outside $S_i$, $\theta_i=1_W$; so $\lVert\theta_i-1_W\rVert_1\le\lvert S_i\rvert\to0$, and $\widehat{\theta_i}\to\widehat{1_W}$ uniformly.
+
+Let $N\ge\frac12M_1$ and choose $i\ge1$ with $\frac12M_i\le N<\frac12M_{i+1}$. As $\widehat{1_W}=\widehat{\theta_i}+\sum_{l\ge i}(\widehat{\theta_{l+1}}-\widehat{\theta_l})$ and $[-N,N]^n\subset\{\lvert\xi\rvert_\infty\le\frac12M_{l+1}\}$ for $l\ge i$, (1), (2) and (5) give
+$$\int_{[-N,N]^n}\lvert\widehat{1_W}\rvert\le\lVert\theta_i\rVert_A+\sum_{l\ge i}2^{-l-1}\le B_i+1\le\psi(\tfrac12M_i)\le\psi(N).$$
+This proves the first part of the theorem.
+
+**The sections, $n=2$.** Let $H_0(s,t)=t$ and $H_{i+1}(s,t)=\Phi(M_{i+1}s,H_i(s,t))$. By induction $\theta_i(x)=H_i(x_1,\theta_0(x))$, and $H_i(s,\cdot)$ is continuous and nondecreasing with $H_i(s,1)=1$. Let $\tau_i(s)=\min\{t\in[0,1]:H_i(s,t)=1\}$. Then $E_i^1=\{x:\theta_0(x)\ge\tau_i(x_1)\}$. As $\theta_0(s,y)=\eta(s)\eta(y)$, the section of $E_i^1$ at $s$ is $\{y:\eta(s)\eta(y)\ge\tau_i(s)\}$. If $\eta(s)<\tau_i(s)$, it is empty. If $\eta(s)\ge\tau_i(s)$, it is a closed interval that is symmetric about $0$ and contains $[-1,1]$, because $\eta$ is even, nonincreasing on $[0,\infty)$ and equal to $1$ on $[-1,1]$.
+Now let $(s,y)\in\operatorname{int}E_i^1$. For all $s'$ near $s$ the section of $E_i^1$ at $s'$ contains $y$, hence $[-a,a]$ with $a=\max(\lvert y\rvert,1)$. So $\{s\}\times(-a,a)\subset\operatorname{int}E_i^1$. Hence every nonempty section of $\operatorname{int}E_i^1$ is an open interval, symmetric about $0$, that contains $(-1,1)$. The same holds for the sections of $W$, as unions of such intervals.
+
+**Proof of (3.1).** Let $N\ge1$, $z\in\mathbb R^2$ and $R=\mathbb Z^2\cap(NW+z)$. A nonempty column $k_1$ of $R$ is $\{k_2:\frac{k_2-z_2}N\in W_s\}$ with $s=\frac{k_1-z_1}N$ and $W_s=(-a,a)$, $a\ge1$: at least $2N-1$ consecutive integers. There are at least $2N-1$ nonempty columns, because $W\supset(-1,1)^2$. By the one-sided form of the fibre inequality, $\lVert R\rVert\ge C_0\sum_{j=1}^M\frac1j\lVert R_{(j)}\rVert\ge C_0\ln(M+1)\cdot C_0\ln(2N)\ge C_0^2\ln^2N$. ∎
+
+*Remarks.* 1. For $n\ge3$ the set of the theorem has the same property for the sections by $\{x_1=s\}$, and iterated fibres give $C_0^n\ln^nN$; we do not need this. 2. Infinitely many scales are needed. For $n=1$ a halo with finitely many steps gives, up to finitely many points, a finite union of intervals, so $\widehat{1_W}(\xi)=\frac{p(\xi)}{2\pi i\xi}$ with a trigonometric polynomial $p=\sum_{l}\pm e(-a_l\xi)$ with distinct $a_l$; the mean of $\lvert p\rvert$ is at least the mean of $\lvert p\rvert^2$ divided by $\max\lvert p\rvert$, so it is positive, and $\int_{-N}^N\lvert\widehat{1_W}\rvert\ge c_W\ln N$ for large $N$.
+
+---
+
+# 4. Where the junk must be in a counterexample
+
+**Proposition J.** Let $W\subset\mathbb R^2$ be bounded and contain an open ball of radius $r>0$. Let $N_j\to\infty$ be real, $z_j\in\mathbb R^2$, $\varepsilon_j\to0$, and suppose that $R_j=\mathbb Z^2\cap(N_jW+z_j)$ satisfies $\lVert R_j\rVert\le\varepsilon_j\ln^2N_j$ for all $j$.
+
+(a) *Thin lines in every lattice direction.* For every $\gamma\in(0,\frac12]$ there is $j_0$ such that for all $j\ge j_0$ and **all** primitive $e\in\mathbb Z^2$ with $\lvert e\rvert\le N_j^{1/4}$ more than $N_j^{1-\gamma}$ of the lattice lines parallel to $e$ contain at least one and fewer than $N_j^\gamma$ points of $R_j$.
+
+(b) *Junk of positive density at almost all pairs of scales, everywhere.* For every $U\in GL_2(\mathbb Z)$ there are at most $600\,\varepsilon_j\ln^2N_j$ pairs $(a,d)$ with $14\le a,d\le\log_2N_j$ for which some quadrant or matched edge $S$ at some $v\in\mathbb Z^2$ satisfies $\delta_{a,d}(UR_j\triangle S,v)\le10^{-4}$. (Quadrants, matched edges and $\delta_{a,d}$ are defined in `constructor_A.md`, 1.1.)
+
+*Proof.* Write $N=N_j$, $R=R_j$, and let $B(p,r)\subset W$.
+
+(a) Choose $U\in GL_2(\mathbb Z)$ with $Ue=e_2$. Then $\lVert UR\rVert=\lVert R\rVert$, and the columns of $UR$ are the intersections of $R$ with the lattice lines parallel to $e$. These lines have the distance $\frac1{\lvert e\rvert}$ from one to the next, so at least $rN\lvert e\rvert-1\ge\frac{rN}2$ of them meet $B(Np+z,\frac{rN}2)$, for large $N$. Each of these meets $B(Np+z,rN)$ in a chord of length $\ge\sqrt3\,rN$, which contains at least $\frac{\sqrt3rN}{\lvert e\rvert}-1\ge N^{1/2}\ge N^\gamma$ points of $R$ for large $N$, since $\lvert e\rvert\le N^{1/4}$. So $R$ has $M\ge\frac{rN}2$ nonempty lines. Let $b$ be the number of lines with at least one and fewer than $N^\gamma$ points. If $b\le N^{1-\gamma}$, then by Lemma 2 with $m=N^\gamma$
+$$\lVert R\rVert\ge C_0^2\,\gamma\ln N\cdot\ln\frac{rN/2}{N^{1-\gamma}+3}\ge\tfrac12C_0^2\gamma^2\ln^2N\qquad\text{for }N\ge N_*(\gamma,r).$$
+This contradicts $\lVert R\rVert\le\varepsilon_j\ln^2N$ for large $j$. All the bounds "for large $N$" depend only on $\gamma$ and $r$, not on $e$.
+
+(b) Let $P$ be the set of these pairs, with the given $v$ and $S$. By Theorem X of `constructor_A.md`, applied to $UR$, $\varepsilon_j\ln^2N\ge\lVert UR\rVert\ge\frac14\sum_P(0.017-10^{-2})=0.00175\,\lvert P\rvert$. ∎
+
+*Remarks.* 1. (a) is the statement that a small proportion of thin sections is harmless, in all lattice directions of height $\le N^{1/4}$ at once; compare the criterion in the sheet, (ii). (b) is Theorem X. The point is that in a counterexample **both** must happen at the same time. For the sets of Theorem M, (a) fails in the direction $e_2$: they have no thin vertical lines at all; this is why they satisfy (N), although their boundary layers are soft at every scale.
+2. Thin lines come from boundary parts that a direction meets only in short pieces. For a disc they are rare in every direction: the lines that meet it in a chord of length $\le\delta$ have measure $O(\delta^2)$. They need not be rare in a direction $e$ if the set has a halo whose density decays to $0$ faster than every power of the distance to its outer edge (for example a smooth density), and if the halo consists of short pieces in the direction $e$: near the edge, all lines parallel to $e$ that are close to a tangent of the edge are then thin.
+3. So the next model case is a set with a halo of positive density, soft at all scales, whose pieces have directions that change with the place, so that no lattice direction has long sections at most places near its boundary. [Not analysed: I do not claim that the present methods fail for such a set, nor that it is a counterexample. Quasi-periodic halos with one frequency vector and Hölder density satisfy (N) by item (vii) of the sheet.]
+4. Open: (O1) Is $\lVert\mathbb Z^2\cap(NW+z)\rVert\ge c\ln^2N$ for most $z\in[0,1)^2$, for every bounded measurable $W$ with $\lvert W\rvert>0$? By P1 it is superlogarithmic, and by P2 it can fail only if in every rational direction the measure of the thin sections is not $O(\delta^\gamma)$ for any $\gamma>0$. (O2) The conjecture for sets with junk as in (a) and (b).
+
+---
+
+# 5. Literature
+
+- F. Nazarov, A. Olevskii, *A function with support of finite measure and "small" spectrum*, arXiv:1701.09114 (2017). They construct $F_n=F_{n-1}+F_{n-1}(1-F_{n-1})\cos k_nt$, whose limit is the indicator function of a set $S\subset\mathbb R$ of finite measure with a spectrum $Q$ of density zero, and remark that $\lvert Q\cap(-R,R)\rvert$ may increase arbitrarily slowly. S. V. Kislyakov, *A remark on indicator functions with gaps in the spectrum*, J. Math. Sci. 243 (2019), 895–899 (after Zap. Nauchn. Sem. POMI 467 (2018)), and S. V. Kislyakov, P. S. Perstneva, arXiv:2006.02561: every set of finite positive measure, for instance in $\mathbb R^n$, becomes such a set after an arbitrarily small change in measure. As $\lvert\widehat{1_S}\rvert\le\lvert S\rvert$, this already gives $\int_{\lvert\xi\rvert\le R}\lvert\widehat{1_S}\rvert$ of arbitrarily slow growth for sets of finite measure close to a cube. These sets cannot be bounded: the transform of a bounded set is entire, so its spectrum is all of $\mathbb R^n$. New in Theorem M, as far as I can tell: bounded **open** sets with null boundary that contain a cube (one controls the Wiener norm of the approximants instead of the spectrum), and the comparison with the lattice sums, (3.1) and (3.2). The function $\Phi$ replaces $F(1-F)\cos$ because it makes the set open and all its vertical sections long intervals.
+- V. V. Lebedev, arXiv:1201.0408: integrability in $L^p$, $p>1$, of $\widehat{1_D}$ for domains with $C^1$ boundary; a different question.
+- Fibres: O. C. McGehee, L. Pigno, B. Smith (1981); B. Hanson, arXiv:2003.01561. That a small proportion of thin sections is harmless is in the sheet, item (ii), for all translates under geometric conditions. New here: typical translates of arbitrary measurable sets, P1 and P2, and the uniform statement J(a).
+- Searches today, 07:42–07:46 PT ("indicator function", "Wiener norm", "grows arbitrarily slowly", "Fourier coefficients of indicator functions"), found nothing about the $L^1$ growth of transforms of bounded sets, nor about typical translates of measurable sets.
+
+# 6. Where an auditor should attack
+
+1. Theorem M, (1): $B_{i+1}$ does not depend on $M_{i+1}$, although $\theta_i$ depends on $M_1,\dots,M_i$; (5) needs exactly this. 2. Theorem M, (3) and (4): the shrinking of the soft set and the null boundaries. 3. 3.3, sections: the passage from $E_i^1$ to $\operatorname{int}E_i^1$, and that (3.1) uses the open set $W$ and all $z$. 4. (3.2): unfolding with the factor $e(-z\cdot t)$. 5. P1: the order of the choices of $\eta$ and $\delta$ in (2.3); null sections are empty only for a.e. $z$. 6. Lemma 2: the bad columns may be placed anywhere. 7. J(a): uniformity in $e$ with $\lvert e\rvert\le N^{1/4}$. 8. J(b) uses Theorem X, which is still under audit.
+
+# 7. Proposed text for the sheet
+
+```latex
+\item[(xi)] \emph{Sets of positive measure, and where junk hurts ($n=2$).} (a) For every bounded measurable $W\subset\R^2$ with $|W|>0$, $\|\Z^2\cap(NW+z)\|/\ln N\to\infty$ in measure for $z\in[0,1)^2$; and typical translates have norm $\ge c\gamma\ln^2N$ if in one rational direction the sections that contain no interval of length $\delta$ (up to null sets) have measure $O(\delta^\gamma)$. For all translates this fails: $[0,1]^2$ minus the null set $\bigcup_{k\in\Z^2}[0,k]$ has no point of $N^{-1}\Z^2$ for any real $N\ge1$. (b) The continuous analogue of the conjecture is false: for every $\psi(N)\to\infty$ there is a bounded open $W\supset(-1,1)^2$ with $|\partial W|=0$ and $\int_{[-N,N]^2}|\widehat{1_W}|\le\psi(N)$ for large $N$, although this $W$ satisfies (N) for all translates. The mean of $\|\Z^2\cap(NW+z)\|$ over $z$ is at least $\int_{[-N/2,N/2]^2}|\widehat{1_W}|$, so the continuous transform cannot prove the conjecture. The construction is a variant of one by Nazarov and Olevskii (2017). (c) In a counterexample with interior points, in every lattice direction of height $\le N^{1/4}$ more than $N^{1-\gamma}$ lattice lines (for every $\gamma>0$) meet the set in at least one and fewer than $N^\gamma$ points, and, by (x), at all but $o(\ln^2N)$ pairs of scales the set differs in positive density from every corner and every matched edge, at every place.
+```

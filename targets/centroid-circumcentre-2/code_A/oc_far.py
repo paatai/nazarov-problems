@@ -23,14 +23,21 @@ def cells(fn,nmax,n0=4):   # fn(xl,xh) certifies the cell [xl,xh]; adaptive bise
 class Far:
     def __init__(s,d,s1,s0,lam0,fc):
         s.q=q=Dim(d); s.d=d; s.s1=arb(s1); s.s0=arb(s0); s.r0=(1-arb(lam0)*q.kap**2).sqrt(); s.fc=arb(fc); s.thn=(q.eta/s.r0).acos()
+    # mean value forms: F(ub)-F(ua) with F'=(Y-eta)cos^m (dP) or (Y-eta)/cos (dL); the antiderivative is evaluated at mid points only
+    def dP(s,sg,tau,rho,u0,ua,ub):
+        q=s.q; m=q.m; x,y=arb(ua.mid()),arb(ub.mid()); v=-sg*(y.cos()**(m+1)-x.cos()**(m+1))/(m+1)+tau*(q.C(m+1,y)-q.C(m+1,x))-q.eta*(q.C(m,y)-q.C(m,x))
+        return v+(rho*(ub-u0).cos()-q.eta)*ub.cos()**m*(ub-y)-(rho*(ua-u0).cos()-q.eta)*ua.cos()**m*(ua-x)
+    def dL(s,sg,tau,rho,u0,ua,ub):
+        q=s.q; x,y=arb(ua.mid()),arb(ub.mid()); l=lambda t:((1+t.sin())/t.cos()).log(); v=-sg*(y.cos()/x.cos()).log()+tau*(y-x)-q.eta*(l(y)-l(x))
+        return v+(rho*(ub-u0).cos()-q.eta)/ub.cos()*(ub-y)-(rho*(ua-u0).cos()-q.eta)/ua.cos()*(ua-x)
     # ---- sigma>=0
     def boxP(s,sb,tb,near=False):      # tb: ball for th (rho=eta/cos th) , or rho if near
         q=s.q; d=s.d
         if near: rho=tb; th=(q.eta/rho).acos()
         else: th=tb; rho=q.eta/th.cos()
-        tau=(rho*rho-sb*sb).sqrt(); u0=(sb/rho).asin(); u1,u2=u0-th,u0+th; he=q.eta-sb/d; f=pos(1-q.g*sb); Kp=q.Kpart(he); fac=q.dd/he**d; Pu1=q.P(sb,tau,u1)
+        tau=(rho*rho-sb*sb).sqrt(); u0=(sb/rho).asin(); u1,u2=u0-th,u0+th; he=q.eta-sb/d; f=pos(1-q.g*sb); Kp=q.Kpart(he); fac=q.dd/he**d; dP=lambda x,y:s.dP(sb,tau,rho,u0,x,y)
         if not near:
-            uR=u0+acs(he/rho); G=pos(q.P(sb,tau,u2)-Pu1); Lam=pos(q.P(sb,tau,u2)-q.P(sb,tau,uR))+uR.cos()**(d-1)*he/q.dd
+            uR=u0+acs(he/rho); G=pos(dP(u1,u2)); Lam=pos(dP(uR,u2))+uR.cos()**(d-1)*he/q.dd
             if not bool(q.W(sb,q.eta,u2)*Lam-f*G>0): return False
         top=arb(1) if not near else None
         aof=(lambda x: -th+x*(th+(s.Yc/rho).acos())) if near else (lambda x: th*(2*x-1))
@@ -39,7 +46,7 @@ class Far:
             if a.upper()<=0:      # left half: g(u) <= (Y-eta)(u-u1) cmax^m
                 cm=arb(1) if (u1.lower()<0 and u.upper()>0) else u1.cos().max(cu)
                 if le(pos(a+th)*cm**q.m*Kp, cu**(d-1)*Y): return True
-            uh=u0+aof(xh); al=aof(xl); gg=pos(q.P(sb,tau,uh)-Pu1); w=(tau+sb*uh.tan())**(d-1)*fac*f*gg; Wu=low0(q.W(sb,rho*al.cos(),u0+al))
+            uh=u0+aof(xh); al=aof(xl); gg=pos(dP(u1,uh)); w=(tau+sb*uh.tan())**(d-1)*fac*f*gg; Wu=low0(q.W(sb,rho*al.cos(),u0+al))
             if le(w,Wu): return True
             if le(gg*Kp,cu**(d-1)*Y*(Y-q.eta)): return True
             return le((w-Wu)*Kp,fac*Y**d*f*(Y-q.eta))
@@ -48,10 +55,10 @@ class Far:
     def geoN(s,vs,rho,th):
         q=s.q; d=s.d; sg=-vs; tau=(rho*rho-sg*sg).sqrt(); u0=(sg/rho).asin(); he=q.eta+vs/d; return sg,tau,u0,he
     def edge(s,sg,tau,rho,u0,he,f,ua,ub,w0,Kp,left):   # cells of an edge [ua,ub] (angles a), start value w0 at ua ; w=f-(f-w0)exp(-I)
-        q=s.q; d=s.d; La=q.L(sg,tau,u0+ua)
+        q=s.q; d=s.d
         def fn(xl,xh):          # w and W increase with u
             a=ua+xl.union(xh)*(ub-ua); u=u0+a; Y=rho*a.cos(); ah=ua+xh*(ub-ua); al=ua+xl*(ub-ua)
-            I=pos(q.dd/he*(q.L(sg,tau,u0+ah)-La)); w=f-(f-w0)*(-I).exp(); Wu=low0(q.W(sg,rho*al.cos(),u0+al))
+            I=pos(q.dd/he*s.dL(sg,tau,rho,u0,u0+ua,u0+ah)); w=f-(f-w0)*(-I).exp(); Wu=low0(q.W(sg,rho*al.cos(),u0+al))
             if le(w,Wu): return True
             if left:
                 du=pos(a-ua); cm=(u0+ua).cos().min(u.cos())
@@ -60,16 +67,16 @@ class Far:
         return fn
     def boxNE(s,vs,yb):      # rho<=he : th = yb*thh, cos thh = eta/min(he,1)
         q=s.q; d=s.d; he=q.eta+vs/d; thm=acs(q.eta/he).min(q.th0); th=yb*thm; rho=q.eta/th.cos(); sg,tau,u0,he=s.geoN(vs,rho,th); f=1+q.g*vs; Kp=q.Kpart(he)
-        I=pos(q.dd/he*(q.L(sg,tau,u0+th)-q.L(sg,tau,u0-th)))
+        I=pos(q.dd/he*s.dL(sg,tau,rho,u0,u0-th,u0+th))
         if not le(f*(1-(-I).exp()),q.W(sg,q.eta,u0+th)): return False
         return cells(s.edge(sg,tau,rho,u0,he,f,-th,th,arb(0),Kp,True),256)
     def boxNI(s,vs,zb,plain=False,near=False):
         q=s.q; d=s.d; he=q.eta+vs/d
         rho=zb if near else he+(1-he)*zb
         th=acs(q.eta/rho); thh=acs(he/rho); sg,tau,u0,he=s.geoN(vs,rho,th); f=arb(1) if plain else 1+q.g*vs; Kp=q.Kpart(he); fac=q.dd/he**d; u1p=u0-thh; u1=u0-th
-        E=f*(1-(-pos(q.dd/he*(q.L(sg,tau,u1p)-q.L(sg,tau,u1)))).exp()); e0=E*(u1p.cos()/he)**(d-1); P1=q.P(sg,tau,u1p); amax=(s.Yc/rho).acos() if near else thh
+        E=f*(1-(-pos(q.dd/he*s.dL(sg,tau,rho,u0,u1,u1p))).exp()); e0=E*(u1p.cos()/he)**(d-1); amax=(s.Yc/rho).acos() if near else thh
         def win(al,ah):       # sup of w on [al,ah]: the bracket increases with u, Y/cos u = tau+sg*tan u decreases (sg<=0)
-            return (tau+sg*(u0+al).tan())**(d-1)*(e0+fac*f*pos(q.P(sg,tau,u0+ah)-P1))
+            return (tau+sg*(u0+al).tan())**(d-1)*(e0+fac*f*pos(s.dP(sg,tau,rho,u0,u1p,u0+ah)))
         def fi(xl,xh):
             al=-thh+xl*(thh+amax); ah=-thh+xh*(thh+amax); w=win(al,ah)
             if plain: return le(w,arb(1))
@@ -85,7 +92,7 @@ class Far:
         if not cells(s.edge(sg,tau,rho,u0,he,f,-th,-thh,arb(0),Kp,True),256): return False
         if near: return True
         if le(f,q.W(sg,he,u0+thh)): return True
-        w2=win(thh,thh).min(f); I=pos(q.dd/he*(q.L(sg,tau,u0+th)-q.L(sg,tau,u0+thh)))
+        w2=win(thh,thh).min(f); I=pos(q.dd/he*s.dL(sg,tau,rho,u0,u0+thh,u0+th))
         if not le(f-(f-w2)*(-I).exp(),q.W(sg,q.eta,u0+th)): return False
         return cells(s.edge(sg,tau,rho,u0,he,f,thh,th,w2,Kp,False),256)
     def run(s,name,fn,x0,x1,y0,y1,nx,ny,skip=None,minw=1e-5,tmax=1e9):

@@ -1,0 +1,1 @@
+systems tested (n = 5, 7): 57  with a possible polygon: 0

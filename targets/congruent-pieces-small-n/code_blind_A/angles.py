@@ -158,6 +158,7 @@ def primal(G, k):
 def certificate(G, k, rng, tries, filt):
     """w with w.m>=t on G, sum w <= 3(k-2) and strictness as above; choose the one with the fewest new relations"""
     best = None
+    zbest = 0.02
     S = 3 * (k - 2)
     for tr in range(tries):
         # variables w, z (min of w), y (slack on corner relations)
@@ -189,11 +190,17 @@ def certificate(G, k, rng, tries, filt):
             obj[k + 1] = -rng.uniform(0.1, 1)
         A.append(row)
         b.append(S)
-        r = linprog(obj, A_ub=np.array(A), b_ub=b, bounds=[(0, None)] * k + [(0.02, None), (0.02, 1)], method='highs')
+        zlo = 0.02 if tr == 0 else 0.6 * zbest
+        r = linprog(obj, A_ub=np.array(A), b_ub=b, bounds=[(0, None)] * k + [(zlo, None), (0.02, 1)], method='highs')
         if r.status != 0:
             continue
         w = [rat(x) for x in r.x[:k]]
         if min(w) <= 0 or sum(w) > S:
+            continue
+        if tr == 0:
+            zbest = max(0.02, float(min(w)))
+        import math
+        if 6.0 ** k / math.factorial(k) / float(np.prod([float(x) for x in w])) > 20000:
             continue
         ok = True
         for m, t in G:

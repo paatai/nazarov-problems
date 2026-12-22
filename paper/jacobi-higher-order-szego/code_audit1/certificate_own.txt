@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+det of the Jacobian: -s**4*(tau**2 + 3)
+gamma_p = s^4 (7G-2tG')/(3+t^2): True
+gamma_u = s^5 (G'+2t gamma_p/s^4): True
+R equals (4.3) of the paper: True
+number of real zeros of R in [-1,1] (Sturm): 0 ; R(0) = 551
+critical values and end values of R on [-1,1]: [743.565948417, 787.513740975, 335.762226568, 7600, 944]  minimum: 335.762226568
+[-1,0]: Bernstein form reproduces R: True, smallest coefficient 2603/6 = 433.8333
+[0,1]: Bernstein form reproduces R: True, smallest coefficient 31331/105 = 298.3905
+difference of the densities is d/dx(10 V^2 V')*(-1): True
+conserved for V_t = 6VV_x-V_xxx (Euler operator of D_t is 0): True

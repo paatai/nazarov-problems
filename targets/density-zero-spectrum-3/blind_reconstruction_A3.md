@@ -111,7 +111,7 @@ Divide by 2R and let R → ∞: D*(Q) ≤ 4/R_{n₀} for every n₀, so D*(Q) = 
 
 ### 3.4. Proof of A
 
-Let f : ℝ → ℂ be measurable, |{f ≠ 0}| < ∞, and δ ≤ 1. Choose Y with |{f ≠ 0} ∖ [−Y,Y]| ≤ δ/4. By Lusin's theorem there is a compact K ⊂ [−Y,Y] with |[−Y,Y] ∖ K| ≤ δ/8 such that f|_K is continuous. By Tietze's theorem there is g ∈ C_c(ℝ) with g = f on K and g = 0 for |t| ≥ Y + δ/16. Then |{g ≠ f}| ≤ δ/8 + δ/8 + δ/4 = δ/2. Theorem A′ for g with δ/2 gives F with (i), (ii), (iii). ∎
+Let f : ℝ → ℂ be measurable with |{f ≠ 0}| < ∞. We may assume δ ≤ 1. Choose Y with |{f ≠ 0} ∖ [−Y,Y]| ≤ δ/4. By Lusin's theorem there is a compact K ⊂ [−Y,Y] with |[−Y,Y] ∖ K| ≤ δ/8 such that f|_K is continuous. By Tietze's theorem there is g ∈ C_c(ℝ) with g = f on K and g = 0 for |t| ≥ Y + δ/16. Then |{g ≠ f}| ≤ δ/8 + δ/8 + δ/4 = δ/2. Theorem A′ for g with δ/2 gives F with (i), (ii), (iii). ∎
 
 ## 4. Item B
 
@@ -194,7 +194,7 @@ Only sup bounds of functions and of Fourier transforms were used for (6.2).
 
 > **Theorem D′.** Let |f(t)| + |f̂(t)| ≤ C_fe^{−c_f|t|^{1/2}}, 0 < δ ≤ 1, a > 0. There is a Schwartz function F with |{F ≠ f}| ≤ δ, spec F ∩ (−a,a) = ∅ and, for a constant C′, |spec F ∩ (x−R,x+R)| ≤ C′(log R)^{100} for all x ∈ ℝ, R ≥ 2.
 
-*Proof.* f is a Schwartz function (f and f̂ decrease faster than every power). We may assume c_f ≤ c₀. By (6.1) |c_{j,m}(f)| ≤ C_f′exp(−(c_f/2)(|j|^{1/2}+|m|^{1/2})). Let c₂ = min(c_f/2,c₁), and let S ≥ 2 be a large number, chosen at the end. C now denotes constants independent of S.
+*Proof.* After a change on a null set f is a Schwartz function. Indeed f̂ decreases faster than every power, so f is smooth with bounded derivatives. Also f decreases faster than every power, and by sup_I|u′| ≤ C(sup_I|u| + (sup_I|u|·sup_I|u″|)^{1/2}) for intervals I of length 1 the same holds for all derivatives. We may assume c_f ≤ c₀. By (6.1) |c_{j,m}(f)| ≤ C_f′exp(−(c_f/2)(|j|^{1/2}+|m|^{1/2})). Let c₂ = min(c_f/2,c₁), and let S ≥ 2 be a large number, chosen at the end. C now denotes constants independent of S.
 
 *The parameter s_v.* The nodes are v = (r,p), r = (j,m) ∈ ℤ², p a finite sequence in ℤ³. For a root r = (j,m) put s_r = S + c₂(|j|^{1/2}+|m|^{1/2}). For every node put
  M_v = ⌈(3/c₁)s_v⁴⌉, η_v = s_v^{−20}, V_v, K_v, γ^v_q from Lemma Q for (η_v,M_v),

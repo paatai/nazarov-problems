@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Status audit, group 3: N029, N067, N235, N049, N181, N188, N116, N099, N109, N092; later N161, N125, N115, N186, N095
 
-FIRST VERSION, 22 December 2026, 06:05 PT, last change 06:19 PT (work from 05:48 PT). Of the later problems N161 (recorded 06:09 PT), N115 (06:34 PT), N125 (06:40 PT) and N095 (07:10 PT) are included. N186 is still recorded as partial; it is looked at again at the end.
+FINAL, 07:52 PT, 22 December 2026 (work from 05:48 PT; first version 06:05 PT). Of the later problems N161 (recorded 06:09 PT), N115 (06:34 PT), N125 (06:40 PT) and N095 (07:10 PT) are included. N186 is still recorded as partial at 07:52 PT; a prepared verdict and a second reading of its Theorem 1 are below.
 
 Read for every problem: the complete sheet, the entry in `problems.yaml`, the `AUDIT.md` of the target (parts on the question, the verdicts and what is open), and the passage of the source. The proofs were not checked again (exceptions: the short proof on the sheet N161, the proof of N125, the proof for all cubes in N049, and Theorem 1 of N186).
 
@@ -27,7 +27,7 @@ Read for every problem: the complete sheet, the entry in `problems.yaml`, the `A
 
 No C. No earlier complete solution was found for any of these problems.
 
-N029 and N092 are applied. The other proposals for the index are ready as files `/tmp/coord/status_audit_3/Nxxx.yaml` (N188, N115, N095, N235, two versions for N049, optional N116), tested on a copy of `problems.yaml`. They change only `short_title` or `our_status`; so use `KEEP_RECORDED=1` with `apply_yaml.py`.
+N029 and N092 are applied. The other proposals for the index are still to be decided and are ready as files `/tmp/coord/status_audit_3/Nxxx.yaml` (N188, N115, N095, N235, two versions for N049, optional N116), tested on a copy of `problems.yaml`. They change only `short_title` or `our_status`; so use `KEEP_RECORDED=1` with `apply_yaml.py`.
 
 ## Details for B, with replacement texts
 
@@ -118,7 +118,7 @@ The `short_title` does not say that a case is open.
 
 *Literature.* arXiv (newest papers on nodal components, concentration, Kostlan), web search 07:12 PT: nothing beyond the works named on the sheet.
 
-### N186 (not yet recorded; state of 07:25 PT)
+### N186 (not yet recorded; state of 07:52 PT)
 The index still says partial. Hostile audit A: all claims valid. Blind reconstruction (07:16 PT): necessity, the equivalences 2 ⟺ 3 ⟺ 4, Theorem 2 and most corollaries valid; the sufficiency half of Theorem 1 not reconstructed.
 *Second reading.* I read the proof of Theorem 1 in `targets/bernoulli-factory-moments-2/constructor_A.md` (md5 9119fd8d710ef3ae6e020f95f2bda513) line by line, Sections 2–7, both directions. **VALID, no correction needed**, for (U) and (P) and every α > 0. Not read: Section 8 (Theorem 2) and Section 9 (corollaries). No own numerical test.
 *Verdict if it is recorded as solved:* **B**. The source asks "which functions f can be simulated with a finite α moment" and adds "We suspect that the precise criterion should involve the Besov smoothness of f, with proper attention to boundary effects". Theorem 1 answers "which functions" by a necessary and sufficient condition on f alone. But the condition contains a free ranking of the scales for every pair (scale, point); who reads the question as asking for a norm or an explicit formula will call it partly answered, and the suspected form (a usual Besov condition) is false.
@@ -135,7 +135,7 @@ The index still says partial. Hostile audit A: all claims valid. Blind reconstru
 - **N109.** Sources: exact (the emphasis of "every" is in the original). The version with equal central sections in addition is open for odd d and is named in all texts; the question of Bonnesen does not contain it. The first author of the 2013 paper describes Bonnesen's question in the same way on MathOverflow (question 70391, answer of 4 January 2012: "the possibility to recover a convex body from the volumes of its maximal sections and projections in odd dimensions").
 - **N125.** Sources: I compared the first quotation with the scan of the Russian paper (pp. 119–120) and the second one with the author's draft of the paper of 1993: both exact. "ни при каком l ∈ ℕ" means for no l ≥ 1; this is what is proved. The stronger hypothesis (H) (no more than n−1 zeros in discs of radius εn) is not part of the question and is named as open on the sheet and in `our_status`. *Extra check:* I read the proof in `constructor_A.md` line by line at 06:20 PT, before the record (VALID, no correction; own test `code_status_audit_3/n125_check.py`), and now also the shortened proof on the sheet, Steps 1–5 and the lower bound C ≥ 1: correct. Literature: queries on arXiv, Crossref, zbMATH and a web search (06:42 PT) gave only bounds with a coefficient larger than 1 in front of n−1, as on the sheet.
 
-## Literature (05:51–06:13 PT)
+## Literature (05:51–07:14 PT)
 
 No earlier complete solution was found for any of the ten problems, nor for N161, N115, N125 and N095.
 

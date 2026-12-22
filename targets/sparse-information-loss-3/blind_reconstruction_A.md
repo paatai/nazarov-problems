@@ -2,9 +2,25 @@ Curated by Paata Ivanisvili
 
 # N028, part 3: blind reconstruction A (level 1)
 
-Statements file: `blind_statements_A.md` (md5 816e5abcf51b808fb5d32ab8c7c9aa4d), read 06:32 PT, 22 December 2026. Also read: `targets/sparse-information-loss-2/blind_statements_A.md` (statements only). Hints not opened. No literature search before the proofs were on file.
+Statements file: `blind_statements_A.md` (md5 816e5abcf51b808fb5d32ab8c7c9aa4d), read 06:32 PT, 22 December 2026. Also read: `targets/sparse-information-loss-2/blind_statements_A.md` (statements only). The hints and all other files of both folders were not opened. All times are Pacific time.
 
-WORKING VERSION: Statements 1, 2, 3, 4, 5(a), 6 are written below. 5(b), 5(c): in work.
+## Verdicts
+
+| Statement | Verdict | Where | Method |
+|---|---|---|---|
+| 1(a), every family, also one-sided kernels | **VALID** | Section 2 | good cubes, mixed bound, two cubes with the ℓ²-valued extension |
+| 1(b) | **VALID** | Section 3 | (J) gives Carleson constants ≤ CN and [w] ≤ CN^{p(n+1)}; θ' depends only on n and p |
+| 2 (common zeros, examples) | **VALID** | Section 6 | explicit weights with N ≤ CL, [w] ≈ L^{p+1}, ‖A_S‖ ≥ cL² |
+| 3 (common zeros, upper bound) | **VALID** | Sections 4, 5 | cubes with large ⟨w⟩⟨σ⟩^{p−1}: local lower bound by compactness; no logarithm after summation over levels |
+| 4(a), 4(b) | **VALID** | Section 5 | from 1–3, F1, F3; direct computation |
+| 5(a), both inequalities | **VALID** | Section 5 | Proposition 10 |
+| 5(b) | **NOT RECONSTRUCTED** in general; proved if (J) holds, if Z = ∅, or if (J_Z) holds (for example one Riesz transform) | Section 8 | missing: (J) fails at ξ ⊥ z for some z ∈ Z |
+| 5(c) | **VALID** if (J) holds, if Z = ∅, or if (J_Z) holds; in the remaining case only "≥ 2" is proved here | Section 8 | F1–F3, Statement 2, 5(a), 5(b) |
+| 6(a), 6(b) | **VALID** | Section 7 | weights with s−1 levels; bump functions at the vertices of a simplex |
+
+No correction of the statements is needed. Nothing that I found speaks against 5(b) in the missing case.
+
+**Used without proof** (apart from the results that the statements file allows: Janson–Uchiyama, the A_p theorem for sparse operators, the testing theorems for positive dyadic operators and maximal operators, F1–F3): Marcinkiewicz–Zygmund (a bounded linear operator on L^p(w) has a bounded ℓ²-valued extension); Cascante–Ortega–Verbitsky (∫(Σλ_R1_R)^pw ≤ CΣλ_Rw(R)(w(R)^{−1}Σ_{R'⊂R}λ_{R'}w(R'))^{p−1}); Kolmogorov's inequality; weak type (1,1) of T_j for measures; Carleson families of dyadic cubes are sparse, and a Λ-Carleson family is the union of C_Λ families that are 2-Carleson; random dyadic lattices; reverse Hölder inequality for A_p weights. No lemma of part 2 was used.
 
 ## 0. Conventions
 
@@ -192,3 +208,43 @@ For |x| < δs_{L'}/4 there is no admissible i in the definition of k, so k̂ = s
 4. *Output on B_*.* From level s−1: ≤ CΣ_mL^{1/p}e_{m,s−1} ≤ CL. From a level k ≤ s−2 of U_m, which only exists for s_m ≥ cs_{L'} ≥ cL^ss_L: by (P3), ≤ CΣ_m(s_L/s_m)ω_0^{−1/p}e_{m,k} ≤ CL^{−s}L^{1/p+s−2} ≤ C. From B_m: zero by (P2). From B_* and its neighbourhood: local.
 5. *Output on B_{i,m}.* From outside B_i as for level 1 points of U_i, since w ≤ Cω_0s_i^{−n} there. From inside B_i as in Section 6; the common factor ω_0 cancels.
 So N_p(w) ≤ CL, and (7.1) is proved. ∎
+
+## 8. Statements 5(b) and 5(c)
+
+Let n = 2 and let all Ω_j be real-analytic. Then |Z| = 0; Z is finite. If (J) holds, 5(b) is 5(a). If Z = ∅, 5(b) follows from (F2), because Mf ≤ CΣ_{i≤C}A_{S_i}|f| with Carleson families S_i that depend on f. So let (J) fail and Z ≠ ∅. For z ∈ S¹ let z^⊥ be the rotation of z by 90°. I can prove 5(b) under the condition
+
+**(J_Z)** for every z ∈ Z there is j with m_j(z^⊥) ≠ m_j(−z^⊥), that is ∫_{S¹}Ω_j(u)sgn(u·z^⊥)du ≠ 0.
+
+It holds for one Riesz transform R_1 (Z = {±e_2}), but not for every family; for example not for Ω(φ) = cos 2φ.
+
+**Lemma 12.** Let n = 2, Z finite, and let (J_Z) hold. Then Lemma 8, Proposition 10 and Corollary 11 hold (without (J)).
+*Proof.* (J) was used in Lemma 8 only at the end, to exclude a measure ν ≥ 0 with ν(R_0) ≥ 1 that lives in the interior D of 4R_0 on y_0+Z̄, now finitely many rays, and for which all T_j^tν are bounded almost everywhere on D. Let x_1 = y_0+t_1z ∈ D, t_1 > 0, z ∈ Z; near x_1 only this ray meets the support, and ν is a measure ν_1(dt') on it. For x = x_1+tz+hz^⊥, h > 0 small, T_j^tν(x) = ∫h^{−2}k_j((t'−t)/h)dν_1(t')+O(1) with k_j(s) = K_j(sz−z^⊥) = O((1+s²)^{−1}). Multiply by a test function η(t) supported near 0 and integrate: ∫h^{−2}k_j((t'−t)/h)η(t)dt = h^{−1}(η(t')∫k_j+O(h log(1/h))). As the left side is bounded, h^{−1}∫k_j·∫η dν_1 = O(log(1/h)), so ∫η dν_1 = 0 if ∫k_j ≠ 0. But ∫k_jds = ∫_{u·z^⊥<0}Ω_jdu = −½∫Ω_jsgn(u·z^⊥)du, which is not 0 for some j. So ν = cδ_{y_0} in D with c ≥ 1, and T_j^tν = cK_j(y_0−x)+(bounded) near y_0 is not bounded for some j, a contradiction. In Proposition 10 the only other use of (J) was the finiteness of 𝒵, which follows from Lemma 4; [w]_{A_p} ≤ CN^{2p} holds because |Z| = 0. ∎
+
+**Proposition 13.** Let n = 2, Z finite, and let (J_Z) hold. Then ‖A_S‖_{L^p(w)} ≤ CN²log(e+N) and ‖M‖_{L^p(w)} ≤ CN² for all 1 < p < ∞.
+*Proof.* S consists of good cubes. *(α)* If a_R ≤ a on S, then X(S) ≤ Ca and Y(S) ≤ Ca^{1/(p−1)}: with F = Σ⟨w⟩_R1_{E(R)}, E(R) ⊂ R disjoint, Σw(R) ≤ C∫_QF ≤ C(Σ⟨w⟩_R^{p'}σ(R))^{1/p'}w(Q)^{1/p} and ⟨w⟩_R^{p'}σ(R) = a_R^{p'−1}w(R) (this is the A_p theorem, localized).
+
+*(β) Let p > 2 and N² ≤ a ≤ a_0N^p.* Claim: every 2-Carleson S' ∈ 𝒮_K(P) with a_R ≥ a on S' satisfies Σw(R) ≤ C((N^p/a)^{2/(p−2)}+N^{p'})w(2P). Let 𝒳 be the best constant (finite by Lemma 4). The cubes that are bad in the sense of Proposition 10 are treated as there (with β_R = 1; R̃ has a_{R̃} ≥ a_R) and contribute ≤ (½𝒳+C)w(2P). The cubes with a_R ≥ a_0N^p contribute ≤ C(a_0N^p)^{−(p'−1)}N^{2p'}w(2P) = CN^{p'}w(2P) by (4.1). Fix δ, η as in Lemma 8 and y_0(R) as in Lemma 9 for the other cubes.
+ *Type B:* w(G_δ(R,y_0)) ≤ ηw(R). For good cubes of type B Lemma 8 applies. As in Proposition 10, with disjoint E_R and w(E_R) ≤ ηw(R), Σw(R) ≤ C(Σ_jΣ_R∫_{E_R}|T_j^tg|^{p'}σ)^{1/p'}(Σw(R))^{1/p} ≤ CNw(2P)^{1/p'}(Σw(R))^{1/p}. So Σw(R) ≤ CN^{p'}w(2P).
+ *Type G:* w(G_δ(R,y_0)) > ηw(R). By the proof of Lemma 9 there are a cube R_{**} ⊂ 5R with w(R_{**}) ≥ cw(R), a subcube R_* of R and j with |T_j(σ1_{R_*})| ≥ c⟨σ⟩_R on R_{**}. By the ℓ²-valued extension with f_R = ⟨σ⟩_R^{−1}σ1_{R_*}, for the cubes of type G and level a_R ∈ [a',2a'), a' ≥ a,
+  ∫(Σ1_{R_{**}})^{p/2}w ≤ CN^p∫(Σ⟨σ⟩_R^{−2}1_R)^{p/2}σ.
+ The left side is ≥ c(Σw(R))^{p/2}w(2P)^{1−p/2}. On the right side ⟨σ⟩_R^{−2}σ(R) = |R|⟨σ⟩_R^{−1} ≈ |R|(⟨w⟩_R/a')^{1/(p−1)} with 1/(p−1) < 1; by Kolmogorov's inequality the sum of this over R' ⊂ R is at most C times its value for R, so by the inequality of Cascante, Ortega and Verbitsky (exponent p/2 ≥ 1) the right side is ≤ CN^pΣ⟨σ⟩_R^{−p}σ(R) = CN^pΣw(R)/a_R. Hence (Σw(R)/w(2P))^{p/2−1} ≤ CN^p/a'. Sum the bounds (N^p/a')^{2/(p−2)} over the dyadic a' ≥ a. This proves the claim.
+
+*(γ) A_S for p ≥ 2.* Cubes with a_R ≤ N² (for p = 2: a_R ≤ a_0N²): ≤ CN² by (α) and Proposition 2, since a^{1/p}(a^{1/p'}+a^{1/(p(p−1))}) ≤ Ca. A level a ∈ [N²,a_0N^p] (for p > 2): Y(S) ≤ CN^{p'} by the proof of Lemma 4, so a^{1/p}Y^{1/p} ≤ CN^{1+p'/p} ≤ CN²; and a^{1/p}X^{1/p'} ≤ C(a^{1/p}(N^p/a)^{2(p−1)/(p(p−2))}+a^{1/p}N+a^{1/p}) ≤ CN², because the first term decreases in a and is N² for a = N². Levels a ≥ a_0N^p: ≤ CN² by Corollary 11. There are ≤ C log(e+N) levels. For p < 2 use duality; T^t satisfies the same hypotheses.
+
+*(δ) M.* As in 5(a) it suffices that Σ_{R⊂Q}a_Rσ(R) ≤ CN^{2p}σ(Q) for 2-Carleson families of good cubes. For a_R ≥ a_0N^p this is (4.2). For a_R ≤ a_0N^p and p ≥ 2: ≤ CN^pY(S)σ(Q) ≤ CN^{p+p'}σ(Q) ≤ CN^{2p}σ(Q). For p < 2 let α = a^{p'−1} be the level for (σ,p'). For α ≤ N²: Y ≤ Cα by (α), and Σaα over dyadic levels is ≤ CN^{2(p−1)+2} = CN^{2p}. For α ≥ N², (β) for (σ,p') gives Y ≤ C((N^{p'}/α)^{2/(p'−2)}+N^p); the sum of α^{p−1}(N^{p'}/α)^{2/(p'−2)} over dyadic α ≥ N² is geometric and ≤ CN^{2p}, and Σ_{a≤a_0N^p}aN^p ≤ CN^{2p}. ∎
+
+**What is missing in 5(b).** The case that (J) fails at some ξ = z^⊥ with z ∈ Z. Then ν may be a measure with a smooth density on the line y_0+ℝz, and Lemma 8 fails. If the density is bounded below near the mass of σ, then a smaller cube R' ⊂ R of side εl(R) has a^{p'−1}w ≥ cε^{1−p'}·(its value for R), and the cube can be absorbed into 𝒵. I did not find an estimate for the remaining configuration, in which w and σ are concentrated on the same line but far from each other.
+
+**Statement 5(c).** *(J) and Z = ∅:* (F1) gives the exponent 3/2, and it is optimal. *All other cases, lower bound:* by (F3) or Statement 2 there are examples with ‖A_{S_i}‖ ≥ cN_i² and ‖A_{S_i}‖ ≥ c[w_i]^γN_i, γ > 0, [w_i] → ∞. So ‖A_{S_i}‖ → ∞, and a bound CN^β implies N_i → ∞ and β ≥ 2. *Upper bound:* 5(b) gives CN²log(e+N) ≤ C_βN^β for every β > 2. So 5(c) is proved if (J) holds, if Z = ∅ (F2), and if (J_Z) holds; in the remaining case the infimum is ≥ 2, and that it is 2 depends on 5(b).
+
+## 9. Special cases and checks
+
+* **Statement 1(a) for one-sided kernels.** For w = e^{−λx_1} on the unit ball (extended to an A_p weight) and kernels that live in the cone {x_1 > c|x|}, N stays bounded and [w] grows like e^{cλ}. For p = 2 one cube has norm (⟨w⟩⟨σ⟩)^{1/2} ≈ [w]^{1/2}, so 1(a) is sharp there. The Fujii–Wilson constants of such weights are unbounded although N is bounded; this is why only cubes deep inside a cube are used in Lemma 4.
+* **Consistency for p = 2.** Light cubes, a_R ≤ N³: ‖A_S‖ ≤ Ca^{1/2}N^{1/2} ≤ C[w]^{1/3}N. In the example a_R ≈ N³ for ≈ N nested cubes, X(S) ≈ N, and Σa_Rw(R) ≈ N⁴w: Proposition 10 is sharp for 1 ≪ a_R/N² ≤ N.
+* **|Z| = 0 is needed in Section 4:** Lemma 7 excludes singular measures only, and with |Z| > 0 the limit measure ν may have a density on y_0+Z̄. This agrees with Statement 6, where larger powers of N are lost.
+* **n = 1:** Z is always empty, so Statements 2, 3, 5(a) with Z ≠ ∅ and 6 concern n ≥ 2 only.
+* **Discrete model** (`code_blind_A/discrete_model.py`, evidence only; p = 2, n = 2, L = 16, 32, 64, 128): with the kernel bounds of Section 6 the matrix norm is 7.40, 7.58, 7.62, 7.62 times L, ‖A_S‖/L² = 0.0358–0.0381, [w]/L³ (over the R_i) = 0.00151–0.00156.
+
+## 10. Disclosure
+
+Level 1. The routes for Statements 1–4 and 5(a) were found before 07:37, the first file was saved at 07:38 (late; the plan was 07:20); Statements 1, 3, 4, 5(a) were on file at 07:43, Statement 2 at 07:45, Statement 6 at 07:50, Section 8 at 07:54. No git command was used.

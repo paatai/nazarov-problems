@@ -1,0 +1,19 @@
+Curated by Paata Ivanisvili
+Output of verify.py (exact arithmetic)
+positive kernel, s = 13, all d >= 19: 52 terms, K = 9, l0 = 20: VERIFIED
+positive kernel, s = 15, d = 56: 26 terms, K = 8, l0 = 4, k = 12, w = 1/20: VERIFIED
+positive kernel, s = 17, d = 56: 33 terms, K = 9, l0 = 5, k = 24, w = 1/20: VERIFIED
+positive kernel, s = 19, d = 56: 39 terms, K = 10, l0 = 6, k = 40, w = 1/20: VERIFIED
+positive kernel, s = 21, d = 53: 45 terms, K = 11, l0 = 6, k = 40, w = 1/20: VERIFIED
+positive kernel, s = 23, d = 53: 53 terms, K = 12, l0 = 6, k = 40, w = 1/20: VERIFIED
+positive kernel, s = 25, d = 53: 61 terms, K = 13, l0 = 6, k = 40, w = 1/20: VERIFIED
+positive kernel, s = 27, d = 53: 68 terms, K = 14, l0 = 5, k = 32, w = 1/20: VERIFIED
+positive kernel, s = 29, d = 53: 78 terms, K = 15, l0 = 5, k = 24, w = 1/20: VERIFIED
+positive kernel, s = 31, d = 53: 87 terms, K = 16, l0 = 4, k = 18, w = 1/20: VERIFIED
+positive kernel, s = 33, d = 53: 96 terms, K = 17, l0 = 4, k = 12, w = 1/20: VERIFIED
+positive kernel, s = 35, d = 53: 107 terms, K = 18, l0 = 3, k = 4, w = 1/20: VERIFIED
+positive kernel, s = 37, d = 53: 118 terms, K = 19, l0 = 3, k = 0, w = 1: VERIFIED
+positive kernel, s = 43, d = 57: 153 terms, K = 22, l0 = 3, k = 0, w = 1: VERIFIED
+dual certificate, (s,d) = (31,91), d-s = 60: 27 terms, K = 29, l0 = 160: VERIFIED
+dual certificate, (s,d) = (61,97), d-s = 36: 19 terms, K = 17, l0 = 280: VERIFIED
+ALL 14 + 2 CERTIFICATES VERIFIED

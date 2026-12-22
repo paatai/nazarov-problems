@@ -3,8 +3,10 @@ Target large-components-lower (problem N091, lower bounds for the number of larg
 1. (Theorem 1) If a circuit of {f_n>0} in the annulus r <= d(x,.) <= Kr has probability >= eta (any eta>0; before: eta > 1/2), then on average >= eta/(2K^2) r^-2 nodal components have diameter in [eta r/(CK), 2Kr]; also with high probability. So a subpolynomial bound for circuits gives the conjectured exponent 2 alpha (Corollary 4a).
 2. (Theorem 2) The same if at one scale four nodal arcs cross an annulus of ratio about K/2 with probability <= (1-delta)/m, m = ceil(2 pi (K+1)).
 3. (Corollary 4b) If the mean number of nodal components of diameter >= n^-alpha does not tend to infinity, then along a sequence of degrees circuits have polynomially small probability at all scales between n^-alpha and 1.
-4. (Theorem 3, no hypothesis) A disc of radius lambda r meets a nodal component of diameter >= r with probability >= 1 - C(1/lambda + e^(-nr/C)); components of diameter >= n^-alpha have total length >= c n^alpha with probability 1 - O(n^-alpha).
+4. (Theorem 3, no hypothesis) A disc of radius lambda r meets a nodal component of diameter >= r with probability >= 1 - C(1/lambda + e^(-nr/C)). With probability 1 - O(n^-alpha) the components of diameter >= n^-alpha contain >= c n^(2 alpha) disjoint arcs of span n^-alpha, so they have length >= c n^alpha.
 5. (Proposition 5, no hypothesis) Mean number of nodal components of diameter >= R/n is >= c (n/R)^2 e^(-CR), 1 <= R <= cn; so diameter >= c_eps log n/n occurs >= n^(2-eps) times.
-Open: an unconditional bound for the number of components of diameter n^-alpha, alpha<1, that tends to infinity.
-Time: 07:36 PT, 22 December 2026 (first complete version)
-md5 of constructor_A.md: 76758946e9a80b1babc001cdb2aa8118
+6. (Proposition 6, tools, not used) The field in a small disc has little influence on any functional, for most positions of the disc; rotation-invariant observables of two distant discs are almost independent, rate (r/d)^(1/2).
+Open: an unconditional bound for the number of components of diameter n^-alpha, alpha<1, that tends to infinity. Smallest missing lemma: circuits with probability >= n^-eps in one annulus of ratio n^eps at the scale n^-alpha.
+Changes after 07:36 PT: 4 (arcs; even n: at least two components) and 6 are new; Theorems 1, 2, Corollary 4, Proposition 5 unchanged.
+Time: 07:56 PT, 22 December 2026
+md5 of constructor_A.md: 8a9228dd7fd2fdcf9482d2437a94de1d

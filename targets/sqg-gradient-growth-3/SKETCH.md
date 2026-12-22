@@ -79,3 +79,7 @@ Constraint from (5),(6): κb/ℓ₁ ≤ κ^{5/4+η/2+}, that is η < 1/22, expon
 
 ## 6. Beyond M
 Active layers (Silvestre, December 2026, unrefereed): a layer with a slowly growing wave creates a new hyperbolic point with the much larger rate b/width. J generations would give M^{J-}; nested layers present at time 0 give at most exp(c log² M). Needs control of the unstable modes at each generation.
+
+## 7. Outcome (07:52 PT)
+The plan of 5f works: complete proof in `constructor_A.md` for every η < 1/14, exponent a < 4/7. Two changes against 5f: the L¹ bound ∫|θ − b sgn(sin y)| ≤ Cb²ℒ² near the grid replaces the trivial bound at distances ≥ ℓ₁, so the constraint η < 1/22 disappears; the plateau of the comparison front is b + 2H_*, so that |θ| < b⁺ in the box and p is finite.
+Not done: 2/3 (needs the plateau lemma round the corners of the cell and the linear part c₁(t)y of the haze put into B); beyond 2/3 (repeated compression, or a stable background whose stable manifold at O does not end on another front; in the classes considered here the oddness about y = 0 forces a front at O′).

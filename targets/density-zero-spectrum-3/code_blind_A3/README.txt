@@ -1,3 +1,4 @@
 Curated by Paata Ivanisvili
 
-No code yet (first version, 07:40 PT).
+checks_A3.py   numerical checks of the new steps in blind_reconstruction_A3.md (output checks_A3.txt)
+Evidence only; no proof depends on it. One process, numpy.

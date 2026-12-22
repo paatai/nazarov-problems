@@ -1,0 +1,19 @@
+n = 1680 (k = 60, m = 840): eta = 0.00807, theta_a = 0.03644, theta_b = 0.09701, log10(eps) = -500.7
+   (A1) True True; (A2) True; (A3) max of log(left/right) = -0.007 (< 0); p_m > 0 on I_a: True; psi increasing: True True
+   amplitude / (alpha_j/nu): min 1067.32 for j = m on I_B, min 5312.57 for j = k on I_a (>= 1)
+   band: 839 indices; min of g/(delta sin^n) on the boundaries 1.000 (> 0); min of -g/delta at the centres 15776.15 (> 0)
+   caps: 24 indices; g < 0 on all boundaries: True; min of log(eps Y_k/|G|) at the centres 33.17 (> 0)
+   octagons 704760 + 2880 = 707640;  m^2+m = 706440;  octagons - (m^2+m) = 1200;  octagons/n^2 = 0.250723
+n = 2800 (k = 100, m = 1400): eta = 0.00575, theta_a = 0.03623, theta_b = 0.09706, log10(eps) = -836.1
+   (A1) True True; (A2) True; (A3) max of log(left/right) = -3.086 (< 0); p_m > 0 on I_a: True; psi increasing: True True
+   amplitude / (alpha_j/nu): min 1632.86 for j = m on I_B, min 8103.38 for j = k on I_a (>= 1)
+   band: 1399 indices; min of g/(delta sin^n) on the boundaries 1.000 (> 0); min of -g/delta at the centres 24136.12 (> 0)
+   caps: 41 indices; g < 0 on all boundaries: True; min of log(eps Y_k/|G|) at the centres 36.40 (> 0)
+   octagons 1958600 + 8200 = 1966800;  m^2+m = 1961400;  octagons - (m^2+m) = 5400;  octagons/n^2 = 0.250867
+n = 5600 (k = 200, m = 2800): eta = 0.00363, theta_a = 0.03605, theta_b = 0.09706, log10(eps) = -1676.1
+   (A1) True True; (A2) True; (A3) max of log(left/right) = -9.187 (< 0); p_m > 0 on I_a: True; psi increasing: True True
+   amplitude / (alpha_j/nu): min 2908.15 for j = m on I_B, min 14394.32 for j = k on I_a (>= 1)
+   band: 2799 indices; min of g/(delta sin^n) on the boundaries 1.000 (> 0); min of -g/delta at the centres 42987.51 (> 0)
+   caps: 83 indices; g < 0 on all boundaries: True; min of log(eps Y_k/|G|) at the centres 50.19 (> 0)
+   octagons 7837200 + 33200 = 7870400;  m^2+m = 7842800;  octagons - (m^2+m) = 27600;  octagons/n^2 = 0.250969
+limit of octagons/n^2: 1/4 + c_0 = 0.251082

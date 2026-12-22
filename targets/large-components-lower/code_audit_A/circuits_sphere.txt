@@ -1,0 +1,10 @@
+n=300 nr=5.0 K=2 grid 13x256 modes 34 var in [1.000000,1.000000] samples 3000: P(circuit)=0.0043 (+-0.0008)  P(four arcs)=0.8557
+n=300 nr=10.0 K=2 grid 24x512 modes 48 var in [1.000000,1.000000] samples 3000: P(circuit)=0.0007 (+-0.0003)  P(four arcs)=0.9560
+n=600 nr=10.0 K=4 grid 68x1024 modes 72 var in [1.000000,1.000000] samples 1500: P(circuit)=0.0133 (+-0.0021)  P(four arcs)=0.6880
+n=600 nr=5.0 K=8 grid 79x1024 modes 72 var in [1.000000,1.000000] samples 800: P(circuit)=0.0631 (+-0.0061)  P(four arcs)=0.2838
+n=0 nr=5.0 K=4 grid 35x512 modes 48 var in [1.000000,1.000000] samples 3000: P(circuit)=0.0182 (+-0.0017)  P(four arcs)=0.5993
+n=0 nr=10.0 K=4 grid 68x1024 modes 72 var in [1.000000,1.000000] samples 2000: P(circuit)=0.0123 (+-0.0017)  P(four arcs)=0.6810
+n=0 nr=20.0 K=4 grid 135x2048 modes 117 var in [1.000000,1.000000] samples 700: P(circuit)=0.0079 (+-0.0024)  P(four arcs)=0.7186
+n=0 nr=5.0 K=8 grid 79x1024 modes 72 var in [1.000000,1.000000] samples 1500: P(circuit)=0.0573 (+-0.0042)  P(four arcs)=0.3100
+n=0 nr=10.0 K=8 grid 157x2048 modes 117 var in [1.000000,1.000000] samples 700: P(circuit)=0.0471 (+-0.0057)  P(four arcs)=0.3686
+n=0 nr=5.0 K=16 grid 168x2048 modes 117 var in [1.000000,1.000000] samples 500: P(circuit)=0.1110 (+-0.0099)  P(four arcs)=0.1660
