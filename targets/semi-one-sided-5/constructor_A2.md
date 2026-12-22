@@ -52,7 +52,7 @@ satisfies ⟨v_j,C_k⟩ = ⟨φ,C_k⟩ for C_k ∈ W_j, that is, ⟨v_j,C_0⟩ =
 least norm with these conditions, and it lies in W_j; the conditions determine a unique vector of W_j. So v_j is the minimizer, and
 cost_μ({k_1,…,k_j})² = ‖v_j‖² = Σ_{i≤j}|α_i|². For j = 0, v_0 = 1 and α_0 = ⟨φ,1⟩ = 1.
 
-**(b)** Let N = max K and consider everything in ℂ^{N+1} (coefficient vectors). With g = 2Σ_{q≥1}conj... we have δ_{Mμ̄} = exp(−Mg), g = 2Σ_{q≥1}μ̄̂(q)z^q.
+**(b)** Let N = max K and consider everything in ℂ^{N+1} (coefficient vectors). We have δ_{Mμ̄} = exp(−Mg) with g = 2Σ_{q≥1}μ̄̂(q)z^q.
 The operator A f = P_+(ḡf) maps polynomials of degree ≤ N to polynomials of degree < N (P_+(ḡz^k) = Σ_{q=1}^kconj(ĝ(q))z^{k−q}). Since
 C_k(M) = P_+(conj(δ_{Mμ̄})z^k) and Toeplitz operators with antianalytic symbols multiply, C_k(M) = exp(−MA)z^k and dC_k/dM = −AC_k. Let X be the
 matrix with columns C_{k_0},…,C_{k_n}, X = QR with orthonormal columns e_i of Q and R upper triangular with positive diagonal. From (a),
@@ -95,7 +95,7 @@ and det B[K−1] ≥ 1, so c_s is C¹, and by Proposition 3(c) its derivative is
 2. **∫|e_i|²dμ̄ ≤ 1** fails for general measures: for the same μ̄, K = {6} and M = 11.934, ∫|e_1|²dμ̄ = 1.12872 (`one_atom.py`). So Proposition 5(c)
    cannot be applied to all measures, and the termwise inequality |α_i|′ ≤ 2Σ_{m<i}|α_m| fails as well.
 3. **max_𝕋|v| ≤ Λ(M,|K|)** fails: K = {3,6,9,12}, M = 1.0275, six atoms of weights (0.3513, 0.2839, 0.0185, 0.0429, 0.0106, 0.2929) at
-   x = (0.62066, 0.95487, 0.96006, 0.96457, 0.75003, 0.2908): max|v|/Λ = 1.26743 (`z_climb.py Z`). So (Z′) really needs μ̄ to be the measure
+   x = (0.62066, 0.95487, 0.96006, 0.96457, 0.75003, 0.2908) (weights normalized to sum 1): max|v|/Λ = 1.2673 (`z_climb.py`). So (Z′) really needs μ̄ to be the measure
    that defines δ.
 4. The one-term lemma ∫|δ_{<k}|²dμ̄ ≤ ‖δ_{<k}‖² fails (ratio 1.127; this is item 2 for K = {k}).
 
@@ -123,8 +123,9 @@ The majorant Λ(M,n) = L_n(−2M) is the one in R. Zhang, arXiv:2607.10501 (2026
 frequencies, the orthonormal (Takenaka–Malmquist) functions on (0,∞) with weight e^{−αu} are bounded at −r by √α e^{αr/2}L_m(−αr), uniformly in
 the frequencies. The proof there multiplies by inner factors (Volterra operators) and majorizes each step. Lemma P and (Z′) have the same form
 ("sparse is no worse than dense, with the Laguerre majorant"), but the orthogonal systems are different (here: Laguerre polynomials with
-gaps on a shifted half-line), and we have not been able to transfer the argument. Borwein–Erdélyi's Müntz–Legendre polynomials give a
-similar uniform statement at an endpoint for sparse powers.
+gaps on a shifted half-line), and we have not been able to transfer the argument. A classical model for sparse orthogonal systems whose
+values at an endpoint are controlled uniformly in the exponents are the Müntz–Legendre polynomials (P. Borwein, T. Erdélyi, J. Zhang,
+Trans. Amer. Math. Soc. 342 (1994), 523–542); we have not read that paper for this purpose.
 
 ## 9. Points an auditor should attack
 1. Proposition 5(a): that the minimizer lies in span{C_0,C_k} and is the projection of the formal series φ. 2. 5(b): the triangular

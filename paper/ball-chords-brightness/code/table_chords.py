@@ -28,7 +28,7 @@ up = lambda x: mp.nstr(ceil(x * 10 ** 4) / 10 ** 4, 6)
 if __name__ == "__main__":
     print("Q_* =", mp.nstr(Qs, 8), "  27/(2 log 2) =", mp.nstr(27 / (2 * log(2)), 8), "  Theta(r_*) <=", up(Theta(r)))
     print("4(1-(r_*/2)^(2/3))^3 - Theta(r_*)/2 =", mp.nstr(4 * (1 - (r / 2) ** (mpf(2) / 3)) ** 3 - Theta(r) / 2, 4))
-    print("%6s %6s %5s %8s %8s %8s %8s" % ("Q0", "Q1", "mu", "L", "R", "T", "2 rho <="))
+    print("%6s %6s %5s %8s %8s %8s %8s" % ("Q0", "Q1", "mu", "L", "R", "T", "2 Gamma <="))
     for q0, q1, m in [('4.9', '7', '1'), ('7', '9', '1'), ('9', '10.5', '1'), ('10.5', '20', '1.3'), ('20', '28', '1.3'), ('28', '36', '1.3'), ('36', '45', '1.3'), ('45', 'inf', '1.3')]:
         Q0, Q1, mu = mpf(q0), (inf if q1 == 'inf' else mpf(q1)), mpf(m)
         L = 2 * mu ** 3 * minfirst(Q0, Q1); T = minfirst(Q0, Q1) + minsecond(Q0, Q1, mu)

@@ -25,7 +25,7 @@ Answers to `AUDIT_paper_2_v3.md`:
 | m2, Section 1.3, weak profiles for BGK models | done. In addition to the paper of 2010 on isentropic gas dynamics the survey of 2009 by the same authors is cited, because its Section 4 treats the BGK model of gas dynamics |
 | m3, (A.13), "one checks that" | done: the proof of the audit is printed after (A.13) |
 | optional (A) | the same statement as optional 1 of audit 1; same answer |
-| optional (B) (no hypothesis on the entropy production) | not in the paper: optional, and its proof needs a second reader (`STATUS.md`) |
+| optional (B) (no hypothesis on the entropy production) | not in the paper: optional, not part of the order for the merge. Its proof has now a second reader, VALID (`STATUS.md`) |
 
 Both audits confirm that the fixes of the two audits of draft 1 are in the text. The last part of `AUDIT_paper_2_v3.md`, "Corrections", concerns that report, not the paper.
 

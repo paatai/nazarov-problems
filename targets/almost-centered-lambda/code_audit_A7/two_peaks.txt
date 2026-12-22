@@ -1,0 +1,1 @@
+n=4 control, two superharmonic peaks, lambda=0: relative gain 2.0e-05

@@ -35,7 +35,7 @@ say("G_1(0.6)/0.6 < 91, discriminant < 0", G1(e) / e < 91 and (91 - 68.3) ** 2 <
 say("values and derivatives at 0.6", G1(e) / e ** 2 < 151 and G2(e) > 182 and diff(lambda x: G1(x) / x ** 2, e) < 680 and diff(G2, e) > 1060, G1(e) / e ** 2, G2(e), diff(lambda x: G1(x) / x ** 2, e), diff(G2, e))
 print("-- Section 5.4")
 beta = lambda j: pi ** (mpf(j) / 2) / gamma(mpf(j) / 2 + 1)
-say("2 rho < 2.62 for n=2", 1 + 2 * sqrt(mpf(1) / 4 + 4 / pi ** 2) < 2.62, 1 + 2 * sqrt(mpf(1) / 4 + 4 / pi ** 2))
+say("2 Gamma < 2.62 for n=2", 1 + 2 * sqrt(mpf(1) / 4 + 4 / pi ** 2) < 2.62, 1 + 2 * sqrt(mpf(1) / 4 + 4 / pi ** 2))
 for n, (a, b) in {2: (9, 60), 3: (64, 380), 4: (625, 6000), 5: (7776, 10 ** 5)}.items():
     f = lambda Q: (Q - 1 - n) * exp(-g[n] * (n - 1 + mpf(Q) / (n + 1) ** (n + 1))); d = mpf('.62') if n == 2 else 2; r0 = mpf(1) / (5 if n < 5 else 6)
     left = mpf('.84') ** (mpf(n) / 2) * (2 - (5 * r0 / 2) ** n); right = 1 + beta(n - 1) / beta(n) * 2 ** (mpf(n - 1) / n) * r0

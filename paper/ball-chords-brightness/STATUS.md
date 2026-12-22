@@ -2,44 +2,48 @@ Curated by Paata Ivanisvili
 
 # STATUS: `paper/ball-chords-brightness`
 
+Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
+
 **Title:** Convex bodies with constant projections and constant sections or chords through a point
-**Pages:** 15
+**Pages:** 17
 **Target:** `targets/ball-chords-brightness/` (problem N110, side results; Question 13 of the survey of Ryabogin, Yaskin and Zvavitch)
-**Status: draft 1, before the paper audits** (22 December 2026, 08:27 PT)
+**Merged:** 22 December 2026, 10:21 PT. History: draft 1 at 08:27 PT (15 pages, `main.tex` md5 c1174dfedaac8f312f9aaa8522ca4f62). See `REVISIONS.md`.
 
 **md5**
-- `main.tex`: c1174dfedaac8f312f9aaa8522ca4f62
-- `main.pdf`: 42d6f1c718e9039e4d7e5b01390bbb06
-- sources: `constructor_A.md` 5474f02ba8b419a8f3e02fb14b0c1e31; `constructor_A2.md` ebd00511b03651d5325271b089ac713a; `audit_hostile_A.md` dac294223c23d23f0d2942563a0d56ee; `audit_hostile_A2.md` 05b71d3a5ecf536cac85baf94a8238cd; `blind_reconstruction_A.md` 8fdb196e439df8b8b5c491aed50ef4f2
+- `main.tex`: 8713198fc675164aabd48353936f5d17
+- `main.pdf`: 41cd20c16dd145472a96c85f701d6c0d
+- `AUDIT_paper_1.md`: 775910f14d38b834622f53220357f288 (ACCEPT WITH FIXES; FATAL 0, MAJOR 0, MINOR 7)
+- `AUDIT_paper_2.md`: 6b2432c03582e3323327915a544b3d3a (ACCEPT WITH FIXES; FATAL 0, MAJOR 0, MINOR 9)
 
-Build: `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`, three runs in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes. No git command that writes was run.
+Build: `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`, three runs; no warnings, no undefined references, no overfull or underfull boxes. No git command that writes was run.
 
-## State of the results at the time of this draft
+## State of the results
 
-| Paper | Source | Hostile audit | Blind reconstruction |
-|---|---|---|---|
-| Theorem 1.1 (chords, R^3) | A, Theorem 1; proof as in A2, Section 6 | VALID (both proofs) | VALID (Claim 1) |
-| Theorem 1.2 for d = 3 | A, Theorem 2; proof as in A2, Sections 2 to 5 | VALID (both proofs) | VALID (Claim 2) |
-| Theorem 1.2 for d = 4, 5, 6, and case (b) | A2, Theorem 2' | VALID | not available yet (`blind_statements_A2.md`, Claims 5 and 6) |
-| Theorem 1.4 (sections of dimension k near a ball) | A, Theorem 4, local part | VALID | VALID (Claim 4, local part) |
-| Theorem 1.5 (infinitesimal version) | A, Proposition 3 | VALID | VALID (Claim 3) |
+| Paper | Source | Checks |
+|---|---|---|
+| Theorem 1.1 (chords, R^3) | `constructor_A.md`, Theorem 1; proof of `constructor_A2.md`, Section 6 | hostile audits A, A2; blind reconstruction (Claim 1); both paper audits |
+| Theorem 1.2 for 3 <= d <= 6, and for d >= 21 with the inner ball | A, Theorem 2; A2, Theorem 2' (stated there for all d >= 7 with the inner ball) | hostile audits A, A2; blind reconstructions (Claims 2, 5, 6); both paper audits |
+| **Theorem 1.2 for 7 <= d <= 20 without the inner ball** (Section 5.5, Lemma 5.4) | `code_audit1/extension_d20.md`, addition of audit 1 | **one author (audit 1) and one second reader (the merger, who wrote audit 2)**; no hostile audit, no blind reconstruction; computer-assisted (interval arithmetic) |
+| Theorem 1.4 for (d-1)/2 < k <= d-1 | A, Theorem 4, local part | hostile audit; blind reconstruction (Claim 4); both paper audits |
+| **Theorem 1.4 for k = (d-1)/2, and Remark 7.1** | Remark 7.1 of draft 1; `code_audit1/optional.diff` | the case k = (d-1)/2: author of draft 1 and both paper audits; the condition in Remark 7.1: audit 1 and the merger |
+| Theorem 1.5 | A, Proposition 3 | hostile audit; blind reconstruction (Claim 3); both paper audits |
+| Remark 8.1 (even functions) | draft 1; also noted in the blind reconstruction | both paper audits |
 
-If the blind reconstruction of A2 fails, Theorem 1.2 has to be reduced to d = 3 and case (b); Sections 2 to 5 stay correct for n = 2.
+**The two additions named in audit 1 are used. The merger checked both completely as second reader:**
+1. *7 <= d <= 20.* Every step of the note was derived again (gradient term, supersolution on the half-sphere, comparison of the rearrangements, the integral, the two cases, the logic of the program). `code_audit2/check_O2.py` confirms the final inequalities with a different library (ball arithmetic) and without the monotonicity statements, compares the supersolution with the exact radial solution, and minimises the right side of (4.1) directly for n = 6,...,19. No error was found.
+2. *k = (d-1)/2.* Checked line by line, see `AUDIT_paper_2.md`, Section 2 (Remark 7.1).
+For d = 7 there are two further proofs without a computer, one in each audit (`code_audit1/optional.diff`, `code_audit2/optional_d7.diff`). They are not in the paper, because Section 5.5 contains this case.
 
-## Deviations from the reports
+The record (`targets/ball-chords-brightness/AUDIT.md`) and the theorems on the sheet N110 do not contain these additions. The sheet mentions them only in the line on this paper and in the paragraph on open questions, with the number of checks.
 
-1. The proofs of Theorems 1.1 and 1.2 are those of `constructor_A2.md` (no interval arithmetic). The older proof in `constructor_A.md`, Sections 5 to 7.2, is not used.
-2. Lemma 6.2 is (5.4) of `constructor_A.md` for p = 1 with a shorter derivation (variable y = 1 - t^(-1/2) instead of w).
-3. Lemma 3.1 treats level sets for all n at once; for n = 2 it contains Lemma 4 of `constructor_A.md`.
-4. **Not in the reports, with complete proofs in the text, to be checked by the paper audits:** Remark 7.1 (Theorem 1.4 also for k = (d-1)/2, d odd) and the remark at the end of Section 8 (even functions; also noted in the blind reconstruction).
-5. Section 9 contains one numerical statement, called numerical: for d >= 7 the two bounds do not contradict each other without the extra hypothesis, for d = 7 by a small margin (confirmed in `audit_hostile_A2.md`, Section 3, item 6).
-6. Credits: the second half of Corollary 1.3 is attributed to Makai and Martini (fix F1 of the audit). Petty and Crotty 1970, Theorem 4 (constant width and an equichordal point) was added after reading the paper.
+## Deviations from the audits
 
-## What a referee should check first
+None in substance. Where both audits treat the same point: J(Q,a_Q) > 0 in Section 6.3 (i) is worded as in audit 1; the table in Section 5.3 has all three corrected entries of audit 1. The change of notation for the constant in (2.2) (now a capital Gamma) is from audit 2, the notation for the unit ball from audit 1. In Lemma 3.1(b) "Lipschitz" became "locally Lipschitz", because part (c) is applied to the square function in Section 7.
 
-1. Lemma 5.1 (reduction to vanishing gradient): the tangent plane, the cancellation of the constant terms in Z, the identity for M, and the use of (4.2).
-2. Lemma 2.1 (c), (d) and the choice of the point in Lemma 4.1 (statements that hold almost everywhere).
-3. Lemma 5.2, Case 1 (equality at k = 1/3) and the numbers in Case 2; the table after (5.7) for n = 5.
-4. Section 6.3: facts (i) to (iv) and the table. `code/table_chords.py` prints the table, `code/constants.py` all other constants.
-5. Remark 7.1.
-6. The quotations from the survey were compared with the authors' file (home page of V. Yaskin). Not checked: the text of Gardner's book and of Bonnesen and Fenchel, p. 51 (cited as in the survey of Alfonseca, Nazarov, Ryabogin and Yaskin); pages of Nakajima 1926 and Talenti 1976 are from secondary sources.
+## Scripts
+
+`code/table_chords.py` (table in Section 6.3), `code/constants.py` (other constants), `code/dimensions_7_20.py` (Section 5.5; the program of audit 1 with a new description). All were run after the merge: no failure.
+
+## Not checked
+
+The texts of Bonnesen-Fenchel, p. 51, and of Gardner's book; Gardner-Volcic 1994 (the number 5.9 is quoted from Gardner, Soranzo, Volcic, Discrete Comput. Geom. 21 (1999), p. 70); pages of Nakajima 1926 and Talenti 1976 are from secondary sources.

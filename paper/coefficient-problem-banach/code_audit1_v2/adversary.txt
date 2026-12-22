@@ -1,0 +1,14 @@
+Lemma 2.2, worst static configuration: (mean of D - D)/(mu w) = -1.0001 (claim: at most -1)
+Lemma 6.1, worst static configuration: (mean of Phi - Phi)/w = -0.7501 (proof: at most -1/2; the error budget is shared, so -3/4 is what one expects)
+Section 2, c=1.0, real: largest (mean of D - D)/(mu w) = -2.0091 (claim: at most -1); all inequalities of 2.2-2.4 hold in 12 runs
+Section 2, c=1.0, complex: largest (mean of D - D)/(mu w) = -2.0145 (claim: at most -1); all inequalities of 2.2-2.4 hold in 12 runs
+Section 2, c=0.7, real: largest (mean of D - D)/(mu w) = -2.0094 (claim: at most -1); all inequalities of 2.2-2.4 hold in 12 runs
+Section 2, c=0.7, complex: largest (mean of D - D)/(mu w) = -3.0298 (claim: at most -1); all inequalities of 2.2-2.4 hold in 12 runs
+Section 2, c=0.3, real: largest (mean of D - D)/(mu w) = -2.0196 (claim: at most -1); all inequalities of 2.2-2.4 hold in 12 runs
+Section 2, c=0.3, complex: largest (mean of D - D)/(mu w) = -2.0106 (claim: at most -1); all inequalities of 2.2-2.4 hold in 12 runs
+Section 6, eta=1/144, real: largest (mean of Phi - Phi)/w = -0.9389 (claim: at most -1/2); smallest |u_j|/(a_j ln(e/a_j)^(-16 eta)) = 1.044 (claim: at least 1/3); largest cost 1.82 (claim: at most 54)
+Section 6, eta=1/144, complex: largest (mean of Phi - Phi)/w = -0.9413 (claim: at most -1/2); smallest |u_j|/(a_j ln(e/a_j)^(-16 eta)) = 0.977 (claim: at least 1/3); largest cost 1.82 (claim: at most 54)
+Section 6, eta=1/500, real: largest (mean of Phi - Phi)/w = -0.9697 (claim: at most -1/2); smallest |u_j|/(a_j ln(e/a_j)^(-16 eta)) = 1.018 (claim: at least 1/3); largest cost 1.82 (claim: at most 54)
+Section 6, eta=1/500, complex: largest (mean of Phi - Phi)/w = -0.9556 (claim: at most -1/2); smallest |u_j|/(a_j ln(e/a_j)^(-16 eta)) = 1.016 (claim: at least 1/3); largest cost 1.82 (claim: at most 54)
+Section 6, eta=1/3000, real: largest (mean of Phi - Phi)/w = -0.9917 (claim: at most -1/2); smallest |u_j|/(a_j ln(e/a_j)^(-16 eta)) = 0.997 (claim: at least 1/3); largest cost 1.82 (claim: at most 54)
+Section 6, eta=1/3000, complex: largest (mean of Phi - Phi)/w = -0.9992 (claim: at most -1/2); smallest |u_j|/(a_j ln(e/a_j)^(-16 eta)) = 0.998 (claim: at least 1/3); largest cost 1.82 (claim: at most 54)

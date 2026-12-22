@@ -1,0 +1,28 @@
+(A) relative error of T_b/F = l T0:
+  blocks 2+2, T in the first: F=1e-4 7.0e-06, F=1e-6 6.3e-10
+  blocks 3+1, T in the first: F=1e-4 7.4e-06, F=1e-6 2.0e-10
+  blocks 1+3, T in the first: F=1e-4 4.3e-06, F=1e-6 7.2e-11
+  blocks 3+2, T in the first: F=1e-4 2.4e-05, F=1e-6 1.3e-08
+  blocks 2+3, T in the first: F=1e-4 1.4e-04, F=1e-6 6.1e-09
+  blocks 3+3, T in the first: F=1e-4 8.6e-05, F=1e-6 1.7e-08
+  blocks 4+2, T in the first: F=1e-4 8.0e-05, F=1e-6 5.4e-09
+  blocks 2+4, T in the first: F=1e-4 5.8e-04, F=1e-6 1.1e-08
+(B) r = F(Pi^2 K)/(c F(K)) for random K near L = C1+C2 (min / median / max)
+  regular 3+3 lines            tilts         1.4824 1.4984 1.5373
+  regular 3+3 lines            extra vector  1.7996 2.6389 2.6653
+  regular 3+3 lines            both          1.5139 1.7123 2.0859
+  irregular 3+3 lines          tilts         1.5856 1.6931 1.8050
+  irregular 3+3 lines          extra vector  1.5348 2.2639 2.7292
+  irregular 3+3 lines          both          1.7140 1.8365 2.0339
+  irregular 4+3 lines          tilts         1.6831 1.7923 1.9080
+  irregular 4+3 lines          extra vector  1.8073 2.3045 2.9706
+  irregular 4+3 lines          both          1.6284 1.9052 1.9932
+  regular 3 + parallelogram    tilts         1.3325 1.3333 1.3339
+  regular 3 + parallelogram    extra vector  1.3393 1.9481 2.6661
+  regular 3 + parallelogram    both          1.3554 1.4453 1.7231
+  irregular 3 + parallelogram  tilts         1.4061 1.5135 1.6457
+  irregular 3 + parallelogram  extra vector  1.3339 1.6334 2.6009
+  irregular 3 + parallelogram  both          1.5603 1.6909 1.8791
+  two parallelograms           tilts         1.2559 1.4274 1.7211
+  two parallelograms           extra vector  1.0712 1.8862 1.9998
+  two parallelograms           both          1.2797 1.3734 1.5609

@@ -26,22 +26,28 @@ for cplx in (False, True):
     for eta in (1/6.001, 1/40, 1/144): r = [x for x in (lemma61(cplx, eta) for _ in range(20000)) if x is not None]; print('(2) %s eta=%.4f: %d cases, largest (mean-Phi+w/2)/w = %.4f (must be <= 0)' % ('complex' if cplx else 'real   ', eta, len(r), max(r)))
 for fac, gap in ((1.0, 6.0), (3.0, 1.0)): r = [x for x in (lemma61(False, 1/40, fac, gap) for _ in range(20000)) if x is not None]; print('    control, factor %.0f instead of 3, 1-%.0f eta instead of 1-6 eta: largest value %.3f' % (fac, gap, max(r)))
 # (3) Proposition 6.3 / Step 1 of Theorem 8(a) as a program in coordinates: h is prescribed by its coefficient vector, the norm by the bound 3 t w^(1/2)
-def iterate(eta, n=3000, stages=14, shifts=True):
-    a = np.exp(-rng.uniform(0, 1, n)*rng.choice([3, 12, 40], n)); a *= np.exp(-.5)/np.linalg.norm(a); u = a*rng.uniform(-2, 2, n)*rng.choice([0, 1, 1e3], n) if shifts else np.zeros(n); t, rho, norm, worst, hist, steps = 1.0, np.exp(-1), 0.0, 0.0, [], 0
+def iterate(eta, n=3000, stages=14):
+    a = np.exp(-rng.uniform(0, 1, n)*rng.choice([3, 12, 40], n)); a *= np.exp(-.5)/np.linalg.norm(a)
+    u = a*rng.uniform(-2, 2, n)*rng.choice([0, 1, 1e3], n); t, rho, norm, worst, steps = 1.0, np.exp(-1), 0.0, 0.0, 0
     for k in range(stages):
-        hist.append((t, rho, u.copy(), norm)); tp = (1-6*eta)*t; cost = 0.0
+        tp = (1-6*eta)*t; cost = 0.0
         while True:
             bad = np.abs(u) < tp*a; w = (a[bad]**2).sum()
             if w <= rho**1.5: break
-            b = np.where(bad, a/np.sqrt(w), 0); er = np.zeros(n); i = np.flatnonzero(bad); j = np.flatnonzero(~bad)      # adversary: spend the whole error on making as much mass as possible fail again
-            if rng.random() < .75 or not len(j):
-                o = i[rng.permutation(len(i))] if rng.random() < .5 else i[np.argsort(-a[i])]; c2 = np.cumsum(b[o]**2)*(.34**2); keep = o[c2 <= eta**2]; er[keep] = -.34*b[keep] if len(keep) else 0
-                if not len(keep): er[i[np.argmin(a[i])]] = -1
-                sg = -np.sign(u); sg[sg == 0] = 1
-            else: q = j[np.argsort(np.abs(np.abs(u[j])/a[j]-t))[:200]]; er[q] = a[q]; sg = -np.sign(u); sg[sg == 0] = 1
-            er *= min(1, eta/np.linalg.norm(er)) if np.linalg.norm(er) > eta or len(j) == 0 or not (er < 0).any() else 1; er = er*(eta/np.linalg.norm(er) if not (er < 0).any() else 1); m = np.maximum(b+er, 0); f = m*(sg if rng.random() < .5 else rng.choice([-1., 1.], n)); assert ((np.abs(f)-b)**2).sum() <= eta**2*(1+1e-9); h = 3*t*np.sqrt(w)*f; ph = lambda v: (a**2*np.minimum(1, (np.maximum(t-np.abs(v)/a, 0)/(6*eta*t))**2)).sum(); p0, p1, p2 = ph(u), ph(u+h), ph(u-h); assert min(p1, p2) <= p0-w/2+1e-15; u = u+h if p1 <= p2 else u-h; cost += 3*t*np.sqrt(w); steps += 1
+            b = np.where(bad, a/np.sqrt(w), 0); er = np.zeros(n); i, j = np.flatnonzero(bad), np.flatnonzero(~bad)
+            if rng.random() < .75 or not len(j):          # adversary 1: the cheapest errors after which as much mass as possible fails again (for a suitable direction)
+                left = eta**2*.999; need = np.maximum(b-.999*(np.abs(u)+tp*a)/(3*t*np.sqrt(w)), 0)
+                for q in i[np.argsort(-a[i]**2/np.maximum(need[i], 1e-300)**2)]:
+                    if need[q]**2 <= left: er[q] = -need[q]; left -= need[q]**2
+            else:                                         # adversary 2: disturb the indices outside B that are close to the level t
+                q = j[np.argsort(np.abs(np.abs(u[j])/a[j]-t))[:200]]; er[q] = a[q]; er *= eta/np.linalg.norm(er)
+            m = np.maximum(b+er, 0); f = m*rng.choice([-1., 1.], n)      # random directions: neither sign of h repairs everything
+            assert ((np.abs(f)-b)**2).sum() <= eta**2*(1+1e-9)
+            h = 3*t*np.sqrt(w)*f; ph = lambda v: (a**2*np.minimum(1, (np.maximum(t-np.abs(v)/a, 0)/(6*eta*t))**2)).sum()
+            p0, p1, p2 = ph(u), ph(u+h), ph(u-h); assert min(p1, p2) <= p0-w/2+1e-15
+            u = u+h if p1 <= p2 else u-h; cost += 3*t*np.sqrt(w); steps += 1
         worst = max(worst, cost/(6*t*rho**.25)); norm += cost; t, rho = tp, rho**1.5
-    low = min((np.abs(u)/(a/3*np.log(np.e/a)**(-16*eta)))[a > 0]); return worst, norm, low, steps
+    return worst, norm, min(np.abs(u)/(a/3*np.log(np.e/a)**(-16*eta))), steps
 for eta in (1/144, 1/400): r = [iterate(eta) for _ in range(12)]; print('(3) eta=1/%d: %d stages x 12 runs, %d steps; largest cost/(6 t rho^(1/4)) = %.3f, largest norm %.2f <= 54, smallest |z+x_j(F)|/(claimed bound) = %.2f >= 1' % (round(1/eta), 14, sum(x[3] for x in r), max(x[0] for x in r), max(x[1] for x in r), min(x[2] for x in r)))
 # (4) Proposition 11: V = polytope conv{+-p_i} with interior points, ||y|| = max|<p_i,y>|; a with no v in Lambda V, |v_j| >= a_j; b^tau by linear programming; exact conditional expectations along simulated paths
 def btau(P, a, tau, Lam):                                     # maximize sum a_j b_j subject to Lam*||tau b|| <= 1, b >= 0; feasible for the proof if the value is > 1

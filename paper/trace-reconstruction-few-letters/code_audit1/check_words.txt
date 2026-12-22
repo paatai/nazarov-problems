@@ -1,0 +1,6 @@
+p = 1/2, signs (1,-1,-1,1) (vanishing moments of order 0 and 1)
+one scale  length 1200: largest |P(Y_s=1)| difference 5.42e-05; largest |P(Y_s=Y_t=1)| difference over the tested gaps 6.11e-03
+two scales length 1200: largest |P(Y_s=1)| difference 6.08e-05; largest |P(Y_s=Y_t=1)| difference over the tested gaps 2.52e-03
+two scales K = 3, length 640: one letter 1.88e-04, two letters 4.27e-03
+two scales K = 5, length 2016: one letter 2.37e-05, two letters 1.63e-03
+two scales K = 7, length 4608: one letter 5.26e-06, two letters 8.04e-04

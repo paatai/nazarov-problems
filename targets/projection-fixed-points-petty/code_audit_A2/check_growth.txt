@@ -1,0 +1,12 @@
+equal   eps=3e-02: 8-P(K) from 3.2e-05 to 6.4e-04; r=(8-P(Pi K))/(8-P(K)) from 6.7935 to 21.2947
+equal   eps=1e-02: 8-P(K) from 3.5e-06 to 1.3e-04; r=(8-P(Pi K))/(8-P(K)) from 6.2163 to 43.6101
+equal   eps=3e-03: 8-P(K) from 3.9e-07 to 7.9e-06; r=(8-P(Pi K))/(8-P(K)) from 6.2542 to 31.4769
+chain   eps=3e-02: 8-P(K) from 1.5e-06 to 3.0e-05; r=(8-P(Pi K))/(8-P(K)) from 28.0846 to 257.0581
+chain   eps=1e-02: 8-P(K) from 5.7e-08 to 1.2e-06; r=(8-P(Pi K))/(8-P(K)) from 52.9330 to 339.2183
+chain   eps=3e-03: 8-P(K) from 2.7e-09 to 8.1e-08; r=(8-P(Pi K))/(8-P(K)) from 136.3095 to 826.8084
+scales  eps=3e-02: 8-P(K) from 8.7e-08 to 1.8e-05; r=(8-P(Pi K))/(8-P(K)) from 8.2010 to 312.9191
+scales  eps=1e-02: 8-P(K) from 1.1e-07 to 5.8e-06; r=(8-P(Pi K))/(8-P(K)) from 10.0542 to 58.6319
+scales  eps=3e-03: 8-P(K) from 7.5e-10 to 9.3e-08; r=(8-P(Pi K))/(8-P(K)) from 8.3384 to 939.7167
+large   eps=3e-02: 8-P(K) from 3.1e-05 to 9.4e-05; r=(8-P(Pi K))/(8-P(K)) from 3.1931 to 6.0971
+large   eps=1e-02: 8-P(K) from 5.0e-06 to 2.7e-05; r=(8-P(Pi K))/(8-P(K)) from 2.2775 to 5.7017
+large   eps=3e-03: 8-P(K) from 8.5e-08 to 3.6e-07; r=(8-P(Pi K))/(8-P(K)) from 2.3965 to 9.5490

@@ -6,12 +6,12 @@ the ratio LHS/(eps^2 D^(n-2) A_D f(x) + int_(B(x,11D)) g/delta^2) is maximized o
 Lemma 3: Y = {0}, x at distance d or 0; the smallest value of [A_2d f(x) + int g/max(|w|,t)^2 d^(2-n)] / [(t/d)^(n-2) (A_t f(0) - A_t A_Lt A_Lt f(0))] must stay away from 0."""
 import numpy as np, sys
 from radial_minimize_n import cellweights
-rng = np.random.default_rng(7); dl = .05; lo, hi = -9.0, 5.0; x = np.arange(int(round((hi - lo)/dl)) + 1)*dl + lo; N = len(x); rho = np.exp(x)
+rng = np.random.default_rng(7); dl = .02; lo, hi = -7.0, 4.4; x = np.arange(int(round((hi - lo)/dl)) + 1)*dl + lo; N = len(x); rho = np.exp(x)
 
 class Op:
     """matrix of f -> A_{r(|z|)} f(z) for radial functions; the relative radius q = r/|z| may depend on z; acts on phi"""
     def __init__(self, n):
-        self.n = n; self.lq = np.concatenate([np.linspace(-6.5, -3, 15), np.linspace(-2.9, 3, 119)]); a, b = int(4.0/dl), int(4.0/dl); self.a = a
+        self.n = n; self.lq = np.concatenate([np.linspace(-6.5, -3.2, 8), np.linspace(-3, 3, 91)]); a, b = int(3.6/dl), int(3.1/dl); self.a = a
         self.E = (np.arange(-a, b + 1) - .5)*dl; self.K = np.array([cellweights(n, 1., np.exp(q), self.E) for q in self.lq])
         self.pad = np.pad
     def apply(self, phi, q):        # q = r/|z| at the grid points
@@ -24,7 +24,7 @@ class Op:
 
 def rand_phi(n):
     k = rng.integers(1, 7); L = np.zeros(N) + 10.0**rng.uniform(-5, -1)
-    for _ in range(k): L = np.maximum(L, 10**rng.uniform(-3, 0)*np.exp(-np.abs((x - rng.uniform(-7, 1))/rng.uniform(.05, 3))**rng.choice([1, 2, 6])))
+    for _ in range(k): L = np.maximum(L, 10**rng.uniform(-3, 0)*np.exp(-np.abs((x - rng.uniform(-6, 2.3))/rng.uniform(.05, 3))**rng.choice([1, 2, 6])))
     if rng.random() < .3: L = L*np.exp(rng.uniform(-1.5, 1.5)*x)
     return L/L.max()
 
@@ -37,10 +37,10 @@ def lemma2(op, phi, eps, s, rough):
 if __name__ == "__main__":
     for n in (3, 4, 5):
         op = Op(n); sup = np.where(x < -3, np.exp((n - 2)*(x + 3)), 1.0)*(x < 4.0); g0 = (op.M0(sup) - sup)[x < 1.0].max(); print(f"n={n} control: M_0 f - f for min(1,|x|^(2-n)): {g0:.1e}", flush=True)
-        for eps in (.5, .1, .02):
+        for eps in (.5, .2, .07):
             best = (0, None)
             for tr in range(250):
-                phi = rand_phi(n); s = rng.uniform(-6, 0); rough = None if tr % 2 else [(10**rng.uniform(-2.5, .3), 10**rng.uniform(-3, -1)) for _ in range(rng.integers(1, 5))]
+                phi = rand_phi(n); s = rng.uniform(-5, 0); rough = None if tr % 2 else [(10**rng.uniform(-2.5, .3), 10**rng.uniform(-3, -1)) for _ in range(rng.integers(1, 5))]
                 q = lemma2(op, phi, eps, s, rough)
                 if q > best[0]: best = (q, phi, s, rough)
             q, phi, s, rough = best; r0 = q
@@ -58,7 +58,7 @@ if __name__ == "__main__":
                 v = rho**2*dl; i = rho < t; At = n*np.sum((phi*v)[i])/t**n; Ah = n*np.sum((h*v)[i])/t**n; num = n*np.sum((phi*v)[rho < 2])/2**n + np.sum((g*v/np.maximum(rho, t)**2)[rho < 20])
                 den = t**(n - 2)*(At - Ah); return num/den if den > 0 else 9e9
             for tr in range(250):
-                lt = rng.uniform(-6, -np.log(4*(2*Lam + 1))); phi = rand_phi(n); q = lem3(phi, lt)
+                lt = rng.uniform(-5, -np.log(4*(2*Lam + 1))); phi = rand_phi(n); q = lem3(phi, lt)
                 if q < best[0]: best = (q, phi, lt)
             q, phi, lt = best; r0 = q
             for it in range(400):

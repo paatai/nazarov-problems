@@ -11,7 +11,7 @@ This report summarizes a research hunt (December 6–11 and 20–22, 2026) for s
 - **Solved in this repository:** 99 (81 answered positively or constructively, 18 disproved).
 - **Partially solved in this repository:** 63 (the question itself remains open).
 - **Open, with no verified result of this project:** 0 (0 still open in the literature, 0 partially solved by others, 0 of unclear status).
-- **Papers:** 180 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
+- **Papers:** 181 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
 
 A result counts as verified only if it passed both a hostile audit (with a literature check) and an independent blind reconstruction from the statements alone (at a second level, with key lemmas, when the first was inconclusive). Every paper then passed two independent paper audits, with all required fixes confirmed by both auditors.
 
@@ -271,7 +271,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 
 ## 5. Papers
 
-180 final papers (each passed two independent paper audits), 3827 pages in total.
+181 final papers (each passed two independent paper audits), 3844 pages in total.
 
 | Paper | Problems | Pages | Status |
 |---|---|--:|---|
@@ -283,7 +283,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Almost periodicity at the centre from almost periodicity on the circle](paper/almost-periodic-centre/main.pdf) | N231 | 16 | final |
 | [A criterion for Kapustin's conjecture on averaged wave operators](paper/averaged-wave-operators/main.pdf) | N013 | 27 | final |
 | [Backward uniqueness and non-uniqueness for a degenerate evolution equation](paper/backward-uniqueness/main.pdf) | N182 | 21 | final |
-| [Convex bodies with constant projections and constant sections or chords through a point](paper/ball-chords-brightness/main.pdf) | N110 | 15 | in preparation |
+| [Convex bodies with constant projections and constant sections or chords through a point](paper/ball-chords-brightness/main.pdf) | N110 | 17 | final |
 | [On the Bang degree of smooth functions: polynomials, arithmetic operations and changes of variable](paper/bang-degree/main.pdf) | N143, N144, N145 | 18 | final |
 | [Planar convex bodies are not determined by the lengths of their chords tangent to a disc](paper/barker-larman-counterexample/main.pdf) | N116 | 28 | final |
 | [The planar Barker–Larman problem: rigidity near odd discs and rigorous near-counterexamples](paper/barker-larman-planar/main.pdf) | N116 | 15 | final |

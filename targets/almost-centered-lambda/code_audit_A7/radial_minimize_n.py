@@ -20,6 +20,7 @@ def cellweights(n, al, r, edges):
     W[s] = h*((n*x/r**n*frac(n, x, al, r))@GW)
     if r > al:
         a, b = np.minimum(e[:-1], r - al), np.minimum(e[1:], r - al); W += n/(2*r**n)*(b*b - a*a)
+    elif lo > e[0] and hi < e[-1]: W *= al**(2.0 - n)/W.sum()        # |z|^(2-n) is harmonic in the ball: the exact sum of the weights (removes the quadrature error of tiny balls, even n)
     return W
 
 def setup(n, lam, T, dl):

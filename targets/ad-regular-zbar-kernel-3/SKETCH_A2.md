@@ -67,3 +67,17 @@ If gamma(+-ir) = b_0 + c e^{+-ibr} + o(1), c != 0:
 If gamma = const = b_0 (all directions): density of |u-b_0|^2: S = zbar + (u-b_0)/C' has no poles => entire => E in a line. Contradiction.
 If gamma(+-ir) ~ c(+-ir)^kappa e^{+-ibr}, kappa > 0: density of 1 alone: contradiction.
 Needed: (a) upper bound of the boundary term, uniform over all scales; (b) asymptotics of gamma on the special axis (exclude intermediate frequencies 0 < lambda < b).
+
+## 7. Gap (a) closed on paper: the boundary term
+L = Re(e^{i phi}C), t = r e^{i phi}, s = -t + O(1), D_l = U cut {L < l}, l below min_J L. tau_* = min of the exponents (1/(m+1), m = multiplicity of a zero of C') over all blow-up limits.
+ - Truncate at cells of size e^{-c r} (K = c r scales): there Phi_t is constant on J_Q up to e^{-r}; fill the crossing cells; one constant c_i for each component.
+ - Boundary term = sum over level lines lambda of (c(lambda) - c_i) [conj Phi_s]_lambda + O(small).
+   X(l) = sup |c(lambda)-c_i| <= sum over critical points q on a path, d(q) r^{1-tau} e^{-r(l-L_q)};  Y(l) = sum_lambda |[Phi_s]_lambda|, same with e^{-r(L_q-l)}.
+   Mean over l in a fixed interval: E X, E Y <= C r^{-tau} Lambda_K, Lambda_K = sum_{k<=K} P_k, P_k = nu{x : |L(V_k(x)) - l| <= C}.
+   Occupation time of a martingale with bounded increments and variance bounded below: Lambda_K <= C sqrt(K) ~ sqrt(r).
+   Chebyshev: for most l both X, Y <= C r^{1/2-tau}; so |int_{D_l} dPhi_t ^ conj dPhi_s| <= C r^{1-2tau} = o(r^{2-2tau}). GOOD for every r, most l.
+
+## 8. Gap (b): plan
+ G = gamma - b. (i) Never |gamma(t_j)| and |gamma(-t_j)| -> infinity. (ii) if gamma(t_j) -> infinity, then gamma(-t_j + .) -> b, one constant b. (iii) On the special axis limits along good r_j: G_+(zeta) = C_1 e^{beta zeta}, conj G_-(conj omega) = C_2 e^{beta omega}, C_1 C_2 < 0 (positivity: sum |a_p|^2 |u_p-b|^2 e^{z x_p} = -C_1 C_2 e^{beta z} sum |a_p|^2 e^{z x_p}).
+ (iv) zeros of G at t_j -> infinity in the right half plane force u_p = b; so G is zero free there and beta = type of gamma.
+ (v) F(t) = G(t) conj(G(conj t)) e^{-2 beta t}: F >= 0 on the positive axis, F(+-ir) -> -q < 0, bounded in the right half plane: contradiction (Lindeloef).
