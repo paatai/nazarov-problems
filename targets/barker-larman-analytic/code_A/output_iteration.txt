@@ -29,3 +29,4 @@ N= 8 p=3 delta=0.2 tau=0.13: splittings (+,-): (8.8e-09, 1.5e-11) -> (1.4e-13, 1
 N=10 p=3 delta=0.25 tau=0.16: splittings (+,-): (1.6e-07, 1.2e-08) -> (1.9e-10, 1.7e-10) -> (1.9e-14, 2.3e-14) -> (6.1e-15, 9.4e-15) -> (6.1e-15, 9.4e-15)
       body: max|l_K(v+varpi)-l_K(v)| = 4.4e-16; variation of l_K 5.8e-03; R(varpi/2)-tan b = +0.145, R(3varpi/2)-tan b = -0.138; min|Im pole of f| = 0.007; sup|phi-phi_0| on R = 8.1e-06
 N=12 p=3 delta=0.3 tau=0.2: splittings (+,-): (1.7e-06, 4.1e-07) -> (2.1e-08, 1.3e-08) -> (3.1e-10, 2.6e-10) -> (1.5e-12, 2.6e-13) -> (1.5e-12, 2.6e-13)
+      body: max|l_K(v+varpi)-l_K(v)| = 4.4e-16; variation of l_K 3.1e-03; R(varpi/2)-tan b = +0.099, R(3varpi/2)-tan b = -0.095; min|Im pole of f| = 0.007; sup|phi-phi_0| on R = 1.2e-04
