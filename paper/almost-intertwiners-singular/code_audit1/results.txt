@@ -1,0 +1,115 @@
+== exact_blocks.py
+3M, rows a, columns b: [['0', '1', '-2', '1'], ['19', '0', '-17', '-2'], ['22', '-23', '0', '1'], ['-41', '22', '19', '0']]
+sums over b: ['0', '0', '0', '0']  sums over a: ['0', '0', '0', '0']
+rank kappa_* = 3
+identity (c): [0, 0, 0]
+S(pi/6), S(pi/3), S^2/rho: -sqrt(3)/2 0 9/(2*pi)
+||M_*|| = 5.135231383473648
+2 formula err 1.15e-41 row/col sums 2.57e-41 2.57e-41 norm 1.283440075979307e-41 0.0 sing.vals kappa [0. 0.] |e-|F|^2| 0.9195 <= 1.0
+3 formula err 1.62e-41 row/col sums 2.3e-41 3.69e-41 norm 0.5 0.5 sing.vals kappa [4.0981 3.     1.0981] |e-|F|^2| 0.4891 <= 0.5
+4 formula err 3.63e-41 row/col sums 6.42e-41 5.85e-41 norm 0.6666666666666666 0.6666666666666667 sing.vals kappa [7.1175 5.7203 1.3973 0.    ] |e-|F|^2| 0.32 <= 0.3333333333333333
+7 formula err 2.57e-41 row/col sums 8.12e-41 5.74e-41 norm 0.8333333333333333 0.8333333333333334 sing.vals kappa [17.6853 16.002   1.6834  0.      0.    ] |e-|F|^2| 0.1659 <= 0.16666666666666666
+12 formula err 3.55e-41 row/col sums 2.28e-40 1.86e-40 norm 0.9090909090909091 0.9090909090909091 sing.vals kappa [40.5143 38.6923  1.822   0.      0.    ] |e-|F|^2| 0.09023 <= 0.09090909090909091
+30 formula err 5.92e-41 row/col sums 3.52e-40 5.55e-40 norm 0.9655172413793099 0.9655172413793104 sing.vals kappa [162.4159 160.4845   1.9313   0.       0.    ] |e-|F|^2| 0.03424 <= 0.034482758620689655
+
+== multiscale.py 3
+Theorem 1 scales ['9.13e-11', '4.76e-32', '8.08e-76'] L ['36.17', '36.17', '36.17']
+  max r1/t_j per level (bound 7; last level: absolute error): ['8.88e-5', '4.05e-15', '2.71e-340']
+  max r2/(12 L^3 l_j) (bound 1): ['7.05e-6', '7.05e-6', '7.05e-6']   max|Xi-Xi_j| (bound 2^-j): ['2.89e-9', '3.96e-20', '3.28e-73']
+  ||X|| = 5.135231383754004  Lambda = 5.135231383473648
+  rank kappa = 3  pivots ['1.0', '0.0987', '0.0323', '3.36e-331']
+  j=1 N=1*N_j: ((A^- - A^+)z,1) = (-1.43239448813 - 3.63367626929e-10j)  target -1.43239448783
+  j=1 N=2*N_j: ((A^- - A^+)z,1) = (-1.7919508117e-20 + 1.09010288014e-10j)  target 0.0
+  j=2 N=1*N_j: ((A^- - A^+)z,1) = (-1.43239448783 - 1.8940805051e-31j)  target -1.43239448783
+  j=2 N=2*N_j: ((A^- - A^+)z,1) = (-1.16841451764e-22 + 6.4934818356e-32j)  target 0.0
+  j=3 N=1*N_j: ((A^- - A^+)z,1) = (-1.43239448783 - 3.21649480827e-75j)  target -1.43239448783
+  j=3 N=2*N_j: ((A^- - A^+)z,1) = (-5.22937827392e-45 + 7.4834046357e-76j)  target 0.0
+
+== all_times.py
+Theorem 1 scales ['9.13e-11', '4.76e-32'] L ['36.17', '36.17']
+  max r1/t_j per level (bound 7; last level: absolute error): ['8.88e-5', '4.72e-340']
+  max r2/(12 L^3 l_j) (bound 1): ['7.05e-6', '7.05e-6']   max|Xi-Xi_j| (bound 2^-j): ['2.89e-9', '4.82e-30']
+  ||X|| = 5.135231383754007  Lambda = 5.135231383473648
+  rank kappa = 3  pivots ['1.0', '0.0987', '0.0323', '2.5e-331']
+  -- functions of the first digit (o(1) should be tiny only if j(N)=2)
+Theorem 1 T_j ['2.09e+6', '2.01e+27']  1/l_j ['1.09e+10', '2.1e+31']
+  grid of 40 values of N; max |(A_N f,g)+i a_{j(N)}(U^-1 f,g)| = 1.142
+  max |a_k|/(first bound) 0.000695, max |a_k|/(second bound) 7.82e-5 (bounds hold if <=1); max sum_{k!=j(N)}|a_k| / (j 2^-j) = 3.14e-8
+  sup over grid |a_j^+|: ['0.922', '1.081']  |a_j^-|: ['0.922', '1.081']
+Theorem 1 (z,1) T_j ['2.09e+6', '2.01e+27']  1/l_j ['1.09e+10', '2.1e+31']
+  grid of 40 values of N; max |(A_N f,g)+i a_{j(N)}(U^-1 f,g)| = 1.572e-8
+  max |a_k|/(first bound) 0.000695, max |a_k|/(second bound) 7.82e-5 (bounds hold if <=1); max sum_{k!=j(N)}|a_k| / (j 2^-j) = 3.14e-8
+  sup over grid |a_j^+|: ['0.922', '1.081']  |a_j^-|: ['0.922', '1.081']
+Theorem 2, n=2,3,4 scales ['6.94e-5', '4.65e-15', '4.61e-37'] L ['1', '1.732', '2.414']
+  max r1/t_j per level (bound 12; last level: absolute error): ['0.0333', '3.62e-7', '8.67e-336']
+  max r2/(12 L^3 l_j) (bound 1): ['1.1e-6', '0.0139', '0.00838']   max|Xi-Xi_j| (bound 2^-j): ['4.01e-5', '1.36e-10', '4.12e-36']
+  ||X|| = 0.666666666666667  Lambda = 0.6666666666666666
+  rank kappa = 4  pivots ['1.0', '1.0', '0.25', '0.25', '1.09e-326']
+Theorem 2 (z,1) T_j ['3.6e+3', '8.96e+12', '2.33e+34']  1/l_j ['1.44e+4', '2.15e+14', '2.17e+36']
+  grid of 30 values of N; max |(A_N f,g)+i a_{j(N)}(U^-1 f,g)| = 1.11e-5
+  max |a_k|/(first bound) 0.0269, max |a_k|/(second bound) 0.0234 (bounds hold if <=1); max sum_{k!=j(N)}|a_k| / (j 2^-j) = 1.5e-7
+  sup over grid |a_j^+|: ['5.406e-332', '0.2593', '0.1544']  |a_j^-|: ['5.406e-332', '0.2593', '0.3069']
+blocks n=10,14 scales ['4.37e-8', '5.34e-25'] L ['6.314', '8.875']
+  max r1/t_j per level (bound 12; last level: absolute error): ['0.00104', '2.73e-338']
+  max r2/(12 L^3 l_j) (bound 1): ['0.00137', '0.000699']   max|Xi-Xi_j| (bound 2^-j): ['3.84e-7', '3.35e-23']
+  ||X|| = 0.9230769230769242  Lambda = 0.9230769230769231
+  rank kappa = 4  pivots ['1.0', '1.0', '0.0446', '1.67e-14', '4.21e-331']
+  j=1 N=1 N_j past (5.45141e-324 - 0.226083j) (limit for n->oo (0.0 - 0.323324j)) future (5.45141e-324 + 0.046266j)
+  j=1 N=2 N_j past (5.45141e-324 - 0.331003j) (limit for n->oo (0.0 - 0.380948j)) future (5.45141e-324 + 0.0607254j)
+  j=2 N=1 N_j past (-2.65384e-323 - 0.277415j) (limit for n->oo (0.0 - 0.323324j)) future (9.35433e-324 + 0.0328511j)
+  j=2 N=2 N_j past (-7.96672e-325 - 0.336168j) (limit for n->oo (0.0 - 0.380948j)) future (9.2329e-324 + 0.0476804j)
+
+== general_vectors.py
+Theorem 1 scales ['9.13e-11', '4.76e-32'] L ['36.17', '36.17']
+  max r1/t_j per level (bound 7; last level: absolute error): ['8.88e-5', '4.72e-340']
+  max r2/(12 L^3 l_j) (bound 1): ['7.05e-6', '7.05e-6']   max|Xi-Xi_j| (bound 2^-j): ['2.89e-9', '4.82e-30']
+  ||X|| = 5.135231383754007  Lambda = 5.135231383473648
+  rank kappa = 3  pivots ['1.0', '0.0987', '0.0323', '2.5e-331']
+first-digit f,g, all N>=T_2: max error in (3.7): 1.696e-18
+n=1.0  (3.15) error 3.47e-332
+n=1.235e+4  (3.15) error 6.03e-332
+n=1.47e+31  (3.15) error 1.76e-310
+n=-4.411e+31  (3.15) error 7.39e-310
+
+== one_sided.py
+n=4  ||M||=0.6667  sup_N|future|=0.1682 (n*sup=0.67)  past at Nl=1,2: 0.2512 0.1853  (h: 0.3233 0.3809)
+n=8  ||M||=0.8571  sup_N|future|=0.0850 (n*sup=0.68)  past at Nl=1,2: 0.2604 0.3399  (h: 0.3233 0.3809)
+n=16  ||M||=0.9333  sup_N|future|=0.0456 (n*sup=0.73)  past at Nl=1,2: 0.3140 0.3235  (h: 0.3233 0.3809)
+n=32  ||M||=0.9677  sup_N|future|=0.0243 (n*sup=0.78)  past at Nl=1,2: 0.2962 0.3523  (h: 0.3233 0.3809)
+n=64  ||M||=0.9841  sup_N|future|=0.0128 (n*sup=0.82)  past at Nl=1,2: 0.3100 0.3711  (h: 0.3233 0.3809)
+n=128  ||M||=0.9921  sup_N|future|=0.0066 (n*sup=0.85)  past at Nl=1,2: 0.3199 0.3760  (h: 0.3233 0.3809)
+n=256  ||M||=0.9961  sup_N|future|=0.0034 (n*sup=0.88)  past at Nl=1,2: 0.3216 0.3783  (h: 0.3233 0.3809)
+n=512  ||M||=0.9980  sup_N|future|=0.0018 (n*sup=0.90)  past at Nl=1,2: 0.3224 0.3796  (h: 0.3233 0.3809)
+
+== misc_checks.py
+Lemma 5.1(b): max |F_n - F| on [-6,6];  (c): sup over N and l of mean |F_n(kl)|^2
+4 0.9989  sup 0.25248 at l/l0=0.033, Nl=6.1, n*sup=1.010, closed form ok 0.0e+00
+8 0.4931  sup 0.12465 at l/l0=1.000, Nl=334.4, n*sup=0.997, closed form ok 8.3e-17
+16 0.3103  sup 0.06192 at l/l0=1.000, Nl=329.4, n*sup=0.991, closed form ok 1.1e-16
+32 0.2003  sup 0.03031 at l/l0=0.033, Nl=400.0, n*sup=0.970, closed form ok 4.0e-17
+64 0.1440  sup 0.01450 at l/l0=0.033, Nl=400.0, n*sup=0.928, closed form ok 1.3e-16
+128 0.0776  sup 0.00673 at l/l0=1.000, Nl=268.5, n*sup=0.861, closed form ok 7.1e-17
+256 0.0518  sup 0.00234 at l/l0=0.033, Nl=400.0, n*sup=0.599, closed form ok 1.2e-17
+512 0.0295  sup 0.00073 at l/l0=0.033, Nl=400.0, n*sup=0.373, closed form ok 1.1e-16
+Fejer formula of Section 1.4, random kernel, 7 points
+  N=1 ||difference|| = 1.0535 <= 2||X||/N = 9.5700
+  N=2 ||difference|| = 0.5616 <= 2||X||/N = 4.7850
+  N=9 ||difference|| = 0.2735 <= 2||X||/N = 1.0633
+  N=50 ||difference|| = 0.1822 <= 2||X||/N = 0.1914
+Remark 4.2 on random matrices
+  W unitary 1.3967460442807661e-15  identity (V2-V1)W=2is Q(AV1-V1A)Q: 1.8015228308775175e-15  X*U-UX*=U(XU-UX)*U: 2.917979960331443e-15
+  conjugation identity 5.082969036590488e-15  ||W*-(I-2isA)||/s^2 = 85.75068659756359
+Time reversal after Theorem 2 (C = complex conjugation)
+  A+(CXC)=C A-(X) C: 0.0  commutator: 2.82559191459898e-15
+h(1), h(2): 0.3233235838169365 0.38094834722322785
+
+== remark42.py
+N_1: (mean of V1^n A V1^-n - V1^-n A V1^n) tested on the constant vectors of the two blocks: [-1.43239+0.j -1.43239+0.j]  target -1.43239
+   s=0.050  ||compression of W*(means) + 2is V|| / s^2 = 3.453,  ||2sV|| = 0.1432
+   s=0.010  ||compression of W*(means) + 2is V|| / s^2 = 0.734,  ||2sV|| = 0.0286
+   s=0.002  ||compression of W*(means) + 2is V|| / s^2 = 0.147,  ||2sV|| = 0.0057
+N_2: (mean of V1^n A V1^-n - V1^-n A V1^n) tested on the constant vectors of the two blocks: [-1.43239+0.j -1.43239+0.j]  target -1.43239
+   s=0.050  ||compression of W*(means) + 2is V|| / s^2 = 3.453,  ||2sV|| = 0.1432
+   s=0.010  ||compression of W*(means) + 2is V|| / s^2 = 0.734,  ||2sV|| = 0.0286
+   s=0.002  ||compression of W*(means) + 2is V|| / s^2 = 0.147,  ||2sV|| = 0.0057
+
